@@ -11,7 +11,8 @@
  *   8        RING THE BELL, the crux: three silent webs one over the other between two trees. He rings the Queen's own bell and the tune
  *            begins; up, he rings again and it comes back over his head; up, and the answer goes home across the top, whose last leaf leads onto
  *            a green one and not onto bark; a run, and one more green one over the drop
- *   8b       ring it again: nobody needs it: a stair of leaves to a hidden bough with the best find; then the last hop
+ *   8b       ring it again: nobody needs it: a stair of leaves to a hidden bough with the best find
+ *   8c       THE WHOLE SONG, the hardest place: the first tune, a climb over nothing, and the start of its answer
  *   9        quiet bark (the second rest): the spider bows; a vine up and out
  *
  * THE TUNE (TUNE_54) is the playground's own: so mi la, so mi. It hangs all level long (it ends on mi, on la, on so) and comes home once, on the
@@ -40,7 +41,10 @@ const line = (id: string): string => {
 export const LINES_54 = Object.fromEntries(Object.entries(LINE_IDS_54).map(([k, id]) => [k, line(id)])) as Record<keyof typeof LINE_IDS_54, string>;
 
 /** THE TUNE, in rungs of the web's ladder (0 D, 1 E, 2 F sharp, 3 A, 4 B, 5 high D): each group as he walks it. `five`'s high D opens with its B */
-export const TUNE_54 = { ask: [3, 2, 4], five: [3, 2, 4, 5, 3, 2], ding: [3, 2], four: [3, 2, 4, 5], bell: [3, 2, 4, 3, 2], stair: [2, 3, 4, 5], home: [3, 4, 2, 1, 0] } as const;
+export const TUNE_54 = { ask: [3, 2, 4], five: [3, 2, 4, 5, 3, 2], ding: [3, 2], four: [3, 2, 4, 5], bell: [3, 2, 4, 3, 2], stair: [2, 3, 4, 5], home: [3, 4, 2, 1, 0], sing: [3, 2, 4], along: [3, 4, 2] } as const;
+/** the whole song, the hardest place (Normal's numbers, by the cured bots on the phone's touch layer, the second jump and the leaf in hand): its
+ *  two tunes, and the climb between them ([gap, width, how far up]) */
+const SONG = { a0: 90, a: [150, 160], w1: 500, ledge: 96, up: 95, steps: [[108, 100, 142], [112, 110, 118]], b0: 90, b: [160, 160], w2: 510, end: 120, down: 210, dip: 120 };
 /** a rung is this high (px): the leaves stand as the tune goes */
 const RUNG = 26;
 /** the furthest a bough stands over the road under it (px) */
@@ -79,10 +83,12 @@ export function build54(s: Setting): { layout: DirectLayout; marks: Marks54 } {
   const m = { lips: {} } as Marks54;
   let x = 0;
   /** one stretch, `len` long, from where the last one ends; its things at offsets from its start */
+  let led: Row[] = [];
   const beat = (name: string, len: number, make: (at: (dx: number) => number) => Partial<Beat>) => {
-    const x0 = x, b = make((dx) => x0 + dx);
+    const x0 = x; led = [];
+    const b = make((dx) => x0 + dx);
     x = x0 + len;
-    beats.push({ name, x0, x1: x, ...b, hearts: [...(b.hearts ?? []), ...(easy ? (b.flags ?? []).map((q) => f(q.x + ([60, -60, 95, -95, 130].find((d) => !(b.petals ?? []).some((z) => Math.abs(z.x - q.x - d) < 66)) ?? 60), q.floor)) : [])] });
+    beats.push({ name, x0, x1: x, ...b, petals: [...(b.petals ?? []), ...led.map((q) => ({ ...q, floor: q.floor - Math.max(0, ...(b.floors ?? []).filter((z) => z.soft && q.x > z.x0 - 14 && q.x < z.x1 + 14 && z.y > q.floor - 60).map((z) => q.floor - z.y)) }))], hearts: [...(b.hearts ?? []), ...(easy ? (b.flags ?? []).map((q) => f(q.x + ([60, -60, 95, -95, 130].find((d) => !(b.petals ?? []).some((z) => Math.abs(z.x - q.x - d) < 66)) ?? 60), q.floor)) : [])] });
   };
   /** a tune's leaves: from `first` past the lip, `dx` from one to the next, over the home note's leaf at `home` */
   const leaves = (at: (dx: number) => number, first: number, dx: readonly number[], notes: readonly number[], home: number) => {
@@ -92,8 +98,11 @@ export function build54(s: Setting): { layout: DirectLayout; marks: Marks54 } {
   const lip = (id: string, y: number) => { m.lips[id] = { x, y }; };
 
   /** Normal's real drop is Easy's soft bed, `deep` under the lip, with a vine back up to it */
-  const under = (at: (dx: number) => number, y: number, x0: number, x1: number, deep = 190): Partial<Beat> =>
-    easy ? { floors: [moss(at(x0), at(x1), y + deep)], climbs: [{ x: at(x0 + 24), top: y, bottom: y + deep }] } : {};
+  //   (`back`: whoever lands on a long bed SEES the way up: a row of petals from its far end, `back`, to the vine)
+  const under = (at: (dx: number) => number, y: number, x0: number, x1: number, deep = 190, back = 0): Partial<Beat> => {
+    if (easy && back) { let d = back - 150; for (; d > x0 + 110; d -= 155) led.push(petal(at(d), y + deep)); if (d + 155 > x0 + 170) led.push(petal(at(x0 + 24), y + deep, 80)); }
+    return easy ? { floors: [moss(at(x0), at(x1), y + deep)], climbs: [{ x: at(x0 + 24), top: y, bottom: y + deep }] } : {};
+  };
 
   // ── THE FIRST THIRD: everything met over a floor ──
   // 1 THE CARVING: read from the step over it (sideways its top letters are clear of the HUD there)
@@ -110,7 +119,6 @@ export function build54(s: Setting): { layout: DirectLayout; marks: Marks54 } {
     m.line = at(350);
     return {
       floors: [moss(at(0), at(500), 1100)], lianas: [{ x: at(188), top: 575, bottom: 985 }], silkLines: [{ x: m.line, top: 575, bottom: 985 }],
-      says: [{ x: at(0), text: LINES_54.bell, story: 'Dot', on: 'bell' }],
       petals: [petal(at(312), 1005, 110), petal(at(388), 1005, 110), petal(at(350), 1005, 180)],
     };
   });
@@ -125,7 +133,9 @@ export function build54(s: Setting): { layout: DirectLayout; marks: Marks54 } {
   // 2b THE FORK: the road itself dips and leads on under the bark; the bough over it ends at a green one. The shiny one hangs over the bough, nearer
   //    than the green: it only sets him down where he stood (in the gap itself it caught every short jump, and the way back up led to it again)
   beat('2b the fork', 460, (at) => ({
-    floors: [ground(at(0), at(130), 865), ground(at(130), at(460), 915), bough(at(110), at(620), 795)], flags: [f(at(60), 865)], shyOrchids: [f(at(290), 915)],
+    floors: [ground(at(0), at(130), 865), moss(at(130), at(236), 1120), ground(at(236), at(460), 915), bough(at(236), at(620), 795)], climbs: [{ x: at(154), top: 865, bottom: 1120 }], flags: [f(at(60), 865)], shyOrchids: [f(at(345), 915)],
+    // (the bell he brushed at the first silk: said here, where the voice is free. There the silk's and the soft's first lessons had its time, 0 plays of 8)
+    says: [{ x: at(200), text: LINES_54.bell, story: 'Dot', on: 'bell' }],
     petals: [petal(at(180), 795)],
   }));
   lip('fork', 915);
@@ -226,7 +236,7 @@ export function build54(s: Setting): { layout: DirectLayout; marks: Marks54 } {
   //   a vine at the web's side: at its top the way on was one step off into the drop, flown 12-22)
   lip('bell', CRUX);
   beat('8 ring the bell', 902, (at) => {
-    const y = CRUX, P = y - RISE, Q = P - 190, R = Q - RISE, R2 = R - 250, T = R2 - 48, W = 602, H = -60, OFF = 564, u = under(at, y, 0, 902, 110);
+    const y = CRUX, P = y - RISE, Q = P - 190, R = Q - RISE, R2 = R - 250, T = R2 - 48, W = 602, H = -60, OFF = 564, u = under(at, y, 0, 902, 110, 902);
     m.again = at(W + 150);
     m.lips.back = { x: at(W), y: Q };
     m.lips.home = { x: at(H), y: R2 };
@@ -255,29 +265,53 @@ export function build54(s: Setting): { layout: DirectLayout; marks: Marks54 } {
     const y = m.tower.T, u = under(at, y, 0, 485, 50);
     return { floors: u.floors, climbs: u.climbs, lianas: [{ x: at(332), top: y - 415, bottom: y - 20 }], flags: [f(at(-60), y)], petals: [petal(at(250), y, 110), petal(at(440), y, 110)] };
   });
-  beat('8b ring it again', 1554, (at) => {
+  beat('8b ring it again', 1390, (at) => {
     const y = m.tower.T + 15, b = 330, low = y + 75, top = low - APART;
-    const u = under(at, low, b + 210, b + 370, 50), u2 = under(at, low, b + 1060, b + 1224, 216);
+    const u = under(at, low, b + 210, b + 370, 50);
     m.third = at(b - 130);
     m.lips.stair = { x: at(b), y };
     m.secret = { x: at(b + 620), y: top };
     return {
-      floors: [ground(at(0), at(b), y), ground(at(b), at(b + 210), low - 45), ...(u.floors ?? []), ground(at(b + 370), at(b + 1060), low), ...(u2.floors ?? []), bough(at(b + 500), at(b + 750), top)],
+      floors: [ground(at(0), at(b), y), ground(at(b), at(b + 210), low - 45), ...(u.floors ?? []), ground(at(b + 370), at(b + 860), low), ground(at(b + 860), at(b + 1060), low + SONG.dip), bough(at(b + 500), at(b + 750), top)],
       silkLines: [{ id: 'third', x: m.third, top: y - 420, bottom: y - 105 }], pads: [{ id: 'stair', ring: { line: 'third' }, at: TUNE_54.stair.map((n, k) => ({ x: at(b + 66 + k * 122), y: y - 40 - k * 46, n })) }],
-      flags: [f(at(150), y), f(at(b + 900), low)], hearts: [f(at(b + 712), top)],
+      flags: [f(at(150), y), f(at(b + 1005), low + SONG.dip)], hearts: [f(at(b + 712), top)],
       petals: [...ring(m.secret.x, top), petal(at(1080), low)],
+    };
+  });
+
+  // 8c THE WHOLE SONG, the hardest place (the lead, 12-22): the first tune he learned and the start of its answer, over one drop, with a climb
+  //    between them: a narrow ledge with a flag, then two high steps over nothing. He hears each tune from bark before he walks it
+  //    (one step down to it first: the second tune would hang behind the plaque on an upright phone)
+  const songY = m.tower.T + 90 + SONG.dip;
+  lip('sing', songY);
+  // (the climb between them: each step its gap, its width and how far up, over nothing)
+  const climbW = SONG.steps.reduce((a, [g, w]) => a + g + w, 0), climbUp = SONG.steps.reduce((a, [, , up]) => a + up, 0);
+  const songW = SONG.w1 + SONG.ledge + climbW + SONG.w2 + SONG.end, songTop = songY - 2 * SONG.up - climbUp;
+  beat('8c the whole song', songW, (at) => {
+    const y = songY, steps: Floor[] = [bough(at(SONG.w1), at(SONG.w1 + SONG.ledge), y - SONG.up)];
+    for (const [g, w, up] of SONG.steps) { const p = steps[steps.length - 1]; steps.push(bough(p.x1 + g, p.x1 + g + w, p.y - up)); }
+    const last = steps[steps.length - 1], x3 = SONG.w1 + SONG.ledge + climbW;
+    m.lips.along = { x: last.x1, y: last.y };
+    // (Easy: a shallow bed under each tune, a vine at its near lip, and a soft stair for the climb, each step run on under the next)
+    //  (the second bed leads on by itself, over one soft dip, to the quiet bark: Easy's child who falls here walks home)
+    const u = under(at, y, 0, SONG.w1 + SONG.ledge + SONG.steps[0][0] + SONG.steps[0][1], 110, SONG.w1 + SONG.ledge + 30), v = under(at, last.y, x3 - SONG.steps[SONG.steps.length - 1][1], x3 + SONG.w2, 110), dip = under(at, last.y + 110, x3 + SONG.w2, songW, 170);
+    const stair: Floor[] = easy ? steps.slice(1).map((q, i) => moss(steps[i].x1, q.x1, Math.round((steps[i].y + q.y) / 2))) : [];
+    return {
+      floors: [...(u.floors ?? []), ...(v.floors ?? []), ...(dip.floors ?? []), ...stair, ...steps, bough(at(x3 + SONG.w2), at(songW), songTop)], climbs: [...(u.climbs ?? []), ...(v.climbs ?? []), ...(dip.climbs ?? [])],
+      pads: [{ id: 'sing', at: leaves(at, SONG.a0, SONG.a, TUNE_54.sing, y + HOME) }, { id: 'along', at: leaves(at, x3 + SONG.b0, SONG.b, TUNE_54.along, last.y + HOME) }],
+      flags: [f(at(SONG.w1 + 22), y - SONG.up)],
     };
   });
 
   // 9 QUIET BARK (the second rest): nothing at all but the spider; a vine up and out
   beat('9 quiet bark', 880, (at) => {
-    const y = m.tower.T + 140, top = y - 380;
+    const y = songTop + SONG.down, top = y - 200;
     m.bow = at(440);
     m.exit = { x: at(770), y: top };
     return {
       floors: [ground(at(0), at(640), y), ground(at(640), at(880), top)], bow: { x: m.bow, floor: y }, climbs: [{ x: at(616), top, bottom: y }],
       flags: [f(at(150), y)], says: [{ x: at(200), text: LINES_54.end, story: 'Dot', on: 'bow' }, { x: at(490), text: LINES_54.endPokey, story: 'Pokey', on: 'bow' }],
-      petals: [...up(at(616), y, 130, 230, 330), petal(at(710), top)],
+      petals: [...up(at(616), y, 130), petal(at(710), top)],
     };
   });
 

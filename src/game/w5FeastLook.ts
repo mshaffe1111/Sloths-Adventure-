@@ -66,7 +66,7 @@ export function farShown(row: FeastPlay['row'], v: FeastView): Array<{ t: FeastP
 }
 
 /** THE FAR TABLE: behind the whole stage, slow (FAR.par), solid and sunk toward the sky's colour (the picture's own: w5FeastArt.ts), so nobody jumps at it */
-export function drawFeastFar(ctx: CanvasRenderingContext2D, f: FeastPlay, v: FeastView): void { enlarging(ctx, () => layFar(ctx, f, v)); }
+export function drawFeastFar(ctx: CanvasRenderingContext2D, f: FeastPlay, v: FeastView): void { enlarging(ctx, () => { layFar(ctx, f, v); layWalls(ctx, f, v); }); }
 function layFar(ctx: CanvasRenderingContext2D, f: FeastPlay, v: FeastView): void {
   for (const { t, n, x, y0, w } of farShown(f.row, v)) {
     // (over a wide real drop its foot melts into the haze: the misted picture under, the whole one fading off it)
@@ -130,6 +130,27 @@ function drawCoats(ctx: CanvasRenderingContext2D, f: FeastPlay, v: FeastView) {
     }
   }
 }
+<<<<<<< HEAD
+=======
+/**
+ * A hollow's back wall, in shadow: what stands far off is never seen through a hole in the table. Drawn with the far things, BEFORE the engine's own
+ * ground: a wall is behind everything in its hollow, a bough he stands on first of all (laid with the cloths it was painted over 5-3's boughs,
+ * and he ran on nothing: the lead, 12-22)
+ */
+function layWalls(ctx: CanvasRenderingContext2D, f: FeastPlay, v: FeastView): void {
+  for (const c of f.row.cloths) {
+    const x0 = Math.max(c.x0, v.x0), x1 = Math.min(c.x1, v.x1), wall = x1 > x0 ? notchOf(c, f.row.cloths) : null;
+    if (!wall || wall.top >= v.y1) continue;
+    const y0 = Math.max(wall.top, v.y0), y1 = Math.min(c.y, v.y1);
+    if (y1 <= y0) continue;
+    face(ctx, wall.cake ? 'icingBody' : 'clothFace', wall.cake ? 0 : c.x0, wall.cake ? 0 : wall.top, x0, x1, y0, y1);
+    // (its shade falls from the lip down over the whole recess, whatever part of it is in view)
+    const sh = recessShade(), H = c.y - wall.top, W = c.x1 - c.x0;
+    if (sh) ctx.drawImage(sh, ((x0 - c.x0) / W) * sh.width, ((y0 - wall.top) / H) * sh.height, ((x1 - x0) / W) * sh.width, ((y1 - y0) / H) * sh.height, x0, y0, x1 - x0, y1 - y0);
+  }
+}
+
+>>>>>>> f1529bcc23e1d38cc98f9ad203e58922347d5630
 /** the ground the feast lays: tablecloth, cake, and the icing slopes (before every other piece) */
 export function drawFeastGround(ctx: CanvasRenderingContext2D, f: FeastPlay, v: FeastView): void { enlarging(ctx, () => layGround(ctx, f, v)); }
 function layGround(ctx: CanvasRenderingContext2D, f: FeastPlay, v: FeastView): void {
@@ -138,15 +159,6 @@ function layGround(ctx: CanvasRenderingContext2D, f: FeastPlay, v: FeastView): v
     const on = c.cake && f.row.icing.some((r) => r.pts[0].x === c.x1 && r.pts[0].y === c.y) ? 1 : 0;
     const x0 = Math.max(c.x0, v.x0), x1 = Math.min(c.x1 + on, v.x1);
     if (x1 <= x0) continue;
-    // (a notch's back wall, in shadow: what stands far off is never seen through a hole in the table)
-    const wall = notchOf(c, f.row.cloths);
-    if (wall && wall.top < v.y1) {
-      const y0 = Math.max(wall.top, v.y0), y1 = Math.min(c.y, v.y1);
-      face(ctx, wall.cake ? 'icingBody' : 'clothFace', wall.cake ? 0 : c.x0, wall.cake ? 0 : wall.top, x0, x1, y0, y1);
-      // (its shade falls from the lip down over the whole recess, whatever part of it is in view)
-      const sh = recessShade(), H = c.y - wall.top, W = c.x1 - c.x0;
-      if (sh && y1 > y0) ctx.drawImage(sh, ((x0 - c.x0) / W) * sh.width, ((y0 - wall.top) / H) * sh.height, ((x1 - x0) / W) * sh.width, ((y1 - y0) / H) * sh.height, x0, y0, x1 - x0, y1 - y0);
-    }
     if (c.y > v.y1) continue;
     // (cake lies in one set of layers the whole stage over, so a cliff and the slope off it are one cake)
     face(ctx, c.cake ? 'icingBody' : 'clothFace', c.cake ? 0 : c.x0, c.cake ? 0 : c.y, x0, x1, Math.max(c.y, v.y0), Math.min(c.bottom, v.y1));
