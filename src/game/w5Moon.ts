@@ -41,9 +41,9 @@ export const MOON5_STEP = {
 
 /** what a careful child needs (moonHolds): how long he takes to see the change, and to run to the edge and be off (s), how far he hops (edge to edge, px) and how high, how far
  *  down a landing may be, and how long the place he hops to must still stand after his own has gone (s). And of a run of timed steps he crosses
- *  without stopping (crossShare): each hop, landing to landing, and the first with its run-up (s), how long a step must be there before and
+ *  without stopping (crossShare): each hop, landing to landing, for a child who takes his time and for a quick one (0.6 to 0.7 s, DIRECT-59), and the first with its run-up (s), how long a step must be there before and
  *  after he comes to it (s), and the least share of a breath in which he may set off. Bark this long (px) between two steps is a rest: the run ends on it */
-export const MOON5_CHILD = { see: 0.4, go: 0.3, hop: 110, up: 62, down: 170, after: 1.0, beat: 0.78, first: 0.75, before: 0.2, stay: 0.5, share: 0.15, rest: 80 } as const;
+export const MOON5_CHILD = { see: 0.4, go: 0.3, hop: 110, up: 62, down: 170, after: 1.0, beat: 0.78, quick: 0.6, first: 0.75, before: 0.2, stay: 0.5, share: 0.15, rest: 80 } as const;
 
 /** how large a breathing flower may be painted (1: 186 x 210 px open). Past `most` its painting goes soft at 2x */
 export const MOON5_SIZE = { least: 0.8, most: 1.5 } as const;
@@ -60,6 +60,8 @@ export const DARK5 = {
 export const FOLLOW5 = {
   /** how far ahead of his middle the light goes while he walks (px), and how fast its edge comes up from behind (px/s; his run is 285) */
   ahead: 300, speed: 430,
+  /** he has come to it this near its foot (px): the card he came with closes */
+  meet: 260,
   /** slower than this away from it (px/s) is not walking on */
   walk: 25,
   /** a step this near him opens whatever the light is doing: he is never over a step that is not there (px) */
@@ -125,10 +127,13 @@ export interface MoonRow {
   dark?: true;
   /** the great flower whose light follows him on (one a level) */
   follow?: true;
+  /** she waited here (the great flower's dress): `worn` the middle of the patch her feet wore bare before it, `strand` where a root stands with
+   *  one grey thread of silk caught on it, small, for a child to find. Said by no line, needed by nothing */
+  waited?: { worn?: number; strand?: number };
 }
 export interface MoonStep { x: number; y: number; w: number; only?: 'light' | 'shade'; petal?: number; bark?: number }
 /** a laid flower: its row with its pool and its steps' platforms (by id) */
-export interface Moon { x: number; y: number; phase: number; pool: { x0: number; x1: number }; steps: MoonStep[]; size?: number; dark?: true; follow?: true }
+export interface Moon { x: number; y: number; phase: number; pool: { x0: number; x1: number }; steps: MoonStep[]; size?: number; dark?: true; follow?: true; waited?: { worn?: number; strand?: number } }
 
 /** lay the rows: each step's platforms (drawn by the piece, art 'kit'), as they stand when the breath starts */
 export function layMoons(rows: readonly MoonRow[], platforms: Platform[], nextId: () => number, s: Setting): Moon[] {
@@ -149,7 +154,7 @@ export function layMoons(rows: readonly MoonRow[], platforms: Platform[], nextId
       return out;
     });
     const pool = r.pool ?? { x0: Math.min(...steps.map((q) => q.x - q.w / 2)) - 70, x1: Math.max(...steps.map((q) => q.x + q.w / 2)) + 70 };
-    return { x: r.x, y: r.floor, phase: r.phase ?? 0, pool, steps, ...(r.size !== undefined && r.size !== 1 ? { size: r.size } : {}), ...(r.dark ? { dark: true as const } : {}), ...(r.follow ? { follow: true as const } : {}) };
+    return { x: r.x, y: r.floor, phase: r.phase ?? 0, pool, steps, ...(r.size !== undefined && r.size !== 1 ? { size: r.size } : {}), ...(r.dark ? { dark: true as const } : {}), ...(r.follow ? { follow: true as const } : {}), ...(r.waited ? { waited: r.waited } : {}) };
   });
 }
 
@@ -200,7 +205,8 @@ export function crossShare(run: ReadonlyArray<{ st: MoonStep; phase: number }>, 
   let ok = 0;
   for (let i = 0; i < N; i++) {
     let all = true;
-    for (let j = 0; j < run.length && all; j++) for (let u = -C.before; u <= C.stay + 1e-9 && all; u += 0.05) all = stepThere(run[j].st, run[j].phase, i * 0.05 + C.first + j * C.beat + u, s);
+    // (a moment counts only when it carries the slow child, the quick one and the one between them across)
+    for (const beat of run.length > 1 ? [C.quick, (C.quick + C.beat) / 2, C.beat] : [C.beat]) for (let j = 0; j < run.length && all; j++) for (let u = -C.before; u <= C.stay + 1e-9 && all; u += 0.05) all = stepThere(run[j].st, run[j].phase, i * 0.05 + C.first + j * beat + u, s);
     if (all) ok++;
   }
   return ok / N;
@@ -250,6 +256,16 @@ export function moonFaults(moons: readonly Moon[], platforms: readonly Floorish[
       const hit = platforms.find((p) => !own.has(p.id) && !p.broken && p.x < x1 && p.x + p.width > x0 && p.y < q.y + MOON5_STEP.thin && p.y + p.height > top - 96);
       if (hit) out.push(`${at}: its step at ${q.x} is inside or under another piece (the platform at ${hit.x},${hit.y}): no room to stand`);
     }
+  }
+  // (she waited: on the great flower's own floor, off its way out, and the strand apart from the patch: found, not shown)
+  for (const m of moons) {
+    if (!m.waited) continue;
+    const { worn, strand } = m.waited, at = `the great flower at ${m.x}`;
+    if (!m.follow) { out.push(`the moonflower at ${m.x}: she waited only at the great flower`); continue; }
+    const on = (x: number, half: number) => floors.some((f) => !f.soft && Math.abs(f.y - m.y) < 1 && x - half >= f.x && x + half <= f.x + f.width);
+    if (worn !== undefined && (!on(worn, 100) || Math.abs(worn - m.x) > 300)) out.push(`${at}: the worn patch at ${worn} is not on its floor before it (within 300 px, 100 px of floor each side)`);
+    if (strand !== undefined && !on(strand, 45)) out.push(`${at}: the root with the strand at ${strand} is not on its floor`);
+    if (worn !== undefined && strand !== undefined && Math.abs(worn - strand) < 160) out.push(`${at}: the strand is under 160 px from the worn patch: it is to be found`);
   }
   const steps = moons.flatMap((m) => m.steps.map((q) => ({ q, m })));
   steps.forEach(({ q, m }, i) => {
@@ -327,7 +343,7 @@ export const flickerGone = (n: number): number => DARK5.come + DARK5.face + n * 
 export const MOON_MOMENT = { gone: 'moon:light-gone' } as const;
 export const moonMomentNames = (beats: ReadonlyArray<{ moons?: readonly MoonRow[] }>): string[] => (beats.some((b) => b.moons?.some((m) => m.dark)) ? [MOON_MOMENT.gone] : []);
 /** a great flower's light: the edge it has reached (world x), and when each step opened (the piece's clock; -1 not yet) */
-export interface FollowState { front: number; opened: number[]; walking: boolean }
+export interface FollowState { front: number; opened: number[]; walking: boolean; /** he is out on its steps: from the first one's near edge to the last one's far edge, walking or not */ out: boolean; /** he has come to the flower */ met: boolean }
 
 export interface MoonHost {
   player: PlayerState;
@@ -339,6 +355,8 @@ export interface MoonHost {
   sfx(kind: 'ring' | 'free'): void;
   /** a moment of play a story line can wait on (lay.ts Say.on) */
   moment?(id: string): void;
+  /** take down whatever card is up */
+  closeCards?(): void;
 }
 
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
@@ -367,9 +385,13 @@ export class W5Moon {
       if (under.length) this.ground.set(q, Math.min(...under));
     }
     this.dark = moons.map((m) => (m.dark ? { t: -1, lit: 0 } : null));
-    this.follow = moons.map((m) => (m.follow ? { front: m.x, opened: m.steps.map(() => -1), walking: false } : null));
+    this.follow = moons.map((m) => (m.follow ? { front: m.x, opened: m.steps.map(() => -1), walking: false, out: false, met: false } : null));
   }
 
+  /** he is out on the great flower's steps: no card, no tip, nothing popping up */
+  get quiet(): boolean {
+    return this.follow.some((f) => !!f?.out);
+  }
   get setting(): Setting {
     return this.easy ? 'easy' : 'normal';
   }
@@ -541,6 +563,12 @@ export class W5Moon {
     const p = h.player, dir = followDir(m), F = FOLLOW5;
     const past = (p.x - m.x) * dir;
     f.walking = past > 0 && p.vx * dir > F.walk && p.facing === dir;
+    // (THE QUIET: out on the steps nothing is said and nothing pops up, w5Play.ts; and what was still up as he came to the flower is closed)
+    const xs = m.steps.map((q) => (q.x - m.x) * dir), half = m.steps[0].w / 2, at = m.steps.reduce((a, q) => (Math.abs(q.x - p.x) < Math.abs(a.x - p.x) ? q : a)), near = Math.abs(p.y - at.y) < 200;
+    const out = near && past > Math.min(...xs) - half && past < Math.max(...xs) + half;
+    if ((out && !f.out) || (!f.met && Math.abs(past) < F.meet && Math.abs(p.y - m.y) < 200)) h.closeCards?.();
+    f.out = out;
+    if (Math.abs(past) < F.meet) f.met = true;
     // (its edge comes up from behind him and goes on ahead of his feet, only while he walks away; it never goes back)
     if (f.walking) f.front += dir * Math.min(Math.max(0, (p.x + dir * F.ahead - f.front) * dir), F.speed * dt);
     m.steps.forEach((q, i) => {

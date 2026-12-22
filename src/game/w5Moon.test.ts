@@ -186,6 +186,13 @@ test('the maker refuses a bad row: each fault, planted', () => {
   };
   assert.equal(on({}), '');
   assert.match(on({ x: 900 }), /under 240/);
+  // (she waited: the worn patch before the flower, the strand a way off, both on its floor)
+  const her = (waited: { worn?: number; strand?: number }) => lay([{ x: 600, floor: F, follow: true, waited, steps: Array.from({ length: 5 }, (_, i) => ({ x: 1050 + i * 100, y: F, w: 100 })) }], [1000, 1500]);
+  assert.equal(her({ worn: 720, strand: 390 }), '');
+  assert.match(her({ worn: 950 }), /worn patch at 950 is not on its floor before it/);
+  assert.match(her({ strand: 990 }), /strand at 990 is not on its floor/);
+  assert.match(her({ worn: 720, strand: 640 }), /it is to be found/);
+  assert.match(lay([{ x: 500, floor: F, waited: { worn: 600 }, steps: steps('bbb') }]), /she waited only at the great flower/);
   assert.match(on({ w: 80 }), /they touch/);
   assert.match(on({ up: 20 }), /never hops/);
   assert.match(on({}, [1000, 1700]), /its last step meets no floor/);
@@ -315,6 +322,39 @@ test("a line may wait on the small light gone: said then and not before; refused
     assert.ok(said(), 'and then it is');
   });
   assert.throws(() => onToy(MOON_TOY, (s) => with_(moonToyLayout(s)), 'normal', () => 0), /moon:light-gone/);
+});
+
+test('THE QUIET: from his first step off the lip to the last step every card is held and nothing pops up, standing or walking; what is up closes as he steps off and as he comes to the flower; after it they are free. PLANTED, no quiet, RED', () => {
+  const L = (s: Setting) => { const l = walkOnToyLayout(s); l.beats[1].says = [{ x: WALKON_ROW.great - 420, text: 'A story card.', story: 'Dot' }, { x: WALKON_ROW.lip + 400, text: 'A tip on the way.' }]; return l; };
+  const flown = (quiet: boolean) => onToy(WALKON_TOY, L, 'normal', (sim, w5) => {
+    if (!quiet) Object.defineProperty(w5, 'quiet', { value: false });
+    const e = sim.e as unknown as { guideView(o: object): { storyPanel?: boolean }; addFloatingText(t: string, x: number, y: number, c: string): void; floatingTexts: Array<{ text: string }>; callbacks: { onGuide?: (t: string, s: number, ...r: unknown[]) => void } };
+    // (the engine's own: RealPlay leaves the pop-ups out)
+    const pop = (x: number) => (Object.getPrototypeOf(sim.e) as typeof e).addFloatingText.call(sim.e, '+100', x, 700, '#fff');
+    const closed: number[] = [], on = e.callbacks.onGuide!.bind(e.callbacks);
+    e.callbacks.onGuide = (t, s, ...r) => { if (t === '') closed.push(sim.p.x); on(t, s, ...r); };
+    const T = WALKON_ROW, end = T.lip + T.step.n * T.step.w;
+    let held = 0, free = 0, pops = 0, off = 0;
+    const look = () => {
+      const x = sim.p.x, out = x > T.lip + 12 && x < end - 12, v = !!e.guideView({}).storyPanel;
+      if (out) { if (v) held++; else free++; pop(x); if (e.floatingTexts.some((q) => q.text === '+100')) pops++; } else if (v && (x < T.lip - 12 || x > end + 12)) off++;
+    };
+    sim.stand(T.great - 500, 900);
+    // (he walks in, on, stops half way for two seconds, and walks on to the far side)
+    for (let k = 0; k < 900 && sim.p.x < T.lip + 600; k++) { sim.frame({ right: true }); look(); }
+    run(sim, 2, () => ({}), look);
+    for (let k = 0; k < 900 && sim.p.x < end + 80; k++) { sim.frame({ right: true }); look(); }
+    pop(sim.p.x);
+    return { held, free, pops, off, closed, after: e.floatingTexts.some((q) => q.text === '+100'), said: sim.said.map((q) => q.text) };
+  });
+  const a = flown(true), T = WALKON_ROW;
+
+  assert.ok(a.held > 100 && a.free === 0 && a.pops === 0 && a.off === 0, JSON.stringify(a));
+  assert.ok(a.closed.some((x) => Math.abs(x - (T.great - FOLLOW5.meet)) < 20), `closed as he comes to the flower (${a.closed})`);
+  assert.ok(a.closed.some((x) => Math.abs(x - T.lip) < 20), `and as he steps off the lip (${a.closed})`);
+  assert.ok(a.after && a.said.includes('A story card.'), 'free again on the far side');
+  const b = flown(false);
+  assert.ok(b.free > 100 && b.pops > 0, 'PLANTED: no quiet, cards and pops are free');
 });
 
 test('PLANTED: the walk on with its light held back (no reach ahead, no sure step): he runs into the dark and falls, RED', () => {
