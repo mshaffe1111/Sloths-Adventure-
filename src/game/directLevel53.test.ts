@@ -28,6 +28,10 @@ const SETTINGS: Setting[] = ['normal', 'easy'];
 const cfg = () => ({ ...generateAllLevels().find((l) => l.id === '5-3')!, unlocked: true });
 const L = (s: Setting): DirectLayout => LEVEL_53.layouts[0][s];
 const all = <K extends keyof Beat>(s: Setting, k: K) => L(s).beats.flatMap((b) => (b[k] as unknown[] | undefined) ?? []) as NonNullable<Beat[K]> extends Array<infer T> ? T[] : never;
+/** the ground: tablecloth and cake (a beat's `cloths` holds 5-6's long cloths too, by another shape: lay.ts Beat.cloths) */
+type Cloth = { x0: number; x1: number; y: number; cake?: true };
+const groundOf = (b: Beat): Cloth[] => (b.cloths ?? []).flatMap((c) => ('y' in c ? [c] : []));
+const cloths = (s: Setting): Cloth[] => L(s).beats.flatMap(groundOf);
 const beat = (s: Setting, name: string): Beat => { const b = L(s).beats.find((q) => q.name.startsWith(name)); assert.ok(b, `no beat '${name}'`); return b; };
 const played = <T>(s: Setting, f: () => T): T => { setDifficulty(s); try { return f(); } finally { setDifficulty('normal'); } };
 
@@ -87,7 +91,7 @@ test("the design's order; a sniff before each new thing and none on the platter;
     assert.equal(j[0].n, 2, 'the first bridge is the shortest');
     // (the turn, twice: the second ledge is the first cliff's top, and the second cliff the highest cake on the way there)
     assert.equal(d[1].y, d[0].cliff);
-    assert.ok(d[1].x0 - d[0].x1 <= 500 && d[1].cliff < d[0].cliff && d[1].cliff === Math.min(...all(s, 'cloths').filter((z) => z.x0 <= d[1].x1).map((z) => z.y)), s);
+    assert.ok(d[1].x0 - d[0].x1 <= 500 && d[1].cliff < d[0].cliff && d[1].cliff === Math.min(...cloths(s).filter((z) => z.x0 <= d[1].x1).map((z) => z.y)), s);
   }
 });
 
@@ -142,7 +146,7 @@ test('the turn cannot be skipped: with the cookie and the jelly gone, no jump, s
 
 /** the drops with nothing under them: every hole in the ground (cloths, cake, slides), left to right */
 function holes(s: Setting, runs = false): Array<{ x0: number; x1: number }> {
-  const ground = [...all(s, 'cloths'), ...all(s, 'floors').filter((q) => !q.thin), ...all(s, 'icing').map((m) => ({ x0: m.pts[0].x, x1: m.pts[m.pts.length - 1].x }))].sort((a, b) => a.x0 - b.x0);
+  const ground = [...cloths(s), ...all(s, 'floors').filter((q) => !q.thin), ...all(s, 'icing').map((m) => ({ x0: m.pts[0].x, x1: m.pts[m.pts.length - 1].x }))].sort((a, b) => a.x0 - b.x0);
   const out: Array<{ x0: number; x1: number }> = [];
   let x = 0;
   for (const q of ground) { if (q.x0 > x) out.push({ x0: x, x1: q.x0 }); x = Math.max(x, q.x1); }
@@ -163,7 +167,7 @@ test('harder as it goes (the lead, 12-22): Normal has no real drop in the first 
 });
 
 test("every drop's far side stands level with the near one or over it (one lying lower reads as a step down: he walks off it)", () => {
-  const tops = [...all('normal', 'cloths'), ...all('normal', 'floors').filter((q) => !q.thin)];
+  const tops = [...cloths('normal'), ...all('normal', 'floors').filter((q) => !q.thin)];
   const near = (x: number, side: 'x0' | 'x1') => Math.min(...tops.filter((q) => Math.abs(q[side] - x) < 1).map((q) => q.y));
   const shell = (x: number) => all('normal', 'beetles').some((b) => Math.abs(b.x - x) <= 66); // (a shell on its own cake: he stands 64 px over it)
   for (const h of holes('normal')) {
@@ -177,10 +181,10 @@ test('a place, not a corridor: no floor longer than 900 px without a second road
   for (const s of SETTINGS) {
     const two = L(s).beats.filter((b) => (b.floors ?? []).some((q) => q.thin) || /four cookies|on the way|cookies over jelly/.test(b.name));
     assert.ok(two.length >= 4, `${s}: ${two.length} places with two roads`);
-    for (const b of L(s).beats.filter((q) => !two.includes(q))) for (const c of b.cloths ?? []) assert.ok(c.x1 - c.x0 <= 900, `${s}: ${b.name}: ${c.x1 - c.x0} px on one height`);
+    for (const b of L(s).beats.filter((q) => !two.includes(q))) for (const c of groundOf(b)) assert.ok(c.x1 - c.x0 <= 900, `${s}: ${b.name}: ${c.x1 - c.x0} px on one height`);
     const f = all(s, 'finds');
     assert.deepEqual(f.map((q) => q.id), ['w5_snail']);
-    assert.ok(beat(s, '2d').cloths!.some((c) => c.y === f[0].floor) && beat(s, '2d').cubes!.length === 3, `${s}: not on the flat by the sugar`);
+    assert.ok(groundOf(beat(s, '2d')).some((c) => c.y === f[0].floor) && beat(s, '2d').cubes!.length === 3, `${s}: not on the flat by the sugar`);
   }
   assert.equal(findForStage(5, 3)?.id, 'w5_snail');
   assert.equal(findForStage(5, 9), null);
