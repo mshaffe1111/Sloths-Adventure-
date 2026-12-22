@@ -1,9 +1,9 @@
 # ENG-LAIRDRAW: report
 
-**State, 12-22: STOPPED on the lead's order (the week's usage is nearly gone). Everything I have is pushed on `t-eng-lairdraw`.**
-5-8's frame is cured in part: sideways 1.48 to 1.22 times 4-3 at the middle place, upright 1.30 to 1.23. The bar is 1.2: **NOT met yet, by a little.**
+**State, 12-22, evening: 5-8's frame is DONE. Hash `e73124f92e969a2ac867d4e959b82315a185a767`** (one commit of mine on J6.1 `d314d640e` with ENG-LIGHT's `953fa9228` merged in, whose stamp it uses). Given to ENG-W5JOIN.
+This branch's tip only carries that commit and this report: **do not merge the tip**, the files of line A in it are J6.1's.
 
-**Next step, exactly:** on J6 `edf699622ed17a8c368023d8de3fe1a5b0123ff6` run `git am` with `patches/5-8-frame-on-J6-edf699622.patch`, bring in ENG-W5G's `cd8fe50b1c45fc53d48f068139ce207021930299` (it clashes in one line of `w5LightLook.ts` staySky: their `drawOpen` for the whole picture, my bands for the parts), then cut the empty corners off the flower's glow (`w5MoonLook.ts` glows) and run `scripts/ratio2.mjs` again.
+**Next step:** nothing open on 5-8. Next in the list under Owed is 5-9's shrunk pictures (3).
 
 ## What changed, by hash
 | Hash | What | State |
@@ -13,12 +13,19 @@
 | e41333b3d | the last two stages' animals stay, the rest go | in; proof owed, below |
 | 4334504db | World 5's light: fewer full-screen pictures | in line A |
 | f307c9e29 | the Seamstress in 5-4 | accepted by the lead |
-| a patch, `patches/5-8-frame-on-J6-edf699622.patch` | 5-8's frame: `w5MoonLook.ts` (put, glows, allNight), `w5LightLook.ts` (skyBands, staySky) | NOT ready to join: checks owed |
+| e73124f92 | 5-8's frame: `w5MoonLook.ts` (shine, put, the dark ahead), `w5MoonStamp.test.ts` | given to ENG-W5JOIN |
 
-## 5-8, measured (`logs/frame/r3-*.json`, 6 places, flowers fully open where there are any, a fixed job timed beside each frame)
-- Sideways, middle place 1.48 to 1.22; worst x 11520, 1.34 (4-3's own worst: 1.44). Upright 1.30 to 1.23; worst x 11520, 1.47 (4-3's own: 1.53).
-- The picture, sideways, 7 moments (opening, open, closing): at most 10 of 255 where nothing moves by itself; at x 11520 the picture differs from itself by 38 to 40, so there the sheet decides. `stills/frame/5-8-before-after.jpg`: I see no difference. Upright pictures NOT compared.
-- Tests: tsc clean, generality PASS, w5LightOnce 4 of 4, w5Moon 19 of 19, moonRow 7 of 8 ("PLANTED: MOON_SKILL.walk off", red on edf699622 without mine).
+## 5-8 against 4-3 (bar 1.2)
+| | Before (J6.1) | After | 4-3 itself |
+|---|---|---|---|
+| Sideways, the whole stage walked | 1.38 | **1.03** | 1.00 |
+| Upright, the whole stage walked | 1.24 | **0.84** | 1.00 |
+| Sideways, standing at 6 places, flowers open: middle / worst | | **0.87 / 0.98** | 1.00 / 1.37 |
+| Upright, 8 places, two of them opening: middle / worst | | **0.86 / 1.16** | 1.00 / 1.57 |
+- Walked: every 8th moving frame's drawing written down and played back, best of 4, beside a fixed job (`scripts/walk3.mjs`, `logs/frame/walk/`). It leaves out the game's own thinking. While the camera changes zoom (about a fifth of the frames sideways, two fifths upright) a stamp cannot be kept: 1.17 sideways, 1.06 upright there.
+- The look, old and new flowers on the same frozen frame, 13 of them, both ways up, opening, open and closing: at most 11 of 255 where nothing moves by itself, but for one upright place (x 25343, 31 of 255 on a few hundred scattered pixels of outlines). `stills/frame/5-8-J6.1-*.jpg`: I see no difference. ENG-LIGHT's own part of the look is theirs, not compared here.
+- Memory upright, coming from 5-6 and 5-7: 5-8 holds 594 MB, 578 without mine (ceiling 650).
+- Gates: tsc, generality, drawcheck 5-1, 5-4, 5-7, 5-8, clipcheck (83 known) PASS. 63 of 71 touched test files pass; the other 8 are red on J6.1 alone under the same names (5-5's). New test 5 of 5, its 8 planted faults red. ENG-LIGHT's stamp is covered by the same runs.
 
 ## J6 edf699622, all five stages (`logs/frame/J6-table.txt`, stills in `stills/frame/`)
 Middle place against 4-3, sideways / upright: 5-5 1.14 / 1.06, 5-6 1.06 / 0.83, 5-7 1.62 / 1.63, 5-8 1.75 / 1.28, 5-9 0.96 / 1.05. (That run had no fixed job beside it; the machine drifts, so 5-8's "before" reads 1.48 to 1.57 in the better runs.)
@@ -27,8 +34,7 @@ Middle place against 4-3, sideways / upright: 5-5 1.14 / 1.06, 5-6 1.06 / 0.83, 
 - This machine paints in software. No phone was timed.
 
 ## Owed
-0. The patch is not a commit you can fetch: this branch stands on line A, and merging J6 into it clashes in 18 files, most of them other people's levels. I did not settle those. It applies cleanly on edf699622.
-1. 5-8: under 1.2; a test for skyBands and one for glows, each with its planted fault; drawcheck, clipcheck, the full touched-test bar; upright pictures.
+1. (5-8: done, above)
 2. ENG-W5G's cd8fe50b1 (5-7's tree): READ, not measured by me. Their own numbers are 10.8 to 13.8 ms upright against 4-3's 8.5 to 9.6.
 3. 5-9 sideways x 6715: pictures drawn shrunk 36.75 a frame, limit 32. Not started. Mostly `drawBranchArt` (`protoArt.ts:996`, the 598 x 180 bough on 30 px ledges): bake a copy near its shown size. Ask ENG-STEPFOOT first, they are in that file. DIRECT-59 and ENG-W5JOIN wait for the hash.
 4. Toy 5-49 sideways, the same count comes and goes with the steam particles (`drawFx`): a smaller cut for small ones. Not started.
@@ -39,6 +45,8 @@ Middle place against 4-3, sideways / upright: 5-5 1.14 / 1.06, 5-6 1.06 / 0.83, 
 `engine.ts:1387` and App.tsx both set `window.__engine`; `w5Backdrop.ts` names 5-4's set by its number; stageSheets loads every genFoe for an unknown stage.
 
 ## Learned
+- Standing still flattered the first number: the same build read 0.87 standing and 1.03 walked. Measure in motion, over the whole stage, before saying it passes.
+- One walk of plain frame times says nothing here: 4-3 varied threefold against itself.
 - A cost in ms drifts by up to half on this machine. Time a fixed job beside each frame and compare in that (`ratio2.mjs`), and throw the first place away.
 - A small picture enlarged on the game's canvas pays for 'high' smoothing. Soft lights look the same on 'low'.
 - A still taken after a replay with nothing drawn is black: draw the frame again first.
