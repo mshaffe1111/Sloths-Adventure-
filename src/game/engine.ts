@@ -141,6 +141,7 @@ import { drawGlowworm, drawThornVine, drawW3Decor, drawW3Fern, drawW3Piece, GLOW
 import { inReach, VINE, vinePeriod, vinePhase, vineSees } from './thornVine.ts';
 import { drawAbyss, drawLandingShadow, MIST_LOOK, W4Play } from './w4Play.ts';
 import { cardScale, W5Play } from './w5Play.ts';
+import { SNIFF } from './w5Feast.ts'; // (ENG-W5D)
 import { CastPlay, groundUnder, type CastHero } from './castPlay.ts';
 import { WantPlay, landsOn, wantMoments } from './wantPlay.ts';
 import { calmedLineUp, drawWantBody, drawWantsBack, drawWantsFront, wantBox, wantKeepOuts } from './wantArt.ts';
@@ -3337,7 +3338,7 @@ export class GameEngine {
           if (plat.type !== 'bouncy' || plat.broken) continue;
           if (p.x + 12 > plat.x && p.x - 12 < plat.x + plat.width && p.y > plat.y && p.y <= plat.y + plat.height + 8 && p.vy >= -100) {
             p.y = plat.y;
-            this.bounceOff();
+            this.bounceOff(plat);
             break;
           }
         }
@@ -3436,7 +3437,7 @@ export class GameEngine {
         // Bouncy mushroom: it always throws him (a jump pressed just before landing on it is used up by the bounce, never a weaker jump)
         if (plat.type === 'bouncy') {
           this.jumpBufferTimer = 0;
-          this.bounceOff();
+          this.bounceOff(plat);
         } else if (this.jumpBufferTimer > 0) {
           // Jump Buffering: a jump tapped just before landing leaves now, the same jump as one pressed standing here (webs, spores)
           this.groundJump();
@@ -6665,9 +6666,10 @@ export class GameEngine {
   }
 
   /** Lose a life and respawn at the last checkpoint, or end the run when none are left. */
-  private bounceOff() {
+  private bounceOff(plat: Platform) {
     const p = this.player;
-    p.vy = -PHYS.bounceV;
+    // (ENG-W5D: a swelling jelly, or one heaving with a broken cookie, throws higher: w5Feast.ts thrown)
+    p.vy = -PHYS.bounceV * (this.w5?.feast?.thrown(plat.id, p.x) ?? 1);
     recorder.moveOnce('bounce', p.x);
     this.launched = true;
     p.grounded = false;
@@ -8613,6 +8615,9 @@ export class GameEngine {
     //  takes or wherever she was. She is in the card's own picture, as the chapter drew her: ENG-42A P11, 4-84 'fall', where she flew
     //  ahead of him and the card came up over her. Her words come from her place, and she says none in a hold)
     if (this.panelHold) { out.light.on = true; out.light.held = true; }
+    // (ENG-W5D: while she tugs him off a cake the feast draws her at his back, w5FeastLook.ts: no second Dot)
+    const sniff = this.w5?.feast?.sniffing;
+    if (sniff && sniff.t > 0.2) Object.assign(out.light, { on: true, held: true, x: this.player.x - sniff.dir * 34, y: this.player.y - 52 });
     // (3-5's lanterns: Dot will not come into the dark, she waits at the last lantern behind him, by the hum's own place rule)
     if (!out.light.on && this.lanternLit.length) {
       const at = placeOf(this.lanternLit, this.player.x, this.mode.travel === 'left' ? -1 : 1);
@@ -9319,7 +9324,7 @@ export class GameEngine {
     // the bounce mushrooms wear the gold rim too (they sit in the scenery's colours): about the painted cap itself, and none while the
     // cap is not in (a rim over nothing read as an empty pickup ring, F12: bounceArt.ts bounceAuraBox)
     for (const pl of this.platforms) {
-      if (pl.type !== 'bouncy' || pl.broken) continue;
+      if (pl.type !== 'bouncy' || pl.broken || pl.art) continue; // (ENG-W5D: one with its own art wears no cap's rim)
       if (pl.x + pl.width < this.camera.x - 60 || pl.x > this.camera.x + this.camera.viewportWidth + 60) continue;
       const box = bounceAuraBox(pl, world.id);
       if (!box) continue;
@@ -9740,9 +9745,12 @@ export class GameEngine {
     const drawOff = (this.mc ? this.meecaOff : this.wallOff) + (this.w5?.wobble(this.gameTime) ?? 0) + vs.x;
     const drawDy = vs.y + (this.w5?.drawSink ?? 0);
     const shiftOff = Math.abs(drawOff) > 0.3 || Math.abs(drawDy) > 0.3;
-    if (shiftOff) {
+    // (ENG-W5D: sniffing a cake he leans in about his feet)
+    const leanIn = this.w5?.feast?.sniffing, shift = shiftOff || !!leanIn;
+    if (shift) {
       ctx.save();
       ctx.translate(drawOff, drawDy);
+      if (leanIn) { ctx.translate(this.player.x, this.player.y); ctx.rotate(leanIn.dir * leanIn.lean * SNIFF.tilt); ctx.translate(-this.player.x, -this.player.y); }
     }
     // carrying, throwing or setting down: Matt's carry poses (puzzlePlay.ts drawPokey)
     // (Meeca's stage: her own sheet draws her carrying, in the chair and on the silk: meecaArt.ts meecaPose)
@@ -9776,7 +9784,7 @@ export class GameEngine {
       if (this.quality === 0 && polishTier() === 0 && !pskip('lit')) drawLit(ctx, rig, dpr * this.zoom, hp.x, hp.y, (c) => drawHeroSloth(c, hp, this.gameTime));
       else drawHeroSloth(ctx, hp, this.gameTime);
     } else if (!kitPose) drawHeroSloth(ctx, this.player, this.gameTime);
-    if (shiftOff) ctx.restore();
+    if (shift) ctx.restore();
     this.kit?.drawFront(ctx, this.player, kitPose);
     this.drawCalmWater(ctx, true);
     heroClipsLive(false);
@@ -11651,7 +11659,10 @@ export class GameEngine {
     const poke = inp.punchPressed || inp.jumpPressed || inp.kickPressed;
     this.w5Poke = poke && !this.w5PokeWas;
     this.w5PokeWas = poke;
-    if (!this.w5!.held) return;
+    // (ENG-W5D: sniffing a cake he is held a moment; a Jump ends it there and then, and is his)
+    const feast = this.w5!.feast;
+    if (feast?.held && inp.jumpPressed) feast.breakOff();
+    if (!this.w5!.held && !feast?.held) return;
     Object.assign(inp, { left: false, right: false, up: false, down: false, jumpPressed: false, jumpHeld: false, punchPressed: false, kickPressed: false, megaPunchPressed: false });
     this.jumpBufferTimer = 0;
     this.upIntent = 0;

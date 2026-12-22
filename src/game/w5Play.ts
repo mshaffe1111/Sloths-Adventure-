@@ -35,6 +35,11 @@ import { W5_FRAMES } from './w5PropsData.ts';
 import { drawAura } from './readable.ts';
 import type { Collectible, Enemy, Platform, PlayerState as Player, Vine } from './types.ts';
 import { FONT_UI } from './fonts.ts';
+// (ENG-W5D: the feast at bug size)
+import { FeastPlay } from './w5Feast.ts';
+import { drawFeastBack, drawFeastFar, drawFeastGround, warmFeast } from './w5FeastLook.ts';
+import { viewRect } from './artKit.ts';
+const feastView = { x0: 0, x1: 0, y0: 0, y1: 0 };
 
 /** what the engine lends World 5 each frame */
 export interface W5Host {
@@ -179,7 +184,12 @@ export class W5Play {
   /** 5-3's swaying orchids and their ledges (moved by engine.ts each frame) */
   private readonly swayPlat: Array<{ b: SwayBloom; pl: Platform }> = [];
 
+  /** ENG-W5D: the feast's run (w5Feast.ts): its state, its rules and its restartRoom; null on a stage that lays none */
+  readonly feast: FeastPlay | null;
+
   constructor(private readonly w5: W5Extras, platforms: Platform[], vines: Vine[]) {
+    this.feast = w5.feast ? new FeastPlay(w5.feast, platforms) : null; // (ENG-W5D)
+    if (this.feast) warmFeast();
     this.silkLines = vines.filter((v) => v.silk);
     this.eaten = (w5.cakes ?? []).map(() => false);
     this.butlers = (w5.butlers ?? []).map(() => newButler());
@@ -267,6 +277,7 @@ export class W5Play {
     this.moved = false;
     this.tugAt = -99;
     // (the Seamstress back to her knitting)
+    this.feast?.letGo(); // (ENG-W5D)
   }
 
   /** a spider whose gate is shut (asleep, or crouching to rush): the engine leaves it standing, harmless, for this frame */
@@ -629,6 +640,7 @@ export class W5Play {
       }
     }
     this.stepSilks(h);
+    this.feast?.step(dt, h); // (ENG-W5D)
     this.veil = this.sleepy > 0 ? 0.55 * Math.min(1, this.sleepy) : 0;
     return { speed: sleepySpeed(this.sleepy), pull: this.pull };
   }
@@ -728,6 +740,7 @@ export class W5Play {
   drawBack(ctx: CanvasRenderingContext2D, t: number, view: { x0: number; x1: number }) {
     const w5 = this.w5;
     const vis = (x: number, pad = 300) => x > view.x0 - pad && x < view.x1 + pad;
+    if (this.feast) { const v = viewRect(ctx, feastView, 4); drawFeastGround(ctx, this.feast, v); drawFeastBack(ctx, this.feast, v, this.player); } // (ENG-W5D)
     for (const d of w5.decor ?? []) if (!d.front && vis(d.x, d.w)) this.decor(ctx, d, t);
     (w5.stumps ?? []).forEach((s, i) => {
       if (vis(s.x, 200)) this.drawStump(ctx, s, i, t);
@@ -868,6 +881,7 @@ export class W5Play {
    * soil band (BUILD-24c, the pair of World 2's weather petals: scenery.ts renderDrift)
    */
   drawDrift(ctx: CanvasRenderingContext2D, t: number, view: { x0: number; x1: number; y0: number; y1: number }) {
+    if (this.feast) drawFeastFar(ctx, this.feast, view); // (ENG-W5D)
     if (this.w5.petals) {
       const vw = view.x1 - view.x0, vh = view.y1 - view.y0;
       ctx.save();

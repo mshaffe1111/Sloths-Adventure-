@@ -1172,6 +1172,8 @@ export interface W5Extras {
   /** the bounce blooms (laid by data: lay.ts Beat.blooms; their bouncy platforms are in the stage), and whether each is over water: the
    *  first over water in view brings Dot's line (W5_TEACH.bloom) */
   blooms?: Array<{ x: number; y: number; wet: boolean }>;
+  /** ENG-W5D: the feast at bug size (laid by data: lay.ts Beat's FeastBeat rows; w5Feast.ts) */
+  feast?: import('./w5Feast.ts').FeastRow;
 }
 
 // ───────────────────────────── 5-5: the rest branch ─────────────────────────────

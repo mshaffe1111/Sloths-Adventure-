@@ -368,3 +368,6 @@ export function drawW5b(ctx: CanvasRenderingContext2D, n: W5BPiece, x: number, b
   ctx.restore();
   return true;
 }
+
+// ENG-W5D: the first sheet itself, for the feast's one lookup (w5FeastArt.ts: its stand-ins are cut from it); null until it has loaded
+export const w5Sheet = (): HTMLImageElement | null => (w5ArtReady() ? img : null);
