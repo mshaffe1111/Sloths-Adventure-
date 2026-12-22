@@ -35,7 +35,7 @@ export const FRAMES: Record<ChairFrame, Frame> = {
   // (the part of a seat drawn over his feet: the armchair's own cushion and near arm, the pad's front edge; and one silk thread)
   followSeatFront: { parts: [[0, [1776 + 104, 586 + 142, 100, 74], [-W / 2 + (104 * W) / 210, 85 - (142 * 85) / 228, (100 * W) / 210, (74 * 85) / 228]]], owed: true },
   trapSeatFront: { parts: [[1, [741, 153, 88, 21], [-DINING.seatW / 2 - 2, 20, DINING.seatW + 4, 20]]], owed: true },
-  lapThread: { parts: [[0, [408, 1650, 412, 60], [-0.5, 4, 1, 8]]], owed: true },
+  lapThread: { parts: [[0, [408, 1650, 412, 60], [-0.5, 3, 1, 6]]], owed: true },
   tableLeg: { parts: [[0, BOLE, [-9, 1, 18, 1]]], owed: true },
 };
 
