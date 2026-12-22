@@ -244,7 +244,12 @@ test('anything else he does ends it, left still held: a jump, a hit, a respawn; 
   };
   ends('a jump', (rig) => rig.input.triggerTouchUp());
   ends('a hit', (rig) => { rig.p.invincibleTimer = 0; (rig.r.e as unknown as { damagePlayer(n: number, x?: number): void }).damagePlayer(1, rig.p.x + 30); });
-  ends('a respawn', (rig) => { rig.p.x += 400; rig.p.y -= 60; });
+  // (at a flag 40 px from where he stands: nearer than any jump in place would show)
+  ends('a respawn at a flag beside him', (rig) => {
+    const e = rig.r.e as unknown as { checkpoint: { x: number; y: number }; respawnAtCheckpoint(why: string): void };
+    e.checkpoint = { x: rig.p.x + 40, y: TOP };
+    e.respawnAtCheckpoint('hurt');
+  });
   // (the next climb: taken with left still held, its ledge on the left, he goes left at its top at a run, nothing held back)
   const next = onLedge({ P: [FLOOR, RIGHT, plank(4, VX - 600, VX + 80, TOP - 270)], V: [trunk(10, VX), trunk(11, VX + 100, TOP - 270, TOP)], ms: 100 });
   next.rig.r.stand(VX + 100, TOP);

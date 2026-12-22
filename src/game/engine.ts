@@ -7197,6 +7197,7 @@ export class GameEngine {
     p.vy = 0;
     this.crumbledWhole();
     this.airDrive = newAirDrive();
+    this.offTopEnd();
     p.grounded = false;
     p.climbing = false;
     p.isVineSwinging = false;
@@ -7368,6 +7369,7 @@ export class GameEngine {
     p.vx = 0;
     p.vy = 0;
     this.airDrive = newAirDrive();
+    this.offTopEnd();
     p.grounded = false;
     p.climbing = false;
     p.isVineSwinging = false;
