@@ -48,6 +48,9 @@ for (const id of STAGES) {
         const lost = [...claimed].filter((pid) => !r.platforms.has(pid) && !rr.buried(pid));
         for (const pid of lost) {
           const p = st.platforms.find((q) => q.id === pid)!;
+          // (ground wholly past the shrine, with nothing on it to pick up: the stage ends at the shrine, so he never stands there. 5-1's set
+          //  table stands on such a floor, in front of the stump he ends on)
+          if (p.x > st.exitTotemX && !st.collectibles.some((c) => c.type !== 'exit_totem' && c.x >= p.x && c.x <= p.x + p.width)) continue;
           problems.push(`seed ${seed}: the level check reaches platform ${pid} (x ${Math.round(p.x)}..${Math.round(p.x + p.width)}, y ${p.y}), the engine never does`);
         }
       }

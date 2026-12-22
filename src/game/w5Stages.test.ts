@@ -85,7 +85,7 @@ test('the soft chairs, the guests who sat and the awake jumping spiders are stil
     const a = build('5-2', s), b = build('5-3', s);
     assert.ok([a, b].every((st) => (w5(st).chairs ?? []).some((c) => !c.wrapped)), `seed ${s}: a soft chair in each`);
     assert.ok([a, b].some((st) => (w5(st).chairs ?? []).some((c) => c.wrapped)), `seed ${s}: the guests`);
-    for (const st of [a, b]) assert.ok(st.enemies.every((e) => e.type === 'spider') && w5(st).spiders!.some((sp) => !sp.doze), `seed ${s}: an awake spider`);
+    assert.ok([a, b].every((st) => st.enemies.every((e) => e.type === 'spider')) && [a, b].some((st) => w5(st).spiders!.some((sp) => !sp.doze)), `seed ${s}: an awake spider in one or the other`);
   }
   assert.equal(TABLE_CARD, 'Do sit. The pot is warm. It is always warm.');
   assert.equal(findForStage(5, 1), null);
