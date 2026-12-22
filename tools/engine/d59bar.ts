@@ -9,7 +9,7 @@ import { ROOMS_TOY } from '../../src/game/direct/roomsHarness.ts';
 import { build59 } from '../../src/game/direct/level59.ts';
 import type { Setting } from '../../src/game/direct/lay.ts';
 import type { W5Play } from '../../src/game/w5Play.ts';
-const { castRun, CAST_BOTS } = await import('../inspect/castBots.ts');
+const { CAST_BOTS } = await import('../inspect/castBots.ts');
 const { firstTimer } = await import('../inspect/firsttimer.ts');
 const [a, b] = (process.argv[2] ?? '1-12').split('-').map(Number);
 const bots = !process.argv[3] || process.argv[3] === 'all' ? Object.keys(CAST_BOTS) : process.argv[3].split(',');
@@ -24,18 +24,20 @@ withFixtureConfig(threadFixtureLevel(id), () => {
     const names = build59(s, only).rooms.map((r) => r.name.split(' ')[0]);
     const secs = names.map(() => 0);
     let why: string[] = [], n = 0, tries: number[] = [];
-    firstTimer(id, seed, CAST_BOTS[bot][s]!, { cap: 600, dotSetting: true, onFrame: (sim: RealPlay) => {
+    // (ONE run gives every number of its line; judged as castBots.ts castRun judges it)
+    const c = firstTimer(id, seed, CAST_BOTS[bot][s]!, { cap: 600, dotSetting: true, onFrame: (sim: RealPlay) => {
       const r = (sim.e as unknown as { w5: W5Play | null }).w5?.rooms;
       if (!r) return;
       if (r.at >= 0) secs[r.at] += 1 / 30;
       if (r.misses > n) { n = r.misses; why.push(`${names[r.at]}:${r.missed?.why}`); }
       tries = [...r.count];
     } });
-    const c = castRun(bot, s, id, seed);
-    const ok = c.pass && c.rescues === 0 && c.lives === 0;
+    const lives = c.harms.filter((h) => h.kind === 'life').length;
+    // (and he went into every room: a room nobody entered proves nothing)
+    const ok = c.end === 'shrine' && (!c.goal || c.goal.got >= c.goal.need) && c.rescues === 0 && lives === 0 && tries.length === names.length && tries.every((n) => n > 0);
     runs++;
     if (!ok) bad++;
-    console.log(JSON.stringify({ bot, s, seed, ok, end: c.end, time: +c.time.toFixed(1), rescues: c.rescues, lives: c.lives, tries, secs: secs.map((q) => +q.toFixed(1)), why }));
+    console.log(JSON.stringify({ bot, s, seed, ok, end: c.end, time: +c.time.toFixed(1), rescues: c.rescues, lives, tries, secs: secs.map((q) => +q.toFixed(1)), why }));
   }
 });
 console.log(`COUNTS runs ${runs} bad ${bad}`);
