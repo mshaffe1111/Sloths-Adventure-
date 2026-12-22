@@ -309,6 +309,6 @@ export function build53(s: Setting): { layout: DirectLayout; line: Array<[number
   line.push([c.x, c.x + 960, Y53.foot, false]);
   const width = c.x + 960;
   beats[0].farTable = HORIZON.map(([kind, x, floor, h, flip]) => ({ kind, x, floor, h, ...(flip ? { flip: true as const } : {}) }));
-  return { layout: { width, height: Y53.height, spawn: { x: 200, floor: Y53.ground }, exit: { x: width - 260, floor: Y53.foot }, beats }, line };
+  return { layout: { width, height: Y53.height, spawn: { x: 200, floor: Y53.ground }, exit: { x: width - 260, floor: Y53.foot }, light: [{ x: 0, mood: 'gold' }], beats }, line };
 }
 export const LEVEL_53: DirectLevel = { id: '5-3', layouts: [{ normal: build53('normal').layout, easy: build53('easy').layout }] };
