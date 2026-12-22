@@ -84,7 +84,7 @@ shade of a gap's sides in three flat bands; it now comes in and goes out softly 
 | narrowBank.test.ts (new) | 3/3; four planted faults each turn it red |
 | the 48 importing test files; tsc; generalitycheck | all green |
 | drawcheck 5-1, alone, on J5 and on the joined 5-1 (2416a9b8 with this patch) | PASS, PASS |
-| lock against J5, 16 layouts, both settings | running, result to follow |
+| lock against J5, 16 layouts, both settings | `102/102 stages unchanged, 3264 builds, 0 differ` (logs/lock16-2e7913a0-vs-J5-f61b57e6.txt) |
 STILLS (before on top): stills/w5-5-1-narrow-banks-sideways-before-top-after-bottom.jpg, w5-5-1-narrow-banks-upright-before-top-after-bottom.jpg.
 Rough, plainly: on an 80 wide bank the two ends are mirror images that meet in the middle.
 
