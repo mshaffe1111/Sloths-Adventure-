@@ -405,9 +405,12 @@ test('two lines on one moment, both their spots behind him as it comes (5-4\'s e
   try {
     withFixtureConfig(threadFixtureLevel('5-74'), () => {
       const sim = new RealPlay('5-74', 1);
+      const at: unknown[] = [], guide = sim.e.callbacks.onGuide;
+      sim.e.callbacks.onGuide = (text: string, s: number, passed: boolean | undefined, o: { moment?: unknown }) => { if (/^It (bowed|knows)/.test(text)) at.push(o.moment); guide(text, s, passed, o); };
       sim.stand(RING_ROW.bow - 200, RING_ROW.up);
       for (let f = 0; f < 30 * 8; f++) sim.frame({});
       assert.deepEqual(sim.said.map((l) => l.text).filter((t) => /^It (bowed|knows)/.test(t)), ['It bowed. Why did it bow?', "It knows where we're going."]);
+      assert.deepEqual(at, Array(2).fill({ id: 'bow', x: RING_ROW.bow, y: RING_ROW.up }), 'and each goes to Dot with its moment and the spider\'s own place');
     });
   } finally { delete DIRECT_LEVELS['5-74']; }
 });

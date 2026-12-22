@@ -712,3 +712,31 @@ test('(B) a card read in full gives way to a line waiting; alone, it keeps its 3
     assert.equal(starts.filter(([k]) => k === n.key).length, 1, `${tag}: the note does not come back`);
   }
 });
+
+// ── the lead, 12-22: a line that comes after its moment has passed is worse than a lost one ──
+test('a line on a moment: waiting its turn it is dropped 4 s after its moment, or once its place is off the screen; the lines of one moment follow each other', () => {
+  const run = (o: { busy?: number; off?: (t: number) => boolean; hold?: number; fade?: number }) => {
+    const q = new GuideQueue(true), said: string[] = [];
+    q.fadeK = o.fade ?? 1;
+    q.readDone = true;
+    let t = 0, last = '';
+    const step = () => {
+      const s = q.tick(t, { danger: false, moveCount: () => 0, px: 0, hold: t < (o.hold ?? 0), offView: () => !!o.off?.(t) });
+      if (s && s.line.key !== last) said.push(`${s.line.key}@${(t / 1000).toFixed(1)}`);
+      last = s?.line.key ?? '';
+      t += 100;
+    };
+    // (a must card up `busy` ms before anything else may start)
+    if (o.busy) { q.push({ key: 'must', text: 'w '.repeat((o.busy - 1500) / 500).trim(), kind: 'must', who: 'Dot', source: 'engine' }, 0); step(); }
+    const m = { id: 'bow', x: 0, y: 0 };
+    q.push({ key: 'one', text: 'It bowed. Why did it bow?', kind: 'story', who: 'Dot', source: 'engine', laid: true, moment: m }, t);
+    q.push({ key: 'two', text: "It knows where we're going.", kind: 'story', who: 'Pokey', source: 'engine', laid: true, moment: m }, t);
+    while (t < 40000) step();
+    return said.map((k) => k.split('@')[0]).filter((k) => k !== 'must');
+  };
+  assert.deepEqual(run({}), ['one', 'two'], 'the second waits the first one\'s whole reading, more than 4 s, and is said');
+  assert.deepEqual(run({ hold: 6000 }), ['one', 'two'], 'where nothing may start its clock stands still');
+  assert.deepEqual(run({ busy: 9000 }), [], 'another card up past 4 s: both are old news');
+  assert.deepEqual(run({ off: () => true }), [], 'its place is off the screen');
+  assert.deepEqual(run({ off: (t) => t > 4000 }), ['one'], 'he has gone on by the time the second could come');
+});
