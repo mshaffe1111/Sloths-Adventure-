@@ -62,21 +62,24 @@ export function drawPadsBack(ctx: CanvasRenderingContext2D, web: W5Pads, t: numb
   web.groups.forEach((g, i) => {
     const s = web.st[i], next = web.nextBeat(i), a = g.pads[0], z = g.pads[g.pads.length - 1];
     if (!vis(Math.max(Math.min(a.x, z.x), Math.min(Math.max(a.x, z.x), (view.x0 + view.x1) / 2)), 300)) return;
-    // (the web, pale, behind the leaves: one panel a pair of pads)
-    for (let k = 0; k < g.pads.length; k += 2) {
-      const p = g.pads[k], q = g.pads[Math.min(k + 1, g.pads.length - 1)];
-      if (vis((p.x + q.x) / 2, 200)) drawWebPiece(ctx, 'webPanel', (p.x + q.x) / 2, Math.min(p.y, q.y) - 190, { alpha: 0.24 });
+    // (the web, pale, behind the leaves: its panels side by side over the group, never one over another, so a leaf and a bud stand out on it)
+    const x0 = Math.min(a.x, z.x), wide = Math.abs(z.x - a.x), n = Math.max(1, Math.round((wide + PADS.w) / WEB_ART.webPanel.w)), top = Math.min(...g.pads.map((p) => p.y)) - 190;
+    for (let k = 0; k < n; k++) {
+      const x = x0 + wide / 2 + (k - (n - 1) / 2) * WEB_ART.webPanel.w * 0.94;
+      if (vis(x, 200)) drawWebPiece(ctx, 'webPanel', x, top, { alpha: 0.2 });
     }
     // (each leaf's two threads, in one stroke)
     ctx.save();
     ctx.lineCap = 'round';
     ctx.beginPath();
-    for (const p of g.pads) {
+    for (const [k, p] of g.pads.entries()) {
       if (!vis(p.x)) continue;
+      // (they part as the leaf opens, and draw in on it shut)
+      const { phase, u } = web.at(i, k), part = phase === 'open' ? 34 : phase === 'fold' ? 34 - 26 * u * u : 7;
       const sway = Math.sin(t * 1.1 + p.x * 0.02) * 2;
       for (const d of [-1, 1]) {
-        ctx.moveTo(p.x + d * 34, p.y + 4);
-        ctx.quadraticCurveTo(p.x + d * 30 + sway, p.y - THREAD * 0.5, p.x + d * 12, p.y - THREAD);
+        ctx.moveTo(p.x + d * part, p.y + (part > 8 ? 4 : -8));
+        ctx.quadraticCurveTo(p.x + d * part * 0.9 + sway, p.y - THREAD * 0.5, p.x + d * 12, p.y - THREAD);
       }
     }
     ctx.strokeStyle = 'rgba(58, 44, 84, 0.5)';
