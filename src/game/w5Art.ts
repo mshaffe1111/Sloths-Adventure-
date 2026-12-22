@@ -105,8 +105,8 @@ export function drawW5Trunk(ctx: CanvasRenderingContext2D, x: number, top: numbe
   const room = y1 - top - capH, one = (TRUNK.foot - TRUNK.cap) * k;
   // (a climb shorter than its two ends: the whole painting, pressed to its height)
   if (room < one * 0.2) { part(0, f.h, top, bottom + TRUNK.sink - top); return true; }
-  const n = Math.max(1, Math.round(room / one)), h = room / n;
-  // (every other length is laid upside down, so bark meets its own bark and no ring shows)
+  // (every other length is laid upside down, so bark meets its own bark and no ring shows: always an odd number, so the last meets the foot as painted)
+  const n = 2 * Math.max(0, Math.round((room / one - 1) / 2)) + 1, h = room / n;
   for (let i = 0; i < n; i++) {
     const y = top + capH + i * h;
     if (y >= to || y + h <= from) continue;

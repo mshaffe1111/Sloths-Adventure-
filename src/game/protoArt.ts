@@ -5,6 +5,7 @@
  * The log, the rock, the golden seed, the leaf curtain, the branches (whole, creaking, snapped), the perch, the earth banks, the moss
  * floor and the root wall. Every draw returns false until the atlas has loaded, and the caller then draws the old shapes.
  */
+import { drawLeafPiece } from './leafSprites.ts';
 import { drawW5, drawW5Trunk } from './w5Art.ts';
 import { capBox, drawW3Cap } from './w3CapsArt.ts';
 import { drawPickup, pickupReady } from './pickupSprites.ts';
@@ -761,6 +762,12 @@ function drawHungSilk(ctx: CanvasRenderingContext2D, p: Platform, up: number) {
   }
   ctx.restore();
 }
+
+/** the leaves on a World 5 climb's vine, at its top and (`low`) its foot: the leaf, where (px from the strand's end), its width, its turn */
+const CLIMB_LEAVES: ReadonlyArray<readonly [string, number, number, number, number, boolean]> = [
+  ['green_A01_3', -9, 1, 22, 0.7, false], ['green_A02_3', 9, 2, 22, -0.6, false], ['green_A03_0', 0, -5, 20, 0.1, false],
+  ['green_A02_3', -8, 0, 20, 0.9, true], ['green_A01_3', 8, 1, 20, -0.8, true],
+];
 
 /** the hollow log, with a puff of dust while it is moving */
 export function drawLogArt(ctx: CanvasRenderingContext2D, p: Platform, moving: boolean): boolean {
@@ -2839,6 +2846,8 @@ export function drawProtoScene(
       ctx.restore();
       if (drawW5Trunk(ctx, v.x, top - 8, bottom, 78, vy0, vy1, st.barkAt?.(v.x))) {
         lianaStrand(ctx, v.x, Math.max(top + 26, vy0 - 260), bottom - 6, 0.8);
+        // (its two ends are in leaf: a run of the strand alone was cut flat)
+        for (const [key, dx, dy, w, rot, low] of CLIMB_LEAVES) drawLeafPiece(ctx, key, v.x + dx, (low ? bottom - 8 : top + 26) + dy, w, 0, { rot });
         continue;
       }
       ctx.save();
