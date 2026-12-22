@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8. Tue 12-22, rewritten 1:31 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8. Tue 12-22, rewritten 2:00 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 The lead's branch is `claude/practical-hopper-ddpvwh` (this session can push only there). Helpers read RULES.md, the cards and the methods from
@@ -9,7 +9,8 @@ The lead's branch is `claude/practical-hopper-ddpvwh` (this session can push onl
   branch's. Publish run 50963615280, APK run 50963615159. LIVE, CHECKED 11:15 PM: Publish 32 of 32 jobs
   green, gh-pages 1c69ea61e ("Publish db5991b") holds 0.10.17, its pages deployment succeeded, APK v0.10.17-62 on Releases (the site itself cannot
   be opened from here).
-- World 3: 9 of 9. World 4: 8 of 9 (4-9 left). Matt's test link EnK5 (version 1797963790-ae11, 1:23 PM 12-22) = 5-1, 5-2, 5-3, 5-4, 4-9 and the swim (#fixture=swim). CHECKED: the lead played all four to the door both ways on that build (0 to 2 hearts) and the swim. NOT YET ON IT: the pit cure for 5-4 (below), 5-3's melting feet and two far rows, 5-1's narrow banks, Dot's true fall lines. UPDATE IT when 5-4's cure is in.
+- World 3: 9 of 9. World 4: 8 of 9 (4-9 left). Matt's test link EnK5 (version 1797965599-b2c3, 1:53 PM 12-22) = 5-1 to 5-4 with THE PIT CURE, 5-3's sky, 5-1's narrow banks, 4-9 and the swim (#fixture=swim). CHECKED: the lead played all four to the door both ways on that build (0 to 1 heart), the swim and the start-up check; read back file by file. NOT YET ON IT: 5-2's and 5-3's hard endings, Dot's two cures, the light in two layers.
+- **0.10.18 (4-9): MATT SAID PUSH 1:43 PM 12-22** ("Yes. Pull the request so we can merge it."). PR #95 open 1:44 PM, not a draft, mergeable, clean, 0 checks of its own; head f4bc629f072ebe660e05905e3b75195d906d6feb. WAITS FOR HIS MERGE, with "Create a merge commit" (squash or rebase would carry skip-CI onto main and nothing would publish). The lead is subscribed to it. After the merge: Publish (about an hour), pages, APK on Releases, live title 0.10.18.
 - KNOWN IN 0.10.17: 4-7's wayside line can be cut by the first climb tip and come back once (engine queue).
 
 ## Matt's rulings (standing)
@@ -45,31 +46,31 @@ The lead's branch is `claude/practical-hopper-ddpvwh` (this session can push onl
 Shared page: `reference/handoffs/briefs-1222/COMMON.txt`; one brief a lane beside it. Briefs' commit b701f4950. All started 9:22 AM, Opus 5.6.
 | Lane | Session | Branch | State | Then |
 |---|---|---|---|---|
-| REL-50 | session_01FhBbYP7uJg1vyVtaQQLg1w | release-0.10.18 | 0.10.18 ALL GREEN, CHECKED by the lead 1:09 PM: run 51118811566, 31 of 31 on 42186957efb178af582ff53ee19060d5d9e5502e; PR text final f4bc629f072ebe660e05905e3b75195d906d6feb | HOLDS for Matt's "push" (PR not a draft, he merges, deploy about an hour, APK); then 0.10.19 = release A |
-| ENG-W5JOIN | session_01FhBbYKMaiB9cyUX73xcqaf | t-eng-w5join | J5 closed 1:22: 083761f88297e21e881b0ed4ae588d2c95f28772 (code 075c25bc8); full bar running to 2:15-2:45, nothing red so far | J5.1 = ENG-W5T's pit cure + STEPFOOT 2e7913a03; then J6 for release B |
-| ENG-WATCH3 | session_01FhBbYMczy9bnBvsmWyFvPW | t-eng-watch3 | nine-level table by touch 402ec6bf7385ace2de36d6bbd731b49d5fd03f74: with the leaf in hand a kid loses 0 on 5-1, 5-2, 5-3 | counts 5-2's and 5-3's new crux as each hash comes; 5-8 near x 13220 |
-| ENG-AIRREACH | session_01FhBbYLx3vQTN7viH6xSwKW | t-eng-walkunder | dcf91d15f in J5; 1-1 all 161 seeds green; 105 slow test files still running | rests |
-| ENG-STEPFOOT | session_01FhBbYNLr9hCrjvymVezNSJ | t-eng-stepfoot | 2e7913a0391b23269dbea81bcc2fef15028f9823 narrow banks, stills ACCEPTED, for release A; lock running | the ground painted one square a frame (J6; three legs with missing squares), 5-7's arch top |
-| ENG-W5T | session_01FhBbYNPXPHK3rPFZSTBsJV | t-eng-w5t | ONLY JOB: 5-4's soft pits set him down inside the bank and he falls out of the world (72 bad pops) | cure about 2:00 PM; HOLDS RELEASE A; then 5-7's early tips |
-| ENG-BOTS2 | session_01FhBbYKV1CuNMchJiHNsqq3 | t-eng-bots2 | 705bd642adff355457d7d5523b49c07e09f01bba in J5 (the double jump alone) | 5-3's numbers, 5-9's moon step and pourers, the leaf's rule (J6) |
-| DIRECT-51 | session_01FhBbYP7hQrAsmpD8szFqy7 | t-direct-51 | 045fd926a5eaf87c4e015e3dbfd40d08b79d6b75 in line A; frame time 1.47x 4-3 upright, no dearer than the live 5-1 | castBots 1-12 again, mist and rocking cup |
-| DIRECT-52 | session_01FhBbYN4FWTLpiLn5srACpH | t-direct-52 | beccb4e22 in line A | one crux in the last third the leaf doesn't solve, by 2:15, else ships as it is |
-| DIRECT-53 | session_01FhBbYKGgHYbqvDyXJvH5fn | t-direct-53 | d04d39819a87bcdb6b23fdc89350cfce76ac3445 PLAYED BY THE LEAD both ways, Normal and Easy, with the horizon back (0 hearts) | two far rows by 1:45; one crux in the last third by 2:15 |
-| DIRECT-54 | session_01FhBbYJubHEwQmbSbHYGBfi | t-direct-54 | 94369c8b0066aafb80de24b7d14902e25151dcc7 ACCEPTED; kid 2, adult 1 (REPORTED) | rests; bots again after the pit cure |
-| DIRECT-55 | session_01FhBbYMTA8EL4Qp4ya7AH7K | t-direct-55 | b6eb2536816d32c3bd0f01f2a3a65a9b4211947a PLAYED BY THE LEAD both ways (178.8 s, 2 hearts) and ACCEPTED; kid 2, crux at 87% | bar; its rule e14b8ac94 (a fall must end) in release B |
-| DIRECT-56 | session_01FhBbYKFw9T7FoCtTwYtyMt | t-direct-56 | 82ca18d9516e6b7c26a65a4b00cefde50854e2aa ACCEPTED; expert 40 of 40 with the tug rule | bar, rests |
-| DIRECT-57 | session_01FhBbYNQ57hHgAAczi5PGfS | t-direct-57 | 1c38a0ec28d0984e22a3761a6a70bf39c9fb065d: a miss at the crux now 4.7 s, 8.3 s with the glide (was 24); shape frozen | lays the light by height, bar; the lead plays it on J6 |
-| DIRECT-58 | session_01FhBbYM5cpzCauXkxtV3aSX | t-direct-58 | 0b760900d6a6586a0d561f932698ab6cb48e9ab1; the quiet level | J5, page play, stills, bar |
-| DIRECT-59 | session_01FhBbYNLyLZzW9642tPiDG8 | t-direct-59 | 33023901af6fdc43a206334c91e136990bcf3592 registered as 5-9 "Table for One"; rooms "answer" and "view1" stop every bot | merges J5, stills of thirteen rooms, then the lead plays it |
-| ENG-W5C | session_01FhBbYMuui25EWk8Xcp8Sk4 | t-eng-w5c | A 7ceb978444b8ae412f42c588ee32ba17fc186bcb (whole but for the pit cure), B 8bddd885448dc72a83dfe3a13e05a21c33c1d33e (the pouch plays once, CHECKED by pictures) | A's one hash to REL-50 after J5.1, about 2:30 |
-| ENG-W5D | session_01FhBbYN5E3qL8hAgHtpMXJk | t-eng-w5d | 7b7e22dfeb17f04fd96a3d97e6e92d56623b9bbe: 5-3's horizon back, feet melt over the wide drop; ACCEPTED | drawcheck, toys, then rests; a hair line on the slide? |
-| ENG-W5E | session_01FhBbYNm2hMdC3ukXFvWg9s | t-eng-w5e | 80040e1a9a7dafb6f1289bc5259a3e3f0112274b true fall lines in A; d659808481ad0a3dc72b6b6a053f61fe1e1de8c7 the word queue (J6) | "This way, Pokey!" said on the right way in 5-4's tower, by 1:50 for A, else J6 |
+| REL-50 | session_01FhBbYP7uJg1vyVtaQQLg1w | release-0.10.18 | PR #95 open for Matt; 0.10.18 waits for his merge | after it: the three publish runs; then 0.10.19 = release A from ENG-W5C's hash: named checks on that head, then CI. No head with a known red |
+| ENG-W5JOIN | session_01FhBbYKMaiB9cyUX73xcqaf | t-eng-w5join | J5.2 b18108b2b5add355186e19d3e224a6bdc0055de3 (code cc717e2bc3c87cec75afec90a594cdf05bf03f7c) = J5 + pit cure + narrow banks + Dot's two cures; J5's bar 33 of 33 jobs, one red inherited (validate.test); one toy fault named (5-97 kid seed 9, ENG-W5T, J6) | J5.2's run ends about 3:00; J6 CLOSES 3:00 PM, first base about 2:20, bar to about 4:30 |
+| ENG-WATCH3 | session_01FhBbYMczy9bnBvsmWyFvPW | t-eng-watch3 | 5396d0acd7bc05a7f57b1fbbb20073260256c762: 5-2 kid 2 adult 1 crux 92%; 5-3 kid 2 adult 1 crux 93%; 5-9 2/2; 5-7 1.5/0; 5-5 1/0; 5-8 0/0 (quiet by design) | 5-1 and 5-4 on line A, with and without the leaf |
+| ENG-AIRREACH | session_01FhBbYLx3vQTN7viH6xSwKW | t-eng-walkunder | 5-9's level check: Normal red is ONE leap 7 px too wide (level narrows it to 315); five walk-under slots inside rooms are the check's own mistake | slot rule reads a room's miss, two plants, lock, by 2:50 (J6) |
+| ENG-STEPFOOT | session_01FhBbYNLr9hCrjvymVezNSJ | t-eng-stepfoot | 2e7913a0391b23269dbea81bcc2fef15028f9823 in A, lock clean 102 of 102 | ground pacing: squares ahead first, painting while the zoom eases (4-3, 6-1 rolls); rerun of ten levels, J6 |
+| ENG-W5T | session_01FhBbYNPXPHK3rPFZSTBsJV | t-eng-w5t | PIT CURE e60ca70f0e7d65ea784b9d8b75ae27a2e36a925c in J5.1: 0 bad of 592 soft sits, 0 of 2520 seats, 24 of 24 bots; also cured 5-1 (18) and 5-2 (6) | 5-7's early tips; the seat sweep over 5-5 to 5-9 and one shared landing check; 5-97 (J6) |
+| ENG-BOTS2 | session_01FhBbYKV1CuNMchJiHNsqq3 | t-eng-bots2 | 705bd642adff355457d7d5523b49c07e09f01bba in J5; c1c2086ae moon step | in order: the leaf's rule; a watched flower is not stuck (5-8); no-leaf bots hop a lip (5-7); 5-9's way handed to every bot |
+| DIRECT-51 | session_01FhBbYP7hQrAsmpD8szFqy7 | t-direct-51 | 045fd926a5eaf87c4e015e3dbfd40d08b79d6b75 in line A | rests |
+| DIRECT-52 | session_01FhBbYN4FWTLpiLn5srACpH | t-direct-52 | d62ff0775c5c95c2467d68839f03b1afba14c9fa in A: the climb after two chairs, UP over the drop; stills opened, ACCEPTED | rests; the lead plays it on line A now |
+| DIRECT-53 | session_01FhBbYKGgHYbqvDyXJvH5fn | t-direct-53 | afb0486884d2211474b224cac5f15daab28ec6ca in A: four cookies down, three steps up over nothing; ACCEPTED on its count | one narrator line to halfway, final by 2:15; the lead plays it now |
+| DIRECT-54 | session_01FhBbYJubHEwQmbSbHYGBfi | t-direct-54 | 94369c8b0066aafb80de24b7d14902e25151dcc7 ACCEPTED; without the leaf its crux reads at 41% (WATCH3) | counts once more after the leaf's rule (release B) |
+| DIRECT-55 | session_01FhBbYMTA8EL4Qp4ya7AH7K | t-direct-55 | b6eb2536816d32c3bd0f01f2a3a65a9b4211947a ACCEPTED; count 1/0, crux 23.7 s from its flag | FIRST the floor proof for fallEnds on 5-4 Easy (holds A); then a flag near the crux, Easy's 8.7 s run, one lost slow child, by 2:45 |
+| DIRECT-56 | session_01FhBbYKFw9T7FoCtTwYtyMt | t-direct-56 | J5 and W5G merged; two jokes had gone silent on J5's place rule, laid by place now | merges the light cure, frame time again, one hash |
+| DIRECT-57 | session_01FhBbYNQ57hHgAAczi5PGfS | t-direct-57 | b8de44f4f0ca9c6a9aaae673cb7e469de73951fa with the light and moonlit crowns (stills ACCEPTED); far too kind | the 120 px break back; one harder bite in the last third (kid 3 to 4, adult 1 to 2), by 2:50; the lead plays it on J6 |
+| DIRECT-58 | session_01FhBbYM5cpzCauXkxtV3aSX | t-direct-58 | 0b760900d6a6586a0d561f932698ab6cb48e9ab1; x 13220 is a bot fault, not the level | J5, page play, stills, bar |
+| DIRECT-59 | session_01FhBbYNLyLZzW9642tPiDG8 | t-direct-59 | 7bd0eb78993a1719739cb79bbbf102e8c359cba6: thirteen rooms, 34 stills opened by the lead; kid 2.7, adult 1.8, Easy 1.3 | the lead plays its two tapes now; leap to 315, a heavier spot past room 7, by 3:00 (J6) |
+| ENG-W5C | session_01FhBbYMuui25EWk8Xcp8Sk4 | t-eng-w5c | A f2c5bd3326ccb95700072469ccfc636ad4eca96b (J5.2, both cruxes, the light in two layers); two reds left, both 5-4: the reach test (ENG-W5E), fallEnds on Easy (DIRECT-55) | A waits for both, the silent-lines sweep (2:20) and the green scraps in w5dusk1 (does not hold it); B c7bbb1b1f9fc532495f2bca283af192e0bc148ce |
+| ENG-W5D | session_01FhBbYN5E3qL8hAgHtpMXJk | t-eng-w5d | 7b7e22dfeb17f04fd96a3d97e6e92d56623b9bbe in A; c32405f32228e4242cc933c62e26f4caf9fbd35a the slide's seam, J6 | rests; its paint is owed |
+| ENG-W5E | session_01FhBbYNm2hMdC3ukXFvWg9s | t-eng-w5e | f576e62e114fbf88f7a07d1d11d5d8d67200539b in J5.2: false "This way, Pokey!" 42 to 1 in 5-4, the trolley's lesson 12 of 12 | every line of 5-1 to 5-4 that is never said, by 2:20 (A); 5-4's leaf pads for the reach test; then a test for silent lines |
 | ENG-W5F | session_01FhBbYL4qBEkZAfhZa6XEbA | t-eng-w5f | close-ups in the picture scenes cut heads off sideways | cure and a sheet of every scene by 2:15 (release B) |
 | ENG-W5G | session_01FhBbYP811Lh4G4bqTmcyv3 | t-eng-w5g | 4cf3cf275dc98e0d6808273e0bd34d32b0095092, the tug rule, ACCEPTED (J6) | rests |
 | ENG-W5H | session_01FhBbYKxMkVzVN28KASmaD3 | t-eng-w5h | 676cbf9f67f9e7046e49b40a2983749986d354e3 in J5; every toy seeds 1-12 clean but one bot fault | rests |
-| ENG-LIGHT | session_01FhBbYNWETZhoKvYo8WhYSz | t-eng-light | 88161ebe932da02360b4ce6ba19b1c4327145740 the light by height, stills ACCEPTED (J6) | lock, seeds, drawcheck, one walk by hand |
+| ENG-LIGHT | session_01FhBbYNWETZhoKvYo8WhYSz | t-eng-light | 138954def70025f7f95523cc0c837cc5105e69e7 for J6; moonlit crowns and the hollow opened, ACCEPTED | rests; its lock, seeds and drawcheck run in J6's bar (its session was refused them) |
 | ENG-SWIM | session_01FhBbYMFLjiZeWYR8ogiUQt | t-eng-swim | 61565a8c9 DONE; a card sits in the water sideways (OWED before a World 6 level) | rests |
-| ENG-LAIRDRAW | session_01FhBbYN2yci2JT6oPfummaC | t-eng-lairdraw | memory-only bf46a49f1 in J5; animals' sheets e41333b3d (J6) | FIRST: why World 5 costs 1.3 to 1.5x 4-3 a frame, cause by 2:00; ten-lair sheet after |
+| ENG-LAIRDRAW | session_01FhBbYN2yci2JT6oPfummaC | t-eng-lairdraw | 4334504db4f5ebb19b99adc80b83e4bee5d16ce2 in A: the light in two layers, not six; 5-4 and 5-1 at 1.12 to 1.21x of 4-3 (was 1.62 to 1.65) | the ten-boss sheet by 2:45; the lead says yes or no for J6 |
 | ART-W5C | session_01FhBbYMvA6MKTGtSy2XAWj8 | t-art-w5c | both creates ready cfe2703297ceb2c31d43dfebc9274c89a76bb2ba, at most $8.94 | WAITS FOR MATT'S "ready" |
 TWO RELEASES for World 5 (the lead, 12-22): A = 5-1 to 5-4 (0.10.19, today, the old 5-5 to 5-9 stay); B = 5-5 to 5-9 with J6. World 5's counts are by TOUCH and with the double jump known.
 SCOUT-W6 DONE: Matt's page https://claude.ai/artifact/E3Ha64rC2nVs6M8xRPLJBY waits for his picks.
@@ -83,6 +84,7 @@ t-eng-spirefoot 77bac77b2 | t-eng-bots2 289d05816 | t-eng-w5base 8b4c8a2d0 | t-d
 t-art-w5props 075224679 | t-eng-midplay-b c80f5c563 | t-eng-midcast-b 4b3c39eb7 | release-0.10.17 20e14f0a8 (merged).
 
 ## Waiting on Matt
+- MERGE PR #95 (0.10.18) with "Create a merge commit".
 - "ready" for the first painting tap (at most $8.94 for both), and his World 6 picks. Neither stops the levels.
 - PARKED: main still carries the pre-12-03 CLAUDE.md, laws hook and lead notes; the current ones ride in with a release, docs only, on his word.
 - Pictures shown, no word back (none needed): 5-1's props (8:19 PM), 4-9's tower top (8:40 PM), the climb fix (9:09 PM); 5-1's words (8:03 PM).
