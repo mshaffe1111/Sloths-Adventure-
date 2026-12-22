@@ -1452,9 +1452,9 @@ export class GameEngine {
     // (the help ladder, helpLadder.ts: 1-1 only, its pieces as laid; off on every other stage until help.md §5 has passed)
     this.help = config.id === '1-1' && softFallStage(this.currentStage) && this.currentStage.meta?.pieces?.length ? new HelpLadder(this.easy ? 'easy' : 'normal', this.currentStage.meta.pieces, undefined, (pc) => this.canGrowAt(pc), MODES[config.travel ?? 'right']) : null;
     setHelpLadder(this.help);
-    // (every other stage: the ladder's first rung, helpRung.ts: Dot's taught line for a piece after 3 put-backs at it, both settings)
+    // (every other stage: the ladder's first rung, helpRung.ts: Dot's taught line for a piece after 3 put-backs at it, or the stage's own helpAt, both settings)
     const travel = MODES[config.travel ?? 'right'];
-    this.rung = this.help ? null : new PutBackWatch(travel, travel.travel === 'up' || travel.travel === 'down' ? 'y' : 'x');
+    this.rung = this.help ? null : new PutBackWatch(travel, travel.travel === 'up' || travel.travel === 'down' ? 'y' : 'x', this.currentStage.helpAt);
     rungLinesClear();
     // each liana's own swing: its size (neighbours' swings never meet) and its place in the swing (physics.ts swingSetup)
     swingSetup(this.vines);

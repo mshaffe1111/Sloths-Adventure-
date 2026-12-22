@@ -209,12 +209,13 @@ for (const k of [0, 1, 2]) { const z = half && k === 2 ? x : a + Math.floor((x -
   road('2a the first look', 430, 0, false, (at, y) => ({ tables: [{ x: at(300), floor: y, card: CARD_53 }], flags: [f(at(90), y)] }));
   drop('2a from the cloth to the cake', 100, 30, false);
   road('2b the first cake', 484, 30, true, (at, y) => ({ sniffs: [{ x: at(152), floor: y, take: 0 }], cubes: sugar(at(484), y, [1, 2, 3]), petals: [petal(at(152), y, 116), ...sugar(at(484), y, [1, 2, 3]).map((q) => petal(q.x, y - q.n * CUBE.h, 44))] }));
-  road('2c the first hill', 230, 224, true, (at, y) => ({ says: [{ x: at(20), text: LINES_53.view, story: 'Dot' }], flags: [f(at(130), y)] }));
+  road('2c the first hill', 230, 224, true, (at, y) => ({ flags: [f(at(130), y)] }));
   drop('2c a slice is gone', 112, 0, false);
   road('2c the hill goes on', 200, 0, true);
   { // the hollow under the bough: the snail, on the flat, beside the sugar
     const x0 = c.x, y = c.y, low = y + 224, x1 = x0 + 740;
-    push({ name: '2d by the sugar', x0, x1, cloths: [{ x0, x1, y: low }], floors: [{ x0: x0 + 100, x1: x0 + 290, y: y + 12, style: 'branch', thin: 24 }, { x0: x0 + 404, x1: x0 + 590, y: y + 12, style: 'branch', thin: 24 }], cubes: sugar(x1, low, [1, 2, 3]),
+    // (the view's line: here, not on the crest at 1,618, where "Don't eat." is still up and the first cake's "Pokey. No." next: 4 plays of 8 heard it there)
+    push({ name: '2d by the sugar', x0, x1, says: [{ x: x0 + 258, text: LINES_53.view, story: 'Dot' }], cloths: [{ x0, x1, y: low }], floors: [{ x0: x0 + 100, x1: x0 + 290, y: y + 12, style: 'branch', thin: 24 }, { x0: x0 + 404, x1: x0 + 590, y: y + 12, style: 'branch', thin: 24 }], cubes: sugar(x1, low, [1, 2, 3]),
       finds: [{ x: x0 + 330, floor: low, id: 'w5_snail' }], petals: [petal(x0 + 55, y, 96), petal(x0 + 320, y), petal(x0 + 200, low), petal(x0 + 460, low), petal(x0 + 675, y, 80)] });
     line.push([x0, x1, y, true]);
     c = { x: x1, y };
