@@ -220,9 +220,9 @@ export function build51(s: Setting): { layout: DirectLayout; marks: Marks51 } {
   road('3d the moss under the bridge', 1000, -45, (at, y) => {
     const low = y + 196;
     m.under = [at(160), at(760), low];
-    m.dips.push([at(400), at(485)], [at(730), at(870)]);
+    m.dips.push([at(400), at(485)], [at(730), at(888)]);
     return {
-      floors: [ground(at(0), at(80), y), ...free(at(80), at(160), y), ground(at(160), at(440), low), ...free(at(440), at(525), low, at(414)), ground(at(525), at(760), low), ground(at(760), at(815), low - 65), ground(at(815), at(870), low - 130), ground(at(870), at(1000), y), shelf(at(160), at(400), y), shelf(at(485), at(730), y)],
+      floors: [ground(at(0), at(80), y), ...free(at(80), at(160), y), ground(at(160), at(440), low), ...free(at(440), at(525), low, at(414)), ground(at(525), at(760), low), ground(at(760), at(824), low - 65), ground(at(824), at(888), low - 130), ground(at(888), at(1000), y), shelf(at(160), at(400), y), shelf(at(485), at(730), y)],
       softBeds: [{ kind: 'mossBed', x: at(278), floor: low, take: 'A' }, { kind: 'mossBed', x: at(641), floor: low, take: 'A' }],
       flags: [f(at(930), y)], petals: [petal(at(290), y), petal(at(442), y, 100), petal(at(610), y), petal(at(482), low, 100)],
     };
@@ -333,15 +333,15 @@ export function build51(s: Setting): { layout: DirectLayout; marks: Marks51 } {
     const top = y - 192;
     m.over = [at(110), at(890), top];
     return {
-      floors: [...cut(at, 1300, y, [[1150, 1248]], free), shelf(at(110), at(215), y - 96), shelf(at(285), at(515), top), shelf(at(650), at(890), top)],
+      floors: [...cut(at, 1300, y, [[1138, 1236]], free), shelf(at(110), at(215), y - 96), shelf(at(285), at(515), top), shelf(at(650), at(890), top)],
       trolleys: trolley(at(400), y, 'two'),
-      petals: [petal(at(162), y - 96), petal(at(400), top), petal(at(582), top, 100), petal(at(770), top), petal(at(960), y), petal(at(1199), y, 100)],
+      petals: [petal(at(162), y - 96), petal(at(400), top), petal(at(582), top, 100), petal(at(770), top), petal(at(960), y), petal(at(1187), y, 100)],
     };
   });
   // (its bark ends in a drop with a bough that gives in the middle of it)
-  road('7c two of them, the second', 1120, -30, (at, y) => {
+  road('7c two of them, the second', 1134, -30, (at, y) => {
     return {
-      floors: [ground(at(0), at(785), y), ...drop(at(785), at(1070), y), ground(at(1070), at(1120), y), gives(at(855), at(1000), y)],
+      floors: [ground(at(0), at(785), y), ...drop(at(785), at(1070), y), ground(at(1070), at(1134), y), gives(at(855), at(1000), y)],
       trolleys: trolley(at(300), y, 'three'),
       // (here, not at the second: the trolley's lesson needs its whole reading time first, or it is cut and said twice; the page plays, 12-22)
       says: [{ x: at(40), text: LINES_51.two, story: 'Dot' }], flags: [f(at(110), y)],
@@ -373,8 +373,8 @@ export function build51(s: Setting): { layout: DirectLayout; marks: Marks51 } {
   // (a soft landing over a real drop)
   stair('8 stair four', 540, 30, (at, y) => { m.hops.push(at(350)); return { floors: cut(at, 540, y, [[166, 264]]), props: [prop('rug', at(350), y)], petals: [petal(at(215), y, 105), petal(at(350), y, 100), petal(at(480), y)], flags: [f(at(60), y)] }; });
   // (a bough across, then one that gives)
-  stair('8 the boughs across', 620, 32, (at, y) => {
-    return { floors: [ground(at(0), at(100), y), ...drop(at(100), at(570), y), ground(at(570), at(620), y), shelf(at(166), at(310), y), gives(at(376), at(506), y)], petals: [petal(at(148), y, 90), petal(at(255), y), petal(at(445), y)] };
+  stair('8 the boughs across', 634, 32, (at, y) => {
+    return { floors: [ground(at(0), at(100), y), ...drop(at(100), at(570), y), ground(at(570), at(634), y), shelf(at(166), at(310), y), gives(at(376), at(506), y)], petals: [petal(at(148), y, 90), petal(at(255), y), petal(at(445), y)] };
   });
   stair('8 stair five', 420, 30, (at, y) => ({ says: [{ x: at(160), text: LINES_51.lightDot, story: 'Dot' }], shyOrchids: shy([at(180), y], [at(310), y]), petals: [petal(at(245), y, 90)] }));
   stair('8 stair six', 640, 28, (at, y) => {
