@@ -261,8 +261,10 @@ export function rudeBotStep(bot: unknown): Pad | null {
     }
     if (g.refuse || tugOut(s) || !on(g.y)) continue;
     const d = g.kind === 'drawer' ? drawerSpan(g) : { x0: g.x, x1: g.x };
-    const stand = way > 0 ? d.x0 - HALF - 34 : d.x1 + HALF + 34;
-    if (dist(stand) < -120 || dist(stand) > 260) continue;
+    // (on a road that folds back the exit's side is not his way: a drawer comes out toward the way on, so its side is. DIRECT-57)
+    const on1 = g.kind === 'drawer' && treeOf(b) ? (g.side ?? -1) : way;
+    const stand = on1 > 0 ? d.x0 - HALF - 34 : d.x1 + HALF + 34, off = (stand - p.x) * on1;
+    if (off < -120 || off > 260) continue;
     return to(stand, 14);
   }
   if (RUDE_SKILL.cup) for (const [i, c] of (w.cuppers ?? []).entries()) {
