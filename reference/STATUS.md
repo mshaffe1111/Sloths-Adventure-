@@ -1,22 +1,23 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8. Tue 12-22, rewritten 6:14 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8. Tue 12-22, rewritten 6:44 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 The lead's branch is `claude/practical-hopper-ddpvwh` (this session can push only there). Helpers read RULES.md, the cards and the methods from
 `ccr-30301e37-pzupmq` (5c0951528). Monday in full: `reference/archive/status/2026-12-21-to-1041pm.md`. Earlier days in the same folder.
 
-## START HERE (written 6:14 PM ET, Tue 12-22)
+## START HERE (written 6:44 PM ET, Tue 12-22)
 Matt 5:39 PM: "Why did we stop .. have 10 percent left". 5:56 PM, on the live 4-9, with three stills: "4-9 is just thrown together. This is just AI alop. Dont know where to climb...
 Bridges that atltent drawn right. Even the final stage door looks bad. Unexceptionable dont ever half ass a level like this again". 5:57 PM: "going forward, I expect higher quality. So I hope when I
 play the 1.1 through 1.4, they are much better than this, or we're going to have some big issues." (read as 5-1 to 5-4). The lead had passed 4-9 and all four: the faults were in the lead's own stills.
 **NEW BAR (lead, 6:00 PM): no level goes out until the lead has judged full-size stills of the whole play, one every 3 seconds, both shapes, AND Matt has seen pictures of it.**
-1. **LIVE**: 0.10.18 (4-9) since 4:17 PM. **0.10.19 (5-1 to 5-4) MERGED by Matt 5:41 PM**, PR #96, main 88d80496dd59e30cd42f8ec00318cedcddba80fa; APK v0.10.19-64 on Releases; Publish run 51189090251 in progress,
-   web about 6:50 PM. ASKED since 5:58 PM, no answer: stop the web update until the looks are cured? (lead's advice: yes). Without his word it goes on.
+1. **LIVE**: 0.10.18 (4-9) since 4:17 PM. **0.10.19 (5-1 to 5-4) MERGED by Matt 5:41 PM**, PR #96, main 88d80496dd59e30cd42f8ec00318cedcddba80fa; APK v0.10.19-64 on Releases; Publish run 51189090251 green,
+   gh-pages d331f0a3b5 = 88d8049 (CHECKED), Pages building 6:42 PM. Matt was asked several times whether to stop it and did not answer, so it went out as merged, without the cures below.
 2. **THE CURES, all cut on main 88d80496d** (nothing joined yet):
-   - 4-9: ENG-SPIREFOOT (session_01FhBbYMSTTVcW5aD5rKzJ3f, t-eng-spirefoot fa790b49fb6bc094f16a5d1901a23504e1ef6bd6): cause of "where to climb" = renderSpire never drew a climb once the painted art was in. A braided vine ladder now draws
-     (stills opened, ACCEPTED; its foot wholly on stone and its top meeting the next ledge are sent back). Next: nest, fern bridge, last door, ledge joins.
-   - 5-3: ENG-W5D (session_01FhBbYN5E3qL8hAgHtpMXJk, t-eng-w5d 236e270ae8a8d6a365ecb44ae8cd1b93ceef192e): cakes with edges, no boxes, a far table; stills opened, direction ACCEPTED; plates, cuts at the cloth, bare posts sent back. Not merge-ready.
-   - 5-4: ENG-W5E (session_01FhBbYNm2hMdC3ukXFvWg9s, t-eng-w5e): mist band's hard edge, ground slivers, vines hung on nothing, leaves hard to read.
-   - 5-1, 5-2: ENG-LIGHT (session_01FhBbYNWETZhoKvYo8WhYSz, t-eng-light): evening treetops cut in a line, pits a flat block, a shard near 60%.
+   - 4-9: ENG-SPIREFOOT (session_01FhBbYMSTTVcW5aD5rKzJ3f, t-eng-spirefoot abf3686e4a5d975d4d12d0a09abc1a0bd8ee2862). Causes: renderSpire never drew a climb; the level's stopping walls were never drawn; the nest, fern and door were flat pictures on a round tower.
+     ACCEPTED on stills: ladder, nest, fern, ledges, last door, stone buttresses, cloud sea. OPEN: spireMoves test 2 judged with half a px of slack (sent back: judge against the ledge as drawn); whole-play stills; World 4's other gates; bots, frames, drawcheck.
+   - 5-3: ENG-W5D (session_01FhBbYN5E3qL8hAgHtpMXJk, t-eng-w5d 0a2df5565f, stills not opened yet): cakes with edges, a far table; direction ACCEPTED; plates, cuts at the cloth, bare posts were sent back.
+   - 5-4: ENG-W5E (session_01FhBbYNm2hMdC3ukXFvWg9s, t-eng-w5e 4e1f05a33b6af9d2df4e03b630714c4e0e601f6f): boughs on silk, trunks, the gold next-leaf light ACCEPTED. OPEN: mist slab under the webs, typical frame 1.23x (bar 1.2x), 5-1 to 5-3 with the new trunk and vine.
+   - 5-1, 5-2: ENG-LIGHT (session_01FhBbYNWETZhoKvYo8WhYSz, 7563e320e9a22bd4de6878cb19f63211b215306c, by hash, not the tip): sky, trunks, pits, shard REPORTED done. TOP FAULT: World 5's evening pictures are asked for only about 1000 px ahead, so on a slow line evening mist lies over the afternoon forest; cure in work.
+     Its lock and drawcheck were REFUSED to it (exact words asked for): NOT RUN, not handed to anyone else; Matt's to settle.
    - Hitches in 5-1 and 5-2 (slow frames 5-1 1.24x upright, 1.33x sideways; 5-2 1.28x, 1.20x; bar 1.2x): ENG-STEPFOOT (session_01FhBbYNLr9hCrjvymVezNSJ, t-eng-stepfoot d62be35364). Cause PROVEN by REL-51: new ground painted 2 to 3 squares in one frame;
      5-1 sideways has a second, milder one.
    When all are accepted: one join on main, full set, page plays, pictures to Matt, then a PR on his word.
