@@ -186,7 +186,9 @@ export const WAYSIDE: Record<number, WorldWay> = {
       2: pokey('start', 'I keep thinking about that table, set for two. A trap only needs one cup.'),
       3: petal('start', 'The orchids fold shut as he passes, one after another, like doors closing down a hall.'),
       4: dot('half', 'It\'s a bridge. It\'s a lovely bridge. I\'m not admiring it. You\'re not admiring it.'),
-      // (5-5 is the golden orchid posts now, direct/level55.ts: no silk, no tally marks; the old stage's line went with it)
+      // (5-5 "The Golden Dare", direct/level55.ts: as the light has turned to dusk, on the bough after four teapots and before the web, a quiet stretch.
+      //  The lead's words, 12-22)
+      5: dotOn('light:dusk', 'My aunt nested in a teapot once. Very warm.'),
       // (6: halfway, on calm ground after the first ride (H4's first stretch, before the rest's panel: direct/level46.ts sets its exit
       //  so the bar's halfway falls there), never at the start: the lead's ruling 12-17; no dive moment exists)
       // (7: her pouch, the plant for the scene that explains it. It was 5-8's; 5-8 carries no aside now and 5-7's old one was about humming

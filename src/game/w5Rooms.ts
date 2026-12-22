@@ -18,6 +18,8 @@
 import type { Platform, PlayerState } from './types.ts';
 
 export const ROOM = {
+  /** no card goes up when he is this long or less from the next door at the speed he has (s) */
+  cardTime: 0.9,
   /** the most a room may be (world px): one upright phone screen wide; and no taller than the same phone held sideways shows whole, under
    *  the HUD, with Pokey still 42 css px tall (620 was tried: whole, but he was 39: bossCamera.ts frameWide at its widest) */
   w: 440, h: 460,
@@ -245,6 +247,31 @@ export class W5Rooms {
   private crowdDone = false;
   /** the room he left last, and how long ago (s) */
   private left = { room: -1, t: 0 };
+  /** WHERE A LINE IS SAID (GuideLine.room, ENG-W5T): the room he is in, or the way between two rooms (-1, then -2, ...: each its own place) */
+  private here = -1;
+  private halls = 1;
+  /** the place he has just gone out of, till the engine takes it: its lines go with it, up or waiting */
+  private gone: number | undefined = undefined;
+  takeGone(): number | undefined {
+    const g = this.gone;
+    this.gone = undefined;
+    return g;
+  }
+  /** he will be through the next door before a card could be read: her flight in alone takes over half a second, and a card up for five frames
+   *  is a flicker. By his speed, so one who stands and thinks near a door still hears it */
+  atDoor(p: { x: number; y: number; vx: number }): boolean {
+    const r = this.row.rooms[this.at], soon = Math.abs(p.vx) * ROOM.cardTime;
+    // (`to`: how far on it is, the way out; past it is there. A hop at the door is at the door)
+    const near = (to: number, way: number, floor: number, still: number) => p.y < floor + 90 && p.y > floor - 200 && (to < still || (p.vx * way > 0 && to < soon));
+    if (r) { const way = r.out.x >= r.door.x ? 1 : -1; return near((r.out.x - p.x) * way, way, r.out.floor, 40); }
+    return this.row.rooms.some((q) => { const way = q.out.x >= q.door.x ? 1 : -1, to = (q.door.x - p.x) * way; return to > 0 && near(to, way, q.door.floor, 0); });
+  }
+  /** the place a line belongs to: where he is. Null: its thing stands in another room, so it is not said here (a room is one screen: the next one's
+   *  butler took the empty room's joke's turn, a door early); it is said once he is in that room */
+  lineRoom(thing?: { x0: number; x1: number; y: number }): number | null {
+    const i = thing ? this.roomAt((thing.x0 + thing.x1) / 2, thing.y) : -1;
+    return i < 0 || i === this.here ? this.here : null;
+  }
 
   constructor(readonly row: RoomsRow, platforms: readonly Platform[]) {
     this.count = row.rooms.map(() => 0);
@@ -352,6 +379,8 @@ export class W5Rooms {
         this.left = { room: this.at, t: 0 };
       }
       this.at = now;
+      this.gone = this.here;
+      this.here = now >= 0 ? now : -++this.halls;
       this.pendingMiss = null;
       if (now >= 0) {
         this.restart(now, h);
@@ -400,7 +429,7 @@ export class W5Rooms {
     for (const k of back) this.restart(k, h);
     // [ENG-W5F] (rooms back: the view goes there with him at once, as the crowd's does, never a slide past two rooms while his thumb is live)
     h.place(r.door.x, r.door.floor, { ...(to !== i ? { cut: true } : {}), facing: r.out.x >= r.door.x ? 1 : -1 });
-    if (to !== i) { this.at = to; this.left = { room: -1, t: 0 }; }
+    if (to !== i) { this.at = this.here = to; this.left = { room: -1, t: 0 }; }
     h.sfx('pop');
     this.begin(to);
   }
