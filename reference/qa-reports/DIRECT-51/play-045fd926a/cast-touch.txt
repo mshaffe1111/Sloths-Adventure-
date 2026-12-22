@@ -1,0 +1,11 @@
+castBots 5-1, seeds 1-12; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 12/12; under the floor 0; time median 164.3 s (min 149); hits 0 lives 0 (none); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+kid    easy   PASS 12/12; under the floor 0; time median 170.9 s (min 146.4); hits 0 lives 0 (none); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+adult  normal PASS 12/12; under the floor 0; time median 168.3 s (min 147.9); hits 0 lives 0 (none); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+adult  easy   PASS 12/12; under the floor 0; time median 171.3 s (min 145.8); hits 0 lives 0 (none); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+child  normal PASS 12/12; under the floor 0; time median 349.4 s (min 314.8); hits 0 lives 1 (water 1); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+child  easy   PASS 12/12; under the floor 0; time median 285 s (min 240); hits 0 lives 0 (none); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+middle normal PASS 12/12; under the floor 0; time median 220 s (min 193.9); hits 0 lives 0 (none); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+middle easy   PASS 12/12; under the floor 0; time median 199.6 s (min 178.3); hits 0 lives 0 (none); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+expert normal PASS 12/12; under the floor 0; time median 193.6 s (min 174.9); hits 0 lives 1 (water 1); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+EXIT 0

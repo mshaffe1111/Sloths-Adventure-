@@ -40,10 +40,18 @@ Pieces I could not make hard: the shy orchid (only dressing: w5Kit SHY); the pot
 | the built page, grown-up Normal upright, kid Easy sideways | door both times, 156.3 s and 148 s, 0 px drift, 0 hearts, on 80aa4f040 (one 44 px bough more than now). Its sheets are 4e93adcff's |
 | hardness meter | Normal 2.9, Easy 2.6 on f103da30c, before HARDER; not run since. **The 41 is dropped for 5-1 (the lead, 12-22): a meter that reads the shipped 4-7 as 0 cannot judge a hand-made level; the lead judges it by playing it.** |
 
-**Not run, plainly:** the whole suite (the lead: it runs once, in ENG-W5JOIN's bar), so also the touched-unreached list; two of the four line
-plays and the built page after the last changes.
+**Played again on 045fd926a, after the four landings (play-045fd926a):** castBots 1-12, both settings: fake 108 of 108 to the shrine, 106
+without help (kid 1, slow child 1); touch 108 of 108, all without. The two line plays that were owed: BAR PASS. The built page: door both ways,
+148.2 s and 147.2 s, 0 px drift, 0 hearts.
+
+**Not run, plainly:** the whole suite (the lead: it runs once, in ENG-W5JOIN's bar), so also the touched-unreached list; the lock and drawcheck
+since the four landings.
 
 ## Open, none hidden
+- **The trolley's lesson ("How polite. Flick up and hop over it.") can go unshown on the page**: 1 of the 4 page plays on 045fd926a (grown-up
+  Normal, sideways: play-045fd926a/said-adult-normal-sideways.txt, nothing between x 17,017 and 21,346). The level sends it: 24 of 24 headless
+  plays, about 300 px before the trolley. LIKELY, not proved: "Flick up" makes it a jump tip, and he hops a gap just as it is sent, so the queue
+  counts the move as done and drops it. Dot's queue is an engine lane's.
 - World 5's painted backdrop shows a mossy bank in every gap that reads as a floor. ENG-LIGHT's mist cures it (J5).
 - The broad stump he ends on is a bark block (art lane: a cut stump, 360 wide, about 55 high, flat top).
 - Before a crumbled bough comes back he must fall or leave it: alone, its gap is always one double jump; two in a row are reached by a drop

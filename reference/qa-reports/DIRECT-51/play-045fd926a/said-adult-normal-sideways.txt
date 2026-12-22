@@ -1,0 +1,59 @@
+{"stage":"5-1","bot":"adult","setting":"normal","orient":"sideways","wall":228,"end":"shrine","g":148.5,"x":32452,"exitX":32488,"lost":[],"hits":0,"rescues":0,"taps":35,"cardTaps":6,"pageErrors":0,"consoleErrors":0,"err":"","plats":[149,149],"endText":"STAGE CLEARED! Stage 5-1 · Don't Sit Normal NEW MEDALS Not a scratch! TIME 2:28 SCORE 28,600 BEST New! PETALS 79/121 FOES 0 HITS 0 Meeca's trail: A Carving Cut "}
+  SAID STORY (Next): The Orchid Sanctuary was the loveliest place on the whole road, and Pokey was counting the insides of his own eyelids.
+  SAID STORY (Next): It was barely afternoon, and the orchids were already closing, a few at a time.
+  SAID STORY (Next): On the trunk of the first tree, someone had carved a message with something small and sharp.
+  SAID STORY (Next): The letters were shaky, as if they'd been cut in a hurry. POKEY. DON'T SIT. M.
+  SAID STORY (Next): She got away from them.
+  SAID STORY (Next): She what? No. I followed that column the whole way up. She walked the whole way, Pokey, I watched her—
+  SAID STORY (Next): Dot stopped and looked at the letters again.
+  SAID STORY (Next): With a hairpin. She's so resourceful. She's the most resourceful person I know.
+  SAID STORY (Next): And now she doesn't have a hairpin, so if she needs to pick a lock, and I'm saying she will, she'll do it with a spoon.
+  SAID STORY (Next): She'll find a spoon. She always finds a spoon.
+  SAID STORY (Next): If she carved one, she carved more. She never leaves just one of anything. Watch the trees.
+  SAID STORY (Next): A little table stood in the middle of the path, set for two: china cups,
+  SAID STORY (Next): a plate of tiny cakes, two soft chairs, and a card in careful handwriting on a silk napkin.
+  SAID STORY (Next): "Do sit. The pot is warm. It is always warm."
+  SAID STORY (Next): That's very polite.
+  SAID STORY (Next): That's what makes it scary.
+  SAID STORY (Next): Pokey looked at the chairs. They looked back.
+  SAID STORY (Next): Dot. Be honest. How bad would it be if I just sat for one minute?
+  SAID STORY (Next): You'd be a chair, Pokey. You'd be, forever, a very still chair.
+  SAID 2.5s x459: DotBark is safe. Soft isn't. That's the rule.Tap here when you've read it. I'll wait!
+  SAID 3.2s x644: Dot+1Bark is safe. Soft isn't. That's the rule.Tap here when you've read it. I'll wait!
+  SAID 4.8s x1076: DotBark is safe. Soft isn't. That's the rule.Tap here when you've read it. I'll wait!
+  SAID 5.9s x1319: DotFlick up to hop up or over.Skip tips
+  SAID 6.6s x1530: Dot+1Flick up to hop up or over.Skip tips
+  SAID 8.7s x2093: DotBark is safe. Soft isn't. That's the rule.
+  SAID 13.9s x3229: Dot+1Bark is safe. Soft isn't. That's the rule.
+  SAID 15.6s x3623: PokeyDon't sit. All right, Meeca.
+  SAID 19.3s x4644: Pokey+1Don't sit. All right, Meeca.
+  SAID 19.9s x4810: DotThey close when we get near. Rude.
+  SAID 21.7s x5260: Dot+1They close when we get near. Rude.
+  SAID 22.2s x5313: DotShaky branches drop. Don't stop on them!
+  SAID 23.4s x5647: Dot+1Shaky branches drop. Don't stop on them!
+  SAID 26s x6233: Dot+2Shaky branches drop. Don't stop on them!
+  SAID 28.5s x6684: DotThey close when we get near. Rude.
+  SAID 29.2s x6737: Dot+1They close when we get near. Rude.
+  SAID 31.3s x7205: Dot+2They close when we get near. Rude.
+  SAID 33.4s x7781: Dot+1They close when we get near. Rude.
+  SAID 33.9s x7919: DotSoft makes you sleepy, Pokey. Don't stop on it.
+  SAID 37.6s x8815: Dot+1Soft makes you sleepy, Pokey. Don't stop on it.
+  SAID 51.5s x11696: DotSlide your thumb up to climb.
+  SAID 73.4s x15951: DotA bouncy bloom! Land on it to cross.
+  SAID 75s x16411: Dot+1A bouncy bloom! Land on it to cross.
+  SAID 77.7s x17017: DotFlick up onto the mushroom to bounce.
+  SAID 96.4s x21346: DotAnother one. They've been talking.
+  SAID 97s x21512: Dot+1Another one. They've been talking.
+  SAID 99.1s x21871: DotAnother one. They've been talking.
+  SAID 113.2s x24698: PokeyIs something following us?
+  SAID 113.7s x24854: Pokey+1Is something following us?
+  SAID 116.4s x25403: PokeyIs something following us?
+  SAID 120.6s x26208: DotJust the evening. Keep walking.
+  SAID 121.8s x26465: Dot+1Just the evening. Keep walking.
+  SAID 124.9s x27064: DotJust the evening. Keep walking.
+  SAID 142.5s x31213: Pokey+1It's set for two.
+  SAID 144.6s x31662: PokeyIt's set for two.
+  SAID 145.2s x31788: Pokey+1It's set for two.
+  SAID 146.3s x32034: PokeyIt's set for two.
+  SAID 147.4s x32277: DotWe're not staying.
+EXIT 0
