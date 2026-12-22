@@ -18,6 +18,10 @@
  *      guard he pushes on into until a gust knocks it over (the walk's wait). Only the engine letting him by counts.
  *      World 5's feast (ENG-W5D, REACH_FEAST; w5Feast.ts) as it plays: he stands on LET IT BREAK's cookie till it goes and the jelly throws
  *      him over the cliff, and he lands on a bridge's jelly as it swells and is thrown higher. Only the engine's own throws count.
+ *      World 5's musical web (ENG-W5E, REACH_PADS; w5Pads.ts) by its tune: a leaf shut just now is still somewhere to go, each move onto or off a
+ *      leaf starts at the moment of the round the tune has him there, and a bell's leaves only once he has held the silk line that rings them.
+ *      The round then runs on in the engine: a leaf that folds under him drops him. (That one round is long enough to walk the whole row is
+ *      the row's own check, w5Pads.ts walkFaults, not this search's.)
  *   3. Every collectible still lying there is tried from the places near it: touched for a flower, a heart or a seed, punched open for a
  *      nest's netting, crouched beside for a keepsake in a fern. Only the engine saying it was picked up counts.
  *   4. From every place reached, the way on to the shrine is looked for (a move that leads somewhere already known to lead there); a
@@ -47,6 +51,7 @@ import { awayLeft, CAP, type Capuchin, type CapState } from './capuchin.ts';
 import type { Waterfall } from './waterfalls.ts';
 import type { FruitTree } from './w4Play.ts';
 import type { FeastPlay } from './w5Feast.ts'; // (ENG-W5D)
+import { PADS, type W5Pads } from './w5Pads.ts'; // (ENG-W5E)
 import { DOOR, type SpireDoor } from './spire/spireDoor.ts';
 
 export type NodeKind = 'p' | 'v' | 'r' | 'l' | 'b' | 'n';
@@ -195,6 +200,10 @@ const KEEP_REACH = { side: 45, before: 160, spare: 0.4, fruitWait: 12, eatWait: 
 
 /** the feast's moves (ENG-W5D; w5Feast.ts), on unless planted off (feastReach.test.ts plants each off: RED) */
 export const REACH_FEAST = { letBreak: true, swell: true, whole: true };
+
+/** the musical web's leaves (ENG-W5E; w5Pads.ts), on unless planted off (padsReach.test.ts plants each off: RED). `tune`: he goes by the tune;
+ *  `rung`: a bell's leaves play once its line has been held (off: they never do) */
+export const REACH_PADS = { tune: true, rung: true };
 
 export class RealReach {
   readonly sim: RealPlay;
@@ -422,6 +431,7 @@ export class RealReach {
     const sim = this.sim;
     for (const dir of [-1, 1] as const) {
       sim.stand(x, pl.y);
+      this.playTune(pl.id); // (ENG-W5E)
       let last = x;
       let still = 0;
       let waited = false;
@@ -602,7 +612,7 @@ export class RealReach {
     while (this.pending.length) {
       const q = this.pending.shift()!;
       const fp = this.platformById(q.fromId), tp = this.platformById(q.id);
-      if (!fp || !tp || (tp.broken && tp.art !== 'orchid')) continue;
+      if (!fp || !tp || (tp.broken && tp.art !== 'orchid' && !this.padOf(tp.id))) continue; // (ENG-W5E: padOf)
       const from = this.standAnchor(fp, q.fromX);
       const to = this.standAnchor(tp, q.x);
       this.add(to, from.key);
@@ -659,8 +669,44 @@ export class RealReach {
     for (const c of f.row.cookies) if (c.run || drops.has(c.id)) Object.assign(this.platformById(c.id) ?? {}, { broken: false, fragileTimer: undefined, regrowAt: undefined });
   }
 
+  /** the musical web (ENG-W5E: w5Pads.ts), or null */
+  private web(): W5Pads | null {
+    return (this.sim.e.w5 as unknown as { web?: W5Pads | null } | null)?.web ?? null;
+  }
+
+  /** the leaf this platform is, when its round can play: its group and its place in walking order (a bell's: once the line that rings it was held) */
+  private padOf(id: number | undefined): { i: number; k: number } | null {
+    const web = this.web();
+    if (!web || id === undefined || !REACH_PADS.tune) return null;
+    for (const [i, g] of web.groups.entries()) {
+      const k = g.pads.findIndex((q) => q.plat === id);
+      if (k < 0) continue;
+      if (!g.ring) return { i, k };
+      const line = web.silk.findIndex((q) => q.id === g.ring!.line);
+      return REACH_PADS.rung && line >= 0 && this.reached.has(`l${web.vines[line].id}`) ? { i, k } : null;
+    }
+    return null;
+  }
+
+  /**
+   * He is put on leaf `on`, or sets off for leaf `to` (platform ids; neither a leaf: nothing): their rows play, at the moment the tune has him
+   * there. Setting off from a leaf, that is as he comes to it, a beat before it folds; from anywhere else, as the leaf he goes for opens
+   */
+  private playTune(on: number | undefined, to?: number) {
+    const web = this.web(), a = this.padOf(on), b = this.padOf(to);
+    if (!web || (!a && !b)) return;
+    for (const i of new Set([a, b].flatMap((q) => (q ? [q.i] : [])))) {
+      const T = web.timesOf(i), ks = [a, b].flatMap((q) => (q?.i === i ? [q.k] : []));
+      const t = Math.max(...ks.map((k) => T.open[k]), a?.i === i ? T.fold[a.k] - PADS.step : 0) + DT;
+      Object.assign(web.st[i], { on: true, t, left: web.groups[i].ring?.rounds ?? 0 });
+      web.groups[i].pads.forEach((q, k) => { const pl = this.platformById(q.plat); if (pl) pl.broken = !(t >= T.open[k] && t < T.shut[k]); });
+    }
+    // (put somewhere far off, World 5's play starts him afresh on the next frame, and the row with him: w5Play.ts step. He is there already)
+    Object.assign(this.sim.e.w5 as object, { last: { x: this.sim.p.x, y: this.sim.p.y } });
+  }
+
   /** put him at a place, ready to move */
-  private placeAt(a: Anchor, m: MoveSpec) {
+  private placeAt(a: Anchor, m: MoveSpec, target?: Target) {
     const sim = this.sim;
     this.wholeCookies();
     // (every move is played from a place on the way, before the shrine: the engine latches the exit once an earlier move reached it, and
@@ -715,6 +761,7 @@ export class RealReach {
       sim.fly(a.x!, a.y!, 0, -(m.swell ? this.platformById(a.id)!.swellV! : PHYS.bounceV), 1);
       sim.e.launched = true;
     }
+    this.playTune(a.kind === 'p' ? a.id : undefined, target?.kind === 'p' ? target.id : undefined); // (ENG-W5E)
   }
 
   // ───────────── a move ─────────────
@@ -723,7 +770,7 @@ export class RealReach {
   private run(from: Anchor, m: MoveSpec, target: Target): { end: Anchor | null; hit: boolean; died: boolean } {
     const sim = this.sim;
     this.trials++;
-    this.placeAt(from, m);
+    this.placeAt(from, m, target);
     if (m.clock !== undefined) sim.vineClock = m.clock * TIMED.period;
     // (by way of her wake: he waits at the lip for her next blow and goes as it starts)
     const wake = m.via !== undefined ? this.wakeRow[m.via] : -1;
@@ -1254,7 +1301,7 @@ export class RealReach {
     const out: Target[] = [];
     for (const pl of sim.platforms) {
       // (a closing orchid shut just now opens again: it is still somewhere to get to)
-      if (pl.broken && pl.art !== 'orchid') continue;
+      if (pl.broken && pl.art !== 'orchid' && !this.padOf(pl.id)) continue; // (nor a leaf of the web's: ENG-W5E, padOf)
       if (pl.type === 'bouncy') {
         if (!this.reached.has(`b${pl.id}`)) out.push({ key: `b${pl.id}`, kind: 'b', x0: pl.x, x1: pl.x + pl.width, y: pl.y, id: pl.id });
         continue;
