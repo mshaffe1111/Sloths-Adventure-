@@ -1,6 +1,6 @@
 # ENG-W5F: 5-5's pieces: the golden orchid post, the wilted post, teapot steam, the basket row
 
-**DRAFT, 11:30 AM: the bar on 93992048d is still running; STATE, proof and hours are filled in when it ends.**
+**DRAFT, 11:24 AM: the bar on 93992048d is still running; STATE, proof and hours are filled in when it ends.**
 
 ## For the level builder (read first)
 Rows on a `DirectLayout` beat; rules and numbers in `src/game/w5Dare.ts`. The maker THROWS, in words, on every "never" below. The five toys
