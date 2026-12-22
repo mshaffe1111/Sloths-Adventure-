@@ -360,6 +360,52 @@ test("a wall's end face stops at the step that stands against it, not at the flo
   assert.equal(faceCut(818, 878), 902);
 });
 
+test('the ring is painted at his pace: one square a frame at a run, never a square missing at any speed, and as fast as the budget lets it after a jump (ENG-STEPFOOT: three in one frame, a hitch every 256 units)', async () => {
+  const { recs, ctx2d, restore } = stubArt();
+  try {
+    const { drawProtoScene, groundSquaresInk, protoArtReady, releaseGroundChunks, ringQuota, setKitWorld } = await import('./protoArt.ts');
+    const { warmGround } = await import('./groundPaint.ts');
+    setKitWorld(1);
+    for (let i = 0; i < 20 && !(protoArtReady() && warmGround(1)); i++) await new Promise((r) => setTimeout(r, 5));
+    const plats = [P(0, 30000, 1400, { height: 30000 })];
+    const main = ctx2d('main', { width: 1100, height: 540 }) as unknown as CanvasRenderingContext2D;
+    const st = { brokeAt: new Map(), movedAt: new Map() };
+    const run = (dx: number, dy: number, frames: number, jump = 0) => {
+      releaseGroundChunks();
+      let x = 8000, y = 3000, most = 0, holes = 0;
+      const seen = new Set<unknown>();
+      const frame = () => {
+        main.setTransform(2, 0, 0, 2, -x * 2, -y * 2);
+        const had = new Set(groundSquaresInk().map((q) => q.k));
+        recs.length = 0;
+        drawProtoScene(main, plats, [], [], 0, { x0: x, x1: x + 1023, y0: y, y1: y + 511 }, st);
+        for (let cy = Math.floor(y / 256); cy <= Math.floor((y + 511) / 256); cy++) for (let cx = Math.floor(x / 256); cx <= Math.floor((x + 1023) / 256); cx++) if (!had.has(cx + ',' + cy)) holes++;
+        let made = 0;
+        for (const q of groundSquaresInk()) if (!seen.has(q.cv)) { seen.add(q.cv); made++; }
+        return made;
+      };
+      for (let i = 0; i < 30; i++) frame();
+      x += jump;
+      for (let i = 0; jump && i < 15; i++) frame();
+      holes = 0;
+      for (let i = 0; i < frames; i++) { x += dx; y += dy; most = Math.max(most, frame()); }
+      return { most, holes };
+    };
+    // (300 units a second at 30 frames, either way and down a slope; then a roll, a fling and a long fall)
+    for (const [dx, dy] of [[10, 0], [-10, 0], [10, 6]]) assert.deepEqual(run(dx, dy, 120), { most: 1, holes: 0 }, `a run of ${dx},${dy} a frame`);
+    for (const [dx, dy] of [[20, 0], [32, 12], [0, 40], [25, 40], [0, 60]]) assert.equal(run(dx, dy, 100).holes, 0, `at ${dx},${dy} a frame no square the view reaches is missing`);
+    // (put back far away, as a respawn, then a run: the jump is no speed)
+    assert.deepEqual(run(10, 0, 60, 6000), { most: 1, holes: 0 }, 'a run after a respawn far off');
+    // (the quota on its own: one when he stands or there is time, more only as the view closes in, never past the budget)
+    assert.equal(ringQuota([200, 200, 200], 0, 3), 1);
+    assert.equal(ringQuota([250, 250, 250, 250], 10, 3), 1);
+    assert.equal(ringQuota([250, 250, 250, 250, 250, 250], 60, 3), 2);
+    assert.equal(ringQuota([20, 20, 20, 20], 60, 3), 3);
+  } finally {
+    restore();
+  }
+});
+
 // R-165.243 (the lead's 1-1 x11560 / 1-7 stills, 11-14): a thin dark line straight across World 1's backdrop, one device row, at the
 // top of every ground lip. Lips 0 and 1 are packed right under the soil fills (the sheet row above each is opaque soil in every world:
 // tools in POLISH-10's REPORT), and drawn to their frame's top edge the filter pulled that row in: a ground square's row went from clear
