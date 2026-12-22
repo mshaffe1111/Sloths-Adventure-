@@ -42,7 +42,7 @@ import { DOT_LINES } from '../dotLinesData.ts';
 
 /** the level's lines by their dotLinesData id (the lead's words, 12-22: a change is a text edit in that one row) */
 export const LINE_IDS_52 = {
-  start: 'say.5-2.start', start2: 'say.5-2.start.dot', look: 'say.5-2.look', wait: 'say.5-2.wait', ladder: 'say.5-2.ladder', lip: 'say.5-2.lip', rules: 'say.5-2.rules', card: 'say.5-2.card',
+  start: 'say.5-2.start', start2: 'say.5-2.start.dot', look: 'say.5-2.look', wait: 'say.5-2.wait', ladder: 'say.5-2.ladder', lip: 'say.5-2.lip', two: 'say.5-2.two', rules: 'say.5-2.rules', card: 'say.5-2.card',
 } as const;
 const line = (id: string): string => {
   const r = DOT_LINES.find((q) => q[0] === id);
@@ -71,6 +71,7 @@ type Pt = { x: number; y: number };
 type Row = { x: number; floor: number; n: number };
 const ground = (x0: number, x1: number, y: number): Floor => ({ x0, x1, y, style: 'moss_stone' });
 const bough = (x0: number, x1: number, y: number): Floor => ({ x0, x1, y, style: 'moss_stone', thin: 24 });
+const lamp = (x: number, floor: number) => ({ kind: 'lamp' as const, x, floor });
 /** one petal at walking height, or `up` px over the floor */
 const petal = (x: number, floor: number, up: number = PETAL): Row => ({ x: Math.round(x), floor: floor - (up - PETAL), n: 1 });
 /** petals along a hop over what stands at x: up, over, down (the good line) */
@@ -94,6 +95,10 @@ export interface Marks52 {
   forks: Array<{ name: string; x0: number; x1: number; tops: number[]; low: number }>;
   /** the sparkling stump past the three chairs: where they queue up behind him */
   queue: Pt;
+  /** the crux's flag: from here on the lamps are lit */
+  lamps: number;
+  /** the first gap that wants two jumps: its edges, the tabletop's height he leaves by, and the soft bed's floor under it */
+  two: { x0: number; x1: number; y: number; bed: number };
   /** beat 3's dead end: the bough back over the three chairs, and the step he sees it from */
   deadEnd: { x0: number; x1: number; y: number; step: Pt }; rules: number;
 }
@@ -195,12 +200,16 @@ export function build52(s: Setting): { layout: DirectLayout; marks: Marks52 } {
     dining: pieces.flat(),
   });
 
-  // 5 THE DINING ROOM, over a real drop: islands of tables and backs, a seat waiting in every gap between two backs
-  beat('5 the dining room', 1420, (at) => {
-    const y = 420, first = [...backs(at(500), y, 1, 2), table(at(690), 190, y, 1)], I = islands(y, at(880), at(1188), [backs(at(985), y, 2, 3, 1)]);
+  // 5 THE DINING ROOM: tables and wooden backs, a seat waiting in every gap between two backs. Off its second table the first gap that wants two
+  // jumps (Dot says so on the way to it), a soft bed under it, one hop deep; then the next backs and the first real drop
+  beat('5 the dining room', 1630, (at) => {
+    const y = 420, far = at(1110), chain = [...backs(at(500), y, 1, 2), table(at(690), 190, y, 1), ...backs(at(1195), y, 2, 3, 1)], end = at(1195) + 2 * NEXT + DINING.backW / 2;
+    m.two = { x0: at(880), x1: far, y: y - DINING.tops[0], bed: 530 };
     return {
-      floors: [ground(at(0), at(880), y), ...I.floors!, ground(at(1188), at(1330), 420), ground(at(1330), at(1420), 360)], dining: [table(at(140), 250, y, 1), ...first, ...I.dining!],
-      petals: [petal(at(265), y - 56), ...overBacks(at(500), y, 1, 2), petal(at(785), y - 56), ...overBacks(at(985), y, 2, 3, 1)],
+      floors: [ground(at(0), at(880), y), ground(at(880), far, m.two.bed), easy ? ground(far, at(1540), y) : bough(far, end, y), ...hard(ground(end + 95, at(1540), y)), ground(at(1540), at(1630), 360)],
+      softBeds: [{ kind: 'mossBed', x: at(995), floor: m.two.bed, take: 'A' }], says: [{ x: at(330), text: LINES_52.two, teach: true }],
+      dining: [table(at(140), 250, y, 1), ...chain],
+      petals: [petal(at(265), y - 56), ...overBacks(at(500), y, 1, 2), petal(at(935), y - 56, 120), petal(at(1020), y - 56, 150), ...overBacks(at(1195), y, 2, 3, 1)],
     };
   });
   // 5b UP THE BACKS, and THE BRAVE WAY over them: two small boughs up in the air to the last tabletop, where Pell's note is
@@ -296,10 +305,11 @@ export function build52(s: Setting): { layout: DirectLayout; marks: Marks52 } {
   beat('8c bring another, quickly', 1770, (at) => {
     const y = 890, up = easy ? 160 : 210, top = y - up, face = at(1340);
     const L = ladder(face, y, up, at(934), at(1110), 'quick', { lane: 'left' });
+    m.lamps = at(200);
     const crumb = (x0: number, x1: number): Floor => ({ ...bough(x0, x1, y), crumble: true });
     return {
       floors: [ground(at(0), at(110), 830), ground(at(110), easy ? face : at(330), y), ...hard(bough(at(388), at(548), y), crumb(at(606), at(766)), bough(at(812), face, y)), ground(face, at(1770), top)],
-      flags: [f(at(200), y), f(at(1715), top)], chairs: [L.row, { x0: face, x1: at(1600), floor: top, at: [face + CHAIRS.w / 2 + 60], lane: 'left', lip: true, say: LINES_52.lip, id: 'lip' }],
+      flags: [f(at(200), y), f(at(1715), top)], lights: [lamp(at(285), y), lamp(at(880), y), lamp(at(1748), top)], chairs: [L.row, { x0: face, x1: at(1600), floor: top, at: [face + CHAIRS.w / 2 + 60], lane: 'left', lip: true, say: LINES_52.lip, id: 'lip' }],
       petals: [petal(at(55), 830), petal(at(468), y), petal(at(686), y), petal(at(1110), y, 150), ...L.stair.slice(0, 2), petal(at(1655), top)],
     };
   });
@@ -309,6 +319,7 @@ export function build52(s: Setting): { layout: DirectLayout; marks: Marks52 } {
     return {
       floors: [...pit(at(0), at(115), y), over(at(115), at(720), y), ...pit(at(720), at(852), y), over(at(852), at(1305), y), ...pit(at(1305), at(1435), y)],
       chairs: [{ x0: at(225), x1: at(610), floor: y, at: [at(330), ...hard(at(480))], lane: 'left', carry: true, id: 'edge' }, { x0: at(962), x1: at(1195), floor: y, at: [at(1060)], lane: 'right', id: 'edge2' }],
+      lights: [lamp(at(170), y), lamp(at(680), y), lamp(at(905), y), lamp(at(1262), y)],
       petals: [petal(at(55), y, 120), petal(at(330), y, 150), petal(at(780), y, 125), petal(at(1060), y, 150), petal(at(1360), y, 120)],
     };
   });
@@ -316,6 +327,7 @@ export function build52(s: Setting): { layout: DirectLayout; marks: Marks52 } {
   // 9 THE CURTAIN CALL: four of them beside the path bow one after another as he goes by; then the napkin
   beat('9 the curtain call', 860, (at) => ({
     floors: [ground(at(0), at(80), easy ? 725 : 675), ground(at(80), at(130), 740), ground(at(130), at(860), 800)], flags: [f(at(40), easy ? 725 : 675)],
+    lights: [lamp(at(180), 800), lamp(at(760), 800)],
     // (evenly spaced: the bows come in a rhythm)
     chairs: [{ x0: at(245), x1: at(690), floor: 800, at: [at(285), at(405), at(525), at(645)], id: 'bows' }],
     petals: [petal(at(345), 800, 66), petal(at(585), 800, 66)],
@@ -324,15 +336,16 @@ export function build52(s: Setting): { layout: DirectLayout; marks: Marks52 } {
     m.napkin = at(470);
     m.exit = { x: at(800), y: 800 };
     return {
-      floors: [ground(at(0), at(210), 830), ground(at(210), at(690), 860), ground(at(690), at(1120), 800)], props: [{ kind: 'pot', x: at(105), floor: 830 }],
+      floors: [ground(at(0), at(210), 830), ground(at(210), at(690), 860), ground(at(690), at(1120), 800)], props: [{ kind: 'pot', x: at(105), floor: 830 }], lights: [lamp(at(272), 860), lamp(at(650), 860)],
       chairs: [{ x0: at(325), x1: at(575), floor: 860, at: [m.napkin], card: NAPKIN_52, id: 'napkin' }],
       says: [{ x: at(190), text: LINES_52.card, story: 'Dot' }],
       petals: [petal(at(105), 830, 116)],
     };
   });
 
-  const layout: DirectLayout = { width: x, height: Y52.height, spawn: f(565, 845), exit: f(m.exit.x, m.exit.y), waterY: Y52.water, light: [{ x: 0, mood: 'dusk' }], beats };
-  const HEIGHTS = new Set(['y', 'floor', 'top', 'bottom', 'low', 'tops']);
+  const layout: DirectLayout = { width: x, height: Y52.height, spawn: f(565, 845), exit: f(m.exit.x, m.exit.y), waterY: Y52.water, // (the warm evening to past its middle, then dusk: the lamps are lit from the crux's flag on)
+    light: [{ x: 0, mood: 'dusk' }, { x: m.lamps, mood: 'lamps', over: 4400 }], beats };
+  const HEIGHTS = new Set(['y', 'floor', 'top', 'bottom', 'low', 'tops', 'bed']);
   /** every height in a row, SKY lower (a fresh copy: the constants above are shared by both settings) */
   const lower = <T>(q: T): T => (Array.isArray(q) ? q.map(lower) : q && typeof q === 'object'
     ? Object.fromEntries(Object.entries(q).map(([k, v]) => [k, HEIGHTS.has(k) ? (Array.isArray(v) ? v.map((n: number) => n + SKY) : (v as number) + SKY) : lower(v)])) : q) as T;
