@@ -70,7 +70,9 @@ twice as long, and the next leaf sparkles. Leaves open in the tune's order but a
 (padsRow.test). No leaf he was just told to use closes under him: the slowest walker sets off as the first leaf's stillness ends and takes
 0.64 s on every leaf (every bot tier is quicker), on every bark-to-bark group, both settings, real engine; planted with a short fold he is
 dropped (RED). Swing onto a leaf, 60 let-gos over a whole round: Normal 21 on a leaf and 39 on bark or the low road, Easy 35 and 25; none
-costs a heart. Room restart equals a fresh start for 10 s (w5Pads.test), planted RED. @@COST@@
+costs a heart. Room restart equals a fresh start for 10 s (w5Pads.test), planted RED. What the web alone adds a frame (5-72, a whole round, the real
+page): sideways 10.9 pictures (15 at most), upright 13.5, and no gradients. (Upright the page also bakes about ten new ground tiles, once, as the view
+moves on: 81 gradients on those frames, all from the ground's own painter, traced by its call sites.)
 
 **The quiet place, measured** (`quiet/quiet-5-74.png`, the real page): what he hears: music -17.2 dB; 2 s after he walks in it is gone and the quiet
 is -31.8; the line -24.9, 7.7 under the music; back to -17.0 within 2 s of leaving. Bars 5 and 6 of Meeca's lullaby, "slow the thorn that...": the
@@ -83,13 +85,16 @@ the stop switched off the same run scares it up before it bows. Out within 0.2 s
 ## Pictures
 `pics-pads` 5-70 (and Easy's sparkle), `pics-silkline` 5-71, `pics-web` 5-72, `pics-swingpad` 5-73, `pics-ring` 5-74, `pics-bowrun` a runner at the spider, upright 390x844 and sideways 844x390
 at 2x. For stills he is PLACED on a leaf or a line; the tests and bots are what play it.
-**What looks rough:** @@ROUGH@@
+**What looks rough:** (1) the webs are lace doilies, a stand-in, and read as cloth up close; (2) the leaves are small paintings blown up, so
+they are soft-edged beside the bark; (3) an opening leaf jumps from a closed flower to a banana leaf: two paintings, no frame between;
+(4) upright, the spider's scene leaves half the screen as bare ground, because the toy's bark is deep: a level should put something under it.
 
 ## Owed
 - **Art (ART-W5C):** padShut, padBud, padOpenA/B, padFold1/2, webPanel, silkEnd, bellPull, spiderBow1/2. Stand-ins: a small leaf, the closed orchid,
   the banana leaf, the yellow leaf, the web doily, today's silk strand, the live spider's crouch. Swap them in `WEB_ART` (w5PadsLook.ts).
 - **By ear:** nobody has heard it on a phone. The notes and when they play are tested; how loud they sit under the music is not judged.
-- @@OWED@@
+- **5-4 on this head:** beat 6b ('high') is refused as it can be flown over; DIRECT-54 has the number.
+- **ENG-LIGHT's own `lightMoment` line** stays beside `MOMENT_NAMERS` at the join.
 
 ## Found, not mine
 - A body coming down beside a step's side, where two floors only MEET, sank between them and fell out of the world (toy 5-73, kid Normal 4, at
