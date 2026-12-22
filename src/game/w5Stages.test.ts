@@ -15,18 +15,17 @@ import { stageSpec } from './stagePlan.ts';
 
 const SEEDS = Array.from({ length: 16 }, (_, i) => 1 + i * 37);
 type Built = ReturnType<typeof buildProtoStage> & { w5info: W5Info };
-const build = (id: '5-2' | '5-3', s: number) => buildProtoStage(levelConfig(id), s, HAND_STAGES[id]) as Built;
+const build = (id: '5-3', s: number) => buildProtoStage(levelConfig(id), s, HAND_STAGES[id]) as Built;
 const w5 = (st: Built) => st.proto.w5 as W5Extras;
 const hinted = (st: Built, old: string) => st.proto.hints.find((h) => h.text === old);
 
-test('5-2 and 5-3 are hand-built, and their lengths differ', () => {
-  assert.equal(HAND_STAGES['5-2'], '5-2');
+test('5-3 is hand-built, and its length is not 5-2\'s', () => {
   assert.equal(HAND_STAGES['5-3'], '5-3');
   for (const id of ['5-2', '5-3']) assert.ok(STAGE_SECONDS[id] >= 150 && STAGE_SECONDS[id] <= 300, id);
   assert.notEqual(stageSeconds('5-3'), stageSeconds('5-2'));
 });
 
-for (const id of ['5-2', '5-3'] as const) {
+for (const id of ['5-3'] as const) {
   test(`${id}: every roll can be finished, has one exit, runs its full length, needs no pickup moved, and keeps nothing past the shrine`, () => {
     for (const s of SEEDS) {
       const st = build(id, s);
@@ -80,9 +79,9 @@ for (const id of ['5-2', '5-3'] as const) {
 
 // (the old 5-1's opening went with it, 12-22: its carving and its table are the direct level's, directLevel51.test.ts. What else it showed
 //  is still met in the stages after it: soft chairs, the guests who sat, awake spiders)
-test('the soft chairs, the guests who sat and the awake jumping spiders are still met in 5-2 and 5-3, and the table card keeps its words', () => {
+test('the soft chairs, the guests who sat and the awake jumping spiders are still met in 5-3 and 5-5, and the table card keeps its words', () => {
   for (const s of SEEDS) {
-    const a = build('5-2', s), b = build('5-3', s);
+    const a = build('5-5' as '5-3', s), b = build('5-3', s);
     assert.ok([a, b].every((st) => (w5(st).chairs ?? []).some((c) => !c.wrapped)), `seed ${s}: a soft chair in each`);
     assert.ok([a, b].some((st) => (w5(st).chairs ?? []).some((c) => c.wrapped)), `seed ${s}: the guests`);
     assert.ok([a, b].every((st) => st.enemies.every((e) => e.type === 'spider')) && [a, b].some((st) => w5(st).spiders!.some((sp) => !sp.doze)), `seed ${s}: an awake spider in one or the other`);
@@ -91,32 +90,23 @@ test('the soft chairs, the guests who sat and the awake jumping spiders are stil
   assert.equal(findForStage(5, 1), null);
 });
 
-test("5-2: Dot's rules, the threads and their sleeping spiders, the cakes, the Butler, the still-chair line, and Pell's note on a pink bell", () => {
+// (the old 5-2 went the same way, 12-22: its cakes, threads and sleepers are met in 5-3 and 5-5, the Butler in 5-7 and 5-9 (w5Play.test.ts
+//  w5Live), and Pell's note is on the direct level's last tabletop, directLevel52.test.ts)
+test("the threads and their sleeping spiders are met in 5-5, the cakes in 5-3: every sleeper within the hum of a thread, every cake on a floor, none in the first stretch", () => {
+  let sleepersMet = 0;
   for (const s of SEEDS) {
-    const st = build('5-2', s);
-    const x = w5(st);
-    const rules = hinted(st, W5_HINTS.s52rules.old)!;
-    assert.ok(rules.x < 300, 'the rules first');
-    assert.ok(hinted(st, W5_HINTS.s52chair.old), 'You\'d be a very still chair');
-    assert.ok((x.threads ?? []).length >= 6, `seed ${s}: ${(x.threads ?? []).length} threads`);
-    const sleepers = (x.spiders ?? []).filter((sp) => sp.doze);
-    assert.ok(sleepers.length >= 5, `seed ${s}`);
-    // every sleeper lies within the hum of a thread before it (that is how it wakes), but the first: it lies on its own, to be hopped
-    for (const sp of sleepers.slice(1)) {
-      const e = st.enemies.find((q) => q.id === sp.id)!;
+    const a = build('5-3', s), b = build('5-5' as '5-3', s), x = w5(b);
+    assert.ok((x.threads ?? []).length >= 1, `seed ${s}: ${(x.threads ?? []).length} threads`);
+    for (const sp of (x.spiders ?? []).filter((q) => q.doze)) {
+      const e = b.enemies.find((q) => q.id === sp.id)!;
+      sleepersMet++;
       assert.ok(x.threads!.some((t) => t.x1 < e.x && e.x - t.x0 < 680), `seed ${s}: spider ${sp.id} has no thread before it`);
     }
-    assert.ok((x.cakes ?? []).length >= 6, `seed ${s}`);
-    for (const c of x.cakes!) assert.ok(st.platforms.some((p) => p.y === c.y + 34 && p.x <= c.x && p.x + p.width >= c.x), `seed ${s}: a cake over nothing`);
-    assert.ok((x.butlers ?? []).length >= 2, `seed ${s}`);
-    for (const b of x.butlers!) assert.equal(b.dir, -1, 'he faces the way Pokey comes');
-    // the first cake, thread and Butler come well after the start, so Dot's line for each comes first
-    assert.ok(x.threads![0].x0 > 1500 && x.cakes![0].x > 1500 && x.butlers![0].x > 1500);
-    assert.ok(x.chairs!.some((c) => !c.wrapped) && x.chairs!.some((c) => c.wrapped));
-    const note = st.collectibles.find((c) => c.type === 'find');
-    assert.ok(note && note.findId === 'w5_note' && note.hidden === false, `seed ${s}: Pell's blanket note in plain sight`);
-    assert.equal(findForStage(5, 2)?.id, 'w5_note');
+    assert.ok((w5(a).cakes ?? []).length >= 1, `seed ${s}`);
+    for (const c of w5(a).cakes!) assert.ok(a.platforms.some((p) => p.y === c.y + 34 && p.x <= c.x && p.x + p.width >= c.x), `seed ${s}: a cake over nothing`);
+    assert.ok(x.threads![0].x0 > 1500 && w5(a).cakes![0].x > 1500, `seed ${s}: met before his first line`);
   }
+  assert.ok(sleepersMet >= 5, `${sleepersMet} sleepers`);
 });
 
 test("5-3: the closing orchids: a harvest from their cups, closing sooner as it goes on, fair, over grass or a soft pit, in the gold light", () => {

@@ -5,7 +5,7 @@
  *   - in the REAL engine on the toy row 5-81 (softHarness.ts), both settings: over the bed his eyes droop and Dot says the rule once, never
  *     a hold; stopped on it he sits and is held (his thumb is not his), never a heart; the wiggle pops him off the way he came onto the
  *     bark past the soft's end; on Easy he stands up by himself within 2 s
- *   - the old rule is gone: standing still on bark in a live World 5 stage (5-2) is safe forever
+ *   - the old rule is gone: standing still on bark in a live World 5 stage (5-3) is safe forever
  *   - the lead's words, held verbatim (12-21)
  */
 import test from 'node:test';
@@ -152,9 +152,9 @@ for (const setting of ['normal', 'easy'] as const) {
   });
 }
 
-test('the old rule is gone: standing still on bark in 5-2 for 12 s costs nothing and holds nothing', () => {
+test('the old rule is gone: standing still on bark in 5-3 for 12 s costs nothing and holds nothing', () => {
   setDifficulty('normal');
-  const sim = new RealPlay('5-2', 1);
+  const sim = new RealPlay('5-3', 1);
   sim.safe = false;
   sim.stand(600, G);
   for (let i = 0; i < 3; i++) sim.frame({ right: true });

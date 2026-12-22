@@ -85,7 +85,7 @@ test('World 5\'s jumping spiders: a clean stomp beats one, and a jump over one, 
   assert.equal(stompTest({ x: 1000, y: G - 4, vy: 300 }, G - 20, sp), null, 'a spider elsewhere');
   assert.deepEqual(stompTest({ x: 1000, y: G - 4, vy: 300 }, G - 20, { ...sp, stompable: true }), { kind: 'stomp', damage: 1 });
   let runs = 0, hits = 0, beaten = 0;
-  for (const id of ['5-2', '5-3'] as const) {
+  for (const id of ['5-5', '5-3'] as const) {
     const base = new RealPlay(id, 1);
     const spiders = (base.e.enemies as Enemy[]).filter((e) => e.type === 'spider');
     assert.ok(spiders.length > 0, `${id}: no spider to test`);

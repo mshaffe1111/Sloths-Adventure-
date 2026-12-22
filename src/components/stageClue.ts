@@ -61,8 +61,7 @@ export const STAGE_CLUES: Record<string, StageClue> = {
   '4-10': C('On the Ground', 'The Sky Sovereign stands on the ground and looks at it as if it might bite.'),
   // ── World 5 · Orchid Sanctuary: her five warnings, cut with a hairpin as she ran
   '5-1': C('A Carving', 'Cut into the bark, shaky and quick: POKEY. DON\'T SIT. M.'),
-  // (5-2 the direct level, direct/level52.ts: the lead's title; its words are the napkin's own card, NAPKIN_52)
-  '5-2': C('A Napkin', '"The cakes are fresh."'),
+  '5-2': C('A Napkin', 'Folded into a tiny sloth. Somebody practiced.'),
   '5-3': C('Closing Early', 'The orchids are folding up, and it is barely afternoon.'),
   '5-4': C('By the Web', 'Cut beside a web, deeper than the others: HANDS OFF THE SILK. M.'),
   '5-5': C('A Slipped Hairpin', 'A long scratch across the bark, where the hairpin slipped.'),

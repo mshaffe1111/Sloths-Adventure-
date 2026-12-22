@@ -74,7 +74,7 @@ const SCENES = {
       ['08c-pond', async (n) => go(n, M.ponds[2].x0 - 160, M.ponds[2].y, 150)],
       ['08d-quick', async (n) => { const g = M.ledges[1]; await go(n + '-a', g.x - 500, g.y, 200); await h.stand(g.x - 160, g.y, 100); await h.key('ArrowRight', 500); await h.step(3500); await h.shot(n + '-b'); }],
       ['09-bows', async (n) => { const b = beat('9 the curtain'); await h.stand(b.x0 + 240, 830, 300); await h.key('ArrowRight', 750); await h.shot(n + '-a'); await h.key('ArrowRight', 800); await h.shot(n + '-b'); }],
-      ['09-napkin', async (n) => go(n, M.napkin - 330, 840, 700, 900)],
+      ['09-napkin', async (n) => go(n, M.napkin - 290, 840, 700, 900)],
       ['09-end', async (n) => go(n, L.exit.x - 200, L.exit.floor, 200, 200)],
     ];
     for (const [n, f] of shots) if (!only || only.some((o) => n.startsWith(o))) await f(n);
@@ -122,11 +122,12 @@ try {
     const step = async (ms) => { for (let t = 0; t < ms; t += 100) { await page.clock.runFor(Math.min(100, ms - t)); await sleep(15); } };
     const h = {
       page, read, step,
-      async stand(x, y, settle = 1200) {
+      async stand(x, y0, settle = 1200) {
+        const y = y0 + 300;
         await read(([x, y]) => { const e = window.__engine(); const p = e.player; Object.assign(p, { x, y, vx: 0, vy: 0, grounded: true, climbing: false, hanging: false, facing: 1, invincibleTimer: 0 }); e.lives = 9; e.w5?.calm(); }, [x, y]);
         await step(settle);
       },
-      async put(x, y) { await read(([x, y]) => { const p = window.__engine().player; Object.assign(p, { x, y, vx: 0, vy: 0, grounded: true, climbing: false }); }, [x, y]); await step(300); },
+      async put(x, y0) { const y = y0 + 300; await read(([x, y]) => { const p = window.__engine().player; Object.assign(p, { x, y, vx: 0, vy: 0, grounded: true, climbing: false }); }, [x, y]); await step(300); },
       async key(k, ms) { await page.keyboard.down(k); await step(ms); await page.keyboard.up(k); },
       async shot(name, state) {
         const file = path.join(outDir, `${name}-${orient.id}${setting === 'easy' ? '-easy' : ''}.png`);

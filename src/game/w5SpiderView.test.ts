@@ -96,7 +96,7 @@ function playThrough(id: string, w: number, h: number, every = 1.5, phase = 0.5)
   return { hits, rushes, reached: p.x >= end - 60, x: Math.round(p.x), end };
 }
 
-for (const id of ['5-2', '5-3']) {
+for (const id of ['5-5', '5-3']) {
   test(`${id}: every spider hit, upright and sideways, comes after a crouch on screen for ${WARN} s or more`, () => {
     assert.ok(SPIDER5.tell >= WARN);
     let all = 0;

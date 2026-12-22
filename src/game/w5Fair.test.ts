@@ -190,10 +190,10 @@ function leaveDip(id: string, seed: number, pit: { edge: number; far: number }, 
   return { flicks: -1, steps };
 }
 
-test('World 5\'s dips: with the thumb lifted, one plain flick climbs each step out, with silk on him or not (5-2, 5-3, 5-5)', () => {
+test('World 5\'s dips: with the thumb lifted, one plain flick climbs each step out, with silk on him or not (5-3, 5-5)', () => {
   const bad: string[] = [];
   let dips = 0;
-  for (const id of ['5-2', '5-3', '5-5']) {
+  for (const id of ['5-3', '5-5']) {
     for (const seed of SEEDS.slice(0, 4)) {
       const st = buildProtoStage(levelConfig(id), seed, HAND_STAGES[id]) as Built;
       for (const pit of pitsOf(st)) {
@@ -238,7 +238,7 @@ test('the step help is a plain flick\'s only: at a face taller than one jump, or
 test('the soft rule is taught the first time his eyes droop on soft (a soft chair\'s seat; the direct 5-1\'s rug and bed: directLevel51.test.ts), before he can sit, as a thing tip', () => {
   const row = W5_DOT_LINES.find((l) => l[0] === 'w5.soft')!;
   assert.ok(row, 'the line is approved');
-  for (const id of ['5-2', '5-3']) {
+  for (const id of ['5-3', '5-5']) {
     try {
       localStorage.removeItem(`sloth_tips_${id}`);
     } catch {
@@ -280,7 +280,7 @@ test('held in a soft seat, every wiggle makes him wobble in the silk; free, no w
     most = Math.max(most, Math.abs(sim.e.w5.wobble(sim.t)));
   }
   assert.ok(most > 1, `wobble ${most}`);
-  const s2 = new RealPlay('5-2', 1);
+  const s2 = new RealPlay('5-3', 1);
   for (let i = 0; i < 20; i++) {
     s2.frame({ right: i % 4 < 2, left: i % 4 >= 2 });
     assert.equal(s2.e.w5.wobble(s2.t), 0);
@@ -314,10 +314,10 @@ test('a spider\'s rush is one way: once he is past it, it must crouch again befo
   assert.equal(g.phase, 'calm');
 });
 
-test('5-2 and 5-3 upright at 320 x 782: no spider bites him from behind unless it crouched facing that way, on screen, first', () => {
+test('5-5 and 5-3 upright at 320 x 782: no spider bites him from behind unless it crouched facing that way, on screen, first', () => {
   const bad: string[] = [];
   let hits = 0;
-  for (const id of ['5-2', '5-3']) {
+  for (const id of ['5-5', '5-3']) {
     for (const every of [1.5, 1.1]) {
       const r = new RealPlay(id, 1);
       const e = r.e;

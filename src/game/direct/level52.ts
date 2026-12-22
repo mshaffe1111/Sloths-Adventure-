@@ -47,8 +47,11 @@ export const LINES_52 = Object.fromEntries(Object.entries(LINE_IDS_52).map(([k, 
 /** the table's card, and the one the last chair holds out */
 export const CARD_52 = 'Do sit. The pot is warm. It is always warm.', NAPKIN_52 = 'The cakes are fresh.';
 
-/** the ponds' water, the world's height, and the most a bough stands over the road under it (px) */
-export const Y52 = { water: 990, height: 1300 } as const;
+/** the room over the house (px): every height below is written from the road's own, and the whole level is laid this much lower, so upright the
+ *  camera (never past the world's top) frames him upstairs as it does on the road */
+export const SKY = 300;
+/** the ponds' water and the world's height, as laid; and the most a bough stands over the road under it (px) */
+export const Y52 = { water: 990 + SKY, height: 1300 + SKY } as const;
 export const FORK_UP = 220;
 /** a petal floats this far over its floor (lay.ts PETAL_UP): a row's `floor` is its height plus this */
 const PETAL = 34;
@@ -76,7 +79,7 @@ const overBacks = (x: number, floor: number, ...tiers: DiningTier[]): Row[] => t
 
 /** what the tests and the stills read: every place, by name */
 export interface Marks52 {
-  stump: [number, number, number]; table: Pt; note: Pt; find: Pt; exit: Pt; napkin: number;
+  stump: { x0: number; x1: number; y: number }; table: Pt; note: Pt; find: Pt; exit: Pt; napkin: number;
   ponds: Array<{ x0: number; x1: number; y: number; pool: boolean }>; ledges: Array<{ x: number; y: number; top: number }>;
   /** the two-road places: the boughs' span, their heights and the road's under them */
   forks: Array<{ name: string; x0: number; x1: number; tops: number[]; low: number }>;
@@ -105,10 +108,10 @@ export function build52(s: Setting): { layout: DirectLayout; marks: Marks52 } {
 
   // 1 THE SET TABLE
   beat('1 the set table', 1400, (at) => {
-    m.stump = [at(240), at(600), 845];
+    m.stump = { x0: at(240), x1: at(600), y: 845 };
     m.table = { x: at(855), y: 900 };
     return {
-      floors: [ground(at(0), at(240), 900), ground(...m.stump), ground(at(600), at(1290), 900), ground(at(1290), at(1400), 870)],
+      floors: [ground(at(0), at(240), 900), ground(m.stump.x0, m.stump.x1, m.stump.y), ground(at(600), at(1290), 900), ground(at(1290), at(1400), 870)],
       tables: [{ x: m.table.x, floor: 900, card: CARD_52 }],
       chairs: [{ x0: at(712), x1: at(1170), floor: 900, at: [at(755)], id: 'table' }],
       says: [{ x: at(300), text: LINES_52.start, story: 'Pokey' }, { x: at(420), text: LINES_52.start2, story: 'Dot' }],
@@ -288,7 +291,13 @@ export function build52(s: Setting): { layout: DirectLayout; marks: Marks52 } {
     };
   });
 
-  return { layout: { width: x, height: Y52.height, spawn: f(565, 845), exit: f(m.exit.x, m.exit.y), waterY: Y52.water, light: [{ x: 0, mood: 'dusk' }], beats }, marks: m };
+  const layout: DirectLayout = { width: x, height: Y52.height, spawn: f(565, 845), exit: f(m.exit.x, m.exit.y), waterY: Y52.water, light: [{ x: 0, mood: 'dusk' }], beats };
+  const HEIGHTS = new Set(['y', 'floor', 'top', 'bottom', 'low', 'tops']);
+  /** every height in a row, SKY lower (a fresh copy: the constants above are shared by both settings) */
+  const lower = <T>(q: T): T => (Array.isArray(q) ? q.map(lower) : q && typeof q === 'object'
+    ? Object.fromEntries(Object.entries(q).map(([k, v]) => [k, HEIGHTS.has(k) ? (Array.isArray(v) ? v.map((n: number) => n + SKY) : (v as number) + SKY) : lower(v)])) : q) as T;
+  const { width, height, waterY, light, ...rows } = layout;
+  return { layout: { width, height, waterY, light, ...lower(rows) }, marks: lower(m) };
 }
 const N = build52('normal'), E = build52('easy');
 export const MARKS_52: Record<Setting, Marks52> = { normal: N.marks, easy: E.marks };

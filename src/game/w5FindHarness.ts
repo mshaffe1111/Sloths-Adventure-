@@ -4,13 +4,13 @@
  * the world's hand-built stages, in game order; a thing no stage holds THROWS, so a test never passes on nothing.
  */
 import { buildProtoStage, HAND_STAGES } from './protoStage.ts';
-import { levelConfig } from './realPlay.ts';
+import { levelConfig, RealPlay } from './realPlay.ts';
 import type { W5Extras } from './w5Kit.ts';
 import type { W5Info } from './w5Stages.ts';
 
 export type W5Built = ReturnType<typeof buildProtoStage> & { w5info: W5Info; proto: { w5: W5Extras } };
 /** the stages w5Stages.ts builds (5-4 is w5Stage54.ts's: no stumps, no chairs) */
-export const W5_HAND = ['5-2', '5-3', '5-5'] as const;
+export const W5_HAND = ['5-3', '5-5'] as const;
 
 export function w5Where(what: string, has: (st: W5Built) => boolean, layouts = 16): { id: (typeof W5_HAND)[number]; seed: number; st: W5Built } {
   for (const id of W5_HAND) for (let seed = 1; seed <= layouts; seed++) {
@@ -18,6 +18,16 @@ export function w5Where(what: string, has: (st: W5Built) => boolean, layouts = 1
     if (has(st)) return { id, seed, st };
   }
   throw new Error(`no hand-built World 5 stage holds ${what} (layouts 1 to ${layouts})`);
+}
+/** the live World 5 stages after the direct ones, in game order: what no hand-built stage holds any more (the Butler, since 5-2 is the direct
+ *  level "Manners", DIRECT-52 12-22) is looked for in the stages as the game builds them */
+export const W5_LIVE = ['5-3', '5-4', '5-5', '5-7', '5-8', '5-9'] as const;
+export function w5Live(what: string, has: (w5: W5Extras) => boolean, layouts = 8): { id: string; seed: number } {
+  for (const id of W5_LIVE) for (let seed = 1; seed <= layouts; seed++) {
+    const w5 = (new RealPlay(id, seed).stage as unknown as { proto?: { w5?: W5Extras } }).proto?.w5;
+    if (w5 && has(w5)) return { id, seed };
+  }
+  throw new Error(`no live World 5 stage holds ${what} (layouts 1 to ${layouts})`);
 }
 /** a soft chair he can sit in */
 export const softChair = (st: W5Built) => (st.proto.w5.chairs ?? []).find((c) => !c.wrapped);
