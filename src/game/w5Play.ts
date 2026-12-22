@@ -15,6 +15,7 @@ import {
   type GateState, type SoftSpan, type SoftState, type ViewBox, type W5Extras, WOBBLE,
 } from './w5Kit.ts';
 import { propPiece, CARVING_HIGH, cocoonStop, FIREFLY, fireflyAt, HOP_PROP, newTrolley, SHY, SOFT_SINK, stepShy, onRest, seatOpen, seatOut, stepTrolley, STUMP, stumpPetalAt, stumpSpot, TROLLEY, trolleyHomeX, trolleySeat, type HopPropKind, type SwayBloom, type Trolley, type TrolleyState } from './w5Kit.ts';
+import type { ShyState } from './w5Kit.ts'; // ENG-W5T
 import { WALL_H } from './physics.ts';
 import { carvingsForPokey } from './meecaCarved.ts';
 import { FLICKER_CLIPS } from './flickerClips.ts';
@@ -138,7 +139,7 @@ export class W5Play {
   /** (ENG-LIGHT) the light by his x (w5LightRow.ts); null until his first step, and on a stage with no light row */
   private lightSt: LightState | null = null;
   /** the shy orchids by the road (w5Kit.ts stepShy): how open each is, and whether it is shut for him */
-  private shySt: Array<{ open: number; shut: boolean }> = [];
+  private shySt: ShyState[] = [];
   /** ENG-W5C: the polite chairs, the dining room and the cushions (w5ChairsPlay.ts), where the stage has them */
   readonly chairs: ChairsPlay | null = null;
   /** he has moved since the stage started (or since a respawn): standing on soft at the start, reading Dot's first line, never sits him */
@@ -283,7 +284,7 @@ export class W5Play {
   // ── end ENG-LIGHT ──
 
   /** the shy orchids, for the tests and the stills: how open each is (1 open .. 0 closed) */
-  get shyView(): ReadonlyArray<{ open: number; shut: boolean }> {
+  get shyView(): ReadonlyArray<Readonly<ShyState>> {
     return this.shySt;
   }
 

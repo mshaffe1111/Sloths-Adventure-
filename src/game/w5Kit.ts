@@ -981,6 +981,17 @@ export interface ShyOrchid {
   x: number;
   y: number;
   w: number;
+  /** its own number: once he has been beside it, it opens again this far behind him (px), not at SHY.behind. Upright shows only about 125 px
+   *  behind him, so one he is meant to SEE open again carries 60 to 100, and it pops open (SHY.pop; DIRECT-51, 12-22) */
+  opens?: number;
+}
+
+/** a shy orchid's state: how open it is (1 open .. 0 closed), whether it is shut for him, and (one with its own `opens`) whether he has been
+ *  beside it since he came */
+export interface ShyState {
+  open: number;
+  shut: boolean;
+  beside?: boolean;
 }
 
 export const SHY = {
@@ -988,6 +999,13 @@ export const SHY = {
   near: 140,
   /** and opens again once he is this far from it (px), behind him (more than `near`, so it never flickers at the edge) */
   behind: 220,
+  /** one with its own number (ShyOrchid.opens): the least it may be (px), and how near he must come back for it to shut again, as a part of
+   *  that number (never a flicker at its edge) */
+  opensMin: 40,
+  back: 0.6,
+  /** and it POPS open (s): he runs at 285 px/s and upright it is off his screen some 160 px behind him, so at the others' 0.9 s he saw it
+   *  7% open as it left (MEASURED on the page, 390x844) */
+  pop: 0.3,
   /** how long it takes to close, and to open again (s) */
   close: 0.5,
   open: 0.9,
@@ -998,11 +1016,18 @@ export const SHY = {
 } as const;
 
 /** one frame of a shy orchid (pure): how open it is (1 open .. 0 closed) and whether it is closing for him; from his middle x */
-export function stepShy(o: ShyOrchid, st: { open: number; shut: boolean }, mid: number, dt: number): { open: number; shut: boolean } {
+export function stepShy(o: ShyOrchid, st: ShyState, mid: number, dt: number): ShyState {
   const d = Math.abs(mid - o.x);
-  const shut = d < SHY.near ? true : d >= SHY.behind ? false : st.shut;
-  const open = shut ? Math.max(0, st.open - dt / SHY.close) : Math.min(1, st.open + dt / SHY.open);
-  return { open, shut };
+  let shut = d < SHY.near ? true : d >= SHY.behind ? false : st.shut;
+  // (its own number: beside it once, it goes by `opens` until he is right away from it)
+  let beside = false;
+  if (o.opens !== undefined && d < SHY.behind) {
+    const near = d < o.opens * SHY.back;
+    beside = near || !!st.beside;
+    if (beside) shut = near ? true : d >= o.opens ? false : st.shut;
+  }
+  const open = shut ? Math.max(0, st.open - dt / SHY.close) : Math.min(1, st.open + dt / (o.opens !== undefined ? SHY.pop : SHY.open));
+  return beside ? { open, shut, beside } : { open, shut };
 }
 
 /** an orchid's beat is fair: open long enough, and shut for less than it is open (so a wait is never long) */
