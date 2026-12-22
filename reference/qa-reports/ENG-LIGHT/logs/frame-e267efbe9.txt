@@ -1,0 +1,39 @@
+# the whole road, moving (tools-move.mjs), before the blend (2c7260d2b)
+== 4-3 sideways moving, 2779 frames: ms typical 28.9 p95 40.2; beside 4-3: typical 1.00x p95 1.00x
+   by twelfths of the road: 1.07@1040,1500 0.99@3262,1500 1.15@4759,1340 0.75@6864,1340 1.01@7225,820 1.05@9708,718 0.79@11780,820 0.88@12462,712 1.03@13935,820 0.99@15686,820 1.05@18024,820 1.02@19997,820
+   dearest frames: 2.01x f3908 13355,820; 2.00x f650 2647,1500; 1.99x f3964 13640,820; 1.97x f1068 3910,1340; 1.92x f4658 16617,820; 1.87x f586 2097,1500; 1.86x f548 1852,1500; 1.84x f4796 17221,820
+== 5-7 sideways moving, 2439 frames: ms typical 22.1 p95 36.7; beside 4-3: typical 0.73x p95 0.75x
+   by twelfths of the road: 0.80@718,5560 0.76@2214,5116 0.73@1245,4591 0.65@2010,4240 0.71@1340,3890 0.71@1921,3301 0.70@2087,2942 0.64@2443,2170 0.81@1007,1981 0.78@1538,1750 0.85@1820,1520 0.67@1773,918
+   dearest frames: 1.94x f1280 2342,4750; 1.79x f200 507,5713; 1.64x f3474 951,2125; 1.62x f4748 1879,760; 1.50x f3638 934,1910; 1.46x f3642 934,1910; 1.45x f3644 934,1910; 1.38x f3646 934,1910
+== 4-3 upright moving, 2779 frames: ms typical 23.1 p95 38.6; beside 4-3: typical 1.00x p95 1.00x
+   by twelfths of the road: 1.15@1040,1500 1.01@3262,1500 1.27@4759,1340 0.84@6864,1340 0.98@7225,820 1.19@9708,718 0.66@11780,820 0.80@12462,712 1.03@13935,820 0.95@15686,820 1.08@18024,820 0.96@19997,820
+   dearest frames: 3.25x f768 3292,1410; 2.84x f60 752,1500; 2.65x f2302 8458,820; 2.52x f4854 17637,707; 2.50x f4856 17655,694; 2.49x f4814 17387,748; 2.45x f766 3283,1425; 2.35x f640 2554,1500
+== 5-7 upright moving, 2439 frames: ms typical 22.5 p95 38.1; beside 4-3: typical 0.91x p95 0.91x
+   by twelfths of the road: 0.91@718,5560 1.03@2214,5116 0.91@1245,4591 0.80@2010,4240 0.77@1340,3890 0.70@1921,3301 0.86@2087,2942 0.74@2443,2170 0.91@1007,1981 1.07@1538,1750 1.06@1820,1520 1.17@1773,918
+   dearest frames: 2.59x f3072 2588,2170; 2.40x f4860 2179,506; 2.40x f3462 887,2163; 2.20x f4654 1340,1090; 2.15x f3474 951,2125; 2.13x f200 507,5713; 2.00x f176 507,5801; 1.98x f2762 2309,2852
+
+# standing, old and new turn about, on e267efbe9
+4-3 upright x 2625 view 440: frame old 19.6 new 19.8 ms, saved -0.1 (1.01); picture: most 0 of 255 (old against itself 0), over 2: 0.000%, mean 0.000
+4-3 upright x 7875 view 440: frame old 7.4 new 7.7 ms, saved 0.0 (1.04); picture: most 0 of 255 (old against itself 0), over 2: 0.000%, mean 0.000
+4-3 upright x 13125 view 440: frame old 15.3 new 15.0 ms, saved 0.1 (0.98); picture: most 0 of 255 (old against itself 0), over 2: 0.000%, mean 0.000
+4-3 upright x 18375 view 452: frame old 15.5 new 15.2 ms, saved 0.0 (0.98); picture: most 0 of 255 (old against itself 0), over 2: 0.000%, mean 0.000
+5-7 upright x 1050,5520 view 440: frame old 17.7 new 14.0 ms, saved 3.7 (0.79); picture: most 2 of 255 (old against itself 0), over 2: 0.000%, mean 0.003
+5-7 upright x 1504,5045 view 440: frame old 16.6 new 12.8 ms, saved 3.7 (0.77); picture: most 2 of 255 (old against itself 0), over 2: 0.000%, mean 0.022
+5-7 upright x 2342,4750 view 440: frame old 14.3 new 11.6 ms, saved 3.0 (0.81); picture: most 15 of 255 (old against itself 0), over 2: 0.019%, mean 0.020
+5-7 upright x 1513,4530 view 440: frame old 12.1 new 11.0 ms, saved 2.0 (0.91); picture: most 1 of 255 (old against itself 0), over 2: 0.000%, mean 0.002
+5-7 upright x 995,1996 view 440: frame old 20.3 new 15.8 ms, saved 4.1 (0.78); picture: most 2 of 255 (old against itself 0), over 2: 0.000%, mean 0.175
+5-7 upright x 1036,1868 view 638: frame old 20.0 new 16.4 ms, saved 3.2 (0.82); picture: most 2 of 255 (old against itself 0), over 2: 0.000%, mean 0.051
+5-7 upright x 1820,1520 view 440: frame old 18.6 new 14.5 ms, saved 4.1 (0.78); picture: most 2 of 255 (old against itself 0), over 2: 0.000%, mean 0.199
+5-7 upright x 2491,860 view 440: frame old 13.6 new 9.9 ms, saved 3.6 (0.73); picture: most 3 of 255 (old against itself 0), over 2: 0.000%, mean 0.078
+4-3 sideways x 2625 view 1169: frame old 12.2 new 12.0 ms, saved 0.0 (0.98); picture: most 0 of 255 (old against itself 0), over 2: 0.000%, mean 0.000
+4-3 sideways x 7875 view 1169: frame old 13.9 new 14.0 ms, saved -0.0 (1.01); picture: most 0 of 255 (old against itself 0), over 2: 0.000%, mean 0.000
+4-3 sideways x 13125 view 1169: frame old 12.5 new 12.8 ms, saved -0.1 (1.02); picture: most 0 of 255 (old against itself 0), over 2: 0.000%, mean 0.000
+4-3 sideways x 18375 view 1169: frame old 18.2 new 18.7 ms, saved 0.1 (1.03); picture: most 0 of 255 (old against itself 0), over 2: 0.000%, mean 0.000
+5-7 sideways x 1050,5520 view 1169: frame old 12.2 new 9.7 ms, saved 2.7 (0.80); picture: most 2 of 255 (old against itself 0), over 2: 0.000%, mean 0.014
+5-7 sideways x 1504,5045 view 1169: frame old 15.5 new 12.5 ms, saved 3.6 (0.81); picture: most 3 of 255 (old against itself 0), over 2: 0.000%, mean 0.028
+5-7 sideways x 2342,4750 view 1169: frame old 23.1 new 17.9 ms, saved 5.3 (0.77); picture: most 16 of 255 (old against itself 0), over 2: 0.005%, mean 0.018
+5-7 sideways x 1513,4530 view 1169: frame old 14.5 new 11.9 ms, saved 2.7 (0.82); picture: most 2 of 255 (old against itself 0), over 2: 0.000%, mean 0.007
+5-7 sideways x 995,1996 view 1169: frame old 25.8 new 20.8 ms, saved 5.0 (0.81); picture: most 2 of 255 (old against itself 0), over 2: 0.000%, mean 0.127
+5-7 sideways x 1036,1868 view 1169: frame old 28.4 new 22.5 ms, saved 6.2 (0.79); picture: most 3 of 255 (old against itself 0), over 2: 0.000%, mean 0.083
+5-7 sideways x 1820,1520 view 1169: frame old 21.4 new 16.2 ms, saved 5.6 (0.76); picture: most 10 of 255 (old against itself 0), over 2: 0.001%, mean 0.156
+5-7 sideways x 2491,860 view 1169: frame old 18.9 new 14.4 ms, saved 4.0 (0.76); picture: most 4 of 255 (old against itself 0), over 2: 0.006%, mean 0.052

@@ -1,5 +1,13 @@
 # ENG-LIGHT: the light of World 5 by his x (gold, dusk, lamps, evening, moon; hall and candles on stand-in backdrops)
 
+**5-7'S FRAME, 12-22, 6:01 PM ET: LEFT by the lead's word for a new job. Head e267efbe9ccff960166ba3f9a4baf7f93510a66e (J6.1 d271f7b46 merged in). NOT handed over: touched tests NOT RUN on it.**
+- **The whole road, moving** (a bot's own way, 2,439 frames, a fixed job beside each; `logs/frame-e267efbe9.txt`), before the last commit: upright 0.91 of 4-3
+  typical, 0.91 p95; sideways 0.73 and 0.75. Bar 1.2: PASS on that measure. Standing still at single places it was 0.98 upright, 0.84 sideways; one, x 2342 y 4750
+  upright, 1.56.
+- **Last commit**: by height the passing strip is one picture while the mix stands still (`scenery.ts blendFits`). At x 2342 y 4750 the frame is 11.6 ms where
+  the old way is 14.3. There the picture differs by up to 16 of 255 in 0.02% of its values: NOT looked into. The road was NOT measured again after it.
+- **OPEN**: that difference; the touched tests, generality, build; the film of the turn.
+
 **THE LIGHT'S FRAME TIME, 12-22, 3:53 PM ET: STOPPED by the lead's word (usage). Code head 953fa9228145d7fcbe42d41809ea185e41456dca, on ENG-W5G's
 cd8fe50b1. NOT handed to ENG-W5JOIN: its touched tests are not run.** (19936a6e3, below, is with them for J6.1.)
 - **Cause**: each soft picture (wash, moon's shafts, lamps, the pool he walks in, the strips' feet) was stretched over the screen every frame. Now
