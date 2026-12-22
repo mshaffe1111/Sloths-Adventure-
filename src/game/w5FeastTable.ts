@@ -7,7 +7,7 @@ import type { FeastRow } from './w5Feast.ts';
 
 /** how deep a cake is at the least, how much deeper it may be where a lower table stands by it, and how near (px) */
 export const CAKE = { deep: 168, most: 430, near: 520, under: 64, same: 90 } as const;
-export interface Standing { x0: number; x1: number; y: number; foot: number; /** its place in the row's cloths */ i: number; /** nothing stands against it on that side */ left: boolean; right: boolean }
+export interface Standing { x0: number; x1: number; y: number; foot: number; /** its place in the row's cloths */ i: number; /** no other cake against it on that side (a slope going down from it is over its plate's end) */ left: boolean; right: boolean }
 
 const near = (a: number, b: number) => Math.abs(a - b) < 1;
 /** every cake with the height of its foot: on the lowest table beside it, or CAKE.deep under its own top */
@@ -20,8 +20,6 @@ export function standings(row: Pick<FeastRow, 'cloths' | 'icing'>): Standing[] {
   const runs: P[][] = [];
   for (const p of all) { const r = runs[runs.length - 1]; if (r && near(r[r.length - 1].x1, p.x0)) r.push(p); else runs.push([p]); }
   const out: Standing[] = [];
-  // (nothing there, or a table its plate stands on)
-  const open = (q: P | undefined, k: 'a' | 'b', foot: number) => !q || (!q.cake && Math.abs(q[k] - foot) < 8);
   for (const run of runs) {
     const foot = run.map((p) => {
       if (!p.cake || p.i < 0) return NaN;
@@ -36,9 +34,40 @@ export function standings(row: Pick<FeastRow, 'cloths' | 'icing'>): Standing[] {
       if (q.cake && top > run[k].a) foot[k] = Math.max(foot[k], top + CAKE.under);
       if (!Number.isNaN(foot[j]) && Math.abs(foot[j] - foot[k]) < CAKE.same) foot[k] = Math.max(foot[k], foot[j]);
     }
-    run.forEach((p, k) => { if (p.i >= 0 && p.cake) out.push({ x0: p.x0, x1: p.x1, y: p.a, foot: foot[k], i: p.i, left: open(run[k - 1], 'b', foot[k]), right: open(run[k + 1], 'a', foot[k]) }); });
+    run.forEach((p, k) => { if (p.i >= 0 && p.cake) out.push({ x0: p.x0, x1: p.x1, y: p.a, foot: foot[k], i: p.i, left: !run[k - 1]?.cake, right: !run[k + 1]?.cake || run[k + 1].i < 0 }); });
   }
   return out;
+}
+
+/** one table under the feast: its cloth from x0 to x1 at y; at each end how far its round end reaches past it (0: it ends flat, against
+ *  something that stands higher), and from which height down its side shows (Infinity: never, a higher table's cloth hangs before it) */
+export interface Table { x0: number; x1: number; y: number; left: TableEnd; right: TableEnd }
+export interface TableEnd { out: number; side: number }
+export const TABLE = { least: 40, floor: 18, cake: 40 } as const;
+/** every table, the lowest first (a higher one's cloth hangs in front): floors of cloth and the cakes' feet, those level with each other one table */
+export function tables(row: Pick<FeastRow, 'cloths' | 'icing'>, cakes: readonly Standing[]): Table[] {
+  type P = { x0: number; x1: number; y: number; /** a slope: the cloth's height under its ends */ ya?: number; yb?: number; a: number; b: number; cake: boolean };
+  const all: P[] = [
+    ...row.cloths.filter((c) => !c.cake).map((c) => ({ x0: c.x0, x1: c.x1, y: c.y, a: c.y, b: c.y, cake: false })),
+    ...cakes.map((c) => ({ x0: c.x0, x1: c.x1, y: c.foot, a: c.y, b: c.y, cake: true })),
+    ...row.icing.map((r) => ({ x0: r.pts[0].x, x1: r.pts[r.pts.length - 1].x, y: NaN, ya: r.pts[0].y + CAKE.deep, yb: r.pts[r.pts.length - 1].y + CAKE.deep, a: r.pts[0].y, b: r.pts[r.pts.length - 1].y, cake: true })),
+  ].sort((p, q) => p.x0 - q.x0);
+  const out: Table[] = [];
+  let from = 0;
+  const end = (p: P, q: P | undefined, k: 'a' | 'b'): TableEnd => {
+    const out = p.cake ? TABLE.cake : TABLE.floor;
+    if (!q) return { out, side: p.y };
+    const foot = (k === 'a' ? q.ya : q.yb) ?? q.y;
+    // (beside a slope that starts from it the round end hangs on over the slope's own cloth)
+    return { out: q[k] - p.y > TABLE.least || (p.cake && q.ya !== undefined && k === 'a') ? out : 0, side: foot < p.y ? Infinity : q.cake && q[k] < p.y ? foot : p.y };
+  };
+  all.forEach((p, i) => {
+    const q = all[i + 1], on = q && near(p.x1, q.x0) ? q : undefined, f = all[from], b = all[from - 1], by = b && near(b.x1, f.x0) ? b : undefined;
+    if (on && Math.abs(on.y - p.y) < 8) return;
+    if (!Number.isNaN(p.y)) out.push({ x0: f.x0, x1: p.x1, y: f.y, left: end(f, by, 'b'), right: end(p, on, 'a') });
+    from = i + 1;
+  });
+  return out.sort((p, q) => q.y - p.y);
 }
 
 /** a cloth falling in folds, `w` across before it repeats, `h` down: every fold its own width and bend, darker toward its foot (a small picture: soft) */

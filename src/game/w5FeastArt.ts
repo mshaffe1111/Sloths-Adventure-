@@ -21,7 +21,7 @@ export const FEAST_FRAMES = {
   cubeA: [60, 60], cubeB: [60, 60], cream: [240, 40], jellyA: [96, 70], jellyB: [96, 70], jellyC: [96, 70], jellyBig: [240, 96],
   cookie: [130, 40], cookieCrack1: [130, 40], cookieCrack2: [130, 40], crumbA: [14, 14], crumbB: [14, 14], crumbC: [14, 14],
   icingTop: [ICING.w, ICING.h], icingEnd: [64, 108], icingEndLong: [64, 108], icingWall: [64, 108], cakeSide: [26, 240], icingBody: [1024, 480],
-  plateL: [44, 50], plateM: [60, 20], plateR: [44, 50], hem: [16, 64], crumbs: [56, 16], clothEnd: [120, 88], beetleA: [120, 78], beetleB: [120, 78], cakeA: [72, 74], cakeB: [72, 74], cakeC: [72, 74],
+  plateL: [66, 67], plateM: [60, 67], plateR: [66, 67], hem: [16, 64], crumbs: [56, 16], clothEnd: [132, 88], beetleA: [120, 78], beetleB: [120, 78], cakeA: [72, 74], cakeB: [72, 74], cakeC: [72, 74],
   ribbonBow: [70, 56], ribbonMid: [40, 128], ribbonTail: [44, 70], clothTop: [560, 88], clothFace: [768, 512],
   farFork: [82, 184], farSpoon: [88, 172], farTeapot: [186, 141], farCup: [134, 101], farCakes: [178, 152], farPlate: [196, 111], farTable: [560, 88],
 } as const;
@@ -36,13 +36,12 @@ const inKit = (n: keyof typeof KIT_ART, c?: Cut): ['kit', Cut] => { const f = KI
 const at = (x: number, y: number, w: number, h: number): Cut => ({ x, y, w, h });
 
 /** THE CAKE'S INSIDE, a stand-in for the painted strip (OWED): sponge, cream and jam cut from the game's own painted cakes and laid in layers of
- *  every thickness, each edge its own slow wave, 1024 x 960 before it repeats: more than a screen of it either way */
+ *  every thickness, each edge its own slow wave, 1024 x 480 before it repeats: deeper than any cake but the highest */
 function bakeCake(g: CanvasRenderingContext2D, img: HTMLImageElement): void {
   const [W, H] = FEAST_FRAMES.icingBody, S = W5_FRAMES.cakeSponge, C = W5_FRAMES.cakeCherry;
   const TEX = { sponge: at(S.x + 50, S.y + 139, 50, 9), light: at(S.x + 50, S.y + 109, 50, 6), cream: at(S.x + 50, S.y + 122, 50, 6), jam: at(C.x + 51, C.y + 84, 28, 5) };
-  // (what, how thick): never the same run twice
-  const LAY: Array<[keyof typeof TEX, number]> = [['sponge', 88], ['cream', 20], ['light', 58], ['jam', 13], ['cream', 26], ['sponge', 112], ['jam', 18], ['light', 70], ['cream', 34], ['sponge', 64], ['cream', 15], ['light', 96],
-    ['jam', 15], ['cream', 22], ['sponge', 78], ['cream', 30], ['light', 52], ['jam', 20], ['sponge', 104], ['cream', 25]];
+  // (what, how thick): the tile's whole height between them, so its foot meets its top
+  const LAY: Array<[keyof typeof TEX, number]> = [['sponge', 84], ['cream', 20], ['light', 58], ['jam', 13], ['cream', 26], ['sponge', 100], ['jam', 18], ['light', 62], ['cream', 30], ['sponge', 54], ['cream', 15]];
   // (an edge's wave: whole turns across the tile, so its two ends meet)
   const wave = (i: number, x: number) => { const u = (x / W) * 2 * Math.PI; return 5 * Math.sin(u + i * 2.1) + 3.4 * Math.sin(2 * u + i * 4.7) + 2.2 * Math.sin(5 * u + i * 1.3) + 1.2 * Math.sin(9 * u + i * 3.9); };
   const edge = (i: number, y: number) => { for (let x = 0; x <= W; x += 8) g.lineTo(x, y + wave(i, x)); };
@@ -92,8 +91,8 @@ const STAND_IN: Record<FeastFrame, { from: ['w5' | 'kit', Cut]; tile?: [number, 
   crumbA: { from: inKit('pebble') }, crumbB: { from: inKit('pebble') }, crumbC: { from: inKit('pebble') },
   icingTop: { from: in5('cakeSponge'), bake: bakeIcing, res: 1.5 }, icingEnd: { from: in5('cakeSponge'), bake: (g) => bakeIcingEnd(g, false), res: 1.5 },
   icingEndLong: { from: in5('cakeSponge'), bake: (g) => bakeIcingEnd(g, true), res: 1.5 }, icingWall: { from: in5('cakeSponge'), bake: bakeIcingWall, res: 1.5 }, cakeSide: { from: in5('cakeSponge'), bake: (g) => bakeSide(g, 26, 240), res: 1.5 },
-  plateL: { from: in5('cakeTier2', at(0, 114, 44, 50)) }, plateM: { from: in5('cakeTier2', at(66, 144, 60, 20)) }, plateR: { from: in5('cakeTier2', at(148, 114, 44, 50)) },
-  hem: { from: in5('cakeTier2'), bake: (g) => bakeHem(g, 16, 64) }, crumbs: { from: in5('cakeTier2'), bake: (g) => bakeCrumbs(g, 56, 16), res: 1.5 }, clothEnd: { from: in5('doilyLong', at(0, 2, 136, 106)) },
+  plateL: { from: in5('cakeTier2', at(0, 97, 66, 67)) }, plateM: { from: in5('cakeTier2', at(66, 97, 60, 67)) }, plateR: { from: in5('cakeTier2', at(126, 97, 66, 67)) },
+  hem: { from: in5('cakeTier2'), bake: (g) => bakeHem(g, 16, 64) }, crumbs: { from: in5('cakeTier2'), bake: (g) => bakeCrumbs(g, 56, 16), res: 1.5 }, clothEnd: { from: in5('doilyLong', at(0, 2, 150, 106)) },
   icingBody: { from: in5('cakeSponge'), bake: bakeCake },
   beetleA: { from: inKit('b15') }, beetleB: { from: inKit('b16') },
   cakeA: { from: in5('cakeSponge') }, cakeB: { from: in5('cakeCherry') }, cakeC: { from: in5('cupcake2') },

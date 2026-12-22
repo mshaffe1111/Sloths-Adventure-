@@ -7,7 +7,7 @@
 import { drawDotFrame, warmDot } from './dotSprite.ts';
 import { mossPath, mossY, type MossPath } from './mossSlide.ts';
 import { coatsOf, ICING, type Coat } from './w5FeastIcing.ts';
-import { CAKE, standings, type Standing } from './w5FeastTable.ts';
+import { CAKE, standings, tables, type Standing, type Table } from './w5FeastTable.ts';
 import { drawFeast, DUSK, FEAST_FRAMES, feastArtReady, feastPic, type FeastFrame } from './w5FeastArt.ts';
 import { BEETLE, COOKIE, CREAM, CUBE, DROP, FAR, HOLD, jellyShape, JELLY, RIBBON, SNIFF, type FarKind, type FeastPlay } from './w5Feast.ts';
 
@@ -40,22 +40,14 @@ function enlarging(ctx: CanvasRenderingContext2D, draw: () => void): void {
 }
 
 /** a face tiled over a box, from its own corner, cut to the view */
-function face(ctx: CanvasRenderingContext2D, n: 'clothFace' | 'icingBody', ox: number, oy: number, x0: number, x1: number, y0: number, y1: number) {
+function face(ctx: CanvasRenderingContext2D, n: 'icingBody', ox: number, oy: number, x0: number, x1: number, y0: number, y1: number) {
   const [w, h] = FEAST_FRAMES[n];
   for (let i = Math.floor((x0 - ox) / w); ox + i * w < x1; i++) for (let j = Math.max(0, Math.floor((y0 - oy) / h)); oy + j * h < y1; j++) {
     const a = Math.max(x0, ox + i * w), b = Math.min(x1, ox + (i + 1) * w), c = Math.max(y0, oy + j * h), d = Math.min(y1, oy + (j + 1) * h);
-    if (b > a && d > c) drawFeast(ctx, n, a, c, b - a, d - c, { u0: (a - ox) / w - i, u1: (b - ox) / w - i, v0: (c - oy) / h - j, v1: (d - oy) / h - j });
+    // (a pixel on under the next tile: no background through the join)
+    if (b > a && d > c) drawFeast(ctx, n, a, c, b - a + (b < x1 ? 1 : 0), d - c + (d < y1 ? 1 : 0), { u0: (a - ox) / w - i, u1: (b - ox) / w - i, v0: (c - oy) / h - j, v1: (d - oy) / h - j });
   }
 }
-/** a band tiled along a floor's top, cut to x0..x1 */
-function band(ctx: CanvasRenderingContext2D, n: 'clothTop', ox: number, y: number, x0: number, x1: number, h: number) {
-  const w = FEAST_FRAMES[n][0];
-  for (let i = Math.floor((x0 - ox) / w); ox + i * w < x1; i++) {
-    const a = Math.max(x0, ox + i * w), b = Math.min(x1, ox + (i + 1) * w);
-    if (b > a) drawFeast(ctx, n, a, y, b - a, h, { u0: (a - ox) / w - i, u1: (b - ox) / w - i });
-  }
-}
-
 /**
  * THE FAR TABLE (the lead, 12-22 evening: lanterns and cups hung in the sky, blown up till they blurred): one long table laid all along behind the
  * stage, slow (FAR.par), its lace edge at one height in the view, and everything far off stands ON it, near its painted size. The level's own row
@@ -109,8 +101,11 @@ function drawCoats(ctx: CanvasRenderingContext2D, f: FeastPlay, v: FeastView) {
   const all = coatsFor(f.row).filter((c) => c.x1 + 12 > v.x0 && c.x0 - 12 < v.x1);
   const [sw, sh] = FEAST_FRAMES.cakeSide, [ew, eh] = FEAST_FRAMES.icingEnd;
   for (const c of all) for (const [e, side] of [[c.left, -1], [c.right, 1]] as const) {
-    if (!e || e.drop < 16 || e.x < v.x0 - 30 || e.x > v.x1 + 30) continue;
-    const own = standingsFor(f.row).find((q) => Math.abs((side < 0 ? q.x0 : q.x1) - e.x) < 1), y1 = Math.min(v.y1, e.y + e.drop - 4, own ? own.foot - 6 : e.y + CAKE.deep);
+    if (!e || e.x < v.x0 - 30 || e.x > v.x1 + 30) continue;
+    // (down to its plate, before whatever table stands by it; against another cake only as far as that one's top)
+    const own = standingsFor(f.row).find((q) => Math.abs((side < 0 ? q.x0 : q.x1) - e.x) < 1), free = !!own && (side < 0 ? own.left : own.right);
+    if (!free && e.drop < 16) continue;
+    const y1 = Math.min(v.y1, free ? Infinity : e.y + e.drop - 4, own ? own.foot - 3 : e.y + CAKE.deep);
     for (let y = e.y + 6; y < y1; ) {
       const v0 = (((y % sh) + sh) % sh) / sh, y2 = Math.min(y1, y + (1 - v0) * sh);
       if (y2 > v.y0) drawFeast(ctx, 'cakeSide', side < 0 ? e.x - 6 : e.x + 6 - sw, y, sw, y2 - y, { v0, v1: v0 + (y2 - y) / sh, flip: side > 0 });
@@ -148,13 +143,37 @@ function folds(ctx: CanvasRenderingContext2D, x0: number, x1: number, top: numbe
   }
   if (top + h < v.y1) { ctx.fillStyle = DUSK; ctx.fillRect(a, Math.max(v.y0, top + h - 1), b - a, v.y1 - Math.max(v.y0, top + h - 1)); }
 }
-/** a china plate under a cake's foot, from a to b: its two painted ends where nothing stands against it, its rim between */
+/** a china plate under a cake's foot, from a to b, cut from the painted one: its two ends where no other cake stands against it, the rest drawn out between */
+const PLATE = { out: 30, foot: 45 } as const;
 function plate(ctx: CanvasRenderingContext2D, a: number, b: number, foot: number, left: boolean, right: boolean) {
-  const [w, h] = FEAST_FRAMES.plateL, [, mh] = FEAST_FRAMES.plateM, OUT = 22, x0 = left ? a - OUT : a, x1 = right ? b + OUT : b, y = foot - 32;
+  const [w, h] = FEAST_FRAMES.plateL, x0 = left ? a - PLATE.out : a, x1 = right ? b + PLATE.out : b, y = foot - PLATE.foot;
   const l = left ? Math.min(w, (x1 - x0) / 2) : 0, r = right ? Math.min(w, (x1 - x0) / 2) : 0;
-  drawFeast(ctx, 'plateM', x0 + l - 0.5, y + h - mh - 3, x1 - x0 - l - r + 1, mh);
-  if (l) drawFeast(ctx, 'plateL', x0, y, l, h, { u1: l / w });
-  if (r) drawFeast(ctx, 'plateR', x1 - r, y, r, h, { u0: 1 - r / w });
+  if (x1 - x0 - l - r > 0) drawFeast(ctx, 'plateM', x0 + l - 0.5, y, x1 - x0 - l - r + 1, h);
+  if (l) drawFeast(ctx, 'plateL', x0, y, l, h);
+  if (r) drawFeast(ctx, 'plateR', x1 - r, y, r, h);
+}
+const laid = new WeakMap<object, Table[]>();
+const tablesFor = (row: FeastPlay['row']): Table[] => { let c = laid.get(row); if (!c) laid.set(row, (c = tables(row, standingsFor(row)))); return c; };
+/** a table's lace edge: the painted cloth's own round ends where it hangs free, its middle tiled between, the whole drawn out or in a little so they meet */
+function lace(ctx: CanvasRenderingContext2D, t: Table, v: FeastView) {
+  const [ew, eh] = FEAST_FRAMES.clothEnd, half = FEAST_FRAMES.clothTop[0] / 2, y = t.y - EDGE.cloth, L = t.left.out > 0, R = t.right.out > 0;
+  const x0 = t.x0 - t.left.out, x1 = t.x1 + t.right.out, W = x1 - x0, ends = (L ? ew : 0) + (R ? ew : 0);
+  // (with two round ends, whole halves of the tile between them; with one or none the tile runs on from it, to be cut where it meets a wall)
+  let n = 0, k = 1;
+  if (L && R) { n = Math.max(0, Math.round((W - ends) / half)); if (n === 0 || W / (ends + (n - 1) * half) < (ends + n * half) / W) n = Math.max(0, n - 1); k = W / (ends + n * half); }
+  const e = Math.min(ew * k, W), from = R && !L ? x1 - e : x0 + (L ? e : 0), to = R ? x1 - e : x1, tw = half * k;
+  if (L || !R) for (let j = 0; ; j++) {
+    const a = from + j * tw, b = Math.min(to, a + tw);
+    if (a >= Math.min(to - 0.5, v.x1)) break;
+    if (b > v.x0) drawFeast(ctx, 'clothTop', a, y, b - a + 0.5, eh, { u0: j % 2 ? 0.5 : 0, u1: (j % 2 ? 0.5 : 0) + ((b - a) / tw) / 2 });
+  }
+  if (R && !L) for (let j = 0; ; j++) {
+    const b = to - j * tw, a = Math.max(x0, b - tw);
+    if (b <= Math.max(x0 + 0.5, v.x0)) break;
+    if (a < v.x1) drawFeast(ctx, 'clothTop', a, y, b - a + 0.5, eh, { u0: (j % 2 ? 0.5 : 1) - ((b - a) / tw) / 2, u1: j % 2 ? 0.5 : 1 });
+  }
+  if (L && x0 + e > v.x0) drawFeast(ctx, 'clothEnd', x0, y, e, eh);
+  if (R && x1 - e < v.x1) drawFeast(ctx, 'clothEnd', x1 - e, y, e, eh, { flip: true });
 }
 
 /** the ground the feast lays: tablecloth, cakes on their plates, and the icing slopes (before every other piece) */
@@ -162,47 +181,39 @@ export function drawFeastGround(ctx: CanvasRenderingContext2D, f: FeastPlay, v: 
 function layGround(ctx: CanvasRenderingContext2D, f: FeastPlay, v: FeastView): void {
   const inView = (q: { x0: number; x1: number }) => q.x1 > v.x0 - 30 && q.x0 < v.x1 + 30;
   const cakes = standingsFor(f.row).filter(inView);
-  // the cloth's folds under everything, then its lace edge where it is the ground
-  /** nothing against that side at this height, and how far down it is open (px): to a lower neighbour's top, or for good */
-  const open = (x: number, y: number, side: -1 | 1): number => {
-    const by = [...f.row.cloths.filter((q) => Math.abs((side < 0 ? q.x1 : q.x0) - x) < 1).map((q) => q.y), ...f.row.icing.map((q) => q.pts[side < 0 ? q.pts.length - 1 : 0]).filter((q) => Math.abs(q.x - x) < 1).map((q) => q.y)];
-    return by.length ? Math.max(0, Math.min(...by) - y) : Infinity;
-  };
-  // (a side with nothing against it rolls away into shadow; over a drop it hangs in a little under what stands on it)
-  const loose = (x0: number, x1: number, top: number, inn: number) => {
-    const l = open(x0, top, -1), r = open(x1, top, 1), a = x0 + (l === Infinity ? inn : 0), b = x1 - (r === Infinity ? inn : 0), [hw] = FEAST_FRAMES.hem;
-    folds(ctx, a, b, top, v);
-    for (const [deep, x, flip] of [[l, a, false], [r, b - hw, true]] as const) {
-      const y1 = Math.min(v.y1, top + Math.min(deep, FEAST_FRAMES.clothFace[1] * 0.8));
-      if (y1 > top + 4) drawFeast(ctx, 'hem', x, top, hw, y1 - top, { flip });
+  // the cloth and the plate under a slope follow it down, a slice at a time, each sheared to the slope across it
+  for (const r of f.row.icing) {
+    const m = pathOf(r), x0 = Math.max(m.x0, v.x0), x1 = Math.min(m.x1, v.x1);
+    if (x1 <= x0) continue;
+    const S = 48;
+    for (let x = m.x0 + Math.floor((x0 - m.x0) / S) * S; x < x1; x += S) {
+      const z = Math.min(x + S, m.x1), ya = mossY(m, x) + CAKE.deep, k = (mossY(m, z) + CAKE.deep - ya) / (z - x), [, fh] = FEAST_FRAMES.clothFace, [fw] = FEAST_FRAMES.clothFace, u0 = (((x % fw) + fw) % fw) / fw, ph = FEAST_FRAMES.plateM[1];
+      ctx.save();
+      ctx.transform(1, k, 0, 1, x, ya);
+      if (ya + fh < v.y1 + 60) { ctx.fillStyle = DUSK; ctx.fillRect(0, fh - 1, z - x + 0.6, v.y1 + 200 - ya); }
+      drawFeast(ctx, 'clothFace', 0, 0, z - x + 0.6, fh, { u0, u1: Math.min(1, u0 + (z - x) / fw) });
+      drawFeast(ctx, 'plateM', 0, -PLATE.foot, z - x + 0.6, ph);
+      ctx.restore();
     }
-  };
-  for (const c of cakes) loose(c.x0, c.x1, c.foot, 9);
-  for (const c of f.row.cloths) if (!c.cake && inView(c) && c.y < v.y1) {
-    loose(c.x0, c.x1, c.y + 6, 5);
-    // (its painted round ends wherever it ends over something lower: the round of them past the floor's own end, so the floor is flat lace)
-    const [ew, eh] = FEAST_FRAMES.clothEnd, OUT = 18, half = (c.x1 - c.x0) / 2, y = c.y - EDGE.cloth;
-    const l = open(c.x0, c.y, -1) > 40 ? Math.min(ew - OUT, half) : 0, r = open(c.x1, c.y, 1) > 40 ? Math.min(ew - OUT, half) : 0;
-    band(ctx, 'clothTop', c.x0, y, Math.max(c.x0 + l, v.x0), Math.min(c.x1 - r, v.x1), FEAST_FRAMES.clothTop[1]);
-    if (l) drawFeast(ctx, 'clothEnd', c.x0 - OUT, y, l + OUT, eh, { u1: (l + OUT) / ew });
-    if (r) drawFeast(ctx, 'clothEnd', c.x1 - r, y, r + OUT, eh, { u1: (r + OUT) / ew, flip: true });
   }
+  // every table, the lowest first: its cloth's folds, a free side rolling away into shadow, then its lace
+  for (const t of tablesFor(f.row)) if (t.x1 + 60 > v.x0 && t.x0 - 60 < v.x1 && t.y < v.y1 + EDGE.cloth) {
+    const a = t.x0 - t.left.out * 0.6, b = t.x1 + t.right.out * 0.6, top = t.y + 6, [hw] = FEAST_FRAMES.hem;
+    folds(ctx, a, b, top, v);
+    for (const [e, x, flip] of [[t.left, a, false], [t.right, b - hw, true]] as const) {
+      const y0 = Math.max(top, e.side), y1 = Math.min(v.y1, top + FEAST_FRAMES.clothFace[1] * 0.8);
+      if (y1 > y0 + 4) drawFeast(ctx, 'hem', x, y0, hw, y1 - y0, { flip });
+    }
+    lace(ctx, t, v);
+  }
+  // the plates, then what stands on them
+  for (const c of cakes) if (c.foot - 60 < v.y1) plate(ctx, c.x0, c.x1, c.foot, c.left, c.right);
   // the slopes: a thick slice of cake that follows them down
   for (const r of f.row.icing) {
     const m = pathOf(r), x0 = Math.max(m.x0, v.x0), x1 = Math.min(m.x1, v.x1);
     if (x1 <= x0) continue;
     const xs: number[] = [];
     for (let x = x0; ; x = Math.min(x1, x + 24)) { xs.push(x); if (x >= x1) break; }
-    // (the cloth under it, from the slice's own underside down)
-    ctx.save();
-    ctx.beginPath();
-    ctx.moveTo(x0, v.y1);
-    for (const x of xs) ctx.lineTo(x, mossY(m, x) + CAKE.deep - 3);
-    ctx.lineTo(x1, v.y1);
-    ctx.closePath();
-    ctx.clip();
-    folds(ctx, x0, x1, r.pts[0].y + CAKE.deep, v);
-    ctx.restore();
     ctx.save();
     ctx.beginPath();
     let top = Infinity, low = -Infinity;
@@ -213,8 +224,7 @@ function layGround(ctx: CanvasRenderingContext2D, f: FeastPlay, v: FeastView): v
     face(ctx, 'icingBody', 0, 0, x0, x1, Math.max(top, v.y0), Math.min(v.y1, low + CAKE.deep));
     ctx.restore();
   }
-  // the cakes, each down to its plate (the plate first: a cake stands in it)
-  for (const c of cakes) if (c.foot - 40 < v.y1) plate(ctx, c.x0, c.x1, c.foot, c.left, c.right);
+  // the cakes, each down to its plate
   for (const c of cakes) {
     const on = f.row.icing.some((r) => r.pts[0].x === c.x1 && r.pts[0].y === c.y) ? 1 : 0; // (a pixel on, under the slope that goes on from it)
     face(ctx, 'icingBody', 0, 0, Math.max(c.x0, v.x0), Math.min(c.x1 + on, v.x1), Math.max(c.y, v.y0), Math.min(c.foot, v.y1));
@@ -222,7 +232,7 @@ function layGround(ctx: CanvasRenderingContext2D, f: FeastPlay, v: FeastView): v
   drawCoats(ctx, f, v);
   for (const c of cakes) if (c.foot < v.y1 + 20) {
     if (c.left) drawFeast(ctx, 'crumbs', c.x0 - 14, c.foot - 11, 56, 16);
-    if (c.right) drawFeast(ctx, 'crumbs', c.x1 - 38, c.foot - 10, 56, 16, { flip: true });
+    if (c.right && !f.row.icing.some((r) => Math.abs(r.pts[0].x - c.x1) < 1)) drawFeast(ctx, 'crumbs', c.x1 - 38, c.foot - 10, 56, 16, { flip: true });
   }
 }
 
