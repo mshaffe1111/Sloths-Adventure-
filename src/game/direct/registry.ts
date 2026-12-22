@@ -20,6 +20,7 @@ import { LEVEL_45 } from './level45.ts';
 import { LEVEL_46 } from './level46.ts';
 import { LEVEL_47 } from './level47.ts';
 import { LEVEL_48 } from './level48.ts';
+import { LEVEL_56 } from './level56.ts';
 import { LEVEL_49 } from './level49.ts';
 import { LEVEL_51 } from './level51.ts';
 import { LEVEL_52 } from './level52.ts';
@@ -47,6 +48,7 @@ export const DIRECT_LEVELS: Record<string, DirectLevel> = {
   [LEVEL_46.id]: LEVEL_46,
   [LEVEL_47.id]: LEVEL_47,
   [LEVEL_48.id]: LEVEL_48,
+  [LEVEL_56.id]: LEVEL_56,
   [LEVEL_49.id]: LEVEL_49,
   [LEVEL_51.id]: LEVEL_51,
   [LEVEL_52.id]: LEVEL_52,

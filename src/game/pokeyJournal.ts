@@ -98,7 +98,7 @@ export const STAGE_LINES: Record<string, string> = {
   '5-3': "I did not eat one crumb. I would like that written down.",
   '5-4': "I rang the Queen's bell. It seemed rude to come without ringing.",
   '5-5': "If I pick one, I can't rest there. I picked one. I'm still thinking about it.",
-  '5-6': "She got away from them here, for one night. I followed where she ran. I didn't know she could do that.",
+  '5-6': 'I said no thank you to a butler. My ears were hot for an hour.',
   '5-7': "Every thread hums if you touch it. I didn't touch one. The spiders slept through the whole thing.",
   '5-8': "She told me not to stop, and it was the only place she did.",
   '5-9': "Fought through the Queen's garden. Everybody was terribly polite about it, including me.",

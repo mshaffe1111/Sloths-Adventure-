@@ -446,7 +446,7 @@ export const DOT_HINTS: Record<string, string> = {
   w5_note: 'Manners. Somebody left a pink bell up on the table.',
   w5_keepsake: 'The Golden Dare. Ride the low steam once, not the high.',
   w5_book: "Where She Stopped. Find the stump the light can't reach.",
-  w5_pocket: 'Where She Ran, somewhere on the ground. My pin! Look low.',
+  w5_pocket: 'No Tea, Thank You. My pin! It rolled under a tablecloth.',
   w5_snail: "Not One Crumb. He's by the sugar. Just looking, he says.",
   w6_note: "Somewhere in Flat Water there's a pink bell. Keep looking!",
   w6_keepsake: 'The Spear. Crouch by every fern, even the boring ones.',

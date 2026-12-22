@@ -66,7 +66,7 @@ export const STAGE_CLUES: Record<string, StageClue> = {
   '5-4': C('A Bell Far Off', 'One small ring, far ahead. It didn\'t sound like a spider\'s.'),
   '5-5': C('An Orchid, Pressed Flat', 'On the back, in small letters: FOR LATER. M.'),
   '5-M': C('One Night Out', 'She learned every warning the hard way first, and cut it into a tree for you.'),
-  '5-6': C('By a Little Table', 'Carved into the leg of a tea table: NO TEA. BE RUDE. M.'),
+  '5-6': C('A Tag With His Name', 'MR. POKEY, TABLE 1. The ink is old and dry.'),
   '5-7': C('A Humming Thread', 'One silk thread hums when the wind touches it. The others hum back.'),
   '5-8': C('One Grey Thread', 'Fine, strong and grey. Nothing in the valley is grey.'),
   '5-9': C('A Set Table', 'A table set for two, the pot still warm. It is always warm.'),

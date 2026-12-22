@@ -65,8 +65,8 @@ test('a boss lair and a generated stage get only what they draw', () => {
   const rest = [...genFoes(w).map((f) => `foe:${f}`), ...own, 'water-signs', 'dress', `dress:${w}`, 'perch', ...everyStage(w)];
   assert.deepEqual(stageSheets(roll, on), ['kit:1', `kit:${w}`, ...rest]);
   assert.deepEqual(stageSheets(roll, { ...on, paint: false }), rest);
-  // (5-6 has webs, 5-8 is a climb with none: World 5's sheet too for its silk bridges, and Dot's pieces for its web patches)
-  assert.deepEqual(stageSheets(lvl('5-6'), on), ['kit:1', 'kit:5', ...genFoes(5).map((f) => `foe:${f}`), 'w5-props', 'dot-props', 'water-signs', 'dress', 'dress:5', 'perch', ...everyStage(5)]);
+  // (and 5-6, hand-made, with no creature on it, asks for none)
+  assert.deepEqual(stageSheets(lvl('5-6'), on), ['kit:1', 'kit:5', 'w5-props', 'dress', 'water-signs', 'dress:5', 'perch', ...everyStage(5)]);
   // with the hand-built stages switched off (?proto=0), a hand-built World 3 stage is a generated stage: no World 3 props
   // (ENG-REDS 12-04: this read 3-1, hand-built until 771cfa5ca listed it. The stage is now picked by that property, from the tables: the
   //  first World 3 stage with a hand-built plan that no list rolls)
