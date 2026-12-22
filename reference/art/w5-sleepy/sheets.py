@@ -40,7 +40,8 @@ def build(Z, name):
         crop = it['crop']; cw, ch = crop[2] - crop[0], crop[3] - crop[1]
         sc = min(it['w'] * (1 - 2 * it['margin']) / cw, it['h'] * (1 - 2 * it['margin']) / ch)  # canvas px per atlas px
         K = WPX / sc * Z * 1024 / TS
-        seated = 'box' in it['prompt']
+        seated = it.get('seated') or 'box' in it['prompt']
+        airborne = it['name'].startswith('pop')
         for ci in range(4):
             x0, y0 = ci * (CW + Z), ri * (CH + LH) + LH
             ox = ((ri * 4 + ci) * 97 * Z) % (bd.width - CW)
@@ -49,6 +50,8 @@ def build(Z, name):
                 im = IDLE.resize((round(IDLE.width * WPX * Z), round(IDLE.height * WPX * Z)), Image.LANCZOS)
                 cell.alpha_composite(im, ((CW - im.width) // 2, FL - round(205 * WPX * Z)))
                 label = 'real idle'
+            elif ci - 1 >= len(it['takes']):
+                label = ''
             else:
                 tk = it['takes'][ci - 1]; p = os.path.join(OUT, f"{it['name']}-s{tk['seed']}{EXT}")
                 label = f"{it['name']} s{tk['seed']} L{tk['lora']}"
@@ -62,8 +65,14 @@ def build(Z, name):
                     if seated:
                         st = FL - 62 * Z
                         ImageDraw.Draw(cell).rounded_rectangle((CW // 2 - 37 * Z, st, CW // 2 + 37 * Z, FL), radius=6 * Z, fill=(150, 100, 120, 255))
-                        top = seat if seat is not None else bb[3]
-                        cell.alpha_composite(big, (bx, st - round(top * K)))
+                        if seat is not None:  # a painted blue box: his seat is its top
+                            cell.alpha_composite(big, (bx, st - round(seat * K)))
+                        else:  # no box (step 1B): his feet dangle ~24 world px below the seat top (an estimate, for judging only)
+                            cell.alpha_composite(big, (bx, st + 24 * Z - round(bb[3] * K)))
+                    elif airborne:  # no box: his feet just above the seat top
+                        st = FL - 62 * Z
+                        ImageDraw.Draw(cell).rounded_rectangle((CW // 2 - 37 * Z, st, CW // 2 + 37 * Z, FL), radius=6 * Z, fill=(150, 100, 120, 255))
+                        cell.alpha_composite(big, (bx, st - 4 * Z - round(bb[3] * K)))
                     else:
                         cell.alpha_composite(big, (bx, FL - round(bb[3] * K)))
             S.paste(cell.convert('RGB'), (x0, y0))

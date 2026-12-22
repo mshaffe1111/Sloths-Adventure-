@@ -1,0 +1,276 @@
+{
+ "items": [
+  {
+   "name": "droop_3",
+   "src": "gh:c5c433d56f36ddcdee1966c2099bbcf21e76e4c4:src/assets/hero/hero-standard.webp",
+   "crop": [
+    674,
+    478,
+    801,
+    687
+   ],
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "w": 1024,
+   "h": 1024,
+   "margin": 0.12,
+   "prompt": "Picture 1 shows Pokey, a cartoon sloth. Draw the same sloth in exactly the style of picture 1: a soft thin WARM BROWN outline (never black), soft painted shading with gentle gradients, the same face, the same fur colours, his bandage wraps on both forearms, the brown leather satchel on its strap at the same hip, three-quarter view facing RIGHT, the whole body in the picture, on the same flat plain grey background, no ground, no shadow. The same standing pose as picture 1, exactly. Only his face changes: very heavy eyelids, almost shut, a soft relaxed level mouth, a calm cosy sleepy look, no frown and no brow lines.",
+   "neg": "black outline, thick lines, ink lines, heavy outline, flat colours, hard cel shading, frown, sad, worried, crying, tears, eyebrows, brow lines, angry, teeth, bared teeth, extra limbs, extra arms, two sloths, facing left, turned left, missing satchel, missing wrist bandages, ribbons, bandages unwinding, mummy, wrapped all over, blue, box outline, chair, armchair, cushion, blanket, ground, shadow, scenery, text, watermark, blurry",
+   "takes": [
+    {
+     "seed": 1,
+     "lora": 0.3
+    },
+    {
+     "seed": 2,
+     "lora": 0.2
+    }
+   ]
+  },
+  {
+   "name": "droop_3y",
+   "src": "gh:c5c433d56f36ddcdee1966c2099bbcf21e76e4c4:src/assets/hero/hero-standard.webp",
+   "crop": [
+    674,
+    478,
+    801,
+    687
+   ],
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "w": 1024,
+   "h": 1024,
+   "margin": 0.12,
+   "prompt": "Picture 1 shows Pokey, a cartoon sloth. Draw the same sloth in exactly the style of picture 1: a soft thin WARM BROWN outline (never black), soft painted shading with gentle gradients, the same face, the same fur colours, his bandage wraps on both forearms, the brown leather satchel on its strap at the same hip, three-quarter view facing RIGHT, the whole body in the picture, on the same flat plain grey background, no ground, no shadow. The same standing pose as picture 1, exactly. Only his face changes: eyes shut and a small sleepy yawn, his mouth a small round open O, calm and cosy, no frown and no brow lines.",
+   "neg": "black outline, thick lines, ink lines, heavy outline, flat colours, hard cel shading, frown, sad, worried, crying, tears, eyebrows, brow lines, angry, teeth, bared teeth, extra limbs, extra arms, two sloths, facing left, turned left, missing satchel, missing wrist bandages, ribbons, bandages unwinding, mummy, wrapped all over, blue, box outline, chair, armchair, cushion, blanket, ground, shadow, scenery, text, watermark, blurry",
+   "takes": [
+    {
+     "seed": 1,
+     "lora": 0.2
+    }
+   ]
+  },
+  {
+   "name": "nod",
+   "src": "gh:c5c433d56f36ddcdee1966c2099bbcf21e76e4c4:src/assets/hero/hero-standard.webp",
+   "crop": [
+    674,
+    478,
+    801,
+    687
+   ],
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "w": 1024,
+   "h": 1024,
+   "margin": 0.12,
+   "prompt": "Picture 1 shows Pokey, a cartoon sloth. Draw the same sloth in exactly the style of picture 1: a soft thin WARM BROWN outline (never black), soft painted shading with gentle gradients, the same face, the same fur colours, his bandage wraps on both forearms, the brown leather satchel on its strap at the same hip, three-quarter view facing RIGHT, the whole body in the picture, on the same flat plain grey background, no ground, no shadow. Nodding off: his head dropped right down towards his chest as in picture 2, eyes shut, a small closed peaceful smile, arms hanging loose. Take ONLY the pose and the body position from picture 2; the drawing style, line and colours come from picture 1.",
+   "neg": "black outline, thick lines, ink lines, heavy outline, flat colours, hard cel shading, frown, sad, worried, crying, tears, eyebrows, brow lines, angry, teeth, bared teeth, extra limbs, extra arms, two sloths, facing left, turned left, missing satchel, missing wrist bandages, ribbons, bandages unwinding, mummy, wrapped all over, blue, box outline, chair, armchair, cushion, blanket, ground, shadow, scenery, text, watermark, blurry",
+   "takes": [
+    {
+     "seed": 1,
+     "lora": 0.3
+    },
+    {
+     "seed": 2,
+     "lora": 0.2
+    },
+    {
+     "seed": 3,
+     "lora": 0.1
+    }
+   ],
+   "src2": "gh:cc0bc699bed9e0bdcf7f31de0ec69aac05de8692:reference/art/w5-sleepy/step1/takes/nod-s1.webp",
+   "margin2": 0.0
+  },
+  {
+   "name": "sit_1",
+   "src": "gh:c5c433d56f36ddcdee1966c2099bbcf21e76e4c4:src/assets/hero/hero-standard.webp",
+   "crop": [
+    674,
+    478,
+    801,
+    687
+   ],
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "w": 1024,
+   "h": 1024,
+   "margin": 0.12,
+   "prompt": "Picture 1 shows Pokey, a cartoon sloth. Draw the same sloth in exactly the style of picture 1: a soft thin WARM BROWN outline (never black), soft painted shading with gentle gradients, the same face, the same fur colours, his bandage wraps on both forearms, the brown leather satchel on its strap at the same hip, three-quarter view facing RIGHT, the whole body in the picture, on the same flat plain grey background, no ground, no shadow. Sitting down as in picture 2, his legs over the front of the seat, paws in his lap, eyes shut, a content drowsy closed smile. He sits on top of a plain flat block of exactly the same grey as the background, with no outline, no edges and no shading, so the block cannot be seen; his legs hang down over its front. Take ONLY the pose and the body position from picture 2; the drawing style, line and colours come from picture 1.",
+   "neg": "black outline, thick lines, ink lines, heavy outline, flat colours, hard cel shading, frown, sad, worried, crying, tears, eyebrows, brow lines, angry, teeth, bared teeth, extra limbs, extra arms, two sloths, facing left, turned left, missing satchel, missing wrist bandages, ribbons, bandages unwinding, mummy, wrapped all over, blue, box outline, chair, armchair, cushion, blanket, ground, shadow, scenery, text, watermark, blurry",
+   "takes": [
+    {
+     "seed": 1,
+     "lora": 0.3
+    },
+    {
+     "seed": 2,
+     "lora": 0.2
+    },
+    {
+     "seed": 3,
+     "lora": 0.1
+    }
+   ],
+   "src2": "gh:cc0bc699bed9e0bdcf7f31de0ec69aac05de8692:reference/art/w5-sleepy/step1/takes/sit_1-s1.webp",
+   "margin2": 0.0,
+   "seated": true
+  },
+  {
+   "name": "sitsilk_1",
+   "src": "gh:c5c433d56f36ddcdee1966c2099bbcf21e76e4c4:src/assets/hero/hero-standard.webp",
+   "crop": [
+    674,
+    478,
+    801,
+    687
+   ],
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "w": 1024,
+   "h": 1024,
+   "margin": 0.12,
+   "prompt": "Picture 1 shows Pokey, a cartoon sloth. Draw the same sloth in exactly the style of picture 1: a soft thin WARM BROWN outline (never black), soft painted shading with gentle gradients, the same face, the same fur colours, his bandage wraps on both forearms, the brown leather satchel on its strap at the same hip, three-quarter view facing RIGHT, the whole body in the picture, on the same flat plain grey background, no ground, no shadow. Sitting as in picture 2, eyes shut, a calm closed content smile. A few thin pale silk threads lie across his lap and over one arm only, holding him to the seat. He sits on top of a plain flat block of exactly the same grey as the background, with no outline, no edges and no shading, so the block cannot be seen; his legs hang down over its front. Take ONLY the pose and the body position from picture 2; the drawing style, line and colours come from picture 1.",
+   "neg": "black outline, thick lines, ink lines, heavy outline, flat colours, hard cel shading, frown, sad, worried, crying, tears, eyebrows, brow lines, angry, teeth, bared teeth, extra limbs, extra arms, two sloths, facing left, turned left, missing satchel, missing wrist bandages, ribbons, bandages unwinding, mummy, wrapped all over, blue, box outline, chair, armchair, cushion, blanket, ground, shadow, scenery, text, watermark, blurry",
+   "takes": [
+    {
+     "seed": 1,
+     "lora": 0.3
+    },
+    {
+     "seed": 2,
+     "lora": 0.2
+    },
+    {
+     "seed": 3,
+     "lora": 0.1
+    }
+   ],
+   "src2": "gh:cc0bc699bed9e0bdcf7f31de0ec69aac05de8692:reference/art/w5-sleepy/step1/takes/sitsilk_1-s1.webp",
+   "margin2": 0.0,
+   "seated": true
+  },
+  {
+   "name": "wiggle_l_0",
+   "src": "gh:c5c433d56f36ddcdee1966c2099bbcf21e76e4c4:src/assets/hero/hero-standard.webp",
+   "crop": [
+    674,
+    478,
+    801,
+    687
+   ],
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "w": 1024,
+   "h": 1024,
+   "margin": 0.12,
+   "prompt": "Picture 1 shows Pokey, a cartoon sloth. Draw the same sloth in exactly the style of picture 1: a soft thin WARM BROWN outline (never black), soft painted shading with gentle gradients, the same face, the same fur colours, his bandage wraps on both forearms, the brown leather satchel on its strap at the same hip, three-quarter view facing RIGHT, the whole body in the picture, on the same flat plain grey background, no ground, no shadow. Wiggling to get free: leaning hard over to the LEFT (behind him), cheeks puffed out, eyes squeezed shut, mouth closed, effortful but not angry. Four to six thin pale silk threads run from his lap and waist down to the seat; his belly, his face and his satchel stay clear of threads. He sits on top of a plain flat block of exactly the same grey as the background, with no outline, no edges and no shading, so the block cannot be seen; his legs hang down over its front.",
+   "neg": "black outline, thick lines, ink lines, heavy outline, flat colours, hard cel shading, frown, sad, worried, crying, tears, eyebrows, brow lines, angry, teeth, bared teeth, extra limbs, extra arms, two sloths, facing left, turned left, missing satchel, missing wrist bandages, ribbons, bandages unwinding, mummy, wrapped all over, blue, box outline, chair, armchair, cushion, blanket, ground, shadow, scenery, text, watermark, blurry",
+   "takes": [
+    {
+     "seed": 1,
+     "lora": 0.3
+    },
+    {
+     "seed": 2,
+     "lora": 0.2
+    },
+    {
+     "seed": 3,
+     "lora": 0.1
+    }
+   ],
+   "seated": true
+  },
+  {
+   "name": "wiggle_r_0",
+   "src": "gh:c5c433d56f36ddcdee1966c2099bbcf21e76e4c4:src/assets/hero/hero-standard.webp",
+   "crop": [
+    674,
+    478,
+    801,
+    687
+   ],
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "w": 1024,
+   "h": 1024,
+   "margin": 0.12,
+   "prompt": "Picture 1 shows Pokey, a cartoon sloth. Draw the same sloth in exactly the style of picture 1: a soft thin WARM BROWN outline (never black), soft painted shading with gentle gradients, the same face, the same fur colours, his bandage wraps on both forearms, the brown leather satchel on its strap at the same hip, three-quarter view facing RIGHT, the whole body in the picture, on the same flat plain grey background, no ground, no shadow. Wiggling to get free: leaning hard over to the RIGHT (in front of him), cheeks puffed out, eyes squeezed shut, mouth closed, effortful but not angry. Four to six thin pale silk threads run from his lap and waist down to the seat; his belly, his face and his satchel stay clear of threads. He sits on top of a plain flat block of exactly the same grey as the background, with no outline, no edges and no shading, so the block cannot be seen; his legs hang down over its front.",
+   "neg": "black outline, thick lines, ink lines, heavy outline, flat colours, hard cel shading, frown, sad, worried, crying, tears, eyebrows, brow lines, angry, teeth, bared teeth, extra limbs, extra arms, two sloths, facing left, turned left, missing satchel, missing wrist bandages, ribbons, bandages unwinding, mummy, wrapped all over, blue, box outline, chair, armchair, cushion, blanket, ground, shadow, scenery, text, watermark, blurry",
+   "takes": [
+    {
+     "seed": 1,
+     "lora": 0.3
+    },
+    {
+     "seed": 2,
+     "lora": 0.2
+    },
+    {
+     "seed": 3,
+     "lora": 0.1
+    }
+   ],
+   "seated": true
+  },
+  {
+   "name": "pop_0",
+   "src": "gh:c5c433d56f36ddcdee1966c2099bbcf21e76e4c4:src/assets/hero/hero-standard.webp",
+   "crop": [
+    674,
+    478,
+    801,
+    687
+   ],
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "w": 1024,
+   "h": 1024,
+   "margin": 0.12,
+   "prompt": "Picture 1 shows Pokey, a cartoon sloth. Draw the same sloth in exactly the style of picture 1: a soft thin WARM BROWN outline (never black), soft painted shading with gentle gradients, the same face, the same fur colours, his bandage wraps on both forearms, the brown leather satchel on its strap at the same hip, three-quarter view facing RIGHT, the whole body in the picture, on the same flat plain grey background, no ground, no shadow. Bursting up into the air as in picture 2, arms up, legs kicking, a big happy relieved grin. His bandage wraps stay on his forearms. Thin pale silk threads snap and fly off from his lap and from the seat below him. Take ONLY the pose and the body position from picture 2; the drawing style, line and colours come from picture 1.",
+   "neg": "black outline, thick lines, ink lines, heavy outline, flat colours, hard cel shading, frown, sad, worried, crying, tears, eyebrows, brow lines, angry, teeth, bared teeth, extra limbs, extra arms, two sloths, facing left, turned left, missing satchel, missing wrist bandages, ribbons, bandages unwinding, mummy, wrapped all over, blue, box outline, chair, armchair, cushion, blanket, ground, shadow, scenery, text, watermark, blurry",
+   "takes": [
+    {
+     "seed": 1,
+     "lora": 0.3
+    },
+    {
+     "seed": 2,
+     "lora": 0.2
+    },
+    {
+     "seed": 3,
+     "lora": 0.1
+    }
+   ],
+   "src2": "gh:cc0bc699bed9e0bdcf7f31de0ec69aac05de8692:reference/art/w5-sleepy/step1/takes/pop_0-s1.webp",
+   "margin2": 0.0
+  }
+ ]
+}

@@ -33,13 +33,13 @@ def load(src):
     return Image.open(io.BytesIO(urllib.request.urlopen(GH + commit + '/' + path).read())).convert('RGBA')
 
 
-def prep(it):
-    im = load(it['src'])
-    if it.get('crop'):
-        im = im.crop(tuple(it['crop']))
+def prep(it, key='src', crop='crop', margin='margin'):
+    im = load(it[key])
+    if it.get(crop):
+        im = im.crop(tuple(it[crop]))
     pad = tuple(it.get('pad', [200, 200, 200]))
     bg = Image.new('RGBA', im.size, pad + (255,)); bg.alpha_composite(im); im = bg.convert('RGB')
-    w, h, m = it['w'], it['h'], it.get('margin', 0.12)
+    w, h, m = it['w'], it['h'], it.get(margin, 0.12)
     s = min(w * (1 - 2 * m) / im.width, h * (1 - 2 * m) / im.height)
     im = im.resize((max(1, round(im.width * s)), max(1, round(im.height * s))), Image.LANCZOS)
     c = Image.new('RGB', (w, h), pad); c.paste(im, ((w - im.width) // 2, (h - im.height) // 2))
@@ -62,13 +62,16 @@ for it in SPEC['items']:
         continue
     img = prep(it)
     img.save(os.path.join(OUT, f"src-{it['name']}.png"))
+    imgs = [img]
+    if it.get('src2'):  # step 1B: picture 1 is his own frame (identity and line), picture 2 a picked take (the pose only)
+        imgs.append(prep(it, 'src2', 'crop2', 'margin2'))
     for tk in it['takes']:
         s, lw = tk['seed'], tk['lora']
         pipe.set_adapters(['pokey'], adapter_weights=[lw])
         t1 = time.time()
         try:
             with torch.inference_mode():
-                out = pipe(image=[img], prompt=it['prompt'], negative_prompt=it.get('neg', ' '), width=it['w'], height=it['h'],
+                out = pipe(image=imgs, prompt=it['prompt'], negative_prompt=it.get('neg', ' '), width=it['w'], height=it['h'],
                            num_inference_steps=40, true_cfg_scale=4.0, guidance_scale=1.0,
                            generator=torch.Generator('cuda').manual_seed(s)).images[0].convert('RGB')
             out.save(os.path.join(OUT, f"{it['name']}-s{s}.png"))
