@@ -1,6 +1,6 @@
 # ENG-W5G: 5-6's and 5-7's pieces (the tablecloth, the butlers, tea for the flower, Dot's tug, the tagged pot, the sleepers' camp, the three-ways tree)
 
-**STATE:** DONE. Code head 27c685ed6cc90644fb183d4faed2e1aaedbcff4e; after it 844c29657 (two names off the art-use list) and the touched-list tool.
+**STATE:** DONE. Code head 27c685ed6cc90644fb183d4faed2e1aaedbcff4e; after it 844c29657 (two names off the art-use list), the touched-list tool, and the last commit (the tea toy's id 5-49, my folding toy's boughs 56 deep for ENG-AIRREACH's walk-under check: 11 of 11 on the join's J4 and here).
 **EXACT NEXT STEP:** none here. ENG-W5JOIN takes the branch's head; in the join `dareBotStep(this)` becomes `treeOf(this) ? null : dareBotStep(this)` (firsttimer.ts). When ART-W5C's sheet lands: the OWED table.
 
 ## For the level builder: each piece, one row, its limits, what must never be set
@@ -36,7 +36,7 @@ w5RudeLay.ts). Never change a piece's numbers for one level. World px; `floor` i
 - **A line that waits on a piece**: `says: [{ x, text, on: 'rude:whip' }]` (a named tug, cup or flower; `rude:note`). For "Sorry! Not sorry." and "No tea. Thank you."
 - **The tree with three ways** needs no new piece: `nets`, `climbs` and thin `floors`. Copy `TREE_ROW` / `treeToyLayout` (`src/game/direct/rudeHarness.ts`): net, vine and first
   bough within 435 px, so all three show on one upright screen (about 440 px). The config must say `travel: 'up'`, or a wall stops him 35 px past the shrine. Each way
-  ends ON the deck. **A crumbling bough is never the only way** (it grows back only after 30 s and only off his screen; on a tree a miss is no respawn). A net hung over a break:
+  ends ON the deck. **A road bough that stands over a sag or a step of more than 14 px is 50 deep or more** (the join's walk-under check). **A crumbling bough is never the only way** (it grows back only after 30 s and only off his screen; on a tree a miss is no respawn). A net hung over a break:
   the far floor at least 58 under its top. Storeys may fold back: the bots read the way off your nets, climbs and floors (`tools/inspect/treePlan.ts`): also
   a vine hung 10 to 125 px past a broken end, a pot's steam, leaf pads. Keep one net AND vine between the same two floors, or the bots do not read it as a tree. A net's top 70 over its deck, its side at the deck's end. **Never boughs over a net**: a jump there grabs the net.
 
@@ -66,7 +66,7 @@ The tail tip behind the hem and the pot's tag are small code-drawn touches. Also
 | line | result | log |
 |---|---|---|
 | tsc; generality check | EXIT 0; PASS | logs/tsc, generality |
-| toys 5-50 to 5-54 and 5-65, seeds 1-12, every bot tier, both settings | 648 runs, bad 0 (no rescue, life or heart, never inside a table) | logs/toybar |
+| toys 5-50 to 5-54 and 5-65 (the tea; 5-49 since the join), seeds 1-12, every bot tier, both settings | 648 runs, bad 0 (no rescue, life or heart, never inside a table) | logs/toybar |
 | lock against the base 8b4c8a2d0 | 3264 builds, 102/102 stages unchanged, moved 0 | logs/lockdiff |
 | touched tests, each its own process, at f549dd397 (after it only the tea's look, one line's kind, one sound and bot tools changed; their own tests rerun) | 260 of 261 files green; padRide #27 red, below | logs/touched |
 | tests that read a file as text, or a folder, or run a tool (55 more files) | green, but for zones (below) and sfxGame's `roll` (cured by ENG-W5T's fce58fe58) | logs/read-as-text |
@@ -85,7 +85,7 @@ pictures a frame, by its strip width) and the longest hot pour (about 32 slices,
   w5Lines.ts; dotTips.ts; lay.ts :53, :282, :1387; threadFixtureStage.ts; firsttimer.ts (the rude hook in pad(); no "fell back" while a rude piece has him; trolleyPad skips a rail) (a rude piece at work is no "fell back").
 - The rail (b2e97b7fb; it waits: 096de8c0c; its look: 6503b7276): w5Kit.ts `Trolley.rail`, `RAIL`, `stepRail`, `onLanding`; lay.ts `trolleyFaults`; w5Play.ts; `drawRail` in w5RudeLook.ts; test `trolleyRail.test.ts`.
 - The bots up a folding tree (95ab62534): `tools/inspect/treePlan.ts`, rudeBot.ts `waysUp`, firsttimer.ts `treeFell`; test `treeFold.test.ts`. Only on a stage that travels UP by config.
-- Hot tea and the butler over the rail (f549dd397, its look 099d7373b and f33fbd276): w5Rude.ts `RAIL_POUR`, `pourAt`; w5RudePlay.ts `camTop`, the leaf; engine.ts updateCamera, `hurt`; test `w5HotTea.test.ts`; toy 5-65.
+- Hot tea and the butler over the rail (f549dd397, its look 099d7373b and f33fbd276): w5Rude.ts `RAIL_POUR`, `pourAt`; w5RudePlay.ts `camTop`, the leaf; engine.ts updateCamera, `hurt`; test `w5HotTea.test.ts`; toy 5-49 (it was 5-65 till the join).
 - A room he is not in may be put back every frame (3c5c4b262): w5RudePlay.ts `restartRoom`.
 - `tools/team/touched.ts` + `touchedReads.ts` (cc41ad98c, adf344e41): the list also names tests that read a changed file as text. Test: `touchedReads.test.ts`.
 - Tests: `w5Rude.test.ts`, `w5RudePlay.test.ts`, `rudeRow.test.ts`. RED on the base because the files do not exist there.

@@ -9,7 +9,7 @@
  *   5-52 `?fixture=tugs`     a drawer as the step to a high ledge; a cloth whipped off its table, the step to a higher one; a ribbon she won't pull;
  *                            the trolley on its silk rail, ridden over a gap
  *   5-53 `?fixture=camp`     the pot with his name, four sleepers in a ring and the empty chair with the note under the bell, up a tall bank
- *   5-65 `?fixture=tea`      hot tea on the road, then a butler over a trolley's rail: duck on the tray
+ *   5-49 `?fixture=tea`      hot tea on the road, then a butler over a trolley's rail: duck on the tray
  *   5-54 `?fixture=tree`     the tree with three ways up: two storeys, each climbed by a net, a vine or boughs, all three back to the one trunk
  *
  * (5-50 and 5-51 have 250 px of earth under the road: with more, a sideways phone sets the road so high that the HUD's plank covers the butler.)
@@ -77,7 +77,7 @@ export function railTeaLayout(_s: Setting, at = 0, hot = true): DirectLayout {
   };
 }
 
-export const TEA_TOY = '5-65';
+export const TEA_TOY = '5-49';
 /** HOT TEA on the road, then a butler over a rail with the same hot tea */
 export const TEA_ROW = { y: 900, width: 4400, range: { x0: 800, x1: 1250 }, perch: 715, flag: 2060, gap: { x0: 2600, x1: 3320 }, butler: 2960, exit: 4100 } as const;
 export function teaToyLayout(_s: Setting): DirectLayout {
