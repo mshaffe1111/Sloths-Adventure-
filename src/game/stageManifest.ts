@@ -109,6 +109,7 @@ export function builtStageKeys(st: BuiltStage): string[] {
   if (st.daisyX !== undefined) out.add('meeca-standard');
   // (a World 5 stage with puzzle rooms shows Meeca in her night poses: meecaArt.ts, 5-9 at 15 s)
   if (w === 5 && st.kit) out.add('meeca-night');
+  if (st.proto?.w5?.moons?.length) out.add('meeca-night'); // ENG-W5H (the moonflower's stand-in is in it: w5MoonLook.ts MOON_ART)
   if (st.rivers?.length) out.add('w2-props');
   if (w >= 6 && (st.waterY !== undefined || !!st.rivers?.length)) out.add('bad-water');
   if (st.platforms.some((p) => p.type === 'bouncy')) out.add('bounce');
