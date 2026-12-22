@@ -906,3 +906,28 @@ test('a line laid at the start keeps its place with him till Dot may speak: one 
   assert.ok((up(900) ?? 99) < 3, `the goal card gone at 0.9 s: up at ${up(900)} s, more than 600 px on`);
   assert.ok((up(4500) ?? 99) < 5, `the goal card up 4.5 s: up at ${up(4500)} s`);
 });
+
+test("a story line a thing's lesson cut comes back owing the next one only the rest of its reading time (5-1: \"Is something following us?\", then her answer)", () => {
+  const own = (key: string, text: string, who: 'Dot' | 'Pokey'): GuideLine => ({ key, text, kind: 'story', who, source: 'engine', laid: true });
+  /** he walks at 285 px/s; the question at 10 s, the soft lesson (on him) at `cut` s, the answer 5.4 s after the question: when each came up */
+  const run = (cut: number | null) => {
+    const q = new GuideQueue(true, TIPS_GAP_MS), ups: Array<[string, number]> = [];
+    q.fadeK = FADE_K; q.readDone = true; q.seesScreen = true;
+    let last: unknown = null;
+    for (let t = 0; t < 30000; t += 33) {
+      const x = t * 0.285, at = (s: number) => t >= s * 1000 && t - 33 < s * 1000;
+      if (at(10)) q.push(own('ask', 'Is something following us?', 'Pokey'), t);
+      if (cut !== null && at(cut)) q.push({ key: 'soft', text: "Soft makes you sleepy, Pokey. Don't stop on it.", kind: 'info', who: 'Dot', source: 'engine', thing: true, mech: 'soft', place: { x0: x - 20, x1: x + 60, y: 0 } }, t);
+      if (at(15.4)) q.push(own('answer', 'Just the evening. Keep walking.', 'Dot'), t);
+      const c = q.tick(t, { danger: false, moveCount: () => 0, px: x, offView: (a) => Math.abs(a.x - x) > 280 });
+      if (c && !c.onScreen && t - c.startedAt >= 700) q.onScreen(t);
+      if (c && c !== last) ups.push([c.line.key, t / 1000]);
+      last = c;
+    }
+    return ups;
+  };
+  const cut = run(12.5);
+  assert.deepEqual(cut.map((u) => u[0]).filter((k) => k !== 'soft'), ['ask', 'ask', 'answer'], 'the question comes back, then its answer');
+  assert.ok(cut[cut.length - 1][1] - 15.4 < 3, `the answer up at ${cut[cut.length - 1][1]} s, sent at 15.4: ${JSON.stringify(cut)}`);
+  assert.deepEqual(run(null).map((u) => u[0]), ['ask', 'answer']);
+});
