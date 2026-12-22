@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { firstInkRow, fitInkRow, inkTop } from './stripInk.ts';
+import { allSolid, firstInkRow, fitInkRow, inkTop, solidFoot } from './stripInk.ts';
 
 /** RGBA rows `w` wide, `h` tall, clear except the pixels listed ([x, y, alpha]) */
 function pixels(w: number, h: number, ink: Array<[number, number, number]>) {
@@ -43,4 +43,12 @@ test('stripInk: a fit leaves out only rows above its paint, less a margin for th
     const row = fitInkRow(ink, 0, d, ih);
     assert.ok(ink * d - row >= 2 * Math.max(1, d / ih) + 2, `d ${d}: trimmed to ${row}, paint at ${ink * d}`);
   }
+});
+
+test('stripInk: a strip hides what is behind its foot only when every pixel of its lowest rows is paint', () => {
+  const row = (a: number[]) => new Uint8ClampedArray(a.flatMap((v) => [9, 9, 9, v]));
+  assert.ok(allSolid(row([255, 250, 254])));
+  assert.ok(!allSolid(row([255, 249, 255])), 'one pixel shows through');
+  assert.ok(!allSolid(null) && !allSolid(row([])), 'not known: nothing is left out');
+  assert.ok(!solidFoot({}) && !solidFoot(null));
 });

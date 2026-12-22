@@ -20,16 +20,16 @@ export function dropSoft(): void {
 
 /**
  * Draw `src` over (x, y, w, h), as ctx.drawImage with plain smoothing does, on whole device pixels. `name`: which picture this is (one is kept
- * for each); `key`: what is on it, a new one when it is painted anew. `rows`: only the first `rows` px of `h`. The context's own alpha and
- * blend hold.
+ * for each); `key`: what is on it, a new one when it is painted anew. `rows`: only the first `rows` px of `h`; `from`, `to`: only those shares of its
+ * width. The context's own alpha and blend hold.
  */
-export function stampSoft(ctx: CanvasRenderingContext2D, name: string, key: string, src: HTMLCanvasElement, x: number, y: number, w: number, h: number, rows = h): void {
+export function stampSoft(ctx: CanvasRenderingContext2D, name: string, key: string, src: HTMLCanvasElement, x: number, y: number, w: number, h: number, rows = h, from = 0, to = 1): void {
   const m = typeof ctx.getTransform === 'function' ? ctx.getTransform() : null, part = Math.min(1, rows / h);
-  if (part <= 0) return;
+  if (part <= 0 || to <= from) return;
   const stretch = () => {
     const q = ctx.imageSmoothingQuality;
     ctx.imageSmoothingQuality = 'low';
-    ctx.drawImage(src, 0, 0, src.width, src.height * part, x, y, w, h * part);
+    ctx.drawImage(src, src.width * from, 0, src.width * (to - from), src.height * part, x + w * from, y, w * (to - from), h * part);
     ctx.imageSmoothingQuality = q;
   };
   if (!m || !(m.a > 0) || m.a !== m.d || m.b || m.c || typeof document === 'undefined') return stretch();
@@ -53,9 +53,10 @@ export function stampSoft(ctx: CanvasRenderingContext2D, name: string, key: stri
     q.key = q.want = full;
     q.still = 0;
   }
-  const R = Math.round(H * part);
+  const R = Math.round(H * part), c0 = Math.round(W * from), c1 = Math.round(W * to);
+  if (c1 <= c0 || R < 1) return;
   ctx.save();
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  ctx.drawImage(q.cv, 0, 0, W, R, Math.round(x * m.a + m.e), Math.round(y * m.a + m.f), W, R);
+  ctx.drawImage(q.cv, c0, 0, c1 - c0, R, Math.round(x * m.a + m.e) + c0, Math.round(y * m.a + m.f), c1 - c0, R);
   ctx.restore();
 }

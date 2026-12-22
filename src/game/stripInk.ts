@@ -13,6 +13,18 @@
 /** rows read back at a time while looking for the first painted one (the search stops at it: about half a strip is read) */
 const BAND = 64;
 const inks = new WeakMap<object, number>();
+/** the strips whose lowest SOLID share of rows is all paint: what is drawn behind them there, or behind their foot under them, never shows */
+const solids = new WeakSet<object>();
+export const SOLID = 0.1;
+/** as good as solid (of 255): what shows through is under a fiftieth of the difference */
+const SOLID_A = 250;
+export const solidFoot = (img: object | null | undefined): boolean => !!img && solids.has(img);
+/** no pixel of these RGBA bytes is under SOLID_A (none at all: not known, so no) */
+export function allSolid(d: Uint8ClampedArray | null): boolean {
+  if (!d?.length) return false;
+  for (let i = 3; i < d.length; i += 4) if (d[i] < SOLID_A) return false;
+  return true;
+}
 
 /** the first row of `img` (a fraction of its height, 0..1) holding any pixel that is not fully clear; 0 when unknown */
 export function inkTop(img: object): number {
@@ -55,6 +67,15 @@ export function measureInk(img: HTMLImageElement): void {
       c.drawImage(img, 0, y0, w, n, 0, 0, w, n);
       return c.getImageData(0, 0, w, n).data;
     });
+    // (its lowest rows, a band at a time; the first with a clear pixel in it ends the look)
+    let y = h - Math.ceil(h * SOLID), solid = true;
+    for (; solid && y < h; y += BAND) {
+      const n = Math.min(BAND, h - y);
+      c.clearRect(0, 0, w, cv.height);
+      c.drawImage(img, 0, y, w, n, 0, 0, w, n);
+      solid = allSolid(c.getImageData(0, 0, w, n).data);
+    }
+    if (solid) solids.add(img);
   } catch {
     ink = 0;
   }
