@@ -4,6 +4,7 @@
  * Planted: every fault the maker names, one bad row each: it throws.
  */
 import './headlessDom.ts';
+import { dripsFrom } from './w5FeastLook.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { layDirect, type Beat, type DirectLayout } from './direct/lay.ts';
@@ -14,7 +15,7 @@ import { validateStage } from './levelCheck.ts';
 import { setDifficulty } from './difficulty.ts';
 import { PHYS } from './physics.ts';
 import {
-  FAR, farFoot, holesOf, type FeastRow, notchOf,
+  FAR, farFoot, footGone, holesOf, type FeastRow, notchOf,
   BEETLE, COOKIE, CREAM, CUBE, DROP, DROP_STEERS, DROP_V, dropFaults, FEAST_TEACH, flyDrop, hopTime, JELLY, landJelly, newFeast, newJelly, PETAL_OVER, RUN, riseOf, shellTop, SNIFF, newSniff,
   stepJelly, stepSniff, swelling, throwFor, type SniffCake,
 } from './w5Feast.ts';
@@ -227,4 +228,26 @@ test('the horizon stays: by a real drop a far thing stands where it stood, on th
     }
   }
   assert.ok(seen > 400);
+});
+
+test("a far thing's foot melts away only where one real drop takes most of what it stands on", () => {
+  const w = 320, wide = [{ x0: 1000, x1: 1604 }], narrow = Array.from({ length: 6 }, (_, i) => ({ x0: 1000 + i * 260, x1: 1090 + i * 260 }));
+  assert.equal(footGone(1300, w, wide), 1, 'in the middle of the wide one');
+  assert.equal(footGone(600, w, wide), 0);
+  assert.equal(footGone(1000, w, wide), 0, 'half over its edge: it stands on the ledge');
+  for (let x = 800; x < 2800; x += 10) assert.equal(footGone(x, w, narrow), 0, `narrow ones (5-3 has 28), at ${x}`);
+  assert.equal(footGone(1090, w, [{ x0: 1000, x1: 1186 }]), 0, 'a 186 px one');
+  let most = 0;
+  for (let x = 700; x < 1900; x += 10) most = Math.max(most, Math.abs(footGone(x + 10, w, wide) - footGone(x, w, wide)));
+  assert.ok(most < 0.2, `softly: ${most.toFixed(2)} for 10 px`);
+  assert.equal(footGone(1300, w, []), 0);
+});
+
+test('the icing is one coat over a join: its drips run on from a cake to the slope off it, and to the cake it comes down on', () => {
+  const cake = (x0: number, x1: number, y: number, c = true) => ({ x0, x1, y, bottom: 900, ...(c ? { cake: true as const } : {}) });
+  const g = { cloths: [cake(100, 430, 300), cake(1000, 1300, 700), cake(1300, 1500, 700)], icing: [{ pts: [{ x: 430, y: 300 }, { x: 800, y: 700 }, { x: 1000, y: 700 }] }] };
+  assert.deepEqual([dripsFrom(g, 100, 300, false), dripsFrom(g, 430, 300, true), dripsFrom(g, 1000, 700, false)], [100, 100, 100]);
+  assert.equal(dripsFrom(g, 1300, 700, false), 1300, 'a cake by a cake keeps its own');
+  assert.equal(dripsFrom({ ...g, cloths: [cake(100, 430, 300, false)] }, 430, 300, true), 430, 'off a cloth the slope begins its own');
+  assert.equal(dripsFrom({ ...g, cloths: [cake(100, 430, 260)] }, 430, 300, true), 430, 'a step: two coats');
 });

@@ -140,7 +140,7 @@ export const STAGE_PLAN: Record<number, StageSpec[]> = {
     S('vine_runner', 'Silk Bridges', 'Swing across on the silk, and do not admire it.'),
     S('rescue', 'Caught in Silk', 'Free the creatures wrapped in the silk.'),
     S('relic_hunt', 'Where She Ran', 'She got away from them here, for one night. Follow where she ran.'),
-    S('stealth', "Don't Touch the Silk", 'Every thread hums. Keep out of sight.'),
+    S('stealth', "Don't Touch the Silk", 'One big tree, and everyone in it is asleep. Climb quietly.'),
     S('ascent', 'Up the Bloom Trees', 'Climb the bloom trees above the webs.'),
     // (5-9 is a direct level (direct/level59.ts): one-screen rooms up the parlour stairs; no count, the shrine alone opens its exit)
     S('sprint', 'Table for One', "Five courses. Don't touch any of them."),
