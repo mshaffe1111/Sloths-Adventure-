@@ -26,3 +26,8 @@ NOT YOURS: the words, the art, the pieces, the release. Art still being painted 
 ADDED 9:38 AM: THE LIGHT is a row now (ENG-LIGHT, t-eng-light, `light: [{ x, mood }]`): use your level's mood(s) from its brief; the lead names the hash.
 PETALS: 90 to 130 a level as a trail that shows the good line (arcs over hops, a ring round a secret, a few on the soft things as a temptation); never a flat row.
 ONE LAUGH in the first 40 seconds. No two hops of one stretch the same length.
+ADDED 9:58 AM, YOUR BASE: branch from origin/t-eng-w5join (ENG-W5JOIN's one base: 5-1 plus every ready piece); its hash comes to you by message about the time your plan
+is due. Until then plan from the pieces' own branches and guides. Later joins are merged into your branch, never rebased.
+SHAPE OF THE GROUND (learned on 5-1's first lay, the lead looked at it): no stretch longer than 900 px on one height with one road. The floor climbs, dips and steps; at least
+four times a level there are TWO roads (a bough over, a hollow under) that he can choose with his eyes. Give me in (a) the height line of the whole level as numbers
+(x: y) and the share of its length that is flat single road: under 35%. A level is a place, not a corridor.

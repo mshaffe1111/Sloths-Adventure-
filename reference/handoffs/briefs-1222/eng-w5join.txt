@@ -1,0 +1,14 @@
+ENG-W5JOIN: ONE BASE FOR EVERY WORLD 5 LEVEL. Role integration (tag integration), Opus 5.6 high. Taken by ENG-49REDS's session (it knows the lock and the related tests).
+Branch t-eng-w5join. COMMON.txt holds. You change no piece and no level: a fault found goes to its lane by one message, with me told.
+WHY: 5-2 to 5-9 are built by several people at once on pieces from eight branches. If each joins them alone, eight people settle the same conflicts eight ways.
+BASE: origin/t-direct-51 at 4748d2b0ea0d069ab2913884245d1501583d68af (5-1 and all W5A/W5B pieces). Then --no-ff merge, one commit a branch, in this order, each pinned to a hash:
+ J1 (NOW): t-eng-w5c 0343e473ebfb795be10674778bb329a26aab3fb1 (chairs) and t-eng-w5e 28b4d546554928af4fb674dc68ba72d98fbfa7a1 (singing web). For 5-2 and 5-4.
+ J2: t-eng-w5d (cookies, beetle, jellies; for 5-3), t-eng-stepfoot (the hole at a step's foot), t-eng-light (the light row). As the lead sends each hash.
+ J3: t-eng-w5f, t-eng-w5g, t-eng-w5h; the pieces' final heads again; t-direct-51's final.
+EACH JOIN: tsc; the unit files of both sides whole; every toy of every joined piece opens on the real page and its quick bot run passes, both settings; drawcheck on
+two toys a piece; THE LOCK against live main: only what each lane was allowed to move, by name. Shared files (w5Kit, engine.ts, dotLinesData, stagePlan, toy numbers, sound
+names, lesson keys): a clash is settled so BOTH work, never by dropping a side; write each settlement in REPORT.md in one line. Watch above all: the moments a stage emits,
+the soft/sleep state (three pieces touch it), the order of drawing, and total textures in memory with every piece's sheet loaded on one stage (say the MB).
+DELIVER per join: the hash to me, to DIRECT-52 and DIRECT-54 for J1, with "what is new for a level builder" in five lines. J1 by 40 minutes; each later join within 40 of its hashes.
+Never rewrite a pushed join: later work is a new commit on top, so the levels can merge it.
+CHECKPOINTS: start; J1; each join; report. BUDGET 4 h.
