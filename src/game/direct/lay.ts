@@ -80,7 +80,7 @@ import { PHYS } from '../physics.ts';
 const PHYS_RUN = PHYS.maxRun;
 import { lipFaults } from '../mossReach.ts';
 import { skillGuaranteedAt } from '../skills.ts';
-import { lightFaults, lightMoment, type LightMoment, type LightStop } from '../w5LightRow.ts'; // (ENG-LIGHT)
+import { LIGHT_KIND, lightFaults, lightMoment, lightSourceFaults, type LightKind, type LightMoment, type LightStop } from '../w5LightRow.ts'; // (ENG-LIGHT)
 // (ENG-W5D: the feast at bug size)
 import { feastEmpty, feastFaults, layFeast, newFeastRow, type FeastBeat } from '../w5Feast.ts';
 
@@ -370,6 +370,9 @@ export interface Beat extends FeastBeat {
   /** A BASKET ROW: hanging orchid baskets as small hard landings between glides, from a ledge's lip to the next ledge's */
   basketRows?: BasketRow[];
   // [/ENG-W5F]
+  /** (ENG-LIGHT) LAMPS, LANTERNS AND CANDLES (World 5; w5LightRow.ts LIGHT_KIND): one stands on the floor at `floor` at x, or `up` px over it on a
+   *  table or a post; it lights what is near as the level's light darkens. Dressing: never a floor, never a cost. Only on a level with a `light` row */
+  lights?: Array<{ kind: LightKind; x: number; floor: number; up?: number }>;
   says?: Say[];
   /** water under these stretches that costs nothing: a splash, and back on the ground at `back` */
   softWater?: Array<{ x0: number; x1: number; back: Spot }>;
@@ -873,6 +876,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   const levelWants = L.beats.flatMap((b) => b.wants ?? []);
   // (and every named knot's moments: a snag's catch, a knot freed; netLay.ts knotMomentNames)
   const levelMoments = new Set([...levelWants.flatMap((w) => (WANT_KINDS[w.kind] ? wantMomentNames(w, WANT_KINDS[w.kind]) : [])), ...MOMENT_NAMERS.flatMap((names) => names(L.beats))]);
+  for (const q of L.light ?? []) levelMoments.add(lightMoment(q.mood)); // (ENG-LIGHT: and its light's: 'light:dusk')
   const zones: Zone[] = [], hints: StageHint[] = [], bushes: Bush[] = [], checkpoints: NonNullable<GeneratedStage['checkpoints']> = [];
   // (a loop's flags carry the order he meets them in: DirectLayout.flagsMet)
   const met = (): { order?: number } => (L.flagsMet ? { order: checkpoints.length } : {});
@@ -1493,7 +1497,12 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     platform: (p) => { const id = pid++; platforms.push({ ...p, id } as Platform); return id; },
     petal: (x, y) => pick({ type: 'flower', botanicalVariant: 'orchid', x, y }),
   });
-  const w5Rows = { ...(feastEmpty(feast) ? {} : { feast }), ...(L.light ? { light: L.light.map((q) => ({ ...q })) } : {}), ...(web ? { web } : {}), ...(stumps.length ? { stumps } : {}), ...(trolleys.length ? { trolleys } : {}), ...(props.length ? { props: props.map(({ id: _i, ...p }) => p) } : {}), ...(beds.length ? { beds: beds.map(({ id: _i, w: _w, ...d }) => d) } : {}), ...(shy.length ? { shy } : {}), ...(carved.length ? { carvings: carved } : {}), ...(tables.length ? { tables } : {}), ...(firefly ? { firefly } : {}), ...(followers.length ? { followers } : {}), ...(dining.length ? { dining } : {}), ...(cushions.length ? { cushions } : {}), ...(bloomPlats.length ? { blooms: bloomPlats.filter((q) => q.art !== 'kit').map((q) => ({ x: q.x + q.width / 2, y: q.y, wet: overWater(q, platforms, L.waterY) })) } : {}) };
+  // (ENG-LIGHT: the lamps, lanterns and candles)
+  const lightRows = L.beats.flatMap((b) => (b.lights ?? []).map((q) => ({ kind: q.kind, x: q.x, y: q.floor - (q.up ?? 0), floor: q.floor })));
+  const faultsK = [...(lightRows.length && !L.light ? ['a level with no light row has nothing to light them by'] : []), ...lightRows.filter((q) => !(q.kind in LIGHT_KIND)).map((q) => `no light '${q.kind}'`)];
+  if (!faultsK.length) faultsK.push(...lightSourceFaults(lightRows, platforms));
+  if (faultsK.length) throw new Error(`direct level ${config.id}: lights: ${faultsK.join('; ')}`);
+  const w5Rows = { ...(feastEmpty(feast) ? {} : { feast }), ...(L.light ? { light: L.light.map((q) => ({ ...q })) } : {}), ...(lightRows.length ? { lights: lightRows.map(({ floor: _f, ...q }) => q) } : {}), ...(web ? { web } : {}), ...(stumps.length ? { stumps } : {}), ...(trolleys.length ? { trolleys } : {}), ...(props.length ? { props: props.map(({ id: _i, ...p }) => p) } : {}), ...(beds.length ? { beds: beds.map(({ id: _i, w: _w, ...d }) => d) } : {}), ...(shy.length ? { shy } : {}), ...(carved.length ? { carvings: carved } : {}), ...(tables.length ? { tables } : {}), ...(firefly ? { firefly } : {}), ...(followers.length ? { followers } : {}), ...(dining.length ? { dining } : {}), ...(cushions.length ? { cushions } : {}), ...(bloomPlats.length ? { blooms: bloomPlats.filter((q) => q.art !== 'kit').map((q) => ({ x: q.x + q.width / 2, y: q.y, wet: overWater(q, platforms, L.waterY) })) } : {}) };
   const proto = {
     ...(Object.keys(w5Rows).length ? { w5: w5Rows } : {}),
     ...(leads.length ? { leads: leads.map(({ beat: _b, ...r }) => r) } : {}),

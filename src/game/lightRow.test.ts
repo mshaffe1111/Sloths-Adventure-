@@ -7,19 +7,21 @@
  *   e. the maker refuses a bad row (each fault planted)
  *   f. in the engine: 'light:dusk' comes once, when he first walks into the dusk; the firefly that waits for it waits; a stage with no row
  *      has no light row's anything
- *   g. every bot, both settings, 5-80 to the shrine unrescued
+ *   g. every bot, both settings, each toy to the shrine unrescued
+ *   h. the moods, their seams and washes; the lamps, lanterns and candles
  */
 import './headlessDom.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { DIRECT_LEVELS } from './direct/registry.ts';
 import { layDirect } from './direct/lay.ts';
-import { DUSK_ROW as D, DUSK_TOY, duskToyLayout } from './direct/lightHarness.ts';
+import { CANDLES_TOY, candlesToyLayout, DUSK_ROW as D, DUSK_TOY, duskToyLayout, HALL_TOY, hallToyLayout, LAMPS_TOY, lampsToyLayout, MOON_TOY, moonToyLayout } from './direct/lightHarness.ts';
+import { W5_SEAMS } from './w5SeamData.ts';
 import { rowsToyLayout, ROWS_TOY } from './direct/rowsHarness.ts';
 import { withFixtureConfig, RealPlay } from './realPlay.ts';
 import { setDifficulty } from './difficulty.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
-import { LIGHT, lightAt, lightFaults, lightMix, newLight, overThenOut, passOver, passPart, stepLight, type LightMoment, type LightStop } from './w5LightRow.ts';
+import { LIGHT, LIGHT_KIND, LIGHT_LOAD, LIGHT_STEM, lightAt, HE_STANDS, lightFaults, lightMix, newLight, passOver, passPart, seamAt, stepLight, type LightMoment, type LightStop } from './w5LightRow.ts';
 import { lightBackdrop, MOOD_LOOK } from './w5LightLook.ts';
 
 const { castRun, CAST_BOTS } = await import('../../tools/inspect/castBots.ts');
@@ -54,31 +56,30 @@ test('b. a hop to and fro moves the shown light by less than he moved, and it se
   assert.equal(stepLight(ROW, newLight(ROW, 6000), 0, DT).s, 0);
 });
 
-test('c. two backdrops at a time: on past a stop, back at it, and standing on either side of it loads nothing', () => {
-  let st = newLight(ROW, 0);
+/** the widest phone's view sideways and the narrowest upright (world px) */
+const VIEWS = [1200, 1100, 440];
+test('c. two backdrops at a time: the pair turns only when the old forest is wholly out of view, and the next is asked for before it comes in', () => {
+  const at = ROW[1].x, next = at + LIGHT.turn + LIGHT.load + LIGHT.before, row: LightStop[] = [ROW[0], ROW[1], { x: next, mood: 'gold' }];
+  let st = newLight(row, 0);
   assert.equal(st.pair, 0);
-  st = stepLight(ROW, st, 3000 + LIGHT.turn - 1, DT); assert.equal(st.pair, 0);
-  st = stepLight(ROW, st, 3000 + LIGHT.turn, DT); assert.equal(st.pair, 1);
-  st = stepLight(ROW, st, 3000, DT); assert.equal(st.pair, 1);
-  st = stepLight(ROW, st, 2999, DT); assert.equal(st.pair, 0);
-  assert.ok(LIGHT.turn < LIGHT.settle, 'the next backdrop is asked for before its passage may begin');
-  // (at the stop they share, either pair shows the same set)
-  assert.deepEqual([lightBackdrop(ROW, 0, 1).b, lightBackdrop(ROW, 0, 1).k], [lightBackdrop(ROW, 1, 1).a, 1 - lightBackdrop(ROW, 1, 1).k]);
+  st = stepLight(row, st, at + LIGHT.turn - 1, DT); assert.equal(st.pair, 0);
+  st = stepLight(row, st, at + LIGHT.turn, DT); assert.equal(st.pair, 1);
+  st = stepLight(row, st, at + LIGHT.turn - LIGHT.back, DT); assert.equal(st.pair, 1, 'to and fro there loads nothing');
+  st = stepLight(row, st, at + LIGHT.turn - LIGHT.back - 1, DT); assert.equal(st.pair, 0);
+  for (const vw of VIEWS) for (const par of [0.2, 0.42]) {
+    const cam = (x: number) => x - vw * HE_STANDS;
+    assert.ok(Math.abs(seamAt(at, cam(at), vw, par) - vw * HE_STANDS) < 1e-9, 'the first tree passes him at the stop');
+    assert.ok(seamAt(at, cam(at + LIGHT.turn - LIGHT.back), vw, par) < 0, `${vw}: the old forest has left the view when its set is let go`);
+    assert.ok(seamAt(next, cam(next - LIGHT.before), vw, par) > vw, `${vw}: the new forest is not in the view yet when its set must be in`);
+  }
 });
 
-test('d. at no point of the passage are there more full-screen layers than the gold afternoon has', () => {
-  // (a strip shown at any strength counts whole; the sun is one more over the gold's own three strips and wash)
-  const strips = (k: number) => {
-    let n = 0;
-    const far = passPart('far', k);
-    n += (far < 1 ? 1 : 0) + (far > 0 ? 1 : 0);
-    for (const p of ['mid', 'near'] as const) { const q = overThenOut(passPart(p, k)); n += (q.a > 0 ? 1 : 0) + (q.b > 0 ? 1 : 0); }
-    return n + (MOOD_LOOK.gold.sun * (1 - passPart('sun', k)) > 0 ? 1 : 0);
-  };
-  const gold = 4;
-  for (let i = 0; i <= 1000; i++) assert.ok(strips(i / 1000) <= gold, `${strips(i / 1000)} layers at ${i / 1000}`);
-  // (and one of the two is always whole: never a see-through forest)
-  for (let i = 0; i <= 100; i++) { const q = overThenOut(i / 100); assert.equal(Math.max(q.a, q.b), 1); }
+test('d. at no point of the passage are there more full-screen layers than the gold afternoon has, and the trees are never part faded', () => {
+  // (a layer shown at any strength counts whole: the far sky or skies, and the sun)
+  for (let i = 0; i <= 1000; i++) {
+    const far = passPart('far', i / 1000), sun = 1 - passPart('sun', i / 1000);
+    assert.ok((far < 1 ? 1 : 0) + (far > 0 ? 1 : 0) + (sun > 0 ? 1 : 0) <= 2, `at ${i / 1000}`);
+  }
 });
 
 test('e. the maker refuses a bad row, saying what is wrong', () => {
@@ -88,7 +89,11 @@ test('e. the maker refuses a bad row, saying what is wrong', () => {
   assert.throws(bad([{ x: 0, mood: 'gold' }, { x: 3000, mood: 'noon' }]), /no mood 'noon'/);
   assert.throws(bad([{ x: 0, mood: 'gold' }, { x: 1500, mood: 'dusk' }]), /under 1200: he would see a switch/);
   assert.throws(bad([{ x: 0, mood: 'gold' }, { x: 3000, mood: 'dusk', over: 900 }]), /under 1200/);
-  assert.throws(bad([{ x: 0, mood: 'gold' }, { x: 3000, mood: 'dusk', over: 2800 }]), /no time to load/);
+  assert.throws(bad([{ x: 0, mood: 'gold' }, { x: 3000, mood: 'dusk', over: 2800 }]), /px of steady 'gold'/);
+  assert.throws(bad([{ x: 0, mood: 'gold' }, { x: 1700, mood: 'dusk' }, { x: 5000, mood: 'evening' }]), /three forests/);
+  const lost = structuredClone(duskToyLayout('normal'));
+  lost.beats[0].says = [{ x: 400, text: 'It is getting late.', story: 'Dot', on: 'light:moon' }];
+  assert.throws(() => layDirect(threadFixtureLevel(DUSK_TOY), lost, 'normal'), /waits on 'light:moon'/);
   assert.throws(bad([{ x: 0, mood: 'gold' }, { x: 3000, mood: 'gold' }]), /both 'gold'/);
   assert.throws(bad([{ x: 0, mood: 'gold' }, { x: 9000, mood: 'dusk' }]), /outside the world/);
   assert.deepEqual(lightFaults([{ x: 0, mood: 'gold' }], { width: 3000, world: 4 }), ["World 4 has none of the light's backdrops (World 5's)"]);
@@ -128,21 +133,60 @@ for (const setting of ['normal', 'easy'] as const) {
   });
 }
 
+test("f. a story line waits on the light: a says row `on: 'light:dusk'` is said once he has walked into the dusk, not before", () => {
+  const line = 'The lamps will be coming on.';
+  const sim = play(DUSK_TOY, (s) => { const L = structuredClone(duskToyLayout(s)); L.beats[1].says = [{ x: D.dusk - 700, text: line, story: 'Dot', on: 'light:dusk' }]; return L; }, 'normal');
+  const e = sim.e as unknown as { moments: string[]; proto: { hints: Array<{ text: string; shown?: boolean }> } };
+  const said = () => !!e.proto.hints.find((h) => h.text === line)!.shown;
+  sim.stand(D.dusk - 300, D.high);
+  for (let i = 0; i < 120; i++) sim.frame();
+  assert.deepEqual([e.moments.includes('light:gold'), e.moments.includes('light:dusk'), said()], [true, false, false]);
+  sim.stand(D.dusk + 30, D.high);
+  for (let i = 0; i < 300; i++) sim.frame();
+  assert.deepEqual([e.moments.filter((m) => m === 'light:dusk').length, said()], [1, true]);
+});
+
 test('f. a stage with no light row has none of it', () => {
   const sim = play(ROWS_TOY, rowsToyLayout, 'normal');
   assert.equal(lit(sim).lightView, null);
   assert.equal(lit(sim).moment('light:gold'), false);
 });
 
-for (const bot of Object.keys(CAST_BOTS)) for (const s of Object.keys(CAST_BOTS[bot]) as Array<'normal' | 'easy'>) {
-  test(`g. ${bot} ${s}: 5-80 to the shrine, unrescued`, () => {
-    DIRECT_LEVELS[DUSK_TOY] = { id: DUSK_TOY, layouts: [{ normal: duskToyLayout('normal'), easy: duskToyLayout('easy') }] };
+const TOYS = { [DUSK_TOY]: duskToyLayout, [LAMPS_TOY]: lampsToyLayout, [HALL_TOY]: hallToyLayout, [MOON_TOY]: moonToyLayout, [CANDLES_TOY]: candlesToyLayout };
+
+test('h. every mood names a backdrop with a seam to begin at, and no wash over the world is heavy enough to hide him', () => {
+  for (const [mood, look] of Object.entries(MOOD_LOOK)) {
+    const seam = W5_SEAMS[LIGHT_STEM[mood as keyof typeof LIGHT_STEM]];
+    assert.ok(seam, `${mood}: no seam measured for its set (python3 tools/art/w5/seams.py)`);
+    for (const p of [seam.mid, seam.near]) assert.ok(p.from >= 0 && p.from < 1 && p.cover >= 0 && p.cover < 1 && (p.cover - p.from + 1) % 1 > 0.03);
+    // (he stands in the middle of the view: the wash there is the 0.55 stop's; the last stop lies on the earth under him)
+    assert.ok(look.wash[1][3] <= 0.17 && look.wash[2][3] <= 0.3, `${mood}: its wash is ${look.wash[1][3]} over him`);
+  }
+});
+
+test('h. the lights: each stands on a floor, needs a light row, and a view never holds more of them than the frame can carry', () => {
+  const bad = (f: (L: ReturnType<typeof hallToyLayout>) => void) => { const L = structuredClone(hallToyLayout('normal')); f(L); return () => layDirect(threadFixtureLevel(HALL_TOY), L, 'normal'); };
+  assert.throws(bad((L) => { L.beats[0].lights!.push({ kind: 'lamp', x: 800, floor: 500 }); }), /the lamp at 800 has no floor under it at 500/);
+  assert.throws(bad((L) => { delete L.light; }), /no light row/);
+  assert.throws(bad((L) => { L.beats[0].lights!.push({ kind: 'torch' as never, x: 800, floor: 900 }); }), /no light 'torch'/);
+  assert.throws(bad((L) => { for (let i = 0; i < 6; i++) L.beats[0].lights!.push({ kind: 'lamp', x: 1100 + i * 50, floor: 900 }); }), /too many for one view/);
+  // (on a table: `up` px over its floor)
+  const L = structuredClone(hallToyLayout('normal'));
+  L.beats[0].lights!.push({ kind: 'candle', x: 800, floor: 900, up: 60 });
+  const laid = (layDirect(threadFixtureLevel(HALL_TOY), L, 'normal') as unknown as { proto: { w5: { lights: Array<{ kind: string; x: number; y: number }> } } }).proto.w5.lights;
+  assert.deepEqual(laid.find((q) => q.kind === 'candle'), { kind: 'candle', x: 800, y: 840 });
+  assert.ok((2 * LIGHT_KIND.lantern.reach) ** 2 / LIGHT_LOAD.area < LIGHT_LOAD.most);
+});
+
+for (const [toy, layout] of Object.entries(TOYS)) for (const bot of Object.keys(CAST_BOTS)) for (const s of Object.keys(CAST_BOTS[bot]) as Array<'normal' | 'easy'>) {
+  test(`g. ${bot} ${s}: ${toy} to the shrine, unrescued`, () => {
+    DIRECT_LEVELS[toy] = { id: toy, layouts: [{ normal: layout('normal'), easy: layout('easy') }] };
     setDifficulty(s);
     try {
-      withFixtureConfig(threadFixtureLevel(DUSK_TOY), () => {
-        const r = castRun(bot, s, DUSK_TOY, 1);
+      withFixtureConfig(threadFixtureLevel(toy), () => {
+        const r = castRun(bot, s, toy, 1);
         assert.ok(r.pass && r.rescues === 0, JSON.stringify({ end: r.end, rescues: r.rescues, time: r.time }));
       });
-    } finally { delete DIRECT_LEVELS[DUSK_TOY]; }
+    } finally { delete DIRECT_LEVELS[toy]; }
   });
 }
