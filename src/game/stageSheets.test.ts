@@ -55,16 +55,14 @@ test('a boss lair and a generated stage get only what they draw', () => {
   assert.deepEqual(stageSheets(lvl('3-10'), on), ['perch', ...everyStage(3)]);
   assert.deepEqual(stageSheets(lvl('1-10'), on), ['foe:goldsnake', 'perch', ...everyStage(1)]);
   // a generated stage: the kit when painting is on, and every creature its world's generator can place (rolled with the stage)
-  // (found by property, not by id: the first stage of a later world the old generator still rolls whole, its water signs with it; none left THROWS.
-  //  It was 5-8 until 5-8 became the direct level "Where She Stopped", DIRECT-58, 12-22)
-  const roll = levels.find((l) => l.worldIndex >= 5 && !l.secret && l.objectiveType !== 'boss_lair' && !HAND_STAGES[l.id] && !isGen2Stage(l) && stageSheets(l, on).includes('water-signs'));
+  // (found by property, not by id: the first stage of a later world the old generator still rolls whole, with its world's own water; none left
+  //  THROWS. It was World 5's until 5-6 and 5-8 became direct levels, 12-22: Worlds 8 to 10 now, their painted animals and bad water with it)
+  const roll = levels.find((l) => l.worldIndex >= 5 && !l.secret && l.objectiveType !== 'boss_lair' && !HAND_STAGES[l.id] && !isGen2Stage(l) && stageSheets(l, on).includes('bad-water'));
   assert.ok(roll, 'no stage is rolled whole by the old generator any more: this part of the test holds nothing');
-  const w = roll.worldIndex;
-  // (World 5's zones bring its own props sheet and Dot's: her silk in the web patches)
-  const own = w === 5 ? ['w5-props', 'dot-props'] : [];
-  const rest = [...genFoes(w).map((f) => `foe:${f}`), ...own, 'water-signs', 'dress', `dress:${w}`, 'perch', ...everyStage(w)];
+  const w = roll.worldIndex, foes = genFoes(w).map((f) => `foe:${f}`);
+  const rest = ['dress', 'faces810', ...foes, 'bad-water', 'perch', ...everyStage(w)];
   assert.deepEqual(stageSheets(roll, on), ['kit:1', `kit:${w}`, ...rest]);
-  assert.deepEqual(stageSheets(roll, { ...on, paint: false }), rest);
+  assert.deepEqual(stageSheets(roll, { ...on, paint: false }), rest, 'painting off: the two kits go, nothing else');
   // (and 5-6, hand-made, with no creature on it, asks for none)
   assert.deepEqual(stageSheets(lvl('5-6'), on), ['kit:1', 'kit:5', 'w5-props', 'dress', 'water-signs', 'dress:5', 'perch', ...everyStage(5)]);
   // with the hand-built stages switched off (?proto=0), a hand-built World 3 stage is a generated stage: no World 3 props
