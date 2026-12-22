@@ -16,6 +16,7 @@ import { setDifficulty } from './difficulty.ts';
 import type { DirectLayout, Floor, Setting } from './direct/lay.ts';
 import type { W5Play } from './w5Play.ts';
 import { EYE } from '../../tools/inspect/timingEye.ts';
+import { LAID_WAYS } from '../../tools/inspect/laidWays.ts';
 
 const { CAST_BOTS } = await import('../../tools/inspect/castBots.ts');
 const { firstTimer, FirstTimerRun } = await import('../../tools/inspect/firsttimer.ts');
@@ -186,4 +187,19 @@ function third(): { layout: DirectLayout; way: Array<{ x: number; y: number }> }
 test('off the web\'s far bark onto a petal: the leaf he came by is no way on, and he leaps for the petal in its light (nobody is in the room 45 s)', () => {
   const slow = playThem(third()).filter((r) => r.end !== 'shrine' || r.rescues || r.secs[0] >= 45).map((r) => `${r.who}: ${r.end}, put past at [${r.rescues}], tries ${r.tries}, seconds ${r.secs}`);
   assert.deepEqual(slow, []);
+});
+
+test('a level that marks its own way: a run told of no route goes by it (laidWays.ts)', () => {
+  const L = level();
+  DIRECT_LEVELS[ID] = { id: ID, layouts: [{ normal: L.layout, easy: L.layout }] };
+  setDifficulty('normal');
+  try {
+    withFixtureConfig(threadFixtureLevel(ID), () => {
+      const own = L.way.map((q) => ({ ...q })), pts = () => (new FirstTimerRun(ID, 1, CAST_BOTS.adult.normal!, { cap: 1, dotSetting: true }) as unknown as { prog: { pts: Array<{ x: number; y: number }> } }).prog.pts.map((q) => [q.x, q.y]);
+      const traced = pts();
+      LAID_WAYS[ID] = () => own;
+      assert.deepEqual(pts(), own.map((q) => [q.x, q.y]));
+      assert.notDeepEqual(traced, pts(), 'without its row he traced one');
+    });
+  } finally { delete DIRECT_LEVELS[ID]; delete LAID_WAYS[ID]; }
 });

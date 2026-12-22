@@ -90,7 +90,9 @@ test('leaf pads by their rows; on every shipped direct level: one with no such r
     const live = new RealPlay(id, 1).stage as Stage;
     n++;
     const w5 = (live as unknown as { proto?: { w5?: { moons?: Array<{ steps: Array<{ petal?: number; bark?: number }> }>; web?: { groups?: Array<{ pads: Array<{ plat: number }> }> } } } }).proto?.w5;
-    const pads = new Set((w5?.web?.groups ?? []).flatMap((g) => g.pads.map((p) => p.plat))), steps = new Set((w5?.moons ?? []).flatMap((m) => m.steps.flatMap((q) => [q.bark, q.petal])));
+    const pads = new Set((w5?.web?.groups ?? []).flatMap((g) => g.pads.map((p) => p.plat))), moonSteps = (w5?.moons ?? []).flatMap((m) => m.steps), steps = new Set(moonSteps.flatMap((q) => [q.bark, q.petal]));
+    // (5-9 is the first with moon steps: a step with both a petal and a bark is one place, its bark)
+    const barked = new Set(moonSteps.flatMap((q) => (q.bark !== undefined && q.petal !== undefined ? [q.petal] : [])));
     const there = asIfThere(live);
     if (!pads.size && !steps.size) { assert.equal(there, live, id); continue; }
     // (5-4 is the first with leaves, 12-22: the rest of the stage is the very same, every leaf is there and nothing else about it has changed)
@@ -99,7 +101,7 @@ test('leaf pads by their rows; on every shipped direct level: one with no such r
     live.platforms.forEach((p, i) => {
       const q = there.platforms[i];
       if (pads.has(p.id)) { assert.deepEqual(q, { ...p, broken: false }, `${id} ${s}: the leaf ${p.id}`); if (p.broken) shut++; }
-      else if (steps.has(p.id)) assert.deepEqual({ ...q, broken: 0 }, { ...p, broken: 0 }, `${id} ${s}: the step ${p.id}`);
+      else if (steps.has(p.id)) assert.deepEqual(q, { ...p, broken: barked.has(p.id) }, `${id} ${s}: the step ${p.id}`);
       else assert.equal(q, p, `${id} ${s}: the platform at ${p.x},${p.y} is no leaf and no step`);
     });
   }

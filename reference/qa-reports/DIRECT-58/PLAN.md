@@ -91,3 +91,6 @@ stageClue.ts:71, pokeyJournal.ts:103, finds.ts:448, tools/engine/e3known.json, m
 - ENG-LIGHT's moonlit trunk (3f5591cbfd7589933539815419d751a07ae7f910, looked at 12:19 PM ET) is right. To check on J5's page: sideways the progress bar covers
   the top of DON'T when he stands beside the trunk; is the whole carving clear from the bank before it (40 px higher)? If not, a higher bank. And walk the
   gaps once with the gap mist on.
+- 12:39 PM ET, the lead: the pouch line goes to 5-7 (DIRECT-57, ENG-W5C; wayside.test asks for it at stage 7), not mine. To look at on J5: the stair down to the
+  dark flower reads as "the valley is getting deeper", not as steps of a mine; the longer dark walk keeps the feel of "nearly there". 5-8 ships in release B.
+- The `followOver` note went to ENG-BOTS2.

@@ -39,9 +39,9 @@ function played(id: string, variant: number, easy: boolean): Played {
   }
 }
 
-test('gen2 builds 5-7, 5-9, World 6 but 6-8, World 7 but its ascents (7-2, 7-4, 7-8), and World 8 but 8-4, 8-7 and 8-10, each from the kit its 16 shipped rolls were curated on', () => {
-  assert.deepEqual(Object.keys(GEN2_STAGES).sort(), ['5-7', '5-9', '6-1', '6-2', '6-3', '6-4', '6-5', '6-6', '6-7', '6-9', '7-1', '7-3', '7-5', '7-6', '7-7', '7-9', '8-1', '8-2', '8-3', '8-5', '8-6', '8-8', '8-9']);
-  for (const id of ['5-8', '6-8', '7-2', '7-4', '7-8', '7-10', '8-4', '8-7']) assert.equal(isGen2Stage(lv(id)), false, id);
+test('gen2 builds 5-9, World 6 but 6-8, World 7 but its ascents (7-2, 7-4, 7-8), and World 8 but 8-4, 8-7 and 8-10, each from the kit its 16 shipped rolls were curated on', () => {
+  assert.deepEqual(Object.keys(GEN2_STAGES).sort(), ['5-9', '6-1', '6-2', '6-3', '6-4', '6-5', '6-6', '6-7', '6-9', '7-1', '7-3', '7-5', '7-6', '7-7', '7-9', '8-1', '8-2', '8-3', '8-5', '8-6', '8-8', '8-9']);
+  for (const id of ['5-7', '5-8', '6-8', '7-2', '7-4', '7-8', '7-10', '8-4', '8-7']) assert.equal(isGen2Stage(lv(id)), false, id);
   for (const id of Object.keys(GEN2_STAGES)) {
     const e = GEN2_SEEDS[id];
     assert.ok(e, `${id}: no curated rolls in seeds.ts`);
@@ -144,10 +144,9 @@ test('the layout memory: a retry keeps the roll, and after a clear the next roll
 
 test("a gen2 stage loads World 5's sheets before it starts: the kit, its dressing, the spiders, and 5-9's puzzle pieces", () => {
   const on = { hand: true, paint: true, ctest: false };
-  assert.deepEqual(stageSheets(lv('5-7'), on), ['kit:1', 'kit:5', 'w5-props', 'dress', 'foe:spider', 'dress:5', 'perch', 'stage-art', 'gate:5', 'pit-water:5']);
   assert.deepEqual(stageSheets(lv('5-9'), on), ['kit:1', 'kit:5', 'w5-props', 'dress', 'foe:spider', 'kit-pieces', 'dress:5', 'perch', 'stage-art', 'gate:5', 'pit-water:5']);
-  // (with or without the hand-built switch: gen2 is the only 5-7 there is)
-  assert.deepEqual(stageSheets(lv('5-7'), { ...on, hand: false }), stageSheets(lv('5-7'), on));
+  // (with or without the hand-built switch: gen2 is the only 5-9 there is; 5-7 was held here too until it went direct, 12-22)
+  assert.deepEqual(stageSheets(lv('5-9'), { ...on, hand: false }), stageSheets(lv('5-9'), on));
 });
 
 test("a World 6 gen2 stage loads World 6's kit, the kit pieces for its room, and its water's signs and painted water", () => {

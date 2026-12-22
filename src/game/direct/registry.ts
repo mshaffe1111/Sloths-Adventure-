@@ -27,7 +27,9 @@ import { LEVEL_52 } from './level52.ts';
 import { LEVEL_53 } from './level53.ts';
 import { LEVEL_54 } from './level54.ts';
 import { LEVEL_55 } from './level55.ts';
+import { LEVEL_57 } from './level57.ts';
 import { LEVEL_58 } from './level58.ts';
+import { LEVEL_59 } from './level59.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import type { LevelConfig } from '../types.ts';
 
@@ -55,7 +57,9 @@ export const DIRECT_LEVELS: Record<string, DirectLevel> = {
   [LEVEL_53.id]: LEVEL_53,
   [LEVEL_54.id]: LEVEL_54,
   [LEVEL_55.id]: LEVEL_55,
+  [LEVEL_57.id]: LEVEL_57,
   [LEVEL_58.id]: LEVEL_58,
+  [LEVEL_59.id]: LEVEL_59,
 };
 
 /** a direct level's stage for this setting, or undefined when the id is not a direct level (a world's secret stage never is) */

@@ -121,7 +121,9 @@ export function build58(s: Setting): { layout: DirectLayout; marks: Marks58 } {
   road(230, 880); petal(5700, 880);
   let foot = x - 60;
   flower(foot, 880, run(easy ? 'blblb' : 'bbllb', [850, 805, 780, 805, 845]), { pool: { x0: foot - 80, x1: x } });
-  road(340, 820, 170); petal(x - 290, 820); road(300, 890); shelf(x - 330, x - 70, 742); petal(x - 200, 742); petal(x - 380, 742, 60);
+  road(340, 820, 170); petal(x - 290, 820); road(300, 890);
+    // (Normal's first bough that crumbles, over solid road: its lesson is told here, not over the open valley in the middle of the nest's joke)
+    (easy ? shelf : crumb)(x - 330, x - 70, 742); petal(x - 200, 742); petal(x - 380, 742, 60);
   foot = x - 60;
   flower(foot, 890, run(easy ? 'sbblb' : 'ssbll', [925, 970, 1010, 985, 945]), { pool: { x0: foot - 80, x1: x } });
   road(320, 930, 160); petal(x - 60, 930);
@@ -208,9 +210,10 @@ export function build58(s: Setting): { layout: DirectLayout; marks: Marks58 } {
     const ys = [1285, 1250, 1212];
     flower(marks.dark, 1290, ys.map((y, i) => ({ x: x + OFF + W / 2 + i * APART, y: Y(y) })), { dark: true });
     x += OFF + 3 * APART;
-    // (once the small light has gone, 10.6 s after it came: laid so far on that he is seldom there before it has, and never hears the answer first)
-    const seen = x + 830;
-    say(seen, LINES_58.light, 'Pokey', 'moon:light-gone'); say(seen + NEXT_LINE, LINES_58.light2, 'Dot', 'moon:light-gone');
+    // (once the small light has gone, 10.6 s after it came: every bot saw it go between x 17092 and 17408, and this is laid past that. By place, not on
+    //  the moment 'moon:light-gone': a line on a moment is dropped once the moment's place is off the screen, and the answer never came; 12-22)
+    const seen = x + 1000;
+    say(seen, LINES_58.light, 'Pokey'); say(seen + NEXT_LINE, LINES_58.light2, 'Dot');
     road(340, 1200, 220);
     const x0 = x;
     if (easy) {

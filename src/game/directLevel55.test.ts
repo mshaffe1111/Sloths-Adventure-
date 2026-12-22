@@ -47,12 +47,14 @@ test('its row, journal and clue as the lead gave them; the words verbatim, each 
   }
 });
 
-test('three golden posts, then two wilted ones: the first before the last crossing, the second between its two pots', () => {
+test('three golden posts, then two wilted ones: the first before the last crossing, the second at the lip of the crux, a plain flag between the pots (the lead, 12-22 1:49 PM: a rest within 10 s of it)', () => {
   for (const s of SETTINGS) {
     const posts = all(s, 'posts');
     assert.deepEqual(posts.map((p) => !!p.wilted), [false, false, false, true, true]);
     const pots = all(s, 'steam').filter((q) => q.breath).map((q) => q.x).slice(-2);
-    assert.ok(posts[3].x < pots[0] && pots[0] < posts[4].x && posts[4].x < pots[1], `${s}: a pot after each`);
+    const leap = L(s).beats.find((b) => b.name.startsWith('7d'))!.x0;
+    assert.ok(posts[3].x < pots[0] && pots[1] < posts[4].x && leap - posts[4].x > 70 && leap - posts[4].x < 200, `${s}: the second at the crux's lip`);
+    assert.ok(all(s, 'flags').some((f) => f.x > pots[0] && f.x < pots[1]), `${s}: a flag between the pots`);
     assert.ok(all(s, 'basketRows').some((r) => r.from.x > posts[4].x), `${s}: the baskets past the second`);
   }
 });
@@ -66,8 +68,7 @@ test('what a post costs: the first nothing, each one after it more than the one 
     const next = Math.min(...flags.filter((x) => x > posts[0].x));
     for (let x = posts[0].x; x < next; x += 20) assert.ok(all(s, 'floors').some((f) => x >= f.x0 && x <= f.x1), `${s}: a drop at ${x}`);
     const rests = [X.spawn, ...flags, ...posts.filter((p) => !p.wilted).map((p) => p.x)].sort((a, b) => a - b);
-    // (the crux is the one longer way: from the bare tree's foot over both pots and the leap, for whoever plants nothing. The lead, 12-22)
-    rests.slice(1).forEach((x, i) => assert.ok(x - rests[i] <= (rests[i] === X.flags.foot ? 3400 : 2300), `${s}: ${rests[i]} to ${x}`));
+    rests.slice(1).forEach((x, i) => assert.ok(x - rests[i] <= 2300, `${s}: ${rests[i]} to ${x}`));
     // (nobody is ever sent back to a place with no floor)
     for (const q of [...all(s, 'flags'), ...posts]) assert.ok(all(s, 'floors').some((f) => f.y === q.floor && q.x - 40 >= f.x0 && q.x + 40 <= f.x1), `${s}: the rest at ${q.x} has no floor`);
     for (const p of posts.filter((q) => q.wilted)) assert.ok(flags.some((x) => x < p.x && p.x - x <= POST.back), `${s}: a plain flag before the wilted post at ${p.x}`);
@@ -119,6 +120,14 @@ test('a drop costs one heart on Normal and nothing on Easy: he is back at the go
     });
     assert.equal(sim.said.some((q) => q.text === WORDS.rested), !picked, `${at}: ${sim.said.map((q) => q.text).join(' / ')}`);
   });
+});
+
+test('the first two breaking boughs are met where a drop costs nothing, on both settings, before the first one over the valley', () => {
+  for (const s of SETTINGS) {
+    const F = all(s, 'floors'), firsts = F.filter((f) => f.crumble).sort((a, b) => a.x0 - b.x0).slice(0, 2);
+    assert.ok(firsts.length === 2 && firsts[1].x1 < X.gold[1], `${s}: two of them before the second post`);
+    for (const c of firsts) for (let x = c.x0; x <= c.x1; x += 10) assert.ok(F.some((f) => !f.crumble && f.y > c.y && x >= f.x0 && x <= f.x1), `${s}: nothing under the breaking bough at ${x}`);
+  }
 });
 
 test('the plant card is only for whoever carries an orchid: with none, the wilted post says nothing', () => {
