@@ -36,7 +36,7 @@ Longest at one place: kid 20 s on both settings (bar 25). Slow child once 48 s (
 | castBots 1-12, both settings, exact keys and touch, with ENG-W5F's 60ca7f818 beside the head | 108 of 108 on each; fastest 135 s; adult median 153 s Normal, 163 s Easy; two single lives lost (expert and child, one pit each) |
 | lock against J6 edf69962, 4 layouts (not 16) | NOT RUN on this head; on `bc057c4bb` against J6a: 101 of 102 stages unchanged, only 5-5 moved |
 | stills, every beat, both ways up, 2x | NOT RE-SHOT whole; the last dare is new and looked at (`stills/last-dare-*.jpg`), the other sheets are from before it; their second leap petals now hang elsewhere |
-| four plays on the real page | NOT DONE on this head: stopped part way; all four reached the door on `bc057c4bb` |
+| four plays on the real page | TWO OF FOUR on this head: adult Normal upright (153 s) and kid Easy sideways (231 s) reached the door, no life lost, no rescue, no page error. The other two were stopped; all four passed on `bc057c4bb` |
 | drawcheck 5-5, both ways up | NOT RUN on this head; passed on `bc057c4bb` |
 | frame time against 4-3 (on b6eb2536, before the last dare; not re-run) | 1.05, 1.16 upright, 1.10 sideways; bar 1.2 |
 
@@ -44,7 +44,7 @@ seedlist does not know 5-5 (a hand-made level is not on it). timecheck could not
 
 ## Open, in order (stopped at the lead's word, 12-22, the week's usage)
 1. J6.1 closed with `2930ac673`. Take the level head above first when release B goes on: it carries the petal fix and the 1.4 s hold.
-2. On that head: the four page plays, all stills, the lock, drawcheck, the frame time.
+2. On that head: the other two page plays (adult Normal sideways, kid Easy upright), all stills, the lock, drawcheck, the frame time.
 3. The lead has not yet judged the last dare's stills by eye, nor said yes to 1.4 s (1.8 is one number away).
 4. `w5RealReach` below: look at ENG-W5D's `cf1b6d0bdc` (t-eng-w5d) first; ENG-W5F thinks it may be this. Then ENG-W5E (the pads).
 5. `levelCheck.ts:1608` measures a petal's reach with one jump and the leaf, not two: with it cured, each leap can have a third petal in the middle.
