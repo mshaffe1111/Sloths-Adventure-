@@ -1,0 +1,38 @@
+ENG-BOTS2: THE CHILD BOT WALKS BACK TO A CLIMB IT DOES NOT NEED. Role engine, high.
+The lead: session_01FhBbYN8wYBCXvN3ZxMVwY8 (send_message).
+Every time you write comes from `TZ=America/New_York date '+%-I:%M %p'`, run in the same step right before you write it, pasted, never
+typed. Every hash is pasted from git's own output; after every push you quote, paste the `git ls-remote origin refs/heads/<branch>` line.
+THE LEAD'S MESSAGES REACH YOU ONLY THROUGH ReadNotifications: call it after every checkpoint, at every poll, and before every run longer
+than 5 minutes. EVERY COMMIT MESSAGE CARRIES [skip ci] in its subject. Stop only programs you started. Call no Hugging Face tool. No
+helpers of your own. Your start text's "laws" and main's CLAUDE.md were retired 12-03: the rules are RULES.md below.
+"INHERITED" = red on the LIVE game's head, main c5c433d56f36ddcdee1966c2099bbcf21e76e4c4, run alone, same name. Red on your base but
+green on main is an OPEN FAULT: name it to me.
+
+BASE: 9b8f32205a865f6ef2d758b36dfe6e51addaa254 (4-9 on 0.10.17's frozen code). YOUR BRANCH: t-eng-bots2.
+REPORT: reference/qa-reports/ENG-BOTS2/REPORT.md.
+READ FIRST: from `git fetch origin ccr-30301e37-pzupmq` (5c09515282c38db728ad5e0bc810ca6fdee7a08c) reference/RULES.md and
+reference/cards/engine.md; this brief; tools/inspect/firsttimer.ts backOutStep and backStretch (about line 8560) and their callers.
+
+THE FAULT (CHECKED by the lead, each run alone): src/game/spireMoves.test.ts, "the bots: kid normal / kid easy climbs the moves toy ring
+by ring" are RED on 9b8f32205: "backed out by the climb at x 4141 3 times", rescued.
+ - b4fa0963f (4-9's line before the join): green, exit at 48.6 s / 45.6 s. 1b4a22076 (DIRECT-49B M1, joined with the release line): RED.
+ - The joined head with b4fa0963f's tools/inspect/firsttimer.ts: green, same times. So it is the BOT, not the game.
+ - The joined head with ONE line of the new bot changed (only climbs behind him within 500 px, the old rule): green, same times.
+   So it is ENG-BOTS1 job 1's widening: "any climb he can walk to on his own floor, either side, the nearest first".
+ - castBots 4-9 has the same words on two of 108 kid runs (seeds 8 and 10).
+THE JOB: make the back-out right at its root. A person walks back to a climb when the way on is over him and he is SHUT IN where he
+stands. On the tower's moves toy he is not shut in: say from a trace what way on he had and why the rule did not see it, then fix
+that. Do NOT just put 500 px back: ENG-BOTS1 widened it because 4-9's ring zones and 4-85's middle lost their climb (its report:
+origin/t-eng-bots1, reference/qa-reports/ENG-BOTS1/). Both must hold at once. No special case by stage, by id or by x.
+You touch tools/inspect/firsttimer.ts and tests only. No game code, no level data, no test loosened, skipped or re-pinned.
+THE BAR
+ 1. spireMoves.test 16/16; every test file that imports firsttimer.ts or castBots.ts green (each red named with its base result).
+ 2. A new test for the root cause itself, and a plant: today's rule = RED, the old 500 px rule = RED on the case ENG-BOTS1 widened it for.
+ 3. castBots 4-9 seeds 1-40, both settings, every bot, fake and touch: rows beside the base's; 0 strands; seeds 8 and 10 explained.
+ 4. Every built World 4 level and 3-9, seeds 1-12, both settings: rows beside the base's. A row that moves is named with its cause. The
+    bot is what changes here and the game is held fixed, so say it that way.
+ 5. tsc 0. The whole suite is NOT yours.
+Work in slices: run seeds and levels in parallel up to the machine's cores, never fewer checks.
+CHECKPOINTS: start line; the cause from the trace (25 min); final with counts. 
+BUDGET: 1 h 15 from your start line, and nothing past 10:15 PM ET. At a stop: push, the exact next step at the REPORT's top, programs
+stopped.
