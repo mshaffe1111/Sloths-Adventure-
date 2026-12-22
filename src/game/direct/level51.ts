@@ -132,7 +132,8 @@ export function build51(s: Setting): { layout: DirectLayout; marks: Marks51 } {
     return out;
   };
   const f = (x: number, floor: number) => ({ x, floor });
-  const prop = (kind: HopPropKind, x: number, floor: number, flip?: true) => ({ kind, x, floor, ...(flip ? { flip } : {}) });
+  /** (a cup rocks once as he lands on it: the drawing's alone) */
+  const prop = (kind: HopPropKind, x: number, floor: number, flip?: true) => ({ kind, x, floor, ...(flip ? { flip } : {}), ...(kind === 'cup' ? { rocks: true as const } : {}) });
   /** things only Normal has */
   const hard = <T>(...q: T[]): T[] => (easy ? [] : q);
   const shy = (...q: Array<[number, number]>) => q.map(([x, floor]) => { m.shy.push(x); return f(x, floor); });
