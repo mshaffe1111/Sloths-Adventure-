@@ -173,3 +173,5 @@ in a frame is said; old 4-9 mist band hard ends; the knot stall near x7400; 10-7
 - 8:15 PM: ENG-BOTS2's trace corrects the lead's 8:07 PM reading: the back-out rule is right (he was shut in); the child bot leans LEFT up the climb and
   is vaulted off the ledge it reached; a second fault walks it at a still spot across a gap. Both fixes GO, bot only. QUESTION it brings back:
   would a real child's thumb do the same at a climb with a ledge on one side only (angle, ledge read or not, how many climbs)? The lead rules then.
+- 8:19 PM: ENG-W5B's props ACCEPTED on db9332a54 (walk-up stills shot by the lead: Pokey stops at each, nothing passes through his body). Its
+  whole bar runs on that head, stop 9:45 PM; then 5-1's pieces are frozen and the level can be briefed.
