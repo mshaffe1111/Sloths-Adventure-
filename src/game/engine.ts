@@ -12189,7 +12189,7 @@ export class GameEngine {
       swing: this.swingId,
       tip: (key, text, seconds, who) => {
         // (none while he glides in: it waits for his landing, ENG-W5B)
-        if (this.arriving || tipHeard(id, key)) return;
+        if (this.arriving || tipHeard(id, key) || this.w5!.known.has(text)) return; // (`known`: the level takes the lesson as known, ENG-W5D)
         markTipHeard(id, key);
         if (who) this.sayLaid(text, seconds, who); // (a piece's own line from its row, by its speaker: shown on Tips too, ENG-W5C)
         else this.guide(text, seconds);

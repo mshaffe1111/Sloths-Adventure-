@@ -1239,6 +1239,8 @@ export interface W5Decor {
 
 /** what a World 5 stage adds (ProtoExtras.w5), read by w5Play.ts */
 export interface W5Extras {
+  /** first-time lessons this level takes as known (W5_TEACH's names): Dot never says them here (DirectLayout.known; ENG-W5D) */
+  known?: string[];
   /** the light: golden afternoon (5-1 to 5-3), dusk, misty violet twilight (never night: World 8 is the night) */
   mood?: 'gold' | 'dusk' | 'twilight';
   chairs?: Chair[];
