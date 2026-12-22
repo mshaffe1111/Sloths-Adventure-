@@ -97,4 +97,4 @@ crown/ (the join at 8 turns, old over new; the page at the look and her ledge, b
 - A frame timer that stops when render() returns can call the same build 1.49x or 0.80x: close it with a readback before comparing two stages.
 
 ## Hours and cost
-7:18 PM to 8:55 PM ET, 1 h 37 min for four jobs (hard stop 10:15 PM). get_session gives no cost figure.
+7:18 PM to 8:53 PM ET (both from date), 1 h 35 min for four jobs (hard stop 10:15 PM). get_session gives no cost figure.
