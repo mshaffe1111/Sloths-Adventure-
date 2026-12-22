@@ -1,5 +1,5 @@
 /**
- * 5-9's puzzle rooms in the real engine, in the stage the game builds (gen2/game.ts): every shipped roll that holds a room, entered
+ * World 5's two puzzle rooms in the real engine, in a stage the game's gen2 path builds (the garden, the old 5-9: tools/inspect/gardenToy.ts): every curated roll that holds a room, entered
  * through the game's own path (the layout number, generateStage on the difficulty, the engine), on Normal and Easy, sideways and
  * upright. The room is solved the way its lesson teaches (w5Arena.test.ts plays each room on its own; this plays it where it stands in
  * the shipped stages), with no life or heart lost, and he walks on past it.
@@ -9,19 +9,20 @@ import assert from 'node:assert/strict';
 import '../headlessDom.ts';
 import { RealPlay } from '../realPlay.ts';
 import { setDifficulty } from '../difficulty.ts';
-import { GEN2_SEEDS } from './seeds.ts';
+import { GARDEN, GARDEN_CONFIG, GARDEN_ROLLS, plantGarden } from '../../../tools/inspect/gardenToy.ts';
 import { TEA_RISE } from './worlds/w5Arena.ts';
 
 type Run = { spec: { id: string }; box: { x0: number; x1: number }; beyond: { x: number; y: number } | null } & Record<string, any>;
 
-const ROOM_ROLLS = GEN2_SEEDS['5-9'].seeds.flatMap((s, i) => {
+plantGarden();
+const ROOM_ROLLS = GARDEN_ROLLS.seeds.flatMap((s, i) => {
   const room = /w5a-room-(cake|tea)/.exec(s.sections)?.[1];
   return room ? [{ i, room: room as 'cake' | 'tea' }] : [];
 });
 
 function enter(variant: number, d: 'normal' | 'easy', w: number, h: number): { sim: RealPlay; r: Run } {
   setDifficulty(d);
-  const sim = new RealPlay('5-9', variant);
+  const sim = new RealPlay(GARDEN, variant, GARDEN_CONFIG);
   const e = sim.e as any;
   assert.equal(e.currentStage.gen2?.budget.difficulty, d, 'built by gen2 on the difficulty played');
   assert.equal(e.kit?.rooms.length, 1, 'the roll holds its room');
@@ -57,7 +58,7 @@ const face = (sim: RealPlay, dir: 1 | -1) => {
   sim.frame();
 };
 
-test('5-9 ships rooms: half its rolls hold one, both rooms among them', () => {
+test('the garden has rooms: half its rolls hold one, both rooms among them', () => {
   assert.ok(ROOM_ROLLS.length >= 8, `${ROOM_ROLLS.length} of 16`);
   assert.ok(ROOM_ROLLS.some((x) => x.room === 'cake') && ROOM_ROLLS.some((x) => x.room === 'tea'));
 });
@@ -68,7 +69,7 @@ for (const { i, room } of ROOM_ROLLS) {
     // (both screens on the first roll of each room; sideways on the rest, to keep the suite quick)
     const first = ROOM_ROLLS.find((x) => x.room === room)!.i === i;
     for (const [name, w, h] of first ? SCREENS : SCREENS.slice(0, 1)) {
-      test(`5-9 roll ${i}, ${d}, ${name}: the ${room} room in the shipped stage is solved in the real engine, and he walks on`, () => {
+      test(`the garden, roll ${i}, ${d}, ${name}: the ${room} room in the built stage is solved in the real engine, and he walks on`, () => {
         const { sim, r } = enter(i, d, w, h);
         const lives = sim.e.lives;
         const hp = sim.p.hp;

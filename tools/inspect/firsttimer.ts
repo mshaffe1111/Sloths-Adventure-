@@ -2230,7 +2230,8 @@ export interface RunOptions {
  * them. By his own world's lines alone the double was his only while an earlier level of World 5 happened to say it in words moveOf knows; 5-1 to
  * 5-4 were rewritten, and every bot came to 5-3 not knowing the double (5 tries lost there for the adult, 1.5 with it). Worlds 1 to 4 read their
  * own world only, as before: their runs are the ones calibrated to the testers, and not one moves. A piece's toy (no level of the game's list, laid
- * on a world's numbers) reads as before too: it proves what the piece asks. A level
+ * on a world's numbers) has the two jumps and nothing else: it proves what the piece asks. It read World 5's own lines before, so a new level's words
+ * changed what every toy's bot could do, and turned the toys' tests red with no toy touched (the join of 5-3, then of 5-5). A level
  * played on a toy's number until it has its own passes `knows: taughtBefore('5-9', setting)`.
  */
 const TAUGHT = new Map<string, readonly string[]>();
@@ -2242,6 +2243,8 @@ const FOOTING = { in: 8, down: 170, deep: 600, look: 60, under: 90, rope: 60 } a
 const ONTO = { up: 85, down: 130, spare: 10 } as const;
 /** of what they taught, the moves he is handed: the jumps and the leaf (which he opens only for what he cannot reach without it: fallsOntoFooting) */
 const EARLIER_MOVES: ReadonlySet<string> = new Set(['double', 'jump', 'glide']);
+/** and on a piece's toy: the jumps, no leaf (it would fly him over what the toy takes away, and its bars were all proven so) */
+const TOY_MOVES: ReadonlySet<string> = new Set(['double', 'jump']);
 /** the moves these stages' own lines teach (firsttimerKnows.test.ts) */
 function movesSaid(cs: readonly LevelConfig[], setting: 'easy' | 'normal', out: Set<string>): void {
   for (const c of cs) {
@@ -2271,8 +2274,10 @@ export function taughtBefore(id: string, setting: 'easy' | 'normal'): readonly s
   const out = new Set<string>();
   if (me && !me.secret) {
     const { worldIndex, miniIndex } = me;
-    movesSaid(generateAllLevels().filter((c) => c.worldIndex === worldIndex && !c.secret && c.miniIndex < miniIndex), setting, out);
-    if (worldIndex >= EARLIER_WORLDS_FROM && generateAllLevels().some((c) => c.id === id)) for (let w = 1; w < worldIndex; w++) for (const m of worldTeaches(w, setting)) if (EARLIER_MOVES.has(m)) out.add(m);
+    // (a piece's toy: the jumps and nothing else, whatever World 5's own lines say that day)
+    const toy = worldIndex >= EARLIER_WORLDS_FROM && !generateAllLevels().some((c) => c.id === id), bring = toy ? TOY_MOVES : EARLIER_MOVES;
+    if (!toy) movesSaid(generateAllLevels().filter((c) => c.worldIndex === worldIndex && !c.secret && c.miniIndex < miniIndex), setting, out);
+    if (worldIndex >= EARLIER_WORLDS_FROM) for (let w = 1; w < worldIndex; w++) for (const m of worldTeaches(w, setting)) if (bring.has(m)) out.add(m);
   }
   const list = [...out].sort();
   TAUGHT.set(key, list);
@@ -2949,6 +2954,8 @@ export class FirstTimerRun {
   private shortGap = Infinity;
   /** the lips (floor and way) he flew right over the next floor from with two jumps: one, from now on */
   private flownOver = new Set<string>();
+  /** the lip he last gave two jumps because of a wider gap missed short (asWide): only that lesson is taken back, never another skill's */
+  private wideFrom = '';
   private learnsWidths(): boolean {
     return (this.sim.stage as { config?: { worldIndex?: number } }).config?.worldIndex === 5;
   }
@@ -3007,7 +3014,7 @@ export class FirstTimerRun {
     //  because a wider gap before it had been missed short. ENG-WATCH3's find)
     if (j.kind === 'double') {
       const far = this.sim.platforms.find((q) => q !== from && Math.abs(q.y - from.y) <= 40 && Math.abs((j.dir > 0 ? q.x - lip : lip - (q.x + q.width)) - gap) < 1);
-      if (far && gap <= reachJump(0, false) && (x - (j.dir > 0 ? far.x + far.width : far.x)) * j.dir > 0) this.flownOver.add(`${from.id}:${j.dir}`);
+      if (far && this.wideFrom === `${from.id}:${j.dir}` && gap <= reachJump(0, false) && (x - (j.dir > 0 ? far.x + far.width : far.x)) * j.dir > 0) this.flownOver.add(`${from.id}:${j.dir}`);
       return;
     }
     // (a narrow gap missed is a weak tap from a stand, not a width: he doubled at every 60 px gap after it, over the shelf past it. ENG-W5H's find and cure)
@@ -3036,7 +3043,7 @@ export class FirstTimerRun {
     const side = here && dir !== 0 && this.leafKnown() ? this.missed.get(`${here.id}:${dir}`) : undefined;
     if (here && dir !== 0 && this.flownOver.has(`${here.id}:${dir}`)) return 'single';
     const plan = side === 'short' ? 'double' : side === 'over' ? 'single' : this.mem.plan(p.x, p.y);
-    if (side === undefined && here && dir !== 0 && this.asWide(here, dir)) return 'double';
+    if (side === undefined && here && dir !== 0 && this.asWide(here, dir)) { this.wideFrom = `${here.id}:${dir}`; return 'double'; }
     if (plan === 'double' || !(this.learned.has('double') || this.who.knowsDouble) || !here || dir === 0) return plan;
     const edgeX = dir > 0 ? here.x + here.width : here.x;
     // (SKILLS.boardHop: a log drifting his way across the lip, a step down (river.ts LOG_DROP), is the floor the boarding hop is for
@@ -3559,6 +3566,13 @@ export class FirstTimerRun {
         const k = on ? cb.path.indexOf(on) : -1;
         // (up on the route's ledge, or 20 s gone: the route steers again)
         if (k === cb.path.length - 1 || this.t - cb.t > 20) {
+          this.climbBack = null;
+          return 0;
+        }
+        // (or out of the pit by another way, and on his way again: over it. Kept, he stood on the far bank he had been trying for and went back
+        //  into the web for the stair, five times, till he was put past it: 5-4 at x 5,374. From World 5 on: the runs before it are calibrated)
+        const at = this.prog.pts[this.prog.cur];
+        if (k < 0 && on && at && Math.abs(at.y - on.y) <= 4 && at.x >= on.x && at.x <= on.x + on.width && ((this.sim.stage as { config?: { worldIndex?: number } }).config?.worldIndex ?? 0) >= EARLIER_WORLDS_FROM) {
           this.climbBack = null;
           return 0;
         }
@@ -4854,7 +4868,8 @@ export class FirstTimerRun {
         const h2 = flickHold(this.r, who, j.needs || j.bounced ? (who.readHold ?? 0) : 0);
         j.hold = age + (j.hold2 !== undefined && !j.bounced ? j.hold2 : h2);
       }
-      if (this.learned.has('glide') && e.skills?.has('glide') && !p.grounded && ((p.vy > LEAF_HOLD.vy && age > LEAF_HOLD.age) || this.leafOpen() || this.overDeep()) && !this.fallsOntoFooting(out)) out.jump = this.leafWant = true;
+      const turned = p.vy > -120 && this.turnsOnto(out);
+      if (!turned && this.learned.has('glide') && e.skills?.has('glide') && !p.grounded && ((p.vy > LEAF_HOLD.vy && age > LEAF_HOLD.age) || this.leafOpen() || this.overDeep()) && !this.fallsOntoFooting(out)) out.jump = this.leafWant = true;
       // (the jump's own hold over, the leaf is let go over the floor he means to land on: a short drop under him (not overDeep) on the
       //  way on (fallsOntoWay). Kept open to the ground, it floated him on over 4-9 ring 2's 130 px crumbling stones at a run (kid Easy 7:
       //  x 10,162 still 11 px over the first stone's top past its end at 10,150) into the zone, three times, rescued. A person hopping
@@ -5013,7 +5028,7 @@ export class FirstTimerRun {
       // (nor while the press he has decided on is still on its way, `pending`: it is the same late press. Run a frame past a stone's end,
       //  the leaf's own flick took his ground jump and his press, a frame later, his air jump: a single flown as a double, over the next
       //  stone and off on the leaf into the zone, 4-9's crumbling stones, kid Normal 7 at x 8,512, 12, 14, 16, 24, ENG-BOTS2)
-      if (!stepDown && !this.pending && this.learned.has('glide') && e.skills?.has('glide') && (p.vy > LEAF_HOLD.vy || this.leafOpen() || (this.overDeep() && !this.lateArmed)) && !this.fallsOntoFooting(out)) out.jump = this.leafWant = true;
+      if (!stepDown && !this.pending && this.learned.has('glide') && e.skills?.has('glide') && (p.vy > LEAF_HOLD.vy || this.leafOpen() || (this.overDeep() && !this.lateArmed)) && !this.fallsOntoFooting(out) && !this.turnsOnto(out)) out.jump = this.leafWant = true;
       return out;
     }
 
@@ -9610,6 +9625,20 @@ export class FirstTimerRun {
       if (b.vy > 0 && this.sim.platforms.some((q) => q.type === 'solid' && !q.broken && y0 <= q.y + 1 && b.y >= q.y && b.x > q.x && b.x < q.x + q.width)) return false;
     }
     return false;
+  }
+  /**
+   * WHERE THE WAY TURNS BACK HE STEERS, he does not sail (from World 5 on). Past the far end of the step he meant by a few px, with the way going on
+   * behind him, the leaf took him 300 px the wrong way and down to the foot, eight times (botsRoomSkills.test.ts 'goes back left', once the
+   * leaf was his). Seen as soon as he is about at the top. True, and `out` turned: with his thumb the other way his fall comes down on a footing
+   */
+  private turnsOnto(out: Pad): boolean {
+    if (((this.sim.stage as { config?: { worldIndex?: number } }).config?.worldIndex ?? 0) < EARLIER_WORLDS_FROM || this.leafOpen() || !this.leafKnown() || this.fallsOntoFooting(out)) return false;
+    const p = this.sim.p, d = out.right ? 1 : out.left ? -1 : 0, pts = this.prog.pts, on = pts[Math.min(this.prog.cur + 6, pts.length - 1)];
+    if (d === 0 || !on || (on.x - p.x) * d >= 0) return false;
+    if (!this.fallsOntoFooting(d > 0 ? { left: true } : { right: true })) return false;
+    out.left = d > 0;
+    out.right = d < 0;
+    return true;
   }
   /** he is inside a lift now (World 4's spray and mist updrafts, w4Play.ts inUpdraft), as liftHold reads it */
   private inLift(): boolean {

@@ -21,6 +21,13 @@ export interface FallPrices { all: FallPrice; at?: Array<{ x0: number; x1: numbe
 /** a world's own price for its hand-made levels' drops, by its number (world data): World 5's, from the lead's bar of 12-22 */
 export const WORLD_FALL: Readonly<Record<number, FallPrice>> = { 5: 'heart' };
 
+/**
+ * PUT-BACKS AT ONE PIECE BEFORE DOT SAYS ITS MOVE (the help ladder's first rung, helpRung.ts; reference/specs/help.md §4), by what the world's
+ * falls cost: where each takes a heart of his five the third is late, he is on two (the lead, 12-22; DIRECT-53's thumb that never jumps twice).
+ * Only her words: the later rungs keep their counts. Unset: the ladder's own 3. A hand-made level may say its own (DirectLayout.helpAt)
+ */
+export const WORLD_HELP_AT: Readonly<Record<number, number>> = { 5: 2 };
+
 export const fallPriceAt = (f: FallPrices | undefined, x: number): FallPrice => f?.at?.find((q) => x >= q.x0 && x < q.x1)?.price ?? f?.all ?? 'life';
 
 /** the narrowest ground he is put back on (px) */

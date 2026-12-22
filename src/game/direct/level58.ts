@@ -210,7 +210,7 @@ export function build58(s: Setting): { layout: DirectLayout; marks: Marks58 } {
     const ys = [1285, 1250, 1212];
     flower(marks.dark, 1290, ys.map((y, i) => ({ x: x + OFF + W / 2 + i * APART, y: Y(y) })), { dark: true });
     x += OFF + 3 * APART;
-    // (once the small light has gone, 10.6 s after it came: every bot saw it go between x 17092 and 17408, and this is laid past that. By place, not on
+    // (once the small light has gone, 10.6 s after it came: ten bot plays saw it go between x 17092 and 17408, and this is laid past that. By place, not on
     //  the moment 'moon:light-gone': a line on a moment is dropped once the moment's place is off the screen, and the answer never came; 12-22)
     const seen = x + 1000;
     say(seen, LINES_58.light, 'Pokey'); say(seen + NEXT_LINE, LINES_58.light2, 'Dot');

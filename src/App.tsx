@@ -901,7 +901,7 @@ export default function App() {
           // (the last few ride along: two lines in one frame are both said, DotGuide.tsx GuideFeed)
           onGuide: (text, seconds, passed, o) =>
             setGuideLine((g) => {
-              const line = { text, ms: seconds * 1000, n: (g?.n ?? 0) + 1, ...(passed ? { passed } : {}), ...(o?.teach ? { teach: true as const } : {}), ...(o?.gustLane !== undefined ? { gustLane: o.gustLane } : {}), ...(o?.lock ? { lock: true as const } : {}), ...(o?.who ? { who: o.who } : {}), ...(o?.warn ? { warn: true as const } : {}), ...(o?.laid ? { laid: true as const } : {}), ...(o?.pastX !== undefined ? { pastX: o.pastX } : {}), ...(o?.lost ? { lost: o.lost } : {}), ...(o?.about?.length ? { about: o.about } : {}), ...(o?.closes ? { closes: o.closes } : {}), ...(o?.thing ? { thing: o.thing } : {}), ...(o?.moment ? { moment: o.moment } : {}), ...(o?.place ? { place: o.place } : {}) };
+              const line = { text, ms: seconds * 1000, n: (g?.n ?? 0) + 1, ...(passed ? { passed } : {}), ...(o?.teach ? { teach: true as const } : {}), ...(o?.gustLane !== undefined ? { gustLane: o.gustLane } : {}), ...(o?.lock ? { lock: true as const } : {}), ...(o?.who ? { who: o.who } : {}), ...(o?.warn ? { warn: true as const } : {}), ...(o?.laid ? { laid: true as const } : {}), ...(o?.pastX !== undefined ? { pastX: o.pastX } : {}), ...(o?.lost ? { lost: o.lost } : {}), ...(o?.about?.length ? { about: o.about } : {}), ...(o?.closes ? { closes: o.closes } : {}), ...(o?.thing ? { thing: o.thing } : {}), ...(o?.moment ? { moment: o.moment } : {}), ...(o?.place ? { place: o.place } : {}), ...(o?.room !== undefined ? { room: o.room } : {}), ...(o?.leaves !== undefined ? { leaves: o.leaves } : {}) };
               return { ...line, recent: [...(g?.recent ?? []).slice(-5), line] };
             }),
           onStageStats: (s) => {
@@ -994,8 +994,8 @@ export default function App() {
               storyAfterClear.current = true;
               setScreen('world_story');
             } else if (midSceneAfter(lvl, { dotStageId: DOT_STAGE_ID, newStages: newStagesOn() }) && WORLD_MID[lvl.worldIndex] && !hasSeenMidStory(lvl.worldIndex)) {
-              // (in World 4 the halfway scene waits for Dot's own flight after 4-5: she arrives with the note and nine scratches; World 5's
-              // plays inside 5-5, at the rest branch: midScene.ts)
+              // (in World 4 the halfway scene waits for Dot's own flight after 4-5: she arrives with the note and nine
+              // scratches: midScene.ts)
               // halfway through a world, Dot catches up with a note from Meeca
               setScreen('world_mid');
             } else if (straightOnTo(lvl, generateAllLevels())) {

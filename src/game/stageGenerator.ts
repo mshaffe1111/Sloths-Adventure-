@@ -185,6 +185,8 @@ export interface GeneratedStage {
   heartFalls?: Array<{ x0: number; x1: number; soft?: boolean; y?: number }>;
   /** what a hand-made level's drops cost (fallPrice.ts; direct/lay.ts DirectLayout.fall, Beat.fall): unset, a life as before (ENG-W5T) */
   fallPrice?: import('./fallPrice.ts').FallPrices;
+  /** a hand-made level: put-backs at one piece before Dot says its move (fallPrice.ts WORLD_HELP_AT; direct/lay.ts DirectLayout.helpAt): unset, helpLadder.ts RUNGS.move */
+  helpAt?: number;
   /** a laid chase (any world; chase.ts ChaseLay, run by pieces/chasePiece.ts): its stretches, each ending at a living fork. The sections
    *  that fall are the platforms marked `chase`. (The hand-built 1-8's collapse is proto.chase, stepped by engine.ts until 1-8's build.) */
   chase?: import('./chase.ts').ChaseLay;
