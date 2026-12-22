@@ -53,7 +53,7 @@ withFixtureConfig(threadFixtureLevel(id), () => {
     /** a fall between the rooms: down over 100 px from where he last stood (his way only ever climbs there; the bots' own lift past a place is no fall), its x */
     const falls: number[] = [];
     // (ONE run gives every number of its line; judged as castBots.ts castRun judges it)
-    const c = firstTimer(id, seed, CAST_BOTS[bot][s]!, { route: routeOf(s), cap: 420, dotSetting: true, onFrame: (sim: RealPlay) => {
+    const c = firstTimer(id, seed, CAST_BOTS[bot][s]!, { route: routeOf(s), cap: 420, dotSetting: true, knows: ['double', 'jump', 'glide'], realInput: true, onFrame: (sim: RealPlay) => {
       const r = (sim.e as unknown as { w5: W5Play | null }).w5?.rooms;
       if (!r) return;
       if (r.at >= 0) secs[r.at] += 1 / 30;

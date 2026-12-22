@@ -30,8 +30,8 @@ export const WELL = {
   /** the golden orchid post before the last three rooms: its x, and its height over the foot */
   post: [4080, 2161],
   /** (the foot far enough down that the last table has a whole screen of sky over it: the view stops at the world's top) */
-  foot: 4540, height: 4840, width: 6420, spawn: 160, exit: 6180,
-  seating: [1000, 105], cakes: [1440, 325], tune: [2200, 640], answer: [2200, 960], cloth: [1760, 1160], thirsty: [1760, 1500], view1: [2200, 1835], empty: [3290, 2121], same: [4210, 2161], view2: [4650, 2381], last: [5090, 2607], answered: [5700, 2959],
+  foot: 4540, height: 4840, width: 6590, spawn: 160, exit: 6350,
+  seating: [1000, 105], cakes: [1440, 325], tune: [2200, 640], answer: [2200, 960], cloth: [1760, 1160], thirsty: [1760, 1500], view1: [2200, 1835], empty: [3290, 2121], same: [4210, 2161], view2: [4650, 2381], last: [5260, 2607], answered: [5870, 2959],
 } as const;
 type RoomId = Exclude<keyof typeof WELL, 'next' | 'post' | 'foot' | 'height' | 'width' | 'spawn' | 'exit'>;
 
@@ -73,10 +73,11 @@ export function build59(s: Setting, only?: readonly string[]): Built59 {
   /** a floor with a way under it: `thin` px deep */
   const t = (x0: number, x1: number, up: number, thin = 24): Floor => ({ ...g(x0, x1, up), thin });
   const by = (...q: Array<readonly [number, number]>) => { way.push(...q.map(([x, up]) => ({ x, y: y(up) }))); };
-  /** a gap between two landings, to be judged by eye: over one jump on Normal, well inside two; one easy jump on Easy */
-  const gap = s === 'easy' ? 110 : 190;
-  /** the stairs' second gap, and how much nearer the bank the taught leap starts, on Easy two jumps' worth */
-  const step = s === 'easy' ? 110 : 145, near2 = s === 'easy' ? 110 : 0;
+  /** a gap between two landings: one easy jump. A landing is where he breathes, the rooms are where it costs (the lead, 12-22 12:54 PM; 190 cost more than
+   *  most rooms did) */
+  const gap = 110;
+  /** the stairs' second gap, the same; and how much nearer the bank the taught leap starts on Easy (two jumps' worth) */
+  const step = 110, near2 = s === 'easy' ? 110 : 0;
   const flag = (x: number, up: number) => ({ x, floor: y(up) });
   const at = (id: RoomId) => {
     const out = put(id, W[id][0], y(W[id][1])).y;
@@ -86,9 +87,9 @@ export function build59(s: Setting, only?: readonly string[]): Built59 {
   // (the stairs are broken twice: 125 px, then 145 px and higher, and a hollow under both. A fall is the climb back out, by a step at each gap's near side)
   beats.push({
     name: 'the broken stairs', x0: 0, x1: 1000,
-    floors: [g(0, 390, 0), g(390, 515, -80), g(515, 660, 45), g(660, 730, -30), g(730, 660 + step, -80), g(660 + step, 1000, 105)], flags: [flag(900, 105)],
+    floors: [g(0, 410, 0), g(410, 515, -80), g(515, 660, 45), g(660, 730, -30), g(730, 660 + step, -80), g(660 + step, 1000, 105)], flags: [flag(900, 105)],
   });
-  by([W.spawn, 0], [370, 0], [590, 45], [860, 105]);
+  by([W.spawn, 0], [390, 0], [590, 45], [860, 105]);
   at('seating');
   at('cakes');
   beats.push({ name: 'the first landing', x0: 1880, x1: 2200, floors: [g(1880, 2040, 565), g(2040, 2200, 640)], flags: [flag(1960, 565)] });
@@ -136,17 +137,20 @@ export function build59(s: Setting, only?: readonly string[]): Built59 {
   at('same');
   // (the hard one, late: two flowers, right before the last room)
   at('view2');
+  // (a breath and a flag, right before the last two rooms)
+  beats.push({ name: 'before the last two', x0: 5090, x1: 5260, floors: [t(5090, 5260, 2607)], flags: [flag(5150, 2607)] });
+  by([5175, 2607]);
   at('last');
   // (a breath, and the last one)
-  beats.push({ name: 'the last landing', x0: 5530, x1: 5700, floors: [t(5530, 5700, 2959)], flags: [flag(5590, 2959)] });
-  by([5615, 2959]);
+  beats.push({ name: 'the last landing', x0: 5700, x1: 5870, floors: [t(5700, 5870, 2959)], flags: [flag(5760, 2959)] });
+  by([5785, 2959]);
   at('answered');
   // (he comes out leftward, goes up two steps and turns: the table runs back right, over the last room. The shrine stands past everything he must reach:
   //  the level's end stops him 35 px past it, at every height)
   beats.push({
-    name: 'the last table', x0: 5310, x1: W.width,
-    floors: [t(5560, 5700, 3309, 150), t(5450, 5560, 3369, 210), t(5310, 5450, 3429, 270), t(5310, 5350, 3741, 312), t(5480, 5910, 3481), t(5910, 6040, 3515), t(6040, W.width, 3549)], flags: [flag(5630, 3309)],
+    name: 'the last table', x0: 5480, x1: W.width,
+    floors: [t(5730, 5870, 3309, 150), t(5620, 5730, 3369, 210), t(5480, 5620, 3429, 270), t(5480, 5520, 3741, 312), t(5650, 6080, 3481), t(6080, 6210, 3515), t(6210, W.width, 3549)], flags: [flag(5800, 3309)],
   });
-  by([5630, 3309], [5510, 3369], [5410, 3429], [5530, 3481], [5880, 3481], [5980, 3515], [W.exit, 3549]);
+  by([5800, 3309], [5680, 3369], [5580, 3429], [5700, 3481], [6050, 3481], [6150, 3515], [W.exit, 3549]);
   return { layout: { width: W.width, height: W.height, spawn: { x: W.spawn, floor: W.foot }, exit: { x: W.exit, floor: y(3549) }, beats }, rooms, way };
 }
