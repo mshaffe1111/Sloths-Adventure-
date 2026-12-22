@@ -39,8 +39,8 @@ const WORDS = {
   treeDot: 'I am.',
   tea: 'Tea, sir? It is always warm.',
   teaPokey: 'It smells lovely.',
-  teaDot: "EXCUSE ME! He's BUSY!",
   pull: 'Sorry! Not sorry. Sorry!',
+  teaDot: "EXCUSE ME! He's BUSY!",
   flower: 'That one looks thirsty.',
   flowerDot: 'He pours wherever you are, Pokey.',
   tag: 'It has my name on it.',
@@ -83,7 +83,12 @@ test('no straight running (Matt, 12-22; HARDER.txt): from one thing he must do t
     const asks: Array<[number, number]> = [...M.gaps, ...M.cloths.map((c): [number, number] => [c.x0, c.x1]), ...M.pourers.map((c): [number, number] => [c.x0, c.x1]), ...M.drawers.map((d): [number, number] => [d.x - 60, d.x + 200]),
       ...M.cups.map((c): [number, number] => [c.x - 60, c.x + 60]), ...M.rides.map((r): [number, number] => [r.x0, r.x1]), ...M.flowers.map((f): [number, number] => [f.x - 40, f.x + 90]), [M.exit.x, M.exit.x]];
     let at = L(s).spawn.x;
-    for (const [a, z] of asks.sort((p, q) => p[0] - q[0])) { assert.ok(a - at <= 700, `${s}: ${a - at} px of plain road, up to x ${a}`); at = Math.max(at, z); }
+    for (const [a, z] of asks.sort((p, q) => p[0] - q[0])) {
+      // (the walk out past the last butler, a named rest: her last line needs 1200 px before the door, the lead 12-22)
+      assert.ok(a - at <= (a === M.exit.x ? 1300 : 700), `${s}: ${a - at} px of plain road, up to x ${a}`);
+      at = Math.max(at, z);
+    }
+    assert.ok(M.exit.x - M.cups[2].x >= 1200, `${s}: ${M.exit.x - M.cups[2].x} px from the last butler to the door`);
     const flags = [{ x: L(s).spawn.x }, ...M.flags, M.exit];
     for (let i = 1; i < flags.length; i++) assert.ok(flags[i].x - flags[i - 1].x <= 2300, `${s}: ${flags[i].x - flags[i - 1].x} px without a flag, up to ${flags[i].x}`);
     const petals = all(s, 'petals').reduce((n, p) => n + p.n, 0);
