@@ -213,6 +213,7 @@ function trim(keep: string) {
     ready.delete(k);
     const w = worldOf(k);
     if (ownMid(k) && ![...ready.keys()].some((q) => worldOf(q) === w && ownMid(q))) canopyReady.delete(w);
+    if (![...ready.keys()].some((q) => worldOf(q) === w)) canopyReady.delete(-w);
     listeners.forEach((fn) => fn(w));
   }
 }
@@ -256,10 +257,13 @@ export interface CanopySet {
 const canopyReady = new Map<number, CanopySet>();
 const canopyLoading = new Map<number, Promise<void>>();
 const canopyFailed = new Set<number>();
-const canopyUrl = (world: number, part: 'mid' | 'near') => FILES[`../assets/backdrops/w${world}c-${part}.webp`] ?? null;
+/** (ENG-W5C: the CROWN strips a stage asks for by its own row (DirectLayout.crown), w<world>crown-*, are kept beside a world's canopy ones under
+ *  its number made negative: a world may have both, and only a stage that asks shows them) */
+const canopyUrl = (key: number, part: 'mid' | 'near') => FILES[`../assets/backdrops/w${key < 0 ? `${-key}crown` : `${key}c`}-${part}.webp`] ?? null;
 
 /** the canopy strips for a world if it has them and they are decoded; otherwise null (and they start loading) */
-export function canopyFor(world: number): CanopySet | null {
+export function canopyFor(world: number, asked = false): CanopySet | null {
+  if (asked) world = -world;
   const hit = canopyReady.get(world);
   if (hit) return hit;
   void loadCanopy(world);
@@ -267,10 +271,10 @@ export function canopyFor(world: number): CanopySet | null {
 }
 
 /** start decoding a world's canopy strips (they go with the world's own middle strip); resolves when they are in, or will not come */
-function loadCanopy(world: number, stem = stemFor(world)): Promise<void> {
+function loadCanopy(world: number, stem = stemFor(Math.abs(world))): Promise<void> {
   if (canopyReady.has(world)) return Promise.resolve();
   // the canopy strips go with the world's own middle strip: none for a world whose strips were dropped, or a set with its own middle
-  if (!ready.has(stem) || !ownMid(stem)) return Promise.resolve();
+  if (!ready.has(stem) || !(world < 0 || ownMid(stem))) return Promise.resolve();
   const mu = canopyUrl(world, 'mid'), nu = canopyUrl(world, 'near');
   if (!mu || !nu || canopyFailed.has(world) || typeof Image === 'undefined') return Promise.resolve();
   const going = canopyLoading.get(world);
@@ -285,7 +289,7 @@ function loadCanopy(world: number, stem = stemFor(world)): Promise<void> {
     .then(() => {
       measureInk(mid);
       measureInk(near);
-      if ([...ready.keys()].some((q) => worldOf(q) === world && ownMid(q))) canopyReady.set(world, { mid, near, at: now() });
+      if ([...ready.keys()].some((q) => worldOf(q) === Math.abs(world) && (world < 0 || ownMid(q)))) canopyReady.set(world, { mid, near, at: now() });
     })
     .catch(() => { canopyFailed.add(world); /* the ground strips stay */ })
     .finally(() => canopyLoading.delete(world));

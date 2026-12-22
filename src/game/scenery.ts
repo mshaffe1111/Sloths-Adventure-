@@ -2226,9 +2226,10 @@ function rowsToStop(y: number, dh: number, sh: number): number {
   if (y >= backdropStop) return 0;
   return Math.min(sh, Math.ceil(((backdropStop - y) / dh) * sh) + STOP_KEEP);
 }
-let canopyK = 0;
+let canopyK = 0, canopyAsked = false;
 /** how far up in the trees the view is, 0 (the forest floor) to 1 (the canopy): the painted middle and near strips fade over */
-export function setCanopy(k: number): void {
+export function setCanopy(k: number, asked = false): void {
+  canopyAsked = asked; // (ENG-W5C: a stage's own `crown` row: the world's crown strips, not its canopy ones)
   canopyK = Math.max(0, Math.min(1, k));
 }
 
@@ -2308,7 +2309,7 @@ export function renderScenery(ctx: CanvasRenderingContext2D, world: number, camX
     const rv = revealK > 0.01 && revealStrips ? revealStrips : null;
     const rk = rv ? revealK : 0;
     // high in the trees the middle and near strips fade over to the canopy ones (setCanopy: 1-8's branch, the top of 1-4's climb)
-    const cano = canopyK > 0.01 && !set.waiting ? canopyFor(world) : null;
+    const cano = canopyK > 0.01 && !set.waiting ? canopyFor(world, canopyAsked) : null;
     const k = cano ? canopyK * fadeIn(cano.at) : 0;
     const strips = () => {
       // (the stand-in sky is a plain gradient: it still fills the whole view, at the view's own scale)
