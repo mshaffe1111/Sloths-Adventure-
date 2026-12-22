@@ -14,7 +14,7 @@
 import type { DirectLayout, Floor, Setting } from './lay.ts';
 import { DINING } from '../w5Chairs.ts';
 
-export const CHAIR_TOY = '5-60', CHAIRS_TOY = '5-61', DINING_TOY = '5-62', CUSHION_TOY = '5-63', LADDER_TOY = '5-64';
+export const CHAIR_TOY = '5-60', CHAIRS_TOY = '5-61', DINING_TOY = '5-62', CUSHION_TOY = '5-63', LADDER_TOY = '5-64', CARRY_TOY = '5-98', LIP_TOY = '5-99';
 const F = 900;
 const bark = (x0: number, x1: number, y = F): Floor => ({ x0, x1, y, style: 'moss_stone' });
 
@@ -93,4 +93,24 @@ export function ladderToyLayout(s: Setting, up: number = LADDER_ROW.up[s], at: n
       { name: 'B home', x0: T.face, x1: T.width, floors: [bark(T.face, T.width, top)], flags: [{ x: T.face + 300, floor: top }] },
     ],
   };
+}
+
+/** the chair that carries him back: a long stretch, its chair far from where it catches him */
+export const CARRY_ROW = { width: 3600, spawn: 160, exit: 3350, x0: 900, x1: 2500, at: 1100 } as const;
+export function carryToyLayout(_s: Setting): DirectLayout {
+  const T = CARRY_ROW;
+  return {
+    width: T.width, height: 1300, spawn: { x: T.spawn, floor: F }, exit: { x: T.exit, floor: F },
+    beats: [
+      { name: 'A it takes him back', x0: 0, x1: 2700, floors: [bark(0, 2700)], flags: [{ x: 500, floor: F }], chairs: [{ x0: T.x0, x1: T.x1, floor: F, at: [T.at], carry: true, id: 'carry' }] },
+      { name: 'B home', x0: 2700, x1: T.width, floors: [bark(2700, T.width)] },
+    ],
+  };
+}
+
+/** bring a chair (5-64's ledge), and a second chair up on the ledge that only his eyes keep from the edge; `gap`: how far its front starts from it */
+export const LIP_ROW = { gap: 110, x1: 2600 } as const;
+export function lipToyLayout(s: Setting, gap: number = LIP_ROW.gap, at?: number): DirectLayout {
+  const l = ladderToyLayout(s, undefined, at), T = LADDER_ROW, top = 1100 - T.up[s];
+  return { ...l, beats: l.beats.map((b, i) => (i ? { ...b, flags: [{ x: 2800, floor: top }], chairs: [{ x0: T.face, x1: LIP_ROW.x1, floor: top, at: [T.face + 39 + gap], lane: 'left' as const, lip: true as const, id: 'lip' }] } : b)) };
 }

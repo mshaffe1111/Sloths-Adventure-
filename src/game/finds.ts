@@ -442,7 +442,7 @@ export const DOT_HINTS: Record<string, string> = {
   // (4-8 Her Cliff, Floor by Floor: the lead's words 12-17 4:46 PM)
   w4_book: 'Her cliff hides more than lookouts. Peek in the ferns.',
   w4_pocket: 'Above the Mist. I dropped it flying, it could be anywhere!',
-  w4_snail: "Early in The Aerie. He can't have got far.",
+  w4_snail: "Early on her spire. He can't have got far.",
   w5_note: "A mossy stump, right after the soft chairs. Don't sit!",
   w5_keepsake: 'The Golden Dare. Ride the low steam once, not the high.',
   w5_book: 'Up the Bloom Trees. Try the high branches first.',

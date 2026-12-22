@@ -166,7 +166,7 @@ export function build55(s: Setting): DirectLayout {
     floors: [bark(11600 + D, 11900 + D, Y.bank)], lianas: [{ x: X.lianas[0], top: Y.bank - 430, bottom: Y.bank - 20 }], petals: [petal(11690 + D, Y.bank), petal(12110 + D, Y.lamps, 130)],
   });
   // 5d THE LAMPS: the level's one story rest, a breath. One long bough at the height a good swing comes down to, its flag by the lip, so nobody
-  //   flies over it; the stump's secret is behind him where he lands, for whoever looks back
+  //   flies over it; the stump's secret is past it, so its line comes as he lands and he can stand by it
   const dusk = 12180 + D;
   beat('5d the lamps', dusk, 11900, {
     floors: [bough(dusk, 11520, Y.lamps), bough(11520, 11900, 1990)], flags: [at(F.lamps, 1990)], stumps: [{ x: 11800, floor: 1990, id: 'lamps' }],

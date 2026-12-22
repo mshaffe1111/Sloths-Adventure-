@@ -1,0 +1,49 @@
+kid normal s1 x 10740 (ring 2's stretch, its zone's vine 1040 px behind): crumble: in a dip 270 px deep, the way on is 270 px up
+kid normal s1 x 26991 (ring 5's stretch, its zone's vine 741 px behind): pillar turn-back: a 270 px wall ahead, in a dip 270 px deep, an open drop ahead, the way on is 270 px up
+kid normal s1 x 28491 (ring 5's stretch, its zone's vine 741 px behind): pillar turn-back: a 270 px wall ahead, in a dip 270 px deep, an open drop ahead, the way on is 270 px up
+kid normal s2 x 10430 (ring 2's stretch, its zone's vine 730 px behind): crumble: the way on is 270 px up
+kid normal s2 x 26991 (ring 5's stretch, its zone's vine 741 px behind): pillar turn-back: a 270 px wall ahead, in a dip 270 px deep, an open drop ahead, the way on is 270 px up
+kid normal s2 x 30059 (ring 5's stretch, its zone's vine 969 px behind): pillar turn-back: the way on is 270 px up
+kid normal s3 x 9551 (ring 2's stretch, its zone's vine 1451 px behind): crumble: in a dip 270 px deep, the way on is 270 px up
+kid normal s3 x 10661 (ring 2's stretch, its zone's vine 961 px behind): crumble: the way on is 270 px up
+kid normal s3 x 26991 (ring 5's stretch, its zone's vine 741 px behind): pillar turn-back: a 270 px wall ahead, in a dip 270 px deep, an open drop ahead, the way on is 270 px up
+kid normal s3 x 28491 (ring 5's stretch, its zone's vine 741 px behind): pillar turn-back: a 270 px wall ahead, in a dip 270 px deep, an open drop ahead, the way on is 270 px up
+kid easy s1 x 10772 (ring 2's stretch, its zone's vine 1072 px behind): crumble: in a dip 270 px deep, the way on is 270 px up
+kid easy s1 x 26991 (ring 5's stretch, its zone's vine 741 px behind): pillar turn-back: a 270 px wall ahead, in a dip 270 px deep, an open drop ahead, the way on is 270 px up
+kid easy s1 x 28491 (ring 5's stretch, its zone's vine 741 px behind): pillar turn-back: a 270 px wall ahead, in a dip 270 px deep, an open drop ahead, the way on is 270 px up
+kid easy s2 x 28491 (ring 5's stretch, its zone's vine 741 px behind): pillar turn-back: a 270 px wall ahead, in a dip 270 px deep, an open drop ahead, the way on is 270 px up
+kid easy s2 x 29737 (ring 5's stretch, its zone's vine 687 px behind): pillar turn-back: the way on is 270 px up
+kid easy s3 x 28491 (ring 5's stretch, its zone's vine 741 px behind): pillar turn-back: a 270 px wall ahead, in a dip 270 px deep, an open drop ahead, the way on is 270 px up
+kid easy s3 x 29126 (ring 5's stretch, its zone's vine 76 px behind): pillar turn-back: the way on is 270 px up
+adult normal s1 x 26991 (ring 5's stretch, its zone's vine 741 px behind): pillar turn-back: a 270 px wall ahead, in a dip 270 px deep, an open drop ahead, the way on is 270 px up
+adult normal s1 x 28491 (ring 5's stretch, its zone's vine 741 px behind): pillar turn-back: a 270 px wall ahead, in a dip 270 px deep, an open drop ahead, the way on is 270 px up
+adult normal s1 x 29090 (ring 5's stretch, its zone's vine 1340 px behind): pillar turn-back: the way on is 270 px up
+adult normal s2 x 26991 (ring 5's stretch, its zone's vine 741 px behind): pillar turn-back: a 270 px wall ahead, in a dip 270 px deep, an open drop ahead, the way on is 270 px up
+adult normal s2 x 28491 (ring 5's stretch, its zone's vine 741 px behind): pillar turn-back: the way on is 270 px up
+adult normal s2 x 29090 (ring 5's stretch, its zone's vine 1340 px behind): pillar turn-back: the way on is 270 px up
+adult normal s3 x 28491 (ring 5's stretch, its zone's vine 741 px behind): pillar turn-back: a 270 px wall ahead, in a dip 270 px deep, an open drop ahead, the way on is 270 px up
+adult easy s1 x 26991 (ring 5's stretch, its zone's vine 741 px behind): pillar turn-back: a 270 px wall ahead, in a dip 270 px deep, an open drop ahead, the way on is 270 px up
+adult easy s1 x 28491 (ring 5's stretch, its zone's vine 741 px behind): pillar turn-back: a 270 px wall ahead, in a dip 270 px deep, an open drop ahead, the way on is 270 px up
+adult easy s2 x 26991 (ring 5's stretch, its zone's vine 741 px behind): pillar turn-back: a 270 px wall ahead, in a dip 270 px deep, an open drop ahead, the way on is 270 px up
+adult easy s2 x 28491 (ring 5's stretch, its zone's vine 741 px behind): pillar turn-back: a 270 px wall ahead, in a dip 270 px deep, an open drop ahead, the way on is 270 px up
+adult easy s2 x 29050 (ring 5's stretch, its zone's vine 1300 px behind): pillar turn-back: the way on is 270 px up
+adult easy s3 x 9726 (ring 2's stretch, its zone's vine 26 px behind): crumble: fell back down from here 3 times
+adult easy s3 x 10258 (ring 2's stretch, its zone's vine 558 px behind): crumble: fell back down from here 3 times
+adult easy s3 x 10284 (ring 2's stretch, its zone's vine 584 px behind): crumble: fell back down from here 3 times
+adult easy s3 x 10263 (ring 2's stretch, its zone's vine 563 px behind): crumble: fell back down from here 3 times
+adult easy s3 x 26991 (ring 5's stretch, its zone's vine 741 px behind): pillar turn-back: the way on is 270 px up
+adult easy s3 x 28491 (ring 5's stretch, its zone's vine 741 px behind): pillar turn-back: a 270 px wall ahead, in a dip 270 px deep, an open drop ahead, the way on is 270 px up
+child normal s2 x 6091 (ring 1's stretch, its zone's vine 1051 px behind): pillar turn-back: the way on is 270 px up
+child normal s2 x 18313 (ring 3's stretch, its zone's vine 1283 px behind): pillar turn-back: the way on is 270 px up
+child normal s2 x 30107 (ring 5's stretch, its zone's vine 1017 px behind): pillar turn-back: the way on is 270 px up
+child normal s3 x 9551 (ring 2's stretch, its zone's vine 1451 px behind): crumble: in a dip 270 px deep, the way on is 270 px up
+child normal s3 x 28491 (ring 5's stretch, its zone's vine 741 px behind): pillar turn-back: a 270 px wall ahead, in a dip 270 px deep, an open drop ahead, the way on is 270 px up
+child normal s3 x 29872 (ring 5's stretch, its zone's vine 782 px behind): pillar turn-back: in a dip 270 px deep, the way on is 270 px up
+child easy s1 x 6421 (ring 1's stretch, its zone's vine 1421 px behind): pillar turn-back: the way on is 270 px up
+middle normal s3 x 6010 (ring 1's stretch, its zone's vine 970 px behind): pillar turn-back: the way on is 270 px up
+middle normal s3 x 30368 (ring 5's stretch, its zone's vine 1278 px behind): pillar turn-back: the way on is 270 px up
+expert normal s2 x 30105 (ring 5's stretch, its zone's vine 1015 px behind): pillar turn-back: in a dip 270 px deep, the way on is 270 px up
+expert normal s3 x 6421 (ring 1's stretch, its zone's vine 1381 px behind): pillar turn-back: the way on is 270 px up
+expert normal s3 x 29270 (ring 5's stretch, its zone's vine 180 px behind): other: fell back down from here 8 times
+expert normal s3 x 30440 (ring 5's stretch, its zone's vine 1350 px behind): other: fell back down from here 8 times
+MISSES {"crumble":10,"pillar turn-back":36,"other":2}

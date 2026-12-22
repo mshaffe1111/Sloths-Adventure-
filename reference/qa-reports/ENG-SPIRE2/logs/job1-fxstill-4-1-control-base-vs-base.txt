@@ -1,0 +1,2 @@
+FXSTILL 4-1 412x915: over 8/255: 34 px in box 288,963,527,1003
+FXSTILL 4-1 412x915: hero at 360,6320 / 360,6320, particles 11 / 11; 824x1830 px: differing 1441387, over 1/255 1256726, worst 11/255, in box 0,0,823,1829
