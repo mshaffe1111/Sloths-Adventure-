@@ -203,6 +203,14 @@ function ride(b: Bot): Pad | null {
 }
 /** s since his pour last ended (minus: till this one ends); far off in the rest of his count */
 const sinceRest = (s: PourerState, easy: boolean): number => (s.phase === 'rest' ? s.t : s.phase === 'pour' ? s.t - pourSecs('pour', easy) : -99);
+/** s till he pours next (0 while he pours), by a count `err` s off the true one: the whole round is off, so a clear moment never goes missing */
+function tillPour(s: PourerState, easy: boolean, err: number): number {
+  const K = ['rest', 'lift', 'tip', 'pour'] as const, len = K.map((k) => pourSecs(k, easy)), round = len.reduce((a, b) => a + b, 0), tip = round - len[3];
+  const at = (((len.slice(0, K.indexOf(s.phase)).reduce((a, b) => a + b, 0) + s.t + err) % round) + round) % round;
+  return Math.max(0, tip - at);
+}
+/** (ENG-BOTS2, for DIRECT-59's room 5) two of them turn about over one stretch: he goes when neither pours nor will for this long (s) */
+const PAIR = { clear: 1.15 } as const;
 export function rudeBotStep(bot: unknown): Pad | null {
   const b = bot as Bot;
   const r = (b.e.w5 as { rude?: RudePlay | null } | null | undefined)?.rude;
@@ -305,9 +313,19 @@ export function rudeBotStep(bot: unknown): Pad | null {
       // (he has watched the count round; then he goes as the pour ends on his own count of it)
       const spout = `pour ${q.x0}`, easy = !!(b.e as { easy?: boolean }).easy, round = (['rest', 'lift', 'tip', 'pour'] as const).reduce((n, k) => n + pourSecs(k, easy), 0);
       if (d > 0 && d < 40 && !eye.going(spout, 1)) {
+        const pair = (w.pourers ?? []).map((o, k) => ({ o, s: v.pourers[k] })).filter(({ o }) => o.x0 === q.x0 && o.x1 === q.x1 && on(o.y));
         const ended = sinceRest(s, easy) + eye.err(spout);
-        if (!eye.watched('pour', spout, round) || !(ended >= 0 && ended < 0.5)) return {};
+        const now = pair.length > 1 ? pair.every((o) => tillPour(o.s, easy, eye.err(spout)) >= PAIR.clear) : ended >= 0 && ended < 0.5;
+        // (by a pair he waits right at the end of their reach: every step of the clear time counts)
+        if (pair.length > 1 && d > 10) return go(way);
+        if (!eye.watched('pour', spout, round) || !now) return {};
         eye.went(spout);
+      }
+      // (past a pair he has no time to stop at the table and look: up onto it out of his run)
+      const c = (w.cloths ?? []).findIndex((o) => on(o.y) && dist(way > 0 ? o.x0 : o.x1) - HALF >= -2 && dist(way > 0 ? o.x0 : o.x1) - HALF < 60);
+      if (d > -80 && c >= 0 && !v.cloths[c].off && eye.going(spout, 1) && (w.pourers ?? []).filter((o) => o.x0 === q.x0 && o.x1 === q.x1 && on(o.y)).length > 1) {
+        const o = w.cloths![c], edge = dist(way > 0 ? o.x0 : o.x1) - HALF;
+        return edge > 45 ? go(way) : hopTo(b, { x: o.x0, y: o.y - CLOTH.up, width: o.x1 - o.x0 });
       }
     } else if (d > 0 && d < 40 && !(s.phase === 'rest' && s.t < 0.5)) return {};
     if (d <= 0 && dist(far) > 0) {
