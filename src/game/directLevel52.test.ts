@@ -3,6 +3,10 @@
  * its turn promise, played in the real engine: the chair creeps up on him as he reads the card, the three queue up behind him, the sparkling
  * stump fills only while he faces the chair, no chair costs a heart, the ledges cannot be climbed without the chair on Normal, and with it
  * they can; the way back to a chair is never shut; Easy never harder; the game's own checks on both settings.
+ *
+ * HARDER on Normal (the lead's bar, 12-22): nothing to do for more than 700 px only at the two rests; real drops from the dining room on, one
+ * heart and back on the ledge he left, a floor under every one of them on Easy; the brave way over the backs to the note; the crux in the last
+ * third, right after its flag, its two chairs each met once before it.
  */
 import './headlessDom.ts';
 import { test } from 'node:test';
@@ -45,6 +49,7 @@ const WORDS = {
   look: "They're very quiet, for chairs.",
   wait: "Don't look at it. Let it come.",
   ladder: "Thank you. I'll stand.",
+  lip: 'Watch that one. Trust the other one.',
   rules: "Don't sit, don't eat, hands off, be rude!",
   card: '"The cakes are fresh." Oh no.',
 } as const;
@@ -82,13 +87,14 @@ test("the words, verbatim, each held in one place; the pieces' two lines are the
     assert.deepEqual(all(s, 'says').map((q) => [q.text, q.story]), ROAD.map(([k, who]) => [WORDS[k], who]), `${s}: the lines in road order, by their speaker`);
     const ladders = all(s, 'chairs').filter((r) => r.ladder).map((r) => [r.id, r.ladder!.say, r.ladder!.thanks]);
     assert.deepEqual(ladders, [['ladder', WORDS.wait, WORDS.ladder], ['quick', undefined, undefined]], `${s}: the turn's two lines, at the turn only`);
+    assert.deepEqual(all(s, 'chairs').filter((r) => r.lip).map((r) => r.say), [WORDS.lip, WORDS.lip], `${s}: said once, at whichever tosses him first`);
   }
 });
 
-test("the design's order: the stump, the table, one chair, three, the stump and the chair, the dining room and the note, two cushions, the turn, the full ask, the napkin", () => {
+test("the design's order: the stump, the table, one chair, three, the stump and the chair, the dining room and the note, chairs on the boughs, the cushion, the turn, the full ask, the crux, the napkin", () => {
   for (const s of SETTINGS) {
     const M = MARKS_52[s];
-    const way = [M.stump.x0, L(s).spawn.x, M.table.x, row(s, 'one').at[0], row(s, 'three').at[0], M.deadEnd.step.x, M.find.x, all(s, 'climbs')[0].x, all(s, 'dining')[0].kind === 'table' ? (all(s, 'dining')[0] as { x0: number }).x0 : 0, M.note.x, all(s, 'trolleys')[0].x0, M.ponds[0].x0, M.ponds[1].x0, row(s, 'far').at[0], M.ledges[0].x, row(s, 'upstairs').at[0], M.rules, row(s, 'two').at[0], M.ponds[2].x0, M.ledges[1].x, row(s, 'bows').at[0], M.napkin, M.exit.x];
+    const way = [M.stump.x0, L(s).spawn.x, M.table.x, row(s, 'one').at[0], row(s, 'three').at[0], M.deadEnd.step.x, M.find.x, all(s, 'climbs')[0].x, all(s, 'dining')[0].kind === 'table' ? (all(s, 'dining')[0] as { x0: number }).x0 : 0, M.note.x, row(s, 'bough').at[0], row(s, 'boughs').at[0], M.ponds[0].x0, row(s, 'far').at[0], M.ledges[0].x, row(s, 'above').at[0], row(s, 'upstairs').at[0], row(s, 'down').at[0], M.rules, M.ponds[1].x0, row(s, 'island').at[0], M.ponds[2].x0, M.ledges[1].x, row(s, 'lip').at[0], row(s, 'edge').at[0], row(s, 'edge2').at[0], row(s, 'bows').at[0], M.napkin, M.exit.x];
     for (let i = 1; i < way.length; i++) assert.ok(way[i] > way[i - 1], `${s}: place ${i} at ${way[i]} is not past ${way[i - 1]}`);
     // (he starts on the stump 5-1 ended on: as wide, as high over its floor)
     const e = MARKS_51[s].end;
@@ -104,10 +110,10 @@ test("the design's order: the stump, the table, one chair, three, the stump and 
   assert.equal(DOT_HINTS.w5_note, 'Manners. Somebody left a pink bell up on the table.');
 });
 
-test('two roads at five places, each pair near enough to see one from the other; the dead end over the three chairs pays and is no higher than a hop from the step', () => {
+test('two roads at two places, each pair near enough to see one from the other; the dead end over the three chairs pays and is no higher than a hop from the step', () => {
   for (const s of SETTINGS) {
     const M = MARKS_52[s];
-    assert.equal(M.forks.length, 4);
+    assert.equal(M.forks.length, 2);
     for (const k of M.forks) for (const y of k.tops) assert.ok(k.low - y <= FORK_UP && k.low - y >= 150, `${s}: ${k.name}: ${k.low - y} px apart`);
     const over = all(s, 'petals').filter((p) => p.x > M.deadEnd.x0 && p.x < M.deadEnd.x1 && p.floor < M.deadEnd.y + 40);
     assert.ok(over.length >= 2 && all(s, 'hearts').some((h) => h.floor === M.deadEnd.y && h.x > M.deadEnd.x0 && h.x < M.deadEnd.x1), `${s}: ${over.length} petals and a heart up there`);
@@ -181,7 +187,7 @@ test('still and looking, both at once: the sparkling stump in the hollow keeps i
 /** the best he can do at a ledge with no chair: from every spot of the ground before it, every second jump, the leaf held after it */
 function upWithout(s: Setting, k: number): string[] {
   const g = MARKS_52[s].ledges[k], id = k ? 'quick' : 'ladder';
-  const floors = all(s, 'floors').filter((q) => !q.thin && q.x1 <= g.x && q.x1 > g.x - 900).sort((a, b) => a.x0 - b.x0);
+  const floors = all(s, 'floors').filter((q) => !q.crumble && q.x1 <= g.x && q.x1 > g.x - 900).sort((a, b) => a.x0 - b.x0);
   const up: string[] = [];
   const spots = floors.flatMap((q) => [q.x1 - 12, ...(q.x1 === g.x ? [40, 90, 150, 220, 320] : [60]).map((d) => q.x1 - d)].filter((x) => x > q.x0 + 10).map((x) => ({ x, y: q.y })));
   const sim = play();
@@ -226,11 +232,13 @@ test('bring a chair: he walks to the ledge and turns his back; it is under the l
       sim.wait(0.3);
       assert.equal(sim.e.w5.held, false, `${s} ${id}: wood never sits him`);
       for (let i = 0; i < 60 && !(i > 3 && sim.p.grounded); i++) sim.frame({ right: true, press: i === 0 || i === 9, jump: i !== 8 });
-      assert.ok(Math.abs(sim.p.y - g.top) < 3, `${s} ${id}: up by its back (y ${Math.round(sim.p.y)}, the ledge ${g.top})`);
+      // (the one on the ledge may stand near: he may come down on it, which is up all the same)
+      assert.ok(sim.p.y < g.top + 3 && sim.p.y > g.top - CHAIRS.backUp - 3, `${s} ${id}: up by its back (y ${Math.round(sim.p.y)}, the ledge ${g.top})`);
       sim.wait(0.5);
       assert.equal(sim.said.filter((q) => q.text === WORDS.ladder).length, k === 0 ? 1 : 0, `${s} ${id}: "Thank you"`);
       if (k) continue;
       let bowed = false;
+      walkTo(sim, row(s, 'upstairs').at[0] - 160);
       for (let i = 0; i < 90; i++) { sim.frame({ right: true }); bowed ||= chairsOf(sim, 'upstairs').st.chairs[0].bow > 0; }
       assert.ok(bowed, `${s}: the one upstairs bows`);
     }
@@ -269,7 +277,8 @@ test('the curtain call: four chairs bow one after another as he walks by, each a
 
 test('no chair costs a heart, and a sit is only a wiggle: on every stretch he walks into its seat or waits for it, and goes on whole', () => {
   for (const s of SETTINGS) played(s, () => {
-    for (const r of all(s, 'chairs')) {
+    // (a lip chair is met from the floor below it: the two tests of the turn)
+    for (const r of all(s, 'chairs').filter((q) => !q.lip)) {
       const sim = play();
       sim.stand(r.x0 - 60, r.floor);
       for (let i = 0; i < 30 * 25 && sim.p.x < (r.ladder ? r.x1 - 40 : r.x1 + 90); i++) {
@@ -294,21 +303,19 @@ test('flags: at most 2,300 px apart on bark, never on a chair\'s stretch, one wi
     const M = MARKS_52[s], flags = all(s, 'flags').slice().sort((a, b) => a.x - b.x);
     let prev = L(s).spawn.x;
     for (const q of [...flags, { x: M.exit.x }]) { assert.ok(q.x - prev <= 2300, `${s}: ${prev} -> ${q.x}`); prev = q.x; }
-    for (const p of M.ponds.filter((q) => !q.pool)) assert.ok(flags.some((q) => q.x < p.x0 && (p.x0 + p.x1) / 2 - q.x <= 700), `${s}: no flag near the pond at ${p.x0}`);
+    for (const p of M.ponds) assert.ok(flags.some((q) => q.x < p.x0 && (p.x0 + p.x1) / 2 - q.x <= 700), `${s}: no flag near the pond at ${p.x0}`);
     const n = all(s, 'petals').reduce((t, p) => t + p.n, 0);
     assert.ok(n >= 90 && n <= 130, `${s}: ${n} petals`);
   }
 });
 
-test('Easy is never harder: the same beats and chairs to meet, lower ledges, narrower water, more bark by the trolley, a heart by every flag', () => {
+test('Easy is never harder: the same beats and chairs to meet, lower ledges, narrower water, a heart by every flag', () => {
   const n = L('normal'), e = L('easy'), N = MARKS_52.normal, E = MARKS_52.easy;
   assert.deepEqual(e.beats.map((b) => b.name), n.beats.map((b) => b.name));
   assert.deepEqual(all('easy', 'chairs').map((r) => r.id), all('normal', 'chairs').map((r) => r.id));
   all('normal', 'chairs').forEach((r, i) => assert.ok(all('easy', 'chairs')[i].at.length <= r.at.length));
   N.ledges.forEach((g, i) => assert.ok(E.ledges[i].y - E.ledges[i].top < g.y - g.top));
   N.ponds.forEach((p, i) => assert.ok(E.ponds[i].x1 - E.ponds[i].x0 < p.x1 - p.x0));
-  const [t, u] = [all('normal', 'trolleys')[0], all('easy', 'trolleys')[0]];
-  assert.ok(u.x1 - u.x0 < t.x1 - t.x0);
   for (const q of all('easy', 'flags')) assert.ok(all('easy', 'hearts').some((h) => h.floor === q.floor && Math.abs(h.x - q.x) <= 100), `a heart by the flag at ${q.x}`);
   assert.equal(all('easy', 'dining').length, all('normal', 'dining').length);
 });
@@ -320,5 +327,112 @@ test("the game's own checks pass on both settings: the level check, and every pe
     const v = validateStage(st as never) as { ok: boolean; errors: string[] };
     assert.ok(v.ok, `${s}: ${v.errors.slice(0, 3).join('; ')}`);
     assert.deepEqual(pickupCheck(st), [], s);
+  }
+});
+
+/** the drops of a setting: every stretch with no floor under it that is not one of the ponds */
+const drops = (s: Setting): Array<{ x0: number; x1: number }> => {
+  const out: Array<{ x0: number; x1: number }> = [];
+  let end = 0;
+  for (const q of all(s, 'floors').slice().sort((a, b) => a.x0 - b.x0)) {
+    if (q.x0 > end + 1 && end > 0 && !MARKS_52[s].ponds.some((w) => w.x0 < q.x0 && w.x1 > end)) out.push({ x0: end, x1: q.x0 });
+    end = Math.max(end, q.x1);
+  }
+  return out;
+};
+
+test('the drops: on Normal real ones, none in the first third, at least a dozen, each one a running jump (at most 135 px); on Easy a floor under every one', () => {
+  const d = drops('normal'), third = MARKS_52.normal.exit.x / 3;
+  assert.ok(d.length >= 12, `${d.length} drops`);
+  for (const q of d) {
+    assert.ok(q.x0 > third, `a drop at ${q.x0}, in the first third (${Math.round(third)})`);
+    assert.ok(q.x1 - q.x0 <= 135, `${q.x1 - q.x0} px at ${q.x0}`);
+  }
+  assert.deepEqual(drops('easy'), []);
+});
+
+test('what a fall costs: on Normal one heart and back on the ground he left; on Easy, in the water, back there with nothing lost', () => {
+  for (const s of SETTINGS) played(s, () => {
+    const sim = play(), at = s === 'normal' ? drops(s).at(-1)! : MARKS_52[s].ponds[0];
+    const from = all(s, 'floors').filter((q) => q.x1 === at.x0).at(-1)!;
+    sim.stand(at.x0 - 60, from.y);
+    const [hp, lives] = [sim.p.hp, sim.e.lives];
+    let fell = false;
+    for (let i = 0; i < 30 * 8 && !(fell && sim.p.grounded); i++) { sim.frame({ right: !fell && sim.p.x < at.x0 + 30 }); fell ||= sim.p.y > from.y + 120; }
+    sim.wait(0.5);
+    assert.ok(fell, `${s}: he never fell`);
+    assert.equal(sim.p.hp, s === 'normal' ? hp - 1 : hp, `${s}: hearts`);
+    assert.equal(sim.e.lives, lives, `${s}: lives`);
+    assert.ok(sim.p.x > from.x0 && sim.p.x < from.x1 && Math.abs(sim.p.y - from.y) < 3, `${s}: back at ${Math.round(sim.p.x)},${Math.round(sim.p.y)}, not on the ledge ${from.x0}..${from.x1}`);
+  });
+});
+
+test('no straight running: more than 700 px with nothing to do only at the two rests, the set table and the curtain call', () => {
+  const s = 'normal', M = MARKS_52[s];
+  // (what asks something of him: a chair on the road, a wooden back or table, a cushion, a pot to hop, a stump to stand still at, a vine, a drop, a ledge)
+  const asks = [
+    ...all(s, 'chairs').filter((r) => r.lane || r.ladder).flatMap((r) => r.at), ...all(s, 'dining').map((d) => (d.kind === 'table' ? d.x0 : d.x)), ...all(s, 'cushions').map((c) => c.x),
+    ...all(s, 'props').map((q) => q.x), ...all(s, 'stumps').map((q) => q.x), ...all(s, 'climbs').map((q) => q.x), ...drops(s).map((q) => q.x0), ...M.ledges.map((g) => g.x),
+    ...M.forks.flatMap((k) => all(s, 'floors').filter((q) => q.thin && q.x0 >= k.x0 && q.x1 <= k.x1).map((q) => q.x0)), M.exit.x,
+  ].sort((a, b) => a - b);
+  const runs: Array<[number, number]> = [];
+  let at = L(s).spawn.x;
+  for (const x of asks) { if (x - at > 700) runs.push([at, x]); at = x; }
+  assert.equal(runs.length, 2, JSON.stringify(runs));
+  assert.ok(runs[0][0] < M.table.x && runs[0][1] > M.table.x, 'the first is the set table');
+  assert.ok(runs[1][0] < row(s, 'bows').at[0] && runs[1][1] > row(s, 'bows').at[3], 'the second is the curtain call');
+  for (const [a, b] of runs) assert.ok((b - a) / 285 <= 5, `${a} to ${b}: ${((b - a) / 285).toFixed(1)} s`);
+});
+
+test('the crux: in the last third, a flag on real ground just before it; the chair to bring stands over the drop past a bough that crumbles; both its chairs were met once before, over plain ground', () => {
+  const s = 'normal', M = MARKS_52[s], g = M.ledges[1], floors = all(s, 'floors');
+  const island = floors.find((q) => q.thin && q.x1 === g.x && q.y === g.y)!, crumb = floors.filter((q) => q.crumble);
+  assert.equal(crumb.length, 1);
+  assert.ok(crumb[0].x1 < island.x0 && island.x0 - crumb[0].x1 < 80 && crumb[0].x0 > M.exit.x * (2 / 3));
+  const first = drops(s).find((q) => q.x0 > M.ponds[2].x1)!, flag = all(s, 'flags').filter((q) => q.x < first.x0).at(-1)!;
+  assert.ok((first.x0 - flag.x) / 285 <= 2 && floors.some((q) => !q.thin && q.x0 < flag.x && q.x1 > flag.x), `the flag at ${flag.x}, the first gap at ${first.x0}`);
+  const lips = all(s, 'chairs').filter((r) => r.lip);
+  assert.deepEqual(lips.map((r) => r.id), ['above', 'lip']);
+  assert.ok(lips[0].at[0] - lips[0].x0 > lips[1].at[0] - lips[1].x0, 'the first one stands further back');
+  assert.equal(drops(s).filter((q) => q.x1 > M.ledges[0].x - 700 && q.x0 < M.ledges[0].x).length, 0, 'the turn itself is over plain ground');
+});
+
+test('the chair up on the ledge: he looks at it and it stands still; his back to it, it comes to the edge, and coming up then he is tossed down onto the floor he came from, whole; Dot says her line once', () => {
+  played('normal', () => {
+    for (const [k, id] of [[0, 'above'], [1, 'lip']] as const) {
+      const g = MARKS_52.normal.ledges[k];
+      for (const look of [true, false]) {
+        const sim = play(), c = () => chairsOf(sim, id).st, below = k ? 'quick' : 'ladder', r = row('normal', below);
+        sim.stand(r.x0 - 40, r.floor);
+        walkTo(sim, g.x - 40);
+        // (the chair to bring is brought first: he stands facing the ledge)
+        for (let i = 0; i < 30 * 12 && !chairsOf(sim, below).st.chairs[0].latched; i++) sim.frame();
+        const x0 = c().chairs[0].x, hp = sim.p.hp;
+        if (!look) sim.frame({ left: true });
+        sim.wait(look ? 4 : 10);
+        const near = c().chairs[0].x - CHAIRS.w / 2 - g.x;
+        assert.equal(near < 54 && c().chairs[0].x < x0 - 1, !look, `${id}: ${look ? 'it moved while he looked' : 'it never came'} (${near} px from the edge)`);
+        if (look) continue;
+        // (up by its back, by thumb: onto the wood, and a double jump from there)
+        const wood = ladderStop(chairsOf(sim, below).row) - CHAIRS.w / 2 + CHAIRS.backW / 2;
+        for (let i = 0; i < 60 && !(i > 6 && sim.p.grounded); i++) sim.frame({ press: i === 0, jump: i < 12, ...(sim.p.x > wood + 6 ? { left: true } : sim.p.x < wood - 6 ? { right: true } : {}) });
+        for (let i = 0; i < 40 && !c().tossed; i++) sim.frame({ right: true, press: i === 0 || i === 9, jump: i !== 8 });
+        assert.equal(c().tossed, 1, `${id}: not tossed (the chair at ${Math.round(c().chairs[0].x)}, he at ${Math.round(sim.p.x)},${Math.round(sim.p.y)}; the edge ${g.x},${g.top})`);
+        sim.wait(3);
+        assert.equal(sim.p.hp, hp, `${id}: hearts`);
+        assert.ok(Math.abs(sim.p.y - g.y) < 3 || sim.e.w5.held, `${id}: down on the floor below (y ${Math.round(sim.p.y)})`);
+        assert.equal(sim.said.filter((q) => q.text === WORDS.lip).length, 1, `${id}: her line`);
+      }
+    }
+  });
+});
+
+test("the brave way: two small boughs up off the backs to the last tabletop, where the note is; harder than the road under it, and nobody needs it", () => {
+  for (const s of SETTINGS) {
+    const M = MARKS_52[s];
+    assert.equal(M.brave.length, 2);
+    for (const q of M.brave) assert.ok(q.x1 - q.x0 <= 90, `${s}: ${q.x1 - q.x0} px wide`);
+    const under = all(s, 'dining').filter((d) => d.kind !== 'seat' && d.floor > M.note.y + 200 && (d.kind === 'table' ? d.x0 < M.note.x && d.x1 > M.note.x - 200 : Math.abs(d.x - M.note.x) < 200));
+    assert.ok(under.length > 0, `${s}: the road goes on under the note`);
   }
 });

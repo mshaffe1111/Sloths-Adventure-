@@ -305,6 +305,7 @@ export const DOT_LINES: readonly DotLineRow[] = [
   ["say.5-2.look", "5-2", "stage hint", "story", "They're very quiet, for chairs.", "They're very quiet, for chairs.", null, null, null],
   ["say.5-2.wait", "5-2", "stage hint", "move", "Don't look at it. Let it come.", "Don't look at it. Let it come.", null, null, null],
   ["say.5-2.ladder", "5-2", "stage hint", "story", "Thank you. I'll stand.", "Thank you. I'll stand.", null, null, null],
+  ["say.5-2.lip", "5-2", "stage hint", "move", "Watch that one. Trust the other one.", "Watch that one. Trust the other one.", null, null, null],
   ["say.5-2.rules", "5-2", "stage hint", "story", "Don't sit, don't eat, hands off, be rude!", "Don't sit, don't eat, hands off, be rude!", null, null, null],
   ["say.5-2.card", "5-2", "stage hint", "story", "\"The cakes are fresh.\" Oh no.", "\"The cakes are fresh.\" Oh no.", null, null, null],
   ["hint.3-9.prints", "3-9", "stage hint", "story", "Pawprints in a circle, and they all go one way...", "Pawprints in a circle, and they all go one way...", null, null, "pawprints"],
