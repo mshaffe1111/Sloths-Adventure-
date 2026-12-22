@@ -137,7 +137,7 @@ export const STAGE_DRAWS: Record<string, readonly string[]> = {
   '5-2': ['foe:spider'],
   '5-3': ['foe:spider'],
   '5-4': ['foe:spider'],
-  '5-5': ['foe:spider'],
+  // (5-5 the direct level, direct/level55.ts: no animal; its pieces draw from World 5's own sheets. The old 5-5's spiders are gone)
   '6-8': ['foe:frog', 'foe:tayra'], // Stilt Climb (w6Stages.ts): its animals
   '5-7': ['foe:spider'],
   '5-9': ['foe:spider'],
