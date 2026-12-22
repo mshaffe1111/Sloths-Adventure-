@@ -82,7 +82,7 @@ import { lipFaults } from '../mossReach.ts';
 import { skillGuaranteedAt } from '../skills.ts';
 import { LIGHT_KIND, lightFaults, lightMoment, lightSourceFaults, type LightKind, type LightMoment, type LightStop } from '../w5LightRow.ts'; // (ENG-LIGHT)
 // (ENG-W5D: the feast at bug size)
-import { feastEmpty, feastFaults, layFeast, newFeastRow, type FeastBeat } from '../w5Feast.ts';
+import { CREAM, feastEmpty, feastFaults, layFeast, newFeastRow, type FeastBeat } from '../w5Feast.ts';
 
 export type Setting = 'normal' | 'easy';
 /** a patience spot as a level lays it (Beat.patience) */
@@ -1496,7 +1496,10 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   for (const s of followers) { const on = stumps.filter((q) => Math.abs(q.y - s.y) < 1 && q.x > s.x0 && q.x < s.x1).map((q) => q.x); if (on.length) s.stumps = on; }
   // (World 5's blocks laid from their tops to the bed: on a THIN floor they stop at it, never in the road under it; DIRECT-57's find)
   stopAtFloor([...props.map((q) => ({ ids: [q.id], y: q.y })), ...beds.map((q) => ({ ids: [q.id], y: q.y })), ...trolleys.map((q) => ({ ids: [q.seatId!], y: q.y, x0: q.x0 - TROLLEY.seatOut, x1: q.x1 + TROLLEY.seatOut })),
-    ...followers.map((q) => ({ ids: q.ids!.flatMap((k) => [k.seat, k.back]), y: q.y, x0: q.x0, x1: q.x1 })), ...dining.map((q) => ({ ids: [q.id!], y: q.y }))], platforms, floorPlats, L.height);
+    ...followers.map((q) => ({ ids: q.ids!.flatMap((k) => [k.seat, k.back]), y: q.y, x0: q.x0, x1: q.x1 })), ...dining.map((q) => ({ ids: [q.id!], y: q.y })),
+    // (ENG-W5JOIN: and the feast's blocks, ENG-W5D's; the cream's by its place, for its row keeps no id)
+    ...[...feast.cubes, ...feast.beetles, ...feast.sniffs].map((q) => ({ ids: [q.id], y: q.y })),
+    ...feast.cream.map((c) => ({ ids: platforms.filter((q) => q.soft && q.art === 'kit' && q.x === c.x0 && q.y === c.y - CREAM.up).map((q) => q.id), y: c.y }))], platforms, floorPlats, L.height);
   const faultsC = [...chairFaults(followers, platforms, [{ x: L.spawn.x, y: L.spawn.floor, what: 'spawn' }, ...checkpoints.map((c) => ({ x: c.x, y: c.y, what: 'flag' }))], setting === 'easy'), ...diningFaults(dining, platforms)];
   if (faultsC.length) throw new Error(`direct level ${config.id}: polite chairs: ${faultsC.join('; ')}`);
   // (a shy orchid stands on a floor at its x: dressing that floats in the air is a mistake in the row)
