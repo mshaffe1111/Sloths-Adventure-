@@ -6,14 +6,12 @@
  */
 import { drawDotFrame, warmDot } from './dotSprite.ts';
 import { mossPath, mossY, type MossPath } from './mossSlide.ts';
-import { drawFeast, FEAST_FRAMES, feastArtReady, feastPic, type FeastFrame } from './w5FeastArt.ts';
+import { drawFeast, FEAST_FRAMES, feastArtReady, feastPic, recessShade, type FeastFrame } from './w5FeastArt.ts';
 import { BEETLE, COOKIE, CREAM, CUBE, DROP, FAR, farFoot, HOLD, jellyShape, notchOf, JELLY, RIBBON, SNIFF, type FarKind, type FeastPlay } from './w5Feast.ts';
 
 export interface FeastView { x0: number; x1: number; y0: number; y1: number }
 
 /** the cloth's edge and the cake's icing over a floor: drawn this far over the walk line (px), so his feet are in it, not on its rim */
-/** a notch's back wall is in this shadow */
-const NOTCH = 'rgba(38, 20, 44, 0.52)';
 const EDGE = { cloth: 5, icing: 7 } as const;
 const FAR_FRAME: Record<FarKind, FeastFrame> = { fork: 'farFork', spoon: 'farSpoon', teapot: 'farTeapot', cup: 'farCup', cakes: 'farCakes' };
 const JELLIES = ['jellyA', 'jellyB', 'jellyC'] as const, CAKES = ['cakeA', 'cakeB', 'cakeC'] as const, CRUMBS = ['crumbA', 'crumbB', 'crumbC'] as const;
@@ -64,8 +62,9 @@ export function drawFeastGround(ctx: CanvasRenderingContext2D, f: FeastPlay, v: 
     if (wall && wall.top < v.y1) {
       const y0 = Math.max(wall.top, v.y0), y1 = Math.min(c.y, v.y1);
       face(ctx, wall.cake ? 'icingBody' : 'clothFace', wall.cake ? 0 : c.x0, wall.cake ? 0 : wall.top, x0, x1, y0, y1);
-      ctx.fillStyle = NOTCH;
-      ctx.fillRect(x0, y0, x1 - x0, Math.max(0, y1 - y0));
+      // (its shade falls from the lip down over the whole recess, whatever part of it is in view)
+      const sh = recessShade(), H = c.y - wall.top, W = c.x1 - c.x0;
+      if (sh && y1 > y0) ctx.drawImage(sh, ((x0 - c.x0) / W) * sh.width, ((y0 - wall.top) / H) * sh.height, ((x1 - x0) / W) * sh.width, ((y1 - y0) / H) * sh.height, x0, y0, x1 - x0, y1 - y0);
     }
     if (c.y > v.y1) continue;
     const n = c.cake ? 'icingTop' : 'clothTop', up = c.cake ? EDGE.icing : EDGE.cloth;
