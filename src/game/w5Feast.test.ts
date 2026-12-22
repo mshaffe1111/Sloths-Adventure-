@@ -207,3 +207,29 @@ test('planted: a cookie run over a real drop, laid wrong each way, and the maker
   no({ side: COOKIE.most + 10 }, /no hard ledge/);
   no({ flag: 300 }, /no flag/);
 });
+
+test('a far thing never hangs in a real drop: by one it goes down out of sight behind the ledge, and comes up again past it', () => {
+  const st = layDirect(threadFixtureLevel(RUN_TOY), runToyLayout('normal'), 'normal') as unknown as { proto: { w5: { feast: FeastRow } } };
+  const row = st.proto.w5.feast, hole = { x0: RUN_ROW.edge, x1: RUN_ROW.edge + 2 * RUN_ROW.side + 3 * COOKIE.w + 2 * RUN_ROW.apart };
+  assert.deepEqual(row.holes, [hole], 'the level knows its real drop');
+  assert.equal((layDirect(threadFixtureLevel(RUN_TOY), runToyLayout('easy'), 'easy') as unknown as typeof st).proto.w5.feast.holes, undefined, 'Easy has a floor there');
+  assert.ok(row.far.length === 2);
+  // the most of the level a phone held upright shows under the lip he comes from, him down on the cookies (px)
+  const below = RUN_ROW.up + 560;
+  let most = 0, seen = 0;
+  for (const t of row.far) {
+    const w = t.h * (t.kind === 'teapot' ? 1.24 : 0.24);
+    let was = NaN;
+    for (let cx = 300; cx < RUN_ROW.width - 300; cx += 10) {
+      const x = cx + (t.x - cx) * FAR.par, y = farFoot(row, x, w, t.y);
+      if (x + w / 2 > hole.x0 && x - w / 2 < hole.x1) { seen++; assert.ok(y - t.h > RUN_ROW.near + below, `the ${t.kind} at camera ${cx}: it is seen in the hole, its foot at ${y.toFixed(0)}`); }
+      // (how fast it goes, while any of it is to be seen)
+      if (!Number.isNaN(was) && Math.min(y, was) - t.h < RUN_ROW.near) most = Math.max(most, Math.abs(y - was));
+      was = y;
+    }
+  }
+  assert.ok(seen > 100 && most < 40, `seen ${seen}, at most ${most.toFixed(0)} px for 10 px of the way`);
+  // planted: with its holes forgotten, a foot stands in the air over the drop
+  const t = row.far[0], x = 1500 + (t.x - 1500) * FAR.par;
+  assert.ok(farFoot({ ...row, holes: undefined }, x, 100, t.y) < RUN_ROW.near + below, 'planted (no holes): its foot hangs in the hole');
+});
