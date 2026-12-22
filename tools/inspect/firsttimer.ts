@@ -9361,6 +9361,12 @@ export class FirstTimerRun {
     return bi;
   }
 
+  /** stood at (x, y), part of his body is inside a wall the engine holds him out of (engine.ts, the solid ground blocks: its half-width
+   *  and blockBeside). Set down there he walked on inside it and fell out of the world, a life lost to a 'pit' (DIRECT-53, child Normal 7) */
+  private inBlock(x: number, y: number): boolean {
+    return this.sim.platforms.some((b) => !b.broken && b.type === 'solid' && b.height >= WALL_H && blockBeside(y, this.sim.p.height, b) && x + 19 > b.x && x - 19 < b.x + b.width);
+  }
+
   /** stuck too long: on to the next place to stand along the route, a little further on. `why`: what ended in it, the note it pushed
    *  (a loop's: a pit, a fall back, a set-down) or words (the same death three times); none: the no-progress clock's open note
    *  (ENG-43A-BOTS: each rescue says why, so its note is never taken for one beside it) */
@@ -9375,6 +9381,7 @@ export class FirstTimerRun {
       if (Math.hypot(q.x - p.x, q.y - p.y) < 160) continue;
       const f = this.floorAt(q.x, q.y - 2, 8);
       if (!f || f.type === 'fragile') continue;
+      if (this.inBlock(q.x, f.y)) continue;
       this.rescues++;
       this.rescueXs.push(Math.round(p.x));
       const note = typeof why === 'object' ? why : typeof why === 'string' ? null : this.stuckOpen;
