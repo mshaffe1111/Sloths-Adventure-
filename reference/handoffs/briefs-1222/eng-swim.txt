@@ -1,0 +1,19 @@
+ENG-SWIM: PROVE THAT SWIMMING IS A JOY. World 6's foundation piece, on a toy. Role engine (tag engine), Opus 5.6 extra high.
+BASE main db5991b365c2410e8af774c5fe2ec930d96f5807 (0.10.17). Branch t-eng-swim. COMMON.txt holds.
+READ: reference/design/v2/w6-scout.md on origin/t-w6-scout at 8897a04b3ead019af5ecf3c7b89e30298cb5d89b (the world's rule, 6-1, 6-4, 6-6, 6-8), RULES, engine card.
+WHY: "If you can see the bottom, swim. If you can't, somebody's in it." Sloths are slow on land and quick in water: World 6 is the first place Pokey is GOOD at something. Today
+he swims only in 6-7's well, at 150 against a run of 285. Matt has not picked World 6's games yet: this is a proof, not a promise. If it isn't a joy, say so plainly with why.
+BUILD, on toys 6-60 to 6-62 only (no live stage changes: the lock proves it):
+ 1. SWIM: any open water a row marks as clear. He wades, floats, looks surprised once, and is quick: about his run's speed, with a glide after each stroke. One thumb, the game's own
+    gestures and nothing new to learn: steer to swim, flick up to kick up or leap out like a small dolphin, flick down to dive, let go and he floats up by himself, on his back, and drifts.
+    No breath, no meter, ever. A leap from water to a bank or low root must feel generous; getting out never needs a trick. The loop is 30 fps on purpose.
+ 2. FEEL: easing in and out, a ripple where he enters, rings behind each stroke, drops when he leaps, wet fur shaken off once on the bank (Dot gets wet). Sound from the game's own voices.
+ 3. CLEAR AND GRAY: two waters told apart by SHAPE as well as colour: clear shows sand, small fish and light webs on the bottom; gray is flat, still, shows nothing, and mirrors the trees.
+    Gray costs a life, as bad water does today. `mud`: a clear pool that fades to gray from one end to the other, slowly, with a way out always in reach. Code-drawn stand-ins,
+    named; list the frames a painted version needs (game px, Pokey 89).
+ 4. HIS SWIM POSES: use what 6-7 has; list what is missing for the painter (stroke, glide, float on his back, leap, dive, surprised, shake).
+ 5. A CHILD'S HANDS: bots that swim on seeds 1-12, both settings, plus a poor-thumb bot (late, wobbly, lets go at random): it must never feel stuck or drown in clear water.
+TOYS: 6-60 "the gift": a knee-deep pool, one step more, a long swim under root arches with petals in curves worth following. 6-61 clear beside gray. 6-62 mud coming. Make 6-60 so
+good that a child asks to stay: this is the one Matt will try on his phone. Give me its toy as something my test-link build can open (name how: a flag or a URL part the live game ignores).
+CHECKPOINTS: start; plan within 25 minutes; THE FIRST SWIM (stills in a strip and a trace of speed over 10 s, within 90 minutes); final. BAR as COMMON. BUDGET 3 h.
+YOUR REPORT opens with one honest sentence: is it a joy, and what would make it more so.
