@@ -7,8 +7,9 @@
  * W5RudePlay puts each one where its state says as the stage starts.
  */
 import type { Collectible, Platform } from './types.ts';
+import type { Trolley } from './w5Kit.ts';
 import { FIND_BY_ID } from './finds.ts';
-import { boughSpan, CAMP, CLOTH, CUP, drawerSpan, HALF, POUR, rudeMoment, THIRST, TUG, type Cloth, type Cupper, type NoteChair, type Pourer, type RudeRows, type Sleeper, type TagPot, type Thirsty, type Tug } from './w5Rude.ts';
+import { boughSpan, CAMP, CLOTH, CUP, drawerSpan, HALF, POUR, RAIL_POUR, rudeMoment, THIRST, TUG, type Cloth, type Cupper, type NoteChair, type Pourer, type RudeRows, type Sleeper, type TagPot, type Thirsty, type Tug } from './w5Rude.ts';
 
 /** the rows a beat may hold (lay.ts Beat). x and floor in world px; `floor` is the y of the floor's top */
 export interface RudeBeat {
@@ -17,7 +18,7 @@ export interface RudeBeat {
   cloths?: Array<{ x0: number; x1: number; floor: number; id?: string; low?: true }>;
   /** THE BUTLERS: one who POURS (his spout keeps between x0 and x1; `perch` is the y of his bough, which the piece draws: lay no floor there; `stands`: his side of the spout, by default ahead of Pokey, the other where his range ends at a ledge), and one who offers a CUP in the
    *  path (`bow`: the last one, who bows). The live tray Butler is W5Extras.butlers, untouched */
-  butlers2?: Array<{ kind: 'pour'; x0: number; x1: number; floor: number; perch: number; stands?: 'left' | 'right'; start?: number; id?: string } | { kind: 'cup'; x: number; floor: number; dir?: 'left' | 'right'; bow?: true; id?: string }>;
+  butlers2?: Array<{ kind: 'pour'; x0: number; x1: number; floor: number; perch: number; stands?: 'left' | 'right'; start?: number; /** HOT TEA: caught, a heart on Normal */ hot?: true; id?: string } | { /** A BUTLER OVER A TROLLEY'S RAIL: he pours on his own beat at `x`; ducked on the tray he is missed */ kind: 'railpour'; x: number; floor: number; perch: number; start?: number; hot?: true; id?: string } | { kind: 'cup'; x: number; floor: number; dir?: 'left' | 'right'; bow?: true; id?: string }>;
   /** A THIRSTY FLOWER inside a pouring butler's range: his pours water it, and it stands up as a bounce bloom */
   thirsty?: Array<{ x: number; floor: number; id?: string }>;
   /** DOT'S TUG: a ribbon on a chest's drawer (`x` its chest's middle; out on `side`, by default the side away from the spawn: toward the way on), or on a cloth's corner (`cloth` its id, `at` which end).
@@ -35,6 +36,7 @@ interface LayCtx {
   /** lays a collectible and gives its id */
   pick(c: Omit<Collectible, 'id' | 'collected' | 'bobPhase'>): number;
   spawn: { x: number };
+  waterY?: number;
 }
 
 export function layRude(beats: ReadonlyArray<RudeBeat & { name: string }>, ctx: LayCtx): RudeRows & { low?: Set<number> } {
@@ -57,7 +59,8 @@ export function layRude(beats: ReadonlyArray<RudeBeat & { name: string }>, ctx: 
       cloths.push(c);
     }
     for (const r of b.butlers2 ?? []) {
-      if (r.kind === 'pour') pourers.push({ x0: r.x0, x1: r.x1, y: r.floor, perch: r.perch, side: r.stands ? (r.stands === 'left' ? -1 : 1) : ctx.spawn.x <= r.x0 ? 1 : -1, ...(r.start !== undefined ? { start: r.start } : {}), ...(r.id ? { id: r.id } : {}) });
+      if (r.kind === 'pour') pourers.push({ x0: r.x0, x1: r.x1, y: r.floor, perch: r.perch, side: r.stands ? (r.stands === 'left' ? -1 : 1) : ctx.spawn.x <= r.x0 ? 1 : -1, ...(r.start !== undefined ? { start: r.start } : {}), ...(r.hot ? { hot: true } : {}), ...(r.id ? { id: r.id } : {}) });
+      else if (r.kind === 'railpour') pourers.push({ x0: r.x, x1: r.x, y: r.floor, perch: r.perch, side: ctx.spawn.x <= r.x ? 1 : -1, rail: { fall: ctx.waterY !== undefined && ctx.waterY > r.floor ? ctx.waterY : r.floor + 300 }, ...(r.start !== undefined ? { start: r.start } : {}), ...(r.hot ? { hot: true } : {}), ...(r.id ? { id: r.id } : {}) });
       else cuppers.push({ x: r.x, y: r.floor, dir: r.dir ? (r.dir === 'left' ? -1 : 1) : ctx.spawn.x <= r.x ? -1 : 1, ...(r.bow ? { bow: true } : {}), ...(r.id ? { id: r.id } : {}) });
     }
     for (const r of b.thirsty ?? []) {
@@ -114,7 +117,7 @@ export const rudeMomentNames = (beats: readonly RudeBeat[]): string[] => beats.f
 export const TAG_MAX = 12;
 
 /** what is wrong with where the rude pieces stand (none: they may be laid) */
-export function rudeFaults(rows: RudeRows & { low?: Set<number>; way?: -1 | 1 }, platforms: readonly Platform[], flags: ReadonlyArray<{ x: number; y: number }>, others: { trolleys?: ReadonlyArray<{ x0: number; x1: number; y: number }>; width: number }): string[] {
+export function rudeFaults(rows: RudeRows & { low?: Set<number>; way?: -1 | 1 }, platforms: readonly Platform[], flags: ReadonlyArray<{ x: number; y: number }>, others: { trolleys?: ReadonlyArray<Pick<Trolley, 'x0' | 'x1' | 'y' | 'rail' | 'body' | 'seatId'>>; width: number }): string[] {
   const out: string[] = [];
   const { cloths = [], pourers = [], thirsty = [], cuppers = [], tugs = [], tagPots = [], sleepers = [], noteChairs = [] } = rows;
   const own = new Set<number | undefined>([...cloths.flatMap((c) => [c.soft, c.bare]), ...thirsty.map((f) => f.bloom), ...tugs.map((g) => g.step)]);
@@ -152,6 +155,18 @@ export function rudeFaults(rows: RudeRows & { low?: Set<number>; way?: -1 | 1 },
     if (tr) out.push(`${at}: a trolley's stretch (${tr.x0}..${tr.x1}) runs through it: it would roll through the table and onto him`);
   }
   for (const b of pourers) {
+    if (b.rail) {
+      const at = `the butler over the rail at ${b.x0}`, tr = others.trolleys?.find((t) => t.rail && Math.abs(t.y - b.y) < 1 && b.x0 > t.rail.x0 && b.x0 < t.rail.x1);
+      const up = b.y - b.perch;
+      if (!tr) { out.push(`${at}: over no trolley's rail (only there may a butler stand over a gap)`); continue; }
+      const d = Math.min(b.x0 - tr.rail!.x0, tr.rail!.x1 - b.x0);
+      if (d < RAIL_POUR.bank) out.push(`${at}: he pours ${d} px from a bank (${RAIL_POUR.bank} or more: his beat is read from the bank, and nobody waits in it)`);
+      if (up < POUR.high[0] || up > POUR.high[1]) out.push(`${at}: his bough is ${up} px over the road (${POUR.high[0]} to ${POUR.high[1]})`);
+      const bough = boughSpan(b), mid = world.find((q) => q.id !== tr.body && q.id !== tr.seatId && q.id !== tr.rail!.plank && q.x < bough.x1 && q.x + q.width > bough.x0 && q.y > b.perch - 110 && q.y < b.y - 1);
+      if (mid) out.push(`${at}: the platform at ${mid.x},${mid.y} is where he stands or in the way of his pour`);
+      if (pourers.some((q) => q !== b && q.rail && Math.abs(q.y - b.y) < 1 && Math.abs(q.x0 - b.x0) < RAIL_POUR.apart)) out.push(`${at}: another butler within ${RAIL_POUR.apart} px (he could not get up between them)`);
+      continue;
+    }
     const at = `the pouring butler at ${b.x0}..${b.x1}`;
     if (b.x1 - b.x0 < POUR.min) out.push(`${at}: his range is ${b.x1 - b.x0} px, shorter than ${POUR.min} (he could not be late)`);
     // (the side Pokey comes from: room to wait; the far side: room to stand clear, a ledge may stand there)

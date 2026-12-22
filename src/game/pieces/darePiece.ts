@@ -151,6 +151,17 @@ export class DarePiece implements StagePiece {
     });
   }
 
+  /** is the post at (x, floor) still a rest for a miss in the rooms that share its door (w5Rooms.ts SharedDoorRow)? A bud is, this once */
+  rest(x: number, floor: number, h: PieceHost): boolean {
+    const i = this.laid.posts.findIndex((p) => p.x === x && Math.abs(p.y - floor) < 1), s = this.posts[i];
+    if (s?.phase === 'bud') {
+      this.posts[i] = { ...s, phase: 'bare' };
+      h.savePlace?.(this.laid.posts[i].x, this.laid.posts[i].y, 'shut');
+      return true;
+    }
+    return s?.phase !== 'bare';
+  }
+
   /** ROOM-RESTART: every pot inside the box back to its start, its clock at 0. A post is never undone by a room */
   restartRoom(box: { x0: number; x1: number; y0: number; y1: number }, _t: number): void {
     this.laid.steams.forEach((s, i) => {

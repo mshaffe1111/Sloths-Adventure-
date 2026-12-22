@@ -438,6 +438,28 @@ test("5-83: whenever he arrives (26 arrivals over its whole round, both settings
   setDifficulty('normal');
 });
 
+test('5-83: seen from a bough over or under it (a tree, 5-7) he has not met it yet: its round goes on; the moment he is on its floor, parked, out it comes (ENG-W5T)', () => {
+  const sim = toy('normal');
+  // (the second one: its stretch is short enough that he stands before it with its home in view)
+  const tr = w5Of(sim).trolleys![1], st = () => w5Run(sim).trolleyView[1].st, x = tr.x0 - 90;
+  assert.ok(trolleyHomeX(tr) + TROLLEY.w / 2 - x < TROLLEY.meet);
+  // (held 220 px over its floor (under it the toy is solid ground), in view, over its whole round and till it has just parked again)
+  let homeAgain = false;
+  for (let i = 0; i < 30 * 40 && !homeAgain; i++) {
+    const was = st().phase;
+    Object.assign(sim.p, { x, y: tr.y - 220, vx: 0, vy: 0, grounded: false });
+    sim.frame();
+    homeAgain = was === 'roll' && st().phase === 'home';
+  }
+  assert.ok(homeAgain, 'it went its round and parked');
+  assert.ok(!st().met, 'he has not met it from there');
+  sim.stand(x, tr.y);
+  let i = 0;
+  for (; i < 60 && st().phase === 'home'; i++) sim.frame();
+  assert.ok(i <= 2, `on its floor, out it comes at once (${(i / 30).toFixed(2)} s)`);
+  assert.ok(st().met);
+});
+
 test('5-83: the toy row is where the harness says', () => {
   const sim = toy('normal');
   const trs = w5Of(sim).trolleys!;
