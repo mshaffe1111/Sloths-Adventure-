@@ -36,7 +36,8 @@ w5RudeLay.ts). Never change a piece's numbers for one level. World px; `floor` i
 - **A line that waits on a piece**: `says: [{ x, text, on: 'rude:whip' }]` (a named tug, cup or flower; `rude:note`). For "Sorry! Not sorry." and "No tea. Thank you."
 - **The tree with three ways** needs no new piece: `nets`, `climbs` and thin `floors`. Copy `TREE_ROW` / `treeToyLayout` (`src/game/direct/rudeHarness.ts`): net, vine and first
   bough within 435 px, so all three show on one upright screen (about 440 px). The config must say `travel: 'up'`, or a wall stops him 35 px past the shrine. Each way
-  ends ON the deck. **A road bough that stands over a sag or a step of more than 14 px is 50 deep or more** (the join's walk-under check). **A crumbling bough is never the only way** (it grows back only after 30 s and only off his screen; on a tree a miss is no respawn). A net hung over a break:
+  ends ON the deck. **Mind the join's walk-under check**: he must not be able to walk in under a higher bough
+  and fall far. A wide road bough: 50 deep or more. A small one: never deep (it is painted as a floating stump), let the stair fold back so a slip lands on the bough below, as `TREE_ROW` does. **A crumbling bough is never the only way** (it grows back only after 30 s and only off his screen; on a tree a miss is no respawn). A net hung over a break:
   the far floor at least 58 under its top. Storeys may fold back: the bots read the way off your nets, climbs and floors (`tools/inspect/treePlan.ts`): also
   a vine hung 10 to 125 px past a broken end, a pot's steam, leaf pads. Keep one net AND vine between the same two floors, or the bots do not read it as a tree. A net's top 70 over its deck, its side at the deck's end. **Never boughs over a net**: a jump there grabs the net.
 
@@ -107,6 +108,7 @@ is trunks end to end, the joins show. 4. The chest is a stretched crate. 5. A fl
 - **My worst miss**: the tree's bots took over every climb that travels up (4-5's nets among them). I had searched for `travel: 'up'` with one spelling and told the join session it was safe. The touched tests
   caught it. Ask the running game which stages a rule meets, never a text search.
 - An import list is not all a change can reach: two reds of mine (`patter`, the art-use list) were found by others because those tests read my files as text or run a tool.
+- A cure that passes the check can still look absurd: my 50 deep boughs were green everywhere and painted as floating stumps. Look before pushing.
 - To stop a program, stop its own id: a sweep by name also killed my new draw check.
 - Red tea is blood to a child's parent. Look at a colour as a stranger would.
 - Save a set of stills only when the shooter says it is done; one old red still went out in a new set.
