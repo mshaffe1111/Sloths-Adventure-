@@ -83,7 +83,8 @@ const SCENES = {
     await at(0, -120); await h.shot('1-prop-pot', state);
     await at(1, -110); await h.shot('2-prop-cup', state);
     await at(2, -140); await h.shot('3-prop-rug', state);
-    await at(0, 0, 50); await h.shot('4-him-on-the-pot', state);
+    // (on the pot's solid span's middle (w5Kit.ts propSpan: its cols 7-39 of 62), not its picture's middle, which is the span's end)
+    await at(0, -8, 50); await h.shot('4-him-on-the-pot', state);
     await at(2, -20, 40);
     await h.key('ArrowRight', 100);
     for (let i = 0; i < 20 && (await h.read(() => window.__engine().w5.softNow.phase)) !== 'held'; i++) await h.step(100);
