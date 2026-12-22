@@ -116,6 +116,10 @@ const TEACH_ROWS: DotLineRow[] = [
   ['w5.stump', '', 'guide', 'info', T.stump, T.stump, null, null, 'stump'],
   ['w5.trolley', '', 'guide', 'info', T.trolley, T.trolley, null, null, 'trolley'],
   ['w5.bloom', '', 'guide', 'info', T.bloom, T.bloom, null, null, 'bloom'],
+  // ── ENG-W5H ──
+  ['w5.moon', '', 'guide', 'info', T.moon, T.moon, null, null, 'moonflower'],
+  ['w5.room', '', 'guide', 'info', T.room, T.room, null, null, 'door'],
+  // ── /ENG-W5H ──
   ['w5.chair', '', 'guide', 'info', T.chair, 'Soft chairs. They keep whoever sits.', null, null, 'soft chair'],
   ['w5.cake', '', 'guide', 'info', T.cake, 'Cakes make you slow!', null, null, 'cake'],
   ['w5.ate', '', 'guide', 'help', T.ate, 'That cake made you slow. Keep sliding.', null, null, 'pokey'],
@@ -145,6 +149,7 @@ export const W5_THING_TIPS: ReadonlySet<string> = new Set([
   // (the soft rule's first line: about the ground, said even to a phone that has slid before; its seat's line is help, always said)
   'w5.soft', 'w5.stump', 'w5.trolley', 'w5.bloom',
   'w5.post', 'w5.warmSteam', 'w5.plant', // [ENG-W5F]
+  'w5.moon', 'w5.room', // ENG-W5H
   'w5.chair', 'w5.cake', 'w5.ate', 'w5.butler', 'w5.pot', 'w5.thread', 'w5.orchid', 'w5.sway', 'w5.cocoon', 'w5.silk', 'w5.spider',
   'hint.5-2.rules', 'hint.5-2.doze', 'hint.5-4.chain',
 ]);

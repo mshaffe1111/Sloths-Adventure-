@@ -1172,6 +1172,12 @@ export interface W5Extras {
   /** the bounce blooms (laid by data: lay.ts Beat.blooms; their bouncy platforms are in the stage), and whether each is over water: the
    *  first over water in view brings Dot's line (W5_TEACH.bloom) */
   blooms?: Array<{ x: number; y: number; wet: boolean }>;
+  // ── ENG-W5H ──
+  /** the moonflowers and their light and shade steps (laid by data: lay.ts Beat.moons; w5Moon.ts) */
+  moons?: import('./w5Moon.ts').Moon[];
+  /** the one-screen rooms, and where every try runs at once (laid by data: lay.ts Beat.rooms, Beat.crowd; w5Rooms.ts) */
+  rooms?: import('./w5Rooms.ts').RoomsRow;
+  // ── /ENG-W5H ──
 }
 
 // ───────────────────────────── 5-5: the rest branch ─────────────────────────────
@@ -1204,6 +1210,11 @@ export const W5_TEACH = {
   bloom: 'A bouncy bloom. Hop on it and it tosses you over.',
   /** the first polite trolley (the lead's words, 12-21; w5Trolley.test.ts holds them verbatim) */
   trolley: 'A polite trolley. Hop over it, or wait on the bark.',
+  // ── ENG-W5H ── (the lead's words, 12-22, direct-58.txt and direct-59.txt)
+  /** the first moonflower in view; the first one-screen room */
+  moon: 'The flower\'s breathing. Walk with it.',
+  room: 'Miss one and it\'s back to its door.',
+  // ── /ENG-W5H ──
   chair: 'Soft chairs. They pull you in as you pass. Slide right on by, and never sit down',
   cake: 'Tiny cakes! They look like treats, but they make you sleepy and slow. Flick up and jump over them',
   ate: 'You ate the cake! Now you\'re sleepy and slow. Keep going, it wears off',
