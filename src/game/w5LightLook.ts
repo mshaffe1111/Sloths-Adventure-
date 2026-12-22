@@ -12,7 +12,7 @@
  */
 import { canvasLost } from './canvasLost.ts';
 import type { LightBackdrop } from './scenery.ts';
-import { LIGHT_KIND, LIGHT_STEM, moodAt, passPart, type LightKind, type LightMood, type LightSource, type LightStop } from './w5LightRow.ts';
+import { LIGHT_KIND, lightStem, moodAt, passPart, risePart, type LightBy, type LightKind, type LightMood, type LightSource, type LightStop } from './w5LightRow.ts';
 import type { W5Mood } from './w5Backdrop.ts';
 import { fillView } from './w5Look.ts';
 
@@ -31,6 +31,12 @@ interface MoodLook {
   /** the colour laid on a painted trunk that stands in this light (a carving's), so it is of one wood with the backdrop's trees there: the
    *  kit's bark is painted in daylight beige (unset: as painted) */
   bark?: string;
+  /** the night laid on the great tree, whose wood is painted violet already (w5NightWood.ts; unset: as painted), and how much moonlit moss
+   *  its thin boughs carry (0 none .. 1) */
+  wood?: string;
+  rim?: number;
+  /** how bright the moon lies along the great tree's top edges (0 none .. 1) */
+  edgeLight?: number;
   /** the mist in an open drop, and the dark it sinks into (w5GapMist.ts; r, g, b) */
   mist: readonly [number, number, number];
   deep: readonly [number, number, number];
@@ -43,19 +49,19 @@ interface MoodLook {
 export const WASH_ON_HIM = 0.1;
 export const MOOD_LOOK: Record<LightMood, MoodLook> = {
   gold: { wash: [[255, 214, 128, 0.1], [255, 190, 120, 0.04], [255, 170, 150, 0.02]], sun: 1, base: 'gold', mist: [232, 198, 184], deep: [46, 28, 22], lights: 0.25 },
-  dusk: { wash: [[255, 170, 120, 0.14], [203, 137, 147, 0.09], [130, 80, 150, 0.16]], sun: 0, base: 'dusk', grade: 'rgba(224, 138, 112, 0.07)', bark: 'rgba(96, 48, 138, 0.5)', mist: [186, 146, 176], deep: [48, 32, 42], lights: 0.6 },
+  dusk: { wash: [[255, 170, 120, 0.14], [203, 137, 147, 0.09], [130, 80, 150, 0.16]], sun: 0, base: 'dusk', grade: 'rgba(224, 138, 112, 0.07)', bark: 'rgba(96, 48, 138, 0.5)', wood: 'rgba(110, 60, 80, 0.4)', mist: [186, 146, 176], deep: [48, 32, 42], lights: 0.6 },
   // the last orange going, plum below it, the lamps already lit
-  lamps: { wash: [[255, 140, 90, 0.1], [130, 60, 120, 0.09], [70, 30, 100, 0.18]], sun: 0, base: 'dusk', grade: 'rgba(60, 20, 70, 0.22)', bark: 'rgba(80, 28, 108, 0.6)', mist: [112, 70, 114], deep: [26, 11, 22], lights: 1 },
+  lamps: { wash: [[255, 140, 90, 0.1], [130, 60, 120, 0.09], [70, 30, 100, 0.18]], sun: 0, base: 'dusk', grade: 'rgba(60, 20, 70, 0.22)', bark: 'rgba(80, 28, 108, 0.6)', wood: 'rgba(90, 40, 70, 0.45)', mist: [112, 70, 114], deep: [26, 11, 22], lights: 1 },
   // under the leaves: warm, dim, hushed
-  hall: { wash: [[255, 190, 120, 0.06], [120, 72, 40, 0.1], [60, 32, 30, 0.14]], sun: 0, base: 'dusk', grade: 'rgba(54, 34, 54, 0.54)', bark: 'rgba(47, 33, 84, 0.55)', mist: [128, 100, 110], deep: [27, 20, 26], lights: 1 },
+  hall: { wash: [[255, 190, 120, 0.06], [120, 72, 40, 0.1], [60, 32, 30, 0.14]], sun: 0, base: 'dusk', grade: 'rgba(54, 34, 54, 0.54)', bark: 'rgba(47, 33, 84, 0.55)', wood: 'rgba(66, 48, 50, 0.5)', mist: [128, 100, 110], deep: [27, 20, 26], lights: 1 },
   // the blue hour
-  evening: { wash: [[90, 120, 220, 0.1], [50, 74, 180, 0.1], [22, 32, 100, 0.28]], sun: 0, base: 'twilight', grade: 'rgba(16, 32, 98, 0.62)', bark: 'rgba(20, 35, 110, 0.55)', mist: [92, 102, 176], deep: [16, 18, 42], lights: 1 },
-  moon: { wash: [[190, 210, 255, 0.08], [110, 130, 220, 0.08], [26, 34, 104, 0.3]], sun: 0, base: 'night', grade: 'rgba(26, 36, 96, 0.12)', bark: 'rgba(20, 40, 150, 0.55)', mist: [58, 82, 130], deep: [11, 16, 36], lights: 1, shafts: 1, snow: 1 },
+  evening: { wash: [[90, 120, 220, 0.1], [50, 74, 180, 0.1], [22, 32, 100, 0.28]], sun: 0, base: 'twilight', grade: 'rgba(16, 32, 98, 0.62)', bark: 'rgba(20, 35, 110, 0.55)', wood: 'rgba(0, 14, 58, 0.45)', rim: 0.85, edgeLight: 0.2, mist: [92, 102, 176], deep: [16, 18, 42], lights: 1 },
+  moon: { wash: [[190, 210, 255, 0.08], [110, 130, 220, 0.08], [26, 34, 104, 0.3]], sun: 0, base: 'night', grade: 'rgba(26, 36, 96, 0.12)', bark: 'rgba(20, 40, 150, 0.55)', wood: 'rgba(0, 26, 104, 0.45)', rim: 0.8, edgeLight: 0.85, mist: [58, 82, 130], deep: [11, 16, 36], lights: 1, shafts: 1, snow: 1 },
   // dark wood, wine and honey
-  candles: { wash: [[255, 190, 120, 0.09], [190, 100, 70, 0.08], [64, 22, 40, 0.15]], sun: 0, base: 'twilight', grade: 'rgba(70, 26, 34, 0.42)', bark: 'rgba(64, 36, 86, 0.5)', mist: [128, 94, 136], deep: [24, 15, 24], lights: 1 },
+  candles: { wash: [[255, 190, 120, 0.09], [190, 100, 70, 0.08], [64, 22, 40, 0.15]], sun: 0, base: 'twilight', grade: 'rgba(70, 26, 34, 0.42)', bark: 'rgba(64, 36, 86, 0.5)', wood: 'rgba(90, 56, 46, 0.5)', mist: [128, 94, 136], deep: [24, 15, 24], lights: 1 },
 };
 
-type Mix = { a: LightMood; b: LightMood; k: number };
+export type Mix = { a: LightMood; b: LightMood; k: number; /** by height (w5LightRow.ts RISE) */ rise?: boolean };
 const mixed = (m: Mix, of: 'lights' | 'shafts' | 'snow'): number => {
   const A = MOOD_LOOK[m.a][of] ?? 0, B = MOOD_LOOK[m.b][of] ?? 0;
   return A + (B - A) * m.k;
@@ -164,7 +170,7 @@ const SHAFTS = [{ at: 0.24, w: 0.24, a: 1 }, { at: 0.56, w: 0.12, a: 0.75 }, { a
 export function drawLightBehind(ctx: CanvasRenderingContext2D, vw: number, vh: number, mix: Mix, t: number): void {
   const { a, b, k } = mix;
   // (the sun goes in the passage's first part, and comes back in its last)
-  const sun = MOOD_LOOK[a].sun * (1 - passPart('sun', k)) + MOOD_LOOK[b].sun * (1 - passPart('sun', 1 - k)), moon = mixed(mix, 'shafts');
+  const sun = MOOD_LOOK[a].sun * (1 - passPart('sun', k)) + MOOD_LOOK[b].sun * (1 - passPart('sun', 1 - k)), moon = mix.rise ? Math.round(mixed({ a, b, k: risePart('shaft', k) }, 'shafts') * WASH_STEPS) / WASH_STEPS : mixed(mix, 'shafts'); // (in steps: a climb would compose it every frame)
   if (sun <= 0.01 && moon <= 0.01) return;
   // (each composed small, then stretched once: the glow and the three beams lie over one another, four soft pictures over the same half screen,
   //  and cost a gold frame a quarter of its drawing. They move a pixel a second: composed again SKY_HZ times a second)
@@ -263,7 +269,7 @@ export function drawLightRow(ctx: CanvasRenderingContext2D, vw: number, vh: numb
 export const barkAt = (row: readonly LightStop[] | undefined, x: number): string | null => (row?.length ? MOOD_LOOK[moodAt(row, x)].bark ?? null : null);
 
 /** the backdrops to hold for the light shown: `pair` is the stop whose set is held, `two` the next one's with it, `s` where the light is */
-export function lightBackdrop(row: readonly LightStop[], pair: number, two: boolean, s: number): LightBackdrop {
+export function lightBackdrop(row: readonly LightStop[], pair: number, two: boolean, s: number, by?: LightBy): LightBackdrop {
   const next = two ? Math.min(pair + 1, row.length - 1) : pair, a = row[pair].mood, b = row[next].mood;
-  return { a: LIGHT_STEM[a], b: LIGHT_STEM[b], k: next > pair ? Math.min(1, Math.max(0, s - pair)) : 0, gradeA: MOOD_LOOK[a].grade, gradeB: MOOD_LOOK[b].grade, xA: pair ? row[pair].x : null, xB: next > pair ? row[next].x : null };
+  return { a: lightStem(a, by), b: lightStem(b, by), k: next > pair ? Math.min(1, Math.max(0, s - pair)) : 0, gradeA: MOOD_LOOK[a].grade, gradeB: MOOD_LOOK[b].grade, xA: pair ? row[pair].x : null, xB: next > pair ? row[next].x : null, ...(by ? { rise: true as const } : {}) };
 }

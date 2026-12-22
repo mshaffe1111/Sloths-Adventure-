@@ -340,8 +340,8 @@ export const UPRIGHT_ZOOM = { k: 1.22, max: 1.4 } as const;
  * on its world's painted plate where it has one (plateData.ts withWorldPlate; sideways only where the plate allows it), through its
  * direction's camera unless the scene moves its own, and upright brought a little closer
  */
-export function directedScene(scene: StoryScene, dir: Pick<Direction, 'camera'>, wide: boolean): StoryScene {
-  const base = withWorldPlate(scene, wide);
+export function directedScene(scene: StoryScene, dir: Pick<Direction, 'camera'>, wide: boolean, speaker?: string): StoryScene {
+  const base = { ...withWorldPlate(scene, wide), ...(speaker ? { speaks: speaker } : {}) };
   const s = dir.camera ? { ...base, camera: dir.camera } : base;
   if (wide) return s;
   // (only a wide shot is brought in, and no further than UPRIGHT_ZOOM.max: a shot already close, brought in again, cut the one not

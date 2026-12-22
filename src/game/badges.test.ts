@@ -174,9 +174,8 @@ test('naturalist needs all 18 journal creatures: the 11 predators and the 7 met 
   const capuchin = ROAD_STAGES.capuchin[0];
   assert.ok(capuchin, 'a stage meets the capuchin');
   for (const id of ['2-9', '3-1', capuchin, '4-6', '5-2', '5-4']) s = recordStage(s, stage({ id }));
-  // (the Butler is 5-M's alone since the new 5-2: DIRECT-52, 12-22)
-  assert.deepEqual(nat.progress!({ store: s, ...base }), { have: 15, need: 18 });
-  assert.ok(!has({ store: s, ...base }, 'naturalist'), 'Pell, the soldiers and the Butler are still to meet');
+  assert.deepEqual(nat.progress!({ store: s, ...base }), { have: 16, need: 18 });
+  assert.ok(!has({ store: s, ...base }, 'naturalist'), 'Pell and the soldiers are still to meet');
   assert.ok(!recordStage(s, stage({ id: '5-M', win: false })).seen.includes('pell'), 'a lost stage meets nobody');
   s = recordStage(s, stage({ id: '5-M' }));
   for (const r of ['royal_guard', 'glowworms', 'capuchin', 'butler', 'seamstress', 'soldier', 'pell']) assert.ok(s.seen.includes(r), r);

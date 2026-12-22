@@ -1,2 +1,0 @@
-normal laid 15799 ok true []
-easy laid 15799 ok true []

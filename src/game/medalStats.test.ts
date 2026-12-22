@@ -5,24 +5,24 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { RealPlay } from './realPlay.ts';
-import { softChair, w5Live, w5Where } from './w5FindHarness.ts';
+import { softChair, w5Where } from './w5FindHarness.ts';
+import { G } from './protoStage.ts';
 import { BUTLER, SOFT, type W5Extras } from './w5Kit.ts';
 import type { StageStats } from './badges.ts';
 
 const w5Of = (sim: RealPlay) => (sim.stage as unknown as { proto: { w5: W5Extras } }).proto.w5;
 const stats = (sim: RealPlay, win = true) => (sim.e as unknown as { buildStats(win: boolean, stars: number): StageStats }).buildStats(win, 3);
 
-test("a tray punched away counts as a cake avoided, and on a clear so does every cake left uneaten", () => {
-  const at = w5Live('a Butler and a cake left on the way', (q) => !!q.butlers?.length && !!q.cakes?.length);
-  const sim = new RealPlay(at.id, at.seed);
+test("5-2: a tray punched away counts as a cake avoided, and on a clear so does every cake left uneaten", () => {
+  const sim = new RealPlay('5-2', 1);
   const cakes = w5Of(sim).cakes?.length ?? 0;
   assert.ok(cakes > 0);
   assert.equal(stats(sim, false).cakesAvoided, 0, 'nothing avoided yet on a stage lost at once');
   const b = w5Of(sim).butlers![0];
-  sim.stand(b.x - 120, b.y);
+  sim.stand(b.x - 120, G);
   sim.p.facing = 1;
   for (let i = 0; i < Math.ceil(BUTLER.tell * 30) + 3; i++) sim.frame();
-  sim.stand(b.x - 80, b.y);
+  sim.stand(b.x - 80, G);
   sim.p.facing = 1;
   const st = () => sim.e.w5.butlers[0] as { phase: string };
   for (let i = 0; i < 12 && st().phase === 'offer'; i++) sim.frame({ punch: i === 0 });

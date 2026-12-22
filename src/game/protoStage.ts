@@ -34,7 +34,8 @@ import { buildStiltClimb } from './w6Stages.ts';
 import { buildSlideStage } from './w7Slide.ts';
 import { buildLanternRun } from './w8Lantern.ts';
 import { buildAerie } from './w4Stage49.ts';
-import { buildW5Stage } from './w5Stages.ts';
+import { buildW5Stage, W5_HARVEST_SHARE } from './w5Stages.ts';
+import { buildW5Stage54 } from './w5Stage54.ts';
 import type { FruitTree, W4Extras } from './w4Play.ts';
 import type { Waterfall } from './waterfalls.ts';
 import type { Capuchin } from './capuchin.ts';
@@ -54,10 +55,13 @@ import { buildSinkhole, w3Pick } from './w3Sections.ts';
 import { addKitPlatforms, roomBox, type Anchor, type KitExtras, type RoomSpec, type RoomTips } from './puzzleKit.ts';
 
 /** every stage built the new way so far (behind the New stages switch): stage id -> its plan */
-export type StagePlan = '1-1' | '1-9' | '3-2' | '3-3' | '3-4' | '3-5' | '3-6' | '3-7' | '3-8' | '3-9' | '4-1' | '4-2' | '4-3' | '4-4' | '4-5' | '4-6' | '4-7' | '4-8' | '4-9' | '5-1' | '5-2' | '5-3' | '5-4' | '5-5' | '6-8' | '7-4' | '8-4';
-export const HAND_STAGES: Record<string, StagePlan> = { '1-1': '1-1', '3-2': '3-2', '3-3': '3-3', '3-4': '3-4', '3-5': '3-5', '3-6': '3-6', '3-7': '3-7', '3-8': '3-8', '3-9': '3-9', '4-1': '4-1', '4-2': '4-2', '4-3': '4-3', '4-4': '4-4', '4-5': '4-5', '4-6': '4-6', '4-7': '4-7', '4-8': '4-8', '4-9': '4-9', '5-1': '5-1', '5-2': '5-2', '5-3': '5-3', '5-4': '5-4', '6-8': '6-8' };
+export type StagePlan = '1-1' | '1-9' | '3-2' | '3-3' | '3-4' | '3-5' | '3-6' | '3-7' | '3-8' | '3-9' | '4-1' | '4-2' | '4-3' | '4-4' | '4-5' | '4-6' | '4-7' | '4-8' | '4-9' | '5-1' | '5-2' | '5-3' | '5-4' | '5-5' | '5-6' | '5-7' | '5-8' | '5-9' | '6-8' | '7-4' | '8-4';
+export const HAND_STAGES: Record<string, StagePlan> = { '1-1': '1-1', '3-2': '3-2', '3-3': '3-3', '3-4': '3-4', '3-5': '3-5', '3-6': '3-6', '3-7': '3-7', '3-8': '3-8', '3-9': '3-9', '4-1': '4-1', '4-2': '4-2', '4-3': '4-3', '4-4': '4-4', '4-5': '4-5', '4-6': '4-6', '4-7': '4-7', '4-8': '4-8', '4-9': '4-9', '5-1': '5-1', '5-2': '5-2', '5-3': '5-3', '5-4': '5-4', '5-6': '5-6', '6-8': '6-8' };
 // 5-5 Caught in Silk (w5Stages.ts): the cocoons and the pouch scene
 HAND_STAGES['5-5'] = '5-5';
+HAND_STAGES['5-7'] = '5-7'; // (the direct level direct/level57.ts: listed, or the loading screen fetches the old generator's five animals and not World 5's props)
+HAND_STAGES['5-8'] = '5-8'; // (the direct level direct/level58.ts)
+HAND_STAGES['5-9'] = '5-9'; // (the direct level direct/level59.ts, listed for the same reason as 5-7)
 // 7-4 The Way Down (Matt, 2026-10-29: not a climb; the floor crumbles into a slide seen from behind: w7Slide.ts)
 HAND_STAGES['7-4'] = '7-4';
 // 8-4 Lantern Run (Matt, 2026-10-29: the firefly lantern run, sideways through the night canopy: w8Lantern.ts)
@@ -381,13 +385,15 @@ export const STAGE_SECONDS: Record<string, number> = {
   '4-9': 300, // the Aerie: the long climb before the Sky Sovereign
   '4-D': 200, // Dot's netting flight, after 4-5 (dotFlightStage.ts DOT_STAGE_SECONDS)
   '5-1': 150, // the direct level direct/level51.ts: a stroll in the gold afternoon (castBots' quick median)
-  '5-2': 160, // the direct level direct/level52.ts: the polite chairs (castBots' quick median)
-  '5-3': 152, // the direct level direct/level53.ts: a feast at bug size (the grown-up bot's median)
-  '5-4': 155, // the direct level direct/level54.ts: the web's tune (the bots' quick median)
+  '5-2': 200, // don't sit: the threads, the cakes and the Butler
+  '5-3': 175, // closing orchids: a harvest from the orchids' cups as they open and shut, closing sooner as it goes on
+  '5-4': 170, // silk bridges: the first dusk, the silk lines and the sheets (w5Stage54.ts)
   '5-M': 315, // Meeca's stage, the first of World 5: the night camp, five puzzle rooms, the clearing (meecaStage.ts meecaSeconds: 5:00 to 5:30)
   '8-4': 140, // the lantern run (w8Lantern.ts): flower to flower through the night canopy, about 2:20 for a quick player
   '7-4': 141, // the slide (w7Slide.ts slideSeconds): the hall, the crumble, about 110 s down the chute, the chamber
   '5-5': 190, // caught in silk: the cocoons, the pouch scene at the rest branch, the silk line up to the high web
+  '5-6': 185, // the direct level direct/level56.ts: a hushed hall, the tables and the butlers (castBots' quick median)
+  '5-8': 155, // where she stopped: the direct level direct/level58.ts (castBots' quick median)
 };
 export const stageSeconds = (id: string): number => STAGE_SECONDS[id] ?? EXPERT_SECONDS;
 /** 4-8's length (STAGE_SECONDS: about three minutes for a quick player) */
@@ -411,6 +417,8 @@ export function buildProtoStage(config: LevelConfig, seed: number, plan: StagePl
   // (a spec's secret golden seed over a mushroom, mixer/post.ts placeSeed)
   const seedAt = specFor(plan)?.post?.seed;
   if (seedAt) placeSeed(st, seedAt.job);
+  // (5-3's quota is a share of the flowers it holds: of those the petal pass kept)
+  if (plan === '5-3') st.config = { ...st.config, targetCount: Math.round(st.collectibles.filter((c) => c.type === 'flower').length * W5_HARVEST_SHARE) };
   // Worlds 3 and 4, and World 1's rooms: Matt's puzzle sheets set in as dressing (pictures only: artDress.ts)
   const w = config.worldIndex;
   if ((w === 3 || w === 4) && /^[34]-[1-9]$/.test(plan) || (w === 1 && /^1-[47]$/.test(config.id))) {
@@ -524,6 +532,8 @@ function buildPlan(config: LevelConfig, seed: number, plan: StagePlan, easy = fa
   if (plan === '7-4') return buildSlideStage(config, seed);
   if (plan === '8-4') return buildLanternRun(config, seed);
   if (plan === '4-9') return buildAerie(config, seed);
+  if (plan === '5-2' || plan === '5-3') return buildW5Stage(config, seed, plan);
+  if (plan === '5-4') return buildW5Stage54(config, seed);
   if (plan === '5-5') return buildW5Stage(config, seed, plan);
   if (plan === '6-8') return buildStiltClimb(config, seed);
   const R = stream(seed);

@@ -1,4 +1,0 @@
-seedlist: no listed stage "5-4" (src/game/gen2/listed.ts)
-exit 2 ()
-seedlist: no listed stage "5-4" (src/game/gen2/listed.ts)
-exit 2 (--easy)

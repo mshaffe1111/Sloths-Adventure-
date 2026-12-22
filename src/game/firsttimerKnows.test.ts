@@ -1,6 +1,6 @@
 /**
  * WHAT A BOT KNOWS AS A STAGE BEGINS (tools/inspect/firsttimer.ts taughtBefore; ENG-BOTS2 12-22, on the lead's order). From World 5 on he
- * brings the jumps the worlds before his taught; in Worlds 1 to 4 he brings his own world's lines only, exactly the lists of 12-22 below, for
+ * brings the jumps and the leaf the worlds before his taught; in Worlds 1 to 4 he brings his own world's lines only, exactly the lists of 12-22 below, for
  * those runs are calibrated to the testers and none may move.
  */
 import './headlessDom.ts';
@@ -23,11 +23,11 @@ const FROM: Record<string, string> = {
   '4-5': 'glide,grab',
 };
 
-test('from 5-1 on he knows the double jump the earlier worlds taught, whatever words World 5 uses; the leaf only from a line of World 5 (till he opens it only where he must)', () => {
+test('from 5-1 on he knows the double jump and the leaf the earlier worlds taught, whatever words World 5 uses', () => {
   for (const s of ['normal', 'easy'] as const) for (let n = 1; n <= 9; n++) {
     const has = taughtBefore(`5-${n}`, s);
-    for (const m of ['double', 'jump']) assert.ok(has.includes(m), `5-${n} ${s}: no ${m} (${has.join(', ')})`);
-    if (n === 1) assert.deepEqual(has, ['double', 'jump']);
+    for (const m of ['double', 'glide', 'jump']) assert.ok(has.includes(m), `5-${n} ${s}: no ${m} (${has.join(', ')})`);
+    if (n === 1) assert.deepEqual(has, ['double', 'glide', 'jump']);
   }
 });
 
