@@ -149,3 +149,6 @@ touches; that run is never the part cut. - A frame result is its ratio, the bar 
 - 9:09 PM: ENG-VAULT (t-eng-bots2 54fd4d4a4): before and after strips ACCEPTED by the lead, 24 of 24 own tests, door and respawn end the hold. CORRECTED BY
   THE LANE: the common way in (walking back from under the ledge) is possible at 56 of 150 one-sided climbs on Normal, nearly all in Worlds 1 to 3
   (1-5 23 of 23, 1-4 13 of 19, 3-1 7 of 11, 2-6 5 of 5, 3-7 3 of 7), 4-9 only 1 of 7; not seen on a real child. The bots' sweep now starts there.
+- 9:16 PM: ENG-W5B FINAL, STOPPED (8b4c8a2d0, code db9332a54). REPORT read by the lead: its "For the level builder" covers all nine pieces. 5-1's PIECES ARE
+  FROZEN. INCOMPLETE: its touched run, 169 of 571 files finished, 0 failed; the 402 unreached are named in logs/touched-unreached-db9332a54.txt and
+  run when 5-1's base is joined. Before World 5 goes toward main: Pokey's painted sleepy frames (step 1B). Next for the lead: 5-1's level brief.
