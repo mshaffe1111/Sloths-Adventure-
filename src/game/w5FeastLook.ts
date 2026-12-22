@@ -130,8 +130,6 @@ function drawCoats(ctx: CanvasRenderingContext2D, f: FeastPlay, v: FeastView) {
     }
   }
 }
-<<<<<<< HEAD
-=======
 /**
  * A hollow's back wall, in shadow: what stands far off is never seen through a hole in the table. Drawn with the far things, BEFORE the engine's own
  * ground: a wall is behind everything in its hollow, a bough he stands on first of all (laid with the cloths it was painted over 5-3's boughs,
@@ -150,7 +148,6 @@ function layWalls(ctx: CanvasRenderingContext2D, f: FeastPlay, v: FeastView): vo
   }
 }
 
->>>>>>> f1529bcc23e1d38cc98f9ad203e58922347d5630
 /** the ground the feast lays: tablecloth, cake, and the icing slopes (before every other piece) */
 export function drawFeastGround(ctx: CanvasRenderingContext2D, f: FeastPlay, v: FeastView): void { enlarging(ctx, () => layGround(ctx, f, v)); }
 function layGround(ctx: CanvasRenderingContext2D, f: FeastPlay, v: FeastView): void {
