@@ -15,7 +15,9 @@ import {
   type GateState, type SoftSpan, type SoftState, type ViewBox, type W5Extras, WOBBLE,
 } from './w5Kit.ts';
 import { propPiece, CARVING_HIGH, cocoonStop, FIREFLY, fireflyAt, HOP_PROP, newTrolley, SHY, SOFT_SINK, stepShy, onRest, seatOpen, seatOut, stepTrolley, STUMP, stumpPetalAt, stumpSpot, TROLLEY, trolleyHomeX, trolleySeat, type HopPropKind, type SwayBloom, type Trolley, type TrolleyState } from './w5Kit.ts';
-import type { ShyState } from './w5Kit.ts'; // ENG-W5T
+import { butlerFaces, pourerFace, type ShyState } from './w5Kit.ts'; // ENG-W5T
+import type { GuideW5 } from './dotGuideView.ts'; // ENG-W5T
+import { drawFigure, warmFigure } from './figuresLook.ts'; // ENG-W5T
 import { WALL_H } from './physics.ts';
 // ── ENG-W5H ──
 import { W5Moon } from './w5Moon.ts';
@@ -238,7 +240,9 @@ export class W5Play {
    * the cocoons' middles and the closing orchids' cups, for Dot's ring (dotGuideView.ts GuideView.w5): made once, a cocoon marked done
    * once it is open. Her orchid tip rang Pokey, not the orchid (QA, 5-3, v198)
    */
-  readonly guideThings: Array<{ kind: 'cocoon' | 'orchid' | 'seamstress'; x: number; y: number; done?: boolean }> = [];
+  readonly guideThings: GuideW5[] = [];
+  /** ENG-W5T: of those, the pouring butlers' faces, in their rows' order */
+  private pourFaces: GuideW5[] = [];
 
   /** 5-3's swaying orchids and their ledges (moved by engine.ts each frame) */
   private readonly swayPlat: Array<{ b: SwayBloom; pl: Platform }> = [];
@@ -266,6 +270,9 @@ export class W5Play {
     for (const o of w5.orchids ?? []) this.guideThings.push({ kind: 'orchid', x: o.x, y: Math.round(o.y + w5Height('orchidOpen', o.w) * 0.4) });
     // (and the Seamstress, her middle: Dot's line about her rings her, QA v200: "saw only a webbed chair and a lace cloth")
     for (const sm of w5.seamstresses ?? []) this.guideThings.push({ kind: 'seamstress', x: sm.x, y: Math.round(sm.y - SEAMSTRESS.h / 2) });
+    // (ENG-W5T: every butler's face: his own line's card points at him, speaker.ts; the pouring ones, last, walk their boughs: step)
+    for (const f of butlerFaces(w5)) this.guideThings.push({ kind: 'butler', ...f });
+    this.pourFaces = this.guideThings.slice(this.guideThings.length - (w5.rude?.pourers?.length ?? 0));
     for (const b of w5.sways ?? []) {
       const pl = platforms.find((q) => q.id === b.platformId);
       if (pl) this.swayPlat.push({ b, pl });
@@ -281,6 +288,7 @@ export class W5Play {
     if (w5.spiders?.length) warmW5Spider();
     if (w5.butlers?.length) warmW5Butler();
     if (w5.seamstresses?.length) warmW5Seamstress();
+    for (const f of w5.figures ?? []) warmFigure(f.name); // ENG-W5T
     this.silks = vines.filter((v) => v.silk);
     this.softPlats = platforms.filter((q) => q.soft);
     this.stumpSpots = (w5.stumps ?? []).map(stumpSpot);
@@ -857,6 +865,7 @@ export class W5Play {
     // ENG-W5G: the rude pieces, last (a pour's sit shows over the soft rule's faces)
     this.rude?.setEasy(!!h.easy);
     const creep = this.rude && this.soft.phase === 'free' ? this.rude.step(dt, h) : 1;
+    if (this.pourFaces.length) this.rude!.view.pourers.forEach((s, i) => Object.assign(this.pourFaces[i], pourerFace(w5.rude!.pourers![i], s.x))); // ENG-W5T
     return { speed: sleepySpeed(this.sleepy) * creep, pull: this.pull };
   }
 
@@ -993,6 +1002,7 @@ export class W5Play {
       // her pose: knitting, her lace spread on the ground before her (she never looks up or casts: ENG-W5A, the lead's ruling 12-21)
       drawSeamstress(ctx, sm.x, sm.y, sm.dir, 'idle', t, 0);
     });
+    for (const f of w5.figures ?? []) if (vis(f.x, 200)) drawFigure(ctx, f, t); // ENG-W5T: scenery, behind him
     for (const tb of w5.tables ?? []) if (vis(tb.x)) drawTeaTable(ctx, tb.x, tb.y, t);
     (w5.chairs ?? []).forEach((c, i) => {
       if (!vis(c.x)) return;
