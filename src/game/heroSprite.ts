@@ -343,7 +343,7 @@ export function drawHeroSprite(ctx: CanvasRenderingContext2D, p: PlayerState, ti
 
   ctx.save();
   ctx.translate(p.x + (p.grounded ? p.drawDx ?? 0 : 0), p.y);
-  if (!polishEnabled() && p.grounded && !p.climbing && !p.isVineSwinging && !p.hanging) {
+  if (!polishEnabled() && p.grounded && !p.climbing && !p.isVineSwinging && !p.hanging && !p.noShadow) {
     const sc = (1 / p.squashY) * (p.ducking ? 1.3 : 1.05) * HERO_SPRITE_SCALE;
     ctx.fillStyle = 'rgba(15,23,42,0.36)';
     ctx.beginPath();
@@ -407,7 +407,7 @@ function drawStandard(ctx: CanvasRenderingContext2D, p: PlayerState, time: numbe
   const k = clipK ?? STD_K;
   ctx.save();
   ctx.translate(p.x + (p.grounded ? p.drawDx ?? 0 : 0), p.y);
-  if (!polishEnabled() && p.grounded && !p.climbing && !p.isVineSwinging && !p.hanging) {
+  if (!polishEnabled() && p.grounded && !p.climbing && !p.isVineSwinging && !p.hanging && !p.noShadow) {
     const sc = (1 / p.squashY) * (p.ducking ? 1.3 : 1.05) * HERO_SPRITE_SCALE;
     ctx.fillStyle = 'rgba(15,23,42,0.36)';
     ctx.beginPath();

@@ -1,0 +1,19 @@
+touched tests vs the union base f4538216, at 4d1af76ad, --test-concurrency=3 (each file its own process)
+not ok 686 - C-03 (5-1, the step watch): stuck help Dot never showed is not counted as given; once she shows it, it is, once
+not ok 687 - C-03 (5-1, the wall watch): stuck help Dot never showed is not counted as given; once she shows it, it is, once
+not ok 1901 - R-165.312: raw seed 1 keeps the roost boa on its roost (flag placer) # TODO R-165.312: the flag placer, an engine job after release 1
+not ok 2106 - the out-and-back toy: the painted underside hangs its roots below the ceiling line (banks and pools), over their own spans only
+not ok 4212 - the breath toy: put back again and again, the breathing row has just risen as he comes to it, at his own pace (FIX-284)
+not ok 4387 - route: down onto ground right under his own, he walks off an open end, never through it, and never through a trunk at the end
+not ok 4388 - route: a jump down past ground in between lands on that ground first
+not ok 4389 - route: a fall deeper than a fall zone allows, inside the zone, is a respawn, never the way down
+not ok 4390 - beats: rotten wood that goes before a run gets across it is a hop; rotten wood that holds a run is walked
+# tests 4390
+# suites 0
+# pass 4380
+# fail 8
+# cancelled 0
+# skipped 0
+# todo 2
+# duration_ms 5566011.328773
+EXIT 1

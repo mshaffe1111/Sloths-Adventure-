@@ -1,0 +1,213 @@
+/**
+ * w5FeastLook — draws the feast (ENG-W5D; w5Feast.ts has its rules and its state): the tablecloth and the cake it runs over, the icing on
+ * its slopes, sugar cubes, cream, the jellies as they squash and swell, the cookies as they crack, crumble and fall, the sleeping beetles
+ * on their breath, the cakes he sniffs, Dot pulling him back, the hanging ribbons, and the things standing far off on the table. Every
+ * picture comes through one lookup (w5FeastArt.ts), so a painted frame drops in by name. Only what is in view is drawn.
+ */
+import { drawDotFrame, warmDot } from './dotSprite.ts';
+import { mossPath, mossY, type MossPath } from './mossSlide.ts';
+import { drawFeast, FEAST_FRAMES, feastArtReady, feastPic, recessShade, type FeastFrame } from './w5FeastArt.ts';
+import { BEETLE, COOKIE, CREAM, CUBE, DROP, FAR, farFoot, HOLD, jellyShape, notchOf, JELLY, RIBBON, SNIFF, type FarKind, type FeastPlay } from './w5Feast.ts';
+
+export interface FeastView { x0: number; x1: number; y0: number; y1: number }
+
+/** the cloth's edge and the cake's icing over a floor: drawn this far over the walk line (px), so his feet are in it, not on its rim */
+const EDGE = { cloth: 5, icing: 7 } as const;
+const FAR_FRAME: Record<FarKind, FeastFrame> = { fork: 'farFork', spoon: 'farSpoon', teapot: 'farTeapot', cup: 'farCup', cakes: 'farCakes' };
+const JELLIES = ['jellyA', 'jellyB', 'jellyC'] as const, CAKES = ['cakeA', 'cakeB', 'cakeC'] as const, CRUMBS = ['crumbA', 'crumbB', 'crumbC'] as const;
+
+const paths = new WeakMap<object, MossPath>();
+const pathOf = (r: { pts: ReadonlyArray<{ x: number; y: number }> }): MossPath => {
+  let m = paths.get(r);
+  if (!m) paths.set(r, (m = mossPath({ pts: r.pts, ends: ['ground', 'ground'] })));
+  return m;
+};
+
+export function warmFeast(): void { feastArtReady(); warmDot(); }
+
+/** a face tiled over a box, from its own corner, cut to the view */
+function face(ctx: CanvasRenderingContext2D, n: 'clothFace' | 'icingBody', ox: number, oy: number, x0: number, x1: number, y0: number, y1: number) {
+  const [w, h] = FEAST_FRAMES[n];
+  for (let i = Math.floor((x0 - ox) / w); ox + i * w < x1; i++) for (let j = Math.max(0, Math.floor((y0 - oy) / h)); oy + j * h < y1; j++) {
+    const a = Math.max(x0, ox + i * w), b = Math.min(x1, ox + (i + 1) * w), c = Math.max(y0, oy + j * h), d = Math.min(y1, oy + (j + 1) * h);
+    if (b > a && d > c) drawFeast(ctx, n, a, c, b - a, d - c, { u0: (a - ox) / w - i, u1: (b - ox) / w - i, v0: (c - oy) / h - j, v1: (d - oy) / h - j });
+  }
+}
+/** a band tiled along a floor's top, cut to x0..x1 */
+function band(ctx: CanvasRenderingContext2D, n: 'clothTop' | 'icingTop', ox: number, y: number, x0: number, x1: number, h: number) {
+  const w = FEAST_FRAMES[n][0];
+  for (let i = Math.floor((x0 - ox) / w); ox + i * w < x1; i++) {
+    const a = Math.max(x0, ox + i * w), b = Math.min(x1, ox + (i + 1) * w);
+    if (b > a) drawFeast(ctx, n, a, y, b - a, h, { u0: (a - ox) / w - i, u1: (b - ox) / w - i });
+  }
+}
+
+/** THE FAR TABLE: behind the whole stage, slow (FAR.par), solid and sunk toward the sky's colour (the picture's own: w5FeastArt.ts), so nobody jumps at it */
+export function drawFeastFar(ctx: CanvasRenderingContext2D, f: FeastPlay, v: FeastView): void {
+  const cx = (v.x0 + v.x1) / 2;
+  for (const t of f.row.far) {
+    const n = FAR_FRAME[t.kind], [fw, fh] = FEAST_FRAMES[n], w = (t.h * fw) / fh, x = cx + (t.x - cx) * FAR.par;
+    if (x + w / 2 < v.x0 || x - w / 2 > v.x1) continue;
+    drawFeast(ctx, n, x - w / 2, farFoot(f.row, x, w, t.y) - t.h, w, t.h, { flip: !!t.flip });
+  }
+}
+
+/** the ground the feast lays: tablecloth, cake, and the icing slopes (before every other piece) */
+export function drawFeastGround(ctx: CanvasRenderingContext2D, f: FeastPlay, v: FeastView): void {
+  for (const c of f.row.cloths) {
+    const x0 = Math.max(c.x0, v.x0), x1 = Math.min(c.x1, v.x1);
+    if (x1 <= x0) continue;
+    // (a notch's back wall, in shadow: what stands far off is never seen through a hole in the table)
+    const wall = notchOf(c, f.row.cloths);
+    if (wall && wall.top < v.y1) {
+      const y0 = Math.max(wall.top, v.y0), y1 = Math.min(c.y, v.y1);
+      face(ctx, wall.cake ? 'icingBody' : 'clothFace', wall.cake ? 0 : c.x0, wall.cake ? 0 : wall.top, x0, x1, y0, y1);
+      // (its shade falls from the lip down over the whole recess, whatever part of it is in view)
+      const sh = recessShade(), H = c.y - wall.top, W = c.x1 - c.x0;
+      if (sh && y1 > y0) ctx.drawImage(sh, ((x0 - c.x0) / W) * sh.width, ((y0 - wall.top) / H) * sh.height, ((x1 - x0) / W) * sh.width, ((y1 - y0) / H) * sh.height, x0, y0, x1 - x0, y1 - y0);
+    }
+    if (c.y > v.y1) continue;
+    const n = c.cake ? 'icingTop' : 'clothTop', up = c.cake ? EDGE.icing : EDGE.cloth;
+    // (cake lies in one set of layers the whole stage over, so a cliff and the slope off it are one cake)
+    face(ctx, c.cake ? 'icingBody' : 'clothFace', c.cake ? 0 : c.x0, c.cake ? 0 : c.y, x0, x1, Math.max(c.y, v.y0), Math.min(c.bottom, v.y1));
+    band(ctx, n, c.x0, c.y - up, x0, x1, FEAST_FRAMES[n][1]);
+  }
+  for (const r of f.row.icing) {
+    const m = pathOf(r), x0 = Math.max(m.x0, v.x0), x1 = Math.min(m.x1, v.x1);
+    if (x1 <= x0) continue;
+    // (the cake under it, clipped to the slope)
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(x0, v.y1);
+    let top = Infinity;
+    for (let x = x0; ; x = Math.min(x1, x + 24)) { const y = mossY(m, x); top = Math.min(top, y); ctx.lineTo(x, y + 2); if (x >= x1) break; }
+    ctx.lineTo(x1, v.y1);
+    ctx.closePath();
+    ctx.clip();
+    face(ctx, 'icingBody', 0, 0, x0, x1, Math.max(top, v.y0), v.y1);
+    ctx.restore();
+    // (its icing, a slice at a time, each sheared to the slope across it)
+    const [w, h] = FEAST_FRAMES.icingTop, S = 48;
+    for (let i = Math.floor((x0 - m.x0) / S); m.x0 + i * S < x1; i++) {
+      const a = m.x0 + i * S, b = Math.min(a + S, m.x1), ya = mossY(m, a), k = (mossY(m, b) - ya) / (b - a), u = (((i * S) % w) + w) % w;
+      ctx.save();
+      ctx.transform(1, k, 0, 1, a, ya - EDGE.icing);
+      drawFeast(ctx, 'icingTop', 0, 0, b - a + 0.5, h, { u0: u / w, u1: Math.min(1, (u + b - a) / w) });
+      ctx.restore();
+    }
+  }
+}
+
+/** a picture `w` x `h`, its foot's middle at (x, foot), stretched sx, sy about its foot and turned `rot` about it */
+function stood(ctx: CanvasRenderingContext2D, n: FeastFrame, x: number, foot: number, w: number, h: number, o: { sx?: number; sy?: number; rot?: number; flip?: boolean } = {}) {
+  const W = w * (o.sx ?? 1), H = h * (o.sy ?? 1);
+  if (!o.rot) { drawFeast(ctx, n, x - W / 2, foot - H, W, H, { flip: o.flip }); return; }
+  ctx.save();
+  ctx.translate(x, foot);
+  ctx.rotate(o.rot);
+  drawFeast(ctx, n, -W / 2, -H, W, H, { flip: o.flip });
+  ctx.restore();
+}
+
+/** a cookie: whole; cracked where he stands, then through, shaking, its crumbs falling; broken, its two halves drop away */
+function drawCookie(ctx: CanvasRenderingContext2D, c: { x: number; y: number }, k: { crack: number; broke: number }, timer: number | undefined, broken: boolean, t: number, hold: number) {
+  const x0 = c.x - COOKIE.w / 2, y0 = c.y - 5;
+  if (broken) {
+    if (k.broke > 0.9) return;
+    const u = k.broke, fall = 0.5 * 1500 * u * u;
+    for (const d of [-1, 1] as const) {
+      ctx.save();
+      ctx.translate(c.x + d * (COOKIE.w / 4 + 26 * u), c.y + 14 + fall);
+      ctx.rotate(d * u * 1.6);
+      drawFeast(ctx, 'cookieCrack2', -COOKIE.w / 4, -19, COOKIE.w / 2, COOKIE.h, { u0: d < 0 ? 0 : 0.5, u1: d < 0 ? 0.5 : 1, alpha: Math.max(0, 1 - u / 0.9) });
+      ctx.restore();
+    }
+    return;
+  }
+  const on = timer !== undefined, u = on ? 1 - timer / hold : 0;
+  const shake = on ? Math.sin(t * 52) * (0.6 + 1.8 * u) : 0;
+  const n = !on ? 'cookie' : u < COOKIE.second ? 'cookieCrack1' : 'cookieCrack2';
+  if (!on || feastPic(n)?.painted) drawFeast(ctx, n, x0 + shake, y0 + u * 3, COOKIE.w, COOKIE.h);
+  else {
+    // (a stand-in has no painted cracks: it splits where he stands, its two pieces sagging apart, so it reads by its shape alone)
+    const cut = Number.isNaN(k.crack) ? 0 : k.crack, share = 0.5 + cut / COOKIE.w, open = 2 + 7 * u;
+    for (const d of [-1, 1] as const) {
+      const w = d < 0 ? share * COOKIE.w : (1 - share) * COOKIE.w;
+      ctx.save();
+      ctx.translate(d < 0 ? x0 : x0 + COOKIE.w, y0 + 16);
+      ctx.rotate(-d * (0.03 + 0.1 * u));
+      drawFeast(ctx, n, d < 0 ? shake : -w + open, -16, w - open, COOKIE.h, { u0: d < 0 ? 0 : share + open / COOKIE.w, u1: d < 0 ? share - open / COOKIE.w : 1 });
+      ctx.restore();
+    }
+  }
+  if (!on || Number.isNaN(k.crack)) return;
+  for (let i = 0; i < 5; i++) {
+    // (each crumb falls from the crack over and over, each on its own beat)
+    const p = (u * 2.6 + i * 0.37) % 1;
+    if (u * 2.6 < i * 0.3) continue;
+    const s = 8 + (i % 3) * 3;
+    drawFeast(ctx, CRUMBS[i % 3], c.x + k.crack + (i - 2) * 9 - s / 2, c.y + 26 + 130 * p * p, s, s, { alpha: 1 - p * 0.7 });
+  }
+}
+
+/** everything he may stand on or bump, behind him */
+export function drawFeastBack(ctx: CanvasRenderingContext2D, f: FeastPlay, v: FeastView): void {
+  const vis = (x: number, pad: number) => x > v.x0 - pad && x < v.x1 + pad;
+  const { row: R, st } = f, t = st.t;
+  for (const r of R.ribbons) {
+    if (!vis(r.x, 60)) continue;
+    const [mw, mh] = FEAST_FRAMES.ribbonMid, [tw, th] = FEAST_FRAMES.ribbonTail, [bw, bh] = FEAST_FRAMES.ribbonBow, end = r.bottom - th * 0.6;
+    for (let y = r.top + mh * Math.max(0, Math.floor((v.y0 - r.top) / mh)); y < Math.min(end, v.y1); y += mh) {
+      const h = Math.min(mh, end - y);
+      drawFeast(ctx, 'ribbonMid', r.x - RIBBON.w / 2 + Math.sin(t * 1.1 + y * 0.01) * 1.5, y, mw, h, { v1: h / mh });
+    }
+    drawFeast(ctx, 'ribbonTail', r.x - tw / 2, end, tw, th);
+    drawFeast(ctx, 'ribbonBow', r.x - bw / 2, r.top - bh * 0.7, bw, bh);
+  }
+  for (const c of R.cream) {
+    if (c.x1 < v.x0 || c.x0 > v.x1) continue;
+    const n = Math.max(1, Math.round((c.x1 - c.x0) / FEAST_FRAMES.cream[0])), w = (c.x1 - c.x0) / n;
+    for (let i = 0; i < n; i++) drawFeast(ctx, 'cream', c.x0 + i * w - 4, c.y + CREAM.sink - CREAM.h, w + 8, CREAM.h, { flip: i % 2 === 1 });
+  }
+  for (const c of R.cubes) if (vis(c.x, 60)) for (let k = 0; k < c.n; k++) {
+    drawFeast(ctx, (Math.round(c.x / 60) + k) % 2 ? 'cubeB' : 'cubeA', c.x - CUBE.w / 2 - 1, c.y - (k + 1) * CUBE.h - 1, CUBE.w + 2, CUBE.h + 3);
+  }
+  R.bridges.forEach((b, bi) => {
+    for (let i = 0; i < b.n; i++) {
+      const x = b.x0 + i * (JELLY.w + b.gap) + JELLY.w / 2;
+      if (vis(x, 90)) stood(ctx, JELLIES[(i + bi) % 3], x, b.foot + 2, JELLY.w + 6, JELLY.h + 4, jellyShape(st.jellies[bi][i], t + i * 0.7));
+    }
+  });
+  R.drops.forEach((d, i) => {
+    const x = (d.x0 + d.x1) / 2, w = Math.abs(d.x1 - d.x0);
+    if (vis(x, w)) stood(ctx, 'jellyBig', x, d.foot + 2, w + 2, DROP.h + 4, { ...jellyShape(st.big[i], t, f.heaving(i) ? 1 : 0), sx: 1 });
+  });
+  R.cookies.forEach((c, i) => {
+    const q = f.plat(c.id);
+    if (q && vis(c.x, 120)) drawCookie(ctx, c, st.cookies[i], q.fragileTimer, !!q.broken, t, q.creak ?? HOLD);
+  });
+  R.beetles.forEach((b, i) => {
+    if (!vis(b.x, 90)) return;
+    // (it swells with the breath its shell rises on; the bubble grows and shrinks with it)
+    const u = Math.sin((st.breath[i] * 2 * Math.PI) / BEETLE.period);
+    stood(ctx, u > 0 ? 'beetleB' : 'beetleA', b.x, b.y + 3, BEETLE.w, BEETLE.h + BEETLE.amp * u, { flip: !!b.flip });
+  });
+  const sn = f.sniffing;
+  for (const s of R.sniffs) {
+    if (!vis(s.x, 60)) continue;
+    // (bumped, it jiggles)
+    const j = sn?.cake === s ? Math.exp(-sn.t * 6) * Math.sin(sn.t * 38) * 0.06 : 0;
+    const [w, h] = FEAST_FRAMES[CAKES[s.take]];
+    stood(ctx, CAKES[s.take], s.x, s.y + 3, w, h, { sx: 1 + j, sy: 1 - j });
+  }
+}
+
+/** DOT TUGS HIM BACK, over him (her own painted frames, a stand-in for the painted tug): she darts to his back as he leans in, takes hold
+ *  and pulls away from the cake, leaning right back */
+export function drawFeastFront(ctx: CanvasRenderingContext2D, f: FeastPlay, hero: { x: number; y: number } | null): void {
+  const sn = f.sniffing;
+  if (!sn || !hero || sn.t <= 0.2) return;
+  const inn = Math.min(1, (sn.t - 0.2) / 0.25), pull = sn.tug > 0 ? 1 : 0;
+  const x = hero.x - sn.dir * (SNIFF.at + 34 * (1 - inn) + 6 * Math.sin(sn.t * 26) * pull), y = hero.y - 58 - 30 * (1 - inn);
+  drawDotFrame(ctx, pull ? 'yelp' : 'flinch', x, y, SNIFF.dot, sn.dir, -0.4 * pull);
+}

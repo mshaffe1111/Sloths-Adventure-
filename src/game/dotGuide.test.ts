@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { GUIDE, GuideQueue, classifyLine, readMs, wordCount, type GuideLine, type MoveId } from './dotGuide.ts';
+import { FADE_K, GUIDE, GuideQueue, TIPS_GAP_MS, classifyLine, readMs, wordCount, type GuideLine, type MoveId } from './dotGuide.ts';
+import { engineGuideLine } from './dotLines.ts';
+import { W5_TEACH } from './w5Kit.ts';
 import { StruggleWatch, STRUGGLE, STRUGGLE_LINES, MoveWatch, inDanger } from './dotGuideWatch.ts';
 import { helpAllows } from './dotGuideHelp.ts';
 import { emptyGuideView } from './dotGuideView.ts';
@@ -305,6 +307,9 @@ test('what an engine line is: the locked exit is must-know, warnings are urgent,
   assert.equal(classifyLine('The water is rising! Free them and get back to the bank!').kind, 'must');
   assert.equal(classifyLine('Collect 14 petals to open the sanctuary').kind, 'goal');
   assert.equal(classifyLine('It saw you! Get into a bush before its shadow reaches you').kind, 'danger');
+  // (5-2's words for the double: its card closes when he does it; a vine's "jump again to let go" is no double)
+  assert.equal(classifyLine('This one takes two. Jump, and jump again.').move, 'double');
+  assert.equal(classifyLine('Jump into the vine to grab it, jump again to let go').move, 'grab');
   const t = (s: string) => classifyLine(s);
   assert.deepEqual([t('Flick up into the vine to grab it').move, t('Flick up into the vine to grab it').topic], ['grab', 'vine']);
   assert.equal(t('Flick up again as you swing forward').move, 'leap');
@@ -384,6 +389,59 @@ test('struggle: stuck is back and forth with no progress, never a clock (DOT-11)
   const s3 = new StruggleWatch();
   s3.restart(100, 2000);
   for (let t = 0; t < 40000; t += 100) assert.equal(s3.step(100, 100, 2000 - t / 40), null);
+});
+
+// (DIRECT-54, 12-22: "This way, Pokey! Try over here." while he crossed 5-4's tower the right way: it goes back left, and he had been further right and higher)
+test('struggle: a new flag is progress, whichever way the level goes to it; one who is stuck gets her within the same seconds, after a flag as before one', () => {
+  /** back and forth over `wide` px from x until she speaks (s); null: she never did in 5 minutes */
+  const stuckFor = (s: StruggleWatch, x: number, y: number, flags: number, wide = 200): number | null => {
+    for (let t = 0, at = 0, d = 1; t < 300; t += 1 / 30) {
+      at += (d * 200) / 30;
+      if (at > wide || at < 0) d = at > 0 ? -1 : 1;
+      if (s.step(1000 / 30, x + at, y, flags)) return t;
+    }
+    return null;
+  };
+  // the tower: up it he has been further right (13,000) and higher (300) already; each of its rounds goes left and back, a flag at each
+  const tower = (tell: boolean) => {
+    const s = new StruggleWatch();
+    s.restart(13000, 300);
+    let said = 0;
+    for (let round = 0; round < 6; round++) for (let k = 0; k < 4; k++) for (let i = 0; i < 60; i++) if (s.step(1000 / 30, 12600 - round * 60 + (k % 2 ? 200 - i * 3.3 : i * 3.3), 900 - round * 90, tell ? round : 0)) said++;
+    return said;
+  };
+  assert.equal(tower(true), 0);
+  assert.ok(tower(false) > 0, 'planted, the flags not told: she speaks');
+  const before = stuckFor(new StruggleWatch(), 1000, 500, 0)!;
+  const s = new StruggleWatch();
+  s.restart(5000, 100);
+  s.step(1000 / 30, 1000, 500, 3);
+  const after = stuckFor(s, 1000, 500, 3)!;
+  assert.ok(before > 0 && Math.abs(after - before) < 0.2, `${before.toFixed(1)} s, after a flag ${after.toFixed(1)} s`);
+  // (a flag heard of again is no news, and fewer of them, a run begun again, is none either)
+  const w = new StruggleWatch();
+  w.step(1000 / 30, 1000, 500, 4);
+  assert.ok(Math.abs(stuckFor(w, 1000, 500, 4)! - before) < 0.2);
+  assert.ok(Math.abs(stuckFor(w, 1000, 500, 1)! - 45) < 3, 'and never twice within 45 s');
+});
+
+test('struggle: hanging on a liana that swings him to and fro is not going back and forth; planted, not told he swings: she speaks; one who runs to and fro between two swings still gets her', () => {
+  const hang = (told: boolean) => {
+    const s = new StruggleWatch();
+    s.restart(1000, 500);
+    for (let t = 0; t < 60; t += 1 / 30) if (s.step(1000 / 30, 1000 + 170 * Math.sin((t * 2 * Math.PI) / 2.85), 500, 0, told)) return t;
+    return null;
+  };
+  assert.equal(hang(true), null);
+  assert.ok(hang(false)! < 15);
+  const s = new StruggleWatch();
+  s.restart(1200, 500);
+  let got = 0;
+  for (let i = 0; i < 30 * 60 && !got; i++) {
+    const t = i / 30, swinging = t % 12 > 9;
+    if (s.step(1000 / 30, swinging ? 1000 + 150 * Math.sin(t * 2.2) : 1000 + 90 * Math.sin(t * 1.6), 500, 0, swinging)) got = t;
+  }
+  assert.ok(got > 0 && got < 30, `${got.toFixed(1)} s`);
 });
 
 test('struggle: three kicks in a row with nothing in reach is a thumb that meant to run', () => {
@@ -711,4 +769,84 @@ test('(B) a card read in full gives way to a line waiting; alone, it keeps its 3
     assert.ok(next - end[1] <= GUIDE.storyGapMs + 100, `${tag}: ${name} came ${Math.round(next - end[1])} ms after the note went`);
     assert.equal(starts.filter(([k]) => k === n.key).length, 1, `${tag}: the note does not come back`);
   }
+});
+
+// ── the lead, 12-22: a line that comes after its moment has passed is worse than a lost one ──
+test('a line on a moment: waiting its turn it is dropped 4 s after its moment, or once its place is off the screen; the lines of one moment follow each other', () => {
+  const run = (o: { busy?: number; off?: (t: number) => boolean; hold?: number; fade?: number }) => {
+    const q = new GuideQueue(true), said: string[] = [];
+    q.fadeK = o.fade ?? 1;
+    q.readDone = true;
+    let t = 0, last = '';
+    const step = () => {
+      const s = q.tick(t, { danger: false, moveCount: () => 0, px: 0, hold: t < (o.hold ?? 0), offView: () => !!o.off?.(t) });
+      if (s && s.line.key !== last) said.push(`${s.line.key}@${(t / 1000).toFixed(1)}`);
+      last = s?.line.key ?? '';
+      t += 100;
+    };
+    // (a must card up `busy` ms before anything else may start)
+    if (o.busy) { q.push({ key: 'must', text: 'w '.repeat((o.busy - 1500) / 500).trim(), kind: 'must', who: 'Dot', source: 'engine' }, 0); step(); }
+    const m = { id: 'bow', x: 0, y: 0 };
+    q.push({ key: 'one', text: 'It bowed. Why did it bow?', kind: 'story', who: 'Dot', source: 'engine', laid: true, moment: m }, t);
+    q.push({ key: 'two', text: "It knows where we're going.", kind: 'story', who: 'Pokey', source: 'engine', laid: true, moment: m }, t);
+    while (t < 40000) step();
+    return said.map((k) => k.split('@')[0]).filter((k) => k !== 'must');
+  };
+  assert.deepEqual(run({}), ['one', 'two'], 'the second waits the first one\'s whole reading, more than 4 s, and is said');
+  assert.deepEqual(run({ hold: 6000 }), ['one', 'two'], 'where nothing may start its clock stands still');
+  assert.deepEqual(run({ busy: 9000 }), [], 'another card up past 4 s: both are old news');
+  assert.deepEqual(run({ off: () => true }), [], 'its place is off the screen');
+  assert.deepEqual(run({ off: (t) => t > 4000 }), ['one'], 'he has gone on by the time the second could come');
+});
+
+// ── the lead, 12-22, from 5-5: "Watch first. They go in order." stood over the baskets, a screen past the web ──
+test('a lesson about a thing in one place: still waiting once he is past it, or once it has been on the screen and is no more, it is dropped unsaid; the next one teaches it; planted (no place): said late', () => {
+  // (a runner at 285 px/s, the web 400 to 700 ahead, its lesson sent 520 px before it, a card up over it for `busy` s; the view 280 either side)
+  const run = (o: { busy: number; place: boolean; turn?: boolean; seen?: boolean }) => {
+    const q = new GuideQueue(true), said: Array<{ x: number; s: number }> = [], dropped: string[] = [];
+    q.fadeK = FADE_K;
+    q.readDone = true;
+    let x = 0, last = '';
+    const place = { x0: 400, x1: 700, y: 0, key: 'tip:pads' };
+    q.push({ key: 'must', text: 'w '.repeat(o.busy * 2 - 3).trim(), kind: 'must', who: 'Dot', source: 'engine' }, 0);
+    for (let t = 0; t < 30000; t += 33) {
+      if (t === 330) q.push({ key: 'pads', text: 'Watch first. They go in order.', kind: 'info', who: 'Dot', source: 'engine', waitMs: 20000, ...(o.place ? { place } : {}) }, t);
+      x = o.turn && t > 1000 ? Math.max(-900, x - 285 * 0.033) : x + 285 * 0.033;
+      const s = q.tick(t, { danger: false, moveCount: () => 0, px: x, offView: (at) => Math.abs(at.x - x) > 280 });
+      if (s && s.line.key === 'pads' && last !== 'pads') said.push({ x: Math.round(x), s: t / 1000 });
+      last = s?.line.key ?? '';
+      dropped.push(...q.takeDropped().map((l) => l.place?.key ?? l.key));
+    }
+    return { said: said.length, x: said[0]?.x, dropped };
+  };
+  const late = run({ busy: 6, place: false });
+  assert.ok(late.said === 1 && late.x! > 1200, `planted, no place: said ${late.x} px on, past the web`);
+  assert.deepEqual(run({ busy: 6, place: true }), { said: 0, x: undefined, dropped: ['tip:pads'] }, 'dropped unsaid, and handed back as untaught');
+  assert.deepEqual(run({ busy: 6, place: true, turn: true }).said, 0, 'he turned back: it was on the screen and is no more');
+});
+
+// ── DIRECT-51, 12-22: 5-1's trolley was never taught, 1 play in 4 ──
+test('a tip about a thing: two lines just said do not hold it back till it is old news, a third holds the next; and a hop over a gap is not its answer', () => {
+  const thing = (id: string): GuideLine => ({ key: `engine:${id}`, text: 'How polite. Flick up and hop over it.', kind: 'teach', who: 'Dot', source: 'engine', thing: true, mech: id, skill: id });
+  /** on Tips, `n` cards read 4 s apart, then the tip 10 s after the first; `hop`: he jumps on the frame it is sent and twice more: when it came up (s), null never */
+  const when = (n: number, tip: GuideLine, hop: boolean) => {
+    const q = new GuideQueue(true, TIPS_GAP_MS);
+    let jumps = 0, up: number | null = null;
+    for (let t = 0; t < 40000; t += 100) {
+      if (t % 4000 === 0 && t / 4000 < n) q.push({ key: `one${t}`, text: `Line ${t}`, kind: 'info', who: 'Dot', source: 'engine', laid: true, capMs: 2000 }, t);
+      if (t === 14000) { q.push(tip, t); if (hop) jumps++; }
+      if (hop && (t === 14100 || t === 15000)) jumps++;
+      if (q.tick(t, env({ jump: jumps }))?.line.key === tip.key && up === null) up = t / 1000;
+    }
+    return up;
+  };
+  for (const hop of [false, true]) {
+    assert.ok((when(2, thing('trolley'), hop) ?? 99) < 15, `after two lines, ${hop ? 'hopping a gap as it comes' : 'walking'}`);
+    assert.equal(when(3, thing('trolley'), hop), null, 'three lines in 30 s are enough');
+  }
+  const { thing: _t, ...plain } = thing('trolley');
+  assert.equal(when(2, plain, false), null, 'planted, no thing: never said');
+  // (its line asks for no move of the queue, though its words name one: so no jump can answer it)
+  const l = engineGuideLine(W5_TEACH.trolley, '5-1', { dot: true })!;
+  assert.deepEqual([l.key, l.thing, l.move], ['engine:w5.trolley', true, undefined]);
 });

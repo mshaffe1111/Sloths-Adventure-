@@ -125,12 +125,17 @@ export interface StageHint {
    * line, on the story switch on every help setting (engine.ts GuideOpts `who`; dotLines.ts engineGuideLine). Without it a plain line
    * is chatter to Tips, Normal's default, and is dropped there (dotGuideHelp.ts helpAllows; ENG-JETTY's scan). The data says so
    */
-  story?: 'Dot' | 'Pokey';
+  story?: import('./speaker.ts').SayWho;
   /** the wants (ids) the line is about, as its level says (direct/lay.ts Say.about): done, up or waiting, when one is calmed
    *  (GuideLine.about) */
   about?: readonly string[];
   /** it waits for this moment too (engine.ts `moments`: a calmed want's `want:<id>:<part>`, wantPlay.ts wantMoments); its x a floor */
   on?: string;
+  /** said only once he has been this long (s) in its place (x to beforeX, its band), and never once the moment `unless` has come; `spent`: how
+   *  long he has been there this run (waitLine.ts; ENG-W5T) */
+  after?: number;
+  unless?: string;
+  spent?: number;
   /**
    * a stage's WARNING before what costs a life (the pipeline's water line before the first deep river): Dot says it as a must, on every
    * help setting (engine.ts GuideOpts `warn`; dotLines.ts engineGuideLine). Without it the words decide, and "This river's deep. Don't
@@ -376,7 +381,7 @@ export const STAGE_SECONDS: Record<string, number> = {
   '4-8': 180,
   '4-9': 300, // the Aerie: the long climb before the Sky Sovereign
   '4-D': 200, // Dot's netting flight, after 4-5 (dotFlightStage.ts DOT_STAGE_SECONDS)
-  '5-1': 165, // the loveliest place: a sprint through the gold garden, with the table and the first chairs (w5Stages.ts)
+  '5-1': 150, // the direct level direct/level51.ts: a stroll in the gold afternoon (castBots' quick median)
   '5-2': 200, // don't sit: the threads, the cakes and the Butler
   '5-3': 175, // closing orchids: a harvest from the orchids' cups as they open and shut, closing sooner as it goes on
   '5-4': 170, // silk bridges: the first dusk, the silk lines and the sheets (w5Stage54.ts)
@@ -522,7 +527,7 @@ function buildPlan(config: LevelConfig, seed: number, plan: StagePlan, easy = fa
   if (plan === '7-4') return buildSlideStage(config, seed);
   if (plan === '8-4') return buildLanternRun(config, seed);
   if (plan === '4-9') return buildAerie(config, seed);
-  if (plan === '5-1' || plan === '5-2' || plan === '5-3') return buildW5Stage(config, seed, plan);
+  if (plan === '5-2' || plan === '5-3') return buildW5Stage(config, seed, plan);
   if (plan === '5-4') return buildW5Stage54(config, seed);
   if (plan === '5-5') return buildW5Stage(config, seed, plan);
   if (plan === '6-8') return buildStiltClimb(config, seed);

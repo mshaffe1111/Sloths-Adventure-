@@ -17,6 +17,7 @@ import { BUD_URLS, budArtLoad } from './budArt.ts';
 import { KEEP_URLS, keepArtLoad } from './keepArt.ts';
 import { VIEW_URLS, viewArtLoad } from './pieces/viewPiece.ts';
 import { CRUMBLE_ART_URL, crumbleArtReady } from './crumbleArt.ts';
+import { DRY_BOUGH_URL, dryBoughReady } from './dryBough.ts';
 import { W7_FACE_URLS, w7FaceReady } from './w7FaceArt.ts';
 import { w810FaceReady } from './w810FaceArt.ts';
 import { FACE810_URL } from './w810FaceData.ts';
@@ -46,7 +47,7 @@ import { railArtReady, thornUrls } from './railArt.ts';
 import { W4_PROPS_URL, w4ArtReady } from './w4Art.ts';
 import { W4_GRIT_URL, w4GritReady } from './w4Grit.ts';
 import { PETAL_SET_IDS, PETAL_SETS, petalsReady } from './petalSprites.ts';
-import { W5_PROPS_URL, w5ArtReady } from './w5Art.ts';
+import { W5_PROPS_URL, W5B_PROPS_URL, w5ArtReady, w5bArtReady } from './w5Art.ts';
 import { KIT_ART_URL, kitArtReady } from './puzzleArt.ts';
 import { NIGHT_ART_URL, nightArtReady } from './meecaNightArt.ts';
 import { jennifurSpriteReady, MEECA_STANDARD_URL } from './jennifurSprite.ts';
@@ -127,6 +128,9 @@ export function start(keys: readonly string[]): string[] {
     } else if (k === 'w5-props') {
       w5ArtReady();
       urls.push(W5_PROPS_URL);
+      // (and World 5's second sheet: the trolley, the soft beds, the hop props, the bare stumps; ART-W5PROPS, ENG-W5B)
+      w5bArtReady();
+      urls.push(W5B_PROPS_URL);
     } else if (k === 'kit-pieces') {
       kitArtReady();
       urls.push(KIT_ART_URL);
@@ -298,6 +302,9 @@ export function start(keys: readonly string[]): string[] {
     } else if (k === 'hud') {
       hudArtReady();
       urls.push(HUD_ATLAS_URL);
+    } else if (k === 'dry-bough') {
+      dryBoughReady();
+      urls.push(DRY_BOUGH_URL);
     } else if (k === 'crumble-tile') {
       crumbleArtReady();
       urls.push(CRUMBLE_ART_URL);
