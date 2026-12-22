@@ -1,30 +1,35 @@
 /**
- * 5-1 "Don't Sit" (World 5's first stage; the lead's plan, reference/design/v2/w5-plan.md "5-1 Arrival", and his GO of 12-22): the whole
- * level, hand-made. One idea: "bark is safe, soft puts him to sleep, and standing still finds secrets." A STROLL: nothing costs a heart, no
- * jump needs a second jump, nothing chases. Left to right, up over an old tree and down again to the ponds, in the design's order:
+ * 5-1 "Don't Sit" (World 5's first stage; the lead's plan, reference/design/v2/w5-plan.md "5-1 Arrival", his GO of 12-22, and HARDER.txt of
+ * the same day): the whole level, hand-made. One idea: "bark is safe, soft puts him to sleep, and standing still finds secrets." The
+ * gentlest of the nine, and harder as it goes: never more than 700 px from one jump that can miss to the next (two rests are named: the
+ * glide-in, and the climb of the last tree). A miss is free in the first third (a pool: a splash, back on the bark), and a real drop from
+ * the first stump on; on Easy there is bark one hop under every one of them. No jump needs a second jump. Left to right:
  *
  *   1 THE GLIDE IN       he glides in onto bare bark; Dot's rule. Nothing to do on the first screen but land
  *   2 THE FIRST TREE     three roots up to Meeca's carving (DON'T SIT, as the player cut it), read from the root over it; then down into
- *                        the orchids, which shut one after another as he passes, or up over them along a bough with petals
- *   3 SMALL HOPS         a pot; a bark plank over a shallow dip with a moss bed in it; a pot; then the cup and the pot stand at the foot of
- *                        a terrace and are the step up it; then the rolled rug, the first soft thing on the road
+ *                        the orchids, which shut one after another as he passes, or up over them along boughs with petals
+ *   3 SMALL HOPS         a bough that gives, bark under it; a plank beside a moss bed; props that are the step up; two boughs that give;
+ *                        the rolled rug, a soft landing
  *   4 STAND TO FIND      the bare stump with its sparkle, on the road; a second one on a ledge up a vine; then up the old tree and along
- *                        its bough
- *   5 THE SOFT BED       the road is a bough over a shallow hollow: hop the gap and stay on bark, or drop in beside it onto the bolster,
- *                        petals over it (his eyes droop), and step out. The road never needs it
- *   6 THE POND           a bounce bloom over the teaching pool; the second one throws him up onto a higher bank (a pool too, its flag near)
- *   7 THE POLITE TROLLEY two roads: down past the first one (hop it or wait), or along the bough over its head; then two more, each on its
- *                        own terrace, 30 px a step down. Each stretch is short enough to be on an upright screen whole
- *   8 STAIRS OF EVENING  up the last tree, and from its top the way falls away before him: bark step after bark step down, no two the same
- *                        length, hops on some, a bough across a gap, orchids shutting one behind the other; the light turns to dusk as he
- *                        walks it, and the firefly comes once; the third stump on a bough over the road
- *   9 THE SET TABLE      a broad stump before the table and its card: he ends standing on it (5-2 opens there)
+ *                        its bough, where one that gives hangs over a real drop
+ *   5 THE SOFT BED       two roads: boughs over a hollow, the middle one gives right over the bolster; or down beside it and out
+ *   6 THE POND           a bounce bloom over the teaching pool; the second one over open water, up onto a higher bank
+ *   7 THE POLITE TROLLEY two roads: down past the first one (hop it or wait), or along the boughs over its head; the second's bark ends in
+ *                        a drop, the third's in a drop with a bough that gives in it. Each stretch is on an upright screen whole
+ *   8 STAIRS OF EVENING  up the last tree, and down bark step after bark step, a drop on most; the light turns to dusk and the firefly
+ *                        comes once; THE BRAVE WAY: boughs that give, up over the drop, to the third stump
+ *   9 THE LAST POND      the crux: the flag, a bloom over open water, the trolley on its island, a drop onto two boughs that give, a pier
+ *                        with a moss bed on it, the last leap
+ *  10 THE SET TABLE      two easy hops; a broad stump before the table and its card: he ends standing on it (5-2 opens there)
  *
  * Every piece is ENG-W5A/W5B's, FROZEN (w5Kit.ts, w5Play.ts; the rows' faults functions in lay.ts throw on a bad placement). A soft bed is
  * solid down to the world's bed, so it is never laid on a bough over the road (it would wall the road): the hollow is under the bough.
  *
- * Easy (never harder in any number): a hop fewer where props stand in a group, more bark at each end of every trolley, a heart by every
- * flag; he stands up from soft by himself (the piece's own). Nothing else changes.
+ * Easy (never harder in any number): bark under every drop, one hop down (CATCH_51); the brave way's boughs hold; a hop fewer where props
+ * stand in a group, more bark at each end of every trolley, a heart by every flag; he stands up from soft by himself (the piece's own).
+ *
+ * A bough that gives (the lead, 12-22): he can never be left behind one that is gone. Alone, its whole gap is one double jump; two in a row
+ * are reached by a drop too high to hop back up. A fall makes them whole. directLevel51.test.ts holds it.
  *
  * The ground (the lead, 12-22): never flat with one road for more than 900 px (the glide-in's own floor excepted: the piece asks for it),
  * and under 35% of the way on one height with one road.
@@ -140,7 +145,7 @@ export function build51(s: Setting): { layout: DirectLayout; marks: Marks51 } {
     petals: [petal(at(960), y), petal(at(1180), y)],
   }));
 
-  // 2 THE FIRST TREE: three roots up, a dip between each (free: the meadow's own bark under it); he reads it from the last one, a little
+  // 2 THE FIRST TREE: three roots up, a free gap between each; he reads it from the last one, a little
   //   over the tree's own ground (so sideways its top letters are clear of the HUD); past the tree the way goes down into the orchids, or
   //   a hop up onto the boughs over them
   road('2 the roots', 1000, 45, (at, y) => {
@@ -178,7 +183,7 @@ export function build51(s: Setting): { layout: DirectLayout; marks: Marks51 } {
     m.crumbles.push([at(170), at(360), y]);
     return { floors: [ground(at(0), at(85), y), ground(at(85), at(445), y + 80), ground(at(445), at(560), y), crumbly(at(170), at(360), y)], petals: [petal(at(265), y), petal(at(510), y)] };
   });
-  // 3 SMALL HOPS: a pot; the plank over the dip (under it bark to land on, a moss bed, and a step out); a pot
+  // 3 SMALL HOPS: the plank over the dip (a hop to it; under it bark, a moss bed, and a step out); a pot
   road('3a the plank over the dip', 560, 40, (at, y) => {
     const low = y + 162;
     m.dip = [at(80), at(450), low];
@@ -383,7 +388,7 @@ export function build51(s: Setting): { layout: DirectLayout; marks: Marks51 } {
 
   // 9 THE LAST POND, the crux: everything he has met, one after the other, open water under all of it. The flag; a bloom; the trolley on
   //   its island; a drop (too high to hop back up) onto two boughs that give; a pier with a moss bed on it; the last leap
-  stair('9 the last bank', 420, 30, (at, y) => ({ shyOrchids: shy([at(330), y]), petals: [petal(at(260), y)], flags: [f(at(180), y)] }));
+  stair('9 the last bank', 420, 30, (at, y) => ({ shyOrchids: shy([at(170), y]), petals: [petal(at(230), y)], flags: [f(at(300), y)] }));
   m.crux = [c.x, 0];
   pond('9 the last pond', 340, 175, easy);
   road('9 the island', 670, 0, (at, y) => ({ trolleys: trolley(at(185), y, 'last'), shyOrchids: shy([at(630), y]), petals: [petal(at(335), y, 156)] }));
@@ -403,7 +408,7 @@ export function build51(s: Setting): { layout: DirectLayout; marks: Marks51 } {
     m.stairs.push({ x: at(0), y }, { x: at(428), y: y + 35 });
     return {
       floors: [ground(at(0), at(330), y), ...freeGap(at(330), at(428), y, 35), ground(at(428), at(620), y + 35)],
-      shyOrchids: shy([at(150), y], [at(510), y + 35]), petals: [petal(at(100), y), petal(at(379), y, 90)], flags: [f(at(250), y)],
+      shyOrchids: shy([at(190), y], [at(510), y + 35]), petals: [petal(at(130), y), petal(at(379), y, 90)], flags: [f(at(60), y)],
     };
   });
   road('10 the set table', 1500, -35, (at, y) => {

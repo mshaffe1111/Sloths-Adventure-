@@ -1,8 +1,9 @@
 /**
  * 5-1 "Don't Sit" (direct/level51.ts): the level as laid; the lead's words verbatim, each in one place (Dot's and Pokey's lines, the row, the
- * journal, the clue, the table's card, the pieces' two lines); the design's order; nothing on it costs a heart; one plain jump is enough for
- * all of it, played in the real engine from the glide to the shrine, every line said once and in order; the soft ground beside the way; the
- * three stumps; Easy never harder; the game's own checks on both settings.
+ * journal, the clue, the table's card, the pieces' two lines); the design's order; HARDER.txt's rules (12-22): never far from one jump that
+ * can miss to the next, free first and then real, nobody left behind a bough that is gone; one plain jump is enough for all of it, played in
+ * the real engine from the glide to the shrine, every line said once and in order; the soft ground beside the way; the three stumps; Easy
+ * never harder; the game's own checks on both settings.
  */
 import './headlessDom.ts';
 import { test } from 'node:test';
@@ -15,15 +16,15 @@ import { STAGE_CLUES } from '../components/stageClue.ts';
 import { DOT_LINES } from './dotLinesData.ts';
 import { W5_DOT_LINES } from './w5Lines.ts';
 import { layDirect, type Beat, type DirectLayout, type Setting } from './direct/lay.ts';
-import { CARD_51, LEVEL_51, LINE_IDS_51, LINES_51, MARKS_51, Y51 } from './direct/level51.ts';
+import { CARD_51, CATCH_51, LEVEL_51, LINE_IDS_51, LINES_51, MARKS_51, Y51 } from './direct/level51.ts';
 import { validateStage } from './levelCheck.ts';
 import { withGoals } from './goals.ts';
 import { easyStage } from './easyMode.ts';
 import { pickupCheck } from './petalPass.ts';
 import { setDifficulty } from './difficulty.ts';
 import { RealPlay } from './realPlay.ts';
-import { JUMP_RISE } from './physics.ts';
-import { HOP_PROP, STUMP, TROLLEY, W5_TEACH, type W5Extras } from './w5Kit.ts';
+import { JUMP_RISE, reachJump } from './physics.ts';
+import { STUMP, TROLLEY, W5_TEACH, type W5Extras } from './w5Kit.ts';
 
 const SETTINGS: Setting[] = ['normal', 'easy'];
 const cfg = () => ({ ...generateAllLevels().find((l) => l.id === '5-1')!, unlocked: true });
@@ -89,22 +90,22 @@ test("the words, verbatim, each held in one place; the old 5-1's lines are gone;
 const over = (s: Setting, x: number) => all(s, 'floors').filter((q) => x >= q.x0 && x < q.x1);
 const roadY = (s: Setting, x: number) => Math.max(...over(s, x).map((q) => q.y));
 
-test("the design's order: the glide, the roots and the tree, the orchids under their bough, the hops and the dip, the step up, the rug, the stumps, the old tree, the bed beside the way, the ponds, the trolleys, the stairs of evening, the table", () => {
+test("the design's order: the glide, the roots and the tree, the orchids under their boughs, the bough that gives, the dip, the step up, the rug, the stumps, the old tree, the bed beside the way, the ponds, the trolleys, the stairs of evening, the brave way, the last pond, the table", () => {
   for (const s of SETTINGS) {
     const M = MARKS_51[s];
     assert.equal(L(s).arrive, 'glide');
     assert.deepEqual(all(s, 'carvings').map((c) => [c.x, c.warn]), [[M.tree.x, 'sit']]);
-    const way = [M.read.x, M.tree.x, M.shy[0], M.shy[3], M.hops[0], M.dip[0], M.steps[0], M.steps[1], M.rug.x, M.stumps.road.x, M.stumps.vine.x, M.old.x, M.bed.x, M.ponds[0].x0, M.ponds[1].x0, M.trolleys[0].x0, M.trolleys[1].x0, M.trolleys[2].x0, M.evening.x, M.dusk, M.stumps.dusk.x, M.exit.x, M.table.x];
+    const way = [M.read.x, M.tree.x, M.shy[0], M.shy[3], M.crumbles[0][0], M.dip[0], M.steps[0], M.steps[1], M.rug.x, M.stumps.road.x, M.stumps.vine.x, M.old.x, M.bed.x, M.ponds[0].x0, M.ponds[1].x0, M.trolleys[0].x0, M.trolleys[1].x0, M.trolleys[2].x0, M.evening.x, M.dusk, M.brave[0], M.stumps.dusk.x, M.crux[0], M.trolleys[3].x0, M.pier.x, M.crux[1], M.exit.x, M.table.x];
     for (let i = 1; i < way.length; i++) assert.ok(way[i] > way[i - 1], `${s}: place ${i} at ${way[i]} is not past ${way[i - 1]}`);
     // (he reads the carving from a root over the tree's own ground, and over the meadow he came from)
     assert.ok(M.read.y < M.tree.y && M.read.y < Y51.land, `${s}: read from above`);
     // (the first soft thing on the road comes after the hops on hard ones; the second and third stumps are off the road, over it)
     assert.ok(M.stumps.vine.y < roadY(s, M.stumps.vine.x) - 200 && all(s, 'climbs').some((c) => c.top === M.stumps.vine.y), `${s}: the second stump up a vine`);
     assert.ok(M.stumps.dusk.y < roadY(s, M.stumps.dusk.x) - 100, `${s}: the third stump over the road`);
-    // (the second pond's bank is higher than the road it is left from; the two trolleys' terraces step down; a bough goes over the first)
+    // (the second pond's bank is higher than the road it is left from; the two trolleys' terraces step down; boughs go over the first)
     assert.ok(M.ponds[1].far < M.ponds[1].y && M.ponds[0].far === M.ponds[0].y, `${s}: the second pond lifts`);
     assert.equal(M.trolleys[2].y - M.trolleys[1].y, 30, `${s}: the trolleys step down`);
-    assert.ok(M.over[0] < M.trolleys[0].x0 - 180 && M.over[1] > M.trolleys[0].x1 + 180, `${s}: the bough over the first trolley`);
+    assert.ok(M.over[0] < M.trolleys[0].x0 - 180 && M.over[1] > M.trolleys[0].x1 + 180, `${s}: the boughs over the first trolley`);
     // (a child who waits sees it: a whole stretch, home included, on an upright screen from the bark beside it)
     for (const t of M.trolleys) assert.ok(t.x1 - t.x0 <= 300, `${s}: a stretch of ${t.x1 - t.x0} px`);
     // (he ends on the broad stump, the table past it)
@@ -141,28 +142,95 @@ test('gold to dusk: gold from the first step, dusk on the stairs of evening, and
   }
 });
 
-test('nothing on it costs a heart: no creature, no wind, no rock, every pond a teaching pool; no floor under the water line; no soft ground on the road but the rugs he hops', () => {
+/** everything on the way he must do something at, in road order: the gaps, the ponds, the trolleys, the hollow */
+const asks = (s: Setting): Array<[number, number]> => {
+  const M = MARKS_51[s];
+  return [...M.dips, ...M.drops.map((d) => [d.x0, d.x1] as [number, number]), ...M.ponds.map((p) => [p.x0, p.x1] as [number, number]), ...M.trolleys.map((t) => [t.x0, t.x1] as [number, number]), [M.hollow[0], M.hollow[1]] as [number, number]].sort((a, b) => a[0] - b[0]);
+};
+
+test('HARDER, 1 and 3 (the lead, 12-22): never over 700 px from one thing he must do to the next, the glide-in and the climb of the last tree the two named rests; the crux in the last third, its flag within 570 px, an easy walk out', () => {
   for (const s of SETTINGS) {
-    const st = generateStage(cfg(), s) as unknown as { enemies: unknown[]; zones?: unknown[]; platforms: Array<{ x: number; y: number; width: number; soft?: boolean; type: string }>; proto: { w4?: unknown; cast?: unknown } };
+    const M = MARKS_51[s];
+    const long: number[] = [];
+    let last = 0;
+    for (const [a, b] of asks(s)) { if (a - last > 700) long.push(last); last = Math.max(last, b); }
+    // (over the ground alone only the glide-in is long; the climb is up, not along)
+    assert.deepEqual(long, [0], `${s}: runs over 700 px from ${long.join(', ')}`);
+    assert.ok(M.exit.x - last <= 700, `${s}: ${M.exit.x - last} px to the shrine`);
+    assert.ok(M.crux[0] > 0.66 * M.exit.x, `${s}: the crux at ${M.crux[0]}`);
+    assert.ok(M.flags.some((q) => q.x < M.crux[0] && M.crux[0] - q.x <= 570), `${s}: the crux's flag`);
+    assert.ok(!M.flags.some((q) => q.x > M.crux[0] && q.x < M.crux[1]), `${s}: a flag inside the crux`);
+  }
+});
+
+test('HARDER, 2 and 4: a miss is free in the first third and real from the first stump on, open water under it; on Easy bark one hop down; no creature, no wind, no rock; no floor under the water line; no soft ground on the road but what he hops or lands on', () => {
+  for (const s of SETTINGS) {
+    const st = generateStage(cfg(), s) as unknown as { enemies: unknown[]; zones?: unknown[]; proto: { w4?: unknown; cast?: unknown } };
     assert.equal(st.enemies.length, 0);
     assert.equal((st.zones ?? []).length, 0);
     assert.ok(!st.proto.w4 && !st.proto.cast);
-    const M = MARKS_51[s];
-    assert.deepEqual(all(s, 'softWater').map((w) => [w.x0, w.x1]), M.ponds.map((p) => [p.x0, p.x1]), `${s}: each pond a teaching pool`);
-    // (every gap in the ground is a pond: no other water, no pit)
-    const ground = all(s, 'floors').filter((q) => !q.thin).sort((a, b) => a.x0 - b.x0);
-    for (let i = 1, x = ground[0].x1; i < ground.length; i++) {
-      if (ground[i].x0 > x) assert.ok(M.ponds.some((p) => p.x0 === x && p.x1 === ground[i].x0), `${s}: a gap at ${x}..${ground[i].x0} that is no pond`);
-      x = Math.max(x, ground[i].x1);
+    const M = MARKS_51[s], easy = s === 'easy';
+    const ground = all(s, 'floors').filter((q) => !q.thin);
+    const free = all(s, 'softWater');
+    assert.ok(Math.min(...M.drops.map((d) => d.x0)) > M.stumps.road.x && Math.min(...M.drops.map((d) => d.x0)) < 0.34 * M.exit.x, `${s}: the first real drop`);
+    assert.ok(M.drops.length >= 20, `${s}: ${M.drops.length} real drops`);
+    for (const d of M.drops) {
+      const under = ground.filter((q) => q.x0 < d.x1 && q.x1 > d.x0);
+      if (!easy) { assert.deepEqual(under, [], `a real drop at ${d.x0} with a floor`); assert.ok(!free.some((w) => w.x0 < d.x1 && w.x1 > d.x0), `a real drop at ${d.x0} over a free pool`); }
+      else assert.ok(under.some((q) => q.x0 <= d.x0 && q.x1 >= d.x1 && q.y - d.y === CATCH_51), `Easy: no bark under the drop at ${d.x0}`);
     }
+    // (every gap in the ground is a free pool, a pond or a real drop)
+    const known = [...free, ...M.ponds, ...M.drops];
+    let x = 0;
+    for (const q of [...ground].sort((a, b) => a.x0 - b.x0)) { if (q.x0 > x) assert.ok(known.some((w) => w.x0 <= x && w.x1 >= q.x0), `${s}: a gap at ${x}..${q.x0} that is none of the level's`); x = Math.max(x, q.x1); }
+    // (the bloom: taught on a pool, then open water on Normal, twice)
+    assert.deepEqual(M.ponds.map((p) => p.free), [true, easy, easy]);
+    for (const p of M.ponds) assert.equal(free.some((w) => w.x0 === p.x0 && w.x1 === p.x1), p.free);
     // (a floor under the ponds' water line would be water to the engine: 12-22, two runs lost a life in a dip laid at 1035)
     for (const q of all(s, 'floors')) assert.ok(q.y <= Y51.water, `${s}: a floor at ${q.y}, under the water`);
-    // (soft: the rugs he hops, the trolleys' seats, and the beds down beside the way, each under a bark road that needs neither)
-    assert.deepEqual(all(s, 'softBeds').map((b) => [b.kind, b.x, b.floor]), [['mossBed', M.moss.x, M.dip[2]], ['bolster', M.bed.x, M.hollow[2]]]);
-    for (const b of [M.moss, M.bed]) assert.ok(over(s, b.x).some((q) => q.thin && q.y < b.y - 140), `${s}: no bark road over the bed at ${b.x}`);
-    assert.ok(all(s, 'props').filter((p) => p.kind === 'rug').length === 3 && !all(s, 'floors').some((q) => q.soft));
-    assert.ok(HOP_PROP.rug.w < 180, 'a rug is under one plain jump long');
+    // (soft: the rugs he hops, the trolleys' seats, the beds beside the way under a bark road, and the pier's, which he lands on)
+    assert.deepEqual(all(s, 'softBeds').map((b) => [b.kind, b.x, b.floor]), [['mossBed', M.moss.x, M.dip[2]], ['bolster', M.bed.x, M.hollow[2]], ['mossBed', M.pier.x, M.pier.y]]);
+    assert.ok(over(s, M.moss.x).some((q) => q.thin && q.y < M.moss.y - 140), `${s}: no bark road over the moss at ${M.moss.x}`);
+    assert.ok(all(s, 'floors').some((q) => q.thin && !q.crumble && q.x0 > M.hollow[0] && q.x1 < M.bed.x && q.y < M.bed.y - 140), `${s}: no bark road over the bolster`);
+    assert.ok(all(s, 'props').some((p) => p.kind === 'rug') && !all(s, 'floors').some((q) => q.soft));
   }
+});
+
+/** the boughs that give a player could be left behind: over a real drop, with no way on once it is gone. Alone, its whole gap must be one
+ *  double jump at the height it comes out on; more in a row must be reached by a drop he cannot hop back up (218 px) */
+function stranded(beats: readonly Beat[], drops: ReadonlyArray<{ x0: number; x1: number; y: number }>): string[] {
+  const fl = beats.flatMap((b) => b.floors ?? []), out: string[] = [];
+  for (const d of drops) {
+    const gives = fl.filter((q) => q.crumble && q.x0 > d.x0 && q.x1 < d.x1 && Math.abs(q.y - d.y) < 2);
+    if (!gives.length) continue;
+    const at = (x: number) => fl.filter((q) => !q.thin && q.x0 <= x && q.x1 >= x);
+    const near = Math.min(...at(d.x0).filter((q) => q.x1 === d.x0).map((q) => q.y)), far = Math.min(...at(d.x1).filter((q) => q.x0 === d.x1).map((q) => q.y));
+    if (near <= gives[0].y - 218) continue;
+    // (what is left to stand on in the gap: the boughs that hold)
+    const holds = fl.filter((q) => q.thin && !q.crumble && q.x0 > d.x0 && q.x1 < d.x1 && Math.abs(q.y - d.y) < 2).sort((a, b) => a.x0 - b.x0);
+    let x = d.x0, y = near;
+    for (const q of [...holds.map((h) => ({ x0: h.x0, x1: h.x1, y: h.y })), { x0: d.x1, x1: d.x1, y: far }]) {
+      if (q.x0 - x > reachJump(y - q.y, true)) out.push(`the bough that gives at ${gives[0].x0}: once it is gone, ${q.x0 - x} px to ${q.x0}, over a double jump's ${Math.round(reachJump(y - q.y, true))}`);
+      x = q.x1; y = q.y;
+    }
+  }
+  return out;
+}
+
+test('a bough that gives: met first over bark, then over a real drop, two of them in the crux; nobody is left behind one that is gone, and the check goes red on a planted one', () => {
+  const M = MARKS_51.normal, beats = L('normal').beats;
+  const real = M.crumbles.filter(([a, , y]) => M.drops.some((d) => a > d.x0 && a < d.x1 && Math.abs(d.y - y) < 2));
+  assert.ok(M.crumbles.length - real.length >= 3 && M.crumbles.indexOf(real[0]) >= 3, 'taught over bark first');
+  assert.ok(real.length >= 5 && real.filter(([a]) => a > M.crux[0] && a < M.crux[1]).length === 2, `${real.length} over a real drop`);
+  assert.deepEqual(stranded(beats, M.drops), []);
+  // (the plant: the trolley's drop 60 px wider)
+  const d = M.drops.find((q) => q.x0 > M.trolleys[2].x1 && q.x0 < M.trolleys[2].x1 + 300)!;
+  const wide = beats.map((b) => ({ ...b, floors: b.floors?.map((q) => (q.x1 === d.x0 && !q.thin ? { ...q, x1: q.x1 - 60 } : q)) }));
+  assert.equal(stranded(wide, [{ ...d, x0: d.x0 - 60 }]).length, 1);
+  // (Easy: the brave way's boughs hold)
+  const gives = (s: Setting) => all(s, 'floors').filter((q) => q.crumble).map((q) => q.x0);
+  assert.deepEqual(gives('normal').filter((x) => !gives('easy').includes(x)), all('normal', 'floors').filter((q) => q.crumble && q.x0 >= M.brave[0] && q.x0 < M.brave[1]).map((q) => q.x0));
+  assert.equal(gives('normal').length - gives('easy').length, 2);
 });
 
 /**
@@ -281,10 +349,14 @@ test('flags: at most 2,260 px apart, the last within 2,000 of the shrine, one wi
   }
 });
 
-test('Easy is never harder: the same road, flags, stumps and ponds; fewer props, more bark at the trolleys\' ends, a heart by every flag', () => {
+test('Easy is never harder: the same road, flags, stumps and blooms, bark under every drop; fewer props, more bark at the trolleys\' ends, a heart by every flag', () => {
   const n = L('normal'), e = L('easy');
   assert.deepEqual([e.width, e.exit], [n.width, n.exit]);
-  for (const k of ['floors', 'flags', 'climbs', 'stumps', 'blooms', 'softWater', 'softBeds', 'says', 'shyOrchids'] as const) assert.deepEqual(all('easy', k), all('normal', k), k);
+  for (const k of ['flags', 'climbs', 'stumps', 'blooms', 'softBeds', 'says', 'shyOrchids'] as const) assert.deepEqual(all('easy', k), all('normal', k), k);
+  // (every floor of Normal's is Easy's, a bough that gives or one that holds)
+  const spot = (q: { x0: number; x1: number; y: number }) => `${q.x0}..${q.x1}@${q.y}`;
+  const ef = new Set(all('easy', 'floors').map(spot));
+  for (const q of all('normal', 'floors')) assert.ok(ef.has(spot(q)), `Easy has no floor at ${spot(q)}`);
   const key = (p: { kind: string; x: number }) => `${p.kind}@${p.x}`;
   const np = all('normal', 'props').map(key), ep = all('easy', 'props').map(key);
   assert.ok(ep.length < np.length && ep.every((q) => np.includes(q)));
