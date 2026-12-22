@@ -14,6 +14,7 @@ import { drawSteam } from './w5Look.ts';
 import { drawLeafOver } from './leafSprites.ts';
 import { steamPuff } from './w5Art.ts';
 import { warmW5Butler } from './w5Creatures.ts';
+import { inSight } from './w5Sight.ts';
 import {
   atMouth, bellSeen, boughSpan, bloomUp, CAMP, CLOTH, creepShare, CUP, HALF, inSpan, newCamp, newCloth, newCupper, newPourer, newThirsty, newTug, politeNow, POUR, respawnedBefore, RUDE_LINES,
   rudeMoment, stepCamp, stepCloth, stepCupper, stepPourer, stepThirsty, stepTug, THIRST, TUG, tugOut, tugShows, drawerSpan,
@@ -166,7 +167,7 @@ export class RudePlay {
     this.player = p;
     if (this.placed) this.putBack(p);
     const x = heroMid(p), feet = heroFeet(p);
-    const ahead = (ax: number, y: number, far = SEE) => ax > x - 40 && ax - x < far && Math.abs(y - feet) < 260;
+    const ahead = (ax: number, y: number, far = SEE) => inSight(p, ax, y, far);
     const say = (text: string, s = 4, at?: { x0: number; x1: number; y: number }) => h.tip(`tip:${text}`, text, s, undefined, at);
     const free = p.grounded && !p.climbing && !p.hanging && !p.isVineSwinging;
     const still = free && isStill(p) && h.steer === 0 && this.doze <= 0;

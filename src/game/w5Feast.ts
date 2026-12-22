@@ -24,6 +24,7 @@ import { notBehind } from './dotGuide.ts';
 import { airStep, FORGIVE, PHYS } from './physics.ts';
 import type { MossRun } from './mossSlide.ts';
 import type { Platform, PlayerState, Vine } from './types.ts';
+import { inSight } from './w5Sight.ts';
 
 // ───────────────────────────── the words (the lead's, 12-22: briefs-1222/direct-53.txt) ─────────────────────────────
 
@@ -781,7 +782,7 @@ export class FeastPlay {
 
   step(dt: number, h: FeastHost): void {
     const p = h.player, R = this.row, s = this.st;
-    const ahead = (x: number, y: number) => Math.abs(x - p.x) < SEE && Math.abs(y - p.y) < 260;
+    const ahead = (x: number, y: number) => inSight(p, x, y, SEE);
     s.t += dt;
     s.breath = s.breath.map((b) => b + dt);
     s.jellies = s.jellies.map((b) => b.map((j) => stepJelly(j, dt)));
