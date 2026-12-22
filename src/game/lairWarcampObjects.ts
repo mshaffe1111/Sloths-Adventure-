@@ -11,7 +11,11 @@
  */
 import type { Platform, TreeStructure, Vine } from './types.ts';
 import { fireRgb, mixc, warcampWar } from './lairWarcamp.ts';
-import { rand, stamp } from './lairKit.ts';
+import { fillTurn, fillTurnRect, rand, stamp, unitLine } from './lairKit.ts';
+
+/** the camp's kept gradients: the deck's timber, its iron, the scaffolds and the bands, laid wherever they stand; and the boards', by board */
+const CAMP = {};
+const BOARDS = {};
 
 interface Cam {
   x: number;
@@ -31,12 +35,12 @@ function drawDeck(ctx: CanvasRenderingContext2D, p: Platform, cam: Cam, time: nu
   const k = warcampWar();
 
   // the timber under the deck: heavy beams in the dark, a scorch of firelight along the top
-  const under = ctx.createLinearGradient(0, top, 0, bottom);
-  under.addColorStop(0, mixc([44, 24, 22], [56, 18, 14], k));
-  under.addColorStop(0.3, mixc([24, 14, 14], [30, 10, 8], k));
-  under.addColorStop(1, '#070405');
-  ctx.fillStyle = under;
-  ctx.fillRect(x0, top + 26, x1 - x0, bottom - top);
+  const deep = bottom - top;
+  ctx.save();
+  ctx.translate(0, top);
+  ctx.scale(1, deep);
+  fillTurnRect(ctx, CAMP, 0, k, (w) => unitLine(ctx, [[0, mixc([44, 24, 22], [56, 18, 14], w)], [0.3, mixc([24, 14, 14], [30, 10, 8], w)], [1, '#070405']]), x0, 26 / deep, x1 - x0, 1);
+  ctx.restore();
   ctx.strokeStyle = 'rgba(255, 170, 110, 0.07)';
   ctx.lineWidth = 2;
   for (let y = 54; y < 240; y += 40) {
@@ -53,17 +57,27 @@ function drawDeck(ctx: CanvasRenderingContext2D, p: Platform, cam: Cam, time: nu
   // the planks: thick boards, each slightly different, with rivets at each end and a black gap between
   const plankH = 26;
   const plankW = 96;
+  // (each board's own shade is a gradient made once, kept by the board's number; all of them are laid under one scale)
+  ctx.save();
+  ctx.translate(0, top);
+  ctx.scale(1, plankH);
   for (let x = Math.floor(x0 / plankW) * plankW - plankW; x < x1; x += plankW) {
     const sd = Math.floor(x / plankW);
     const bx = Math.max(x, x0);
     const bw = Math.min(x + plankW - 3, x1) - bx;
     if (bw <= 0) continue;
     const tone = rand(sd + 3);
-    const g = ctx.createLinearGradient(0, top, 0, top + plankH);
-    g.addColorStop(0, mixc([118 + tone * 24, 84 + tone * 18, 66 + tone * 14], [150 + tone * 30, 74 + tone * 12, 54 + tone * 10], k));
-    g.addColorStop(1, mixc([66 + tone * 14, 44 + tone * 10, 38 + tone * 8], [84 + tone * 16, 36 + tone * 8, 30 + tone * 6], k));
-    ctx.fillStyle = g;
-    ctx.fillRect(bx, top, bw, plankH);
+    fillTurnRect(ctx, BOARDS, sd, k, (w) => unitLine(ctx, [
+      [0, mixc([118 + tone * 24, 84 + tone * 18, 66 + tone * 14], [150 + tone * 30, 74 + tone * 12, 54 + tone * 10], w)],
+      [1, mixc([66 + tone * 14, 44 + tone * 10, 38 + tone * 8], [84 + tone * 16, 36 + tone * 8, 30 + tone * 6], w)],
+    ]), bx, 0, bw, 1);
+  }
+  ctx.restore();
+  for (let x = Math.floor(x0 / plankW) * plankW - plankW; x < x1; x += plankW) {
+    const sd = Math.floor(x / plankW);
+    const bx = Math.max(x, x0);
+    const bw = Math.min(x + plankW - 3, x1) - bx;
+    if (bw <= 0) continue;
     ctx.strokeStyle = 'rgba(20, 10, 8, 0.4)';
     ctx.lineWidth = 1.2;
     ctx.beginPath();
@@ -79,13 +93,11 @@ function drawDeck(ctx: CanvasRenderingContext2D, p: Platform, cam: Cam, time: nu
     const sd = Math.floor(x / 288);
     const px = x + 40 + rand(sd + 5) * 160;
     if (px < x0 - 30 || px > x1) continue;
-    const g = ctx.createLinearGradient(0, top, 0, top + plankH);
-    g.addColorStop(0, mixc([120, 122, 132], [160, 98, 84], k));
-    g.addColorStop(1, mixc([52, 54, 62], [84, 44, 38], k));
-    ctx.fillStyle = g;
     ctx.strokeStyle = '#0a0606';
     ctx.lineWidth = 1.8;
-    ctx.fillRect(px, top - 1, 70, plankH + 1);
+    ctx.beginPath();
+    ctx.rect(px, top - 1, 70, plankH + 1);
+    fillTurn(ctx, CAMP, 1, k, (w) => unitLine(ctx, [[0, mixc([120, 122, 132], [160, 98, 84], w)], [1, mixc([52, 54, 62], [84, 44, 38], w)]]), 0, top, 0, top + plankH);
     ctx.strokeRect(px, top - 1, 70, plankH + 1);
     ctx.fillStyle = '#d6d6de';
     for (const rx of [px + 7, px + 63]) for (const ry of [top + 6, top + plankH - 6]) {
@@ -143,15 +155,11 @@ function drawScaffold(ctx: CanvasRenderingContext2D, p: Platform, time: number) 
   ctx.stroke();
 
   // the timber top: two courses of lashed logs, an iron shoe along the standing edge
-  const g = ctx.createLinearGradient(0, top, 0, bot);
-  g.addColorStop(0, mixc([140, 98, 74], [178, 86, 60], k));
-  g.addColorStop(1, mixc([64, 42, 34], [86, 34, 26], k));
-  ctx.fillStyle = g;
   ctx.strokeStyle = '#0a0606';
   ctx.lineWidth = 2.4;
   ctx.beginPath();
   ctx.roundRect(x0, top, p.width, bot - top, 4);
-  ctx.fill();
+  fillTurn(ctx, CAMP, 2, k, (w) => unitLine(ctx, [[0, mixc([140, 98, 74], [178, 86, 60], w)], [1, mixc([64, 42, 34], [86, 34, 26], w)]]), 0, top, 0, bot);
   ctx.stroke();
   ctx.strokeStyle = 'rgba(20, 10, 8, 0.5)';
   ctx.lineWidth = 1.5;
@@ -165,11 +173,9 @@ function drawScaffold(ctx: CanvasRenderingContext2D, p: Platform, time: number) 
     ctx.lineTo(x + 3, bot - 3);
     ctx.stroke();
   }
-  const ig = ctx.createLinearGradient(0, top, 0, top + 8);
-  ig.addColorStop(0, mixc([142, 146, 158], [190, 110, 90], k));
-  ig.addColorStop(1, mixc([66, 68, 78], [96, 46, 40], k));
-  ctx.fillStyle = ig;
-  ctx.fillRect(x0 - 2, top - 1, p.width + 4, 8);
+  ctx.beginPath();
+  ctx.rect(x0 - 2, top - 1, p.width + 4, 8);
+  fillTurn(ctx, CAMP, 3, k, (w) => unitLine(ctx, [[0, mixc([142, 146, 158], [190, 110, 90], w)], [1, mixc([66, 68, 78], [96, 46, 40], w)]]), 0, top, 0, top + 8);
   ctx.fillStyle = '#e5e7eb';
   for (let x = x0 + 12; x < x1 - 8; x += 36) {
     ctx.beginPath();
@@ -229,15 +235,11 @@ function drawHungDeck(ctx: CanvasRenderingContext2D, p: Platform, cam: Cam, time
   }
   const top = p.y;
   const bot = p.y + Math.max(p.height, 22);
-  const g = ctx.createLinearGradient(0, top, 0, bot);
-  g.addColorStop(0, mixc([142, 146, 158], [190, 110, 90], k));
-  g.addColorStop(1, mixc([60, 62, 72], [90, 44, 38], k));
-  ctx.fillStyle = g;
   ctx.strokeStyle = '#0a0606';
   ctx.lineWidth = 2.4;
   ctx.beginPath();
   ctx.roundRect(p.x, top, p.width, bot - top, 4);
-  ctx.fill();
+  fillTurn(ctx, CAMP, 4, k, (w) => unitLine(ctx, [[0, mixc([142, 146, 158], [190, 110, 90], w)], [1, mixc([60, 62, 72], [90, 44, 38], w)]]), 0, top, 0, bot);
   ctx.stroke();
   ctx.fillStyle = '#e5e7eb';
   for (let x = p.x + 14; x < p.x + p.width - 8; x += 30) {
@@ -282,12 +284,14 @@ function drawWarPost(ctx: CanvasRenderingContext2D, t: TreeStructure, cam: Cam, 
   const bottom = t.groundY + 4;
   const half = 36;
   ctx.save();
-  const g = ctx.createLinearGradient(t.x - half, 0, t.x + half, 0);
-  g.addColorStop(0, mixc([30, 18, 16], [44, 14, 10], k));
-  g.addColorStop(0.5, mixc([104, 70, 54], [140, 62, 44], k));
-  g.addColorStop(1, mixc([34, 20, 18], [48, 14, 10], k));
-  ctx.fillStyle = g;
-  ctx.fillRect(t.x - half, top, half * 2, bottom - top);
+  // (a post stands still: its two gradients are kept with it)
+  fillTurnRect(ctx, t, 0, k, (w) => {
+    const g = ctx.createLinearGradient(t.x - half, 0, t.x + half, 0);
+    g.addColorStop(0, mixc([30, 18, 16], [44, 14, 10], w));
+    g.addColorStop(0.5, mixc([104, 70, 54], [140, 62, 44], w));
+    g.addColorStop(1, mixc([34, 20, 18], [48, 14, 10], w));
+    return g;
+  }, t.x - half, top, half * 2, bottom - top);
   ctx.strokeStyle = '#0a0606';
   ctx.lineWidth = 2.6;
   ctx.strokeRect(t.x - half, top, half * 2, bottom - top);
@@ -302,11 +306,9 @@ function drawWarPost(ctx: CanvasRenderingContext2D, t: TreeStructure, cam: Cam, 
   }
   // iron bands every 110 px with a rivet at each end
   for (let y = Math.floor(top / 110) * 110 + 40; y < bottom - 20; y += 110) {
-    const bg = ctx.createLinearGradient(0, y, 0, y + 16);
-    bg.addColorStop(0, mixc([128, 132, 144], [180, 100, 84], k));
-    bg.addColorStop(1, mixc([54, 56, 66], [90, 44, 38], k));
-    ctx.fillStyle = bg;
-    ctx.fillRect(t.x - half - 3, y, half * 2 + 6, 16);
+    ctx.beginPath();
+    ctx.rect(t.x - half - 3, y, half * 2 + 6, 16);
+    fillTurn(ctx, CAMP, 5, k, (w) => unitLine(ctx, [[0, mixc([128, 132, 144], [180, 100, 84], w)], [1, mixc([54, 56, 66], [90, 44, 38], w)]]), 0, y, 0, y + 16);
     ctx.strokeStyle = '#0a0606';
     ctx.lineWidth = 1.6;
     ctx.strokeRect(t.x - half - 3, y, half * 2 + 6, 16);

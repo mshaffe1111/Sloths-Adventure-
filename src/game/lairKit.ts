@@ -1,7 +1,10 @@
 /**
  * Shared bits for the lair painters: a tiny repeatable random, and soft light blobs. Glow is stamped from small pre-drawn radial sprites
- * with drawImage, never shadowBlur, so a lair costs next to nothing on a phone.
+ * with drawImage, never shadowBlur, so a lair costs next to nothing on a phone. A gradient is made once and kept (PERFORMANCE-RULES
+ * §2.3), and laid where it is wanted by the transform: the camera's zoom and a moving ledge make none.
  */
+import { fillAlong, keptGradient } from './artKit.ts';
+import { canvasLost } from './canvasLost.ts';
 
 /** a tiny repeatable random so set pieces do not jitter from frame to frame */
 export function rand(i: number): number {
@@ -39,4 +42,120 @@ export function stamp(ctx: CanvasRenderingContext2D, rgb: string, x: number, y: 
   ctx.globalAlpha = old * Math.min(1, alpha);
   ctx.drawImage(s, x - w / 2, y - h / 2, w, h);
   ctx.globalAlpha = old;
+}
+
+/** a gradient on the unit line (0,0) to (0,1), to be laid by fillAlong or filled under a scale */
+export function unitLine(ctx: CanvasRenderingContext2D, stops: readonly (readonly [number, string])[]): CanvasGradient {
+  const g = ctx.createLinearGradient(0, 0, 0, 1);
+  for (const [o, c] of stops) g.addColorStop(o, c);
+  return g;
+}
+
+/** how near a lair's turn is to its end (or its start) for it to be painted as that look alone: under half a step of any colour */
+const TURN_EPS = 0.0019;
+
+/**
+ * Fill with a lair's gradient while the lair turns from its calm look (k = 0) to its rage (k = 1). Both looks are made once and kept
+ * (`make(0)`, `make(1)`, under `key` of `owner`), and part way the rage is laid over the calm at `k`: the colours that blending each
+ * stop by `k` gave, with no gradient made on any frame of the turn. A box (w > 0) is filled as it stands; without one, the current path
+ * is filled along the line (x, y) to (x1, y1).
+ */
+export function fillTurnRect(ctx: CanvasRenderingContext2D, owner: object, key: number, k: number, make: (rage: 0 | 1) => CanvasGradient, x: number, y: number, w: number, h: number) {
+  const part = k > TURN_EPS && k < 1 - TURN_EPS;
+  if (part || k <= TURN_EPS) {
+    ctx.fillStyle = keptGradient(owner, key * 2, () => make(0));
+    ctx.fillRect(x, y, w, h);
+    if (!part) return;
+  }
+  const was = ctx.globalAlpha;
+  if (part) ctx.globalAlpha = was * k;
+  ctx.fillStyle = keptGradient(owner, key * 2 + 1, () => make(1));
+  ctx.fillRect(x, y, w, h);
+  if (part) ctx.globalAlpha = was;
+}
+/** fillTurnRect for the current path: its gradients (unitLine) are laid from (x0, y0) to (x1, y1) */
+export function fillTurn(ctx: CanvasRenderingContext2D, owner: object, key: number, k: number, make: (rage: 0 | 1) => CanvasGradient, x0: number, y0: number, x1: number, y1: number) {
+  const part = k > TURN_EPS && k < 1 - TURN_EPS;
+  if (part || k <= TURN_EPS) {
+    fillAlong(ctx, keptGradient(owner, key * 2, () => make(0)), x0, y0, x1, y1);
+    if (!part) return;
+  }
+  const was = ctx.globalAlpha;
+  if (part) ctx.globalAlpha = was * k;
+  fillAlong(ctx, keptGradient(owner, key * 2 + 1, () => make(1)), x0, y0, x1, y1);
+  if (part) ctx.globalAlpha = was;
+}
+
+/** a glow's breathing alpha, in the steps its kept gradients are made for (128 to the whole: under a step of any colour) */
+export const breath = (a: number) => Math.round(Math.max(0, Math.min(1, a)) * 128);
+
+const VIGNETTE = {};
+/**
+ * The dark ring at the edges of the view: clear inside `r0` (as `inner`), `edge` (each "r,g,b") at `r1`, at `alpha`; its middle is `cy`
+ * of the way down. The radii are in heights of the view, so one ring kept for this shape of view serves every zoom.
+ */
+export function vignette(ctx: CanvasRenderingContext2D, vw: number, vh: number, cy: number, r0: number, r1: number, edge: string, alpha: number, inner = '0,0,0') {
+  let hue = 0;
+  for (let i = 0; i < edge.length; i++) hue = (hue * 31 + edge.charCodeAt(i)) % 65521;
+  const g = keptGradient(VIGNETTE, (Math.round(r0 * 1000) * 8192 + Math.round(r1 * 1000)) * 65536 + hue, () => {
+    const ring = ctx.createRadialGradient(0, 0, r0, 0, 0, r1);
+    ring.addColorStop(0, `rgba(${inner},0)`);
+    ring.addColorStop(1, `rgba(${edge},1)`);
+    return ring;
+  });
+  ctx.save();
+  ctx.globalAlpha *= alpha;
+  ctx.translate(vw / 2, vh * cy);
+  ctx.scale(vh, vh);
+  ctx.fillStyle = g;
+  ctx.fillRect(-vw / vh / 2, -cy, vw / vh, 1);
+  ctx.restore();
+}
+
+/** a picture of a shadowBlur glow, made once off the screen, and the scale (device px a unit) it was made at */
+export interface GlowPic {
+  cv: HTMLCanvasElement;
+  k: number;
+  pad: number;
+}
+const lineGlows = new Map<string, GlowPic>();
+/**
+ * The glow a level line has under shadowBlur, stamped from a picture made once: its two ends and a sliver of its middle, stretched. A
+ * shadow's blur is in device px whatever the zoom, so the picture is laid at the screen's own scale and the glow keeps its size.
+ */
+export function glowLine(ctx: CanvasRenderingContext2D, x0: number, x1: number, y: number, lineW: number, color: string, blur: number) {
+  const m = typeof document !== 'undefined' && typeof ctx.getTransform === 'function' ? ctx.getTransform() : null;
+  const sc = m ? Math.hypot(m.a, m.b) : 0;
+  if (!(sc > 0)) return;
+  // (made again only when the line itself is a different number of px thick)
+  const step = Math.round(Math.log2(sc) * 4);
+  const key = `${color}|${blur}|${lineW}|${step}`;
+  let b = lineGlows.get(key);
+  if (!b || canvasLost(b.cv, 'lair line glow')) {
+    const k = 2 ** (step / 4);
+    const pad = Math.ceil(blur * 1.8) + 2;
+    const cv = document.createElement('canvas');
+    cv.width = pad * 4 + 2;
+    cv.height = pad * 2 + 2;
+    const g = cv.getContext('2d');
+    if (!g) return;
+    // (the line itself is drawn off the canvas: only its shadow lands on it)
+    g.shadowColor = color;
+    g.shadowBlur = blur;
+    g.shadowOffsetX = cv.width * 2;
+    g.strokeStyle = '#000';
+    g.lineWidth = lineW * k;
+    g.beginPath();
+    g.moveTo(pad - cv.width * 2, cv.height / 2);
+    g.lineTo(pad * 3 + 2 - cv.width * 2, cv.height / 2);
+    g.stroke();
+    if (lineGlows.size > 12) lineGlows.clear();
+    lineGlows.set(key, (b = { cv, k, pad }));
+  }
+  const p = b.pad / sc;
+  const h = b.cv.height / sc;
+  const end = b.pad * 2;
+  ctx.drawImage(b.cv, 0, 0, end, b.cv.height, x0 - p, y - h / 2, p * 2, h);
+  ctx.drawImage(b.cv, end, 0, 2, b.cv.height, x0 + p, y - h / 2, x1 - x0 - p * 2, h);
+  ctx.drawImage(b.cv, end + 2, 0, end, b.cv.height, x1 - p, y - h / 2, p * 2, h);
 }
