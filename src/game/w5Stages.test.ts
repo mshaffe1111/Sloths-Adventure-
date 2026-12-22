@@ -128,9 +128,10 @@ test("5-2: Dot's rules, the threads and their sleeping spiders, the cakes, the B
     // the first cake, thread and Butler come well after the start, so Dot's line for each comes first
     assert.ok(x.threads![0].x0 > 1500 && x.cakes![0].x > 1500 && x.butlers![0].x > 1500);
     assert.ok(x.chairs!.some((c) => !c.wrapped) && x.chairs!.some((c) => c.wrapped));
-    const note = st.collectibles.find((c) => c.type === 'find');
-    assert.ok(note && note.findId === 'w5_note' && note.hidden === false, `seed ${s}: Pell's blanket note in plain sight`);
-    assert.equal(findForStage(5, 2)?.id, 'w5_note');
+    // (Pell's blanket note was here until 12-22: it is on 5-7 now, in plain sight on the empty chair, directLevel57.test.ts)
+    assert.equal(st.collectibles.find((c) => c.type === 'find'), undefined);
+    assert.equal(findForStage(5, 2), null);
+    assert.equal(findForStage(5, 7)?.id, 'w5_note');
   }
 });
 

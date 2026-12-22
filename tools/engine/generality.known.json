@@ -68,14 +68,6 @@
   {
    "file": "src/game/gen2/game.ts",
    "kind": "stage-id",
-   "code": "'5-7':",
-   "count": 1,
-   "why": "gen2's stage registry names 5-7's kit: each world file should register its own stages",
-   "owner": "the lead, from the R-165.123 burn-down (world data, the brief or a per-stage script)"
-  },
-  {
-   "file": "src/game/gen2/game.ts",
-   "kind": "stage-id",
    "code": "'5-9':",
    "count": 1,
    "why": "gen2's stage registry names 5-9's kit and kid runs: the world file's registration",
