@@ -11,9 +11,11 @@
  */
 
 import { canvasLost } from './canvasLost.ts';
+import { isHeldSheet, sheetSize, type HeldSheet } from './heldSheet.ts';
 
 interface Baked {
-  im: HTMLImageElement;
+  /** the sheet: a picture, or a bitmap a module holds (heldSheet.ts: Pokey's clips) */
+  im: HeldSheet;
   cv: HTMLCanvasElement | null;
   r: number;
   /** the most device px per sheet px seen since the last settle */
@@ -34,8 +36,9 @@ const COPY_UNDER = 2 / 3;
 
 function bake(b: Baked, r: number) {
   const im = b.im;
-  const w = Math.max(1, Math.round(im.naturalWidth * r));
-  const h = Math.max(1, Math.round(im.naturalHeight * r));
+  const z = sheetSize(im);
+  const w = Math.max(1, Math.round(z.w * r));
+  const h = Math.max(1, Math.round(z.h * r));
   const cv = document.createElement('canvas');
   cv.width = w;
   cv.height = h;
@@ -58,7 +61,7 @@ function bake(b: Baked, r: number) {
 export function settleSheetBakes() {
   if (typeof document === 'undefined') return;
   for (const b of ALL) {
-    if (b.need > 0 && b.im.complete && b.im.naturalWidth) {
+    if (b.need > 0 && isHeldSheet(b.im)) {
       const want = bakeScaleFor(b.need);
       if (b.need >= COPY_UNDER || want >= 1) {
         if (b.cv) b.cv.width = b.cv.height = 0;
@@ -88,8 +91,7 @@ export function drawSheet(
   dw: number,
   dh: number,
 ) {
-  const isImg = typeof HTMLImageElement !== 'undefined' && im instanceof HTMLImageElement;
-  if (!isImg || !im.complete || !im.naturalWidth || sw <= 0 || sh <= 0) {
+  if (!isHeldSheet(im) || sw <= 0 || sh <= 0) {
     ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
     return;
   }
@@ -146,10 +148,10 @@ export function warmSheetMips(ctx: CanvasRenderingContext2D): number {
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = 'high';
   for (const b of ALL) {
-    const src: CanvasImageSource | null = b.cv ?? (b.im.complete && b.im.naturalWidth ? b.im : null);
+    const src: CanvasImageSource | null = b.cv ?? (isHeldSheet(b.im) ? b.im : null);
     if (!src) continue;
-    const w = b.cv ? b.cv.width : b.im.naturalWidth;
-    const h = b.cv ? b.cv.height : b.im.naturalHeight;
+    const w = b.cv ? b.cv.width : sheetSize(b.im).w;
+    const h = b.cv ? b.cv.height : sheetSize(b.im).h;
     if (w < 8 || h < 8) continue;
     try {
       ctx.drawImage(src, 0, 0, w, h, 0, 0, 2, 2);

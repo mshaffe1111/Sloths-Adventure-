@@ -1,0 +1,17 @@
+wt-49a rep1 SPIREPROF spire-412x915-x1 frames=607 fps=29.62 work p50=26.6 p95=36.6 max=39.7 draw p95=36.1 gaps>50=2 worstGap=53 quality=0 hero={"x":7921,"y":1200,
+wt-49a rep1 SPIREPROF spire-915x412-x1 frames=608 fps=30 work p50=17.2 p95=24.4 max=32.3 draw p95=24.2 gaps>50=1 worstGap=55 quality=0 hero={"x":7863,"y":1200,"zo
+wt-49a rep1 FRAMEPROF 412x915 gaps [[0,121],[121,83]]
+wt-49a rep1 FRAMEPROF 915x412 gaps [[0,154]]
+wt-merge rep1 SPIREPROF spire-412x915-x1 frames=612 fps=29.98 work p50=24.9 p95=34.2 max=62 draw p95=33.6 gaps>50=2 worstGap=65.4 quality=0 hero={"x":7909,"y":1200,
+wt-merge rep1 SPIREPROF spire-915x412-x1 frames=606 fps=30 work p50=16.7 p95=23.4 max=38.1 draw p95=23.1 gaps>50=1 worstGap=57.9 quality=0 hero={"x":7844,"y":1200,"
+wt-merge rep1 FRAMEPROF 412x915 gaps [[3984,67]]
+wt-merge rep1 FRAMEPROF 915x412 gaps [[0,134],[134,67],[267,67]]
+wt-49a rep2 SPIREPROF spire-412x915-x1 frames=576 fps=27.81 work p50=32.1 p95=41.9 max=70.2 draw p95=41.5 gaps>50=14 worstGap=71.7 quality=0 hero={"x":7968,"y":12
+wt-49a rep2 SPIREPROF spire-915x412-x1 frames=610 fps=30 work p50=19.1 p95=29.3 max=31.9 draw p95=28.9 gaps>50=2 worstGap=54.8 quality=0 hero={"x":7881,"y":1200,"
+wt-49a rep2 FRAMEPROF 412x915 gaps [[78,67],[495,83],[745,67],[3978,67],[4145,67]]
+wt-49a rep2 FRAMEPROF 915x412 gaps [[34,67],[317,67]]
+wt-merge rep2 SPIREPROF spire-412x915-x1 frames=565 fps=27.47 work p50=34.2 p95=39.6 max=49.4 draw p95=39.1 gaps>50=2 worstGap=63.9 quality=0 hero={"x":7931,"y":120
+wt-merge rep2 SPIREPROF spire-915x412-x1 frames=608 fps=29.96 work p50=18.3 p95=26.8 max=32.6 draw p95=26.2 gaps>50=3 worstGap=60.6 quality=0 hero={"x":7873,"y":120
+wt-merge rep2 FRAMEPROF 412x915 gaps [[33,83],[117,67],[383,83],[550,67]]
+wt-merge rep2 FRAMEPROF 915x412 gaps [[0,80],[80,83]]
+EXIT 0

@@ -1,0 +1,24 @@
+{"stage":"4-9","bot":"kid","setting":"easy","orient":"sideways","wall":201,"end":"shrine","g":192.4,"x":36005,"exitX":36040,"lost":[],"hits":0,"rescues":0,"taps":4,"cardTaps":4,"pageErrors":0,"consoleErrors":0,"err":"","plats":[88,88],"endText":"STAGE CLEARED! Stage 4-9 · Nothing Climbs My Cliffs Easy NEW MEDALS Flawless! TIME 3:12 SCORE 7,350 BEST New! PETALS 49/49 FOES 0 HITS 0 Meeca's trail: Talon Go"}
+  SAID 1.7s x665: BEAT 00-foot
+  SAID 2.3s x840: BEAT 01-turn-line
+  SAID 2.9s x1006: DotWalk on. Her spire turns as you go!Tap here when you've read it. I'll wait!
+  SAID 7.7s x2050: Dot+1Walk on. Her spire turns as you go!Tap here when you've read it. I'll wait!
+  SAID 9.3s x2454: BEAT 02-ring1-frond
+  SAID 9.9s x2454: DotA fern! Stand still beside it, and it grows.Skip tips
+  SAID 40.9s x7209: BEAT 03-ring2-crumble
+  SAID 64.1s x12334: DotA door! Slide your thumb up to go through.
+  SAID 64.1s x12334: BEAT 04-door-line
+  SAID 66.6s x12884: BEAT 05-door-mouth
+  SAID 68.5s x13469: BEAT 06-far-face
+  SAID 73.4s x14477: BEAT 07-ring3-band
+  SAID 109.6s x19999: DotGusts blow on a beat. Watch the leaves.
+  SAID 112s x20351: Dot+1Gusts blow on a beat. Watch the leaves.
+  SAID 112s x20351: BEAT 08-ring4-gust
+  SAID 116.3s x21580: DotChimes! Wind's coming.
+  SAID 135.1s x26400: BEAT 09-ring5-glide
+  SAID 177.8s x32577: BEAT 10-ring6-dead-end
+  SAID 183.4s x33995: BEAT 11-ring6-door
+  SAID 187.7s x35214: BEAT 12-look-down
+  SAID 190.8s x35756: BEAT 13-her-ledge
+  SAID 191.7s x35996: BEAT 14-her-door
+EXIT 0
