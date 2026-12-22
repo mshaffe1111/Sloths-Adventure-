@@ -11,7 +11,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import './headlessDom.ts';
 import { RealPlay } from './realPlay.ts';
-import { GuideQueue, readMs, type GuideLine, type TickEnv } from './dotGuide.ts';
+import { GUIDE, GuideQueue, readMs, type GuideLine, type TickEnv } from './dotGuide.ts';
+import * as L from './lessons.ts';
 import { LESSONS, lessonDotLine, type LessonId } from './lessons.ts';
 import type { StageHint } from './protoStage.ts';
 
@@ -134,4 +135,75 @@ test('3. two stage lines due in one frame are both said, in order; one laid far 
   e.proto.hints.push(h('WATCH3 far one', x - 9000), h('WATCH3 far two', x - 7000));
   for (let i = 0; i < 5; i++) r.frame();
   assert.deepEqual(said.filter((t) => t.startsWith('WATCH3')), ['WATCH3 far two']);
+});
+
+/** the page's queue run frame by frame (a line's next step follows it, as DotGuide.tsx has it): what to send when, the env, and every showing with how long it was on screen */
+function run(ms: number, send: (t: number, q: GuideQueue) => void, env: (t: number) => Partial<TickEnv>, tips = true) {
+  const q = new GuideQueue(true, tips ? 30000 : 10000);
+  q.readDone = true;
+  q.fadeK = 3;
+  q.seesScreen = true;
+  if (tips) q.repeatMax = 1;
+  const shows: Array<{ key: string; from: number; landed?: number; up?: number; why?: string }> = [];
+  for (let k = 0; k * (1000 / 30) <= ms; k++) {
+    const t = k * (1000 / 30);
+    send(t, q);
+    q.tick(t, { danger: false, moveCount: () => 0, px: 0, ...env(t) });
+    for (const e of q.drain()) {
+      if (e.type === 'start') shows.push({ key: e.show.line.key, from: t });
+      else { const s = [...shows].reverse().find((r) => r.key === e.show.line.key)!; if (e.show.line.next && (e.why === 'done' || e.why === 'read')) q.push(e.show.line.next, t); s.why = e.why; if (s.landed !== undefined) s.up = Math.round(t - s.landed); }
+    }
+    const s = shows[shows.length - 1];
+    if (q.cur && !q.cur.onScreen && t - s.from >= GUIDE.flyMs) { q.onScreen(t); s.landed = t; }
+  }
+  return shows;
+}
+const once = (at: number, f: () => void) => { let sent = false; return (t: number) => { if (!sent && t >= at) { sent = true; f(); } }; };
+const laid = (key: string, text: string): GuideLine => ({ key, text, kind: 'story', who: 'Pokey', source: 'story', laid: true });
+
+test('3. two level lines of one moment (the second within half a second) are both said, the first read whole; he runs on meanwhile', () => {
+  // (3-7's last two, 67 px apart, the first 7.5 s to read: the second was dropped 0.4 s before its turn)
+  const A = laid('engine:a', 'Okay, I take back some of what I said about the dark.'), B = laid('engine:b', "We just weren't listening yet.");
+  let q0!: GuideQueue;
+  const a = once(4000, () => q0.push(A, 4000)), b = once(4240, () => q0.push(B, 4240));
+  const shows = run(40000, (t, q) => { q0 = q; a(t); b(t); }, (t) => ({ px: (285 * t) / 1000 }));
+  assert.deepEqual(shows.map((s) => s.key), ['engine:a', 'engine:b']);
+  assert.ok(shows[0].up! >= readMs(A.text) - 34, `the first whole: ${shows[0].up}`);
+});
+
+test('3. pin: a level line queued behind another a whole second later is of another moment: past its window it is dropped, as ruled (ENG-QUEUE 2)', () => {
+  const A = laid('engine:a', 'Okay, I take back some of what I said about the dark.'), B = laid('engine:b', "We just weren't listening yet.");
+  let q0!: GuideQueue;
+  const a = once(4000, () => q0.push(A, 4000)), b = once(5000, () => q0.push(B, 5000));
+  assert.deepEqual(run(40000, (t, q) => { q0 = q; a(t); b(t); }, (t) => ({ px: (285 * t) / 1000 })).map((s) => s.key), ['engine:a']);
+});
+
+test("3. a plain tip waiting out Tips' long gap does not keep this moment's story line off an empty card (3-9)", () => {
+  const FIRST = laid('engine:first', 'They came back. For us!');
+  const PLAIN: GuideLine = { key: 'engine:plain', text: 'So dark. Follow the fireflies.', kind: 'info', who: 'Dot', source: 'engine' };
+  let q0!: GuideQueue;
+  const a = once(3000, () => q0.push(FIRST, 3000)), b = once(8500, () => { q0.push(PLAIN, 8500); q0.push(WAY, 8500); });
+  const shows = run(20000, (t, q) => { q0 = q; a(t); b(t); }, () => ({}));
+  assert.deepEqual(shows.map((s) => s.key).slice(0, 2), ['engine:first', WAY.key]);
+});
+
+test('4. a card a reveal takes down half-read comes back after it, whole, on Tips too (3-3)', () => {
+  let q0!: GuideQueue;
+  const a = once(4000, () => q0.push(WAY, 4000)), r = once(9000, () => (q0 as unknown as { stepAside(t: number): void }).stepAside(9000));
+  const shows = run(60000, (t, q) => { q0 = q; a(t); r(t); }, (t) => ({ hush: t >= 9000 && t < 12000 ? (l) => l.kind !== 'must' : undefined }));
+  assert.equal(shows.length, 2, JSON.stringify(shows));
+  assert.ok(shows[1].from >= 12000 && (shows[1].up ?? Infinity) >= readMs(WAY.text) - 34, JSON.stringify(shows));
+});
+
+test("5. a lesson's card leaves when what it asks is done, but one that has landed stays a second first; its next step follows (3-7's rope)", () => {
+  const stale = (L as unknown as { lessonLineStale?: (l: GuideLine, s: { enemies: []; collectibles: []; hanging: boolean }) => boolean }).lessonLineStale;
+  assert.ok(stale, 'lessonLineStale');
+  const grabs = 5800, off = 16000;
+  let q0!: GuideQueue;
+  const a = once(5000, () => q0.push(lessonDotLine('rope', 'screen')!, 5000));
+  const shows = run(30000, (t, q) => { q0 = q; a(t); }, (t) => ({ stale: (l) => stale!(l, { enemies: [], collectibles: [], hanging: t >= grabs && t < off }) }));
+  assert.equal(shows[0].key, 'lesson:rope:0');
+  assert.ok(shows[0].up! >= GUIDE.doneGraceMs - 34 && shows[0].up! < GUIDE.doneGraceMs + 200, `up ${shows[0].up} ms from landing`);
+  assert.equal(shows[1]?.key, 'lesson:rope:1', 'then what to do now he hangs');
+  assert.ok(shows[1].up! >= readMs('Slide your thumb to creep along.') - 34, `read: ${JSON.stringify(shows)}`);
 });

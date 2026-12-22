@@ -1182,11 +1182,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
       }
       run.wasInRoom = inRoom;
       // (a reveal begins with a story aside up: it steps out of the way, and comes back after)
-      if (v.reveal && !run.wasReveal && run.queue.cur?.line.kind === 'story') {
-        const l = run.queue.cur.line;
-        run.queue.clear((q) => q.key === l.key, run.clock, true);
-        run.queue.push(l, run.clock);
-      }
+      if (v.reveal && !run.wasReveal && run.queue.cur?.line.kind === 'story') run.queue.stepAside(run.clock);
       run.wasReveal = v.reveal;
       run.engineNow = latest.current.engine;
       run.lastEnv = { danger, hold: cardUp, moveCount: run.countMove, swinging: run.view.swinging, gone: run.gone, stale: run.stale, late: run.late, nearGoal: run.nearGoal, behind: run.behind, away: run.away, hush: v.reveal ? run.hushReveal : inRoom ? run.hushRoom : undefined, px: run.view.px,

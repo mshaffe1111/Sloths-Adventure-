@@ -2620,7 +2620,8 @@ export class FirstTimerRun {
     e.resizeCanvas();
     this.dot = new DotShadow(id, !!opts.dotSetting);
     e.callbacks.onGuide = (text: string, s: number, passed?: boolean, o?: { teach?: true; lock?: true; warn?: true }) => this.dot.engine(text, s, passed, o);
-    e.callbacks.onLesson = (lid: LessonId) => this.dot.lesson(lid, !!(this.sim.p.climbing || this.sim.p.isVineSwinging || this.sim.p.hanging));
+    // (`held`: he has hold of the lesson's own thing, as the engine says and the page takes it: engine.ts onLesson)
+    e.callbacks.onLesson = (lid: LessonId, _x?: number, held?: boolean) => this.dot.lesson(lid, !!held);
     e.callbacks.onProgressUpdate = (cur: number, target: number) => {
       this.goal = { got: cur, need: target };
     };

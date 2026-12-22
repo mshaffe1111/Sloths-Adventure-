@@ -383,7 +383,7 @@ export interface GameEngineCallbacks {
   onCoach?: (step: CoachStep) => void;
   /** a first-time lesson is due: Dot says it as one of her lines, in play (DotGuide.tsx; the stage does not stop for it) */
   /** `x`: where the thing it is about stands (world), when it has one place (lessons.ts lessonPickedAt): her line's place, GuideLine.pastX */
-  /** (`held`: he had hold of a vine, a trunk or a rope as it fired, so its "grab it" step is over: ENG-WATCH3, the page read it a frame
+  /** (`held`: he had hold of the lesson's own thing, a vine, a trunk or a rope, as it fired, so its "grab it" step is over: ENG-WATCH3, the page read it a frame
    *  later, and on a slow phone the first climb's lesson was another line) */
   onLesson?: (id: LessonId, x?: number, held?: boolean) => void;
   /** 1-1's help offer holds the stage (true) or has let go of it (false): the app lets the phone sleep behind it */
@@ -8428,7 +8428,8 @@ export class GameEngine {
     this.lessonQuietUntil = this.gameTime + 6;
     this.lessonAt = this.gameTime;
     this.lessonLast = id;
-    this.callbacks.onLesson?.(id, thingX, !!(p.climbing || p.isVineSwinging || p.hanging));
+    // (the hold its first step asks for, not any hold: 3-7's rope lesson fired off a trunk beside the rope and began at "creep along")
+    this.callbacks.onLesson?.(id, thingX, id === 'rope' ? !!p.hanging : id === 'climb' ? p.climbing : !!p.isVineSwinging);
   }
 
   /** what Dot's guide needs to see, filled into `out` in place (nothing is allocated: it runs every frame) */

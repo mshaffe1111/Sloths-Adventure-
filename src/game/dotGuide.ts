@@ -828,6 +828,22 @@ export class GuideQueue {
     return d;
   }
 
+  /**
+   * The card up steps out of the way of something the camera shows (DotGuide: a reveal begins), and comes back after it to be read in full,
+   * unless it has been read. (ENG-WATCH3: it was taken down and sent again as a new line, and on Tips, where words are said once a stage,
+   * it was dropped: 3-3's story card, up 4.4 s of its 7.5, never came back)
+   */
+  stepAside(now: number): void {
+    const c = this.cur;
+    if (!c) return;
+    const read = now - (c.landedAt ?? c.startedAt) >= readMs(c.line.text);
+    this.events.push({ type: 'end', show: c, why: read ? 'read' : 'cut' });
+    this.cur = null;
+    this.clearCur = false;
+    this.endedAt = now;
+    if (!read) this.waiting.push({ line: c.line, until: now + GUIDE.backReadMs, seq: -++this.seq, base: c.line.move ? c.base : undefined, back: true });
+  }
+
   /** drop the waiting lines that match (the line up stays) */
   dropWaiting(match: (l: GuideLine) => boolean): void {
     this.waiting = this.waiting.filter((w) => !match(w.line));
@@ -996,8 +1012,10 @@ export class GuideQueue {
     //  (ENG-WATCH3: one that has LANDED keeps the screen doneGraceMs first; one still on its way with Dot goes at once, unseen)
     if (this.cur && this.cur.line.source === 'lesson' && !(this.cur.landedAt !== undefined && now - this.cur.landedAt < GUIDE.doneGraceMs) && env.stale?.(this.cur.line)) {
       const c = this.cur;
-      this.events.push({ type: 'end', show: c, why: 'cleared' });
-      if (now - c.startedAt < GUIDE.minShowMs) this.dropped.push(c.line);
+      // (seen, and with a next step: that step is for what he is doing now, and follows: 'done')
+      const next = !!c.line.next && c.landedAt !== undefined;
+      this.events.push({ type: 'end', show: c, why: next ? 'done' : 'cleared' });
+      if (!next && now - c.startedAt < GUIDE.minShowMs) this.dropped.push(c.line);
       this.cur = null;
       this.endedAt = now;
     }

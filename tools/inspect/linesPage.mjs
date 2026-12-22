@@ -153,7 +153,7 @@ await ctx.addInitScript(([d, stage, bot, setting, seed]) => {
           };
           const cb = P.callbacks, og = cb.onGuide, ol = cb.onLesson, op = cb.onProgressUpdate;
           cb.onGuide = (...a) => { const v = og?.(...a); try { r.dot.engine(a[0], a[1], a[2], a[3]); } catch {} return v; };
-          cb.onLesson = (...a) => { const v = ol?.(...a); try { r.dot.lesson(a[0], !!(P.player.climbing || P.player.isVineSwinging || P.player.hanging)); } catch {} return v; };
+          cb.onLesson = (...a) => { const v = ol?.(...a); try { r.dot.lesson(a[0], a[2] ?? !!(P.player.climbing || P.player.isVineSwinging || P.player.hanging)); } catch {} return v; };
           cb.onProgressUpdate = (...a) => { const v = op?.(...a); r.goal = { got: a[0], need: a[1] }; return v; };
           const resc = r.rescue.bind(r);
           r.rescue = () => { PB.rescues++; (PB.rescueWhy ??= []).push({ t: +P.gameTime.toFixed(1), x: Math.round(P.player.x), y: Math.round(P.player.y), stuck: JSON.stringify(r.stuck?.[r.stuck.length - 1] ?? null).slice(0, 300), lives: PB.lives.length }); return resc(); };
@@ -218,8 +218,8 @@ for (;;) {
   st = await page.evaluate(() => ({ done: window.__PB.done, err: window.__PB.err, g: window.__E.gameTime, x: Math.round(window.__E.player.x), steps: window.__PB.frames, frames: window.__VC.frames }));
   if (st.done || st.g > 1200 || Date.now() - wall > 600000) break;
 }
-// (2 s more: a closing line at the door)
-const cards = await page.evaluate(async () => { const f = window.__VC.frames; while (window.__VC.frames < f + 40) await new Promise((r) => { const c = new MessageChannel(); c.port1.onmessage = r; c.port2.postMessage(0); }); window.__VC.stop = true; return window.__CARDS; });
+// (and on to the clear card, 25 s of the stage at most: a closing line is said at the door, which waits for it)
+const cards = await page.evaluate(async () => { const f = window.__VC.frames, g = window.__E.gameTime; while (window.__E.gameTime < g + 25 && window.__VC.frames < f + 2500 && !/STAGE CLEARED/i.test(document.body.innerText)) await new Promise((r) => { const c = new MessageChannel(); c.port1.onmessage = r; c.port2.postMessage(0); }); window.__VC.stop = true; return window.__CARDS; });
 const play = await page.evaluate(() => ({ lives: window.__PB.lives.length, hits: window.__PB.hits.length, rescues: window.__PB.rescues, why: window.__WHY ?? [], hints: (window.__E.proto?.hints ?? []).map((h) => ({ x: h.x, text: h.text, own: !!(h.teach || h.story || h.warn), shown: !!h.shown })) }));
 await ctx.close();
 const up = (c) => (c.end ? c.end.g - (c.land ?? c.start).g : Infinity);
