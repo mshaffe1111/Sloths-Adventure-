@@ -38,6 +38,22 @@ is by the lead's ruling: the chair rooms on Easy (ledge 170).
 4. **The ceiling:** a door out must stand on a floor, so room 6's door is its ledge, and he hops up through the floor above.
 5. **The golden post's teeth:** take it and rooms 10 and 11 become one (ENG-W5F's row). Its card must say so.
 
+## Harder as it goes (HARDER.txt, 12-22): the target is kid 5 to 6 lost tries, adult 2 to 3, on Normal; Easy stays a cruise
+Now, with the eight stand-ins: no room asks for much, so no number here means anything yet. Room 7 loses nobody a try. That is the fault, not the pass.
+| room | lost tries wanted, kid / adult | how it gets there, all data |
+|---|---|---|
+| 1, 2 | 0 / 0 | as they are: they teach the door |
+| 3, 4 | 1 / 0 | 4 is 3 again, mirrored, with the maker's backwards tune: the old rhythm drops him |
+| 5 | 0 / 0 | the breath |
+| 6 | 1 / 0 | three passes under the spout, the last one ending on the flower |
+| 7 | 1 / 0 or 1 | petals at the piece's narrowest (70) and widest apart |
+| 8, if it is fair | 1 / 0 or 1 | two flowers, moved to stand before 11 |
+| 9, 10 | 0 or 1 / 0 | the joke does it |
+| 11 THE CRUX | 2 or 3 / 1 or 2 | the last leap goes from 24 px up to 125 px up, across 274: a run, a second jump and the leaf, about 77% of the best flight there is. Easy keeps 24 px |
+**Runs that ask nothing, over 700 px:** the foot, 1,000 px (becomes stairs with gaps and the butler's cup). The way from room 7 to room 10, about 1,220 px with the empty room in it:
+named story rest one. The top, 1,000 px: story rest two, cut to 5 s.
+**The brave way:** the golden post: take it, and 10 and 11 are one room.
+
 ## The old 5-9
 - w5_snail leaves for 5-3, which ships before or with this level (the lead). The defeat-the-spiders goal and Easy's 5 (EASY_GOAL_59) retire with the old level.
 - Tests naming it: goalsEasy, firstTimerBot, quotaReach; in gen2 gameReal, game, feel, doubleTaught, pipeline, w5Arena. Also stageSheets, stageClue, pokeyJournal,
