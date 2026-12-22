@@ -190,8 +190,7 @@ export const WAYSIDE: Record<number, WorldWay> = {
       // (6: halfway, on calm ground after the first ride (H4's first stretch, before the rest's panel: direct/level46.ts sets its exit
       //  so the bar's halfway falls there), never at the start: the lead's ruling 12-17; no dive moment exists)
       6: pokey('half', 'I started carving her a reply on a branch. I\'m up to "M." It\'s a good M.'),
-      // (the lead's words, 12-22: the new 5-7 lays no humming thread)
-      7: dot('half', 'They all sat down for a minute. There\'s moss on them now.'),
+      7: dot('half', 'Every thread here hums when you step on it. Walk like you owe the place money.'),
       8: dot('half', 'I\'m just checking it\'s still there. It\'s still there... I\'m going to check again.'),
     },
     // (the lead's words, 12-22: the old three were about webs and cake, said in levels with neither. RULE: a line after a fall names a thing only
