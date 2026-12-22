@@ -37,6 +37,7 @@ import { MODES, reached, travelSpan, type TravelMode } from './stageModes.ts';
 import { metBarOf, routeBarOf, type MetBar, type RouteBar } from './routeBar.ts';
 import { postMoments } from './post.ts';
 import type { PostPiece } from './pieces/postPiece.ts';
+import type { DarePiece } from './pieces/darePiece.ts'; // [ENG-W5F]
 import { flagFurther, towerLead } from './gen2/tower.ts';
 import { vaultSide as vaultSideOf } from './vineTop.ts';
 import { carry as settleCarry, climbEnd, drawnOff, newSettle, settleStep } from './vineFeel.ts';
@@ -143,6 +144,7 @@ import { drawGlowworm, drawThornVine, drawW3Decor, drawW3Fern, drawW3Piece, GLOW
 import { inReach, VINE, vinePeriod, vinePhase, vineSees } from './thornVine.ts';
 import { drawAbyss, drawLandingShadow, MIST_LOOK, W4Play } from './w4Play.ts';
 import { cardScale, W5Play } from './w5Play.ts';
+import { SNIFF } from './w5Feast.ts'; // (ENG-W5D)
 import { CastPlay, groundUnder, type CastHero } from './castPlay.ts';
 import { WantPlay, landsOn, wantMoments } from './wantPlay.ts';
 import { calmedLineUp, drawWantBody, drawWantsBack, drawWantsFront, wantBox, wantKeepOuts } from './wantArt.ts';
@@ -175,6 +177,7 @@ const NO_W5_THINGS: readonly never[] = [];
 const STACK_FEET_MAX = 0.85;
 import { setGuideKeepOuts, type KeepOutBox } from './guideKeepOut.ts';
 import { recordCake } from './w5Kit.ts';
+import { SILK } from './w5Pads.ts'; // (ENG-W5E)
 import { DotRun } from './dotFlightRun.ts';
 import { SlideRun } from './w7SlideRun.ts';
 import { drawJarMeter, jarFrame, jarHeroImage, LanternRun } from './w8LanternRun.ts';
@@ -927,6 +930,21 @@ export class GameEngine {
     },
     // (a piece's line, a must on every help setting: engine.ts GuideOpts `warn`)
     say: (text) => e.guide(text, TIP_SAY_S, WARN_LINE),
+    // [ENG-W5F: the golden orchid posts' three words, pieces/darePiece.ts]
+    tip: (key, text, seconds) => {
+      const id = e.currentStage.config.id;
+      if (e.arriving || tipHeard(id, key)) return;
+      markTipHeard(id, key);
+      e.guide(text, seconds);
+    },
+    passTip: (text) => e.callbacks.onGuide?.(text, 0, true),
+    moment: (name, on = true) => {
+      const i = e.moments.indexOf(name);
+      if (on && i < 0) e.moments.push(name);
+      else if (!on && i >= 0) e.moments.splice(i, 1);
+    },
+    savePlace: (x, y, how) => e.savePlace(x, y, how),
+    // [/ENG-W5F]
     // (Dot's help when he is lost, lostWatch.ts: struggle help in its own key; at rung 2 she flies toward the place)
     help: (text, o) => e.guide(text, TIP_SAY_S, { lost: { key: o.key, ...(o.at ? { at: { ...o.at } } : {}) } }),
     shake: (n) => {
@@ -1472,6 +1490,8 @@ export class GameEngine {
     this.w4 = this.proto?.w4 ? new W4Play(this.proto.w4, this.platforms, this.vines) : null;
     // (World 5's pieces, and soft ground wherever a stage lays it: w5Kit.ts SOFT)
     this.w5 = this.proto?.w5 || this.platforms.some((q) => q.soft) ? new W5Play(this.proto?.w5 ?? {}, this.platforms, this.vines) : null;
+    // (ENG-W5E: the silk lines that let go are the engine's to catch, and never in the stage's own list of lianas, w5Pads.ts)
+    if (this.w5?.web?.vines.length) this.vines = [...this.vines, ...this.w5.web.vines];
     this.moments.length = 0;
     this.startCast();
     // (every world, the generated stages too, Gemini G4: not Meeca's stage, the boss arenas or Dot's flight)
@@ -2318,6 +2338,8 @@ export class GameEngine {
     this.camFrame = null;
     // (the glide-in: the view holds where he will land, framed with him, stepArrive)
     if (this.arriving) this.frameArrive();
+    // (ENG-W5E: a leaf-pad tune is watched whole from its bark, and while he crosses it)
+    if (this.w5?.web && !this.camFrame) this.camFrame = this.w5.web.frame(this.player);
     if (this.pieces.length) {
       stepPieces(this.pieces, dt, this.pieceHost);
       this.humStep();
@@ -2667,7 +2689,7 @@ export class GameEngine {
         // (the timed swing's catch, physics.ts TIMED.grabX: 60 px, Easy's 76; the stage checks assume it, and it used to be a fixed 48 here)
         // (a liana that is not there now is not caught: Vine.off. protoArt.ts already left an off liana undrawn while it stayed catchable;
         // a startled false liana is the first piece to set it: vineSnakePiece.ts)
-        if (!v.off && canGrabSwing(p.x, p.y, v, this.vineClock)) {
+        if (!v.off && canGrabSwing(p.x, p.y, v, this.vineClock) && !this.w5?.web?.dropping && !(v.slip && Math.abs(p.x - v.x) > SILK.grab)) {
           nearSwingVine = v;
           break;
         }
@@ -2994,8 +3016,16 @@ export class GameEngine {
           nearSwingVine.swingAngle = sw.angle;
         }
 
+        // (ENG-W5E: a silk line lets go by itself, straight down, and a flick on it only lets go: w5Pads.ts SILK)
+        if (nearSwingVine.slip && this.w5?.web?.letsGo(nearSwingVine, this.input.state.jumpPressed)) {
+          Object.assign(p, { isVineSwinging: false, vx: 0, vy: 60, jumpsLeft: 0 });
+          this.input.state.jumpPressed = false;
+          this.vineCooldownTimer = 0.5;
+          this.swungOff = this.lastReleasedVineId = nearSwingVine.id;
+          sound.playWhoosh();
+        }
         // --- NATURAL SWING EXIT 1: DROP / LET GO (Holding Down + Jump, or Down at low speed) ---
-        if (this.input.state.down && this.input.state.jumpPressed) {
+        else if (this.input.state.down && this.input.state.jumpPressed) {
           p.isVineSwinging = false;
           this.input.state.jumpPressed = false;
           this.vineCooldownTimer = 0.45; // Prevent re-grab!
@@ -3343,7 +3373,7 @@ export class GameEngine {
           if (plat.type !== 'bouncy' || plat.broken) continue;
           if (p.x + 12 > plat.x && p.x - 12 < plat.x + plat.width && p.y > plat.y && p.y <= plat.y + plat.height + 8 && p.vy >= -100) {
             p.y = plat.y;
-            this.bounceOff();
+            this.bounceOff(plat);
             break;
           }
         }
@@ -3442,7 +3472,7 @@ export class GameEngine {
         // Bouncy mushroom: it always throws him (a jump pressed just before landing on it is used up by the bounce, never a weaker jump)
         if (plat.type === 'bouncy') {
           this.jumpBufferTimer = 0;
-          this.bounceOff();
+          this.bounceOff(plat);
         } else if (this.jumpBufferTimer > 0) {
           // Jump Buffering: a jump tapped just before landing leaves now, the same jump as one pressed standing here (webs, spores)
           this.groundJump();
@@ -3556,7 +3586,7 @@ export class GameEngine {
       // Checkpoints
       for (const cp of this.currentStage.checkpoints ?? []) {
         // (a flag on a shut fig gate's bough waits for the gate to open: never claimed from on or over the shut wood, fieldPlay.ts)
-        if (!cp.reached && Math.abs(p.x - cp.x) < 70 && p.y > cp.y - 150 && p.y < cp.y + 40 && !this.field?.flagWaits(cp.x, cp.y)) {
+        if (!cp.reached && !cp.closed && Math.abs(p.x - cp.x) < 70 && p.y > cp.y - 150 && p.y < cp.y + 40 && !this.field?.flagWaits(cp.x, cp.y)) {
           cp.reached = true;
           recorder.event('checkpoint', Math.round(cp.x));
           // a flag touched while backtracking never replaces a later one (a tall climb goes up, a run goes right, a descent goes down)
@@ -3565,7 +3595,7 @@ export class GameEngine {
             // the Android app keeps it, so a run cut off by the phone comes back here (flagResume.ts)
             if (nativeApp()) saveFlag(this.currentStage.config.id, cp.x, cp.y, this.heldRun());
           }
-          this.addFloatingText('CHECKPOINT!', cp.x, cp.y - 90, '#fde047');
+          this.addFloatingText('CHECKPOINT!', cp.x, cp.y - (cp.post ? 164 : 90), '#fde047'); // [ENG-W5F] (over a post's bloom: the flower landing is the moment)
           this.spawnSparkBurst(cp.x, cp.y - 40, '#fde047');
           sound.playCheckpoint();
           buzz('checkpoint');
@@ -6671,9 +6701,10 @@ export class GameEngine {
   }
 
   /** Lose a life and respawn at the last checkpoint, or end the run when none are left. */
-  private bounceOff() {
+  private bounceOff(plat: Platform) {
     const p = this.player;
-    p.vy = -PHYS.bounceV;
+    // (ENG-W5D: a swelling jelly, or one heaving with a broken cookie, throws higher: w5Feast.ts thrown)
+    p.vy = -PHYS.bounceV * (this.w5?.feast?.thrown(plat.id, p.x) ?? 1);
     recorder.moveOnce('bounce', p.x);
     this.launched = true;
     p.grounded = false;
@@ -6683,7 +6714,9 @@ export class GameEngine {
     p.squashY = 1.38;
     p.bounce = { kind: 'spring', t: 0 };
     sound.playBounce();
-    this.spawnSparkBurst(p.x, p.y, '#facc15');
+    // (ENG-W5D: a bouncy piece with its own art shows the landing itself, a jelly squashing: bounce after bounce, the sparks' glows were four
+    //  gradients a frame, twice drawcheck's limit)
+    if (!plat.art) this.spawnSparkBurst(p.x, p.y, '#facc15');
   }
 
   private loseLife(reason: 'water' | 'pit' | 'hurt') {
@@ -7208,6 +7241,38 @@ export class GameEngine {
     }
   }
 
+  /**
+   * [ENG-W5F] a golden orchid post's rest (StagePiece host savePlace; pieces/darePiece.ts): 'shut', it saves him no more, and if it held his
+   * place he comes back to the furthest rest he has reached before it (or the start); 'open', it can be claimed again (the flags' own loop
+   * does it where he stands). The app's kept flag is written again with what he holds now, or forgotten when only the start is left
+   */
+  private savePlace(x: number, y: number, how: 'shut' | 'open' | 'same') {
+    const st = this.currentStage, cps = st.checkpoints ?? [];
+    const at = cps.find((c) => c.x === x && c.y === y);
+    if (!at) return;
+    if (how === 'open') {
+      delete at.closed;
+      at.reached = false;
+      return;
+    }
+    if (how === 'shut') {
+      at.closed = true;
+      if (this.checkpoint.x === x && this.checkpoint.y === y) {
+        let back = { x: st.spawnX, y: st.spawnY };
+        for (const c of cps) if (c.reached && !c.closed && flagFurther(st, this.mode, c, back)) back = { x: c.x, y: c.y };
+        this.checkpoint = back;
+      }
+    }
+    if (!nativeApp()) return;
+    const c = this.checkpoint;
+    if (cps.some((q) => q.x === c.x && q.y === c.y)) saveFlag(st.config.id, c.x, c.y, this.heldRun());
+    else clearFlag();
+  }
+  /** [ENG-W5F] the stage's golden orchid posts, steam and baskets, or none */
+  private get dare(): DarePiece | undefined {
+    return this.pieces.find((q) => q.kind === 'dare') as DarePiece | undefined;
+  }
+
   private flagTried = false;
 
   /** what this run holds now, kept with a flag on the Android app (flagResume.ts) so a run the phone cut off comes back whole */
@@ -7229,6 +7294,7 @@ export class GameEngine {
       },
       kills: { ...this.statKills },
       seen: Array.from(this.statSeen),
+      ...(this.dare ? { posts: this.dare.held() } : {}), // [ENG-W5F]
     };
   }
 
@@ -7261,6 +7327,7 @@ export class GameEngine {
     this.statKicks = n('kicks');
     this.statKills = { ...h.kills };
     for (const k of h.seen) this.statSeen.add(k);
+    this.dare?.restore(h.posts, this.pieceHost); // [ENG-W5F]
     this.gameTime = h.t;
     this.runScore = h.score;
     this.lives = Math.max(1, Math.min(this.maxLives, h.lives));
@@ -7626,6 +7693,7 @@ export class GameEngine {
     }
     for (const cp of this.currentStage.checkpoints ?? []) {
       if (cp.x < x0 - 80 || cp.x > x1 + 80) continue;
+      if (cp.post) continue; // [ENG-W5F] (a golden orchid post draws itself: pieces/darePiece.ts)
       // (a lantern is its own checkpoint's picture: no pennant over it, hushArt.ts)
       if (this.currentStage.hush?.lanterns.some((l) => l.x === cp.x && l.y === cp.y)) continue;
       // World 5: the painted lace pennant
@@ -8602,6 +8670,7 @@ export class GameEngine {
     const keep = this.guideKeep;
     keep.length = 0;
     if (this.pieces.length) piecesGuideWants(this.pieces, keep);
+    this.w5?.feast?.guideWants(this.player, keep); // (ENG-W5D: the jellies he is coming down on)
     if (shelter || keep.length) {
       for (const b of wantsOut) keep.push(b);
       if (shelter) keep.push(shelter);
@@ -8619,6 +8688,9 @@ export class GameEngine {
     //  takes or wherever she was. She is in the card's own picture, as the chapter drew her: ENG-42A P11, 4-84 'fall', where she flew
     //  ahead of him and the card came up over her. Her words come from her place, and she says none in a hold)
     if (this.panelHold) { out.light.on = true; out.light.held = true; }
+    // (ENG-W5D: while she tugs him off a cake the feast draws her at his back, w5FeastLook.ts: no second Dot)
+    const sniff = this.w5?.feast?.sniffing;
+    if (sniff && sniff.t > 0.2) Object.assign(out.light, { on: true, held: true, x: this.player.x - sniff.dir * SNIFF.at, y: this.player.y - 58 });
     // (3-5's lanterns: Dot will not come into the dark, she waits at the last lantern behind him, by the hum's own place rule)
     if (!out.light.on && this.lanternLit.length) {
       const at = placeOf(this.lanternLit, this.player.x, this.mode.travel === 'left' ? -1 : 1);
@@ -9329,7 +9401,7 @@ export class GameEngine {
     // the bounce mushrooms wear the gold rim too (they sit in the scenery's colours): about the painted cap itself, and none while the
     // cap is not in (a rim over nothing read as an empty pickup ring, F12: bounceArt.ts bounceAuraBox)
     for (const pl of this.platforms) {
-      if (pl.type !== 'bouncy' || pl.broken) continue;
+      if (pl.type !== 'bouncy' || pl.broken || pl.art) continue; // (ENG-W5D: one with its own art wears no cap's rim)
       if (pl.x + pl.width < this.camera.x - 60 || pl.x > this.camera.x + this.camera.viewportWidth + 60) continue;
       const box = bounceAuraBox(pl, world.id);
       if (!box) continue;
@@ -9750,9 +9822,12 @@ export class GameEngine {
     const drawOff = (this.mc ? this.meecaOff : this.wallOff) + (this.w5?.wobble(this.gameTime) ?? 0) + vs.x;
     const drawDy = vs.y + (this.w5?.drawSink ?? 0);
     const shiftOff = Math.abs(drawOff) > 0.3 || Math.abs(drawDy) > 0.3;
-    if (shiftOff) {
+    // (ENG-W5D: sniffing a cake he leans in about his feet)
+    const leanIn = this.w5?.feast?.sniffing, shift = shiftOff || !!leanIn;
+    if (shift) {
       ctx.save();
       ctx.translate(drawOff, drawDy);
+      if (leanIn) { ctx.translate(this.player.x, this.player.y); ctx.rotate(leanIn.dir * leanIn.lean * SNIFF.tilt); ctx.translate(-this.player.x, -this.player.y); }
     }
     // carrying, throwing or setting down: Matt's carry poses (puzzlePlay.ts drawPokey)
     // (Meeca's stage: her own sheet draws her carrying, in the chair and on the silk: meecaArt.ts meecaPose)
@@ -9786,7 +9861,7 @@ export class GameEngine {
       if (this.quality === 0 && polishTier() === 0 && !pskip('lit')) drawLit(ctx, rig, dpr * this.zoom, hp.x, hp.y, (c) => drawHeroSloth(c, hp, this.gameTime));
       else drawHeroSloth(ctx, hp, this.gameTime);
     } else if (!kitPose) drawHeroSloth(ctx, this.player, this.gameTime);
-    if (shiftOff) ctx.restore();
+    if (shift) ctx.restore();
     this.kit?.drawFront(ctx, this.player, kitPose);
     this.drawCalmWater(ctx, true);
     heroClipsLive(false);
@@ -11661,7 +11736,10 @@ export class GameEngine {
     const poke = inp.punchPressed || inp.jumpPressed || inp.kickPressed;
     this.w5Poke = poke && !this.w5PokeWas;
     this.w5PokeWas = poke;
-    if (!this.w5!.held) return;
+    // (ENG-W5D: sniffing a cake he is held a moment; a Jump ends it there and then, and is his)
+    const feast = this.w5!.feast;
+    if (feast?.held && inp.jumpPressed) feast.breakOff();
+    if (!this.w5!.held && !feast?.held) return;
     Object.assign(inp, { left: false, right: false, up: false, down: false, jumpPressed: false, jumpHeld: false, punchPressed: false, kickPressed: false, megaPunchPressed: false });
     this.jumpBufferTimer = 0;
     this.upIntent = 0;
@@ -11679,7 +11757,6 @@ export class GameEngine {
       player: p,
       // (his thumb as w5Controls read it, before a seat holding him took it)
       steer: this.w5Steer,
-      moment: (m) => { if (!this.moments.includes(m)) this.moments.push(m); }, // (ENG-LIGHT: 'light:dusk')
       poke: this.w5Poke,
       easy: this.easy,
       // (the spiders crouch only in full view: the real view at every orientation, viewportWidth being the CSS width over the zoom)
@@ -11695,6 +11772,12 @@ export class GameEngine {
         markTipHeard(id, key);
         this.guide(text, seconds);
       },
+      // (ENG-W5D: the feast's story lines, each by its speaker, seen on every help setting: GuideOpts.laid)
+      say: (key, text, who, seconds) => {
+        if (tipHeard(id, key)) return;
+        markTipHeard(id, key);
+        this.guide(text, seconds, { who, laid: true });
+      },
       clearTip: () => this.clearGuide(),
       clearTipIf: (text) => {
         if (this.stageHint?.text === text) this.clearGuide();
@@ -11707,6 +11790,10 @@ export class GameEngine {
       ate: () => {
         recordCake(id);
       },
+      dust: (x, y) => this.spawnJumpDust(x, y), thup: (near) => sound.playLogKnock(near), // ENG-W5C
+      // (ENG-W5E: the web's plucked notes on the hum's live voices, and its moments for the story lines)
+      notes: (cues) => sound.humTick(this.gameTime, cues),
+      moment: (m) => { if (!this.moments.includes(m)) this.moments.push(m); },
       sfx: (kind) => {
         if (sound.playPuzzle(kind)) return;
         if (kind === 'hum') sound.playVineGrab();

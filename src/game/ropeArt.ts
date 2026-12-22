@@ -30,6 +30,8 @@ function load() {
 export function warmRopeKit() {
   load();
 }
+/** the rope kit's image once it has loaded, or null (a piece that hangs something from the painted rope: w5DareLook.ts) [ENG-W5F] */
+export const ropeKitImage = (): HTMLImageElement | null => (ready ? img : null);
 
 /** how thick the painted rope is drawn (world units) */
 export const ROPE_THICK = 9;

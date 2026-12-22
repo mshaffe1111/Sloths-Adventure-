@@ -424,7 +424,8 @@ export function playedRoute(stage: GeneratedStage, P: ModelParams = MODEL_TYPICA
       //  route at all (NaN); ENG-46A fault job F2. World 4's warm air is not routed here, as before: routed, 4-2's loop read 258 s against
       //  its bots' 144-196 s, so it keeps its own reading until a job times it truly)
       const u = /^u\d+$/.test(n) ? stage.updrafts?.[Number(n.slice(1))] : undefined;
-      if (u && !(stage.dives ?? []).some((d) => d.wake.x0 === u.x0 && d.wake.x1 === u.x1 && d.wake.top === u.top && d.wake.bottom === u.bottom)) continue;
+      if (u && !(stage.dives ?? []).some((d) => d.wake.x0 === u.x0 && d.wake.x1 === u.x1 && d.wake.top === u.top && d.wake.bottom === u.bottom)
+        && !(stage.dare?.steams ?? []).some((s) => s.x0 === u.x0 && s.x1 === u.x1 && s.high === u.top && s.floor === u.bottom)) continue; // [ENG-W5F: a ride on teapot steam is routed as her wake's is]
       if (u) {
         for (const m of graph.adj.get(n) ?? []) {
           const r = byKey.get(m);
