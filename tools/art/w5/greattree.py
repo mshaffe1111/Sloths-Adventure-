@@ -95,7 +95,7 @@ def limb(can, sheet, pts, wide, line=3.0, ends=0.0, roll=0.0, ink=1.0, dark=.42,
     pos = np.clip(np.interp(s[k] + al, s, np.arange(N)), 0, N - 1); half = np.interp(pos, np.arange(N), wd + wob)
     ins = half - np.abs(off); keep = (ins > 0) & (np.abs(al) < 6); iy, ix, off, half, ins, al, k = [q[keep] for q in (iy, ix, off, half, ins, al, k)]
     S_ = s[k] + al; u = off / np.maximum(half, 1); sh, sw = sheet.shape[:2]; span = min(sw * .9, max(wide) * 1.05)
-    sx = roll * (sw - span) + (u * .5 + .5) * span; sy = np.abs(S_ + start) % (sh - 2)
+    sx = roll * (sw - span) + (u * .5 + .5) * span; sy = (sh - 2) - np.abs((S_ + start) % (2 * (sh - 2)) - (sh - 2))  # (there and back again up the sheet: no seam)
     col = np.stack([nd.map_coordinates(sheet[..., c], [sy, sx], order=1, mode='reflect') for c in range(3)], 1)
     col *= (1.06 - dark * np.abs(u) ** 2.4)[:, None]
     e = (np.clip((line - ins) / 1.5, 0, 1) * ink)[:, None]; col = col * (1 - e) + np.array([36, 22, 52]) * e
@@ -140,8 +140,8 @@ def save(can, name, q=86):
     os.makedirs(OUT, exist_ok=True); im.save(os.path.join(OUT, name), quality=q, method=6); print(name, im.size, os.path.getsize(os.path.join(OUT, name)) // 1024, 'KB'); return im
 
 
-# the trunk: 640 world px wide over its roots, 250 where it goes up into its own leaves, 4300 with them; its boughs reach REACH beyond its foot
-FOOT, TOP, TALL, REACH = 640, 250, 4300, 560
+# the trunk: 640 world px wide over its roots, 250 where it goes up into its own leaves, 5150 with them; its boughs reach REACH beyond its foot
+FOOT, TOP, TALL, REACH = 640, 250, 5150, 560
 
 
 def bark_sheet():
@@ -159,7 +159,7 @@ def tree(sheet):
     can = np.zeros((H, W, 4), np.float32); cx = W / 2; LEAF = crowns(); px = lambda x, up: (cx + x * K, H - up * K)
     inside = lambda p, w: (min(W - w * K / 2 - 3, max(w * K / 2 + 3, p[0])), p[1])  # (a leaf crown is never cut by the picture's edge)
     # the boughs, behind the trunk: their roots go into it, a leaf crown on each end and fork
-    for i, (side, up, reach, th) in enumerate(((-1, 560, 540, 190), (1, 1010, 540, 200), (-1, 1560, 540, 180), (1, 2060, 520, 185), (-1, 2640, 530, 170), (1, 3120, 520, 160), (-1, 3640, 480, 140))):
+    for i, (side, up, reach, th) in enumerate(((-1, 560, 540, 190), (1, 1010, 540, 200), (-1, 1560, 540, 185), (1, 2060, 530, 190), (-1, 2640, 540, 180), (1, 3120, 530, 170), (-1, 3680, 530, 160), (1, 4130, 510, 150), (-1, 4560, 470, 130))):
         h = (FOOT + (TOP - FOOT) * up / TALL) / 2; at = lambda q, dy: px(side * (h + q * reach), up + dy)
         for q, dy, w in ((.6, 235, 330), (.92, 60, 380)): stamp(can, LEAF[(i + int(q * 3)) % 2], *inside(at(q, dy + 26), w), w * K, i % 2)
         limb(can, sheet, [px(side * (h - 60), up - 210), at(.16, -120), at(.34, 40), at(.62, 215)], [th * .62 * K, th * .4 * K, th * .16 * K], roll=.5, start=i * 90)
@@ -171,7 +171,7 @@ def tree(sheet):
         p = [px(a * at(u) + d * g, u) for u, d in ((TALL - 200, 0), (TALL * .72, 12), (TALL * .45, -16), (TALL * .2, 0), (420, 0))] + [px(a * FOOT + (c - a * FOOT) * .25, 90), px(c, -34)]
         limb(can, sheet, p, [w * at(u) * K for u in (TALL, TALL * .72, TALL * .45, TALL * .2, 420)] + [w * FOOT * .9 * K, end * K], line=2.6, roll=(a + .5) * .95, ink=.8, dark=.5, start=i * 210)
     # its own top leaves: the trunk goes up into them
-    for x, up, w in ((-210, 4090, 420), (220, 4070, 430), (0, 4170, 470), (-110, 3960, 340), (130, 3950, 350)): stamp(can, LEAF[(x > 0) * 1], *px(x, up), w * K, x < 0)
+    for x, up, w in ((-210, TALL - 210, 420), (220, TALL - 230, 430), (0, TALL - 130, 470), (-110, TALL - 340, 340), (130, TALL - 350, 350)): stamp(can, LEAF[(x > 0) * 1], *px(x, up), w * K, x < 0)
     # hazed: the evening's violet over it, less light and dark in it, so it stands back behind the logs he walks on
     can[..., :3] = can[..., :3] * .66 + np.array([98, 80, 146]) * .34
     return can
