@@ -1,0 +1,30 @@
+level reach 552 up 50 440 up 85 360 down 50 654
+normal 2 the first breath moon bbbbbb  whole 1240 up -10 reach 575 CANNOT (ground under) timed ones skipped: 
+normal 3 one flower       moon blblb   whole 924 up 60 reach 416 CANNOT  timed ones skipped: 244 LEAPT, 244 LEAPT
+normal 3 one flower       moon ssblb   whole 994 up -188 reach 865 CANNOT  timed ones skipped: 484 LEAPT, 244 LEAPT
+normal 4 the stare        moon bbb     whole 610 up -78 reach 709 CAN (ground under) timed ones skipped: 122 LEAPT
+normal 4 the stare        moon bb      no far bank (ground under) timed ones skipped: 459 LEAPT
+normal 4 the stare        moon bbb     no far bank (ground under) timed ones skipped: 
+normal 5 two flowers      moon bllb    whole 754 up -50 reach 654 CANNOT (ground under) timed ones skipped: 414 LEAPT
+normal 5 two flowers      moon sblb    whole 682 up 45 reach 449 CANNOT (ground under) timed ones skipped: 244 LEAPT, 244 LEAPT
+normal 5 two flowers      pads three   whole 584 up 86 reach 360 CANNOT  timed ones skipped: 
+normal 6 the dark flower  dark bbb     whole 584 up 90 reach 351 CANNOT  timed ones skipped: 
+normal 7 the full ask     moon bllb    whole 754 up 112 reach 322 CANNOT  timed ones skipped: 414
+normal 7 the full ask     moon llb     whole 584 up 64 reach 407 CANNOT  timed ones skipped: 414
+normal 7 the full ask     moon llb     whole 584 up 66 reach 402 CANNOT  timed ones skipped: 414
+normal 7 the full ask     moon bllb    whole 754 up 128 reach 290 CANNOT  timed ones skipped: 414
+normal 7 the full ask     moon llb     whole 584 up 74 reach 388 CANNOT  timed ones skipped: 414
+normal 7 the full ask     moon ssb     whole 584 up 78 reach 379 CANNOT  timed ones skipped: 414
+normal 7 the full ask     pads five    whole 584 up 86 reach 360 CANNOT  timed ones skipped: 
+easy 3 one flower       moon blblb   whole 924 up 60 reach 416 CANNOT  timed ones skipped: 244 LEAPT, 244 LEAPT
+easy 3 one flower       moon sbblb   whole 994 up -188 reach 865 CANNOT  timed ones skipped: 314 LEAPT, 244 LEAPT
+easy 4 the stare        moon bbb     whole 610 up -78 reach 709 CAN (ground under) timed ones skipped: 122 LEAPT
+easy 4 the stare        moon bb      no far bank (ground under) timed ones skipped: 459 LEAPT
+easy 5 two flowers      moon bllb    whole 754 up -50 reach 654 CANNOT (ground under) timed ones skipped: 414 LEAPT
+easy 5 two flowers      moon sblb    whole 682 up 45 reach 449 CANNOT (ground under) timed ones skipped: 244 LEAPT, 244 LEAPT
+easy 7 the full ask     moon bllb    whole 754 up 112 reach 322 CANNOT  timed ones skipped: 414
+easy 7 the full ask     moon llb     whole 584 up 64 reach 407 CANNOT  timed ones skipped: 414
+easy 7 the full ask     moon llb     whole 584 up 66 reach 402 CANNOT  timed ones skipped: 414
+easy 7 the full ask     moon bllb    whole 754 up 128 reach 290 CANNOT  timed ones skipped: 414
+easy 7 the full ask     moon llb     whole 584 up 74 reach 388 CANNOT  timed ones skipped: 414
+easy 7 the full ask     moon sbb     whole 584 up 78 reach 379 CANNOT  timed ones skipped: 244 LEAPT

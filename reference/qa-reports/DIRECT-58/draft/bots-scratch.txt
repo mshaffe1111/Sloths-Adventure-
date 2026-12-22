@@ -1,0 +1,10 @@
+kid normal 1 shrine PASS t 157.8 lives 0 resc 0 sits 0  | deaths  | 1:13 2:7 3:18 4:11 5:28 6:14 7:47 8:5 9:14 end x 28701/507
+kid normal 2 shrine PASS t 157.1 lives 0 resc 0 sits 0  | deaths  | 1:14 2:7 3:17 4:11 5:27 6:13 7:48 8:5 9:13 end x 28701/507
+adult normal 1 shrine PASS t 155.0 lives 0 resc 0 sits 0  | deaths  | 1:13 2:7 3:19 4:11 5:27 6:13 7:45 8:5 9:15 end x 28701/507
+adult normal 2 shrine PASS t 154.1 lives 0 resc 0 sits 0  | deaths  | 1:15 2:7 3:17 4:11 5:27 6:13 7:45 8:5 9:14 end x 28701/507
+child normal 1 shrine PASS t 246.5 lives 0 resc 0 sits 0  | deaths  | 1:38 2:10 3:22 4:15 5:36 6:26 7:52 8:18 9:28 end x 28698/507
+middle normal 1 shrine PASS t 170.0 lives 0 resc 0 sits 0  | deaths  | 1:20 2:8 3:13 4:12 5:30 6:17 7:44 8:8 9:17 end x 28695/507
+expert normal 1 shrine PASS t 163.6 lives 0 resc 0 sits 0  | deaths  | 1:18 2:7 3:14 4:12 5:29 6:16 7:44 8:6 9:18 end x 28692/507
+expert normal 2 shrine PASS t 162.4 lives 0 resc 0 sits 0  | deaths  | 1:17 2:8 3:14 4:11 5:28 6:14 7:43 8:6 9:21 end x 28701/507
+kid easy 1 shrine PASS t 159.1 lives 0 resc 0 sits 0  | deaths  | 1:13 2:7 3:19 4:11 5:32 6:13 7:45 8:5 9:14 end x 28701/507
+child easy 1 shrine PASS t 210.5 lives 0 resc 0 sits 0  | deaths  | 1:36 2:9 3:20 4:16 5:36 6:21 7:46 8:5 9:21 end x 28698/507

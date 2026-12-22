@@ -1,0 +1,12 @@
+import '/tmp/claude-0/s/543242541839/scratchpad/u/src/game/headlessDom.ts';
+const U='/tmp/claude-0/s/543242541839/scratchpad/u/';
+const { castRun, CAST_BOTS } = await import(U+'tools/inspect/castBots.ts'); const { firstTimer } = await import(U+'tools/inspect/firsttimer.ts'); const { setDifficulty } = await import(U+'src/game/difficulty.ts');
+const { MARKS_58 } = await import(U+'src/game/direct/level58.ts');
+const [bots,sets,seeds]=process.argv.slice(2).map(q=>q.split(','));
+for(const b of bots) for(const s of sets) { if(!(CAST_BOTS as any)[b][s]) continue; for(const seed of seeds.map(Number)){ setDifficulty(s as any);
+ const at:Record<string,number>={}; let t=0,sits=0,was=false; const sitAt:number[]=[]; const deaths:string[]=[]; let lives:any; const M=(MARKS_58 as any)[s].beats; const falls:string[]=[]; let lastG=[0,0];
+ const r=firstTimer('5-8',seed,(CAST_BOTS as any)[b][s],{cap:700,dotSetting:true,onFrame:(sim:any)=>{t+=1/30; const e=sim.e,p=e.player; for(const k in M) if(at[k]===undefined&&p.x>=M[k]) at[k]=t; const h=e.w5?.softNow?.phase==='held'; if(h&&!was){sits++;sitAt.push(Math.round(p.x));} was=h; if(p.grounded) lastG=[Math.round(p.x),Math.round(p.y)]; if(lives!==undefined&&e.lives<lives) deaths.push(lastG.join('/')); lives=e.lives;}});
+ const ks=Object.keys(M); const secs=ks.map((k,i)=>`${k}:${at[k]===undefined?'-':((at[ks[i+1]]??t)-at[k]).toFixed(0)}`).join(' ');
+ const c=castRun(b,s,'5-8',seed);
+ console.log(b,s,seed,(r as any).end??'',(c as any).pass?'PASS':'FAIL','t',(c as any).time.toFixed(1),'lives',(c as any).lives,'resc',(c as any).rescues,'sits',sits,sitAt.join(','),'| deaths',deaths.join(' '),'|',secs,'end x',lastG.join('/'));
+ }}

@@ -1,0 +1,17 @@
+diff --git a/tools/inspect/firsttimer.ts b/tools/inspect/firsttimer.ts
+index aeb3723b9..09a7537c2 100644
+--- a/tools/inspect/firsttimer.ts
++++ b/tools/inspect/firsttimer.ts
+@@ -2742,7 +2742,11 @@ export class FirstTimerRun {
+     const st = this.sim.stage as Stage;
+     this.direct = Math.hypot((st.exitTotemX || this.sim.p.x) - this.sim.p.x, (st.exitTotemY ?? this.sim.p.y) - this.sim.p.y);
+     if (!pts) {
+-      let route = findRoute(st, [], { spurs: PAD_SKILL.outBack });
++      // (SCRATCH, DIRECT-58: a step that comes and goes, World 5's moon steps and leaf pads, is part of the way though it is not there at 0 s)
++      const w5 = (st as unknown as { proto?: { w5?: { moons?: Array<{ steps: Array<{ petal?: number; bark?: number }> }>; web?: { groups?: Array<{ pads: Array<{ plat: number }> }> } } } }).proto?.w5;
++      const comes = new Set([...(w5?.moons ?? []).flatMap((m) => m.steps.map((q) => q.bark ?? q.petal)), ...(w5?.web?.groups ?? []).flatMap((g) => g.pads.map((q) => q.plat))]);
++      const traced = comes.size ? ({ ...st, platforms: st.platforms.map((q) => (q.broken && comes.has(q.id) ? { ...q, broken: false } : q)) } as Stage) : st;
++      let route = findRoute(traced, [], { spurs: PAD_SKILL.outBack });
+       // (the engine's own copy of a stage with puzzle rooms or Dot's pulley is changed as it loads, and the check cannot follow it: the
+       // route is then traced on the stage as built, the same roll and setting, as the inspector traces it, round 5 2026-10-29)
+       // (a tower the inspector cannot trace: the stage's own laid route, each turn's climb where its vine stands (towerRoute.ts), before

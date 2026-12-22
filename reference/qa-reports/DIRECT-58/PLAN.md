@@ -1,10 +1,24 @@
-# DIRECT-58 (a): 5-8 "Where She Stopped", the drawn row (12-22, 10:22 AM ET)
+# DIRECT-58: 5-8 "Where She Stopped"
+
+## Where it stands (10:44 AM ET, 12-22)
+GO given. The whole level is laid as data and plays start to end on a SCRATCH union of t-eng-w5h, t-eng-w5join and t-eng-w5f (never pushed). The real
+base is the join. Until it comes: `draft/level58.ts.txt` (the level), `draft/words.diff` (its lines, title, clue, journal, hint, the old aside out).
+**Next step:** when the join has moons, pads, steam and the quiet place: put both in, lay the quiet row (`draft/level58.with-quiet-row.ts.txt`), write
+directLevel58.test.ts, run the bar.
+
+**CORRECTION.** The 34.7% flat single road in (a) below was wrong: it came from the sketch, where I marked whole stretches as two roads.
+Measured on the laid rows, 10 px at a time, every scrap of single ground counted (`tools/line.mts.txt`): see `draft/line.txt`.
+
+The row below is (a) as sent; the lead's changes since (each run its own shape, the two roads of beat 4, 18 steps in 9) are in the draft.
+
+---
+## (a): 5-8 "Where She Stopped", the drawn row (12-22, 10:22 AM ET)
 
 A first draft, computed and not yet played. `row.png` is the picture; `tools/plan.mts.txt` is the script that made every number here.
 CHECKED by that script, both settings: `moonFaults` 0 (ENG-W5H 4730dddee) and `steamFaults` 0 (ENG-W5F's w5Dare.ts). NOT checked yet: the
 pads' own faults, the maker as a whole, any bot. Width 29,244 px. The seconds are my estimates (about 250 px/s plus waits).
 
-## The row (Normal)
+### The row (Normal)
 | beat | x | floor y | what he does | flags | s |
 |---|---|---|---|---|---|
 | 1 The valley | 0-3700 | 620 down to 960, up to 860 | comes over the rim and down. A bough or the hollow under it; then five bark steps over a gentle dip (a miss is the low road) | 1090, 2310, 3530 | 15 |
