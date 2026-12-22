@@ -1,6 +1,6 @@
 /**
  * World 5's lines for Dot: the first-time teaching tips for each piece of play (w5Kit W5_TEACH, said by w5Play.ts where the piece first
- * comes into view) and the stage hints of 5-2 to 5-4 (w5Stages.ts, w5Stage54.ts), each in the old look's words and in Matt's new-look style
+ * comes into view) and the stage hints of 5-2 and 5-3 (w5Stages.ts), each in the old look's words and in Matt's new-look style
  * (tips 8 words or fewer that name the thumb move, story lines 12 or fewer, touch words only). dotLines.ts adds these rows to the
  * approved set, so the new look swaps them in the same way; the old look keeps the old words.
  */
@@ -13,7 +13,7 @@ import { DARE_TEACH } from './w5Dare.ts'; // [ENG-W5F]
 
 /** a stage hint: where it is said, its words for the screen, the pad and the keys (old look), and its new-look line */
 export interface W5Hint {
-  stage: '5-2' | '5-3' | '5-4' | '5-5';
+  stage: '5-2' | '5-3' | '5-5';
   kind: DotLineRow[3];
   old: string;
   pad?: string;
@@ -63,28 +63,7 @@ export const W5_HINTS = {
     text: 'They shut sooner now.',
   },
   s53end: { stage: '5-3', kind: 'info', old: 'The last of the orchids. Nearly through, Pokey', text: 'The last orchids. Nearly through.' },
-  // ── 5-4 Silk Bridges (dusk: the light going as the orchids close) ──
-  s54start: {
-    stage: '5-4', kind: 'info', old: 'It\'s getting late, Pokey, and the orchids are closing. Swing across on the silk, and don\'t stop',
-    text: 'Getting late. Silk lines ahead.',
-  },
-  // (Dot's fifth rule, before the first silk sheet: the sheet's own tip, "Slide straight past the silk", follows as it comes into view.
-  // It names the silk: QA found "And don't admire it" unclear, the "it" naming nothing)
-  s54admire: {
-    stage: '5-4', kind: 'info', old: 'Rule five. Don\'t admire the silk. It takes it as a compliment, and then it keeps you',
-    text: null,
-  },
-  // (before the first chain of two: let go at the front of the swing, and the next line is there to catch)
-  s54chain: {
-    stage: '5-4', kind: 'move', old: 'Two silk lines in a row. Flick up at the front of the swing, and catch the next one',
-    text: null, gesture: 'flick-up', target: 'vine',
-  },
-  // (before the first high bridge: the branches up, and the branch under it that catches a miss)
-  s54high: {
-    stage: '5-4', kind: 'info', old: 'A silk bridge, way up high. Hop up the branches. If you miss a line, there\'s a branch below to catch you',
-    text: 'Silk way up high. A branch catches misses.',
-  },
-  s54end: { stage: '5-4', kind: 'info', old: 'Nearly across. Don\'t look back at the silk', text: 'Nearly across.' },
+  // (5-4 is a direct level, direct/level54.ts: its lines are its own rows in dotLinesData.ts)
 } as const satisfies Record<string, W5Hint>;
 
 /**

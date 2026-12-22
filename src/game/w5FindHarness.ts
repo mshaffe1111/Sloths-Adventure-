@@ -9,7 +9,7 @@ import type { W5Extras } from './w5Kit.ts';
 import type { W5Info } from './w5Stages.ts';
 
 export type W5Built = ReturnType<typeof buildProtoStage> & { w5info: W5Info; proto: { w5: W5Extras } };
-/** the stages w5Stages.ts builds (5-4 is w5Stage54.ts's: no stumps, no chairs) */
+/** the stages w5Stages.ts builds (5-1 and 5-4 are direct levels) */
 export const W5_HAND = ['5-2', '5-3', '5-5'] as const;
 
 export function w5Where(what: string, has: (st: W5Built) => boolean, layouts = 16): { id: (typeof W5_HAND)[number]; seed: number; st: W5Built } {

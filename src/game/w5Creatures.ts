@@ -209,6 +209,16 @@ export const seamHeadDx = (pose: SeamPose): number => {
 export const seamTop = (pose: SeamPose): number => (SEAMSTRESS.h * SEAMSTRESS_FRAMES[SEAM_STILL[pose]].h) / SEAMSTRESS_FRAMES[SEAM_STILL.idle].h;
 
 /**
+ * The Seamstress KNITTING, feet at (0, 0), facing right, at her own height (figures.ts; ENG-W5T): her sheet's knitting clip, needles going, her lace
+ * in her lap, sat on her round web. Until it is in, her still (drawSeamstress). (The clip drawSeamstress plays for 'idle' is her HURT one: half
+ * of it thrown about, the rest a held frame, so a figure who only knits stood frozen or came apart. Left as it is for the live stages)
+ */
+export function drawSeamstressKnits(ctx: CanvasRenderingContext2D, t: number): void {
+  if (seamAnim.ready() && seamAnim.draw(ctx, seamAnim.ping('idle', t, SEAMSTRESS_ANIM_FPS), SEAMSTRESS.h / SEAMSTRESS_FRAMES[SEAM_STILL.idle].h)) return;
+  drawSeamstress(ctx, 0, 0, 1, 'idle', t, 0);
+}
+
+/**
  * The Seamstress from her pose sheet, feet at (x, b), facing `dir`: knitting (idle: her lace spread on the ground before her), looking up
  * with her needles raised (the tell, `u` 0..1 through it), casting the lace (attack, `u` 0..1 through the cast). Her clips; until they are
  * in, her pose sheet's stills (she rises a little through the tell); until that is in too, a plain

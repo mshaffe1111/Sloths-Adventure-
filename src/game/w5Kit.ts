@@ -26,6 +26,7 @@ import type { PatienceSpot } from './patience.ts';
 import type { Vine } from './types.ts';
 import { W5B_FRAMES } from './w5Props2Data.ts';
 import type { ChairStretch, Cushion, DiningPiece } from './w5Chairs.ts'; // ENG-W5C
+import { POUR } from './w5Rude.ts'; // ENG-W5T
 
 // ───────────────────────────── soft ground (the world's one rule) ─────────────────────────────
 //
@@ -719,7 +720,18 @@ export const BUTLER = {
   trayUp: 34,
   /** a punch this close to the tray knocks it away */
   punch: 80,
+  /** his face, over his feet (px; he stands 104, w5Creatures.ts BUTLER_H): where the card of a line of his points (speaker.ts) */
+  face: 82,
 } as const;
+
+/** every butler's FACE in a stage's World 5 rows, as it starts: whose line a level may lay (lay.ts), and where his card points (W5Play.guideThings).
+ *  A new kind of butler adds his own here */
+export const butlerFaces = (w5: Pick<W5Extras, 'butlers' | 'rude'>): Array<{ x: number; y: number }> => [
+  ...[...(w5.butlers ?? []), ...(w5.rude?.cuppers ?? [])].map((b) => ({ x: b.x, y: b.y - BUTLER.face })),
+  ...(w5.rude?.pourers ?? []).map((b) => pourerFace(b, (b.x0 + b.x1) / 2)),
+];
+/** a pouring butler's face, on his bough beside his spout (at `spout`, its x): he walks it as he follows Pokey */
+export const pourerFace = (b: { perch: number; side: -1 | 1 }, spout: number): { x: number; y: number } => ({ x: spout + b.side * POUR.spoutOut, y: b.perch - BUTLER.face });
 
 export type ButlerPhase = 'idle' | 'offer' | 'knocked' | 'refill';
 export interface ButlerState {
@@ -1254,6 +1266,8 @@ export interface W5Extras {
   cocoons?: Cocoon[];
   carvings?: Carving[];
   spiders?: W5Spider[];
+  /** figures in the scene: painted, scenery only (figures.ts; laid by data: lay.ts Beat.figures; ENG-W5T) */
+  figures?: import('./figures.ts').Figure[];
   /** the Seamstress, knitting a sheet (5-4) */
   seamstresses?: Seamstress[];
   decor?: W5Decor[];
