@@ -5,9 +5,9 @@
  *
  *   1 THE CARVING        NO TEA. BE RUDE. M., read from the step over it (story rest 1); the first hop
  *   2 THE FIRST CLOTH    duck and creep, or hop its soft top; then a broken bough over a dip
- *   3 THE BUTLER         a long cloth and a butler over it who pours at the bump, a beat late; Dot's pin at its far end
  *   4 THE FIRST TUG      a drawer with a ribbon: the step up a ledge no jump reaches
  *   5 IN THE WAY         a butler with a cup on a broken bough: hop him, let him take the hint, or slip by in the hollow under his feet
+ *   5a THE POUR          a long cloth and a butler over it who pours at the bump, a beat late; Dot's pin at its far end
  *   5b THE FIRST DASH    two tables apart, one butler over both: under one he is safe, between them he is not
  *   6 THE CLOTH OFF      the bare table is the step; and from here a miss COSTS (HARDER.txt): the ride over open water, the broken boughs,
  *                        6e the same dash longer, with hot tea
@@ -112,31 +112,24 @@ export function build56(s: Setting): { layout: DirectLayout; marks: Marks56 } {
   // 1 THE CARVING (story rest 1): read from the step over it; then the first hop, over a dip
   road('1 the way in', 240, 905);
   road('1 where he reads it', 250, 860, (at, y) => { m.read = { x: at(220), y }; return { petals: [petal(at(90), y)] }; });
-  road('1 the carving', 250, 950, (at, y) => { m.tree = { x: at(125), y }; return { carvings: [{ x: at(125), floor: y, warn: 'tea' }], petals: [petal(at(215), y)] }; });
-  road('1 the missing step', 420, 1005, (at, y) => (m.gaps.push([at(0), at(170)]), {
-    floors: [ground(at(0), at(170), y + 80), ground(at(170), at(420), y)],
-    // (said once the carving is read and behind him: upright, his card stood over its words)
-    says: [{ x: at(180), text: LINES_56.tree, story: 'Pokey' }, { x: at(400), text: LINES_56.treeDot, story: 'Dot' }],
-    flags: [f(at(290), y)], petals: [petal(at(85), y, 60), petal(at(220), y)],
+  road('1 the carving', 250, 950, (at, y) => { m.tree = { x: at(125), y }; return { says: [{ x: at(195), text: LINES_56.tree, story: 'Pokey' }], carvings: [{ x: at(125), floor: y, warn: 'tea' }], petals: [petal(at(215), y)] }; });
+  road('1 the missing step', 560, 1005, (at, y) => (m.gaps.push([at(0), at(170)]), {
+    floors: [ground(at(0), at(170), y + 80), ground(at(170), at(560), y)],
+    // (both said as the carving goes behind him, upright his card stood over its words; and before the cloth comes into view with its lesson)
+    says: [{ x: at(150), text: LINES_56.treeDot, story: 'Dot' }],
+    flags: [f(at(290), y)], petals: [petal(at(85), y, 60), petal(at(220), y), petal(at(430), y)],
   }));
   // 2 THE FIRST CLOTH, nothing over it
-  road('2 the first cloth', 780, 1055, (at, y) => ({ cloths: [cloth(at(200), at(640), y, 'one')], petals: [petal(at(90), y), petal(at(330), y, TOP), petal(at(500), y, TOP), petal(at(710), y)] }));
+  road('2 the first cloth', 860, 1055, (at, y) => ({ cloths: [cloth(at(280), at(720), y, 'one')], petals: [petal(at(130), y), petal(at(410), y, TOP), petal(at(580), y, TOP), petal(at(790), y)] }));
   road('2b the broken bough over the dip', 1010, 1010, (at, y) => {
     // (a dip deep enough to matter: 168 under the bough)
     const low = 1178;
     m.two.push([at(0), at(910)]); m.gaps.push([at(0), at(100)], [at(330), at(450)], [at(640), at(780)]);
     return { floors: [ground(at(0), at(910), low), bough(at(100), at(330), y), bough(at(450), at(640), y - 25), bough(at(780), at(930), y), ground(at(910), at(1010), 1080)], props: [prop('cup', at(480), low)], petals: [petal(at(215), y), petal(at(390), y, 85), petal(at(545), y - 25), petal(at(710), y, 85), petal(at(300), low)] };
   });
-  // 3 THE BUTLER OVER THE NEXT ONE
-  road('3 before the butler', 200, 1105, (at, y) => ({ flags: [f(at(110), y)]  }));
-  road('3 the butler over the cloth', 925, Y56.low, (at, y) => {
-    const x1 = at(easy ? 700 : 790);
-    m.pin = { x: x1 - 40, y };
-    return { cloths: [cloth(at(270), x1, y, 'two')], butlers2: [pour(at(320), x1 - 50, y)], finds: [{ id: 'w5_pocket', x: m.pin.x, floor: y }], petals: [petal(at(150), y), petal(at(400), y, TOP), petal(at(560), y, TOP), petal(at(870), y)] };
-  });
   // 4 DOT'S FIRST TUG
-  const drawer = (name: string, y: number, id: string) => road(name, 477, y, (at) => { m.drawers.push({ x: at(280), y }); return { tugs: [{ kind: 'drawer', x: at(280), floor: y, id }], petals: [petal(at(90), y), petal(at(360), y, 130), petal(at(445), y, 215)] }; });
-  drawer('4 the first tug', 1105, 'drawer');
+  const drawer = (name: string, y: number, id: string, more: Partial<Beat> = {}) => road(name, 477, y, (at) => { m.drawers.push({ x: at(280), y }); return { ...more, tugs: [{ kind: 'drawer', x: at(280), floor: y, id }], petals: [petal(at(130), y), petal(at(360), y, 130), petal(at(445), y, 215)] }; });
+  drawer('4 the first tug', 1105, 'drawer', { flags: [f(c.x + 60, 1105)] });
   road('4b up on the ledge', 230, 1105 - NEED.tug, (at, y) => ({ flags: [f(at(120), y)], petals: [petal(at(200), y)] }));
   // 5 IN THE WAY: on a bough; the hollow goes by under his feet
   road('5 the butler in the way', 1180, 800, (at, y) => {
@@ -150,8 +143,15 @@ export function build56(s: Setting): { layout: DirectLayout; marks: Marks56 } {
       petals: [petal(at(222), y, 80), petal(at(540), y, 85), petal(at(860), y, 140), petal(at(650), low, 80), petal(at(750), low, 80), petal(at(1025), y, 70)],
     };
   });
+  // 5a THE POURING BUTLER, over the second cloth: after the ribbon and the cup, so that his lesson comes past the 30 s in which Dot may give only two tips
+  road('5a down to the butler', 230, 945, (at, y) => ({ flags: [f(at(90), y)], petals: [petal(at(190), y)] }));
+  road('5a the butler over the cloth', 925, Y56.low, (at, y) => {
+    const x1 = at(easy ? 700 : 790);
+    m.pin = { x: x1 - 40, y };
+    return { cloths: [cloth(at(270), x1, y, 'two')], butlers2: [pour(at(320), x1 - 50, y)], finds: [{ id: 'w5_pocket', x: m.pin.x, floor: y }], petals: [petal(at(150), y), petal(at(400), y, TOP), petal(at(560), y, TOP), petal(at(870), y)] };
+  });
   // 5b THE FIRST DASH: two tables well apart and a butler over both; under one he is safe, between them he is not (caught, he only sits: the lesson)
-  road('5b down to the dash', 230, 945, (at, y) => ({ flags: [f(at(90), y)], petals: [petal(at(190), y)] }));
+  road('5b before the dash', 230, 1105, (at, y) => ({ flags: [f(at(110), y)] }));
   /** two tables and the dash between them (`gap` px in the open), a butler over it all; IN px of road first, so nobody leaps off the step onto a poured table */
   const IN = 320;
   const dash = (name: string, a: number, gap: number, z: number, ids: [string, string], more: Partial<Beat> = {}, tea: { hot?: true } = {}) => road(name, IN + a + gap + z + 130, Y56.low, (at, y) => {
