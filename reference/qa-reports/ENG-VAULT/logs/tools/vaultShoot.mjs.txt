@@ -47,7 +47,7 @@ const shoot = async (o) => {
         c.width = cv.width;
         c.height = cv.height;
         c.getContext('2d').drawImage(cv, 0, 0);
-        window.__shots.push({ c, x: Math.round(en.player.x), y: Math.round(en.player.y), g: en.player.grounded, k: en.player.climbing, t: en.gameTime });
+        window.__shots.push({ c, x: Math.round(en.player.x), y: Math.round(en.player.y), g: en.player.grounded, k: en.player.climbing, t: en.gameTime, cx: (en.player.x - en.camera.x) / en.camera.viewportWidth, cy: (en.player.y - 45 - en.camera.y) / en.camera.viewportHeight });
       }
       requestAnimationFrame(step);
     };
@@ -60,18 +60,27 @@ const shoot = async (o) => {
     if (at) break;
   }
   await sleep(300);
-  const cdp = await ctx.newCDPSession(page), pts = new Map();
-  const touch = async (type, id, x, y) => {
-    pts.set(id, { x, y, id });
-    await cdp.send('Input.dispatchTouchEvent', { type, touchPoints: [...pts.values()] });
-  };
-  const ly = o.h * 0.7;
-  await touch('touchStart', 1, 130, ly);
-  for (let i = 1; i <= 5; i++) { await touch('touchMove', 1, 130 - i * 10, ly); await sleep(12); }
-  for (let i = 0; i < 400 && !(await page.evaluate((x) => window.__engine().player.x < x + 58, v.x)); i++) await sleep(5);
-  const rx = o.w - 90;
-  await touch('touchStart', 2, rx, ly);
-  for (const d of [30, 80]) await touch('touchMove', 2, rx, ly - d);
+  const ly = o.h * 0.7, rx = o.w - 90;
+  // (both thumbs are the page's own touch events, the second fired on the frame he comes within reach: a slow machine cannot make it late)
+  await page.evaluate(({ ly, rx, vx }) => {
+    const el = [...document.querySelectorAll('div')].find((d) => d.className?.includes?.('touch-none') && d.className.includes('fixed inset-0') && d.className.includes('z-30'));
+    const on = new Map();
+    const fire = (type, id, x, y) => {
+      const t = new Touch({ identifier: id, target: el, clientX: x, clientY: y, pageX: x, pageY: y });
+      on.set(id, t);
+      el.dispatchEvent(new TouchEvent(type, { bubbles: true, cancelable: true, touches: [...on.values()], targetTouches: [...on.values()], changedTouches: [t] }));
+    };
+    fire('touchstart', 1, 130, ly);
+    let i = 0, up = 0;
+    // (on the game's own steps, not the page's frames)
+    const en = window.__engine(), was = en.update.bind(en);
+    en.update = (dt) => {
+      if (i < 5) { i++; fire('touchmove', 1, 130 - i * 10, ly); }
+      const p = en.player;
+      if (!up && p.x < vx + 75) { up = 1; fire('touchstart', 2, rx, ly); } else if (up && up < 4) { fire('touchmove', 2, rx, ly - up * 27); up++; }
+      was(dt);
+    };
+  }, { ly, rx, vx: v.x });
   let seen = '';
   for (let i = 0; i < 600; i++) { const q = await page.evaluate(() => { const p = window.__engine().player; return [Math.round(p.x), Math.round(p.y), p.climbing]; }); if (i % 6 === 0) seen += ` ${q.join(',')}`; if (q[1] < v.topY + 60) break; await sleep(5); }
   console.log(o.id, 'way up', seen.slice(0, 300));
@@ -89,9 +98,10 @@ const shoot = async (o) => {
     g.fillStyle = '#111';
     g.fillRect(0, 0, out.width, out.height);
     g.font = '22px sans-serif';
-    const sx = Math.round((cw - side) / 2), sy = Math.round((ch - hh) / 2);
+    const cl = (v, m) => Math.round(Math.max(0, Math.min(m, v)));
     idx.forEach((i, n) => {
       const s = S[i], X = (n % 4) * (side + 4), Y = Math.floor(n / 4) * (hh + 34);
+      const W = s.c.width, H = s.c.height, sx = cl(s.cx * W - side / 2, W - side), sy = cl(s.cy * H - hh / 2, H - hh);
       g.drawImage(s.c, sx, sy, side, hh, X, Y + 30, side, hh);
       g.fillStyle = '#fff';
       g.fillText(`${name} +${(s.t - S[k].t).toFixed(2)} s  x ${s.x - x} y ${topY - s.y}${s.g ? ' standing' : s.k ? ' climbing' : ''}`, X + 6, Y + 22);
