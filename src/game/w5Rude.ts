@@ -19,8 +19,8 @@ export const RUDE_LINES = {
   cup: "Stand still. He'll take the hint.",
   /** a ribbon she will not pull (a tug's `refuse`), unless its row says its own */
   refuse: "Not here. They'd wake.",
-  /** the first butler over a trolley's rail (a STAND-IN line until the lead sends the words) */
-  duck: 'Duck low on the tray when he pours.',
+  /** the first butler over a trolley's rail (the lead's words, 12-22) */
+  duck: 'Duck! Your leaf will keep you dry.',
 } as const;
 
 /** the moment a named piece publishes as it does its one thing (a level's line may wait on it: lay.ts Say.on): a tug pulled (or refused), a cup put

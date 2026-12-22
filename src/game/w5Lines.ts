@@ -119,7 +119,8 @@ const TEACH_ROWS: DotLineRow[] = [
   // ENG-W5G (the words: w5Rude.ts RUDE_LINES)
   ['w5.rail', '', 'guide', 'info', T.rail, T.rail, null, null, 'trolley'],
   ['w5.cloth', '', 'guide', 'info', RUDE_LINES.cloth, RUDE_LINES.cloth, null, null, 'cloth'],
-  ['w5.tug', '', 'guide', 'info', RUDE_LINES.tug, RUDE_LINES.tug, null, null, 'ribbon'],
+  // (a MUST, kind lock: the ribbon can be the only way up, and on Tips only two tips start in any 30 s; the lead's yes to DIRECT-56, 12-22)
+  ['w5.tug', '', 'guide', 'lock', RUDE_LINES.tug, RUDE_LINES.tug, null, null, 'ribbon'],
   ['w5.pour', '', 'guide', 'info', RUDE_LINES.pour, RUDE_LINES.pour, null, null, 'tea'],
   ['w5.cup', '', 'guide', 'info', RUDE_LINES.cup, RUDE_LINES.cup, null, null, 'cup'],
   ['w5.duck', '', 'guide', 'info', RUDE_LINES.duck, RUDE_LINES.duck, null, null, 'tea'],
@@ -147,7 +148,7 @@ const TEACH_ROWS: DotLineRow[] = [
 export const W5_THING_TIPS: ReadonlySet<string> = new Set([
   // (the soft rule's first line: about the ground, said even to a phone that has slid before; its seat's line is help, always said)
   'w5.soft', 'w5.stump', 'w5.trolley', 'w5.bloom',
-  'w5.cloth', 'w5.tug', 'w5.pour', 'w5.cup', 'w5.rail', 'w5.duck', // ENG-W5G
+  'w5.cloth', 'w5.pour', 'w5.cup', 'w5.rail', 'w5.duck', // ENG-W5G
   'w5.chair', 'w5.cake', 'w5.ate', 'w5.butler', 'w5.pot', 'w5.thread', 'w5.orchid', 'w5.sway', 'w5.cocoon', 'w5.silk', 'w5.spider',
   'hint.5-2.rules', 'hint.5-2.doze', 'hint.5-4.chain',
 ]);

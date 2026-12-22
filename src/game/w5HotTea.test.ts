@@ -18,6 +18,7 @@ import { validateStage } from './levelCheck.ts';
 import { BUTLER_TOY, clothToyLayout, RAIL_TEA, railTeaLayout } from './direct/rudeHarness.ts';
 import { TROLLEY, type Trolley, type TrolleyState } from './w5Kit.ts';
 import { POUR, pourCycle, RUDE_LINES } from './w5Rude.ts';
+import { engineGuideLine } from './dotLines.ts';
 import type { RudePlay } from './w5RudePlay.ts';
 
 const { firstTimer } = await import('../../tools/inspect/firsttimer.ts');
@@ -141,7 +142,9 @@ test('the bots duck on the tray, every tier, both settings; planted: the skill o
   RUDE_SKILL.low = false;
   try { assert.ok([0, 0.9, 1.7, 2.6].some((at) => run('adult', 'normal', at).bad > 0)); } finally { RUDE_SKILL.low = true; }
 });
-test("Dot's words at the rail's butler; no other pour's numbers have moved", () => {
-  assert.ok(RUDE_LINES.duck.split(' ').length <= 8);
+test("Dot's words at the rail's butler; the ribbon's line is a must; no other pour's numbers have moved", () => {
+  assert.equal(RUDE_LINES.duck, 'Duck! Your leaf will keep you dry.');
+  assert.equal(engineGuideLine(RUDE_LINES.tug, '5-6')?.kind, 'must');
+  assert.equal(engineGuideLine(RUDE_LINES.pour, '5-6')?.kind, 'teach', 'the others stay tips');
   assert.deepEqual([POUR.rest, POUR.lift, POUR.tip, POUR.pour], [[1.7, 2.2], [0.7, 0.8], [0.6, 0.8], [0.9, 0.8]]);
 });

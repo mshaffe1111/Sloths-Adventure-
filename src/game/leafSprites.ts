@@ -112,6 +112,22 @@ export function drawGlideSprite(ctx: CanvasRenderingContext2D, x: number, y: num
   return true;
 }
 
+/** his own glide leaf held over his head, broad and level (World 5's tea falls on it, ENG-W5G): its middle at (x, y), `w` px across, `open` 0..1 */
+export function drawLeafOver(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, open: number, tilt: number): boolean {
+  load();
+  const f = LEAF_FRAMES.big_C09_0;
+  if (!ready || !atlas || !f) return false;
+  const k = w / f.w;
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(-0.42 + tilt);
+  ctx.scale(open, 0.5 + 0.5 * open);
+  ctx.imageSmoothingQuality = 'high';
+  drawSheet(ctx, atlas, f.x, f.y, f.w, f.h, (-f.w * k) / 2, (-f.h * k) / 2, f.w * k, f.h * k);
+  ctx.restore();
+  return true;
+}
+
 /**
  * One small painted leaf flying loose (a double jump's burst, a knocked-out creature's leaves): from the `set`'s leaves, picked by `c`,
  * `size` px across, turned `rot` and flipped over by `flip` (1 face on, 0 edge on). False until the sheet has loaded.
