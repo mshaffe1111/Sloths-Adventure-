@@ -184,3 +184,7 @@ in a frame is said; old 4-9 mist band hard ends; the knot stall near x7400; 10-7
   FOUND (reported from traces): at the top of a climb a held left thumb throws him off the side with no ledge; 151 of 197 climbs in Worlds 1-4 have
   one ledge. RULED: he goes to the one ledge there is, a fresh push away still counts. ENG-VAULT (t-eng-vault), same session, tonight to 10:15 PM;
   its all-level sweep tomorrow. In the live game today too; not in 0.10.17.
+- 8:32 PM: STRICT FRAMES, 4-9 upright (REPORTED; every frame's drawing paid inside the timer): of 4-3, base 0.80x, jobs 1-2 0.92x, job 3 0.69x, bar 1.2x:
+  PASS each. So 4-9 was never dearer than 4-3; the 1.49x was the timer missing 4-3's late drawing. Job 3 still saves (p95 31.1 -> 26.9). No phone
+  measured: all in a software renderer. METHOD LINE OWED on the cards: a frame bar is taken with a readback closing each timed render; ratios taken
+  without one (4-7's too) are not compared with these.
