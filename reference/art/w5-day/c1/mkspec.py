@@ -44,6 +44,9 @@ gen('cream', 'one long low bed of whipped cream lying on the ground, thick pillo
     'billowy top, gently rounded ends, ' + SOFT, 1664, 384, 'plate, cake, cherry, fruit, sugar cubes, cloud, snow, ice, bowl')
 gen('jelly', 'one plump wobbly moulded jelly dessert, glossy grape purple, a low broad dome with soft fluted sides and a wide gently '
     'rounded top, shiny highlights, bouncy', 1024, 640, 'plate, dish, spoon, fruit, cream, cake, gelatin cubes, slime, monster', seeds=(11, 23, 37, 51))
+gen('jellybig', 'one very big wide wobbly moulded jelly dessert sitting flat on its base, glossy grape purple, two and a half times as wide as it is tall, soft fluted sides, '
+    'a very broad smooth nearly level top across almost its whole width with no point, one soft highlight running along the top, bouncy', 1280, 576,
+    'plate, dish, spoon, fruit, cream, cake, gelatin cubes, slime, monster, tall dome, peak, two jellies', seeds=(11, 23))
 gen('cookie', 'one long thick golden brown biscuit lying flat like a ledge, a straight level top, rounded crumbly ends, baked chocolate chips '
     'along its side, dry and crunchy, four times as wide as it is tall', 1280, 448, 'plate, stack, round cookie seen from above, bite, milk, cracks')
 gen('icing', 'one long straight horizontal strip of thick smooth glossy lilac icing seen from the side running the whole width, a perfectly '
@@ -62,10 +65,13 @@ gen('ribbon', 'one long satin ribbon hanging straight down, a neat big bow at th
 gen('cloth', 'the side of a giant cream linen tablecloth hanging down from a perfectly straight level flat table edge that runs the whole width at the '
     'top, even gentle straight vertical folds, plain linen in the middle, and along the bottom a band of rose and lilac orchid embroidery and an '
     'even scalloped lace hem', 1024, 1024, 'table legs, plates, cups, curtain rod, curtain, chairs, wood')
-HAZE = ', pale hazy dusky lilac all over like something far away in mist, one soft flat tone with very little contrast, no bright highlights'
+HAZE = (', solid and opaque, all one pale bluish lilac like something far away in mist, soft flat tones with very little contrast, no bright highlights, not see-through')
 gen('farfork', 'one giant ornate dessert fork standing perfectly upright like a tall tower, prongs at the top' + HAZE, 448, 1536, 'spoon, knife, hand, food, plate', seeds=(11, 23))
 gen('farspoon', 'one giant ornate teaspoon standing perfectly upright like a tall tower, the round bowl at the top' + HAZE, 448, 1536, 'fork, knife, hand, food, plate', seeds=(11, 23))
 gen('farteapot', 'one giant round china teapot standing like a castle, a curved spout and a domed lid' + HAZE, 1024, 832, 'cups, steam, table, hand', seeds=(11, 23))
+gen('farcup', 'one giant round china teacup on its saucer standing like a tower, one curled handle' + HAZE, 896, 704, 'steam, tea spilling, spoon, table, hand', seeds=(11, 23))
+gen('farcakes', 'one giant stack of three round cakes, each smaller than the one below, standing like a far-off castle' + HAZE, 896, 832,
+    'candles, plate, table, hand, cherries, bright colours', seeds=(11, 23))
 # 5-1's last thing (the lead, 12-22)
 gen('broadstump', 'one very low and very wide old cut tree stump, more than six times as wide as it is tall, a long perfectly level flat cut top edge, warm brown '
     'bark with deep grooves, thick roots spreading out low at both ends, warm golden afternoon light on its top, hard and solid', 1536, 384,

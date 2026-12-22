@@ -99,6 +99,17 @@
    ]
   },
   {
+   "name": "jellybig",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, soft thin warm dark brown outline, soft rounded shading, one soft light from the upper left, pastel orchid sanctuary colours, one very big wide wobbly moulded jelly dessert sitting flat on its base, glossy grape purple, two and a half times as wide as it is tall, soft fluted sides, a very broad smooth nearly level top across almost its whole width with no point, one soft highlight running along the top, bouncy, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain pale mint green background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, animal, sloth, bird, sky, clouds, cropped, cut off, gradient background, scenery behind, room, wall, floor, cast shadow, face, eyes, mouth, black outline, thick black lines, three-quarter view, perspective, top view, plate, dish, spoon, fruit, cream, cake, gelatin cubes, slime, monster, tall dome, peak, two jellies",
+   "w": 1280,
+   "h": 576,
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
    "name": "cookie",
    "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, soft thin warm dark brown outline, soft rounded shading, one soft light from the upper left, pastel orchid sanctuary colours, one long thick golden brown biscuit lying flat like a ledge, a straight level top, rounded crumbly ends, baked chocolate chips along its side, dry and crunchy, four times as wide as it is tall, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain pale mint green background",
    "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, animal, sloth, bird, sky, clouds, cropped, cut off, gradient background, scenery behind, room, wall, floor, cast shadow, face, eyes, mouth, black outline, thick black lines, three-quarter view, perspective, top view, plate, stack, round cookie seen from above, bite, milk, cracks",
@@ -193,7 +204,7 @@
   },
   {
    "name": "farfork",
-   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, soft thin warm dark brown outline, soft rounded shading, one soft light from the upper left, pastel orchid sanctuary colours, one giant ornate dessert fork standing perfectly upright like a tall tower, prongs at the top, pale hazy dusky lilac all over like something far away in mist, one soft flat tone with very little contrast, no bright highlights, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain pale mint green background",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, soft thin warm dark brown outline, soft rounded shading, one soft light from the upper left, pastel orchid sanctuary colours, one giant ornate dessert fork standing perfectly upright like a tall tower, prongs at the top, solid and opaque, all one pale bluish lilac like something far away in mist, soft flat tones with very little contrast, no bright highlights, not see-through, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain pale mint green background",
    "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, animal, sloth, bird, sky, clouds, cropped, cut off, gradient background, scenery behind, room, wall, floor, cast shadow, face, eyes, mouth, black outline, thick black lines, three-quarter view, perspective, top view, spoon, knife, hand, food, plate",
    "w": 448,
    "h": 1536,
@@ -204,7 +215,7 @@
   },
   {
    "name": "farspoon",
-   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, soft thin warm dark brown outline, soft rounded shading, one soft light from the upper left, pastel orchid sanctuary colours, one giant ornate teaspoon standing perfectly upright like a tall tower, the round bowl at the top, pale hazy dusky lilac all over like something far away in mist, one soft flat tone with very little contrast, no bright highlights, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain pale mint green background",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, soft thin warm dark brown outline, soft rounded shading, one soft light from the upper left, pastel orchid sanctuary colours, one giant ornate teaspoon standing perfectly upright like a tall tower, the round bowl at the top, solid and opaque, all one pale bluish lilac like something far away in mist, soft flat tones with very little contrast, no bright highlights, not see-through, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain pale mint green background",
    "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, animal, sloth, bird, sky, clouds, cropped, cut off, gradient background, scenery behind, room, wall, floor, cast shadow, face, eyes, mouth, black outline, thick black lines, three-quarter view, perspective, top view, fork, knife, hand, food, plate",
    "w": 448,
    "h": 1536,
@@ -215,9 +226,31 @@
   },
   {
    "name": "farteapot",
-   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, soft thin warm dark brown outline, soft rounded shading, one soft light from the upper left, pastel orchid sanctuary colours, one giant round china teapot standing like a castle, a curved spout and a domed lid, pale hazy dusky lilac all over like something far away in mist, one soft flat tone with very little contrast, no bright highlights, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain pale mint green background",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, soft thin warm dark brown outline, soft rounded shading, one soft light from the upper left, pastel orchid sanctuary colours, one giant round china teapot standing like a castle, a curved spout and a domed lid, solid and opaque, all one pale bluish lilac like something far away in mist, soft flat tones with very little contrast, no bright highlights, not see-through, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain pale mint green background",
    "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, animal, sloth, bird, sky, clouds, cropped, cut off, gradient background, scenery behind, room, wall, floor, cast shadow, face, eyes, mouth, black outline, thick black lines, three-quarter view, perspective, top view, cups, steam, table, hand",
    "w": 1024,
+   "h": 832,
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "name": "farcup",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, soft thin warm dark brown outline, soft rounded shading, one soft light from the upper left, pastel orchid sanctuary colours, one giant round china teacup on its saucer standing like a tower, one curled handle, solid and opaque, all one pale bluish lilac like something far away in mist, soft flat tones with very little contrast, no bright highlights, not see-through, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain pale mint green background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, animal, sloth, bird, sky, clouds, cropped, cut off, gradient background, scenery behind, room, wall, floor, cast shadow, face, eyes, mouth, black outline, thick black lines, three-quarter view, perspective, top view, steam, tea spilling, spoon, table, hand",
+   "w": 896,
+   "h": 704,
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "name": "farcakes",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, soft thin warm dark brown outline, soft rounded shading, one soft light from the upper left, pastel orchid sanctuary colours, one giant stack of three round cakes, each smaller than the one below, standing like a far-off castle, solid and opaque, all one pale bluish lilac like something far away in mist, soft flat tones with very little contrast, no bright highlights, not see-through, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain pale mint green background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, animal, sloth, bird, sky, clouds, cropped, cut off, gradient background, scenery behind, room, wall, floor, cast shadow, face, eyes, mouth, black outline, thick black lines, three-quarter view, perspective, top view, candles, plate, table, hand, cherries, bright colours",
+   "w": 896,
    "h": 832,
    "seeds": [
     11,

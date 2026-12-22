@@ -7,7 +7,7 @@ create 2 the same way ("c2", w5-day/c2) only on his next word. No bucket; bring 
 ends each sandbox: never terminate one.
 
 ## Create 1 (w5-day/c1), 85 min
-- Three test edits, sleepy step 1B (21 takes; bar: line luminance 70 or more, dark band 0-1 px), then spec-feast.json: 55 paintings and 27 edits for 5-2,
+- Three test edits, sleepy step 1B (21 takes; bar: line luminance 70 or more, dark band 0-1 px), then spec-feast.json: 61 paintings and 27 edits for 5-2,
   5-3 and 5-1's broad stump, at the lanes' sizes (sizes.json). picks.txt feeds the chair's and the cookie's poses.
 - Made at the cut, $0: backMid and backLow, the table's lower heights and ends, cream and ribbon pieces, cubeB, squashes, cookieCrack1, crumbs, the
   cloth's top/face/hem, the beetle's second breath.
