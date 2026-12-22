@@ -415,10 +415,9 @@ test('two lines on one moment, both their spots behind him as it comes (5-4\'s e
     });
   } finally { delete DIRECT_LEVELS['5-74']; }
 });
-test('a lesson of World 5\'s own levels goes to Dot with its thing\'s place; dropped unshown, the next web teaches it; a level players already have keeps the old rule', () => {
-  for (const late of [false, true]) {
+test('a lesson of World 5\'s own levels goes to Dot with its thing\'s place; dropped unshown, the next web teaches it', () => {
+  {
     const L = structuredClone(WEB_TOYS['5-70']('normal'));
-    if (late) L.lateLessons = true;
     DIRECT_LEVELS['5-70'] = { id: '5-70', layouts: [{ normal: L, easy: L }] };
     forgetSent();
     try {
@@ -427,7 +426,7 @@ test('a lesson of World 5\'s own levels goes to Dot with its thing\'s place; dro
         sim.e.callbacks.onGuide = (text: string, s: number, passed: boolean | undefined, o?: { place?: unknown }) => { if (text === W5_TEACH.pads) got.push(o?.place ?? null); guide(text, s, passed, o); };
         const near = () => { sim.stand(g.from.x - 60, g.from.y); for (let f = 0; f < 10; f++) sim.frame({}); };
         near();
-        const place = late ? null : { x0: g.pads[0].x, x1: g.pads[g.pads.length - 1].x, y: g.pads[0].y, key: `tip:${W5_TEACH.pads}` };
+        const place = { x0: g.pads[0].x, x1: g.pads[g.pads.length - 1].x, y: g.pads[0].y, key: `tip:${W5_TEACH.pads}` };
         assert.deepEqual(got, [place]);
         near();
         assert.equal(got.length, 1, 'sent once');
@@ -437,6 +436,10 @@ test('a lesson of World 5\'s own levels goes to Dot with its thing\'s place; dro
       });
     } finally { delete DIRECT_LEVELS['5-70']; forgetSent(); }
   }
+});
+test('every hand-laid level of World 5 is laid with the late-lesson rule, the one players have now and all that replace it; no other world is, yet', () => {
+  const L = WEB_TOYS['5-70']('normal');
+  for (const [world, on] of [[5, true], [4, undefined], [3, undefined]] as const) assert.equal((layDirect({ ...threadFixtureLevel('5-70'), worldIndex: world }, L, 'normal') as { lessonsInTime?: true }).lessonsInTime, on, `World ${world}`);
 });
 test('the spider leaves early only for one who is more than a screen away', () => {
   const r = { x: 2050, floor: 850 };

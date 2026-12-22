@@ -326,7 +326,9 @@ export interface Showing {
 export interface LessonPlace { x0: number; x1: number; y: number; /** the engine's name for the tip (tipMemory.ts) */ key?: string }
 interface PlaceSeen { side: 1 | -1; seen: boolean; gone: boolean }
 /** he is this far past a lesson's thing when it is behind him (px) */
-const PLACE_PAST = 40;
+export const PLACE_PAST = 40;
+/** a thing over [x0, x1] is not behind him the way he faces: a piece sends its lesson only then, or one dropped as gone by would come straight back */
+export const notBehind = (x0: number, x1: number, p: { x: number; facing: number }): boolean => (p.facing < 0 ? x0 < p.x + PLACE_PAST : x1 > p.x - PLACE_PAST);
 export interface LineMoment { id: string; x: number; y: number }
 export interface TickEnv {
   /** this place is off the screen (GuideLine.moment) */

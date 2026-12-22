@@ -241,7 +241,7 @@ export interface GeneratedStage {
   easyToday?: number;
   /** a DIRECT level (direct/lay.ts): hand-made and laid for its setting by its own file, so no later pass softens or moves it (easyMode.ts) */
   direct?: true;
-  /** a lesson whose thing has gone by is not said, and stays untaught (dotGuide.ts GuideLine.place): World 5's hand-laid levels (lay.ts; DirectLayout.lateLessons) */
+  /** a lesson whose thing has gone by is not said, and stays untaught (dotGuide.ts GuideLine.place): World 5's hand-laid levels (lay.ts) */
   lessonsInTime?: true;
   /** THE FERNS (fernPiece.ts, ENG-36F): the search ferns (right, wrong, rude), the hollows and their covers, and the words the stage's
    *  count is said in ("Grandma's things": the counter and the end card) */
