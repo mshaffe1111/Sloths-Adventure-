@@ -103,8 +103,8 @@ test('the lines know which stage they are in: flowers, cages, sneaking', () => {
   assert.match(stageLine(1, 2)!.text, /petals/);
   assert.match(stageLine(1, 7)!.text, /bush/, '1-7 is A Very Good Bush');
   assert.match(stageLine(2, 3)!.text, /cage/, '2-3 is a rescue');
-  // (5-5 is the golden orchid posts now, direct/level55.ts: nobody caught in silk, and its own lines are the level's)
-  assert.ok(!stageLine(5, 5) || !/silk|threads/.test(stageLine(5, 5)!.text), '5-5 has no silk any more');
+  // (5-5 is the golden orchid posts and the teapots now, direct/level55.ts: nobody caught in silk)
+  assert.match(stageLine(5, 5)!.text, /teapot/, '5-5 rides the teapots\' steam');
   // (3-7 is the hidden door now, direct/level37.ts: its wayside line is the hum's, DIRECT-37; the bell line went with the old relic hunt)
   assert.match(stageLine(3, 7)!.text, /humming/, '3-7 is the hidden door: the hum past the dead end');
   assert.equal(hurtLine(6, 3)!.who, 'Dot');
@@ -357,11 +357,11 @@ test('World 5\'s first bounce is a flower, and its lesson says so; every other w
 
 // ── the lead, 12-22, from 5-6: he was hit by hot tea and Dot spoke of webs and cake, in a level with neither ──
 /** what a World 5 line may name, and the pieces that make it true in a level */
-type W5Of = { vines: Array<{ silk?: boolean }>; proto?: { hints?: Array<{ text: string }>; w5?: Record<string, unknown> & { feast?: { cakes?: unknown[]; bridges?: unknown[] }; rude?: { pourers?: unknown[]; cuppers?: unknown[] } } } };
+type W5Of = { vines: Array<{ silk?: boolean }>; dare?: { steams?: unknown[] }; proto?: { hints?: Array<{ text: string }>; w5?: Record<string, unknown> & { feast?: { cakes?: unknown[]; bridges?: unknown[] }; rude?: { pourers?: unknown[]; cuppers?: unknown[] } } } };
 const THINGS: ReadonlyArray<[name: string, words: RegExp, laid: (s: W5Of, w: NonNullable<NonNullable<W5Of['proto']>['w5']>) => boolean]> = [
   ['a web', /\b(webs?|silk)\b/i, (s, w) => !!(w.web || w.sheets || w.cocoons || w.threads) || s.vines.some((v) => v.silk)],
   ['cake', /\bcakes?\b/i, (_s, w) => !!(w.cakes || w.feast)],
-  ['tea', /\b(tea|teapots?|hot)\b/i, (_s, w) => !!(w.rude || w.pots || w.butlers || w.tables || w.trolleys)],
+  ['tea', /\b(tea|teapots?|hot)\b/i, (s, w) => !!(w.rude || w.pots || w.butlers || w.tables || w.trolleys || s.dare?.steams?.length)], // (5-5's steam pots are teapots)
   ['a humming thread', /\bthreads?\b.*\bhums?\b/i, (_s, w) => !!w.threads],
   ['a bridge', /\bbridges?\b/i, (_s, w) => !!w.feast?.bridges?.length],
   ['a chair', /\bchairs?\b/i, (_s, w) => !!(w.chairs || w.followers || w.dining || w.tables)],
