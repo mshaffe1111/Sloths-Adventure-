@@ -268,30 +268,39 @@ for (const s of SETTINGS) test(`RING THE BELL (${s}): shut and silent until he p
   });
 });
 
-test('STORY LINES ON ITS MOMENTS: a line may wait on any the level\'s own rows publish, each is said when it comes and not before; one the level does not have is refused', () => {
-  const on = (id: string, x: number, moment: string) => () => {
-    const L = structuredClone(WEB_TOYS[id]('normal'));
-    (L.beats[0].says ??= []).push({ x, text: 'It bowed. Why did it bow?', story: 'Dot', on: moment });
-    return L;
-  };
-  for (const [id, m] of [['5-70', 'bow'], ['5-70', 'bell'], ['5-74', 'pads:three:crossed'], ['5-71', 'silk:doorbell']]) assert.throws(() => layDirect(threadFixtureLevel(id), on(id, 0, m)(), 'normal'), /no moment this level's wants publish, nor its musical web/, `${m} on ${id}`);
-  // (every moment the toys promise is laid, waits, and is said: him playing the web as a player does)
-  for (const [id, m, x, act] of [
-    ['5-70', 'pads:three:heard', 960, 'wait'], ['5-70', 'pads:three:crossed', 960, 'cross'],
-    ['5-74', 'silk:doorbell', RING_ROW.line, 'cross'], ['5-74', 'bell', RING_ROW.line, 'cross'], ['5-74', 'pads:gate:crossed', RING_ROW.line, 'cross'], ['5-74', 'bow', RING_ROW.bow - 200, 'wait'], ['5-71', 'silk:0', SILK_ROW.silk, 'wait'],
-  ] as const) {
-    setDifficulty('normal');
-    const layout = on(id, 0, m)();
-    DIRECT_LEVELS[id] = { id, layouts: [{ normal: layout, easy: layout }] };
-    try {
-      withFixtureConfig(threadFixtureLevel(id), () => {
-        const sim = new RealPlay(id, 1), step = walker(sim);
-        if (id === '5-71') sim.fly(x - 20, 800, 60, 40); else sim.stand(x, m === 'bow' ? 850 : 900);
-        const said = () => sim.said.some((q) => q.text === 'It bowed. Why did it bow?'), has = () => (sim.e.moments as string[]).includes(m);
-        for (let f = 0; f < 30 * 25 && !said(); f++) { sim.frame(act === 'cross' ? step() : {}); assert.ok(!said() || has(), `${m}: never before its moment`); }
-        assert.ok(has() && said(), `${id}: the line on '${m}' is said (published: ${(sim.e.moments as string[]).join(', ')})`);
-      });
-    } finally { delete DIRECT_LEVELS[id]; }
+/** 5-4's own four lines (the lead's words, direct-54.txt), and one on every other moment the web publishes */
+const LINES = [
+  { name: 's54bell', on: 'bell', who: 'Dot', text: 'Did you hear that? Something heard that.', toy: '5-71', at: 'silk', plays: 'wait' },
+  { name: 's54hum', on: 'pads:three:heard', who: 'Pokey', text: 'Hm, hm, hmm.', toy: '5-70', at: 'lip', plays: 'wait' },
+  { name: 's54ring', on: 'silk:doorbell', who: 'Pokey', text: 'Just one little ring.', toy: '5-74', at: 'line', plays: 'cross' },
+  { name: 's54end', on: 'bow', who: 'Dot', text: 'It bowed. Why did it bow?', toy: '5-74', at: 'bow', plays: 'wait' },
+  { name: 'across', on: 'pads:three:crossed', who: 'Dot', text: 'It bowed. Why did it bow?', toy: '5-70', at: 'lip', plays: 'cross' },
+  { name: 'across the rung one', on: 'pads:gate:crossed', who: 'Dot', text: 'It bowed. Why did it bow?', toy: '5-74', at: 'line', plays: 'cross' },
+  { name: 'a line with no id', on: 'silk:0', who: 'Dot', text: 'It bowed. Why did it bow?', toy: '5-71', at: 'silk', plays: 'wait' },
+] as const;
+const withLine = (toy: string, on: string, text: string, story: 'Dot' | 'Pokey') => { const L = structuredClone(WEB_TOYS[toy]('normal')); (L.beats[0].says ??= []).push({ x: 0, text, story, on }); return L; };
+
+for (const q of LINES) test(`A LINE ON A MOMENT: ${q.name} waits on '${q.on}' (${q.toy}): laid, silent until it comes, then said`, () => {
+  setDifficulty('normal');
+  const layout = withLine(q.toy, q.on, q.text, q.who);
+  DIRECT_LEVELS[q.toy] = { id: q.toy, layouts: [{ normal: layout, easy: layout }] };
+  try {
+    withFixtureConfig(threadFixtureLevel(q.toy), () => {
+      const sim = new RealPlay(q.toy, 1), step = walker(sim);
+      if (q.at === 'silk') sim.fly(SILK_ROW.silk - 20, 800, 60, 40);
+      else if (q.at === 'bow') sim.stand(RING_ROW.bow - 200, 850);
+      else sim.stand(q.at === 'line' ? RING_ROW.line : 960, 900);
+      const said = () => sim.said.some((l) => l.text === q.text), has = () => (sim.e.moments as string[]).includes(q.on);
+      assert.ok(!has());
+      for (let f = 0; f < 30 * 25 && !said(); f++) { sim.frame(q.plays === 'cross' ? step() : {}); assert.ok(!said() || has(), 'never before its moment'); }
+      assert.ok(has() && said(), `said (published: ${(sim.e.moments as string[]).join(', ')})`);
+    });
+  } finally { delete DIRECT_LEVELS[q.toy]; }
+});
+
+test('a line on a moment no row of the level publishes is refused, and the maker names it', () => {
+  for (const [toy, on] of [['5-70', 'bow'], ['5-70', 'bell'], ['5-74', 'pads:three:crossed'], ['5-71', 'silk:doorbell'], ['5-74', 'pads:gate:herd']]) {
+    assert.throws(() => layDirect(threadFixtureLevel(toy), withLine(toy, on, 'It bowed. Why did it bow?', 'Dot'), 'normal'), new RegExp(`waits on '${on}', no moment this level's`), `${on} on ${toy}`);
   }
 });
 
