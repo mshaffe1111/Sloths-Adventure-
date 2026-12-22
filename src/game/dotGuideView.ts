@@ -232,6 +232,11 @@ export const viewNow = (v: Pick<GuideView, 'camX' | 'camY' | 'cssW' | 'cssH' | '
 /** world to screen (css px) */
 export const toScreenX = (v: GuideView, x: number) => (x - v.camX) * v.zoom;
 export const toScreenY = (v: GuideView, y: number) => (y - v.camY) * v.zoom;
+/** this place (world px) is not on the screen */
+export const offScreen = (v: GuideView, at: { x: number; y: number }): boolean => {
+  const x = toScreenX(v, at.x), y = toScreenY(v, at.y);
+  return x < 0 || x > v.cssW || y < 0 || y > v.cssH;
+};
 
 /** Is Dot away from the guide's place by him: flying her own stage (GuideView.flight), or out in the stage itself (World 4's nets and knots,
  *  GuideView.dotOut)? A line begun then is said from the band under the top HUD with no Dot by him (DotGuide.tsx planFor); while she is

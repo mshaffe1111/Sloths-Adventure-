@@ -56,6 +56,9 @@ export interface GuideLine {
   gesture?: string;
   /** said after this one, once it is done or read (the next step of a lesson, a boss line's second half) */
   next?: GuideLine;
+  /** the moment of play it waited on (StageHint.on) and where that was (world px): waiting its turn it is dropped, unsaid, LATE.momentMs after its
+   *  moment, or as soon as that place is off the screen; the lines of one moment follow each other (the lead, 12-22: late is worse than lost) */
+  moment?: LineMoment;
   /** the sender asked for this long on screen (ms); the reading time is the floor */
   ms?: number;
   /** it goes after this long at most (ms), done or not: a boss fight's lines, which belong to one attack (about 6 s) */
@@ -315,7 +318,10 @@ export interface Showing {
   rep?: boolean;
 }
 
+export interface LineMoment { id: string; x: number; y: number }
 export interface TickEnv {
+  /** this place is off the screen (GuideLine.moment) */
+  offView?(at: { x: number; y: number }): boolean;
   /** Pokey is in danger: an animal at hand, falling, hurt */
   danger: boolean;
   /** (job 10) the want a line is about (GuideLine.about) has been out of the camera's view a moment: the line is over */
@@ -369,7 +375,7 @@ export interface TickEnv {
  * 3,052 px past its moment, over the finale). The clock stands still while the stage-start goal card holds every line (TickEnv.hold).
  * Must, warn and teach lines are outside it, and a card cut short mid-read and coming back to be finished (Waiting.back) is too.
  */
-export const LATE = { ms: 8000, px: 600 } as const;
+export const LATE = { ms: 8000, px: 600, momentMs: 4000 } as const;
 /**
  * ENG-DOTQ (the lead's ruling 12-19 1:09 PM): how far ahead (world px, at `speed` px/s) a line the level lays holds a REPEAT from starting:
  * the whole time from a card's start to its full floor, Dot's flight and the blink floor. A repeat started nearer would land and be cut
@@ -890,7 +896,15 @@ export class GuideQueue {
     const before = this.waiting;
     const dt = this.lastTick >= 0 ? Math.max(0, now - this.lastTick) : 0;
     this.lastTick = now;
+    const mates = new Set(this.cur?.line.moment ? [this.cur.line.moment.id] : []);
     this.waiting = this.waiting.filter((w) => {
+      // (a line on a moment, GuideLine.moment: its clock stands still behind the other lines of the same moment, and where nothing may start)
+      if (w.line.moment && inWindow(w)) {
+        const m = w.line.moment;
+        if (mates.has(m.id) || env.hold || env.hush?.(w.line)) w.paused = (w.paused ?? 0) + dt;
+        if (now - w.t0! - (w.paused ?? 0) > LATE.momentMs || env.offView?.(m)) return false;
+        mates.add(m.id);
+      } else
       // (ENG-QUEUE ruling 2: a laid line or an aside past its moment, LATE.ms or LATE.px, is dropped unsaid. Its clock stands still while
       //  nothing may start (the stage-start goal card) or a moment the camera shows hushes it: it is said a breath after that moment)
       if (w.t0 !== undefined && !w.back && lateWindowed(w.line)) {

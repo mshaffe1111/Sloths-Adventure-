@@ -524,7 +524,7 @@ export interface PadsHost {
   /** notes for the hum's live voices (audio.ts humTick), handed over every step: with none, only the clocks are kept together */
   notes?(cues: readonly HumCue[]): void;
   /** a moment of play a story line can wait on (wayside.ts StageWay.on) */
-  moment?(id: string): void;
+  moment?(id: string, at?: { x: number; y: number }): void;
 }
 interface Ripple { x: number; y: number; t: number }
 
@@ -740,7 +740,7 @@ export class W5Pads {
     this.wasDown = down;
 
     if (this.bow && this.bowSt.phase === 'wait') this.bowFace = p.x < this.bow.x ? -1 : 1;
-    if (this.bow && stepBow(this.bow, this.bowSt, p, dt, { waiting: this.look.is === 'on', screen: h.view ? h.view.x1 - h.view.x0 : undefined })) h.moment?.('bow');
+    if (this.bow && stepBow(this.bow, this.bowSt, p, dt, { waiting: this.look.is === 'on', screen: h.view ? h.view.x1 - h.view.x0 : undefined })) h.moment?.('bow', { x: this.bow.x, y: this.bow.floor });
     if (this.bow) this.stepLook(h, this.bow);
     this.place();
     h.notes?.(this.out);
