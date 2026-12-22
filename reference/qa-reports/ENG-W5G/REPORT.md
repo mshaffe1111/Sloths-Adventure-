@@ -1,7 +1,7 @@
 # ENG-W5G: 5-6's and 5-7's pieces (the tablecloth, the butlers, tea for the flower, Dot's tug, the tagged pot, the sleepers' camp, the three-ways tree)
 
-**STATE:** all pieces built and pushed, code head 27c685ed6cc90644fb183d4faed2e1aaedbcff4e. The last checks are still running (the table below says which).
-**EXACT NEXT STEP:** when the draw check, the lock and the toys on 27c685ed6 end: fill the bar table, copy the logs to `logs/`, send "bar done" to the lead and ENG-W5JOIN.
+**STATE:** DONE. Code head 27c685ed6cc90644fb183d4faed2e1aaedbcff4e; after it 844c29657 (two names off the art-use list), the touched-list tool, and the last commit (the tea toy's id 5-49, my folding toy's boughs 56 deep for ENG-AIRREACH's walk-under check: 11 of 11 on the join's J4 and here).
+**EXACT NEXT STEP:** none here. ENG-W5JOIN takes the branch's head; in the join `dareBotStep(this)` becomes `treeOf(this) ? null : dareBotStep(this)` (firsttimer.ts). When ART-W5C's sheet lands: the OWED table.
 
 ## For the level builder: each piece, one row, its limits, what must never be set
 Rows on a `DirectLayout` beat (`RudeBeat`, `src/game/w5RudeLay.ts`); rules and numbers in `src/game/w5Rude.ts`. The maker THROWS on a bad place (`rudeFaults`
@@ -36,7 +36,7 @@ w5RudeLay.ts). Never change a piece's numbers for one level. World px; `floor` i
 - **A line that waits on a piece**: `says: [{ x, text, on: 'rude:whip' }]` (a named tug, cup or flower; `rude:note`). For "Sorry! Not sorry." and "No tea. Thank you."
 - **The tree with three ways** needs no new piece: `nets`, `climbs` and thin `floors`. Copy `TREE_ROW` / `treeToyLayout` (`src/game/direct/rudeHarness.ts`): net, vine and first
   bough within 435 px, so all three show on one upright screen (about 440 px). The config must say `travel: 'up'`, or a wall stops him 35 px past the shrine. Each way
-  ends ON the deck. **A crumbling bough is never the only way** (it grows back only after 30 s and only off his screen; on a tree a miss is no respawn). A net hung over a break:
+  ends ON the deck. **A road bough that stands over a sag or a step of more than 14 px is 50 deep or more** (the join's walk-under check). **A crumbling bough is never the only way** (it grows back only after 30 s and only off his screen; on a tree a miss is no respawn). A net hung over a break:
   the far floor at least 58 under its top. Storeys may fold back: the bots read the way off your nets, climbs and floors (`tools/inspect/treePlan.ts`): also
   a vine hung 10 to 125 px past a broken end, a pot's steam, leaf pads. Keep one net AND vine between the same two floors, or the bots do not read it as a tree. A net's top 70 over its deck, its side at the deck's end. **Never boughs over a net**: a jump there grabs the net.
 
@@ -62,17 +62,21 @@ The cloth and the table and the bough are made in `tablePic` / `boughPic` instea
 When a painted frame replaces the lace (`doilyLong`) or World 10's crate, `artUse.test.ts` will call that old picture unused again: its allow-list only shrinks, so take the picture out or draw it elsewhere in the same commit.
 The tail tip behind the hem and the pot's tag are small code-drawn touches. Also owed: Pokey's sleepy sit frame (ENG-W5A's, still his 'blink' standing). The sheets above are asked for as the stage starts, not in stagePreload.ts: add the painted sheet there.
 
-## The bar, at code head 27c685ed6cc90644fb183d4faed2e1aaedbcff4e unless a line names another (clean worktree; later commits hold only stills, logs and this page)
+## The bar, at code head 27c685ed6cc90644fb183d4faed2e1aaedbcff4e unless a line names another (clean worktrees; the code head named at the top)
 | line | result | log |
 |---|---|---|
-| tsc, generality, draw check, lock, toys on 27c685ed6 | RUNNING | |
-| toys at f549dd397, seeds 1-12, every bot, both settings | 648 runs, bad 0 | |
-| lock at 6503b7276 against the base | 3264 builds, 102/102 unchanged, moved 0 | |
-| touched tests at f549dd397, one process each (gen2 bot files left out: dark, lure, moon, root, spore) | RUNNING: 256 of 261 files, one red: padRide #27, OPEN FAULT below | |
-| 20 tests that read my files as text, at 27c685ed6 | 18 green; sfxGame red on `roll` (ENG-W5T's fce58fe58 cures it); zones red, OPEN FAULT below | |
+| tsc; generality check | EXIT 0; PASS | logs/tsc, generality |
+| toys 5-50 to 5-54 and 5-65 (the tea; 5-49 since the join), seeds 1-12, every bot tier, both settings | 648 runs, bad 0 (no rescue, life or heart, never inside a table) | logs/toybar |
+| lock against the base 8b4c8a2d0 | 3264 builds, 102/102 stages unchanged, moved 0 | logs/lockdiff |
+| touched tests, each its own process, at f549dd397 (after it only the tea's look, one line's kind, one sound and bot tools changed; their own tests rerun) | 260 of 261 files green; padRide #27 red, below | logs/touched |
+| tests that read a file as text, or a folder, or run a tool (55 more files) | green, but for zones (below) and sfxGame's `roll` (cured by ENG-W5T's fce58fe58) | logs/read-as-text |
+| draw check, both shapes, 4 standing spots a toy | PASS, 12 of 12. Worst: pictures a frame 101.00 of 400; fills and strokes 629.00 of 1800; screens of paint 5.62 of 7.5; gradients 1.00 of 2; shrunk pictures 16.25 of 32 | logs/drawcheck |
+
+Not run: the gen2 bot files (darkBots, lureBots, moonBots, rootBots, sporeBots), as the brief allows. Not measured by the draw check, which stands still: the cloth's bump while he creeps (about 52 small
+pictures a frame, by its strip width) and the longest hot pour (about 32 slices, 36 steam puffs, 12 beads); added to the worst spot both stay far under 400 pictures.
 
 **OPEN FAULTS, not mine:** red on my base 8b4c8a2d0 before my first commit, green on live main db5991b36, each run alone: `zones.test.ts` ("4-7: its layout declares no zone") and
-`padRide.test.ts` #27 (the breath toy). Causes not looked for; told to the lead.
+`padRide.test.ts` #27 (the breath toy). The lead placed both (12-22, 11:48): the old base lacks 4-7's last data and ENG-BREATH's a7ea1247d; both are in the join.
 
 ## What changed (file:line)
 - New: `src/game/w5Rude.ts` (rules: stepCloth, stepPourer, stepThirsty, stepCupper, stepTug, stepCamp, bellSeen), `w5RudeLay.ts`, `w5RudePlay.ts`
@@ -81,8 +85,9 @@ The tail tip behind the hem and the pot's tag are small code-drawn touches. Also
   w5Lines.ts; dotTips.ts; lay.ts :53, :282, :1387; threadFixtureStage.ts; firsttimer.ts (the rude hook in pad(); no "fell back" while a rude piece has him; trolleyPad skips a rail) (a rude piece at work is no "fell back").
 - The rail (b2e97b7fb; it waits: 096de8c0c; its look: 6503b7276): w5Kit.ts `Trolley.rail`, `RAIL`, `stepRail`, `onLanding`; lay.ts `trolleyFaults`; w5Play.ts; `drawRail` in w5RudeLook.ts; test `trolleyRail.test.ts`.
 - The bots up a folding tree (95ab62534): `tools/inspect/treePlan.ts`, rudeBot.ts `waysUp`, firsttimer.ts `treeFell`; test `treeFold.test.ts`. Only on a stage that travels UP by config.
-- Hot tea and the butler over the rail (f549dd397, its look 099d7373b and f33fbd276): w5Rude.ts `RAIL_POUR`, `pourAt`; w5RudePlay.ts `camTop`, the leaf; engine.ts updateCamera, `hurt`; test `w5HotTea.test.ts`; toy 5-65.
+- Hot tea and the butler over the rail (f549dd397, its look 099d7373b and f33fbd276): w5Rude.ts `RAIL_POUR`, `pourAt`; w5RudePlay.ts `camTop`, the leaf; engine.ts updateCamera, `hurt`; test `w5HotTea.test.ts`; toy 5-49 (it was 5-65 till the join).
 - A room he is not in may be put back every frame (3c5c4b262): w5RudePlay.ts `restartRoom`.
+- `tools/team/touched.ts` + `touchedReads.ts` (cc41ad98c, adf344e41): the list also names tests that read a changed file as text. Test: `touchedReads.test.ts`.
 - Tests: `w5Rude.test.ts`, `w5RudePlay.test.ts`, `rudeRow.test.ts`. RED on the base because the files do not exist there.
 - Plants that go RED: the trolley's old round in place of the wait, the tree's plan off, the ride skill off (the kid falls), the pour ahead of him, no ease from the drawer, a kept count through a restart, each bot skill off, 20 bad placements refused.
 - ROOM-RESTART: `w5.rude.restartRoom(box, t)`. The camp's note is not restarted (a note given stays given).
@@ -101,6 +106,8 @@ is trunks end to end, the joins show. 4. The chest is a stretched crate. 5. A fl
 - Never shoot stills from the tree you are editing: the page server reloads and half the shots die. A clean worktree fixed it.
 - **My worst miss**: the tree's bots took over every climb that travels up (4-5's nets among them). I had searched for `travel: 'up'` with one spelling and told the join session it was safe. The touched tests
   caught it. Ask the running game which stages a rule meets, never a text search.
+- An import list is not all a change can reach: two reds of mine (`patter`, the art-use list) were found by others because those tests read my files as text or run a tool.
+- To stop a program, stop its own id: a sweep by name also killed my new draw check.
 - Red tea is blood to a child's parent. Look at a colour as a stranger would.
 - Save a set of stills only when the shooter says it is done; one old red still went out in a new set.
 - A bot that fails is not always the bot: my folding toy had a crumbling bough as the only way, which would have stranded a child too.
@@ -110,4 +117,4 @@ is trunks end to end, the joins show. 4. The chest is a stretched crate. 5. A fl
 - Bots passed the butler while his whole count was off the top of a sideways screen. Only the stills showed it.
 
 ## Hours
-Start line 9:27 AM ET; not finished (this page written while the last checks ran). Cost: not read.
+Start line 9:27 AM ET; finished 12:06 PM. Cost: not read.

@@ -45,7 +45,7 @@ function foldLayout(): DirectLayout {
     if (e.net) nets.push({ ...span(at(0), at(96)), top: top - 70, bottom: foot });
     if (e.vine) climbs.push({ x: at(e.vine), top: top - 30, bottom: foot - 6 });
     for (const [a, b, up, crumble] of e.boughs ?? []) floors.push({ ...span(at(a), at(b)), y: foot - up, style: 'moss_stone', thin: 30, ...(crumble ? { crumble } : {}) });
-    for (const [a, b, dy, crumble] of ROADS[k](at, top)) floors.push({ ...span(at(a), at(b)), y: top + dy, style: 'moss_stone', thin: 34, ...(crumble ? { crumble } : {}) });
+    for (const [a, b, dy, crumble] of ROADS[k](at, top)) floors.push({ ...span(at(a), at(b)), y: top + dy, style: 'moss_stone', thin: 56, ...(crumble ? { crumble } : {}) }); // (56 deep: over the sag's 55 px, so he never walks in under them, levelCheck.ts walk-under, ENG-AIRREACH)
   });
   return { width: 2200, height: 2150, spawn: { x: 900, floor: G }, exit: { x: 600, floor: y(4) }, beats: [{ name: 'the folding tree', x0: 0, x1: 2200, floors, nets, climbs }] };
 }
