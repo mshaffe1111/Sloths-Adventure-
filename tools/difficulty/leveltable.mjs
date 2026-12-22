@@ -70,6 +70,7 @@ for (const lv of levels) {
   for (const q of touch.got) rows.push({ ...q, head, keys: keys.got?.find((k) => k.setting === q.setting)?.tries });
   console.error(`${lv} ${head.slice(0, 9)} ${((Date.now() - t0) / 1000).toFixed(0)} s`);
 }
+// (OVER HALF: a spot with more than half the tries. The crux itself may, when its flag is within 10 s and nobody is put past: the lead, 12-22)
 const tt = (t) => (t[0] === t[1] ? `${t[0]}` : `${t[0]}-${t[1]}`);
 const cell = (q, k) => { if (!q) return '-'; const T = q.target; return `${q.m}${T ? ` [${tt(T)}]${q.short ? '' : q.m < T[0] - 0.5 ? ' LOW' : q.m > T[1] + 0.5 ? ' HIGH' : ''}` : ''}${q.up ? `, ${q.up} of ${q.all} climbs` : ''}${q.short ? ` (${q.short} of ${q.of} DID NOT GET THERE)` : ''}${q.past ? ` (${q.past} put past)` : ''}${k ? ` / keys ${k.m}` : ''}`; };
 const bar = (v) => (v === undefined ? '-' : v ? 'PASS' : '**RED**');
@@ -83,7 +84,7 @@ for (const s of ['normal', 'easy']) {
     const h = r.head.slice(0, 9);
     if (r.none || r.broke) { out.push(`| ${lv} | ${h} | ${r.none ? 'not registered yet: nothing to measure' : `BROKE: ${r.broke}`} |${' |'.repeat(s === 'normal' ? 11 : 9)}`); continue; }
     const c = r.crux;
-    out.push(`| ${lv} | ${h} | ${r.straight}% (${r.runs}) | ${r.longest ? `${r.longest.s} s, x ${r.longest.x0}-${r.longest.x1}` : 'none'} | ${['kid', 'adult', 'child', 'middle', ...(s === 'normal' ? ['expert'] : [])].map((b) => cell(r.tries[b], r.keys?.[b])).join(' | ')} | ${c ? `${c.at}%, ${c.room ? `room ${c.room}` : `x ${c.x0}`}` : 'none'} | ${c ? `${c.since} s` : '-'} | ${c ? `${c.share}%${c.share > 50 && c.n > 3 ? ' OVER HALF' : ''}` : '-'} | ${s === 'normal' ? `${bar(r.bars.child)} | ${bar(r.bars.crux)}` : bar(r.bars.straight)} |`);
+    out.push(`| ${lv} | ${h} | ${r.straight}% (${r.runs}) | ${r.longest ? `${r.longest.s} s, x ${r.longest.x0}-${r.longest.x1}` : 'none'} | ${['kid', 'adult', 'child', 'middle', ...(s === 'normal' ? ['expert'] : [])].map((b) => cell(r.tries[b], r.keys?.[b])).join(' | ')} | ${c ? `${c.at}%, ${c.room ? `room ${c.room}` : `x ${c.x0}`}` : 'none'} | ${c ? `${c.since} s` : '-'} | ${c ? `${c.share}%${c.share > 50 && c.n > 3 && (c.since > 10 || Object.values(r.tries).some((q) => q.past)) ? ' OVER HALF' : ''}` : '-'} | ${s === 'normal' ? `${bar(r.bars.child)} | ${bar(r.bars.crux)}` : bar(r.bars.straight)} |`);
   }
   out.push('');
 }

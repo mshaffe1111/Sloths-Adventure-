@@ -34,8 +34,8 @@ const STRAIGHT = 700;
 const DROP = 160;
 /** A STOREY LOST (the lead's word, 12-22: "height lost is the price"): he lands this much lower than he left (px), and has to come back up to
  *  that height: a try lost when it took him this long (s; less is a stroll back up). He comes back by the same place (px across); on a level
- *  whose way is UP (it rises more than half its width) by any way. A drop that IS the way on does not come back up there, or has a new flag
- *  at its foot; one he chose and comes back from (a step off the wrong end) is a try lost like any other */
+ *  whose way is UP (it rises more than half its width) by any way, and over a floor he had stood on before. A drop that IS the way on lands him
+ *  on new floors, does not come back up there, or has a new flag at its foot; one he chose and comes back from (a step off the wrong end) is a try lost like any other */
 const STOREY = { down: 230, back: 40, across: 400, cost: 5 } as const;
 /** an animal this near, or a timed piece, is within his reach (px across, px up or down) */
 const NEAR = { foe: 260, foeY: 150, piece: 120, pieceY: 220, hazard: 240, rock: 150 } as const;
@@ -153,8 +153,8 @@ function watch(bot: string, setting: 'normal' | 'easy', stage: string, seed: num
     if (asks[asks.length - 1]?.what !== what || t - asks[asks.length - 1].t > 3) asks.push({ what, x: Math.round(x), t: +t.toFixed(1) });
     open(x, y, t, what);
   };
-  let downs: Array<{ x: number; y: number; t: number; how: string; safe: number }> = [], up = false, seenR = 0, wasOn: P | undefined, wasHeld = false;
-  const had = new Set<Any>();
+  let downs: Array<{ x: number; y: number; t: number; how: string; safe: number; again?: boolean }> = [], up = false, seenR = 0, wasOn: P | undefined, wasHeld = false;
+  const had = new Set<Any>(), stood = new Map<P, number>();
   let nh = 0, ns = 0, nr = 0, nm = 0, room: string | undefined, roomWas: string | undefined;
   const add = (t: number, x: number, y: number, why: string, safe = safeAt) => {
     const w = lost.find((q) => Math.abs(q.t - t) < SAME);
@@ -216,9 +216,11 @@ function watch(bot: string, setting: 'normal' | 'easy', stage: string, seed: num
     // (back up where he missed: what it cost him)
     if (p.grounded || held) {
       wasOn = on; wasHeld = held;
+      // (a floor he had before the miss, under his feet a second time: he is climbing it again)
+      if (on) { const first = stood.get(on); if (first === undefined) stood.set(on, t); else for (const d of downs) if (first < d.t && on.y > d.y + STOREY.back) d.again = true; }
       downs = downs.filter((d) => {
         if (p.y > d.y + STOREY.back || (!up && Math.abs(p.x - d.x) > STOREY.across)) return true;
-        if (t - d.t >= STOREY.cost) add(d.t, d.x, d.y, `a storey lost, climbed again (${d.how})`, d.safe);
+        if (t - d.t >= STOREY.cost && (!up || d.again)) add(d.t, d.x, d.y, `a storey lost, climbed again (${d.how})`, d.safe);
         return false;
       });
     }

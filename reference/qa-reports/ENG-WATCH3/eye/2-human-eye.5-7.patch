@@ -1,3 +1,62 @@
+diff --git a/src/game/botsWideGaps.test.ts b/src/game/botsWideGaps.test.ts
+new file mode 100644
+index 000000000..4cfe046c3
+--- /dev/null
++++ b/src/game/botsWideGaps.test.ts
+@@ -0,0 +1,53 @@
++/**
++ * ONE GAP MISSED SHORT TEACHES THE NEXT (ENG-BOTS2, 12-22; found by DIRECT-56 on 5-6: a row of 150 px gaps over breaking boughs, where a
++ * jump held on lands and the drawn thumb falls short, and nearly every bot fell at nearly every hop). He remembered a miss by its own gap
++ * only, and one the game put him back from not at all. A person who came down short once gives the next gap as wide more. Six such gaps in a row in
++ * the real engine; a fall puts him back on the ledge he left, as World 5's falls do.
++ */
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import './headlessDom.ts';
++import { CAST_BOTS } from '../../tools/inspect/castBots.ts';
++import { FirstTimerRun } from '../../tools/inspect/firsttimer.ts';
++import type { Platform } from './types.ts';
++
++const Y = 2000, W = 8000, LONG = 420, GAP = 150, N = 6;
++const block = (id: number, x: number, y: number, width: number, height = 46): Platform => ({ id, x, y, width, height, type: 'solid' }) as Platform;
++
++/** `world`: the stage's world as the bot reads it */
++function falls(bot: string, seed: number, world: number): { at: number[]; over: boolean } {
++  const plats = [block(1, 0, Y + 900, W, 300)];
++  for (let i = 0; i <= N; i++) plats.push(block(2 + i, 300 + i * (LONG + GAP), Y - 20 * i, LONG));
++  const end = 300 + N * (LONG + GAP) + LONG;
++  const route = Array.from({ length: Math.floor((end - 340) / 24) }, (_, k) => { const x = 330 + k * 24; return { x, y: Y - 20 * Math.max(0, Math.min(N, Math.floor((x - 300 + GAP / 2) / (LONG + GAP)))) }; });
++  const r = new FirstTimerRun('1-1', seed, CAST_BOTS[bot].normal!, { route, cap: 90, rescueAfter: 1000 });
++  r.sim.bare(plats, []);
++  const st = r.sim.stage as unknown as { config: { worldIndex: number } };
++  st.config = { ...st.config, worldIndex: world };
++  r.sim.stand(420, Y);
++  r.prog.relocate(r.sim.p);
++  const at: number[] = [];
++  let left = 0, over = false;
++  const frame = r.sim.frame.bind(r.sim);
++  r.sim.frame = (pad) => {
++    frame(pad);
++    const p = r.sim.p;
++    if (p.grounded && p.y < Y + 100) { left = Math.max(0, Math.min(N, Math.floor((p.x - 300 + GAP / 2) / (LONG + GAP)))); if (left === N) over = true; }
++    // (the game's own put-back: the ledge he left, a step in from its end)
++    if (p.y > Y - 20 * left + 230) {
++      if (left < N) at.push(left);
++      Object.assign(p, { x: 300 + left * (LONG + GAP) + LONG - 90, y: Y - 20 * left, vx: 0, vy: 0, grounded: true, jumpsLeft: 2 });
++    }
++  };
++  r.play();
++  return { at, over };
++}
++
++for (const bot of ['kid', 'adult', 'child', 'middle', 'expert']) test(`${bot}: six gaps of ${GAP} px in a row: he learns the width: a fall or two, never one at every gap`, () => {
++  const runs = [1, 2, 3, 4, 5, 6].map((seed) => falls(bot, seed, 5));
++  const gaps = runs.map((q) => new Set(q.at).size);
++  console.log(`# ${bot}: falls at each gap, seeds 1-6: ${runs.map((q) => q.at.join('') || '-').join(' ')}${runs.every((q) => q.over) ? '' : ' (not all over)'}`);
++  assert.ok(runs.every((q) => q.over), 'over all six');
++  // (red before: 19 to 27 of the 36, and up to all six in a run; a first try short still costs him, and the child's second press fumbles)
++  assert.ok(gaps.every((n) => n <= 3) && gaps.reduce((a, b) => a + b, 0) <= 12, `gaps he fell at: ${gaps.join(' ')}`);
++});
 diff --git a/src/game/timingEye.test.ts b/src/game/timingEye.test.ts
 new file mode 100644
 index 000000000..3f7c9867a
@@ -133,12 +192,12 @@ index 000000000..3f7c9867a
 +  assert.deepEqual([eye('5-4', 5), eye('5-70', 5), eye('4-7', 4), eye('1-1', 1)].map((e) => !!e), [true, false, false, false]);
 +});
 diff --git a/tools/inspect/dareBot.ts b/tools/inspect/dareBot.ts
-index aa34ccf18..873b3a682 100644
+index 80b8e2764..60d58aaf6 100644
 --- a/tools/inspect/dareBot.ts
 +++ b/tools/inspect/dareBot.ts
-@@ -15,7 +15,8 @@ import type { DarePiece } from '../../src/game/pieces/darePiece.ts';
+@@ -14,7 +14,8 @@ import type { Pad, RealPlay } from '../../src/game/realPlay.ts';
+ import type { DarePiece } from '../../src/game/pieces/darePiece.ts';
  import type { Platform } from '../../src/game/types.ts';
- import { wayOn } from './wayOn.ts'; // ENG-BOTS2
  import { GLIDE } from '../../src/game/glide.ts';
 -import { POST, steamAt, type Steam } from '../../src/game/w5Dare.ts';
 +import { POST, steamAt, steamPeriod, type Steam } from '../../src/game/w5Dare.ts';
@@ -146,7 +205,7 @@ index aa34ccf18..873b3a682 100644
  
  export const DARE_SKILL: { take: 'none' | 'all' | 'seed'; plant: boolean; ride: boolean } = { take: 'seed', plant: true, ride: true };
  export interface DareBotHost { sim: RealPlay; seed?: number }
-@@ -38,7 +39,7 @@ export function dareBotStep(ft: DareBotHost): DareBotPad | null {
+@@ -37,7 +38,7 @@ export function dareBotStep(ft: DareBotHost): DareBotPad | null {
    let m = mem.get(sim);
    if (!m) mem.set(sim, (m = { post: -1, since: 0, done: new Set(), ride: null, late: ((seed * 37) % 10) / 14, ready: -1 }));
    const go = (x: number): Pad => (x > 0 ? { right: true } : { left: true });
@@ -155,7 +214,7 @@ index aa34ccf18..873b3a682 100644
  }
  
  function posts(d: DarePiece, sim: RealPlay, m: Mem, seed: number, go: (x: number) => Pad): DareBotPad | null {
-@@ -56,7 +57,7 @@ function posts(d: DarePiece, sim: RealPlay, m: Mem, seed: number, go: (x: number
+@@ -55,7 +56,7 @@ function posts(d: DarePiece, sim: RealPlay, m: Mem, seed: number, go: (x: number
    return { pad: d.posts[i].armed && d.posts[i].stood > POST.settle + 0.1 ? { down: true } : {}, wait: true };
  }
  
@@ -164,7 +223,7 @@ index aa34ccf18..873b3a682 100644
    const p = sim.p;
    const e = sim.e as unknown as { skills?: { has: (k: string) => boolean } };
    if (!e.skills?.has('glide')) return null;
-@@ -84,22 +85,26 @@ function steam(d: DarePiece, sim: RealPlay, m: Mem, go: (x: number) => Pad): Dar
+@@ -83,22 +84,26 @@ function steam(d: DarePiece, sim: RealPlay, m: Mem, go: (x: number) => Pad): Dar
      return s.top < p.y - 60 && (foot || (near >= -4 && near < BOT.past && Math.abs(lip - p.x) < BOT.wait + 160 && s.floor > p.y));
    });
    if (i < 0) { m.ready = -1; return null; }
@@ -195,7 +254,7 @@ index aa34ccf18..873b3a682 100644
    return { pad: { ...go(dir), press: true, jump: true }, wait: false };
  }
 diff --git a/tools/inspect/firsttimer.ts b/tools/inspect/firsttimer.ts
-index ece459c9e..77b9d6fdb 100644
+index 099fc78f2..074e856f3 100644
 --- a/tools/inspect/firsttimer.ts
 +++ b/tools/inspect/firsttimer.ts
 @@ -29,7 +29,7 @@
@@ -215,7 +274,78 @@ index ece459c9e..77b9d6fdb 100644
  import { dareBotStep, inSteamLift } from './dareBot.ts'; // [ENG-W5F]
  import { asIfThere } from '../../src/game/comesAndGoes.ts'; // (ENG-W5H)
  import { HUM, threadHang } from '../../src/game/thread.ts';
-@@ -8792,10 +8793,12 @@ export class FirstTimerRun {
+@@ -2732,6 +2733,7 @@ export class FirstTimerRun {
+       const j = this.jump;
+       if (j) this.tries.push({ x: j.x, y: j.y, dir: j.dir, t0: j.t0, t1: this.t, kind: j.kind, ok: false, hurt: true, running: j.running, hold: j.hold });
+       if (TRACE) process.stderr.write(`  ${this.t.toFixed(2)} ${j ? `${j.kind} from ${Math.round(j.x)},${Math.round(j.y)} hold ${j.hold.toFixed(2)}${j.d2 >= 0 ? ` d2 ${j.d2.toFixed(2)} 2nd ${j.pressed2}` : ''} run ${j.running}` : `no jump, ground ${Math.round(this.ground.x)},${Math.round(this.ground.y)}`} -> LIFE LOST\n`);
++      this.learnWidth(j);
+       const deaths = this.mem.died(this.ground.x, this.ground.y);
+       if (!this.whatAt.some((w) => Math.abs(w.x - this.ground.x) < 60 && Math.abs(w.y - this.ground.y) < 30)) {
+         this.whatAt.push({ x: this.ground.x, y: this.ground.y, what: `${reason === 'water' ? 'drowned' : reason === 'pit' ? 'fell' : 'lost a life'} going on from here`, step: null, dip: null, puzzle: false });
+@@ -2757,6 +2759,7 @@ export class FirstTimerRun {
+         const j = this.jump;
+         if (j) this.tries.push({ x: j.x, y: j.y, dir: j.dir, t0: j.t0, t1: this.t, kind: j.kind, ok: false, hurt: true, running: j.running, hold: j.hold });
+         if (TRACE) process.stderr.write(`  ${this.t.toFixed(2)} ${j ? `${j.kind} from ${Math.round(j.x)},${Math.round(j.y)} hold ${j.hold.toFixed(2)}${j.d2 >= 0 ? ` d2 ${j.d2.toFixed(2)} 2nd ${j.pressed2}` : ''} run ${j.running}` : `no jump, ground ${Math.round(this.ground.x)},${Math.round(this.ground.y)}`} -> PUT BACK\n`);
++        this.learnWidth(j);
+         const deaths = this.mem.died(this.ground.x, this.ground.y);
+         this.respawned();
+         if (deaths >= this.tries3 && this.prog.best <= best) {
+@@ -2882,6 +2885,46 @@ export class FirstTimerRun {
+    */
+   /** the gaps he has missed (the floor he left and the way he went, `id:dir`): which side of the far floor he came down on, the last time */
+   private missed = new Map<string, 'short' | 'over'>();
++  /**
++   * ONE GAP MISSED SHORT TEACHES THE NEXT (ENG-BOTS2, 12-22; DIRECT-56, 5-6's broken boughs). The narrowest gap he has come down short of:
++   * from then on a gap as wide gets the second jump at once. He remembered a miss by its own gap only, so along a row of 150 px gaps he tried
++   * the same short single at each, a heart a time; a person who fell short once gives the next one more. World 5's levels only: on the
++   * stages before it the recorded runs stand as they are
++   */
++  private shortGap = Infinity;
++  private learnsWidths(): boolean {
++    return (this.sim.stage as { config?: { worldIndex?: number } }).config?.worldIndex === 5;
++  }
++  /** the gap ahead is as wide as one he fell short of, and still one a single could cross (a wider one he reads by eye: a double, or a
++   *  liana to catch half way, which a double flies past: 5-4's 325 px) */
++  private asWide(here: Platform, dir: -1 | 1): boolean {
++    if (this.shortGap === Infinity) return false;
++    const w = this.gapPast(here, dir);
++    return w >= this.shortGap - 8 && w <= reachJump(0, false);
++  }
++  /** the gap past the floor `here` going `dir` (px, to the nearest floor within 40 px of its height; Infinity: none within 600) */
++  private gapPast(here: Platform, dir: -1 | 1): number {
++    const lip = dir > 0 ? here.x + here.width : here.x;
++    let gap = Infinity;
++    for (const q of this.sim.platforms) {
++      if (q === here || Math.abs(q.y - here.y) > 40) continue;
++      const d = dir > 0 ? q.x - lip : lip - (q.x + q.width);
++      if (d >= 5 && d < gap && d < 600) gap = d;
++    }
++    return gap;
++  }
++  /** where he came back down past the height he jumped from (x), this flight: past there he drifts on under the far floor as he falls */
++  private dropX: number | null = null;
++  /** his single ended in a fall (a life, a put-back, down under the gap): short of the far floor, the gap's width is learned. Not from a
++   *  double's miss (it has nothing more to give), nor from a gap past one jump (that he reads by eye: a double already) */
++  private learnWidth(j: Jump | null): void {
++    const x = this.dropX;
++    if (!j || j.kind !== 'single' || j.dir === 0 || x === null || !this.learnsWidths()) return;
++    const g = this.ground, from = this.sim.platforms.find((q) => Math.abs(q.y - g.y) <= 8 && g.x >= q.x - LAND_HALF && g.x <= q.x + q.width + LAND_HALF);
++    if (!from) return;
++    const gap = this.gapPast(from, j.dir), lip = j.dir > 0 ? from.x + from.width : from.x;
++    if (gap <= reachJump(0, false) && (x - lip) * j.dir < gap + LAND_HALF) this.shortGap = Math.min(this.shortGap, gap);
++  }
+   /** a jump over a gap ended under it, at `p`: short of the far floor's far end (into the gap or under that floor), or over it (missed) */
+   private missSide(dir: -1 | 0 | 1, p: { x: number; y: number }): void {
+     if (dir === 0) return;
+@@ -2904,6 +2947,7 @@ export class FirstTimerRun {
+     //  Normal 14 at the 380 px glide gap, x 27,950; and a miss over got a double, which goes further over. ENG-BOTS2)
+     const side = here && dir !== 0 && this.leafKnown() ? this.missed.get(`${here.id}:${dir}`) : undefined;
+     const plan = side === 'short' ? 'double' : side === 'over' ? 'single' : this.mem.plan(p.x, p.y);
++    if (side === undefined && here && dir !== 0 && this.asWide(here, dir)) return 'double';
+     if (plan === 'double' || !(this.learned.has('double') || this.who.knowsDouble) || !here || dir === 0) return plan;
+     const edgeX = dir > 0 ? here.x + here.width : here.x;
+     // (SKILLS.boardHop: a log drifting his way across the lip, a step down (river.ts LOG_DROP), is the floor the boarding hop is for
+@@ -8792,10 +8836,12 @@ export class FirstTimerRun {
      const toward = (x: number, near: number): Pad => (x - p.x > near ? { right: true } : p.x - x > near ? { left: true } : {});
      const s = run.setting;
      const stays = (q: { st: MoonStep; dark: unknown }) => !q.dark && q.st.petal !== undefined && q.st.bark !== undefined;
@@ -229,7 +359,7 @@ index ece459c9e..77b9d6fdb 100644
        return true;
      };
      if (!p.grounded) {
-@@ -8831,7 +8834,7 @@ export class FirstTimerRun {
+@@ -8831,7 +8877,7 @@ export class FirstTimerRun {
      if ((lip - p.x) * way > 420) return null;
      const run0 = Math.max(0, (lip - p.x) * way) / 285;
      // (a moment that carries him at a quick hop and at a slow one: his own varies)
@@ -238,7 +368,7 @@ index ece459c9e..77b9d6fdb 100644
      const onTimed = !!mine && !stays(mine);
      if (!ready && !onTimed) {
        // (he waits a step back from the lip: still on bark, to and fro on a petal)
-@@ -8849,7 +8852,9 @@ export class FirstTimerRun {
+@@ -8849,7 +8895,9 @@ export class FirstTimerRun {
      const on: Pad = way > 0 ? { right: true } : { left: true };
      // (a wall just past the step, the side of the ledge it leads to, stops his body short of the lip: from there he hops too)
      const wall = MOON_SKILL.wall && plats.some((q) => q !== here && !q.broken && q.type === 'solid' && !own.has(q.id) && q.y < p.y - 14 && q.y + q.height > p.y - 60 && (way > 0 ? q.x - p.x : p.x - q.x - q.width) >= 0 && (way > 0 ? q.x - p.x : p.x - q.x - q.width) < 24);
@@ -249,7 +379,7 @@ index ece459c9e..77b9d6fdb 100644
    }
    /**
     * AMONG ROOMS HE TAKES THE SMALL STEPS (MOON_SKILL.steps; moonRow.test.ts 'a room up and back left' plants it off -> RED), on a stage that has
-@@ -8943,6 +8948,7 @@ export class FirstTimerRun {
+@@ -8940,6 +8988,7 @@ export class FirstTimerRun {
    // ── /ENG-W5H ──
  
    private pad(): Pad {
@@ -257,6 +387,24 @@ index ece459c9e..77b9d6fdb 100644
      const held = this.softPad();
      if (held) return this.thumbOn(held);
      const moon = this.moonPad(); // ENG-W5H
+@@ -9970,7 +10019,8 @@ export class FirstTimerRun {
+     if (p.grounded && this.airFrom && this.landedAhead(p)) more = true;
+     // landings: did the jump get him on?
+     const held = p.climbing || p.isVineSwinging || p.hanging;
+-    if (!p.grounded && !held && !this.airFrom) this.airFrom = { t, x: p.x, y: p.y, cur: this.prog.cur };
++    if (!p.grounded && !held && !this.airFrom) { this.airFrom = { t, x: p.x, y: p.y, cur: this.prog.cur }; this.dropX = null; }
++    if (!p.grounded && this.jump && this.dropX === null && p.vy > 0 && p.y >= this.jump.y) this.dropX = p.x;
+     if ((p.grounded || held) && this.airFrom) {
+       const j = this.jump;
+       if (t - this.airFrom.t > 0.12) {
+@@ -9988,6 +10038,7 @@ export class FirstTimerRun {
+           this.mem.result(j.x, j.y, j.kind, ok);
+           if (putBack) this.mem.died(this.ground.x, this.ground.y);
+           if (!ok && !putBack) this.missSide(j.dir, p);
++          if (!ok && (putBack || p.y > j.y + 60)) this.learnWidth(j);
+           const hurt = this.harms.length > j.harms;
+           this.tries.push({ x: j.x, y: j.y, dir: j.dir, t0: j.t0, t1: t, kind: j.kind, ok: ok && !hurt, hurt, running: j.running, land: ok && p.grounded ? { id: this.e.standingOnId, x: p.x, y: p.y } : undefined, hold: j.hold });
+           if (j.stop !== undefined && this.stops[j.stop].ok === undefined) this.stops[j.stop].ok = ok;
 diff --git a/tools/inspect/padBot.ts b/tools/inspect/padBot.ts
 index aca7c23b5..d59db25f8 100644
 --- a/tools/inspect/padBot.ts
@@ -329,21 +477,20 @@ index aca7c23b5..d59db25f8 100644
      return { pad: { ...side(g.dir), jump: true, press: true }, wait: false };
    }
 diff --git a/tools/inspect/rudeBot.ts b/tools/inspect/rudeBot.ts
-index d134a0616..2ee125316 100644
+index 6c78724b9..6f0a042df 100644
 --- a/tools/inspect/rudeBot.ts
 +++ b/tools/inspect/rudeBot.ts
-@@ -20,8 +20,9 @@ import type { Pad } from '../../src/game/realPlay.ts';
+@@ -20,7 +20,8 @@ import type { Pad } from '../../src/game/realPlay.ts';
  import type { RudePlay } from '../../src/game/w5RudePlay.ts';
  import { NET, type Net } from '../../src/game/net.ts';
- import { wayOn } from './wayOn.ts'; // ENG-BOTS2
-+import { eyeOf, type EyeHost } from './timingEye.ts'; // ENG-BOTS2
-+import { bloomUp, CLOTH, CUP, drawerSpan, HALF, inSpan, POUR, pourSecs, THIRST, tugOut, type PourerState } from '../../src/game/w5Rude.ts';
  import { floorAt, isBough, offNet, TREE, treePlan, type Leg, type PadsWay, type TreePlan } from './treePlan.ts';
 -import { bloomUp, CLOTH, CUP, drawerSpan, HALF, inSpan, POUR, THIRST, tugOut } from '../../src/game/w5Rude.ts';
++import { eyeOf, type EyeHost } from './timingEye.ts'; // ENG-BOTS2
++import { bloomUp, CLOTH, CUP, drawerSpan, HALF, inSpan, POUR, pourSecs, THIRST, tugOut, type PourerState } from '../../src/game/w5Rude.ts';
  
  export const RUDE_SKILL = { creep: true, pour: true, cup: true, tug: true, flower: true, ways: true, ride: true, low: true };
  
-@@ -187,6 +188,8 @@ function ride(b: Bot): Pad | null {
+@@ -196,6 +197,8 @@ function ride(b: Bot): Pad | null {
    }
    return null;
  }
@@ -352,7 +499,7 @@ index d134a0616..2ee125316 100644
  export function rudeBotStep(bot: unknown): Pad | null {
    const b = bot as Bot;
    const r = (b.e.w5 as { rude?: RudePlay | null } | null | undefined)?.rude;
-@@ -213,7 +216,9 @@ export function rudeBotStep(bot: unknown): Pad | null {
+@@ -222,7 +225,9 @@ export function rudeBotStep(bot: unknown): Pad | null {
        return { ...go(way), ...(press || t.second ? { jump: true } : {}), ...(press ? { press: true } : {}) };
      }
    }
@@ -363,7 +510,7 @@ index d134a0616..2ee125316 100644
    if (!p.grounded) return null;
    // (up on a pulled drawer or a bare table: the ledge past it, a double jump)
    for (const [i, g] of (w.tugs ?? []).entries()) {
-@@ -278,7 +283,15 @@ export function rudeBotStep(bot: unknown): Pad | null {
+@@ -289,7 +294,15 @@ export function rudeBotStep(bot: unknown): Pad | null {
      const near = way > 0 ? q.x0 : q.x1, far = way > 0 ? q.x1 : q.x0;
      const d = dist(near) - POUR.half - POUR.body - HALF;
      const s = v.pourers[i];
