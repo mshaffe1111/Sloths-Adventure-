@@ -47,8 +47,10 @@ gen('jelly', 'one plump wobbly moulded jelly dessert, glossy grape purple, a low
 gen('jellybig', 'one very big wide wobbly moulded jelly dessert sitting flat on its base, glossy grape purple, two and a half times as wide as it is tall, soft fluted sides, '
     'a very broad smooth nearly level top across almost its whole width with no point, one soft highlight running along the top, bouncy', 1280, 576,
     'plate, dish, spoon, fruit, cream, cake, gelatin cubes, slime, monster, tall dome, peak, two jellies', seeds=(11, 23))
-gen('cookie', 'one long thick golden brown biscuit lying flat like a ledge, a straight level top, rounded crumbly ends, baked chocolate chips '
-    'along its side, dry and crunchy, four times as wide as it is tall', 1280, 448, 'plate, stack, round cookie seen from above, bite, milk, cracks')
+# (the lead: it must say "I will crack" at a glance, so even the whole one shows hairline cracks)
+gen('cookie', 'one long golden brown biscuit lying flat like a ledge, a straight level top, very dry, brittle and crumbly, ragged crumbling ends, several fine dark '
+    'hairline cracks running down from its top edge, baked chocolate chips along its side, clearly about to break, four times as wide as it is tall', 1280, 448,
+    'plate, stack, round cookie seen from above, bite, milk, soft, broken in two, wood, log, bread', seeds=(11, 23, 37, 51))
 gen('icing', 'one long straight horizontal strip of thick smooth glossy lilac icing seen from the side running the whole width, a perfectly '
     'straight level slippery shining top and short even rounded drips along its lower edge', 1536, 384,
     'plate, cherries, candles, cake slice, sponge, round cake, swirls, bumps, curved top')
@@ -56,8 +58,6 @@ def face(name, prompt, neg):  # a wall that fills the picture edge to edge (ENG-
     items.append({'name': name, 'prompt': ST + prompt, 'neg': NEG + ', corner, vignette, tiles, wallpaper, ' + neg, 'w': 1152, 'h': 1088, 'seeds': [11, 23]})
 
 
-face('body', 'the cut side of a giant layer cake seen straight on, filling the whole picture edge to edge: thick golden sponge with small crumb holes, bands of '
-     'white cream and thinner bands of pink jam, every layer a different thickness, each edge gently wavy, flat even light', 'icing on top, plate, slice, outline, cherries')
 face('clothface', 'a white linen tablecloth hanging in long soft vertical folds of uneven widths, filling the whole picture edge to edge, plain cloth, flat even light',
      'lace, pattern, embroidery, hem, table, curtain rod, window')
 CAKE = ', a flat level top, small and dainty, delicious, on its own'
@@ -120,7 +120,7 @@ edit('beetle', 'file:refs/beetle-asleep.png', 'Repaint this same sleeping blue-g
      1152, 768, margin=0.12, pad=[232, 60, 200])
 edit('cookiecrack', 'file:out/pick-cookie.png', 'Keep exactly the same biscuit in the same place at the same size, the same painted style and '
      'the same plain background. Change only this: the biscuit is now badly cracked, with three deep dark jagged cracks running from top to '
-     'bottom through it, one at the left, one in the middle, one at the right, still in one piece with a level top.', 'text, watermark, plate, '
+     'bottom through it, wide open, one at the left, one in the middle, one at the right, still in one piece with a level top.', 'text, watermark, plate, '
      'bite, black outline, different background, face, crumbs', 1280, 448)
 if __name__ == '__main__':
     json.dump({'items': items}, open(os.path.join(H, 'spec-feast.json'), 'w'), indent=1)

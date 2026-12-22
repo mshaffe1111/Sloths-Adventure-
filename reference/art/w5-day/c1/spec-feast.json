@@ -111,14 +111,15 @@
   },
   {
    "name": "cookie",
-   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, soft thin warm dark brown outline, soft rounded shading, one soft light from the upper left, pastel orchid sanctuary colours, one long thick golden brown biscuit lying flat like a ledge, a straight level top, rounded crumbly ends, baked chocolate chips along its side, dry and crunchy, four times as wide as it is tall, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain pale mint green background",
-   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, animal, sloth, bird, sky, clouds, cropped, cut off, gradient background, scenery behind, room, wall, floor, cast shadow, face, eyes, mouth, black outline, thick black lines, three-quarter view, perspective, top view, plate, stack, round cookie seen from above, bite, milk, cracks",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, soft thin warm dark brown outline, soft rounded shading, one soft light from the upper left, pastel orchid sanctuary colours, one long golden brown biscuit lying flat like a ledge, a straight level top, very dry, brittle and crumbly, ragged crumbling ends, several fine dark hairline cracks running down from its top edge, baked chocolate chips along its side, clearly about to break, four times as wide as it is tall, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain pale mint green background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, animal, sloth, bird, sky, clouds, cropped, cut off, gradient background, scenery behind, room, wall, floor, cast shadow, face, eyes, mouth, black outline, thick black lines, three-quarter view, perspective, top view, plate, stack, round cookie seen from above, bite, milk, soft, broken in two, wood, log, bread",
    "w": 1280,
    "h": 448,
    "seeds": [
     11,
     23,
-    37
+    37,
+    51
    ]
   },
   {
@@ -131,17 +132,6 @@
     11,
     23,
     37
-   ]
-  },
-  {
-   "name": "body",
-   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, soft thin warm dark brown outline, soft rounded shading, one soft light from the upper left, pastel orchid sanctuary colours, the cut side of a giant layer cake seen straight on, filling the whole picture edge to edge: thick golden sponge with small crumb holes, bands of white cream and thinner bands of pink jam, every layer a different thickness, each edge gently wavy, flat even light",
-   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, animal, sloth, bird, sky, clouds, cropped, cut off, gradient background, scenery behind, room, wall, floor, cast shadow, face, eyes, mouth, black outline, thick black lines, three-quarter view, perspective, top view, corner, vignette, tiles, wallpaper, icing on top, plate, slice, outline, cherries",
-   "w": 1152,
-   "h": 1088,
-   "seeds": [
-    11,
-    23
    ]
   },
   {
@@ -444,7 +434,7 @@
   {
    "name": "cookiecrack",
    "src": "file:out/pick-cookie.png",
-   "prompt": "Keep exactly the same biscuit in the same place at the same size, the same painted style and the same plain background. Change only this: the biscuit is now badly cracked, with three deep dark jagged cracks running from top to bottom through it, one at the left, one in the middle, one at the right, still in one piece with a level top.",
+   "prompt": "Keep exactly the same biscuit in the same place at the same size, the same painted style and the same plain background. Change only this: the biscuit is now badly cracked, with three deep dark jagged cracks running from top to bottom through it, wide open, one at the left, one in the middle, one at the right, still in one piece with a level top.",
    "neg": "text, watermark, plate, bite, black outline, different background, face, crumbs",
    "w": 1280,
    "h": 448,

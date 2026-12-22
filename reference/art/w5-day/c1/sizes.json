@@ -1,7 +1,7 @@
 {"chair": {"box": [78, 84]}, "chairbow": {"like": "chair"}, "chairhop": {"like": "chair", "sit": "air"}, "freezea": {"like": "chair"},
  "freezeb": {"like": "chair"}, "freezec": {"like": "chair"}, "chaircard": {"like": "chair"}, "back": {"box": [30, 112]},
  "trapseat": {"box": [64, 34]}, "table": {"box": [300, 112]}, "bounce": {"box": [84, 40]}, "broadstump": {"box": [360, 55]}, "cube": {"box": [60, 60]}, "cream": {"box": [248, 44]},
- "jelly": {"box": [128, 72]}, "jellybig": {"box": [240, 96]}, "farcup": {"box": [300, 240]}, "farcakes": {"box": [340, 320]}, "cookie": {"box": [120, 30]}, "cookiecrack": {"like": "cookie"}, "icing": {"box": [256, 40]}, "body": {"box": [512, 480], "full": true}, "clothface": {"box": [512, 480], "full": true},
+ "jelly": {"box": [128, 72]}, "jellybig": {"box": [240, 96]}, "farcup": {"box": [300, 240]}, "farcakes": {"box": [340, 320]}, "cookie": {"box": [120, 30]}, "cookiecrack": {"like": "cookie"}, "icing": {"box": [256, 40]}, "clothface": {"box": [512, 480], "full": true},
  "cakea": {"box": [72, 62]}, "cakeb": {"box": [72, 62]}, "cakec": {"box": [72, 62]}, "ribbon": {"box": [70, 320], "sit": "hang"},
  "cloth": {"box": [256, 160]}, "farfork": {"box": [90, 420]}, "farspoon": {"box": [100, 420]}, "farteapot": {"box": [420, 340]},
  "sniffa": {"box": [110, 89]}, "sniffb": {"box": [110, 89]}, "dottug": {"box": [70, 40], "sit": "air"}, "beetle": {"box": [120, 78]}}
