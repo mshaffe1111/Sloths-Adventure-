@@ -14,7 +14,7 @@ import { heroFeet, heroMid } from '../heroPoint.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import { DARE_MOMENTS, DARE_TEACH, lidHop, newPost, newSteam, orchidCount, POST, postOffers, POST_PHASES, REST_SAY, steamAt, steamLifts, stepPost, stepSteam, type DareLaid, type PostState, type SteamState } from '../w5Dare.ts';
-import { BLOOM_UP, POT_FIT, drawBasket, drawBloomFlight, drawBunch, drawPost, drawSteamPot, warmDareArt } from '../w5DareLook.ts';
+import { BLOOM_UP, POT_FIT, drawBasket, drawBloomFlight, drawBunch, drawPost, drawSteamPot, warmDareArt, warmSteam } from '../w5DareLook.ts';
 
 /** a piece comes into view for its line this far ahead (px); heard this far off; an orchid's flight (s); he has walked on (px past); he has
  *  ridden a pot's steam (px up) */
@@ -54,6 +54,7 @@ export class DarePiece implements StagePiece {
     this.heard = laid.steams.map(() => -1);
     this.rideFrom = laid.steams.map(() => NaN);
     warmDareArt();
+    if (laid.steams.length) warmSteam();
   }
 
   get count(): { picked: number; carries: number; of: number } {
