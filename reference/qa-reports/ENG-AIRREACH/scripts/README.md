@@ -7,3 +7,4 @@ The one-off scripts behind the numbers in ../REPORT.md. None is a check, and no 
 - `b.ts`, `prof.ts`: what the bound and a bare flight cost. `rt.sh`: one test file's summary.
 - `speed-in-turn.mts`: several versions of the game in one process, their builds in turn (the speed table).
 - `quick-plants.py`: the seven planted faults of airQuick.test.ts.
+- `rooms59-taken-out.ts`, `rooms59-joints.ts`: 5-9 with each room's piece taken out; its walk-under joints walked in the real engine. They run from a tree's root.

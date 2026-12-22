@@ -1,7 +1,7 @@
 # ENG-AIRREACH: the level check's air bound is his real furthest flight (REPORT)
 
-**STATUS: DONE, every bar green, taken by REL-50 for 0.10.18.** Two more small jobs came after it, each in its own section at the end: the walk-under
-check (branch t-eng-walkunder) and the cheaper air test.
+**STATUS: DONE, every bar green, taken by REL-50 for 0.10.18.** Three more small jobs came after it, each in its own section at the end: the walk-under
+check (branch t-eng-walkunder), the cheaper air test, and one-screen rooms for 5-9.
 Branch t-eng-airreach, base t-eng-bots2 289d0581613e50bb75a51dd003265c54d299ab54. Code head: 86fcc9c0e0b5eab7304b61fda57cf7d25932bc1c (game code last changed at 9d05f3e3d3f391ba12a320c240453e4fe6235499).
 Everything below is CHECKED by me unless it says otherwise.
 **Exact next step:** nothing on this branch; ENG-W5JOIN takes dcf91d15f. Next release: the design under "Known faults" (the leak, the missed opening, `addFinds`), each with its own lock.
@@ -89,7 +89,13 @@ by 1 px from that height down. The two memo tests use eight stages' help for the
 - I said REL-50's patch review would take minutes and started my own speed work first; I read the lead's "FIRST" 10 minutes after he sent it.
 - My first try at timing the cut compared separate runs, on a machine whose own speed changes by 40%. Timing all versions in turn in one process fixed it.
 
+- My first count of 5-9's rooms with their pieces taken out threw the light rows out too, so every room read "no exit". The empty chair's room gave it away.
+  The same mistake stood in my new test, and is fixed there.
+- One message to DIRECT-59 carries 2:15 PM; the clock said 2:14.
+
 ## Learned
+- Run the check and find the one missing link before believing what a brief says is wrong.
+- A test that takes something away needs its twin: with nothing taken, it passes; with a thing nobody needs taken, it still passes.
 - To compare speeds here, load the versions into one process and build in turn. To prove a shortcut, let it say only what the slow way would, and ask both.
 - Read the messages before starting a new stretch of work, not after it.
 - When a bound gets wider, look at the links it LOSES. That found the missing double and the second known fault.
@@ -150,6 +156,30 @@ next release. **Take the one commit, never the branch:** the tip also carries th
 The cut alone met the lead's aim (main plus 10% at most). On top of REL-50's way it adds little to a play of 1-1. Separate runs on this machine cannot be
 compared: live main alone read 756 and 1,079 ms on 3-1.
 
+## Fourth job: one-screen rooms, for 5-9 (b4c3e5fb1e13da4a374457bff837f11fa361de1a, parent b18108b2b5add355186e19d3e224a6bdc0055de3, J5.2)
+The job said the check cannot trace a chair or a light. On J5.2 it can: `lay.ts` stands a ledge chair where its own rule stops it, and ENG-W5H's
+`comesAndGoes.ts` reads the light. DIRECT-59 stood on an older base. What was really red:
+| Red | Cause | Cure |
+|---|---|---|
+| Normal, the exit and 5 flags unreachable | one gap: the taught leap, 330 px across and 60 up; the check credits 323 (his reach less the 70 px of run-up every stage must leave) | the level: 315 across (the lead's word; DIRECT-59 did it). The 70 px rule stays |
+| "walk-under slot", 5 on each setting | my own rule did not know that a fall in a room only puts him back at its door | this commit |
+| one of those five, room 12's low floor | it ends 4 px short of a shelf, under the room's miss line: he never stands there | the level: the floor runs on (DIRECT-59). The check does not trust it |
+
+**The commit:** `w5Rooms.ts` fallsToDoor: the fall is the room's miss, or ends on the very floor the room's door stands on. The room's own run now reads the
+same two lines (its foot, its sides), so it is one rule. A hollow in the room, a fall by an open door or a floor of another room stays a slot.
+| Check | Result |
+|---|---|
+| The lock, J5.2 against it plus this commit | 102 stages, layouts 1-16, both settings: 3,264 builds, 0 moved, every link the same (logs/lock-rooms.txt). It ran on 6f71a4a0a; this commit differs from it in roomWays.test.ts only |
+| `roomWays.test.ts` (new) | 6 of 6; without the rule 1 of 6 |
+| Planted: a chair one jump too far | the maker refuses the row; and the check, handed such a stage, says no exit. The highest ledge the piece allows passes |
+| Planted: a light too short | the maker refuses it, so no stage can have one. The check itself does not time a light: it trusts that rule |
+| Planted: a petal out of reach | 100 px up: the maker refuses it. 180 px up: the maker lets it through (a hop from the far side); the check says no exit |
+| 5-9 at d2731334ffc6a6d02f147ff5ffe247b81d9025bc with this commit | 0 errors, both settings |
+| 5-9's joints walked in the real engine | rooms 3 and 13 (two), and room 8's petal on Easy: a miss, nothing lost. Room 12: down on the door's own floor |
+| 5-9 with each room's piece taken out | Normal: no exit, but for the cloth and the empty chair, which nobody has to use. Easy: the same, and its two chair ledges a double jump makes too |
+| Build, chunkcheck, tsc, generalitycheck | PASS |
+| Test files | the rooms, the slots and World 5: 37 of 38 green, one still running; the other 150 files that touch the check are running |
+
 ## Hours
 From 9:27 AM ET (start line) to 11:07 AM ET (the last two checks on the hash): 1 h 40 against a budget of 1 h 30. About 45 minutes of it were the 144 test files.
-The walk-under job from 11:05 AM ET. The cheaper air test and the patch review from about 11:46 AM ET to 12:44 PM ET (pushed). Cost: get_session gives none here.
+The walk-under job from 11:05 AM ET. The cheaper air test and the patch review from about 11:46 AM ET to 12:44 PM ET (pushed). 5-9's rooms from 1:53 PM ET. Cost: get_session gives none here.
