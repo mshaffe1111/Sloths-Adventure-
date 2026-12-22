@@ -17,7 +17,7 @@
  * sets outright is read as one made from it (ropeArt.ts turns each rope slice so): made local again, and still projected. So a draw in
  * screen px has no place in a pass drawn through this (the engine draws its 'screen' and 'glow' layers on the real canvas).
  */
-import { lipLimit, type SpireSpec } from './spire.ts';
+import { lipLimit, sliceWidth, type SpireSpec } from './spire.ts';
 import { SPIRE_TILT } from './spireArt.ts';
 
 const TILT_SIN = Math.sin(SPIRE_TILT);
@@ -28,6 +28,9 @@ export interface SpireCtxView { centre: number; camX: number; camY: number; axis
   /** how far off the rock the pass's things stand (world px): 0 for what is in the rock's face (a door's mouth, a climbing vine), the
    *  ledges' depth for what stands on a ledge (a pickup, a flag, the exit), so its foot meets the ledge's top as it is drawn round */
   out?: number }
+
+/** a picture wider than this (world px) is laid round the spire in slices */
+export const WIDE = 40;
 
 type M = [number, number, number, number, number, number];
 const ID: M = [1, 0, 0, 1, 0, 0];
@@ -141,8 +144,41 @@ export class SpireCtx {
     if (a.length >= 8) { cx = a[4] + a[6] / 2; cy = a[5] + a[7] / 2; }
     else if (a.length >= 4) { cx = a[0] + a[2] / 2; cy = a[1] + a[3] / 2; }
     else { const im = img as { width?: number; height?: number }; cx = a[0] + (im.width ?? 0) / 2; cy = a[1] + (im.height ?? 0) / 2; }
+    if (this.round(img, a)) return;
     if (!this.at(cx, cy)) return;
     (this.ctx.drawImage as (i: CanvasImageSource, ...r: number[]) => void)(img, ...a);
+  }
+  /**
+   * A PICTURE WIDER THAN A THING NARROW NEXT TO THE SPIRE (WIDE px) is laid ROUND it (ENG-SPIREFOOT 2): cut across in slices, each sheared to
+   * the curve at its two sides as the ledges' are (spireArt.ts shearStamp; spire.ts sliceWidth), what is past the spire's edge cut off there.
+   * Placed whole at its middle, as it was, a wide one stood off the tower like a board: 4-9's 700 px fern bridge, the doors, the exit's gate.
+   * A picture the draw code has turned (rotate) is placed whole still. False: not one for this
+   */
+  private round(img: CanvasImageSource, a: number[]): boolean {
+    const m = this.m, im = img as { width?: number; height?: number; naturalWidth?: number; naturalHeight?: number };
+    if (m[1] !== 0 || m[2] !== 0 || m[0] === 0) return false;
+    const iw = im.naturalWidth ?? im.width ?? 0, ih = im.naturalHeight ?? im.height ?? 0;
+    const src = a.length >= 8, sx = src ? a[0] : 0, sy = src ? a[1] : 0, sw = src ? a[2] : iw, sh = src ? a[3] : ih;
+    const x = src ? a[4] : a[0], y = src ? a[5] : a[1], w = src ? a[6] : a[2] ?? iw, h = src ? a[7] : a[3] ?? ih;
+    const wa = m[0] * x + m[4], wb = m[0] * (x + w) + m[4];
+    if (Math.abs(wb - wa) <= WIDE) return false;
+    const c = this.ctx, v = this.v, k = v.k, r = this.s.r, lim = this.lim, R = this.rad;
+    // (left to right on the spire; a mirrored picture's columns run the other way)
+    const a0 = Math.max(-lim, (Math.min(wa, wb) - v.centre) / r), a1 = Math.min(lim, (Math.max(wa, wb) - v.centre) / r);
+    if (a1 <= a0) { this.behind++; return true; }
+    const u = (q: number) => sx + ((v.centre + q * r - wa) / (wb - wa)) * sw;
+    const X = (q: number) => Math.round((v.axis + R * Math.sin(q)) * k), Y = (q: number) => (m[5] - v.camY - R * (1 - Math.cos(q)) * TILT_SIN) * k;
+    for (let q0 = a0; q0 < a1 - 1e-6; ) {
+      const q1 = Math.min(a1, q0 + sliceWidth(q0, R, TILT_SIN, k)), x0 = X(q0), x1 = X(q1), u0 = u(q0), u1 = u(q1);
+      if (x1 > x0) {
+        const y0 = Y(q0);
+        // (a mirrored picture's slice is drawn mirrored too: from its right side, leftward)
+        if (u1 > u0) { c.setTransform(1, (Y(q1) - y0) / (x1 - x0), 0, k * m[3], x0, y0); c.drawImage(img, u0, sy, u1 - u0, sh, 0, y, x1 - x0, h); }
+        else { c.setTransform(-1, (y0 - Y(q1)) / (x1 - x0), 0, k * m[3], x1, Y(q1)); c.drawImage(img, u1, sy, u0 - u1, sh, 0, y, x1 - x0, h); }
+      }
+      q0 = q1;
+    }
+    return true;
   }
   fillRect(x: number, y: number, w: number, h: number): void { if (this.at(x + w / 2, y + h / 2)) this.ctx.fillRect(x, y, w, h); }
   strokeRect(x: number, y: number, w: number, h: number): void { if (this.at(x + w / 2, y + h / 2)) this.ctx.strokeRect(x, y, w, h); }

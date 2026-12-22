@@ -114,6 +114,7 @@ import { drawJaguarSprite } from './jaguarSprite.ts';
 import { renderWorldObjects, drawWater, drawBounceCaps } from './terrain.ts';
 import { farness, spireCamX, type SpireSpec } from './spire/spire.ts';
 import { heldBits, lookAtPanel, PANEL_LOOK, panelLookU, startPanelLook, stepPanelLook, type PanelLook } from './pieces/lookDownPiece.ts';
+import { drawSpireClimbs, spireClimbRelease } from './spire/spireClimb.ts';
 import { spireFootRelease } from './spire/spireFoot.ts';
 import { clipOutsideRock, drawSpire, FAR_LIGHT, LEDGE_LOOK, spireArtRelease, warmSpireArt } from './spire/spireArt.ts';
 import { SpireCtx } from './spire/spireCtx.ts';
@@ -1602,7 +1603,7 @@ export class GameEngine {
     this.ringStoodY = null;
     // (a crumbling ledge on the spire is stone: its look names its own tip, spireArt.ts LEDGE_LOOK; every other stage, the lesson's own)
     setLessonLookTip('crumble', this.spire ? LEDGE_LOOK.crumbleTip : null);
-    if (!this.spire) { spireArtRelease(); spireFootRelease(); }
+    if (!this.spire) { spireArtRelease(); spireFootRelease(); spireClimbRelease(); }
     else warmSpireArt();
     if (this.proto?.meeca) this.startMeeca(this.proto.meeca);
     this.slideRun = null;
@@ -10436,13 +10437,15 @@ export class GameEngine {
     const cv = { centre: this.camera.x + vw / 2, camX: this.camera.x, camY: this.camera.y, axis: vw / 2, k };
     const face = this.spireCtx.begin(ctx, s, cv);
     glowView(ctx, k);
-    renderWorldObjects(face, worldId, [], this.paintKit && protoArtReady() ? this.swingVines : this.drawnVines, [], this.camera, t, this.platforms);
+    renderWorldObjects(face, worldId, [], this.swingVines, [], this.camera, t, this.platforms);
     glowView(null);
     for (const d of s.doors ?? []) { drawDoorMouth(face, d.x, d.y, d.to !== null); if (d.to !== null) drawDoorMouth(face, d.to, d.y, true); }
     if (s.exitDoor) drawDoorMouth(face, s.exitDoor.x, s.exitDoor.y, true);
     this.spireCtx.end();
     // (then what stands on the ledges, at the ledges' front, so a thing's foot meets the ledge's top as it is drawn round: the exit too)
     const w = this.spireCtx.begin(ctx, s, { ...cv, out: s.depth });
+    // (every way up, leaning on the ledges' fronts: spire/spireClimb.ts)
+    drawSpireClimbs(w, this.vines, view);
     this.w4?.drawUnder(w, view);
     if (this.pieces.length) { drawPieces(this.pieces, w, 'under', this.pieceHost); drawPieces(this.pieces, w, 'back', this.pieceHost); }
     this.w4?.drawBack(w, t, view, this.currentStage.zones ?? [], this.platforms);
