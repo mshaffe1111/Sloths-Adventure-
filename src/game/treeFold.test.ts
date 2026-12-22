@@ -89,3 +89,22 @@ test('only a tree is read as one: every other climb in the game is left to the b
   const up = ['1-4', '2-6', '4-1', '4-5', '4-6', '6-8', '7-2', '9-2', '10-2'].map((id) => ({ id, st: new RealPlay(id, 1).stage as { config: { travel?: string } } }));
   for (const { id, st } of up) { assert.equal(st.config.travel, 'up', `${id} travels up`); assert.ok(!isTree(st), `${id} is no tree`); }
 });
+
+/** a tree whose second storey's road breaks off, the vine up hung `past` px beyond the broken end (DIRECT-57's ask): the only way on */
+const leapLayout = (past: number): DirectLayout => {
+  const end = 1300, v = end + past;
+  return {
+    width: 2200, height: 2150, spawn: { x: 900, floor: G }, exit: { x: 1900, floor: y(2) },
+    beats: [{
+      name: 'the leap', x0: 0, x1: 2200, floors: [{ x0: 0, x1: 2200, y: G, style: 'moss_stone' }, { x0: L0 + 96, x1: end, y: y(1), style: 'moss_stone', thin: 34 }, { x0: v - 30, x1: 2100, y: y(2), style: 'moss_stone', thin: 34 }],
+      nets: [{ x0: L0, x1: L0 + 96, top: y(1) - 70, bottom: G }], climbs: [{ x: L0 + 150, top: y(1) - 30, bottom: G - 6 }, { x: v, top: y(2) - 30, bottom: y(1) + 60 }],
+    }],
+  };
+};
+for (const past of [60, 110]) test(`a vine hung ${past} px past a broken end: every tier leaps to it and climbs on, both settings, seeds 1 to 3, clean`, () => {
+  for (const bot of Object.keys(CAST_BOTS)) for (const s of Object.keys(CAST_BOTS[bot]) as Array<'normal' | 'easy'>) for (const seed of [1, 2, 3]) onFold(() => {
+    DIRECT_LEVELS[TREE_TOY] = { id: TREE_TOY, layouts: [{ normal: leapLayout(past), easy: leapLayout(past) }] };
+    const { r } = climb(bot, s, seed);
+    assert.ok(r.end === 'shrine' && r.rescues === 0 && r.harms.length === 0, `${bot} ${s} ${seed}: ${r.end} ${r.time.toFixed(0)} s, rescues ${r.rescues}, harms ${r.harms.length} ${JSON.stringify(r.stuck.map((q) => [q.x, q.y, q.what]))}`);
+  });
+});

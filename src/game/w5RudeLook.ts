@@ -127,6 +127,16 @@ const STAND_IN: Record<RudeFrame, (ctx: CanvasRenderingContext2D, o: RudeDraw) =
     if (!pic) return false;
     const tile = 116, run = ((o.t ?? 0) * 420) % tile, step = 9;
     const at = (d: number) => { const b = Math.max(0, 1 - d / TEA.over); return TEA.bend * b * b; };
+    if (o.hot) {
+      // (its glow: a bright edge of orange-yellow light down both sides)
+      c.beginPath();
+      c.moveTo(at(0), -h);
+      for (let d = 10; d < h; d += 14) c.lineTo(at(d), -h + d);
+      c.lineTo(at(h), -5);
+      c.lineCap = 'butt';
+      c.lineJoin = 'round';
+      for (const [lw, col] of [[32, 'rgba(255, 190, 60, 0.09)'], [25, 'rgba(255, 196, 66, 0.13)'], [19, 'rgba(255, 206, 80, 0.2)'], [14, 'rgba(255, 220, 110, 0.55)']] as const) { c.lineWidth = lw; c.strokeStyle = col; c.stroke(); }
+    }
     for (let d = 0; d < h; d += step) {
       const k = Math.min(step, h - d), w = TEA.w0 + (TEA.w1 - TEA.w0) * Math.sqrt(Math.min(1, d / 190));
       const v = (((d - run) % tile) + tile) % tile;
@@ -136,13 +146,15 @@ const STAND_IN: Record<RudeFrame, (ctx: CanvasRenderingContext2D, o: RudeDraw) =
       c.drawImage(pic, 0, (v / tile) * (pic.height - (step * pic.height) / tile), pic.width, (k * pic.height) / tile, -w / 2, 0, w, k + 0.6);
       c.restore();
     }
-    steamPuff(c, 6, -h * 0.55, 0.4, o.t ?? 0, 0.6, 0);
+    // (hot: steam all along it; else a wisp)
+    if (o.hot) for (let d = 26; d < h; d += 62) steamPuff(c, (d / 62) % 2 < 1 ? 13 : -9, -h + d, 0.75, (o.t ?? 0) + d * 0.013, 0.62, 0.3);
+    else steamPuff(c, 6, -h * 0.55, 0.4, o.t ?? 0, 0.6, 0);
     return true;
   },
   teaSplash: (c, o) => {
     const pic = teaPic('splash', o.hot);
     if (pic) c.drawImage(pic, 0, 0, pic.width, pic.height * 0.8, -19, -16 - 2 * Math.abs(Math.sin((o.t ?? 0) * 16)), 38, 17);
-    steamPuff(c, 0, -10, 0.45, o.t ?? 0, 0.5, 0);
+    steamPuff(c, 0, -10, o.hot ? 0.85 : 0.45, o.t ?? 0, o.hot ? 0.75 : 0.5, 0);
     return !!pic;
   },
   chest: (c) => part(c, crate(), DRESS_FRAMES.w10Crate, TUG.chestW, TUG.chestH),
@@ -204,7 +216,7 @@ const SLEEP_FRAME = 'turn_a_06', SLEEP_K = 0.62;
 
 /** the tea: World 4's painted narrow fall and its splash, tinted amber, each made once (never a silk thread: it read as a rope to climb) */
 const teaPics = new Map<string, HTMLCanvasElement>();
-/** (`hot`: hotter tea, near red: it bites) */
+/** (`hot`: deep amber gold, glowing; the safe tea pale and cool beside it. Never red: it read as blood, the lead, 12-22) */
 function teaPic(n: 'fall' | 'splash', hot = false): HTMLCanvasElement | null {
   const key = hot ? `${n}!` : n, had = teaPics.get(key);
   if (had) return had;
@@ -218,7 +230,7 @@ function teaPic(n: 'fall' | 'splash', hot = false): HTMLCanvasElement | null {
   if (!c) return null;
   c.drawImage(im, f.x, f.y, f.w, f.h, 0, 0, cv.width, cv.height);
   c.globalCompositeOperation = 'multiply';
-  c.fillStyle = hot ? '#ff5a24' : '#ffb648';
+  c.fillStyle = hot ? '#ff9a14' : '#e9dc9c';
   c.fillRect(0, 0, cv.width, cv.height);
   c.globalCompositeOperation = 'destination-in';
   c.drawImage(im, f.x, f.y, f.w, f.h, 0, 0, cv.width, cv.height);
@@ -347,8 +359,8 @@ export function drawHotDrop(ctx: CanvasRenderingContext2D, x: number, y: number,
   const r = 6.5 * k * (1 + 0.08 * Math.sin(t * 14));
   if (r < 0.5) return;
   const g = ctx.createRadialGradient(x, y + r, 1, x, y + r, r * 3.4);
-  g.addColorStop(0, 'rgba(255, 120, 40, 0.55)');
-  g.addColorStop(1, 'rgba(255, 90, 30, 0)');
+  g.addColorStop(0, 'rgba(255, 214, 90, 0.7)');
+  g.addColorStop(1, 'rgba(255, 190, 60, 0)');
   ctx.fillStyle = g;
   ctx.fillRect(x - r * 3.4, y - r * 2.4, r * 6.8, r * 6.8);
   ctx.beginPath();
@@ -356,8 +368,8 @@ export function drawHotDrop(ctx: CanvasRenderingContext2D, x: number, y: number,
   ctx.bezierCurveTo(x + r * 0.5, y, x + r, y + r * 0.6, x + r, y + r * 1.3);
   ctx.arc(x, y + r * 1.3, r, 0, Math.PI);
   ctx.bezierCurveTo(x - r, y + r * 0.6, x - r * 0.5, y, x, y - r * 0.9);
-  ctx.fillStyle = '#e2521e';
-  ctx.strokeStyle = '#7a2408';
+  ctx.fillStyle = '#f5a01c';
+  ctx.strokeStyle = '#9a5a08';
   ctx.lineWidth = 1.4;
   ctx.fill();
   ctx.stroke();
@@ -365,6 +377,24 @@ export function drawHotDrop(ctx: CanvasRenderingContext2D, x: number, y: number,
   ctx.beginPath();
   ctx.arc(x - r * 0.35, y + r * 1.1, r * 0.26, 0, Math.PI * 2);
   ctx.fill();
+}
+/** the tea off his leaf (its middle at x, y, `w` wide): it runs to both ends and falls in two small arcs, in beads (code-drawn, small) */
+export function drawLeafRun(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, hot: boolean, t: number): void {
+  const edge = hot ? '#9a5a08' : '#a59a58', fill = hot ? '#f5a01c' : '#ece2a8';
+  ctx.save();
+  for (const s of [-1, 1]) for (let i = 0; i < 6; i++) {
+    const u = (t * 1.9 + i / 6 + (s > 0 ? 0.08 : 0)) % 1, r = 4.2 * (1 - u * 0.45);
+    const bx = x + s * (w * 0.42 + 26 * u), by = y - 2 + 10 * u + 58 * u * u;
+    ctx.globalAlpha = Math.min(1, (1 - u) * 2.4);
+    ctx.beginPath();
+    ctx.ellipse(bx, by, r * 0.8, r * (1 + 0.5 * u), -s * 0.35 * (1 - u), 0, Math.PI * 2);
+    ctx.fillStyle = fill;
+    ctx.fill();
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = edge;
+    ctx.stroke();
+  }
+  ctx.restore();
 }
 /** a silk thread hung straight up from (x, y), `h` long */
 export function drawHang(ctx: CanvasRenderingContext2D, x: number, y: number, h: number): void {
