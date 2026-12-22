@@ -1,6 +1,10 @@
 # ENG-LIGHT: the light of World 5 by his x (gold, dusk, lamps, evening, moon; hall and candles on stand-in backdrops)
 
-**STATE @@STATE@@**
+**STATE, 12-22, 11:27 AM ET: built and pushed. Final code head 7b1fc0ca6c8546758a080f2d2377579533577000 on t-eng-light** (later commits hold only
+stills, logs and this page).
+**EXACT NEXT STEP:** run the lock, seeds 1-12 and drawcheck once on 7b1fc0ca6 (or on J3). They were run on bea1a3c2a, one drawing change
+earlier (the pond: `stageArt.ts` and one line of `engine.ts`). My closing run on the last head was blocked by this session's auto mode, and I
+did not go round it. The lock's program loads `stageArt.ts`, so its result on bea1a3c2a does not strictly cover the last head.
 
 ## For the level builder (read first)
 - **The light** (`DirectLayout.light`; `src/game/w5LightRow.ts`, `lightFaults`): `light: [{ x: 0, mood: 'gold' }, { x: 25000, mood: 'dusk' }]`
@@ -19,13 +23,51 @@
 - **Never**: a tea table within about 90 px of the exit door's lanterns (5-1's cups); lay a light where a flag stands.
 
 ## What changed (file:line)
-@@FILES@@
+- **The row and its rules** (pure): `src/game/w5LightRow.ts` (`LIGHT` :22, `LIGHT_STEM` :43, `stepLight` :95, `lightFaults` :133, `LIGHT_KIND` :161).
+- **How each mood is laid**: `src/game/w5LightLook.ts` (`MOOD_LOOK` :37; `drawLightBehind` :135, sun, beams and moon shafts, after the
+  backdrop and before the world; `drawLightRow` :172, one thin wash and the lamps' light, after it).
+- **The backdrop's passage**: `src/game/scenery.ts` (`setLightBackdrop` :2379, the light block in `renderScenery` :2513). The sky fades; the
+  middle and near strips change at a place (`w5SeamData.ts`, measured by `tools/art/w5/seams.py`). Two sets held (`paintedBackdrops.ts` :238).
+- **Upright**: trunks carried to the top of the view by their own bark (`carryUp` scenery.ts:2038); over a gap the near strip's earth sinks
+  into the dark (`sinkInDark` :2060); a pond does the same (`stageArt.ts` `setWaterSinks`). All only on levels with a light row.
+- **Rows**: `direct/lay.ts` `DirectLayout.light` :605, `Beat.lights` :328, `Beat.firefly.when` :327; moments :834. Run by `w5Play.ts` :254, :418.
+- Ground lace webs drawn at 0.32 on such levels (`scenery.ts` :359, `envPlants.ts`). Start-up decodes the row's first two sets (`stageReady.ts` :86).
+- Toys `direct/lightHarness.ts`: 5-80 gold to dusk, 5-90 lamps to evening, 5-91 hall, 5-92 moon, 5-94 candles (5-81 to 5-89 were taken).
+- Tools: `lightshoot.mjs` (stills, contrast), `lightsheet.py`, `lighttoybar.ts`.
 
 ## The bar
-@@BAR@@
+| check | head | result |
+|---|---|---|
+| `lightRow.test.ts` (rules, planted faults, moments, every bot) | 7b1fc0ca6 | pass 57, fail 0 |
+| tsc, generalitycheck | 7b1fc0ca6 | 0 errors; PASS |
+| the 249 test files that import a touched file, one process each | 7b1fc0ca6 | files 249 pass 2086 fail 2 (below) |
+| lock against 8b4c8a2d0, 16 layouts, both settings | bea1a3c2a | builds 3264, 102/102 unchanged, moved 0 |
+| my five toys, every bot, both settings, seeds 1-12 | bea1a3c2a | runs 540 bad 0 |
+| drawcheck, my five toys | bea1a3c2a | PASS; worst 5.48 screens of images upright (5-80), 5.10 sideways; limit 7.5 |
+| lock, seeds, drawcheck on the last head | 7b1fc0ca6 | **NOT RUN** (blocked, see the next step) |
+
+**The two reds are OPEN FAULTS, not mine and not inherited:** each is red on my base 8b4c8a2d0 and green on live main db5991b36, run alone.
+`src/audio/sfxGame.test.ts` 3 ("the puzzle event 'roll' has no sound of its own", ENG-W5B's trolley) and `src/game/zones.test.ts` 7 ("4-7: its
+layout declares no zone").
+**Left for the join:** `gen2/generality.test.ts`, `gen2/hurtFloor.test.ts`, `gen2/worlds/w3Teach32.test.ts`.
+**Cost a frame** (images plus fills, in screens, worst spot of 5-80): the first build, whose gold was the live stages' own, 6.81 upright and 6.52
+sideways, with a full-screen emulated 'screen' blend; now 6.49 and 6.14, with none.
+**The live ten:** they take none of this (no row). At bfb95700c every canvas call of the live gold, dusk and twilight light matched the base's;
+since then `drawW5Light` is the base's own code again. Not compared as pictures.
 
 ## Contrast, him against what is behind him (colour step, delta E, median; `lightshoot.mjs` contrast)
-@@CONTRAST@@
+Floors: him 18, a spider 21, soft 22, a hop prop 23, the bark's top 17. I set them under my own readings; bark was drafted at 18 and set to 17
+before it was pinned, because 5-1's lowest spot reads 17.9.
+
+| 5-1, him | before the sun went behind him | after |
+|---|---|---|
+| x 420 upright / sideways | 21.4 / 25.0 | 25.3 / 32.8 |
+| x 3034 | 22.4 / 23.2 | 25.8 / 28.9 |
+| x 7253 | 18.2 / 24.1 | 21.3 / 30.5 |
+
+On the toys gold, dusk, lamps, evening, moon and candles pass. **Hall has one reading under its floor and is left red:** a spider right by a lamp,
+upright, 5-91 x 2360, 19.9 against 21. Not every mood was read again on the last head; each log in `logs/contrast-*` says what it is.
+Command: `node tools/engine/lightshoot.mjs <dir> "5-1=contrast:420@1095,7253@910"`.
 The reading needs a real page, so it is a command that exits 1 under a floor, not a unit test, and no CI job runs it yet (the lead's
 call). The unit test holds the cause instead: over the finished view a mood lays one thin wash and nothing else.
 
@@ -36,6 +78,8 @@ call). The unit test holds the cause instead: over the finished view a mood lays
 - **The candle** is the small stone lantern at 34 px: World 5 has no painted candle (in the same list).
 - **Green specks** in the top webs of `w5dusk1-mid.webp` (old art; 5-5 shows them today) now stand beside the first dusk tree. I left the
   file alone because live 5-5 uses it.
+- **A few flowers on the carried-up trunks are doubled** where the bark folds (candles, upright, shows one). Small, and high on the screen.
+- **Memory**: two sets are held all level long, and the taller trunks add a little upright. ENG-LAIRDRAW is taking that on.
 - **Lamps to evening**: for a stretch the blue trees stand under an orange sky. Dusk trees under gold look right to me; this pair less so.
 
 ## Found, not mine
@@ -43,8 +87,9 @@ call). The unit test holds the cause instead: over the finished view a mood lays
   one wasted load, let go as the level's two come in. `w5Backdrop.ts` could name each new level's opening set when the levels land.
 
 ## Learned
-- What is bright goes behind the player. Measured in the gold it cost him a fifth of his contrast, and no still of an empty road showed it.
+- What is bright goes behind the player. On 5-1 the sun over him cost him about a seventh of his contrast upright and up to a quarter sideways, and no still of an empty road showed it.
 - Two dev servers on one tree, or a poll that calls `window.__engine()` while a stage is being built, each made my shooter drop shots.
 
 ## Hours and cost
-@@HOURS@@
+Start line 9:48 AM ET, this page 11:27 AM ET: about 1 h 40 min of a 3 h budget. Cost not known to me: I did not look it up. The time went on
+gold to dusk (first delivery 9:59 AM), the walk-in forest, then the lead's faults from playing: beams, trunks, gaps, pond.
