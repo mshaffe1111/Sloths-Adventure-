@@ -50,7 +50,7 @@ const OUT = 230;
 /** at the left he started under these ends: they reach out past the ground's edge, so a step off drops him clear of it */
 const OUT_LEFT = 430;
 /** the top bough's three breaks (Normal): from, to, from, to, from, to along it */
-const TOP = [1350, 1562, 1624, 1836, 1898, 2110] as const;
+const TOP = [1350, 1562, 1612, 1816, 1878, 2084] as const;
 /** a line's height band: this far either side of its floor (px; his feet's line is 48 under his place, engine.ts) */
 const SAY_BAND = 110;
 
