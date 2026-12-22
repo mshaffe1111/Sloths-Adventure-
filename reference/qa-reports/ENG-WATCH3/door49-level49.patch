@@ -1,0 +1,13 @@
+diff --git a/src/game/direct/level49.ts b/src/game/direct/level49.ts
+index 0b6f36c0c..fae387e33 100644
+--- a/src/game/direct/level49.ts
++++ b/src/game/direct/level49.ts
+@@ -276,7 +276,7 @@ function layout(setting: Setting): DirectLayout {
+       ...runs.flatMap((r) => r.ledges.map((x): Floor => ({ ...shelf(x, x + w, ringY(2), true), ...(easy ? { crumbleAfter: M.crumble.hold.easy } : {}) }))),
+       ...D1.blocks,
+     ],
+-    says: [{ x: d[DOOR.first].x - M.door1.say, text: LINES_49.door, teach: true, band: [ringY(2) - 50, ringY(2) + 50] }],
++    says: [{ x: d[DOOR.first].x - M.door1.say, text: LINES_49.door, teach: true, passX: d[DOOR.first].x + 40, band: [ringY(2) - 50, ringY(2) + 50] }],
+     climbs: [...R2.climbs, up(3)],
+     flags: flags(2), hearts: hearts(2),
+     petals: [petal(S2 + 350, 2), petal(runs[0].x1 + 300, 2), petal(runs[1].x1 + 250, 2), petal(runs[2].x1 + 100, 2, 1), ...toDoor(d[DOOR.first], 2), petal(d[DOOR.first].to! + 250, 2)],

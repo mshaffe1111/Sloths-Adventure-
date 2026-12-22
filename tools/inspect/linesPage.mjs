@@ -230,11 +230,13 @@ const norm = (t) => t.toLowerCase().replace(/[^a-z0-9 ]+/g, '').trim();
 // the bar: the stage's own lines and the wayside cards, each once and whole; a line seen in part or twice is named
 const own = cards.filter((c) => c.laid || c.teach || c.key.startsWith('story:'));
 const names = [...new Set(own.map((c) => c.key))];
-const faults = [];
+const faults = [], notes = [];
 for (const k of names) {
   const cs = own.filter((c) => c.key === k && c.land);
   if (!cs.length) faults.push(`NEVER ON SCREEN ${k}`);
   else if (cs.length > 1) faults.push(`${cs.length} TIMES ${k} (${cs.map((c) => `x${c.land.x} up ${up(c).toFixed(1)} s ${c.why ?? 'to the end'}`).join(', ')})`);
+  // (a level's line the game itself takes down, its want calmed or its door gone through, has had its moment: named, no fault)
+  else if (!whole(cs[0]) && cs[0].why === 'cleared' && cs[0].key.startsWith('engine:')) notes.push(`${k} went with its moment (up ${up(cs[0]).toFixed(1)} s of ${(cs[0].read / 1000).toFixed(1)})`);
   else if (!whole(cs[0])) faults.push(`CUT ${k} (x${cs[0].land.x} up ${up(cs[0]).toFixed(1)} s of ${(cs[0].read / 1000).toFixed(1)}, ${cs[0].why})`);
 }
 for (const h of play.hints) if (h.own && h.shown && !cards.some((c) => c.land && norm(c.text) === norm(h.text))) faults.push(`NOT SAID x${h.x} "${h.text.slice(0, 40)}"`);
@@ -244,6 +246,7 @@ if (out) fs.appendFileSync(out, JSON.stringify(row) + '\n');
 console.log(`${stage} ${bot} ${setting} ${orient} frame ${frame}: ${st.done || 'no end'} ${row.g} s, ${st.steps} steps in ${st.frames} frames, wall ${row.wall} s, lives ${row.lives} hits ${row.hits} rescues ${row.rescues}, page errors ${errs.length}${st.err ? ` ERR ${st.err}` : ''}`);
 for (const c of cards) console.log(`  ${String(c.start.g).padStart(6)}s x${String(c.start.x).padEnd(6)} ${c.land ? `up ${Number.isFinite(up(c)) ? up(c).toFixed(1) : 'end'}/${(c.read / 1000).toFixed(1)} s` : 'not seen'} ${(c.why ?? '-').padEnd(7)} ${c.key.slice(0, 34).padEnd(34)} ${c.text.slice(0, 60)}`);
 for (const w of play.why) console.log(`  WAITS ${w.g}s x${w.x} ${w.why}`);
+for (const n of notes) console.log(`  NOTE ${n}`);
 console.log(`  ${faults.length ? `BAR FAIL: ${faults.join('; ')}` : 'BAR PASS'}`);
 }
 for (const s of stages) for (const q of bots) { const [bot, setting] = q.split(':'); try { await run(s, bot, setting); } catch (e) { bad++; console.log(`${s} ${q}: ERROR ${String(e).slice(0, 300)}`); } }

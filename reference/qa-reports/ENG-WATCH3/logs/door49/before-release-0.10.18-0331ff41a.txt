@@ -1,0 +1,17 @@
+4-9 adult normal upright frame 33.34: shrine 203 s, 6126 steps in 6195 frames, wall 60 s, lives 0 hits 0 rescues 0, page errors 0
+     2.5s x1024   up 3.4/5.5 s tapped  engine:say.4-9.turn                Walk on. Her spire turns as you go!
+    7.07s x1994   up 1.5/5.0 s cut     lesson:gap:0                       Flick up to hop up or over.
+    9.17s x2435   up 6.0/6.0 s cut     engine:say.4-9.fern                A fern! Stand still beside it, and it grows.
+   15.77s x2435   up 5.0/5.0 s read    lesson:climbdown:0                 Slide your thumb down to climb down.
+      39s x6279   up 1.5/5.5 s done    lesson:climb:0                     Flick up into the trunk to grab it.
+   42.37s x6915   up 2.1/4.5 s cap     lesson:climb:1                     Slide your thumb up to climb.
+    47.4s x7921   up 4.0/4.0 s read    lesson:crumble:0                   Cracked ledges fall. Keep moving!
+    66.7s x12285  up 8.5/6.0 s read    engine:say.4-9.door                A door! Slide your thumb up to go through.
+   85.93s x15653  up 0.4/5.5 s cleared lesson:rope:0                      Flick up by the post to grab on.
+   98.13s x17502  up 0.2/4.5 s cleared lesson:rope:1                      Slide your thumb to creep along.
+  111.63s x19870  up 4.0/4.0 s read    engine:w4.chime                    Chimes! Wind's coming.
+   116.9s x21065  up 5.5/5.5 s read    engine:Gusts blow on a beat. Watch Gusts blow on a beat. Watch the leaves.
+  123.67s x22898  up 5.5/5.5 s read    lesson:checkpoint:0                A flag! Fall, and you start again here.
+  197.67s x35371  up 2.8/5.0 s cleared lesson:shrine:0                    Reach the shrine to finish the stage.
+  BAR PASS
+linesPage: 1 runs, 0 with a fault
