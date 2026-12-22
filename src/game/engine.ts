@@ -3700,9 +3700,11 @@ export class GameEngine {
       const pool = waterY !== undefined && !river ? this.currentStage.safeWater?.find((s) => p.x > s.x0 && p.x < s.x1) : undefined;
       if (pool && p.y > waterY! + 20 && !this.isGameOver) {
         this.rungPutBack(p.x);
-        this.spawnWaterSplash(p.x, waterY!);
-        sound.playSplash(1);
-        this.addFloatingText('SPLASH!', p.x, waterY! - 40, '#7dd3fc');
+        if (!this.misted) {
+          this.spawnWaterSplash(p.x, waterY!);
+          sound.playSplash(1);
+          this.addFloatingText('SPLASH!', p.x, waterY! - 40, '#7dd3fc');
+        }
         p.x = pool.backX;
         p.y = pool.backY;
         this.follow?.setBack();
@@ -3733,9 +3735,13 @@ export class GameEngine {
         this.addFloatingText('SPLASH!', p.x, river.surfaceY - 40, '#7dd3fc');
         if (!this.pricedFall('water')) this.loseLife('water');
       } else if (waterY !== undefined && p.y > waterY + 20 && !this.isGameOver) {
-        this.spawnWaterSplash(p.x, waterY);
-        sound.playSplash(0);
-        this.addFloatingText('SPLASH!', p.x, waterY - 40, '#7dd3fc');
+        // (into the mist: nothing to splash in)
+        if (this.misted) sound.playPlayerHurt();
+        else {
+          this.spawnWaterSplash(p.x, waterY);
+          sound.playSplash(0);
+          this.addFloatingText('SPLASH!', p.x, waterY - 40, '#7dd3fc');
+        }
         if (!this.pricedFall('water')) this.loseLife('water');
       } else if (p.y > this.currentStage.config.levelHeight + 120 && !this.isGameOver) {
         if (this.lanternRun) this.lanternFall();
@@ -7869,12 +7875,18 @@ export class GameEngine {
     setGuideKeepOuts(out, this.keepWorld.length);
   }
 
+  /** (ENG-LIGHT) every drop on this stage goes down into mist and dark (a World 5 level with a light row: w5GapMist.ts), with no water to see */
+  private get misted(): boolean {
+    return !!this.w5?.lightView;
+  }
+
   private drawWaterAndFlags(ctx: CanvasRenderingContext2D, world: (typeof WORLDS_DATA)[number]) {
     const waterY = this.currentStage.waterY;
     const t = this.gameTime;
     const x0 = this.camera.x - 20;
     const x1 = this.camera.x + this.camera.viewportWidth + 20;
-    if (waterY !== undefined) {
+    // (ENG-LIGHT: a misted drop has no floor and no water's line: its surface was a straight bright band across the dark. The rule of a fall is the same)
+    if (waterY !== undefined && !this.misted) {
       const bottom = this.camera.y + this.camera.viewportHeight + 40;
       drawWater(ctx, world.id, x0, x1, waterY, bottom, t);
     }
