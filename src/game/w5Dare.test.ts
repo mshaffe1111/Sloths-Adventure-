@@ -158,8 +158,8 @@ test('the steam\'s faults, each planted', () => {
   has(steamFaults([steamOf(ROW, false), steamOf({ ...ROW, x: 1100 }, false)], [...near, solid(1150, 1070, 200)], world), /shares its air/);
 });
 test('the basket row\'s faults, each planted; the arc lands on every rim', () => {
-  const pl = [solid(0, 900, 1000), solid(2180, 1010, 800)];
-  const r: BasketRow = { from: { x: 1000, floor: 900 }, baskets: [{ x: 1200, y: 880 }, { x: 1620, y: 960 }, { x: 1870, y: 930 }], to: { x: 2180, floor: 1010 } };
+  const pl = [solid(0, 900, 1000), solid(2080, 1010, 800)];
+  const r: BasketRow = { from: { x: 1000, floor: 900 }, baskets: [{ x: 1200, y: 880 }, { x: 1560, y: 960 }, { x: 1800, y: 930 }], to: { x: 2080, floor: 1010 } };
   for (const easy of [false, true]) assert.deepEqual(basketFaults(r, pl, new Set(), easy), []);
   const bad = (o: Partial<BasketRow>, p = pl) => basketFaults({ ...r, ...o }, p, new Set(), false);
   has(bad({ from: { x: 960, floor: 900 } }), /ends at its start/);
@@ -167,6 +167,7 @@ test('the basket row\'s faults, each planted; the arc lands on every rim', () =>
   has(bad({ baskets: [r.baskets[0]] }), /not a row/);
   has(bad({ baskets: [{ x: 1200, y: 800 }, r.baskets[1], r.baskets[2]] }), /past the leaf/);
   has(bad({ baskets: [{ x: 1200, y: 880 }, { x: 1450, y: 880 }, r.baskets[2]] }), /one height/);
+  has(bad({ baskets: [r.baskets[0], { x: 1620, y: 960 }, { x: 1870, y: 930 }] }), /leaves him short of 1560/);
   has(bad({}, [...pl, solid(1150, 760, 100, 20)]), /in its air/);
   for (const h of basketHops(r, BASKET.w)) {
     const arc = leafArc(h), end = arc[arc.length - 1];

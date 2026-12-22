@@ -48,8 +48,8 @@ const SCENES = {
   async baskets(h) {
     await h.stand(930, 900, 1400); await h.shot('1-the-row-from-the-lip', state);
     await h.stand(1200, 880, 700); await h.shot('2-him-on-a-basket', state);
-    await h.air(1420, 850, 200, true); await h.shot('3-gliding-to-the-next', state);
-    await h.stand(1620, 960, 700); await h.shot('4-him-on-the-low-basket', state);
+    await h.air(1380, 850, 200, true); await h.shot('3-gliding-to-the-next', state);
+    await h.stand(1560, 960, 700); await h.shot('4-him-on-the-low-basket', state);
   },
   async dare(h) {
     await h.stand(520, 900, 1300); await h.page.keyboard.down('ArrowDown'); await h.step(1200); await h.page.keyboard.up('ArrowDown'); await h.step(600);

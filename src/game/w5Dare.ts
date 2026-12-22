@@ -268,8 +268,9 @@ export function steamFaults(all: readonly Steam[], platforms: readonly Floorish[
 export interface BasketRow { from: { x: number; floor: number }; baskets: Array<{ x: number; y: number }>; to: { x: number; floor: number }; petals?: false }
 export interface Basket { x: number; y: number; w: number; id: number }
 /** a basket's width (Easy wider) and depth (px); `share`: how much of the leaf's reach (one jump, held) a hop may ask on each setting;
- *  `step`: neighbours stand at least this much higher or lower; `room`: open air over a rim (px); `apart`: petals on the arc (petals.ts) */
-export const BASKET = { w: 120, wEasy: 150, h: 26, share: 0.97, shareEasy: 0.85, step: 24, room: 150, apart: 155, petalUp: 26 } as const;
+ *  `skip`: the landing after the next lies within this much of the leaf's reach on BOTH jumps: a child who sails right over a basket still
+ *  comes down on the one after it (the toy bar's kid, seed 6, fell 50 px short three times); `step`: neighbours stand at least this much higher or lower; `room`: open air over a rim (px); `apart`: petals on the arc (petals.ts) */
+export const BASKET = { w: 120, wEasy: 150, h: 26, share: 0.97, shareEasy: 0.85, skip: 0.8, step: 24, room: 150, apart: 155, petalUp: 26 } as const;
 
 /** the hops of a row, lip to rim to lip: from (x, y) and to the near edge, the middle and the height he lands on; `dir` the way it goes */
 export function basketHops(r: BasketRow, w: number): Array<{ x: number; y: number; near: number; mid: number; ty: number; dir: 1 | -1 }> {
@@ -334,7 +335,12 @@ export function basketFaults(r: BasketRow, platforms: readonly Floorish[], own: 
   if (!ends(r.from.x, r.from.floor, dir)) out.push(`${at}: no hard floor at ${r.from.floor} ends at its start`);
   if (!ends(r.to.x, r.to.floor, -dir)) out.push(`${at}: no hard floor at ${r.to.floor} begins at its end`);
   if (r.baskets.length < 2) out.push(`${at}: ${r.baskets.length} basket(s) is not a row (two or more)`);
-  for (const h of basketHops(r, w)) {
+  const hops = basketHops(r, w);
+  hops.slice(1).forEach((n, i) => {
+    const h = hops[i], far = (n.near - h.x) * h.dir, most = reachGlide(h.y - n.ty, true) * BASKET.skip;
+    if (far > most) out.push(`${at}: flown over from ${h.x} on both jumps, the landing at ${h.near} leaves him short of ${n.near} (${Math.round(far)} px, over ${Math.round(most)})`);
+  });
+  for (const h of hops) {
     const gap = (h.near - h.x) * h.dir;
     const reach = reachGlide(h.y - h.ty, false) * (easy ? BASKET.shareEasy : BASKET.share) - TAKEOFF_SLACK;
     if (gap < 40) out.push(`${at}: no gap before the landing at ${h.near}`);

@@ -68,7 +68,7 @@ export function breathToyLayout(_s: Setting): DirectLayout {
   };
 }
 
-export const BASKET_ROW = { lip: 1000, baskets: [{ x: 1200, y: 880 }, { x: 1620, y: 960 }, { x: 1870, y: 930 }], far: 2180, farY: 1010, exit: 2700, width: 2950 } as const;
+export const BASKET_ROW = { lip: 1000, baskets: [{ x: 1200, y: 880 }, { x: 1560, y: 960 }, { x: 1800, y: 930 }], far: 2080, farY: 1010, exit: 2700, width: 2950 } as const;
 const row = (dx: number) => ({ from: { x: BASKET_ROW.lip + dx, floor: G }, baskets: BASKET_ROW.baskets.map((b) => ({ x: b.x + dx, y: b.y })), to: { x: BASKET_ROW.far + dx, floor: BASKET_ROW.farY } });
 export function basketToyLayout(_s: Setting): DirectLayout {
   const T = BASKET_ROW;

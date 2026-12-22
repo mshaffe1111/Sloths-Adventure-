@@ -58,7 +58,7 @@ test('a bad row is refused in words (each planted)', () => {
   assert.throws(bad(DARE_TOY, (l) => { l.beats[4].flags = []; }), /wilted post at \d+ has no real rest/);
   assert.throws(bad(STEAM_TOY, (l) => { l.beats[1].steam![0].top = 1000; }), /no ride/);
   assert.throws(bad(BREATH_TOY, (l) => { l.beats[1].floors = []; }), /no hard floor/);
-  assert.throws(bad(BASKET_TOY, (l) => { l.beats[1].basketRows![0].baskets[1].x += 160; }), /past the leaf/);
+  assert.throws(bad(BASKET_TOY, (l) => { l.beats[1].basketRows![0].baskets[1].x += 160; }), /leaves him short of/);
   assert.throws(bad(STEAM_TOY, (l) => { l.beats[0].says = [{ x: 300, text: 'x', on: 'orchid:taken' }]; }), /no moment/);
 });
 
