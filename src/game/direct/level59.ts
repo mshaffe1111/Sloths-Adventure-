@@ -26,7 +26,7 @@ export const LINES_59 = {
  *  landing, back left over his own head, up the vine, out through a ceiling, on right to the last rooms, and turns once more: the last table stands over them */
 export const WELL = {
   /** what each such room's door meets (its height over the foot, as the stretch after it is written) */
-  next: { seating: 325, same: 2381, answered: 3268 } as Partial<Record<string, number>>,
+  next: { seating: 325, answer: 1160, same: 2381, answered: 3268 } as Partial<Record<string, number>>,
   /** the golden orchid post before the last three rooms: its x, and its height over the foot */
   post: [4080, 2161],
   /** (the foot far enough down that the last table has a whole screen of sky over it: the view stops at the world's top) */
