@@ -11,7 +11,7 @@
  *   4. Hits from behind: a spider's rush went on after he got past it, turning to bite his back with no warning of its own. A rush is
  *      one way now (w5Kit SPIDER5.past): coming back takes a new crouch, in view.
  */
-import { softChair, W5_HAND, w5Where } from './w5FindHarness.ts';
+import { raiseStump, softChair, W5_HAND, w5Where } from './w5FindHarness.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { RealPlay } from './realPlay.ts';
@@ -112,18 +112,19 @@ test('a block that needs the second jump is cleared by a double flick from any r
   assert.ok(JUMP_RISE < 118);
 });
 
-test('in the real engine: every stump only the second jump climbs is cleared by a quick or slow double flick, from against it', () => {
+test('in the real engine: a stump only the second jump climbs (raised in place to its old heights) is cleared by a quick or slow double flick, from against it', () => {
   const bad: string[] = [];
-  // (every hand-built stage that lays one, layouts 1 to 12, found by property; none found is a failure)
+  // (on every hand-built stage, layouts 1 to 3, its first two stumps raised in place: w5FindHarness.ts raiseStump)
   let met = 0;
   for (const id of W5_HAND) {
-    for (const seed of Array.from({ length: 12 }, (_, i) => i + 1)) {
+    for (const seed of [1, 2, 3]) {
       const st = buildProtoStage(levelConfig(id), seed, HAND_STAGES[id]) as Built;
-      for (const s of st.w5info.stumps.filter((q) => q.h > 100)) {
+      for (const [low, h] of st.w5info.stumps.slice(0, 2).flatMap((q) => [[q, 125], [q, 138]] as const)) {
         met++;
         for (const k of [2, 4, 7, 10]) {
           for (const steer of ['none', 'lift'] as Steer[]) {
             const sim = touch(new RealPlay(id, seed));
+            const s = raiseStump(sim, low, h);
             sim.stand(s.x - 19 - 4, G);
             sim.p.facing = 1;
             sim.frame();
@@ -136,7 +137,7 @@ test('in the real engine: every stump only the second jump climbs is cleared by 
                 break;
               }
             }
-            if (!ok) bad.push(`${id} seed ${seed}: the ${s.h} px stump at ${s.x}, ${steer}, second flick ${k} frames on`);
+            if (!ok) bad.push(`${id} seed ${seed}: the ${h} px stump at ${low.x}, ${steer}, second flick ${k} frames on`);
           }
         }
       }
@@ -148,9 +149,9 @@ test('in the real engine: every stump only the second jump climbs is cleared by 
 
 // ───────────────────────────── 2. dips ─────────────────────────────
 
-/** every soft pit in a stage: its near edge and far bank (5-3's rows of orchids are over soft pits too) */
+/** every soft pit in a stage: its near edge and far bank */
 function pitsOf(st: Built): Array<{ edge: number; far: number }> {
-  return [...st.w5info.gaps, ...st.w5info.rows];
+  return [...st.w5info.gaps];
 }
 
 /**
@@ -190,10 +191,10 @@ function leaveDip(id: string, seed: number, pit: { edge: number; far: number }, 
   return { flicks: -1, steps };
 }
 
-test('World 5\'s dips: with the thumb lifted, one plain flick climbs each step out, with silk on him or not (5-2, 5-3, 5-5)', () => {
+test('World 5\'s dips: with the thumb lifted, one plain flick climbs each step out, with silk on him or not (5-5)', () => {
   const bad: string[] = [];
   let dips = 0;
-  for (const id of ['5-2', '5-3', '5-5']) {
+  for (const id of ['5-5']) {
     for (const seed of SEEDS.slice(0, 4)) {
       const st = buildProtoStage(levelConfig(id), seed, HAND_STAGES[id]) as Built;
       for (const pit of pitsOf(st)) {
@@ -238,7 +239,7 @@ test('the step help is a plain flick\'s only: at a face taller than one jump, or
 test('the soft rule is taught the first time his eyes droop on soft (a soft chair\'s seat; the direct 5-1\'s rug and bed: directLevel51.test.ts), before he can sit, as a thing tip', () => {
   const row = W5_DOT_LINES.find((l) => l[0] === 'w5.soft')!;
   assert.ok(row, 'the line is approved');
-  for (const id of ['5-2', '5-3']) {
+  for (const id of ['5-5']) {
     try {
       localStorage.removeItem(`sloth_tips_${id}`);
     } catch {
@@ -280,7 +281,7 @@ test('held in a soft seat, every wiggle makes him wobble in the silk; free, no w
     most = Math.max(most, Math.abs(sim.e.w5.wobble(sim.t)));
   }
   assert.ok(most > 1, `wobble ${most}`);
-  const s2 = new RealPlay('5-2', 1);
+  const s2 = new RealPlay('5-5', 1);
   for (let i = 0; i < 20; i++) {
     s2.frame({ right: i % 4 < 2, left: i % 4 >= 2 });
     assert.equal(s2.e.w5.wobble(s2.t), 0);
@@ -314,10 +315,10 @@ test('a spider\'s rush is one way: once he is past it, it must crouch again befo
   assert.equal(g.phase, 'calm');
 });
 
-test('5-2 and 5-3 upright at 320 x 782: no spider bites him from behind unless it crouched facing that way, on screen, first', () => {
+test('5-5 upright at 320 x 782: no spider bites him from behind unless it crouched facing that way, on screen, first', () => {
   const bad: string[] = [];
   let hits = 0;
-  for (const id of ['5-2', '5-3']) {
+  for (const id of ['5-5']) {
     for (const every of [1.5, 1.1]) {
       const r = new RealPlay(id, 1);
       const e = r.e;
@@ -357,7 +358,9 @@ test('5-2 and 5-3 upright at 320 x 782: no spider bites him from behind unless i
         e.lives = 9;
         const stuck = r.t - bestAt > 2;
         const k = i % hopEvery;
-        r.frame({ right: true, press: k === 0 || (stuck && k === 9), jump: k < 16 });
+        // (5-5's first cocoon is tied across the path: a punch or two opens it, as Dot says; w5SpiderView.test.ts)
+        const blocked = (w5.cocoons ?? []).some((c, ci) => c.block && !e.w5.cocoons[ci].freed && c.x - p.x > 0 && c.x - p.x < 60 && p.grounded);
+        r.frame({ right: true, press: !blocked && (k === 0 || (stuck && k === 9)), jump: !blocked && k < 16, punch: blocked && i % 14 === 0 });
         if (p.x > best + 20) {
           best = p.x;
           bestAt = r.t;

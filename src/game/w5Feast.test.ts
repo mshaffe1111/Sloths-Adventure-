@@ -14,7 +14,7 @@ import { validateStage } from './levelCheck.ts';
 import { setDifficulty } from './difficulty.ts';
 import { PHYS } from './physics.ts';
 import {
-  FAR, farFoot, holesOf, type FeastRow, notchOf,
+  FAR, farFoot, footGone, holesOf, type FeastRow, notchOf,
   BEETLE, COOKIE, CREAM, CUBE, DROP, DROP_STEERS, DROP_V, dropFaults, FEAST_TEACH, flyDrop, hopTime, JELLY, landJelly, newFeast, newJelly, PETAL_OVER, RUN, riseOf, shellTop, SNIFF, newSniff,
   stepJelly, stepSniff, swelling, throwFor, type SniffCake,
 } from './w5Feast.ts';
@@ -227,4 +227,17 @@ test('the horizon stays: by a real drop a far thing stands where it stood, on th
     }
   }
   assert.ok(seen > 400);
+});
+
+test("a far thing's foot melts away only where one real drop takes most of what it stands on", () => {
+  const w = 320, wide = [{ x0: 1000, x1: 1604 }], narrow = Array.from({ length: 6 }, (_, i) => ({ x0: 1000 + i * 260, x1: 1090 + i * 260 }));
+  assert.equal(footGone(1300, w, wide), 1, 'in the middle of the wide one');
+  assert.equal(footGone(600, w, wide), 0);
+  assert.equal(footGone(1000, w, wide), 0, 'half over its edge: it stands on the ledge');
+  for (let x = 800; x < 2800; x += 10) assert.equal(footGone(x, w, narrow), 0, `narrow ones (5-3 has 28), at ${x}`);
+  assert.equal(footGone(1090, w, [{ x0: 1000, x1: 1186 }]), 0, 'a 186 px one');
+  let most = 0;
+  for (let x = 700; x < 1900; x += 10) most = Math.max(most, Math.abs(footGone(x + 10, w, wide) - footGone(x, w, wide)));
+  assert.ok(most < 0.2, `softly: ${most.toFixed(2)} for 10 px`);
+  assert.equal(footGone(1300, w, []), 0);
 });

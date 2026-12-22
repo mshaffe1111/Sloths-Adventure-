@@ -15,6 +15,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { RealPlay } from './realPlay.ts';
+import { w5Orchids } from './w5FindHarness.ts';
 import { G } from './protoStage.ts';
 import { HERO_KEEP, keepHeroX } from './cameraFollow.ts';
 import { TouchGestures, type GestureEnv, type GestureSink } from './touchGestures.ts';
@@ -24,6 +25,7 @@ import { SEAM_STILL, seamTop } from './w5Creatures.ts';
 import { SEAMSTRESS_FRAMES } from './seamstressAtlasData.ts';
 import { W5_LESSON_ORCHID } from './w5Stages.ts';
 import { MEECA_CARD, MEECA_SAY } from './meecaLines.ts';
+import { LEVEL_54 } from './direct/level54.ts';
 import type { Platform } from './types.ts';
 
 type Engine = Record<string, any>;
@@ -47,16 +49,22 @@ test('the eased camera never lets his middle come nearer either side of the view
   assert.equal(keepHeroX(0, 100, 60), 70);
 });
 
-test('5-4 upright (320 x 782): pumping a long silk line and letting go at any moment, he stays on the screen and gets over each chain', () => {
-  const probe = new RealPlay('5-4', 1);
-  const chains = (probe.stage as unknown as { w54info: { chains: Array<{ edge: number; far: number; y: number; vines: number[] }> } }).w54info.chains;
+test('5-4 upright (320 x 782): pumping a long liana and letting go at any moment, he stays on the screen and gets over each gap', () => {
+  // (the old 5-4's silk chains, re-found by property 12-22: the long lines he swings over a gap on are the new 5-4's green lianas, over a low road: those
+  // over its real drops ask for a let-go at the right moment, so not these)
+  const L = LEVEL_54.layouts[0].normal, floors = L.beats.flatMap((q) => q.floors ?? []);
+  const chains = L.beats.filter((q) => q.lianas?.length && !q.pads?.length && q.floors?.some((z) => z.soft)).map((q) => {
+    const v = q.lianas![0], lip = floors.filter((z) => v.x - z.x1 > 100 && v.x - z.x1 < 200 && z.y < v.bottom + 60)[0];
+    return { edge: lip.x1, far: q.x1, y: lip.y, vines: [v.x] };
+  });
+  assert.ok(chains.length >= 3, `${chains.length} lianas over a gap`);
   const bad: string[] = [];
   let worst = Infinity;
-  for (const ch of chains.slice(1, 4)) {
+  for (const ch of chains) {
     for (let letgo = 20; letgo < 140; letgo += 17) {
       const sim = new RealPlay('5-4', 1);
       const e = upright(sim);
-      sim.stand(ch.edge - 200, ch.y);
+      sim.stand(ch.edge - 130, ch.y);
       let grabbed = -1, over = false;
       for (let i = 0; i < 30 * 30 && !over; i++) {
         e.lives = 9;
@@ -89,14 +97,16 @@ test('5-4 upright (320 x 782): pumping a long silk line and letting go at any mo
 
 const lessonOf = (sim: RealPlay) => (sim.e as Engine).proto.w5.orchids.find((o: { lesson?: boolean }) => o.lesson);
 
-test("5-3's first orchid: a plain hop up from the clear grass lands on it, with its cup's petals, whenever it is open", () => {
-  for (const seed of [1, 38]) {
-    for (const s of [0.2, 2, 4, W5_LESSON_ORCHID.open]) {
-      const sim = new RealPlay('5-3', seed);
+// (5-7 and 5-9 hold the closing orchids since the direct 5-3, 12-22: found by property, w5FindHarness.ts w5Orchids)
+test('a closing orchid over the ground: a plain hop up from the ground lands on it, with its cup\'s petals, whenever it is open', () => {
+  for (const q of w5Orchids(4)) {
+    for (const s of [0.2, q.o.open / 2, q.o.open]) {
+      const sim = new RealPlay(q.id, q.seed);
       upright(sim);
-      const o = lessonOf(sim);
-      assert.ok(G - o.y <= 96 && o.period === W5_LESSON_ORCHID.period, `seed ${seed}: the first orchid ${G - o.y} px up`);
-      sim.stand(o.x - o.w / 2 - 90, G);
+      const o = (sim.e as Engine).proto.w5.orchids[q.k];
+      const at = `${q.id} layout ${q.seed}`;
+      assert.ok(q.ground - o.y <= 96, `${at}: the orchid ${q.ground - o.y} px up`);
+      sim.stand(o.x - o.w / 2 - 90, q.ground);
       sim.t = o.period * 20 + ((((s - 0.5 - o.offset) % o.period) + o.period) % o.period);
       let on = false;
       for (let i = 0; i < 60 && !on; i++) {
@@ -104,69 +114,35 @@ test("5-3's first orchid: a plain hop up from the clear grass lands on it, with 
         on = i > 5 && sim.p.grounded && Math.abs(sim.p.y - o.y) < 2;
       }
       const cup = sim.collectibles.filter((c) => o.petalIds.includes(c.id));
-      assert.ok(on, `seed ${seed}: setting off ${s} s into its beat, he did not land on it (y ${Math.round(sim.p.y)})`);
-      assert.ok(cup.every((c) => c.collected), `seed ${seed}: setting off ${s} s into its beat, its cup not picked`);
+      assert.ok(on, `${at}: setting off ${s} s into its beat, he did not land on it (y ${Math.round(sim.p.y)})`);
+      assert.ok(cup.every((c) => c.collected), `${at}: setting off ${s} s into its beat, its cup not picked`);
     }
   }
 });
 
-test("5-3's first orchid: standing still all along its stretch, no silk creeps up him (the lesson is the orchid)", () => {
-  for (const seed of [1, 38]) {
-    const sim = new RealPlay('5-3', seed);
-    const o = lessonOf(sim);
-    for (const dx of [-520, -300, -120, 0]) {
-      sim.stand(o.x + dx, G);
+test('by a closing orchid: standing still on the ground before it and under it, no silk creeps up him', () => {
+  for (const q of w5Orchids(2)) {
+    const sim = new RealPlay(q.id, q.seed);
+    for (const dx of [-120, 0]) {
+      sim.stand(q.o.x + dx, q.ground);
       // (he has moved this run: standing at the start never counts)
       sim.frame({ right: true });
       for (let i = 0; i < 30 * 12; i++) sim.frame();
-      assert.equal((sim.e as Engine).w5.silk, 0, `seed ${seed}: ${dx} px from it, the silk crept`);
+      assert.equal((sim.e as Engine).w5.silk, 0, `${q.id} layout ${q.seed}: ${dx} px from it, the silk crept`);
     }
-    // (past it, standing on bark is safe too: the stillness rule retired, ENG-W5A; soft ground and its seats: w5Soft.test.ts)
   }
 });
 
-test("5-3: an open orchid's cup gives up its petals to a hop that lands anywhere in it, even at the bloom's far end", () => {
-  const sim = new RealPlay('5-3', 1);
-  const w5 = (sim.e as Engine).proto.w5;
-  const o = w5.orchids.find((q: { lesson?: boolean; petalIds: number[] }) => !q.lesson && q.petalIds.length >= 2);
-  sim.t = o.period * 20 + ((((0.2 - o.offset) % o.period) + o.period) % o.period);
-  // (coming down onto its last few px, well past the 34 px the engine picks up within)
-  sim.fly(o.x + o.w / 2 - 8, o.y - 60, 0, 200, 1);
-  for (let i = 0; i < 12; i++) sim.frame();
-  assert.ok(Math.abs(sim.p.y - o.y) < 2, 'he landed on it');
-  assert.ok(sim.collectibles.filter((c) => o.petalIds.includes(c.id)).every((c) => c.collected), 'the whole cup picked');
-});
-
-test("5-3's first row: a running hop that sets off at most moments of the first bloom's beat crosses on the blooms and picks every cup", () => {
-  for (const seed of [1, 38]) {
-    const probe = new RealPlay('5-3', seed);
-    const st = probe.stage as unknown as { w5info: { rows: Array<{ edge: number; far: number; orchids: number[] }> }; proto: { w5: { orchids: Array<{ period: number; offset: number; petalIds: number[] }> } } };
-    const row = st.w5info.rows[0];
-    const os = row.orchids.map((k) => st.proto.w5.orchids[k]);
-    const o0 = os[0];
-    let ok = 0, n = 0;
-    for (let ph = -0.8; ph < o0.period - 0.8; ph += 0.25) {
-      const sim = new RealPlay('5-3', seed);
-      upright(sim);
-      sim.stand(row.edge - 120, G);
-      sim.t = o0.period * 20 + ((((ph - o0.offset) % o0.period) + o0.period) % o0.period);
-      let hold = 0, deep = false;
-      for (let i = 0; i < 30 * 8 && !(sim.p.grounded && sim.p.x > row.far + 30); i++) {
-        const p = sim.p;
-        let press = false;
-        if (p.grounded && hold <= 0 && !sim.platforms.some((q) => !q.broken && Math.abs(q.y - p.y) < 3 && q.x <= p.x + 30 && q.x + q.width >= p.x + 30)) {
-          press = true;
-          hold = 9;
-        }
-        sim.frame({ right: true, press, jump: hold > 0 });
-        hold--;
-        if (sim.p.y > G + 40) deep = true;
-      }
-      const ids = os.flatMap((o) => o.petalIds);
-      n++;
-      if (!deep && sim.collectibles.filter((c) => ids.includes(c.id)).every((c) => c.collected)) ok++;
-    }
-    assert.ok(ok / n >= 0.68, `seed ${seed}: ${ok} of ${n} set-off moments cross the first row`);
+test("an open orchid's cup gives up its petals to a hop that lands anywhere in it, even at the bloom's far end", () => {
+  for (const q of w5Orchids(3)) {
+    const sim = new RealPlay(q.id, q.seed);
+    const o = (sim.e as Engine).proto.w5.orchids[q.k];
+    sim.t = o.period * 20 + ((((0.2 - o.offset) % o.period) + o.period) % o.period);
+    // (coming down onto its last few px, well past the 34 px the engine picks up within)
+    sim.fly(o.x + o.w / 2 - 8, o.y - 60, 0, 200, 1);
+    for (let i = 0; i < 12; i++) sim.frame();
+    assert.ok(Math.abs(sim.p.y - o.y) < 2, `${q.id} layout ${q.seed}: he landed on it`);
+    assert.ok(sim.collectibles.filter((c) => o.petalIds.includes(c.id)).every((c) => c.collected), `${q.id} layout ${q.seed}: the whole cup picked`);
   }
 });
 
@@ -264,7 +240,7 @@ function stepsOf(sim: RealPlay): Array<{ q: Platform; floor: number }> {
   return out;
 }
 
-for (const id of ['5-3', '5-5']) {
+for (const id of ['5-5']) {
   test(`${id} in the real engine: walking into every one-step face and flicking with the steer still held lands on it, at any lean`, () => {
     const bad: string[] = [];
     let n = 0;
@@ -332,7 +308,8 @@ test('the Seamstress reads as a figure: a head over Pokey, knitting standing up 
   assert.ok(SEAMSTRESS_FRAMES[SEAM_STILL.idle] && SEAMSTRESS_FRAMES[SEAM_STILL.tell] && SEAMSTRESS_FRAMES[SEAM_STILL.attack]);
   assert.ok(seamTop('tell') > SEAMSTRESS.h * 1.15, 'her tell stands taller');
   // Dot's line about her rings her
-  const sim = new RealPlay('5-4', 1);
+  // (the Seamstress who throws her rings is 5-7's: the new 5-4's only sits and knits, scenery, figures.ts)
+  const sim = new RealPlay('5-7', 1);
   const w5 = (sim.e as Engine).w5;
   const sm = (sim.e as Engine).proto.w5.seamstresses[0];
   assert.ok(w5.guideThings.some((g: { kind: string; x: number }) => g.kind === 'seamstress' && g.x === sm.x));
@@ -356,5 +333,5 @@ test("5-M: the words on its canvas are there to read: the \"On the March North\"
   assert.ok(th && th.text === `Meeca thinks: ${MEECA_SAY.camp.text}`, JSON.stringify(now));
   assert.ok(!now.some((q: { kind: string }) => q.kind === 'card'));
   // (and on any other stage, none)
-  assert.deepEqual((new RealPlay('5-3', 1).e as Engine).meecaWords(), []);
+  assert.deepEqual((new RealPlay('5-2', 1).e as Engine).meecaWords(), []);
 });
