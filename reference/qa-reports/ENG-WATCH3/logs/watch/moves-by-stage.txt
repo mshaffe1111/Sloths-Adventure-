@@ -8,7 +8,7 @@
 | 6-7 | adult N: foe sooner 2.0 s; child N: foe sooner 5.6 s |
 | 6-9 | child N: tough sooner 7.0 s; kid E: A caiman! Too tough to sto gained |
 | 7-1 | child N: heart sooner 1.0 s |
-| 7-2 | child N: climb:0 gained; kid E: eagle sooner 0.6 s |
+| 7-2 | kid E: eagle sooner 0.6 s |
 | 7-5 | adult N: gap later 0.8 s; child N: gap later 5.4 s |
 | 7-8 | adult N: foe sooner 1.0 s; child N: foe sooner 1.2 s |
 | 7-9 | child N: gap sooner 0.6 s; kid E: tough sooner 0.6 s |
@@ -20,19 +20,18 @@
 | 8-9 | adult N: tough gained; child N: foe sooner 1.0 s; kid E: tough sooner 1.4 s |
 | 9-1 | child N: eagle gained |
 | 9-2 | adult N: foe sooner 2.6 s; child N: foe sooner 2.6 s; kid E: tough sooner 2.6 s |
-| 9-3 | adult N: foe sooner 2.8 s; kid E: swing:0 gained |
+| 9-3 | adult N: foe sooner 2.8 s; kid E: power sooner 1.0 s |
 | 9-4 | child N: foe sooner 3.0 s |
 | 9-5 | adult N: foe sooner 1.2 s; child N: tough sooner 2.0 s; kid E: tough sooner 1.4 s |
 | 9-6 | adult N: eagle sooner 3.8 s; child N: foe sooner 5.8 s; kid E: tough sooner 3.0 s |
-| 9-8 | child N: climb:0 gained; kid E: foe sooner 1.8 s |
+| 9-8 | kid E: foe sooner 1.8 s |
 | 9-9 | child N: eagle sooner 1.0 s; kid E: eagle sooner 1.6 s |
 | 10-1 | kid E: tough sooner 3.6 s |
 | 10-2 | child N: tough sooner 0.6 s; kid E: tough sooner 1.4 s |
 | 10-3 | adult N: foe sooner 3.2 s; child N: bounce sooner 1.4 s |
-| 10-4 | child N: climb:0 gained |
 | 10-5 | adult N: foe sooner 0.8 s; child N: foe sooner 1.6 s |
 | 10-6 | child N: power sooner 1.4 s; kid E: eagle sooner 1.6 s |
 | 10-7 | child N: foe sooner 4.4 s; kid E: eagle sooner 1.8 s |
-| 10-8 | adult N: foe sooner 1.4 s; child N: climb:0 gained |
+| 10-8 | adult N: foe sooner 1.4 s |
 | 10-9 | adult N: foe sooner 0.6 s; child N: tough sooner 4.2 s; kid E: foe sooner 3.0 s |
-stages 37, plays moved 70 of 183; the first move: {"sooner":57,"later":2,"gained":11,"lost":0}
+stages 36, plays moved 66 of 183; the first move: {"sooner":58,"later":2,"gained":6,"lost":0}

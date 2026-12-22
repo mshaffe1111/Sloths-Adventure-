@@ -233,7 +233,7 @@ for (;;) {
 }
 // (and on to the clear card, 25 s of the stage at most: a closing line is said at the door, which waits for it)
 const cards = await page.evaluate(async () => { const f = window.__VC.frames, g = window.__E.gameTime; while (window.__E.gameTime < g + 25 && window.__VC.frames < f + 2500 && !/STAGE CLEARED/i.test(document.body.innerText)) await new Promise((r) => { const c = new MessageChannel(); c.port1.onmessage = r; c.port2.postMessage(0); }); window.__VC.stop = true; return window.__CARDS; });
-const play = await page.evaluate(async () => { const { engineGuideLine } = await import('/src/game/dotLines.ts'); return { lives: window.__PB.lives.length, hits: window.__PB.hits.length, rescues: window.__PB.rescues, why: window.__WHY ?? [], hints: (window.__E.proto?.hints ?? []).map((h) => ({ x: h.x, text: engineGuideLine(h.text, window.__E.currentStage.config.id, { dot: true })?.text ?? h.text, own: !!(h.teach || h.story || h.warn), shown: !!h.shown })) }; });
+const play = await page.evaluate(async () => { const { engineGuideLine } = await import('/src/game/dotLines.ts'); const ws = await import('/src/game/wayside.ts'); const cf = window.__E.currentStage.config; return { way: ws.waysideApplies(cf) ? ws.stageLine(cf.worldIndex, cf.miniIndex)?.text : undefined, lives: window.__PB.lives.length, hits: window.__PB.hits.length, rescues: window.__PB.rescues, why: window.__WHY ?? [], hints: (window.__E.proto?.hints ?? []).map((h) => ({ x: h.x, text: engineGuideLine(h.text, window.__E.currentStage.config.id, { dot: true })?.text ?? h.text, own: !!(h.teach || h.story || h.warn), shown: !!h.shown })) }; });
 await ctx.close();
 const up = (c) => (c.end ? c.end.g - (c.land ?? c.start).g : Infinity);
 const whole = (c) => !!c.land && (up(c) * 1000 >= Math.min(c.read, 1e9) - 60 || c.why === 'done' || c.why === 'tapped' || !c.end);
@@ -251,6 +251,7 @@ for (const k of names) {
   else if (!whole(cs[0])) faults.push(`CUT ${k} (x${cs[0].land.x} up ${up(cs[0]).toFixed(1)} s of ${(cs[0].read / 1000).toFixed(1)}, ${cs[0].why})`);
 }
 for (const h of play.hints) if (h.own && h.shown && !cards.some((c) => c.land && norm(c.text) === norm(h.text))) faults.push(`NOT SAID x${h.x} "${h.text.slice(0, 40)}"`);
+if (play.way && !cards.some((c) => c.land && c.key.startsWith('story:L'))) faults.push(`THE STAGE'S WAYSIDE LINE NOT SAID "${play.way.slice(0, 40)}"`);
 bad += faults.length ? 1 : 0;
 const row = { stage, bot, setting, shape: orient, frame, end: st.done, err: st.err, g: +st.g.toFixed(1), steps: st.steps, frames: st.frames, wall: Math.round((Date.now() - wall) / 1000), lives: play.lives, hits: play.hits, rescues: play.rescues, errs, faults, cards };
 if (out) fs.appendFileSync(out, JSON.stringify(row) + '\n');

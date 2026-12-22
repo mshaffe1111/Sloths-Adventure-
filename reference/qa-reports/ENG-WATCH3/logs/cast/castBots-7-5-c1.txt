@@ -1,0 +1,77 @@
+castBots 7-5, seeds 1-12; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 1/12; under the floor 0; time median 167.6 s (min 167.6); hits 93 lives 69 (foe:frog 35, water 67, foe:ocelot 41, foe:tayra 19); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+        fail 3: sealed door goal 14/17  (seeds 3,8,10)
+        fail 1: sealed door goal 7/17  (seeds 1)
+        fail 1: sealed door goal 13/18  (seeds 4)
+        fail 1: sealed door goal 11/17  (seeds 5)
+        fail 1: sealed door goal 12/18 rescued x1  (seeds 6)
+        fail 1: sealed door goal 14/17 rescued x1  (seeds 7)
+        fail 1: sealed door goal 12/17 rescued x1  (seeds 9)
+        fail 1: sealed door goal 12/17 rescued x2  (seeds 11)
+        fail 1: sealed door goal 12/18 rescued x2  (seeds 12)
+        rescued at: x 11270 (set down here 3 times) 1; x 12514 (set down here 3 times) 1; x 10021 (set down here 3 times) 1; x 8646 (the same death 3 times) 1; x 22733 (the same death 3 times) 1; x 11168 (the same death 3 times) 1; x 14657 (set down here 3 times) 1
+kid    easy   PASS 1/12; under the floor 0; time median 132.1 s (min 132.1); hits 59 lives 0 (foe:tayra 20, foe:ocelot 22, foe:frog 17); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+        fail 3: sealed door goal 8/10  (seeds 1,2,4)
+        fail 1: sealed door goal 9/10 rescued x1  (seeds 3)
+        fail 1: sealed door goal 6/10 rescued x1  (seeds 5)
+        fail 1: sealed door goal 7/9 rescued x4  (seeds 6)
+        fail 1: sealed door goal 6/9  (seeds 7)
+        fail 1: sealed door goal 8/10 rescued x3  (seeds 8)
+        fail 1: sealed door goal 5/10  (seeds 9)
+        fail 1: sealed door goal 4/9 rescued x1  (seeds 11)
+        fail 1: sealed door goal 8/9  (seeds 12)
+        rescued at: x 5400 (a 225 px wall ahead, an open drop ahead, the way on is 139 p) 1; x 6752 (a 225 px wall ahead, an open drop ahead, the way on is 113 p) 1; x 11204 (a 225 px wall ahead, an open drop ahead, the way on is 146 p) 1; x 12595 (a 225 px wall ahead, an open drop ahead, the way on is 144 p) 1; x 14029 (a 225 px wall ahead, an open drop ahead, the way on is 148 p) 1; x 22779 (the way on is 152 px up) 1; x 14118 (a 225 px wall ahead, an open drop ahead, the way on is 148 p) 1; x 21577 (a 225 px wall ahead, an open drop ahead, the way on is 145 p) 1; x 22503 (a 225 px wall ahead, an open drop ahead, the way on is 146 p) 1; x 21426 (a 225 px wall ahead, an open drop ahead, the way on is 145 p) 1
+adult  normal PASS 4/12; under the floor 0; time median 162.4 s (min 147.3); hits 61 lives 33 (water 32, foe:ocelot 30, foe:tayra 7, foe:frog 25); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+        fail 3: sealed door goal 13/17  (seeds 1,5,9)
+        fail 2: sealed door goal 15/17  (seeds 7,8)
+        fail 1: sealed door goal 17/18  (seeds 6)
+        fail 1: sealed door goal 6/17  (seeds 11)
+        fail 1: sealed door goal 17/18 rescued x1  (seeds 12)
+        rescued at: x 11180 (the same death 3 times) 1
+adult  easy   PASS 5/12; under the floor 1; time median 130.1 s (min 118.4); hits 36 lives 0 (foe:tayra 9, foe:ocelot 10, foe:frog 17); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+        fail 3: sealed door goal 9/10  (seeds 2,5,9)
+        fail 3: sealed door goal 8/9  (seeds 6,7,12)
+        fail 1: sealed door goal 3/9 rescued x2  (seeds 11)
+        rescued at: x 5308 (a 225 px wall ahead, an open drop ahead, the way on is 143 p) 1; x 9885 (the way on is 115 px down) 1
+child  normal PASS 4/12; under the floor 0; time median 359.6 s (min 317.1); hits 109 lives 73 (water 68, foe:frog 12, foe:ocelot 77, foe:tayra 25); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+        fail 2: sealed door goal 15/17  (seeds 3,10)
+        fail 1: sealed door goal 6/17  (seeds 1)
+        fail 1: sealed door goal 16/18  (seeds 4)
+        fail 1: sealed door goal 11/17  (seeds 7)
+        fail 1: sealed door goal 10/17  (seeds 9)
+        fail 1: sealed door goal 14/17  (seeds 11)
+        fail 1: sealed door goal 12/18  (seeds 12)
+child  easy   PASS 0/12; under the floor 0; time median - s (min -); hits 74 lives 9 (foe:tayra 19, foe:ocelot 52, water 6, foe:frog 6); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+        fail 3: sealed door goal 8/10  (seeds 5,9,10)
+        fail 2: sealed door goal 9/10  (seeds 2,4)
+        fail 2: sealed door goal 7/10  (seeds 3,8)
+        fail 2: sealed door goal 4/9  (seeds 7,12)
+        fail 1: sealed door goal 3/10  (seeds 1)
+        fail 1: sealed door goal 4/9 rescued x1  (seeds 6)
+        fail 1: sealed door goal 8/9  (seeds 11)
+        rescued at: x 14905 (a 225 px wall ahead, an open drop ahead, the way on is 141 p) 1
+middle normal PASS 3/12; under the floor 0; time median 224.5 s (min 222.3); hits 50 lives 41 (water 41, foe:frog 14, foe:ocelot 31, foe:tayra 5); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+        fail 3: sealed door goal 14/17  (seeds 7,8,9)
+        fail 1: sealed door goal 2/17  (seeds 1)
+        fail 1: sealed door goal 9/17  (seeds 2)
+        fail 1: sealed door goal 10/18  (seeds 4)
+        fail 1: sealed door goal 13/17  (seeds 5)
+        fail 1: sealed door goal 13/18  (seeds 6)
+        fail 1: sealed door goal 15/18  (seeds 12)
+middle easy   PASS 2/12; under the floor 0; time median 192.6 s (min 158.6); hits 37 lives 2 (foe:ocelot 22, foe:tayra 10, water 2, foe:frog 5); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+        fail 3: sealed door goal 4/10  (seeds 3,8,9)
+        fail 2: sealed door goal 9/10  (seeds 2,10)
+        fail 1: sealed door goal 7/10  (seeds 1)
+        fail 1: sealed door goal 3/10  (seeds 5)
+        fail 1: sealed door goal 8/9  (seeds 6)
+        fail 1: sealed door goal 4/9  (seeds 11)
+        fail 1: sealed door goal 7/9  (seeds 12)
+expert normal PASS 1/12; under the floor 0; time median 174.6 s (min 174.6); hits 48 lives 39 (water 39, foe:frog 15, foe:ocelot 21, foe:tayra 12); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+        fail 3: sealed door goal 15/17  (seeds 5,7,10)
+        fail 2: sealed door goal 14/17  (seeds 3,8)
+        fail 2: sealed door goal 14/18  (seeds 4,12)
+        fail 1: sealed door goal 2/17  (seeds 1)
+        fail 1: sealed door goal 7/18  (seeds 6)
+        fail 1: sealed door goal 12/17  (seeds 9)
+        fail 1: sealed door goal 13/17  (seeds 11)
+EXIT 0

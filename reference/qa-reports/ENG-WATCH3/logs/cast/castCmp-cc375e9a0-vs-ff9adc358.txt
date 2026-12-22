@@ -1,0 +1,11 @@
+3-2: 108 runs, IDENTICAL
+3-9: 108 runs, IDENTICAL
+4-5: 108 runs, IDENTICAL
+5-6: 108 runs, adult normal seeds 5: pass 0 -> 0/12, hits 80 -> 78, lives 24 -> 24, rescues 30 -> 30; adult easy seeds 5: pass 1 -> 1/12, hits 46 -> 46, lives 4 -> 4, rescues 23 -> 23; middle normal seeds 8: pass 10 -> 11/12, hits 92 -> 90, lives 23 -> 23, rescues 1 -> 1
+6-5: 108 runs, adult normal seeds 2: pass 3 -> 3/12, hits 58 -> 58, lives 2 -> 2, rescues 0 -> 0; child easy seeds 11: pass 0 -> 0/12, hits 79 -> 84, lives 11 -> 11, rescues 0 -> 0; middle normal seeds 11: pass 2 -> 2/12, hits 60 -> 61, lives 9 -> 9, rescues 0 -> 0; middle easy seeds 6: pass 3 -> 3/12, hits 41 -> 43, lives 5 -> 6, rescues 0 -> 0
+7-5: 108 runs, middle normal seeds 1,2,6: pass 3 -> 5/12, hits 50 -> 41, lives 41 -> 42, rescues 0 -> 0; middle easy seeds 9,10: pass 2 -> 2/12, hits 37 -> 37, lives 2 -> 2, rescues 0 -> 0
+8-9: 108 runs, adult normal seeds 7: pass 0 -> 0/12, hits 181 -> 178, lives 31 -> 30, rescues 10 -> 10
+9-3: 108 runs, adult normal seeds 9: pass 5 -> 4/12, hits 126 -> 128, lives 56 -> 60, rescues 10 -> 11
+9-8: 108 runs, expert normal seeds 5: pass 9 -> 9/12, hits 148 -> 145, lives 25 -> 25, rescues 2 -> 2
+10-1: 108 runs, kid normal seeds 10: pass 0 -> 0/12, hits 164 -> 163, lives 94 -> 88, rescues 40 -> 39; expert normal seeds 11: pass 11 -> 11/12, hits 133 -> 134, lives 68 -> 67, rescues 1 -> 1
+castCmp: 1080 runs, 1063 the same, PASS to FAIL 1 [9-3 adult normal 9], FAIL to PASS 3 [5-6 middle normal 8, 7-5 middle normal 2, 7-5 middle normal 6]

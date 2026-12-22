@@ -1,0 +1,94 @@
+4-7 adult normal upright frame 300: shrine 195.6 s, 4529 steps in 2355 frames, wall 13 s, lives 0 hits 0 rescues 0, page errors 0
+    2.67s x771    up 3.1/5.0 s cut     lesson:gap:0                       Flick up to hop up or over.
+    5.97s x2105   up 2.1/6.0 s tapped  engine:say.4-7.moss                On wet moss you slide. You can still jump!
+   30.27s x13016  up 5.6/5.5 s read    engine:say.4-7.roads               Jump at the edge for the high road!
+    50.6s x20008  up 5.1/5.0 s read    engine:say.4-7.rock                A shadow means a rock. Jump it!
+    56.6s x22443  up 5.6/5.5 s read    lesson:checkpoint:0                A flag! Fall, and you start again here.
+    65.1s x25524  up 7.6/7.5 s read    engine:say.4-7.warm                Warm air off the falls! Open your leaf and ride it up.
+    73.5s x29106  up 4.4/7.5 s cut     story:L                            Dot turns her bare patch away so it won't show. It shows.
+      78s x31576  up 1.5/5.5 s done    lesson:climb:0                     Flick up into the trunk to grab it.
+    80.3s x31576  up 5.9/4.5 s cap     lesson:climb:1                     Slide your thumb up to climb.
+    94.4s x34526  up 9.9/7.5 s read    story:L                            Dot turns her bare patch away so it won't show. It shows.
+     142s x48726  up 3.3/5.0 s cleared lesson:shrine:0                    Reach the shrine to finish the stage.
+  BAR FAIL: 2 TIMES story:L (x29161 up 4.4 s cut, x34526 up 9.9 s read)
+4-7 kid easy upright frame 300: shrine 165.2 s, 5071 steps in 1967 frames, wall 13 s, lives 0 hits 0 rescues 0, page errors 0
+    2.67s x770    up 3.3/5.0 s cut     lesson:gap:0                       Flick up to hop up or over.
+    6.17s x2101   up 2.1/6.0 s tapped  engine:say.4-7.moss                On wet moss you slide. You can still jump!
+   30.87s x11518  up 4.2/5.5 s cut     lesson:checkpoint:0                A flag! Fall, and you start again here.
+   35.27s x13016  up 5.6/5.5 s read    engine:say.4-7.roads               Jump at the edge for the high road!
+    56.8s x20017  up 5.1/5.0 s read    engine:say.4-7.rock                A shadow means a rock. Jump it!
+    69.6s x24704  up 2.8/7.5 s cut     story:L                            Dot turns her bare patch away so it won't show. It shows.
+    72.5s x25505  up 7.5/7.5 s read    engine:say.4-7.warm                Warm air off the falls! Open your leaf and ride it up.
+    87.8s x31576  up 4.5/4.5 s done    lesson:climb:1                     Slide your thumb up to climb.
+   100.5s x34188  up 7.9/7.5 s read    story:L                            Dot turns her bare patch away so it won't show. It shows.
+     160s x48726  up 3.4/5.0 s cleared lesson:shrine:0                    Reach the shrine to finish the stage.
+  BAR FAIL: 2 TIMES story:L (x24732 up 2.8 s cut, x34216 up 7.9 s read)
+4-6 adult normal upright frame 300: shrine 138.4 s, 4209 steps in 1449 frames, wall 13 s, lives 0 hits 0 rescues 0, page errors 0
+    3.47s x991    up 2.1/5.5 s tapped  lesson:checkpoint:0                A flag! Fall, and you start again here.
+    6.27s x1765   up 6.5/6.5 s read    engine:say.4-6.ride                When she dives, jump into her wind and hold on!
+   13.57s x1937   up 5.5/5.5 s cap     lesson:climb:0                     Flick up into the trunk to grab it.
+   20.17s x3118   up 6.5/6.5 s read    engine:say.4-6.line                See the line in the mist? Get out of it!
+   67.37s x10180  up 6.8/7.5 s cut     story:L                            Dot's flying low. I pretend I haven't noticed. She pretends 
+    74.3s x11687  up 4.0/4.0 s read    engine:w4.chime                    Chimes! Wind's coming.
+    79.1s x12341  up 5.5/5.5 s read    engine:Gusts blow on a beat. Watch Gusts blow on a beat. Watch the leaves.
+    92.8s x13998  up 7.5/7.5 s read    story:L                            Dot's flying low. I pretend I haven't noticed. She pretends 
+   103.5s x16300  up 13.9/6.5 s read    engine:say.4-6.drop                Let go early to drop out of her next dive.
+   130.2s x18902  up 5.1/5.0 s read    engine:She's gone. Okay. I can bre She's gone. Okay. I can breathe again.
+  BAR FAIL: 2 TIMES story:L (x10207 up 6.8 s cut, x14025 up 7.5 s read)
+4-6 kid easy upright frame 300: shrine 154.4 s, 3452 steps in 1759 frames, wall 12 s, lives 0 hits 0 rescues 0, page errors 0
+    2.53s x715    up 2.9/6.0 s tapped  story:F                            One of these plants isn't like the others. Hmm.
+    6.13s x1710   up 3.4/6.5 s cleared engine:say.4-6.ride                When she dives, jump into her wind and hold on!
+   10.23s x2495   up 2.0/5.5 s cut     lesson:climb:0                     Flick up into the trunk to grab it.
+   12.43s x3103   up 6.6/6.5 s read    engine:say.4-6.line                See the line in the mist? Get out of it!
+   19.83s x5148   up 4.0/5.5 s cap     lesson:climb:0                     Flick up into the trunk to grab it.
+   24.83s x6175   up 5.5/5.5 s read    lesson:checkpoint:0                A flag! Fall, and you start again here.
+   53.83s x10191  up 8.2/7.5 s read    story:L                            Dot's flying low. I pretend I haven't noticed. She pretends 
+   62.87s x11707  up 5.6/5.5 s read    engine:Gusts blow on a beat. Watch Gusts blow on a beat. Watch the leaves.
+   69.27s x12375  up 4.0/4.0 s read    engine:w4.chime                    Chimes! Wind's coming.
+   85.87s x16322  up 5.5/6.5 s cleared engine:say.4-6.drop                Let go early to drop out of her next dive.
+  105.07s x18914  up 5.0/5.0 s read    engine:She's gone. Okay. I can bre She's gone. Okay. I can breathe again.
+  NOTE engine:say.4-6.ride went with its moment (up 3.4 s of 6.5)
+  NOTE engine:say.4-6.drop went with its moment (up 5.5 s of 6.5)
+  BAR PASS
+3-7 adult normal upright frame 300: shrine 158.8 s, 4373 steps in 1660 frames, wall 12 s, lives 0 hits 0 rescues 0, page errors 0
+    2.53s x8135   up 2.3/7.0 s tapped  engine:Do you hear humming? I don' Do you hear humming? I don't like humming I can't see.
+    5.53s x7618   up 2.4/5.5 s cap     lesson:climb:0                     Flick up into the trunk to grab it.
+   11.63s x7100   up 5.1/5.0 s done    lesson:gap:0                       Flick up to hop up or over.
+   21.83s x6102   up 0.8/5.5 s cleared lesson:rope:0                      Flick up by the post to grab on.
+   31.43s x5214   up 0.7/4.5 s cleared lesson:rope:1                      Slide your thumb to creep along.
+   40.83s x4314   up 0.8/4.5 s cleared lesson:rope:1                      Slide your thumb to creep along.
+   50.43s x3415   up 0.6/4.5 s cleared lesson:rope:1                      Slide your thumb to creep along.
+   60.03s x2502   up 0.7/4.5 s cleared lesson:rope:1                      Slide your thumb to creep along.
+   68.53s x1693   up 5.0/5.0 s read    engine:It was hanging there the wh It was hanging there the whole time?!
+   74.33s x896    up 5.0/5.0 s read    lesson:climbdown:0                 Slide your thumb down to climb down.
+   80.13s x1168   up 4.0/4.0 s read    engine:So dark. Follow the firefli So dark. Follow the fireflies.
+   84.93s x2495   up 5.5/5.5 s read    lesson:checkpoint:0                A flag! Fall, and you start again here.
+  103.03s x7496   up 1.4/4.5 s cleared lesson:rope:1                      Slide your thumb to creep along.
+  109.13s x8302   up 7.5/7.5 s read    engine:That's the big knot! We wer That's the big knot! We were down there! ...We are very high
+  125.93s x10105  up 7.1/7.0 s read    engine:That's our dead end. I hate That's our dead end. I hate it from up here too.
+  140.13s x12918  up 4.5/4.5 s read    engine:It's a river. A glowing riv It's a river. A glowing river.
+  145.43s x14382  up 7.5/7.5 s read    engine:Okay, I take back some of w Okay, I take back some of what I said about the dark.
+  153.73s x14715  up end/4.0 s -       engine:We just weren't listening y We just weren't listening yet.
+  BAR FAIL: THE STAGE'S WAYSIDE LINE NOT SAID "I can still hear it humming. It's being "
+3-7 kid easy upright frame 300: shrine 149.6 s, 4454 steps in 1652 frames, wall 12 s, lives 0 hits 0 rescues 0, page errors 0
+    2.53s x8135   up 2.3/7.0 s tapped  engine:Do you hear humming? I don' Do you hear humming? I don't like humming I can't see.
+    5.53s x7626   up 2.4/5.5 s cap     lesson:climb:0                     Flick up into the trunk to grab it.
+   11.83s x7091   up 5.1/5.0 s done    lesson:gap:0                       Flick up to hop up or over.
+   22.03s x6120   up 0.8/5.5 s cleared lesson:rope:0                      Flick up by the post to grab on.
+   31.83s x5220   up 0.6/4.5 s cleared lesson:rope:1                      Slide your thumb to creep along.
+   41.43s x4294   up 0.5/4.5 s cleared lesson:rope:1                      Slide your thumb to creep along.
+   51.03s x3414   up 0.9/4.5 s cleared lesson:rope:1                      Slide your thumb to creep along.
+   60.63s x2514   up 0.7/4.5 s cleared lesson:rope:1                      Slide your thumb to creep along.
+   69.63s x1695   up 5.0/5.0 s read    engine:It was hanging there the wh It was hanging there the whole time?!
+   75.43s x905    up 5.0/5.0 s read    lesson:climbdown:0                 Slide your thumb down to climb down.
+   81.23s x655    up 4.0/4.0 s read    engine:So dark. Follow the firefli So dark. Follow the fireflies.
+   90.83s x3308   up 7.5/7.5 s read    story:L                            I can still hear it humming. It's being very patient with us
+  106.23s x7506   up 1.4/4.5 s cleared lesson:rope:1                      Slide your thumb to creep along.
+  112.13s x8300   up 7.5/7.5 s read    engine:That's the big knot! We wer That's the big knot! We were down there! ...We are very high
+  125.83s x9496   up 2.8/5.5 s cut     lesson:checkpoint:0                A flag! Fall, and you start again here.
+  128.83s x10108  up 7.1/7.0 s read    engine:That's our dead end. I hate That's our dead end. I hate it from up here too.
+  142.83s x12914  up 4.5/4.5 s read    engine:It's a river. A glowing riv It's a river. A glowing river.
+  148.13s x14378  up 7.5/7.5 s read    engine:Okay, I take back some of w Okay, I take back some of what I said about the dark.
+  156.43s x14715  up end/4.0 s -       engine:We just weren't listening y We just weren't listening yet.
+  BAR PASS
+linesPage: 6 runs, 4 with a fault

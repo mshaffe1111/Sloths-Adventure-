@@ -9,9 +9,9 @@
      lesson foe #1: 15.8s x3436 > foe +231/--  =>  14.2s x3244 > foe +157/--
      tip engine:Off he glides, not a scratch, just very offended! #1: 21.6s x4236 > foe +1785/--  =>  34.3s x6430 > foe +231/--
 == 1-9: 2 run(s) moved
-  1-9 adult normal 1: 4 lines | shrine 145.3s h3 l0 r0 -> shrine 145.3s h3 l0 r0
+  1-9 adult normal 1: 2 lines | shrine 145.3s h3 l0 r0 -> shrine 145.3s h3 l0 r0
      lesson tough #1: 23.2s x5283 > foe +649/-370  =>  21.8s x5002 > foe +930/-73
-     tip lesson:climb:1 #1: 56s x12105 > foe +1288/-1949  =>  NOT SAID
+     lesson eagle #1: 111s x22936 < foe +3262/-216  =>  110.6s x22992 > foe +117/-3318
   1-9 kid easy 1: 1 lines | shrine 147.7s h1 l0 r0 -> shrine 147.7s h1 l0 r0
      lesson tough #1: 22.8s x5295 < foe +418/-608  =>  21.2s x4996 > foe +907/-67
 == 2-5: 1 run(s) moved
@@ -55,10 +55,7 @@
   7-1 child normal 1: 2 lines | shrine 532.6s h1 l12 r0 -> shrine 532.6s h1 l12 r0
      lesson heart #1: 507.4s x32698 > foe +-/-274  =>  506.4s x32604 > foe +-/-180
      tip lesson:heart:0 #1: 507.4s x32706 > foe +-/-282  =>  506.4s x32606 < foe +182/--
-== 7-2: 2 run(s) moved
-  7-2 child normal 1: 2 lines | shrine 569s h17 l3 r5 -> shrine 569s h17 l3 r5
-     tip lesson:climb:1 #1: 2.6s x480 > foe +-/--  =>  4.8s x650 > foe +-/--
-     tip lesson:climb:0 #1: NOT SAID  =>  2.6s x480 > foe +-/--
+== 7-2: 1 run(s) moved
   7-2 kid easy 1: 1 lines | shrine 211s h7 l0 r4 -> shrine 211s h7 l0 r4
      lesson eagle #1: 53.4s x1550 < foe +-/--  =>  52.8s x1571 < foe +57/--
 == 7-5: 2 run(s) moved
@@ -129,9 +126,8 @@
   9-3 adult normal 1: 19 lines | shrine 175.5s h25 l10 r2 -> shrine 175.5s h25 l10 r2
      lesson foe #1: 14.6s x2786 < foe +-/-218  =>  11.8s x2776 < foe +-/-141
      tip lesson:swing:0 #1: 14.6s x2786 < foe +-/-218  =>  12.7s x2792 < foe +-/-184
-  9-3 kid easy 1: 3 lines | shrine 159.1s h2 l5 r3 -> shrine 159.1s h2 l5 r3
-     tip lesson:swing:1 #1: 12.3s x2807 < foe +-/-218  =>  NOT SAID
-     tip lesson:swing:0 #1: NOT SAID  =>  12.3s x2807 < foe +-/-218
+  9-3 kid easy 1: 1 lines | shrine 159.1s h2 l5 r3 -> shrine 159.1s h2 l5 r3
+     lesson power #1: 49s x6918 > foe +14061/-240  =>  48s x6642 > foe +14262/-174
 == 9-4: 1 run(s) moved
   9-4 child normal 1: 1 lines | shrine 322.9s h12 l4 r0 -> shrine 322.9s h12 l4 r0
      lesson foe #1: 42.6s x4510 > foe +1541/-201  =>  39.6s x4292 > foe +37/-1968
@@ -153,10 +149,7 @@
   9-6 kid easy 1: 5 lines | sealed door 107.3s h12 l0 r0 -> sealed door 107.3s h12 l0 r0
      lesson tough #1: 27.2s x6169 > foe +575/-196  =>  24.2s x5749 > foe +93/-163
      tip lesson:swing:0 #2: 41.6s x9594 > foe +1151/-2681  =>  41s x9529 > foe +1254/-2652
-== 9-8: 2 run(s) moved
-  9-8 child normal 1: 8 lines | shrine 292.1s h17 l2 r0 -> shrine 292.1s h17 l2 r0
-     tip lesson:climb:1 #1: 40.3s x4758 > foe +433/--  =>  NOT SAID
-     tip lesson:climb:0 #1: NOT SAID  =>  40.3s x4758 > foe +433/--
+== 9-8: 1 run(s) moved
   9-8 kid easy 1: 17 lines | shrine 190.8s h11 l3 r3 -> shrine 190.8s h11 l3 r3
      lesson foe #1: 12.8s x1896 > foe +8071/--  =>  11s x1643 < foe +-/-49
      lesson climb #1: 56.8s x1834 > foe +1983/--  =>  17s x1880 > foe +8172/--
@@ -181,10 +174,6 @@
      lesson eagle #1: 46.2s x5465 > foe +4259/-262  =>  44.6s x5023 > foe +4846/--
   10-3 child normal 1: 1 lines | shrine 350.8s h20 l3 r0 -> shrine 350.8s h20 l3 r0
      lesson bounce #1: 108.2s x10271 > foe +15809/-227  =>  106.8s x10229 > foe +15965/-184
-== 10-4: 1 run(s) moved
-  10-4 child normal 1: 6 lines | shrine 936.9s h29 l5 r10 -> shrine 936.9s h29 l5 r10
-     tip lesson:climb:1 #1: 76s x852 > foe +-/--  =>  89s x2049 > foe +-/--
-     tip lesson:climb:0 #1: NOT SAID  =>  76s x852 > foe +-/--
 == 10-5: 2 run(s) moved
   10-5 adult normal 1: 7 lines | shrine 326.8s h12 l2 r9 -> shrine 326.8s h12 l2 r9
      lesson foe #1: 51.4s x1768 > foe +-/--  =>  50.6s x1759 > foe +-/-123
@@ -204,13 +193,10 @@
      tip lesson:foe:0 #1: 25.4s x2596 > foe +5594/-210  =>  23.4s x2466 > foe +5614/-181
   10-7 kid easy 1: 1 lines | sealed door 124s h11 l3 r1 -> sealed door 124s h11 l3 r1
      lesson eagle #1: 22.6s x3456 > foe +4629/-1326  =>  20.8s x3061 < foe +118/-5148
-== 10-8: 2 run(s) moved
+== 10-8: 1 run(s) moved
   10-8 adult normal 1: 3 lines | shrine 291s h20 l4 r7 -> shrine 291s h20 l4 r7
      lesson foe #1: 21.4s x2141 < foe +-/--  =>  20s x2528 < foe +-/-99
      lesson tough #1: 111s x1548 < foe +195/--  =>  107.4s x1563 < foe +262/-88
-  10-8 child normal 1: 3 lines | time 1200s h14 l2 r23 -> time 1200s h14 l2 r23
-     tip lesson:climb:1 #1: 2.6s x480 > foe +-/--  =>  4.8s x650 > foe +-/--
-     tip lesson:climb:0 #1: NOT SAID  =>  2.6s x480 > foe +-/--
 == 10-9: 3 run(s) moved
   10-9 adult normal 1: 1 lines | sealed door 158.3s h13 l3 r1 -> sealed door 158.3s h13 l3 r1
      lesson foe #1: 6.8s x1989 > foe +106/-78  =>  6.2s x1834 > foe +98/--
@@ -219,6 +205,6 @@
   10-9 kid easy 1: 5 lines | sealed door 137.7s h14 l0 r1 -> sealed door 137.7s h14 l0 r1
      lesson foe #1: 9.2s x2493 > foe +1816/-202  =>  6.2s x1834 > foe +98/--
      lesson gap #1: 27s x6690 > foe +458/-2441  =>  13s x3543 > foe +741/-1249
-runs 183, the same in every line and result 113, moved 70 on 37 stages: 1-3 1-9 2-5 3-9 5-6 5-8 6-5 6-7 6-9 7-1 7-2 7-5 7-8 7-9 8-3 8-5 8-6 8-7 8-8 8-9 9-1 9-2 9-3 9-4 9-5 9-6 9-8 9-9 10-1 10-2 10-3 10-4 10-5 10-6 10-7 10-8 10-9
+runs 183, the same in every line and result 117, moved 66 on 36 stages: 1-3 1-9 2-5 3-9 5-6 5-8 6-5 6-7 6-9 7-1 7-2 7-5 7-8 7-9 8-3 8-5 8-6 8-7 8-8 8-9 9-1 9-2 9-3 9-4 9-5 9-6 9-8 9-9 10-1 10-2 10-3 10-5 10-6 10-7 10-8 10-9
 A {"hits":1427,"lives":483,"rescues":348,"shrine":141} B {"hits":1420,"lives":482,"rescues":348,"shrine":141}
 seconds on B's own frames {"left":9738,"play":53326,"tipNewOnly":66,"tipOldOnly":103,"tipNewOnlyLeft":66,"tipOldOnlyLeft":103,"cardOldOnly":279,"cardNewOnly":369}

@@ -1,0 +1,251 @@
+3-2 adult normal upright frame 33.34: shrine 147.9 s, 4222 steps in 4531 frames, wall 20 s, lives 0 hits 0 rescues 0, page errors 0
+       5s x140    not seen cut     lesson:fruit:0                     Run through petals to pick them up.
+     5.2s x176    up 2.2/5.5 s tapped  engine:Jump up, grab a root, and c Jump up, grab a root, and creep along!
+    8.63s x1125   up 4.7/5.5 s cap     lesson:rope:0                      Flick up by the post to grab on.
+   14.53s x2719   up 5.0/5.0 s done    lesson:gap:0                       Flick up to hop up or over.
+   20.73s x3392   up 1.4/5.5 s cut     engine:Too dark? Stand still. The  Too dark? Stand still. The glowworms will wake.
+   22.77s x3609   up 2.0/6.0 s cut     engine:Her note! Too dark for me.  Her note! Too dark for me. You read it.
+    25.4s x4166   up 6.0/6.0 s read    engine:Prowlers on the floor! Hold Prowlers on the floor! Hold still, they lose you!
+   32.63s x5176   up 4.8/5.0 s cap     lesson:foe:0                       Tap to punch it when it's close.
+   39.37s x5748   up 6.0/6.0 s read    engine:Her note! Too dark for me.  Her note! Too dark for me. You read it.
+   46.67s x6691   up 5.5/5.5 s read    lesson:checkpoint:0                A flag! Fall, and you start again here.
+   53.47s x7784   up 6.0/6.0 s read    story:L                            Can't see you. Stay where I can hear you.
+   76.97s x11383  up 6.0/6.0 s read    engine:Mind the glow! In the light Mind the glow! In the light, they see you.
+   140.6s x16078  up 4.6/5.0 s cleared lesson:shrine:0                    Reach the shrine to finish the stage.
+  BAR FAIL: 2 TIMES engine:Her note! Too dark for me. You read it. (x3783 up 2.0 s cut, x5802 up 6.0 s read)
+3-3 adult normal upright frame 33.34: shrine 182 s, 5247 steps in 5458 frames, wall 19 s, lives 0 hits 0 rescues 0, page errors 0
+       5s x250    up 2.3/5.5 s tapped  engine:Too dark? Stand still. The  Too dark? Stand still. The glowworms will wake.
+   11.97s x2156   up 6.5/6.5 s read    engine:When it walks, we walk. Whe When it walks, we walk. When it stops, we freeze.
+   19.67s x2910   up 12.1/5.0 s read    engine:I'm not hiding. I'm keeping I'm not hiding. I'm keeping you warm.
+    69.4s x5955   not seen cut     lesson:checkpoint:0                A flag! Fall, and you start again here.
+   69.43s x5964   up 5.5/5.5 s read    engine:It's bigger with my eyes op It's bigger with my eyes open. I checked.
+   76.23s x6408   up 5.5/5.5 s read    lesson:checkpoint:0                A flag! Fall, and you start again here.
+    97.1s x7622   up 4.4/7.5 s cut     story:L                            Dot pats her pouch again. She does that whenever it gets dar
+  104.67s x7990   up 10.3/7.5 s read    story:L                            Dot pats her pouch again. She does that whenever it gets dar
+  137.37s x12432  up 18.0/6.0 s read    engine:It's packed solid. We'd nee It's packed solid. We'd need something really, really heavy.
+  169.17s x13499  up 6.0/6.0 s read    engine:Pokey... it's a sloth. A re Pokey... it's a sloth. A really, really big sloth.
+  176.37s x14187  up 4.5/4.5 s read    engine:Standing still runs in the  Standing still runs in the family.
+  BAR FAIL: 2 TIMES story:L (x7632 up 4.4 s cut, x7990 up 10.3 s read)
+3-4 adult normal upright frame 33.34: shrine 157.4 s, 4563 steps in 10402 frames, wall 21 s, lives 0 hits 0 rescues 0, page errors 0
+     4.5s x150    up 0.6/4.0 s cut     engine:So dark. Follow the firefli So dark. Follow the fireflies.
+    5.77s x481    up 2.1/5.0 s tapped  engine:Ooh. They hum when you bump Ooh. They hum when you bump them.
+     9.2s x1430   up 1.5/5.0 s cut     lesson:gap:0                       Flick up to hop up or over.
+    11.3s x1727   up 7.4/5.0 s read    engine:Stand still. They'll show y Stand still. They'll show you the tune.
+   39.83s x5258   up 4.5/4.5 s read    engine:Lit ones hold. Dim ones don Lit ones hold. Dim ones don't.
+    47.4s x6564   up 4.5/4.5 s read    lesson:moving:0                    Flick up when it swings close.
+    68.6s x9633   up 2.0/5.5 s done    lesson:climb:0                     Flick up into the trunk to grab it.
+    71.9s x9674   up 4.0/4.5 s cut     lesson:climb:1                     Slide your thumb up to climb.
+    76.5s x9948   up 5.0/5.0 s read    engine:Drips! Wait for the plop, t Drips! Wait for the plop, then go.
+    82.8s x11689  up 1.9/4.5 s cap     lesson:climb:1                     Slide your thumb up to climb.
+    88.4s x13237  up 1.0/5.5 s done    lesson:rope:0                      Flick up by the post to grab on.
+    90.7s x13643  up 4.5/4.5 s read    lesson:rope:1                      Slide your thumb to creep along.
+   101.6s x14569  up 3.3/5.5 s done    lesson:swing:0                     Flick up into the vine to grab it.
+  106.13s x14989  up 5.5/5.5 s done    lesson:swing:1                     Flick up as you swing forward to leap.
+  112.93s x16558  up 5.5/5.5 s read    lesson:checkpoint:0                A flag! Fall, and you start again here.
+  119.73s x17136  up 7.1/7.0 s read    story:L                            He thanks the glowworm. It glows brighter and pretends it di
+  141.27s x20440  up 5.0/5.0 s read    engine:They were humming it the wh They were humming it the whole time.
+   147.2s x21904  up 4.0/4.0 s read    engine:I didn't hurry once.        I didn't hurry once.
+  152.63s x23405  up 5.5/5.5 s read    engine:That was YOU? I thought it  That was YOU? I thought it was them.
+  BAR PASS
+3-5 adult normal upright frame 33.34: shrine 249.1 s, 7257 steps in 7469 frames, wall 65 s, lives 0 hits 0 rescues 0, page errors 0
+       5s x160    up 3.7/5.5 s tapped  engine:Too dark? Stand still. The  Too dark? Stand still. The glowworms will wake.
+   13.73s x2554   up 4.5/5.5 s cut     engine:eng.fern.near               Slide down beside the fern to search it.
+    18.8s x3954   up 7.5/7.5 s read    engine:Nope. I'll be right here. I Nope. I'll be right here. In the light. Where the light is.
+    27.5s x6358   up 2.1/5.5 s cut     lesson:checkpoint:0                A flag! Fall, and you start again here.
+    30.2s x7104   not seen cut     lesson:rope:0                      Flick up by the post to grab on.
+   30.73s x7251   up 4.0/4.0 s read    engine:In the moss! Hold still!    In the moss! Hold still!
+   46.53s x10503  up 12.0/4.0 s read    engine:Don't. Move.                Don't. Move.
+      96s x13078  up 5.0/5.0 s read    lesson:foe:0                       Tap to punch it when it's close.
+   105.9s x14355  up 6.0/6.0 s read    engine:It stops at the light! ...C It stops at the light! ...Can we live here?
+  114.43s x16713  up 13.9/6.5 s read    engine:It goes where the noise goe It goes where the noise goes. So give it one.
+  231.17s x24407  up 6.0/6.0 s read    engine:It's going back to sleep. G It's going back to sleep. Grandma was nearly right.
+  242.93s x27658  up 5.5/5.5 s read    engine:Nearly right is a terrible  Nearly right is a terrible kind of right.
+  BAR FAIL: THE STAGE'S WAYSIDE LINE NOT SAID "I used to be good at quiet. In here, qui"
+3-6 adult normal upright frame 33.34: shrine 156.5 s, 4487 steps in 4692 frames, wall 21 s, lives 0 hits 0 rescues 0, page errors 0
+     5.2s x316    up 1.0/5.0 s cleared lesson:fruit:0                     Run through petals to pick them up.
+   10.23s x1706   up 4.0/4.0 s read    engine:I'm holding the light.      I'm holding the light.
+   15.43s x2999   up 6.0/6.0 s read    engine:Not because I'm brave. Beca Not because I'm brave. Because then I can see.
+   28.63s x5902   up 4.0/4.0 s read    engine:It's a door.                It's a door.
+    33.3s x7192   up 1.5/7.0 s cut     engine:A fern AND a door? Ferns ar A fern AND a door? Ferns are worse than I thought.
+   35.47s x7476   up 1.5/5.0 s done    lesson:gap:0                       Flick up to hop up or over.
+    39.8s x8376   not seen cut     lesson:climb:1                     Slide your thumb up to climb.
+   39.83s x8376   up 7.0/7.0 s read    engine:A fern AND a door? Ferns ar A fern AND a door? Ferns are worse than I thought.
+   48.13s x10565  up 4.0/4.0 s read    engine:So dark. Follow the firefli So dark. Follow the fireflies.
+   58.13s x12906  up 5.5/5.5 s read    engine:That was just dew. Dew is a That was just dew. Dew is a liar.
+   64.93s x14590  up 5.0/5.0 s read    engine:Hold it steady. I'll do the Hold it steady. I'll do the crouching.
+   74.93s x17354  up 7.0/7.0 s read    story:L                            Grandma rang a bell when somebody was coming home. Mostly me
+    99.4s x23750  up 1.0/5.5 s done    lesson:rope:0                      Flick up by the post to grab on.
+   101.7s x24157  up 7.1/4.5 s read    lesson:rope:1                      Slide your thumb to creep along.
+  113.07s x25524  up 5.0/5.0 s read    lesson:crumble:0                   Shaky branches drop. Don't stop on them!
+  119.37s x26936  up 5.5/5.5 s read    lesson:checkpoint:0                A flag! Fall, and you start again here.
+     151s x33751  up 7.5/7.5 s read    engine:Some! Of... however many. I Some! Of... however many. I didn't count. I was busy being f
+  BAR FAIL: 2 TIMES engine:A fern AND a door? Ferns are worse than I thought. (x7366 up 1.5 s cut, x8503 up 7.0 s read)
+3-7 adult normal upright frame 33.34: shrine 154 s, 4373 steps in 4617 frames, wall 20 s, lives 0 hits 0 rescues 0, page errors 0
+     4.5s x8650   up 1.5/7.0 s tapped  engine:Do you hear humming? I don' Do you hear humming? I don't like humming I can't see.
+    15.6s x7094   up 5.0/5.0 s done    lesson:gap:0                       Flick up to hop up or over.
+    25.8s x6102   up 1.0/5.5 s done    lesson:rope:0                      Flick up by the post to grab on.
+      28s x5848   up 6.3/4.5 s cleared lesson:rope:1                      Slide your thumb to creep along.
+   58.03s x3025   up 6.0/5.5 s read    lesson:checkpoint:0                A flag! Fall, and you start again here.
+   72.37s x1699   up 5.0/5.0 s cut     engine:It was hanging there the wh It was hanging there the whole time?!
+   78.03s x951    up 1.5/5.5 s done    lesson:climb:0                     Flick up into the trunk to grab it.
+   80.83s x500    up 3.6/4.5 s cap     lesson:climb:1                     Slide your thumb up to climb.
+   91.73s x3296   up 7.5/7.5 s read    story:L                            I can still hear it humming. It's being very patient with us
+     108s x7791   up 4.4/5.0 s cut     lesson:climbdown:0                 Slide your thumb down to climb down.
+  113.03s x8302   up 7.5/7.5 s read    engine:That's the big knot! We wer That's the big knot! We were down there! ...We are very high
+   129.8s x10102  up 7.0/7.0 s read    engine:That's our dead end. I hate That's our dead end. I hate it from up here too.
+     144s x12908  up 4.5/4.5 s read    engine:It's a river. A glowing riv It's a river. A glowing river.
+   149.7s x14483  up 7.5/7.5 s read    engine:Okay, I take back some of w Okay, I take back some of what I said about the dark.
+   158.4s x14715  up end/4.0 s -       engine:We just weren't listening y We just weren't listening yet.
+  BAR PASS
+3-8 adult normal upright frame 33.34: shrine 158.8 s, 4466 steps in 4763 frames, wall 25 s, lives 0 hits 0 rescues 0, page errors 0
+     4.5s x160    up 0.5/5.0 s cut     lesson:fruit:0                     Run through petals to pick them up.
+    5.67s x463    up 1.5/7.5 s tapped  engine:Who turned the threads off? Who turned the threads off? Not me. I want that on record.
+     8.8s x1218   up 5.5/5.5 s read    engine:Ooh, warm! Put it down. Let Ooh, warm! Put it down. Let it look.
+    15.5s x2452   up 5.5/5.5 s read    engine:Heavy enough to hold a door Heavy enough to hold a door. Unlike me.
+    22.2s x3129   up 5.0/5.0 s read    engine:Throw it up! It knows the w Throw it up! It knows the way.
+    28.4s x3912   up 6.0/6.0 s read    engine:Toss it over first. Then we Toss it over first. Then we follow the light.
+   35.67s x4958   up 5.5/5.5 s read    lesson:checkpoint:0                A flag! Fall, and you start again here.
+    73.9s x9732   up 5.5/5.5 s read    engine:eng.fern.near               Slide down beside the fern to search it.
+   81.97s x10862  up 10.1/4.0 s read    engine:Did... the dark just blink? Did... the dark just blink?
+  109.53s x13350  up 6.5/6.5 s read    engine:Throw it up, follow it up.  Throw it up, follow it up. That's the whole trick?
+  117.33s x13633  up 12.0/4.0 s read    engine:It always was.              It always was.
+     151s x16243  up 0.9/5.0 s cut     lesson:shrine:0                    Reach the shrine to finish the stage.
+  152.47s x16649  up end/6.0 s -       engine:Every light I throw is some Every light I throw is somewhere I can stand.
+  BAR FAIL: THE STAGE'S WAYSIDE LINE NOT SAID "It goes the speed it goes. So do I."
+3-9 adult normal upright frame 33.34: shrine 183.1 s, 5247 steps in 5700 frames, wall 23 s, lives 0 hits 1 rescues 0, page errors 0
+    5.47s x408    up 2.4/4.0 s tapped  engine:Everybody's going the other Everybody's going the other way.
+    9.07s x1403   up 4.0/4.0 s read    engine:More room for us.           More room for us.
+    13.7s x2683   up 1.6/5.5 s cut     lesson:checkpoint:0                A flag! Fall, and you start again here.
+   15.93s x3300   up 3.3/7.0 s cleared engine:That bat's all on its own.  That bat's all on its own. I think it wants company.
+    19.8s x3805   up 3.6/4.0 s cleared engine:Look! It's copying you.     Look! It's copying you.
+   54.37s x7690   up 8.7/4.0 s read    engine:Sleepy spores puff out here Sleepy spores puff out here.
+    77.6s x10376  up 6.1/5.0 s done    lesson:foe:0                       Tap to punch it when it's close.
+    87.4s x11253  up 4.5/4.5 s read    engine:Can we hurry? Just a little Can we hurry? Just a little?
+    93.2s x12273  up 5.0/5.0 s read    engine:They're hurrying enough for They're hurrying enough for all of us.
+  100.57s x14309  up 6.5/6.5 s cut     engine:It's scared of us. Let's sh It's scared of us. Let's show it we're not scary.
+  107.73s x14776  up 1.5/5.5 s done    lesson:climb:0                     Flick up into the trunk to grab it.
+   111.8s x14712  up 5.5/5.0 s read    lesson:climbdown:0                 Slide your thumb down to climb down.
+   119.4s x14483  up 12.0/5.0 s cap     lesson:gap:0                       Flick up to hop up or over.
+  133.63s x14786  up 6.2/5.0 s read    engine:Pokey. He's wearing one. He Pokey. He's wearing one. He's only little.
+  142.53s x15958  up 4.5/4.5 s read    engine:Meeca said be kind to them. Meeca said be kind to them.
+  151.03s x18307  up 4.0/4.0 s cut     engine:They came back. For us!     They came back. For us!
+  155.63s x18495  up 1.0/5.5 s done    lesson:rope:0                      Flick up by the post to grab on.
+  157.83s x18785  up 3.1/4.5 s cleared lesson:rope:1                      Slide your thumb to creep along.
+  162.17s x19239  up 5.5/5.5 s read    story:L                            Slow is how I notice who needs me.
+  172.77s x21605  up 5.0/5.0 s read    engine:They're all running from wh They're all running from where we're going.
+  178.97s x23287  up end/4.0 s -       engine:Then somebody should go.    Then somebody should go.
+  NOTE engine:That bat's all on its own. I think it wants company. went with its moment (up 3.3 s of 7.0)
+  NOTE engine:Look! It's copying you. went with its moment (up 3.6 s of 4.0)
+  BAR PASS
+4-1 adult normal upright frame 33.34: shrine 123.8 s, 4805 steps in 5212 frames, wall 23 s, lives 0 hits 1 rescues 0, page errors 0
+     5.2s x396    up 1.2/5.5 s cut     lesson:climb:0                     Flick up into the trunk to grab it.
+       7s x536    up 2.1/6.5 s tapped  engine:say.4-1.rock                Grit falling means a rock's coming. Under the ledge, quick!
+   10.27s x1133   up 1.9/4.5 s cap     lesson:climb:1                     Slide your thumb up to climb.
+    33.6s x5268   up 5.6/5.0 s done    lesson:gap:0                       Flick up to hop up or over.
+    65.2s x10038  up 5.5/5.5 s read    lesson:checkpoint:0                A flag! Fall, and you start again here.
+    89.2s x15184  up 5.0/5.0 s read    lesson:crumble:0                   Shaky branches drop. Don't stop on them!
+   120.6s x21302  up 2.1/5.0 s cleared lesson:shrine:0                    Reach the shrine to finish the stage.
+  BAR PASS
+4-2 adult normal upright frame 33.34: shrine 148.2 s, 4740 steps in 5181 frames, wall 20 s, lives 0 hits 0 rescues 0, page errors 0
+    4.93s x1251   up 8.1/5.5 s read    engine:hint.4-2.leaf               Flick up, keep your thumb on the glass.
+   14.23s x3820   up 3.4/4.0 s tapped  engine:I've got you.               I've got you.
+   18.83s x5069   up 1.0/5.5 s cut     engine:Gusts blow on a beat. Watch Gusts blow on a beat. Watch the leaves.
+    20.4s x5502   up 6.0/6.0 s read    engine:hint.4-2.gust               Hear the chimes? A gust is coming. Ride it!
+    28.2s x7746   up 5.0/5.0 s read    lesson:gap:0                       Flick up to hop up or over.
+   34.43s x9472   up 5.0/5.0 s read    lesson:climbdown:0                 Slide your thumb down to climb down.
+   40.73s x11258  up 7.0/7.0 s read    story:L                            The leaf is bigger than he is. He stepped off anyway.
+    50.8s x14080  up 1.5/5.5 s done    lesson:climb:0                     Flick up into the trunk to grab it.
+    53.6s x14022  up 2.0/4.5 s cap     lesson:climb:1                     Slide your thumb up to climb.
+    73.5s x8797   up 7.5/7.5 s read    engine:hint.4-2.warm               Warm air off the spray! Glide into it and up you go.
+    82.3s x6365   up 5.5/5.5 s read    lesson:checkpoint:0                A flag! Fall, and you start again here.
+     146s x14707  up 1.6/5.0 s cleared lesson:shrine:0                    Reach the shrine to finish the stage.
+  BAR PASS
+4-3 adult normal upright frame 33.34: shrine 149.9 s, 4483 steps in 4844 frames, wall 18 s, lives 0 hits 0 rescues 0, page errors 0
+     4.5s x200    up 1.0/5.0 s cut     lesson:fruit:0                     Run through petals to pick them up.
+     6.1s x623    up 2.1/6.5 s tapped  engine:say.4-3.fern                A curled fern! Ferns open for a sloth who waits.
+    9.43s x1034   up 5.0/5.0 s read    lesson:gap:0                       Flick up to hop up or over.
+   15.63s x2019   up 6.5/6.5 s read    engine:When the chimes ring, a gus When the chimes ring, a gust is coming. Hold tight!
+   23.33s x3840   up 5.6/5.0 s read    lesson:climbdown:0                 Slide your thumb down to climb down.
+    35.2s x4785   up 2.6/5.5 s cap     lesson:climb:0                     Flick up into the trunk to grab it.
+   57.33s x7408   up 6.0/6.0 s read    engine:say.4-3.mist                Thick mist! Maybe it settles for sloths who wait.
+   77.97s x10919  up 19.2/18.5 s read    engine:Pokey, the soldiers keep as Pokey, the soldiers keep asking how to open the flower. It's
+  104.17s x14536  up 5.0/5.0 s read    lesson:crumble:0                   Shaky branches drop. Don't stop on them!
+  116.17s x15556  up 6.5/6.5 s read    story:L                            Don't look at my tail. Molting season. A real season.
+  137.47s x19089  up 2.9/5.5 s cut     engine:Gusts blow on a beat. Watch Gusts blow on a beat. Watch the leaves.
+     141s x19993  up 1.5/5.0 s cut     lesson:shrine:0                    Reach the shrine to finish the stage.
+   143.1s x20574  up 4.0/6.5 s cleared engine:A Heartbloom! And it's sitt A Heartbloom! And it's sitting right on the shrine door.
+  BAR PASS
+4-4 adult normal upright frame 33.34: shrine 155.3 s, 4473 steps in 4728 frames, wall 16 s, lives 0 hits 0 rescues 0, page errors 0
+       7s x673    not seen cut     lesson:rope:0                      Flick up by the post to grab on.
+    7.33s x765    up 3.7/6.0 s tapped  engine:say.4-4.ropes               Soldiers' ropes! Grab on. Tap once to let go.
+    12.4s x1759   up 1.5/5.5 s done    lesson:swing:0                     Flick up into the vine to grab it.
+   15.23s x2401   up 2.6/5.5 s cut     lesson:swing:1                     Flick up as you swing forward to leap.
+    18.4s x3042   up 1.5/5.0 s done    lesson:gap:0                       Flick up to hop up or over.
+    21.1s x3366   up 7.7/5.5 s cut     lesson:swing:1                     Flick up as you swing forward to leap.
+   29.37s x4390   up 6.5/6.5 s read    engine:When the chimes ring, a gus When the chimes ring, a gust is coming. Hold tight!
+   37.13s x5360   up 8.2/5.5 s cut     lesson:swing:1                     Flick up as you swing forward to leap.
+   45.97s x6477   up 6.0/6.0 s read    engine:say.4-4.horn                Hear a horn? Hang still till the rope settles.
+   53.83s x7431   up 5.0/5.0 s read    engine:Somebody's on the other end Somebody's on the other end of that.
+   60.13s x8330   up 5.5/5.5 s read    lesson:checkpoint:0                A flag! Fall, and you start again here.
+   151.4s x20265  up 2.1/5.0 s cleared lesson:shrine:0                    Reach the shrine to finish the stage.
+  BAR PASS
+4-5 adult normal upright frame 33.34: shrine 169.2 s, 5050 steps in 9956 frames, wall 18 s, lives 0 hits 0 rescues 0, page errors 0
+       5s x200    up 1.0/5.0 s cleared lesson:fruit:0                     Run through petals to pick them up.
+     7.3s x816    up 6.5/6.5 s read    engine:say.4-5.net                 A net! Climb it any way: up, down or across.
+   15.03s x2137   up 3.0/5.0 s cut     lesson:gap:0                       Flick up to hop up or over.
+   18.67s x2643   up 5.5/5.5 s read    engine:Hang still under the knot.  Hang still under the knot. I'll untie it.
+   25.27s x2993   up 12.0/5.0 s cap     lesson:gap:0                       Flick up to hop up or over.
+   49.87s x5906   up 6.0/6.0 s read    engine:say.4-5.scout               I'll sit on the next hold. Follow me up!
+   57.17s x6898   up 3.7/5.5 s cut     lesson:checkpoint:0                A flag! Fall, and you start again here.
+   60.93s x7403   up 7.5/7.5 s read    engine:say.4-5.slit                Too tight for me! Hang still by the tear and hold it.
+   69.73s x8344   up 5.5/5.5 s read    lesson:checkpoint:0                A flag! Fall, and you start again here.
+   80.93s x9968   up 6.5/6.5 s read    engine:say.4-5.rocks               Rocks! Wait till they stop, then hang still. I'll go.
+    92.7s x10744  up 4.0/4.0 s read    engine:w4.chime                    Chimes! Wind's coming.
+  108.93s x12140  up 8.2/7.5 s read    story:L                            The mist got in the notes. Meeca's last one is mostly weathe
+  118.37s x12969  up 4.0/4.0 s read    engine:Hold still.                 Hold still.
+  123.07s x13180  up 6.0/6.0 s read    engine:I AM holding still. This is I AM holding still. This is me holding still.
+  162.43s x16552  up 3.8/5.0 s cleared lesson:shrine:0                    Reach the shrine to finish the stage.
+  BAR PASS
+4-6 adult normal upright frame 33.34: shrine 136.8 s, 4075 steps in 4294 frames, wall 19 s, lives 0 hits 0 rescues 0, page errors 0
+     5.6s x346    up 1.0/5.0 s cleared lesson:fruit:0                     Run through petals to pick them up.
+    10.5s x1701   up 6.2/6.5 s cleared engine:say.4-6.ride                When she dives, jump into her wind and hold on!
+    17.9s x2491   up 1.7/5.5 s cut     lesson:climb:0                     Flick up into the trunk to grab it.
+   20.17s x3118   up 6.5/6.5 s read    engine:say.4-6.line                See the line in the mist? Get out of it!
+   27.87s x5032   up 7.4/5.5 s cap     lesson:climb:0                     Flick up into the trunk to grab it.
+    57.9s x9188   up 8.0/5.5 s read    lesson:checkpoint:0                A flag! Fall, and you start again here.
+    71.7s x11366  up 5.5/5.5 s read    engine:Gusts blow on a beat. Watch Gusts blow on a beat. Watch the leaves.
+    78.5s x12175  up 4.0/4.0 s read    engine:w4.chime                    Chimes! Wind's coming.
+    83.8s x13213  up 8.3/7.5 s read    story:L                            Dot's flying low. I pretend I haven't noticed. She pretends 
+   103.5s x16300  up 13.6/6.5 s cleared engine:say.4-6.drop                Let go early to drop out of her next dive.
+   130.2s x18902  up 5.0/5.0 s read    engine:She's gone. Okay. I can bre She's gone. Okay. I can breathe again.
+  NOTE engine:say.4-6.ride went with its moment (up 6.2 s of 6.5)
+  BAR PASS
+4-7 adult normal upright frame 33.34: shrine 154.3 s, 4529 steps in 4977 frames, wall 19 s, lives 0 hits 0 rescues 0, page errors 0
+     4.5s x200    up 1.0/5.0 s cleared lesson:fruit:0                     Run through petals to pick them up.
+     6.8s x817    up 2.4/5.0 s cut     lesson:gap:0                       Flick up to hop up or over.
+    9.87s x2087   up 6.0/6.0 s read    engine:say.4-7.moss                On wet moss you slide. You can still jump!
+    34.2s x13006  up 5.5/5.5 s read    engine:say.4-7.roads               Jump at the edge for the high road!
+   54.57s x20008  up 5.0/5.0 s read    engine:say.4-7.rock                A shadow means a rock. Jump it!
+   60.87s x22527  up 5.5/5.5 s read    lesson:checkpoint:0                A flag! Fall, and you start again here.
+      69s x25505  up 7.5/7.5 s read    engine:say.4-7.warm                Warm air off the falls! Open your leaf and ride it up.
+      82s x31576  up 4.5/4.5 s done    lesson:climb:1                     Slide your thumb up to climb.
+    87.9s x31735  up 7.5/7.5 s read    story:L                            Dot turns her bare patch away so it won't show. It shows.
+     146s x48726  up 2.8/5.0 s cleared lesson:shrine:0                    Reach the shrine to finish the stage.
+  BAR PASS
+4-8 adult normal upright frame 33.34: shrine 144.7 s, 4237 steps in 4578 frames, wall 19 s, lives 0 hits 1 rescues 0, page errors 0
+     4.5s x160    up 0.9/5.0 s cut     lesson:fruit:0                     Run through petals to pick them up.
+    6.03s x564    up 1.5/6.0 s tapped  engine:say.4-8.rocks               Rocks again! Wait under the ledge till they fall.
+      15s x3042   not seen cut     lesson:gap:0                       Flick up to hop up or over.
+   15.47s x3171   up 5.9/5.5 s read    engine:w4.keeper                   It's watching its stair. Knock some fruit down!
+   22.57s x4103   up 4.0/4.0 s read    engine:say.4-8.collar              That collar. That's his.
+   27.77s x5146   up 3.9/4.0 s cut     engine:w4.chime                    Chimes! Wind's coming.
+   32.27s x6380   up 19.2/6.0 s read    engine:w4.guard                    It won't let you pass. Wait for the wind.
+   52.73s x8963   up 7.5/7.5 s read    story:H                            Pokey! Oh, you're up, you're up, good, my heart does a thing
+   61.53s x9895   up 6.9/5.5 s read    lesson:checkpoint:0                A flag! Fall, and you start again here.
+    77.8s x11340  up 1.5/5.5 s done    lesson:climb:0                     Flick up into the trunk to grab it.
+   81.87s x12139  up 4.5/4.5 s done    lesson:climb:1                     Slide your thumb up to climb.
+   130.6s x17649  up 7.3/5.0 s cut     lesson:shrine:0                    Reach the shrine to finish the stage.
+  138.53s x18203  up end/5.5 s -       engine:Her spire. That's where we' Her spire. That's where we're going, isn't it?
+  BAR PASS
+linesPage: 16 runs, 5 with a fault
+EXIT 1

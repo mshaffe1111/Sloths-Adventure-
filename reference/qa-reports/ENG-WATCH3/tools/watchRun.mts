@@ -34,7 +34,8 @@ for (const [k, [stage, bot, setting, seed]] of jobs.entries()) {
     if (!hooked) {
       hooked = true;
       const was = e.callbacks.onLesson;
-      e.callbacks.onLesson = (id: string, x: number) => { note('lesson', id); was(id, x); };
+      // (every argument handed on: the head's third says he has hold of the lesson's thing)
+      e.callbacks.onLesson = (id: string, ...a: unknown[]) => { note('lesson', id); was(id, ...a); };
     }
     while (n < run.dot.shown.length) note('tip', run.dot.shown[n++].key);
     sec.play++;

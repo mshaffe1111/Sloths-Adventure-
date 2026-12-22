@@ -15,5 +15,4 @@
 10-5 adult normal 1: not sent [heart 102.4s x1967] not said [bounce 138s x1897; sent 102.2s x1967] new sent [] new said [] | hits 12 -> 12, lives 2 -> 2, shrine -> shrine
 10-6 child normal 1: not sent [] not said [power 102.2s x8798; sent 92.2s x8095] new sent [] new said [] | hits 17 -> 17, lives 5 -> 5, shrine -> shrine
 10-7 child normal 1: not sent [] not said [checkpoint 33.5s x2633; sent 27s x2662] new sent [eagle] new said [eagle] | hits 48 -> 48, lives 23 -> 23, sealed door -> sealed door
-10-8 child normal 1: not sent [] not said [crumble 8.8s x1045; sent 8.8s x1045] new sent [] new said [] | hits 14 -> 14, lives 2 -> 2, time -> time
-lostLessons: 183 runs; sent: 2 lost, 9 gained; said: 14 lost, 8 gained
+lostLessons: 183 runs; sent: 2 lost, 9 gained; said: 13 lost, 8 gained

@@ -1,0 +1,52 @@
+castBots 5-6, seeds 1-12; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 0/12; under the floor 0; time median - s (min -); hits 117 lives 31 (foe:eagle 54, foe:ocelot 13, foe:tayra 19, foe:boa 12, water 29, foe:snake 21); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+        fail 3: shrine rescued x4  (seeds 1,3,9)
+        fail 3: shrine rescued x2  (seeds 2,6,11)
+        fail 2: sealed door goal 2/3 rescued x2  (seeds 4,8)
+        fail 1: shrine rescued x3  (seeds 5)
+        fail 1: sealed door goal 2/3 rescued x1  (seeds 7)
+        fail 1: shrine rescued x1  (seeds 10)
+        fail 1: sealed door goal 2/3 rescued x4  (seeds 12)
+        rescued at: x 1084 (in a dip 76 px deep, the way on is 132 px up) 1; x 3860 (the way on is 100 px up) 1; x 5369 (in a dip 80 px deep, the way on is 120 px up) 1; x 13369 (the same death 3 times) 1; x 6528 (a 240 px wall ahead, an open drop ahead, the way on is 429 p) 1; x 19622 (the way on is 98 px up) 1; x 2035 (the same death 3 times) 1; x 4710 (the way on is 99 px up) 1; x 10087 (the way on is 111 px up) 1; x 16575 (the way on is 113 px up) 1; x 5304 (in a dip 82 px deep, the way on is 120 px up) 1; x 12038 (in a dip 75 px deep, the way on is 133 px up) 1; x 6003 (the way on is 75 px up) 1; x 7185 (fell into this pit 3 times (its far wall 208 px up)) 1; x 12863 (set down here 3 times) 1; x 4959 (the way on is 99 px up) 1; x 11358 (the way on is 97 px up) 1; x 5617 (the way on is 83 px up) 1; x 4665 (the way on is 91 px up) 1; x 17540 (the way on is 97 px up) 1; x 5226 (the way on is 83 px up) 1; x 5416 (set down here 3 times) 1; x 12274 (in a dip 79 px deep, the way on is 135 px up) 1; x 18114 (the way on is 83 px up) 1; x 5635 (in a dip 80 px deep, the way on is 121 px up) 1; x 11016 (the way on is 95 px up) 1; x 18672 (in a dip 83 px deep, the way on is 138 px up) 1; x 5400 (the way on is 99 px up) 1; x 6441 (fell back down from here 3 times) 1; x 6990 (set down here 3 times) 1; x 12944 (the way on is 95 px up) 1
+kid    easy   PASS 1/12; under the floor 1; time median 89.9 s (min 89.9); hits 69 lives 9 (foe:eagle 26, foe:ocelot 4, foe:tayra 19, foe:boa 7, foe:snake 13, water 9); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+        fail 4: shrine rescued x3  (seeds 3,6,9,11)
+        fail 3: shrine rescued x1  (seeds 1,5,7)
+        fail 2: sealed door goal 2/3 rescued x2  (seeds 4,12)
+        fail 1: shrine rescued x4  (seeds 2)
+        fail 1: shrine rescued x2  (seeds 8)
+        rescued at: x 1084 (in a dip 76 px deep, the way on is 132 px up) 1; x 5421 (the way on is 98 px up) 1; x 6528 (a 240 px wall ahead, an open drop ahead, a ocelot near, the ) 1; x 11201 (the way on is 74 px up) 1; x 19791 (fell into this pit 3 times (its far wall 197 px up)) 1; x 4695 (the way on is 99 px up) 1; x 10087 (the way on is 111 px up) 1; x 16575 (the way on is 94 px up) 1; x 5213 (the way on is 101 px up) 1; x 12031 (in a dip 75 px deep, the way on is 133 px up) 1; x 6017 (the way on is 72 px up) 1; x 4960 (the way on is 99 px up) 1; x 11369 (the way on is 117 px up) 1; x 12333 (the same death 3 times) 1; x 5633 (the way on is 101 px up) 1; x 4668 (the way on is 91 px up) 1; x 17759 (fell into this pit 3 times (its far wall 208 px up)) 1; x 5206 (the way on is 102 px up) 1; x 12287 (in a dip 79 px deep, the way on is 135 px up) 1; x 18123 (the way on is 100 px up) 1; x 1527 (set down here 3 times) 1; x 11003 (the way on is 95 px up) 1; x 18678 (in a dip 83 px deep, the way on is 120 px up) 1; x 5525 (in a dip 81 px deep, the way on is 135 px up) 1; x 13110 (fell into this pit 3 times (its far wall 207 px up)) 1
+adult  normal PASS 0/12; under the floor 0; time median - s (min -); hits 80 lives 24 (foe:eagle 47, foe:tayra 6, foe:snake 14, water 24, foe:boa 9, foe:ocelot 4); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+        fail 2: shrine rescued x4  (seeds 1,5)
+        fail 2: shrine rescued x3  (seeds 3,9)
+        fail 2: shrine rescued x1  (seeds 4,10)
+        fail 2: shrine rescued x2  (seeds 7,11)
+        fail 1: shrine rescued x5  (seeds 2)
+        fail 1: sealed door goal 2/3 rescued x2  (seeds 6)
+        fail 1: sealed door goal 2/3  (seeds 8)
+        fail 1: sealed door goal 2/3 rescued x3  (seeds 12)
+        rescued at: x 1005 (the way on is 95 px up) 1; x 3854 (the way on is 100 px up) 1; x 5379 (in a dip 80 px deep, the way on is 120 px up) 1; x 13745 (the same death 3 times) 1; x 983 (the way on is 102 px up) 1; x 6528 (a 240 px wall ahead, an open drop ahead, the way on is 429 p) 1; x 11215 (the way on is 76 px up) 1; x 11691 (set down here 3 times) 1; x 19622 (the way on is 98 px up) 1; x 4698 (the way on is 99 px up) 1; x 10170 (in a dip 75 px deep, the way on is 129 px up) 1; x 16585 (the way on is 113 px up) 1; x 12025 (in a dip 75 px deep, the way on is 133 px up) 1; x 3865 (set down here 3 times) 1; x 6017 (the way on is 72 px up) 1; x 7019 (the way on is 91 px up) 1; x 12863 (set down here 3 times) 1; x 4981 (the way on is 99 px up) 1; x 11463 (in a dip 76 px deep, the way on is 138 px up) 1; x 2312 (fell back down from here 3 times) 1; x 5624 (the way on is 101 px up) 1; x 5379 (fell into this pit 3 times (its far wall 195 px up)) 1; x 12266 (in a dip 79 px deep, the way on is 135 px up) 1; x 18123 (the way on is 100 px up) 1; x 5641 (in a dip 80 px deep, the way on is 121 px up) 1; x 11096 (in a dip 77 px deep, the way on is 132 px up) 1; x 18571 (the way on is 101 px up) 1; x 5418 (the way on is 99 px up) 1; x 6441 (fell back down from here 3 times) 1; x 12955 (the way on is 95 px up) 1
+adult  easy   PASS 1/12; under the floor 1; time median 91 s (min 91); hits 46 lives 4 (foe:eagle 30, foe:tayra 5, foe:snake 6, water 4, foe:boa 4, foe:ocelot 1); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+        fail 3: shrine rescued x2  (seeds 1,6,11)
+        fail 2: shrine rescued x3  (seeds 3,9)
+        fail 2: shrine rescued x1  (seeds 7,10)
+        fail 1: shrine rescued x5  (seeds 2)
+        fail 1: sealed door goal 1/3 rescued x2  (seeds 4)
+        fail 1: sealed door goal 2/3 rescued x1  (seeds 8)
+        fail 1: sealed door goal 1/3 rescued x1  (seeds 12)
+        rescued at: x 1005 (the way on is 95 px up) 1; x 5369 (in a dip 80 px deep, the way on is 120 px up) 1; x 983 (the way on is 102 px up) 1; x 5446 (the way on is 98 px up) 1; x 6528 (a 240 px wall ahead, an open drop ahead, the way on is 429 p) 1; x 11205 (the way on is 74 px up) 1; x 19614 (the way on is 98 px up) 1; x 4710 (the way on is 99 px up) 1; x 10169 (in a dip 75 px deep, the way on is 129 px up) 1; x 16578 (the way on is 94 px up) 1; x 5310 (in a dip 82 px deep, the way on is 120 px up) 1; x 11944 (the way on is 95 px up) 1; x 4982 (the way on is 99 px up) 1; x 11383 (the way on is 97 px up) 1; x 5629 (the way on is 101 px up) 1; x 4690 (the way on is 91 px up) 1; x 5210 (the way on is 102 px up) 1; x 12276 (in a dip 79 px deep, the way on is 135 px up) 1; x 18136 (the way on is 100 px up) 1; x 5528 (the way on is 100 px up) 1; x 11028 (the way on is 95 px up) 1; x 18571 (the way on is 101 px up) 1; x 5421 (the way on is 99 px up) 1
+child  normal PASS 9/12; under the floor 0; time median 283 s (min 269.8); hits 209 lives 58 (foe:eagle 99, foe:ocelot 24, foe:tayra 51, foe:boa 21, water 43, foe:snake 29); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+        fail 2: shrine rescued x1  (seeds 2,9)
+        fail 1: sealed door goal 2/3 rescued x1  (seeds 12)
+        rescued at: x 6528 (a 240 px wall ahead, an open drop ahead, the way on is 429 p) 1; x 5107 (set down here 8 times) 1; x 2312 (fell back down from here 8 times) 1
+child  easy   PASS 9/12; under the floor 0; time median 174 s (min 158.9); hits 86 lives 4 (foe:eagle 46, foe:ocelot 6, foe:snake 17, foe:tayra 14, foe:boa 3, water 4); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+        fail 2: sealed door goal 2/3  (seeds 7,8)
+        fail 1: shrine rescued x1  (seeds 12)
+        rescued at: x 2351 (fell back down from here 8 times) 1
+middle normal PASS 10/12; under the floor 3; time median 122.1 s (min 112.1); hits 92 lives 23 (foe:eagle 59, foe:ocelot 6, water 22, foe:boa 10, foe:tayra 9, foe:snake 9); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+        fail 1: shrine rescued x1  (seeds 2)
+        fail 1: sealed door goal 2/3  (seeds 8)
+        rescued at: x 2263 (set down here 8 times) 1
+middle easy   PASS 12/12; under the floor 7; time median 116.9 s (min 105.6); hits 60 lives 2 (foe:eagle 36, foe:ocelot 2, foe:boa 7, foe:snake 11, foe:tayra 4, water 2); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+expert normal PASS 8/12; under the floor 5; time median 115.8 s (min 91.1); hits 85 lives 7 (foe:eagle 57, foe:ocelot 3, foe:snake 11, foe:boa 11, foe:tayra 3, water 7); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+        fail 4: sealed door goal 2/3  (seeds 4,8,11,12)
+EXIT 0

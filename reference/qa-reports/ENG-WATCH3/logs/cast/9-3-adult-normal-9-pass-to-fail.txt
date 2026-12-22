@@ -1,0 +1,24 @@
+== 9-3: 1 run(s) moved
+  9-3 adult normal 9: 19 lines | shrine 145.1s h11 l4 r0 -> shrine 153.1s h13 l8 r1
+     lesson foe #1: NOT SAID  =>  13.2s x2864 > foe +9936/-120
+     lesson gap #1: 17s x3041 > foe +9650/--  =>  26.4s x4718 > foe +8065/--
+     tip lesson:gap:0 #1: 26.2s x4663 > foe +8096/--  =>  32s x5908 > foe +6750/-213
+     tip lesson:foe:0 #1: NOT SAID  =>  26.2s x4663 > foe +8096/--
+     lesson eagle #1: 28.8s x5302 > foe +7582/--  =>  32.4s x6000 > foe +6700/-336
+     tip lesson:eagle:0 #1: 28.8s x5302 > foe +7573/--  =>  NOT SAID
+     lesson climb #1: 36.4s x7174 > foe +5592/--  =>  75.4s x16001 > foe +11079/--
+     tip engine:Vents erupt on a beat. #1: NOT SAID  =>  43.2s x8940 > foe +3809/--
+     tip lesson:eagle:0 #2: 47.2s x10078 > foe +2805/-4657  =>  NOT SAID
+     tip lesson:eagle:0 #3: 54s x11375 > foe +1525/--  =>  NOT SAID
+     lesson tough #1: 68.6s x14783 > foe +12323/-2072  =>  66s x13997 > foe +220/-136
+     tip lesson:tough:0 #1: NOT SAID  =>  71.3s x14868 > foe +12180/-237
+     tip lesson:eagle:0 #4: 77s x17104 > foe +10019/-4460  =>  NOT SAID
+     tip lesson:climb:0 #1: NOT SAID  =>  78.4s x16830 > foe +10211/--
+     tip lesson:climb:1 #1: NOT SAID  =>  83.6s x18233 > foe +8914/--
+     tip struggle:death:195 #1: 103.3s x20077 > foe +6975/-7479  =>  NOT SAID
+     tip lesson:climb:1 #2: NOT SAID  =>  113.6s x22464 > foe +4616/-328
+     lesson shrine #1: 141.4s x29528 > foe +15/-1154  =>  149.8s x29579 > foe +-/-64
+     tip lesson:shrine:0 #1: 142s x29657 > foe +-/-174  =>  150.7s x29772 < foe +257/--
+runs 1, the same in every line and result 0, moved 1 on 1 stages: 9-3
+A {"hits":11,"lives":4,"rescues":0,"shrine":1} B {"hits":13,"lives":8,"rescues":1,"shrine":1}
+seconds on B's own frames {"left":7,"play":159,"tipNewOnly":0,"tipOldOnly":0,"tipNewOnlyLeft":0,"tipOldOnlyLeft":0,"cardOldOnly":3,"cardNewOnly":2}

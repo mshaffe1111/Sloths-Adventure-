@@ -1,0 +1,28 @@
+castBots 9-3, seeds 1-12; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 5/12; under the floor 0; time median 126.4 s (min 122.3); hits 145 lives 59 (foe:jaguar 4, foe:boa 6, foe:eagle 65, water 56, foe:tayra 14, foe:ocelot 5, foe:harpy 18, other 12, foe:snake 17, foe:caiman 7); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+        fail 4: shrine rescued x2  (seeds 3,7,9,10)
+        fail 3: shrine rescued x1  (seeds 1,5,6)
+        rescued at: x 22638 (set down here 3 times) 1; x 4796 (the same death 3 times) 1; x 20450 (in a dip 81 px deep, the way on is 119 px up) 1; x 15559 (fell into this pit 3 times (its far wall 198 px up)) 1; x 3250 (the same death 3 times) 1; x 2810 (the way on is 79 px up) 1; x 22809 (the way on is 80 px up) 1; x 10313 (the same death 3 times) 1; x 19493 (the same death 3 times) 1; x 21900 (the same death 3 times) 1; x 22233 (the same death 3 times) 1
+kid    easy   PASS 5/12; under the floor 2; time median 120.8 s (min 115.3); hits 88 lives 51 (foe:eagle 39, water 51, foe:snake 12, other 9, foe:boa 6, foe:harpy 11, foe:caiman 4, foe:ocelot 2, foe:tayra 4, foe:jaguar 1); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+        fail 4: shrine rescued x1  (seeds 5,6,10,12)
+        fail 3: shrine rescued x3  (seeds 1,7,9)
+        rescued at: x 2821 (the way on is 93 px up) 1; x 23122 (the way on is 79 px up) 1; x 24149 (the same death 3 times) 1; x 18575 (the way on is 79 px up) 1; x 3250 (the same death 3 times) 1; x 2797 (the way on is 79 px up) 1; x 12277 (set down here 3 times) 1; x 18540 (the way on is 78 px up) 1; x 2755 (the way on is 84 px up) 1; x 3793 (the same death 3 times) 1; x 15456 (set down here 3 times) 1; x 23967 (set down here 3 times) 1; x 2678 (set down here 3 times) 1
+adult  normal PASS 4/12; under the floor 1; time median 122.8 s (min 118.5); hits 128 lives 60 (foe:jaguar 24, foe:eagle 66, water 56, foe:harpy 12, foe:snake 7, foe:tayra 3, foe:boa 6, foe:caiman 6, other 7, foe:ocelot 1); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+        fail 5: shrine rescued x1  (seeds 4,5,6,7,9)
+        fail 3: shrine rescued x2  (seeds 1,3,10)
+        rescued at: x 2986 (fell into this pit 3 times (its far wall 195 px up)) 1; x 23183 (the same death 3 times) 1; x 5145 (the same death 3 times) 1; x 20334 (the way on is 100 px up) 1; x 25599 (the same death 3 times) 1; x 15554 (fell into this pit 3 times (its far wall 198 px up)) 1; x 3250 (the same death 3 times) 1; x 22817 (the way on is 80 px up) 1; x 19313 (the same death 3 times) 1; x 2671 (set down here 3 times) 1; x 21578 (set down here 3 times) 1
+adult  easy   PASS 6/12; under the floor 4; time median 117.6 s (min 112.2); hits 81 lives 39 (foe:eagle 45, water 39, foe:jaguar 5, foe:snake 6, other 10, foe:boa 4, foe:harpy 7, foe:caiman 3, foe:tayra 1); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+        fail 3: shrine rescued x1  (seeds 5,6,10)
+        fail 2: shrine rescued x3  (seeds 1,9)
+        fail 1: shrine rescued x2  (seeds 7)
+        rescued at: x 2831 (the way on is 93 px up) 1; x 23127 (the way on is 79 px up) 1; x 24149 (the same death 3 times) 1; x 18592 (the way on is 83 px up) 1; x 3250 (the same death 3 times) 1; x 2818 (the way on is 79 px up) 1; x 18554 (the way on is 78 px up) 1; x 2762 (the way on is 84 px up) 1; x 3793 (the same death 3 times) 1; x 16438 (the same death 3 times) 1; x 23967 (set down here 3 times) 1
+child  normal PASS 12/12; under the floor 0; time median 331 s (min 282.4); hits 262 lives 89 (foe:eagle 135, foe:jaguar 15, foe:tayra 26, foe:boa 20, other 18, water 72, foe:ocelot 9, foe:harpy 32, foe:snake 15, foe:caiman 9); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+child  easy   PASS 12/12; under the floor 0; time median 208.4 s (min 194.2); hits 120 lives 23 (foe:eagle 54, foe:tayra 8, water 23, foe:jaguar 7, foe:snake 11, other 14, foe:boa 7, foe:harpy 12, foe:ocelot 2, foe:caiman 5); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+middle normal PASS 11/12; under the floor 0; time median 159.9 s (min 141.8); hits 126 lives 38 (foe:eagle 75, foe:jaguar 6, water 37, other 18, foe:tayra 1, foe:harpy 12, foe:snake 3, foe:caiman 5, foe:boa 6, foe:ocelot 1); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+        fail 1: shrine rescued x1  (seeds 8)
+        rescued at: x 23766 (set down here 8 times) 1
+middle easy   PASS 10/12; under the floor 0; time median 150.3 s (min 133.8); hits 94 lives 33 (foe:eagle 56, water 33, foe:harpy 6, foe:boa 6, foe:jaguar 3, other 10, foe:caiman 4, foe:snake 5, foe:tayra 4); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+        fail 2: shrine rescued x1  (seeds 3,10)
+        rescued at: x 22155 (the way on is 234 px down) 1; x 15035 (set down here 8 times) 1
+expert normal PASS 12/12; under the floor 0; time median 140.5 s (min 131.5); hits 134 lives 18 (foe:eagle 82, foe:jaguar 6, foe:boa 4, other 12, water 16, foe:tayra 2, foe:ocelot 2, foe:harpy 16, foe:caiman 9, foe:snake 3); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+EXIT 0
