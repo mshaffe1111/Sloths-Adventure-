@@ -1,0 +1,276 @@
+TAP version 13
+# Subtest: 4-9 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+not ok 1 - 4-9 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 10285.896233
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/w4RealReach.test.ts:30:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   'seed 1: the shrine is never reached',
+    +   'seed 1: flower #20 at (13637, 1826) is never picked up',
+    +   'seed 1: flower #21 at (13757, 1826) is never picked up',
+    +   'seed 1: flower #22 at (14290, 1556) is never picked up',
+    +   'seed 1: flower #23 at (14410, 1556) is never picked up',
+    +   'seed 1: flower #24 at (15440, 1556) is never picked up',
+    +   'seed 1: flower #25 at (15560, 1556) is never picked up',
+    +   'seed 1: flower #26 at (16840, 1556) is never picked up',
+    +   'seed 1: flower #27 at (16960, 1556) is never picked up',
+    +   'seed 1: flower #28 at (18190, 1556) is never picked up',
+    +   'seed 1: flower #29 at (19669, 1556) is never picked up',
+    +   'seed 1: flower #30 at (19789, 1556) is never picked up',
+    +   'seed 1: flower #31 at (21020, 1286) is never picked up',
+    +   'seed 1: flower #32 at (21140, 1286) is never picked up',
+    +   'seed 1: flower #33 at (21970, 1286) is never picked up',
+    +   'seed 1: flower #34 at (24300, 1286) is never picked up',
+    +   'seed 1: flower #35 at (24420, 1286) is never picked up',
+    +   'seed 1: flower #36 at (25700, 1286) is never picked up',
+    +   'seed 1: flower #37 at (25820, 1286) is never picked up',
+    +   'seed 1: flower #38 at (26300, 1016) is never picked up',
+    +   'seed 1: flower #39 at (26420, 1016) is never picked up',
+    +   'seed 1: flower #40 at (27130, 1016) is never picked up',
+    +   'seed 1: flower #41 at (27250, 1016) is never picked up',
+    +   'seed 1: flower #42 at (28630, 1016) is never picked up',
+    +   'seed 1: flower #43 at (28750, 1016) is never picked up',
+    +   'seed 1: flower #44 at (30180, 1016) is never picked up',
+    +   'seed 1: flower #45 at (31732, 1016) is never picked up',
+    +   'seed 1: flower #46 at (31852, 1016) is never picked up',
+    +   'seed 1: flower #47 at (32430, 746) is never picked up',
+    +   'seed 1: flower #48 at (32550, 746) is never picked up',
+    +   'seed 1: flower #49 at (34798, 746) is never picked up',
+    +   'seed 1: flower #50 at (34918, 746) is never picked up',
+    +   'seed 1: stranded at p1.0 (x 20..1721, y 2400)',
+    +   'seed 1: stranded at v1',
+    +   'seed 1: stranded at p2.1 (x 1734..2506, y 2130)',
+    +   'seed 1: stranded at p10.2 (x 1829..3361, y 2400)',
+    +   'seed 1: stranded at v2',
+    +   'seed 1: stranded at p86.3 (x 2505..3194, y 2130)',
+    +   'seed 1: stranded at p3.4 (x 3201..4004, y 2130)',
+    +   'seed 1: stranded at p11.5 (x 3469..4681, y 2400)',
+    +   'seed 1: stranded at v3',
+    +   'seed 1: stranded at p87.6 (x 4003..4517, y 2130)',
+    +   'seed 1: stranded at p4.7 (x 4523..5327, y 2130)',
+    +   'seed 1: stranded at p12.8 (x 4789..6421, y 2400)',
+    +   'seed 1: stranded at p5.9 (x 5431..5605, y 2130)',
+    +   'seed 1: stranded at v4',
+    +   'seed 1: stranded at p88.10 (x 5604..6072, y 2130)',
+    +   'seed 1: stranded at p6.11 (x 6081..6421, y 2130)',
+    +   'seed 1: stranded at p88.12 (x 5601..6079, y 2130)',
+    +   'seed 1: stranded at v5',
+    +   'seed 1: stranded at p13.13 (x 6434..7104, y 1860)',
+    +   'seed 1: stranded at p21.14 (x 6529..7991, y 2130)',
+    +   'seed 1: stranded at p25.15 (x 7407..7525, y 1860)',
+    +   'seed 1: stranded at p24.16 (x 7189..7320, y 1860)',
+    +   'seed 1: stranded at v6',
+    +   'seed 1: stranded at p14.17 (x 7820..8307, y 1860)',
+    +   'seed 1: stranded at p26.18 (x 7609..7736, y 1860)',
+    +   'seed 1: stranded at p22.19 (x 8099..9551, y 2130)',
+    +   'seed 1: stranded at p27.20 (x 8385..8511, y 1860)',
+    +   'seed 1: stranded at p28.21 (x 8580..8708, y 1860)',
+    +   'seed 1: stranded at v7',
+    +   'seed 1: stranded at p29.22 (x 8780..8911, y 1860)',
+    +   'seed 1: stranded at p30.23 (x 8983..9111, y 1860)',
+    +   'seed 1: stranded at p31.24 (x 9184..9311, y 1860)',
+    +   'seed 1: stranded at p15.25 (x 9380..9907, y 1860)',
+    +   'seed 1: stranded at p23.26 (x 9659..12975, y 2130)',
+    +   'seed 1: stranded at p32.27 (x 10045..10171, y 1860)',
+    +   'seed 1: stranded at v8',
+    +   'seed 1: stranded at p33.28 (x 10302..10429, y 1860)',
+    +   'seed 1: stranded at p34.29 (x 10559..10686, y 1860)',
+    +   'seed 1: stranded at p35.30 (x 10826..10943, y 1860)',
+    +   'seed 1: stranded at p16.31 (x 11081..12975, y 1860)',
+    +   'seed 1: the level check reaches platform 7 (x 1740..1810, y 2130), the engine never does',
+    +   'seed 1: the level check reaches platform 8 (x 3380..3450, y 2130), the engine never does',
+    +   'seed 1: the level check reaches platform 9 (x 4700..4770, y 2130), the engine never does',
+    +   'seed 1: the level check reaches platform 18 (x 6440..6510, y 1860), the engine never does',
+    +   'seed 1: the level check reaches platform 19 (x 8010..8080, y 1860), the engine never does',
+    +   'seed 1: the level check reaches platform 20 (x 9570..9640, y 1860), the engine never does',
+    +   'seed 1: the level check reaches platform 17 (x 13207..14030, y 1860), the engine never does',
+    +   'seed 1: the level check reaches platform 38 (x 14030..14440, y 1590), the engine never does',
+    +   'seed 1: the level check reaches platform 44 (x 14030..14100, y 1590), the engine never does',
+    +   'seed 1: the level check reaches platform 47 (x 14100..15320, y 1860), the engine never does',
+    +   'seed 1: the level check reaches platform 39 (x 15140..15890, y 1590), the engine never does',
+    +   'seed 1: the level check reaches platform 45 (x 15320..15390, y 1590), the engine never does',
+    +   'seed 1: the level check reaches platform 48 (x 15390..16720, y 1860), the engine never does',
+    +   'seed 1: the level check reaches platform 40 (x 16540..17310, y 1590), the engine never does',
+    +   'seed 1: the level check reaches platform 46 (x 16720..16790, y 1590), the engine never does',
+    +   'seed 1: the level check reaches platform 49 (x 16790..20060, y 1860), the engine never does',
+    +   'seed 1: the level check reaches platform 41 (x 17430..17590, y 1590), the engine never does',
+    +   'seed 1: the level check reaches platform 42 (x 18090..19096, y 1590), the engine never does',
+    +   'seed 1: the level check reaches platform 43 (x 19239..20060, y 1590), the engine never does',
+    +   'seed 1: the level check reaches platform 52 (x 20060..21540, y 1320), the engine never does',
+    +   'seed 1: the level check reaches platform 57 (x 20060..20130, y 1320), the engine never does',
+    +   'seed 1: the level check reaches platform 60 (x 20130..21850, y 1590), the engine never does',
+    +   'seed 1: the level check reaches platform 53 (x 21670..23170, y 1320), the engine never does',
+    +   'seed 1: the level check reaches platform 58 (x 21850..21920, y 1320), the engine never does',
+    +   'seed 1: the level check reaches platform 61 (x 21920..23480, y 1590), the engine never does',
+    +   'seed 1: the level check reaches platform 54 (x 23300..23820, y 1320), the engine never does',
+    +   'seed 1: the level check reaches platform 59 (x 23480..23550, y 1320), the engine never does',
+    +   'seed 1: the level check reaches platform 62 (x 23550..26090, y 1590), the engine never does',
+    +   'seed 1: the level check reaches platform 55 (x 23950..25127, y 1320), the engine never does',
+    +   'seed 1: the level check reaches platform 56 (x 25270..26090, y 1320), the engine never does',
+    +   'seed 1: the level check reaches platform 65 (x 26090..26450, y 1050), the engine never does',
+    +   'seed 1: the level check reaches platform 71 (x 26090..26160, y 1050), the engine never does',
+    +   'seed 1: the level check reaches platform 74 (x 26160..27010, y 1320), the engine never does',
+    +   'seed 1: the level check reaches platform 66 (x 26830..27950, y 1050), the engine never does',
+    +   'seed 1: the level check reaches platform 75 (x 27080..28510, y 1320), the engine never does',
+    +   'seed 1: the level check reaches platform 72 (x 27010..27080, y 1050), the engine never does',
+    +   'seed 1: the level check reaches platform 67 (x 28330..29370, y 1050), the engine never does',
+    +   'seed 1: the level check reaches platform 76 (x 28580..32120, y 1320), the engine never does',
+    +   'seed 1: the level check reaches platform 73 (x 28510..28580, y 1050), the engine never does',
+    +   'seed 1: the level check reaches platform 68 (x 29490..29650, y 1050), the engine never does',
+    +   'seed 1: the level check reaches platform 69 (x 30030..31159, y 1050), the engine never does',
+    +   'seed 1: the level check reaches platform 70 (x 31302..32120, y 1050), the engine never does',
+    +   'seed 1: the level check reaches platform 79 (x 32120..34175, y 780), the engine never does',
+    +   'seed 1: the level check reaches platform 81 (x 32120..32190, y 780), the engine never does',
+    +   'seed 1: the level check reaches platform 82 (x 32190..36540, y 1050), the engine never does',
+    +   'seed 1: the level check reaches platform 80 (x 34318..36540, y 780), the engine never does',
+    +   'seed 1: the level check reaches platform 85 (x 35640..36140, y 510), the engine never does'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'seed 1: the shrine is never reached'
+    1: 'seed 1: flower #20 at (13637, 1826) is never picked up'
+    2: 'seed 1: flower #21 at (13757, 1826) is never picked up'
+    3: 'seed 1: flower #22 at (14290, 1556) is never picked up'
+    4: 'seed 1: flower #23 at (14410, 1556) is never picked up'
+    5: 'seed 1: flower #24 at (15440, 1556) is never picked up'
+    6: 'seed 1: flower #25 at (15560, 1556) is never picked up'
+    7: 'seed 1: flower #26 at (16840, 1556) is never picked up'
+    8: 'seed 1: flower #27 at (16960, 1556) is never picked up'
+    9: 'seed 1: flower #28 at (18190, 1556) is never picked up'
+    10: 'seed 1: flower #29 at (19669, 1556) is never picked up'
+    11: 'seed 1: flower #30 at (19789, 1556) is never picked up'
+    12: 'seed 1: flower #31 at (21020, 1286) is never picked up'
+    13: 'seed 1: flower #32 at (21140, 1286) is never picked up'
+    14: 'seed 1: flower #33 at (21970, 1286) is never picked up'
+    15: 'seed 1: flower #34 at (24300, 1286) is never picked up'
+    16: 'seed 1: flower #35 at (24420, 1286) is never picked up'
+    17: 'seed 1: flower #36 at (25700, 1286) is never picked up'
+    18: 'seed 1: flower #37 at (25820, 1286) is never picked up'
+    19: 'seed 1: flower #38 at (26300, 1016) is never picked up'
+    20: 'seed 1: flower #39 at (26420, 1016) is never picked up'
+    21: 'seed 1: flower #40 at (27130, 1016) is never picked up'
+    22: 'seed 1: flower #41 at (27250, 1016) is never picked up'
+    23: 'seed 1: flower #42 at (28630, 1016) is never picked up'
+    24: 'seed 1: flower #43 at (28750, 1016) is never picked up'
+    25: 'seed 1: flower #44 at (30180, 1016) is never picked up'
+    26: 'seed 1: flower #45 at (31732, 1016) is never picked up'
+    27: 'seed 1: flower #46 at (31852, 1016) is never picked up'
+    28: 'seed 1: flower #47 at (32430, 746) is never picked up'
+    29: 'seed 1: flower #48 at (32550, 746) is never picked up'
+    30: 'seed 1: flower #49 at (34798, 746) is never picked up'
+    31: 'seed 1: flower #50 at (34918, 746) is never picked up'
+    32: 'seed 1: stranded at p1.0 (x 20..1721, y 2400)'
+    33: 'seed 1: stranded at v1'
+    34: 'seed 1: stranded at p2.1 (x 1734..2506, y 2130)'
+    35: 'seed 1: stranded at p10.2 (x 1829..3361, y 2400)'
+    36: 'seed 1: stranded at v2'
+    37: 'seed 1: stranded at p86.3 (x 2505..3194, y 2130)'
+    38: 'seed 1: stranded at p3.4 (x 3201..4004, y 2130)'
+    39: 'seed 1: stranded at p11.5 (x 3469..4681, y 2400)'
+    40: 'seed 1: stranded at v3'
+    41: 'seed 1: stranded at p87.6 (x 4003..4517, y 2130)'
+    42: 'seed 1: stranded at p4.7 (x 4523..5327, y 2130)'
+    43: 'seed 1: stranded at p12.8 (x 4789..6421, y 2400)'
+    44: 'seed 1: stranded at p5.9 (x 5431..5605, y 2130)'
+    45: 'seed 1: stranded at v4'
+    46: 'seed 1: stranded at p88.10 (x 5604..6072, y 2130)'
+    47: 'seed 1: stranded at p6.11 (x 6081..6421, y 2130)'
+    48: 'seed 1: stranded at p88.12 (x 5601..6079, y 2130)'
+    49: 'seed 1: stranded at v5'
+    50: 'seed 1: stranded at p13.13 (x 6434..7104, y 1860)'
+    51: 'seed 1: stranded at p21.14 (x 6529..7991, y 2130)'
+    52: 'seed 1: stranded at p25.15 (x 7407..7525, y 1860)'
+    53: 'seed 1: stranded at p24.16 (x 7189..7320, y 1860)'
+    54: 'seed 1: stranded at v6'
+    55: 'seed 1: stranded at p14.17 (x 7820..8307, y 1860)'
+    56: 'seed 1: stranded at p26.18 (x 7609..7736, y 1860)'
+    57: 'seed 1: stranded at p22.19 (x 8099..9551, y 2130)'
+    58: 'seed 1: stranded at p27.20 (x 8385..8511, y 1860)'
+    59: 'seed 1: stranded at p28.21 (x 8580..8708, y 1860)'
+    60: 'seed 1: stranded at v7'
+    61: 'seed 1: stranded at p29.22 (x 8780..8911, y 1860)'
+    62: 'seed 1: stranded at p30.23 (x 8983..9111, y 1860)'
+    63: 'seed 1: stranded at p31.24 (x 9184..9311, y 1860)'
+    64: 'seed 1: stranded at p15.25 (x 9380..9907, y 1860)'
+    65: 'seed 1: stranded at p23.26 (x 9659..12975, y 2130)'
+    66: 'seed 1: stranded at p32.27 (x 10045..10171, y 1860)'
+    67: 'seed 1: stranded at v8'
+    68: 'seed 1: stranded at p33.28 (x 10302..10429, y 1860)'
+    69: 'seed 1: stranded at p34.29 (x 10559..10686, y 1860)'
+    70: 'seed 1: stranded at p35.30 (x 10826..10943, y 1860)'
+    71: 'seed 1: stranded at p16.31 (x 11081..12975, y 1860)'
+    72: 'seed 1: the level check reaches platform 7 (x 1740..1810, y 2130), the engine never does'
+    73: 'seed 1: the level check reaches platform 8 (x 3380..3450, y 2130), the engine never does'
+    74: 'seed 1: the level check reaches platform 9 (x 4700..4770, y 2130), the engine never does'
+    75: 'seed 1: the level check reaches platform 18 (x 6440..6510, y 1860), the engine never does'
+    76: 'seed 1: the level check reaches platform 19 (x 8010..8080, y 1860), the engine never does'
+    77: 'seed 1: the level check reaches platform 20 (x 9570..9640, y 1860), the engine never does'
+    78: 'seed 1: the level check reaches platform 17 (x 13207..14030, y 1860), the engine never does'
+    79: 'seed 1: the level check reaches platform 38 (x 14030..14440, y 1590), the engine never does'
+    80: 'seed 1: the level check reaches platform 44 (x 14030..14100, y 1590), the engine never does'
+    81: 'seed 1: the level check reaches platform 47 (x 14100..15320, y 1860), the engine never does'
+    82: 'seed 1: the level check reaches platform 39 (x 15140..15890, y 1590), the engine never does'
+    83: 'seed 1: the level check reaches platform 45 (x 15320..15390, y 1590), the engine never does'
+    84: 'seed 1: the level check reaches platform 48 (x 15390..16720, y 1860), the engine never does'
+    85: 'seed 1: the level check reaches platform 40 (x 16540..17310, y 1590), the engine never does'
+    86: 'seed 1: the level check reaches platform 46 (x 16720..16790, y 1590), the engine never does'
+    87: 'seed 1: the level check reaches platform 49 (x 16790..20060, y 1860), the engine never does'
+    88: 'seed 1: the level check reaches platform 41 (x 17430..17590, y 1590), the engine never does'
+    89: 'seed 1: the level check reaches platform 42 (x 18090..19096, y 1590), the engine never does'
+    90: 'seed 1: the level check reaches platform 43 (x 19239..20060, y 1590), the engine never does'
+    91: 'seed 1: the level check reaches platform 52 (x 20060..21540, y 1320), the engine never does'
+    92: 'seed 1: the level check reaches platform 57 (x 20060..20130, y 1320), the engine never does'
+    93: 'seed 1: the level check reaches platform 60 (x 20130..21850, y 1590), the engine never does'
+    94: 'seed 1: the level check reaches platform 53 (x 21670..23170, y 1320), the engine never does'
+    95: 'seed 1: the level check reaches platform 58 (x 21850..21920, y 1320), the engine never does'
+    96: 'seed 1: the level check reaches platform 61 (x 21920..23480, y 1590), the engine never does'
+    97: 'seed 1: the level check reaches platform 54 (x 23300..23820, y 1320), the engine never does'
+    98: 'seed 1: the level check reaches platform 59 (x 23480..23550, y 1320), the engine never does'
+    99: 'seed 1: the level check reaches platform 62 (x 23550..26090, y 1590), the engine never does'
+    100: 'seed 1: the level check reaches platform 55 (x 23950..25127, y 1320), the engine never does'
+    101: 'seed 1: the level check reaches platform 56 (x 25270..26090, y 1320), the engine never does'
+    102: 'seed 1: the level check reaches platform 65 (x 26090..26450, y 1050), the engine never does'
+    103: 'seed 1: the level check reaches platform 71 (x 26090..26160, y 1050), the engine never does'
+    104: 'seed 1: the level check reaches platform 74 (x 26160..27010, y 1320), the engine never does'
+    105: 'seed 1: the level check reaches platform 66 (x 26830..27950, y 1050), the engine never does'
+    106: 'seed 1: the level check reaches platform 75 (x 27080..28510, y 1320), the engine never does'
+    107: 'seed 1: the level check reaches platform 72 (x 27010..27080, y 1050), the engine never does'
+    108: 'seed 1: the level check reaches platform 67 (x 28330..29370, y 1050), the engine never does'
+    109: 'seed 1: the level check reaches platform 76 (x 28580..32120, y 1320), the engine never does'
+    110: 'seed 1: the level check reaches platform 73 (x 28510..28580, y 1050), the engine never does'
+    111: 'seed 1: the level check reaches platform 68 (x 29490..29650, y 1050), the engine never does'
+    112: 'seed 1: the level check reaches platform 69 (x 30030..31159, y 1050), the engine never does'
+    113: 'seed 1: the level check reaches platform 70 (x 31302..32120, y 1050), the engine never does'
+    114: 'seed 1: the level check reaches platform 79 (x 32120..34175, y 780), the engine never does'
+    115: 'seed 1: the level check reaches platform 81 (x 32120..32190, y 780), the engine never does'
+    116: 'seed 1: the level check reaches platform 82 (x 32190..36540, y 1050), the engine never does'
+    117: 'seed 1: the level check reaches platform 80 (x 34318..36540, y 780), the engine never does'
+    118: 'seed 1: the level check reaches platform 85 (x 35640..36140, y 510), the engine never does'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/w4RealReach.test.ts:57:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 11405.927643
+EXIT 1

@@ -1,0 +1,3 @@
+p9 x 926..1210 y 1782; p77 x 465..645 y 2069; glide skill false
+glide31: 240 flights off p9's end; next stood on p78 x103, p9 x116, p8 x21; p77 reached 0 times
+EXIT 0

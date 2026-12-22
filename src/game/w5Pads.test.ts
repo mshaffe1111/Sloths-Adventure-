@@ -140,22 +140,44 @@ test('A SHUT WEB CANNOT BE FLOWN OVER: a level web is refused at any width an up
   for (const [gap, n] of [[553, 4], [600, 6], [602, 5]]) assert.doesNotThrow(web(gap, 85, n), `5-4's ${gap}, 85 up`);
 });
 
+/** a room as 5-9 lays one (w5Rooms.ts RoomRow: 440 x 460 at most, its door in and its door out on hard floor), and a level that is only it */
+type Room = { id?: string; x0: number; x1: number; top: number; bottom: number; door: { x: number; floor: number }; out: { x: number; floor: number } };
+const roomLevel = (rooms: Room[], beat: Partial<Beat>) => (): { proto: { w5: { web: W5Web } } } => layDirect(threadFixtureLevel(PADS_TOY), {
+  width: 2400, height: 1500, spawn: { x: 1900, floor: 900 }, exit: { x: 200, floor: 700 }, tempo: silkToyLayout('normal').tempo, beats: [{ name: 'a room', x0: 0, x1: 2400, ...beat, ...{ rooms } } as Beat],
+}, 'normal') as unknown as { proto: { w5: { web: W5Web } } };
+
 test('A ROOM\'S DOOR IS ITS FLAG: a group, going left, over nothing: laid inside a room; the same one outside a room, or half out of it, is refused', () => {
-  const left = (rooms: Array<{ x0: number; x1: number; top: number; bottom: number }>) => () => {
-    // (he comes from the bark on the right, and walks the leaves to the left)
-    const L: DirectLayout = {
-      width: 2400, height: 1500, spawn: { x: 1900, floor: 900 }, exit: { x: 200, floor: 730 },
-      beats: [{
-        name: 'a room', x0: 0, x1: 2400, floors: [{ x0: 0, x1: 720, y: 730 }, { x0: 1166, x1: 2400, y: 900 }],
-        pads: [{ id: 'west', at: [{ x: 1100, y: 850, n: 0 }, { x: 950, y: 795, n: 2 }, { x: 800, y: 740, n: 4 }] }], ...{ rooms },
-      } as Beat],
-    };
-    return layDirect(threadFixtureLevel(PADS_TOY), L, 'normal') as unknown as { proto: { w5: { web: W5Web } } };
-  };
-  const st = left([{ x0: 500, x1: 1400, top: 400, bottom: 1100 }])();
+  // (he comes from the bark on the right, and walks the leaves to the left)
+  const left = (rooms: Room[]) => roomLevel(rooms, { floors: [{ x0: 0, x1: 784, y: 700 }, { x0: 1056, x1: 2400, y: 900 }], pads: [{ id: 'west', at: [{ x: 1008, y: 845, n: 0 }, { x: 920, y: 795, n: 2 }, { x: 832, y: 745, n: 4 }] }] });
+  const room: Room = { x0: 700, x1: 1140, top: 460, bottom: 900, door: { x: 1130, floor: 900 }, out: { x: 740, floor: 700 } };
+  const st = left([room])();
   assert.equal(st.proto.w5.web.groups![0].dir, -1);
   for (const easy of [false, true]) assert.deepEqual(walkFaults(st.proto.w5.web.groups![0], easy), []);
-  for (const rooms of [[], [{ x0: 900, x1: 1400, top: 400, bottom: 1100 }], [{ x0: 500, x1: 1400, top: 1000, bottom: 1400 }]]) assert.throws(left(rooms), /pads 'west': nothing under it, and no flag within 900 px/, JSON.stringify(rooms));
+  for (const rooms of [[], [{ ...room, x0: 900, x1: 1140, out: { x: 1100, floor: 900 } }], [{ ...room, x0: 0, x1: 440, door: { x: 20, floor: 700 }, out: { x: 400, floor: 700 } }]]) assert.throws(left(rooms), /pads 'west': nothing under it, and no flag within 900 px/, JSON.stringify(rooms));
+});
+
+/** THE SILK ROOM's shape (the lead, 12-22): two short crossings on two storeys, three leaves to the right, then two back left, 350 up in all */
+const SILK_ROOM: Room = { id: 'silk', x0: 0, x1: 440, top: 440, bottom: 900, door: { x: 12, floor: 900 }, out: { x: 60, floor: 550 } };
+const silkBeat = (ledge = 682, out = 550): Partial<Beat> => ({
+  floors: [{ x0: 0, x1: 84, y: 900 }, { x0: 356, x1: 440, y: ledge, thin: 24 }, { x0: 0, x1: 164, y: out, thin: 24 }, { x0: 440, x1: 2400, y: 900 }, { x0: 0, x1: 440, y: 1400 }],
+  pads: [{ id: 'up', at: [{ x: 132, y: 845, n: 0 }, { x: 220, y: 790, n: 2 }, { x: 308, y: 735, n: 4 }] }, { id: 'back', at: [{ x: 300, y: 635, n: 5 }, { x: 212, y: 590, n: 7 }] }],
+});
+test('A ROOM IS SHORT, SO ITS WEBS MAY BE FLOWN OVER, BUT NEVER TO ITS DOOR: the silk room is laid; the same leaves in no room are refused', () => {
+  const st = roomLevel([SILK_ROOM], silkBeat())();
+  assert.deepEqual(st.proto.w5.web.groups!.map((g) => [g.id, g.dir, g.from.by, g.to.by]), [['up', 1, 'bark', 'bark'], ['back', -1, 'bark', 'bark']]);
+  for (const g of st.proto.w5.web.groups!) for (const easy of [false, true]) assert.deepEqual(walkFaults(g, easy), []);
+  assert.throws(roomLevel([], silkBeat()), /pads 'back': shut, it can be flown over/);
+});
+test('and with every leaf shut its door out is out of reach, by every step he could take on the way: planted, each way in is refused by name', () => {
+  // (the ledge low enough to fly to, and the door from it; 214 up is still in Easy's reach, 218 in nobody's)
+  assert.throws(roomLevel([{ ...SILK_ROOM, out: { x: 60, floor: 560 } }], silkBeat(740, 560)), /room 'silk': its door out can be reached with every leaf shut.*from \(12, 900\) to the floor at 740.*to the floor at 560/s);
+  const step = (y: number) => () => { const b = silkBeat(); b.floors!.push({ x0: 0, x1: 60, y, thin: 24 } as never); return roomLevel([SILK_ROOM], b)(); };
+  assert.throws(step(720), /door out can be reached with every leaf shut.*to the floor at 720.*to the floor at 550/s);
+  // (a liana, a climbing vine, a long silk line: from high on any of them he is there)
+  assert.throws(roomLevel([SILK_ROOM], { ...silkBeat(), climbs: [{ x: 70, top: 640, bottom: 900 }] }), /door out can be reached with every leaf shut.*the vine at 70/s);
+  assert.throws(roomLevel([SILK_ROOM], { ...silkBeat(), lianas: [{ x: 220, top: 450, bottom: 700 }] }), /door out can be reached with every leaf shut.*the vine at 220/s);
+  assert.throws(roomLevel([SILK_ROOM], { ...silkBeat(), silkLines: [{ id: 'long', x: 40, top: 480, bottom: 800 }] }), /door out can be reached with every leaf shut.*the silk line at 40/s);
+  roomLevel([SILK_ROOM], { ...silkBeat(), silkLines: [{ id: 'short', x: 40, top: 610, bottom: 800 }] })();
 });
 
 test('the spider comes down once, never within its shy distance of him, bows, and goes; he walks at it: it goes up at once', () => {

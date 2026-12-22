@@ -1,0 +1,36 @@
+# gustOnce.test.ts on 946b28278
+TAP version 13
+# Subtest: ONE card per gust (normal): the chime tip said first, the lane's gust line is not said after it
+ok 1 - ONE card per gust (normal): the chime tip said first, the lane's gust line is not said after it
+  ---
+  duration_ms: 50.793267
+  type: 'test'
+  ...
+# Subtest: pin (normal): walking straight in, the lane's first card is still the gust line, byte for byte (4-2's first gust; the chime tip after it is gustRow's and chimeOnce's pin)
+ok 2 - pin (normal): walking straight in, the lane's first card is still the gust line, byte for byte (4-2's first gust; the chime tip after it is gustRow's and chimeOnce's pin)
+  ---
+  duration_ms: 13.990742
+  type: 'test'
+  ...
+# Subtest: ONE card per gust (easy): the chime tip said first, the lane's gust line is not said after it
+ok 3 - ONE card per gust (easy): the chime tip said first, the lane's gust line is not said after it
+  ---
+  duration_ms: 20.677223
+  type: 'test'
+  ...
+# Subtest: pin (easy): walking straight in, the lane's first card is still the gust line, byte for byte (4-2's first gust; the chime tip after it is gustRow's and chimeOnce's pin)
+ok 4 - pin (easy): walking straight in, the lane's first card is still the gust line, byte for byte (4-2's first gust; the chime tip after it is gustRow's and chimeOnce's pin)
+  ---
+  duration_ms: 12.791679
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 855.138333
+EXIT 0

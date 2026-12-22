@@ -1,0 +1,314 @@
+TAP version 13
+# Subtest: the adult (Normal): set down in a walled zone, he turns back to its climb 1,800 px behind him, never the one past the wall
+ok 1 - the adult (Normal): set down in a walled zone, he turns back to its climb 1,800 px behind him, never the one past the wall
+  ---
+  duration_ms: 2574.586622
+  type: 'test'
+  ...
+# Subtest: the kid (Easy): set down in a walled zone, he turns back to its climb 1,800 px behind him, never the one past the wall
+ok 2 - the kid (Easy): set down in a walled zone, he turns back to its climb 1,800 px behind him, never the one past the wall
+  ---
+  duration_ms: 1192.244601
+  type: 'test'
+  ...
+# Subtest: the adult (Normal): backing out by a climb whose ledge is on the side he came from (right), he tops out on the ledge the first time
+not ok 3 - the adult (Normal): backing out by a climb whose ledge is on the side he came from (right), he tops out on the ledge the first time
+  ---
+  duration_ms: 745.462488
+  type: 'test'
+  location: '/tmp/claude-0/s/827842345022/scratchpad/base/src/game/_final.test.ts:105:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    seed 2: 9 frames off the climb's far side (2 climbs; x 3208, 1730; stuck [])
+    
+    9 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 9
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/827842345022/scratchpad/base/src/game/_final.test.ts:126:14)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: the adult (Normal): backing out by a climb whose ledge is on the side he came from (left), he tops out on the ledge the first time
+not ok 4 - the adult (Normal): backing out by a climb whose ledge is on the side he came from (left), he tops out on the ledge the first time
+  ---
+  duration_ms: 479.144969
+  type: 'test'
+  location: '/tmp/claude-0/s/827842345022/scratchpad/base/src/game/_final.test.ts:105:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    seed 2: 10 frames off the climb's far side (2 climbs; x 792, 1730; stuck [])
+    
+    10 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 10
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/827842345022/scratchpad/base/src/game/_final.test.ts:126:14)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: the kid (Easy): backing out by a climb whose ledge is on the side he came from (right), he tops out on the ledge the first time
+not ok 5 - the kid (Easy): backing out by a climb whose ledge is on the side he came from (right), he tops out on the ledge the first time
+  ---
+  duration_ms: 327.205898
+  type: 'test'
+  location: '/tmp/claude-0/s/827842345022/scratchpad/base/src/game/_final.test.ts:105:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    seed 1: 25 frames off the climb's far side (2 climbs; x 3464, 1730; stuck [{"x":1151,"y":2000,"t":6.9,"dur":0,"what":"backed out by the climb at x 1100 3 times","step":null,"dip":null,"puzzle":false,"rescued":true}])
+    
+    25 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 25
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/827842345022/scratchpad/base/src/game/_final.test.ts:126:14)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: the kid (Easy): backing out by a climb whose ledge is on the side he came from (left), he tops out on the ledge the first time
+not ok 6 - the kid (Easy): backing out by a climb whose ledge is on the side he came from (left), he tops out on the ledge the first time
+  ---
+  duration_ms: 406.946924
+  type: 'test'
+  location: '/tmp/claude-0/s/827842345022/scratchpad/base/src/game/_final.test.ts:105:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    seed 1: 25 frames off the climb's far side (2 climbs; x 536, 1730; stuck [{"x":2849,"y":2000,"t":6.9,"dur":0,"what":"backed out by the climb at x 2900 3 times","step":null,"dip":null,"puzzle":false,"rescued":true}])
+    
+    25 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 25
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/827842345022/scratchpad/base/src/game/_final.test.ts:126:14)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: a frond's stand across a 120 px gap (4-9): the kid jumps the gap to it, never walks at it off the lip; no rescue
+not ok 7 - a frond's stand across a 120 px gap (4-9): the kid jumps the gap to it, never walks at it off the lip; no rescue
+  ---
+  duration_ms: 2922.850735
+  type: 'test'
+  location: '/tmp/claude-0/s/827842345022/scratchpad/base/src/game/_final.test.ts:153:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   'normal 2: over true, 3 times down in the zone, stuck ["backed out by the climb at x 800 3 times"]',
+    +   'normal 4: over true, 3 times down in the zone, stuck ["backed out by the climb at x 800 3 times"]',
+    +   'normal 8: over true, 3 times down in the zone, stuck ["backed out by the climb at x 800 3 times"]',
+    +   'easy 2: over true, 3 times down in the zone, stuck ["backed out by the climb at x 800 3 times"]',
+    +   'easy 4: over true, 3 times down in the zone, stuck ["backed out by the climb at x 800 3 times"]',
+    +   'easy 8: over true, 3 times down in the zone, stuck ["backed out by the climb at x 800 3 times"]'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'normal 2: over true, 3 times down in the zone, stuck ["backed out by the climb at x 800 3 times"]'
+    1: 'normal 4: over true, 3 times down in the zone, stuck ["backed out by the climb at x 800 3 times"]'
+    2: 'normal 8: over true, 3 times down in the zone, stuck ["backed out by the climb at x 800 3 times"]'
+    3: 'easy 2: over true, 3 times down in the zone, stuck ["backed out by the climb at x 800 3 times"]'
+    4: 'easy 4: over true, 3 times down in the zone, stuck ["backed out by the climb at x 800 3 times"]'
+    5: 'easy 8: over true, 3 times down in the zone, stuck ["backed out by the climb at x 800 3 times"]'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/827842345022/scratchpad/base/src/game/_final.test.ts:180:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: the adult (Normal): told of the leaf, he hops 4-9's crumbling stepping stones and never floats past one
+ok 8 - the adult (Normal): told of the leaf, he hops 4-9's crumbling stepping stones and never floats past one
+  ---
+  duration_ms: 1500.25242
+  type: 'test'
+  ...
+# Subtest: the kid (Easy): told of the leaf, he hops 4-9's crumbling stepping stones and never floats past one
+ok 9 - the kid (Easy): told of the leaf, he hops 4-9's crumbling stepping stones and never floats past one
+  ---
+  duration_ms: 1169.784568
+  type: 'test'
+  ...
+# Subtest: told of the leaf, a single pressed late off a crumbling stone is flown as a single: the leaf's flick never comes before it
+not ok 10 - told of the leaf, a single pressed late off a crumbling stone is flown as a single: the leaf's flick never comes before it
+  ---
+  duration_ms: 5459.001691
+  type: 'test'
+  location: '/tmp/claude-0/s/827842345022/scratchpad/base/src/game/_final.test.ts:327:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   'seed 3: at x 1464, y 1966 a jump was already spent before his press',
+    +   'seed 5: at x 2256, y 1984 a jump was already spent before his press',
+    +   'seed 6: at x 2059, y 1984 a jump was already spent before his press',
+    +   'seed 7: at x 1468, y 1951 a jump was already spent before his press',
+    +   'seed 9: at x 1266, y 1966 a jump was already spent before his press',
+    +   'seed 11: at x 1656, y 1984 a jump was already spent before his press',
+    +   'seed 12: at x 2266, y 1966 a jump was already spent before his press',
+    +   'seed 16: at x 1285, y 1939 a jump was already spent before his press'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'seed 3: at x 1464, y 1966 a jump was already spent before his press'
+    1: 'seed 5: at x 2256, y 1984 a jump was already spent before his press'
+    2: 'seed 6: at x 2059, y 1984 a jump was already spent before his press'
+    3: 'seed 7: at x 1468, y 1951 a jump was already spent before his press'
+    4: 'seed 9: at x 1266, y 1966 a jump was already spent before his press'
+    5: 'seed 11: at x 1656, y 1984 a jump was already spent before his press'
+    6: 'seed 12: at x 2266, y 1966 a jump was already spent before his press'
+    7: 'seed 16: at x 1285, y 1939 a jump was already spent before his press'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/827842345022/scratchpad/base/src/game/_final.test.ts:355:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: told of the leaf, a gap he fell short of is tried with a double the next time, wherever he pressed from
+not ok 11 - told of the leaf, a gap he fell short of is tried with a double the next time, wherever he pressed from
+  ---
+  duration_ms: 4930.326811
+  type: 'test'
+  location: '/tmp/claude-0/s/827842345022/scratchpad/base/src/game/_final.test.ts:363:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   'seed 1: a single again from x 1214 after falling short from 1217',
+    +   'seed 1: a single again from x 1225 after falling short from 1214',
+    +   'seed 1: rescued ["backed out by the climb at x 1000 3 times"]',
+    +   'seed 2: a single again from x 1223 after falling short from 1217',
+    +   'seed 2: a single again from x 1214 after falling short from 1223',
+    +   'seed 2: rescued ["backed out by the climb at x 1000 3 times"]',
+    +   'seed 3: a single again from x 1214 after falling short from 1217',
+    +   'seed 3: a single again from x 1214 after falling short from 1214',
+    +   'seed 3: rescued ["backed out by the climb at x 1000 3 times"]',
+    +   'seed 5: a single again from x 1223 after falling short from 1217',
+    +   'seed 5: a single again from x 1205 after falling short from 1223',
+    +   'seed 5: rescued ["backed out by the climb at x 1000 3 times"]',
+    +   'seed 6: a single again from x 1214 after falling short from 1217',
+    +   'seed 6: a single again from x 1205 after falling short from 1214',
+    +   'seed 6: rescued ["backed out by the climb at x 1000 3 times"]',
+    +   'seed 7: a single again from x 1214 after falling short from 1217',
+    +   'seed 7: a single again from x 1223 after falling short from 1214',
+    +   'seed 7: rescued ["backed out by the climb at x 1000 3 times"]',
+    +   'seed 8: a single again from x 1223 after falling short from 1217',
+    +   'seed 8: a single again from x 1223 after falling short from 1223',
+    +   'seed 8: rescued ["backed out by the climb at x 1000 3 times"]',
+    +   'seed 10: a single again from x 1223 after falling short from 1217',
+    +   'seed 10: a single again from x 1210 after falling short from 1223',
+    +   'seed 10: rescued ["backed out by the climb at x 1000 3 times"]',
+    +   'seed 12: a single again from x 1223 after falling short from 1217',
+    +   'seed 12: a single again from x 1214 after falling short from 1223',
+    +   'seed 12: rescued ["backed out by the climb at x 1000 3 times"]',
+    +   'seed 13: a single again from x 1205 after falling short from 1217',
+    +   'seed 13: a single again from x 1223 after falling short from 1205',
+    +   'seed 13: rescued ["backed out by the climb at x 1000 3 times"]'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'seed 1: a single again from x 1214 after falling short from 1217'
+    1: 'seed 1: a single again from x 1225 after falling short from 1214'
+    2: 'seed 1: rescued ["backed out by the climb at x 1000 3 times"]'
+    3: 'seed 2: a single again from x 1223 after falling short from 1217'
+    4: 'seed 2: a single again from x 1214 after falling short from 1223'
+    5: 'seed 2: rescued ["backed out by the climb at x 1000 3 times"]'
+    6: 'seed 3: a single again from x 1214 after falling short from 1217'
+    7: 'seed 3: a single again from x 1214 after falling short from 1214'
+    8: 'seed 3: rescued ["backed out by the climb at x 1000 3 times"]'
+    9: 'seed 5: a single again from x 1223 after falling short from 1217'
+    10: 'seed 5: a single again from x 1205 after falling short from 1223'
+    11: 'seed 5: rescued ["backed out by the climb at x 1000 3 times"]'
+    12: 'seed 6: a single again from x 1214 after falling short from 1217'
+    13: 'seed 6: a single again from x 1205 after falling short from 1214'
+    14: 'seed 6: rescued ["backed out by the climb at x 1000 3 times"]'
+    15: 'seed 7: a single again from x 1214 after falling short from 1217'
+    16: 'seed 7: a single again from x 1223 after falling short from 1214'
+    17: 'seed 7: rescued ["backed out by the climb at x 1000 3 times"]'
+    18: 'seed 8: a single again from x 1223 after falling short from 1217'
+    19: 'seed 8: a single again from x 1223 after falling short from 1223'
+    20: 'seed 8: rescued ["backed out by the climb at x 1000 3 times"]'
+    21: 'seed 10: a single again from x 1223 after falling short from 1217'
+    22: 'seed 10: a single again from x 1210 after falling short from 1223'
+    23: 'seed 10: rescued ["backed out by the climb at x 1000 3 times"]'
+    24: 'seed 12: a single again from x 1223 after falling short from 1217'
+    25: 'seed 12: a single again from x 1214 after falling short from 1223'
+    26: 'seed 12: rescued ["backed out by the climb at x 1000 3 times"]'
+    27: 'seed 13: a single again from x 1205 after falling short from 1217'
+    28: 'seed 13: a single again from x 1223 after falling short from 1205'
+    29: 'seed 13: rescued ["backed out by the climb at x 1000 3 times"]'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/827842345022/scratchpad/base/src/game/_final.test.ts:383:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 4
+# fail 7
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 25473.191176
+EXIT 1

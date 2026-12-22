@@ -1,0 +1,8 @@
+# raw line diff of every build line (errors, reached ids, stats, edges), lcdump --layouts 16, new 8f85d887c (logic of 701819995)
+builds in new: 3264; in 1234a6a7a: 3264
+vs 1234a6a7a (reference/qa-reports/ENG-SPIRE3/logs/job1-lcdump-head-1234a6a7a.txt): 0 lines differ
+builds in new: 3264; in d9cf32de4: 3264
+vs d9cf32de4 (reference/qa-reports/ENG-AIRFAST2/logs/lcdump-head-d9cf32de4.txt): 0 lines differ
+# every level check of every build (lcdumpall.ts: install.py's wrapper, every validateStage call at every depth: errors + reached ids, hashed per build), head d9cf32de4 vs new 8f85d887c
+checks: head checks=43903, new checks=43903
+build lines differing: 0

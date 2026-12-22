@@ -1,0 +1,5 @@
+#!/bin/bash
+# quickgates.sh <outdir> <procs>: gates.yml's short gates on this checkout's head, each its own log ending EXIT n
+O=$1; mkdir -p $O; cd /home/user/Sloths-Adventure- || exit 2; git rev-parse HEAD > $O/head.txt; export O
+printf '%s\n' "artcheck|node tools/perf/artcheck.mjs" "knowncheck|node tools/perf/knowncheck.mjs" "generality|npx tsx tools/engine/generalitycheck.ts" "coveragecheck|npx tsx tools/difficulty/coveragecheck.ts" "roadmapcheck|node tools/roadmapcheck.mjs" "timecheck|node tools/timecheck.mjs" "build-chunk|BASE_PATH=/Sloths-Adventure-/ npx vite build --outDir dist && CHUNKCHECK_BASE=/Sloths-Adventure-/ node tools/perf/chunkcheck.mjs" "seedplan|npx tsx tools/engine/registrycheck.ts --shards --print" "rolledplan|npx tsx tools/engine/rolledplan.ts --shards --print" | xargs -P $2 -d '\n' -I{} bash -c 'n="${1%%|*}"; c="${1#*|}"; { echo "\$ $c"; bash -c "$c"; echo "EXIT $?"; } > $O/$n.txt 2>&1' _ {}
+for f in $O/*.txt; do [ $(basename $f) = head.txt ] || echo "$(basename $f .txt): $(tail -1 $f) | $(tail -2 $f | head -1 | cut -c1-170)"; done

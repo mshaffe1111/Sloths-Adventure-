@@ -18,6 +18,7 @@ import { G } from './protoStage.ts';
 import { newSoft, SOFT, stepSoft, W5_TEACH, type SoftInput, type SoftState } from './w5Kit.ts';
 import { SOFT_ROW as T, SOFT_TOY, softToyLayout } from './direct/softHarness.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
+import { forgetSent } from './tipMemory.ts';
 
 const DT = 1 / 30;
 function run(s: SoftState, secs: number, inp: Partial<SoftInput>, easy = false) {
@@ -179,4 +180,28 @@ test('the Silk Shaker: a shed is one wiggle-free now, and a medal already earned
   const after = award(low, ctx, 3000);
   assert.ok(evaluate({ ...ctx, store: after.store }).includes('silk_40'));
   assert.equal(after.store.earned.silk_40, 2000, 'its date unchanged');
+});
+
+test("a level that takes the soft rule as known (`known: ['soft']`): Dot never says it there, and the soft is as soft as ever", () => {
+  for (const s of ['normal', 'easy'] as const) {
+    const heard = (known?: Array<keyof typeof W5_TEACH>) => {
+      setDifficulty(s);
+      forgetSent();
+      const lay = (q: 'normal' | 'easy') => ({ ...softToyLayout(q), ...(known ? { known } : {}) });
+      DIRECT_LEVELS[SOFT_TOY] = { id: SOFT_TOY, layouts: [{ normal: lay('normal'), easy: lay('easy') }] };
+      try {
+        const sim = withFixtureConfig(threadFixtureLevel(SOFT_TOY), () => new RealPlay(SOFT_TOY, 1));
+        const w5 = (sim.e as unknown as { w5: { held: boolean; onSoftNow: boolean } }).w5;
+        let sat = false;
+        // (on till he is over soft ground, then he stops on it)
+        for (let k = 0; k < 30 * 40 && !sat; k++) { sim.frame(w5.onSoftNow && k % 200 > 60 ? {} : { right: true }); sat = w5.held; }
+        for (let k = 0; k < 10; k++) sim.frame();
+        return { sat, soft: sim.said.some((l) => l.text === W5_TEACH.soft), wiggle: sim.said.some((l) => l.text === W5_TEACH.sat) };
+      } finally { delete DIRECT_LEVELS[SOFT_TOY]; }
+    };
+    assert.deepEqual(heard(), { sat: true, soft: true, wiggle: true }, `${s}, planted (no row): she says it`);
+    assert.deepEqual(heard(['soft']), { sat: true, soft: false, wiggle: true }, `${s}: known, unsaid; he still sits, and is still told how to get off`);
+    assert.throws(() => heard(['sofft' as 'soft']), /no such lesson as sofft/);
+  }
+  setDifficulty('normal');
 });

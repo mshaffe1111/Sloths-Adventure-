@@ -1,0 +1,11 @@
+== shard 5/6 base 6de38171b   22:48:35 up  2:00,  0 user,  load average: 0.25, 0.97, 1.29
+base 6de38171b seconds=666 rc=1 # tests 991 # pass 989 # fail 2 
+== shard 5/6 head 92710970b   22:59:41 up  2:11,  0 user,  load average: 2.99, 3.32, 2.56
+head 92710970b seconds=1041 rc=1 # tests 933 # pass 931 # fail 2 
+EXIT 0
+# base reds:
+not ok 46 - every packed piece and art file is drawn, or on the reasoned allow-list (which only shrinks)
+not ok 683 - piece hook: render() draws every layer once, in the frame's order: 'back' behind the platforms, 'world' behind him, 'front' over him, 'screen' after the world
+# head reds:
+not ok 46 - every packed piece and art file is drawn, or on the reasoned allow-list (which only shrinks)
+not ok 794 - every sheet a built stage draws is in its preload list, for every stage and roll 1-3 (QA 2026-10-29: blank waits at 80, 179, 201 and 650 s)

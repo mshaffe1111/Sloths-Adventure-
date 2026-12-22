@@ -1,0 +1,22 @@
+# 4-1-adult-normal-upright-fresh-head on 946b28278 clean 7:35 PM
+{"stage":"4-1","bot":"adult","setting":"normal","orient":"upright","wall":188,"end":"shrine","g":122,"x":21978,"exitX":22016,"lost":[],"hits":2,"rescues":0,"taps":12,"cardTaps":6,"pageErrors":0,"consoleErrors":0,"err":"","plats":[66,66],"endText":"NEW SKILL! YOU LEARNED Leaf Glide Open a big leaf and drift far over the drop. Flick up, keep your thumb on the glass. Yours to keep. Drops from 4-7 need it. Co"}
+  SAID STORY (Next): The vine held. Pokey hung from the end of it, turning a little, over the long white nothing where the ledge used to be.
+  SAID STORY (Next): She had hold of one of his claws and was pulling with everything she had. The vine didn't notice.
+  SAID STORY (Next): Waterfalls as tall as the sky. The water ran cloudy, which the old sloths say happens when the Heartbloom has stayed closed too long.
+  SAID 3.5s x451: DotFlick up into the trunk to grab it.Skip tips
+  SAID 4.9s x536: Dot+1Flick up into the trunk to grab it.Skip tips
+  SAID 5.4s x536: DotGrit falling means a rock's coming. Under the ledge, quick!Tap here when you've read it. I'll wait!
+  SAID 5.9s x536: Dot+1Grit falling means a rock's coming. Under the ledge, quick!Tap here when you've read it. I'll wait!
+  SAID 13s x2404: DotSlide your thumb up to climb.
+  SAID 15.5s x2776: DotSlide your thumb down to climb down.
+  SAID 20.6s x3512: Dot+1Slide your thumb down to climb down.
+  SAID 21.6s x3812: DotI counted your hearts, I count them every time now, don't ask.
+  SAID 23.6s x4022: Dot+1I counted your hearts, I count them every time now, don't ask.
+  SAID 30.2s x5132: DotA flag! Fall, and you start again here.
+  SAID 32.2s x5406: DotFlick up to hop up or over.
+  SAID 32.8s x5532: Dot+1Flick up to hop up or over.
+  SAID 38.5s x6625: DotFlick up by the post to grab on.
+  SAID 39s x6668: DotA flag! Fall, and you start again here.
+  SAID 87.6s x15249: DotShaky branches drop. Don't stop on them!
+  SAID 120.9s x21822: DotReach the shrine to finish the stage.
+EXIT 0
