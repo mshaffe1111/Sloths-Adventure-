@@ -15,7 +15,7 @@ import { stageSpec } from './stagePlan.ts';
 import { STAGE_PANELS } from './storyStage.ts';
 import { directStage } from './direct/registry.ts';
 import { layDirect, type Beat, type DirectLayout, type Floor, type Setting } from './direct/lay.ts';
-import { C, DOOR, STRICT, FIND_49, LEVEL_49, LINE_IDS_49, LINES_49, MOVES, PANEL_49, SPAWN, START, TURN_SAY, ringY } from './direct/level49.ts';
+import { ARC_UP, C, DOOR, STRICT, FIND_49, LEVEL_49, LINE_IDS_49, LINES_49, MOVES, PANEL_49, SPAWN, START, TURN_SAY, ringY } from './direct/level49.ts';
 import { DOT_LINES } from './dotLinesData.ts';
 import { STAGE_LINES } from './pokeyJournal.ts';
 import { DOT_HINTS } from './finds.ts';
@@ -26,6 +26,9 @@ import { spireDoorFaults } from './spire/spireDoor.ts';
 import { circ, farness, stripU } from './spire/spire.ts';
 import { DOUBLE_RISE } from './physics.ts';
 import { ROAD_STAGES } from './journalMet.ts';
+import { RealPlay } from './realPlay.ts';
+import { PAD_HOP_MS } from './padControl.ts';
+import { setDifficulty } from './difficulty.ts';
 
 const SETTINGS: Setting[] = ['normal', 'easy'];
 const cfg = () => ({ ...generateAllLevels().find((l) => l.id === '4-9')!, unlocked: true });
@@ -279,5 +282,36 @@ test("the game's own checks, both settings: the level check, the spire draws eve
     assert.deepEqual(spireKindFaults(st), [], `${s}: a kind with no round draw`);
     assert.deepEqual(spireDoorFaults(st.spire!, st.platforms), [], `${s}: a door`);
     assert.deepEqual(validateStage(st).errors, [], `${s}: the level check`);
+  }
+});
+
+test("the petals on the walk to the first door (ENG-49REDS): two arcs, each a rise and a fall, the last petal at the door's mouth; all taken in the real engine by a walk and the pad's shortest hop, both settings", () => {
+  assert.ok(ARC_UP >= 50, `an arc's rise ${ARC_UP} px reads as one`);
+  try {
+    for (const s of SETTINGS) {
+      const door = L(s).spire!.doors![DOOR.first], y = ringY(2);
+      const lastLedge = Math.max(...all(s, 'floors').filter((f) => f.crumble && f.y === y).map((f) => f.x1));
+      setDifficulty(s);
+      const r = new RealPlay('4-9', 1);
+      const flag = (r.stage.checkpoints ?? []).map((c) => c.x).filter((x) => x > lastLedge && x < door.x)[0];
+      const walk = r.stage.collectibles.filter((c) => c.type === 'flower' && c.x > flag && c.x < door.x && c.y < y && c.y > y - 200).sort((a, b) => a.x - b.x);
+      assert.deepEqual(walk.map((c) => walk[0].y - c.y), [0, ARC_UP, 0, 0, ARC_UP, 0], `${s}: two arcs, a rise and a fall each`);
+      assert.ok(door.x - walk[5].x > 0 && door.x - walk[5].x <= 200, `${s}: the last petal ${door.x - walk[5].x} px before the mouth, in view of it`);
+      // (he walks right from the flag and taps the pad's Jump before each raised petal)
+      r.useRealInput(PAD_HOP_MS);
+      r.stand(flag, y);
+      const live = () => r.stage.collectibles.filter((c) => walk.some((w) => w.id === c.id));
+      let hold = 0;
+      for (let i = 0; i < 600 && r.p.x < door.x - 60; i++) {
+        const next = live().some((c) => !c.collected && c.y < walk[0].y && c.x > r.p.x && c.x - r.p.x < 90);
+        const press = next && r.p.grounded && !hold;
+        if (press) hold = 2;
+        r.frame({ right: true, jump: hold > 0, press });
+        if (hold) hold--;
+      }
+      assert.deepEqual(live().filter((c) => !c.collected).map((c) => c.x), [], `${s}: petals left behind`);
+    }
+  } finally {
+    setDifficulty('normal');
   }
 });

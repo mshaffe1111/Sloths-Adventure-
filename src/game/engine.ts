@@ -10162,6 +10162,8 @@ export class GameEngine {
     ctx.save();
     clipOutsideRock(ctx, s, vw / 2, this.camera.y, vw, vh);
     renderScenery(ctx, worldId, this.camera.x, this.camera.y, vw, vh, this.gameTime, this.quality > 0, stripVh);
+    // (a far view laid by its level, layer 'far': after the strips, behind the rock and everything in the world, as on a flat stage)
+    if (this.pieces.length) drawPieces(this.pieces, ctx, 'far', this.pieceHost);
     // (the far face: the falls pour past behind the spire, World 4's own falls, faded in by the angle round)
     if (far > 0.02) drawFallBodies(ctx, { x: vw / 2 - s.r - FAR_LIGHT.fallsOut, width: 2 * (s.r + FAR_LIGHT.fallsOut), top: 0, bottom: vh }, 1, this.gameTime, far);
     ctx.restore();
