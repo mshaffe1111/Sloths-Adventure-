@@ -21,8 +21,6 @@ import { W5Moon } from './w5Moon.ts';
 import { drawMoonBack, drawMoonFront, warmMoonArt } from './w5MoonLook.ts';
 import { W5Rooms, type MissWhy, type RoomBox, type RoomPiece } from './w5Rooms.ts';
 import { drawCrowd, drawRoomsBack, drawRoomsFront } from './w5RoomsLook.ts';
-/** a card in a room leaves after this long (s): upright it can lie over the door he wants (the lead, 12-22) */
-const ROOM_CARD = 2.5;
 // ── /ENG-W5H ──
 import { carvingsForPokey } from './meecaCarved.ts';
 import { FLICKER_CLIPS } from './flickerClips.ts';
@@ -304,13 +302,13 @@ export class W5Play {
         say: (text) => h.say?.(text),
         sfx: (k) => h.sfx(k),
       });
-      if (rooms.at >= 0) h.tip(said(W5_TEACH.room), W5_TEACH.room, ROOM_CARD);
+      if (rooms.at >= 0) h.tip(said(W5_TEACH.room), W5_TEACH.room, 3.6);
     }
     if (!moon) return;
     moon.step(dt * (rooms?.rate ?? 1), { player: p, easy: !!h.easy, steer: h.steer, standing: h.standing, sfx: (k) => h.sfx(k) });
     if (!this.moonTold && moon.moons.some((m) => !m.dark && !m.follow && Math.abs(m.steps[0].x - p.x) < 620 && Math.abs(m.y - p.y) < 420)) {
       this.moonTold = true;
-      h.tip(said(W5_TEACH.moon), W5_TEACH.moon, rooms && rooms.at >= 0 ? ROOM_CARD : 4);
+      h.tip(said(W5_TEACH.moon), W5_TEACH.moon, 4);
     }
     // (THE STARE: the view opens a little about him, eased with it; a room holds its own view)
     if (moon.stare > 0 && !(rooms && (rooms.at >= 0 || rooms.playing))) {
@@ -1114,6 +1112,10 @@ export class W5Play {
     }
     // (and the table's card while it is up: Dot's bubble does not cover it)
     if (this.cardBox) out.push(this.cardBox);
+    // ── ENG-W5H ── (in a one-screen room, the door he wants: a card stays its whole reading time, and never lies over the way out)
+    const room = this.rooms?.crowd ? undefined : this.rooms?.row.rooms[this.rooms.at];
+    if (room) out.push({ x0: room.out.x - 60, y0: room.out.floor - 152, x1: room.out.x + 92, y1: room.out.floor + 6 });
+    // ── /ENG-W5H ──
     // (and every cocoon not yet open, and, while the pouch scene plays, Pokey himself: a scene line covered him up to his head and hid a
     // cocoon, so she walked past it, QA v198 sideways)
     (this.w5.cocoons ?? []).forEach((c, i) => {
