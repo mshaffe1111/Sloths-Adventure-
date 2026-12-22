@@ -396,6 +396,44 @@ test('the ring is painted at his pace: one square a frame at a run, never a squa
     for (const [dx, dy] of [[20, 0], [32, 12], [0, 40], [25, 40], [0, 60]]) assert.equal(run(dx, dy, 100).holes, 0, `at ${dx},${dy} a frame no square the view reaches is missing`);
     // (put back far away, as a respawn, then a run: the jump is no speed)
     assert.deepEqual(run(10, 0, 60, 6000), { most: 1, holes: 0 }, 'a run after a respawn far off');
+    // (a zoom easing while he rolls, in or out, 4-3's and 6-1's: a column that comes in is painted before it shows, as on a held zoom)
+    for (const [from, to] of [[1.64, 1.77], [1.77, 1.5], [1.5, 1.85]]) for (const dx of [20, -20]) {
+      releaseGroundChunks();
+      let x = 8000, holes = 0, most = 0;
+      const seen = new Set<unknown>();
+      for (let i = 0; i < 100; i++) {
+        const k = i < 40 ? from : to + (from - to) * 0.94 ** (i - 40);
+        if (i >= 40) x += dx;
+        const w = 900 / k, h = 900 / k;
+        main.setTransform(k, 0, 0, k, -x * k, -3000 * k);
+        const had = new Set(groundSquaresInk().map((q) => q.k));
+        recs.length = 0;
+        drawProtoScene(main, plats, [], [], 0, { x0: x, x1: x + w, y0: 3000, y1: 3000 + h }, st);
+        let made = 0;
+        for (const q of groundSquaresInk()) if (!seen.has(q.cv)) { seen.add(q.cv); made++; }
+        if (i < 40) continue;
+        most = Math.max(most, made);
+        for (let cy = Math.floor(3000 / 256); cy <= Math.floor((3000 + h) / 256); cy++) for (let cx = Math.floor(x / 256); cx <= Math.floor((x + w) / 256); cx++) if (!had.has(cx + ',' + cy)) holes++;
+      }
+      assert.equal(holes, 0, `zoom ${from} to ${to}, ${dx} a frame: squares missing`);
+      assert.ok(most <= 2, `zoom ${from} to ${to}, ${dx} a frame: ${most} squares in a frame`);
+    }
+    // (put somewhere and off again: the ring's squares ahead of him are painted before those behind, however near the view those are)
+    for (const dx of [2, -2]) {
+      releaseGroundChunks();
+      let x = 31 * 256 + (dx > 0 ? 10 : 246), looked = 0;
+      for (let i = 0; i < 14; i++) {
+        x += dx;
+        main.setTransform(2, 0, 0, 2, -x * 2, -3100 * 2);
+        recs.length = 0;
+        drawProtoScene(main, plats, [], [], 0, { x0: x, x1: x + 1023, y0: 3100, y1: 3500 }, st);
+        const has = new Set(groundSquaresInk().map((q) => q.k)), l = Math.floor(x / 256) - 1, r = Math.floor((x + 1023) / 256) + 1, [ahead, behind] = dx > 0 ? [r, l] : [l, r];
+        if (![12, 13].some((cy) => has.has(behind + ',' + cy))) continue;
+        looked++;
+        assert.ok([12, 13].every((cy) => has.has(ahead + ',' + cy)), `off at ${dx} a frame: a square behind him painted before those ahead`);
+      }
+      assert.ok(looked > 0, 'the ring was painted behind him too');
+    }
     // (the quota on its own: one when he stands or there is time, more only as the view closes in, never past the budget)
     assert.equal(ringQuota([200, 200, 200], 0, 3), 1);
     assert.equal(ringQuota([250, 250, 250, 250], 10, 3), 1);

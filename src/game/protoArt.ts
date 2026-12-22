@@ -2465,9 +2465,9 @@ interface GroundChunks {
   ring: { cx0: number; cx1: number; cy0: number; cy1: number; epoch: number; scale: number; dv: number; whole: boolean; pace: RingPace };
 }
 let chunks: GroundChunks | null = null;
-/** the ring's pace: the view's last corner, the fastest it has lately moved in a frame (world units), and whether the ring has been whole
+/** the ring's pace: the view's last edges, the fastest it has lately moved in a frame (world units), and whether the ring has been whole
  *  since the view last jumped, a sheet came in or the zoom changed (until then it fills as fast as the budget lets it) */
-interface RingPace { x: number; y: number; fast: number; settled: boolean }
+interface RingPace { x0: number; y0: number; x1: number; y1: number; fast: number; settled: boolean }
 /**
  * How many of the ring's squares to paint this frame. He runs some 25 frames before the view reaches the next column of the ring, and its
  * squares were painted three in the one frame all the same: a frame of 26 ms took 36, 12 took 29, 24 took 97 (5-1 sideways and upright, 1-6;
@@ -2550,7 +2550,7 @@ function drawGroundChunks(ctx: CanvasRenderingContext2D, platforms: Platform[], 
   const key = `${kitWorld}|${groundLook ?? ''}|${bankSig(banks)}`;
   if (!chunks || chunks.key !== key || chunks.plats !== platforms) {
     releaseGroundChunks();
-    chunks = { key, plats: platforms, tiles: new Map(), order: [], epoch: new Map(), at: new Map(), dv: new Map(), last: scale, lastDv: dvNow, ring: { cx0: NaN, cx1: NaN, cy0: NaN, cy1: NaN, epoch: -1, scale: 0, dv: NaN, whole: false, pace: { x: view.x0, y: view.y0, fast: 0, settled: false } } };
+    chunks = { key, plats: platforms, tiles: new Map(), order: [], epoch: new Map(), at: new Map(), dv: new Map(), last: scale, lastDv: dvNow, ring: { cx0: NaN, cx1: NaN, cy0: NaN, cy1: NaN, epoch: -1, scale: 0, dv: NaN, whole: false, pace: { x0: view.x0, y0: view.y0, x1: view.x1, y1: view.y1, fast: 0, settled: false } } };
   }
   const c = chunks;
   const held = Math.abs(scale - c.last) <= 1e-4 * scale && dvNow === c.lastDv;
@@ -2589,24 +2589,28 @@ function drawGroundChunks(ctx: CanvasRenderingContext2D, platforms: Platform[], 
   for (const cv of c.tiles.values()) if (cv) painted++;
   // (THE RING: with the budget this frame has left, the squares just OUTSIDE the view are painted before the view reaches them. A row
   //  of squares is wider than the budget, so a row that scrolled in unpainted put the WHOLE ground on the screen live for a frame, 70
-  //  gradients and three frames' worth of drawing, at every 256 px the view travelled (3-1's sky, ENG-31FIX's layout 6). Only while the
-  //  zoom holds, and never drawn live: a square is missing now only after the view jumps. The memory cap holds: once it is full (it is,
+  //  gradients and three frames' worth of drawing, at every 256 px the view travelled (3-1's sky, ENG-31FIX's layout 6). Never drawn live: a square is missing now only after the view jumps. The memory cap holds: once it is full (it is,
   //  after any travel) a ring square takes the place of the oldest square FARTHER off than the ring, and where the view and its ring
   //  alone fill the cap the ring stops there)
   //  (a ring that is whole is not looked at again until the view moves a square, a sheet arrives or the zoom changes: no keys are made
   //  for it on the frames between)
   const R = c.ring, pace = R.pace;
   // (a jump of the view past its ring, a respawn, is no speed: the squares it leaves missing set the pace by themselves)
-  const moved = Math.max(Math.abs(view.x0 - pace.x), Math.abs(view.y0 - pace.y));
+  const [dl, dr, du, dd] = [pace.x0 - view.x0, view.x1 - pace.x1, pace.y0 - view.y0, view.y1 - pace.y1]; // (each edge's way outward)
+  const moved = Math.max(Math.abs(dl), Math.abs(dr), Math.abs(du), Math.abs(dd));
   pace.fast = Math.max(moved <= 2 * CHUNK ? moved : 0, pace.fast * 0.9);
-  pace.x = view.x0;
-  pace.y = view.y0;
+  pace.x0 = view.x0;
+  pace.x1 = view.x1;
+  pace.y0 = view.y0;
+  pace.y1 = view.y1;
   if (missing > 0 || R.epoch !== sheetEpoch.n || R.scale !== scale || R.dv !== dvNow) pace.settled = false;
   if (R.cx0 !== cx0 || R.cx1 !== cx1 || R.cy0 !== cy0 || R.cy1 !== cy1 || R.epoch !== sheetEpoch.n || R.scale !== scale || R.dv !== dvNow) {
     R.cx0 = cx0; R.cx1 = cx1; R.cy0 = cy0; R.cy1 = cy1; R.epoch = sheetEpoch.n; R.scale = scale; R.dv = dvNow;
     R.whole = false;
   }
-  if (held && missing === 0 && !R.whole) {
+  // (while the zoom eases, a square never painted is painted all the same, at the scale of the moment: left out, as it was, every column a
+  //  roll brought in was missing, drawn live for two frames each, 4-3 and 6-1 upright. The ring is looked at again once the zoom holds)
+  if (missing === 0 && !R.whole) {
     // (the ring's squares still to paint, the nearest to the view first; an empty square is known for good; a painted one is painted again
     //  only if a sheet arrived since or the zoom has changed)
     const todo: Array<{ cx: number; cy: number; gap: number }> = [];
@@ -2614,11 +2618,13 @@ function drawGroundChunks(ctx: CanvasRenderingContext2D, platforms: Platform[], 
       for (let cx = cx0 - CHUNK_RING; cx <= cx1 + CHUNK_RING; cx++) {
         if (cy >= cy0 && cy <= cy1 && cx >= cx0 && cx <= cx1) continue;
         const k = cx + ',' + cy;
-        if (c.tiles.has(k) && (!c.tiles.get(k) || (c.epoch.get(k) === sheetEpoch.n && c.at.get(k) === scale && c.dv.get(k) === dvNow))) continue;
-        todo.push({ cx, cy, gap: Math.max(0, cx * CHUNK - view.x1, view.x0 - (cx + 1) * CHUNK, cy * CHUNK - view.y1, view.y0 - (cy + 1) * CHUNK) });
+        if (c.tiles.has(k) && (!held || !c.tiles.get(k) || (c.epoch.get(k) === sheetEpoch.n && c.at.get(k) === scale && c.dv.get(k) === dvNow))) continue;
+        // (a side the view is leaving is far off: its squares wait for those he is coming to, whatever the distance)
+        const side = (gap: number, d: number) => (gap > 0 && d < 0 ? gap + 2 * CHUNK : gap);
+        todo.push({ cx, cy, gap: Math.max(0, side(cx * CHUNK - view.x1, dr), side(view.x0 - (cx + 1) * CHUNK, dl), side(cy * CHUNK - view.y1, dd), side(view.y0 - (cy + 1) * CHUNK, du)) });
       }
     todo.sort((a, b) => a.gap - b.gap);
-    if (pace.settled) left = ringQuota(todo.map((q) => q.gap), pace.fast, left);
+    if (pace.settled || !held) left = ringQuota(todo.map((q) => q.gap), pace.fast, left);
     // (whole: every square of it looked at with budget to spare, or the cap has no room left to make)
     R.whole = true;
     for (const { cx, cy } of todo) {
@@ -2639,7 +2645,8 @@ function drawGroundChunks(ctx: CanvasRenderingContext2D, platforms: Platform[], 
       // (an empty square took no painting: it is not charged to the budget)
       if (cv) left--;
     }
-    if (R.whole) pace.settled = true;
+    if (!held) R.whole = false;
+    else if (R.whole) pace.settled = true;
   }
   for (let i = 0; i < c.order.length && (painted > keep || c.order.length > 400); ) {
     const k = c.order[i];
