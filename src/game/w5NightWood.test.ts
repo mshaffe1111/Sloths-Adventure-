@@ -4,9 +4,13 @@
 import './headlessDom.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { drawBoughMoss, mossy, rimOf, woodKey } from './w5NightWood.ts';
+import { readFileSync } from 'node:fs';
+import { drawBoughMoss, mossy, NIGHT_WOOD, rimOf, woodKey } from './w5NightWood.ts';
 import { drawTreeArt, warmTreeArt } from './greatTreeArt.ts';
 import { MOOD_LOOK } from './w5LightLook.ts';
+import { layDirect } from './direct/lay.ts';
+import { HALL_TOY, hallToyLayout, MOOD_ROW } from './direct/lightHarness.ts';
+import { threadFixtureLevel } from './threadFixtureStage.ts';
 import type { LightMood } from './w5LightRow.ts';
 import type { Platform } from './types.ts';
 
@@ -30,9 +34,19 @@ test('in every mood but daylight the great tree goes back into the dark, its gra
   assert.ok(MOOD_LOOK.evening.rim && MOOD_LOOK.moon.rim, 'the two night moods have it');
 });
 
+test("the moon lies along the great tree's top edges only where the light is the moon's (a trace in the evening), and never on the hollow", () => {
+  for (const mood of MOODS) assert.ok((MOOD_LOOK[mood].edgeLight ?? 0) <= (mood === 'moon' ? 1 : mood === 'evening' ? 0.25 : 0), mood);
+  assert.ok(MOOD_LOOK.moon.edgeLight! > 0.6);
+  assert.ok(NIGHT_WOOD.rim <= 10, 'a thin line: thicker, it read as snow');
+  // (the hollow's block of trunk is no crown: its corners are rounded and its top, which he can stand on, has the boughs' moss)
+  assert.match(readFileSync(new URL('./greatTreeArt.ts', import.meta.url), 'utf8'), /nightWood\([^;]*, n === 'greatTree'\)/);
+});
+
 test('moss on every thin bough that will hold him, whatever its width; none on one that shakes or is gone, on the ground, or by day', () => {
   for (const w of [35, 60, 80, 400]) assert.ok(mossy(bough({ width: w })));
   assert.ok(mossy(bough({ type: 'fragile' })));
+  const laid = layDirect(threadFixtureLevel(HALL_TOY), { ...hallToyLayout('normal'), height: 1300, beats: hallToyLayout('normal').beats.map((b, i) => (i ? b : { ...b, backdrops: [{ kind: 'treeArch' as const, x: 1000, floor: MOOD_ROW.floor }] })) }, 'normal');
+  assert.equal(laid.platforms.filter((p) => p.height > 50 && mossy(p)).length, 1, "the block over the great tree's hollow, as it is laid");
   for (const not of [{ type: 'fragile', fragileTimer: 0.4 }, { type: 'fragile', broken: true }, { height: 200 }, { art: 'kit' }, { type: 'bouncy' }] as Array<Partial<Platform>>) assert.ok(!mossy(bough(not)), JSON.stringify(not));
   assert.equal(rimOf({ a: 'gold', b: 'gold', k: 0 }), 0);
   assert.ok(Math.abs(rimOf({ a: 'gold', b: 'evening', k: 0.5 }) - MOOD_LOOK.evening.rim! / 2) < 1e-9, 'it comes with the night, never a switch');
