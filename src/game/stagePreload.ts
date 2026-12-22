@@ -17,6 +17,7 @@ import { BUD_URLS, budArtLoad } from './budArt.ts';
 import { KEEP_URLS, keepArtLoad } from './keepArt.ts';
 import { VIEW_URLS, viewArtLoad } from './pieces/viewPiece.ts';
 import { CRUMBLE_ART_URL, crumbleArtReady } from './crumbleArt.ts';
+import { DRY_BOUGH_URL, dryBoughReady } from './dryBough.ts';
 import { W7_FACE_URLS, w7FaceReady } from './w7FaceArt.ts';
 import { w810FaceReady } from './w810FaceArt.ts';
 import { FACE810_URL } from './w810FaceData.ts';
@@ -301,6 +302,9 @@ export function start(keys: readonly string[]): string[] {
     } else if (k === 'hud') {
       hudArtReady();
       urls.push(HUD_ATLAS_URL);
+    } else if (k === 'dry-bough') {
+      dryBoughReady();
+      urls.push(DRY_BOUGH_URL);
     } else if (k === 'crumble-tile') {
       crumbleArtReady();
       urls.push(CRUMBLE_ART_URL);
