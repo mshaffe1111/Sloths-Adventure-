@@ -671,7 +671,8 @@ export class FeastPlay {
     this.st.by = this.row.drops.map(() => ({ t: 0, still: 0 }));
   }
 
-  /** ROOM-RESTART (5-9's one-screen rooms): every row wholly or partly in the box as a fresh stage has it, and he is let go */
+  /** ROOM-RESTART (5-9's one-screen rooms): every row wholly or partly in the box as a fresh stage has it. Called on every frame for a room he
+   *  is not in, so what is under way outside the box (his sniff, his throw, the look's clock) runs on untouched */
   restartRoom(box: RoomBox, _t: number): void {
     const f = newFeast(this.row), R = this.row;
     const inBox = (x0: number, x1: number, y: number) => x1 > box.x0 && x0 < box.x1 && y >= box.y0 && y <= box.y1;
@@ -680,10 +681,10 @@ export class FeastPlay {
     R.cookies.forEach((c, i) => { if (inBox(c.x - COOKIE.w / 2, c.x + COOKIE.w / 2, c.y)) this.st.cookies[i] = f.cookies[i]; });
     const cakes = R.sniffs.map((s) => inBox(s.x - 1, s.x + 1, s.y));
     if (cakes.some(Boolean)) this.st.sniff = { ...this.st.sniff, done: this.st.sniff.done.map((d, i) => d && !cakes[i]), since: Infinity, n: cakes.every(Boolean) ? 0 : this.st.sniff.n };
-    this.st.sniff = { ...this.st.sniff, on: null };
-    this.st.fling = null;
     R.beetles.forEach((b, i) => { if (inBox(b.x - BEETLE.w / 2, b.x + BEETLE.w / 2, b.y)) this.st.breath[i] = 0; });
-    this.st.t = 0;
+    // (the look's clock is the whole feast's: it starts again only with all of it)
+    const ends = [...R.bridges.map((b) => [b.x0, b.x0 + b.n * (JELLY.w + b.gap), b.y]), ...R.drops.map((d) => [Math.min(d.x0, d.x1), Math.max(d.x0, d.x1), d.y]), ...R.cookies.map((c) => [c.x - 1, c.x + 1, c.y]), ...R.sniffs.map((c) => [c.x - 1, c.x + 1, c.y]), ...R.beetles.map((b) => [b.x - 1, b.x + 1, b.y])];
+    if (ends.length && ends.every(([a, z, y]) => inBox(a, z, y))) this.st.t = 0;
     this.place();
   }
 
@@ -755,6 +756,9 @@ export class FeastPlay {
       const line = SNIFF_LINES[s.sniff.n];
       if (line && h.say?.('tip:' + line, line, s.sniff.n === 1 ? 'Pokey' : 'Dot', 2.6, true)) this.heard(line);
     }
+    const on = this.st.sniff.on, fling = this.st.fling;
+    if (on && cakes[on.i]) this.breakOff();
+    if (fling) { const d = R.drops[fling.i]; if (inBox(Math.min(d.x0, d.x1), Math.max(d.x0, d.x1), d.y)) this.st.fling = null; }
   }
 }
 
