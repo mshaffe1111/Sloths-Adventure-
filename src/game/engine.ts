@@ -8883,6 +8883,8 @@ export class GameEngine {
     out.things = this.lineThings;
     out.maxHp = p.maxHp;
     out.lives = this.lives;
+    out.flags = 0;
+    for (const cp of this.currentStage.checkpoints ?? []) if (cp.reached) out.flags++;
     out.lostTo = this.lostTo;
     out.kickNear = this.input.kickNear;
     out.hints = this.proto?.hints ?? out.hints;

@@ -389,6 +389,40 @@ test('struggle: stuck is back and forth with no progress, never a clock (DOT-11)
   for (let t = 0; t < 40000; t += 100) assert.equal(s3.step(100, 100, 2000 - t / 40), null);
 });
 
+// (DIRECT-54, 12-22: "This way, Pokey! Try over here." while he crossed 5-4's tower the right way: it goes back left, and he had been further right and higher)
+test('struggle: a new flag is progress, whichever way the level goes to it; one who is stuck gets her within the same seconds, after a flag as before one', () => {
+  /** back and forth over `wide` px from x until she speaks (s); null: she never did in 5 minutes */
+  const stuckFor = (s: StruggleWatch, x: number, y: number, flags: number, wide = 200): number | null => {
+    for (let t = 0, at = 0, d = 1; t < 300; t += 1 / 30) {
+      at += (d * 200) / 30;
+      if (at > wide || at < 0) d = at > 0 ? -1 : 1;
+      if (s.step(1000 / 30, x + at, y, flags)) return t;
+    }
+    return null;
+  };
+  // the tower: up it he has been further right (13,000) and higher (300) already; each of its rounds goes left and back, a flag at each
+  const tower = (tell: boolean) => {
+    const s = new StruggleWatch();
+    s.restart(13000, 300);
+    let said = 0;
+    for (let round = 0; round < 6; round++) for (let k = 0; k < 4; k++) for (let i = 0; i < 60; i++) if (s.step(1000 / 30, 12600 - round * 60 + (k % 2 ? 200 - i * 3.3 : i * 3.3), 900 - round * 90, tell ? round : 0)) said++;
+    return said;
+  };
+  assert.equal(tower(true), 0);
+  assert.ok(tower(false) > 0, 'planted, the flags not told: she speaks');
+  const before = stuckFor(new StruggleWatch(), 1000, 500, 0)!;
+  const s = new StruggleWatch();
+  s.restart(5000, 100);
+  s.step(1000 / 30, 1000, 500, 3);
+  const after = stuckFor(s, 1000, 500, 3)!;
+  assert.ok(before > 0 && Math.abs(after - before) < 0.2, `${before.toFixed(1)} s, after a flag ${after.toFixed(1)} s`);
+  // (a flag heard of again is no news, and fewer of them, a run begun again, is none either)
+  const w = new StruggleWatch();
+  w.step(1000 / 30, 1000, 500, 4);
+  assert.ok(Math.abs(stuckFor(w, 1000, 500, 4)! - before) < 0.2);
+  assert.ok(Math.abs(stuckFor(w, 1000, 500, 1)! - 45) < 3, 'and never twice within 45 s');
+});
+
 test('struggle: three kicks in a row with nothing in reach is a thumb that meant to run', () => {
   const s = new StruggleWatch();
   assert.equal(s.kick(false), null);

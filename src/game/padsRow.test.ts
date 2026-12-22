@@ -458,6 +458,13 @@ test('the bow: he stops only in quiet: a creature near it, and he runs by; the m
   assert.deepEqual(bowFaults({ x: 2000, floor: 700 }, [{ id: 1, x: 0, y: 700, width: 3000, height: 100, type: 'solid' } as never], [{ x: 2700, y: 690 }, { x: 2100, y: 1200 }]), []);
 });
 
+test('Dot is told of each flag he reaches (GuideView.flags), once each: the struggle watch counts a new one as progress', () => onToy('5-74', 'normal', () => {
+  const sim = new RealPlay('5-74', 1), told = () => sim.e.guideView(emptyGuideView()).flags, cps = sim.e.currentStage.checkpoints as Array<{ x: number; y: number }>;
+  assert.ok(cps.length > 0);
+  assert.equal(told(), 0);
+  cps.forEach((c, i) => { sim.stand(c.x, c.y); for (let f = 0; f < 10; f++) sim.frame({}); assert.equal(told(), i + 1); });
+}));
+
 test('a line on a moment no row of the level publishes is refused, and the maker names it', () => {
   for (const [toy, on] of [['5-70', 'bow'], ['5-70', 'bell'], ['5-74', 'pads:three:crossed'], ['5-71', 'silk:doorbell'], ['5-74', 'pads:gate:herd']]) {
     assert.throws(() => layDirect(threadFixtureLevel(toy), withLine(toy, on, 'It bowed. Why did it bow?', 'Dot'), 'normal'), new RegExp(`waits on '${on}', no moment this level's`), `${on} on ${toy}`);
