@@ -2170,11 +2170,49 @@ function makeFit(img: HTMLImageElement, sky: Layer | null, pitch: number, dh: nu
 
 /** the light's strips are being drawn (their feet are kept by softStamp.ts) */
 let stripLit = false;
-const footIds = new WeakMap<object, number>();
-let footCount = 0;
-function footId(foot: object): number {
-  let n = footIds.get(foot);
-  if (!n) footIds.set(foot, (n = ++footCount));
+/**
+ * TWO PAINTINGS, ONE STAMP (ENG-LIGHT, 12-22; the lead's idea). By height a strip that is passing is drawn twice, the second mood over the first; and
+ * the light rests part way for as long as he is on one storey. So once the mix has stood still BLEND_STILL frames the two are laid into one picture, the
+ * same pixels as the two draws (a painting over a painting over the sky is the first two laid together over it), and that is stamped until the
+ * mix moves. One at a time: only one strip passes at once (RISE_PASS). Two paintings of different sizes are drawn as before.
+ */
+const BLEND_STILL = 4;
+let blend: { cv: HTMLCanvasElement; foot: HTMLCanvasElement; key: string; want: string; n: number; used: number } | null = null;
+/** the second painting to be laid into the strip being drawn, and how far it is in; `done`: it was */
+let stripMix: { img: HTMLImageElement; grade: string; t: number; done: boolean } | null = null;
+function dropBlend(): void {
+  if (blend) blend.cv.width = blend.cv.height = 0;
+  blend = null;
+}
+/** the two fits as one picture; null while the mix moves, or where they do not lie column on column */
+export function blendFits(a: Pick<Fitted, 'cv' | 'foot' | 'oy' | 'd'>, b: Pick<Fitted, 'cv' | 'foot' | 'oy' | 'd'> | undefined, t: number, now: number): { cv: HTMLCanvasElement; foot: HTMLCanvasElement } | null {
+  if (!b || !a.foot || !b.foot || a.cv.width !== b.cv.width || a.cv.height !== b.cv.height || a.oy !== b.oy || a.d !== b.d) return null;
+  const key = `${canvasId(a.cv)}>${canvasId(b.cv)}@${t}`;
+  blend ??= { cv: document.createElement('canvas'), foot: document.createElement('canvas'), key: '', want: '', n: 0, used: now };
+  blend.used = now;
+  if (blend.key === key && !canvasLost(blend.cv, 'backdrop blend')) return blend;
+  if (blend.want !== key) { blend.want = key; blend.n = 0; }
+  if (++blend.n < BLEND_STILL) return null;
+  blend.key = '';
+  // (a new foot each time: softStamp.ts tells feet apart by their canvas)
+  blend.foot = document.createElement('canvas');
+  for (const [to, x, y] of [[blend.cv, a.cv, b.cv], [blend.foot, a.foot, b.foot]] as const) {
+    to.width = x.width;
+    to.height = x.height;
+    const g = to.getContext('2d');
+    if (!g) return null;
+    g.drawImage(x, 0, 0);
+    g.globalAlpha = t;
+    g.drawImage(y, 0, 0);
+  }
+  blend.key = key;
+  return blend;
+}
+const canvasIds = new WeakMap<object, number>();
+let canvasCount = 0;
+function canvasId(foot: object): number {
+  let n = canvasIds.get(foot);
+  if (!n) canvasIds.set(foot, (n = ++canvasCount));
   return n;
 }
 /**
@@ -2208,12 +2246,26 @@ function drawFitted(ctx: CanvasRenderingContext2D, img: HTMLImageElement, part: 
   if (light) f.used = light.n;
   const r0 = (dh * k) / f.d;
   const r = Math.abs(r0 - 1) < 1e-9 ? 1 : r0;
-  const cv = f.cv;
+  let cv = f.cv, foot = f.foot, inkAt = inkTop(img);
+  if (stripMix && light && f.key === key) {
+    const was = fitGrade;
+    fitGrade = stripMix.grade;
+    const kb = fitKey(stripMix.img, sky, pitchF, dhF, k);
+    fitGrade = was;
+    const fb = fits.get(stripMix.img)?.find((q) => q.key === kb), one = blendFits(f, fb, stripMix.t, light.n);
+    if (one) {
+      ({ cv, foot } = one);
+      if (fb) fb.used = light.n;
+      stripMix.done = true;
+      // (from the first row either has paint in)
+      inkAt = Math.min(inkAt, inkTop(stripMix.img));
+    }
+  }
   const bw = cv.width;
   const ih = layerH(img);
   // (the strip's clear rows over its paint are left out: drawn, they changed no pixel and cost about a screen a set: stripInk.ts. A fit
   // with its painted sky over it starts at row 0)
-  const ink = f.sky || f.oy ? 0 : fitInkRow(inkTop(img), f.oy, f.d, ih);
+  const ink = f.sky || f.oy ? 0 : fitInkRow(inkAt, f.oy, f.d, ih);
   const q = ctx.imageSmoothingQuality;
   ctx.imageSmoothingQuality = 'low';
   // the top of the canvas on screen, in device pixels (whole: `top` is snapped, `oy` a whole row)
@@ -2255,10 +2307,10 @@ function drawFitted(ctx: CanvasRenderingContext2D, img: HTMLImageElement, part: 
     // (a screen taller than any phone: the sky's top row carries on up to the edge)
     if (sky && skyTop > 0) ctx.drawImage(cv, 0, f.sky0, bw, 1, px, 0, (bw * r) / k, skyTop + 1 / k);
     // the strip's last rows carry on down to the bottom of the view (up a climb the camera is in the air: drawStrip)
-    if (gap > 0 && f.foot && stripLit) {
+    if (gap > 0 && foot && stripLit) {
       // (ENG-LIGHT: the foot under its own columns only, stamped at the screen's own pixels: softStamp.ts)
       const l = Math.max(c0 - soft, dx), n = Math.min(c1, dx + bw * r) - l;
-      if (n > 0) stampSoft(ctx, `foot ${part} ${fitGrade}`, String(footId(f.foot)), f.foot, dx / k, top + dh - 1 / k, (bw * r) / k, gap + 2, ((gap + 2) * rowsToStop(top + dh - 1 / k, gap + 2, FOOT_H)) / FOOT_H, (l - dx) / (bw * r), (l - dx + n) / (bw * r));
+      if (n > 0) stampSoft(ctx, `foot ${part} ${fitGrade}`, String(canvasId(foot)), foot, dx / k, top + dh - 1 / k, (bw * r) / k, gap + 2, ((gap + 2) * rowsToStop(top + dh - 1 / k, gap + 2, FOOT_H)) / FOOT_H, (l - dx) / (bw * r), (l - dx + n) / (bw * r));
     } else if (gap > 0 && f.foot) {
       const fy = top + dh - 1 / k, rows = rowsToStop(fy, gap + 2, FOOT_H);
       if (rows === FOOT_H) ctx.drawImage(f.foot, 0, 0, FOOT_W, FOOT_H, px, fy, (bw * r) / k, gap + 2);
@@ -2445,6 +2497,7 @@ export function startLightBackdrop(world: number, base: W5Mood | null, first?: s
   lightBase = base;
   light = null;
   dropSoft();
+  dropBlend();
   dropGoing();
   if (base && first) showNamed(world, first);
 }
@@ -2471,6 +2524,7 @@ export function setLightBackdrop(world: number, want: LightBackdrop): void {
   // (two sets held is the most a level ever holds: meanwhile a strip keeps the one size it is drawn at, not the lighter quality steps' too,
   //  about 23 MB; a step then shows it scaled while the new size is made in slices)
   if (light.n % SPARE_FRAMES === 0) {
+    if (blend && light.n - blend.used > SPARE_FRAMES) dropBlend();
     // (and no set but the light's own: the general preload, stagePreload.ts, brings in the one the stage's number would play in, and it can
     //  land after the stage began: 52 MB nothing ever draws)
     holdOnly(world, [p.a, p.b, want.a, want.b]);
@@ -2662,8 +2716,18 @@ export function renderScenery(ctx: CanvasRenderingContext2D, world: number, camX
         // (BY HEIGHT: the same trees twice, so each strip of the second mood comes in over the first's own, column on column: no ghosts)
         const one = !ltB || (ltA && mB === 'raw') ? 0 : !ltA || mA === 'raw' ? 1 : null;
         for (const part of ['far', 'mid', 'near'] as const) {
-          const t = one ?? risePart(part, lt.k);
-          for (const [q, g, m, alpha] of [[ltA, gA, mA, t < 1 ? 1 : 0], [ltB, gB, mB, t]] as const) {
+          const t = one ?? risePart(part, lt.k), both = t > 0 && t < 1 && mA === 'fit' && mB === 'fit' && ltB![part];
+          if (both) {
+            stripMix = { img: both as HTMLImageElement, grade: gB, t, done: false };
+            fitGrade = gA;
+            stripMode = 'fit';
+            lightStrip(ltA!, part, 1);
+            stripMode = 'raw';
+            const { done } = stripMix;
+            stripMix = null;
+            if (done) continue;
+          }
+          for (const [q, g, m, alpha] of [[ltA, gA, mA, t < 1 && !both ? 1 : 0], [ltB, gB, mB, t]] as const) {
             if (!q || alpha <= 0) continue;
             fitGrade = g;
             stripMode = m;
