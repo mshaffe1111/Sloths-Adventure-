@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: 1 a frond unrolled across a 700 px gap is drawn wherever any of its bridge is on screen, and not when none is
+ok 1 - 1 a frond unrolled across a 700 px gap is drawn wherever any of its bridge is on screen, and not when none is
+  ---
+  duration_ms: 1.540524
+  type: 'test'
+  ...
+# Subtest: 1b a frond's drawn span runs from its root to the far end of its bridge, either way it unrolls (frondSpan)
+ok 2 - 1b a frond's drawn span runs from its root to the far end of its bridge, either way it unrolls (frondSpan)
+  ---
+  duration_ms: 0.128357
+  type: 'test'
+  ...
+# Subtest: 2 4-3, played: the mist settles while he stands, and stays settled while he walks on to the second hidden ledge and waits there
+ok 3 - 2 4-3, played: the mist settles while he stands, and stays settled while he walks on to the second hidden ledge and waits there
+  ---
+  duration_ms: 97.76759
+  type: 'test'
+  ...
+# Subtest: 1c rightward: wherever he stands on the bridge, the painting is under his feet (within 8 px), not arched over him
+ok 4 - 1c rightward: wherever he stands on the bridge, the painting is under his feet (within 8 px), not arched over him
+  ---
+  duration_ms: 2.559036
+  type: 'test'
+  ...
+# Subtest: 1d rightward: an unrolled fern bridge is ONE drawn image (no joins to show at a phone's density), baked once as the stage starts, not every frame
+ok 5 - 1d rightward: an unrolled fern bridge is ONE drawn image (no joins to show at a phone's density), baked once as the stage starts, not every frame
+  ---
+  duration_ms: 0.791579
+  type: 'test'
+  ...
+# Subtest: 1c leftward: wherever he stands on the bridge, the painting is under his feet (within 8 px), not arched over him
+ok 6 - 1c leftward: wherever he stands on the bridge, the painting is under his feet (within 8 px), not arched over him
+  ---
+  duration_ms: 0.785316
+  type: 'test'
+  ...
+# Subtest: 1d leftward: an unrolled fern bridge is ONE drawn image (no joins to show at a phone's density), baked once as the stage starts, not every frame
+ok 7 - 1d leftward: an unrolled fern bridge is ONE drawn image (no joins to show at a phone's density), baked once as the stage starts, not every frame
+  ---
+  duration_ms: 4.111875
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1278.481324

@@ -1,0 +1,19 @@
+head bb6206ab3 start 6:52:15 PM
+== BASE_PATH=/Sloths-Adventure-/ npx vite build
+  - plugin vite:css transform (10 calls)
+  … and 1 more
+See https://rolldown.rs/reference/InputOptions.checks#bundlertimings for more details.
+
+EXIT 0
+== node tools/perf/chunkcheck.mjs
+  ok       293,335 B    3,700,969 spare  assets/world-1-parts-BAM1qKZB.js
+  ok       282,671 B    3,711,633 spare  assets/story-DAuYVx36.js
+  ok       264,093 B    3,730,211 spare  assets/w6-ytX5NVTP.js
+chunkcheck: PASS
+EXIT 0
+== npm run build:store
+  … and 1 more
+See https://rolldown.rs/reference/InputOptions.checks#bundlertimings for more details.
+
+Store build check passed: dist has no tracking, ads, collector, service worker or outside addresses.
+EXIT 0

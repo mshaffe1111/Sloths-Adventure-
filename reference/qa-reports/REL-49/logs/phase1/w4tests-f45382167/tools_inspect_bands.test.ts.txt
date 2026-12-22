@@ -1,0 +1,82 @@
+TAP version 13
+# Subtest: score: a gentle stage is 0, a brutal one 100, on fixed anchors
+ok 1 - score: a gentle stage is 0, a brutal one 100, on fixed anchors
+  ---
+  duration_ms: 0.806693
+  type: 'test'
+  ...
+# Subtest: score: each part moves it the right way
+ok 2 - score: each part moves it the right way
+  ---
+  duration_ms: 0.240081
+  type: 'test'
+  ...
+# Subtest: score: the hardest jumps are the mean miss of the worst three
+ok 3 - score: the hardest jumps are the mean miss of the worst three
+  ---
+  duration_ms: 0.115769
+  type: 'test'
+  ...
+# Subtest: score: without the first-timer, only the inspector parts count (weights spread over them)
+ok 4 - score: without the first-timer, only the inspector parts count (weights spread over them)
+  ---
+  duration_ms: 0.471298
+  type: 'test'
+  ...
+# Subtest: bands: each world is the spread of its stages, the middle its median
+ok 5 - bands: each world is the spread of its stages, the middle its median
+  ---
+  duration_ms: 0.230734
+  type: 'test'
+  ...
+# Subtest: flags: a world whose band sits below the one before
+ok 6 - flags: a world whose band sits below the one before
+  ---
+  duration_ms: 0.353536
+  type: 'test'
+  ...
+# Subtest: flags: World 2 stage 8 as hard as a World 4 stage is above World 3's middle; a stage below the world before's middle
+ok 7 - flags: World 2 stage 8 as hard as a World 4 stage is above World 3's middle; a stage below the world before's middle
+  ---
+  duration_ms: 0.376239
+  type: 'test'
+  ...
+# Subtest: flags: Easy and Normal bands are judged apart
+ok 8 - flags: Easy and Normal bands are judged apart
+  ---
+  duration_ms: 0.109755
+  type: 'test'
+  ...
+# Subtest: Gemini's floors: Normal 70% in Worlds 1-5, 50% in 6-10; Easy 85% everywhere
+ok 9 - Gemini's floors: Normal 70% in Worlds 1-5, 50% in 6-10; Easy 85% everywhere
+  ---
+  duration_ms: 0.439285
+  type: 'test'
+  ...
+# Subtest: chart: one column per world, a dot per stage and setting, out-of-band stages named
+ok 10 - chart: one column per world, a dot per stage and setting, out-of-band stages named
+  ---
+  duration_ms: 0.781763
+  type: 'test'
+  ...
+# Subtest: score: timing pressure (round 4, 2026-10-28) makes a safe but demanding stage score harder, and counts only when measured
+ok 11 - score: timing pressure (round 4, 2026-10-28) makes a safe but demanding stage score harder, and counts only when measured
+  ---
+  duration_ms: 0.209712
+  type: 'test'
+  ...
+# Subtest: gate (LV-2): a Normal world under its floor, or under the world before it, fails; Easy is not gated
+ok 12 - gate (LV-2): a Normal world under its floor, or under the world before it, fails; Easy is not gated
+  ---
+  duration_ms: 0.162728
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 349.872474

@@ -204,7 +204,9 @@ export function stdPick(
   // (lost a life: flat on his back for the beat before the respawn, AN-1)
   if (p.downed) return out({ name: 'ko', bob: 0 });
   // World 5's soft ground (w5Kit.ts SOFT): heavy-eyed standing on soft, and sat in a soft seat. STAND-IN until his painted sleepy frames
-  // land (reference/qa-reports/ENG-W5A/ART-SPEC.md): his own eyes-shut 'blink' frame, side-on (the pop off draws his ordinary air frame)
+  // land (reference/qa-reports/ENG-W5A/ART-SPEC.md): his own eyes-shut 'blink' frame, side-on (the pop off draws his ordinary air frame).
+  // IN a seat he truly SITS, his painted low crouch, eyes shut (ENG-W5C, the lead's ruling 12-22: he stood in front of it)
+  if (p.sleepy?.seat && p.sleepy.seat !== 'pop' && has('duck')) return out({ name: 'duck', bob: 0 });
   if (p.sleepy && p.sleepy.seat !== 'pop' && (p.sleepy.seat || (p.sleepy.droop >= 2 && Math.abs(p.vx) < 10))) return out({ name: 'blink', bob: 0 });
   if (p.isVineSwinging) {
     // hanging by both hands from the vine (Matt, 2026-10-24: the leaping poses let go of it): the whole body turns with the vine,

@@ -25,6 +25,7 @@ import { cycle3 } from './clock.ts';
 import type { PatienceSpot } from './patience.ts';
 import type { Vine } from './types.ts';
 import { W5B_FRAMES } from './w5Props2Data.ts';
+import type { ChairStretch, Cushion, DiningPiece } from './w5Chairs.ts'; // ENG-W5C
 
 // ───────────────────────────── soft ground (the world's one rule) ─────────────────────────────
 //
@@ -270,6 +271,9 @@ export const TROLLEY = {
   turn: 0.6,
   /** parked at home at least this long (s) before it comes out again */
   park: 4,
+  /** but the FIRST time a parked one is this near ahead of him (px; w5Play.ts SEE, where its lesson is said) it sets out at once, so it is
+   *  never passed unseen behind its ferns with its lesson unsaid (DIRECT-51, 12-22); after that it keeps its round */
+  meet: 560,
   /** the shortest stretch (px): three bodies, so it rolls out, offers and goes home with room */
   minStretch: 288,
   /** bark (not soft, no gap) beyond each end of its stretch where he can wait (px): its reach and a body more */
@@ -292,6 +296,8 @@ export interface TrolleyState {
   seat: -1 | 0 | 1;
   /** seconds since it last offered its seat (for TROLLEY.cap) */
   since?: number;
+  /** he has met it: it set out for him, or was out within TROLLEY.farOffer ahead of him (then it keeps its round) */
+  met?: boolean;
 }
 
 /** where its body's left side is when it is home */
@@ -309,6 +315,8 @@ export interface TrolleyInput {
   onTop: boolean;
   /** on its offered seat, or held in it (the soft rule has him) */
   onSeat: boolean;
+  /** it is ahead of him in view, within TROLLEY.meet (w5Play.ts) */
+  seen?: boolean;
 }
 
 export interface TrolleyStep {
@@ -382,8 +390,10 @@ export function stepTrolley(tr: Trolley, s0: TrolleyState, inp: TrolleyInput, dt
     offer(s.dir);
   };
   if (s.phase === 'home') {
-    if (s.t >= T.park && !mouthBusy(tr, inp)) {
-      Object.assign(s, { phase: 'roll', t: 0, dir: -tr.home });
+    // (the first time he sees it parked it sets out at once: TROLLEY.meet; the walking one only: ENG-W5G's rail trolley has its own rule)
+    const meet = !!inp.seen && !s.met && !(tr as { rail?: unknown }).rail;
+    if ((s.t >= T.park || meet) && !mouthBusy(tr, inp)) {
+      Object.assign(s, { phase: 'roll', t: 0, dir: -tr.home, met: s.met || meet });
       rolled = true;
     }
   } else if (s.phase === 'turn') {
@@ -430,6 +440,7 @@ export function stepTrolley(tr: Trolley, s0: TrolleyState, inp: TrolleyInput, dt
       }
     }
   }
+  if (inp.seen && s.phase !== 'home' && Math.max(trolleyGap(s.x, inp.mid, 1), trolleyGap(s.x, inp.mid, -1)) < T.farOffer) s.met = true;
   return { s, dx, rolled, offered };
 }
 
@@ -1168,10 +1179,22 @@ export interface W5Extras {
   /** shy orchids by the road (laid by data: lay.ts Beat.shyOrchids): dressing, never a floor */
   shy?: ShyOrchid[];
   /** the firefly's one pass at the screen's left edge, when he first reaches x (laid by data: lay.ts Beat.firefly) */
-  firefly?: { x: number };
+  firefly?: { x: number; when?: import('./w5LightRow.ts').LightMoment };
+  /** (ENG-LIGHT) the light by his x, in place of `mood` (laid by data: lay.ts DirectLayout.light; w5LightRow.ts) */
+  light?: import('./w5LightRow.ts').LightStop[];
+  /** (ENG-LIGHT) the lamps, lanterns and candles, lit by the light row's mood (laid by data: lay.ts Beat.lights) */
+  lights?: import('./w5LightRow.ts').LightSource[];
   /** the bounce blooms (laid by data: lay.ts Beat.blooms; their bouncy platforms are in the stage), and whether each is over water: the
    *  first over water in view brings Dot's line (W5_TEACH.bloom) */
   blooms?: Array<{ x: number; y: number; wet: boolean }>;
+  // ── ENG-W5C ── the polite chairs, the dining room and the bounce cushions (w5Chairs.ts; laid by data: lay.ts Beat.chairs/dining/cushions)
+  followers?: ChairStretch[];
+  dining?: DiningPiece[];
+  cushions?: Cushion[];
+  /** (ENG-W5E) 5-4's musical web: the leaf pads in a tune, the silk lines that let go, the spider who bows (w5Pads.ts) */
+  web?: import('./w5Pads.ts').W5Web;
+  /** ENG-W5D: the feast at bug size (laid by data: lay.ts Beat's FeastBeat rows; w5Feast.ts) */
+  feast?: import('./w5Feast.ts').FeastRow;
 }
 
 // ───────────────────────────── 5-5: the rest branch ─────────────────────────────
@@ -1200,10 +1223,16 @@ export const W5_TEACH = {
   sat: 'Wiggle! Left, right, left, right!',
   /** the first stump with a sparkle (the lead's words, 12-21) */
   stump: 'A sparkle on bare bark. Stand by it a moment.',
-  /** the first bounce bloom over water (a STAND-IN line, the lead's 12-21, until the lead sends the words; rowsRow.test.ts holds it) */
-  bloom: 'A bouncy bloom. Hop on it and it tosses you over.',
-  /** the first polite trolley (the lead's words, 12-21; w5Trolley.test.ts holds them verbatim) */
-  trolley: 'A polite trolley. Hop over it, or wait on the bark.',
+  /** the first bounce bloom over water (the lead's words, 12-22; rowsRow.test.ts holds them) */
+  bloom: 'A bouncy bloom! Land on it to cross.',
+  /** the first polite trolley (the lead's words, 12-22; w5Trolley.test.ts holds them verbatim) */
+  trolley: 'How polite. Flick up and hop over it.',
+  // ── ENG-W5C ── (the lead's words, 12-22, direct-52.txt; w5Chairs.test.ts holds them verbatim)
+  follow: 'It moved! Look at it and it stops.',
+  back: 'The wooden back is safe. The seat isn\'t.',
+  // (ENG-W5E: the lead's words, direct-54.txt 12-22; padsRow.test.ts holds them verbatim)
+  pads: 'Watch first. They go in order.',
+  silkline: 'Shiny ones let go! Green ones hold.',
   chair: 'Soft chairs. They pull you in as you pass. Slide right on by, and never sit down',
   cake: 'Tiny cakes! They look like treats, but they make you sleepy and slow. Flick up and jump over them',
   ate: 'You ate the cake! Now you\'re sleepy and slow. Keep going, it wears off',

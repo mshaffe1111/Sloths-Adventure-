@@ -38,7 +38,7 @@ test("the budget carries the fact only where an EARLIER stage's lesson taught th
 test('nothing shipped gains the fact: World 1 ships no lessons row, and a stage the old rule already counts carries nothing new', () => {
   const M1 = w1World().manifest, M5 = W5_MANIFEST;
   for (let m = 1; m <= 9; m++) for (const d of ['normal', 'easy'] as const) assert.equal(planBudget(cfgOf(`1-${m}`), M1, d).doubleTaught, undefined, `1-${m} ${d}`);
-  assert.equal(M5.lessons?.double, '5-1', "World 5's row names the double");
+  assert.equal(M5.lessons?.double, '5-2', "World 5's row names the double");
   for (const id of ['5-2', '5-7', '5-9']) assert.equal(planBudget(cfgOf(id), M5, 'normal').doubleTaught, undefined, id);
 });
 

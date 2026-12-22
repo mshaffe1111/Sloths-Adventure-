@@ -3,7 +3,7 @@
 Lane ENG-MOSSEND, branch t-eng-mossend, base 99e3ca85d (origin/t-eng-47b). Brief: `reference/handoffs/briefs-1219/eng-mossend.txt` on the
 lead's branch. Every time below is Eastern, from `TZ=America/New_York date`.
 
-## The cause (checkpoint 1, 2:50 PM)
+## The cause (checkpoint 1, 12-19 2:50 PM)
 `src/game/mossSlide.ts` `at()` (base lines 149-153) read the slide's table as rows every MOSS.ds (2 px), the LAST row too. A run's length
 is almost never a whole number of rows, so the last row is shorter, and `mossAt(m, m.len)` came out SHORT of the run's end: (1399.57,
 839.87) for an end at (1400, 840). On a level end the height is the same, so nothing showed. On a slope his feet were 0.13 px ABOVE the
@@ -59,7 +59,7 @@ s = len - 0.01, every frame, for ever. Each re-catch kept only v cos a of his sp
 
 Nothing draws differently, so there are no pictures: only his position in the last 2 px of a run, and the frame he leaves it, changed.
 
-## Job 2: flowerReach knows the moss (the lead's ask, 3:11 PM; its own commit 98ee90018)
+## Job 2: flowerReach knows the moss (the lead's ask, 12-19 3:11 PM; its own commit 98ee90018)
 DIRECT-47's 4-7 petals laid along the moss slopes failed flowerReach.test, though validateStage passed them. flowerReach (badPickups,
 reachable) judged a pickup by platforms, vines, ropes, water and glide only.
 - `src/game/mossSlide.ts:74-81`: `MOSS_PICK` { over 130, under 5 } and `mossPickup(m, x, y)`. This is the level check's rule, moved out
@@ -87,7 +87,7 @@ reachable) judged a pickup by platforms, vines, ropes, water and glide only.
 | tsc, generality | exit 0; `26 literals, 26 known` PASS | inline |
 | Not run | the other ~100 test files that import levelCheck.ts. Its change is the same rule moved (130 over, 5 under, the same surface height), and the lock builds every stage through it | |
 
-## Job 3: realReach on the moss (the lead's ask, 3:19 PM; commits 9847ab61f, 78237206a, 367f2437a)
+## Job 3: realReach on the moss (the lead's ask, 12-19 3:19 PM; commits 9847ab61f, 78237206a, 367f2437a)
 DIRECT-47 found two gaps on its 4-7: (a) a leaf gap the engine crosses read as unreachable; (b) a thin high-road shelf read as a trap.
 CHECKED on its 4-7 (t-direct-47 d8da67aa9 merged with my 7bde1b1fa in a scratch worktree). The causes were not the ones guessed:
 - **(a)** viaMoss did offer the leaf move. In the air after the throw, `run()`'s steer capped him at run speed (285 px/s) and pressed
@@ -163,4 +163,4 @@ at 367f2437a (logs6/t-*.txt).
 - A plant that stays green means the change is not needed. Take it out (the mossReach.ts flight here).
 
 ## Hours and cost
-Started 2:46 PM ET; checkpoint 1 at 2:50 PM; fix green and pushed (c0e956396) before 2:56 PM; bar done at 3:14 PM (the lock's two runs, about 14 min each, were most of it). Job 3 (realReach) started 3:26 PM, its bar done at 3:52 PM. Job 2 (flowerReach) started 3:14 PM, done at 3:26 PM. Cost: get_session gives no dollar figure for this session; REPORTED, not checked.
+Started 12-19 2:46 PM ET; checkpoint 1 at 12-19 2:50 PM; fix green and pushed (c0e956396) before 12-19 2:56 PM; bar done at 12-19 3:14 PM (the lock's two runs, about 14 min each, were most of it). Job 3 (realReach) started 12-19 3:26 PM, its bar done at 12-19 3:52 PM. Job 2 (flowerReach) started 12-19 3:14 PM, done at 12-19 3:26 PM. Cost: get_session gives no dollar figure for this session; REPORTED, not checked.
