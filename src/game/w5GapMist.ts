@@ -3,14 +3,15 @@
  * showed a bright mossy bank a step under the lip, crisp as a floor, and with a drop that costs a heart a child would step down onto it.
  * So over a gap, from just under the lip, everything painted behind the play sinks into mist in the mood's own colour, and the mist into
  * the dark. What he can stand on or take in the gap is drawn after it, crisp. A gap that costs nothing (a pool he is set back from:
- * GeneratedStage.safeWater, laid per setting) has no mist, so the look itself says which gap costs. Only on levels with a light row.
+ * GeneratedStage.safeWater, laid per setting) has no mist, so the look itself says which gap costs. On World 5's direct levels: in their light
+ * row's mood, or, with no row yet, in their number's (gapLight).
  *
  * The line it begins at follows the HIGHER lip, where he steps off, and eases down to the lower one by the far side: under the lower lip
  * alone, the bank still showed beside the higher (5-1's last lip).
  */
 import { MOOD_LOOK, lessMotion } from './w5LightLook.ts';
 import type { LightMood } from './w5LightRow.ts';
-import { paintedBank } from './w1Pits.ts';
+import { w5Mood } from './w5Backdrop.ts';
 import type { Platform } from './types.ts';
 
 export const GAP_MIST = {
@@ -35,19 +36,32 @@ export interface FallCost { waterY?: number; safeWater?: ReadonlyArray<{ x0: num
 /** a gap that costs: its two sides, and its lips' tops (the left's, the right's) */
 export interface CostlyGap { x0: number; x1: number; yl: number; yr: number }
 
+/** a solid piece this deep is ground (a thinner one is a bough or a ledge) */
+const DEEP = 90;
+
+/** the light a stage's mist takes: its row's, or its number's own on a World 5 level with no row; null on any other stage */
+export function gapLight(stage: { direct?: boolean; config: { id: string } }, row: { a: LightMood; b: LightMood; k: number } | null | undefined): { a: LightMood; b: LightMood; k: number } | null {
+  if (row) return row;
+  const m = stage.direct ? w5Mood(stage.config.id) : null;
+  if (!m) return null;
+  const mood: LightMood = m === 'twilight' ? 'evening' : m === 'night' ? 'moon' : m;
+  return { a: mood, b: mood, k: 0 };
+}
+
 /**
- * The gaps with no ground at all between two banks of painted earth, but not those a free pool fills (more than half of it): there a fall is
- * a splash and back. What stands in a gap (a bough, a pad, a chair) is no bank and changes nothing: it is drawn over the mist
+ * The gaps with no ground at all between two pieces of it (earth, cake, a cloth to the floor: anything solid that goes DEEP down), but not those a free pool fills (more than half of it): there a fall is
+ * a splash and back. What stands in a gap (a bough, a pad, a cookie) is no ground and changes nothing: it is drawn over the mist
  */
 export function costlyGaps(platforms: readonly Platform[], stage: FallCost): CostlyGap[] {
   if (stage.waterY === undefined && stage.softLand) return [];
-  const earth = platforms.filter((q) => q.type === 'solid' && paintedBank(q)).sort((a, b) => a.x - b.x);
+  const earth = platforms.filter((q) => q.type === 'solid' && !q.broken && q.height >= DEEP).sort((a, b) => a.x - b.x);
   const out: CostlyGap[] = [];
   let end = -Infinity;
-  const topAt = (x: number) => Math.min(...earth.filter((q) => q.x <= x && q.x + q.width >= x).map((q) => q.y));
+  // (a lip's top: of the pieces that end right at the gap, never of a thing standing on the ground near it)
+  const lip = (x: number, side: (q: Platform) => number) => Math.min(...earth.filter((q) => Math.abs(side(q) - x) < 3).map((q) => q.y));
   for (const q of earth) {
     if (Number.isFinite(end) && q.x - end >= GAP_MIST.least) {
-      const g = { x0: end, x1: q.x, yl: topAt(end), yr: topAt(q.x) };
+      const g = { x0: end, x1: q.x, yl: lip(end, (b) => b.x + b.width), yr: lip(q.x, (b) => b.x) };
       const free = stage.waterY === undefined ? 0 : (stage.safeWater ?? []).reduce((n, s) => n + Math.max(0, Math.min(s.x1, g.x1) - Math.max(s.x0, g.x0)), 0);
       if (free <= (g.x1 - g.x0) / 2) out.push(g);
     }

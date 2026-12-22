@@ -4,7 +4,7 @@
 import './headlessDom.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { costlyGaps, GAP_MIST, mistAt, mistLine } from './w5GapMist.ts';
+import { costlyGaps, GAP_MIST, gapLight, mistAt, mistLine } from './w5GapMist.ts';
 import { layDirect } from './direct/lay.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { HALL_TOY, hallToyLayout, MOOD_ROW } from './direct/lightHarness.ts';
@@ -34,8 +34,9 @@ test('water that costs a heart is misted; a pool he is set back from is not, and
 test('ground under the gap, however deep, is ground: no mist; a bough, a chair or a crack in the floor makes no gap', () => {
   assert.deepEqual(costlyGaps([bank(0, 500, 900), bank(500, 300, 1200), bank(800, 500, 900)], {}), []);
   assert.deepEqual(costlyGaps([bank(0, 500, 900), bank(510, 500, 900)], {}), []);
-  const over = [bank(0, 500, 900), bank(800, 500, 900), bank(580, 120, 880, { height: 24 }), bank(560, 90, 900, { art: 'kit' } as Partial<Platform>)];
-  assert.deepEqual(costlyGaps(over, {}).map((g) => [g.x0, g.x1]), [[500, 800]]);
+  const over = [bank(0, 500, 900), bank(800, 500, 900), bank(580, 120, 880, { height: 24 }), bank(470, 28, 870, { art: 'kit' } as Partial<Platform>)];
+  assert.deepEqual(costlyGaps(over, {}), [{ x0: 500, x1: 800, yl: 900, yr: 900 }], 'and a pot by the lip does not raise it');
+  assert.equal(costlyGaps([bank(0, 500, 900, { art: 'kit' } as Partial<Platform>), bank(800, 500, 900, { art: 'kit' } as Partial<Platform>)], {}).length, 1, 'ground made of cake is ground');
 });
 
 test('it hangs from the lip he steps off, eases to the lower lip by the far side, and is near full 70 px down', () => {
@@ -49,4 +50,12 @@ test('it hangs from the lip he steps off, eases to the lower lip by the far side
   assert.equal(mistAt(GAP_MIST.from), 0);
   assert.ok(mistAt(90) >= 0.95, 'the painted bank, about 90 px under the lip, is gone');
   assert.equal(mistAt(GAP_MIST.full), GAP_MIST.a);
+});
+
+test("whose light: the row's; a direct level with none, its number's; a live stage and another world, no mist at all", () => {
+  const row = { a: 'gold', b: 'dusk', k: 0.5 } as const, at = (id: string, direct?: boolean) => gapLight({ direct, config: { id } }, null);
+  assert.equal(gapLight({ direct: true, config: { id: '5-1' } }, row), row);
+  assert.deepEqual([at('5-3', true)!.a, at('5-5', true)!.a, at('5-8', true)!.a], ['gold', 'dusk', 'evening']);
+  assert.equal(at('5-3'), null);
+  assert.equal(at('4-8', true), null);
 });
