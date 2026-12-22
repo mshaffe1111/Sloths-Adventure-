@@ -328,8 +328,9 @@ export interface Beat extends FeastBeat {
    *  by propFaults as a prop is */
   softBeds?: Array<{ kind: SoftBedKind; x: number; floor: number; take?: 'A' | 'B' }>;
   /** SHY ORCHIDS (World 5, ENG-W5B; w5Kit.ts SHY, stepShy): roadside orchids that close as he passes and open again behind him; dressing,
-   *  never a floor or a cost; each stands on a floor at its x (shyFaults) */
-  shyOrchids?: Array<{ x: number; floor: number; w?: number }>;
+   *  never a floor or a cost; each stands on a floor at its x (shyFaults). `opens`: this one opens again that far behind him (px, 40 to 220;
+   *  220 without it), and pops open: 60 to 100 where he should see it, upright shows about 125 behind him */
+  shyOrchids?: Array<{ x: number; floor: number; w?: number; opens?: number }>;
   /** MEECA'S CARVING on a trunk (World 5, ENG-W5B; w5Kit.ts Carving): `warn` names which warning (meecaLines.ts MEECA_WARNINGS id); its
    *  letters are the ones the player cut (meecaCarved.ts), read as the stage starts */
   carvings?: Array<{ x: number; floor: number; warn: string; size?: number }>;
@@ -1156,7 +1157,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
       platforms.push({ id: tr.seatId, x: hx - TROLLEY.seatOut, y: r.floor - TROLLEY.seatUp, width: TROLLEY.seatW, height: Math.max(L.height - (r.floor - TROLLEY.seatUp), GROUND_MIN), type: 'solid', style: 'log', art: 'kit', soft: true, broken: true } as Platform);
       trolleys.push(tr);
     }
-    for (const o of b.shyOrchids ?? []) shy.push({ x: o.x, y: o.floor, w: o.w ?? SHY.w });
+    for (const o of b.shyOrchids ?? []) shy.push({ x: o.x, y: o.floor, w: o.w ?? SHY.w, ...(o.opens !== undefined ? { opens: o.opens } : {}) });
     for (const c of b.carvings ?? []) {
       const w = MEECA_WARNINGS.find((m) => m.id === c.warn);
       if (!w) throw new Error(`direct level ${config.id}: beat '${b.name}': no warning '${c.warn}' to carve (meecaLines.ts MEECA_WARNINGS)`);
@@ -1505,6 +1506,8 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   // (a shy orchid stands on a floor at its x: dressing that floats in the air is a mistake in the row)
   const shyBad = shy.filter((o) => !platforms.some((q) => !q.broken && q.type === 'solid' && Math.abs(q.y - o.y) < 1 && o.x >= q.x && o.x <= q.x + q.width));
   if (shyBad.length) throw new Error(`direct level ${config.id}: shy orchids: ${shyBad.map((o) => `the orchid at ${o.x} has no floor under it`).join('; ')}`);
+  const shyOff = shy.filter((o) => o.opens !== undefined && !(o.opens >= SHY.opensMin && o.opens <= SHY.behind));
+  if (shyOff.length) throw new Error(`direct level ${config.id}: shy orchids: ${shyOff.map((o) => `the orchid at ${o.x} opens again at ${o.opens} px (${SHY.opensMin} to ${SHY.behind})`).join('; ')}`);
   // (ENG-W5E: the musical web, laid and checked: every group's fair walk on both settings, every silk line's floor, one bowing spider)
   const deadlyBelow = (x: number, y: number) => !platforms.some((q) => q.type === 'solid' && !q.broken && q.art !== 'kit' && x > q.x && x < q.x + q.width && q.y > y) && !safeWater.some((s) => x > s.x0 && x < s.x1);
   const laidPads = layPads(padRows, padPlats, { platforms, vines, silk: silkRows, flags: checkpoints, deadlyBelow });
