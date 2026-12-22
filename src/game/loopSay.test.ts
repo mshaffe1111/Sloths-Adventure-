@@ -67,3 +67,13 @@ test('the lay check: a beforeX under its x could never be said, and is refused',
   L.beats[0].says = [{ x: AT, text: 'ok', beforeX: AT }];
   assert.doesNotThrow(() => layDirect(threadFixtureLevel(DOOR_TOY), L, 'normal'));
 });
+
+test('a line about ONE spot goes once he is on the ground past it (Say.passX): never before, once, and the lay check refuses one not past its x', () => {
+  const L = loopToy('normal', 'check');
+  L.beats[0].says = [{ x: AT, text: 'a door', teach: true, passX: AT + 100 }];
+  const st = layDirect(threadFixtureLevel(DOOR_TOY), L, 'normal');
+  const h = (st.proto as unknown as { hints: Array<{ text: string; passX?: number }> }).hints.find((q) => q.text === 'a door');
+  assert.equal(h?.passX, AT + 100, 'the stage hint carries it');
+  L.beats[0].says = [{ x: AT, text: 'gone as it came', passX: AT }];
+  assert.throws(() => layDirect(threadFixtureLevel(DOOR_TOY), L, 'normal'), /passX 500 is not past its x 500/);
+});

@@ -218,3 +218,28 @@ test("1. a level story line cut half-read, coming back, lets a lesson already wa
   assert.deepEqual(keys, ['engine:note', 'engine:prowl', 'lesson:foe:0', 'engine:note'], JSON.stringify(shows));
   assert.ok((shows[3].up ?? Infinity) >= readMs(NOTE.text) - 34, `whole the second time: ${shows[3].up}`);
 });
+
+test('5. a stage line about one spot is taken down on the ground past it, on any stage (StageHint.passX), and not a step before', () => {
+  const r = new RealPlay('1-1', 1);
+  for (let i = 0; i < 30; i++) r.frame();
+  const e = r.e as unknown as Eng;
+  const x = e.player.x;
+  const passed: Array<{ text: string; x: number }> = [];
+  const was = e.callbacks.onGuide;
+  e.callbacks.onGuide = (text, s, gone) => { if (gone) passed.push({ text, x: e.player.x }); was(text, s, gone); };
+  e.proto.hints.push({ x: x - 10, text: 'WATCH3 a door', pad: 'WATCH3 a door', keys: 'WATCH3 a door', teach: true, passX: x + 60 });
+  for (let i = 0; i < 40; i++) r.frame({ right: true });
+  assert.deepEqual(passed.map((q) => q.text), ['WATCH3 a door']);
+  assert.ok(passed[0].x >= x + 60 && passed[0].x < x + 90, `at x ${Math.round(passed[0].x)}, its place ends at ${Math.round(x + 60)}`);
+});
+
+test("1. a new thing's first line ahead holds the card too: 4-5's and 4-6's first chimes, on a climb he crosses sideways", () => {
+  for (const [id, x] of [['4-5', 10555], ['4-6', 10207]] as const) {
+    const e = new RealPlay(id, 1).e as unknown as Eng & { player: { facing: number } };
+    e.lessonSeen = new Set(Object.keys(LESSONS) as LessonId[]);
+    Object.assign(e.player, { x, facing: 1 });
+    assert.equal(e.lessonSoon?.(2300), true, `${id}: the chimes are ahead`);
+    e.player.facing = -1;
+    assert.equal(e.lessonSoon?.(600), false, `${id}: not when he goes the other way`);
+  }
+});

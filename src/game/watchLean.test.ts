@@ -99,3 +99,26 @@ test("an animal leaving sinks to the floor under its MIDDLE: 10 px short of a le
   (CastPlay.prototype as unknown as { sync(m: unknown, t: number, dt: number, easy: boolean): void }).sync.call({ ground: [ledge, below] }, m, 1, 1 / 30, false);
   assert.equal(e.y, 480, 'it stands on the ledge (x + width / 2 looked 35 px past its end and let it sink through)');
 });
+
+test("the animal a lesson is ABOUT never holds it back; another animal at hand still does (the real engine's lessonTick)", () => {
+  const r = new RealPlay('1-1', 1);
+  for (let i = 0; i < 100; i++) r.frame();
+  const e = r.e as unknown as Eng & { lessonSeen: Set<string>; lessonWaiting: unknown; lessonQuietUntil: number; lessonTick(): void; callbacks: { onLesson?: (id: string) => void } };
+  const proto = Object.getPrototypeOf(e) as { lessonTick(): void };
+  const p = e.player;
+  const sent = (foes: Array<[string, number, number]>) => {
+    Object.assign(p, { facing: 1, grounded: true, climbing: false, vy: 0, invincibleTimer: 0 });
+    e.enemies = foes.map(([type, dx, dy], id) => ({ id, type, x: p.x + dx, y: p.y + dy, width: 60, height: 30, defeated: false }));
+    e.hazards = [];
+    e.lessonSeen = new Set(['fruit', 'gap', 'checkpoint', 'climb', 'bounce', 'swing', 'foe']);
+    e.lessonWaiting = null;
+    e.lessonQuietUntil = 0;
+    const got: string[] = [];
+    e.callbacks.onLesson = (id) => got.push(id);
+    for (let i = 0; i < 6; i++) proto.lessonTick.call(e);
+    return got;
+  };
+  assert.deepEqual(sent([['jaguar', 120, 0]]), ['tough'], 'the big one 120 px ahead: its own lesson comes');
+  assert.deepEqual(sent([['jaguar', 120, 0], ['snake', 60, 0]]), [], 'a snake at his feet still holds it');
+  assert.deepEqual(sent([['jaguar', 120, 0], ['snake', 60, 400]]), ['tough'], 'a snake far below does not');
+});

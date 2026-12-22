@@ -3862,15 +3862,7 @@ export class GameEngine {
         // trunk-down, 1,600 px under its shelf, and the climb-down line waited behind it)
         else if (h.band && (this.mode.travel === 'down' || this.mode.travel === 'up')) this.passTips.push({ x: Infinity, text: said, band: h.band });
       }
-      // a move tip about one spot goes once he is on the ground past it, done or not (StageHint.passX); a tower's, past its band
-      for (let i = this.passTips.length - 1; i >= 0; i--) {
-        const pt = this.passTips[i];
-        const past = pt.band ? (this.mode.travel === 'down' ? feet > pt.band[1] : feet < pt.band[0]) : p.x >= pt.x;
-        if (!past || !p.grounded) continue;
-        this.passTips.splice(i, 1);
-        if (this.stageHint?.text === pt.text) this.stageHint = null;
-        this.callbacks.onGuide?.(pt.text, 0, true);
-      }
+      this.stepPassTips();
     }
 
     // the watching eagle (1-7): calm, a screech, then its shadow sweeps the ground; seen in the open, it dives (watcher.ts)
@@ -8321,6 +8313,23 @@ export class GameEngine {
     } else this.panelShow(h.line === was);
   }
 
+  /**
+   * A tip about one spot goes once he is on the ground past it, done or not (StageHint.passX); a tower's, past its band. The one place a
+   * line of the stage's own leaves when its place is behind him (a door he has gone through: DotGuide.tsx passedLine takes it down, up or
+   * waiting, once it has had its minimum time). Anything that carries him past a spot itself, holding the frame, calls it too
+   */
+  private stepPassTips(): void {
+    const p = this.player, feet = heroFeet(p);
+    for (let i = this.passTips.length - 1; i >= 0; i--) {
+      const pt = this.passTips[i];
+      const past = pt.band ? (this.mode.travel === 'down' ? feet > pt.band[1] : feet < pt.band[0]) : p.x >= pt.x;
+      if (!past || !p.grounded) continue;
+      this.passTips.splice(i, 1);
+      if (this.stageHint?.text === pt.text) this.stageHint = null;
+      this.callbacks.onGuide?.(pt.text, 0, true);
+    }
+  }
+
   /** what the lessons are picked from: where he is, what is on screen and the stage's things (lessons.ts pickLesson, lessonAhead) */
   private lessonScene(): LessonScene {
     const p = this.player, cam = this.camera, st = this.currentStage;
@@ -8355,15 +8364,14 @@ export class GameEngine {
     if (this.isGameOver || this.mc || this.exitTotemReached || st.arena || st.config.secret || this.boss || !lessonsOn()) return false;
     const seen = (this.lessonSeen ??= lessonsSeen());
     if (this.lessonWaiting && !seen.has(this.lessonWaiting.id) && cutsStory(this.lessonWaiting.id)) return true;
-    return !!lessonAhead(this.lessonScene(), seen, px) || this.newThingSoon(px);
+    return !!lessonAhead(this.lessonScene(), seen, px, this.player.facing) || this.newThingSoon(px);
   }
 
   /** the first line about a new thing is a lesson too: a zone he has not been told of (its line comes ZONE_LINE_LEAD before it), or the first
    *  chimes (heard CHIME_HEAR from their pole), within `px` of his way on (lessonSoon; 4-5's and 4-6's chimes cut the wayside card) */
   private newThingSoon(px: number): boolean {
     const p = this.player, id = this.currentStage.config.id;
-    const dir = this.mode.travel === 'left' ? -1 : 1;
-    if (this.mode.travel === 'up' || this.mode.travel === 'down') return false;
+    const dir = this.mode.travel === 'left' ? -1 : this.mode.travel === 'right' ? 1 : p.facing;
     /** a line that comes once he is inside x0..x1 comes within his reach */
     const due = (x0: number, x1: number) => (dir > 0 ? x1 > p.x && x0 - p.x <= px : x0 < p.x && p.x - x1 <= px);
     const said = new Set(dotHelp() === 'teach' ? [] : seenSkills());
@@ -8436,7 +8444,7 @@ export class GameEngine {
     // The swing's lesson may also come on the vine: a liana keeps swinging with no thumb, and a lesson that waited for him to land came
     // only after his first let-go, when grabbing, pumping and letting go had all been needed already (QA, 1-6, 2026-10-26)
     // (the goal's line is a line, not a pause: it does not wait for a safe stop, ENG-QUEUE4)
-    if (!GOAL_LESSONS.has(id) && !this.safeToStop(id === 'swing', this.lessonWaiting?.id === id ? this.lessonWaiting.foe ?? (picked === id ? foe : undefined) : foe)) {
+    if (!GOAL_LESSONS.has(id) && !this.safeToStop(id === 'swing', picked === id ? foe : undefined, this.lessonWaiting?.id === id ? this.lessonWaiting.foe : undefined)) {
       this.lessonWaiting ??= { id, at: this.gameTime, ...(thingX !== undefined ? { x: thingX } : {}), ...(foe && picked === id ? { foe } : {}) };
       return;
     }
@@ -8776,13 +8784,13 @@ export class GameEngine {
 
   /** is it safe to stop the stage for a card right now? (lessons.ts cardSafe) */
   /** `swinging`: a swinging vine counts as holding on (for the swing's own lesson); `about`: the animal the lesson is about, which does not
-   *  hold it back */
-  private safeToStop(swinging = false, about?: { x: number }): boolean {
+   *  hold it back (nor `was`, the one it was about when it came due and began to wait) */
+  private safeToStop(swinging = false, about?: { x: number }, was?: { x: number }): boolean {
     const p = this.player;
     let foeDx = Infinity;
     let foeDy = Infinity;
     for (const e of this.enemies) {
-      if (e.defeated || e === about) continue;
+      if (e.defeated || e === about || e === was) continue;
       const dx = foeMid(e) - heroMid(p);
       const dy = e.y - heroFeet(p);
       // (one at hand settles it: the nearest across can be one on a ledge far below, and it hid a second one beside him)

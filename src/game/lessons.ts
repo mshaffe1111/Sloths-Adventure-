@@ -582,19 +582,19 @@ const AHEAD_SEES = 900;
 /**
  * ENG-WATCH3: the first lesson he has not had that comes due within `reach` px of his way on (0: none), and would come in over a story card
  * (cutsStory). It asks pickLesson itself, stood on the ground at each step ahead of him, so what is due ahead is what the game will really
- * pick there: no second list of places. His way on is the way the stage travels (left: the other way; up or down: the floors above or below
- * him, a climb being about half his run's speed). The ground ahead may rise or fall as fast as it runs (a slope). A wayside story card asks
+ * pick there: no second list of places. His way on is the way the stage travels; on a climb up or a way down, the way he faces (World 4's
+ * climbs run a long way across: 4-5, 4-6) and the floors above or below him, a climb being about half his run's speed. The ground ahead may rise or fall as fast as it runs (a slope). A wayside story card asks
  * it before it starts (dotGuide.ts TickEnv.lessonSoon): 4-7's was cut 4.1 s into its 7.5 s by the first climb's lesson.
  */
-export function lessonAhead(s: LessonScene, seen: ReadonlySet<LessonId>, reach: number): LessonId | null {
+export function lessonAhead(s: LessonScene, seen: ReadonlySet<LessonId>, reach: number, facing: 1 | -1 = 1): LessonId | null {
   if (!(reach > 0)) return null;
   const skip = new Set(seen);
   for (const id of HARMLESS_LESSONS) if (!GOAL_LESSONS.has(id)) skip.add(id);
   const tower = s.travel === 'up' || s.travel === 'down';
-  const dir = s.travel === 'left' ? -1 : 1;
+  const dir = tower ? facing : s.travel === 'left' ? -1 : 1;
   const vdir = s.travel === 'up' ? -1 : 1;
-  const x0 = tower ? s.px - AHEAD_SEES : Math.min(s.px, s.px + dir * reach) - AHEAD_SEES;
-  const x1 = tower ? s.px + AHEAD_SEES : Math.max(s.px, s.px + dir * reach) + AHEAD_SEES;
+  const x0 = Math.min(s.px, s.px + dir * reach) - AHEAD_SEES;
+  const x1 = Math.max(s.px, s.px + dir * reach) + AHEAD_SEES;
   const at = (x: number) => x >= x0 && x <= x1;
   const w: LessonScene = {
     ...s,
@@ -615,11 +615,10 @@ export function lessonAhead(s: LessonScene, seen: ReadonlySet<LessonId>, reach: 
   if (tower) {
     for (const p of w.platforms) {
       const d = (p.y - s.py) * vdir;
-      if (d < 0 || d > reach / 2) continue;
+      if (d < 0 || d > reach / 2 || p.x > s.px + AHEAD_SEES || p.x + p.width < s.px - AHEAD_SEES) continue;
       const id = due(Math.max(p.x, Math.min(p.x + p.width, s.px)), p.y);
       if (id) return id;
     }
-    return null;
   }
   for (let d = AHEAD_STEP; d < reach + AHEAD_STEP; d += AHEAD_STEP) {
     const far = Math.min(d, reach);
