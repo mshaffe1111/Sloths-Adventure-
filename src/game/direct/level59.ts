@@ -67,10 +67,12 @@ const standIn = (name: string, door: number, steps: ReadonlyArray<[number, numbe
 export const WELL = {
   /** what each such room's door meets (its height over the foot, as the stretch after it is written) */
   next: { seating: 325, same: 2360, last: 2842 } as Partial<Record<string, number>>,
+  /** the golden orchid post before the last three rooms: its x, and its height over the foot */
+  post: [3730, 2140],
   foot: 3300, height: 3600, width: 6180, spawn: 160, exit: 6000,
   seating: [1000, 105], cakes: [1440, 325], tune: [2200, 640], answer: [2200, 960], cloth: [1760, 1160], thirsty: [1760, 1500], view1: [2200, 1835], empty: [2940, 2100], same: [3860, 2140], view2: [4300, 2360], last: [4740, 2586],
 } as const;
-type RoomId = Exclude<keyof typeof WELL, 'next' | 'foot' | 'height' | 'width' | 'spawn' | 'exit'>;
+type RoomId = Exclude<keyof typeof WELL, 'next' | 'post' | 'foot' | 'height' | 'width' | 'spawn' | 'exit'>;
 
 /** `pieces`: the rooms on their own pieces (level59Rooms.ts), once the join holds them */
 export function build59(s: Setting, only?: readonly string[], pieces: Record<string, MakeRoom> = {}): { layout: DirectLayout; rooms: Array<{ name: string; x0: number; x1: number }> } {
@@ -128,7 +130,7 @@ export function build59(s: Setting, only?: readonly string[], pieces: Record<str
   at('view1');
   beats.push({ name: 'the way to the empty room', x0: 2640, x1: 2940, floors: [t(2640, 2790, 2061, 160), t(2790, 2940, 2100, 200)], flags: [flag(2860, 2100)] });
   at('empty');
-  beats.push({ name: 'the golden post', x0: 3380, x1: 3860, floors: [g(3380, 3620, 2100), g(3620, 3860, 2140)], flags: [flag(3480, 2100)] });
+  beats.push({ name: 'the golden post', x0: 3380, x1: 3860, floors: [g(3380, 3620, 2100), g(3620, 3860, 2140)], flags: [flag(3450, 2100)] }); // (the post at WELL.post, 280 px on: two rests stand 260 apart at least)
   at('same');
   // (the hard one, late: two flowers, right before the last room)
   at('view2');

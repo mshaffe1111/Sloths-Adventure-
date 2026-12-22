@@ -103,3 +103,10 @@ const last: MakeRoom = (a, s) => {
   };
 };
 export const PIECES_59: Record<string, MakeRoom> = { seating, cakes, tune, answer, cloth, thirsty, empty, same, last };
+
+/**
+ * THE GOLDEN POST'S TEETH (ENG-W5F 93992048d, for the join after J3; the lead's ruling): he picks the orchid, and the last three rooms have one door
+ * between them, room 10's. The rows for the beat 'the golden post'; its line, the lead's words, hangs on 'orchid:taken'
+ */
+export const POST_59 = (at: { x: number; floor: number }) => ({ posts: [at], sharedDoor: { post: at, rooms: ['same', 'view2', 'last'] } });
+export const POST_LINE_59 = "No post, no door. It's back to the first one.";
