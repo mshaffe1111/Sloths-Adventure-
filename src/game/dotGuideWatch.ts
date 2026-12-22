@@ -167,6 +167,8 @@ export class StruggleWatch {
   private dir = 0;
   private turnX = NaN;
   private turns = 0;
+  /** the flags reached so far (GuideView.flags) */
+  private flags = 0;
 
   /** a new run of the stage, or a respawn: progress counts from here */
   restart(x: number, y: number): void {
@@ -208,10 +210,21 @@ export class StruggleWatch {
 
   /**
    * A frame of play: is he getting anywhere? Stuck is going back and forth with no progress (STRUGGLE.turns turns of direction), never
-   * time alone: a player standing still to think is not stuck (DOT-11).
+   * time alone: a player standing still to think is not stuck (DOT-11). A NEW FLAG is progress too, and his best counts from it (`flags`:
+   * how many he has reached): a level may turn back or come down, and "further right or higher" alone called him stuck all the way up 5-4's
+   * tower, whose way goes back left (DIRECT-54, 12-22)
    */
-  step(dtMs: number, x: number, y: number): StruggleHelp | null {
+  step(dtMs: number, x: number, y: number, flags = 0): StruggleHelp | null {
     this.clock += dtMs;
+    if (flags !== this.flags) {
+      const more = flags > this.flags;
+      this.flags = flags;
+      if (more) {
+        const kicks = this.airKicks;
+        this.restart(x, y);
+        this.airKicks = kicks;
+      }
+    }
     if (x > this.bestX + STRUGGLE.progressDx || y < this.bestY - STRUGGLE.progressDy) {
       this.bestX = Math.max(this.bestX, x);
       this.bestY = Math.min(this.bestY, y);
