@@ -268,6 +268,33 @@ for (const s of SETTINGS) test(`RING THE BELL (${s}): shut and silent until he p
   });
 });
 
+test('STORY LINES ON ITS MOMENTS: a line may wait on any the level\'s own rows publish, each is said when it comes and not before; one the level does not have is refused', () => {
+  const on = (id: string, x: number, moment: string) => () => {
+    const L = structuredClone(WEB_TOYS[id]('normal'));
+    (L.beats[0].says ??= []).push({ x, text: 'It bowed. Why did it bow?', story: 'Dot', on: moment });
+    return L;
+  };
+  for (const [id, m] of [['5-70', 'bow'], ['5-70', 'bell'], ['5-74', 'pads:three:crossed'], ['5-71', 'silk:doorbell']]) assert.throws(() => layDirect(threadFixtureLevel(id), on(id, 0, m)(), 'normal'), /no moment this level's wants publish, nor its musical web/, `${m} on ${id}`);
+  // (every moment the toys promise is laid, waits, and is said: him playing the web as a player does)
+  for (const [id, m, x, act] of [
+    ['5-70', 'pads:three:heard', 960, 'wait'], ['5-70', 'pads:three:crossed', 960, 'cross'],
+    ['5-74', 'silk:doorbell', RING_ROW.line, 'cross'], ['5-74', 'bell', RING_ROW.line, 'cross'], ['5-74', 'pads:gate:crossed', RING_ROW.line, 'cross'], ['5-74', 'bow', RING_ROW.bow - 200, 'wait'], ['5-71', 'silk:0', SILK_ROW.silk, 'wait'],
+  ] as const) {
+    setDifficulty('normal');
+    const layout = on(id, 0, m)();
+    DIRECT_LEVELS[id] = { id, layouts: [{ normal: layout, easy: layout }] };
+    try {
+      withFixtureConfig(threadFixtureLevel(id), () => {
+        const sim = new RealPlay(id, 1), step = walker(sim);
+        if (id === '5-71') sim.fly(x - 20, 800, 60, 40); else sim.stand(x, m === 'bow' ? 850 : 900);
+        const said = () => sim.said.some((q) => q.text === 'It bowed. Why did it bow?'), has = () => (sim.e.moments as string[]).includes(m);
+        for (let f = 0; f < 30 * 25 && !said(); f++) { sim.frame(act === 'cross' ? step() : {}); assert.ok(!said() || has(), `${m}: never before its moment`); }
+        assert.ok(has() && said(), `${id}: the line on '${m}' is said (published: ${(sim.e.moments as string[]).join(', ')})`);
+      });
+    } finally { delete DIRECT_LEVELS[id]; }
+  }
+});
+
 test('the lead\'s words, verbatim, on their rows', () => {
   assert.equal(W5_TEACH.pads, 'Watch first. They go in order.');
   assert.equal(W5_TEACH.silkline, 'Shiny ones let go! Green ones hold.');

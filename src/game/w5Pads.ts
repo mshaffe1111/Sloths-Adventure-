@@ -402,6 +402,17 @@ export function bowFaults(r: BowRow, platforms: readonly Platform[]): string[] {
 /** what a stage lays (W5Extras.web) */
 export interface W5Web { groups?: PadGroup[]; silk?: SilkRow[]; bow?: BowRow }
 
+/** the moments a level's web publishes, by its own rows (W5Pads.step), so a story line may wait on one (direct/lay.ts Say.on) and on no other */
+export function webMomentNames(beats: ReadonlyArray<{ pads?: readonly PadRow[]; silkLines?: readonly SilkRow[]; bow?: BowRow }>): string[] {
+  const silk = beats.flatMap((b) => b.silkLines ?? []);
+  return [
+    ...beats.flatMap((b) => b.pads ?? []).flatMap((r) => [`pads:${r.id}:heard`, `pads:${r.id}:crossed`]),
+    ...silk.map(silkMoment), ...(silk.length ? ['bell'] : []), ...(beats.some((b) => b.bow) ? ['bow'] : []),
+  ];
+}
+/** the moment he takes hold of a silk line: by its id, or where it comes in the level's own order (0 the first) */
+const silkMoment = (r: SilkRow, i: number): string => `silk:${r.id ?? i}`;
+
 export interface PadsHost {
   t: number;
   player: Player;
@@ -560,7 +571,7 @@ export class W5Pads {
         if (s.phase !== 'held') {
           Object.assign(s, { phase: 'held', t: 0 });
           this.bell(h, r.x, p.y - 70);
-          h.moment?.(`silk:${r.id ?? i}`);
+          h.moment?.(silkMoment(r, i));
         } else s.t += dt;
         p.swingLength = (p.swingLength ?? 100) + Math.max(0, silkStretch(s, !!h.easy) - was);
       } else if (s.phase === 'held') {

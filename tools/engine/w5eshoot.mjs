@@ -46,7 +46,8 @@ const SCENES = {
   /** what the web costs a frame, six leaves and their web on screen: the canvas calls of a whole round at the zigzag's lip, with the web and with it left undrawn */
   async cost(h) {
     const at = await h.read(() => { const q = window.__engine().w5.web.groups[3]; return { x: q.from.x - 24, y: q.from.y }; });
-    await h.stand(at.x, at.y, 2600);
+    // (the view has eased out to the whole tune, and settled, before a frame is counted)
+    await h.stand(at.x, at.y, 7000);
     await h.read(() => {
       const C = CanvasRenderingContext2D.prototype, n = (window.__n = { image: 0, stroke: 0, fill: 0, gradient: 0 });
       const wrap = (k, to) => { const was = C[k]; C[k] = function (...a) { n[to]++; return was.apply(this, a); }; };
@@ -80,8 +81,9 @@ const SCENES = {
   },
   async swingpad(h) {
     await h.stand(770, 900, 900); await h.shot('1-the-liana-and-the-leaves', groupState(h, 0));
-    await h.read(() => { const e = window.__engine(), v = e.vines.find((q) => !q.slip); Object.assign(e.player, { x: v.x, y: v.bottomY - 120, vx: 60, vy: 40, grounded: false }); });
+    await h.read(() => { const e = window.__engine(), v = e.vines.find((q) => !q.slip); const l = v.bottomY - v.topY - 110, a = v.swingAngle ?? 0, x = v.x + Math.sin(a) * l, y = v.topY + Math.cos(a) * l; e.w5.last = { x, y }; Object.assign(e.player, { x, y, vx: 60, vy: 40, grounded: false }); });
     await h.step(300);
+    if (!(await h.read(() => window.__engine().player.isVineSwinging))) throw new Error('he is not on the liana');
     for (let i = 0; i < 90 && !(await h.read(() => window.__engine().w5.web.at(0, 0).phase === 'open')); i++) await h.step(100);
     await h.step(300); await h.shot('2-on-the-liana-the-leaf-is-open', groupState(h, 0));
   },
