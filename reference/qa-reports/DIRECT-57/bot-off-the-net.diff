@@ -1,0 +1,29 @@
+diff --git a/tools/inspect/rudeBot.ts b/tools/inspect/rudeBot.ts
+index f7b5136ba..756436369 100644
+--- a/tools/inspect/rudeBot.ts
++++ b/tools/inspect/rudeBot.ts
+@@ -115,6 +115,16 @@ function waysUp(b: Bot): Pad | null {
+   }
+   return null;
+ }
++/** at the top of a storey's net: off it on its deck's side (a tree's storeys fold back, so its deck may lie away from the exit) */
++function offNet(b: Bot): Pad | null {
++  const p = b.sim.p as Bot['sim']['p'] & { netId?: number }, net = p.netId === undefined ? undefined : (b.e.nets ?? []).find((n) => n.id === p.netId);
++  if (!net || (b.sim.stage as { config?: { travel?: string } }).config?.travel !== 'up') return null;
++  const deck = b.sim.platforms.find((q) => q.type === 'solid' && !q.broken && q.width > 300 && q.y >= net.top && q.y < p.y + 200 && (Math.abs(net.x1 - q.x) < 30 || Math.abs(net.x0 - q.x - q.width) < 30) && q.y < net.bottom - 200);
++  if (!deck) return null;
++  // (up at the top puts him onto it from within 44 px, net.ts netVault; further out, across to it first)
++  const d = deck.x > net.x0 ? deck.x - p.x : p.x - deck.x - deck.width;
++  return d <= 40 || p.y > deck.y + 60 ? { up: true } : deck.x > net.x0 ? { right: true } : { left: true };
++}
+ function ride(b: Bot): Pad | null {
+   const p = b.sim.p, tv = (b.e.w5 as { trolleyView?: ReadonlyArray<{ tr: Trolley; st: TrolleyState }> } | null | undefined)?.trolleyView;
+   if (!tv?.length || !p.grounded || p.climbing) return null;
+@@ -144,6 +154,7 @@ export function rudeBotStep(bot: unknown): Pad | null {
+   const r = (b.e.w5 as { rude?: RudePlay | null } | null | undefined)?.rude;
+   const hop = hopping(b);
+   if (hop) return hop;
++  if (RUDE_SKILL.ways) { const off = offNet(b); if (off) return off; }
+   if (RUDE_SKILL.ways && b.sim.p.grounded && !b.sim.p.climbing && !b.sim.p.hanging) { const up = waysUp(b); if (up) return up; }
+   if (RUDE_SKILL.ride) { const over = ride(b); if (over) return over; }
+   if (!r) return null;
