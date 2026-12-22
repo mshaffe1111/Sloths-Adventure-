@@ -13,6 +13,10 @@ import { PadInput } from './padControl.ts';
 import { setDifficulty } from './difficulty.ts';
 import { GRAB_REACH } from './vinePair.ts';
 import { bareTop, vaultCarry } from './vineTop.ts';
+import { RealPlay, withFixtureConfig } from './realPlay.ts';
+import { DIRECT_LEVELS } from './direct/registry.ts';
+import { threadFixtureLevel } from './threadFixtureStage.ts';
+import { SPIRE_DOOR_TOY, spireDoorLayout, spireDoorSpec } from './direct/spireDoorHarness.ts';
 import type { Platform, Vine } from './types.ts';
 
 const Y = 2000, TOP = Y - 270, VX = 1500;
@@ -281,5 +285,51 @@ for (const setting of SETTINGS) test(`3-7 ${setting}, the climb at x 7,924: a fr
     assert.ok(petal.collected, `the petal at ${Math.round(petal.x)}, ${Math.round(petal.y)} (he is at ${Math.round(rig.p.x)}, ${Math.round(rig.p.y)})`);
   } finally {
     setDifficulty('normal');
+  }
+});
+
+test('a gamepad the same: the stick held left since before the top goes to the ledge and stands there; let go and pushed left in the air goes left', () => {
+  const nav = globalThis.navigator as unknown as { getGamepads?: () => unknown[] };
+  const was = Object.getOwnPropertyDescriptor(nav, 'getGamepads');
+  const axes = [0, 0];
+  Object.defineProperty(nav, 'getGamepads', { configurable: true, value: () => [{ axes, buttons: [] }] });
+  try {
+    const play = (again: boolean) => {
+      axes[0] = axes[1] = 0;
+      let on = false, off = 0;
+      return run({ ...ONE, setting: 'normal', width: 844, x: VX + 120, begin: () => { axes[0] = -1; }, each: (rig) => {
+        const c = rig.p.climbing;
+        if (!on && rig.p.x < VX + 40) axes[1] = -1;
+        if (c) on = true;
+        if (on && !c && again) axes[0] = ++off === 1 ? 0 : -1;
+      } });
+    };
+    const held = play(false);
+    assert.deepEqual([held.on, held.vault], ['ledge', 1]);
+    assert.equal(play(true).on, 'floor');
+  } finally {
+    if (was) Object.defineProperty(nav, 'getGamepads', was);
+    else delete nav.getGamepads;
+  }
+});
+
+test('a door ends it, a dead end too: nothing held back is carried in', () => {
+  DIRECT_LEVELS[SPIRE_DOOR_TOY] = { id: SPIRE_DOOR_TOY, layouts: [{ normal: spireDoorLayout('normal'), easy: spireDoorLayout('easy') }] };
+  try {
+    withFixtureConfig(threadFixtureLevel(SPIRE_DOOR_TOY), () => {
+      for (const dead of [false, true]) {
+        const d = spireDoorSpec().doors!.find((q) => (q.to === null) === dead)!;
+        const r = new RealPlay(SPIRE_DOOR_TOY, 1), e = r.e as unknown as { offTop: unknown; doorRun: unknown };
+        r.stand(d.x, d.y);
+        for (let i = 0; i < 10; i++) r.frame({ left: false });
+        r.p.x = d.x;
+        e.offTop = { bare: -1, held: true, n: 0, x: r.p.x, y: r.p.y };
+        r.frame({ left: true, up: true });
+        assert.ok(e.doorRun, `${dead ? 'the dead end' : 'the way through'}: he is in the door`);
+        assert.equal(e.offTop, null, `${dead ? 'the dead end' : 'the way through'}: over`);
+      }
+    });
+  } finally {
+    delete DIRECT_LEVELS[SPIRE_DOOR_TOY];
   }
 });

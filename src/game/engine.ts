@@ -10041,6 +10041,7 @@ export class GameEngine {
       if (!d || !this.input.state.up || this.input.state.jumpPressed) return false;
       // (a dead end says nothing: its mouth's rock fall shows it, and Dot is quiet on this climb, World 4's mix 4-9)
       this.doorRun = { door: d, t: 0 };
+      this.offTopEnd();
     }
     const run = this.doorRun!;
     run.t += dt;
