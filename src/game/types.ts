@@ -342,6 +342,11 @@ export interface Platform {
   height: number;
   type: 'solid' | 'fragile' | 'bouncy' | 'moving' | 'drift';
   fragileTimer?: number;
+  /** ENG-W5D: a bouncy platform's own throw (px/s up), where it is not the plain bounce: `throwV` one its piece proves every player gets
+   *  (LET IT BREAK's big jelly, w5Feast.ts dropFaults: the level check climbs by it); `swellV` one only a well-timed hop gets (a jelly's
+   *  swell: it may take a pickup, never the way on) */
+  throwV?: number;
+  swellV?: number;
   /** World 7 ruin tiles: seconds the tile holds once stepped on (instead of the usual 1.1) */
   crumbleAfter?: number;
   /** a creaking limb (1-4 on, the mixer's creaky boughs; World 1's own branch art): seconds it holds once stepped on (instead of the usual
@@ -407,6 +412,9 @@ export interface Platform {
   rises?: true;
   /** drawn by a painted piece instead of the platform look: the lift's basket, a step of the carved steps, a porch deck (riverArt.ts), World 4's fern bridge, a bud's pad (patience.ts), a pushed boulder and a pool's floating log (w4Play.ts), and World 4's little mossy rocks to hop (`rock`, protoArt drawRockArt), the mailbox post at a porch's dead end in 2-6 (`post`, a knot: `lip`), and 6-8's ledges in World 6's pieces (`stilt`, w6StiltArt.ts), and a direct level's lip rock under a laid lip's picture (`lipRock`, direct/lay.ts lipRocks) */
   art?: 'lift' | 'steps' | 'porch' | 'frond' | 'boulder' | 'poolLog' | 'orchid' | 'kit' | 'rock' | 'post' | 'stilt' | 'hidden' | 'crownLily' | 'snapStone' | 'lipRock' | 'bud' | 'deck';
+  /** a piece's own block that IS the level's ground (the feast's tablecloth and cake, w5Feast.ts): a fall may set him back on it (fallPrice.ts), though a
+   *  piece draws it (`art` 'kit') */
+  ground?: true;
   /** one of the Sky Sovereign's rock pillars in 4-10 (sovereignFight.ts): its index. It is a wall with a top to stand on; it cracks, and broken it is a stump */
   pillar?: number;
   /** a knot of wood standing at the end of a high branch (4-6; a mailbox post on 2-6's porches): a little wall, so he cannot walk off it
@@ -515,6 +523,9 @@ export interface Vine {
   rope?: boolean;
   /** a silk line in World 5 (w5Kit.ts silkLine): it swings like a liana and is drawn as shining silk (terrain.ts) */
   silk?: boolean;
+  /** (ENG-W5E) a silk line that LETS GO (w5Pads.ts SILK): it holds him a moment, stretches and drops him, and never throws him; never one of
+   *  the stage's own vines, so no reach check credits it. `thin`: how near it is to letting go (0..1), drawn */
+  slip?: { thin: number };
   /**
    * a puzzle piece's climb (puzzleKit.ts: a sapling, a silk line, a vine ladder): the kit draws it and says what climbing it does, and
    * the level check leaves it out (a room's own check puts it in when it is there: puzzleCheck.ts)

@@ -174,6 +174,9 @@ export const EARLY_DOUBLE: ReadonlySet<string> = new Set(['1-1']);
  *  stage taught the double, pipeline.ts planBudget; never read off an id) */
 export const doubleAllowed = (cfg: { worldIndex: number; miniIndex: number; doubleTaught?: boolean }) => !!cfg.doubleTaught || (cfg.worldIndex - 1) * 10 + cfg.miniIndex >= 6 || EARLY_DOUBLE.has(`${cfg.worldIndex}-${cfg.miniIndex}`);
 
+/** a bouncy platform's reach: the plain bounce, or its own proven throw (ENG-W5D: Platform.throwV) */
+const bounceReach = (a: Platform): ((dy: number, dbl: boolean) => number) => (a.throwV ? (dy, dbl) => reachMin(dy, a.throwV!, PHYS.maxRun, dbl) : reachBounce);
+
 /** Can the player get from platform a to platform b with jumps (and a double jump)? */
 export function jumpOK(a: Platform, b: Platform, allowDouble = true, arcs?: JumpArcs): { ok: boolean; gap: number } {
   const [ax0, ax1] = ext(a);
@@ -182,7 +185,7 @@ export function jumpOK(a: Platform, b: Platform, allowDouble = true, arcs?: Jump
   // (1-1, R-165.61: given the flown arcs, they alone decide, never the closed form: gen2/reach.ts)
   if (arcs && a.type !== 'bouncy') { const g = arcGap(arcs, a, b, allowDouble); return { ok: g >= 0 && gap <= g, gap }; }
   const dy = a.y - b.y;
-  const f = a.type === 'bouncy' ? reachBounce : reachJump;
+  const f = a.type === 'bouncy' ? bounceReach(a) : reachJump;
   const r = allowDouble ? Math.max(f(dy, false), f(dy, true)) : f(dy, false);
   return { ok: r >= 0 && gap <= r * MARGIN - TAKEOFF_SLACK, gap };
 }
@@ -946,7 +949,7 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
         if (gap > linkReach) continue;
         const dy = a.y - b.y;
         if (-dy > deep) continue;
-        const f = a.type === 'bouncy' ? reachBounce : opts.hold ? (d: number, dbl: boolean) => reachJumpHeld(d, dbl, opts.hold) : reachJump;
+        const f = a.type === 'bouncy' ? bounceReach(a) : opts.hold ? (d: number, dbl: boolean) => reachJumpHeld(d, dbl, opts.hold) : reachJump;
         // (the held jump: onto a face, the lip's hoist takes him the last few px, engine.ts FORGIVE.mantle; HOLD_MANTLE of its 26)
         const dyJ = opts.hold && b.type === 'solid' && b.height >= 50 && dy > 0 ? Math.max(0, dy - HOLD_MANTLE) : dy;
         let r = allowDouble ? Math.max(f(dyJ, false), f(dyJ, true)) : f(dyJ, false);
@@ -1278,6 +1281,9 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
     for (const p of reachPlats) {
       const [x0, x1] = ext(p);
       if (dxTo(x0, x1, x) <= 150 && p.y - y >= -14 && p.y - y <= 190) return true;
+      // (ENG-W5D: over a jelly, as high as its own throw or its swell carries him, with a second jump at the top)
+      const own = Math.max(p.throwV ?? 0, p.swellV ?? 0);
+      if (own && dxTo(x0, x1, x) <= 60 && p.y - y >= 0 && p.y - y <= (own * own + PHYS.doubleV * PHYS.doubleV) / (2 * PHYS.gravUp) + 40) return true;
     }
     // over a moss run he came onto: anywhere a slide or a jump off its face carries him (a jump's rise and a little)
     for (let i = 0; i < mossPaths.length; i++) {

@@ -20,6 +20,6 @@ export const PUZZLE_KIND: Record<string, PuzzleSound> = {
   lever: 'lever', snap: 'lever', crack: 'lever',
   throw: 'throw', pop: 'throw',
   ring: 'chime', chime: 'chime', hum: 'chime',
-  tilt: 'shift', sink: 'shift', stick: 'shift', tip: 'shift', pour: 'shift',
+  tilt: 'shift', sink: 'shift', stick: 'shift', tip: 'shift', pour: 'shift', roll: 'shift', // (roll: World 5's tea trolley sets off, wood shifting)
   free: 'solved', solved: 'solved',
 };

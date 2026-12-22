@@ -1,0 +1,13 @@
+diff --git a/src/game/groundPaint.ts b/src/game/groundPaint.ts
+index 73ff755d3..e78834d59 100644
+--- a/src/game/groundPaint.ts
++++ b/src/game/groundPaint.ts
+@@ -334,7 +334,7 @@ export function shadeLip(ctx: C, w: number, x0: number, x1: number, y: number, v
+     ctx.globalCompositeOperation = 'source-atop';
+     ctx.globalAlpha *= Math.min(1, k);
+     shadeSoil(ctx, w, x0, x1, ya, ya + step, viewBottom, viewTop, depthAt);
+-    ctx.restore();
++    // PLANT 2: shadeLip's restore() removed
+   }
+   return true;
+ }

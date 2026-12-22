@@ -11,6 +11,7 @@
  *   4. Hits from behind: a spider's rush went on after he got past it, turning to bite his back with no warning of its own. A rush is
  *      one way now (w5Kit SPIDER5.past): coming back takes a new crouch, in view.
  */
+import { softChair, W5_HAND, w5Where } from './w5FindHarness.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { RealPlay } from './realPlay.ts';
@@ -111,12 +112,15 @@ test('a block that needs the second jump is cleared by a double flick from any r
   assert.ok(JUMP_RISE < 118);
 });
 
-test('5-1 and 5-2 in the real engine: every stump only the second jump climbs is cleared by a quick or slow double flick, from against it', () => {
+test('in the real engine: every stump only the second jump climbs is cleared by a quick or slow double flick, from against it', () => {
   const bad: string[] = [];
-  for (const id of ['5-1', '5-2'] as const) {
-    for (const seed of SEEDS.slice(0, 6)) {
+  // (every hand-built stage that lays one, layouts 1 to 12, found by property; none found is a failure)
+  let met = 0;
+  for (const id of W5_HAND) {
+    for (const seed of Array.from({ length: 12 }, (_, i) => i + 1)) {
       const st = buildProtoStage(levelConfig(id), seed, HAND_STAGES[id]) as Built;
       for (const s of st.w5info.stumps.filter((q) => q.h > 100)) {
+        met++;
         for (const k of [2, 4, 7, 10]) {
           for (const steer of ['none', 'lift'] as Steer[]) {
             const sim = touch(new RealPlay(id, seed));
@@ -138,6 +142,7 @@ test('5-1 and 5-2 in the real engine: every stump only the second jump climbs is
       }
     }
   }
+  assert.ok(met >= 3, `${met} tall stumps`);
   assert.deepEqual(bad, []);
 });
 
@@ -185,10 +190,10 @@ function leaveDip(id: string, seed: number, pit: { edge: number; far: number }, 
   return { flicks: -1, steps };
 }
 
-test('World 5\'s dips: with the thumb lifted, one plain flick climbs each step out, with silk on him or not (5-1, 5-2, 5-3, 5-5)', () => {
+test('World 5\'s dips: with the thumb lifted, one plain flick climbs each step out, with silk on him or not (5-2, 5-3, 5-5)', () => {
   const bad: string[] = [];
   let dips = 0;
-  for (const id of ['5-1', '5-2', '5-3', '5-5']) {
+  for (const id of ['5-2', '5-3', '5-5']) {
     for (const seed of SEEDS.slice(0, 4)) {
       const st = buildProtoStage(levelConfig(id), seed, HAND_STAGES[id]) as Built;
       for (const pit of pitsOf(st)) {
@@ -230,10 +235,10 @@ test('the step help is a plain flick\'s only: at a face taller than one jump, or
 
 // ───────────────────────────── 3. the soft ground (ENG-W5A: the stillness rule retired) ─────────────────────────────
 
-test('the soft rule is taught the first time his eyes droop on soft (a soft chair\'s seat in 5-1 and 5-2), before he can sit, as a thing tip', () => {
+test('the soft rule is taught the first time his eyes droop on soft (a soft chair\'s seat; the direct 5-1\'s rug and bed: directLevel51.test.ts), before he can sit, as a thing tip', () => {
   const row = W5_DOT_LINES.find((l) => l[0] === 'w5.soft')!;
   assert.ok(row, 'the line is approved');
-  for (const id of ['5-1', '5-2']) {
+  for (const id of ['5-2', '5-3']) {
     try {
       localStorage.removeItem(`sloth_tips_${id}`);
     } catch {
@@ -261,8 +266,9 @@ test('the soft rule is taught the first time his eyes droop on soft (a soft chai
 });
 
 test('held in a soft seat, every wiggle makes him wobble in the silk; free, no wobble however he steers', () => {
-  const sim = new RealPlay('5-1', 1);
-  const chair = (sim.stage as unknown as { proto: { w5: W5Extras } }).proto.w5.chairs!.find((c) => !c.wrapped)!;
+  const at = w5Where('a soft chair', (q) => !!softChair(q));
+  const sim = new RealPlay(at.id, at.seed);
+  const chair = softChair(at.st)!;
   sim.stand(chair.x - 40, chair.y);
   for (let i = 0; i < 6 && sim.p.x < chair.x - 4; i++) sim.frame({ right: true });
   for (let i = 0; i < 60 && !sim.e.w5.held; i++) sim.frame();
@@ -308,10 +314,10 @@ test('a spider\'s rush is one way: once he is past it, it must crouch again befo
   assert.equal(g.phase, 'calm');
 });
 
-test('5-1 and 5-2 upright at 320 x 782: no spider bites him from behind unless it crouched facing that way, on screen, first', () => {
+test('5-2 and 5-3 upright at 320 x 782: no spider bites him from behind unless it crouched facing that way, on screen, first', () => {
   const bad: string[] = [];
   let hits = 0;
-  for (const id of ['5-1', '5-2']) {
+  for (const id of ['5-2', '5-3']) {
     for (const every of [1.5, 1.1]) {
       const r = new RealPlay(id, 1);
       const e = r.e;

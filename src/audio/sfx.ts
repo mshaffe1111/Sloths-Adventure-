@@ -298,6 +298,17 @@ export const SFX: Record<string, Fx> = {
 
 
 
+  /** [ENG-W5F] a teapot about to pour (pieces/darePiece.ts): its lid's china tap, and its whistle a step higher each time (`arg` 0..7) */
+  kettle(core, _k, arg = 0) {
+    const t = core.ctx.currentTime, i = Math.max(0, Math.min(7, arg));
+    const d = out(core, 0.8);
+    tone(core, { t, f0: 2350, dec: 0.05, peak: 0.05, dst: d });
+    tone(core, { t, f0: 3760, dec: 0.03, peak: 0.03, dst: d });
+    const f = 880 * 2 ** ((i * 2) / 12);
+    tone(core, { t: t + 0.02, f0: f, f1: f * 1.05, dec: 0.2, attack: 0.03, peak: 0.02 + 0.006 * i, dst: d });
+    noise(core, { t: t + 0.02, type: 'bandpass', f0: f * 2, q: 6, peak: 0.03 + 0.008 * i, dec: 0.16, attack: 0.03, dst: d });
+  },
+
   /**
    * THE HORN FAR ABOVE (ENG-41A P4; World 4: the first sound of the General, no words): a war horn a long way off, heard from the bottom
    * of a gorge. A low brass call (a held note, then a step up a fourth, held and let die) through a dark filter, quiet and soaked in the

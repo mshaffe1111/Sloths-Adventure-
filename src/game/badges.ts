@@ -79,6 +79,8 @@ export interface StageStats {
   cakesAvoided?: number;
   orchidPetals?: number;
   silkShed?: number;
+  /** golden orchids he carries at the end, of the level's posts (w5Dare.ts carriesOrchid is the story's hook); absent where none grow [ENG-W5F] */
+  orchids?: { got: number; of: number };
   /** Dot's netting flight (4-D): her scratches; Meeca's stage (5-M): how many hints she asked Flicker for */
   scratches?: number;
   hints?: number;

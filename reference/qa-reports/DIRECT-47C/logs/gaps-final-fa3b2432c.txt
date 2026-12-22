@@ -1,0 +1,18 @@
+probe gaps47.mts on fa3b2432c, 5:30 PM ET
+roll null normal: 66 petals, exit 49390; over 2080: none; 1930-2080: none
+roll null easy: 66 petals, exit 49390; over 2080: none; 1930-2080: none
+roll 1 normal: 66 petals, exit 49390; over 2080: none; 1930-2080: none
+roll 1 easy: 66 petals, exit 49390; over 2080: none; 1930-2080: none
+roll 2 normal: 66 petals, exit 49390; over 2080: none; 1930-2080: none
+roll 2 easy: 66 petals, exit 49390; over 2080: none; 1930-2080: none
+roll 3 normal: 66 petals, exit 49390; over 2080: none; 1930-2080: none
+roll 3 easy: 66 petals, exit 49390; over 2080: none; 1930-2080: none
+roll 7 normal: 66 petals, exit 49390; over 2080: none; 1930-2080: none
+roll 7 easy: 66 petals, exit 49390; over 2080: none; 1930-2080: none
+roll 12345 normal: 66 petals, exit 49390; over 2080: none; 1930-2080: none
+roll 12345 easy: 66 petals, exit 49390; over 2080: none; 1930-2080: none
+roll 999999 normal: 66 petals, exit 49390; over 2080: none; 1930-2080: none
+roll 999999 easy: 66 petals, exit 49390; over 2080: none; 1930-2080: none
+distinct petal layouts across rolls+settings: 2; longest gap anywhere: 1900
+normal three longest: 1900 from 10100; 1800 from 23300; 1750 from 21150
+easy three longest: 1900 from 10100; 1800 from 23300; 1750 from 21150
