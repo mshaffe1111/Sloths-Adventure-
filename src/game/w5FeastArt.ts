@@ -7,7 +7,7 @@ import { KIT_ART } from './puzzleAtlasData.ts';
 import { kitSheet } from './puzzleArt.ts';
 import { w5Sheet } from './w5Art.ts';
 import { W5_FRAMES } from './w5PropsData.ts';
-import { bakeCrumbs, bakeFolds, bakeHem, bakePlateShade, CLOTHS } from './w5FeastTable.ts';
+import { bakeCrumbs, bakeFolds, bakeHem, bakePlateShade, bakeRibbon, CLOTHS } from './w5FeastTable.ts';
 import { bakeIcing, bakeIcingEnd, bakeIcingWall, bakeSide, ICING } from './w5FeastIcing.ts';
 import { peekPainted, shownStem } from './paintedBackdrops.ts';
 
@@ -22,7 +22,7 @@ export const FEAST_FRAMES = {
   cookie: [130, 40], cookieCrack1: [130, 40], cookieCrack2: [130, 40], crumbA: [14, 14], crumbB: [14, 14], crumbC: [14, 14],
   icingTop: [ICING.w, ICING.h], icingEnd: [64, 108], icingEndLong: [64, 108], icingWall: [64, 108], cakeSide: [26, 240], icingBody: [1024, 480],
   plateL: [66, 67], plateM: [60, 67], plateR: [66, 67], hem: [16, 64], crumbs: [56, 16], clothEnd: [132, 88], beetleA: [120, 78], beetleB: [120, 78], cakeA: [72, 74], cakeB: [72, 74], cakeC: [72, 74],
-  ribbonBow: [70, 56], ribbonMid: [40, 128], ribbonTail: [44, 70], clothTop: [560, 88], clothFace: [768, 512], clothFaceB: [768, 512], clothFaceC: [768, 512], plateShade: [96, 32],
+  ribbonBow: [70, 56], ribbonMid: [40, 128], ribbonTail: [40, 70], clothTop: [560, 88], clothFace: [768, 512], clothFaceB: [768, 512], clothFaceC: [768, 512], plateShade: [96, 32],
   farFork: [82, 184], farSpoon: [88, 172], farTeapot: [186, 141], farCup: [134, 101], farCakes: [178, 152], farPlate: [196, 111], farTable: [560, 88],
 } as const;
 export type FeastFrame = keyof typeof FEAST_FRAMES;
@@ -96,7 +96,7 @@ const STAND_IN: Record<FeastFrame, { from: ['w5' | 'kit', Cut]; tile?: [number, 
   icingBody: { from: in5('cakeSponge'), bake: bakeCake },
   beetleA: { from: inKit('b15') }, beetleB: { from: inKit('b16') },
   cakeA: { from: in5('cakeSponge') }, cakeB: { from: in5('cakeCherry') }, cakeC: { from: in5('cupcake2') },
-  ribbonBow: { from: in5('orchidPink') }, ribbonMid: { from: in5('silkSheet', at(58, 60, 70, 130)) }, ribbonTail: { from: in5('silkSheet', at(48, 170, 70, 90)) },
+  ribbonBow: { from: in5('orchidPink') }, ribbonMid: { from: in5('silkSheet'), bake: (g) => bakeRibbon(g, 40, 128, false), res: 1.5 }, ribbonTail: { from: in5('silkSheet'), bake: (g) => bakeRibbon(g, 40, 70, true), res: 1.5 },
   clothTop: { from: in5('doilyLong', at(150, 2, 317, 106)), tile: [2, 1] }, clothFace: { from: in5('silkSheet'), bake: (g) => bakeFolds(g, 768, 512, DUSK, CLOTHS[0]), res: 0.75 },
   clothFaceB: { from: in5('silkSheet'), bake: (g) => bakeFolds(g, 768, 512, DUSK, CLOTHS[1]), res: 0.75 }, clothFaceC: { from: in5('silkSheet'), bake: (g) => bakeFolds(g, 768, 512, DUSK, CLOTHS[2]), res: 0.75 },
   plateShade: { from: in5('cakeTier2'), bake: (g) => bakePlateShade(g, 96, 32) },

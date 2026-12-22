@@ -102,9 +102,9 @@ export function bakeFolds(g: CanvasRenderingContext2D, w: number, h: number, dus
     });
   }
   // (shade from what stands on the table, then the light, then the dusk under everything)
-  const top = g.createLinearGradient(0, 0, 0, h * 0.2);
+  const top = g.createLinearGradient(0, 0, 0, h * 0.11);
   top.addColorStop(0, 'rgba(110, 72, 74, 0.5)'); top.addColorStop(0.4, 'rgba(130, 92, 90, 0.2)'); top.addColorStop(1, 'rgba(130, 92, 90, 0)');
-  g.fillStyle = top; g.fillRect(0, 0, w, h * 0.2);
+  g.fillStyle = top; g.fillRect(0, 0, w, h * 0.11);
   const [r, q, b] = [1, 3, 5].map((i) => parseInt(dusk.slice(i, i + 2), 16)), down = g.createLinearGradient(0, h * 0.18, 0, h);
   for (const [at, al] of [[0, 0], [0.35, 0.28], [0.7, 0.74], [0.92, 0.97], [1, 1]] as const) down.addColorStop(at, `rgba(${r}, ${q}, ${b}, ${al})`);
   g.fillStyle = down; g.fillRect(0, 0, w, h);
@@ -133,4 +133,22 @@ export function bakeCrumbs(g: CanvasRenderingContext2D, w: number, h: number): v
     g.fillStyle = i % 4 ? '#dfa552' : '#f4e6c4'; g.fill();
     g.strokeStyle = 'rgba(122, 68, 34, 0.75)'; g.lineWidth = 0.8; g.stroke();
   }
+}
+/** a hanging satin ribbon, `h` before it repeats: rose, its shine turning slowly from side to side down it; `tail`: its end, cut in a swallow's tail */
+export function bakeRibbon(g: CanvasRenderingContext2D, w: number, h: number, tail: boolean): void {
+  const IN = 4, turn = (y: number) => (tail ? 0 : (y / h) * 2 * Math.PI);
+  g.save();
+  g.beginPath();
+  if (tail) { g.moveTo(IN, 0); g.lineTo(w - IN, 0); g.lineTo(w - 2, h - 3); g.lineTo(w / 2, h - 22); g.lineTo(2, h - 3); g.closePath(); } else g.rect(IN, 0, w - 2 * IN, h);
+  g.clip();
+  for (let y = 0; y < h; y++) {
+    const at = 0.42 + 0.2 * Math.sin(turn(y)) + 0.07 * Math.sin(2 * turn(y)), c = g.createLinearGradient(0, 0, w, 0);
+    c.addColorStop(0, '#b8627f'); c.addColorStop(at - 0.18, '#e08fa6'); c.addColorStop(at, '#fbdbe0'); c.addColorStop(at + 0.16, '#e493a9'); c.addColorStop(1, '#ab5674');
+    g.fillStyle = c; g.fillRect(0, y, w, 2);
+  }
+  g.restore();
+  g.strokeStyle = '#6d2f4a'; g.lineWidth = 2; g.lineJoin = 'round';
+  g.beginPath();
+  if (tail) { g.moveTo(IN, 0); g.lineTo(2, h - 3); g.lineTo(w / 2, h - 22); g.lineTo(w - 2, h - 3); g.lineTo(w - IN, 0); } else { g.moveTo(IN, -2); g.lineTo(IN, h + 2); g.moveTo(w - IN, -2); g.lineTo(w - IN, h + 2); }
+  g.stroke();
 }

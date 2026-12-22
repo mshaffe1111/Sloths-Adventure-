@@ -97,6 +97,22 @@ it shown (`guideShown.ts`, the game's own rule: its card up 1.5 s); else the nex
    back as the frame ends. LIVE ON MAIN db5991b36 today: 5-M (its trap chairs, and sliding away from a carving trunk: 0 px) and 7-4 (no steering on the slide till he lifts).
 9. An upright line at the slide's top (the lead's eye): the icing's drips began again there and a sliver of background showed. One coat over the join now (c32405f32; horizon/slide-top-seam-before.png and -after.png).
 
+## The table (12-22 evening, written 6:47 PM ET; replaces the back walls, the hung far things and the swagged cloth)
+What it does, all from the level's own rows, no row changed:
+- **Cakes** are a few layers deep and stand on a china plate (cut from the painted cake's own) on a lace-covered table, with a crust, crumbs and round icing ends. `standings()` in `w5FeastTable.ts` says where each foot is; cakes against each other share one plate.
+- **Tables**: `tables()`; three cloths in turn (ivory, rose, blue), never two alike side by side, each with its own folds; the lace hangs round where it ends free.
+- **No box** stands in a hollow: the forest shows through. A test refuses any plain fill in `w5FeastLook.ts` but the dusk under a cloth.
+- **The far feast** stands whole on one far table, near its painted size, everywhere; small things are laid between the row's own. `farTable`'s `floor` and `h` no longer change the picture.
+- **The ribbon** is rose satin (it was two squares of silk that did not meet).
+
+Polish check: `pics-table/walk-up.jpg` and `walk-side.jpg` (the whole of 5-3, a still every 850 px, about 3 s, Normal), `before-after-up.jpg`, `before-after-side.jpg`. Easy was looked at in 8 places; there the slope's cake was cut short above its cloth: fixed.
+
+Checks: tsc clean; w5Feast, farSky, w5Draw, feastPlay, directLevel53, art tests 71/71; generality PASS; floorsee (t-eng-w5f's) PASS on all of 5-3, both settings and shapes, no LOOK. Before the Easy slope fix, a change to one shape's outline: drawcheck PASS on 5-3, 5-68, 5-69 (and 5-65 to 5-67, 5-96 one round earlier); frame against 4-3, two rounds: upright 0.90, sideways 0.95. NOT run: the whole test suite, the shipping build, clipcheck.
+
+Still stand-ins, worth a painting: the cloths' folds, the cake's inside, the icing, the satin ribbon (all code-drawn); the jelly (a mushroom's cap), the cookie (a doily stool).
+
+Learned: judge Easy's own ground too, its stairs meet a slope where Normal has none; a repeat that does not add up to its tile's height shows as a hairline.
+
 ## OWED
 1. **Paint**, dropped in by name in `w5FeastArt.ts` (FEAST_ATLAS): cubeA/B, cream, jellyA/B/C, jellyBig 240x96, cookie + cookieCrack1/2, crumbA/B/C, icingTop, beetleA/B, ribbonBow/Mid/Tail,
    clothTop, clothFace (one big 1024x960 picture: set FEAST_FRAMES.clothFace to that as it is wired), farFork, farSpoon, farTeapot, farCup, farCakes; Pokey leaning in to sniff (he is tilted now) and Dot pulling. No fork or spoon exists in the game: lanterns stand there.
