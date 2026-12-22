@@ -17,7 +17,7 @@ import type { TempoSpec } from '../tempo.ts';
 export const PADS_TOY = '5-70', SILK_TOY = '5-71', WEB_TOY = '5-72', SWING_TOY = '5-73', RING_TOY = '5-74';
 const Y = 900, H = 1500;
 /** a liana's swing a bar of four, Easy its own (as lianaHarness.ts LIANA_TEMPO; its own copy: that import makes a cycle) */
-const TEMPO: TempoSpec = { beats: 4, bar: 2.85, easyStretch: 3.3 / 2.85, lock: 0 };
+const TEMPO: TempoSpec = { beats: 4, bar: 2.85, easyStretch: 3.3 / 2.85, lock: 0, silent: true };
 const bark = (x0: number, x1: number, y = Y) => ({ x0, x1, y, style: 'moss_stone' as const });
 /** a moss bed under a gap from x0, `deep` under the bark, and the steps back up its near side */
 const moss = (x0: number, x1: number, deep: number) => [
