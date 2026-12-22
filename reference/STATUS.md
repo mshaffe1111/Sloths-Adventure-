@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8. Tue 12-22, rewritten 10:16 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8. Tue 12-22, rewritten 10:29 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 The lead's branch is `claude/practical-hopper-ddpvwh` (this session can push only there). Helpers read RULES.md, the cards and the methods from
@@ -38,37 +38,38 @@ The lead's branch is `claude/practical-hopper-ddpvwh` (this session can push onl
 - CALLS OF THIS SIZE ARE THE LEAD'S (Matt 12-21 5:48 PM: "Hey, I'll let you decide things like this."): decide, tell him in one line.
 
 ## Today, Tue 12-22 (Matt 9:15 AM: "I expect a lot of work done and all of that used. I want big big progress and multiple levels completed"; 9:17 AM: today is
-## a real test of how the lead leads the team and how creative the levels are. This sets aside NORMAL PACE for today: 15 lanes at once.)
+## a real test of how the lead leads the team and how creative the levels are. This sets aside NORMAL PACE for today: 27 lanes at once.)
 Shared page: `reference/handoffs/briefs-1222/COMMON.txt`; one brief a lane beside it. Briefs' commit b701f4950. All started 9:22 AM, Opus 5.6.
-| Lane | Session | Branch | State at 10:16 AM | Then |
+| Lane | Session | Branch | State at 10:29 AM | Then |
 |---|---|---|---|---|
-| REL-50 (xhigh) | session_01FhBbYP7uJg1vyVtaQQLg1w | release-0.10.18 | M2a 176c13690; darkBots 42/42; four plays of 4-9 to her door (REPORTED); waits for BOTS2 and AIRREACH | lead plays, Matt's "push" |
-| ENG-W5JOIN (ENG-49REDS is DONE, 09946ccd0) | session_01FhBbYKMaiB9cyUX73xcqaf | t-eng-w5join | the one base for 5-2 to 5-9; J1 (chairs, web, light) due ~10:50 | every level |
-| ENG-AIRREACH (xhigh) | session_01FhBbYLx3vQTN7viH6xSwKW | t-eng-airreach | 6 of 96 live builds' pickups move, all taken in flight: ACCEPTED by the lead; the leak + a stable find key = next release | REL-50 |
-| ENG-BOTS2 | session_01FhBbYKV1CuNMchJiHNsqq3 | t-eng-bots2 | eaten jump built 17170c72a; bar running | REL-50 |
-| DIRECT-51 | session_01FhBbYP7hQrAsmpD8szFqy7 | t-direct-51 | laid at 4748d2b0e; SENT BACK 10:00: too flat (roots, a dip, a bough over the trolley, the evening stairs), 45 min; takes the light and the step fix | release after 0.10.18 |
-| DIRECT-52 (new 10:01) | session_01FhBbYN4FWTLpiLn5srACpH | t-direct-52 | plan due 10:30 | same |
-| DIRECT-54 (new 10:01) | session_01FhBbYJubHEwQmbSbHYGBfi | t-direct-54 | plan due 10:30 | same |
-| DIRECT-53 (new 10:06) | session_01FhBbYKGgHYbqvDyXJvH5fn | t-direct-53 | plan due 10:36 | same |
-| DIRECT-55 (new 10:10) | session_01FhBbYMTA8EL4Qp4ya7AH7K | t-direct-55 | plan due 10:40 | same |
-| DIRECT-56 (new 10:11) | session_01FhBbYKFw9T7FoCtTwYtyMt | t-direct-56 | plan due 10:42 | same |
-| DIRECT-57 (new 10:11) | session_01FhBbYNQ57hHgAAczi5PGfS | t-direct-57 | plan due 10:42 | same |
-| DIRECT-58 (new 10:09) | session_01FhBbYM5cpzCauXkxtV3aSX | t-direct-58 | plan due 10:40; HE WALKS ON approved as the toy plays it (4730dddee) | same |
-| DIRECT-59 (new 10:09) | session_01FhBbYNLyLZzW9642tPiDG8 | t-direct-59 | rooms on paper due 10:50 | same |
-| ENG-W5C | session_01FhBbYMuui25EWk8Xcp8Sk4 | t-eng-w5c | candidate final 32a5a4dfb, every soft sit seen by the lead; bar running | DIRECT-52 |
-| ENG-W5D | session_01FhBbYN5E3qL8hAgHtpMXJk | t-eng-w5d | cookies, let-it-break, jellies seen by the lead (e541d763d); other toys, seeds next | DIRECT-53 |
-| ENG-W5E | session_01FhBbYNm2hMdC3ukXFvWg9s | t-eng-w5e | candidate final c9ac0308f; bar running | DIRECT-54 |
-| ENG-W5F | session_01FhBbYL4qBEkZAfhZa6XEbA | t-eng-w5f | posts, steam, baskets built; stills due | DIRECT-55 (needs W5E too) |
-| ENG-W5G | session_01FhBbYP811Lh4G4bqTmcyv3 | t-eng-w5g | 7acff218f seen, very good; the trolley's silk rail, the tea's curve, the tail | DIRECT-56, -57 |
-| ENG-W5H | session_01FhBbYKxMkVzVN28KASmaD3 | t-eng-w5h | moonflower and rooms seen by the lead (96faf9191); HE WALKS ON next | DIRECT-58, -59 |
-| ENG-LIGHT | session_01FhBbYNWETZhoKvYo8WhYSz | t-eng-light | gold to dusk OUT bfb95700c; walk-in forest seam; lists for hall and candles (no art exists for 5-6 and 5-9: Matt decides) | every World 5 level |
-| ENG-STEPFOOT (new 9:54) | session_01FhBbYNLr9hCrjvymVezNSJ | t-eng-stepfoot | CAUSE PROVEN 10:07: live in ALL ten worlds (1102 of 1800 step feet show the backdrop; 0.10.17's soil fade made it worse, 703 before) | IN 0.10.18, then every World 5 level |
-| ENG-SWIM (xhigh) | session_01FhBbYMFLjiZeWYR8ogiUQt | t-eng-swim | first swim 2e982bc1b on Matt's link 10:15; fixing the splash, the sand's light, the words over the water, the right bank | Matt feels it |
-| ART-W5C | session_01FhBbYMvA6MKTGtSy2XAWj8 | t-art-w5c | both creates ready 2440e09c0, at most $8.30 | WAITS FOR MATT'S "ready", two taps |
-| ENG-WATCH3 | session_01FhBbYMczy9bnBvsmWyFvPW | t-eng-watch3 | midplay, the danger watch, cards that leave once done | release after 0.10.18 |
-| ENG-LAIRDRAW | session_01FhBbYN2yci2JT6oPfummaC | t-eng-lairdraw | the four lairs drawn light; YES to the other six; plays bosses 1 to 4 (walk up and tap wins 48 of 48) | same |
+| REL-50 (xhigh) | session_01FhBbYP7uJg1vyVtaQQLg1w | release-0.10.18 | M2a 176c13690, darkBots 42/42 (REPORTED); joins BOTS2 and AIRREACH ~11:00, STEPFOOT by noon; playable ~12:20 PM | lead plays 4-9 to her door, Matt's "push" |
+| ENG-W5JOIN | session_01FhBbYKMaiB9cyUX73xcqaf | t-eng-w5join | J1 OUT abee878328200627747e93237d97faac8f873512; J1b ~10:50 (W5E, W5C's ladder fix); J2 ~11:30 (W5D, W5F, step feet); J3 early afternoon (W5G, W5H, light) | every World 5 level |
+| ENG-W5T (new 10:27) | session_01FhBbYNPXPHK3rPFZSTBsJV | t-eng-w5t | World 5's small asks: the parked trolley sets out (by 11:00), an orchid's own distance, a cup that rocks | 5-1 first |
+| ENG-AIRREACH (xhigh) | session_01FhBbYLx3vQTN7viH6xSwKW | t-eng-airreach | 9d05f3e3d; hash ~10:45 | REL-50 |
+| ENG-BOTS2 | session_01FhBbYKV1CuNMchJiHNsqq3 | t-eng-bots2 | 1515cb701; hash ~10:50, then the bough bot, 3-1's rescues | REL-50 |
+| ENG-STEPFOOT | session_01FhBbYNLr9hCrjvymVezNSJ | t-eng-stepfoot | 1062 bad step feet to 0 (REPORTED); bar running | REL-50, every World 5 level |
+| DIRECT-51 | session_01FhBbYP7hQrAsmpD8szFqy7 | t-direct-51 | 2nd try 2290c4c73: shape APPROVED (14 sheets seen by the lead); bots 360/360 (REPORTED); one red open, the parked trolley (ENG-W5T); the 41 on the meter dropped for this level by the lead | preview build ~11:45, lead plays, then Matt's link |
+| DIRECT-52 | session_01FhBbYN4FWTLpiLn5srACpH | t-direct-52 | plan approved; laying | first half 11:20, whole ~12:20 |
+| DIRECT-53 | session_01FhBbYKGgHYbqvDyXJvH5fn | t-direct-53 | plan approved; laying | first half 11:20, whole ~12:20 |
+| DIRECT-54 | session_01FhBbYJubHEwQmbSbHYGBfi | t-direct-54 | plan approved; laying | first half 11:15, whole ~12:15 |
+| DIRECT-55 | session_01FhBbYMTA8EL4Qp4ya7AH7K | t-direct-55 | plan 88ada4580 approved; laying | first half 11:25 |
+| DIRECT-56 | session_01FhBbYKFw9T7FoCtTwYtyMt | t-direct-56 | plan due 10:52 | the lead's GO |
+| DIRECT-57 | session_01FhBbYNQ57hHgAAczi5PGfS | t-direct-57 | plan e7e1b04fc GO 10:27 with changes: a different shape for each storey, the tree tapers, the ways up vary | new shapes 10:55, foot to storey 3 at 11:35 |
+| DIRECT-58 | session_01FhBbYM5cpzCauXkxtV3aSX | t-direct-58 | all nine beats laid on a scratch base, 8 runs of 8 through (REPORTED, not the bar); the bare walk is shortened, petals.test stays | stills 11:20 |
+| DIRECT-59 | session_01FhBbYNLyLZzW9642tPiDG8 | t-direct-59 | 12 rooms 646306562 GO 10:27 (drawings seen); three rooms must go another way; last room made prouder | rooms 7 to 9 on the page 11:20 |
+| ENG-W5C | session_01FhBbYMuui25EWk8Xcp8Sk4 | t-eng-w5c | final head a05fbaca3, bar running; then a chair that never moves, props that stop at a thin floor | 5-2, 5-7, 5-9 |
+| ENG-W5D | session_01FhBbYN5E3qL8hAgHtpMXJk | t-eng-w5d | f4422f2f7, toys 540 runs bad 0 (REPORTED), 19 sideways stills seen; 422 test files running; then: cake cliff's repeat, solid far things, card out of the joke's way | 5-3, 5-9 |
+| ENG-W5E | session_01FhBbYNm2hMdC3ukXFvWg9s | t-eng-w5e | fdd543220, bar running; a room's door counts as a flag FIRST, then the quiet place, a silent drum | 5-4, 5-8, 5-9 |
+| ENG-W5F | session_01FhBbYL4qBEkZAfhZa6XEbA | t-eng-w5f | frozen 2e82b3801, three upright strips seen, YES; then: clearer warning and steam edge, where he stands to pick | 5-5 |
+| ENG-W5G | session_01FhBbYP811Lh4G4bqTmcyv3 | t-eng-w5g | frozen 28e1a4fef, bar running; then bots that climb a tree that folds back (by 11:30) | 5-6, 5-7 |
+| ENG-W5H | session_01FhBbYKxMkVzVN28KASmaD3 | t-eng-w5h | 889a494ca, bar running; then the bots' route over steps that come and go FIRST, a shared door, a bigger flower | 5-8, 5-9 |
+| ENG-LIGHT | session_01FhBbYNWETZhoKvYo8WhYSz | t-eng-light | 02a8a4433; both sheets seen. TWO FAULTS open: upright sunbeams wash Pokey out (by 11:15), upright trunks fade out in mid-air (cause by 11:00) | every World 5 level |
+| ENG-SWIM (xhigh) | session_01FhBbYMFLjiZeWYR8ogiUQt | t-eng-swim | 2e982bc1b on Matt's link; d827cb7ba newest; stirred mud SENT BACK 10:28 (a hard gray block) | Matt feels it |
+| ART-W5C | session_01FhBbYMvA6MKTGtSy2XAWj8 | t-art-w5c | both creates ready 24d6f1dd7350ba5759bb5ce740c1eca12658bfbd, at most $8.94; create 1 is full, nothing more goes in | WAITS FOR MATT'S "ready", two taps |
+| ENG-WATCH3 | session_01FhBbYMczy9bnBvsmWyFvPW | t-eng-watch3 | ff9adc358; final checks running | release after 0.10.18 |
+| ENG-LAIRDRAW | session_01FhBbYN2yci2JT6oPfummaC | t-eng-lairdraw | 91a7c9111; six more lairs, one commit each | same |
 SCOUT-W6 DONE: Matt's page https://claude.ai/artifact/E3Ha64rC2nVs6M8xRPLJBY waits for his picks.
-THE LEAD: final words and level briefs for 5-2 to 5-9; a look at every lane every 30 minutes; joining the six piece branches.
+THE LEAD: a look at every lane every 30 minutes; the 5-6 plan due; plays each build before Matt sees it.
 THE LEAD'S TWISTS (12-22, his to change): 5-2's chairs freeze when Pokey faces them; 5-4's leaf pads open as a tune; 5-5's teapots breathe; 5-6's butler
 pours a beat late along his bump in the cloth; 5-8's light walks the valley as a wave.
 OPEN, not in a lane: 3-1's rescues (the bot's or the level's?).
@@ -78,6 +79,7 @@ t-eng-spirefoot 77bac77b2 | t-eng-bots2 289d05816 | t-eng-w5base 8b4c8a2d0 | t-d
 t-art-w5props 075224679 | t-eng-midplay-b c80f5c563 | t-eng-midcast-b 4b3c39eb7 | release-0.10.17 20e14f0a8 (merged).
 
 ## Waiting on Matt
+- "ready" for the first painting tap (at most $8.94 for both), and his World 6 picks. Neither stops the levels.
 - PARKED: main still carries the pre-12-03 CLAUDE.md, laws hook and lead notes; the current ones ride in with a release, docs only, on his word.
 - Pictures shown, no word back (none needed): 5-1's props (8:19 PM), 4-9's tower top (8:40 PM), the climb fix (9:09 PM); 5-1's words (8:03 PM).
 
