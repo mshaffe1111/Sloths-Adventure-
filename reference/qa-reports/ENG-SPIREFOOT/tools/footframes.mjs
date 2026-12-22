@@ -4,7 +4,7 @@
 import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const [size, ...ports] = process.argv.slice(2), [W, H] = size.split('x').map(Number), REPS = Number(process.env.REPS ?? 4);
-const SPOTS = [['spawn', 500, 2400], ['foot, far face', 1323, 2400], ['ring 2 catch floor', 9530, 2130], ['ring 3 (foot off screen)', 15000, 1590]].filter((s) => !process.env.ONLY || s[0].includes(process.env.ONLY));
+const SPOTS = [['spawn', 500, 2400], ['foot, far face', 1323, 2400], ['ring 2 catch floor', 9530, 2130], ['ring 3 (foot off screen)', 15000, 1590], ['crown over ring 6', 34900, 780], ['crown over her ledge', 35700, 510]].filter((s) => !process.env.ONLY || s[0].includes(process.env.ONLY));
 const NAME = (process.env.NAMES ?? 'base,head').split(',');
 const b = await chromium.launch(), pages = [];
 for (const port of ports) {

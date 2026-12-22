@@ -2,37 +2,37 @@ TAP version 13
 # Subtest: normal: Right held the whole way: the view goes down to the white and back while he is held, then he walks on; once
 ok 1 - normal: Right held the whole way: the view goes down to the white and back while he is held, then he walks on; once
   ---
-  duration_ms: 62.437936
+  duration_ms: 100.866512
   type: 'test'
   ...
 # Subtest: normal: a new press after 0.5 s brings the view home in 0.4 s and he is off only then; one before that, or letting go, does nothing
 ok 2 - normal: a new press after 0.5 s brings the view home in 0.4 s and he is off only then; one before that, or letting go, does nothing
   ---
-  duration_ms: 32.899758
+  duration_ms: 57.102638
   type: 'test'
   ...
 # Subtest: easy: Right held the whole way: the view goes down to the white and back while he is held, then he walks on; once
 ok 3 - easy: Right held the whole way: the view goes down to the white and back while he is held, then he walks on; once
   ---
-  duration_ms: 12.934179
+  duration_ms: 31.862726
   type: 'test'
   ...
 # Subtest: easy: a new press after 0.5 s brings the view home in 0.4 s and he is off only then; one before that, or letting go, does nothing
 ok 4 - easy: a new press after 0.5 s brings the view home in 0.4 s and he is off only then; one before that, or letting go, does nothing
   ---
-  duration_ms: 15.295957
+  duration_ms: 35.34329
   type: 'test'
   ...
 # Subtest: a spot with no panel keeps its own piece; one a panel stands on is the panel's; 4-9's look is its panel's on both settings
 ok 5 - a spot with no panel keeps its own piece; one a panel stands on is the panel's; 4-9's look is its panel's on both settings
   ---
-  duration_ms: 0.440511
+  duration_ms: 0.760944
   type: 'test'
   ...
 # Subtest: the view's ease: down, on the white, back, never past either end; with less motion asked for, a cut there and a cut back
 ok 6 - the view's ease: down, on the white, back, never past either end; with less motion asked for, a cut there and a cut back
   ---
-  duration_ms: 0.990291
+  duration_ms: 1.241292
   type: 'test'
   ...
 1..6
@@ -43,5 +43,5 @@ ok 6 - the view's ease: down, on the white, back, never past either end; with le
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 1673.14604
+# duration_ms 2049.098718
 EXIT 0
