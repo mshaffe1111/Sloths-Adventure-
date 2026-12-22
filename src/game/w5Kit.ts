@@ -741,8 +741,8 @@ export const butlerFaces = (w5: Pick<W5Extras, 'butlers' | 'rude'>): Array<{ x: 
   ...[...(w5.butlers ?? []), ...(w5.rude?.cuppers ?? [])].map((b) => ({ x: b.x, y: b.y - BUTLER.face })),
   ...(w5.rude?.pourers ?? []).map((b) => pourerFace(b, (b.x0 + b.x1) / 2)),
 ];
-/** a pouring butler's face, on his bough beside his spout (at `spout`, its x): he walks it as he follows Pokey */
-export const pourerFace = (b: { perch: number; side: -1 | 1 }, spout: number): { x: number; y: number } => ({ x: spout + b.side * POUR.spoutOut, y: b.perch - BUTLER.face });
+/** a pouring butler's face, on his bough beside his spout (at `px`, its x): he walks it as he follows Pokey */
+export const pourerFace = (b: { perch: number; side: -1 | 1 }, px: number): { x: number; y: number } => ({ x: px + b.side * POUR.spoutOut, y: b.perch - BUTLER.face });
 
 export type ButlerPhase = 'idle' | 'offer' | 'knocked' | 'refill';
 export interface ButlerState {
