@@ -29,11 +29,13 @@ for (const s of ['normal', 'easy'] as const) test(`${s}: the feast's cubes, crea
   assert.ok(sim.p.x >= 4000, `stopped at x ${sim.p.x.toFixed(0)}`);
 });
 
-test("the web, the feast and the steam are on the rooms' list of pieces to start again, each once it is made (ENG-W5E's, ENG-W5D's, ENG-W5F's)", () => {
+test("the web, the feast, the rude pieces and the steam are on the rooms' list of pieces to start again, each once it is made (ENG-W5E's, ENG-W5D's, ENG-W5G's, ENG-W5F's)", () => {
   const src = readFileSync(new URL('./w5Play.ts', import.meta.url), 'utf8'), eng = readFileSync(new URL('./engine.ts', import.meta.url), 'utf8');
   assert.match(src, /if \(this\.web\) this\.roomPieces\.push\(this\.web\);/);
   assert.match(eng, /if \(this\.dare && this\.w5\?\.rooms\) this\.w5\.roomPieces\.push\(this\.dare\);/);
   // (each line above runs after the thing it names is made)
+  assert.match(src, /if \(this\.rude\) this\.roomPieces\.push\(this\.rude\);/);
+  assert.ok(src.indexOf('this.rude = new RudePlay(') < src.indexOf('this.roomPieces.push(this.rude)'));
   assert.match(src, /if \(this\.feast\) this\.roomPieces\.push\(this\.feast\);/);
   assert.ok(src.indexOf('this.feast = ') < src.indexOf('this.roomPieces.push(this.feast)'));
   assert.ok(src.indexOf('this.web = new W5Pads(') < src.indexOf('this.roomPieces.push(this.web)'));
@@ -67,4 +69,20 @@ for (const s of ['normal', 'easy'] as const) test(`${s}: in a real room a miss p
   assert.ok(Math.abs(sim.p.x - 1025) < 30 && Math.abs(sim.p.y - 900) < 2, `back at the door (${sim.p.x.toFixed(0)}, ${sim.p.y.toFixed(0)})`);
   assert.equal(JSON.stringify(cookie()), whole, 'whole again');
   assert.equal(JSON.stringify(w5.feast!.st.cookies), clock, 'and fresh');
+});
+type RudeW5 = { rooms: { at: number }; miss(why: string): boolean; rude: { cloths: unknown[]; restartRoom(box: object, t: number): void } };
+for (const s of ['normal', 'easy'] as const) test(`${s}: in a real room a miss under a cloth sets him at the door, the cloth as new (ENG-W5H's room, ENG-W5G's cloth)`, () => {
+  const sim = chairToy(CHAIR_TOY, roomed({ floors: [{ x0: 1100, x1: 1350, y: 900, style: 'moss_stone' }], cloths: [{ x0: 1130, x1: 1332, floor: 900, id: 'in' }] }, [1100, 1350]), s);
+  const w5 = sim.e.w5 as unknown as RudeW5;
+  for (let i = 0; i < 90; i++) sim.frame();
+  sim.stand(1030, 900);
+  for (let i = 0; i < 10; i++) sim.frame();
+  assert.equal(w5.rooms.at, 0, 'he is in the room');
+  const fresh = JSON.stringify(w5.rude.cloths);
+  for (let i = 0; i < 150 && sim.p.x < 1240; i++) sim.frame({ right: true, down: true });
+  assert.ok(sim.p.x > 1135 && sim.p.x < 1327, `he crept under it (${sim.p.x.toFixed(0)})`);
+  assert.equal(w5.miss('planted'), true, 'the room takes it');
+  for (let i = 0; i < 40; i++) sim.frame();
+  assert.ok(Math.abs(sim.p.x - 1025) < 30 && Math.abs(sim.p.y - 900) < 2, `back at the door (${sim.p.x.toFixed(0)}, ${sim.p.y.toFixed(0)})`);
+  assert.equal(JSON.stringify(w5.rude.cloths), fresh, 'the cloth as new');
 });

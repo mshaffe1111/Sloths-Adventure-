@@ -314,9 +314,10 @@ export class W5Play {
     }
     // (ENG-W5JOIN: a room restarts every piece in it, and holds the rooms near him at their first moment by a restart every frame, so a piece joins this list
     //  only once its restartRoom touches nothing of HIS while he is outside the box. ENG-W5E's web does; ENG-W5F's posts and steam join in engine.ts.
-    //  Not yet: the chairs and the rude pieces, whose restart lets go of him wherever he is)
+    //  Not yet: the chairs, whose restart forgets he is in the dining room wherever he is)
     if (this.web) this.roomPieces.push(this.web);
     if (this.feast) this.roomPieces.push(this.feast);
+    if (this.rude) this.roomPieces.push(this.rude);
     // ── /ENG-W5H ──
   }
 
