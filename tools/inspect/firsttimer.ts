@@ -2807,8 +2807,30 @@ export class FirstTimerRun {
    * read time (takeIn: learned 'double'), a double at a gap wider than one jump on his setting (Easy: a thumb that lets go at about 70%).
    * Before this the bot never doubled at a gap it had not missed, so a tip teaching the second jump could not change what it did.
    */
+  /** the gaps he has missed (the floor he left and the way he went, `id:dir`): which side of the far floor he came down on, the last time */
+  private missed = new Map<string, 'short' | 'over'>();
+  /** a jump over a gap ended under it, at `p`: short of the far floor's far end (into the gap or under that floor), or over it (missed) */
+  private missSide(dir: -1 | 0 | 1, p: { x: number; y: number }): void {
+    if (dir === 0) return;
+    // (by his feet: at the very lip his middle is already past the floor's end)
+    const g = this.ground, from = this.sim.platforms.find((q) => Math.abs(q.y - g.y) <= 8 && g.x >= q.x - LAND_HALF && g.x <= q.x + q.width + LAND_HALF);
+    if (!from || p.y < from.y + 60) return;
+    const lip = dir > 0 ? from.x + from.width : from.x;
+    let far: Platform | null = null, gap = Infinity;
+    for (const q of this.sim.platforms) {
+      if (q === from || Math.abs(q.y - from.y) > 40) continue;
+      const d = dir > 0 ? q.x - lip : lip - (q.x + q.width);
+      if (d >= 5 && d < gap && d < 600) { gap = d; far = q; }
+    }
+    if (far) this.missed.set(`${from.id}:${dir}`, dir * (p.x - (dir > 0 ? far.x + far.width : far.x)) > 0 ? 'over' : 'short');
+  }
   private jumpFor(p: { x: number; y: number }, dir: -1 | 0 | 1, here: Platform | null): 'single' | 'double' {
-    const plan = this.mem.plan(p.x, p.y);
+    // (told of the leaf: a miss is answered by the side it missed on, and remembered by its GAP (missSide): short of the far floor, more next
+    //  time (a double); over it, never more (the gap's own read below). By the spot alone (SpotMemory, 60 px from the take-off) a press late
+    //  off the lip was not found from where he decides the next one, 79 px back, and he took the same single short three times: 4-9 kid
+    //  Normal 14 at the 380 px glide gap, x 27,950; and a miss over got a double, which goes further over. ENG-BOTS2)
+    const side = here && dir !== 0 && this.leafKnown() ? this.missed.get(`${here.id}:${dir}`) : undefined;
+    const plan = side === 'short' ? 'double' : side === 'over' ? 'single' : this.mem.plan(p.x, p.y);
     if (plan === 'double' || !(this.learned.has('double') || this.who.knowsDouble) || !here || dir === 0) return plan;
     const edgeX = dir > 0 ? here.x + here.width : here.x;
     // (SKILLS.boardHop: a log drifting his way across the lip, a step down (river.ts LOG_DROP), is the floor the boarding hop is for
@@ -9470,6 +9492,7 @@ export class FirstTimerRun {
           const ok = !putBack && (held || p.y < j.y - 6 || (this.prog.cur > j.cur + 2 && p.y < j.y + 60));
           this.mem.result(j.x, j.y, j.kind, ok);
           if (putBack) this.mem.died(this.ground.x, this.ground.y);
+          if (!ok && !putBack) this.missSide(j.dir, p);
           const hurt = this.harms.length > j.harms;
           this.tries.push({ x: j.x, y: j.y, dir: j.dir, t0: j.t0, t1: t, kind: j.kind, ok: ok && !hurt, hurt, running: j.running, land: ok && p.grounded ? { id: this.e.standingOnId, x: p.x, y: p.y } : undefined, hold: j.hold });
           if (j.stop !== undefined && this.stops[j.stop].ok === undefined) this.stops[j.stop].ok = ok;

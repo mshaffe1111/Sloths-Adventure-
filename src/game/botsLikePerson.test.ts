@@ -15,6 +15,7 @@
  *      ledge as he climbs and tops out on it the first time, never off the climb's far side (backOutStep).
  *   9. (ENG-BOTS2) a still spot across a gap (4-9's frond ledge): he jumps the gap to it, never walks at it over the lip (stillPlan, gapTo).
  *   10. (ENG-BOTS2) a press still on its way as he runs off a stone's end: the leaf never flicks first, so his single stays a single.
+ *   11. (ENG-BOTS2) a gap missed short is tried with more, whatever spot he pressed from (missSide): 4-9's glide gap.
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -351,6 +352,34 @@ test("told of the leaf, a single pressed late off a crumbling stone is flown as 
     r.play();
   }
   assert.ok(late >= 3, `only ${late} late presses seen: the toy no longer shows the case`);
+  assert.deepEqual(bad, []);
+});
+
+/**
+ * 4-9's glide gap at x 27,950 (380 px, a climb 200 px before its lip, the zone 270 px under it): a single and the leaf came down short of it. The miss was remembered by where he pressed (late, off the lip) and never found from where he decides the next one, 79 px
+ * back, so he took the same single three times and was rescued (kid Normal 14). A person takes more after falling short. (The kid here
+ * always presses that late, 0.22 s, off the lip itself, so the gap is 410 px: a single from there reaches 380.)
+ */
+test('told of the leaf, a gap he fell short of is tried with a double the next time, wherever he pressed from', () => {
+  let short = 0;
+  const bad: string[] = [];
+  for (let seed = 1; seed <= 16; seed++) {
+    const r = new FirstTimerRun('1-1', seed, { ...FT_KID, setting: 'normal', thumb: [0.22, 0.02] }, { route: Array.from({ length: 200 }, (_, i) => ({ x: 100 + i * 24, y: Y - 270 })), cap: 40, rescueAfter: 1000 });
+    r.sim.bare([block(1, 0, Y - 270, 1200), block(2, 1610, Y - 270, 3000), block(3, 0, Y, 1790, 600), block(4, 1790, Y - 270, 70, 900)], [trunk(10, 1000, Y - 270, Y)]);
+    (r.e as unknown as { skills: Set<string> }).skills.add('glide');
+    (r as unknown as { learned: Set<string> }).learned.add('glide');
+    r.sim.stand(500, Y - 270);
+    r.prog.relocate(r.sim.p);
+    r.play();
+    const tries = (r as unknown as { tries: Array<{ x: number; y: number; kind: string; ok: boolean }> }).tries.filter((q) => q.x > 1100 && q.x < 1320 && q.y < Y - 150);
+    tries.forEach((q, i) => {
+      if (q.ok || q.kind !== 'single' || !tries[i + 1]) return;
+      short++;
+      if (tries[i + 1].kind !== 'double') bad.push(`seed ${seed}: a ${tries[i + 1].kind} again from x ${Math.round(tries[i + 1].x)} after falling short from ${Math.round(q.x)}`);
+    });
+    if (r.stuck.some((q) => q.rescued)) bad.push(`seed ${seed}: rescued ${JSON.stringify(r.stuck.map((q) => q.what))}`);
+  }
+  assert.ok(short >= 3, `only ${short} short singles seen: the toy no longer shows the case`);
   assert.deepEqual(bad, []);
 });
 
