@@ -1,5 +1,21 @@
 # ENG-LIGHT: the light of World 5 by his x (gold, dusk, lamps, evening, moon; hall and candles on stand-in backdrops)
 
+**THE LIGHT'S FRAME TIME, 12-22, 3:53 PM ET: STOPPED by the lead's word (usage). Code head 953fa9228145d7fcbe42d41809ea185e41456dca, on ENG-W5G's
+cd8fe50b1. NOT handed to ENG-W5JOIN: its touched tests are not run.** (19936a6e3, below, is with them for J6.1.)
+- **Cause**: each soft picture (wash, moon's shafts, lamps, the pool he walks in, the strips' feet) was stretched over the screen every frame. Now
+  stretched once and stamped at the screen's own size (`src/game/softStamp.ts`), made again only when it changes.
+- **Old and new turn about in one page** (`logs/frame-953fa9228.txt`), middle place: upright 5-7 13.5 to 10.9 ms, 5-8 17.2 to 11.7, 4-3 10.8; sideways
+  5-7 15.3 to 11.3, 5-8 20.8 to 14.6, 4-3 15.3. At most 3 of 255 apart at 18 of 20 places; at 5-8 x 11520 the old differs from itself as much.
+- **OPEN, in order**: (1) run the touched tests on 953fa9228 (CHECKED so far: tsc 0; softStamp, w5LightOnce, lightRow, lightHold, greatTree, sceneryStrip),
+  generality, build and chunkcheck, then send the hash to ENG-W5JOIN; lock, seeds and drawcheck are theirs, NOT RUN.
+  (2) single places still over 1.2 of 4-3: 5-7 x 2491 y 860 upright (14.3 ms), x 995 y 1996 sideways (22.7). The strips are the dearest part left there
+  (3.7 to 5.2 ms), the second backdrop among them: the lead's idea, one blend kept while the mix stands still, is NOT started. By height the mix
+  moves only when he stands higher, so a blend of the passing strip alone would hold for a whole storey.
+  (3) the film of the turn, frame by frame, for the lead: NOT made.
+  (4) memory: the stamped pictures take about 15 to 25 MB more on a World 5 level (an estimate from their sizes, NOT measured).
+- **Tried and taken out**: leaving out the far and middle feet as hidden. They are see-through at the bottom; the picture comparison showed it.
+- The firefly beside the old one: looked at, 25 moments at three sizes, the same (`pics-held/`).
+
 **WORLD 5 HOLDS ONLY WHAT A LEVEL SHOWS, 12-22, 3:28 PM ET: code head 19936a6e32f79f3739b37fdbd5dbcdb76575b94e, sent to ENG-W5JOIN for J6.1.**
 - **Why**: a level in the registry but not in `HAND_STAGES` was taken for a rolled one (`stageSheets.ts`), so 5-7 loaded the gold snake, eagle,
   ocelot, tayra and boa and laid none. Its sleeping soldiers are one frame of a 45 MB sheet, held with a 34 MB copy.
@@ -9,7 +25,7 @@
   last stretch was not read (its page failed to open). Two backdrops during the turn still cost about 85 MB. Beside it (`logs/held-not-shown.txt`):
   5-1 547 to 534, 5-4 631 to 562 (with ENG-LAIRDRAW's Seamstress, a small sheet of her own).
 - **Laid against asked for**: 5-1 to 5-4, 5-6 and 5-8 were clean; 5-5 asked for a spider it does not lay; 5-9 on DIRECT-59's 1c2e2676d is clean.
-- **Same picture** (`pics-held/`): the sleeper at 12 breaths and three sizes, at most 15 of 255 apart. The firefly was NOT compared by eye.
+- **Same picture** (`pics-held/`): the sleeper at 12 breaths and three sizes, at most 15 of 255 apart. The firefly too (looked at later).
 - **Loaded in play on 5-7**: the moon's backdrop (asked for ahead; twice on this road, he fell back) and the note's close button.
 - **A miss of mine**: my first word to the lead came from the lists alone and did not see 5-4's 631 MB; the page did. And `only()` first left the
   sheet alive in the loader's own calls: only the page's reading showed it. Both have a test or a reading now.
