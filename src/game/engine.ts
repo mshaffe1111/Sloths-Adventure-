@@ -11692,6 +11692,7 @@ export class GameEngine {
         if (this.stageHint?.text === text) this.clearGuide();
       },
       passTip: (text) => this.callbacks.onGuide?.(text, 0, true),
+      moment: (m) => { if (!this.moments.includes(m)) this.moments.push(m); }, // ENG-W5G
       float: (text, x, y, color, life) => this.addFloatingText(text, x, y, color, life),
       rescue: () => {
         p.crittersRescued++;

@@ -21,6 +21,10 @@ export const RUDE_LINES = {
   refuse: "Not here. They'd wake.",
 } as const;
 
+/** the moment a named piece publishes as it does its one thing (a level's line may wait on it: lay.ts Say.on): a tug pulled (or refused), a cup put
+ *  away, a flower standing up; and 'note', the camp's note given */
+export const rudeMoment = (id: string): string => `rude:${id}`;
+
 /** half his body for a wall's side (engine.ts's side-wall `half`) */
 export const HALF = 19;
 

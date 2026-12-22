@@ -14,7 +14,7 @@ import { drawSteam } from './w5Look.ts';
 import { warmW5Butler } from './w5Creatures.ts';
 import {
   atMouth, bellSeen, boughSpan, bloomUp, CAMP, CLOTH, creepShare, CUP, HALF, inSpan, newCamp, newCloth, newCupper, newPourer, newThirsty, newTug, politeNow, POUR, respawnedBefore, RUDE_LINES,
-  stepCamp, stepCloth, stepCupper, stepPourer, stepThirsty, stepTug, THIRST, TUG, tugOut, tugShows, drawerSpan,
+  rudeMoment, stepCamp, stepCloth, stepCupper, stepPourer, stepThirsty, stepTug, THIRST, TUG, tugOut, tugShows, drawerSpan,
   type CampState, type ClothState, type CupperState, type PourerState, type RudeRows, type ThirstyState, type Tug, type TugState,
 } from './w5Rude.ts';
 import { BOUGH, boughPic, drawChina, drawCloth, drawRude, drawTag, tablePic, warmRude } from './w5RudeLook.ts';
@@ -199,6 +199,7 @@ export class RudePlay {
       const r = stepThirsty(f, this.thirsty[i], { x, feet, easy, pours: pours.filter((q) => Math.abs(q.y - f.y) < 1).map((q) => q.x) }, dt);
       this.thirsty[i] = r.s;
       if (r.drank) h.sfx(r.stood ? 'free' : 'wiggle');
+      if (r.stood && f.id) h.moment?.(rudeMoment(f.id));
       const b = (w.pourers ?? []).findIndex((q) => Math.abs(q.y - f.y) < 1 && f.x >= q.x0 && f.x <= q.x1);
       if (b >= 0) {
         const aim = politeNow(r.s, easy) ? f.x : null;
@@ -209,9 +210,12 @@ export class RudePlay {
     // the butlers with a cup
     (w.cuppers ?? []).forEach((b, i) => {
       if (this.cuppers[i].phase === 'idle' && ahead(b.x, b.y, 700)) say(RUDE_LINES.cup);
-      const r = stepCupper(b, this.cuppers[i], { x, feet, grounded: free, still }, dt);
+      const was = this.cuppers[i];
+      const r = stepCupper(b, was, { x, feet, grounded: free, still }, dt);
       this.cuppers[i] = r.s;
       if (r.offered) h.sfx('ring');
+      // (his cup put away, the hint taken or the tea drunk: the level's line can answer it)
+      if (b.id && r.s.phase === 'tuck' && was.phase !== 'tuck') h.moment?.(rudeMoment(b.id));
       if (r.drank) { this.spare = 0; sit('cup'); }
       if (r.bowed) h.sfx('free');
     });
@@ -229,6 +233,7 @@ export class RudePlay {
       this.tugs[i] = r.s;
       if (r.ease) p.x += r.ease;
       if (r.refused) say(g.say ?? RUDE_LINES.refuse, 3);
+      if ((r.pulled || r.refused) && g.id) h.moment?.(rudeMoment(g.id));
       if (r.pulled) {
         h.sfx('tray');
         if (g.kind === 'cloth' && g.cloth !== undefined) this.cloths[g.cloth] = { ...this.cloths[g.cloth], off: true };
@@ -241,6 +246,7 @@ export class RudePlay {
       this.camps[i] = r.s;
       if (r.lifted) h.sfx('free');
       if (r.given) {
+        h.moment?.(rudeMoment('note'));
         const n = h.collectibles.find((q) => q.id === c.note);
         if (n) { n.x = p.x; n.y = p.y - 24; }
       }

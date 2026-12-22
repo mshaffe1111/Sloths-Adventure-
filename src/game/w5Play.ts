@@ -63,6 +63,8 @@ export interface W5Host {
   clearTipIf?(text: string): void;
   /** the moment for a line already sent has passed: take it down, up or still waiting (a scene's line he walked away from) */
   passTip?(text: string): void;
+  /** a named piece did its one thing (ENG-W5G, w5Rude.ts rudeMoment): a level's line may wait on it */
+  moment?(name: string): void;
   /** a floating word in the world (`life` seconds: the engine's pop-up time when not given) */
   float(text: string, x: number, y: number, color: string, life?: number): void;
   sfx(kind: 'hum' | 'wrap' | 'cake' | 'puff' | 'tray' | 'free' | 'crack' | 'sink' | 'wiggle' | 'pop' | 'roll' | 'ring'): void;

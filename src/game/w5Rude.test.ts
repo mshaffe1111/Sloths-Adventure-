@@ -201,3 +201,9 @@ for (const [what, L, re] of BAD) test(`refused: ${what}`, () => { assert.throws(
 test('every maker gives the same state twice (ROOM-RESTART)', () => {
   for (const f of [newCloth, () => newPourer(B), newThirsty, newCupper, newTug, newCamp]) assert.deepEqual(f(), f());
 });
+
+test('a line of the level may wait on a tug, a cup, a flower or the note; on a name nobody laid it is refused', () => {
+  const on = (m: string) => base({ tugs: [{ kind: 'drawer', x: 1500, floor: 900, id: 'top' }], says: [{ x: 1200, text: 'Sorry! Not sorry. Sorry!', on: m }] });
+  lay(on('rude:top'));
+  assert.throws(() => lay(on('rude:nobody')), /waits on/);
+});

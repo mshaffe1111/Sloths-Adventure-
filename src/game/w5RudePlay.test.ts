@@ -116,6 +116,7 @@ for (const s of ['normal', 'easy'] as const) {
     sim.frame();
     assert.ok((r.view.tugs[0].phase as string) === 'in' && plat(step).broken, 'back before it: in again, and Dot can do it again');
     sim.stand(T.table.x0 - 40, T.y1);
+    assert.ok((sim.e as unknown as { moments: string[] }).moments.includes('rude:drawer'), 'the moment told: a line may wait on it');
     assert.ok(until(sim, {}, () => r.view.cloths[0].off, 6) && !plat(bare).broken && !plat(bare).soft, 'the cloth is off: bare wood');
     sim.stand(T.table.x0 + 100, T.y1 - CLOTH.up);
     sim.frame({ right: true });

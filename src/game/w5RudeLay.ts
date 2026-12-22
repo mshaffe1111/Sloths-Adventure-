@@ -8,7 +8,7 @@
  */
 import type { Collectible, Platform } from './types.ts';
 import { FIND_BY_ID } from './finds.ts';
-import { boughSpan, CAMP, CLOTH, CUP, drawerSpan, HALF, POUR, THIRST, TUG, type Cloth, type Cupper, type NoteChair, type Pourer, type RudeRows, type Sleeper, type TagPot, type Thirsty, type Tug } from './w5Rude.ts';
+import { boughSpan, CAMP, CLOTH, CUP, drawerSpan, HALF, POUR, rudeMoment, THIRST, TUG, type Cloth, type Cupper, type NoteChair, type Pourer, type RudeRows, type Sleeper, type TagPot, type Thirsty, type Tug } from './w5Rude.ts';
 
 /** the rows a beat may hold (lay.ts Beat). x and floor in world px; `floor` is the y of the floor's top */
 export interface RudeBeat {
@@ -105,6 +105,11 @@ export function layRude(beats: ReadonlyArray<RudeBeat & { name: string }>, ctx: 
 
 /** his body's height for a ceiling (px; engine.ts Player.height): a gap this tall he walks through standing */
 const BODY_H = 48;
+/** the moments these rows publish (lay.ts Say.on) */
+export const rudeMomentNames = (beats: readonly RudeBeat[]): string[] => beats.flatMap((b) => [
+  ...[...(b.tugs ?? []), ...(b.thirsty ?? []), ...(b.butlers2 ?? []).filter((q) => q.kind === 'cup')].flatMap((q) => (q.id ? [rudeMoment(q.id)] : [])),
+  ...((b.sleepers ?? []).some((q) => q.note) ? [rudeMoment('note')] : []),
+]);
 /** a tag's letters fit its painted blank */
 export const TAG_MAX = 12;
 
