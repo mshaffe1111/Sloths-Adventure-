@@ -7,7 +7,7 @@
 import { drawDotFrame, warmDot } from './dotSprite.ts';
 import { mossPath, mossY, type MossPath } from './mossSlide.ts';
 import { drawFeast, FEAST_FRAMES, feastArtReady, feastPic, type FeastFrame } from './w5FeastArt.ts';
-import { BEETLE, COOKIE, CREAM, CUBE, DROP, FAR, farFoot, jellyShape, notchOf, JELLY, RIBBON, SNIFF, type FarKind, type FeastPlay } from './w5Feast.ts';
+import { BEETLE, COOKIE, CREAM, CUBE, DROP, FAR, farFoot, HOLD, jellyShape, notchOf, JELLY, RIBBON, SNIFF, type FarKind, type FeastPlay } from './w5Feast.ts';
 
 export interface FeastView { x0: number; x1: number; y0: number; y1: number }
 
@@ -111,7 +111,7 @@ function stood(ctx: CanvasRenderingContext2D, n: FeastFrame, x: number, foot: nu
 }
 
 /** a cookie: whole; cracked where he stands, then through, shaking, its crumbs falling; broken, its two halves drop away */
-function drawCookie(ctx: CanvasRenderingContext2D, c: { x: number; y: number }, k: { crack: number; broke: number }, timer: number | undefined, broken: boolean, t: number) {
+function drawCookie(ctx: CanvasRenderingContext2D, c: { x: number; y: number }, k: { crack: number; broke: number }, timer: number | undefined, broken: boolean, t: number, hold: number) {
   const x0 = c.x - COOKIE.w / 2, y0 = c.y - 5;
   if (broken) {
     if (k.broke > 0.9) return;
@@ -125,7 +125,7 @@ function drawCookie(ctx: CanvasRenderingContext2D, c: { x: number; y: number }, 
     }
     return;
   }
-  const on = timer !== undefined, u = on ? 1 - timer / 1.1 : 0;
+  const on = timer !== undefined, u = on ? 1 - timer / hold : 0;
   const shake = on ? Math.sin(t * 52) * (0.6 + 1.8 * u) : 0;
   const n = !on ? 'cookie' : u < COOKIE.second ? 'cookieCrack1' : 'cookieCrack2';
   if (!on || feastPic(n)?.painted) drawFeast(ctx, n, x0 + shake, y0 + u * 3, COOKIE.w, COOKIE.h);
@@ -185,7 +185,7 @@ export function drawFeastBack(ctx: CanvasRenderingContext2D, f: FeastPlay, v: Fe
   });
   R.cookies.forEach((c, i) => {
     const q = f.plat(c.id);
-    if (q && vis(c.x, 120)) drawCookie(ctx, c, st.cookies[i], q.fragileTimer, !!q.broken, t);
+    if (q && vis(c.x, 120)) drawCookie(ctx, c, st.cookies[i], q.fragileTimer, !!q.broken, t, q.creak ?? HOLD);
   });
   R.beetles.forEach((b, i) => {
     if (!vis(b.x, 90)) return;

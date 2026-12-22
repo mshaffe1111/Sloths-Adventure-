@@ -63,7 +63,7 @@ import { STUMP_TOY, stumpToyLayout } from './direct/stumpHarness.ts';
 import { TROLLEY_TOY, trolleyToyLayout } from './direct/trolleyHarness.ts';
 import { ARRIVE_TOY, arriveToyLayout } from './direct/arriveHarness.ts';
 import { PROPS_TOY, propsToyLayout } from './direct/propsHarness.ts';
-import { COOKIE_TOY, cookieToyLayout, FEAST_TOY, feastToyLayout, HILL_TOY, hillToyLayout, JELLY_TOY, jellyToyLayout, SNIFF_TOY, sniffToyLayout } from './direct/feastHarness.ts'; // (ENG-W5D)
+import { COOKIE_TOY, cookieToyLayout, FEAST_TOY, feastToyLayout, HILL_TOY, hillToyLayout, JELLY_TOY, jellyToyLayout, RUN_TOY, runToyLayout, SNIFF_TOY, sniffToyLayout } from './direct/feastHarness.ts'; // (ENG-W5D)
 import { SHY_TOY, shyToyLayout } from './direct/shyHarness.ts';
 import { POND_TOY, pondToyLayout, POOL_TOY, poolToyLayout, ROWS_TOY, rowsToyLayout } from './direct/rowsHarness.ts';
 import { NOTE_TOY, noteToyLayout } from './direct/noteHarness.ts';
@@ -388,6 +388,7 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   cookies: { id: COOKIE_TOY, layout: cookieToyLayout, from: '5-1', cfg: { asides: false } },
   sniff: { id: SNIFF_TOY, layout: sniffToyLayout, from: '5-1', cfg: { asides: false } },
   feast: { id: FEAST_TOY, layout: feastToyLayout, from: '5-1', cfg: { asides: false } },
+  cookierun: { id: RUN_TOY, layout: (s) => runToyLayout(s), from: '5-1', cfg: { asides: false } },
 };
 const toyOf = (id: string) => Object.values(TOYS).find((t) => t.id === id);
 

@@ -18,8 +18,8 @@ import { RealPlay, withFixtureConfig } from './realPlay.ts';
 import { guideShown, takeGuideShown } from './guideShown.ts';
 import { setDifficulty } from './difficulty.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
-import { COOKIE_ROW, COOKIE_TOY, FEAST_ROW, FEAST_TOY, FEAST_TOYS, HILL_ROW, HILL_TOY, JELLY_ROW, JELLY_TOY, SNIFF_ROW, SNIFF_TOY } from './direct/feastHarness.ts';
-import { BEETLE, COOKIE, CUBE, DROP, FEAST_TEACH, FeastPlay, JELLY, newFeast, SNIFF } from './w5Feast.ts';
+import { COOKIE_ROW, COOKIE_TOY, FEAST_ROW, FEAST_TOY, FEAST_TOYS, HILL_ROW, HILL_TOY, JELLY_ROW, JELLY_TOY, RUN_ROW, RUN_TOY, SNIFF_ROW, SNIFF_TOY } from './direct/feastHarness.ts';
+import { BEETLE, COOKIE, CUBE, DROP, FEAST_TEACH, FeastPlay, JELLY, newFeast, RUN, SNIFF } from './w5Feast.ts';
 import type { Collectible, Platform } from './types.ts';
 
 function toy(id: string, s: Setting): RealPlay {
@@ -318,6 +318,89 @@ for (const s of BOTH) {
     assert.ok(slid > 20 && f.p.grounded && Math.abs(f.p.y - foot) < 1 && !f.died, `slid ${slid} frames, walked off its foot`);
   });
 }
+
+for (const s of BOTH) test(`the cookie run over a real drop (${s}): never back up to its ledge, always down onto a cookie, on from every one, and a fall makes them whole`, (t) => {
+  const sim = toy(RUN_TOY, s), T = RUN_ROW, y = T.near + T.up;
+  const ck = plats(sim).filter((q) => q.type === 'fragile').sort((a, b) => a.x - b.x), near = plats(sim).find((q) => q.type === 'solid' && q.x === 0)!, home = ck[2].x + COOKIE.w + T.side;
+  assert.equal(ck.length, T.n);
+  const fresh = () => { whole(sim); sim.died = false; }; // (a fall into the drop ends a run here: each try is a new one)
+  // (the near ledge moved up and down under the same jumps: every take-off, every moment for the second jump, turned to it early or late, held)
+  const back = (up: number): number => {
+    near.y = y - up;
+    let got = 0;
+    for (const c of ck) for (const at of [0, 12, 30, 60, 100]) for (const second of [4, 6, 7, 8, 9, 10, 11, 12, 14]) for (const lead of [0, 4, 8, 12, 16]) {
+      fresh();
+      sim.stand(c.x + at, y);
+      for (let k = 0; k < 60 && (k === 0 || !sim.p.grounded); k++) sim.frame({ ...(k >= lead ? { left: true } : {}), jump: true, ...(k === 0 || k === second ? { press: true } : {}) });
+      if (sim.p.grounded && Math.abs(sim.p.y - near.y) < 2) got++;
+    }
+    near.y = T.near;
+    return got;
+  };
+  const tries = 3 * 5 * 9 * 5, low = back(180), at218 = back(218), atUp = back(RUN.up);
+  assert.ok(low > 0, 'planted: a ledge 180 px over it he does get back up to (the flights are real)');
+  assert.deepEqual([at218, atUp], [0, 0], 'never back up');
+  // off the ledge at any speed, thumb on or let go: down onto a cookie
+  let down = 0;
+  for (let v = 0; v <= 285; v += 15) for (const thumb of [true, false]) {
+    fresh();
+    sim.stand(T.edge - 6, T.near);
+    sim.p.vx = v;
+    sim.frame({ right: true });
+    for (let k = 0; k < 60 && !(sim.p.grounded && sim.p.y > T.near + 20) && sim.p.y < y + 50; k++) sim.frame(thumb || sim.p.grounded ? { right: true } : {});
+    assert.ok(sim.p.grounded && Math.abs(sim.p.y - y) < 2, `off it at ${v} px/s, thumb ${thumb}: at ${sim.p.x.toFixed(0)}, ${sim.p.y.toFixed(0)}`);
+    down++;
+  }
+  // the first holds RUN.hold s, to land and look; the others as every cookie does
+  const holds = ck.map((c) => { fresh(); sim.stand(c.x + 60, y - 4); sim.p.grounded = false; let k = 0; for (; k < 90 && !plat(sim, c.id).broken; k++) sim.frame({}); return k / 30; });
+  assert.ok(Math.abs(holds[0] - RUN.hold) < 0.15 && holds.slice(1).every((h) => Math.abs(h - 1.1) < 0.15), `holds ${holds.map((h) => h.toFixed(2)).join(', ')}`);
+  // on from every cookie with every one behind him gone: a hop at the edge of each, home
+  let on = 0;
+  for (let i = 0; i < 3; i++) {
+    fresh();
+    ck.slice(0, i).forEach((c) => { plat(sim, c.id).broken = true; });
+    sim.stand(ck[i].x + 40, y);
+    for (let k = 0; k < 150 && !(sim.p.grounded && sim.p.x > home + 20); k++) { const edge = ck.some((c) => sim.p.grounded && sim.p.x > c.x + 105 && sim.p.x < c.x + 145); sim.frame({ right: true, ...(edge || sim.p.vy < 0 ? { jump: true } : {}), ...(edge ? { press: true } : {}) }); }
+    assert.ok(sim.p.grounded && sim.p.x > home && Math.abs(sim.p.y - y) < 2, `on from cookie ${i + 1}: at ${sim.p.x.toFixed(0)}, ${sim.p.y.toFixed(0)}`);
+    on++;
+  }
+  // every cookie gone under him: Normal, he falls, and it is all whole again with him back before it; Easy, the low floor, and on
+  fresh();
+  const real = sim.e as unknown as { softFall(): boolean; respawnAtCheckpoint(): void };
+  ck.forEach((c) => { plat(sim, c.id).broken = true; });
+  if (s === 'normal') {
+    real.respawnAtCheckpoint();
+    assert.ok(ck.every((c) => !plat(sim, c.id).broken), 'a set-back makes every cookie whole');
+    assert.ok(sim.p.x < T.edge, `and he is before the run (x ${sim.p.x.toFixed(0)})`);
+  } else {
+    sim.stand(ck[1].x + 60, y + T.low);
+    for (let k = 0; k < 30 * 6 && !(sim.p.grounded && sim.p.x > home + 20); k++) { const at = sim.p.grounded && sim.p.x > home - 60; sim.frame({ right: true, ...(at || sim.p.vy < 0 ? { jump: true } : {}), ...(at ? { press: true } : {}) }); }
+    assert.ok(sim.p.x > home && Math.abs(sim.p.y - y) < 2, 'off the low floor and on');
+  }
+  t.diagnostic(`COUNTS ${s}: tries back up ${tries} a height: at 180 px ${low}, at 218 px ${at218}, at ${RUN.up} px ${atUp}; off the ledge ${down} on a cookie ${down}; on from every cookie ${on} of 3; holds ${holds.map((h) => h.toFixed(2)).join(', ')} s`);
+});
+
+test('ROOM-RESTART: a room he is not in, restarted on every frame, touches nothing of his: his sniff, his throw, the clock (ENG-W5JOIN)', () => {
+  const away = { x0: -5000, x1: -4000, y0: -1e4, y1: 1e5 };
+  for (const s of BOTH) {
+    const run = (restart: boolean, id: string, from: (sim: RealPlay) => void, n: number) => {
+      takeGuideShown();
+      const sim = toy(id, s), F = w5(sim).feast, out: unknown[] = [];
+      from(sim);
+      for (let k = 0; k < n; k++) { if (restart) F.restartRoom(away, k / 30); sim.frame({ right: true }); out.push([sim.p.x, sim.p.y, structuredClone(F.st)]); }
+      return out;
+    };
+    const cake = (sim: RealPlay) => sim.stand(SNIFF_ROW.cakes[0] - 100, SNIFF_ROW.floor);
+    const plain = run(false, SNIFF_TOY, cake, 90);
+    assert.ok(plain.some((o) => (o as [number, number, { sniff: { on: unknown } }])[2].sniff.on), 'a sniff is in it');
+    assert.deepEqual(run(true, SNIFF_TOY, cake, 90), plain, `the sniff (${s})`);
+    const fall = (sim: RealPlay) => { const d = w5(sim).feast.row.drops[0]; plat(sim, d.cookie).broken = true; sim.fly(d.x0 + 100, d.y, 0, 200); };
+    const thrown = run(false, FEAST_TOY, fall, 90);
+    assert.ok(thrown.some((o) => (o as [number, number, { fling: unknown }])[2].fling), 'a throw is in it');
+    assert.deepEqual(run(true, FEAST_TOY, fall, 90), thrown, `the throw (${s})`);
+  }
+  setDifficulty('normal');
+});
 
 test('ROOM-RESTART: in the middle of a wobble, a sniff, a throw, a crack or a breath, restartRoom is a fresh start, frame by frame, for 10 s', (t) => {
   const box = { x0: -1e4, x1: 1e5, y0: -1e4, y1: 1e5 };
