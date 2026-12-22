@@ -1,7 +1,7 @@
 # ENG-W5G: 5-6's and 5-7's pieces (the tablecloth, the butlers, tea for the flower, Dot's tug, the tagged pot, the sleepers' camp, the three-ways tree)
 
-**STATE:** @@STATE@@
-**EXACT NEXT STEP:** @@NEXT@@
+**STATE:** all pieces built and pushed, code head 27c685ed6cc90644fb183d4faed2e1aaedbcff4e. The last checks are still running (the table below says which).
+**EXACT NEXT STEP:** when the draw check, the lock and the toys on 27c685ed6 end: fill the bar table, copy the logs to `logs/`, send "bar done" to the lead and ENG-W5JOIN.
 
 ## For the level builder: each piece, one row, its limits, what must never be set
 Rows on a `DirectLayout` beat (`RudeBeat`, `src/game/w5RudeLay.ts`); rules and numbers in `src/game/w5Rude.ts`. The maker THROWS on a bad place (`rudeFaults`
@@ -12,8 +12,9 @@ w5RudeLay.ts). Never change a piece's numbers for one level. World px; `floor` i
   through it** (it would roll onto him).
 - **Pouring butler**: `butlers2: [{ kind: 'pour', x0: 2960, x1: 3440, floor: 900, perch: 715 }]`. x0..x1 = where his spout goes. He pours where Pokey was 0.4 s ago; a hit
   sits Pokey 1.2 s, never a heart. On a cloth's top he pours true. `perch` 175 to 215 over the road: his bough is his own picture, lay NO floor there.
-  `stands: 'left'` when his range ends at a ledge. Needs 120 of range, 90 bark before it, 48 past it. **Keep about 250 px of earth under his road** (world height =
-  floor + 250): with more, a sideways phone lifts the road and the HUD's plank covers him. Not a check, because a tall level cannot always do it.
+  `stands: 'left'` when his range ends at a ledge. Needs 120 of range, 90 bark before it, 48 past it. Sideways the view
+  looks up for him by itself, so the progress plank never covers him. **Hot tea**: add `hot: true`: caught = one heart on Normal and no sit, on Easy only the sit; under a
+  table's cloth never a heart; seen from the moment he tips.
 - **Thirsty flower**: `thirsty: [{ x: 3355, floor: 900, id: 'f' }]`, in a pourer's range (36 px inside it), clear of a cloth's mouth. 3 pours on Normal, 1 on Easy, then a
   bounce bloom. Its ledge: up to 230 over the road, its face about 90 px past the flower (at 160 px the kid bot fell short). 28 s near it (Easy 14) and the butler waters it himself.
 - **Butler with a cup**: `butlers2: [{ kind: 'cup', x: 1950, floor: 900, id: 'c' }]`; the last one `bow: true`. Stand still in front 0.8 s and he puts it away for good.
@@ -27,6 +28,8 @@ w5RudeLay.ts). Never change a piece's numbers for one level. World px; `floor` i
   wider (a perfect flight clears 620 on Normal, 680 on Easy). `rail: true` = he may also jump it. Clean at 340, 600, 720 and 800 px; wider not tried. Needs 92 of
   bank under its body at each end inside x0..x1, 180 bark past each end, and a pool (`softWater`) under the whole gap or a flag within 700 before it. 200 px back
   from the gap at both ends: no shy orchid (refused), nothing tall. Dot's line is the piece's own. Two in one level: fine.
+- **A butler over a rail**: `butlers2: [{ kind: 'railpour', x: 1660, floor: 900, perch: 715, hot: true, start: 0 }]`. He pours on his own beat (3.4 s, Easy 3.8) at one x;
+  ducked on the tray Pokey is never caught (his leaf over his head), standing he is caught at half of the beat or more. 150 px or more from each bank, 300 between two.
 - **Tagged pot**: `tagPots: [{ x: 620, floor: 900, tag: 'Mr. Pokey' }]`, 12 letters at most.
 - **Sleepers**: `sleepers: [{ x: 2600, floor: 700, face: 'right' }, { x: 3000, floor: 700, note: 'w5_note' }]`. `note` = the empty chair, one a level; bark 90 px each side.
   Do not lay the note in `finds` too. **The bell** is drawn small toward its true place from up to 4,200 px off, whatever the height.
@@ -34,7 +37,8 @@ w5RudeLay.ts). Never change a piece's numbers for one level. World px; `floor` i
 - **The tree with three ways** needs no new piece: `nets`, `climbs` and thin `floors`. Copy `TREE_ROW` / `treeToyLayout` (`src/game/direct/rudeHarness.ts`): net, vine and first
   bough within 435 px, so all three show on one upright screen (about 440 px). The config must say `travel: 'up'`, or a wall stops him 35 px past the shrine. Each way
   ends ON the deck. **A crumbling bough is never the only way** (it grows back only after 30 s and only off his screen; on a tree a miss is no respawn). A net hung over a break:
-  the far floor at least 58 under its top. Storeys may fold back: the bots read the way off your nets, climbs and floors (`tools/inspect/treePlan.ts`). A net's top 70 over its deck, its side at the deck's end. **Never boughs over a net**: a jump there grabs the net.
+  the far floor at least 58 under its top. Storeys may fold back: the bots read the way off your nets, climbs and floors (`tools/inspect/treePlan.ts`): also
+  a vine hung 10 to 125 px past a broken end, a pot's steam, leaf pads. Keep one net AND vine between the same two floors, or the bots do not read it as a tree. A net's top 70 over its deck, its side at the deck's end. **Never boughs over a net**: a jump there grabs the net.
 
 ## What the brief asked and what changed
 - **Step 0: the engine had NO floor creep** (engine.ts:3092: a held duck brakes him to a stop). Built: his duck, moving, only at a cloth.
@@ -57,10 +61,17 @@ The cloth and the table and the bough are made in `tablePic` / `boughPic` instea
 | tagged pot; sleeper, two breaths | teapot on the doily stool; a sloth soldier sunk in the lilac chair |
 The tail tip behind the hem and the pot's tag are small code-drawn touches. Also owed: Pokey's sleepy sit frame (ENG-W5A's, still his 'blink' standing). The sheets above are asked for as the stage starts, not in stagePreload.ts: add the painted sheet there.
 
-## The bar, at code head 6503b72762e0d36cd552530f8e70ad73ce67a111 (clean worktree; later commits hold only stills, logs and this page)
+## The bar, at code head 27c685ed6cc90644fb183d4faed2e1aaedbcff4e unless a line names another (clean worktree; later commits hold only stills, logs and this page)
 | line | result | log |
 |---|---|---|
-@@BAR@@
+| tsc, generality, draw check, lock, toys on 27c685ed6 | RUNNING | |
+| toys at f549dd397, seeds 1-12, every bot, both settings | 648 runs, bad 0 | |
+| lock at 6503b7276 against the base | 3264 builds, 102/102 unchanged, moved 0 | |
+| touched tests at f549dd397, one process each (gen2 bot files left out: dark, lure, moon, root, spore) | RUNNING: 256 of 261 files, one red: padRide #27, OPEN FAULT below | |
+| 20 tests that read my files as text, at 27c685ed6 | 18 green; sfxGame red on `roll` (ENG-W5T's fce58fe58 cures it); zones red, OPEN FAULT below | |
+
+**OPEN FAULTS, not mine:** red on my base 8b4c8a2d0 before my first commit, green on live main db5991b36, each run alone: `zones.test.ts` ("4-7: its layout declares no zone") and
+`padRide.test.ts` #27 (the breath toy). Causes not looked for; told to the lead.
 
 ## What changed (file:line)
 - New: `src/game/w5Rude.ts` (rules: stepCloth, stepPourer, stepThirsty, stepCupper, stepTug, stepCamp, bellSeen), `w5RudeLay.ts`, `w5RudePlay.ts`
@@ -69,22 +80,28 @@ The tail tip behind the hem and the pot's tag are small code-drawn touches. Also
   w5Lines.ts; dotTips.ts; lay.ts :53, :282, :1387; threadFixtureStage.ts; firsttimer.ts (the rude hook in pad(); no "fell back" while a rude piece has him; trolleyPad skips a rail) (a rude piece at work is no "fell back").
 - The rail (b2e97b7fb; it waits: 096de8c0c; its look: 6503b7276): w5Kit.ts `Trolley.rail`, `RAIL`, `stepRail`, `onLanding`; lay.ts `trolleyFaults`; w5Play.ts; `drawRail` in w5RudeLook.ts; test `trolleyRail.test.ts`.
 - The bots up a folding tree (95ab62534): `tools/inspect/treePlan.ts`, rudeBot.ts `waysUp`, firsttimer.ts `treeFell`; test `treeFold.test.ts`. Only on a stage that travels UP by config.
+- Hot tea and the butler over the rail (f549dd397, its look 099d7373b and f33fbd276): w5Rude.ts `RAIL_POUR`, `pourAt`; w5RudePlay.ts `camTop`, the leaf; engine.ts updateCamera, `hurt`; test `w5HotTea.test.ts`; toy 5-65.
+- A room he is not in may be put back every frame (3c5c4b262): w5RudePlay.ts `restartRoom`.
 - Tests: `w5Rude.test.ts`, `w5RudePlay.test.ts`, `rudeRow.test.ts`. RED on the base because the files do not exist there.
 - Plants that go RED: the trolley's old round in place of the wait, the tree's plan off, the ride skill off (the kid falls), the pour ahead of him, no ease from the drawer, a kept count through a restart, each bot skill off, 20 bad placements refused.
 - ROOM-RESTART: `w5.rude.restartRoom(box, t)`. The camp's note is not restarted (a note given stays given).
 
 ## Pictures (upright 390x844 and sideways 844x390, 2x, saved as JPEG)
-`pics-rail/` (what the lead asked for by name), `pics-cloth/`, `pics-tugs/`, `pics-butlers/`, `pics-flower/`, `pics-camp/`, `pics-tree/`: every state, both shapes. Cloth, tugs and
-rail are from the final code; butlers, flower, camp and tree from 28e1a4fef (their code has not changed since; the bump did, and is not in them). I looked at every one.
-**Rough, said plainly:** 1. **Sideways, on a road with much earth under it, the progress plank hides the pouring butler** (`pics-butlers/2-poured-on-he-sits-sideways.jpg`): the pour still shows, he does
-not. The fix today is the 250 px of earth; a tall level needs a look up from the camera, not built. 2. The last butler's bow is his hurt pose. 3. The cake shows beside the pot in his rest. 4. The bough
-is trunks end to end, the joins show. 5. The chest is a stretched crate. 6. A flat edge at the sleepers' laps. 7. He is poured on in his 'blink' standing frame, not a sit. 2 to 7 wait on ART-W5C and ENG-W5A.
+`pics-rail/` (what the lead asked for by name), `pics-tea/` (hot tea, the butler over the rail, the leaf), `pics-cloth/`, `pics-tugs/`, `pics-butlers/`, `pics-flower/`, `pics-camp/`, `pics-tree/`: every state, both shapes. The tea is
+from 099d7373b, cloth and butlers sideways from f549dd397, rail and tugs from 6503b7276, flower, camp, tree and butlers upright from 28e1a4fef. The safe tea is paler now than in the butlers' and
+flower's stills. I looked at every one, the butlers' sideways 3 to 9 only as they were before the view looked up.
+**Rough, said plainly:** 1. The last butler's bow is his hurt pose. 2. The cake shows beside the pot in his rest. 3. The bough
+is trunks end to end, the joins show. 4. The chest is a stretched crate. 5. A flat edge at the sleepers' laps. 6. He is poured on in his 'blink' standing frame, not a sit. 1 to 6 wait on ART-W5C and ENG-W5A.
 
 ## Found, not mine
 - In `pics-tree` the deck's and the vine's trunk pictures show a cut end where a climb stops (the engine's trunk art, the same on World 4's climbs). Not traced.
 
 ## Learned
 - Never shoot stills from the tree you are editing: the page server reloads and half the shots die. A clean worktree fixed it.
+- **My worst miss**: the tree's bots took over every climb that travels up (4-5's nets among them). I had searched for `travel: 'up'` with one spelling and told the join session it was safe. The touched tests
+  caught it. Ask the running game which stages a rule meets, never a text search.
+- Red tea is blood to a child's parent. Look at a colour as a stranger would.
+- Save a set of stills only when the shooter says it is done; one old red still went out in a new set.
 - A bot that fails is not always the bot: my folding toy had a crumbling bough as the only way, which would have stranded a child too.
 - A check that compares nothing passes: `sim.p.lives` does not exist, and undefined equals undefined. The type checker caught it; I had run the test first.
 - I told the lead the fern at the landing was the bank's; it was the trolley's own. Find the line that draws a thing before naming its owner.
@@ -92,4 +109,4 @@ is trunks end to end, the joins show. 5. The chest is a stretched crate. 6. A fl
 - Bots passed the butler while his whole count was off the top of a sideways screen. Only the stills showed it.
 
 ## Hours
-Start line 9:27 AM ET; @@END@@. Cost: not read.
+Start line 9:27 AM ET; not finished (this page written while the last checks ran). Cost: not read.
