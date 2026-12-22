@@ -38,6 +38,11 @@ for (const s of ['normal', 'easy'] as const) {
   const F = build59(s, only).layout.beats.flatMap((b) => (b.floors ?? []).map((f) => ({ ...f, foot: f.thin === undefined ? Infinity : f.y + f.thin })));
   for (const q of routeOf(s)) for (const f of F) if (q.x > f.x0 + 2 && q.x < f.x1 - 2 && q.y > f.y + 60 && q.y < f.foot) throw new Error(`${s}: his way (${Math.round(q.x)}, ${Math.round(q.y)}) is inside the ground of the floor ${f.x0} to ${f.x1} at ${f.y}`);
 }
+// (nor past the shrine: a level that travels right stops him 35 px past it, at every height: rules.ts SHRINE_STOP; ENG-BOTS2, 12-22)
+for (const s of ['normal', 'easy'] as const) {
+  const b = build59(s, only), far = Math.max(...b.way.map((q) => q.x));
+  if (far > b.layout.exit.x + 35) throw new Error(`${s}: his way goes to x ${Math.round(far)}, past the level's end at the shrine (${b.layout.exit.x} + 35)`);
+}
 let runs = 0, bad = 0;
 withFixtureConfig(threadFixtureLevel(id), () => {
   for (const bot of bots) for (const s of settings(bot)) for (let seed = a; seed <= (b ?? a); seed++) {

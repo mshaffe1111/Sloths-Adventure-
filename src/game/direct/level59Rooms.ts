@@ -127,16 +127,17 @@ const same: MakeRoom = (a, s) => {
   };
 };
 /**
- * 11 THE LAST ROOM, the crux, in two rooms one over the other (one box holds one tune and no more: a web's far bark stands 195 up at least, or it is
- * flown over). First over the cookie to the post, and the tune back left. The
- * low floor under the cookie is only what the cookie's maker asks for: the room's foot is over it, so a fall is a miss, and his price is the try
+ * 11 THE LAST ROOM, the crux's first half: over the cookie to the post, the tune back left, and off its shelf by the petal that is there only in the light to a
+ * door across it all (the long leap makes it too, for whoever dares). The low floor under the cookie is only what the cookie's maker asks for: the
+ * room's foot is over it, so a fall is a miss, and his price is the try
  */
 const last: MakeRoom = (a) => ({
-  name: '11 the last room', rise: 232, way: [[215, 0], [400, 36], [314, 86], [226, 136], [138, 186], [50, 232]], top: 329, low: 4, door: 45, left: true,
+  name: '11 the last room', rise: 352, way: [[215, 0], [400, 36], [314, 86], [226, 136], [138, 186], [50, 232], [226, 290]], top: 449, low: 4, door: 22,
   beat: {
-    floors: [ground(a, 0, 95, 0), ground(a, 95, 360, -60), shelf(a, 364, 446, 36), shelf(a, 0, 90, 232)],
+    floors: [ground(a, 0, 95, 0), ground(a, 95, 360, -60), shelf(a, 364, 446, 36), shelf(a, 0, 90, 232), shelf(a, 364, 440, 352)],
     cookies: [{ x0: a.x(150), y: a.y(0), n: 1 }],
     pads: [{ id: 'last', at: leaves(a, LEAF.right.slice().reverse(), 36, [2, 4, 5]) }],
+    moons: [{ x: a.x(418), floor: a.y(352), pool: { x0: a.x(120), x1: a.x(ROOM.w) }, steps: [{ x: a.x(236), y: a.y(292), w: 72, only: 'light' as const }] }],
   },
 });
 /** 12 ITS ANSWER, the crux: the same tune mirrored, back over his own head; and from its far bark the one long leap he has learned, 200 px across, onto a petal
