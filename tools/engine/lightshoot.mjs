@@ -7,6 +7,8 @@
  *   contrast:<x>,...  how clearly he, a spider, the bark's top, the soft bed and the cup stand off the picture there: each is drawn and not
  *                      drawn in the same frame, and the colour step (CIELAB delta E, median) across its edge is read, with its own lightness
  *                      A reading under FLOOR fails the run (exit 1)
+ *   gap:<x>@<x2>,...   the same colour step for him alone over a gap: from standing at x he is put at x2, 60 and then 130 px under that lip, the
+ *                      gap's mist behind him
  *   walk               he walks the toy from its spawn, a still every 400 px, with the time each frame's draw took
  * LIGHTSHOOT_MIST=off: the mist in the gaps left out, for a before.
  * A line a shot: his place, the light, the backdrops held. Both shapes run at once.
@@ -36,7 +38,7 @@ const FLOOR = { pokey: 18, spider: 21, soft: 22, pad: 23, bark: 17 };
 let shots = 0;
 
 /** (in the page) one frame drawn with and without each thing: its pixels are the ones that changed */
-function readContrast() {
+function readContrast(himOnly) {
   const e = window.__engine(), w5 = e.w5.w5, p = e.player;
   const cv = document.querySelector('canvas[data-game]') ?? [...document.querySelectorAll('canvas')].sort((a, b) => b.width * b.height - a.width * a.height)[0];
   const W = cv.width, H = cv.height, t2 = document.createElement('canvas');
@@ -67,7 +69,9 @@ function readContrast() {
     return { dE: med(de), L: med(L), px: de.length * 3 };
   };
   const out = {};
-  const y0 = p.y, box = [p.x - 50, p.x + 50, p.y - 95, p.y - 2]; p.y -= 3000; out.pokey = step(grab(), box); p.y = y0;
+  // (in the air his arms are spread and his soft glow fills most of that box: there, his body alone)
+  const y0 = p.y, box = himOnly ? [p.x - 18, p.x + 18, p.y - 72, p.y - 12] : [p.x - 50, p.x + 50, p.y - 95, p.y - 2]; p.y -= 3000; out.pokey = step(grab(), box); p.y = y0;
+  if (himOnly) return out;
   for (const k of ['beds', 'props']) if (w5[k]?.length) {
     // (the nearest one)
     w5[k].sort((a, b) => Math.abs(a.x - p.x) - Math.abs(b.x - p.x));
@@ -165,6 +169,18 @@ async function run(orient) {
         const r = await page.evaluate(readContrast);
         console.log('contrast', toy, orient.id, x, JSON.stringify(r));
         for (const [k, v] of Object.entries(r)) if (v.dE !== null && v.dE < FLOOR[k]) errors.push(`${toy} ${orient.id} x ${x}: ${k} reads ${v.dE}, under ${FLOOR[k]}`);
+      }
+    } else if (kind === 'gap') {
+      for (const [x, x2] of a.split(',').map((q) => q.split('@').map(Number))) {
+        await stand(x, 4500);
+        const lip = await floorAt(x);
+        for (const under of [60, 130]) {
+          await page.evaluate(([x, y]) => { Object.assign(window.__engine().player, { x, y, grounded: false }); }, [x2, lip + under]);
+          const r = await page.evaluate(readContrast, true);
+          console.log('contrast', toy, orient.id, `over the gap at ${x2}, ${under} under the lip`, JSON.stringify(r));
+          if (!(r.pokey.dE >= FLOOR.pokey)) errors.push(`${toy} ${orient.id} gap ${x2}, ${under} under: pokey reads ${r.pokey.dE}, under ${FLOOR.pokey}`);
+          if (process.env.LIGHTSHOOT_GAP_STILLS) { await page.evaluate(() => window.__engine().render()); await page.screenshot({ path: path.join(outDir, `${toy}-gap${x2}-${under}-${orient.id}.png`) }); }
+        }
       }
     } else if (kind === 'walk') {
       await page.keyboard.down('ArrowRight');
