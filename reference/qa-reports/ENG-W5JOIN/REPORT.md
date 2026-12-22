@@ -1,7 +1,8 @@
 # ENG-W5JOIN: one base for every World 5 level
 
-**STATE:** J1, J1b and J2 are pushed. NEXT STEP: J3a (ENG-W5G at 95ab62534), then ENG-W5H and every lane's final head. Owed on J2: see "Still running
-at J2's push". A pushed join is never rewritten: later work is a new commit on top.
+**STATE:** J1, J1b, J2 and J3a are pushed. J3a is for 5-6 only (ENG-W5G, quick checks). NEXT STEP: J3 at about 12:30, one bar for all of it: ENG-W5H's
+final, ENG-W5F ff6e84ff7, ENG-W5T, ENG-W5E, ENG-W5D, ENG-LIGHT finals, ENG-STEPFOOT 5eca5adf1 (never its tip), with seeds 2-12 and the importing test files
+still owed on J2 run once there. A pushed join is never rewritten: later work is a new commit on top.
 
 ## For the level builder: what is new in J1 (rows on a `DirectLayout` beat, `src/game/direct/lay.ts`; the maker throws on a fault)
 1. **Polite chairs** `chairs: [{ x0, x1, floor, at: [x, ...], id }]`: one hard floor with 110 px of bark past both ends; no soft, flag or
@@ -30,6 +31,9 @@ line), and every one its data lays must be built and reachable: zones.test 7, w5
    (`breath` breathes it), `basketRows: [{ from, baskets, to }]`. Lines may wait on 'orchid:taken', ':taken2', ':kept', ':planted', ':carried'. Toys 5-75 to 5-79.
 8. **More light** (ENG-LIGHT): moods lamps, hall, evening, moon and candles beside gold and dusk; `lights: [{ kind: 'lamp' | 'lantern' | 'candle', x, floor, up }]`
    on a level with a `light` row; a line may wait on `'light:dusk'` and every mood of the level's own row. Toys 5-80, 5-90 to 5-92, 5-94.
+**J3a adds** 10. **Under the table and the camp** (5-6, 5-7; reference/qa-reports/ENG-W5G/REPORT.md): `cloths: [{ x0, x1, floor, id, low }]` (a long cloth he creeps
+   under; `{ x0, x1, y, cake }` is still the feast's ground), `butlers2` (pour, cup), `thirsty`, `tugs`, `tagPots`, `sleepers`; a trolley's `rail` over one gap: it
+   waits at his bank and drives him over. Toys 5-50 to 5-54. And a shy orchid may carry `opens` (it pops open there). Toy 5-86.
 9. The stricter zones rule counts these too: cream, jelly bridges, cookies, cookie drops, beetles, posts, steam, baskets.
 
 ## The joins
@@ -50,6 +54,7 @@ line), and every one its data lays must be built and reachable: zones.test 7, w5
 | J2.5 | the same | ENG-W5T 8e8812e18ddc89a38d76f10c6cff177b10128d85 (a parked trolley sets out when he first sees it) |
 | J2.6 | the same | ENG-W5E's one commit 46e2c988df97a6f07805388bb02267c4dce38feb (cherry-picked: the web's thread without gradients) |
 | J2 | a4f85d3e939e217753cafb6a0f5342d657600bab | the merge of the line above; its source is the checked head aacb281fe's, file for file |
+| J3a | 171596f32e4074e7c21e275d0addafe1b67f4ac7 | ENG-W5G 096de8c0ca37cf262fc014a00d5040f4f4fbcd40, ENG-W5T e9d618b0425cd7ecd85b7faf879bfa0ca4359b4b |
 
 ## Settlements (worked out first by ENG-49REDS; replayed here to the same tree f986a6a00cc636121ca169ace55ee2c106d9403b, then each read)
 - w5Kit.ts W5_TEACH: 5-1's newer words for `bloom` and `trolley` kept; both lanes still had the old ones beside their new lines, which are added.
@@ -69,6 +74,12 @@ line), and every one its data lays must be built and reachable: zones.test 7, w5
 - J2, firsttimer.ts: ladder, web, W5D's drop, W5F's posts and steam, then the nets.
 - J2, lay.ts stopAtFloor (ENG-W5C's rule: blocks stop at a thin floor): the feast's cubes, cream, beetles and sniff cakes walled off the road under a thin
   floor (he stopped at x 951); they have rows in that call now. w5Joined.test: red before, green after, both settings.
+- J3a, lay.ts `cloths`: ENG-W5D and ENG-W5G gave one name to two things. Both stand, told apart by `y` (ground) and `floor` (a long cloth): groundCloths, longCloths.
+- J3a, w5Trolley.test 8: ENG-W5T's line said a rail trolley keeps its own clock; the lead's ruling (it waits for its guest, ENG-W5G) replaced that. The line now
+  asks that being seen changes nothing on a rail and that it never leaves without him; planted, it goes red.
+- J3a, engine.ts w5Controls: the feast's sniff holds him first; else ENG-W5G's cloth and pour read his thumb.
+- J3a, w5Play.ts `drawSink`: ENG-W5G's rail dip is added on the trolley's seat and off it.
+- J3a, firsttimer.ts: the rude skill runs after the posts', before the nets; its fall rule keeps ENG-W5E's `webOn`.
 - J2, lay.ts `checkpoints` takes the stage's own type (W5F: a post is a checkpoint).
 
 ## The bar at J1 (code ed98b793b; counts from logs/)
