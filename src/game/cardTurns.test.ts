@@ -243,3 +243,26 @@ test("1. a new thing's first line ahead holds the card too: 4-5's and 4-6's firs
     assert.equal(e.lessonSoon?.(600), false, `${id}: not when he goes the other way`);
   }
 });
+
+test("1. a card held for a new thing's first line keeps its moment while that line is up, as under a lesson (4-6's way.4-6 behind the first chimes)", () => {
+  const q = new GuideQueue(true, 30000);
+  q.readDone = true;
+  q.fadeK = 3;
+  q.seesScreen = true;
+  const chime: GuideLine = { key: 'w4.chime', text: "Chimes! Wind's coming.", kind: 'tip', who: 'Dot', source: 'engine', mech: 'chimes' };
+  const speed = 300, shows: Array<{ key: string; x: number; up?: number }> = [];
+  let way = false, sent = false;
+  for (let t = 0; t <= 60000; t += 1000 / 30) {
+    const x = (speed * t) / 1000;
+    if (!way && x >= 1500) { way = true; q.push(WAY, t); }
+    if (!sent && x >= 3000) { sent = true; q.push(chime, t); }
+    q.tick(t, { danger: false, moveCount: () => 0, px: x, lessonSoon: () => !sent && 3000 - x <= 2500 });
+    for (const e of q.drain()) {
+      if (e.type === 'start') shows.push({ key: e.show.line.key, x: Math.round(x) });
+      else [...shows].reverse().find((r) => r.key === e.show.line.key)!.up = Math.round(t - e.show.startedAt);
+    }
+    if (q.cur && !q.cur.onScreen) q.onScreen(t);
+  }
+  assert.deepEqual(shows.map((s) => s.key), ['w4.chime', WAY.key], JSON.stringify(shows));
+  assert.ok(shows[1].up! >= readMs(WAY.text), 'whole');
+});

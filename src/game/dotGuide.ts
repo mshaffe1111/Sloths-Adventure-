@@ -917,10 +917,10 @@ export class GuideQueue {
         // (ENG-47FIX item 3: a wayside card held for the level's own line (laid just ahead, or up now) keeps its moment: its clock stands
         //  still and its place moves with him, so it shows once, whole, after that line)
         //  (only a card the line laid ahead held back: one queued behind a level line already up is ruling 2's, dropped past its moment)
-        //  (ENG-WATCH3: and one held for a first-time lesson due ahead, or being said now; a held card's wait stands still with its moment)
+        //  (ENG-WATCH3: and one held for a first-time lesson, or a new thing's first line, due ahead or being said now; a held card's wait stands still with its moment)
         const waits = this.givesWay(w, env);
         if (waits) w.heldFor = true;
-        const forOwn = (!!w.heldFor && (waits || (!!this.cur && (ownLine(this.cur.line) || this.cur.line.source === 'lesson')))) || (!!w.after && this.has(w.after));
+        const forOwn = (!!w.heldFor && (waits || (!!this.cur && (ownLine(this.cur.line) || firstTime(this.cur.line))))) || (!!w.after && this.has(w.after));
         // (not a card about this moment, whose own wait is short: the reply to a fall is old news in 9 s, held or not)
         if (forOwn && (w.after || waitFor(w.line) >= GUIDE.waitMs.story)) w.until += dt;
         if (forOwn && env.px !== undefined) w.at = env.px;
