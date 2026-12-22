@@ -1,0 +1,14 @@
+// ENG-49REDS: each new petal of 4-9 taken in the real engine by a plain walk with small hops, both settings: he is stood on the shelf before each
+// group and holds Right, tapping Jump (the game's InputEngine: a touch flick, or the pad's shortest tap) 90 px before each raised petal. Prints what was taken and whether any was missed.
+const G=process.argv[2]+'/src/game/'; await import(G+'headlessDom.ts');
+const { RealPlay } = await import(G+'realPlay.ts'); const { PAD_HOP_MS } = await import(G+'padControl.ts'); const { setDifficulty } = await import(G+'difficulty.ts');
+const LEAD = 90;
+const GROUPS = [['walk to the first door',1860,11560,12800,true],['ring 4 pair',1320,22200,22560,false],['ring 4 landing strip',1320,23425,23500,false],['past the dead end',780,32800,33160,false],['the real door',780,33740,33900,false]] as const;
+let missed = 0;
+for (const d of ['normal','easy'] as const) for (const hop of ['touch flick','pad tap','']) { setDifficulty(d); for (const [name,y,x0,x1] of GROUPS) {
+  const r: any = new RealPlay('4-9', 1), cs = () => r.stage.collectibles.filter((c:any)=>c.type==='flower' && c.x>x0 && c.x<x1 && Math.abs(c.y-(y-60))<70);
+  const all = cs(); r.useRealInput(hop==='pad tap'?PAD_HOP_MS:undefined); r.stand(x0, y); let hold = 0;
+  for (let i=0;i<400 && r.p.x<x1;i++) { const up = all.find((c:any)=>!c.collected && c.y<y-60 && c.x-r.p.x>0 && c.x-r.p.x<LEAD); const go = !!(hop && up && r.p.grounded && !hold); if (go) hold=2; r.frame({ right: true, jump: hold>0, press: go }); if (hold) hold--; }
+  const live = r.e.collectibles ?? r.stage.collectibles; const got = all.filter((c:any)=>live.find((q:any)=>q.id===c.id)?.collected || c.collected);
+  if (hop) missed += all.length-got.length; console.log(d, hop?'walk + '+hop:'walk only', name, `${got.length}/${all.length}`, 'taken', all.map((c:any)=>`${c.x},${c.y}`).join(' '), 'he ends at', Math.round(r.p.x), Math.round(r.p.y)); } }
+console.log('MISSED with walk and hop:', missed);

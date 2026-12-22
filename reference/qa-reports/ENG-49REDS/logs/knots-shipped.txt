@@ -1,0 +1,16 @@
+SLICE 0 stages 26 built 312 with w4 24 with knots 0 errors 0
+SLICE 1 stages 26 built 312 with w4 24 with knots 0 errors 0
+KNOTS 4-5  layout 1 normal net/mesh,net/ground,net/mesh,net/mesh,net/mesh,net/mesh,net/mesh,net/mesh
+KNOTS 4-5  layout 1 easy net/mesh,net/ground,net/mesh,net/mesh,net/mesh,net/mesh,net/mesh,net/mesh
+KNOTS 4-5  layout 2 normal net/mesh,net/ground,net/mesh,net/mesh,net/mesh,net/mesh,net/mesh,net/mesh
+KNOTS 4-5  layout 2 easy net/mesh,net/ground,net/mesh,net/mesh,net/mesh,net/mesh,net/mesh,net/mesh
+KNOTS 4-5  layout 3 normal net/mesh,net/ground,net/mesh,net/mesh,net/mesh,net/mesh,net/mesh,net/mesh
+KNOTS 4-5  layout 3 easy net/mesh,net/ground,net/mesh,net/mesh,net/mesh,net/mesh,net/mesh,net/mesh
+KNOTS 4-5  layout 4 normal net/mesh,net/ground,net/mesh,net/mesh,net/mesh,net/mesh,net/mesh,net/mesh
+KNOTS 4-5  layout 4 easy net/mesh,net/ground,net/mesh,net/mesh,net/mesh,net/mesh,net/mesh,net/mesh
+KNOTS 4-5  layout 5 normal net/mesh,net/ground,net/mesh,net/mesh,net/mesh,net/mesh,net/mesh,net/mesh
+KNOTS 4-5  layout 5 easy net/mesh,net/ground,net/mesh,net/mesh,net/mesh,net/mesh,net/mesh,net/mesh
+KNOTS 4-5  layout 6 normal net/mesh,net/ground,net/mesh,net/mesh,net/mesh,net/mesh,net/mesh,net/mesh
+KNOTS 4-5  layout 6 easy net/mesh,net/ground,net/mesh,net/mesh,net/mesh,net/mesh,net/mesh,net/mesh
+SLICE 2 stages 25 built 300 with w4 36 with knots 12 errors 0
+SLICE 3 stages 25 built 300 with w4 24 with knots 0 errors 0

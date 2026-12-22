@@ -1,0 +1,15 @@
+import '/home/user/Sloths-Adventure-/src/game/headlessDom.ts';
+const G='/home/user/Sloths-Adventure-/src/game/';
+const { generateAllLevels } = await import(G+'worldsData.ts');
+const { generateStage, setLayoutVariant } = await import(G+'stageGenerator.ts');
+const { levelConfig } = await import(G+'realPlay.ts');
+const n = Number(process.argv[2]), of = Number(process.argv[3]);
+const all = generateAllLevels(); let built=0, w4=0, found=0, err=0;
+for (const [i,c] of all.entries()) { if (i % of !== n) continue;
+  for (const v of [1,2,3,4,5,6]) for (const d of ['normal','easy'] as const) {
+    setLayoutVariant(v); let st: any; try { st = generateStage(levelConfig(c.id), d); } catch (e) { err++; console.log('ERR', c.id, v, d, String(e).slice(0,120)); continue; } finally { setLayoutVariant(null); }
+    built++; const w = st.proto?.w4; if (w) w4++;
+    const ks = w?.knots ?? []; if (ks.length) { found++; console.log('KNOTS', c.id, c.secret?'secret':'', 'layout', v, d, ks.map((k:any)=>k.releases.kind+(k.mesh?'/mesh':'/ground')).join(',')); }
+    for (const h of st.hints ?? st.proto?.hints ?? []) if (/tied up too high/.test(JSON.stringify(h))) console.log('HINT', c.id, v, d);
+  } }
+console.log('SLICE', n, 'stages', all.filter((_:any,i:number)=>i%of===n).length, 'built', built, 'with w4', w4, 'with knots', found, 'errors', err);

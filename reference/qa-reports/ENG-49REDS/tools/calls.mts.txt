@@ -1,0 +1,18 @@
+// ENG-49REDS: every canvas call (name, arguments, and every property set) the engine's real render() makes on 4-9, clocks and randomness fixed.
+// node calls.mts <repo root> <out.json>
+import fs from 'node:fs'; import { createHash } from 'node:crypto';
+const [root, out] = process.argv.slice(2), G = root + '/src/game/';
+let seed = 7; Math.random = () => (seed = (seed * 16807) % 2147483647) / 2147483647; performance.now = () => 90000; Date.now = () => 1.8e12;
+await import(G + 'headlessDom.ts'); const { RealPlay } = await import(G + 'realPlay.ts');
+const g = globalThis as any; g.HTMLCanvasElement ??= class {}; g.HTMLImageElement ??= class {}; g.Path2D ??= class { addPath(){} moveTo(){} lineTo(){} closePath(){} rect(){} arc(){} ellipse(){} bezierCurveTo(){} quadraticCurveTo(){} roundRect(){} }; g.DOMMatrix ??= class { translate(){return this} scale(){return this} rotate(){return this} translateSelf(){return this} scaleSelf(){return this} };
+let log: string[] = []; const I = { a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 };
+const s = (v: any): string => typeof v === 'number' ? v.toFixed(4) : typeof v === 'string' ? v : typeof v;
+const quiet: any = new Proxy(function(){}, { get: (_t, k) => k === Symbol.toPrimitive ? () => 0 : quiet, apply: () => quiet, set: () => true });
+const ctx: any = new Proxy({}, { get: (_t, k) => k === 'getTransform' ? () => I : k === 'measureText' ? () => ({ width: 10 }) : k === 'globalAlpha' ? 1 : k === 'canvas' ? { width: 780, height: 1688 } : typeof k === 'symbol' ? undefined : (...a: any[]) => { log.push(String(k) + '(' + a.map(s).join(',') + ')'); return quiet; }, set: (_t, k, v) => { log.push(String(k) + '=' + s(v)); return true; } });
+g.document.createElement = () => ({ getContext: () => quiet, style: {}, width: 1, height: 1 });
+const res: any = {};
+for (const [name, x, y] of [['foot', 700, 2400], ['ring 1 frond', 2400, 2130], ['far face, ring 2', 13387, 1860], ['ring 3', 15000, 1590], ['ring 5 glide', 27400, 1050], ['her ledge', 35900, 510], ['door walk, 6 new petals', 12640, 1860]] as const) {
+  seed = 7; const r: any = new RealPlay('4-9', 1), e = r.e; r.stand(x, y); for (let i = 0; i < 5; i++) r.frame({}); e.ctx = ctx; e.camera.x = x - e.camera.viewportWidth / 2; e.camera.y = y - e.camera.viewportHeight * 0.65;
+  log = []; seed = 7; e.render(); res[name] = { n: log.length, h: createHash('sha256').update(log.join('\n')).digest('hex').slice(0, 16) };
+}
+fs.writeFileSync(out, JSON.stringify(res)); process.exit(0);

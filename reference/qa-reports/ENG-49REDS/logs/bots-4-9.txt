@@ -1,0 +1,54 @@
+## kid-easy-1-6
+kid    easy   PASS 6/6; under the floor 0; time median 191.3 s (min 172.6); hits 0 lives 0 (none); cleared none; told of traps 0/6; first trap sprung 0/6; traps sprung 0/0; turned back 0; left 0
+EXIT 0
+## kid-easy-7-12
+kid    easy   PASS 6/6; under the floor 0; time median 191 s (min 180.1); hits 0 lives 0 (none); cleared none; told of traps 0/6; first trap sprung 0/6; traps sprung 0/0; turned back 0; left 0
+EXIT 0
+## kid-normal-1-6
+kid    normal PASS 6/6; under the floor 0; time median 202.1 s (min 183.3); hits 0 lives 0 (none); cleared none; told of traps 0/6; first trap sprung 0/6; traps sprung 0/0; turned back 0; left 0
+EXIT 0
+## kid-normal-7-12
+kid    normal PASS 6/6; under the floor 0; time median 195.2 s (min 182.3); hits 0 lives 0 (none); cleared none; told of traps 0/6; first trap sprung 0/6; traps sprung 0/0; turned back 0; left 0
+EXIT 0
+## adult-easy-1-6
+adult  easy   PASS 6/6; under the floor 0; time median 197.1 s (min 188.6); hits 0 lives 0 (none); cleared none; told of traps 0/6; first trap sprung 0/6; traps sprung 0/0; turned back 0; left 0
+EXIT 0
+## adult-easy-7-12
+adult  easy   PASS 6/6; under the floor 0; time median 197.7 s (min 186.9); hits 0 lives 0 (none); cleared none; told of traps 0/6; first trap sprung 0/6; traps sprung 0/0; turned back 0; left 0
+EXIT 0
+## adult-normal-1-6
+adult  normal PASS 6/6; under the floor 0; time median 200.1 s (min 193.1); hits 0 lives 0 (none); cleared none; told of traps 0/6; first trap sprung 0/6; traps sprung 0/0; turned back 0; left 0
+EXIT 0
+## adult-normal-7-12
+adult  normal PASS 6/6; under the floor 0; time median 200 s (min 199.7); hits 0 lives 0 (none); cleared none; told of traps 0/6; first trap sprung 0/6; traps sprung 0/0; turned back 0; left 0
+EXIT 0
+## child-easy-1-6
+child  easy   PASS 6/6; under the floor 0; time median 302.6 s (min 280.7); hits 0 lives 0 (none); cleared none; told of traps 0/6; first trap sprung 0/6; traps sprung 0/0; turned back 0; left 0
+EXIT 0
+## child-easy-7-12
+child  easy   PASS 6/6; under the floor 0; time median 300.6 s (min 275.4); hits 0 lives 0 (none); cleared none; told of traps 0/6; first trap sprung 0/6; traps sprung 0/0; turned back 0; left 0
+EXIT 0
+## child-normal-1-6
+child  normal PASS 6/6; under the floor 0; time median 408.6 s (min 395.5); hits 0 lives 0 (none); cleared none; told of traps 0/6; first trap sprung 0/6; traps sprung 0/0; turned back 0; left 0
+EXIT 0
+## child-normal-7-12
+child  normal PASS 6/6; under the floor 0; time median 424.6 s (min 399.1); hits 0 lives 0 (none); cleared none; told of traps 0/6; first trap sprung 0/6; traps sprung 0/0; turned back 0; left 0
+EXIT 0
+## middle-easy-1-6
+middle easy   PASS 6/6; under the floor 0; time median 212.9 s (min 201.7); hits 0 lives 0 (none); cleared none; told of traps 0/6; first trap sprung 0/6; traps sprung 0/0; turned back 0; left 0
+EXIT 0
+## middle-easy-7-12
+middle easy   PASS 6/6; under the floor 0; time median 210.8 s (min 199.9); hits 0 lives 0 (none); cleared none; told of traps 0/6; first trap sprung 0/6; traps sprung 0/0; turned back 0; left 0
+EXIT 0
+## middle-normal-1-6
+middle normal PASS 6/6; under the floor 0; time median 221.9 s (min 219.8); hits 0 lives 0 (none); cleared none; told of traps 0/6; first trap sprung 0/6; traps sprung 0/0; turned back 0; left 0
+EXIT 0
+## middle-normal-7-12
+middle normal PASS 6/6; under the floor 0; time median 226.9 s (min 220.3); hits 0 lives 0 (none); cleared none; told of traps 0/6; first trap sprung 0/6; traps sprung 0/0; turned back 0; left 0
+EXIT 0
+## expert-normal-1-6
+expert normal PASS 6/6; under the floor 0; time median 205 s (min 197.2); hits 0 lives 0 (none); cleared none; told of traps 0/6; first trap sprung 0/6; traps sprung 0/0; turned back 0; left 0
+EXIT 0
+## expert-normal-7-12
+expert normal PASS 6/6; under the floor 0; time median 197.4 s (min 193.2); hits 0 lives 0 (none); cleared none; told of traps 0/6; first trap sprung 0/6; traps sprung 0/0; turned back 0; left 0
+EXIT 0

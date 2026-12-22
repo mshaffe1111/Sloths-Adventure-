@@ -1,0 +1,73 @@
+TAP version 13
+# Subtest: the kit holds the teach: a mesh knot is 'w4:knotNet' with the lead's words, any other knot 'w4:knot' with KNOT_TEACH
+ok 1 - the kit holds the teach: a mesh knot is 'w4:knotNet' with the lead's words, any other knot 'w4:knot' with KNOT_TEACH
+  ---
+  duration_ms: 1.352387
+  type: 'test'
+  ...
+# Subtest: 4-51's first net knot: Dot says the net teach even though the vine teach 'w4:knot' was already heard
+ok 2 - 4-51's first net knot: Dot says the net teach even though the vine teach 'w4:knot' was already heard
+  ---
+  duration_ms: 39.846144
+  type: 'test'
+  ...
+# Subtest: 4-51's net knot on a fresh phone: the net teach, not the vine words
+ok 3 - 4-51's net knot on a fresh phone: the net teach, not the vine words
+  ---
+  duration_ms: 11.397303
+  type: 'test'
+  ...
+# Subtest: a World 4 stage's first vine knot is unchanged: KNOT_TEACH under 'w4:knot', and not said again once 'w4:knot' is heard
+not ok 4 - a World 4 stage's first vine knot is unchanged: KNOT_TEACH under 'w4:knot', and not said again once 'w4:knot' is heard
+  ---
+  duration_ms: 22366.096972
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/netKnotTeach.test.ts:110:1'
+  failureType: 'testCodeFailure'
+  error: 'no shipped stage lays a knot on the ground that frees a vine: these tests need one (a toy row for it: ENG-47DRAW job 4)'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    groundVineKnot (/home/user/Sloths-Adventure-/src/game/netKnotTeach.test.ts:107:9)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/netKnotTeach.test.ts:113:29)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: 4-51's net teach goes out as the stage's own teach, so Tips (Normal's default) lets it through; plain, it would be dropped
+ok 5 - 4-51's net teach goes out as the stage's own teach, so Tips (Normal's default) lets it through; plain, it would be dropped
+  ---
+  duration_ms: 16.820726
+  type: 'test'
+  ...
+# Subtest: a World 4 stage's vine teach is said as before: not as a teach (its stage hint teaches it on Normal; no second card)
+not ok 6 - a World 4 stage's vine teach is said as before: not as a teach (its stage hint teaches it on Normal; no second card)
+  ---
+  duration_ms: 18590.601664
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/netKnotTeach.test.ts:163:1'
+  failureType: 'testCodeFailure'
+  error: 'no shipped stage lays a knot on the ground that frees a vine: these tests need one (a toy row for it: ENG-47DRAW job 4)'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    groundVineKnot (/home/user/Sloths-Adventure-/src/game/netKnotTeach.test.ts:107:9)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/netKnotTeach.test.ts:166:29)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 4
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 46757.241357
+EXIT 1

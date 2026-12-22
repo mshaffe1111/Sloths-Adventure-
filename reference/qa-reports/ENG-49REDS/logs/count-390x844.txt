@@ -1,0 +1,6 @@
+390x844 4-9 in view: spire path true, painted ground true; planted piece far,under,back,world,front,screen,glow; own {"feather#0 world":1}; EACH ONCE
+390x844 4-9 half: spire path true, painted ground true; planted piece far,under,back,world,front,screen,glow; own {"feather#0 world":1}; EACH ONCE
+390x844 4-9 out of view: spire path true, painted ground true; planted piece far,under,back,world,front,screen,glow; own {"feather#0 world":1}; EACH ONCE
+390x844 4-8 here: spire path false, painted ground true; planted piece far,under,back,world,front,screen,glow; own {"gorge#0 under":1,"gorge#0 world":1,"gorge#0 front":1,"notch#1 world":1,"view#2 far":1,"gate#3 world":1,"gate#3 front":1}; EACH ONCE
+390x844 2-7 here: spire path false, painted ground true; planted piece far,under,back,world,front,screen,glow; own {"pacer#0 under":1,"post#1 back":1,"columnDress#2 back":1}; EACH ONCE
+EXIT 0

@@ -1,0 +1,47 @@
+TAP version 13
+# Subtest: the kit holds the teach: a mesh knot is 'w4:knotNet' with the lead's words, any other knot 'w4:knot' with KNOT_TEACH
+ok 1 - the kit holds the teach: a mesh knot is 'w4:knotNet' with the lead's words, any other knot 'w4:knot' with KNOT_TEACH
+  ---
+  duration_ms: 1.010897
+  type: 'test'
+  ...
+# Subtest: 4-51's first net knot: Dot says the net teach even though the vine teach 'w4:knot' was already heard
+ok 2 - 4-51's first net knot: Dot says the net teach even though the vine teach 'w4:knot' was already heard
+  ---
+  duration_ms: 115.851272
+  type: 'test'
+  ...
+# Subtest: 4-51's net knot on a fresh phone: the net teach, not the vine words
+ok 3 - 4-51's net knot on a fresh phone: the net teach, not the vine words
+  ---
+  duration_ms: 11.476472
+  type: 'test'
+  ...
+# Subtest: a World 4 stage's first vine knot is unchanged: KNOT_TEACH under 'w4:knot', and not said again once 'w4:knot' is heard
+ok 4 - a World 4 stage's first vine knot is unchanged: KNOT_TEACH under 'w4:knot', and not said again once 'w4:knot' is heard
+  ---
+  duration_ms: 35934.350073
+  type: 'test'
+  ...
+# Subtest: 4-51's net teach goes out as the stage's own teach, so Tips (Normal's default) lets it through; plain, it would be dropped
+ok 5 - 4-51's net teach goes out as the stage's own teach, so Tips (Normal's default) lets it through; plain, it would be dropped
+  ---
+  duration_ms: 8.210897
+  type: 'test'
+  ...
+# Subtest: a World 4 stage's vine teach is said as before: not as a teach (its stage hint teaches it on Normal; no second card)
+ok 6 - a World 4 stage's vine teach is said as before: not as a teach (its stage hint teaches it on Normal; no second card)
+  ---
+  duration_ms: 42772.568864
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 80808.356142
+EXIT 0

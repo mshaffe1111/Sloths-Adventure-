@@ -1,0 +1,11 @@
+STILL 390x844-door-walk-start.png [11780,1860]
+STILL 390x844-door-walk-arc1.png [11960,1860]
+STILL 390x844-door-walk-arc2.png [12420,1860]
+STILL 390x844-door-mouth.png [12640,1860]
+STILL 390x844-wind-turns-pair.png [22300,1320]
+STILL 390x844-wind-landing-strip.png [23421,1320]
+STILL 390x844-past-dead-end.png [32860,780]
+STILL 390x844-real-door.png [33780,780]
+STILL 390x844-tower-foot.png [700,2400]
+STILL 390x844-tower-far-face.png [13387,1860]
+EXIT 0

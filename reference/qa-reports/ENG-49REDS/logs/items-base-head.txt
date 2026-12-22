@@ -1,0 +1,2 @@
+normal base 51 head 63 gone 0 new flower 11844,1826 | flower 11964,1756 | flower 12084,1826 | flower 12484,1826 | flower 12604,1756 | flower 12724,1826 | flower 22370,1286 | flower 22490,1286 | flower 23470,1286 | flower 32980,746 | flower 33100,746 | flower 33835,746
+easy base 74 head 86 gone 0 new flower 11844,1826 | flower 11964,1756 | flower 12084,1826 | flower 12484,1826 | flower 12604,1756 | flower 12724,1826 | flower 22370,1286 | flower 22490,1286 | flower 23470,1286 | flower 32980,746 | flower 33100,746 | flower 33835,746

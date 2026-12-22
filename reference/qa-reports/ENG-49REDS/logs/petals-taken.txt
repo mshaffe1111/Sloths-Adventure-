@@ -1,0 +1,31 @@
+normal walk + touch flick walk to the first door 6/6 taken 11844,1826 11964,1756 12084,1826 12484,1826 12604,1756 12724,1826 he ends at 12803 1860
+normal walk + touch flick ring 4 pair 2/2 taken 22370,1286 22490,1286 he ends at 22567 1320
+normal walk + touch flick ring 4 landing strip 1/1 taken 23470,1286 he ends at 23507 1320
+normal walk + touch flick past the dead end 2/2 taken 32980,746 33100,746 he ends at 33167 780
+normal walk + touch flick the real door 1/1 taken 33835,746 he ends at 33905 780
+normal walk + pad tap walk to the first door 6/6 taken 11844,1826 11964,1756 12084,1826 12484,1826 12604,1756 12724,1826 he ends at 12803 1860
+normal walk + pad tap ring 4 pair 2/2 taken 22370,1286 22490,1286 he ends at 22567 1320
+normal walk + pad tap ring 4 landing strip 1/1 taken 23470,1286 he ends at 23507 1320
+normal walk + pad tap past the dead end 2/2 taken 32980,746 33100,746 he ends at 33167 780
+normal walk + pad tap the real door 1/1 taken 33835,746 he ends at 33905 780
+normal walk only walk to the first door 4/6 taken 11844,1826 11964,1756 12084,1826 12484,1826 12604,1756 12724,1826 he ends at 12803 1860
+normal walk only ring 4 pair 2/2 taken 22370,1286 22490,1286 he ends at 22567 1320
+normal walk only ring 4 landing strip 1/1 taken 23470,1286 he ends at 23507 1320
+normal walk only past the dead end 2/2 taken 32980,746 33100,746 he ends at 33167 780
+normal walk only the real door 1/1 taken 33835,746 he ends at 33905 780
+easy walk + touch flick walk to the first door 6/6 taken 11844,1826 11964,1756 12084,1826 12484,1826 12604,1756 12724,1826 he ends at 12803 1860
+easy walk + touch flick ring 4 pair 2/2 taken 22370,1286 22490,1286 he ends at 22567 1320
+easy walk + touch flick ring 4 landing strip 1/1 taken 23470,1286 he ends at 23507 1320
+easy walk + touch flick past the dead end 2/2 taken 32980,746 33100,746 he ends at 33167 780
+easy walk + touch flick the real door 1/1 taken 33835,746 he ends at 33905 780
+easy walk + pad tap walk to the first door 6/6 taken 11844,1826 11964,1756 12084,1826 12484,1826 12604,1756 12724,1826 he ends at 12803 1860
+easy walk + pad tap ring 4 pair 2/2 taken 22370,1286 22490,1286 he ends at 22567 1320
+easy walk + pad tap ring 4 landing strip 1/1 taken 23470,1286 he ends at 23507 1320
+easy walk + pad tap past the dead end 2/2 taken 32980,746 33100,746 he ends at 33167 780
+easy walk + pad tap the real door 1/1 taken 33835,746 he ends at 33905 780
+easy walk only walk to the first door 4/6 taken 11844,1826 11964,1756 12084,1826 12484,1826 12604,1756 12724,1826 he ends at 12803 1860
+easy walk only ring 4 pair 2/2 taken 22370,1286 22490,1286 he ends at 22567 1320
+easy walk only ring 4 landing strip 1/1 taken 23470,1286 he ends at 23507 1320
+easy walk only past the dead end 2/2 taken 32980,746 33100,746 he ends at 33167 780
+easy walk only the real door 1/1 taken 33835,746 he ends at 33905 780
+MISSED with walk and hop: 0

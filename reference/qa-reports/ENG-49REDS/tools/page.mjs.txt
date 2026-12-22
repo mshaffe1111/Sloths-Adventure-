@@ -1,0 +1,51 @@
+// ENG-49REDS on the REAL page (vite dev, painted art, 2x): (1) one frame's draws counted for every piece on every layer it names, and for a
+// planted piece on all seven, on 4-9 with the tower in view, half and out of view, and on two flat levels; (2) 4-9's frame, the held game drawn
+// with and without the engine's new 'far' call, px by px; (3) stills. node page.mjs <port> <WxH> <outdir> <count|stills>
+import { createRequire } from 'node:module'; import fs from 'node:fs';
+const { chromium } = createRequire('/home/user/Sloths-Adventure-/')('playwright');
+const [port, size, out, mode] = process.argv.slice(2), [W, H] = size.split('x').map(Number); fs.mkdirSync(out, { recursive: true });
+const b = await chromium.launch();
+const open = async (level, easy, at = port) => {
+  const ctx = await b.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }), p = await ctx.newPage();
+  await p.addInitScript((easy) => { try { for (let w = 1; w <= 11; w++) for (const k of ['w', 'm', 'g', 'n']) localStorage.setItem(`sloth_story_${k}${w}`, '1'); if (easy) localStorage.setItem('sloth_difficulty', 'easy'); } catch {}
+    (async () => { for (let k = 0; k < 600; k++) { try { const { GameEngine } = await import('/src/game/engine.ts'), P = GameEngine.prototype, U = P.update; P.update = function (dt) { window.__E = this; return U.call(this, dt); }; return; } catch { await new Promise((r) => setTimeout(r, 50)); } } })(); }, easy);
+  p.on('pageerror', (e) => console.log('PAGEERROR', e.message.slice(0, 200)));
+  await p.goto(`http://127.0.0.1:${at}/index.html?autostart=1&level=${level}&lessons=off`, { timeout: 120000 });
+  await p.waitForFunction(() => window.__E && window.__E.inputGrace <= 0, null, { timeout: 90000 }); await p.waitForTimeout(4500);
+  return p;
+};
+const put = (p, x, y) => p.evaluate(([x, y]) => { const e = window.__E, q = e.player; q.x = x; q.y = y; q.vx = q.vy = 0; q.facing = 1; }, [x, y]);
+if (mode === 'count') {
+  for (const lv of ['4-9', '4-8', '2-7']) {
+    const p = await open(lv);
+    const r = await p.evaluate(async (lv) => {
+      const { PIECE_LAYERS } = await import('/src/game/stagePiece.types.ts'), { protoArtReady } = await import('/src/game/protoArt.ts');
+      const e = window.__E; e.isPaused = true; const own = e.pieces, out = [], cy = e.camera.y, top = e.spire?.top, vh = e.camera.viewportHeight;
+      const views = e.spire ? [['in view', cy], ['half', top - vh / 2], ['out of view', top - 3 * vh]] : [['here', cy]];
+      for (const [name, y] of views) {
+        const n = {}, order = [];
+        e.pieces = [...own.map((q, i) => { for (const l of q.layers) n[`${q.kind}#${i} ${l}`] = 0; return new Proxy(q, { get: (t, k) => (k === 'draw' && t.draw ? (c, l, h) => { n[`${t.kind}#${i} ${l}`]++; t.draw(c, l, h); } : typeof t[k] === 'function' ? t[k].bind(t) : t[k]) }); }), { kind: 'every', layers: PIECE_LAYERS, step() {}, draw: (_c, l) => order.push(l) }];
+        e.camera.y = y; e.render(); out.push(`${lv} ${name}: spire path ${!!e.spire}, painted ground ${!!e.paintKit && protoArtReady()}; planted piece ${order.join(',')}; own ${JSON.stringify(n)}; ${order.length === 7 && order.every((l, i) => l === PIECE_LAYERS[i]) && Object.values(n).every((v) => v === 1) ? 'EACH ONCE' : 'NOT ONCE'}`);
+      }
+      e.pieces = own; e.camera.y = cy; return out;
+    }, lv);
+    for (const l of r) console.log(size, l);
+    await p.close();
+  }
+} else if (mode === 'cmp') {
+  // the base's page beside the head's: the same moment held on both (his place, the view, the clocks, no particles), drawn, compared px by px
+  const ps = [await open('4-9', false, port), await open('4-9', false, port), await open('4-9', false, process.argv[6])];
+  for (const [name, x, y] of [['foot', 700, 2400], ['ring 1 frond', 2400, 2130], ['far face, ring 2 (falls)', 13387, 1860], ['ring 3', 15000, 1590], ['ring 5 glide', 27400, 1050], ['her ledge', 35900, 510], ['the door walk (new petals)', 12640, 1860]]) {
+    const pics = [];
+    for (const p of ps) { await p.evaluate(() => { window.__E.isPaused = false; }); await put(p, x, y); await p.waitForTimeout(1500);
+      pics.push(await p.evaluate(async ([x, y]) => { const e = window.__E, q = e.player; e.isPaused = true; e.render2 = e.render; e.update = () => {}; e.render = () => {}; await new Promise((r) => setTimeout(r, 200)); e.quality = 0; e.resizeCanvas(); q.x = x; q.y = y; q.vx = q.vy = 0; q.facing = 1; e.particles.length = 0; e.gameTime = 50; e.camera.x = x - e.camera.viewportWidth / 2; e.camera.y = y - e.camera.viewportHeight * 0.65;
+        const now = performance.now; performance.now = () => 90000; const dn = Date.now; Date.now = () => 1.8e12; for (let k = 0; k < 3; k++) e.render2(); delete e.render; delete e.update; performance.now = now; Date.now = dn; const c = document.querySelector('canvas'); return c.toDataURL('image/png'); }, [x, y])); }
+    const diff = (pair) => ps[0].evaluate(async ([a, b]) => { const get = async (u) => { const i = new Image(); i.src = u; await i.decode(); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const g = c.getContext('2d'); g.drawImage(i, 0, 0); return g.getImageData(0, 0, c.width, c.height); }; const A = await get(a), B = await get(b); let n = 0, m = 0, x0 = 1e9, x1 = -1, y0 = 1e9, y1 = -1; for (let i = 0; i < A.data.length; i += 4) { const v = Math.max(...[0, 1, 2].map((k) => Math.abs(A.data[i + k] - B.data[i + k]))); if (v) { n++; m = Math.max(m, v); const X = (i / 4) % A.width, Y = Math.floor(i / 4 / A.width); x0 = Math.min(x0, X); x1 = Math.max(x1, X); y0 = Math.min(y0, Y); y1 = Math.max(y1, Y); } } return { n, m, px: A.width * A.height, box: n ? [x0, y0, x1, y1] : null }; }, pair);
+    const c = await diff([pics[0], pics[1]]), d = await diff([pics[0], pics[2]]);
+    console.log(size, `${name} (x ${x}): base against head ${d.n} of ${d.px} px differ${d.n ? `, by ${d.m} of 255 at most, box ${d.box}` : ''}; the control, base against a second base page: ${c.n}${c.n ? `, by ${c.m}, box ${c.box}` : ''}`);
+  }
+} else {
+  const p = await open('4-9', mode === 'easy'), S = [['door-walk-start', 11780, 1860], ['door-walk-arc1', 11960, 1860], ['door-walk-arc2', 12420, 1860], ['door-mouth', 12640, 1860], ['wind-turns-pair', 22300, 1320], ['wind-landing-strip', 23400, 1320], ['past-dead-end', 32860, 780], ['real-door', 33780, 780], ['tower-foot', 700, 2400], ['tower-far-face', 13387, 1860]];
+  for (const [name, x, y] of S) { await put(p, x, y); await p.waitForTimeout(1300); await p.evaluate(() => document.querySelector('.dg-bub')?.click()); await put(p, x, y); await p.waitForTimeout(700); await p.screenshot({ path: `${out}/${size}-${name}.png` }); console.log('STILL', `${size}-${name}.png`, JSON.stringify(await p.evaluate(() => [Math.round(window.__E.player.x), Math.round(window.__E.player.y)]))); }
+}
+await b.close();

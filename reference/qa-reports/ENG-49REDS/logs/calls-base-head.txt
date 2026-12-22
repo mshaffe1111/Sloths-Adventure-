@@ -1,0 +1,17 @@
+foot | base 1606 calls | control same | head 1606 calls IDENTICAL
+ring 1 frond | base 4007 calls | control same | head 4007 calls IDENTICAL
+far face, ring 2 | base 3239 calls | control same | head 3239 calls IDENTICAL
+ring 3 | base 1804 calls | control same | head 1804 calls IDENTICAL
+ring 5 glide | base 3269 calls | control same | head 3269 calls IDENTICAL
+her ledge | base 3273 calls | control same | head 3273 calls IDENTICAL
+door walk, 6 new petals | base 1603 calls | control same | head 1603 calls IDENTICAL
+
+What the log can see (head): calls as it is | with one planted call on layer far | with every pickup taken out
+foot | 1606 | 1607 | 1604
+ring 1 frond | 4007 | 4008 | 4007
+far face, ring 2 | 3239 | 3240 | 3239
+ring 3 | 1804 | 1805 | 1804
+ring 5 glide | 3269 | 3270 | 3269
+her ledge | 3273 | 3274 | 3262
+door walk, 6 new petals | 1603 | 1604 | 1603
+(the pickups cost almost no calls here: their pictures are not loaded headless, so this log does not judge the petals; the stills do)
