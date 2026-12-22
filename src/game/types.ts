@@ -118,6 +118,8 @@ export interface PlayerState {
   teeter?: -1 | 0 | 1;
   /** where he is drawn, px from where he stands: a step back from a ledge's end while he stands at it (engine.ts edgeOffset) */
   drawDx?: number;
+  /** no ground shadow under him this frame (World 5: on a trolley's seat, narrower than the shadow: w5Play.ts) */
+  noShadow?: boolean;
   /** standing still at a ledge's end, stepping back from it or settled there, the drop this way (1 its right end, -1 its left; 0 not at
    * one): the step-back and teeter clips play while he faces it (heroClips.ts) */
   edgeSide?: -1 | 0 | 1;
