@@ -118,9 +118,9 @@ function lay61(s: Setting): { layout: DirectLayout; marks: Marks61 } {
   //   the high root starts with two gaps over more of it: a miss is a splash
   const KNEE = SEA + 40, DEEP = SEA + 200, clear = (x0: number, x1: number, fish: number, petals: Array<[number, number]>) => ({ kind: 'clear' as const, x0, x1, y: SEA, bed: DEEP, fish, petals });
   const knee = (x0: number, x1: number): Floor[] => [{ ...bough(x0, x1, SEA - KNEE) }, { x0, x1, y: DEEP }];
-  const high = [bough(1270, 1480, 150), bough(1590, 1790, 150), bough(1900, 2560, 150), bough(2560 + E.first, 3140, 137)];
+  const high = [bough(1270, 1480, 150), bough(1590, 1790, 150), bough(1900, 2220, 150), bough(2220 + (easy ? 60 : 90), 2560, 164), bough(2560 + E.first, 3140, 137)];
   beat('1 the gate', 0, 2100, {
-    floors: [ground(0, 340, 60), ...knee(340, 830), ground(830, 1090, 60), ground(1090, 1270, 137), ...knee(1270, 1840), ground(1840, 2100, 60), ...high.slice(0, 3)],
+    floors: [ground(0, 340, 60), ...knee(340, 830), ground(830, 1090, 60), ground(1090, 1270, 137), ...knee(1270, 1840), ground(1840, 2100, 60), ...high.slice(0, 4)],
     water: [clear(340, 830, 4, [[600, SEA + 4]]), clear(1270, 1840, 4, [[1535, SEA + 4], [1680, SEA + 4]])],
     bell: { x: 240, side: 1, birds: true },
     says: [dot(300, LINES_61.bell, { passX: 860 })],
@@ -129,10 +129,10 @@ function lay61(s: Setting): { layout: DirectLayout; marks: Marks61 } {
   // 2 THE HIGH ROOT, low enough that a phone held sideways shows the water under it: the first otter comes up right under his feet, and cannot reach him; the next
   //   comes up through the one gap in the root, and can (the lead, 12-23: a hard place early, one otter and one gap)
   beat('2 the high root', 2100, 3140, {
-    floors: [high[3]], water: [gray(2100, 3140)],
-    rings: [{ at: 2350, up: 'otter', high: 112 }, { at: 2560 + E.first / 2, up: 'otter', high: 270, every: 3, from: 430 }],
-    says: [dot(2400, LINES_61.rings, { on: RINGS_SEEN, passX: 3900 })], flags: [at(2160, 150)],
-    petals: [petal(2330, 150), petal(2800, 137), petal(3060, 137)],
+    floors: [high[4]], water: [gray(2100, 3140)],
+    rings: [{ at: 2400, up: 'otter', high: 112 }, { at: 2560 + E.first / 2, up: 'otter', high: 270, every: 3, from: 430 }],
+    says: [dot(2440, LINES_61.rings, { on: RINGS_SEEN, passX: 3900 })], flags: [at(2160, 150)],
+    petals: [petal(2400, 164), petal(2800, 137), petal(3060, 137)],
   });
   // 3 THREE STUMPS. The first gray is narrow and a step down. Low: the stumps, rings in one gap at a time. High: wider leaps over the same gray, out of any otter's reach
   const s3 = 3900, r3 = row(s3, 3, E.stump, g, 22), e3 = r3.end;
@@ -156,20 +156,20 @@ function lay61(s: Setting): { layout: DirectLayout; marks: Marks61 } {
   // 5 THE FLOOR BREAKS. Nobody gets by: past the walk's far end it is the same clear water, whatever he does.
   //   Its near shore is a knee-deep shelf of sand: whoever runs back as the boards creak comes down in the clear water all the same.
   //   The first two seconds in the water are his alone: no petal and no card before the first curve but the swim's own, which waits on a thumb that does nothing.
-  //   Then: an arch he swims through, the leap, under a root, the deep, the leaps, a second arch the other way round, out (5,400 px; it was 7,000, and the same arch three times)
-  const P1 = P0 + 5400, D = P0;
+  //   Then: an arch he swims through, a root to leap over, under another, the deep, the leaps, a second arch the other way round, out (5,230 px; it was 7,000, and the same arch three times)
+  const P1 = P0 + 5230, D = P0;
   beat('5 the floor breaks', P0, P1, {
     // (the music sinks away as he steps off the ledge: the creak is all there is to hear; it is back once he swims)
     quiet: [{ x0: P0 - 40, x1: W1 - 40 }],
     floors: [boards(W0, W1, WALK.up), bed(P0, P1), { x0: P0, x1: P0 + 64, y: SEA + 28 }],
     water: [{
-      kind: 'clear', x0: P0, x1: P1, y: SEA, bed: BED, fish: 8, roots: [{ x0: 2650 + D, x1: 2830 + D, up: 18 }, { x0: 3990 + D, x1: 4130 + D, up: 18 }],
+      kind: 'clear', x0: P0, x1: P1, y: SEA, bed: BED, fish: 8, roots: [{ x0: 2150 + D, x1: 2290 + D, up: 20 }, { x0: 2650 + D, x1: 2830 + D, up: 18 }, { x0: 3690 + D, x1: 3830 + D, up: 18 }],
       dress: [arch(1790 + D), arch(4640 + D, 430, BED - SEA, true)],
       petals: [
         ...curve(1150 + D, 4, 115, (u) => 14 + 130 * Math.sin((u * Math.PI) / 2)), ...curve(1720 + D, 2, 140, (u) => 120 + 60 * Math.sin(u * Math.PI)),
-        ...curve(2110 + D, 3, 130, (u) => 10 - LEAP * Math.sin(u * Math.PI)), ...curve(2650 + D, 2, 170, (u) => 120 + 30 * Math.sin(u * Math.PI)),
-        ...curve(3030 + D, 5, 152, (u) => 30 + 220 * Math.sin(u * Math.PI)), ...curve(3930 + D, 3, 130, (u) => 10 - LEAP * Math.sin(u * Math.PI)),
-        ...curve(4555 + D, 3, 85, (u) => 90 + 80 * Math.sin(u * Math.PI)), ...curve(4960 + D, 3, 110, (u) => 10 - LEAP * Math.sin(u * Math.PI)),
+        ...curve(2090 + D, 3, 130, (u) => 10 - LEAP * Math.sin(u * Math.PI)), ...curve(2650 + D, 2, 170, (u) => 120 + 30 * Math.sin(u * Math.PI)),
+        ...curve(3030 + D, 4, 170, (u) => 30 + 220 * Math.sin(u * Math.PI)), ...curve(3650 + D, 3, 120, (u) => 10 - LEAP * Math.sin(u * Math.PI)),
+        ...curve(4555 + D, 3, 85, (u) => 90 + 80 * Math.sin(u * Math.PI)), ...curve(4890 + D, 3, 100, (u) => 10 - LEAP * Math.sin(u * Math.PI)),
       ],
     }],
     // (THE ONE JOKE OF THE LONG SWIM: an otter asleep on his back, a clam on his chest, over the deepest dive, so that he is looked at from below. He hurts nobody)
@@ -253,15 +253,16 @@ function lay61(s: Setting): { layout: DirectLayout; marks: Marks61 } {
   // 9 THE FLOOR BREAKS, ONE LAST TIME (the lead, 12-23: the top of the level is its end). Two last gaps of gray, the flag; then three walks, each going as he is off it, over
   //   water he can see to the bottom of; off the last one he glides, a claw root takes hold of him, he creeps round its end and up; the door. Whoever falls loses the glory and no
   //   heart: he swims, and climbs the steps to the same door
-  const z = x8.end, g9 = easy ? 66 : 80, L9 = z + 460 + 2 * g9, B9 = L9 + 380, span = easy ? 260 : 300, lip9 = B9 + 3 * span + 3 * 60, c9 = lip9 + (easy ? 190 : 230), k9 = c9 + 230, d9 = k9 + 170, end = d9 + 620;
-  const walks9 = [0, 1, 2].map((i): [number, number] => [B9 + i * (span + 60), B9 + i * (span + 60) + span]);
+  const z = x8.end, g9 = easy ? 66 : 80, L9 = z + 460 + 2 * g9, B9 = L9 + 290, span = easy ? 260 : 290, hop9 = easy ? 60 : 80, lip9 = B9 + 3 * span + 2 * hop9, c9 = lip9 + (easy ? 226 : 230), k9 = c9 + 230, d9 = k9 + 170, end = d9 + 620;
+  // (whoever hops back onto the bank and sees the first walk go has a step and a shelf down to the water: he is shown the way, he need not leap into a hole)
+  const walks9 = [0, 1, 2].map((i): [number, number] => [B9 + i * (span + hop9), B9 + i * (span + hop9) + span]); // (a hop from each to the next, and NOTHING between them stays: a kid hopped back onto a stand that did, and stood over the hole for 20 s)
   beat('9 the floor breaks once more', z, end, {
-    floors: [ground(z, z + 260, 60), ground(z + 260 + g9, z + 460 + g9, 140), ground(L9, B9, 225), ...walks9.flatMap(([a, b]) => [boards(a, b, 225), bough(b, b + 60, 225)]),
-      bed(B9, k9 - 100), { x0: B9, x1: B9 + 64, y: SEA + 28 }, ground(k9 - 100, k9 - 20, 40), ground(k9 - 20, k9 + 70, 130), ground(k9 + 70, d9, 212), ground(d9, end, 290)],
-    water: [gray(z + 260, z + 260 + g9), gray(z + 460 + g9, L9), { kind: 'clear', x0: B9, x1: k9 - 100, y: SEA, bed: BED, fish: 5 }],
+    floors: [ground(z, z + 260, 60), ground(z + 260 + g9, z + 460 + g9, 140), ground(L9, B9, 225), ...walks9.map(([a, b]) => boards(a, b, 225)),
+      bed(B9 + 84, k9 - 100), ground(B9, B9 + 84, 118), { x0: B9 + 84, x1: B9 + 190, y: SEA + 28 }, ground(k9 - 100, k9 - 20, 40), ground(k9 - 20, k9 + 70, 130), ground(k9 + 70, d9, 212), ground(d9, end, 290)],
+    water: [gray(z + 260, z + 260 + g9), gray(z + 460 + g9, L9), { kind: 'clear', x0: B9 + 84, x1: k9 - 100, y: SEA, bed: BED, fish: 5 }],
     stiltRoots: [{ x: c9 - 22, w: 72 }], clawRoots: [{ x0: c9, x1: k9, y: up(290), roll: true, catch: true, round: 'right', grows: 'left' }],
-    flags: [at(L9 + 90, 225)], says: [dot(d9 + 60, LINES_61.feet)],
-    petals: [petal(z + 130, 60), petal(z + 360 + g9, 140), petal(L9 + 260, 225), ...walks9.map(([a, b]) => petal((a + b) / 2, 225, 70)), petal(d9 + 60, 290), petal(d9 + 150, 290)],
+    flags: [at(L9 + 80, 225)], says: [dot(d9 + 60, LINES_61.feet)],
+    petals: [petal(z + 130, 60), petal(z + 360 + g9, 140), petal(L9 + 200, 225), ...walks9.map(([a, b]) => petal((a + b) / 2, 225, 70)), petal(d9 + 60, 290), petal(d9 + 150, 290)],
   });
   // THE PLACES. The arch he wades under; the great root he climbs over (6a); the reeds (6b); the old boathouse (6c: its posts and roof beam still stand, its ropes hang); reeds
   // again (8a); the bare water of the crux, and nothing in it; the claw root before the door
@@ -281,7 +282,7 @@ function lay61(s: Setting): { layout: DirectLayout; marks: Marks61 } {
   }
   return {
     layout: { width: end, height: HEIGHT, spawn: at(160, 60), exit: at(end - 170, 290), beats },
-    marks: { softWall: at(wall6 - 145, 40), sat: q6.roots[2], crux: { flag: C - 44, roots: x8.roots, gaps: x8.gaps, end: x8.end }, pools: [[P0, P1], [w7, m7], [M0, e7], [B9, k9 - 100]], walk: [W0, W1], second: b7, last: { flag: L9 + 90, walks: walks9, claw: [c9, k9] }, exit: end - 170 },
+    marks: { softWall: at(wall6 - 145, 40), sat: q6.roots[2], crux: { flag: C - 44, roots: x8.roots, gaps: x8.gaps, end: x8.end }, pools: [[P0, P1], [w7, m7], [M0, e7], [B9 + 84, k9 - 100]], walk: [W0, W1], second: b7, last: { flag: L9 + 80, walks: walks9, claw: [c9, k9] }, exit: end - 170 },
   };
 }
 export const build61 = (s: Setting): DirectLayout => lay61(s).layout;

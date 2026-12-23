@@ -181,11 +181,16 @@ test('THE BLUE TURNS: a pool of its own, roots from its first yard; whoever runs
 
 test('ONE LAST TIME: from the flag three walks, each longer than he can stand on, then a claw root in reach of a glide; the water under all of it is clear, with steps to the same door', () => {
   for (const s of SETTINGS) {
-    const { last, exit } = MARKS_61[s], lip = last.walks[2][1] + 60;
+    const { last, exit } = MARKS_61[s], lip = last.walks[2][1];
     assert.ok(exit - last.flag <= 2600, `${s}: ${exit - last.flag} px from the last flag to the door`);
     assert.ok(last.claw[0] - lip <= 260, 'the glide');
-    const w = all(s, 'water').find((q) => q.x0 <= last.walks[0][0] && q.x1 >= last.claw[0])!;
+    // (nothing between the walks stays: whoever hops back off one that creaks comes down in the water, and never stands over a hole)
+    assert.ok(!all(s, 'floors').some((f) => !f.crumble && f.y < SEA && f.x1 > last.walks[0][0] + 90 && f.x0 < last.claw[1] - 100), `${s}: every piece of it goes`);
+    const w = all(s, 'water').find((q) => q.x0 <= last.walks[0][0] + 90 && q.x1 >= last.claw[0])!;
     assert.equal(w.kind, 'clear');
+    // (and from the bank a way down to it that he can see: a step, then a shelf he wades on)
+    const down = [last.walks[0][0] + 40, last.walks[0][0] + 130].map((x) => all(s, 'floors').find((f) => !f.crumble && x > f.x0 && x < f.x1 && f.y < SEA + 40)!.y);
+    assert.deepEqual(down, [SEA - 118, SEA + 28]);
     // (the steps out of it: each one plain hop over the last)
     const steps = all(s, 'floors').filter((f) => f.x0 >= w.x1).sort((a, b) => a.x0 - b.x0).map((f) => SEA - f.y);
     steps.forEach((u, i) => assert.ok(u - (i ? steps[i - 1] : 0) <= 95, `${s}: step ${i + 1}`));

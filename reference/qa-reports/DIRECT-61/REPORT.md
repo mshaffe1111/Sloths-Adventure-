@@ -74,3 +74,13 @@ The whole suite, the lock, castBots seeds 1 to 40, drawcheck, frame time against
 - **The world ends 290 px under the water's top** (was 700): upright the gray is about a third of the picture. The pools are 250 deep (were 330). Still `ends-sooner-upright.webp`.
 - 6b's stumps 110 wide (were 106): one kid in 28 had been lifted there.
 - "Hold your thumb where you want to swim." is in. So is "Slide down to dive. Let go to float." (both were over the 8 words of a move tip).
+
+## After READ-2's cold read (1:44 PM), on World 6's fourth push 70fc7b877 with ENG-LIGHT, ENG-W6HERD and ENG-W6BASKET
+- **Arches**: four, were twelve. One waded under, one climbed over, two swum through; each foot on the bed or a stump table; a test pins it.
+- **Boards are safe**: a test walks every board against every otter. It found a second place, on Easy, by the first gap.
+- **The blue turns** in a pool of its own (7b). Cause of the old fault: a front `from: 'right'` starts while he is SHORT of its point, so it had been coming since the boards. Now 3.5 to 4.8 s from Dot to the edge, a sunken limb under the first gaps, the last gaps deep.
+- **The end**: three walks with a hop between them, and every piece falls; a glide; the claw root; the door. Normal: 10 of 10 kids and 10 of 10 grown-ups hang from it, 9 s from the flag to the door. A slow child mostly falls (5 of 6), swims, climbs the steps to the same door in 15 to 21 s, no heart.
+- **The sitter** sits in front of him (`near: 1050, stay: 4`); **a sleeper** floats over the deep dive.
+- **Pace** (ENG-W6MUD's wayPace, a134b67a4): whole on both settings (162 s and 151 s), before Easy's last gap went from 190 to 226 px.
+- Learned: a hole he can hop back in front of holds him for good (twice in this level: the first bridge, the last): let every piece fall, or show him a way down. `from: 'right'` on mud is for one who swims left.
+- OPEN, not the level's: `fallEnds.test` wants him standing on the bed of blue water, he swims; `heldcheck` does not know a claw root that grows out of a trunk (`stiltRoots`).
