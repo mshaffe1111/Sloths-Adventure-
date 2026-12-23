@@ -1,13 +1,14 @@
 # DIRECT-63: 6-3 "Root to Root", the slow stampede
 
 **State, Wed 12-23, evening:** the level is final at 532f87f316039e6dfe4062d6b6c2e8937c891484, with World 6's sixth push 112f92b07 in it. Every commit after it on t-direct-63 touches only this folder, `tools/engine/d63shoot.mjs` and 7-5's plan.
+**ACCEPTED** by the lead, 6:01 PM, played whole both ways up: the last hash for the join.
 **Next step:** ENG-W6A joins it; ENG-BOTS2 reads its hardness again; then a cold reader.
 
 ## The proof, all on 532f87f31
 - **Tests:** 122 pass, 0 fail: 6-3's own, the herds, petals in reach, pace, falls, levels, the gray's words, the lines. The whole unit suite was NOT run on this hash (the lead, 12-23, 4:05 PM: once for all, on ENG-W6A's head).
 - **Level check and pickupCheck:** 0 problems, both settings.
 - **Drawcheck, 6-3:** PASS, both shapes.
-- **Lock against the sixth push:** @@LOCK@@
+- **Lock against the sixth push:** 3,264 builds of 102 stages; only 6-3's 32 differ.
 - **Floors** (ENG-W5D, on 44c966850, before the step was widened): 0 red, both shapes, both settings.
 
 | castBots, seeds 1 to 40 | Home, not lifted on | Seconds, middle run | Shortest |
@@ -18,7 +19,7 @@
 | middle, Normal / Easy | 40 / 40 | 154 / 144 | 148 / 136 |
 | expert, Normal | 40 | 150 | 144 |
 
-**The spot to know: the hung board by the ridge.** It cost a day's three cures. On two earlier heads one run in 360 was lifted on there. Now a miss lands on a wide step and costs about 3 s, no heart; 420 more runs from the last flag, none lifted on. Seven of the 360 still stood 10 to 15.5 s there. In the four I traced, two are a slow child's or an expert's misses, and in the grown-up's the bot takes the bank under the board for its road and walks off the far end. A person has no reason to. (`logs/board-shapes.txt`)
+**The spot to know: the hung board by the ridge.** It took three tries today. On two earlier heads one run in 360 was lifted on there. Now a miss lands on a wide step and costs about 3 s, no heart; 420 more runs from the last flag, none lifted on. Seven of the 360 still stood 10 to 15.5 s there. I traced four: the slow child and the expert miss a few hops; the kid steps back off the step three times; the grown-up's bot takes the bank under the board for its road and walks off the far end twice, which a person has no reason to do. (`logs/board-shapes.txt`)
 
 ## Hardness, by the last readings (the parts named, not the whole level on the final head)
 - **Tries lost in the stampede and after** (c58015110, 7 runs each): child, Normal 0 1 0 1 0 0 0; grown-up, Normal 0 every time; child, Easy 1 0 0 1 0 0 0.

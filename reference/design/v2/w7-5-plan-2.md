@@ -1,6 +1,6 @@
 # 7-5 "Stone Sentries", after Zelda II: the plan (DIRECT-63, Wed 12-23). Beats 1 to 4 and 6 to 8; beat 5 waits for Matt
 
-Stands on `w7-5-shared.md` (SCOUT-W7, accepted) and `w7-words.md`. It takes the place of `w7-5-plan.md`, which was for Lode Runner. RULED = the lead. The rest is mine and a proposal. Nothing is built; no number here has been played.
+Stands on `w7-5-shared.md` (SCOUT-W7, accepted) and `w7-words.md`. It takes the place of `w7-5-plan.md`, which was for Lode Runner. RULED = the lead. The rest is mine and a proposal. The sentry is built (ENG-W6BASKET, 80428e25e); the level is not, and no number here has been played.
 
 **A child says:** "No dust on his feet. THIS one's awake!"
 **The goal line** (ruled): Find out who is awake.
@@ -9,7 +9,8 @@ Stands on `w7-5-shared.md` (SCOUT-W7, accepted) and `w7-words.md`. It takes the 
 | | |
 |---|---|
 | Pokey runs | 285 px a second |
-| A sentry walks, a breath late (ruled) | 190; 2.0 s late, Easy 2.5 |
+| A sentry walks | 190, to where Pokey was half a second ago, 32 px behind the one before him (built) |
+| A sentry answers a knock, and takes his first step after waking | 2.0 s late, Easy 2.5 |
 | A cracked tile holds (ruled) | 1.1 s |
 | Upright he sees (measured in the game today) | 310 px ahead of him, 130 behind; 270 the other way once he has turned round |
 | Sideways | 300 to 465 px behind him, the rest ahead |
@@ -24,7 +25,7 @@ Stands on `w7-5-shared.md` (SCOUT-W7, accepted) and `w7-words.md`. It takes the 
 | 4a | 0:20 | two runs of three cracked tiles, 110 px each, a plain slab between | Runs. He is on a tile 0.4 s and it holds 1.1, so whoever keeps going is safe and whoever stops to look is not. The first thing that costs a heart. FLAG | cracks |
 | 4b | 0:27 | 1,450 px, an edge to hop every 700; three sleepers, all dusty, all looking toward the far door | The narrator, 7.5 s: "Every statue faces the temple, waiting for someone to finish a sentence." Nobody has to knock here. Whoever does gets a present each time, and has learned "dusty sleeps" three times over. The line's last 2.4 s stand over the first 700 px of beat 5, where nothing may be asked yet | the way they look |
 | **5** | 0:33 to 1:46 | three rooms, a flag after each | **OPEN: Matt's pick** | |
-| 6 | 1:46 | at most 570 px to the sill, the last cracked run in it | The three come along behind him. At 570 px he waits 3.0 s for them at the sill, the most that is allowed; at 300 px 2.5 | |
+| 6 | 1:46 | 700 px to the sill, the last cracked run in it | The three come along behind him, half a second late. At 700 px he is 1.7 s ahead of the first at the sill, inside the 3 s allowed | |
 | 7 | 1:58 | four steps that **turn back over the hall**, 240 px up in all | They stop at the sill. He climbs, and climbing he looks back the way he came, so all three stand in his picture. As he comes to the top, a breath after the sill: three mosses up, the flower first (ruled) | |
 | 8 | 2:04 | the door at the top, a face | He knocks. A breath. It opens, and the word on the wall behind it lights: FLOOR, the one he spelled with his feet. Then the built halfway scene; the statue that says nothing has thick dust on its feet | |
 
@@ -39,7 +40,7 @@ Stands on `w7-5-shared.md` (SCOUT-W7, accepted) and `w7-words.md`. It takes the 
 - **Nobody is punished for knocking in beats 1 to 4.** From beat 5 on a wrong knock costs time or the way.
 
 ## What beat 5 is handed, whichever idea it is
-A flag, a full heart row if he has run the cracks, and a child who knows three things: a knock is answered late, dust means asleep, a crack gives. It must hand back **three awake sentries at a flag, at most 570 px from the sill.** If Matt picks an idea that wakes others, the three wait there for him instead of coming along.
+A flag, a full heart row if he has run the cracks, and a child who knows three things: a knock is answered late, dust means asleep, a crack gives. It must hand back **three awake sentries at a flag, 700 px from the sill.** If Matt picks an idea that wakes others, the three wait there for him instead of coming along.
 
 ## Hardness, as aims (Normal, tries lost, child / grown-up)
 Beats 1 to 4: 1 / 0, all of it on the cracks. Beat 6: 1 / 0 to 1. Beat 5 carries the rest of the 8 to 9 / 3 to 4. Easy 0 to 1 for the whole level.
@@ -59,5 +60,5 @@ The sentry asleep, awake, moss up, walking late (ENG-W6BASKET, has the list) · 
 ## What could be wrong
 - **Beats 1 and 4b are 13 s of walking and reading.** If the slabs and his echo don't carry it, it is empty. Looked at first, in gray.
 - **F, L, O, O, R at the start may give away the word at the end.** I think it makes the end land: he has read it without knowing. The words are the lead's.
-- **The stairs hide the goodbye** from whoever runs up without stopping. The door's own breath holds him there 2 s, so he has a second chance to see it.
+- **The goodbye can be missed** by whoever runs up without looking back. Two things hold it: it waits until he turns (built), and the door's own breath keeps him there 2 s.
 - **Three dusty sleepers in a row** may teach "never knock". Beat 5's first room must reward a knock at once.
