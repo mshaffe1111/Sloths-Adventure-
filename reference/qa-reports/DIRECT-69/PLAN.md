@@ -1,6 +1,11 @@
 # 6-9 "Blackwater", plan (a): everybody was there (SCOUT-W6, Wed 12-23)
 
-**State, 1:20 PM: waiting for the lead's GO.** The row: `plan-row.png`. The crux: `plan-crux.png`. As data: `plan69-draft.ts.txt`.
+**State, 1:27 PM: the lead's GO is in (1:20 PM), with nine rulings, below. The crux has been on the real page: `stills/crux-upright.webp`, `stills/crux-sideways.webp`. Next: the real level file, whole level start to door in gray by 4:30.** The page under the rulings is the plan as sent. The row: `plan-row.png`. The crux: `plan-crux.png`. As data: `plan69-draft.ts.txt`.
+
+**The rulings:** 1. one question at a time from the vine. 2. The flag in mid-crux stays, no stretch over 2,300 (now 2,299). 3. "There it is." 4. The start keeps its joke, 12 words a card at most. 5. Goal and journal as drafted. 6. 7b keeps its root and loses the V. 7. No two leaves in a row show the same kind of thing;
+the second of beat 3 shows nobody, only his own shadow on the water. 8. The walk under the bell stays flat, the other flats are broken up. 9. The brave way and two more roots in beat 6 if a sure hand is under 2:15 when it is dressed.
+
+**Found on the page, 1:24 PM:** the light of leaf 2 lay over the whole gap, so he could swim it and never touch a back. It now falls on the first back only. Held to the right without a jump, he is put back on the root (tried once each shape); 8 bots of 8 still get through from the crux on.
 
 **What is counted.** I laid the whole row as real data in a scratch copy of World 6's base 9c329d67d, plus one line in `fireflies.ts` (need 2). The game's own checks take it on both settings.
 **Bots by touch, whole level: 21 of 21 reach the door, nobody lifted on** (five bots on Normal, two on Easy, seeds 2 to 4; `logs/plan-bots.txt`). The door itself stays shut for them: today's goal is a hunt, and that goes.

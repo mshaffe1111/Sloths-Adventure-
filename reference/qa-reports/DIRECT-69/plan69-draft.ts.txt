@@ -51,18 +51,18 @@ export function build69(s: Setting): { layout: DirectLayout; marks: Marks } {
   // 7 THE BRIGHTEST SHAFT: a rest; then the V beside a heavy leaf: under a root, and an inch short
   beat('7 the brightest shaft'); const a7 = bank(240, 66); open(); leaf(a7[1] - 80, 158, a7[1] - 20, a7[1] + 640, 'light', { id: 'bright' }); root(230, 170, 24); shut(200); const a7b = bank(300, 66); flag(a7b[0] + 90, 66); dark();
   beat('7b an inch short'); bank(150, 130); bank(76, 66); open();
-  { const v = x - 38, c0 = x + g(60, 0), c1 = c0 + 520; leaf(v, 236, x, c0 + 330, 'heavy', { last: x + 40 }); b.clawRoots!.push({ x0: c0, x1: c1, y: Y(172), roll: true, catch: true, trunk: { x0: c0 + 150, x1: c0 + 340 } }); const v0 = w!.x0; x = c1; root(40, 150, 40); shut(110); b.theV!.push({ x0: v0, x1: x, reach: 52 }); }
+  { const v = x - 38, c0 = x + g(60, 0), c1 = c0 + 520; leaf(v, 236, x, c0 + 330, 'heavy', { last: x + 40 }); b.clawRoots!.push({ x0: c0, x1: c1, y: Y(172), roll: true, catch: true, trunk: { x0: c0 + 150, x1: c0 + 340 } }); const v0 = w!.x0; x = c1; root(40, 150, 40); shut(110); void v0; }
   const a7c = bank(340, 66); flag(a7c[0] + 110, 66); dark();
   // 8 THE CRUX: four heavy leaves, four things he knows. Swim it; run across; hang still; fly
   beat('8 the crux'); const a8 = bank(300, 104); const s8 = bank(150, 66); flag(s8[0] + 50, 66); marks.crux.flag = s8[0] + 50; void a8; open(); marks.crux.x0 = x;
   { x += 740; const r1 = root(0, 170, 24); leaf(s8[1] - 38, 158, s8[1], r1[1] + 10, 'heavy', { last: r1[0] + 80, id: 'swim', shuts: 3.0 });
     const t0 = r1[1], c = g(142); b.neighbours!.push({ who: 'turtle', x: t0 + c + 54, hold: 2.2 }, { who: 'calf', x: t0 + c + 108 + g(132) + 50, hold: 2.2 }); x = t0 + c + 108 + g(132) + 100; b.rings!.push({ at: [t0 + c / 2, x + g(140) / 2], up: 'spear', turn: 1.4 });
-    leaf(r1[1] - 45, 116, t0 - 30, x + g(140), 'heavy', { fresh: true, last: x + g(140), id: 'run', shuts: 2.6 }); shut(140);
-    const mid = bank(170, 66); flag(mid[0] + 60, 66); bank(170, 136); const lip = bank(56, 66); open();
+    leaf(r1[1] - 45, 116, t0 - 30, t0 + c + 108 + 44, 'heavy', { fresh: true, last: t0 + 10, id: 'run', shuts: 2.6 }); shut(140);
+    const mid = bank(170, 66); flag(mid[0] + 146, 66); bank(170, 136); const lip = bank(56, 66); open();
     const v3 = lip[1] - 28, c0 = lip[1] + 40, c1 = c0 + 480; leaf(v3, 226, lip[1], c0 + 330, 'heavy', { last: lip[1] + 30, id: 'still', shuts: 2.6 }); b.clawRoots!.push({ x0: c0, x1: c1, y: Y(172), roll: true, catch: true, trunk: { x0: c0 + 150, x1: c0 + 330 } }); const w0 = lip[1]; x = c1;
     shut(52); b.theV!.push({ x0: w0, x1: x, reach: 52 }); bank(130, 66); bank(170, 136); const lp = bank(56, 66); open();
     const v4 = lp[1] - 28, v5 = v4 + g(425); leaf(v4, 226, lp[1], v5 - 10, 'heavy', { last: lp[1] + 40, id: 'fly', shuts: 2.6 }); leaf(v5, 146, v5 - 40, v5 + 640, 'light', { id: 'last' }); x = v5 + 420; root(0, 150, 24); shut(110); marks.crux.x1 = x; }
-  const a8b = bank(330, 66); flag(a8b[0] + 110, 66); dark();
+  const a8b = bank(330, 66); flag(a8b[0] + 44, 66); dark();
   // 9 EVERYBODY, and one leaf that stays shut
   beat('9 everybody'); bank(300, 66); open(); { const p0 = x; root(84, 214, 22); const v = p0 + 346; leaf(v, 106, p0 - 60, p0 + 930, 'stuck', { last: p0 + 150, pull: ['firefly', 'heron', 'turtle', 'calf', 'manatee'] }); x = p0 + 850; shut(0); }
   const a9 = bank(420, 66); flag(a9[0] + 100, 66); dark();
