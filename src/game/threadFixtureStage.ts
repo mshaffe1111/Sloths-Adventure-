@@ -72,6 +72,7 @@ import { FACE_TOY, faceToyLayout } from './direct/faceHarness.ts'; // ENG-W7FACE
 import { DIG_TOY, digToyLayout } from './direct/digHarness.ts'; // ENG-W7DIG
 import { SENTRY_TOY, sentryToyLayout } from './direct/sentryHarness.ts'; // ENG-W7SENTRY
 import { HEAD_TOY, headToyLayout } from './direct/headHarness.ts'; // ENG-W7HEAD
+import { SLAB_TOY, slabToyLayout } from './direct/slabHarness.ts'; // ENG-W7SENTRY
 import { ALONG_TOY, alongToyLayout } from './direct/alongHarness.ts'; // ENG-W7SENTRY
 import { VOICE_TOY, voiceToyLayout } from './direct/voiceHarness.ts'; // ENG-W5T
 import * as CH from './direct/chairsHarness.ts'; // ENG-W5C
@@ -515,6 +516,7 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   dig: { id: DIG_TOY, layout: (s) => digToyLayout(s), from: '7-1', cfg: { asides: false } },
   head: { id: HEAD_TOY, layout: headToyLayout, from: '7-1', cfg: { asides: false } },
   sentry: { id: SENTRY_TOY, layout: sentryToyLayout, from: '7-1', cfg: { asides: false } },
+  slab: { id: SLAB_TOY, layout: slabToyLayout, from: '7-1', cfg: { asides: false } },
   along: { id: ALONG_TOY, layout: alongToyLayout, from: '7-1', cfg: { asides: false } },
   faces: { id: FACE_TOY, layout: faceToyLayout, from: '7-1', cfg: { asides: false } },
 };
