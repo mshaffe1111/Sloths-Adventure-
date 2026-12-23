@@ -61,7 +61,7 @@ const artImports: Plugin = {
 const TOY = process.env.TOY ?? '';
 /** the one of a toy's pictures its page opens on (build.py --first), or '' for its own first */
 const TOY_FIRST = process.env.TOY_FIRST ?? '';
-const TOY_APP: Record<string, string> = { faces: 'src/toy/FaceToyApp.tsx', dig: 'src/toy/DigToyApp.tsx' };
+const TOY_APP: Record<string, string> = { faces: 'src/toy/FaceToyApp.tsx', dig: 'src/toy/DigToyApp.tsx', sentry: 'src/toy/SentryToyApp.tsx' };
 if (TOY && !TOY_APP[TOY]) throw new Error(`no toy '${TOY}' (${Object.keys(TOY_APP).join(', ')})`);
 if (TOY_FIRST && !(TOY && readFileSync(TOY_APP[TOY], 'utf8').includes(`['${TOY_FIRST}', '`))) throw new Error(`toy '${TOY}' has no picture '${TOY_FIRST}' to open on`);
 const TOY_KEEPS = /\/src\/assets\/(hero|sfx|sfxrec|fonts)\/|\/title\/slab\.webp$/;
@@ -80,7 +80,9 @@ const toyApp: Plugin = {
     if (/\.(webp|png)$/.test(f)) return `export default ${JSON.stringify(CLEAR_PIXEL)};`;
     return /\.(mp3|webm)$/.test(f) ? 'export default "data:audio/mpeg;base64,";' : null;
   },
-  transformIndexHtml: { order: 'pre', handler: (html) => (TOY ? html.replace(/\s*<link rel="preload" as="image"[^>]*>/g, '').replace(/\s*<img id="boot-bg"[^>]*>/, '') : html) },
+  transformIndexHtml: { order: 'pre', handler: (html) => (TOY ? html.replace(/\s*<link rel="preload" as="image"[^>]*>/g, '').replace(/\s*<img id="boot-bg"[^>]*>/, '')
+    // (and it is nobody's game yet: no game's name in its tab, its shared card or its splash)
+    .replace(/<title>[^<]*<\/title>/, '<title>Pokey</title>').replace(/\s*<meta (?:name|property)="(?:description|apple-mobile-web-app-title|og:[a-z]+|twitter:[a-z]+)"[^>]*>/g, '').replace(/<svg class="boot-slab"[\s\S]*?<\/svg>/, '') : html) },
 };
 
 export default defineConfig({

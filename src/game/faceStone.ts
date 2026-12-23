@@ -135,7 +135,7 @@ export type FaceEvent = 'heard' | 'blink' | 'move' | 'top' | 'back' | 'shut' | '
  * one fixed step. `on`: he stands on the asking stone now. `held`: someone is where the stone would come down (it waits). `breathS`:
  * the breath's length now (breathNow)
  */
-export function stepFace(l: Pick<FaceLaid, 'rise' | 'speed'>, r: FaceRun, dt: number, on: boolean, held: boolean, breathS: number, onStone = false): FaceEvent {
+export function stepFace(l: Pick<FaceLaid, 'rise' | 'speed'> & { /** it rests this long, not FACE.rest (s) */ rest?: number }, r: FaceRun, dt: number, on: boolean, held: boolean, breathS: number, onStone = false): FaceEvent {
   const trod = on && !r.on, trodStone = onStone && !r.onStone;
   r.on = on;
   r.onStone = onStone;
@@ -155,7 +155,7 @@ export function stepFace(l: Pick<FaceLaid, 'rise' | 'speed'>, r: FaceRun, dt: nu
   const eps = dt * 0.01;
   if (r.phase === 'breath') { if (r.t >= r.breath - eps) go('move', 'move'); }
   else if (r.phase === 'move') { r.up = Math.min(l.rise, r.up + (l.speed ?? FACE.speed) * dt); if (r.up >= l.rise) go('rest', 'top'); }
-  else if (r.phase === 'rest') { if (r.t >= FACE.rest - eps) go('back', 'back'); }
+  else if (r.phase === 'rest') { if (r.t >= (l.rest ?? FACE.rest) - eps) go('back', 'back'); }
   else if (!held) { r.up = Math.max(0, r.up - (l.speed ?? FACE.speed) * dt); if (r.up <= 0) { go('shut', 'shut'); r.blink = 0; } }
   // (asked again while it is busy: it heard him, one blink, and nothing starts over)
   if (trod && ev === null) { r.blink = FACE.blink; ev = 'blink'; }
@@ -166,7 +166,7 @@ export function stepFace(l: Pick<FaceLaid, 'rise' | 'speed'>, r: FaceRun, dt: nu
  *  how much it starts at hearing him (0..1), and how far the light has run along the groove (0..1) */
 export interface FaceLook { open: number; swell: number; strain: number; start: number; light: number }
 const ease = (u: number): number => { const v = Math.max(0, Math.min(1, u)); return v * v * (3 - 2 * v); };
-export function faceLook(r: FaceRun): FaceLook {
+export function faceLook(r: FaceRun, rest: number = FACE.rest): FaceLook {
   const o: FaceLook = { open: 0, swell: 0, strain: 0, start: 0, light: 0 };
   if (r.phase === 'shut') {
     // (asleep: shut, breathing slowly, its brow twitching if he treads on it; woken and waiting for him: half open)
@@ -176,7 +176,7 @@ export function faceLook(r: FaceRun): FaceLook {
   }
   if (r.phase === 'breath') { const u = r.t / r.breath; o.open = 1; o.swell = ease(u); o.start = Math.max(0, 1 - r.t / FACE.start); o.light = Math.min(1, u); }
   else if (r.phase === 'move') { o.open = 0.45; o.strain = 1; o.swell = 1 - ease(r.t / 0.5); o.light = 1; }
-  else if (r.phase === 'rest') { o.open = 1 - 0.55 * ease((r.t - (FACE.rest - FACE.droop)) / FACE.droop); o.light = 1; }
+  else if (r.phase === 'rest') { o.open = 1 - 0.55 * ease((r.t - (rest - FACE.droop)) / FACE.droop); o.light = 1; }
   else { o.open = 0.45; o.strain = 0.4; o.light = 0; }
   if (r.blink > 0) o.open = 0;
   return o;
