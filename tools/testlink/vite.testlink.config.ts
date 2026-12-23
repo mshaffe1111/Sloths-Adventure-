@@ -74,8 +74,10 @@ export default defineConfig({
     emptyOutDir: true,
     // (fonts stay files: index.html preloads them by path, and an inlined one left its preload pointing at nothing)
     assetsInlineLimit: (file: string, content: Buffer) => !/\.woff2?$/.test(file) && content.length < INLINE_KB * 1024,
+    // (and the data tables, the .json and the *Data.ts frame lists, in packs of their own: index.js had come to 6.03 MB on code and tables alone, and
+    // build.test.ts holds it under 6; 5.2 MB now, 12-23)
     // (a picture module is `export default "<url>"`, its id the file with any ?url query; the packs load with index.js, as the inlined
     // pictures did inside it)
-    rollupOptions: { output: { codeSplitting: { groups: [{ name: 'artpack', test: /\.(webp|png)(\?|$)/, maxSize: ART_PACK }] } } },
+    rollupOptions: { output: { codeSplitting: { groups: [{ name: 'artpack', test: /\.(webp|png)(\?|$)/, maxSize: ART_PACK }, { name: 'datapack', test: /[\\/]src[\\/].*(\.json|Data\.ts)(\?|$)/, maxSize: ART_PACK }] } } },
   },
 });
