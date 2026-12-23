@@ -1,6 +1,6 @@
 # A story card he has read leaves the screen (ENG-W5T, 12-23, for the release after 0.10.21)
 
-**The code:** `card-life/2-story-card-and-place-on-w6a.patch`, two commits on t-eng-w6a `87a5ff69e67c54f3d2f497ce39871ba93072fc9b` (it has `w6-piers/1-pier.patch` already): the story
+**The code:** `card-life/2-story-card-and-place-on-w6a.patch`, two commits on t-eng-w6a `8d03309806371de797f9f431805ad073bc883840` (it has `w6-piers/1-pier.patch` already): the story
 card, and an aside that belongs to a place. `git am`. The lead ruled both differences below at 4:11 PM: yes, as built.
 
 **The rule, every level.** A story line that has had its whole reading time leaves the screen at the first of: 160 px up or down from where it landed; he is on a vine or a
@@ -35,7 +35,7 @@ as after it: an old fault, not cured here.
 - 6-3: no difference. Its own lines are short now, and none stands at the door in the four plays.
 
 **Checks:** tsc and generalitycheck clean; 111 test files that touch the guide, the asides or the lines tool, 1,075 cases, all pass; `storyRead` 15 cases, `waysidePlace` 4, `storyReadPlays` 1.
-Drawcheck: running as this is written (4:40 PM); the result follows in the next commit.
+Drawcheck, alone, on the same two commits over 87a5ff69e: PASS, 58 of 58 (18 min). Then moved onto the newer head named above: tsc clean, the card, aside and pier tests pass there; drawcheck not run again.
 
 **Tips over a climb, a leap or the door in World 6, for its builders** (seconds over eight plays): 6-8 "Spring tide! It's faster now." 23 and "A flag! ..." 12;
 6-7 "Careful! That water's dirty and fast. ..." 10; 6-1 "Poison frog. ..." 7. Not split yet into which were at a DOOR.

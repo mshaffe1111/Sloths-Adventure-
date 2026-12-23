@@ -21,4 +21,4 @@ before and after. 6-8 has none: its floors are painted roots. 6-7 and 6-9 are on
 all the same in Worlds 1 to 5 and 7 to 10; only 6-1 to 6-7 and 6-9 differ (`w6-piers/outlines.mts`). That is the drawing's own numbers, not screenshots.
 
 **Checks:** `narrowBank.test.ts` 11 cases (three new or widened, each seen red without its cure); 38 test files that touch the drawing, 254 cases, all pass; tsc and generalitycheck
-clean. Drawcheck: to come, with the next commit.
+clean. Drawcheck: PASS, 58 of 58, with the story card on top (4:56 PM).

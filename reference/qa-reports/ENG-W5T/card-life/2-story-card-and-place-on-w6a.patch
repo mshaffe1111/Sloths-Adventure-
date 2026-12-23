@@ -1,4 +1,4 @@
-From bc6c7b2edae1612a1f98573cb786f98fa3692cc8 Mon Sep 17 00:00:00 2001
+From 0e5719dd207d20f3c1e9469fd2e73574377efdb4 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 23 Dec 2026 19:39:09 +0000
 Subject: [PATCH 1/2] A story card he has read leaves the screen once he climbs
@@ -402,7 +402,7 @@ index 02d87ca245..6194c3f806 100644
 -- 
 2.43.0
 
-From 15548cf6d8b3b00c0eadb974ab0b872bae4149e2 Mon Sep 17 00:00:00 2001
+From 2394f31c0290604ac58ff48446cee99babd1e4a1 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 23 Dec 2026 21:06:18 +0000
 Subject: [PATCH 2/2] An aside may belong to a place (wayside.ts WayBox): said
