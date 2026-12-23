@@ -1,6 +1,7 @@
 /** digArt — the look of the dug carving (dig.ts): flat gray and code-drawn, the toy's look until its paint. Drawn in cells (one cell is one
  *  unit). Every thing is told by its shape: a stone is round, a beast has ears and teeth, a pair of eyes is only that. */
 import { DIG, type DigGame } from './dig.ts';
+import type { Square } from './picture.ts';
 import type { Material } from './materials.ts';
 import { TAU, dot, drawHim, tremble } from './himArt.ts';
 
@@ -18,6 +19,25 @@ function tunnels(ctx: CanvasRenderingContext2D, g: DigGame) {
 /** how long it is seen falling (s) */
 const STAND_FALL = 0.6;
 
+/** one square broken out of it, one px: the ground, and his tunnel across it, gone gray */
+export function drawDigPiece(ctx: CanvasRenderingContext2D, g: DigGame, q: Square, C: Material) {
+  const i = g.at(q.x, q.y);
+  ctx.save();
+  ctx.fillStyle = C.ground; ctx.fillRect(0, 0, 1, 1);
+  ctx.beginPath(); ctx.rect(0, 0, 1, 1); ctx.clip();
+  ctx.translate(0.5, 0.5);
+  ctx.lineCap = 'butt'; ctx.lineJoin = 'round';
+  ctx.beginPath();
+  ctx.moveTo(-0.001, 0); ctx.lineTo(0.001, 0);
+  if (g.right[i]) { ctx.moveTo(0, 0); ctx.lineTo(0.6, 0); }
+  if (q.x && g.right[i - 1]) { ctx.moveTo(0, 0); ctx.lineTo(-0.6, 0); }
+  if (g.down[i]) { ctx.moveTo(0, 0); ctx.lineTo(0, 0.6); }
+  if (q.y && g.down[i - g.cols]) { ctx.moveTo(0, 0); ctx.lineTo(0, -0.6); }
+  ctx.lineCap = 'round';
+  ctx.strokeStyle = C.edge; ctx.lineWidth = 0.6; ctx.stroke();
+  ctx.strokeStyle = C.loose; ctx.lineWidth = 0.46; ctx.stroke();
+  ctx.restore();
+}
 /** him alone, a square one px (he stands on their middles) */
 export function drawDigHim(ctx: CanvasRenderingContext2D, g: DigGame, C: Material) { ctx.save(); ctx.translate(0.5, 0.5); sloth(ctx, g, C); ctx.restore(); }
 function sloth(ctx: CanvasRenderingContext2D, g: DigGame, C: Material) {
@@ -57,7 +77,9 @@ function beasts(ctx: CanvasRenderingContext2D, g: DigGame, C: Material) {
       ctx.restore();
       continue;
     }
-    for (const d of [-0.13, 0.15]) { dot(ctx, d, -0.05, 0.09, C.light); dot(ctx, d + 0.03 * sx, -0.05, 0.04, C.ink); }
+    // (its eyes on him, or up at the stone that shivers over it, and wide)
+    if (b.look) for (const d of [-0.15, 0.15]) { dot(ctx, d, -0.1, 0.13, C.light); dot(ctx, d, -0.17, 0.055, C.ink); }
+    else for (const d of [-0.13, 0.15]) { dot(ctx, d, -0.05, 0.09, C.light); dot(ctx, d + 0.03 * sx, -0.05, 0.04, C.ink); }
     ctx.fillStyle = C.mark;
     for (const d of [-0.16, -0.02, 0.12]) { ctx.beginPath(); ctx.moveTo(d, 0.13); ctx.lineTo(d + 0.12, 0.13); ctx.lineTo(d + 0.06, 0.24); ctx.fill(); }
     ctx.restore();
@@ -70,6 +92,7 @@ function stones(ctx: CanvasRenderingContext2D, g: DigGame, C: Material) {
     ctx.save();
     ctx.translate(s.x, s.y);
     if (s === g.holding) { ctx.translate(Math.sin(g.t * 41) * tremble(s.hold), 0); ctx.rotate(Math.sin(g.t * 37) * tremble(s.hold)); }
+    if (s === g.shrug.s && g.t - g.shrug.at < DIG.shrug) ctx.rotate(Math.sin((g.t - g.shrug.at) * 50) * 0.1);
     if (s.state === 'wobble') { ctx.translate(Math.sin(s.t * 34) * 0.06, 0); ctx.rotate(Math.sin(s.t * 34) * 0.12); }
     if (s.state === 'lie') ctx.globalAlpha = Math.min(1, (DIG.lie - s.t) / 0.35);
     dot(ctx, 0, 0, 0.45, C.looseEdge); dot(ctx, 0, 0, 0.4, C.loose);
@@ -94,7 +117,8 @@ export function drawStand(ctx: CanvasRenderingContext2D, what: 'petal' | 'heart'
 /** the face in the wall, asleep; when the picture is done its eyes open and so does its mouth: the way on */
 function face(ctx: CanvasRenderingContext2D, g: DigGame, C: Material) {
   if (!g.face) return;
-  const wake = g.done, br = Math.sin(g.t * 1.6) * 0.012;
+  // (pushed at, it opens one eye: at whoever is still up, else at him)
+  const wake = g.done, peek = !wake && g.t - g.asked < DIG.answer, on = g.beasts.find((b) => b.state !== 'gone') ?? g.him, far = Math.hypot(on.x - g.face.x, on.y - g.face.y) || 1, br = Math.sin(g.t * 1.6) * 0.012;
   ctx.save();
   ctx.translate(g.face.x, g.face.y);
   ctx.fillStyle = C.hard; ctx.beginPath(); ctx.roundRect(-0.47, -0.47, 0.94, 0.94, 0.22); ctx.fill();
@@ -107,6 +131,7 @@ function face(ctx: CanvasRenderingContext2D, g: DigGame, C: Material) {
   ctx.moveTo(-0.06, -0.2); ctx.lineTo(-0.06, 0.05); ctx.lineTo(0.06, 0.05); ctx.lineTo(0.06, -0.2); ctx.stroke();
   for (const d of [-0.2, 0.2]) {
     if (wake) { dot(ctx, d, -0.07, 0.1, C.looseEdge); dot(ctx, d, -0.07, 0.078, C.light); dot(ctx, d - 0.02, -0.06, 0.038, C.ink); }
+    else if (peek && d < 0) { dot(ctx, d, -0.07, 0.115, C.looseEdge); dot(ctx, d, -0.07, 0.092, C.light); dot(ctx, d + ((on.x - g.face.x) / far) * 0.045, -0.07 + ((on.y - g.face.y) / far) * 0.045, 0.042, C.ink); }
     else { ctx.beginPath(); ctx.arc(d, -0.1, 0.085, 0.12 * Math.PI, 0.88 * Math.PI); ctx.stroke(); }
   }
   // (awake it smiles, and its smile is lit from inside)

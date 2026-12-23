@@ -13,7 +13,7 @@ import { sound } from '../audio.ts';
 
 export const WALL = {
   /** standing within this far of its middle (px), this still (px/s), this long (s) puts his paw on it; come out, he must have gone this far from where he stood first */
-  near: 90, still: 12, paw: 0.5, away: 40,
+  near: 122, still: 12, paw: 0.5, away: 40,
   /** the picture on the wall: its longer side (px), and its middle over the floor */
   long: 216, up: 128,
   /** the real stone: its size (px), its wobble (s) and its fall (px/s²) */

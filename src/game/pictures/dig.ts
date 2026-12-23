@@ -28,6 +28,8 @@ export const DIG = {
   alone: 35, together: 75,
   /** pushing on out of the edge he came in at this long takes him out of the picture (s) */
   leave: 0.45,
+  /** pushed at, the face opens an eye this long, and a stone gives a shrug (s) */
+  answer: 1.4, shrug: 0.25,
   touch: 0.6, rub: 0.7, drawn: 0.7, safe: 1.5,
 } as const;
 
@@ -73,10 +75,10 @@ export const DIG_DEEP: DigSpec = { end: 'face', keep: 0, yawn: 1.5, rows: [
   '#.......#',
 ] };
 
-export type DigEvent = 'dig' | 'seed' | 'wobble' | 'fall' | 'land' | 'one' | 'two' | 'rub' | 'drawn' | 'eyes' | 'out' | 'wake' | 'carve' | 'away' | 'leave' | 'done';
+export type DigEvent = 'dig' | 'seed' | 'wobble' | 'fall' | 'land' | 'one' | 'two' | 'rub' | 'drawn' | 'eyes' | 'out' | 'wake' | 'carve' | 'away' | 'leave' | 'done' | 'face' | 'bump';
 export type DigEnd = 'beasts' | 'face';
 interface Mover { x: number; y: number; way: Way | null }
-export interface Beast extends Mover { state: 'sleep' | 'yawn' | 'walk' | 'eyes' | 'home' | 'gone'; until: number; fromX: number; fromY: number; /** its own room */ readonly homeX: number; readonly homeY: number; /** under a stone: which */ under: number }
+export interface Beast extends Mover { state: 'sleep' | 'yawn' | 'walk' | 'eyes' | 'home' | 'gone'; until: number; fromX: number; fromY: number; /** its own room */ readonly homeX: number; readonly homeY: number; /** under a stone: which */ under: number; /** a stone shivers right over it: it stands still and looks up */ look?: boolean }
 export interface Stone { x: number; y: number; state: 'still' | 'wobble' | 'fall' | 'lie' | 'gone'; t: number; hit: number; /** how long he has held it up, and how long it shivers before it falls (s) */ hold: number; wait: number }
 /** what stands on the hall over a column (the top line shows it), and since when it is falling, as he hollowed under it (-1: it stands) */
 export interface Standing { x: number; what: NonNullable<Stand>; fell: number }
@@ -92,6 +94,9 @@ export class DigGame {
   readonly him: Mover & { state: 'in' | 'rub' | 'drawn'; t: number; safe: number; facing: Way };
   readonly beasts: Beast[] = [];
   readonly stones: Stone[] = [];
+  /** when he last pushed at the face, and at which stone (s; -9: never) */
+  asked = -9;
+  shrug: { at: number; s: Stone | null } = { at: -9, s: null };
   readonly seeds: Seed[] = [];
   readonly stands: Standing[] = [];
   readonly start: { x: number; y: number };
@@ -265,7 +270,8 @@ export class DigGame {
         way ??= this.next;
         this.next = null;
         if (way) h.facing = way;
-        if (!way || !this.free(mx, my, way)) { h.way = null; return; }
+        if (!way || !this.free(mx, my, way)) { if (way) this.pushed(mx + DX[way], my + DY[way]); h.way = null; return; }
+        this.through = h.way === way;
         h.way = way;
         // (across an open tunnel he goes quicker than through earth)
         this.pace = this.open(mx, my, way) ? DIG.walk : DIG.dig;
@@ -279,6 +285,8 @@ export class DigGame {
       // past the nearest middle he is, the way he goes
       let w = h.way!;
       const past = ox * DX[w] + oy * DY[w];
+      // (let go a little late as he ran on under a stone: he meant to stand there and hold it. Set off from there, he meant to go)
+      if (!way && this.through && past > 0 && past <= DIG.late && this.stones.some((s) => s.state === 'still' && s.x === mx && s.y === my - 1)) { w = BACK[w]; h.way = w; }
       if (way === BACK[w] || (way && way !== w && past > 0 && past <= DIG.late && this.free(mx, my, way))) { w = BACK[w]; h.way = w; }
       if (way) h.facing = way === w || way === BACK[w] ? w : way;
       const along = ox * DX[w] + oy * DY[w], nx = along > 0 ? mx + DX[w] : mx, ny = along > 0 ? my + DY[w] : my;
@@ -290,6 +298,19 @@ export class DigGame {
       left -= d / this.pace;
     }
   }
+  /** he pushes at something that does not give way: the face opens an eye at him, a stone shrugs */
+  private pushed(x: number, y: number) {
+    if (this.face && this.face.x === x && this.face.y === y) { if (this.t - this.asked > DIG.answer) { this.asked = this.t; this.out.push('face'); } return; }
+    const s = this.stoneAt(x, y);
+    if (s && s.state === 'still' && this.t - this.shrug.at > 1) { this.shrug = { at: this.t, s }; this.out.push('bump'); }
+  }
+  /** the stone he held up and let go of, right over this place, shivering or on its way, nothing between (one he only ran by under is nothing to look up at) */
+  private over(x: number, y: number): Stone | undefined {
+    const cx = Math.round(x), cy = Math.round(y);
+    return this.stones.find((s) => { if ((s.state !== 'wobble' && s.state !== 'fall') || s.hold < DIG.held || s.x !== cx || s.y >= y) return false; for (let k = Math.floor(s.y) + 1; k <= cy; k++) if (!this.dug[this.at(cx, k)]) return false; return true; });
+  }
+  /** he came to the last middle running, and ran straight on */
+  private through = false;
   /** how fast he goes between these two middles (cells a second) */
   private pace: number = DIG.walk;
 
@@ -382,6 +403,10 @@ export class DigGame {
       return;
     }
     let go = DIG.beast * dt;
+    // (a stone shivers right over it: it draws in under it, stands and looks up, and has no eyes for him)
+    const s = this.over(b.x, b.y);
+    b.look = !!s;
+    if (s) { b.x += Math.max(-go, Math.min(go, s.x - b.x)); b.way = null; return; }
     for (let guard = 0; go > 1e-9 && guard < 4; guard++) {
       const cx = Math.round(b.x), cy = Math.round(b.y);
       if (Math.abs(b.x - cx) < 1e-6 && Math.abs(b.y - cy) < 1e-6) {
@@ -427,18 +452,19 @@ export class DigGame {
       if (h.state === 'in' && h.safe <= 0 && Math.abs(h.x - s.x) < 0.5 && h.y - s.y > -0.2 && h.y - s.y < 0.8) this.rubOut();
     });
     if (h.state !== 'in' || h.safe > 0) return;
-    for (const b of this.beasts) if (b.state === 'walk' && b.under < 0 && Math.hypot(b.x - h.x, b.y - h.y) < DIG.touch) { this.rubOut(); return; }
+    for (const b of this.beasts) if (b.state === 'walk' && !b.look && b.under < 0 && Math.hypot(b.x - h.x, b.y - h.y) < DIG.touch) { this.rubOut(b); return; }
   }
-  private rubOut() {
+  /** `by`: the beast that caught him; none, a stone */
+  private rubOut(by?: Beast) {
     const h = this.him;
     h.state = 'rub'; h.t = 0; h.way = null;
     this.next = null;
     this.rubs++;
     this.out.push('rub');
     for (const b of this.beasts) if (b.under < 0 && (b.state === 'walk' || b.state === 'eyes' || b.state === 'yawn')) Object.assign(b, { state: 'home', way: null, fromX: b.x, fromY: b.y, until: this.t + DIG.rub + DIG.drawn });
-    // (kind: every so many times one beast stays away)
+    // (kind: every so many times one beast stays away, the one that caught him)
     if (this.rubs % DIG.mercy === 0) {
-      const b = this.beasts.find((q) => q.state !== 'gone' && q.under < 0);
+      const b = by ?? this.beasts.find((q) => q.state !== 'gone' && q.state !== 'sleep' && q.under < 0) ?? this.beasts.find((q) => q.state !== 'gone' && q.under < 0);
       if (b) { b.state = 'gone'; this.out.push('away'); }
     }
   }

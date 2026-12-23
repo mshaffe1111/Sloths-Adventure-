@@ -47,6 +47,7 @@ export class PictureRun {
     return {
       round: m.round, rect: (w, h) => pictureRect(g.cols, g.rows, w, h, hud),
       draw: (ctx, x, y, w, h) => { ctx.save(); ctx.translate(x, y); ctx.scale(w / g.cols, h / g.rows); g.draw(ctx, 1, m); ctx.restore(); },
+      piece: g.drawPiece && ((ctx, q, x, y, w, h) => { ctx.save(); ctx.translate(x, y); ctx.scale(w, h); g.drawPiece!(ctx, q, m); ctx.restore(); }),
       him: (ctx, x, y, w, h) => { ctx.save(); ctx.translate(x, y); ctx.scale(w / g.cols, h / g.rows); g.drawHim?.(ctx, m); ctx.restore(); },
     };
   }

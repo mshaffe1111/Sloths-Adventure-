@@ -2,6 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import './headlessDom.ts';
+import { GameEngine } from './engine.ts';
 import { DT, type RealPlay } from './realPlay.ts';
 import { chairToy } from './direct/chairsToy.ts';
 import { DUG_ROW } from './direct/dugHarness.ts';
@@ -45,14 +46,14 @@ test('he digs, and it falls: every square he hollowed is air out there, every ot
   }
 });
 
-/** the first dig done by a set road, his first shaft down column `c` */
-function set(setting: 'normal' | 'easy', c = 3) {
+/** the first dig done by a set road */
+function set(setting: 'normal' | 'easy') {
   const sim = chairToy(DIG_TOY, (s) => digHallLayout(s, 'dig', 3), setting), W = piece<PicturePiece>(sim, 'picture'), H = piece<DugHallPiece>(sim, 'dugHall');
   const again = () => {
     for (let i = 0; i < 300 && sim.p.x < DUG_ROW.x0 + BAY.w / 2 - 30; i++) sim.frame({ right: true });
     for (let i = 0; i < 90; i++) sim.frame({});
     const g = (W.run!.game as unknown as { game: DigGame }).game;
-    g.squares.push(...[[c, 1], [c, 2], [c + 1, 2], [5, 2], [5, 3], [5, 4], [5, 5], [5, 6], [6, 6], [7, 6]].map(([x, y]) => ({ x, y })));
+    g.squares.push(...[[3, 1], [3, 2], [4, 2], [5, 2], [5, 3], [5, 4], [5, 5], [5, 6], [6, 6], [7, 6]].map(([x, y]) => ({ x, y })));
     for (const b of g.beasts) b.state = 'gone';
     for (let i = 0; i < 60 && !g.done; i++) sim.frame({});
     assert.ok(g.done);
@@ -62,7 +63,7 @@ function set(setting: 'normal' | 'easy', c = 3) {
 }
 
 for (const [name, w, h, zoom] of [['upright', 390, 844, 0.85], ['sideways', 844, 390, 0.72]] as const) test(`${name}: it falls in the carving, where he dug it and as big, all dark round it, one shaft after another; then it opens over him`, () => {
-  const { sim, W, H } = set('normal'), T = H as unknown as { look: PictureLook | null; went: Map<number, number>; long: number };
+  const cover: number[] = [], { sim, W, H } = set('normal'), T = H as unknown as { look: PictureLook | null; went: Map<number, number>; long: number };
   // (as the engine gives it: the view's size in the stage's px, the layer drawn at the stage's scale)
   const view = { get x() { return sim.p.x - 120; }, y: 500, w: w / zoom, h: h / zoom, zoom }, host = { view, get t() { return sim.e.gameTime; }, player: sim.p, platforms: [] } as never;
   // a canvas that knows where it stands, how much of it is covered, and what hole there is in that
@@ -71,7 +72,7 @@ for (const [name, w, h, zoom] of [['upright', 390, 844, 0.85], ['sideways', 844,
     save: () => { kept.push({ ...m, ...{ alpha: state.globalAlpha } } as never); }, restore: () => { const q = kept.pop()! as typeof m & { alpha: number }; m = { a: q.a, e: q.e, f: q.f }; state.globalAlpha = q.alpha; },
     scale: (k: number) => { m = { ...m, a: m.a * k }; }, translate: (x: number, y: number) => { m = { a: m.a, e: m.e + m.a * x, f: m.f + m.a * y }; },
     arc: (_x: number, _y: number, r: number) => { hole = r; },
-    fillRect: (x: number, y: number, a: number, b: number) => { if (state.fillStyle === first?.round && m.e + m.a * x <= 0.01 && m.f + m.a * y <= 0.01 && m.a * a >= w - 0.01 && m.a * b >= h - 0.01) dark = state.globalAlpha as number; },
+    fillRect: (x: number, y: number, a: number, b: number) => { if (first && Math.abs(a - first.rect(w, h).w / 9 - 0.5) < 0.01) cover[frames] = (cover[frames] ?? 0) + 1; if (state.fillStyle === first?.round && m.e + m.a * x <= 0.01 && m.f + m.a * y <= 0.01 && m.a * a >= w - 0.01 && m.a * b >= h - 0.01) dark = state.globalAlpha as number; },
   };
   const ctx = new Proxy(can, { get: (t, k) => t[k as string] ?? state[k as string] ?? (() => {}), set: (_t, k, v) => { state[k as string] = v; return true; } }) as unknown as CanvasRenderingContext2D;
   for (let i = 0; i < 200 && H.mode !== 'open'; i++) {
@@ -93,6 +94,7 @@ for (const [name, w, h, zoom] of [['upright', 390, 844, 0.85], ['sideways', 844,
   assert.ok(frames > 60, `${frames}`);
   assert.equal(bad, 0, 'in every frame of it: at its place, at its size, and nothing of the stage beside it');
   assert.deepEqual(went, [3, 4, 5, 6, 7], 'one shaft after another, from the first he dug to the way out');
+  assert.ok(cover[1] === 10 && (cover[frames - 1] ?? 0) === 0 && cover.every((q, i) => !i || q <= (cover[i - 1] ?? 10)), `what goes is white again, and stays it: ${cover}`);
   const open = holes.filter((r) => r > 0);
   assert.ok(open.length > 10 && open.every((r, i) => !i || r >= open[i - 1]) && open.at(-1)! > 0.9 * Math.hypot(w - 120 * zoom, h / 2), `it opens, and all the way: ${open.at(-1)}`);
 });
@@ -124,6 +126,34 @@ test('he comes out where he went down: the first shaft right beside him and in h
     for (let i = 0; i < 90; i++) sim.frame({});
     assert.ok(sim.p.grounded && Math.abs(sim.p.y - DUG_ROW.y) < 4, `${say}: the floor he was set on holds`);
     assert.equal(T.drops.filter((d) => sim.e.gameTime - d.at < 0.6).length, 0);
+  }
+});
+
+test('a hollow right under the bay he is set down on: that bay is not cracked, however long he stands there', () => {
+  const { sim, H, W } = set('normal'), g = (W.run!.game as unknown as { game: DigGame }).game;
+  g.squares.push({ x: 2, y: 2 });
+  for (let i = 0; i < 300 && (H.mode as string) !== 'open'; i++) sim.frame({});
+  assert.ok(!rockAt(H.hall, 2, 2) && rockAt(H.hall, 2, 1) && !H.thin.has(2) && H.thin.size > 0);
+  for (let i = 0; i < 120; i++) sim.frame({});
+  assert.ok(sim.p.grounded && Math.abs(sim.p.y - DUG_ROW.y) < 4);
+});
+
+test('no leap is blind: beside his shaft the view sinks till where he would land is in it, upright all seven rows down, sideways more than three; he stays whole in it; away from the edge it comes back', () => {
+  for (const [w, h, rows] of [[390, 844, 7], [844, 390, 3.5]] as const) {
+    const { sim, W, H } = set('normal'), cam = sim.e.camera, e = sim.e as unknown as { updateCamera: () => void; introT: number; viewCssW: number; viewCssH: number; applyZoom(): void };
+    // (the real camera: a played test holds it still)
+    e.updateCamera = (GameEngine.prototype as unknown as Record<string, () => void>).updateCamera.bind(e);
+    e.viewCssW = w; e.viewCssH = h; e.introT = 99; e.applyZoom();
+    (W.run!.game as unknown as { game: DigGame }).game.squares.push(...[3, 4, 5, 6, 7].map((y) => ({ x: 3, y })));
+    for (let i = 0; i < 300 && H.mode !== 'open'; i++) sim.frame({});
+    const foot = () => cam.y + cam.viewportHeight, low = foot() - DUG_ROW.y;
+    for (let i = 0; i < 45; i++) sim.frame({});
+    assert.ok(foot() - DUG_ROW.y > rows * BAY.h, `${w}: ${((foot() - DUG_ROW.y) / BAY.h).toFixed(1)} rows`);
+    assert.ok(low > rows * BAY.h - 160, 'and nearly so the moment it opens');
+    assert.ok(cam.y < sim.p.y - 125, 'his head is in it');
+    for (let i = 0; i < 60; i++) sim.frame({ left: true });
+    for (let i = 0; i < 90; i++) sim.frame({});
+    assert.ok(foot() - DUG_ROW.y < low - 100, `it comes back (${foot() - DUG_ROW.y} of ${low})`);
   }
 });
 

@@ -475,3 +475,49 @@ test('a human hand finishes every one of them; on the first, most plays send bot
     assert.ok(both > 25 && t[25] <= most, `${who}: ${both} of 50, ${t[25]} s`);
   }
 });
+
+// ───────────── what a hand met (DIRECT-52's play by touch, 12-23)
+test('the face answers whoever pushes at it, from every side: it opens an eye for a moment, once a push, and the picture goes on', () => {
+  for (const [rows, way] of [[['P=@======', '........Z'], 'right'], [['P========', '.@.......', '........Z'], 'down'], [['.@.......', 'P========', '........Z'], 'up']] as Array<[string[], Way]>) {
+    const g = own(rows);
+    run(g, 'right', 0.2); run(g, null, 0.3);
+    assert.equal(g.him.x, 1);
+    assert.deepEqual(run(g, way, 1).filter((e) => e === 'face'), ['face'], `${way}: it answers, and does not chatter`);
+    assert.ok(g.t - g.asked < DIG.answer && !g.done && g.rubs === 0);
+    run(g, null, 1); assert.ok(g.t - g.asked > DIG.answer, 'and sleeps again');
+    assert.deepEqual(run(g, way, 0.2).filter((e) => e === 'face'), ['face']);
+  }
+});
+
+test('those under the stone he held stop, draw in under it and look up, and it gets every one of them; none of them touches him in that last moment; a stone he only ran by under stops nobody', () => {
+  for (const held of [true, false]) {
+    const g = own(['####O####', 'P========', '####=####', '####=####', '#########']), s = g.stones[0];
+    Object.assign(g.him, { x: 4.85, y: 1, way: 'right' }); g.him.safe = 0;
+    g.beasts.push(...([[4.3, 1], [4, 1], [4, 2]] as const).map(([x, y]) => ({ x, y, way: (x > 4 ? 'right' : y > 1 ? 'up' : null) as Way | null, state: 'walk' as const, until: 1e9, fromX: 4, fromY: 1, homeX: 4, homeY: 1, under: -1 })));
+    Object.assign(s, { state: 'wobble', t: 0, wait: DIG.let, hold: held ? 1 : 0 });
+    const ev = run(g, null, 0.2);
+    assert.equal(ev.includes('rub'), !held, held ? 'he is let be' : 'as ever: it has him');
+    if (!held) continue;
+    assert.ok(g.beasts.every((b) => b.look && Math.abs(b.x - 4) < 1e-6), 'under it, all of them, looking up');
+    assert.ok(run(g, null, 1.2).includes('two')); assert.deepEqual([g.sent, g.left, g.rubs], [3, 0, 0]);
+  }
+});
+
+test('let go a little late as he runs on under a stone, he stands under it; a flick aside from there still takes him out', () => {
+  const at = (go: number) => { const g = own(['####O####', 'P........', '.........', '........Z']); run(g, 'right', go / DIG.dig); run(g, null, 0.6); return g; };
+  assert.equal(at(4.3).him.x, 4, 'a third of a square late'); assert.ok(at(4.3).holding);
+  assert.equal(at(3.3).him.x, 4); assert.equal(at(4.7).him.x, 5, 'most of a square: he meant it'); assert.equal(at(5.3).him.x, 6, 'nowhere else is it taken back');
+  const g = at(4); run(g, 'right', 0.04); run(g, null, 0.6);
+  assert.equal(g.him.x, 5, 'a flick is a step');
+});
+
+test('the one that stays away in the end is the one that caught him; pushed at, a stone shrugs', () => {
+  const g = own(['P========', '.........', '........Z', '........Z']), b = { x: 0, y: 0, way: null, state: 'walk' as const, until: 1e9, fromX: 0, fromY: 0, homeX: 0, homeY: 0, under: -1 };
+  g.beasts.push(b);
+  Object.assign(g.beasts[0], { state: 'walk', until: 1e9 }); // (one that is up too, and first of them, but far off)
+  g.rubs = DIG.mercy - 1; g.him.safe = 0;
+  assert.ok(run(g, null, DT).includes('away'));
+  assert.deepEqual(g.beasts.map((q) => q.state as string), ['home', 'sleep', 'gone']);
+  const k = own(['P========', 'O........', '#.......Z']);
+  assert.deepEqual(run(k, 'down', 0.5), ['bump']); assert.equal(k.shrug.s, k.stones[0]); assert.equal(k.him.y, 0);
+});

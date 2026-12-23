@@ -56,6 +56,8 @@ export const FALLS = {
   beside: 100,
   /** a thumb that came down while it fell stops him this far short of that edge (px) */
   brink: 16,
+  /** this near an edge he dug, facing it, the view sinks to show where he would land (px) */
+  near: 230,
   /** he falls further than this in the hall: a heart, on Normal (px: three rows, and half a row of room, for the step or the hop he went off with) */
   most: 3.5 * 140,
 } as const;

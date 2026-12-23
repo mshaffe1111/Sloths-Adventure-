@@ -29,6 +29,8 @@ export interface PictureGame<E extends string = string> {
   step(dt: number, way: Way | null): readonly E[];
   /** draw it whole, a cell `cell` px a side, its top left at 0, 0, in its material. */
   draw(ctx: CanvasRenderingContext2D, cell: number, m: Material): void;
+  /** the ground of one square with its piece of the carving on it, the square one px (what breaks off carries it) */
+  drawPiece?(ctx: CanvasRenderingContext2D, q: Square, m: Material): void;
   /** him alone, over whatever is drawn on it after (a rule that hands its picture on: PictureLook) */
   drawHim?(ctx: CanvasRenderingContext2D, m: Material): void;
 }
@@ -37,6 +39,8 @@ export interface PictureGame<E extends string = string> {
 export interface PictureLook {
   rect(w: number, h: number): { x: number; y: number; w: number; h: number };
   draw(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number): void;
+  /** one square of it broken off: its ground, and its piece of the carving */
+  piece?(ctx: CanvasRenderingContext2D, q: Square, x: number, y: number, w: number, h: number): void;
   /** him alone, at the same place */
   him?(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number): void;
   round: string;
