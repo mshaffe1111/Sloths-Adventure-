@@ -1,0 +1,346 @@
+TAP version 13
+# Subtest: an in-world label is moved inside the screen margin, never cut at either edge; one already inside is left where it is
+ok 1 - an in-world label is moved inside the screen margin, never cut at either edge; one already inside is left where it is
+  ---
+  duration_ms: 7.505329
+  type: 'test'
+  ...
+# Subtest: words about a thing come only with at least half of it in the picture, off any side or corner, upright and sideways; every "Touch the door!" asks first
+ok 2 - words about a thing come only with at least half of it in the picture, off any side or corner, upright and sideways; every "Touch the door!" asks first
+  ---
+  duration_ms: 107.764139
+  type: 'test'
+  ...
+# Subtest: a label at the height of the score steps aside of it, and is back over its thing further in; at any other height it stays
+ok 3 - a label at the height of the score steps aside of it, and is back over its thing further in; at any other height it stays
+  ---
+  duration_ms: 0.795274
+  type: 'test'
+  ...
+# Subtest: the feel: a run's speed in under a second, a glide of two Pokeys, his speed kept through a leap, the same on both settings
+ok 4 - the feel: a run's speed in under a second, a glide of two Pokeys, his speed kept through a leap, the same on both settings
+  ---
+  duration_ms: 358.888614
+  type: 'test'
+  ...
+# Subtest: leaping again and again on the spot: each a little higher, up to three
+ok 5 - leaping again and again on the spot: each a little higher, up to three
+  ---
+  duration_ms: 27.648563
+  type: 'test'
+  ...
+# Subtest: the way out: pushed at a bank from the bed, thumb slipped down, he comes up it and out; under a root with no thumb he slides out
+ok 6 - the way out: pushed at a bank from the bed, thumb slipped down, he comes up it and out; under a root with no thumb he slides out
+  ---
+  duration_ms: 31.669154
+  type: 'test'
+  ...
+# Subtest: gray costs one heart and puts him back on the last root he stood on; on Easy nothing is lost; his last heart is a life; clear never costs
+ok 7 - gray costs one heart and puts him back on the last root he stood on; on Easy nothing is lost; his last heart is a life; clear never costs
+  ---
+  duration_ms: 95.955828
+  type: 'test'
+  ...
+# Subtest: the mud costs only in full gray, the same price; he is back on the last root he stood on, never on a shelf under water, and it is clear again
+ok 8 - the mud costs only in full gray, the same price; he is back on the last root he stood on, never on a shelf under water, and it is clear again
+  ---
+  duration_ms: 28.04051
+  type: 'test'
+  ...
+# Subtest: a jump a moment late is still a jump over gray: the latest one the game allows, from the lowest bank it may have, on both settings
+ok 9 - a jump a moment late is still a jump over gray: the latest one the game allows, from the lowest bank it may have, on both settings
+  ---
+  duration_ms: 39.602548
+  type: 'test'
+  ...
+# Subtest: 6-61, a child who watches crosses it: the first-timers never once put back; the first gray is crossed by only running on
+ok 10 - 6-61, a child who watches crosses it: the first-timers never once put back; the first gray is crossed by only running on
+  ---
+  duration_ms: 79043.196864
+  type: 'test'
+  ...
+# Subtest: the mud: always slower than he swims once near him, quick only while far off, slower on Easy
+ok 11 - the mud: always slower than he swims once near him, quick only while far off, slower on Easy
+  ---
+  duration_ms: 0.312688
+  type: 'test'
+  ...
+# Subtest: the fish school up behind him, and leap where he leapt; when the mud comes they go
+ok 12 - the fish school up behind him, and leap where he leapt; when the mud comes they go
+  ---
+  duration_ms: 87.85626
+  type: 'test'
+  ...
+# Subtest: the leaf: a thumb left up on the glass never opens it over a leap; a second flick may; in the water it is folded
+ok 13 - the leaf: a thumb left up on the glass never opens it over a leap; a second flick may; in the water it is folded
+  ---
+  duration_ms: 26.537118
+  type: 'test'
+  ...
+# Subtest: the rows: every bad placement throws, in words
+ok 14 - the rows: every bad placement throws, in words
+  ---
+  duration_ms: 40.937759
+  type: 'test'
+  ...
+# Subtest: the level check: each toy is right on both settings; a way across that is only gray is not
+ok 15 - the level check: each toy is right on both settings; a way across that is only gray is not
+  ---
+  duration_ms: 43.445855
+  type: 'test'
+  ...
+# Subtest: the bots pass by swimming: a child, a kid and an expert do; with the skill off none crosses the gift
+ok 16 - the bots pass by swimming: a child, a kid and an expert do; with the skill off none crosses the gift
+  ---
+  duration_ms: 2654.212008
+  type: 'test'
+  ...
+# Subtest: the bots swim on ahead of the mud after a full leap has come down in it (it hung there steering for the leap's end: the join, 6-62)
+ok 17 - the bots swim on ahead of the mud after a full leap has come down in it (it hung there steering for the leap's end: the join, 6-62)
+  ---
+  duration_ms: 205.41726
+  type: 'test'
+  ...
+# Subtest: every picture of the water paints: no number in it is not a number (one that throws keeps the stage from starting)
+ok 18 - every picture of the water paints: no number in it is not a number (one that throws keeps the stage from starting)
+  ---
+  duration_ms: 61.602171
+  type: 'test'
+  ...
+# Subtest: the live game has none of it: no toy opens there, and a pool with no `feel` swims as it always has
+ok 19 - the live game has none of it: no toy opens there, and a pool with no `feel` swims as it always has
+  ---
+  duration_ms: 0.593055
+  type: 'test'
+  ...
+# Subtest: 6-60: a poor thumb is never stuck and never drowns in clear water
+ok 20 - 6-60: a poor thumb is never stuck and never drowns in clear water
+  ---
+  duration_ms: 1099.984905
+  type: 'test'
+  ...
+# Subtest: 6-62: a poor thumb is never stuck and never drowns in clear water
+ok 21 - 6-62: a poor thumb is never stuck and never drowns in clear water
+  ---
+  duration_ms: 487.763674
+  type: 'test'
+  ...
+# Subtest: 6-61: a poor thumb is never stuck and never drowns in clear water
+ok 22 - 6-61: a poor thumb is never stuck and never drowns in clear water
+  ---
+  duration_ms: 686.247944
+  type: 'test'
+  ...
+# Subtest: the rings and what comes up in them: in the view to their full height from the first ring on; a card keeps off, or is moved
+ok 23 - the rings and what comes up in them: in the view to their full height from the first ring on; a card keeps off, or is moved
+  ---
+  duration_ms: 358.451398
+  type: 'test'
+  ...
+# Subtest: put back on his root: his feet and the next gap are clear of any card, both shapes
+ok 24 - put back on his root: his feet and the next gap are clear of any card, both shapes
+  ---
+  duration_ms: 29.114374
+  type: 'test'
+  ...
+# Subtest: waiting on the bank for a light: the water it falls on is clear of any card, open or shut, and so are his feet, both shapes
+ok 25 - waiting on the bank for a light: the water it falls on is clear of any card, open or shut, and so are his feet, both shapes
+  ---
+  duration_ms: 95.74259
+  type: 'test'
+  ...
+# Subtest: it comes up THROUGH the root he stands on: that root shivers while it rings, no other does, and it is still again after
+ok 26 - it comes up THROUGH the root he stands on: that root shivers while it rings, no other does, and it is still again after
+  ---
+  duration_ms: 15.193526
+  type: 'test'
+  ...
+# Subtest: the order: rings for about a second (Easy half as long again), then up, hanging, down, and quiet: long enough to cross
+ok 27 - the order: rings for about a second (Easy half as long again), then up, hanging, down, and quiet: long enough to cross
+  ---
+  duration_ms: 231.579175
+  type: 'test'
+  ...
+# Subtest: nothing starts before he is near enough to see it on an upright phone, and it waits for him again when he has gone
+ok 28 - nothing starts before he is near enough to see it on an upright phone, and it waits for him again when he has gone
+  ---
+  duration_ms: 16.172401
+  type: 'test'
+  ...
+# Subtest: one mistake, one price: caught in the air over gray a heart and back on his root (Easy only back); on his feet a heart and he stays
+ok 29 - one mistake, one price: caught in the air over gray a heart and back on his root (Easy only back); on his feet a heart and he stays
+  ---
+  duration_ms: 50.534298
+  type: 'test'
+  ...
+# Subtest: under him: it rings where he stood, it does not follow his step, and a step aside as the rings begin is enough from anywhere on the root
+ok 30 - under him: it rings where he stood, it does not follow his step, and a step aside as the rings begin is enough from anywhere on the root
+  ---
+  duration_ms: 111.650432
+  type: 'test'
+  ...
+# Subtest: the rows: every bad row throws, in words; the toy is right on both settings
+ok 31 - the rows: every bad row throws, in words; the toy is right on both settings
+  ---
+  duration_ms: 157.359078
+  type: 'test'
+  ...
+# Subtest: its times: never out of the water without its rings, whatever the row says
+ok 32 - its times: never out of the water without its rings, whatever the row says
+  ---
+  duration_ms: 0.363847
+  type: 'test'
+  ...
+# Subtest: the bots reach the door hardly ever caught; with the skill off they are caught again and again
+ok 33 - the bots reach the door hardly ever caught; with the skill off they are caught again and again
+  ---
+  duration_ms: 82618.270551
+  type: 'test'
+  ...
+# Subtest: every picture paints, and the live game has none of it
+ok 34 - every picture paints, and the live game has none of it
+  ---
+  duration_ms: 7.168177
+  type: 'test'
+  ...
+# Subtest: he strolls: seen first, a beat behind, slower than a run, stopping where Pokey stops, never out of his stretch
+ok 35 - he strolls: seen first, a beat behind, slower than a run, stopping where Pokey stops, never out of his stretch
+  ---
+  duration_ms: 567.945094
+  type: 'test'
+  ...
+# Subtest: there is one of him: walking from one stretch to the next he is never seen in both
+ok 36 - there is one of him: walking from one stretch to the next he is never seen in both
+  ---
+  duration_ms: 66.223204
+  type: 'test'
+  ...
+# Subtest: dry bark: he may stand there for ever, the spear stopping under it
+ok 37 - dry bark: he may stand there for ever, the spear stopping under it
+  ---
+  duration_ms: 269.773575
+  type: 'test'
+  ...
+# Subtest: a wet root: rings first, for as long as the world says; where he stood; a step aside is enough from anywhere on it; one price
+ok 38 - a wet root: rings first, for as long as the world says; where he stood; a step aside is enough from anywhere on it; one price
+  ---
+  duration_ms: 233.081226
+  type: 'test'
+  ...
+# Subtest: mud: he stands at the empty end nearest, and over the mud nothing reaches Pokey
+ok 39 - mud: he stands at the empty end nearest, and over the mud nothing reaches Pokey
+  ---
+  duration_ms: 150.259752
+  type: 'test'
+  ...
+# Subtest: an inch short: hanging still it never has him, both settings, end to end; creeping on through the rings it does; the toes are drawn where the rule has them
+ok 40 - an inch short: hanging still it never has him, both settings, end to end; creeping on through the rings it does; the toes are drawn where the rule has them
+  ---
+  duration_ms: 162.826063
+  type: 'test'
+  ...
+# Subtest: no card on his face, nor on the rings or the spear: one put down keeps off them, one lying there is seen, both shapes of the phone
+ok 41 - no card on his face, nor on the rings or the spear: one put down keeps off them, one lying there is seen, both shapes of the phone
+  ---
+  duration_ms: 52.07647
+  type: 'test'
+  ...
+# Subtest: feed him: he goes and eats as long as the row says, burps, and only then pokes; put back at his flag, the fruit hangs there again
+ok 42 - feed him: he goes and eats as long as the row says, burps, and only then pokes; put back at his flag, the fruit hangs there again
+  ---
+  duration_ms: 113.33617
+  type: 'test'
+  ...
+# Subtest: cross: two in a row with 1.2 s between them, then a rest; never on Easy
+ok 43 - cross: two in a row with 1.2 s between them, then a rest; never on Easy
+  ---
+  duration_ms: 64.609094
+  type: 'test'
+  ...
+# Subtest: light: he never comes into it, wherever Pokey swims in it; he paces its edge
+ok 44 - light: he never comes into it, wherever Pokey swims in it; he paces its edge
+  ---
+  duration_ms: 32.901
+  type: 'test'
+  ...
+# Subtest: he prods somebody else, twice, and gives up and goes; a piece may move them
+ok 45 - he prods somebody else, twice, and gives up and goes; a piece may move them
+  ---
+  duration_ms: 44.219536
+  type: 'test'
+  ...
+# Subtest: the rows: every bad row throws, in words; the toy is right on both settings
+ok 46 - the rows: every bad row throws, in words; the toy is right on both settings
+  ---
+  duration_ms: 205.836594
+  type: 'test'
+  ...
+# Subtest: every picture paints, no frame makes a gradient, a filter or a clip, and the live game has none of it
+ok 47 - every picture paints, no frame makes a gradient, a filter or a clip, and the live game has none of it
+  ---
+  duration_ms: 0.871745
+  type: 'test'
+  ...
+# Subtest: lit gray is water to swim in, for as long as he likes; a fall into the dark is what gray always was
+ok 48 - lit gray is water to swim in, for as long as he likes; a fall into the dark is what gray always was
+  ---
+  duration_ms: 312.245598
+  type: 'test'
+  ...
+# Subtest: out of the light: rings, and a second to get back (Easy two); in time it costs nothing, a leap does not stop it, over it is the gray's price
+ok 49 - out of the light: rings, and a second to get back (Easy two); in time it costs nothing, a leap does not stop it, over it is the gray's price
+  ---
+  duration_ms: 116.462666
+  type: 'test'
+  ...
+# Subtest: a light that moves takes its water with it, slower than he swims; one that shuts goes from under him, after he has seen it go
+ok 50 - a light that moves takes its water with it, slower than he swims; one that shuts goes from under him, after he has seen it go
+  ---
+  duration_ms: 77.39723
+  type: 'test'
+  ...
+# Subtest: it never makes anything solid: the same platforms with the lights and without, and nothing in it holds him up
+ok 51 - it never makes anything solid: the same platforms with the lights and without, and nothing in it holds him up
+  ---
+  duration_ms: 61.56501
+  type: 'test'
+  ...
+# Subtest: clear water may meet gray he can swim in: he swims from one into the other, and it never has him at the join
+ok 52 - clear water may meet gray he can swim in: he swims from one into the other, and it never has him at the join
+  ---
+  duration_ms: 12.180594
+  type: 'test'
+  ...
+# Subtest: nothing comes up where it is lit, and what is up has nobody in the light; where it is dark it rings as ever; another piece may drive a light
+ok 53 - nothing comes up where it is lit, and what is up has nobody in the light; where it is dark it rings as ever; another piece may drive a light
+  ---
+  duration_ms: 51.509165
+  type: 'test'
+  ...
+# Subtest: the rows: every bad light throws, in words; the toy is right on both settings
+ok 54 - the rows: every bad light throws, in words; the toy is right on both settings
+  ---
+  duration_ms: 111.977991
+  type: 'test'
+  ...
+# Subtest: it draws with no gradient, filter or clip in a frame, and few pictures; every picture paints; the live game has none of it
+ok 55 - it draws with no gradient, filter or clip in a frame, and few pictures; every picture paints; the live game has none of it
+  ---
+  duration_ms: 20.9713
+  type: 'test'
+  ...
+# Subtest: the bots cross by the light, on both settings; with the skill off none does
+ok 56 - the bots cross by the light, on both settings; with the skill off none does
+  ---
+  duration_ms: 78671.053595
+  type: 'test'
+  ...
+1..56
+# tests 56
+# suites 0
+# pass 56
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 91626.667242

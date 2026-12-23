@@ -1,0 +1,48 @@
+2-1 child normal 1 shrine 357s water-lives 1 back 0 rescues 0 frames 10744 06fc006c3485a0aa
+2-2 child normal 1 shrine 328s water-lives 2 back 0 rescues 0 frames 9894 e266478df37a7e76
+2-4 child normal 1 shrine 345s water-lives 2 back 0 rescues 0 frames 10384 794146c63f19acbe
+2-5 child normal 1 stranded 925s water-lives 0 back 0 rescues 17 frames 27749 6b4b1bc64a57788f
+2-7 child normal 1 shrine 496s water-lives 10 back 0 rescues 0 frames 15105 51bf233416d5bfdd
+2-8 child normal 1 sealed door 207s water-lives 3 back 0 rescues 0 frames 6270 e4362cee93f3f393
+2-9 child normal 1 stranded 835s water-lives 0 back 0 rescues 14 frames 25063 bbc5701887163bbd
+3-2 child normal 1 shrine 224s water-lives 0 back 0 rescues 0 frames 6729 ad006da65b86782a
+3-3 child normal 1 shrine 300s water-lives 0 back 0 rescues 0 frames 8991 f99c6854aba0c95e
+3-4 child normal 1 shrine 276s water-lives 0 back 0 rescues 0 frames 8272 9b462fc0c5fcb59d
+3-5 child normal 1 shrine 498s water-lives 0 back 0 rescues 0 frames 14929 013db33da864d82e
+3-6 child normal 1 shrine 411s water-lives 0 back 0 rescues 0 frames 12315 75e291e62e136042
+3-7 child normal 1 shrine 276s water-lives 0 back 0 rescues 0 frames 8278 3045c76c9112538b
+3-8 child normal 1 shrine 923s water-lives 13 back 0 rescues 35 frames 27996 1f02f48bd414c83a
+3-9 child normal 1 time 1200s water-lives 0 back 0 rescues 0 frames 36001 850ec9d2cee68e9f
+4-2 child normal 1 shrine 391s water-lives 0 back 0 rescues 0 frames 12169 fa17d8e7482247e0
+4-3 child normal 1 shrine 312s water-lives 0 back 0 rescues 0 frames 9551 410c0e6a67e52b64
+4-4 child normal 1 shrine 178s water-lives 1 back 0 rescues 0 frames 5352 32fe6f16eb86c8b7
+4-6 child normal 1 shrine 275s water-lives 0 back 0 rescues 0 frames 8438 9ff07b54c9623393
+4-7 child normal 1 shrine 247s water-lives 0 back 0 rescues 0 frames 7594 9bc5a1400caa0017
+4-8 child normal 1 shrine 461s water-lives 0 back 0 rescues 7 frames 14032 b7ed71dc9566ad9f
+5-1 child normal 1 shrine 309s water-lives 0 back 0 rescues 0 frames 9268 0c3308c2fbb77c15
+5-2 child normal 1 shrine 286s water-lives 0 back 1 rescues 0 frames 8577 38d2ecfaac96dca0
+5-6 child normal 1 shrine 336s water-lives 0 back 0 rescues 0 frames 10087 7b39605d04af6676
+6-1 child normal 1 shrine 285s water-lives 0 back 0 rescues 0 frames 8537 95f472bf6480e406
+6-2 child normal 1 shrine 457s water-lives 0 back 0 rescues 0 frames 13701 3bd90870534ba382
+6-3 child normal 1 shrine 343s water-lives 1 back 0 rescues 0 frames 10298 f90ffa6880fd44ca
+6-6 child normal 1 shrine 283s water-lives 0 back 0 rescues 0 frames 8479 6d301acaeba1758e
+6-7 child normal 1 shrine 344s water-lives 0 back 0 rescues 0 frames 10317 03f3ef4667701261
+6-8 child normal 1 shrine 303s water-lives 2 back 0 rescues 0 frames 9122 fbb7d607316a3582
+7-1 child normal 1 shrine 377s water-lives 0 back 0 rescues 0 frames 11322 63c489d278047807
+7-3 child normal 1 shrine 390s water-lives 0 back 0 rescues 0 frames 11719 39df44f5c3fda961
+7-5 child normal 1 sealed door 324s water-lives 0 back 0 rescues 0 frames 9755 6d6b2b27dd1048a5
+7-6 child normal 1 shrine 356s water-lives 0 back 0 rescues 0 frames 10686 5efd7119fdee0ef8
+7-7 child normal 1 shrine 308s water-lives 0 back 0 rescues 0 frames 9244 64af1411c738d095
+7-9 child normal 1 sealed door 386s water-lives 0 back 0 rescues 0 frames 11683 8aee904b38b0c16b
+9-1 child normal 1 shrine 313s water-lives 0 back 0 rescues 0 frames 9443 2f97303b489a05ea
+9-3 child normal 1 shrine 316s water-lives 2 back 0 rescues 0 frames 9631 e6de1ec3e3d3aacc
+9-4 child normal 1 shrine 342s water-lives 0 back 0 rescues 0 frames 10300 aa3328d10f24a997
+9-5 child normal 1 shrine 276s water-lives 0 back 0 rescues 0 frames 8312 73b584f32630d887
+9-6 child normal 1 sealed door 329s water-lives 0 back 0 rescues 0 frames 10025 a11c2d2f834cd9ac
+9-8 child normal 1 sealed door 313s water-lives 0 back 0 rescues 0 frames 9467 a8a562ba64312b14
+9-9 child normal 1 sealed door 708s water-lives 0 back 0 rescues 3 frames 22159 7bb0cdaa649aeb78
+10-1 child normal 1 shrine 379s water-lives 1 back 0 rescues 0 frames 11481 5df38894be0ed1a9
+10-3 child normal 1 shrine 328s water-lives 0 back 0 rescues 0 frames 9873 bccba40eb1a2a7d3
+10-6 child normal 1 shrine 276s water-lives 0 back 0 rescues 0 frames 8332 0fcc9487333f525a
+10-7 child normal 1 sealed door 511s water-lives 0 back 0 rescues 0 frames 15802 b2fcbf709f44fc30
+10-9 child normal 1 sealed door 432s water-lives 0 back 0 rescues 0 frames 13220 7bd4c5930ecb7c0c
