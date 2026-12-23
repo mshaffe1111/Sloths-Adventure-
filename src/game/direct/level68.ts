@@ -22,7 +22,7 @@ import type { InkClimb, InkRoot } from '../stroke.ts';
 import type { ClawRootRow } from '../clawRoot.ts';
 import type { LianaRow } from '../barRows.ts';
 import type { TempoSpec } from '../tempo.ts';
-import { tideMoves, tideRests } from '../tide.ts';
+import { tideMoves } from '../tide.ts';
 import { DOT_LINES } from '../dotLinesData.ts';
 
 /** the level's lines by their dotLinesData id (the lead's words, 12-23: a change is a text edit in that one row) */
@@ -214,16 +214,17 @@ export function build68(s: Setting, to = 9): { layout: DirectLayout; marks: Mark
     // (he stands on the last branch: the sun, the gray goes clear from the top down and rises, all in one, over the branch and up to the steps; it carries him while he steers.
     //  Too early it is still gray under him: that costs a heart. Late costs nothing.
     //  His petals hang where the clear water comes to, over the branch: none of them asks him to let go early)
-    say(LAST.x0 - 40, LAST.up, LINES_68.sun, { on: tideMoves('gray', 0), unless: tideRests('gray', 0), band: undefined }); // (each of the last three goes when its moment has: the look back has no words over it)
-    say(60, CARRY.high, LINES_68.sleep, { on: tideRests('gray', 0), band: undefined });
+    say(LAST.x1 - 590, LAST.up, LINES_68.sun, { on: tideMoves('gray', 0), band: undefined });
+    // (as he swims for the steps, the water risen under him; the next one on the last step before the door)
+    say(800, CARRY.high, LINES_68.sleep, { on: tideMoves('gray', 0), band: [Y(CARRY.high + 40), Y(LAST.up + 25)] });
     for (const [x, up] of [[1480, 4050], [1180, 4100]] as const) petal(x, up, 0);
     beat('12 the ruins');
     // (out of the water he goes on the way he swam, up broad steps into the sun; the door stands before it. Sleep and she: said before the last floor, nobody speaks over the look back)
     const T = CARRY.high + 8;
     // (the lowest runs on under all the others, and each step begins over the one before: no gap to walk into, nothing to miss)
     root(20, 1060, T, 'shelf'); flag(960, T);
-    root(500, 712, T + 84, 'arch'); say(500, T + 84, LINES_68.she, { story: 'Pokey' }); petal(520, T + 168, 60);
-    root(320, 522, T + 168, 'arch');
+    root(500, 712, T + 84, 'arch'); petal(520, T + 168, 60);
+    root(320, 522, T + 168, 'arch'); say(0, T + 168, LINES_68.she, { story: 'Pokey' });
     root(40, 342, T + 212, 'shelf');
   }
 
