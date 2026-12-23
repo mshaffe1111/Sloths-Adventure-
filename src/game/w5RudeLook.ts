@@ -113,17 +113,39 @@ const cupInHand = (out: number) => (ctx: CanvasRenderingContext2D, o: RudeDraw):
 export const TEA_COLORS = { safe: '#e9dc9c', hot: '#ff9a14', safeBead: '#ece2a8', safeEdge: '#a59a58', hotBead: '#f5a01c', hotEdge: '#9a5a08' } as const;
 /** the tea: how far toward him it leaves the spout (px), over how much of its fall it straightens, and its width at the spout and at the floor */
 export const TEA = { bend: 18, over: 80, w0: 15, w1: 7 } as const;
-/** the earth in the flower's painted cup (50 px wide, its foot at 0, 2), over the tea painted there: dry and cracked, or wet (a small code-drawn touch) */
+/** what is in the flower's painted cup (50 px wide, its foot at 0, 2), over the tea painted there (a small code-drawn touch). Dry in one glance: the bare
+ *  inside of the china, pale dusty earth a hair below the rim, two dark cracks. After the first pour: full to the rim and shining */
 function cupEarth(c: CanvasRenderingContext2D, wet: boolean): void {
+  const mouth = () => { c.beginPath(); c.ellipse(-0.6, -23.2, 15.8, 4, 0, 0, Math.PI * 2); };
   c.save();
-  c.beginPath();
-  c.ellipse(-0.6, -23.2, 15, 3.4, 0, 0, Math.PI * 2);
-  c.fillStyle = wet ? '#5a3d2c' : '#b99b77';
+  c.lineCap = 'round';
+  c.lineJoin = 'round';
+  mouth();
+  c.fillStyle = wet ? '#8f4d22' : '#8f7f8c';
   c.fill();
+  c.save();
+  c.clip();
+  if (wet) {
+    // (light on it: one long shine at the back, one short in front)
+    c.strokeStyle = 'rgba(255,240,214,.92)';
+    for (const [x0, x1, y, w] of [[-10, 1, -24.9, 1.5], [7, 10.5, -22.3, 1.2]]) { c.lineWidth = w; c.beginPath(); c.moveTo(x0, y + 0.5); c.quadraticCurveTo((x0 + x1) / 2, y - 0.5, x1, y + 0.1); c.stroke(); }
+  } else {
+    c.beginPath();
+    c.ellipse(-0.6, -22, 15.6, 3.9, 0, 0, Math.PI * 2);
+    c.fillStyle = '#dfc08a';
+    c.fill();
+    c.lineWidth = 1.9;
+    c.strokeStyle = '#3f2a1c';
+    c.beginPath();
+    c.moveTo(-10.5, -25.4); c.lineTo(-8, -22.6); c.lineTo(-10, -19.4);
+    c.moveTo(8.5, -25.4); c.lineTo(6.2, -22.4); c.lineTo(8.6, -19.2);
+    c.stroke();
+  }
+  c.restore();
+  mouth();
   c.lineWidth = 1;
-  c.strokeStyle = wet ? '#3a2619' : '#7d6046';
+  c.strokeStyle = '#4a3226';
   c.stroke();
-  if (!wet) { c.beginPath(); c.moveTo(-12, -23.6); c.lineTo(-7, -22.4); c.lineTo(-4, -24.6); c.moveTo(-7, -22.4); c.lineTo(-6, -20.6); c.moveTo(4, -24.8); c.lineTo(7, -22.6); c.lineTo(12, -23.4); c.moveTo(7, -22.6); c.lineTo(6, -20.8); c.stroke(); }
   c.restore();
 }
 /** STAND-INS: each from art already in the game, named; the bottom middle at (0, 0), facing left */
