@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8. Rewritten Wed 12-23, 7:12 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8. Wed 12-23, 8:31 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 The lead's branch is `claude/practical-hopper-ddpvwh` (this session can push only there). Helpers read RULES.md, the cards and the methods from
@@ -73,11 +73,20 @@ has gone through it at phone size, start to finish, both shapes, AND Matt has se
   5-5 IS HELD: the painted mossy bank reads as ground over five killing gaps (found by the lead's eye, every check passed it). Cause named: w5GapMist.ts measures from deep earth, never a thin bough. ENG-LIGHT cures it there by 10:30 (touches 5-1 to 5-4 live: pairs first).
   ENG-W5D builds the missing check (a painted edge that looks like a floor over a killing gap), list for 5-5 to 5-9 by noon.
   The lead plays 5-7 (join) and 5-8 + 4-9 (84b487c76) now. World 6: ENG-W6A job 4 light clears gray in at d7b9fd92e, bots next.
+- **8:31 AM, newer than every line above.** JOIN TIP 59bb735ce42afad97dccce7e5e200747684878f2: 5-7 (dfc130951), 5-8 (5e2931f05), 4-9's petals (84b487c76), leap line, Dot's view; locks 3,264 builds 0 errors each, only the named level moved (REPORTED);
+  suite on a99f7d30b 1,024 of 1,095, three red files, each cured on the tip (REPORTED). PLAYED BY THE LEAD, both shapes, to the door, 0 hearts, sheets read (CHECKED): 5-7 165 s (on c0f8c3eef), 5-8 247 s, 4-9 201 s.
+  STILL TO COME by 11:30, engine first: ENG-LIGHT (painted bank over gaps, by 10:15), ENG-W5T (Dot's card never over Pokey, by 10:45), ENG-STEPFOOT (the view leads on a cart, by 10:45), REL-51's strips, then its zoom cure (by 11:00), ENG-W5D's toy;
+  then 5-5, 5-6, 5-9, a newer 5-7. An engine piece not in by 11:15 waits for the next release, EXCEPT ENG-LIGHT's painted bank: 5-5 and 5-6 do not ship without it.
+  FALSE GROUND (ENG-W5D 413700e0d, floorsee --false): 5-5 red at 6 gaps sideways, 1 upright; it read 0 red on 5-6 where a stranger's cold play fell for it twice (x 11,290 to 11,570; 17,290 to 17,750), so its bar is being made stricter.
+  FLOORSEE'S "0 RED" ON WORLD 5 IS UNPROVEN: it read each place in the level's START light, not the light there. Tool cured, 5-1 to 5-9 being read again. This covers what PR #97 said of 5-1 to 5-4.
+  5-6 COLD READ (DIRECT-58 cac099f1d): six finds, all real, each with an owner. DIRECT-56 b50ac1b4c: forest, clearing, dusk in; "Sorry!" seen in 4 of 4 plays; its new sheets NOT pushed yet, asked. 5-9 look ACCEPTED (5af95eb9e), merges the join.
+  SPEED, one cause upright (REL-51): while the view zooms, every soft light is painted anew each frame. First cure 5-4 1.36 to 1.07, 5-9 1.24 to 1.00, 5-8 1.23 to 1.18 (REPORTED, not proven: no lock, tests or drawcheck). 5-7 1.31 still, its great tree next.
+  WORLD 6 WATER (t-eng-w6a 597d0d914): rings ACCEPTED, light clears gray ACCEPTED by eye but its box shape (earth cut by the lamp) goes back; lock and tests running.
 
 ## Lanes (all on Opus 5.6; all running from 6:26 AM 12-23 but the resting ones)
 DIRECT-55 session_01FhBbYMTA8EL4Qp4ya7AH7K | DIRECT-56 session_01FhBbYKFw9T7FoCtTwYtyMt | DIRECT-57 session_01FhBbYNQ57hHgAAczi5PGfS | DIRECT-58 session_01FhBbYM5cpzCauXkxtV3aSX |
 DIRECT-59 session_01FhBbYNLyLZzW9642tPiDG8 | ENG-LIGHT session_01FhBbYNWETZhoKvYo8WhYSz (code a2fcb26fc) | ENG-W5D session_01FhBbYN5E3qL8hAgHtpMXJk | ENG-W5JOIN session_01FhBbYKMaiB9cyUX73xcqaf |
-REL-51 session_01FhBbYP7uJg1vyVtaQQLg1w | REL-52 session_01FhBbYNkzDVWVCfHCwa76yD (waits for Matt's line) | ENG-W6A session_01FhBbYKgYEvETc1MMjMgmgv | resting: ENG-W5E session_01FhBbYNm2hMdC3ukXFvWg9s, ENG-SPIREFOOT session_01FhBbYMSTTVcW5aD5rKzJ3f, ENG-LAIRDRAW session_01FhBbYN2yci2JT6oPfummaC, ENG-STEPFOOT session_01FhBbYNLr9hCrjvymVezNSJ, ART-W5C session_01FhBbYMvA6MKTGtSy2XAWj8.
+REL-51 session_01FhBbYP7uJg1vyVtaQQLg1w | REL-52 session_01FhBbYNkzDVWVCfHCwa76yD (waits for Matt's line) | ENG-W6A session_01FhBbYKgYEvETc1MMjMgmgv | ENG-BOTS2 session_01FhBbYKV1CuNMchJiHNsqq3 | ENG-W5T session_01FhBbYNPXPHK3rPFZSTBsJV | ENG-STEPFOOT session_01FhBbYNLr9hCrjvymVezNSJ | resting: ENG-W5E session_01FhBbYNm2hMdC3ukXFvWg9s, ENG-SPIREFOOT session_01FhBbYMSTTVcW5aD5rKzJ3f, ENG-LAIRDRAW session_01FhBbYN2yci2JT6oPfummaC, ART-W5C session_01FhBbYMvA6MKTGtSy2XAWj8.
 A FRAME FIGURE COUNTS ONLY from pairwalk.mjs of e3d276853 (each side in its own browser), with the gaps BETWEEN frames read too. No phone was timed.
 
 ## Matt's rulings (standing)
