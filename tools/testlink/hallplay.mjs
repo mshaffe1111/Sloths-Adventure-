@@ -79,7 +79,7 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].map(async ([n,
         if (m.c === null || m.stair) {
           // out by the door (into the next hall, where there is one), or up the stair
           await push(m.stair || m.out); await page.waitForTimeout(300);
-          if ((await st()).met >= 0) { await until((q) => q.x > 200, 9, 'to the guards'); await shot('1-guards'); await until((q) => q.met > 0.6, 9, 'their moss'); await shot('1-moss'); await until((q) => q.x > 780, 9, 'the door'); await shot('1-the-door'); await page.waitForTimeout(700); await shot('1-they-come'); } await shot(`5-h${m.hall}-${m.stair ? 'stair' : 'out'}`);
+          if ((await st()).met >= 0) { await until((q) => q.x > 200, 9, 'to the guards'); await page.waitForTimeout(150); await shot('1-guards'); await until((q) => q.met > 0.6, 9, 'their moss'); await shot('1-moss'); await until((q) => q.x > 780, 9, 'the door'); await shot('1-the-door'); await page.waitForTimeout(700); await shot('1-they-come'); } await shot(`5-h${m.hall}-${m.stair ? 'stair' : 'out'}`);
           await until((q) => q.over || q.hall !== m.hall || q.brow || (m.stair && q.g === 0), 16, m.stair ? 'up the stair' : 'out'); await off();
           const q = await st(); if (q.hall !== m.hall || q.brow) { if (q.blinks) throw new Error(`he blinks as he comes into hall ${q.hall + 1}`); at.push(q.t.toFixed(0)); await page.waitForTimeout(520); await shot(q.brow ? '0-brow-in' : `0-h${q.hall}-in`); } else if (m.stair) { await page.waitForTimeout(300); await shot(`5-h${m.hall}-up`); }
           continue;

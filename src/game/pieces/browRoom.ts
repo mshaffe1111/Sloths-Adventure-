@@ -4,10 +4,11 @@
  */
 import type { PieceHost } from '../stagePiece.types.ts';
 import type { Platform } from '../types.ts';
+import { HUD_BAND } from '../cameraFollow.ts';
 import { sound } from '../audio.ts';
 import { drawSentry } from '../hallArt.ts';
-import { BROW, breathOf, END, FACE, FLOOR, levelAt, newBrow, PARTS, slopeOf, stepBrow, surface, topOf, type BrowEvent, type BrowLaid, type BrowRun } from '../brow.ts';
-import { drawBrow, drawBrowWalls, drawGood, newBrowLook, petalOver, type BrowLook } from '../browArt.ts';
+import { BROW, breathOf, END, FACE, FLOOR, LEDGE, levelAt, newBrow, PARTS, slopeOf, stepBrow, surface, topOf, type BrowEvent, type BrowLaid, type BrowRun } from '../brow.ts';
+import { drawBrow, drawBrowWalls, drawLedge, drawWords, newBrowLook, petalOver, type BrowLook } from '../browArt.ts';
 
 export class BrowRoom {
   run: BrowRun;
@@ -20,8 +21,33 @@ export class BrowRoom {
 
   constructor(readonly at: BrowLaid) { this.run = newBrow(false); }
 
+  /** before the first hand: he comes in on the ledge, the three behind him; how long all four have been on the face, and he alone (s). null: it has begun */
+  private coming: { all: number; alone: number } | null = { all: 0, alone: 0 };
+  /** the ledge: how far it has drawn back (0..1) */
+  private ledge = 0;
+
   /** he comes in at x (from the face's middle), the three behind him */
-  enter(easy: boolean, x: number) { this.run = newBrow(easy, x); this.look = newBrowLook(); this.petal = { t: 0, got: 0, n: -1 }; }
+  enter(easy: boolean, x: number) {
+    this.run = newBrow(easy, x); this.look = newBrowLook(); this.petal = { t: 0, got: 0, n: -1 };
+    this.run.three.forEach((q, i) => { q.x = Math.min(x, -BROW.half) - 34 * (i + 1); });
+    this.coming = { all: 0, alone: 0 }; this.ledge = 0;
+  }
+  private begins(dt: number, host: PieceHost, x: number, on: boolean): boolean {
+    const w = this.coming, s = this.run, l = host.platforms.find((q) => q.id === this.at.ledge);
+    if (w) {
+      s.log.push([(s.t += dt), x]);
+      while (s.log.length > 1 && s.log[1][0] <= s.t - BROW.lag) s.log.shift();
+      s.three.forEach((q, i) => { const m = s.log[0][1] - BROW.gap * (i + 1) - q.x; q.goes = m > 3; if (q.goes) q.x += Math.min(BROW.march * dt, m); });
+      const his = on && x > -BROW.edge;
+      w.all = his && s.three.every((q) => q.x > -BROW.half + 6) ? w.all + dt : 0; w.alone = his ? w.alone + dt : 0;
+      if (w.all < LEDGE.all && w.alone < LEDGE.alone) return false;
+      const three = s.three;
+      this.run = newBrow(s.easy, x); this.run.three = three; this.coming = null;
+    }
+    // (it draws back once nobody is on it)
+    if (this.ledge < 1 && this.run.three.every((q) => q.x > -BROW.half + 4)) { this.ledge = Math.min(1, this.ledge + dt * 2.5); if (l) l.broken = true; }
+    return true;
+  }
 
   /** the face under his feet, and he with it */
   private carry(host: PieceHost, on: boolean) {
@@ -30,27 +56,31 @@ export class BrowRoom {
     if (!f) return;
     f.y = this.at.y + surface(this.run, Math.max(-BROW.half, Math.min(BROW.half, p.x - this.at.x)));
     // (coming down on it, or as it slides back up under a hop of his, he is on it, never in it)
-    if (on || p.y > f.y) { p.y = f.y; if (p.vy < 0) p.vy = 0; }
+    if (on || (p.y > f.y && !this.coming)) { p.y = f.y; if (p.vy < 0) p.vy = 0; }
   }
 
   step(dt: number, host: PieceHost) {
-    const p = host.player, s = this.run, on = p.grounded && host.standingOnId === this.at.plat, x = p.x - this.at.x, slope = slopeOf(s, dt);
-    for (const what of stepBrow(s, dt, x, !p.grounded)) this.heard(what, host);
-    if (on) p.x += slope * dt;
+    const p = host.player, on = p.grounded && host.standingOnId === this.at.plat, x = p.x - this.at.x, slope = slopeOf(this.run, dt);
+    if (this.begins(dt, host, x, on)) {
+      for (const what of stepBrow(this.run, dt, x, !p.grounded, Math.abs(p.vx) > 20)) this.heard(what, host);
+      if (on) p.x += slope * dt;
+    }
     this.carry(host, on);
     this.float(dt, host);
     // the view goes down with the face, the hall in its middle, and at the end it goes back till he is seen whole
-    const whole = s.done > END.back[0], up = host.view.h > host.view.w, y0 = this.at.y + topOf(s);
-    host.frame({ x0: this.at.x - FACE.hall / 2 - 30, x1: this.at.x + FACE.hall / 2 + 30, y0: y0 - (whole ? 235 : 215), y1: whole ? this.at.y + FLOOR + 30 : y0 + 330, foot: up ? (whole ? 0.82 : 0.68) : 0.98, still: 'both' });
+    const s = this.run, whole = s.done > END.back[0], up = host.view.h > host.view.w, y0 = this.at.y + topOf(s);
+    const v = host.view, top = y0 - (whole ? 235 : 215), y1 = whole ? this.at.y + FLOOR + 30 : y0 + 330;
+    // (upright it stands right under the HUD, as the halls do: what is free is below, where the parts come from and he grows. At the end he sits in the middle of the picture)
+    host.frame({ x0: this.at.x - FACE.hall / 2 - 30, x1: this.at.x + FACE.hall / 2 + 30, y0: top, y1, foot: Math.min(0.98, !up ? 0.98 : whole ? 0.5 + (y1 - top) / 2 / v.h : (y1 - top + HUD_BAND.port / v.zoom) / v.h), still: 'both' });
     if (s.done) host.show();
   }
   places(host: PieceHost) {
     const p = host.player, x = p.x - this.at.x;
-    if (Math.abs(x) > BROW.edge) { p.x = this.at.x + Math.sign(x) * BROW.edge; p.vx = 0; }
+    if (this.coming ? x > BROW.edge : Math.abs(x) > BROW.edge) { p.x = this.at.x + Math.sign(x) * BROW.edge; p.vx = 0; }
     this.carry(host, p.grounded && host.standingOnId === this.at.plat);
   }
-  /** the picture is his from the last part on: no thumb moves him, there is nothing to do but look */
-  holdsHim(): boolean { return this.run.done > END.back[0]; }
+  /** from the last part till his eyes are open no thumb moves him; then it is free again */
+  holdsHim(): boolean { return this.run.done > END.back[0] && this.run.done < END.eyes[1]; }
   ends(): boolean { return this.run.done > END.over; }
 
   private heard(what: BrowEvent, host: PieceHost) {
@@ -59,13 +89,14 @@ export class BrowRoom {
     else if (what === 'shoves') sound.playPuzzle('lift');
     // (each a note lower)
     else if (what === 'place') { this.look.fell[this.run.n - 1] = this.run.t; sound.playRock(); sound.playRoadStep(-2 * this.run.n); }
+    else if (what === 'step') sound.playStep();
     else if (what === 'slides') sound.playRockWarn();
   }
   /** it hangs over the right spot: at the first part, on Easy at every one */
   private float(dt: number, host: PieceHost) {
     const s = this.run, q = this.petal, p = host.player;
     if (q.got) { q.got += dt; if (q.got > 0.5) q.got = 0; return; }
-    if (!s.part || s.done || (s.n > 0 && !s.easy) || s.part.t > breathOf(s) + 4 || q.n === s.n) return;
+    if (this.coming || !s.part || s.done || (s.n > 0 && !s.easy) || s.part.t > breathOf(s) + 4 || q.n === s.n) return;
     q.t += dt;
     const x = petalOver(s, levelAt);
     if (Math.abs(x - (p.x - this.at.x)) < 27 && Math.abs(this.at.y + surface(s, x) - 122 - (p.y - 42)) < 50) { q.got = 0.01; q.n = s.n; this.caught++; sound.playFlowerPickup(this.caught); this.log.push({ t: host.t, what: 'petal' }); }
@@ -83,13 +114,14 @@ export class BrowRoom {
     c.save();
     c.translate(this.at.x, this.at.y);
     drawBrow(c, s, this.look, his);
+    drawLedge(c, this.ledge);
     drawBrowWalls(c);
     s.three.forEach((q, i) => drawSentry(c, {
-      i, x: q.x, f: his < q.x ? -1 : 1, wait: 0, goes: q.goes, look: s.back > 0.7 ? 1 : s.back > 0 ? 2 : 0, lookT: 0, round: 0,
+      i, x: q.x, f: s.done || !this.coming ? (his < q.x ? -1 : 1) : 1, wait: 0, goes: q.goes, look: s.back > 0.7 ? 1 : s.back > 0 ? 2 : 0, lookT: 0, round: 0,
       // (the moss goes up a second time, and stays up)
       moss: s.done > END.moss + i * 0.12 ? 0.9 - Math.min(0.45, s.done - END.moss - i * 0.12) : 0,
     }, surface(s, q.x), s.t));
-    drawGood(c, s);
+    drawWords(c, s);
     c.restore();
   }
 }

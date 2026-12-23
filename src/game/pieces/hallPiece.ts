@@ -6,6 +6,7 @@
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import type { Platform } from '../types.ts';
 import { BrowRoom } from './browRoom.ts';
+import { HUD_BAND } from '../cameraFollow.ts';
 import { sound } from '../audio.ts';
 import { atTheDoor, HALL, headroom, hisWay, left, newHall, rideEnds, stepHall, wayAt, wide, type HallEvent, type HallLaid, type HallRun } from '../hall.ts';
 import { drawHall, drawPetal, drawSentry, type Petal } from '../hallArt.ts';
@@ -16,7 +17,7 @@ const DOOR = { dark: 0.28, still: 0.12, light: 0.35 }, UP = { dark: 0.35, still:
 /** a petal: this high over the piece (a hop), across it in this long, this far to each side of its middle; caught this near his middle (px, s) */
 export const HALL_PETAL = { up: 134, across: 1.9, side: 62, near: [27, 50], his: 42 } as const;
 /** the view holds the hall whole from here on (px outside its doors), and this much air over its top floor */
-const NEAR = 150, OVER = 150, SIDE = 30;
+const NEAR = 150, OVER = 150, SIDE = 24, HOP = 190;
 /** through a hole he is let fall this far (px); sideways, at rest this long, the view draws back for this long (s) */
 const FELL = 130, CALM = 0.15, LOOK = 1.9;
 
@@ -125,15 +126,15 @@ export class HallPiece implements StagePiece {
     if (!w.through && w.t >= T.dark) {
       w.through = true;
       if (w.kind === 'door' && this.now === this.rows.length - 1) {
-        // (into the last room: on the great face, near its middle, looking at the wall where the first hand will come)
+        // (into the last room: on the ledge before the great face, the three behind him)
         const b = this.brow!.at;
-        host.setBack(b.x, b.y);
-        host.respawnAt(b.x, b.y);
+        host.setBack(b.x - 285, b.y);
+        host.respawnAt(b.x - 285, b.y);
         p.invincibleTimer = 0;
         p.facing = 1;
         this.petals = [];
         this.inBrow = true;
-        this.brow!.enter(host.easy, 0);
+        this.brow!.enter(host.easy, -285);
       } else if (w.kind === 'door') {
         const k = this.now + 1, n = this.laid[k], d = n.in[0], in0 = d < 0 ? 0 : wide(n), at = in0 - d * (n.big ? 56 : HALL.ledge + HALL.piece / 2 + 34);
         host.setBack(n.x + at, n.y + n.in[1] * HALL.floor);
@@ -177,7 +178,15 @@ export class HallPiece implements StagePiece {
     if (s.ride) this.calm = 0;
     if (near && still && this.calm < CALM && (this.calm += dt) >= CALM) this.back = LOOK;
     if (near && !this.came) { this.came = true; this.back = LOOK + 0.7; }
-    if (near && (this.back > 0 || host.view.h > host.view.w)) host.frame({ x0: Math.min(r.x - SIDE, p.x - 60), x1: Math.max(r.x + wide(r) + SIDE, p.x + 60), y0: r.y - OVER, y1: r.y + (r.floors - 1) * HALL.floor + HALL.thick + 16, foot: host.view.h > 1.95 * host.view.w ? 0.7 : r.floors > 3 ? 0.82 : 0.76, still: true });
+    if (near && (this.back > 0 || host.view.h > host.view.w)) {
+      // (upright it fills the width from wall to wall and stands right under the HUD; what is free is below it, for his thumbs and for what belongs there: the lead, 6:18 PM.
+      //  Out in a passage the picture takes him in too)
+      const v = host.view, up = v.h > v.w, side = up ? SIDE : -30, W = wide(r), y1 = (r.floors - 1) * HALL.floor + HALL.thick + 16;
+      host.frame({
+        x0: x < 0 ? p.x - 60 : r.x + side, x1: x > W ? p.x + 60 : r.x + W - side, y0: r.y - OVER, y1: r.y + y1,
+        foot: Math.min(0.9, (y1 + HOP + HUD_BAND.port / v.zoom) / v.h), still: true,
+      });
+    }
   }
 
   /** a piece goes with him at its very end: he is brought in from there, never at once */
@@ -205,7 +214,7 @@ export class HallPiece implements StagePiece {
 
   private heard(what: HallEvent, hall: number, host: PieceHost) {
     this.log.push({ t: host.t, hall, what });
-    if (what === 'moss') sound.playStoneHears();
+    if (what === 'moss' || what === 'early') sound.playStoneHears();
     else if (what === 'on') sound.playStoneHears();
     else if (what === 'goes' || what === 'legs') sound.playPuzzle('lift');
     else if (what === 'holds' || what === 'top') sound.playRock();

@@ -23,7 +23,7 @@ interface Kept { when: string; hall: string; lines: string[] }
 interface Inside { player: PlayerState; pieces: Array<{ kind: string }>; gameTime: number }
 const KEY = 'hall-toy-plays';
 const load = (): Kept[] => { try { return JSON.parse(localStorage.getItem(KEY) ?? '[]') as Kept[]; } catch { return []; } };
-const SAY: Record<string, string> = { shoves: 'a part slides in', place: 'IN ITS PLACE', slides: 'TIPPED OVER', whole: 'WHOLE', goes: 'it goes down', legs: 'it stands up on its fingers', holds: 'a hand, and it stays', misses: 'no hand: they look down', looks: 'they look at him', home: 'back up', top: 'up, and it lies there', stuck: "it can't go", petal: 'a petal', door: 'THROUGH THE DOOR', stair: 'up the stair', moss: 'their moss goes up', missed: 'he fell through and is back beside them' };
+const SAY: Record<string, string> = { shoves: 'a part slides in', place: 'IN ITS PLACE', slides: 'TIPPED OVER', whole: 'WHOLE', goes: 'it goes down', legs: 'it stands up on its fingers', holds: 'a hand, and it stays', misses: 'no hand: they look down', looks: 'they look at him', home: 'back up', top: 'up, and it lies there', stuck: "it can't go", petal: 'a petal', door: 'THROUGH THE DOOR', stair: 'up the stair', early: 'one lifts his moss too early', moss: 'their moss goes up', missed: 'he fell through and is back beside them' };
 
 /** for the touch player (tools/testlink/hallplay.mjs): the piece that is next (its column; null: out), where its middle is, and whether it lies still till he hops */
 function next(this: { engine(): unknown }) {

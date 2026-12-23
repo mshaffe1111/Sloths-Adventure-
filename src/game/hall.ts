@@ -88,7 +88,7 @@ export interface Sentry { i: number; x: number; f: -1 | 1; /** he does not start
 export type RideKind = 'down' | 'back' | 'up' | 'stuck';
 export interface Would { kind: RideKind; ps: Piece[]; hs: Array<[boolean, boolean]> }
 export interface Ride extends Would { q: Piece; ph: 'down' | 'feel' | 'home' | 'up' | 'stuck'; t: number; v: number; /** what its legs stand on (y) */ base: number }
-export interface HallRun { t: number; /** the floor they are on */ g: number; pieces: Piece[]; three: Sentry[]; ride: Ride | null; /** where he was */ log: Array<[number, number]>; rides: Array<{ c: number; kind: RideKind }>; /** the column of the piece he comes in over, while it waits for him; and he has been on it */ first: number | null; was: boolean; /** the places he was in, ride by ride, and how often he chose wrong in each */ places: string[]; wrong: Record<string, number>; /** rides left to the door from here */ left: number; /** how long somebody has had no room (s) */ short: number; /** the guard: 0 till he has passed them, then how long ago (s); Infinity: they are with him */ met: number; /** the column of the piece that stirs, and since when (s) */ stirs: number | null; stirT: number }
+export interface HallRun { t: number; /** the floor they are on */ g: number; pieces: Piece[]; three: Sentry[]; ride: Ride | null; /** where he was */ log: Array<[number, number]>; rides: Array<{ c: number; kind: RideKind }>; /** the column of the piece he comes in over, while it waits for him; and he has been on it */ first: number | null; was: boolean; /** the places he was in, ride by ride, and how often he chose wrong in each */ places: string[]; wrong: Record<string, number>; /** rides left to the door from here */ left: number; /** how long he has stood on a piece (s) */ short: number; /** the guard: 0 till he has passed them, then how long ago (s); Infinity: they are with him */ met: number; /** the middle one lifts his moss too early, alone: since when (s); 0: not yet */ early: number; /** the column of the piece that stirs, and since when (s) */ stirs: number | null; stirT: number }
 
 export const wide = (r: HallRow): number => r.cols.length * (PW + LW) + LW;
 export const left = (k: number): number => LW + k * (PW + LW);
@@ -185,14 +185,14 @@ export function newHall(r: HallRow, heX: number, atDoor = false): HallRun {
   // (coming in never counts as the four standing on it: the lead, 4:46 PM. The piece inside the door he comes in by goes only once he has stepped off it again, or hopped)
   const c = d < 0 ? 0 : r.cols.length - 1, first = r.cols[c].includes(r.in[1]) ? c : null;
   return {
-    t: 0, g: r.in[1], ride: null, log: [], rides: [], first, was: false, places: [], wrong: {}, left: 0, short: 0, met: r.guard ? 0 : Infinity, stirs: null, stirT: 0,
+    t: 0, g: r.in[1], ride: null, log: [], rides: [], first, was: false, places: [], wrong: {}, left: 0, short: 0, met: r.guard ? 0 : Infinity, early: 0, stirs: null, stirT: 0,
     pieces: r.cols.flatMap((a, c) => a.map((g): Piece => ({ id: id++, c, g, y: 0, n: 0, t: 0, armed: true, hold: null, glow: 9, reach: 0, grab: [0, 0], up: [0, 0, 0, 0], legs: [0, 0, 0, 0], stir: 0 }))),
     // (at his heels, one behind the other on the side of the door they came in by)
     three: [0, 1, 2].map((i): Sentry => ({ i, x: g ? g[i] : atDoor ? (d < 0 ? 0 : wide(r)) + d * (26 + i * 34) : heX + d * (58 + i * 34), f: (g ? d : -d) as -1 | 1, wait: 0.1 + i * 0.17, moss: 0, goes: false, look: 0, lookT: 0, round: 0 })),
   };
 }
 export interface HallIn { x: number; /** his feet are on the floor the hall has them on */ stands: boolean; /** a thumb moves him */ moves: boolean; /** he has just left the ground by a hop */ hops: boolean; easy?: boolean }
-export type HallEvent = 'moss' | 'in line' | 'on' | 'goes' | 'lands' | 'holds' | 'misses' | 'looks' | 'home' | 'legs' | 'top' | 'stuck';
+export type HallEvent = 'early' | 'moss' | 'in line' | 'on' | 'goes' | 'lands' | 'holds' | 'misses' | 'looks' | 'home' | 'legs' | 'top' | 'stuck';
 const near = (v: number, to: number, by: number): number => v + Math.sign(to - v) * Math.min(by, Math.abs(to - v));
 
 /** one step; `keep` is where he is kept on a piece that rides (its ends, for the runner to hold him between), or null */
@@ -256,20 +256,33 @@ export const rideEnds = (s: HallRun): [number, number] | null => (s.ride ? [left
 /** hall 1: he is past them; a moment; three mosses go up; and they fall in behind him */
 function guard(r: HallRow, s: HallRun, dt: number, i: HallIn, out: HallEvent[]) {
   const d = r.in[0], past = Math.max(...r.guard!.map((x) => -d * x)) + 70, was = s.met;
+  // (the joke of the three begins here: he comes near, and the middle one lifts his moss, too early and alone. The other two look at him. Down again, as if nothing had been)
+  const [, he] = s.three, gone = s.early;
+  if (gone > 0 || -d * i.x > Math.min(...r.guard!.map((x) => -d * x)) - GUARD.near) s.early += dt;
+  if (!gone && s.early) { he.moss = GUARD.lifts; out.push('early'); }
+  if (!was) for (const q of s.three) if (q !== he) q.f = s.early > 0.25 && s.early < GUARD.stare ? (he.x < q.x ? -1 : 1) : d;
   if (was > 0 || -d * i.x > past) s.met += dt;
-  if (was <= GUARD.moss && s.met > GUARD.moss) { for (const q of s.three) { q.moss = GUARD.lifts; q.f = -d as -1 | 1; } out.push('moss'); }
+  if (was <= GUARD.moss && s.met > GUARD.moss) { for (const q of s.three) { if (q !== he) q.moss = GUARD.lifts; q.f = -d as -1 | 1; } out.push('moss'); }
+  // (and now that all three should, he is late)
+  if (was <= GUARD.moss + GUARD.late && s.met > GUARD.moss + GUARD.late) he.moss = GUARD.lifts;
   if (s.met > GUARD.go) { s.met = Infinity; s.log = [[s.t, i.x]]; out.push('in line'); }
 }
-export const GUARD = { moss: 0.45, lifts: 0.9, go: 1.15 } as const;
+export const GUARD = { near: 130, stare: 1.5, late: 0.35, moss: 0.45, lifts: 0.9, go: 1.15 } as const;
 /** how many of the four are at the way out */
 export const atTheDoor = (r: HallRow, s: HallRun, x: number): number => { const near = (v: number) => (r.out[0] < 0 ? v < 260 : v > wide(r) - 260); return [x, ...(s.met < Infinity ? [] : s.three.map((q) => q.x))].filter(near).length; };
 /** those with no room behind him on the piece he stands on go round to his other side */
 function goRound(r: HallRow, s: HallRun, dt: number, i: HallIn) {
-  const pk = !i.moves && i.stands && !s.ride ? hisPiece(r, s, i.x) : null, off = pk ? s.three.filter((q) => colAt(r, q.x) !== pk.c) : [];
-  if (!pk || !off.length) { s.short = 0; if (!pk) for (const q of s.three) q.round = 0; }
-  else if (off.some((q) => q.wait > 0 || q.round) || s.three.some((q) => Math.abs(q.x - i.x) > 4 * HALL.gap)) s.short = 0;
-  else if ((s.short += dt) > HALL.round) for (const q of off) q.round = q.x < i.x ? 1 : -1;
-  if (!pk) return;
+  const pk = !i.moves && i.stands && !s.ride ? hisPiece(r, s, i.x) : null;
+  if (!pk) { s.short = 0; for (const q of s.three) q.round = 0; return; }
+  // (counted from when HE stands, not from when they have come: hall 4's long way took 4.3 s. Only those go for whom there is no room, and never over a hole)
+  if ((s.short += dt) > HALL.round) {
+    const run = String(walkRun(r, s.pieces, s.g, i.x));
+    for (const side of [-1, 1] as const) {
+      const room = side < 0 ? i.x - left(pk.c) : left(pk.c) + PW - i.x, fit = room - 13 >= HALL.tight * 3 ? 3 : Math.max(0, Math.floor((room - 1) / HALL.gap));
+      s.three.filter((q) => !(q.wait > 0) && !q.round && side * (q.x - i.x) > 0).sort((a, b) => side * (a.x - b.x))
+        .forEach((q, k) => { if (k >= fit && colAt(r, q.x) !== pk.c && String(walkRun(r, s.pieces, s.g, q.x)) === run) q.round = -side as -1 | 1; });
+    }
+  }
   // (beside where he will stand once it goes: it brings him in from its very end)
   const his = Math.max(left(pk.c) + HALL.rim, Math.min(left(pk.c) + PW - HALL.rim, i.x));
   for (const side of [-1, 1] as const) {

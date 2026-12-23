@@ -36,8 +36,8 @@ export const hall6ToyLayout = (_s: Setting): DirectLayout => hallToy(HALL6);
 export const hall1ToyLayout = (_s: Setting): DirectLayout => hallToy(HALL1);
 export const hall2ToyLayout = (_s: Setting): DirectLayout => hallToy(HALL2);
 export const hall4ToyLayout = (_s: Setting): DirectLayout => hallToy(HALL4);
-/** THE BROW, alone: he stands on it */
-export const browToyLayout = (_s: Setting): DirectLayout => ({ width: 2400, height: 3300, spawn: { x: 1200, floor: 1000 }, exit: { x: 1200, floor: 1000 }, gray: 'night', endsSelf: true, beats: [{ name: 'the brow', x0: 0, x1: 2400, floors: [], golemBrow: { x: 1200, y: 1000 } }] });
+/** THE BROW, alone: he stands on the ledge before it */
+export const browToyLayout = (_s: Setting): DirectLayout => ({ width: 2400, height: 3300, spawn: { x: 915, floor: 1000 }, exit: { x: 1200, floor: 1000 }, gray: 'night', endsSelf: true, beats: [{ name: 'the brow', x0: 0, x1: 2400, floors: [], golemBrow: { x: 1200, y: 1000 } }] });
 /** ALL OF IT, one after the other: through each door into the next, and the brow */
 export const ROW = [HALL1, HALL2, HALL3, HALL4, HALL6, HALL7, HALL8] as const, APART = 2400;
 export function hallsToyLayout(_s: Setting): DirectLayout {

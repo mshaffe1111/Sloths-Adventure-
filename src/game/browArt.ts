@@ -1,5 +1,5 @@
 /** THE BROW, DRAWN GRAY (brow.ts; pieces/browRoom.ts): SCOUT-W7's drawing (design/v2/w7-brow-page/brow.js, af4694d67), x and y from the middle of the face's top at rest. Stand-ins */
-import { angle, BODY, breathOf, BROW, END, FACE, FLOOR, gripAt, levelOf, PARTS, topOf, type BrowRun, type PartName } from './brow.ts';
+import { angle, BODY, breathOf, BROW, END, FACE, FLOOR, gripAt, LEDGE, levelOf, PARTS, topOf, WORDS, type BrowRun, type PartName } from './brow.ts';
 
 const G = '#4a5361', GD = '#2a2f39', GL = '#69e0d2', GOLD = '#ffd98a', IN = '#161a22';
 type Ctx = CanvasRenderingContext2D;
@@ -7,7 +7,7 @@ const clamp = (v: number, a = 0, b = 1) => Math.max(a, Math.min(b, v)), u = (t: 
 const box = (c: Ctx, x: number, y: number, w: number, h: number, r: number, fill: string, ink?: string) => { c.fillStyle = fill; c.beginPath(); c.roundRect(x, y, w, h, r); c.fill(); if (ink) { c.strokeStyle = ink; c.lineWidth = 2.4; c.stroke(); } };
 const dot = (c: Ctx, x: number, y: number, a: number, b: number, fill: string, ink?: string) => { c.fillStyle = fill; c.beginPath(); c.ellipse(x, y, a, b, 0, 0, 7); c.fill(); if (ink) { c.strokeStyle = ink; c.lineWidth = 2; c.stroke(); } };
 const line = (c: Ctx, p: ReadonlyArray<readonly [number, number]>, w: number, ink: string) => { c.strokeStyle = ink; c.lineWidth = w; c.lineCap = c.lineJoin = 'round'; c.beginPath(); p.forEach((q, i) => (i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]))); c.stroke(); };
-const HIGH: Record<PartName, number> = { foot: 64, knee: 84, belt: 54, chest: 150, hand: 58 }, WIDE: Record<PartName, number> = { foot: 440, knee: 400, belt: 330, chest: 420, hand: 540 };
+const HIGH: Record<PartName, number> = { foot: 64, knee: 84, belt: 54, chest: 150, hand: 58 }, WIDE: Record<PartName, number> = { foot: 440, knee: 400, belt: 330, chest: 420, hand: 250 };
 
 /** the face; left, right 0..1: how deep that side frowns; open 0..1: the eyes */
 function drawFace(c: Ctx, y: number, tilt: number, frown: readonly [number, number], open: number, look: number) {
@@ -31,14 +31,19 @@ function drawFace(c: Ctx, y: number, tilt: number, frown: readonly [number, numb
 }
 /** one part of him, the middle of its top at x, y */
 function drawPart(c: Ctx, n: PartName, x: number, y: number, glow = 0) {
-  const w = n === 'hand' ? 250 : WIDE[n], h = HIGH[n];
+  // (the hands come in folded, one closed piece, and open to his two sides as they drop)
+  const spread = n === 'hand' && glow ? ease(clamp((1 - glow) * 1.25)) : 1;
+  const w = WIDE[n], h = HIGH[n];
   c.save(); c.translate(x, y);
   if (n === 'foot') for (const d of [-1, 1]) { box(c, d * 122 - 98, 0, 196, h, 20, G, GD); for (let i = 0; i < 4; i++) box(c, d * 122 - 90 + i * 46, h - 28, 42, 28, 10, '#5a6474', GD); }
   else if (n === 'knee') for (const d of [-1, 1]) { box(c, d * 108 - 92, 0, 184, h, 40, G, GD); dot(c, d * 108, h * 0.5, 38, 30, '#5a6474', GD); }
   else if (n === 'belt') { box(c, -w / 2, 0, w, h, 14, '#3d4552', GD); box(c, -34, -4, 68, h + 8, 10, '#5a6474', GD); line(c, [[-14, 14], [0, h - 14], [14, 14]], 6, GL); }
   else if (n === 'chest') { box(c, -w / 2, 0, w, h, 46, G, GD); for (const d of [-1, 1]) dot(c, d * (w / 2 - 10), 44, 48, 48, '#5a6474', GD); c.strokeStyle = GL; c.lineWidth = 7; c.beginPath(); c.arc(0, 74, 30, 0.6, 5.7); c.stroke(); line(c, [[0, 74], [0, 104]], 7, GL); }
-  else for (const d of [-1, 1]) { box(c, d * 224 - 46, 0, 92, h, 18, '#5a6474', GD); for (let i = 0; i < 4; i++) box(c, d * 224 - 44 + i * 22.5, h - 24, 20, 34, 9, '#6a7585', GD); }
-  if (glow > 0) { c.save(); c.globalAlpha *= clamp(glow * 0.8); c.strokeStyle = GOLD; c.lineWidth = 5; c.beginPath(); c.moveTo(-w / 2 + 10, 3); c.lineTo(w / 2 - 10, 3); c.stroke(); c.restore(); }
+  else if (spread < 0.03) {
+    for (const d of [-1, 1]) box(c, d < 0 ? -125 : 5, 4, 120, h - 4, 18, '#5a6474', GD);
+    for (let i = 0; i < 6; i++) { const o = i % 2; box(c, -57 + i * 19, o ? -2 : 4, 22, h + 2, 10, o ? '#6a7585' : '#758194', GD); }
+  } else for (const d of [-1, 1]) { const e = mix(62, 224, spread); box(c, d * e - 46, 0, 92, h, 18, '#5a6474', GD); for (let i = 0; i < 4; i++) box(c, d * e - 44 + i * 22.5, h - 24, 20, 34, 9, '#6a7585', GD); }
+  if (glow > 0 && (n !== 'hand' || spread < 0.03)) { c.save(); c.globalAlpha *= clamp(glow * 0.8); c.strokeStyle = GOLD; c.lineWidth = 5; c.beginPath(); c.moveTo(-w / 2 + 10, 3); c.lineTo(w / 2 - 10, 3); c.stroke(); c.restore(); }
   c.restore();
 }
 /** each part's place in him as he sits, whole (y of its top) */
@@ -80,11 +85,27 @@ export function drawBrowWalls(c: Ctx) {
   for (const d of [-1, 1]) for (let i = -8; i * 120 < FLOOR; i++) for (const k of [0, 1]) box(c, d < 0 ? -H - 700 * (k + 1) : H + 700 * k, i * 120, 698, 114, 6, '#2b323f', '#1a1f28');
   c.fillStyle = '#2b323f'; c.fillRect(-H - 1400, FLOOR + 6, FACE.hall + 2800, 900);
 }
-/** the one word, over his face */
-export function drawGood(c: Ctx, s: BrowRun) {
-  const v = ease(u(s.done, END.good, END.good + 0.5));
-  if (v <= 0) return;
-  c.save(); c.globalAlpha *= v; c.fillStyle = '#fff1b8'; c.font = "700 54px 'Outfit', sans-serif"; c.textAlign = 'center'; c.fillText('GOOD.', 0, topOf(s) - 150); c.restore();
+/** GOOD., and then the whole sentence on the wall over him */
+export function drawWords(c: Ctx, s: BrowRun) {
+  if (s.done < END.good) return;
+  c.save(); c.textAlign = 'left'; c.font = "700 38px 'Outfit', sans-serif"; c.fillStyle = '#fff1b8';
+  let n = 0;
+  WORDS.forEach((row, k) => {
+    const w = row.map((z) => c.measureText(z).width);
+    let x = -(w.reduce((a, b) => a + b, 0) + (row.length - 1) * 18) / 2;
+    row.forEach((z, i) => {
+      const at = z === 'GOOD.' ? END.good : END.words + n++ * END.each, on = ease(u(s.done, at, at + 0.35));
+      if (on > 0) { c.save(); c.globalAlpha *= on; c.shadowColor = GOLD; c.shadowBlur = 4 + 26 * on * (1 - u(s.done, at + 0.35, at + 1.1)); c.fillText(z, x, topOf(s) - 172 + k * 50); c.restore(); }
+      x += w[i] + 18;
+    });
+  });
+  c.restore();
+}
+/** the ledge he comes in on; in 0..1: how far it has drawn back into the wall */
+export function drawLedge(c: Ctx, gone: number) {
+  if (gone >= 1) return;
+  const x = -FACE.hall / 2 - (FACE.hall / 2 - BROW.half) * ease(gone);
+  box(c, x, 0, FACE.hall / 2 - BROW.half, LEDGE.deep, 6, '#5c6473', GD); c.fillStyle = '#8390a3'; c.fillRect(x + 3, 0, FACE.hall / 2 - BROW.half - 6, 5);
 }
 /** where the petal hangs: over the right spot (px from the middle, and up from the face) */
 export const petalOver = (s: BrowRun, levelAt: (n: number, side: number, at: number) => number): number => levelAt(s.n, -PARTS[s.n][1], gripAt(s));

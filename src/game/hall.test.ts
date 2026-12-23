@@ -186,6 +186,16 @@ test('he walks on while one goes round: they fall in behind him as ever', () => 
   }
 });
 
+test('hall 4, the longest way for them: he stops with his toes on the far piece, and it goes in under 4 s', () => {
+  for (const inn of [14, 40, 76, 100]) {
+    const t = toy('normal', 4);
+    while (t.x() < left(2) + inn) t.sim.frame({ right: true });
+    const from = t.sim.t;
+    while (!t.s().ride && t.sim.t < from + 9) t.sim.frame({});
+    assert.ok(t.sim.t - from < 4, `${inn} px in: ${(t.sim.t - from).toFixed(1)} s`);
+  }
+});
+
 test('under a floor he hits his head, he is not in it', () => {
   const t = toy();
   while (t.x() < 100) t.sim.frame({ right: true });
@@ -345,9 +355,9 @@ test('all seven, one after the other: through every door into the next with the 
   }
   assert.ok(t.h.inBrow, `hall ${t.h.now}, x ${t.x().toFixed(0)}, floor ${t.s().g}, ${t.sim.t.toFixed(0)} s`);
   assert.equal(t.h.now, 6);
-  // (and through the last door on to the great face, the three behind him)
+  // (and through the last door on to the ledge before the great face, the three behind him)
   for (let i = 0; i < 20; i++) t.sim.frame({});
-  const b = t.h.brow!; assert.ok(t.sim.p.grounded && Math.abs(t.sim.p.x - b.at.x) < 20 && b.run.three.every((q) => Math.abs(q.x) < 120));
+  const b = t.h.brow!; assert.ok(t.sim.p.grounded && Math.abs(t.sim.p.x - b.at.x + 285) < 20 && b.run.three.every((q) => q.x < t.sim.p.x - b.at.x));
   console.log(`  all seven: ${at.join(', ')}, ${(t.sim.t - from).toFixed(1)}; in all ${t.sim.t.toFixed(0)} s, longest standing ${most.toFixed(1)} s, petals ${t.h.caught}`);
   assert.ok(most < 4, `${most}`);
 });
@@ -368,10 +378,11 @@ test("the petal that floats by on a ride, down or up, is caught by one hop at an
 
 test('hall 1: they stand till he has passed the last of them; then their moss, then they fall in; and the door holds him till all four are there', () => {
   const t = toy('normal', 1), W = wide(HALL1), stood = t.s().three.map((q) => q.x);
-  while (t.x() < 460) { t.sim.frame({ right: true }); if (t.x() < 468) { assert.deepEqual(t.s().three.map((q) => q.x), stood); assert.equal(t.h.log.length, 0, `at ${t.x().toFixed(0)}`); } }
+  while (t.x() < 460) { t.sim.frame({ right: true }); if (t.x() < 468) { assert.deepEqual(t.s().three.map((q) => q.x), stood); assert.ok(!t.h.log.some((q) => q.what === 'moss'), `at ${t.x().toFixed(0)}`); } }
   // (he stands beside them, not past them: they wait)
   for (let i = 0; i < 60; i++) t.sim.frame({});
-  assert.equal(t.h.log.length, 0);
+  assert.deepEqual(t.h.log.map((q) => q.what), ['early'], 'the middle one alone, too early');
+  assert.ok(t.h.log[0].t < 5);
   let held = 0;
   while (!isOut(t) && t.sim.t < 25) { t.sim.frame({ right: true }); const all = t.s().three.every((q) => q.x > W - 260) && t.s().met === Infinity; if (!all) { assert.ok(t.x() < W, `through at ${t.x().toFixed(0)} without them`); if (t.x() > W - 40) held++; } }
   assert.ok(isOut(t) && held > 20, `${held}`);

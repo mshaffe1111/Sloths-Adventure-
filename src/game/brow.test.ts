@@ -26,7 +26,7 @@ test("the rule is DIRECT-54's: twelve plays, a third of them on Easy, everything
       if (hop && !air) { air = true; vy = -640; }
       if (air) { h += vy / 60; vy += (vy < 0 ? 1900 : 2500) / 60; if (h >= 0) { h = 0; air = false; vy = 0; } }
       hop = false;
-      stepBrow(s, 1 / 60, x, air);
+      stepBrow(s, 1 / 60, x, air, dir !== 0);
       if (i % 30 === 0) { const want = b.marks[m++], got = [x, s.tilt, s.y, s.n, s.lost, s.three[0].x, s.three[2].x]; got.forEach((v, j) => assert.ok(Math.abs(v - want[j]) < 0.01, `play ${b.k}, ${(i / 60).toFixed(1)} s, ${['his x', 'tilt', 'y', 'part', 'lost', 'the first', 'the last'][j]}: ${v}, theirs ${want[j]}`)); }
     }
     assert.equal(m, b.marks.length); assert.equal(+!!s.done, b.done);
@@ -38,10 +38,12 @@ function toy(setting: 'normal' | 'easy') {
   const sim = chairToy(BROW_TOY, browToyLayout, setting), h = (sim.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((q) => q.kind === 'hall') as unknown as HallPiece;
   return { sim, room: h.brow!, x: () => sim.p.x - h.brow!.at.x };
 }
+/** he walks in, to the middle, and it has begun */
+function walkIn(t: ReturnType<typeof toy>) { while (!t.room.log.length && t.sim.t < 20) t.sim.frame({ right: t.x() < -8 }); return t; }
 function play(name: keyof typeof HANDS, seed: number, setting: 'normal' | 'easy', each: (t: ReturnType<typeof toy>) => void = () => {}) {
   const h = HANDS[name], rnd = roll(seed), g = () => (rnd() + rnd() + rnd() + rnd() - 2) * 1.73, t = toy(setting), dt = 1 / 30, saw: Array<[number, number]> = [];
   let n = -1, aim = 0, err = 0, skill = 1, lost = 0, still = 0, long = 0, moving = 0;
-  t.sim.frame({});
+  walkIn(t);
   while (!t.room.run.done && t.sim.t < 240) {
     const s = t.room.run, x = t.x(), side = s.three.reduce((a, q) => a + Math.sign(q.x - x), 0) > 0 ? 1 : -1, b = breathOf(s);
     saw.push([s.t, s.tilt]);
@@ -74,22 +76,61 @@ for (const setting of ['normal', 'easy'] as const) test(`${setting}, on the engi
     })), mean = (f: (q: (typeof all)[number]) => number) => all.reduce((a, q) => a + f(q), 0) / N;
     assert.ok(all.every((q) => q.s.done), `${name}: ${all.filter((q) => !q.s.done).length} never`);
     say.push(`${name} ${mean((q) => q.at).toFixed(0)} s, tipped over ${mean((q) => q.s.lost).toFixed(1)}, longest standing ${mean((q) => q.long).toFixed(1)} s`);
-    const most = { normal: { sure: 0.8, ordinary: 2, child: 4.5 }, easy: { sure: 0.4, ordinary: 1.3, child: 3.5 } }[setting][name];
+    const most = { normal: { sure: 0.9, ordinary: 2, child: 4.5 }, easy: { sure: 0.3, ordinary: 0.6, child: 2 } }[setting][name];
     assert.ok(mean((q) => q.s.lost) <= most, `${name}: ${mean((q) => q.s.lost)}`);
   }
   console.log(`  ${setting}: ${say.join('; ')}`);
 });
 
-test('he runs to the hand: who stands still loses it again and again, and is never hurt and never off it', () => {
+test('nobody stands where nothing comes: wherever he runs and stands, for every part, every kindness and both settings, something happens within 4 s, and within 9 it sinks or goes over', () => {
+  // (DIRECT-54's still.cjs; every 24 px here, every 8 with BROW_FINE=1)
+  const by = process.env.BROW_FINE ? 8 : 24;
+  let worst = 0, ends = 0, places = 0;
+  for (const easy of [false, true]) for (const moves of [true, false]) for (let n = 0; n < 5; n++) for (let here = 0; here < 5; here++) for (let to = -216; to <= 216; to += by) for (const wait of moves ? [0, 1.6, 3] : [0]) {
+    let x = moves ? PARTS[n][1] * 200 : to, there = !moves, quiet = 0, nothing = 0;
+    const s = newBrow(easy, x), d = x < 0 ? 1 : -1, dt = 1 / 30;
+    s.n = n; s.y = n * BROW.notch; s.here = here; s.three.forEach((q, i) => { q.x = Math.max(-224, Math.min(224, x + d * BROW.gap * (i + 1))); });
+    places++;
+    while (s.t < 60 && s.n === n && !s.done) {
+      let dir = 0;
+      const y = s.y, lost = s.lost;
+      if (!there && s.part && s.part.t > breathOf(s) + wait) { dir = Math.sign(to - x); if (Math.abs(to - x) < 10) { there = true; dir = 0; } }
+      x = Math.max(-BROW.edge, Math.min(BROW.edge, x + (dir * 285 + slopeOf(s, dt)) * dt));
+      const ev = stepBrow(s, dt, x, false, dir !== 0), news = (s.still >= BROW.still && !s.moved) || s.y !== y || s.lost !== lost || s.back > 0 || (!!s.part && s.part.t < breathOf(s) + 0.4) || !there;
+      quiet = news ? 0 : quiet + dt; nothing = news || ev.includes('step') ? 0 : nothing + dt;
+      ends = Math.max(ends, quiet); worst = Math.max(worst, nothing);
+    }
+  }
+  console.log(`  ${places} places: something happens after ${worst.toFixed(1)} s at the most; it sinks or goes over after ${ends.toFixed(1)} s at the most`);
+  assert.ok(worst < 4 && ends < 9, `${worst}, ${ends}`);
+});
+
+test('on the engine: who walks to the middle and stands there is helped by the three, or it goes over and comes again; never hurt, never off it', () => {
   const t = toy('normal'), hp = t.sim.p.hp;
-  for (let i = 0; i < 30 * 60; i++) { t.sim.frame({}); assert.ok(Math.abs(t.x()) <= BROW.edge + 0.01); }
-  assert.ok(t.room.run.lost >= 5 && !t.room.run.done && t.sim.p.hp === hp, `${t.room.run.lost}`);
+  while (t.x() < 0) t.sim.frame({ right: true });
+  for (let i = 0; i < 30 * 90; i++) { t.sim.frame({}); assert.ok(Math.abs(t.x()) <= BROW.edge + 0.01); }
+  assert.ok((t.room.run.lost >= 2 || t.room.run.done) && t.sim.p.hp === hp, `${t.room.run.lost}`);
   assert.ok(t.room.log.some((q) => q.what === 'slides') && t.room.log.some((q) => q.what === 'again'));
+});
+
+test('he comes in on the ledge, level with the face: nothing begins till all four are on it; then the ledge is gone and he is kept on the face', () => {
+  const t = toy('normal'), e = t.sim.e as unknown as { platforms: Array<{ id: number; broken?: boolean }> }, ledge = () => !e.platforms.find((q) => q.id === t.room.at.ledge)!.broken;
+  for (let i = 0; i < 150; i++) t.sim.frame({});
+  assert.equal(t.room.log.length, 0); assert.ok(ledge() && t.x() < -250);
+  while (!t.room.log.length && t.sim.t < 20) t.sim.frame({ right: t.x() < 0 });
+  assert.ok(t.room.run.three.every((q) => q.x > -BROW.half));
+  for (let i = 0; i < 30; i++) t.sim.frame({ left: true });
+  assert.ok(!ledge() && t.x() >= -BROW.edge - 0.01);
+  // (and one who stops with his toes on it, the three still on the ledge: it begins all the same, and they are never left)
+  const u = toy('normal');
+  while (u.x() < -205) u.sim.frame({ right: true });
+  for (let i = 0; i < 90; i++) u.sim.frame({});
+  assert.ok(u.room.log.length && u.room.run.three.every((q) => q.x > -BROW.half));
 });
 
 test('any thumb, hops and all: he stays on the face, his feet on it, for a minute', () => {
   for (let k = 0; k < 30; k++) {
-    const rnd = roll(k + 500), t = toy(k % 2 ? 'easy' : 'normal'), hp = t.sim.p.hp;
+    const rnd = roll(k + 500), t = walkIn(toy(k % 2 ? 'easy' : 'normal')), hp = t.sim.p.hp;
     let pad: Record<string, boolean> = {}, n = 0;
     for (let i = 0; i < 30 * 60; i++) {
       if (n-- <= 0) { const z = rnd(); pad = z < 0.4 ? { left: true } : z < 0.8 ? { right: true } : z < 0.9 ? { down: true } : {}; n = Math.floor(rnd() * 30); }
@@ -100,13 +141,15 @@ test('any thumb, hops and all: he stays on the face, his feet on it, for a minut
   }
 });
 
-test('the end: he is whole, no thumb moves Pokey, the eyes open, two seconds of nothing else, the word, the moss, and it is over by itself', () => {
+test('the end: he is whole, no thumb moves Pokey till the eyes are open; two seconds of nothing else, the words, and it is over by itself; from the eyes on his thumb is free', () => {
   const { t } = play('sure', 3, 'normal'), e = t.sim.e as unknown as { exitTotemReached: boolean };
   assert.ok(END.good - END.eyes[1] >= 1.99, 'two seconds for the eyes');
   while (t.room.run.done < END.back[0] + 0.1) t.sim.frame({});
   const x = t.x();
-  while (t.room.run.done < END.over - 0.1) { t.sim.frame({ right: true, press: Math.floor(t.sim.t * 30) % 20 === 0 }); assert.ok(!e.exitTotemReached); }
+  while (t.room.run.done < END.eyes[1] - 0.1) { t.sim.frame({ right: true, press: Math.floor(t.sim.t * 30) % 20 === 0 }); assert.ok(!e.exitTotemReached); }
   assert.ok(Math.abs(t.x() - x) < 6, `${x} ${t.x()}`);
+  while (t.room.run.done < END.over - 0.1) { t.sim.frame({ right: true }); assert.ok(!e.exitTotemReached); }
+  assert.ok(t.x() > x + 60);
   for (let i = 0; i < 20; i++) t.sim.frame({});
   assert.ok(e.exitTotemReached);
 });

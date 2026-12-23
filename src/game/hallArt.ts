@@ -75,11 +75,12 @@ export function drawHall(c: Ctx, r: HallLaid, s: HallRun, here = 4) {
   c.fillStyle = '#50505a';
   for (const [a, b, e, f] of r.walls) c.fillRect(a, b, e - a, f - b);
   // (the way out is lit, at the hall's own wall: upright the passage behind it is off the picture. One that wants all four is dark till they are there, a light over it for each)
-  const arch = (d: number, f: number, fill: string) => { const x = d < 0 ? -44 : W + 4; box(c, x - 6, f * FH - 124, 52, 124, 24, '#3a3f4a'); c.fillStyle = fill; c.beginPath(); c.roundRect(x, f * FH - 116, 40, 116, [20, 20, 0, 0]); c.fill(); };
+  // (a hand's width into the hall, so that it is seen where the picture ends at the wall)
+  const arch = (d: number, f: number, fill: string) => { const x = d < 0 ? -18 : W - 22; box(c, x - 6, f * FH - 124, 52, 124, 24, '#3a3f4a'); c.fillStyle = fill; c.beginPath(); c.roundRect(x, f * FH - 116, 40, 116, [20, 20, 0, 0]); c.fill(); };
   arch(r.out[0], r.out[1], here === 4 ? '#ffd577' : '#1c2028');
-  if (r.four) for (let i = 0; i < 4; i++) dot(c, (r.out[0] < 0 ? -44 : W + 4) + 2 + i * 12, r.out[1] * FH - 138, 4.5, 4.5, i < here ? '#ffd577' : '#5b6272');
+  if (r.four) for (let i = 0; i < 4; i++) dot(c, (r.out[0] < 0 ? -18 : W - 22) + 2 + i * 12, r.out[1] * FH - 138, 4.5, 4.5, i < here ? '#ffd577' : '#5b6272');
   // (the stair behind the wall: a dark door below and above, steps in it; shut when nobody is left up there to ride)
-  if (r.stair) for (const f of [0, r.floors - 1]) { const open = s.pieces.some((q) => q.g === 0); arch(r.stair, f, '#1c2028'); for (let i = 0; i < 4; i++) { c.fillStyle = open ? '#8a92a1' : '#343943'; c.fillRect((r.stair < 0 ? -14 - i * 9 : W + 6 + i * 9), f * FH - 10 - i * 14, 13, 4); } }
+  if (r.stair) for (const f of [0, r.floors - 1]) { const open = s.pieces.some((q) => q.g === 0); arch(r.stair, f, '#1c2028'); for (let i = 0; i < 4; i++) { c.fillStyle = open ? '#8a92a1' : '#343943'; c.fillRect((r.stair < 0 ? 4 - i * 8 : W - 18 + i * 8), f * FH - 10 - i * 14, 13, 4); } }
   for (const q of s.pieces) legs(c, r, s, q);
   for (const h of r.hands ?? []) {
     const d = h[0] === 'L' ? -1 : 1, f = Number(h[1]), k = d < 0 ? 0 : r.cols.length - 1, q = s.pieces.find((o) => o.c === k && o.g === f);
