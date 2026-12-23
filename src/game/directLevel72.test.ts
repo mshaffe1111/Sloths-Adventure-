@@ -1,7 +1,7 @@
 /** 7-2 "Brown Vines" (DIRECT-52; direct/level72.ts): it lays on both settings; both ways up every storey; each hop is one he can do; the crux cannot be skipped; and Easy asks no more than Normal */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { FIRST_WALL, GROUND_72, layout72, places72, SECOND_WALL, SILLS_72, STARTS_72, WALL_72, WALL_TOY_72, type Storey, type WallAt } from './direct/level72.ts';
+import { FIRST_WALL, flight72, GROUND_72, layout72, places72, SECOND_WALL, SILLS_72, STARTS_72, WALL_72, WALL_TOY_72, type Storey, type WallAt } from './direct/level72.ts';
 import { STONE } from './climbStones.ts';
 import { layDirect } from './direct/lay.ts';
 import { buildThreadFixtureStage, threadFixtureLevel } from './threadFixtureStage.ts';
@@ -71,5 +71,14 @@ test('what a miss costs: nothing on the first wall; from the second on one heart
     const P = places72(s), rows = layout72(s).beats.flatMap((b) => (b.missFloors ?? []).map((m) => ({ ...m, beat: b.name })));
     assert.deepEqual(rows.map((m) => m.y), P.B.ys.slice(0, -1));
     assert.ok(rows.every((m) => m.beat === 'the second wall' && m.x0 === P.B.x0 && m.x1 === P.B.x1));
+  }
+});
+
+test('the last picture: nine seconds at most, up past both noses and the great water slowly enough to know them again', () => {
+  for (const s of BOTH) {
+    const P = places72(s), way = flight72(P), up = way.slice(-3), [low, high] = up;
+    assert.ok(way[way.length - 1].t <= 9, `${way[way.length - 1].t} s`);
+    for (const n of layout72(s).beats.flatMap((b) => b.noses ?? []).filter((q) => q.x > P.B.x0)) assert.ok(n.y < low.y && n.y > high.y && Math.abs(n.x - low.x) < 180, `the nose at ${n.y}: passed on the way up`);
+    assert.ok((low.y - high.y) / (high.t - low.t) < 1500, `${Math.round((low.y - high.y) / (high.t - low.t))} px a second`);
   }
 });

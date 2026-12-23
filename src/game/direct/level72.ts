@@ -7,9 +7,9 @@
  *                   face: he must stop, and is sneezed up into daylight
  *   OUTSIDE         one row of six sills over the garden, on each a stone bird asleep on its petal; under them the garden's own way, longer, up by the one brown vine that still holds
  *   THE SECOND WALL storeys 7 to 16, harder by looking and never by finer thumbs: the sides changed, stones that cross the water, the noses on 12 and 15; on 15 the stone has to be asked first
- *   THE TOP         the great bird
+ *   THE TOP         the great stone bird asleep on its gate: the level's door. He hangs from its feet, and it flies him past his whole climb
  *
- * NOT REGISTERED YET (registry.ts): played as the toy 7-52 (`?fixture=climb`, `window.__play('7-52')`; as a page `build.py --toy climb`) till the great bird is in.
+ * NOT REGISTERED YET (registry.ts; the old 7-2 is still the game's): played as the toy 7-52 (`?fixture=climb`, `window.__play('7-52')`; as a page `build.py --toy climb`) till the lead says so.
  */
 import type { Beat, DirectLayout, DirectLevel, Floor, Setting } from './lay.ts';
 import type { ClimbRow, StonePlace } from '../climbStones.ts';
@@ -106,7 +106,7 @@ function layWall(storeys: readonly Storey[], W: WallAt, turn: number): Laid {
 }
 
 /** the foot and the garden (px). `path`: how far he walks before the wall; `under`: how far the path lies under the first wall's own floor; `landing`: the plain stone before and after the sills (before them so broad that from inside the first shaft no garden soil shows beside it) */
-export const GROUND_72 = { path: 1500, note: 520, bird: 960, under: 150, step: 75, landing: [430, 230], garden: 400, sills: [-16, 8, -20, 12, -14, 6], over: 620, below: 240, perch: 236, row: 300 } as const;
+export const GROUND_72 = { path: 1500, note: 520, bird: 960, under: 150, step: 75, landing: [430, 230], garden: 400, sills: [-16, 8, -20, 12, -14, 6], over: 1160, below: 240, gate: 330, perch: 236, row: 300 } as const;
 /** the sills: how wide, and the air between two (px). 228 is a line: at 222 with sills of 74 a child lost two hearts here (counted, 12-23) */
 export const SILLS_72 = { normal: { w: 80, gap: 229 }, easy: { w: 115, gap: 185 } } as const;
 
@@ -118,6 +118,17 @@ export function places72(s: Setting) {
   return { base, path: base + G.under, A, yA, out, sills, inB, B, top: B.ys[B.ys.length - 1], width: B.x1 + 620, height: base + G.under + G.below };
 }
 
+/**
+ * THE LAST PICTURE (the lead, 12-23: "we see the whole climb once from the outside as it carries him up"; 9 s at most): from its gate up and out to the left, down through the free air over the garden
+ * with its wings half shut, round, and then slowly up in front of the second wall, past the two noses and the great water, out at the top and into the sky. Where its feet are, and when (s)
+ */
+export function flight72(P: ReturnType<typeof places72>): Array<{ x: number; y: number; t: number }> {
+  const { B, yA, top } = P, mid = B.x0 + 210, face = B.far - WALL_72.face;
+  return [
+    { x: mid + 60, y: top - 440, t: 0.75 }, { x: face - 260, y: top - 60, t: 1.3 }, { x: face - 640, y: top + (yA - top) * 0.46, t: 2.35 }, { x: face - 520, y: yA - 700, t: 3.1 }, { x: face + 80, y: yA - 130, t: 3.7 },
+    { x: mid - 40, y: yA - 620, t: 4.2 }, { x: mid, y: top + 420, t: 7.9 }, { x: mid + 60, y: top - 640, t: 9 },
+  ];
+}
 /** where a play may start (the toy's page): the foot, before the first nose, the garden, the foot of the second wall, the crux, the last storey */
 export const STARTS_72 = ['foot', 'nose', 'garden', 'second', 'crux', 'last'] as const;
 export type Start72 = (typeof STARTS_72)[number];
@@ -128,7 +139,7 @@ export function layout72(s: Setting, from: Start72 = 'foot'): DirectLayout {
     foot: { x: 120, floor: path }, nose: { x: A.x0 + 60, floor: A.ys[FIRST_WALL.length - 1] }, garden: { x: A.x1 + 60, floor: yA }, second: { x: P.inB + 60, floor: yA }, crux: { x: B.x0 + 60, floor: B.ys[crux] }, last: { x: B.x0 + 60, floor: B.ys[crux + 1] },
   };
   return {
-    width: P.width, height: P.height, spawn: starts[from], exit: { x: B.x1 + 320, floor: top }, fall: 'heart', flagsMet: true,
+    width: P.width, height: P.height, spawn: starts[from], exit: { x: B.x1 + G.gate, floor: top }, fall: 'heart', flagsMet: true,
     beats: [
       {
         name: 'the foot', x0: 0, x1: mouth,
@@ -166,6 +177,7 @@ export function layout72(s: Setting, from: Start72 = 'foot'): DirectLayout {
         missFloors: B.ys.slice(0, -1).map((y) => ({ x0: B.x0, x1: B.x1, y })),
         floors: [...last.floors, slab(P.inB, B.x1, yA), slab(B.far - T.face, B.far, top - 260, yA - T.door - 24 - top + 260), slab(B.x1, P.width, top)],
         beams: [...last.beams, { x0: B.far - T.face, x1: B.far, y: yA - T.door - 24, thick: 24 }],
+        greatBird: { x: B.x1 + G.gate, floor: top, way: flight72(P) },
         flags: [{ x: P.inB + 60, floor: yA }, ...last.flags],
         // (it comes from the great water of the last storey, the one time it is wide)
         wallWater: [water(B, B.ys[crux + 1], yA, widest(SECOND_WALL) + T.face), { ...water(B, top, B.ys[crux + 1], widest(SECOND_WALL) + T.face), x0: B.x0 + 78, x1: B.x0 + 342, stone: [78 + T.wall + widest(SECOND_WALL) + T.face, 78] }],
