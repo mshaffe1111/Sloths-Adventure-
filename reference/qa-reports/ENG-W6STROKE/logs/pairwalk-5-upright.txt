@@ -1,0 +1,3 @@
+upright l43 4-3 x1: middle 20.5 p95 32.2 worst 64.1 ms (2940 frames, every one drawn at 780x1688@q0) | over 33.4: 94 | over 50: 2 | over 85: 0 | to l43: 1.000x middle, 1.000x p95
+upright toy 6-83 x1: middle 19.4 p95 28 worst 66.3 ms (2940 frames, every one drawn at 780x1688@q0) | over 33.4: 23 | over 50: 1 | over 85: 0 | to l43: 0.946x middle, 0.870x p95
+upright l68 6-8 x1: middle 17.2 p95 28.6 worst 72.2 ms (2940 frames, every one drawn at 780x1688@q0) | over 33.4: 53 | over 50: 4 | over 85: 0 | to l43: 0.839x middle, 0.888x p95

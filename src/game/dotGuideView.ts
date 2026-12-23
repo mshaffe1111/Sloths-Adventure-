@@ -52,8 +52,8 @@ export interface GuideBush extends GuideThing {
 }
 /** one of World 5's pieces Dot can point at (w5Play.ts guideThings): a cocoon's middle, a closing orchid's cup, or the Seamstress */
 export interface GuideW5 extends GuideThing {
-  /** ('butler': a butler's FACE, where his own line's card points, speaker.ts) */
-  kind: 'cocoon' | 'orchid' | 'seamstress' | 'butler';
+  /** ('butler': a butler's FACE, where his own line's card points, speaker.ts; 'flicker', 'otter': him, where he is now) */
+  kind: 'cocoon' | 'orchid' | 'seamstress' | 'butler' | 'flicker' | 'otter';
   /** a cocoon already punched open: nothing to point at */
   done?: boolean;
 }
@@ -90,6 +90,8 @@ export interface GuideView {
   vy: number;
   facing: 1 | -1;
   grounded: boolean;
+  /** he STANDS: on a floor, not in water, not in the air, not hanging or climbing (`grounded` counts the open water as well) (ENG-W6LEAF) */
+  onFeet: boolean;
   climbing: boolean;
   swinging: boolean;
   hanging: boolean;
@@ -126,6 +128,8 @@ export interface GuideView {
   /** Dot is out in the stage itself (World 4: by him asking for a knot, flying to it, picking it, caught, slipping through a slit, scouting a hold;
    *  w4Play.ts dotOut): her line is said from there, with no second Dot by him (DotGuide.tsx, as in her flight stage) */
   dotOut?: boolean;
+  /** the level says she is away, or far off where he is now (dotAway.ts): nothing of hers is said */
+  dotAway?: boolean;
   /** 7-4's slide (w7SlideRun.ts): the view is behind Pokey's back, and no story aside covers the flume ahead */
   slide?: boolean;
   /** the stage names its places and the lost watch helps (lostWatch.ts, ENG-37B): the back-and-forth stuck watch keeps quiet (one voice) */
@@ -197,6 +201,7 @@ export function emptyGuideView(): GuideView {
     vy: 0,
     facing: 1,
     grounded: true,
+    onFeet: true,
     climbing: false,
     swinging: false,
     hanging: false,

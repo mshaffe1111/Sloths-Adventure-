@@ -1,0 +1,74 @@
+# ENG-W6A: World 6's base, its hours and its joins
+
+Branch `t-eng-w6a`. The water itself (the swim, gray, rings, light on gray): `REPORT-WATER.md`. The V: `REPORT-V.md`. For a level builder: `LEVEL-BUILDER.md`, `LEVEL-BUILDER-V.md`.
+All of it below is CHECKED by me unless it says REPORTED (a lane's own word).
+
+## Worst first
+- **6-7 is the one level not on this base.** DIRECT-56 cuts it fresh; its third row has not been brought home by a bot yet (ENG-W6CLAW, REPORTED).
+- **Two small ones at one step in 6-4** (`step-6-4.webp`): a sand cut and a sliced stump. ENG-W6CLAW has cured both; they come next.
+- **A flat dark band stands between the painted lake and the gray's line** when Pokey is 200 px or more over the gray, held sideways (DIRECT-65). ENG-LIGHT's far water cures it; I looked at three places. It comes next, its cost on a slow phone measured first.
+- **KNOWN: `artUse.test.ts` is red on every World 6 branch.** Eight World 5 pictures nothing draws any more, from ENG-W5JOIN's a99f7d30b in the base under us. It waits for Matt's word; not mine to touch.
+- **The whole of GitHub's list ran on the fourth push** (run 51416894678): six jobs red, none by World 6's play. Paintcheck in three parts and coveragecheck are World 5's old lists, green on release B's head
+  d9f4d8650; artUse as above; the test link's room, cured since (406 files of 480). The levels themselves are not in this base, so their own reds show on their own branches.
+- **Frame time was read on a machine with no graphics chip.** It can say "no dearer than before", not how a phone feels.
+- **In a level's own ground squares, two or three are still painted in play** (REL-51 has that for all worlds, after release B). The water itself now paints none.
+
+## The pushes
+| Push | Hash | Lock against the base before World 6 | Bots | Drawcheck |
+|---|---|---|---|---|
+| first join | c820d7ff4 | 3264 of 3264, 102 of 102 | 270 of 270 on 10 toys | |
+| second | 5a02e1901 | 3264 of 3264, 102 of 102 | 232 of 234 on 13 toys; the two on 6-73, cured in the third | |
+| third | 9c329d67d | 3264 of 3264, 102 of 102 (run on 769a23259; only drawing files since) | 392 of 396 on every toy; the four on 6-74 | PASS, 6-1 to 6-9, 6-64, 6-70, 6-81, both shapes; worst 5.98 of 7.5 screens, 217 of 400 pictures |
+| fourth | 5b19a9b7d | 3264 of 3264, 102 of 102 | 414 of 414 on every toy, 6-74's wheels among them (run on 2f1d328cc) | PASS, 28 of 28: 6-1 to 6-9, 6-64, 6-70, 6-81, 6-83, 6-90, both shapes (run on 573d1adc6) |
+| on top of it | 816ba906a | 3264 of 3264, 102 of 102 | 414 of 414 on every toy (run on 339733796) | PASS, 36 of 36: 6-1, 6-5, 6-9 and fifteen toys, both shapes |
+
+**On top of the fourth**: after 816ba906a only tests, bots' tools, the test link's packing and this folder changed. Tests: 53 files of 53 on 339733796, 14 of 14 on 816ba906a. Stage build time, run
+alone on 816ba906a: 349 ms, limit 500. Eight of the nine levels merged on it lay and pass the level check, both settings; 6-7 is not cut from it yet. Page for a level: `PUSH-5.md`. Logs: `logs/push5-*`.
+
+**Between those hashes and 5b19a9b7d**: tall roots over gray, the line at the door, the boards' picture names, ENG-W6MUD's rolled lists and tide check (f07b9eb03), ENG-W6CLAW's thin posts (6fa22e17c).
+The bots and the draw check did not run again on them.
+Fourth push's tests: 39 files of 39 green on 2f1d328cc; on 5b19a9b7d 50 files (49 green; stageQuality red once on a busy machine, its speed line, green alone), and the whole list on GitHub: run 51416894678, no red of World 6. Logs: `logs/push4-*`.
+Third push's tests: 29 files of 29 green on 9c329d67d. Logs: `logs/push3-*`.
+
+## What I built since the V
+| What | Where | Looked at |
+|---|---|---|
+| Nine skies, and THE HOUR on everything in front of them: earth, wood, both waters, sand, leaves, splash, door, the light behind Pokey. All baked, nothing in a frame | `skyHours.ts`, one table | `skies-*`, `hours-upright.webp`, `hours-earth-sideways.webp` |
+| A bank alone in water never gets thinner than half its own top (it ended in a string of earth) | `protoArt.ts` pillarHold | `banks-noon-and-dusk.webp` |
+| No pit's shade across the open sky (6-4's brown smear) | `protoArt.ts` pitsOf | in 6-4 |
+| The hole in the roof is a hole IN a dark crown, the hour's own light in it | `waterLightArt.ts` | `hole-in-the-crown.webp` |
+| Fish are dim shapes; the splash stands behind Pokey, never over the face | `openWaterArt.ts`, `openWaterPiece.ts` | `splash-and-fish.webp` |
+| Clear pools meet their banks with no line | `openWaterArt.ts` drawClearEnds | `pool-edge.webp` |
+| The door stands in the ground: the slab in its painted picture is cut away | `stageArt.ts` GATE_FOOT | `door-noon-and-night.webp` |
+| Every picture of the water is made under the title card. REL-51 found the first gray cost a slow phone a quarter of a second as Pokey came to it | `openWaterPiece.ts` settle | a test counts them: none in play |
+| Rings along a herd's gap; the V prods a neighbour where she is | `ringsPiece.ts`, `theVPiece.ts` | ENG-W6HERD looked, REPORTED |
+| The piranha | `ringsArt.ts`, `tools/art/w6/rings_piranha.py` | `piranha-in-6-4.webp` |
+| A fruit that falls when Pokey flies into it (`bump`) | `theV.ts` | test only |
+| The V's head: an otter's, flat and wide | `theVArt.ts` | `v-head.webp` |
+
+| Caught from below: `claw-below`, for a level's thought | `clawRoot.ts`, `engine.ts` | test only |
+| Over plain gray a root may stand up to 190 px high | `openWater.ts` ROOT_TALL | `tall-roots-6-3.webp`, laid in a scratch copy of 6-3 |
+| The line at the door is over the door or beside it, never on it or on Pokey; World 6's is "Out of the gray." | `engine.ts` drawPopups | `line-at-the-door.webp` |
+
+## What the full GitHub run on 6-5's branch said (51397074410, ten red jobs)
+| Whose | What | Now |
+|---|---|---|
+| the base's | greencheck: four World 6 backdrops; helpAt.test: gray levels; zones.test; the test link's room | the first two cured; zones cured earlier; the room is open |
+| ENG-W6CLAW's | draw check on 6-5: 46 shrunk pictures, 32 allowed | REPORTED cured by the new stilts, 4 at worst |
+| 6-5's own | one line of 15 words; the last flag too far from the door | DIRECT-65 has both |
+| World 5's | artUse; coveragecheck; paintcheck, three parts | artUse KNOWN; the lead says the rest is cured on release B's line |
+
+## What the hours cost
+`tools/inspect/hourTime.mjs`: toy 6-64 from end to end, 76 views, upright. The same view drawn a second time: middle 27.8 ms with no hour, 21.8 at night, 23.4 at noon. The machine's own
+noise is larger than the difference (one earlier run said the opposite, 29.8 against 41.8). So: **no cost I can measure**, which is what baking should give. A lit gray takes 4.6 ms where it took
+7.3, by plain smoothing on soft pictures.
+
+## Stand-ins still in it, each at its size against Pokey (89 px)
+Every picture in `openWaterArt.ts`, `waterLightArt.ts`, `ringsArt.ts` and `theVArt.ts` is code-drawn and named there: the water's surface, weed, fish 36 px, the crown 600 px wide, the spear
+200 px, the round fish 112 px, the V 104 px. Cut from sheets the game ships: the otter, 104 px, and the piranha, 114 px. Nothing was spent.
+
+## Learned
+- **Shoot a merge with a fresh page server.** Edited while it runs, vite hands the page two copies of a module: three times I judged a picture whose hour was not on.
+- **Look at the level, not the toy.** The banks, the smear, the pool's edge and the door were each found in a builder's level in minutes. My toys had none of them.
+- **World 5 had already cured two of these for itself** (`pillarHold`, the pits). Before curing: ask which world has it.
+- **A list where nothing ran is not a pass.** `swimBots.ts` said "0/0 PASS" for toys it does not know; it now says so and fails.

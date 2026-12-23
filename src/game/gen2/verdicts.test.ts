@@ -5,6 +5,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
+import { rolledOf } from '../rolledSample.ts';
 import '../headlessDom.ts';
 import { ALL_VERDICTS, ARC_VERDICTS, firstRunVerdicts, judgeRoll, NOT_JUDGED_ALL, type Judged11 } from './verdicts.ts';
 import { APEX, BANDS, BODY_H, FLOWN_ARCS, gapEnvelope, lesserArcs, linkArcs, riseEnvelope } from './reach.ts';
@@ -242,12 +243,14 @@ test('the verdict path holds no closed-form figure: reach.ts and verdicts.ts nam
 // pins exactly on link #5 (INT-11 11-15): with placement main's lay again (INT-10d) both stages build as main builds them, all four hashes)
 const MAIN: Record<string, [string, string]> = {
   // (6-7 stands where 5-7 did, the lead's yes, 12-23: the case asks that a ROLLED stage builds as on live main, and 5-7 is laid by hand since 12-22, so no
-  //  roll builds it. 6-7's hashes were taken on main ba83039a1 itself. When World 6 goes hand-made this needs the next stage still rolled, the same way)
+  //  roll builds it. 6-7's hashes were taken on main ba83039a1 itself. Laid by hand it is asked no more, and 7-1 holds
+  //  the case alone; when that goes too this needs the next stage still rolled, its hashes taken on main the same way)
   '6-7 normal': ['2df6d2e52614d6b7', '210fb896599c6be0'], '6-7 easy': ['ee8a798ae1f88bba', 'bb8a2d8e60434f01'],
   '7-1 normal': ['f8a654ca25181450', '47c0b9f0e96ceb9e'], '7-1 easy': ['ddbb0b767ba92e8b', '0b61ef8ebb835d41'],
 };
 const h = (x: unknown) => createHash('sha256').update(JSON.stringify(x)).digest('hex').slice(0, 16);
-for (const id of ['6-7', '7-1']) {
+assert.ok(rolledOf(['6-7', '7-1']).length > 0, 'a rolled stage outside the boundary to read against main');
+for (const id of rolledOf(['6-7', '7-1'])) {
   test(`${id} (outside THE BOUNDARY) builds as on main and carries every verdict as notJudged, with its drops`, () => {
     assert.ok(GEN2_STAGES[id], `${id} is a gen2 stage`);
     for (const d of ['normal', 'easy'] as const) {
