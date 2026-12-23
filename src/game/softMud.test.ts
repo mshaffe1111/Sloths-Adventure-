@@ -357,8 +357,8 @@ test('shut mud is a wall to a swimmer and to whatever carries him; under water h
       // and dug: he holds his height at it, three scoops, open, and he is through
       Object.assign(m, { left: 3, u: 0 });
       swimTo(r, SEA.wall.x0 - 90, 1060);
-      let n = 0, t0 = -1;
-      while (m.left > 0 && n++ < 200) { r.frame({ right: true }); if (m.push && t0 < 0) t0 = n; if (t0 >= 0) assert.ok(r.p.y > 1000 && r.p.y < 1112, `held at ${Math.round(r.p.y)}`); }
+      let n = 0, t0 = -1, y0 = 0;
+      while (m.left > 0 && n++ < 200) { r.frame({ right: true }); if (m.push && t0 < 0) { t0 = n; y0 = r.p.y; } if (t0 >= 0) assert.ok(Math.abs(r.p.y - y0) < 26, `${s}: he slid from ${Math.round(y0)} to ${Math.round(r.p.y)}`); }
       const secs = (n - t0) / 30, each = s === 'easy' ? DIG.easy : DIG.each;
       assert.ok(m.left === 0 && m.plat.broken && secs < each * 3 + 1.1, `${s}: ${secs.toFixed(1)} s`);
       assert.ok(eng(r).moments.includes(mudOpen('sea')) && eng(r).moments.includes(mudDigging('sea')), 'the same moments');
