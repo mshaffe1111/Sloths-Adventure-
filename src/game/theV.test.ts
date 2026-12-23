@@ -21,7 +21,7 @@ import { threadFixtureConfig, threadFixtureFor, threadFixtureLevel } from './thr
 import { V_AT, V_TOY, vRow, vToyLayout } from './direct/theVHarness.ts';
 import { hangOf, inMud, MUD_OFF, pokeTimes, standFor, TOES, V, V_HELP, V_MOMENTS, type VRow } from './theV.ts';
 import { RINGS_HELP } from './ringsUp.ts';
-import { paintV, V_FRAMES, WAKE_LONG, type VFrame } from './theVArt.ts';
+import { drawMudBank, paintV, V_FRAMES, WAKE_LONG, type VFrame } from './theVArt.ts';
 import type { PieceHost } from './stagePiece.types.ts';
 import { ROPE_FRAMES } from './heroRopeData.ts';
 import { ROPE_K } from './heroRope.ts';
@@ -511,4 +511,17 @@ test('his wake ends clear of the light, whichever way he whips round; by night h
     assert.equal(drawn(under), 1, 'under a root his eyes alone');
     assert.equal(drawn(under, 0.2), 0, 'and not while he pokes: he is seen by that');
   });
+});
+
+test('a mud bank by night is the night\'s own colour and by day its own brown: two pictures, and at the edge of the dark a little of both', () => {
+  const made: string[] = [], real = (globalThis as { document?: unknown }).document, pic = () => { const c = { width: 0, height: 0, getContext: () => new Proxy({} as Record<string, unknown>, { get: (t, k) => t[k as string] ?? (() => ({ addColorStop() {} })), set: (t, k, v) => { if (k === 'globalCompositeOperation') made.push(v as string); t[k as string] = v; return true; } }) }; return c; };
+  (globalThis as { document?: unknown }).document = { createElement: pic };
+  try {
+    const seen: Array<[unknown, number]> = [], ctx = { globalAlpha: 1, drawImage(this: { globalAlpha: number }, c: unknown) { seen.push([c, this.globalAlpha]); } } as unknown as CanvasRenderingContext2D;
+    drawMudBank(ctx, 0, 97, 0); assert.deepEqual(made, [], 'by day nothing is painted over');
+    drawMudBank(ctx, 0, 97, 0, 1); assert.deepEqual(made, ['color', 'destination-in']);
+    drawMudBank(ctx, 0, 97, 0, 0.25); drawMudBank(ctx, 0, 97, 0);
+    assert.deepEqual(seen.map((q) => q[1]), [1, 1, 0.75, 0.25, 1]);
+    assert.ok(seen[0][0] !== seen[1][0] && seen[2][0] === seen[0][0] && seen[3][0] === seen[1][0] && seen[4][0] === seen[0][0], 'each baked once');
+  } finally { (globalThis as { document?: unknown }).document = real; }
 });

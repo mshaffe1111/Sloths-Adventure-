@@ -53,7 +53,7 @@ const barnacle = (g: G, x: number, y: number, r: number) => {
   g.fillStyle = '#2f3b40'; g.beginPath(); g.ellipse(x, y - r * 1.28, r * 0.42, r * 0.2, 0, 0, 7); g.fill();
 };
 /** a heap of mud, w px wide at the water: out of it low and uneven, running out thin to both sides; under it a broad soft foot, a little wider, lost in the gray (ENG-W6MUD) */
-const MUD = { line: 36, deep: 122, side: 58 } as const;
+const MUD = { line: 36, deep: 122, side: 58, night: '#56667c' } as const;
 const heap = (u: number, w: number): number => {
   const e = Math.max(0, Math.min(1, Math.min(u, 1 - u) / 0.42)), rise = e * e * (3 - 2 * e), H = Math.max(13, Math.min(20, w * 0.12));
   return MUD.line + 5 - (H + 5) * rise * (1 + 0.1 * Math.sin(u * 11 + w * 0.05) + 0.06 * Math.sin(u * 23 + 1));
@@ -288,16 +288,25 @@ export function drawGiven(ctx: G, x: number, y: number, top: number): void {
   const c = pic('fruit');
   if (c && show > 0) ctx.drawImage(c, 0, 0, f.w * DENSITY, show * DENSITY, x - f.w / 2, foot - f.h, f.w, show);
 }
-/** a low heap of wet mud, standing a little out of the water, from x0 to x1 (the rule's own: where he cannot get in). One picture a width, baked once */
-export function drawMudBank(ctx: G, x0: number, x1: number, water: number): void {
-  const w = Math.round(x1 - x0), W = w + 2 * MUD.side, h = MUD.line + MUD.deep, key = `mudBank/${w}`;
+/** a low heap of wet mud, standing a little out of the water, from x0 to x1 (the rule's own: where he cannot get in); `night` 0 to 1: brown by day, by night the
+ *  blue-gray of the roots and the water round it. One picture a width by day and one by night, each baked once */
+export function drawMudBank(ctx: G, x0: number, x1: number, water: number, night = 0): void {
+  if (night > 0 && night < 1) { const was = ctx.globalAlpha; ctx.globalAlpha = was * (1 - night); drawMudBank(ctx, x0, x1, water); ctx.globalAlpha = was * night; drawMudBank(ctx, x0, x1, water, 1); ctx.globalAlpha = was; return; }
+  const w = Math.round(x1 - x0), W = w + 2 * MUD.side, h = MUD.line + MUD.deep, key = `mudBank/${w}${night ? '/night' : ''}`;
   let c = baked.get(key);
   if (!c) {
     if (typeof document === 'undefined') return;
     c = document.createElement('canvas'); c.width = W * DENSITY; c.height = h * DENSITY;
     const g = c.getContext('2d');
     if (!g) return;
-    g.scale(DENSITY, DENSITY); g.translate(MUD.side, 0); paintHeap(g, w, h); baked.set(key, c);
+    g.scale(DENSITY, DENSITY); g.translate(MUD.side, 0); paintHeap(g, w, h);
+    if (night) {
+      // (its own light and dark kept, only its colour changed: painted over, then cut back to the heap)
+      const day = document.createElement('canvas'), d = day.getContext('2d');
+      day.width = c.width; day.height = c.height;
+      if (d) { d.drawImage(c, 0, 0); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'color'; g.fillStyle = MUD.night; g.fillRect(0, 0, c.width, c.height); g.globalCompositeOperation = 'destination-in'; g.drawImage(day, 0, 0); }
+    }
+    baked.set(key, c);
   }
   ctx.drawImage(c, x0 - MUD.side, water - MUD.line, W, h);
 }
