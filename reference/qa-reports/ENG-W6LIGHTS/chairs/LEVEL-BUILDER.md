@@ -48,8 +48,8 @@ The giants' shins behind, any words, any paint. The sigh, the grunt and the wave
 ## Counted, all 120 orders of the first carving with all 24 of the second, by touch (`climbs.txt`)
 | The last climb, from the ground to the ledge behind the eleventh; looks 0 to 0.3 s each time | Normal | Easy |
 |---|---|---|
-| a hand that knows his order | never wrong, 24 to 30 s | never wrong, 28 to 34 s |
-| one that knows nothing, and learns | 6 wrong, 48 to 63 s | 6 wrong, 55 to 72 s |
+| a hand that knows his order | never wrong, 25 to 28 s by how long it looks, 30 at the longest | never wrong, 29 to 33 s by how long it looks, 37 at the longest |
+| one that knows nothing, and learns | 6 wrong, 50 to 58 s by how long it looks, 64 at the longest | 6 wrong, 57 to 66 s by how long it looks, 72 at the longest |
 | from a fall till he stands at his question again | 3.1 s at the most | 4.6 s at the most |
 | from the ninth past the tenth, or from the tenth past the eleventh | 0 | 0 |
 | the hop from the tenth to the eleventh, whatever he does with his second hop | 30 of 36 | 36 of 36 |
