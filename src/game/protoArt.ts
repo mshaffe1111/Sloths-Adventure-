@@ -2124,6 +2124,7 @@ function drawGround(ctx: CanvasRenderingContext2D, platforms: Platform[], banks:
     // (a hollow's hurt floor, gen2 pit 'hurt': its hole is painted whole by World 1's pit painter, w1Pits.ts. This shade's straight sides
     // stood under its thorns as a blue-grey box, the lead 11-12)
     if (p.pit === 'hurt') continue;
+    if (p.bed) continue; // [ENG-W6TIDE] (the bed of an open water is no pit's floor: the shade lay across the clear water as a dark band)
     // (a piece of a stacked lower leg is no pit's floor between two banks of the leg over it)
     const near = cs.length && underCeiling(p, cs) ? tall.filter((q) => !ceilingsOver(q, cs).length) : tall;
     // (nor a floor a wall of earth hangs in the air over: 5-9's rooms stand over one another, and a floor 600 px up shaded a straight-sided box of the
@@ -3033,7 +3034,7 @@ export function drawProtoScene(
   // (a draped pair hangs over a plain bough: no kapok perch at its top, pairArt.ts)
   const tops = vines.filter((v) => v.vineType === 'tree_climb' && !v.rope && !v.pair && !v.field);
   for (const p of platforms) {
-    if (!vis(p) || !perchable(p)) continue;
+    if (!vis(p) || !perchable(p) || p.planks || p.hung === 'board') continue; // (a plank walk and a hung board are their piece's to draw: pieces/plankPiece.ts)
     // (World 8's fungus steps and knot perches: the painted brackets, w8FungusArt.ts)
     // (World 3's glowing grotto caps on the shelf hops, their stalks grown down to whatever is under them: w3CapsArt.ts)
     if (p.style === 'fungus_shelf' && kitWorld === 3) {

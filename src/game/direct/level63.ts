@@ -99,12 +99,8 @@ function lay63(s: Setting): { layout: DirectLayout; marks: Marks63 } {
   const shore = () => { w.x1 = x; if (w.kind === 'clear') b.floors.push({ x0: w.x0, x1: w.x1, y: BED }); b.water.push(w); };
   /** a root he can stand on, its legs in the water */
   const root = (g: number, width: number, up: number) => { x += E(g); w.roots = [...w.roots!, { x0: x, x1: x + width, up }]; b.petals.push(petal(x - E(g) / 2, up, 104)); x += width; };
-  /** a bough over the water on stilts: nothing stands in the air */
-  const bough = (x0: number, x1: number, up: number, more: Partial<Floor> = {}): Span => {
-    b.floors.push({ x0, x1, y: SEA - up, style: up < 200 ? 'moss_stone' : 'branch', thin: 24, ...more });
-    if (up < 200) w.dress = [...w.dress!, ...(x1 - x0 > 200 ? [0.1, 0.9] : [0.5]).map((k, i) => ({ n: 'stilt' as const, x: Math.round(x0 + (x1 - x0) * k), b: SEA - up + 14, w: 16, foot: SEA + 26, v: (i % 2) as 0 | 1 }))];
-    return { x0, x1, up };
-  };
+  /** a short old board on two lianas that run up out of the picture: a hung thing may be in the air, a stump may not (the lead, 12-23) */
+  const bough = (x0: number, x1: number, up: number, more: Partial<Floor> = {}): Span => { b.floors.push({ x0, x1, y: SEA - up, style: 'moss_stone', thin: 24, hung: 'board', ...more }); return { x0, x1, up }; };
   /** the neighbours, one after another; a petal at the top of the hop to each */
   let top = 118;
   const backs = (...list: Next[]): NeighbourRow[] => list.map(({ g, by, ...q }) => {
@@ -149,7 +145,7 @@ function lay63(s: Setting): { layout: DirectLayout; marks: Marks63 } {
 
   // 2 TURTLES, wet: each holds him a little less, each hop is a little wider
   beat('2 turtles');
-  say(x - 60, LINES_63.turtle, { unless: 'on:turtle' });
+  say(x - 60, LINES_63.turtle, { unless: 'on:turtle', passX: x + 700 });
   bank(210, 70, { flag: 70 });
   water('clear');
   backs({ who: 'turtle', g: 70, hold: 3.4 }, { who: 'turtle', g: 88, hold: 2.9 }, { who: 'turtle', g: 108, hold: 2.5 });
@@ -163,7 +159,7 @@ function lay63(s: Setting): { layout: DirectLayout; marks: Marks63 } {
 
   // 3 THE HERON. On low, off high; then the leaf, from the ledge down over clear water; and a second one, under the broken high road
   beat('3 the heron');
-  say(x + 20, LINES_63.heron, { unless: 'on:heron' });
+  say(x + 20, LINES_63.heron, { unless: 'on:heron', passX: x + 1100 });
   bank(170, 104, { flag: 90 }); bank(130, 64);
   water('clear');
   backs({ who: 'calf', g: 74, by: 80 });
@@ -172,19 +168,19 @@ function lay63(s: Setting): { layout: DirectLayout; marks: Marks63 } {
   water('clear');
   for (const k of [0.2, 0.45, 0.7, 0.95]) b.petals.push(petal(x + 330 * k, 0, 266 - 130 * k * k));
   { w.roots = [{ x0: x, x1: x + BAR.w, up: BAR.up }]; x += 330; w.roots = [...w.roots, { x0: x, x1: x + 170, up: 60 }]; x += 170; }
-  const a = x, hi = [bough(a + 66, a + 270, 146), bough(a + 270 + E(104), a + 362 + E(104), 250), bough(a + 362 + E(212), a + 454 + E(212), 350)];
+  const a = x, hi = [bough(a + 66, a + 270, 146), bough(a + 270 + E(104), a + 374 + E(104), 250), bough(a + 374 + E(204), a + 478 + E(204), 350)];
   top = 84;
   backs({ who: 'turtle', g: 90, hold: 2.5 }, { who: 'calf', g: 72, by: 80 }, { who: 'turtle', g: 100, hold: 2.4 });
   top = 118;
   heron(82, HIGH.heron, 280, HIGH.ledge, { flag: 90 });
   // (the road goes on over her ledge: he jumps off her head under it with room to spare, and from the ledge no double jump reaches it: only the road leads on)
-  { const L = herons[herons.length - 1].ledge; hi.push(bough(L.x0 - 60, L.x0 + 44, 460), bough(L.x0 + 44 + E(160), L.x0 + 154 + E(160), 472, easy ? {} : { crumble: true }), bough(L.x0 + 154 + E(345), L.x0 + 324 + E(345), 502)); }
+  { const L = herons[herons.length - 1].ledge; hi.push(bough(L.x0 - 60, L.x0 + 44, 460), bough(L.x0 + 34 + E(160), L.x0 + 174 + E(160), 472, easy ? {} : { hung: undefined, crumble: true, planks: true }), bough(L.x0 + 154 + E(345), L.x0 + 324 + E(345), 502)); }
   for (const [i, q] of hi.entries()) if (i > 0 && i < hi.length - 1) b.petals.push(petal((q.x0 + q.x1) / 2, q.up));
   { const q = hi[hi.length - 1], cx = (q.x0 + q.x1) / 2; for (let i = 0; i < 8; i++) b.petals.push(petal(cx + 62 * Math.cos((i * TAU) / 8), q.up, 90 + 58 * Math.sin((i * TAU) / 8))); b.hearts.push({ x: Math.round(cx), floor: SEA - q.up - 56 }); }
 
   // 4 FOUR ASLEEP: one never stirs, one yawns toward him, one yawns once he is on it, one at its far end as he comes
   beat('4 four asleep');
-  say(x + 20, LINES_63.caiman, { unless: 'on:caiman' });
+  say(x + 20, LINES_63.caiman, { unless: 'on:caiman', passX: x + 900 });
   bank(180, 130, { p: [90] }); bank(200, 64, { p: [100] });
   water('clear');
   backs({ who: 'caiman', g: 72, face: 'left' }, { who: 'caiman', g: 64, face: 'left', yawns: 'near' }, { who: 'caiman', g: 92, yawns: 'on' }, { who: 'caiman', g: 70, yawns: 'near' });

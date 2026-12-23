@@ -105,7 +105,12 @@ import { V_TOY, vToyLayout, V_WORDS } from './direct/theVHarness.ts'; // (ENG-W6
 import { CLAW_ROOT_TOY, CLAW_ROOT_WORDS, clawRootToyLayout } from './direct/clawRootHarness.ts'; // (ENG-W6CLAW)
 import { HERD_TOY, HERD_WORDS, herdToyLayout, NEIGHBOURS_TOY, neighboursToyLayout } from './direct/herdHarness.ts'; // (ENG-W6HERD)
 import { LIGHT_TOY, lightToyLayout, LIGHT_WORDS } from './direct/waterLightHarness.ts'; // (ENG-W6A)
+import { PLANK_TOY, PLANK_WORDS, plankToyLayout } from './direct/plankHarness.ts'; // (ENG-W6BASKET)
+import { LUNCH_TOY, BASKET_WORDS, lunchToyLayout, QUEUE_TOY, queueToyLayout } from './direct/basketHarness.ts'; // (ENG-W6BASKET)
+import { SOFT_MUD_TOY, softMudToyLayout, SOFT_MUD_WORDS } from './direct/softMudHarness.ts'; // (ENG-W6MUD)
+import { DOT_PLACE_TOY, dotPlaceToyLayout, DOT_PLACE_WORDS } from './direct/dotPlaceHarness.ts'; // (ENG-W6MUD)
 import { qaBuild } from './playRecorder.ts'; // (ENG-SWIM)
+import { LOW_TOY, lowToyLayout, MARKS_TOY, marksToyLayout, TIDE_WORDS } from './direct/tideHarness.ts'; // [ENG-W6TIDE]
 
 export const THREAD_FIXTURE_ID = '3-96';
 
@@ -415,6 +420,15 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   neighbours: { id: NEIGHBOURS_TOY, layout: neighboursToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...HERD_WORDS.neighbours }, qa: true },
   herd: { id: HERD_TOY, layout: herdToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...HERD_WORDS.herd }, qa: true },
   // [/ENG-W6HERD]
+  // [ENG-W6BASKET]
+  lunch: { id: LUNCH_TOY, layout: lunchToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...BASKET_WORDS.basket }, qa: true },
+  queue: { id: QUEUE_TOY, layout: queueToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...BASKET_WORDS.queue }, qa: true },
+  planks: { id: PLANK_TOY, layout: plankToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...PLANK_WORDS }, qa: true },
+  // [/ENG-W6BASKET]
+  softmud: { id: SOFT_MUD_TOY, layout: softMudToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...SOFT_MUD_WORDS.mud }, qa: true }, // (ENG-W6MUD)
+  dotplace: { id: DOT_PLACE_TOY, layout: dotPlaceToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...DOT_PLACE_WORDS.dot }, qa: true }, // (ENG-W6MUD)
+  lowtide: { id: LOW_TOY, layout: lowToyLayout, from: '6-1', cfg: { travel: 'up', asides: false, miniIndex: 1, objectiveType: 'sprint', ...TIDE_WORDS.low }, qa: true }, // [ENG-W6TIDE]
+  marks: { id: MARKS_TOY, layout: marksToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...TIDE_WORDS.marks }, qa: true }, // [ENG-W6TIDE]
   mud: { id: MUD_TOY, layout: mudToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...SWIM_WORDS.mud }, qa: true },
   // (World 5's soft ground, ENG-W5A: on 5-1's config, its world's look)
   soft: { id: SOFT_TOY, layout: softToyLayout, from: '5-1', cfg: { asides: false } },

@@ -88,7 +88,7 @@ export const LOG = { w: 220, h: 100 } as const;
 export interface StageHint {
   x: number; text: string; pad: string; keys: string; shown?: boolean;
   /** a water line (openWater.ts, ENG-SWIM): what it teaches. Once he has done it the line goes, and one still to come is never said */
-  does?: 'swim' | 'dive' | 'leap';
+  does?: 'swim' | 'dive' | 'leap' | import('./clawRoot.ts').ClawMove | /* [ENG-W6BASKET] in a basket; sat out a look; out and into the next one; on down the line */ 'hide' | 'still' | 'over' | 'line';
   done?: boolean;
   /** only when Pokey is this low or lower (fell to the floor) */
   belowY?: number;

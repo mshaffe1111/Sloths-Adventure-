@@ -114,6 +114,8 @@ export interface PieceHost {
   waterHushed?(x: number): boolean;
   /** the root standing in the water at x shivers this step, `k` 0..1: something is under it (pieces/openWaterPiece.ts draws its roots). Unset: none does */
   waterShiver?(x: number, k: number): void;
+  /** he has just done what a laid line teaches (Say.does): it goes if it is up, and is never said if it was still to come (ENG-W6BASKET). Unset: no guide */
+  did?(what: NonNullable<import('./protoStage.ts').StageHint['does']>): void;
   /** the puzzle kit's glowing things this step (puzzlePlay.ts lights(): a bead set down, landed or flying, a lit cradle; a carried bead
    *  is dim and gives none): world middle and radius. Unlike lightAt it is the rooms' own state, the same headless. Unset: none */
   kitLights?(): ReadonlyArray<{ x: number; y: number; r: number }>;
@@ -138,6 +140,26 @@ export interface PieceHost {
   /** he is thrown up at `up` px/s, and across at `vx` (unset: as he goes): a launch, never cut short as a tapped jump is */
   toss?(up: number, vx?: number): void;
   // [/ENG-W6HERD]
+  // [ENG-W6MUD]
+  /** what may cost him now, and its warning (StagePiece.guideDangers, all of them, and the cast's of World 5): pushed onto `out`. Dot keeps off them (dotPlace.ts) */
+  dangers?(out: Array<{ x0: number; y0: number; x1: number; y1: number }>): void;
+  // [/ENG-W6MUD]
+  // [ENG-W6TIDE: water to a mark, pieces/tidePiece.ts]
+  /** has this moment come on this stage run (`moment`, above)? */
+  had?(name: string): boolean;
+  /** the stage's open water as it runs, or none */
+  openWater?(): import('./pieces/openWaterPiece.ts').OpenWaterPiece | null;
+  /** the place a lost life puts him back at now (his last flag, or the start) */
+  flag?(): { x: number; y: number } | null;
+  /** from now a lost life puts him back here, whichever way the level runs: his old place is under water (`respawnAt` only ever moves it on) */
+  flagAt?(x: number, y: number): void;
+  /** the ground he stood on before now is no place to put him back on (it lies under water) */
+  forgetGround?(): void;
+  /** the way his thumb is held now (pieces/turnPiece.ts: pushing on against a wheel), 0 for neither */
+  readonly steer?: -1 | 0 | 1;
+  /** the picture leaves him, goes this way and comes back; the world is held meanwhile, and any press ends it (lookAlong.ts) */
+  travel?(row: import('./lookAlong.ts').TravelRow): void;
+  // [/ENG-W6TIDE]
   /** the view: its left and top in world px and its size in screen px, and the zoom (a 'screen' piece maps world to screen by it) */
   readonly view: { readonly x: number; readonly y: number; readonly w: number; readonly h: number; readonly zoom: number };
 }
