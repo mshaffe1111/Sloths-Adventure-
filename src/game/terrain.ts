@@ -1387,7 +1387,7 @@ export function renderWorldObjects(
   // (two passes, bouncy then the rest, each in stage order: the same order a stable sort gave, without a sorted copy every frame)
   for (let pass = 0; pass < 2; pass++) for (const p of platforms) {
     if ((p.type === 'bouncy') !== (pass === 0)) continue;
-    if (p.x + p.width < left || p.x > right || p.broken) continue;
+    if (p.x + p.width < left || p.x > right || p.broken || p.planks || p.hung === 'board') continue;
     const r = rng(Math.abs(p.id) * 97 + 13);
     ctx.save();
     // (what terrain draws this platform as: terrainLook, the one decision footingOf reads too, so the support check matches the screen)
@@ -1417,7 +1417,7 @@ export function renderWorldObjects(
     } else if (tl === 'painted-bank') {
       // the painted ground covers this bank (protoArt.ts drawBankArt, its face undercut where it drops away): only what grows on top
       // (and nothing on a pit's wall, which stands under a bank)
-      if (p.height >= 50) topDecor(ctx, p, look, r, time);
+      if (p.height >= 50 && !p.bed) topDecor(ctx, p, look, r, time);
     } else if (tl === 'ground' || tl === 'step' || tl === 'pillar' || tl === 'earth') {
       const gp = curRig ? undefined : plan.ground.get(p);
       if (tl === 'ground' && gp) {
