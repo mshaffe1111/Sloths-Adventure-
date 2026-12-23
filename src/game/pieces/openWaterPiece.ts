@@ -711,6 +711,8 @@ export function fitBeds(r: OpenWaterRow, all: Bed[], platforms: readonly Platfor
     // (a step of its own ground: the sand has drifted in against it and thins out, it never ends on a cut. Not on a
     // shelf with an open edge: that is a thin slab of its own; ENG-W6TIDE)
     else if (l && upL > 0 && upL <= LOW_WALL && !(q && q.y > b.y)) { b.endL = 'under'; b.x0 = b.w0 - UNDER_FACE; drifts.add(b); }
+    // (a step of a stair, the wall behind it and a drop before it: a cushion of sand, worn off at both ends. Cut square against the wall it hung there like a brick)
+    else if (upL > 0 && upL <= LOW_WALL && q && q.y > b.y) b.endL = 'open';
     // (its foot stands over the water's and the sand's end there)
     if (!l && upL > 0 && upL <= LOW_WALL) b.lowL = b.y - upL;
     if (!q && upR > 0 && upR <= LOW_WALL) b.lowR = b.y - upR;
@@ -723,6 +725,7 @@ export function fitBeds(r: OpenWaterRow, all: Bed[], platforms: readonly Platfor
     else if ((q && q.y > b.y) || drops(b.w1, 'w0', b.y) || (upR > 0 && upR <= LOW_WALL && hangs(b.w1, 'left', b.y))) b.endR = 'open';
     else if (q && q.w1 - q.w0 < UNDER_FACE * 2 && beds[i + 2]?.y === b.y) b.x1 = q.w1;
     else if ((q && upR > 0 && upR <= LOW_WALL && b.endL !== 'open') || (upR > LOW_WALL && (q || leans(b.w1, 'left', b.y)))) { b.endR = 'under'; b.x1 = b.w1 + (b.endL === 'open' ? UNDER_SLAB : UNDER_FACE); if (upR <= LOW_WALL) drifts.add(b); }
+    else if (upR > 0 && upR <= LOW_WALL && b.endL === 'open') b.endR = 'open';
   });
   // (the foot of a wall under what hangs on it, broken earth, protoArt.ts nooks: the sand thins out just inside it, or on a thin shelf meets it flush)
   const nooked = (x: number, side: 'left' | 'right', y: number) => {
@@ -739,8 +742,8 @@ export function fitBeds(r: OpenWaterRow, all: Bed[], platforms: readonly Platfor
     if (last !== b) {
       b.x1 = last.x1; b.endR = last.endR;
       // (a run that is a slab at its other end meets a step flush, as one bed alone does)
-      if (b.endR === 'open' && drifts.has(b)) { b.endL = undefined; b.x0 = b.w0; }
-      if (b.endL === 'open' && drifts.has(last)) { b.endR = undefined; b.x1 = last.w1; }
+      if (b.endR === 'open' && drifts.has(b)) { b.endL = 'open'; b.x0 = b.w0; }
+      if (b.endL === 'open' && drifts.has(last)) { b.endR = 'open'; b.x1 = last.w1; }
     }
     if (!b.endL && b.endR !== 'open' && b.x0 === b.w0 && nooked(b.w0, 'right', b.y)) { b.endL = 'under'; b.x0 = b.w0 - NOOK; }
     if (!b.endR && b.endL !== 'open' && b.x1 === last.w1 && nooked(last.w1, 'left', b.y)) { b.endR = 'under'; b.x1 = last.w1 + NOOK; }
