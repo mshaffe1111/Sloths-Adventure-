@@ -12,7 +12,9 @@ anywhere. The three dots, top left: 1.5, 2.0, 2.5, 3.0 on Normal and Easy, "Rest
    bloom 2 took under half of bloom 1's time.
 2. **The sounds have not been heard by me.** The bloom's note, the five lights and his breath are new, made in code (src/audio/sfx.ts). The breath
    matters most: in the black it is what says the phone is not off.
-3. **The level bots cannot use a bloom yet.** Only the toy's own hand can. No level can be built on it until they learn it.
+3. **A player who only ever goes right never gets home from the first gap.** CHECKED: the two plain bots (plainBots.ts) run past the bloom, fall, and
+   jump at the far wall for good. The way out is 900 px behind him, out of an upright view, and nothing there says so. The bloom calls only when he is by
+   it again. A person turns round; a small child may not. My idea, not built: down there for 3 s, the loose lights drift back toward the bloom.
 4. **The hop between the holes was not tried with a real child's jump.** The stair's steps and the way back out of a gap are 80 to 82 px, a plain
    jump is about 97: a tight one. Two jumps always do it.
 5. **The picture is gray stand-in art** and the dream is black with five lights, as the brief asks.
@@ -61,7 +63,7 @@ Swept from the floor, both steps, the hollow's floor and the wall's foot: nothin
 | The lock | 816 of 816 builds, 102 of 102 stages unchanged against 9c81fa891c | lock.txt |
 | Whole test files of what I touched | 510 of 510 on 4b74261ba5: input, touch, idle clips, direct levels, audio, pieces, fixtures, hands, 5-9, the door | |
 | tsc, generality, known lists, the ship build, chunkcheck | PASS | |
-| Draw limits (drawcheck) | running as this is written; the live stages only, the toy is not among them | |
+| Draw limits (drawcheck) | PASS on 4b74261ba5, 58 of 58 asked. The live stages only, the toy is not among them | drawcheck.txt |
 | The toy's own drawing | at most 147 fills, 21 strokes, 56 pictures, 8 round gradients a frame, sideways at 2x | |
 | clipcheck, kbdcheck, paintcheck, the slow bots | NOT RUN: no menu, no block and no level changed | |
 
@@ -69,6 +71,27 @@ Swept from the floor, both steps, the hollow's floor and the wall's foot: nothin
 inputEngine.ts counts touches begun, where they are, and the times whoever plays was taken from the glass. engine.ts gives a piece the glass, and holds
 his thumbs while a piece says it holds him. heroClips.ts lets a piece choose his idle clip. lay.ts knows `nightBlooms`; a bloom's row is a list of
 places, and nothing in it knows World 8. A live stage has none, so none of it runs there but the counting.
+
+## The level bots (the lead's second job, e0a8337a10)
+Without the skill: 0 of 9 get to the door. They climb out of the gap by themselves and leap into it again. With it (tools/inspect/sleepBot.ts, one
+line in firsttimer.ts): **540 of 540** to the door with no rescue, five bots, both settings, seeds 1 to 20, by the fake pad, by the touch layer and
+with the phone upright. **Never stuck: 0 of 690.** Put down on every floor he can get to, every 60 px, with none, one, two or all three blooms slept by,
+he gets to the door by himself; the longest way home is 51 s.
+
+| Part | What he does | Planted off |
+|---|---|---|
+| stop | walks to a bloom on his floor and stands. The kid and the child, every other seed, run past the first one and fall once | red |
+| off | both thumbs off, after a wait of his own | red |
+| wake | looks at the lights, then his thumb comes down the way he is going | red |
+| cross | walks the lights where they are level, hops them where they climb | red |
+| back | turns round at the far wall and climbs out by the near side | red |
+
+**The waits are guesses.** At his first bloom: expert 0.6 s, middle 1.2, adult 1.6, child 3, and the kid's thumb rests until the bloom has bowed (8 s in all).
+Nobody has been watched. They say what a wait costs a level; they do not say a child finds it. Correct them from Matt's plays.
+The older bots are unmoved: all 200 calibration runs replay exactly as committed, 71 of 71 in the bot tests (tierBots, firsttimer, castBots, plainBots).
+The skill's own test (sleepBots.test.ts, 7 of 7, 28 s) is a new unit in tools/engine/rolled.units.json, so CI will run it.
+He reads the row, never a stage, so it works on any World 8 level laid with `nightBlooms`. **Not covered:** a bloom in a dream that is more than lights, and
+anything of 8-1's sleepwalk: those are not built.
 
 ## Found, not mine
 Nothing.
@@ -80,5 +103,5 @@ Nothing.
 - Never edit a file while the tests that load it are running: one red was my own half-made edit.
 
 ## Hours and cost
-12:26 to 1:15 PM ET, with about 6 minutes of it on release B's door test. Cost: the whole session, 5-9 included, stood at $135 at 12:53 PM; I have no
+The bots' skill: 1:17 to 1:44 PM ET. The toy: 12:26 to 1:15 PM ET, with about 6 minutes of it on release B's door test. Cost: the whole session, 5-9 included, stood at $135 at 12:53 PM; I have no
 figure for the toy alone.

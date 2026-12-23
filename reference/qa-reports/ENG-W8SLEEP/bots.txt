@@ -1,0 +1,40 @@
+tools/inspect/sleepBots.ts --seeds 1-20, at e0a8337a10: by the fake pad, by the touch layer, and with the phone upright
+== 
+kid normal: 20/20, rescues 0, stuck notes 0, times 50,45,52,45,48,45,50,45,49,45,48,45,50,45,50,45,50,45,49,45 s
+kid easy: 20/20, rescues 0, stuck notes 0, times 51,47,51,47,50,47,52,47,50,47,50,47,51,47,51,47,51,47,50,47 s
+adult normal: 20/20, rescues 0, stuck notes 0, times 38,38,38,38,38,38,38,38,38,38,38,38,38,39,38,38,38,38,38,38 s
+adult easy: 20/20, rescues 0, stuck notes 0, times 40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40 s
+child normal: 20/20, rescues 0, stuck notes 0, times 53,41,56,44,57,44,54,45,62,44,60,42,58,43,57,46,57,46,54,46 s
+child easy: 20/20, rescues 0, stuck notes 0, times 52,43,43,44,49,42,52,43,50,44,50,45,53,43,52,46,54,42,55,42 s
+middle normal: 20/20, rescues 0, stuck notes 0, times 38,38,39,39,39,39,38,38,38,39,40,39,38,38,38,38,39,38,38,38 s
+middle easy: 20/20, rescues 0, stuck notes 0, times 40,40,40,40,41,40,40,40,40,41,40,41,40,40,40,40,41,40,41,40 s
+expert normal: 20/20, rescues 0, stuck notes 0, times 38,38,38,38,37,38,38,37,38,37,37,38,37,38,37,37,37,38,38,37 s
+sleepBots: 180/180 to the door with no rescue
+== --input touch
+kid normal: 20/20, rescues 0, stuck notes 0, times 50,45,50,45,50,45,50,45,50,45,50,45,50,45,50,45,50,45,50,45 s
+kid easy: 20/20, rescues 0, stuck notes 0, times 51,47,51,47,51,47,52,47,52,47,51,47,52,47,51,47,52,47,52,47 s
+adult normal: 20/20, rescues 0, stuck notes 0, times 38,38,38,38,38,38,38,38,38,38,38,38,38,39,38,38,38,38,38,38 s
+adult easy: 20/20, rescues 0, stuck notes 0, times 40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40 s
+child normal: 20/20, rescues 0, stuck notes 0, times 56,41,52,44,51,44,54,45,57,44,56,42,55,43,55,46,55,46,49,46 s
+child easy: 20/20, rescues 0, stuck notes 0, times 52,43,42,44,49,42,52,43,50,44,50,45,53,43,52,46,54,42,55,42 s
+middle normal: 20/20, rescues 0, stuck notes 0, times 38,38,39,39,39,39,38,38,38,39,40,39,38,38,38,38,39,38,38,38 s
+middle easy: 20/20, rescues 0, stuck notes 0, times 40,40,40,40,41,40,40,40,40,41,40,41,40,40,40,40,41,40,41,40 s
+expert normal: 20/20, rescues 0, stuck notes 0, times 38,38,38,38,37,38,38,37,38,37,37,38,37,38,37,37,37,38,38,37 s
+sleepBots: 180/180 to the door with no rescue
+== --portrait
+kid normal: 20/20, rescues 0, stuck notes 0, times 50,45,52,45,48,45,50,45,49,45,48,45,50,45,50,45,50,45,49,45 s
+kid easy: 20/20, rescues 0, stuck notes 0, times 51,47,51,47,50,47,52,47,50,47,50,47,51,47,51,47,51,47,50,47 s
+adult normal: 20/20, rescues 0, stuck notes 0, times 38,38,38,38,38,38,38,38,38,38,38,38,38,39,38,38,38,38,38,38 s
+adult easy: 20/20, rescues 0, stuck notes 0, times 40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40 s
+child normal: 20/20, rescues 0, stuck notes 0, times 53,41,56,44,57,44,54,45,62,44,60,42,58,43,57,46,57,46,54,46 s
+child easy: 20/20, rescues 0, stuck notes 0, times 52,43,43,44,49,42,52,43,50,44,50,45,53,43,52,46,54,42,55,42 s
+middle normal: 20/20, rescues 0, stuck notes 0, times 38,38,39,39,39,39,38,38,38,39,40,39,38,38,38,38,39,38,38,38 s
+middle easy: 20/20, rescues 0, stuck notes 0, times 40,40,40,40,41,40,40,40,40,41,40,41,40,40,40,40,41,40,41,40 s
+expert normal: 20/20, rescues 0, stuck notes 0, times 38,38,38,38,37,38,38,37,38,37,37,38,37,38,37,37,37,38,38,37 s
+sleepBots: 180/180 to the door with no rescue
+
+--stuck
+kid normal: 0 stuck of 230 places (0 slept 29, 1 slept 52, 2 slept 69, 3 slept 80), the longest way home 49 s
+kid easy: 0 stuck of 230 places (0 slept 29, 1 slept 52, 2 slept 69, 3 slept 80), the longest way home 51 s
+expert normal: 0 stuck of 230 places (0 slept 29, 1 slept 52, 2 slept 69, 3 slept 80), the longest way home 41 s
+never stuck: 0 of 690
