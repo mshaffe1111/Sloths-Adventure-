@@ -1,6 +1,6 @@
 # ENG-W6STROKE: his climb paints the picture (World 6, piece 15; toy 6-83)
 
-STATE: built, accepted by the lead (10:52 AM), proven but for the last tests. NEXT STEP: read the counts of the tests that import a file I touched; tell ENG-W6A the hash.
+STATE: code cdd5d911bec7dea0dba374cf31103c47ca822706, on World 6's base 5a02e1901. The first screen and the soft trees are accepted by the lead. NEXT STEP: World 5's share, then the paper bird (DIRECT-68's wish), then the draw check and the long test list on the last hash.
 
 ## What it is
 The level starts as ink on bare paper. Paper lies over the forest, and his line takes it away: the forest shows in soft holes round the way he took, in the
@@ -22,6 +22,18 @@ creaking branch and the water are ink too until his colour reaches them. The row
 | `src/game/stageBackdrops.ts` | the toy's sky, w6gold (ART-W6's strips) |
 
 ## The cost
+**Against 4-3, the lead's bar of 1.2x** (code cdd5d911b; pairwalk, 2,940 frames a side; `logs/pairwalk-5-*.txt`):
+| Middle / p95, ms | Upright | Sideways |
+|---|---|---|
+| 4-3 | 20.5 / 32.2 | 24.7 / 45.4 |
+| toy 6-83 | 19.4 / 28.0, 0.95x | 19.4 / 30.1, 0.79x |
+| 6-8 (DIRECT-68's level file at 12:18 PM on this code) | 17.2 / 28.6, 0.84x | 23.1 / 37.5, 0.94x |
+
+Two things that table hides. On 6-8 sideways three single frames took 93 to 102 ms, where 4-3 has none over 85: they look like the claw roots' pictures being made as he first sees them
+(not proven). And the stretch among the big trees (beats 6 to 9) is dearer than the whole: about 30 ms in the middle, walked by another tool with two pages open, so not to be set beside the table.
+MEMORY added for the soft trees: 5 to 14 MB of half inked pictures while he runs among them, half of it let go when he stands.
+
+The first measurements, before the finished look:
 Every frame walked in turns with the same climb without paper (pairwalk d2e19ce6; in my copy the page is also told which way to open). A software renderer:
 read one against another, never the ms alone. Three ways were measured; the lead chose B at 10:53 AM and A and C are out of the code (they stand at e50aad3f).
 | Middle / p95, ms | Upright | Sideways | Screens drawn, worst (limit 7.5) |
@@ -37,7 +49,7 @@ The look back (each frame timed alone): middle 17 ms upright, 15 sideways; its f
 Why it is no dearer: over paper the screen's own leaves, fireflies and dark edge are left out. Without those the climb with no paper is 12.9 and 12.6.
 MEMORY: paper 1.2 MB, ink and paint of the roots 8.5, his line 21 KB (an hour of climbing cannot make it bigger), the look back's picture 4.1, made at the door.
 
-## Proof (code c31655fd1b681a0b07799c7677772f99184e7e9e; logs in `logs/`)
+## Proof of the first whole hash (code c31655fd1b681a0b07799c7677772f99184e7e9e; logs in `logs/`)
 | What | Counts |
 |---|---|
 | Bots, touch, seeds 1 to 12, both settings | 108 of 108 at the door (`bots-c31655fd1.txt`) |
@@ -47,7 +59,16 @@ MEMORY: paper 1.2 MB, ink and paint of the roots 8.5, his line 21 KB (an hour of
 | Own tests | 12 of 12 |
 | tsc, generality, artcheck | clean, 24 literals of 24 known, PASS |
 | drawcheck 6-83, both shapes, bare and coloured | PASS, PASS (4.46 screens at the worst, limit 7.5) |
-| Tests that import a file I touched | 261 files, running; the counts go here |
+| Tests that import a file I touched | 261 files: 260 green, 1 red (stageBackdrops, mine: the toy's sky in the levels' list; cured) |
+
+## Proof since
+| What | Code | Counts |
+|---|---|---|
+| Bots, touch, seeds 1 to 12, both settings | fe8f0cc0c | 108 of 108, no rescue |
+| Bots, kid and adult, 6 seeds each | cdd5d911b | 24 of 24 |
+| Draw check 6-83, bare and coloured | fe8f0cc0c, 174a5d623 | PASS, PASS |
+| Lock against 5a02e1901, 16 layouts, both settings | 321923158 | 102 of 102 stages unchanged; after it only drawing changed |
+| Stroke and claw root tests | cdd5d911b | 43 of 43 |
 
 ## Faults found today, and what now stops them
 | Fault | Root cause | What stops it |
