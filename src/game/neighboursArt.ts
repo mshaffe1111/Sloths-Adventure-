@@ -62,6 +62,8 @@ export function drawNeighbour(ctx: CanvasRenderingContext2D, b: Back, L: Neighbo
   const ph = b.w * 0.7 + b.rest, breath = Math.sin(t * 1.5 + ph), y = b.y - b.up, cut = L.gray ? b.y + 1.5 : NaN;
   // (the shiver: quick, small, side to side; and a stroll's slow roll)
   const x = b.x + (L.shiver > 0 ? Math.sin(t * 58) * (0.8 + 1.8 * L.shiver) : 0), sy = 1 + 0.018 * breath, yawn = yawnOf(b);
+  // (only its head is up: they have come to look)
+  if (L.peek) { if (b.who !== 'heron' && b.who !== 'caiman') put(ctx, `${b.who}-peek${yawn === 2 ? '-wide' : ''}`, b.x, y + 1.6 * breath, b.face, b.y + 1.5); return; }
   if (b.who === 'heron') { heron(ctx, b, L, t, cut, yawn > 0); return; }
   if (b.who === 'caiman') {
     const g = L.gape, wide = yawn === 2 || g > 0.55, half = yawn === 1 || g > 0.12;
@@ -116,7 +118,8 @@ function heron(ctx: CanvasRenderingContext2D, b: Back, L: NeighbourLook, t: numb
 /** over it and him: the water lapping at the body, its wake as it swims, the bubbles at its nose before it goes under. Never a ring: on this water rings
  *  mean that somebody is coming up (ringsUp.ts) */
 export function neighbourWaterline(ctx: CanvasRenderingContext2D, b: Back, L: NeighbourLook, t: number): void {
-  const w = b.w / 2, f = b.face, go = Math.abs(b.v) > 12 ? (b.v > 0 ? 1 : -1) : 0, g = ctx.globalAlpha;
+  if (b.who === 'heron') return;
+  const w = L.peek ? 34 : b.w / 2, f = b.face, go = Math.abs(b.v) > 12 ? (b.v > 0 ? 1 : -1) : 0, g = ctx.globalAlpha;
   if (b.up > -6) for (const d of [-1, 1] as const) {
     const m = Math.sin(t * 1.3 + d + b.w);
     ctx.globalAlpha = g * (0.62 + 0.25 * m);

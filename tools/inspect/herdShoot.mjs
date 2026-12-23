@@ -24,6 +24,7 @@ const SCENES = [
   { toy: '6-75', name: 'caiman-spat', at: { row: 8, dx: -20 }, s: 5, shots: [4, 4.2], hopAt: 3.4 },
   { toy: '6-75', name: 'gray', at: { row: 9, dx: -10 }, s: 3.8, shots: [0.8, 2.9, 3.6] },
   { toy: '6-75', name: 'gray-manatee', at: { row: 11, dx: 0 }, s: 5.4, shots: [1.2, 4.2] },
+  { toy: '6-76', name: 'lift', at: { row: 0, dx: 10, under: true }, s: 5.5, shots: [0.6, 1.1, 1.5, 2.2] },
   { toy: '6-76', name: 'ride', at: { row: 0, dx: 0 }, s: 3, shots: [2.4] },
   { toy: '6-76', name: 'herd', at: { herd: 1 }, s: 30, pilot: true, shots: ['bank', 'first', 'second', 'third', 'hang', 'pass', 'wait', 'dropped', 'calf', 'last', 'in', 'breath', 'over', 'yawns', 'late'] },
 ];
@@ -35,7 +36,7 @@ if (!(await up())) {
 }
 const browser = await chromium.launch();
 let bad = 0;
-await Promise.all([{ id: 'upright', viewport: { width: 390, height: 844 } }, { id: 'sideways', viewport: { width: 844, height: 390 } }].filter((o) => !process.env.ONLY || o.id === process.env.ONLY).flatMap((o) => ['6-75', '6-76'].filter((t) => !process.env.TOY || t === process.env.TOY).map((toy) => ({ o, toy }))).map(async ({ o, toy }) => {
+await Promise.all([{ id: 'upright', viewport: { width: 390, height: 844 } }, { id: 'sideways', viewport: { width: 844, height: 390 } }].filter((o) => !process.env.ONLY || o.id === process.env.ONLY).flatMap((o) => ['6-75', '6-76'].filter((t) => (!process.env.TOY || t === process.env.TOY) && SCENES.some((q) => q.toy === t && (!only || only.includes(q.name)))).map((toy) => ({ o, toy }))).map(async ({ o, toy }) => {
   const scenes = SCENES.filter((s) => s.toy === toy && (!only || only.includes(s.name)));
   if (!scenes.length) return;
   const ctx = await browser.newContext({ viewport: o.viewport, deviceScaleFactor: dpr, isMobile: true, hasTouch: true });
@@ -62,6 +63,7 @@ await Promise.all([{ id: 'upright', viewport: { width: 390, height: 844 } }, { i
       w.respawn(e.pieceHost);
       p.x = h ? h.h.row.x - 90 : w.rows[at.row].row.x + at.dx; p.y = h ? 768 : w.rows[at.row].plat.y - 4;
       if (!h && at.dx < -150) p.y = 700;
+      if (at.under) { const b = w.rows[at.row].b; b.phase = 'under'; b.t = -0.4; b.up = -74; p.y = b.y + 40; w.rows[at.row].plat.broken = true; }
       p.vx = p.vy = 0; p.grounded = false; p.swim = undefined; p.hanging = false; e.camera.x = Math.max(0, p.x - 200); window.__t = 0; window.__w = 0; window.__seen = {};
     };
     window.__run = (n, sc) => {

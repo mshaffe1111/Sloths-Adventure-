@@ -344,7 +344,7 @@ export class NeighboursPiece implements StagePiece {
   /** the floors where the back is, and where the mouth is while it is shut */
   private put(q: Neighbour, host: PieceHost): void {
     const b = q.b, solid = solidNow(b), y = b.y - b.up;
-    place(q.plat, b.x - b.w / 2, y, solid, host);
+    place(q.plat, b.x - b.w / 2 - (b.face < 0 ? q.plat.width - b.w : 0), y, solid, host);
     if (q.head) place(q.head, b.face > 0 ? b.x + b.w / 2 : b.x - b.w / 2 - q.head.width, y, solid && q.gape <= GAPE.no, host);
   }
   /** there and back; or, a ride, off once he is on, and home under the water once he has left */

@@ -44,8 +44,9 @@ export const RIDE_ON = { after: 0.35, speed: 90, least: 40, most: 150, acc: 130,
 export const HERON = { after: 0.4, lift: 1.15, left: 0.8, lower: 0.95 } as const;
 /** the caiman's yawn (s): its eyes squeeze shut first, then slowly wide; it stays wide while he is near, and shuts */
 export const GAPE = { tell: 1, easyTell: 1.5, open: 0.9, shut: 0.7, no: 0.3, near: 250 } as const;
-/** the great breath (s): after he is on her, in, out, and still again; how fast it lifts him off her back (px/s); its column, from behind the middle of her back to past her nose (px) */
-export const BREATH = { after: 0.5, in: 1, easyIn: 1.4, out: 2.3, easyOut: 2.7, rest: 1.1, toss: 470, back: 46, front: 150, least: 160, most: 320, spare: 64 } as const;
+/** the great breath (s): after he is on her, in, out, and still again; how fast it lifts him off her back (px/s); its column, from behind the middle of her back to past her nose (px).
+ *  `nose`: her head is a floor too: who comes down short of the bank comes down on her, and she breathes again */
+export const BREATH = { after: 0.5, in: 1, easyIn: 1.4, out: 2.3, easyOut: 2.7, rest: 1.1, toss: 470, back: 46, front: 150, least: 160, most: 320, spare: 64, nose: 74 } as const;
 /** he is this near (px across) and a neighbour is awake; this far off it is as he first met it */
 export const NEAR = 640, GONE = 1200;
 
@@ -381,7 +382,8 @@ export function layNeighbours(beats: readonly Rows[], o: { water: readonly OpenW
   return {
     rows: rows.map((r) => {
       const k = WHO[r.who], y = topAt(r.x), f = faceOf(r), top = y - upOf(r);
-      return { row: r, y, back: back(r.x - k.w / 2, k.w, top), ...(k.head ? { head: back(f > 0 ? r.x + k.w / 2 : r.x - k.w / 2 - k.head, k.head, top) } : {}) };
+      const nose = r.breath !== undefined ? BREATH.nose : 0;
+      return { row: r, y, back: back(r.x - k.w / 2 - (f < 0 ? nose : 0), k.w + nose, top), ...(k.head ? { head: back(f > 0 ? r.x + k.w / 2 : r.x - k.w / 2 - k.head, k.head, top) } : {}) };
     }),
     herds: herds.map((h) => {
       const plan = herdPlan(h, o.easy), y = topAt(h.x + 1);
@@ -390,7 +392,7 @@ export function layNeighbours(beats: readonly Rows[], o: { water: readonly OpenW
       for (const a of plan.arches) o.ropes.push({ id: o.ropes.length + 1, x0: a.x0, x1: a.x1, y: y - ARCH_UP, g0: y - WHO.manatee.up, g1: y - WHO.manatee.up, required: true, look: 'root', speed: ROOT_SPEED, held: true });
       return {
         row: h, y, plan, arches: plan.arches.map((_, i) => first + i),
-        backs: plan.lines.map((l, k) => l.who.map((w, i) => back(l.at[i] - WHO[w].w / 2, WHO[w].w, y - WHO[w].up, k === 0 && i < HERD.ahead))),
+        backs: plan.lines.map((l, k) => l.who.map((w, i) => back(l.at[i] - WHO[w].w / 2, WHO[w].w + (h.breath !== undefined && k === plan.lines.length - 1 && i === l.who.length - 1 ? BREATH.nose : 0), y - WHO[w].up, k === 0 && i < HERD.ahead))),
         passers: plan.lines.map((l) => Array.from({ length: l.pass }, () => back(l.at[0] - WHO.manatee.w / 2, WHO.manatee.w, y - WHO.manatee.up, false))),
       };
     }),

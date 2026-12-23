@@ -13,6 +13,7 @@ import { threadFixtureLevel } from '../../src/game/threadFixtureStage.ts';
 import { SWIM_TOYS } from '../../src/game/direct/swimHarness.ts';
 import { RINGS_SKILL } from './ringsSkill.ts';
 import { LIGHT_SKILL } from './lightSkill.ts';
+import { HERD_SKILL } from './herdSkill.ts'; // (ENG-W6HERD)
 import { LIGHT_TOYS } from '../../src/game/direct/waterLightHarness.ts';
 import { RINGS_TOYS } from '../../src/game/direct/ringsHarness.ts'; // (ENG-W6A)
 import { HERD_TOYS } from '../../src/game/direct/herdHarness.ts'; // (ENG-W6HERD)
@@ -24,6 +25,7 @@ const only = arg('--toy')?.split(','), bots = (arg('--bots') ?? Object.keys(CAST
 const input = (arg('--input') ?? 'fake') as CastInput, quiet = process.argv.includes('--quiet');
 if (process.argv.includes('--norings')) RINGS_SKILL.on = false;
 if (process.argv.includes('--nolight')) LIGHT_SKILL.on = false;
+if (process.argv.includes('--noherd')) HERD_SKILL.on = false; // (ENG-W6HERD)
 let lines = 0, passes = 0, clean = 0, backs = 0;
 for (const [id, lay] of [...SWIM_TOYS, ...RINGS_TOYS, ...LIGHT_TOYS, ...HERD_TOYS /* (ENG-W6HERD) */]) {
   if (only && !only.includes(id)) continue;

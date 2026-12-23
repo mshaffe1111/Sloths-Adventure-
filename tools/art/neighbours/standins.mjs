@@ -21,12 +21,13 @@ const out = await page.evaluate(async (src) => {
   for (const k of Object.keys(src)) { const i = new Image(); i.src = src[k]; await i.decode(); img[k] = i; }
   const INK = '#2a2620';
   /** a sea cow, facing right; `s` her size, `baby`: a big head and big eyes on a small body. `face`: calm, blink, half, wide, chew */
-  const cow = (g, face, baby) => {
+  const cow = (g, face, baby, only = false) => {
     const skin = baby ? '#a9b0ad' : '#8d9896', dark = baby ? '#87908e' : '#6c7775', pale = baby ? '#cfd3cd' : '#b9c0ba';
     const body = () => {
       g.beginPath(); g.moveTo(34, 122); g.bezierCurveTo(48, 84, 66, 44, 108, 41); g.lineTo(238, 40); g.bezierCurveTo(262, 42, 276, 58, 282, 84); g.bezierCurveTo(286, 122, 258, 150, 204, 156); g.bezierCurveTo(140, 162, 82, 152, 34, 134); g.closePath();
     };
     g.lineJoin = g.lineCap = 'round';
+    if (!only) {
     // the tail: one broad paddle
     g.beginPath(); g.moveTo(44, 124); g.bezierCurveTo(26, 104, 4, 104, 3, 122); g.bezierCurveTo(2, 142, 26, 146, 46, 134); g.closePath(); g.fillStyle = dark; g.fill(); g.strokeStyle = INK; g.lineWidth = 3; g.stroke();
     body(); g.fillStyle = skin; g.fill();
@@ -48,17 +49,18 @@ const out = await page.evaluate(async (src) => {
     };
     moss(86, 168, 10); moss(158, 226, 15); moss(220, 252, 5);
     // the flipper
-    g.beginPath(); g.moveTo(214, 118); g.bezierCurveTo(228, 132, 236, 150, 226, 166); g.bezierCurveTo(212, 172, 198, 152, 194, 128); g.closePath(); g.fillStyle = dark; g.fill(); g.lineWidth = 2.8; g.stroke();
-    // the head
-    const hs = baby ? 1.28 : 1, hx = baby ? 276 : 280, hy = baby ? 56 : 60;
-    g.save(); g.translate(hx, hy); g.scale(hs, hs);
+    g.beginPath(); g.moveTo(214, 118); g.bezierCurveTo(228, 132, 236, 150, 226, 166); g.bezierCurveTo(212, 172, 198, 152, 194, 128); g.closePath(); g.fillStyle = dark; g.fill(); g.strokeStyle = INK; g.lineWidth = 2.8; g.stroke();
+    }
+    // the head (`only`: nothing else, out of the water and looking up)
+    const hs = only ? (baby ? 0.86 : 1.02) : baby ? 1.28 : 1, hx = only ? 50 : baby ? 276 : 280, hy = only ? 46 : baby ? 56 : 60;
+    g.save(); g.translate(hx, hy); if (only) g.rotate(-0.42); g.scale(hs, hs);
     const wide = face === 'wide' ? 1 : face === 'half' ? 0.5 : 0, up = face === 'out' ? -14 : -10 * wide, puff = face === 'in' ? 1 : 0;
     const head = () => { g.beginPath(); g.moveTo(-30, 18); g.bezierCurveTo(-34, -18, -14, -36 + up, 8, -34 + up); g.bezierCurveTo(26, -32 + up, 34, -18 + up, 42, -6 + up); g.bezierCurveTo(50, 8 + up, 46, 20 + up * 0.4, 34, 24); g.bezierCurveTo(14, 34 + 14 * wide, -16, 38, -30, 18); g.closePath(); };
     head(); g.fillStyle = skin; g.fill();
     g.save(); head(); g.clip(); const hg = g.createLinearGradient(0, -36, 0, 36); hg.addColorStop(0, 'rgba(255,255,255,0.28)'); hg.addColorStop(0.45, 'rgba(255,255,255,0)'); hg.addColorStop(1, 'rgba(30,40,46,0.35)'); g.fillStyle = hg; g.fillRect(-60, -60, 130, 120); g.restore();
     head(); g.strokeStyle = INK; g.lineWidth = 3.2 / hs; g.stroke();
     // (no seam where the head meets the neck)
-    g.fillStyle = skin; g.beginPath(); g.ellipse(-24, 6, 12, 18, 0.2, 0, TAU); g.fill();
+    if (!only) g.fillStyle = skin; g.beginPath(); g.ellipse(-24, 6, 12, 18, 0.2, 0, TAU); if (!only) g.fill();
     // the muzzle: two soft jowls, whiskers
     if (wide) {
       g.beginPath(); g.ellipse(27, 8 - 2 * wide, 13 + 4 * wide, 8 + 15 * wide, -0.25, 0, TAU); g.fillStyle = '#5a2b33'; g.fill(); g.lineWidth = 2.8 / hs; g.stroke();
@@ -130,6 +132,11 @@ const out = await page.evaluate(async (src) => {
   for (const [f, what] of Object.entries(faces)) add(`manatee-${f}`, 336, 176, 168, 40, (g) => cow(g, f, false), what);
   const CS = 0.64;
   for (const [f, what] of Object.entries(faces)) if (!['chew', 'in', 'out'].includes(f)) add(`calf-${f}`, Math.ceil(344 * CS), Math.ceil(176 * CS), 168 * CS, 40 * CS, (g) => { g.scale(CS, CS); cow(g, f, true); }, what);
+  // the ones who come up only to look: heads
+  for (const who of ['manatee', 'calf']) for (const f of ['calm', 'wide']) add(`${who}-peek${f === 'wide' ? '-wide' : ''}`, 112, 96, 50, 40, (g) => cow(g, f, who === 'calf', true), f === 'wide' ? 'only its head out of the water, looking up: yawning' : 'only its head out of the water, looking up at him');
+  const turtleHead = (f, pts, dx, dy, eye) => (g) => { g.save(); g.translate(dx, dy); g.scale(TK, TK); poly(g, pts); g.clip(); g.drawImage(img.turtle, f[0], f[1], f[2], f[3], 0, 0, f[2], f[3]); g.restore(); if (eye) { g.fillStyle = '#75866f'; g.beginPath(); g.ellipse(eye[0], eye[1] - 1, 12, 8, 0.2, 0, TAU); g.fill(); g.strokeStyle = INK; g.lineWidth = 2.4; g.lineCap = 'round'; g.beginPath(); g.arc(eye[0], eye[1] - 3, 7, 0.3, Math.PI - 0.3); g.stroke(); } };
+  add('turtle-peek', 104, 96, 44, 40, turtleHead([0, 190, 255, 198], [[150, 62], [172, 44], [200, 36], [236, 44], [256, 80], [250, 118], [214, 130], [176, 128], [156, 170], [128, 170], [132, 100]], -84, -20, [52, 23]), 'only its head and neck, looking up at him');
+  add('turtle-peek-wide', 104, 104, 44, 48, turtleHead([507, 190, 265, 218], [[176, 40], [190, 6], [236, -2], [266, 20], [266, 90], [240, 118], [206, 116], [184, 150], [120, 160], [118, 104]], -78, 4), 'only its head and neck: the yawn');
   add('turtle-calm', 160, 110, 80, 10, turtle(false), 'asleep in the sun, its shell flat enough to stand on');
   add('turtle-wide', 181, 149, 72, 31, turtle(true), 'the yawn, wide');
   add('caiman-calm', 258, 94, 120, 44, caiman(0), 'asleep, its mouth shut: all of it is a floor');
