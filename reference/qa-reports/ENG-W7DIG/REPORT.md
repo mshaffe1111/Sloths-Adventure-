@@ -31,7 +31,10 @@ the picture opens on him. The last of that shaft still goes down beside him.
 - The hole is dark and darker going down; his landing is in view (see 2 above); the slabs carry their piece of his tunnel.
 - **What fell lies at the foot of his great rooms**, three bays wide and four rows high and up, as a heap to climb: more dug, more steps. In 60 first digs 16 have one (the child's hand 34).
   Each stone lies there only if no road is lost by it. Light falls down each shaft and lies on the landing. `fall-dig-all-upright.jpg`.
-- **Floors between two of his tunnels crack too** and he rides the slab down, for nothing: on in digs 1 and 2, off in 3 (`falls.cracks`). In 600 digs no mix of them gone lost him his road.
+- **Floors between two of his tunnels are a thin crust of earth** (the lead's ruling, 4:14 PM): brown, 40 px thick, over loose dark earth. Threads of light fall through it before he comes; once he
+  has trodden on it, it sags, light tears through, more and wider, for its 2.0 s, and it goes. Nothing like a cracked tile, which holds 1.1 s. The square under the crust is still solid to its foot, so the
+  loose earth is drawn: his head stops at something he can see. `crust-upright.jpg`, `crust-sideways.jpg` (a still each fifth of a second; he was put there by a script).
+- He rides that slab down, for nothing: on in digs 1 and 2, off in 3 (`falls.cracks`). In 600 digs no mix of them gone lost him his road.
 - **Dig 3's hall has its petals and heart**, and the picture's top line shows them: hollowed under, a petal shivers over the hole and goes down with the rest, once.
 
 Sheets, a still each fifth of a second from 0.4 s after his last square, from the page: `fall-dig-upright.jpg`, `fall-dig-sideways.jpg`, the same for `dig-second` and `dig-deep`.
@@ -145,7 +148,7 @@ One switch by which a mode owns both thumbs: `InputEngine.takeThumbs(reader)` (s
 - **The lock: 100 of 100 stages unchanged, and the game build and its size check pass**, on 56f3b3ed1, World 6's base in it. tsc and generalitycheck clean. `dugCarved.ts` and
   `dugRight.ts`: 0 red.
 - The drawing check has NOT been run since the merge.
-- The wide tests (1,186 files) are running on f272bbfcc as this is written. An earlier run, on f76bfaaf9, before this fall: over 3,200 passed, 1 failed, stopped before its end when the code moved on.
+- The wide tests (1,186 files) on 564b2982f: WIDE_RESULT
   The one, artUse (World 5 pictures nobody draws), is red on World 6's own base too, and waits for Matt.
 Before the merge:
 - The lock: 100 of 100 stages unchanged (on 8a95b4269; since then only the pictures' own files, their wall piece, src/game/thumbs.ts, the toy and tests changed).
