@@ -22,6 +22,7 @@ function canvas(): Cv {
 }
 (globalThis as unknown as { document: { createElement: () => Cv; addEventListener(): void } }).document = { createElement: canvas, addEventListener() {} };
 const { drawLightBehind, drawLightRow } = await import('./w5LightLook.ts');
+const { drawW5Light } = await import('./w5Look.ts');
 
 const VW = 440, VH = 952, mix = (k = 0, a = 'gold', b = 'dusk') => ({ a, b, k }) as Parameters<typeof drawLightBehind>[3];
 const screen = () => { const cv = canvas(); return { cv, ctx: cv.getContext() as CanvasRenderingContext2D, draws: () => cv.calls.filter((c) => c === 'fill' || c === 'fillRect' || c.startsWith('drawImage')) }; };
@@ -64,4 +65,22 @@ test("the moon's shafts add their light, as they did", () => {
   drawLightBehind(s.ctx, VW, VH, mix(0, 'moon', 'moon'), 10);
   assert.equal(s.draws().length, 1);
   assert.ok(s.cv.calls.includes('blend lighter'));
+});
+
+test("the older light (5-2 to 5-4): vignette, glow and wash are two pictures in the gold, one at dusk, made again only when the view or the light changes", () => {
+  const vig = { pic: canvas() as unknown as HTMLCanvasElement, key: 'v1' };
+  const pics = (mood: 'gold' | 'dusk' | 'twilight', u: typeof vig | null, t = 1) => { const s = screen(); drawW5Light(s.ctx, VW, VH, mood, t, u); return s.draws().map((c) => c.split(':')[0]); };
+  // (the gold's three drifting beams are laid into the second)
+  assert.deepEqual(pics('gold', vig), ['drawImage', 'drawImage']);
+  const only = (f: () => void) => bakes(f) - 1; // (the screen itself)
+  assert.equal(only(() => pics('gold', vig)), 0, 'kept');
+  assert.equal(only(() => pics('gold', vig, 1.4)), 0, 'kept for a few frames');
+  assert.equal(only(() => pics('gold', vig, 1.6)), 1, 'the beams have drifted: that one made again');
+  assert.ok(only(() => pics('gold', { ...vig, key: 'v2' })) > 0, 'the view or its vignette changes: made again');
+  assert.deepEqual(pics('dusk', vig), ['drawImage']);
+  assert.deepEqual(pics('twilight', vig), ['drawImage']);
+  assert.equal(only(() => pics('twilight', vig)), 0, 'kept');
+  // (no vignette given: the layers alone, as before)
+  assert.deepEqual(pics('gold', null), ['fill', 'fill', 'fill', 'fill', 'fill']);
+  assert.deepEqual(pics('dusk', null), ['fill']);
 });

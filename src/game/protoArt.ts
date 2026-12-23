@@ -33,7 +33,7 @@ import { frameFoot } from './art/inventory.ts';
 import { assignRockLooks, isPaintedRock, KIT_BOULDER, rockFramesOf, rockSheet, ROCK_SEAT, type RockLook } from './rockLooks.ts';
 import { PROTO2_FRAMES } from './proto2AtlasData.ts';
 import { PROTO3_FRAMES } from './proto3AtlasData.ts';
-import { DEPTH_DARK, DEPTH_STRIP, END_TURF, lipShadeRows, endPieceIn, drawEnd, drawLip, drawSoil, drawUnderside as drawHungUnderside, shadeLip, endFace, warmGround, soilTopAt, SOIL_TUCK, type DepthAt } from './groundPaint.ts';
+import { DEPTH_DARK, DEPTH_STRIP, END_TURF, lipShadeRows, endPieceIn, drawEnd, drawLip, drawSoil, drawUnderside as drawHungUnderside, shadeLip, endFace, warmGround, soilTopAt, SOIL_TUCK, offSquare, setPaintBox, type DepthAt } from './groundPaint.ts';
 import { drawLipShelf } from './lipShelf.ts';
 import { GROUND_FRAMES } from './groundAtlasData.ts';
 import { canvasLost } from './canvasLost.ts';
@@ -1779,6 +1779,7 @@ function pitShade(ctx: CanvasRenderingContext2D, o: { x0: number; x1: number; to
     ctx.fillStyle = g;
     // (feathered over its outer 40 units each side, under the banks' faces: a hard edge showed where a face curves in)
     for (let u = a; u < b; u += 5) {
+      if (offSquare(u, o.top, u + 5, y1)) continue;
       const d = Math.min(u - x0, x1 - (u + 5));
       ctx.globalAlpha = Math.max(0, Math.min(1, (d + 2.5) / 40));
       ctx.fillRect(u, o.top, Math.min(5, b - u), y1 - o.top);
@@ -1796,7 +1797,7 @@ function pitShade(ctx: CanvasRenderingContext2D, o: { x0: number; x1: number; to
     h.addColorStop(1, `rgba(${SH},0)`);
     ctx.fillStyle = h;
     for (const [ya, yb, al] of soft ?? bands) {
-      if (yb <= ya) continue;
+      if (yb <= ya || offSquare(Math.min(a, b), ya, Math.max(a, b), yb)) continue;
       ctx.globalAlpha = al;
       ctx.fillRect(Math.min(a, b), ya, Math.abs(b - a), yb - ya);
     }
@@ -2122,6 +2123,8 @@ function drawGround(ctx: CanvasRenderingContext2D, platforms: Platform[], banks:
   for (const p of paintOrder(banks)) {
     if (!vis(p)) continue;
     shadeUpTo(p.y);
+    // (none of its paint in this square: paintTile's own reach, 300 past its ends and 140 over its top, and on down out of sight)
+    if (offSquare(p.x - 300, p.y - 140, p.x + p.width + 300, Infinity)) continue;
     const how = bankOpen(p, banks, sig, cs);
     if (!how) continue;
     // (a bank a stacked leg runs under: all its paint is clipped clear of the air under the ceiling, its underside drawn on its soil)
@@ -2184,7 +2187,7 @@ function drawGround(ctx: CanvasRenderingContext2D, platforms: Platform[], banks:
   }
   // the floor's lip runs on under a short raised bank (stepFootLips), over the foot of its end pieces, cut clean at the floor's top
   for (const f of stepFootLips(banks)) {
-    if (f.x1 < view.x0 - 80 || f.x0 > view.x1 + 80) continue;
+    if (f.x1 < view.x0 - 80 || f.x0 > view.x1 + 80 || offSquare(f.x0 - 2, f.y - 120, f.x1 + 2, f.y + 140)) continue;
     ctx.save();
     ctx.beginPath();
     ctx.rect(f.x0, f.y - 120, f.x1 - f.x0, 260);
@@ -2521,9 +2524,23 @@ interface GroundChunks {
   last: number;
   lastDv: number;
   /** the ring of squares painted ahead of the view: what it was last looked at for, and whether it was whole then */
-  ring: { cx0: number; cx1: number; cy0: number; cy1: number; epoch: number; scale: number; dv: number; whole: boolean };
+  ring: { cx0: number; cx1: number; cy0: number; cy1: number; epoch: number; scale: number; dv: number; whole: boolean; pace: RingPace };
 }
 let chunks: GroundChunks | null = null;
+/** the ring's pace: the view's last edges, the fastest it has lately moved in a frame (world units), and whether the ring has been whole
+ *  since the view last jumped, a sheet came in or the zoom changed (until then it fills as fast as the budget lets it) */
+interface RingPace { x0: number; y0: number; x1: number; y1: number; fast: number; settled: boolean }
+/**
+ * How many of the ring's squares to paint this frame. He runs some 25 frames before the view reaches the next column of the ring, and its
+ * squares were painted three in the one frame all the same: a frame of 26 ms took 36, 12 took 29, 24 took 97 (5-1 sideways and upright, 1-6;
+ * ENG-STEPFOOT 12-22), a hitch every 256 units of every run. So one a frame, or as many as get each square (`gaps`: how far the view is from
+ * each unpainted one, nearest first) done a frame before a view moving `fast` units a frame reaches it.
+ */
+export function ringQuota(gaps: readonly number[], fast: number, left: number): number {
+  let need = 1;
+  if (fast > 0) for (let i = 0; i < gaps.length; i++) need = Math.max(need, Math.ceil((i + 1) / Math.max(1, Math.floor(gaps[i] / fast) - 1)));
+  return Math.min(left, need);
+}
 
 /**
  * Squares painted before a sheet arrived (stale, in view) are painted again within this frame's budget, and the old ones drawn until
@@ -2595,7 +2612,7 @@ function drawGroundChunks(ctx: CanvasRenderingContext2D, platforms: Platform[], 
   const key = `${kitWorld}|${groundLook ?? ''}|${bankSig(banks)}`;
   if (!chunks || chunks.key !== key || chunks.plats !== platforms) {
     releaseGroundChunks();
-    chunks = { key, plats: platforms, tiles: new Map(), order: [], epoch: new Map(), at: new Map(), dv: new Map(), last: scale, lastDv: dvNow, ring: { cx0: NaN, cx1: NaN, cy0: NaN, cy1: NaN, epoch: -1, scale: 0, dv: NaN, whole: false } };
+    chunks = { key, plats: platforms, tiles: new Map(), order: [], epoch: new Map(), at: new Map(), dv: new Map(), last: scale, lastDv: dvNow, ring: { cx0: NaN, cx1: NaN, cy0: NaN, cy1: NaN, epoch: -1, scale: 0, dv: NaN, whole: false, pace: { x0: view.x0, y0: view.y0, x1: view.x1, y1: view.y1, fast: 0, settled: false } } };
   }
   const c = chunks;
   const held = Math.abs(scale - c.last) <= 1e-4 * scale && dvNow === c.lastDv;
@@ -2634,43 +2651,65 @@ function drawGroundChunks(ctx: CanvasRenderingContext2D, platforms: Platform[], 
   for (const cv of c.tiles.values()) if (cv) painted++;
   // (THE RING: with the budget this frame has left, the squares just OUTSIDE the view are painted before the view reaches them. A row
   //  of squares is wider than the budget, so a row that scrolled in unpainted put the WHOLE ground on the screen live for a frame, 70
-  //  gradients and three frames' worth of drawing, at every 256 px the view travelled (3-1's sky, ENG-31FIX's layout 6). Only while the
-  //  zoom holds, and never drawn live: a square is missing now only after the view jumps. The memory cap holds: once it is full (it is,
+  //  gradients and three frames' worth of drawing, at every 256 px the view travelled (3-1's sky, ENG-31FIX's layout 6). Never drawn live: a square is missing now only after the view jumps. The memory cap holds: once it is full (it is,
   //  after any travel) a ring square takes the place of the oldest square FARTHER off than the ring, and where the view and its ring
   //  alone fill the cap the ring stops there)
   //  (a ring that is whole is not looked at again until the view moves a square, a sheet arrives or the zoom changes: no keys are made
   //  for it on the frames between)
-  const R = c.ring;
+  const R = c.ring, pace = R.pace;
+  // (a jump of the view past its ring, a respawn, is no speed: the squares it leaves missing set the pace by themselves)
+  const [dl, dr, du, dd] = [pace.x0 - view.x0, view.x1 - pace.x1, pace.y0 - view.y0, view.y1 - pace.y1]; // (each edge's way outward)
+  const moved = Math.max(Math.abs(dl), Math.abs(dr), Math.abs(du), Math.abs(dd));
+  pace.fast = Math.max(moved <= 2 * CHUNK ? moved : 0, pace.fast * 0.9);
+  pace.x0 = view.x0;
+  pace.x1 = view.x1;
+  pace.y0 = view.y0;
+  pace.y1 = view.y1;
+  if (missing > 0 || R.epoch !== sheetEpoch.n || R.scale !== scale || R.dv !== dvNow) pace.settled = false;
   if (R.cx0 !== cx0 || R.cx1 !== cx1 || R.cy0 !== cy0 || R.cy1 !== cy1 || R.epoch !== sheetEpoch.n || R.scale !== scale || R.dv !== dvNow) {
     R.cx0 = cx0; R.cx1 = cx1; R.cy0 = cy0; R.cy1 = cy1; R.epoch = sheetEpoch.n; R.scale = scale; R.dv = dvNow;
     R.whole = false;
   }
-  if (held && missing === 0 && !R.whole) {
-    // (whole: every square of it looked at with budget to spare, or the cap has no room left to make)
-    R.whole = left > 0;
-    ring: for (let cy = cy0 - CHUNK_RING; cy <= cy1 + CHUNK_RING; cy++)
+  // (while the zoom eases, a square never painted is painted all the same, at the scale of the moment: left out, as it was, every column a
+  //  roll brought in was missing, drawn live for two frames each, 4-3 and 6-1 upright. The ring is looked at again once the zoom holds)
+  if (missing === 0 && !R.whole) {
+    // (the ring's squares still to paint, the nearest to the view first; an empty square is known for good; a painted one is painted again
+    //  only if a sheet arrived since or the zoom has changed)
+    const todo: Array<{ cx: number; cy: number; gap: number }> = [];
+    for (let cy = cy0 - CHUNK_RING; cy <= cy1 + CHUNK_RING; cy++)
       for (let cx = cx0 - CHUNK_RING; cx <= cx1 + CHUNK_RING; cx++) {
         if (cy >= cy0 && cy <= cy1 && cx >= cx0 && cx <= cx1) continue;
         const k = cx + ',' + cy;
-        const old = c.tiles.get(k);
-        // (an empty square is known for good; a painted one is painted again only if a sheet arrived since or the zoom has changed)
-        if (c.tiles.has(k) && (!old || (c.epoch.get(k) === sheetEpoch.n && c.at.get(k) === scale && c.dv.get(k) === dvNow))) continue;
-        if (left <= 0) { R.whole = false; break ring; }
-        if (!old && painted >= keep) {
-          if (!dropFarSquare(c, cx0 - CHUNK_RING, cx1 + CHUNK_RING, cy0 - CHUNK_RING, cy1 + CHUNK_RING)) break ring;
-          painted--;
-        }
-        if (!c.tiles.has(k)) c.order.push(k);
-        const cv = paintTile(platforms, banks, cx, cy, scale);
-        c.tiles.set(k, cv);
-        c.epoch.set(k, sheetEpoch.n);
-        c.at.set(k, scale);
-        c.dv.set(k, dvNow);
-        if (old) freeTile(old);
-        else if (cv) painted++;
-        // (an empty square took no painting: it is not charged to the budget)
-        if (cv) left--;
+        if (c.tiles.has(k) && (!held || !c.tiles.get(k) || (c.epoch.get(k) === sheetEpoch.n && c.at.get(k) === scale && c.dv.get(k) === dvNow))) continue;
+        // (a side the view is not moving toward is far off: its squares wait for those he is coming to, whatever the distance)
+        const side = (out: boolean, gap: number, d: number) => (!out ? 0 : d > 0 ? gap : gap + 2 * CHUNK);
+        todo.push({ cx, cy, gap: Math.max(side(cx > cx1, cx * CHUNK - view.x1, dr), side(cx < cx0, view.x0 - (cx + 1) * CHUNK, dl), side(cy > cy1, cy * CHUNK - view.y1, dd), side(cy < cy0, view.y0 - (cy + 1) * CHUNK, du)) });
       }
+    // (of squares about as near, the lower first: the ground is there)
+    todo.sort((a, b) => Math.floor(a.gap / 16) - Math.floor(b.gap / 16) || b.cy - a.cy);
+    if (pace.settled || !held) left = ringQuota(todo.map((q) => q.gap), pace.fast, left);
+    // (whole: every square of it looked at with budget to spare, or the cap has no room left to make)
+    R.whole = true;
+    for (const { cx, cy } of todo) {
+      if (left <= 0) { R.whole = false; break; }
+      const k = cx + ',' + cy, old = c.tiles.get(k);
+      if (!old && painted >= keep) {
+        if (!dropFarSquare(c, cx0 - CHUNK_RING, cx1 + CHUNK_RING, cy0 - CHUNK_RING, cy1 + CHUNK_RING)) break;
+        painted--;
+      }
+      if (!c.tiles.has(k)) c.order.push(k);
+      const cv = paintTile(platforms, banks, cx, cy, scale);
+      c.tiles.set(k, cv);
+      c.epoch.set(k, sheetEpoch.n);
+      c.at.set(k, scale);
+      c.dv.set(k, dvNow);
+      if (old) freeTile(old);
+      else if (cv) painted++;
+      // (an empty square took no painting: it is not charged to the budget)
+      if (cv) left--;
+    }
+    if (!held) R.whole = false;
+    else if (R.whole) pace.settled = true;
   }
   for (let i = 0; i < c.order.length && (painted > keep || c.order.length > 400); ) {
     const k = c.order[i];
@@ -2742,8 +2781,10 @@ function paintTile(platforms: Platform[], banks: Platform[], cx: number, cy: num
     drawBoughGround(g, banks, boughJoins, { x0: x - CHUNK_PAD - 300, x1: x + CHUNK + CHUNK_PAD + 300 }, true);
   } else {
     groundDepth = groundLine(banks, groundCeilings(platforms, banks));
+    setPaintBox({ x0: x - CHUNK_PAD - 1, y0: y - CHUNK_PAD - 1, x1: x + CHUNK + CHUNK_PAD + 1, y1: y + CHUNK + CHUNK_PAD + 1 });
     drawGround(g, platforms, banks, { x0: x - CHUNK_PAD - 300, x1: x + CHUNK + CHUNK_PAD + 300, y0: y - CHUNK_PAD, y1: y + CHUNK + CHUNK_PAD + 4 });
     groundDepth = null;
+    setPaintBox(null);
   }
   squareInk.set(cv, ink.box(INK_MARGIN));
   return cv;

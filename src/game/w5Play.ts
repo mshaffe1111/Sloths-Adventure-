@@ -1263,11 +1263,14 @@ export class W5Play {
     if (row) drawLightBehind(ctx, vw, vh, row, t);
   }
 
+  /** whether the stage stands in one light all through, World 5's older way (w5Look.ts drawW5Light) */
+  get oldLight(): boolean { return !this.lightView && !!this.w5.mood; }
+
   /** the light of the stage (screen space, after the world is drawn) */
   drawLight(ctx: CanvasRenderingContext2D, vw: number, vh: number, t: number, cam?: { x: number; y: number }, under: { pic: HTMLCanvasElement; key: string } | null = null) {
     const row = this.lightDrawn;
     if (row) drawLightRow(ctx, vw, vh, row, t, this.w5.lights, cam, under);
-    else if (this.w5.mood) drawW5Light(ctx, vw, vh, this.w5.mood, t);
+    else if (this.w5.mood) drawW5Light(ctx, vw, vh, this.w5.mood, t, under);
     // (the firefly's one pass, in the view's own space at its left edge: his painted glow clip, small; no touch, no cost)
     const u = this.fireflyAt < 0 ? 1 : (t - this.fireflyAt) / FIREFLY.life;
     if (u >= 0 && u < 1) {
