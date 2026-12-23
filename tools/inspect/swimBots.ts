@@ -2,8 +2,8 @@
  * THE BOTS IN OPEN WATER (ENG-SWIM: 6-60 the gift, 6-61 two waters, 6-62 mud; direct/swimHarness.ts): castBots' tier bots and first-timers
  * on the real engine, both settings, each toy found by id while the run lasts. A run PASSES when it reaches the shrine with no rescue; CLEAN
  * when it passes with no life or heart lost and was never put back (gray water puts him back on his root: a drop's price, not a life). One JSON line a run, a summary a bot and setting, the counts.
- * `--norings`: the control, the skill for what comes up out of the gray turned off (ringsSkill.ts); `--nolight`: for light on gray (lightSkill.ts).
- *   npx tsx tools/inspect/swimBots.ts [--norings] [--nolight] [--seeds 1-12] [--toy 6-60] [--bots kid,adult,child,middle,expert] [--input fake|touch|pad] [--quiet]
+ * `--norings`: the control, the skill for what comes up out of the gray turned off (ringsSkill.ts); `--nolight`: for light on gray (lightSkill.ts); `--nov`: for the V (vSkill.ts).
+ *   npx tsx tools/inspect/swimBots.ts [--norings] [--nolight] [--nov] [--seeds 1-12] [--toy 6-60] [--bots kid,adult,child,middle,expert] [--input fake|touch|pad] [--quiet]
  */
 import '../../src/game/headlessDom.ts';
 import { castRun, CAST_BOTS, type CastInput } from './castBots.ts';
@@ -12,6 +12,8 @@ import { DIRECT_LEVELS } from '../../src/game/direct/registry.ts';
 import { threadFixtureLevel } from '../../src/game/threadFixtureStage.ts';
 import { SWIM_TOYS } from '../../src/game/direct/swimHarness.ts';
 import { RINGS_SKILL } from './ringsSkill.ts';
+import { V_SKILL } from './vSkill.ts';
+import { V_TOYS } from '../../src/game/direct/theVHarness.ts';
 import { LIGHT_SKILL } from './lightSkill.ts';
 import { LIGHT_TOYS } from '../../src/game/direct/waterLightHarness.ts';
 import { RINGS_TOYS } from '../../src/game/direct/ringsHarness.ts'; // (ENG-W6A)
@@ -23,8 +25,9 @@ const only = arg('--toy')?.split(','), bots = (arg('--bots') ?? Object.keys(CAST
 const input = (arg('--input') ?? 'fake') as CastInput, quiet = process.argv.includes('--quiet');
 if (process.argv.includes('--norings')) RINGS_SKILL.on = false;
 if (process.argv.includes('--nolight')) LIGHT_SKILL.on = false;
+if (process.argv.includes('--nov')) V_SKILL.on = false;
 let lines = 0, passes = 0, clean = 0, backs = 0;
-for (const [id, lay] of [...SWIM_TOYS, ...RINGS_TOYS, ...LIGHT_TOYS]) {
+for (const [id, lay] of [...SWIM_TOYS, ...RINGS_TOYS, ...LIGHT_TOYS, ...V_TOYS]) {
   if (only && !only.includes(id)) continue;
   DIRECT_LEVELS[id] = { id, layouts: [{ normal: lay('normal'), easy: lay('easy') }] };
   const sum: Record<string, { runs: number; pass: number; clean: number; times: number[] }> = {};
@@ -32,7 +35,7 @@ for (const [id, lay] of [...SWIM_TOYS, ...RINGS_TOYS, ...LIGHT_TOYS]) {
     for (const bot of bots) for (const setting of ['normal', 'easy'] as const) {
       if (!CAST_BOTS[bot]?.[setting]) continue;
       for (const seed of seeds) {
-        const r = castRun(bot, setting, id, seed, input), back = r.putBacks?.length ?? 0, ok = r.pass && r.hits === 0 && r.lives === 0 && back === 0;
+        const r = castRun(bot, setting, id, seed, input, false, input === 'touch'), back = r.putBacks?.length ?? 0, ok = r.pass && r.hits === 0 && r.lives === 0 && back === 0;
         if (!quiet || !ok) console.log(JSON.stringify({ toy: id, bot, setting, seed, end: r.end, time: Math.round(r.time), goal: r.goal, rescues: r.rescues, turnBacks: r.turnBacks, lives: r.lives, hits: r.hits, hitBy: r.hitBy, putBacks: r.putBacks ?? [], stuck: r.stuck.slice(0, 4), at: r.rescueXs, verdict: ok ? 'CLEAN' : r.pass ? 'PASS' : 'FAIL' }));
         lines++; backs += back; if (r.pass) passes++; if (ok) clean++;
         const s = (sum[`${id} ${bot} ${setting}`] ??= { runs: 0, pass: 0, clean: 0, times: [] });
