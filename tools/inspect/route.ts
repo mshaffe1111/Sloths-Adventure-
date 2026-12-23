@@ -8,7 +8,11 @@
  * Times are for a brisk player who holds run: Pokey's top run speed (PHYS.maxRun), climbs at the engine's 220 px/s, swings at about
  * 430 px/s, shimmies at ROPE_SPEED, with stageTime.ts's overheads scaled to its quick player.
  */
+import { mudDug } from '../../src/game/softMud.ts'; // (ENG-W6MUD)
 import { NET, netJoins } from '../../src/game/net.ts';
+import { swimView } from '../../src/game/openWater.ts'; // (ENG-SWIM)
+import { clawChains, clawLinks } from '../../src/game/clawReach.ts'; // (ENG-W6CLAW)
+import { neighbourView } from '../../src/game/neighbours.ts'; // (ENG-W6HERD)
 import { validateAsJudged, jumpOK, lianaCaught, lineLinks, type CheckGraph } from '../../src/game/levelCheck.ts';
 import { missionOf, skillHeldAt } from '../../src/game/skills.ts';
 import { lesserArcs } from '../../src/game/gen2/reach.ts';
@@ -264,6 +268,8 @@ const FALLS = new WeakMap<Stage, Map<Platform, Lands>>();
  * until they move onto it together with Worlds 5-7's findings (the lead's 11:30 AM ET ruling, S1; REPORT.md lists the four findings).
  */
 export function findRoute(stage: Stage, targets: Array<{ x: number; y: number }> = [], opts: { steps?: boolean; spurs?: boolean; /** (ENG-W5H) the full leap is a way on where there is no other, never a guess: leap.ts leapable */ leaps?: boolean } = {}): Route {
+  stage = swimView(neighbourView(stage)); // (ENG-SWIM: over clear water the way lies at its top, openWater.ts; ENG-W6HERD: and over the neighbours' backs)
+  stage = mudDug(stage); // (ENG-W6MUD: soft mud is a way through, softMud.ts)
   let graph: CheckGraph | null = null;
   // (the check as the game judges the stage: 1-1..1-3 on their flown arcs, levelCheck.ts validateAsJudged. validateStage alone read 1-1's
   // 253-256 px double test gaps as past reach, so its Normal route needed a presumed hop on every layout: S1, 11-13)
@@ -401,6 +407,8 @@ export function findRoute(stage: Stage, targets: Array<{ x: number; y: number }>
     if (jetty && street) { addEdge(keyOf(jetty), keyOf(street), 'wheel'); added++; }
   }
   // soldiers' lines over the white (4-4, ENG-44A): two ledges joined by a chain of lines and hanging lines (lineChains) are a rope's
+  // (ENG-W6CLAW: ledges joined by the undersides of marked roots, rolled to, caught, let go of)
+  if (stage.clawRoots?.length) for (const [a, b] of clawChains(clawLinks(stage.clawRoots, plats, skillHeldAt('glide', missionOf(stage.config.id))))) { const A = plats.find((q) => q.id === a), B = plats.find((q) => q.id === b); if (A && B) { addEdge(keyOf(A), keyOf(B), 'rope'); added++; } }
   for (const [a, b] of lineChains(stage, walkable)) { addEdge(keyOf(a), keyOf(b), 'rope'); added++; }
   // shimmy ropes: the two ledges they join (generously: the check asks for an exact fit, and only once every player has the skill)
   for (const r of stage.ropes ?? []) {

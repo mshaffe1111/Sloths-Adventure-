@@ -1,30 +1,5 @@
 # ENG-LIGHT: the light of World 5 by his x (gold, dusk, lamps, evening, moon; hall and candles on stand-in backdrops)
 
-**WORLD 6'S UNLIT FLAGS, 12-23, 12:16 PM ET: e3d07540a32e348a9cab9e1b36e1a04d40c75a29, on ENG-W6A's 6634cc432, with ENG-W6A.** One soft light, no ring, less of it
-in the dark hours (`skyHours.ts` flag); in 6-6 from lightness 89 to 48, a lit pod is 93. Stills `pics-w6/` in that commit. 6-3, 6-7, 6-8 not looked at.
-
-**THE DROPS OF 5-5 TO 5-9, 12-23, 11:39 AM ET: code head 9f67f7f8e63d5e92b274ef754ff0bed9650a3be5; then, 12:08 PM, eafc49b6a559af479f72bc2b28a8b9b3f1c7e542, the last hash for release B, with ENG-W5JOIN.**
-Why: over a drop the painted bank, then the far meadow, read as ground to step on; then my own haze over it read as a flat floor.
-- **Now** (only on levels with `boughMist: true` in their data): two uneven banks of cloud that go down into the hour's violet, one behind the
-  trees, one before their feet (`w5GapMist.ts` hazeBank, `scenery.ts` layHaze); the near garden slopes off at a drop (`slope`); a narrow ledge
-  under higher ground counts as the drop's (`dropSpans`); no roots hang in that mist (they were the upright streaks).
-- **5-5's dusk end** (eafc49b6a): the haze stands among the forest's tops too, to past the glide (`scenery.ts` topped; `cut14-*`). 5-5 on DIRECT-55's
-  newest level: upright 1.09x, 1.15x, sideways 0.98x, 1.23x of 4-3; 222 tests pass; sideways 0 RED, upright 4 RED (one of them the far hill's edge).
-- **5-9**: the great trees stand to the door, out of the forest's tops (`crown.trees`). **5-6**: the forest ends at the clearing and begins
-  again after it, between two trees (`clearings`, `glades`); one test was rewritten for it, by the lead's word.
-- **5-1 to 5-4**: the mist's line is live main's again; a test pins 1,001 lines of it. DIRECT-58 compares the pictures; I did not.
-- **Stills** (`pics-1223/`): `cut9-*` (whole plays), `cut10-*` (5-9), `cut11-*` (before and after, 5-5, 5-8), `cut12-*` (5-6), `cut13-*`.
-- **Time against 4-3** (`logs/pairwalk-1223.txt`; middle, p95; one run each, before the last small change to the haze's picture):
-  5-5 upright 1.04x, 1.11x, sideways 0.95x, 1.06x; 5-6 0.91x, 0.82x and 1.03x, 0.98x; 5-9 1.00x, 1.10x and 0.93x, 1.10x. 5-8 not timed.
-- **RED, not hidden**: ENG-W5D's check, 5-5 upright: two even sheets on Normal, just at its bar (x 6,660; x 8,582), and Easy's gap 6,120
-  (to my eye flowers over mist). Finer, stronger billows looked spotted (not measured), so the broad banks stay.
-- **CHECKED**: tsc 0; 91 tests of the three files touched last, 0 fail; on a6fc9c7de 69 files, 734 pass, 1 fail (the moon stamp test, cured in
-  the join); generality, artcheck, build, chunkcheck PASS.
-- **NOT RUN by me**: the lock, seeds, drawcheck (this session was refused them), the full test list, clipcheck, paintcheck.
-- **Learned**: a cure for one false floor can be the next one: look at it in a whole play, in both shapes, from above and in the air. A check
-  that stands him at a lip sees neither. Haze needs depth in it, or it is a floor. A tree fades by place, never all at once.
-- **Next**: a test that no strip's foot shows; catalog rows for the new pictures; the forest's tops cut to size before he climbs (one frame of 78 ms on 5-9).
-
 **WORLD 5 HOLDS ONLY WHAT A LEVEL SHOWS, 12-22, 3:28 PM ET: code head 19936a6e32f79f3739b37fdbd5dbcdb76575b94e, sent to ENG-W5JOIN for J6.1.**
 - **Why**: a level in the registry but not in `HAND_STAGES` was taken for a rolled one (`stageSheets.ts`), so 5-7 loaded the gold snake, eagle,
   ocelot, tayra and boa and laid none. Its sleeping soldiers are one frame of a 45 MB sheet, held with a 34 MB copy.
