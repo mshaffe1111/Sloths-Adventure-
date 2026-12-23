@@ -220,9 +220,9 @@ export class MudPiece implements StagePiece {
     const v = host.view, x0 = v.x, x1 = v.x + v.w / v.zoom, y1 = v.y + v.h / v.zoom;
     for (const m of this.now) {
       const r = m.row, x = (r.x0 + r.x1) / 2, side = r.light === 'left' ? -1 : 1;
-      if (!r.light || m.left > 0 || x + HOLE_LIGHT.x1 < x0 || x - HOLE_LIGHT.x1 > x1) continue;
+      if (!r.light || m.left > 0 || x + HOLE_LIGHT.x1 < x0 || x - HOLE_LIGHT.x1 > x1 || r.floor < v.y || r.top - 400 > y1) continue;
       const lit = holeLit(r, m.left, this.water);
-      if (lit) stampHoleLight(ctx, x, (r.top + r.floor) / 2, side, Math.max(lit.top, v.y), Math.min(r.floor, y1), x0, x1, lit.k * (0.9 + 0.1 * Math.sin(host.t * 0.9)));
+      if (lit) stampHoleLight(ctx, x, (r.top + r.floor) / 2, side, lit.top, r.floor, lit.k * (0.9 + 0.1 * Math.sin(host.t * 0.9)));
     }
   }
 
