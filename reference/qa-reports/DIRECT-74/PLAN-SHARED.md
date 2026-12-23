@@ -56,6 +56,20 @@ Head, lamps, bars, doorkeeper: ART after 2 is green, not before.
 ## Ruled by the lead, 12-23, 4:05 and 4:11 PM
 The head keeps the lean for the next floor, in all three ideas. The flag at 82 s: yes. His slide stays whole, then the ride; Matt is told it makes three and a half minutes and may say cut. So rides 1 to 3 may not repeat, and ride 1 may be 6 floors. The head sleeps until he leans; the doorkeeper is asleep at the end. ENG-W6BASKET builds the first proof.
 
+## Ridden by touch on the engine, 4:50 to 5:00 PM (ENG-W6BASKET's 725c685ce; `engine/head-by-touch.jpg`)
+Eleven floors, five bars, upright, sideways and Easy: down every time, 5 hearts, never off its middle. A hop flicked 40 degrees to the side doesn't change his lean. A child who only hops and holds his thumb anywhere gets down too, in 53 s against 33.
+**Calm or slow? At 150 px/s it is slow, but only where nothing is asked of him.** MEASURED, Normal, ride from the first roll to the end:
+| speed | floor | ride, leans at once (0.3 s) | leans after a look (0.9 s) | then it stands waiting at a landing | longest with nothing to do |
+|---|---|---|---|---|---|
+| **150** | 2.2 s | 30.8 | 31.9 | 0.2 s | 5.6 to 5.9 s |
+| 190 | 1.9 s | 27.1 | 29.8 | 0.5 s | 5.0 to 5.5 s |
+| 230 | 1.7 s | 25.5 | 28.7 | 0.7 s | 4.7 to 5.3 s |
+
+Faster cures little: the breath stays 2 s, so whoever looks first only stands about longer. **The empty places are the floors that go the same way as the one before and have no bar** (3 and 7 there): nothing to lean, nothing to hop. So:
+1. **No floor without a question:** it goes the other way, or something hangs in it. Then nothing is longer than about 3 s (a sum).
+2. **Ride 1 at 150, ride 2 at 170, ride 3 at 190** (a proposal): in ride 3 it rolls through for him who has learned to look ahead, and waits for him who hasn't.
+3. **The first floor is shut until it rolls.** Every way I hopped toward the sleeping head went over it, past it or out of the open end, and from the floor below he can never get back to it. Under the slide's hole stand two walls, so that he can only come down on it, and a plug in the open end that it pushes out as it wakes.
+
 ## What I had asked
 1. **Matt's, one question:** "Your slide is 1 minute 50. With the stone head after it, 7-4 is about three and a half minutes. Which do you want?" **(a) All of it, slide and ride** (what I'd do: it is his, and 7-6 is 3:08 too). (b) The slide's first 50 seconds, statues, planks and gaps, then the head: 2:26. (c) All of the slide and a short ride: 3:05.
 2. The flag at 82 s in the slide: yes or no?
