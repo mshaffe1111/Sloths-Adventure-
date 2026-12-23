@@ -16,11 +16,15 @@ export interface Held { kind: Kind; what: string; x: number; y: number; by: stri
 interface Spot { x: number; y: number }
 type Row = Record<string, unknown>;
 /** World 6's claw root as the stage has it (clawRoot.ts, ENG-W6A): `trunk` goes up out of the picture; `feet` says where an end arches down to, a floor or the water (`wet`) */
-interface ClawRootRow { x0: number; x1: number; y: number; trunk?: { x0: number; x1: number }; feet?: ReadonlyArray<{ x: number; y: number; wet?: boolean }> }
+interface ClawRootRow { x0: number; x1: number; y: number; trunk?: { x0: number; x1: number }; feet?: ReadonlyArray<{ x: number; y: number; wet?: boolean }>;
+  /** (ENG-W6CLAW) the ends that grow out of a stilt or a wall beside them, as the engine worked them out: looked for here again */
+  grown?: ReadonlyArray<{ x: number; on: string }> }
+/** a great upright root behind him: up out of the picture or into a floor, or `bare` */
+interface StiltRow { x: number; w: number; top: number; foot: number; bare?: boolean }
 export interface HeldStage {
   config: { id: string; levelHeight: number; worldIndex?: number };
   platforms: Platform[]; vines?: Vine[]; checkpoints?: Array<Spot & { post?: boolean }>; exitTotemX?: number; exitTotemY?: number;
-  dare?: { posts?: Spot[]; steams?: Array<{ x: number; floor: number }> } | null; proto?: unknown; limbs?: Limb[]; clawRoots?: ClawRootRow[];
+  dare?: { posts?: Spot[]; steams?: Array<{ x: number; floor: number }> } | null; proto?: unknown; limbs?: Limb[]; clawRoots?: ClawRootRow[]; stiltRoots?: StiltRow[];
 }
 
 /** a floor's end touches what it grows from when it is this near (px); a foot stands on a top this near; a body this deep is a bank, not another shelf */
@@ -69,8 +73,11 @@ export function heldUp(st: HeldStage): { all: Held[]; unknown: string[] } {
   for (const v of V) if (v.vineType !== 'swing_liana') all.push({ kind: 'skinny', what: 'a climb', x: Math.round(v.x), y: Math.round(v.topY), by: climbHolder(v, P) });
   for (const r of st.clawRoots ?? []) {
     const down = r.feet?.find((f) => f.wet || P.some((p) => f.x >= p.x - TOUCH && f.x <= p.x + p.width + TOUCH && f.y >= p.y - TOUCH && f.y <= p.y + p.height));
-    all.push({ kind: 'skinny', what: "a claw's root", x: Math.round(r.x0), y: Math.round(r.y), by: r.trunk ? 'its trunk, up out of the picture' : down ? (down.wet ? 'its foot in the water' : 'its foot on a floor') : null });
+    const grown = r.grown?.find((g) => (g.on === 'wall' ? P.some((p) => p.type === 'solid' && p.height >= BANK && Math.min(Math.abs(p.x - g.x), Math.abs(p.x + p.width - g.x)) <= 1 && p.y <= r.y + TOUCH && p.y + p.height >= r.y)
+      : st.stiltRoots?.some((s) => Math.abs(s.x - g.x) <= 1 && !s.bare && s.top <= r.y && s.foot >= r.y)));
+    all.push({ kind: 'skinny', what: "a claw's root", x: Math.round(r.x0), y: Math.round(r.y), by: r.trunk ? 'its trunk, up out of the picture' : down ? (down.wet ? 'its foot in the water' : 'its foot on a floor') : grown ? (grown.on === 'wall' ? 'the wall it grows out of' : 'the stilt it grows out of') : null });
   }
+  for (const s of st.stiltRoots ?? []) all.push({ kind: 'skinny', what: 'a stilt', x: Math.round(s.x), y: Math.round(s.top), by: s.bare ? null : 'its top, out of the picture or in a floor' });
   const stands = (what: string, x: number, y: number) => { const p = P.find((q) => x >= q.x - TOUCH && x <= q.x + q.width + TOUCH && Math.abs(q.y - y) <= FOOT); all.push({ kind: 'grounded', what, x: Math.round(x), y: Math.round(y), by: p ? 'the floor under it' : null }); };
   for (const c of st.checkpoints ?? []) if (!c.post) stands('a flag', c.x, c.y);
   if (st.exitTotemX !== undefined && st.exitTotemY !== undefined) stands('the shrine', st.exitTotemX, st.exitTotemY);
