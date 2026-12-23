@@ -96,6 +96,7 @@ const PHYS_RUN = PHYS.maxRun;
 import { lipFaults } from '../mossReach.ts';
 import { skillGuaranteedAt } from '../skills.ts';
 import { LIGHT_KIND, lightFaults, lightMoment, lightSourceFaults, type LightBy, type LightKind, type LightMoment, type LightStop } from '../w5LightRow.ts'; // (ENG-LIGHT)
+import { CLAW_THICK, clawRootFaults, type ClawRoot, type ClawRootRow } from '../clawRoot.ts'; // (ENG-W6CLAW)
 import { GRAY_PRICE, ROOT_UNDER, WATER_SHAKE, waterFaults, type OpenWaterRow } from '../openWater.ts'; // (ENG-SWIM)
 import { swimsGray } from '../waterLight.ts'; // (ENG-W6A)
 import { RINGS_SEEN, ringsFaults, type RingsRow } from '../ringsUp.ts'; // (ENG-W6A)
@@ -369,9 +370,6 @@ export interface Beat extends Omit<FeastBeat, 'cloths'>, Omit<RudeBeat, 'cloths'
   /** MEECA'S CARVING on a trunk (World 5, ENG-W5B; w5Kit.ts Carving): `warn` names which warning (meecaLines.ts MEECA_WARNINGS id); its
    *  letters are the ones the player cut (meecaCarved.ts), read as the stage starts */
   carvings?: Array<{ x: number; floor: number; warn: string; size?: number }>;
-  /** THE BUTLER WITH HIS TRAY (World 5; w5Kit.ts Butler/stepButler, the live stages' own): he stands on `floor` at x and holds it out `dir` (toward
-   *  the spawn unless said). ENG-W5T */
-  trayButlers?: Array<{ x: number; floor: number; dir?: 'left' | 'right' }>;
   /** A FIGURE IN THE SCENE (figures.ts, ENG-W5T): somebody painted, standing on `floor` at x, scenery only: nothing to touch, behind Pokey */
   figures?: FigureRow[];
   /** THE SET TABLE with its card (World 5, ENG-W5B; w5Kit.ts TeaTable): the card says this row's line when he comes near (w5Play.ts) */
@@ -435,6 +433,8 @@ export interface Beat extends Omit<FeastBeat, 'cloths'>, Omit<RudeBeat, 'cloths'
   says?: Say[];
   /** water under these stretches that costs nothing: a splash, and back on the ground at `back` */
   softWater?: Array<{ x0: number; x1: number; back: Spot }>;
+  /** CLAW ROOTS (clawRoot.ts, ENG-W6CLAW): a floor he may roll under, catch out of the air and go round an end of, each only as its row says */
+  clawRoots?: ClawRootRow[];
   /** OPEN WATER (openWater.ts, ENG-SWIM): clear, to swim in, or gray, a life; mud that turns a clear one gray; petals along a swim.
    *  Checked (waterFaults): banks and a bed, a way out at each end, never clear meeting gray, mud slower than he swims */
   water?: OpenWaterRow[];
@@ -776,6 +776,9 @@ export interface DirectLayout {
    * Unset (every layout before 3-7): by x, as always
    */
   flagsMet?: true;
+  /** STOREYS stand over one another (World 5): a thread of silk stops at the first floor over it, never drawn on through the storeys above (hungSilk.ts). A level
+   *  of rooms (`rooms`) has it without asking. Unset: a thread runs on up out of the picture */
+  storeys?: true;
 }
 /** a direct level: its stage id and its hand-made layouts (today one; another is one more block), each on both settings */
 export interface DirectLevel {
@@ -1030,6 +1033,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   const cascades: FallsBox[] = [], sprays: FallsBox[] = [], shows: ShowSpot[] = [], feathers: FeatherRow[] = [], dives: DiveRow[] = [];
   const moss: MossRun[] = [];
   const water: OpenWaterRow[] = []; // (ENG-SWIM)
+  const clawRoots: ClawRoot[] = []; // (ENG-W6CLAW)
   const rings: RingsRow[] = []; // (ENG-W6A)
   const theV: VRow[] = []; // (ENG-W6A)
   const slideRockRows: Array<{ x: number; drop?: number; beat: string }> = [];
@@ -1054,7 +1058,6 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   const props: Array<HopProp & { id: number }> = [];
   const beds: Array<SoftBed & { id: number; w: number }> = [];
   const shy: ShyOrchid[] = [];
-  const trayButlers: Array<{ x: number; y: number; dir: 1 | -1 }> = [];
   const figures: Figure[] = [];
   const carved: Carving[] = [], tables: TeaTable[] = [];
   const bloomPlats: Platform[] = [];
@@ -1080,6 +1083,12 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
       platforms.push({ id: pid++, x: f.x0, y: f.y, width: f.x1 - f.x0, height: f.thin ?? Math.max(L.height - f.y, GROUND_MIN), type: f.crumble ? 'fragile' : 'solid', style: f.style ?? 'log', ...(f.hung ? { hung: true } : {}), ...(f.stumps ? { art: 'stumps' } : f.limb ? { art: 'limb' } : {}), ...(f.lit ? { lit: true } : {}), ...(f.crumble && f.crumbleAfter !== undefined ? { hold: f.crumbleAfter } : {}), ...(f.soft ? { soft: true } : {}) } as Platform);
       floorPlats.push(platforms[platforms.length - 1]);
       if (f.glints) glints.ledges.push({ x0: f.x0, x1: f.x1, y: f.y });
+    }
+    // (ENG-W6CLAW: its top is a floor like any other; its id is that floor's)
+    for (const { thick = CLAW_THICK, ...r } of b.clawRoots ?? []) {
+      clawRoots.push({ ...r, id: pid, thick });
+      platforms.push({ id: pid++, x: r.x0, y: r.y, width: r.x1 - r.x0, height: thick, type: 'solid', style: 'log', art: 'claw' } as Platform);
+      for (const q of r.stumps ?? []) platforms.push({ id: pid++, x: q.x0, y: r.y - q.up, width: q.x1 - q.x0, height: q.up, type: 'solid', style: 'log', art: 'claw' } as Platform);
     }
     for (const r of b.roots ?? []) {
       const rope: Rope = { id: ropes.length + 1, x0: r.x0, x1: r.x1, y: r.floor - r.up, g0: r.floor, g1: r.floor, required: !!r.required, look: 'root', speed: ROOT_SPEED };
@@ -1289,7 +1298,6 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
       platforms.push({ id: tr.seatId, x: hx - TROLLEY.seatOut, y: r.floor - TROLLEY.seatUp, width: TROLLEY.seatW, height: Math.max(L.height - (r.floor - TROLLEY.seatUp), GROUND_MIN), type: 'solid', style: 'log', art: 'kit', soft: true, broken: true } as Platform);
       trolleys.push(tr);
     }
-    for (const o of b.trayButlers ?? []) trayButlers.push({ x: o.x, y: o.floor, dir: o.dir ? (o.dir === 'left' ? -1 : 1) : L.spawn.x <= o.x ? -1 : 1 });
     for (const f of b.figures ?? []) figures.push({ name: f.name, x: f.x, y: f.floor, dir: f.facing ?? (L.spawn.x <= f.x ? -1 : 1), size: f.size ?? FIGURE_H[f.name] });
     for (const o of b.shyOrchids ?? []) shy.push({ x: o.x, y: o.floor, w: o.w ?? SHY.w, ...(o.opens !== undefined ? { opens: o.opens } : {}) });
     for (const c of b.carvings ?? []) {
@@ -1635,6 +1643,14 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   }
   // (a floor a laid lip's picture covers is the lip's own rock: its art, never a bank of earth; lipRocks)
   for (const q of lipRocks(floorPlats, gorge.lips)) q.art = 'lipRock';
+  // (ENG-W6CLAW: a marked root he cannot use as its row says)
+  { const bad = clawRootFaults(clawRoots, platforms, [
+    ...L.beats.flatMap((b) => [
+      ...(b.flags ?? []).map((q) => ({ what: 'a flag', x0: q.x, x1: q.x, y: q.floor })), ...(b.ferns ?? []).map((q) => ({ what: 'a fern', x0: q.x, x1: q.x, y: q.floor })),
+      ...(b.cloths ?? []).map((q) => ({ what: 'a cloth', x0: q.x0, x1: q.x1, y: 'floor' in q ? q.floor : q.y })),
+    ]),
+    ...searchFerns.map((q) => ({ what: 'a fern', x0: q.x, x1: q.x, y: q.y })), { what: 'the door', x0: L.exit.x, x1: L.exit.x, y: L.exit.floor },
+  ]); if (bad.length) throw new Error(`direct level ${config.id}: ${bad.join('; ')}`); }
   // (ENG-SWIM: the builder's check on the open water, once every floor and root in it is laid)
   if (water.length) {
     for (const p of platforms) if (p.height >= 50 && water.some((w) => (w.kind === 'clear' || swimsGray(w, water)) && p.y > w.y && p.x < w.x1 && p.x + p.width > w.x0)) p.bed = true;
@@ -1646,7 +1662,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     if (bad.length) throw new Error(`direct level ${config.id}: ${bad.join('; ')}`);
   }
   if (theV.length) {
-    const bad = vFaults(theV, water, platforms, ropes, rings, setting === 'easy');
+    const bad = vFaults(theV, water, platforms, ropes, rings, setting === 'easy', clawRoots);
     if (bad.length) throw new Error(`direct level ${config.id}: ${bad.join('; ')}`);
   }
   // (the patience spots: their pads, bridges and hidden ledges laid as platforms, then checked against the floors; patienceFaults)
@@ -1732,14 +1748,11 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   // ── /ENG-W5H ──
   const strange = (L.known ?? []).filter((k) => !(k in W5_TEACH));
   if (strange.length) throw new Error(`direct level ${config.id}: known: no such lesson as ${strange.join(', ')} (w5Kit.ts W5_TEACH)`);
-  const w5Rows = { ...(moons.length ? { moons } : {}), ...(rooms ? { rooms } : {}), ...(Object.keys(rude).length ? { rude: { ...rude, way: (L.exit.x < L.spawn.x ? -1 : 1) as -1 | 1 } } : {}), ...(feastEmpty(feast) ? {} : { feast }), ...(L.light ? { light: L.light.map((q) => ({ ...q })), ...(L.lightBy ? { lightFoot: L.spawn.floor } : {}) } : {}), ...(lightRows.length ? { lights: lightRows.map(({ floor: _f, ...q }) => q) } : {}), ...(web ? { web } : {}), ...(stumps.length ? { stumps } : {}), ...(trolleys.length ? { trolleys } : {}), ...(props.length ? { props: props.map(({ id: _i, ...p }) => p) } : {}), ...(beds.length ? { beds: beds.map(({ id: _i, w: _w, ...d }) => d) } : {}), ...(shy.length ? { shy } : {}), ...(carved.length ? { carvings: carved } : {}), ...(tables.length ? { tables } : {}), ...(firefly ? { firefly } : {}), ...(followers.length ? { followers } : {}), ...(dining.length ? { dining } : {}), ...(cushions.length ? { cushions } : {}), ...(bloomPlats.length ? { blooms: bloomPlats.filter((q) => q.art !== 'kit').map((q) => ({ x: q.x + q.width / 2, y: q.y, wet: overWater(q, platforms, L.waterY) })) } : {}) };
-  // (ENG-W5T: the Butler with his tray stands on a floor; and a line laid as a stage speaker's (the Butler's) has him near enough to be on the screen)
-  if (trayButlers.length) Object.assign(w5Rows, { butlers: trayButlers });
+  const w5Rows = { ...(moons.length ? { moons } : {}), ...(rooms ? { rooms } : {}), ...(L.storeys ? { storeys: true as const } : {}), ...(Object.keys(rude).length ? { rude: { ...rude, way: (L.exit.x < L.spawn.x ? -1 : 1) as -1 | 1 } } : {}), ...(feastEmpty(feast) ? {} : { feast }), ...(L.light ? { light: L.light.map((q) => ({ ...q })), ...(L.lightBy ? { lightFoot: L.spawn.floor } : {}) } : {}), ...(lightRows.length ? { lights: lightRows.map(({ floor: _f, ...q }) => q) } : {}), ...(web ? { web } : {}), ...(stumps.length ? { stumps } : {}), ...(trolleys.length ? { trolleys } : {}), ...(props.length ? { props: props.map(({ id: _i, ...p }) => p) } : {}), ...(beds.length ? { beds: beds.map(({ id: _i, w: _w, ...d }) => d) } : {}), ...(shy.length ? { shy } : {}), ...(carved.length ? { carvings: carved } : {}), ...(tables.length ? { tables } : {}), ...(firefly ? { firefly } : {}), ...(followers.length ? { followers } : {}), ...(dining.length ? { dining } : {}), ...(cushions.length ? { cushions } : {}), ...(bloomPlats.length ? { blooms: bloomPlats.filter((q) => q.art !== 'kit').map((q) => ({ x: q.x + q.width / 2, y: q.y, wet: overWater(q, platforms, L.waterY) })) } : {}) };
+  // (ENG-W5T: a line laid as a stage speaker's (the Butler's) has him near enough to be on the screen: below)
   const faultsG = figureFaults(figures, platforms);
   if (faultsG.length) throw new Error(`direct level ${config.id}: figures: ${faultsG.join('; ')}`);
   if (figures.length) Object.assign(w5Rows, { figures });
-  const offFloor = trayButlers.filter((o) => !platforms.some((q) => !q.broken && q.type === 'solid' && Math.abs(q.y - o.y) < 1 && o.x >= q.x + 30 && o.x <= q.x + q.width - 30));
-  if (offFloor.length) throw new Error(`direct level ${config.id}: tray butlers: ${offFloor.map((o) => `the butler at ${o.x} has no floor under him`).join('; ')}`);
   for (const h of hints) {
     const bad = speakerFault(h, butlerFaces(w5Rows as Parameters<typeof butlerFaces>[0]));
     if (bad) throw new Error(`direct level ${config.id}: line '${h.text}': ${bad}`);
@@ -1781,6 +1794,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     ...(water.length ? { openWater: water } : {}), // (ENG-SWIM)
     ...(rings.length ? { ringsUp: rings } : {}), // (ENG-W6A)
     ...(theV.length ? { theV } : {}), // (ENG-W6A)
+    ...(clawRoots.length ? { clawRoots } : {}), // (ENG-W6CLAW)
     ...(dare ? { dare, ...(dare.steams.length ? { updrafts: [...updrafts, ...dives.map(wakeDraft), ...dare.steams.map(steamDraft)] } : {}) } : {}), // [ENG-W5F]
     ...(fallPrice ? { fallPrice } : {}),
     ...(helpAt !== undefined ? { helpAt } : {}),

@@ -9248,6 +9248,9 @@ export class FirstTimerRun {
     if (left > 300 || !this.leapOver(q, lip)) return null;
     // (a few steps back, as far as the ledge and a room's side let him)
     const run = Math.min(LEAP.run, here.width - 44);
+    // (one he meant at another lip and never made, the bough gone from under him first, is forgotten: kept, he steered this one for the old far side,
+    //  turned back in the air and fell. DIRECT-55's find and cure, 5-5's last dare)
+    if (this.leap && this.leap.q !== q) this.leap = null;
     this.leap ??= { q, dir, at: -1, second: 0, two: false, back: left < run * 0.6 && p.vx * dir < 200, since: this.t };
     const me = this.leap;
     // (something stands behind him, a parked trolley: he goes from where he is)

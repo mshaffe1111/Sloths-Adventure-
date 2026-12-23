@@ -187,6 +187,37 @@ test('an inch short: hanging still it never has him, both settings, end to end; 
   assert.ok(Math.abs((f.h - f.gy) * ROPE_K - TOES.down) < 3 && Math.abs((132 + (k.h - 132) * 0.5 - k.gy) * ROPE_K - TOES.up) < 3);
 });
 
+test('under a marked root (clawRoot.ts): still, an inch short for as long as he hangs; creeping, or going round it, it has him; its height is checked', () => {
+  const layout = (up = 138) => (s: Setting): DirectLayout => {
+    const T = vRow(s), b = vToyLayout(s), c = b.beats[2];
+    // (the toy's rope gives way to a marked root, its underside `up` over the water)
+    b.beats[2] = { ...c, roots: undefined, clawRoots: [{ x0: T.hang[0], x1: T.hang[1], y: 784 - up - 38, roll: true, catch: true, round: 'both' }] };
+    return b;
+  };
+  for (const s of BOTH) {
+    setDifficulty(s);
+    onToy(() => {
+      const T = vRow(s), mid = (T.hang[0] + T.hang[1]) / 2, under = (x: number) => { const { r, q } = hung(x); return { r, q }; };
+      const a = under(mid), hp = a.r.p.hp;
+      let pokes = 0, was = 'quiet';
+      run(a.r, 30 * 12, {}, () => { if (a.q.phase === 'hang' && was !== 'hang') pokes++; was = a.q.phase; });
+      assert.ok(pokes >= 2 && a.r.p.hp === hp && a.r.p.hanging && a.r.p.clawStill! > 5 && moments(a.r).includes(V_MOMENTS.short), `${s}: still, ${pokes} pokes, ${a.r.p.hp} of ${hp}`);
+      const b = under(T.hang[0] + 70);
+      until(b.r, 300, {}, () => b.q.phase === 'rings');
+      assert.ok(until(b.r, 90, { right: true }, () => b.r.p.invincibleTimer > 0) >= 0, `${s}: creeping on, it has him`);
+      run(b.r, 20, {});
+      assert.ok(b.r.p.grounded && !b.r.p.hanging, 'back on a root');
+      // (rolling down into it as it comes up)
+      const c = at(mid, 784 - 138 - 38 - 2);
+      assert.ok(until(c, 60, {}, () => c.p.grounded) >= 0);
+      const q = piece(c).now[2];
+      until(c, 400, {}, () => q.phase === 'rings' && q.u > 0.72);
+      assert.ok(until(c, 40, { down: true }, () => c.p.invincibleTimer > 0) >= 0, `${s}: going round it as the spear comes, it has him`);
+    }, layout());
+    assert.throws(() => layDirect(threadFixtureLevel(V_TOY), layout(126)(s), s), /under the marked root at x \d+ his hands are 126 px over the water: 130 to 142 .* or 152 and more/);
+  }
+});
+
 test('no card on his face, nor on the rings or the spear: one put down keeps off them, one lying there is seen, both shapes of the phone', () => {
   setDifficulty('normal');
   onToy(() => {

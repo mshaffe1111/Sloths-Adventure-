@@ -27,6 +27,8 @@ export interface VNow {
   /** the side of the spear his head is on: the one he came from */
   side: 1 | -1;
 }
+/** bark further over his reach than this says nothing of him (px): a marked root's top, a hand over where he hangs */
+const BARK = 90;
 /** how far under his place on the water his face goes (px): no card on it, it is half the joke */
 const FACE = 74;
 /** seconds between two small coughs as he stands there with nothing to do */
@@ -36,7 +38,7 @@ const NEAR = { open: 6, root: 30 } as const;
 /** how near he comes to a thing he goes to (px) */
 const THERE = 8;
 
-/** he hangs by his hands over the water. THE CLAW JOINS HERE (its lane's `player.clawStill`, a number while he hangs under a marked root) */
+/** he hangs by his hands over the water: from a rope, or under a marked root (clawRoot.ts), going round it too */
 const hangs = (p: PieceHost['player']): boolean => !!p.hanging;
 
 export class TheVPiece implements StagePiece {
@@ -57,7 +59,7 @@ export class TheVPiece implements StagePiece {
     this.t = pokeTimes(easy);
     this.now = stage.theV!.map((row) => {
       const w = stage.openWater!.find((q) => q.kind === 'gray' && row.x0 >= q.x0 && row.x1 <= q.x1)!;
-      for (const p of stage.platforms) if (p.type === 'solid' && !p.bed && p.y < w.y && w.y - p.y < 200 && p.x < row.x1 && p.x + p.width > row.x0) this.bark.push({ x0: Math.max(p.x, row.x0), x1: Math.min(p.x + p.width, row.x1), y: p.y, is: barkOf(row, w.y - p.y) });
+      for (const p of stage.platforms) if (p.type === 'solid' && !p.bed && p.y < w.y && w.y - p.y < row.reach + BARK && p.x < row.x1 && p.x + p.width > row.x0) this.bark.push({ x0: Math.max(p.x, row.x0), x1: Math.min(p.x + p.width, row.x1), y: p.y, is: barkOf(row, w.y - p.y) });
       const q = { row, w, fruit: [] } as unknown as VNow;
       this.reset(q);
       return q;
@@ -75,7 +77,8 @@ export class TheVPiece implements StagePiece {
   step(dt: number, host: PieceHost) {
     const p = host.player;
     this.px = p.x; this.py = p.y;
-    this.still = hangs(p) && Math.abs(p.vx) < 5 ? this.still + dt : 0;
+    // (under a marked root the claw counts it; going round one he is as good as creeping)
+    this.still = !hangs(p) || p.clawTurn !== undefined ? 0 : p.clawStill ?? (Math.abs(p.vx) < 5 ? this.still + dt : 0);
     let under = false, here = Infinity;
     // (there is one of him: in the stretch Pokey is nearest to, and in no other till he has gone from there)
     for (const q of this.now) here = Math.min(here, this.off(q));
@@ -193,8 +196,11 @@ export class TheVPiece implements StagePiece {
   private poke(q: VNow, dt: number, host: PieceHost) {
     const p = host.player, r = q.row;
     q.since += dt;
-    // (hanging, he walks along under him as he rings; it comes up where he is then. On a root it comes up where it rang)
-    if (q.at === 'hang' && q.since < this.t.rings) { if (hangs(p)) this.walk(q, standFor(r, p.x, q.x), V.speed, dt, host); q.px = q.x; }
+    // (hanging, he walks along under him as he rings, as quick as a claw creeps, a hand ahead of him and no turning first; it comes up where he will be. On a root it comes up where it rang)
+    if (q.at === 'hang' && q.since < this.t.rings) {
+      if (hangs(p)) { const to = standFor(r, p.x + p.vx * V.lead, q.x); if (Math.abs(to - q.x) > THERE) q.dir = to > q.x ? 1 : -1; this.walk(q, to, V.hurry, dt, host); }
+      q.px = q.x;
+    }
     else { q.v = 0; q.x += Math.max(-V.speed * dt, Math.min(V.speed * dt, q.px - q.x)); }
     if (q.since < this.t.rings && this.lit(q.px, host)) { this.done(q, V.pause.normal); return; }
     this.phase(q, host);
