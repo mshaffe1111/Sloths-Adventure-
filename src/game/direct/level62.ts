@@ -1,0 +1,212 @@
+/**
+ * 6-2 "Flat Water" (World 6's second stage; w6-plan.md 6-2, the lead's GO of 12-23): the whole level, hand-made. One idea: something hungry strolls
+ * along under him, and it is very polite: FEED HIM, OR HANG ON. Left to right over gray water, in a hot white afternoon:
+ *
+ *   1 OVER, UNDER, UP       pale claw-worn roots over a CLEAR pool: over, rolled under, round the end. A miss is a swim
+ *   2 THE JACKFRUIT         a springy root by the way; up it goes, and does not come down
+ *   3 IN STEP WITH US       gray. High dry roots; somebody keeps step below, stops when he stops, coughs
+ *   4 THE MUD HALF          wet bark: the spear reaches it. Over the mud it cannot; with no mud, a step aside
+ *   5 FEED HIM              a fruit knocked in, and the low road is his until the burp; or the pale root over it, hungry
+ *   6 AN INCH SHORT         the heart: he hangs, the rings come, the spear stops under his toes
+ *   7 OVER, ROUND, UNDER    three roots, three good sides, and a fruit only a hanging sloth can reach
+ *   8 HE IS CROSS           two pokes in a row
+ *   9 THE CRUX              one very long root, its good side changing; one fruit, his to spend when he likes
+ *  10 EXCUSE ME             the bank, and the last fruit handed back
+ *
+ * Heights are written as px OVER THE WATER (`up`), the V's own measure (theV.ts). The V, the claw and the water are frozen pieces; a bad row throws.
+ * Easy: the same roots, heights and order; shorter gaps, the pieces' own Easy, more mud and fruit, a heart by every flag.
+ */
+import type { Beat, DirectLayout, DirectLevel, Setting } from './lay.ts';
+import { V_MOMENTS } from '../theV.ts';
+import { DOT_LINES } from '../dotLinesData.ts';
+
+/** the level's lines by their dotLinesData id (the lead's words, 12-23: a change is a text edit in that one row) */
+export const LINE_IDS_62 = { under: 'say.6-2.under', up: 'say.6-2.up', round: 'say.6-2.round', stroll: 'say.6-2.stroll', fruit: 'say.6-2.fruit', cross: 'say.6-2.cross' } as const;
+const line = (id: string): string => {
+  const r = DOT_LINES.find((q) => q[0] === id);
+  if (!r?.[5]) throw new Error(`6-2: no line '${id}' in dotLinesData.ts`);
+  return r[5];
+};
+export const LINES_62 = Object.fromEntries(Object.entries(LINE_IDS_62).map(([k, id]) => [k, line(id)])) as Record<keyof typeof LINE_IDS_62, string>;
+
+/** the water's top, its bed, the world's height */
+export const WATER = 800, BED = WATER + 260, HEIGHT = 1400;
+/** his spear's reach; bark that is wet, and bark that is dry */
+export const REACH = 52, WET = 22, DRY = 70;
+/** a claw root's top: `SHORT`, the spear stops an inch under his toes if he hangs still, and has him if he creeps; `CLEAR`, a hand higher, it falls short
+ *  even as he creeps; a stump on one, taller than any jump of his (px) */
+export const SHORT = 172, CLEAR = 192, STUMP = 300;
+/** a petal floats this far over its floor (lay.ts PETAL_UP) */
+const PETAL = 34;
+const Y = (up: number): number => WATER - up;
+
+type Row = { x: number; floor: number; n: number };
+type VRowOf = NonNullable<Beat['theV']>[number];
+export interface Marks62 { beats: number[]; roots: Record<string, readonly [number, number]>; fruit: number[]; crux: number }
+
+/** the level from beat `from` to beat `to`, a bank before and after (the tests and the bots take one beat at a time; the game takes them all) */
+export function build62(s: Setting, from = 1, to = 10): { layout: DirectLayout; marks: Marks62 } {
+  const easy = s === 'easy', beats: Beat[] = [];
+  const marks: Marks62 = { beats: [], roots: {}, fruit: [], crux: 0 };
+  /** a gap over gray (px): never over 70 on Easy */
+  const gap = (n: number): number => (easy ? Math.min(n, 70) : n);
+  let x = 0, b: Beat = null!, gray: { x0: number; roots: Array<{ x0: number; x1: number; up: number }>; v: Partial<VRowOf> } | null = null;
+  const beat = (name: string): Beat => { b = { name, x0: x, x1: x, floors: [], petals: [], flags: [], says: [], hearts: [], water: [], theV: [] }; beats.push(b); marks.beats.push(x); return b; };
+  const petal = (px: number, up: number, over = PETAL) => (b.petals as Row[]).push({ x: Math.round(px), floor: Math.round(Y(up) - (over - PETAL)), n: 1 });
+  /** a hop's petal at the top of its arc, over the gap that ends at `to` */
+  const arc = (gapFrom: number, gapTo: number, up: number) => petal((gapFrom + gapTo) / 2, up, 100);
+  const bank = (w: number, up: number): readonly [number, number] => { const x0 = x; x += w; b.floors!.push({ x0, x1: x, y: Y(up) }); b.x1 = x; return [x0, x]; };
+  const flag = (px: number, up: number) => { b.flags!.push({ x: px, floor: Y(up) }); if (easy) b.hearts!.push({ x: px + 70, floor: Y(up) }); };
+  const open = (v: Partial<VRowOf> = {}) => { gray = { x0: x, roots: [], v }; };
+  /** a root in the gray, `g` px on from where he is; petals over the gap */
+  const root = (g: number, w: number, up: number, name?: string): readonly [number, number] => {
+    // (Easy: its gaps are shorter, so a double jump flies past a short root: none is under 210 there)
+    const x0 = x + gap(g), at = [x0, x0 + (easy ? Math.max(w, 210) : w)] as const;
+    arc(x, x0, up); gray!.roots.push({ x0, x1: at[1], up }); x = at[1]; b.x1 = x;
+    if (name) marks.roots[name] = at;
+    return at;
+  };
+  /** the gray ends `g` px on, at a bank */
+  const shut = (g: number, up: number) => {
+    const x1 = x + gap(g), q = gray!; arc(x, x1, up); gray = null; x = x1; b.x1 = x;
+    b.water!.push({ kind: 'gray', x0: q.x0, x1, y: WATER, bed: BED, roots: q.roots });
+    b.theV!.push({ x0: q.x0, x1, reach: REACH, ...q.v });
+  };
+  /** THE CLAW'S ROOTS (clawRoot.ts): `g` px on, its top `up` over the water; `under`: the stretches (from its start) where stumps stand on it, so
+   *  his way is beneath; `knob`: he goes round its far end. A petal hangs by his paws in the middle of each stretch beneath */
+  const claw = (g: number, w: number, up: number, under: ReadonlyArray<readonly [number, number]> = [], knob = false, name?: string): readonly [number, number] => {
+    const x0 = x + g, at = [x0, x0 + w] as const;
+    (b.clawRoots ??= []).push({ x0, x1: at[1], y: Y(up), roll: true, catch: true, ...(knob ? { round: 'right' as const } : {}), ...(under.length ? { stumps: under.map(([p, q]) => ({ x0: x0 + p, x1: x0 + q, up: STUMP })) } : {}) });
+    x = at[1]; b.x1 = x;
+    if (name) marks.roots[name] = at;
+    return at;
+  };
+  const on = (n: number): boolean => n >= from && n <= to;
+
+  if (from > 1) { beat('0 the near bank'); bank(420, 66); }
+
+  if (on(1)) {
+    // THE CLAW'S THREE MOVES, over clear water: a miss is a swim, and a row of petals down there is a road of its own
+    beat('1 over, under, up');
+    const a = bank(480, 66); petal(a[0] + 330, 66);
+    const x0 = x;
+    const one = claw(60, 680, 134, [[240, 320], [470, 640]], false, 'one'); petal(one[0] + 110, 134); petal(one[0] + 395, 134);
+    b.says!.push({ x: a[1] - 170, text: LINES_62.under, teach: true, warn: true, passX: one[0] + 330 }, { x: one[0] + 180, text: LINES_62.up, teach: true, passX: one[0] + 470 });
+    const two = claw(60, 700, 160, [[170, 654]], true, 'two'); petal(two[0] + 80, 160);
+    b.says!.push({ x: two[0] + 200, text: LINES_62.round, teach: true, passX: two[1] + 10 });
+    x += 80;
+    b.water!.push({ kind: 'clear', x0, x1: x, y: WATER, bed: BED, petals: [[x0 + 260, WATER + 60], [x0 + 420, WATER + 120], [x0 + 580, WATER + 150], [x0 + 900, WATER + 90], [x0 + 1060, WATER + 150], [x0 + 1220, WATER + 110]] });
+    b.floors!.push({ x0, x1: x, y: BED });
+    const c = bank(220, 66); flag(c[0] + 100, 66);
+  }
+
+  if (on(2)) {
+    beat('2 the jackfruit');
+    const a = bank(430, 66); petal(a[0] + 60, 66); petal(a[0] + 350, 66, 90);
+    bank(240, 110); petal(x - 120, 110);
+  }
+
+  if (on(3)) {
+    // HIGH DRY ROOTS: his spear stops under them. The first gap is the first gray of the level: narrow, and down a step
+    beat('3 in step with us'); open();
+    const a = root(66, 380, DRY, 'stroll'); petal(a[0] + 90, DRY); petal(a[0] + 300, DRY);
+    b.says!.push({ x: a[0] + 20, text: LINES_62.stroll, story: 'Dot', on: V_MOMENTS.seen, passX: a[1] + 300 });
+    // (from here every hop is another length, and each lands on less)
+    const c = root(82, 250, DRY + 0); petal(c[0] + 150, DRY);
+    root(112, 180, 66); root(136, 210, DRY); root(96, 130, 66);
+    shut(118, 66);
+  }
+
+  if (on(4)) {
+    beat('4 the mud half');
+    const f = bank(280, 66); flag(f[0] + 110, 66); petal(f[0] + 210, 66);
+    open();
+    const half = root(82, 360, 20, 'half'); petal(half[0] + 290, 20);
+    const bare = root(82, 250, 26, 'bare');
+    root(88, 110, DRY);
+    // (the third: mud under its last strides only, so he crosses the wet part between two pokes)
+    const last = root(82, 270, 20, 'last'); petal(last[1] - 40, 20); petal(bare[0] + 125, 26);
+    gray!.v = { mud: [{ x0: half[0] + 180, x1: half[1] }, { x0: last[1] - 80, x1: last[1] }] };
+    shut(82, 66);
+  }
+
+  if (on(5)) {
+    // FEED HIM, and the low road is his till the burp; or leave him hungry, and take the pale root over it, twice beneath a stump
+    beat('5 feed him');
+    const f = bank(300, 66); flag(f[0] + 90, 66);
+    open(); marks.fruit.push(x + gap(82) / 2);
+    b.says!.push({ x: f[1] - 150, text: LINES_62.fruit, teach: true, passX: f[1] + 260 });
+    const over = x + 150, low = root(82, 560, WET, 'low');
+    for (const dx of [120, 230, 340, 450]) petal(low[0] + dx, WET);
+    root(82, 260, WET); petal(x - 130, WET); root(82, 230, 30); root(82, 130, DRY);
+    // (the high road, laid over the low one)
+    const keep = x; x = over; claw(0, 1110, SHORT, [[150, 270], [550, 850]], false, 'high'); petal(over + 400, SHORT); petal(over + 960, SHORT); x = keep;
+    gray!.v = { fruit: [{ x: marks.fruit[0], up: 62 }], eat: 6 };
+    shut(82, 66);
+  }
+
+  if (on(6)) {
+    // THE HEART. Nothing else is here: no petal beneath, no card, no second thing. The first root is a hand higher, so the first meeting cannot cost;
+    // it ends plain, so he comes to rest there by himself. The second, a hand lower: only being still saves him
+    beat('6 an inch short');
+    const f = bank(160, 66); flag(f[0] + 80, 66); bank(140, 100);
+    open(); root(72, 100, DRY);
+    claw(40, 380, CLEAR, [[110, 380]], false, 'first');
+    claw(100, 640, SHORT, [[0, 190], [310, 594]], true, 'inch');
+    root(60, 150, 24); shut(82, 66);
+  }
+
+  if (on(7)) {
+    beat('7 over, round, under');
+    const f = bank(280, 90); flag(f[0] + 190, 90); petal(f[0] + 60, 90);
+    open();
+    const over = claw(70, 350, SHORT, [], false, 'over'); petal(over[0] + 70, SHORT); petal(over[0] + 200, SHORT);
+    claw(90, 520, SHORT, [[120, 474]], true, 'round');
+    const x0 = x + 80, under = claw(80, 780, SHORT, [[120, 734]], true, 'under');
+    // (under it the hungry road, the brave way: wet roots one step ahead of the rings, to a heart in a ring of petals on the mud)
+    marks.fruit.push(x0 + 60);
+    gray!.roots.push({ x0: x0 + 110, x1: x0 + 420, up: WET }, { x0: x0 + 510, x1: x0 + 800, up: WET });
+    b.hearts!.push({ x: x0 + 655, floor: Y(WET) });
+    for (let i = 0; i < 12; i++) { const a = (i * Math.PI) / 6; petal(x0 + 655 + 84 * Math.cos(a), WET, 58 + 50 * Math.sin(a)); }
+    gray!.v = { fruit: [{ x: marks.fruit.at(-1)!, up: 90 }], eat: 7, mud: [{ x0: x0 + 540, x1: x0 + 800 }] };
+    x = under[1]; root(80, 130, 66); shut(90, 66);
+  }
+
+  if (on(8)) {
+    // CROSS: two in a row, so one step aside is not enough. Then two in a row beneath a root: still, still, go
+    beat('8 he is cross');
+    const f = bank(330, 66); flag(f[0] + 60, 66); petal(f[0] + 240, 66);
+    b.says!.push({ x: f[0] + 80, text: LINES_62.cross, story: 'Dot', passX: f[1] + 120 });
+    open(); const c0 = x;
+    const a = root(82, 220, 20); petal(a[0] + 110, 20); root(96, 210, 26);
+    const m = root(88, 240, 20); root(82, 100, DRY);
+    claw(50, 590, SHORT, [[120, 544]], true, 'cross');
+    const z = root(70, 230, 24); petal(z[1] - 30, 24);
+    gray!.v = { cross: [c0, x], mud: [{ x0: m[1] - 80, x1: m[1] }] };
+    shut(88, 66);
+  }
+
+  if (on(9)) {
+    // THE CRUX: one long root. Over; beneath to the knob; a short top with the fruit by it; beneath again, longer; round; one wet root
+    beat('9 the crux');
+    const f = bank(300, 90); flag(f[0] + 100, 90); petal(f[0] + 220, 90);
+    open(); marks.crux = x;
+    claw(90, 690, SHORT, [[240, 644]], true, 'crux1');
+    marks.fruit.push(x + 42);
+    claw(84, 800, SHORT + 8, [[210, 754]], true, 'crux2');
+    const z = root(60, 260, WET); petal(z[0] + 130, WET);
+    gray!.v = { fruit: [{ x: marks.fruit.at(-1)!, up: SHORT + 42 }, ...(easy ? [{ x: f[1] + 45, up: 116 }] : [])], eat: 7 };
+    shut(80, 66);
+  }
+
+  if (on(10)) {
+    beat('10 excuse me');
+    const f = bank(400, 66); flag(f[0] + 60, 66); petal(f[0] + 300, 66);
+    bank(360, 100); bank(840, 130);
+  }
+
+  if (to < 10) { beat('11 the far bank'); bank(1100, 66); }
+  for (const q of beats) for (const k of ['petals', 'flags', 'says', 'hearts', 'water', 'theV', 'floors'] as const) if (!q[k]!.length) delete q[k];
+  const last = beats[beats.length - 1].floors!.at(-1)!;
+  return { layout: { width: x, height: HEIGHT, spawn: { x: 160, floor: beats[0].floors![0].y }, exit: { x: last.x1 - 340, floor: last.y }, beats }, marks };
+}

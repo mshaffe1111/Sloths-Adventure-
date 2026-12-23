@@ -308,6 +308,13 @@ export const DOT_LINES: readonly DotLineRow[] = [
   ["say.4-9.turn", "4-9", "stage hint", "info", "Walk on. Her spire turns as you go!", "Walk on. Her spire turns as you go!", null, null, "the spire"],
   ["say.4-9.fern", "4-9", "stage hint", "info", "A fern! Stand still beside it, and it grows.", "A fern! Stand still beside it, and it grows.", null, null, "the curled fern"],
   ["say.4-9.door", "4-9", "stage hint", "info", "A door! Slide your thumb up to go through.", "A door! Slide your thumb up to go through.", null, null, "the door"],
+  // (6-2 "Flat Water", direct/level62.ts: the lead's words, 12-23, reference/handoffs/briefs-1223/direct-62.txt and his GO)
+  ["say.6-2.under", "6-2", "stage hint", "info", "Hold down on the pale ones. Roll under!", "Hold down on the pale ones. Roll under!", null, null, null],
+  ["say.6-2.up", "6-2", "stage hint", "info", "Flick up. Back on top.", "Flick up. Back on top.", null, null, null],
+  ["say.6-2.round", "6-2", "stage hint", "info", "Keep going. Right round the end.", "Keep going. Right round the end.", null, null, null],
+  ["say.6-2.stroll", "6-2", "stage hint", "story", "He's just walking. Under us. In step with us.", "He's just walking. Under us. In step with us.", null, null, null],
+  ["say.6-2.fruit", "6-2", "stage hint", "info", "He's hungry. Knock it in.", "He's hungry. Knock it in.", null, null, null],
+  ["say.6-2.cross", "6-2", "stage hint", "story", "He's had nothing since the last one. He's counting.", "He's had nothing since the last one. He's counting.", null, null, null],
   // (5-8 "Where She Stopped", direct/level58.ts: the lead's words, 12-22, reference/handoffs/briefs-1222/direct-58.txt)
   ["say.5-8.stare", "5-8", "stage hint", "story", "Anyway! Did I tell you about my cousin's nest?", "Anyway! Did I tell you about my cousin's nest?", null, null, null],
   ["say.5-8.stare2", "5-8", "stage hint", "story", "It's a very bad nest. Keep walking.", "It's a very bad nest. Keep walking.", null, null, null],
