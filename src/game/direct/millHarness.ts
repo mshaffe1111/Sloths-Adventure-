@@ -54,7 +54,7 @@ export function millToyLayout(setting: Setting): DirectLayout {
         ],
         flags: [{ x: 2300, floor: H }],
         thorns: pits.map((x) => ({ x0: x, x1: x + gap, floor: C.bed })),
-        wheels: [{ id: 'cellar', x: C.wheel, floor: C.mark + 30, pipe: [[C.wheel, C.mark + 90], [C.wheel, 1800], [3500, 1800], [3500, R.bed + 40]], shows: { x: 3600, y: H + 60 } }],
+        wheels: [{ id: 'cellar', x: C.wheel, floor: C.mark + 30, pipe: [[C.wheel, C.mark + 90], [C.wheel, 1800], [3500, 1800], [3500, R.bed + 40]], shows: { x: 3600, y: H + 60 }, then: { x: P.wall - 70, y: H + 150 } }],
         tides: [{ id: 'cellar', x0: C.x0, x1: C.x1, bed: C.bed, from: 'dry', fish: 3, moves: [{ when: { wheel: 'high' }, to: C.mark }] }],
         says: [{ x: T.spawn, text: MILL_WORDS.start, story: 'Pokey' }],
       },

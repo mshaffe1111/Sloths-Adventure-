@@ -25,7 +25,7 @@ import type { EyePair } from '../eyes.ts';
 import { checkFrogLine, type FrogLine } from '../frogLine.ts';
 import { checkBeatScript, type BeatScript } from '../beatScript.ts';
 import { beatWriterFaults } from '../footBeat.ts';
-import { capPlatform, dripPod, layBar, lianaVine, type CapRow, type DripRow, type LianaRow } from '../barRows.ts';
+import { capPlatform, dripPod, freeFaults, layBar, lianaVine, type CapRow, type DripRow, type LianaRow } from '../barRows.ts';
 import type { ListeningLedge } from '../phrase.ts';
 import { tempoBar, type TempoSpec } from '../tempo.ts';
 import type { Winch } from '../pieces/winchPiece.ts';
@@ -1242,7 +1242,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     }
     for (const f of b.frogLines ?? []) frogLines.push({ ...f, id: frogLines.length + 1 });
     for (const w of b.walkers ?? []) walkers.push({ ...w });
-    for (const l of b.lianas ?? []) { const v = lianaVine(l, vines.length + 1); vines.push(v); lianas.push(v); }
+    for (const l of b.lianas ?? []) { const v = lianaVine(l, vines.length + 1); vines.push(v); if (!l.free) lianas.push(v); }
     for (const d of b.drips ?? []) pods.push(dripPod(d, pods.length + 1));
     for (const c of b.caps ?? []) { const q = capPlatform(c, pid++); platforms.push(q); caps.push(q); }
     limbs.push(...(b.limbs ?? []));
@@ -1595,6 +1595,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   if (L.tempo && !setting) throw new Error(`direct level ${config.id}: a layout with a tempo is laid for a setting (its bar is Easy's or Normal's): none given`);
   const easy = setting === 'easy';
   const barred = L.tempo || lianas.length || pods.length || caps.length || ledges.length ? layBar({ platforms, vines, clocks: L.clocks }, L.tempo, easy, { lianas, pods, caps, ledges }) : [];
+  barred.push(...freeFaults(L.beats.flatMap((b) => b.lianas ?? []), !!L.tempo)); // [ENG-W6TIDE]
   if (barred.length) throw new Error(`direct level ${config.id}: ${barred.join('; ')}`);
   const badBack = [...limbFaults(limbs, platforms, (y) => trunkAt(backdrops, y)), ...backdropFaults(backdrops, platforms, { width: L.width, height: L.height }), ...crownFaults(L.crown, config.worldIndex)];
   if (badBack.length) throw new Error(`direct level ${config.id}: ${badBack.join('; ')}`);
