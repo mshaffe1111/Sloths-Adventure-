@@ -1,5 +1,7 @@
 # The last half in his thumbs: Worlds 6 to 10, and the ending (SCOUT-W6, Wed 12-23, 12:00 PM; written before Matt's 11:56 word on old games: see last-half.md)
 
+**Read `last-half.md` first.** It is the plan of levels. This page is the thread under it. Where the two differ on what a level is, that one wins; the last ten minutes below still stand.
+
 **The idea in one breath.** Matt asked for something special, and the story already holds it. The last thing this game asks the player to do is written and built
 (`storyFinale.ts`, `storyHold.ts`): **"Hold on with both thumbs. Now lift one."** Today that is ten seconds in a cutscene. I would make the last half of the game the road
 to those ten seconds. Every world gives his two thumbs one new thing to say, and the ending is said with them.
@@ -123,7 +125,7 @@ punch today, so in World 9 the pot has that thumb. And 6-4 goes out low and home
 **How the nine could spend it:** the door that fits one sloth, no thunder at all; ten holds, no thunder; the first flash; wet holds; the song; the iron netting, sideways and under; across the fortress
 wall from hand to hand; the steps of all his falls; the gate. On ledges and floors he runs and jumps as ever, so it is about half climbing.
 **Sizes:** two hands M-L; thunder and the count S-M; holds of three kinds S; a wall painted from the foot to the clouds M, art.
-**Worries, plainly.** Other games have given each hand its own button (one for the computer is called GIRP), so the hands alone are not new. The thunder, the song, and what it all turns out to be
+**Worries, plainly.** The hands alone are not new: Crazy Climber (arcade, 1980) gave each hand its own stick, which is why it is now 10-4's old game in `last-half.md`. The thunder, the song, and what it all turns out to be
 for are ours. It must also be playable with one thumb: on Easy, and as a setting for anybody, the hand he isn't using holds on by itself. The old plan here was "freeze when it flashes",
 which is World 1's bush once more. This keeps its heart, holding on, and gives it to the hands.
 
