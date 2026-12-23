@@ -1,0 +1,78 @@
+== held
+✓ 6-81 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    drawImageScreens 6.75 (limit 7.5)
+    drawImageCalls 183.88 (limit 400)
+    clips 0.00 (limit 19)
+✓ 6-82 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    drawImageScreens 6.92 (limit 7.5)
+    drawImageCalls 198.00 (limit 400)
+    clips 0.00 (limit 19)
+✓ 6-81 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    drawImageScreens 6.34 (limit 7.5)
+    drawImageCalls 266.11 (limit 400)
+    clips 0.00 (limit 19)
+✓ 6-82 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    drawImageScreens 6.53 (limit 7.5)
+    drawImageCalls 304.50 (limit 400)
+    clips 0.00 (limit 19)
+EXIT 0 on 34063300bbb7faf384af0772a47484640d4ca6d0, held
+== noon
+✓ 6-81 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    drawImageScreens 6.07 (limit 7.5)
+    drawImageCalls 76.00 (limit 400)
+    clips 0.00 (limit 19)
+✓ 6-82 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    drawImageScreens 5.58 (limit 7.5)
+    drawImageCalls 106.75 (limit 400)
+    clips 0.00 (limit 19)
+✓ 6-81 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    drawImageScreens 5.55 (limit 7.5)
+    drawImageCalls 114.33 (limit 400)
+    clips 0.00 (limit 19)
+✓ 6-82 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    drawImageScreens 6.02 (limit 7.5)
+    drawImageCalls 149.00 (limit 400)
+    clips 0.00 (limit 19)
+EXIT 0 on 34063300bbb7faf384af0772a47484640d4ca6d0, noon
+== plain
+✓ 6-81 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    drawImageScreens 6.07 (limit 7.5)
+    drawImageCalls 74.88 (limit 400)
+    clips 0.00 (limit 19)
+✓ 6-82 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    drawImageScreens 5.74 (limit 7.5)
+    drawImageCalls 73.88 (limit 400)
+    clips 0.00 (limit 19)
+✓ 6-81 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    drawImageScreens 5.55 (limit 7.5)
+    drawImageCalls 115.57 (limit 400)
+    clips 0.00 (limit 19)
+✓ 6-82 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    drawImageScreens 5.48 (limit 7.5)
+    drawImageCalls 131.00 (limit 400)
+    clips 0.00 (limit 19)
+EXIT 0 on 34063300bbb7faf384af0772a47484640d4ca6d0, plain

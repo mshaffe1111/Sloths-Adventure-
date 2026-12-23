@@ -5,16 +5,23 @@
  * The vine is the lightest thing in the picture: pale bark worn by claws. Its leaf hinges on the side AWAY from his way on, so open it never hides it.
  */
 import type { Who } from './roofLeaf.ts';
+import { putOtter, warmBaskets } from './basketArt.ts'; // (ENG-W6BASKET's otters, as they stand)
 import { layHour, skyHour, skyHourKey, thin } from './skyHours.ts'; // (ENG-W6A)
 
 export const ROOF_FRAMES = {
   canopy: { w: 640, h: 420, n: 1, what: 'the shut roof: leaf over leaf, dark, ragged underneath; it runs on up out of the picture and repeats across' },
   bigLeaf: { w: 460, h: 176, n: 1, what: 'one leaf as big as a house, from under, its stalk (the hinge) at the left' },
-  bigHole: { w: 560, h: 300, n: 1, what: 'the gap in the roof with noon in it, dark leaves hanging in round its rim' },
+  bigHole: { w: 560, h: 300, n: 1, what: 'the gaps in the roof with noon behind: the leaves themselves cut the light, thin ones lit through, green; below it only fades' },
   dark: { w: 8, h: 8, n: 1, what: 'the plain dark over the shut roof, up out of the picture' },
   shutRoof: { w: 520, h: 120, n: 1, what: 'the same place shut: overlapped dark leaves, one thread of light between two' },
+  stays: { w: 760, h: 560, n: 1, what: 'the piece of the roof that never opens: dark leaf over leaf, ragged at its sides and its foot; repeated up out of the picture' },
+  shade: { w: 128, h: 128, n: 1, what: 'the dark still under it when all the rest is noon, behind its leaves: soft at both sides, coming in from nothing at its top and gone at its foot' },
+  deep: { w: 96, h: 96, n: 1, what: 'and its water: the darkest on the screen, darker the deeper; soft at both sides, where the bank\'s ragged edge is' },
+  earth: { w: 96, h: 200, n: 1, what: 'noon on the ground: a warm edge of light along its top, then brown, less the deeper; soft at both sides, where a bank is ragged' },
+  moss: { w: 160, h: 34, n: 1, what: 'a root he may stand on in the dark: moss along its top that gives a little light, a pale rim, soft at both ends' },
+  tie: { w: 112, h: 46, n: 1, what: 'the big leaf\'s own stalk, wound three times round the vine and knotted: what pulls the leaf open' },
   vine: { w: 30, h: 640, n: 1, what: 'the vine, pale worn bark, claw marks low on it, a curled foot; as long as it hangs, taken from its foot up' },
-  beam: { w: 150, h: 256, n: 1, what: 'one beam of noon, slanting, soft at both sides' },
+  beam: { w: 150, h: 256, n: 1, what: 'one beam of noon, slanting, soft at both sides and gone to nothing at its foot: it may fall on ground of any height' },
   bit: { w: 16, h: 10, n: 1, what: 'a scrap of leaf coming down in the light as a heavy leaf starts to go' },
   eyes: { w: 34, h: 16, n: 3, what: 'two sleepy eyes in the dark: open, half shut, shut' },
   turtle: { w: 96, h: 60, n: 2, what: 'a big old turtle sitting, blinking in the light: eyes open, eyes shut' },
@@ -23,6 +30,7 @@ export const ROOF_FRAMES = {
   turtlePull: { w: 104, h: 66, n: 1, what: 'the turtle hauling: neck right out, somebody\'s tail in its beak, back feet dug in' },
   calf: { w: 136, h: 104, n: 2, what: 'the manatee\'s calf at the top of the water: looking up; hauling, eyes shut tight' },
   manatee: { w: 250, h: 160, n: 2, what: 'the old manatee\'s head and shoulders out of the water: chewing; the vine\'s end in her mouth' },
+  cheek: { w: 18, h: 14, n: 1, what: 'an otter\'s cheek blown out round: he holds his breath' },
   firefly: { w: 44, h: 44, n: 1, what: 'Flicker: a firefly and his small glow' },
 } as const;
 export type RoofFrame = keyof typeof ROOF_FRAMES;
@@ -48,8 +56,9 @@ export function pic(name: RoofFrame, i = 0): HTMLCanvasElement | null {
   return c;
 }
 /** bake what a stage needs as it starts, never in play */
-export function warmRoof(who: Iterable<Who>, pull = false): void {
-  for (const n of ['canopy', 'bigLeaf', 'bigHole', 'dark', 'shutRoof', 'vine', 'beam', 'bit', 'eyes', ...new Set(who), ...(pull ? ['heronPull', 'turtlePull'] : [])] as RoofFrame[]) for (let i = 0; i < ROOF_FRAMES[n].n; i++) pic(n, i);
+export function warmRoof(who: Iterable<Who>, pull = false, stays = false): void {
+  if ([...who].some((n) => !(n in ROOF_FRAMES))) { warmBaskets(); pic('cheek'); }
+  for (const n of ['canopy', 'bigLeaf', 'bigHole', 'dark', 'shutRoof', 'vine', 'tie', 'moss', ...(pull ? ['earth'] : []), ...(stays ? ['stays', 'shade', 'deep'] : []), 'beam', 'bit', 'eyes', ...new Set([...who].filter((n) => n in ROOF_FRAMES)), ...(pull ? ['heronPull', 'turtlePull'] : [])] as RoofFrame[]) for (let i = 0; i < ROOF_FRAMES[n].n; i++) pic(n, i);
 }
 export function paintRoof(name: RoofFrame, i: number, g: CanvasRenderingContext2D): void { PAINT[name](g, ROOF_FRAMES[name].w, ROOF_FRAMES[name].h, i); }
 
@@ -59,8 +68,19 @@ const leaf = (g: G, x: number, y: number, w: number, h: number, a: number, col: 
   g.save(); g.translate(x, y); g.rotate(a);
   g.beginPath(); g.moveTo(0, 0); g.bezierCurveTo(w * 0.18, -h * 0.8, w * 0.7, -h * 0.66, w, 0); g.bezierCurveTo(w * 0.7, h * 0.66, w * 0.18, h * 0.8, 0, 0); g.closePath();
   g.fillStyle = col; g.fill(); g.strokeStyle = INK; g.lineWidth = line; g.stroke();
+  g.clip(); // (as it is baked: its veins end at its own edge)
   g.strokeStyle = vein; g.lineWidth = line * 0.8; g.beginPath(); g.moveTo(3, 0); g.lineTo(w * 0.94, 0);
   for (let k = 1; k < 8; k++) { const u = (k / 8) * w, t = h * 0.42 * Math.sin((k / 8) * Math.PI); g.moveTo(u, 0); g.quadraticCurveTo(u + w * 0.05, -t * 0.7, u + w * 0.11, -t); g.moveTo(u, 0); g.quadraticCurveTo(u + w * 0.05, t * 0.7, u + w * 0.11, t); }
+  g.stroke(); g.restore();
+};
+/** a thin leaf with the sun behind it: green lit through, paler toward its tip, its rib the lightest thing in it, no ink round it */
+const glow = (g: G, x: number, y: number, w: number, h: number, a: number, col: string, sun: string) => {
+  g.save(); g.translate(x, y); g.rotate(a);
+  const shape = () => { g.beginPath(); g.moveTo(0, 0); g.bezierCurveTo(w * 0.18, -h * 0.8, w * 0.7, -h * 0.66, w, 0); g.bezierCurveTo(w * 0.7, h * 0.66, w * 0.18, h * 0.8, 0, 0); g.closePath(); };
+  const s = g.createLinearGradient(0, 0, w, 0); s.addColorStop(0, '#2f5a34'); s.addColorStop(0.35, col); s.addColorStop(1, '#c6e487');
+  shape(); g.fillStyle = s; g.fill(); g.strokeStyle = 'rgba(38, 74, 40, 0.75)'; g.lineWidth = 2; g.stroke();
+  g.strokeStyle = thin(sun, 0.7); g.lineWidth = 1.8; g.beginPath(); g.moveTo(4, 0); g.lineTo(w * 0.93, 0);
+  for (let k = 2; k < 7; k++) { const u = (k / 8) * w, t = h * 0.38 * Math.sin((k / 8) * Math.PI); for (const d of [-1, 1]) { g.moveTo(u, 0); g.quadraticCurveTo(u + w * 0.05, d * t * 0.7, u + w * 0.11, d * t); } }
   g.stroke(); g.restore();
 };
 const blob = (g: G, col: string, path: () => void, lw = 2.6) => { g.beginPath(); path(); g.closePath(); g.fillStyle = col; g.fill(); g.strokeStyle = INK; g.lineWidth = lw; g.lineJoin = 'round'; g.stroke(); };
@@ -73,6 +93,8 @@ const eye = (g: G, x: number, y: number, r: number, open: boolean) => {
 };
 /** the gap's middle, from its picture's top (px) */
 const HOLE_Y = 130;
+/** the vine's twist and bend come round again after this much of it (px, 8 turns of its twist), so it can be as long as it must; and where on the stalk's picture the vine goes through */
+const VINE_LAP = 152, TIE_AT = 80;
 const PAINT: Record<RoofFrame, (g: G, w: number, h: number, i: number) => void> = {
   bigLeaf(g, w, h) { leaf(g, 6, h / 2, w - 12, h * 0.8, 0, '#3b6b3c', '#86ac62', 4); inHour(g, w, h); },
   dark(g, w, h) { g.fillStyle = '#12241a'; g.fillRect(0, 0, w, h); inHour(g, w, h); },
@@ -95,33 +117,72 @@ const PAINT: Record<RoofFrame, (g: G, w: number, h: number, i: number) => void> 
     inHour(g, w, h);
   },
   bigHole(g, w, h) {
-    const m = w / 2, y = HOLE_Y;
-    for (const [x, up, l, th, a, c] of [[24, -30, 190, 62, 0.34, '#1f3f28'], [w - 24, -32, 190, 62, Math.PI - 0.34, '#234630'], [90, -72, 190, 56, 0.16, '#1a3522'], [w - 90, -70, 190, 56, Math.PI - 0.16, '#1c3825'], [20, 22, 150, 50, -0.06, '#2b5234'], [w - 20, 24, 150, 50, Math.PI + 0.06, '#2b5234']] as const) leaf(g, x, y + up, l, th, a, c, '#3f6b41');
+    const m = w / 2, y = HOLE_Y, sun = skyHour()?.sun ?? '#fbefb4';
+    // (the roof round it: long dark leaves reaching in from every side but below, each a different way, so no gap is like another)
+    for (const [x, dy, l, th, a, c] of [[-6, -62, 250, 74, 0.3, '#1a3522'], [w + 6, -58, 246, 72, Math.PI - 0.34, '#1c3825'], [120, -122, 190, 62, 0.62, '#1f3f28'], [w - 104, -124, 186, 60, Math.PI - 0.7, '#234630'], [m - 12, -128, 150, 54, 1.32, '#1a3522'], [-8, 6, 214, 66, 0.04, '#1f3f28'], [w + 8, 10, 206, 64, Math.PI + 0.02, '#234630']] as const) leaf(g, x, y + dy, l, th, a, c, '#3f6b41');
     inHour(g, w, h);
-    // (and behind them the hour's own light)
-    const sun = skyHour()?.sun ?? '#fbefb4', s = g.createRadialGradient(m, y, 10, m, y, 190);
-    s.addColorStop(0, '#fffdf0'); s.addColorStop(0.55, sun); s.addColorStop(1, thin(sun, 0));
+    // (behind them the hour's own light: brightest high up, and at every side gone to nothing before the picture ends)
     g.globalCompositeOperation = 'destination-over';
-    g.save(); g.translate(m, y); g.scale(1, 0.4); g.translate(-m, -y); g.fillStyle = s; g.beginPath(); g.arc(m, y, 190, 0, 7); g.fill(); g.restore();
+    for (const [dx, dy, rx, ry, a] of [[0, -14, 176, 92, 1], [-16, -8, 226, 118, 0.9], [14, 8, 262, 158, 0.55]] as const) {
+      const s = g.createRadialGradient(0, 0, 0, 0, 0, 1);
+      s.addColorStop(0, a === 1 ? '#fffdf0' : thin(sun, a)); s.addColorStop(0.4, a === 1 ? thin('#fffdf0', 0.86) : thin(sun, a * 0.76)); s.addColorStop(0.75, thin(sun, a * 0.24)); s.addColorStop(1, thin(sun, 0));
+      g.save(); g.translate(m + dx, y + dy); g.scale(rx, ry); g.fillStyle = s; g.fillRect(-1, -1, 2, 2); g.restore();
+    }
     g.globalCompositeOperation = 'source-over';
+    // (the thin ones across it, the sun coming through them; they hang over its foot, so the light has no edge of its own there)
+    for (const [dx, dy, l, th, a, c] of [[-206, -34, 138, 46, 0.44, '#5d9440'], [212, -40, 132, 44, Math.PI - 0.5, '#66a045'], [-128, -96, 104, 38, 0.92, '#74ad4a'], [118, -98, 108, 38, Math.PI - 0.98, '#6aa545'], [-176, 18, 128, 42, 0.3, '#7fb650'], [178, 20, 124, 42, Math.PI - 0.34, '#76ae4b'], [-70, -30, 78, 30, 1.1, '#9ccc62'], [66, -36, 82, 30, Math.PI - 1.2, '#a6d36a'], [-104, 26, 74, 28, 0.86, '#93c65c'], [96, 28, 70, 28, Math.PI - 0.9, '#8cc057']] as const) glow(g, m + dx, y + dy, l, th, a, c, sun);
   },
   shutRoof(g, w, h) {
     for (const [x, y, l, a, c] of [[4, h * 0.3, 260, 0.1, '#1a3522'], [w - 4, h * 0.28, 260, Math.PI - 0.12, '#1c3825'], [90, h * 0.62, 240, -0.08, '#234630'], [w - 60, h * 0.64, 250, Math.PI + 0.06, '#1f3f28']] as const) leaf(g, x, y, l, 74, a, c, '#355c39');
     inHour(g, w, h);
     g.strokeStyle = 'rgba(255, 246, 200, 0.75)'; g.lineWidth = 2.4; g.lineCap = 'round'; g.beginPath(); g.moveTo(w * 0.42, h * 0.52); g.quadraticCurveTo(w * 0.52, h * 0.44, w * 0.63, h * 0.5); g.stroke();
   },
+  stays(g, w, h) {
+    const cols = ['#15291d', '#1a3222', '#1f3b28', '#183021', '#234430'];
+    let r = 11; const rnd = () => (r = (r * 16807) % 2147483647) / 2147483647;
+    g.fillStyle = '#12241a'; g.beginPath(); g.moveTo(120, 0); g.lineTo(w - 120, 0); g.quadraticCurveTo(w - 70, h * 0.4, w - 150, h - 120); g.quadraticCurveTo(w / 2, h - 70, 150, h - 120); g.quadraticCurveTo(70, h * 0.4, 120, 0); g.fill();
+    // (its sides and its foot: leaves pointing out and down; then leaf over leaf across it)
+    for (let k = 0; k < 13; k++) for (const d of [-1, 1]) leaf(g, w / 2 + d * (w / 2 - 176 + rnd() * 26), 6 + k * 34 + rnd() * 14, 126 + rnd() * 34, 52, d > 0 ? 0.35 + rnd() * 0.5 : Math.PI - 0.35 - rnd() * 0.5, cols[(k + (d > 0 ? 2 : 0)) % 5], '#2d5236', 2.6);
+    for (let k = 0; k < 11; k++) leaf(g, 160 + ((k + 0.5) / 11) * (w - 320), h - 170 + rnd() * 30, 104 + rnd() * 34, 50, k % 2 ? 0.95 : Math.PI - 0.95, cols[k % 5], '#2d5236', 2.6);
+    for (let row = 0; row < 8; row++) for (let k = 0; k < 5; k++) { const right = rnd() < 0.5; leaf(g, w / 2 + (right ? -1 : 1) * 90 + (k - 2) * 78 + (rnd() - 0.5) * 30, 10 + row * 50 + rnd() * 18, 130 + rnd() * 50, 58, (right ? 0.35 : Math.PI - 0.35) + (rnd() - 0.5) * 0.4, cols[(row + k * 2) % 5], '#2d5236', 2.6); }
+    inHour(g, w, h);
+  },
+  shade(g, w, h) {
+    for (let y = 0; y < h; y += 1) { const a = 0.72 * Math.min(1, y / h / 0.34) * Math.min(1, (1 - y / h) / 0.2), s = g.createLinearGradient(0, 0, w, 0); s.addColorStop(0, 'rgba(8, 20, 16, 0)'); s.addColorStop(0.3, `rgba(8, 20, 16, ${a.toFixed(3)})`); s.addColorStop(0.7, `rgba(8, 20, 16, ${a.toFixed(3)})`); s.addColorStop(1, 'rgba(8, 20, 16, 0)'); g.fillStyle = s; g.fillRect(0, y, w, 1); }
+  },
+  deep(g, w, h) { for (let x = 0; x < w; x += 1) { const a = Math.min(1, (x + 0.5) / 32, (w - x - 0.5) / 32), s = g.createLinearGradient(0, 0, 0, h); s.addColorStop(0, `rgba(8, 16, 18, ${(0.62 * a).toFixed(3)})`); s.addColorStop(1, `rgba(6, 12, 14, ${(0.8 * a).toFixed(3)})`); g.fillStyle = s; g.fillRect(x, 0, 1, h); } },
+  earth(g, w, h) { for (let x = 0; x < w; x += 1) { const a = Math.min(1, (x + 0.5) / 32, (w - x - 0.5) / 32), s = g.createLinearGradient(0, 0, 0, h), c = (q: string, v: number) => `rgba(${q}, ${(v * a).toFixed(3)})`; s.addColorStop(0, c('255, 220, 140', 0.3)); s.addColorStop(0.05, c('236, 170, 96', 0.36)); s.addColorStop(0.12, c('178, 104, 56', 0.4)); s.addColorStop(0.5, c('140, 80, 44', 0.36)); s.addColorStop(1, c('112, 64, 38', 0.28)); g.fillStyle = s; g.fillRect(x, 0, 1, h); } },
+  moss(g, w, h) {
+    const y = 16, s = g.createRadialGradient(0, 0, 0, 0, 0, 1); s.addColorStop(0, 'rgba(176, 236, 140, 0.34)'); s.addColorStop(0.55, 'rgba(140, 214, 130, 0.13)'); s.addColorStop(1, 'rgba(140, 214, 130, 0)');
+    g.save(); g.translate(w / 2, y); g.scale(w / 2, h / 2); g.fillStyle = s; g.fillRect(-1, -1, 2, 2); g.restore();
+    let r = 5; const rnd = () => (r = (r * 16807) % 2147483647) / 2147483647;
+    for (let x = 9; x < w - 8; x += 5) { const e = Math.min(1, (x - 4) / 20, (w - 4 - x) / 20), up = 2 + rnd() * 5; g.strokeStyle = `rgba(206, 246, 150, ${(0.85 * e).toFixed(3)})`; g.lineWidth = 2; g.lineCap = 'round'; g.beginPath(); g.moveTo(x, y + 1); g.lineTo(x + (rnd() - 0.5) * 5, y - up); g.stroke(); }
+    const line = g.createLinearGradient(0, 0, w, 0); line.addColorStop(0, 'rgba(214, 250, 160, 0)'); line.addColorStop(0.12, 'rgba(214, 250, 160, 0.9)'); line.addColorStop(0.88, 'rgba(214, 250, 160, 0.9)'); line.addColorStop(1, 'rgba(214, 250, 160, 0)');
+    g.strokeStyle = line; g.lineWidth = 2.6; g.beginPath(); g.moveTo(3, y + 1.5); g.lineTo(w - 3, y + 1.5); g.stroke();
+  },
+  tie(g, w, h) {
+    // (the stalk comes from the left; the vine goes down through it at TIE_AT)
+    const y = h / 2, at = TIE_AT, line = (col: string, lw: number, path: () => void) => { g.strokeStyle = col; g.lineWidth = lw; g.lineCap = g.lineJoin = 'round'; g.beginPath(); path(); g.stroke(); };
+    const stalk = () => { g.moveTo(5, y); g.quadraticCurveTo(at * 0.5, y - 7, at - 7, y + 1); };
+    line(INK, 13, stalk); line('#4d8047', 8.5, stalk); line('#86ac62', 2.6, () => { g.moveTo(8, y - 2); g.quadraticCurveTo(at * 0.5, y - 9, at - 8, y - 1); });
+    for (const d of [-9, 0, 9]) { const wrap = () => { g.moveTo(at - 9, y + d + 3); g.quadraticCurveTo(at, y + d + 6, at + 9, y + d - 3); }; line(INK, 10.5, wrap); line(d ? '#4d8047' : '#5c9450', 6.6, wrap); }
+    // (its loose end, and a small new leaf on it)
+    const end = () => { g.moveTo(at + 8, y + 7); g.quadraticCurveTo(at + 17, y + 8, at + 18, y + 14); };
+    line(INK, 7, end); line('#4d8047', 3.8, end); leaf(g, at + 9, y - 10, 22, 14, -0.45, '#7fae57', '#b9d68a', 1.6);
+  },
   vine(g, w, h) {
     const m = w / 2, foot = h - 26;
-    const run = (col: string, lw: number, dx = 0) => { g.strokeStyle = col; g.lineWidth = lw; g.lineCap = 'round'; g.beginPath(); g.moveTo(m + dx, 0); for (let y = 0; y <= foot; y += 8) g.lineTo(m + dx + Math.sin(y / 23) * 1.6, y); g.quadraticCurveTo(m + dx, h - 6, m + 9 + dx * 0.4, h - 10); g.stroke(); };
+    const run = (col: string, lw: number, dx = 0) => { g.strokeStyle = col; g.lineWidth = lw; g.lineCap = 'round'; g.beginPath(); g.moveTo(m + dx, -8); for (let y = -8; y <= foot; y += 8) g.lineTo(m + dx + Math.sin((y / VINE_LAP) * Math.PI * 2) * 1.6, y); g.quadraticCurveTo(m + dx, h - 6, m + 9 + dx * 0.4, h - 10); g.stroke(); };
     run('#33291c', 15); run('#d9c7a0', 11); run('#f4e8c9', 4, -2.4);
     // the twist, and claws' marks where hands go
-    g.strokeStyle = '#a58f66'; g.lineWidth = 1.8; for (let y = 6; y < foot; y += 19) { g.beginPath(); g.moveTo(m - 5, y + 7); g.quadraticCurveTo(m, y + 5, m + 5, y); g.stroke(); }
+    g.strokeStyle = '#a58f66'; g.lineWidth = 1.8; for (let y = -13; y < foot; y += 19) { g.beginPath(); g.moveTo(m - 5, y + 7); g.quadraticCurveTo(m, y + 5, m + 5, y); g.stroke(); }
     g.strokeStyle = '#6d5637'; g.lineWidth = 1.6; for (const y of [foot - 150, foot - 118, foot - 84, foot - 52]) for (const d of [-3, 0, 3]) { g.beginPath(); g.moveTo(m + d + 1.5, y); g.lineTo(m + d - 1.5, y + 11); g.stroke(); }
     // a pair of small leaves at the foot
     leaf(g, m + 2, foot - 8, 13, 9, 0.5, '#7fae57', '#b9d68a', 1.4);
   },
+  cheek(g, w, h) { g.beginPath(); g.ellipse(w / 2, h / 2, w / 2 - 1.2, h / 2 - 1.2, 0, 0, 7); g.fillStyle = '#c9b9ae'; g.fill(); g.strokeStyle = '#33231f'; g.lineWidth = 1.3; g.stroke(); g.fillStyle = 'rgba(255, 246, 238, 0.6)'; g.beginPath(); g.ellipse(w * 0.42, h * 0.36, 3.6, 2, -0.3, 0, 7); g.fill(); },
   beam(g, w, h) {
-    for (let y = 0; y < h; y += 2) { const u = y / h, m = w * (0.34 + 0.24 * u), q = w * (0.2 + 0.2 * u), a = 0.8 * Math.min(1, u / 0.12) * (1 - 0.6 * u), s = g.createLinearGradient(m - q, 0, m + q, 0); s.addColorStop(0, 'rgba(255, 240, 180, 0)'); s.addColorStop(0.5, `rgba(255, 246, 206, ${a.toFixed(3)})`); s.addColorStop(1, 'rgba(255, 240, 180, 0)'); g.fillStyle = s; g.fillRect(m - q, y, q * 2, 2); }
+    for (let y = 0; y < h; y += 2) { const u = y / h, m = w * (0.34 + 0.24 * u), q = w * (0.2 + 0.2 * u), a = 0.8 * Math.min(1, u / 0.12) * (1 - 0.6 * u) * Math.min(1, (1 - u) / 0.24), s = g.createLinearGradient(m - q, 0, m + q, 0); s.addColorStop(0, 'rgba(255, 240, 180, 0)'); s.addColorStop(0.5, `rgba(255, 246, 206, ${a.toFixed(3)})`); s.addColorStop(1, 'rgba(255, 240, 180, 0)'); g.fillStyle = s; g.fillRect(m - q, y, q * 2, 2); }
   },
   bit(g, w, h) { leaf(g, 1, h / 2, w - 2, h * 0.8, 0, '#8db35f', '#c3da92', 1.4); },
   eyes(g, w, h, i) {
@@ -199,6 +260,14 @@ export function stampRoof(ctx: G, name: RoofFrame, i: number, x: number, y: numb
   if (dir > 0) { ctx.drawImage(c, x - f.w / 2, y - f.h, f.w, f.h); return; }
   ctx.save(); ctx.translate(x, y); ctx.scale(-1, 1); ctx.drawImage(c, -f.w / 2, -f.h, f.w, f.h); ctx.restore();
 }
+/** somebody who sits in the dark, lit `u` s ago: his picture, his feet at (x, y) */
+export function stampWho(ctx: G, who: Who, blink: boolean, x: number, y: number, dir: 1 | -1, u: number): void {
+  if (who === 'otter') { putOtter(ctx, 'blush', x, y + 2, dir); return; }
+  if (who === 'otterBasket') { const c = pic('cheek'), k = u < 0.25 ? u / 0.25 : 1 + 0.05 * Math.sin(u * 9); putOtter(ctx, 'ears', x, y + 2, dir);
+    if (c) for (const [dx, up, n] of [[21, 70, 0.62], [12.5, 68, 1]] as const) ctx.drawImage(c, x + dir * dx - 9 * k * n, y - up - 7 * k * n, 18 * k * n, 14 * k * n);
+    return; }
+  stampRoof(ctx, who, who === 'turtle' && blink ? 1 : 0, x, y, dir);
+}
 /** a picture turned by `a` (rad) about its foot, `ax` along it from its middle: somebody leaning back, or tumbling. `cy`: turned about a point this far up instead */
 export function stampLean(ctx: G, name: RoofFrame, i: number, x: number, y: number, dir: 1 | -1, a: number, ax = 0, cy = 0): void {
   const c = pic(name, i), f = ROOF_FRAMES[name];
@@ -224,6 +293,8 @@ export function drawTail(ctx: G, x: number, y: number, tx: number, ty: number): 
   const d = c.width / f.w;
   ctx.save(); ctx.translate(x, y); ctx.rotate(-Math.atan2(tx - x, ty - y)); ctx.drawImage(c, 0, 40 * d, c.width, len * d, -f.w / 2, 0, f.w, len); ctx.restore();
 }
+/** the big leaf's hinge, this far from the vine on the side away from his way on (px) */
+const HINGE = 74;
 /** the roof over one light: the gap and its leaf. `x` the light's middle, `y` the roof, `vx` the vine's line, `k` how far open (over 1 as a tug jerks it), `gone`: how much of the whole roof is */
 export function drawRoof(ctx: G, x: number, y: number, vx: number, k: number, t: number, gone = 0): void {
   const hole = pic('bigHole'), shut = pic('shutRoof'), big = pic('bigLeaf'), fh = ROOF_FRAMES.bigHole, fs = ROOF_FRAMES.shutRoof, fb = ROOF_FRAMES.bigLeaf, g = ctx.globalAlpha;
@@ -233,7 +304,7 @@ export function drawRoof(ctx: G, x: number, y: number, vx: number, k: number, t:
   // (hinged on the side behind him, over the vine's far side; it folds as it goes down, so open it hangs short and never before the way on)
   const dir = x >= vx ? 1 : -1, fold = 1 - 0.52 * Math.min(1, k);
   ctx.save();
-  ctx.translate(vx - dir * 74, y - 4);
+  ctx.translate(vx - dir * HINGE, y - 4);
   ctx.scale(dir, 1);
   ctx.rotate(k * 1.42 + Math.sin(t * 1.1 + x) * 0.02 * (0.3 + k));
   ctx.drawImage(big, 0, -fb.h / 2, fb.w * fold, fb.h);
@@ -244,9 +315,11 @@ export function drawNoon(ctx: G, x: number, y: number, foot: number, k: number, 
   const beam = pic('beam'), g = ctx.globalAlpha;
   if (!beam || k <= 0) return;
   ctx.globalAlpha = g * k * 0.85;
-  for (const [dx, w] of [[-520, 260], [-230, 210], [70, 280], [380, 230], [680, 240]] as const) if (x + dx + w * 0.6 > x0 && x + dx - w * 0.4 < x1) ctx.drawImage(beam, x + dx - w * 0.4, y, w, foot - y);
+  for (const [dx, w] of [[-520, 260], [-230, 210], [70, 280], [380, 230], [680, 240]] as const) if (x + dx + w * 0.6 > x0 && x + dx - w * 0.4 < x1) ctx.drawImage(beam, x + dx - w * 0.4, y, w, foot + BEAM_IN - y);
   ctx.globalAlpha = g;
 }
+/** a beam goes this far past the water's top, fading (px) */
+const BEAM_IN = 70;
 /** noon's warmth over the whole picture, `k` how far it has come: one plain fill that only ever adds light */
 export function drawWarmth(ctx: G, x: number, y: number, w: number, h: number, k: number): void {
   const g = ctx.globalAlpha, o = ctx.globalCompositeOperation;
@@ -257,10 +330,59 @@ export function drawWarmth(ctx: G, x: number, y: number, w: number, h: number, k
   ctx.globalCompositeOperation = o;
   ctx.globalAlpha = g;
 }
-/** the vine from the roof (`top`) to its foot, as it hangs now */
-export function drawRoofVine(ctx: G, x: number, top: number, foot: number): void {
-  const c = pic('vine'), f = ROOF_FRAMES.vine, len = Math.min(f.h, foot + 14 - top);
-  if (!c || len <= 0) return;
+/** the pieces of its picture that make a roof vine from its foot up to `up`, one on another with no gap: [from the picture's top, how long, where its top goes] (px). NEVER A CUT END: it is always asked for as far as the picture's own top */
+export function vineCuts(foot: number, up: number): Array<[number, number, number]> {
+  const h: number = ROOF_FRAMES.vine.h, plain = VINE_LAP * 3, out: Array<[number, number, number]> = [];
+  for (let to = foot + 14, whole = h; to > up; to -= whole, whole = plain) { const len = Math.min(whole, to - up); out.push([whole - len, len, to - len]); }
+  return out;
+}
+/** the vine as it hangs now, its foot at `foot`: up through the roof and out of the picture, whose top is at `up` or under it */
+export function drawRoofVine(ctx: G, x: number, foot: number, up: number): void {
+  const c = pic('vine'), f = ROOF_FRAMES.vine;
+  if (!c) return;
   const d = c.width / f.w;
-  ctx.drawImage(c, 0, c.height - len * d, c.width, len * d, x - f.w / 2, foot + 14 - len, f.w, len);
+  for (const [sy, len, y] of vineCuts(foot, up)) ctx.drawImage(c, 0, sy * d, c.width, len * d, x - f.w / 2, y, f.w, len);
+}
+/** the big leaf's stalk, from its hinge to the vine it is wound round, `down` how far the vine has pulled it (px) */
+export function drawTie(ctx: G, x: number, y: number, vx: number, down: number): void {
+  const c = pic('tie'), f = ROOF_FRAMES.tie, dir = x >= vx ? 1 : -1;
+  if (!c) return;
+  ctx.save(); ctx.translate(vx - dir * HINGE, y - 4); ctx.scale(dir, 1); ctx.transform(1, down / HINGE, 0, 1, 0, 0); ctx.drawImage(c, HINGE - TIE_AT, -f.h / 2, f.w, f.h); ctx.restore();
+}
+/** the piece of the roof that never opens, its underside at `y`, up out of the picture (`up`); and the dark still under it, `k` how much of noon is all round it */
+export function drawStays(ctx: G, x: number, y: number, up: number): void {
+  const c = pic('stays'), f = ROOF_FRAMES.stays;
+  if (!c) return;
+  const tops: number[] = [];
+  for (let top = y + 64 - f.h; ; top -= 380) { tops.push(top); if (top <= up) break; }
+  for (const top of tops.reverse()) ctx.drawImage(c, x - f.w / 2, top, f.w, f.h);
+}
+/** the moss on a root in the dark, from `x0` to `x1`, its top at `y`, `k` how much of its light is wanted */
+export function drawMoss(ctx: G, x0: number, x1: number, y: number, k: number): void {
+  const c = pic('moss'), f = ROOF_FRAMES.moss, g = ctx.globalAlpha;
+  if (!c || k <= 0.01) return;
+  ctx.globalAlpha = g * k; ctx.drawImage(c, x0 - 4, y - 16, x1 - x0 + 8, f.h); ctx.globalAlpha = g;
+}
+/** noon on the ground, from `x0` to `x1`, its top at `y`, down to `foot`; soft at an end that is a bank's, not where more ground goes on */
+export function drawEarth(ctx: G, x0: number, x1: number, y: number, foot: number, k: number, left = true, right = true): void {
+  const c = pic('earth'), g = ctx.globalAlpha;
+  if (!c || k <= 0 || x1 - x0 < 40) return;
+  const d = c.width / 96, e = Math.min(28, (x1 - x0) / 3), h = Math.max(200, foot - y);
+  ctx.globalAlpha = g * k;
+  for (const [sx, x, w] of [[left ? 0 : 32, x0, e], [32, x0 + e, x1 - x0 - 2 * e], [right ? 64 : 32, x1 - e, e]] as const) ctx.drawImage(c, sx * d, 0, 32 * d, c.height, x, y, w, h);
+  ctx.globalAlpha = g;
+}
+/** the water under it, from bank to bank, `k` how much of noon is all round it */
+export function drawDeep(ctx: G, x0: number, x1: number, y: number, foot: number, k: number): void {
+  const c = pic('deep'), g = ctx.globalAlpha;
+  if (!c || k <= 0) return;
+  const d = c.width / 96, h = foot - y;
+  ctx.globalAlpha = g * k;
+  for (const [sx, x, w] of [[0, x0 - 84, 70], [32, x0 - 14, x1 - x0 + 28], [64, x1 + 14, 70]] as const) ctx.drawImage(c, sx * d, 0, 32 * d, c.height, x, y, w, h);
+  ctx.globalAlpha = g;
+}
+export function drawShade(ctx: G, x: number, y: number, r: number, foot: number, k: number): void {
+  const c = pic('shade'), g = ctx.globalAlpha;
+  if (!c || k <= 0) return;
+  ctx.globalAlpha = g * k; ctx.drawImage(c, x - r, y, r * 2, foot - y); ctx.globalAlpha = g;
 }

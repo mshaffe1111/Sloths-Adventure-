@@ -1,6 +1,6 @@
 # ENG-W6STROKE: his climb paints the picture (World 6, piece 15; toy 6-83)
 
-STATE: code 8816cd6b7ee28de578ab2e06aa47d266c424e4d0, given to ENG-W6A for the fourth push. Accepted by the lead: the first screen, the soft trees, the paper birds. NEXT STEP: the count of the long test list (running since 1:11 PM), then World 5's share at about 1:40 PM: 5-8, seeds 1 to 12, both settings, for ENG-W5JOIN.
+STATE: finished. Code 9291ce52d9ecd639247f741d4b74eaaa27c0021c; the commit with this line adds only a test (the look back can always be left). Everything accepted by the lead. NEXT STEP: none of mine; DIRECT-68 runs its own four birds, and the look on a phone is Matt's.
 
 ## What it is
 The level starts as ink on bare paper. Paper lies over the forest, and his line takes it away: the forest shows in soft holes round the way he took, in the
@@ -75,6 +75,11 @@ MEMORY: paper 1.2 MB, ink and paint of the roots 8.5, his line 21 KB (an hour of
 | **Draw check, both shapes** | b96b5dcd3 | 6-83 bare PASS, 6-83 coloured PASS, 6-3 PASS |
 | **Tests that import a file I touched** | d5d6d643d | 65 files, 65 green |
 | Own tests, tsc, generality | 8816cd6b7 | 19 of 19, clean, PASS |
+| Own tests, and the look back paused, gone on from, ended by a tap (`strokeBack.test.ts`, the real engine) | the commit of this line | 19 of 19, 2 of 2 |
+| Bots, kid, grown-up and child, seeds 1 to 12, both settings, after the birds' rule was widened | 3af81b0fd | 72 of 72 |
+| Lock against 769a23259 | 9291ce52d | 102 of 102 stages unchanged (`logs/lock-9291ce52d.txt`) |
+| The wider test list | 8816cd6b7 (209), 9291ce52d (51) | 260 files, 260 green |
+| World 5's share: 5-8, seeds 1 to 12, both settings, for ENG-W5JOIN | 852382d71 | 108 of 108 |
 
 ## Faults found today, and what now stops them
 | Fault | Root cause | What stops it |
@@ -87,6 +92,12 @@ MEMORY: paper 1.2 MB, ink and paint of the roots 8.5, his line 21 KB (an hour of
 | Hard squares where ink turned to paint on a big tree | each 40 px square was one flat mix | the paper itself is the mask; pictures that meet are made from one look at it and shown together; tests, planted |
 | Clear water read as gray | the ink lay over every water | none on clear; a test; planted |
 | My own rule put him back under the lianas for a fall from birds 800 px higher | it asked only whether a bird was above him | the birds must be the ones he left firm ground for; a test; planted |
+
+## The look back, as the lead wanted it (12-23, 1:23 to 1:41 PM)
+Nothing lies over it: no line, no hearts, no bar, no leaf (hud.css, while it runs). Brushed sides. Held sideways it goes up along the line with him, three quarters of the screen wide, and
+is whole only at the last. He signs it. It can always be left: the app put away, the browser's back and Android's back button pause it where it is (all three end in App.tsx `pauseGame`,
+because the screen is still 'playing'; the first two tried on the real page, Android's read in the code and tested there, not pressed on a phone); a tap ends it.
+Pictures: `lookback-clean.webp`, `lookback-signed.webp`.
 
 ## The paper birds (DIRECT-68's wish, the lead's yes)
 A step of folded paper that holds one breath, gets up and flies. Matt's rule on crumbled steps (2026-10-28) stands: it does not come back in view. The lead's ruling A: a fall from

@@ -88,6 +88,8 @@ export interface PieceHost {
    * whole): a giant's stamp knocks him back to its last firm print (gait.ts). Never a heart
    */
   setBack(x: number, y: number): void;
+  /** a piece that puts him back by its own hand, not by `setBack`, says so: one more fall for the General's count (engine.ts fellFree) */
+  fell?(): void;
   /** from now a lost heart or life puts him back here, when it is further on than the place he would have come back to (a firm print) */
   respawnAt(x: number, y: number): void;
   /**

@@ -12,6 +12,7 @@ import { getSceneSeed, onSceneSeedChange } from './sceneSeed.ts';
 import { canvasLost } from './canvasLost.ts';
 import { fitInkRow, inkTop } from './stripInk.ts';
 import { drawAside, letAsideGo, makeHalf } from './stripAside.ts';
+import { FAR_WATER, drawFarLights } from './farWater.ts';
 import { drawPaintedLeaf } from './leafSprites.ts';
 import { drawPetal } from './petalSprites.ts';
 import { renderLifeBack, renderLifeFront } from './life.ts';
@@ -2127,6 +2128,13 @@ function carryUp(c: CanvasRenderingContext2D, img: HTMLImageElement, up: StripUp
   }
 }
 
+/** (ENG-LIGHT) and in an hour's dark water under it lie a few long lights, on toward him (farWater.ts) */
+function layFarLights(ctx: CanvasRenderingContext2D, near: Layer, camX: number, vw: number, vh: number, s: number, yOff: number): void {
+  const hour = skyHour(), { top, dh } = stripTop('near', vh, s, yOff), y = top + dh * (1 - FAR_WATER.over);
+  if (!hour || y >= Math.min(vh, backdropStop)) return;
+  const pitch = tileW(near) * s * STRIP_FIT.near.k;
+  drawFarLights(ctx, hour.pool.col, -((camX * 0.42) % pitch), y, vw, Math.min(vh, backdropStop), s);
+}
 /** (ENG-LIGHT) a near strip whose painted earth goes on down into the dark: over a gap the strip ended in a hard straight line, its last row
  *  smeared below it in bars of colour. Its own earth sinks, unevenly, into one dark tone by its last row (roots and moss fading into it),
  *  and its foot is that tone going on. Baked into its fit: no draw more */
@@ -2711,6 +2719,7 @@ export function renderScenery(ctx: CanvasRenderingContext2D, world: number, camX
         // (in an hour of its own the near strip goes down into the hour's dark water: high up, its last rows stood under it as a smeared bar, skyHours.ts)
         stripDeep = !!skyHour();
         if (set.near) drawStrip(ctx, set.near, 'near', 0.42, camX, vw, vh, grown(world, 'near', ps), yo);
+        if (set.near && stripDeep && stripMode !== 'plan') layFarLights(ctx, set.near, camX, vw, vh, grown(world, 'near', ps), yo);
         stripDeep = false;
         ctx.globalAlpha = 1;
       }

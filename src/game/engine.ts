@@ -13,7 +13,7 @@ import { FlipFlopWatch, frameSpread, JitterWatch } from './glitchWatch.ts';
 import { goalLine, sealedLine } from './stagePlan.ts';
 import { bindSent, FIRST_OF_STAGE, forgetSent, markTipHeard, tipHeard, tipKept, unsend } from './tipMemory.ts';
 import { FERN, inHollow, newFernRun, thingWords, type ThingId, stepCover, stepFern, type FernRun, type FernView, type LightQuery } from './fernPiece.ts';
-import { drawFoundThing, drawGlowMushrooms, drawHollowBack, drawHollowCover, drawSearchFern, warmFernArt } from './fernArt.ts';
+import { drawFoundThing, drawGlowMushrooms, drawHollowBack, drawHollowCover, drawSearchFern, settleFerns, warmFernArt } from './fernArt.ts';
 import { FERN_HMM, firstOf, laidAhead, teachDue, zoneLine, zoneLineHushed, zoneLineNear, zoneLineWaits } from './dotTips.ts';
 import { harmlessPass, hidden, lureShadow, newWatch, sees, shadowX as plainShadowX, stepWatch, WATCH, zoneAt, type WatchState } from './watcher.ts';
 import { drawPostItem } from './postDraw.ts';
@@ -33,6 +33,7 @@ import { SectionTrack } from './sectionTrack.ts';
 import { isGen2Stage } from './gen2/game.ts';
 import { maxGap, softFallStage, TIP_SAY_S } from './gen2/pipeline.ts';
 import { doorFloor, drawDoorPlate, onDoorFloor } from './sanctuaryDoor.ts';
+import { dotAwayAt, dotOffBy } from './dotAway.ts';
 import { MODES, reached, travelSpan, type TravelMode } from './stageModes.ts';
 import { metBarOf, routeBarOf, type MetBar, type RouteBar } from './routeBar.ts';
 import { postMoments } from './post.ts';
@@ -223,7 +224,7 @@ import { roomBox, tipText } from './puzzleKit.ts';
 import { dotText, isStoryRow } from './dotLines.ts';
 import { DotLog } from './dotRecord.ts';
 import { FALLS } from './waterfalls.ts';
-import { drawCheckpointArt, GATE_H, setWaterSinks } from './stageArt.ts';
+import { drawCheckpointArt, GATE_H, gateWidth, setWaterSinks } from './stageArt.ts';
 import { drawW4Bush } from './w4Art.ts';
 import { camAnchor, newRideCam, RIDE_CAM, rideLanding, rideStep, rideView, hurtFocus, shelterFrame, shelterRoof, camLook, camRun, CAM, FRAME, framing, RUN, runOffset, snapCam, HUD_BAND, landingAhead, landingBox, REST_LAND, restFrame, showBoth, swingWideTarget, swingWideEase, SWING_CAM, swingHeroBox, AHEAD, underHud, keepHeroX, HERO_KEEP, travelFeet, newRepick, repick, markCam, HERO_HEAD, focusY, focusHero, nearAcross, WORLD_VIEW_H, PORTRAIT_VIEW_W, usualZoom, chaseBack, chaseSpan, TIP_VIEW, camXRange, type Box } from './cameraFollow.ts';
 import { ArrivalWarm, warmStageSheets } from './sheetWarm.ts';
@@ -475,7 +476,7 @@ const SHRINE_LINE: Record<number, string> = {
   3: 'The glowworms light the way out.',
   4: 'Out of the mist, and on.',
   5: 'Still standing. Good.',
-  6: 'Out of the black water.',
+  6: 'Out of the gray.',
   7: 'The old stones let you pass.',
   8: 'One more branch behind you.',
   9: 'Through the heat, and on.',
@@ -1034,6 +1035,7 @@ export class GameEngine {
       e.revealUntil = Math.max(e.revealUntil, e.gameTime + SHOW_HOLD_S);
     },
     setBack: (x, y) => e.lanternSetBack(x, y),
+    fell: () => e.fellFree(),
     respawnAt: (x, y) => {
       if (flagFurther(e.currentStage, e.mode, { x, y }, e.checkpoint)) e.checkpoint = { x, y };
     },
@@ -1223,6 +1225,13 @@ export class GameEngine {
   // what happened this stage, for badges
   private statLivesLost = 0;
   private statHeartsLost = 0;
+  /** THE GENERAL'S COUNT (ENG-W6BASKET, storyNotice.ts): a fall is a heart lost, or, where no heart went with it, the life or the put-back. Each is one, on
+   *  either setting; `heartsThen`: the hearts lost as this step began */
+  private statNoHeart = 0;
+  private heartsThen = 0;
+  private fellFree() { if (this.statHeartsLost === this.heartsThen) this.statNoHeart++; }
+  /** (a room that sends him to its door, and a horn lookout's send-back, keep their own count) */
+  private freeFalls(): number { return this.statNoHeart + (this.w5?.rooms?.misses ?? 0) + (this.w4?.sendBacks ?? 0); }
   private statStomps = 0;
   private statMaxStompChain = 0;
   private statMaxCombo = 0;
@@ -2380,6 +2389,7 @@ export class GameEngine {
    * Main Physics & Simulation Tick (30 FPS)
    */
   private update(dt: number) {
+    this.heartsThen = this.statHeartsLost;
     this.updateGame(dt);
     this.giveBackThumb();
   }
@@ -3893,6 +3903,7 @@ export class GameEngine {
           sound.playSplash(1);
           this.addFloatingText('SPLASH!', p.x, waterY! - 40, '#7dd3fc');
         }
+        this.fellFree();
         p.x = pool.backX;
         p.y = pool.backY;
         this.follow?.setBack();
@@ -3907,6 +3918,7 @@ export class GameEngine {
         this.spawnWaterSplash(p.x, river.surfaceY);
         sound.playSplash(1);
         this.addFloatingText('SPLASH!', p.x, river.surfaceY - 40, '#7dd3fc');
+        this.fellFree();
         p.x = river.safe.backX;
         p.y = river.safe.backY;
         this.follow?.setBack();
@@ -3942,7 +3954,7 @@ export class GameEngine {
       // Checkpoints
       for (const cp of this.currentStage.checkpoints ?? []) {
         // (a flag on a shut fig gate's bough waits for the gate to open: never claimed from on or over the shut wood, fieldPlay.ts)
-        if (!cp.reached && !cp.closed && Math.abs(p.x - cp.x) < 70 && p.y > cp.y - 150 && p.y < cp.y + 40 && !this.field?.flagWaits(cp.x, cp.y)) {
+        if (!cp.reached && !cp.closed && Math.abs(p.x - cp.x) < 70 && ((p.y > cp.y - 150 && p.y < cp.y + 40) || (cp.swim && this.swimsUnder(cp))) && !this.field?.flagWaits(cp.x, cp.y)) {
           cp.reached = true;
           recorder.event('checkpoint', Math.round(cp.x));
           // a flag touched while backtracking never replaces a later one (a tall climb goes up, a run goes right, a descent goes down)
@@ -4263,7 +4275,7 @@ export class GameEngine {
           // (a line whose data names the thing it teaches, StageHint.thing: that thing's teach, said once per save on Tips, ENG-CHIME)
           const o: GuideOpts | undefined = h.warn ? WARN_LINE : h.teach ? TEACH_LINE : undefined;
           // (ENG-W6LIGHTS: a lesson of Flicker's, or of anybody's while Dot is away, is said by its speaker)
-          const by = h.story && h.story !== 'Dot' && (h.story === 'Flicker' || this.currentStage.dotAway) ? { who: h.story } : undefined;
+          const by = h.story && h.story !== 'Dot' && (h.story === 'Flicker' || dotOffBy(this.currentStage, p.x)) ? { who: h.story } : undefined;
           this.guide(said, TIP_SAY_S, h.thing || by ? { ...o, ...(h.thing ? { thing: h.thing } : {}), ...by } : o);
         }
         if (h.unless !== undefined) this.waitSaid.push({ unless: h.unless, text: said });
@@ -4622,6 +4634,8 @@ export class GameEngine {
           this.linesTap = this.exitTapDown();
           this.spawnSparkBurst(this.currentStage.exitTotemX, p.y - 30, '#34d399');
           this.addFloatingText(SHRINE_LINE[this.currentStage.config.worldIndex] ?? 'Onward.', p.x, p.y - 60, '#34d399');
+          // (beside the door, never over it or over him in it: drawPopups)
+          { const ft = this.floatingTexts[this.floatingTexts.length - 1], half = gateWidth(this.currentStage.config.worldIndex) / 2 + 8; if (ft) ft.off = { x0: this.currentStage.exitTotemX - half, x1: this.currentStage.exitTotemX + half, top: p.y - GATE_H }; }
         } else {
           // Push player back gently from sealed barrier and show clear reminder
           p.x = this.currentStage.exitTotemX - 35;
@@ -6416,6 +6430,7 @@ export class GameEngine {
       stars,
       livesLost: this.statLivesLost,
       heartsLost: this.statHeartsLost,
+      falls: this.statHeartsLost + this.freeFalls(),
       floraTotal,
       floraCollected,
       ...(countedGoal(this.currentStage.config) === 'harvest' ? { floraGoal: { cur: this.player.fruitsCollected, target: this.currentStage.config.targetCount } } : {}),
@@ -7257,6 +7272,7 @@ export class GameEngine {
     if (this.bossGuideUp) this.clearGuide();
     this.lives -= 1;
     this.statLivesLost++;
+    this.fellFree();
     this.callbacks.onLivesChange?.(this.lives, this.maxLives);
     // the beat (AN-1): the world holds, he goes down (knocked flat by a hit; a splash or a fall is already its own picture), the dark
     // closes in on him, and only then the flag, or on the last life the Game Over card
@@ -7700,6 +7716,7 @@ export class GameEngine {
   private softFall(): boolean {
     const softAt = this.softAt;
     if (!this.softOn || !softAt) return false;
+    this.fellFree();
     const p = this.player;
     // (a soft fall while a phrase counts in or plays puts him back on ITS listening ledge, its middle, and the put-back hooks run: the
     //  phrase starts again on the first ONE after he steps off it, and the pieces put back what his try changed. The lead's ruling,
@@ -7824,7 +7841,7 @@ export class GameEngine {
         fruits: p.fruitsCollected, beaten: p.enemiesDefeated, relics: p.relicsFound, freed: p.crittersRescued,
         livesLost: this.statLivesLost, heartsLost: this.statHeartsLost, stomps: this.statStomps, chain: this.statMaxStompChain,
         combo: this.statMaxCombo, glide: this.statGlideSec, shimmy: this.statShimmySec, swings: this.statSwings, punches: this.statPunches,
-        kicks: this.statKicks,
+        kicks: this.statKicks, noHeart: this.freeFalls(),
       },
       kills: { ...this.statKills },
       seen: Array.from(this.statSeen),
@@ -7851,6 +7868,8 @@ export class GameEngine {
     p.crittersRescued = n('freed');
     this.statLivesLost = n('livesLost');
     this.statHeartsLost = n('heartsLost');
+    // (a run held before this was counted: its lives at least)
+    this.statNoHeart = h.n.noHeart ?? n('livesLost');
     this.statStomps = n('stomps');
     this.statMaxStompChain = n('chain');
     this.statMaxCombo = n('combo');
@@ -9313,6 +9332,9 @@ export class GameEngine {
     return this.follow ? lineFaces(this.follow.line, this.follow.stage.covers) : null;
   }
 
+  /** Dot is not by him now, by the story or by the level (dotAway.ts): a find opens without her words */
+  public dotIsAway(): boolean { return dotAwayAt(this.currentStage.config, this.currentStage, this.player.x); }
+
   public guideView(out: GuideView): GuideView {
     const p = this.player;
     const cam = this.camera;
@@ -9320,6 +9342,7 @@ export class GameEngine {
     out.live = !this.isGameOver;
     out.flight = !!this.dotRun;
     out.dotOut = !!this.w4?.dotOut() || !!this.w5?.rude?.dotOut() || !!this.basket?.dotOut(); // (ENG-W5G: or at a ribbon; ENG-W6BASKET: or in a basket with him)
+    out.dotAway = dotOffBy(this.currentStage, p.x);
     out.slide = !!this.slideRun?.sliding;
     out.lostWatch = !!this.currentStage.lostPlaces?.length;
     out.stageId = cfg.id;
@@ -9340,6 +9363,7 @@ export class GameEngine {
     out.vy = p.vy;
     out.facing = p.facing;
     out.grounded = p.grounded || !!p.swim?.open; // (ENG-SWIM: at ease in open water, as on his feet: a line may start)
+    out.onFeet = p.grounded && !p.swim && !p.climbing && !p.hanging && !p.isVineSwinging; // (ENG-W6LEAF)
     out.climbing = p.climbing;
     out.swinging = !!p.isVineSwinging;
     out.hanging = !!p.hanging;
@@ -9605,6 +9629,11 @@ export class GameEngine {
     // [ENG-W6TIDE] (a channel in the air: well under its bed he is under it, not in it)
     const w = this.openW?.pool(x, !!this.player.swim || this.openW.wet), over = !!w && this.player.y > w.bottomY + 60;
     return poolAt(this.calmPools(), x) ?? (over ? undefined : w); // (ENG-W6A: a swimmer, or one who leapt out of it, swims in gray too, for the second it gives him)
+  }
+  /** [ENG-W6TIDE] a flag marked `swim` (direct/lay.ts): it stands at the top of the water he is in, and he passes under it, at any depth, swimming or on a floor there */
+  private swimsUnder(cp: { x: number; y: number }): boolean {
+    const p = this.player, w = this.swimWater(p.x);
+    return !!w && p.y > w.surfaceY && p.y < w.bottomY + 8 && cp.y > w.surfaceY - 150 && cp.y < w.surfaceY + 40;
   }
   /** the calm water of this stage (swim.ts): today, the water a puzzle room's raft floats in (6-7's well) */
   private calmPools(): CalmPool[] {
@@ -10133,7 +10162,7 @@ export class GameEngine {
    * Main Render Pass
    */
   /** the stage's pieces make what they draw from (stageReady.ts, under the title card) */
-  settlePieces() { for (const q of this.pieces) q.settle?.(); }
+  settlePieces() { for (const q of this.pieces) q.settle?.(); if (this.currentStage.searchFerns?.length) settleFerns(); }
   public render() {
     const ctx = this.ctx;
     const dpr = this.renderDpr();
@@ -11483,8 +11512,12 @@ export class GameEngine {
     for (const ft of this.floatingTexts) {
       const half = ctx.measureText(ft.text).width / 2 + 6;
       const x0 = cam.x + half, x1 = cam.x + cam.viewportWidth - half;
-      const x = x0 > x1 ? cam.x + cam.viewportWidth / 2 : Math.max(x0, Math.min(x1, ft.x));
-      let y = Math.max(cam.y + 22, Math.min(cam.y + cam.viewportHeight - 8, ft.y));
+      // (words that keep off a thing stand over it where the view has clear air there, else beside it, where they were first drawn)
+      const off = ft.off;
+      if (off) off.side ??= off.top - cam.y > cam.viewportHeight / 4 ? 0 : off.x0 - half >= x0 ? -1 : off.x1 + half <= x1 ? 1 : 0;
+      const at = !off ? ft.x : off.side ? (off.side < 0 ? off.x0 - half : off.x1 + half) : (off.x0 + off.x1) / 2;
+      const x = x0 > x1 ? cam.x + cam.viewportWidth / 2 : Math.max(x0, Math.min(x1, at));
+      let y = Math.max(cam.y + 22, Math.min(cam.y + cam.viewportHeight - 8, off?.side === 0 ? Math.min(ft.y, off.top - 8) : ft.y));
       if (dotOn && x - half < dot.x + dw && x + half > dot.x - dw && y > dot.y - dh && y - fs < dot.y + dh) y = dot.y - dh - 2;
       for (let k = 0; k < 6; k++) {
         const hit = placed.find((q) => x - half < q.x1 && x + half > q.x0 && Math.abs(y - q.y) < fs + 2);
@@ -11762,6 +11795,7 @@ export class GameEngine {
 
   /** a priced drop: back at his last rest (his flag, a golden post, the start), as a lost life puts him back, with none lost */
   private restBack() {
+    this.fellFree();
     this.rungPutBack(this.player.x);
     this.respawnAtCheckpoint('pit', true, false);
   }
@@ -11956,6 +11990,7 @@ export class GameEngine {
     const lanterns = (this.currentStage.hush?.lanterns ?? []).map((l) => ({ ...l, reached: (this.currentStage.checkpoints ?? []).some((c) => c.reached && c.x === l.x && c.y === l.y) }));
     const back = lastLantern(lanterns, this.mode.travel === 'left' ? -1 : 1);
     if (back) this.checkpoint = { x: back.x, y: back.y };
+    this.fellFree();
     this.tangleWarm = IRIS_OPEN_SECS;
     this.respawnAtCheckpoint('pit', true, false);
     p.hp = hp;
@@ -12177,6 +12212,7 @@ export class GameEngine {
         else if (zone?.setback !== undefined) {
           // (8-1's sleeping-bat run: the bats flutter out round him and he scrambles back to the bough's start; no heart lost)
           this.addFloatingText('SHOO!', p.x, p.y - 80, '#fbbf24');
+          this.fellFree();
           p.x = zone.setback;
           p.vx = 0;
           this.watchCaught = true;
@@ -13151,7 +13187,7 @@ export class GameEngine {
     // (Dot is away on this level: only its own lines, by their speakers, and the locked exit's; ENG-W6LIGHTS)
     // (nothing is said over the whole climb: ENG-W6STROKE)
     if (this.stroke && this.stroke.back >= 0) return;
-    if (this.currentStage.dotAway && !o?.lock && !(o?.who && o.who !== 'Dot')) return;
+    if (dotOffBy(this.currentStage, this.player.x) && !o?.lock && !(o?.who && o.who !== 'Dot')) return;
     // (the recorder's `dot` moment is logged when she has shown it, takeShown)
     // (the tips just marked sent are kept on the phone once this line has been shown: tipMemory.ts)
     bindSent(text);

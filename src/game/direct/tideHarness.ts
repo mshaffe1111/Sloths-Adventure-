@@ -20,7 +20,7 @@ export const TIDE_WORDS = {
   dig: 'Wet mud! Push on against it!',
   push: 'Push on against the wheel!',
   sea: 'The sea is coming in! It carries you!',
-  home: 'The mud is waking up. Swim home!',
+  home: 'The gray is waking up. Swim home!',
   raft: 'The water lifts the raft. Hop!',
   sinks: 'It sinks. There is a way under!',
   gray: 'It only climbs when you climb.',
@@ -32,7 +32,7 @@ export const LOW = { width: 3400, height: 1640, bed: 1500, land: 560, mark: 760,
 export function lowToyLayout(_setting: Setting): DirectLayout {
   const T = LOW, wall = (x: number, hole: number): Floor[] => [{ x0: x, x1: x + 64, y: T.far - 120, thin: hole - (T.far - 120) }, { x0: x, x1: x + 64, y: hole + 170, thin: 1360 - hole - 170 }];
   return {
-    width: T.width, height: T.height, spawn: { x: T.spawn, floor: T.start }, exit: { x: 150, floor: T.land },
+    deeds: true, width: T.width, height: T.height, spawn: { x: T.spawn, floor: T.start }, exit: { x: 150, floor: T.land },
     beats: [
       {
         name: 'A the sea floor', x0: 0, x1: T.x1,
@@ -47,8 +47,8 @@ export function lowToyLayout(_setting: Setting): DirectLayout {
           petals: [[2500, 800], [2100, 1090], [1990, 1120], [1880, 1080], [1420, 790], [1112, 980], [1010, 900], [620, 780]],
         }],
         says: [
-          { x: T.spawn, text: TIDE_WORDS.door, story: 'Pokey' }, { x: T.mud[0] - 300, text: TIDE_WORDS.dig, teach: true, warn: true, unless: tideMoves('sea', 0) },
-          { x: T.x0, text: TIDE_WORDS.sea, story: 'Pokey', on: tideMoves('sea', 0) }, { x: T.x0, text: TIDE_WORDS.home, teach: true, on: tideRests('sea', 0) },
+          { x: T.spawn, text: TIDE_WORDS.door, story: 'Pokey' }, { x: T.mud[0] - 300, text: TIDE_WORDS.dig, teach: true, warn: true, unless: tideMoves('sea', 0), beforeX: T.x1 },
+          { x: T.x0, text: TIDE_WORDS.sea, story: 'Pokey', on: tideMoves('sea', 0) }, { x: T.x0, text: TIDE_WORDS.home, teach: true, does: 'swim', beforeX: T.x1, on: tideRests('sea', 0) },
         ],
       },
       { name: 'B the far bank', x0: T.x1, x1: T.width, floors: [{ x0: T.x1, x1: T.width, y: T.far }] },
@@ -64,7 +64,7 @@ export function marksToyLayout(setting: Setting): DirectLayout {
   const T = MARKS, [p0, p1] = T.pit, [q0, q1] = T.pool, land = (x0: number, x1: number, y: number = T.land): Floor => ({ x0, x1, y });
   const steps = marksSteps(setting), last = steps[steps.length - 1], stair = (x: number, w: number, y: number): Floor => ({ x0: Math.min(x, x + w), x1: Math.max(x, x + w), y });
   return {
-    width: T.width, height: T.height, spawn: { x: 150, floor: T.low }, exit: { x: T.width - 240, floor: T.land },
+    deeds: true, width: T.width, height: T.height, spawn: { x: 150, floor: T.low }, exit: { x: T.width - 240, floor: T.land }, flagsMet: true,
     beats: [
       {
         name: 'A it climbs when he climbs', x0: 0, x1: T.shaft,
@@ -73,7 +73,7 @@ export function marksToyLayout(setting: Setting): DirectLayout {
           id: 'sky', x0: 0, x1: T.shaft, bed: T.shaftBed, from: T.low + 110, gray: true, follows: { gap: 300, top: steps[5].y + 90 }, fish: 5,
           moves: [{ when: { above: last.y + 2, x0: last.x0, x1: last.x1 }, to: T.land + 16, clear: 'bed', shows: { x: 780, y: 1010 }, back: { x: T.shaft + 150, floor: T.land } }],
         }],
-        says: [{ x: 330, text: TIDE_WORDS.gray, teach: true, warn: true }, { x: 0, text: TIDE_WORDS.clears, teach: true, on: tideMoves('sky', 0), passX: T.shaft + 20 }],
+        says: [{ x: 330, text: TIDE_WORDS.gray, teach: true, warn: true, unless: tideMoves('sky', 0), beforeX: T.shaft }, { x: 0, text: TIDE_WORDS.clears, teach: true, does: 'swim', on: tideMoves('sky', 0), passX: T.shaft + 20 }],
       },
       {
         name: 'B the pit and the raft', x0: T.shaft, x1: p1,
@@ -85,7 +85,7 @@ export function marksToyLayout(setting: Setting): DirectLayout {
           moves: [{ when: { wheel: 'pit' }, to: T.land + 16, gush: { x: p1, y: T.land + 120, dir: -1 } }],
           floats: [{ kind: 'raft', x: p0 + 320, w: 140, on: T.pitBed }, { kind: 'barrel', x: p0 + 530, w: 72, on: T.pitBed }],
         }],
-        says: [{ x: T.shaft + 280, text: TIDE_WORDS.push, teach: true, warn: true, unless: tideMoves('pit', 0) }, { x: 1500, text: TIDE_WORDS.raft, teach: true, on: tideRests('pit', 0), passX: p1 + 40 }],
+        says: [{ x: T.shaft + 280, text: TIDE_WORDS.push, teach: true, warn: true, unless: tideMoves('pit', 0), beforeX: T.pit[0] }, { x: 1500, text: TIDE_WORDS.raft, teach: true, unless: tideMoves('pool', 0), on: tideRests('pit', 0), passX: p1 + 40 }],
       },
       {
         name: 'C it sinks', x0: p1, x1: T.width,
@@ -94,7 +94,7 @@ export function marksToyLayout(setting: Setting): DirectLayout {
         flags: [{ x: p1 + 200, floor: T.land }], lookAlong: [{ at: p1 + 200, floor: T.land, path: [[q0 + 60, T.land - 60], [(q0 + q1) / 2, T.land + 60]] }],
         wheels: [{ id: 'pool', x: q0 - 130, floor: T.land, pipe: [[q0 - 110, T.land + 60], [q0 - 40, T.land + 60], [q0 - 40, T.poolBed - 30]], shows: { x: (q0 + q1) / 2, y: T.land + 200 } }],
         tides: [{ id: 'pool', x0: q0, x1: q1, bed: T.poolBed, from: T.land + 16, moves: [{ when: { wheel: 'pool' }, to: 'dry' }], fish: 4 }],
-        says: [{ x: q0 - 320, text: TIDE_WORDS.sinks, teach: true, on: tideMoves('pool', 0), passX: 3520 }],
+        says: [{ x: q0 - 320, text: TIDE_WORDS.sinks, teach: true, does: 'dive', on: tideMoves('pool', 0), passX: 3520 }],
       },
     ],
   };

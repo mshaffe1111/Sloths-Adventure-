@@ -12,7 +12,8 @@
  */
 import { layHour, skyHour, skyHourKey } from './skyHours.ts'; // (ENG-W6A)
 import { trackAtlas } from './atlasLoader.ts';
-import { drawRopeAlong } from './ropeArt.ts';
+import { cachedBake } from './columnDress.ts';
+import { drawOldRope, drawOldRopeAlong, drawStilt, type Stilt, type StiltWater } from './w6Stilt.ts';
 
 type Frame = { x: number; y: number; w: number; h: number };
 const SHEETS = {
@@ -137,6 +138,8 @@ export interface StiltLedge {
   /** a piece of World 6's ledge set: its frame (setFrame), cut off `cut` frame px under its top (a tall one fitted to its drop) */
   set?: string;
   cut?: number;
+  /** its wood is still wet from the water's top (`y`) this far `up` (px): the tide has begun to go */
+  wet?: { y: number; up: number };
 }
 /**
  * dressing: a hides-and-arches piece or a w6c prop on its foot at (x, b), `w` px wide; the moss curtain hangs from b. And what holds
@@ -244,26 +247,10 @@ function drawFaded(ctx: CanvasRenderingContext2D, s: Sheet, f: Frame, x: number,
   }
   ctx.drawImage(c, x, y, w, h);
 }
-/**
- * a lashed stilt (the lead's review, 2026-10-29: the gauge posts read as grey pipes): the ledge set's own stilt deck post, cut from its
- * tall picture: its rope lashing at the top, then its plain shaft laid again and again down to the foot. `w` is the shaft's width
- */
-const LASHED = [
-  { lash: { x: 40, y: 381 + 90, w: 90, h: 145 }, shaft: { x: 54, y: 381 + 250, w: 62, h: 120 } },
-  { lash: { x: 420, y: 381 + 90, w: 90, h: 145 }, shaft: { x: 434, y: 381 + 250, w: 62, h: 120 } },
-] as const;
-function drawLashed(ctx: CanvasRenderingContext2D, x: number, b: number, foot: number, w: number, v: 0 | 1, view: View, flip = false) {
-  const L = LASHED[v];
-  const k = w / L.shaft.w;
-  const lashH = Math.min(L.lash.h * k, foot - b);
-  blit(ctx, 'set', { ...L.lash, h: lashH / k }, x - (L.lash.w * k) / 2, b, L.lash.w * k, lashH, flip, 1, L.lash as Frame);
-  const step = L.shaft.h * k;
-  let y = b + lashH;
-  if (view.y0 - 40 > y) y += Math.floor((view.y0 - 40 - y) / step) * step;
-  for (; y < Math.min(foot, view.y1 + 40) - 0.5; y += step) {
-    const h = Math.min(step, foot - y);
-    blit(ctx, 'set', { ...L.shaft, h: h / k }, x - w / 2, y, w, h, flip, 1, L.shaft as Frame);
-  }
+/** a lashed stilt (w6Stilt.ts), from the underside of what it holds down to its foot, in the water where there is some */
+export function drawLashed(ctx: CanvasRenderingContext2D, post: Stilt, view: View, water?: StiltWater) {
+  const img = imgs.get('set');
+  if (img && ready.has('set')) drawStilt(ctx, img, post, view, water);
 }
 /** a brace: the post slanting from (x, y) down to (tx, ty), its cap at the top */
 function drawBrace(ctx: CanvasRenderingContext2D, x: number, y: number, tx: number, ty: number, w: number, flip = false) {
@@ -274,9 +261,17 @@ function drawBrace(ctx: CanvasRenderingContext2D, x: number, y: number, tx: numb
   drawPost(ctx, 0, 0, len, w, { x0: -1e9, x1: 1e9, y0: -1e9, y1: 1e9 }, flip);
   ctx.restore();
 }
-/** a lashed rope from the ledge over it at top down to its ledge at b: the game's painted rope (ropeArt.ts), hung straight */
-function drawRope(ctx: CanvasRenderingContext2D, x: number, top: number, b: number) {
-  drawRopeAlong(ctx, [[x, top], [x, b]]);
+/** no rope is drawn thinner (px): it would be a hair */
+const ROPE_LEAST = 6;
+/** the old rope (w6Stilt.ts), from `top` down to b: `loose`, its end hangs there */
+export function drawRope(ctx: CanvasRenderingContext2D, x: number, top: number, b: number, w: number, loose: boolean) {
+  const img = imgs.get('set');
+  if (img && ready.has('set')) drawOldRope(ctx, img, x, top, b, w, loose);
+}
+/** the same, broken: along a line that bends, its end loose */
+export function drawRopeBent(ctx: CanvasRenderingContext2D, line: ReadonlyArray<readonly [number, number]>, w: number) {
+  const img = imgs.get('set');
+  if (img && ready.has('set')) drawOldRopeAlong(ctx, img, line, w);
 }
 /** a stilt post from b down to foot, `w` wide: the cap, then the shaft laid down to the foot (the last one cut short) */
 function drawPost(ctx: CanvasRenderingContext2D, x: number, b: number, foot: number, w: number, view: View, flip = false) {
@@ -306,12 +301,12 @@ export function drawStiltDecor(ctx: CanvasRenderingContext2D, items: readonly St
       continue;
     }
     if (d.n === 'rope' && d.top !== undefined) {
-      if (seen(d.x - 20, d.x + 20, d.top, d.b, view)) drawRope(ctx, d.x, d.top, d.b);
+      if (seen(d.x - 20, d.x + 20, d.top, d.b, view)) drawRope(ctx, d.x, d.top, d.b, Math.max(ROPE_LEAST, d.w), true);
       continue;
     }
     if (d.n === 'stilt') {
       const foot = d.foot ?? d.b;
-      if (seen(d.x - d.w * 1.5, d.x + d.w * 1.5, d.b, foot, view)) drawLashed(ctx, d.x, d.b, foot, d.w, d.v ?? 0, view, d.flip);
+      if (seen(d.x - d.w * 1.5, d.x + d.w * 1.5, d.b, foot, view)) drawLashed(ctx, { x: d.x, top: d.b, foot, w: d.w, v: d.v ?? 0, flip: d.flip }, view);
       continue;
     }
     if (d.n === 'post') {
@@ -337,6 +332,49 @@ export function drawStiltDecor(ctx: CanvasRenderingContext2D, items: readonly St
   }
 }
 
+const marks = new Map<string, HTMLCanvasElement>();
+/** THE WET MARK (6-3's last root; the lead, 12-23): the same wood, dark with water up to where the water stood, a pale line there, not quite level, and a few runs down from it.
+ *  Baked once from the root's own picture, so it lies on the wood and nowhere else */
+function drawWetMark(ctx: CanvasRenderingContext2D, set: string, pl: { left: number; top: number; width: number; k: number }, wet: { y: number; up: number }, flip: boolean) {
+  const f = SET_FRAMES[set], img = imgs.get('set'), lip = 7, y0 = wet.y - wet.up - lip, h = wet.up + lip + 10;
+  if (!img || !ready.has('set')) return;
+  const c = cachedBake(marks, `${set}:${Math.round(y0 - pl.top)}:${h}:${skyHourKey()}`, () => {
+    if (typeof document === 'undefined') return null;
+    const cv = document.createElement('canvas'), k = pl.k, W = Math.ceil(f.w), H = Math.ceil(h / k);
+    cv.width = W; cv.height = H;
+    const g = cv.getContext('2d');
+    if (!g) return null;
+    const line = (x: number) => lip / k + (Math.sin(x * 0.031) * 1.9 + Math.sin(x * 0.083 + 1.3) * 1.1) / k;
+    g.beginPath(); g.moveTo(0, H); for (let x = 0; x <= W; x += 4) g.lineTo(x, line(x)); g.lineTo(W, H); g.closePath();
+    g.fillStyle = 'rgba(14,18,26,0.4)'; g.fill();
+    g.lineCap = 'round';
+    // (where the water stood: a dark edge, and the pale line it dried to, thick here and gone there)
+    g.strokeStyle = 'rgba(14,16,24,0.35)'; g.lineWidth = 3.4 / k; g.beginPath(); for (let x = 0; x <= W; x += 4) g.lineTo(x, line(x) + 1.7 / k); g.stroke();
+    g.lineCap = 'butt';
+    for (let x = 0; x < W; x += 6) {
+      const much = 0.5 + 0.5 * Math.sin(x * 0.047 + 0.6) * Math.sin(x * 0.019 + 2);
+      g.strokeStyle = `rgba(222,208,170,${(0.16 + 0.6 * much).toFixed(2)})`; g.lineWidth = (0.9 + 1.5 * much) / k;
+      g.beginPath(); g.moveTo(x, line(x)); g.lineTo(x + 6.5, line(x + 6.5)); g.stroke();
+    }
+    // (and it runs down yet: a few drops, no two alike)
+    for (const [u, down, r] of [[0.13, 9, 1.5], [0.31, 15, 1.9], [0.38, 6, 1.2], [0.62, 12, 1.7], [0.87, 8, 1.4]]) {
+      const x = W * u, y = line(x) + 2 / k, d = down / k, q = r / k, run = g.createLinearGradient(0, y, 0, y + d);
+      run.addColorStop(0, 'rgba(206,220,224,0)'); run.addColorStop(1, 'rgba(206,220,224,0.42)');
+      g.fillStyle = run; g.fillRect(x - q * 0.35, y, q * 0.7, d);
+      g.fillStyle = 'rgba(218,230,232,0.62)'; g.beginPath(); g.ellipse(x, y + d, q * 0.8, q * 1.25, 0, 0, Math.PI * 2); g.fill();
+    }
+    g.globalCompositeOperation = 'destination-in';
+    g.drawImage(img, f.x, f.y + (y0 - pl.top) / k, f.w, H, 0, 0, f.w, H);
+    return cv;
+  });
+  if (!c) return;
+  ctx.save();
+  ctx.translate(pl.left + pl.width / 2, y0);
+  if (flip) ctx.scale(-1, 1);
+  ctx.drawImage(c, -pl.width / 2, 0, pl.width, c.height * pl.k);
+  ctx.restore();
+}
+
 /** the painted ledges: each look laid over its ledge, its walkable top on the ledge's top */
 export function drawStiltLedges(ctx: CanvasRenderingContext2D, ledges: readonly StiltLedge[], view: View): void {
   stiltArtReady();
@@ -345,6 +383,7 @@ export function drawStiltLedges(ctx: CanvasRenderingContext2D, ledges: readonly 
       const f = SET_FRAMES[l.set];
       const pl = setPlace(l.set, l.x, l.y, l.w, l.over ?? 1, l.flip, l.cut);
       if (seen(pl.left, pl.left + pl.width, pl.top, pl.foot, view)) blit(ctx, 'set', { ...f, h: pl.depth }, pl.left, pl.top, pl.width, pl.depth * pl.k, l.flip, 1, f);
+      if (l.wet && seen(pl.left, pl.left + pl.width, l.wet.y - l.wet.up, l.wet.y, view)) drawWetMark(ctx, l.set, pl, l.wet, !!l.flip);
       continue;
     }
     const L = LEDGE_LOOKS[l.look as LedgeLook];

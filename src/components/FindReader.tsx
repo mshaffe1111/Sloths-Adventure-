@@ -17,6 +17,8 @@ interface Props {
   onClose: () => void;
   /** this find was the last one: tell the player the bonus is waiting */
   completes?: boolean;
+  /** Dot is not by him now (dotAway.ts): her words about it, and her sitting by it, are not there. They are when he reads it again and she is back */
+  dotAway?: boolean;
 }
 
 /** the painted picture of a keepsake (see items.ts) */
@@ -40,7 +42,7 @@ const PaperText: React.FC<{ text?: string }> = ({ text }) => (
   </>
 );
 
-export const FindReader: React.FC<Props> = ({ find, onClose, completes }) => {
+export const FindReader: React.FC<Props> = ({ find, onClose, completes, dotAway }) => {
   const [page, setPage] = useState(0);
   const last = find.pages.length - 1;
   const pg = find.pages[Math.min(page, last)];
@@ -92,7 +94,7 @@ export const FindReader: React.FC<Props> = ({ find, onClose, completes }) => {
         {(find.kind === 'pocket' || find.kind === 'notch' || find.kind === 'snail') && (
           <div className="fr-keep">
             {find.kind === 'pocket' ? (
-              <DotPerched size={96} className="fr-dot" />
+              !dotAway && <DotPerched size={96} className="fr-dot" />
             ) : find.kind === 'snail' ? (
               <span className="sc-snail fr-snail" style={{ backgroundImage: `url(${snailUrl() ?? ''})` }} />
             ) : (
@@ -103,7 +105,7 @@ export const FindReader: React.FC<Props> = ({ find, onClose, completes }) => {
             </div>
           </div>
         )}
-        {find.said && (
+        {find.said && !(dotAway && find.said.who === 'Dot') && (
           <p className="fr-said">
             <b>{find.said.who}</b> {find.said.text}
           </p>
