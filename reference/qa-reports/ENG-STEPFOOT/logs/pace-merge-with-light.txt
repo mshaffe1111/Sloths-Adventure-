@@ -1,0 +1,37 @@
+# TIME ONLY: scratch merge of 5881719cb and ENG-LIGHT 7edb4b9d1 (never pushed), 12-22, 8:22 to 8:33 PM ET. 5-1 upright; r0 is a warm-up, not counted
+merge 4-3 r1 p50 28.6 p95 30.5 max 40 >50: 0 >85: 0 frames 781 x 1781
+merge 4-3 r2 p50 28 p95 29.8 max 41 >50: 0 >85: 0 frames 782 x 1781
+merge 4-3 r3 p50 28.8 p95 31.1 max 43 >50: 0 >85: 0 frames 780 x 1781
+  MEDIAN merge 4-3 [28.6, 30.5, 0, 0]
+main 5-1 warm-up p50 32.1 p95 38.6 max 104 >50: 26 >85: 4 frames 703 x 2340
+main 5-1 r1 p50 32.8 p95 39.7 max 99 >50: 27 >85: 4 frames 662 x 2340
+main 5-1 r2 p50 32.1 p95 37 max 102 >50: 26 >85: 3 frames 677 x 2762
+main 5-1 r3 p50 31.8 p95 37 max 102 >50: 24 >85: 4 frames 685 x 2343
+  MEDIAN main 5-1 [32.1, 37, 26, 4]
+merge 5-1 warm-up p50 31.4 p95 36.7 max 240 >50: 6 >85: 1 frames 707 x 2754
+merge 5-1 r1 p50 31.7 p95 37.1 max 239 >50: 7 >85: 1 frames 695 x 2754
+merge 5-1 r2 p50 32.1 p95 36.4 max 243 >50: 8 >85: 1 frames 698 x 2496
+merge 5-1 r3 p50 31.3 p95 35.9 max 234 >50: 7 >85: 1 frames 709 x 2744
+  MEDIAN merge 5-1 [31.7, 36.4, 7, 1]
+('main', '5-1') to merge 4-3: 1.12x 1.21x
+('merge', '5-1') to merge 4-3: 1.11x 1.19x
+
+BUILD main r0 load 0.95 SPIREPROF 5-1-412x915-x1-q0 card=false frames=703 fps=26.9 work p50=32.1 p95=38.6 max=104.2 draw p95=38.2 gaps>50=27 worstGap=108.4 quality=0 hero={"x":2340,"y":960,"zoom":0.9363636363636364}
+BUILD merge r0 load 1.37 SPIREPROF 5-1-412x915-x1-q0 card=false frames=707 fps=28.09 work p50=31.4 p95=36.7 max=240.3 draw p95=36.1 gaps>50=14 worstGap=243.4 quality=0 hero={"x":2754,"y":1125,"zoom":0.9363636363636364}
+BUILD main r1 load 2.26 SPIREPROF 5-1-412x915-x1-q0 card=false frames=662 fps=26.27 work p50=32.8 p95=39.7 max=99.1 draw p95=39.1 gaps>50=29 worstGap=112.4 quality=0 hero={"x":2340,"y":960,"zoom":0.9363636363636364}
+BUILD merge r1 load 1.70 SPIREPROF 5-1-412x915-x1-q0 card=false frames=695 fps=27.59 work p50=31.7 p95=37.1 max=239.4 draw p95=36.7 gaps>50=18 worstGap=242.1 quality=0 hero={"x":2754,"y":1125,"zoom":0.9363636363636364}
+BUILD merge r1 load 1.76 SPIREPROF 4-3-412x915-x1-q0 card=false frames=781 fps=29.88 work p50=28.6 p95=30.5 max=40 draw p95=30.1 gaps>50=1 worstGap=52.4 quality=0 hero={"x":1781,"y":1800,"zoom":0.9363636363636364}
+BUILD merge r2 load 2.22 SPIREPROF 5-1-412x915-x1-q0 card=false frames=698 fps=27.71 work p50=32.1 p95=36.4 max=242.9 draw p95=35.7 gaps>50=15 worstGap=245.9 quality=0 hero={"x":2496,"y":988,"zoom":0.9363636363636364}
+BUILD merge r2 load 1.92 SPIREPROF 4-3-412x915-x1-q0 card=false frames=782 fps=29.97 work p50=28 p95=29.8 max=40.9 draw p95=29.4 gaps>50=0 worstGap=50 quality=0 hero={"x":1781,"y":1800,"zoom":0.9363636363636364}
+BUILD main r2 load 1.59 SPIREPROF 5-1-412x915-x1-q0 card=false frames=677 fps=26.95 work p50=32.1 p95=37 max=102.1 draw p95=36.5 gaps>50=29 worstGap=109.5 quality=0 hero={"x":2762,"y":1157,"zoom":0.9363636363636364}
+BUILD merge r3 load 1.87 SPIREPROF 4-3-412x915-x1-q0 card=false frames=780 fps=29.91 work p50=28.8 p95=31.1 max=42.9 draw p95=30.8 gaps>50=3 worstGap=54.4 quality=0 hero={"x":1781,"y":1800,"zoom":0.9363636363636364}
+BUILD main r3 load 2.07 SPIREPROF 5-1-412x915-x1-q0 card=false frames=685 fps=27.18 work p50=31.8 p95=37 max=102.5 draw p95=36.4 gaps>50=28 worstGap=110.6 quality=0 hero={"x":2343,"y":960,"zoom":0.9363636363636364}
+BUILD merge r3 load 1.80 SPIREPROF 5-1-412x915-x1-q0 card=false frames=709 fps=28.14 work p50=31.3 p95=35.9 max=233.8 draw p95=35.4 gaps>50=15 worstGap=236.5 quality=0 hero={"x":2744,"y":1093,"zoom":0.9363636363636364}
+
+# the merge's 5-1 end to end, he is moved 30 units a frame: every frame that made one of the mist's pictures (x, ms, pictures)
+1220 215 | 23270 251 | 23510 207 | 23720 246 | 23870 229 | 24050 240 | 24200 244 | 24350 182 | 24500 231 | 24650 228 | 24860 237 | 25190 188 | 25880 229 (each 192x256 and 512x240)
+profile of the first (246 ms): rootPic w5GapMist.ts 182 ms, pic w5GapMist.ts 23 ms
+
+# title card, ms from its appearing to its opening, two loads (after a warm-up each)
+5-1: main 3527, 3399; merge 3376, 2927
+1-1: main 3456, 3231; merge 2922, 3009

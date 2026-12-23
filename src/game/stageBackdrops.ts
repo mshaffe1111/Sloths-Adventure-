@@ -25,7 +25,9 @@ export const FAR_BY_STAGE: Record<number, Record<number, string>> = {
   2: { 1: 'w2mist', 3: 'w2mist', 4: 'w2rapids', 6: 'w2rapids', 7: 'w2evening', 8: 'w2rapids', 9: 'w2evening' },
   3: { 2: 'w3crystal', 4: 'w3sinkhole', 5: 'w3crystal', 6: 'w3sinkhole', 7: 'w3cavern', 8: 'w3crystal', 9: 'w3cavern' },
   4: { 1: 'w4terraces', 2: 'w4storm', 3: 'w4terraces', 5: 'w4storm', 7: 'w4mist', 8: 'w4storm', 9: 'w4mist' },
-  6: { 1: 'w6dawn', 3: 'w6dawn', 4: 'w6moon', 6: 'w6moon', 7: 'w6dusk', 8: 'w6moon', 9: 'w6dusk' },
+  // (World 6 is one day, noon to noon, an hour a level: ART-W6's nine sets, 12-23. w6gold, the ink's own trees at sunrise, waits for the top of the climb:
+  // no level names it yet)
+  6: { 1: 'w6noon', 2: 'w6white', 3: 'w6honey', 4: 'w6copper', 5: 'w6plum', 6: 'w6night', 7: 'w6predawn', 8: 'w6ink', 9: 'w6roof' },
   7: { 1: 'w7dawn', 2: 'w7court', 3: 'w7dawn', 5: 'w7court', 7: 'w7dusk', 8: 'w7court', 9: 'w7dusk' },
   8: { 1: 'w8dawn', 2: 'w8sunset', 3: 'w8dawn', 5: 'w8sunset', 7: 'w8night', 8: 'w8dawn', 9: 'w8night' },
   9: { 1: 'w9dawn', 2: 'w9ash', 3: 'w9dawn', 5: 'w9ash', 7: 'w9night', 8: 'w9ash', 9: 'w9night' },
@@ -34,6 +36,9 @@ export const FAR_BY_STAGE: Record<number, Record<number, string>> = {
   // rain ends with the storm: rain under a clear sky read wrong, the lead 2026-10-31)
   10: { 1: 'w10dusk', 2: 'w10gale', 3: 'w10dusk', 4: 'w10gale', 6: 'w10gale', 7: 'w10storm', 8: 'w10dusk', 9: 'w10storm' },
 };
+
+/** a toy's own sky, in no level's list: his climb paints the picture, on the sunrise that lies under its ink (ENG-W6STROKE) */
+const TOY_SKY: Record<number, Record<number, string>> = { 6: { 83: 'w6gold' } };
 
 /** every far-only strip set (it has a far strip of its own, and borrows its world's middle and near strips) */
 export const FAR_ONLY: readonly string[] = [...new Set(Object.values(FAR_BY_STAGE).flatMap((m) => Object.values(m)))];
@@ -44,5 +49,5 @@ export function stageBackdropStem(stageId: string): string | null {
   if (w5) return w5;
   const m = /^(\d+)-(\d+)$/.exec(stageId);
   if (!m) return null;
-  return FAR_BY_STAGE[Number(m[1])]?.[Number(m[2])] ?? null;
+  return FAR_BY_STAGE[Number(m[1])]?.[Number(m[2])] ?? TOY_SKY[Number(m[1])]?.[Number(m[2])] ?? null;
 }

@@ -14,7 +14,7 @@ import { canvasLost } from './canvasLost.ts';
 import type { LightBackdrop } from './scenery.ts';
 import { stampSoft } from './softStamp.ts';
 import { newStillView, stillView, type StillView } from './stillView.ts';
-import { clearings, LIGHT_KIND, lightStem, moodAt, oneForest, passPart, risePart, type LightBy, type LightKind, type LightMood, type LightSource, type LightStop } from './w5LightRow.ts';
+import { LIGHT_KIND, lightStem, moodAt, passPart, risePart, type LightBy, type LightKind, type LightMood, type LightSource, type LightStop } from './w5LightRow.ts';
 import type { W5Mood } from './w5Backdrop.ts';
 import { fillView } from './w5Look.ts';
 
@@ -36,8 +36,6 @@ interface MoodLook {
   /** the night laid on the great tree, whose wood is painted violet already (w5NightWood.ts; unset: as painted), and how much moonlit moss
    *  its thin boughs carry (0 none .. 1) */
   wood?: string;
-  /** the colour of a bough or a fallen trunk he walks on where no great tree stands: of one wood with the painted trees behind it (unset: `wood`, at half) */
-  limb?: string;
   rim?: number;
   /** how bright the moon lies along the great tree's top edges (0 none .. 1) */
   edgeLight?: number;
@@ -51,21 +49,18 @@ interface MoodLook {
 }
 /** the most the wash may weigh where he stands (the wash's middle stop) */
 export const WASH_ON_HIM = 0.1;
-const TEA: MoodLook = { wash: [[255, 186, 104, 0.1], [255, 160, 100, 0.03], [80, 30, 50, 0.1]], sun: 0, base: 'dusk', grade: 'rgba(74, 24, 56, 0.25)', bark: 'rgba(50, 34, 84, 0.6)', wood: 'rgba(110, 58, 60, 0.5)', limb: 'rgba(146, 84, 84, 0.58)', mist: [158, 112, 122], deep: [38, 22, 32], lights: 1 };
 export const MOOD_LOOK: Record<LightMood, MoodLook> = {
   gold: { wash: [[255, 214, 128, 0.1], [255, 190, 120, 0.04], [255, 170, 150, 0.02]], sun: 1, base: 'gold', mist: [232, 198, 184], deep: [46, 28, 22], lights: 0.25 },
   dusk: { wash: [[255, 170, 120, 0.14], [203, 137, 147, 0.09], [130, 80, 150, 0.16]], sun: 0, base: 'dusk', grade: 'rgba(224, 138, 112, 0.07)', bark: 'rgba(96, 48, 138, 0.5)', wood: 'rgba(110, 60, 80, 0.4)', mist: [186, 146, 176], deep: [48, 32, 42], lights: 0.6 },
   // the last orange going, plum below it, the lamps already lit
   lamps: { wash: [[255, 140, 90, 0.1], [130, 60, 120, 0.09], [70, 30, 100, 0.18]], sun: 0, base: 'dusk', grade: 'rgba(60, 20, 70, 0.22)', bark: 'rgba(80, 28, 108, 0.6)', wood: 'rgba(90, 40, 70, 0.45)', mist: [112, 70, 114], deep: [26, 11, 22], lights: 1 },
-  // the tea hour: amber low between the trees, lamps on white cloths
-  hall: TEA, clearing: TEA,
-  // and dusk down on it: plum, so the lanterns are the light
-  late: { wash: [[255, 170, 110, 0.05], [120, 60, 120, 0.05], [46, 16, 60, 0.16]], sun: 0, base: 'dusk', grade: 'rgba(40, 12, 66, 0.5)', bark: 'rgba(44, 24, 84, 0.6)', wood: 'rgba(60, 28, 56, 0.5)', limb: 'rgba(112, 62, 70, 0.62)', mist: [104, 66, 112], deep: [24, 11, 30], lights: 1 },
+  // under the leaves: warm, dim, hushed
+  hall: { wash: [[255, 190, 120, 0.06], [120, 72, 40, 0.1], [60, 32, 30, 0.14]], sun: 0, base: 'dusk', grade: 'rgba(54, 34, 54, 0.54)', bark: 'rgba(47, 33, 84, 0.55)', wood: 'rgba(66, 48, 50, 0.5)', mist: [128, 100, 110], deep: [27, 20, 26], lights: 1 },
   // the blue hour
   evening: { wash: [[90, 120, 220, 0.1], [50, 74, 180, 0.1], [22, 32, 100, 0.28]], sun: 0, base: 'twilight', grade: 'rgba(16, 32, 98, 0.62)', bark: 'rgba(20, 35, 110, 0.55)', wood: 'rgba(0, 14, 58, 0.45)', rim: 0.85, edgeLight: 0.2, mist: [92, 102, 176], deep: [16, 18, 42], lights: 1 },
   moon: { wash: [[190, 210, 255, 0.08], [110, 130, 220, 0.08], [26, 34, 104, 0.3]], sun: 0, base: 'night', grade: 'rgba(26, 36, 96, 0.12)', bark: 'rgba(20, 40, 150, 0.55)', wood: 'rgba(0, 26, 104, 0.45)', rim: 0.8, edgeLight: 0.85, mist: [58, 82, 130], deep: [11, 16, 36], lights: 1, shafts: 1, snow: 1 },
-  // the end of the night: deep violet, pink flowers, candle gold at the doors, a pale dawn low on the hills
-  candles: { wash: [[255, 190, 120, 0.05], [120, 60, 170, 0.06], [36, 12, 74, 0.18]], sun: 0, base: 'twilight', grade: 'rgba(30, 10, 70, 0.08)', bark: 'rgba(52, 24, 104, 0.55)', wood: 'rgba(44, 20, 84, 0.45)', mist: [112, 74, 158], deep: [20, 9, 34], lights: 1 },
+  // dark wood, wine and honey
+  candles: { wash: [[255, 190, 120, 0.09], [190, 100, 70, 0.08], [64, 22, 40, 0.15]], sun: 0, base: 'twilight', grade: 'rgba(70, 26, 34, 0.42)', bark: 'rgba(64, 36, 86, 0.5)', wood: 'rgba(90, 56, 46, 0.5)', mist: [128, 94, 136], deep: [24, 15, 24], lights: 1 },
 };
 
 export type Mix = { a: LightMood; b: LightMood; k: number; /** by height (w5LightRow.ts RISE) */ rise?: boolean };
@@ -315,6 +310,6 @@ export const barkAt = (row: readonly LightStop[] | undefined, x: number): string
 
 /** the backdrops to hold for the light shown: `pair` is the stop whose set is held, `two` the next one's with it, `s` where the light is */
 export function lightBackdrop(row: readonly LightStop[], pair: number, two: boolean, s: number, by?: LightBy): LightBackdrop {
-  const next = two ? Math.min(pair + 1, row.length - 1) : pair, a = row[pair].mood, b = row[next].mood, clear = by ? [] : clearings(row);
-  return { moodA: a, moodB: b, a: lightStem(a, by), b: lightStem(b, by), k: next > pair ? Math.min(1, Math.max(0, s - pair)) : 0, gradeA: MOOD_LOOK[a].grade, gradeB: MOOD_LOOK[b].grade, xA: pair ? row[pair].x : null, xB: next > pair ? row[next].x : null, ...(oneForest(row, by) ? { rise: true as const } : {}), ...(clear.length ? { clear } : {}) };
+  const next = two ? Math.min(pair + 1, row.length - 1) : pair, a = row[pair].mood, b = row[next].mood;
+  return { moodA: a, moodB: b, a: lightStem(a, by), b: lightStem(b, by), k: next > pair ? Math.min(1, Math.max(0, s - pair)) : 0, gradeA: MOOD_LOOK[a].grade, gradeB: MOOD_LOOK[b].grade, xA: pair ? row[pair].x : null, xB: next > pair ? row[next].x : null, ...(by ? { rise: true as const } : {}) };
 }
