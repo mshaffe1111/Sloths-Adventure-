@@ -54,7 +54,10 @@ Five new hand-made stages. They take the place of the old 5-5 to 5-9, which are 
 - **5-9, helped past once in a while:** 2 of 360 test plays needed a lift (one on Normal in room 4, one on Easy at x 1,629). The other 358 finished alone. (REPORTED, DIRECT-59, `93a2cdec8`)
 - **5-5 upright on Normal: two mist banks lie nearly level** at x 6,660 and x 8,582, just at our own check's bar. (REPORTED, ENG-LIGHT)
 - **5-9: no test notices a room that makes him stand and wait.** The time test asks only that the model never says longer than a real play. A second row comes after this release. (CHECKED, REL-52)
-- [FILL: every red of the full run, by name. On the candidate so far: w5ReachPieces' note (cured), a light that stuck in 5-6 and 5-7 (seen on the page, being cured), artUse case 1 (waits for Matt)]
+- [FILL: every red of the full run, by name. On the candidate so far: w5ReachPieces' note (cured), labelSafe case 3 (5-9's door; the test must learn
+  the new rule, DIRECT-59 has it), artUse case 1 (waits for Matt)]
+- [FILL, only once ENG-W5JOIN sends the cure's hash; until then it is NOT cured] **Found before the release, never on the live game:** 5-7's sky stayed at dusk nearly to the top and then jumped to night, and
+  5-6's last evening light never came. Cured, with a check that climbs the level and reads the light.
 
 **Frame times** against 4-3, middle and p95; our bar is 1.2. A software renderer, not a phone: read the ratios, not the ms. [FILL: REL-51 reads all five, and 5-4, on the head that ships]
 
@@ -74,8 +77,11 @@ These are not of the head that ships. 5-6 is DIRECT-56's (`ae8cb86ff`), the othe
 200 to 267, now 100 to 117.
 
 ## Merged into this branch
-The last hash of each lane, from ENG-W5JOIN (the whole hashes: [FILL when the head stands]): 5-5 `b6da92d04`, 5-6 `8191fab4f`, 5-7 `6c4083996`, 5-8 `75b5c4ec7`, 5-9 `e6cc73106`, the light (ENG-LIGHT)
-`eafc49b6a`, ENG-W5T `7f9b49726`, ENG-W5D `67bbc3753`, REL-51 `6f791d1d9` [FILL: and its cure of the light in 5-6 and 5-7]; ENG-BOTS2 and ENG-STEPFOOT as ENG-W5JOIN's report names them.
+The last hash of each lane, from ENG-W5JOIN:
+- 5-5 `b6da92d047f61b5117d856ead8bac82b72ebd252`, 5-6 `8191fab4f8c743aabd36db88079da65c8d0d0c8c`, 5-7 `6c4083996c392ea55dd25b2ecb15a7535d5feda5`, 5-8 `75b5c4ec7f776019842975060a47e5de828ae64f`, 5-9
+  `e6cc731069e06736c75c3342dcc08ab132d6a496` [FILL: one more to come, a test];
+- ENG-LIGHT `eafc49b6a559af479f72bc2b28a8b9b3f1c7e542`, ENG-W5T `7f9b497266403b27997020f4523e87c6c02c0895`, ENG-W5D `67bbc3753489907653f79740e324241f15573916`, REL-51
+  `6f791d1d93a495fe4b133f5e144fb5d4ff0c11c6` [FILL: and its cure of the stuck light]; ENG-BOTS2 and ENG-STEPFOOT as ENG-W5JOIN's report names them.
 
 ## The checks
 | Check | On | By | Result |
@@ -91,7 +97,8 @@ The last hash of each lane, from ENG-W5JOIN (the whole hashes: [FILL when the he
 | start to door on the page, both ways up, a kid on Normal | 5-5 and 5-6 `8d5a191f1`; 5-7 `6c4083996`; 5-8 `75b5c4ec7`; 5-9 `209f1759e` | the lead | door reached each time, no drift: 5-5 182 s, 5-6 196 s, 5-7 180 s, 5-9 197 s, 5-8 270 s and no heart lost |
 | the time model on 5-9's rooms | `93a2cdec8` | REL-52 | 1.6 s a room; twelve plays, quickest 140.9 s, the model 139.6 (CHECKED) |
 | the test page | [FILL] | ENG-W5JOIN | 427 files of 480 at the last build; [FILL: on the head that ships] |
-| the store build, clipcheck, drawcheck | [FILL] | | [FILL] |
+| drawcheck | `b3ffceed2` | DIRECT-58 | PASS, 58 of 58 (REPORTED); [FILL: on the head that ships] |
+| the store build, clipcheck | [FILL] | | [FILL] |
 
 ## Play Store §6
 | # | Item | Proof |
