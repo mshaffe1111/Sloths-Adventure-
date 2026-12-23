@@ -48,3 +48,8 @@ No life lost and no lift by Dot in any of the 29.
 - The films ran slowly, with no graphics card, so nothing here says how smooth it is on a phone.
 - The stuck sky was also proved by ENG-W5JOIN at 55 frames a second, so it is not my slow machine.
 - I first called 5-6 clean on this build and was wrong. A change that does NOT happen is easy to miss in stills, so I now read the light asked for beside the light drawn.
+
+## After the report (1:02 PM ET)
+- **The stuck sky is in 5-6 and 5-7 only.** 5-1, 5-2, 5-4 and 5-5 were walked at 8 or 9 places each, both shapes: every change of light comes on time. 5-3, 5-8 and 5-9 have one light.
+- **The sawn limbs are cured** at de8d3d15 (t-direct-57): two whole plays of 5-7, child Easy upright and kid Normal sideways, to the shrine, no heart lost, no cut end seen. Still: `5-7-limbs-cured-de8d3d15.jpg`. That branch does not have the stuck sky, so its plays also show dusk, evening and night coming in turn.
+- Still open: the sky's cure, to be read on the next candidate.
