@@ -62,7 +62,6 @@ const FLAT = 115, ground = (l) => (l.force < 48 || l.part < 0.4 ? 0 : l.part >= 
 const LOOKED = [
   { stage: '5-5', shape: 'upright', x: 7930, y: 2140, was: 'the foot of the far trees' },
   { stage: '5-5', shape: 'upright', x: 6360, y: 2100, was: 'flowers over the mist' },
-  { stage: '5-5', shape: 'upright', x: 6120, y: 2354, was: 'flowers over the mist' },
   { stage: '5-5', shape: 'upright', x: 18373, y: 842, was: 'the edge of the far hill' },
 ];
 async function falseOnes(page, stage, shape, setting) {
