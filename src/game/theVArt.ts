@@ -10,6 +10,7 @@ export const V_FRAMES = {
   wake: { w: 112, h: 56, n: 1, what: 'the V: two soft bent lines from one point, spreading and fading behind him, pointing where he goes' },
   nose: { w: 46, h: 20, n: 1, what: 'the water pushed up over his head, a light rim' },
   lurk: { w: 150, h: 104, n: 3, what: 'the Marsh Reaver under the water: a great dark otter\'s head and shoulders, two small round ears, two green eyes looking up; the same, blinking; and with his arm up beside his head, the spear\'s shaft in his paw at the picture\'s middle' },
+  peep: { w: 58, h: 34, n: 2, what: 'the Marsh Reaver at night: the dark crown of his head and two round ears just over the water, two green eyes half under heavy lids, looking the way he faces; the same, blinking' },
   bubble: { w: 14, h: 14, n: 1, what: 'one bubble on the water' },
   bones: { w: 44, h: 26, n: 1, what: 'a picked fish skeleton, thrown out of the water' },
   burp: { w: 74, h: 66, n: 1, what: 'one great round bubble with a light on it, about to pop' },
@@ -93,6 +94,24 @@ const PAINT: Record<VFrame, (g: G, w: number, h: number, i: number) => void> = {
       g.fillStyle = 'rgba(190, 242, 100, 0.28)'; g.beginPath(); g.ellipse(x, eye, 13.5, 11, 0, 0, 7); g.fill();
       g.fillStyle = '#d9f78e'; g.beginPath(); g.ellipse(x, eye, 8.6, i === 2 ? 7.6 : 6.4, 0, 0, 7); g.fill(); g.strokeStyle = '#1a2225'; g.lineWidth = 2; g.stroke();
       g.fillStyle = '#1a2225'; g.beginPath(); g.arc(x + 1.5, eye - 2, 3.1, 0, 7); g.fill();
+    }
+  },
+  // (small and sleepy: heavy lids over two low half moons. The dark crown of his head is behind them: two eyes with dark rings alone read as spectacles)
+  peep(g, w, h, i) {
+    const m = w / 2, y = h - 12, foot = h - 4;
+    g.fillStyle = '#1b2628';
+    g.beginPath(); g.arc(m - 15, 9, 4.8, 0, 7); g.arc(m + 15, 9, 4.8, 0, 7); g.fill();
+    g.beginPath(); g.moveTo(m - 25, foot); g.bezierCurveTo(m - 23, 10, m - 14, 4, m, 4); g.bezierCurveTo(m + 14, 4, m + 23, 10, m + 25, foot); g.quadraticCurveTo(m, foot + 4, m - 25, foot); g.closePath(); g.fill();
+    // (the light on the top of him, and the water round him)
+    g.lineCap = 'round';
+    g.strokeStyle = 'rgba(200, 222, 222, 0.42)'; g.lineWidth = 1.6; g.beginPath(); g.moveTo(m - 11, 6.6); g.quadraticCurveTo(m, 3.4, m + 11, 6.6); g.stroke();
+    g.strokeStyle = 'rgba(220, 234, 234, 0.6)'; g.lineWidth = 1.8; g.beginPath(); g.moveTo(m - 27, foot - 0.5); g.quadraticCurveTo(m, foot + 4.5, m + 27, foot - 0.5); g.stroke();
+    for (const d of [-1, 1]) {
+      const x = m + d * 9;
+      if (i === 1) { g.strokeStyle = '#a9cf63'; g.lineWidth = 2.2; g.beginPath(); g.moveTo(x - 5, y + 1); g.quadraticCurveTo(x, y + 3.6, x + 5, y + 1); g.stroke(); continue; }
+      g.fillStyle = 'rgba(190, 242, 100, 0.2)'; g.beginPath(); g.ellipse(x, y + 1.5, 8.6, 6.4, 0, 0, 7); g.fill();
+      g.beginPath(); g.moveTo(x - 6, y - 0.6 + d * 0.6); g.lineTo(x + 6, y - 0.6 - d * 0.6); g.bezierCurveTo(x + 5.8, y + 6.4, x - 5.8, y + 6.4, x - 6, y - 0.6 + d * 0.6); g.closePath(); g.fillStyle = '#d9f78e'; g.fill();
+      g.fillStyle = '#1a2225'; g.beginPath(); g.ellipse(x + 2, y + 1.3, 1.9, 2.1, 0, 0, 7); g.fill();
     }
   },
   bubble(g, w, h) {
@@ -232,10 +251,13 @@ export function drawMudBank(ctx: G, x0: number, x1: number, water: number): void
   ctx.drawImage(c, x1 - slope, y, f.w, f.h);
   ctx.save(); ctx.translate(x0 + slope, y); ctx.scale(-1, 1); ctx.drawImage(c, 0, 0, f.w, f.h); ctx.restore();
 }
-/** the V at x, going `v` px/s, facing `dir`, `there` of him to be seen (0..1): long at a stroll, closed up over his head where he stands */
+/** how far his wake reaches behind him at its longest (px) */
+export const WAKE_LONG = V_FRAMES.wake.w - 9;
+/** the V at x, going `v` px/s, facing `dir`, `there` of him to be seen (0..1): long at a stroll, closed up over his head where he stands; `tail`: how much of
+ *  its length there is room for (0..1, a light behind him), the whole of it drawn that much shorter, so it thins out as ever and is never cut */
 export function drawWake(ctx: G, x: number, y: number, v: number, dir: 1 | -1, there: number, t: number, tail = 1): void {
-  const go = Math.min(1, Math.abs(v) / 120), f = V_FRAMES.wake, len = 0.6 + 0.4 * go;
-  put(ctx, 'wake', x - dir * (f.w * len * 0.5 - 12), y + (f.h - WAKE_MID) * (0.6 + 0.4 * go), dir * len, 0.6 + 0.4 * go, there * tail * Math.min(1, go * 2.5));
+  const go = Math.min(1, Math.abs(v) / 120), f = V_FRAMES.wake, len = (0.6 + 0.4 * go) * tail, tall = (0.6 + 0.4 * go) * (0.4 + 0.6 * tail);
+  if (tail > 0.08) put(ctx, 'wake', x - dir * (f.w * len * 0.5 - 12 * tail), y + (f.h - WAKE_MID) * tall, dir * len, tall, there * Math.min(1, go * 2.5, tail * 3));
   put(ctx, 'nose', x, y + 5, 1.12 - 0.1 * go, 0.92 - 0.12 * go + 0.12 * Math.sin(t * 3.1), there);
   // (standing, a bubble or two: somebody is breathing down there)
   if (go < 0.3) for (let k = 0; k < 2; k++) { const u = (t * 0.7 + k * 0.5) % 1; put(ctx, 'bubble', x + (k ? 19 : -17), y + 4 - 12 * u, 0.6 + 0.5 * u, undefined, there * (u < 0.85 ? 1 : 0)); }
@@ -246,6 +268,10 @@ export function drawLurk(ctx: G, x: number, y: number, side: 1 | -1, there: numb
   if (there <= 0) return;
   const f = V_FRAMES.lurk, i = top > 0 ? 2 : (t * 0.9) % 1 > 0.9 ? 1 : 0;
   put(ctx, 'lurk', x, y + 4 + f.h + 26 * (1 - there), side < 0 ? 1 : -1, 1, there, i);
+}
+/** his eyes at night, over the dark, the water at y (view px): he can be found where he rests. They ride on his hump, look the way he faces, and blink */
+export function drawPeep(ctx: G, x: number, y: number, dir: 1 | -1, there: number, t: number): void {
+  put(ctx, 'peep', x, y + 8 + Math.sin(t * 3.1), dir, 1, there, (t * 0.23) % 1 > 0.96 ? 1 : 0);
 }
 /** he eats: bubbles over the place, and now and then bones thrown out */
 export function drawMeal(ctx: G, x: number, y: number, s: number, t: number): void {
