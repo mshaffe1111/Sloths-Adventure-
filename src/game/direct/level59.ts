@@ -232,6 +232,6 @@ export function build59(s: Setting, only?: readonly string[], joined = true): Bu
       return dx === undefined ? { x: q.x + (door < q.x ? 14 : -14), floor: q.floor - 78 } : { x: q.x + dx, floor: q.floor };
     });
   }
-  return { layout: { width: W.width, height: W.height, spawn: { x: W.spawn, floor: W.foot }, exit: { x: W.exit, floor: y(3840) }, light: [{ x: 0, mood: 'candles' }], beats }, rooms, way };
+  return { layout: { width: W.width, height: W.height, spawn: { x: W.spawn, floor: W.foot }, exit: { x: W.exit, floor: y(3840) }, light: [{ x: 0, mood: 'candles' }], crown: { from: 1250, over: 300, trees: true }, boughMist: true, beats }, rooms, way };
 }
 export const LEVEL_59: DirectLevel = { id: '5-9', layouts: [{ normal: build59('normal').layout, easy: build59('easy').layout }] };

@@ -15,10 +15,10 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { DIRECT_LEVELS } from './direct/registry.ts';
 import { DT, RealPlay, withFixtureConfig, type Pad } from './realPlay.ts';
-import { setDifficulty } from './difficulty.ts';
+import { difficulty, setDifficulty } from './difficulty.ts';
 import { buildThreadFixtureStage, threadFixtureLevel } from './threadFixtureStage.ts';
 import { MOON_ROW, MOON_TOY, moonToyLayout, WALKON_ROW, WALKON_TOY, walkOnToyLayout, WAVE_TOY, waveToyLayout } from './direct/moonHarness.ts';
-import { flickerGone, MOON_MOMENT, MOON5_SIZE, breathAt, breathOf, DARK5, FOLLOW5, layMoons, MOON5, MOON5_CHILD, moonFaults, moonHolds, stepThere, W5Moon, type Moon, type MoonRow } from './w5Moon.ts';
+import { flickerGone, MOON_MOMENT, MOON5_SIZE, breathAt, breathOf, DARK5, FOLLOW5, layMoons, MOON5, MOON5_CHILD, moonFaults, moonHolds, MOON5_STEP, stepThere, W5Moon, type Moon, type MoonRow } from './w5Moon.ts';
 import { SOFT, W5_TEACH } from './w5Kit.ts';
 import type { W5Play } from './w5Play.ts';
 import { barkAt, MOOD_LOOK } from './w5LightLook.ts';
@@ -99,6 +99,8 @@ for (const s of BOTH) {
       let sat = 0, frames = 0;
       for (const q of steps) for (const from of [0, 0.3, 0.55, 0.8]) {
         w5.moon!.t = from * breathOf(s);
+        // (each time he comes to it anew: one that rose under him as he waited carries him and never seats him, till he has stood elsewhere)
+        (w5.moon as unknown as { lifted: null }).lifted = null;
         sim.stand(q.x, q.y);
         run(sim, 0.1);
         sim.stand(q.x, sim.platforms.filter((p) => !p.broken && (p.id === q.petal || p.id === q.bark)).reduce((a, p) => Math.min(a, p.y), Infinity));
@@ -492,5 +494,96 @@ test("a flower shows how late in its light it is (the lead, 12-23: 'a timing he 
     assert.ok(waned(breathAt(M.shade / 2, 0, s)) === 0 && waned(breathAt(M.shade + M.over / 2, 0, s)) === 0 && at(0.01) === 0 && at(0.25) === 0, s);
     for (let k = 0; k < 0.98; k += 0.02) assert.ok(at(k + 0.02) >= at(k), `${s} ${k}`);
     assert.ok(at(0.65) >= 0.45 && at(0.99) > 0.97 && waned(breathAt(from + M.light + 0.05, 0, s)) === 1, `${s}: ${at(0.65)}`);
+  }
+});
+
+/** 5-8 as it is played, its W5Play with it (a test's own `standOn` and seconds) */
+const on58 = <X>(s: Setting, fn: (sim: RealPlay, w5: W5Play) => X): X => {
+  const was = difficulty();
+  setDifficulty(s);
+  try { const sim = new RealPlay('5-8', 1); return fn(sim, (sim.e as unknown as { w5: W5Play }).w5); } finally { setDifficulty(was); }
+};
+
+test("the petal that comes up under him where he WAITS on its bark carries him and does nothing else: 5-8, both settings, every step, two whole breaths; one he goes to and stops on is soft as ever (READ-1, 12-23)", (t) => {
+  for (const s of BOTH) {
+    let waited = 0, tied = 0, soft = 0, went = 0;
+    on58(s, (sim, w5) => {
+      const m = w5.moon!, w = w5 as unknown as { moved: boolean; soft: { phase: string; droop: number } };
+      for (const q of m.moons) for (const st of q.steps) {
+        if (q.dark || q.follow || st.petal === undefined) continue;
+        const at = (phase: string) => { for (let u = 0; u < breathOf(s); u += 0.05) { m.t = u; const b = breathAt(m.clock(q), q.phase, s); if (b.phase === phase && b.u > 0.05 && b.u < 0.4) return; } };
+        if (st.bark !== undefined) {
+          at('shade');
+          sim.stand(st.x, st.y);
+          run(sim, 2 * breathOf(s), () => ({}), () => { w.moved = true; if (w.soft.phase !== 'free' || w.soft.droop > 0.05) tied++; });
+          waited++;
+          assert.ok(Math.abs(sim.p.x - st.x) < 20 && sim.p.y <= st.y + 1, `${s} x ${st.x}: he is still on it, ${sim.p.x}, ${sim.p.y}`);
+        }
+        // (he has stood elsewhere since)
+        (m as unknown as { lifted: null }).lifted = null;
+        at('light');
+        sim.fly(st.x, st.y - MOON5_STEP.rise - 40);
+        let sat = false;
+        run(sim, 1.6, () => ({}), () => { w.moved = true; sat ||= w.soft.phase !== 'free'; });
+        went++;
+        if (sat) soft++;
+      }
+    });
+    assert.equal(tied, 0, `${s}: tied or drowsy in ${tied} frames of ${waited} waits`);
+    assert.ok(waited >= 8, `${s}: ${waited} steps with bark under a petal`);
+    assert.equal(soft, went, `${s}: a petal he drops onto and stops on ties him, ${soft} of ${went}`);
+    t.diagnostic(`${s}: ${waited} waits, ${went} landings`);
+  }
+});
+
+test('no stump of 5-8 or 5-9 hangs: each stands on the floor under its middle, or over a drop with none there (both settings; READ-1, 12-23)', () => {
+  for (const s of BOTH) for (const id of ['5-8', '5-9']) {
+    const was = difficulty();
+    setDifficulty(s);
+    try {
+      const sim = new RealPlay(id, 1), m = (sim.e as unknown as { w5: W5Play }).w5.moon;
+      if (!m) continue;
+      const own = new Set(m.moons.flatMap((q) => q.steps.flatMap((st) => [st.petal, st.bark])));
+      let stood = 0;
+      for (const q of m.moons) for (const st of q.steps) {
+        if (st.bark === undefined) continue;
+        const under = sim.platforms.filter((p) => !own.has(p.id) && p.type === 'solid' && !p.broken && !p.soft && !p.pad && !p.ride && st.x >= p.x && st.x <= p.x + p.width && p.y > st.y && p.y < st.y + 1080).map((p) => p.y);
+        const g = m.ground.get(st);
+        if (under.length) { stood++; assert.equal(g, Math.min(...under), `${id} ${s} x ${st.x}: its foot is at ${g}, the floor under it at ${Math.min(...under)}`); }
+      }
+      assert.ok(id !== '5-8' || stood > 0, `${id} ${s}: ${stood}`);
+    } finally { setDifficulty(was); }
+  }
+});
+
+test('5-8: while he waits by a flower the steps he is to take next stay in a sideways view, through a whole breath, wherever they lie lower than him (READ-1, 12-23)', (t) => {
+  for (const s of BOTH) {
+    const was = difficulty();
+    setDifficulty(s);
+    try {
+      const sim = new RealPlay('5-8', 1), e = sim.e as unknown as { w5: W5Play; canvas: { getBoundingClientRect(): unknown }; resizeCanvas(): void; camera: { y: number; viewportHeight: number }; updateCamera?: unknown };
+      delete e.updateCamera; // (the harness turns the camera off)
+      e.canvas.getBoundingClientRect = () => ({ width: 844, height: 390, left: 0, top: 0 });
+      e.resizeCanvas();
+      const m = e.w5.moon!, own = new Set(m.moons.flatMap((q) => q.steps.flatMap((st) => [st.petal, st.bark])));
+      let asked = 0, worst = Infinity;
+      for (const q of m.moons) {
+        if (q.dark || q.follow) continue;
+        // (the end of the bank he waits on, before its first step)
+        const f = q.steps[0], bank = sim.platforms.filter((p) => !own.has(p.id) && p.type === 'solid' && !p.broken && !p.soft && p.width > 90 && p.x < f.x && f.x - (p.x + p.width) < 170 && f.y - p.y > 20 && f.y - p.y < 170).sort((a, b) => b.x + b.width - a.x - a.width)[0];
+        if (!bank) continue;
+        const x = Math.min(bank.x + bank.width, f.x) - 40, next = q.steps.filter((st) => st.x - x < 440 && st.y - bank.y < 200);
+        sim.stand(x, bank.y);
+        run(sim, 2.5);
+        let least = Infinity;
+        run(sim, breathOf(s), () => ({}), () => { least = Math.min(least, e.camera.y + e.camera.viewportHeight - Math.max(...next.map((st) => st.y))); });
+        if (sim.died || Math.abs(sim.p.x - x) > 60) continue;
+        asked++;
+        worst = Math.min(worst, least);
+        assert.ok(least >= 36, `${s}: waiting at x ${Math.round(x)}, y ${bank.y}, the next steps' tops (${next.map((st) => st.y)}) stand ${Math.round(least)} px over the view's foot`);
+      }
+      assert.ok(asked >= 2, `${s}: ${asked} places asked`);
+      t.diagnostic(`${s}: ${asked} places, the least ${Math.round(worst)} px over the view's foot`);
+    } finally { setDifficulty(was); }
   }
 });

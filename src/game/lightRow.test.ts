@@ -21,7 +21,7 @@ import { rowsToyLayout, ROWS_TOY } from './direct/rowsHarness.ts';
 import { withFixtureConfig, RealPlay } from './realPlay.ts';
 import { setDifficulty } from './difficulty.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
-import { LIGHT, LIGHT_KIND, LIGHT_LOAD, LIGHT_STEM, lightAt, lightByOf, lightPlace, lightStem, moodAt, RISE, risePart, lightSourceFaults, HE_STANDS, lightFaults, lightMix, newLight, passOver, passPart, seamAt, stepLight, type LightMoment, type LightStop } from './w5LightRow.ts';
+import { LIGHT, LIGHT_KIND, LIGHT_LOAD, LIGHT_STEM, lightAt, lightByOf, lightPlace, lightStem, clearOf, oneForest, moodAt, RISE, risePart, lightSourceFaults, HE_STANDS, lightFaults, lightMix, newLight, passOver, passPart, seamAt, stepLight, type LightMoment, type LightStop } from './w5LightRow.ts';
 import { barkAt, drawLightRow, lightBackdrop, MOOD_LOOK, WASH_ON_HIM } from './w5LightLook.ts';
 
 const { castRun, CAST_BOTS } = await import('../../tools/inspect/castBots.ts');
@@ -257,7 +257,7 @@ test("a carved trunk takes the light of the place it stands in, wherever he is; 
 test("in every mood the carved trunk's bark comes out near the painted trees' own", () => {
   // (read off the art: the kit's tall trunk, its mean; each mood's middle strip, its trunks' median with the strip's grade on it)
   const BARK = [159, 128, 97];
-  const TREES: Record<keyof typeof MOOD_LOOK, number[]> = { gold: [187, 143, 91], dusk: [122, 83, 118], lamps: [109, 63, 100], evening: [61, 62, 111], moon: [55, 65, 133], hall: [91, 70, 90], candles: [107, 76, 91] };
+  const TREES: Record<keyof typeof MOOD_LOOK, number[]> = { gold: [187, 143, 91], dusk: [122, 83, 118], lamps: [109, 63, 100], evening: [61, 62, 111], moon: [55, 65, 133], hall: [91, 70, 90], clearing: [91, 70, 90], late: [68, 49, 84], candles: [107, 76, 91] };
   const far = (a: number[], b: number[]) => Math.max(...a.map((v, i) => Math.abs(v - b[i])));
   for (const mood of Object.keys(TREES) as Array<keyof typeof TREES>) {
     const [r, g, b, a] = (MOOD_LOOK[mood].bark?.match(/[\d.]+/g) ?? ['0', '0', '0', '0']).map(Number);
@@ -371,4 +371,18 @@ test('by height, in play: walking never moves it, a hop never moves it, standing
   assert.deepEqual([now().a, now().s, lit(sim).moment('light:evening')], ['evening', 1, true]);
   at(200, 2200, 8);
   assert.equal(now().s, 0);
+});
+
+// ── the tea hour's three stretches (the lead, 12-23, for 5-6: the forest, a clearing he walks through, the forest again with dusk down) ──
+test('forest, clearing, forest: one set of trees, away in the clearing alone, and never half seen for a screen of his walk', () => {
+  const row: LightStop[] = [{ x: 0, mood: 'hall' }, { x: 9000, mood: 'clearing' }, { x: 18000, mood: 'late' }], over = passOver(row, 1);
+  assert.deepEqual(lightFaults(row, { width: 24000, world: 5 }), []);
+  assert.ok(oneForest(row) && !oneForest([{ x: 0, mood: 'gold' }, { x: 9000, mood: 'dusk' }]) && !oneForest([{ x: 0, mood: 'candles' }]));
+  const away = (x: number) => { const s = lightAt(row, x), i = Math.min(row.length - 2, Math.floor(s)); return clearOf(row[i].mood, row[i + 1].mood, s - i); };
+  assert.deepEqual([0, 9000 - over, 9000, 13000, 18000 - over, 18000, 23000].map(away), [0, 0, 1, 1, 1, 0, 0]);
+  let half = 0;
+  for (let x = 0; x < 12000; x += 10) if (away(x) > 0.02 && away(x) < 0.98) half += 10;
+  assert.ok(half > 300 && half <= 844, `half seen for ${half} px`);
+  // (by no height, in no other mood: the forest stands)
+  for (const m of Object.keys(LIGHT_STEM) as LightStop['mood'][]) if (m !== 'clearing') assert.equal(clearOf(m, m, 0.5), 0, m);
 });
