@@ -137,6 +137,8 @@ const SEE = 560;
 const said = (key: string) => `tip:${key}`;
 /** what a cake or the tray did to him stays up this long (s): the engine's 0.8 s pop-up was gone before it was read */
 export const W5_POP_LIFE = 1.6;
+/** THE STARE's view: how far ahead of him the steps are that it must keep (px), and how tall its box is at most then (px: as looking up alone, so the view opens no wider) */
+const NEXT_STEPS = 440, STARE_ROOM = 322;
 type W5Box = { x0: number; y0: number; x1: number; y1: number };
 /** a table's card is held out to him on its floor, and up to this far over it (px: a jump beside it keeps it up); never while he is under it */
 const CARD_LEVEL = 240;
@@ -267,14 +269,15 @@ export class W5Play {
     if (w5.followers?.length || w5.dining?.length || w5.cushions?.length) { this.chairs = new ChairsPlay(w5, platforms); w5bArtReady(); } // ENG-W5C
     this.shySt = (w5.shy ?? []).map(() => ({ open: 1, shut: false }));
     this.trolleyPl = (w5.trolleys ?? []).map((tr) => ({ body: platforms.find((q) => q.id === tr.body), seat: platforms.find((q) => q.id === tr.seatId) }));
+    (w5.trolleys ?? []).forEach((tr, i) => { const q = this.trolleyPl[i].body; if (q && tr.rail) q.over = true; });
     this.placeTrolleys();
     for (const tr of w5.trolleys ?? []) { const q = tr.rail && platforms.find((f) => f.id === tr.rail!.plank); if (q) q.broken = true; } // ENG-W5G: the level check's plank
     if (w5.rude) this.rude = new RudePlay(w5.rude, platforms); // ENG-W5G
     // ── ENG-W5H ──
     this.moon = w5.moons?.length ? new W5Moon(w5.moons, platforms) : null;
     this.rooms = w5.rooms ? new W5Rooms(w5.rooms, platforms) : null;
-    const hold = this.rooms ? platforms.filter((q) => q.type === 'solid' && !q.broken && !q.soft && !q.pad && q.width > 60).map((q) => ({ x0: q.x, x1: q.x + q.width, under: q.y + q.height - 6 })) : [];
-    setSilkCeiling(this.rooms ? (x, y) => { let top = -Infinity; for (const q of hold) if (x > q.x0 && x < q.x1 && q.under < y - 46 && q.under > top) top = q.under; return top; } : null);
+    const over = !!this.rooms || !!w5.storeys, hold = over ? platforms.filter((q) => q.type === 'solid' && !q.broken && !q.soft && !q.pad && q.width > 60).map((q) => ({ x0: q.x, x1: q.x + q.width, under: q.y + q.height - 6 })) : [];
+    setSilkCeiling(over ? (x, y) => { let top = -Infinity; for (const q of hold) if (x > q.x0 && x < q.x1 && q.under < y - 46 && q.under > top) top = q.under; return top; } : null);
     if (this.moon) {
       this.moon.stacked = !!this.rooms;
       this.roomPieces.push(this.moon);
@@ -397,7 +400,9 @@ export class W5Play {
     // (THE STARE: the view opens a little about him, eased with it; a room holds its own view)
     if (moon.stare > 0 && !(rooms && (rooms.at >= 0 || rooms.playing))) {
       const k = moon.stare * moon.stare * (3 - 2 * moon.stare);
-      h.frame?.({ x0: p.x - 30 - 194 * k, x1: p.x + 30 + 194 * k, y0: p.y - 95 - 215 * k, y1: p.y + 12 });
+      // (the steps he waits for stay in it: looking up alone it slid the next ones, lower than his bank, off the bottom of a sideways view, 5-8 x 6,750; READ-1)
+      const low = moon.stepsBelow(p, NEXT_STEPS), y1 = low === null ? p.y + 12 : low + 30;
+      h.frame?.({ x0: p.x - 30 - 194 * k, x1: p.x + 30 + 194 * k, y0: Math.min(p.y - 95, Math.max(p.y - 95 - 215 * k, y1 - STARE_ROOM)), y1 });
     }
   }
 
@@ -576,7 +581,9 @@ export class W5Play {
 
     // SOFT GROUND (the world's rule, w5Kit.ts SOFT): soft droops his eyes; stopped on it, he sits, held in silk until he wiggles free
     if (h.steer !== 0 || !p.grounded) this.moved = true;
-    const spans: SoftSpan[] = [...this.softPlats.filter((q) => !q.broken).map((q) => ({ x0: q.x, x1: q.x + q.width, y: q.y }))];
+    // (but for a moonflower's petal that came up under him where he stood on its bark: w5Moon.ts carrying)
+    const firm = this.moon?.carrying;
+    const spans: SoftSpan[] = [...this.softPlats.filter((q) => !q.broken && q !== firm).map((q) => ({ x0: q.x, x1: q.x + q.width, y: q.y }))];
     // (on soft at all, for the stumps and the bots; a seat only takes him once he has moved since the start or a respawn)
     const under = !p.climbing && !p.hanging ? spans.find((sp) => onSoftSpan(sp, heroMid(p), heroFeet(p), p.grounded)) : undefined;
     this.onSoftNow = !!under;
@@ -818,7 +825,8 @@ export class W5Play {
     if (p) {
       for (const tb of [...(w5.tables ?? []), ...(this.chairs?.cards(p) ?? [])]) { // (ENG-W5C: and a card a chair holds out)
         // (only on its own floor: 5-9's last table held its card out over the room two floors under it, and hid that room's way out)
-        if (p.y + p.height > tb.y + 40 || p.y + p.height < tb.y - CARD_LEVEL) continue;
+        // (p.y IS his feet: read from a body's height under them, every card went out as he stood at its table, 5-1 to 5-3, 12-23)
+        if (p.y > tb.y + 40 || p.y < tb.y - CARD_LEVEL) continue;
         const d = Math.abs(p.x - tb.x);
         // (as large on the screen as upright at 320 x 782 shows it, where it reads: sideways and short the view is zoomed out, and at
         // 782 x 288 its words were too small to read; QA 5-1, 2026-10-26)
@@ -955,13 +963,14 @@ export class W5Play {
    * one that comes under a card moves it (dotGuidePerch.ts cardOnWant). keepOuts are marks on the page a card is only placed by: a butler who walked in
    * under a card already up was hidden as he poured (DIRECT-56, 12-22). World 5's pieces, gone through once:
    *   in:  the pouring butlers and their tea, a cup held out (w5RudePlay.ts), the chairs that hop (w5ChairsPlay.ts), a trolley rolling or with its seat
-   *        out
+   *        out; a moonflower's head and its steps, near him: they cost him nothing, but its opening is what he goes by (w5Moon.ts guideLive)
    *   not: the animals (v.enemies); cards and carvings (they stand still: keepOuts); a trolley on a rail (his own
-   *        ride); the soft beds and seats that never move; the feast, the web, the moonflowers, the posts and the steam that lifts (they cost him nothing)
+   *        ride); the soft beds and seats that never move; the feast, the web, the posts and the steam that lifts (they cost him nothing)
    */
-  guideDangers(out: DangerBox[]): void {
+  guideDangers(out: DangerBox[], him: { x: number; y: number }): void {
     this.rude?.dangers(out);
     this.chairs?.dangers(out);
+    this.moon?.guideLive(him, out);
     (this.w5.trolleys ?? []).forEach((tr, i) => {
       const s = this.trolleySt[i];
       if (tr.rail || s.phase === 'home') return;
