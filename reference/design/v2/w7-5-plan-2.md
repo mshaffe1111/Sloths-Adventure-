@@ -34,6 +34,12 @@ Stands on `w7-5-shared.md` (SCOUT-W7, accepted) and `w7-words.md`. It takes the 
 ## The first 20 seconds, and why they are quiet
 7-4 ends loud, so 7-5 starts with nothing but his own steps. There is no way to go wrong before 0:20. By then he has knocked twice, been given something, and been greeted.
 
+## The five slabs of beat 1 (ENG-W6BASKET builds them; the lead, 6:05 PM)
+- **Size:** 220 px wide, the front face 110 px high, flush with the floor: nothing to trip over. Their middles 430 px apart, the first 215 px into the hall. At a run he is on one for 0.8 s.
+- **The letter is on the FRONT face, under his feet, 80 px high.** The hall is seen from the side: a letter in the top would never be read. F, L, O, O, R, left to right.
+- **Before:** packed with dust, a pale shape and no more. **As he lands on it:** the dust runs out in about 0.6 s and lies in a small heap below; the letter stays clean and dark, on every try after too.
+- **It does not dip, I propose.** World 7's law (ruled): a face answers, a crack gives, plain stone never moves. A slab that dips would teach "this one may fall" just before the cracks in beat 4a. His loud step shakes the dust out, and that is enough. *(The lead said "a slab that dips": to be ruled.)*
+
 ## Read, then knock
 - **The pair in beat 3 is the whole level in one picture.** Dust is a heap round the feet, with a shape. Clean feet stand on bare stone and throw a sharp shadow. A child who sees no colors sees it too.
 - **A knock takes 2 s, and in that time he reads the next pair of feet.** So the next sentry stands 150 to 200 px on, never over 310: beyond that he is not in the upright picture.
