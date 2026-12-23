@@ -186,6 +186,8 @@ function pilot(r: RealPlay, h: HerdRun, rest: number, o: { drop?: 'first' } = {}
       if (n.here && !n.here.on) return { right: true };
       if (last && h.h.plan.arches[h.line]) return p.x > h.h.plan.arches[h.line].x0 + 20 && stood > 0.2 ? jump({}) : {};
       if (last && (h.h.row.breath !== undefined || h.s < h.by - 4)) return {};
+      // (a person sees that nobody is there yet)
+      if (n.next && n.next.phase !== 'up') return p.x > lip - 44 ? {} : { right: true };
       return stood < rest ? {} : p.x > lip - 24 ? jump({ right: true }) : { right: true };
     }
     const tx = n.next ? n.next.x : h.h.plan.x1 + 60;
@@ -195,8 +197,8 @@ function pilot(r: RealPlay, h: HerdRun, rest: number, o: { drop?: 'first' } = {}
 const gapOf = (a: { x: number; w: number }, b: { x: number; w: number }) => b.x - a.x - (a.w + b.w) / 2;
 
 test('the herd waits for him, and sets off at his first step; the gap to the next never changes, and two are always up ahead', () => {
-  each(HERD_TOY, (s) => {
-    const T = herdRow(s), r = fresh(HERD_TOY), h = herdOf(r);
+  for (const s of BOTH) { setDifficulty(s); onToy(HERD_TOY, () => {
+    const T = herdRow(s, true), r = fresh(HERD_TOY), h = herdOf(r);
     put(r, T.h0 - 80, 760); run(r, 8);
     assert.ok(!h.started && h.s === 0 && h.lines[0].b[0].phase === 'up' && h.lines[0].b[1].phase === 'up', 'she lies there till he comes, and the next with her');
     const go = pilot(r, h, 1.3);
@@ -212,7 +214,7 @@ test('the herd waits for him, and sets off at his first step; the gap to the nex
     assert.ok(h.over && steps > 20 && r.p.x > T.plan.x1, `over, at ${Math.round(r.p.x)}`);
     assert.ok(moments(r).includes(HERD_RUNS) && moments(r).includes(HERD_OVER) && moments(r).includes(BREATHES));
     assert.equal(r.p.hp, r.p.maxHp);
-  });
+  }, (q) => herdToyLayout(q, true)); }
 });
 test('standing still she strolls on with him and the bank comes nearer; four seconds, and the last of a line only counts once she is there', () => {
   for (const s of BOTH) {
@@ -385,10 +387,31 @@ test('they are heard before he steps on: the water trembles and the birds go up 
   each(NEIGHBOURS_TOY, () => { const r = fresh(NEIGHBOURS_TOY); assert.ok(!moments(r).includes(onto_('turtle'))); onto(r, of(r, 'turtle')); assert.ok(moments(r).includes(onto_('turtle')) && !moments(r).includes(onto_('heron'))); });
 });
 
+test('a back of a line with a way of its own: one dives early, the next comes up late and still in time, one lies a long leap off; and a practice herd keeps quiet', () => {
+  each(HERD_TOY, (s) => {
+    const easy = s === 'easy', T = herdRow(s), r = fresh(HERD_TOY), h = herdOf(r), [, , t, m] = h.lines[0].b, two = T.plan.lines[1];
+    assert.ok(Math.abs(t.hold - 2.8 * (easy ? HOLD.easy : 1)) < 1e-9, 'the turtle: her own time');
+    assert.equal(Math.round(two.at[1] - two.at[0] - (WHO.manatee.w + WHO.calf.w) / 2), easy ? 102 : 130, 'the calf: her own water');
+    put(r, T.h0 - 100, 766);
+    const go = pilot(r, h, 0.3);
+    run(r, 40, go, () => h.cur === 2);
+    // (he stands there: when is the next one up, and how long has he then)
+    let up = NaN, c = 0;
+    const gone = run(r, 8, {}, () => { c++; if (Number.isNaN(up) && m.phase === 'up') up = c / 30; return t.phase === 'sink'; });
+    if (easy) assert.ok(Number.isNaN(up) ? m.phase === 'up' : up < 0.8, 'Easy: never late'); else assert.ok(up > 1.6 && up < 1.8, `up ${up.toFixed(2)} s after he stepped on her`);
+    assert.ok(gone - (up || 0) >= 1, `${s}: and ${(gone - up).toFixed(2)} s to see it and go`);
+    // (the practice herd before it: nobody is told of a herd)
+    const q = fresh(HERD_TOY), w = piece(q).herds[0];
+    put(q, T.l0 - 100, 766);
+    run(q, 40, pilot(q, w, 0.3), () => w.over);
+    assert.ok(w.over && Number.isNaN(w.birds) && Number.isNaN(w.coming) && !moments(q).some((n) => n.startsWith('herd:')), `quiet: ${moments(q).join(' ')}`);
+  });
+});
+
 test('the calf of a herd holds him a little shorter than the rest, and warns as long; other pieces may ask where she is', () => {
   each(HERD_TOY, (s) => {
     const easy = s === 'easy', r = fresh(HERD_TOY), h = herdOf(r), all = h.lines.flatMap((l) => l.b);
-    for (const b of all) if (b !== h.breather) assert.ok(Math.abs(b.hold - (b.who === 'calf' ? 3 : 4) * (easy ? HOLD.easy : 1)) < 1e-9, `${s} ${b.who} ${b.hold}`);
+    for (const b of all) if (b !== h.breather) assert.ok(Math.abs(b.hold - (b.who === 'calf' ? 3 : b.who === 'turtle' ? 2.8 : 4) * (easy ? HOLD.easy : 1)) < 1e-9, `${s} ${b.who} ${b.hold}`);
     const T = herdRow(s), w = piece(r); put(r, T.h0 - 100, 766);
     let seen = 0;
     run(r, 60, pilot(r, h, 0.3), () => { const x = w.gapAt(1), l = h.lines[1].b; if (x !== null) { seen++; assert.ok(x > l[1].x + l[1].w / 2 && x < l[2].x - l[2].w / 2, 'between the last two'); } return h.over; });
@@ -462,6 +485,13 @@ test('the rows: every bad row throws, in words; the toys are right on both setti
     [/it has no line/, (h) => (h.lines = [])],
     [/120 px between two backs: 50 to 104/, (h) => (h.gap = 120)],
     [/each holds him 2 s: 3 to 7/, (h) => (h.hold = 2)],
+    [/line 1: the turtle, back 2, holds him 1\.5 s: 2\.2 to 7/, (h) => (h.lines = [{ backs: ['manatee', { who: 'turtle', hold: 1.5 }], by: 200 }])],
+    [/line 1: the turtle, back 2, lies 170 px off: 50 to 150, one hop/, (h) => (h.lines = [{ backs: ['manatee', { who: 'turtle', gap: 170 }], by: 200 }])],
+    [/a manatee, the gap and a manatee are 452 px, over the 440/, (h) => (h.lines = [{ backs: ['manatee', { who: 'manatee', gap: 140 }], by: 200 }])],
+    [/line 1: the manatee, back 1, is late, and nobody is before it: not there/, (h) => (h.lines = [{ backs: [{ who: 'manatee', late: 1 }, 'turtle'], by: 200 }])],
+    [/line 2: the calf, back 2, is late, and it goes by under the arch: not there/, (h) => (h.lines = [h.lines[0], { backs: ['manatee', { who: 'calf', late: 1 }], by: 300 }])],
+    [/line 2: the manatee, back 1, comes up under him as he hangs: no gap of its own/, (h) => (h.lines = [h.lines[0], { backs: [{ who: 'manatee', gap: 100 }, 'calf'], by: 300 }])],
+    [/line 1: the manatee, back 2, is up 1\.7 s after he steps on the one before, and that holds him 2\.4 s: up 1 s or more before it goes/, (h) => (h.lines = [{ backs: [{ who: 'turtle', hold: 2.4 }, { who: 'manatee', late: 1 }], by: 200 }])],
     [/its calf holds him 5 s: 2\.4 or more, and no longer than the rest \(4 s\)/, (h) => (h.calf = 5)],
     [/says how long its calf holds him, and has no calf/, (h) => { h.lines = [{ backs: ['manatee', 'turtle'], by: 200 }]; h.calf = 3; }],
     [/strolls 100 px after its arch: 240 or more/, (h) => (h.lines = [h.lines[0], { backs: ['manatee', 'calf'], by: 100 }])],
