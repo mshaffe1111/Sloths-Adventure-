@@ -16,8 +16,8 @@ export interface WaterLight {
   x: number;
   /** half its width on the water (px, Normal; Easy LIGHT.easyR times that) */
   r: number;
-  /** its picture: a leaf in the roof that folds open, or a firefly. Unset: a firefly where it moves, else a leaf */
-  from?: 'leaf' | 'firefly';
+  /** its picture: a leaf in the roof that folds open, or a firefly; 'roof': another piece draws what it comes from, only the shaft and the water are drawn here. Unset: a firefly where it moves, else a leaf */
+  from?: 'leaf' | 'firefly' | 'roof';
   /** how high over the water it hangs (px). Unset: LIGHT.leafUp or LIGHT.flyUp */
   up?: number;
   /** it moves: to this x and back, in `secs` a way (Easy a quarter longer), resting `wait` s at each end */
