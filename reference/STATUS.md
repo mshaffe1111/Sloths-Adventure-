@@ -54,6 +54,14 @@ has gone through it at phone size, start to finish, both shapes, AND Matt has se
   at storey 6) and 3b (trolley on the long road) yes. 5-8: brown posts, boughs in front ACCEPTED (aa5d4407f); the lip at 25181 in the flower's dark to look at. ENG-LIGHT dfcff00fe ACCEPTED but two: the broken pale ring round flags, 5-9's black lower third.
   THE SHARED HAND flips between 100 and 108 px up: DIRECT-58 cures it, then it is frozen for this release; no level is tuned to it before.
 - ENG-W6A session_01FhBbYKgYEvETc1MMjMgmgv started 6:51 AM: World 6's shared water, the pieces all three pitches want (briefs-1223/eng-w6a.txt), t-eng-w6a. 7:21: swim joined, gray costs one heart, built at 3a8d578fc (6-61: 0 lives lost, was 79; REPORTED; its lock and tests still running); on rings-then-up.
+- **LANE LOOK 2, 7:45 AM. RELEASE B's CLOCK, told to all: last hashes at ENG-W5JOIN 11:30 AM, J9's base about 12:10 PM, its whole suite through about 2:15 PM; the lead plays 5-5 to 5-9 and 2-8 on it meanwhile.**
+  Join tip cb15173cd: 6,000 lines of unlaid World 5 code out, 13 of Dot's unsaid lines out, main ba83039a1 in; suite running on a99f7d30b (reds so far speaker 7, w5Tempt 3 and 7, both cured). The moved tests bite (planted, red lines pasted).
+  HAND VERSION 1, FROZEN: b47e346656600fd81411c553405dba13cc192953 (t-direct-58). Any change comes to the lead.
+  SPEED (REL-51, 7:36; only pairwalk 3e81de299 or later counts now, middle / slowest twentieth against 4-3): 5-5 1.02/1.07, 5-6 0.79/0.71, 5-7 1.20/1.07, 5-8 1.10/1.14, 5-9 1.14/1.22, 5-4 1.35/1.28, all upright; sideways all under 1.13.
+  Single stops: backdrop strips unpacked on the main thread; cured on REL-51's branch (0 px differ), to be joined. DIRECT-58's 1.47 for 5-8 is being read again.
+  ENG-LIGHT fe0d0b5ba: 5-5 climbs out of the forest ACCEPTED; 5-9's forest must go one way only; 5-6 gets three stretches (forest, clearing, dusk), a brown trunk, cloth tints (till 11:00).
+  DIRECT-56 2b9e417a8: foreground ACCEPTED, chest of drawers ACCEPTED; needs ENG-W5D's limb cure (first job there), then 5-2's settee arm (x 8,808, live: a straight flick over the arm costs a heart).
+  DIRECT-58 c6fa9d191: flag added in the thirteen hops; child over 4 tries on Normal by version 1 = one step made whole (ruled). ENG-BOTS2 session_01FhBbYKV1CuNMchJiHNsqq3 woken for the leap skill's one line.
 
 ## Lanes (all on Opus 5.6; all running from 6:26 AM 12-23 but the resting ones)
 DIRECT-55 session_01FhBbYMTA8EL4Qp4ya7AH7K | DIRECT-56 session_01FhBbYKFw9T7FoCtTwYtyMt | DIRECT-57 session_01FhBbYNQ57hHgAAczi5PGfS | DIRECT-58 session_01FhBbYM5cpzCauXkxtV3aSX |
