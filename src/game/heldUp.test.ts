@@ -23,20 +23,20 @@ test('every hand-made level from 5-5 on, both settings: nothing skinny hangs on 
   }
 });
 
-test('planted: a bough on open air is RED; hung by silk, or grown to a bank, it is not', () => {
-  setDifficulty('normal');
-  const st = stage('5-5'), bank = st.platforms.find((p) => p.y + p.height >= st.config.levelHeight - 2 && p.height > 700)!, bough = floor({ style: 'branch', x: bank.x + 100, y: bank.y - 400 });
-  st.platforms.push(bough);
-  assert.deepEqual(say(st), [`a bough at ${bough.x}, ${bough.y}`]);
+test('planted: a bough on open air is RED; hung by silk, or grown to a bank, it is not. In World 5 the same row is drawn as a thick log, and may float', () => {
+  const bank = floor({ id: 990009, x: 600, y: 1000, width: 500, height: 1000 }), bough = floor({ style: 'branch', x: 700, y: 600 });
+  const on = (worldIndex: number) => say({ config: { id: 'toy', levelHeight: 2000, worldIndex }, platforms: [bank, bough] });
+  assert.deepEqual([on(6), on(5)], [['a bough at 700, 600'], []]);
   bough.hung = true;
-  assert.deepEqual(say(st), []);
+  assert.deepEqual(on(6), []);
   delete bough.hung;
   // (its end at the bank's left side, under the bank's top, with nothing of its own)
   Object.assign(bough, { x: bank.x - bough.width, y: bank.y + 60 });
-  assert.deepEqual(say(st), []);
+  assert.deepEqual(on(6), []);
 });
 
 test('planted: a flag with no floor under its foot is RED', () => {
+  setDifficulty('normal');
   const st = stage('5-5'), flag = st.checkpoints!.find((c) => !c.post)!;
   flag.y -= 40;
   assert.deepEqual(say(st), [`a flag at ${flag.x}, ${flag.y}`]);
