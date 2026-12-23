@@ -41,6 +41,8 @@ export const REACH = 52, WET = 22, DRY = 70;
 export const SHORT = 172, CLEAR = 192, STUMP = 300;
 /** the last bank, three high steps over the water (px) */
 export const TOP_BANK = 336;
+/** the first fruit hangs this far over the water: where his body is, half way over the gap, at a hop off that bank: his feet were 109 to 216 px up there in 60 plays (px) */
+export const FRUIT_ARC = 205;
 /** a petal floats this far over its floor (lay.ts PETAL_UP) */
 const PETAL = 34;
 const Y = (up: number): number => WATER - up;
@@ -132,11 +134,10 @@ export function build62(s: Setting, from = 1, to = 10): { layout: DirectLayout; 
     const a = root(66, 380, DRY, 'stroll'); petal(a[0] + 90, DRY); petal(a[0] + 300, DRY);
     // (three lines, one after another at a run: the jackfruit's, the gray's own on the second root, over by the mud; and "just walking" on beat 4's
     //  dry root, with him under it: from the place, so everybody hears it, and gone before the fruit's lesson)
-    // (from here every hop is another length, and each lands on less)
-    const c = root(82, 250, DRY + 0); petal(c[0] + 150, DRY);
+    const c = root(82, 250, DRY); petal(c[0] + 150, DRY);
     b.says!.push({ x: c[0] + 60, text: LINES_62.black, story: 'Dot', passX: c[0] + 1700 });
-    root(112, 180, 66); const e = root(136, 210, DRY); petal(e[0] + 120, DRY); root(96, 130, 66);
-    shut(118, 66); dress([{ n: 'cattails', x: a[1] + 40, b: WATER + 52, w: 104 }, { n: 'cattails', x: c[1] + 62, b: WATER + 60, w: 130, flip: true }, { n: 'cattails', x: e[0] - 74, b: WATER + 50, w: 112 }]);
+    // (two roots and a wide hop to the bank, no more: fifteen seconds of low hops in one color were too many, DIRECT-57's reading)
+    shut(118, 66); dress([{ n: 'cattails', x: a[1] + 40, b: WATER + 52, w: 104 }, { n: 'cattails', x: c[1] + 62, b: WATER + 60, w: 130, flip: true }]);
   }
 
   if (on(4)) {
@@ -154,17 +155,18 @@ export function build62(s: Setting, from = 1, to = 10): { layout: DirectLayout; 
   }
 
   if (on(5)) {
-    // FEED HIM, and the low road is his till the burp; or leave him hungry, and take the pale root over it, twice beneath a stump
+    // FEED HIM: this one hangs in the very arc of the hop on to the first root, so everybody feeds him once (the lead, 12-23), sees him eat, and has the low road
+    // till the burp. The pale root over it, twice beneath a stump, is there for who will not, or is slow. The next fruits are a choice
     beat('5 feed him');
-    const f = bank(300, 66); flag(f[0] + 90, 66);
+    const f = bank(300, 66); flag(f[0] + 90, 66); petal(f[0] + 200, 66);
     open(); marks.fruit.push(x + gap(82) / 2);
     b.says!.push({ x: f[1] - 150, text: LINES_62.fruit, teach: true, unless: V_MOMENTS.eats, passX: f[1] + 260 });
     const over = x + 150, low = root(82, 560, WET, 'low', true);
     for (const dx of [130, 330]) petal(low[0] + dx, WET);
-    root(82, 260, WET); petal(x - 130, WET); root(82, 230, 30); root(82, 130, DRY, undefined, easy);
+    root(82, 260, WET); petal(x - 130, WET); root(96, 220, 26, undefined, true); petal(x - 110, 26); root(82, 230, 30, undefined, true); petal(x - 115, 30); root(82, 130, DRY, undefined, true);
     // (the high road, laid over the low one)
-    const keep = x; x = over; claw(0, 1110, kind, { from: 'right', stumps: [[150, 270], [770, 850]], trunk: [550, 730], name: 'high', bare: true }); petal(over + 410, kind); petal(over + 960, kind); x = keep;
-    gray!.v = { fruit: [{ x: marks.fruit[0], up: 62 }], eat: 6 };
+    const keep = x; x = over; claw(0, 1420, kind, { from: 'right', stumps: [[150, 270], [820, 900], [1060, 1150]], trunk: [550, 780], name: 'high', bare: true }); petal(over + 410, kind); petal(over + 980, kind); petal(over + 1270, kind); x = keep;
+    gray!.v = { fruit: [{ x: marks.fruit[0], up: FRUIT_ARC, bump: true }], eat: 6 };
     shut(82, 66);
   }
 
@@ -182,10 +184,12 @@ export function build62(s: Setting, from = 1, to = 10): { layout: DirectLayout; 
 
   if (on(7)) {
     beat('7 over, round, under');
-    const f = bank(280, 90); flag(f[0] + 210, 90); petal(f[0] + 60, 90);
+    const f = bank(280, 90); flag(f[0] + 210, 90); petal(f[0] + 60, 90); petal(f[0] + 140, 90, 90);
     open();
     const over = claw(70, 350, SHORT, { from: 'left', name: 'over' }); petal(over[0] + 70, SHORT); petal(over[0] + 200, SHORT);
-    claw(90, 500, kind, { trunk: [120, 270], stumps: [[360, 430]], knob: true, name: 'round' });
+    // (this one has a row of petals all along under it: nobody else's has, and it says creep)
+    const ring = claw(90, 720, kind, { trunk: [120, 300], stumps: [[540, 650]], knob: true, name: 'round', bare: true });
+    [130, 260, 390, 520, 650].forEach((dx, i) => petal(ring[0] + dx, kind - 124, i % 2 ? 58 : 42));
     const x0 = x + 80, under = claw(80, 780, SHORT, { trunk: [120, 300], stumps: [[336, 416], [640, 720]], knob: true, name: 'under', bare: true });
     // (a wide gap between the trees to come up in: go on beneath, or up and wait him out? And the knob is no place to be when it rings)
     // (under it the hungry road, the brave way: wet roots one step ahead of the rings, to a heart with a ring of petals over it, on the mud: five, the game's own most on one screen is six)
@@ -205,12 +209,13 @@ export function build62(s: Setting, from = 1, to = 10): { layout: DirectLayout; 
     const f = bank(330, 66); flag(f[0] + 60, 66); petal(f[0] + 292, 66);
     b.says!.push({ x: f[0] + 80, text: LINES_62.cross, story: 'Dot', passX: f[1] + 120 });
     open(); const c0 = x;
-    const a = root(82, 220, 20); petal(a[0] + 110, 20); root(96, 210, 26);
+    const a = root(82, 220, 20); petal(a[0] + 110, 20); root(96, 210, 26); 
     const m = root(88, 240, 20); const d = root(82, 170, DRY); flag(d[0] + 90, DRY);
-    const c = claw(50, 760, kind, { trunk: [120, 270], stumps: [[390, 470], [590, 714]], knob: true, name: 'cross' });
-    petal(c[0] + 60, kind);
+    // (a short one, a single tree on it, and he is cross all the way under it: here the rings always come while he hangs)
+    const c = claw(50, 420, kind, { trunk: [90, 340], knob: true, name: 'cross' });
+    petal(c[0] + 50, kind);
     const z = root(70, 230, 24); petal(z[1] - 30, 24);
-    gray!.v = { cross: [c0, c[0] + 200], mud: [{ x0: m[1] - 80, x1: m[1] }] };
+    gray!.v = { cross: [c0, c[1]], mud: [{ x0: m[1] - 80, x1: m[1] }] };
     // (a landing stage stood here once: posts two by two, one broken board still slung between a pair. Steep and thin, so nobody takes it for a step)
     shut(88, 66);
     const post = (px: number, w: number, down: number, flip = false) => ({ n: 'mooring-post' as const, x: px, b: WATER + down, w, ...(flip ? { flip: true } : {}) });
@@ -233,13 +238,13 @@ export function build62(s: Setting, from = 1, to = 10): { layout: DirectLayout; 
     const two = claw(76, 580, SHORT, { trunk: [190, 380], stumps: [[430, 580]], name: 'crux2' });
     petal(two[0] + 130, SHORT);
     // (each wet root begins under the end he drops from; from the first to the next root is a small gap: a hold missed is a step back, not the water)
-    const z = root(-80, 210, WET, 'wet', true); petal(z[0] + 112, WET);
+    const z = root(-80, 210, WET, 'wet', true);
     const both = claw(20, 430, kind, { trunk: [0, 170], stumps: [[200, 430]], name: 'both', bare: true });
     const out = root(-80, 210, WET, 'out', true); petal(out[0] + 150, WET);
     const lip = x + gap(80);
     // (hungry, he is cross from the second root on: two in a row. Fed, he is gone for its tree and back, cross, for the end: when to spend it is the whole question.
-    //  On Normal he goes to wait with the fruit only once Pokey is on the last wet root: theV.ts has him leave 900 px before, and all this would have no spear in it)
-    gray!.v = { ...(on(10) ? { gives: { x: lip + 45, floor: Y(66), ...(easy ? {} : { ahead: lip + 45 - out[1] + 45 }) } } : {}), cross: [two[0] + 190, out[1]], fruit: [{ x: marks.fruit.at(-1)!, up: SHORT + 42 }, ...(easy ? [{ x: f[1] + 45, up: 116 }] : [])], eat: easy ? 7 : 4 }; // (Easy: a second fruit, by the flag's own lip)
+    //  On Normal he goes to wait with the fruit only as Pokey comes to the last drop: theV.ts has him leave 900 px before, and all this would have no spear in it)
+    gray!.v = { ...(on(10) ? { gives: { x: lip + 45, floor: Y(66), near: 180, ...(easy ? {} : { ahead: 330 }) } } : {}), cross: [two[0] + 190, out[1]], fruit: [{ x: marks.fruit.at(-1)!, up: SHORT + 42 }, ...(easy ? [{ x: f[1] + 45, up: 116 }] : [])], eat: easy ? 7 : 4 }; // (Easy: a second fruit, by the flag's own lip)
     shut(80, 66);
   }
 
