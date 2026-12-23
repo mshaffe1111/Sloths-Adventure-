@@ -54,7 +54,9 @@ export function basketBotStep(bot: unknown): { pad: Pad; wait?: true } | null {
   const all = b.sim.platforms, run = (): Pad => {
     if (p.grounded) return !floorUnder(all, p.x + 22, p.y, 60) || curb(all, p) ? { right: true, jump: true, press: true } : right;
     const to = all.filter((q) => q.type === 'solid' && !q.broken && !q.bed && q.x + q.width > p.x + 8 && q.x < p.x + 300 && q.y > p.y - 190 && q.y < p.y + 200).sort((q, k) => q.x - k.x)[0];
-    return { right: true, jump: true, press: !!to && p.vy > 0 && p.y > to.y - 12 && p.x < to.x - 4 };
+    // (on a long run the thumb is off at the top of the hop: held, his leaf opens and carries him past a small root. Falling short of the next one: a second jump)
+    const again = !!to && p.vy > 0 && p.y > to.y - 12 && p.x < to.x - 4;
+    return { right: true, jump: !row.row.dash || p.vy < 0 || again, press: again };
   };
   if (row.row.sweep) {
     const s = row.row.sweep, at = row.row.otters.map((o) => o.x), easy = (piece as unknown as { easy: boolean }).easy;
@@ -94,7 +96,7 @@ export function basketBotStep(bot: unknown): { pad: Pad; wait?: true } | null {
     // (beside the floor over the line: straight up, a second jump at the top of the first, and over its edge)
     const lid = w.queue?.eats ? b.sim.platforms.find((f) => f.type === 'solid' && f.x > w.queue!.x0 && f.x > p.x - 10 && f.x < p.x + 90 && w.queue!.floor - f.y >= OVERLINE.top[0] && w.queue!.floor - f.y <= OVERLINE.top[1]) : undefined;
     if (lid && !p.grounded && p.y > lid.y - 6) return { pad: { jump: true, press: p.vy > -60 && p.vy < 200 } };
-    if (!p.grounded) return p.x > w.x0 - 60 ? { pad: over(p.x - 40) ? right : run() } : null;
+    if (!p.grounded) return p.x > w.x0 - 60 ? { pad: (over(p.x - 40)?.x ?? 1e9) - p.x < 230 && (p.vy > 0 || floorUnder(all, p.x + 50, p.y, 260)) ? right : run() } : null;
     // (never back for the one he left behind him at a lip: DIRECT-65's surprise, a hop with no basket after it)
     const near = mine.filter((q) => Math.abs(q.y - p.y) < 90 && (q.x === q.home.x || q.x > p.x - 60)).sort((q, k) => Math.abs(q.x - p.x) - Math.abs(k.x - p.x))[0];
     if (p.x < w.x0) { // (before the stretch: into the first one)
@@ -102,7 +104,7 @@ export function basketBotStep(bot: unknown): { pad: Pad; wait?: true } | null {
       if (curb(b.sim.platforms, p) && p.x < first.x) return { pad: { right: true, jump: true, press: true } };
       return p.x < first.x - 6 ? { pad: right } : { pad: p.x > first.x + 6 ? left : right };
     }
-    if (near && !near.left && near.x > p.x - 200 && Math.abs(near.x - p.x) < 420) return { pad: near.x > p.x ? right : left };
+    if (near && !near.left && near.x > p.x - 200 && Math.abs(near.x - p.x) < 420) return { pad: near.x > p.x ? (p.x > w.x0 ? run() : right) : left };
     return { pad: p.x > w.x0 ? run() : right };
   }
   // (on a line that is eaten at its far end: to just short of the floor over it, and there up, early in a free time, onto it)
@@ -121,6 +123,6 @@ export function basketBotStep(bot: unknown): { pad: Pad; wait?: true } | null {
   // (the lip: out, over and in again takes this long; he goes only in the first of a free time, so he has all of it)
   const next = over(end.x + 6), back = !!wayUp(b.sim.platforms, p, next), takes = ((next?.x ?? w.x1) - p.x) / RUN + 0.35;
   // (put back at a lip: nobody looks until he has moved, so now is the time)
-  if (Number.isNaN(row.clock) || (row.since >= 0 && row.t.free - row.since > takes)) return { pad: { [back ? 'left' : 'right']: true, jump: true, press: true } };
+  if (Number.isNaN(row.clock) || (row.since >= 0 && row.t.free + (row.dashes?.some((q) => Math.abs(q.from.x - end.x) < 14) ? row.t.ears + row.t.grace - 0.05 : 0) - row.since > takes)) return { pad: { [back ? 'left' : 'right']: true, jump: true, press: true } };
   return { pad: {}, wait: true };
 }

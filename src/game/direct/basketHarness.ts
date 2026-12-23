@@ -136,4 +136,19 @@ export function tricksToyLayout(setting: Setting): DirectLayout {
     ],
   };
 }
-export const LUNCH_TOYS: Array<readonly [string, (s: Setting) => DirectLayout]> = [[LUNCH_TOY, lunchToyLayout], [QUEUE_TOY, queueToyLayout], [CRUX_TOY, cruxToyLayout], [TRICKS_TOY, tricksToyLayout]];
+export const LUNCH_TOYS: Array<readonly [string, (s: Setting) => DirectLayout]> = [[LUNCH_TOY, lunchToyLayout], [QUEUE_TOY, queueToyLayout], [CRUX_TOY, cruxToyLayout], [TRICKS_TOY, tricksToyLayout], ['6-87', (s) => dashToyLayout(s)]];
+
+/** 6-87 'dash': THE LONG RUN: a basket, a lip, two small roots over gray, and the next basket 680 px on (Easy: one more on the middle root) */
+export const DASH_TOY = '6-87';
+export const DASH_AT = { lip: 1000, next: 1680, first: 760, mid: 1360 } as const;
+export function dashToyLayout(setting: Setting): DirectLayout {
+  const D = DASH_AT, tops = [[1100, 1200, 0], [1304, 1420, 0]] as const;
+  return {
+    width: 2900, height: 1400, spawn: { x: 170, floor: LAND }, exit: { x: 2600, floor: LAND },
+    beats: [{
+      name: 'the long run', x0: 0, x1: 2900, floors: [{ x0: 0, x1: D.lip, y: LAND }, ...tops.map(([x0, x1, up]) => ({ x0, x1, y: LAND - up })), { x0: 1520, x1: 2900, y: LAND }], flags: [{ x: 420, floor: LAND }],
+      water: [{ kind: 'gray', x0: D.lip, x1: 1520, y: LAND + 84, bed: BED }],
+      lunch: [{ x0: D.first + 40, x1: 2200, floor: LAND, ...(setting === 'easy' ? {} : { free: 2.2 }), dash: true, at: [D.first, ...(setting === 'easy' ? [D.mid] : []), D.next], otters: [{ x: 900 }, { x: 1150 }, { x: 1540 }, { x: 1900 }, { x: 2050 }] }],
+    }],
+  };
+}
