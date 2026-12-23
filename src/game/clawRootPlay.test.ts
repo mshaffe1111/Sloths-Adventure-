@@ -8,8 +8,8 @@ import { layDirect, type DirectLayout } from './direct/lay.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { validateStage } from './levelCheck.ts';
 import { setDifficulty } from './difficulty.ts';
-import { CLAW_ROOT_TOY, clawRow, clawRootToyLayout } from './direct/clawRootHarness.ts';
-import { CLAW } from './clawRoot.ts';
+import { CLAW_ROOT_TOY, CLAW_ROOT_WORDS, clawRow, clawRootToyLayout } from './direct/clawRootHarness.ts';
+import { CLAW, clawSpan } from './clawRoot.ts';
 import { HANG_DROP } from './rope.ts';
 
 function onToy<T>(fn: () => T): T {
@@ -42,13 +42,13 @@ test('1. ROLL UNDER and UP: past a stump no jump clears, back on top at the same
   assert.ok(hold(r, { down: true }, () => hangs(r) && r.p.y === T.a.y + 38 + HANG_DROP, 40) > 0, `${s} ${k}: under`);
   assert.equal(Math.round(r.p.x), T.a.x0 + 120);
   assert.equal(hold(r, { down: true }, () => !hangs(r), 120), -1, 'the thumb that brought him never drops him');
-  assert.ok(hold(r, { right: true }, () => r.p.x > T.stumpA[1] + 40) > 0, 'past the stump');
+  assert.ok(hold(r, { right: true }, () => r.p.x > T.treeA[1] + 40) > 0, 'past the stump');
   r.frame({}); const x = r.p.x; flickUp(r);
   assert.ok(hold(r, {}, () => r.p.grounded, 40) > 0, 'on top');
   assert.equal(r.p.x, x); assert.equal(Math.round(r.p.y), T.a.y);
 }));
 test('a flick up under a stump leaves him hanging: he never comes up inside it', () => each((_s, _k, T, r) => {
-  r.stand(T.a.x0 + 120, T.a.y); hold(r, { down: true }, () => hangs(r), 40); hold(r, { right: true }, () => r.p.x > T.stumpA[0] + 40);
+  r.stand(T.a.x0 + 120, T.a.y); hold(r, { down: true }, () => hangs(r), 40); hold(r, { right: true }, () => r.p.x > T.treeA[0] + 40);
   flickUp(r); for (let i = 0; i < 30; i++) r.frame({}); assert.ok(hangs(r));
 }));
 test('2. ROUND: under the stumps and up round the end, one thumb held, no stop in it', () => each((s, k, T, r) => {
@@ -72,12 +72,12 @@ test('3. THE CATCH: out of a glide he takes the root by its end, his leaf shut; 
   for (const no of [{ down: true }, { left: true, jump: true }] as Pad[]) assert.equal(glideToC(new RealPlay(CLAW_ROOT_TOY, 1), T, no), false, `${s} ${k}: never against his wish`);
 }));
 test('4. UNDER TO UNDER: a fresh slide down lets go, the thumb lifted: the same root never takes him back, the one below does', () => each((s, k, T, r) => {
-  glideToC(r, T, { right: true, jump: true }); hold(r, { right: true }, () => r.p.x >= T.c.x1 - 1, 200); r.frame({});
+  glideToC(r, T, { right: true, jump: true }); hold(r, { right: true }, () => r.p.x >= clawSpan({ ...T.c, id: 0, thick: 38 })[1] - 1, 200); r.frame({});
   let back = false; r.frame({ down: true });
   assert.ok(!hangs(r), 'let go');
   assert.ok(hold(r, { right: true }, () => { if (hangs(r) && r.p.y < T.d.y + 100) back = true; return hangs(r); }, 60) >= 0, `${s} ${k}: the next one`);
   assert.equal(back, false); assert.equal(Math.round(r.p.y), T.d.y + 38 + HANG_DROP);
-  hold(r, { right: true }, () => r.p.x > T.stumpD[1] + 40, 200); r.frame({}); flickUp(r);
+  hold(r, { right: true }, () => r.p.x > T.treeD[1] + 40, 200); r.frame({}); flickUp(r);
   assert.ok(hold(r, {}, () => r.p.grounded, 40) > 0, 'up on D');
 }));
 test('let go of on purpose in mid-root, thumb lifted at once: he falls, the same root does not take him back', () => each((_s, _k, T, r) => {
@@ -126,4 +126,27 @@ test('is he hanging still: seconds of it, 0 while he creeps, unset on top, going
   assert.ok(Math.abs(r.p.clawStill! - 1) < 0.1, `${r.p.clawStill}`);
   r.frame({ right: true }); r.frame({ right: true }); assert.equal(r.p.clawStill, 0);
   r.frame({}); r.frame({ down: true }); assert.equal(r.p.clawStill, undefined);
+}));
+test('nobody gets inside a tree that stands on a root: at it from either side, on top and in the air, the kinder landings of Easy too', () => each((s, k, T, r) => {
+  const walls = [T.treeA, T.treeB, [T.trunkC.x0, T.trunkC.x1] as const, T.treeD], ys = [T.a.y, T.b.y, T.c.y, T.d.y];
+  walls.forEach(([x0, x1], i) => {
+    for (const [from, dir] of [[x0 - 40, 1], [x1 + 40, -1]] as const) for (const up of [-60, -10, 0, 14, 40]) for (const vx of [0, 280]) {
+      Object.assign(r.p, { x: from, y: ys[i] + up, vx: dir * vx, vy: 100, grounded: false, hanging: false, swim: undefined });
+      for (let f = 0; f < 20; f++) { r.frame(dir > 0 ? { right: true } : { left: true }); assert.ok(r.p.y > ys[i] + 38 || r.p.x <= x0 - 15 || r.p.x >= x1 + 15, `${s} ${k}: inside tree ${i} at x ${Math.round(r.p.x)}, from ${from}, ${up} px up, ${vx} px/s`); }
+    }
+  });
+}));
+test("Dot's line about a move goes the moment he has done it, hanging or not, and is never said once he has", () => onToy(() => {
+  setDifficulty('normal'); const T = clawRow('normal').clear, r = new RealPlay(CLAW_ROOT_TOY, 1), said: Array<[string, boolean]> = [];
+  const cb = (r.e as unknown as { callbacks: { onGuide?: (t: string, s: number, gone?: boolean, ...o: unknown[]) => void } }).callbacks, was = cb.onGuide;
+  cb.onGuide = (t, s, gone, ...o) => { said.push([t, !!gone]); was?.(t, s, gone, ...o); };
+  const gone = (t: string) => said.some(([q, g]) => q === t && g), up = (t: string) => said.some(([q, g]) => q === t && !g);
+  // the catch: said on the cliff, gone while he still hangs
+  r.stand(T.step + 40, T.c.y + 80); hold(r, { right: true }, () => up(CLAW_ROOT_WORDS.catch), 90);
+  assert.ok(up(CLAW_ROOT_WORDS.catch) && !gone(CLAW_ROOT_WORDS.catch), 'said, and up');
+  assert.ok(glideToC(r, T, { right: true, jump: true })); assert.ok(gone(CLAW_ROOT_WORDS.catch) && hangs(r), 'gone as he hangs');
+  // rolled under before its line was ever said: it never is
+  const q = new RealPlay(CLAW_ROOT_TOY, 1), heard: string[] = [], c2 = (q.e as unknown as { callbacks: { onGuide?: (t: string, ...o: unknown[]) => void } }).callbacks; c2.onGuide = (t) => { heard.push(t); };
+  Object.assign(q.p, { x: 200 }); const hint = (q.e as unknown as { proto: { hints: Array<{ text: string; done?: boolean }> } }).proto.hints.find((h) => h.text === CLAW_ROOT_WORDS.under)!;
+  assert.ok(!hint.done); q.stand(T.b.x0 + 80, T.b.y); hold(q, { down: true }, () => q.p.clawStill !== undefined, 60); assert.ok(hint.done);
 }));
