@@ -1,6 +1,6 @@
 /**
- * heavyHall — WHOEVER WAKES COMES ALONG, and he is heavy (7-5's first idea as a toy; SCOUT-W7's plan, the lead's order of 12-23). A cracked tile holds 1.1 s from the first foot
- * on it, Pokey's or a sentry's: who hops over it leaves the whole time to his friends. Gone, it lets whoever stands on it down into soft sand, and he walks out by the ramp on its left
+ * heavyHall — WHOEVER WAKES COMES ALONG, and he is heavy (7-5's first idea as a toy; SCOUT-W7's plan, the lead's order of 12-23, and his ONE AT A TIME). A cracked tile Pokey treads
+ * on goes 1.1 s later, as everywhere in World 7. It bears ONE stone man walking over it, and settles behind him; under TWO it goes at once. Gone, it lets whoever stands on it down into soft sand, and he walks out by the ramp on its left
  * and comes along again. A plate wants two of them; the door is a face, and it opens one eye for each. Pokey alone is too light. The rule alone, plain and pure: pieces/sentryPiece.ts
  * runs it beside the sentries, heavyHallArt.ts draws it, direct/lay.ts Beat.heavy lays it. It names no stage and no x.
  */
@@ -10,9 +10,11 @@ import type { Platform } from './types.ts';
 export const HEAVY = {
   /** a tile holds so long from the first foot (s: World 7's one number), and is whole again so long after the last one is out of its hole (s) */
   holds: 1.1, whole: 2.5,
+  /** two of them on it: so soon it goes (s); whole again so soon when one of them stands at its edge waiting (s) */
+  two: 0.2, waited: 1,
   /** half the width of his feet (px); Pokey's middle has to be over it: a hop off its very edge, a toe on it, is a hop (seen in a play by touch); a tile is so thick; the sand is this deep under the floor */
   foot: 14, hero: 0, thick: 26, deep: 90,
-  /** spare on a tile for the last heel of two, if their own feet started it (s) */
+  /** spare on a tile for his heel, one of them alone (s) */
   spare: 0.12,
   /** the plate's dents, from its left end (px); the door's width and height; so far past it he stops and looks back */
   dents: [34, 80], door: { wide: 40, high: 420 }, past: 70,
@@ -23,21 +25,22 @@ export interface HeavyRow {
   plate: { x0: number; x1: number; floor: number };
   /** the face's left side (px) */
   door: number;
-  /** what is said: at the first moss; when two have gone down; when he stands at one open eye again */
-  words?: { moss: string; keep: string; two: string };
+  /** what is said: at the first moss; when he has stood at the door three seconds with too few */
+  words?: { moss: string; two: string };
 }
 export interface HeavyLaid extends HeavyRow { /** the tiles' platforms, and the door's */ ids: number[]; doorId: number }
-export type HeavyWhat = 'cracks' | 'breaks' | 'whole' | 'one eye' | 'both' | 'opens' | 'through';
-export interface Tile { x0: number; x1: number; floor: number; plat: Platform; /** since the first foot (s; NaN: nobody yet) */ t: number; gone: boolean; since: number }
+export type HeavyWhat = 'cracks' | 'settles' | 'breaks' | 'whole' | 'one eye' | 'both' | 'opens' | 'through';
+export interface Tile { x0: number; x1: number; floor: number; plat: Platform; /** since the first foot (s; NaN: nobody yet) */ t: number; gone: boolean; since: number; /** it was Pokey's foot: it goes, whoever is on it; two of them on it now (s) */ his: boolean; two: number }
 
 export class HeavyHall {
   readonly tiles: Tile[];
   readonly door: Platform;
   /** the two eyes, 0 shut to 1 open; the mouth */
   readonly eyes = [0, 0]; mouth = 0; count = 0; open = false; through = false;
-  private both = 0;
+  /** since the first of them stepped on the plate (s): the face takes its breath from then on */
+  private first = 0;
   constructor(readonly row: HeavyLaid, platforms: readonly Platform[], readonly breath: number) {
-    this.tiles = row.cracks.map((c, i) => { const plat = platforms.find((p) => p.id === row.ids[i])!; plat.broken = false; return { ...c, plat, t: NaN, gone: false, since: 0 }; });
+    this.tiles = row.cracks.map((c, i) => { const plat = platforms.find((p) => p.id === row.ids[i])!; plat.broken = false; return { ...c, plat, t: NaN, gone: false, since: 0, his: false, two: 0 }; });
     this.door = platforms.find((p) => p.id === row.doorId)!; this.door.broken = false;
   }
   /** he and they, one step; `him.down`: his feet are on something */
@@ -46,34 +49,39 @@ export class HeavyHall {
     for (const [i, c] of this.tiles.entries()) {
       const on = (x: number, y: number, half: number) => Math.abs(y - c.floor) < 5 && x + half > c.x0 && x - half < c.x1;
       if (!c.gone) {
-        const foot = (him.down && on(him.x, him.y, HEAVY.hero)) || men.men.some((m) => m.pit === undefined && on(m.x, m.y, HEAVY.foot));
-        if (Number.isNaN(c.t)) { if (foot) { c.t = 0; out.push({ what: 'cracks', at: i }); } } else c.t += dt;
-        if (c.t >= HEAVY.holds) { c.gone = true; c.since = 0; c.plat.broken = true; out.push({ what: 'breaks', at: i }); men.men.forEach((m, k) => { if (Math.abs(m.y - c.floor) < 5 && m.x > c.x0 && m.x < c.x1) men.sink(k, { x0: c.x0, floor: c.floor, deep: HEAVY.deep }); }); }
+        const his = him.down && on(him.x, him.y, HEAVY.hero), theirs = men.men.filter((m) => m.pit === undefined && on(m.x, m.y, HEAVY.foot)).length;
+        if (his && !c.his) { c.his = true; c.t = Number.isNaN(c.t) ? NaN : 0; }
+        if (Number.isNaN(c.t)) { if (his || theirs) { c.t = 0; out.push({ what: 'cracks', at: i }); } } else c.t += dt;
+        c.two = theirs > 1 ? c.two + dt : 0;
+        // (one of them alone is over it, and it settles behind him; and it bears them all while they are waited for at the door)
+        if (!c.his && c.t > 0 && !theirs) { c.t = NaN; out.push({ what: 'settles', at: i }); }
+        if (((c.his && c.t >= HEAVY.holds) || c.two >= HEAVY.two) && !men.haste) { c.gone = true; c.since = 0; c.plat.broken = true; out.push({ what: 'breaks', at: i }); men.men.forEach((m, k) => { if (Math.abs(m.y - c.floor) < 5 && m.x > c.x0 && m.x < c.x1) men.sink(k, { x0: c.x0, floor: c.floor, deep: HEAVY.deep }); }); }
       } else {
         const down = (x: number, y: number) => x > c.x0 - 6 && x < c.x1 + 6 && y > c.floor + 5;
         c.since = down(him.x, him.y) || men.men.some((m) => m.pit?.x0 === c.x0) ? 0 : c.since + dt;
-        if (c.since >= HEAVY.whole) { c.gone = false; c.t = NaN; c.plat.broken = false; out.push({ what: 'whole', at: i }); }
+        const waits = men.men.some((m) => m.phase === 'awake' && Math.abs(m.y - c.floor) < 5 && m.x > c.x0 - 44 && m.x < c.x1 + 44);
+        if (c.since >= (men.haste ? 0.1 : waits ? HEAVY.waited : HEAVY.whole)) { c.gone = false; c.t = NaN; c.his = false; c.two = 0; c.plat.broken = false; out.push({ what: 'whole', at: i }); }
       }
     }
     const n = men.men.filter((m) => m.stands).length;
     if (n !== this.count) { if (n > this.count) out.push({ what: n > 1 ? 'both' : 'one eye', at: n }); this.count = n; }
-    this.both = n > 1 ? this.both + dt : 0;
-    if (!this.open && this.both >= this.breath) { this.open = true; this.door.broken = true; out.push({ what: 'opens', at: 0 }); }
+    this.first = n > 0 ? this.first + dt : 0;
+    if (!this.open && n > 1 && this.first >= this.breath) { this.open = true; this.door.broken = true; out.push({ what: 'opens', at: 0 }); }
     for (const e of [0, 1]) this.eyes[e] += ((this.open || n > e ? 1 : 0) - this.eyes[e]) * Math.min(1, dt * 7);
     this.mouth += ((this.open ? 1 : 0) - this.mouth) * Math.min(1, dt * 6);
     if (this.open && !this.through && him.down && him.x > this.row.door + HEAVY.past) { this.through = true; out.push({ what: 'through', at: 0 }); }
     return out;
   }
 }
-/** how long two of them need over a tile, from the first one's toe to the last one's heel (s) */
-export const heavyOver = (wide: number, two = 1): number => (wide + 2 * HEAVY.foot + two * SENTRY.gap) / SENTRY.walk;
+/** how long one of them needs over a tile, from his toe to his heel (s) */
+export const heavyOver = (wide: number): number => (wide + 2 * HEAVY.foot) / SENTRY.walk;
 
 /** what is wrong with one, in words */
 export function heavyFaults(h: HeavyRow, floors: ReadonlyArray<{ x0: number; x1: number; y: number }>, comes: readonly number[]): string[] {
   const bad: string[] = [], on = (x: number, y: number) => floors.some((q) => Math.abs(q.y - y) < 1 && q.x0 <= x && q.x1 >= x), C = [...h.cracks].sort((a, b) => a.x0 - b.x0);
   C.forEach((c, i) => {
     const name = `the cracked tile at x ${c.x0}`;
-    if (heavyOver(c.x1 - c.x0) > HEAVY.holds - HEAVY.spare) bad.push(`${name}: ${c.x1 - c.x0} px wide: two of them need ${heavyOver(c.x1 - c.x0).toFixed(2)} s over it, and it holds ${HEAVY.holds}`);
+    if (heavyOver(c.x1 - c.x0) > HEAVY.holds - HEAVY.spare) bad.push(`${name}: ${c.x1 - c.x0} px wide: one of them needs ${heavyOver(c.x1 - c.x0).toFixed(2)} s over it, and it holds ${HEAVY.holds}`);
     if (on((c.x0 + c.x1) / 2, c.floor)) bad.push(`${name}: there is a floor in its place`);
     if (!on(c.x0 + 10, c.floor + HEAVY.deep) || !on(c.x1 - 10, c.floor + HEAVY.deep)) bad.push(`${name}: no sand ${HEAVY.deep} px under it`);
     if (!on(c.x0 - 90, c.floor) || !on(c.x1 + 90, c.floor)) bad.push(`${name}: under 90 px of floor beside it: he has to stand past it, and they before it`);
