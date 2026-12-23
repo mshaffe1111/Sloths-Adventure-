@@ -24,3 +24,11 @@ All six rooms and the slope done on the built page by my own script, real keys, 
 - `rooms.json`, `rooms.png` and `rooms.txt` are the new ones. Vines for the new 5: [424, 480, 240], [376, 240, -80], [-24, 480, 0].
 
 Their mend to my rooms is right and my mistake: "Pokey gets everywhere" was not true when a stone lay at a vine's end.
+
+## Easy (headless, ENG-W6HERD's hands, with the new rooms; seconds, right way at once; before the 5:08 rulings)
+| room | 1 | 2 | 3 | 4 | 5 | 6 | all |
+|---|---|---|---|---|---|---|---|
+| Normal, a sure hand / a child's | 20 / 21 | 23 / 25 | 29 / 31 | 21 / 23 | 35 / 37 | 36 / 38 | 164 / 175 |
+| Easy, a sure hand / a child's | 20 / 22 | 25 / 26 | 31 / 33 | 23 / 24 | 37 / 40 | 38 / 40 | 174 / 185 |
+All 8 of 8, and twelve pushes at random 6 of 6, both settings.
+**What I see in it: nothing in 7-7's Easy is easier.** The same rooms, the same number of wrong pushes, only longer breaths. The one kindness was the laugh at once, and since 5:08 PM that is one breath too. **My proposal, the same as 7-3's waving animal, one rule for the three levels where he has to think:** after two wrong tries in the same place (Easy: after one) the right one stirs. 7-3: the right animal waves (built). **7-7: the stone that is next opens one eye and looks toward its edge.** 7-9: the piece that is next lifts one finger. No word, no arrow.

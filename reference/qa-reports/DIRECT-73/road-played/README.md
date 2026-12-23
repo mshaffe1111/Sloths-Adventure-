@@ -14,3 +14,12 @@ Worst first:
 3. **From the fourth chair of the first flight a strong hop goes through the sill,** past the fifth. No harm, the fifth is never a question.
 4. Sounds are stand-ins (theirs, said by them): the sigh is a whoosh. For Matt the sigh has to be a sigh, it is the joke.
 After a wrong one he was back at the question in a few seconds each time. The two rules ENG-W6LIGHTS added (0.35 s of standing before the sigh; the other one not between him and the right one) are good.
+
+## Easy (played 5:10 PM, branch tip c95f225 with the petals and the sigh; my script)
+| | Easy, upright, all right | Easy, sideways, 3 wrong on purpose | Normal, upright, all right |
+|---|---|---|---|
+| all of it | 2:32 | 2:36 | 2:32 |
+| first carving | 28 s, 0 chips | 29 s, 0 chips | 43 s, 5 chips, out twice |
+| second carving | 56 s, 0 chips | 36 s, 0 chips | 46 s, 1 chip |
+| the ten | 31 s | 51 s | 28 s |
+**Easy is right:** as long as Normal, and nothing in it hurt my hand once. A wrong one costs a little more time (the breath is longer), never more than a flight.

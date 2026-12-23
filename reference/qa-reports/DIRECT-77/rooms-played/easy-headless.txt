@@ -1,0 +1,12 @@
+normal room 1 | sure 8/8 20 s | ordinary 8/8 20 s | child 8/8 21 s | at random 12: 6/6
+normal room 2 | sure 8/8 23 s | ordinary 8/8 24 s | child 8/8 25 s | at random 12: 6/6
+normal room 3 | sure 8/8 29 s | ordinary 8/8 30 s | child 8/8 31 s | at random 12: 6/6
+normal room 4 | sure 8/8 21 s | ordinary 8/8 22 s | child 8/8 23 s | at random 12: 6/6
+normal room 5 | sure 8/8 35 s | ordinary 8/8 36 s | child 8/8 37 s | at random 12: 6/6
+normal room 6 | sure 8/8 36 s | ordinary 8/8 37 s | child 8/8 38 s | at random 12: 6/6
+easy room 1 | sure 8/8 20 s | ordinary 8/8 21 s | child 8/8 22 s | at random 12: 6/6
+easy room 2 | sure 8/8 25 s | ordinary 8/8 25 s | child 8/8 26 s | at random 12: 6/6
+easy room 3 | sure 8/8 31 s | ordinary 8/8 32 s | child 8/8 33 s | at random 12: 6/6
+easy room 4 | sure 8/8 23 s | ordinary 8/8 24 s | child 8/8 24 s | at random 12: 6/6
+easy room 5 | sure 8/8 37 s | ordinary 8/8 38 s | child 8/8 40 s | at random 12: 6/6
+easy room 6 | sure 8/8 38 s | ordinary 8/8 39 s | child 8/8 40 s | at random 12: 6/6

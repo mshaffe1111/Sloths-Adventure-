@@ -27,6 +27,7 @@ const cross = async (x) => { await near(x); await set(null); console.log(at(), '
     const w = want.find((q) => !dark(g.x + (q === 'right' ? 1 : q === 'left' ? -1 : 0), g.y + (q === 'up' ? -1 : q === 'down' ? 1 : 0))); if (!w) continue; await flick(w); await p.waitForTimeout(190); }
   console.log(at(), `s: out of the carving; inside ${t1 ? ((Date.now() - t1) / 1000).toFixed(1) : '?'} s, chips ${chips}, put out ${outs} times`); };
 
+if (process.env.EASY) { await p.locator('.ft-chip').tap(); await p.waitForTimeout(150); await p.getByText('Normal', { exact: true }).tap(); await p.waitForTimeout(900); }
 const W = (n) => p.evaluate((n) => { window.__w = n; }, n), say = (m) => console.log(at(), 's:', m), up = async (ms) => { await k.down('ArrowUp'); await p.waitForTimeout(ms); await k.up('ArrowUp'); };
 let q = await S(); const idle = { t: 0, long: 0, run: 0 }; const seatOf = (i) => ({ x: q.wall.x0 + (q.wall.order.flat()[i] + 0.5) * 50, y: q.wall.floor - (i + 1 + Math.floor(i / 5)) * 80 });
 /** one hop to a place; true: he stands there */
