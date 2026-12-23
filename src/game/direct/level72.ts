@@ -9,7 +9,7 @@
  *   THE SECOND WALL storeys 7 to 16, harder by looking and never by finer thumbs: the sides changed, stones that cross the water, the noses on 12 and 15; on 15 the stone has to be asked first
  *   THE TOP         the great bird
  *
- * NOT REGISTERED YET (registry.ts): played as the toy 7-92 (`?fixture=climb`, `window.__play('7-92')`; as a page `build.py --toy climb`) till the birds are in.
+ * NOT REGISTERED YET (registry.ts): played as the toy 7-92 (`?fixture=climb`, `window.__play('7-92')`; as a page `build.py --toy climb`) till the great bird is in.
  */
 import type { Beat, DirectLayout, DirectLevel, Floor, Setting } from './lay.ts';
 import type { ClimbRow, StonePlace } from '../climbStones.ts';
@@ -69,10 +69,10 @@ export function wallAt(storeys: readonly Storey[], x0: number, base: number, roo
   return W;
 }
 const style = 'moss_stone' as const, slab = (x0: number, x1: number, y: number, thin?: number): Floor => ({ x0, x1, y, style, ...(thin ? { thin } : {}) });
-type Laid = Required<Pick<Beat, 'floors' | 'beams' | 'petals' | 'flags' | 'hearts' | 'climbStones' | 'noses'>>;
+type Laid = Required<Pick<Beat, 'floors' | 'beams' | 'petals' | 'flags' | 'hearts' | 'climbStones' | 'noses' | 'birds'>>;
 /** the wall's rows. `turn`: which of the three stones the first place is (they go on in their one order from wall to wall) */
 function layWall(storeys: readonly Storey[], W: WallAt, turn: number): Laid {
-  const T = WALL_72, out: Laid = { floors: [], beams: [], petals: [], flags: [], hearts: [], climbStones: [], noses: [] };
+  const T = WALL_72, out: Laid = { floors: [], beams: [], petals: [], flags: [], hearts: [], climbStones: [], noses: [], birds: [] };
   let n = 0;
   storeys.forEach((s, k) => {
     const y = W.ys[k], up = W.ys[k + 1];
@@ -90,8 +90,7 @@ function layWall(storeys: readonly Storey[], W: WallAt, turn: number): Laid {
   });
   out.beams.push(...W.beams.map(({ x0, x1, y }) => ({ x0, x1, y, thick: T.beam })));
   out.floors.push(...W.pegs.map((q) => slab(q.x - T.peg / 2, q.x + T.peg / 2, q.y, 14)));
-  // (stand-in till the birds are there: the petal each sleeps on)
-  out.petals.push(...W.birds.map((b) => ({ x: b.x, floor: b.y, n: 1 })));
+  out.birds.push(...W.birds.map(({ x, y, x0, x1 }) => ({ x, y, on: { x0, x1, y } })));
   // (three stones, each with its own look by its place in the list: 0 one tooth, 1 two, 2 three and sleepy)
   const row: ClimbRow = { x0: W.x0, x1: W.x1, stones: [0, 1, 2].map((i) => ({ places: W.places.filter((_, j) => (j + turn) % 3 === i), ...(i === 2 ? { sleepy: T.sleepy } : {}) })) };
   out.climbStones.push(row);
@@ -99,7 +98,7 @@ function layWall(storeys: readonly Storey[], W: WallAt, turn: number): Laid {
 }
 
 /** the foot and the garden (px). `path`: how far he walks before the wall; `under`: how far the path lies under the first wall's own floor; `landing`: the plain stone before and after the sills */
-export const GROUND_72 = { path: 1500, note: 520, bird: 960, under: 150, step: 75, landing: 230, garden: 400, sills: [-16, 8, -20, 12, -14, 6], rooms: [540, 650], over: 620, below: 240 } as const;
+export const GROUND_72 = { path: 1500, note: 520, bird: 960, under: 150, step: 75, landing: 230, garden: 400, sills: [-16, 8, -20, 12, -14, 6], rooms: [540, 650], over: 620, below: 240, perch: 236, row: 300 } as const;
 /** the sills: how wide, and the air between two (px). 228 is a line: at 222 with sills of 74 a child lost two hearts here (counted, 12-23) */
 export const SILLS_72 = { normal: { w: 80, gap: 229 }, easy: { w: 115, gap: 185 } } as const;
 
@@ -125,7 +124,8 @@ export function layout72(s: Setting, from: Start72 = 'foot'): DirectLayout {
     beats: [
       {
         name: 'the foot', x0: 0, x1: mouth,
-        floors: [slab(0, A.x0 + 150, path)], finds: [{ x: G.note, floor: path, id: 'w7_note' }], petals: [{ x: G.bird, floor: path, n: 1 }],
+        floors: [slab(0, A.x0 + 150, path), slab(mouth - 52, mouth, path - G.perch, 14)], finds: [{ x: G.note, floor: path, id: 'w7_note' }], // the first bird, on the ground, where nothing can happen to him; it sits down over the way in and looks at him
+        birds: [{ x: G.bird, y: path, on: { x0: G.bird - 330, x1: G.bird + 90, y: path }, sits: { x: mouth - 26, y: path - G.perch } }],
       },
       {
         name: 'the first wall', x0: mouth, x1: P.out, ...first,
@@ -142,9 +142,10 @@ export function layout72(s: Setting, from: Start72 = 'foot'): DirectLayout {
       },
       {
         name: 'outside', x0: P.out, x1: P.inB,
-        floors: [slab(P.out, P.inB, yA + G.garden), ...P.sills.map((q) => slab(q.x0, q.x1, q.y, 26))],
+        floors: [slab(P.out, P.inB, yA + G.garden), slab(P.inB - 300, P.inB + G.landing - T.face, yA - G.row, 20), ...P.sills.map((q) => slab(q.x0, q.x1, q.y, 26))],
         climbs: [{ x: P.inB - 34, top: yA - 30, bottom: yA + G.garden - 30 }],
-        petals: P.sills.map((q) => ({ x: q.x1 - 20, floor: q.y, n: 1 })),
+        // one asleep on each; afterwards they sit in a row over the second wall's door and look down at him
+        birds: P.sills.map((q, i) => ({ x: q.x1 - 32, y: q.y, on: { x0: q.x0, x1: q.x1, y: q.y }, sits: { x: P.inB - 262 + i * 64, y: yA - G.row } })),
       },
       {
         name: 'the second wall', x0: P.inB, x1: P.width, ...last,
