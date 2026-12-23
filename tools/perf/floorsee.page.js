@@ -43,6 +43,8 @@
     g.camera.x = g.camera.targetX = Math.max(0, x - g.camera.viewportWidth * 0.36);
     g.camera.y = s.y - g.camera.viewportHeight * 0.62;
     g.camera.trauma = 0;
+    // (World 5's light goes by his place, and only as he walks: set down here, the place's own light, not the one he was set down out of)
+    if (g.w5) g.w5.lightSt = null;
     // (nothing kept of the last spot: the landing it was showing stayed in the camera, for only play's own time lets it go, and he was judged at the
     //  picture's edge: 5-2's first 3,400 px in a whole run, and any place looked at alone)
     Object.assign(g, { camLand: null, camLandX: 0, camLandY: 0, camStill: 0, camLandRest: false });
@@ -205,6 +207,10 @@
     return Math.sign(mid - from);
   }
 
+  /** the stage held still while the clock runs (its pictures may fade in) */
+  let steps = null;
+  function held(on) { const g = e(); if (on) { steps = g.update; g.update = () => {}; } else g.update = steps; }
+
   let drawn = null;
   function blind(on) { const g = e(); if (on) { drawn = g.render; g.render = () => {}; } else g.render = drawn; }
   function wait(s, all, walk = false) {
@@ -280,5 +286,105 @@
     if (opened) Object.assign(p, him);
     return res;
   }
-  window.__floorsee = { list, plant, blind, back, steady, wait, look, frame, still(s) { const p = e().player; frame(s); settle(5); const u = e().canvas.toDataURL('image/jpeg', 0.85); void p; return { u, b: boxOf(s), W: e().canvas.width, H: e().canvas.height }; } };
+  // ───────────── the other question: does something that is NO foothold look like one? (--false; the lead, 12-23: 5-5's crux) ─────────────
+
+  /** every gap between two footholds that kills: nothing to land on under it, from the end of one to the start of the next along */
+  function gaps() {
+    const all = e().platforms.filter((p) => !gone(p) && p.width >= 24), out = [], seen = new Set();
+    for (const a of all) {
+      const xr = a.x + a.width;
+      if (!open(all, a, xr - 6)) continue;
+      const b = all.filter((q) => q !== a && q.x - xr >= 60 && q.x - xr <= 720 && q.y - a.y >= -180 && q.y - a.y <= 260 && open(all, q, q.x + 6)).sort((p, q) => p.x - q.x)[0];
+      if (!b) continue;
+      let kills = true;
+      for (let x = xr + 20; x < b.x - 10 && kills; x += 20) if (all.some((q) => x >= q.x && x <= q.x + q.width && q.y > Math.min(a.y, b.y) - 60 && q.y < Math.max(a.y, b.y) + 700)) kills = false;
+      const key = `${Math.round(xr / 10)} ${Math.round(b.x / 10)}`;
+      if (!kills || seen.has(key)) continue;
+      seen.add(key);
+      out.push({ a: a.id, b: b.id, x0: xr, x1: b.x, ya: a.y, yb: b.y, aw: a.width, bw: b.width });
+    }
+    return out.sort((p, q) => p.x0 - q.x0);
+  }
+
+  /**
+   * The strongest GROUND-LIKE edge that runs on from x0 to x1, its height between y0 and y1 (world px): a line, bending no more than one in four, with ONE material
+   * under it all the way (moss, earth, bark: UNDER px of it, its colour within SAME of the line's own) and something else over it. Leaves and flowers have edges
+   * everywhere, and never the same thing under them; mist has the same thing under it, and no edge. `part`: how much of the way it is there; `force`: how much
+   * changes across it (0..765, the middle of where it is there). `like`: only what is near one of these colours counts (what he stands on there). null where too little is in the picture
+   */
+  function edge(x0, x1, y0, y1, misted = false, like = null) {
+    const OVER = 7, UNDER = 16, SAME = 60, LEAST = 45, STEP = 4, MISTED = 36;
+    const g = e(), v = g.camera, k = g.canvas.width / v.viewportWidth, n = Math.round(OVER * k), m = Math.round(UNDER * k);
+    const cx0 = Math.max(0, Math.round((x0 - v.x) * k)), cx1 = Math.min(g.canvas.width, Math.round((x1 - v.x) * k));
+    const cy0 = Math.max(0, Math.round((y0 - v.y) * k) - n), cy1 = Math.min(g.canvas.height, Math.round((y1 - v.y) * k) + m), w = cx1 - cx0, h = cy1 - cy0;
+    if (w < 90 * k || h < 2 * (n + m)) return null;
+    const d = orig.get.call(g.ctx, cx0, cy0, w, h).data;
+    // (where a drop's mist lies, what is behind it is veiled already, and the mist's own edge is no ground)
+    const f = misted ? clear(() => { settle(3); return orig.get.call(g.ctx, cx0, cy0, w, h).data; }) : null;
+    if (f) settle(3);
+    const cols = Math.floor(w / STEP), rows = h - n - m, D = new Float32Array(cols * rows), U = new Float32Array(cols * rows * 3), bins = new Map();
+    for (let c = 0; c < cols; c++) {
+      // (each column's own sums down the picture, over STEP px of width)
+      const S = [new Float64Array(h + 1), new Float64Array(h + 1), new Float64Array(h + 1)];
+      for (let r = 0; r < h; r++) for (let q = 0; q < 3; q++) { let s = 0; for (let i = 0; i < STEP; i++) s += d[((r * w) + c * STEP + i) * 4 + q]; S[q][r + 1] = S[q][r] + s / STEP; }
+      for (let r = 0; r < rows; r++) {
+        const o = c * rows + r;
+        let t = 0;
+        for (let q = 0; q < 3; q++) { t += Math.abs((S[q][r + n] - S[q][r]) / n - (S[q][r + 2 * n] - S[q][r + n]) / n); U[o * 3 + q] = (S[q][r + n + m] - S[q][r + n]) / m; }
+        if (f) { const z = ((r + n + (m >> 1)) * w + c * STEP + 1) * 4; if (Math.abs(f[z] - d[z]) + Math.abs(f[z + 1] - d[z + 1]) + Math.abs(f[z + 2] - d[z + 2]) > MISTED) t = 0; }
+        D[o] = t;
+        if (t >= LEAST) { const b = `${Math.round(U[o * 3] / 40)} ${Math.round(U[o * 3 + 1] / 40)} ${Math.round(U[o * 3 + 2] / 40)}`; bins.set(b, (bins.get(b) ?? 0) + 1); }
+      }
+    }
+    let top = null;
+    for (const [b] of [...bins].filter(([b]) => !like?.length || like.some((l) => b.split(' ').reduce((t, q, i) => t + Math.abs(Number(q) * 40 - l[i]), 0) < 130)).sort((p, q) => q[1] - p[1]).slice(0, 14)) {
+      const M = b.split(' ').map((q) => Number(q) * 40), worth = (o) => (D[o] >= LEAST && Math.abs(U[o * 3] - M[0]) + Math.abs(U[o * 3 + 1] - M[1]) + Math.abs(U[o * 3 + 2] - M[2]) < SAME ? 60 + Math.min(D[o], 200) * 0.4 : 0);
+      // (the best line from side to side: a px up or down for each column of four)
+      const best = new Float32Array(cols * rows), from = new Int8Array(cols * rows);
+      for (let r = 0; r < rows; r++) best[r] = worth(r);
+      for (let c = 1; c < cols; c++) for (let r = 0; r < rows; r++) {
+        let a = -1, o = 0;
+        for (const z of [0, -1, 1]) if (r + z >= 0 && r + z < rows && best[(c - 1) * rows + r + z] - (z ? 6 : 0) > a) { a = best[(c - 1) * rows + r + z] - (z ? 6 : 0); o = z; }
+        best[c * rows + r] = a + worth(c * rows + r); from[c * rows + r] = o;
+      }
+      let r = 0;
+      for (let q = 1; q < rows; q++) if (best[(cols - 1) * rows + q] > best[(cols - 1) * rows + r]) r = q;
+      const total = best[(cols - 1) * rows + r];
+      if (top && total <= top.total) continue;
+      // (`run`: the longest stretch of it with no break over 24 px: a bank runs on, a row of flowers does not)
+      const there = [], ys = [];
+      let run = 0, a = 0, off = 0;
+      for (let c = cols - 1; c >= 0; c--) { const o = c * rows + r; if (worth(o)) { there.push(D[o]); ys.push((r + n + cy0) / k + v.y); a += off + 1; off = 0; run = Math.max(run, a); } else if (++off * STEP > 24 * k) { a = 0; off = 0; } else if (!a) off = 0; r += from[o]; }
+      there.sort((p, q) => p - q);
+      top = { total, part: there.length / cols, force: there.length ? there[there.length >> 1] : 0, y: ys.length ? Math.round(ys.reduce((p, q) => p + q, 0) / ys.length) : 0, run: Math.round((run * STEP) / k), under: M };
+    }
+    return top ?? { part: 0, force: 0, y: 0, run: 0, under: null };
+  }
+
+  /** the pickups and the words laid by: nothing in the gap but what is painted there */
+  function bare(draw) { const g = e(), keep = [g.collectibles, g.floatingTexts]; g.collectibles = []; g.floatingTexts = []; try { settle(4); return draw(); } finally { [g.collectibles, g.floatingTexts] = keep; } }
+  /** the view he crosses gap `q` by: from its near end (0), over its middle (1), from its far end (2) */
+  function over(q, at) {
+    const g = e(), p = g.player, s = at === 0 ? { x0: q.x0 - 20, x1: q.x0 - 8, y: q.ya } : at === 2 ? { x0: q.x1 + 8, x1: q.x1 + 20, y: q.yb } : { x0: (q.x0 + q.x1) / 2 - 6, x1: (q.x0 + q.x1) / 2 + 6, y: Math.min(q.ya, q.yb) };
+    p.facing = at === 2 ? -1 : 1;
+    frame(s);
+    p.y = s.y - 4000; g.gameTime = 100;
+  }
+  function lookFalse(q) {
+    const g = e(), out = [];
+    for (const at of [0, 1, 2]) {
+      over(q, at);
+      out.push(bare(() => {
+        // (what a real floor's top is here, and what is under it: the two he goes between)
+        const A = edge(q.x0 - Math.min(q.aw, 260) + 8, q.x0 - 8, q.ya - 12, q.ya + 12), B = edge(q.x1 + 8, q.x1 + Math.min(q.bw, 260) - 8, q.yb - 12, q.yb + 12);
+        const f = edge(q.x0 + 16, q.x1 - 16, Math.min(q.ya, q.yb) - 45, Math.max(q.ya, q.yb) + 55, true, [A?.under, B?.under].filter(Boolean));
+        return { at, false: f, real: Math.max(A?.force ?? 0, B?.force ?? 0) };
+      }));
+    }
+    g.gameTime = 100;
+    return { ...q, looks: out };
+  }
+  function stillFalse(q, at) { over(q, at); settle(5); const g = e(); return { u: g.canvas.toDataURL('image/jpeg', 0.88), b: boxOf({ x0: q.x0, x1: q.x1, y: Math.min(q.ya, q.yb) }) }; }
+
+  window.__floorsee = { held, gaps, lookFalse, stillFalse, list, plant, blind, back, steady, wait, look, frame, still(s) { const p = e().player; frame(s); settle(5); const u = e().canvas.toDataURL('image/jpeg', 0.85); void p; return { u, b: boxOf(s), W: e().canvas.width, H: e().canvas.height }; } };
 })();
