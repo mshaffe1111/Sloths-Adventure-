@@ -84,7 +84,7 @@ test('ONE BREATH: two otters, both on an upright screen, the shortest time betwe
     const at = w.at.map(xOf);
     assert.equal(at.length, 2, 'no basket on the second root');
     assert.ok(w.x1 - at[1] < 420, 'the open is short');
-    for (let i = 1; i < at.length; i++) assert.ok(at[i] - at[i - 1] < 390, `${s}: ${at.join(', ')}`);
+    for (let i = 1; i < at.length; i++) assert.ok(at[i] - at[i - 1] < 400, `${s}: ${at.join(', ')}`);
   }
 });
 

@@ -144,10 +144,10 @@ function lay65(s: Setting): { layout: DirectLayout; marks: Marks65 } {
   // And then the surprise: on the second root no basket stands. Out in the open, over it and gone, before the ears (what the brave way in 5 taught whoever took it)
   const o = 11700, B = o + 1070;
   beat('7c one breath', o, B, {
-    floors: [ground(o, o + (easy ? 442 : 420), 90, true, true)], flags: [at(o + 150, 90)],
+    floors: [ground(o, o + (easy ? 442 : 420), 90, true, true)], flags: [at(o + 95, 90)],
     water: [gray(o + (easy ? 442 : 420), B, [[o + 530, o + 690, 48], [o + 800, o + 960, 70]])],
-    lunch: [{ x0: o + (easy ? 276 : 300), x1: o + 940, floor: up(60), at: [[o + (easy ? 195 : 270), up(90)], [o + 575, up(48)]], otters: [{ x: o + 475, floor: up(28), post: 62 }, { x: o + 745, floor: up(28), post: 62 }], ...(easy ? {} : { free: SHORT }) }],
-    petals: [petal(o + 40, 90), ...arc(o + 420, o + 530, 90, 48), ...arc(o + 690, o + 800, 48, 70), petal(o + 1015, 90, 100)],
+    lunch: [{ x0: o + (easy ? 276 : 300), x1: o + 940, floor: up(60), at: [[o + (easy ? 178 : 270), up(90)], [o + 575, up(48)]], otters: [{ x: o + 475, floor: up(28), post: 62 }, { x: o + 745, floor: up(28), post: 62 }], ...(easy ? {} : { free: SHORT }) }],
+    petals: [ ...arc(o + 420, o + 530, 90, 48), ...arc(o + 690, o + 800, 48, 70), petal(o + 1015, 90, 100)],
   });
   // 8 THE CRUX
   const q2 = { x0: B + 500, x1: B + 500 + 8 * 130, pitch: 130, floor: up(RAFT_UP) }, E = q2.x1, breaks = E + 640, flag = B + 150;
