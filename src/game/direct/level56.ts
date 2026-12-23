@@ -33,7 +33,7 @@ import { DOT_LINES } from '../dotLinesData.ts';
 /** the level's lines by their dotLinesData id (the lead's words, 12-22: a change is a text edit in that one row) */
 export const LINE_IDS_56 = {
   tree: 'say.5-6.tree', treeDot: 'say.5-6.tree.dot', tea: 'say.5-6.tea', teaPokey: 'say.5-6.tea.pokey', teaDot: 'say.5-6.tea.dot', pull: 'say.5-6.pull',
-  flower: 'say.5-6.flower', flowerDot: 'say.5-6.flower.dot', tag: 'say.5-6.tag', no: 'say.5-6.no', noDot: 'say.5-6.no.dot',
+  flower: 'say.5-6.flower', flowerDot: 'say.5-6.flower.dot', tag: 'say.5-6.tag', no: 'say.5-6.no', noDot: 'say.5-6.no.dot', hot: 'say.5-6.hot',
 } as const;
 const line = (id: string): string => {
   const r = DOT_LINES.find((q) => q[0] === id);
@@ -190,7 +190,7 @@ export function build56(s: Setting): { layout: DirectLayout; marks: Marks56 } {
     beats.push({
       name: '6d the broken boughs', x0, x1: at(end + 300),
       floors: [bough(at(p1), at(q1), y - 20), bough(at(p2), at(q2), y - 40), { ...bough(at(p3), at(q3), y - 30), ...(easy ? {} : { crumble: true as const }) }, bough(at(p4), at(q4), y), ground(at(end), at(end + 300), y)],
-      butlers2: [cup(at(p4 + 235), y, 'over')], says: [{ x: at(p4 + 30), text: LINES_56.teaDot, story: 'Dot' }], ...(easy ? { softWater: [{ x0, x1: at(end), back: f(x0 - 40, y) }] } : {}),
+      butlers2: [cup(at(p4 + 235), y, 'over')], says: [{ x: at(p4 + 30), text: LINES_56.teaDot, story: 'Dot', passX: at(end) }], ...(easy ? { softWater: [{ x0, x1: at(end), back: f(x0 - 40, y) }] } : {}),
       petals: [petal(at(a / 2), y, 100), petal(at(p2 - b1 / 2), y, 120), petal(at(p3 - b2 / 2), y, 120), petal(at(p4 - b3 / 2), y, 120), petal(at(end - z / 2), y, 110), petal(at(p1 + 95), y - 20), petal(at(p4 + 110), y), petal(at(end + 240), y)],
       flags: [f(at(end + 170), y)], hearts: easy ? [f(at(end + 90), y)] : [],
     });
@@ -198,7 +198,9 @@ export function build56(s: Setting): { layout: DirectLayout; marks: Marks56 } {
     c = { x: at(end + 300), y };
   }
   // 6e THE SAME DASH, longer, the tea hot, and two butlers out of step (the turn's move, not yet the turn)
-  dash('6e the hot dash', 380, easy ? 320 : 420, 360, ['peek', 'peek2'], {}, HOT, 2);
+  // (the first tea that burns is taught before it can: said as its butler comes in sight, on the ground by the flag, the first table still ahead; a warning, so on every
+  //  help setting, and Dot's word to the cup butler does not come back over it)
+  dash('6e the hot dash', 380, easy ? 320 : 420, 360, ['peek', 'peek2'], { says: [{ x: c.x - 110, text: LINES_56.hot, warn: true }] }, HOT, 2);
   // 7 TEA FOR THE FLOWER: the flower one step out of the cloth
   road('7 before the turn', 230, 1105, (at, y) => ({ flags: [f(at(130), y)], petals: [petal(at(50), y)] }));
   /** THE LEDGE IS OUT OF REACH BY PLACE (LOOK-AGAIN, 12-22): from the tablecloth's top, 72 px up, a leap cleared a ledge 231 px on, and the flower was

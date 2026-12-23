@@ -73,13 +73,20 @@ test("the words, verbatim, each held in one place, laid in road order by their s
   }
   assert.ok(!rows.some((r) => r[1] === '5-6' && !(Object.values(LINE_IDS_56) as string[]).includes(r[0])), 'an old 5-6 line is still there');
   assert.deepEqual([RUDE_LINES.cloth, RUDE_LINES.tug, RUDE_LINES.pour], ['Slide down and creep under the cloth.', "Stand by the ribbon. I'll do it.", 'He pours, then he rests. Go then.']);
-  const lessons: string[] = [RUDE_LINES.cloth, RUDE_LINES.pour];
+  // (the lead, 12-23: the first tea that burns is taught before it can burn him, in these words, a warning on every help setting)
+  const STEAM = 'Steaming tea burns! Wait under the table.';
+  assert.deepEqual(rows.filter((r) => r[5] === STEAM).map((r) => [r[0], r[1]]), [[LINE_IDS_56.hot, '5-6']]);
+  const lessons: string[] = [RUDE_LINES.cloth, RUDE_LINES.pour, STEAM];
   for (const s of SETTINGS) {
     assert.deepEqual(all(s, 'says').filter((q) => !lessons.includes(q.text)).map((q) => [q.text, q.story]), (Object.keys(WORDS) as Word[]).map((k) => [WORDS[k], WHO[k]]), s);
     // (the two lessons the level is about are its own lines, so they are never crowded out; each well before its thing)
     const M = MARKS_56[s], x = (t: string) => all(s, 'says').filter((q) => q.text === t).map((q) => q.x);
     assert.equal(x(RUDE_LINES.cloth).length, 1); assert.equal(x(RUDE_LINES.pour).length, 1);
     assert.ok(M.cloths[0].x0 - x(RUDE_LINES.cloth)[0] >= 800 && M.pourers[0].x0 - x(RUDE_LINES.pour)[0] >= 450, `${s}: a lesson too close to its thing`);
+    const steam = all(s, 'says').filter((q) => q.text === STEAM), burns = Math.min(...all(s, 'butlers2').flatMap((b) => ('hot' in b && b.hot ? ['x0' in b ? b.x0 : b.x] : [])));
+    const table = M.cloths.find((q) => q.x1 > burns)!;
+    assert.deepEqual(steam.map((q) => q.warn), [true], s);
+    assert.ok(Number.isFinite(burns) && Math.min(burns, table.x0) - steam[0].x >= 350, `${s}: the steam's line at ${steam[0].x}, the first hot tea from ${burns}, its table from ${table.x0}`);
   }
 });
 
