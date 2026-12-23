@@ -141,9 +141,10 @@ export function drawSpireFoot(ctx: CanvasRenderingContext2D, s: SpireSpec, camX:
  * The far bank of cloud, behind the tower, over the foot of the painted backdrop (ENG-SPIREFOOT 2; the lead, 12-22): the painted strips end a
  * little above the view's foot, where a flat stage has its ground, and round a spire they stopped in a dead straight line with flat dark under
  * it. The spire stands in a sea of cloud, so from there down the backdrop does too. `foot`: the strips' foot in the view (scenery.ts
- * stripsFoot). CSS px, the caller's own transform; drawn inside its clip.
+ * stripsFoot); `rock`: the stretch of the view the tower stands in front of (nothing is drawn there), or null. CSS px, the caller's own
+ * transform; drawn inside its clip.
  */
-export function drawFarCloud(ctx: CanvasRenderingContext2D, camX: number, vw: number, vh: number, t: number, k: number, foot: number): void {
+export function drawFarCloud(ctx: CanvasRenderingContext2D, camX: number, vw: number, vh: number, t: number, k: number, foot: number, rock: readonly [number, number] | null = null): void {
   const b = theBank(), A = FOOT_MIST.far, w = W * A.size, h = FOOT_MIST.h * A.size;
   if (!b) return;
   const top0 = Math.round((foot - A.over - b.solid * A.size) * k) / k, u = b.far.width / w;
@@ -152,8 +153,10 @@ export function drawFarCloud(ctx: CanvasRenderingContext2D, camX: number, vw: nu
     const top = top0 + n * A.again, tall = Math.min(h, vh - top), off = Math.round((((camX * A.turn + t * FOOT_MIST.drift * 0.5 + n * 0.37 * w) % w) + w) % w * k) / k;
     if (tall <= 0) return;
     for (let x = -off; x < vw; x += w) {
-      const x0 = Math.max(0, x), x1 = Math.min(vw, x + w);
-      if (x1 > x0) ctx.drawImage(b.far, (x0 - x) * u, 0, (x1 - x0) * u, (tall / h) * b.far.height, x0, top, x1 - x0, tall);
+      for (let side = 0; side < (rock ? 2 : 1); side++) {
+        const x0 = Math.max(rock && side ? rock[1] : 0, x), x1 = Math.min(rock && !side ? rock[0] : vw, x + w);
+        if (x1 > x0) ctx.drawImage(b.far, (x0 - x) * u, 0, (x1 - x0) * u, (tall / h) * b.far.height, x0, top, x1 - x0, tall);
+      }
     }
     if (top + h >= vh) return;
   }

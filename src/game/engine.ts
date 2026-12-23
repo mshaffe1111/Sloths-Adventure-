@@ -10432,7 +10432,7 @@ export class GameEngine {
     if (far > 0.02) drawSpireFalls(ctx, vw / 2, s.r, FAR_LIGHT.fallsOut, vh, this.gameTime, far);
     // (and the backdrop's own foot in a far bank of cloud: a spire has no ground to cover it)
     const cloudAt = stripsFoot(worldId, this.camera.y, vh, stripVh);
-    drawFarCloud(ctx, this.camera.x, vw, vh, this.gameTime, dpr * this.zoom, cloudAt);
+    drawFarCloud(ctx, this.camera.x, vw, vh, this.gameTime, dpr * this.zoom, cloudAt, s.top - this.camera.y < cloudAt - vh * 0.25 ? [vw / 2 - s.r + 2, vw / 2 + s.r - 2] : null);
     if (far > 0.02) drawSpireSpray(ctx, vw / 2, s.r, cloudAt - FOOT_MIST.far.over, this.gameTime, far);
     ctx.restore();
     profMark(ctx, 'bg');

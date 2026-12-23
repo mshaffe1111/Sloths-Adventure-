@@ -174,9 +174,9 @@ for (const s of ['normal', 'easy'] as const) {
   test(`${s}: the painted backdrop ends in cloud, in both shapes, at every height of the spire`, () => {
     for (const [vw, vh] of [[440, 952], [1169, 540]]) for (let k = 0; k <= 7; k++) for (const x of [900, 1200, 1500]) {
       const y0 = e.spire.ringY - k * e.spire.ringH, laid = frame(e, x + k * 5000, y0, vw, vh), foot = stripsFoot(4, y0 - vh / 2, vh, vh > vw ? (WORLD_VIEW_H * vw) / PORTRAIT_VIEW_W : vh) * K;
-      // (what is drawn there outside the rock: the far bank, or the near one in front of it)
+      // (what is drawn there outside the rock, which hides the rest: the far bank, or the near one in front of it)
       const cloud = laid.filter((l) => l.of.includes('mist-band') && l.y0 < foot && l.y1 > foot + 4);
-      for (let q = 4; q < vw * K; q += 40) assert.ok(foot >= vh * K || cloud.some((l) => l.x0 <= q && l.x1 >= q), `ring ${k}, ${vw}x${vh}: the backdrop's foot (${foot.toFixed(0)}) bare at ${q}`);
+      for (let q = 4; q < vw * K; q += 20) if (Math.abs(q / K - vw / 2) > e.spire.r - 3) assert.ok(foot >= vh * K || cloud.some((l) => l.x0 <= q && l.x1 >= q), `ring ${k}, ${vw}x${vh}: the backdrop's foot (${foot.toFixed(0)}) bare at ${q}`);
     }
   });
 
