@@ -1,0 +1,29 @@
+5-5 child normal 1: shrine 248.4s lost [1@x4350,57s 1@x9335,102s 1@x9335,107s] harms 0 softFalls 3 [6546,10057,10057] rescues 0
+5-5 child normal 2: shrine 248.7s lost [1@x11110,123s] harms 0 softFalls 1 [12712] rescues 0
+5-5 child normal 3: shrine 265.4s lost [1@x17560,188s 1@x20443,230s 1@x20443,243s] harms 0 softFalls 3 [18193,21903,21879] rescues 0
+5-5 kid normal 1: shrine 194.2s lost [1@x12983,103s] harms 0 softFalls 1 [13935] rescues 0
+5-5 kid normal 2: shrine 209.3s lost [1@x11110,97s 1@x12983,109s] harms 0 softFalls 2 [12189,13935] rescues 0
+5-5 kid normal 3: shrine 194.5s lost [] harms 0 softFalls 0 [] rescues 0
+5-6 child normal 1: shrine 304.7s lost [1@x19789,208s 1@x20907,215s] harms 2 softFalls 0 [] rescues 0
+5-6 child normal 2: shrine 329.1s lost [1@x13055,142s 1@x22885,267s] harms 2 softFalls 0 [] rescues 0
+5-6 child normal 3: shrine 305.4s lost [1@x18626,188s 1@x18915,190s 1@x19780,204s 1@x20854,216s] harms 4 softFalls 0 [] rescues 0
+5-6 kid normal 1: shrine 196.5s lost [1@x20010,141s 1@x20854,145s] harms 2 softFalls 0 [] rescues 0
+5-6 kid normal 2: shrine 230.4s lost [1@x18874,147s] harms 1 softFalls 0 [] rescues 0
+5-6 kid normal 3: shrine 191.8s lost [1@x20854,141s] harms 2 softFalls 0 [] rescues 0
+5-8 child normal 1: shrine 327s lost [] harms 0 softFalls 0 [] rescues 0
+5-8 child normal 2: shrine 314s lost [] harms 0 softFalls 0 [] rescues 0
+5-8 child normal 3: shrine 313.9s lost [1@x18807,209s] harms 0 softFalls 1 [19029] rescues 0
+5-8 kid normal 1: shrine 258.1s lost [1@x16363,146s 1@x16363,151s] harms 0 softFalls 2 [17269,17476] rescues 0
+5-8 kid normal 2: shrine 252.5s lost [] harms 0 softFalls 0 [] rescues 0
+5-8 kid normal 3: shrine 253.7s lost [] harms 0 softFalls 0 [] rescues 0
+5-8 child easy 1: shrine 315.9s lost [] harms 0 softFalls 0 [] rescues 0
+5-8 child easy 2: shrine 333.1s lost [] harms 0 softFalls 0 [] rescues 0
+5-7 child normal 1: shrine 244.9s lost [] harms 0 softFalls 0 [] rescues 0
+5-7 child normal 2: shrine 261.2s lost [] harms 0 softFalls 0 [] rescues 0
+5-7 kid normal 1: shrine 176.4s lost [] harms 0 softFalls 0 [] rescues 0
+5-7 kid normal 2: shrine 195.6s lost [] harms 0 softFalls 0 [] rescues 0
+5-9 child normal 1: shrine 277.3s lost [] harms 0 softFalls 0 [] rescues 0
+5-9 child normal 2: shrine 289.6s lost [] harms 0 softFalls 0 [] rescues 0
+5-9 kid normal 1: shrine 196.9s lost [] harms 0 softFalls 0 [] rescues 0
+5-9 kid normal 2: shrine 232.3s lost [] harms 0 softFalls 0 [] rescues 0
+5-9 kid normal 3: shrine 206.2s lost [] harms 0 softFalls 0 [] rescues 0

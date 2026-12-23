@@ -1,0 +1,13 @@
+{"stage":"5-8","bot":"kid","setting":"normal","orient":"sideways","wall":317,"end":"shrine","g":251.2,"x":27814,"exitX":27852,"lost":[],"hits":0,"rescues":0,"taps":5,"cardTaps":5,"pageErrors":0,"consoleErrors":0,"err":"","plats":[190,190],"endText":"STAGE CLEARED! Stage 5-8 · Where She Stopped Normal NEW MEDALS Not a scratch! TIME 4:11 SCORE 19,400 BEST New! PETALS 80/95 FOES 0 HITS 0 Meeca's trail: One Gre"}
+  SAID 15.8s x3417: DotThe flower's breathing. Walk with it.Skip tips
+  SAID 57.3s x8311: DotAnyway! Did I tell you about my cousin's nest?Tap here when you've read it. I'll wait!
+  SAID 86.5s x10044: DotIt's a very bad nest. Keep walking.
+  SAID 87.5s x10303: Dot+1It's a very bad nest. Keep walking.
+  SAID 88.5s x10551: DotA sparkle on bare bark. Stand by it a moment.
+  SAID 89.7s x10762: DotIt's a very bad nest. Keep walking.
+  SAID 146.9s x17235: PokeyDot, did you see that?
+  SAID 150.6s x18057: Pokey+1Dot, did you see that?
+  SAID 151.6s x18068: DotSee what?
+  SAID 188.5s x20185: DotWatch first. They go in order.
+  SAID 234.3s x24370: PokeyShe stopped here.
+  SAID 236.8s x25019: DotAnd you're not going to.

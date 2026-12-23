@@ -1,0 +1,10 @@
+{"stage":"5-5","bot":"child","setting":"normal","orient":"upright","wall":269,"end":"shrine","g":213.8,"x":23553,"exitX":23589,"lost":[],"hits":0,"rescues":0,"taps":5,"cardTaps":5,"pageErrors":0,"consoleErrors":0,"err":"","plats":[66,66],"endText":"WORLD 5 · THE POUCH SKIP SCENE They stopped to rest on a branch where the orchids hung in rows. Next"}
+  SAID 2.9s x292: DotDuck to pick it. It wakes sleeping stumps! But this rest goes.Skip tips
+  SAID 10.2s x841: DotSensible. I like sensible.Tap here when you've read it. I'll wait!
+  SAID 16.4s x1684: DotWarm steam! Open your leaf and ride it.
+  SAID 29.7s x4262: DotThe lid rattles first. Then whoosh.
+  SAID 85.8s x10164: DotMy aunt nested in a teapot once. Very warm.
+  SAID 101.7s x11735: DotJump. Wait for the top. Then jump again!
+  SAID 105.8s x11593: Dot+1Jump. Wait for the top. Then jump again!
+  SAID 108s x12218: DotThat's one heart. You've still got me.
+  SAID 123.7s x14777: DotA sparkle on bare bark. Stand by it a moment.

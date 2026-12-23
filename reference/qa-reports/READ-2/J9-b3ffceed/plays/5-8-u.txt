@@ -1,0 +1,14 @@
+{"stage":"5-8","bot":"child","setting":"normal","orient":"upright","wall":372,"end":"shrine","g":310.5,"x":27816,"exitX":27852,"lost":[],"hits":0,"rescues":0,"taps":6,"cardTaps":6,"pageErrors":0,"consoleErrors":0,"err":"","plats":[190,190],"endText":"STAGE CLEARED! Stage 5-8 · Where She Stopped Normal NEW MEDALS Not a scratch! Pokey got through without a single bump. TIME 5:11 SCORE 14,850 BEST New! PETALS 7"}
+  SAID 32.6s x3252: DotThe flower's breathing. Walk with it.Skip tips
+  SAID 84.5s x8320: DotAnyway! Did I tell you about my cousin's nest?Tap here when you've read it. I'll wait!
+  SAID 111.3s x9952: DotIt's a very bad nest. Keep walking.
+  SAID 112.7s x10182: Dot+1It's a very bad nest. Keep walking.
+  SAID 113.5s x10321: DotA sparkle on bare bark. Stand by it a moment.
+  SAID 114.4s x10461: Dot+1A sparkle on bare bark. Stand by it a moment.
+  SAID 115.8s x10740: DotIt's a very bad nest. Keep walking.
+  SAID 179s x17343: PokeyDot, did you see that?
+  SAID 181.5s x17984: Pokey+1Dot, did you see that?
+  SAID 183.1s x18091: DotSee what?
+  SAID 215.3s x20103: DotWatch first. They go in order.
+  SAID 277.1s x24325: PokeyShe stopped here.
+  SAID 281.1s x25031: DotAnd you're not going to.

@@ -1,0 +1,21 @@
+{"stage":"5-9","bot":"kid","setting":"normal","orient":"upright","wall":286,"end":"shrine","g":222.9,"x":10442,"exitX":10480,"lost":[],"hits":0,"rescues":0,"taps":3,"cardTaps":3,"pageErrors":0,"consoleErrors":0,"err":"","plats":[109,109],"endText":"×3 Pokey +1 Don't sit. Don't eat. Hands off. No tea."}
+  SAID 3s x417: DotHer trees stop here. It's just us.Tap here when you've read it. I'll wait!
+  SAID 6.2s x1239: DotMiss one and it's back to its door.Skip tips
+  SAID 9s x1348: Dot+1It moved! Look at it and it stops.
+  SAID 13s x1504: DotCookies crack. Don't stand about.
+  SAID 17.6s x2281: DotWatch first. They go in order.
+  SAID 39s x2596: DotThe flower's breathing. Walk with it.
+  SAID 46.2s x2136: DotSlide down and creep under the cloth.
+  SAID 46.9s x2067: Dot+1Slide down and creep under the cloth.
+  SAID 49.8s x1816: DotSlide down and creep under the cloth.
+  SAID 52.6s x1462: DotSoft makes you sleepy, Pokey. Don't stop on it.
+  SAID 58.4s x2032: DotHe pours, then he rests. Go then.
+  SAID 74.5s x2682: DotJump, jump, then hold the leaf.
+  SAID 77.6s x3412: DotThe wooden back is safe. The seat isn't.
+  SAID 78.2s x3473: Dot+1The wooden back is safe. The seat isn't.
+  SAID 79.7s x3718: Dot+2The wooden back is safe. The seat isn't.
+  SAID 94.5s x4611: DotNo post, no door. It's back to the first one.
+  SAID 212.2s x10010: PokeyIt's been waiting a while.
+  SAID 215.9s x9767: DotLook at them all. Look at you.
+  SAID 222.3s x10341: PokeyDon't sit. Don't eat. Hands off. No tea.
+  SAID 222.9s x10442: Pokey+1Don't sit. Don't eat. Hands off. No tea.
