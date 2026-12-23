@@ -1,8 +1,8 @@
 # ENG-SPIREFOOT 2: Matt's "just thrown together" on 4-9, answered (t-eng-spirefoot)
 
-## FIRST: done, with ONE THING FOR THE LEAD TO DECIDE: what a turning frame costs (below, "The cost")
+## FIRST: done. What a turning frame costs is cut; upright 4-9 is level with 4-3 now (below, "The cost"). Nobody has timed it on a phone.
 TAKE LINE: merge the tip of t-eng-spirefoot (the hash is in my last message, pasted from ls-remote) onto main 88d80496dd59e30cd42f8ec00318cedcddba80fa.
-The game's code is final at 9c0cb181a88affad8f2252c28e698de95696a9a5; after it only spireWays.test.ts (one line), stills, logs, tools and this file.
+The game's code is final at 1f3853b1c36a96a5160f1d1b036f7f394c0f5347; after it only spireFoot.test.ts, stills, logs, tools and this file.
 Cut on that main; its tree has nothing of ENG-LIGHT beyond what main already has (0 added lines name it). The branch also carries its own first
 assignment's history, joined with `-s ours`: that history changes no file.
 Start 5:58 PM ET 12-22 (the lead's message). CHECKED = by me, on the log named (logs/ here).
@@ -17,7 +17,7 @@ FRAME NUMBERS ARE A SOFTWARE RENDERER'S (headless Chromium, no phone GPU): only 
 4. **What stops him.** Every pillar and door buttress is a pale stone wall standing on the ledge he walks: capstone, foot stone, shadow on the ledge;
    side-on it is the same stone in shade on the ledge's own end (`spireArt.ts` drawColumns, drawLedgeEnds).
 5. **The ledges.** Pieces that meet are one ledge with one smooth shade; the end stones go on from the ledge's own (they were cut 24 px from every end).
-6. **Each ring a face of its own,** built into the wall (`spireArt.ts` drawFaces, `SpireSpec.faces`, `tools/art/spire/faces.py`): moss; flowers; broken
+6. **Each ring a face of its own,** built into the wall (`spireArt.ts` bakeSkin, `SpireSpec.faces`, `tools/art/spire/faces.py`): moss; flowers; broken
    rooms; a carved course and a sloth in its niche; torn banners; barred windows; her nest and claw marks. Greener low, drier and warmer high. The
    wall is sixteen courses before it repeats, not eight.
 7. **The far side.** The backdrop's foot is in a far bank of cloud (it ended in a straight line, on the live game too). The falls are soft streams with no
@@ -46,30 +46,43 @@ No new painting and no Hugging Face call: $0. Originals I re-cut are kept in `re
 | castBots 4-9, seeds 1-12, both settings | 108/108 to the shrine, 0 rescued (6603533b8) | logs/bots-6603533b8.txt |
 | Whole plays on the page | kid Normal upright 193.2 s, adult Easy upright 199.3 s, adult Normal sideways 202.7 s: shrine, 0 hits, 0 lives, 0 rescues, 0 page errors (6603533b8). Four more before the rings' art, the same. Last walk, touch, finish in both shapes | play-final/, play/ |
 | New test, spireWays.test.ts | 18/18 on the engine's own spire frame, both settings: a climb, wall, side, ledge end, face or cloud missing goes red | logs/tests/ |
-| Plants | 24 faults put in, one at a time: 24 red; unplanted green | logs/plants.txt |
+| Plants | 35 faults put in, one at a time: 35 red; unplanted green | logs/plants.txt |
 | Frames, STRICT (1 px readback inside the timer), p95 against 4-3, bar 1.2x | the standard walk. 9c0cb181a, one round: upright 53.3 / 64.0 = 0.83x, sideways 47.3 / 65.7 = 0.72x. 3b3bbad0d, two rounds: 0.92x, 0.93x; 0.83x, 0.76x. PASS. It walks only the first stretch: read "The cost" too | logs/framepass-*.txt |
-| drawcheck 4-9 | PASS on 9c0cb181a's code: upright 6.10 screens (limit 7.5), 230.5 calls (400); sideways 4.84, 171.3. The run before it passed at 7.41 | logs/drawcheck-4-9.txt |
+| drawcheck 4-9 | PASS on 1f3853b1c: upright 5.73 screens (limit 7.5), 142.1 calls (400); sideways 4.71, 131.3. Before this cut: 6.10 and 230.5; 4.84 and 171.3 | logs/drawcheck-4-9-1f3853b1c.txt |
+| Spire, 4-9 and inventory tests, after the cut | 128 pass, 0 fail (14 files) | logs/tests/spire-and-art-1f3853b1c.txt |
 | Touched tests | 120 files on 9c0cb181a: 877 pass, 0 fail, counting spireWays as run again after its fix. On the first run its tests 5 and 12 were red: they asked for cloud half a px inside the stretch the rock covers; corrected by 1 px, and its plant (the foot bare) is red | logs/tests/ |
 | tsc; generalitycheck | clean; 26 literals, 26 known, PASS | - |
 
-## The cost (the lead's question, 7:58 PM): where the frames over 50 ms fall
-tools/slowwhere.mjs: the same strict timer, the walk started on nine places from the foot to ring 6, 7 s each, one run a build.
+## The cost (the lead, 7:58 PM and 8:19 PM): what a turning frame pays for
+**What changed.** The tower's skin (wall, its colour by height, the pieces) is painted ONCE, when the level starts (`spireArt.ts` bakeSkin). A turning
+frame lays only the rows in view, straight onto the frame, then one shade over all of it: no tile, no copy, no wash, no dark copy of the pieces.
+- Mine, not yours: the wash and the pieces are in the skin, so they cost a turning frame nothing. You had them laid each frame, picture only.
+- Standing still, the same rows are copied from a sheet. Laid by the same call a whole number of px away: over 36 places each shape no px changes by more
+  than 2 of 255 as he stops (rounding), nothing moves (tools/stopdiff.mjs). About half the walk's frames do not turn, and each saved about 20 ms.
+- Two wastes of my own, found on the way: the far cloud and the ladders were drawn with the slow smoothing, and both shades stretched every frame.
 
-| | live 88d80496d | this head |
-|---|---|---|
-| upright, over 50 ms | 21 of 2058 (1.0%) | **501 of 1420 (35.3%)** |
-| upright, median turning frame, by place | 27 to 40 ms | 50 to 67 ms |
-| sideways, over 50 ms | 2 of 2112 (0.1%) | **225 of 1736 (13.0%)** |
+**The numbers** (tools/slowwhere.mjs, nine places, 7 s each, on 1f3853b1c; 4-3's nine are spread over all of it). Share of frames over 50 ms:
 
-- They do NOT bunch where something first comes into view: 11 of the 501 and 4 of the 225 are on such a frame. Painting under the title card would
-  not help. They are spread evenly over every ring, on the frames where the tower TURNS. So, as told, I changed nothing.
-- But this is a worse picture than the standard pass gives, and I do not want it read as "fine". In this renderer a turning frame is about twice live's.
-- Where it goes (upright, switches in a scratch copy, one noisy run, so rough): what is built into the wall about 10 ms, the wall's sixteen courses laid
-  again each turn instead of eight about 10 ms, the rest 1 to 5 ms each.
-- What I cannot say: how a phone does. This is pixel filling in software, which a phone's GPU does far faster; drawcheck, the count that carries over,
-  is inside every limit. Nobody has timed it on a phone.
-- The ways to cut it, neither done: (a) the wall back to eight courses, about 10 ms, and the rings' stones repeat again behind the pieces; (b) fewer or
-  smaller pieces a ring. I would try it on a phone first, and take (a) if it is not smooth.
+| | new | 4-3 | old f5a697272 |
+|---|---|---|---|
+| upright, first pair | **4.0%** (75 of 1895) | 4.8% (90 of 1889) | |
+| upright, second pair | **7.4%** (133 of 1806) | 8.0% (144 of 1795) | 30.3% (472 of 1558) |
+| sideways | **1.5%** (30 of 1984) | 10.1% (171 of 1690) | 9.3% (165 of 1782) |
+| median turning frame, upright | 39 and 41 ms | 30 and 32 ms | 54 ms |
+| median turning frame, sideways | 32 ms | 35 ms | 41 ms |
+
+- The goal is met, upright by a little and not by much. This box's speed drifts: the old build read 35.3%, 9.0%, 19.7%, 18.2% and 30.3% in five runs
+  today. So only runs taken side by side mean anything, and I ran them in turn: new, 4-3, new, 4-3, old.
+- The set before the last small change was mixed: new 2.0% and 6.9%, 4-3 5.7% and 2.8%, one win each (logs/cost/before-last-change).
+- A turning frame upright is still about 9 ms dearer than 4-3's. 4-9 is level on the share because its frames that do not turn are cheap.
+- About half of what is left of a turning frame is laying the wall itself, round, once. I found no cheaper way here to lay the same picture.
+- Memory, worked out and not measured: about 38 MB of skin and 5 MB of sheet, against about 39 MB before.
+
+**The picture**, old against new, six turns each shape (logs/cost/stopdiff.txt; stills/cost-upright.jpg, cost-sideways.jpg), of 255:
+- the rock: mean 2.4 to 5.0, the most on one px 144 (a hard edge moved by part of a px);
+- its outer tenth each side: mean 5.3 to 11.3. That is your order: the colour by height used to lie OVER the shade and greyed the dark side. Now the
+  shade is last, so the right side is a little darker and greener high up;
+- better: the straight upright bars the dark copies left on windows and banners are gone, and so is an unshaded line 1 px wide at the rock's right side.
 
 ## Tests I changed, each with why
 - directLevel49 3 and 5: the ring's end is read from the level's numbers; the climb to her ledge must come up inside the ledge's near end with the whole
@@ -78,9 +91,14 @@ tools/slowwhere.mjs: the same strict timer, the walk started on nine places from
 - spireMoves 3: toward the rim the words are not drawn; it asks that they are gone (was: that they stay level).
 - spireFoot, spireTop: the wall tile's size (16 courses), and the crown found by what is in it; the fake canvas gained one call. No limit moved.
 
+- spireFoot 5 and 6 (8:19 PM's work): there is no tile to copy any more, so they ask of the lay itself: every column's rows on the wall's line, none
+  missed or laid twice, none nobody sees, one shade after it, no slice past the rock at four scales; and that standing shows the same rows at the same px
+  as turning. "A hop lays nothing round again" is still asked, now with a small allowance: the sheet is laid 2 to 5 times over nine heights.
+- spireWays, the pieces: found in the skin, whole and once at their place, and the skin laid with them there (was: the pictures stamped on the frame).
+- Plants: 35 of 35 red (logs/plants.txt). Two passed at first, a slice past the rock and a sheet from the last place; I tightened spireFoot for both.
+
 ## Not done, and what to know
 - The tower's edges while it turns, both shapes, six places: no gap beside it (stills/job9-tower-edges-turning.jpg). Looked at, not scanned.
 - The bots, the lock and the three final plays ran on 6603533b8; only drawing code has changed since.
 - 4-4's gate stands a few px clear of the ground at its right end: the ground's painting dips there. Not a line of work, so left.
-- The faces sheet is 9.9 MB decoded, plus a quarter for its shade copy. The wall's bake went from 29 to 23 MB.
 - Not run: the full CI set, paintcheck, clipcheck, the vite build. They belong to the join.

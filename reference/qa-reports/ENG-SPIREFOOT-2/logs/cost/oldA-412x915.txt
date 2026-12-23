@@ -1,0 +1,27 @@
+from 500,2400: 194 frames to x 1721; p50 29.3 p95 57.5; turning 92 (p50 45.3); over 50 ms: 27 at {"500":4,"1000":6,"1250":12,"1500":5}
+   first drawn at x 682 (38.1 ms): 96x96 96x96 96x96
+   first drawn at x 710 (39 ms): petal.webp
+   first drawn at x 848 (40.5 ms): 1024x1264
+   first drawn at x 885 (40.9 ms): snail.webp
+   first drawn at x 1429 (62.7 ms): 732x161 70x92
+   first drawn at x 1447 (85.6 ms): 168x606
+   first drawn at x 1474 (59.4 ms): 78x48
+   first drawn at x 1484 (44.7 ms): 128x32
+   first drawn at x 1502 (45.3 ms): 70x752 78x60
+   first drawn at x 1511 (51.5 ms): 196x60
+   first drawn at x 1530 (56.2 ms): 150x752 180x48
+from 2000,2130: 170 frames to x 3361; p50 39.3 p95 67.3; turning 86 (p50 51); over 50 ms: 47 at {"2000":14,"2250":12,"2500":7,"3000":8,"3250":6}
+   first drawn at x 2217 (68.9 ms): 128x128
+from 6700,1860: 177 frames to x 7991; p50 34.8 p95 62.8; turning 78 (p50 55.6); over 50 ms: 72 at {"6500":4,"6750":14,"7000":13,"7250":14,"7500":12,"7750":15}
+   first drawn at x 7215 (92.7 ms): 576x92
+   first drawn at x 7509 (67.7 ms): 1024x146
+from 11300,1860: 122 frames to x 12975; p50 57.4 p95 74.6; turning 93 (p50 60.9); over 50 ms: 85 at {"11250":11,"11500":13,"11750":10,"12000":13,"12250":13,"12500":13,"12750":12}
+   first drawn at x 12616 (76.5 ms): door-open.webp
+from 14150,1590: 167 frames to x 15301; p50 44.1 p95 70.4; turning 69 (p50 55.1); over 50 ms: 54 at {"14000":6,"14250":11,"14500":12,"14750":3,"15000":15,"15250":7}
+   first drawn at x 14186 (64.4 ms): 96x56
+from 18500,1590: 216 frames to x 19007; p50 27.8 p95 53.1; turning 33 (p50 51.1); over 50 ms: 18 at {"18500":12,"18750":5,"19000":1}
+from 22000,1320: 161 frames to x 23461; p50 46 p95 67.2; turning 86 (p50 55.9); over 50 ms: 70 at {"22000":11,"22250":13,"22500":13,"22750":11,"23000":8,"23250":14}
+   first drawn at x 22861 (58.3 ms): 220x116
+from 30200,1050: 198 frames to x 31070; p50 29.6 p95 67.2; turning 51 (p50 58.5); over 50 ms: 40 at {"30000":2,"30250":13,"30500":11,"30750":13,"31000":1}
+from 32900,780: 153 frames to x 34086; p50 36.5 p95 65.3; turning 73 (p50 53.6); over 50 ms: 59 at {"32750":4,"33000":12,"33250":12,"33500":14,"33750":13,"34000":4}
+ALL 4-9 412x915: turning frames 661, p50 54.4; 1558 frames, 472 over 50 ms (30.3%), 11 of them on a frame that draws a picture for the first time (17 such frames)

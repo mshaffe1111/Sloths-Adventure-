@@ -30,12 +30,12 @@ class Cv {
   /** how many pictures were laid on it, and each since it was last cleared: the picture, its rows drawn, where its left side stands and the
    *  rows it fills there */
   laid = 0;
-  log: Array<{ img: unknown; x0: number; y0: number; y1: number; sy: number; sh: number }> = [];
+  log: Array<{ img: unknown; sx: number; x0: number; y0: number; y1: number; sy: number; sh: number }> = [];
   private ty = 0;
   private tx = 0;
   getContext() {
     const cv = this;
-    return { drawImage(img: unknown, ...a: number[]) { cv.laid++; const d = a.length === 8 ? a.slice(4) : a; cv.log.push({ img, x0: cv.tx + d[0], y0: cv.ty + d[1], y1: cv.ty + d[1] + d[3], sy: a[1], sh: a[3] }); },
+    return { drawImage(img: unknown, ...a: number[]) { cv.laid++; const d = a.length === 8 ? a.slice(4) : a; cv.log.push({ img, sx: a[0], x0: cv.tx + d[0], y0: cv.ty + d[1], y1: cv.ty + d[1] + d[3], sy: a[1], sh: a[3] }); },
       clearRect() { cv.log = []; }, setTransform(...m: number[]) { cv.tx = m[4]; cv.ty = m[5]; }, set globalAlpha(_v: number) {}, fillRect() {}, save() {}, restore() {}, scale() {}, createLinearGradient: () => ({ addColorStop() {} }), createRadialGradient: () => ({ addColorStop() {} }), set fillStyle(_v: unknown) {},
       set globalCompositeOperation(_v: string) {}, set imageSmoothingQuality(_v: string) {},
       getImageData(_x: number, y0: number, w: number, h: number) {
@@ -188,21 +188,29 @@ test("the wall is the tower's skin laid round once, straight on the view: only t
     assert.ok(shade[0].x0 === L && shade[0].y0 <= Math.max(0, top - lift) + 0.5 && shade[0].y1 >= Math.min(foot, vh * K) - 1, `${where}: the shade is over ${shade[0].y0}..${shade[0].y1}`);
   }
   assert.ok(views > 90 && met > 300, `${views} views, ${met} joints between two parts`);
+  // (and at a phone's own scales, where a slice at the edge can be under a px wide: no slice stands out past the rock, where no shade is)
+  for (const k of [1.7727, 1.8727, 1.91, 2]) for (let n = 0; n < 50; n++) {
+    const sh = sheet(), vw = 440;
+    drawSpire(sh.ctx, s, { centre: 900 + n * 23.7, camY: 1000, axis: vw / 2, vw, vh: 952, k, t: 0 }, []);
+    const rock = sh.calls.filter(isRock), L = Math.round((vw / 2 - s.r) * k), R = Math.round((vw / 2 + s.r) * k);
+    assert.ok(rock.length > 10);
+    assert.deepEqual([Math.min(...rock.map((c) => c.x0)), Math.max(...rock.map((c) => c.x1))].map((x) => +x.toFixed(6)), [L, R], `k ${k}, turn ${n}: the wall's sides`);
+  }
 });
 
 test('he stops and nothing shifts: standing still the same rows of the skin are at the same px as turning, from a sheet laid once; and the wall is never half a px from its place', () => {
   /** what row of which part of the skin is at each px down each column (its left side), the last laid on top */
-  type Lay = Array<{ img: unknown; x0: number; y0: number; y1: number; sy: number; sh: number }>;
+  type Lay = Array<{ img: unknown; sx: number; x0: number; y0: number; y1: number; sy: number; sh: number }>;
   const rows = (lay: Lay, dx: number, dy: number, vh: number): Map<number, string[]> => {
     const cols = new Map<number, Lay>(), out = new Map<number, string[]>();
     for (const c of lay) { const x = c.x0 + dx; if (!cols.has(x)) cols.set(x, []); cols.get(x)!.push(c); }
-    for (const [x, cs] of cols) out.set(x, Array.from({ length: Math.floor((vh * K) / 61) }, (_, i) => { const y = i * 61 + 0.5, c = cs.filter((q) => q.y0 + dy <= y && q.y1 + dy > y).at(-1); return c ? `${ids.indexOf(c.img) < 0 ? ids.push(c.img) - 1 : ids.indexOf(c.img)}:${(c.sy + ((y - c.y0 - dy) / (c.y1 - c.y0)) * c.sh).toFixed(3)}` : '-'; }));
+    for (const [x, cs] of cols) out.set(x, Array.from({ length: Math.floor((vh * K) / 61) }, (_, i) => { const y = i * 61 + 0.5, c = cs.filter((q) => q.y0 + dy <= y && q.y1 + dy > y).at(-1); return c ? `${ids.indexOf(c.img) < 0 ? ids.push(c.img) - 1 : ids.indexOf(c.img)}:${(c.sy + ((y - c.y0 - dy) / (c.y1 - c.y0)) * c.sh).toFixed(3)} from ${c.sx.toFixed(3)}` : '-'; }));
     return out;
   };
   const ids: unknown[] = [];
   // (a stamp's left side, on the view: its box's own corner is the higher of its two sides)
   const slices = (centre: number, camY: number, vw: number, vh: number): Lay => { const got: Lay = [], sh = sheet(), was = sh.ctx.setTransform, d = sh.ctx.drawImage as (...a: unknown[]) => void; let m = [1, 0, 0, 1, 0, 0];
-    Object.assign(sh.ctx, { setTransform: (...a: number[]) => { m = a; (was as (...a: number[]) => void)(...a); }, drawImage: (img: unknown, ...a: number[]) => { if (isSkin(img)) got.push({ img, x0: m[4] + a[4], y0: m[5] + a[5], y1: m[5] + a[5] + a[7], sy: a[1], sh: a[3] }); d(img, ...a); } });
+    Object.assign(sh.ctx, { setTransform: (...a: number[]) => { m = a; (was as (...a: number[]) => void)(...a); }, drawImage: (img: unknown, ...a: number[]) => { if (isSkin(img)) got.push({ img, sx: a[0], x0: m[4] + a[4], y0: m[5] + a[5], y1: m[5] + a[5] + a[7], sy: a[1], sh: a[3] }); d(img, ...a); } });
     drawSpire(sh.ctx, s, { centre, camY, axis: vw / 2, vw, vh, k: K, t: 0 }, []); return got; };
   for (const [vw, vh] of SHAPES) for (const at of [2000, 9000.5, 24310.25]) {
     const cams = [1000, 1003.3, 1030, 1077.7, 1150, 1300, 1290, 990.4, 700], turning = cams.map((y) => { draw(at - 7, y, vw, vh); return rows(slices(at, y, vw, vh), 0, 0, vh); });
@@ -219,6 +227,9 @@ test('he stops and nothing shifts: standing still the same rows of the skin are 
       assert.deepEqual([...rows(sheetPic.log, c.x0, c.y0 - c.sy!, vh)], [...turning[i]], `${vw}x${vh}, ${at}, the view at ${y}: not the same rows at the same px`);
     }
     assert.ok(lays >= 2 && lays <= 5, `the sheet was laid ${lays} times over ${cams.length} heights`);
+    // (a few steps on he stands again, the view as high as it was: the sheet is of the new place, not the last)
+    const y = cams[cams.length - 1], there = rows(slices(at + 60, y, vw, vh), 0, 0, vh), c = draw(at + 60, y, vw, vh).find((q) => q.img === sheetPic)!;
+    assert.deepEqual([...rows(sheetPic!.log, c.x0, c.y0 - c.sy!, vh)], [...there], `${vw}x${vh}, ${at + 60}: the sheet of the last place he stood`);
   }
   for (const k of [1.7727, 1.8727, 2]) for (let y = 0; y < 1500; y += 0.37) {
     const { line, at, per } = wallLine(s.ringY, 300 + y, 952, k), rows = WALL_H * per;

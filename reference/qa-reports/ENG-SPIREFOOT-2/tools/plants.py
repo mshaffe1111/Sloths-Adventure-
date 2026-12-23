@@ -1,4 +1,4 @@
-# plants for spireWays / spireFoot / spireMoves: each fault put into a copy of the game, the test must go red. python3 plants.py <repo> <copy dir> > plants.txt
+# plants for spireWays / spireFoot / spireMoves: each fault put into a copy of the game, the test must go red. python3 plants.py <repo> <copy dir> [one test's name] > plants.txt
 import subprocess, sys, os, shutil
 R, C = sys.argv[1], sys.argv[2]
 A, B, X = 'src/game/spire/spireArt.ts', 'src/game/engine.ts', 'src/game/spire/spireCtx.ts'
@@ -41,6 +41,7 @@ P = [
  ('a picture lifted 1.5 px at the rim alone', X, "Y = (q: number) => (m[5] - v.camY - R * (1 - Math.cos(q)) * TILT_SIN) * k;", "Y = (q: number) => (m[5] - v.camY - R * (1 - Math.cos(q)) * TILT_SIN) * k - (q > 1.17 ? 1.5 : 0);", 'spireMoves'),
  ('the slices laid flat (no lift)', X, "Y = (q: number) => (m[5] - v.camY - R * (1 - Math.cos(q)) * TILT_SIN) * k;", "Y = (q: number) => (m[5] - v.camY + 0 * q) * k;", 'spireMoves'),
 ]
+if len(sys.argv) > 3: P = [p for p in P if sys.argv[3] in p[4]]
 COPIES = [f'{C}/{i}' for i in range(3)]
 for c in COPIES:
     shutil.rmtree(c, ignore_errors=True); os.makedirs(c); shutil.copytree(R + '/src', c + '/src')
