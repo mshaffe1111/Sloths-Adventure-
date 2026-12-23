@@ -28,13 +28,14 @@ export function playBrink(room: BrinkRoom & { way?: readonly Way77[] }, setting:
     if (slip <= 0 && rnd() < DT * H.late * 0.25) slip = 0.08 + rnd() * 0.4;
     if (slip > 0) { slip -= DT; if (p.grounded) pad = {}; }
     sim.frame(pad); eye?.(sim, piece);
-    for (const q of piece.stones) if (!q.plat!.broken && p.y > q.r.y + 8 && p.y - 40 < q.r.y + q.s.size && p.x + 19 > q.plat!.x + 6 && p.x - 19 < q.plat!.x + q.s.size - 6) inStone++;
+    for (const q of piece.stones) if (!q.plat!.broken && q.plat!.height >= 50 && p.y > q.r.y + 8 && p.y - 40 < q.r.y + q.s.size && p.x + 19 > q.plat!.x + 6 && p.x - 19 < q.plat!.x + q.s.size - 6) inStone++;
   };
   const until = (pad: () => Pad, done: () => boolean, s = 12) => { for (const end = sim.t + s; sim.t < end && !done() && !out(); ) frame(pad()); return done(); };
   const wait = (s: number) => { for (let k = 0; k < s / DT; k++) frame({}); }, see = () => wait(HABITS.see + rnd() * H.late);
   const side = (d: number): Pad => (d > 0 ? { right: true } : { left: true }), quiet = () => piece.stones.every((q) => (q.r.phase === 'sleep' && !(room.slope && q.r.lost < Infinity)) || q.r.phase === 'in');
   const at = (q: RollerPiece['stones'][number]) => [Math.round(q.r.x + q.s.size / 2 - X), Math.round(F - q.r.y - q.s.size)];
-  const lie = (): Lain[] => piece.stones.map((q) => ({ mid: at(q)[0], up: at(q)[1], size: q.s.size }));
+  /** (home and asleep in a level floor it is nothing in his way; in a hole it is the hole's floor) */
+  const lie = (): Lain[] => piece.stones.filter((q) => !(q.r.phase === 'in' && q.plat!.height < 50 && room.hollow[1] === 0)).map((q) => ({ mid: at(q)[0], up: Math.round(F - q.plat!.y - q.s.size), size: q.s.size }));
   /** steer to x and stop there; in the air too */
   const steer = (x: number): Pad => (Math.abs(x - p.x) < 9 ? {} : side(x - p.x));
   const here = (m: RoomMap): Spot | undefined => { return m.spots.filter((q) => Math.abs(q.up - (F - p.y)) < 12).sort((u, v) => Math.abs(X + u.x - p.x) - Math.abs(X + v.x - p.x))[0]; };
@@ -71,6 +72,7 @@ export function playBrink(room: BrinkRoom & { way?: readonly Way77[] }, setting:
   };
   /** all lie still, and none has a laugh coming */
   const still = () => quiet() && piece.stones.every((z) => !(z.r.lost < Infinity));
+  const home = () => piece.stones.some((z) => z.r.phase === 'in');
   let lost = 0;
   see();
   for (let n = 0; n < wrong && !out(); n++) {
@@ -85,7 +87,8 @@ export function playBrink(room: BrinkRoom & { way?: readonly Way77[] }, setting:
     const k = can[Math.floor(rnd() * can.length)], q = piece.stones[k.i], x0 = q.r.x, want = k.next.undone ? was : k.next.stones, laughed = piece.log.filter((e) => e.what === 'laugh').length;
     const came = go(k.b.x, k.b.up, was[k.i].mid - k.d * (q.s.size / 2 + 30));
     // (he leaned on one in passing, long enough: that was a push too)
-    until(() => ({}), still, 16); if (JSON.stringify(lie()) !== JSON.stringify(was)) { log.push(`(in passing: ${lies(E, piece.stones)})`); continue; }
+    until(() => ({}), still, 16); if (home()) break;
+    if (JSON.stringify(lie()) !== JSON.stringify(was)) { log.push(`(in passing: ${lies(E, piece.stones)})`); continue; }
     if (!came && ++lost < 4) continue; // (one he brushed was put back meanwhile: again)
     if (!came) { log.push(`WRONG can't get at ${was[k.i].mid},${was[k.i].up}`); break; }
     lost = 0;

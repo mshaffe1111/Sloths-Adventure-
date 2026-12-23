@@ -101,7 +101,7 @@ const SCENES = {
     // 1: the wrong promise, its laugh, and the right one
     let L = of(0, 'little'); await lean(L, X[0] + 313, 240, 1, 'think', 1.2); await h.shot('1a-leans', st); await off(); await till(h, L, 'sleep', 0.6);
     await push(L, X[0] + 407, 240, -1); await h.shot('1b-down-beside-the-ledge', st);
-    await lean(L, X[0] + 168, 0, -1, 'in', 0.8); await off(); await h.shot('1c-home', st);
+    await lean(L, X[0] + 168, 0, -1, 'in', 0.1); await off(); for (const [k, t] of [['1c-rolls-in', 0.1], ['1d-turns-over', 0.4], ['1e-breathes-in', 1.15], ['1f-breathes-out', 1.7], ['1g-and-the-wall', 2.4], ['1h-asleep', 5]]) { await till(h, L, 'in', t); await h.shot(k, st); }
     // 2: into the hole with it, the laugh, back; the big one a floor
     L = of(1, 'little'); let B = of(1, 'big1');
     await lean(L, X[1] + 73, 240, 1, 'tip', 0.1); await h.shot('2a-over-the-edge', st); await off(); await till(h, L, 'sleep', 1); await h.shot('2b-that-was-no-good', st);

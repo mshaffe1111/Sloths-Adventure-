@@ -3,7 +3,7 @@
  * face, fast asleep; plain stone never budges, so a child sees from the door what will move. The body turns as it rolls, its face with it, and when it lies
  * still the face comes upright again by itself. A shut eye is a line, an open one a round hole with light in it (faceArt.ts). Flat fills, nothing made a frame.
  */
-import type { RollerLook } from './roller.ts';
+import type { NapLook, RollerLook } from './roller.ts';
 
 const INK = '#26262b', EDGE = '#5b5b63', BODY = '#a6a6ae', TOP = '#c9c9cf', RAISED = '#bcbcc4', LIGHT = '#fffbe8';
 
@@ -44,12 +44,14 @@ const rides = (half: number, corner: number, a: number): number => { const q = M
  * one roller: its box's left side and top, its size; `turn`: how far its body has rolled (radians), `face`: how far its face is off upright; `him`: where its
  * eye looks; `lit`: the little one, a ball; the others tumble, square with round corners
  */
-export function drawRoller(ctx: CanvasRenderingContext2D, x: number, y: number, size: number, little: boolean, look: RollerLook, turn: number, face: number, side: 1 | -1, him: { x: number; y: number }) {
+export function drawRoller(ctx: CanvasRenderingContext2D, x: number, y: number, size: number, little: boolean, look: RollerLook, turn: number, face: number, side: 1 | -1, him: { x: number; y: number }, nap?: NapLook) {
   const half = size / 2, corner = little ? half : size * 0.3, cx = x + half, foot = y + size, up = little ? 0 : rides(half, corner, turn), jig = look.laugh > 0.8 ? -Math.abs(look.rock) * 60 : 0;
   // (rocking: over its lower edge on the side he leans it to)
   const px = little ? 0 : Math.sign(look.rock) * (half - corner);
   ctx.save();
   ctx.translate(cx + px, foot + jig);
+  // (a breath in: rounder and up; and out, flat and wide)
+  if (nap) ctx.scale(1 - 0.02 * nap.air + 0.05 * nap.gone, 1 + 0.06 * nap.air - 0.07 * nap.gone);
   ctx.rotate(little ? look.rock * 1.6 : look.rock);
   ctx.translate(-px, -half - up);
   ctx.save();
@@ -75,9 +77,31 @@ export function drawRoller(ctx: CanvasRenderingContext2D, x: number, y: number, 
     eye(ctx, d * ex, ey, r, open, gx, gy, look.laugh, look.squeeze, d);
   }
   ctx.fillStyle = INK; ctx.strokeStyle = INK; ctx.lineWidth = 3 * k;
-  if (look.laugh > 0) { ctx.beginPath(); ctx.arc(0, 14 * k, 9 * k, 0, Math.PI); ctx.closePath(); ctx.fill(); }
+  if (nap && nap.blow > 0.05) { ctx.beginPath(); ctx.ellipse(0, 17 * k, 4.6 * k, (2 + 3.4 * nap.blow) * k, 0, 0, Math.PI * 2); ctx.fill(); }
+  else if (look.laugh > 0) { ctx.beginPath(); ctx.arc(0, 14 * k, 9 * k, 0, Math.PI); ctx.closePath(); ctx.fill(); }
   else { ctx.beginPath(); ctx.ellipse(0, (18 + 3 * look.yawn) * k, (7 - 2.5 * s + 6 * look.yawn) * k, (1.4 + 1.8 * s + 10 * look.yawn) * k, 0, 0, Math.PI * 2); ctx.fill(); }
   ctx.restore();
+}
+
+/** its long breath out, `u` 0..1 through it, from its mouth at (x, y) toward `d`: soft puffs that drift off, grow and are gone; and, asleep, the bubble at its nose */
+export function drawSigh(ctx: CanvasRenderingContext2D, x: number, y: number, d: 1 | -1, u: number, bubble: number) {
+  const was = ctx.globalAlpha;
+  if (u > 0 && u < 1) for (let i = 0; i < 7; i++) {
+    const v = (u * 1.55 - i * 0.11) / 0.62;
+    if (v <= 0 || v >= 1) continue;
+    ctx.globalAlpha = was * 0.85 * (1 - v) * Math.min(1, v * 6); ctx.fillStyle = '#f4f4f6'; ctx.strokeStyle = '#8e8e97'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.arc(x + d * (10 + 62 * v), y - 6 - (10 + 5 * (i % 3)) * v, 3.5 + 8 * v, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  }
+  if (bubble > 0.02) {
+    const r = 1.5 + 8 * bubble;
+    ctx.globalAlpha = was * 0.9; ctx.fillStyle = 'rgba(244,244,246,0.7)'; ctx.strokeStyle = INK; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.arc(x + d * (5 + r), y - 5 - r * 0.6, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  }
+  ctx.globalAlpha = was;
+}
+/** the near rim of its hollow, in front of it: it lies IN the floor */
+export function drawRim(ctx: CanvasRenderingContext2D, x: number, floor: number, half: number) {
+  ctx.fillStyle = EDGE; ctx.beginPath(); ctx.moveTo(x - half - 26, floor + 7); ctx.lineTo(x - half - 3, floor + 7); ctx.quadraticCurveTo(x, floor + 25, x + half + 3, floor + 7); ctx.lineTo(x + half + 26, floor + 7); ctx.lineTo(x + half + 26, floor + 40); ctx.lineTo(x - half - 26, floor + 40); ctx.closePath(); ctx.fill();
 }
 
 /** puffs behind his feet as they slip, `u` 0..1 through a shove */

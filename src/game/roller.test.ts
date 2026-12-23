@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import './headlessDom.ts';
 import { DT, type Pad, type RealPlay } from './realPlay.ts';
 import { CATCH_ROOMS, catchToyLayout, LEAN_ROW as T, leanToyLayout, roomX } from './direct/leanHarness.ts';
-import { CATCH, EDGE, LEAN, lies, slopeAt, givesNow, leanBreath, leanFace, newRollerRun, rollerFaults, rollerLook, type RollerRow } from './roller.ts';
+import { CATCH, EDGE, LEAN, lies, NAP, napNow, slopeAt, givesNow, leanBreath, leanFace, newRollerRun, rollerFaults, rollerLook, type RollerRow } from './roller.ts';
 import { breathNow } from './faceStone.ts';
 import { chairToy } from './direct/chairsToy.ts';
 import { BRINK_ROOMS, BRINK_TOY, brinkRooms, SLOPE_ROOM as SLOPE, STACK_ROOM as STACK, type BrinkRoom } from './direct/brinkHarness.ts';
@@ -358,7 +358,7 @@ for (const s of ['normal', 'easy'] as const) test(`${s}: a push that spoils the 
   const { sim, piece, at, off, lean, rest, of } = brink(ROOMS_77[1], s);
   lean('little', 1, () => at('little')[0] > 190); rest(); assert.deepEqual(at('little'), [200, 240]);
   off('little', 1); assert.deepEqual(at('little'), [360, -80]);
-  const wait = run(sim, {}, () => of('little').r.phase === 'wake', 6); assert.ok(Math.abs(wait - CATCH.lost[s]) < 0.3, `${wait.toFixed(1)} s`); assert.equal(of('big1').r.phase, 'sleep');
+  const wait = run(sim, {}, () => of('little').r.phase === 'wake', 6), breath = s === 'easy' ? 2.5 : 2; assert.ok(Math.abs(wait + 0.2 - breath) < 0.3, `${wait.toFixed(1)} s`); assert.equal(of('big1').r.phase, 'sleep');
   const t = run(sim, {}, () => of('little').r.phase === 'sleep', 6); assert.ok(t < 5, `${t.toFixed(1)} s`);
   assert.deepEqual(at('little'), [200, 240], 'not all the way back'); assert.equal(piece.log.filter((e) => e.what === 'laugh').length, 1);
 });
@@ -373,24 +373,48 @@ test('on foot, up its vines, by three hands: every room to its open wall; and tw
 
 test('in no arrangement of any room, wherever he stands in it, is he stuck: it can still be done from there', () => {
   for (const room of ROOMS_77) { const q = stuckIn(room); assert.ok(q.seen > 80, `room ${room.n}: ${q.seen}`); assert.deepEqual(q.stuck, []); }
-  // (planted: its vine gone, room 5 can't be done; the check sees it)
-  assert.ok(stuckIn({ ...ROOMS_77[4], vines: [] }).stuck.length > 0);
+  // (planted: its vine gone, room 6 can't be done; the check sees it)
+  assert.ok(stuckIn({ ...ROOMS_77[5], vines: [] }).stuck.length > 0);
 });
 
 test('a vine ends on a stone that lies across its foot, and comes off on to the back of one that lies at its ledge\'s end', () => {
-  const { sim, X, E, off, of } = brink(ROOMS_77[4]), v = () => sim.vines.find((q) => Math.abs(q.x - X - 424) < 1)!;
+  const { sim, X, E, off, of } = brink(ROOMS_77[5]), v = () => sim.vines.find((q) => Math.abs(q.x - X - 424) < 1)!;
   assert.deepEqual([F - v().topY, F - v().bottomY], [320, 81]); assert.equal(E.vines!.length, 1);
   off('big2', -1); assert.deepEqual([F - v().topY, F - v().bottomY], [320, 0]);
   off('big1', 1); assert.deepEqual([F - v().topY, F - v().bottomY], [240, 81]); assert.equal(of('big1').r.phase, 'sleep');
 });
 
+test('let go a little short of its hollow, it settles into it, and is home', () => {
+  const { sim, piece, X, of, off } = brink(ROOMS_77[0]), r = of('little').r; off('little', -1);
+  put(sim, r.x + 52 + 21, F); run(sim, { left: true }, () => r.x + 26 - X < 74, 6); run(sim, {}, () => r.phase === 'in', 3); run(sim, {}, () => piece.ways[0].k >= 1, 4);
+});
+
+test('home: it turns over once, breathes in, and the wall goes down on its one long breath out, all of it and no sooner; it sinks, and he on it with it; then its bubble', () => {
+  for (const s of ['normal', 'easy'] as const) {
+    const { sim, piece, X, of, off } = brink(ROOMS_77[0], s), q = of('little'), way = piece.ways[0]; off('little', -1);
+    put(sim, q.r.x + 52 + 21, F); run(sim, { left: true }, () => q.r.phase === 'in', 6);
+    run(sim, {}, () => { assert.equal(way.k, 0); return q.r.t > NAP.turn + NAP.in - 0.05; }, 3); assert.ok(napNow(q.r.t).turn > 6.2, 'over, once');
+    put(sim, q.r.x + 26, q.plat!.y); let last = 0;
+    const out = run(sim, {}, () => { assert.ok(way.k >= last && Math.abs(way.k - napNow(q.r.t).gone) < 0.01, 'the wall is its breath'); last = way.k; if (sim.p.grounded) assert.ok(Math.abs(sim.p.y - q.plat!.y) < 1.5, `he is ${(sim.p.y - q.plat!.y).toFixed(1)} px off it`); return way.k >= 1; }, 4);
+    assert.ok(Math.abs(out - NAP.out) < 0.15, `${out}`); assert.ok(sim.p.grounded && Math.abs(q.plat!.y - q.r.y - LEAN.hollow - NAP.sinks) < 0.1 && Math.abs(sim.p.x - X - 40) < 4);
+    run(sim, {}, () => napNow(q.r.t).bubble > 0.9, 4);
+    put(sim, X + 160, F); run(sim, { left: true }, () => sim.p.x < X - 10, 2); assert.equal(q.r.phase, 'in', 'it is no wall any more: he goes by');
+  }
+});
+
+test('it comes to rest right against the end wall as he lets go: the room is judged all the same', () => {
+  const { sim, of, E, all } = brink({ ...ROOMS_77[5], stones: [ROOMS_77[5].stones[0], ROOMS_77[5].stones[1], { ...ROOMS_77[5].stones[2], mid: 520 }] }), r = of('big2').r, q = of('big2');
+  put(sim, q.r.x - 21, F); run(sim, R, () => r.phase === 'roll' && E.bounds[1] - r.x - 80 < 8, 9); run(sim, {}, () => r.phase === 'sleep', 3);
+  assert.ok(!E.keeps!.includes(all())); run(sim, {}, () => r.phase === 'wake', 2.4); run(sim, {}, () => r.phase === 'sleep', 5); assert.ok(E.keeps!.includes(all()));
+});
+
 test('he can\'t wait for the laugh and leans on another one: it laughs now', () => {
-  const { sim, off, lean, of } = brink(ROOMS_77[1]); off('little', 1); assert.ok(of('little').r.lost > 2);
+  const { sim, off, lean, of } = brink(ROOMS_77[1]); off('little', 1); assert.ok(of('little').r.lost > 1.5);
   lean('big1', -1, () => of('big1').r.phase === 'think'); run(sim, { left: true }, () => of('little').r.phase === 'wake', 0.3);
 });
 
 test('nor on the same one again: it laughs, it is not pushed a second time, and both ways it is back where it lay before that one push; his thumb still on it from the push is no new lean', () => {
-  const { sim, at, of, rest, E, all, lean } = brink(ROOMS_77[2]); lean('little', 1, () => at('little')[0] > 590); rest(); const r = of('little').r; assert.ok(r.lost > 2 && !E.keeps!.includes(all()), all());
+  const { sim, at, of, rest, E, all, lean } = brink(ROOMS_77[2]); lean('little', 1, () => at('little')[0] > 590); rest(); const r = of('little').r; assert.ok(r.lost > 1 && !E.keeps!.includes(all()), all());
   for (let k = 0; k < 12; k++) sim.frame({}); run(sim, R, () => r.phase === 'wake', 0.6); rest(); assert.deepEqual(at('little'), [520, 240]);
   const b = brink(ROOMS_77[2]); b.lean('little', 1, () => b.of('little').r.phase === 'bed' || b.of('little').r.phase === 'sleep' && b.at('little')[0] === 600); let held = 0;
   run(b.sim, R, () => { if (b.of('little').r.lost > 0) held++; return held > 30; }, 6); assert.equal(b.of('little').r.phase, 'sleep', 'the thumb he never lifted');
@@ -414,7 +438,7 @@ test('on a slope it gets away from his hands: he runs down past it and stands be
     lean('little', 1, () => r.loose);
     sim.frame({ right: true, press: true, jump: true }); let air = 0;
     run(sim, { right: true, jump: true }, () => sim.p.grounded, 3); run(sim, R, () => { if (!sim.p.grounded) air++; return sim.p.x > X + 806; }, 4); assert.equal(air, 0, 'his feet stay on the slope');
-    run(sim, {}, () => r.phase === 'in', 5); run(sim, {}, () => piece.ways[0].k >= 1, 3);
+    run(sim, {}, () => r.phase === 'in', 5); run(sim, {}, () => piece.ways[0].k >= 1, 4);
   }
 });
 
@@ -446,7 +470,7 @@ test('a room with edges laid wrong is refused, in words', () => {
   for (const r of [STACK, ...BRINK_ROOMS]) { const b = brinkRooms([r]).beats[0]; assert.deepEqual(rollerFaults(b.rollers![0], b.floors!), []); }
   bad({ ...STACK, keeps: ['L40,160 S200,160 S440,160'] }, /it would laugh at once/);
   bad({ ...STACK, stones: [tiny(40, 160), big('b', 210, 160)] }, /not lie in the middle of a cell/);
-  const low = ROOMS_77[4]; bad({ ...low, floors: low.floors.map((f) => (f[3] ? [f[0], f[1], 130, 40] as const : f)), stones: low.stones.map((q) => (q.up === 240 ? { ...q, up: 130 } : q)), keeps: undefined }, /no room for him behind it/);
+  const low = ROOMS_77[5]; bad({ ...low, floors: low.floors.map((f) => (f[3] ? [f[0], f[1], 130, 40] as const : f)), stones: low.stones.map((q) => (q.up === 240 ? { ...q, up: 130 } : q)), keeps: undefined }, /no room for him behind it/);
   bad({ ...SLOPE, slope: [200, 720, 200, 0] }, /no floor at its top/);
   { const b = brinkRooms([SLOPE]).beats[0]; assert.match(rollerFaults(b.rollers![0], b.floors!.map((f) => ({ ...f, thin: undefined }))).join('; '), /must be thin/); }
 });

@@ -285,7 +285,8 @@ export function stepRoller(row: RollerRow, s: RollerStone, r: RollerRun, dt: num
   } else if (r.phase === 'bed') {
     const u = Math.min(1, r.t / LEAN.bed), x = r.from.x + ((E ? r.to : r.home.x) - r.from.x) * (1 - (1 - u) ** 2);
     r.rolled += x - r.x; r.x = x;
-    if (u >= 1) { r.v = 0; go('sleep', 'settle'); }
+    // (let go a little short of its hollow, it settles there too: and that is home)
+    if (u >= 1) { r.v = 0; if (E && row.hollow?.of === s.id && Math.abs(r.x + s.size / 2 - row.hollow.x) < 1 && Math.abs((row.hollow.floor ?? NaN) - r.y - s.size) < 2) go('in', 'in'); else go('sleep', 'settle'); }
   } else if (r.phase === 'wake') {
     if (E) r.home = { ...r.last };
     if (r.t >= LEAN.wake) go('laugh', 'laugh');
@@ -335,6 +336,21 @@ export function rollerLook(r: RollerRun): RollerLook {
   else if (r.phase === 'laugh') { o.laugh = 1; o.rock = 0.12 * Math.sin(r.t * 22); }
   else if (r.phase === 'home') { o.laugh = 0.7; o.near = o.far = 1; }
   return o;
+}
+
+/**
+ * HOME, the better joke of the two (DIRECT-54, 12-23): it rolls into its hollow, turns over once as in a bed (`turn` s), breathes in (`in`), and sinks `sinks` px on one long
+ * breath out (`out`); the wall goes down on that same breath. Then it sleeps: a bubble at its nose, in and out (`snore` s)
+ */
+export const NAP = { turn: 0.8, in: 0.4, out: 1.9, sinks: 14, snore: 3.4 } as const;
+export interface NapLook { /** how far it has turned over (radians) */ turn: number; /** under the floor (px) */ sunk: number; /** the breath in it: 0 .. 1 in, and out again */ air: number; /** blowing (0..1) */ blow: number; /** the breath out, 0..1: the wall */ gone: number; /** its bubble (0..1) */ bubble: number }
+/** `t` s after it rolled in */
+export function napNow(t: number): NapLook {
+  const a = NAP.turn, b = a + NAP.in, c = b + NAP.out, gone = ease((t - b) / NAP.out), after = t - c;
+  return {
+    turn: Math.PI * 2 * ease(t / a), sunk: LEAN.hollow * Math.min(1, t / 0.18) + NAP.sinks * gone, air: t < b ? ease((t - a) / NAP.in) : 1 - gone,
+    blow: ease((t - b) / 0.2) * (1 - ease((t - c + 0.25) / 0.25)), gone, bubble: after > 0.3 ? 0.5 - 0.5 * Math.cos(((after - 0.3) / NAP.snore) * Math.PI * 2) : 0,
+  };
 }
 
 /** how far it gives under his shoulder as it rocks (px, + right): he goes forward with it, and it shoves him back. In his hands, not only in the picture */
