@@ -4,11 +4,12 @@
 export type Pic = ImageBitmap | HTMLCanvasElement;
 
 /** a baked canvas made an ImageBitmap at once (through an OffscreenCanvas): a frame stamps a bitmap, never a canvas it might copy
- *  (PERFORMANCE-RULES §2.12; the first proof measured the rock drawn from its canvas at about 20 ms a frame headless). The canvas is let go */
-export function pic(cv: HTMLCanvasElement): Pic {
+ *  (PERFORMANCE-RULES §2.12; the first proof measured the rock drawn from its canvas at about 20 ms a frame headless). The canvas is let go.
+ *  `opaque`: nothing in it is see-through, so a frame only copies its px, never blends them (about a third less for the tower's skin) */
+export function pic(cv: HTMLCanvasElement, opaque = false): Pic {
   if (typeof OffscreenCanvas === 'undefined') return cv;
   const off = new OffscreenCanvas(cv.width, cv.height);
-  off.getContext('2d')!.drawImage(cv, 0, 0);
+  off.getContext('2d', { alpha: !opaque })!.drawImage(cv, 0, 0);
   cv.width = cv.height = 0;
   return off.transferToImageBitmap();
 }

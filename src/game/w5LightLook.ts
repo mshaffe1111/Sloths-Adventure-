@@ -105,6 +105,37 @@ function washOver(under: Under, mix: Mix, vw: number, vh: number): HTMLCanvasEle
   return cv;
 }
 
+/**
+ * The two laid at the screen's own size, once: stretched from its small canvas over the whole screen it was the dearest picture of a World 5 frame
+ * (a fifth of 5-4's), and it hardly ever changes. Made only when the same light has been asked for WASH_STILL frames running, so a light that
+ * is passing over, or a view easing wider, stretches as before. Null: stretch it
+ */
+const WASH_STILL = 4;
+/** (a whole number of the screen's own pixels) */
+const whole = (v: number) => Math.abs(v - Math.round(v)) < 0.01;
+/** the view's scale when it lies square on the screen from its very corner (never while it shakes), else null */
+function square(ctx: CanvasRenderingContext2D): { x: number; y: number } | null {
+  const T = typeof ctx.getTransform === 'function' ? ctx.getTransform() : null;
+  return T && !T.b && !T.c && !T.e && !T.f ? { x: T.a, y: T.d } : null;
+}
+let full: { cv: HTMLCanvasElement; key: string } | null = null;
+let asked = { key: '', n: 0 };
+function washFull(both: HTMLCanvasElement, key: string, w: number, h: number): HTMLCanvasElement | null {
+  const k = `${key}|${w}x${h}`;
+  if (full && full.key === k && !canvasLost(full.cv, 'wash at full size')) return full.cv;
+  asked = asked.key === k ? { key: k, n: asked.n + 1 } : { key: k, n: 1 };
+  if (asked.n < WASH_STILL) return null;
+  const cv = full && !canvasLost(full.cv, 'wash at full size') ? full.cv : document.createElement('canvas');
+  cv.width = w;
+  cv.height = h;
+  const g = cv.getContext('2d');
+  if (!g) return null;
+  g.imageSmoothingQuality = 'low';
+  g.drawImage(both, 0, 0, both.width, both.height, 0, 0, w, h);
+  full = { cv, key: k };
+  return cv;
+}
+
 /** a small picture made once and stretched where it is wanted: a lamp's round warm light, the low sun's glow, a sunbeam or a moon shaft
  *  (soft across, fading down its length to nothing) */
 type Pic = 'warm' | 'sun' | 'beam' | 'shaft';
@@ -179,6 +210,26 @@ const SKY_PX = 2;
 /** how far under the ground line a slanting beam's faded end reaches (a share of the ground line) */
 const SKY_DOWN = 1.06;
 const skies = new Map<'sun' | 'moon', { cv: HTMLCanvasElement; key: string }>();
+/** and that one laid at the screen's own size from its second frame on: it stands for five, and stretched it was the next dearest picture */
+const skyBig = new Map<'sun' | 'moon', { cv: HTMLCanvasElement; key: string; asked: string }>();
+function skyFull(which: 'sun' | 'moon', s: { cv: HTMLCanvasElement; key: string }, W: number, H: number, on: HTMLCanvasElement): HTMLCanvasElement | null {
+  const cw = Math.min(on.width, Math.ceil(W)), ch = Math.min(on.height, Math.ceil(H)), key = `${s.key}|${W}x${H}|${cw}x${ch}`;
+  let f = skyBig.get(which);
+  if (!f || canvasLost(f.cv, 'sky light at full size')) skyBig.set(which, (f = { cv: document.createElement('canvas'), key: '', asked: '' }));
+  if (f.key === key) return f.cv;
+  if (f.asked !== key) {
+    f.asked = key;
+    return null;
+  }
+  f.cv.width = cw;
+  f.cv.height = ch;
+  const g = f.cv.getContext('2d');
+  if (!g) return null;
+  g.imageSmoothingQuality = 'low';
+  g.drawImage(s.cv, 0, 0, s.cv.width, s.cv.height, 0, 0, W, H);
+  f.key = key;
+  return f.cv;
+}
 function staySky(ctx: CanvasRenderingContext2D, which: 'sun' | 'moon', vw: number, ground: number, strong: number, t: number, how: GlobalCompositeOperation): void {
   if (typeof document === 'undefined') return;
   const w = Math.ceil(vw / SKY_PX), h = Math.ceil((ground * SKY_DOWN) / SKY_PX), key = `${w}x${h}|${strong.toFixed(3)}|${lessMotion() ? 0 : t}`;
@@ -201,10 +252,14 @@ function staySky(ctx: CanvasRenderingContext2D, which: 'sun' | 'moon', vw: numbe
     s.key = key;
   }
   const quality = ctx.imageSmoothingQuality;
+  const sq = square(ctx), own = sq && skyFull(which, s, w * SKY_PX * sq.x, h * SKY_PX * sq.y, ctx.canvas);
   ctx.save();
   ctx.imageSmoothingQuality = 'low';
   ctx.globalCompositeOperation = how;
-  ctx.drawImage(s.cv, 0, 0, w, h, 0, 0, w * SKY_PX, h * SKY_PX);
+  if (own) {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.drawImage(own, 0, 0);
+  } else ctx.drawImage(s.cv, 0, 0, w, h, 0, 0, w * SKY_PX, h * SKY_PX);
   ctx.restore();
   ctx.imageSmoothingQuality = quality;
 }
@@ -236,10 +291,19 @@ function paintSky(g: CanvasRenderingContext2D, which: 'sun' | 'moon', vw: number
 export function drawLightRow(ctx: CanvasRenderingContext2D, vw: number, vh: number, mix: Mix, t: number, sources: readonly LightSource[] = [], cam = { x: 0, y: 0 }, under: Under | null = null): void {
   const both = under && washOver(under, mix, vw, vh);
   if (both) {
-    const q = ctx.imageSmoothingQuality;
-    ctx.imageSmoothingQuality = 'low';
-    ctx.drawImage(both, 0, 0, both.width, both.height, 0, 0, vw, vh);
-    ctx.imageSmoothingQuality = q;
+    const sq = square(ctx), W = sq ? vw * sq.x : 0, H = sq ? vh * sq.y : 0;
+    const own = sq && whole(W) && whole(H) ? washFull(both, over!.key, Math.round(W), Math.round(H)) : null;
+    if (own) {
+      ctx.save();
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.drawImage(own, 0, 0);
+      ctx.restore();
+    } else {
+      const q = ctx.imageSmoothingQuality;
+      ctx.imageSmoothingQuality = 'low';
+      ctx.drawImage(both, 0, 0, both.width, both.height, 0, 0, vw, vh);
+      ctx.imageSmoothingQuality = q;
+    }
   } else layWash(ctx, mix, vw, vh);
   const lit = mixed(mix, 'lights');
   if (!sources.length || lit <= 0.01) return;
@@ -265,5 +329,5 @@ export const barkAt = (row: readonly LightStop[] | undefined, x: number): string
 /** the backdrops to hold for the light shown: `pair` is the stop whose set is held, `two` the next one's with it, `s` where the light is */
 export function lightBackdrop(row: readonly LightStop[], pair: number, two: boolean, s: number): LightBackdrop {
   const next = two ? Math.min(pair + 1, row.length - 1) : pair, a = row[pair].mood, b = row[next].mood;
-  return { a: LIGHT_STEM[a], b: LIGHT_STEM[b], k: next > pair ? Math.min(1, Math.max(0, s - pair)) : 0, gradeA: MOOD_LOOK[a].grade, gradeB: MOOD_LOOK[b].grade, xA: pair ? row[pair].x : null, xB: next > pair ? row[next].x : null };
+  return { moodA: a, moodB: b, a: LIGHT_STEM[a], b: LIGHT_STEM[b], k: next > pair ? Math.min(1, Math.max(0, s - pair)) : 0, gradeA: MOOD_LOOK[a].grade, gradeB: MOOD_LOOK[b].grade, xA: pair ? row[pair].x : null, xB: next > pair ? row[next].x : null };
 }

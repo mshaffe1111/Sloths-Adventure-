@@ -30,10 +30,12 @@ import { warmCarving } from './w5Look.ts';
 import type { Carving } from './w5Kit.ts';
 import { backdropReady, setsReady, revealSet, stageUsesCanopy } from './paintedBackdrops.ts';
 import { perfNote } from './perfLog.ts';
+import { warmGroundKinds } from './terrain.ts';
+import { warmEnds } from './protoArt.ts';
 import { builtStageKeys, revealOf, type BuiltStage, type RevealStrips } from './stageManifest.ts';
 import { readyInvDress } from './art/invDress.ts';
 import { preloadEnabled, start } from './stagePreload.ts';
-import type { LevelConfig } from './types.ts';
+import type { LevelConfig, Platform } from './types.ts';
 
 /** what stageReady needs of the engine (GameEngine): its built stage, where it draws, and drawing one frame (never while it plays) */
 export interface ReadyEngine {
@@ -149,6 +151,13 @@ export async function readyBuiltStage(
   const mips = !live() && ctx ? warmSheetMips(ctx) : 0;
   // (and the ground plants those frames met become pictures, stamped from the first frame of play: envKit.ts)
   if (!live()) settleDecorBakes();
+  if (!live()) warmEnds(stage.platforms as readonly Platform[]);
+  // (and the earth of the blocks further on, a kind at a time: terrain.ts)
+  for (const make of warmGroundKinds(ctx)) {
+    if (live() || left() <= 0) break;
+    make();
+    await sleep(0);
+  }
   // and the first frame of play drawn once more, still under the card, from everything just baked and fitted: the sprite copies, the
   // fitted backdrop strips and the plant pictures are new canvases, and the first draw of each is the browser's upload of it. Left to
   // play, that upload was the first frame: 1.2-1.9 s of frozen first frame entering 1-1 and 8-1 on a slow CPU (warmup-5m, 2026-11-01).

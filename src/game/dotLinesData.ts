@@ -18,6 +18,7 @@ export const DOT_LINES: readonly DotLineRow[] = [
   ["lesson.cage", "", "lesson card", "move", "Hit the cage a few times to crack it open and set the friend free. Tap beside it: Punch the cage (stand close and keep punching)", "Tap twice to break the cage.", null, "tap", "cage"],
   ["lesson.climb.down", "", "lesson card", "move", "Slide down: Come back down", "Slide your thumb down to climb down.", null, "climb-down", "trunk"],
   ["lesson.climb.grab", "", "lesson card", "move", "Jump into the trunk: Grab on (a flick up beside it, then keep your thumb up)", "Flick up into the trunk to grab it.", null, "flick-up", "trunk"],
+  ["lesson.climb.grab.ladder", "", "lesson card", "move", "(her spire) Jump into the ladder: Grab on (a flick up beside it, then keep your thumb up)", "Flick up by the ladder to grab on.", null, "flick-up", "trunk"],
   ["lesson.climb.leap", "", "lesson card", "move", "Flick up while climbing: Leap off (a big jump away from the trunk)", "Flick up while climbing to leap off.", null, "flick-up", "branch beside the trunk"],
   ["lesson.climb.up", "", "lesson card", "move", "Hold your thumb up: Climb", "Slide your thumb up to climb.", null, "climb-up", "trunk"],
   ["lesson.eagle.duck", "", "lesson card", "move", "Slide down: Duck (a low duck can slip under a dive)", "Slide down to duck under its dive.", null, "slide-down", "swooping bird"],

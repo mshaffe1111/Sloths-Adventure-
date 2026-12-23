@@ -32,7 +32,7 @@ export interface Coat {
   u0: number; k: number;
 }
 /** `reach`: how far in it lies; `drop`: how far down the side is bare (px) */
-export interface CoatEnd { x: number; y: number; reach: number; drop: number; long: boolean }
+export interface CoatEnd { x: number; y: number; reach: number; drop: number; long: boolean; /** up against something higher */ wall?: true }
 
 const near = (a: number, b: number) => Math.abs(a - b) < 1;
 const spin = (x: number) => { const v = Math.sin(x * 12.9898) * 43758.5453; return v - Math.floor(v); };
@@ -50,7 +50,7 @@ export function coatsOf(row: Pick<FeastRow, 'cloths' | 'icing'>): Coat[] {
   }
   const endAt = (x: number, y: number, side: -1 | 1, room: number): CoatEnd | null => {
     const by = [...row.cloths, ...row.icing.map((r) => { const p = r.pts[side > 0 ? 0 : r.pts.length - 1]; return { x0: r.pts[0].x, x1: r.pts[r.pts.length - 1].x, y: p.y, bottom: Infinity }; })].filter((q) => near(side < 0 ? q.x1 : q.x0, x));
-    if (by.some((q) => q.y < y - 1)) return null;
+    if (by.some((q) => q.y < y - 1)) return room < 20 ? null : { x, y, reach: room, drop: 0, long: false, wall: true };
     const drop = Math.min(...by.map((q) => q.y - y), Infinity);
     return { x, y, reach: room, drop, long: drop > 130 && spin(x) > 0.45 };
   };
@@ -151,6 +151,15 @@ export function bakeIcingEnd(g: CanvasRenderingContext2D, long: boolean): void {
   }, line);
   shine(g, -1, 12, -2.4, long ? 46 : 28, 0, 2.8);
   shine(g, 8, top + 7, 34, top + 10, 3, 2.6);
+}
+
+/** where a coat comes up against a higher cake, for its left: its last drip turned up round to the wall, never a square stub */
+export function bakeIcingWall(g: CanvasRenderingContext2D): void {
+  g.translate(ICING.corner[0], ICING.corner[1]);
+  const top = -ICING.up, arch = top + ARCH, E = ICING.end;
+  const edge = () => { g.moveTo(0, top + 6); g.bezierCurveTo(1, top + 30, 5, top + 38, 13, top + 36); g.bezierCurveTo(19, top + 34, 18, arch + 3, 24, arch + 2); drip(g, 24, arch + 2, E - 24, top + 44, arch); };
+  finish(g, edge, () => { g.beginPath(); edge(); g.lineTo(E + 1, arch); g.lineTo(E + 1, top); g.lineTo(0, top); g.closePath(); g.fillStyle = paint(g, top); g.fill(); });
+  shine(g, 7, top + 8, 34, top + 10, 3, 2.6);
 }
 
 /** a cake's bare side, for its left: a baked crust, its edge a little uneven, darker outside; it repeats down */

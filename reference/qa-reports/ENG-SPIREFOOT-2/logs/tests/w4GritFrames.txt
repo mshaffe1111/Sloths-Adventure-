@@ -1,0 +1,23 @@
+TAP version 13
+# Subtest: a grit frame for every whole number, negative ones too, the list repeating both ways
+ok 1 - a grit frame for every whole number, negative ones too, the list repeating both ways
+  ---
+  duration_ms: 1.365375
+  type: 'test'
+  ...
+# Subtest: w4Grit.ts indexes its frame lists only through gritOf (a raw `% length` index reads past the list for a negative cycle)
+ok 2 - w4Grit.ts indexes its frame lists only through gritOf (a raw `% length` index reads past the list for a negative cycle)
+  ---
+  duration_ms: 1.122769
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 534.470328
+EXIT 0
