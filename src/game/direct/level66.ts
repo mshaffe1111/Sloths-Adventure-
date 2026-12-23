@@ -95,9 +95,9 @@ export function build66(s: Setting, to = 9): { layout: DirectLayout; marks: Mark
     beat('3 under, and under the water', 0.32);
     const f = bank(250); flag(f[0] + 90);
     // (each pool clear in its bunch's glow. The first bunch hangs over him: he drops in and swims beneath. The second sits on the water: he dives. THE THIRD GOES TO AND FRO,
-    //  the first light that does: he stands on the root till it comes by, gets in under it and keeps step. Nothing else is new there)
-    const [c] = gray('fly', 2160, [['w1', 300, 330], ['w2', 1030, 340], ['w3', 1585, easy ? 166 : 200]], [['fly1', 600, 120], ['fly2', 1310, 150]]);
-    bunch(c + 320, OVER, { light: 'w1' }); bunch(c + 1040, LOW, { light: 'w2' }); bunch(c + 1585, OVER, { light: 'w3' }); drift('w3', 325); b.flags!.push({ x: c + 1350, floor: WATER - ROOT });
+    //  the first light that does: he stands on the root till it comes by, gets in under it and keeps step. Its way is short: upright too he never loses sight of it)
+    const [c] = gray('fly', 2080, [['w1', 300, 330], ['w2', 1030, 340], ['w3', 1585, easy ? 166 : 200]], [['fly1', 600, 120], ['fly2', 1310, 150]]);
+    bunch(c + 320, OVER, { light: 'w1' }); bunch(c + 1040, LOW, { light: 'w2' }); bunch(c + 1585, OVER, { light: 'w3' }); drift('w3', 245); b.flags!.push({ x: c + 1350, floor: WATER - ROOT });
     const w = b.water!.at(-1)!; b.water![b.water!.length - 1] = { ...w, petals: [[c + 210, WATER + 40], [c + 320, WATER + 64], [c + 430, WATER + 40], [c + 900, WATER + 60], [c + 1040, WATER + 130], [c + 1180, WATER + 60]] };
   }
 
@@ -126,8 +126,8 @@ export function build66(s: Setting, to = 9): { layout: DirectLayout; marks: Mark
     const f = bank(460); flag(f[0] + 100); petal(f[0] + 230, 0);
     // ONE COMES TOWARD HIM: Flicker lights the way to a root and no more; past it there is a light of its own that goes to and fro, its bunch low on the water. He waits
     // on the root till it comes, gets into the front of it, and goes down under the bunch that rides behind
-    const [a] = gray('a', 1360, [['a', 270, easy ? 252 : 302], ['near', 1110, easy ? 166 : 200]], [['wait', 536, 124]]); pod(a + 32, 'a', [a - 200, a - 4], WATER - 110);
-    bunch(a + 1220, LOW, { light: 'near' }); drift('near', -325);
+    const [a] = gray('a', 1300, [['a', 270, easy ? 252 : 302], ['near', 1050, easy ? 166 : 200]], [['wait', 536, 124]]); pod(a + 32, 'a', [a - 200, a - 4], WATER - 110);
+    bunch(a + 1160, LOW, { light: 'near' }); drift('near', -265);
     const g = bank(440); flag(g[0] + 110); petal(g[0] + 270, 0);
     // LEAVE HIM OR BRING HIM: four pale roots go on over the dark (quicker; a miss is a heart), and there is a pod (stop, then swim). Both ways are a way
     const [c] = gray('b', 1330, [['b', 600, easy ? 538 : 645]], [['isle', 980, 220]]); pod(c - 40, 'b', [c - 150, c - 4]);
