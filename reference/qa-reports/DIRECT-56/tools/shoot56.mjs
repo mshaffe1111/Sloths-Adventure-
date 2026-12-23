@@ -72,7 +72,7 @@ const SCENES = {
       ['06d-the-cup-over-water', (n) => go(n, M.cups[1].x - 170, 0, 700, true)],
       ['06e-two-tables', (n) => go(n, cl('peek').x0 - 100, 0, 600)],
       ['06e-in-the-open', async (n) => { await h.stand(cl('peek').x1 + 110, at(cl('peek').x1 + 110), 0); await phase(2, 'tip'); await h.shot(n); }],
-      ['07-the-flower', (n) => go(n, M.flowers[0].x - 190, 0, 600)],
+      ['07-the-flower', (n) => go(n, M.flowers[0].x - 150, 0, 600)],
       ['07-peek', async (n) => { await h.stand(M.flowers[0].x - 10, M.flowers[0].y, 0); await phase(4, 'rest'); await phase(4, 'tip'); await h.shot(n); }],
       ['07-ducked-back', async (n) => { const c = cl('flowercloth'); await h.key('ArrowLeft', 350); await h.page.keyboard.down('ArrowDown'); await h.page.keyboard.down('ArrowLeft'); await phase(4, 'pour'); await h.step(250); await h.shot(n); await letGo(); await h.page.keyboard.up('ArrowLeft'); }],
       ['07-it-stands', async (n) => { await h.read(() => { window.__engine().w5.rude.view.thirsty[0].drunk = 2; }); await h.stand(M.flowers[0].x, M.flowers[0].y, 0); await phase(4, 'rest'); await phase(4, 'tip'); await h.key('ArrowLeft', 300); await phase(4, 'pour'); await h.step(1100); await h.shot(n); }],

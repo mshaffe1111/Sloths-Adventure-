@@ -110,8 +110,19 @@ const cupInHand = (out: number) => (ctx: CanvasRenderingContext2D, o: RudeDraw):
 export const TEA_COLORS = { safe: '#e9dc9c', hot: '#ff9a14', safeBead: '#ece2a8', safeEdge: '#a59a58', hotBead: '#f5a01c', hotEdge: '#9a5a08' } as const;
 /** the tea: how far toward him it leaves the spout (px), over how much of its fall it straightens, and its width at the spout and at the floor */
 export const TEA = { bend: 18, over: 80, w0: 15, w1: 7 } as const;
-/** the tea's face in the painted cup at 50 px wide (its foot at 0, 2): covered while the flower's cup is dry */
-const DRY = { x: -4, y: -31, rx: 14, ry: 3.6 } as const;
+/** the earth in the flower's painted cup (50 px wide, its foot at 0, 2), over the tea painted there: dry and cracked, or wet (a small code-drawn touch) */
+function cupEarth(c: CanvasRenderingContext2D, wet: boolean): void {
+  c.save();
+  c.beginPath();
+  c.ellipse(-0.6, -23.2, 15, 3.4, 0, 0, Math.PI * 2);
+  c.fillStyle = wet ? '#5a3d2c' : '#b99b77';
+  c.fill();
+  c.lineWidth = 1;
+  c.strokeStyle = wet ? '#3a2619' : '#7d6046';
+  c.stroke();
+  if (!wet) { c.beginPath(); c.moveTo(-12, -23.6); c.lineTo(-7, -22.4); c.lineTo(-4, -24.6); c.moveTo(-7, -22.4); c.lineTo(-6, -20.6); c.moveTo(4, -24.8); c.lineTo(7, -22.6); c.lineTo(12, -23.4); c.moveTo(7, -22.6); c.lineTo(6, -20.8); c.stroke(); }
+  c.restore();
+}
 /** STAND-INS: each from art already in the game, named; the bottom middle at (0, 0), facing left */
 const STAND_IN: Record<RudeFrame, (ctx: CanvasRenderingContext2D, o: RudeDraw) => boolean> = {
   clothHeap: (c) => drawW5Box(c, 'silkLump', -36, -24, 72, 26),
@@ -141,15 +152,29 @@ const STAND_IN: Record<RudeFrame, (ctx: CanvasRenderingContext2D, o: RudeDraw) =
       c.lineJoin = 'round';
       for (const [lw, col] of [[32, 'rgba(255, 190, 60, 0.09)'], [25, 'rgba(255, 196, 66, 0.13)'], [19, 'rgba(255, 206, 80, 0.2)'], [14, 'rgba(255, 220, 110, 0.55)']] as const) { c.lineWidth = lw; c.strokeStyle = col; c.stroke(); }
     }
+    // (its shape first, both sides one smooth line, filled with its own colour; the painted run is laid inside it, so no slice's edge or seam shows)
+    const half = (d: number) => (TEA.w0 + (TEA.w1 - TEA.w0) * Math.sqrt(Math.min(1, d / 190))) / 2 - 1;
+    c.save();
+    c.beginPath();
+    c.moveTo(at(0) - half(0), -h);
+    for (let d = 6; d < h; d += 6) c.lineTo(at(d) - half(d), -h + d);
+    c.lineTo(at(h) - half(h), 0);
+    c.lineTo(at(h) + half(h), 0);
+    for (let d = h - (h % 6 || 6); d >= 0; d -= 6) c.lineTo(at(d) + half(d), -h + d);
+    c.closePath();
+    c.fillStyle = o.hot ? '#f0951c' : '#d3c582';
+    c.fill();
+    c.clip();
+    c.globalAlpha *= 0.8;
     for (let d = 0; d < h; d += step) {
-      const k = Math.min(step, h - d), w = TEA.w0 + (TEA.w1 - TEA.w0) * Math.sqrt(Math.min(1, d / 190));
-      const v = (((d - run) % tile) + tile) % tile;
+      const k = Math.min(step, h - d), v = (((d - run) % tile) + tile) % tile, w = half(0) * 2 + 4;
       // (each slice slanted along the curve, so it runs smooth)
       c.save();
       c.transform(1, 0, (at(d + k) - at(d)) / k, 1, at(d), -h + d);
-      c.drawImage(pic, 0, (v / tile) * (pic.height - (step * pic.height) / tile), pic.width, (k * pic.height) / tile, -w / 2, 0, w, k + 0.6);
+      c.drawImage(pic, 0, (v / tile) * (pic.height - (step * pic.height) / tile), pic.width, (k * pic.height) / tile, -w / 2, 0, w, k + 0.2);
       c.restore();
     }
+    c.restore();
     // (hot: steam all along it; else a wisp)
     if (o.hot) for (let d = 26; d < h; d += 62) steamPuff(c, (d / 62) % 2 < 1 ? 13 : -9, -h + d, 0.75, (o.t ?? 0) + d * 0.013, 0.62, 0.3);
     else steamPuff(c, 6, -h * 0.55, 0.4, o.t ?? 0, 0.6, 0);
@@ -181,24 +206,28 @@ const STAND_IN: Record<RudeFrame, (ctx: CanvasRenderingContext2D, o: RudeDraw) =
     return true;
   },
   bell: (c) => drawW5(c, 'bell', 0, 0, 46),
-  // (thirsty: its stem hangs right over and its bud nods by the floor, out of an empty cup; each pour stands it up taller, `h` how many it has had)
+  // (thirsty: planted in a teacup of dry cracked earth, its stem hangs right over and its bud nods by the floor. A pour wets the earth and stands it up
+  //  taller; `h` how many it has had)
   wilted: (c, o) => {
-    const up = Math.min(1, (o.h ?? 0) / Math.max(1, THIRST.need[0] - 1)), top = 62 + 26 * up, lean = 40 - 26 * up, tip = 26 + 56 * up;
-    const stem = () => { c.beginPath(); c.moveTo(-2, -16); c.bezierCurveTo(-8, -16 - top * 0.6, lean * 0.2, -top - 8, lean * 0.75, -top + 4 - 10 * up); c.quadraticCurveTo(lean * 1.15, -top + 14 - 12 * up, lean * 1.1, -tip); };
+    const up = Math.min(1, (o.h ?? 0) / Math.max(1, THIRST.need[0] - 1)), top = 76 - 22 * up, lean = 44 - 34 * up, tip = 56 - 8 * up;
+    const ok = drawW5(c, 'teacup', 0, 2, 50);
+    cupEarth(c, up > 0);
+    const stem = () => { c.beginPath(); c.moveTo(-1, -22); if (up === 1) { c.quadraticCurveTo(-7, -36, lean * 1.1, -tip); return; } c.bezierCurveTo(-9, -22 - top * 0.55, lean * 0.2, -top - 8 * (1 - up), lean * 0.72, -top + 3); c.quadraticCurveTo(lean * 1.08, -top + 7, lean * 1.1, -tip); };
     c.save();
     c.lineCap = 'round';
-    stem(); c.strokeStyle = '#2f2a1c'; c.lineWidth = 9; c.stroke();
-    stem(); c.strokeStyle = up > 0 ? '#7f9a4c' : '#a08f52'; c.lineWidth = 5.5; c.stroke();
+    stem(); c.strokeStyle = '#1f1a14'; c.lineWidth = 8; c.stroke();
+    stem(); c.strokeStyle = up > 0 ? '#84a052' : '#9a9a5c'; c.lineWidth = 5; c.stroke();
     c.restore();
-    drawW5(c, 'orchidClosed', lean * 1.1, -tip, 46 + 6 * up, { rot: 2.75 - 2.2 * up });
-    const ok = drawW5(c, 'teacup', 0, 2, 50);
-    // (dry: nothing in the cup but its bare bottom, till the first pour)
-    if (up === 0) { c.fillStyle = '#d9cdbd'; c.beginPath(); c.ellipse(DRY.x, DRY.y, DRY.rx, DRY.ry, 0, 0, Math.PI * 2); c.fill(); c.strokeStyle = 'rgba(96, 74, 62, 0.75)'; c.lineWidth = 1; c.beginPath(); c.moveTo(DRY.x - 7, DRY.y - 1); c.lineTo(DRY.x - 1, DRY.y + 1); c.lineTo(DRY.x + 6, DRY.y - 1); c.stroke(); }
+    // (the bud's own stalk is painted a little left of its middle: its foot is set on the stem's end)
+    const w = 36 + 9 * up, rot = 2.85 - 2.55 * up, off = -0.133 * w;
+    drawW5(c, 'orchidClosed', lean * 1.1 - off * Math.cos(rot), -tip - off * Math.sin(rot), w, { rot });
     return ok;
   },
   bloomUp: (c) => {
-    drawW5(c, 'orchidPink', 0, -14, THIRST.w + 8);
-    return drawW5(c, 'teacup', 0, 2, 50);
+    drawW5(c, 'orchidPink', 0, -16, THIRST.w + 24);
+    const ok = drawW5(c, 'teacup', 0, 2, 50);
+    cupEarth(c, true);
+    return ok;
   },
   cup: (c) => drawW5(c, 'teacup2', 0, 0, 34),
 };
@@ -248,6 +277,16 @@ function teaPic(n: 'fall' | 'splash', hot = false): HTMLCanvasElement | null {
   c.fillRect(0, 0, cv.width, cv.height);
   c.globalCompositeOperation = 'destination-in';
   c.drawImage(im, f.x, f.y, f.w, f.h, 0, 0, cv.width, cv.height);
+  // (the splash is cut out of a wider one: its sides and foot fade away, so no straight edge is left)
+  if (n === 'splash') {
+    c.translate(cv.width / 2, cv.height * 0.44);
+    c.scale(cv.width / 2, cv.height * 0.42);
+    const g = c.createRadialGradient(0, 0, 0.55, 0, 0, 1);
+    g.addColorStop(0, 'rgba(0, 0, 0, 1)');
+    g.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    c.fillStyle = g;
+    c.fillRect(-1, -1.1, 2, 2.4);
+  }
   teaPics.set(key, cv);
   return cv;
 }
@@ -288,7 +327,54 @@ export function warmRude(need: { tea?: boolean; guard?: boolean; chestArt?: bool
 const RES = 2;
 /** room over the table's top in the picture (px) */
 const TOP = 8;
-/** the picture of a table `w` long, made once: its cloth's front (`cloth`), or the bare table */
+/** the hanging cloth under the lace: where it hangs from and to in the picture (px), its folds and how far apart they fall */
+const hang = (w: number) => { const n = Math.max(4, Math.round(w / 46)); return { t0: TOP + 9, foot: TOP + CLOTH.up - CLOTH.hem, n, sw: (w - 20) / n }; };
+/** its colour: cloth at the top, thin enough low down that the light comes through */
+const clothLight = (c: CanvasRenderingContext2D, y0: number, y1: number): CanvasGradient => {
+  const lit = c.createLinearGradient(0, y0, 0, y1);
+  lit.addColorStop(0, 'rgba(236, 224, 238, 0.98)');
+  lit.addColorStop(0.45, 'rgba(230, 212, 230, 0.82)');
+  lit.addColorStop(1, 'rgba(250, 224, 210, 0.46)');
+  return lit;
+};
+/** the hanging cloth of a table `w` long, made once, for behind the lace (drawCloth) */
+export function hangPic(w: number): HTMLCanvasElement | null {
+  if (typeof document === 'undefined' || !w5ArtReady()) return null;
+  const cv = document.createElement('canvas');
+  cv.width = Math.ceil(w * RES);
+  cv.height = Math.ceil((CLOTH.up + TOP) * RES);
+  const c = cv.getContext('2d');
+  if (!c) return null;
+  c.scale(RES, RES);
+  const { t0, foot, n, sw } = hang(w);
+  c.save();
+  c.beginPath();
+  c.moveTo(4, t0);
+  c.lineTo(w - 4, t0);
+  c.quadraticCurveTo(w - 3, foot - 14, w - 10, foot - 5);
+  for (let k = n - 1; k >= 0; k--) c.quadraticCurveTo(10 + (k + 0.5) * sw, foot + 7, 10 + k * sw, foot - 5);
+  c.quadraticCurveTo(3, foot - 14, 4, t0);
+  c.closePath();
+  c.clip();
+  c.fillStyle = clothLight(c, t0, foot);
+  c.fillRect(0, t0, w, foot - t0 + 8);
+  // (the folds: each a shade on one side and a light on the other, wider as it falls)
+  for (let k = 0; k <= n; k++) {
+    const x = 10 + k * sw;
+    for (const [d, col] of [[-1, 'rgba(112, 84, 128, 0.34)'], [1, 'rgba(255, 250, 252, 0.5)']] as const) {
+      c.beginPath();
+      c.moveTo(x, t0);
+      c.lineTo(x + d * 11, foot + 6);
+      c.lineTo(x, foot + 6);
+      c.closePath();
+      c.fillStyle = col;
+      c.fill();
+    }
+  }
+  c.restore();
+  return cv;
+}
+/** the picture of a table `w` long, made once: its cloth's lace and top (`cloth`; the cloth that hangs under it is hangPic), or the bare table */
 export function tablePic(w: number, cloth: boolean): HTMLCanvasElement | null {
   if (typeof document === 'undefined' || !w5ArtReady()) return null;
   const cv = document.createElement('canvas');
@@ -300,36 +386,7 @@ export function tablePic(w: number, cloth: boolean): HTMLCanvasElement | null {
   // STAND-IN (clothMid, clothEndL, clothEndR): the painted long lace tablecloth, stretched to the table, over a hanging cloth: round corners, folds that
   // fall from the top's edge to a hem in soft points, thin enough low down that the legs behind it show (LOOK-AGAIN, 12-22: it was a square box)
   if (cloth) {
-    const h = CLOTH.up - CLOTH.hem + 6, t0 = TOP + 9, foot = TOP + h - 6, n = Math.max(4, Math.round(w / 46)), sw = (w - 20) / n;
-    c.save();
-    c.beginPath();
-    c.moveTo(4, t0);
-    c.lineTo(w - 4, t0);
-    c.quadraticCurveTo(w - 3, foot - 14, w - 10, foot - 5);
-    for (let k = n - 1; k >= 0; k--) c.quadraticCurveTo(10 + (k + 0.5) * sw, foot + 7, 10 + k * sw, foot - 5);
-    c.quadraticCurveTo(3, foot - 14, 4, t0);
-    c.closePath();
-    c.clip();
-    const lit = c.createLinearGradient(0, t0, 0, foot);
-    lit.addColorStop(0, 'rgba(236, 224, 238, 0.98)');
-    lit.addColorStop(0.45, 'rgba(228, 212, 232, 0.9)');
-    lit.addColorStop(1, 'rgba(244, 222, 216, 0.68)');
-    c.fillStyle = lit;
-    c.fillRect(0, t0, w, foot - t0 + 8);
-    // (the folds: each a shade on one side and a light on the other, wider as it falls)
-    for (let k = 0; k <= n; k++) {
-      const x = 10 + k * sw;
-      for (const [d, col] of [[-1, 'rgba(112, 84, 128, 0.34)'], [1, 'rgba(255, 250, 252, 0.5)']] as const) {
-        c.beginPath();
-        c.moveTo(x, t0);
-        c.lineTo(x + d * 11, foot + 6);
-        c.lineTo(x, foot + 6);
-        c.closePath();
-        c.fillStyle = col;
-        c.fill();
-      }
-    }
-    c.restore();
+    const h = CLOTH.up - CLOTH.hem + 6;
     drawW5Box(c, 'doilyLong', 0, TOP - 4, w, h - 6);
     return cv;
   }
@@ -481,9 +538,10 @@ const swell = (x: number, bump: number, t: number): number => {
  * the cloth's front from its picture, its left at x0 on the floor y. `bump`: he is under it at that x: the drape swells over him and its hem lifts,
  * so his paws show; drawn in strips only there. One picture otherwise
  */
-export function drawCloth(ctx: CanvasRenderingContext2D, pic: HTMLCanvasElement, x0: number, y: number, w: number, bump: number | null, t: number): void {
+export function drawCloth(ctx: CanvasRenderingContext2D, pic: HTMLCanvasElement, x0: number, y: number, w: number, bump: number | null, t: number, hung?: HTMLCanvasElement | null): void {
   const top = y - CLOTH.up - TOP, h = CLOTH.up + TOP;
   if (bump === null) {
+    if (hung) ctx.drawImage(hung, x0, top, w, h);
     ctx.drawImage(pic, x0, top, w, h);
     return;
   }
@@ -498,6 +556,17 @@ export function drawCloth(ctx: CanvasRenderingContext2D, pic: HTMLCanvasElement,
     ctx.drawImage(pic, sx, 0, sw, pic.height, p, top - BUMP.up * k, q - p + 0.4, h + (BUMP.up - BUMP.lift) * k);
     if (lean) ctx.restore();
   };
+  // (the thin cloth is one sheet over him, stretched smooth: drawn in strips, their edges would show through it)
+  if (hung) {
+    const { t0, foot, sw } = hang(w), scallop = (x: number) => { const u = (((x - x0 - 10) / sw) % 1 + 1) % 1; return foot - 5 + 24 * u * (1 - u); };
+    for (const [p, q] of [[x0, a], [b, x0 + w]]) if (q - p >= 0.5) { const sx = (p - x0) * RES; ctx.drawImage(hung, sx, 0, Math.min(hung.width - sx, (q - p) * RES), hung.height, p, top, q - p, h); }
+    ctx.beginPath();
+    for (let x = a; ; x = Math.min(b, x + 4)) { ctx.lineTo(x, top + t0 - BUMP.up * swell(x, bump, t)); if (x >= b) break; }
+    for (let x = b; ; x = Math.max(a, x - 4)) { ctx.lineTo(x, top + scallop(x) - BUMP.lift * swell(x, bump, t)); if (x <= a) break; }
+    ctx.closePath();
+    ctx.fillStyle = clothLight(ctx, top + t0 - BUMP.up * 0.6, top + foot);
+    ctx.fill();
+  }
   slice(x0, a, 0);
   for (let p = a; p < b; p += BUMP.strip) {
     const q = Math.min(b, p + BUMP.strip), k0 = swell(p, bump, t), k1 = swell(q, bump, t);
