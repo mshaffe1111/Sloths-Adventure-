@@ -15,3 +15,6 @@ What hit the second one most: the hammer smash (5 to 10 times a fight) and the e
 | jumps what comes along the floor, goes in at the glow | lost 3 of 3, in 64 to 117 s, 21 to 38 of 46 left | lost 3 of 3, in 70 to 106 s, 16 to 26 left |
 
 The one who tries to read her does worse than the one who only punches. The bot was written for the Reaver and doesn't know her rings (jump the low, stay down for the high), so read it as "about".
+
+# The General as he is today (10-10, same two bots)
+`general-runs.txt`. Both lost all 12 fights, in 36 to 55 s. The one that tries to read him never got a single hit in on Normal (52 of 52 left). It was written for the Reaver and doesn't know him, so read it as "about".

@@ -1,0 +1,12 @@
+mash Normal 1 lost 38s hp 36 hurt 16 {"clawCombo":11,"warCry":3,"staffSlam":2} open 9 {"clawCombo":5,"warCry":3,"staffSlam":2} lives 0
+mash Normal 2 lost 37s hp 38 hurt 15 {"clawCombo":7,"staffSlam":4,"warCry":2} open 10 {"clawCombo":5,"staffSlam":4,"warCry":2} lives 0
+mash Normal 3 lost 36s hp 42 hurt 15 {"staffSlam":4,"warCry":3,"clawCombo":6} open 10 {"staffSlam":4,"clawCombo":4,"warCry":3} lives 0
+mash Easy 1 lost 41s hp 22 hurt 15 {"clawCombo":5,"warCry":4,"staffSlam":4} open 10 {"clawCombo":3,"warCry":4,"staffSlam":4} lives 0
+mash Easy 2 lost 55s hp 13 hurt 15 {"clawCombo":5,"staffSlam":16,"warCry":2,"ironCharge":1} open 15 {"clawCombo":5,"staffSlam":6,"warCry":4,"ironCharge":1} lives 0
+mash Easy 3 lost 43s hp 18 hurt 15 {"staffSlam":5,"clawCombo":5,"warCry":16} open 10 {"staffSlam":5,"clawCombo":3,"warCry":3} lives 0
+read Normal 1 lost 42s hp 52 hurt 16 {"spearThrow":2} open 11 {"warCry":6,"spearThrow":6} lives 0
+read Normal 2 lost 44s hp 52 hurt 16 {"spearThrow":2} open 12 {"warCry":6,"spearThrow":6} lives 0
+read Normal 3 lost 41s hp 52 hurt 16 {"spearThrow":4} open 11 {"spearThrow":6,"warCry":6} lives 0
+read Easy 1 lost 47s hp 36 hurt 16 {"spearThrow":3} open 12 {"warCry":6,"spearThrow":6} lives 0
+read Easy 2 lost 42s hp 36 hurt 16 {"spearThrow":2} open 11 {"warCry":6,"spearThrow":4,"staffSlam":1} lives 0
+read Easy 3 lost 45s hp 36 hurt 16 {"spearThrow":5} open 11 {"spearThrow":6,"warCry":6} lives 0
