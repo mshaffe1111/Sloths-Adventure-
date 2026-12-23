@@ -136,11 +136,11 @@ export function build68(s: Setting, to = 9): { layout: DirectLayout; marks: Mark
     under(690, 885, 2270); arc(855, 955, 2360);
     // (it runs on past the liana that hangs from it: who misses the next hop falls clear of that one, never into its arms)
     root(955, 1345, 2350, 'arch');
-    // TWO WAYS, and the ink shows which: straight on over two CRACKED branches, short, a breath each, the gray under them; or up onto a WHOLE pale root
-    // with a curl at its end, longer, where he may hang as long as he likes
-    for (const [x0, x1, up] of [[1430, 1545, 2300], [1625, 1725, 2306]] as const) creak(x0, x1, up);
-    claw({ x0: 1450, x1: 1600, up: 2436, roll: true, catch: true, round: 'right', grows: 'left' }); stilt(1438, STILT);
-    petal(1525, 2436); petal(1585, 2306, 60);
+    // TWO WAYS, and the ink shows which: he RUNS ON, down three CRACKED branches, short, a breath each, the gray under them, and one hop at the last; or he
+    // JUMPS, and has the WHOLE pale root over them, with a curl at its end, longer, where he may hang as long as he likes
+    for (const [x0, x1, up] of [[1348, 1468, 2336], [1470, 1590, 2322], [1592, 1712, 2308]] as const) creak(x0, x1, up);
+    claw({ x0: 1450, x1: 1600, up: 2466, roll: true, catch: true, round: 'right', grows: 'left' }); stilt(1438, STILT);
+    petal(1525, 2466); petal(1530, 2322, 40); petal(1652, 2308, 40);
     bird(1765, 2352); arc(1885, 1960, 2360); // (one more, over the gray, now that he knows)
     root(1960, 2240, 2350, 'shelf'); flag(2030, 2350);
   }
@@ -152,6 +152,8 @@ export function build68(s: Setting, to = 9): { layout: DirectLayout; marks: Mark
     //  catches the next, lower and a little further on; a stump stands at that one's near end, so there is no landing on it, only catching. It has a curl)
     claw({ x0: 1000, x1: 1800, up: 2706, roll: true, catch: true, grows: 'right', stumps: [{ x0: 1570, x1: 1690, up: 200 }, { x0: 1008, x1: 1090, up: 200 }] }); stilt(1812, STILT);
     claw({ x0: 730, x1: 1000 - DROP[s], up: 2566, roll: true, catch: true, round: 'left', grows: 'right', stumps: [{ x0: 890, x1: 994 - DROP[s], up: 150 }] }); stilt(1000 - DROP[s] + 12, STILT);
+    // (a hold under the letting go: who misses stands there, and jumps for the second root from below)
+    under(850, 985, 2436);
     petal(1700, 2706); petal(1390, 2706); petal(1300, 2706, 90); petal(1210, 2706); petal(810, 2566);
     liana(545, 2994, 2583); if (easy) under(425, 655, 2510);
     root(120, 365, 2610, 'arch'); flag(330, 2610);
@@ -166,6 +168,7 @@ export function build68(s: Setting, to = 9): { layout: DirectLayout; marks: Mark
     const a = LIP + GLIDE[s], c = a + 270 + DROP[s], d = c + 230 + GLIDE[s];
     claw({ x0: a, x1: a + 270, up: 3100, roll: true, catch: true, grows: 'left', stumps: [{ x0: a + 180, x1: a + 262, up: 200 }] }); stilt(a - 12, STILT);
     claw({ x0: c, x1: c + 230, up: 2960, roll: true, catch: true, round: 'right', grows: 'left', stumps: [{ x0: c + 6, x1: c + 100, up: 150 }] }); stilt(c - 12, STILT);
+    under(a + 175, c + 130, 2830); // (and here)
     claw({ x0: d, x1: d + 190, up: 3040, roll: true, catch: true, round: 'right', grows: 'left' }); stilt(d - 12, STILT);
     petal(a + 60, 3100); petal(c + 160, 2960); petal(c + 230 + 200, 3040, 60);
     if (easy) { under(690, 900, 2960); under(1500, 1760, 2890); }
@@ -206,7 +209,7 @@ export function build68(s: Setting, to = 9): { layout: DirectLayout; marks: Mark
 
   marks.way.push([560, 0], [830, 14], [1100, 28], [1350, 14], [1560, 0], [1560, 310], [1460, 320], [1190, 400], [1090, 350], [1030, 350], [1030, 740], [1130, 750], [1270, 750], [1270, 1130], [1170, 1140], [1030, 1140], [1030, 1510],
     [1130, 1520], [1300, 1520], [1390, 1600], [1460, 1590], [1560, 1620], [1660, 1568], [1770, 1568], [1770, 1890], [1670, 1900], [1400, 1900], [1265, 1960], [1115, 2020], [965, 2000], [810, 2070],
-    [650, 2040], [500, 2100], [400, 2030], [265, 2030], [265, 2340], [360, 2350], [660, 2350], [700, 2410], [790, 2366], [900, 2410], [980, 2350], [1290, 2350], [1350, 2420], [1450, 2312], [1580, 2312], [1630, 2370], [1600, 2436], [1700, 2480], [1825, 2352], [1890, 2420], [1970, 2350], [2144, 2350], [2144, 2790], [2040, 2790], [1860, 2810], [1700, 2836], [1640, 2712], [1450, 2712], [1380, 2712], [1010, 2712], [960, 2572], [760, 2572], [730, 2630], [750, 2696], [640, 2750], [545, 2710], [440, 2770], [330, 2740], [214, 2740], [214, 3240], [320, 3240], [550, 3240], [680, 3330], [940, 3196], [1220, 3196], [1290, 3056], [1470, 3056], [1530, 3120], [1490, 3180], [1620, 3270], [1880, 3136], [2070, 3136], [2130, 3200], [2160, 3260], [2220, 3260], [2220, 3720],
+    [650, 2040], [500, 2100], [400, 2030], [265, 2030], [265, 2340], [360, 2350], [660, 2350], [700, 2410], [790, 2366], [900, 2410], [980, 2350], [1290, 2350], [1350, 2420], [1450, 2342], [1580, 2342], [1630, 2400], [1600, 2466], [1700, 2500], [1825, 2352], [1890, 2420], [1970, 2350], [2144, 2350], [2144, 2790], [2040, 2790], [1860, 2810], [1700, 2836], [1640, 2712], [1450, 2712], [1380, 2712], [1010, 2712], [960, 2572], [760, 2572], [730, 2630], [750, 2696], [640, 2750], [545, 2710], [440, 2770], [330, 2740], [214, 2740], [214, 3240], [320, 3240], [550, 3240], [680, 3330], [940, 3196], [1220, 3196], [1290, 3056], [1470, 3056], [1530, 3120], [1490, 3180], [1620, 3270], [1880, 3136], [2070, 3136], [2130, 3200], [2160, 3260], [2220, 3260], [2220, 3720],
     [2040, 3720], [1755, 3720], [1590, 3760], [1420, 3800], [1140, 3616], [880, 3616], [840, 3680], [870, 3740], [740, 3790], [600, 3900], [480, 3845], [330, 3845], [240, 3928], [330, 3900], [560, 4010], [850, 4120], [1150, 4190], [1520, 4210], [1600, 4218], [1776, 4218], [1776, 4410], [1640, 4410], [1400, 4410],
     [1360, 4490], [1300, 4460], [1060, 4460], [1000, 4510], [930, 4430], [680, 4430]);
   lift = 0;
