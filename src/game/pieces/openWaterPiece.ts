@@ -55,6 +55,8 @@ export class OpenWaterPiece implements StagePiece {
   readonly stands: Stand[][];
   /** the waters a tide draws the far side of itself, once its deep is in: a tall one's deep would cover it (ENG-W6TIDE) */
   readonly late = new Set<number>();
+  /** waters gray still under their clear part: from this height down (y) nothing in them is seen, no sand either (tidePiece.ts) */
+  readonly shut = new Map<number, number>();
   /** the beds' ends have been fitted to the banks' painted faces (once the ground's art is in) */
   fitted = false;
   private readonly platforms: readonly Platform[];
@@ -481,6 +483,8 @@ export class OpenWaterPiece implements StagePiece {
     v.x1 = q.x + q.w / q.zoom + 8; v.y1 = q.y + q.h / q.zoom + 8;
     return v;
   }
+  /** a water's beds, less those the murk in it has shut over: none of their sand or weed is seen */
+  private bedsSeen(i: number): readonly Bed[] { const shut = this.shut.get(i); return shut === undefined ? this.beds[i] : this.beds[i].filter((b) => b.y - 24 < shut); }
   /** THE STILTS, behind every deck: one that stands on the ground behind the ground too, one in the water over the water's own picture */
   private drawStilts(ctx: CanvasRenderingContext2D, layer: 'under' | 'back', v: { x0: number; x1: number; y0: number; y1: number }) {
     for (const { post, earth, behind, by } of this.stilts) {
@@ -533,7 +537,7 @@ export class OpenWaterPiece implements StagePiece {
         // (over the ground's earth and under the petals in it)
         if (this.swims[i]) this.drawPatches(ctx, i, v, t);
       } else if (layer === 'world') {
-        if (r.kind === 'clear') drawClearBed(ctx, r, this.beds[i], t, v);
+        if (r.kind === 'clear') drawClearBed(ctx, r, this.bedsSeen(i), t, v);
         const shy = Number.isNaN(this.shakeX) ? -1 : this.roots[i].findIndex((q) => this.shakeX >= q.x && this.shakeX <= q.x + q.w);
         if (shy < 0) { if (this.roots[i].length) drawStiltLedges(ctx, this.roots[i], v); }
         else this.roots[i].forEach((q, k) => {
@@ -557,7 +561,7 @@ export class OpenWaterPiece implements StagePiece {
       } else {
         drawClearFront(ctx, r, this.beds[i], t, v, this.stands[i]);
         if (front !== undefined) drawMud(ctx, r, front, left ? 1 : -1, t, v);
-        drawSand(ctx, r, this.beds[i], t, v);
+        drawSand(ctx, r, this.bedsSeen(i), t, v);
         drawBankToes(ctx, this.beds[i], v);
       }
     }
@@ -733,6 +737,11 @@ export function fitBeds(r: OpenWaterRow, all: Bed[], platforms: readonly Platfor
     return !!(side === 'left' ? o?.nookL : o?.nookR);
   };
   const NOOK = 26;
+  // (ground beside it, a low step higher, wide enough for the sand to thin out on)
+  const steps = (x: number, side: 'left' | 'right', y: number) => {
+    const at = (d: number) => platforms.some((p) => p.type === 'solid' && !p.broken && !p.mud && p.height > 80 && x + d > p.x && x + d < p.x + p.width && y - p.y > 0 && y - p.y <= LOW_WALL * 2 && p.y + p.height > y + 40), d = side === 'right' ? -1 : 1;
+    return platforms.some((p) => p.type === 'solid' && !p.mud && p.height > 80 && Math.abs((side === 'left' ? p.x : p.x + p.width) - x) < 8 && y - p.y > 0 && y - p.y <= LOW_WALL && p.y + p.height > y + 40) && at(d * 30) && at(d * (UNDER_FACE - 4));
+  };
   // (one floor, some of it open and some under what hangs there: one run of sand from end to end, drawn once, with the ends of its two outer beds)
   const run = all.filter((b) => !b.bare).sort((a, b) => a.w0 - b.w0 || a.y - b.y), used = new Set<Bed>();
   for (const b of run) {
@@ -747,6 +756,9 @@ export function fitBeds(r: OpenWaterRow, all: Bed[], platforms: readonly Platfor
     }
     if (!b.endL && b.endR !== 'open' && b.x0 === b.w0 && nooked(b.w0, 'right', b.y)) { b.endL = 'under'; b.x0 = b.w0 - NOOK; }
     if (!b.endR && b.endL !== 'open' && b.x1 === last.w1 && nooked(last.w1, 'left', b.y)) { b.endR = 'under'; b.x1 = last.w1 + NOOK; }
+    // (under a hanging thing and up to a low step of its own ground: its neighbour in the open is another bed's, so it had no end at all and began on a cut. It drifts in like any other)
+    if (!b.endL && b.x0 === b.w0 && steps(b.w0, 'right', b.y)) { if (b.endR === 'open') b.endL = 'open'; else { b.endL = 'under'; b.x0 = b.w0 - UNDER_FACE; } }
+    if (!b.endR && b.x1 === last.w1 && steps(last.w1, 'left', b.y)) { if (b.endL === 'open') b.endR = 'open'; else { b.endR = 'under'; b.x1 = last.w1 + UNDER_FACE; } }
   }
 }
 
