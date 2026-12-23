@@ -1,4 +1,7 @@
-# 7-3 "TEN CHAIRS": the plan (DIRECT-54, Wed 12-23). WAITING FOR THE LEAD'S GO
+# 7-3 "TEN CHAIRS": the plan (DIRECT-54, Wed 12-23). ACCEPTED by the lead, 2:19 PM
+
+**Ruled then:** the eleventh chair is the last hop, and nobody says a word about it. Put out of the same carving twice, the giants stand still a quarter longer, on both settings, unsaid. The first 700 px get a second road or shrink to 400. If the level feels long, beat 2 goes. ENG-W6LIGHTS builds A, B and C in gray blocks.
+**CORRECTED at 2:21 PM, my mistake:** I had the upright view as 638 px of the world wide. The live camera shows 440 by 952. So a chair's back is 58 px on that phone, and 39 at the brief's size, not 40 and 27. The bigger chairs still stand, for a smaller reason: his own head no longer covers the next seat.
 
 Picture: `wall.png`. Read: the brief (7-3 half), w7-journey, the carvings page, RULES, the level card.
 **CHECKED** = I ran it today. **GUESS** = nobody has. Nothing is laid, and nothing should be before Matt picks World 7.
@@ -29,7 +32,20 @@ Seconds are a quick hand's. Tries are child / grown-up on Normal, all GUESS exce
 
 ## The height line (x: y, smaller is higher)
 `0: 1500 | 500: 1460 | 700: 1460, chairs 1380 1300 1220 | 1300: 1220 | 1500: 1400 the court | 1900: 1400, seats 1320 to 1000 | 2140: 920 terrace | 2400 gap | 2550: 860 | 2700 gap | 2850: 940 (low road 1180) | 3000: 900 | seats 980 to 1300 | 3350: 1380 the bank | 3850: 1380, seats 1300 to 980, sill 900, seats 820 to 500 | 4260: 430 the eleventh | 4400: 400 the door`
-Up 480, along, down 480, up 980. **The same line both ways up.** Upright (638 by 1,381 of the world) he sees a whole flight and more. Sideways (about 540 high) he sees his chair and about the next three. On the way DOWN sideways he may not see far enough under him; then the camera must look further down, or that beat is a blind jump. Not measured: the first thing to look at on grey blocks.
+Up 480, along, down 480, up 980. **The same line both ways up.**
+
+## What he sees on the wall (CHECKED 2:20 PM: the engine's own camera, `models/wall-view.ts`, three orders, standing on each seat)
+| Phone | View, px of the world | Going DOWN: under his feet | Going UP: over his feet, clear of the hearts |
+|---|---|---|---|
+| sideways 844 x 390 | 1169 x 540 | 205 to 273 | **140** once he is two seats up |
+| sideways, the lowest, 782 x 288 | 1466 x 540 | 146 to 218 | **122 to 155** |
+| upright 390 x 844 | 440 x 952 | 385 to 468 | 342 |
+
+- **The way down is not a blind jump.** The next seat is 80 under him and he always sees it. The one after, at 160, shows too, except on the lowest phone.
+- **The last climb is the one that is blind, sideways.** The chair he calls is 160 over his feet and its face goes up to 230. He sees 140. Its eyes open behind the hearts, and that is the whole crux. The brief's 60 px rows have the same fault (120, and a face up to 164).
+- **Upright a far chair can be cut at the side,** because the view leads the way he faces.
+- **What the camera must do: hold the wall.** While he is on one, the view keeps the whole width of it (284 px), and from his feet 240 px up when he climbs, 180 px down when he goes down. That fits every phone above (the lowest sideways has 330 px clear). The engine can do it already: a piece asks with `host.focus(box)`, as the vine snake does (`pieces/vineSnakePiece.ts:113`). So it is a few lines in piece A, not a new piece.
+- **Stepping down** (CHECKED, `models/step-down.ts`): 2 and 3 columns over, he just walks off: 100 of 100 ways land. 1 column, straight off the edge and curl back: 75. 4 columns wants a small hop: 100. **Straight down under him: 25, so no chair may lie right under the ledge he starts from.** The top ledge therefore ends beside the wall, not over its middle.
 
 ## The last 20 seconds
 Seconds 20 to 8: the top flight, a chair a second, everything under him going in. The tenth is the one that kept its back to him; it turns round as he lands.
@@ -37,7 +53,7 @@ Seconds 8 to 0: one hop from the tenth to **the eleventh**, on its own stump ove
 No walk at the end. The brief's 600 px of easy ground at the top is gone.
 
 ## What I would do better than the brief
-1. **Bigger chairs. CHECKED in the game's own jump** (`models/hop-window.ts`): rows 80 for 60, seats 84 for 64, the same columns 50. The brief's chair back is 27 px on an upright phone and his own head covers the next one; mine is 40, the size of a square in the carving. It costs nothing: hops of 0 to 3 columns land in 80 to 88 of 100 ways to press, by a hand that steers back when it overshoots (with one jump, the misses are 0.1 s taps), and the one wide hop, 4 columns, is 82 with two jumps, exactly as at the brief's size. All 120 orders still go. The terrace moves from 360 to 480 up. The last climb by the brief's own clock model at this size: a child falls 0.2 times, 14 s, as before. Two rows are 160 px and two jumps reach 166, so skipping a chair is possible and only just.
+1. **Bigger chairs. CHECKED in the game's own jump** (`models/hop-window.ts`): rows 80 for 60, seats 84 for 64, the same columns 50. The brief's chair back is 39 px on an upright phone and his own head covers the next one's seat; mine is 58. It costs nothing in the hand: hops of 0 to 3 columns land in 80 to 88 of 100 ways to press, by a hand that steers back when it overshoots (with one jump, the misses are 0.1 s taps), and the one wide hop, 4 columns, is 82 with two jumps, exactly as at the brief's size. All 120 orders still go. The terrace moves from 360 to 480 up. The last climb by the brief's own clock model at this size: a child falls 0.2 times, 14 s, as before. Two rows are 160 px and two jumps reach 166, so skipping a chair is possible and only just.
 2. **The same climb three times is once too often.** The brief climbs the first five at 5, at 7 and again at 9. Mine goes up them, down them, and then up them on the clock. It also brings him to the water, where the second carving belongs.
 3. **He plays the end, he doesn't stroll through it.** The eleventh chair is the last ask. If you feel nobody should tread on that chair, say so: then it stands beside the door, and the last hop is to a plain stump.
 4. **The breath after the first carving is his:** petals to catch, not two seconds of standing.
@@ -58,7 +74,7 @@ No walk at the end. The brief's 600 px of easy ground at the top is gone.
 | D | **The checks with an order that varies:** every order laid and flown on both settings, not one | S-M, 2 h | all three walls |
 | E | **Two hands for the bots:** one that plays a carving inside a whole run, one that waits for a chair. ENG-W7DIG has hands for the crossing alone | M, 3 h | without them no count |
 | F | The knocked-over chair that gets up late | S, 1 h | 1 |
-| G | The camera looking further down on a way down | S, or HAVE: I have not looked | 6, sideways |
+| G | The camera holds the wall | HAVE (`host.focus`), a few lines inside A | 6, and above all 8 |
 | H | Art: ten small animals and their ten chair backs at 66 by 70; blocks, seats, the wall's broken edge; shins; the plain chair | the lead's | |
 
 A, B and C first, together: with grey blocks they are beats 3 to 5, two minutes of play, and that is where a child either says the sentence or doesn't.
