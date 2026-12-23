@@ -1,0 +1,9 @@
+RED | apart = easy ? APART.easy : APART.normal -> apart = 0 |   error: 'Missing expected exception.'   code: 'ERR_ASSERTION' 
+RED | { if (near < SEE) this.clock[i] = -RINGS.first; else return; } -> { this.clock[i] = -RINGS.first; } |   error: 'too far off: nothing'   code: 'ERR_ASSERTION' 
+RED | fromX: q.x, toRoot: true -> fromX: q.x |   error: |-     easy: once, not the hit and the water both 
+RED |     this.rows.forEach((row, i) => {
+      const all = this.mine[i]; ->     this.rows.forEach((row, i) => {
+      const all = this.mine[i];
+      if (row.at === 'him' && !Number.isNaN(this.clock[i])) all[0].x = p.x; |   error: 'it stayed where it rang'   code: 'ERR_ASSERTION' 
+RED | if (s < t.rings) return { phase: 'rings', u: s / t.rings, top: 0 }; -> if (s < t.rings * 0.4) return { phase: 'rings', u: s / t.rings, top: 0 }; else if (s < t.rings) return { phase: 'hang', u: 0, top: high }; |   error: 'normal: rings hang rise hang drop quiet rings hang rise hang drop quiet rings hang rise hang drop'   code: 'ERR_ASSERTION' 
+RED |     if (t1 > a && t0 < b) return true; ->     if (t1 > a && t0 < b) return false; |   error: 'watching {"caught":0,"back":24}, not watching {"caught":0,"back":23}'   code: 'ERR_ASSERTION' 

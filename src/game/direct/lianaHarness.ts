@@ -26,3 +26,24 @@ export function lianaToyLayout(_setting: Setting): DirectLayout {
     ],
   };
 }
+
+/** A CHAIN on a hand-made stage (ENG-STEPFOOT, for 6-8's long curve): three lianas over deadly water, no perch between, to the right or (`dir` -1) to the left.
+ *  `wall`: a wall stood between the second and the third, as a storey's side might. The lianas' x's are asked of lianaChainRow */
+export const lianaChainRow = (dir: 1 | -1) => {
+  const W = 2600, X = (x: number) => (dir > 0 ? x : W - x);
+  return { W, floor: 580, water: 900, lip: X(900), bank: X(1912), x: [1088, 1388, 1700].map(X), top: 153, bottom: 563, X };
+};
+export function lianaChainLayout(dir: 1 | -1, o: { without?: number; wall?: boolean } = {}): DirectLayout {
+  const R = lianaChainRow(dir), span = (a: number, b: number) => { const [p, q] = [R.X(a), R.X(b)]; return { x0: Math.min(p, q), x1: Math.max(p, q) }; };
+  return {
+    width: R.W, height: 1300, spawn: { x: R.X(140), floor: R.floor }, exit: { x: R.X(2400), floor: R.floor }, waterY: R.water, tempo: LIANA_TEMPO,
+    beats: [
+      { name: 'the ledge', ...span(0, 900), floors: [{ ...span(0, 900), y: R.floor }], flags: [{ x: R.X(400), floor: R.floor }] },
+      {
+        name: 'the chain', ...span(900, 1912), lianas: R.x.filter((_, i) => i !== o.without).map((x) => ({ x, top: R.top, bottom: R.bottom })),
+        ...(o.wall ? { floors: [{ ...span(1520, 1560), y: 100, thin: 700 }] } : {}),
+      },
+      { name: 'the bank', ...span(1912, R.W), floors: [{ ...span(1912, R.W), y: R.floor }] },
+    ],
+  };
+}
