@@ -21,7 +21,7 @@ import { depthAt, SWIM, type CalmPool } from '../swim.ts';
 import type { Platform, PlayerState } from '../types.ts';
 import type { VeilLight } from '../lightField.ts';
 import { LIGHT, lightNow, swimsGray, type LitNow, type WaterLight } from '../waterLight.ts';
-import { CROWN_HALF, drawLight, warmLight } from '../waterLightArt.ts';
+import { CROWN_HALF, drawLight, SHAFT, warmLight, type Land } from '../waterLightArt.ts';
 import { drawWarning, warmRings } from '../ringsArt.ts';
 import { drawLashed, drawStiltDecor, drawStiltLedges, SET_FRAMES, stiltArtReady, type StiltDecor, type StiltLedge } from '../w6StiltArt.ts';
 import { DECK } from '../w6Deck.ts';
@@ -691,6 +691,20 @@ export class OpenWaterPiece implements StagePiece {
     return out;
   }
   private readonly spans: Patch[] = [];
+  /** the banks past a water's ends that a light over it (its middle x, `half` wide) falls on too, left to right (waterLightArt.ts drawLight; READ-2 in 6-9: its haze ended in a
+   *  straight line across the bank, at the water's height) */
+  private landsIn(r: OpenWaterRow, x: number, half: number): readonly Land[] {
+    const out = this.lands;
+    out.length = 0;
+    if (!skyHour() || (x - half >= r.x0 && x + half <= r.x1)) return out;
+    for (const p of this.platforms) {
+      if (p.type !== 'solid' || p.broken || p.height < 60 || p.y >= r.y || p.y + p.height <= r.y) continue;
+      const a = Math.max(p.x, x - half), b = Math.min(p.x + p.width, x + half);
+      if (b > a && (b <= r.x0 + 1 || a >= r.x1 - 1)) out.push({ a, b, y: p.y });
+    }
+    return out.sort((p, q) => p.a - q.a);
+  }
+  private readonly lands: Land[] = [];
   /** over the ground, behind him: the bed under its murk, the gray, the lights' water in it, and what each light comes from */
   private drawPatches(ctx: CanvasRenderingContext2D, i: number, v: { x0: number; x1: number; y0: number; y1: number }, t: number) {
     const r = this.rows[i], on = this.lamps(i, v);
@@ -704,7 +718,7 @@ export class OpenWaterPiece implements StagePiece {
       const q = this.lit[i][k], from = l.from ?? (l.to !== undefined ? 'firefly' : 'leaf');
       const wide = Math.max(l.r * 1.4, from === 'leaf' ? CROWN_HALF : 0);
       if (q.x + wide < v.x0 || q.x - wide > v.x1) return;
-      drawLight(ctx, from, q.x, r.y, q.r, q.k, l.up ?? (from === 'firefly' ? LIGHT.flyUp : LIGHT.leafUp), t, v.y0);
+      drawLight(ctx, from, q.x, r.y, q.r, q.k, l.up ?? (from === 'firefly' ? LIGHT.flyUp : LIGHT.leafUp), t, v.y0, this.landsIn(r, q.x, q.r * SHAFT));
       // (small fish keep to the light, nearer its middle the deeper they are)
       if (q.r > 60) for (let n = 0; n < 3; n++) {
         const w = t * (0.5 + n * 0.13) + n * 2.1 + k, fx = q.x + Math.sin(w) * (q.r * (0.72 - 0.14 * n)), fy = r.y + Math.min(r.bed - r.y - 60, 70 + n * 44) + Math.sin(w * 1.7) * 10;

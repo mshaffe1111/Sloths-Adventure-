@@ -110,14 +110,25 @@ const PAINT: Record<LightFrame, (g: G, w: number, h: number) => void> = {
   },
 };
 
-/** what the light comes from, and its shaft down onto the water: `half` its lit half width now, `k` how far open, hung `up` px over the water; `sky`: the picture's top */
-export function drawLight(ctx: G, from: 'leaf' | 'firefly' | 'roof' | 'none', x: number, y: number, half: number, k: number, up: number, t: number, sky: number): void {
+/** ground a shaft falls on: a..b, its top */
+export interface Land { a: number; b: number; y: number }
+/** a shaft is this many times as wide as the water it lights */
+export const SHAFT = 1.12;
+/** what the light comes from, and its shaft down onto the water: `half` its lit half width now, `k` how far open, hung `up` px over the water; `sky`: the picture's top;
+ *  `lands`: the ground standing in the shaft past the water's ends, left to right: there it falls on the ground's top, not down to the water's height inside the earth */
+export function drawLight(ctx: G, from: 'leaf' | 'firefly' | 'roof' | 'none', x: number, y: number, half: number, k: number, up: number, t: number, sky: number, lands: readonly Land[] = []): void {
   if (from === 'none') return;
   const g = ctx.globalAlpha, top = y - up;
   const s = pic(from === 'firefly' ? 'flyShaft' : 'shaft');
   if (s && half > 4) {
     ctx.globalAlpha = g * (0.35 + 0.5 * k) * (from === 'firefly' ? 0.75 : 1);
-    drawBands(ctx, s, x, half * 1.12, top, up + 4, shaftAt);
+    let a = -Infinity;
+    for (const l of lands) {
+      if (l.a > a) drawBands(ctx, s, x, half * SHAFT, top, up + 4, shaftAt, a, l.a);
+      drawBands(ctx, s, x, half * SHAFT, top, up + 4, shaftAt, Math.max(a, l.a), l.b, l.y + 2);
+      a = Math.max(a, l.b);
+    }
+    drawBands(ctx, s, x, half * SHAFT, top, up + 4, shaftAt, a);
     ctx.globalAlpha = g;
   }
   if (from === 'roof') return;
