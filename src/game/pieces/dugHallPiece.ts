@@ -20,6 +20,8 @@ const GRAY = { rock: MATERIALS.stone.ground, deep: '#6c6c75', line: MATERIALS.st
 const DEEP = ['#4a4954', '#43424d', '#3c3b46', '#363540', '#302f3a', '#2b2a34', '#26252f', '#22212a'] as const;
 /** he is held to this share of his pace while it falls (a hair, not nothing: nothing in the engine divides by it) */
 const HELD = 1e-4;
+/** he is drawn this big in the stage (px), as the picture draws him: a square of it */
+const HIM = 96;
 /** the moments a line may wait on: it is about to fall, it has, a bay went under him, the road had to be opened (never, says the check) */
 export const DUG_MOMENTS = { breath: 'dug:breath', fell: 'dug:fell', bay: 'dug:bay', opened: 'dug:opened' } as const;
 
@@ -100,7 +102,7 @@ export class DugHallPiece implements StagePiece {
   /** the squares that were rock and are not: they fall as pictures, each from `when` on (null: unseen, gone at once); and what stood on the hall's floor with it, lost: the price of greed */
   private letFall(from: readonly string[], to: readonly string[], when: (c: number, r: number) => number | null) {
     from.forEach((q, r) => [...q].forEach((s, c) => { if (s !== '#' || to[r][c] !== '.') return; const at = when(c, r); if (at !== null) this.drops.push({ c, x: leftOf(this.hall, c), y: topOf(this.hall, r), at }); }));
-    for (const q of this.things) if (Number.isNaN(q.at) && !q.it.collected && to[1][q.c] === '.') { const at = when(q.c, 1); if (at === null) q.it.collected = true; else q.at = at; }
+    for (const q of this.things) if (Number.isNaN(q.at) && !q.it.collected && to[1][q.c] === '.') if (this.holds) q.it.collected = true; else q.at = when(q.c, 1) ?? this.now;
   }
   /** what falls, where it is now */
   private falling(now: number) {
@@ -177,13 +179,14 @@ export class DugHallPiece implements StagePiece {
   }
   /** it goes: in the picture shaft after shaft; out here, unseen, all at once but the first shaft; and he is set down beside that one */
   private fall(host: PieceHost) {
-    const h = this.hall, g = fallen(h), cols = new Set(this.dug.filter((q) => q.y > 0).map((q) => q.x)), first = firstShaft(g.hall), foot = Math.max(...g.hall.rows.map((q, r) => (q[first] === '.' ? r : 0)));
+    const h = this.hall, g = fallen(h), cols = new Set(this.dug.filter((q) => q.y > 0).map((q) => q.x)), first = firstShaft(g.hall);
     this.opened = g.opened;
     if (g.opened) host.moment?.(DUG_MOMENTS.opened);
     const all = [...cols].sort((a, b) => a - b);
     all.forEach((c, i) => this.goes.set(c, FALLS.crack + (FALLS.gone - FALLS.crack) * (i / Math.max(1, all.length - 1))));
-    const opens = host.t + this.long * FALLS.open - this.t + 0.12;
-    this.letFall(h.rows, g.hall.rows, (c, r) => (c === first ? opens + (foot - r) * 0.09 : null));
+    // (from its foot up, so that the last of it goes as the window opens on it; what stood on it went in the picture)
+    const last = host.t - this.t + this.long * (FALLS.open + (1 - FALLS.open) * FALLS.window) - 0.2;
+    this.letFall(h.rows, g.hall.rows, (c, r) => (c === first ? last - (r - 1) * 0.07 : null));
     this.his = g.hall;
     this.set(g.hall.rows, g.hall.out);
     // (the bay he is set down on holds: he has not so much as moved)
@@ -282,34 +285,41 @@ export class DugHallPiece implements StagePiece {
   }
   /**
    * IT FALLS IN THE CARVING (the lead and DIRECT-52, 12-23): the picture is where he dug it and as big, all dark round it, so his shape is the one he knows. What he hollowed
-   * turns to cracked stone; then shaft after shaft drops out of it and leaves the white shape, the way out lit at the last; and it opens over him like an eye
+   * turns to cracked stone; then shaft after shaft drops out of it and leaves the white shape, the way out lit at the last. He is rubbed out where he was and drawn again on the
+   * top line, by his first shaft, and there the view goes in: the picture grows till that little shaft is the big one, and opens on it, and on him
    */
   private drawFall(ctx: CanvasRenderingContext2D, host: PieceHost) {
     const fresh = this.mode === 'whole' && !!this.look && this.fresh > 0;
     if (!fresh && !this.holds) return;
-    const look = (this.look ??= this.squares()), h = this.hall, v = host.view, p = host.player, w = v.w * v.zoom, hh = v.h * v.zoom, R = look.rect(w, hh), a = R.w / dugCols(h), b = R.h / h.rows.length, L = this.long, t = fresh ? 0 : this.t, was = ctx.globalAlpha;
-    const soft = (q: number) => { const u = Math.max(0, Math.min(1, q)); return u * u * (3 - 2 * u); }, crack = soft(t / (L * FALLS.crack)), wide = soft((t / L - FALLS.open) / (1 - FALLS.open));
+    const look = (this.look ??= this.squares()), h = this.hall, v = host.view, p = host.player, w = v.w * v.zoom, hh = v.h * v.zoom, L = this.long, t = fresh ? 0 : this.t, was = ctx.globalAlpha, n = dugCols(h);
+    const soft = (q: number) => { const u = Math.max(0, Math.min(1, q)); return u * u * (3 - 2 * u); }, crack = soft(t / (L * FALLS.crack)), open = Math.max(0, (t / L - FALLS.open) / (1 - FALLS.open));
+    // (from the picture's place to the hall's own, as the stage is framed: square on bay)
+    const R0 = look.rect(w, hh), dive = soft(open / FALLS.dive), mix = (q: number, k: number) => q + (k - q) * dive;
+    const R = { x: mix(R0.x, (h.x0 - v.x) * v.zoom), y: mix(R0.y, (topOf(h, 0) - v.y) * v.zoom), w: mix(R0.w, n * BAY.w * v.zoom), h: mix(R0.h, h.rows.length * BAY.h * v.zoom) }, a = R.w / n, b = R.h / h.rows.length;
+    // (him, on the top line and out there: his middle, and how big)
+    const him = { x: mix(R0.x + ((p.x - h.x0) / BAY.w) * (R0.w / n), (p.x - v.x) * v.zoom), y: mix(R0.y + b / 2, (p.y - HIM * 0.44 - v.y) * v.zoom), s: mix(Math.min(R0.w / n, R0.h / h.rows.length), HIM * v.zoom) };
     ctx.save();
     // (this layer comes at the stage's own scale: from here on in the phone's px)
     ctx.scale(1 / v.zoom, 1 / v.zoom);
-    if (wide > 0) {
-      const x = (p.x - v.x) * v.zoom, y = (p.y - 60 - v.y) * v.zoom, r = wide * Math.hypot(Math.max(x, w - x), Math.max(y, hh - y));
-      ctx.beginPath(); ctx.rect(0, 0, w, hh); ctx.moveTo(x + r, y); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.clip('evenodd');
+    if (open > FALLS.window) {
+      const r = him.s * 0.7 + soft((open - FALLS.window) / (1 - FALLS.window)) * Math.hypot(Math.max(him.x, w - him.x), Math.max(him.y, hh - him.y));
+      ctx.beginPath(); ctx.rect(0, 0, w, hh); ctx.moveTo(him.x + r, him.y); ctx.arc(him.x, him.y, r, 0, Math.PI * 2); ctx.clip('evenodd');
     }
     ctx.globalAlpha = was * (this.handed ? 1 : Math.min(1, t / 0.25));
     ctx.fillStyle = look.round; ctx.fillRect(0, 0, w, hh);
     // (each shaft that goes jolts it)
     const j = this.jolt < 0 ? 0 : Math.max(0, 1 - (t - this.jolt) / 0.22) * Math.min(4, a * 0.09);
     ctx.translate(Math.sin(t * 90) * j, Math.cos(t * 71) * j);
-    look.draw(ctx, R.x, R.y, R.w, R.h);
+    look.draw(ctx, R.x, R.y, R.w, R.h, { since: (x) => (this.went.has(x) ? t - this.went.get(x)! : -1) });
     const his = this.dug.filter((q) => q.y > 0), top = ctx.globalAlpha;
     for (const q of his) {
       if (this.went.has(q.x)) continue;
       const x = R.x + q.x * a, y = R.y + q.y * b, s = (q.x * 7 + q.y * 5) % 4;
       ctx.globalAlpha = top * crack * 0.5; ctx.fillStyle = GRAY.rock; ctx.fillRect(x, y, a + 0.5, b + 0.5);
+      // (the cracks run ahead of the gray: it is a floor that is about to go, not his dig taken back)
       ctx.globalAlpha = top; ctx.strokeStyle = GRAY.line; ctx.lineWidth = Math.max(1.2, a * 0.05); ctx.lineJoin = ctx.lineCap = 'round';
       ctx.beginPath(); ctx.moveTo(x + a * (0.3 + s * 0.1), y + b * 0.12);
-      for (const [k, d] of [[0.34, 0.16], [0.56, -0.12], [0.88, 0.1]] as const) if (crack >= k) ctx.lineTo(x + a * (0.4 + s * 0.06 + (s % 2 ? d : -d)), y + b * k);
+      for (const [k, d] of [[0.34, 0.16], [0.56, -0.12], [0.88, 0.1]] as const) if (crack >= k * 0.3) ctx.lineTo(x + a * (0.4 + s * 0.06 + (s % 2 ? d : -d)), y + b * k);
       ctx.stroke();
     }
     // (the way out, lit when the last of it has gone)
@@ -324,8 +334,11 @@ export class DugHallPiece implements StagePiece {
       if (look.piece) look.piece(ctx, q, x + 1, y + 1, a - 2, b - 2); else { ctx.fillStyle = GRAY.rock; ctx.fillRect(x + 1, y + 1, a - 2, b - 2); }
       ctx.strokeStyle = GRAY.line; ctx.lineWidth = Math.max(1.2, a * 0.05); ctx.strokeRect(x + 2, y + 2, a - 4, b - 4);
     }
+    // (there is one of him: gone from where he was before he is by his shaft)
     ctx.globalAlpha = top;
-    look.him?.(ctx, R.x, R.y, R.w, R.h);
+    const gone = t / (L * FALLS.crack), back = (t / L - FALLS.crack) / (FALLS.gone - FALLS.crack);
+    if (this.mode !== 'fall') { if (gone < 1) { ctx.translate(R.x, R.y); ctx.scale(a, b); look.him?.(ctx, null, 1 - gone, gone > 0); } }
+    else if (back > 0.4) { ctx.translate(him.x, him.y); ctx.scale(him.s, him.s); look.him?.(ctx, { x: 0, y: 0 }, Math.min(1, (back - 0.4) / 0.6), back < 1); }
     ctx.restore();
   }
   /** the thin squares: a crack across each, wider and shaking once he has trodden on it */

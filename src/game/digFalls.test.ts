@@ -12,7 +12,7 @@ import type { Collectible } from './types.ts';
 import type { PictureLook } from './pictures/picture.ts';
 import type { PicturePiece } from './pieces/picturePiece.ts';
 import type { DugHallPiece } from './pieces/dugHallPiece.ts';
-import { BAY, dugRoad, rockAt, thinAt, topOf, type DugNode } from './dugHall.ts';
+import { BAY, dugRoad, FALLS, rockAt, thinAt, topOf, type DugNode } from './dugHall.ts';
 import { digHand, type Kind } from '../../tools/difficulty/digHand.ts';
 import { nodeKey } from './dugHall.ts';
 import { playStep, roadTo, whereNow } from '../../tools/inspect/dugPlay.ts';
@@ -62,8 +62,8 @@ function set(setting: 'normal' | 'easy') {
   return { sim, W, H };
 }
 
-for (const [name, w, h, zoom] of [['upright', 390, 844, 0.85], ['sideways', 844, 390, 0.72]] as const) test(`${name}: it falls in the carving, where he dug it and as big, all dark round it, one shaft after another; then it opens over him`, () => {
-  const cover: number[] = [], { sim, W, H } = set('normal'), T = H as unknown as { look: PictureLook | null; went: Map<number, number>; long: number };
+for (const [name, w, h, zoom] of [['upright', 390, 844, 0.85], ['sideways', 844, 390, 0.72]] as const) test(`${name}: it falls in the carving, where he dug it and as big, all dark round it, one shaft after another; then the view goes in till the little shaft is the big one, and opens on him; one of him, never two`, () => {
+  const cover: number[] = [], hims: Array<number[] | null> = [], where: string[] = [], { sim, W, H } = set('normal'), T = H as unknown as { look: PictureLook | null; went: Map<number, number>; long: number };
   // (as the engine gives it: the view's size in the stage's px, the layer drawn at the stage's scale)
   const view = { get x() { return sim.p.x - 120; }, y: 500, w: w / zoom, h: h / zoom, zoom }, host = { view, get t() { return sim.e.gameTime; }, player: sim.p, platforms: [] } as never;
   // a canvas that knows where it stands, how much of it is covered, and what hole there is in that
@@ -78,25 +78,34 @@ for (const [name, w, h, zoom] of [['upright', 390, 844, 0.85], ['sideways', 844,
   for (let i = 0; i < 200 && H.mode !== 'open'; i++) {
     sim.frame({});
     if (W.run) { assert.ok(W.run.full, 'it does not go back into its wall'); continue; }
-    if (T.look && T.look !== first) { const own: PictureLook = T.look; first = { round: own.round, rect: own.rect, draw: (_c, x, y, a, b) => { drawn.push([m.e + m.a * x, m.f + m.a * y, m.a * a, m.a * b]); } }; T.look = first; }
+    if (T.look && T.look !== first) { const own: PictureLook = T.look; first = { round: own.round, rect: own.rect, draw: (_c, x, y, a, b) => { drawn.push([m.e + m.a * x, m.f + m.a * y, m.a * a, m.a * b]); }, him: (_c, at) => { hims.push(at ? [m.e, m.f, m.a] : null); } }; T.look = first; }
     if ((H.mode as string) === 'open') break;
-    const n = drawn.length; hole = dark = 0;
+    const n = drawn.length; hole = dark = 0; hims.length = 0;
     H.draw(ctx, 'screen', host);
     assert.deepEqual([kept.length, m, state.globalAlpha], [0, { a: zoom, e: 0, f: 0 }, 1], 'and it leaves the canvas as it was');
     frames++;
     const R = first!.rect(w, h), at = drawn.at(-1) ?? [];
-    if (drawn.length !== n + 1 || dark !== 1 || Math.hypot(at[0] - R.x, at[1] - R.y) > 6 || Math.abs(at[2] - R.w) + Math.abs(at[3] - R.h) > 0.01) bad++;
+    if (drawn.length !== n + 1 || dark !== 1) bad++;
+    if (H.t < T.long * FALLS.open) { if (Math.hypot(at[0] - R.x, at[1] - R.y) > 6 || Math.abs(at[2] - R.w) + Math.abs(at[3] - R.h) > 0.01) bad++; }
+    else assert.ok(at[2] >= drawn[n - 1][2] - 0.01 && at[3] >= drawn[n - 1][3] - 0.01, 'then it only grows');
+    assert.ok(hims.length <= 1, 'one of him');
+    where.push(!hims.length ? '-' : hims[0] ? 'top' : 'there');
     for (const c of T.went.keys()) if (!went.includes(c)) { went.push(c); assert.equal(hole, 0, 'every shaft goes while the picture is whole'); }
     if ((H.mode as string) === 'breath') assert.equal(hole, 0);
     holes.push(hole);
   }
   assert.equal(H.mode, 'open');
   assert.ok(frames > 60, `${frames}`);
-  assert.equal(bad, 0, 'in every frame of it: at its place, at its size, and nothing of the stage beside it');
+  assert.equal(bad, 0, 'till then in every frame of it: at its place, at its size, and nothing of the stage beside it');
+  // (at the last each square of it lies on its bay, and he stands in it where he stands in the stage)
+  const end = drawn.at(-1)!, him = hims[0]!, X = (x: number) => (x - view.x) * zoom, Y = (y: number) => (y - view.y) * zoom;
+  assert.ok(Math.abs(end[0] - X(DUG_ROW.x0)) < 1 && Math.abs(end[1] + end[3] / 9 - Y(DUG_ROW.y)) < 1 && Math.abs(end[2] / 9 - BAY.w * zoom) < 0.1 && Math.abs(end[3] / 9 - BAY.h * zoom) < 0.1, `the little shaft is the big one: ${end}`);
+  assert.ok(Math.abs(him[0] - X(sim.p.x)) < 1 && Math.abs(him[1] - Y(sim.p.y - 42)) < 1, `and he is he: ${him}`);
+  assert.deepEqual(where.filter((q, i) => q !== where[i - 1]), ['there', '-', 'top'], 'rubbed out where he was, then drawn again on the top line');
   assert.deepEqual(went, [3, 4, 5, 6, 7], 'one shaft after another, from the first he dug to the way out');
   assert.ok(cover[1] === 10 && (cover[frames - 1] ?? 0) === 0 && cover.every((q, i) => !i || q <= (cover[i - 1] ?? 10)), `what goes is white again, and stays it: ${cover}`);
   const open = holes.filter((r) => r > 0);
-  assert.ok(open.length > 10 && open.every((r, i) => !i || r >= open[i - 1]) && open.at(-1)! > 0.9 * Math.hypot(w - 120 * zoom, h / 2), `it opens, and all the way: ${open.at(-1)}`);
+  assert.ok(open.length > 5 && open.every((r, i) => !i || r >= open[i - 1]) && open.at(-1)! > 0.9 * Math.hypot(w - 120 * zoom, h / 2), `it opens, and all the way: ${open.at(-1)}`);
 });
 
 test('from his last square to his hands: 3 s the first time, 2 s after that, Easy a half more; and no thumb makes it shorter', () => {

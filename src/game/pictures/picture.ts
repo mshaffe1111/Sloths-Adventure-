@@ -17,6 +17,8 @@ export interface Square { x: number; y: number }
 /** every picture is one square board, the same however the phone is held: turned, only its frame moves */
 export const BOARD = 9;
 
+/** a picture that falls in on the stage (pieces/dugHallPiece.ts): he is not in it, `since`: how long a column has been gone (s), under 0 while it stands */
+export interface PictureShow { since(x: number): number }
 export interface PictureGame<E extends string = string> {
   readonly cols: number;
   readonly rows: number;
@@ -28,21 +30,21 @@ export interface PictureGame<E extends string = string> {
    *  asking to go out by the edge he came in at. Gone back into, it goes on from where he left it */
   step(dt: number, way: Way | null): readonly E[];
   /** draw it whole, a cell `cell` px a side, its top left at 0, 0, in its material. */
-  draw(ctx: CanvasRenderingContext2D, cell: number, m: Material): void;
+  draw(ctx: CanvasRenderingContext2D, cell: number, m: Material, show?: PictureShow): void;
   /** the ground of one square with its piece of the carving on it, the square one px (what breaks off carries it) */
   drawPiece?(ctx: CanvasRenderingContext2D, q: Square, m: Material): void;
-  /** him alone, over whatever is drawn on it after (a rule that hands its picture on: PictureLook) */
-  drawHim?(ctx: CanvasRenderingContext2D, m: Material): void;
+  /** him alone, a cell one px: where he is, or `at` (his middle); `whole` and `rubbing` as he is rubbed out and drawn again */
+  drawHim?(ctx: CanvasRenderingContext2D, m: Material, at: { x: number; y: number } | null, whole: number, rubbing: boolean): void;
 }
 /** a finished picture as whatever takes its squares may go on drawing it (the hall that falls, pieces/dugHallPiece.ts): where it stood on a screen this
  *  big (css px), itself drawn into any place and shape, and how the stage was dimmed round it */
 export interface PictureLook {
   rect(w: number, h: number): { x: number; y: number; w: number; h: number };
-  draw(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number): void;
+  draw(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, show?: PictureShow): void;
   /** one square of it broken off: its ground, and its piece of the carving */
   piece?(ctx: CanvasRenderingContext2D, q: Square, x: number, y: number, w: number, h: number): void;
-  /** him alone, at the same place */
-  him?(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number): void;
+  /** him alone (PictureGame.drawHim), whoever asks sets the place and the size */
+  him?(ctx: CanvasRenderingContext2D, at: { x: number; y: number } | null, whole: number, rubbing: boolean): void;
   round: string;
 }
 /** a thing that stands on the picture's top line, or nothing */

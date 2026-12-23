@@ -1,10 +1,11 @@
 /** kinds — every carved picture there is, by its name (a level's row names one: direct/lay.ts Beat.pictures). A picture is a RULE with
  *  its layout (here) in a MATERIAL (materials.ts), both named by the row. A new old-style game is one file of rules, one drawing and one line here; the frame (pictureRun.ts) is not touched for it. */
 import { sound } from '../audio.ts';
-import type { PictureGame, PictureKind, Square, Stand, Way } from './picture.ts';
+import type { PictureGame, PictureKind, PictureShow, Square, Stand, Way } from './picture.ts';
 import { DIG_DEEP, DIG_FIRST, DIG_SECOND, DigGame, type DigEvent, type DigSpec } from './dig.ts';
 import type { Material } from './materials.ts';
-import { drawDig, drawDigHim, drawDigPiece } from './digArt.ts';
+import { drawDig, drawDigPiece } from './digArt.ts';
+import { drawHim } from './himArt.ts';
 import { CROSS_FIRST, CROSS_WATER, CrossGame, easier, type CrossEvent, type CrossSpec } from './cross.ts';
 import { drawCross } from './crossArt.ts';
 
@@ -22,9 +23,12 @@ class DigPicture implements PictureGame<DigEvent> {
   get done() { return this.game.done; }
   get squares() { return this.game.squares; }
   step(dt: number, way: Way | null) { const ev = this.game.step(dt, way); for (const e of ev) DIG_SOUND[e](); return ev; }
-  draw(ctx: CanvasRenderingContext2D, cell: number, m: Material) { drawDig(ctx, this.game, cell, m); }
+  draw(ctx: CanvasRenderingContext2D, cell: number, m: Material, show?: PictureShow) { drawDig(ctx, this.game, cell, m, show); }
   drawPiece(ctx: CanvasRenderingContext2D, q: Square, m: Material) { drawDigPiece(ctx, this.game, q, m); }
-  drawHim(ctx: CanvasRenderingContext2D, m: Material) { drawDigHim(ctx, this.game, m); }
+  drawHim(ctx: CanvasRenderingContext2D, m: Material, at: { x: number; y: number } | null, whole: number, rubbing: boolean) {
+    const h = this.game.him;
+    drawHim(ctx, { x: at ? at.x : h.x + 0.5, y: at ? at.y : h.y + 0.5, facing: 'right', moving: false, t: this.game.t, whole, rubbing, faint: false }, m);
+  }
 }
 
 const CROSS_SOUND: Readonly<Record<CrossEvent, () => void>> = {

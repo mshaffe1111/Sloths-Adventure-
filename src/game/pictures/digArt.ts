@@ -1,7 +1,7 @@
 /** digArt — the look of the dug carving (dig.ts): flat gray and code-drawn, the toy's look until its paint. Drawn in cells (one cell is one
  *  unit). Every thing is told by its shape: a stone is round, a beast has ears and teeth, a pair of eyes is only that. */
 import { DIG, type DigGame } from './dig.ts';
-import type { Square } from './picture.ts';
+import type { PictureShow, Square } from './picture.ts';
 import type { Material } from './materials.ts';
 import { TAU, dot, drawHim, tremble } from './himArt.ts';
 
@@ -38,8 +38,6 @@ export function drawDigPiece(ctx: CanvasRenderingContext2D, g: DigGame, q: Squar
   ctx.strokeStyle = C.loose; ctx.lineWidth = 0.46; ctx.stroke();
   ctx.restore();
 }
-/** him alone, a square one px (he stands on their middles) */
-export function drawDigHim(ctx: CanvasRenderingContext2D, g: DigGame, C: Material) { ctx.save(); ctx.translate(0.5, 0.5); sloth(ctx, g, C); ctx.restore(); }
 function sloth(ctx: CanvasRenderingContext2D, g: DigGame, C: Material) {
   const h = g.him;
   drawHim(ctx, {
@@ -140,7 +138,7 @@ function face(ctx: CanvasRenderingContext2D, g: DigGame, C: Material) {
   ctx.restore();
 }
 
-export function drawDig(ctx: CanvasRenderingContext2D, g: DigGame, cell: number, C: Material) {
+export function drawDig(ctx: CanvasRenderingContext2D, g: DigGame, cell: number, C: Material, show?: PictureShow) {
   ctx.save();
   ctx.scale(cell, cell);
   ctx.fillStyle = C.ground;
@@ -159,11 +157,13 @@ export function drawDig(ctx: CanvasRenderingContext2D, g: DigGame, cell: number,
   ctx.strokeStyle = C.open; ctx.lineWidth = 0.8; ctx.stroke();
   // the edge he came in at, open: the way out
   ctx.fillStyle = C.light; ctx.fillRect(g.start.x - 0.5, g.start.y - 0.34, 0.16, 0.68);
-  // (what stands on the hall, small on the floor of the top line; hollowed under, it tips down the hole)
+  // (what stands on the hall, small on the floor of the top line; hollowed under, it hangs on over the hole and shivers, and goes down with the rest as the hall falls)
   for (const s of g.stands) {
-    const t = s.fell < 0 ? 0 : g.t - s.fell, was = ctx.globalAlpha;
+    const loose = s.fell >= 0, t = loose && show ? Math.max(0, show.since(s.x)) : 0, was = ctx.globalAlpha;
     if (t > STAND_FALL) continue;
-    ctx.globalAlpha = was * (1 - t / STAND_FALL); drawStand(ctx, s.what, s.x, g.start.y + 0.2 + 3.2 * t * t, 0.2, C); ctx.globalAlpha = was;
+    ctx.save(); ctx.translate(s.x, g.start.y + 0.2 + 5 * t * t + (loose ? 0.05 : 0));
+    if (loose) ctx.rotate(0.4 + Math.sin((g.t + t) * 13) * 0.09);
+    ctx.globalAlpha = was * (1 - t / STAND_FALL); drawStand(ctx, s.what, 0, 0, 0.2, C); ctx.restore();
   }
   for (const s of g.seeds) if (!s.got) {
     const b = Math.sin(g.t * 3 + s.x) * 0.03;
@@ -172,6 +172,6 @@ export function drawDig(ctx: CanvasRenderingContext2D, g: DigGame, cell: number,
   }
   face(ctx, g, C);
   stones(ctx, g, C); beasts(ctx, g, C);
-  sloth(ctx, g, C);
+  if (!show) sloth(ctx, g, C);
   ctx.restore();
 }

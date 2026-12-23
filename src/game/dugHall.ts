@@ -48,8 +48,8 @@ export const FALLS = {
   breath: { normal: 2, easy: 2.5 },
   /** IT FALLS IN THE CARVING, at the size he dug it, and the picture opens over him: from his last square till his hands are his (s), the first time and after that; on Easy
    *  that much longer. The picture's own share of it is before the hall has it (pictureRun.ts FRAME.handed); of the rest: his lines crack till `crack`, the shafts go one
-   *  after another from the first he dug till `gone`, and from `open` on it opens */
-  still: { first: 3, after: 2, easy: 1.5 }, crack: 0.2, gone: 0.52, open: 0.74,
+   *  after another from the first he dug till `gone`, and from `open` on the view goes in and it opens: of that, till `dive` it grows, and from `window` on the stage is seen through it */
+  still: { first: 3, after: 2, easy: 1.5 }, crack: 0.2, gone: 0.52, open: 0.7, dive: 0.75, window: 0.6,
   /** a square's fall in the carving, till it is gone (s), and out in the hall */
   slab: 0.6, drop: 0.95,
   /** he comes out where he went down: this far from the edge of his first shaft (px) */
