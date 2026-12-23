@@ -1,0 +1,55 @@
+8-8 "NIGHT HUNTERS", THE GRAY TOY: Mario Bros. on the 7800, whole, one screen. For ENG-W6LIGHTS, from SCOUT-W7, 12-23, asked for by the lead at 3:49 PM.
+Matt still has his choice on World 8's picks page. It is his favorite, and it is the first card there. Design: SCOUT-W6's (w8-deeper.md), the numbers here are mine and none has been flown.
+[L] = looked up today, search summaries only (StrategyWiki, Super Mario Wiki, Wikipedia, arcade-history, Playguide). [M] = from memory. Nobody opened the 7800 game itself, and I found nothing on what that version does differently.
+
+A CHILD SAYS: "Bump him! Quick, tuck him in!"
+
+THE OLD GAME, IN THE ORDER IT HAPPENS
+ 1. They come out of pipes at the top, left and right, walk along, fall to the next floor, and at the bottom go into a pipe and come out on top again. [M; the pipes L]
+ 2. The left edge of the picture is joined to the right edge: walk out here, come in there. For you and for them. [M]
+ 3. You are under them. Jump, your head hits the floor, the floor makes a bump, and whoever stands on it falls on his back. [L]
+ 4. Now run up there and touch him while he lies: he is gone. Too late, and he gets up, in another color and faster. [L: a crab righted turns blue and faster, then pink and fastest]
+    How many seconds he lies I could not find. A coin rolls out when he is gone. [M]
+ 5. Turtles need one bump. Crabs need two: the first only makes them angry and faster. Flies hop, and only fall if they touch the floor at that moment. [L]
+ 6. The POW block at the bottom: jump into it, and everybody who touches a floor goes over. Three times, then it is gone, till after the next bonus round. [L]
+ 7. The last one of a wave runs at top speed; a fly doesn't. [L]
+ 8. Order: turtles first; crabs after the first bonus round; then flies. [turtles and crabs L, flies M] Later ice that makes the floors slippery, and fireballs if you dawdle [ice and fireballs L, dawdling M]: both stay out of ours.
+ WHY IT IS GOOD: the danger and the prize are the same animal, five seconds apart. And you hit from the safe side and collect on the dangerous one.
+
+WHAT OURS CHANGES
+ HOLLOWS for pipes. One great tree. Every storey has a hollow at each end, at the trunk's two sides. The two of one storey are joined through the trunk: that is our joined edge. (A picture that wraps round was ruled OUT in INSPIRED-BY.)
+ TUCKING IN for kicking. Walk into one who lies: he rolls ahead along the bough, the way Pokey is running, 300 px/s, into the hollow at that end. Plop. "z". Nobody is ever hurt.
+ A FULL HOLLOW IS SHUT, for both ends of that storey's tunnel: nobody comes out, nobody goes through, him neither. Roll somebody towards a full one, and he bumps, turns over and is up at once, cross.
+   So the question every time is: WHICH END? And that is ours alone.
+ THE LOG for the POW: hollow, hanging low in the middle. Bump it: everybody touching a bough goes over. Three times, each time a longer crack, then it splits.
+ A petal rolls out of the top hollow for each one in bed.
+ WHO TOUCHES HIM: a heart and a shove. Easy: only the shove.
+
+THE ROOM: 560 wide, all of it on an upright phone, four storeys of 135 (DIRECT-52 measured 135 for 7-2: a double hop through a hole works in 93 of 100, Easy 100).
+ Ground: whole. Bough 1: a gap at x 360 to 480. Bough 2: a gap at 80 to 200. Bough 3: a gap at 230 to 330. All boughs stop his head (your ceiling stone); he gets up only through the gaps. The log at x 280, 100 over the ground.
+ 8 hollows. SEVEN HUNTERS, AND THE EIGHTH HOLLOW IS HIS. Sideways 540 and a bit: Pokey is about 55 px high on 390, whole tree in view.
+ A bump takes everybody within 45 px of his head. The bough jumps 12 px where he hit it.
+
+THE HUNTERS, in this order. The next comes when the last one is in bed or after 14 s, never more than three about
+  1  tayra       one bump. 90 px/s. She lies 7 s
+  2  tayra       the same, from the other side
+  3  ocelot      TWO bumps. The first only sits her down, ears back; then she walks 130. The second turns her over. Lies 6 s
+  4  tayra + 5 ocelot  together
+  6  harpy       hops 130 px at a time, up for 0.6 s, down for 0.5. Only a bump while she is down counts: so bump where she is GOING TO land
+  7  harpy, the last one, 1.4 times as quick
+ Getting up: ears back, 1.3 times as quick; a second time 1.6. Never more. Easy: lies 10 s, never gets quicker, harpy down for 0.9.
+
+THREE MINUTES, THREE GAMES (this is what decides whether it is good)
+ First minute: EVERYTHING IS OPEN. Learn the bump and the roll. Any end will do.
+ Second: SHE NEEDS TWO, and three hollows are shut. The short way through the trunk may be the one he has just closed.
+ Third: FIVE ARE SHUT. No way round any more on two or three storeys: the boughs are dead ends, the hunters turn back at the full hollows and stay up here with him. Few open ends left, so WHERE he turns the harpy over
+  matters more than that he does. Whoever has filled the ground floor's hollows first has nobody going round any more: a real plan, and a child finds it by accident once.
+ END: seven sleep. One hollow is empty. He goes in. Both thumbs off, and he sleeps as well.
+
+BUILD IN THIS ORDER, and stop to show it after each
+ a. One bough, one tayra, one hollow. RIGHT IF a child bumps before anybody has said so, and runs up there laughing.
+ b. The whole tree with three tayras and hollows that shut. RIGHT IF somebody rolls one to the wrong end and says "oh no, it's full".
+ c. Ocelot, harpy, log. Then count: how long is a whole game for the quickest bot (120 s or more is the rule), how long does anybody stand with nothing to do (never over 4 s).
+
+NOT KNOWN, and worth a look first: does a hop of 108 px leave time to see who is up there? Is 7 s enough to get from under a bough through its gap and back (up to 400 px, about 1.6 s of running and a double hop)? By my sum yes, with 3 s to spare at the worst place.
+ And the trap: he can never be shut in, because he always gets down through a gap. Check that he can never have an eighth hollow that no one can roll into.
