@@ -12,6 +12,9 @@
  *     own end; and no lit hair of its front down that edge;
  *   - the painted backdrop's foot is in cloud, wherever he is on the spire and in both shapes (spire/spireFoot.ts drawFarCloud);
  *   - the look down near the top shows the rings he climbed, and in play no ring is drawn where no floor is;
+ *   - each ring has a face of its own, built into the wall (SpireSpec.faces): at least two big things and nothing the tower has twice (but the
+ *     carved course), all of it between that ring's floor and the next ring's slab, never across a door, drawn on the rock and behind every
+ *     ledge, wall and way up; and the painted wall's stones are not the same from one ring to the next;
  *   - the fern's deck is as long as its gap at any length (spire/spireFern.ts).
  * Plants (reference/qa-reports/ENG-SPIREFOOT-2/logs/plants.txt): the climbs not drawn; one climb left out; the walls not drawn; a wall that
  * runs on down past its ledge; the feet left out; a ledge cut at a pillar.
@@ -37,7 +40,7 @@ class Cv {
     } });
   }
 }
-const SIZE: Array<[string, number, number]> = [['mist-band', 1321, 384], ['spire-wall', 718, 720], ['crown-band', 1424, 427], ['her-ledge', 1077, 390], ['lip-mid', 480, 92], ['lip-cap', 48, 92], ['climb-ladder', 168, 517], ['buttress', 360, 720], ['fern-deck', 456, 116]];
+const SIZE: Array<[string, number, number]> = [['mist-band', 1321, 384], ['spire-wall', 718, 720], ['crown-band', 1424, 427], ['her-ledge', 1077, 390], ['lip-mid', 480, 92], ['lip-cap', 48, 92], ['climb-ladder', 168, 517], ['buttress', 440, 720], ['w4-49/faces', 2040, 1272], ['fern-deck', 456, 116]];
 const imgs: Array<{ src: string; onload?: () => void }> = [];
 (globalThis as { Image?: unknown }).Image = class {
   src = ''; onload?: () => void; decoding = ''; complete = false;
@@ -78,7 +81,10 @@ function screen() {
 
 const { RealPlay } = await import('./realPlay.ts');
 const { setDifficulty } = await import('./difficulty.ts');
-const { drawnLedges, lipAt, spireColumns, LEDGE_FACE, SPIRE_TILT } = await import('./spire/spireArt.ts');
+const { drawnLedges, lipAt, spireColumns, COURSE, LEDGE_FACE, SPIRE_TILT, WALL_H } = await import('./spire/spireArt.ts');
+const { FACES } = await import('./spire/spireFacesData.ts');
+const { circ, stripU } = await import('./spire/spire.ts');
+const { DOOR } = await import('./spire/spireDoor.ts');
 const { FERN, fernParts } = await import('./spire/spireFern.ts');
 const { stripsFoot } = await import('./scenery.ts');
 const { PORTRAIT_VIEW_W, WORLD_VIEW_H } = await import('./cameraFollow.ts');
@@ -202,6 +208,42 @@ for (const s of ['normal', 'easy'] as const) {
     for (const p of solid) for (const x of [p.x + 1, p.x + p.width / 2, p.x + p.width - 1]) assert.ok(drawn.some((l) => l.y === p.y && x >= l.x && x <= l.x + l.width) || cols.some((c) => c.free && c.y === p.y && c.x === p.x) || (p.y === her.y && x >= her.x0 && x <= her.x1), `the floor at ${x}, y ${p.y} is not drawn`);
   });
 }
+
+/** what a child may think he can go through */
+const OPEN = ['gapDark', 'gapSky', 'windowTwin', 'windowBarred', 'slit', 'grate', 'nestHole', 'stoneOut', 'stoneOutFern'];
+test('each ring has a face of its own: two big things or more, none of them twice on the tower, over its own floor and under the next, clear of the doors', () => {
+  const s = stage('normal').spire, c = circ(s), seen = new Set<string>(), rows = new Map<number, number>();
+  for (const f of s.faces!) {
+    const [, , w, h] = FACES[f.art].map((q) => q / 2), k = Math.floor((s.ringY - f.y) / s.ringH), floor = s.ringY - k * s.ringH;
+    if (f.art !== 'carvedCourse') { assert.ok(!seen.has(f.art), `${f.art} is on the tower twice`); seen.add(f.art); }
+    assert.ok(f.y + h / 2 <= floor && f.y - h / 2 >= floor - s.ringH + LEDGE_FACE.h - 4, `ring ${k}'s ${f.art}: ${floor - f.y - h / 2}..${floor - f.y + h / 2} px over its floor; the next slab hangs to ${s.ringH - LEDGE_FACE.h}`);
+    if (h >= 140 && w >= 100) rows.set(k, (rows.get(k) ?? 0) + 1);
+    // (the carved course runs behind them, as a course of the wall does)
+    if (f.art !== 'carvedCourse') for (const d of s.doors!) for (const x of [d.x, d.to]) if (x !== null && d.y === floor) {
+      const off = Math.abs(((((stripU(s, x) - f.u + c / 2) % c) + c) % c) - c / 2);
+      assert.ok(off >= w / 2 + DOOR.w / 2, `ring ${k}'s ${f.art} stands ${off.toFixed(0)} px from a door's middle: it is ${w} wide`);
+      // (one you can see through is never taken for a door: a body's width from it at least, its sill well over the ledge)
+      if (OPEN.includes(f.art)) assert.ok(off - w / 2 - DOOR.w / 2 >= 48, `ring ${k}'s ${f.art} is ${(off - w / 2 - DOOR.w / 2).toFixed(0)} px from a door: a child would try it`);
+    }
+    if (OPEN.includes(f.art)) assert.ok(floor - f.y - h / 2 >= 44, `ring ${k}'s ${f.art}: its sill is ${(floor - f.y - h / 2).toFixed(0)} px over the ledge`);
+  }
+  for (let k = 0; k <= 6; k++) assert.ok((rows.get(k) ?? 0) >= (k === 3 ? 1 : 2), `ring ${k}: ${rows.get(k) ?? 0} big things`);
+  // (the wall's stones: a ring apart, and two, is never a whole number of the painting's repeat)
+  for (const n of [1, 2]) assert.ok((n * s.ringH) % WALL_H >= COURSE && WALL_H - ((n * s.ringH) % WALL_H) >= COURSE, `ring ${n} over: the same stones`);
+});
+
+test('what is built into the wall is drawn, each at its place, over the rock and behind every ledge, wall and way up', () => {
+  const e = stage('normal'), s = e.spire, c = circ(s);
+  for (const f of s.faces!) {
+    const x = s.x0 + 6 * c + f.u, laid = frame(e, x, f.y), mine = laid.filter((l) => l.of.includes('w4-49/faces') && l.w > 1500), w = FACES[f.art][2] / 2;
+    const y = (VH / 2 - FACES[f.art][3] / 4) * K, here = mine.filter((l) => Math.abs(l.y0 - y) <= 60 && l.x0 < VW * K / 2 && l.x1 > VW * K / 2);
+    assert.ok(here.length > 0, `${f.art} is not drawn at its place`);
+    const half = Math.min(Math.PI / 2, w / 2 / s.r), X = (a: number) => (VW / 2 + s.r * Math.sin(a)) * K, all = mine.filter((l) => Math.abs(l.y0 - y) <= 60);
+    assert.ok(Math.min(...all.map((l) => l.x0)) <= X(-half) + 2 && Math.max(...all.map((l) => l.x1)) >= X(half) - 2, `${f.art}: drawn narrower than it is`);
+    const over = laid.filter((l) => l.of.includes('ledge-lip') || l.of.includes('climb-ladder') || l.of.includes('buttress'));
+    assert.ok(over.every((l) => l.at > Math.max(...mine.map((q) => q.at)) || l.y1 < l.y0 || l.x1 <= X(-Math.PI / 2) + 1 || l.x0 >= X(Math.PI / 2) - 1 || l.w === 70), `${f.art}: drawn over a ledge, a wall or a ladder`);
+  }
+});
 
 test('a ledge of any length: its picture runs on with no stretch past a third, its middle whole from joint to joint, its caps at its ends', () => {
   const out = { u: 0, per: 0, end: 0 };

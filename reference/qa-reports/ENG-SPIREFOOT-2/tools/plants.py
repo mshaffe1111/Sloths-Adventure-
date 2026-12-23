@@ -3,6 +3,7 @@ import subprocess, sys, os, shutil
 R, C = sys.argv[1], sys.argv[2]
 A, B, X = 'src/game/spire/spireArt.ts', 'src/game/engine.ts', 'src/game/spire/spireCtx.ts'
 L = 'src/game/spire/spireClimb.ts'
+V = 'src/game/direct/level49.ts'
 P = [
  ('the climbs not drawn', B, "    drawSpireClimbs(w, this.vines, view);\n", "", 'spireWays'),
  ('one climb left out (the last)', L, "  for (const v of vines) {\n    if (v.vineType !== 'tree_climb' || v.off) continue;", "  for (const v of vines) {\n    if (v.vineType !== 'tree_climb' || v.off || v === vines[vines.length - 1]) continue;", 'spireWays'),
@@ -18,6 +19,12 @@ P = [
  ("the backdrop's foot bare", B, "    drawFarCloud(ctx, this.camera.x", "    if (vh < 0) drawFarCloud(ctx, this.camera.x", 'spireWays'),
  ('the look down a bare tower', B, 'look: !!this.panelLook }', 'look: false }', 'spireWays'),
  ('the climbed rings drawn in play', B, 'look: !!this.panelLook }', 'look: true }', 'spireWays'),
+ ('the faces not drawn', A, "  if (b?.faces && s.faces) drawFaces(ctx, s, v, b.faces);\n", "", 'spireWays'),
+ ('the faces over the ledges', A, "  if (b?.ledgeEnd) drawLedgeEnds(ctx, s, v, b.ledgeEnd, drawn);\n", "  if (b?.faces && s.faces) drawFaces(ctx, s, v, b.faces);\n  if (b?.ledgeEnd) drawLedgeEnds(ctx, s, v, b.ledgeEnd, drawn);\n", 'spireWays'),
+ ('a window across a door', V, "['windowTwin', 337, 134]", "['windowTwin', 420, 134]", 'spireWays'),
+ ('one banner on two rings', V, "['bannerTorn', 512, 114]", "['nestHole', 512, 126]", 'spireWays'),
+ ('the old wall of eight courses', A, 'WALL_H = 16 * COURSE;', 'WALL_H = 6 * COURSE;', 'spireWays'),
+ ("a ledge's side by a gap at the front", A, 'shows: [0.95, 1.2]', 'shows: [0, 0.01]', 'spireWays'),
  ('a ledge whose end stone begins too soon', A, "out.u = (LIP.cap + LIP.mid + LIP.cap - (w - d)) * TS;", "out.u = (LIP.cap + LIP.mid + LIP.cap - (w - d) - 12) * TS;", 'spireWays'),
  ('a wide picture placed whole', X, "    if (this.round(img, a)) return;\n", "", 'spireMoves'),
  ('a picture lifted 1.5 px at the rim alone', X, "Y = (q: number) => (m[5] - v.camY - R * (1 - Math.cos(q)) * TILT_SIN) * k;", "Y = (q: number) => (m[5] - v.camY - R * (1 - Math.cos(q)) * TILT_SIN) * k - (q > 1.17 ? 1.5 : 0);", 'spireMoves'),

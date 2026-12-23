@@ -197,17 +197,18 @@ export function spire49(): SpireSpec {
 }
 
 /** EACH RING'S OWN FACE (the lead, 12-22): what is built into the wall over each ring's floor: one or two big things and a small one, where
- *  round the tower (turn space) and how far its middle stands over the floor; clear of that ring's doors and, where they fit, its ways up. The
+ *  round the tower (turn space) and how far its middle stands over the floor; what is open to look through is a body's width or more from any door, its sill well
+ *  over the ledge, so nobody takes it for one; and clear of the ways up where they fit. The
  *  story of the climb: the jungle has hold of it; what flowers on it; it is coming down; somebody carved it, for somebody like him; the wind
  *  has it; barred, the light behind; and then it is hers */
 const FACES_49: ReadonlyArray<ReadonlyArray<readonly [SpireFace['art'], number, number]>> = [
   [['mossFall', 300, 118], ['fernFall', 742, 122], ['stoneOutFern', 992, 150]],
   [['bellFlowers', 20, 116], ['bigLeaves', 322, 116], ['bellOne', 560, 142]],
-  [['gapDark', 262, 136], ['gapSky', 512, 122], ['stoneOut', 898, 158]],
+  [['gapDark', 868, 138], ['gapSky', 443, 130], ['stoneOut', 268, 158]],
   [['carvedCourse', C / 4, 157.5], ['carvedCourse', (3 * C) / 4, 157.5], ['slothNiche', 462, 136], ['glyphs', 862, 90]],
   [['bannerPale', 262, 114], ['bannerTorn', 512, 114], ['slit', 868, 142]],
-  [['windowTwin', 285, 128], ['windowBarred', 500, 128], ['grate', 880, 150]],
-  [['nestHole', 432, 126], ['claws', 822, 128], ['featherCrack', 600, 176]],
+  [['windowTwin', 337, 134], ['windowBarred', 880, 134], ['grate', 492, 150]],
+  [['nestHole', 402, 130], ['claws', 822, 128], ['featherCrack', 996, 168]],
 ];
 
 function layout(setting: Setting): DirectLayout {

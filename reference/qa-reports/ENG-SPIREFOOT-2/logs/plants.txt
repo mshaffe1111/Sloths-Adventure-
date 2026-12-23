@@ -5,16 +5,22 @@ RED  the walls not drawn: 4 of spireWays | error: 'the wall at 1740: 0 shaft, 4 
 RED  the feet behind the ledges: 4 of spireWays | error: "the wall at 1740: its foot stands over the ledge's front (9 fronts)"
 RED  a ledge's own end not drawn: 2 of spireWays | error: 'the ledge 32050..34175 at y 780: its end at 32050 is not drawn from the side'
 RED  the look down a bare tower: 2 of spireWays | error: |-
+RED  the faces over the ledges: 1 of spireWays | error: 'mossFall: drawn over a ledge, a wall or a ladder'
+RED  the old wall of eight courses: 1 of spireWays | error: 'ring 1 over: the same stones'
 RED  a wide picture placed whole: 1 of spireMoves | error: 'the front: drawn 292..532, its arc 269.1537136564415..554.8462863435585'
 RED  one climb left out (the last): 2 of spireWays | error: 'the climb at 35620 (510..780) is not drawn'
 RED  a wall that runs on down past its ledge: 2 of spireWays | error: 'the wall at 1740: drawn 731.1343947036495..1323.9412757646714, it stands 682..1222'
 RED  a ledge cut at a wall: 4 of spireWays | error: |-
 RED  a hair of the wall's front down its edge: 2 of spireWays | error: |-
 RED  the climbed rings drawn in play: 2 of spireWays | error: |-
-RED  a picture lifted 1.5 px at the rim alone: 1 of spireMoves | error: "half way: the foot -1.0 px from the ledge's top in one px of 202 (-1.53 to 0.19)"
+RED  a window across a door: 1 of spireWays | error: "ring 5's windowTwin is 42 px from a door: a child would try it"
+RED  a ledge's side by a gap at the front: 2 of spireWays | error: |-
+RED  a picture lifted 1.5 px at the rim alone: 1 of spireMoves | error: "the rim: the foot -1.0 px from the ledge's top in one px of 91 (-1.96 to 0.16)"
 RED  a ladder that stops short of the ledge it leads to: 2 of spireWays | error: 'the climb at 1720 drawn 761.6196483410317..1227.8927692202783, its ledges at 682 and 1222'
 RED  the feet left out: 4 of spireWays | error: 'the wall at 1740: 3 shaft, 0 foot, 4 cap pieces drawn'
 RED  a wall with no side: 2 of spireWays | error: 'the wall at 1740, side on: 0 side, 2 cap and foot pieces'
 RED  the backdrop's foot bare: 2 of spireWays | error: "ring 1, 440x952: the backdrop's foot (1472) bare at 4"
+RED  the faces not drawn: 1 of spireWays | error: 'mossFall is not drawn at its place'
+RED  one banner on two rings: 1 of spireWays | error: "ring 4's nestHole stands 108 px from a door's middle: it is 210.5 wide"
 RED  a ledge whose end stone begins too soon: 1 of spireWays | error: '70: ends with its end stone'
 RED  the slices laid flat (no lift): 2 of spireMoves | error: "half way: the foot 18.1 px from the ledge's top in one px of 202 (5.31 to 37.28)"

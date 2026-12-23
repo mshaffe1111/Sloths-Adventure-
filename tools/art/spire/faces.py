@@ -48,6 +48,11 @@ def block(w, h, seed, lift=1.0, tint=(1, 1, 1)):
     rnd = random.Random(seed); X, Y = rnd.choice(PLAIN); q = grade(WALL.crop((X, Y, X + 104, Y + 44)).resize((max(w, 2), max(h, 2)), Image.LANCZOS), tuple(1.12 * lift * c for c in tint), 0.7)
     d = Image.new('RGBA', (w * 4, h * 4)); g = ImageDraw.Draw(d); g.line([(14, h * 4 - 20), (14, 14), (w * 4 - 20, 14)], fill=(214, 232, 224, 150), width=14); g.line([(20, h * 4 - 14), (w * 4 - 14, h * 4 - 14), (w * 4 - 14, 20)], fill=(20, 34, 38, 110), width=16)
     q.alpha_composite(d.resize((w, h), Image.LANCZOS)); m = Image.new('L', (w * 4, h * 4)); ImageDraw.Draw(m).rounded_rectangle([0, 0, w * 4 - 1, h * 4 - 1], 22, fill=255); q.putalpha(m.resize((w, h), Image.LANCZOS)); e = Image.new('RGBA', (w * 4, h * 4)); ImageDraw.Draw(e).rounded_rectangle([5, 5, w * 4 - 6, h * 4 - 6], 22, outline=MORTAR, width=14); q.alpha_composite(e.resize((w, h), Image.LANCZOS)); return q
+def sillOf(w, seed):
+    """a sill of stones side by side, none longer than the wall's own"""
+    n = max(1, round(w / 118)); o = new(w, 36); xs = [round(w * k / n) for k in range(n + 1)]
+    for k in range(n): o.alpha_composite(block(xs[k + 1] - xs[k] + (3 if k < n - 1 else 0), 36, seed + k * 5, 1.15), (xs[k], 0))
+    return o
 def arch(w, h, inside, seed=1, frame=40, sill=True):
     """an arched opening cut in the wall, dressed stones round it: `inside` seen through it, in shade under its edge"""
     o = new(w, h); i = frame; r = w / 2 - i; cx, cy = w / 2, i + r; foot = h - (34 if sill else 0); m = Image.new('L', (w * 4, h * 4)); d = ImageDraw.Draw(m); d.ellipse([(cx - r) * 4, i * 4, (cx + r) * 4, (cy + r) * 4], fill=255); d.rectangle([(cx - r) * 4, cy * 4, (cx + r) * 4, foot * 4], fill=255); m = m.resize((w, h), Image.LANCZOS)
@@ -60,9 +65,10 @@ def arch(w, h, inside, seed=1, frame=40, sill=True):
     n = 7                                                              # and the ring of stones over it
     for j in range(n):
         t0, t1 = np.pi + np.pi * j / n, np.pi + np.pi * (j + 1) / n; R = r + i - (0 if j == n // 2 else 5); pts = [(cx + (r - 3) * np.cos(t0), cy + (r - 3) * np.sin(t0)), (cx + R * np.cos(t0), cy + R * np.sin(t0)), (cx + R * np.cos((t0 + t1) / 2) * 1.0, cy + R * np.sin((t0 + t1) / 2)), (cx + R * np.cos(t1), cy + R * np.sin(t1)), (cx + (r - 3) * np.cos(t1), cy + (r - 3) * np.sin(t1))]
-        q = block(w, h, seed * 7 + j, 1.08 if j != n // 2 else 1.2); pm = poly((w, h), pts); st = new(w, h); st.paste(q, (0, 0), pm); st.putalpha(pm); o.alpha_composite(st); ink(o, pts, 4, MORTAR)
+        bx, by = int(min(p[0] for p in pts)) - 2, int(min(p[1] for p in pts)) - 2; bw, bh = int(max(p[0] for p in pts)) + 3 - bx, int(max(p[1] for p in pts)) + 3 - by; X, Y = PLAIN[(seed * 7 + j) % len(PLAIN)]      # (each its own plain stone at near its own size: one stretched over the arch smeared)
+        q = grade(WALL.crop((X, Y, X + 104, Y + 44)).resize((max(bw, 104), max(bh, 44) if bw >= bh else round(bh)), Image.LANCZOS), tuple(1.12 * (1.08 if j != n // 2 else 1.2) for _ in range(3)), 0.7).crop((0, 0, bw, bh)); pm = poly((w, h), pts); st = new(w, h); q2 = new(w, h); q2.paste(q, (bx, by)); st.paste(q2, (0, 0), pm); st.putalpha(pm); o.alpha_composite(st); ink(o, pts, 4, MORTAR)
         l = [(cx + (R - 6) * np.cos(t0 + 0.06), cy + (R - 6) * np.sin(t0 + 0.06)), (cx + (R - 6) * np.cos((t0 + t1) / 2), cy + (R - 6) * np.sin((t0 + t1) / 2)), (cx + (R - 6) * np.cos(t1 - 0.06), cy + (R - 6) * np.sin(t1 - 0.06))]; ink(o, l, 3, (214, 232, 224, 130), False)
-    if sill: o.alpha_composite(block(w, 36, seed + 90, 1.15), (0, h - 36))
+    if sill: o.alpha_composite(sillOf(w, seed + 90), (0, h - 36))
     return o
 def rough(pts, seed, step=16, by=3.2):
     rnd = random.Random(seed); out = []
@@ -106,10 +112,10 @@ o.alpha_composite(soft(grade(z, (0.95, 0.98, 0.95), 0.92))); crack(o, 8, 412, 32
 for x, w in ((70, 120), (190, 150), (320, 140)): moss(o, x, 36, w)
 F['bellFlowers'] = o
 o = new(360, 440); l = dress('w4LeafHang', 4); z = new(360, 440); z.alpha_composite(fit(l, h=392), (18, 44)); z.alpha_composite(fit(l, h=300).transpose(Image.FLIP_LEFT_RIGHT), (200, 44)); h0 = hole(330, 96, [(12, 12), (318, 10), (320, 82), (10, 84)], room(330, 96, False), 14, 4); o.alpha_composite(h0, (14, 0)); o.alpha_composite(soft(grade(z, (0.9, 0.98, 0.86), 0.88))); moss(o, 90, 84, 130); moss(o, 262, 84, 110); F['bigLeaves'] = o
-o = new(130, 330); z = new(130, 330); z.alpha_composite(fit(dress('w4BellOne', 4), h=236), (4, 26)); o.alpha_composite(soft(grade(z, (0.95, 0.98, 0.95), 0.92))); crack(o, 4, 126, 28, 8, 14); moss(o, 64, 32, 100); F['bellOne'] = o
+o = new(130, 330); z = new(130, 330); z.alpha_composite(fit(dress('w4BellHang', 4), h=290), (10, 24)); o.alpha_composite(soft(grade(z, (0.95, 0.98, 0.95), 0.92))); crack(o, 4, 126, 28, 8, 14); moss(o, 64, 32, 100); F['bellOne'] = o
 # 2 IT IS COMING DOWN
-W, H = 470, 350; o = hole(W, H, [(30, 118), (96, 112), (100, 28), (238, 22), (350, 30), (354, 112), (442, 116), (438, 206), (380, 210), (382, 320), (92, 326), (88, 214), (24, 208)], room(W, H), 28, 1); z = fit(ROCKS, w=270); o.alpha_composite(z, (104, H - z.height - 22)); F['gapDark'] = o
-W, H = 310, 400; o = hole(W, H, [(26, 30), (150, 22), (282, 30), (284, 118), (262, 122), (264, 206), (288, 212), (284, 296), (214, 300), (212, 384), (70, 388), (66, 302), (20, 296), (24, 208), (48, 204), (46, 120), (22, 116)], sky(W, H, 1120, 40, 1.35), 26, 5); z = fit(ROCKS, w=150); o.alpha_composite(z, (72, H - z.height - 10)); F['gapSky'] = o
+W, H = 380, 310; o = hole(W, H, [(24, 104), (78, 100), (82, 26), (194, 20), (284, 26), (288, 100), (358, 104), (354, 184), (308, 188), (310, 284), (76, 288), (72, 190), (20, 184)], room(W, H), 24, 1); z = fit(ROCKS, w=216); o.alpha_composite(z, (86, H - z.height - 20)); F['gapDark'] = o
+W, H = 310, 330; o = hole(W, H, [(26, 26), (150, 18), (282, 26), (284, 104), (262, 108), (264, 184), (288, 190), (284, 306), (150, 314), (66, 310), (20, 304), (24, 188), (48, 184), (46, 108), (22, 104)], sky(W, H, 1120, 60, 1.35), 26, 5); z = fit(ROCKS, w=170); o.alpha_composite(z, (84, H - z.height - 16)); F['gapSky'] = o
 F['stoneOut'] = hole(180, 108, [(10, 12), (170, 10), (172, 98), (8, 98)], room(180, 108, False), 16, 7)
 # 3 SOMEBODY CARVED IT, FOR SOMEBODY LIKE HIM: a carved course all the way round, a niche in it, tablets laid as its stones
 def carved(im, w, seed):
@@ -135,7 +141,7 @@ def bars(w, h, n, m):
     for y in (0.42, 0.74): g.rectangle([0, (h * y - 7) * 4, w * 4, (h * y + 7) * 4], fill=(40, 46, 52, 255), outline=(12, 16, 20, 255), width=9); g.line([(0, (h * y - 3) * 4), (w * 4, (h * y - 3) * 4)], fill=(112, 122, 130, 255), width=9)
     return d.resize((w, h), Image.LANCZOS)
 w, h = 350, 340; q = sky(w, h, 820, 150, 1.0).convert('RGBA'); q.alpha_composite(bars(w - 90, h, 4, None), (45, 0)); F['windowBarred'] = arch(w, h, q, 21, 46)
-o = new(470, 330); w = 236; o.alpha_composite(arch(w, 296, sky(w, 296, 1440, 60, 1.25), 31, 40, False), (0, 0)); o.alpha_composite(arch(w, 296, sky(w, 296, 1735, 60, 1.25), 37, 40, False), (234, 0)); o.alpha_composite(block(470, 38, 44, 1.15), (0, 292)); F['windowTwin'] = o
+o = new(470, 330); w = 236; o.alpha_composite(arch(w, 296, sky(w, 296, 1440, 60, 1.25), 31, 40, False), (0, 0)); o.alpha_composite(arch(w, 296, sky(w, 296, 1735, 60, 1.25), 37, 40, False), (234, 0)); o.alpha_composite(sillOf(470, 44), (0, 293)); F['windowTwin'] = o
 q = room(150, 200, False); q.alpha_composite(bars(80, 200, 2, None), (35, 0)); F['grate'] = arch(150, 200, q, 41, 34)
 # 6 HERS
 W, H = 480, 350; o = hole(W, H, [(40, 170), (70, 78), (180, 26), (310, 24), (412, 86), (446, 180), (424, 270), (330, 326), (150, 328), (62, 270)], room(W, H, False), 24, 9)

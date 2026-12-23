@@ -127,11 +127,11 @@ await page.goto(`http://127.0.0.1:${port}/index.html?autostart=1&level=${stage}&
 const t0 = Date.now();
 let cardText = '', cardSince = 0, cardN = 0, cardTaps = 0;
 let shot = 0, said = [], lastBub = '', bubSince = 0, taps = 0, findSince = 0, storyText = '', storySince = 0, storyTaps = 0;
-const log = [];
+const log = []; let nextShot = 0;
 const BEATS = process.env.PB_BEATS ? JSON.parse(fs.readFileSync(process.env.PB_BEATS, 'utf8')) : [];
 const beatDone = new Set();
 while (Date.now() - t0 < 600 * 1000) {
-  await sleep(500);
+  await sleep(nextShot - (Date.now() - t0) < 500 ? 150 : 500);
   const st = await page.evaluate(() => {
     const e = window.__E, PB = window.__PB;
     const bub = [...document.querySelectorAll('.dg-bub')].map((q) => q.textContent.trim()).join(' | ');
@@ -164,9 +164,9 @@ while (Date.now() - t0 < 600 * 1000) {
     await page.screenshot({ path: `${out}/beat-${bt.name}.png` }).catch(() => {});
     said.push(`${st.g ?? '?'}s x${st.x}: BEAT ${bt.name}`);
   }
-  if (Date.now() - t0 > shot * Number(process.env.PB_EVERY ?? 3000)) { await page.screenshot({ path: `${out}/s${String(shot).padStart(3, '0')}-x${st.x ?? 'na'}-y${st.y ?? 'na'}.jpg`, type: 'jpeg', quality: 85 }).catch(() => {}); shot++; }
+  if (Date.now() - t0 > nextShot) { await page.screenshot({ path: `${out}/s${String(shot).padStart(3, '0')}-x${st.x ?? 'na'}-y${st.y ?? 'na'}.jpg`, type: 'jpeg', quality: 85 }).catch(() => {}); shot++; nextShot = Date.now() - t0 + (st.x > Number(process.env.PB_FINE_X ?? 1e9) ? 400 : Number(process.env.PB_EVERY ?? 3000)); }
   if (log.length % 4 === 0) fs.writeFileSync(`${out}/live.json`, JSON.stringify(st));
-  if (st.done) { await sleep(4000); break; }
+  if (st.done) { for (let k = 0; k < 14; k++) { await page.screenshot({ path: `${out}/z${String(k).padStart(2, '0')}-finish.jpg`, type: 'jpeg', quality: 85 }).catch(() => {}); await sleep(400); } break; }
 }
 await page.screenshot({ path: `${out}/end.png` }).catch(() => {});
 const det = await page.evaluate(() => ({ lives: window.__PB.lives, hits: window.__PB.hits, rescueWhy: window.__PB.rescueWhy, respawns: window.__PB.respawns, t0: window.__PB.t0, text: document.body.innerText.slice(0, 300) })).catch(() => ({}));
