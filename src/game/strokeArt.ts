@@ -8,6 +8,7 @@
  */
 import { trackAtlas } from './atlasLoader.ts';
 import { drawSwingLianaArt } from './protoArt.ts';
+import { drawPaperBird, type PaperBird } from './strokeBirds.ts';
 import { STROKE, type InkClimb, type InkRoot, type StrokeLine } from './stroke.ts';
 
 type Ctx = CanvasRenderingContext2D;
@@ -159,6 +160,8 @@ export function inkPieces(roots: readonly InkRoot[], climbs: readonly InkClimb[]
     }
   }
   for (const r of roots) {
+    // (a paper bird is drawn by its own hand, never in colour: strokeBirds.ts)
+    if (r.look === 'heron') continue;
     const name: InkFrame = r.creak ? 'creak' : (r.look ?? 'shelf'), f = INK_FRAMES[name], w = r.x1 - r.x0, n = Math.max(1, Math.round(w / 330)), one = w / n, pic = Math.ceil((one * f.over) / 40) * 40;
     for (let i = 0; i < n; i++) {
       const m = r.x0 + (i + 0.5) * one, k = pic / f.w;
@@ -438,17 +441,19 @@ export class PaperSheet {
     g.drawImage(paper, x0, y0, rw, rh, x0, y0, rw, rh);
   }
   /** THE WATER in ink: paper over it but for the holes (world px), a thin gray wash, and a brushed line along its top where there is no colour yet.
+   *  `a`: how much of all that there is. CLEAR water has none of it: it is never to be taken for gray.
    *  Straight and still, as gray water is everywhere (openWaterArt.ts): only the brush is heavier here and lighter there */
-  water(ctx: Ctx, r: { x0: number; x1: number; y: number }, v: View, k: Colour) {
+  water(ctx: Ctx, r: { x0: number; x1: number; y: number }, v: View, k: Colour, a = 1) {
     const cv = this.paper, x0 = Math.max(r.x0, v.x0, 0), x1 = Math.min(r.x1, v.x1), y0 = Math.max(r.y, v.y0, 0), y1 = Math.min(v.y1, (cv?.height ?? 0) * SHEET);
     if (!cv || x1 <= x0 || y1 <= y0) return;
     const q = ctx.imageSmoothingQuality;
     ctx.imageSmoothingQuality = 'low';
+    ctx.globalAlpha = a;
     ctx.drawImage(cv, x0 / SHEET, y0 / SHEET, (x1 - x0) / SHEET, (y1 - y0) / SHEET, x0, y0, x1 - x0, y1 - y0);
     ctx.fillStyle = INK.water;
     ctx.fillRect(x0, y0, x1 - x0, y1 - y0);
     ctx.imageSmoothingQuality = q;
-    if (r.y < v.y0 - 30) return;
+    if (r.y < v.y0 - 30) { ctx.globalAlpha = 1; return; }
     ctx.strokeStyle = INK.ink;
     ctx.lineCap = 'round';
     for (const [dy, w, gap] of [[0, 3.6, 0], [17, 2.4, 0.4], [36, 1.8, 0.58]] as const) {
@@ -462,6 +467,7 @@ export class PaperSheet {
       ctx.stroke();
     }
     ctx.lineCap = 'butt';
+    ctx.globalAlpha = 1;
   }
   /** the paper over the view (view px): its texels spread smooth */
   draw(ctx: Ctx, x: number, y: number, vw: number, vh: number) {
@@ -473,6 +479,36 @@ export class PaperSheet {
     ctx.imageSmoothingQuality = q;
   }
   free() { for (const c of [this.cv, this.paper]) if (c) c.width = c.height = 0; }
+}
+
+// ───────────── his name
+/** 'Pokey', written with a brush nearly dry: its strokes in order, a capital 20 tall, the line at y 0 */
+const NAME: ReadonlyArray<readonly number[]> = [
+  [2, 1, 2, -10, 4, -20], [-2, -16, 13, -26, 14, -15, 13, -7, 3, -8], [25, -9, 17, -9, 17, -3, 19, 2, 24, 0, 29, -5, 24, -9], [34, 1, 34, -10, 37, -21], [44, -10, 39, -6, 35, -5, 39, -3, 45, 1],
+  [49, -4, 58, -5, 56, -9, 52, -11, 49, -6, 48, 1, 53, 1, 57, 0, 60, -3], [64, -9, 63, -1, 68, -2, 73, -4, 74, -10], [74, -10, 74, 3, 67, 9, 61, 12, 60, 6],
+];
+export const NAME_BOX = { w: 78, up: 22, down: 11 } as const;
+/** his name with its left end at (x, y) on the line, `k` px a unit, `u` (0..1) of it written */
+export function drawName(ctx: Ctx, x: number, y: number, k: number, u: number): void {
+  if (u <= 0) return;
+  const at = u * NAME.length;
+  ctx.save();
+  ctx.translate(x, y); ctx.rotate(-0.06); ctx.scale(k, k);
+  ctx.strokeStyle = INK.ink; ctx.lineCap = ctx.lineJoin = 'round';
+  // (the body of the brush, and two hairs beside it that skip on the paper)
+  for (const [dx, dy, w, a, dash] of [[0, 0, 2.3, 0.88, null], [0.9, 1.1, 0.9, 0.6, [7, 1.6, 3, 2.2]], [-1, -0.8, 0.7, 0.5, [4, 2.4, 9, 1.8]]] as const) {
+    ctx.lineWidth = w; ctx.globalAlpha = a; ctx.setLineDash(dash ? [...dash] : []);
+    ctx.beginPath();
+    NAME.forEach((p, i) => {
+      if (i >= at) return;
+      ctx.moveTo(p[0] + dx, p[1] + dy);
+      let j = 2;
+      for (; j + 3 < p.length; j += 2) { const last = j + 5 >= p.length, ex = last ? p[j + 2] : (p[j] + p[j + 2]) / 2, ey = last ? p[j + 3] : (p[j + 1] + p[j + 3]) / 2; ctx.quadraticCurveTo(p[j] + dx, p[j + 1] + dy, ex + dx, ey + dy); }
+    });
+    ctx.stroke();
+  }
+  ctx.setLineDash([]);
+  ctx.restore();
 }
 
 // ───────────── the brush
@@ -659,6 +695,7 @@ export interface PictureOf {
   pieces: readonly InkPiece[];
   seen: readonly Seen[];
   inked: Inked;
+  birds: readonly PaperBird[];
   lianas: ReadonlyArray<{ x: number; top: number; bottom: number }>;
   /** water that lies at the foot of it (its top) */
   water: ReadonlyArray<{ x0: number; x1: number; y: number }>;
@@ -680,7 +717,8 @@ export class Picture {
   constructor(private readonly of: PictureOf) {
     const { row } = of, w = row.x1 - row.x0, h = row.foot - row.top;
     this.row = row;
-    this.k = Math.min(780 / w, 1700 / h);
+    // (sharp enough for the sideways look, which goes along the line at three quarters of the view's width)
+    this.k = Math.min(880 / w, 1900 / h);
     this.cv = canvas(w * this.k, h * this.k);
   }
   /** the next part of it */
@@ -698,6 +736,7 @@ export class Picture {
       return;
     }
     this.onto((c) => {
+      for (const b of of.birds) drawPaperBird(c, b, 0, true);
       for (const l of of.lianas) drawInkLiana(c, l.x, l.top, l.bottom - l.top, 0, of.colour);
     });
     this.done = true;
@@ -735,10 +774,11 @@ export class Picture {
   }
   /** the picture has no cut edge: paper runs in over it, further here and less there */
   private edge(g: Ctx, cv: HTMLCanvasElement) {
-    const r = 30, prints = [0, 1, 2].map((i) => print(r, 900 + i * 50, INK.paper)), round = 2 * (cv.width + cv.height);
-    for (let at = 0, i = 0; at < round; at += r * 0.55, i++) {
+    // (deep and uneven: held sideways it is drawn twice as big while it rolls, and a shallow edge was a ruled one there)
+    const r = 58, prints = [0, 1, 2].map((i) => print(r, 900 + i * 50, INK.paper)), round = 2 * (cv.width + cv.height);
+    for (let at = 0, i = 0; at < round; at += r * 0.4, i++) {
       const side = at < cv.width ? 0 : at < cv.width + cv.height ? 1 : at < 2 * cv.width + cv.height ? 2 : 3, along = side === 0 ? at : side === 1 ? at - cv.width : side === 2 ? at - cv.width - cv.height : at - 2 * cv.width - cv.height;
-      const e = prints[i % 3], out = r * (0.62 - 0.5 * (0.5 + 0.5 * wander(i * 0.31))), x = side === 0 || side === 2 ? along : side === 1 ? cv.width + out : -out, y = side === 1 || side === 3 ? along : side === 2 ? cv.height + out : -out;
+      const e = prints[i % 3], out = r * (0.78 - 0.74 * (0.5 + 0.5 * wander(i * 0.37))), x = side === 0 || side === 2 ? along : side === 1 ? cv.width + out : -out, y = side === 1 || side === 3 ? along : side === 2 ? cv.height + out : -out;
       if (e) g.drawImage(e, x - e.width / 2, y - e.height / 2);
     }
   }

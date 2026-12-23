@@ -70,9 +70,24 @@ Both do the same to a card: it goes as he does it, and is never said once done. 
 
 Both are one word on a floor row. Looks and sound only: his solid, the 1.1 s and the rule are the engine's own (a test holds them the same frame for frame).
 
-- **`planks: true`** on a floor that already has `crumble: true` and `thin` (40 or less), 140 px or longer. One plank to each 76 px: 740 px is ten, 150 px is two. Lay nothing else for it.
-  - Its two ropes are tied to whatever stands beside each end within 50 px, at its height. With nothing there, that end hangs from a liana out of the picture. You choose nothing.
+- **`planks: true`** on a floor that already has `crumble: true` and `thin` (40 or less), 90 px or longer. One plank to each 76 px, two at the least: 740 px is ten, 90 px is two short ones. Lay nothing else for it.
+  - Its two ropes are tied to whatever stands beside each end within 50 px, at its height. With nothing there it is tied to an old post in the water (water or ground 84 px or less under it), or, higher up, hangs from a liana out of the picture. You choose nothing.
   - Water under it (a `water` row on the beat): splashes, rings, and three planks float (one, on a walk of six or fewer). Ground under it: they land and fade.
   - His face shows only if he is standing or nearly so (60 px/s or slower). Running, his legs come first and he looks up at us as he drops.
 - **`hung: 'board'`** on a thin floor, 100 to 420 px, never with `crumble` or `planks`. It always holds him. Two lianas run up out of the picture, or end at the first floor over them. `hung: true` is still World 5's silk.
   - It dips 9 px as he lands and rests 4 px down, in the picture only: his feet are where the solid is.
+
+## Put back inside a watched stretch, and an Otter's line
+
+- Wherever a set-back puts him inside a stretch the otters still watch, he has a basket on, and no look starts until he has moved. A lid that has broken (`breaks`) stays broken for him past the row's `x0`; back before `x0` the row is whole again.
+- **`story: 'Otter'`** on a `says` line (ENG-W6LIGHTS' speaker): his card points at the otter whose ears are up, and stays with him until the next one's turn; or at the sitter while he is on the stump. Nobody has a face before the first ears of a row, so his line waits for them, and is given up 600 px past its x.
+- **`caughtSay: '<words>'`** on a `lunch` row: the otter who catches him says it (his own card), the first time he is caught, once a play. That catch holds till it has been read (about 2.1 s, 2.6 at most; any other catch is 1 s) and the card goes as he is put back. If another card was up and it was not read, it is said at the next catch, twice in all. Lay the same words on every row and whichever catch comes first says them, and no other. Up to 60 letters; its words still need their row in `dotLinesData.ts`. Not on a row that also has a line of Dot's on `basket:caught`: two at once.
+- **Both level clocks count a basket** (`basketTime.ts`): the shuffle at 131 px a second and each look he stands through. Do not make a level longer to reach a floor before you have run `stageQuality.test.ts` with it.
+
+## A line eaten AHEAD of him: `queue: { ..., eats: 'far' }` (toy 6-85, `#fixture=crux`; 6-5's crux)
+
+The rings, the spear and the front raft are at `x1`. Each bite draws the line, and him, one raft toward it, so he comes on twice as fast as in the ordinary queue (about 536 px a round, not 276) with no clock changed. Standing still brings him to the spear in the end; he can always shuffle back. The way on is up. Each of these throws in words if it is wrong:
+- **A floor over the line**, its top 130 to 175 px over the rafts, 104 px or more clear under it, begun 1.5 rafts or more short of the front. `hung: 'board'` reads best (420 px at most).
+- **It ends clear of the spear and near the bank**: 170 px at most from its end to `x1`, and not over the spear (the check gives the x; on 130 px rafts about `x1 - 150`). My first one ended 234 px short and every bot came down where the spear does.
+- **A basket on it**: he is watched up there too.
+- Upright he sees the front only from about two rafts off: show it to him first (`lookAlong`), or the first bites happen out of his sight.

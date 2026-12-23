@@ -7,6 +7,7 @@
  * Then it walks the graph from the spawn point and checks the exit, the checkpoints,
  * and the quota items are all reachable.
  */
+import { tideStates } from './tide.ts'; // [ENG-W6TIDE]
 import { mudDug } from './softMud.ts'; // (ENG-W6MUD)
 import { swimView } from './openWater.ts'; // (ENG-SWIM)
 import { clawLinks, lianaRoots } from './clawReach.ts'; // (ENG-W6CLAW)
@@ -789,6 +790,15 @@ export function validateAsJudged(stage: GeneratedStage, opts: CheckOptions = {})
  * plays: 7-9 layout 2's Easy read as unfinishable). Inside a build the dials are already the stage's (R-165.258), so it changes nothing there.
  */
 export function validateStage(stage: GeneratedStage, opts: CheckOptions = {}): CheckResult {
+  // [ENG-W6TIDE] (water he moves: read as it stands at each step of the level, from its start; a thing is out of reach only where no step of it reaches it. Read
+  // once, at its highest mark, a tall tide drowned the whole road up to it. One who wants the graph itself gets it as laid, as before)
+  if (!opts.inspect) {
+    const states = tideStates(stage);
+    if (states.length) {
+      const all = states.map((s) => validateStage(s, opts)), errors = all[0].errors.filter((e) => all.every((r) => r.errors.includes(e))), ids = [...new Set(all.flatMap((r) => r.reachableIds))], best = all.reduce((a, b) => (b.stats.reachablePlatforms > a.stats.reachablePlatforms ? b : a));
+      return { ...best, ok: errors.length === 0, errors, stats: { ...best.stats, reachablePlatforms: ids.length }, reachableIds: ids };
+    }
+  }
   // (steps and pads that come and go are a way on, and only those: comesAndGoes.ts, ENG-W5H)
   stage = asIfThere(stage);
   stage = swimView(neighbourView(stage)); // (ENG-SWIM: clear water is a floor to him, openWater.ts; ENG-W6HERD: and the backs that carry him, neighbours.ts)

@@ -213,6 +213,23 @@ test('in a herd\'s gap it goes along with the backs, comes up where the gap is, 
   assert.throws(bad((q) => { delete q.x0; }), /say where it follows him/);
 });
 
+test('the piranha comes in the fish\'s place: the same rows, times and height, caught by it as by the fish', () => {
+  setDifficulty('normal');
+  const other = (s: Setting): DirectLayout => { const L = ringsToyLayout(s); for (const b of L.beats) if (b.rings) b.rings = b.rings.map((q) => (q.up === 'fish' ? { ...q, up: 'piranha' } : q)); return L; };
+  assert.equal(RISERS.piranha.high, RISERS.fish.high);
+  onToy(() => {
+    const T = ringsRow('normal'), x = T.first[0] + T.g / 2, r = at(T.first[0] - 110), q = piece(r).now[0];
+    assert.equal(q.row.up, 'piranha');
+    let n = 0;
+    while (q.phase !== 'hang' && n++ < 200) r.frame({});
+    assert.ok(q.top >= RISERS.piranha.high - 1);
+    put(r, x, q.y - 120);
+    const hp = r.p.hp;
+    run(r, 40, {});
+    assert.ok(r.p.hp < hp, 'it has him');
+  }, other);
+});
+
 test('its times: never out of the water without its rings, whatever the row says', () => {
   for (const easy of [false, true]) for (const row of [{ at: 1, up: 'fish' }, { at: [1, 200, 400], up: 'otter', every: 3.6 }, { at: 'him', x0: 0, x1: 9, up: 'spear', rings: 0.8, every: 2.9 }] as RingsRow[]) {
     const t = ringsTimes(row, easy);
