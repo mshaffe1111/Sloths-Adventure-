@@ -1,0 +1,20 @@
+7-9, all the halls again in gray (SCOUT-W7, 12-23, 4:45 PM), after DIRECT-54's reading of 7-7 to 7-10 and the lead's rulings of 4:17 PM. Not published.
+index.html is the page (python3 build.py). Index in the code: 0 hall 1, 1 hall 2, 2 hall 3, 3 hall 4, 4 hall 6, 5 hall 8. Halls 5 and 7 are out, 9 can wait.
+
+THE FIVE RULINGS. 1: a piece goes 0.35 s after all four are on it, standing or not. Only a piece that CAN'T go still waits till he stands, or he would be held up while walking over it.
+ 2: a petal floats across the piece on every ride that isn't a wrong one, at hop height, from the side he isn't on. In hall 6 (C, twice) and hall 8 (the first A of the two) it hangs there after the landing: the hop for it is the "again!".
+ 3: the three wait .1, .27 and .44 s and come in 34 px apart. 4: the moss goes up in hall 1 and when he lies hand in hand at the end, where it stays up. On a wrong ride they look down, then at him; at an edge they can't cross, at him.
+ 6: black inside; halls 1 and 2 at the usual size (79 px) and the picture goes with him.
+NEW HERE. Hall 1: its door has four lights and wants all four of them. That says the rule of the level before the first piece. While they come, three petals hang at hop height.
+ Hall 2: hands come out of the pillars. The hole is 96 px wide with a ledge beyond it. He comes back over, lands beside them, and it goes at once.
+ Hall 4: the floor shuts where a piece went down (as on w7-order-page), and the way back up is a stair behind the wall, 0.8 s, instead of the ramp.
+ The sentry is drawn with moss, a flower on the first one, 75 px, spear up.
+
+STANDING STILL, by a hand that thinks 0.3 s and knows the way (stand.cjs; his feet on the ground and his thumb off):
+  hall             1        2        3        4        6        8
+  no hops          2.2 s 44%   6.7 71%   4.5 69%   11.7 60%   13.2 82%   15.2 79%   longest 3.7 s
+  hops for petals  2.1 s 42%   5.5 56%   3.9 59%    9.8 50%   10.0 62%   12.0 62%   longest 2.5 s
+ In all 73 s of halls. It is still over a fifth, as DIRECT-54 said it would be: a lift is a lift. Never over 4 s any more.
+CHECKED by scripts (check.txt). The rule against the old page's, which was held against both.py: 290 rides, none differs. Hands that try anything, 60 a hall: all home.
+ They found one dead end, mended: in hall 4 with all three down, the stair took everybody up to a floor with no way back. Now that door is shut then.
+ Played through by touch events at 390x844, 844x390 and 320x640. NOT CHECKED: a person's thumb, a child, a real phone.
