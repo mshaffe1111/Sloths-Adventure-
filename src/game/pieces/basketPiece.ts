@@ -426,8 +426,8 @@ export class BasketPiece implements StagePiece {
     if (c.say && Number.isNaN(c.read) && this.told.has(c.say)) c.read = c.t;
     if (c.t < (c.say ? Math.max(LOOK.tip, Math.min(SAID.most, Number.isNaN(c.read!) ? SAID.most : c.read! + SAID.more)) : LOOK.tip)) return;
     if (c.say) { host.passTip?.(c.say); c.say = undefined; }
-    // (caught on the raft: it is back at the near bank, and he in the basket on it, to go again)
-    if (c.row.raft) { this.raftHome(c.row); const b = c.row.raft.basket; this.back = { ...b.home, basket: b, row: c.row }; }
+    // (caught on the raft: he is back in the basket on it at the near bank, and `respawn` brings it there, to go again)
+    if (c.row.raft) { const b = c.row.raft.basket; this.back = { ...b.home, basket: b, row: c.row }; }
     const at = this.back?.row === c.row ? this.back : (this.back = null);
     this.putBack = !!at;
     this.showAt = o;

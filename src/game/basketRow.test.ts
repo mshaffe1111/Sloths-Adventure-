@@ -228,9 +228,11 @@ test('THE RAFT THAT DRIFTS: it goes once he is in its basket and still, never be
       const T = tricksRow(s).c, fresh = () => { const r = new RealPlay(TRICKS_TOY, 1), k = piece(r), n = k.rows[2]; r.safe = false; put(r, T.x0 + 70, T.floor - 60); till(r, () => !!k.worn && r.p.grounded); return { r, k, n, f: n.raft!.plat }; }, hp0 = new RealPlay(TRICKS_TOY, 1).p.hp;
       // (standing on it out of the basket: it lies there)
       { const r = new RealPlay(TRICKS_TOY, 1), f = piece(r).rows[2].raft!.plat; r.safe = false; put(r, T.x0 + 12, T.floor - 4); run(r, 3); assert.ok(!piece(r).worn && f.x === T.x0, 'no basket on: it waits'); }
+      // (in it, shuffling about: it lies there still, till he is)
+      { const { r, k, f } = fresh(); for (let i = 0; i < 45; i++) r.frame(i % 12 < 6 ? { right: true } : { left: true }); assert.ok(k.worn && f.x === T.x0, `${s}: it went under him while he moved`); run(r, 1.5); assert.ok(f.x > T.x0 + 40, 'and now it goes'); }
       // (still: over, in time, whole; every look turned to him, by somebody his basket does not hide)
       { const { r, k, n, f } = fresh(); let t = 0, looks = 0, was = 'free';
-        while (f.x < T.x1 - 141 && t < 9) { r.frame(); t += 1 / 30; if (n.phase === 'look' && was !== 'look') { looks++; const o = T.otters[n.who]; assert.ok((r.p.x - o) * n.side > 0 || Math.abs(r.p.x - o) < 40, `${s}: he looks away from him: otter ${o}, him ${Math.round(r.p.x)}, side ${n.side}`); } was = n.phase; assert.ok(Math.abs(r.p.x - f.x - 70) < 3, 'he stands where he stood'); }
+        while (f.x < T.x1 - 141 && t < 9) { r.frame(); t += 1 / 30; if (n.phase === 'look' && was !== 'look') looks++; if (n.phase === 'look') { const o = T.otters[n.who]; assert.ok((r.p.x - o) * n.side > 0 || Math.abs(r.p.x - o) < 12, `${s}: he looks away from him: otter ${o}, him ${Math.round(r.p.x)}, side ${n.side}`); } was = n.phase; assert.ok(Math.abs(r.p.x - f.x - 70) < 3, 'he stands where he stood'); }
         assert.ok(t > 4 && t < 6.7 && looks >= 1 && r.p.hp === hp0 && !!k.worn, `${s}: ${t.toFixed(1)} s, ${looks} looks`);
         till(r, () => r.p.x > T.x1 + 40, { right: true }); assert.ok(r.p.grounded && k.worn, 'off it and onto the bank, in the basket'); run(r, 2); assert.equal(f.x, T.x1 - 140, 'it stays there, against the bank to the hair'); }
       // (a crack of a pixel at the bank: off it from any fraction of a pixel, his thumb held, and nothing holds him)
