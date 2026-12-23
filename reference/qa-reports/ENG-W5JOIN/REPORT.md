@@ -315,6 +315,24 @@ Last hashes on it: 5-5 b6da92d04, 5-6 8191fab4f, 5-7 6c4083996, 5-8 75b5c4ec7, 5
 On top of it, for the head that ships: 5-9's petal e6cc73106; ENG-W5D's 67bbc3753 (w5ReachPieces: 'note' has a toy of its own, 5-7's chair sits him down now).
 Share 2 began at 12:30, not 12:22: this machine's disk was full of its own old share trees and share.sh hid git's reason. The cure (it prints the reason and the disk; and sharesplit can set a file alone) waits as after-B-share-tools.patch: nothing goes into the head without the lead's word.
 
+**The dry run, 1,108 files on b3ffceed2** (share 1 REL-52, 2 this lane, 3 ENG-W5T, 4 REL-51) and what it found:
+| red | cause | cure |
+|---|---|---|
+| artUse 1 | eight pictures of w5-props.webp no level draws (cakeTier, cocoonHanging, cocoonHangingTorn, cupcake, wrappedArmchair2, wrappedChair, wrappedChair2, wrappedCup) | OPEN: waits for Matt's own yes; on no known list |
+| w5ReachPieces 5 'note' | 5-7's chair sits him down by itself now, so the plant had lost its example | ENG-W5D 67bbc3753: a toy of its own |
+| labelSafe 3 | 5-9's door calls only once he has sat | DIRECT-59 6744ad4ae: quiet before, calls after, proved |
+| roomLines 3, 3b | the test stood at an old place of 5-9 and knew no line that may pass a door | ENG-W5T 42ee15427: the place from the level's data; exactly one line may stay, by its words |
+| (no test: READ-2 on the page) the light stuck in 5-7 and 5-6 | two lights that share one painting: the finished one let go, every frame, the copies the coming one waited for (REL-51's 6f791d1d9 made it wait) | REL-51 9f86d4d5d, with tools/perf/risecheck.mjs; sky57/ here |
+
+On the candidate: drawcheck 58 of 58, clipcheck, kbdcheck PASS (DIRECT-58). lights.cjs on 750a77914: all nine levels upright, 5-5, 5-6, 5-7, 5-9 sideways, the light drawn is the light asked for.
+
+### The head that ships (0.10.21)
+On the candidate: the petal e6cc73106, the five cures above, DIRECT-57's limbs de8d3d15d, REL-52's version and What's New (0ec6953af). Its hash, checks and the full run are in the message to the lead and in the next commit of this report.
+The full run: five shares (shares/share-1.txt to share-5.txt, w3Tower alone).
+
+### After B
+heroMidRead's gate for every file, its three cured; after-B-share-tools.patch; touched.ts learns the tests that go over every level; stageQuality judges laid levels; ENG-BOTS2's four patches (71e2d97ac, w5/j8); ENG-W5D's floorsee 5f7347fd6; a second row for stageTimeRooms (REL-52); 5-7: "Warm steam! Open your leaf and ride it." comes back at the three swinging leaves, the steam behind him (the lead).
+
 What slipped, and the cure: 5-5's c9cf80369 turned wayside.test 1 and 5 red, and 5-7's and 5-9's first hashes turned fallEnds 1 and flowerReach 5 red, each after I had pushed the join. I had run only the levels' own tests by name; and tools/team/touched.ts lists direct imports only, so a test that goes over every level is not on it when a level changes. Since 8d5a191f1 each join runs, before the push: the short touched files, the short files that read a whole folder, and the 94 short files that go over every level.
 
 ## J7.1: `1e98c9f6942d09bb6448e080625ad0e476ec8283`
