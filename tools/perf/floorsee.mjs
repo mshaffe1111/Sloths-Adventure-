@@ -150,7 +150,8 @@ async function one(stage, shape, setting) {
   await page.evaluate(async () => { window.__restFrame = (await import('/src/game/cameraFollow.ts')).restFrame; window.__StillTiles = (await import('/src/game/stillTiles.ts')).StillTiles; });
   await page.addScriptTag({ path: path.join(here, 'floorsee.page.js') });
   if (process.argv.includes('--false')) { await falseOnes(page, stage, shape, setting); await ctx.close(); return; }
-  let list = await page.evaluate(() => window.__floorsee.list());
+  const every = await page.evaluate(() => window.__floorsee.list()), not = (k) => every.filter((s) => s.no === k).length;
+  let list = every.filter((s) => !s.no);
   const [px, how, py] = arg('--plant', '').split(',');
   if (px) { list = list.filter((s) => s.x0 <= Number(px) && s.x1 >= Number(px) && !s.shut && (!py || s.y === Number(py))); await page.evaluate(([s, h]) => window.__floorsee.plant(s, h), [list[0], how]); }
   if (only) list = list.filter((s) => only.split(',').some((x) => s.x0 <= Number(x) && s.x1 >= Number(x)));
@@ -214,7 +215,7 @@ async function one(stage, shape, setting) {
   }
   const secs = Math.round((Date.now() - t0) / 1000);
   fs.writeFileSync(path.join(out, `${stage}-${shape}-${setting}.json`), rows.map((r) => JSON.stringify(r)).join('\n') + '\n');
-  console.log(stage, shape, setting, `${rows.length} stretches of ${new Set(rows.map((r) => r.id)).size} solids, ${rows.filter((r) => r.shut).length} shut and not judged, ${restless ? `${restless} never stood still, ` : ''}${secs} s`);
+  console.log(stage, shape, setting, `${rows.length} stretches of ${new Set(rows.map((r) => r.id)).size} solids, ${rows.filter((r) => r.shut).length} shut and not judged, ${not('deep') ? `${not('deep')} of deep water's bottom not asked, ` : ''}${not('trunk') ? `${not('trunk')} trunk ends out of the picture not asked, ` : ''}${restless ? `${restless} never stood still, ` : ''}${secs} s`);
   await ctx.close();
 }
 let reds = 0;
