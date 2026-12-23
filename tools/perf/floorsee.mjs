@@ -12,7 +12,7 @@
  * neither (WAIT s, WALK s) is NOT judged, and counted as shut. NOT judged either: how WELL a floor stands off its background.
  *   node tools/perf/floorsee.mjs 5-3,5-4 [--setting normal,easy] [--shape upright,sideways] [--x 2300,2600] [--shots 1] [--out dir] [--jobs 4] [--port 5711] [--plant 14200,wall|none|mist[,y]] (a planted fault at x, on the floor at y: must be RED)
  * --false asks the OTHER question (the lead, 12-23: 5-5's crux): in every gap that kills, does something that is no foothold look like one? A bank painted behind, near the
- * height he goes at: one long edge with moss, earth or wood under it. The whole crossing is read, however many planks he goes by. About 1 min a stage and shape.
+ * height he goes at: one long edge with moss, earth or wood under it. Or an even, light sheet there, with no edge at all. The whole crossing is read, however many planks he goes by. About 1 min a stage and shape.
  *   node tools/perf/floorsee.mjs 5-5 --false [the same options]
  * Exit 1 on a RED or a run that failed. About 1 to 3.5 minutes a stage and shape, four at a time. The same build reads the
  * same twice: everything is judged at one second of the stage's own time (START), the camera at rest, the pictures of the place all in.
@@ -57,6 +57,10 @@ async function settled(page, s) {
  *  x 18,373 and 9,480 between the great roots; 5-6 x 11,290 to 11,570 and 17,290 to 17,750; 5-9 x 2,302; and the far painting's meadow on 5-5 at 394ca35032: x 6,560,
  *  8,400 under the baskets, 13,126 and 13,645 from the vines), never on ferns in a row (5-5 x 8,965: 0.44) nor on the night's mist in 5-8 (nothing of 80 px) */
 const FLAT = 115, ground = (l) => (l.force < 48 || l.part < 0.4 ? 0 : l.part >= 0.45 && l.run >= FLAT ? 2 : l.run >= 90 ? 1 : 0);
+/** ...and an even, light SHEET at his feet's height is ground too, or water, with no edge at all (READ-1 and the lead on 5-5 x 5,150 to 6,800, 12-23: things stood on it along one
+ *  level line). EVEN: its colour moves less than this over 260 x 90 px; LIGHT: as light as this or lighter (a dark one is a hole, 5-8 and 5-9). On the joined builds of that
+ *  morning 5-5 read 0.5 to 4 at 140 to 171, 5-6's mist 10 and more, 5-8 and 5-9 as even but at 65 to 92 */
+const EVEN = 5, LIGHT = 125, sheetRed = (w) => !!w && w.even < EVEN && w.light >= LIGHT;
 /** RED by the bar and looked at by a person, who saw no ground there: said on its line, and not counted (the lead, 12-23). Each at the height it was looked at,
  *  within 30 px: another edge at the same place is RED as any other */
 const LOOKED = [
@@ -64,6 +68,7 @@ const LOOKED = [
   { stage: '5-5', shape: 'upright', x: 6360, y: 2100, was: 'flowers over the mist' },
   { stage: '5-5', shape: 'upright', x: 18373, y: 842, was: 'the edge of the far hill' },
 ];
+const from = (at) => (at === 0 ? 'from its near end' : at === 1 ? 'from its far end' : at === 2 ? 'gliding on past the foothold it begins at' : `in the air, ${at} of the way`);
 async function falseOnes(page, stage, shape, setting) {
   const rows = [];
   for (const q of await page.evaluate(() => window.__floorsee.gaps())) {
@@ -71,6 +76,8 @@ async function falseOnes(page, stage, shape, setting) {
     await settled(page, { x0: q.x0 - 20, x1: q.x0 - 8, y: q.ya });
     const r = await page.evaluate((z) => window.__floorsee.lookFalse(z), q);
     let worst = r.looks.filter((l) => l.false).map((l) => ({ ...l.false, at: l.at, share: l.real ? l.false.force / l.real : 0, real: l.real })).sort((p, z) => ground(z) - ground(p) || z.run - p.run)[0];
+    const flat = r.looks.map((l) => ({ ...l.sheet, at: l.at })).filter((w) => w.even !== undefined && sheetRed(w)).sort((p, z) => p.even - z.even)[0];
+    if (flat) { reds++; console.log('RED', stage, shape, setting, `gap ${Math.round(q.x0)} to ${Math.round(q.x1)}: an even, light sheet by x ${flat.x}, y ${flat.y} (its colour moves ${flat.even.toFixed(1)}, light ${Math.round(flat.light)}), seen ${from(flat.at)}`); }
     // (a hop too short for a floor to show in it, and no part of a longer crossing: nothing to mistake, and not counted)
     if (!worst) continue;
     // (one a leap over his feet may be a ledge he tries for or a far tree's crown: LOOK, never RED)
@@ -79,11 +86,11 @@ async function falseOnes(page, stage, shape, setting) {
     const v = ['ok', 'LOOK', 'RED'][worst.over ? 1 : ground(worst)];
     const seen = v === 'RED' && LOOKED.find((k) => k.stage === stage && k.shape === shape && Math.abs(k.x - q.x0) < 20 && Math.abs(k.y - worst.y) < 30);
     if (v === 'RED' && !seen) reds++;
-    rows.push({ stage, shape, setting, ...r, worst, verdict: v, ...(seen ? { known: seen.was } : {}) });
-    if (v !== 'ok') console.log(seen ? `known, looked at (${seen.was}):` : v, stage, shape, setting, `gap ${Math.round(q.x0)} to ${Math.round(q.x1)}, floors at ${Math.round(q.ya)} and ${Math.round(q.yb)}:`, `${worst.over ? 'a ledge painted over his feet' : 'false ground'} at ${worst.y} on ${worst.part.toFixed(2)} of it, ${worst.run} px unbroken, force ${worst.force.toFixed(0)} (a floor here ${worst.real.toFixed(0)}), seen ${worst.at === 0 ? 'from its near end' : worst.at === 1 ? 'from its far end' : worst.at === 2 ? 'gliding on past the foothold it begins at' : `in the air, ${worst.at} of the way`}`);
+    rows.push({ stage, shape, setting, ...r, worst, verdict: v, ...(flat ? { flat } : {}), ...(seen ? { known: seen.was } : {}) });
+    if (v !== 'ok') console.log(seen ? `known, looked at (${seen.was}):` : v, stage, shape, setting, `gap ${Math.round(q.x0)} to ${Math.round(q.x1)}, floors at ${Math.round(q.ya)} and ${Math.round(q.yb)}:`, `${worst.over ? 'a ledge painted over his feet' : 'false ground'} at ${worst.y} on ${worst.part.toFixed(2)} of it, ${worst.run} px unbroken, force ${worst.force.toFixed(0)} (a floor here ${worst.real.toFixed(0)}), seen ${from(worst.at)}`);
     if (arg('--shots', '') ) { const z = await page.evaluate(([v, at]) => window.__floorsee.stillFalse(v, at), [q, worst.at]); fs.writeFileSync(path.join(out, `false-${stage}-${shape}-${setting}-${Math.round(q.x0)}.jpg`), Buffer.from(z.u.split(',')[1], 'base64')); }
   }
-  console.log(stage, shape, setting, `${rows.length} gaps that kill, ${rows.filter((r) => r.verdict === 'RED' && !r.known).length} RED`);
+  console.log(stage, shape, setting, `${rows.length} gaps that kill, ${rows.filter((r) => (r.verdict === 'RED' && !r.known) || r.flat).length} RED`);
   fs.writeFileSync(path.join(out, `false-${stage}-${shape}-${setting}.json`), rows.map((r) => JSON.stringify(r)).join('\n') + '\n');
 }
 const verdict = (r) => { const v = r.listed ? r.with : r.seen + r.loose; return v < (r.listed ? 0.05 : 0.1) ? 'RED' : v < 0.6 ? 'LOOK' : 'ok'; };

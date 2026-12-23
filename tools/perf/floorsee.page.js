@@ -402,6 +402,33 @@
     return top ?? { part: 0, force: 0, y: 0, run: 0, under: null };
   }
 
+  /** the EVENEST patch at his feet's height in the crossing, WIDE by DEEP px with no foothold in it: how much its colour moves over it (`even`, 0..: the spread of
+   *  its CELL px squares), and how light it is. A sheet with nothing in it reads as a floor or as water, with no edge to find */
+  function sheet(q) {
+    const WIDE = 260, DEEP = 90, CELL = 10, g = e(), v = g.camera, k = g.canvas.width / v.viewportWidth, c = CELL * k;
+    const x0 = Math.max(q.X0, v.x), x1 = Math.min(q.X1, v.x + v.viewportWidth), y0 = Math.max(v.y, Math.min(q.ya, q.yb) - 30), y1 = Math.min(v.y + v.viewportHeight, Math.max(q.ya, q.yb) + 150);
+    const n = Math.floor((x1 - x0) / CELL), m = Math.floor((y1 - y0) / CELL), W = WIDE / CELL, H = DEEP / CELL;
+    if (n < W || m < H) return null;
+    const w = Math.ceil(n * c), h = Math.ceil(m * c), d = orig.get.call(g.ctx, Math.round((x0 - v.x) * k), Math.round((y0 - v.y) * k), w, h).data, M = new Float32Array(n * m * 3), held = new Uint8Array(n * m);
+    for (let j = 0; j < m; j++) for (let i = 0; i < n; i++) {
+      const X = x0 + (i + 0.5) * CELL, Y = y0 + (j + 0.5) * CELL;
+      held[j * n + i] = q.on.some((p) => X >= p.x0 && X <= p.x1 && Y >= p.y0 - 30 && Y <= p.y1) ? 1 : 0;
+      let t = 0;
+      for (let b = Math.floor(j * c); b < Math.min(h, (j + 1) * c); b += 2) for (let a = Math.floor(i * c); a < Math.min(w, (i + 1) * c); a += 2) { const z = (b * w + a) * 4; M[(j * n + i) * 3] += d[z]; M[(j * n + i) * 3 + 1] += d[z + 1]; M[(j * n + i) * 3 + 2] += d[z + 2]; t++; }
+      for (let z = 0; z < 3; z++) M[(j * n + i) * 3 + z] /= t || 1;
+    }
+    let top = null;
+    for (let j = 0; j + H <= m; j++) for (let i = 0; i + W <= n; i++) {
+      const A = [0, 0, 0], B = [0, 0, 0];
+      let bad = 0;
+      for (let b = j; b < j + H; b++) for (let a = i; a < i + W; a++) { const o = b * n + a; bad += held[o]; for (let z = 0; z < 3; z++) { const u = M[o * 3 + z]; A[z] += u; B[z] += u * u; } }
+      if (bad > W * H * 0.04) continue;
+      const N = W * H, even = Math.sqrt(A.reduce((s, u, z) => s + Math.max(0, B[z] / N - (u / N) ** 2), 0));
+      if (!top || even < top.even) top = { even, light: (A[0] + A[1] + A[2]) / N / 3, x: Math.round(x0 + i * CELL), y: Math.round(y0 + j * CELL) };
+    }
+    return top;
+  }
+
   /** the pickups and the words laid by: nothing in the gap but what is painted there */
   function bare(draw) { const g = e(), keep = [g.collectibles, g.floatingTexts]; g.collectibles = []; g.floatingTexts = []; try { settle(4); return draw(); } finally { [g.collectibles, g.floatingTexts] = keep; } }
   /** the view he crosses gap `q` by: standing at its near end (0), at its far end, turned back (1), and between them on his way through the air, so far over; or
@@ -445,7 +472,7 @@
         const f = edge(q.X0 + 16, q.X1 - 16, Math.min(q.ya, q.yb) - 75, Math.max(q.ya, q.yb) + 90, true, [A?.under, B?.under].filter(Boolean), q.on);
         // (and higher, as far as he leaps: a ledge he might try for, 5-6 upright, or only a far tree's flat crown, 5-1: a person's eye says which)
         const hi = edge(q.X0 + 16, q.X1 - 16, Math.min(q.ya, q.yb) - 170, Math.min(q.ya, q.yb) - 75, true, [A?.under, B?.under].filter(Boolean), q.on);
-        return { at, false: f, high: hi, a: A?.under, b: B?.under, real: Math.max(A?.force ?? 0, B?.force ?? 0) };
+        return { at, sheet: sheet(q), false: f, high: hi, a: A?.under, b: B?.under, real: Math.max(A?.force ?? 0, B?.force ?? 0) };
       }));
     }
     g.gameTime = 100;
