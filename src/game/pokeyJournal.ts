@@ -112,7 +112,7 @@ export const STAGE_LINES: Record<string, string> = {
   '6-6': 'Dark in the roots, and no Dot. I stood still, and a firefly came and lit the water. I thanked him twice.',
   '6-7': 'Raised the water, lowered it, and found a note Dot left me by accident. On purpose. She is terrible at accidents.',
   '6-8': "I climbed all morning. When I looked down, I had drawn a tree. Our tree. Flicker says it leans. So does ours.",
-  '6-9': "Caimans that look like roots, and frogs you mustn't touch. I touched nothing. Nothing is my best event.",
+  '6-9': "I thought I was alone in there. I was only in the dark. Everybody helped with the last one.",
   '6-10': "Met the Reaver at noon, which the note said not to do. He thought I'd be taller. I get that a lot.",
   // World 7 · Ancient Ruins
   '7-1': 'The temple door was standing open, so I went in. I knocked anyway. Habit.',
