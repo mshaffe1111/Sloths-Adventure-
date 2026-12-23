@@ -98,7 +98,7 @@ the start and once with a thumb from the first second and 6 s late at Dot's roun
 | Hands | 600 of 600 plays to the top (`hand.txt`), run again with the missed hole that waits: the longest child's play 54 s, it was 69 |
 | The built page by real touches | to the end both ways up, Normal, one miss at the third hole, no page error; on 996b0e2b3b |
 | tsc, generality | PASS |
-| The whole test set | on 996b0e2b3b, still running as this is written (over 1,700 green). One red so far, `artUse.test.ts`: eight World 5 pieces nobody draws. It is as red on 9c81fa891c, before my work |
+| The whole test set | on 996b0e2b3b (before beats 1, 3 and 5), still running: over 2,500 green, 3 red, all three as red on 9c81fa891c, before my work. `artUse.test.ts` (eight World 5 pieces nobody draws), `fallEnds.test.ts` and `flowerReach.test.ts` (both 5-7). The two of 5-7 are green on the release line, t-eng-w5join bdbf0bddee |
 | NOT RUN | drawcheck, paintcheck, clipcheck: no live level changed. They belong to the join |
 
 ## Learned
