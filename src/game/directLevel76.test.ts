@@ -59,3 +59,10 @@ test('from the first step to the door: three hands, both settings, nothing lost 
     assert.ok(q.real >= 120, `${s} ${who}: ${q.real.toFixed(0)} s`);
   }
 });
+
+test('7: a child who runs straight on, never opens his leaf and has the latest thumbs of all gets out in the end, every one of forty, on both settings', () => {
+  for (const s of BOTH) for (let seed = 1; seed <= 40; seed++) {
+    const q = play76(s, 'child', seed, 240, { leaf: false, first: 'runs' }, 6);
+    assert.ok(q.out, `${s}, seed ${seed}: he is at ${q.at} after ${JSON.stringify(q.tries)}`);
+  }
+});

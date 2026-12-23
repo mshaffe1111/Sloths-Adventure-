@@ -28,6 +28,8 @@ export class FacePiece implements StagePiece {
   private stone: Array<Platform | undefined> = [];
   /** a finger that has bent away (FaceRow.bends): since when (s) */
   private sunk: number[] = [];
+  /** how often he was put back while this row's answer was on its way (FaceRow.soon) */
+  readonly missed: number[] = [];
   /** the tiles that may come to lie on each asking stone (crackTile.ts) */
   private weights: Platform[][] = [];
 
@@ -64,6 +66,7 @@ export class FacePiece implements StagePiece {
       }
       const y = l.baseY - r.up, dy = y - s.y;
       if (dy) { if (l.gate) s.y = y; else this.move(s, l, y, dy, rides, host); }
+      if (ev === 'move' && l.soon && (this.missed[i] ?? 0) >= l.soon.after) r.up = l.soon.up;
       if (ev) {
         this.log.push({ t: host.t, row: i, what: ev });
         if (ev === 'heard' || ev === 'peek') sound.playStoneHears();
@@ -104,6 +107,7 @@ export class FacePiece implements StagePiece {
     this.find(host);
     sound.cutBreath();
     this.rows.forEach((l, i) => {
+      if (this.runs[i].phase === 'breath' || this.runs[i].phase === 'move') this.missed[i] = (this.missed[i] ?? 0) + 1;
       this.runs[i] = newFaceRun();
       const s = this.stone[i];
       if (s) { s.y = l.baseY; s.height = l.gate?.h ?? FACE.h; }
