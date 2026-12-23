@@ -19,7 +19,7 @@ import { depthAt, SWIM, type CalmPool } from '../swim.ts';
 import type { Platform, PlayerState } from '../types.ts';
 import type { VeilLight } from '../lightField.ts';
 import { LIGHT, lightNow, swimsGray, type LitNow, type WaterLight } from '../waterLight.ts';
-import { drawLight, warmLight } from '../waterLightArt.ts';
+import { CROWN_HALF, drawLight, warmLight } from '../waterLightArt.ts';
 import { drawWarning, warmRings } from '../ringsArt.ts';
 import { drawStiltDecor, drawStiltLedges, SET_FRAMES, stiltArtReady, type StiltLedge } from '../w6StiltArt.ts';
 
@@ -76,7 +76,7 @@ export class OpenWaterPiece implements StagePiece {
     this.rows = stage.openWater!;
     this.swims = this.rows.map((r) => swimsGray(r, this.rows));
     this.lit = this.rows.map((r) => (r.lights ?? []).map((l) => lightNow(l, 0, this.easy)));
-    if (this.swims.some(Boolean)) { warmLight(); warmRings([]); }
+    if (this.swims.some(Boolean)) warmRings([]);
     this.pools = this.rows.map((r, i) => (r.kind === 'clear' || this.swims[i] ? poolOf(r) : null));
     this.platforms = stage.platforms;
     this.beds = this.rows.map((r) => (r.kind === 'clear' || swimsGray(r, stage.openWater!) ? bedsOf(r, stage.platforms) : []));
@@ -93,6 +93,7 @@ export class OpenWaterPiece implements StagePiece {
     this.bake();
   }
   private bake() {
+    if (this.swims.some(Boolean)) warmLight();
     warmOpenWater(this.rows.some((r) => r.kind === 'gray' || r.mud));
     this.rows.forEach((r, i) => { if (this.swims[i]) warmRow(r, { l: !this.joins(r, r.x0), r: !this.joins(r, r.x1) }); });
   }
@@ -561,8 +562,9 @@ export class OpenWaterPiece implements StagePiece {
     ctx.imageSmoothingQuality = q;
     r.lights?.forEach((l, k) => {
       const q = this.lit[i][k], from = l.from ?? (l.to !== undefined ? 'firefly' : 'leaf');
-      if (q.x + l.r * 1.4 < v.x0 || q.x - l.r * 1.4 > v.x1) return;
-      drawLight(ctx, from, q.x, r.y, q.r, q.k, l.up ?? (from === 'firefly' ? LIGHT.flyUp : LIGHT.leafUp), t);
+      const wide = Math.max(l.r * 1.4, from === 'leaf' ? CROWN_HALF : 0);
+      if (q.x + wide < v.x0 || q.x - wide > v.x1) return;
+      drawLight(ctx, from, q.x, r.y, q.r, q.k, l.up ?? (from === 'firefly' ? LIGHT.flyUp : LIGHT.leafUp), t, v.y0);
       // (small fish keep to the light, nearer its middle the deeper they are)
       if (q.r > 60) for (let n = 0; n < 3; n++) {
         const w = t * (0.5 + n * 0.13) + n * 2.1 + k, fx = q.x + Math.sin(w) * (q.r * (0.72 - 0.14 * n)), fy = r.y + Math.min(r.bed - r.y - 60, 70 + n * 44) + Math.sin(w * 1.7) * 10;
