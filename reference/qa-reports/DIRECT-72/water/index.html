@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beside the green water</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#1b1f29;color:#f1eee4;font:18px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1{line-height:1.1;margin:0;font-weight:700;text-wrap:balance;font-size:clamp(32px,7vw,50px)}
+p{margin:14px 0 0;max-width:58ch}
+canvas{display:block;width:100%;height:clamp(300px,74svh,680px);touch-action:none;-webkit-user-select:none;user-select:none;cursor:pointer;outline-offset:-4px}canvas:focus:not(:focus-visible){outline:none}
+.how{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding:12px max(16px,4vw);background:#12151d;font-size:16px}
+.how .go{flex:1 0 100%;margin:0;max-width:none;font-size:20px;color:#ffd98a;font-weight:700}
+button{margin-left:auto;font:700 16px/1 system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:12px;border:2px solid #ffd98a;background:none;color:#ffd98a}
+.in{max-width:980px;margin:0 auto;padding:clamp(26px,5vw,52px) max(16px,4vw)}
+</style></head><body>
+<canvas id="c" tabindex="0" role="img" aria-label="A small playable picture. Pokey is at the foot of a shaft inside an old wall, with green water running down the middle. On the left many small plain ledges. On the right three stones with faces, which go into the wall a breath after he lands and come out again higher up."></canvas>
+<div class="how"><p class="go">Get to the top.</p><span><b>Drag</b> to walk</span><span><b>Flick up</b> to hop, and again in the air</span><button id="b" type="button">Start again</button></div>
+<div class="in"><h1>Beside the green water</h1>
+<p>On the left are plain stones. They stay where they are, and there are a lot of them.</p>
+<p>On the right are three stones with faces. They don&rsquo;t.</p>
+<p>This is a sketch in gray shapes, not the game&rsquo;s art. On the keys, the arrows walk and hop.</p></div>
+<script>{
+// 7-2, the climb beside the green water: its first third as a small gray picture (DIRECT-52, 12-23). No engine; his numbers are the engine's (physics.ts). Idea: SCOUT-W7's "the same stones, over and over".
+// A storey has a whole floor under it. `R`: the places of the three stones, bottom to top (x, px over the floor). Place n belongs to stone n % 3, counted through the whole wall, so each stone's next place is three up.
+// He treads on a stone: its eyes open, and two eyes open where it will come out. BREATH later it goes in, GAP later it is out there. The third is sleepy: SLEEPY instead of GAP.
+// ONE RULE for all the rest: each stone waits at its own first place over his head. He is past it, on whichever side: it has heard him, and comes a breath later. He has fallen: it is back at once.
+// So nothing he does can leave him without a way, and he may change sides on any row.
+const c=document.getElementById('c'),x=c.getContext('2d'),Q=new URLSearchParams(location.search),EASY=Q.has('easy');
+const FULL=420,LW=84,CRACK=1.1,BACK=2.5,BODY=19,TALL=89,TOE=11,BREATH=EASY?2.5:2,GAP=+(Q.get('gap')||.25),SLEEPY=+(Q.get('sleepy')||.8),SLIDE=.16,NOSEW=140;
+const PH={run:285,ga:2600,gd:3400,turn:2200,aa:1700,astop:1300,aturn:900,hop:640,hop2:540,up:1900,down:2500,max:950,coyote:EASY?.167:.133,buffer:EASY?.2:.133,land:EASY?12:8};
+const zig=(n,rise,a=50,b=165)=>Array.from({length:n},(_,i)=>[i%2?b:a,Math.round((i+1)*rise)]);
+const mir=l=>l.map(([a,h,c])=>[FULL-a,h,c]),cr=l=>l.map(([a,h])=>[a,h,'c']),mixed=l=>l.map((q,i)=>i%2?[q[0],q[1],'c']:q);
+const five=[[300,82],[385,165],[300,248],[385,330],[300,412]];
+// `L`: the long way, plain ('c': cracked, it gives CRACK s after he lands and is whole again BACK s later). `bird`: on that ledge of the long way sleeps a stone bird on a petal; it wakes when he lands two ledges below, and a breath later it is off.
+// `nose`: a great face; its nose is a ledge that high. `up`: how far over the floor the sneeze takes him
+const S6=[
+ {h:330,R:[[300,82],[385,165],[300,248]],L:zig(6,47),pet:[]},
+ {h:330,R:[[385,82],[300,165],[385,248]],L:zig(6,47),pet:[[300,165]],bird:4},
+ {h:495,R:five,L:zig(10,45),pet:[[385,330]]},
+ {h:495,R:five,L:zig(10,45),pet:[[300,248],[300,412]],bird:6},
+ {h:495,R:[[385,82],[300,165],[240,248],[135,330],[50,412]],L:[[50,45],[165,90],[50,135],[165,180],[50,225],[150,270],[270,315],[385,360],[290,405],[385,450]],pet:[[240,248],[50,412]]},
+ {h:420,R:[],L:[],pet:[[210,210],[210,280],[210,350]],nose:70,up:490}];
+const B6=[
+ {h:330,R:mir([[300,82],[385,165],[300,248]]),L:mir(mixed(zig(6,47))),pet:[[35,165]]},
+ {h:660,R:[[385,82],[300,165],[215,248],[130,330],[50,412],[130,495],[215,577]],L:[[50,47],[150,94],[50,141],[150,188],[50,235],[108,282],[262,329],[385,376],[285,423],[385,470],[285,517],[385,564],[312,611]],pet:[[215,248],[50,412]],bird:9},
+ {h:495,R:mir(five),L:mir(mixed(zig(10,45))),pet:[[120,248],[120,412]]},
+ {h:495,R:five,L:cr(zig(7,62,50,190)),pet:[[385,165],[300,412]]},
+ {h:600,R:[],L:cr(zig(9,60,42,130)),pet:[[260,300],[260,400],[260,500]],nose:70,nx:290,up:670}];
+const C6=[
+ {h:495,R:[[385,82],[290,165],[385,248],[290,330],[385,412]],L:cr(zig(6,71,42,180)),pet:[[290,165],[290,330]]},
+ {h:495,R:[[50,82],[160,165],[270,248],[385,330],[280,412]],L:cr([[270,66],[378,132],[270,198],[150,264],[42,330],[150,396],[42,462]]),pet:[[160,165],[385,330]]},
+ {h:677,R:[[385,82],[385,512],[300,595],[300,430]],L:cr(zig(9,68,42,130)),pet:[[300,430],[385,512]],nose:70,nx:260,up:530},
+ {h:660,R:[[50,82],[160,165],[270,248],[385,330],[270,412],[160,495],[50,577]],L:cr([[270,66],[378,132],[270,198],[150,264],[42,330],[150,396],[270,462],[378,528],[270,594]]),pet:[[160,165],[385,330],[160,495]]}];
+const ALL=[...S6,...B6,...C6],ST=Q.has('all')?ALL:S6,Y=ST.reduce((a,s)=>[...a,a[a.length-1]-s.h],[0]),TOP=ST.length;
+const PL=[],FIRST=[];ST.forEach((s,k)=>{FIRST.push(PL.length);s.R.forEach(([a,h])=>PL.push({x:a,y:Y[k]-h,k}))});FIRST.push(PL.length);
+const PLAIN=ST.flatMap((s,k)=>s.L.map(([a,h,c],i)=>({x:a,y:Y[k]-h,k,i,c:!!c,t:-1,gone:0})));
+const NS=ST.map((s,k)=>s.nose?{k,x:s.nx||210,y:Y[k]-s.nose,up:s.up,nose:1,t:-1,puff:0}:null).filter(Boolean);
+const perch=ST.map((s,k)=>s.bird===undefined?null:PLAIN.find(q=>q.k===k&&q.i===s.bird)).filter(Boolean);
+let CW,CH,S=1,DPR=1,t=0,last=0,P,T,bits,camY,won,log,pets,BD;
+const note=(e,k)=>log.push([+t.toFixed(2),e,k]);
+function reset(){t=0;log=[];bits=[];won=0;P={x:210,y:0,vx:0,vy:0,f:1,air:0,two:0,co:0,buf:0,walk:0,blink:0,sq:0,k:0,on:null,idle:0};
+  // m: out, in (inside the wall), t: since when it was trodden (-1 not), at: its place, to: the next
+  T=[0,1,2].map(i=>({i,at:i,to:i,m:'out',t:-1,w:0,out:1}));for(const n of NS){n.t=-1;n.puff=0}for(const q of PLAIN){q.t=-1;q.gone=0}BD=perch.map(q=>({q,t:-1,got:0}));pets=ST.flatMap((s,k)=>s.pet.map(([a,h])=>({x:a,y:Y[k]-h-46,got:0})));camY=0}
+reset();
+function puff(a,b,n,up=0,col){for(let i=0;i<n;i++)bits.push({x:a+(Math.random()-.5)*70,y:b,vx:(Math.random()-.5)*(up?160:50),vy:up?-up*(.4+Math.random()*.8):20+Math.random()*40,t:.5+Math.random()*.5,r:1.5+Math.random()*3,col})}
+function flick(){if(won)return;if(!P.air||P.co>0)leap();else if(!P.two){P.two=1;P.vy=P.vy<0?-Math.hypot(P.vy,PH.hop2):-PH.hop2;P.roll=1;note('double',P.k)}else P.buf=PH.buffer}
+function leap(){P.vy=-PH.hop;P.air=1;P.two=0;P.co=0;P.buf=0;P.sq=-.12;P.on=null;note('hop',P.k)}
+// a stone's own first place over his head: the lowest of its places in this storey over `y`, or else its first in the next
+const own=(s,y)=>{let b=-1;PL.forEach((q,n)=>{if(n%3===s.i&&q.y<y-8&&(b<0||q.k<PL[b].k||q.k===PL[b].k&&q.y>PL[b].y))b=n});return b<0?s.at:b};
+// he landed on something that is no stone: whoever is too far up comes back at once; whoever is under him has heard him, and comes a breath later
+function follow(y){for(const s of T){const n=own(s,y);if(s.m==='in'){if(s.to!==n&&PL[s.to].y<PL[n].y)s.to=n;continue}if(s.t>=0||s.at===n)continue;if(PL[s.at].y<PL[n].y)send(s,n,.35);else{s.t=0;s.trod=0}}}
+const send=(s,to,wait)=>{s.to=to;s.m='in';s.w=wait;s.t=-1;puff(PL[s.at].x,PL[s.at].y+14,5)};
+function land(y,what,k){P.y=y;P.vy=0;P.air=0;P.two=0;P.roll=0;P.sq=Math.min(.18,.1);P.on=what;const down=P.top-y<-150;P.top=y;
+  if(what&&what.at!==undefined){if(what.t<0){what.t=0;note('tread',what.at)}what.trod=1;
+    // (a stone he hopped past has heard him too)
+    for(const q of T)if(q!==what&&q.m==='out'&&q.t<0&&PL[q.at].y>y+8){q.t=0;q.trod=0}}
+  else if(what&&what.nose){if(what.t<0){what.t=0;note('nose',k)}follow(y)}
+  else if(what){follow(y);if(what.c&&what.t<0)what.t=0;for(const b of BD){if(b.t<0&&b.q.k===what.k&&what.i>=b.q.i-2)b.t=0;if(b.q===what&&b.t<BREATH&&!b.got){b.got=t;note('petal',k)}}}
+  else{P.on=null;P.fast=0;if(k!==P.k||down)note(k>P.k?'up':k<P.k||down?'fell':'floor',k);P.k=k;
+    if(k<TOP)follow(y);
+    if(k===TOP&&!won){won=2.6;note('top',k)}}
+  if(P.buf>0)leap()}
+const hit=(a,w)=>Math.abs(P.x-a)<w/2+TOE+(P.vy>0?PH.land:0);
+function step(dt){t+=dt;for(const b of bits){b.t-=dt;b.vy+=260*dt;b.x+=b.vx*dt;b.y+=b.vy*dt}bits=bits.filter(b=>b.t>0);
+  if(won){won-=dt;if(won<=0)reset();return}
+  for(const f of ['blink','co','buf'])P[f]=Math.max(0,P[f]-dt);P.sq*=Math.pow(.0005,dt);
+  // the three
+  for(const s of T){if(s.m==='in'){s.out=Math.max(0,s.out-dt/SLIDE);s.w-=dt;if(s.w<=0&&s.out<=0){s.at=s.to;s.m='out';s.t=-1;note('out',s.at);puff(PL[s.at].x,PL[s.at].y+14,5)}}
+    else{s.out=Math.min(1,s.out+dt/SLIDE);if(s.t>=0){s.t+=dt;if(s.t>=BREATH){note('in',s.at);if(P.on===s){P.on=null;P.air=1;P.vy=0;P.two=0;P.co=PH.coyote;P.slip=1;note('dropped',s.at)}
+      // (its next place is three up; past the last of them it comes back to where it was)
+      const n=s.trod?(s.at+3<PL.length?s.at+3:s.at):own(s,P.y);send(s,n,s.i===2?SLEEPY:GAP)}}}}
+  for(const n of NS){if(n.t>=0){n.t+=dt;if(n.t>=BREATH){n.t=-1;n.puff=.7;puff(n.x,n.y+20,26,700,'#9fd6a8');note('sneeze',P.on===n?1:0);if(P.on===n){P.on=null;P.air=1;P.two=1;P.roll=1;P.sn=n;P.vy=-Math.sqrt(2*PH.up*(n.up-ST[n.k].nose))}}}n.puff=Math.max(0,n.puff-dt)}
+  for(const q of PLAIN)if(q.c&&q.t>=0){q.t+=dt;if(!q.gone&&q.t>=CRACK){q.gone=1;puff(q.x,q.y+10,12);if(P.on===q){P.on=null;P.air=1;P.vy=0;P.two=0;P.co=PH.coyote;P.slip=1;note('gave',q.k)}}else if(q.t>=CRACK+BACK){q.gone=0;q.t=-1}}
+  for(const b of BD)if(b.t>=0)b.t+=dt;
+  const d=I.dx,g=!P.air;if(d){P.f=d;const rev=Math.sign(P.vx)===-d&&Math.abs(P.vx)>20;P.vx=Math.max(-PH.run,Math.min(PH.run,P.vx+d*((g?PH.ga:PH.aa)+(rev?(g?PH.turn:PH.aturn):0))*dt));if(g)P.walk+=dt*11}
+  else{const s=(g?PH.gd:PH.astop)*dt;P.vx=Math.abs(P.vx)<=s?0:P.vx-Math.sign(P.vx)*s}
+  P.x=Math.max(BODY,Math.min(FULL-BODY,P.x+P.vx*dt));
+  if(P.air){const y0=P.y;P.vy=Math.min(PH.max,P.vy+(P.vy<0?PH.up:PH.down)*dt);P.y+=P.vy*dt;P.top=Math.min(P.top??P.y,P.y);
+    if(P.vy>0){const c=[];for(const s of T)if(s.m==='out'&&s.out>.6&&hit(PL[s.at].x,LW))c.push([PL[s.at].y,s,PL[s.at].k]);for(const q of PLAIN)if(!q.gone&&hit(q.x,LW))c.push([q.y,q,q.k]);for(const n of NS)if(hit(n.x,NOSEW))c.push([n.y,n,n.k]);Y.forEach((y,k)=>c.push([y,null,k]));
+      const q=c.filter(q=>y0<=q[0]+.01&&P.y>=q[0]).sort((a,b)=>a[0]-b[0])[0];if(q){P.slip=0;P.sn=null;if(q[1]){const w=(q[1].nose?NOSEW:LW)/2+TOE-2,m=q[1].at!==undefined?PL[q[1].at].x:q[1].x;P.x=Math.max(m-w,Math.min(m+w,P.x))}land(q[0],q[1],q[2])}}}
+  else if(P.on){const a=P.on.at!==undefined?PL[P.on.at].x:P.on.x,w=P.on.nose?NOSEW:LW;if(!(Math.abs(P.x-a)<w/2+TOE)){P.on=null;P.y+=.1;P.air=1;P.vy=0;P.two=0;P.co=PH.coyote;P.top=P.y}}
+  for(const q of pets)if(!q.got&&Math.abs(P.x-q.x)<34&&Math.abs(P.y-44-q.y)<52){q.got=t;note('petal',P.k)}}
+// ---- drawing
+const el=(a,b,r,s,f,o)=>{x.fillStyle=f;x.beginPath();x.ellipse(a,b,Math.max(0,r),Math.max(0,s),0,0,7);x.fill();if(o){x.strokeStyle=o;x.lineWidth=1.6;x.stroke()}};
+const rr=(a,b,w,h,r,f,o)=>{x.fillStyle=f;x.beginPath();x.roundRect(a,b,w,h,r);x.fill();if(o){x.strokeStyle=o;x.lineWidth=2;x.stroke()}};
+const ln=(p,w,f)=>{x.strokeStyle=f;x.lineWidth=w;x.lineCap=x.lineJoin='round';x.beginPath();p.forEach((v,i)=>i?x.lineTo(v[0],v[1]):x.moveTo(v[0],v[1]));x.stroke()};
+const face=(a,b,w,k=1)=>{for(const s of[-17,17])if(w){el(a+s*k,b,8*k,8*k*w,'#23262d');el(a+s*k,b+1,3.4*k,3.4*k*w,'#ffd98a')}else ln([[a+(s-8)*k,b-1],[a+s*k,b+4*k],[a+(s+8)*k,b-1]],3*k,'#23262d')};
+function pokey(a,b){const f=P.f,br='#b3763f',dk='#8a5a34',w=P.air?6:Math.sin(P.walk)*(I.dx?7:0),q=P.sq;x.save();x.translate(a,b);x.scale(1+q,1-q);if(P.roll&&P.vy<0){x.translate(0,-44);x.rotate(P.f*Math.min(1,(PH.hop2+P.vy)/PH.hop2)*6.28);x.translate(0,44)}
+  ln([[-7,-18],[-8+w,-3]],10,dk);ln([[7,-18],[8-w,-3]],10,dk);el(0,-33,18,23,br);el(f*3,-31,11,15,'#ecd2a4');ln([[-f*2,-44],[f*15,-26-w*.5]],10,dk);
+  el(0,-66,20,19,br);el(f*3,-64,14,12,'#f3e2bf');for(const s of[-6,6]){el(f*3+s,-65,5.5,4,'#6d4526');if(P.blink)ln([[f*4+s-3,-65],[f*4+s+3,-65]],2,'#120b06');else el(f*4+s,-65,2.2,2.6,'#120b06')}el(f*4,-59,3,2.2,'#120b06');
+  x.restore()}
+
+const COL=[['#d8b583','#8a6a3f'],['#8fb9bd','#456c72'],['#b7a0c4','#6a5479']];
+function slab(a,y,w,h,f,l){rr(a-w/2,y,w,h,4,f,'#2a2e37');x.fillStyle=l;x.fillRect(a-w/2+4,y+2,w-8,4)}
+function three(s){const p=PL[s.at],q=PL[s.to],sh=s.t>BREATH-.35?Math.sin(t*60)*1.6:0,side=p.x>210?1:-1;
+  if(s.out>0){x.save();x.globalAlpha=Math.min(1,s.out*1.6);x.translate(p.x+sh,p.y);x.scale(.55+.45*s.out,1);const [f,k]=COL[s.i],w=LW,h=s.i===1?40:30;rr(-w/2,0,w,h,s.i===0?14:s.i===1?3:9,f,'#2a2e37');x.fillStyle='rgba(255,255,255,.35)';x.fillRect(-w/2+8,3,w-16,4);
+    const open=s.t<0?0:Math.min(1,s.t*6)*(s.t>BREATH-.35?1.3:1);face(0,17,s.i===2&&s.t>=0?open*.5:open,.72);for(let n=0;n<=s.i;n++)rr(-w/2+7+n*7,h-9,4,6,1,k);x.restore()}
+  // two eyes where it will come out
+  const nx=s.t>=0?PL[s.trod?s.at+3:own(s,P.y)]:s.m==='in'?q:null;if(nx&&!(s.m==='out'&&s.t<0)){const u=s.t>=0?Math.min(1,s.t*4):1;x.globalAlpha=.9*u;for(const e of[-13,13]){el(nx.x+e,nx.y+17,6.5,s.i===2?3.2:6.5,'#15171c');el(nx.x+e,nx.y+18,2.8,s.i===2?1.8:2.8,COL[s.i][0])}x.strokeStyle=COL[s.i][0];x.lineWidth=2;x.setLineDash([6,7]);x.strokeRect(nx.x-LW/2,nx.y,LW,s.i===1?40:30);x.setLineDash([]);x.globalAlpha=1}}
+function nose(n){const y=n.y,sw=n.t<0?0:n.t/BREATH,j=n.t>BREATH-.35?Math.sin(t*70)*2:0,z=n.x===210?1:.72;x.save();x.beginPath();x.rect(0,Y[n.k+1],FULL,Y[n.k]-Y[n.k+1]);x.clip();x.translate(n.x+j,y);
+  x.save();x.scale(z,1);rr(-185,-210,370,270,40,'#59606d','#2a2e37');for(const s of[-1,1]){if(n.t>=0){el(s*88,-96,30,26*(1-sw*.6),'#23262d');el(s*88,-94,11,Math.max(2,11*(1-sw*.7)),'#ffd98a')}else ln([[s*88-30,-96],[s*88,-84],[s*88+30,-96]],6,'#23262d');ln([[s*50,-140-sw*14],[s*125,-150+sw*8]],9,'#3d424c')}x.restore();
+  x.fillStyle='#8b93a1';x.beginPath();x.moveTo(-26,-120);x.lineTo(26,-120);x.lineTo(70,6);x.quadraticCurveTo(72,34,40,34);x.lineTo(-40,34);x.quadraticCurveTo(-72,34,-70,6);x.closePath();x.fill();x.strokeStyle='#2a2e37';x.lineWidth=2;x.stroke();
+  x.fillStyle='#c3cad5';x.fillRect(-68,0,136,5);for(const s of[-1,1])el(s*28,22,10+9*sw,7+5*sw,'#1b1f29');x.restore();
+  if(n.puff>0){x.globalAlpha=n.puff;x.fillStyle='#bfe8c8';x.fillRect(n.x-34,n.y-n.up*Math.min(1,(.7-n.puff)*4),68,n.up*Math.min(1,(.7-n.puff)*4));x.globalAlpha=1}}
+// a small stone bird, asleep on a petal; its picture proper is ART-W6's
+function bird(b){const q=b.q,fly=b.t-BREATH;if(fly>1.6)return;const X=q.x+18,u=Math.max(0,fly),px=X-u*u*120,py=q.y-u*230;x.save();x.translate(px,py);if(!b.got){for(let j=0;j<5;j++)el(-20+Math.cos(j*1.257)*7,-9+Math.sin(j*1.257)*7,5,5,'#ff9ec4');el(-20,-9,3.6,3.6,'#ffe9a0')}
+  if(u>0){const w=Math.sin(t*17)*16;for(const s of[-1,1])ln([[0,-22],[s*20,-24-w],[s*34,-18-w*1.4]],8,'#8b93a1')}el(0,-17,17,15,'#99a1b0','#2a2e37');el(-9,-34,10,9,'#a9b1bf','#2a2e37');ln([[-19,-34],[-25,-31]],4,'#6b7382');if(b.t<0)ln([[-13,-35],[-8,-33]],2,'#23262d');else el(-11,-35,2.6,2.6,'#ffd98a','#23262d');x.restore()}
+function draw(){x.setTransform(DPR,0,0,DPR,0,0);x.fillStyle='#23262e';x.fillRect(0,0,CW,CH);const view=CH/S,want=Math.min(Math.max(0,-P.y-view*.2),-Y[TOP]+150-view+70);camY+=(want-camY)*.1;
+  x.save();x.translate(CW/2-FULL/2*S,CH-52*S+camY*S);x.scale(S,S);
+  x.fillStyle='#363b46';x.fillRect(-26,Y[TOP],FULL+52,-Y[TOP]);x.strokeStyle='rgba(20,22,28,.45)';x.lineWidth=2;for(let r=0;r<-Y[TOP]/45;r++){x.beginPath();x.moveTo(-26,-r*45);x.lineTo(FULL+26,-r*45);x.stroke();for(let k=0;k<5+(r+1)%2;k++){const a=k*84+(r%2)*42;x.beginPath();x.moveTo(a,-r*45);x.lineTo(a,-r*45-45);x.stroke()}}
+  // the green water: behind everything, and it does nothing to him
+  const y0=NS[NS.length-1].y+30;x.fillStyle='#4f8f6a';x.globalAlpha=.75;x.fillRect(186,y0,48,-y0);x.globalAlpha=.5;x.strokeStyle='#a9dcb4';x.lineWidth=3;for(let i=0;i<4;i++)for(let y=y0+((t*260+i*47)%120)+Math.max(0,Math.floor((P.y-1100-y0)/120)*120);y<Math.min(0,P.y+700);y+=120){x.beginPath();x.moveTo(194+i*11,y);x.lineTo(194+i*11,Math.min(0,y+46));x.stroke()}x.globalAlpha=1;
+  for(const a of[-26,FULL]){x.fillStyle='#565d6a';x.fillRect(a,Y[TOP],26,-Y[TOP])}for(const n of NS)nose(n);
+  x.fillStyle='#565d6a';x.fillRect(-1500,0,3400,600);x.fillStyle='#747c8b';x.fillRect(-1500,0,3400,5);x.fillStyle='#f0d9a0';x.fillRect(-1500,Y[TOP]-900,3400,900);
+  for(let k=1;k<=TOP;k++){rr(-2,Y[k],FULL+4,20,2,'#6f7787','#2a2e37');x.fillStyle='#99a1b0';x.fillRect(2,Y[k]+2,FULL-4,4)}
+  for(const q of PLAIN){if(q.gone)continue;const j=q.c&&q.t>=0?Math.sin(t*60)*1.5:0;slab(q.x+j,q.y,LW,18,q.c?'#a08d78':'#7d8595',q.c?'#c2ae96':'#a7afbd');if(q.c){ln([[q.x+j-24,q.y+1],[q.x+j-12,q.y+9],[q.x+j-17,q.y+17]],2,'#2f2a25');ln([[q.x+j+12,q.y+1],[q.x+j+22,q.y+8],[q.x+j+16,q.y+17]],2,'#2f2a25')}}for(const b of BD)bird(b);
+  for(const q of pets){const u=q.got?(t-q.got)*2:0;if(u>=1)continue;x.globalAlpha=1-u;for(let j=0;j<5;j++)el(q.x+Math.cos(j*1.257)*8,q.y-u*26+Math.sin(j*1.257)*8,6,6,'#ff9ec4');el(q.x,q.y-u*26,4.4,4.4,'#ffe9a0');x.globalAlpha=1}
+  for(const s of T)three(s);
+  pokey(P.x,P.y);for(const b of bits){x.globalAlpha=Math.min(1,b.t*3)*.8;el(b.x,b.y,b.r*(b.col?2:1),b.r*(b.col?2:1),b.col||'#c9ced8')}x.globalAlpha=1;x.restore()}
+function size(){DPR=Math.min(2,devicePixelRatio||1);CW=c.clientWidth;CH=c.clientHeight;c.width=CW*DPR;c.height=CH*DPR;S=Q.has('fit')?CH/(170-Y[TOP]):Math.min(CW/480,Math.max(CH/540,.52))}
+new ResizeObserver(size).observe(c);size();
+// ---- hands: any thumb drags to walk and flicks up to hop; a thumb already down hops again when it sinks a little and flicks
+const K={};const I={T:new Map(),dx:0,read(){let a=(K.ArrowRight?1:0)-(K.ArrowLeft?1:0);for(const v of I.T.values()){const p=v.x-v.ox;if(v.steer||Math.abs(p)>14){v.steer=1;if(Math.abs(p)>14)v.dir=Math.sign(p);if(Math.abs(p)>30)v.ox=v.x-30*Math.sign(p);a=v.dir||0}}I.dx=Math.sign(a)}};
+c.addEventListener('pointerdown',e=>{I.T.set(e.pointerId,{x:e.offsetX,y:e.offsetY,ox:e.offsetX,low:e.offsetY,lx:e.offsetX,arm:1});try{c.setPointerCapture(e.pointerId)}catch{}});
+c.addEventListener('pointermove',e=>{const v=I.T.get(e.pointerId);if(!v)return;const r=c.getBoundingClientRect(),nx=e.clientX-r.left,ny=e.clientY-r.top,dy=ny-v.y,dx=nx-v.x;v.y=ny;
+  if(ny>v.low||v.top!==undefined&&ny>v.top+8){v.low=ny;v.lx=nx;v.top=undefined;v.arm=1}if(!v.arm)v.top=Math.min(v.top??ny,ny);
+  // (a thumb on its way up is flicking, not steering: it drifts sideways as it goes)
+  if(dy<0&&-dy>Math.abs(dx)*.8)v.ox+=dx;v.x=nx;
+  if(v.arm&&v.low-ny>24&&v.low-ny>Math.abs(nx-v.lx)*.5){v.arm=0;v.top=ny;flick()}});
+const lift=e=>I.T.delete(e.pointerId);c.addEventListener('pointerup',lift);c.addEventListener('pointercancel',lift);c.addEventListener('contextmenu',e=>e.preventDefault());
+c.addEventListener('keydown',e=>{if(!/^(Arrow\w+| )$/.test(e.key))return;e.preventDefault();if(!e.repeat){K[e.key]=1;if(e.key==='ArrowUp'||e.key===' ')flick()}});c.addEventListener('keyup',e=>{K[e.key]=0});c.addEventListener('blur',()=>{for(const k in K)K[k]=0});
+function tick(dt){I.read();step(dt)}
+function loop(m){if(window.__wall?.stop)return;let dt=Math.min(.1,(m-last)/1000||0);last=m;while(dt>0){tick(Math.min(1/60,dt));dt-=1/60}draw();requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+const b=document.getElementById('b');b.onclick=()=>{reset();c.focus({preventScroll:true})};
+window.__wall={I,step,flick,reset,draw,PL,PLAIN,FIRST,Y,ST,NS,BREATH,CRACK,GAP,SLEEPY,get P(){return P},get T(){return T},get BD(){return BD},get log(){return log},get t(){return t},get won(){return won}};
+}</script></body></html>

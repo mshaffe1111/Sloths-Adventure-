@@ -1,3 +1,5 @@
+> STOPPED, Wed 12-23, 3:25 PM: Matt picked another old game for 7-2 (Contra, the waterfall). Kept, not the level. The level is `PLAN.md`.
+
 # 7-2, outside the walls (DIRECT-52, Wed 12-23). Paper; nothing is laid.
 
 Sketch, to scale: `outside/outside.png`. COUNTED = laid as a gray draft in a throw-away worktree and played by the level bots on the real engine, by touch (`outside/out72.ts.txt`, `outside/count.txt`; 12 plays a hand and setting).
