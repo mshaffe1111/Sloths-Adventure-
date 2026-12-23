@@ -206,8 +206,11 @@ export function build62(s: Setting, from = 1, to = 10): { layout: DirectLayout; 
     petal(c[0] + 60, kind);
     const z = root(70, 230, 24); petal(z[1] - 30, 24);
     gray!.v = { cross: [c0, c[0] + 200], mud: [{ x0: m[1] - 80, x1: m[1] }] };
-    // (a landing stage stood here once: its posts are all that is left)
-    shut(88, 66); dress([[a[0] - 44, 78], [a[1] + 46, 66], [m[0] - 42, 84], [d[1] + 24, 70], [c[0] + 330, 76], [c[0] + 520, 62]].map(([px, w], i) => ({ n: 'mooring-post' as const, x: px, b: WATER + 42 + (i % 3) * 9, w, ...(i % 2 ? { flip: true } : {}) })));
+    // (a landing stage stood here once: posts two by two, one broken board still slung between a pair. Steep and thin, so nobody takes it for a step)
+    shut(88, 66);
+    const post = (px: number, w: number, down: number, flip = false) => ({ n: 'mooring-post' as const, x: px, b: WATER + down, w, ...(flip ? { flip: true } : {}) });
+    const board = (px: number, up: number, tx: number, down: number) => ({ n: 'brace' as const, x: px, b: Y(up), to: [tx, WATER + down] as [number, number], w: 17 });
+    dress([post(a[0] - 58, 62, 40), post(a[1] + 14, 58, 44), board(a[1] + 12, 50, a[1] + 88, 20), post(a[1] + 86, 52, 52, true), post(m[0] - 74, 56, 46), board(m[0] - 6, 44, m[0] - 66, 24), post(m[0] - 10, 60, 40, true), post(c[0] + 330, 70, 42), post(c[0] + 410, 58, 52, true)]);
   }
 
   if (on(9)) {
