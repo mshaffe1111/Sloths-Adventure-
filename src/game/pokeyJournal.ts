@@ -105,7 +105,7 @@ export const STAGE_LINES: Record<string, string> = {
   '5-10': "Fifty years of her webs, and I walked straight through them. I still didn't eat the cake.",
   // World 6 · Deep Mangrove
   '6-1': 'A maze of roots over black water. I took every wrong turn there was, and I took them carefully.',
-  '6-2': 'A spear came up out of the water and looked around. I stayed in the reeds and did my best reed.',
+  '6-2': 'Somebody in the water was hungrier than me. I gave him my fruit. He said excuse me.',
   '6-3': 'Swung root to root all morning. Every time I looked down, the water was already looking up.',
   '6-4': 'Crossed the mudflats before the tide came back. Me, racing the sea. The sea was being generous.',
   '6-5': "Chased the Reaver's hunters out of the mangrove. They had spears. I had manners, and claws.",

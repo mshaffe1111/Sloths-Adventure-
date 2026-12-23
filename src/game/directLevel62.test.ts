@@ -9,7 +9,7 @@ import assert from 'node:assert/strict';
 import { generateStage } from './stageGenerator.ts';
 import { generateAllLevels } from './worldsData.ts';
 import { stageSpec } from './stagePlan.ts';
-import { stageLine } from './wayside.ts';
+import { STAGE_LINES } from './pokeyJournal.ts';
 import { layDirect, type Beat, type DirectLayout, type Setting } from './direct/lay.ts';
 import { build62, CLEAR, LEVEL_62, LINE_IDS_62, LINES_62, MARKS_62, REACH, SHORT, WATER } from './direct/level62.ts';
 import { hangOf } from './theV.ts';
@@ -31,7 +31,7 @@ const under = (up: number) => up - CLAW_THICK;
 /** the lead's words for 6-2, verbatim (reference/handoffs/briefs-1223/direct-62.txt and his GO, 12-23): the one place a test holds them */
 const WORDS: Record<keyof typeof LINE_IDS_62, string> = {
   under: 'Hold down on the pale ones. Roll under!', up: 'Flick up. Back on top.', round: 'Keep going. Right round the end.',
-  jack: "Was that ours? It didn't come down.", stroll: "He's just walking. Under us. In step with us.", fruit: "He's hungry. Knock it in.", inch: 'That was close to my good foot.',
+  black: "I'm not afraid of black water. I'm afraid of what lives in it and has opinions.", jack: "Was that ours? It didn't come down.", stroll: "He's just walking. Under us. In step with us.", fruit: "He's hungry. Knock it in.", inch: 'That was close to my good foot.',
   cross: "He's had nothing since the last one. He's counting.", sorry: 'He said excuse me. Why is that worse?',
 };
 
@@ -43,9 +43,13 @@ test('the registry: 6-2 is its hand-made file on both settings, the same stage o
   }
   assert.deepEqual([stageSpec(6, 2)?.type, stageSpec(6, 2)?.name, stageSpec(6, 2)?.desc], ['sprint', 'Flat Water', 'Water that flat has something under it. Feed it, or hang on.']);
   assert.deepEqual(LINES_62, WORDS);
-  for (const text of Object.values(WORDS)) assert.equal(DOT_LINES.filter((q) => q[5] === text).length, 1, `'${text}' is held in one place`);
-  assert.equal(stageLine(6, 2)?.text, "I'm not afraid of black water. I'm afraid of what lives in it and has opinions.");
-  for (const s of SETTINGS) assert.deepEqual(all(s, 'says').map((q) => q.text).sort(), Object.values(WORDS).sort(), `${s}: each line once`);
+  for (const text of Object.values(WORDS)) assert.equal(DOT_LINES.filter((q) => q[4] === text).length, 1, `'${text}' is held in one place`);
+  assert.equal(STAGE_LINES['6-2'], 'Somebody in the water was hungrier than me. I gave him my fruit. He said excuse me.');
+  for (const s of SETTINGS) {
+    const said = all(s, 'says');
+    // (one row each, but for the stroll: a second row for who never stops, and never both)
+    assert.deepEqual(said.filter((q) => !(q.text === WORDS.stroll && q.unless === 'v:stops')).map((q) => q.text).sort(), Object.values(WORDS).sort(), `${s}: each line once`);
+  }
 });
 
 test('beat 6: the first root cannot cost, the second is an inch short; nothing else is there; the petals keep off', () => {
