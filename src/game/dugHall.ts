@@ -270,7 +270,7 @@ export function dugGrab(h: DugHall, x: number, y: number, from: { x: number; y: 
     if (!rockAt(h, c, rowAt(h, hand + HANG_DROP - 2))) return { on: 'wall', d, hx: face(h, c, d), hy: hand, fresh: true };
   }
   // (a roof: his hands came up to it, and the thumb is up)
-  if (pad.up) {
+  if (pad.up && c < dugCols(h)) {
     const a = from.y - HAND_REACH, b = y - HAND_REACH, r = rowAt(h, y - 20), roof = topOf(h, r);
     if (rockAt(h, c, r - 1) && !rockAt(h, c, r) && Math.min(a, b) <= roof + CLAW.under && Math.max(a, b) >= roof - CLAW.over) return { on: 'roof', d: 1, hx: clampRoof(h, c, r, x), hy: roof, fresh: true };
   }
@@ -316,6 +316,8 @@ export function dugStep(h: DugHall, s: DugHold, pad: DugPad, dt: number): DugPla
     if (pad.jump && pad.lean !== 0) return at('leap');
     if (!pad.x) return at();
     const c = colAt(h, s.hx - pad.x * 0.01), X = face(h, c, pad.x), nx = s.hx + pad.x * CLAW.speed * dt;
+    // (out by the way out: the roof over that is the level's own, how long nobody here knows. The hall's ends with the hall, and there he lets go: DIRECT-58, ENG-W7DIG)
+    if (pad.x > 0 && nx >= leftOf(h, dugCols(h))) return at('drop');
     if (rockAt(h, c + pad.x, r)) {
       // INNER corner: roof into wall. His hand comes to the corner, and the wall is his
       if ((X - pad.x * DUG.body - nx) * pad.x <= 0) Object.assign(s, { on: 'wall', d: pad.x, hx: X, hy: s.hy });
@@ -383,7 +385,7 @@ export function sidesOf(h: DugHall, c: number, r: number, can: DugCan = ALL): Du
   if (!open(h, c, r)) return out;
   if (rockAt(h, c, r + 1)) out.push({ c, r, s: 'F' });
   if (r > 0 && can.wall) { if (rockAt(h, c - 1, r)) out.push({ c, r, s: 'L' }); if (rockAt(h, c + 1, r)) out.push({ c, r, s: 'R' }); }
-  if (r > 0 && can.roof && rockAt(h, c, r - 1)) out.push({ c, r, s: 'C' });
+  if (r > 0 && can.roof && c < dugCols(h) && rockAt(h, c, r - 1)) out.push({ c, r, s: 'C' });
   return out;
 }
 /** along the edge from one side to the next, by hand and foot: never a drop */
