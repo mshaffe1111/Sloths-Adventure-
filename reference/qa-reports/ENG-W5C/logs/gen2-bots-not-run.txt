@@ -1,0 +1,7 @@
+src/game/gen2/darkBots.test.ts
+src/game/gen2/lureBots.test.ts
+src/game/gen2/moonBots.test.ts
+src/game/gen2/pacerLay.test.ts
+src/game/gen2/rootBots.test.ts
+src/game/gen2/sporeBots.test.ts
+src/game/gen2/teachSpoken.test.ts

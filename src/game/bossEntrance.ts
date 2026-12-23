@@ -1,8 +1,4 @@
 import { FONT_UI } from './fonts.ts';
-import { fillAt, keptGradient } from './artKit.ts';
-import { breath } from './lairKit.ts';
-import { canvasLost } from './canvasLost.ts';
-import { onSceneSeedChange } from './sceneSeed.ts';
 /**
  * A giant boss makes an entrance. The first time you meet it in a session it takes about five seconds: the screen goes dark under
  * two black bars, a pair of eyes opens in the dark, the boss is revealed, it roars, and its name slams down. Trying again after a
@@ -71,69 +67,6 @@ export interface EntranceView {
   darkRgb?: [number, number, number];
 }
 
-const EYE_RGB: [number, number, number] = [255, 140, 30];
-
-/** the glow round the name's letters: its blur (device px, as shadowBlur counts them), and the picture's size against the screen's */
-const NAME_BLUR = 24;
-const NAME_PIC = 0.5;
-/** the name's glow pictures: this boss's lines only (a new name lets the last one's go) */
-const nameGlows = new Map<string, HTMLCanvasElement>();
-/** the letters' px in those pictures */
-const namePx = (step: number) => 2 ** (step / 32) * NAME_PIC;
-let nameGlowFor = '';
-const dropNameGlows = () => {
-  for (const cv of nameGlows.values()) cv.width = cv.height = 0;
-  nameGlows.clear();
-  nameGlowFor = '';
-};
-// (a stage is starting: the last boss's name is done with)
-onSceneSeedChange(dropNameGlows);
-/**
- * The name's glow, stamped from a picture made once a line (PERFORMANCE-RULES §2.2: no shadowBlur on a frame). The picture is made at half
- * the screen's px, which a blur this wide does not show, for the name at rest; while the name slams down from huge it is stamped at the
- * name's own scale, so in those few frames the glow is bigger with it.
- */
-function nameGlow(ctx: CanvasRenderingContext2D, text: string, x: number, y: number, size: number, s: number, color: string) {
-  const m = typeof document !== 'undefined' && typeof ctx.getTransform === 'function' ? ctx.getTransform() : null;
-  const sc = m ? Math.hypot(m.a, m.b) / s : 0;
-  if (!(sc > 0)) return;
-  // (the letters' px on the screen, to the nearest 2%: the camera's zoom eases)
-  const step = Math.round(Math.log2(size * sc) * 32);
-  const whose = `${color}|${step}`;
-  if (nameGlowFor !== whose) {
-    dropNameGlows();
-    nameGlowFor = whose;
-  }
-  let cv = nameGlows.get(text);
-  if (!cv || canvasLost(cv, 'boss name glow')) {
-    const px = namePx(step);
-    const pad = Math.ceil(NAME_BLUR * NAME_PIC * 1.8) + 2;
-    cv = document.createElement('canvas');
-    const g = cv.getContext('2d');
-    if (!g) return;
-    g.font = `bold ${px}px ${FONT_UI}`;
-    cv.width = Math.ceil(g.measureText(text).width) + pad * 2;
-    cv.height = Math.ceil(px * 1.3) + pad * 2;
-    // (setting a canvas's size clears its state) the letters are drawn off the canvas: only their shadow lands on it
-    g.font = `bold ${px}px ${FONT_UI}`;
-    g.textAlign = 'center';
-    g.textBaseline = 'middle';
-    g.shadowColor = color;
-    g.shadowBlur = NAME_BLUR * NAME_PIC;
-    g.shadowOffsetX = cv.width * 2;
-    g.fillStyle = '#000';
-    g.fillText(text, cv.width / 2 - cv.width * 2, cv.height / 2);
-    nameGlows.set(text, cv);
-  }
-  // (laid by the letters' own size, so the glow meets them to the ends of a long name)
-  const u = size / namePx(step);
-  // (a blur has nothing for the costly smoothing to keep: PERFORMANCE-RULES §2.8)
-  const smooth = ctx.imageSmoothingQuality;
-  ctx.imageSmoothingQuality = 'low';
-  ctx.drawImage(cv, x - (cv.width * u) / 2, y - (cv.height * u) / 2, cv.width * u, cv.height * u);
-  ctx.imageSmoothingQuality = smooth;
-}
-
 /** over everything, once the frame is drawn */
 export function drawEntrance(ctx: CanvasRenderingContext2D, v: EntranceView, b: Beat, time: number) {
   ctx.save();
@@ -144,23 +77,18 @@ export function drawEntrance(ctx: CanvasRenderingContext2D, v: EntranceView, b: 
   }
   // the eyes: two slits that open one after the other, and flicker like embers
   if (b.eyes > 0) {
-    const er = v.eyeRgb ?? EYE_RGB;
-    // (the ember's flicker in 128ths, each made once and kept; the eyes' opening is the draw's alpha)
-    const flick = breath(0.8 + 0.2 * Math.sin(time * 23));
-    const g = keptGradient(er, flick, () => {
-      const gl = ctx.createRadialGradient(0, 0, 1, 0, 0, 38);
-      gl.addColorStop(0, `rgba(255, 235, 150, ${flick / 128})`);
-      gl.addColorStop(0.3, `rgba(${er[0]}, ${er[1]}, ${er[2]}, 0.7)`);
-      gl.addColorStop(1, `rgba(${er[0]}, ${er[1]}, ${er[2]}, 0)`);
-      return gl;
-    });
+    const flick = 0.8 + 0.2 * Math.sin(time * 23);
+    const er = v.eyeRgb ?? [255, 140, 30];
     for (const dx of [-30, 30]) {
       const ex = v.eyeX + dx;
-      ctx.globalAlpha = b.eyes;
+      const g = ctx.createRadialGradient(ex, v.eyeY, 1, ex, v.eyeY, 38);
+      g.addColorStop(0, `rgba(255, 235, 150, ${b.eyes * flick})`);
+      g.addColorStop(0.3, `rgba(${er[0]}, ${er[1]}, ${er[2]}, ${0.7 * b.eyes})`);
+      g.addColorStop(1, `rgba(${er[0]}, ${er[1]}, ${er[2]}, 0)`);
+      ctx.fillStyle = g;
       ctx.beginPath();
       ctx.arc(ex, v.eyeY, 38, 0, Math.PI * 2);
-      fillAt(ctx, g, ex, v.eyeY);
-      ctx.globalAlpha = 1;
+      ctx.fill();
       ctx.fillStyle = `rgba(255, 250, 220, ${b.eyes})`;
       ctx.beginPath();
       ctx.ellipse(ex, v.eyeY, 11 * b.eyes, 3.5 * b.eyes, dx > 0 ? -0.18 : 0.18, 0, Math.PI * 2);
@@ -190,11 +118,14 @@ export function drawEntrance(ctx: CanvasRenderingContext2D, v: EntranceView, b: 
     const lh = size * 1.05;
     const y0 = (-(lines.length - 1) * lh) / 2;
     lines.forEach((ln, i) => {
+      ctx.save();
       ctx.strokeStyle = 'rgba(0,0,0,.85)';
       ctx.strokeText(ln, 0, y0 + i * lh);
-      nameGlow(ctx, ln, 0, y0 + i * lh, size, s, v.color);
+      ctx.shadowColor = v.color;
+      ctx.shadowBlur = 24;
       ctx.fillStyle = '#fff7ed';
       ctx.fillText(ln, 0, y0 + i * lh);
+      ctx.restore();
     });
     if (b.nameIn < 0.05) {
       ctx.globalAlpha = b.nameAlpha * 0.5;

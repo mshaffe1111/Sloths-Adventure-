@@ -28,12 +28,6 @@ import { FONT_UI } from './fonts.ts';
 import { drawFx, drawFxRun, fxFrame } from './bossFx.ts';
 import { glowPic } from './glow.ts';
 import { atkHeight, drawAtk, drawAtkRun } from './bossAtk.ts';
-import { fillAlong, fillAt } from './artKit.ts';
-import { cachedLinearGradient, cachedRadialGradient } from './gradCache.ts';
-
-/** the wind-up's red aura and the weak point's gold glow: made once a canvas each (gradCache.ts; PERFORMANCE-RULES §2.3) */
-const AURA_GLOW = [[0, '#fecaca'], [0.55, '#ef4444'], [1, 'rgba(239,68,68,0)']] as const;
-const OPEN_GLOW = [[0, 'rgba(255,255,255,0.95)'], [0.35, 'rgba(253,224,71,0.7)'], [1, 'rgba(251,146,60,0)']] as const;
 
 /** the bosses that have a painted version */
 const PAINTED: Record<number, PaintedBoss> = { 1: venomRig, 2: crocSprite, 3: prowlerSprite, 4: sovereignSprite, 5: queenSprite, 6: reaverSprite, 7: golemSprite, 8: monarchSprite, 9: drakeSprite, 10: ironclawSprite };
@@ -275,11 +269,14 @@ export function drawBossFighter(ctx: CanvasRenderingContext2D, b: BossEntity, de
     ctx.save();
     ctx.globalAlpha = (0.16 + 0.22 * u) * (0.75 + 0.25 * Math.sin(time * 30));
     const r = def.h * 0.75 + 20 * u;
-    // (one glow of radius 1, kept: it grows and moves with him by the transform)
-    const g = cachedRadialGradient(ctx, 0, 0, 0.03, 0, 0, 1, AURA_GLOW);
+    const g = ctx.createRadialGradient(b.x, feetY - def.h * 0.5, 4, b.x, feetY - def.h * 0.5, r);
+    g.addColorStop(0, '#fecaca');
+    g.addColorStop(0.55, '#ef4444');
+    g.addColorStop(1, 'rgba(239,68,68,0)');
+    ctx.fillStyle = g;
     ctx.beginPath();
     ctx.ellipse(b.x, feetY - def.h * 0.5, r * 1.15, r, 0, 0, Math.PI * 2);
-    fillAt(ctx, g, b.x, feetY - def.h * 0.5, r);
+    ctx.fill();
     ctx.restore();
   }
 
@@ -595,7 +592,11 @@ function drawColumn(ctx: CanvasRenderingContext2D, h: BossHazard, time: number) 
       break;
     }
     case 'lava': {
-      const g = cachedLinearGradient(ctx, 0, 0, 0, 1, [[0, '#fde68a'], [0.35, h.color], [1, h.color2]]);
+      const g = ctx.createLinearGradient(0, fl - H, 0, fl);
+      g.addColorStop(0, '#fde68a');
+      g.addColorStop(0.35, h.color);
+      g.addColorStop(1, h.color2);
+      ctx.fillStyle = g;
       ctx.beginPath();
       ctx.moveTo(x - 26, fl);
       for (let i = 0; i <= 6; i++) {
@@ -611,7 +612,7 @@ function drawColumn(ctx: CanvasRenderingContext2D, h: BossHazard, time: number) 
       }
       ctx.lineTo(x + 26, fl);
       ctx.closePath();
-      fillAlong(ctx, g, 0, fl - H, 0, fl);
+      ctx.fill();
       break;
     }
     case 'web': {
@@ -698,7 +699,11 @@ function drawColumn(ctx: CanvasRenderingContext2D, h: BossHazard, time: number) 
     case 'crystal': {
       // a cluster of glowing blue crystals thrusting out of the floor: a tall middle spire and shorter ones to each side
       const spire = (cx: number, hh: number, half: number, lean: number) => {
-        const g = cachedLinearGradient(ctx, 0, 0, 0, 1, [[0, h.color2], [0.55, h.color], [1, '#e0f7ff']]);
+        const g = ctx.createLinearGradient(cx - half, 0, cx + half, 0);
+        g.addColorStop(0, h.color2);
+        g.addColorStop(0.55, h.color);
+        g.addColorStop(1, '#e0f7ff');
+        ctx.fillStyle = g;
         ctx.beginPath();
         ctx.moveTo(cx - half, fl);
         ctx.lineTo(cx - half * 0.7 + lean, fl - hh * 0.78);
@@ -706,7 +711,7 @@ function drawColumn(ctx: CanvasRenderingContext2D, h: BossHazard, time: number) 
         ctx.lineTo(cx + half * 0.72 + lean, fl - hh * 0.74);
         ctx.lineTo(cx + half, fl);
         ctx.closePath();
-        fillAlong(ctx, g, cx - half, 0, cx + half, 0);
+        ctx.fill();
         ctx.strokeStyle = 'rgba(224, 247, 255, 0.85)';
         ctx.lineWidth = 1.6;
         ctx.beginPath();
@@ -724,13 +729,17 @@ function drawColumn(ctx: CanvasRenderingContext2D, h: BossHazard, time: number) 
       break;
     }
     default: {
-      const g = cachedLinearGradient(ctx, 0, 0, 0, 1, [[0, h.color2], [0.5, h.color], [1, h.color2]]);
+      const g = ctx.createLinearGradient(x - 24, 0, x + 24, 0);
+      g.addColorStop(0, h.color2);
+      g.addColorStop(0.5, h.color);
+      g.addColorStop(1, h.color2);
+      ctx.fillStyle = g;
       ctx.beginPath();
       ctx.moveTo(x - 26, fl);
       ctx.quadraticCurveTo(x - 20, fl - H * 0.8, x, fl - H);
       ctx.quadraticCurveTo(x + 20, fl - H * 0.8, x + 26, fl);
       ctx.closePath();
-      fillAlong(ctx, g, x - 24, 0, x + 24, 0);
+      ctx.fill();
     }
   }
 }
@@ -1275,12 +1284,15 @@ function drawWeakPoint(ctx: CanvasRenderingContext2D, b: BossEntity, def: BossDe
     return;
   }
   const pulse = 0.5 + 0.5 * Math.sin(time * 14);
-  // (kept by its size, which is the boss's own for each of his spots)
-  const g = cachedRadialGradient(ctx, 0, 0, 2, 0, 0, rad * 1.5, OPEN_GLOW);
+  const g = ctx.createRadialGradient(cx, cy, 2, cx, cy, rad * 1.5);
+  g.addColorStop(0, 'rgba(255,255,255,0.95)');
+  g.addColorStop(0.35, 'rgba(253,224,71,0.7)');
+  g.addColorStop(1, 'rgba(251,146,60,0)');
   ctx.globalAlpha = 0.75 + 0.25 * pulse;
+  ctx.fillStyle = g;
   ctx.beginPath();
   ctx.arc(cx, cy, rad * 1.5, 0, Math.PI * 2);
-  fillAt(ctx, g, cx, cy);
+  ctx.fill();
   ctx.globalAlpha = 1;
   // the painted gold target ring (boss-fx.webp 'weakRing'), breathing and turning slowly
   const d = rad * 2.6 * (0.9 + 0.1 * pulse);

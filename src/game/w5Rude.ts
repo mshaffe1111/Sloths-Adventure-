@@ -385,11 +385,9 @@ export const TUG = {
   yank: 0.3,
   back: 0.6,
   shake: 1.2,
-  /** near it (px), standing or hopping, this long (s) unasked: she sets off to do it herself, on Easy and on Normal; on Normal she waits at
-   *  the ribbon first (`show`) to show him, and it is out between 10 and 11 s (the errand itself takes 1.5). The lead's ruling, 12-22: a
-   *  piece never holds a player for good (DIRECT-56's find: one who hopped at the ledge for 140 s and never stood still) */
+  /** near it (px) this long (s) unasked: Easy, she does it herself; Normal, she waits at the ribbon to show him */
   near: 320,
-  alone: { easy: 4, normal: 9 },
+  alone: 4,
   show: 5,
   /** the chest and its drawer (px): the drawer's top over the floor by default, one hop up */
   chestW: 96,
@@ -436,20 +434,17 @@ export interface TugInput {
   easy: boolean;
   /** he is under the marked cloth: it is never whipped off over his head */
   under: boolean;
-  /** in a hop: the floor he took off from (without it, where his feet are) */
-  stood?: number;
 }
 export function stepTug(g: Tug, s0: TugState, p: TugInput, dt: number): { s: TugState; asked: boolean; pulled: boolean; refused: boolean; ease: number } {
   const s = { ...s0, t: s0.t + dt };
   const go = (phase: TugPhase) => { s.phase = phase; s.t = 0; };
-  const floor = p.stood ?? p.feet;
-  const level = Math.abs(floor - g.y) < 40 || (g.kind === 'cloth' && Math.abs(floor - (g.y - CLOTH.up)) < 8);
+  const level = Math.abs(p.feet - g.y) < 40 || (g.kind === 'cloth' && Math.abs(p.feet - (g.y - CLOTH.up)) < 8);
   const d = Math.abs(p.x - g.x);
   let asked = false, pulled = false, refused = false, ease = 0;
   if (s.phase === 'in') {
     s.still = level && d < TUG.reach && p.still ? s.still + dt : 0;
     if (level && d < TUG.near) s.near += dt;
-    if (s.still >= TUG.ask || (!g.refuse && s.near >= TUG.alone[p.easy ? 'easy' : 'normal'])) { go(g.refuse ? 'shake' : 'look'); asked = true; refused = !!g.refuse; }
+    if (s.still >= TUG.ask || (p.easy && !g.refuse && s.near >= TUG.alone)) { go(g.refuse ? 'shake' : 'look'); asked = true; refused = !!g.refuse; }
   } else if (s.phase === 'shake') {
     if (s.t >= TUG.shake) go('no');
   } else if (s.phase === 'look' || s.phase === 'fly' || s.phase === 'yank') {

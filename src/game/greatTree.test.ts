@@ -12,9 +12,7 @@ import { CHAIR_TOY } from './direct/chairsHarness.ts';
 import { layDirect, type DirectLayout, type Setting } from './direct/lay.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { backdropBox, backdropFaults, crownFaults, CROWN_WORLDS, GREAT_TREE, TREE_ARCH, type Backdrop } from './backdrop.ts';
-import { drawTreeArt, solidOver, TRUNK_ROWS, TRUNK_SOLID, trunkHides, warmTreeArt } from './greatTreeArt.ts';
-import { drawOpen, openBoxes, setBackdropHidden, type Hidden } from './backdropOpen.ts';
-import { createHash } from 'node:crypto';
+import { drawTreeArt, warmTreeArt } from './greatTreeArt.ts';
 
 const G = 5500, X = 1500;
 const layout = (backdrops: Backdrop[], more: Partial<DirectLayout> = {}) => (_s: Setting): DirectLayout => ({
@@ -92,75 +90,6 @@ test('one picture is one drawImage a frame, only its part in view, inside the pi
       assert.ok(dx <= Math.max(x, box.x) && dx + dw >= Math.min(x + 585, box.x + box.w) - 0.01 && dy <= Math.max(y, box.y) && dy + dh >= Math.min(y + 1266, box.y + box.h) - 0.01, 'all of the view is covered');
       assert.ok(dw < 585 + 8 && dh < 1266 + 8, 'and no more');
     }
-  } finally { (globalThis as { Image: unknown }).Image = was; }
-});
-
-test("the solid trunk (ENG-W5G): its table is of the picture that ships; what it hides is a box of the view inside the wood by a margin, at the tree's foot too, and nothing beside it", () => {
-  const pic = readFileSync(new URL('../assets/w5tree/w5-greattree.webp', import.meta.url));
-  assert.equal(createHash('sha256').update(pic).digest('hex').slice(0, 16), 'baf6e1e09852504a', 'a new picture: run tools/art/w5/trunksolid.py, put its table in greatTreeArt.ts and its hash here');
-  const box = backdropBox(TREE), k = 1056 / box.w, ky = 3090 / box.h;
-  let most = 0, foot = 0;
-  for (let y0 = box.y - 200; y0 < G; y0 += 37) for (const [w, h] of [[440, 952], [1169, 540]]) for (const x0 of [X - w / 2, X - w, X + 60, X - 1200]) {
-    const v = { x0, x1: x0 + w, y0, y1: y0 + h }, q = solidOver(box, v, 1056, 3090);
-    if (!q) continue;
-    const share = ((q.x1 - q.x0) * (q.y1 - q.y0)) / (w * h);
-    most = Math.max(most, share);
-    if (y0 + h > G + 100) foot = Math.max(foot, share);
-    assert.ok(q.x0 >= v.x0 && q.x1 <= v.x1 && q.y0 >= v.y0 && q.y1 <= v.y1 && q.x1 > q.x0 && q.y1 > q.y0, 'inside the view');
-    assert.ok(q.y0 > box.y && q.y1 < box.y + box.h, 'inside the tree');
-    for (let r = Math.floor(((q.y0 - box.y) * ky) / TRUNK_ROWS); r <= Math.floor(((q.y1 - box.y) * ky) / TRUNK_ROWS); r++) assert.ok((q.x0 - box.x) * k >= TRUNK_SOLID[r][0] + 1.99 && (q.x1 - box.x) * k <= TRUNK_SOLID[r][1] - 1.99, `row ${r}`);
-  }
-  assert.equal(most, 1, 'upright, low on the trunk, it is the whole view');
-  assert.ok(foot > 0.5, `with the ground under it in the view, still ${foot.toFixed(2)} of it`);
-  assert.equal(solidOver(box, { x0: X + 900, x1: X + 1300, y0: G - 1900, y1: G - 1000 }, 1056, 3090), null, 'beside the tree');
-  assert.equal(solidOver(box, { x0: X - 200, x1: X + 200, y0: G - 2000, y1: G - 1000 }, 900, 2000), null, 'another picture: hides nothing');
-});
-
-test("the engine leaves the backdrop undrawn just where the trunk hides it, on whole device pixels, and only once the picture is in; the tree is drawn enlarged with 'low' smoothing, the canvas's own put back", () => {
-  const was = globalThis.Image, made: Array<{ onload?: () => void }> = [];
-  (globalThis as { Image: unknown }).Image = class { naturalWidth = 1056; naturalHeight = 3090; onload?: () => void; constructor() { made.push(this); } };
-  try {
-    warmTreeArt('greatTree', [{ at: 0, mood: 'gold' }]);
-    warmTreeArt('greatTree', [{ at: 0, mood: 'evening' }]);
-    warmTreeArt('greatTree');
-    const box = backdropBox(TREE), v = { x0: X - 585, x1: X + 584, y0: G - 2000, y1: G - 1460 };
-    type E = { behindTrunk(v: object, k: number): Hidden | null };
-    const e = chairToy(CHAIR_TOY, layout([TREE]), 'normal').e as unknown as E;
-    const bare = chairToy(CHAIR_TOY, layout([]), 'normal').e as unknown as E;
-    for (const m of made) m.onload?.();
-    for (const [v2, k] of [[v, 1.5], [{ x0: X - 220, x1: X + 220, y0: G - 800, y1: G + 152 }, 1.77], [{ x0: X - 700, x1: X - 100, y0: G - 5300, y1: G - 4300 }, 2]] as const) {
-      const h = trunkHides(box, v2)!, q = e.behindTrunk(v2, k)!, W = Math.ceil(q.w * k), H = Math.ceil(q.h * k), full = q.t <= 0 && q.f >= q.h;
-      for (const [n, end] of [[q.l, q.w], [q.r, q.w], [q.t, q.h], [q.f, q.h]]) assert.ok(n === end || Math.abs(n * k - Math.round(n * k)) < 1e-6, 'cut on a whole device pixel');
-      for (const exact of [true, false]) {
-        const parts = openBoxes(q, k, W, H, exact);
-        let shut = 0;
-        for (let x = 0; x < W; x += 5) for (let y = 0; y < H; y += 5) {
-          const n = parts.filter(([a, b, c, d]) => x >= a && x < b && y >= c && y < d).length, wx = v2.x0 + x / k, wy = v2.y0 + y / k;
-          assert.ok(n <= 1, 'no part lies over another (they are see-through: twice would show)');
-          if (n) continue;
-          shut++;
-          assert.ok(wx >= h.x0 && wx <= h.x1 && wy >= h.y0 && wy <= h.y1, `left out at ${x}, ${y}: hidden`);
-        }
-        assert.equal(shut > 100, full || exact, 'a picture at another size is cut only beside a trunk from top to foot');
-      }
-    }
-    const all = e.behindTrunk({ x0: X - 200, x1: X + 200, y0: G - 1900, y1: G - 1000 }, 1.5)!;
-    assert.deepEqual(openBoxes(all, 1.5, 600, 1350, false), [], 'all of the view: none of it is drawn');
-    assert.deepEqual(openBoxes(null, 1.5, 600, 1350, true), [[0, 600, 0, 1350]], 'no tree: the whole view, as ever');
-    // (one soft picture over the view: its two open sides, each the same piece of the picture as before; whole again with nothing hidden)
-    const cut: number[][] = [], c2 = { drawImage: (_: unknown, ...n: number[]) => cut.push(n) } as unknown as CanvasRenderingContext2D;
-    setBackdropHidden({ l: 100, r: 300, t: 0, f: 800, w: 400, h: 800 });
-    drawOpen(c2, {} as CanvasImageSource, 200, 50, 0, 0, 400, 800);
-    setBackdropHidden(null);
-    drawOpen(c2, {} as CanvasImageSource, 200, 50, 0, 0, 400, 800);
-    assert.deepEqual(cut, [[0, 0, 50, 50, 0, 0, 100, 800], [150, 0, 50, 50, 300, 0, 100, 800], [0, 0, 200, 50, 0, 0, 400, 800]]);
-    assert.equal(e.behindTrunk({ x0: X + 900, x1: X + 1300, y0: G - 1900, y1: G - 1000 }, 1.5), null, 'beside the tree');
-    assert.equal(bare.behindTrunk(v, 1.5), null, 'a stage with no tree');
-    const set: string[] = [];
-    let q = 'high', during = '';
-    const ctx = { get imageSmoothingQuality() { return q; }, set imageSmoothingQuality(s: string) { set.push((q = s)); }, drawImage: () => { during = q; } } as unknown as CanvasRenderingContext2D;
-    assert.equal(drawTreeArt(ctx, 'greatTree', box, v), true);
-    assert.deepEqual([during, set], ['low', ['low', 'high']]);
   } finally { (globalThis as { Image: unknown }).Image = was; }
 });
 

@@ -11,12 +11,7 @@
  */
 import type { Platform, TreeStructure, Vine } from './types.ts';
 import { lampRgb, mix, reaverWar } from './lairReaver.ts';
-import { fillTurn, fillTurnRect, fillTurnView, rand, stamp, unitLine } from './lairKit.ts';
-
-/** the dock's kept gradients: the peat under it, by step of the turn; the rafts' logs and the crate, laid wherever they stand; and the boards', by board */
-const PEAT = {};
-const DOCK = {};
-const BOARDS = {};
+import { rand, stamp } from './lairKit.ts';
 
 interface Cam {
   x: number;
@@ -41,7 +36,12 @@ function drawDock(ctx: CanvasRenderingContext2D, p: Platform, cam: Cam, time: nu
   const k = reaverWar();
 
   // peat and black water under the boards
-  fillTurnView(ctx, PEAT, 0, k, (w) => unitLine(ctx, [[0, mix([40, 34, 28], [58, 30, 22], w)], [0.3, mix([22, 20, 18], [30, 16, 12], w)], [1, '#06080a']]), x0, top + 22, x1 - x0, bottom - top, top, bottom);
+  const peat = ctx.createLinearGradient(0, top, 0, bottom);
+  peat.addColorStop(0, mix([40, 34, 28], [58, 30, 22], k));
+  peat.addColorStop(0.3, mix([22, 20, 18], [30, 16, 12], k));
+  peat.addColorStop(1, '#06080a');
+  ctx.fillStyle = peat;
+  ctx.fillRect(x0, top + 22, x1 - x0, bottom - top);
   ctx.strokeStyle = 'rgba(120, 130, 110, 0.14)';
   ctx.lineWidth = 1.5;
   for (let y = 54; y < 220; y += 34) {
@@ -65,24 +65,17 @@ function drawDock(ctx: CanvasRenderingContext2D, p: Platform, cam: Cam, time: nu
   // the planks: weathered boards in a long run with dark gaps, each a slightly different grey-brown
   const boardH = 22;
   const boardW = 68;
-  // (each board's own shade is a gradient made once, kept by the board's number; all of them are laid under one scale)
-  ctx.save();
-  ctx.translate(0, top);
-  ctx.scale(1, boardH);
   for (let x = Math.floor(x0 / boardW) * boardW - boardW; x < x1; x += boardW) {
     const sd = Math.floor(x / boardW);
     const bx = Math.max(x, x0);
     const bw = Math.min(x + boardW - 3, x1) - bx;
     if (bw <= 0) continue;
+    const g = ctx.createLinearGradient(0, top, 0, top + boardH);
     const tone = rand(sd + 3);
-    fillTurnRect(ctx, BOARDS, sd, k, (w) => unitLine(ctx, [[0, wood([142 + tone * 30, 132 + tone * 26, 112 + tone * 20], w)], [1, wood([82 + tone * 18, 74 + tone * 16, 62 + tone * 12], w)]]), bx, 0, bw, 1);
-  }
-  ctx.restore();
-  for (let x = Math.floor(x0 / boardW) * boardW - boardW; x < x1; x += boardW) {
-    const sd = Math.floor(x / boardW);
-    const bx = Math.max(x, x0);
-    const bw = Math.min(x + boardW - 3, x1) - bx;
-    if (bw <= 0) continue;
+    g.addColorStop(0, wood([142 + tone * 30, 132 + tone * 26, 112 + tone * 20], k));
+    g.addColorStop(1, wood([82 + tone * 18, 74 + tone * 16, 62 + tone * 12], k));
+    ctx.fillStyle = g;
+    ctx.fillRect(bx, top, bw, boardH);
     // grain and a knot, a nail at each end
     ctx.strokeStyle = 'rgba(30, 24, 16, 0.4)';
     ctx.lineWidth = 1.2;
@@ -157,11 +150,15 @@ function drawLogRaft(ctx: CanvasRenderingContext2D, p: Platform, time: number) {
   const rh = (bot - top) / rows;
   for (let r = 0; r < rows; r++) {
     const y = top + r * rh;
+    const g = ctx.createLinearGradient(0, y, 0, y + rh);
+    g.addColorStop(0, wood(r ? [96, 80, 60] : [150, 130, 98], k));
+    g.addColorStop(1, wood(r ? [60, 48, 36] : [96, 80, 60], k));
+    ctx.fillStyle = g;
     ctx.strokeStyle = '#160f08';
     ctx.lineWidth = 2.2;
     ctx.beginPath();
     ctx.roundRect(x0 + r * 5, y, p.width - r * 10, rh, rh / 2.4);
-    fillTurn(ctx, DOCK, 1 + r, k, (w) => unitLine(ctx, [[0, wood(r ? [96, 80, 60] : [150, 130, 98], w)], [1, wood(r ? [60, 48, 36] : [96, 80, 60], w)]]), 0, y, 0, y + rh);
+    ctx.fill();
     ctx.stroke();
     // ring marks at the log ends and a split in the bark
     ctx.strokeStyle = 'rgba(30, 20, 10, 0.45)';
@@ -236,11 +233,15 @@ function drawHungCrate(ctx: CanvasRenderingContext2D, p: Platform, cam: Cam, tim
   }
   const top = p.y;
   const bot = p.y + Math.max(p.height, 22);
+  const g = ctx.createLinearGradient(0, top, 0, bot);
+  g.addColorStop(0, wood([140, 118, 84], k));
+  g.addColorStop(1, wood([78, 62, 44], k));
+  ctx.fillStyle = g;
   ctx.strokeStyle = '#160f08';
   ctx.lineWidth = 2.4;
   ctx.beginPath();
   ctx.roundRect(p.x, top, p.width, bot - top, 4);
-  fillTurn(ctx, DOCK, 3, k, (w) => unitLine(ctx, [[0, wood([140, 118, 84], w)], [1, wood([78, 62, 44], w)]]), 0, top, 0, bot);
+  ctx.fill();
   ctx.stroke();
   ctx.strokeStyle = 'rgba(30, 20, 10, 0.5)';
   ctx.lineWidth = 1.6;
@@ -289,14 +290,12 @@ function drawTotem(ctx: CanvasRenderingContext2D, t: TreeStructure, cam: Cam, ti
   const bottom = t.groundY + 4;
   const half = 40;
   ctx.save();
-  // (a pole stands still: its two gradients are kept with it)
-  fillTurnRect(ctx, t, 0, k, (w) => {
-    const g = ctx.createLinearGradient(t.x - half, 0, t.x + half, 0);
-    g.addColorStop(0, wood([30, 24, 18], w));
-    g.addColorStop(0.5, wood([96, 78, 56], w));
-    g.addColorStop(1, wood([36, 28, 20], w));
-    return g;
-  }, t.x - half, top, half * 2, bottom - top);
+  const g = ctx.createLinearGradient(t.x - half, 0, t.x + half, 0);
+  g.addColorStop(0, wood([30, 24, 18], k));
+  g.addColorStop(0.5, wood([96, 78, 56], k));
+  g.addColorStop(1, wood([36, 28, 20], k));
+  ctx.fillStyle = g;
+  ctx.fillRect(t.x - half, top, half * 2, bottom - top);
   ctx.strokeStyle = '#120c06';
   ctx.lineWidth = 2.6;
   ctx.strokeRect(t.x - half, top, half * 2, bottom - top);

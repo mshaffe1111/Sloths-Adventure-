@@ -1,9 +1,0 @@
-5-4 upright cpu 1: 2013 frames, view 440; frame ms median 14.0, 95% 40.7, worst 110.7; frames that make a fit 19: x13649 16.4, x13743 13.6, x13762 11.6, x13857 16.5, x13876 14.5, x13971 15.3, x18282 73.5, x18268 47.8, x18253 47.7, x17571 23.9, x17484 24, x17465 18.8, x17358 34.6, x17335 29.8, x17248 27.7, x16935 47.8, x15182 49.7, x15168 22.4, x15157 48.1
-  leg 0 x 9005 t 23.18 k 0: held [w5] light w5>w5
-  leg 0 x 13552 t 39.83 k 0: held [w5] light w5>w5dusk1
-  leg 0 x 13643 t 40.31 k 0: held [w5 w5dusk1] light w5>w5dusk1
-  leg 0 x 18507 t 57.55 k 0: held [w5dusk1] light w5dusk1>w5dusk1
-  leg 1 x 17615 t 62.09 k 1: held [w5dusk1] light w5>w5dusk1
-  leg 1 x 17571 t 62.26 k 1: held [w5 w5dusk1] light w5>w5dusk1
-  leg 1 x 12586 t 80.23 k 0: held [w5] light w5>w5
-errors 0 

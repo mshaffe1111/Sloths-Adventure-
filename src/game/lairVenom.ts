@@ -10,13 +10,6 @@
  */
 import type { LairArena, LairView } from './lairArt.ts';
 import { trackAtlas } from './atlasLoader.ts';
-import { fillAlong, fillAt, keptGradient } from './artKit.ts';
-import { breath, unitLine, vignette } from './lairKit.ts';
-
-/** the hollow's kept gradients (PERFORMANCE-RULES §2.3), laid by the view; and the eggs', by step of their glow */
-const HOLLOW = {};
-const EGG = {};
-const PODS = {};
 
 /**
  * Matt's painted Mushroom Hollow (Gemini, 2026-10-24; he picked the softer of his two) behind the fight, in place of the code-drawn
@@ -52,15 +45,11 @@ function paintHollow(ctx: CanvasRenderingContext2D, pic: HTMLImageElement, v: La
   ctx.drawImage(pic, x, floorY + 6 - HOLLOW_FLOOR * dh, dw, dh);
   // calm the middle a touch, where the fight is, so the snake and Pokey stand out from the roots
   const cy = floorY - H * 0.28;
-  const g = keptGradient(HOLLOW, 0, () => {
-    const gl = ctx.createRadialGradient(0, 0, 0.03, 0, 0, 1);
-    gl.addColorStop(0, 'rgba(5, 18, 12, 0.3)');
-    gl.addColorStop(1, 'rgba(5, 18, 12, 0)');
-    return gl;
-  });
-  ctx.beginPath();
-  ctx.rect(0, 0, W, H);
-  fillAt(ctx, g, W / 2, cy, W * 0.55);
+  const g = ctx.createRadialGradient(W / 2, cy, 10, W / 2, cy, W * 0.55);
+  g.addColorStop(0, 'rgba(5, 18, 12, 0.3)');
+  g.addColorStop(1, 'rgba(5, 18, 12, 0)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, W, H);
 }
 
 /** a tiny repeatable random so set pieces do not jitter from frame to frame */
@@ -86,25 +75,25 @@ export function drawVenomBack(ctx: CanvasRenderingContext2D, v: LairView, a: Lai
   if (pic) paintHollow(ctx, pic, v, a, floorY);
   else {
     // the room: green-black at the sides and bottom, teal-lit toward the opening
-    ctx.beginPath();
-    ctx.rect(0, 0, W, H);
-    fillAlong(ctx, keptGradient(HOLLOW, 3, () => unitLine(ctx, [[0, '#0e3a2a'], [0.3, '#0a2a1b'], [0.65, '#071a10'], [1, '#030b06']])), 0, 0, 0, H);
+    const base = ctx.createLinearGradient(0, 0, 0, H);
+    base.addColorStop(0, '#0e3a2a');
+    base.addColorStop(0.3, '#0a2a1b');
+    base.addColorStop(0.65, '#071a10');
+    base.addColorStop(1, '#030b06');
+    ctx.fillStyle = base;
+    ctx.fillRect(0, 0, W, H);
 
     // the opening in the canopy and the sky it lets in
     const ox = W * 0.5 + Math.sin(time * 0.12) * 14;
     const oy = Math.max(10, H * 0.02);
     const orad = Math.min(W, H) * 0.3;
-    const sky = keptGradient(HOLLOW, 8, () => {
-      const gl = ctx.createRadialGradient(0, 0, 0.01, 0, 0, 1);
-      gl.addColorStop(0, 'rgba(255, 246, 205, 1)');
-      gl.addColorStop(0.16, 'rgba(236, 252, 160, 0.7)');
-      gl.addColorStop(0.5, 'rgba(120, 200, 90, 0.22)');
-      gl.addColorStop(1, 'rgba(60, 140, 70, 0)');
-      return gl;
-    });
-    ctx.beginPath();
-    ctx.rect(0, 0, W, H);
-    fillAt(ctx, sky, ox, oy, orad * 2.8);
+    const sky = ctx.createRadialGradient(ox, oy, 4, ox, oy, orad * 2.8);
+    sky.addColorStop(0, 'rgba(255, 246, 205, 1)');
+    sky.addColorStop(0.16, 'rgba(236, 252, 160, 0.7)');
+    sky.addColorStop(0.5, 'rgba(120, 200, 90, 0.22)');
+    sky.addColorStop(1, 'rgba(60, 140, 70, 0)');
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, W, H);
 
     // far wall: a cage of woven roots, drifting slowly against the camera
     const span = W + 500;
@@ -148,13 +137,17 @@ export function drawVenomBack(ctx: CanvasRenderingContext2D, v: LairView, a: Lai
     for (let i = 0; i < 6; i++) {
       const sx = ox + (i - 2.5) * 70 + Math.sin(time * 0.25 + i) * 26;
       ctx.globalAlpha = 0.07 + 0.04 * Math.sin(time * 0.7 + i * 2);
+      const gr = ctx.createLinearGradient(sx, oy, sx + (i - 2.5) * 50, H * 0.95);
+      gr.addColorStop(0, 'rgba(255, 240, 170, 0.95)');
+      gr.addColorStop(1, 'rgba(255, 240, 170, 0)');
+      ctx.fillStyle = gr;
       ctx.beginPath();
       ctx.moveTo(sx - 24, oy);
       ctx.lineTo(sx + 24, oy);
       ctx.lineTo(sx + (i - 2.5) * 90 + 120, H * 0.95);
       ctx.lineTo(sx + (i - 2.5) * 90 - 50, H * 0.95);
       ctx.closePath();
-      fillAlong(ctx, keptGradient(HOLLOW, 4, () => unitLine(ctx, [[0, 'rgba(255, 240, 170, 0.95)'], [1, 'rgba(255, 240, 170, 0)']])), sx, oy, sx + (i - 2.5) * 50, H * 0.95);
+      ctx.fill();
     }
     ctx.globalCompositeOperation = 'source-over';
     ctx.globalAlpha = 1;
@@ -167,13 +160,18 @@ export function drawVenomBack(ctx: CanvasRenderingContext2D, v: LairView, a: Lai
     for (let i = -3; i <= 3; i++) {
       const ax = cx + i * Math.max(300, W * 0.34);
       const w = 150 + rand(i + 20) * 60;
+      const g = ctx.createLinearGradient(ax - w, 0, ax + w, 0);
+      g.addColorStop(0, '#040d07');
+      g.addColorStop(0.5, '#10230f');
+      g.addColorStop(1, '#040d07');
+      ctx.fillStyle = g;
       ctx.beginPath();
       ctx.moveTo(ax - w * 1.5, baseY);
       ctx.bezierCurveTo(ax - w * 0.6, baseY - h * 0.55, ax - w * 0.25, baseY - h * 0.9, ax - w * 0.12, baseY - h);
       ctx.lineTo(ax + w * 0.12, baseY - h);
       ctx.bezierCurveTo(ax + w * 0.25, baseY - h * 0.9, ax + w * 0.6, baseY - h * 0.55, ax + w * 1.5, baseY);
       ctx.closePath();
-      fillAlong(ctx, keptGradient(HOLLOW, 5, () => unitLine(ctx, [[0, '#040d07'], [0.5, '#10230f'], [1, '#040d07']])), ax - w, 0, ax + w, 0);
+      ctx.fill();
       // a faint lit edge on the side facing the opening
       ctx.strokeStyle = 'rgba(190, 242, 100, 0.12)';
       ctx.lineWidth = 3;
@@ -196,28 +194,19 @@ export function drawVenomBack(ctx: CanvasRenderingContext2D, v: LairView, a: Lai
       ctx.quadraticCurveTo(px + sw * 0.4, len * 0.5, px + sw, len);
       ctx.stroke();
       const pr = 9 + rand(i + 42) * 7;
-      const g = keptGradient(HOLLOW, 6, () => {
-        const gl = ctx.createRadialGradient(0, 0, 0.02, 0, 0, 1);
-        gl.addColorStop(0, 'rgba(190, 242, 100, 1)');
-        gl.addColorStop(1, 'rgba(190, 242, 100, 0)');
-        return gl;
-      });
-      ctx.globalAlpha = 0.45 * glow;
-      ctx.beginPath();
-      ctx.rect(px + sw - pr * 5, len + pr - pr * 5, pr * 10, pr * 10);
-      fillAt(ctx, g, px + sw, len + pr, pr * 4.5);
-      ctx.globalAlpha = 1;
-      const lit = breath(0.7 + glow * 0.3);
-      const pg = keptGradient(PODS, lit, () => {
-        const gl = ctx.createRadialGradient(-0.12, -0.18, 0.06, 0, 0, 1);
-        gl.addColorStop(0, '#f7fee7');
-        gl.addColorStop(0.5, `rgba(190, 242, 100, ${lit / 128})`);
-        gl.addColorStop(1, '#3f6212');
-        return gl;
-      });
+      const g = ctx.createRadialGradient(px + sw, len + pr, 1, px + sw, len + pr, pr * 4.5);
+      g.addColorStop(0, `rgba(190, 242, 100, ${0.45 * glow})`);
+      g.addColorStop(1, 'rgba(190, 242, 100, 0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(px + sw - pr * 5, len + pr - pr * 5, pr * 10, pr * 10);
+      const pg = ctx.createRadialGradient(px + sw - 2, len + pr - 3, 1, px + sw, len + pr, pr * 1.3);
+      pg.addColorStop(0, '#f7fee7');
+      pg.addColorStop(0.5, `rgba(190, 242, 100, ${0.7 + glow * 0.3})`);
+      pg.addColorStop(1, '#3f6212');
+      ctx.fillStyle = pg;
       ctx.beginPath();
       ctx.ellipse(px + sw, len + pr, pr * 0.85, pr * 1.2, 0, 0, Math.PI * 2);
-      fillAt(ctx, pg, px + sw, len + pr, pr * 1.3);
+      ctx.fill();
     }
 
     // far mushrooms standing on the distant floor, and a mist lying on it
@@ -233,26 +222,22 @@ export function drawVenomBack(ctx: CanvasRenderingContext2D, v: LairView, a: Lai
       ctx.ellipse(mx, floorY - mh, mr, mr * 0.55, 0, Math.PI, 0);
       ctx.fill();
     }
-    ctx.beginPath();
-    ctx.rect(0, floorY - 150, W, 170);
-    ctx.globalAlpha = 0.2 + 0.05 * Math.sin(time * 0.5);
-    fillAlong(ctx, keptGradient(HOLLOW, 7, () => unitLine(ctx, [[0, 'rgba(150, 220, 140, 0)'], [1, 'rgba(150, 220, 140, 1)']])), 0, floorY - 150, 0, floorY + 20);
-    ctx.globalAlpha = 1;
+    const mist = ctx.createLinearGradient(0, floorY - 150, 0, floorY + 20);
+    mist.addColorStop(0, 'rgba(150, 220, 140, 0)');
+    mist.addColorStop(1, `rgba(150, 220, 140, ${0.2 + 0.05 * Math.sin(time * 0.5)})`);
+    ctx.fillStyle = mist;
+    ctx.fillRect(0, floorY - 150, W, 170);
 
   }
 
   // a green glow around the boss, so a huge dark shape does not vanish into the roots
   ctx.globalAlpha = 0.2;
   const bx = bossX - v.x;
-  const hg = keptGradient(HOLLOW, 1, () => {
-    const gl = ctx.createRadialGradient(0, 0, 20, 0, 0, 430);
-    gl.addColorStop(0, 'rgba(163, 230, 53, 0.9)');
-    gl.addColorStop(1, 'rgba(163, 230, 53, 0)');
-    return gl;
-  });
-  ctx.beginPath();
-  ctx.rect(0, 0, W, H);
-  fillAt(ctx, hg, bx, floorY - 110);
+  const hg = ctx.createRadialGradient(bx, floorY - 110, 20, bx, floorY - 110, 430);
+  hg.addColorStop(0, 'rgba(163, 230, 53, 0.9)');
+  hg.addColorStop(1, 'rgba(163, 230, 53, 0)');
+  ctx.fillStyle = hg;
+  ctx.fillRect(0, 0, W, H);
 
   // fireflies and spores drifting through the whole view
   for (let i = 0; i < 38; i++) {
@@ -298,17 +283,15 @@ export function drawVenomWorld(ctx: CanvasRenderingContext2D, a: LairArena, view
     for (let i = 0; i < 5; i++) {
       const gx = ex - 90 + i * 44 + (rand(i) - 0.5) * 12;
       const gy = f - 14 - (i % 2) * 8;
-      const glow = breath(0.55 + (0.5 + 0.4 * Math.sin(time * 1.4 + i * 1.3)) * 0.35);
-      const eg = keptGradient(EGG, glow, () => {
-        const gl = ctx.createRadialGradient(-6, -9, 3, 0, 0, 25);
-        gl.addColorStop(0, '#f7fee7');
-        gl.addColorStop(0.45, `rgba(190, 242, 100, ${glow / 128})`);
-        gl.addColorStop(1, '#3f6212');
-        return gl;
-      });
+      const glow = 0.5 + 0.4 * Math.sin(time * 1.4 + i * 1.3);
+      const eg = ctx.createRadialGradient(gx - 6, gy - 9, 3, gx, gy, 25);
+      eg.addColorStop(0, '#f7fee7');
+      eg.addColorStop(0.45, `rgba(190, 242, 100, ${0.55 + glow * 0.35})`);
+      eg.addColorStop(1, '#3f6212');
+      ctx.fillStyle = eg;
       ctx.beginPath();
       ctx.ellipse(gx, gy, 17, 23, 0, 0, Math.PI * 2);
-      fillAt(ctx, eg, gx, gy);
+      ctx.fill();
       ctx.strokeStyle = 'rgba(0,0,0,.4)';
       ctx.lineWidth = 2;
       ctx.stroke();
@@ -353,14 +336,20 @@ export function drawVenomWorld(ctx: CanvasRenderingContext2D, a: LairArena, view
 /** 3. over everything: a dark green vignette and the leaf canopy with vines hanging from it */
 export function drawVenomFront(ctx: CanvasRenderingContext2D, v: LairView, time: number) {
   ctx.save();
-  const shape = v.vw / v.vh;
-  vignette(ctx, v.vw, v.vh, 0.62, Math.min(shape, 1) * 0.35, Math.max(shape, 1) * 0.75, '2,10,5', 0.6, '2,10,5');
+  const vg = ctx.createRadialGradient(v.vw / 2, v.vh * 0.62, Math.min(v.vw, v.vh) * 0.35, v.vw / 2, v.vh * 0.62, Math.max(v.vw, v.vh) * 0.75);
+  vg.addColorStop(0, 'rgba(2, 10, 5, 0)');
+  vg.addColorStop(1, 'rgba(2, 10, 5, 0.6)');
+  ctx.fillStyle = vg;
+  ctx.fillRect(0, 0, v.vw, v.vh);
 
   // the canopy: dark leaf fans along the top edge, rim-lit from the opening, and vines swaying from it
   const cy = Math.min(v.vh * 0.2, 150);
-  ctx.beginPath();
-  ctx.rect(0, 0, v.vw, cy + 40);
-  fillAlong(ctx, keptGradient(HOLLOW, 2, () => unitLine(ctx, [[0, 'rgba(3, 14, 6, 0.9)'], [0.7, 'rgba(3, 14, 6, 0.45)'], [1, 'rgba(3, 14, 6, 0)']])), 0, 0, 0, cy + 40);
+  const cg = ctx.createLinearGradient(0, 0, 0, cy + 40);
+  cg.addColorStop(0, 'rgba(3, 14, 6, 0.9)');
+  cg.addColorStop(0.7, 'rgba(3, 14, 6, 0.45)');
+  cg.addColorStop(1, 'rgba(3, 14, 6, 0)');
+  ctx.fillStyle = cg;
+  ctx.fillRect(0, 0, v.vw, cy + 40);
   for (let i = 0; i < 11; i++) {
     const lx = (i + rand(i + 1) * 0.6) * (v.vw / 10);
     const len = 40 + rand(i + 5) * 60;

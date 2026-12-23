@@ -12,7 +12,6 @@ import { buzz } from '../game/haptics.ts';
 import { stingDue } from '../audio/scenes.ts';
 import { shownFor, typeSchedule } from '../game/storyTyping.ts';
 import { directedScene, directScene } from '../game/storyDirect.ts';
-import { sceneSpace, type FreeScreen } from '../game/storyFaces.ts';
 import { Plaque } from './KitParts.tsx';
 import { type IconName } from './icons/index.tsx';
 import { TextGlyph } from './icons/TextGlyph.tsx';
@@ -216,29 +215,16 @@ export const StoryPlayer: React.FC<StoryPlayerProps> = ({ panels: script, onFini
   // bottom of it (measured, since its height follows the words); upright the words are under the picture, so just inside its bottom
   const boxRef = useRef<HTMLDivElement | null>(null);
   const feetRef = useRef(0.95);
-  /** what of the screen a face may be in (css px): over the words and their name tag, clear of the two buttons at the top (storyFaces.ts) */
-  const freeRef = useRef<FreeScreen | undefined>(undefined);
   useLayoutEffect(() => {
     const cv = canvasRef.current;
     const bx = boxRef.current;
-    if (!cv || !bx) {
+    if (!wide || !cv || !bx) {
       feetRef.current = wide ? 0.95 : uprightFeet(view);
-      freeRef.current = undefined;
       return;
     }
     const measure = () => {
       const c = cv.getBoundingClientRect();
       const top = bx.getBoundingClientRect().top;
-      const over = Math.min(top, bx.querySelector('.sp-name')?.getBoundingClientRect().top ?? top) - c.top;
-      freeRef.current = {
-        // (upright a picture is framed for the tallest box a page makes, so nobody moves when the box changes)
-        bottom: wide ? over : Math.min(over, view.h - UPRIGHT_WORDS),
-        buttons: [...(rootRef.current?.querySelectorAll('.sp-top > *') ?? [])].map((q) => q.getBoundingClientRect()).map((q) => ({ x0: q.left - c.left, x1: q.right - c.left, y0: q.top - c.top, y1: q.bottom - c.top })),
-      };
-      if (!wide) {
-        feetRef.current = uprightFeet(view);
-        return;
-      }
       feetRef.current = c.height > 0 ? Math.max(0.5, Math.min(0.95, (top - c.top) / c.height - 0.06)) : 0.95;
     };
     measure();
@@ -320,7 +306,7 @@ export const StoryPlayer: React.FC<StoryPlayerProps> = ({ panels: script, onFini
   // (the picture through the direction's camera, unless the scene moves its own)
   // (upright the picture is the whole screen: a little closer in, so the cast fills it rather than the canopy above them)
   // (one composition for every story picture: storyDirect.ts directedScene, which the in-stage story panel's card draws too)
-  const directed = useMemo(() => directedScene(panel.scene, dir, wide, panel.speaker), [panel, dir, wide]);
+  const directed = useMemo(() => directedScene(panel.scene, dir, wide), [panel, dir, wide]);
   const scene = hold && phase === 'reach' ? hold.reach : directed;
   const showPrompt = !!hold && phase !== 'reach' && (isEasy() || tries.current === 0);
 
@@ -338,11 +324,12 @@ export const StoryPlayer: React.FC<StoryPlayerProps> = ({ panels: script, onFini
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = 'high';
     // scene space: 540 tall; as wide as the screen needs
+    const sh = SCENE_H;
     // (upright the scene shows 720 units across, the narrowest a sideways screen already shows, and the room the tall screen has over
     // its 540 is `top`, painted by the plate's top or the backdrop)
-    const { w: sw, h: sh, top, k: css } = sceneSpace(cssW, cssH);
+    const sw = Math.max(720, Math.min(1500, sh * (cssW / cssH)));
     const sc = canvas.width / sw;
-    const free = (): FreeScreen | undefined => freeRef.current && { bottom: freeRef.current.bottom / css, buttons: freeRef.current.buttons.map((q) => ({ x0: q.x0 / css, x1: q.x1 / css, y0: q.y0 / css, y1: q.y1 / css })) };
+    const top = Math.max(0, canvas.height / sc - sh);
     // (a close shot the direction frames chest-up is not raised to keep feet above the words box: storyDirect.ts noLift)
     const chestUp = wide && !!dir.noLift;
     const lift = wide && !chestUp ? 0.09 : 0;
@@ -356,7 +343,7 @@ export const StoryPlayer: React.FC<StoryPlayerProps> = ({ panels: script, onFini
       // (while the player holds on, every roll of thunder shakes the picture a little, and the one that breaks shakes it hard)
       const sk = hold ? thunderShake(now - t0, breakAt.current ? now - breakAt.current : null) : { dx: 0, dy: 0, flash: 0 };
       ctx.setTransform(sc, 0, 0, sc, sk.dx * sc, (top + sk.dy) * sc);
-      drawStoryScene(ctx, scene, (now - t0) / 1000, sw, sh, lift, chestUp ? 1.5 : feetRef.current, top, feetRef.current, free());
+      drawStoryScene(ctx, scene, (now - t0) / 1000, sw, sh, lift, chestUp ? 1.5 : feetRef.current, top, feetRef.current);
       if (sk.flash > 0) {
         ctx.fillStyle = `rgba(235,240,255,${sk.flash})`;
         ctx.fillRect(-20, -top - 20, sw + 40, sh + top + 40);

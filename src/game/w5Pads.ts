@@ -17,7 +17,6 @@ import { PHYS, SWING, TIMED } from './physics.ts';
 import type { HumCue } from './humMusic.ts';
 import type { LessonPlace } from './dotGuide.ts';
 import type { Platform, PlayerState as Player, Vine } from './types.ts';
-import { inSight, onHisLevel } from './w5Sight.ts';
 
 // ───────────────────────────── the leaf pads ─────────────────────────────
 
@@ -681,7 +680,7 @@ export class W5Pads {
     this.silk.forEach((r, i) => {
       const s = this.silkSt[i], v = this.vines[i];
       const mine = !!p.isVineSwinging && p.swingVineId === v.id;
-      if (r.id === undefined && inSight(p, r.x, r.bottom, 520, true)) h.tip('tip:' + this.words.silkline, this.words.silkline, 4, undefined, { x0: r.x, x1: r.x, y: r.bottom });
+      if (r.id === undefined && Math.abs(r.x - p.x) < 520 && r.x > p.x - 40 && Math.abs(r.bottom - p.y) < 300) h.tip('tip:' + this.words.silkline, this.words.silkline, 4, undefined, { x0: r.x, x1: r.x, y: r.bottom });
       const was = silkStretch(s, !!h.easy);
       if (mine) {
         if (s.phase !== 'held') {
@@ -714,7 +713,7 @@ export class W5Pads {
         s.rang[k] = 0;
         if (dx < 900) this.note(h.t, 'band', g.pads[k].n);
       }
-      if (!g.ring && dx < 520 && (a.x - p.x) * g.dir > -40 && onHisLevel(p.y, g.from.y)) h.tip('tip:' + this.words.pads, this.words.pads, 4, undefined, { x0: Math.min(a.x, z.x), x1: Math.max(a.x, z.x), y: a.y });
+      if (!g.ring && dx < 520 && (a.x - p.x) * g.dir > -40) h.tip('tip:' + this.words.pads, this.words.pads, 4, undefined, { x0: Math.min(a.x, z.x), x1: Math.max(a.x, z.x), y: a.y });
       if (r.played && dx < 420 && s.trod < 0 && down) { s.heard = true; h.moment?.(`pads:${g.id}:heard`); }
       // (he plays it himself: a leaf plucks its note again as he lands on it; across, the web hums the tune back, quick)
       if (s.sang >= 0 && (s.sang += dt) > 3) s.sang = -1;

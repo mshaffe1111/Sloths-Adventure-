@@ -1,8 +1,0 @@
-const R=process.cwd(); await import(R+'/src/game/headlessDom.ts');
-const { setDifficulty }=await import(R+'/src/game/difficulty.ts'); const { CAST_BOTS }=await import(R+'/tools/inspect/castBots.ts'); const { firstTimer }=await import(R+'/tools/inspect/firsttimer.ts'); const { StruggleWatch }=await import(R+'/src/game/dotGuideWatch.ts');
-const { emptyGuideView }=await import(R+'/src/game/dotGuideView.ts');
-const [id,who,seeds]=process.argv.slice(2), [bot,set]=who.split(':') as any; const [a,b]=seeds.split('-').map(Number);
-for (let seed=a; seed<=b; seed++) { setDifficulty(set); const O=new StruggleWatch(), N=new StruggleWatch(), M=new StruggleWatch(), v=emptyGuideView(); let lives=-1, rs=false, t=0, flags=0, turned=0; const o:string[]=[], n:string[]=[], m2:string[]=[]; let lost=false;
- try { const r=firstTimer(id,seed,(CAST_BOTS as any)[bot][set],{ cap:1200, dotSetting:true, onFrame:(sim:any)=>{ t++; sim.e.guideView(v); lost=!!v.lostWatch; if(lives<0) lives=v.lives; if(rs){ O.restart(v.px,v.py); N.restart(v.px,v.py); M.restart(v.px,v.py); rs=false; } if(v.boss) return; if(v.lives<lives) rs=true; lives=v.lives; flags=Math.max(flags,v.flags);
-   if (v.kit.length) return; const at=`${(t/30).toFixed(0)}s@${Math.round(v.px)},${Math.round(v.py)}`; if(O.step(1000/30,v.px,v.py)) o.push(at); if(N.step(1000/30,v.px,v.py,v.flags)) n.push(at); if(M.step(1000/30,v.px,v.py,v.flags,v.swinging)) m2.push(at); }});
-  console.log(JSON.stringify({ id, who, seed, end:r.end, flags, lost, old:o, neu:n, n2:m2, more:n.length>o.length||m2.length>o.length })); } catch(e:any) { console.log(JSON.stringify({ id, who, seed, err:e.message.slice(0,160) })); } }

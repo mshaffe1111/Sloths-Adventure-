@@ -13,7 +13,6 @@ import { bossMotion } from './bossMotion.ts';
 import { guardianFrame } from './storyGuard.ts';
 import { withHurtFlash } from './hurtFlash.ts';
 import { drawSheet } from './sheetBake.ts';
-import { glowOf } from './lairKit.ts';
 
 export interface BossFrameRect {
   x: number;
@@ -144,6 +143,10 @@ export function createPaintedBoss(spec: PaintedBossSpec): PaintedBoss {
       ctx.translate(b.x + mo.dx * dir, feetY + mo.dy);
       ctx.rotate(-mo.rot * dir);
       ctx.scale(dir * mo.sx, mo.sy);
+      if (spec.glow) {
+        ctx.shadowColor = spec.glow;
+        ctx.shadowBlur = 9;
+      }
       const k = spec.k * (def.scale ?? 1);
       const turn = spec.spin?.(pc, name) ?? 0;
       if (turn) {
@@ -153,8 +156,6 @@ export function createPaintedBoss(spec: PaintedBossSpec): PaintedBoss {
         ctx.rotate(turn);
         ctx.translate(-cx, -cy);
       }
-      // (the rim of light: its glow made once a frame of his sheet, never a shadowBlur on the screen; PERFORMANCE-RULES §2.2)
-      if (spec.glow) glowOf(ctx, `${spec.param}|${name}|${k}`, { x: -f.ax * k, y: -f.ay * k, w: f.w * k, h: f.h * k }, spec.glow, 9, (c) => c.drawImage(atlas!, f.x, f.y, f.w, f.h, -f.ax * k, -f.ay * k, f.w * k, f.h * k));
       // (a hit: the shared white flash, hurtFlash.ts, AN-6)
       withHurtFlash(ctx, b.hitFlashTimer > 0, -f.ax * k, -f.ay * k, f.w * k, f.h * k, (c) => c.drawImage(atlas!, f.x, f.y, f.w, f.h, -f.ax * k, -f.ay * k, f.w * k, f.h * k));
       ctx.restore();

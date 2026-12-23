@@ -195,13 +195,6 @@ export const isThingTip = (id: string): boolean => W5_THING_TIPS.has(id);
  * comes from those words (a warning, the locked exit, a tip and the move that closes it), and what is said is Matt's approved line for
  * it. Null: a cut line, not said. (Here, not in the component, so the tests queue exactly what the game does.)
  */
-/** the keys a line of the engine's may have been queued under, for taking it down by its words ("its moment has passed"): its row's in the
- *  switchboard, or, laid with its speaker (GuideOpts.who), its own words (5-6's flower line, once it had a row, was never found again) */
-export function passedKeys(text: string, stageId: string, dot: boolean): ReadonlySet<string> {
-  const l = engineGuideLine(text, stageId, { dot });
-  return new Set([`engine:${text}`, ...(l ? [l.key] : [])]);
-}
-
 /** how long a stage's own teach line (StageHint.teach) may wait for a clear moment: it is the lesson for its beat, never old news */
 export const TEACH_WAIT_MS = 60000;
 export function engineGuideLine(text: string, stageId: string, o: { boss?: boolean; flight?: boolean; dot?: boolean; ms?: number; teach?: boolean; lock?: boolean; who?: SayWho; warn?: boolean; laid?: boolean; pastX?: number; lost?: { key: string; at?: { x: number; y: number } }; thing?: string; gustLane?: number } = {}): GuideLine | null {

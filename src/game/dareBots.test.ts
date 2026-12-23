@@ -9,7 +9,6 @@ import assert from 'node:assert/strict';
 import { DIRECT_LEVELS } from './direct/registry.ts';
 import { BASKET_TOY, BREATH_TOY, DARE_TOY, DARE_TOYS, STEAM_TOY } from './direct/dareHarness.ts';
 import type { DirectLayout } from './direct/lay.ts';
-import { steamPeriod } from './w5Dare.ts';
 import { withFixtureConfig, type RealPlay } from './realPlay.ts';
 import { RealReach } from './realReach.ts';
 import { setDifficulty } from './difficulty.ts';
@@ -63,22 +62,6 @@ test('in a wide hollow shut by a wall every tier makes for the pot and rides out
   for (const [b, s] of tiers) for (const seed of [1, 2]) {
     const r = go(STEAM_TOY, b, s, seed, 200, deepPot);
     assert.ok(r.pass, `${b} ${s} ${seed}: ${JSON.stringify(r)}`);
-  }
-});
-
-test('he who jumps a blink before the lid blows waits in the air for the pour and rides it out: he never steers off a pot that has not yet lifted him (DIRECT-55: 30 s lost at one pot)', () => {
-  // (a human eye counts a pot a little early or late, timingEye.ts. Here: the moment he leaves the bark by the pot, its lid has a tenth of a second yet to rattle)
-  for (const [b, s] of tiers) for (const seed of [1, 2]) {
-    let up = false, back = 0, early = 0;
-    const r = go(STEAM_TOY, b, s, seed, 200, deepPot, (q) => {
-      if (q.p.x < 1100) return;
-      const d = dareOf(q)!, pot = d.laid.steams[0], c = pot.breath!;
-      if (q.p.grounded) { if (up && q.p.y > 1290) back++; up = false; return; }
-      if (up) return;
-      up = true;
-      if (!early++) d.steams[0] = { ...d.steams[0], t: c.rest + c.rattle - 0.1 - c.offset + steamPeriod(pot) };
-    });
-    assert.ok(early > 0 && r.pass && back === 0, `${b} ${s} ${seed}: back down on the bark ${back} times, ${JSON.stringify(r)}`);
   }
 });
 

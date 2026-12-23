@@ -9,12 +9,7 @@
  */
 import type { Platform, TreeStructure, Vine } from './types.ts';
 import { glyph, golemAwake, runeRgb } from './lairGolem.ts';
-import { fillAlong, keptGradient } from './artKit.ts';
-import { rand, stamp, unitLine } from './lairKit.ts';
-
-/** the hall's kept gradients: the rubble and the blocks, laid wherever they stand; and the floor's slabs', by slab */
-const STONE = {};
-const SLABS = {};
+import { rand, stamp } from './lairKit.ts';
 
 interface Cam {
   x: number;
@@ -34,9 +29,12 @@ function drawFlags(ctx: CanvasRenderingContext2D, p: Platform, cam: Cam, time: n
   const k = golemAwake();
 
   // dark rubble and earth under the slabs
-  ctx.beginPath();
-  ctx.rect(x0, top + 26, x1 - x0, bottom - top);
-  fillAlong(ctx, keptGradient(STONE, 0, () => unitLine(ctx, [[0, '#1a232c'], [0.35, '#0f161d'], [1, '#05080b']])), 0, top, 0, bottom);
+  const under = ctx.createLinearGradient(0, top, 0, bottom);
+  under.addColorStop(0, '#1a232c');
+  under.addColorStop(0.35, '#0f161d');
+  under.addColorStop(1, '#05080b');
+  ctx.fillStyle = under;
+  ctx.fillRect(x0, top + 26, x1 - x0, bottom - top);
   // buried courses of block, fading into the dark
   ctx.strokeStyle = 'rgba(80, 110, 130, 0.12)';
   ctx.lineWidth = 1.6;
@@ -63,16 +61,11 @@ function drawFlags(ctx: CanvasRenderingContext2D, p: Platform, cam: Cam, time: n
     const bw = Math.min(x + slabW - 3, x1) - bx;
     if (bw <= 0) continue;
     const tone = rand(sd + 3);
-    // (the slab's own shade: made once, kept by the slab's number)
-    ctx.fillStyle = keptGradient(SLABS, sd, () => {
-      const g = ctx.createLinearGradient(0, 0, 0, slabH);
-      g.addColorStop(0, `rgb(${74 + tone * 16}, ${92 + tone * 16}, ${106 + tone * 14})`);
-      g.addColorStop(1, `rgb(${38 + tone * 10}, ${50 + tone * 10}, ${60 + tone * 10})`);
-      return g;
-    });
-    ctx.translate(0, top);
-    ctx.fillRect(bx, 0, bw, slabH);
-    ctx.translate(0, -top);
+    const g = ctx.createLinearGradient(0, top, 0, top + slabH);
+    g.addColorStop(0, `rgb(${74 + tone * 16}, ${92 + tone * 16}, ${106 + tone * 14})`);
+    g.addColorStop(1, `rgb(${38 + tone * 10}, ${50 + tone * 10}, ${60 + tone * 10})`);
+    ctx.fillStyle = g;
+    ctx.fillRect(bx, top, bw, slabH);
     // a crack, and a patch of moss along the top
     ctx.strokeStyle = 'rgba(0, 4, 8, 0.55)';
     ctx.lineWidth = 1.4;
@@ -143,6 +136,10 @@ function drawBlock(ctx: CanvasRenderingContext2D, p: Platform, time: number) {
   const sd = p.id * 13;
 
   // a block of carved stone, chipped at the bottom corners, with a broken lower edge
+  const g = ctx.createLinearGradient(0, top, 0, bot);
+  g.addColorStop(0, '#6a8294');
+  g.addColorStop(1, '#303f4b');
+  ctx.fillStyle = g;
   ctx.strokeStyle = '#05080c';
   ctx.lineWidth = 2.4;
   ctx.beginPath();
@@ -155,7 +152,7 @@ function drawBlock(ctx: CanvasRenderingContext2D, p: Platform, time: number) {
   ctx.lineTo(x0 + 10, bot - 2);
   ctx.lineTo(x0, bot - 10);
   ctx.closePath();
-  fillAlong(ctx, keptGradient(STONE, 1, () => unitLine(ctx, [[0, '#6a8294'], [1, '#303f4b']])), 0, top, 0, bot);
+  ctx.fill();
   ctx.stroke();
   // a rune band down the face
   ctx.strokeStyle = `rgba(${runeRgb(k)}, ${0.6 + 0.3 * k})`;
@@ -199,11 +196,15 @@ function drawRuneSlab(ctx: CanvasRenderingContext2D, p: Platform, time: number) 
   const bot = p.y + Math.max(p.height, 22);
   const cx = p.x + p.width / 2;
   stamp(ctx, runeRgb(k), cx, bot + 8, p.width * 1.5, 70, 0.55 + 0.15 * Math.sin(time * 3 + p.id));
+  const g = ctx.createLinearGradient(0, top, 0, bot);
+  g.addColorStop(0, '#7e98ab');
+  g.addColorStop(1, '#3c4f5d');
+  ctx.fillStyle = g;
   ctx.strokeStyle = '#05080c';
   ctx.lineWidth = 2.4;
   ctx.beginPath();
   ctx.roundRect(p.x, top, p.width, bot - top, 4);
-  fillAlong(ctx, keptGradient(STONE, 2, () => unitLine(ctx, [[0, '#7e98ab'], [1, '#3c4f5d']])), 0, top, 0, bot);
+  ctx.fill();
   ctx.stroke();
   // glowing rune rim
   ctx.strokeStyle = `rgba(${runeRgb(k)}, ${0.8 + 0.2 * Math.sin(time * 4 + p.id)})`;
@@ -235,13 +236,11 @@ function drawColumn(ctx: CanvasRenderingContext2D, t: TreeStructure, cam: Cam, t
   const bottom = t.groundY + 4;
   const half = 38;
   ctx.save();
-  ctx.fillStyle = keptGradient(t, 0, () => {
-    const g = ctx.createLinearGradient(t.x - half, 0, t.x + half, 0);
-    g.addColorStop(0, '#111b24');
-    g.addColorStop(0.45, '#5a7183');
-    g.addColorStop(1, '#16212b');
-    return g;
-  });
+  const g = ctx.createLinearGradient(t.x - half, 0, t.x + half, 0);
+  g.addColorStop(0, '#111b24');
+  g.addColorStop(0.45, '#5a7183');
+  g.addColorStop(1, '#16212b');
+  ctx.fillStyle = g;
   ctx.fillRect(t.x - half, top, half * 2, bottom - top);
   ctx.strokeStyle = '#05080c';
   ctx.lineWidth = 2.6;
