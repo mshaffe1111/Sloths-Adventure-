@@ -53,6 +53,19 @@ test('the stair: in by the doorway, whose wall stops his head too, up round ever
     walk(x1 + 200); assert.equal(r.p.y, top);
   }
 });
+test('a standing wall, 26 wide and 198 to 400 tall, a doorway under it: solid from both sides, on foot, running and hopping at it, and he stands on its top; both settings', () => {
+  for (const set of ['normal', 'easy'] as const) for (const tall of [198, 240, 400]) {
+    const L = beamLayout(), W = { x0: 1000, x1: 1026, y: S.floor - 132 - tall, thick: tall }, side = S.floor - 132 - 60;
+    // (a ledge on both sides of it, up beside it, and a step over them from which he gets on its top)
+    L.beats[0].beams = [W]; L.beats[0].petals = undefined; L.beats[0].floors = [L.beats[0].floors![0], { x0: 700, x1: W.x0, y: side, style: 'moss_stone', thin: 14 }, { x0: W.x1, x1: 1300, y: side, style: 'moss_stone', thin: 14 }, { x0: 1040, x1: 1140, y: W.y - 40, style: 'moss_stone', thin: 14 }, { x0: 1340, x1: L.width, y: S.floor - 495, style: 'moss_stone', thin: 14 }];
+    const r = chairToy(CEILING_TOY, () => L, set); r.safe = true;
+    for (const d of [1, -1]) for (const hop of [-1, 4, 10, 16]) {
+      const face = d > 0 ? W.x0 - CEIL.half : W.x1 + CEIL.half; r.stand(face - d * 130, side); wait(r, 4);
+      for (let f = 0; f < 70; f++) { r.frame({ right: d > 0, left: d < 0, press: f === hop || (hop > 0 && f === hop + 9), jump: true }); assert.ok(inWood(r.p, [W]) < 0.6 && ((r.p.x - face) * d < 1 || r.p.y <= W.y + 0.6), `${set} ${tall}, from ${d > 0 ? 'the left' : 'the right'}, hop ${hop}: through it at ${Math.round(r.p.x - W.x0)}, ${Math.round(r.p.y - W.y)}`); if (r.p.y <= W.y + 0.6) break; }
+    }
+    r.stand(1060, W.y - 40); wait(r, 4); const w = new Hop({ x: W.x0 + 13, y: W.y }, 0); for (let f = 0; f < 90 && !(r.p.grounded && Math.abs(r.p.y - W.y) < 0.6); f++) r.frame(w.pad(r.p)); assert.ok(r.p.grounded && Math.abs(r.p.y - W.y) < 0.6, `on its top (${Math.round(r.p.x - W.x0)}, ${Math.round(r.p.y - W.y)})`);
+  }
+});
 test('two end to end are one: no head comes up between them; and what cannot be is refused in words', () => {
   const two = beamLayout(1, 330), b = two.beats[0].beams![0], mid = Math.round((b.x0 + b.x1) / 2); two.beats[0].beams!.splice(0, 1, { ...b, x1: mid }, { ...b, x0: mid });
   const r = chairToy(CEILING_TOY, () => two, 'normal'); r.safe = true;
@@ -60,6 +73,6 @@ test('two end to end are one: no head comes up between them; and what cannot be 
   const ok: BeamRow = { x0: 100, x1: 500, y: 800 }, floor = [{ x0: 0, x1: 900, y: 1000 }];
   assert.deepEqual(beamFaults(ok, floor), []); assert.equal(thickOf(ok), BEAM.thick);
   assert.match(beamFaults({ ...ok, y: 890 }, floor).join(), /86 px of room.*100 at the least/); assert.match(beamFaults({ ...ok, x1: 110 }, floor).join(), /10 wide/); assert.match(beamFaults({ ...ok, thick: 8 }, floor).join(), /8 thick/);
-  assert.match(beamFaults(ok, [...floor, { x0: 200, x1: 260, y: 812 }]).join(), /another floor lies in it/); assert.deepEqual(beamFaults(ok, [...floor, { x0: 40, x1: 100, y: 812 }]), [], 'a foothold beside its end');
+  assert.match(beamFaults(ok, [...floor, { x0: 200, x1: 260, y: 812 }]).join(), /another floor lies in it/); assert.deepEqual(beamFaults(ok, [...floor, { x0: 40, x1: 100, y: 812 }]), [], 'a foothold beside its end'); assert.deepEqual(beamFaults(ok, [...floor, { x0: 400, x1: 700, y: 800 }]), [], 'a floor that runs over it, at its own height');
   assert.throws(() => { const l = beamLayout(); l.beats[0].floors!.push({ x0: S.x + 200, x1: S.x + 260, y: S.floor - 60, style: 'moss_stone', thin: 14 }); layDirect(threadFixtureLevel(CEILING_TOY), l, 'normal'); }, /px of room between it and the floor/);
 });

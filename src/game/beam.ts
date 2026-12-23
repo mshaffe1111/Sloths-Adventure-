@@ -23,7 +23,8 @@ export function beamFaults(r: BeamRow, tops: ReadonlyArray<{ x0: number; x1: num
   if (!(thick >= BEAM.thin && thick <= BEAM.deep)) bad.push(`${at}: ${thick} thick: ${BEAM.thin} to ${BEAM.deep}`);
   for (const q of tops) if (q.x0 < r.x1 - 1 && q.x1 > r.x0 + 1) {
     if (q.y > foot && q.y - foot < BEAM.room) bad.push(`${at}: ${Math.round(q.y - foot)} px of room between it and the floor at y ${q.y} (x ${q.x0} to ${q.x1}): his head is at it before he hops (${BEAM.room} at the least)`);
-    else if (q.y >= r.y - 1 && q.y <= foot) bad.push(`${at}: another floor lies in it, at y ${q.y} (x ${q.x0} to ${q.x1}): he could get up on it from under the beam`);
+    // (one at the very same height may run over it: from under it the beam holds him all the same)
+    else if (q.y > r.y + 0.5 && q.y <= foot) bad.push(`${at}: another floor lies in it, at y ${q.y} (x ${q.x0} to ${q.x1}): he could get up on it from under the beam`);
   }
   return bad;
 }

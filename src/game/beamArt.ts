@@ -1,6 +1,6 @@
 /** beamArt — the look of a plain beam that stops his head (beam.ts, ENG-W6LIGHTS): a NAMED STAND-IN, gray: one heavy old timber, its grain, its cut ends, and its underside going back over his head. As deep as a wall, it is a wall's stones */
 import { thickOf, type BeamRow } from './beam.ts';
-const G = { top: '#a09a92', front: '#6d6862', grain: '#57524d', under: '#46423e', end: '#b9b2a8', ring: '#7c766f', edge: '#2b2826', stone: '#5e5e68', joint: '#2c2c33', cap: '#8d8d96' } as const;
+const G = { top: '#a09a92', front: '#6d6862', grain: '#57524d', under: '#46423e', end: '#b9b2a8', ring: '#7c766f', edge: '#2b2826', stone: '#5f5c52', stone2: '#68645a', stone3: '#57544b', lit: '#85806f', shade: 'rgba(30, 28, 24, 0.28)', joint: '#24221e', cap: '#b3ac98' } as const;
 /** deeper than this it is no timber */
 const TIMBER = 40, DEEP = 12;
 export function drawBeam(ctx: CanvasRenderingContext2D, r: BeamRow) {
@@ -8,8 +8,17 @@ export function drawBeam(ctx: CanvasRenderingContext2D, r: BeamRow) {
   ctx.fillStyle = G.under; ctx.beginPath(); ctx.moveTo(x0, y + T); ctx.lineTo(x1, y + T); ctx.lineTo(x1 - 5, y + T + DEEP); ctx.lineTo(x0 + 5, y + T + DEEP); ctx.closePath(); ctx.fill();
   ctx.fillStyle = wall ? G.stone : G.front; ctx.fillRect(x0, y, w, T);
   if (wall) {
-    ctx.strokeStyle = G.joint; ctx.lineWidth = 2.5; ctx.beginPath(); for (let k = y + T; k > y + 8; k -= 44) { ctx.moveTo(x0, k); ctx.lineTo(x1, k); } ctx.stroke();
-    ctx.fillStyle = G.cap; ctx.fillRect(x0, y, w, 6); return;
+    // (old square stones one on the other, no two quite alike, each a little out of line, light on their upper edge)
+    let i = 0;
+    for (let k = y + T; k > y; i++) {
+      const h = Math.min(k - y, 38 + ((i * 37) % 17)), out = ((i * 5) % 4) - 1.5, a = x0 + Math.min(0, out), wide = w + Math.abs(out);
+      ctx.fillStyle = [G.stone, G.stone2, G.stone3][(i * 2) % 3]; ctx.fillRect(a, k - h, wide, h);
+      ctx.fillStyle = G.lit; ctx.fillRect(a + 2, k - h + 2, wide - 4, 3); ctx.fillStyle = G.shade; ctx.fillRect(a + wide - 6, k - h + 5, 5, h - 6);
+      ctx.strokeStyle = G.joint; ctx.lineWidth = 2.5; ctx.strokeRect(a, k - h, wide, h);
+      if (i % 3 === 1) { ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(a + 7, k - h + 3); ctx.lineTo(a + 11, k - h + 13); ctx.lineTo(a + 8, k - h + 22); ctx.stroke(); }
+      k -= h;
+    }
+    ctx.fillStyle = G.cap; ctx.fillRect(x0 - 1, y, w + 2, 6); return;
   }
   // (its grain, long and a little crooked; a few of the lines stop at a knot)
   ctx.strokeStyle = G.grain; ctx.lineWidth = 1.8; ctx.beginPath();
