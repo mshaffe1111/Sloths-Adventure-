@@ -97,7 +97,7 @@ export function build69(s: Setting): { layout: DirectLayout; marks: Marks69 } {
   // 3 LIGHT TO LIGHT: three vines, each foot lower. Somebody; nobody, only the water and his own shadow; somebody very large
   beat('3 light to light');
   { const [a, , e] = ground([170, 200], [150, 226], [76, 66]); flag(a[0] + 80, 200); open();
-    const v1 = e[1] - 38, v2 = v1 + gap(330), v3 = v2 + gap(300);
+    const v1 = e[1] - 38, v2 = v1 + gap(375), v3 = v2 + gap(355);
     leaf('light1', v1, 292, w!.x0, v2 + 20, 'light'); leaf('nobody', v2, 238, v2 - 60, v3 + 40, 'light'); leaf('light3', v3, 190, v3 - 60, v3 + 330, 'light');
     petal((v1 + v2) / 2, 190, 60); petal((v2 + v3) / 2, 150, 60);
     x = w!.x0 + 60; const o = root(60, 150, 24, true); sits('heron', o[0] + 75, 24);
@@ -107,7 +107,7 @@ export function build69(s: Setting): { layout: DirectLayout; marks: Marks69 } {
   // 4 A VINE ONLY A GLIDE REACHES; and the heron, who has a head for heights
   beat('4 the long glide');
   { const [a, , d] = ground([180, 66], [150, 150], [300, 240], [76, 66]); flag(a[0] + 70, 66); petal(d[0] + 90, 240); petal(d[0] + 210, 240); open();
-    const v1 = x - 38, v2 = v1 + gap(430);
+    const v1 = x - 38, v2 = v1 + gap(452);
     leaf('high', v1, 332, w!.x0, v1 + 330, 'light'); leaf('far', v2, 246, v2 - 110, v2 + 390, 'light'); petal(v1 + 210, 250, 60);
     x = v2 + 40; const r = root(100, 170, 24, true); sits('turtle', r[0] + 60, 24, true);
     const h = r[1] + 90; b.neighbours!.push({ who: 'heron', x: h, face: 'left' }); marks.heron.x = h; x = h + 40 + gap(52); shut(0); }
@@ -121,61 +121,61 @@ export function build69(s: Setting): { layout: DirectLayout; marks: Marks69 } {
     const t0 = i[1], tx = t0 + gap(110) + 54, kx = t0 + gap(110) + 108 + gap(96) + 50;
     b.neighbours!.push({ who: 'turtle', x: tx, hold: 2.8 }, { who: 'calf', x: kx, hold: 2.6 });
     x = kx + 50; leaf('backs', t0 - 50, 114, t0 - 40, x + gap(112), 'heavy', { fresh: true, last: x + gap(112) }); shut(112); }
-  { const [a, c, d] = ground([170, 66], [140, 120], [130, 84]); flag(a[0] + 90, 66); petal(c[0] + 70, 120); petal(d[0] + 60, 84); }
+  { const [a, c, d] = ground([170, 66], [140, 120], [130, 84]); flag(a[0] + 136, 66); petal(c[0] + 70, 120); petal(d[0] + 60, 84); }
 
   // 6 NO LEAF AT ALL: the shy one goes first, as she did
   beat('6 no leaf at all');
   { const [a] = ground([200, 66]); b.says!.push({ x: a[0] + 40, text: LINES_69.first, story: 'Flicker', passX: a[0] + 900 }); open();
-    const rs = [root(96, 190, 40), root(130, 140, 62), root(118, 160, 30), root(144, 130, 58), root(104, 180, 24)];
+    const rs = [root(96, 150, 16), root(160, 120, 70), root(118, 140, 16), root(160, 120, 70), root(110, 150, 16), root(160, 120, 70)];
     const mid = (r: [number, number]) => (r[0] + r[1]) / 2, at = (r: [number, number], q: [number, number]) => (r[1] + q[0]) / 2;
-    b.rings!.push({ at: [at(rs[1], rs[2]), at(rs[3], rs[4])], up: 'spear', turn: 1.6 });
-    shut(120, { lights: rs.map((r, i) => ({ x: mid(r), r: 170, id: `g${i}`, from: 'none' as const })) });
+    b.rings!.push({ at: [at(rs[0], rs[1]), at(rs[2], rs[3])], up: 'spear', turn: 1.7 });
+    shut(120, { lights: rs.map((r, i) => ({ x: mid(r), r: 100, id: `g${i}`, from: 'none' as const })) });
     b.fireflies = { guides: [{ x0: a[1] - 120, stops: [...rs.map((r, i) => ({ x: mid(r), y: Y(150), light: `g${i}` })), { x: x + 70, y: Y(190) }] }] }; }
-  { const [a, c] = ground([190, 66], [150, 140]); flag(a[0] + 100, 66); petal(c[0] + 80, 140); }
+  { const [a, c] = ground([190, 66], [150, 140]); flag(a[0] + 50, 66); petal(c[0] + 80, 140); }
 
   // 6b OLD FRIENDS: he hears it creak, and this time he knows what is under it. Then somebody's wall
   beat('6b old friends');
   { ground([130, 170], [150, 236]); const d0 = x; b.floors!.push({ x0: d0, x1: d0 + 330, y: Y(236), thin: 24, crumble: true, planks: true } satisfies Floor); for (const d of [80, 180, 280]) petal(d0 + d, 236);
     ground([60, 66]); open('clear'); swim(d0 + 230, d0 + 640, 6, 120); x += 640; root(0, 150, 24, true); shut(110); }
-  { const [m] = ground([520, 66]); b.digs = [{ id: 'crab', kind: 'wall', x0: m[0] + 230, x1: m[0] + 330, top: Y(66) - 236, floor: Y(66), holds: 'crab' }]; const [, c] = ground([140, 66], [160, 108]); flag(m[1] + 60, 66); petal(c[0] + 80, 108); }
+  { const [m] = ground([520, 66]); petal(m[0] + 90, 66); petal(m[0] + 160, 66); b.digs = [{ id: 'crab', kind: 'wall', x0: m[0] + 230, x1: m[0] + 330, top: Y(66) - 236, floor: Y(66), holds: 'crab' }]; const [, c] = ground([140, 66], [160, 108]); flag(m[1] + 60, 66); petal(c[0] + 80, 108); }
 
   // 7 THE BRIGHTEST SHAFT: the rest
   beat('7 the brightest shaft');
-  { const [a] = ground([240, 66]); open(); const r = root(210, 170, 24, true); leaf('bright', a[1] - 80, 158, a[1] - 20, r[1] + 260, 'light'); sits('heron', r[0] + 90, 24, true); swim(a[1] + 60, r[1] + 170, 9, 170); shut(200);
+  { const [a] = ground([240, 66]); petal(a[0] + 60, 66); open(); const r = root(210, 170, 24, true); leaf('bright', a[1] - 80, 158, a[1] - 20, r[1] + 260, 'light'); sits('heron', r[0] + 90, 24, true); swim(a[1] + 60, r[1] + 170, 9, 170); shut(200);
     b.says!.push({ x: a[1] - 60, text: LINES_69.shaft, story: 'Flicker', on: 'roof:open:bright', passX: x + 200 }); }
   { const [a, c] = ground([190, 66], [110, 98]); flag(a[0] + 90, 66); petal(c[0] + 50, 98); }
 
   // 7b UNDER THE TREE: a heavy leaf, and the only way is beneath; nobody comes yet
   beat('7b under the tree');
-  { ground([150, 130], [76, 66]); open(); const v = x - 38, c0 = x + 60, c1 = c0 + 520;
-    leaf('tree', v, 236, x, c0 + 330, 'heavy', { last: x + 40 }); b.clawRoots!.push({ x0: c0, x1: c1, y: Y(172), roll: true, catch: true, trunk: { x0: c0 + 150, x1: c0 + 340 } }); petal(c0 + 245, 172 - 124, 46);
-    x = c1; root(40, 150, 40, true); shut(110); }
-  { const [a, c] = ground([190, 66], [120, 100]); flag(a[0] + 90, 66); petal(c[0] + 60, 100); }
+  { { const [a] = ground([150, 130], [76, 66]); petal(a[0] + 75, 130); } open(); const v = x - 38, c0 = x + 60, c1 = c0 + 520;
+    leaf('tree', v, 236, x, c0 + 330, 'heavy', { last: x + 40 }); b.clawRoots!.push({ x0: c0, x1: c1, y: Y(172), roll: true, catch: true, trunk: { x0: c0 + 150, x1: c0 + 340 } }); petal(c0 + 70, 172 - 124, 46);
+    x = c1; root(40, 150, 14, true); shut(160); }
+  { const [a, c] = ground([190, 70], [120, 100]); flag(a[0] + 90, 70); petal(c[0] + 60, 100); }
 
   // 8 THE CRUX. Nothing shuts while he hangs: he looks, he sees which one it is, and goes
   beat('8 the crux');
-  { const [, c] = ground([190, 104], [150, 66]); marks.crux.flag = c[0] + 50; flag(marks.crux.flag, 66); open(); marks.crux.x0 = x;
+  { const [a, c] = ground([190, 104], [150, 66]); petal(a[0] + 60, 104); petal(a[0] + 130, 104); marks.crux.flag = c[0] + 90; flag(marks.crux.flag, 66); open(); marks.crux.x0 = x;
     // SWIM: deep and clear, and too wide to fly
     x += 740; shut(0); const [r1] = ground([170, 24]); leaf('swim', c[1] - 38, 158, c[1], r1[0] + 20, 'heavy', { last: r1[0] - 60, shuts: 3 }); open(); // (a bank to the bed, as in 5: under a root he swam past the next vine)
     // RUN ACROSS: four backs in a row, and the light lies on the first only (over a whole gap he swam it). His leaf carries him to the second; from there
     // it is hop, hop, hop, each going down under him, and the spear comes up in the last two gaps, turn about
     const t0 = r1[1], g = gap(112), wide = { turtle: 108, manatee: 156, calf: 100 } as const, mids: number[] = []; let e = t0;
     for (const who of ['turtle', 'turtle', 'manatee', 'calf'] as const) { const a = e + g + (mids.length ? 0 : 18); mids.push((e + a) / 2); b.neighbours!.push({ who, x: a + wide[who] / 2, hold: 2.2 }); e = a + wide[who]; }
-    mids.push(e + g / 2);
+    const far = gap(146); mids.push(e + far / 2);
     b.rings!.push({ at: [mids[3], mids[4]], up: 'spear', turn: 1.4 });
-    leaf('run', t0 - 45, 116, t0 - 30, t0 + g + 172, 'heavy', { fresh: true, last: t0 + 10, shuts: 2.6 }); x = e; shut(112); }
-  { const [a] = ground([170, 66], [170, 136], [56, 66]); flag(a[0] + 146, 66); open(); const w0 = x;
+    leaf('run', t0 - 45, 116, t0 - 30, t0 + g + 172, 'heavy', { fresh: true, last: t0 + 10, shuts: 2.6 }); x = e; shut(146); }
+  { const [a] = ground([170, 66], [170, 136], [56, 66]); flag(a[0] + 60, 66); petal(a[0] + 130, 66); open(); const w0 = x;
     // HANG STILL: under the tree, and the light goes, and somebody comes. An inch short
-    const c0 = x + 40, c1 = c0 + 480; leaf('still', x - 28, 226, x, c0 + 330, 'heavy', { last: x + 30, shuts: 2.6 }); b.clawRoots!.push({ x0: c0, x1: c1, y: Y(172), roll: true, catch: true, trunk: { x0: c0 + 150, x1: c0 + 330 } });
+    const c0 = x + 40, c1 = c0 + 640; leaf('still', x - 28, 226, x, c0 + 330, 'heavy', { last: x + 30, shuts: 2.6 }); b.clawRoots!.push({ x0: c0, x1: c1, y: Y(172), roll: true, catch: true, trunk: { x0: c0 + 150, x1: c0 + 330 } });
     petal(c0 + 70, 172 - 124, 46); x = c1; shut(52); b.theV!.push({ x0: w0, x1: x, reach: 52 }); }
-  { ground([130, 66], [170, 136], [56, 66]); open();
+  { const [a, c] = ground([130, 66], [170, 136], [56, 66]); flag(a[0] + 60, 66); petal(c[0] + 85, 136); open();
     // FLY: nothing down there but water. So: the long one
-    const v = x - 28, v5 = v + gap(425); leaf('fly', v, 226, x, v5 - 10, 'heavy', { last: x + 40, shuts: 2.6 }); leaf('last', v5, 146, v5 - 40, v5 + 640, 'light'); petal(v + 210, 150, 60); swim(v5 + 120, v5 + 400, 4, 80); x = v5 + 420; root(0, 150, 24, true); shut(110); marks.crux.x1 = x; }
+    const v = x - 28, v5 = v + gap(438); leaf('fly', v, 226, x, v5 - 10, 'heavy', { last: x + 40, shuts: 2.6 }); leaf('last', v5, 146, v5 - 40, v5 + 600, 'light'); petal(v + 210, 150, 60); swim(v5 + 120, v5 + 400, 4, 80); x = v5 + 420; root(0, 160, 16, true); root(160, 120, 70); shut(112); marks.crux.x1 = x; }
   { const [a, c] = ground([200, 66], [130, 112]); flag(a[0] + 44, 66); petal(c[0] + 60, 112); }
 
   // 9 EVERYBODY. It sticks; Flicker lands on the vine, and nothing happens; then they come. Noon
   beat('9 everybody');
-  { ground([120, 84], [180, 66]); open(); const p0 = x, r = root(84, 214, 22, true); void r;
+  { const [a, c] = ground([120, 84], [180, 66]); petal(a[0] + 60, 84); petal(c[0] + 90, 66); open(); const p0 = x, r = root(84, 214, 22, true); void r;
     leaf('great', p0 + 346, 106, p0 - 60, p0 + 930, 'stuck', { last: p0 + 150, pull: ['firefly', 'heron', 'turtle', 'calf', 'manatee'] });
     b.says!.push({ x: p0 + 200, text: LINES_69.help, story: 'Flicker', on: 'roof:stuck' });
     x = p0 + 850; shut(0); }
@@ -183,7 +183,7 @@ export function build69(s: Setting): { layout: DirectLayout; marks: Marks69 } {
 
   // 10 THE BELL: the walk to somebody's table, flat on purpose
   beat('10 the bell');
-  { const [a] = ground([800, 66]); b.bell = { x: a[0] + 60, birds: true }; }
+  { const [a] = ground([800, 66]); for (let i = 0; i < 7; i++) petal(a[0] - 220 + i * 110, 66); b.bell = { x: a[0] + 60, birds: true }; }
 
   for (const q of beats) {
     q.dark = [{ x0: q.x0, x1: q.x1, floor: Y(66) }];
