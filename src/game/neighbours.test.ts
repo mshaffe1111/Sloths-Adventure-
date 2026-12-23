@@ -15,7 +15,7 @@ import { DIRECT_LEVELS } from './direct/registry.ts';
 import { layDirect, type DirectLayout } from './direct/lay.ts';
 import { threadFixtureConfig, threadFixtureFor, threadFixtureLevel } from './threadFixtureStage.ts';
 import { HERD_TOY, herdRow, herdToyLayout, NEIGHBOURS_TOY, neighboursRow, neighboursToyLayout } from './direct/herdHarness.ts';
-import { ARCH_UP, archSpare, BREATH, breathAt, BREATHES, COMING, onto as onto_, HERD, HERD_NEAR, HERD_OVER, HERD_RUNS, HERON, herdPlan, HOLD, newBack, shiverOf, TWO_BACKS, WAIT_MOST, warnOf, WHO, YAWN, YAWNED, type HerdRow, type NeighbourRow, type Who } from './neighbours.ts';
+import { ARCH_UP, archSpare, BREATH, breathAt, BREATHES, COMING, onto as onto_, HERD, HERD_NEAR, HERD_OVER, HERD_RUNS, HERON, herdPlan, HOLD, newBack, NO_JUMP, shiverOf, TWO_BACKS, WAIT_MOST, warnOf, WHO, YAWN, YAWNED, type HerdRow, type NeighbourRow, type Who } from './neighbours.ts';
 import { drawArch, drawBreath, drawNeighbour, neighbourWaterline, type NeighbourLook } from './neighboursArt.ts';
 import { NEIGHBOUR_FRAMES } from './neighboursAtlasData.ts';
 import type { HerdRun, Neighbour, NeighboursPiece } from './pieces/neighboursPiece.ts';
@@ -316,6 +316,30 @@ test('the great breath: slowly in before it comes, then it lifts his open leaf o
     assert.ok(run(r, 2, {}, () => h.breather.on) < 1.2, 'her head is a floor too');
     assert.ok(run(r, 15, go, () => h.over) > 0 && r.p.y < h.h.y - 150, `${s}: up on the high bank`);
   }); }
+});
+
+test('no two jumps from her back reach a bank she should lift him to, whenever the second is pressed: flown, at the lowest bank a row may have', () => {
+  for (const s of BOTH) {
+    setDifficulty(s);
+    const g = s === 'easy' ? 58 : 70, W = WHO.manatee.w, x0 = 760 + g + W / 2, x = x0 + W + g, edge = x + W / 2 + g, bank = 784 - WHO.manatee.up - NO_JUMP;
+    const L = (y: number): DirectLayout => ({ width: 3400, height: 1400, spawn: { x: 170, floor: 770 }, exit: { x: 3100, floor: 770 }, beats: [{ name: 'a', x0: 0, x1: 3400, floors: [{ x0: 0, x1: 760, y: 770 }, { x0: 760, x1: edge, y: 1044 }, { x0: edge, x1: 1900, y }, { x0: 1900, x1: 3400, y: 770 }], water: [{ kind: 'gray', x0: 760, x1: edge, y: 784, bed: 1044 }], neighbours: [{ who: 'manatee', x: x0 }, { who: 'manatee', x, breath: 312 }] }] });
+    assert.throws(() => onToy(HERD_TOY, () => fresh(HERD_TOY), () => L(bank + 1)), /two jumps reach that bank/);
+    onToy(HERD_TOY, () => {
+      const r = fresh(HERD_TOY), b = piece(r).rows[1].b;
+      let best = Infinity;
+      for (let k = 6; k < 26; k += 1) for (const off of [30, 10]) {
+        put(r, b.x - 60, b.y - b.up - 2);
+        let j = -1;
+        run(r, 2.5, () => {
+          const pad: Pad = { right: true };
+          if (j < 0 && r.p.grounded && r.p.x > b.x + b.w / 2 - 12 - off) { j = 0; pad.press = pad.jump = true; } else if (j >= 0) { j++; pad.jump = j !== k - 1; if (j === k) pad.press = true; }
+          return pad;
+        }, () => { best = Math.min(best, r.p.y); return r.p.grounded && r.p.x > edge - 20; });
+        assert.ok(!(r.p.grounded && r.p.y < bank + 8), `${s}: up on the bank with the second press ${k} frames in`);
+      }
+      assert.ok(best < bank + 60, `${s}: they were real jumps, ${Math.round(best - bank)} px short`);
+    }, () => L(bank));
+  }
 });
 
 test('the yawn: he stands still, he yawns, and it goes along them left to right, the calf last; never while one is counting under him', () => {
