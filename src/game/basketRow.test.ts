@@ -11,7 +11,7 @@ import { threadFixtureConfig, threadFixtureFor, threadFixtureLevel } from './thr
 import { basketRow, CRUX_TOY, cruxRow, cruxToyLayout, lunchToyLayout, LUNCH_TOY, QUEUE_TOY, queueRow, queueToyLayout, TRICKS_TOY, tricksRow, tricksToyLayout } from './direct/basketHarness.ts';
 import { clearRun, darkAt, inLight, lightAt, litSpans, longestWait } from './basketLight.ts';
 import { PLANK_TOY, plankRow, plankToyLayout } from './direct/plankHarness.ts';
-import { BASKET, BASKET_BROKE, BASKET_CAUGHT, BASKET_GIFT, BASKET_ROLLED, BASKET_IN, BASKET_LOOKED, feetOf, floorUnder, LOOK, lookTimes, NEAR, queueNeeds, shuffleEnd, SITTER_SEEN, spearTimes, type LunchRow } from './basketRow.ts';
+import { BASKET, BASKET_BROKE, BASKET_CAUGHT, BASKET_GIFT, BASKET_ROLLED, BASKET_IN, BASKET_LOOKED, feetOf, floorUnder, LOOK, lookTimes, NAP_PETAL, NEAR, queueNeeds, shuffleEnd, SITTER_SEEN, spearTimes, type LunchRow, type NapRow } from './basketRow.ts';
 import { BASKET_FRAMES, paintBasket, type BasketFrame } from './basketArt.ts';
 import { APART } from './ringsUp.ts';
 import { PHYS } from './physics.ts';
@@ -670,6 +670,28 @@ test('the otter who sits, started from far (`near`, `stay`): a runner has him in
       assert.ok(framed > 30 && apart <= 632 && !e.camFrame, `${s} ${v}: ${framed} frames, ${apart.toFixed(0)} px apart`);
     });
   }
+});
+
+test('THE OTTER ASLEEP WITH A PETAL ON HIS NOSE: walking by, over his feet or standing there it only flutters; a hop has it off, once, and it counts; he sleeps on, and hurts nobody', () => {
+  for (const s of BOTH) onToy(TRICKS_TOY, () => {
+    const at = tricksRow(s).nap, nose = at - 39, fresh = (x: number) => { const r = new RealPlay(TRICKS_TOY, 1), k = piece(r), n = k.naps[0]; r.safe = false; put(r, x, 770); run(r, 0.3); return { r, k, n, c: n.petal!, had: () => (r.e as unknown as { moments: string[] }).moments.filter((m) => m === NAP_PETAL).length, got: () => r.p.fruitsCollected }; };
+    // (by him both ways, a stand at his nose, a slide, a punch: it lifts and flutters, and stays)
+    { const q = fresh(at - 260); let hi = 0, lo = 1e9; const see = () => { hi = Math.max(hi, 770 - q.c.y); lo = Math.min(lo, 770 - q.c.y); };
+      run(q.r, 4); see(); for (let i = 0; i < 100; i++) { q.r.frame({}); see(); } assert.ok(hi - lo > 9 && hi - lo < 14, `his breath has it up ${(hi - lo).toFixed(1)} px`);
+      run(q.r, 2.2, { right: true }); assert.ok(q.r.p.x > at + 100); run(q.r, 2.2, { left: true }); put(q.r, nose, 770); run(q.r, 1.5); q.r.frame({ punch: true }); run(q.r, 0.5); run(q.r, 0.5, { down: true });
+      assert.ok(q.c.held && !q.c.collected && q.got() === 0 && q.had() === 0 && Math.abs(q.c.x - nose) < 4, 'still on his nose'); }
+    // (a hop on the spot beside him, a hop over him either way, a double one: it flies to him and is picked up; one more petal, one moment)
+    for (const [from, dir] of [[nose - 30, 0], [nose, 0], [nose - 150, 1], [nose + 190, -1]] as const) {
+      const q = fresh(from), hp = q.r.p.hp; for (let i = 0; i < 24 && Math.abs(q.r.p.x - nose) > 75; i++) q.r.frame({ right: dir > 0, left: dir < 0 });
+      q.r.frame({ press: true, jump: true, right: dir > 0, left: dir < 0 }); let t = 0; while (!q.c.collected && t++ < 45) q.r.frame({ jump: t < 8, right: dir > 0, left: dir < 0 });
+      assert.ok(q.c.collected && t < 36, `${s} from ${from - nose}: ${(t / 30).toFixed(2)} s`); run(q.r, 3); assert.ok(q.got() === 1 && q.had() === 1 && q.r.p.hp === hp && q.n.off > 2);
+    }
+    // (a hop well away from him: nothing)
+    { const q = fresh(nose - 130); q.r.frame({ press: true, jump: true }); run(q.r, 1.2); assert.ok(q.c.held && !q.had()); }
+  });
+  const bad = (f: (n: NapRow, L: DirectLayout) => void, say: RegExp) => { const L = tricksToyLayout('normal'); f(L.beats[6].naps![0], L); assert.throws(() => layDirect(threadFixtureLevel(TRICKS_TOY), L, 'normal'), say); };
+  bad((n) => { n.floor = 770 - 40; }, /no dry ground at/); bad((n) => { n.x = tricksRow('normal').f.x1 + 20; }, /no dry ground at/); bad((n) => { delete n.floor; }, /no clear water|a petal lies only/);
+  bad((n, L) => { L.beats[6].floors!.push({ x0: n.x - 60, x1: n.x + 60, y: 770 - 150 }); }, /less than 200 px over him/); bad((n, L) => { L.beats[6].naps!.push({ ...n, x: n.x + 90 }); }, /another sleeps on top of him/);
 });
 
 test('WHAT THE LIGHT LIES ON: each floor under it on its own top, the water between them faint, nothing at his feet, on a floor over his lamp or past its reach', () => {

@@ -19,6 +19,7 @@
 | `start` | 40 by 34 | 1 | three short strokes over his head as the ears go up, and as he is caught |
 | `blush` | 34 by 16 | 1 | two red cheeks over the sitter's own |
 | `sweat` | 11 by 16 | 1 | one drop of sweat |
+| `rub` | 26 by 16 | 1 | a sleeping otter's forearm, its paw at the left, with which he rubs his nose |
 | `otter` | 128 by 128 | 6 | an otter: on watch, looking away; ears up; his head turned round to look; falling over backwards at what he found; asleep on his back; embarrassed, sitting. Matt's own sheet |
 | `wings` | 52 by 34 | 1 | Dot's two wings up over her eyes, one from each side as a hand would be, four long feathers each, their tips apart: she cannot look |
 | `patch` | 220 by 20 | 1 | a lamp's light lying on the ground, its two ends clear to see: how far a one-way light goes |

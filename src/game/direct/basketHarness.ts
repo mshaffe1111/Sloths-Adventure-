@@ -106,7 +106,9 @@ export const tricksRow = (_setting: Setting) => {
   const x0 = b.x1 + 760, c = { x0, x1: x0 + 960, otters: [x0 + 330, x0 + 640] as const, floor: LAND };
   const lip = c.x1 + 700, step = 116, down = [36, 74, 110, 146], stop = lip + down.length * step + 90, d = { hill: c.x1 + 260, up: 176, lip, step, down, stop, otters: [lip + 170, lip + 420, stop + 145] as const, x0: lip - 20, x1: stop + 60 };
   const w = stop + 900, g = { x0: w, x1: w + 360, basket: w - 90, otters: [w + 250, w] as const };
-  return { a, b, c, reach: 260, hold: 1.5, d, e: g, width: g.x1 + 900 };
+  // F: the one light over pillars in gray; G: somebody asleep, a petal on his nose
+  const f0 = g.x1 + 500, m = f0 + 270, f = { x0: f0, x1: m + 270, otter: m, tops: [[m - 212, m - 112, 0], [m - 60, m + 60, 0], [m + 116, m + 210, 34]] as const }, nap = f.x1 + 620;
+  return { a, b, c, reach: 260, hold: 1.5, d, e: g, f, nap, width: nap + 700 };
 };
 export function tricksToyLayout(setting: Setting): DirectLayout {
   const T = tricksRow(setting);
@@ -125,7 +127,12 @@ export function tricksToyLayout(setting: Setting): DirectLayout {
         floors: [{ x0: T.d.hill, x1: T.d.hill + 150, y: LAND - 88 }, { x0: T.d.hill + 150, x1: T.d.lip, y: LAND - T.d.up }, ...T.d.down.map((q, i) => ({ x0: T.d.lip + i * T.d.step, x1: T.d.lip + (i + 1) * T.d.step, y: LAND - T.d.up + q })), { x0: T.d.lip + T.d.down.length * T.d.step, x1: T.d.stop + 420, y: LAND }],
         lunch: [{ x0: T.d.x0, x1: T.d.x1, floor: LAND - 80, at: [[T.d.lip - 130, LAND - T.d.up]], otters: [{ x: T.d.otters[0], floor: LAND - T.d.up + T.d.down[1] }, { x: T.d.otters[1], floor: LAND - T.d.up + T.d.down[3] }, { x: T.d.otters[2], floor: LAND }], roll: { from: T.d.lip, to: T.d.stop, otter: 2 }, blind: BASKET_ROLLED }],
       },
-      { name: 'E somebody\'s lunch', x0: T.d.stop + 420, x1: T.width, floors: [{ x0: T.d.stop + 420, x1: T.width, y: LAND }], flags: [{ x: T.d.stop + 520, floor: LAND }], lunch: [{ x0: T.e.x0, x1: T.e.x1, floor: LAND, at: [T.e.basket], otters: T.e.otters.map((x) => ({ x })), gift: 0 }] },
+      { name: 'E somebody\'s lunch', x0: T.d.stop + 420, x1: T.f.x0, floors: [{ x0: T.d.stop + 420, x1: T.f.x0, y: LAND }], flags: [{ x: T.d.stop + 520, floor: LAND }], lunch: [{ x0: T.e.x0, x1: T.e.x1, floor: LAND, at: [T.e.basket], otters: T.e.otters.map((x) => ({ x })), gift: 0 }] },
+      {
+        name: 'F the light on pillars', x0: T.f.x0, x1: T.f.x1, water: [{ kind: 'gray', x0: T.f.x0, x1: T.f.x1, y: LAND + 84, bed: BED }], flags: [{ x: T.f.x0 - 120, floor: LAND }],
+        floors: T.f.tops.map(([x0, x1, up]) => ({ x0, x1, y: LAND - up })), lunch: [{ x0: T.f.otter - 300, x1: T.f.otter + 268, floor: LAND, at: [], otters: [{ x: T.f.otter }], sweep: { reach: T.reach, hold: T.hold } }],
+      },
+      { name: 'G asleep', x0: T.f.x1, x1: T.width, floors: [{ x0: T.f.x1, x1: T.width, y: LAND }], flags: [{ x: T.f.x1 + 80, floor: LAND }], naps: [{ x: T.nap, floor: LAND, petal: true }] },
     ],
   };
 }

@@ -30,6 +30,7 @@ export const BASKET_FRAMES = {
   start: { w: 40, h: 34, n: 1, what: 'three short strokes over his head as the ears go up, and as he is caught' },
   blush: { w: 34, h: 16, n: 1, what: 'two red cheeks over the sitter\'s own' },
   sweat: { w: 11, h: 16, n: 1, what: 'one drop of sweat' },
+  rub: { w: 26, h: 16, n: 1, what: 'a sleeping otter\'s forearm, its paw at the left, with which he rubs his nose' },
   otter: { w: 128, h: 128, n: 6, what: 'an otter: on watch, looking away; ears up; his head turned round to look; falling over backwards at what he found; asleep on his back; embarrassed, sitting. Matt\'s own sheet' },
 } as const;
 export type BasketFrame = keyof typeof BASKET_FRAMES;
@@ -211,6 +212,13 @@ const PAINT: Record<Baked, (g: G, w: number, h: number, i: number) => void> = {
     for (const d of [-1, 1]) { const x = w / 2 + d * 11; oval(g, x, h / 2 + 2, 5.6, 6, '#8a6450', 1.6); oval(g, x, h / 2 + 3, 2.6, 3.1, '#d3a08c'); }
   },
   blush(g, w, h) { for (const d of [-1, 1]) { oval(g, w / 2 + d * 5.8, h / 2, 4.4, 3.4, 'rgba(255, 84, 92, 0.8)'); } },
+  rub(g, w, h) {
+    const m = h / 2, FUR = '#46323a';
+    g.lineCap = 'round'; for (const [c, l] of [['#22161a', 8.6], [FUR, 6.2]] as const) { g.strokeStyle = c; g.lineWidth = l; g.beginPath(); g.moveTo(w - 6, m + 1); g.quadraticCurveTo(w - 13, m + 1.6, 8, m); g.stroke(); }
+    oval(g, 7.4, m, 5.4, 4.8, '#544047', 1.2, '#22161a');
+    g.strokeStyle = 'rgba(150, 122, 124, 0.55)'; g.lineWidth = 1.2; g.beginPath(); g.moveTo(w - 8, m - 1.6); g.quadraticCurveTo(w - 13, m - 1, 12, m - 2.2); g.stroke();
+    g.strokeStyle = '#22161a'; g.lineWidth = 0.9; for (const d of [-1.7, 1.2]) { g.beginPath(); g.moveTo(2.6, m + d); g.lineTo(5.4, m + d * 0.8); g.stroke(); }
+  },
   sweat(g, w, h) { g.beginPath(); g.moveTo(w / 2, 1.5); g.bezierCurveTo(w / 2 + 1, h * 0.4, w - 1.5, h * 0.5, w - 1.5, h * 0.68); g.arc(w / 2, h * 0.68, w / 2 - 1.5, 0, Math.PI); g.bezierCurveTo(1.5, h * 0.5, w / 2 - 1, h * 0.4, w / 2, 1.5); g.fillStyle = '#d6f1fb'; g.fill(); g.lineWidth = 1.6; g.strokeStyle = INK; g.stroke(); },
   start(g, w, h) {
     g.lineCap = 'round';
@@ -306,6 +314,16 @@ export function putNapper(ctx: G, x: number, y: number, face: 1 | -1, t: number,
   // (and a bubble at his nose, out as he breathes out, gone at the end of it)
   if (u > 0.45 && u < 0.97) { const k = (u - 0.45) / 0.52, r = 2 + 7 * k; ctx.fillStyle = 'rgba(214, 244, 248, 0.45)'; ctx.strokeStyle = 'rgba(255, 255, 255, 0.9)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(-42 - r * 0.4, 9 - r, r, 0, 7); ctx.fill(); ctx.stroke(); }
   ctx.restore();
+}
+/** asleep on dry ground, his middle at x: the watcher's own picture, breathing. `rub` (0 to 1, or -1): he rubs his nose with a paw, and sleeps on */
+export function putSleeper(ctx: G, x: number, y: number, face: 1 | -1, t: number, breath: number, rub: number): void {
+  const wag = rub < 0 ? 0 : Math.sin(rub * Math.PI) * Math.sin(rub * 34);
+  putOtter(ctx, 'sleep', x + wag * 0.8, y, face === 1 ? -1 : 1, 1 + 0.03 * Math.sin((t / breath) * 2 * Math.PI));
+  if (rub < 0) return;
+  const c = pic('rub'), f = BASKET_FRAMES.rub, up = Math.min(1, rub * 7, (1 - rub) * 7);
+  if (!c) return;
+  // (from his shoulder to his nose and back)
+  ctx.save(); ctx.translate(x + face * 24, y - 32); if (face > 0) ctx.scale(-1, 1); ctx.rotate(-0.5 + 1.35 * up + 0.3 * wag); ctx.drawImage(c, -f.w + 4, -f.h / 2, f.w, f.h); ctx.restore();
 }
 /** a mooring post, its top (where his feet are) at (x, y), drawn `down` px of it: the rest is under the rafts and the water */
 export function putPost(ctx: G, x: number, y: number, down: number): void {
