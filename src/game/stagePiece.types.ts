@@ -177,6 +177,8 @@ export interface PieceHost {
   /** the picture leaves him, goes this way and comes back; the world is held meanwhile, and any press ends it (lookAlong.ts) */
   travel?(row: import('./lookAlong.ts').TravelRow): void;
   // [/ENG-W6TIDE]
+  /** both his thumbs are this reader's from now on (thumbs.ts, inputEngine.ts takeThumbs), or given back (null) (ENG-W6LEAF) */
+  thumbs?(reader: import('./thumbs.ts').ThumbReader | null): void;
   // [ENG-W6HERD: pieces/neighboursPiece.ts]
   /** where the neighbour of this name is now, and whether he stands on her; null: none of that name */
   neighbourAt?(id: string): { x: number; carries: boolean } | null;
@@ -203,6 +205,8 @@ export interface FocusBox {
   y1: number;
   /** (ENG-W6HERD) `frame` only, upright: the box's foot (y1) stands at least this far down the view (0..1): what is under it is empty (cameraFollow.ts Box.foot) */
   foot?: number;
+  /** (frame, with a foot) upright the view stands still on the box while he moves up and down in it (a hall whose floors ride) */
+  still?: true;
   /** (ENG-W6BASKET) `frame` only: the view may open this wide for it (times the usual), where the plain cap (bossCamera.ts GIANT_FRAME.max) would cut off the place he has to reach */
   wide?: number;
 }
@@ -287,6 +291,13 @@ export interface StagePiece {
    * it does. While any piece carries him no life is lost and no fall sets him back (the engine, carryPieces)
    */
   carry?(host: PieceHost): boolean;
+  /** (DIRECT-59) it PLACES him this step, in play, after the engine's own step (7-9's halls keep him on the piece that rides): true while he is wholly its own, and no life is lost */
+  places?(host: PieceHost): boolean;
+  /** [ENG-W6LIGHTS] it is ROCK to him from below and from the side: asked each step once he has moved and before the floors are read (where a run's rock holds him too, mossBody.ts), it puts him
+   *  out of itself: his x, y, vx, vy (pieces/ceilingPiece.ts) */
+  rock?(host: PieceHost): void;
+  /** [ENG-W6LIGHTS] this stage is ONE picture: the whole box in view, both ways up, and the view never moves (oneScreen.ts; pieces/nightTreePiece.ts) */
+  readonly oneScreen?: FocusBox;
   /**
    * draws HIM this frame in a pose of this piece's own (4-7's moss: his painted slide frames turned to the slope, pieces/mossPiece.ts), in
    * place of the standard hero: true when it drew him. Asked where the engine draws him, after a kit's own poses; the first piece that
