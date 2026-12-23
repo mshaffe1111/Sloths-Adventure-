@@ -1,7 +1,7 @@
 // World 7, the main idea for four levels: twelve small moving sketches (SCOUT-W7, 12-23, after Matt's picks of 3:21 PM). No engine, no game: each is a film of a few seconds that
 // starts over. World 640 by 400, y DOWN, Pokey 84 tall, speeds and the breath (2.0 s) as in the game. IDEAS is the text, SCENE the pictures.
 // THE LEAD PUTS THE TWO TOYS' ADDRESSES IN HERE, then python3 build.py. Empty = no button, and the page is as it was.
-const PLAY={c1:'',d1:''}; // (b1 = 7-4's first idea works the same way)
+const PLAY={c1:'',d1:'https://claude.ai/artifact/Jg7dT43PEU9AdPKXjdhWA2'}; // (b1 = 7-4's first idea works the same way)
 // what Matt has picked already: that card says so, the other two go, and it is out of his hands and out of the list to copy
 const DONE={'7-2':'a1'};
 const E='#343943',ST='#8f99a9',WATER='#4fae8c';let x,T0=0;
