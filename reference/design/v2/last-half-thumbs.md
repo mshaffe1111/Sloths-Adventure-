@@ -155,10 +155,10 @@ It is the General's story too. World 8 lets go of everything. World 10 holds on 
 | 6:15 | A voice from the lit window. The song. The collars go dark, crack and fall, one by one. *(built)* Then a very big hand closes round his, and the phone hums once in the player's own. *(new)* |
 | 6:40 | "Hello, Grandpa." "Little bloom." "No. You don't get to say that yet." All of it, word for word. *(built)* |
 | 8:20 | Dot, white with flour, exactly in time. The letter. "And you came back every time. I was counting." *(built)* |
-| 9:00 | "You may. Walk. With her." **The controls change one last time: the left thumb is Pokey, and the right thumb is Meeca.** They hold hands. If one goes ahead, the arms stretch, and they both have to wait. Down the hill, past everyone, home. *(new)* |
-| 9:50 | The garden path. The snail, half an inch from his line. She sits down. *(built)* Nothing tells you what to do now. **Take your thumbs off.** He sits down too. His eyes close. The end. *(new)* |
+| 9:00 | That evening, down from the hill, home. **The controls change one last time: the left thumb is Pokey, and the right thumb is Meeca.** They hold hands. If one goes ahead, the arms stretch, and they both have to wait. *(new; it was at "You may. Walk. With her.", which is before she and Pokey have said hello)* |
+| 9:50 | The garden path. The snail, half an inch from his line. She sits down. *(built)* Nothing tells you what to do now. **Take your thumbs off.** He sits down too. Then the built last line: Dot is back with the snacks before they have finished sitting down. *(new and built)* |
 
-He can fall asleep now. There is nothing left to hold.
+There is nothing left to hold.
 
 *(The weeks after, the Drake's tea and the keepsakes stay as they are, between 8:20 and 9:00. They make it longer than ten minutes, and nobody will mind.)*
 **Say yes or no to one story point:** that the General is afraid of thunder as well. Nothing in the story says so. Everything in it fits: his wife died in that storm. It would never be said aloud.

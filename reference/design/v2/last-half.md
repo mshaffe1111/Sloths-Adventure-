@@ -10,13 +10,13 @@ World 6 stays as he picked it. Design only.
 |---|---|---|---|---|
 | **7 Ruins** | What the old ones remember | Carved stone, lit from the side | Paw on a carving. A stone answers late because it is *thinking*; the whole game in there is that one breath *(SCOUT-W7's line)* | **Ask**, then leave it alone |
 | **8 Treetops** | Pokey's own dreams | Fireflies on black | Stand by a night bloom and **take both thumbs off**. He falls asleep | **Off** |
-| **9 Volcano** | The Drake, who made up games for two and has played both sides for a hundred years | Embers on black rock | He asks you to. PLAYER TWO: 0 | **Hold**, and pour |
+| **9 Volcano** | The Drake, who made up games for two and has had nobody to play with for a hundred years | Embers on black rock | He asks you to. PLAYER TWO: 0 | **Hold**, and pour |
 | **10 Highlands** | The General, and his map | The table from "The Map": pins, forks, one spoon. **You are the spoon** | The thunder flashes, and we see his table | **Both**: each thumb is a hand |
 
 - **Three of the four are points of light on black.** That is what an old arcade screen looked like, it is cheap to paint, and it looks like nothing else in the game.
 - **In a picture:** a frame on a grid, a four-way thumb, one screen, one rule. A miss is a chip; the third chip hands you back out and costs a heart (Easy: chips only). That is SCOUT-W7's price, now the same in all four worlds. Every one has something greedy in the far corner.
 - **Beside each picture is a score to beat, and it is somebody's.** The Golem's took him a thousand years. The Drake's says PLAYER TWO: 0. On the General's table there is a higher score than his,
-  in small neat letters: M.
+  and nobody says whose.
 - **After the ending the Drake says "Wednesday?"** (he does already). His cave is where every picture can be played again, any time, and Player Two is no longer 0.
 - The thread of the thumbs, and the last ten minutes, are in `last-half-thumbs.md`. They end on "Hold on with both thumbs. Now lift one."
 
@@ -58,28 +58,28 @@ view with the old game's rule as its heart. HAVE / NEW with S, M, L are my guess
 |---|---|---|---|---|---|---|---|
 | 9-1 | red morning | "A visitor!" ... "Intruder." | Excitebike, 1984 **new** | "Go fast and you get too hot" | No gauge: he goes pink and pants. For once everybody else has to do it his way | side | heat NEW S-M |
 | 9-2 | rising heat | Somebody up there is practising smoke rings | Bubble Bobble **S** | "Trap it, then ride it or pop it" | The rings are the Drake's. He is showing off | side | rides HAVE; rings NEW M |
-| 9-3 | noon glare | The teapot arrives | Solomon's Key, 1986 **new** | "Make a step. Break a step. Make it somewhere better" | **He pours his ground.** Water on lava is stone, for good; a punch breaks it | side | pour NEW M-L |
-| 9-4 | ember light | The Drake's doorstep | **Pong,** 1972 **new** *(older than the window)* | "Hit it back! And... don't win" | He has one glowing coal and nobody to hit it to. Win and he sulks. **Keep it going** and the door opens | side | a coal and a punch NEW S-M |
-| 9-5 | afternoon | Vent riding | Balloon Fight **S** | "Tap, tap, tap to stay up. Don't touch the sparks" | The leaf, over breath that comes in huffs | side | vents, glide HAVE |
-| 9-6 | ash falling | The hunters are hot and cross | Tapper, 1983 **new** | "Slide everyone a cup before they get to you" | **Nobody is chased off. He gives them tea.** Four rows, one pot, and mind the cups coming back | side, one screen | rows NEW M |
-| 9-7 | red dusk | Lava steps | Q*bert **S** | "Hop on every step till they've all changed" | Stone columns: each one he treads on cools from red to black. Something hot hops down after him | **PICTURE** | frame, then S |
+| 9-3 | noon glare | A pot of water (no tea in it: see the story check) | Solomon's Key, 1986 **new** | "Make a step. Break a step. Make it somewhere better" | **He pours his ground.** Water on lava is stone, for good; a punch breaks it | side | pour NEW M-L |
+| 9-4 | ember light | The Drake's doorstep | **Pong,** 1972 **new** *(older than the window)* | "Hit it back! And... don't win" | A glowing coal comes over a high wall. Knock it back, and it comes back. **You never see who is on the other side.** Win and it goes quiet. **Keep it going** and the door opens | side | a coal and a punch NEW S-M |
+| 9-5 | red afternoon | Lava steps | Q*bert **S** | "Hop on every step till they've all changed" | Stone columns: each one he treads on cools from red to black. Something hot hops down after him | **PICTURE** | frame, then S |
+| 9-6 | ash falling | The hunters are hot and cross | Tapper, 1983 **new** | "Slide everyone a drink before they get to you" | **Nobody is chased off. He gives them water.** Four rows, one pot, gourds for cups, and mind the empties coming back | side, one screen | rows NEW M |
+| 9-7 | dusk | Vent riding | Balloon Fight **S** | "Tap, tap, tap to stay up. Don't touch the sparks" | The leaf, over breath that comes in huffs | side | vents, glide HAVE |
 | 9-8 | lantern light | Pell's thread | **Qix S** | "Draw a line all the way back, and that bit is yours" | You are the needle in Pell's embroidery. Every shape you close fills with stitches, and it is a picture of somebody. Some of the stitches are wrong. He's sorry | **PICTURE** | frame, then M |
-| 9-9 | glow | "I did not tidy" | Adventure, Atari 1980 **new** | "You can only carry one thing. And that bat keeps swapping it!" | The hoard from above. He isn't stealing it: **he is putting it all back where it goes** | **PICTURE** | frame, then M |
+| 9-9 | glow | "I did not tidy" | Adventure, Atari 1980 **new** | "You can only carry one thing. And that bat keeps swapping it!" | The hoard from above. He isn't stealing: he needs one thing at a time to get through, and **he puts every one back**. The bat undoes it. It ends exactly as untidy as it began | **PICTURE** | frame, then M |
 
-**The Drake:** the rally from 9-4 again, with his whole breath behind it. The last coal goes in the teapot. "The first visitor puts it out."
+**The Drake:** the rally from 9-4 again, with his whole breath behind it. The last coal goes in the pot of water. "The first visitor puts it out."
 
 ## World 10, the Stormy Highlands *(I'm scared, I'm still going)*
 | | Hour | Story beat | Old game | The rule, as a child says it | What is ours | View | Engine |
 |---|---|---|---|---|---|---|---|
-| 10-1 | rain, no wind yet | The door made for him | **Smurf ♥** | "Just walk. Hop the fence. She's in the castle" | The quietest level in the half. Nothing chases him, and the castle gets bigger | side | HAVE |
-| 10-2 | first thunder | A thousand steps | Donkey Kong, 1981 **S** | "Big one at the top, things rolling down, her behind him" | They are **soup pots**, and it is Pell rolling them. "I am so sorry!" Every one | side | rolling HAVE |
+| 10-1 | rain, thunder a long way off | The door made for him | **Smurf ♥** | "Just walk. Hop the fence. She's in the castle" | The quietest level in the half. Nothing chases him, and the castle gets bigger. One short bit of wall, hand over hand | side | HAVE |
+| 10-2 | thunder nearer | A thousand steps | Donkey Kong, 1981 **S** | "Big one at the top, things rolling down, her behind him" | They are **soup pots**, the ones that came out wrong. Nobody is throwing them: Pell is carrying them down and dropping them. "I am so sorry!" Every one | side | rolling HAVE |
 | 10-3 | flash | Thunder | **Pac-Man,** 1980 **new** | "Eat them all. They chase you. Then you chase them!" | **You are a spoon and the forks are after you.** Find the soup and they run: spoons are for the soup | **PICTURE** | frame, then S-M |
 | 10-4 | storm | Holding on | **Crazy Climber,** 1980 **new** | "This thumb is this hand. That thumb is that hand" | Then the thunder, and both have to be holding something good | side, the wall | two hands NEW M-L |
-| 10-5 | the storm, years ago | Dot, on the ridge, not coming back | Kaboom!, 1981 **new** | "Be under every one of them" | The night she was late. Ten nests, and lightning. **Tonight you are Dot, with a leaf, and you get there.** Then she flies back to him | **PICTURE** | frame, then S |
+| 10-5 | the storm, years ago | Dot, on the ridge, not coming back | Kaboom!, 1981 **new** | "Be under every one of them" | The night she was late. Ten nests, and lightning. **Tonight you are Dot, with a leaf, and you get there.** One nest is empty from the start, and stays empty. Then she flies back to him | **PICTURE** | frame, then S |
 | 10-6 | wet iron | The netting | Amidar **S** | "Run all four sides and the square falls out" | He unpicks the General's net one square at a time | side, on the net | any-way net HAVE; squares NEW S-M |
-| 10-7 | torchlight | Inside the walls | Elevator Action **S** | "Down in the lifts, and don't miss a red door" | Behind the doors are Meeca's letters. Every one says she is fine | side | lifts HAVE; doors NEW S |
-| 10-8 | the last dark | Nine hundred and ninety-eight | **Space Invaders,** 1978 **new** | "Left. Right. Down one. It just keeps coming" | **You are the invader.** One spoon, edge to edge and one row nearer, while the General throws everything he has. "The sloth is somehow still coming" | **PICTURE** | frame, then S-M |
-| 10-9 | before dawn | The gate | **All of them** | "I know this one!" | The gate has four bars: a carving, a dream, an ember board, a map. Half a minute each, made new. Then it is just a door, and it opens | four **PICTURES** | what is built |
+| 10-7 | torchlight | Inside the walls | Elevator Action **S** | "Down in the lifts, and don't miss a red door" | Behind the red doors are guards who are not allowed to say they hope he wins. Each one looks at the ceiling and unlocks the next lift | side | lifts HAVE; doors NEW S |
+| 10-8 | the last dark | Nine hundred and ninety-eight | **Space Invaders,** 1978 **new** | "Left. Right. Down one. It just keeps coming" | **You are the invader.** One spoon, edge to edge and one row nearer, while the General throws everything he has. "The sloth is somehow still coming." Then a short bit of real wall | **PICTURE** | frame, then S-M |
+| 10-9 | before dawn | The gate | **All of them** | "I know this one!" | The gate stands wide open, as the story says. On the walls the guardians have their collars on. One last thought each, the Golem's, the Monarch's, the Drake's, then the General's, half a minute each, and each one looks away and lets him by | four **PICTURES** | what is built |
 
 **The General:** Karateka (1984, **new**). In that old game you fight your way to a fortress to save somebody, and if you walk up to her still ready to fight, she knocks you flat. You have to put
 your hands down first. That is our ending, forty-two years early. Then: hold on with both thumbs, and lift one.
@@ -100,20 +100,21 @@ your hands down first. That is our ending, forty-two years early. Then: hold on 
 there are no pictures, and we should know that this week. *Toy:* one stone panel, three rows of walking gray feet, one small sloth, and a door outside that moves when he gets across.
 
 ## The first things I would drop, in this order
+*(The lead, 12:11 PM: this is the order if something has to go. Until then all twelve pictures and the gate stand. Dot asleep on his head stays either way.)*
 1. **8-9, Ghosts 'n Goblins,** as its own game. Keep Dot asleep on his head; it is worth having in any level.
 2. **8-7, Centipede.** The cleverest rule in World 8 and the hardest to show. World 8 can live with one dream picture and 8-1's sleepwalk.
 3. **9-1, Excitebike.** Two rules in one arrival. It could just be hot.
-4. **9-2, Bubble Bobble.** Let the smoke rings be something you ride in 9-5.
+4. **9-2, Bubble Bobble.** Let the smoke rings be something you ride in 9-7.
 5. **10-9's four at once** become two, if the clock says so. Never the last one: the map.
 
 ## Where I would push back on us
-- **Thirty-six games is a museum.** Twelve of these are true arcade levels (7-3, 7-6, 8-2, 8-7, 9-7, 9-8, 9-9, 10-3, 10-5, 10-8, the one-screen 8-8 and 9-6), plus the gate. The rest must feel like our game first, with an old heart. If
+- **Thirty-six games is a museum.** Twelve of these are true arcade levels (7-3, 7-6, 8-2, 8-7, 9-5, 9-8, 9-9, 10-3, 10-5, 10-8, the one-screen 8-8 and 9-6), plus the gate. The rest must feel like our game first, with an old heart. If
   Matt likes twelve and shrugs at the others, the twelve are what we build.
 - **World 9 has the most new pieces** (the pot, the rally, the rows, the rings). If one world gets thinner, that one.
-- **Three pictures in a row at 9-7, 9-8 and 9-9** is one too many. I would move Q*bert to 9-5 and Balloon Fight to 9-7, unless Matt minds the names moving.
-- **World 10 as I first wrote it was hands all the way up.** Now it is hands in 10-4, a little in 10-6, and the General's wall. That still teaches the ending, but only just: put a short bit of wall in 10-1 and 10-8 as well.
+- **9-5 and 9-7 have changed places** (the lead, 12:11 PM), so there are not three pictures in a row at the end of World 9. The level names move with them.
+- **World 10 as I first wrote it was hands all the way up.** Now it is hands in 10-4, a little in 10-6, and the General's wall. That still teaches the ending, so there is a short bit of wall in 10-1 and 10-8 as well (the lead: yes).
 - **Half of these games are about shooting.** None of ours are. Where theirs fires, ours bumps, pours, carries, or simply keeps coming.
-- **What has gone:** every "chase off the hunters" level (8-8, 8-9, 9-6, 9-9, 10-7, 10-9). In their place he tucks them in, gives them tea, or tidies up.
+- **What has gone:** every "chase off the hunters" level (8-8, 8-9, 9-6, 9-9, 10-7, 10-9). In their place he tucks them in, gives them a drink, or leaves things as he found them.
 
 ## Used already, so left out
 Built on, or being built on: Donkey Kong Jr. (1-4), Pitfall! (1-5, 1-6), Kung-Fu Master (4-8), Tower Toppler (4-9), Bionic Commando (4-4), Ninja Gaiden (4-1), Wonder Boy III (4-2), Pac-Land (5-1), Mega Man 2 and 3 (5-4, 5-6),
