@@ -1,0 +1,13 @@
+6-5 at a4cb195880e585b8a6378a4fd24085de675364a6 (both long runs shorter), Normal, layout 1, written 5:04 PM ET.
+ONE WHO KNOWS IT, tries a run, all hearts, sure / ordinary / child: 0.2 / 0.35 / 2.6. = caught 0.17 / 0.15 / 2.27 (60 late plays each) + leaps 0 / 0.18 / 0.3 (read at 686cd5ccf; the leaps are the same).
+
+65u-eye tries a run, one catch one try: caught / in the gray; expert(sure) | adult(ordinary) | child
+  before 4 (x<6,300)   0.00 / 0.17 | 0.02 / 0.00 | 0.12 / 0.33
+  4 THE LIGHT          0.03 / 0.00 | 0.03 / 0.00 | 0.05 / 0.00
+  to 9                 0.02 / 0.17 | 0.08 / 0.00 | 0.10 / 0.20
+  9 ONE BREATH         0.00 / 0.00 | 0.00 / 0.00 | 0.95 / 0.00
+  10 TWO LIGHTS        0.08 / 0.00 | 0.00 / 0.00 | 0.47 / 0.00
+  11 THE LINE          0.00 / 0.00 | 0.00 / 0.00 | 0.00 / 0.00
+  12 THE LID           0.03 / 0.00 | 0.02 / 0.00 | 0.58 / 0.00
+  last roots           0.00 / 0.12 | 0.00 / 0.03 | 0.00 / 0.03
+   ALL                 0.17 / 0.45 | 0.15 / 0.03 | 2.27 / 0.57
