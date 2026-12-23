@@ -1,6 +1,7 @@
 /**
- * theV — SOMEBODY UNDER THE GRAY (World 6, ENG-W6A): he is never seen. A V on the water keeps step under Pokey, a beat behind, slow to turn; it
- * stops when he stops; a small cough; then rings for a second (ringsUp.ts, the world's one warning) and a spear, straight up and down again.
+ * theV — SOMEBODY UNDER THE GRAY (World 6, ENG-W6A): he is never seen out of it. A V on the water keeps step with Pokey, a beat behind, slow to turn; it
+ * stops when he stops; a small cough; then it runs in under him: rings for a second (ringsUp.ts, the world's one warning), a dark shape under them with
+ * two eyes looking up, and a spear, straight up and down again. The spear is HIS: nobody may take it for a thing that grows.
  *   reach    how high the spear comes over the water, one height for the whole stretch. Bark under it is wet and barnacled, bark over it dry
  *   mud      thick under a root: he cannot get in there, and stands at the empty end nearest; what is over the mud he cannot reach
  *   fruit    knocked into the gray, he hurries to it and eats, for as long as the level says; the burp is the sign that he is back
@@ -12,6 +13,7 @@
  */
 import type { OpenWaterRow } from './openWater.ts';
 import { HIM, RINGS, RISERS, type RingsRow, type RingsTimes } from './ringsUp.ts';
+import type { ClawRoot } from './clawRoot.ts';
 import { ROPE_SAG } from './rope.ts';
 import type { Platform, Rope } from './types.ts';
 import { lightReach } from './waterLight.ts';
@@ -19,8 +21,12 @@ import { lightReach } from './waterLight.ts';
 export const V = {
   /** his stroll and his hurry to a fruit (px/s), how he gathers speed (px/s²), how long he takes to turn round (s): a run (285) leaves him behind */
   speed: 165, hurry: 300, acc: 520, turn: 0.4,
+  /** between two pokes he keeps this far behind him (px); then he RUNS IN, this long before (s): the ripples come to the spot, and the rings after them */
+  aside: 84, runIn: 0.5,
   /** he pokes from this near (px), standing still, and never sooner than this after Pokey came into the stretch or was put back (s) */
   at: 24, first: 1.4,
+  /** under one who creeps he aims this far ahead (s): the spear takes a moment to rise */
+  lead: 0.3,
   /** the rest between two pokes (s), and where he can see it will not reach */
   pause: { normal: 1.1, easy: 1.9 }, dry: 3.2,
   /** cross: the second spear comes up this long after the first is gone (s) */
@@ -75,14 +81,15 @@ export function standFor(r: VRow, px: number, was: number): number {
 export const inMud = (r: VRow, x: number): boolean => (r.mud ?? []).some((m) => x >= m.x0 && x <= m.x1);
 /** a top this far over the water: in his reach, or dry */
 export const barkOf = (r: VRow, up: number): 'wet' | 'dry' => (up < r.reach ? 'wet' : 'dry');
-/** a root he hangs from, `up` over the water at its ends: out of reach however he hangs, only when he hangs still, or never */
-export function hangOf(reach: number, up: number): 'clear' | 'still' | 'never' {
-  if (up - ROPE_SAG - TOES.down >= reach + 6) return 'clear';
-  return up - TOES.down <= reach - 4 && up - ROPE_SAG - TOES.up >= reach + 8 ? 'still' : 'never';
+/** what he hangs from, `up` over the water at its ends and `sag` lower in the middle (a rope's; a marked root's underside has none): out of reach however
+ *  he hangs, only when he hangs still, or never */
+export function hangOf(reach: number, up: number, sag: number = ROPE_SAG): 'clear' | 'still' | 'never' {
+  if (up - sag - TOES.down >= reach + 6) return 'clear';
+  return up - TOES.down <= reach - 4 && up - sag - TOES.up >= reach + 8 ? 'still' : 'never';
 }
 
 /** what is wrong with a stage's rows, in words (direct/lay.ts throws them); [] when they are right. Judged on the setting it is laid for */
-export function vFaults(rows: readonly VRow[], water: readonly OpenWaterRow[], platforms: readonly Platform[], ropes: readonly Rope[], rings: readonly RingsRow[], easy: boolean): string[] {
+export function vFaults(rows: readonly VRow[], water: readonly OpenWaterRow[], platforms: readonly Platform[], ropes: readonly Rope[], rings: readonly RingsRow[], easy: boolean, claws: readonly ClawRoot[] = []): string[] {
   const bad: string[] = [];
   rows.forEach((r, i) => {
     const name = `the V at x ${r.x0}-${r.x1}`, w = water.find((q) => q.kind === 'gray' && r.x0 >= q.x0 && r.x1 <= q.x1);
@@ -113,6 +120,11 @@ export function vFaults(rows: readonly VRow[], water: readonly OpenWaterRow[], p
       if (q.x0 >= r.x1 || q.x1 <= r.x0 || q.y > w.y) continue;
       const up = w.y - q.y;
       if (up < 400 && hangOf(r.reach, up) === 'never') bad.push(`${name}: the root he hangs from at x ${q.x0} is ${Math.round(up)} px over the water: ${r.reach + TOES.down - 4} (hanging still, it falls an inch short) or ${r.reach + TOES.down + ROPE_SAG + 6} and more (clear of it)`);
+    }
+    for (const q of claws) {
+      if (q.x0 >= r.x1 || q.x1 <= r.x0 || q.y > w.y) continue;
+      const up = w.y - q.y - q.thick;
+      if (up < 400 && hangOf(r.reach, up, 0) === 'never') bad.push(`${name}: under the marked root at x ${q.x0} his hands are ${Math.round(up)} px over the water: ${r.reach + TOES.up + 8} to ${r.reach + TOES.down - 4} (hanging still, it falls an inch short) or ${r.reach + TOES.down + 6} and more (clear of it)`);
     }
     for (const f of r.fruit ?? []) {
       const at = `the fruit at x ${f.x}`;

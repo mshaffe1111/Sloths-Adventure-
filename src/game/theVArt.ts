@@ -1,5 +1,6 @@
 /**
- * theVArt — THE V drawn (theV.ts, ENG-W6A). He is never seen: a wake on the water, a hump, bubbles, bones, the bark he can reach. Every picture is a
+ * theVArt — THE V drawn (theV.ts, ENG-W6A). He is never seen out of the water: a wake, a hump, a dark shape under the skin of it with two eyes, his arm
+ * up with the spear, bubbles, bones, the bark he can reach. Every picture is a
  * NAMED STAND-IN (V_FRAMES), baked once and stamped: no gradient, filter, clip or path made in a frame (PERFORMANCE-RULES §2).
  * Read by SHAPE and MOTION: the wake is an arrowhead that points where he goes and closes up when he stops, never round as the warning's rings are;
  * wet bark has clumps of barnacles that drip, dry bark has tufts of grass; the mud is a brown bank that stands out of the water.
@@ -8,13 +9,14 @@ type G = CanvasRenderingContext2D;
 export const V_FRAMES = {
   wake: { w: 112, h: 56, n: 1, what: 'the V: ripples like arrowheads one behind another, pointing where he goes, wider and thinner the further back; a light line in a dark one' },
   nose: { w: 46, h: 20, n: 1, what: 'the water pushed up over his head, a light rim' },
+  lurk: { w: 150, h: 104, n: 3, what: 'the Marsh Reaver under the water: a great dark otter\'s head and shoulders, two small round ears, two green eyes looking up; the same, blinking; and with his arm up beside his head, the spear\'s shaft in his paw at the picture\'s middle' },
   bubble: { w: 14, h: 14, n: 1, what: 'one bubble on the water' },
   bones: { w: 44, h: 26, n: 1, what: 'a picked fish skeleton, thrown out of the water' },
   burp: { w: 74, h: 66, n: 1, what: 'one great round bubble with a light on it, about to pop' },
   pop: { w: 96, h: 70, n: 1, what: 'the bubble gone: short strokes all round where it was' },
   fruit: { w: 46, h: 58, n: 1, what: 'a ripe jackfruit, lumpy, yellow and green, on a short stalk' },
   stalk: { w: 40, h: 90, n: 1, what: 'the foot of the vine it hangs from, two leaves on it; the vine goes on up out of the picture' },
-  wet: { w: 70, h: 38, n: 2, what: 'a clump of barnacles on wet, shining bark under his reach, a drip off it' },
+  wet: { w: 104, h: 54, n: 2, what: 'a clump of barnacles on wet, shining bark under his reach, a drip off it' },
   dry: { w: 40, h: 22, n: 2, what: 'a tuft of dry straw-coloured grass on bark over his reach' },
   mud: { w: 160, h: 132, n: 1, what: 'a bank of thick mud under the roots, standing a little out of the water, dull and wet on top, going down into the gray; repeats across' },
   mudEnd: { w: 70, h: 132, n: 1, what: 'the mud bank\'s right side, sloping down and away (mirrored for the left)' },
@@ -61,6 +63,31 @@ const PAINT: Record<VFrame, (g: G, w: number, h: number, i: number) => void> = {
     const top = () => { g.beginPath(); g.moveTo(1, h - 1); g.bezierCurveTo(w * 0.24, h - 2, w * 0.24, 3, w / 2, 3); g.bezierCurveTo(w * 0.76, 3, w * 0.76, h - 2, w - 1, h - 1); };
     top(); g.closePath(); g.fillStyle = '#7f8c8e'; g.fill();
     top(); g.strokeStyle = INK; g.lineWidth = 5; g.stroke(); top(); g.strokeStyle = PALE; g.lineWidth = 2.4; g.stroke();
+  },
+  // (the spear's line is the picture's middle; his head stands left of it)
+  lurk(g, w, h, i) {
+    const s = g.createLinearGradient(0, 6, 0, h); s.addColorStop(0, 'rgba(22, 31, 34, 0.94)'); s.addColorStop(0.5, 'rgba(24, 34, 37, 0.86)'); s.addColorStop(1, 'rgba(30, 42, 45, 0)');
+    const m = 50, eye = 33;
+    // ears, head, shoulders: one shape
+    g.fillStyle = s;
+    g.beginPath(); g.arc(m - 27, 20, 9, 0, 7); g.arc(m + 27, 20, 9, 0, 7); g.fill();
+    g.beginPath(); g.moveTo(m, 7); g.bezierCurveTo(m + 34, 7, m + 38, 34, m + 34, 52); g.bezierCurveTo(m + 40, 66, m + 54, 78, m + 60, h); g.lineTo(m - 50, h); g.bezierCurveTo(m - 50, 78, m - 42, 66, m - 34, 52); g.bezierCurveTo(m - 38, 34, m - 34, 7, m, 7); g.fill();
+    // the light along the top of him, as the water lets it down
+    g.strokeStyle = 'rgba(200, 222, 222, 0.5)'; g.lineWidth = 2; g.lineCap = 'round'; g.beginPath(); g.moveTo(m - 24, 14); g.quadraticCurveTo(m, 4.5, m + 24, 14); g.stroke();
+    if (i === 2) {
+      // (his arm up, the shaft in his paw)
+      g.strokeStyle = 'rgba(24, 33, 36, 0.94)'; g.lineWidth = 19; g.beginPath(); g.moveTo(m + 34, 82); g.quadraticCurveTo(w / 2 + 22, 66, w / 2, 40); g.stroke();
+      g.strokeStyle = '#1c2528'; g.lineWidth = 9.5; g.beginPath(); g.moveTo(w / 2, -4); g.lineTo(w / 2, 74); g.stroke();
+      g.strokeStyle = '#6f5238'; g.lineWidth = 5; g.beginPath(); g.moveTo(w / 2, -4); g.lineTo(w / 2, 72); g.stroke();
+      g.fillStyle = '#28373a'; g.beginPath(); g.ellipse(w / 2, 37, 13, 10.5, 0, 0, 7); g.fill(); g.strokeStyle = 'rgba(200, 222, 222, 0.55)'; g.lineWidth = 1.8; g.beginPath(); for (const d of [-5, 0, 5]) { g.moveTo(w / 2 + d, 30); g.lineTo(w / 2 + d * 1.1, 36); } g.stroke();
+    }
+    for (const d of [-1, 1]) {
+      const x = m + d * 14;
+      if (i === 1) { g.strokeStyle = '#a9cf63'; g.lineWidth = 3; g.beginPath(); g.moveTo(x - 7, eye); g.quadraticCurveTo(x, eye + 4, x + 7, eye); g.stroke(); continue; }
+      g.fillStyle = 'rgba(190, 242, 100, 0.28)'; g.beginPath(); g.ellipse(x, eye, 13.5, 11, 0, 0, 7); g.fill();
+      g.fillStyle = '#d9f78e'; g.beginPath(); g.ellipse(x, eye, 8.6, i === 2 ? 7.6 : 6.4, 0, 0, 7); g.fill(); g.strokeStyle = '#1a2225'; g.lineWidth = 2; g.stroke();
+      g.fillStyle = '#1a2225'; g.beginPath(); g.arc(x + 1.5, eye - 2, 3.1, 0, 7); g.fill();
+    }
   },
   bubble(g, w, h) {
     g.beginPath(); g.arc(w / 2, h / 2, w / 2 - 1.6, 0, 7); g.fillStyle = 'rgba(226, 238, 238, 0.55)'; g.fill(); g.strokeStyle = INK; g.lineWidth = 2.4; g.stroke();
@@ -110,11 +137,11 @@ const PAINT: Record<VFrame, (g: G, w: number, h: number, i: number) => void> = {
     for (const d of [-1, 1]) { g.save(); g.translate(m, h - 12); g.scale(d, 1); g.rotate(0.35); g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(9, -10, 19, -1); g.quadraticCurveTo(9, 7, 0, 0); g.fillStyle = '#4f7d3f'; g.fill(); g.strokeStyle = INK; g.lineWidth = 2; g.stroke(); g.restore(); }
   },
   wet(g, _w, _h, i) {
-    g.fillStyle = 'rgba(14, 24, 30, 0.34)'; g.beginPath(); g.ellipse(35, 19, 31, 9, 0, 0, 7); g.fill();
-    g.strokeStyle = 'rgba(214, 232, 236, 0.85)'; g.lineWidth = 2.2; g.lineCap = 'round'; g.beginPath(); g.moveTo(i ? 14 : 38, 10); g.quadraticCurveTo(i ? 22 : 46, 7.5, i ? 30 : 55, 10); g.stroke();
-    for (const [x, y, r] of i ? [[14, 20, 5], [50, 17, 5.4], [26, 24, 7.4], [41, 25, 8.4], [57, 24, 5.6]] : [[24, 17, 5], [46, 18, 5], [13, 23, 6], [31, 25, 8.8], [49, 25, 7]]) barnacle(g, x, y, r);
-    const x = i ? 41 : 31;
-    g.beginPath(); g.moveTo(x, 27); g.quadraticCurveTo(x + 4, 33, x, 36.6); g.quadraticCurveTo(x - 4, 33, x, 27); g.fillStyle = PALE; g.fill(); g.strokeStyle = INK; g.lineWidth = 1.4; g.stroke();
+    g.fillStyle = 'rgba(14, 24, 30, 0.34)'; g.beginPath(); g.ellipse(52, 28, 46, 12, 0, 0, 7); g.fill();
+    g.strokeStyle = 'rgba(214, 232, 236, 0.85)'; g.lineWidth = 2.8; g.lineCap = 'round'; g.beginPath(); g.moveTo(i ? 14 : 62, 17); g.quadraticCurveTo(i ? 25 : 74, 13, i ? 36 : 86, 17); g.stroke();
+    for (const [x, y, r] of i ? [[34, 36, 10.5], [74, 34, 9], [55, 38, 14]] : [[76, 36, 10.5], [28, 34, 9], [49, 38, 14]]) barnacle(g, x, y, r);
+    const x = i ? 55 : 49;
+    g.beginPath(); g.moveTo(x, 41); g.quadraticCurveTo(x + 5.4, 48.5, x, 52.6); g.quadraticCurveTo(x - 5.4, 48.5, x, 41); g.fillStyle = PALE; g.fill(); g.strokeStyle = INK; g.lineWidth = 1.6; g.stroke();
   },
   dry(g, w, h, i) {
     g.lineCap = 'round';
@@ -158,11 +185,11 @@ const strip = (ctx: G, name: VFrame, a: number, b: number, from: number, y: numb
 /** what the bark of a root says, from its end x0 to its end x1, its top at y (only what lies from a to b is drawn): clumps of barnacles down its face
  *  where his spear can reach, tufts of dry grass on it where it cannot */
 export function drawBark(ctx: G, is: 'wet' | 'dry', a: number, b: number, x0: number, x1: number, y: number): void {
-  const w = x1 - x0, inset = is === 'wet' ? 42 : 24, n = Math.max(2, Math.round((w - 2 * inset) / (is === 'wet' ? 92 : 74)) + 1);
+  const w = x1 - x0, wet = is === 'wet', inset = wet ? 54 : 24, room = w - 2 * inset, n = wet ? Math.max(1, Math.round(room / 158) + (room > 60 ? 1 : 0)) : Math.max(2, Math.round(room / 74) + 1);
   for (let k = 0; k < n; k++) {
-    const x = x0 + inset + ((w - 2 * inset) * k) / (n - 1) + (k > 0 && k < n - 1 ? ((k * 37) % 23) - 11 : 0);
+    const x = x0 + inset + (n > 1 ? (room * k) / (n - 1) : room / 2) + (k > 0 && k < n - 1 ? ((k * 37) % 23) - 11 : 0);
     if (x < a - 50 || x > b + 50) continue;
-    if (is === 'wet') put(ctx, 'wet', x, y + 35 + ((k * 5) % 4), 1, 1, 1, k & 1);
+    if (wet) put(ctx, 'wet', x, y + 46 + ((k * 5) % 4), 1, 1, 1, k & 1);
     else put(ctx, 'dry', x, y + 5, k & 1 ? -1 : 1, 0.9 + ((k * 3) % 4) * 0.08, 1, k % 3 === 1 ? 1 : 0);
   }
 }
@@ -181,6 +208,13 @@ export function drawWake(ctx: G, x: number, y: number, v: number, dir: 1 | -1, t
   put(ctx, 'nose', x, y + 5, 1.12 - 0.1 * go, 0.92 - 0.12 * go + 0.12 * Math.sin(t * 3.1), there);
   // (standing, a bubble or two: somebody is breathing down there)
   if (go < 0.3) for (let k = 0; k < 2; k++) { const u = (t * 0.7 + k * 0.5) % 1; put(ctx, 'bubble', x + (k ? 19 : -17), y + 4 - 12 * u, 0.6 + 0.5 * u, undefined, there * (u < 0.85 ? 1 : 0)); }
+}
+/** himself under the water, the spear's line at x: `there` of him (0..1), his head on the side `side` of it, `top` how far the spear is out (px):
+ *  he looks up, he blinks, his arm goes up */
+export function drawLurk(ctx: G, x: number, y: number, side: 1 | -1, there: number, top: number, t: number): void {
+  if (there <= 0) return;
+  const f = V_FRAMES.lurk, i = top > 0 ? 2 : (t * 0.9) % 1 > 0.9 ? 1 : 0;
+  put(ctx, 'lurk', x, y + 4 + f.h + 26 * (1 - there), side < 0 ? 1 : -1, 1, there, i);
 }
 /** he eats: bubbles over the place, and now and then bones thrown out */
 export function drawMeal(ctx: G, x: number, y: number, s: number, t: number): void {

@@ -26,6 +26,8 @@ import { ROPE_K } from './heroRope.ts';
 import { validateStage } from './levelCheck.ts';
 import { setDifficulty } from './difficulty.ts';
 import type { TheVPiece, VNow } from './pieces/theVPiece.ts';
+import { emptyGuideView, toScreenX, toScreenY, type GuideView } from './dotGuideView.ts';
+import { BUBBLE_TAG_H, cardOnDanger, cardOnWant, dangerRects, fallbackSafeArea, lawRects, placeBubble, pokeyRect, wantRects } from './dotGuidePerch.ts';
 
 type Setting = 'normal' | 'easy';
 const BOTH = ['normal', 'easy'] as const;
@@ -57,12 +59,17 @@ test('he strolls: seen first, a beat behind, slower than a run, stopping where P
     let first = -1, seen = -1;
     run(r, 100, {}, () => { if (first < 0 && q.since >= 0) first = q.t; if (seen < 0 && moments(r).includes(V_MOMENTS.seen)) seen = 1; });
     assert.ok(seen > 0 && q.there === 1, 'he is there to be seen');
-    until(r, 200, {}, () => q.mode === 'stroll' && Math.abs(q.v) < 5 && Math.abs(q.x - r.p.x) < 20);
-    assert.ok(Math.abs(q.x - r.p.x) < 20, `under him where he stands: ${Math.round(q.x)}, ${Math.round(r.p.x)}`);
+    // between two pokes he waits a little way behind; he runs in before the rings, never after them
+    until(r, 300, {}, () => q.since > 0);
+    until(r, 100, {}, () => q.since < 0);
+    assert.ok(until(r, 90, {}, () => Math.abs(q.v) < 5 && Math.abs(Math.abs(q.x - r.p.x) - V.aside) < 14) >= 0, `he waits ${Math.round(Math.abs(q.x - r.p.x))} px off`);
+    let ran = 0;
+    until(r, 200, {}, () => { ran = Math.max(ran, Math.abs(q.v)); return q.since >= 0; });
+    assert.ok(ran > V.speed && Math.abs(q.x - r.p.x) <= V.at + 2, `he ran in at ${Math.round(ran)} px/s, to ${Math.round(Math.abs(q.x - r.p.x))} px`);
     // a run leaves him behind; then he comes up again
     let far = 0, top = 0;
     run(r, 36, { right: true }, () => { far = Math.max(far, r.p.x - q.x); top = Math.max(top, Math.abs(q.v)); });
-    assert.ok(far > 60 && top <= V.speed + 14, `left ${Math.round(far)} px behind, at most ${Math.round(top)} px/s`);
+    assert.ok(far > 60 && top <= 200, `left ${Math.round(far)} px behind, at most ${Math.round(top)} px/s`);
     assert.ok(until(r, 200, {}, () => q.since < 0 && Math.abs(q.x - r.p.x) < 24) >= 0, 'and he comes up again');
     // back the other way: he turns, and that takes him a moment
     until(r, 60, {}, () => q.mode === 'stroll' && q.rest > 0.5);
@@ -71,6 +78,23 @@ test('he strolls: seen first, a beat behind, slower than a run, stopping where P
     run(r, 30, { left: true }, () => { n++; if (turned < 0 && q.dir !== d0) turned = n / 30; });
     if (d0 > 0) assert.ok(turned >= V.turn - 0.05, `he turned after ${turned} s, from x ${Math.round(x0)}`);
     run(r, 600, { left: true }, () => { for (const k of piece(r).now) assert.ok(k.x >= k.row.x0 && k.x <= k.row.x1); });
+  });
+});
+
+test('there is one of him: walking from one stretch to the next he is never seen in both', () => {
+  setDifficulty('normal');
+  onToy(() => {
+    const T = vRow('normal'), r = at(T.half[0] + 40, LOW), w = piece(r), all = new Set<number>();
+    r.safe = true;
+    run(r, 60, {});
+    // (carried along over the bank and on, at a walk, to and fro)
+    for (const [a, b] of [[T.half[0] + 40, T.road[0] + 300], [T.road[0] + 300, T.half[0] + 40]]) for (let i = 0; i <= 200; i++) {
+      put(r, a + ((b - a) * i) / 200, 700); r.p.vy = 0; r.frame({});
+      const seen = w.now.filter((q) => q.there > 0);
+      seen.forEach((q) => all.add(w.now.indexOf(q)));
+      assert.ok(seen.length <= 1, `at ${Math.round(r.p.x)}: ${seen.length} of him`);
+    }
+    assert.ok(all.has(0) && all.has(1), 'he was in both, one after the other');
   });
 });
 
@@ -163,6 +187,60 @@ test('an inch short: hanging still it never has him, both settings, end to end; 
   assert.ok(Math.abs((f.h - f.gy) * ROPE_K - TOES.down) < 3 && Math.abs((132 + (k.h - 132) * 0.5 - k.gy) * ROPE_K - TOES.up) < 3);
 });
 
+test('under a marked root (clawRoot.ts): still, an inch short for as long as he hangs; creeping, or going round it, it has him; its height is checked', () => {
+  const layout = (up = 138) => (s: Setting): DirectLayout => {
+    const T = vRow(s), b = vToyLayout(s), c = b.beats[2];
+    // (the toy's rope gives way to a marked root, its underside `up` over the water)
+    b.beats[2] = { ...c, roots: undefined, clawRoots: [{ x0: T.hang[0], x1: T.hang[1], y: 784 - up - 38, roll: true, catch: true, round: 'both', trunk: { x0: T.hang[1] - 74, x1: T.hang[1] - 4 } }] };
+    return b;
+  };
+  for (const s of BOTH) {
+    setDifficulty(s);
+    onToy(() => {
+      const T = vRow(s), mid = (T.hang[0] + T.hang[1]) / 2, under = (x: number) => { const { r, q } = hung(x); return { r, q }; };
+      const a = under(mid), hp = a.r.p.hp;
+      let pokes = 0, was = 'quiet';
+      run(a.r, 30 * 12, {}, () => { if (a.q.phase === 'hang' && was !== 'hang') pokes++; was = a.q.phase; });
+      assert.ok(pokes >= 2 && a.r.p.hp === hp && a.r.p.hanging && a.r.p.clawStill! > 5 && moments(a.r).includes(V_MOMENTS.short), `${s}: still, ${pokes} pokes, ${a.r.p.hp} of ${hp}`);
+      const b = under(T.hang[0] + 70);
+      until(b.r, 300, {}, () => b.q.phase === 'rings');
+      assert.ok(until(b.r, 90, { right: true }, () => b.r.p.invincibleTimer > 0) >= 0, `${s}: creeping on, it has him`);
+      run(b.r, 20, {});
+      assert.ok(b.r.p.grounded && !b.r.p.hanging, 'back on a root');
+      // (rolling down into it as it comes up)
+      const c = at(mid, 784 - 138 - 38 - 2);
+      assert.ok(until(c, 60, {}, () => c.p.grounded) >= 0);
+      const q = piece(c).now[2];
+      until(c, 400, {}, () => q.phase === 'rings' && q.u > 0.72);
+      assert.ok(until(c, 40, { down: true }, () => c.p.invincibleTimer > 0) >= 0, `${s}: going round it as the spear comes, it has him`);
+    }, layout());
+    assert.throws(() => layDirect(threadFixtureLevel(V_TOY), layout(126)(s), s), /under the marked root at x \d+ his hands are 126 px over the water: 130 to 142 .* or 152 and more/);
+  }
+});
+
+test('no card on his face, nor on the rings or the spear: one put down keeps off them, one lying there is seen, both shapes of the phone', () => {
+  setDifficulty('normal');
+  onToy(() => {
+    const T = vRow('normal'), H = 48;
+    for (const [how, sim, k] of [['on a root', at(T.road2[0] + 120, LOW), 1], ['hanging', hung((T.hang[0] + T.hang[1]) / 2).r, 2]] as const) for (const phase of ['rings', 'hang']) {
+      const q = piece(sim).now[k];
+      // (on a root he steps off the spot, or it has him)
+      if (phase === 'hang' && k === 1) sim.p.x += 40;
+      assert.ok(until(sim, 400, {}, () => q.phase === phase) >= 0);
+      for (const [w, h, zoom] of [[844, 390, 0.8], [390, 844, 0.89]] as const) {
+        const v: GuideView = Object.assign((sim.e as unknown as { guideView(o: GuideView): GuideView }).guideView(emptyGuideView()), { cssW: w, cssH: h, zoom });
+        v.camX = v.px - (w * (w > h ? 0.4 : 0.3)) / zoom; v.camY = v.py - (h * (w > h ? 0.55 : 0.52)) / zoom;
+        const wide = Math.min(260, w - 60), face = [q.px + q.side * 25, q.w.y + q.near + 38] as const, name = `${how}, ${phase}, ${w}x${h}`;
+        assert.ok(cardOnDanger(v, toScreenX(v, face[0]) - wide / 2, toScreenY(v, face[1]) - H / 2, wide, H), `${name}: a card on his face is seen`);
+        const c = placeBubble(toScreenX(v, sim.p.x), toScreenY(v, sim.p.y - 90), wide, H, fallbackSafeArea(w, h), [...dangerRects(v, []), pokeyRect(v)], ['above', 'left', 'right', 'below'], 26, [pokeyRect(v, 24)], 26, pokeyRect(v, 24), lawRects(v, [], 24), [], [], wantRects(v, []));
+        const over = (x: number, y: number) => { const sx = toScreenX(v, x), sy = toScreenY(v, y); return sx > c.x && sx < c.x + wide && sy > c.y - BUBBLE_TAG_H && sy < c.y + H; };
+        assert.ok(!over(face[0], face[1]) && !over(q.px, q.w.y) && !over(q.px, q.w.y - 40) && !over(sim.p.x, sim.p.y - 40), `${name}: one put down is off all of it`);
+        assert.ok(cardOnWant(v, toScreenX(v, sim.p.x) - wide / 2, toScreenY(v, face[1]) - H / 2, wide, H));
+      }
+    }
+  });
+});
+
 test('feed him: he goes and eats as long as the row says, burps, and only then pokes; put back at his flag, the fruit hangs there again', () => {
   for (const s of BOTH) {
     setDifficulty(s);
@@ -173,7 +251,7 @@ test('feed him: he goes and eats as long as the row says, burps, and only then p
       assert.equal(q.fruit[0].state, 'hang');
       r.frame({ punch: true });
       assert.ok(until(r, 40, {}, () => q.fruit[0].state === 'in') >= 0, `${s}: knocked in`);
-      assert.ok(until(r, 120, { right: true }, () => q.mode === 'eat') >= 0, `${s}: he goes to it`);
+      assert.ok(until(r, 120, {}, () => q.mode === 'eat') >= 0, `${s}: he goes to it`);
       assert.ok(Math.abs(q.x - T.fruit) < 16);
       const eat = 6 * (s === 'easy' ? V.easyEat : 1);
       let n = 0;
