@@ -91,7 +91,7 @@ import { revealSet, setBackdropStage } from './paintedBackdrops.ts';
 import { stageBackdropStem } from './stageBackdrops.ts'; // (ENG-W6A)
 import type { NeighboursPiece } from './pieces/neighboursPiece.ts'; // (ENG-W6HERD)
 import { setSkyHour, skyHour } from './skyHours.ts'; // (ENG-W6A)
-import { DARK_TOPS, drawDarkTops } from './darkTops.ts'; // (ENG-LIGHT)
+import { drawDarkTops } from './darkTops.ts'; // (ENG-LIGHT)
 import { lightBackdrop, MOOD_LOOK } from './w5LightLook.ts'; // (ENG-LIGHT)
 import { lightByOf, lightStem } from './w5LightRow.ts';
 import { deepTone, drawGapMist, dropFloor, gapLight } from './w5GapMist.ts';
@@ -10732,7 +10732,7 @@ export class GameEngine {
       const { lights, dark } = this.veilDraw;
       drawDarkness(ctx, this.camera.viewportWidth, this.camera.viewportHeight, this.darkShow, { x: this.player.x - cx0, y: this.player.y - 30 - cy0 }, lights!, this.gameTime, veilVignette ? { ...dark, under: veilVignette } : dark);
       // (in an hour of its own: where it glows he can stand, darkTops.ts, ENG-LIGHT)
-      if (skyHour()) drawDarkTops(ctx, this.platforms, { x: cx0, y: cy0, w: this.camera.viewportWidth, h: this.camera.viewportHeight }, this.litAt, this.darkShow * (this.nightPiece ? DARK_TOPS.breath : 1));
+      if (skyHour()) drawDarkTops(ctx, this.platforms, { x: cx0, y: cy0, w: this.camera.viewportWidth, h: this.camera.viewportHeight }, this.litAt, this.darkShow, this.nightPiece);
       if (this.lanternRun) {
         this.lanternRun.drawOver(ctx, cx0, cy0, this.gameTime);
         // (the jar gauge under the lives, in screen px)

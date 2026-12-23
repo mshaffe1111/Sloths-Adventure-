@@ -6,9 +6,9 @@ import { DARK_TOPS, drawDarkTops, openTop, rimAt, type DarkTop } from './darkTop
 
 const top = (o: Partial<DarkTop>): DarkTop => ({ x: 0, y: 500, width: 400, height: 60, type: 'solid', ...o });
 const view = { x: 0, y: 0, w: 390, h: 844 };
-function laid(tops: DarkTop[], lit: (x: number, y: number) => number, a = 1, v = view) {
+function laid(tops: DarkTop[], lit: (x: number, y: number) => number, a = 1, v = view, own = false) {
   const out: Array<{ x: number; y: number; w: number; k: number }> = [], ctx = { globalAlpha: 1, drawImage(...n: number[]) { out.push({ x: n[5], y: n[6], w: n[7], k: this.globalAlpha }); } };
-  drawDarkTops(ctx as unknown as CanvasRenderingContext2D, tops, v, lit, a);
+  drawDarkTops(ctx as unknown as CanvasRenderingContext2D, tops, v, lit, a, own);
   assert.equal(ctx.globalAlpha, 1);
   return out;
 }
@@ -40,7 +40,9 @@ test('it never runs past his footing, thins out at its ends, and costs a few sma
   assert.ok(busy.reduce((a, q) => a + q.w * 34, 0) < 390 * 844 * 0.09, 'under a tenth of the view');
 });
 
-test('in a night he lights himself it is only a breath', () => {
+test('in a night he lights himself: a breath on the banks, and nothing at all on a root or a board, or it would show him the next one before the light does', () => {
   assert.ok(DARK_TOPS.breath <= 0.35);
-  assert.ok(Math.max(...laid([top({})], () => 0.2, DARK_TOPS.breath).map((q) => q.k)) <= DARK_TOPS.breath + 0.03);
+  const bank = laid([top({ height: 400 })], () => 0.2, 1, view, true);
+  assert.ok(bank.length > 0 && Math.max(...bank.map((q) => q.k)) <= DARK_TOPS.breath + 0.03);
+  for (const q of [{ height: 54, art: 'stilt' }, { height: 100, art: 'stilt' }, { height: 38, art: 'claw' }, { height: 24, art: 'deck' }]) assert.equal(laid([top(q)], () => 0.2, 1, view, true).length, 0);
 });

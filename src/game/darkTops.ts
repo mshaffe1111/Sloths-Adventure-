@@ -8,8 +8,9 @@ import { canvasLost } from './canvasLost.ts';
 
 export interface DarkTop { x: number; y: number; width: number; height: number; type: string; art?: string; bed?: true; broken?: boolean; tide?: 'out' | 'under'; mud?: object }
 /** `from`..`full`: how lit a place is (0..1) where the rim is at its full, and where it is gone; `step`: how far apart that is asked (px); `end`: it thins out over this much
- *  at each end; `breath`: in a night whose light he brings himself (6-6's pods are the light, and find the way) it is only a breath */
-export const DARK_TOPS = { full: 0.72, gone: 0.96, step: 28, end: 22, breath: 0.3 } as const;
+ *  at each end; `breath`: in a night whose light he brings himself (6-6's pods are the light, and find the way) it is only a breath, and
+ *  on the banks alone (`earth`: ground this deep), never on a root or a board over the gray: to be shown the next one is that night's game (DIRECT-58) */
+export const DARK_TOPS = { full: 0.72, gone: 0.96, step: 28, end: 22, breath: 0.3, earth: 140 } as const;
 /** the strip (world px), and how far down it a top's own edge lies */
 export const RIM = { w: 420, h: 34, edge: 16 } as const;
 const DENSITY = 2;
@@ -65,13 +66,15 @@ function rimStrip(): HTMLCanvasElement | null {
 /** bake it as a dark stage starts, never in play */
 export function warmDarkTops(): void { rimStrip(); }
 
-/** lay them over the veil (view px): `lit`: how lit a world point is; `a`: how much of them there is */
-export function drawDarkTops(ctx: CanvasRenderingContext2D, tops: readonly DarkTop[], v: { x: number; y: number; w: number; h: number }, lit: (x: number, y: number) => number, a: number): void {
+/** lay them over the veil (view px): `lit`: how lit a world point is; `a`: how much of them there is; `ownLight`: the night he lights himself */
+export function drawDarkTops(ctx: CanvasRenderingContext2D, tops: readonly DarkTop[], v: { x: number; y: number; w: number; h: number }, lit: (x: number, y: number) => number, a: number, ownLight = false): void {
+  if (ownLight) a *= DARK_TOPS.breath;
   if (a <= 0.01) return;
   const c = rimStrip();
   if (!c) return;
   const was = ctx.globalAlpha, { step, end } = DARK_TOPS;
   for (const p of tops) {
+    if (ownLight && p.height < DARK_TOPS.earth) continue;
     if (p.y < v.y - RIM.h || p.y > v.y + v.h + RIM.h || p.x > v.x + v.w || p.x + p.width < v.x) continue;
     for (const [l, r] of openTop(p, tops)) {
       const lay = (x0: number, x1: number, k: number) => {
