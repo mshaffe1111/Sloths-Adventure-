@@ -130,11 +130,14 @@ function makePair(name: InkFrame, w: number): Pair | null {
     a.globalCompositeOperation = 'source-over';
   }
   if (!inkOf(paint, b)) return null;
+  // (in its own paint, not the stage's hour, skyHours.ts: the green moss coming in on the paper is the picture; the hour took it to brown)
   const p = { ink, paint, w, h: f.h * k, top: f.top * k };
   pairs.set(key, p);
   return p;
 }
 export function freeInk(): void {
+  for (const c of [cut, inkCut]) if (c) c.width = c.height = 0;
+  cut = inkCut = null;
   for (const p of pairs.values()) p.ink.width = p.paint.width = 0;
   pairs.clear();
   if (liana) { liana.ink.width = liana.paint.width = 0; liana = null; }
@@ -210,26 +213,113 @@ export function inkTwin(pic: HTMLCanvasElement): HTMLCanvasElement {
   twins.set(pic, c);
   return c;
 }
-const TILE = 40, MIX = 10;
-/** a picture over the world box (x, y, w, h), ink where there is no colour yet, painted where there is: in one piece where it is all the one, else in
- *  squares, each run of alike ones together */
-export function stampInked(ctx: Ctx, pic: HTMLCanvasElement, x: number, y: number, w: number, h: number, k: Colour): void {
-  const nx = Math.max(1, Math.ceil(w / TILE)), ny = Math.max(1, Math.ceil(h / TILE)), tw = w / nx, th = h / ny, q = (i: number, j: number) => Math.round(k(x + (i + 0.5) * tw, y + (j + 0.5) * th) * MIX);
-  const first = q(0, 0);
-  let one = true;
-  for (let j = 0; j < ny && one; j++) for (let i = 0; i < nx && one; i++) one = q(i, j) === first;
-  const lay = (a: number, b: number, c: number, d: number, m: number) => {
-    const X = a * tw, Y = c * th, W = Math.min(w - X, (b - a) * tw + 0.4), H = Math.min(h - Y, (d - c) * th + 0.4), put = (p: HTMLCanvasElement) => { const sx = p.width / w, sy = p.height / h; ctx.drawImage(p, X * sx, Y * sy, W * sx, H * sy, x + X, y + Y, W, H); };
-    if (m < MIX) put(inkTwin(pic));
-    if (m > 0) { ctx.globalAlpha = m / MIX; put(pic); ctx.globalAlpha = 1; }
-  };
-  if (one) { lay(0, nx, 0, ny, first); return; }
-  for (let j = 0; j < ny; j++) for (let i = 0; i < nx;) { const m = q(i, j); let e = i + 1; while (e < nx && q(e, j) === m) e++; lay(i, e, j, j + 1, m); i = e; }
+const MIX = 10, /** how far apart a picture's colour is asked (px) */ ROW = 40, /** a half inked picture's size, a share of the painted one's */ FINE = 0.62;
+/** two scratches: the paper over a picture, a texel a sheet's, and its ink under that paper alone */
+let cut: HTMLCanvasElement | null = null, inkCut: HTMLCanvasElement | null = null;
+const room = (c: HTMLCanvasElement | null, w: number, h: number): HTMLCanvasElement | null => { const q = c ?? canvas(8, 8); if (q && (q.width < w || q.height < h)) { q.width = Math.max(q.width, w); q.height = Math.max(q.height, h); } return q; };
+/** THE PICTURE HALF INKED, soft as the paper's own holes: the paper lying over it says how much is ink, the rest is paint (added, never one over the other, or
+ *  paint shows through ink that is thin itself). Kept in `into` where there is one */
+function soaked(q: Seen, paper: HTMLCanvasElement, into?: HTMLCanvasElement | null): HTMLCanvasElement | null {
+  const twin = inkTwin(q.pic), w = Math.ceil(q.w / SHEET) + 1, h = Math.ceil(q.h / SHEET) + 1, W = Math.ceil(q.pic.width * FINE), H = Math.ceil(q.pic.height * FINE);
+  cut = room(cut, w, h); inkCut = room(inkCut, W, H);
+  const mix = into?.width ? into : canvas(W, H), g = mix?.getContext('2d'), c = cut?.getContext('2d'), k = inkCut?.getContext('2d');
+  if (!mix || !cut || !inkCut || !g || !c || !k) return null;
+  // (out of the world there is no sheet: ink)
+  const x = q.x / SHEET, y = q.y / SHEET, over = (to: Ctx) => to.drawImage(cut!, 0, 0, q.w / SHEET, q.h / SHEET, 0, 0, W, H);
+  c.fillStyle = '#000';
+  c.fillRect(0, 0, w, h);
+  c.clearRect(-x, -y, paper.width, paper.height);
+  c.drawImage(paper, -x, -y);
+  k.globalCompositeOperation = 'copy';
+  k.drawImage(twin, 0, 0, W, H);
+  k.globalCompositeOperation = 'destination-in';
+  over(k);
+  g.globalCompositeOperation = 'copy';
+  g.drawImage(q.pic, 0, 0, W, H);
+  g.globalCompositeOperation = 'destination-out';
+  over(g);
+  g.globalCompositeOperation = 'lighter';
+  g.drawImage(inkCut, 0, 0, W, H, 0, 0, W, H);
+  return mix;
+}
+/** let its half inked pictures go (they are made again from the paper when they are next needed) */
+export function dropMix(q: Seen): void { for (const c of [q.mix, q.mix2]) if (c) c.width = 0; q.mix = q.mix2 = undefined; q.kind = q.turn = undefined; }
+/**
+ * ANOTHER PIECE'S PICTURES ON THE PAPER, each in one draw: all ink, all painted, or half and half with a soft edge. To make one half and half takes a few
+ * draws, so the paper is LOOKED AT (a copy, a texel a sheet's), one picture a frame is made from that look, and when all in the view are made they are
+ * shown together: made each at its own moment, two that meet would show a line where they do
+ */
+export class Inked {
+  readonly all = new Map<string, Seen>();
+  private readonly look: Array<{ cv: HTMLCanvasElement | null; field: Uint8Array }>;
+  private turn = 0;
+  private busy = false;
+  /** the paper has changed since the last look */
+  private due = true;
+  private clock = 0;
+  constructor(private readonly paper: HTMLCanvasElement | null, private readonly grid: { field: Uint8Array; colour(x: number, y: number, f?: Uint8Array): number }) {
+    this.look = [0, 1].map(() => ({ cv: paper && canvas(paper.width, paper.height), field: new Uint8Array(grid.field.length) }));
+    this.see(0);
+  }
+  /** a look at the paper as it is now */
+  private see(n: number) {
+    const { cv, field } = this.look[n], g = cv?.getContext('2d');
+    field.set(this.grid.field);
+    if (g && this.paper) { g.globalCompositeOperation = 'copy'; g.drawImage(this.paper, 0, 0); }
+  }
+  private judge(q: Seen, f: Uint8Array): readonly [number, number] {
+    const nx = Math.max(1, Math.ceil(q.w / ROW)), ny = Math.max(1, Math.ceil(q.h / ROW));
+    let lo = 1, hi = 0, sum = 0;
+    for (let j = 0; j <= ny; j++) for (let i = 0; i <= nx; i++) { const m = this.grid.colour(q.x + (i * q.w) / nx, q.y + (j * q.h) / ny, f); if (m < lo) lo = m; if (m > hi) hi = m; sum += m; }
+    return [hi < 0.02 ? 0 : lo > 0.98 ? 1 : 2, sum];
+  }
+  draw(ctx: Ctx, pic: HTMLCanvasElement, x: number, y: number, w: number, h: number) {
+    const key = `${x}:${y}:${w}`;
+    let q = this.all.get(key);
+    if (!q) this.all.set(key, (q = { pic, x, y, w, h }));
+    q.asked = this.clock;
+    if (q.kind === undefined) { const { cv, field } = this.look[0]; [q.kind, q.sum] = this.judge(q, field); if (q.kind === 2 && cv) q.mix = soaked(q, cv, q.mix); }
+    ctx.drawImage((q.kind === 2 && q.mix) || (q.kind ? pic : inkTwin(pic)), x, y, w, h);
+  }
+  /** a frame: `wet`, colour is coming in somewhere */
+  step(dt: number, wet: boolean) {
+    this.clock += dt;
+    this.due ||= wet;
+    if (!this.busy) { if (!this.due) { this.rest(); return; } this.due = false; this.busy = true; this.turn++; this.see(1); }
+    const [now, next] = this.look;
+    for (const q of this.all.values()) {
+      if (q.kind === undefined) continue;
+      if (this.clock - q.asked! > 0.25) { dropMix(q); continue; }
+      if (q.turn === this.turn) continue;
+      q.turn = this.turn;
+      [q.kind2, q.sum2] = this.judge(q, next.field);
+      if (q.kind2 !== 2 || !next.cv) continue;
+      // (as good as it was: it is kept)
+      if (q.kind === 2 && q.sum2 - q.sum! < 0.3) { q.kind2 = undefined; continue; }
+      q.mix2 = soaked(q, next.cv, q.mix2);
+      return;
+    }
+    // (all of them are made: they are shown, and the look is the one a picture new in the view is made from)
+    for (const q of this.all.values()) {
+      if (q.turn !== this.turn || q.kind2 === undefined) continue;
+      q.kind = q.kind2; q.sum = q.sum2;
+      if (q.kind === 2) [q.mix, q.mix2] = [q.mix2, q.mix];
+      else { for (const c of [q.mix, q.mix2]) if (c) c.width = 0; q.mix = q.mix2 = undefined; }
+    }
+    this.look[0] = next; this.look[1] = now;
+    this.busy = false;
+  }
+  /** no colour is coming in: the second pictures go */
+  private rest() { for (const q of this.all.values()) if (q.mix2) { q.mix2.width = 0; q.mix2 = undefined; } }
+  /** all of it as it is this moment: for the look back, a few at a time */
+  onto(ctx: Ctx, some: readonly Seen[]) { for (const q of some) { dropMix(q); const [kind] = this.judge(q, this.grid.field), mix = kind === 2 && this.paper ? soaked(q, this.paper) : null; ctx.drawImage(mix ?? (kind ? q.pic : inkTwin(q.pic)), q.x, q.y, q.w, q.h); if (mix) mix.width = 0; } }
+  get bytes(): number { let n = 0; for (const q of this.all.values()) for (const c of [q.mix, q.mix2]) if (c) n += c.width * c.height * 4; return n; }
+  free() { for (const q of this.all.values()) dropMix(q); for (const l of this.look) if (l.cv) l.cv.width = 0; }
 }
 
 // ───────────── lianas
 /** one hanging liana of the world's own, baked once in ink and in colour: its leafy head, a middle that is laid again and again, its end */
-const LIANA = { w: 210, up: 56, len: 420, head: 150, foot: 130 } as const;
+const LIANA = { w: 210, up: 56, len: 308, head: 61.6, /** two half turns of its strands: it repeats whole */ mid: 61.6, foot: 61.6 } as const;
 let liana: { ink: HTMLCanvasElement; paint: HTMLCanvasElement } | null = null;
 export function warmLiana(): boolean {
   if (liana) return true;
@@ -249,18 +339,15 @@ export function drawInkLiana(ctx: Ctx, x: number, top: number, len: number, ang:
   ctx.translate(x, top);
   ctx.rotate(-ang);
   // (from `a` to `b` of the baked one, laid at `at` down this one)
-  const lay = (a: number, b: number, at: number, h: number, over = false) => {
-    const m = Math.round(k(x + sin * (at + h / 2), top + cos * (at + h / 2)) * MIX) / MIX, put = (p: HTMLCanvasElement) => ctx.drawImage(p, 0, (L.up + a) * DENSE, p.width, (b - a) * DENSE, -L.w / 2, over ? -at - h - 0.5 : at, L.w, h + 0.5);
-    if (over) ctx.scale(1, -1);
+  const lay = (a: number, b: number, at: number, h: number) => {
+    const m = Math.round(k(x + sin * (at + h / 2), top + cos * (at + h / 2)) * MIX) / MIX, put = (p: HTMLCanvasElement) => ctx.drawImage(p, 0, (L.up + a) * DENSE, p.width, (b - a) * DENSE, -L.w / 2, at, L.w, h + 0.5);
     if (m < 1) put(liana!.ink);
     if (m > 0) { ctx.globalAlpha = m; put(liana!.paint); ctx.globalAlpha = 1; }
-    if (over) ctx.scale(1, -1);
   };
-  // (its middle an odd number of times over, every second one upside down: each join is one end laid against itself, so none shows)
-  const mid = L.len - L.head - L.foot, head = Math.min(L.head, len * 0.4), foot = Math.min(L.foot, len * 0.35), rest = len - head - foot, n = 2 * Math.max(0, Math.round((rest / mid - 1) / 2)) + 1, h = rest / n;
+  const head = Math.min(L.head, len * 0.4), foot = Math.min(L.foot, len * 0.35), n = Math.max(1, Math.round((len - head - foot) / L.mid)), h = (len - head - foot) / n;
   lay(-L.up, 0, -L.up, L.up);
   lay(0, L.head, 0, head);
-  for (let i = 0; i < n; i++) lay(L.head, L.head + mid, head + i * h, h, i % 2 === 1);
+  for (let i = 0; i < n; i++) lay(L.head, L.head + L.mid, head + i * h, h);
   lay(L.len - L.foot, L.len + 8, len - foot, foot + 8);
   ctx.restore();
 }
@@ -556,13 +643,22 @@ export function drawBlot(ctx: Ctx, i: number, x: number, y: number, hue: string,
 
 // ───────────── the look back
 /** a picture another piece showed him, and where it stands (world px) */
-export interface Seen { pic: HTMLCanvasElement; x: number; y: number; w: number; h: number }
+export interface Seen {
+  pic: HTMLCanvasElement; x: number; y: number; w: number; h: number;
+  /** what it is now (0 all ink, 1 all painted, 2 half and half; none: not asked yet), how much colour lay on it then, and its half inked picture */
+  kind?: number; sum?: number; mix?: HTMLCanvasElement | null;
+  /** the same as it will be when the next look at the paper is shown (`turn`: which look) */
+  turn?: number; kind2?: number; sum2?: number; mix2?: HTMLCanvasElement | null;
+  /** when it was last drawn (s) */
+  asked?: number;
+}
 export interface PictureOf {
   row: { x0: number; x1: number; top: number; foot: number };
   sun: { x: number; y: number; r: number };
   paper: HTMLCanvasElement | null;
   pieces: readonly InkPiece[];
   seen: readonly Seen[];
+  inked: Inked;
   lianas: ReadonlyArray<{ x: number; top: number; bottom: number }>;
   /** water that lies at the foot of it (its top) */
   water: ReadonlyArray<{ x0: number; x1: number; y: number }>;
@@ -595,8 +691,13 @@ export class Picture {
     if (n === 1) { this.edge(g, this.cv); return; }
     const a = (n - 2) * PART;
     if (a < of.pieces.length) { this.onto((c) => { for (const q of of.pieces.slice(a, a + PART)) { const p = pairs.get(q.key); if (p) c.drawImage(q.on ? p.paint : p.ink, q.x, q.y, q.w, q.h); } }); return; }
+    // (a few a step: each is cut to its own ink, and that is let go at once)
+    const SOME = 10, b = (n - 2 - Math.ceil(of.pieces.length / PART)) * SOME;
+    if (b < of.seen.length) {
+      this.onto((c) => of.inked.onto(c, of.seen.slice(b, b + SOME)));
+      return;
+    }
     this.onto((c) => {
-      for (const q of of.seen) stampInked(c, q.pic, q.x, q.y, q.w, q.h, of.colour);
       for (const l of of.lianas) drawInkLiana(c, l.x, l.top, l.bottom - l.top, 0, of.colour);
     });
     this.done = true;

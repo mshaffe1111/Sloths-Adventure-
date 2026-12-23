@@ -678,8 +678,8 @@ const LIANA_FIT: Record<number, { ax: number; strand: number; capT: number; capB
   2: { ax: 0.54, strand: 0.25, capT: 0.33, capB: 0.24, lift: 0 },
   3: { ax: 0.5, strand: 0.25, capT: 0.28, capB: 0.12, lift: 0.04 },
   4: { ax: 0.55, strand: 0.15, capT: 0.12, capB: 0.28, lift: 0.04 },
-  // (its loose end: LOOSE_END, the caps are shares of the picture without its loop)
-  6: { ax: 0.5, strand: 0.22, capT: 0.24, capB: 0.32, lift: 0.04 },
+  // (its loose end: LOOSE_END; the caps are its head and its end)
+  6: { ax: 0.52, strand: 0.22, capT: 0.2225, capB: 0.1944, lift: 0.029 },
 };
 const LIANA_DEFAULT = { ax: 0.5, strand: 0.22, capT: 0.16, capB: 0.16, lift: 0.04 };
 let lianaTops = true;
@@ -691,24 +691,46 @@ export function setLianaTops(on: boolean) {
 const SWING_LIANA_FROM_W1 = new Set([2, 9]);
 /**
  * A painted liana that ends in a LOOP hangs with a LOOSE END instead (the lead, 12-23: no rope or liana in a children's game ends in a loop; ENG-W6STROKE):
- * its picture down to where the loop begins (`cut`, a share of its height), its last stretch drawn in to a point. By world; the others are the lead's to say
+ * its head (down to `head`, a share of the painting's height), one half turn of its two strands (`turn` tall) laid `n` times, the last `end` of them drawn
+ * in to a point. By world; the others are the lead's to say
  */
-const LOOSE_END: Record<number, { cut: number; taper: number }> = { 6: { cut: 0.6, taper: 0.34 } };
-const loose = new Map<number, { img: HTMLCanvasElement; f: { x: number; y: number; w: number; h: number } }>();
+const LOOSE_END: Record<number, { head: number; turn: number; n: number; end: number }> = { 6: { head: 0.31, turn: 0.135, n: 8, end: 2 } };
+const loose = new Map<string, { img: HTMLCanvasElement; f: { x: number; y: number; w: number; h: number } }>();
 /** the liana `f` of `img` with its loose end, made once a world; null where there is no canvas to make it on */
 function looseEnd(w: number, img: CanvasImageSource, f: { x: number; y: number; w: number; h: number }, ax: number) {
-  const had = loose.get(w);
+  const key = `${w}|${skyHourKey()}`, had = loose.get(key), hour = skyHour();
   if (had && had.img.width) return had;
-  const { cut, taper } = LOOSE_END[w], c = document.createElement('canvas'), h = Math.round(f.h * cut), from = Math.round(h * (1 - taper));
-  c.width = Math.ceil(f.w); c.height = h;
-  const g = c.getContext('2d');
-  if (!g) return null;
-  g.drawImage(img, f.x, f.y, f.w, from, 0, 0, f.w, from);
+  const L = LOOSE_END[w], u = Math.round(f.h * L.turn), top = Math.round(f.h * L.head), over = Math.round(u * 0.3), h = top + u * L.n, from = h - u * L.end;
+  const make = (x: number, y: number) => { const c = document.createElement('canvas'); c.width = x; c.height = y; return c; };
+  const c = make(Math.ceil(f.w), h), whole = make(c.width, h + over), bit = make(c.width, u + over), g = c.getContext('2d'), q = whole.getContext('2d'), b = bit.getContext('2d');
+  if (!g || !q || !b) return null;
+  // (a half turn, its upper edge coming in softly over the one before it)
+  const l = f.w * (ax - 0.22), sw = f.w * 0.46; // (the strand alone, not the head's fringe)
+  b.drawImage(img, f.x + l, f.y + top - over, sw, u + over, l, 0, sw, u + over);
+  const soft = b.createLinearGradient(0, 0, 0, over);
+  soft.addColorStop(0, 'rgba(0, 0, 0, 0)'); soft.addColorStop(1, 'rgba(0, 0, 0, 1)');
+  b.globalCompositeOperation = 'destination-in';
+  b.fillStyle = soft;
+  b.fillRect(0, 0, c.width, u + over);
+  q.drawImage(img, f.x, f.y, f.w, top, 0, 0, f.w, top);
+  for (let i = 0; i < L.n; i++) q.drawImage(bit, 0, top - over + i * u);
+  g.drawImage(whole, 0, 0, c.width, from, 0, 0, c.width, from);
   // (row by row toward the strand's own middle, thin and thinner)
-  for (let y = from; y < h; y += 2) { const u = (y - from) / (h - from), k = Math.max(0.05, 1 - u * u * 0.3 - u * 0.68), m = ax * f.w; g.drawImage(img, f.x, f.y + y, f.w, 2, m - m * k, y, f.w * k, 2.2); }
+  for (let y = from; y < h; y += 2) { const v = (y - from) / (h - from), k = Math.max(0.04, 1 - v * v * 0.5 - v * 0.46), m = ax * f.w; g.drawImage(whole, 0, y, c.width, 2, m - m * k, y, c.width * k, 2.2); }
+  // (its wood in the stage's hour: skyHours.ts. One hour's at a time)
+  if (hour) layHour(g, hour.wood, 0, 0, c.width, h);
+  for (const q of loose.values()) q.img.width = 0;
+  loose.clear();
+  whole.width = bit.width = 0;
   const made = { img: c, f: { x: 0, y: 0, w: f.w, h } };
-  loose.set(w, made);
+  loose.set(key, made);
   return made;
+}
+/** a world's loose-ended liana made before play (stageReady.ts), or the first one seen would make it in a frame */
+export function warmLooseEnd(): void {
+  if (!LOOSE_END[kitWorld] || !protoArtReady()) return;
+  const { img, f } = frameOf('liana');
+  if (img === imgs.get(kitWorld)) looseEnd(kitWorld, img, f, LIANA_FIT[kitWorld].ax);
 }
 /** how thick a swing liana's strand is drawn, in world units */
 const LIANA_THICK = 15;
