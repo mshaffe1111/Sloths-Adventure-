@@ -9,12 +9,12 @@
 >
 > | His favorite | In the last half | Already in Worlds 1 to 6 |
 > |---|---|---|
-> | **Frogger** | **7-3** Ten Chairs ◇, whole, inside a carving | World 2's river lanes, from the side |
+> | **Frogger** | **7-3** Ten Chairs, picked, whole, inside a carving | World 2's river lanes, from the side |
 > | **Mario Bros.** (the 7800) | **8-8** Night Hunters ◇, whole, one tree, one screen | none found. The loud log planned for World 3 is not in the code (SCOUT-W6) |
-> | **Tower Toppler** | **7-8** The Upper Temple ◇: he asks a storey to turn | **4-9,** built and live: the eagle's spire |
+> | **Tower Toppler** | not in the last half any more: Matt picked Castlevania III for 7-8 (12-23) | **4-9,** built and live: the eagle's spire |
 > | **Smurf** | **10-1** The Door Made for Him ◇: just walk, and the castle gets bigger | none as a level; World 1's mood |
 >
-> **All four are in. World 9 has none of them.** Second choices for 10-6 and 10-8 on the same two old games are in `w10-two.md`.
+> **Three of the four are in the last half, and the fourth is built already. World 9 has none of them.** Second choices for 10-6 and 10-8 are in `w10-two.md`, a turning tower among them.
 
 **Read, not played. Nothing of it is built.** The designs are SCOUT-W6's: `last-half.md`, `w9-deeper.md`, `last-half-story-check.md`, `last-half-words.md` on t-w6-scout. I have changed none of them. I laid them end to end and held them against the story, the finds, the clues, the goals and the skies in the code on this branch.
 In one place, 9-10, I propose something else, as the lead asked. Lines marked *(draft)* are for the lead. Matt's open picks are marked ◇.

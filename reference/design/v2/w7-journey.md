@@ -9,14 +9,77 @@
 >
 > | His favorite | In the last half | Already in Worlds 1 to 6 |
 > |---|---|---|
-> | **Frogger** | **7-3** Ten Chairs ◇, whole, inside a carving | World 2's river lanes, from the side |
+> | **Frogger** | **7-3** Ten Chairs, picked, whole, inside a carving | World 2's river lanes, from the side |
 > | **Mario Bros.** (the 7800) | **8-8** Night Hunters ◇, whole, one tree, one screen | none found. The loud log planned for World 3 is not in the code (SCOUT-W6) |
-> | **Tower Toppler** | **7-8** The Upper Temple ◇: he asks a storey to turn | **4-9,** built and live: the eagle's spire |
+> | **Tower Toppler** | not in the last half any more: Matt picked Castlevania III for 7-8 (12-23) | **4-9,** built and live: the eagle's spire |
 > | **Smurf** | **10-1** The Door Made for Him ◇: just walk, and the castle gets bigger | none as a level; World 1's mood |
 >
-> **All four are in. World 9 has none of them.** Second choices for 10-6 and 10-8 on the same two old games are in `w10-two.md`.
+> **Three of the four are in the last half, and the fourth is built already. World 9 has none of them.** Second choices for 10-6 and 10-8 are in `w10-two.md`, a turning tower among them.
 
 **THE LAW OF WORLD 7 (RULED by the lead, 12-23): a face answers. A crack gives. Plain stone never moves.** For the levels, the pieces and the art: a child can check it with his eyes.
+
+## AFTER MATT'S PICKS (Wed 12-23, 3:21 PM). Where a line further down says otherwise, this part wins
+His words: `w7-choice/matt-picks.txt` on the lead's branch. **Picked as we had them:** 7-1 Prince of Persia, 7-3 Frogger, 7-6 Dig Dug, 7-7 Sokoban, 7-9 BurgerTime. **Changed:** 7-2 Contra's waterfall, 7-4 Super Mario Land, 7-5 Zelda II, 7-8 Castlevania III. Three main ideas for each of the four are on `w7-ideas-page/`; he has not chosen among them. So what stands here holds whichever he takes. What is my proposal says so.
+
+### What falls
+| Falls | Was in | Where it goes |
+|---|---|---|
+| Knocking on ceilings, the Tidy One, the cork | 7-2 | the shelf. The Tidy One was the world's best joke after the bird: if a level ever wants him, he fits anywhere somebody has made a mess |
+| Two hands, two keys; full hands can't climb | 7-4 | 9-9, as already written down there |
+| The rolling heads that knock him about | 7-4, 7-8 | gone. 7-4's head is somebody he RIDES. Two sorts of head would only muddle that |
+| The hole in the floor, he is the bait, the orders and their picture | 7-5 | the shelf. The halfway joke stays ("Do you know the way up?") |
+| The loose ring, the light that shows the door | 7-8 | the shelf. 4-9 could use the light: his word there was "Dont know where to climb" |
+| "In 7-5 you run from them, in 7-9 you wait for them" | both | not true any more. See fault A |
+| Zelda II as the boss's old name | 7-10 | Mega Man (1987), the robot that takes up whatever you take up (`w7-boss.md`). The fight is the same |
+
+### What stays, whatever he chooses
+The breath and the law. The sentence, a word at each exit. **The stone bird** at the end of 7-2. **The ten chairs and the eleventh. The ten friends and the gap,** on 7-8's wall. **The arms that close** in 7-7. The great face asleep in the tree (7-1, 7-3, 7-7) and "THAT'S THE FACE!" in 7-9. The hand at the end of 7-6. The chipped hat: the one who is first to lift it. Her note in 7-2, the bear, the Thorn Gate, the album. His slide, whole.
+
+### The four rows, new
+| Level | Hour | What the stones remember | Who we meet | The old game in it | What he learns to do |
+|---|---|---|---|---|---|
+| **7-2** Brown Vines | early gold | that it was green: the vines are brown, and inside the wall the water still runs | the stone bird | Contra, the waterfall | leave a stone before it leaves him |
+| **7-4** The Way Up | no sky, then noon | a body that has been waiting for its head | the great head | Super Mario Land | lean now for later |
+| **7-5** Stone Sentries | noon, stripes of light | who walks at night | the sentries, asleep; the one with the chip in his hat | Zelda II | look first, then knock. Wait for the hat, and he is thanked |
+| **7-8** The Upper Temple | sunset | ten friends round one table, arguing, and a gap | the ten again, carved; the sentry he thanked | Castlevania III | change sides because he has SEEN something |
+
+### New faults, worst first
+| # | Where | What is wrong | What I would do *(proposals)* |
+|---|---|---|---|
+| A | **7-5, 7-8, 7-9** | If 7-5 becomes "whoever wakes comes along", sentries walk behind him in three levels out of five, and 7-9's joke (three hats go up and they fall in behind him) has been told already | Say it as a stair: **in 7-5 he wakes them one by one, and they stay in their hall. In 7-8 ONE goes with him. In 7-9 all three do.** At the end of 7-5 they stop at their own door, and three hats go up |
+| B | **7-4 against 7-9** | A body finds its head in 7-4, and the Golem finds his face in 7-9. The same discovery twice, and the big one is second | Make the first one the small one: 7-4's statue is a doorkeeper, about four Pokeys tall, with a plain cheerful round head. **He knows where his head belongs; nobody has to discover it.** And he is not the Golem: another stone, another color, and he sits down again when he has put Pokey up |
+| C | **7-2, 7-4, 7-6** | Three times something big of stone lifts him out at the end: the bird, the statue, the hand | Three different lifts: the bird FLIES him; the statue holds up its arms and he CLIMBS the last bit himself, head, hat, sky; the hand waits a breath and lifts him gently. The second is the one to change |
+| D | **7-8 to 7-9** | "He turns to tell somebody, and nobody is there." Now somebody is | Better so: he turns, and the sentry is there, and says nothing. A breath. The hat goes up. Then the door goes IN, and in the hall he is the first of the three |
+| E | **7-1 to 7-2** | 7-2 must ask more than 6-9 (7 lost tries). 7-1 is at 4. That is a cliff between the first level and the second | 7-1 up to 5, 7-2 at 7.5 to 8, and 7-2's left side is long and safe: a child who only takes the left gets up with about 4 |
+| F | **7-5, the goal** | "Find all four pieces of the stone." was the draft for the hall with the orders | *(Draft)* "Find out who is awake." |
+| G | **the halls** | 7-4, 7-5 and 7-9 were three halls with ladders (old fault 8) | Mended by the picks: a ride, a long hall on one floor, a hall with pieces. Old fault 7 (two levels of holes in the floor) is gone too |
+
+### The joins that change
+| | Ends with | Begins with | |
+|---|---|---|---|
+| 7-1 to 7-2 | the court from a window | the foot of an old wall, water running inside it | yes |
+| 7-2 to 7-3 | the bird | the bird sets him down beside a chair on its back | as before, the best one |
+| 7-3 to 7-4 | the plain chair at the top | the sign, the floor gives way, **the slide, and at its foot something round opens one eye** | yes: the slide ends ON the head |
+| 7-4 to 7-5 | the statue puts him up through the hole he fell down | noon, a long hall, everybody asleep | yes, and quiet after loud |
+| 7-5 to 7-6 | three hats at their door; the halfway scene | a long, sound, empty hall | yes |
+| 7-7 to 7-8 | the arms close | sunset, two doors, and somebody in a hat already there | yes |
+| 7-8 to 7-9 | fault D | the hall inside the tower | yes |
+
+### How hard, new (Normal, tries lost: aims, none counted)
+| | 6-9 | 7-1 | 7-2 | 7-3 | 7-4 | 7-5 | 7-6 | 7-7 | 7-8 | 7-9 | 7-10 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Child | 7 | 5 | 7.5 to 8 | 5 | 8 | **8 to 9** | 6 to 7 | 7 *(rows, no hearts)* | **9** | **9** *(rides, no hearts)* | 7 |
+| Grown-up | 3 | 1 to 2 | 3 | 2 | 3 | **3 to 4** | 2.8 | 2 | 3 to 4 | 3 | 2.5 |
+- **Up and down now, no longer a slope:** hard, soft, hard, hard, soft, soft, hard. 7-3 is the breath between 7-2 and 7-4, 7-7 the one before the top.
+- **The spike stays at the fifth.** The two levels without hearts (7-7, 7-9) cost thought and time.
+
+### What it frees and what it needs first
+- **7-2:** a ledge that goes in and comes out elsewhere, if he takes my first choice. One toy.
+- **7-4:** the head he rides and leans. The dearest new piece of the four, and nothing else in the world needs it.
+- **7-5 and 7-9 share** sentries who walk behind him. **7-5 and 7-8 share** a sentry who answers a knock. Build him once.
+- **7-8:** the wall cut open, both ways in one picture. Draw it upright first: 640 px wide, 300 for each way.
+
+---
 
 **ACCEPTED by the lead, 1:20 PM, as World 7's page.** All sixteen faults are ruled as written here; the drafts for 7-9 and for the boss's tip too. No more pages about World 7 until Matt has picked.
 
@@ -29,16 +92,16 @@ somebody to finish speaking, and is given the photograph.
 ## The ten, in a row
 | Level | Hour | What the stones remember | Who we meet | The old game in it | What he learns to do |
 |---|---|---|---|---|---|
-| **7-1** The Open Door ◇ | dawn | **that somebody used to knock** | the Door, asleep with its mouth a little open | Prince of Persia. *Our kind of level, old heart* | tread on a face and get there in time. A cracked tile goes a breath after he treads |
-| **7-2** Brown Vines ◇ | early gold | that it was green, and tidy | the Tidy One, a beetle older than the wall; the stone bird | Ice Climber. *Half and half* | knock on a face over his head |
-| **7-3** Ten Chairs ◇ | morning, long shadows | **who sat where. Ten, and him** | the ten, enormous, walking to their table | Frogger, *whole, inside a carving.* The court outside is ours | paw on a carving. Every chair holds him one breath |
-| **7-4** The Way Up ◇ | no sky, then noon | whose door is whose | doors that want a frog; old round heads, rolling | Montezuma's Revenge. *Whole, room by room* | two hands, two keys. Knock on the one that is only asleep |
-| **7-5** Stone Sentries ◇ | noon, stripes of light | **their orders** | three sentries, very upright | Lode Runner. *Whole, one hall* | ask the floor to open where somebody is going to be |
+| **7-1** The Open Door | dawn | **that somebody used to knock** | the Door, asleep with its mouth a little open | Prince of Persia. *Our kind of level, old heart* | tread on a face and get there in time. A cracked tile goes a breath after he treads |
+| **7-2** Brown Vines *(old: see the new row above)* | early gold | that it was green, and tidy | the Tidy One, a beetle older than the wall; the stone bird | Ice Climber. *Half and half* | knock on a face over his head |
+| **7-3** Ten Chairs | morning, long shadows | **who sat where. Ten, and him** | the ten, enormous, walking to their table | Frogger, *whole, inside a carving.* The court outside is ours | paw on a carving. Every chair holds him one breath |
+| **7-4** The Way Up *(old: see the new row above)* | no sky, then noon | whose door is whose | doors that want a frog; old round heads, rolling | Montezuma's Revenge. *Whole, room by room* | two hands, two keys. Knock on the one that is only asleep |
+| **7-5** Stone Sentries *(old: see the new row above)* | noon, stripes of light | **their orders** | three sentries, very upright | Lode Runner. *Whole, one hall* | ask the floor to open where somebody is going to be |
 | *halfway* | noon | *"Excuse me. Do you know the way up?" The statue said nothing* | | | |
-| **7-6** Falling Floors ◇ | afternoon, white dust | what is asleep under it | the sleepers; a great face, buried | Dig Dug, *whole, inside three carvings.* The halls are ours | dig, hold a stone up, let go. What he dug he can hold |
-| **7-7** Heavy Sleeper ◇ | late gold | **holding somebody small** | the little stone one; the big statue with its arms round nothing | Sokoban. *Whole, room by room, no hurry* | push. He can't pull |
-| **7-8** The Upper Temple ◇ | sunset | **ten friends round one table, arguing, and a gap** | the ten again, carved; more old heads | Tower Toppler. *Ours, old heart* | ask a whole storey to turn |
-| **7-9** The Golem's Hall ◇ | blue dusk | himself, one piece at a time | the sentries again; the Golem, in bits | BurgerTime. *Whole, one hall* | walk the length of a piece and it goes down |
+| **7-6** Falling Floors | afternoon, white dust | what is asleep under it | the sleepers; a great face, buried | Dig Dug, *whole, inside three carvings.* The halls are ours | dig, hold a stone up, let go. What he dug he can hold |
+| **7-7** Heavy Sleeper | late gold | **holding somebody small** | the little stone one; the big statue with its arms round nothing | Sokoban. *Whole, room by room, no hurry* | push. He can't pull |
+| **7-8** The Upper Temple *(old: see the new row above)* | sunset | **ten friends round one table, arguing, and a gap** | the ten again, carved; more old heads | Tower Toppler. *Ours, old heart* | ask a whole storey to turn |
+| **7-9** The Golem's Hall | blue dusk | himself, one piece at a time | the sentries again; the Golem, in bits | BurgerTime. *Whole, one hall* | walk the length of a piece and it goes down |
 | **7-10** The Golem | the last light | **what you did, a breath ago** | the Golem, whole | Zelda II's last fight, *turned into a game with a friend* | do it, and be gone. Then: be still |
 
 **Everybody who comes back:** the sentries (7-5, then 7-9). The rolling heads (7-4, then 7-8). The ten (7-3 as feet, 7-8 as a carving, and in the last scene of the game all ten chairs are full). The eleventh chair, three times in 7-3: in the court, in the carving, at the top.
@@ -113,7 +176,7 @@ Nothing here is wrong in the big line. The faults are where my new levels meet w
 The bird's flight at the end of 7-2. The bench in 7-3. The room full of petals in 7-4. The halfway scene. The shaft of light in 7-6. **All of 7-7.** The top of the tower. And the minute before the boss begins, when he only copies you.
 **Two carvings, three levels apart,** so each is an event. Don't let a third one in, not even in the boss.
 
-## What Matt's picks can still change ◇
+## What Matt's picks could still change (answered 12-23, 3:21 PM; kept to read)
 | If he picks another game for | Then this moves with it |
 |---|---|
 | 7-1 | cracked tiles need another first level; the sleeping door can stay |

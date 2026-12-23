@@ -75,7 +75,7 @@ The hand opens, palm up, and Pokey is lifted to the hole. **Then the built scene
 | you stand over the thing and wait for him | you do the thing and leave |
 | wants his lunch | wants company |
 
-**The old game:** Zelda II (1987, number 10 on Matt's list of 100). CHECKED by one search, summaries only: its last boss is Link's own shadow. How closely it copies you I did not check, and we don't need it to. No level of ours uses it. Its names, pictures and sounds stay out, as always.
+**The old game:** Mega Man (1987, number 13 on Matt's list of 100), the robot at the end of Dr. Wily's second stage: it takes up whatever weapon you take up. LOOKED UP in one search, summaries only (a fan wiki and a guide say the same). It does NOT mirror his steps; that part is ours, a breath late. It was Zelda II until Matt gave that name to 7-5 (12-23, 3:21 PM). The idea of the fight has not changed. Its names, pictures and sounds stay out, as always.
 **Matt's idea table, row 22,** "time loop with your past self", is OUT for its cost: "a replay system for one stage". This keeps a few seconds of four things. The lead has read the row and says it doesn't stop us; Matt gets it in one plain line on the page.
 
 ## On the phone
