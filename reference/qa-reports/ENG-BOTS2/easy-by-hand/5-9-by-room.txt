@@ -1,0 +1,25 @@
+5-9 room by room, hand 1.1, 300 goes a hand; sure / ordinary / child, misses in 100. On DIRECT-59's 076c47cbd20545f7c995a0db5357bb401bfc94f1:
+r12 all                      EASY 2 / 11 / 35      NORMAL 3 / 19 / 50      e:0f104l0x {'leap 7': 83, 'leap 2': 3, 'leap 5': 9, 'leap 6': 7, 'leap 3': 2} n:0f149l0x {'leap 6': 58, 'leap 4': 9, 'leap 3': 15, 'leap 2': 13, 'leap 5': 54}
+r12 cookie                   EASY 0 / 3 / 0        NORMAL 0 / 5 / 0        e:0f0l0x {} n:0f0l0x {}
+r12 leap                     EASY 2 / 12 / 28      NORMAL 5 / 29 / 48      e:0f84l0x {'leap 3': 82, 'leap 2': 2} n:0f145l0x {'leap 2': 76, 'leap 1': 69}
+r12 leap past the petal      EASY 0 / 0 / 2        NORMAL - / - / -        e:0f6l0x {'leap 2': 6}
+r12 tune                     EASY 0 / 1 / 4        NORMAL 0 / 0 / 8        e:0f11l0x {'leap 2': 7, 'leap 3': 4} n:0f25l0x {'leap 2': 7, 'leap 3': 12, 'leap 4': 6}
+r13 all                      EASY 2 / 4 / 9        NORMAL 16 / 41 / 49     e:13f0l14x {'leap 4': 2, 'leap 6': 9, 'leap 3': 2, 'leap 1': 14} n:44f79l25x {'leap 6': 85, 'leap 3': 4, 'leap 1': 24, 'leap 5': 29, 'leap 4': 5, 'leap 2': 1}
+r13 leap                     EASY 0 / 1 / 5        NORMAL 12 / 30 / 45     e:11f4l0x {'leap 2': 10, 'leap 3': 5} n:41f95l0x {'leap 2': 107, 'leap 1': 29}
+r13 leap, dark step skipped  EASY 0 / 0 / 0        NORMAL - / - / -        e:0f0l0x {}
+r13 tune                     EASY 1 / 4 / 10       NORMAL 1 / 5 / 15       e:4f0l25x {'leap 1': 25, 'leap 4': 3, 'leap 3': 1} n:15f0l29x {'leap 1': 20, 'leap 3': 4, 'leap 2': 9, 'leap 4': 11}
+r4                           EASY 0 / 0 / 10       NORMAL 1 / 22 / 23      e:27f0l2x {'leap 2': 29} n:67f0l2x {'leap 2': 69}
+r7                           EASY 1 / 4 / 28       NORMAL 4 / 10 / 46      e:77f0l8x {'leap 2': 76, 'leap 1': 8, 'leap 3': 1} n:131f0l8x {'leap 2': 131, 'leap 1': 8}
+r7 past the petal            EASY 0 / 0 / 1        NORMAL - / - / -        e:3f0l0x {'leap 2': 3}
+r8                           EASY 3 / 11 / 24      NORMAL 1 / 2 / 40       e:0f66l6x {'leap 4': 58, 'leap 1': 6, 'leap 3': 8} n:0f109l11x {'leap 1': 11, 'leap 3': 109}
+r8 past the 2nd petal        EASY 0 / 2 / 5        NORMAL - / - / -        e:0f4l11x {'leap 3': 4, 'leap 1': 11}
+
+The rest, on 158e9af52 (Easy with room 13's ledge cut to 184..264 so that it builds; these places are the same on 076c47cbd):
+cookies after r3             EASY 0 / 0 / 0        NORMAL 0 / 0 / 0        e:0f0l0x {} n:0f0l0x {}
+r10                          EASY 0 / 0 / 0        NORMAL 0 / 3 / 25       e:0f0l0x {} n:74f0l0x {'leap 2': 74}
+r2 cakes                     EASY 0 / 0 / 0        NORMAL 0 / 0 / 0        e:0f0l0x {} n:0f0l0x {}
+r3                           EASY 0 / 0 / 1        NORMAL 0 / 0 / 4        e:3f0l0x {'leap 2': 2, 'leap 3': 1} n:11f0l0x {'leap 2': 3, 'leap 3': 8}
+stairs                       EASY 0 / 0 / 0        NORMAL 0 / 0 / 0        e:0f0l0x {} n:0f0l0x {}
+taught leap                  EASY 0 / 0 / 19       NORMAL 0 / 0 / 44       e:0f56l0x {'leap 1': 56} n:0f131l0x {'leap 1': 131}
+turn gaps                    EASY 0 / 0 / 0        NORMAL 0 / 0 / 0        e:0f0l0x {} n:0f0l0x {}
+vine gap                     EASY 0 / 0 / 0        NORMAL 0 / 0 / 0        e:0f0l0x {} n:0f0l0x {}
