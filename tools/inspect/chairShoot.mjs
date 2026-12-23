@@ -14,7 +14,7 @@ let bad = 0;
 await Promise.all([['upright', 390, 844], ['sideways', 844, 390], ['lowest', 782, 288]].filter(([n]) => (process.env.ONLY ? process.env.ONLY === n : n !== 'lowest' || process.env.LOWEST)).map(async ([name, width, height]) => {
   const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: Number(process.env.DPR || 1), isMobile: true, hasTouch: true }), page = await ctx.newPage(), errors = [];
   page.on('pageerror', (e) => errors.push(e.message.slice(0, 200)));
-  let n = 0; const views = [], least = () => (views.length ? `; on the wall at least ${Math.min(...views.map((v) => v.left))} px left of it, ${Math.min(...views.map((v) => v.right))} right, going up ${Math.min(...views.filter((v) => !v.down).map((v) => v.over))} over his feet, going down ${Math.min(...views.filter((v) => v.down).map((v) => v.under))} under` : '');
+  let n = 0; const views = [], least = () => (views.length ? `; the view between ${Math.min(...views.map((v) => v.zoom))} and ${Math.max(...views.map((v) => v.zoom))} the whole way; on the wall at least ${Math.min(...views.map((v) => v.left))} px left of it, ${Math.min(...views.map((v) => v.right))} right, going up ${Math.min(...views.filter((v) => !v.down).map((v) => v.over))} over his feet, going down ${Math.min(...views.filter((v) => v.down).map((v) => v.under))} under` : '');
   const shot = async (say) => { await page.evaluate(() => window.__toy.engine().render()); await page.screenshot({ path: path.join(out, `${name}-${String(n++).padStart(2, '0')}-${say}.png`) }); };
   try {
     await page.goto(`http://127.0.0.1:${process.env.PORT || 5212}/`, { timeout: 180000 });
@@ -62,8 +62,8 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390], ['lowest', 782
           const h = new s.m.Hop(to); for (let f = 0; f < 150; f++) if (s.hop(h, q.id)) return true; return s.p.y <= q.y + 1 && w.laid.row.way !== 'down';
         }, [k, i]);
         // (stood there a moment, does the view hold the wall across, and the chair after next)
-        const v = await page.evaluate((k) => { const s = window.__s; if (!s.p.grounded) return null; const w = s.wall.walls[k], r = w.laid.row, down = r.way === 'down', c = s.e.camera; for (let f = 0; f < 14; f++) s.step(); if (s.p.y < r.floor - 480 * r.from.length + 4 || s.p.y > r.floor - 8) return null; return { left: Math.round(r.x - 17 - c.x), right: Math.round(c.x + c.viewportWidth - r.x - 267), over: Math.round(s.p.y - c.y), under: Math.round(c.y + c.viewportHeight - s.p.y), down }; }, k);
-        if (v) { views.push(v); if (v.left < 0 || v.right < 0 || (v.down ? v.under < 180 : v.over < 240)) { bad++; console.log(`${name}: on chair ${i + 1} the view does not hold the wall: ${JSON.stringify(v)}`); } }
+        const v = await page.evaluate((k) => { const s = window.__s; if (!s.p.grounded) return null; const w = s.wall.walls[k], r = w.laid.row, down = r.way === 'down', c = s.e.camera; for (let f = 0; f < 14; f++) s.step(); if (s.p.y < r.floor - 480 * r.from.length + 4 || s.p.y > r.floor - 8) return null; return { left: Math.round(r.x - 17 - c.x), right: Math.round(c.x + c.viewportWidth - r.x - 267), over: Math.round(s.p.y - c.y), zoom: +s.e.zoom.toFixed(3), under: Math.round(c.y + c.viewportHeight - s.p.y), floor: r.floor - s.p.y, down }; }, k);
+        if (v) { views.push(v); if (v.left < 0 || v.right < 0 || (v.down ? v.under < Math.min(180, v.floor) : v.over < 240)) { bad++; console.log(`${name}: on chair ${i + 1} the view does not hold the wall: ${JSON.stringify(v)}`); } }
         await shot(`chair-${i + 1}${ok ? '' : '-MISSED'}`);
         if (!ok) throw new Error(`wall ${k}: not on chair ${i + 1}`);
       }

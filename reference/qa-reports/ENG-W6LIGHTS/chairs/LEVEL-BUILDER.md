@@ -13,7 +13,7 @@ loneChairs: [{ x: 1500, y: F - 480, animal: 5 }],
 | `pictures[].id`, `keeps` | the carving's name; done, it goes back into its wall with his animals in their chairs |
 | `x`, `floor` | the wall's left side (it is 250 wide, its seats 284) and the ground at its foot |
 | `from` | one carving's name for each flight, lowest first, laid before the wall. Two flights: ten chairs, a sill between |
-| `mode` | `stays`; `goes` (each goes in a breath after he treads); `calls` (only the next two are out, three on Easy; what he treads on goes) |
+| `mode` | `stays`; `goes` (each goes in a breath after he treads); `calls` (from the ground two are out, three on Easy; the one he treads on goes a breath later, and as it goes the next but one comes: he has to wait, and a hand that never looks does not get up) |
 | `way: 'down'` | he comes from the top: the last one he sat down is the first he treads on |
 | `shows` | the first time: in one breath their eyes open one by one in his order, a petal shakes loose under each and falls to the ground, his to catch; as the breath ends the first chair slides out. For the wall beside its carving |
 
@@ -24,9 +24,16 @@ loneChairs: [{ x: 1500, y: F - 480, animal: 5 }],
 ## What it does by itself
 - His order is kept for the whole level: over flags, lost lives and pauses. A wall that goes is whole again a third of a second after he stands on plain ground.
 - If he walks past the carving, the wall stays shut, and while he stands at it the carving glows.
-- While he is on the wall the view holds its whole width and every chair of the flight he is on; going down, the chair after next. On every phone.
+- At the wall and on it the view is the flight he is on, all of it, in ONE size from the first hop to the last. Sideways that is far out (0.44; 0.32 on the lowest phone).
 - He stands before the face, so its head comes out beside him and looks up at him. A chair alone stands on a column down to the ground.
 - It never hurts him. What is under it is yours.
 
 ## Not in it
 The knocked-over chair that gets up late, the giants' shins behind, the eleventh chair, any words, any paint. The level's bots do not play a carving inside a whole run yet (plan, E).
+
+## Counted, all 120 orders, by touch
+| Last climb of ten | Normal | Easy |
+|---|---|---|
+| looks 0.3 s on each chair | 120 up, 0 falls, 15.6 s | 120 up, 1 fall, 12.7 s |
+| looks 0.17 s | 120 up, 0 falls, 14.5 s | 120 up, 0 falls, 11.9 s |
+| never looks: one hop every 0.2 s, 30 s long | **0 up**, 860 falls | 7 up, 529 falls |

@@ -80,11 +80,9 @@ export class ChairWallPiece implements StagePiece {
         const top = r.floor - ledgeUp(r.from.length) + 20, x0 = Math.min(p.x - 60, r.x - 20), x1 = Math.max(p.x + 60, r.x + wide + 20);
         host.frame({ x0, x1, y0: Math.min(top, p.y - 110), y1: Math.max(r.floor, p.y) + 20 });
       }
-      // (on it, or in the air before it: the wall whole across, and the chair after next, over him or under him)
-      const top = r.floor - ledgeUp(r.from.length);
-      if (w.run.phase === 'open' && p.x > r.x - 40 && p.x < r.x + wide + 40 && p.y < r.floor - 8 && p.y > top + 8) {
-        const flight = Math.min(r.from.length, 1 + r.from.findIndex((_, f) => f === r.from.length - 1 || p.y > r.floor - ledgeUp(f + 1) + 4));
-        const box = { x0: r.x - 17, x1: r.x + wide + 17, y0: r.way === 'down' ? p.y - 100 : Math.min(p.y - CHAIR.over, r.floor - ledgeUp(flight)), y1: p.y + (r.way === 'down' ? CHAIR.under : 24) };
+      // (at it or on it, the view is the flight he is on, all of it, from its foot to the ledge over it: ONE size from the first hop to the last, new only on the sill or the ground)
+      if (w.run.phase === 'open' && p.x > r.x - 40 && p.x < r.x + wide + 40 && p.y <= r.floor + 4 && p.y > r.floor - ledgeUp(r.from.length) + 8) {
+        const f = r.from.findIndex((_, i) => p.y > r.floor - ledgeUp(i + 1) + 4), foot = r.floor - (f ? ledgeUp(f) : 0), box = { x0: r.x - 17, x1: r.x + wide + 17, y0: r.floor - ledgeUp(f + 1), y1: foot + 24 };
         host.frame(box); host.focus(box);
       }
       w.run.seats.forEach((s, i) => peepSeat(s, dt, i === seat, p.x - (w.seats[i].x + CHAIR.w / 2)));

@@ -126,7 +126,7 @@ test('a wall that goes: each goes a breath after he treads, never before; fallen
     foot(r, C); for (let i = 0; i < 5; i++) assert.ok(hop(r, C, 0, i) || r.p.y <= w.seats[i].y, `${set}: chair ${i + 1}`);
   }
 });
-test('a wall that calls: he always sees the next one and the one after it, never more (Easy: one more); what he left goes; ten of them, two flights and the sill, any order of either', () => {
+test('a wall that calls: from the ground two are out (Easy: three); the one he treads on calls the next but one, a breath later, and never sooner; what he left goes; ten of them, two flights and the sill, any order of either, by a hand that waits', () => {
   const some = orders().filter((_, i) => i % 17 === 0);
   for (const [k, o] of some.entries()) for (const set of ['normal', 'easy'] as const) {
     const { r, C } = given('last', 'calls', [o, some[(k * 3 + 1) % some.length]], set), w = C.walls[0], out = () => w.seats.flatMap((q, i) => (q.broken ? [] : [i])), more = set === 'easy' ? 3 : 2;
@@ -134,14 +134,44 @@ test('a wall that calls: he always sees the next one and the one after it, never
     assert.deepEqual(out(), Array.from({ length: more }, (_, i) => i), 'the first ones, from the ground');
     for (let i = 0; i < 10; i++) {
       if (i === 5) { const h = new Hop({ x: w.laid.row.x + 125, y: COURT.floor - ledgeUp(1) }); for (let f = 0; f < 90 && !(r.p.grounded && Math.abs(r.p.y - h.to.y) < 3); f++) r.frame(h.pad(r.p)); wait(r, 25); assert.ok(out().includes(5) && out().includes(6), `on the sill he sees the next two (${out()})`); assert.ok(!out().some((q) => q < 5), 'and the first flight has gone in'); }
-      if (w.seats.findIndex((q) => q.id === r.standingOn) >= i) continue; // (past it already)
+      const next = () => { if (i < 9) for (let f = 0; f < 75 && !out().includes(i + 1); f++) r.frame({}); };
+      if (w.seats.findIndex((q) => q.id === r.standingOn) >= i) { next(); continue; } // (past it already)
       const ok = hop(r, C, 0, i);
       assert.ok(ok || r.p.y <= w.seats[i].y, `${o} ${set}: not on chair ${i + 1} (${Math.round(r.p.x)}, ${Math.round(r.p.y)}); out ${out()}`);
       assert.ok(Math.max(...out()) <= i + more, `at most ${more} ahead of chair ${i + 1}: ${out()}`);
-      if (i < 9) for (let f = 0; f < 45 && !out().includes(Math.min(9, i + 1)); f++) r.frame({});
+      next();
       if (i < 9) assert.ok(out().includes(i + 1), `the next one after ${i + 1} is there`);
     }
   }
+});
+test('the last climb asks him to wait: each chair a breath after he trod the one two before it (Easy: three); a hand that never looks is nowhere in half a minute, whatever the order; and passing one by leaves him somewhere to go', () => {
+  const { r, C } = given('last', 'calls', [[2, 1, 3, 0, 4], [2, 1, 3, 0, 4]]), w = C.walls[0], when = (what: string, seat: number) => C.log.filter((e) => e.what === what && e.seat === seat).at(-1)!.t;
+  wait(r, 40); foot(r, C);
+  for (let i = 0; i < 4; i++) { assert.ok(hop(r, C, 0, i)); for (let f = 0; f < 75 && w.seats[i + 1].broken; f++) r.frame({}); if (i > 1) assert.ok(Math.abs(when('out', i) - when('trod', i - 2) - breathNow(false)) < 0.1, `chair ${i + 1}: ${(when('out', i) - when('trod', i - 2)).toFixed(2)} s`); }
+  for (const [k, o] of orders().entries()) if (k % 11 === 0) {
+    const { r, C } = given('last', 'calls', [o, o]), w = C.walls[0];
+    wait(r, 40); foot(r, C);
+    let best = 0, at = 0, h: Hop | null = null, f = 0;
+    for (; f < 900; f++) {
+      const on = r.p.grounded ? w.seats.findIndex((q) => q.id === r.standingOn) : -2;
+      if (r.p.grounded) { best = Math.max(best, on + 1); if (h === null || on !== at || h.t > 60) { at = on; const q = w.seats[Math.max(0, on) + (on < 0 ? 0 : 1)]; h = q ? new Hop({ x: q.x + CHAIR.w / 2, y: q.y }, 6, 1, true) : null; if (on < 0 && r.p.y > COURT.floor - 4) foot(r, C); } }
+      r.frame(h ? h.pad(r.p) : {});
+    }
+    assert.ok(best < 10, `${o}: he hurried up all ten`);
+  }
+  // (from the first straight on to the third: the one after it is there before the third has gone)
+  const p = given('last', 'calls', [[2, 1, 2 + 1, 0, 4], [2, 1, 3, 0, 4]]), W = p.C.walls[0];
+  wait(p.r, 40); foot(p.r, p.C); assert.ok(hop(p.r, p.C, 0, 0)); wait(p.r, 63);
+  p.r.stand(W.seats[2].x + CHAIR.w / 2, W.seats[2].y);
+  let f = 0; for (; f < 90 && W.seats[3].broken; f++) p.r.frame({});
+  assert.ok(f / 30 < 1.4 && !W.seats[2].broken, `the next one after ${(f / 30).toFixed(1)} s`);
+});
+test('the view: one size for the whole flight, from his first hop to the last', () => {
+  const { r, C } = given('climb', 'stays', [[2, 1, 3, 0, 4]]), at: string[] = [], e = r.e as unknown as { camFrame: { x0: number; x1: number; y0: number; y1: number } | null };
+  wait(r, 45); foot(r, C);
+  for (let i = 0; i < 5; i++) { assert.ok(hop(r, C, 0, i)); r.frame({}); if (e.camFrame) at.push([e.camFrame.x0, e.camFrame.x1, e.camFrame.y0, e.camFrame.y1].join()); }
+  assert.deepEqual([at.length, new Set(at).size], [5, 1]);
+  assert.equal(at[0], [COURT.wall - 17, COURT.wall + 267, COURT.terrace, COURT.floor + 24].join());
 });
 test('down: last one in, first one down; each goes a breath after, he is let down to the bank by it; and from any order the first is within a hop of the ledge', () => {
   for (const [k, o] of orders().entries()) if (k % 5 === 0) {
@@ -155,7 +185,7 @@ test('down: last one in, first one down; each goes a breath after, he is let dow
   const { r, C } = given('down', 'calls', [[2, 1, 3, 0, 4]]), w = C.walls[1], out = () => w.seats.flatMap((q, i) => (q.broken ? [] : [i]));
   r.stand(w.laid.row.x - 60, COURT.terrace); wait(r, 60);
   assert.deepEqual(out(), [3, 4]);
-  assert.ok(hop(r, C, 1, 4)); for (let f = 0; f < 45 && !out().includes(2); f++) r.frame({});
+  assert.ok(hop(r, C, 1, 4)); for (let f = 0; f < 90 && !out().includes(2); f++) r.frame({});
   assert.ok(out().includes(2) && !out().includes(1), `${out()}`);
 });
 test('he stands on one: its head comes out beside him, on the side he leaves free, and goes back when he has gone; a chair alone stands on a column down to the ground', () => {

@@ -22,8 +22,8 @@ export function crossWay(g: CrossGame, order: readonly number[]): Way | null {
 export interface HopPad { left?: boolean; right?: boolean; press?: boolean; jump?: boolean }
 /** his hop to a seat: `t` steps since he set out. Up: he jumps at once, steering over; over his double jump's reach or far across, a second flick at the top. Down or level: he walks off and steers */
 export class Hop {
-  t = -1; private second = false;
-  constructor(readonly to: { x: number; y: number }, private readonly react = 0, private readonly off: 1 | -1 = 1) {}
+  t = -1; private second = false; private wide: boolean | undefined;
+  constructor(readonly to: { x: number; y: number }, private readonly react = 0, private readonly off: 1 | -1 = 1, /** he does not look: one hop, and a second only where it is far, whatever is or is not there */ private readonly blind = false) {}
   pad(p: { x: number; y: number; vx: number; vy: number; grounded: boolean }): HopPad {
     this.t++;
     const dx = this.to.x - p.x, near = Math.abs(dx) < 12 + Math.abs(p.vx) * 0.06, go: HopPad = near ? {} : dx > 0 ? { right: true } : { left: true };
@@ -35,6 +35,7 @@ export class Hop {
     // (right over it on a ledge's end: off the end, and back to it as he falls)
     if (this.to.y > p.y + 10 && p.grounded) return near ? (this.off > 0 ? { right: true } : { left: true }) : go;
     if (u === 0) return { ...go, press: true, jump: true };
+    if (this.blind) { this.wide ??= Math.abs(dx) > 150; if (!p.grounded && !this.second && this.wide && p.vy > -40) { this.second = true; return { ...go, press: true, jump: true }; } return { ...go, jump: p.vy < 0 }; }
     if (!p.grounded && !this.second && p.vy > -40 && (up > 4 || Math.abs(dx) > (up < -10 ? 150 : 90))) { this.second = true; return { ...go, press: true, jump: true }; }
     if (p.grounded && u % 20 === 19) { this.second = false; return { ...go, press: true, jump: true }; }
     return { ...go, jump: p.vy < 0 };

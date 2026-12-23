@@ -5,7 +5,8 @@
  *
  *   stays   they come out from the first to the last, and stay
  *   goes    all are out; one he treads on blinks, and goes in a breath later (faceStone.ts breathNow). Standing on plain ground again, all are out again
- *   calls   only the next ones are out: one he treads on goes in a breath later, and within that breath the next but one comes out
+ *   calls   from the ground two are out (Easy: three). One he treads on goes in a breath later, and as it goes the next but one comes (Easy: the next but two): its eyes are open in its stone
+ *           from the moment it is called. So he waits, a little, on nearly every chair, and a hand that never looks jumps at a wall (DIRECT-54, played)
  *
  * `way` 'down' is the same wall from the top: the last one he sat down is the first he treads on. A CHAIR ALONE (ChairRow) goes in, or down with him, a breath after he treads, and is whole
  * again. Pure rules: run by pieces/chairWallPiece.ts, laid by direct/lay.ts Beat.chairWalls and Beat.loneChairs. No stage, no x of its own.
@@ -21,9 +22,6 @@ export const CHAIR = {
   slide: 0.22, solid: 0.5,
   /** the first time, in one breath (faceStone.ts): their eyes open one by one, the last this long before it ends; as it ends the first chair comes, then one each `step` (s) */
   then: 0.35, step: 0.25,
-  /** while he is on it the view holds the wall's whole width and all of the flight he is on, up to its last chair, or this much over his feet where that is more; and this much under them going
-   *  down (px; DIRECT-54, measured on every phone) */
-  over: 240, under: 180,
   /** he stands on it: its head comes out beside him, this far from his middle (px), in this long (s), and looks up at him */
   peep: 54, lean: 0.18,
   /** on plain ground this long, a wall that goes is whole again (s) */
@@ -100,6 +98,8 @@ export class ChairWall {
   /** the last one trodden on, counted the way he goes (-1: none yet), and how long he has stood on plain ground */
   private at = -1;
   private rest = 0;
+  /** when each chair of a wall that calls comes (counted the way he goes; its clock, s) */
+  private due: number[] = [];
   constructor(readonly row: ChairWallRow, readonly easy: boolean) {
     this.order = row.from.flatMap((q) => (typeof q === 'string' ? Array(CHAIR.cols).fill(null) : [...q]));
     this.seats = this.order.map(newSeat);
@@ -115,7 +115,7 @@ export class ChairWall {
     this.begin();
   }
   private begin() { if (this.order.every((c) => c !== null)) { this.phase = this.row.shows ? 'eyes' : 'open'; this.t = 0; } }
-  /** how many beyond the one he stands on are out: he always sees the next, and the one after it */
+  /** how many are out from plain ground; and the one he treads on calls the one this many beyond it */
   get ahead(): number { return this.easy ? 3 : 2; }
 
   /** from one one's eyes to the next (s) */
@@ -135,7 +135,7 @@ export class ChairWall {
     if (him.seat >= 0) {
       const s = this.seats[him.seat];
       this.at = this.seq(him.seat);
-      if (s.trod < 0 && s.k > CHAIR.solid) { s.trod = 0; if (this.row.mode !== 'stays') s.blink = CHAIR.blink; out.push({ what: 'trod', seat: him.seat }); }
+      if (s.trod < 0 && s.k > CHAIR.solid) { this.call(this.at, breath); s.trod = 0; if (this.row.mode !== 'stays') s.blink = CHAIR.blink; out.push({ what: 'trod', seat: him.seat }); }
     }
     // on plain ground: a wall that goes is whole again
     this.rest = him.ground !== null ? this.rest + dt : 0;
@@ -145,6 +145,7 @@ export class ChairWall {
       const y = him.ground, on = (i: number) => { const q = this.row.floor - rowsUp(i) * CHAIR.row; return this.row.way === 'down' ? q > y + 8 : q < y - 8; };
       let first = n; for (let i = 0; i < n; i++) if (on(i)) first = Math.min(first, this.seq(i));
       this.at = first - 1;
+      this.due = Array(Math.min(n, first + this.ahead)).fill(0);
     }
     for (let i = 0; i < n; i++) {
       const s = this.seats[i], q = this.seq(i), mode = this.row.mode;
@@ -152,17 +153,20 @@ export class ChairWall {
       // (they come one after another, never all in one step)
       let want = this.t >= (this.row.way === 'down' ? n - 1 - i : i) * CHAIR.step && !s.gone, awake = !s.gone;
       if (mode === 'calls') {
-        const under = this.at < 0 ? undefined : this.seats[this.row.way === 'down' ? n - 1 - this.at : this.at], half = !under || under.trod < 0 || under.trod >= breath / 2, far = this.at + this.ahead;
-        awake = !s.gone && (s.trod >= 0 || (q > this.at && q <= far + 1));
-        want = want && (s.trod >= 0 || (q > this.at && (q < far || (q === far && (half || s.k > 0)))));
+        awake = !s.gone && (s.trod >= 0 || (q > this.at && q <= this.at + this.ahead));
+        want = want && (s.trod >= 0 || (q > this.at && this.t >= (this.due[q] ?? Infinity)));
       }
       if (stepSeat(s, dt, want, awake)) out.push({ what: want ? 'out' : 'in', seat: i });
     }
     return out;
   }
+  /** he treads on the `at`-th: the one `ahead` beyond it comes as this one goes; and any before it that nobody has called (he passed one by) in half that time, so he is never left with nowhere to go */
+  private call(at: number, breath: number): void {
+    for (let j = at + 1; j <= at + this.ahead; j++) this.due[j] ??= this.t + (j < at + this.ahead ? breath / 2 : breath);
+  }
   /** put back: his order is kept, every chair is whole */
   respawn(): void {
-    this.at = -1; this.rest = 0;
+    this.at = -1; this.rest = 0; this.due = [];
     if (this.phase !== 'open') { this.begin(); return; }
     for (const s of this.seats) { s.gone = false; s.trod = -1; s.blink = 0; }
   }
