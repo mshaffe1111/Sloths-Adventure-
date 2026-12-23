@@ -1,7 +1,7 @@
 # 7-10, the Stone Idol Golem: he does what I did (for a builder)
 
 SCOUT-W7, Wed 12-23. **Nothing is built until Matt has said yes,** and he sees it after he has answered on the Reaver, not beside it. RULED by the lead: the idea; huge and behind; nobody hits him.
-**Play round 1 first:** `w7-boss-page/index.html`, one plain file (`game.js` is the rule, 90 lines; `build.py` puts it together). Gray shapes, no engine. px below are sums or that sketch's own numbers, never flown in the engine. Tries are aims.
+**Play round 1 first:** `w7-boss-page/index.html`, one plain file (`game.js` is all of it, 75 lines; `build.py` puts it together). Gray shapes, no engine. px below are sums or that sketch's own numbers, never flown in the engine. Tries are aims.
 Today's fight and why it goes: `reference/qa-reports/W7-SCOUT/boss/`. It is the only stone in World 7 that doesn't answer late.
 
 ## The one rule, all the way through

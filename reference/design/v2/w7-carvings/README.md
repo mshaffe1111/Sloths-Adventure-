@@ -155,7 +155,7 @@ In the toy's letters it is `PICTURE` in `second_dig.py`. Yawn 2 s. Picture: `7-6
 - **What it teaches: one stone for two who follow.** In the first carving two came from two sides. These two lie in one room and come out in single file, so the stone has to wait for the second one.
 - **A sleeper is fat. Nobody gets past one who lies there,** asleep or yawning. (NEW: a rule for the toy. It changes nothing in the first carving or the deep one.) So he can't slip along to the face: he has to
   wake them and bring them out.
-- **Step out on the far side.** Back the way he came there is a second road to him, and they take it, round the stone. On the far side the only way to him is under it. This is the thing to find out, and the lone sleeper
+- **Step out on the far side** (THE TOY SAYS OTHERWISE, see below). Back the way he came there is a second road to him, and they take it, round the stone. On the far side the only way to him is under it. This is the thing to find out, and the lone sleeper
   on the left shows it first, with one.
 - No seeds and nothing on the top line. What his digging costs waits for the deep one: one thing at a time.
 - Three sleepers and two stones. If he wastes a stone he can still lead them off and go round to the face. It ends when he is there, settled or not.
@@ -170,7 +170,11 @@ CHECKED (`python3 second_dig.py`), how many of the pair the stone takes, by how 
 | back the way he came, anybody | 0 | 0 to 1 | 1 | 0 to 1 | 0 to 1 | 0; a child is touched | 0; all but the sure hand touched |
 
 **Holding it about a second works for every hand,** and letting go at once works for none: that is the lesson, and the held stone made it clearer than it was at 1.2 s.
-**Back the way he came never gets both, for any hand at any wait.** Straight at the face past the pair: he is stopped, as he should be. The lone one gives every hand a second or so.
+**What the real toy says (ENG-W7DIG, a65561712, reported to me at 1:06 PM; it is right and my model is not):** holding it 0.75 to 1.5 s takes both whichever side he steps out, 40 of 40, because both are in the shaft by then.
+So **the lesson of this picture is the holding, not the side.** There is also a way with no stone: wake them from the left, let them follow him up, and dig down to H7 from above. That stays: it is a clever child's way.
+In the deep carving a 1 s yawn catches any thumb 0.15 s late at a corner; at 1.5 s the short, neat and greedy roads all work up to 0.2 s late. **The yawn there is 1.5 s now,** until the lead's play says otherwise.
+
+In my model, back the way he came never gets both. Straight at the face past the pair: he is stopped, as he should be. The lone one gives every hand a second or so.
 All three settled: 34 squares, 17 s for a hand that knows the way.
 **Out in the hall** four bays are gone, B, D, E and G, and nothing is thin. The low door is at H7, seven rows down his own shaft: 7 s, hand over hand. This is where he first climbs a shaft he dug himself, with nothing after him.
 
