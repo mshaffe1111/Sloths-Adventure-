@@ -51,10 +51,10 @@ const PETAL = 34, DECK = 34, BOUGH = 30;
 const OUT = 230;
 /** at the left he started under these ends: they reach out past the ground's edge, so a step off drops him clear of it */
 const OUT_LEFT = 430;
-/** THE LAST CROSSING, along the top bough: the road's end; the high bough he leaps to, 126 px over the road (it wants his second jump in good
+/** THE LAST CROSSING, along the top bough: the road's end; the high bough he leaps to, 100 px over the road and 128 across (it wants his second jump in good
  *  time: a sure hand always makes it, an ordinary one not every time; on Easy a net hangs there and takes him up); the two leaves that open and
  *  shut, each higher; and the bough the door stands on, too high and too far to be flown to past the leaves (w5Pads.ts SKIP) */
-const TOP = { road: 1350, bough: [1478, 1600], high: 186, leaves: [[1734, 238, 2], [1908, 294, 5]], door: 2040, up: 346 } as const;
+const TOP = { road: 1350, bough: [1478, 1600], high: 160, leaves: [[1734, 212, 2], [1908, 268, 5]], door: 2040, up: 320 } as const;
 /** a line's height band: this far either side of its floor (px; his feet's line is 48 under his place, engine.ts) */
 const SAY_BAND = 110;
 
@@ -405,7 +405,7 @@ export function build57(s: Setting): { layout: DirectLayout; marks: Marks57 } {
       says: [q.say(TOP.door + 30, TOP.up, 'Dot', 'top')], lights: [{ kind: 'lantern', x: q.x(1050), floor: q.y(60) }, { kind: 'lamp', x: q.x(TOP.road - 28), floor: q.y(-190) }], flags: q.flag(470, 1180) }; },
     undefined, [
       // (the door's limb goes out low, behind the bough under it all, and comes up only past the leaves: rising behind them it looked like a ramp to walk)
-      { root: [[1090, -380, 112], [1420, -352, 96], [1760, -300, 84], [1980, -150, 78], [2042, 60, 72], [2026, 250, 66]], walk: [[TOP.door, TOP.up, 60], [2640, TOP.up, 21]] },
+      { root: [[1090, -380, 112], [1420, -352, 96], [1760, -300, 84], [1980, -150, 78], [2042, 40, 72], [2026, 226, 66]], walk: [[TOP.door, TOP.up, 60], [2640, TOP.up, 21]] },
       ...(easy ? [{ ...hangs(TOP.road - 60, TOP.bough[0] - EASY_REACH - 2, TOP.high), net: [TOP.road - 60, TOP.bough[0] - EASY_REACH - 2, TOP.high + NET_OVER] as const }] : []),
     ]);
 
