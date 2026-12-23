@@ -61,7 +61,7 @@ const n = await p.evaluate(() => {
   for (let i = 0; i < 45; i++) window.__soft(0, 1, 9);
   return path.length;
 });
-let seen = 0, loose = 0, most = 0, ownMost = 0, two = 0, ownTwo = 0, one = 0, ownOne = 0, of = 1;
+let seen = 0, loose = 0, most = 0, ownMost = 0, two = 0, ownTwo = 0, one = 0, ownOne = 0, of = 1, widest = 9, wideAt = '';
 if (dir) fs.mkdirSync(dir, { recursive: true });
 for (let i = 0; i < n; ) {
   const r = await p.evaluate(([a, k, d]) => window.__soft(a, k, d), [i, 300, +apart]);
@@ -70,9 +70,13 @@ for (let i = 0; i < n; ) {
   if (!r.lights) { if (r.end) break; continue; }
   seen++; of = r.lights.of; most = Math.max(most, r.lights.most); ownMost = Math.max(ownMost, r.own.most); one += r.lights.over1; ownOne += r.own.over1; two += r.lights.over2; ownTwo += r.own.over2;
   if (process.env.EACH) console.log(`  x ${r.x} y ${r.y} zoom ${r.zoom}: most ${r.lights.most}, over 1 ${r.lights.over1}, over 2 ${r.lights.over2} px; the old road from itself: ${r.own.most}, ${r.own.over1}, ${r.own.over2}`);
-  if (dir && seen % 4 === 1) (await p.evaluate(() => window.__stills)).forEach((s, k) => fs.writeFileSync(`${dir}/${id}-${how}-x${r.x}-${k ? 'was' : 'now'}.png`, Buffer.from(s.split(',')[1], 'base64')));
+  // (stills: some along the way, and the pair at the widest view there was)
+  const names = dir ? [seen % 4 === 1 && `x${r.x}`, r.zoom < widest && 'widest'].filter(Boolean) : [];
+  if (r.zoom < widest) { widest = r.zoom; wideAt = `x ${r.x} y ${r.y}, zoom ${r.zoom}: most ${r.lights.most}, over 2 ${r.lights.over2} px`; }
+  if (names.length) { const pair = await p.evaluate(() => window.__stills); for (const n of names) pair.forEach((s, k) => fs.writeFileSync(`${dir}/${id}-${how}-${n}-${k ? 'was' : 'now'}.png`, Buffer.from(s.split(',')[1], 'base64'))); }
 }
 await b.close();
 const pc = (v) => `${((100 * v) / of / Math.max(1, seen)).toFixed(2)}%`, bad = !seen || most > ownMost + 3 || two > ownTwo * 1.5;
 console.log(`softcheck ${id} ${how}: ${seen} frames with the zoom moving drawn both ways (${loose} left out: the ground was being made anew). New road from old: most ${most} of 255, ${pc(one)} of the screen by over 1, ${pc(two)} by over 2; the old road from itself a frame on: ${ownMost}, ${pc(ownOne)}, ${pc(ownTwo)}: ${bad ? 'FAIL' : 'PASS'}`);
+if (dir) console.log(`  the widest pair: ${wideAt}`);
 process.exit(bad ? 1 : 0);
