@@ -1,73 +1,45 @@
-# DIRECT-68: 6-8 "Stilt Climb"
+# DIRECT-68: 6-8 "Stilt Climb", his climb paints the picture
 
-STATE, 12:31 PM: `src/game/direct/level68.ts` on World 6's e87fa94c0 with the claw 209b79f76, from the foot to the crux's last hold. The level check reaches every hold on the way. The ending (`build68(s, 9)`) waits for
-ENG-W6TIDE's 26c6bf884 in the base. The tests that name the old 6-8 are red: w6Stages 3, finds 2; game and stageQuality ran out of time and are not read. NEXT: the ending; those tests; the album; more to do.
+STATE: the road is done and the lead has played it whole, both ways up, and accepted it as a road and as a picture (4:29 PM ET, 12-23). Level: `src/game/direct/level68.ts`; its test: `src/game/directLevel68.test.ts` (12).
 
-## Now, bots by touch, Normal, seeds 1 to 5 (they prove that the way goes, not how hard it is)
-| Bot | Climbs it alone | Seconds to the crux's top |
+## The road, foot to door
+| Beat | What he does | What is new in it |
 |---|---|---|
-| middle | 5 of 5 | 85 to 109 |
-| child | 1 of 5 | 83 to 103 |
-| grown-up | 0 of 5 | 94 to 100, 20 of them hanging still |
+| 1 ink | walks in; the line comes out of his foot | the line |
+| 2 the line | hangs under his first pale root and lets go over a ledge; hops to the far left | the pale hold, over ground |
+| 3 violet, herons | the whole width: hops, a second pale hold; two herons, a floor a hop under each | the bird that flies off |
+| 4 lianas | one over a floor, then four in one long curve over nothing | let go and catch |
+| 5 two ways | three cracked branches a breath each, or a whole pale root with a curl | the choice |
+| 6, 7 under | roots with a broken tree on them: no way over, so he hangs, lets go where the curl is missing, catches the next | the letting go |
+| 8 shelf | a pale root, its curl, up onto the rest | |
+| 9 crux | liana, pale root, the third letting go over nothing, liana, a last root to round. Off the shelf's lip: the brave way and the album | all of it together |
+| 10 holds | three small holds, the last branch, a twig a hop past it | |
+| 11, 12 | the sea comes up clear and carries him to the ruins' steps; the door; the look back | |
 
-The runs that fail are one snag: on the crux's second liana these two bots climb to its top and do not let go (ENG-STEPFOOT has it). Before the mist sheet changed, seeds 1 to 8, the slow child and the expert on
-Normal and child and grown-up on Easy climbed all of it, 32 of 32.
-**Taken back:** "child 4, middle 2, grown-up 1 lost tries" of 12:16 came from a stand-in door that stood behind the last branch.
+## Numbers
+- Bots, seeds 1 to 40 (child, kid and adult on Normal, child on Easy), on 1cd10dd0f: RUNNING, numbers to come.
 
-## The ink shows the way
-- Beat 5, cracked or whole: two cracked branches over the gray, a breath each; or a whole pale root with a curl. Both are on the upright screen when he chooses.
-- Beat 6, no curl: a broken tree stands at the blunt end; let go, catch the next, 30 px on and 140 lower. That one has a curl.
-- Beat 7, the same after a glide, over nothing. By the claw builder's own table 27 ordinary hands and 39 children's in 100 miss a 30 px gap; my own two places are not read yet.
-- Skip test, 384 flights from beats 6 and 7: no storey is skipped.
+- The clock (`tools/inspect/wayPace.ts`, 4 seeds a setting): Normal 125 to 148 s, Easy 124 to 135 s; longest with nothing to do 3.8 s.
+- Drawing (`drawcheck`, 6-8 alone, 534d609ef): passes both ways up; 5.4 screens a frame upright and 5.2 sideways, the limit is 7.5. Not known: whether its four spots saw the risen sea.
+- Petals: 76 on Normal, never more than six on one screen. The brief's 90 to 130 does not fit with six.
 
-## Before that: Foot to crux, bots by touch, Normal, seeds 1 to 8 (a door stands at the crux's top for now)
-| Bot | Climbs all of it alone | Median lost tries | Median seconds |
-|---|---|---|---|
-| child ("kid") | 8 of 8 | 1 | 106 |
-| grown-up | 5 of 8 | 1 | 98 |
-| middle | 8 of 8 | 1 | 91 |
-| child (slow) | 6 of 8 | 1 | 104 |
+## Wrong before, and corrected
+- "A sure hand takes 140 s": that bot had turned back and fallen. Counted clean the level was 103 s (Easy 109). The first two storeys now run the whole width, both ways.
+- Four runs lifted on by a floor with no way up (under the first heron): the floor is now a hop under the bird.
+- The two first pale holds dropped him PAST the ledge, 1,200 of 1,200 (ENG-BOTS2 counted it): the ledges reach in under the root's end.
+- The third letting go could be walked over: a broken tree stands there. Then the gray lay over his feet under the lower root: it now stays under them, and the level's test asks it.
 
-- The 5 runs that did not are one thing: on the crux's first liana the bot does not know to let go with the leaf open, and is lifted on (told to ENG-STEPFOOT). Easy, child, seeds 1 to 5: 3 of 5; one of the
-  two also fell three times past the second liana.
-- **Can a person do it?** Every moment of a swing, flown in the engine: first liana 38 of 86 moments good from its foot; second liana about 27 of 86 once he has climbed it a little, 7 from its foot.
-- **Skipped?** 320 flights from every floor between the heights 2700 and 3560, a second jump at eight moments, the leaf held: neither crux liana, nor any storey there. The test had found one real short cut (from
-  beat 5's road up onto the stump root); that root was raised and it is gone. Beat 6 has changed since (one long root for a root and two lianas) and is
-  flown again next; beats 1 to 4 have not had this test yet.
-- **Not hard enough:** aim child 5, grown-up 2. **Not long enough:** the quickest run is 72 s, and the last two beats add about 12 (arithmetic).
+## Faults that are other builders'
+| What | Where | With |
+|---|---|---|
+| A liana baked before its leaves are loaded hangs from a bare knot all play | `src/game/strokeArt.ts:329` | ENG-W6STROKE |
+| The sea lays sand on the broken trees' tops and cuts the bed far below | `src/game/pieces/openWaterPiece.ts:839` | ENG-W6A |
+| Dot's shelf line stands over the crux about 14 s | the card's rule | ENG-W5T |
+| `fallEnds.test.ts`, `flowerReach.test.ts` cannot ask a climb with a gray that follows | the tests | ENG-W6MUD |
 
-## Rough in the new stills (`stills/sheet-beats-6-to-9.jpg`)
-- The pale roots of 6 and 7 grow out of nothing: the upright roots behind them stop at the gray's HIGHEST mark (`clawRoot.ts:84`, `layStilts` reads the tide's row at its top). ENG-STEPFOOT has it.
-- The uprights' lower ends fade in a grid of small squares.
-- The black roots at the crux are still in full ink over colour in places: his line has not passed them there.
-
-## Beats 1 to 5 alone, as sent at 11:48, seeds 1 to 12
-| Bot | At the door | Seconds | Runs that lost a try |
-|---|---|---|---|
-| child, Normal | 12 of 12 | 33 to 49 | 2 |
-| grown-up, Normal | 12 of 12 | 33 to 49 | 1 |
-| middle, Normal | 12 of 12 | 40 to 55 | 3 |
-| child, Easy | 12 of 12 | 36 to 48 | 0 |
-
-No rescues, no lives lost. The bots' tide planner is switched off for these runs (fault 1). Not run since the last change: expert (6 of 6 just before it), grown-up and middle on Easy (12 of 12 on the lay before the turn).
-
-## What a miss costs, flag by flag (Normal; Easy: only the way back)
-| From the flag at (height) | A miss |
-|---|---|
-| 28, 750, 1140 (beats 1 to 3) | seconds: there is wood under every hop |
-| 1140 to 1568: the first liana | seconds: a floor 42 px under, and a plain hop back up |
-| 1900: the long curve | one heart, and back on the last root he stood on. The gray catches him. By the price's rule: no bot fell here |
-| 2030: behind the roots | one heart, the same; the creaking branch has a root under it this once |
-
-Seen in the engine, six losses of six traced: one heart, and back on the last root he had STOOD on. That can be 470 to 1,100 px behind the hop he missed, when he swung past the roots between; the price
-works as written (fallPrice.ts). All six were at the last hop of beat 5 (x 1610 to 1750). The gray stands 440 under his best height, and never nearer than 90 under his last flag, so nobody falls storeys here.
-
-## The tree
-READ-1, shown the picture cold: "TREE", about 80% sure upright, 60% sideways. Worst: the trunk left the crown at one corner. So the crown is turned round: `look/a2.jpg`, `look/b2.jpg`. Nobody fresh has seen those.
-
-## Faults found, not mine to patch
-1. `tools/inspect/tideWay.ts`: a tide with no moves takes over the bots' way and loses it at the first climb.
-2. `src/game/levelCheck.ts:1348`: a chain of lianas is read only on made-by-rule stages, so beats after the long curve count as out of reach. `isChain` (physics.ts:115) also reads only to the right.
-3. Brushstroke: its pictures may load after the start; until then he stands on nothing (seen once, on the first stage opened).
-4. Brushstroke or tide: at the foot the forest floor shows through the gray water, with a ruled line for its top.
-5. `src/game/speaker.ts`: Flicker is no speaker yet. His lines go under Pokey's name for now.
+## Learned (for the next builder of a climb)
+1. Time a CLEAN run first. A bot that falls makes a short level look long.
+2. A ledge after a hold must reach in under the hold's end. Hang there and let go by hand before anything stands on top of it.
+3. Every floor laid to catch him needs its own way back up, with the gray where it stands by then.
+4. A rising gray must be asked against where his FEET hang, not only against the floors.
+5. If a lesson can be walked over, somebody will: look at the top of every root he is meant to hang under.
