@@ -1,9 +1,17 @@
 # DIRECT-62: 6-2 "Flat Water", the report
 
-**State (5:06 PM ET, Wed 12-23):** accepted by the lead "as a road and as a picture" (7099e722c, played whole); his last points of 4:39, 4:52 and 5:00 PM are in. Code head
-fb3dcacf5488652dfe4afad11134b7f39592322d, on World 6's 769c4a856 plus ENG-W6A's 916b9c396.
-**Exact next step:** World 6's 6 PM base, by the hash ENG-W6A sends (take its side of theV.ts, engine.ts, fallPrice.ts; `reference/qa-reports/ENG-W6A/PUSH-6.md`): merge, look at the gray mud heap upright and sideways,
-then lock, bots, drawcheck, frame time and the level's test once. Last hash to ENG-W6A by 6:30 PM. No full suite: once for all of World 6, on ENG-W6A's joined head (the lead).
+**State (6:10 PM ET, Wed 12-23): DONE, with ENG-W6A for World 6's join.** Last hash cf2c8004cd68e9a3dac9d9fdadf99f854900b0bc, on World 6's 6 PM hash 112f92b07. The lead played a28ade248 whole and accepted it; cf2c8004c is
+that plus two mends below, and a28ade248 is the fallback.
+**Exact next step:** none on 6-2. finds.test.ts is red on this branch until 6-7 is in with it. The full suite is ENG-W6A's, on the joined head. 7-7's beat list waits for the lead (`reference/design/v2/w7-7-beats.md`).
+
+## The last round
+| What | Result |
+|---|---|
+| Two mends after a28ade248 | Four of Dot's lines were cut short on the real page (1.5 to 3.4 s of 4 to 6): the old line tool did not take a line down at its place. **So every "read whole" below, from before this, was too kind.** Now whole or within 0.2 s, but the jackfruit's in 6 plays of 8, and the gray's on Easy only 1.5 to 3.9 of 4 s (logs/lines-cf2c8004c.txt). And 2 of 13 slow plays on Easy leapt over the last bank and missed the ending: the first great step is 40 px higher, 59 of 59 get it (logs/fed-59-plays.txt) |
+| On cf2c8004c | types clean; 195 tests around the level; 108 of 108 bot plays home, 0 helped on, quickest 135 s; drawcheck 6-2 PASS |
+| On a28ade248, not run again | lock 3200 builds, only 6-2 moved; generality PASS; the mud in eight places and the new trunks looked at both ways |
+| Frame time against 4-3, a28ade248, three runs | **0.71 upright, 0.93 sideways; worst spot 0.86 and 0.78** (logs/frametime-a28ade248.txt) |
+| My own test changed | the gray line must be gone before the root he hangs under, "round" (it said before "over" ends, which cut it off) |
 
 ## The lead's last points
 | He asked | Now |
