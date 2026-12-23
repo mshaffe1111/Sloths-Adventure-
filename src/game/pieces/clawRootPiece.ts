@@ -288,15 +288,25 @@ function upright(r: ClawRoot, q: Upright, y0: number, y1: number, kind: 'stump' 
 /** he has hung still this long (s) before his toes come up, and they take this long */
 const TUCK = { after: 0.12, over: 0.16 } as const;
 
+/** a stilt on bare paper (ENG-W6STROKE): whole this far over and under a root it holds, then gone over `fade`, in so many steps (px) */
+const SHOWN = { whole: 130, fade: 170, steps: 17 } as const;
+/** the stretches round `at` it is whole in, two whose ends would meet made one */
+const joined = (at: readonly number[]): Array<[number, number]> => {
+  const out: Array<[number, number]> = [];
+  for (const y of [...at].sort((a, b) => a - b)) { const l = out.at(-1); if (l && y - SHOWN.whole - l[1] < SHOWN.fade * 2) l[1] = y + SHOWN.whole; else out.push([y - SHOWN.whole, y + SHOWN.whole]); }
+  return out;
+};
+
 class ClawRootPiece implements StagePiece {
   readonly kind = 'clawRoot';
   readonly layers: readonly PieceLayer[] = ['back', 'world'];
   /** the stilts, behind the floors and him: each its foot and its body's tile */
-  private readonly stilts: Array<{ s: StiltRoot; foot: Pic | null; body: Pic | null }>;
+  private readonly stilts: Array<{ s: StiltRoot; foot: Pic | null; body: Pic | null; /** on bare paper it is seen only by the roots it holds (their middles, y) */ holds?: number[] }>;
   /** each picture, the box it shows in, and where (a trunk's run is one picture, drawn one over another up out of the view) */
   private readonly rows: Array<{ x0: number; x1: number; y0: number; y1: number; run?: number; make: () => Pic; pic: Pic | null }>;
-  constructor(roots: readonly ClawRoot[], behind: readonly StiltRoot[]) {
-    this.stilts = behind.map((s) => ({ s, foot: null, body: null }));
+  constructor(roots: readonly ClawRoot[], behind: readonly StiltRoot[], paper = false) {
+    const held = (s: StiltRoot) => roots.filter((r) => r.grown?.some((g) => g.on === 'stilt' && g.x === s.x)).map((r) => r.y + r.thick / 2);
+    this.stilts = behind.map((s) => ({ s, foot: null, body: null, ...(paper && held(s).length ? { holds: held(s) } : {}) }));
     this.rows = roots.flatMap((r) => {
       const t = r.trunk, foot = r.y - 160, low = Math.max(r.y + r.thick + PAD, ...(r.feet ?? []).map((f) => f.y + 50));
       return [
@@ -332,7 +342,21 @@ class ClawRootPiece implements StagePiece {
       if (canvasLost(q[part]?.cv, 'clawRoot')) q[part] = null;
       const p = (q[part] ??= stilt(s, part));
       // (a strip of it, from y a to y b)
-      const strip = (a: number, b: number) => { const u = (a - y - p.y) / p.h, l = (b - a) / p.h; if (b - a > 0.5 && !host.inked?.(ctx, p.cv, s.x + p.x, y + p.y, p.w, p.h, a, b)) ctx.drawImage(p.cv, 0, u * p.cv.height, p.cv.width, l * p.cv.height, s.x + p.x, a, p.w, b - a); };
+      const piece = (a: number, b: number) => { const u = (a - y - p.y) / p.h, l = (b - a) / p.h; if (b - a > 0.5 && !host.inked?.(ctx, p.cv, s.x + p.x, y + p.y, p.w, p.h, a, b)) ctx.drawImage(p.cv, 0, u * p.cv.height, p.cv.width, l * p.cv.height, s.x + p.x, a, p.w, b - a); };
+      // (on bare paper it runs out over and under each root it holds, ENG-W6STROKE; else all of it)
+      const strip = (a: number, b: number) => {
+        if (!q.holds) { piece(a, b); return; }
+        const was = ctx.globalAlpha, S = SHOWN.fade / SHOWN.steps;
+        for (const [m, n] of joined(q.holds)) {
+          piece(Math.max(a, m), Math.min(b, n));
+          for (let k = 0; k < SHOWN.steps; k++) {
+            ctx.globalAlpha = was * (1 - (k + 0.5) / SHOWN.steps) ** 1.4;
+            piece(Math.max(a, m - (k + 1) * S), Math.min(b, m - k * S));
+            piece(Math.max(a, n + k * S), Math.min(b, n + (k + 1) * S));
+          }
+          ctx.globalAlpha = was;
+        }
+      };
       // (a top that runs into a floor stops there. Clear water shows it paler, down to its foot; in gray it is lost a hand under the top)
       const a = y + p.y + cut, b = y + p.y + p.h, W = s.water?.y ?? Infinity;
       strip(a, Math.min(b, W));
@@ -355,4 +379,4 @@ class ClawRootPiece implements StagePiece {
   }
 }
 
-export const CLAW_ROOT_PIECE: PieceKind = { id: 'clawRoot', start: (stage) => (stage.clawRoots?.length || stage.stiltRoots?.length ? new ClawRootPiece(stage.clawRoots ?? [], stage.stiltRoots ?? []) : null) };
+export const CLAW_ROOT_PIECE: PieceKind = { id: 'clawRoot', start: (stage) => (stage.clawRoots?.length || stage.stiltRoots?.length ? new ClawRootPiece(stage.clawRoots ?? [], stage.stiltRoots ?? [], !!stage.stroke) : null) };
