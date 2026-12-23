@@ -1,7 +1,9 @@
 # ENG-W6LIGHTS: fireflies, pod-lanterns and Flicker (World 6, piece 12)
 
-**State, 12-23 11:46 AM ET:** built, both toys play, the lead has accepted the stills. Code at `2f6f841fb02ab1248dafcfe25a7c3d0bab53a05a` (t-eng-w6lights, on ENG-W6A's `fd1fa5f7f4c9e1a1bbf7677a51994b3329461037`).
-**Next step:** the long list of tests that import a file I touched (503) runs on that commit; its result goes here and to the lead.
+**State, 12-23 1:30 PM ET:** piece 12 is built and accepted, and so is what the lead added after it: Flicker and an otter as speakers, the V at night, a find in the water, the rushed boat. For World 6 take `b748fe51cccb9607e2bebbd4d47af5c7b229e67e`
+by its hash; this branch's head also carries World 7 work (`dug/`). ENG-W6A has it for the next base.
+**Still open for World 6:** a drawcheck of the V at night on 6-6 once beat 7 is laid (DIRECT-58); the long list of tests was never run to its end (98 of 699 files, no red).
+**World 7, the hall he dug:** `dug/LEVEL-BUILDER.md` beside this, stills and logs there too.
 **For the level builder:** LEVEL-BUILDER.md beside this.
 
 ## What is new
@@ -12,7 +14,16 @@ Hooks in shared files, each marked with my name:
 - `engine.ts`: the veil's ink, a gray fall back to Flicker, no weather fireflies in a night, Dot away. `zones.ts`, `levelCheck.ts`: `night`, a dark that is never the full dark and has its own check.
 - `tools/inspect/firsttimer.ts`: one line for the bots.
 
-## Proof (logs/ beside this)
+## Added after it, 11:52 AM to 1:13 PM
+| What | Where | Proof |
+|---|---|---|
+| Flicker and an Otter speak, own plate and colour; a line waits till he is on the screen; the otter's card stays by him | `speaker.ts`, `dotGuidePerch.ts` | tests; stills/flicker-speaks.jpg, otter-card.jpg |
+| Flicker was mute where World 5's kit runs (6-8, found by DIRECT-68); a roof leaf's light was refused (6-9, found by SCOUT-W6) | `engine.ts` speakers(), `fireflies.ts` | a test for each, red without the cure |
+| The V at night: cut by the water's line, his eyes alone under a root, his wake never nearer than 67 px to lit water | `theVPiece.ts`, `theVArt.ts` | tests; stills/v-at-night.jpg. By day call for call as before, on 6-2 too: logs/v-day-look.txt |
+| A find in plain sight in the water (`finds: plain`); the root bars take the hour | `plainFindArt.ts`, `lay.ts` | plainFind.test.ts; stills/6-6-feather-and-bars.jpg |
+| Wait for me: three times ahead of the boat and back, and Flicker goes dark while he hurries, shines when he waits | `fireflies.ts` RUSH | a test, both settings; stills/wait-for-me.jpg |
+
+## Proof of piece 12 (logs/ beside this; the bots, the lock and drawcheck again on 1decf5308 and c88369203, the same results)
 | What | Result |
 |---|---|
 | Bots, 6-79, seeds 1-12, both settings, touch | 108 of 108 to the door, 108 clean |
@@ -50,10 +61,11 @@ He gets across, I think; I doubt he could say the rule. Pods 1 and 2 light becau
 Flicker is his own painted clips, 40 px. The sounds are borrowed from the game (wind chime, pot, whoosh).
 
 ## Found, not mine
-- The V's wake is drawn about 90 px inside lit water and cut off straight (stills/6-6-the-V-both-shapes.jpg); at rest he is hard to see at night. Told ENG-W6A.
 - A bot holding down and forward on a pool's bed stops dead. Told ENG-W6A.
-- No speaker called Flicker exists (`speaker.ts`: Dot, Pokey, Butler). 6-6 has lines for him.
 
 ## Learned
 - A hint that sits in the last pod cannot point at the next: look at the still for the thing that is meant to do the telling.
 - Stills taken with lessons off never show a card. Listen for words in a test.
+- "It works" and "a child will see it" are two things: the dimmed Flicker passed its test and could not be told from the bright one in the picture.
+- A list that returns early for one world hides every other world's. The kit of World 5 runs wherever wood creaks.
+- Before a job that needs room, look at the disk: a checkout of the game is over 5 GB, and git's own message was hidden.
