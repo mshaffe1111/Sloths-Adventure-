@@ -264,3 +264,7 @@ heldcheck found one real fault: a forgotten plank in the air on 6-6 (x 3,160), n
 6-6 wants one more reading when ENG-LIGHT's glow is in it; 6-4 when its last hash comes.
 
 After that: 6-3 at 44c9668503 (the heron's floor follows her painted head: seen in play, 6-3-heron-cured.jpg) and 6-4 at 16f63f1636, whole levels, both shapes, both settings: 0 RED, heldcheck PASS.
+
+### 6:53 PM ET: stopped for the release; what is measured and what is open
+**Measured, 0 RED on the hashes named in floorsee-1223/:** World 5's 5-5 to 5-9 on J9 (twice); World 6's 6-1 to 6-6, 6-8, 6-9; World 7's toys 7-92 (7-2's third), 7-60 (halls, standing, and six of its seven halls riding), 7-81 to 7-84 (dug earth, two halls after they fell), 7-70, 7-71 (rolling stones, Normal).
+**Open:** 7-2 whole (7-52 at 40015b2d84, stopped part way; DIRECT-52's branch has moved on); 7-72's two RED (hollows, x 2,160 and 4,160), not looked at yet; the ceilings toy; 7-81 to 7-84 on Easy; 6-7; 6-6 with the glow; --false on World 6, whose tool must first learn a water's own top (6-1-false-trial.txt; x 2,220, 2,560 and 5,350 sideways want an eye).
