@@ -28,6 +28,7 @@ const SCENES = [
   { toy: '6-76', name: 'three-manatee', at: { herd: 1, back: 0 }, s: 6, shots: [1.6, 3.9, 4.35] },
   { toy: '6-76', name: 'lift', at: { row: 0, dx: 10, under: true }, s: 5.5, shots: [0.6, 1.1, 1.5, 2.2] },
   { toy: '6-76', name: 'ride', at: { row: 0, dx: 0 }, s: 3, shots: [2.4] },
+  { toy: '6-76', name: 'near', at: { herd: 1, dx: -470 }, s: 5, walk: true, shots: [0.6, 1.35, 1.7, 2.2, 4.4] },
   { toy: '6-76', name: 'herd', at: { herd: 1 }, s: 36, pilot: true, shots: ['bank', 'first', 'second', 'third', 'hang', 'pass', 'wait', 'dropped', 'calf', 'last', 'in', 'breath', 'over', 'yawns', 'late'] },
 ];
 const up = async () => { try { return (await fetch(`http://127.0.0.1:${port}/`)).ok; } catch { return false; } };
@@ -63,19 +64,20 @@ await Promise.all([{ id: 'upright', viewport: { width: 390, height: 844 } }, { i
     window.__set = (at) => {
       const w = e.pieces.find((q) => q.kind === 'neighbours'), p = e.player, h = at.herd !== undefined ? w.herds[at.herd] : null;
       w.respawn(e.pieceHost);
-      p.x = h ? h.h.row.x - 90 : w.rows[at.row].row.x + at.dx; p.y = h ? 768 : w.rows[at.row].plat.y - 4;
+      p.x = h ? h.h.row.x + (at.dx ?? -90) : w.rows[at.row].row.x + at.dx; p.y = h ? 768 : w.rows[at.row].plat.y - 4;
       if (!h && at.dx < -150) p.y = 700;
       if (h && at.back !== undefined) { const b = h.lines[0].b[at.back]; p.x = b.x; p.y = b.y - b.up - 4; }
       if (at.under) { const b = w.rows[at.row].b; b.phase = 'under'; b.t = -0.4; b.up = -74; p.y = b.y + 40; w.rows[at.row].plat.broken = true; }
       p.vx = p.vy = 0; p.grounded = false; p.swim = undefined; p.hanging = false; e.camera.x = Math.max(0, p.x - 200); window.__t = 0; window.__w = 0; window.__seen = {};
     };
-    window.__run = (n, sc) => {
+    window.__run = async (n, sc) => {
       const i = e.input, p = e.player, w = e.pieces.find((q) => q.kind === 'neighbours');
       e.isPaused = true;
       for (let f = 0; f < n; f++) {
         let pad = {};
         if (sc.hopAt && window.__t > sc.hopAt && window.__t < sc.hopAt + 0.06) pad = { flick: true, right: true };
         else if (sc.hopAt && window.__t > sc.hopAt && !p.grounded) pad = { right: p.x < w.rows[sc.at.row].head.x + 34 };
+        if (sc.walk) pad = { right: p.x < w.herds[sc.at.herd].h.row.x - 110 };
         if (sc.pilot) {
           const h = w.herds[sc.at.herd], q = h.now(), l = h.lines[h.line].b;
           if (h.over) pad = p.x > h.h.plan.x1 + 120 ? { left: true } : {};
@@ -96,11 +98,13 @@ await Promise.all([{ id: 'upright', viewport: { width: 390, height: 844 } }, { i
         if (pad.hold) { if (!i.state.jump) i.triggerTouchUp(0); window.__up = 3; } else if (pad.flick) { i.triggerTouchUp(0); window.__up = 3; } else if (window.__up > 0 && --window.__up === 0) i.releaseTouchUp();
         e.update(1 / 30);
         window.__t += 1 / 30;
+        // (Dot's cards count at most 0.1 s of play for each frame drawn: a frame every second step, as ENG-W6MUD found)
+        if (f % 2) { e.render(); await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); }
       }
       e.render();
       const h = w.herds[1] ?? null, l = h?.lines[h.line].b;
       const now = !h ? null : h.over ? (h.overT < 1 ? 'over' : h.bye.filter((b) => b.yawn >= 0 && b.yawn < 2).length >= 2 ? 'yawns' : h.bye[h.bye.length - 1].yawn > 0.6 && h.bye[h.bye.length - 1].yawn < 1.5 ? 'late' : null) : h.passing ? (l[0].v < 12 && l[0].phase === 'up' ? 'wait' : l.slice(1).some((b) => Math.abs(b.x - p.x) < 40) ? 'pass' : 'hang') : !h.started ? 'bank' : h.air > 2.9 && !p.grounded ? 'breath' : !p.grounded ? null : h.line === 0 ? ['first', 'second', 'third', 'fourth'][h.cur] : (h.air >= 1.7 ? 'in' : ['dropped', 'calf', 'last'][h.cur]);
-      return { t: +window.__t.toFixed(2), now, x: Math.round(p.x), y: Math.round(p.y), vy: Math.round(p.vy), g: p.grounded, hang: !!p.hanging, line: h?.line, cur: h?.cur, by: h ? Math.round(h.by - h.s) : 0, air: h?.air, l0: l?.map((b) => `${Math.round(b.x)}${b.phase[0]}`).join(' ') };
+      return { t: +window.__t.toFixed(2), now, com: h?.coming, birds: h?.birds, mom: e.moments.join(' '), x: Math.round(p.x), y: Math.round(p.y), vy: Math.round(p.vy), g: p.grounded, hang: !!p.hanging, line: h?.line, cur: h?.cur, by: h ? Math.round(h.by - h.s) : 0, air: h?.air, l0: l?.map((b) => `${Math.round(b.x)}${b.phase[0]}`).join(' ') };
     };
   });
   for (const sc of scenes) {

@@ -10,9 +10,9 @@ import { askYawn } from '../heroClips.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import type { OpenWaterRow } from '../openWater.ts';
 import type { Platform, Rope } from '../types.ts';
-import { drawArch, drawBreath, drawNeighbour, neighbourWaterline, warmNeighbours, type NeighbourLook } from '../neighboursArt.ts';
+import { drawArch, drawBirds, drawBreath, drawFar, drawNeighbour, drawTremble, neighbourWaterline, warmNeighbours, type NeighbourLook } from '../neighboursArt.ts';
 import {
-  ARCH_UP, BREATH, BREATHES, LIFTED, goodbyeOf, breathAt, inBreath, faceOf, GAPE, GONE, HERD, HERD_OVER, HERD_RUNS, HERD_YAWNED, HERON, highOf, HOLD, holdOf, NEAR, newBack, riseNow, RIDE_ON, DRIFT, shiverOf, sinkNow, solidNow, stepHold, upOf, WHO, YAWN, YAWNED,
+  ARCH_UP, BYE, COMING, onto, HERD_NEAR, BREATH, BREATHES, LIFTED, goodbyeOf, breathAt, inBreath, faceOf, GAPE, GONE, HERD, HERD_OVER, HERD_RUNS, HERD_YAWNED, HERON, highOf, HOLD, holdOf, NEAR, newBack, riseNow, RIDE_ON, DRIFT, shiverOf, sinkNow, solidNow, stepHold, upOf, WHO, YAWN, YAWNED,
   type Back, type LaidHerd, type LaidNeighbour, type Neighbours, type Who,
 } from '../neighbours.ts';
 
@@ -100,6 +100,10 @@ export class HerdRun {
   overT = 0;
   /** how much bigger than life they are drawn */
   big = 1;
+  /** s since he came near its bank (NaN: he is not), s since the birds went up (once a run), and how far those far off have strolled (px) */
+  coming = NaN;
+  birds = NaN;
+  roam = 0;
   private at: number[] = [];
   /** the last back of all: hers is the great breath, where the row gives it one; s since he stood on her there (NaN: not) */
   get breather(): Back { const l = this.lines[this.lines.length - 1].b; return l[l.length - 1]; }
@@ -123,7 +127,7 @@ export class HerdRun {
   readonly all: Array<{ b: Back; plat: Platform }>;
   /** everybody where he first met them: the first two up, the rest under */
   home(host: PieceHost | null): void {
-    this.line = 0; this.started = this.over = this.passing = this.homing = false; this.s = this.v = 0; this.cur = -1; this.overT = 0; this.air = NaN;
+    this.line = 0; this.started = this.over = this.passing = this.homing = false; this.s = this.v = 0; this.cur = -1; this.overT = 0; this.air = NaN; this.coming = NaN; this.roam = 0;
     this.by = this.h.plan.lines[0].by;
     for (const r of this.ropes) r.shut = false;
     this.at = [...this.h.plan.lines[0].at];
@@ -153,8 +157,10 @@ export class HerdRun {
       if (down) { this.home(host); for (const q of this.all) if (q.b.phase === 'up') { q.b.phase = 'under'; q.b.t = 0; q.b.up = -74; riseNow(q.b); } }
       return;
     }
+    this.near(dt, host, plan);
     // who he is on
     if (on) {
+      host.moment?.(onto(on.who));
       const i = l.b.indexOf(on);
       if (i >= 0) { if (this.passing) this.takeOver(on, plan); else if (i !== this.cur) this.cur = i; }
       if (!this.started) { this.started = true; host.moment?.(HERD_RUNS); host.shake(0.18); sound.playRock(); }
@@ -164,6 +170,7 @@ export class HerdRun {
     if (this.started && !this.passing && arch && p.hanging && p.x > arch.x0 - 50 && p.x < arch.x1 + 50) {
       this.line++;
       this.passing = true;
+      host.moment?.(onto('arch'));
       this.cur = -1;
       // (they come up a way behind him, the ones who will be his next in front)
       const d = this.lines[this.line].b, front = Math.min(HERD.ahead, d.length - 1), at = plan.lines[this.line].at;
@@ -187,6 +194,22 @@ export class HerdRun {
     // fallen, and dry again behind it: all of it as it was, at the first bank
     const lost = p.grounded && !on && !p.hanging && p.x < plan.x1 - 14;
     if (this.started && (lost || (this.over && p.grounded && p.x < plan.x1 - 400))) { this.homing = true; this.started = false; }
+  }
+  /** they are heard before they are seen: from here on the water trembles, the birds go up, and more of them come by far off */
+  private near(dt: number, host: PieceHost, plan: LaidHerd['plan']): void {
+    const p = host.player, x0 = this.h.row.x;
+    if (this.birds >= 0) this.birds += dt;
+    if (Number.isNaN(this.coming)) {
+      if (!p.grounded || p.x < x0 - COMING.near || p.x > plan.x1) return;
+      this.coming = 0;
+      if (Number.isNaN(this.birds)) this.birds = 0;
+      host.moment?.(HERD_NEAR);
+      sound.playRock();
+    } else if (p.x < x0 - COMING.gone) { this.coming = NaN; return; }
+    const n = Math.floor(this.coming / COMING.beat);
+    this.coming += dt;
+    if (!this.started && n < COMING.thuds && Math.floor(this.coming / COMING.beat) > n) host.shake(0.09);
+    if (this.started && !this.passing && !p.hanging) this.roam += this.v * dt * COMING.roam;
   }
   private hold(q: { b: Back; plat: Platform }, dt: number, on: Back | null, host: PieceHost, counts: boolean): void {
     const was = q.b.phase;
@@ -236,9 +259,9 @@ export class HerdRun {
     this.overT += dt;
     if (!this.bye.length) return;
     const order = this.bye.filter((b) => b.who !== 'calf'), late = this.bye.filter((b) => b.who === 'calf');
-    const from = HERD.leave + 0.9, when = (b: Back) => { const i = order.indexOf(b); return i >= 0 ? from + i * YAWN.next : from + (order.length - 1) * YAWN.next + YAWN.lasts + YAWN.late * (1 + late.indexOf(b)); };
+    const from = BYE.first, when = (b: Back) => { const i = order.indexOf(b); return i >= 0 ? from + i * YAWN.next : from + Math.max(0, order.length - 1) * YAWN.next + BYE.late + late.indexOf(b) * YAWN.next; };
     for (const b of this.bye) {
-      if (b.phase === 'under' && this.overT > HERD.leave - 0.5 && this.overT < 30 && Math.abs(host.player.x - this.h.plan.x1) < 700) { b.up = -74; riseNow(b); }
+      if (b.phase === 'under' && this.overT < 30 && Math.abs(host.player.x - this.h.plan.x1) < 700) { b.up = -74; riseNow(b); }
       if (b.phase !== 'under') stepHold(b, dt, false, this.easy, { returns: false });
       const y = this.overT - when(b);
       if (b.phase !== 'under' && y >= 0 && y < YAWN.lasts && Number.isNaN(b.yawn)) b.yawn = 0;
@@ -298,6 +321,7 @@ export class NeighboursPiece implements StagePiece {
     if (!q.awake) { if (far > NEAR && !q.called) return; q.awake = true; }
     else if (far > GONE && Math.abs(r.x - p.x) > GONE && !on && !q.called) { this.home(q); this.put(q, host); return; }
     const was = b.phase;
+    if (on) { host.moment?.(onto(r.who)); if (r.ride) host.moment?.(onto('ride')); }
     if (q.called) {
       const d = q.called.x - b.x, v = Math.min(120, Math.abs(d) * 2.5 + 6);
       b.x += Math.sign(d) * Math.min(Math.abs(d), v * dt);
@@ -445,6 +469,7 @@ export class NeighboursPiece implements StagePiece {
     const v = host.view, x0 = v.x - 200, x1 = v.x + v.w / v.zoom + 200, L = this.lookOf;
     if (layer === 'back') {
       for (const h of this.herds) for (const a of h.h.plan.arches) if (a.x1 > x0 && a.x0 < x1) drawArch(ctx, a.mid, h.h.y - ARCH_UP, h.h.y);
+      for (const h of this.herds) if (h.coming >= 0 && h.h.row.x < x1 && h.h.plan.x1 > x0) drawFar(ctx, h.h.row.x, h.h.plan.x1, h.h.y, x0, x1, h.roam, Math.min(1, h.coming / 1.2), host.t);
       return;
     }
     const air = (t: number) => { const a = breathAt(t, this.easy); L.air = a.phase; L.airU = a.u; };
@@ -460,6 +485,10 @@ export class NeighboursPiece implements StagePiece {
     };
     L.peek = false;
     for (const q of this.rows) { L.shiver = shiverOf(q.b, this.easy); L.gape = q.gapeT >= 0 ? Math.max(q.gape, 0.001) : 0; L.lift = q.lift; L.high = highOf(q.row); L.spat = q.spat; L.pose = q.called?.there ? q.called.pose : null; air(q.air); one(q.b); if (layer === 'front' && q.row.breath !== undefined) drawBreath(ctx, q.b, q.row.breath, L.air, L.airU, host.t); }
+    for (const h of this.herds) {
+      if (layer === 'front' && h.coming >= 0 && !h.over) drawTremble(ctx, Math.max(x0, h.h.row.x), Math.min(x1, h.h.plan.x1), h.h.y, h.coming, h.started);
+      if (layer === 'world' && h.birds >= 0 && h.birds < COMING.fly) drawBirds(ctx, h.h.row.x, h.h.y, h.birds);
+    }
     L.gape = L.lift = L.high = 0; L.spat = 9; L.pose = null; L.air = 'still';
     for (const h of this.herds) {
       const high = h.h.row.breath;
