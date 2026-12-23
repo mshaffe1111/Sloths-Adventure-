@@ -36,7 +36,7 @@
 **Not settled:** whether a real thumb finds it fun; his size (about 45 px upright); the words, which are SCOUT-W7's.
 Films and face: t-w7-scout 4a1b4cea5. `python3 build.py` makes `index.html`; the rule alone is `rule.cjs`.
 
-## The standstill (the lead found it, 6:11 PM; cured 6:15)
+## The standstill (the lead found it, 6:11 PM; cured 6:12)
 He stood in the exact middle, and from then on nothing came. My 300 hands never stand still in a wrong place, so they could not see it. `still.cjs` puts him EVERYWHERE instead: every 8 px, every part, every kindness, both settings, 11,000 places. **Before: nothing for ever in 2,220 of 4,125 places on Normal and 2,027 on Easy**, not only in the middle; the kinder it got, the more of them. **Now: something happens after 3.0 s at the latest, and within 8.6 s it sinks or goes over, in all of them.** The other hands play exactly as before. `end.jpg`, top row: the three walk over, and it sinks on.
 The engine's version should go through the same places.
 
