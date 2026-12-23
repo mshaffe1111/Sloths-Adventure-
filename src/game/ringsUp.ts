@@ -17,6 +17,8 @@ export const RISERS = {
   spear: { half: 8, tall: 200, high: 165, pole: true },
   otter: { half: 20, tall: 104, high: 178, pole: false },
   fish: { half: 32, tall: 112, high: 196, pole: false },
+  /** in the fish's place, on its times: dark, long, its mouth open */
+  piranha: { half: 26, tall: 114, high: 196, pole: false },
 } as const;
 export type Riser = keyof typeof RISERS;
 
@@ -40,9 +42,12 @@ const OUT = 14;
 export const RINGS_SEEN = 'rings:seen';
 
 export interface RingsRow {
-  /** where: one place, several that take turns (in this order), or 'him': under the root in the gray he stands on as the rings begin */
-  at: number | readonly number[] | 'him';
-  /** 'him' only: it follows him between these */
+  /** where: one place, several that take turns (in this order), 'him': under the root in the gray he stands on as the rings begin, or 'herd': the water between
+   *  the last two backs of a herd (neighbours.ts), going along with them, and only while both hold */
+  at: number | readonly number[] | 'him' | 'herd';
+  /** at 'herd': which of the level's herds (unset: the first) */
+  herd?: number;
+  /** 'him' and 'herd' only: it follows him, or them, between these */
   x0?: number;
   x1?: number;
   /** what comes up */
@@ -55,10 +60,16 @@ export interface RingsRow {
   turn?: number;
   /** how far over the water its top hangs (px). Unset: its picture's own */
   high?: number;
+  /** it starts when he is this near (px). Unset: SEE, the edge of an upright phone; further, and it goes round already as he comes to it. Not for 'him' */
+  from?: number;
 }
 
 export interface RingsTimes { rings: number; every: number; turn: number; up: number }
-export const placesOf = (r: RingsRow): readonly number[] => (r.at === 'him' ? [] : typeof r.at === 'number' ? [r.at] : r.at);
+/** Dot's help when what comes up here has sent him back a few times, or its gray water has (StagePiece.helpFor) */
+export const RINGS_HELP = 'Watch for rings. Then go.';
+/** its place moves: with him, or with a herd */
+export const follows = (r: RingsRow): boolean => typeof r.at === 'string';
+export const placesOf = (r: RingsRow): readonly number[] => (typeof r.at === 'string' ? [] : typeof r.at === 'number' ? [r.at] : r.at);
 export const highOf = (r: RingsRow): number => r.high ?? RISERS[r.up].high;
 /** a row's times on this setting: `up` from the last ring to back under */
 export function ringsTimes(r: RingsRow, easy: boolean): RingsTimes {
@@ -92,7 +103,7 @@ export const grayAt = (water: readonly OpenWaterRow[], x: number, half: number):
 export const rootOf = (w: OpenWaterRow, x: number): { x0: number; x1: number; up: number } | undefined => w.roots?.find((q) => x >= q.x0 && x <= q.x1);
 
 /** what is wrong with a stage's rings, in words (direct/lay.ts throws them); [] when they are right. Judged on the setting it is laid for */
-export function ringsFaults(rows: readonly RingsRow[], water: readonly OpenWaterRow[], platforms: readonly Platform[], easy: boolean): string[] {
+export function ringsFaults(rows: readonly RingsRow[], water: readonly OpenWaterRow[], platforms: readonly Platform[], easy: boolean, herds = 0): string[] {
   const bad: string[] = [], apart = easy ? APART.easy : APART.normal, on = easy ? 'Easy' : 'Normal';
   const s2 = (n: number) => `${+n.toFixed(2)} s`;
   interface Spot { row: number; x0: number; x1: number; name: string }
@@ -100,15 +111,17 @@ export function ringsFaults(rows: readonly RingsRow[], water: readonly OpenWater
   // (all the places anything comes up at, for "is he safe where he reads it from")
   const dangers = rows.flatMap((r) => (RISERS[r.up] ? placesOf(r).map((x) => ({ x, half: RISERS[r.up].half + HIM.half + 6 })) : []));
   rows.forEach((r, i) => {
-    const k = RISERS[r.up], places = placesOf(r), name = r.at === 'him' ? `the rings under him (${r.up}, x ${r.x0}-${r.x1})` : `the rings at x ${places.join(', ')} (${r.up})`;
+    const k = RISERS[r.up], places = placesOf(r), name = r.at === 'him' ? `the rings under him (${r.up}, x ${r.x0}-${r.x1})` : r.at === 'herd' ? `the rings in the herd's gap (${r.up}, x ${r.x0}-${r.x1})` : `the rings at x ${places.join(', ')} (${r.up})`;
     if (!k) { bad.push(`${name}: no picture called '${r.up}' (${Object.keys(RISERS).join(', ')})`); return; }
     const t = ringsTimes(r, easy), high = highOf(r), reach = k.half + SPOT;
     if (!((r.rings ?? RINGS.rings) >= RINGS_LEAST && (r.rings ?? RINGS.rings) <= RINGS_MOST)) bad.push(`${name}: rings for ${r.rings} s: ${RINGS_LEAST} to ${RINGS_MOST}`);
+    if (r.from !== undefined && (r.at === 'him' || !(r.from >= SEE && r.from <= 900))) bad.push(`${name}: it starts from ${r.from} px off: ${SEE} to 900, and never the one that follows him`);
     if (!(high >= 60 && high <= 300)) bad.push(`${name}: it hangs ${high} px over the water: 60 to 300`);
     const quiet = t.every - t.rings - t.up;
     if (quiet < RINGS.quiet - 1e-6) bad.push(`${name}: on ${on} its beat of ${s2(t.every)} leaves ${s2(Math.max(0, quiet))} of quiet water after it, under ${RINGS.quiet}: no time to cross`);
-    if (r.at === 'him') {
+    if (follows(r)) {
       if (!(r.x0 !== undefined && r.x1 !== undefined && r.x1 > r.x0)) { bad.push(`${name}: say where it follows him: x0 and x1`); return; }
+      if (r.at === 'herd') { if (!water.some((q) => q.kind === 'gray' && q.x0 <= r.x0! && q.x1 >= r.x1!)) bad.push(`${name}: not all in one gray water`); if (!((r.herd ?? 0) < herds)) bad.push(`${name}: the level has ${herds} herds`); return; }
       const w = water.find((q) => q.kind === 'gray' && q.x0 < r.x1! && q.x1 > r.x0!), roots = (w?.roots ?? []).filter((q) => q.x1 > r.x0! && q.x0 < r.x1!);
       if (!w) bad.push(`${name}: no gray water there`);
       else if (!roots.length) bad.push(`${name}: no root in the gray there to stand on`);
@@ -131,7 +144,7 @@ export function ringsFaults(rows: readonly RingsRow[], water: readonly OpenWater
       // a dry place to read it from
       const top = w.y - high - 8, foot = w.y + 16, side = Math.max(k.half, 40);
       const ok = platforms.some((p) => {
-        if (p.type !== 'solid' || p.broken || p.bed || p.width < 60 || p.y >= w.y || p.y + p.height <= w.y - 200) return false;
+        if (p.type !== 'solid' || p.broken || (p.bed && p.tide !== 'out') /* (the sea is out: its floors are dry ground to read it from; ENG-W6TIDE) */ || p.width < 60 || p.y >= w.y || p.y + p.height <= w.y - 200) return false;
         for (let sx = p.x + 24; sx <= p.x + p.width - 24; sx += 8) {
           if (dangers.some((q) => Math.abs(q.x - sx) < q.half)) continue;
           if (Math.max(sx + 30, x + side) - Math.min(sx - 30, x - side) > READ_BOX.w) continue;

@@ -7,7 +7,11 @@
  * Then it walks the graph from the spawn point and checks the exit, the checkpoints,
  * and the quota items are all reachable.
  */
+import { tideStates } from './tide.ts'; // [ENG-W6TIDE]
+import { mudDug } from './softMud.ts'; // (ENG-W6MUD)
 import { swimView } from './openWater.ts'; // (ENG-SWIM)
+import { clawLinks, lianaRoots } from './clawReach.ts'; // (ENG-W6CLAW)
+import { neighbourView } from './neighbours.ts'; // (ENG-W6HERD)
 import { spireKindFaults } from './spire/spireKinds.ts';
 import { spireDoorFaults } from './spire/spireDoor.ts';
 import { netJoins, netsHeld, netTouches } from './net.ts';
@@ -317,6 +321,8 @@ export function chainLines(A: Vine, B: Vine, dbl = false): number {
   return lines;
 }
 const CHAINS = new Map<string, number>();
+/** a liana in a mirror (its swing half a period on): a leap to the left is flown as the leap to the right it is there (as heldLandings mirrors its platforms) */
+const mirrored = (v: Vine): Vine => ({ ...v, x: -v.x, swingPhase: ((v.swingPhase ?? 0) + 0.5) % 1 });
 
 /**
  * The platforms a flight from one liana can come down on, as flat number arrays sorted by height, so a falling body only looks at
@@ -784,9 +790,19 @@ export function validateAsJudged(stage: GeneratedStage, opts: CheckOptions = {})
  * plays: 7-9 layout 2's Easy read as unfinishable). Inside a build the dials are already the stage's (R-165.258), so it changes nothing there.
  */
 export function validateStage(stage: GeneratedStage, opts: CheckOptions = {}): CheckResult {
+  // [ENG-W6TIDE] (water he moves: read as it stands at each step of the level, from its start; a thing is out of reach only where no step of it reaches it. Read
+  // once, at its highest mark, a tall tide drowned the whole road up to it. One who wants the graph itself gets it as laid, as before)
+  if (!opts.inspect) {
+    const states = tideStates(stage);
+    if (states.length) {
+      const all = states.map((s) => validateStage(s, opts)), errors = all[0].errors.filter((e) => all.every((r) => r.errors.includes(e))), ids = [...new Set(all.flatMap((r) => r.reachableIds))], best = all.reduce((a, b) => (b.stats.reachablePlatforms > a.stats.reachablePlatforms ? b : a));
+      return { ...best, ok: errors.length === 0, errors, stats: { ...best.stats, reachablePlatforms: ids.length }, reachableIds: ids };
+    }
+  }
   // (steps and pads that come and go are a way on, and only those: comesAndGoes.ts, ENG-W5H)
   stage = asIfThere(stage);
-  stage = swimView(stage); // (ENG-SWIM: clear water is a floor to him, openWater.ts)
+  stage = swimView(neighbourView(stage)); // (ENG-SWIM: clear water is a floor to him, openWater.ts; ENG-W6HERD: and the backs that carry him, neighbours.ts)
+  stage = mudDug(stage); // (ENG-W6MUD: soft mud is a way through, softMud.ts)
   // (a friends' chimney is walked with every friend come: its steps whole, its roots hung; friends.ts friendsFaults makes that so first)
   stage = friendsSolved(stage);
   // (World 4's patience spots: walked with every bud able to lift, its pad a lift; and, once, on the top call, no order of growing them
@@ -1344,13 +1360,27 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
     // Only lianas that chain are nodes; every other liana keeps step 3's ledge -> ledge flight alone. Only on a stage gen2 built (as
     // roofedDrop): a stage the old generator built keeps the walk it is locked with (lockall: 1-6, 2-1, 2-3, 2-4, 2-7, 3-1..3-3, 3-5..3-9
     // and 4-4 hang lianas within a chain's reach, and their pickups and flags, laid on the walk's reach, would move)
-    const lianas = gen2Built ? sized.filter((v) => v.vineType === 'swing_liana') : [];
+    // A HAND-MADE stage's too (DIRECT-68, 6-8's long curve, 12-23), and there to the left as well: its curve goes back the way he came
+    const lianas = gen2Built || stage.direct ? sized.filter((v) => v.vineType === 'swing_liana') : [];
     const chained = new Set<Vine>();
     for (const A of lianas) for (const B of lianas) {
-      if (A === B || !isChain(A, B) || chainLines(A, B, allowDouble) < 6) continue;
+      if (A === B) continue;
+      const [a, b] = stage.direct && B.x < A.x ? [mirrored(A), mirrored(B)] : [A, B];
+      if (!isChain(a, b) || chainLines(a, b, allowDouble) < 6) continue;
+      // (among storeys: a wall from as high as a let-go can rise, 152 px, down to the lower foot shuts the whole leap between them. A lower one is not looked at)
+      const [l, r] = A.x < B.x ? [A, B] : [B, A], high = Math.min(A.bottomY, B.bottomY) - 152, deep = Math.max(A.bottomY, B.bottomY);
+      if (stage.direct && plats.some((p) => p.type === 'solid' && !p.broken && p.x > l.x && p.x + p.width < r.x && p.y <= high && p.y + p.height >= deep)) continue;
       link(vid(A), vid(B));
       chained.add(A).add(B);
       usedSwing.add(A.id).add(B.id);
+      swingEdges++;
+    }
+    // (ENG-W6CLAW: and a liana he lets go of for a marked root's underside, 6 frames of its swing or more)
+    if (stage.clawRoots?.length) for (const v of sized) if (v.vineType === 'swing_liana') for (const dir of [1, -1] as const) for (const [c, lines] of lianaRoots(v, dir, stage.clawRoots, plats, allowGlide)) {
+      if (lines < 6) continue;
+      link(vid(v), c);
+      chained.add(v);
+      usedSwing.add(v.id);
       swingEdges++;
     }
     for (const v of chained) {
@@ -1412,6 +1442,9 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
         link(pid(b), pid(a));
       }
     }
+
+    // (ENG-W6CLAW: the marked roots' undersides, clawReach.ts: rolled to, caught, let go of)
+    if (stage.clawRoots?.length) for (const [a, b] of clawLinks(stage.clawRoots, plats, allowGlide, allowDouble)) link(a, b);
 
     // 3b'. the soldiers' lines over the white (4-4; lineLinks, ENG-44A): each line a node, linked by the hops and swings that reach it
     if (ropesCount) {
@@ -1654,9 +1687,7 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
   const count = (f: (t: string) => boolean) => stage.collectibles.filter((c) => f(c.type)).length;
   const need = cfg.targetCount;
   if (cfg.objectiveType === 'harvest' && count((t) => t === 'flower' || t === 'leaf') < need) errors.push('not enough flowers/leaves for the quota');
-  // (5-5: a creature wrapped in a cocoon counts as one to free, w5Play.ts; its stage test checks each hangs where a standing punch lands)
-  const cocoons = (stage as { proto?: { w5?: { cocoons?: unknown[] } } }).proto?.w5?.cocoons?.length ?? 0;
-  if (cfg.objectiveType === 'rescue' && count((t) => t === 'cage') + cocoons < need) errors.push('not enough cages for the quota');
+  if (cfg.objectiveType === 'rescue' && count((t) => t === 'cage') < need) errors.push('not enough cages for the quota');
   if (cfg.objectiveType === 'relic_hunt' && count((t) => t === 'relic') < need) errors.push('not enough relics for the quota');
   // (a purge or gauntlet whose goal counts petals (goals.ts goalCountsPetals: 1-9) holds the animals its sockets lay: its goal is her
   //  petals, never a count of animals beaten; BUILD-19)
@@ -1727,6 +1758,7 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
     return (hopsMemo = h);
   };
   const windRead: WindLaneRead[] = [];
+  const carriesLight = !!(stage as { proto?: { lantern?: unknown } }).proto?.lantern;
 
   // zones (Worlds 3 and 4): a rhythm that can always be waited out, a hop that is possible in either state, nothing hostile or
   // risky standing inside one
@@ -1742,7 +1774,7 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
       const wall = plats.filter((p) => p.type === 'solid' && Math.abs(p.x + p.width - z.x0) < 4 || Math.abs(p.x - z.x1) < 4).length;
       if (wall < 2) errors.push(`${at}: no bank at one end of the mudflat`);
     }
-    if (z.kind === 'dark') {
+    if (z.kind === 'dark' && !z.night) { // (`night`: ENG-W6LIGHTS)
       // every gap in the dark must have fireflies close enough to light it; or, inside a bead room (3-8), the room's bead, lying where
       // it can lie (landed on a ledge where beadCheck lands it, or set down on the room's ground), lights the gap's middle (ENG-38C)
       const solids = plats.filter((p) => p.type === 'solid' && p.x < z.x1 && p.x + p.width > z.x0).sort((a, b) => a.x - b.x);
@@ -1757,6 +1789,8 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
         const y = (lip.y + solids[i].y) / 2;
         if (solids[i].x + solids[i].width > reach) { reach = solids[i].x + solids[i].width; lip = solids[i]; }
         if (gap <= 24) continue;
+        // (a stage with a carried light, the jar of the lantern run (protoStage.ts ProtoExtras.lantern): the light is where he is)
+        if (carriesLight) continue;
         if ((z.lights ?? []).some((l) => Math.abs(l.x - mid) <= 120 && l.r >= 150)) continue;
         if (beadRooms().some((b) => mid >= b.box.x0 && mid <= b.box.x1 && y >= b.box.y0 && y <= b.box.y1 && b.lights(mid, y))) continue;
         errors.push(`${at}: a ${Math.round(gap)}px gap at x=${Math.round(mid)} has no light on it`);
@@ -1790,7 +1824,8 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
     for (const e of keepsClear(z) ? stage.enemies : []) {
       if (e.x > z.x0 - 30 && e.x < z.x1 + 30 && e.y > (isDamaging(z) ? z.baseY - 150 : z.top) && e.y < z.bottom + 60) errors.push(`enemy #${e.id} stands inside the ${at}`);
     }
-    for (const c of keepsClear(z) ? stage.checkpoints ?? [] : []) {
+    // (a flag in the dark cannot be seen, but on a stage with a carried light: it is lit as he comes to it)
+    for (const c of keepsClear(z) && !(z.kind === 'dark' && carriesLight) ? stage.checkpoints ?? [] : []) {
       if (c.x > z.x0 && c.x < z.x1 && c.y > z.top && c.y < z.bottom) errors.push(`a checkpoint flag stands inside the ${at}`);
     }
     // every gap the zone covers: a plain jump must cross it, and a headwind must still leave the double jump a way over

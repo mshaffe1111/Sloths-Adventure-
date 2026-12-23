@@ -15,10 +15,12 @@ import { withGoals } from '../../src/game/goals.ts';
 import { easyStage } from '../../src/game/easyMode.ts';
 import { surfaceOf } from '../../src/game/stageMetrics.ts';
 import { gaitFloor } from '../../src/game/gaitTime.ts';
+import type { LunchRow } from '../../src/game/basketRow.ts';
 import { hornSeconds } from '../../src/game/hornTime.ts';
 import { beadRoomSeconds, MODEL_FAST, patienceSeconds, walkSpeed } from '../../src/game/stageTime.ts';
 import { railFloor, type RailHead } from '../../src/game/railTime.ts';
 import { wantFloor, type WantTimeStage } from '../../src/game/wantTime.ts';
+import { basketSeconds } from '../../src/game/basketTime.ts'; // (ENG-W6BASKET)
 import { diveFloor, type DiveTimeStage } from '../../src/game/diveTime.ts';
 import { castDef } from '../../src/game/predators/registry.ts';
 import type { LeafStrip } from '../../src/game/hush.ts';
@@ -163,7 +165,7 @@ export const errorKind = (e: string) => e.replace(/[-\d.]+/g, '').replace(/\s+/g
 function goalTargets(type: string, st: Stage): Array<{ x: number; y: number }> {
   let pts: Array<{ x: number; y: number }> = [];
   if (type === 'harvest') pts = st.collectibles.filter((c) => c.type === 'flower' || c.type === 'leaf');
-  else if (type === 'rescue') pts = [...st.collectibles.filter((c) => c.type === 'cage'), ...(st.proto?.w5?.cocoons ?? [])];
+  else if (type === 'rescue') pts = st.collectibles.filter((c) => c.type === 'cage');
   else if (type === 'relic_hunt') pts = st.collectibles.filter((c) => c.type === 'relic');
   else if (type === 'purge' || type === 'gauntlet') {
     pts = st.enemies.filter((m) => m.type !== 'eagle').map((m) => ({ x: m.x, y: surfaceOf(m) - 20 }));
@@ -222,7 +224,8 @@ function variantRoute(st: Stage, targets: Array<{ x: number; y: number }>) {
   const leg = (a: number, b: number) => { const t = ownX(a, b); return Number.isFinite(t) ? t : (b - a) / walkSpeed(MODEL_FAST); };
   const time = br.total - beatFills + gaitFloor((st as { gaits?: GaitDef[] }).gaits, own) + railFloor(railHeads(st), leafStrips(st), ownX)
     + beadRoomSeconds(st as never, MODEL_FAST) + wantFloor(st as unknown as WantTimeStage, ownX) + patienceSeconds(st as never, through) + diveFloor(st as unknown as DiveTimeStage, ownX, samples[0]?.x ?? NaN)
-    - hornBeats + hornSeconds(st as never, leg, 'best');
+    - hornBeats + hornSeconds(st as never, leg, 'best')
+    + basketSeconds((st as unknown as { lunch?: LunchRow[] }).lunch, walkSpeed(MODEL_FAST), true); // (two in one basket: basketTime.ts, the quick player's; ENG-W6BASKET)
   return { route, samples, br, time, perMin: (beats / Math.max(1, time)) * 60 };
 }
 

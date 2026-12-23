@@ -1,0 +1,7 @@
+live 5-3 upright {"frames":3187,"W":31232,"H":1960,"tall":false,"canvas":[780,1688]}
+new 5-3 upright {"frames":3187,"W":31232,"H":1960,"tall":false,"canvas":[780,1688]}
+new43 4-3 upright {"frames":2106,"W":21000,"H":2000,"tall":false,"canvas":[780,1688]}
+upright live 5-3 x1: middle 24.5 p95 38.7 worst 81.8 ms (3187 frames, every one drawn at 780x1688@q0) | over 33.4: 588 | over 50: 20 | over 85: 0 | to live: 1.000x middle, 1.000x p95
+upright new 5-3 x1: middle 21.6 p95 34 worst 59.5 ms (3187 frames, every one drawn at 780x1688@q0) | over 33.4: 179 | over 50: 8 | over 85: 0 | to live: 0.882x middle, 0.879x p95
+upright new43 4-3 x1: middle 21.5 p95 38.2 worst 83.2 ms (2106 frames, every one drawn at 780x1688@q0) | over 33.4: 230 | over 50: 21 | over 85: 0 | to live: 0.878x middle, 0.987x p95
+EXIT 0

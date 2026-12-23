@@ -17,14 +17,15 @@ import { DIRECT_LEVELS } from './direct/registry.ts';
 import { layDirect, type DirectLayout } from './direct/lay.ts';
 import { threadFixtureConfig, threadFixtureFor, threadFixtureLevel } from './threadFixtureStage.ts';
 import { MUD_TOY, SWIM_ROW, SWIM_TOY, SWIM_TOYS, twoRow, TWO_WATERS_TOY } from './direct/swimHarness.ts';
-import { GRAY_UNDER, graySwum, MUD, mudStart, mudStep, OPEN_FEEL, swimView, type OpenWaterRow } from './openWater.ts';
+import { GRAY_UNDER, graySwum, MUD, mudStart, mudStep, OPEN_FEEL, poolOf, swimView, type OpenWaterRow } from './openWater.ts';
 import { SWIM, swimStep, type CalmPool, type SwimState } from './swim.ts';
 import { validateStage } from './levelCheck.ts';
 import { paintWater, WATER_FRAMES, type WaterFrame } from './openWaterArt.ts';
 import { setDifficulty } from './difficulty.ts';
 import { FORGIVE, PHYS } from './physics.ts';
 import { LedgeMemory } from './fallPrice.ts';
-import type { OpenWaterPiece } from './pieces/openWaterPiece.ts';
+import { ashore, bedsOf, type OpenWaterPiece } from './pieces/openWaterPiece.ts';
+import type { Platform } from './types.ts';
 import { castRun } from '../../tools/inspect/castBots.ts';
 import { SWIM_SKILL } from '../../tools/inspect/swimSkill.ts';
 
@@ -106,6 +107,20 @@ test('the way out: pushed at a bank from the bed, thumb slipped down, he comes u
     while ((q.p.x > root.x0 - 20 && q.p.x < root.x1 + 20) && n++ < 240) q.frame({});
     assert.ok(n < 240, `still under the root at x ${q.p.x}`);
   });
+});
+
+test('a wall with no way out over it: a thumb held down goes down, to the hole in it; with no thumb down he comes up it as at any bank', () => {
+  const w = poolOf({ kind: 'clear', x0: 0, x1: 1200, y: 500, bed: 900 });
+  // (it stands 300 px out of the water; a hole under it, 90 px over the bed)
+  const wall = [{ id: 1, x: 600, y: 200, width: 60, height: 610, type: 'solid' } as Platform];
+  const go = (down: boolean, top = 200) => {
+    const b = { x: 500, y: 640, vx: 0, vy: 0, facing: 1 as 1 | -1 }, st: SwimState = { firstLeft: 0, diveT: 0 }, q = [{ ...wall[0], y: top, height: 810 - top }];
+    for (let i = 0; i < 240; i++) if (swimStep(b, st, w, { steer: 1, down, jump: false }, 1 / 30, q).kind !== 'swim') return 'out';
+    return b.x > 680 ? 'through' : b.y < 580 ? 'up' : 'held';
+  };
+  assert.equal(go(true), 'through', 'down and on: through the hole');
+  assert.equal(go(false), 'up');
+  assert.equal(go(true, 470), 'out', 'a bank he can climb: out, though the thumb slipped down');
 });
 
 test('gray costs one heart and puts him back on the last root he stood on; on Easy nothing is lost; his last heart is a life; clear never costs', () => {
@@ -337,4 +352,28 @@ test('the live game has none of it: no toy opens there, and a pool with no `feel
   for (let i = 0; i < 30; i++) swimStep(b, st, w, { steer: 1, down: false, jump: false }, 1 / 30, []);
   assert.equal(b.vx, SWIM.speed);
   assert.deepEqual(Object.keys(st), ['diveT', 'firstLeft']);
+});
+
+test('soft mud is no bed: no sand is laid on it, dug or not', () => {
+  const row: OpenWaterRow = { kind: 'clear', x0: 0, x1: 400, y: 0, bed: 300 };
+  const floor = { x: 0, y: 300, width: 400, height: 200, type: 'solid' }, heap = { x: 150, y: 120, width: 90, height: 180, type: 'solid' };
+  assert.equal(bedsOf(row, [floor, heap] as never).length, 3, 'a rock is a bed of its own');
+  assert.equal(bedsOf(row, [floor, { ...heap, mud: { push: 1 } }] as never).length, 1);
+});
+
+test('a shore bank hung over the water\'s end is land: the veil and the white top stop at its face and go on only under its foot; a pillar out in the water stays in it (6-4\'s sea)', () => {
+  const r: OpenWaterRow = { kind: 'clear', x0: 360, x1: 16060, y: 820, bed: 1560 }, p = (x: number, y: number, width: number, height: number) => ({ type: 'solid', x, y, width, height });
+  const land = [p(0, 530, 360, 1170), p(16060, 780, 300, 920)], hung = p(15880, 780, 180, 450), pillar = p(2890, 450, 240, 730);
+  const at = (...more: object[]) => { const q = ashore(r, [...land, ...more] as never); return [q.row.x0, q.row.x1, q.under]; };
+  assert.deepEqual(at(pillar), [360, 16060, []], 'banks at its ends: the row as it is');
+  assert.deepEqual(at(pillar, hung), [360, 15880, [{ x0: 15880, x1: 16060, y: 1230 }]]);
+  // (two, one against the next, and the other shore)
+  assert.deepEqual(at(hung, p(15700, 700, 180, 300), p(360, 600, 100, 400)), [460, 15700, [{ x0: 360, x1: 460, y: 1000 }, { x0: 15880, x1: 16060, y: 1230 }, { x0: 15700, x1: 15880, y: 1000 }]]);
+  // (under the water's top it is a rock in it; and with no land at the end nothing is a shore)
+  assert.deepEqual(at(p(15880, 900, 180, 400)), [360, 16060, []]);
+  assert.equal(ashore(r, [hung] as never).row.x1, 16060);
+  // (a tide moves the row's top: the drawn one goes with it)
+  const q = ashore(r, [...land, hung] as never).row;
+  r.y = 1000;
+  assert.equal(q.y, 1000);
 });

@@ -14,9 +14,6 @@ import { ctestEnabled } from './playRecorder.ts';
 import { goalLateCount } from './stagePlan.ts';
 import type { SayWho } from './speaker.ts';
 
-/** first-time control tips that may not wait (GuideLine.soon) */
-const SOON_TIPS: ReadonlySet<string> = new Set(['w5.silk']);
-
 export interface DotLine {
   id: string;
   stage: string;
@@ -208,6 +205,8 @@ export function engineGuideLine(text: string, stageId: string, o: { boss?: boole
   // Pokey's mouth: with her away, her line is not said)
   // (a story line the stage's data LAYS at a place, StageHint.story (`laid`), is the level's own words for that moment: it waits as the
   // stage's own teach line does and the queue sees that it is shown, GuideLine.laid. A race's end keeps its 9 s: it is old news after)
+  // (ENG-W6LIGHTS: a lesson or a warning by a speaker is that lesson, in his name)
+  if (o.who && o.who !== 'Dot' && !o.laid && (o.warn || o.teach)) { const l = engineGuideLine(text, stageId, { ...o, who: undefined }); return l && { ...l, who: o.who }; }
   if (o.who) return o.who === 'Dot' && o.dot === false ? null : { key: `engine:${text}`, text, kind: 'story', who: o.who, source: 'story', waitMs: o.laid ? TEACH_WAIT_MS : RACE_END_WAIT_MS, ...(o.laid ? { laid: true as const } : {}) };
   // (Dot's help when he is lost (lostWatch.ts, ENG-37B): the level's own words for the next place, struggle help in its own key, so Tips
   // says it as it says help after struggle (dotGuideHelp.ts helpAllows) and Quiet does not; at rung 2 she flies to `at`, a little way
@@ -284,10 +283,7 @@ export function engineGuideLine(text: string, stageId: string, o: { boss?: boole
   // (a puzzle's first line is said as he walks in, ahead of a plain line: waiting behind one, it was taken down when he left the room
   // unsaid, 1-6 on Help)
   if (step === 'name') kind = 'teach';
-  // (World 5's let-go on the silk follows the grab at once, with no breath: a quick thumb let go in the first sweet spot, and the line
-  // came after it, QA v198 sideways. It is said while he swings, before he needs it)
-  const thenNow = sw?.line.id === 'w5.silk';
-  const then: GuideLine | undefined = sw?.then ? { key: `${key}:then`, text: sw.then, kind: thenNow ? 'must' : kind === 'teach' ? 'info' : kind, who, topic, source: 'engine' } : undefined;
+  const then: GuideLine | undefined = sw?.then ? { key: `${key}:then`, text: sw.then, kind: kind === 'teach' ? 'info' : kind, who, topic, source: 'engine' } : undefined;
   return {
     key,
     text: said,
@@ -324,7 +320,6 @@ export function engineGuideLine(text: string, stageId: string, o: { boss?: boole
     ...(sw?.line.id.startsWith('ctest.') && ctestEnabled() ? { soon: true, ctest: true } : {}),
     // (a control taught the first time it is needed, where the thing is right there: it may not wait out the busy cap. 5-5's silk line
     // came 255 px late once the spiders' and the threads' first lines named the danger instead of the move, the lead's sweep)
-    ...(sw && SOON_TIPS.has(sw.line.id) ? { soon: true } : {}),
     // (where the thing it is about stands, when the engine knows it (a hidden find's fern): behind him, the tip is old news, ENG-DQ)
     ...(o.pastX !== undefined ? { pastX: o.pastX } : {}),
     // (ENG-CARDLIFE job 4: the gust lane it is about: its chime tip going up drops its gust line waiting, dotGuide.ts begin)

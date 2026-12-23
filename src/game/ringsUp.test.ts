@@ -15,6 +15,7 @@ import { DIRECT_LEVELS } from './direct/registry.ts';
 import { layDirect, type DirectLayout } from './direct/lay.ts';
 import { threadFixtureConfig, threadFixtureFor, threadFixtureLevel } from './threadFixtureStage.ts';
 import { RINGS_TOY, ringsRow, ringsToyLayout } from './direct/ringsHarness.ts';
+import { HERD_TOY, herdRow, herdToyLayout } from './direct/herdHarness.ts';
 import { APART, HIM, RINGS, RINGS_SEEN, RISERS, ringsAt, ringsTimes, SEE, type RingsPhase, type RingsRow } from './ringsUp.ts';
 import { paintRings, RINGS_FRAMES, type RingsFrame } from './ringsArt.ts';
 import { validateStage } from './levelCheck.ts';
@@ -74,6 +75,13 @@ test('nothing starts before he is near enough to see it on an upright phone, and
     run(r, 5, {});
     assert.ok(Number.isNaN(w.clock[0]), 'gone: it waits');
   });
+  // (a row that says so goes round already as he comes to it, and is not forgotten sooner than another)
+  const far = (s: Setting): DirectLayout => { const L = ringsToyLayout(s); L.beats.forEach((b) => { if (b.rings) b.rings = b.rings.map((q, i) => (i || q.at === 'him' ? q : { ...q, from: 700 })); }); return L; };
+  onToy(() => {
+    const T = ringsRow('normal'), x = T.first[0] + T.g / 2, r = at(x - 680, 700), w = piece(r);
+    run(r, 10, {});
+    assert.ok(!Number.isNaN(w.clock[0]), 'from 700 px: it goes round');
+  }, far);
 });
 
 test('one mistake, one price: caught in the air over gray a heart and back on his root (Easy only back); on his feet a heart and he stays', () => {
@@ -137,6 +145,7 @@ test('the rows: every bad row throws, in words; the toy is right on both setting
     [/there is no gray water wide enough/, ({ r }) => (r.at = 610)],
     [/leaves 0\.48 s of quiet water after it, under 0\.9: no time to cross/, ({ r }) => (r.every = 2.5)],
     [/rings for 0\.5 s/, ({ r }) => (r.rings = 0.5)],
+    [/it starts from 100 px off: 230 to 900/, ({ r }) => (r.from = 100)],
     [/hangs 40 px over the water/, ({ r }) => (r.high = 40)],
     [/two warnings on one spot, at x 885 and 900, start 0\.6 s apart: 1\.2 s or more on Normal/, ({ r }) => { r.at = [885, 900]; r.turn = 0.6; }],
     [/two warnings on one spot, at x 885 and 900, start 1\.95 s apart: 2 s or more on Easy/, ({ r }) => { r.at = [885, 900]; r.turn = 1.5; }, 'easy'],
@@ -153,6 +162,72 @@ test('the rows: every bad row throws, in words; the toy is right on both setting
   assert.doesNotThrow(build(({ r }) => { r.at = [885, 900]; r.turn = 1.5; }));
   assert.ok(APART.easy > APART.normal);
   for (const s of BOTH) { setDifficulty(s); assert.deepEqual(validateStage(layDirect(threadFixtureLevel(RINGS_TOY), ringsToyLayout(s), s)).errors, [], s); }
+});
+
+test('in a herd\'s gap it goes along with the backs, comes up where the gap is, and a back going down calls it off before it is up, never after', () => {
+  const withRings = (herd: number) => (s: Setting): DirectLayout => {
+    const L = herdToyLayout(s), T = herdRow(s), b = L.beats[2];
+    b.rings = [{ at: 'herd', herd, x0: T.h0 + 40, x1: T.plan.x1 - 40, up: 'otter' }];
+    return L;
+  };
+  for (const s of BOTH) {
+    setDifficulty(s);
+    onToy(() => {
+      const T = herdRow(s), r = at(T.h0 - 50), w = piece(r), q = w.now[0], host = (r.e as unknown as { pieceHost: { herdGap(k: number): number | null } }).pieceHost, real = host.herdGap(1);
+      // (the herd lies waiting: its last line is not swimming, there is no gap to come up in)
+      assert.equal(real, null);
+      run(r, 60, {});
+      assert.ok(Number.isNaN(w.clock[0]) && q.phase === 'quiet', 'no gap: nothing');
+      let gap: number | null = T.h0 + 70;
+      host.herdGap = (k) => (assert.equal(k, 1), gap);
+      const step = (until: RingsPhase) => { let n = 0; while ((q.phase as RingsPhase) !== until && n++ < 300) { r.frame({}); if (gap !== null) gap += 1; } assert.equal(q.phase, until); };
+      step('rings');
+      const x0 = q.x;
+      run(r, 10, {}, () => { gap! += 1; });
+      assert.ok((q.phase as RingsPhase) === 'rings' && Math.abs(q.x - x0 - 10) < 2, `${s}: the rings go along with the gap, ${q.x - x0} px`);
+      // (a back goes down as it rings: called off, all of it, and it rings afresh when both are there again)
+      gap = null;
+      const phases = new Set<string>();
+      run(r, 90, {}, () => { phases.add(q.phase); });
+      assert.deepEqual([...phases], ['quiet'], 'called off');
+      gap = T.h0 + 80;
+      step('rings');
+      step('hang');
+      // (once it is up a back going down changes nothing: it hangs there and goes back under where it is)
+      gap = null;
+      const up = q.x;
+      let n = 0;
+      while ((q.phase as RingsPhase) === 'hang' && n++ < 200) r.frame({});
+      assert.ok((q.phase as RingsPhase) === 'drop' && q.x === up, `${s}: ${q.phase} at ${q.x - up}`);
+      run(r, 90, {});
+      assert.ok(q.phase === 'quiet' && Number.isNaN(w.clock[0]));
+      // (outside its x0-x1 there is nothing either)
+      gap = T.plan.x1 + 500;
+      run(r, 90, {});
+      assert.equal(q.phase, 'quiet');
+    }, withRings(1));
+  }
+  const cfg = threadFixtureLevel(RINGS_TOY), bad = (f: (q: { at: unknown; herd?: number; x0?: number; x1?: number }) => void) => () => { const L = withRings(1)('normal'); f(L.beats[2].rings![0] as never); layDirect(cfg, L, 'normal'); };
+  assert.throws(bad((q) => { q.herd = 2; }), /the rings in the herd's gap \(otter, .*the level has 2 herds/);
+  assert.throws(bad((q) => { q.x1! += 400; }), /not all in one gray water/);
+  assert.throws(bad((q) => { delete q.x0; }), /say where it follows him/);
+});
+
+test('the piranha comes in the fish\'s place: the same rows, times and height, caught by it as by the fish', () => {
+  setDifficulty('normal');
+  const other = (s: Setting): DirectLayout => { const L = ringsToyLayout(s); for (const b of L.beats) if (b.rings) b.rings = b.rings.map((q) => (q.up === 'fish' ? { ...q, up: 'piranha' } : q)); return L; };
+  assert.equal(RISERS.piranha.high, RISERS.fish.high);
+  onToy(() => {
+    const T = ringsRow('normal'), x = T.first[0] + T.g / 2, r = at(T.first[0] - 110), q = piece(r).now[0];
+    assert.equal(q.row.up, 'piranha');
+    let n = 0;
+    while (q.phase !== 'hang' && n++ < 200) r.frame({});
+    assert.ok(q.top >= RISERS.piranha.high - 1);
+    put(r, x, q.y - 120);
+    const hp = r.p.hp;
+    run(r, 40, {});
+    assert.ok(r.p.hp < hp, 'it has him');
+  }, other);
 });
 
 test('its times: never out of the water without its rings, whatever the row says', () => {

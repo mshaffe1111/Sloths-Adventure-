@@ -6,12 +6,14 @@
  *   node tools/perf/pairwalk.mjs out/4-9-upright.json upright 1 9999 live=5302:4-9 m2=5301:4-9 m2of43=5301:4-3
  * THE ROAD: layout 1 (__play(id, 1)) on a fresh save, from where he starts to 500 px short of the exit, 9.5 px a frame (285 a second, his run), on the floor nearest the
  * height he is at; where the floor steps he is taken up or down 30 px a frame. (A stage longer than max frames is walked faster: give 9999. A
- * stage taller than it is wide is walked ledge to ledge, upward.) On a turning tower he moves along the ledges, so it turns nearly all the time.
+ * stage taller than 0.6 of its width is walked ledge to ledge, upward: along the floors 5-9, 7,030 x 5,076, was left after 646 frames.) On a turning tower he moves along the ledges, so it turns nearly all the time.
  * A FRAME: the engine's own update and render, closed by a 1 px readback so the drawing it queued is paid for inside it. Quality is held at 0 on
  * every side before every frame, the drawn size is kept with every frame, and sides drawn at different sizes are REFUSED (exit 3).
  * EACH SIDE HAS ITS OWN BROWSER (REL-51, 12-22). In one browser the sides share one store of unpacked pictures (512 MB in all): three games
  * overfilled it, Chrome dropped sheets and unpacked them again in the frame that drew them, and 5-1 showed 100 to 206 ms frames at the same
  * places every walk (Flicker's sheet at x 24,526) that no walk with one page open has. A phone plays one page.
+ * A SHORTER WALK GOES ROUND AGAIN until the longest is done (REL-51, 12-23): left standing, it gave the longest one's last part the machine to
+ * itself, and 5-7 (10,001 frames beside 4-3's 2,106) read 1.23x where the part they shared read 1.38x.
  * A software renderer: read one side against another, never the ms alone. Compare a stage twice with itself to tell its own slow frames (the
  * same place both times) from the machine's.
  */
@@ -38,7 +40,7 @@ const pages = await Promise.all(who.map(async (w) => {
     const e = window.__engine(); window.requestAnimationFrame = () => 0; e.isPaused = false;
     const W = e.currentStage.config.levelWidth, H = e.currentStage.config.levelHeight, solid = e.platforms.filter((q) => q.type === 'solid' && q.width > 60);
     const floorAt = (x, y) => solid.filter((q) => q.x <= x && q.x + q.width >= x).sort((a, c) => Math.abs(a.y - y) - Math.abs(c.y - y))[0]?.y ?? y;
-    const path = []; let x = e.player.x, y = e.player.y; const tall = H > W, end = Math.min(W - 700, (e.currentStage.exitTotemX ?? W) - 500);
+    const path = []; let x = e.player.x, y = e.player.y; const tall = H > W * 0.6, end = Math.min(W - 700, (e.currentStage.exitTotemX ?? W) - 500);
     if (tall) { // up it, ledge by ledge
       const l = e.platforms.filter((q) => q.width > 40 && q.y < e.player.y + 60).sort((a, c) => c.y - a.y).map((q) => [q.x + q.width / 2, q.y]);
       let len = 0; { let a = x, c = y; for (const [u, v] of l) { len += Math.hypot(u - a, v - c); a = u; c = v; } }
@@ -60,7 +62,7 @@ const pages = await Promise.all(who.map(async (w) => {
 }));
 for (const q of pages) console.log(q.name, q.id, how, JSON.stringify(q.info));
 const n = Math.max(...pages.map((q) => q.info.frames));
-for (let i = 0, t = 0; i < n; i += BLOCK, t++) for (let k = 0; k < pages.length; k++) { const q = pages[(k + t) % pages.length]; if (i < q.info.frames) q.r.push(...await q.p.evaluate(([a, c]) => window.__pair(a, c), [i, BLOCK])); }
+for (let i = 0, t = 0; i < n; i += BLOCK, t++) for (let k = 0; k < pages.length; k++) { const q = pages[(k + t) % pages.length]; const lap = Math.floor(q.info.frames / BLOCK) * BLOCK || q.info.frames, j = i % lap; if (i && !j) await q.p.evaluate(() => { for (let g = 0; g < 45; g++) window.__pair(0, 1); }); q.r.push(...await q.p.evaluate(([a, c]) => window.__pair(a, c), [j, BLOCK])); }
 const at = (a, f) => [...a].sort((x, y) => x - y)[Math.min(a.length - 1, Math.floor(a.length * f))];
 const sizes = pages.map((q) => [...new Set(q.r.map((x) => x[4]))]);
 if (new Set(sizes.flat()).size !== 1) { console.log(`${how} REFUSED: drawn at different sizes: ${pages.map((q, i) => `${q.name} ${sizes[i].join(' ')}`).join('; ')}`); process.exitCode = 3; }

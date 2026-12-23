@@ -14,6 +14,7 @@
  * Then each is drawn once (a few pixels, 1:1, as atlasLoader.ts warmSheets does), and one more frame is drawn so the creatures on screen
  * bake their clips at the size they are really drawn (creatureAnim.ts).
  */
+import { cutW3Ferns } from './w3Art.ts';
 import { pendingSheets, unwarmedSheets, warmSheets, whenSheetsReady } from './atlasLoader.ts';
 import { drawPaintedCardBoss } from './bossArt.ts';
 import { stampSceneryFits, warmScenery } from './scenery.ts';
@@ -22,8 +23,10 @@ import { warmBadWater } from './badWaterArt.ts';
 import { creatureAnimsReady, settleCreatureBakes } from './creatureAnim.ts';
 import { settleSheetBakes, warmSheetMips } from './sheetBake.ts';
 import { warmFxCuts } from './bossFx.ts';
+import { hourDone } from './skyHours.ts';
 import { releaseDecorPics, settleDecorBakes } from './envKit.ts';
 import { loadPlain, plainUrls, warmPlain } from './plainSheets.ts';
+import { letAsidesGo } from './stripAside.ts';
 import { lightByOf, lightPlace, lightStem, newLight, type LightStop } from './w5LightRow.ts';
 import { barkAt } from './w5LightLook.ts';
 import { warmBoughMoss } from './w5NightWood.ts';
@@ -32,7 +35,7 @@ import type { Carving } from './w5Kit.ts';
 import { backdropReady, setsReady, revealSet, stageUsesCanopy } from './paintedBackdrops.ts';
 import { perfNote } from './perfLog.ts';
 import { warmGroundKinds } from './terrain.ts';
-import { warmEnds } from './protoArt.ts';
+import { warmEnds, warmLooseEnd } from './protoArt.ts';
 import { builtStageKeys, revealOf, type BuiltStage, type RevealStrips } from './stageManifest.ts';
 import { readyInvDress } from './art/invDress.ts';
 import { letAnimalsGo, preloadEnabled, start } from './stagePreload.ts';
@@ -45,6 +48,8 @@ export interface ReadyEngine {
   viewNow(): { x: number; y: number; vw: number; vh: number; k: number };
   /** the device scale at each lighter quality step still to come (engine.ts) */
   stepKs(): number[];
+  /** its pieces make what they draw from */
+  settlePieces?(): void;
 }
 
 /**
@@ -129,6 +134,8 @@ export async function readyBuiltStage(
   fitScenery(cfg.worldIndex, engine);
   // (each fit stamped once on the game's canvas: its upload now, not on the frame it is first drawn, a quality step's included)
   const fitMB = ctx ? Math.round(stampSceneryFits(ctx) / 1e5) / 10 : 0;
+  // (every strip is cut at every size it will be drawn at: the copies they were cut from go, stripAside.ts)
+  letAsidesGo();
   // (the checkpoint flags and the pit water, and World 6-10's dirty water, baked at this view's scale and stamped once: stageArt.ts,
   // badWaterArt.ts; each skips a sheet not in yet)
   const k = engine.viewNow().k;
@@ -137,6 +144,8 @@ export async function readyBuiltStage(
   for (const c of w5?.carvings ?? []) warmCarving(ctx, c, barkAt(w5!.light, lightPlace(w5!, c.x, c.trunk?.ground ?? c.y)));
   if (w5?.light) warmBoughMoss(stage.platforms as readonly Platform[], w5.light);
   if (keys.includes('bad-water')) warmBadWater(k, ctx);
+  // (the ferns he hides in, cut from their sheet: a sheet drawn once in a level is unpacked again when he gets there: w3Art.ts, REL-51)
+  if (stage.proto?.bushes?.some((b) => b.kind === 'grotto')) cutW3Ferns();
   // (the particles' pieces, each cut from the effects sheet into its own canvas and handed to the graphics now: every stage draws dust and
   // sparks, and drawn from the whole sheet they cost every frame there was one: bossFx.ts warmFxCuts, ENG-SPIRE2 job 1)
   const fx = warmFxCuts(ctx);
@@ -154,7 +163,10 @@ export async function readyBuiltStage(
   const mips = !live() && ctx ? warmSheetMips(ctx) : 0;
   // (and the ground plants those frames met become pictures, stamped from the first frame of play: envKit.ts)
   if (!live()) settleDecorBakes();
+  // (and the stage's pieces theirs: open water's gray with its trees, StagePiece.settle; then the hour's scratch is let go, skyHours.ts)
+  if (!live()) { engine.settlePieces?.(); hourDone(); }
   if (!live()) warmEnds(stage.platforms as readonly Platform[]);
+  if (!live() && (stage.vines as ReadonlyArray<{ vineType?: string }> | undefined)?.some((v) => v.vineType === 'swing_liana')) warmLooseEnd(); // (ENG-W6STROKE)
   // (and the earth of the blocks further on, a kind at a time: terrain.ts)
   for (const make of warmGroundKinds(ctx)) {
     if (live() || left() <= 0) break;
