@@ -2,7 +2,7 @@
 
 Held: `w8-picks-page/` and what stands behind it, against DIRECT-59's evening (t-direct-59 7f98d5ff1: `w8-1-plan.md`, ENG-W8SLEEP, ENG-W8WALK, the code). **READ and looked at in pictures; I have not played the toy.** Nothing on the page is changed yet.
 
-**RULED by the lead, 4:52 PM: yes to all.** 8-1 is out of the picking: his card says "This one you can play already", with a place for the link, and he can still say no. 8-2: Dot is the one who sees it. **Done on the page, the three films, the overview, the journey and `w8-boss.md` by 5:10 PM.**
+**RULED by the lead, 4:52 PM: yes to all.** 8-1 is out of the picking: his card says "This one you can play already", with a place for the link, and he can still say no. 8-2: Dot is the one who sees it. **Done on the page, the three films, the overview, the journey and `w8-boss.md` by 4:54 PM.**
 
 ## What the toy settled
 **a.** He falls asleep **hanging on a flower over the drop.** The thumb is his grip, and letting go is the brave thing. At a flower he only stood beside, a child lifted the thumb to STOP, and sleep happened to him.
