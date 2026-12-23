@@ -19,6 +19,8 @@ export interface Whole76 { out: boolean; s: number; real: number; lost: number; 
 export function play76(set: Setting, who: Who, seed: number, cap = 300, /** begin at this beat (from 0) instead of the start */ from?: number): Whole76 {
   const r = chairToy(LEVEL_76, level76Layout, set), hand = pictureHand(r, who, seed, { through: true }), e = r.e as unknown as { pieces: Array<{ kind: string }>; exitOn: boolean; isGameOver: boolean; standingOnId: number; statHeartsLost: number }, M = MARKS_76[set], d = PALM[set], P = M.palm;
   const tiles = (e.pieces.find((q) => q.kind === 'crack') as unknown as CrackPiece).rows.map((c) => c.tile);
+  // (the engine's own losing of a life, which the headless play stands in for: without it his last heart falls on for ever)
+  delete (r.e as unknown as { loseLife?: unknown }).loseLife;
   const beats: Whole76['beats'] = [];
   const O = M.once, ceil = e.pieces.find((q) => q.kind === 'ceiling') as unknown as { rows: Array<{ stones: Array<{ phase: string }> }> }, solid = r.platforms.filter((q) => Math.abs(q.y - M.beats[3].y) < 1);
   const trace: string[] = [];
@@ -39,7 +41,8 @@ export function play76(set: Setting, who: Who, seed: number, cap = 300, /** begi
         else if (!p.grounded && p.x > P.b) pad = { jump: true, right: p.x < P.end - 24 };
       }
       // (over the tiles: a hop at each edge, let go of early, for the roof is low; under the cracked stone: up at it, aside while it comes down, on to it and up through the hole)
-      if (p.x > O.a - 60 && p.x < O.c && p.grounded && edge(p.x) < 26) hold = 5, pad.press = true;
+      if (p.x > O.a - 60 && p.x < O.c && p.grounded && edge(p.x) < 26) hold = 16, pad.press = true;
+      else if (p.x > O.a && p.x < O.c && !p.grounded && hold === 8) pad.press = true;
       else if (p.x > O.k0 + 20 && p.x < O.k1 && p.y > M.beats[3].y - 100) {
         const c = O.k0 + CEIL.w / 2, st = ceil.rows[0].stones[0];
         if (st.phase === 'shut') pad = p.grounded && Math.abs(p.x - c) < 14 ? { press: true, jump: true } : p.grounded ? { right: p.x < c - 10, left: p.x > c + 10 } : { jump: true };

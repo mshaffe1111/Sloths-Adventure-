@@ -17,7 +17,7 @@ import { BAY, topOf, type DugHall } from '../dugHall.ts';
 
 export const LEVEL_76 = '7-56';
 export const WORDS_76 = { name: 'Falling Floors', description: 'Dig your way down. The floors are old.' } as const;
-const S76 = {
+export const S76 = {
   top: 1000, spawn: 160,
   /** the empty hall: 3 s of nothing (285 px/s), then the first carving's sill */
   hall: 1000,
@@ -27,7 +27,7 @@ const S76 = {
    * 4: ground `a`; a wall over a doorway, so nobody goes over the top; a real drop under a low roof (`room` px): three tiles with gaps, no room for a high hop. Then ground and THE ROOF HE KNOCKS ON,
    * three stones, the first two cracked, a petal on the first; the way on is over it (`up`), `b` along and down again
    */
-  once: { a: 260, gap: 84, tile: 92, n: 3, room: 141, land: 120, stones: 'ccp', up: 135, b: 260, after: 200 },
+  once: { a: 260, gap: 150, tile: 92, n: 3, room: 141, land: 120, stones: 'ccp', up: 135, b: 260, after: 200 },
   /** 5: the shaft of light: three tiles a row over the floor, and the step up to them */
   rest: { a: 200, step: 90, tile: 100, n: 3, up: 140, b: 260 },
 } as const;
