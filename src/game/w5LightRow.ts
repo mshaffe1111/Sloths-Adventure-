@@ -37,11 +37,11 @@ export const LIGHT = {
 } as const;
 
 /**
- * a mood's painted backdrop (paintedBackdrops.ts strip set), the ONE place it is named. `hall` and `candles` are STAND-INS until their own
- * strips are painted (reference/art/w5-light/STRIPS-HALL-CANDLES.md: 'w5hall', 'w5candles'): the new set's name goes here and nothing else
+ * a mood's painted backdrop (paintedBackdrops.ts strip set), the ONE place it is named. `hall` (5-6, the tea hour) stands in the lamps' own
+ * trees under a honey sky (tools/art/w5/tea.py), `candles` (5-9, the last light) in its own deep violet (tools/art/w5/candles.py); both stood in one twilight, and looked one level
  */
 export const LIGHT_STEM: Record<LightMood, string> = {
-  gold: 'w5', dusk: 'w5dusk1', lamps: 'w5dusk2', evening: 'w5twi2', moon: 'w5night', hall: 'w5twi2', candles: 'w5twi2',
+  gold: 'w5', dusk: 'w5dusk1', lamps: 'w5dusk2', evening: 'w5twi2', moon: 'w5night', hall: 'w5tea', candles: 'w5candles',
 };
 
 /**
