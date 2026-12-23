@@ -235,7 +235,7 @@ export const WAYSIDE: Record<number, WorldWay> = {
     each: true,
   },
   // the mangrove: noon, black water that looks back, and Dot gone after the Last Note (stage 5)
-  // 1 The Root Maze · 2 Flat Water · 3 Root to Root · 4 Low Tide · 5 The Spear · 6 Before Noon · 7 Through the Roots · 8 Stilt Climb · 9 Blackwater
+  // 1 The Root Maze · 2 Flat Water · 3 Root to Root · 4 Low Tide · 5 The Spear · 6 Lights in the Roots · 7 The Old Mill · 8 Stilt Climb · 9 Blackwater
   6: {
     stages: {
       2: dot('start', 'The gray doesn\'t scare me. What lives in it has opinions.'),
