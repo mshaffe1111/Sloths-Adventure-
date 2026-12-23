@@ -203,7 +203,8 @@ export const W6_MANIFEST: WorldManifest = {
   flowers: ['hibiscus', 'orchid'],
   sections: W6_GROUND_SECTIONS,
   handBuilt: ['6-8', '6-10'],
-  // (the prowlers were met in World 3's hand-built stages; the watching water is 6-2's, the tide 6-4's; the new animals are taught in
+  // (the prowlers were met in World 3's hand-built stages; the watching water was 6-2's until it was laid by hand, 12-23, and its row stays: moving it would
+  // roll 6-3 anew, the lead's ruling; the tide 6-4's; the new animals are taught in
   // every stage where each is first laid: w6Spawn, w6Finish)
   lessons: { ocelot: '3-9', jaguar: '3-9', [W6_LESSON.watch]: '6-2', [W6_LESSON.tide]: '6-4' },
   tips: W6_TIPS,

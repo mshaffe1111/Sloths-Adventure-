@@ -176,7 +176,7 @@ export function build62(s: Setting, from = 1, to = 10): { layout: DirectLayout; 
     marks.fruit.push(x0 + 60);
     gray!.roots.push({ x0: x0 + 110, x1: x0 + 420, up: WET }, { x0: x0 + 510, x1: x0 + 880, up: WET });
     b.hearts!.push({ x: x0 + 740, floor: Y(WET) });
-    for (const [dx, up] of [[-124, 40], [-74, 88], [0, 102], [74, 88], [124, 40]]) petal(x0 + 740 + dx, WET, up);
+    for (const [dx, up] of [[-126, 36], [-74, 74], [0, 88], [74, 74], [126, 36]]) petal(x0 + 740 + dx, WET, up);
     gray!.v = { fruit: [{ x: marks.fruit.at(-1)!, up: 90 }], eat: 7, mud: [{ x0: x0 + 620, x1: x0 + 880 }] };
     petal(under[0] + 110, SHORT - 124, 46);
     x = under[1]; const r = root(80, 160, 66, undefined, true); flag(r[0] + 50, 66); shut(90, 66);
