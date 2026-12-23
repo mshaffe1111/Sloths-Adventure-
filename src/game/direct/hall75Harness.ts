@@ -1,15 +1,20 @@
 /**
- * 7-5 "STONE SENTRIES" IN GRAY, what holds whichever idea Matt picks (DIRECT-63; reference/design/v2/w7-5-plan-2.md): `window.__play('7-55')` or `?fixture=whoawake`, DEV only; in no
- * world's list. A toy HARNESS (generalitycheck.ts exempts *Harness.ts): it names its id. The heart, beat 5, is not here: the exit stands where it begins.
+ * 7-5 "STONE SENTRIES" WHOLE, IN GRAY (DIRECT-63; reference/design/v2/w7-5-plan-2.md; Matt picked "Whoever wakes comes along", 12-23): `window.__play('7-55')` or `?fixture=whoawake`, DEV only;
+ * in no world's list. A toy HARNESS (generalitycheck.ts exempts *Harness.ts): it names its id.
  *
- *   1 THE LOUDEST THING    an empty hall; two fallen blocks to hop. (Five slabs with a letter each come here: ENG-W6BASKET builds them)
+ *   1 THE LOUDEST THING    an empty hall, five stones with a letter each, two fallen blocks to hop
  *   2 THE FIRST SLEEPER    thick dust; he knocks, and the present drops one step beside him
  *   3 THE FIRST CRACKS     alone, before anybody follows him: three tiles over soft sand, which costs nothing (the lead: "sand first")
  *   4 THEY ALL LOOK THERE  three who sleep, all facing the far door; the narrator, read as he goes, two blocks to hop
- *   5 WHO IS AWAKE         one dusty, one clean, in one upright picture; the clean one greets him, and the heart begins there. (Last, since a friend who comes along climbs no block, and
- *                          two lines so near each other take each other down: played, 12-23)
+ *   5 WHO IS AWAKE         one dusty, one clean; the clean one greets him, and comes along. (Last: a friend climbs no block, and two lines near each other take each other down)
+ *   6 A DOOR FOR ONE       two tiles; a face with one eye
+ *   7 A DOOR FOR TWO       three stand there; he needs one of them. A dark hole: he leaps, they have their own small doorway through the wall
+ *   8 FIVE STAND THERE     one of them walks at night. Three leaps up, and nobody to wait for them but he
+ *   9 ALL THREE            the long hole, five leaps up; one tile; the door for three
+ *  10 THE SILL             they go no further. The steps turn back over them, and three mosses go up
  */
-import type { Beat, DirectLayout, Say, Setting } from './lay.ts';
+import type { Beat, DirectLayout, Floor, Say, Setting } from './lay.ts';
+import type { SentryRow } from '../sentryMan.ts';
 
 export const HALL75_TOY = '7-55';
 /** the lines, word for word as ruled (w7-words.md on t-w7-scout) */
@@ -17,25 +22,81 @@ export const LINES_75 = {
   loud: "I'm the loudest thing in these ruins. That has never happened before.", moss: "Good afternoon. Don't get up.",
   temple: 'Every statue faces the temple, waiting for someone to finish a sentence.', dust: 'No dust on his feet. This one walks.',
 } as const;
+/** (what the hall can do: more doors than one, and the friends' own ways round, come from ENG-W6BASKET, 12-23, 7:40 PM. Until then every door stands open) */
+export const HALL = { doors: false };
 const F = 1000, SAND = 90, style = 'moss_stone' as const;
-export const X75 = {
-  floor: F, blocks: [850, 1720, 3100, 4050, 4850], block: { w: 70, up: 46 }, slabs: [215, 645, 1075, 1505, 1935], sleeper: 2400,
-  cracks: [[2700, 2810], [2930, 3040], [3160, 3270]], flag: 3400, sleepers: [3700, 4450, 5250], flag2: 5420, dusty: 5600, first: 5775, end: 6400,
-} as const;
-export function hall75Layout(_s: Setting): DirectLayout {
-  const X = X75, tiles = X.cracks, edges = [0, ...tiles.flat(), X.end];
-  const ground = tiles.map((_, i) => i * 2).concat(tiles.length * 2).map((i) => ({ x0: edges[i], x1: edges[i + 1], y: F, style }));
-  const beat = (name: string, x0: number, x1: number, more: Partial<Beat>): Beat => ({ name, x0, x1, ...more });
-  const say = (x: number, text: string, more: Partial<Say> = {}): Say => ({ x, text, story: 'Pokey', ...more });
-  const crack = ([a, b]: readonly [number, number], home: number) => ({ x0: a, x1: b, y: F, lands: F + SAND, home: { x: home, y: F } });
-  return {
-    width: X.end, height: 1500, spawn: { x: 90, floor: F }, exit: { x: X.end - 160, floor: F }, gray: true,
-    beats: [
-      beat('1 the loudest thing', 0, 2150, { floors: [...ground, ...tiles.map(([x0, x1]) => ({ x0, x1, y: F + SAND, style })), ...X.blocks.map((x) => ({ x0: x - X.block.w / 2, x1: x + X.block.w / 2, y: F - X.block.up, style }))], says: [say(160, LINES_75.loud)] }),
-      beat('2 the first sleeper', 2150, 2500, { sentries: [{ x: X.sleeper, floor: F, dust: 3, gift: 1, rolls: 50, looks: 1, id: 'sleeper' }] }),
-      beat('3 the first cracks', 2500, 3500, { cracks: X.cracks.map((c) => crack(c, X.flag)), flags: [{ x: X.flag, floor: F }] }),
-      beat('4 they all look there', 3500, 5400, { sentries: X.sleepers.map((x, i) => ({ x, floor: F, dust: (i === 1 ? 2 : 3) as 2 | 3, gift: 1 as const, rolls: 50, looks: 1 as const, id: `s${i}` })), says: [say(X.flag + 30, LINES_75.temple, { story: 'Petal' as Say['story'] /* (the narrator, as in wayside.ts; speaker.ts SayWho does not know it yet) */ })] }),
-      beat('5 who is awake', 5400, X.end, { flags: [{ x: X.flag2, floor: F }], sentries: [{ x: X.dusty, floor: F, dust: 2, gift: 1, rolls: 50, looks: 1, id: 'dusty' }, { x: X.first, floor: F, looks: 1, flower: true, id: 'first' }], says: [say(X.first + 4, LINES_75.moss)] /* (as he walks on: no line may wait on the sentry's own moment yet, lay.ts does not know its names) */ }),
-    ],
+/** THE LEAP: it looks like one jump and is two (the shared hand, 200 crossings, 12-23: an ordinary hand misses 19 in 100, a child 31; wider ones are easier, for nobody tries them with one) */
+export const LEAP75 = { across: 140, up: 84, ledge: 90 } as const;
+const BLOCK = { w: 70, up: 46 } as const;
+/** a sentry's own way through the wall, past a dark hole; a plate and its face */
+export interface Way75 { x0: number; x1: number; floor: number }
+export interface Door75 { plate: { x0: number; x1: number; floor: number }; door: number; wants: 1 | 2 | 3 }
+
+function lay75(s: Setting) {
+  const easy = s === 'easy', E = (n: number) => (easy ? Math.round(n * 0.84) : n);
+  const beats: Beat[] = [], tiles: number[][] = [], holes: number[][] = [], ways: Way75[] = [], doors: Door75[] = [], blocks: number[] = [], ledges: Array<[number, number, number]> = [], leaps: Array<Array<{ x: number; y: number }>> = [];
+  let x = 0, b!: Beat;
+  const beat = (name: string) => { if (b) b.x1 = x; b = { name, x0: x, x1: x, floors: [], flags: [], petals: [], says: [], sentries: [], slabs: [] }; beats.push(b); };
+  const go = (px: number) => { x += px; }, flag = (d = 0) => b.flags!.push({ x: x + d, floor: F });
+  const say = (px: number, text: string, more: Partial<Say> = {}) => b.says!.push({ x: px, text, story: 'Pokey', ...more });
+  const block = () => { blocks.push(x); }, tile = (w = 110) => { tiles.push([x, x + w]); x += w; };
+  let n = 0;
+  /** he who stands here: `dust` he sleeps on, none and he wakes and comes along */
+  const man = (dust: 0 | 1 | 2 | 3, more: Partial<SentryRow> = {}) => { b.sentries!.push({ x, floor: F, looks: 1, id: `s${n++}`, ...(dust ? { dust, gift: 1 as const, rolls: 50 } : { comes: true as const }), ...more }); };
+  const petal = (px: number, up: number) => b.petals!.push({ x: Math.round(px), floor: Math.round(F - up), n: 1 });
+  /** the dark hole: up a ledge for each 1, down to the floor's height or one lower for each 0; they go round through the wall */
+  const hole = (steps: readonly (1 | 0)[]) => {
+    const x0 = x, spots = [{ x: x - 20, y: F }]; let up = 0;
+    steps.forEach((q, i) => {
+      x += E(LEAP75.across); up = q ? up + E(LEAP75.up) : 0;
+      if (i === steps.length - 1) { spots.push({ x: x + 50, y: F }); return; }
+      ledges.push([x, x + LEAP75.ledge, up]); spots.push({ x: x + LEAP75.ledge / 2, y: F - up }); petal(x - E(LEAP75.across) / 2, up + 60); x += LEAP75.ledge;
+    });
+    holes.push([x0, x]); ways.push({ x0: x0 - 90, x1: x + 90, floor: F }); leaps.push(spots);
   };
+  const door = (wants: 1 | 2 | 3) => { const w = 12 + 46 * wants; doors.push({ plate: { x0: x, x1: x + w, floor: F }, door: x + w + 15, wants }); x += w + 55; };
+
+  beat('1 the loudest thing');
+  for (const [i, l] of ['F', 'L', 'O', 'O', 'R'].entries()) b.slabs!.push({ x: 215 + 430 * i, floor: F, letter: l });
+  say(160, LINES_75.loud); go(850); block(); go(870); block(); go(430);
+  beat('2 the first sleeper'); go(30); flag(); go(220); man(3); go(100);
+  beat('3 the first cracks'); go(200); tile(); go(60); block(); x += 60; tile(); go(120); tile(); go(130); flag(); go(100);
+  beat('4 they all look there'); say(x - 70, LINES_75.temple, { story: 'Petal' as Say['story'] /* (the narrator, as in wayside.ts; speaker.ts SayWho does not know it yet) */ });
+  go(200); man(3); go(350); block(); go(400); man(2); go(400); block(); go(400); man(3); go(150);
+  beat('5 who is awake'); go(20); flag(); go(180); man(2); go(175); man(0, { flower: true, id: 'first' }); say(x + 4, LINES_75.moss); go(110);
+
+  beat('6 a door for one'); go(170); tile(); petal(x - 55, 100); go(300); man(3); go(280); tile(); petal(x - 55, 100); go(170); door(1); go(120); flag(); go(80);
+
+  beat('7 a door for two'); go(170); man(1); go(170); man(0, { id: 'second' }); go(170); man(1); go(230); tile(); go(120); tile(); go(220); flag(); go(110);
+  hole([1, 1, 0]); go(220); tile(90); go(170); door(2); go(120); flag(); go(80);
+
+  beat('8 five stand there'); go(160); man(1); go(160); man(2); go(160); man(1); go(160); man(0, { id: 'third' }); go(160); man(1); go(230); tile(90); go(220); flag(); go(110);
+  hole([1, 1, 0, 1, 0]); go(130); flag(); go(120);
+
+  beat('9 all three'); go(260); hole([1, 1, 0, 1, 1, 1, 0]); go(60); flag(); go(170); tile(90); petal(x + 60, 60); petal(x + 110, 60); go(170); door(3); go(420);
+  // they stop at the sill, a step they do not climb; the steps turn back over the hall, and he comes up over their heads, facing them; then right, to the door (nobody goes past the shrine's x: it stands last)
+  beat('10 the sill');
+  const sill = x, S = (a: number, z: number, up: number, thin?: number): Floor => ({ x0: sill + a, x1: sill + z, y: F - up, style, ...(thin ? { thin } : {}) });
+  const steps: Floor[] = [S(0, 160, 60), S(160, 560, 130), S(-70, 90, 205, 24), S(-300, -90, 265, 24), S(60, 560, 345, 24)];
+  const exit = { x: sill + 430, floor: F - 345 };
+  x = sill + 560; b.x1 = x;
+
+  // the ground: whole but for the tiles (sand under each) and the holes (nothing under them)
+  const cut = [...tiles, ...holes].sort((p, q) => p[0] - q[0]), edges = [0, ...cut.flat(), sill], ground: Floor[] = [];
+  for (let i = 0; i < edges.length; i += 2) ground.push({ x0: edges[i], x1: edges[i + 1], y: F, style });
+  beats[0].floors = [...ground, ...tiles.map(([x0, x1]) => ({ x0, x1, y: F + SAND, style })), ...blocks.map((q) => ({ x0: q - BLOCK.w / 2, x1: q + BLOCK.w / 2, y: F - BLOCK.up, style })), ...ledges.map(([x0, x1, u]) => ({ x0, x1, y: F - u, style })), ...steps];
+  return { beats, tiles, holes, ways, doors, blocks, leaps, sill, exit, width: x };
+}
+export const MARKS_75 = { normal: lay75('normal'), easy: lay75('easy') } as const;
+export function hall75Layout(s: Setting): DirectLayout {
+  const L = lay75(s);
+  const home = (q: number) => L.beats.flatMap((b) => b.flags ?? []).filter((f) => f.x > q)[0], at = (name: string) => L.beats.find((b) => b.name.startsWith(name))!;
+  // (the first three tiles are his alone; from the greeting on they belong to the next door's row: a tile bears one of them, not two)
+  const own = HALL.doors ? L.tiles.slice(0, 3) : L.tiles;
+  at('3').cracks = own.map(([x0, x1]) => ({ x0, x1, y: F, lands: F + SAND, home: { x: home(x0)?.x ?? x0 - 300, y: F } }));
+  if (HALL.doors) {
+    L.doors.forEach((d, i) => { const from = L.doors[i - 1]?.door ?? L.tiles[2][1]; at(['6', '7', '9'][i]).heavy = { cracks: L.tiles.filter(([a, z]) => a > from && z < d.plate.x0).map(([x0, x1]) => ({ x0, x1, floor: F })), plate: d.plate, door: d.door, wants: d.wants, goOn: true } as unknown as Beat['heavy']; });
+    (at('9') as { ways?: Way75[] }).ways = L.ways;
+  }
+  return { width: L.width, height: 1500, spawn: { x: 90, floor: F }, exit: L.exit, gray: true, fall: 'heart', beats: L.beats };
 }
