@@ -231,14 +231,16 @@ export function build62(s: Setting, from = 1, to = 10): { layout: DirectLayout; 
     const c = claw(50, 420, kind, { trunk: [90, 250], stumps: [[280, 420]], name: 'cross' });
     petal(c[0] + 50, kind);
     const r1 = root(-80, 250, 24, 'ahead', true); const c2 = claw(20, 380, kind, { trunk: [0, 160], stumps: [[190, 380]], name: 'cross2', bare: true });
-    const r2 = root(-80, 270, 26, 'here', true); petal(r2[1] - 60, 26);
-    gray!.v = { cross: [c0, r2[1]], mud: [{ x0: m[1] - 80, x1: m[1] }, { x0: r1[1] - 90, x1: r1[1] }, { x0: r2[0], x1: r2[0] + 110 }] };
+    const r2 = root(-80, 270, 26, 'here', true);
+    //  And a third, dry in its MIDDLE only: one step to it, and one good leap from it
+    claw(20, 380, kind, { trunk: [0, 160], stumps: [[190, 380]], name: 'cross3', bare: true }); const r3 = root(-80, 270, 24, 'middle', true); petal(r3[0] + 145, 24);
+    gray!.v = { cross: [c0, r3[1]], mud: [{ x0: m[1] - 80, x1: m[1] }, { x0: r1[1] - 90, x1: r1[1] }, { x0: r2[0], x1: r2[0] + 110 }, { x0: r3[0] + 100, x1: r3[0] + 190 }] };
     // (a landing stage stood here once: posts two by two, one broken board still slung between a pair. Steep and thin, so nobody takes it for a step)
     shut(88, 66);
     const post = (px: number, w: number, down: number, flip = false) => ({ n: 'mooring-post' as const, x: px, b: WATER + down, w, ...(flip ? { flip: true } : {}) });
     const board = (px: number, up: number, tx: number, down: number) => ({ n: 'brace' as const, x: px, b: Y(up), to: [tx, WATER + down] as [number, number], w: 17 });
     // (and the lantern flower that stands on mud wherever there is mud: beats 4, 7 and 8)
-    dress([{ n: 'lantern-flower', x: m[1] - 58, b: Y(14), w: 62 }, { n: 'lantern-flower', x: r1[1] - 40, b: Y(18), w: 62 }, { n: 'lantern-flower', x: r2[0] + 34, b: Y(20), w: 42 }, post(a[0] - 58, 62, 40), post(a[1] + 14, 58, 44), board(a[1] + 12, 50, a[1] + 88, 20), post(a[1] + 86, 52, 52, true), post(m[0] - 74, 56, 46), board(m[0] - 6, 44, m[0] - 66, 24), post(m[0] - 10, 60, 40, true)]);
+    dress([{ n: 'lantern-flower', x: m[1] - 58, b: Y(14), w: 62 }, { n: 'lantern-flower', x: r1[1] - 40, b: Y(18), w: 62 }, { n: 'lantern-flower', x: r2[0] + 34, b: Y(20), w: 42 }, { n: 'lantern-flower', x: r3[0] + 145, b: Y(18), w: 54 }, post(a[0] - 58, 62, 40), post(a[1] + 14, 58, 44), board(a[1] + 12, 50, a[1] + 88, 20), post(a[1] + 86, 52, 52, true), post(m[0] - 74, 56, 46), board(m[0] - 6, 44, m[0] - 66, 24), post(m[0] - 10, 60, 40, true)]);
   }
 
   if (on(9)) {
@@ -275,8 +277,6 @@ export function build62(s: Setting, from = 1, to = 10): { layout: DirectLayout; 
     const u1 = bank(150, 156); petal(u1[0] + 90, 156); const u2 = bank(150, 246); petal(u2[0] + 90, 246);
     petal(f[0] + 180, 66);
     const n = bank(440, TOP_BANK); petal(n[0] + 110, TOP_BANK); petal(n[0] + 390, TOP_BANK, 90);
-    // (Meeca's letter, in plain sight past the cough, until 6-7 ships and takes it: a keepsake can always be found. The lead, 12-23)
-    b.finds = [{ id: 'w6_note', x: n[0] + 260, floor: Y(TOP_BANK) }];
     const z = bank(840, TOP_BANK + 40); for (const dx of [90, 260, 420]) petal(z[0] + dx, TOP_BANK + 40, dx === 260 ? 90 : PETAL);
   }
 
