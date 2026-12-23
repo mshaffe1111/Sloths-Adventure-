@@ -183,6 +183,14 @@ test('no stone is skipped: his highest double jump off a small stone, off B, and
   }
 });
 
+test('a row may say how fast its stone goes: stone 3 goes at 120, the others at FACE.speed', () => {
+  const { sim, piece } = toy('normal', 2);
+  assert.deepEqual(piece.rows.map((l) => l.speed), [undefined, undefined, 120, 120]);
+  sim.stand(FACE_ROW.three, F);
+  run(sim, {}, () => piece.runs[2].phase === 'move');
+  assert.ok(Math.abs(run(sim, {}, () => piece.runs[2].phase === 'rest') - FACE_ROW.tall / 120) < 0.1);
+});
+
 test('nobody is under a stone: put in its way as it comes down it waits, and goes on when he has gone', () => {
   const { sim, piece } = toy('normal', 1), r = piece.runs[1], l = piece.rows[1], x = FACE_ROW.two + FACE_ROW.lift;
   sim.stand(FACE_ROW.two, F);
@@ -236,9 +244,12 @@ for (const [s, b] of ALL) test(`the toy is played to its end, ${s}, a breath of 
     const q = play(s, b, who, seed);
     assert.ok(q.done, `${who} ${seed}: ${q.watch.say().join(' / ')}`);
     assert.deepEqual(q.where, [], `${who} ${seed}`);
-    // (A's lift first, then B's: he has time to look, and does not wait long)
-    if (q.gap !== null) assert.ok(q.gap > 0.3 && q.gap < 2, `${who} ${seed}: B's stone came level ${q.gap.toFixed(2)} s after he was up`);
     const asks = q.watch.asks;
+    // (both take one breath and rise as fast, so at every length B's comes level as long after A's top as he was in asking B after A)
+    const A = asks.filter((k) => k.row === 2), B = asks.filter((k) => k.row === 3);
+    if (q.gap !== null && A.length === 1 && B.length === 1) assert.ok(Math.abs(q.gap - (B[0].t - A[0].t)) < 0.15, `${who} ${seed}: asked B ${(B[0].t - A[0].t).toFixed(2)} s after A, level ${q.gap.toFixed(2)} s after he was up`);
+    // (in one clean run that is time to look, and well inside the 2 s A's stone rests)
+    if (who === 'sure') assert.ok(q.gap !== null && q.gap > 0.3 && q.gap < 1.2, `${who} ${seed}: ${q.gap}`);
     assert.ok(asks.length >= 4 && asks.every((a) => a.breath === b));
     assert.ok(asks.filter((a) => a.row > 0).every((a) => a.stayed === null || a.stayed < 3));
   }

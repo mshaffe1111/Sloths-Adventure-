@@ -39,7 +39,7 @@ export function setBreath(next: Partial<{ normal: number; easy: number }> | null
 export const tryBreath = (setting: 'normal' | 'easy', s: number): void => setBreath(setting === 'easy' ? { normal: Math.min(s, BREATH_START.normal), easy: s } : { normal: s, easy: Math.max(s, BREATH_START.easy) });
 
 export const FACE = {
-  /** the answering stone rises and sinks this fast (px/s), and rests this long at the top (s) */
+  /** the answering stone rises and sinks this fast (px/s) unless its row says, and rests this long at the top (s) */
   speed: 160,
   rest: 2,
   /** the face's block (px): how deep the front it is carved on is, and a stone's usual width */
@@ -69,6 +69,8 @@ export interface FaceRow {
   up?: number;
   /** how far the answering stone rises (px) */
   rise: number;
+  /** how fast it rises and sinks (px/s), where he has to step from one moving stone to another (FACE.speed) */
+  speed?: number;
   /** the stone that answers, when it is not the one he trod on */
   answer?: { x: number; floor: number; w?: number };
   /** a face with a name, and a face that SLEEPS till the one named here (laid before it) hears him: asleep it asks nothing; it wakes on the
@@ -87,6 +89,7 @@ export interface FaceLaid {
   /** the answering stone's top at rest, and how far it rises */
   baseY: number;
   rise: number;
+  speed?: number;
   /** it sleeps till this row (its index in the stage's faces) hears him */
   after?: number;
   /** the groove the light runs along, from the asking stone to the answering one; empty when they are one stone (the light runs round
@@ -132,7 +135,7 @@ export type FaceEvent = 'heard' | 'blink' | 'move' | 'top' | 'back' | 'shut' | '
  * one fixed step. `on`: he stands on the asking stone now. `held`: someone is where the stone would come down (it waits). `breathS`:
  * the breath's length now (breathNow)
  */
-export function stepFace(l: Pick<FaceLaid, 'rise'>, r: FaceRun, dt: number, on: boolean, held: boolean, breathS: number, onStone = false): FaceEvent {
+export function stepFace(l: Pick<FaceLaid, 'rise' | 'speed'>, r: FaceRun, dt: number, on: boolean, held: boolean, breathS: number, onStone = false): FaceEvent {
   const trod = on && !r.on, trodStone = onStone && !r.onStone;
   r.on = on;
   r.onStone = onStone;
@@ -151,9 +154,9 @@ export function stepFace(l: Pick<FaceLaid, 'rise'>, r: FaceRun, dt: number, on: 
   r.t += dt;
   const eps = dt * 0.01;
   if (r.phase === 'breath') { if (r.t >= r.breath - eps) go('move', 'move'); }
-  else if (r.phase === 'move') { r.up = Math.min(l.rise, r.up + FACE.speed * dt); if (r.up >= l.rise) go('rest', 'top'); }
+  else if (r.phase === 'move') { r.up = Math.min(l.rise, r.up + (l.speed ?? FACE.speed) * dt); if (r.up >= l.rise) go('rest', 'top'); }
   else if (r.phase === 'rest') { if (r.t >= FACE.rest - eps) go('back', 'back'); }
-  else if (!held) { r.up = Math.max(0, r.up - FACE.speed * dt); if (r.up <= 0) { go('shut', 'shut'); r.blink = 0; } }
+  else if (!held) { r.up = Math.max(0, r.up - (l.speed ?? FACE.speed) * dt); if (r.up <= 0) { go('shut', 'shut'); r.blink = 0; } }
   // (asked again while it is busy: it heard him, one blink, and nothing starts over)
   if (trod && ev === null) { r.blink = FACE.blink; ev = 'blink'; }
   return ev;
@@ -207,10 +210,10 @@ export function layFace<P>(f: FaceRow, put: (p: { x: number; y: number; width: n
   const stone = (x: number, y: number, width: number, height: number = FACE.h) => put({ x: x - width / 2, y, width, height, type: 'solid', art: 'kit', rises: true }).id;
   const ask = stone(f.x, f.floor - up, w, up ? FACE.shelf : FACE.h);
   const a = f.answer;
-  if (!a) return { ask, stone: ask, baseY: f.floor, rise: f.rise, groove: [], ...(after !== undefined ? { after } : {}) };
+  if (!a) return { ask, stone: ask, baseY: f.floor, rise: f.rise, ...(f.speed ? { speed: f.speed } : {}), groove: [], ...(after !== undefined ? { after } : {}) };
   const dir = a.x > f.x ? 1 : -1, y = Math.max(f.floor, a.floor) + FACE.groove;
   return {
-    ask, stone: stone(a.x, a.floor, a.w ?? FACE.w), baseY: a.floor, rise: f.rise, ...(after !== undefined ? { after } : {}),
+    ask, stone: stone(a.x, a.floor, a.w ?? FACE.w), baseY: a.floor, rise: f.rise, ...(f.speed ? { speed: f.speed } : {}), ...(after !== undefined ? { after } : {}),
     groove: f.groove ? f.groove.map((q) => ({ ...q })) : [{ x: f.x + (dir * w) / 2, y }, { x: a.x - (dir * (a.w ?? FACE.w)) / 2, y }],
   };
 }

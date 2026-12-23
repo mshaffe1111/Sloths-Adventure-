@@ -1,16 +1,16 @@
 # ENG-W7FACE: three face stones and one breath (12-23)
 
 Base 967e46e5 (t-eng-w5join), branch t-eng-w7face. The toy plays to the way out at all six lengths, in both shapes. The lead played the first
-version four times and made five rulings; this is the version with them in. **No child and not Matt has played it**, so the question (does he
+version four times and made five rulings, played those once, and put stone 3's speed back; this is the version with all of it in. **No child and not Matt has played it**, so the question (does he
 start using the wait?) is still open. CHECKED = I ran it or looked at it.
 
 **Play it:** `python3 tools/testlink/build.py --toy faces`, then serve `tools/testlink/dist-toy-faces/` (74 files, 20 MB, 14.9 MB loaded). Built
 only, not put anywhere. In dev: `npx vite`, `?fixture=faces` (that one has the game's HUD and no switch).
 
 ## Worst first
-1. **Stone 3 is hard for a child's thumbs.** CHECKED, by hands. On Normal at 2.0 s, 28 of 100 child's hands drop behind the wall (Easy at 2.5: 16),
-   2 of 100 ordinary and no sure ones. Most often he waits till B's stone is level, and it goes past him. The quicker rise makes this worse: in
-   100 plays each at 2.0 s, 11 dropped at 120 px a second, 28 at 160 and 53 at 190. He always gets home and out; the longest play was 113 s.
+1. **Stone 3 still takes the most thumbs.** CHECKED, by hands. On Normal at 2.0 s, 12 of 100 child's hands drop behind the wall (Easy at 2.5: 9), no
+   sure or ordinary ones. It was 28 while its stones rose at 160 px a second, so the lead put stone 3 back to 120. He waits till B's stone is
+   level and it goes past him. He always gets home and out; the longest such play at 2.0 s was 42 s.
 2. **A breath of 1.0 s leaves nothing to use.** CHECKED, by hands: at stone 2 not one of 300 is there before the stone starts to move.
 3. **The sound has not been heard by me.** The low stone note is new and made in code (src/audio/sfx.ts `stoneHears`). Moving and stopping borrow
    the kit's lift and World 4's rock.
@@ -22,7 +22,7 @@ only, not put anywhere. In dev: `npx vite`, `?fixture=faces` (that one has the g
 | Normal 2.0, Easy 2.5 | the page opens on 2.0, all six kept. He has 0.4 to 0.7 s to spare at stone 2 on Normal, 0.9 to 1.2 s on Easy |
 | the answering stone at 240, whole face in view | measured standing on each ask at 320, 390 and 412 wide: all of it, with 8 px or more over. There is room for two small stones, not three; stone 3's B and its two lifts are 100 wide |
 | a miss must not ask B before A | B sleeps till A HEARS him and sleeps again once A's stone is up (agreed with the lead: "till A has answered once" would have broken the one trip). Asleep it breathes with a round mouth; woken, its eyes are half open. The hand gets out without waiting for all eyes; it waits only when B's stone stands in its way |
-| the rise a third quicker | 120 px a second, now 160. Stone 1's ride was 1.9 s, now 1.4. Stones 2 and 3 were 1.9, now 1.75, because they had to go higher (below) |
+| the rise a third quicker | 120 px a second, now 160. Stone 1's ride was 1.9 s, now 1.4. Stone 2's was 1.9, now 1.75, because it had to go higher (below). Stone 3 is back at 120 by the lead's second word: 2.3 s for 280 px |
 | one line at the start | "Step on a face and see what it does." It goes at his first ask |
 
 ## Two stones could be skipped (found and closed)
@@ -34,7 +34,7 @@ A level builder should count from the highest thing he can stand on near a stone
 ## Flown against the brief's sums
 | Brief | Flown |
 |---|---|
-| B's stone passes A's top about 0.6 s after he gets there | 0.7 to 0.8 s with a sure hand, at every length |
+| B's stone passes A's top about 0.6 s after he gets there | 0.7 to 0.8 s with a sure hand, at every length: always as long as he was in asking B after A (a test holds it) |
 | sideways, B's stone is seen before he steps | yes (stone3-sideways.jpg, fifth and sixth pictures) |
 
 ## Choices the brief did not make (the lead agreed to the first five)
@@ -57,9 +57,9 @@ A level builder should count from the highest thing he can stand on near a stone
 |---|---|---|
 | To the end, six lengths, three hands | 1,800 plays, 0 not to the end; 1 frame inside a stone, as he walked off one going down | hand.txt |
 | The built page, both shapes, six lengths | to the way out and the play written down at all six, no page errors; stone 1 also by touch | toyplay.mjs |
-| The rule, on the real engine | faceStone.test.ts: 27 pass, 0 fail | |
-| Planted faults | 10 of 10 red, 27 pass again when put back; the brief's four are among them | planted.txt |
-| The lock | first version (79ea67406): 100 of 100 stages unchanged, 16 layouts, both settings. This version: still running | lock.txt |
+| The rule, on the real engine | faceStone.test.ts: 28 pass, 0 fail | |
+| Planted faults | 10 of 10 red on 89f666320, the brief's four among them; and on this one, B's stone at another speed than A's | planted.txt |
+| The lock | first version (79ea67406): 100 of 100 stages unchanged, 16 layouts, both settings. 89f666320: still running (after it, only stone 3's speed changed) | lock.txt |
 | 279 test files that touch what I changed | first version: 2,742 pass, 1 fail, and that one is red on the base too (below) | |
 | Types, generality, chunk size | tsc and generality clean on this version; chunkcheck PASS on the first | |
 | Draw limits (drawcheck) | not run yet; it has to run alone, after the lock | |

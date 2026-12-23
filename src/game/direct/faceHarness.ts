@@ -23,8 +23,8 @@ export const FACE_ROW = {
   one: 640, two: 1500, three: 2620,
   /** 2: its lift, and the small stones between (their middles, width and height) */
   lift: 240, hops: [104, 146], hopW: 24, hopH: 52,
-  /** 3: B, how wide it and the two lifts are, its block's height; the wall past A's lift; B's lift and how far it rises; the step back up, its width and height */
-  b: 120, w: 100, up: 60, wall: 20, high: 510, back: { w: 80, h: 140 },
+  /** 3: B, how wide it and the two lifts are, how fast they go (slower than the others: at 160, 28 of 100 child's hands let B's go past them), its block's height; the wall past A's lift; B's lift and how far it rises; the step back up, its width and height */
+  b: 120, w: 100, speed: 120, up: 60, wall: 20, high: 510, back: { w: 80, h: 140 },
   exit: 3560,
 } as const;
 /** 3's x's: A's lift, the wall, B's lift, its far edge */
@@ -54,9 +54,9 @@ export function faceToyLayout(_s: Setting): DirectLayout {
         name: '3 two faces, one trip', x0: 2400, x1: T.width,
         floors: [plain(X.wall, X.wall + T.wall, T.tall), plain(X.far, X.far + T.back.w, T.back.h), plain(X.far + T.back.w, T.width, T.high), plain(X.far, X.far + T.back.w, T.high, 60)],
         faces: [
-          { x: T.three, floor: F, rise: T.tall, answer: { x: X.a, floor: F, w: T.w }, id: 'A' },
+          { x: T.three, floor: F, rise: T.tall, speed: T.speed, answer: { x: X.a, floor: F, w: T.w }, id: 'A' },
           {
-            x: T.three + T.b, floor: F, w: T.w, up: T.up, rise: T.high, answer: { x: X.b, floor: F, w: T.w }, after: 'A',
+            x: T.three + T.b, floor: F, w: T.w, up: T.up, rise: T.high, speed: T.speed, answer: { x: X.b, floor: F, w: T.w }, after: 'A',
             // (out of its block, down between it and A's lift, under that and up into its own)
             groove: [{ x: T.three + T.b + T.w / 2, y: F + 18 }, { x: X.a - T.w / 2 - 10, y: F + 18 }, { x: X.a - T.w / 2 - 10, y: deep }, { x: X.b, y: deep }, { x: X.b, y: F + 92 }],
           },
