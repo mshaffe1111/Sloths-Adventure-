@@ -1,0 +1,11 @@
+import './src/game/headlessDom.ts';
+import { TIDE_SKILL } from './tools/inspect/tideSkill.ts'; TIDE_SKILL.on = false;
+import { castRun } from './tools/inspect/castBots.ts';
+import { RealPlay } from './src/game/realPlay.ts';
+import { TREE68 } from './src/game/direct/level68.ts';
+const [bot, setting, a, b] = process.argv.slice(2) as any; const P: any = RealPlay.prototype, step = P.frame;
+let tr: string[] = [], t = 0, last = '', hearts = 0;
+P.frame = function (...q: any[]) { const r = step.apply(this, q), e = this.e ?? this.engine ?? this.eng, p = e.player; t += 1 / 30;
+  const up = Math.round(TREE68.foot - p.y), k = `${Math.round(p.x / 150)},${Math.round(up / 150)}`; if (e.hearts < hearts) tr.push(`[HEART ${t.toFixed(0)}s ${Math.round(p.x)},${up}]`); hearts = e.hearts; if (k !== last) { last = k; tr.push(`${t.toFixed(0)}s:${Math.round(p.x)},${up}`); } return r; };
+for (let s = Number(a); s <= Number(b); s++) { tr = []; t = 0; last = ''; const r: any = castRun(bot, setting, '6-8', s, 'touch' as any);
+  const cost = r.hits + (r.putBacks ?? 0); console.log(`${bot} ${setting} ${s}: ${r.pass ? 'PASS' : 'MISS ' + r.end} ${Math.round(r.time)} s hits ${r.hits} putBacks ${r.putBacks} lives ${r.lives} rescues ${r.rescues} ${JSON.stringify(r.stuck ?? [])}`); if (process.argv[6]) console.log(tr.filter((x, i) => x[0] === '[' || i % Number(process.argv[6]) === 0).slice(-60).join(' ')); }

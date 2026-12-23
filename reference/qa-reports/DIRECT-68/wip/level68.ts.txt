@@ -1,0 +1,119 @@
+/**
+ * 6-8 "Stilt Climb" (World 6's eighth stage; w6-plan.md 6-8, the lead's GO of 12-23; the plan: reference/qa-reports/DIRECT-68/PLAN.md): the whole level,
+ * hand-made. One idea: HIS CLIMB PAINTS THE PICTURE. Bare paper and black ink; behind him one brushstroke, and colour where it has passed. From far the
+ * road has drawn the home tree: a foot spreading both ways, a narrow trunk, a crown that closes round over the sun.
+ *
+ *   1 INK                  the foot of the tree: the first claw hold, and a line begins
+ *   2 THE LINE             back over the foot, a floor under him
+ *   3 VIOLET, HERONS       up the trunk from side to side
+ *   4 LIANAS               the gray wakes and rises when he rises; one liana over a floor, then three in one long curve over nothing
+ *   5 BEHIND THE ROOTS     behind the big near roots; the creaking branch once, over a floor
+ *
+ * Every height is px OVER THE FOOT (`up`). Everything he stands on or climbs is the brushstroke's own ink (stroke.ts); lianas hang from the storey over them.
+ */
+import type { Beat, DirectLayout, DirectLevel, Floor, Say, Setting } from './lay.ts';
+import type { InkClimb, InkRoot } from '../stroke.ts';
+import type { LianaRow } from '../barRows.ts';
+import type { TempoSpec } from '../tempo.ts';
+import { DOT_LINES } from '../dotLinesData.ts';
+
+/** the level's lines by their dotLinesData id (the lead's words, 12-23: a change is a text edit in that one row) */
+export const LINE_IDS_68 = { line: 'say.6-8.line', heron: 'say.6-8.heron' } as const;
+const line = (id: string): string => {
+  const r = DOT_LINES.find((q) => q[0] === id);
+  if (!r?.[5]) throw new Error(`6-8: no line '${id}' in dotLinesData.ts`);
+  return r[5];
+};
+export const LINES_68 = Object.fromEntries(Object.entries(LINE_IDS_68).map(([k, id]) => [k, line(id)])) as Record<keyof typeof LINE_IDS_68, string>;
+
+/** the picture's width, the foot's y, the world's height; the gray's bed */
+export const TREE68 = { width: 2300, foot: 4730, height: 5000, bed: 4950 } as const;
+/** a liana's swing is a bar (Easy its own slower one) */
+const TEMPO: TempoSpec = { beats: 4, bar: 2.85, easyStretch: 3.3 / 2.85, lock: 0 };
+/** he steps off a climb onto a ledge that begins this far beside it (px) */
+const ASIDE = 84;
+/** the gray stays this far under the highest he has been (the lead, 12-23: his last sweep always shows); and under his flag */
+export const GRAY = { gap: 440, flag: 90, from: 110 } as const;
+const Y = (up: number): number => TREE68.foot - up;
+
+export interface Marks68 { roots: Array<{ x0: number; x1: number; up: number; beat: number }>; climbs: Array<{ x: number; from: number; to: number }>; lianas: Array<{ x: number; top: number; foot: number }>; flags: Array<{ x: number; up: number }>; /** the way he goes, place by place (x, px over the foot): what draws the picture before anybody has played it */ way: Array<[number, number]> }
+
+export function build68(s: Setting, to = 5): { layout: DirectLayout; marks: Marks68 } {
+  const easy = s === 'easy', beats: Beat[] = [], roots: InkRoot[] = [], climbs: InkClimb[] = [], marks: Marks68 = { roots: [], climbs: [], lianas: [], flags: [], way: [] };
+  let b: Beat = null!, n = 0;
+  const looks = ['shelf', 'arch', 'shelf', 'plank'] as const;
+  const beat = (name: string) => { b = { name, x0: 0, x1: TREE68.width, floors: [], lianas: [], flags: [], petals: [], says: [], hearts: [] }; beats.push(b); };
+  /** a root he stands on; `look` its picture */
+  const root = (x0: number, x1: number, up: number, look: InkRoot['look'] = looks[n++ % 4]) => { roots.push({ x0, x1, y: Y(up), look }); marks.roots.push({ x0, x1, up, beat: beats.length }); };
+  const climb = (x: number, from: number, up: number) => { climbs.push({ x, top: Y(up), bottom: Y(from) }); marks.climbs.push({ x, from, to: up }); petal(x, from + (up - from) * 0.55, 0); };
+  /** a liana from under the storey over it (`top`) down to `foot` */
+  const liana = (x: number, top: number, foot: number) => { (b.lianas as LianaRow[]).push({ x, top: Y(top), bottom: Y(foot) }); marks.lianas.push({ x, top, foot }); };
+  const petal = (x: number, up: number, over = 34) => b.petals!.push({ x: Math.round(x), floor: Math.round(Y(up) - (over - 34)), n: 1 });
+  /** a hop's three petals over a gap, highest in the middle */
+  const arc = (x0: number, x1: number, up: number) => { const m = (x0 + x1) / 2; petal(m, up, 104); };
+  const flag = (x: number, up: number) => { b.flags!.push({ x, floor: Y(up) }); marks.flags.push({ x, up }); if (easy) b.hearts!.push({ x: x + 70, floor: Y(up) }); };
+  const say = (x: number, up: number, text: string, more: Partial<Say> = {}) => b.says!.push({ x, text, story: 'Pokey', band: [Y(up) - 130, Y(up) + 30], ...more }); // STAND-IN speaker: Flicker is not one of speaker.ts's yet
+  /** a floor under a hop or a liana, where the price is not yet real, or on Easy */
+  const under = (x0: number, x1: number, up: number) => root(x0, x1, up, 'plank');
+
+  beat('1 ink');
+  // (a low hump: each step is one he walks up, so nobody hops here and nobody walks in under a root)
+  root(0, 380, -14, 'shelf'); root(380, 700, 0, 'shelf'); root(700, 960, 14, 'arch'); root(960, 1240, 28, 'shelf'); root(1240, 1460, 14, 'arch'); root(1460, 1650, 0, 'shelf');
+  flag(1130, 28);
+  say(1060, 28, LINES_68.line);
+  petal(760, 14); petal(930, 14); petal(1300, 14);
+  climb(1560, 0, 310);
+
+  beat('2 the line');
+  root(1250, 1560 - ASIDE, 320); arc(1130, 1250, 350);
+  root(850, 1130, 350, 'plank');
+  climb(1030, 350, 650);
+
+  beat('3 violet, herons');
+  root(1030 + ASIDE, 1440, 660); flag(1190, 660);
+  climb(1270, 660, 970);
+  root(850, 1270 - ASIDE, 980); say(1150, 980, LINES_68.heron);
+  climb(1030, 980, 1290);
+  root(1030 + ASIDE, 1440, 1300); flag(1190, 1300);
+  climb(1270, 1300, 1610);
+  root(960, 1270 - ASIDE, 1620);
+
+  beat('4 lianas');
+  // (the first: a floor under it, and a hop back up. It hangs from the storey over it, as every one does)
+  liana(775, 1984, 1637); under(640, 925, 1530); petal(870, 1660, 60);
+  root(440, 615, 1668, 'arch'); flag(580, 1668);
+  climb(530, 1668, 2000);
+  root(530 + ASIDE, 850, 2010);
+  flag(690, 2010);
+  // (one long curve: three, one to the next, nothing beneath)
+  for (const [i, x] of [985, 1285, 1600].entries()) { liana(x, 2432, 2027 + i * 40); petal(x + 150, 2090 + i * 35, 40); if (easy) under(x - 110, x + 110, 1910); }
+  root(1785, 2060, 2140, 'arch'); flag(1880, 2140);
+  climb(1985, 2140, 2450);
+
+  if (to >= 5) {
+    beat('5 behind the roots');
+    root(1590, 1985 - ASIDE, 2460); arc(1525, 1590, 2470);
+    // (the creaking branch: it holds one breath. This first time a root is under it)
+    b.floors!.push({ x0: 1395, x1: 1525, y: Y(2476), thin: 24, style: 'branch', crumble: true, crumbleAfter: easy ? 1.6 : 1.1 } as Floor);
+    under(1365, 1560, 2380); arc(1295, 1395, 2470);
+    root(960, 1295, 2460, 'arch'); arc(850, 960, 2480);
+    root(640, 850, 2480); arc(500, 640, 2460);
+    root(260, 500, 2460, 'shelf'); flag(440, 2460);
+  }
+
+  marks.way.push([560, 0], [830, 14], [1100, 28], [1350, 14], [1560, 0], [1560, 310], [1460, 320], [1190, 400], [1090, 350], [1030, 350], [1030, 650], [1130, 660], [1270, 660], [1270, 970], [1170, 980], [1030, 980], [1030, 1290],
+    [1130, 1300], [1270, 1300], [1270, 1610], [1170, 1620], [960, 1620], [860, 1700], [780, 1690], [700, 1700], [590, 1668], [530, 1668], [530, 2000], [630, 2010], [850, 2010], [985, 2070], [1135, 2130], [1285, 2110], [1440, 2200],
+    [1600, 2150], [1760, 2210], [1880, 2140], [1985, 2140], [1985, 2450], [1880, 2460], [1590, 2460], [1555, 2520], [1460, 2476], [1360, 2520], [1270, 2460], [960, 2460], [910, 2530], [850, 2480], [640, 2480], [570, 2540], [500, 2460], [330, 2460]);
+  const top = marks.flags.at(-1)!, last = to >= 5 ? { x: 330, up: 2460 } : { x: 1880, up: 2140 };
+  // THE GRAY under all of it: it climbs when he climbs, rests when he rests, and is never near his flag
+  beats[0].floors!.push({ x0: 0, x1: TREE68.width, y: TREE68.bed });
+  beats[0].tides = [{ id: 'gray', x0: 0, x1: TREE68.width, bed: TREE68.bed, from: TREE68.foot + GRAY.from, gray: true, follows: { gap: GRAY.gap, top: Y(top.up) + GRAY.flag }, moves: [], fish: 0 }];
+  for (const q of beats) for (const k of ['floors', 'lianas', 'flags', 'petals', 'says', 'hearts'] as const) if (!q[k]?.length) delete q[k];
+  return {
+    layout: {
+      width: TREE68.width, height: TREE68.height, spawn: { x: 560, floor: Y(0) }, exit: { x: last.x, floor: Y(last.up) }, tempo: TEMPO, fall: 'heart', flagsMet: true, storeys: true,
+      stroke: { x0: 0, x1: TREE68.width, top: to >= 5 ? 1700 : 2000, foot: TREE68.foot + 160, roots, climbs }, beats,
+    }, marks,
+  };
+}
+export const LEVEL_68: DirectLevel = { id: '6-8', layouts: [{ normal: build68('normal').layout, easy: build68('easy').layout }] };
