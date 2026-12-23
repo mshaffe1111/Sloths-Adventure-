@@ -87,6 +87,9 @@ export interface LunchRow {
   at: readonly Place[];
   /** the free time between two looks (s, Normal; Easy is its share longer). Unset: LOOK.free */
   free?: number;
+  /** A LONG RUN: on Normal a run from where a basket stops to the next one, or to the row's end, may be as long as leaves him DASH.left s before somebody has seen him, his real
+   *  run reckoned (dashReach). While he sits at its start the view opens until the next safe place is in it. Easy keeps the plain rule: one more basket on the way */
+  dash?: true;
   queue?: QueueRow;
   /** past this x his basket comes to bits, for good, and nobody on this row looks again */
   breaks?: number;
@@ -121,16 +124,33 @@ export interface SitRow {
   stay?: number;
 }
 
-/** ASLEEP ON HIS BACK, afloat on clear water, a clam on his chest that goes up and down as he breathes. A picture: he hurts nobody, and is no floor */
-export interface NapRow { /** his middle */ x: number; /** which way his head is; unset -1, left */ face?: 1 | -1 }
-export const NAP = { half: 66, breath: 3.2 } as const;
+/** ASLEEP ON HIS BACK: afloat on clear water, a clam on his chest that goes up and down as he breathes; or, with a `floor`, on dry ground. He never wakes. A
+ *  picture: he hurts nobody, and is no floor. A PETAL may lie on a dry one's nose: it lifts as he breathes out, it flutters as somebody goes by, and a HOP near
+ *  him lifts it off: it flies to him who hopped, a petal like any other. One eye opens, looks at him, and shuts; he rubs his nose, and snores on */
+export interface NapRow { /** his middle */ x: number; /** which way his head is; unset -1, left */ face?: 1 | -1; /** the dry ground he lies on */ floor?: number; petal?: true }
+/** (px, s) `nose`: the petal, this far out from his middle to the side his head is, and up. `reach`: a hop this near it, his feet `over` this high, takes it. `lift`: his breath under it. `eye`, `rub`: from so long after, for so long */
+export const NAP = { half: 66, breath: 3.2, nose: { x: 39, y: 60 }, lift: 12, reach: 62, over: 34, room: 200, eye: [0.25, 1.5], rub: [2, 1.6] } as const;
+/** the petal is off his nose: the moment a line may wait for */
+export const NAP_PETAL = 'nap:petal';
+export const noseOf = (q: NapRow): { x: number; y: number } => ({ x: q.x + (q.face ?? -1) * NAP.nose.x, y: q.floor! - NAP.nose.y });
+/** how far his breath has the petal up, 0 to 1: down as he breathes in, up as he breathes out */
+export const breathUp = (t: number): number => { const u = ((t / NAP.breath) % 1 + 1) % 1; return u < 0.45 ? 0 : Math.sin(((u - 0.45) / 0.55) * Math.PI); };
 export function napFaults(naps: readonly NapRow[], water: readonly OpenWaterRow[], platforms: readonly Platform[]): string[] {
   const bad: string[] = [];
   naps.forEach((q, i) => {
-    const name = `the otter asleep at x ${q.x}`, w = water.find((r) => r.kind === 'clear' && q.x - NAP.half - 14 >= r.x0 && q.x + NAP.half + 14 <= r.x1);
+    const name = `the otter asleep at x ${q.x}`;
+    if (naps.slice(i + 1).some((o) => Math.abs(o.x - q.x) < 2 * NAP.half + 20)) bad.push(`${name}: another sleeps on top of him`);
+    if (q.floor !== undefined) {
+      const y = q.floor, solid = platforms.filter((p) => !p.broken && !p.bed && p.type === 'solid');
+      if (![-NAP.half, 0, NAP.half].every((d) => solid.some((p) => p.y === y && q.x + d >= p.x && q.x + d <= p.x + p.width))) bad.push(`${name}: no dry ground at ${y}, ${2 * NAP.half} px wide, to lie on`);
+      if (platforms.some((p) => !p.broken && p.x < q.x + NAP.half && p.x + p.width > q.x - NAP.half && p.y < y && p.y + p.height > y - NAP.room)) bad.push(`${name}: something stands on him, or less than ${NAP.room} px over him: nobody can hop there`);
+      if (water.some((r) => q.x > r.x0 && q.x < r.x1 && r.y < y)) bad.push(`${name}: his floor is under water`);
+      return;
+    }
+    if (q.petal) bad.push(`${name}: a petal lies only on the nose of one on dry ground (floor)`);
+    const w = water.find((r) => r.kind === 'clear' && q.x - NAP.half - 14 >= r.x0 && q.x + NAP.half + 14 <= r.x1);
     if (!w) { bad.push(`${name}: no clear water ${2 * (NAP.half + 14)} px wide to float on`); return; }
     if (w.roots?.some((r) => r.x1 > q.x - NAP.half - 14 && r.x0 < q.x + NAP.half + 14) || platforms.some((p) => !p.broken && p.x < q.x + NAP.half && p.x + p.width > q.x - NAP.half && p.y < w.y + 40 && p.y + p.height > w.y - 70)) bad.push(`${name}: something stands in the water there, or hangs on his nose`);
-    if (naps.slice(i + 1).some((o) => Math.abs(o.x - q.x) < 2 * NAP.half + 20)) bad.push(`${name}: another sleeps on top of him`);
   });
   return bad;
 }
@@ -145,6 +165,27 @@ export function lookTimes(row: Pick<LunchRow, 'free' | 'queue'>, easy: boolean):
   const s: On = easy ? 'easy' : 'normal', k = LOOK.free.easy / LOOK.free.normal;
   const free = Math.max(row.free !== undefined ? row.free * (easy ? k : 1) : LOOK.free[s], row.queue ? queueNeeds(easy) : 0);
   return { ears: LOOK.ears[s], look: LOOK.look[s], free, first: LOOK.first[s], grace: LOOK.grace[s] };
+}
+/** a long run (s): what must be left over, a late thumb, his start out of a stand; the share of a full run his hops leave him; the view's own cap (Pokey still 42 css px
+ *  tall on an upright phone), and how near its start he sits when it opens (px) */
+export const DASH = { left: 0.4, thumb: 0.2, start: 0.25, share: 0.96, wide: 1.88, near: 120 } as const;
+/** the free time is his, and the ears, and the grace: what is left of them after a run of so many px (s); and the longest run there may be (px) */
+export const dashSpare = (t: LookTimes, px: number): number => t.free + t.ears + t.grace - DASH.thumb - DASH.start - px / (PHYS.maxRun * DASH.share);
+export const dashReach = (t: LookTimes): number => Math.floor(dashSpare(t, DASH.left * PHYS.maxRun * DASH.share) * PHYS.maxRun * DASH.share);
+/** from where a basket stops, out and into the next one between two looks: a run, and half a second to see it is time */
+export const plainReach = (t: LookTimes): number => Math.round((t.free - 0.9) * PHYS.maxRun * 0.9);
+/** the runs out of cover on a row, in order: from where a basket stops to the next basket, or (`end`) to the end of the stretch */
+export function runsOf(r: LunchRow, platforms: readonly Platform[]): Array<{ from: { x: number; y: number }; to: { x: number; y: number }; end?: true }> {
+  const at = r.at.map((p) => placeOf(p, r.floor)).sort((a, b) => a.x - b.x), out: ReturnType<typeof runsOf> = [], last = r.breaks !== undefined ? Math.min(r.x1, r.breaks) : r.x1;
+  for (let b = at[0], k = 0; b && k < 40; k++) {
+    const from = shuffleEnd(platforms, b.x, b.y, 1, last);
+    if (from.x >= last - 12) break;
+    const next = at.find((q) => q.x > from.x + 6);
+    out.push({ from, to: next ?? { x: r.x1, y: floorUnder(platforms, r.x1, from.y - 200, 500)?.y ?? from.y }, ...(next ? {} : { end: true as const }) });
+    if (!next) break;
+    b = next;
+  }
+  return out;
 }
 /** the spear on the queue: the same rings as everywhere (ringsUp.ts) */
 export const spearTimes = (easy: boolean): RingsTimes => ringsTimes({ at: 0, up: 'spear' }, easy);
@@ -282,17 +323,9 @@ export function basketFaults(rows: readonly LunchRow[], sits: readonly SitRow[],
       if (!o || !(o.x - to >= ROLL.nose[0] && o.x - to <= ROLL.nose[1])) bad.push(`${roll}: its otter stands ${o ? `${o.x - to} px past the stop` : 'nowhere'}: ${ROLL.nose[0]} to ${ROLL.nose[1]}`);
       if (!(from >= r.x0 - 60 && to <= r.x1)) bad.push(`${roll} is not in the stretch they watch`);
     }
-    // (from where a basket stops, out and into the next one between two looks: a run, and half a second to see it is time)
-    const reach = Math.round((t.free - 0.9) * PHYS.maxRun * 0.9);
-    for (let x = at[0].x, y = at[0].y, k = 0; k < 40; k++) {
-      const end = shuffleEnd(platforms, x, y, 1, r.breaks !== undefined ? Math.min(r.x1, r.breaks) : r.x1);
-      if (end.x >= (r.breaks !== undefined ? Math.min(r.x1, r.breaks) : r.x1) - 12) break;
-      const next = at.find((b) => b.x > end.x + 6);
-      const to = next ? next.x : r.x1;
-      if (to - end.x > reach) { bad.push(`${name}: his basket stops at x ${Math.round(end.x)} and ${next ? `the next one is ${Math.round(to - end.x)} px on` : `the stretch ends ${Math.round(to - end.x)} px on`}: over ${reach}, further than he gets between two looks on ${on}`); break; }
-      if (!next) break;
-      x = next.x; y = next.y;
-    }
+    const long = !!r.dash && !easy, reach = long ? dashReach(t) : plainReach(t);
+    if (r.dash && (r.queue || r.roll)) bad.push(`${name}: a long run, and a queue or a roll: one thing at a time`);
+    for (const { from, to, end } of runsOf(r, platforms)) if (to.x - from.x > reach) { bad.push(`${name}: his basket stops at x ${Math.round(from.x)} and ${end ? `the stretch ends ${Math.round(to.x - from.x)} px on` : `the next one is ${Math.round(to.x - from.x)} px on`}: over ${reach}, ${long ? `which leaves him ${DASH.left} s` : 'further than he gets between two looks'} on ${on}`); break; }
     // (a flag in the stretch: he comes back watched, with nothing on)
     for (const f of flags) if (f.x > r.x0 && f.x < r.x1 && Math.abs(f.y - r.floor) < 320) bad.push(`${name}: a flag at x ${f.x} inside it: he would come back watched, with no basket on. Before the first basket, or past the end`);
     if (r.breaks !== undefined && !(r.breaks > r.x0 && r.breaks <= r.x1)) bad.push(`${name}: it breaks at x ${r.breaks}, not in the stretch`);

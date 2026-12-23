@@ -13,11 +13,11 @@ import { drawAfter, drawRiser, drawWarning, warmRings } from '../ringsArt.ts';
 import { grayAt, ringsAt, RISERS } from '../ringsUp.ts';
 import {
   BASKET, BASKET_BROKE, DRIFT, driftMid, BASKET_CAUGHT, BASKET_IN, BASKET_GIFT, BASKET_LOOKED, BASKET_ROLLED, COMES, GIFT, ROLL, SAID, feetOf, floorUnder, frontOf, LEAVES, LOOK, lookAt, lookTimes, NEAR, placeOf, pullAt, QUEUE, SIT, sitAt, sitArc,
-  SITTER_SEEN, spearTimes, STILL, NAP, type NapRow, type LunchRow, type LookPhase, type LookTimes, type OtterAt, type SitPhase, type SitRow,
+  SITTER_SEEN, spearTimes, STILL, breathUp, DASH, NAP, plainReach, runsOf, NAP_PETAL, noseOf, type NapRow, type LunchRow, type LookPhase, type LookTimes, type OtterAt, type SitPhase, type SitRow,
 } from '../basketRow.ts';
-import type { Platform } from '../types.ts';
+import type { Collectible, Platform } from '../types.ts';
 import { inLight, LIGHT, lightAt, type LightNow, type LitSpan, litSpans } from '../basketLight.ts';
-import { BASKET_FRAMES, LAMP, put, putLantern, putLeaper, putNapper, putOtter, putPost, warmBaskets } from '../basketArt.ts';
+import { BASKET_FRAMES, LAMP, put, putLantern, putLeaper, putNapper, putOtter, putSleeper, putPost, warmBaskets } from '../basketArt.ts';
 
 /** his speed's share while he is held: nothing to see (at 0 itself the run code would brake him backward) */
 const HELD = 1e-4;
@@ -53,6 +53,8 @@ export interface RowNow {
   lights?: LightNow[];
   /** and what each one's light lies on, both sides of him, to its full reach */
   lies?: LitSpan[][];
+  /** its long runs (LunchRow.dash): each one's start, and the next safe place */
+  dashes?: Array<{ from: { x: number; y: number }; to: { x: number; y: number } }>;
   /** the roll (LunchRow.roll): not yet, on its way, dizzy at the bottom, or over; how far it has come (px), its way (px/s), since when (s); its foot, and how fast it falls */
   roll?: { at: 'before' | 'goes' | 'dizzy' | 'over'; s: number; v: number; t: number; y: number; vy: number };
   /** the lunch hidden in it (LunchRow.gift): done; the visit now: how long (s), and from where he came to where he stands */
@@ -69,7 +71,7 @@ export class BasketPiece implements StagePiece {
   readonly baskets: BasketNow[] = [];
   readonly sitters: SitNow[] = [];
   /** who sleeps on the water, and its top there */
-  readonly naps: Array<{ row: NapRow; y: number }> = [];
+  readonly naps: Array<{ row: NapRow; y: number; /** the petal on his nose; how long it has been off it (s), or -1; how much it flutters, 0 to 1 */ petal?: Collectible; off: number; stir: number }> = [];
   /** the basket he is in, or null; how long he has been in it (s) */
   worn: BasketNow | null = null;
   wornT = 0;
@@ -104,7 +106,7 @@ export class BasketPiece implements StagePiece {
 
   constructor(stage: GeneratedStage, host: PieceHost) {
     const easy = (this.easy = host.easy), water = stage.openWater ?? [];
-    this.rows = (stage.lunch ?? []).map((row) => ({ row, t: lookTimes(row, easy), clock: NaN, phase: 'free', s: 0, u: 0, since: -1, who: -1, side: 1, mild: false, slept: false, seen: 0, done: false, pull: 0, bites: 0, ...(row.roll ? { roll: { at: 'before' as const, s: 0, v: 0, t: 0, y: 0, vy: 0 } } : {}), ...(row.gift !== undefined ? { gift: { done: false, t: -1, x: 0, to: 0 } } : {}), ...(row.sweep ? { lights: row.otters.map((_, i) => lightAt(row.sweep!, i, 0, easy)), lies: row.otters.map((o) => litSpans(stage.platforms, water, o.x, feetOf(o, row.floor), row.sweep!.reach)) } : {}) }));
+    this.rows = (stage.lunch ?? []).map((row) => ({ row, t: lookTimes(row, easy), clock: NaN, phase: 'free', s: 0, u: 0, since: -1, who: -1, side: 1, mild: false, slept: false, seen: 0, done: false, pull: 0, bites: 0, ...(row.roll ? { roll: { at: 'before' as const, s: 0, v: 0, t: 0, y: 0, vy: 0 } } : {}), ...(row.gift !== undefined ? { gift: { done: false, t: -1, x: 0, to: 0 } } : {}), ...(row.dash ? { dashes: runsOf(row, stage.platforms).filter((q) => q.to.x - q.from.x > plainReach(lookTimes(row, easy))) } : {}), ...(row.sweep ? { lights: row.otters.map((_, i) => lightAt(row.sweep!, i, 0, easy)), lies: row.otters.map((o) => litSpans(stage.platforms, water, o.x, feetOf(o, row.floor), row.sweep!.reach)) } : {}) }));
     this.rows.forEach((r, i) => { for (const p of r.row.at) { const h = placeOf(p, r.row.floor); this.baskets.push({ row: i, home: h, x: h.x, y: h.y, left: false, gone: false, fish: 0, fishT: 9 }); } });
     this.rows.forEach((r, i) => {
       const d = r.row.drift;
@@ -118,7 +120,10 @@ export class BasketPiece implements StagePiece {
       const top = Math.min(...stage.platforms.filter((p) => p.type === 'solid' && !p.bed && row.stump >= p.x && row.stump <= p.x + p.width && p.y < w.y && p.y > w.y - 160).map((p) => p.y));
       this.sitters.push({ row, water: w, top, clock: NaN, phase: 'quiet', u: 0, done: false, short: false });
     }
-    for (const row of stage.naps ?? []) this.naps.push({ row, y: water.find((w) => w.kind === 'clear' && row.x > w.x0 && row.x < w.x1)!.y });
+    for (const row of stage.naps ?? []) {
+      const at = row.petal && noseOf(row), petal = at ? stage.collectibles.find((c) => c.type === 'flower' && c.held && Math.abs(c.x - at.x) < 1 && Math.abs(c.y - at.y) < 1) : undefined;
+      this.naps.push({ row, y: row.floor ?? water.find((w) => w.kind === 'clear' && row.x > w.x0 && row.x < w.x1)!.y, ...(petal ? { petal } : {}), off: petal && !petal.collected ? -1 : 99, stir: 0 });
+    }
     warmBaskets();
     warmDot();
     if (this.rows.some((r) => r.row.queue) || this.sitters.length) warmRings(['spear']);
@@ -193,6 +198,7 @@ export class BasketPiece implements StagePiece {
     for (const b of this.baskets) b.fishT += dt;
     if (this.showT > 0) { this.showT -= dt; if (this.showAt) this.hold(host, this.showAt); }
     for (const q of this.sitters) this.stepSitter(q, dt, host);
+    for (const q of this.naps) if (q.petal) this.stepPetal(q, dt, host);
     if (this.caught) { this.stepCaught(dt, host); return; }
     if (this.worn) {
       this.wornT += dt;
@@ -203,12 +209,34 @@ export class BasketPiece implements StagePiece {
       else if (p.grounded) { this.worn.x = p.x; this.worn.y = p.y; }
     } else this.stepIn(host);
     for (const r of this.rows) if (r.raft) this.stepRaft(r, dt, host);
+    // (he sits where a long run starts: the picture opens until the next safe place is in it)
+    if (this.worn && p.grounded) for (const r of this.rows) for (const { from, to } of r.done ? [] : r.dashes ?? []) if (p.x > from.x - DASH.near && p.x < from.x + 12 && Math.abs(p.y - from.y) < BASKET.bump) host.frame({ x0: p.x - BASKET.half, x1: to.x + BASKET.half, y0: Math.min(p.y, to.y) - 130, y1: Math.max(p.y, to.y) + 24, wide: DASH.wide });
     this.moved = !p.grounded || Math.abs(p.vx) > STILL || (this.strains && !!this.worn) ? this.moved + dt : 0;
     if (this.still !== null && (Math.abs(p.x - this.still) > MOVED || p.vy < -60)) this.still = null;
     if (this.still === null) for (const r of this.rows) if (!r.row.sweep) this.stepRow(r, dt, host);
     for (const r of this.rows) if (r.row.sweep) { this.stepSweep(r, dt, host); if (this.caught) return; }
     for (const { row: { blind, x0 } } of this.rows) if (blind !== undefined && (blind === true ? p.x > x0 - COMES : typeof blind === 'number' ? p.x > blind : !!host.had?.(blind))) this.blind = true;
     this.speaks();
+  }
+
+  /** the petal on a sleeper's nose: up and down with his breath; it flutters while somebody stands by him; a hop there has it off, and it flies to him who hopped */
+  private stepPetal(q: BasketPiece['naps'][number], dt: number, host: PieceHost) {
+    const c = q.petal!, p = host.player, n = noseOf(q.row), near = Math.abs(p.x - n.x) < NAP.reach && p.y > q.y - 260 && p.y < q.y + 6;
+    if (c.collected && q.off < 0) { q.off = 99; return; } // (picked up before: he comes back to a flag past it)
+    if (q.off >= 0) q.off += dt;
+    if (c.collected || !c.held) return;
+    if (q.off < 0) {
+      q.stir += ((near ? 1 : 0) - q.stir) * Math.min(1, dt * 6);
+      c.x = n.x + 2.4 * q.stir * Math.sin(host.t * 17); c.y = n.y - NAP.lift * breathUp(host.t + q.row.x * 0.013) - 5 * q.stir * (0.5 + 0.5 * Math.sin(host.t * 11));
+      if (!near || p.grounded || p.swim || p.climbing || p.y > q.y - NAP.over) return;
+      q.off = 0; host.moment?.(NAP_PETAL);
+      return;
+    }
+    // (up off his nose on the air of the hop, then to him, faster and faster: never away from him)
+    const tx = p.x - c.x, ty = p.y - 30 - c.y, d = Math.hypot(tx, ty), v = q.off < 0.16 ? 0 : 260 + 1500 * (q.off - 0.16);
+    if (v === 0) { c.y -= 190 * dt; return; }
+    if (d < 24 + v * dt) { c.x = p.x; c.y = p.y - 24; delete c.held; return; }
+    c.x += (tx / d) * v * dt; c.y += (ty / d) * v * dt;
   }
 
   /** the face of the otter who speaks (`story: 'Otter'`, speaker.ts): whose ears are up; his look over it is still he, till the next one's turn; the one on the
@@ -559,7 +587,7 @@ export class BasketPiece implements StagePiece {
       for (const r of this.rows) if (r.row.x1 > x0 && r.row.x0 < x1) this.drawRow(ctx, r, host, on);
       for (const b of this.baskets) if (b !== this.worn && !b.gone && on(b.x) && !(this.caught?.was === b)) this.drawOpen(ctx, b);
       for (const q of this.sitters) if (on(q.row.from) || on(q.row.stump)) this.drawSitter(ctx, q);
-      for (const n of this.naps) if (on(n.row.x)) putNapper(ctx, n.row.x, n.y, n.row.face ?? -1, host.t + n.row.x * 0.013, NAP.breath);
+      for (const n of this.naps) if (on(n.row.x)) if (n.row.floor !== undefined) { const part = (q: readonly [number, number]) => { const u = (n.off - q[0]) / q[1]; return u > 0 && u < 1 ? u : -1; }, t = host.t + n.row.x * 0.013, f = n.row.face ?? -1; putSleeper(ctx, n.row.x, n.y, f, t, NAP.breath, breathUp(t), part(NAP.eye), Math.max(-1, Math.min(1, (this.px - n.row.x - f * 45) / 70)), part(NAP.rub)); } else putNapper(ctx, n.row.x, n.y, n.row.face ?? -1, host.t + n.row.x * 0.013, NAP.breath);
       return;
     }
     for (const r of this.rows) {
@@ -620,7 +648,7 @@ export class BasketPiece implements StagePiece {
         put(ctx, 'start', 0, o.x + away * 3, y - hop - 104, 1, 1, 1 - r.u);
       } else if (mine && r.phase === 'look') {
         this.drawBeam(ctx, o.x + r.side * 40, y - 68, r.side, r.mild ? 0.35 : Math.min(1, r.s * 8), r.raft ? Math.max(0.12, Math.min(1, Math.abs(this.px - o.x) / 110)) : 1);
-        put(ctx, 'ears', 0, o.x + r.side * 33, y - 66, 0.88);
+        put(ctx, 'ears', 0, o.x + r.side * 38, y - 66, 0.88);
         putOtter(ctx, 'look', o.x, y, away, 1, out);
       } else if (asleep) {
         putOtter(ctx, 'sleep', o.x, y, away, 1 + 0.03 * Math.sin(t * 2.2));

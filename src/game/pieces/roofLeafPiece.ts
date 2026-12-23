@@ -9,7 +9,7 @@ import type { VeilLight } from '../lightField.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import type { Vine } from '../types.ts';
 import { MANGROVE_DARK } from '../mangroveDark.ts';
-import { drawCanopy, drawDeep, drawEarth, drawMoss, drawNoon, drawRoof, drawRoofVine, drawShade, drawStays, drawTail, drawTie, drawWarmth, stampLean, stampRoof, stampWho, warmRoof } from '../roofLeafArt.ts';
+import { drawCanopy, drawDeep, drawEarth, drawNoon, drawRoof, drawRoofVine, drawShade, drawStays, drawTail, drawTie, drawWarmth, stampLean, stampRoof, stampWho, warmRoof } from '../roofLeafArt.ts';
 import { goesAt, HAUL_ROOM, holds, holdsFor, jerk, leafBack, leafLight, leafNew, leafStep, PULL, pullAt, ROOF, ROOF_MOMENTS, sunk, tug, type InDark, type LeafNow, type RoofLeaf, type Who } from '../roofLeaf.ts';
 import { LIGHT } from '../waterLight.ts';
 import { BELL_RANG } from '../lunchBell.ts';
@@ -277,8 +277,6 @@ export class RoofLeafPiece implements StagePiece {
       if (this.warm > 0.01) this.leaves.forEach((r, i) => { const w = this.pools[i]; if (r.kind === 'shut' && w && seen((w.x0 + w.x1) / 2, (w.x1 - w.x0) / 2, w.y, w.bed)) drawDeep(ctx, w.x0, w.x1, w.y + 2, w.bed, this.warm); });
       return;
     }
-    // (over the dark: the moss on each root; less of it where light falls, none at noon)
-    for (const q of this.roots) if (seen((q.x0 + q.x1) / 2, (q.x1 - q.x0) / 2 + 10, q.y - 30, q.y + 20)) drawMoss(ctx, q.x0 - v.x, q.x1 - v.x, q.y - v.y, (this.isLit((q.x0 + q.x1) / 2, host) ? 0.35 : 0.8) * (1 - this.warm));
     // (over the dark: their eyes, slow and sleepy, never a scare; and Flicker's own glow)
     this.sits.forEach((q, i) => {
       if (this.lit[i] >= 1 || !seen(q.x, 40, q.y - 120, q.y)) return;
