@@ -50,8 +50,8 @@ const pages = await Promise.all(who.map(async (w) => {
   if (name === 'herd') {
     await p.evaluate(PILOT);
     info.frames = await p.evaluate(() => {
-      const e = window.__engine(), sc = [{ at: { herd: 1 }, pilot: true }, { at: { herd: 2 }, pilot: true }], w = e.pieces.find((q) => q.kind === 'neighbours'); let k = -1;
-      const next = () => { k = (k + 1) % 2; window.__set(sc[k].at); };
+      const e = window.__engine(), sc = [1, 2, 3].map((herd) => ({ at: { herd }, pilot: true })), w = e.pieces.find((q) => q.kind === 'neighbours'); let k = -1;
+      const next = () => { k = (k + 1) % 3; window.__set(sc[k].at); };
       next(); window.__rides = 0;
       window.__pair = (from, n) => { if (e.quality !== 0) { e.quality = 0; e.resizeCanvas(); } window.__T = []; window.__run(n, sc[k]); const h = w.herds[k + 1]; if ((h.over && h.overT > 1) || window.__t > 45) { window.__rides += h.over ? 1 : 0; next(); } return window.__T; };
       return 1500;

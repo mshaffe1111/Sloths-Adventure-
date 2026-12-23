@@ -38,8 +38,9 @@ const SCENES = [
   { toy: '6-3', name: 'b-look', at: { x: 'look' }, s: 3, shots: [1.6] },
   { toy: '6-3', name: '5e-pier', at: { row: 19, dx: 0 }, s: 2, shots: [0.8] },
   { toy: '6-3', name: '5f-piers', at: { row: 24, dx: 0 }, s: 2, shots: [0.8] },
-  { toy: '6-3', name: 'c-herd', at: { herd: 1 }, s: 34, pilot: true, shots: ['bank', 'first', 'waits', 'hang', 'pass', 'wait', 'dropped', 'tired', 'calf', 'otter-rings', 'otter', 'last', 'over'] },
-  { toy: '6-3', name: 'd1-third', at: { herd: 2 }, s: 40, pilot: true, shots: ['bank', 'first', 'waits', 'tired', 'calf', 'otter-rings', 'otter', 'last', 'in', 'breath', 'over', 'yawns', 'late'] },
+  { toy: '6-3', name: 'c-herd', at: { herd: 1 }, s: 34, pilot: true, shots: ['bank', 'first', 'hang', 'pass', 'wait', 'dropped', 'waits', 'last', 'over'] },
+  { toy: '6-3', name: 'd1-second', at: { herd: 2 }, s: 30, pilot: true, shots: ['bank', 'tired', 'calf', 'otter-rings', 'otter', 'last', 'over'] },
+  { toy: '6-3', name: 'd2-third', at: { herd: 3 }, s: 40, pilot: true, shots: ['bank', 'waits', 'tired', 'calf', 'otter-rings', 'otter', 'last', 'in', 'breath', 'over', 'yawns', 'late'] },
 ];
 const up = async () => { try { return (await fetch(`http://127.0.0.1:${port}/`)).ok; } catch { return false; } };
 let vite = null;
@@ -93,7 +94,7 @@ await Promise.all([{ id: 'upright', viewport: { width: 390, height: 844 } }, { i
         if (sc.hopAt && window.__t > sc.hopAt && window.__t < sc.hopAt + 0.06) pad = { flick: true, right: true };
         else if (sc.hopAt && window.__t > sc.hopAt && !p.grounded) pad = { right: p.x < w.rows[sc.at.row].head.x + 34 };
         if (sc.pilot) {
-          const h = w.herds[sc.at.herd], q = h.now(), l = h.lines[h.line].b, rs = e.pieces.find((z) => z.kind === 'rings')?.now ?? [], ot = rs[sc.at.herd - 1], own = h.h.row.lines[h.line].backs, tired = (k) => !!own[k]?.tired;
+          const h = w.herds[sc.at.herd], q = h.now(), l = h.lines[h.line].b, rs = e.pieces.find((z) => z.kind === 'rings')?.now ?? [], ot = rs[sc.at.herd - 2], own = h.h.row.lines[h.line].backs, tired = (k) => !!own[k]?.tired;
           if (h.over) pad = {};
           else if (h.air >= 0 && !p.grounded) pad = { hold: true, right: p.y < h.h.y - 215 && p.x < h.h.plan.x1 + 40, left: p.x > h.h.plan.x1 + 90 };
           else if (p.hanging) pad = h.passing && l[0].phase === 'up' && Math.abs(l[0].x - p.x) < 40 && Math.abs(l[0].v) < 12 && (window.__w += 1 / 30) > 1 ? { down: true } : {};
@@ -116,9 +117,9 @@ await Promise.all([{ id: 'upright', viewport: { width: 390, height: 844 } }, { i
       }
       e.render();
       const h = w.herds[sc.at.herd ?? 1] ?? null, l = h?.lines[h.line].b;
-      const ro = e.pieces.find((z) => z.kind === 'rings')?.now[(sc.at.herd ?? 1) - 1]?.phase, own = h?.h.row.lines[h.line]?.backs ?? [], third = sc.at.herd === 2;
+      const ro = e.pieces.find((z) => z.kind === 'rings')?.now[(sc.at.herd ?? 1) - 2]?.phase, own = h?.h.row.lines[h.line]?.backs ?? [], third = sc.at.herd >= 2;
       const now = !h ? null : h.over ? (h.overT < 1 ? 'over' : h.bye.filter((b) => b.yawn >= 0 && b.yawn < 2).length >= 2 ? 'yawns' : h.bye.length && h.bye[h.bye.length - 1].yawn > 0.6 && h.bye[h.bye.length - 1].yawn < 1.5 ? 'late' : null) : h.passing ? (l[0].v < 12 && l[0].phase === 'up' ? 'wait' : l.slice(1).some((b) => Math.abs(b.x - p.x) < 40) ? 'pass' : 'hang') : !h.started ? 'bank' : h.air > 2.9 && !p.grounded ? 'breath' : !p.grounded ? null
-        : h.air >= 1.7 ? 'in' : h.cur === l.length - 1 ? 'last' : h.cur === l.length - 2 && (third || h.line === 1) ? (ro === 'hang' ? 'otter' : ro === 'rings' ? 'otter-rings' : null)
+        : h.air >= 1.7 ? 'in' : h.cur === l.length - 1 ? 'last' : h.cur === l.length - 2 && third ? (ro === 'hang' ? 'otter' : ro === 'rings' ? 'otter-rings' : null)
         : own[h.cur + 1]?.tired ? 'tired' : own[h.cur]?.tired ? 'calf' : own[h.cur + 1]?.late && l[h.cur + 1].phase !== 'up' ? 'waits' : h.line === 1 && h.cur === 0 ? 'dropped' : h.line === 0 && h.cur === 0 ? 'first' : null;
       return { t: +window.__t.toFixed(2), now, x: Math.round(p.x), y: Math.round(p.y), vy: Math.round(p.vy), g: p.grounded, hang: !!p.hanging, line: h?.line, cur: h?.cur, by: h ? Math.round(h.by - h.s) : 0, air: h?.air, l0: l?.map((b) => `${Math.round(b.x)}${b.phase[0]}`).join(' ') };
     };
