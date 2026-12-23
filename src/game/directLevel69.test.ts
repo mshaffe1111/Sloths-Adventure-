@@ -1,7 +1,7 @@
 /**
  * 6-9 "Everybody Was There" (direct/level69.ts): the level as laid. The lead's words verbatim, each in one place; the beats in the plan's order;
  * NO LEAF IS SKIPPED: every leaf in his way has water behind it he cannot swim round it by; no two leaves in a row show the same kind of thing and one shows
- * nobody; the crux's four moves, a flag between; all but one; Easy never harder; the game's own checks; and a first-timer's play from the start to the
+ * nobody; the crux's five moves, flags between; all but one; Easy never harder; the game's own checks; and a first-timer's play from the start to the
  * shrine on both settings (its plant: one who does not know the leaf gets no further than the first water in the crux).
  */
 import './headlessDom.ts';
@@ -70,10 +70,10 @@ test("the twelve beats, in the plan's order, end to end with no hole", () => {
 
 /** the leaves he must hang on, in his order */
 const ids = (s: Setting) => all(s, 'roofLeaves').map((r) => r.id);
-test('fifteen leaves to hang on, then one that never opens: the first over solid ground, the first heavy one from a bank too; one sticks', () => {
+test('sixteen leaves to hang on, then one that never opens: the first over solid ground, the first heavy one from a bank too; one sticks', () => {
   for (const s of SETTINGS) {
     const r = all(s, 'roofLeaves'), dry = (x: number) => all(s, 'floors').some((f) => f.y < SEA && x > f.x0 + 20 && x < f.x1 - 20);
-    assert.deepEqual(ids(s), ['first', 'light1', 'nobody', 'light3', 'high', 'far', 'heavy', 'backs', 'bright', 'tree', 'swim', 'run', 'still', 'fly', 'last', 'great', 'reaver']);
+    assert.deepEqual(ids(s), ['first', 'light1', 'nobody', 'light3', 'high', 'far', 'heavy', 'backs', 'bright', 'tree', 'swim', 'run', 'still', 'part', 'fly', 'last', 'great', 'reaver']);
     assert.deepEqual(r.filter((q) => q.kind === 'stuck').map((q) => q.id), ['great']);
     assert.deepEqual(r.filter((q) => q.kind === 'shut').map((q) => q.id), ['reaver']);
     assert.ok(dry(r[0].vine.x) && r[0].kind === 'light');
@@ -91,6 +91,14 @@ test('NOBODY SWIMS PAST A LEAF: after a heavy leaf he swims under, the next vine
   }
 });
 
+test("'There it is.' waits until the jackfruit has come down in front of him, and nothing else is said of it", () => {
+  for (const s of SETTINGS) {
+    const j = all(s, 'jackfruit'), q = all(s, 'says').find((r) => r.text === WORDS.fruit)!;
+    assert.deepEqual(j.map((r) => r.way), ['down']);
+    assert.ok(q.on === 'jackfruit:down' && j[0].x > MARKS_69[s].vines.great, s);
+  }
+});
+
 test('each light shows another: no two in a row the same kind of thing, and one shows nobody, only his own shadow on the water', () => {
   for (const s of SETTINGS) {
     const seen = all(s, 'roofLeaves').filter((r) => r.kind !== 'shut' && r.kind !== 'stuck').map((r) => {
@@ -103,25 +111,29 @@ test('each light shows another: no two in a row the same kind of thing, and one 
   }
 });
 
-test('the crux: four heavy leaves, swim, run across, hang still, fly; four backs, the light on the first only; the V under the tree and nowhere else', () => {
+test('the crux: five heavy leaves, swim, run across, hang still, keep beside the little light, fly; four backs, the light on the first only; the V under the tree and nowhere else', () => {
   for (const s of SETTINGS) {
     const C = L(s).beats.find((b) => b.name === '8 the crux')!, r = C.roofLeaves!;
-    assert.deepEqual(r.map((q) => [q.id, q.kind]), [['swim', 'heavy'], ['run', 'heavy'], ['still', 'heavy'], ['fly', 'heavy'], ['last', 'light']]);
+    assert.deepEqual(r.map((q) => [q.id, q.kind]), [['swim', 'heavy'], ['run', 'heavy'], ['still', 'heavy'], ['part', 'heavy'], ['fly', 'heavy'], ['last', 'light']]);
     const backs = C.neighbours!, run = r[1];
     assert.deepEqual(backs.map((q) => q.who), ['turtle', 'turtle', 'manatee', 'calf']);
     assert.deepEqual(backs.map((q) => Math.abs(q.x - run.light.x) < run.light.r), [true, false, false, false], `${s}: whose back is lit`);
     for (const q of backs) assert.ok(q.hold! >= 2.2, 'the lead: never under 2.2 s');
+    // (the little light: one pod that floats, over gray too wide to swim in the dark, and no other light on that water)
+    const pods = all(s, 'water').filter((w) => w.lights?.some((l) => l.id === 'pod'));
+    assert.deepEqual(pods.map((w) => [w.lights!.length, w.x1 - w.x0 >= 700, w.lights![0].to! > w.lights![0].x]), [[1, true, true]]);
+    assert.deepEqual(L(s).beats.filter((b) => b.fireflies?.lanterns?.length).map((b) => [b.name, b.fireflies!.lanterns!.map((l) => l.light)]), [['8 the crux', ['pod']]]);
     assert.deepEqual(L(s).beats.filter((b) => b.theV?.length).map((b) => b.name), ['8 the crux']);
     assert.ok(all(s, 'theV').every((q) => q.x0 <= r[2].light.x && q.x1 >= r[2].light.x));
   }
 });
 
-test('flags never more than 2300 px apart, one just before the crux and two inside it; 90 to 130 petals', () => {
+test('flags never more than 2300 px apart, one just before the crux and three inside it; 90 to 130 petals', () => {
   for (const s of SETTINGS) {
     const f = [L(s).spawn.x, ...all(s, 'flags').map((q) => q.x), L(s).exit.x], c = MARKS_69[s].crux;
     f.slice(1).forEach((x, i) => assert.ok(x - f[i] <= 2300, `${s}: ${x - f[i]} px from ${f[i]} to ${x}`));
     assert.ok(c.x0 - c.flag <= 100);
-    assert.equal(f.filter((x) => x > c.x0 && x < c.x1).length, 2);
+    assert.equal(f.filter((x) => x > c.x0 && x < c.x1).length, 3);
     const n = all(s, 'petals').reduce((k, q) => k + ((q as { n?: number }).n ?? 1), 0) + all(s, 'water').reduce((k, w) => k + (w.petals?.length ?? 0), 0);
     assert.ok(n >= 90 && n <= 130, `${s}: ${n} petals`);
   }
