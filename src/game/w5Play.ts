@@ -23,6 +23,7 @@ import { WALL_H } from './physics.ts';
 import { W5Moon } from './w5Moon.ts';
 import { drawMoonBack, drawMoonFront, putWarm, warmMoonArt } from './w5MoonLook.ts';
 import { W5Rooms, type MissWhy, type RoomBox, type RoomPiece } from './w5Rooms.ts';
+import { setSilkCeiling } from './hungSilk.ts';
 import { drawCrowd, drawHolds, drawRoomsBack, drawRoomsFront } from './w5RoomsLook.ts';
 // ── /ENG-W5H ──
 import { carvingsForPokey } from './meecaCarved.ts';
@@ -155,7 +156,7 @@ const said = (key: string) => `tip:${key}`;
 /** what a cake or the tray did to him stays up this long (s): the engine's 0.8 s pop-up was gone before it was read */
 export const W5_POP_LIFE = 1.6;
 type W5Box = { x0: number; y0: number; x1: number; y1: number };
-/** a table's card is held out to him within this of its floor (px up or down: a jump beside it keeps it up) */
+/** a table's card is held out to him on its floor, and up to this far over it (px: a jump beside it keeps it up); never while he is under it */
 const CARD_LEVEL = 240;
 /** the table card is drawn at least as large on the screen as at this zoom (upright at 320 x 782, where it reads), up to this scale */
 export const CARD_READ_ZOOM = 0.87;
@@ -336,7 +337,14 @@ export class W5Play {
     // ── ENG-W5H ──
     this.moon = w5.moons?.length ? new W5Moon(w5.moons, platforms) : null;
     this.rooms = w5.rooms ? new W5Rooms(w5.rooms, platforms) : null;
+    const rooms = this.rooms?.row.rooms, hold = rooms ? platforms.filter((q) => q.type === 'solid' && !q.broken && !q.soft && !q.pad && q.width > 60) : [];
+    setSilkCeiling(rooms ? (x, y) => {
+      const over = Math.max(-Infinity, ...hold.filter((q) => x > q.x && x < q.x + q.width && q.y + q.height < y - 40).map((q) => q.y + q.height));
+      const room = rooms.find((r) => x > r.x0 && x < r.x1 && y > r.top - 20 && y < r.bottom + 20)?.top ?? y - 420;
+      return over > room ? { top: over - 6, loose: false } : { top: room, loose: true };
+    } : null);
     if (this.moon) {
+      this.moon.stacked = !!rooms;
       this.roomPieces.push(this.moon);
       warmMoonArt(w5.moons!.some((q) => q.dark));
     }
@@ -1174,7 +1182,7 @@ export class W5Play {
     if (p) {
       for (const tb of [...(w5.tables ?? []), ...(this.chairs?.cards(p) ?? [])]) { // (ENG-W5C: and a card a chair holds out)
         // (only on its own floor: 5-9's last table held its card out over the room two floors under it, and hid that room's way out)
-        if (Math.abs(p.y + p.height - tb.y) > CARD_LEVEL) continue;
+        if (p.y + p.height > tb.y + 40 || p.y + p.height < tb.y - CARD_LEVEL) continue;
         const d = Math.abs(p.x - tb.x);
         // (as large on the screen as upright at 320 x 782 shows it, where it reads: sideways and short the view is zoomed out, and at
         // 782 x 288 its words were too small to read; QA 5-1, 2026-10-26)
