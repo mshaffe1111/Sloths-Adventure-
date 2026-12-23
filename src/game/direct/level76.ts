@@ -1,9 +1,9 @@
 /**
  * 7-6 "FALLING FLOORS" IN GRAY (DIRECT-58; Matt's pick: Dig Dug). He digs in a carving, steps out, and the hall falls where he dug. The plan: DIRECT-52's
- * (reference/qa-reports/DIRECT-76/PLAN.md on t-direct-52), as the lead ruled it on 12-23. Not in World 7's list yet: `window.__play('7-95')` or `?fixture=level76`, DEV only.
+ * (reference/qa-reports/DIRECT-76/PLAN.md on t-direct-52), as the lead ruled it on 12-23. Not in World 7's list yet: `window.__play('7-56')` or `?fixture=level76`, DEV only.
  *
  *   1 an empty hall: nothing gives, nothing answers, nobody     2 FLAG, the first dig, HALL 1: down, by hand
- *   3 the second dig, HALL 2: through his own floors            4 everything at once (three tiles; its roofs come with ENG-W6LIGHTS's cracked kind)
+ *   3 the second dig, HALL 2: through his own floors            4 everything at once: tiles under a low roof, then the roof he knocks on
  *   5 the rest: three tiles across the light, no cost. FLAG      6 the deep dig, HALL 3: save, then up
  *   7 THE LAST FLOOR: the finger, four tiles, the flat palm (tuned alone in palmHarness.ts)
  *
@@ -12,9 +12,10 @@
 import type { Beat, DirectLayout, Floor, Setting } from './lay.ts';
 import { digHallLayout } from './digHarness.ts';
 import { PALM, PALM_ROW, palmRoom } from './palmHarness.ts';
+import { CEIL } from '../ceilingStone.ts';
 import { BAY, topOf, type DugHall } from '../dugHall.ts';
 
-export const LEVEL_76 = '7-95';
+export const LEVEL_76 = '7-56';
 export const WORDS_76 = { name: 'Falling Floors', description: 'Dig your way down. The floors are old.' } as const;
 const S76 = {
   top: 1000, spawn: 160,
@@ -22,21 +23,24 @@ const S76 = {
   hall: 1000,
   /** the rock over each way out, and the road from there to the next hall's sill */
   over: 200, road: [640, 420, 420],
-  /** 4: ground, three tiles over a real drop, ground */
-  once: { a: 260, tile: 110, n: 3, b: 420 },
+  /**
+   * 4: ground `a`; a wall over a doorway, so nobody goes over the top; a real drop under a low roof (`room` px): three tiles with gaps, no room for a high hop. Then ground and THE ROOF HE KNOCKS ON,
+   * three stones, the first two cracked, a petal on the first; the way on is over it (`up`), `b` along and down again
+   */
+  once: { a: 260, gap: 84, tile: 92, n: 3, room: 141, land: 120, stones: 'ccp', up: 135, b: 260, after: 200 },
   /** 5: the shaft of light: three tiles a row over the floor, and the step up to them */
   rest: { a: 200, step: 90, tile: 100, n: 3, up: 140, b: 260 },
 } as const;
 const HALL_WIDE = 9 * BAY.w;
 
 /** where things stand, for the tests, the stills and the practice hands */
-export interface Marks76 { beats: Array<{ name: string; x0: number; y: number }>; halls: Array<{ x0: number; y: number; out: number }>; palm: { a: number; b: number; end: number; F: number }; width: number }
+export interface Marks76 { beats: Array<{ name: string; x0: number; y: number }>; halls: Array<{ x0: number; y: number; out: number }>; once: { a: number; c: number; k0: number; k1: number }; palm: { a: number; b: number; end: number; F: number }; width: number }
 export const MARKS_76 = {} as Record<Setting, Marks76>;
 
 const rock = (x0: number, x1: number, y: number, thin?: number): Floor => ({ x0, x1, y, style: 'moss_stone', ...(thin === undefined ? {} : { thin }) });
 
 export function level76Layout(s: Setting): DirectLayout {
-  const T = S76, beats: Beat[] = [], marks: Marks76 = { beats: [], halls: [], palm: { a: 0, b: 0, end: 0, F: 0 }, width: 0 };
+  const T = S76, beats: Beat[] = [], marks: Marks76 = { beats: [], halls: [], once: { a: 0, c: 0, k0: 0, k1: 0 }, palm: { a: 0, b: 0, end: 0, F: 0 }, width: 0 };
   /** the drops off the world's foot, by their two sides: what falls there lies where nobody comes */
   const drops: Array<[number, number]> = [];
   let x = 0, y: number = T.top, foot = 0;
@@ -57,11 +61,14 @@ export function level76Layout(s: Setting): DirectLayout {
   dig('2 the first dig, hall 1, down', 'dig-short', 0);
   dig('3 the second dig, hall 2, through', 'dig-second', 1);
 
-  { const O = T.once, a = x + O.a, b = a + O.n * O.tile, end = b + O.b; drops.push([a, b]);
+  { const O = T.once, a = x + O.a, c = a + O.gap + O.n * (O.tile + O.gap), k0 = c + O.land, k1 = k0 + O.stones.length * CEIL.w, end = k1 + O.b + O.after; drops.push([a, c]);
     beat('4 everything at once', end, {
-      floors: [rock(x, a, y), rock(b, end, y)],
-      cracks: Array.from({ length: O.n }, (_, k) => ({ x0: a + k * O.tile + 2, x1: a + (k + 1) * O.tile - 2, y, lands: NaN })),
-    }); }
+      floors: [rock(x, a, y), rock(c, end, y), rock(k1, k1 + O.b, y - O.up, O.up)],
+      beams: [{ x0: a - 26, x1: a, y: y - 760, thick: 760 - O.room }, { x0: a, x1: k0, y: y - O.room - 24, thick: 24 }],
+      cracks: Array.from({ length: O.n }, (_, k) => ({ x0: a + O.gap + k * (O.tile + O.gap), x1: a + (k + 1) * (O.gap + O.tile), y, lands: NaN })),
+      ceilings: [{ x: k0, y: y - O.up, stones: O.stones, petals: [0] }],
+    });
+    marks.once = { a, c, k0, k1 }; }
 
   { const R = T.rest, a = x + R.a, t = a + R.step, b = t + R.n * R.tile, end = b + R.b, up = y - R.up;
     beat('5 the rest, in the light', end, {

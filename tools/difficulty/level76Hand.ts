@@ -8,20 +8,23 @@ import { pathToFileURL } from 'node:url';
 import type { Pad } from '../../src/game/realPlay.ts';
 import { chairToy } from '../../src/game/direct/chairsToy.ts';
 import { LEVEL_76, level76Layout, MARKS_76 } from '../../src/game/direct/level76.ts';
+import { CEIL } from '../../src/game/ceilingStone.ts';
 import { PALM } from '../../src/game/direct/palmHarness.ts';
 import type { Setting } from '../../src/game/direct/lay.ts';
 import type { CrackPiece } from '../../src/game/pieces/crackPiece.ts';
-import { dugCols, leftOf } from '../../src/game/dugHall.ts';
-import type { DugHallPiece } from '../../src/game/pieces/dugHallPiece.ts';
 import { pictureHand } from './pictureHand.ts';
 import type { Who } from './hand.ts';
 
-export interface Whole76 { out: boolean; s: number; real: number; lost: number; beats: Array<{ name: string; s: number; real: number }>; at: string; petals: number }
-export function play76(set: Setting, who: Who, seed: number, cap = 300): Whole76 {
+export interface Whole76 { out: boolean; s: number; real: number; lost: number; beats: Array<{ name: string; s: number; real: number }>; at: string; petals: number; /** where he was, every fifth of a second (asked for by `from`) */ trace?: string[] }
+export function play76(set: Setting, who: Who, seed: number, cap = 300, /** begin at this beat (from 0) instead of the start */ from?: number): Whole76 {
   const r = chairToy(LEVEL_76, level76Layout, set), hand = pictureHand(r, who, seed, { through: true }), e = r.e as unknown as { pieces: Array<{ kind: string }>; exitOn: boolean; isGameOver: boolean; standingOnId: number; statHeartsLost: number }, M = MARKS_76[set], d = PALM[set], P = M.palm;
-  const tiles = (e.pieces.find((q) => q.kind === 'crack') as unknown as CrackPiece).rows.map((c) => c.tile), third = (e.pieces.filter((q) => q.kind === 'dugHall') as unknown as DugHallPiece[])[2].hall, past = leftOf(third, dugCols(third)) + 210;
+  const tiles = (e.pieces.find((q) => q.kind === 'crack') as unknown as CrackPiece).rows.map((c) => c.tile);
   const beats: Whole76['beats'] = [];
-  let hold = 0, since = 0, tile = -1, stuck = 0, lx = 0, f = 0;
+  const O = M.once, ceil = e.pieces.find((q) => q.kind === 'ceiling') as unknown as { rows: Array<{ stones: Array<{ phase: string }> }> }, solid = r.platforms.filter((q) => Math.abs(q.y - M.beats[3].y) < 1);
+  const trace: string[] = [];
+  if (from !== undefined) r.stand(M.beats[from].x0 + 60, M.beats[from].y);
+  const edge = (x: number) => { const on = solid.find((q) => !q.broken && x >= q.x && x <= q.x + q.width); return on ? on.x + on.width - x : 999; };
+  let up = -99, hold = 0, since = 0, tile = -1, stuck = 0, lx = 0, f = 0;
   for (; f < cap * 30 && !e.exitOn && !e.isGameOver; f++) {
     const p = r.p;
     let pad: Pad | null = hand.pad();
@@ -35,17 +38,24 @@ export function play76(set: Setting, who: Who, seed: number, cap = 300): Whole76
         else if (!p.grounded && p.x < P.a + 60 && p.y < P.F) pad = { right: p.x < P.a + 40 };
         else if (!p.grounded && p.x > P.b) pad = { jump: true, right: p.x < P.end - 24 };
       }
+      // (over the tiles: a hop at each edge, let go of early, for the roof is low; under the cracked stone: up at it, aside while it comes down, on to it and up through the hole)
+      if (p.x > O.a - 60 && p.x < O.c && p.grounded && edge(p.x) < 26) hold = 5, pad.press = true;
+      else if (p.x > O.k0 + 20 && p.x < O.k1 && p.y > M.beats[3].y - 100) {
+        const c = O.k0 + CEIL.w / 2, st = ceil.rows[0].stones[0];
+        if (st.phase === 'shut') pad = p.grounded && Math.abs(p.x - c) < 14 ? { press: true, jump: true } : p.grounded ? { right: p.x < c - 10, left: p.x > c + 10 } : { jump: true };
+        else if (st.phase === 'breath') pad = p.x > c - CEIL.w ? { left: p.x > c - CEIL.w + 8 } : {};
+        else { pad = { right: p.x < c + 2, left: false }; if (p.grounded && Math.abs(p.x - c) < 24) up = f; if (f - up < 22) pad = { press: f === up || f === up + 11, jump: true, right: f - up > 10 }; }
+      }
       stuck = Math.abs(p.x - lx) < 1 ? stuck + 1 : 0; lx = p.x;
       if (stuck > 6 && p.grounded && p.x < P.a - 900) { pad.press = true; hold = 9; stuck = 0; }
       if (hold-- > 0) pad.jump = true;
     }
-    // (the hall's own hold goes on past its end, over nothing: ENG-W7DIG has it; till then he lets go)
-    if ((p as unknown as { hanging: boolean }).hanging && p.x > past) pad = f % 12 < 6 ? {} : { down: true };
     r.frame(pad);
+    if (from !== undefined && f % 6 === 0) trace.push(`${(f / 30).toFixed(1)} x ${(p.x - M.beats[from].x0).toFixed(0)} up ${(M.beats[from].y - p.y).toFixed(0)} hp ${p.hp} on ${e.standingOnId} ${JSON.stringify(pad)}`);
     const at = M.beats.findLastIndex((q) => r.p.x >= q.x0 - 95);
     if (at >= beats.length) beats.push({ name: M.beats[at].name, s: r.t, real: f / 30 });
   }
-  return { out: e.exitOn, s: r.t, real: f / 30, lost: e.statHeartsLost, beats, at: `${r.p.x.toFixed(0)}, ${r.p.y.toFixed(0)}`, petals: (r.e as unknown as { currentStage: { collectibles: Array<{ type: string; collected: boolean }> } }).currentStage.collectibles.filter((q) => q.type === 'flower' && q.collected).length };
+  return { out: e.exitOn, s: r.t, real: f / 30, lost: e.statHeartsLost, beats, at: `${r.p.x.toFixed(0)}, ${r.p.y.toFixed(0)}`, petals: (r.e as unknown as { currentStage: { collectibles: Array<{ type: string; collected: boolean }> } }).currentStage.collectibles.filter((q) => q.type === 'flower' && q.collected).length, ...(from === undefined ? {} : { trace }) };
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
