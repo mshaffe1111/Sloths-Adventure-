@@ -1,0 +1,28 @@
+6-8 at 1cd10dd0f59d2fe380b8368b4efc42d24f9f0de6 (the two first holds cured), Normal, layout 1, written 5:07 PM ET. What changed since 81b141e2d only; the rest is in 6-8-81b141e2d.txt.
+WHOLE, one who knows it: 0.5 / 2.3 / 3.7 as before (sure / ordinary / child; hearts 0.1 / 0.3 / 0.9).
+THE TWO FIRST HOLDS: 0 of 1,200 goes fall past now (it was 1,200 of 1,200).
+drop c63:f8    sure      misses   0 in 100 (fell 0, low 0); 2.7 s {}
+drop c63:f8    ordinary  misses   0 in 100 (fell 0, low 0); 2.8 s {}
+drop c63:f8    child     misses   0 in 100 (fell 0, low 0); 2.9 s {}
+drop c64:f15   sure      misses   0 in 100 (fell 0, low 0); 2.6 s {}
+drop c64:f15   ordinary  misses   0 in 100 (fell 0, low 0); 2.7 s {}
+drop c64:f15   child     misses   0 in 100 (fell 0, low 0); 2.8 s {}
+drop c78:c80   sure      misses   0 in 100 (fell 0, low 0); 3.0 s {}
+drop c78:c80   ordinary  misses  35 in 100 (fell 0, low 70); 3.2 s {"low, steered late on f72":70}
+drop c78:c80   child     misses  43 in 100 (fell 0, low 86); 3.3 s {"low, steered late on f72":86}
+swing v16:c78   sure      misses  15 in 100 (fell 0, low 30); 2.8 s {"low on f83":21,"low, let go blind on c82":1,"low, thumb let go on f83":4,"low, let go blind on f83":1,"low on c82":3}
+swing v16:c78   ordinary  misses  14 in 100 (fell 0, low 27); 3.1 s {"low on f83":11,"low on c82":3,"low, thumb let go on f83":5,"low, let go blind on c82":7,"low, let go blind on f83":1}
+swing v16:c78   child     misses  28 in 100 (fell 0, low 56); 3.2 s {"low on f83":8,"low, thumb let go on f82":8,"low, thumb let go on f83":18,"low on c82":14,"low, let go blind on f83":4,"low, let go blind on c82":3,"lo
+the last holds and the twig: not read by the hand, the sea lifts him before he can try again
+x 400-685 y 838 (1)   12 (12/0) |   6 (6/0) |  14 (14/0)   x400>685:41
+x 685-1650 y 820 (4)    0 (0/0, lost 98) |   0 (0/0, lost 98) |   0 (0/0, lost 99)   x685>960:297
+x 1650-1835 y 730 (1)    0 (0/0, lost 98) |   0 (0/0, lost 98) |   0 (0/0, lost 99)   x1650>1835:296
+x 1420-1835 y 730 (2)    0 (0/0, lost 98) |   0 (0/0, lost 98) |   0 (0/0, lost 99)   x1420>1650:297
+
+BOTS, own thumb, touch, seeds 1 to 40:
+home unhelped 152 helped 6 not home [('child', 4, [171, 606, 207.5]), ('expert', 23, [169, 606, 130.5])] of 160
+   expert hearts a run 1.05 storeys 0.23 quickest 114.7 median 129
+   adult hearts a run 0.78 storeys 0.35 quickest 117 median 120.2
+   kid hearts a run 1.6 storeys 0.33 quickest 114 median 126.1
+   child hearts a run 1.1 storeys 0.55 quickest 140.6 median 168.2
+hearts at [((0, 1680), 29), ((180, 1620), 23), ((1140, 3480), 19), ((1200, 3480), 16), ((2280, 3120), 10), ((1260, 1680), 10), ((180, 1560), 7), ((1020, 3480), 7), ((0, 2700), 6), ((840, 3840), 6), ((960, 3840), 6), ((1980, 3120), 5), ((2040, 3120), 4), ((60, 1620), 3), ((180, 1500), 3), ((2100, 3120), 3)]
