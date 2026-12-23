@@ -69,7 +69,7 @@ import { PADS_TOY, padsToyLayout, RING_TOY, ringToyLayout, SILK_TOY, silkToyLayo
 import { TROLLEY_TOY, trolleyToyLayout } from './direct/trolleyHarness.ts';
 import { FALL_TOY, fallToyLayout } from './direct/fallHarness.ts'; // ENG-W5T
 import { SLEEP_TOY, sleepToyLayout } from './direct/sleepHarness.ts'; // ENG-W8SLEEP
-import { WALK_TOY, walkToyLayout } from './direct/walkHarness.ts'; // ENG-W8WALK
+import { SKIES_TOY, skiesToyLayout, WALK_TOY, walkToyLayout } from './direct/walkHarness.ts'; // ENG-W8WALK
 import { FACE_TOY, faceToyLayout } from './direct/faceHarness.ts'; // ENG-W7FACE
 import { DIG_TOY, digToyLayout } from './direct/digHarness.ts'; // ENG-W7DIG
 import { VOICE_TOY, voiceToyLayout } from './direct/voiceHarness.ts'; // ENG-W5T
@@ -463,6 +463,7 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   dig: { id: DIG_TOY, layout: (s) => digToyLayout(s), from: '7-1', cfg: { asides: false } },
   // (ENG-W8SLEEP: both thumbs off by a night bloom, on 1-1's config)
   sleep: { id: SLEEP_TOY, layout: sleepToyLayout, from: '1-1', cfg: { objectiveType: 'sprint', targetCount: 0, asides: false } },
+  skies: { id: SKIES_TOY, layout: skiesToyLayout, from: '8-2', cfg: { objectiveType: 'sprint', targetCount: 0, travel: 'up', asides: false } },
   walk: { id: WALK_TOY, layout: walkToyLayout, from: '1-1', cfg: { objectiveType: 'sprint', targetCount: 0, travel: 'up', asides: false } },
   faces: { id: FACE_TOY, layout: faceToyLayout, from: '7-1', cfg: { asides: false } },
 };

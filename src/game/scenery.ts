@@ -2708,6 +2708,20 @@ export function lightSeen(): { a: LightMood; b: LightMood; k: number } | null {
   if (!light?.pair.moodA || !light.pair.moodB || (!setIn(light.pair.a) && !setIn(light.pair.b))) return null;
   return { a: light.pair.moodA, b: light.pair.moodB, k: light.pair.a === light.pair.b && light.pair.xB === null ? 0 : light.k };
 }
+/**
+ * TWO SKIES (8-1): a level seen in one painted set awake and in another asleep (GeneratedStage.skies). Both are held and fitted before play; the one shown
+ * is swapped in place between two frames, with nothing baked again (his eyes shut and open in the dark, so no passage is drawn). Each frame, before
+ * renderScenery. A set not in yet leaves the one that is
+ */
+let skiesN = 0;
+export function setSkies(world: number, skies: readonly [string, string], asleep: boolean): void {
+  const stem = skies[asleep ? 1 : 0], show = setNamed(stem);
+  if (!show && setIn(skies[asleep ? 0 : 1])) return;
+  showNamed(world, stem);
+  if (!show) return;
+  for (const v of sets.values()) if (v.world === world && v.painted && !v.waiting && v.far !== show.far) Object.assign(v, { far: show.far, mid: show.mid, near: show.near, sky: show.sky, at: undefined });
+  if (++skiesN % SPARE_FRAMES === 0) holdOnly(world, [...skies]);
+}
 /** a set's strips all have a fit to stamp */
 const lightFits = (s: PaintedSet, grade?: string): boolean => [s.far, s.mid, s.near].every((im) => !im || !!fits.get(im)?.some((f) => grade === undefined || f.grade === grade));
 /** by height a painting may be held in two grades: those of neither mood held are let go */

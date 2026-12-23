@@ -12,6 +12,9 @@ const F = 1000;
 export const TREE = { width: 1500, height: 1500, spawn: 200, bloom: 570, edge: 620, x0: 640, x1: 960, rise: 110, soft: 150, step: 75, far: 1130, top: [380, 640], exit: 520, hole: 60 } as const;
 const T = TREE;
 const solid = (x0: number, x1: number, y: number): Floor => ({ x0, x1, y, style: 'moss_stone' });
+/** the same row in World 8's own paint, under two skies: `?fixture=skies`, for measuring them on a slow phone and looking at them */
+export const SKIES_TOY = '8-94';
+export const skiesToyLayout = (s: Setting): DirectLayout => { const { gray: _g, ...L } = walkToyLayout(s); return { ...L, skies: ['w8sunset', 'w8night'] }; };
 export function walkToyLayout(_s: Setting): DirectLayout {
   const at = (k: number) => F - k * T.rise, w = T.hole;
   return {

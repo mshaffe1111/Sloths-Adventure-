@@ -17,7 +17,7 @@
 import { cutW3Ferns } from './w3Art.ts';
 import { pendingSheets, unwarmedSheets, warmSheets, whenSheetsReady } from './atlasLoader.ts';
 import { drawPaintedCardBoss } from './bossArt.ts';
-import { stampSceneryFits, warmScenery } from './scenery.ts';
+import { setSkies, stampSceneryFits, warmScenery } from './scenery.ts';
 import { warmStageArt } from './stageArt.ts';
 import { warmBadWater } from './badWaterArt.ts';
 import { creatureAnimsReady, settleCreatureBakes } from './creatureAnim.ts';
@@ -97,7 +97,7 @@ export async function readyBuiltStage(
   const w5 = (stage.proto as { w5?: { light?: LightStop[]; lightFoot?: number; carvings?: Carving[] } } | null | undefined)?.w5;
   // (ENG-LIGHT: a level whose light passes by his x: the backdrop it opens in, and the next one's where a turn is near, in place of the
   //  stage's own: w5LightRow.ts HOLD)
-  const light = lightSets(stage, engine);
+  const skies = (stage as { skies?: readonly [string, string] }).skies, light = skies ? [...skies] : lightSets(stage, engine);
   const back = Promise.all([light ? setsReady(light) : backdropReady(cfg.worldIndex, cfg.id, stageUsesCanopy(cfg)), reveal ? revealReady(reveal, deadline) : null]);
   const left = () => deadline - performance.now();
   // the first frame, drawn here under the card: whatever it asks for starts loading now (a boss and its lair, a sheet a module loads
@@ -121,7 +121,10 @@ export async function readyBuiltStage(
   letAnimalsGo(cfg, keys);
   await waitAll(urls);
   // (the time is up on a slow phone: the first view's forest stands all the same, or is waited for while its files are still coming)
+  const forest = performance.now() + FOREST_MS;
   if (!live()) await firstViewStands(light?.[0] ?? backdropStem(cfg.worldIndex, cfg.id), FOREST_MS);
+  // (with two skies the night as well, in what is left of the same time: cut only as he first fell asleep, a phone at a quarter of the speed stood still 1 s)
+  if (skies && !live()) await firstViewStands(skies[1], Math.max(0, forest - performance.now()));
   // each creature's clips baked (a clip sheet bakes as it arrives: this is a last check, for one still on its way), then shrunk to the
   // size the last stage's draws showed it needs: in play a bake only ever grows (creatureAnim.ts)
   const foes = keys.filter((k) => k.startsWith('foe:')).map((k) => k.slice(4));
@@ -132,6 +135,8 @@ export async function readyBuiltStage(
   // the deadline: one left over is drawn by play's first use of it, as before)
   let drawn = warm(ctx, plains, deadline);
   if (reveal) drawn += warmReveal(reveal, ctx);
+  // (two skies: the one he sees asleep first, at every quality step's size too, so the one he wakes in stands as play begins)
+  if (skies) { setSkies(cfg.worldIndex, skies, true); fitScenery(cfg.worldIndex, engine); setSkies(cfg.worldIndex, skies, false); }
   fitScenery(cfg.worldIndex, engine);
   // (each fit stamped once on the game's canvas: its upload now, not on the frame it is first drawn, a quality step's included)
   const fitMB = ctx ? Math.round(stampSceneryFits(ctx) / 1e5) / 10 : 0;

@@ -224,6 +224,8 @@ export interface GeneratedStage {
   gray?: true | 'night';
   /** it has no door: a piece of it says when it is over (StagePiece.ends); its exit is only the place the way leads to */
   endsSelf?: true;
+  /** the painted set it is seen in awake, and the one he sees asleep (paintedBackdrops.ts stems; StagePiece.dreams): both held, one drawn */
+  skies?: readonly [string, string];
   /** the laid amber eye pairs (eyes.ts; scenery far back, run by pieces/eyesPiece.ts) */
   eyes?: import('./eyes.ts').EyePair[];
   /** the laid frog lines (frogLine.ts; scenery that hops on a walker's footfalls, run by pieces/frogLinePiece.ts) and the scripted

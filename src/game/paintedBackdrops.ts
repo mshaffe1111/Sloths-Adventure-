@@ -84,6 +84,8 @@ export function backdropStem(world: number, stageId: string | null): string {
 const ownMid = (stem: string): boolean => stem === `w${worldOf(stem)}` || FAR_ONLY.includes(stem);
 
 let stage: string | null = null;
+/** the sets of a level under two skies, or none */
+let pair: readonly string[] = [];
 /** the stem each world shows now: the last stage played in it picks it */
 const shown = new Map<number, string>();
 const stemFor = (world: number): string => shown.get(world) ?? `w${world}`;
@@ -94,12 +96,14 @@ function worldOf(stem: string): number {
 /**
  * A stage is starting (the engine, as it builds the stage): its world shows that stage's strips from now on. When that changes the
  * set, the listeners are told, so the scenery lets go of the old set and the new one loads (the stage's preload has usually started it).
+ * `skies`: the sets of a level seen in two of them by turns (GeneratedStage.skies), the first the one it opens in: both stay, and no third
  */
-export function setBackdropStage(stageId: string | null): void {
+export function setBackdropStage(stageId: string | null, skies: readonly string[] = []): void {
   stage = stageId;
+  pair = skies;
   const world = Number(/^(\d+)-/.exec(stageId ?? '')?.[1] ?? 0);
   if (!world) return;
-  const stem = backdropStem(world, stageId);
+  const stem = skies[0] ?? backdropStem(world, stageId);
   onlyStage(stem);
   if (stemFor(world) === stem) return;
   shown.set(world, stem);
@@ -315,11 +319,13 @@ function drop(k: string): void {
 /** a stage starts: it draws its own set and no other. The last stage's stayed beside it, with its fits about 100 MB (the menus and the
  *  stories load theirs again when they are shown, as they do the first time) */
 function onlyStage(stem: string): void {
-  for (const k of [...ready.keys()]) if (k !== stem) drop(k);
+  for (const k of [...ready.keys()]) if (k !== stem && !pair.includes(k)) drop(k);
 }
 
 /** drop the sets setsToDrop names (the Map keeps the order of use); `keep`, the one just decoded, is never dropped */
 function trim(keep: string) {
+  // (a level under two skies: the set its world's preload asked for can land last, and pushed the night out, fits and all)
+  if (pair.length && worldOf(pair[0]) === worldOf(keep) && !pair.includes(keep)) return drop(keep);
   for (const k of setsToDrop([...ready.keys()], keep)) drop(k);
 }
 
