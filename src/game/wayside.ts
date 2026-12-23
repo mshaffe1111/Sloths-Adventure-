@@ -243,7 +243,7 @@ export const WAYSIDE: Record<number, WorldWay> = {
       // (6-6 is hand-made, direct/level66.ts: he says it as he sits down in the first pod he is called to; the lead, 12-23)
       6: flickerOn('fireflies:called', 'Don\'t look at me. Look where I\'m lighting.'),
       // (from the bank by the first raft on, up the shaft and along the channel: no lesson comes there. Half way he was in the swings, and theirs took it down in 4 plays of 8;
-      //  direct/level67.test.ts holds the bank there)
+      //  directLevel67.test.ts holds the bank there)
       7: petal({ x0: 5124, x1: 7220, y0: 1230, y1: 1430 }, 'The sealed note sits in the satchel. He doesn\'t touch it. He knows exactly where it is.'),
       // (on the shelf of beat 8, both settings: DIRECT-68's test holds the shelf there)
       8: petal({ x0: 1815, x1: 2136, y0: 1170, y1: 1170 }, 'He saves Dot\'s spot. Flicker takes it. Roomy, for a firefly.'),
