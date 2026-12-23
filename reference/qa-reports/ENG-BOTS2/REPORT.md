@@ -9,7 +9,7 @@ The lead's order (10:18 AM): this sum is what "harder as the game goes" is judge
 | 5-6 | c328157ac | 0.1 / 0.8 / 2.2 | 0.1 / 0.7 / 1.7 | 2, 4: UNDER |
 | 5-7 | 4388f3e9b | 0 / 1.5 / 3.8 | 0 / 0.09 / 0.14 | met (the lead) |
 | 5-8 | 0cd7967c8 | 0.8 / 1.4 / 9.1 | 0.6 / 0.9 / 4.9 | |
-| 5-9 | c8078d32a | 1.0 / 2.1 / 11.2 (child 6.9 if room 6 is taken as the bots play it) | 0: a room sends him back to its door | 2 to 3 (adult) |
+| 5-9 | c8078d32a | 1.0 / 2.1 / 11.1 (child 6.9 if room 6 is taken as the bots play it) | 0: a room sends him back to its door | 2 to 3 (adult) |
 
 HOW IT IS COUNTED: hand 1.1 (3816c9b69), on 5-9 version 1.2 (`hand-1.2/`: a fall into gray water or mist is a fall at once; elsewhere the same to the digit); its habits are guesses. Each crossing between two rests is tried again from its start till he is over; he never learns. A miss with nothing under him is a heart; one that lands lower is a stroll. A
 place where more than half the goes get nowhere is not read, and the bots' number stands beside it.
