@@ -6825,6 +6825,8 @@ export class GameEngine {
       else if (!p.grounded && from && Math.abs(p.x - from.x) < 60 && Math.abs(p.y - from.y) < 60) {
         const pad = { dir: ((inp.right ? 1 : 0) - (inp.left ? 1 : 0)) as -1 | 0 | 1, down: inp.down };
         for (const r of this.clawRoots) if ((r.id !== this.clawOff.root || this.clawOff.t <= 0) && (this.claw = clawCatch(r, from, p, pad))) break;
+        // (Dot's line about it goes as he does it: hanging, he never stands past its spot)
+        if (this.claw) this.waterDid(this.clawOff.t === Infinity ? 'claw-next' : 'claw-catch');
       }
       if (!this.claw) return false;
       this.clawHeld = 0;
@@ -6843,6 +6845,7 @@ export class GameEngine {
     this.ropeGrace = Math.max(0, this.ropeGrace - dt);
     if (this.ropeGrace > 0) inp.jumpPressed = false;
     const dir = ((inp.right ? 1 : 0) - (inp.left ? 1 : 0)) as -1 | 0 | 1;
+    const was = this.claw.mode;
     const q = clawStep(root, this.claw, { dir, down: inp.down, jump: inp.jumpPressed, lean: inp.jumpPressed ? (((this.input.source === 'keys' ? dir : inp.jumpSlant) || 0) as -1 | 0 | 1) : 0 }, dt, (x) => !this.platforms.some((b) => !isTop(root, b.id) && !b.broken && b.type === 'solid' && x + 19 > b.x && x - 19 < b.x + b.width && b.y < root.y && b.y + b.height > root.y - 60));
     inp.jumpPressed = false;
     if (dir !== 0) p.facing = dir as -1 | 1;
@@ -6851,6 +6854,8 @@ export class GameEngine {
     this.clawFrom = { x: p.x, y: p.y };
     p.clawTurn = this.claw.mode === 'under' ? undefined : this.claw.to > 0 ? this.claw.u : 1 - this.claw.u;
     p.clawStill = this.claw.mode !== 'under' ? undefined : Math.abs(q.vx) > 1 ? 0 : (p.clawStill ?? 0) + dt;
+    if (was !== 'under' && this.claw.mode === 'under') this.waterDid('claw-under');
+    if (q.event === 'top') this.waterDid(was === 'round' ? 'claw-round' : 'claw-up');
     if (!q.event) return true;
     p.clawStill = p.clawTurn = undefined;
     this.claw = null;
@@ -9499,8 +9504,8 @@ export class GameEngine {
     this.openW?.burst(x, y, this.gameTime, 6 + 5 * k, 230 + 70 * k);
   }
 
-  /** ENG-SWIM: he has just done what a water line teaches (Say.does): the line goes if it is up, and is never said if it was still to come */
-  private waterDid(what: 'swim' | 'dive' | 'leap') {
+  /** ENG-SWIM: he has just done what a water line, or one of the Claw's, teaches (Say.does): the line goes if it is up, and is never said if it was still to come */
+  private waterDid(what: NonNullable<import('./protoStage.ts').StageHint['does']>) {
     for (const h of this.proto?.hints ?? []) {
       if (h.does !== what || h.done) continue;
       h.done = true;

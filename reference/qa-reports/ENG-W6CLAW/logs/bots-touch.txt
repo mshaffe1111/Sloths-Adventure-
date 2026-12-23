@@ -1,12 +1,12 @@
-{"toy":"6-65","bot":"child","setting":"easy","seed":2,"end":"shrine","time":57,"goal":{"got":1,"need":1},"rescues":0,"turnBacks":0,"lives":0,"hits":0,"hitBy":{},"putBacks":[5431],"stuck":[],"verdict":"PASS"}
-6-65 kid normal: 3/3 PASS, 3/3 CLEAN, times 46,46,46 s
+{"toy":"6-65","bot":"child","setting":"easy","seed":2,"end":"shrine","time":56,"goal":{"got":1,"need":1},"rescues":0,"turnBacks":0,"lives":0,"hits":0,"hitBy":{},"putBacks":[5191],"stuck":[],"verdict":"PASS"}
+6-65 kid normal: 3/3 PASS, 3/3 CLEAN, times 47,46,46 s
 6-65 kid easy: 3/3 PASS, 3/3 CLEAN, times 46,46,45 s
 6-65 adult normal: 3/3 PASS, 3/3 CLEAN, times 46,46,45 s
 6-65 adult easy: 3/3 PASS, 3/3 CLEAN, times 46,45,45 s
 6-65 child normal: 3/3 PASS, 3/3 CLEAN, times 67,71,64 s
-6-65 child easy: 3/3 PASS, 2/3 CLEAN, times 64,57,55 s
+6-65 child easy: 3/3 PASS, 2/3 CLEAN, times 64,56,60 s
 6-65 middle normal: 3/3 PASS, 3/3 CLEAN, times 51,52,53 s
-6-65 middle easy: 3/3 PASS, 3/3 CLEAN, times 52,51,51 s
-6-65 expert normal: 3/3 PASS, 3/3 CLEAN, times 47,51,50 s
+6-65 middle easy: 3/3 PASS, 3/3 CLEAN, times 52,50,51 s
+6-65 expert normal: 3/3 PASS, 3/3 CLEAN, times 47,50,51 s
 swimBots touch input, seeds 1-3: 27/27 PASS, 26/27 CLEAN, 1 put-backs
 EXIT 0
