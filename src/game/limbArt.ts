@@ -144,10 +144,10 @@ function bake(l: Limb, cut: Box, light: WoodLight | null, foot: { y: number; h: 
     g.addColorStop(1, `rgba(${DUSK}, 0)`);
     c.fillStyle = g;
   } else c.fillStyle = `rgba(${DUSK}, ${LIMB_LOOK.dusk})`;
-  c.fillRect(b.x0, b.y0, b.x1 - b.x0, b.y1 - b.y0);
+  c.fillRect(b.x0 - 4, b.y0 - 4, b.x1 - b.x0 + 8, b.y1 - b.y0 + 8);
   home();
   const mood = light?.length ? light.reduce((m, q) => (Math.abs(q.at - (from[1] - foot.y) / foot.h) < Math.abs(m.at - (from[1] - foot.y) / foot.h) ? q : m)).mood : null;
-  if (mood && MOOD_LOOK[mood].wood) { c.globalAlpha = l.walk ? 0.5 : 0.9; c.fillStyle = MOOD_LOOK[mood].wood!; c.fillRect(b.x0, b.y0, b.x1 - b.x0, b.y1 - b.y0); c.globalAlpha = 1; }
+  if (mood && MOOD_LOOK[mood].wood) { c.globalAlpha = l.walk ? 0.5 : 0.9; c.fillStyle = MOOD_LOOK[mood].wood!; c.fillRect(b.x0 - 4, b.y0 - 4, b.x1 - b.x0 + 8, b.y1 - b.y0 + 8); c.globalAlpha = 1; }
   c.restore();
   home();
   c.lineJoin = 'round';
