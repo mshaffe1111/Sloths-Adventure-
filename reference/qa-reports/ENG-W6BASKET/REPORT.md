@@ -1,6 +1,6 @@
 # ENG-W6BASKET: the basket and the otters (pieces 9, 10); the floor that breaks; the hung board
 
-Branch `t-eng-w6basket`, base 9f774e55aa83a824fd5dfbc79bdf18728ec86ecf, merged with the lead's c820d7ff4c73c1318aaf536b41879977bdeebec2 and, at 8ac8a266c, with `t-eng-w6a`. **Code head: @HEAD@.** CHECKED by me unless it says REPORTED. For the level builder:
+Branch `t-eng-w6basket`, base 9f774e55aa83a824fd5dfbc79bdf18728ec86ecf, merged with the lead's c820d7ff4c73c1318aaf536b41879977bdeebec2 and, at 8ac8a266c, with `t-eng-w6a`. **Code head: 674f6f97608642684336713fc8bb27611b47e636, and after it one commit: the otters leap over the roll, the basket stands whole on the raft.** CHECKED by me unless it says REPORTED. For the level builder:
 `LEVEL-BUILDER.md`. For the painter: `PAINTER.md`. To play: `#fixture=lunch` (6-77), `#fixture=queue` (6-78), `#fixture=planks` (6-84), `#fixture=crux` (6-85), `#fixture=tricks` (6-86).
 
 ## Worst first
@@ -36,8 +36,8 @@ Branch `t-eng-w6basket`, base 9f774e55aa83a824fd5dfbc79bdf18728ec86ecf, merged w
 | Every test file, on 121b0fe62 | 441 of 441 files | |
 | Every test file on the last code | NOT run: only the ones it touches (basketRow, basketTime, fallsCount, plankWalk), and 25 files for the falls counter | |
 | The lock: every build on every stage the same as before mine | 121b0fe62, 9c1a5c0f8: 3,264 of 3,264, 102 of 102 stages. e204c0c81 and 42a482204: the same again | `lock-*.txt` |
-| Draw check, both shapes | 6-77, 6-78, 6-84, 6-85 PASS on e204c0c81; with 6-86, on 42a482204: @DRAW9@ | `draw-*.txt` |
-| Planted faults | the basket 31 of 31; planks 23 of 23; put-back 5 of 5; the caught line 3 of 3; the clocks 4 of 4; the crux 7 of 7; no ears past the end 1 of 1; the falls counter 18 of 18; the six tricks and the two otters @PLANTT@ | `planted*.txt` |
+| Draw check, both shapes | 6-77, 6-78, 6-84, 6-85 PASS on e204c0c81; with 6-86, on 42a482204: PASS; and again, with the lock and the bots, on 674f6f976 | `draw-*.txt` |
+| Planted faults | the basket 31 of 31; planks 23 of 23; put-back 5 of 5; the caught line 3 of 3; the clocks 4 of 4; the crux 7 of 7; no ears past the end 1 of 1; the falls counter 18 of 18; the six tricks and the two otters 37 of 37 | `planted*.txt` |
 | Bots, clean plays | 6-77, 6-78, 6-84 and the rest 216 of 216 on b4668aab2; 6-77, 6-78 54 of 54 and 6-85 54 of 54 on 9c1a5c0f8. On 42a482204 all five toys: 216 of 216 home, 211 clean; the five put back on 6-78's stumps are the same five as on e204c0c81 | |
 | Types, generality | clean | |
 | Three files red on b4668aab2 | realPlay, stageQuality, gen2/verdicts: red the same way on the base 9f774e55a, so not mine; the lead found realPlay green on the release base | |
@@ -76,4 +76,4 @@ A jump left out of the script made all 40 of 40 tries at the gap miss, so its ze
 - Put the danger and the "you may go" on one clock, and there is nothing left to tune between them.
 
 ## Hours
-10:06 AM to @END@ ET, with World 9's five steps and two shares of the release's bots in between. The session tool shows me no cost.
+10:06 AM to 2:55 PM ET, with World 9's five steps and two shares of the release's bots in between. The session tool shows me no cost.
