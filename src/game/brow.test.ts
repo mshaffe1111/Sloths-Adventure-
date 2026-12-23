@@ -85,9 +85,9 @@ for (const setting of ['normal', 'easy'] as const) test(`${setting}, on the engi
 test('nobody stands where nothing comes: wherever he runs and stands, for every part, every kindness and both settings, something happens within 4 s, and within 9 it sinks or goes over', () => {
   // (DIRECT-54's still.cjs; every 24 px here, every 8 with BROW_FINE=1)
   const by = process.env.BROW_FINE ? 8 : 24;
-  let worst = 0, ends = 0, places = 0;
+  let worst = 0, ends = 0, places = 0, never = 0;
   for (const easy of [false, true]) for (const moves of [true, false]) for (let n = 0; n < 5; n++) for (let here = 0; here < 5; here++) for (let to = -216; to <= 216; to += by) for (const wait of moves ? [0, 1.6, 3] : [0]) {
-    let x = moves ? PARTS[n][1] * 200 : to, there = !moves, quiet = 0, nothing = 0;
+    let x = moves ? PARTS[n][1] * 200 : to, there = !moves, quiet = 0, nothing = 0, first = 0;
     const s = newBrow(easy, x), d = x < 0 ? 1 : -1, dt = 1 / 30;
     s.n = n; s.y = n * BROW.notch; s.here = here; s.three.forEach((q, i) => { q.x = Math.max(-224, Math.min(224, x + d * BROW.gap * (i + 1))); });
     places++;
@@ -98,10 +98,14 @@ test('nobody stands where nothing comes: wherever he runs and stands, for every 
       x = Math.max(-BROW.edge, Math.min(BROW.edge, x + (dir * 285 + slopeOf(s, dt)) * dt));
       const ev = stepBrow(s, dt, x, false, dir !== 0), news = (s.still >= BROW.still && !s.moved) || s.y !== y || s.lost !== lost || s.back > 0 || (!!s.part && s.part.t < breathOf(s) + 0.4) || !there;
       quiet = news ? 0 : quiet + dt; nothing = news || ev.includes('step') ? 0 : nothing + dt;
+      if (!first && (s.lost || s.n > n)) first = s.t;
       ends = Math.max(ends, quiet); worst = Math.max(worst, nothing);
     }
+    // (one who never moves at all: it has gone home or over by itself)
+    if (!moves) never = Math.max(never, first || 60);
   }
-  console.log(`  ${places} places: something happens after ${worst.toFixed(1)} s at the most; it sinks or goes over after ${ends.toFixed(1)} s at the most`);
+  console.log(`  ${places} places: something happens after ${worst.toFixed(1)} s at the most; it sinks or goes over after ${ends.toFixed(1)} s at the most; for one who never moves ${never.toFixed(1)} s from the start of the part`);
+  assert.ok(never < 14, `never moves: ${never}`);
   assert.ok(worst < 4 && ends < 9, `${worst}, ${ends}`);
 });
 

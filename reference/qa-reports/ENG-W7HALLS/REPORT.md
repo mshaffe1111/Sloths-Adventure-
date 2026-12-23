@@ -1,6 +1,6 @@
 # 7-9 in gray on the engine, from the first step to the open eyes (DIRECT-59, 12-23)
 
-**6:40 PM: the whole level plays.** Seven halls (1, 2, 3, 4, 6, 7, 8), each through its door into the next, and the brow; it ends by itself. By real touches in Chromium, both ways up: **139 s**, 6 petals, no page error,
+**6:29 PM: the whole level plays.** Seven halls (1, 2, 3, 4, 6, 7, 8), each through its door into the next, and the brow; it ends by itself. By real touches in Chromium, both ways up: **139 s**, 6 petals, no page error,
 thumb off 3.9 s at the longest (`touch.txt`). `python3 tools/testlink/build.py --toy hall3`, serve `tools/testlink/dist-toy-hall3`: the whole level first (toy 7-60), each room alone under the three dots (7-61 to 7-69). Not published.
 Stills: `level-upright.jpg`, `level-sideways.jpg`.
 
@@ -21,9 +21,9 @@ door joins them. drawcheck, paintcheck, clipcheck not run: no live level changed
 
 ---
 
-# The halls, as reported at 6:00 PM
+# The halls, as first reported
 
-**6:00 PM: ALL SEVEN HALLS STAND, gray, one after the other** (1, 2, 3, 4, 6, 7, 8), through each door into the next. By real touches both ways up: **108 s from the first step to the last door**, 6 petals, the longest stand
+**ALL SEVEN HALLS STAND, gray, one after the other** (1, 2, 3, 4, 6, 7, 8), through each door into the next. By real touches both ways up: **108 s from the first step to the last door**, 6 petals, the longest stand
 with the thumb off 3.8 s. A headless hand that never waits: 94 s (6, 9, 6, 18, 19, 14, 20 a hall). The brow (hall 9) is not built. Stills: `hall1-and-doors.jpg`, `halls-2-and-4.jpg`, `halls-7-and-8.jpg`.
 
 - **Hall 1:** the three stand on guard, awake. He passes them, their moss goes up, they fall in, late. The door has a light for each of the four and opens to all four.
