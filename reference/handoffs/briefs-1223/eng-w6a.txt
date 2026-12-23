@@ -1,0 +1,25 @@
+ENG-W6A: WORLD 6's SHARED WATER. Engine line, Opus 5.6 high, tag engine. Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8. Branch t-eng-w6a, yours alone; push nowhere else.
+Every time from `TZ=America/New_York date '+%-I:%M %p'`; every hash pasted; every commit [skip ci]. ReadNotifications between jobs. Push within 30 minutes.
+
+WHY NOW: Matt picks one of three pitches a level today (reference/design/v2/w6-pitch-1.md, -2.md, -3.md on this branch). These four pieces are in ALL three pitches, so they do not
+wait for him. Build nothing that only one pitch wants.
+
+READ: `git fetch origin ccr-30301e37-pzupmq`, then FETCH_HEAD:reference/RULES.md and reference/cards/engine.md. `git fetch origin t-eng-swim`, then its reference/qa-reports/ENG-SWIM/REPORT.md.
+In the three pitches: the opening rules, 6-1, 6-6, 6-9 and the piece list at the end. The start hook's "THE LAWS", lead.md and PM.md are retired: skip them.
+BASE: 2aefee46341bb50ef3b40d19e34e78059fab1ea7 (t-eng-w5join, J8). World 5 is still moving on top of it: touch no World 5 file. One you must touch: ask me first.
+
+THE JOBS, in order, each finished and proven before the next:
+1. JOIN THE SWIM: t-eng-swim's judged code 7e945a0ce88e6c159bf5f244d0aa5d53949d7bda onto the base. Its own tests green, 6-60 to 6-62 played to their doors, lock: no stage moves.
+2. WHAT GRAY WATER COSTS (the lead, 12-23): ONE HEART and back to the last root he stood on, on Normal; on Easy put back, nothing lost. Not a life. Use the engine's heartFall as World 5's drops do, not a second
+   rule. Then 6-61's gaps: its bots lost 79 lives in 108 runs, "too many to call the gaps fair". Find why, and lay the lesson so a child who watches crosses it.
+3. RINGS, THEN UP: rings spread on gray for about a second, then something comes straight up at that place, hangs, drops back. One row in a level: where, what comes up (a picture's name: spear, otter,
+   fish), how long the rings, the beat, or "where he stood when the rings began". Never two warnings on one spot within 1.2 s (Easy 2 s): the level check says so in words. Reads by SHAPE and motion, not only colour; an upright
+   phone shows about 440 px of world across, so ring, danger and a safe place to read it from fit in 440 by 450.
+4. LIGHT CLEARS GRAY WATER: gray is clear, and safe to swim, wherever a light falls on it; at the edge, rings and one second's grace (Easy two). Today clear and gray may not touch: that limit changes here, in the engine.
+   The light may stand still, move, open and shut (a leaf in the roof, a firefly). It NEVER makes anything solid. What it asks of the drawing: a clear patch inside gray with a soft edge, no filter or clip a frame.
+For each: a toy stage, bots that must use it, planted faults that turn its check red, stills at phone size both shapes that you looked at, drawcheck within its limit, the lock (no live stage moves), tsc, generality.
+Easy to get wrong: World 6 today paints deadly water brown and safe water gray. The new rule is the other way round; live World 6 stages stay as they are until each is rebuilt.
+ART: stand-ins only, each named in the report with its size against Pokey. No Hugging Face from you.
+SLOW RUNS: split them and run the parts side by side, never fewer checks.
+REPORT: reference/qa-reports/ENG-W6A/REPORT.md, worst first, CHECKED or REPORTED. A message to me after each job: hash, one line on what a level writes to use it, where the stills are.
+CLOCK: job 1 and 2 by 8:30, job 3 by 10:00, job 4 by noon ET.
