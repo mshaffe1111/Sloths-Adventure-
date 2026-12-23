@@ -115,7 +115,7 @@ export interface PieceHost {
   /** the root standing in the water at x shivers this step, `k` 0..1: something is under it (pieces/openWaterPiece.ts draws its roots). Unset: none does */
   waterShiver?(x: number, k: number): void;
   /** [ENG-W6LIGHTS] the light of this name on the gray water goes here / is this far open from now (openWaterPiece.ts drive); null: by its own row. Unset: no water */
-  driveLight?(id: string, to: { x?: number; k?: number } | null): void;
+  driveLight?(id: string, to: { x?: number; k?: number; later?: (s: number) => { x: number; k: number } } | null): void;
   /** the puzzle kit's glowing things this step (puzzlePlay.ts lights(): a bead set down, landed or flying, a lit cradle; a carried bead
    *  is dim and gives none): world middle and radius. Unlike lightAt it is the rooms' own state, the same headless. Unset: none */
   kitLights?(): ReadonlyArray<{ x: number; y: number; r: number }>;

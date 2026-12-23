@@ -45,7 +45,7 @@ for (const [id, lay] of GLOW_TOYS) {
             if (at >= 0) seen.add(at);
             w.lanterns.forEach((l, i) => { if (l.lit && !lit[i]) { const x = l.row.x; lit[i] = fell.some((f) => Math.abs(f - x) < 700) ? 'fall' : 'self'; } });
             scat = Math.max(scat, w.bunches.filter((q) => !q.home).length);
-            if (has('--trace') && tick++ % 15 === 0) console.log(`${(tick / 30).toFixed(1)} x ${Math.round(p.x)} y ${Math.round(p.y)} v ${Math.round(p.vx)} ${p.swim ? 'swims' : p.grounded ? 'on ' + (sim.standingOn ?? '') : 'air'} ${w.mode} seat ${w.seat} hp ${p.hp} lit ${w.lanterns.map((l) => l.k.toFixed(1)).join('/')}`);
+            if (has('--trace') && tick++ % 15 === 0) console.log(`${(tick / 30).toFixed(1)} x ${Math.round(p.x)} y ${Math.round(p.y)} v ${Math.round(p.vx)} ${p.swim ? 'swims' : p.grounded ? 'on ' + (sim.standingOn ?? '') : 'air'} ${w.mode} seat ${w.seat} hp ${p.hp} lit ${w.lanterns.map((l) => l.k.toFixed(1) + (l.to !== undefined ? '@' + Math.round(l.x) : '')).join('/')} away ${w.bunches.filter((q) => !q.home).length}`);
             const now = p.invincibleTimer > 1.5 ? 1 : 0;
             if (now && !falls) fell.push(p.x);
             falls = now;

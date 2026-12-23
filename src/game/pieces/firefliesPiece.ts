@@ -48,10 +48,10 @@ type FlickerMode = 'strap' | 'fly' | 'sit' | 'lead' | 'gap';
 
 export class FirefliesPiece implements StagePiece {
   readonly kind = 'fireflies';
-  readonly layers: readonly PieceLayer[] = ['world', 'glow'];
+  readonly layers: readonly PieceLayer[] = ['back', 'world', 'glow'];
   readonly rows: readonly FirefliesLaid[];
   readonly bunches: BunchRun[];
-  readonly lanterns: Array<LanternNow & { x0: number; v: number }>;
+  readonly lanterns: Array<LanternNow & { x0: number; v: number; /** where a floating one is `s` s on, him in its light (a player who has seen it go) */ later: (s: number) => { x: number; k: number } }>;
   private readonly guides: readonly Guide[];
   private readonly calmSet: StillSetting;
   private readonly held = newStill();
@@ -78,7 +78,11 @@ export class FirefliesPiece implements StagePiece {
   // the settling
   settled = 0;
   private gapT = 0;
-  private lean = 0;
+  /** how far he leans out to an empty lantern now (0..1), and which: its ember answers him */
+  lean = 0;
+  private leanTo = -1;
+  private readonly trail = Array.from({ length: 7 }, () => ({ x: 0, y: 0 }));
+  private trailT = 0;
   private t = 0;
   private lostT = 0;
 
@@ -89,8 +93,13 @@ export class FirefliesPiece implements StagePiece {
     this.bunches = this.rows.flatMap((r) => r.bunches ?? []).map((row) => ({ row, x: row.x, y: row.y, home: true, since: -1, k: 1, armed: true, fx: new Float32Array(BUG.n), fy: new Float32Array(BUG.n), u: new Float32Array(BUG.n).fill(1), at: 0 }));
     this.lanterns = this.rows.flatMap((r) => r.lanterns ?? []).map((row) => {
       const l = row.light !== undefined ? lightNamed(water, row.light)?.l : undefined;
-      const v = l?.to !== undefined ? Math.abs(l.to - l.x) / ((l.secs ?? 4) * (easy ? LIGHT.easySecs : 1)) : 0;
-      return { row, x: row.x, y: row.y, x0: row.x, lit: false, k: 0, r: (l?.r ?? 0) * size, v, ...(l?.to !== undefined ? { to: l.to } : {}) };
+      const v = l?.to !== undefined ? (FLOAT.even * Math.abs(l.to - l.x)) / ((l.secs ?? 4) * (easy ? LIGHT.easySecs : 1)) : 0;
+      const run: FirefliesPiece['lanterns'][number] = { row, x: row.x, y: row.y, x0: row.x, lit: false, k: 0, r: (l?.r ?? 0) * size, v, ...(l?.to !== undefined ? { to: l.to } : {}), later: (s) => {
+        if (run.to === undefined) return { x: run.x, k: run.k };
+        const on = Math.sign(run.to - run.x0);
+        return { x: on > 0 ? Math.min(run.to, run.x + run.v * s) : Math.max(run.to, run.x - run.v * s), k: run.k };
+      } };
+      return run;
     });
     this.guides = this.rows.flatMap((r) => r.guides ?? []);
     this.litStops = this.guides.map(() => 0);
@@ -195,7 +204,11 @@ export class FirefliesPiece implements StagePiece {
 
   private stepFlicker(dt: number, host: PieceHost, dry: boolean) {
     const p = host.player, at = dry ? this.byLantern(p.x, p.y) : -1, s = this.strap(p);
-    this.lean = 0;
+    this.leanTo = -1;
+    this.trailT += dt;
+    if (this.trailT > 0.05) { this.trailT = 0; const q = this.trail.pop()!; q.x = this.fx; q.y = this.fy; this.trail.unshift(q); }
+    const was = this.lean;
+    this.lean = Math.max(0, was - dt * 6);
     // called: he stands still beside a lantern Flicker is not in
     if (at >= 0 && this.still && at !== this.seat && this.mode !== 'gap') {
       this.seat = at;
@@ -218,10 +231,14 @@ export class FirefliesPiece implements StagePiece {
     if (this.mode !== 'strap') return;
     // on his shoulder; near an empty lantern he leans out toward it, further the slower Pokey goes, and is back the moment he moves off
     let tx = s.x, ty = s.y;
-    const near = this.lanterns.find((l) => !l.lit && Math.abs(l.x - p.x) < LANTERN.see && Math.abs(p.y - l.y) <= LANTERN.reach);
-    if (near) {
-      const slow = Math.max(0, 1 - Math.abs(p.vx) / 240), k = 0.1 + 0.32 * slow + 0.05 * Math.sin(this.t * 9) * (0.4 + slow);
-      this.lean = slow;
+    let ni = -1;
+    this.lanterns.forEach((l, i) => { if (!l.lit && Math.abs(l.x - p.x) < LANTERN.see && Math.abs(p.y - l.y) <= LANTERN.reach && (ni < 0 || Math.abs(l.x - p.x) < Math.abs(this.lanterns[ni].x - p.x))) ni = i; });
+    if (ni >= 0 && !p.swim) {
+      // (slow, he is half way there; standing, all but in it, out and back, out and back, as a dog that wants to go)
+      const near = this.lanterns[ni], slow = Math.max(0, 1 - Math.abs(p.vx) / 240);
+      this.leanTo = ni;
+      this.lean = Math.max(this.lean, slow * Math.min(1, was + dt * 5));
+      const k = 0.08 + this.lean * (0.52 + 0.2 * Math.sin(this.t * 4.2));
       tx += (near.x - s.x) * k;
       ty += (near.y - s.y) * k;
       this.face = near.x > p.x ? 1 : -1;
@@ -283,7 +300,7 @@ export class FirefliesPiece implements StagePiece {
   /** the lights on the gray water that are theirs, as they stand now */
   private driveLights(host: PieceHost) {
     for (const b of this.bunches) if (b.row.light !== undefined) host.driveLight?.(b.row.light, { k: b.k });
-    for (const l of this.lanterns) if (l.row.light !== undefined) host.driveLight?.(l.row.light, l.to !== undefined ? { x: l.x, k: l.k } : { k: l.k });
+    for (const l of this.lanterns) if (l.row.light !== undefined) host.driveLight?.(l.row.light, l.to !== undefined ? { x: l.x, k: l.k, later: l.later } : { k: l.k });
     this.guides.forEach((g, i) => g.stops.forEach((q, k) => { if (q.light !== undefined) host.driveLight?.(q.light, { k: k < this.litStops[i] ? 1 : 0 }); }));
   }
 
@@ -313,7 +330,7 @@ export class FirefliesPiece implements StagePiece {
     if (this.fly(dt, g.x, g.y)) { this.face = -p.facing; if (was) { host.moment?.(GAP_FILLED); sound.playWindChime(); } }
   }
   /** the gap beside his head: behind it, where nobody else sits */
-  private gap(p: { x: number; y: number; facing: number }): { x: number; y: number } { return { x: p.x - p.facing * 34, y: p.y - 78 }; }
+  private gap(p: { x: number; y: number; facing: number }): { x: number; y: number } { return { x: p.x - p.facing * 30, y: p.y - 72 }; }
 
   /** he falls into the gray: back beside Flicker, where he called him, from no further than BACK_MOST */
   fallBack(x: number): { x: number; y: number } | null {
@@ -346,20 +363,24 @@ export class FirefliesPiece implements StagePiece {
   }
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     const v = host.view, x0 = v.x - 120, x1 = v.x + v.w + 120, t = this.t;
+    if (layer === 'back') { for (const l of this.lanterns) if (l.to === undefined && l.x > x0 && l.x < x1) stampBug(ctx, 'cord', l.x, l.y - 46, 1, 1, 4); return; }
     if (layer === 'world') {
       for (const l of this.lanterns) {
         if (l.x < x0 || l.x > x1) continue;
-        const sway = Math.sin(t * 1.3 + l.x) * 1.5, bob = l.to !== undefined ? Math.sin(t * 2) * 2 : 0;
+        const i = this.lanterns.indexOf(l), sway = Math.sin(t * 1.3 + l.x) * 1.5, bob = l.to !== undefined ? Math.sin(t * 2) * 2 : 0;
         if (l.to !== undefined) stampBug(ctx, 'boat', l.x, l.y + 52 + bob);
-        else stampBug(ctx, 'cord', l.x, l.y - 46, 1, 1, 2.2);
-        stampBug(ctx, l.k > 0.3 || l.lit ? 'podLit' : 'pod', l.x + sway, l.y + bob);
+        stampBug(ctx, l.lit ? 'podLit' : 'pod', l.x + sway, l.y + bob);
+        // (its ember answers him as he leans to it)
+        if (!l.lit && i === this.leanTo) stampBug(ctx, 'podLit', l.x + sway, l.y + bob, 1, this.lean * (0.45 + 0.25 * Math.sin(t * 4.2)));
       }
       return;
     }
     // (over the dark: what glows. View px)
     ctx.save();
     ctx.translate(-v.x, -v.y);
-    for (const l of this.lanterns) if (l.lit && l.x > x0 && l.x < x1) stampBug(ctx, 'halo', l.x, l.y, 1.1);
+    for (const l of this.lanterns) if (l.x > x0 && l.x < x1) stampBug(ctx, 'halo', l.x, l.y, 1.1, l.lit ? 1 : this.lanterns[this.leanTo] === l ? 0.6 * this.lean : 0);
+    // his trail, while he is on his way anywhere
+    if (this.mode !== 'sit' && this.mode !== 'gap') this.trail.forEach((q, i) => { const d = Math.hypot(q.x - this.fx, q.y - this.fy); if (d > 10) stampBug(ctx, 'fly', q.x, q.y, 0.85 - i * 0.08, (0.75 - i * 0.1) * Math.min(1, (d - 10) / 24)); });
     for (const b of this.bunches) if (b.x > x0 - 240 && b.x < x1 + 240) this.drawBunch(ctx, b, t);
     this.guides.forEach((g, i) => g.stops.forEach((q, k) => { if (k < this.litStops[i] && q.x > x0 && q.x < x1) { stampBug(ctx, 'halo', q.x, q.y, 0.6); for (let n = 0; n < 3; n++) stampBug(ctx, 'fly', q.x + Math.cos(t * 0.9 + n * 2.1) * 16, q.y + Math.sin(t * 1.3 + n * 2.1) * 10, 0.7); } }));
     this.drawSettle(ctx, host, t);
@@ -384,9 +405,9 @@ export class FirefliesPiece implements StagePiece {
     const g = this.gap(p), mid = Math.max(r.x0, Math.min(r.x1, p.x));
     for (let i = 0; i < SETTLE.n; i++) {
       const hx = mid + Math.sin(i * 2.4 + t * 0.21) * 210, hy = p.y - 170 - ((i * 37) % 90) + Math.sin(t * 0.9 + i) * 12;
-      // (each its own place on him: a spread over his outline that leaves the gap free)
-      const v = (i * 0.618) % 1, w = ((i * 0.377) % 1) * 2 - 1;
-      let sx = p.x + w * (v > 0.55 ? 21 : 25), sy = p.y - 8 - v * 78;
+      // (each its own place on him: spread over head, back and belly, none in the gap)
+      const v = (i * 0.7549 + 0.13) % 1, w = ((i * 0.5698 + 0.41) % 1) * 2 - 1;
+      let sx = p.x + w * (v > 0.62 ? 19 : 25), sy = p.y - 6 - v * 80;
       const dx = sx - g.x, dy = sy - g.y, d = Math.hypot(dx, dy) || 1;
       if (d < SETTLE.gap / 2 + 4) { sx = g.x + (dx / d) * (SETTLE.gap / 2 + 6); sy = g.y + (dy / d) * (SETTLE.gap / 2 + 6); }
       const u0 = Math.max(0, Math.min(1, (this.settled * 1.6 - ((i * 7) % SETTLE.n) / SETTLE.n) / 0.6)), u = u0 * u0 * (3 - 2 * u0);

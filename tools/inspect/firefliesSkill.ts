@@ -39,6 +39,9 @@ export function firefliesBotStep(bot: unknown): { pad: Pad; wait?: true } | null
       else { offWay.delete(b); b.prog.relocate?.(p, true); }
       return null;
     }
+    // (one that floats, its water clear, at his lip: in, and it goes)
+    const boat = w.lanterns.find((l) => l.to !== undefined && l.lit && l.k > 0.96 && Math.abs(l.x - p.x) < l.r + 60 && (l.to - p.x) * dir > 0);
+    if (boat) return { pad: on(dir) };
     const i = w.byLantern(p.x, p.y);
     if (i < 0) {
       // (one further on along his floor, still empty: to it first, whatever the way on after it)
@@ -56,9 +59,12 @@ export function firefliesBotStep(bot: unknown): { pad: Pad; wait?: true } | null
   // under a bunch he would brush
   const float = w.lanterns.find((l) => l.to !== undefined && l.lit && Math.abs(p.x - l.x) < l.r * 1.3);
   const low = w.bunches.find((q) => q.home && (q.x - p.x) * dir > -70 && (q.x - p.x) * dir < UNDER && p.swim && q.y + (q.row.r ?? BUG.r) > p.swim.surfaceY - 24);
-  const down = low ? { down: true } : {};
+  // (as deep as it takes and no deeper: his thumb held down on the bed is a duck, and he stops)
+  const down = low && p.y < low.y + (low.row.r ?? BUG.r) + 96 ? { down: true } : {};
   if (float) {
     const half = Math.max(30, float.r * float.k) + LIGHT.kind, ahead = (p.x - float.x) * dir;
+    // (it has come to its end: out)
+    if (Math.abs(float.x - float.to!) < 6 && (float.to! - float.x0) * dir > 0) return { pad: on(dir) };
     if (ahead > half * 0.32) return { pad: { ...(p.vx * dir > 40 ? on(-dir) : {}), ...down } };
     return { pad: { ...on(dir), ...down } };
   }

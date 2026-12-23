@@ -80,7 +80,8 @@ export const LANTERN = {
   open: 0.6, shut: 1.2,
 } as const;
 /** a floating one waits when he is this share of its circle behind its middle; a bump takes this much of its circle; this many are all of it */
-export const FLOAT = { behind: 0.5, bump: 0.25, bumps: 3 } as const;
+/** (`even`: a light's row counts its quickest at half as much again as its mean; a floating one goes evenly, just under that) */
+export const FLOAT = { even: 1.4, behind: 0.5, bump: 0.25, bumps: 3 } as const;
 /** a fall puts him back to Flicker from no further than this (px) */
 export const BACK_MOST = 900;
 /** the dark: the most a level may ask, what a scattered bunch adds, the most there ever is, Easy's share, how far round him bunches count (px) */
@@ -96,6 +97,8 @@ export function hisBox(p: { x: number; y: number; swim?: unknown }): { x0: numbe
 }
 /** a swimmer's back is this far over his feet; floating (46 under the top) it shows this far over the water */
 const SWIM_TOP = 62, BACK_OVER = 16;
+/** a ball he can jump has its top no higher over the ground than this, one he walks under its foot no lower (px) */
+const OVER_MOST = 140, UNDER_LEAST = 96;
 /** does he touch a ball at (x, y), `r` px */
 export function brushes(p: { x: number; y: number; swim?: unknown }, x: number, y: number, r: number): boolean {
   const b = hisBox(p), dx = x - Math.max(b.x0, Math.min(b.x1, x)), dy = y - Math.max(b.y0, Math.min(b.y1, y));
@@ -150,6 +153,11 @@ export function firefliesFaults(rows: readonly FirefliesLaid[], water: readonly 
         const up = over.y - b.y, least = size + BACK_OVER + 4;
         if (up > size && up < least) bad.push(`${name} hang ${up} px over the water: ${least} or more and he swims under them, ${size} or less and he dives; between the two nobody can tell`);
         if (up < 0) bad.push(`${name} are under the water`);
+        if (up <= size && over.bed - over.y < size + 120) bad.push(`${name}: no way under them, the water is only ${over.bed - over.y} px deep there: ${size + 120} or more`);
+      } else {
+        // (over dry ground there is a way round he can see: over them in a jump, or upright under them)
+        const floor = Math.min(...platforms.filter((p) => p.type === 'solid' && !p.broken && b.x >= p.x && b.x <= p.x + p.width && p.y > b.y).map((p) => p.y));
+        if (Number.isFinite(floor) && floor - (b.y - size) > OVER_MOST && floor - (b.y + size) < UNDER_LEAST) bad.push(`${name}: no way round them: their top is ${Math.round(floor - (b.y - size))} px over the ground (${OVER_MOST} or less and he jumps them) and their foot ${Math.round(floor - (b.y + size))} (${UNDER_LEAST} or more and he walks under)`);
       }
       const at = own(b.light, name);
       if (at) {
