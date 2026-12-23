@@ -1,4 +1,7 @@
-# 7-8 "THE UPPER TEMPLE": the plan (DIRECT-54, Wed 12-23). WAITING FOR THE LEAD'S GO
+# 7-8 "THE UPPER TEMPLE": the plan (DIRECT-54, Wed 12-23). ANSWERED by the lead, 2:30 PM; paper until Matt picks World 7
+
+**Ruled at 2:30 PM:** the storey below swings its floor under him, on both settings, and he SEES it swing: the temple catches him. A miss is one storey, never two. Sideways a quarter wider: yes for the toy, decided on the picture. The lit door must read on the lowest phone too, so **the floor's patch lights up first, and brighter than the door**: it is what is always in view. The cost of storeys at different angles is measured before any art (ENG-W7DIG). Whether there is a second tower at all is Matt's pick.
+**Learned from SCOUT-W7's gray ring, which the lead played ("not mud"):** (1) No hole may come to rest within 150 px of the light, or he hops from a standstill and lands where he was. Five of my storeys broke that; all are laid again, and by the numbers every hole now stops 150 px or more away, both when he starts and when the door stands in the light. On storey 7 the hands move the light, so there the ring must not stick with a hole too near. (2) At least two storeys need another answer than "stand in the light, roll till the door comes": here 5 (the light comes to the door), 7 (hands first, then feet) and 9 (the table comes to him).
 
 Picture: `tower.png`. What 4-9 shows today: `4-9-today.jpg`. Read: plan-78, w7-journey, the cold read, 7-8 in w7-old, `spire/spire.ts`, `direct/level49.ts`.
 **CHECKED** = I ran or saw it today. **GUESS** = nobody has. I stood on eight places of 4-9 on the page, both ways up, and walked on from each; I did not play it from foot to top.
@@ -8,27 +11,27 @@ Matt's word was "Dont know where to climb", and the stills say why. Sideways you
 
 ## The plan in two sentences
 **Every storey has one bright place, where light falls through the open door above. Bring your own dark door into the light, and you can go up.**
-So "where do I climb?" has the same answer in every picture: *the light*. The lit door is over him, its patch is on his floor, and both are on the screen from the moment he steps out (never more than 170 px round from where he comes out; storeys 5 and 7 say otherwise on purpose).
+So "where do I climb?" has the same answer in every picture: *the light*. The lit door is over him, its patch is on his floor, and both are on the screen from the moment he steps out (never more than 185 px round from where he comes out; storeys 5 and 7 say otherwise on purpose).
 
 ## The one picture a child tells a friend about
 **"I was walking and walking and I was still there! The TEMPLE was walking!"**
 
 ## What is new for his thumb
 He treads a face, and a breath later his storey is loose. From then on he holds the thumb left, and stays, and everything on the storey comes to him: a friend, a gap, the door. **A gap only comes as fast as he walks. Let go, and it stops.** He has never had that in his hand: he sets the pace of the danger. When door and light meet, the storey sticks by itself with a clunk. Nobody can be stuck: whichever way he walks, the door is there within one turn, 3.7 s.
-**The two seconds:** the face lies 170 to 290 px from the light. He treads and runs, and has to be in the light when the storey wakes, for there he will stay. If he is late nothing breaks: it still sticks, and he walks over.
+**The two seconds:** the face lies 120 to 250 px from the light. He treads and runs, and has to be in the light when the storey wakes, for there he will stay. If he is late nothing breaks: it still sticks, and he walks over.
 
 ## Storey by storey (ten, 210 px each; quick hand; tries child / grown-up, all GUESS)
 | | s | tries | What he does | If the loose ring goes |
 |---|---|---|---|---|
 | **0 The foot** | 8 | 0 | A lit door in front of him. In, and he comes out of the door above | stays |
 | **1 The temple walks** | 14 | 0 | A light, and no door in sight. Tread, run, walk: it comes round to him. A closed ring, nothing can hurt. **The laugh**, inside 25 s | falls: a quarter turn brings the door |
-| **2 The gap comes too** | 14 | 1/0 | The same, with a gap of 160 on either side. He hops it when it gets to him | falls: the turn takes his ledge away (the brief's first price) |
-| **3 Which way?** | 14 | 1.5/0.5 | Right: 445 px and one wide gap, 270. Left: 560 px, a gap of 100, petals | changes: turn it, or go round |
+| **2 The gap comes too** | 14 | 1/0 | The same, with one gap either way, 150 and 160. He hops it when it gets to him | falls: the turn takes his ledge away (the brief's first price) |
+| **3 Which way?** | 14 | 1.5/0.5 | Left: 420 px and a gap of 100. Right: 585 px, one wide gap, 270, and all the petals | changes: turn it, or go round |
 | **4 Rest** | 8 | - | A lit door, a bench, three carved friends. FLAG | stays |
 | **5 With his hands** (THE TURN) | 16 | 0 | No face on his floor. His door is in plain sight and it is the LIGHT that is missing. A stone thumb sticks out from under the ring above. He hangs on it and goes hand over hand: the ring over him rolls, and the light comes to the door. Closed floor under him | falls, and the turn is the brief's: a thumb that turns the ring above |
 | **6 The head** | 16 | 1.5/0.5 | One gap and one old head. **The gap comes when he walks. The head comes anyway.** Its shadow shows on the edge first | the head stays, the gap falls |
 | **7 The eyelid** | 20 | 1.5/0.5 | His door is behind a slab that hangs from the ring above. Hands first, over a gap; that moves the light too. Then feet. FLAG | changes: two faces |
-| **8 THE HARD ONE** | 18 | 2.5/1 | The door half a turn off. Left one gap of 220, right two of 120 and 80, and the head. The flag is one door away | changes: two faces, one head |
+| **8 THE HARD ONE** | 18 | 2.5/1 | The door half a turn off. Left one gap of 175, right two of 80 with a stone between, and the head. The flag is one door away | changes: two faces, one head |
 | **9 The table** | 10 | 0 | see below | falls: he walks round it himself |
 
 **In all** 2:18 for a quick hand, five minutes or so for a child. Tries 8 / 2.5; asked 8 / 3. That is close to the two-minute floor: if a quick bot comes under, a storey is added between 6 and 7, never a longer walk.
@@ -36,7 +39,7 @@ He treads a face, and a breath later his storey is loose. From then on he holds 
 
 ## A miss
 He falls through his own gap to the storey below, never further. It is still awake, and its light has moved: roll his door to it, one turn at most, and up again. About 6 to 10 s (GUESS; the bar is 12).
-**The hole in this:** on a tower that rolls, the gap below may lie right under the gap above, and he would fall two. So **the storey below swings its floor under him** as he falls, with a grunt. At most about 160 px, and it fits them: they would be horrified to drop anyone. If that can't be done, no two storeys with gaps may follow each other.
+**The hole in this:** on a tower that rolls, the gap below may lie right under the gap above, and he would fall two. So **the storey below swings its floor under him** as he falls, with a grunt. At most about 160 px, and it fits them: they would be horrified to drop anyone. (Ruled: yes.)
 
 ## The last 20 seconds
 Storey 8, then the door, and he is on the top. The wall is the band, whole, and it is loose already. He walks, and the friends go by, arguing. Half a turn is enough to have seen all ten: five in front of him at the start, five at the end. Then the gap in the bench rolls round to him, the last door is in it, and it sticks. He stands in the gap. He turns to tell somebody. VERY.
@@ -71,6 +74,4 @@ A storey must be over 190 or he double-jumps past the doors (4-9's file: a doubl
 ## What would prove it wrong, and for you to decide
 - Somebody holds left on SCOUT-W7's toy and says nothing for ten seconds: then the ring goes, and I'd take the other card.
 - C costs too much on a phone. Ask for that number before any art.
-1. Does Matt want a second tower at all? This one looks like 4-9 on a postcard and plays like nothing we have.
-2. The floor that swings under him (G): yes or no.
-3. Sideways, a smaller Pokey and the way in plain sight: yes or no.
+Does Matt want a second tower at all? This one looks like 4-9 on a postcard and plays like nothing we have.
