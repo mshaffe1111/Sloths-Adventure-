@@ -31,6 +31,8 @@ export const SCHOOL = { see: 420, from: 110, after: 0.45, first: 8, each: 5, top
 export const SHAKE = { still: 0.25, lasts: 0.85, within: 8 } as const;
 /** from a deck's top to the underside of its planks (px) */
 const PLANKS = Math.floor((DECK.h - DECK.top) / DECK.k) - 1;
+/** how far down a post goes in a water: to its bed, or till the gray has it */
+const bedOf = (r: OpenWaterRow): number => Math.max(r.y + FOOT.gray, r.bed + 4);
 /** a bank's end rounds off over this much of it (px) */
 const EDGE = 34;
 const TRAIL = 72, RINGS = 28, DROPS = 64, /** a crown's life (s) */ CROWN = 0.55;
@@ -109,12 +111,12 @@ export class OpenWaterPiece implements StagePiece {
       if (!ground) {
         // (laid into the water: down to its bed)
         const w = this.waterAt(d.x, foot);
-        if (w) post.foot = Math.max(foot, w.y + FOOT.gray, w.bed + 4);
+        if (w) post.foot = Math.max(foot, bedOf(w));
         return { post, earth: false };
       }
       // (the earth in front hides its foot: a little way into it. Where the bank rounds off there is none in front: there it goes on down behind it, into the water beside)
       const by = this.rows.find((q) => q.y > ground.y && d.x + half > q.x0 && d.x - half < q.x1), end = !!by && (d.x - half < ground.x + EDGE || d.x + half > ground.x + ground.width - EDGE);
-      return { post, earth: true, behind: { ...post, foot: end ? by!.y + 26 : foot + Math.min(54, ground.height - 14) }, by: end ? by : undefined };
+      return { post, earth: true, behind: { ...post, foot: end ? bedOf(by!) : foot + Math.min(54, ground.height - 14) }, by: end ? by : undefined };
       // (a taller stand is behind a lower one: its posts first)
     }).sort((a, b) => a.post.top - b.post.top);
     this.mudAt = this.rows.map(() => NaN);
@@ -486,7 +488,7 @@ export class OpenWaterPiece implements StagePiece {
       const r = this.waterAt(post.x, post.foot - 7), hid = earth && !r;
       if (hid !== (layer === 'under')) continue;
       const w = hid ? by : r;
-      drawLashed(ctx, hid ? behind! : post, v, w ? { y: w.y, deep: w.kind === 'gray' ? FOOT.gray : Math.max(1, post.foot - w.y), gray: w.kind === 'gray', moves: w.y !== this.laidAt[this.rows.indexOf(w)] } : undefined);
+      drawLashed(ctx, hid ? behind! : post, v, w ? { y: w.y, deep: w.kind === 'gray' ? FOOT.gray : Math.max(1, (hid ? behind! : post).foot - w.y), gray: w.kind === 'gray', moves: w.y !== this.laidAt[this.rows.indexOf(w)] } : undefined);
     }
   }
   /** the water over a foot at (x, y) as it stands now: the highest, where two lie over each other */
@@ -673,12 +675,15 @@ export class OpenWaterPiece implements StagePiece {
 const LIGHT_CLEAR = 110;
 /** how far in under a bank's face that leans back the bed's sand runs (px), thinning out to nothing */
 const UNDER_FACE = 84;
+/** a shelf's sand against the bank it grows from runs in this far (px): a tongue, no more (ENG-W6HERD). A shelf's own side over a deeper bed always leans back as
+ *  it is painted: that bed runs in under it as under any face, where it had stopped at a straight cut */
+const UNDER_SLAB = 48;
 /** a wall this low (px) has no lean to run in under */
 const LOW_WALL = 120;
 /** the top of the bank whose `side` stands at x, or nothing's: far up */
 const bankTop = (banks: readonly Platform[], x: number, side: 'left' | 'right'): number => banks.find((q) => Math.abs((side === 'left' ? q.x : q.x + q.width) - x) < 6)?.y ?? -Infinity;
 /** the beds' ends against the painted ground: worn off at a shelf's open edge, run on in under a face that leans back, flush to a straight one */
-function fitBeds(r: OpenWaterRow, all: Bed[], platforms: readonly Platform[]): void {
+export function fitBeds(r: OpenWaterRow, all: Bed[], platforms: readonly Platform[]): void {
   const beds = all.filter((b) => b.top === undefined);
   // (one step of the reading, 5 px, where a floor's end and a hanging thing's are not at one x: no bed)
   for (const b of all) if (b.top !== undefined && b.w1 - b.w0 < 8) b.bare = true;
@@ -702,7 +707,7 @@ function fitBeds(r: OpenWaterRow, all: Bed[], platforms: readonly Platform[]): v
     // (the wall over it at that end: another bed's side, or the bank's. A low one, a shelf's bank, stands straight: the sand meets it flush)
     const upL = b.y - (l ? l.y : bankTop(banks, b.w0, 'right')), upR = b.y - (q ? q.y : bankTop(banks, b.w1, 'left'));
     if ((l && l.y > b.y) || drops(b.w0, 'w1', b.y) || (upL > 0 && upL <= LOW_WALL && hangs(b.w0, 'right', b.y))) b.endL = 'open';
-    else if (upL > LOW_WALL && leans(b.w0, 'right', b.y)) { b.endL = 'under'; b.x0 = b.w0 - UNDER_FACE; }
+    else if (upL > LOW_WALL && (l || leans(b.w0, 'right', b.y))) { b.endL = 'under'; b.x0 = b.w0 - (q && q.y > b.y ? UNDER_SLAB : UNDER_FACE); }
     // (a step of its own ground: the sand has drifted in against it and thins out, it never ends on a cut. Not on a
     // shelf with an open edge: that is a thin slab of its own; ENG-W6TIDE)
     else if (l && upL > 0 && upL <= LOW_WALL && !(q && q.y > b.y)) { b.endL = 'under'; b.x0 = b.w0 - UNDER_FACE; drifts.add(b); }
@@ -719,7 +724,7 @@ function fitBeds(r: OpenWaterRow, all: Bed[], platforms: readonly Platform[]): v
     if (onR) b.x1 = b.w1;
     else if ((q && q.y > b.y) || drops(b.w1, 'w0', b.y) || (upR > 0 && upR <= LOW_WALL && hangs(b.w1, 'left', b.y))) b.endR = 'open';
     else if (q && q.w1 - q.w0 < UNDER_FACE * 2 && beds[i + 2]?.y === b.y) b.x1 = q.w1;
-    else if ((q && upR > 0 && upR <= LOW_WALL && b.endL !== 'open') || (upR > LOW_WALL && leans(b.w1, 'left', b.y))) { b.endR = 'under'; b.x1 = b.w1 + UNDER_FACE; if (upR <= LOW_WALL) drifts.add(b); }
+    else if ((q && upR > 0 && upR <= LOW_WALL && b.endL !== 'open') || (upR > LOW_WALL && (q || leans(b.w1, 'left', b.y)))) { b.endR = 'under'; b.x1 = b.w1 + (b.endL === 'open' ? UNDER_SLAB : UNDER_FACE); if (upR <= LOW_WALL) drifts.add(b); }
     else if (upR > 0 && upR <= LOW_WALL && b.endL === 'open') b.endR = 'open';
   });
   // (the foot of a wall under what hangs on it, broken earth, protoArt.ts nooks: the sand thins out just inside it, or on a thin shelf meets it flush)

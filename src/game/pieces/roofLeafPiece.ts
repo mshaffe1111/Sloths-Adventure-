@@ -17,7 +17,7 @@ import { BELL_RANG } from '../lunchBell.ts';
 /** how near a leaf is one he can see shut (px), and how long somebody takes to come (s) */
 const SEES = 700, COMES = 0.6;
 /** how far up the roof draws at noon (px) */
-const LIFT = 330;
+const LIFT = 520;
 /** no vine further than this is one he goes to from here (px; the hand: over 540 nobody has it, tools/difficulty/leafHand.ts --sweep) */
 const GLIDE_MOST = 540;
 /** the one that stays shut: it shakes this long, and again after this long while he is by it (s) */

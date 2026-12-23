@@ -13,6 +13,7 @@ import assert from 'node:assert/strict';
 import { KIT_FRAMES } from './kitAtlasData.ts';
 import { PROTO_FRAMES } from './protoAtlasData.ts';
 import type { Platform } from './types.ts';
+import { W6_TRUNK } from './w6TrunkArt.ts';
 
 const G = globalThis as unknown as Record<string, unknown>;
 G.Image ??= class {
@@ -71,6 +72,8 @@ test('a climb whose top carries a perch ends at its top (no trunk above the walk
     for (let i = 0; i < 50 && !protoArtReady(); i++) await new Promise((r) => setTimeout(r, 5));
     assert.ok(protoArtReady(), `World ${w}: the stubbed sheets loaded`);
     const trunkRects = [PROTO_FRAMES.trunk, KIT_FRAMES[w]?.trunk].filter(Boolean).map((f) => [f!.x, f!.y, f!.w, f!.h].join(','));
+    // (World 6 draws its climbs from a picture of their own, always the whole of its width: w6TrunkArt.ts)
+    const isTrunk = (src: number[]) => trunkRects.includes(src.join(',')) || (w === 6 && src[0] === 0 && src[2] === W6_TRUNK.w);
     const platforms = CASES.map((c) => c.p);
     const vines = CASES.map((c) => ({ vineType: 'tree_climb', x: c.trunkX, topY: Y - 2, bottomY: Y + 440 }));
     const { ctx, draws } = recorder();
@@ -79,7 +82,7 @@ test('a climb whose top carries a perch ends at its top (no trunk above the walk
       const tag = `W${w} ${c.name} (climb x ${c.trunkX})`;
       // (the climb's trunk pieces: its frame's pictures drawn over the climb's x, where they show)
       const shown = draws
-        .filter((d) => trunkRects.includes(d.src.join(',')) && d.box.x0 < c.trunkX && d.box.x1 > c.trunkX)
+        .filter((d) => isTrunk(d.src) && d.box.x0 < c.trunkX && d.box.x1 > c.trunkX)
         .map((d) => ({ y0: d.clip ? Math.max(d.box.y0, d.clip.y0) : d.box.y0, y1: d.clip ? Math.min(d.box.y1, d.clip.y1) : d.box.y1 }))
         .filter((s) => s.y1 - s.y0 > 0.5);
       if (!shown.length) { misses.push(`${tag}: no trunk piece drawn (nothing to read)`); continue; }

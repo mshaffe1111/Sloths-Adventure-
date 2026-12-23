@@ -2,8 +2,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { headlessCanvas } from './headlessDom.ts';
-import { footPlain, shaftWalk, STILT, stiltCut, underWater, type Stilt } from './w6Stilt.ts';
+import { FOOT, footPlain, shaftWalk, STILT, stiltCut, underWater, type Stilt } from './w6Stilt.ts';
 import { OpenWaterPiece } from './pieces/openWaterPiece.ts';
+import { PlankPiece } from './pieces/plankPiece.ts';
+import { plankFault } from './plankWalk.ts';
 import type { GeneratedStage } from './stageGenerator.ts';
 
 /** the rows a walk lays, one after another */
@@ -41,7 +43,7 @@ test('a taller stand\'s posts are drawn before a lower one\'s, however the level
 test('on the ground its foot goes on into the earth in front of it; at the very end of a bank, on down behind it into the water', () => {
   const s = laid([{ n: 'stilt', x: 1200, b: 1300, w: 28, foot: 1566 }, { n: 'stilt', x: 1004, b: 1300, w: 28, foot: 1566 }]), at = (x: number) => s.stilts.find((q) => q.post.x === x)!;
   assert.ok(at(1200).earth && at(1200).behind!.foot > 1590 && !at(1200).by);
-  assert.ok(at(1004).earth && at(1004).by!.y === 1600 && at(1004).behind!.foot > 1600);
+  assert.ok(at(1004).earth && at(1004).by!.y === 1600 && at(1004).behind!.foot >= 1600 + FOOT.gray, 'till the gray has it');
 });
 test('no post is drawn from a picture more than 2.5 times its size (the draw check counts those), the thinnest the levels lay among them', () => {
   for (const w of [14, 16, 20, 23, 24, 25, 28, 40, 62]) { const k = w / STILT.w; assert.ok(stiltCut(k) / k <= 2.5 && stiltCut(k) / k >= 0.99, `${w} wide: ${(stiltCut(k) / k).toFixed(2)}`); }
@@ -76,4 +78,18 @@ test('THE ORDER: the pictures a water is dressed in, then the posts, both before
     assert.ok(by.under.length > 0, 'the one on dry ground, behind the earth');
     assert.ok(!by.world.includes('picture') && !by.world.includes('post'), 'nothing of either over the floors');
   } finally { [g.Image, g.document] = was; }
+});
+test('planks on the old rope: said on planks or a hung board only, and tied some way over them', () => {
+  const f = { x0: 0, x1: 170, y: 1130, crumble: true, thin: 22, planks: true as const };
+  assert.equal(plankFault({ ...f, ropes: true }), null);
+  assert.equal(plankFault({ ...f, ropes: 800 }), null);
+  assert.match(plankFault({ ...f, ropes: 1110 })!, /no way over it/);
+  assert.match(plankFault({ x0: 0, x1: 170, y: 1130, thin: 22, ropes: true })!, /hangs on none/);
+});
+test('what planks hang on is tied where the level says; else to the floor over them, or out of sight', () => {
+  const p = (ropes?: true | number) => ({ ...plat(400, 1130, 170, 22), id: 1, type: 'fragile', planks: true, ...(ropes !== undefined ? { ropes } : {}) }), roof = { ...plat(300, 600, 400, 40), id: 2 };
+  const up = (all: object[], w: object) => (new PlankPiece({ platforms: [w, ...all] } as unknown as GeneratedStage, [w] as never, []) as unknown as { walks: Array<{ ends: Array<{ by: string; up: number }> }> }).walks[0].ends.map((e) => e.up);
+  assert.deepEqual(up([roof], p(800)), [800, 800]);
+  assert.deepEqual(up([roof], p(true)), [636, 636]);
+  assert.deepEqual(up([], p()), [-Infinity, -Infinity]);
 });
