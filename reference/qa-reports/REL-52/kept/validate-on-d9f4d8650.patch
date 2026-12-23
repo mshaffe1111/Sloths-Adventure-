@@ -1,7 +1,7 @@
 From b7975866def3cf437a06292d5310466fbb61af38 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 23 Dec 2026 15:19:30 +0000
-Subject: [PATCH 01/12] The route takes only the ways the game allows, on every
+Subject: [PATCH 01/13] The route takes only the ways the game allows, on every
  stage: no dropping through the ledge he stands on, no landing under a ledge
  in between, and that ledge is the way; a slide is no fall; rotten wood that
  goes before a run is a hop. validate.test.ts 42 of 43 [skip ci]
@@ -117,7 +117,7 @@ index e060e886d..76ecec228 100644
 From e0288468df7ec251832a392594ad97299f6d8dcd Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 23 Dec 2026 15:28:55 +0000
-Subject: [PATCH 02/12] The fall model is asked only where wood lies in the
+Subject: [PATCH 02/13] The fall model is asked only where wood lies in the
  way; a plain step down stays a step, a landing keeps his footing's width
  [skip ci]
 
@@ -183,7 +183,7 @@ index 76ecec228..4f5200e4a 100644
 From 41c33ce821f78c8a01fb635757cabbe5fe84a683 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 23 Dec 2026 15:30:34 +0000
-Subject: [PATCH 03/12] validate.test.ts 42 of 42 and run by CI: case 42 is
+Subject: [PATCH 03/13] validate.test.ts 42 of 42 and run by CI: case 42 is
  retired (the lead's ruling, 12-23)
 
 It asked that a fall inside a stage's `fallZones` is never the way down. No stage and no game code sets or reads that field: it belonged to the World 1
@@ -344,7 +344,7 @@ index e4af937ab..3b7875dec 100644
 From 0e6eca7190b1717fccf3cbef693d0fe9a1ae76e4 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 23 Dec 2026 15:35:24 +0000
-Subject: [PATCH 04/12] The padding reader reads every kind of stage: a rolled
+Subject: [PATCH 04/13] The padding reader reads every kind of stage: a rolled
  one's closing ketsu and goal, a hand-made one's last number; what it cannot
  read it says. It knew the old mixer's word alone and judged nothing since.
  Three planted tests [skip ci]
@@ -528,7 +528,7 @@ index 56d656741..4dcdaf6a4 100644
 From 43d3a4b3a9e8b0e109e2d784b95e758c3631396a Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 23 Dec 2026 15:42:36 +0000
-Subject: [PATCH 05/12] The fall clock stays with towers and spires: where he
+Subject: [PATCH 05/13] The fall clock stays with towers and spires: where he
  lands is truth on every stage, the clock is the meter's own [skip ci]
 
 Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
@@ -598,7 +598,7 @@ index 4f5200e4a..2a1f35852 100644
 From 5f1d9ace98992aebdafb9270ba4175da0e557e19 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 23 Dec 2026 15:46:42 +0000
-Subject: [PATCH 06/12] The route's report, with its open points [skip ci]
+Subject: [PATCH 06/13] The route's report, with its open points [skip ci]
 
 Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01FhBbYNkzDVWVCfHCwa76yD
@@ -642,7 +642,7 @@ index 000000000..53797d2aa
 From 2cd3d042eafc09b3f4bf5bf94d3578d87cbb4882 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 23 Dec 2026 17:06:37 +0000
-Subject: [PATCH 07/12] Two lines, by name: the seed lists, the calibration and
+Subject: [PATCH 07/13] Two lines, by name: the seed lists, the calibration and
  the meter keep the line they were proven on, hand-made levels are read on the
  true one (the lead's ruling, 12-23). No layout and no calibration run moves
  [skip ci]
@@ -1163,7 +1163,7 @@ index 4dcdaf6a4..98beb8496 100644
 From 02260726d02a4001b8792ce92042e672bd139872 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 23 Dec 2026 17:07:57 +0000
-Subject: [PATCH 08/12] The route's report: 5-1 flown, both settings [skip ci]
+Subject: [PATCH 08/13] The route's report: 5-1 flown, both settings [skip ci]
 
 Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01FhBbYNkzDVWVCfHCwa76yD
@@ -1200,7 +1200,7 @@ index 75d08bc71..7ac075e56 100644
 From b9f3fc3d28ca4bb3a3c5418a0060a8dc612006ea Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 23 Dec 2026 17:22:58 +0000
-Subject: [PATCH 09/12] The route's report: world1's cases, and how far the
+Subject: [PATCH 09/13] The route's report: world1's cases, and how far the
  other files are [skip ci]
 
 Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
@@ -1229,7 +1229,7 @@ index 7ac075e56..c9c1a1d71 100644
 From ed5cd105b6ea7d2283b8bc7428de9edd0c17aa36 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 23 Dec 2026 18:24:03 +0000
-Subject: [PATCH 10/12] teachFirstScan.ts: one name was declared twice since
+Subject: [PATCH 10/13] teachFirstScan.ts: one name was declared twice since
  a9ba1ee53, cured; the report says what tsc does not read [skip ci]
 
 Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
@@ -1273,7 +1273,7 @@ index 568e9ce48..e830b9e3f 100644
 From e5ec3cc9f83df4d9784094d9dfd6708f44d3e40b Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 23 Dec 2026 19:52:49 +0000
-Subject: [PATCH 11/12] The route's report: the other files, and the tracing
+Subject: [PATCH 11/13] The route's report: the other files, and the tracing
  time read alone [skip ci]
 
 Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
@@ -1308,7 +1308,7 @@ index b70052556..5d16a9784 100644
 From 3973f37e2d8cc833e0b7773868aa68fde80bfe49 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 23 Dec 2026 19:57:50 +0000
-Subject: [PATCH 12/12] The meter on the 26 hand-made levels, proven line
+Subject: [PATCH 12/13] The meter on the 26 hand-made levels, proven line
  against true: it reads 5 of them [skip ci]
 
 Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
@@ -1358,6 +1358,79 @@ index 000000000..e1bd5e882
 +| 5-7 | yes | 114.3 -> 114.4 48.1 -> 48.1 |
 +| 5-8 | yes | 7.8 -> 10.4 13.3 -> 15.5 |
 +| 5-9 | NO | unpriced piece move:presumed |
+-- 
+2.43.0
+
+
+From 7c0f50df53cc0ab4ec74dcc812a47d4aeb00a556 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 20:46:12 +0000
+Subject: [PATCH 13/13] A room that makes him stand and wait is caught: a
+ grown-up's play is at most 8 s over the time model, slow rooms planted (the
+ lead, 12-23; for after 0.10.21) [skip ci]
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01FhBbYNkzDVWVCfHCwa76yD
+---
+ reference/qa-reports/ROUTE-42/REPORT.md |  6 +++++-
+ src/game/stageTimeRooms.test.ts         | 19 +++++++++++++++++++
+ 2 files changed, 24 insertions(+), 1 deletion(-)
+
+diff --git a/reference/qa-reports/ROUTE-42/REPORT.md b/reference/qa-reports/ROUTE-42/REPORT.md
+index 5d16a9784..b461121dc 100644
+--- a/reference/qa-reports/ROUTE-42/REPORT.md
++++ b/reference/qa-reports/ROUTE-42/REPORT.md
+@@ -23,7 +23,7 @@ route.ts and beats.ts and with the new ones on `proven`: every move, every secon
+ 102 stages, recorded on 77d355947, checked here): 102 of 102 unchanged.
+ Tests: tierBots 9 of 9 (all 200 calibration runs replay as committed), seedlist 16 of 16, libstage 5 of 5, validate 46 of 46 (one new: the two lines, by name). tsc clean.
+ world1.test.ts (not in CI, on the known list): case 1 is green again and 4 stays green with the padding reader; 2, 3, 5 and 6 are red as they were on 77d355947.
+-Of the other 184 files that stand on the route 181 are green, world1 is the one red; darkBots ran past my 25-minute limit (no case failed; it takes 53 on a full machine) and is run again with room. teachFirstScan.test.ts was red by my own slip (one name declared twice in
++Of the other 184 files that stand on the route 181 are green, world1 is the one red; darkBots is green too, 42 of 42 in 51 minutes (it had run past my first limit of 25). teachFirstScan.test.ts was red by my own slip (one name declared twice in
+ teachFirstScan.ts), cured, 7 of 7. "tsc clean" above had not seen it: tsconfig.json leaves tools/ out, so tsc reads only the tools that src/ imports. Every changed file is now also put through esbuild.
+ 
+ ## Known limit
+@@ -37,3 +37,7 @@ On small stones a held jump clears, it reads the slow, careful child (8-4 Easy,
+    (+1.5, +0.9), 5-4 (+0.6, +1.4) and 5-5 (+0.9 both); no other hand-made level moves over half a second. Moving the meter there is the lead's call.
+ 3. **Rolled levels keep a line that can pass through a ledge** (8-4 is the worst: 11.6 s). That is the price of the ruling, written here so nobody takes 8-4's reading for the truth.
+ 4. Tracing takes a little longer on the true line: 123 and 148 ms a route on the proven one, 169 and 181 on the true one (26 hand-made levels, twice in turns, nothing beside it).
++
++## On 0.10.21's head d9f4d8650 (12-23, 3:45 PM ET)
++Eleven commits, no clash. Green there so far: validate 46, routeFalls 9, routeWalls 2, routeHumps 4, teachFirstScan 7, ciTests 4, stageTimeRooms 3. The meter: METER.md.
++stageTimeRooms.test.ts has a third case (the lead, 12-23): a grown-up's play of a level of rooms is at most 8 s over the model, with slow rooms planted.
+diff --git a/src/game/stageTimeRooms.test.ts b/src/game/stageTimeRooms.test.ts
+index 69c8eb328..33521cc53 100644
+--- a/src/game/stageTimeRooms.test.ts
++++ b/src/game/stageTimeRooms.test.ts
+@@ -10,6 +10,8 @@ import { generateStage } from './stageGenerator.ts';
+ import { MODEL_FAST, MODEL_TYPICAL, modelStage, playedRoute, TIME } from './stageTime.ts';
+ import { castRun } from '../../tools/inspect/castBots.ts';
+ import type { W5Extras } from './w5Kit.ts';
++import { TURNS } from './direct/level59Rooms.ts';
++import { MOON5 } from './w5Moon.ts';
+ 
+ const roomsOf = (st: ReturnType<typeof generateStage>) => (st as unknown as { proto?: { w5?: W5Extras } }).proto?.w5?.rooms?.rooms.length ?? 0;
+ const LEVELS = generateAllLevels().filter((l) => !l.secret);
+@@ -36,3 +38,20 @@ test('the rooms\' time is read off the rooms: one room fewer is one room\'s time
+     assert.ok(Math.abs(modelStage(st).total - modelStage(less).total - TIME.roomSec) < 1e-6, id);
+   }
+ });
++
++/** a grown-up's play of a level of rooms is at most this much longer than the model says (s): the row above cannot see a room that makes him stand and wait, it only
++ *  gets greener (the lead, 12-23). Read on 5-9 that day: 1.3 over; with the valley's slow flowers in its rooms 27.5, with room 13's leaves in
++ *  their old order too 11.6 */
++const OVER = 8;
++const over = (id: string) => (castRun('adult', 'normal', id, 1) as unknown as { time: number }).time - modelStage(roomed.find((q) => q.id === id)!.st, MODEL_TYPICAL).total;
++
++test('no room makes him stand and wait: a grown-up\'s play is at most 8 s over the model; planted: the valley\'s slow breath in 5-9\'s rooms, and it is', () => {
++  for (const { id } of roomed) assert.ok(over(id) <= OVER, `${id}: ${over(id).toFixed(1)} s over the model`);
++  const kept = structuredClone(TURNS);
++  try {
++    for (const k of Object.keys(TURNS) as Array<keyof typeof TURNS>) Object.assign(TURNS[k].normal, { light: MOON5.normal.light, shade: MOON5.normal.shade, over: MOON5.normal.over });
++    const slow = over('5-9');
++    assert.ok(slow > OVER, `planted: the slow rooms read ${slow.toFixed(1)} s over, and must be past ${OVER}`);
++  } finally { for (const k of Object.keys(TURNS) as Array<keyof typeof TURNS>) Object.assign(TURNS[k].normal, kept[k].normal); }
++  assert.ok(over('5-9') <= OVER, 'and the rooms are as they were again');
++});
 -- 
 2.43.0
 
