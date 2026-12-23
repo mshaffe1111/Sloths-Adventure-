@@ -2,6 +2,8 @@
 
 **Read, not played.** World 6 from `w6-plan.md` and its levels' own pages, World 7 from its plans, Worlds 8 to 10 from the journeys, SCOUT-W6's deeper pages and my first choices. Only World 6 is being built, and today's 8-4. Tries lost are aims for a child on Normal; none is counted. DIRECT-52 has read 7-1 to 7-6 already (`W7-ONE-EVENING`); I repeat nothing from there. ◇ = Matt has not picked.
 
+**RULED by the lead, 4:16 PM: YES to all six, and to points 5, 8 and 9.** Added: 9-7's "in" goes into gray before anything else of that level. 10-9's law is "a friend doesn't drop you", its laugh the friend's embarrassment. 10-4's wall is World 10's first toy, once World 7's lanes come free. "I am so sorry!" may not be cut. 8-7 is the first picture to go if one must. It all stands in the three journeys now.
+
 ## The worst three
 
 ### 1. 8-6 and 9-7 are the same game twice ◇
@@ -69,7 +71,7 @@ The runner-up is 7-8 and 7-9, two nines, but 7-9 costs no hearts and the boss af
 | *7-10* | do it, and be gone | his hand | "Oof!" | 7 |
 | **8-1** ◇ | let go; tap | the whole way, before he sleeps | "I walked." | 4 |
 | **8-2** ◇ | four ways, draw a tail | the far side | nobody | 5 |
-| **8-3** ◇ | let go in time | two friends who don't agree | both of them | 6 |
+| **8-3** ◇ | steer in the air, land on the end | where the monkey is | the monkey, going up | 6 |
 | **8-4** | carry, hurry a little | how bright the jar is | nobody | 6 |
 | **8-5** ◇ | puff, come down on top | who is higher | a very offended moth | 8 |
 | **8-6** ◇ | puff, land softly | where nobody is lying | the owl, who turns over | 5 |
@@ -83,7 +85,7 @@ The runner-up is 7-8 and 7-9, two nines, but 7-9 costs no hearts and the boss af
 | **9-4** ◇ | get under it, tap | a glow over a wall | whoever is sulking | 5 |
 | **9-5** ◇ | flick, four ways | which stones are still red | nobody | 9 |
 | **9-6** ◇ | fill, slide, catch | who is nearest | a jaguar who looks round first | 7 |
-| **9-7** ◇ | steer on the out, hold on on the in | which way the ash blows | the snore | 8 |
+| **9-7** ◇ | steer on the out, hold on on the in. **The "in" goes into gray first; no fun there, and the Super Mario Bros. 3 card comes first** | which way the ash blows | the snore | 8 |
 | **9-8** ◇ | draw a line, come back | the loose needle | the beak, on wrong | 6 |
 | **9-9** ◇ | carry one, put it back | shapes in the dust | the bat, and a sock | 9 to 10 |
 | *9-10* | keep it going; then don't | the coal | he does, on the other bank | 8 |
@@ -98,7 +100,7 @@ The runner-up is 7-8 and 7-9, two nines, but 7-9 costs no hearts and the boss af
 | **10-9** | stand still beside somebody | whose collar goes dark | a snake, in a knot | 8, *5* |
 | *10-10* | don't go where he strikes | the club | he loses count | 9 |
 
-**What the columns say.** Hands: with 9-7 mended no two levels ask the same of the thumb for the same reason. A picture with a four-way thumb: 7-3, 7-6, 8-2, 8-7, 9-5, 9-8, 10-3, and 9-9 if it stays a picture. **Laughs: every level of Worlds 6 and 7 has one but 6-6. In World 10, from 10-1 to 10-5, only 10-2 and 10-3 do.** That is right for the night it is, and it is why Pell's "I am so sorry!" may not be cut.
+**What the columns say.** Hands: with 9-7 mended no two levels ask the same of the thumb for the same reason. A picture with a four-way thumb: 7-3, 7-6, 8-2, 8-7, 9-5, 9-8 and 10-3. **Laughs: every level of Worlds 6 and 7 has one but 6-6. In World 10, from 10-1 to 10-5, only 10-2 and 10-3 do.** That is right for the night it is, and it is why Pell's "I am so sorry!" may not be cut.
 
 ## To rule
 **1:** 9-7 without the puff (its card is changed, still held). **2:** the picture's surprise only in 7-3 and 7-6, gone from 9-8 and 10-3. **2b:** 9-9 from the side; then I redraw its little film. **3:** 10-9 at 4 or 5. **4:** the fireflies' one law, with Dot's line. **5:** 7-6's palm flat. **6:** the seesaw as 8-3's first choice; then I draw it.

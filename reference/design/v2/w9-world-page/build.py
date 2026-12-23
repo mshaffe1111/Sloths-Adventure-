@@ -16,11 +16,11 @@ L=[
  ''.join(R(5+c*17,5+r*17,14,14,3,BLK if (c,r) in((0,2),(0,1),(1,1)) else RED) for r in range(3) for c in range(3))+P(29,29)),
 ('9-6','Ash Fields','#8d8078','#130e0a','Slide every hunter a drink before he reaches you.','Tapper','nobody is chased off. Some pass their drink on.',
  ''.join(R(0,y,58,4,1,B) for y in(24,50))+P(8,42)+R(20,41,7,9,2,'#4a90c8')+A('M30 45h9m-4-4l4 4l-4 4')+ball(50,41,7,'#c98a3f')+eyes(50,40,2.6)+ball(46,15,7,'#8a5a34')+eyes(46,14,2.6)),
-('9-7','Vent Riding','#6d3a4b','#fff0f2','Tap to stay up on the warm air. Hold on when it goes back in.','Balloon Fight','it’s the mountain, snoring. Don’t wake it.',
+('9-7','Vent Riding','#6d3a4b','#fff0f2','Out, and the warm air carries you up. In, and you hold on to a rock.','Balloon Fight','it’s the mountain, snoring.',
  f'<path d="M12 18q17-18 34 0q-17-5-34 0z" fill="#6fa14a" stroke="{E}" stroke-width="1.6"/>'+P(29,26)+A('M17 52v-12m-4 4l4-4l4 4')+A('M41 52v-12m-4 4l4-4l4 4')),
 ('9-8','Pell’s Thread','#4b2740','#fdeef8','Draw a line all the way back, and that bit fills with stitches.','Qix','it turns into a picture of Dot, with her beak on wrong.',
  R(6,6,46,46,3,'#f0e2c8')+f'<path d="M6 6h27v24h-27z" fill="{DOT}" stroke="{E}" stroke-width="1.6"/>'+f'<path d="M33 30v14h-27" fill="none" stroke="#c23b1e" stroke-width="2.6" stroke-dasharray="4 3"/>'+P(33,30,6)),
-('9-9','The Drake’s Hoard','#5e2420','#fff0e6','Carry one thing at a time, and put each one back.','Adventure on the Atari','a bat keeps swapping it, mostly for a sock.',
+('9-9','The Drake’s Hoard','#5e2420','#fff0e6','Carry one thing, put it back. Can’t climb with full hands? Drop it down the hole first.','Adventure on the Atari','a bat keeps swapping it, mostly for a sock.',
  f'<path d="M8 38v10q0 5 6 5h8v-6h-6v-9z" fill="#c9553f" stroke="{E}" stroke-width="1.6"/>'+P(40,43)+f'<path d="M29 14l-6-5l-15 4l8 3l2 6l6-3l5 4l5-4l6 3l2-6l8-3l-15-4z" fill="#6b5a94" stroke="{E}" stroke-width="1.6" stroke-linejoin="round"/>'+A('M38 24q-2 6-12 8m3-5l-3 5l5 2')),
 ('9-10','The Drake','#2b0f18','#ffeee8','Keep his coal going, there and back. Catch the very last one.','Pong again','he isn’t beaten. Somebody came to play.',
  lava(50)+f'<path d="M58 14h-14q-10 2-12 12q8 6 26 6z" fill="#7d8f4e" stroke="{E}" stroke-width="1.6"/>'+ball(46,20,2,E)+ball(24,14,5,'#fff3d0')+R(6,40,14,4,1)+P(13,33)+line('M7 24h12l-2 5h-8z',E,2))]

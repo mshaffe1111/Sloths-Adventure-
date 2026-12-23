@@ -25,6 +25,12 @@ In one place, 9-10, I propose something else, as the lead asked. Lines marked *(
 
 **In one breath:** one day, a pink morning to a red night, up a volcano. Somebody at the top has wanted a visitor for a hundred years and has no idea how you do it. They play together from the second level on, and neither says so. At the top the monster asks the question the whole world is about, and he asks it aloud.
 
+> **RULED by the lead, 12-23, 4:16 PM, from `five-worlds.md`; where a line below says otherwise, this wins.**
+> - **9-7 has no puff.** Out, and the breath carries him, he only steers. In, and he has to have hold of a rock. The mountain holds its breath once, as a moment, never as a price. **The "in" goes into gray before anything else of 9-7. If it is no fun there, the Super Mario Bros. 3 card (a run-up, and the breath just as he jumps) comes first.** Nobody says "shh" in this world.
+> - **9-8's cloth is not a bridge.** It goes into the satchel. *(Draft)* Where it hung there is a hole in the rock, and a glow: that is the way to 9-9.
+> - **9-9 is a real cave, from the side.** One thing at a time, back into its own shape in the dust. He can't climb with full hands, so he drops the sock down the hole and climbs after it. The frame is not needed there.
+> - **9-5:** he sees the real mountain through the crack from the first second. A rule, no surprise.
+
 ## The ten, in a row
 | Level | Hour | What the Drake is doing | Who we meet | The old game in it | Funny, or tender |
 |---|---|---|---|---|---|
@@ -38,7 +44,7 @@ In one place, 9-10, I propose something else, as the lead asked. Lines marked *(
 | **9-6** Ash Fields ◇ | ash falling | puffing | the hunters, and a small tired one at the back | Tapper. *Whole, one screen, our own engine* | both: the jaguar who passes his gourd on |
 | **9-7** Vent Riding ◇ | dusk | **asleep.** The mountain snores | | Balloon Fight. *Ours, old heart* | funny, and hushed |
 | **9-8** Pell's Thread ◇ | lantern light | | Dot, in thread, with her beak on wrong | **Qix,** *whole, a picture* | quiet. Nobody says a word |
-| **9-9** The Drake's Hoard ◇ | the glow | dropping his notes behind a door | a bat who swaps things | **Adventure,** *whole, a picture* | funny. Something large and knitted, under a cloth |
+| **9-9** The Drake's Hoard ◇ | the glow | dropping his notes behind a door | a bat who swaps things | Adventure. *Whole, from the side, in our own engine* | funny. Something large and knitted, under a cloth |
 | **9-10** The Drake | red night | the speech | him | the coal from 9-4 again | see below |
 
 **Who comes back:** Pell, halfway, and in every stitch of 9-8. The puff of the leaf (8-5). And after 9-10, in the night before the mountain, what Flicker did, which 7-6 hinted at.
@@ -110,7 +116,7 @@ In the two worlds before nobody ever asked aloud. Here he does, and he asks the 
 | 9-5 to the scene to 9-6 | the top of the steps | "You've been quiet since the lava" *(built)*; then cross hunters | yes, it fits by luck |
 | 9-6 to 9-7 | everybody asleep in the shade | somebody much bigger, asleep | **yes, the best one** |
 | 9-7 to 9-8 | the long cleft, quietly | thread, by lantern light | plainly |
-| 9-8 to 9-9 | the cloth is a bridge | the hoard | yes |
+| 9-8 to 9-9 | the cloth goes into the satchel; where it hung, a hole and a glow *(draft)* | the hoard | yes, and better |
 | 9-9 to 9-10 | somebody clears his throat and drops his notes | "I did not tidy. I am to burn you. There is a speech." | yes |
 | 9-10 to World 10 | "Before I say something nice." | the night before the mountain; the door; the gates | yes |
 
@@ -136,7 +142,7 @@ In the two worlds before nobody ever asked aloud. Here he does, and he asks the 
 | 9-2 | the rings. They are how we learn that somebody is up there, so he needs another way to practise |
 | 9-3 | the pot and the five steps, and with them round 2 of 9-10. **The pot itself must stay:** it is the end of the fire |
 | **9-4** | **can't go.** 9-10 is built on it, and it is the heart of the world |
-| 9-5, 9-8 or 9-9 | the frame's three new rules, one each. If one goes, 9-9 goes first (SCOUT-W6), never 9-8 |
+| 9-5 or 9-8 | the frame's two new rules, one each. Never 9-8. 9-9 needs no frame any more |
 | 9-6 | very little |
 | 9-7 | the snoring, and the best join |
 

@@ -30,6 +30,12 @@ code on this branch. For 10-10 I propose something else in round 1, as the lead 
 
 **In one breath:** one night, dusk to first light, up a thousand steps in a storm. Everybody on this mountain is holding on too tight, and somebody at the top has counted every step. At the end one of them lets go with one hand, and the other loses count.
 
+> **RULED by the lead, 12-23, 4:16 PM, from `five-worlds.md`; where a line below says otherwise, this wins.**
+> - **10-9 is a present, not a test: 4 to 5 for a child, 2 for a grown-up.** Its law: **a friend doesn't drop you.** When the breath ends, whoever has him holds on till he is off. Its laugh: how embarrassed they are about it.
+> - **10-3: a fork he tips over is no post on the path outside.** The hand that puts him down nearer is enough. It is the only hand in the game that picks him up and holds him: 7-6's palm stays flat and only rises.
+> - **10-2:** hard is listening to what Pell is sorry about ("that is two", "the lid", "oh no"). **"I am so sorry!" may not be cut.**
+> - **10-4's wall is World 10's first toy,** once World 7's lanes come free. 10-6, 10-8 and 10-10 stand on it.
+
 ## The four questions, and the one answer
 | World | It asks | And in World 10 |
 |---|---|---|
@@ -129,8 +135,8 @@ Counting is how the General accuses, and it was how he loved, all along. **The l
 ## How hard (Normal, tries lost over a level: SCOUT-W6's aims, none counted)
 | | 9-9 | 9-10 | 10-1 | 10-2 | 10-3 | 10-4 | 10-5 | 10-6 | 10-7 | 10-8 | 10-9 | 10-10 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Child | 9 to 10 | 8 | 3 | 7 | 7 | **10** | 5 | 7 | 6 | 9 | 8 | 10 to 12; *mine 9* |
-| Grown-up | 4 | 3 | 1 | 3 | 3 | 4 | 2 | 3 | 2 | 4 | 3 | 5; *mine 4* |
+| Child | 9 to 10 | 8 | 3 | 7 | 7 | **10** | 5 | 7 | 6 | 8 | **4 to 5** | 10 to 12; *mine 9* |
+| Grown-up | 4 | 3 | 1 | 3 | 3 | 4 | 2 | 3 | 2 | 3 | 2 | 5; *mine 4* |
 - The spike is one level earlier than in the other worlds, and the breath comes right after it. Good, with 10-5 being what it is.
 - **10-8 at 9 is the wrong hard:** if it is long and the same, it is a grind. At one minute it is 5.
 

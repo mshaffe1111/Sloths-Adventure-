@@ -23,6 +23,12 @@
 **Read, not played.** The designs are SCOUT-W6's and accepted: `last-half.md`, `w8-deeper.md`, `last-half-story-check.md`, `last-half-words.md`, on t-w6-scout at e3798b43a. I have changed none of them. I laid them end to end and held them against the story, the finds,
 the clues, the goals and the skies as they are in the code on this branch. **Only 8-4 is built.** Lines marked *(draft)* are for the lead. Matt's open picks are marked ◇.
 
+> **RULED by the lead, 12-23, 4:16 PM, from `five-worlds.md`; where a line below says otherwise, this wins.**
+> - **The fireflies' one law: they sit on whoever is STILL.** Awake he can be still, or he can walk. Asleep he can do both. 6-6 has taught it already: he stands still, awake, and they settle all over him. In 8-1 Dot says it, two bubbles: *"They only sit on you when you're still."* *"You're the only person I know who can walk and be still."* "They won't sit for anybody who's awake" is gone, everywhere.
+> - **8-3: the seesaw and the night monkey first** (Circus Atari), the liana second (Jungle Hunt). Matt chooses. Two friends who don't agree belongs to the liana; in 10-8 it is one line.
+> - **8-6 alone has the puff with the soft landing.** 9-7 has none any more.
+> - **What he does in a dream is his way outside: a rule from the first second,** no surprise. In 8-2 he draws a bridge, in 8-7 he builds a stair. If a picture has to go, 8-7 is the first.
+
 **In one breath:** one night, last light to grey. He is too tired to go on, and goes on asleep. Wherever he sleeps, somebody is awake for him. At the end of the night the one who sleeps is Dot, and the one who stays awake is Pokey.
 
 ## The ten, in a row
@@ -31,7 +37,7 @@ the clues, the goals and the skies as they are in the code on this branch. **Onl
 | *story* | the light goes | the nest, the petal, "Especially then." *The only dream of the petal there is* | | | tender |
 | **8-1** As the Light Goes ◇ | last light | that he is still walking. He is | a thumb, for him; the fireflies hold him up | Moon Patrol. *Our kind of level* | **funny.** A sloth walks off the end of a branch, asleep |
 | **8-2** Night Blooms ◇ | first stars | gathering lights, and they follow him | the fireflies | **Snake,** *whole, a picture* | light, and quiet |
-| **8-3** Long Swings ◇ | night | one short walk over a gap | Dot and Flicker, both counting | Jungle Hunt. *Ours, old heart.* Spare: the seesaw and the night monkey | funny. The first long shadow over the moon |
+| **8-3** Long Swings ◇ | night | one short walk over a gap | a small night monkey, who is up anyway | Circus Atari, the seesaw. *Ours, old heart.* Second: Jungle Hunt, with Dot and Flicker both counting | funny. The first long shadow over the moon |
 | **8-4** Lantern Run | deep blue | nothing. The jar goes out to feed while he sleeps | the lights in the jar | Adventure Island *(our comparison)*. *In the game. Matt picked the Firefly Lantern Run by that name, 10-29* | **the dark comes close,** and a flower pushes it back |
 | **8-5** Next Branch ◇ | moon high | *awake* | | Joust. *Ours, old heart* | light: a very offended moth |
 | *halfway* | night | | *Dot asks about "a bird". "Next branch."* | | the tenderest minute in the world |
@@ -46,7 +52,7 @@ the clues, the goals and the skies as they are in the code on this branch. **Onl
 ## The thread: who stays awake?
 World 7 asked "who sat there?" World 8 has a question like it, and I don't think anybody planned it. It is in the old words already:
 1. **8-2,** Meeca's note: *"Every night somebody stands outside my door. Eleven steps there, eleven back. He never knocks."* **The General is awake for her.**
-2. **8-2 to 8-4:** the fireflies sit still only for somebody asleep. They are awake for Pokey.
+2. **8-2 to 8-4:** the fireflies sit on whoever is still, and asleep he is still even when he walks. They are awake for Pokey.
 3. **8-3, 8-8, 8-9:** something large and soft crosses the moon; wings overhead, "somebody up there is writing things down"; a torn page, *"He said petal again."* **The Monarch is awake over him too.** She isn't hunting. She is listening.
 4. **Halfway:** Dot, in the middle of the night, still up, about "a bird".
 5. **8-6, 8-7, 8-8:** now he does it for others. Softly past the sleepers, then the caterpillar to bed, then a whole tree of hunters.
@@ -72,7 +78,7 @@ World 7 asked "who sat there?" World 8 has a question like it, and I don't think
 | 6 | **8-6 and 8-7** | The fortress with one window lit is the end of 8-7 in the page. 8-6's clue has it already: "a small square of light". 8-7's own clue is smoke in the north | The window to 8-6, at the start, before he goes down. The smoke to 8-7, from the top: that is World 9, and it is the first time anybody sees it |
 | 7 | **8-10, the journal** | "The Monarch says the night is hers. I've been up through most of it lately." Now he has slept through most of it | "I've slept through most of it lately. We came to an arrangement." *(draft)* One word, and it is funnier |
 | 8 | **8-4, the clue** | "Every bat is still asleep. You have never tiptoed better." That was Bat Roosts, two versions ago. 8-4 has moths and a jar | A new one: "The jar is empty. All of them are up in the tree." *(draft; the built level ends with "Let them go, Pokey.")* |
-| 9 | **8-1, the clue and the law** | "The fireflies come out one by one. Flicker nods to each of them." Good. But a child will ask: they only sit still for somebody asleep, so why does Flicker sit on his strap? | No words. He is the only one who does, awake or not. Let Dot's one line about them ("They won't sit for anybody who's awake. I've tried.") fall while Flicker is sitting there |
+| 9 | **8-1, the clue and the law** | "The fireflies come out one by one. Flicker nods to each of them." Good. But a child will ask why Flicker sits on his strap. | No words. He is the only one who does, awake or not. With the one law above this mends itself: Flicker sits on whoever he likes |
 | 10 | **8-4 and that law** | He carries fireflies in a jar, awake, in the fourth level | They are already in there, and at the end he lets them go. The bloom at the middle rest helps: they come back by themselves because he slept. Keep that bloom; it mends the hole |
 | 11 | **8-4 then 8-5** | Moths that want his light, then moths as big as he is | A gift, if it is meant: small ones first. The big ones in 8-5 come to the jar he has just opened. A picture, no words |
 | 12 | **8-3** ◇ | Dot and Flicker have a built exchange at the start (four bubbles), and the new level's joke is that both of them count | The exchange first, then a rest, then the counting. Two jokes on one liana and he misses both |
