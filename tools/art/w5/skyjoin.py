@@ -18,6 +18,10 @@ OVERLAP = 0.05   # scenery.ts SKY_OVERLAP
 REACH = 0.7      # how much of the sky, from the join up, the strip's own colours take to be gone
 CLEAN = 0.30     # of the old sky, only its rows over this share are clean of the ruled band; the lowest of them is carried down under the passage
 
+# a cloud the strip's top cuts off with a sheer side gets its rounded top here: where it leaves the strip (px, `x1` past the width where it runs over the
+# repeat), and its billows as shares of that: middle, half width, and height in px. Faded away alone, its side stood in the sky as a corner of a block
+CLOUDS = {'w5dusk1': [dict(x0=2219, x1=3240, tops=[(0.17, 0.17, 105), (0.47, 0.27, 175), (0.80, 0.20, 125)])]}
+
 
 def blur_x_wrapped(a, r):
     """a gaussian blur that meets itself at the picture's sides (the strip repeats)"""
@@ -42,6 +46,13 @@ def join(name):
     ys = np.abs(np.arange(h) - top)
     ys = np.minimum(ys, fh // 3)
     fold = far[ys]
+    # (a cloud with a top of its own: the air alone goes on up, carried across behind it)
+    paint = fold.copy()
+    for q in CLOUDS.get(name, []):
+        a, b = q['x0'] - 14, q['x1'] + 14
+        lo, hi = (fold[:, np.arange(r, r + 90) % w].mean(axis=1) for r in (a - 90, b))
+        u = np.linspace(0, 1, b - a)[None, :, None]
+        fold[:, np.arange(a, b) % w] = lo[:, None] * (1 - u) + hi[:, None] * u
     # softer the higher it goes: a few blurs, passed between by height
     radii = [0, 8, 24, 56, 100]
     at = [0.0, 0.035, 0.11, 0.25, 0.55]
@@ -53,6 +64,28 @@ def join(name):
         j = max(0, min(len(at) - 2, int(np.searchsorted(at, u, side='right')) - 1))
         k = min(1, (u - at[j]) / (at[j + 1] - at[j]))
         soft[i] = levels[j][i] * (1 - k) + levels[j + 1][i] * k
+    for q in CLOUDS.get(name, []):
+        wide = q['x1'] - q['x0']
+        inside = np.zeros((h, w))
+        near = np.zeros(w)                              # 1 where the strip's top row is this cloud
+        xs = np.arange(q['x0'] - 60, q['x1'] + 60)
+        for i in range(top + 1):
+            t = top - i
+            d = np.full(len(xs), -1e3)
+            for c, a, b in q['tops']:
+                r = np.hypot((xs - q['x0'] - c * wide) / (a * wide), t / b)
+                d = np.maximum(d, (1 - r) * min(a * wide, b))
+            inside[i, xs % w] = np.clip(d / (2.5 + t * 0.09) + 0.5, 0, 1)
+        near[np.arange(q['x0'] + 12, q['x1'] - 12) % w] = 1
+        blur = lambda a: blur_x_wrapped(np.repeat(a[None], 2, 0), 34)[0]
+        body = (blur(paint[top] * near[:, None]) / np.maximum(blur(near[:, None] * np.full(3, 255.0)) / 255, 0.02))[None]
+        # (its own paint at the join, its body's colour higher)
+        t = np.clip((top - np.arange(h)) / 60, 0, 1)[:, None, None]
+        k = inside[..., None]
+        done = (paint * (1 - t) + body * t) * k + soft * (1 - k)
+        soft = np.where(np.arange(h)[:, None, None] <= top, done, soft)
+    # (the strip's own rows under the join are left as they are)
+    soft[top:] = paint[top:]
     # the old sky, its ruled rows replaced by the lowest clean ones, much blurred
     clean = sky[:, :, :3].copy()
     c = int(h * CLEAN)
