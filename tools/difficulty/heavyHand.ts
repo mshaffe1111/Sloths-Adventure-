@@ -20,7 +20,7 @@ export function playHeavy(setting: 'normal' | 'easy', who: Who, seed: number): H
   for (const [i, room] of HEAVY_ROOMS.entries()) {
     if (!walk(piece.rows[i].edges!.bounds[0] - 44)) { log.push(`he does not get to room ${room.n} (x ${Math.round(p.x)})`); break; }
     for (let k = 0; k < 10; k++) sim.frame({});
-    const q = playBrink(room, setting, who, seed * 10 + i, 0, undefined, { sim, row: i });
+    const q = playBrink(room, setting, who, seed * 10 + i, 0, undefined, false, { sim, row: i });
     if (!q.done) { log.push(`room ${room.n}:`, ...q.log); break; }
     at.push(sim.t);
   }

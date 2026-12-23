@@ -99,7 +99,7 @@ export interface RollerRow {
   /** the lean with edges. A room is cells of `cell` px from its left end; `base`: the floor its heights are counted from. `keeps`: every arrangement of its stones it can still be done
    *  from, as `lies` writes it (a solver's: DIRECT-54's edges.py); any other is spoiled. Unset: none is. `slope`: from x0 at y0 down to x1 at y1. `view`: the top and the foot of the
    *  room. `vines`: the ways up on to its ledges, drawn behind the stones */
-  edges?: { bounds: readonly [number, number]; cell: number; base: number; keeps?: readonly string[]; slope?: Slope; view: readonly [number, number]; vines?: ReadonlyArray<{ x: number; top: number; bottom: number }> };
+  edges?: { bounds: readonly [number, number]; cell: number; base: number; keeps?: readonly string[]; next?: NextTable; slope?: Slope; view: readonly [number, number]; vines?: ReadonlyArray<{ x: number; top: number; bottom: number }> };
   /** played as shove and catch: the little one sleeps in the hollow only if it is stopped there; that opens the wall. `rest`: where a big one, stopped by a wall, is wanted (its left
    *  side's x). `bounds`: the room's two ends, walls to its stones even when they stand open */
   catch?: { of: string; hollow: { x: number; floor: number }; gate?: Wall; rest?: ReadonlyArray<{ of: string; x: number }>; bounds: readonly [number, number]; /** moss on the floor, x to x: a stone rolls slowly there */ moss?: ReadonlyArray<readonly [number, number]> };
@@ -178,8 +178,10 @@ export function stepRoller(row: RollerRow, s: RollerStone, r: RollerRun, dt: num
   const side = (d: 1 | -1) => (d > 0 ? r.x + s.size : r.x), space = (d: 1 | -1) => (a.wall(side(d), d, r.y, r.y + s.size, true) - side(d)) * d;
   /** it lies still now: is it of any use here */
   const E = row.edges;
+  /** it lies down where it is: in its hollow it is home, however it got there; anywhere else it sleeps */
+  const down = (e: RollerEvent) => { if (E && row.hollow?.of === s.id && Math.abs(r.x + s.size / 2 - row.hollow.x) < 1 && Math.abs((row.hollow.floor ?? NaN) - r.y - s.size) < 2) go('in', 'in'); else go('sleep', e); };
   /** a room with edges: to the middle of the cell it is nearest */
-  const settle = (e: RollerEvent) => { r.v = 0; r.from = { x: r.x, y: r.y }; r.to = cellAt(E!, r.x + s.size / 2) - s.size / 2; if (Math.abs(r.to - r.x) < 0.5) { r.x = r.to; go('sleep', e); } else go('bed'); };
+  const settle = (e: RollerEvent) => { r.v = 0; r.from = { x: r.x, y: r.y }; r.to = cellAt(E!, r.x + s.size / 2) - s.size / 2; if (Math.abs(r.to - r.x) < 0.5) { r.x = r.to; down(e); } else go('bed'); };
   // (one that got away and was not caught: no riddle to look at, it laughs at once)
   const rest = (e: RollerEvent) => { const ran = r.loose; r.v = 0; r.loose = false; if (E && ran) { go('sleep', e); r.lost = 0; } else if (E) settle(e); else if (stuck(row, s, r, a)) go('wake', 'wake'); else go('sleep', e); };
   const slope = E?.slope, onSlope = () => !!slope && r.x + s.size / 2 > slope.x0 && r.x + s.size / 2 < slope.x1;
@@ -285,8 +287,7 @@ export function stepRoller(row: RollerRow, s: RollerStone, r: RollerRun, dt: num
   } else if (r.phase === 'bed') {
     const u = Math.min(1, r.t / LEAN.bed), x = r.from.x + ((E ? r.to : r.home.x) - r.from.x) * (1 - (1 - u) ** 2);
     r.rolled += x - r.x; r.x = x;
-    // (let go a little short of its hollow, it settles there too: and that is home)
-    if (u >= 1) { r.v = 0; if (E && row.hollow?.of === s.id && Math.abs(r.x + s.size / 2 - row.hollow.x) < 1 && Math.abs((row.hollow.floor ?? NaN) - r.y - s.size) < 2) go('in', 'in'); else go('sleep', 'settle'); }
+    if (u >= 1) { r.v = 0; down('settle'); }
   } else if (r.phase === 'wake') {
     if (E) r.home = { ...r.last };
     if (r.t >= LEAN.wake) go('laugh', 'laugh');
@@ -305,6 +306,10 @@ export function stepRoller(row: RollerRow, s: RollerStone, r: RollerRun, dt: num
 /** the middle of the cell x is in */
 export const cellAt = (E: { bounds: readonly [number, number]; cell: number }, x: number): number => { const k = Math.floor((Math.max(E.bounds[0] + 1, Math.min(E.bounds[1] - 1, x)) - E.bounds[0]) / E.cell); return E.bounds[0] + (k + 0.5) * E.cell; };
 /** how the room's stones lie, in words a solver writes too: 'L120,0 S360,-80' (the little one, then the big ones; the middle from the room's left end, the height it lies on) */
+/** THE RIGHT ONE STIRS: from an arrangement (as `lies` writes it), the stone that is next, written the same way, and which way it goes (1 right). DIRECT-54's next.json */
+export type NextTable = Readonly<Record<string, readonly [string, 1 | -1]>>;
+/** after so many wrong pushes from one arrangement the one that is next opens an eye toward its edge: no word, no arrow (the lead, 12-23) */
+export const STIR = { after: { normal: 2, easy: 1 }, opens: 0.5 } as const;
 export function lies(E: { bounds: readonly [number, number]; base: number }, all: ReadonlyArray<{ s: RollerStone; r: RollerRun }>): string {
   return all.map(({ s, r }) => `${s.little ? 'L' : 'S'}${Math.round(r.x + s.size / 2 - E.bounds[0])},${Math.round(E.base - r.y - s.size)}`).sort().join(' ');
 }
