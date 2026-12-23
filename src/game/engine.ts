@@ -175,7 +175,7 @@ import { HUSH, edgeGlow, lastLantern, leafStep, newLeaves, pastBorder, stepHush 
 import { drawBorder, drawCurtain, drawEdgeGlow, drawHush, drawLantern, drawLeaves, drawNoiseRing, drawTangle, warmHushArt } from './hushArt.ts';
 import type { PictureRun } from './pictures/pictureRun.ts';
 import { FourWay } from './thumbs.ts';
-import { carryPieces, placePieces, piecesDream, piecesHoldHim, piecesDrawHero, drawPieces, exitPieces, piecesGuideWants, piecesHold, piecesHurt, piecesLift, piecesLight, piecesStats, piecesVeil, respawnPieces, skipPieces, startPieces, stepPieces } from './pieces/index.ts';
+import { carryPieces, placePieces, piecesDotOut, piecesDream, piecesHoldHim, piecesDrawHero, drawPieces, exitPieces, piecesGuideWants, piecesHold, piecesHurt, piecesLift, piecesLight, piecesStats, piecesVeil, respawnPieces, skipPieces, startPieces, stepPieces } from './pieces/index.ts';
 import { heroLight, lightAt as veilLightAt, type VeilLight, type VeilShade } from './lightField.ts';
 import { isFalseLiana } from './vineSnake.ts';
 import type { PieceHost, StagePiece } from './stagePiece.types.ts';
@@ -9068,7 +9068,7 @@ export class GameEngine {
     const cfg = this.currentStage.config;
     out.live = !this.isGameOver;
     out.flight = !!this.dotRun;
-    out.dotOut = !!this.w4?.dotOut() || !!this.w5?.rude?.dotOut(); // (ENG-W5G: or at a ribbon)
+    out.dotOut = !!this.w4?.dotOut() || !!this.w5?.rude?.dotOut() || piecesDotOut(this.pieces); // (ENG-W5G: or at a ribbon; or a piece's own: StagePiece.dotOut)
     out.slide = !!this.slideRun?.sliding;
     out.lostWatch = !!this.currentStage.lostPlaces?.length;
     out.stageId = cfg.id;

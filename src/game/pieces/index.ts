@@ -158,6 +158,8 @@ export function placePieces(pieces: readonly StagePiece[], host: PieceHost): boo
   for (const piece of pieces) if (piece.places?.(host)) any = true;
   return any;
 }
+/** a piece has Dot out in the stage (StagePiece.dotOut) */
+export const piecesDotOut = (pieces: readonly StagePiece[]): boolean => pieces.some((q) => !!q.dotOut?.());
 /** what he sees asleep is shown (StagePiece.dreams) */
 export const piecesDream = (pieces: readonly StagePiece[]): boolean => pieces.some((q) => !!q.dreams?.());
 

@@ -73,3 +73,25 @@ export function firstToyLayout(_s: Setting): DirectLayout {
   };
 }
 export const firstSkiesToyLayout = (s: Setting): DirectLayout => { const { gray: _g, ...L } = firstToyLayout(s); return { ...L, skies: ['w8sunset', 'w8night'] }; };
+
+/**
+ * DOT'S ROUND (8-1's beat 5), gray: `?fixture=round`, and in World 8's paint `?fixture=roundsky`. One gap and one flower. She is out already as he comes, finds him half way over and wakes
+ * him (dotRound.ts); from then on it is a question of WHEN: he must let go as she leaves. No word says so. What it is to find out: does he see it.
+ */
+export const ROUND_TOY = '1-92', ROUND_SKIES_TOY = '8-92';
+export const ROUND_ROW = { width: 2700, height: 1700, floor: F, spawn: 300, bloom: 880, edge: 900, far: 1750, exit: 2300, perch: [760, 850], up: 132 } as const;
+const Q = ROUND_ROW;
+export function roundToyLayout(_s: Setting): DirectLayout {
+  return {
+    width: Q.width, height: Q.height, spawn: { x: Q.spawn, floor: F }, exit: { x: Q.exit, floor: F }, gray: 'night',
+    beats: [{
+      name: "Dot's round", x0: 0, x1: Q.width, floors: [solid(0, Q.edge, F), ...under(Q.edge, Q.far), solid(Q.far, Q.width, F), { x0: Q.perch[0], x1: Q.perch[1], y: F - Q.up, thin: 20, style: 'moss_stone' }],
+      nightBlooms: [{
+        x: Q.bloom, floor: F, grip: true, gap: [Q.edge, Q.far], light: { x: Q.far + 22, y: F - 96 },
+        friend: { perch: { x: Q.perch[1] - 26, y: F - Q.up - 17 }, out: { x: Q.far + 620, y: F - 190 }, gone: 17, easy: 22, calls: 'Pokey? Pokey, I found a...' },
+        walk: { soft: F + K.soft, storeys: [{ x0: Q.bloom + 56, x1: Q.far + 60, y: F }] },
+      }],
+    }],
+  };
+}
+export const roundSkiesToyLayout = (s: Setting): DirectLayout => { const { gray: _g, ...L } = roundToyLayout(s); return { ...L, skies: ['w8sunset', 'w8night'] }; };

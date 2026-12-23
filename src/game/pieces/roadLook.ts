@@ -97,17 +97,19 @@ export function drawRoad(ctx: CanvasRenderingContext2D, r: Road, w: WalkRun, t: 
   // (the hole he comes to next: the last light before it blinks, slowly, so the hole is seen by more than what is missing)
   const next = w.phase === 'walk' || w.phase === 'look' ? r.holes.find((h) => w.s < (w.air >= 0 ? h.a : h.b - WALK.foot)) : undefined, wink = 0.5 + 0.5 * Math.sin(t * 5.2);
   const last = next ? flies.reduce<Fly | null>((b, f) => (f.end && f.s < next.a && (!b || f.s > b.s) ? f : b), null) : null;
+  // (he has been woken: they start, flicker, and are gone each its own way)
+  const gone = w.phase === 'startle' ? Math.min(1, w.t / WALK.startle) : 0, jump = gone > 0 ? (0.45 + 0.55 * Math.sin(w.t * 46)) * (1 - gone ** 3) : 1;
   ctx.save();
-  shimmer(ctx, r, Math.max(0, form * 2 - 1));
+  shimmer(ctx, r, Math.max(0, form * 2 - 1) * Math.max(0, jump) * (1 - gone));
   for (const l of flies) {
     if (l.x < view.x - 40 || l.x > view.x + view.w + 40) continue;
     // (they come in from where they hung, one after another along the way)
     const f = Math.max(0, Math.min(1, form * 2.2 - (l.s / r.len) * 1.2)), e = 1 - (1 - f) ** 3, far = 1 - e, a = l.n * 40;
     // (they make room for his feet and shine under them; behind him they go on shining a moment)
-    const d = l.s - w.s, on = w.air < 0 && !sinking && w.phase !== 'look', foot = on && Math.abs(d) < 34 ? 1 - Math.abs(d) / 34 : 0, trod = on ? Math.max(0, d > 0 ? 1 - d / 34 : 1 + d / 130) : 0;
+    const d = l.s - w.s, on = w.air < 0 && !sinking && w.phase !== 'look' && gone === 0, foot = on && Math.abs(d) < 34 ? 1 - Math.abs(d) / 34 : 0, trod = on ? Math.max(0, d > 0 ? 1 - d / 34 : 1 + d / 130) : 0;
     const x = l.x + far * 70 * Math.sin(a) + 1.6 * Math.sin(t * 1.3 + a), y = l.y + (l.end ? 0.6 : 2) * Math.sin(t * (1.5 + l.n) + a) + foot * 5 - far * (30 + 50 * Math.abs(Math.cos(a * 2.3)));
     const mark = l === last && f >= 1, blink = l.end ? 1 : 0.82 + 0.18 * Math.sin(t * (2 + 2 * l.n) + a), lit = Math.min(1, l.lit * blink + trod * 0.5);
-    if (mark) stamp(ctx, x, y, 7 + 6.5 * wink, 0.5 + 0.5 * wink, true); else stamp(ctx, x, y, l.r * 1.12 + 1.6 * trod, lit * (0.45 + 0.55 * e));
+    if (mark) stamp(ctx, x, y, 7 + 6.5 * wink, 0.5 + 0.5 * wink, true); else if (gone > 0) stamp(ctx, x + Math.cos(a * 3) * 90 * gone ** 2, y + Math.sin(a * 5) * 70 * gone ** 2, l.r * 1.12, lit * Math.max(0, 0.5 + 0.5 * Math.sin(w.t * 46 + a)) * (1 - gone ** 2)); else stamp(ctx, x, y, l.r * 1.12 + 1.6 * trod, lit * (0.45 + 0.55 * e));
   }
   // (a miss: a handful of them under him, all the way down)
   if (sinking) for (let k = -3; k <= 3; k++) {

@@ -18,6 +18,7 @@
  */
 import { STILLNESS } from './stillness.ts';
 import { layRoad, onRoad, WALK, walkFaults, type Road, type WalkRow } from './sleepWalk.ts';
+import { roundFault, type RoundRow } from './dotRound.ts';
 import type { Platform } from './types.ts';
 
 type Setting = 'normal' | 'easy';
@@ -34,9 +35,9 @@ export const trySleep = (s: Setting, seconds: number): void => { time[s] = secon
 export const restToSleep = (): boolean => restCounts;
 export const setRestToSleep = (on: boolean): void => { restCounts = on; };
 
-/** hanging on a bloom's stem: he catches it this far before and past it (px); how far out it bends and how low its head hangs (px), further under a thumb that pushes on; let
+/** hanging on a bloom's stem: he catches it this far before and past it (px), and within `reach` of it from the gap's side; how far out it bends and how low its head hangs (px), further under a thumb that pushes on; let
  *  go, he slips this much in the last `slip` s before he sleeps, and this many lights come together under his feet */
-export const GRIP = { before: 26, past: 16, out: 56, more: 8, head: 104, slip: 0.7, drop: 16, lights: 7 } as const;
+export const GRIP = { before: 26, past: 16, reach: 84, out: 56, more: 8, head: 104, slip: 0.7, drop: 16, lights: 7 } as const;
 export const SLEEP = {
   /** he is by a bloom this near its stem (px) */
   near: 110,
@@ -84,6 +85,8 @@ export interface BloomRow {
   grip?: true;
   /** … and the level opens with him hanging on it, nobody's thumb down */
   opens?: true;
+  /** Dot flies out and back over its gap, and wakes him if she finds him asleep (dotRound.ts) */
+  friend?: RoundRow;
   /** it does not answer before the level has gone on this long (s): one he starts beside, with nobody's thumb down yet, had him asleep while the start card was still opening */
   after?: number;
   /** what Dot says the first time he lands in the gap under it, awake, having jumped at it (never after a miss on its road) */
@@ -98,7 +101,10 @@ export const BOUGH = { w: 84, thin: 20 } as const;
 export function bloomFaults(r: BloomRow, floors: ReadonlyArray<{ x0: number; x1: number; y: number }>): string[] {
   const out: string[] = [], at = `the bloom at x ${r.x}`;
   if (!floors.some((f) => Math.abs(f.y - r.floor) < 1 && r.x >= f.x0 + 10 && r.x <= f.x1 - 10)) out.push(`${at}: no floor at ${r.floor} under its stem`);
-  if (r.walk) return [...out, ...walkFaults(r.walk, at)];
+  if (r.walk) {
+    const late = r.friend ? roundFault(r.friend, SLEEP_START.normal + WALK.black + WALK.look + layRoad(r.walk).len / WALK.speed) : '';
+    return [...out, ...walkFaults(r.walk, at), ...(late ? [`${at}: ${late}`] : [])];
+  }
   if (!r.wakes?.length) out.push(`${at}: it wakes to nothing`);
   for (const w of r.wakes ?? []) if (floors.some((f) => w.x > f.x0 && w.x < f.x1 && Math.abs(f.y - w.y) < 12)) out.push(`${at}: its light at ${w.x},${w.y} lies in a floor`);
   return out;

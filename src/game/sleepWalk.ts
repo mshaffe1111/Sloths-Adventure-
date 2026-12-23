@@ -33,6 +33,8 @@ export const WALK = {
   early: 0.18, foot: 10,
   /** set down by the lights at this speed (px/s) */
   sink: 230,
+  /** woken on it, he stands and sees where he is this long before the lights are gone (s) */
+  startle: 0.95,
   /** a curl's bulge past the storeys' ends (px) */
   curl: 30,
   /** the most a stretch of it hangs under its line (px) */
@@ -89,8 +91,8 @@ export function onRoad(r: Road, s: number): Pt & { dir: -1 | 1 } {
   return { x: a.x + (b.x - a.x) * u, y: a.y + (b.y - a.y) * u, dir: b.x < a.x ? -1 : 1 };
 }
 
-export type WalkPhase = 'look' | 'walk' | 'sink' | 'down' | 'end';
-export type WalkEvent = 'go' | 'mark' | 'hop' | 'land' | 'step' | 'miss' | 'down' | 'end';
+export type WalkPhase = 'look' | 'walk' | 'startle' | 'sink' | 'down' | 'end';
+export type WalkEvent = 'go' | 'mark' | 'hop' | 'land' | 'step' | 'miss' | 'down' | 'end' | 'woken';
 export interface WalkRun {
   phase: WalkPhase;
   t: number;
@@ -119,6 +121,8 @@ export function stepWalk(w: WalkRun, r: Road, dt: number, tap: boolean, waits: n
   const out: WalkEvent[] = [];
   w.t += dt;
   if (w.phase === 'look') { if (w.t >= WALK.look) { w.phase = 'walk'; w.t = 0; out.push('go'); } return out; }
+  // (somebody has woken him: his eyes are open, and the lights hold a moment more)
+  if (w.phase === 'startle') { if (w.t >= WALK.startle) out.push('woken'); return out; }
   if (w.phase === 'sink') {
     w.sunk += WALK.sink * dt;
     if (onRoad(r, w.s).y + w.sunk >= r.soft) { w.phase = 'down'; w.sunk = r.soft - onRoad(r, w.s).y; out.push('down'); }

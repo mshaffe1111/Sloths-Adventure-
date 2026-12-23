@@ -211,6 +211,8 @@ export interface StagePiece {
   drawHero?(ctx: CanvasRenderingContext2D, host: PieceHost): boolean;
   /** it PLACES him this step, in play, after the engine's own step (he walks asleep, pieces/sleepPiece.ts): true while it does, and no life is lost */
   places?(host: PieceHost): boolean;
+  /** Dot is out in the stage herself, drawn by this piece: the guide draws no second one by him (GuideView.dotOut) */
+  dotOut?(): boolean;
   /** he is asleep and what he sees is another picture (the stage's second set stands in for its first): true while it does */
   dreams?(): boolean;
   /** he is held where he is this step: no thumb of his moves him (the engine takes what is held for the frame, and gives it back) */
