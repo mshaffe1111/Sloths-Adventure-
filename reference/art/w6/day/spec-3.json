@@ -75,6 +75,24 @@
    ]
   },
   {
+   "name": "otterback",
+   "src": "file:refs/otter-watch.png",
+   "prompt": "The same painted otter as in the picture: the same fur, basket of fish, size, outline and flat plain background. Change only this: he is seen from BEHIND: he stands with his back to us looking away, we see the back of his round head, both small ears, his basket of fish full on his back and his thick tail",
+   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, face, eyes, nose",
+   "w": 896,
+   "h": 896,
+   "margin": 0.1,
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
    "name": "otterlook",
    "src": "file:refs/otter-watch.png",
    "prompt": "The same painted otter as in the picture, exactly: the same fur, basket of fish, spear, body and size, on the same flat plain background. Change only this: he has turned his head round to look back over his shoulder toward the left, suspicious, one eyebrow up",

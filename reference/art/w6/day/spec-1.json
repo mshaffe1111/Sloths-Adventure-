@@ -122,7 +122,7 @@
   },
   {
    "name": "basket",
-   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, clean dark brown outline, soft rounded shading, one soft light from the upper left, muted mossy mangrove swamp colours, one big round woven straw lunch basket, open at the top, no lid, no handle, wide enough for a small animal to sit in, sturdy plaited rim, a dark inside showing as a thin dark oval at the top, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain pale mint green background",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, clean dark brown outline, soft rounded shading, one soft light from the upper left, muted mossy mangrove swamp colours, one big round woven straw lunch basket, open at the top, no lid, no handle, wide enough for a small animal to sit in, sturdy plaited rim, its whole front rim running unbroken in front of a plain dark oval opening, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain pale mint green background",
    "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, sloth, monkey, sky, clouds, cropped, cut off, gradient background, scenery behind, floor, cast shadow, three-quarter view, perspective, top view, food, fish, cloth, lid, handle, animal, eyes, flowers",
    "w": 1024,
    "h": 832,
@@ -146,7 +146,7 @@
   {
    "name": "cheeks",
    "src": "file:refs/dot-face.png",
-   "prompt": "The same painted hummingbird as in the picture, exactly: the same face from the front, feathers, colours, outline, place and size, on the same flat plain grey background. Change only this: she is holding her breath so as not to laugh: her beak is tightly SHUT, small and pointed, in the middle, and one round cheek is blown up on each side of it like two soft plump balloons in the magenta and green of her own feathers, bulging low and to the front; both her eyes stay wide open, round and clearly visible ABOVE the cheeks, looking straight at you",
+   "prompt": "The same painted hummingbird as in the picture, exactly: the same face from the front, feathers, colours, outline, place and size, on the same flat plain grey background. Change only this: she is holding her breath so as not to laugh: her beak is tightly SHUT, small and pointed, in the middle, and one round cheek is blown up on each side of it like two soft plump balloons in the magenta and green of her own feathers, the whole head with its cheeks only a little wider than it is high; both her eyes stay wide open, round and clearly visible ABOVE the cheeks, looking straight at you",
    "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, open beak, open mouth, tongue, teeth, human mouth, sunglasses, berries, balls, hidden eyes, closed eyes, bubble gum",
    "w": 896,
    "h": 896,
@@ -160,6 +160,24 @@
     11,
     23,
     37
+   ]
+  },
+  {
+   "name": "cheekshalf",
+   "src": "file:refs/dot-face.png",
+   "prompt": "The same painted hummingbird as in the picture, exactly: the same face from the front, feathers, colours, outline, place and size, on the same flat plain grey background. Change only this: she is holding her breath so as not to laugh: her beak is tightly SHUT, small and pointed, in the middle, and both her cheeks are HALF blown up, a small round bulge on each side of it, in the magenta and green of her own feathers, the whole head with its cheeks only a little wider than it is high; both her eyes stay wide open, round and clearly visible ABOVE the cheeks, looking straight at you",
+   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, open beak, open mouth, tongue, teeth, human mouth, sunglasses, berries, balls, hidden eyes, closed eyes, bubble gum",
+   "w": 896,
+   "h": 896,
+   "margin": 0.1,
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "seeds": [
+    11,
+    23
    ]
   },
   {
