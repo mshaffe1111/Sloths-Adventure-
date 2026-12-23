@@ -91,7 +91,7 @@ const uneven = (x: number, ws: readonly number[], gs: readonly number[], us: rea
   gs.forEach((g, i) => { gaps.push(Math.round(p + g / 2)); p += g; if (i < ws.length) { roots.push({ x0: p, x1: p + ws[i], up: us[i] }); p += ws[i]; } });
   return { roots, gaps, end: p };
 };
-/** the numbers the two settings differ in */
+/** the numbers the two settings differ in (and Easy has a stump more in three plain rows, 3, 6b and 6c, and no otter more: its gaps are so short that its quickest was under two minutes) */
 export const EASE = {
   normal: { g: 146, first: 150, stump: 110, crux: { w: [100, 140, 118, 96, 150, 190], g: [96, 108, 142, 84, 78, 108, 100], every: 2.95, turn: 1.2, rings: 1, order: [4, 3], alone: [2], up: [22, 40, 22, 70, 24, 30] }, mud: 168 },
   easy: { g: 72, first: 110, stump: 140, crux: { w: [132, 140, 150, 140, 150, 190], g: [66, 72, 72, 72, 72, 66, 60], every: 3.4, turn: 3.4, rings: 1, order: [2], alone: [], up: [22, 22, 40, 22, 24, 40] }, mud: 120 },
@@ -135,7 +135,7 @@ function lay61(s: Setting): { layout: DirectLayout; marks: Marks61 } {
     petals: [petal(2400, 164), petal(2800, 137), petal(3060, 137)],
   });
   // 3 THREE STUMPS. The first gray is narrow and a step down. Low: the stumps, rings in one gap at a time. High: wider leaps over the same gray, out of any otter's reach
-  const s3 = 3900, r3 = row(s3, 3, E.stump, g, 22), e3 = r3.end;
+  const s3 = 3900, r3 = row(s3, easy ? 4 : 3, E.stump, g, 22), e3 = r3.end;
   const up3 = [bough(s3 + 24, s3 + 144, 150), bough(s3 + 274, s3 + 390, 200), bough(s3 + 530, e3 + 40, 200)];
   beat('3 three stumps', 3140, e3, {
     floors: [ground(3140, 3360, 124), ground(3360, 3600, 100), ground(3666, s3, 60), bough(3210, 3350, 215), bough(3450, 3610, 262), ...up3],
@@ -196,22 +196,23 @@ function lay61(s: Setting): { layout: DirectLayout; marks: Marks61 } {
   });
   // 6b THE OTTER WHO SAT (ENG-W6BASKET's `sits`): rings before the FIRST stump, he leaps, misses, and lands on it, red. Pokey sees all of it from the bank, and Dot's line comes
   //   while he stands there: over the third stump her card lay on his leap between two otters (READ-2). No danger beside the joke: the row's own otters come after it
-  const b6 = wall6 + 260, s6 = b6 + 230, q6 = row(s6, 5, E.stump, g + 4, 24), c6 = q6.end + 280;
+  const b6 = wall6 + 260, s6 = b6 + 230, q6 = row(s6, easy ? 6 : 5, E.stump, g + 4, 24), c6 = q6.end + 280;
   beat('6b the otter who sat', b6, q6.end, {
     floors: [ground(b6, s6, 60)], water: [gray(s6, q6.end, q6.roots)], rings: [{ at: [q6.gaps[2], q6.gaps[4]], turn: 0.6, up: 'otter' }],
     sits: [{ from: q6.gaps[0], stump: (q6.roots[0].x0 + q6.roots[0].x1) / 2, near: 1050, stay: 4.5 }], says: [dot(wall6 + 60, LINES_61.sat, { on: SITTER_SEEN, passX: q6.roots[1].x1 })],
     petals: [petal(q6.gaps[1], 24, 104), petal(q6.gaps[3], 24, 104), petal((q6.roots[4].x0 + q6.roots[4].x1) / 2, 24)],
   });
-  // 6c TWO ROADS: low roots with otters, or up the step and over by the boughs, where a miss falls through to the gray
-  const l6 = row(c6, 5, 100, g + 6, 20), f6 = l6.end, up6 = [bough(c6 + 20, c6 + 150, 145), bough(c6 + 280, c6 + 410, 215), bough(c6 + 550, c6 + 680, 240), bough(c6 + 820, f6 + 160, 205), bough(c6 + 180, c6 + 1070, 424)], g6 = easy ? 72 : 92;
-  beat('6c two roads', q6.end, f6 + 900, {
-    floors: [ground(q6.end, c6, 60), ...up6, ground(f6, f6 + 260, 50), ground(f6 + 260 + g6, f6 + 560, 125), ground(f6 + 560 + g6, f6 + 900, 200), bough(f6 + 300, f6 + 420, 262), bough(f6 + 520, f6 + 660, 300)],
-    water: [gray(c6, f6, l6.roots), gray(f6 + 260, f6 + 260 + g6), gray(f6 + 560, f6 + 560 + g6)],
-    rings: [{ at: [l6.gaps[1], l6.gaps[3], l6.gaps[5]], turn: 1.1, up: 'otter' }, { at: f6 + 560 + g6 / 2, up: 'otter' }], flags: [at(q6.end + 140, 60), at(f6 + 730, 200)],
-    petals: [petal(c6 + 85, 145), petal(c6 + 940, 205), petal(f6 + 440, 125), petal(f6 + 360, 262), petal(f6 + 590, 300)],
+  // 6c TWO ROADS: low roots with otters, or up the step and over by the boughs, where a miss falls through to the gray.
+  //   (The ground past them is 200 px longer than the boards: whoever ran off their end at 205 cleared it and came down in the next gap, 27 of 80 on Easy)
+  const l6 = row(c6, easy ? 6 : 5, 100, g + 6, 20), f6 = l6.end, up6 = [bough(c6 + 20, c6 + 150, 145), bough(c6 + 280, c6 + 410, 215), bough(c6 + 550, c6 + 680, 240), bough(c6 + 820, f6 + 160, 205), bough(c6 + 180, c6 + 1070, 424)], g6 = easy ? 72 : 92;
+  beat('6c two roads', q6.end, f6 + 1000, {
+    floors: [ground(q6.end, c6, 60), ...up6, ground(f6, f6 + 360, 50), ground(f6 + 360 + g6, f6 + 660, 125), ground(f6 + 660 + g6, f6 + 1000, 200), bough(f6 + 400, f6 + 520, 262), bough(f6 + 620, f6 + 760, 300)],
+    water: [gray(c6, f6, l6.roots), gray(f6 + 360, f6 + 360 + g6), gray(f6 + 660, f6 + 660 + g6)],
+    rings: [{ at: [l6.gaps[1], l6.gaps[3], l6.gaps[5]], turn: 1.1, up: 'otter' }, { at: f6 + 660 + g6 / 2, up: 'otter' }], flags: [at(q6.end + 140, 60), at(f6 + 200, 50), at(f6 + 830, 200)],
+    petals: [petal(c6 + 85, 145), petal(f6 + 40, 205), petal(f6 + 540, 125), petal(f6 + 460, 262), petal(f6 + 690, 300)],
   });
   // 7 BOARDS AGAIN, over water he can see to the bottom of: stand still and drop in, or run on along the bough and dive off its end
-  const w7 = f6 + 900, b7: [number, number] = [w7 + 100, w7 + 460], m7 = w7 + 1080;
+  const w7 = f6 + 1000, b7: [number, number] = [w7 + 100, w7 + 460], m7 = w7 + 1080;
   const roots7: Root[] = [{ x0: w7, x1: w7 + 90, up: 20 }, ...[330, 690].map((q) => ({ x0: w7 + q, x1: w7 + q + 140, up: 22 }))];
   // (112 up: a phone held sideways shows 235 px under his feet, so the heart 80 deep is in the picture in both shapes)
   const up7 = [bough(w7, b7[0], 112), boards(b7[0], b7[1], 112), bough(b7[1], b7[1] + 330, 112)];
