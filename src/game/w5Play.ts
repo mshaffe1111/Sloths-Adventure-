@@ -819,7 +819,8 @@ export class W5Play {
     if (p) {
       for (const tb of [...(w5.tables ?? []), ...(this.chairs?.cards(p) ?? [])]) { // (ENG-W5C: and a card a chair holds out)
         // (only on its own floor: 5-9's last table held its card out over the room two floors under it, and hid that room's way out)
-        if (p.y + p.height > tb.y + 40 || p.y + p.height < tb.y - CARD_LEVEL) continue;
+        // (p.y IS his feet: read from a body's height under them, every card went out as he stood at its table, 5-1 to 5-3, 12-23)
+        if (p.y > tb.y + 40 || p.y < tb.y - CARD_LEVEL) continue;
         const d = Math.abs(p.x - tb.x);
         // (as large on the screen as upright at 320 x 782 shows it, where it reads: sideways and short the view is zoomed out, and at
         // 782 x 288 its words were too small to read; QA 5-1, 2026-10-26)
@@ -956,13 +957,14 @@ export class W5Play {
    * one that comes under a card moves it (dotGuidePerch.ts cardOnWant). keepOuts are marks on the page a card is only placed by: a butler who walked in
    * under a card already up was hidden as he poured (DIRECT-56, 12-22). World 5's pieces, gone through once:
    *   in:  the pouring butlers and their tea, a cup held out (w5RudePlay.ts), the chairs that hop (w5ChairsPlay.ts), a trolley rolling or with its seat
-   *        out
+   *        out; a moonflower's head and its steps, near him: they cost him nothing, but its opening is what he goes by (w5Moon.ts guideLive)
    *   not: the animals (v.enemies); cards and carvings (they stand still: keepOuts); a trolley on a rail (his own
-   *        ride); the soft beds and seats that never move; the feast, the web, the moonflowers, the posts and the steam that lifts (they cost him nothing)
+   *        ride); the soft beds and seats that never move; the feast, the web, the posts and the steam that lifts (they cost him nothing)
    */
-  guideDangers(out: DangerBox[]): void {
+  guideDangers(out: DangerBox[], him: { x: number; y: number }): void {
     this.rude?.dangers(out);
     this.chairs?.dangers(out);
+    this.moon?.guideLive(him, out);
     (this.w5.trolleys ?? []).forEach((tr, i) => {
       const s = this.trolleySt[i];
       if (tr.rail || s.phase === 'home') return;
