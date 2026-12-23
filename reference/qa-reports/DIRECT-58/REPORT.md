@@ -48,4 +48,21 @@ Played on the BUILT page. Faults found and cured, worst first:
 - A lesson that a new save tells cuts into a joke laid beside it: teach the thing earlier, over safe ground.
 
 ## STATE
-@@STATE@@
+1:27 AM ET, 12-23. The level is at 8b650b26121649c09623e256eef257d4ad867c6d on t-direct-58, on J7 (50bc1c35); sent to ENG-W5JOIN. The lead ACCEPTED it. Stopped for
+the night; nothing starts until Matt says so.
+
+CHECKED on 8b650b26: castBots seeds 1 to 40, five players, both settings, touch: 360 of 360, 0 hits. Built page, adult Normal, upright and sideways: door,
+0 hearts, 153.6 s. drawcheck PASS both ways up. 114 test files near this work: 107 green, 7 red (w5Fair, w5Lips, w5Order, w5Play, w5QA5, w5QA6,
+w5SpiderView). INHERITED FROM J7: the same seven are red on 50bc1c35 without this work, with the same messages; not run on live main.
+CHECKED on 18d7640b, one ledge before it: built page, child Easy, upright and sideways: door, 0 hearts, 329.5 s.
+CHECKED on 2531065b, before the new posts: frame time with pairwalk against 4-3 (bar 1.2x): sideways 0.92x middle, 0.86x p95; upright 1.09x middle, 1.03x to
+1.16x p95. One frame of 219 ms upright in one walk of two, not repeated.
+NOT RUN: the rest of the unit suite (about 970 files), the lock, seedlist, frame time with the new posts.
+
+LEFT, worst first
+1. The posts' bodies are the same blue as the big trees behind them (look-again/after/posts-and-silk/easy-wave-08211-up.jpg): a warmer bark, or a thin moon
+   edge on one side as 5-7's crowns have (the lead, 1:10 AM). In w5MoonLook.ts.
+2. The built page, start to door, on the joined build, both settings.
+3. The whole suite and the lock on the join; pairwalk again with the new posts.
+4. A person's hands on the wave. No bot can say if it is hard enough; the hand script is rough.
+5. An ear on the wave's notes: only the calls are proven.
