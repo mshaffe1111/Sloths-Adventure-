@@ -404,8 +404,11 @@ export class W5Moon {
       if (pl) this.plat.set(pl.id, pl);
     }
     for (const m of moons) for (const q of m.steps) {
-      const under = platforms.filter((p) => !this.plat.has(p.id) && p.type === 'solid' && !p.pad && !p.soft && !p.ride && !p.broken && p.y > q.y && p.y < q.y + 1080 && p.x < q.x + q.w / 2 && p.x + p.width > q.x - q.w / 2).map((p) => p.y);
-      if (under.length) this.ground.set(q, Math.min(...under));
+      const under = platforms.filter((p) => !this.plat.has(p.id) && p.type === 'solid' && !p.pad && !p.soft && !p.ride && !p.broken && p.y > q.y && p.y < q.y + 1080 && p.x < q.x + q.w / 2 && p.x + p.width > q.x - q.w / 2);
+      // (the ground under its MIDDLE: a ledge that only its edge reaches is no floor for it, and it stood on that ledge's height with its roots in the air
+      //  over the ground below, 5-8 on Easy at x 10,760: READ-1, 12-23)
+      const mid = under.filter((p) => p.x <= q.x && p.x + p.width >= q.x), on = mid.length ? mid : under;
+      if (on.length) this.ground.set(q, Math.min(...on.map((p) => p.y)));
     }
     this.wave = moons.filter((m) => m.onward && m.steps[0]?.petal !== undefined).sort((a, b) => a.steps[0].x - b.steps[0].x);
     this.dark = moons.map((m) => (m.dark ? { t: -1, lit: 0 } : null));
@@ -471,6 +474,12 @@ export class W5Moon {
     const n = m.steps.length, x = m.steps.reduce((a, q) => a + q.x, 0) / n, y = m.steps.reduce((a, q) => a + q.y, 0) / n;
     return x >= box.x0 && x < box.x1 && y > box.y0 && y <= box.y1;
   }
+  /** THE STEP THAT CAME UP UNDER HIM as he waited on its bark: it carries him and does nothing else, as firm as the bark he chose, until he stands on another
+   *  floor. (Soft like any petal it drooped his eyes and tied him: Easy's light is long enough for it, seven times a play, for doing what was asked; READ-1, 12-23) */
+  private lifted: MoonStep | null = null;
+  get carrying(): Platform | undefined {
+    return this.lifted?.petal === undefined ? undefined : this.plat.get(this.lifted.petal);
+  }
   /** its flowers `secs` on from their first moment (w5Rooms.ts RoomPiece.roomOn) */
   roomOn(box: { x0: number; x1: number; y0: number; y1: number }, secs: number): void {
     for (const m of this.moons) if (this.inBox(m, box)) this.from.set(m, this.t - secs);
@@ -500,6 +509,16 @@ export class W5Moon {
       if (petal && Math.abs(petal.x - x0) < 0.5) return { m, st, petal, bark: st.bark !== undefined ? this.plat.get(st.bark) : undefined };
     }
     return null;
+  }
+
+  /** the lowest of a breathing flower's steps ahead of him within `far` px that lie under his feet, a hop down at most each; null for none */
+  stepsBelow(p: { x: number; y: number; facing?: number }, far: number): number | null {
+    let low: number | null = null;
+    for (const m of this.moons) if (!m.dark && !m.follow) for (const q of m.steps) {
+      const d = (q.x - p.x) * (p.facing === -1 ? -1 : 1);
+      if (d > 0 && d < far && q.y > p.y + 20 && q.y < p.y + 2 * MOON5_CHILD.down) low = Math.max(low ?? -Infinity, q.y);
+    }
+    return low;
   }
 
   /** a safe place to set him down from the step he sat on: the step itself while it lasts `secs` more, else the nearest one (or floor) that does */
@@ -543,11 +562,13 @@ export class W5Moon {
       if (open) this.heard.add(m); else this.heard.delete(m);
     });
     // (carried: a petal coming up out of the bark he stands on lifts him, and lowers him as it goes)
+    if (this.lifted && p.grounded && (h.standing ?? -1) >= 0 && h.standing !== this.lifted.petal && h.standing !== this.lifted.bark) this.lifted = null;
     for (const m of this.moons) {
       if (m.dark || m.follow) continue;
       const b = this.breath(m);
       if (!b.petal) continue;
       for (const q of m.steps) {
+        if (b.phase === 'coming' && q.bark !== undefined && h.standing === q.bark && p.grounded) this.lifted = q;
         if (q.petal === undefined || (h.standing !== q.petal && h.standing !== q.bark) || !p.grounded) continue;
         if (Math.abs(p.x - q.x) > q.w / 2 + 14) continue;
         p.y = this.plat.get(q.petal)!.y;
