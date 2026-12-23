@@ -24,6 +24,7 @@ import { edgeAt, LIMB_FIT, type Limb } from '../limbLine.ts';
 import type { NetRow } from './netLay.ts';
 import { trunkAt } from '../greatTreeArt.ts';
 import { DOT_LINES } from '../dotLinesData.ts';
+import { DARE_TEACH } from '../w5Dare.ts';
 
 /** the level's lines by their dotLinesData id (the lead's words, 12-22: a change is a text edit in that one row). Dot's "Not here. They'd
  *  wake." is the ribbon's own line (w5Rude.ts RUDE_LINES.refuse), never laid here */
@@ -340,6 +341,8 @@ export function build57(s: Setting): { layout: DirectLayout; marks: Marks57 } {
       sleepers: [{ x: q.x(1645), floor: q.y(-10), face: q.back }],
       steam: [{ x: q.x(2100), floor: q.y(0), top: q.y(680), ...(d < 0 ? { flip: true as const } : {}), ...(easy ? { breath: { rest: 3 } } : {}) }],
       petals: [...q.pet([380], 90), ...q.hi([790], 110), ...q.hi([1000], 100), ...q.hi([1215], 100), ...q.pet([1200], 100), ...q.pet([1780], 100), { x: q.x(2100), floor: q.y(260), n: 1 }],
+      // (the steam's own card, said as he lands on the last bough before the pot: the piece says it 130 px later, and it lay over him on the vine)
+      says: [{ x: q.x(1420), text: DARE_TEACH.warmSteam, teach: true, thing: 'warmSteam', band: [q.y(0) - SAY_BAND, q.y(0) + SAY_BAND] }],
       lights: [{ kind: 'lamp', x: q.x(1965), floor: q.y(0) }], flags: q.flag(215, 1480),
     }));
 

@@ -1284,8 +1284,8 @@ export class W5Play {
   }
   private spans: Array<{ x0: number; x1: number }> | null = null;
   /** (ENG-W5E) the haze behind a web's leaves (world space, after the backdrop, before the mist and the ground) */
-  drawAir(ctx: CanvasRenderingContext2D, view: { x0: number; x1: number; y1: number }, platforms: readonly Platform[], foot: number) {
-    if (this.web) drawPadsAir(ctx, this.web, view, this.goldNow(), (this.veils ??= bankVeils(this.web, platforms, foot)));
+  drawAir(ctx: CanvasRenderingContext2D, view: { x0: number; x1: number; y1: number }, platforms: readonly Platform[], foot: number, bankTop?: number) {
+    if (this.web) drawPadsAir(ctx, this.web, view, this.goldNow(), (this.veils ??= bankVeils(this.web, platforms, foot, bankTop)));
   }
   private veils: Veil[] | null = null;
 

@@ -18,6 +18,8 @@ import { DOT_HINTS, findForStage } from './finds.ts';
 import { layDirect, type Beat, type DirectLayout, type Setting } from './direct/lay.ts';
 import { LEVEL_57, LINE_IDS_57, LINES_57, MARKS_57, TAG_57, TREE57, WAYS } from './direct/level57.ts';
 import { validateStage } from './levelCheck.ts';
+import { DARE_TEACH } from './w5Dare.ts';
+import { bankVeils } from './w5PadsLook.ts';
 import { easyStage } from './easyMode.ts';
 import { pickupCheck } from './petalPass.ts';
 import { setDifficulty } from './difficulty.ts';
@@ -63,7 +65,11 @@ test('the words, verbatim, each held in one place and said on its own storey onl
   assert.ok(!rows.some((r) => /thread hums/i.test(`${r[4]} ${r[5]}`)), "the old 5-7's wayside line");
   for (const s of SETTINGS) {
     const says = all(s, 'says');
-    assert.deepEqual(says.map((q) => [q.text, q.story]), (Object.keys(WORDS) as Array<keyof typeof WORDS>).map((k) => [WORDS[k], WHO[k]]), `${s}: in the order he climbs`);
+    // (and one of the pieces' own lines, laid by the level so it comes before the vine: the steam's, word for word the piece's, once a save)
+    const row = (Object.keys(WORDS) as Array<keyof typeof WORDS>).map((k): [string, string | undefined] => [WORDS[k], WHO[k]]);
+    row.splice(4, 0, [DARE_TEACH.warmSteam, undefined]);
+    assert.deepEqual(says.map((q) => [q.text, q.story]), row, `${s}: in the order he climbs`);
+    assert.deepEqual(says.filter((q) => !q.story).map((q) => [q.teach, q.thing]), [[true, 'warmSteam']]);
     // (the road folds back over the same x: a line is said only near its own storey's height)
     const lines = MARKS_57[s].storeys.map((q) => TREE57.ground - q.y);
     for (const q of says) {
@@ -196,5 +202,14 @@ test("the game's own checks pass it on both settings, and every petal, heart and
     const v = validateStage(st);
     assert.ok(v.ok, `${s}: ${v.errors.slice(0, 4).join('; ')}`);
     assert.deepEqual(pickupCheck(st), [], s);
+  });
+});
+
+test('NO UPRIGHT EDGE IN THE OPEN SKY: a web hung up the tree, over the garden\'s bank, has no veil under it (it ran down through every storey below); planted (the bank taken to be at every height): RED', () => {
+  for (const set of SETTINGS) on(set, () => {
+    const st = generateStage(cfg(), set) as unknown as { crown?: { from: number }; spawnY: number; platforms: Parameters<typeof bankVeils>[1]; proto: { w5: { web: { groups: Parameters<typeof bankVeils>[0]['groups'] } } } }, groups = st.proto.w5.web.groups, foot = LEVEL_57.layouts[0][set].height;
+    assert.ok(st.crown, 'its backdrop climbs');
+    assert.deepEqual(bankVeils({ groups }, st.platforms, foot, st.spawnY - st.crown.from), []);
+    assert.equal(bankVeils({ groups }, st.platforms, foot).length, groups.length, 'planted');
   });
 });
