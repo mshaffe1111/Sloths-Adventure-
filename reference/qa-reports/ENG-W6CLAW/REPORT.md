@@ -1,5 +1,18 @@
 # ENG-W6CLAW: under a root, back on top, round its end, from one to the next
 
+## The afternoon and evening of 12-23, newest first
+Take the hashes, never the branch: t-eng-stepfoot's own tree is World 7's toy.
+
+| Hash | What | Picture | Checked |
+|---|---|---|---|
+| 7ebdf1992 (two commits on 112f92b07) | The sea bed's sand and the murk over it stop at the bank's painted rock: the soft gray smear on the roots is gone. `tools/engine/sandCuts.ts` now names any end that lies on rock, with a plant in `sandCuts.test.ts` | `sand-stops-at-the-rock.jpg` | tsc, generality, drawcheck 12 of 12, the four sand and water test files. The smear check on 6-1 to 6-8 as their branches stood at 6:12 PM: none. Seen: 6-6, 6-4 (sea in and out), 6-1, 6-2. Lock and whole suite NOT RUN |
+| 5f4a24443 | The great trunks lean, with a hollow, broken boughs, moss and knots; a root's end curls a toe where it was cut square | `trunks-before-and-after.jpg` | 113 tests, drawcheck 12 of 12. Seen on 6-2 only |
+| 58dc3bb1f | The same trunks at about half the cost: 6-2's frame beside one 20.4 to 16.5 ms and 21.3 to 17.5 | same picture as before | 78 tests, lock 102 of 102, drawcheck 12 of 12 |
+| 76ae6ae97 | No strip of sand ends on a ruled line; the mud laps on over the sand's foot | `sand-no-ruled-cuts.jpg` | 102 tests, lock, drawcheck 12 of 12 twice |
+
+Rough, and known: under the gray a gap of 2 to 5 px of murk stands between the sand and the rock; it reads as shade. 6-3, 6-5 and 6-7 were read by the check and not looked at.
+
+
 STATE: FROZEN at 86f9e3bbf0e5f2358e6f47012dc3052e316134b8, moves 1 to 4 (the commits after it are this report and its logs only). The look accepted by
 the lead at 11:03 AM ET, 12-23.
 Base 9dc08cb3: the World 5 join 77d35594 with t-eng-w6a 04b98392 merged in. Published on t-eng-stepfoot (this session pushes nowhere else).
