@@ -309,14 +309,6 @@ export const SFX: Record<string, Fx> = {
     noise(core, { t: t + 0.02, type: 'bandpass', f0: f * 2, q: 6, peak: 0.03 + 0.008 * i, dec: 0.16, attack: 0.03, dst: d });
   },
 
-  /** [ENG-W6MUD] a jackfruit whistling through the air (pieces/jackfruitPiece.ts). `arg` 0: off it goes, up and away, fainter; else it comes down for
-   *  this many tenths of a second, lower and louder all the way to the ground */
-  fruitWhistle(core, _k, arg = 0) {
-    const t = core.ctx.currentTime, d = out(core, 0.8), up = arg <= 0, secs = up ? 1.1 : arg / 10;
-    for (const [r, peak] of [[1, 0.056], [2.01, 0.01]] as const) tone(core, { t, f0: (up ? 620 : 2250) * r, f1: (up ? 2500 : 640) * r, sweep: secs, attack: up ? 0.05 : secs * 0.96, dec: up ? secs : 0.05, peak: up ? peak * 0.8 : peak, dst: d });
-    noise(core, { t, type: 'bandpass', f0: up ? 1300 : 3600, f1: up ? 4200 : 1100, q: 3, peak: up ? 0.03 : 0.05, attack: up ? 0.05 : secs * 0.96, dec: up ? secs : 0.05, dst: d });
-  },
-
   /**
    * THE HORN FAR ABOVE (ENG-41A P4; World 4: the first sound of the General, no words): a war horn a long way off, heard from the bottom
    * of a gorge. A low brass call (a held note, then a step up a fourth, held and let die) through a dark filter, quiet and soaked in the
