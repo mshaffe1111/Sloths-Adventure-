@@ -2,13 +2,6 @@
 import os,sys
 d=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,d+'/..');sys.dont_write_bytecode=True
 from world_page import *
-B='#7a5230';Y='#ffd34d'
-bough=lambda x,y,w:R(x,y,w,6,3,B)
-def Z(x,y,r=6):return P(x,y,r).replace(f'<circle cx="{x-1.4}" cy="{y}" r="1" fill="{E}"/><circle cx="{x+1.8}" cy="{y}" r="1" fill="{E}"/>',f'<path d="M{x-3} {y}h2M{x+1} {y}h2" stroke="{E}" stroke-width="1.3" stroke-linecap="round"/>')
-dot=lambda x,y,r=3:f'<circle cx="{x}" cy="{y}" r="{r}" fill="{Y}" stroke="{E}" stroke-width="1.2"/>'
-line=lambda p,c=E,w=2:f'<path d="{p}" fill="none" stroke="{c}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round"/>'
-bed=lambda x,y,r=8:f'<circle cx="{x}" cy="{y}" r="{r}" fill="#3c2c1e" stroke="{E}" stroke-width="1.6"/>'
-moth=lambda x,y:f'<path d="M{x} {y}l-15-7l2 13zM{x} {y}l15-7l-2 13z" fill="#b9a7d8" stroke="{E}" stroke-width="1.6" stroke-linejoin="round"/>'+f'<ellipse cx="{x}" cy="{y+1}" rx="4" ry="7" fill="#8d78b5" stroke="{E}" stroke-width="1.6"/>'
 L=[
 ('8-1','As the Light Goes','#d98a66','#2b1006','Take both thumbs off. He sleepwalks, and you only hop him.','Moon Patrol','he sets off when you let go, and he won’t stop.',
  bough(0,44,24)+bough(36,44,22)+Z(12,37)+A('M20 30q10-14 20 2m0-7v7h-7')),
