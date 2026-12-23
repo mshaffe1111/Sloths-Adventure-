@@ -4,27 +4,29 @@
  * them, a breath later their mosses go up, the flower first. They hurt nobody and are no floor and no wall. Other pieces (7-9's) reach them by `men`.
  */
 import { HEAVY, HeavyHall, type HeavyLaid, type HeavyWhat } from '../heavyHall.ts';
-import { drawHallDoor, drawPlate, drawTile } from '../hallArt.ts';
+import { drawHallDoor, drawHallPetal, drawPlate, drawTile } from '../heavyHallArt.ts';
 import type { Platform } from '../types.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import { sound } from '../audio.ts';
 import { drawGift, drawSentryMan, drawWindow, warmSentries } from '../sentryArt.ts';
 import { SENTRY, Sentries, type Man, type SentryEvent, type SentryRow } from '../sentryMan.ts';
 
-/** at the door: by then the last of them stands on the plate (s) */
-const DOOR = 3.8;
+/** at the door he stands no longer than this till it opens (s) */
+const DOOR = 3.95;
 export class SentryPiece implements StagePiece {
   readonly kind = 'sentry';
   readonly layers: readonly PieceLayer[] = ['world', 'front', 'screen'];
   men: Sentries;
-  readonly log: Array<{ t: number; what: SentryEvent['what'] | HeavyWhat | 'knock' | 'goodbye' | 'got'; who: number }> = [];
+  readonly log: Array<{ t: number; what: SentryEvent['what'] | HeavyWhat | 'knock' | 'goodbye' | 'got' | 'has it'; who: number }> = [];
   private hit = false; private looks = 0; private bye = false; private tock = 0;
   /** the piece he stands still on (its two ends), if the last sentry should be shoved up on to it: 7-9 says so */
   piece?: readonly [number, number];
   /** the hall they come along in, if there is one: its tiles, its plate, its door; what is said in it now, and until when */
   hall?: HeavyHall;
   line: { text: string; until: number } | null = null;
-  private readonly told = new Set<string>(); /** he has stood at the door this long (s) */ private doorT = 0; private bits: Array<{ x: number; y: number; vx: number; vy: number; t: number }> = [];
+  private readonly told = new Set<string>(); /** he has stood at the door this long (s) */ private doorT = 0; private bits: Array<{ x: number; y: number; vx: number; vy: number; t: number; sand?: true }> = [];
+  /** what the clean ones shake out of their moss for him: it floats down to him; how many he has */
+  petals: Array<{ x: number; y: number; vy: number; t: number; got: boolean }> = [];
   constructor(readonly rows: readonly SentryRow[], private readonly easy: boolean, private readonly laid?: HeavyLaid, private readonly floors: readonly Platform[] = []) { this.men = new Sentries(rows, easy); this.enter(); warmSentries(); }
   private enter() {
     const h = this.laid; if (!h) return;
@@ -47,6 +49,8 @@ export class SentryPiece implements StagePiece {
       else if (e.what === 'thanked') { if (id) host.moment?.(`sentry:thanked:${id}`); }
       else if (e.what === 'shivers') sound.playCrumble();
       else if (e.what === 'taps') sound.playStoneHears();
+      else if (e.what === 'petal') { this.petals.push({ x: m.x, y: m.y - 80, vy: -150, t: 0, got: false }); sound.playPuzzle('lift'); }
+      else if (e.what === 'sneezes') { sound.playWhoosh(); for (let i = 0; i < 9; i++) this.bits.push({ x: m.x + 12, y: m.y - 50 + (i % 4) * 4, vx: 90 + (i % 5) * 45, vy: -70 + (i % 3) * 50, t: 0.1, sand: true }); }
       else if (e.what === 'sinks') { sound.playLand(0.8); }
       else if (e.what === 'moss' && this.laid?.words) this.says(this.laid.words.moss, host);
       else if (e.what === 'gift') sound.playLand(0.3);
@@ -70,22 +74,29 @@ export class SentryPiece implements StagePiece {
       else if (e.what === 'one eye' || e.what === 'both') sound.playPuzzle('lift');
       else if (e.what === 'opens') { sound.playRock(); host.shake(0.2); }
     }
+    for (const f of this.petals) if (!f.got) {
+      f.t += dt; f.vy = Math.min(70, f.vy + 420 * dt); f.y = Math.min(p.y - 34, f.y + f.vy * dt); if (f.t > 0.5) f.x += Math.sign(p.x - f.x) * Math.min(Math.abs(p.x - f.x), 150 * dt);
+      if (f.t > 0.7 && Math.abs(f.x - p.x) < 24 && f.y > p.y - 90) { f.got = true; this.log.push({ t: host.t, what: 'has it', who: this.petals.indexOf(f) }); sound.playFlowerPickup(1 + this.petals.filter((z) => z.got).length); }
+    }
     for (const b of this.bits) { b.t += dt; b.vy += 900 * dt; b.x += b.vx * dt; b.y += b.vy * dt; } while (this.bits.length && this.bits[0].t > 0.8) this.bits.shift();
     const w = h.row.words, q = h.row.plate, at = p.grounded && p.x > q.x0 - 60 && !h.open && Math.abs(p.vx) < 20;
     this.doorT = at ? this.doorT + dt : p.x < q.x0 - 60 || h.open ? 0 : this.doorT;
-    const come = this.men.men.filter((m) => m.row.comes && m.phase !== 'asleep' && m.phase !== 'hears').length;
+    const come = this.men.men.filter((m) => m.row.comes && m.phase !== 'asleep').length;
     if (w && this.doorT > 3 && h.count < 2 && come < 2) this.says(w.two, host);
     // (nobody stands with a still thumb: who is waited for at the door hurries; and whoever is still out of the picture as it gets late has come nearer meanwhile, whatever he was
-    //  doing. The lead, 12-23: at four seconds he is on the plate)
+    //  doing: the first in time for the face to take its breath, the last at four seconds. The lead, 12-23)
     this.men.haste = this.doorT > 0.3;
-    if (at) { const v = host.view, edge = (v.x <= p.x && p.x <= v.x + v.w / v.zoom ? v.x : p.x - 465) - 30; /* (no picture drawn yet, a test: the most a sideways phone shows behind him) */ this.men.men.forEach((m, i) => { if (!m.row.comes || m.stands || m.x > edge || !(m.phase === 'awake' || m.pit)) return; const from = Math.min(edge, q.x0 - 100), need = (q.x0 + HEAVY.dents[1] - from) / SENTRY.walk; if (m.x < from - 20 && this.doorT > DOOR - need) this.men.bring(i, from - (this.men.men.some((o) => o !== m && Math.abs(o.x - from) < SENTRY.gap) ? SENTRY.gap : 0)); }); }
+    if (at) { const v = host.view, edge = (v.x <= p.x && p.x <= v.x + v.w / v.zoom ? v.x : p.x - 465) - 30; /* (no picture drawn yet, a test: the most a sideways phone shows behind him) */ const from = Math.min(edge, q.x0 - 100), need = (q.x0 + HEAVY.dents[1] - from) / SENTRY.hurry; this.men.men.forEach((m, i) => {
+      if (!m.row.comes || m.stands || m.phase === 'asleep' || m.x > from - 20) return; const by = m.phase === 'awake' || m.pit ? DOOR - this.men.breath : DOOR; if (this.doorT <= by - need) return;
+      this.men.bring(i, from - (this.men.men.some((o) => o !== m && Math.abs(o.x - from) < SENTRY.gap) ? SENTRY.gap : 0));
+    }); }
     // (a friend down in the sand, or on his way after him, is in the picture as long as it can hold them both)
     let far = p.x; for (const m of this.men.men) if (m.pit && Math.abs(m.x - p.x) < 520 && Math.abs(m.x - p.x) > Math.abs(far - p.x)) far = m.x;
     if (far !== p.x) host.frame({ x0: Math.min(p.x, far) - 50, x1: Math.max(p.x, far) + 50, y0: p.y - 130, y1: p.y + 60 });
     // he is through: he stops, and looks back, and they are all in the picture
     if (h.through) { if (p.grounded && this.stops()) { p.vx = 0; p.facing = -1; } host.frame({ x0: q.x0 - 10, x1: p.x + 60, y0: p.y - 130, y1: p.y + 60 }); }
   }
-  respawn() { const was = this.men; this.men = new Sentries(this.rows, this.easy); this.enter(); was.men.forEach((m, i) => { if (m.gift?.got) { const n = this.men.men[i]; n.given = true; } }); this.looks = 0; }
+  respawn() { const was = this.men; this.men = new Sentries(this.rows, this.easy); this.petals = []; this.enter(); was.men.forEach((m, i) => { if (m.gift?.got) { const n = this.men.men[i]; n.given = true; } }); this.looks = 0; }
 
   /** who is out of the picture and wanted, and on which side: a small round window at that edge shows him: down in the sand; walking on, while he is waited for at the door; and, when
    *  Pokey has stood there three seconds, the one who still sleeps */
@@ -107,8 +118,9 @@ export class SentryPiece implements StagePiece {
       if (h.row.door < b && h.row.door + 240 > a) drawHallDoor(ctx, h);
       if (h.row.plate.x0 < b && h.row.plate.x1 > a) drawPlate(ctx, h);
       for (const c of h.tiles) if (c.x0 < b && c.x1 > a) drawTile(ctx, c, host.t);
-      ctx.fillStyle = '#8d8472'; for (const q of this.bits) { ctx.globalAlpha = Math.max(0, 1 - q.t / 0.8); ctx.fillRect(q.x - 4, q.y - 4, 9, 9); } ctx.globalAlpha = 1;
+      for (const q of this.bits) { ctx.fillStyle = q.sand ? '#d6c79f' : '#8d8472'; ctx.globalAlpha = Math.max(0, 1 - q.t / 0.8); ctx.fillRect(q.x - 4, q.y - 4, 9, 9); } ctx.globalAlpha = 1;
     }
+    if (layer === 'front') for (const f of this.petals) if (!f.got) drawHallPetal(ctx, f.x + Math.sin(f.t * 5) * 9, f.y, f.t);
     for (const m of this.men.men) { if (m.x > a && m.x < b && (layer === 'front') === (m.phase === 'opens' || m.phase === 'moss')) drawSentryMan(ctx, m, host.t + m.row.x * 0.013); if (layer === 'world' && m.gift && m.gift.x > a && m.gift.x < b) drawGift(ctx, m.gift); }
   }
 }

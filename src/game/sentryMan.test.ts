@@ -1,4 +1,4 @@
-/** THE STONE SENTRY (sentryMan.ts, pieces/sentryPiece.ts; ENG-W7SENTRY), on the real engine at 30 frames and his toy (7-88): SCOUT-W7's list for 7-5, 7-8 and 7-9, ruled by the lead 12-23. */
+/** THE STONE SENTRY (sentryMan.ts, pieces/sentryPiece.ts; ENG-W7SENTRY), on the real engine at 30 frames and his toy (7-75): SCOUT-W7's list for 7-5, 7-8 and 7-9, ruled by the lead 12-23. */
 import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -103,6 +103,11 @@ test('ON A PIECE that sinks and comes up he goes with it and stays on it; a step
 test('Pokey in the air is still somebody to walk after: a hop, however high, does not stop them; a floor over them does', () => {
   const P = [floor(1, 0, 900, 800)], m = up([{ x: 100, floor: 800 }]); run(m, 0.2, { x: 200, y: 800 }, P); const x = m.men[0].x; for (let i = 0; i < 45; i++) m.step(1 / 30, { x: 600, y: 640, grounded: false }, P); assert.ok(m.men[0].x > x + 150, `he has come ${(m.men[0].x - x).toFixed(0)} px`);
   const n = up([{ x: 100, floor: 800 }]); for (let i = 0; i < 60; i++) n.step(1 / 30, { x: 600, y: 640, grounded: true }, P); assert.equal(n.men[0].x, 100);
+});
+
+test('A TILE IS NO PLACE TO STAND: Pokey stops so near past it that his friend\'s place would be on it: on it already he walks on over; before it, he stays before it', () => {
+  const P = [floor(1, 0, 900, 800)], tiles = [{ x0: 300, x1: 410, floor: 800, gone: false }];
+  for (const [x, ends] of [[340, 428], [200, 282]] as const) { const m = up([{ x, floor: 800 }]); m.tiles = tiles; run(m, 4, { x: 425, y: 800 }, P); assert.ok(Math.abs(m.men[0].x - ends) < 7, `from ${x} he stands at ${m.men[0].x.toFixed(0)}, not ${ends}`); }
 });
 
 test('THREE ON ONE PIECE with him: shoved up closer when the last lacks a little, never nearer than 22 px', () => {

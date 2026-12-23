@@ -33,7 +33,8 @@ for (const [name, width, height] of [['upright', 390, 844], ['sideways', 844, 39
     await goTo(q.men[two].x - 40, hops); await tap(); await until((z) => z.men[two].phase === 'awake', 7000); const door = q.door - 30; let sunk = 0, going = true;
     const eye = (async () => { for (let k = 0; going && k < 200; k++) { await wait(90); const z = await S(); if (!sunk && z.men.some((m) => m.phase === 'sinks')) { sunk = 1; await wait(350); await shot(`${pick}-3-sand`); await wait(1700); await shot(`${pick}-3-out-of-it`); } } })();
     if (how === 'stops') for (const [k, c] of q.tiles.slice(3).entries()) { await goTo(c[1] + 90); await until((z) => z.men.filter((m) => m.comes).some((m) => m.x > c[1] + 14), 4000); if (k === 0) await shot(`${pick}-3-one-at-a-time`); await until((z) => z.men.filter((m) => m.comes).every((m) => m.x > c[1] + 14), 5000); }
-    await goTo(door, hops);
+    const paid = (async () => { await until((z) => z.log.includes('petal') || z.log.includes('sneezes'), 40000); await wait(330); await shot(`${pick}-4-petal-or-sneeze`); })();
+    await goTo(door, hops); await paid;
     for (n = 0; n < 5; n++) { q = await until((z) => z.open, 7000); if (q.open) break; await shot(`${pick}-4-one-eye`); const last = q.men.filter((m) => m.comes && !m.stands).sort((a, b) => a.x - b.x)[0]; if (last) { await goTo(last.x + 60); await goTo(door); } }
     going = false; await eye; await shot(`${pick}-5-both`); await lean(1); q = await until((z) => z.through, 5000); await wait(2500); await shot(`${pick}-6-goodbye`); await lean(0); await wait(2500); await shot(`${pick}-7-end`); q = await S();
     const kept = await page.evaluate(() => JSON.parse(localStorage.getItem('along-toy-plays') ?? '[]').at(-1)), good = q.open && q.through && q.count === 2 && q.log.includes('goodbye') && !!kept && (await page.locator('.ft-end').count()) === 1; if (!good) bad++;

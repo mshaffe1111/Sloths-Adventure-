@@ -2,7 +2,7 @@
  * heavyHall — WHOEVER WAKES COMES ALONG, and he is heavy (7-5's first idea as a toy; SCOUT-W7's plan, the lead's order of 12-23, and his ONE AT A TIME). A cracked tile Pokey treads
  * on goes 1.1 s later, as everywhere in World 7. It bears ONE stone man walking over it, and settles behind him; under TWO it goes at once. Gone, it lets whoever stands on it down into soft sand, and he walks out by the ramp on its left
  * and comes along again. A plate wants two of them; the door is a face, and it opens one eye for each. Pokey alone is too light. The rule alone, plain and pure: pieces/sentryPiece.ts
- * runs it beside the sentries, hallArt.ts draws it, direct/lay.ts Beat.heavy lays it. It names no stage and no x.
+ * runs it beside the sentries, heavyHallArt.ts draws it, direct/lay.ts Beat.heavy lays it. It names no stage and no x.
  */
 import { SENTRY, type Sentries } from './sentryMan.ts';
 import type { Platform } from './types.ts';
@@ -37,7 +37,8 @@ export class HeavyHall {
   readonly door: Platform;
   /** the two eyes, 0 shut to 1 open; the mouth */
   readonly eyes = [0, 0]; mouth = 0; count = 0; open = false; through = false;
-  private both = 0;
+  /** since the first of them stepped on the plate (s): the face takes its breath from then on */
+  private first = 0;
   constructor(readonly row: HeavyLaid, platforms: readonly Platform[], readonly breath: number) {
     this.tiles = row.cracks.map((c, i) => { const plat = platforms.find((p) => p.id === row.ids[i])!; plat.broken = false; return { ...c, plat, t: NaN, gone: false, since: 0, his: false, two: 0 }; });
     this.door = platforms.find((p) => p.id === row.doorId)!; this.door.broken = false;
@@ -64,8 +65,8 @@ export class HeavyHall {
     }
     const n = men.men.filter((m) => m.stands).length;
     if (n !== this.count) { if (n > this.count) out.push({ what: n > 1 ? 'both' : 'one eye', at: n }); this.count = n; }
-    this.both = n > 1 ? this.both + dt : 0;
-    if (!this.open && this.both >= this.breath) { this.open = true; this.door.broken = true; out.push({ what: 'opens', at: 0 }); }
+    this.first = n > 0 ? this.first + dt : 0;
+    if (!this.open && n > 1 && this.first >= this.breath) { this.open = true; this.door.broken = true; out.push({ what: 'opens', at: 0 }); }
     for (const e of [0, 1]) this.eyes[e] += ((this.open || n > e ? 1 : 0) - this.eyes[e]) * Math.min(1, dt * 7);
     this.mouth += ((this.open ? 1 : 0) - this.mouth) * Math.min(1, dt * 6);
     if (this.open && !this.through && him.down && him.x > this.row.door + HEAVY.past) { this.through = true; out.push({ what: 'through', at: 0 }); }

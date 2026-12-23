@@ -28,7 +28,7 @@ test('HE RUNS, AND THEY ALL RUN AFTER HIM: two of them on one tile, and it goes:
     const q = goer(), hp = q.r.p.hp; q.wait(() => q.r.p.grounded, 1); q.knock(ONE); q.knock(TWO); const L = [q.k.men.men[ONE], q.k.men.men[TWO]];
     q.to(C[5][1] + 60); q.wait(() => did(q, 'sinks') > 0, 4); assert.equal(did(q, 'sinks'), 2, `${s}: both of them`); let deep = 0; q.wait(() => { deep = Math.max(deep, ...L.map((m) => m.y - ALONG.floor)); return !L[0].pit && !L[1].pit; }, 6);
     assert.ok(Math.abs(deep - HEAVY.deep) < 2 && L.every((m) => m.phase === 'awake' && m.y === ALONG.floor && m.x < C[3][0] - 14) && Math.abs(L[0].x - L[1].x) > 20, `${s}: ${deep.toFixed(0)} px down, out at x ${L.map((m) => m.x.toFixed(0))}`); assert.ok(L.some((m) => m.ears > 0.5), 'he shakes it out of his ears');
-    const t0 = q.t; q.wait(() => !q.k.hall!.tiles[3].gone, 5); assert.ok(Math.abs(q.t - t0 - HEAVY.waited) < 0.2, `${s}: they stand there waiting: whole after ${(q.t - t0).toFixed(1)} s`); assert.ok(q.wait(() => L.every((m) => m.x > C[4][1]), 9), `${s}: and they come along, one by one, at ${L.map((m) => m.x.toFixed(0))}`); assert.equal(did(q, 'sinks'), 2); assert.equal(q.r.p.hp, hp);
+    const t0 = q.t; q.wait(() => !q.k.hall!.tiles[3].gone, 5); assert.ok(Math.abs(q.t - t0 - 1) < 0.2, `${s}: they stand there waiting: whole after ${(q.t - t0).toFixed(1)} s`); assert.ok(q.wait(() => L.every((m) => m.x > C[4][1]), 9), `${s}: and they come along, one by one, at ${L.map((m) => m.x.toFixed(0))}`); assert.equal(did(q, 'sinks'), 2); assert.equal(q.r.p.hp, hp);
   });
 });
 
@@ -38,13 +38,24 @@ test('ONE FRIEND ALONE never goes down, hop or run: a tile bears him and settles
   });
 });
 
-test('NOBODY STANDS AT THE DOOR WAITING FOR LONG: whatever they were doing, four seconds after he stands there the last of them is on the plate; out of the picture he is brought nearer, never in it', () => {
-  for (const s of BOTH) for (const from of [C[0][0] - 60, C[3][0] - 20, C[4][0] - 20, C[5][0] - 20]) for (const sand of [false, true]) onAlong(s, () => {
-    const q = goer(), h = q.k.hall!; q.wait(() => q.r.p.grounded, 1); q.knock(ONE); q.knock(TWO); q.to(AT); const M = q.k.men, L = [ONE, TWO].map((i) => M.men[i]); q.wait(() => false, 0.1);
-    h.open = false; h.count = 0; (q.k as unknown as { doorT: number }).doorT = 0; L.forEach((m, i) => { Object.assign(m, { x: from - 34 * i, y: ALONG.floor, post: undefined, stands: false, pit: undefined, phase: 'awake' }); if (sand) M.sink([ONE, TWO][i], { x0: C[3][0], floor: ALONG.floor, deep: HEAVY.deep }); });
-    let t = 0, jump = 0, was = L.map((m) => m.x); while (h.count < 2 && t < 9) { q.frame(); t += 1 / 30; L.forEach((m, i) => { if (Math.abs(m.x - was[i]) > 20) { jump++; assert.ok(m.x < q.r.p.x - 450, `${s}: he pops up in the picture, at ${m.x.toFixed(0)}`); } }); was = L.map((m) => m.x); }
-    assert.ok(t < 4.4, `${s}, from ${from}${sand ? ', in the sand' : ''}: ${t.toFixed(1)} s (${jump} brought)`);
+test('NOBODY STANDS AT THE DOOR FOR LONG: wherever they were and whatever they were doing, it is open four seconds after he stands there; out of the picture they are brought nearer, never in it', () => {
+  for (const s of BOTH) for (const tile of [0, 2, 3, 4, 5]) for (const sand of [false, true]) onAlong(s, () => {
+    const q = goer(), h = q.k.hall!, M = q.k.men, L = [ONE, TWO].map((i) => M.men[i]); q.wait(() => q.r.p.grounded, 1); q.knock(ONE); q.knock(TWO); L.forEach((m) => { m.row = { ...m.row, comes: undefined }; }); q.to(AT, undefined, 9);
+    L.forEach((m, i) => { m.row = { ...m.row, comes: true }; Object.assign(m, { x: C[tile][0] - 20 - 34 * i + (sand ? 110 : 0), y: ALONG.floor }); if (sand) M.sink([ONE, TWO][i], { x0: C[tile][0], floor: ALONG.floor, deep: HEAVY.deep }); }); (q.k as unknown as { doorT: number }).doorT = 0;
+    let t = 0, was = L.map((m) => m.x); while (!h.open && t < 9) { q.frame(); t += 1 / 30; L.forEach((m, i) => { if (Math.abs(m.x - was[i]) > 20) assert.ok(m.x < q.r.p.x - 450, `${s}: he pops up in the picture, at ${m.x.toFixed(0)}`); }); was = L.map((m) => m.x); }
+    assert.ok(t < (s === 'easy' ? 4.6 : 4.35), `${s}, tile ${tile}${sand ? ', in the sand' : ''}: ${t.toFixed(1)} s`);
   });
+  // (who ran past the third and woke only the first: the first wakes him on the way)
+  for (const s of BOTH) { const q = along('past', s); assert.ok(q.out && q.still < 4.6, `${s}: ${q.still.toFixed(1)} s still at ${q.stillAt.toFixed(0)}`); }
+});
+
+test('WHO WAS MINDED: each who comes clean shakes a petal out for him, and it comes down to him; who was in the sand sneezes, and has none; once', () => {
+  for (const s of BOTH) onAlong(s, () => {
+    const q = goer(); q.wait(() => q.r.p.grounded, 1); q.knock(ONE); q.knock(TWO); q.k.men.men[TWO].sandy = true; for (const i of [3, 4, 5]) { q.to(C[i][1] + 95); q.wait(() => q.k.men.men[ONE].x > C[i][1] && q.k.men.men[TWO].x > C[i][1], 6); }
+    q.to(AT); q.wait(() => q.k.hall!.count === 2, 5); q.wait(() => did(q, 'has it') > 0, 3); assert.ok(did(q, 'petal') === 1 && did(q, 'sneezes') === 1 && did(q, 'has it') === 1, `${s}: ${did(q, 'petal')} shaken out, ${did(q, 'has it')} his, ${did(q, 'sneezes')} sneezed`);
+    assert.equal(q.k.log.find((e) => e.what === 'petal')!.who, ONE); q.to(ALONG.door + 80, () => false, 4); q.wait(() => false, 4); assert.equal(did(q, 'petal') + did(q, 'sneezes'), 2);
+  });
+  for (const [who, petals] of [['sure', 2], ['runs', 0]] as const) { const q = along(who, 'normal'); assert.equal(q.log.filter((e) => e.what === 'has it').length, petals, who); assert.equal(q.log.filter((e) => e.what === 'sneezes').length, 2 - petals, who); }
 });
 
 test('TOO FEW AT THE DOOR: three seconds, and he says so; and the window shows who still sleeps', () => {
@@ -62,13 +73,13 @@ test('A TILE ALONE: it holds 1.1 s from the first foot, whoever\'s it is; under 
   });
 });
 
-test('THE DOOR WANTS TWO: Pokey alone, both eyes shut; one friend, one eye and no more; both, and a breath later it opens; one alone comes along again if he goes back', () => {
+test('THE DOOR WANTS TWO: Pokey alone, both eyes shut; one friend, one eye and no more; both, and it opens a breath after the first of them stood there; one alone comes along again if he goes back', () => {
   for (const s of BOTH) onAlong(s, () => {
     const q = goer(), h = q.k.hall!, n = (): number => h.count; q.wait(() => q.r.p.grounded, 1); q.to(AT); q.wait(() => false, 4); assert.equal(n(), 0); assert.ok(h.eyes[0] === 0 && !h.open && !h.door.broken, 'too light'); q.to(2100, undefined, 3); assert.ok(q.r.p.x < ALONG.door, 'it is shut');
     q.to(440); q.knock(ONE); q.k.men.men[TWO].by = 0; // (this once no friend's foot wakes him)
     q.to(AT); q.wait(() => n() === 1, 9); q.wait(() => false, 4); assert.ok(n() === 1 && h.eyes[0] > 0.95 && h.eyes[1] < 0.05 && !h.open, `${s}: ${h.eyes}`);
     assert.ok(q.k.men.men[ONE].stands && Math.abs(q.k.men.men[ONE].x - ALONG.plate[0] - HEAVY.dents[1]) < 2); q.to(1500); q.wait(() => false, 1); assert.ok(n() === 0 && !q.k.men.men[ONE].stands && q.k.men.men[ONE].x < ALONG.plate[0], `${s}: he comes along again, at ${q.k.men.men[ONE].x.toFixed(0)}`);
-    q.knock(TWO); q.to(AT); q.wait(() => n() === 2, 14); let t = 0; while (!h.open && t < 5) { q.frame(); t += 1 / 30; } assert.ok(Math.abs(t - q.k.men.breath) < 0.1 && h.door.broken, `${s}: ${t.toFixed(2)} s`);
+    q.knock(TWO); q.to(AT); q.wait(() => n() >= 1, 14); let t = 0; while (!h.open && t < 5) { q.frame(); t += 1 / 30; } assert.ok(n() === 2 && Math.abs(t - q.k.men.breath) < 0.1 && h.door.broken, `${s}: ${t.toFixed(2)} s`);
   });
 });
 
