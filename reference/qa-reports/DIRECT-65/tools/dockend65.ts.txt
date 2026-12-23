@@ -1,0 +1,7 @@
+import '../../src/game/headlessDom.ts';
+import { castRun } from './castBots.ts';
+import { RealPlay } from '../../src/game/realPlay.ts';
+class H extends Error {}
+const fr = RealPlay.prototype.frame; let was = '', n = 0;
+RealPlay.prototype.frame = function (pad: any) { fr.call(this, pad); n++; const p = this.p; if (p.x > 2900 && p.x < 3200) { const w = (this.e as any).pieces.find((q: any) => q.kind === 'basket'), r = w.rows[0], R = (this.e as any).pieces.filter((q: any) => q.kind === 'rings').length; const k = `${Math.round(p.x / 6)} ${w.worn ? 'in' : 'out'} ${r.phase} done ${r.done} clock ${Number.isNaN(r.clock) ? '-' : 'on'} ${JSON.stringify(pad)}`; if (k !== was) console.log((n / 30).toFixed(1), Math.round(p.x), Math.round(1600 - p.y), k, R); was = k; } if (p.x > 3250 || n > 3000) throw new H(); };
+try { castRun('child', 'easy', '6-5', 2, 'touch'); } catch (e) { if (!(e instanceof H)) throw e; }

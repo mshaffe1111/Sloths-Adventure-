@@ -1,8 +1,8 @@
 # DIRECT-65: 6-5 "The Spear", two in one basket
 
 **State, 12-23, 1:17 PM:** the lead played it to the door on 86d7ca210 and ACCEPTED it as a play. His six points are laid, and his harder crux after them (4c37d7bdb).
-**Next step:** ENG-W6A's fourth push (2:30 PM): merge it, then the long bars ONCE on that head: the whole suite, 40 seeds both settings, lock, drawcheck, frame time against 4-3, the hand.
-**The first line of rafts (the lead, 1:16 PM):** four, not five, and the spear ahead is met there first, kindly. **Waiting for ENG-BOTS2: the whole reading of this head; if it puts the child over 4, the second crux leap goes to 135 px and the first stays.
+**Next step:** ENG-W6A's fourth push (2:30 PM): merge it, look at the post stands (seams, square feet) and the light otter in this level, then the long bars ONCE on that head: the whole suite, 40 seeds both settings, lock, drawcheck, frame time against 4-3, the hand.
+**The first line of rafts (the lead, 1:16 PM):** four, not five, and the spear ahead is met there first, kindly. **How hard, settled:** ENG-BOTS2 read 4c37d7bdb as 0.3 / 0.7 / 2.4 tries (sure, ordinary, child); the lead ACCEPTED it, no harder.
 
 ## The lead's points
 | Asked | Laid |
@@ -31,7 +31,7 @@
 
 ## Known, and not cured
 - **Easy, waits just over 3 s:** 3.1 s at "one breath"'s first lip and on the rafts, 3.2 s once for the slow child bot.
-- **How hard:** ENG-BOTS2 read 86d0e9ec4 as 0.4 / 0.7 / 1.7 tries (sure, ordinary, child). The crux is harder since; nobody has read it whole.
+- **The dock's end, x 3,046:** the slow child bot stood 5.0 s there once (Easy, seed 2). Traced: 1.9 s of its own dreaming, then one look it froze for though it was already out of the watch. ENG-W6BASKET has it.
 - **DIRECT-57, fresh eyes on 86d0e9ec4:** leaned forward at the first basket and the end, bored at the first line of rafts (changed since).
 - **A recorded play runs out of step upright at the crux's look along** (DIRECT-57); the page itself is right.
 
