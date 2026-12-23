@@ -74,7 +74,7 @@ test('the row: ten beats in order; a flag every 2300 px at most; the fruit makes
   for (const s of SETTINGS) {
     assert.deepEqual(L(s).beats.map((b) => parseInt(b.name, 10)), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
     const f = [L(s).spawn.x, ...all(s, 'flags').map((q) => q.x), L(s).exit.x];
-    f.slice(1).forEach((x, i) => assert.ok(x - f[i] <= 2300, `${s}: ${Math.round(x - f[i])} px from ${Math.round(f[i])} to the next flag`));
+    f.slice(1).forEach((x, i) => assert.ok(x - f[i] < 2300 && f[1] < 2300, `${s}: ${Math.round(x - f[i])} px from ${Math.round(f[i])} to the next flag`));
     // (Meeca's letter is 6-7's: the lead, 12-23)
     assert.equal(all(s, 'finds').length, 0);
     const n = all(s, 'petals').reduce((q, p) => q + p.n, 0) + all(s, 'water').reduce((q, w) => q + (w.petals?.length ?? 0), 0);
