@@ -17,6 +17,7 @@ import { RealPlay } from './realPlay.ts';
 import { TIMED } from './physics.ts';
 import { G } from './protoStage.ts';
 import type { Platform } from './types.ts';
+import { GARDEN } from './w5FindHarness.ts';
 
 /** a thumb on the glass: the touch jump help is the game's own */
 function touch(sim: RealPlay) {
@@ -27,7 +28,7 @@ function touch(sim: RealPlay) {
 /** a soft pit's far side, bare: the floor (710), the step at the far wall's foot (55 px, 70 wide), the bank (at G) from FAR */
 const FAR = 2000;
 function pitSide() {
-  const sim = touch(new RealPlay('5-4', 1));
+  const sim = touch(new RealPlay(GARDEN, 1));
   sim.bare([
     { id: 1, x: 0, y: 710, width: 4000, height: 90, type: 'solid', style: 'moss_stone' } as Platform,
     { id: 2, x: FAR - 70, y: 655, width: 70, height: 55, type: 'solid', style: 'moss_stone' } as Platform,
@@ -107,7 +108,7 @@ test('at a soft pit\'s far side, a flick that leans either way climbs: one up ea
 test('a jump into a face carries him over its top with the thumb lifted after it, and steering away still drops him back', () => {
   // (a 125 px block: only the second jump climbs it. He steers to it and into it with the first flick, lifts, and flicks again)
   const block = () => {
-    const sim = touch(new RealPlay('5-4', 1));
+    const sim = touch(new RealPlay(GARDEN, 1));
     sim.bare([
       { id: 1, x: 0, y: G, width: 4000, height: 90, type: 'solid', style: 'log' } as Platform,
       { id: 2, x: 1000, y: G - 125, width: 120, height: 125, type: 'solid', style: 'moss_stone' } as Platform,
@@ -159,7 +160,8 @@ function lipsOf(sim: RealPlay): Array<{ q: Platform; floor: number }> {
   return out;
 }
 
-for (const id of ['5-3', '5-4', '5-5']) {
+// (5-3 and 5-4 are direct levels since 12-22: no soft pit on 5-3; 5-4's ledges are flown by its own test and layDirect's checks)
+for (const id of [GARDEN]) {
   test(`${id} in the real engine: every lip in the stage (its soft pits' steps and banks, its stumps) is climbed by a flick leaning either way`, () => {
     const bad: string[] = [];
     let n = 0;

@@ -1,0 +1,25 @@
+1-10 land calm-0.5       1688x780 differ  251915 px, largest   2, over 8:     0; control 0; ms new 34.8 old 34.6 ratio 1.01
+1-10 land turn-2         1688x780 differ  252650 px, largest   3, over 8:     0; control 0; ms new 34.5 old 34.2 ratio 1.01
+1-10 land boss           1688x780 differ  226851 px, largest   2, over 8:     0; control 0; ms new 33.2 old 32.0 ratio 1.04
+1-10 land tell           1688x780 differ  225807 px, largest   2, over 8:     0; control 0; ms new 33.1 old 33.1 ratio 1.00
+2-10 land calm-0.5       1688x780 differ     954 px, largest   1, over 8:     0; control 0; ms new 29.0 old 29.2 ratio 0.99
+2-10 land turn-2         1688x780 differ    2051 px, largest   1, over 8:     0; control 0; ms new 52.2 old 52.5 ratio 0.99
+2-10 land boss           1688x780 differ    1686 px, largest   1, over 8:     0; control 0; ms new 27.1 old 26.6 ratio 1.02
+2-10 land tell           1688x780 differ    1673 px, largest   1, over 8:     0; control 0; ms new 28.7 old 29.5 ratio 0.97
+3-10 land calm-0.5       1688x780 differ   75272 px, largest   4, over 8:     0; control 0; ms new 33.0 old 34.2 ratio 0.96
+3-10 land turn-2         1688x780 differ   90070 px, largest   4, over 8:     0; control 0; ms new 28.6 old 29.8 ratio 0.96
+3-10 land boss           1688x780 differ   75752 px, largest   7, over 8:     0; control 0; ms new 51.3 old 52.3 ratio 0.98
+3-10 land tell           1688x780 differ   75705 px, largest   7, over 8:     0; control 0; ms new 35.6 old 35.7 ratio 1.00
+4-10 land calm-0.5       1688x780 differ      29 px, largest  15, over 8:     3; control 0; ms new 26.8 old 26.3 ratio 1.02
+4-10 land turn-2         1688x780 differ  191926 px, largest  10, over 8:    24; control 0; ms new 48.7 old 45.6 ratio 1.07
+4-10 land boss           1688x780 differ      76 px, largest   4, over 8:     0; control 0; ms new 28.1 old 27.4 ratio 1.03
+4-10 land tell           1688x780 differ    2367 px, largest   4, over 8:     0; control 0; ms new 42.9 old 42.5 ratio 1.01
+7-10 land calm-0.5       1688x780 differ   16929 px, largest   2, over 8:     0; control 0; ms new 47.0 old 46.9 ratio 1.00
+7-10 land turn-2         1688x780 differ   18908 px, largest   2, over 8:     0; control 0; ms new 47.8 old 47.1 ratio 1.01
+7-10 land boss           1688x780 differ    6257 px, largest   3, over 8:     0; control 0; ms new 35.9 old 31.9 ratio 1.13
+7-10 land tell           1688x780 differ    9781 px, largest   3, over 8:     0; control 0; ms new 35.2 old 33.3 ratio 1.06
+8-10 land calm-0.5       1688x780 differ   64342 px, largest   6, over 8:     0; control 0; ms new 39.0 old 38.3 ratio 1.02
+8-10 land turn-2         1688x780 differ   42932 px, largest   6, over 8:     0; control 0; ms new 27.8 old 27.2 ratio 1.02
+8-10 land boss           1688x780 differ   60967 px, largest   3, over 8:     0; control 0; ms new 38.3 old 38.2 ratio 1.00
+8-10 land tell           1688x780 differ   60907 px, largest   3, over 8:     0; control 0; ms new 39.9 old 39.4 ratio 1.01
+EXIT 0

@@ -17,7 +17,6 @@ import { provenGen2Stage } from './pipeline.ts';
 import { GEN2_SEEDS, type Gen2Seed } from './seeds.ts';
 import type { Gen2Stage, WorldKit } from './types.ts';
 import { w5Kit } from './worlds/w5.ts';
-import { w5ArenaKit } from './worlds/w5Arena.ts';
 import { w6Finish } from './worlds/w6.ts';
 import { W6_GAME_STAGES, w6GameKit } from './worlds/w6Game.ts';
 import { W7_GAME_STAGES, w7GameKit } from './worlds/w7Game.ts';
@@ -74,28 +73,8 @@ const w8Entry = (stage: number, o: Partial<Gen2Entry> = {}): Gen2Entry => ({
  * The stages gen2 builds, each with its kit (the per-stage chooser). 5-8 stays hand-built (Matt, 2026-10-28): it is still the old
  * generator's until its own build lands; 6-8 Stilt Climb is hand-built later.
  */
-// (the fixed kid bot's runs, bot-fix 2026-11-01: seeds 1-3, trials 0-1, firstTimer() with Easy's goal at the 65% floor so the shrine
-// does not stop him early. The first record, 5, 5, 9, 10, 10, 10, came from the bot that hopped every 0.3 s and landed stomps by chance;
-// firstTimerBot.test.ts re-measures these, so a change to the bot or the stage that moves them fails there)
-// (re-measured 11-06 under the planner's route walls (a8977c70: the route hops a wall of 50 px or more where he stands on the floor, as
-// a player does): 3, 5, 6, 7, 6, 5 where 5, 6, 4, 6, 6, 5 was recorded, no rescue in any run; the median is 5 either way, so 5-9's Easy
-// goal is unchanged)
-// (re-measured 11-15 by INT-10b under ENG-PETAL's walked-path petals (7e9fe4d8): 3, 5, 6, 7, 7, 5, seed 3's first run one petal more;
-// at 7e9fe4d8^ the recorded runs exactly (firstTimerBot.test GREEN there); the median is 5 either way, so 5-9's Easy goal is unchanged)
-// (re-measured 11-15 by INT-10d, the petal rule decoupled (the lead's ruling 1:54 PM ET: placement back to main's lay): 3, 5, 6, 7, 6, 5,
-// main 73e7bed0's record exactly; the median is 5, so 5-9's Easy goal is unchanged)
-// (re-measured 11-27 by INT-R5 on the release-0.10.4 merge abdc6e4d1, after the bot root fix C14 (t-eng-thumb-wip 35d5252c2): 14, 13,
-// 17, 18, 5, 5; the kid now reaches far more than 5, so the record no longer sets the goal (Matt 11-26 7:30 PM ET, R-165.496: "Keep it at 5"))
-// (re-measured 12-17 by ENG-46A after A1 (the bot brings what earlier World 5 stages taught: the double jump): 14, 16, 16, 16, 7, 7; the
-// lower runs rose, seed 2's fell by 1-2; the goal stays 5, Matt's)
-export const KID_RUNS_59 = [14, 16, 16, 16, 7, 7] as const;
-/** 5-9's Easy goal: DATA (Matt, R-165.496: 5 of 18), never derived from a bot's runs; firstTimerBot.test.ts only checks the kid can reach it */
-export const EASY_GOAL_59 = 5;
 
 export const GEN2_STAGES: Readonly<Record<string, Gen2Entry>> = {
-  '5-7': { kit: () => w5Kit(7), kitName: 'w5.ts:w5Kit(7)' },
-  // (5-9 Easy: 5 of 18, Matt's number (R-165.496); the kid's recorded runs only have to reach it, goals.ts kidReaches)
-  '5-9': { kit: w5ArenaKit, kitName: 'w5Arena.ts:w5ArenaKit(9)', kidRuns: KID_RUNS_59, easyGoal: EASY_GOAL_59 },
   ...Object.fromEntries(W6_GAME_STAGES.map((id) => [id, w6Entry(Number(id.split('-')[1]))])),
   ...Object.fromEntries(W7_GAME_STAGES.map((id) => [id, w7Entry(Number(id.split('-')[1]))])),
   ...Object.fromEntries(W8_GAME_STAGES.map((id) => [id, w8Entry(Number(id.split('-')[1]))])),

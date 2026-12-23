@@ -30,6 +30,7 @@ import { flagFurther } from './gen2/tower.ts';
 import { isKitSweeper } from './gen2/stillLay.ts';
 import { checkRooms, kitSolved, patienceLocks, patienceSolved, type KitWall } from './puzzleCheck.ts';
 import { friendsSolved } from './friends.ts';
+import { fallsToDoor, type RoomRow } from './w5Rooms.ts';
 import { beadLight } from './beadCheck.ts';
 import { hopLimit, lianasOver, lianasOverLogs, onRiver } from './river.ts';
 import { logCatches } from './gen2/riverLay.ts';
@@ -874,11 +875,13 @@ export function walkUnderSlotsAll(stage: GeneratedStage): WalkUnderSlot[] {
  * A hand-made level's walk-under slots (DIRECT-57's find, the lead 12-22: a rolled stage keeps the rule above). A floor ends at the side of
  * a higher one that is no wall to him (a solid under WALL_H deep, or a crumbling floor of any depth): at any step over STEP_WALK, up to a
  * hop (walkBand.ts THIN_STEP), he walks in under it and falls. No fault: a floor under it he walks on along, a wall at the joint, or floors
- * under it wherever he comes down, near enough to hop back from (a stair of boughs: 5-7's, 85 px apart, drops him one bough).
+ * under it wherever he comes down, near enough to hop back from (a stair of boughs: 5-7's, 85 px apart, drops him one bough); or, in a
+ * one-screen room (5-9), a fall that only puts him back at its door.
  */
 function thinSteps(stage: GeneratedStage): WalkUnderSlot[] {
   const out: WalkUnderSlot[] = [];
   const P = stage.platforms.filter((p) => !p.broken && (p.type === 'solid' || p.type === 'fragile'));
+  const rooms = (stage as { proto?: { w5?: { rooms?: { rooms: readonly RoomRow[] } } } }).proto?.w5?.rooms?.rooms ?? [];
   const r = (v: number) => Math.round(v);
   for (const a of P) {
     if (a.type === 'solid' && a.height >= WALL_H) continue;
@@ -894,7 +897,9 @@ function thinSteps(stage: GeneratedStage): WalkUnderSlot[] {
         const walls = (q: Platform) => q.type === 'solid' && q.height >= WALL_H && blockBeside(b.y, BODY_H, q) && reaches(q) && past(q) <= SLOT.joint;
         if (P.some((q) => q !== a && q !== b && (holds(q) || walls(q)))) continue;
         // (every 6 px of where he may come down has a floor no more than a hop under his feet, his foot's reach past its end counted)
-        const foot = THIN_STEP.foot, caught = (x: number) => P.some((q) => q !== a && q !== b && q.y > b.y && q.y - b.y <= THIN_STEP.back && x > q.x - foot && x < q.x + q.width + foot);
+        //  (or, in a one-screen room, the fall only puts him back at its door: its miss, or the door's own floor: w5Rooms.ts fallsToDoor)
+        const foot = THIN_STEP.foot, others = P.filter((q) => q !== a && q !== b), caught = (x: number) => others.some((q) => q.y > b.y && q.y - b.y <= THIN_STEP.back && x > q.x - foot && x < q.x + q.width + foot)
+          || (rooms.length > 0 && fallsToDoor(rooms, x, b.y, others, foot, joint - dir));
         let hopsBack = true;
         for (let u = THIN_STEP.under[0]; u <= THIN_STEP.under[1] && hopsBack; u += 6) hopsBack = caught(joint + dir * u);
         if (hopsBack) continue;

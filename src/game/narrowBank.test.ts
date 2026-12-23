@@ -15,7 +15,7 @@ import assert from 'node:assert/strict';
   set src(_u: string) { this.onload?.(); }
   decode() { return { then: (ok: () => void) => ok() }; }
 };
-const { drawBankArt, protoArtReady, setKitWorld, shadeSteps, GAPS_MENDED } = await import('./protoArt.ts');
+const { bankOpen, drawBankArt, floorThrough, protoArtReady, setKitWorld, shadeSteps, GAPS_MENDED, pillarHold, soilOutline } = await import('./protoArt.ts');
 const { END_H, END_TURF, endPieceIn, warmGround } = await import('./groundPaint.ts');
 type Platform = import('./types.ts').Platform;
 type Box = [number, number, number, number];
@@ -111,5 +111,59 @@ test("a gap's shade comes in and goes out with no level line, and is whole betwe
     assert.ok(was <= 0.2, 'it ends in nothing');
     if (deep > 150) assert.ok(rows.some((r) => r[2] === 1), 'whole between');
     assert.ok(rows.length <= 80, `${rows.length} rows`);
+  }
+});
+
+test("World 5: a step set into a floor laid right through under it ends at that floor, on either side (5-4, the pit at x 1700 to 2200)", () => {
+  // (5-4's own banks there, and their mirror)
+  const pit = [[1550, 150, 865], [1700, 500, 1035], [2130, 70, 950], [2200, 130, 865]].map(([x, width, y]) => ({ x, y, width, height: 1750 - y }) as Platform);
+  const turned = pit.map((q) => ({ ...q, x: 4000 - q.x - q.width }));
+  setKitWorld(5);
+  assert.equal(bankOpen(pit[2], pit)!.open.leftStep, 1035);
+  assert.equal(bankOpen(turned[2], turned)!.open.rightStep, 1035);
+  // (a floor far under p's own bottom, open space between; one that ends at p; p's own floor: none is a floor run through under it)
+  const low = [{ x: 2130, y: 950, width: 70, height: 60 }, { x: 1700, y: 1200, width: 500, height: 400 }] as Platform[];
+  assert.equal(floorThrough(low[0], low, 'l'), undefined, 'open space under it');
+  assert.equal(floorThrough(pit[1], pit, 'l'), undefined);
+  // (a higher step against the same side is the one its face ends at)
+  assert.equal(bankOpen(pit[2], [...pit, { x: 2100, y: 1000, width: 30, height: 750 } as Platform])!.open.leftStep, 1000);
+  // (one standing under SHORT_STEP on its floor is no plinth: cut clean at the floor's top it stood on a straight-edged box of soil)
+  const pot = [{ x: 12168, y: 1310, width: 902, height: 440 }, { x: 12396, y: 1255, width: 90, height: 495 }] as Platform[];
+  assert.deepEqual([bankOpen(pot[1], pot)!.open.leftStep, bankOpen(pot[1], pot)!.open.rightStep], [1315, 1315]);
+  setKitWorld(1);
+  assert.equal(bankOpen(pit[2], pit)!.open.leftStep, undefined, 'World 1 as it was');
+});
+
+/** a bank's soil across at each depth, from its turf's foot down (its outline as drawBankArt cuts it) */
+function across(world: number, width: number, x = 5000): number[] {
+  const p = { ...bank(width), x }, { pts } = soilOutline(world, p, { left: true, right: true } as never, p.y + 900), out: number[] = [];
+  for (let y = p.y + END_TURF + 2; y < p.y + 890; y += 5) {
+    const xs: number[] = [];
+    for (let i = 0; i < pts.length; i++) { const [ax, ay] = pts[i], [bx, by] = pts[(i + 1) % pts.length]; if ((ay > y) !== (by > y)) xs.push(ax + ((bx - ax) * (y - ay)) / (by - ay)); }
+    out.push(Math.max(...xs) - Math.min(...xs));
+    assert.equal(xs.length, 2, `World ${world}, ${width} wide: its two edges cross at ${y - p.y}`);
+  }
+  return out;
+}
+test('World 5: a narrow bank is one solid pillar, never a ribbon under its rock (5-4 x 6777, 124 wide, came to 18)', () => {
+  for (let width = 50; width < 240; width += 6) for (const x of [5000, 6777, 1640, 9013]) {
+    const a = across(5, width, x), least = Math.min(...a);
+    assert.ok(least >= width * 0.55, `${width} wide at ${x}: ${least.toFixed(0)} across at its narrowest`);
+    // (nor does it pinch and swell: nowhere much wider than somewhere over it)
+    let min = Infinity;
+    for (const v of a) { assert.ok(v - min < 4 + width * 0.12, `${width} wide at ${x}: from ${min.toFixed(0)} back out to ${v.toFixed(0)}`); min = Math.min(min, v); }
+  }
+  // (no other world's, no bank with ground on a side, none of 240 or more)
+  assert.equal(pillarHold(1, bank(80), { left: true, right: true }), undefined);
+  assert.equal(pillarHold(5, bank(80), { left: true, right: false }), undefined);
+  assert.equal(pillarHold(5, bank(240), { left: true, right: true }), undefined);
+  assert.ok(Math.min(...across(4, 124)) < 60, 'World 4 as it was (and this test can see a ribbon)');
+});
+test("World 5: a narrow bank hung over open space has one round foot, its middle the lowest (5-9 x 1720's two horns)", () => {
+  for (const width of [40, 68, 102, 180]) {
+    const p = { ...bank(width), height: 249 }, { under } = soilOutline(5, p, { left: true, right: true, underside: true } as never, 0);
+    assert.ok(under, 'it has an underside');
+    const at = (t: number) => under!.edge(under!.xl + (under!.xr - under!.xl) * t), mid = at(0.5);
+    assert.ok(mid > at(0) + 8 && mid > at(1) + 8, `${width} wide: its middle at ${(mid - p.y).toFixed(0)}, its sides at ${(at(0) - p.y).toFixed(0)} and ${(at(1) - p.y).toFixed(0)}`);
   }
 });

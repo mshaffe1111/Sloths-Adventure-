@@ -134,15 +134,21 @@ export const STAGE_PLAN: Record<number, StageSpec[]> = {
   5: [
     // (5-1 is a direct level (direct/level51.ts): a stroll over bark, soft things beside the way; the shrine alone opens its exit)
     S('sprint', "Don't Sit", 'Meeca cut a rule in the bark. Stroll on, and mind the cushions.'),
-    // (the live 5-2 until its own new level lands: the lead, 12-22)
-    S('stealth', 'Quiet, Please', 'Sleeping spiders and grabby chairs. Stay hidden and keep moving.'),
-    S('harvest', 'Closing Orchids', 'The orchids are closing early. Gather them before they do.'),
-    S('vine_runner', 'Silk Bridges', 'Swing across on the silk, and do not admire it.'),
-    S('rescue', 'Caught in Silk', 'Free the creatures wrapped in the silk.'),
+    // (5-2 is a direct level (direct/level52.ts): the polite chairs that creep up behind him; the shrine alone opens its exit)
+    S('sprint', 'Manners', "The chairs have lovely manners. Don't turn your back on them."),
+    // (5-3 is a direct level (direct/level53.ts): a feast at bug size; the shrine alone opens its exit)
+    S('sprint', 'Not One Crumb', 'The feast is as big as a forest. Not one crumb.'),
+    // (5-4 is a direct level (direct/level54.ts): leaves that open in a tune; the shrine alone opens its exit)
+    S('sprint', 'The Leaf Song', 'The web has a tune in it. Listen, then walk.'),
+    // (5-5 is a direct level (direct/level55.ts): the golden orchid posts; the shrine alone opens its exit)
+    S('sprint', 'The Golden Dare', 'Gold orchids on the resting places. Take one if you dare.'),
+    // (5-6 is a direct level (direct/level56.ts): the tables and the butlers; the shrine alone opens its exit)
     S('sprint', 'No Tea, Thank You', "Nobody can offer you tea if you're under the table."),
-    S('stealth', "Don't Touch the Silk", 'One big tree, and everyone in it is asleep. Climb quietly.'),
-    S('ascent', 'Up the Bloom Trees', 'Climb the bloom trees above the webs.'),
-    S('gauntlet', "The Queen's Garden", "Fight through the Queen's garden and reach the shrine."),
+    // (5-7 is a direct level (direct/level57.ts): one big tree, three ways up at every storey; the road leads up)
+    S('ascent', 'Just for a Minute', 'One big tree, and everyone in it is asleep. Climb quietly.'),
+    S('sprint', 'Where She Stopped', 'The prettiest valley on the road. Keep walking.'),
+    // (5-9 is a direct level (direct/level59.ts): one-screen rooms up the parlour stairs; no count, the shrine alone opens its exit)
+    S('sprint', 'Table for One', "Five courses. Don't touch any of them."),
   ],
   6: [
     S('vine_runner', 'The Root Maze', 'Swing root to root over the black water.'),

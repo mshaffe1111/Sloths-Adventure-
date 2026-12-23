@@ -7,7 +7,6 @@ import {
   TEAPOT, threadTouched, touchesCake, trayAt, W5_TEACH, type GateState, type Orchid,
 } from './w5Kit.ts';
 import { swapLine } from './dotLines.ts';
-import { W5_HINTS } from './w5Lines.ts';
 
 const DT = 1 / 30;
 
@@ -235,12 +234,5 @@ test('every World 5 line has its new-look words: a move tip of 8 words or fewer 
     }
     // the old look's words name the touch move too
     if (sw.line.kind === 'move') assert.ok(THUMB.test(old), `${k} (old): ${old}`);
-  }
-  for (const [k, h] of Object.entries(W5_HINTS)) {
-    const sw = swapLine(h.old, h.stage);
-    // (a hint the line sweep cut, said in the old look only: 5-4's "flick up at the front" said when to let go)
-    if (h.text === null) continue;
-    assert.ok(sw && sw.text, `${k}: no new-look line`);
-    assert.ok(words(sw.text) <= 12, `${k}: ${sw.text}`);
   }
 });
