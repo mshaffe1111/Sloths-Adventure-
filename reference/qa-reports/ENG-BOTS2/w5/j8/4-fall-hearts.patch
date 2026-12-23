@@ -1,0 +1,105 @@
+diff --git a/src/game/botsFallHearts.test.ts b/src/game/botsFallHearts.test.ts
+new file mode 100644
+index 0000000000..f40ae67ca7
+--- /dev/null
++++ b/src/game/botsFallHearts.test.ts
+@@ -0,0 +1,50 @@
++/**
++ * THE BOT'S OWN LIST COUNTS THE HEARTS A FALL COSTS (ENG-BOTS2, 12-23; READ-2's find: a child fell three times on 5-5, three hearts went, and his run said
++ * `harms 0`). On the fall toy (direct/fallHarness.ts) he is dropped once into a drop that costs a heart and once into one that sends him back to his rest.
++ * His hearts are watched frame by frame here, by the player's own hp, and the run must say the same. Easy's falls cost nothing, and it says nothing.
++ */
++import './headlessDom.ts';
++import { test } from 'node:test';
++import assert from 'node:assert/strict';
++import { withFixtureConfig, type RealPlay } from './realPlay.ts';
++import { setDifficulty } from './difficulty.ts';
++import { DIRECT_LEVELS } from './direct/registry.ts';
++import { FALL_ROW as R, FALL_TOY, fallToyLayout } from './direct/fallHarness.ts';
++import { threadFixtureLevel } from './threadFixtureStage.ts';
++
++const { firstTimer } = await import('../../tools/inspect/firsttimer.ts');
++const { CAST_BOTS } = await import('../../tools/inspect/castBots.ts');
++
++for (const setting of ['normal', 'easy'] as const) {
++  test(`two falls on ${setting}: the run tells ${setting === 'normal' ? 'every heart' : 'no heart'}, as his own hp does, and both put-backs`, () => {
++    setDifficulty(setting);
++    DIRECT_LEVELS[FALL_TOY] = { id: FALL_TOY, layouts: [{ normal: fallToyLayout('normal'), easy: fallToyLayout('easy') }] };
++    try {
++      withFixtureConfig(threadFixtureLevel(FALL_TOY), () => {
++        const drops = [R.gaps.one, R.gaps.rest].map(([a, b]) => ({ from: a - 160, mid: (a + b) / 2, done: false }));
++        let hp = -1, gone = 0;
++        const r = firstTimer(FALL_TOY, 1, CAST_BOTS.adult[setting]!, {
++          cap: 200, dotSetting: true,
++          onFrame: (sim: RealPlay) => {
++            const p = sim.p;
++            if (hp >= 0 && p.hp < hp) gone += hp - p.hp;
++            hp = p.hp;
++            // (near each gap, once: over the middle of it, and nothing under him)
++            const d = drops.find((q) => !q.done && p.grounded && p.x > q.from && p.x < q.from + 120);
++            if (d) { d.done = true; p.x = d.mid; p.y = R.y + 120; p.vx = 0; p.vy = 400; p.grounded = false; }
++          },
++        });
++        const falls = r.harms.filter((h) => h.cause === 'fall');
++        console.log(`# ${setting}: ${r.end}, hearts gone ${gone}, told ${falls.length} at x ${falls.map((h) => h.x)}, put-backs ${r.softFalls}`);
++        assert.ok(drops.every((q) => q.done) && r.end === 'shrine');
++        assert.ok(setting === 'normal' ? gone >= 2 : gone === 0, 'the toy costs what it says (a fall of his own may come on top)');
++        assert.equal(falls.length, gone);
++        assert.ok(falls.every((h) => h.kind === 'hit' && drops.some((q) => Math.abs(h.x - q.mid) < 200)), 'where he fell, not where he was put');
++        assert.ok((r.softFalls ?? 0) >= 2);
++      });
++    } finally {
++      delete DIRECT_LEVELS[FALL_TOY];
++      setDifficulty('normal');
++    }
++  });
++}
+diff --git a/tools/inspect/firsttimer.ts b/tools/inspect/firsttimer.ts
+index ee0d65797a..ab00900e38 100644
+--- a/tools/inspect/firsttimer.ts
++++ b/tools/inspect/firsttimer.ts
+@@ -1503,8 +1503,9 @@ export interface FTRun {
+   railHeld?: { total: number; longest: number };
+   /** hits and lives lost in the bot's own first 5 s */
+   opening: Harm[];
++  /** every heart and life he lost: a heart a fall cost is a hit, `cause` 'fall' (and that fall is in `softFalls` as well) */
+   harms: Harm[];
+-  /** Easy's soft falls on land (no life lost: engine.ts softFall) */
++  /** his put-backs that cost no life: Easy's soft falls, and a priced drop's (engine.ts softFall, pricedFall) */
+   softFalls?: number;
+   /** the dark (gen2/dark.ts; any stage with a lit dark): the rims he went over, and each one whose landing was not lit DARK_AHEAD s
+    *  before he went ('every gap lit 1 s ahead', litAhead's names; empty: GREEN), and each stop he waited out GLOW_GIVEUP s unlit (the rim
+@@ -2335,6 +2336,9 @@ export class FirstTimerRun {
+   readonly harms: Harm[] = [];
+   /** Easy's soft falls on land (engine.ts softFall, LV-4): no life, but a setback like one (three at a spot is a loop, and he is put past) */
+   readonly softFalls: Array<{ t: number; x: number; y: number }> = [];
++  /** the hearts his falls cost (a priced drop, engine.ts pricedFall: World 5 on, Normal): told with his harms when the run is over (READ-2's find: a child's
++   *  three falls on 5-5 read `harms 0`). Kept out of `harms` while he plays: he learns by that list, and no run may move */
++  readonly fallHearts: Harm[] = [];
+   /** the spur ponds (by their near end, RiverZone.x0) whose dead-end stone he has stood on */
+   readonly spursMet = new Set<number>();
+   /** handed to a bank by a log (FTRun.handed): counted where the frame after a log is a bank and he never left the ground */
+@@ -2804,6 +2808,14 @@ export class FirstTimerRun {
+         if (!this.rescue(`the same death ${deaths} times`)) this.end = 'stranded';
+       }
+     };
++    // (a priced drop: whether it cost him a heart is known only when it is through)
++    const priced = (proto as unknown as { pricedFall?: (reason: 'water' | 'pit') => boolean }).pricedFall;
++    if (typeof priced === 'function') (e as unknown as { pricedFall: typeof priced }).pricedFall = (reason) => {
++      const p = this.sim.p, hp = p.hp, lives = this.harms.length, at = { t: this.sim.t, x: p.x, y: p.y };
++      const done = priced.call(e, reason);
++      if (p.hp < hp && this.harms.length === lives) this.fallHearts.push({ kind: 'hit', ...at, cause: 'fall', onScreen: null });
++      return done;
++    };
+     // (every put-back that costs no life: Easy's soft fall, a priced drop's ledge (engine.ts pricedFall, through softFall) and its 'rest'
+     //  (restBack: back at his last rest, ENG-W5T))
+     for (const put of ['softFall', 'restBack'] as const) if (typeof proto[put] === 'function') {
+@@ -10766,7 +10778,7 @@ export function firstTimer(id: string, seed: number, who: FirstTimer, opts: RunO
+     const left = cs.filter((c) => (c.type === 'flower' || c.type === 'leaf') && !c.collected);
+     process.stderr.write(`  missed ${left.length}: ${left.map((c) => `${Math.round(c.x)},${Math.round(c.y)}${c.rides ? `@${c.rides.id}` : ''}`).join(' ')}\n`);
+   }
+-  const harms = run.harms.map((h) => ({ ...h, t: +h.t.toFixed(1), x: Math.round(h.x), y: Math.round(h.y) }));
++  const harms = [...run.harms, ...run.fallHearts].sort((a, b) => a.t - b.t).map((h) => ({ ...h, t: +h.t.toFixed(1), x: Math.round(h.x), y: Math.round(h.y) }));
+   const mins = Math.max(0.25, end / 60);
+   const shown = run.dot.shown;
+   const dot = dotReport(shown, end);

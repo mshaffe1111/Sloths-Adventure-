@@ -98,6 +98,8 @@ const lianaOf = (sim: RealPlay, on: Platform[]): number | undefined => {
   const g = w5Of(sim)?.web?.groups.find((q) => on.some((h) => q.pads.some((z) => z.plat === (h.id as unknown as number)))) as { to?: { by: string; x: number } } | undefined;
   return g?.to?.by === 'liana' ? g.to.x : undefined;
 };
+/** the side of something stands against him */
+const wallBy = (sim: RealPlay): boolean => { const p = sim.p; return sim.platforms.some((q) => !q.broken && q.y < p.y - 14 && q.y + q.height > p.y - 60 && (Math.abs(q.x - p.x) < 26 || Math.abs(q.x + q.width - p.x) < 26)); };
 const onLine = (sim: RealPlay): boolean => { const p = sim.p as { isVineSwinging?: boolean; swingVineId?: unknown }; return !!p.isVineSwinging && !!w5Of(sim)?.web?.vines.some((v) => v.id === p.swingVineId); };
 const w5Of = (sim: RealPlay): W5 | undefined => (sim.e as unknown as { w5?: W5 }).w5;
 /** is one of a hold's platforms going away as he looks at it: a moon petal whose light goes out, a step of the shade as the light comes, a leaf that folds */
@@ -261,7 +263,7 @@ export function cross(sim: RealPlay, spots: readonly Spot[], who: Who, setting: 
         const soft = sim.platforms.some((f) => f.soft && !f.broken && Math.abs(p.y - f.y) < 24 && p.x >= f.x - 20 && p.x <= f.x + f.width + 20);
         if (still > 5 && !soft) { still = 0; pad.press = true; off = 1; hold = 0; }
         // (stopped on a seat by the side of something and not held by it, over and over: it is a wall, and he jumps. Version 1.1 wiggled there for good)
-        held = still > 5 && !satIn(sim) ? held + 1 : satIn(sim) || Math.abs(p.vx) > 60 ? 0 : held;
+        held = still > 5 && !satIn(sim) && wallBy(sim) ? held + 1 : satIn(sim) || Math.abs(p.vx) > 60 ? 0 : held;
         if (held >= WALLED) { held = 0; still = 0; wig = 0; pad.press = pad.jump = true; off = 1; hold = 0; went = true; }
         if (still > 5) { if (!sat) { sat = true; res.sat++; } wig = 30; }
         if (wig > 0) {
