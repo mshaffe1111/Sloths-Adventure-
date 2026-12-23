@@ -84,7 +84,7 @@ import { newGlide, glideStep, glideBrake, glideLift, drawGlideLeaf, GLIDE } from
 import { MOSS, MOSS_SETBACK_LINE, mossAt, mossFlagRide, mossJump, mossLand, mossPath, mossS, mossStep, mossValley, type MossPath, type MossRide } from './mossSlide.ts';
 import { mossFaceIn, mossFaceOut, mossFaces, mossFills, type MossFace, type MossFill } from './mossBody.ts';
 import { drawGlideSprite, drawLeafBit } from './leafSprites.ts';
-import { renderScenery, stripsFoot, renderOverlay, takeVignette, takeVignetteUnder, renderDrift, setCanopy, setLightBackdrop, lightSeen, startLightBackdrop, setBackdropStop, setReveal, setWeatherAvoid, lookFor } from './scenery.ts';
+import { renderScenery, stripsFoot, renderOverlay, takeVignette, takeVignetteUnder, renderDrift, setCanopy, setClimb, setLightBackdrop, lightSeen, startLightBackdrop, setBackdropStop, setReveal, setWeatherAvoid, lookFor } from './scenery.ts';
 import { stageMade } from './creatureAnim.ts';
 import { revealSet, setBackdropStage } from './paintedBackdrops.ts';
 import { lightBackdrop, MOOD_LOOK } from './w5LightLook.ts'; // (ENG-LIGHT)
@@ -7901,6 +7901,13 @@ export class GameEngine {
     setGuideKeepOuts(out, this.keepWorld.length);
   }
 
+  /** (ENG-LIGHT) how far over the spawn's ground this stage's highest floor is */
+  private climbOf: { of: unknown; rise: number } | null = null;
+  private climbRise(): number {
+    if (this.climbOf?.of !== this.currentStage) this.climbOf = { of: this.currentStage, rise: this.currentStage.spawnY - Math.min(this.currentStage.spawnY, ...this.platforms.filter((q) => q.type === 'solid').map((q) => q.y)) };
+    return this.climbOf.rise;
+  }
+
   /** (ENG-LIGHT) every drop on this stage goes down into mist and dark (a World 5 level with a light row: w5GapMist.ts), with no water to see */
   private get misted(): boolean {
     return !!this.w5?.lightView;
@@ -9635,6 +9642,7 @@ export class GameEngine {
     const ownScene = !!lair && lairOwnsScene(lair);
     // up in the trees the backdrop is the canopy: all of 1-8's long branch, and 1-4's climb fading over to it as he goes up
     const crown = this.currentStage.crown; // (ENG-W5C: a stage's own row, its own strips)
+    setClimb(crown ? { floor: this.currentStage.spawnY, rise: this.climbRise(), ...crown } : null); // (ENG-LIGHT: his ground stays where it is, highBackdrop.ts)
     if (crown) setCanopy((this.currentStage.spawnY - this.player.y - crown.from) / Math.max(1, crown.over), true);
     else setCanopy(this.proto && this.currentStage.config.objectiveType === 'ascent' ? (this.currentStage.spawnY - this.player.y - 1200) / 2600 : 0);
     // (the backdrop shakes with the world, each layer by its own depth, so the layers never slide against each other)
