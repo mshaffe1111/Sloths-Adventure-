@@ -51,8 +51,8 @@ const HIGH = 220;
 /** the crux's last holds: the bough its second liana hangs from; the branch that holds one breath, and the last root: from, to, how high */
 export const CRUX = { bough: 3790, branch: [225, 505, 3625], last: [110, 420, 3832] };
 
-/** the water that carries him: under his toes as he holds the last root, then up to here (px over the foot) */
-export const CARRY = { toes: 3722, high: 3990 } as const;
+/** the water that carries him rises to here (px over the foot, before HIGH) */
+export const CARRY = { high: 3990 } as const;
 
 /** from a bare end to the next root's: he lets go, and steers as he falls (px; the claw's table: at 30 an ordinary hand misses about 27 in 100, a child 39) */
 export const DROP = { normal: 30, easy: 8 } as const;
@@ -189,11 +189,10 @@ export function build68(s: Setting, to = 9): { layout: DirectLayout; marks: Mark
 
   if (to >= 9) {
     beat('10 it carries him');
-    // (he holds the last root: the sun, the gray goes clear and comes up under his toes; he lets go, and as he swims for the middle it lifts him)
-    // (a low bank by the last root: from it he can get out of the water while it stands at his toes)
-    root(0, 92, CARRY.toes + 8, 'plank');
+    // (he holds the last root: the sun, the gray goes clear from the top down and rises, all in one, up to the top bough; he lets go and it carries him while he steers.
+    //  Too early it is still gray under him: that costs a heart. Late costs nothing)
     say(60, CRUX.last[2] - 124, LINES_68.sun, { on: tideMoves('gray', 0), band: undefined });
-    for (const [x, up] of [[420, 3690], [560, 3690], [720, 3690], [900, 3700], [1080, 3710], [1260, 3790], [1380, 3890], [1480, 3990]] as const) petal(x, up, 0);
+    for (const [x, up] of [[420, 3740], [540, 3790], [680, 3840], [850, 3900], [1020, 3950], [1180, 3975], [1330, 3985], [1470, 3985]] as const) petal(x, up, 0);
     beat('11 the ruins');
     root(1540, 1860, CARRY.high + 8, 'shelf'); flag(1620, CARRY.high + 8);
     climb(1776, CARRY.high + 8, 4190);
@@ -206,15 +205,14 @@ export function build68(s: Setting, to = 9): { layout: DirectLayout; marks: Mark
   marks.way.push([560, 0], [830, 14], [1100, 28], [1350, 14], [1560, 0], [1560, 310], [1460, 320], [1190, 400], [1090, 350], [1030, 350], [1030, 740], [1130, 750], [1270, 750], [1270, 1130], [1170, 1140], [1030, 1140], [1030, 1510],
     [1130, 1520], [1300, 1520], [1390, 1600], [1460, 1590], [1560, 1620], [1660, 1568], [1770, 1568], [1770, 1890], [1670, 1900], [1400, 1900], [1265, 1960], [1115, 2020], [965, 2000], [810, 2070],
     [650, 2040], [500, 2100], [400, 2030], [265, 2030], [265, 2340], [360, 2350], [660, 2350], [700, 2410], [790, 2366], [900, 2410], [980, 2350], [1290, 2350], [1350, 2420], [1450, 2312], [1580, 2312], [1630, 2370], [1600, 2436], [1700, 2480], [1825, 2352], [1890, 2420], [1970, 2350], [2144, 2350], [2144, 2790], [2040, 2790], [1860, 2810], [1700, 2836], [1640, 2712], [1450, 2712], [1380, 2712], [1010, 2712], [960, 2572], [760, 2572], [730, 2630], [750, 2696], [640, 2750], [545, 2710], [440, 2770], [330, 2740], [214, 2740], [214, 3240], [320, 3240], [550, 3240], [680, 3330], [940, 3196], [1220, 3196], [1290, 3056], [1470, 3056], [1530, 3120], [1490, 3180], [1620, 3270], [1880, 3136], [2070, 3136], [2130, 3200], [2160, 3260], [2220, 3260], [2220, 3720],
-    [2040, 3720], [1755, 3720], [1590, 3760], [1420, 3800], [1140, 3616], [880, 3616], [840, 3680], [870, 3740], [740, 3790], [600, 3900], [480, 3845], [330, 3845], [240, 3928], [300, 3942], [700, 3942], [1150, 3950], [1400, 4100], [1520, 4210], [1600, 4232], [1776, 4232], [1776, 4410], [1640, 4410], [1400, 4410],
+    [2040, 3720], [1755, 3720], [1590, 3760], [1420, 3800], [1140, 3616], [880, 3616], [840, 3680], [870, 3740], [740, 3790], [600, 3900], [480, 3845], [330, 3845], [240, 3928], [330, 3900], [560, 4010], [850, 4120], [1150, 4190], [1520, 4210], [1600, 4218], [1776, 4218], [1776, 4410], [1640, 4410], [1400, 4410],
     [1360, 4490], [1300, 4460], [1060, 4460], [1000, 4510], [930, 4430], [680, 4430]);
   lift = 0;
   const top = to >= 9 ? marks.flags.at(-2)! : marks.flags.at(-1)!, last = to >= 9 ? { x: 680, up: 4210 + HIGH } : to >= 8 ? { x: 46, up: CRUX.last[2] + HIGH } : to >= 7 ? { x: 1990, up: 3180 + HIGH } : to >= 6 ? { x: 160, up: 2610 + LIFT } : to >= 5 ? { x: 1960, up: 2350 } : { x: 300, up: 2030 };
   // THE GRAY under all of it: it climbs when he climbs, rests when he rests, and is never near his flag
   beats[0].floors!.push({ x0: 0, x1: TREE68.width, y: TREE68.bed });
   beats[0].tides = [{ id: 'gray', x0: 0, x1: TREE68.width, bed: TREE68.bed, from: TREE68.foot + GRAY.from, gray: true, follows: { gap: GRAY.gap, top: Y(top.up) + GRAY.flag }, fish: 0, moves: to >= 9 ? [
-    { when: { above: Y(CRUX.last[2] - 130 + HIGH), x0: CRUX.last[0] - 30, x1: CRUX.last[1] }, to: Y(CARRY.toes + HIGH), clear: 'bed', back: { x: 1620, floor: Y(CARRY.high + 8 + HIGH) } },
-    { when: { above: Y(CARRY.toes - 90 + HIGH), x0: 1150, x1: 1400 }, to: Y(CARRY.high + HIGH) },
+    { when: { above: Y(CRUX.last[2] - 130 + HIGH), x0: CRUX.last[0] - 30, x1: CRUX.last[1] }, to: Y(CARRY.high + HIGH), clear: 'bed', back: { x: 1620, floor: Y(CARRY.high + 8 + HIGH) } },
   ] : [] }];
   for (const q of beats) for (const k of ['floors', 'lianas', 'flags', 'petals', 'says', 'hearts'] as const) if (!q[k]?.length) delete q[k];
   return {
