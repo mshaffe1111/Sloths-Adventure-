@@ -8,14 +8,15 @@ wrong. Clear water, mud, lines: `reference/qa-reports/ENG-SWIM/LEVEL-BUILDER.md`
 - It costs a heart and the way back to the last root he stood on; Easy, only the way back. You write nothing for that.
 - Banks 14 px or more over it. **The first gray of a level: 62 to 66 px, the far root 40 px lower** (running straight on lands past it). Then wider. A level
   hop last. The toy ends at 92 px, Easy 76.
-- Low roots to hop along: `roots: [{ x0, x1, up }]`, 90 px wide or more, `up` 14 to 70, 40 px or more in from the ends. 130 or wider is kinder: a double
+- Low roots to hop along: `roots: [{ x0, x1, up }]`, 90 px wide or more, `up` 14 to 70, 40 px or more in from the ends.
+  Where no light falls on that gray, `up` may go to 190: the root stands on long legs, in place of a bare post of earth. 130 or wider is kinder: a double
   jump flies about 300 px and overshoots a narrow one.
 
 ## Rings, then up: `rings: [{ at: 1329, up: 'otter' }]` on a beat
 | Field | What | Unset |
 |---|---|---|
 | `at` | an x over gray, a list that takes turns, or `'him'` with `x0`, `x1` (under the root he stands on) | |
-| `up` | `'spear'`, `'otter'`, `'fish'` | |
+| `up` | `'spear'`, `'otter'`, `'fish'`, `'piranha'` | |
 | `rings` | how long they spread, 0.8 to 3 s; Easy half as long again | 1 |
 | `every` | the beat; Easy 1.3 times it | 3.4 |
 | `turn` | from one place's rings to the next one's | evenly |

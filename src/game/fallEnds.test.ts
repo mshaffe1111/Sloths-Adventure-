@@ -7,6 +7,11 @@
  *  BY A FLOOR: every floor that alone keeps a hole shut (a soft floor laid into a gap on Easy, 5-4; a basin) is let go over: he comes down on THAT
  *    floor, or, where it is covered all along (a tray under its cake), on what stands on it (a jelly keeps
  *    him bouncing: he is never under the floor it stands on).
+ *  BY THE GRAY (World 6: openWater.ts, a row of kind 'gray'): gray water is no floor to land on, it is an end of its own: he is let go over every stretch of
+ *    it between two dry tops and within 10 s stands on dry ground outside it. The bed under it is no floor of the level: he never gets there. Gray that
+ *    only a tide brings (tide.ts) is not there as he goes out, and is asked by the tide's own check.
+ *  AND OUT AGAIN: a floor that alone keeps a hole shut has a way on from it (the level check's own walk, levelCheck.ts CheckGraph, to the door or to what brings the tide; or warm air that lifts him off it, flown): a dry bed with no
+ *    way out is no end of a fall, he sits there for good.
  *  A NARROW GAP (under 120 px): he is let go over it and within 10 s stands somewhere.
  *  A LEVEL WITH NO HOLE TO SHUT (5-7: boughs all over one ground): off both ends of every floor that has a floor under its edge, he comes down on
  *    the first lasting floor under it.
@@ -20,6 +25,8 @@ import { generateStage, type GeneratedStage } from './stageGenerator.ts';
 import { setDifficulty } from './difficulty.ts';
 import { RealPlay } from './realPlay.ts';
 import type { Platform } from './types.ts';
+import { validateStage, type CheckGraph } from './levelCheck.ts';
+import { stageAt } from './tide.ts';
 
 const PRICED = generateAllLevels().filter((l) => { const s = generateStage(l); return !!s.fallPrice && s.waterY === undefined; }).map((l) => l.id);
 const HOLE = 120;
@@ -31,7 +38,15 @@ function gapsOf(floors: readonly Platform[]): Array<[number, number]> {
   for (const p of by) { if (p.x > end) out.push([end, p.x]); end = Math.max(end, p.x + p.width); }
   return out;
 }
-type Planted = 'no put-back' | 'a floor taken out';
+type Planted = 'no put-back' | 'a floor taken out' | 'a dry bed with no way out' | 'the gray keeps him';
+/** gray that lies there from the start, and no light opens (waterLight.ts) */
+const grayOf = (st: GeneratedStage) => (st.openWater ?? []).filter((w, i) => w.kind === 'gray' && !w.mud && !w.lights?.length && !st.tides?.some((t) => t.water === i));
+/** what is left of a floor's top once the gray over it is taken out: only what he can stand on */
+function dryOf(p: Platform, gray: ReturnType<typeof grayOf>): Platform[] {
+  let out = [p];
+  for (const w of gray) if (w.y < p.y && w.bed >= p.y - 40) out = out.flatMap((q) => [[q.x, Math.min(q.x + q.width, w.x0)], [Math.max(q.x, w.x1), q.x + q.width]].filter(([a, b]) => b - a > 1).map(([a, b]) => ({ ...q, x: a, width: b - a })));
+  return out;
+}
 
 function fallFaults(id: string, planted?: Planted): string[] {
   const out: string[] = [];
@@ -41,12 +56,46 @@ function fallFaults(id: string, planted?: Planted): string[] {
       const sim = new RealPlay(id, 1), st = sim.stage as GeneratedStage;
       sim.safe = false;
       if (planted === 'no put-back') (sim.e as unknown as { pricedFall: () => boolean }).pricedFall = () => true;
-      const floors = sim.platforms.filter((p) => !p.broken && p.type === 'solid');
+      if (planted === 'the gray keeps him') { const w = (sim.e as unknown as { openW: { costs(): undefined } | null }).openW; if (w) w.costs = () => undefined; }
+      let bed: Platform | undefined;
+      if (planted === 'a dry bed with no way out') {
+        // (laid across the first hole, far under both its lips)
+        const all = sim.platforms.filter((p) => !p.broken && p.type === 'solid'), h = gapsOf(all).find(([a, b]) => b - a >= HOLE);
+        if (!h) continue;
+        const lip = Math.max(...all.filter((p) => Math.abs(p.x + p.width - h[0]) < 2 || Math.abs(p.x - h[1]) < 2).map((p) => p.y));
+        bed = { id: 99001, x: h[0], y: Math.min(st.config.levelHeight - 30, lip + 420), width: h[1] - h[0], height: 60, type: 'solid' } as Platform;
+        sim.e.platforms = [...sim.platforms, bed];
+      }
+      const gray = grayOf(st);
+      const floors = sim.platforms.filter((p) => !p.broken && p.type === 'solid').flatMap((p) => dryOf(p, gray));
+      // (the gray itself covers its stretch: neither a hole nor a gap; it is asked on its own)
+      const wet = gray.map((w, i) => ({ id: -1 - i, x: w.x0, y: w.y, width: w.x1 - w.x0, height: 1, type: 'solid' }) as Platform), all = [...floors, ...wet];
       const rests = [{ x: st.spawnX, y: st.spawnY }, ...(st.checkpoints ?? []).filter((c) => !(c as { post?: unknown }).post)];
-      const gaps = gapsOf(floors), holes = gaps.filter(([a, b]) => b - a >= HOLE), narrow = gaps.filter(([a, b]) => b - a < HOLE);
+      const gaps = gapsOf(all), holes = gaps.filter(([a, b]) => b - a >= HOLE), narrow = gaps.filter(([a, b]) => b - a < HOLE);
       // (what of its width no other floor is under)
-      const keeps = floors.map((p) => ({ p, over: gapsOf(floors.filter((q) => q !== p)).map(([a, b]) => [Math.max(a, p.x), Math.min(b, p.x + p.width)] as const).find(([a, b]) => b - a >= HOLE) }))
+      const keeps = floors.map((p) => ({ p, over: gapsOf(all.filter((q) => q !== p)).map(([a, b]) => [Math.max(a, p.x), Math.min(b, p.x + p.width)] as const).find(([a, b]) => b - a >= HOLE) }))
         .filter((k) => k.over);
+      // (which floors he gets on from: the level check's own walk, to the way out)
+      let graph: CheckGraph | undefined;
+      // (the stage as it is laid, a tide where it is before anything has moved it)
+      const laid = stageAt(generateStage(st.config, setting), () => false);
+      if (keeps.length) validateStage(bed ? { ...laid, platforms: [...laid.platforms, bed] } : laid, { rooms: false, slots: false, inspect: (g) => { graph = g; } });
+      const getsOut = (p: Platform): boolean => {
+        const g = graph!, ends = [{ x: st.exitTotemX }, ...(st.tides ?? []).flatMap((t) => t.moves.flatMap((m) => ('at' in m.when && m.when.at ? [m.when.at] : [])))];
+        const exit = g.plats.filter((q) => ends.some((e) => q.x <= e.x && q.x + q.width >= e.x && (!('floor' in e) || Math.abs(q.y - e.floor) < 4))).map(g.key), todo = g.plats.filter((q) => q.id === p.id).map(g.key), seen = new Set(todo);
+        if (!todo.length) return true; // (the walk knows it by another name: water over it that carries him, a rock in it)
+        while (todo.length) { const k = todo.pop()!; if (exit.includes(k)) return true; for (const n of g.adj.get(k) ?? []) if (!seen.has(n)) { seen.add(n); todo.push(n); } }
+        // (warm air standing on it, 5-5's and 5-8's basins: that is no link from floor to floor. He rises on it, leaf open, a good way out of the hole)
+        for (const u of st.updrafts ?? []) if (u.x0 < p.x + p.width && u.x1 > p.x && u.top < p.y && u.bottom >= p.y - 40) {
+          for (let x = Math.max(u.x0, p.x + 24) + 20; x < Math.min(u.x1, p.x + p.width - 24); x += 20) {
+            sim.stand(x, p.y);
+            let up = 0;
+            for (let k = 0; k < 300; k++) { sim.frame({ press: k === 10 || k === 22, jump: k >= 10 }); up = Math.max(up, p.y - sim.p.y); }
+            if (up > 300) return true;
+          }
+        }
+        return false;
+      };
       /** let go at (x, y); the frame he first stands in, or after 10 s wherever he is, with what went wrong */
       let deep = -Infinity; // (the lowest he got in the last one)
       const letGo = (x: number, y: number, done: () => boolean): string | null => {
@@ -79,6 +128,7 @@ function fallFaults(id: string, planted?: Planted): string[] {
           on = lid;
         }
         const what = `the floor at x ${p.x}..${p.x + p.width} y ${p.y}`;
+        if (!getsOut(p)) out.push(`${setting}: ${what}: no way out of there, he sits in it for good`);
         if (Number.isNaN(x)) { out.push(`${setting}: ${what}: no place to let him go over it, nor over what covers it`); continue; }
         if (planted === 'a floor taken out') { if (on !== p) continue; sim.e.platforms = sim.e.platforms.filter((q: Platform) => q.id !== p.id); }
         const y = on.y;
@@ -93,9 +143,24 @@ function fallFaults(id: string, planted?: Planted): string[] {
         if (bad) out.push(`${setting}: ${what}: let go at x ${Math.round(x)}${on === p ? '' : ` over the ${on.type} on it at y ${y}`}, ${bad}, not on it`);
         if (planted === 'a floor taken out') break;
       }
+      // (each stretch of gray between two dry tops: from the dry top before it, in, and back on dry ground)
+      let stretches = 0;
+      for (const w of gray) {
+        const tops = sim.platforms.filter((p) => !p.broken && p.type === 'solid' && p.y < w.y && p.x + p.width > w.x0 - 4 && p.x < w.x1 + 4);
+        const edge: Platform[] = [{ x: w.x0 - 1, width: 1 }, { x: w.x1, width: 1 }] as Platform[];
+        for (const [a, b] of gapsOf([...edge, ...tops])) {
+          if (b - a < 24) continue;
+          stretches++;
+          const from = tops.filter((p) => Math.abs(p.x + p.width - a) < 5).sort((p, q) => p.y - q.y)[0], rest = rests.filter((r) => r.x < a).sort((p, q) => q.x - p.x)[0];
+          sim.stand(from ? a - Math.min(30, from.width / 2) : rest.x, from ? from.y : rest.y);
+          for (let k = 0; k < 20; k++) sim.frame({});
+          const bad = letGo((a + b) / 2, w.y - 4, () => !gray.some((q) => sim.p.x > q.x0 && sim.p.x < q.x1 && sim.p.y > q.y + 2));
+          if (bad) out.push(`${setting}: the gray at x ${Math.round(a)}..${Math.round(b)}: ${bad}, not back on dry ground`);
+        }
+      }
       // (off the ends of its floors: asked where no floor alone keeps a hole shut, so such a level is proved and never skipped)
       let edges = 0;
-      if (!holes.length && !keeps.length) {
+      if (!holes.length && !keeps.length && !stretches) {
         if (planted === 'a floor taken out') { const low = floors.reduce((m, p) => (p.y > m.y ? p : m)); sim.e.platforms = sim.e.platforms.filter((q: Platform) => q.id !== low.id); }
         for (const p of floors) for (const x of [p.x - 30, p.x + p.width + 30]) {
           const by = sim.platforms.filter((o) => !o.broken && o.x < x + 24 && o.x + o.width > x - 24);
@@ -113,8 +178,8 @@ function fallFaults(id: string, planted?: Planted): string[] {
         const bad = letGo(x, top - 40, () => true);
         if (bad) out.push(`${setting}: the narrow gap at x ${Math.round(x)}: ${bad}`);
       }
-      if (!holes.length && !keeps.length && !edges) out.push(`${setting}: nothing to let him go over, so nothing is proved`);
-      if (!planted) console.log(`${id} ${setting}: ${holes.length} holes, ${keeps.length} floors that keep one shut, ${narrow.length} narrow gaps, ${edges} edges`);
+      if (!holes.length && !keeps.length && !edges && !stretches) out.push(`${setting}: nothing to let him go over, so nothing is proved`);
+      if (!planted) console.log(`${id} ${setting}: ${holes.length} holes, ${keeps.length} floors that keep one shut, ${stretches} stretches of gray, ${narrow.length} narrow gaps, ${edges} edges`);
     } finally {
       setDifficulty('normal');
     }
@@ -135,4 +200,14 @@ test('planted: the put-back taken out of the engine: a hole he never comes back 
 
 test('planted: one of the floors that keep a hole shut taken out: he comes down somewhere else and it is caught, on every level and both settings', () => {
   for (const id of PRICED) for (const s of ['normal', 'easy']) assert.ok(fallFaults(id, 'a floor taken out').some((f) => f.startsWith(`${s}: the floor at`) || f.startsWith(`${s}: the edge at`)), `${id} ${s}`);
+});
+
+test('planted: a dry bed laid in a hole, far under both lips, no way out: he lands on it and it is caught, never called an end', () => {
+  const red = PRICED.filter((id) => fallFaults(id, 'a dry bed with no way out').some((f) => /no way out of there/.test(f)));
+  assert.ok(red.length > 0, 'no level went red');
+});
+
+test('planted: the gray never puts him back: caught at the first stretch, on every level that lays gray from the start', () => {
+  const lay = PRICED.filter((id) => grayOf(generateStage(generateAllLevels().find((l) => l.id === id)!)).length);
+  for (const id of lay) assert.ok(fallFaults(id, 'the gray keeps him').some((f) => /the gray at/.test(f)), id);
 });
