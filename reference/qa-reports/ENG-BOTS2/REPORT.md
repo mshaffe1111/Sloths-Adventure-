@@ -1,3 +1,14 @@
+# ENG-BOTS2, 12-23 morning: the leap he never made (written 7:56 AM ET; stopped again)
+
+`w5/j8/1-old-leap.patch`, cut on the join's 7ab7c5bbf: one line in leapPad and its test. A leap he meant and never made (the breaking bough went first) was kept, and at the next lip he steered for the old far side, turned back in the air and fell. Found and cured by DIRECT-55; tested here.
+- Test (leap.test.ts, the ninth): red without the line, green with it; the file 9 of 9. Two earlier drafts of it were green WITHOUT the line: the old far side stood over solid ground, then World 5's set-backs were not counted as falls.
+- 5-5 at DIRECT-55's 69397fb8c, Normal, seeds 1-12: adult 6 to 12 of 12, kid 9 to 12 of 12.
+- On the join's 7ab7c5bbf (5-5, 5-7, 5-9, kid and adult, both settings, seeds 1-12) and on 5-5's newer 06a1b49a0: 12 of 12 everywhere, the same with and without the line.
+- ENG-W6A's cure in the same skill (p.swim, 3a8d578fc) stays a line of its own: in water he is never `grounded`, so it must stand above this one. Merged by trial: no conflict, both lines there.
+- Since yesterday: patch 3 (w5/j6/3-pit-turn-toys) is in the join.
+
+---
+
 # ENG-BOTS2, 12-22 afternoon: World 5's bots for J6 (written 3:49 PM ET; stopped on the lead's word, usage)
 
 Branch t-eng-bots2. World 5's work is in PATCHES (this branch does not hold World 5's tools). In release or join already: w5/j4 1 to 4 and w5/j5 1 and 2 (inside J5), w5/j5/3-rooms (J6a), w5/j6 1 and 2 (J6).

@@ -1,0 +1,50 @@
+diff --git a/src/game/leap.test.ts b/src/game/leap.test.ts
+index 2cce55ba69..6d19897c5a 100644
+--- a/src/game/leap.test.ts
++++ b/src/game/leap.test.ts
+@@ -83,3 +83,31 @@ test('ON for no shipped stage: not one hand-laid World 5 level is in this regist
+   for (const id of SHIPPED.filter((q) => Number(q.split('-')[0]) < LEAP_SKILL.from)) assert.equal(leapsOn(id), false, id);
+   assert.equal(leapsOn('5-6'), Boolean(DIRECT_LEVELS['5-6']), 'a generated World 5 stage: off');
+ });
++
++test('a leap he meant and never made is forgotten at the next lip (DIRECT-55, 5-5\'s last dare: the bough broke first, and at the next lip he steered for the old far side): it costs no bot a fall', () => {
++  const shape = LEAPS["5-5's first"], lip = 900 + shape.ledge;
++  /** his falls at the gap (World 5's price, a set-back to the lip, is kept apart from his lives); `old`: with a leap meant and never made still in his head */
++  const falls = (bot: string, s: Setting, seed: number, old: boolean): number => {
++    let planted = false;
++    setDifficulty(s);
++    const r = new FirstTimerRun(MOON_TOY, seed, CAST_BOTS[bot][s]!, { cap: 120, dotSetting: true, onFrame: (sim) => {
++      // (on his way to the lip, before he means this one: the old one's lip 450 px back, its far side out where the bough was, over the gap)
++      if (planted || !old || sim.p.x < lip - 340 || !sim.p.grounded) return;
++      planted = true;
++      assert.equal(own.leap, null, 'he means no leap yet');
++      own.leap = { q: { x0: lip - 450, y0: 1400, x1: lip + 150, y1: 1400 }, dir: 1, at: -1, second: 0, two: false, back: false, since: 0 };
++    } });
++    const own = r as unknown as { leap: unknown }, end = r.play();
++    assert.equal(planted, old);
++    assert.deepEqual([end.end, end.rescues], ['shrine', 0], `${bot} ${s} ${seed}`);
++    return r.softFalls.length + end.harms.filter((h) => h.kind === 'life').length;
++  };
++  on(leapToy(shape), () => {
++    // (a bot fumbles this leap now and then by himself: the same run without the old leap is the measure)
++    const worse = Object.keys(CAST_BOTS).flatMap((bot) => (Object.keys(CAST_BOTS[bot]) as Setting[]).flatMap((s) => [1, 2].flatMap((seed) => {
++      const was = falls(bot, s, seed, false), now = falls(bot, s, seed, true);
++      return now > was ? [`${bot} ${s} ${seed}: fell ${now}, ${was} without it`] : [];
++    })));
++    assert.deepEqual(worse, []);
++  });
++});
+diff --git a/tools/inspect/firsttimer.ts b/tools/inspect/firsttimer.ts
+index 565a9c71e2..ee0d65797a 100644
+--- a/tools/inspect/firsttimer.ts
++++ b/tools/inspect/firsttimer.ts
+@@ -9227,6 +9227,9 @@ export class FirstTimerRun {
+     if (left > 300 || !this.leapOver(q, lip)) return null;
+     // (a few steps back, as far as the ledge and a room's side let him)
+     const run = Math.min(LEAP.run, here.width - 44);
++    // (one he meant at another lip and never made, the bough gone from under him first, is forgotten: kept, he steered this one for the old far side,
++    //  turned back in the air and fell. DIRECT-55's find and cure, 5-5's last dare)
++    if (this.leap && this.leap.q !== q) this.leap = null;
+     this.leap ??= { q, dir, at: -1, second: 0, two: false, back: left < run * 0.6 && p.vx * dir < 200, since: this.t };
+     const me = this.leap;
+     // (something stands behind him, a parked trolley: he goes from where he is)
