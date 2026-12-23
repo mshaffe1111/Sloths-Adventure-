@@ -31,7 +31,7 @@ function gitCommit(): string {
 // such literal becomes an import of 'x.webp?url' (the same url, or the same data: url once inlined), so the picture is a module of its
 // own and goes in the art packs below with every other one. (Template-literal names already go through import.meta.glob ?url.)
 /** pictures under this many KB are inlined (test link only) */
-export const INLINE_KB = 96;
+export const INLINE_KB = 128;
 /** an art pack's most bytes: the artifact takes 16 MB a file, and LINK-ROOM's goal keeps every file under 13 MB (build.py MAX_FILE_MB) */
 export const ART_PACK = 11_000_000;
 export const NEW_URL_ART = /new URL\(\s*(['"])([^'"`$\n]+?\.(?:webp|png))\1\s*,\s*import\.meta\.url\s*\)/g;
@@ -63,6 +63,8 @@ export default defineConfig({
   // (a QA build: the control test, #ctest, opens here and not in the shipped game: src/game/playRecorder.ts qaBuild, UI-15)
   define: { __GIT_COMMIT__: JSON.stringify(gitCommit()), __BUILD_TIME__: JSON.stringify(t), 'import.meta.env.VITE_QA_BUILD': JSON.stringify('1') },
   plugins: [artImports, react(), tailwindcss()],
+  // (under 128 KB since 12-23, the lead's word: World 6's nine skies had brought it to 460 files; now 388, the largest pack 10.7 MB. The first page:
+  // 34 files and 59.5 MB before, 36 files and 71.3 MB after; 2.0 s and 2.3 s to its first button on this machine.)
   // (small pictures, under 96 KB since 11-20 LINK-ROOM (R-165.252: 479 files at 64 KB, one under build.py's 480 cap, with index.js at
   // 14.6 MB of the artifact's 16 MB a file), are inlined as data: urls, and every picture module goes in the art packs (artpack-*.js,
   // each at most ART_PACK bytes) instead of the script that imports it: 408 files, index.js 4.6 MB, the largest pack about 10 MB.
