@@ -24,7 +24,7 @@ export class HeadPiece implements StagePiece {
   private readonly top: Platform;
   private readonly roofs: Platform[];
   private t = 0; private offT = 0; private sits = NaN; private from = { x: 0, y: 0 };
-  private open: [number, number] = [0, 0]; private look = 0; private press = 0; private oh = 0; private rumble = 0;
+  private open: [number, number] = [0, 0]; /** where its eyes are drawn (-1 to 1) */ look = 0; private press = 0; private oh = 0; private rumble = 0;
   private free = false; private ran = 0;
   private bits: Bit[] = [];
   /** the bar of this floor: he is over it now; it is behind him, or has had him */
@@ -70,11 +70,8 @@ export class HeadPiece implements StagePiece {
     if (riding) {
       if (this.on === 'on') { p.y = b.top; p.vy = 0; p.grounded = true; }
       else {
-        // (a floor over him is a roof; none he passes on the way down holds him: he comes down on its head, wherever it has got to)
+        // (a floor over him is a roof)
         if (p.vy < 0) for (const q of this.roofs) if (p.x > q.x - 8 && p.x < q.x + q.width + 8 && q.y < p.y - TALL && q.y + q.height > p.y - TALL - 8) { p.vy = 0; break; }
-        if (p.grounded && !stands) { p.y += 18; p.vy = Math.max(b.vy, 600); p.grounded = false; }
-        // (he is down on it this step: never a frame inside the stone)
-        else if (p.vy > 0 && p.y + (p.vy + 2500 * dt - b.vy) * dt >= b.top) { p.y = b.top; p.vy = 0; p.grounded = true; this.on = 'on'; }
       }
       const vx = (b.x - x0) / dt; p.vx = Math.abs(vx) < 12 ? 0 : vx; p.x = b.x - p.vx * dt;
       if (lean) p.facing = lean > 0 ? 1 : -1; else if (b.vx) p.facing = b.vx > 0 ? 1 : -1;
