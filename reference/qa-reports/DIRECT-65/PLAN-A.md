@@ -1,6 +1,6 @@
 # DIRECT-65, plan (a): 6-5 "The Spear", two in one basket
 
-State: waiting for the lead's GO. Branch t-direct-65 on c820d7ff4. The row, true x and height: `plan-row.jpg` (gray boxes; amber wash = watched). 16,640 px wide. Heights are px over the water.
+State: GO from the lead, 11:49 AM; the crux and beat 9 are next. Branch t-direct-65 on c820d7ff4. The row, true x and height: `plan-row.jpg` (gray boxes; amber wash = watched). 16,640 px wide. Heights are px over the water.
 
 **What is counted.** I laid this row as real data (`plan-sketch.ts.txt`) in a throwaway copy of t-eng-w6basket 9de0ade8d, never pushed. The lay checks pass it on both settings. **19 of 19 bot runs reach the end,
 nobody lifted on** (five bots, 14 Normal, 5 Easy; `plan-counts.txt`): Normal 167 to 256 s, grown-up 167 to 170, kid 172 to 180. One throwaway change to the bots made that possible (need 1).
@@ -82,7 +82,8 @@ Normal 54 petals, 3 hearts, 7 flags; Easy 46, 12, 12. 22 animals (9 frogs, 7 cai
 2. **Bots that hop a step on their way to the first basket** (ENG-W6BASKET). CHECKED: a step of 30 to 40 px within 300 px before a stretch holds every bot until it is lifted on. I moved my steps; the next builder will meet it.
 3. **An otter who talks** (you): "This one's off." needs his row in `speaker.ts`.
 4. **"The rafts push off"** (you): no piece moves a raft with a basket on it. In 4 they lie still. I would let it go.
-5. **After the lid breaks, does it stay broken?** (ENG-W6BASKET) Read in the code, not played: any put-back wakes a finished row again, so one that lands inside the stretch would bring the looks back. In my row a fall on the roots puts him past its end. I test it first thing.
+5. **The lid must stay broken** (ENG-W6BASKET). CHECKED after the GO, and I was wrong to call my row safe: a fall on the first root after the crux puts him back at 13,890, inside the stretch (it ends at 13,940).
+   The row wakes, he has no basket, and he is caught again after 2.8 s (Easy 3.9). `lid-comes-back.ts.txt` plays it.
 
 ## Order after GO
 The crux and beat 9 first, stills in both shapes to you; then 5 and 6b; then the rest, Easy, petals, second roads.
