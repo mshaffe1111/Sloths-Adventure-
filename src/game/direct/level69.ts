@@ -36,6 +36,9 @@ export const LINES_69 = Object.fromEntries(Object.entries(LINE_IDS_69).map(([k, 
 export const SEA = 1100, BED = SEA + 260, HEIGHT = 1500;
 /** Easy: every gap this much narrower, every root this much wider (px) */
 export const EASY_69 = { gap: 14, root: 20 } as const;
+/** THE LEAP (the lead, 12-23, on ENG-BOTS2's reading): 160 across, dark gray under it, from a low place onto one this far over it; Easy keeps the low one. A child misses about
+ *  a third of them, an ordinary hand few, so each stands alone: a miss puts him back on the ground he leapt from, and costs that one leap */
+export const LEAP_69 = { across: 160, from: 24, rise: { normal: 76, easy: 54 } } as const;
 /** a petal floats this far over its floor (lay.ts PETAL_UP); a vine is this long */
 const PETAL = 34, VINE = 300;
 const Y = (up: number): number => SEA - up;
@@ -47,6 +50,7 @@ export interface Marks69 { beats: Array<readonly [string, number]>; vines: Recor
 export function build69(s: Setting): { layout: DirectLayout; marks: Marks69 } {
   const easy = s === 'easy', beats: Beat[] = [];
   const marks: Marks69 = { beats: [], vines: {}, crux: { flag: 0, x0: 0, x1: 0 }, heron: { x: 0, ledge: 0 } };
+  const HI = LEAP_69.from + LEAP_69.rise[s];
   const gap = (n: number): number => (easy ? n - EASY_69.gap : n);
   let x = 0, exit = 0, b: Beat = null!, w: { x0: number; kind: 'gray' | 'clear'; roots: Array<{ x0: number; x1: number; up: number }>; petals: Array<[number, number]> } | null = null;
   const beat = (name: string): void => {
@@ -105,8 +109,9 @@ export function build69(s: Setting): { layout: DirectLayout; marks: Marks69 } {
     b.rings!.push({ at: v2 + 250, up: 'piranha', from: easy ? 620 : 400 });
     petal((v1 + v2) / 2, 190, 60); petal((v2 + v3) / 2, 124, 60);
     x = w!.x0 + 60; const o = root(60, 150, 24, true); sits('otter', o[0] + 75, 24);
-    x = v3 + 60; const m = root(90, 150, 24, true); sits('manatee', m[0] + 60, 24, true); root(120, 130, 40); root(136, 130, 24); shut(92); }
-  { const [a] = ground([90, 66], [110, 104]); petal(a[1] + 60, 104); }
+    x = v3 + 60; const m = root(90, 150, 24, true); sits('manatee', m[0] + 60, 24, true); shut(120); { const [k] = ground([150, 24]); flag(k[0] + 60, 24, 40); } open();
+    const q1 = root(110, 130, 40), q2 = root(130, 130, 24); b.rings!.push({ at: (q1[1] + q2[0]) / 2, up: 'spear' }); shut(LEAP_69.across); } // (the spear he reads from the root; then the leap)
+  { const [a] = ground([120, HI], [90, 84]); petal(a[0] + 80, HI); }
 
   // 4 A VINE ONLY A GLIDE REACHES; and the heron, who has a head for heights
   beat('4 the long glide');
@@ -125,7 +130,8 @@ export function build69(s: Setting): { layout: DirectLayout; marks: Marks69 } {
     const t0 = i[1], tx = t0 + gap(110) + 54, kx = t0 + gap(110) + 108 + gap(96) + 50;
     b.neighbours!.push({ who: 'turtle', x: tx, hold: 2.8 }, { who: 'calf', x: kx, hold: 2.6 });
     x = kx + 50; leaf('backs', t0 - 50, 114, t0 - 40, x + gap(112), 'heavy', { fresh: true, last: x + gap(112) }); shut(112); }
-  { const [a, c, d] = ground([170, 66], [140, 120], [130, 84]); flag(a[0] + 136, 66, -70); petal(a[0] + 30, 66); petal(c[0] + 70, 120); petal(d[0] + 60, 84); }
+  { const [k] = ground([140, 24]); flag(k[0] + 54, 24, 44); open(); const [m0, m1] = root(LEAP_69.across, 120, HI); petal((m0 + m1) / 2, HI); shut(112); } // (the light has gone behind him; the leap, onto a root on long legs)
+  { const [a, c, d] = ground([170, 66], [140, 120], [130, 84]); flag(a[0] + 136, 66, -90); petal(c[0] + 70, 120); petal(d[0] + 60, 84); }
 
   // 6 NO LEAF AT ALL: the shy one goes first, as she did
   beat('6 no leaf at all');
@@ -154,8 +160,8 @@ export function build69(s: Setting): { layout: DirectLayout; marks: Marks69 } {
   beat('7b under the tree');
   { { const [a] = ground([150, 130], [76, 66]); petal(a[0] + 75, 130); } open(); const v = x - 38, c0 = x + 60, c1 = c0 + 520;
     leaf('tree', v, 236, x, c0 + 330, 'heavy', { last: x + 40 }); b.clawRoots!.push({ x0: c0, x1: c1, y: Y(172), roll: true, catch: true, trunk: { x0: c0 + 150, x1: c1 - 140 } }); petal(c0 + 70, 172 - 124, 46);
-    x = c1; root(40, 150, 14, true); shut(160); }
-  { const [a, c] = ground([190, 70], [120, 100]); flag(a[0] + 90, 70); petal(a[0] + 40, 70); petal(c[0] + 60, 100); }
+    x = c1; shut(40); { const [k] = ground([150, 24]); flag(k[0] + 60, 24, 40); } open(); shut(LEAP_69.across); }
+  { const [a, c] = ground([190, HI], [120, 76]); petal(a[0] + 40, HI); petal(c[0] + 60, 76); }
 
   // 8 THE CRUX. Nothing shuts while he hangs: he looks, he sees which one it is, and goes
   beat('8 the crux');
@@ -182,7 +188,7 @@ export function build69(s: Setting): { layout: DirectLayout; marks: Marks69 } {
     b.fireflies = { lanterns: [{ x: l0, y: Y(96), light: 'pod', stand: [r[0] + 20, r[1]] }], guides: [{ x0: x + 20, stops: [{ x: x + 250, y: Y(230) }] }] }; }
   { const [a, c] = ground([130, 66], [170, 116], [56, 66]); flag(a[0] + 60, 66, 40); petal(c[0] + 85, 116); open();
     // FLY: nothing down there but water, and something in it that comes up under his way. Rings; he hangs, and nothing shuts, and he goes when it has gone down
-    const v = x - 28, v5 = v + gap(438); leaf('fly', v, 206, x, x + 200, 'heavy', { last: x + 40, shuts: 2.6 }); b.rings!.push({ at: v + 280, up: 'piranha', from: easy ? 620 : 400 }); leaf('last', v5, 126, v5 - 40, v5 + 600, 'light'); petal(v + 110, 150, 60); swim(v5 + 120, v5 + 400, 4, 80); x = v5 + 420; root(0, 160, 16, true); const [hx, hz] = root(160, 120, 70); petal((hx + hz) / 2, 70); shut(112); marks.crux.x1 = x; }
+    const v = x - 28, v5 = v + gap(438); leaf('fly', v, 206, x, x + 200, 'heavy', { last: x + 40, shuts: 2.6 }); b.rings!.push({ at: v + 280, up: 'piranha', from: easy ? 620 : 400 }); leaf('last', v5, 126, v5 - 40, v5 + gap(420), 'light'); petal(v + 110, 150, 60); swim(v5 + 110, v5 + 350, 3, 80); x = v5 + gap(420); shut(0); ground([120, 24]); open(); root(92, 130, 24); const [hx, hz] = root(LEAP_69.across, 120, HI); petal((hx + hz) / 2, HI); shut(112); marks.crux.x1 = x; }
   { const [a, c] = ground([200, 66], [130, 112]); flag(a[0] + 44, 66, 30); petal(a[0] + 110, 66); petal(a[0] + 176, 66); petal(c[0] + 60, 112); }
 
   // 9 EVERYBODY. It sticks; Flicker lands on the vine, and nothing happens; then they come. Noon

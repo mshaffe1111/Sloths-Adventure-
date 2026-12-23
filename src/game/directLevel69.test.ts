@@ -14,7 +14,7 @@ import { STAGE_LINES } from './pokeyJournal.ts';
 import { DOT_LINES } from './dotLinesData.ts';
 import { stageLine } from './wayside.ts';
 import { layDirect, type Beat, type DirectLayout, type Setting } from './direct/lay.ts';
-import { LEVEL_69, LINE_IDS_69, LINES_69, MARKS_69, SEA } from './direct/level69.ts';
+import { LEAP_69, LEVEL_69, LINE_IDS_69, LINES_69, MARKS_69, SEA } from './direct/level69.ts';
 import { validateAsJudged } from './levelCheck.ts';
 import { pickupCheck } from './petalPass.ts';
 import { withGoals } from './goals.ts';
@@ -148,6 +148,23 @@ test('something comes up under two flights from vine to vine: past the light, ne
       if (to[0] - from[1] <= 170) assert.ok(to[2] - from[2] < 40, `${s}: a spear in a gap ${to[2] - from[2]} px up, at x ${x}: the climb is longer than the quiet`);
     }
   }
+});
+
+/** every dry top in order: [x0, x1, up]; and every water's edges, so a leap is read as he meets it */
+const tops = (s: Setting) => all(s, 'floors').filter((g) => g.y < SEA).map((g) => [g.x0, g.x1, SEA - g.y]).concat(all(s, 'water').flatMap((w) => (w.roots ?? []).map((r) => [r.x0, r.x1, r.up]))).sort((a, b) => a[0] - b[0]);
+test('the leap: four of them, in all three thirds, 160 across and 76 up on Normal, the low one on Easy; dark gray under it, nothing in it, and the ground he is put back on is the one he leapt from', () => {
+  for (const s of SETTINGS) {
+    const t = tops(s), g = LEAP_69.across - (s === 'easy' ? 14 : 0), at = t.slice(1).flatMap((b, i) => (b[0] - t[i][1] === g && b[2] - t[i][2] === LEAP_69.rise[s] && !all(s, 'water').some((q) => q.lights?.length && t[i][1] >= q.x0 && b[0] <= q.x1) ? [[t[i], b]] : [])); // (not Flicker's roots, beat 6: a miss there is a swim in his light)
+    assert.equal(at.length, 4, s);
+    assert.deepEqual([...new Set(at.map(([a]) => Math.floor((3 * a[1]) / L(s).width)))], [0, 1, 2], s);
+    for (const [a, b] of at) {
+      const w = all(s, 'water').find((q) => a[1] >= q.x0 && b[0] <= q.x1)!, mid = (a[1] + b[0]) / 2;
+      assert.ok(w.kind === 'gray' && !w.lights?.length && !all(s, 'roofLeaves').some((l) => l.light.x - l.light.r < b[0] && l.light.x + l.light.r > a[1]), `${s}: a light on the leap at x ${mid}`);
+      assert.ok(!all(s, 'rings').some((q) => (Array.isArray(q.at) ? q.at : [q.at as number]).some((x) => x > a[1] && x < b[0])), `${s}: something comes up in the leap at x ${mid}`);
+      assert.ok(a[1] - a[0] >= 130 && b[1] - b[0] >= 100);
+    }
+  }
+  assert.ok(LEAP_69.rise.easy < LEAP_69.rise.normal);
 });
 
 test('flags never more than 2300 px apart, one just before the crux and three inside it; 90 to 130 petals', () => {
