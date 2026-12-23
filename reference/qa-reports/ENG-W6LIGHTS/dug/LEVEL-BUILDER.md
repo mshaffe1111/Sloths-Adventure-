@@ -11,6 +11,7 @@ One row on a beat, `dug: { x0, y, rows: wholeHall(9, 8), falls: { ... } }`, one 
 | `falls.stands` | nine entries, `'petal'`, `'heart'` or `null`: what stands on each bay. Never on the sill (A), never anything the road needs |
 
 **Round it you lay:** a bank at its left, level with `y`; at its right a floor at the door's own floor height, and rock over the way from `y` down to its roof. All as deep as the picture.
+**The carving hangs in the middle of bay A**, 160 px into the hall: he goes in and comes out within 90 px of its middle, and the sill counts from 60 to 380 px in. He need not take a step for it to fall.
 **A flag** goes just before the hall's left side: the sill is A, and he steps onto it from there.
 
 ## What happens

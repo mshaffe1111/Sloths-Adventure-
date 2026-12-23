@@ -240,3 +240,15 @@ test('no list yet: the hall stands, however often he treads on the sill; the pic
     assert.deepEqual([...w.hall.rows], is);
   });
 });
+test('he comes out of the picture standing still on the sill: handed the list there, it falls without a step from him', () => {
+  for (const at of [70, 250]) falling({ rock: FIRST_FALLS.rock, door: FIRST_FALLS.door }, (r, w) => {
+    Object.assign(r.p, { x: w.hall.x0 + at, y: w.hall.y - 4, vx: 0, vy: 0, grounded: false });
+    for (let i = 0; i < 30; i++) r.frame({});
+    assert.equal(mode(w), 'whole');
+    w.give(FIRST_FALLS.squares!);
+    for (let i = 0; i < 3; i++) r.frame({});
+    assert.equal(mode(w), 'breath', `${at} px into the sill`);
+    for (let i = 0; i < 300 && mode(w) !== 'open'; i++) r.frame({});
+    assert.equal(mode(w), 'open');
+  });
+});
