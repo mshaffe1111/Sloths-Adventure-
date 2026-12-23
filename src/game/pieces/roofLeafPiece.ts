@@ -78,7 +78,7 @@ export class RoofLeafPiece implements StagePiece {
   private hang(i: number, host: PieceHost) {
     const r = this.leaves[i], s = this.now[i], v = this.vines[i], d = sunk(s, r.kind);
     v.topY = r.vine.top + d; v.bottomY = r.vine.foot + d;
-    if (v.roof) v.roof.holds = holds(s) || (this.hung === i && s.k < 1 && !s.done);
+    if (v.roof) v.roof.holds = holds(s) || (r.kind !== 'shut' && this.hung === i && s.k < 1 && !s.done); // (one that stays shut keeps nobody)
     leafLight(r, s.k + jerk(s), this.to[i]);
     if (r.kind !== 'shut') host.driveLight?.(r.lightId, this.to[i]);
   }

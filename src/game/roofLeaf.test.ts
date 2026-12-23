@@ -364,6 +364,9 @@ test('ALL BUT ONE: when everybody pulls the whole roof opens, every leaf in it, 
     hang(t, one);
     run(r, 4, {}, () => assert.equal(q.now[one].k, 0));
     under();
+    r.frame(FLICK);
+    run(r, 0.1);
+    assert.ok(!r.p.isVineSwinging, `${s}: it does not keep him: a flick, and he is off`);
     assert.ok(!e.moments.includes(ROOF_MOMENTS.stays), 'nothing to say of it yet');
     hang(t, big);
     run(r, 9);
