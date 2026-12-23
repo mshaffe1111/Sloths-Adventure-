@@ -10,7 +10,7 @@
  */
 import type { DirectLayout, Floor, Setting } from './lay.ts';
 import type { OpenWaterRow } from '../openWater.ts';
-import { herdPlan, HERD_OVER, WHO, YAWNED, type HerdRow, type NeighbourRow } from '../neighbours.ts';
+import { BREATHES, herdPlan, HERD_OVER, WHO, YAWNED, type HerdRow, type NeighbourRow } from '../neighbours.ts';
 
 export const NEIGHBOURS_TOY = '6-75', HERD_TOY = '6-76';
 /** STAND-INS (the words are the lead's) */
@@ -88,7 +88,7 @@ export const herdRow = (setting: Setting) => {
   const ride: NeighbourRow = { who: 'manatee', x: a0 + g + w / 2, to: a0 + g + w / 2 + 420, ride: true };
   const a1 = ride.to! + w / 2 + g, l0 = a1 + 420;
   // the arch, learned over clear water: one carries him to it, another comes for him
-  const learn: HerdRow = { x: l0, lines: [{ backs: ['manatee'], by: 330 }, { backs: ['manatee', 'turtle'], by: 240, pass: 1 }] }, lp = herdPlan(learn, easy);
+  const learn: HerdRow = { x: l0, lines: [{ backs: ['manatee'], by: 330 }, { backs: ['manatee', 'turtle'], by: 240 }] }, lp = herdPlan(learn, easy);
   const h0 = lp.x1 + 520;
   const herd: HerdRow = { x: h0, lines: [{ backs: ['manatee', 'manatee', 'turtle', 'manatee'], by: 260 }, { backs: ['manatee', 'calf', 'manatee'], by: 300 }], breath: 260, goodbye: ['manatee', 'turtle', 'manatee', 'turtle', 'manatee', 'calf'] };
   const plan = herdPlan(herd, easy);
@@ -112,7 +112,7 @@ export function herdToyLayout(setting: Setting): DirectLayout {
       {
         name: 'C the herd', x0: T.h0 - 260, x1: T.width, floors: [ground(T.plan.x1, T.plan.x1 + 420, HIGH), ground(T.plan.x1 + 420, T.width)], flags: [{ x: T.h0 - 220, floor: LAND }],
         water: [{ kind: 'gray', x0: T.h0, x1: T.plan.x1, y: TOP, bed: BED }], herds: [T.herd],
-        says: [{ x: T.h0 - 200, text: HERD_WORDS.run, teach: true, warn: true, passX: T.h0 + 200 }, { x: T.plan.arches[0].x1, text: HERD_WORDS.breath, teach: true, passX: T.plan.x1 }, { x: T.h0, text: HERD_WORDS.over, story: 'Dot', on: HERD_OVER }],
+        says: [{ x: T.h0 - 200, text: HERD_WORDS.run, teach: true, warn: true, passX: T.h0 + 200 }, { x: T.h0, text: HERD_WORDS.breath, teach: true, on: BREATHES, passX: T.plan.x1 - 40 }, { x: T.h0, text: HERD_WORDS.over, story: 'Dot', on: HERD_OVER }],
       },
     ],
   };

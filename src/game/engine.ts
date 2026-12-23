@@ -993,6 +993,14 @@ export class GameEngine {
     lightAt: (x, y) => e.lightAt(x, y),
     waterHushed: (x) => !!e.openW?.hushed(x), // (ENG-W6A)
     waterShiver: (x, k) => e.openW?.shiver(x, k),
+    // [ENG-W6HERD]
+    toss: (up, vx) => {
+      e.player.vy = -up;
+      if (vx !== undefined) e.player.vx = vx;
+      e.player.grounded = false;
+      e.launched = true;
+    },
+    // [/ENG-W6HERD]
     kitLights: () => e.kit?.lights() ?? [],
     wantOut: (id) => !!e.wants?.output(id),
     addRope: (r) => {

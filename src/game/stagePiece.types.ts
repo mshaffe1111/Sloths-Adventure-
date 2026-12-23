@@ -134,6 +134,10 @@ export interface PieceHost {
    *  he claims it where he stands, as any flag), or still does ('same'): the app's kept flag is written again each time with what he holds */
   savePlace?(x: number, y: number, how: 'shut' | 'open' | 'same'): void;
   // [/ENG-W5F]
+  // [ENG-W6HERD: pieces/neighboursPiece.ts]
+  /** he is thrown up at `up` px/s, and across at `vx` (unset: as he goes): a launch, never cut short as a tapped jump is */
+  toss?(up: number, vx?: number): void;
+  // [/ENG-W6HERD]
   /** the view: its left and top in world px and its size in screen px, and the zoom (a 'screen' piece maps world to screen by it) */
   readonly view: { readonly x: number; readonly y: number; readonly w: number; readonly h: number; readonly zoom: number };
 }

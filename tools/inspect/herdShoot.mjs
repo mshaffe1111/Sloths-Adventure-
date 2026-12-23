@@ -96,7 +96,7 @@ await Promise.all([{ id: 'upright', viewport: { width: 390, height: 844 } }, { i
       }
       e.render();
       const h = w.herds[1] ?? null, l = h?.lines[h.line].b;
-      const now = !h ? null : h.over ? (h.overT < 1 ? 'over' : h.bye.filter((b) => b.yawn >= 0 && b.yawn < 2).length >= 2 ? 'yawns' : h.bye[h.bye.length - 1].yawn > 0.6 && h.bye[h.bye.length - 1].yawn < 1.5 ? 'late' : null) : h.passing ? (l[0].v < 12 && l[0].phase === 'up' ? 'wait' : h.passers[h.line].b.some((b) => Math.abs(b.x - p.x) < 40) ? 'pass' : 'hang') : !h.started ? 'bank' : h.air > 1.7 && !p.grounded ? 'breath' : !p.grounded ? null : h.line === 0 ? ['first', 'second', 'third', 'fourth'][h.cur] : (h.air >= 0.7 ? 'in' : ['dropped', 'calf', 'last'][h.cur]);
+      const now = !h ? null : h.over ? (h.overT < 1 ? 'over' : h.bye.filter((b) => b.yawn >= 0 && b.yawn < 2).length >= 2 ? 'yawns' : h.bye[h.bye.length - 1].yawn > 0.6 && h.bye[h.bye.length - 1].yawn < 1.5 ? 'late' : null) : h.passing ? (l[0].v < 12 && l[0].phase === 'up' ? 'wait' : l.slice(1).some((b) => Math.abs(b.x - p.x) < 40) ? 'pass' : 'hang') : !h.started ? 'bank' : h.air > 1.7 && !p.grounded ? 'breath' : !p.grounded ? null : h.line === 0 ? ['first', 'second', 'third', 'fourth'][h.cur] : (h.air >= 0.7 ? 'in' : ['dropped', 'calf', 'last'][h.cur]);
       return { t: +window.__t.toFixed(2), now, x: Math.round(p.x), y: Math.round(p.y), vy: Math.round(p.vy), g: p.grounded, hang: !!p.hanging, line: h?.line, cur: h?.cur, by: h ? Math.round(h.by - h.s) : 0, air: h?.air, l0: l?.map((b) => `${Math.round(b.x)}${b.phase[0]}`).join(' ') };
     };
   });
