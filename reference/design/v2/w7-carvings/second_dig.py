@@ -5,7 +5,7 @@ shaft he climbed, so it takes whoever is in it: leave too soon and only the firs
 the way he came there is a second road to him, and they take it."""
 import deep_check as K, dig_check as D
 PICTURE = ['P========',
-           '.........',
+           '#........',
            '.........',
            '..O......',
            '.....O...',

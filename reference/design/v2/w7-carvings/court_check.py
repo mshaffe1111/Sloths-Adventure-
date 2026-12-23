@@ -1,8 +1,9 @@
 """7-3: THE COURT ANSWERS WITH HIS ORDER (SCOUT-W7, 12-23). A model, not game code.   python3 court_check.py
-Five stone pillars side by side, COL px from middle to middle, a chair WIDE px across on each. The chair he filled first stands lowest, the
-next RISE px over it, and so on, whichever pillar it is. He starts on a doorstep under the middle pillar, and a sill waits over the fifth.
+The wall behind is cut in blocks, five across (COL px from middle to middle: the picture's five chairs) and five high (RISE px each). The chair
+he filled first comes out of the lowest row, in its own column, the next out of the row over it, and so on. A chair's seat is WIDE px across. He starts on a doorstep under the middle column, and a sill waits over the fifth.
 1. can every order be climbed: his jump from physics.ts (closed form, not flown), pushed off from a standstill at the chair's near edge.
 2. the last climb: a chair he treads on goes down one BREATH later, and calls the next but one, which is there one breath after he trod.
+   On Easy three stand ready and each calls the next but two, or Easy would be the harder one: a longer breath is a longer wait.
 3. does the order cost him anything inside the picture."""
 import random
 from itertools import permutations
@@ -15,9 +16,9 @@ def flight(rise, double):
     return JUMP / UP + (SECOND / UP if double else 0) + (2 * (top - rise) / DOWN) ** .5
 def reach(rise, double): t = flight(rise, double); k = RUN / ACC; return ACC * k * k / 2 + RUN * (t - k) + FOOT
 def gap(a, b, w=WIDE, v=WIDE): return max(0, abs(a - b) - w / 2 - v / 2)
-def climb(rng, react, sloppy, breath, n=5):
-    """n chairs from the doorstep to the sill; the first two are up. Returns (made it, which chair he fell from, seconds)"""
-    up = [0., 0.]; T = 0.                                  # when chair k is there; when he landed on chair k
+def climb(rng, react, sloppy, breath, n=5, ahead=2):
+    """n chairs from the doorstep to the sill; the first `ahead` are up, each calls the one `ahead` of it. Returns (made it, which chair he fell from, seconds)"""
+    up = [0.] * ahead; T = 0.                                  # when chair k is there; when he landed on chair k
     for k in range(n):
         up.append(T + breath); gone = T + breath; last = k == n - 1
         go = max(T + .1, 0 if last else up[k + 1]) + max(.05, rng.gauss(react, react / 4))
@@ -33,13 +34,13 @@ if __name__ == '__main__':
         hops = [gap(mid, X[o[0]], SILL)] + [gap(X[a], X[b]) for a, b in zip(o, o[1:])] + [gap(X[o[4]], mid, WIDE, SILL)]
         worst[max(hops)] = worst.get(max(hops), 0) + 1
     print(f'one jump, {RISE} px up, reaches {one:.0f} px from a standstill, two reach {two:.0f}. The widest hop of each of the 120 orders: ' + ', '.join(f'{g:.0f} px in {n}' for g, n in sorted(worst.items())))
-    print('planted, pillars 100 px apart:', 'out of one jump, as it should be' if gap(0, 400) > one else 'NOT CAUGHT')
+    print('planted, columns 100 px apart:', 'out of one jump, as it should be' if gap(0, 400) > one else 'NOT CAUGHT')
     for mode, b in BREATH.items():
         for who, react, sloppy in C.HANDS:
             rng = random.Random(3); N = 4000; falls = secs = 0; where = [0] * 5
             for _ in range(2 * N):
                 while True:
-                    ok, k, t = climb(rng, react, sloppy, b); secs += t
+                    ok, k, t = climb(rng, react, sloppy, b, ahead=3 if mode == 'Easy' else 2); secs += t
                     if ok: break
                     falls += 1; where[k] += 1
             print(f'{mode:6s} {who:9s} the last climb, two flights of five: {falls / N:.2f} falls by the clock alone, {secs / N:.0f} s')

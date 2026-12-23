@@ -1,0 +1,123 @@
+7-3 "TEN CHAIRS" AND 7-6 "FALLING FLOORS", AS LEVELS: THE COURT AND THE HALLS ROUND THE CARVINGS, BEAT BY BEAT.
+Written by SCOUT-W7, 12-23, for one level builder each. Role level, high. Branch and base: the lead fills in. Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8.
+NOT YET RULED: everything marked (?). Every x, second and try below is a plan, not a count. CHECKED means one of my models ran it, never a hand.
+
+READ: reference/RULES.md, your card, briefs-1222/COMMON.txt, LEVEL-COMMON.txt and HARDER.txt; then on t-w7-scout reference/design/v2/w7-carvings/README.md, whole: the carvings
+are built from it (ENG-W7FACE's line, t-eng-w7face, frozen before you start); then 7-3 and 7-6 in reference/design/v2/w7-old.md. The sketch of both: w7-carvings/court-and-halls.png.
+
+BOTH LEVELS
+ THE WORLD'S RULE: a stone with a face hears you; it just answers late. One breath, 2.0 s on Normal, 2.5 on Easy. In a carving the whole game is the breath; he steps out, and the temple does what he did.
+ THE THING THAT MUST NOT GO WRONG: the picture and the place are ONE thing. If a child cannot say "I did that in there, and it happened out here", the level has failed, however pretty.
+  So: he steps out, everything holds still, one breath, and then it happens in front of him, all of it in view, before he can move on. Nobody has to be told.
+ WHO IS THERE: Pokey and Flicker. Dot is gone; nobody says so and she has no line. Pokey teaches himself in under 10 words. All lines below are drafts for the lead.
+ HARD, Normal, tries lost child / grown-up: 7-3 5/2; 7-6 6/2 to 3. Easy 0 to 1. A chip is not a try; three chips are one (out of the wall, a heart). Never under 2:00.
+ A drop costs one heart and puts him back on the ledge he left; on Easy only the put-back. Every flag is on plain stone. The carving is always right after a flag, and he never has to do one twice.
+ PLAIN STONE NEVER MOVES, so what moves has a face, always. ROCKS CAN'T FLOAT: a chair stands on a floor, on the channel's bed, or comes out of a wall that holds it.
+
+=== 7-3 TEN CHAIRS. Morning, long shadows. The stone says STEP. ===
+A CHILD SAYS: "I put the crocodile in his chair, and then I climbed up him!"
+THE IDEA: the chairs come out in the order HE filled them. Inside he decides who sits first; outside that is his stair.
+THE WALL (new, and the heart of the level). Cut in blocks like the picture, five across, 50 px each, five high, 60 px each. First chair filled: the lowest row, in its own column. Second: the next row up. And so on.
+ A chair is a stone seat 64 px wide that slides out of its block, with the animal he put there carved on its back. Doorstep 100 px wide under the middle; a sill the same over the fifth. The seats are one-way
+ and drawn BEHIND him: he is 89 tall and the next seat is only 60 up, so his head is in front of it.
+ CHECKED (court_check.py, from physics.ts, closed form, not flown): all 120 orders can be climbed. One jump reaches 149 px between edges and two reach 264. The hop from one end of the wall to the other is 136: too near one jump's
+  limit to be fair, so it is a double jump. 48 of the 120 orders have one; the rest are 86 or less. Fly it before you trust it.
+ Left to right gives him a neat stair; nearest first gives a zigzag. In my model neither order costs more chips. A child who sees it the second time will plan it. That is the level's cleverness, and no line explains it.
+
+ beat  x           s       tries    what he does                                      (s = a quick hand; tries = lost, child / grown-up)
+ 1     0-700       10      0        The stone bird of 7-2 sets him down. A chair lies knocked over in the path. He pushes. Nothing. He walks on, and a breath later
+                                    it gets up behind him with a grunt (the laugh; today's wayside line "He sets it right" goes here). The next chair has a face: he
+                                    treads on it, the eyes open, one breath, and it goes down with him. Floor under.
+ 2     700-1500    10      0/0      Three chairs up a broken wall 240 high: all out, each goes in one breath after he treads on it. Floor under. A low road round by
+                                    a ramp, longer. The channel shows below.
+ 3     1500-2000   5       -        THE COURT. The wall of blocks, all shut, and a terrace 360 up that no jump reaches. To one side the eleventh chair: plain, no
+                                    face, a dent, dry leaves. Nobody mentions it. FLAG. The carving, at his height, beside the wall.
+ 4     inside      25-42   0.2/0    First carving: five animals across the feet. (README)
+ 5     2000-2200   7       0        FIRST CLIMB, SAFE. A breath. One after another, in his order, a quarter of a second apart, five chairs slide out and STAY. Up to
+                                    the terrace. The court's floor is under him.
+ 6     2200-3000   13      1/0.5    Along the channel, 340 deep: two gaps with one chair each, then one with two; stone posts between. Each goes one breath after he
+                                    treads. Two roads at the third: low by three posts near the water, or high by a chair and a double jump with petals over it.
+                                    Behind the wall the procession goes by, shins like tree trunks, dust at every step: picture only.
+ 7     3000-3200   7       1/0.3    SECOND CLIMB, REAL. The same five, his same order, over the channel now: all out, and each goes in a breath after he treads. At
+                                    the top FLAG.
+ 7b    off 3100    -       -        THE BRAVE WAY (?): from the fourth chair, not the sill, a double jump to a side ledge and three single chairs over the long
+                                    drop, to the best find on the level.
+ 8     3200-3600   4       -        Named rest, 4 s: a bench, the court below, all the way he came. Then the second carving, over the water.
+       inside      50-91   0.9/0.3  Four kind chairs, then the tenth, in the corner, which is hard on purpose. The eleventh is on the middle bank, always open.
+       3600                         FLAG where he steps out, one step from the doorstep.
+ 9     3600-3900   14      1.5-2/1  THE CRUX: THE LAST CLIMB. Ten chairs, two flights of five with a sill between: his first order, then his second. Only the first
+                                    two are out. EVERY CHAIR CALLS THE NEXT BUT ONE: he treads, his own chair goes in a breath later, and the one after next comes
+                                    out in that same breath. Its eyes open in its block the moment it is called, so he sees where. Hurry, and he stands waiting on a
+                                    chair that is leaving. Take his time on each, and the next is always there. The slow one wins. Under him the channel, 340 deep.
+ 10    3900-4500   8       0        The top. Easy ground. The eleventh chair is up here too (?), alone, plain. It is the only one that does not go. He may stand on
+                                    it as long as he likes. He gets down quietly. The great voice: STEP. It is carved over the exit, and lights.
+ IN ALL: about 2:35 for a quick hand, four and a half minutes for a child. 4.6 to 5.1 / 2.1 tries.
+
+ THE CRUX, CHECKED by the clock alone: a hand that waits for each chair falls 0.2 times in ten chairs (child), 0.1 (ordinary), 0 (sure), in 12 to 15 s. So the rhythm is fair. What costs him is finding it out, and the
+  hops themselves; those tries are my guess and yours to count. If a child loses more than 3 there, let the first three be out on Normal as well.
+ EASY: three chairs stand ready and each calls the next but two. It must be so: with a longer breath and two ready, my Easy hand fell MORE than my Normal one.
+ IT CAN'T BE SKIPPED: the chair two up is 120 higher and comes out just as his own goes in. The sill is 360 up. Test it.
+ SEEN UPRIGHT: the whole wall is 264 px wide, so all of it across, and about seven rows. Sideways he sees 540 px of height: his chair and the next three.
+ WORDS (?): p73chair, first chair: "It holds me. Then it sits down."  p73carve, at the first carving: "That's this court. That's me."  p73order, as the first climb slides out: "First one in, first one up."
+  p73call, on the crux's doorstep: "Each one wakes another. Don't hurry."  The eleventh chair: no line, ever.
+ KEEPS from today's 7-3: the knocked-over chair, the clue (The Eleventh Chair), the journal line (it still fits: he never sits), the snail ("Ten Chairs, and not one of them is for him": beside the bench at 8 (?)).
+ GOES: the sealed-door room (w7r-room-seal) and its six lines; it moves to 7-4 or 7-7 or goes, the lead's.
+
+=== 7-6 FALLING FLOORS. Afternoon, white dust. The stone says IS. ===
+A CHILD SAYS: "I dug the hole, and then the real floor fell in it!"
+THE IDEA: he digs his own level. THREE HALLS, EACH UNDER THE LAST, and the only way down is the one he dug. The level goes down 840, then 980, and the third time the door is up a rise.
+THE HALL (new). Nine bays, 320 px wide; the picture's squares, 140 px deep each. The carving hangs in bay A, and he steps out on its SILL, rock, which never goes. He holds still, one breath, and every square he hollowed falls out at once.
+ What he dug he can hold: floors, walls, corners, roofs. His own claw marks show where. Rules, and the check that every dig leaves a road (0 of 1,500 trapped): README and dig_check.py.
+ Run that check on HIS dig the moment he steps out. It has never said no. If it does, open the door's own column and tell the lead.
+ If the engine can pull the view back for the two seconds it falls, do it (?): it is the only time he sees the whole of it, and it is the reward.
+
+ beat  x           s       tries    what he does                                      (s = a quick hand; tries = lost, child / grown-up)
+ 1     0-900       10      0        Up 7-5's last ladder into a long, sound, empty hall. He hums. He leans on a pillar to rest; it has a face; a breath later it
+                                    leans back (the laugh). A cracked tile, a cellar only 70 deep under it: he treads, it shivers, one breath, and down he goes,
+                                    unhurt. Then three in a row, same cellar.
+ 2     900-1800    12      0.5/0    Cracked floor, real: five tiles, one gap of 150 between; the cellar is 300 deep now with a ramp back, a stroll. Two roads: along
+                                    the tiles, or up two ledges and over.
+ 3     1800        13-35   0.3/0    FLAG. First carving, 3 s yawns: one stone, two sleepers. He holds the stone up; it falls when he leaves.
+ 4     1800-4500   9       0.2/0    FIRST HALL. It falls. Down his own shaft and along his own tunnel to the low door at H6. Nothing else in it: he is learning that
+                                    it is his. Petals hang only where he dug.
+ 5     4500-5400   14      1/0.3    THE CLAW RUN, 340 over a real drop: a low roof with claw marks. Creep under it 200 px and drop off on stone; then a cracked tile
+                                    UNDER a clawed roof: the floor goes, the roof stays.
+ 6     5400        17-45   0.5/0.2  FLAG. Second carving, 2 s yawns: two sleepers across the way to the face, one stone for the two.
+ 7     5400-8000   9       0.5/0.2  SECOND HALL. His shaft is seven rows deep now, 980 px: a fall of more than three rows costs a heart. By hand, not by falling.
+                                    Low door at H7.
+ 8     8000-8900   14      1.5/0.7  EVERYTHING AT ONCE: three cracked tiles, a roof to catch when the third goes, a creep of 200, let go on to a tile that is
+                                    already shivering, jump. Over a real drop.
+ 9     8900-9200   5       -        Named rest, 5 s. A shaft of light, dust still falling. Pokey's wayside line about Flicker, "When I say Meeca's name, his light goes funny."
+                                    FLAG.
+ 10    inside      11-60   1/0.7    THE CRUX: the deep carving, 1 s yawns. Its top line is this hall, with what stands on it: petals on B C D E G, a heart on F. In
+                                    the far room somebody is coming in behind him, and the stone he drops for the door is the stone that drops on them. THE BRAVE
+                                    WAY is in it too: all five seeds, by greed, and the hall pays.
+ 11    9200-11700  13      1/0.5    THIRD HALL. It falls, and what stood on the hollow bays goes with it: his doing, he saw it on the top line. Down, along, UP the
+                                    rise to H2, hand over hand, 11 to 14 s. Then the door.
+ 12    after H2    8       0        In the biggest hole he made, a great face that was buried there. It opens its eyes to tell him about the floor. The voice: IS.
+                                    There is no floor left. The exit is beside its cheek.
+ IN ALL: 2:15 for a hand that already knows all three digs, four to five and a half minutes for a child. 6.5 / 2.6 tries.
+
+ NEVER UNDER 2:00 is close here: the digs shrink to 40 s once he knows them. If a quick bot comes under, make 5 and 8 longer. Never slow the digging.
+ THE LEVEL'S LAST THIRD is one long hard place: 8, a rest, 10, 11. The flag at 9 is one step from the wall. If he falls in 11 he is put back on the sill: the hall stays as he dug it, and he may go in and dig again.
+ STRAIGHT RUNS: from the sill to his first shaft is his choice, but the first carving leads him to D: 640 px.
+ A FALL IN THE HALLS: more than three rows (420 px) is a heart. A thin bay (earth with a hollow under it) cracks and goes a breath after he treads on it. It takes 1.1 s to cross. The danger is stopping.
+ THE SLEEPERS HE LEFT are not out there: a tunnel is 140 high and nobody could get past one. They have gone home. Each one he SETTLED leaves a petal flower by the low door (?), so doing it well still pays.
+ EASY: chips never cost a heart, yawns 1 s longer (?), a fall in the halls costs nothing, a floor under beats 5 and 8 where Normal has the drop.
+ WORDS (?): p76crack, the first tile: "Cracked tiles. Don't stand still."  p76stone, first time he holds one: "I hold it up. Then I go."  p76fall, as the first hall falls: "What I dig in there falls out here."
+  p76hold, first shaft: "If I dug it, I can hold it."  p76price, at the deep carving's top line: "Dig under a petal, lose the petal."
+ KEEPS: the clue (Falling Dust), the journal line ("The old floors fell in a step behind me": true at last), the wayside line (9), Dot's ribbon ("My ribbon fell too": in a niche beside the first low door, on rock, so no dig can lose it (?)).
+
+WHAT YOU NEED THAT IS NOT THERE (my sizes, from reading the code)
+ | piece | for | size |
+ | the carvings themselves, with the ORDER of the chairs and the squares he dug handed back | both | ENG-W7FACE, in work |
+ | a chair with a face: goes down or in one breath after he treads, whole again when he comes back | 7-3 beats 1, 2, 6, 7 | S-M on faceStone.ts |
+ | the wall: five by five blocks, chairs that slide out, in the order it is given; "calls the next but one" | 7-3 beats 5, 7, 9 | M |
+ | the hall that falls: nine bays from a list of squares, thin bays, things that stand on a bay, the road check | 7-6 beats 4, 7, 11 | M |
+ | holding a wall, corner or roof he dug, not a marked root. ENG-STEPFOOT's piece; without it one dig in four traps him | 7-6 | M |
+ | cracked tiles | 7-6 beats 1, 2, 5, 8 | HAVE (regrow.ts, the 'ruin' tiles) |
+ | ART: ten animals for the chair backs, blocks and seats, the giants' shins going by, the great buried face, the pillar that leans back | both | NEW, the lead's |
+ | BOTS: a hand for the carvings, and one that waits for a chair. Without them neither level can be counted | both | NEW |
+
+FIRST, 30 minutes: plan (a) as LEVEL-COMMON says, with your own drawn row and height line, and what you would do better. WAIT FOR THE LEAD'S GO.
+Build no level before its pieces are frozen. Grey blocks first: 7-3's beats 3 to 5 alone, and 7-6's 3 and 4 alone. If a child does not say the sentence after those two minutes, stop there and tell the lead.

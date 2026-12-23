@@ -1,12 +1,12 @@
 """7-6's DEEP CARVING, and the hall that is left when he steps out (SCOUT-W7, 12-23). A model, not game code.   python3 deep_check.py
-'s' = a seed, worth having; H3 is the lock: it stands under the hole beside the face, and only falls if he digs under it.
+'s' = a seed, worth having; A1 is the sill he steps out on, rock; H3 is the lock: it stands under the hole beside the face, and only falls if he digs under it.
 Each plan is a road a player might dig, played at the toy's speeds (first_dig.py). Then the hall outside: how long his best way to the door is,
 what it costs, and how many sleepers he left on it."""
 import heapq, sys
 from collections import deque
 import dig_check as D
 PICTURE = ['P========',
-           '......s##',
+           '#.....s##',
            '.sO...#=@',
            '......#O.',
            '.=B.s.#..',

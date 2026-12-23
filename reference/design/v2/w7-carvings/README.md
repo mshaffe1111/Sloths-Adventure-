@@ -112,16 +112,16 @@ Not measured: how much the polite one helps. My hand goes when it is clear and h
 ```
      A B C D E F G H I
  0   P . . . . . . . .     the hall's floor line: he walks along the top
- 1   # # # # # # # # #
- 2   # # # # # # # # #
- 3   # # # # O # # # #     the stone
- 4   # # # # # # # # #
- 5   # # # # # # # # #
- 6   # z z # # # z z @     two little rooms, a sleeper in each; @ a face, asleep
- 7   # # # # # # # # #
- 8   # # # # # # # # #
+ 1   # . . . . . . . .
+ 2   . . . . . . . . .
+ 3   . . . . O . . . .     the stone
+ 4   . . . . . . . . .
+ 5   . . . . . . . . .
+ 6   . z z . . . z z @     two little rooms, a sleeper in each; @ a face, asleep
+ 7   . . . . . . . . .
+ 8   . . . . . . . . .
 ```
-In the toy's own letters (`.` earth, `=` hollow, `B` beast, `P` the way in): row 0 `P========`, row 3 `....O....`, row 6 `.=B...B=.`, the rest `.........`. `@` is new.
+In the toy's own letters (`.` earth, `#` rock, `=` hollow, `B` beast, `P` the way in): row 0 `P========`, row 1 `#........`, row 3 `....O....`, row 6 `.=B...B=.`, the rest `.........`. `@` is new.
 - **What it teaches, with no words:** down D, and the left room opens; along the bottom, and the right one does; back, up under the stone, and out sideways. They follow. The stone comes down on both.
 - **He holds the stone up while he is under it (RULED by the lead, 12-23),** paws over his head, and it trembles. It comes down 0.5 s after he leaves. So the question is never "am I quick enough", it is "when do I let go".
 - A sleeper sleeps until its room is opened. Then it yawns, for **3 s in this first picture**, and comes. (The toy's beasts walk about from the start. These must not.)
@@ -142,7 +142,7 @@ With a yawn of 1 s a child is touched every time; with 2 s, unless he holds it l
 ```
      A B C D E F G H I
  0   P . . . . . . . .
- 1   . . . . . . . . .
+ 1   # . . . . . . . .     A1 is the sill
  2   . . . . . . . . .
  3   . . O . . . . . .     a stone for the one
  4   . . . . . O . . .     a stone for the two
@@ -178,7 +178,7 @@ All three settled: 34 squares, 17 s for a hand that knows the way.
 ```
      A B C D E F G H I
  0   P . . . . . . . .     the hall, with what stands on it: petals on B C D E G, a heart on F
- 1   . . . . . . s # #     # is rock: it can't be dug, and it never falls
+ 1   # . . . . . s # #     # is rock: it can't be dug, and it never falls
  2   . s O . . . # = @     @ the face, and the little hole beside it
  3   . . . . . . # O .     THE LOCK: the stone at H stands in the only way to that hole
  4   . = B . s . # . .
@@ -210,7 +210,10 @@ These take 8 to 16 s because the hand already knows the answer; a person has to 
 2. **THIN.** A floor square (row 1) of earth with a hollow right under it is thin. It shows a crack. One breath after he treads on it, it goes, and is air from then on.
 3. **HOLD.** What he dug, he can hold: he walks its floors, climbs its walls, creeps under its roofs, and goes round their corners. The claw marks are his own.
 4. **FALL.** He may let go anywhere, and lands on the next floor below. More than 3 rows (420 px; a fall in a climb may be 450 at most) costs a heart on Normal, nothing on Easy.
-5. **STONES** that fell go back to sleep in the earth and leave the hollow open. A sleeper he did not settle is out there, in the same tunnel.
+5. **STONES** that fell go back to sleep in the earth and leave the hollow open.
+6. **THE SILL.** The floor square under the carving itself, A1, is rock in all three pictures. That is where he steps out, so he can never step out into his own hole.
+
+**Taken back:** this page said a sleeper he did not settle walks the same tunnel out there. A tunnel is 140 px high and Pokey is 89: nobody could get past it, over or under. So the ones he left have gone home.
 
 **The check. A dig leaves a road when, from every place he can ever stand or land, he can still get to the door and back to the carving,** both before the thin floor goes and after all of it has gone.
 Run it on his dig the moment he steps out. If it ever says no, the wall is wrong, not the player.
@@ -230,20 +233,21 @@ a side it is given instead of a marked root. The model counts no jumps, so it is
 **What greed costs: I had it wrong, and the model caught it.** `w7-old.md` said a greedy digger gets a hard run and a neat one a stroll. He doesn't. He can hold whatever he dug, so his own
 tunnels are always a short cut, and more digging is no slower. The deep carving, dug neatly and then with more squares hollowed at random, 120 halls each:
 
-| Squares more than neat | To the door | Bays gone or thin, of the 7 that can go |
+| Squares more than neat | To the door | Bays gone or thin, of the 6 that can go |
 |---|---|---|
 | none | 11.5 s | 3.0 |
-| 8 | 11.0 s | 3.9 |
-| 16 | 11.0 s | 4.8 |
-| 24 | 11.7 s | 6.0 |
+| 8 | 11.0 s | 3.8 |
+| 16 | 11.0 s | 4.5 |
+| 24 | 11.8 s | 5.1 |
 
 **What does go up is the floor he loses. So the price is what stood on it (RULED: yes).** The top line of the picture is the hall, and it shows what stands on each bay: petals, a heart. A bay that is gone, or that goes under him, takes its things
 with it. Seeds in the wall or petals in the hall: he can see both, and he chooses. It is a fair price, it needs no words, and it is one line of data a bay.
 It is shown **before** he digs, so he sees what his greed costs and may still choose it. **It is never the way itself:** nothing he needs for the road ever stands on a bay.
-Moving the way out to the hall's far end does not help (22.0, 21.0, 20.6, 20.8 s); I tried it.
+Moving the way out to the hall's far end does not help (22.0, 20.9, 20.6, 21.1 s); I tried it.
 The hall is 11 to 14 s to the door, my sums at 285 px a second, 220 climbing and 130 creeping. A thin bay takes 1.1 s to cross and the breath is 2.0, so a child who keeps moving is never dropped. The danger is stopping, and the sleepers he left.
 
 ## Not known
 - Nothing here has been in a hand. The 24 px, the shadow's 0.5 s, the yawn and the bay's size are guesses to try.
 - In 7-6 the model's sleepers always take the shortest way. If the toy's choose between two equal ways differently, "back the way he came" may catch a little more or less.
 - The rule has not been tried in the engine. The check counts squares, not px, so 140 for 120 changes nothing in it (run again: the same 0 of 500).
+- **The levels round the carvings,** beat by beat: `../../../handoffs/briefs-1223/direct-73-76.txt`. The court's climb is checked by `court_check.py`.
