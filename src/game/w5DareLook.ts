@@ -89,9 +89,9 @@ function breathPuff(): HTMLCanvasElement | null {
   baked.set('breath', c);
   return c;
 }
-/** the plume's half-width at `v` of the way up (0 the spout, 1 its top), in widths of the lifting column: narrow at the spout, the whole column wide before half
- *  way, and a little past it at the top; swelling and drawing in as it goes, so its sides are never two straight lines */
-const plumeHalf = (v: number): number => { const e = Math.min(1, v / 0.44); return (0.06 + 0.39 * e * (1.6 - 0.6 * e) + 0.1 * Math.max(0, v - 0.44)) * (1 + 0.13 * Math.sin(v * 17) * e); };
+/** the plume's half-width at `v` of the way up (0 the spout, 1 its top), in widths of the lifting column: narrow at the spout and WIDENING ALL THE WAY, the column's
+ *  whole width by two thirds up and more at its top, swelling and drawing in as it goes: a side that runs straight up reads as a box (the lead, 12-22) */
+const plumeHalf = (v: number): number => (0.07 + 0.5 * v ** 0.72) * (1 + 0.12 * Math.sin(v * 15 + 0.6) * Math.min(1, v * 3));
 /** how thick it is there: full from just over the spout, thinning all through its upper half, nothing at the top */
 const plumeThick = (v: number): number => Math.min(1, 0.7 + v * 4) * Math.min(1, Math.max(0, (1 - v) / 0.5)) ** 0.7;
 /** the plume baked this wide (the column's width is `w` of it) and tall */
@@ -115,7 +115,7 @@ function steamBody(): HTMLCanvasElement | null {
   for (let k = 0; k < rows; k++) {
     const v = k / (rows - 1), half = plumeHalf(v) * PLUME.w, y = PLUME.ch - PLUME.foot - v * (PLUME.ch - PLUME.foot - PLUME.head);
     // (a row's billows: one each side, out and in by turns so the side swells and dips, and one in the core that wanders)
-    for (const [side, size, thick] of [[-1, 0.62, 0.2], [1, 0.62, 0.2], [0, 0.85, 0.2]] as const) {
+    for (const [side, size, thick] of [[-1, 0.7, 0.13], [1, 0.7, 0.13], [0, 0.95, 0.25]] as const) {
       const wob = Math.sin(k * 1.35 + side * 2.3), r = Math.max(11, half * size * (1 + 0.3 * wob));
       const x = PLUME.cw / 2 + side * Math.max(0, half - r * 0.55) * (0.95 + 0.16 * wob) + (side ? 0 : Math.sin(k * 0.9) * half * 0.3);
       g.globalAlpha = thick * plumeThick(v);
@@ -451,7 +451,7 @@ export function drawSteamPot(ctx: CanvasRenderingContext2D, s: Steam, st: SteamS
     const billow = steamBillow(), n = a.phase === 'thin' || a.phase === 'sink' ? 5 : 8;
     for (let i = 0; i < n; i++) {
       const v = (t * 0.32 + i / n) % 1, half = plumeHalf(v) * w, lane = (((i * 5) % 9) - 4) / 4;
-      const size = Math.max(26, half * 1.3) * (1 + 0.22 * Math.sin(i * 2.7));
+      const size = Math.max(26, half * 1.45) * (1 + 0.24 * Math.sin(i * 2.7));
       stamp(ctx, billow, s.x + lane * Math.max(0, half - size * 0.26) + Math.sin(t * 1.6 + i * 1.9) * 8 * v + sway * v, tip - (span + 10) * v, size, { mid: true, rot: Math.sin(i * 4.1 + t * 0.5) * 0.5, alpha: a.k * 0.6 * Math.min(1, 0.3 + v * 12) * plumeThick(v) });
     }
     // (RISING AIR: three curls climbing it at the very speed the lift carries him, from the spout to where the lift ends now, and no higher, up
