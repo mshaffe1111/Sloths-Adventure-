@@ -177,12 +177,13 @@ const last: MakeRoom = (a) => ({
 });
 /** Easy's ledge in the crux: its height over the room's door (px) */
 const MID = 232;
-/** 13 ITS ANSWER, THE CRUX (the lead, 12-23): the same tune mirrored, back over his own head; from its far bark the long leap he has learned, 204 px across, onto a
- *  petal that is there only in the light; and off it by two jumps to a door as high over it as in 4 and 7, before the light goes. He may stand on the far
- *  bark and watch the light as long as he likes (Easy: a firm ledge half way, so the leap is two hops, and he
- *  watches the light from right beside the petal, which is wide, the door low over it: a child's hand missed the leap 6 times in 10 there) */
+/** 13 ITS ANSWER, THE CRUX (the lead, 12-23): the same tune mirrored, back over his own head; from its far bark the one long leap he has learned, 204 px across and 90
+ *  up, onto a petal that is there only in the light, and off it to the door before it goes. He may stand on the far bark and watch the light as long as he
+ *  likes. The shared hand (tools/difficulty/hand.ts) misses it about 1 time in 3, the most of any room. Tried and put back: the petal level with the bark and the
+ *  door 140 to 166 over it, as in 4 and 7: from the second leaf he hopped straight up to it, and never leapt. (Easy: a firm ledge half way, so the leap is
+ *  two hops, and he watches the light from right beside the petal or goes on to the door without it) */
 const answered: MakeRoom = (a, s) => {
-  const e = easy(s), px = e ? 116 : 124, up = e ? 258 : 195, w = e ? 112 : 72, door = e ? 280 : 335;
+  const e = easy(s), px = e ? 116 : 124, up = e ? 258 : 290, w = e ? 112 : 72, door = e ? 280 : 350;
   return {
     name: '13 and the leap', rise: door, way: [[138, 50], [226, 100], [314, 150], [405, 200], ...(e ? [[224, MID] as const] : [[240, up + 60] as const]), [px, up]], top: door + 97, low: 2, door: 45, left: true,
     beat: {
