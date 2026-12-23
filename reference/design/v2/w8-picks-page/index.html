@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>World 8: pick your old games</title>
+<style>
+:root{color-scheme:light}*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#f0b48c;color:#2b1006;font:17px/1.42 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+.in{max-width:1180px;margin:0 auto;padding:20px max(14px,3vw) 24px}
+h1{margin:0;font-size:29px;line-height:1.12;text-wrap:balance}h2{margin:0;font-size:25px;font-weight:400;line-height:1.15}h3{margin:0;font-size:20px;line-height:1.2;text-wrap:balance}
+p{margin:8px 0 0;max-width:64ch}
+section{background:var(--b);color:var(--i)}.hr{margin-top:2px;font-weight:700}
+.gs{display:grid;gap:14px;margin-top:16px}
+article{background:#fffaf0;color:#2a1810;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;outline:4px solid transparent;cursor:pointer}
+article.on{outline-color:#ff5d3a}
+canvas{display:block;width:100%;aspect-ratio:640/400;background:#2c313b}
+.tx{padding:12px 14px 12px}.tx p{margin-top:5px}
+.yr{margin-top:0!important;font-size:15px;color:#6b4a35}.tag{display:inline-block;margin-bottom:6px;padding:2px 10px;border-radius:12px;background:#ffd08a;font-weight:700;font-size:15px}
+button{font:inherit;font-weight:700;min-height:48px;border-radius:24px;border:2px solid #2a1810;background:none;color:#2a1810;padding:0 20px;cursor:pointer}
+article button{margin:auto 14px 14px}.on button{background:#ff5d3a;border-color:#ff5d3a;color:#2a0b02}
+summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer;color:#6b4a35}summary::after{content:"+";margin-left:8px;font-size:20px}details[open]>summary::after{content:"\2013"}summary:focus-visible,button:focus-visible{outline:3px solid #1f6fb5;outline-offset:2px}
+#end{background:#51476a;color:#f6f0ff}#end button{border-color:#ffd98a;color:#ffd98a}ul{list-style:none;margin:12px 0 16px;padding:0}li{padding:7px 0;border-bottom:1px solid #e8f0ff33}
+@media(min-width:760px){.gs{grid-template-columns:repeat(2,minmax(0,1fr))}.star{grid-column:1/-1;display:grid;grid-template-columns:1.1fr 1fr;grid-template-rows:1fr auto}.star canvas{grid-row:1/3;align-self:center}}
+</style></head><body>
+<div class="in"><h1>World 8: pick your old games</h1><p>The Twilight Treetops, one long night. He is so tired. Take both thumbs off the phone, and he falls asleep. Wherever he sleeps, somebody is awake for him.</p><p>Every level is built around an old game, 1978 to 1990. The card with the moving picture is my first choice. Tap one in each level, then copy your picks at the bottom.</p></div>
+<main id="lv"></main>
+<div id="end"><div class="in"><h2>Your picks</h2><ul id="pl"></ul><button id="copy" type="button">Copy my picks</button> <span id="ok" role="status"></span><p>8-10, the Monarch, has no old game to pick: you shut his eyes to see her, and open them to go to her.</p><p>Quick sketches, not the game’s art. Only 8-4 is built. What I say about the old games comes from web searches and from memory.</p></div></div>
+<script>{
+// the little films: what w7-ideas-page and w8-picks-page draw with (SCOUT-W7, 12-23). World 640 by 400, y DOWN, Pokey 84 tall. way() is a walk with hops in it.
+const E='#343943',ST='#8f99a9',WATER='#4fae8c';let x,T0=0;
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),u=(t,a,b)=>cl((t-a)/(b-a)),ez=v=>v*v*(3-2*v),mix=(a,b,v)=>a+(b-a)*v;
+const el=(a,b,r,s,f,o)=>{x.fillStyle=f;x.beginPath();x.ellipse(a,b,Math.abs(r),Math.abs(s),0,0,7);x.fill();if(o){x.strokeStyle=o;x.lineWidth=2;x.stroke()}};
+const rr=(a,b,w,h,r,f,o)=>{x.fillStyle=f;x.beginPath();x.roundRect(a,b,w,h,r);x.fill();if(o){x.strokeStyle=o;x.lineWidth=2.4;x.stroke()}};
+const ln=(p,w,f)=>{x.strokeStyle=f;x.lineWidth=w;x.lineCap=x.lineJoin='round';x.beginPath();p.forEach((v,i)=>i?x.lineTo(v[0],v[1]):x.moveTo(v[0],v[1]));x.stroke()};
+const al=(a,f)=>{x.save();x.globalAlpha*=cl(a);f();x.restore()};
+// a way: [t0,t1,x0,y0,x1,y1,height of the hop or 0]. Between two of them he stands
+function way(t,W){let r={x:W[0][2],y:W[0][3],f:1,go:0,air:0};for(const[a,b,p,q,c,d,h]of W){if(t<a)break;const v=u(t,a,b);r={x:mix(p,c,v),y:mix(q,d,v)-(h?4*h*v*(1-v):0),f:c<p?-1:c>p?1:r.f,go:v<1&&!h,air:v<1&&!!h}}return r}
+function pokey(p,o={}){const f=o.f||p.f,br='#b3763f',dk='#8a5a34',w=p.air?6:p.go||o.trot?Math.sin(T0*13)*7:0;x.save();x.translate(p.x,p.y);
+  ln([[-7,-18],[-8+w,-3]],10,dk);ln([[7,-18],[8-w,-3]],10,dk);el(0,-33,18,23,br);el(f*3,-31,11,15,'#ecd2a4');ln(o.knock?[[f*4,-42],[f*26,-44]]:[[-f*2,-44],[f*15,-26-w*.5]],10,dk);
+  el(0,-64,20,18,br);el(f*3,-62,14,12,'#f3e2bf');for(const s of[-6,6]){el(f*3+s,-63,5.5,4,'#6d4526');el(f*4+s,-63,2.2,2.6,'#120b06')}el(f*4,-57,3,2.2,'#120b06');al(.3,()=>el(-f*20,-72,11,11,'#ffe08a'));el(-f*20,-72,4,4,'#fff1b8');x.restore()}
+// a sentry: hat 0..1 lifted, shut: asleep, dust: how deep it lies on his feet
+function sentry(a,b,o={}){const st=o.shut?'#838b97':'#a0a8b5',ed='#3a3f49',w=o.go?Math.sin(T0*9)*7:0,h=(o.hat||0)*20,f=o.f||1;x.save();x.translate(a,b);
+  ln([[-7,-16],[-7+w,-4]],10,ed);ln([[7,-16],[7-w,-4]],10,ed);ln([[-7,-16],[-7+w,-4]],7,st);ln([[7,-16],[7-w,-4]],7,st);rr(-16,-58,32,44,7,st,ed);rr(-14,-84,28,27,7,st,ed);
+  if(o.shut)for(const q of[-6,6])ln([[q-3,-70],[q+3,-70]],2.6,'#23262d');else for(const q of[-5,6])el(f*3+q,-71,2.8,3.4,'#23262d');if(o.arms)for(const s of[0,8])ln([[f*12,-48+s],[f*36,-54+s]],7,ed);
+  if(h>2)ln([[f*14,-50],[f*22,-70],[f*13,-88-h*.6]],6,ed);rr(-17,-90-h,34,7,3,'#6d7582',ed);rr(-11,-106-h,22,17,4,'#6d7582',ed);
+  if(o.dust){x.fillStyle='#d8cdb4';x.beginPath();x.moveTo(-26,2);x.quadraticCurveTo(-12,-14*o.dust,0,-12*o.dust);x.quadraticCurveTo(14,-15*o.dust,26,2);x.fill()}x.restore()}
+// a stone with a face: open 0..1
+function face(a,b,w,h,open,o={}){rr(a-w/2,b,w,h,8,o.col||ST,E);x.fillStyle='#b4bcc8';x.fillRect(a-w/2+8,b,w-16,4);const s=w*.17,y=b+h*.52;for(const d of[-1,1]){if(open<.15)ln([[a+d*s-6,y],[a+d*s,y+3],[a+d*s+6,y]],2.6,E);else{el(a+d*s,y,6.5,6.5*open,'#fff6dc',E);el(a+d*s,y,2.4,2.8*open,E)}}}
+const plain=(a,b,w,h=22)=>{rr(a,b,w,h,3,'#5b6373');x.fillStyle='#a3abba';x.fillRect(a,b,w,5)};
+// a great round head seen from the side or the front. look -1..1, bite 0..1
+function head(a,b,r,rot,o={}){x.save();x.translate(a,b);x.rotate(rot);el(0,0,r,r,ST,E);const l=(o.look||0)*r*.22;if(o.ears)for(const d of[-1,1])rr(d*r*.98-r*.13,-r*.3,r*.26,r*.5,8,'#7d8696',E);
+  for(const d of[-1,1]){el(l+d*r*.34,-r*.2,r*.16,r*.16*(o.shut?.25:1),'#fff6dc',E);el(l*1.4+d*r*.34,-r*.2,r*.06,r*.07*(o.shut?.3:1),E);ln([[l+d*r*.18,-r*.46],[l+d*r*.52,-r*.43]],r*.09,E)}rr(l-r*.1,-r*.16,r*.2,r*.34,6,'#7d8696',E);
+  const m=o.bite||0;rr(l-r*.34,r*.36-m*4,r*.68,r*(.1+m*.36),5,'#2b2f38',E);if(m>.2)for(let i=0;i<4;i++)rr(l-r*.3+i*r*.155,r*.37-m*4,r*.12,r*.1,2,'#e9e4d6');x.restore()}
+const breath=(t,t0,a,b,r=20)=>{const v=u(t,t0,t0+2);if(t<t0||v>=1)return;x.lineWidth=5;x.strokeStyle='rgba(255,217,138,.3)';x.beginPath();x.arc(a,b,r,0,7);x.stroke();x.strokeStyle='#ffd98a';x.beginPath();x.arc(a,b,r,-1.57,-1.57+6.283*(1-v));x.stroke()};
+const arrow=(a,b,c,d,f='#ff8a5c')=>{const g=Math.atan2(d-b,c-a);ln([[a,b],[c,d]],6,f);ln([[c-13*Math.cos(g-.6),d-13*Math.sin(g-.6)],[c,d],[c-13*Math.cos(g+.6),d-13*Math.sin(g+.6)]],6,f)};
+const petal=(a,b)=>{for(let i=0;i<5;i++)el(a+Math.cos(i*1.257)*7,b+Math.sin(i*1.257)*7,5.4,5.4,'#ff9ec4');el(a,b,4,4,'#ffe9a0')};
+const wall=(c='#2c313b',d='#303641')=>{x.fillStyle=c;x.fillRect(0,0,640,400);x.fillStyle=d;for(let i=0;i<5;i++)for(let k=0;k<8;k++)if((i+k)%2)x.fillRect(k*84-(i%2?42:0),i*82,82,80)};
+const fall=(a,w,y0,y1,s=1)=>{if(y1<=y0)return;x.fillStyle=WATER;x.fillRect(a,y0,w,y1-y0);x.save();x.beginPath();x.rect(a,y0,w,y1-y0);x.clip();for(let i=0;i<5;i++)for(let k=-1;k<5;k++)ln([[a+10+i*(w-20)/4,k*110+(T0*260*s+i*37)%110],[a+10+i*(w-20)/4,k*110+(T0*260*s+i*37)%110+46]],4,'#8fd6b8');x.restore()};
+const splash=(t,t0,a,b)=>{const v=t-t0;if(v<0||v>.7)return;for(let i=0;i<8;i++){const g=(i-3.5)*34;el(a+g*v,b-150*v*(1-Math.abs(i-3.5)/6)+320*v*v,5,5,'#8fd6b8')}};
+const wind=(t,a,w,v)=>al(v,()=>{for(let i=0;i<7;i++){const y=30+i*54,s=(t*300+i*83)%(w+80)-40;x.save();x.beginPath();x.rect(a,0,w,400);x.clip();ln([[a+s,y],[a+s+34,y-5],[a+s+56,y]],4,'#dfe8f2');x.restore()}});
+
+
+// World 8, pick your old games (SCOUT-W7, 12-23, asked for by the lead). GAMES is the text, SCENE the eight films of the first choices. Second choices: Matt's own lists first.
+const Y='#ffd34d',B='#6b4a30',LEAF='#6fa14a';
+const night=(a='#232a4d',b='#2a3259')=>{x.fillStyle=a;x.fillRect(0,0,640,400);x.fillStyle=b;for(const[c,d,r]of[[90,60,90],[300,30,120],[560,90,130],[430,330,110],[140,300,100]])el(c,d,r,r*.7,b);for(let i=0;i<14;i++)el((i*137)%640,(i*71)%220,1.8,1.8,'#cfd8ff')};
+const bough=(a,b,w,h=22)=>{rr(a,b,w,h,11,B,'#3a2a1c');x.fillStyle='#8a6645';x.fillRect(a+9,b+2,w-18,5)};
+const fly=(a,b,r=5)=>{al(.3,()=>el(a,b,r*2.6,r*2.6,Y));el(a,b,r,r,'#fff3b0')};
+const zz=(t,a,b)=>{for(let i=0;i<3;i++){const v=(t*.45+i/3)%1;al(1-v,()=>{x.fillStyle='#dfe6ff';x.font=`700 ${14+v*14}px system-ui,sans-serif`;x.fillText('z',a+v*24,b-v*44)})}};
+// asleep: the eyes shut
+const sleeper=(p,o={})=>{pokey(p,o);const f=o.f||p.f;for(const s of[-6,6]){el(p.x+f*3+s,p.y-63,6,4.6,'#8a5f3c');ln([[p.x+f*4+s-4,p.y-62],[p.x+f*4+s,p.y-60],[p.x+f*4+s+4,p.y-62]],2.2,'#120b06')}};
+const leaf=(a,b,w=46)=>{x.fillStyle=LEAF;x.strokeStyle='#3d5f26';x.lineWidth=2.4;x.beginPath();x.moveTo(a-w,b);x.quadraticCurveTo(a,b-44,a+w,b);x.quadraticCurveTo(a,b-14,a-w,b);x.fill();x.stroke()};
+const dot=(a,b,o={})=>{x.save();x.translate(a,b);el(0,0,15,12,'#4fb06a','#2c6b3d');ln([[-13,2],[-26,8]],4,'#2c6b3d');ln([[-13,-1],[-27,0]],4,'#3a8a51');el(10,-9,9,8,'#4fb06a','#2c6b3d');ln([[18,-9],[34,-6]],3,'#33302a');if(o.shut)ln([[8,-10],[14,-10]],2,'#120b06');else el(12,-11,2,2.2,'#120b06');x.restore()};
+const bloom=(a,b)=>{al(.35,()=>el(a,b,34,34,'#c9a8ff'));for(let i=0;i<6;i++)el(a+Math.cos(i*1.047)*12,b+Math.sin(i*1.047)*12,9,9,'#e7dbff');el(a,b,7,7,Y)};
+// the two thumbs, low in the corners: down (1) or off the glass (0)
+const thumbs=(l,r)=>{for(const[a,v]of[[44,l],[596,r]]){x.lineWidth=4;x.strokeStyle='#ffffffaa';x.beginPath();x.arc(a,362,20,0,7);x.stroke();if(v)al(.85,()=>el(a,362,16,16,'#ffd98a'))}};
+const moth=(a,b,open)=>{for(const d of[-1,1]){x.fillStyle='#b9a7d8';x.strokeStyle='#54476e';x.lineWidth=3;x.beginPath();x.moveTo(a,b);x.lineTo(a+d*70*open,b-34*open-6);x.lineTo(a+d*62*open+d*8,b+26);x.closePath();x.fill();x.stroke();if(open>.5)el(a+d*42*open,b-4,8,7,'#54476e')}el(a,b+4,13,24,'#8d78b5','#54476e');for(const d of[-1,1])if(open>.5)el(a+d*5,b-8,3,3,'#120b06');else ln([[a+d*3,b-10],[a+d*9,b-7]],3,'#120b06')};
+const SCENE={
+ s1:{T:7,still:3.15,draw(t){night('#7a4a5c','#8a566a');bough(-20,290,240);bough(300,290,125);bough(505,290,160);bloom(66,262);
+   const p=way(t,[[-1,0,92,290,92,290,0],[1.7,3.0,92,290,206,290,0],[3.0,3.5,206,290,318,290,62],[3.5,4.6,318,290,412,290,0],[4.6,5.1,412,290,524,290,62],[5.1,6.2,524,290,610,290,0]]);
+   if(t<1.1)pokey(p);else sleeper(p);if(t>1.2)zz(t,p.x+18,p.y-92);const tap=t>2.85&&t<3.15||t>4.45&&t<4.75;thumbs(t<.5,t<.5||tap)}},
+ s2:{T:7.6,still:3.0,draw(t){const L=[[2,7],[5,7],[5,4],[9,4],[9,6],[14,6]],c=40,q=(v)=>{for(let i=1;i<L.length;i++){const[a,b]=L[i-1],[d,e]=L[i],n=Math.abs(d-a)+Math.abs(e-b);if(v<=n)return[mix(a,d,v/n)*c,mix(b,e,v/n)*c,i];v-=n}return[14*c,6*c,5]},all=19,dream=1-u(t,3.9,4.4),g=cl((t-.3)/3.5)*all;
+   if(dream>0){x.fillStyle='#0d1230';x.fillRect(0,0,640,400);for(let i=0;i<17;i++)for(let k=0;k<11;k++)el(i*c,k*c,1.4,1.4,'#39427a')}
+   if(dream<1)al(1-dream,()=>{night();bough(-30,280,112);bough(560,240,120)});
+   for(let v=0;v<=g;v+=.5){const[a,b]=q(v);fly(a,b,dream>.5?5:6)}if(dream>.5){for(const v of[4,8,12,16,19])if(v>g){const[a,b]=q(v);fly(a,b+Math.sin(T0*4+v)*3,7)}const[a,b]=q(g);x.save();x.translate(a,b+18);x.scale(.5,.5);sleeper({x:0,y:0,f:1,air:0});x.restore()}
+   else{const v=cl((t-4.7)/2.4)*all,[a,b]=q(v);pokey({x:a-0,y:b,f:1,go:v<all})}}},
+ s3:{T:7.8,still:3.0,draw(t){night();const w=6.283/2.6,A=.6*Math.sin(w*t),C=-A,E1=[190+260*Math.sin(A),-30+300*Math.cos(A)],E2=[470+260*Math.sin(C),-30+300*Math.cos(C)];
+   ln([[190,-30],E1],8,'#4d7a3a');ln([[470,-30],E2],8,'#4d7a3a');bough(-30,0,700,14);const sw=.65+2.6,on=t<sw?E1:E2;pokey({x:on[0],y:on[1]+58,f:1,air:1});ln([[on[0]-6,on[1]+16],[on[0],on[1]-14]],9,'#8a5a34');
+   dot(66,86);fly(590,92,8);const say=(a,b,s,c)=>{rr(a-26,b-24,52,42,14,'#fffaf0',c);x.fillStyle='#2a1810';x.font='700 28px system-ui,sans-serif';x.textAlign='center';x.fillText(s,a,b+8);x.textAlign='left'};
+   const k=(t0,a,b,c,o)=>{for(let i=0;i<3;i++)if(t>t0+i*.62&&t<t0+i*.62+.55)say(a,b,o[i],c)};k(.9,112,48,'#2c6b3d',['1','2','3']);k(1.75,544,54,'#c9a227',['1','2','3']);if(t>3.3&&t<4.4)al(1-u(t,3.9,4.4),()=>ln([[572,120],[584,134],[610,102]],8,'#8fe08a'))}},
+ s5:{T:6,still:2.2,draw(t){night();bough(-20,240,170);bough(505,240,170);bough(270,330,120,16);const hit=t>1.75,o=1-ez(u(t,1.75,2.05)),y=mix(238+Math.sin(T0*3)*5*o,300,ez(u(t,1.75,2.3)));moth(330,y,.12+.88*o);
+   let p;if(t<.4)p={x:110,y:240,f:1};else if(t<1.25){const v=u(t,.4,1.25);p={x:mix(110,330,v),y:mix(240,130,v)-150*v*(1-v),f:1,air:1}}else if(t<1.75){const v=u(t,1.25,1.75);p={x:330,y:mix(130,216,v),f:1,air:1}}else if(t<3.2)p={x:330,y:y-24,f:1};else p=way(t,[[3.2,3.85,330,276,540,240,120]]);
+   if(t>.7&&t<1.55)leaf(p.x,p.y-88,44);pokey(p);if(t>2.4&&t<3.4)for(const d of[-1,0,1])ln([[395+0*d,300+d*13],[412,300+d*18]],5,'#dfe6ff')}},
+ s6:{T:7,still:3.0,draw(t){night('#5f7fb0','#6b8bbc');el(520,70,40,40,'#fdf6d8');bough(150,340,360);const puff=[.9,1.8,2.7];let y=-60,v=70,X=250;for(let s=0;s<Math.min(t,6);s+=1/60){v+=230/60;for(const q of puff)if(s>=q&&s<q+1/60)v=-60;y+=v/60;if(y>340){y=340;break}X+=22/60}
+   const used=puff.filter(q=>t>q).length;for(let i=0;i<3;i++)el(30+i*26,34,9,9,i<3-used?LEAF:'#ffffff33');
+   rr(420,276,54,66,24,'#8a6f58','#3a2a1c');for(const d of[-1,1]){x.fillStyle='#8a6f58';x.beginPath();x.moveTo(447+d*12,280);x.lineTo(447+d*24,262);x.lineTo(447+d*26,286);x.fill();ln([[447+d*11-6,302],[447+d*11,306],[447+d*11+6,302]],3,'#2a1810')}zz(t,470,262);
+   for(const q of puff)if(t>q&&t<q+.35)for(const d of[-1,0,1])ln([[X+d*20,y+8],[X+d*26,y+22]],5,'#ffffff');if(y<340)leaf(X,y-90,48);pokey({x:X,y,f:1,air:y<340});thumbs(0,puff.some(q=>t>q&&t<q+.3))}},
+ s7:{T:9.6,still:4.0,draw(t){x.fillStyle='#0d1230';x.fillRect(0,0,640,400);for(let i=0;i<16;i++)for(let k=0;k<9;k++)el(20+i*40,20+k*46,1.4,1.4,'#39427a');
+   const M=(a,b)=>{rr(a-5,b,10,18,4,'#f0e2c8',E);x.fillStyle='#e2785a';x.strokeStyle=E;x.lineWidth=2.4;x.beginPath();x.moveTo(a-22,b+4);x.quadraticCurveTo(a,b-34,a+22,b+4);x.closePath();x.fill();x.stroke()},push=ez(u(t,1.9,3.0)),mx=mix(380,480,push);
+   M(400,70);M(96,150);M(mx,232);M(560,300);const L=[[40,70],[366,70],[366,150],[130,150],[130,232],[446,232],[446,318]],S=L.slice(1).map((p,i)=>Math.abs(p[0]-L[i][0])+Math.abs(p[1]-L[i][1])),at=v=>{v=Math.max(0,v);for(let i=0;i<S.length;i++){if(v<=S[i])return[mix(L[i][0],L[i+1][0],v/S[i]),mix(L[i][1],L[i+1][1],v/S[i])];v-=S[i]}return L[6]};
+   x.fillStyle=LEAF;x.strokeStyle='#3d5f26';x.lineWidth=3;x.beginPath();x.moveTo(374,336);x.quadraticCurveTo(446,280,518,336);x.quadraticCurveTo(446,372,374,336);x.fill();x.stroke();
+   const d=t*165;for(let i=6;i>=0;i--){const[a,b]=at(d-i*24);fly(a,b,i?8:10)}const[h,k]=at(d);if(d<1290)for(const s of[-3,3])el(h+s,k-2,1.8,2.2,'#120b06');else zz(t,470,300);
+   x.save();const pp=way(t,[[.6,1.8,220,246,330,246,0],[1.9,3.0,336,246,436,246,0],[3.3,4.2,436,246,300,330,0]]);x.translate(pp.x,pp.y+10);x.scale(.62,.62);sleeper({...pp,x:0,y:0});x.restore()}},
+ s8:{T:7.2,still:1.75,draw(t){night('#1d2342','#242b50');rr(470,-20,190,440,20,'#4a3626','#2e2117');bough(110,196,400);bough(-30,360,700,30);el(540,160,40,44,'#1a120c','#2e2117');
+   const flip=t>1.6,hx=t<1.6?mix(440,290,t/1.6):t<3.9?290:mix(290,532,ez(u(t,3.9,5.3))),in_=t>5.3;const bump=t>1.6&&t<1.85?Math.sin(u(t,1.6,1.85)*3.14)*12:0;if(bump)bough(250,196-bump,90);
+   if(!in_){x.save();x.translate(hx,196-bump*1.5-(flip?ez(u(t,1.6,1.75))*(1-u(t,1.75,2))*30:0));if(flip)x.scale(1,-1),x.translate(0,34);rr(-44,-36,80,26,13,'#5a4233','#2e2117');el(-46,-32,15,13,'#5a4233','#2e2117');el(-50,-34,2.6,flip?1:3,Y);for(const l of[-30,-14,12,26])ln([[l,-14],[l+(flip?Math.sin(T0*12+l)*4:Math.sin(T0*9+l)*5),0]],7,'#46332a');ln([[36,-26],[66,-38]],8,'#5a4233');x.restore()}
+   else{ln([[522,160],[528,164],[534,160]],3,Y);ln([[546,160],[552,164],[558,160]],3,Y);zz(t,560,130)}
+   const p=way(t,[[-1,0,290,360,290,360,0],[1.38,1.8,290,360,290,360,78],[2.0,2.6,290,360,130,360,0],[2.65,3.2,130,360,150,196,130],[3.3,3.9,150,196,236,196,0],[3.9,5.2,236,196,452,196,0]]);pokey(p,{knock:t>3.9&&t<5.2})}},
+ s9:{T:7.4,still:3.2,draw(t){night('#5b626d','#666e7a');bough(-20,330,700,26);bough(250,150,150,80);bloom(500,296);const p=way(t,[[.3,6.9,50,330,610,330,0]]),low=p.x>222&&p.x<428?1:0,k=1-.3*(u(p.x,196,236)*(1-u(p.x,414,450)));const near=p.x>430&&p.x<570;
+   x.save();x.translate(p.x,330);x.scale(1,k);x.translate(-p.x,-330);if(near&&Math.sin(T0*3)>.3)sleeper(p);else pokey(p);dot(p.x+2,330-94,{shut:1});x.restore();zz(t,p.x+30,330-104*k);thumbs(near?1:0,1)}}
+};
+const GAMES=[
+ {id:'8-1',name:'As the Light Goes',hour:'Last light',bg:'#d98a66',ink:'#2b1006',film:'s1',m:'He is too tired to go on, and he goes on. He falls asleep sitting up, gets up, and walks off the end of the branch.',g:[
+  ['Moon Patrol','1982','It never stops rolling. All you do is jump the holes in time.','Take both thumbs off, and he sleepwalks, slowly, the way he was facing. A thumb can only hop him.','Let go. Then tap.','He won’t stop. You must have seen the whole way before you let go.'],
+  ['Super Mario Bros. 3','1988, on your list','In the airship levels the picture moves on by itself, and you keep up.','The last light slides along the branches, and he has to stay inside it.','Run and hop, without hurrying past it.','The branch you need is always just coming into the light.','He is awake in this one, so the sleeping would start in 8-2.'],
+  ['Paperboy','1985','You ride down the street and throw a paper into every mailbox as you go by.','He sleepwalks Dot’s round for her. Flick a letter into each hollow as he passes.','Tap to hop, flick to post.','Two things at once, and he never waits.']]},
+ {id:'8-2',name:'Night Blooms',hour:'First stars',bg:'#6d5590',ink:'#fff4ff',film:'s2',m:'The flowers open. Whoever lies down beside one dreams.',g:[
+  ['Nibbler, the snake game','1982','Everything you eat makes you longer. Don’t bump your own tail.','A dream, seen from above. The tail is fireflies, and when he wakes up it’s the bridge he stands on.','One thumb, four ways.','The last shape you make has to reach across.'],
+  ['Little Nemo: The Dream Master','1990','A boy’s dream. Feed an animal sweets, and you can ride it or be it.','In the dream he gives a sleeping animal a sip of the flower, and borrows it: the frog hops high, the mole digs.','Hop, dig or fly, whoever he is.','Which animal to be, for a way that needs two.'],
+  ['Clu Clu Land','1984','You move by grabbing a post and swinging around it, to find the hidden gold.','He swings from flower to flower, and every one he passes lights up, until the hidden picture shows.','Hold to grab, let go to fly off.','When to let go. A moment late, and he goes the other way.']]},
+ {id:'8-3',name:'Long Swings',hour:'Night',bg:'#3a3a78',ink:'#eef0ff',film:'s3',m:'Three friends and a long way across. Dot counts for him. So does Flicker. They don’t agree.',g:[
+  ['Jungle Hunt','1982, on your list','Let go of this vine just when the next one comes.','Dot counts early, Flicker counts right, but quietly. Later it’s the other way round.','Hold on, let go.','Whom to believe.','Today’s 8-3 is vines too. The new half is the counting.'],
+  ['Circus Atari','1980','One jumps on the seesaw, and the other one flies up and pops balloons.','A long springy branch and a small night monkey. He lands, up goes the monkey. The monkey lands, up goes he.','Steer in the air, land on the end.','Where you come down decides how high your friend goes.'],
+  ['Mega Man','1987, on your list','Blocks that come and go. You learn when, and you jump before you see the next one.','The vines show only while the moon is out. A cloud comes, and you swing into the dark.','Look, count, let go.','You have to remember where the next one was.']]},
+ {id:'8-4',name:'Lantern Run',hour:'Deep blue',bg:'#1f2d63',ink:'#e8efff',done:'Adventure Island, your own pick. It is built: run from flower to flower before the light in the jar runs down. I would only add one sleep in the middle, and the jar fills while he does. Nothing to pick here.'},
+ {id:'8-5',name:'Next Branch',hour:'Moon high',bg:'#34578f',ink:'#f0f6ff',film:'s5',m:'The gaps are full of moths as big as he is, and they are in a hurry.',g:[
+  ['Joust','1982','Two riders meet in the air. Whoever is higher wins.','Come down on a moth from above. It folds up, very offended, and is something to stand on.','Tap for a puff of the leaf, then let go.','Be above them, and still reach the branch.'],
+  ['Metroid','1986, on your list','Freeze an enemy, and stand on it to get up higher.','Hum to a moth, and it falls asleep in the air. For a little while it is a step.','Hold to hum, then hop.','Which one to put to sleep, and where it is just then.'],
+  ['Super Mario World','1990, on your list','With the cape you dive, pull up, and sail higher than before.','Fold the leaf and he dives. Open it, and he swoops up over the next moth.','Let go to dive, press to swoop.','Dive late, and you go high. Dive too late, and you’re in the moth.','World 4 is the leaf’s world. It must feel new.']]},
+ {id:'8-6',name:'Glide by Moonlight',hour:'Moonlight',bg:'#9db5d6',ink:'#0d1d33',film:'s6',m:'Everybody is asleep but them. The quiet level.',g:[
+  ['Lunar Lander','1979','Only a little fuel. Come down softly.','Three puffs of the leaf, and land beside the sleepers without waking them.','Tap to puff, that’s all.','Which branch to miss on purpose.'],
+  ['Choplifter','1982','Fly out, land beside the people, not on them, and bring them home.','Three small ones have fallen out of the nest. Land next to them, softly, and carry them back up.','Puff, land, wait till they climb on.','The more he carries, the faster he falls.'],
+  ['Pilotwings','1990','Fall through the rings, open the parachute, land in the middle.','Rings of moonlight between the leaves, all the way down to one soft bed.','Lean in the air, then open the leaf.','The best ring is never on the way.','Only just old enough: it came out in Japan in 1990.']]},
+ {id:'8-7',name:'The Tallest Tree',hour:'The darkest hour',bg:'#12172b',ink:'#e8efff',film:'s7',m:'Somebody made of light is coming down the tree he is climbing, and she can’t sleep.',g:[
+  ['Centipede','1981','She goes along, bumps a mushroom, drops a row and turns back.','A dream, seen from above. Push the mushrooms, and steer her down to her leaf. Each one you move is a step on the real tree.','One thumb, four ways.','You will have to climb whatever you leave behind.'],
+  ['Super Mario Bros.','1985, on your list','Hit the right block, and a vine grows up into the clouds.','He plants a night seed and falls asleep beside it. It grows as long as he sleeps.','Take both thumbs off. Put one down when it’s high enough.','Too short, and you can’t reach. Too long, and it has grown past the branch.'],
+  ['Rainbow Islands','1987','You make your own rainbows, and climb on them.','He throws an arc of fireflies and walks up it. They only stay a little while.','Tap to throw, then climb.','Where to put the next one, while this one fades.']]},
+ {id:'8-8',name:'Night Hunters',hour:'Before dawn',bg:'#2d3557',ink:'#eef1ff',film:'s8',m:'One big tree, one screen. They come out of the hollows, and they should be in bed.',g:[
+  ['Mario Bros. on the 7800','1983 in the arcade, your favorite','Bump the floor under them, and they fall on their backs.','Bump the branch, then tuck them into a hollow before they get up. The one big bang is a hollow log.','Hop under them, then run and push.','Every hollow you fill is one less way out, for them and for you.'],
+  ['Mappy','1983','A house full of cats. You bounce from floor to floor, and open doors in their faces.','He bounces up and down on big leaves, and swings a hollow’s door just as one walks by. In he goes.','Bounce, get off at the right floor, tap the door.','Wait for two at one door, or take the one you have.'],
+  ['Super Mario Bros. 2','1988','Pick up the key, and a mask on the wall wakes up and chases you.','He carries a sleeping cub home. As long as he has it, its mother is after him.','Walk into it to pick up, flick down to put down.','He can put the cub down to get away. Then he has to go back for it.']]},
+ {id:'8-9',name:'Monarch’s Wood',hour:'Gray',bg:'#a3a8ae',ink:'#16191f',film:'s9',m:'Dot has not slept for three days. Now she does, on his head.',g:[
+  ['Ghosts ’n Goblins','1985, on your list','One hit and your armor is gone. Two and you start again.','Dot is the armor. One bump and she’s awake, and talking. Stand still, and she sleeps again. Beside a night bloom, keep one thumb down, or he nods off too.','Everything he knows, gently.','All that you could do fast before.'],
+  ['Haunted House, on the Atari','1982','A dark house. All you see of yourself is your eyes, and a match lights a little circle.','A black wood, and two eyes. One firefly at a time lights a small circle, then flies off.','Walk, and tap to light one.','Look now, or save the light.'],
+  ['Metal Gear','1987','Watch the guards’ rounds, and go by behind them.','The wood is full of moths on watch, each with a lit patch in front of it.','Wait, walk, wait.','Two rounds that cross just where you need to be.','We already have a quiet level or two.']]}];
+const $=i=>document.getElementById(i),KEY='w8picks',esc=s=>s.replace(/&/g,'&amp;');let on={};try{on=JSON.parse(localStorage.getItem(KEY)||'{}')}catch{}
+const LV=GAMES.filter(l=>!l.done),k=(l,i)=>l.id+'_'+i;
+const more=g=>`<p><b>Your thumbs:</b> ${g[4]}</p><p><b>Hard:</b> ${g[5]}</p>${g[6]?`<p><b>My worry:</b> ${g[6]}</p>`:''}`;
+$('lv').innerHTML=GAMES.map(l=>`<section style="--b:${l.bg};--i:${l.ink}"><div class="in"><h2><b>${l.id}</b> ${l.name}</h2><p class="hr">${l.hour}</p>${l.done?`<p>${l.done}</p>`:`<p>${l.m}</p><div class="gs">${l.g.map((g,i)=>`<article data-k="${k(l,i)}" class="${i?'':'star'}">${i?'':`<canvas id="${l.film}" role="img" aria-label="Moving sketch: ${esc(g[3])}"></canvas>`}<div class="tx">${i?'':'<span class="tag">My first choice</span>'}<h3>${esc(g[0])}</h3><p class="yr">${g[1]}</p><p><b>Back then:</b> ${esc(g[2])}</p><p><b>In ours:</b> ${esc(g[3])}</p>${i?`<details><summary>Your thumbs, and what is hard</summary>${more(g)}</details>`:more(g)}</div><button type="button" aria-pressed="false">Pick this one</button></article>`).join('')}</div>`}</div></section>`).join('');
+const picked=l=>l.g.filter((g,i)=>on[k(l,i)]).map(g=>g[0]).join(', ');
+function show(){for(const a of document.querySelectorAll('article')){const y=!!on[a.dataset.k];a.classList.toggle('on',y);const b=a.querySelector('button');b.textContent=y?'Picked':'Pick this one';b.setAttribute('aria-pressed',y)}$('pl').innerHTML=LV.map(l=>`<li><b>${l.id}</b> ${picked(l)||'not picked yet'}</li>`).join('')}
+$('lv').addEventListener('click',e=>{const a=e.target.closest('article');if(!a||e.target.closest('details'))return;const q=a.dataset.k,l=q.split('_')[0],was=on[q];for(const z in on)if(z.startsWith(l+'_'))delete on[z];if(!was)on[q]=1;try{localStorage.setItem(KEY,JSON.stringify(on))}catch{}show()});
+$('copy').onclick=async()=>{const s='World 8 picks:\n'+LV.map(l=>`${l.id}: ${picked(l)||'not picked'}`).join('\n');let ok=1;try{await navigator.clipboard.writeText(s)}catch{const a=document.createElement('textarea');a.value=s;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}$('ok').textContent=ok?'Copied. Paste it in our chat.':'Could not copy. Tell me the names instead.'};
+show();
+const calm=matchMedia('(prefers-reduced-motion:reduce)'),seen=new Set(),io=new IntersectionObserver(l=>{for(const e of l)e.isIntersecting?seen.add(e.target.id):seen.delete(e.target.id)},{rootMargin:'40px'});
+function paint(id,t){const c=$(id),w=c.clientWidth,h=c.clientHeight,d=Math.min(2,devicePixelRatio||1);if(c.width!==Math.round(w*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}x=c.getContext('2d');x.setTransform(c.width/640,0,0,c.height/400,0,0);x.save();x.beginPath();x.rect(0,0,640,400);x.clip();T0=t;SCENE[id].draw(t);x.restore()}
+for(const id in SCENE)io.observe($(id));
+function loop(m){for(const id of seen)paint(id,calm.matches?SCENE[id].still:(m/1000)%SCENE[id].T);requestAnimationFrame(loop)}requestAnimationFrame(loop);
+
+}</script></body></html>
