@@ -16,10 +16,12 @@ export const CRACK_TOY = '7-86';
 /** beat 8: a step is 112 up, so two at once (224) are over what he gets up on either setting (194, Easy 214): at 92 a quick thumb on Easy took them two at a time and
  *  was at the gate 2.2 s before it shut. A plain hop is 98: each ledge is a double jump. The floor, the ledges' step up, the face, the tile over it, the way along and its gate */
 export const EIGHT = {
-  floor: 1560, spawn: 90, flag: 160, step: 112, w: 128,
+  floor: 1780, spawn: 90, flag: 160, step: 112, w: 128,
   face: 610, tile: { x0: 545, x1: 675, up: 336 },
   /** the seven ledges' left ends, from the floor up: up the left side, the third one's right end by the tile */
-  ledges: [330, 190, 417, 250, 110, 250, 390],
+  ledges: [336, 190, 417, 336, 110, 336, 390],
+  /** the gate's line goes up here, between the ledges, in view all the way: he sees its light go out as he climbs */
+  line: 327,
   /** the way along at the seventh's height, and its gate */
   way: { x0: 390, x1: 1250 }, gate: 1018, tall: 200, exit: 1160,
 } as const;
@@ -43,8 +45,8 @@ export function crackToyLayout(_s: Setting): DirectLayout {
   const E = EIGHT, N = NINE, F = E.floor, up = (k: number) => F - E.step * k, top = up(7), foot = F + 58, Y = (u: number) => top - u;
   const faces8: FaceRow[] = [{
     x: E.face, floor: F, rise: E.tall - 26, id: '8', answer: { x: E.gate, floor: top, gate: E.tall },
-    // (along under the floor, up the wall under the gate's road, and up to its foot)
-    groove: [{ x: E.face + 60, y: foot }, { x: E.gate, y: foot }, { x: E.gate, y: top + 4 }],
+    // (back under the floor, up beside the ledges, along under the gate's road, and up to its foot)
+    groove: [{ x: E.face - 60, y: foot }, { x: E.line, y: foot }, { x: E.line, y: top + 44 }, { x: E.gate, y: top + 44 }, { x: E.gate, y: top + 4 }],
   }];
   const cracks8: CrackRow[] = [{ x0: E.tile.x0, x1: E.tile.x1, y: F - E.tile.up, lands: F, home: { x: E.flag, y: F } }];
   const face = (g: typeof N.A | typeof N.B, id: string, at: number, groove: Array<[number, number]>): FaceRow => ({
@@ -54,11 +56,11 @@ export function crackToyLayout(_s: Setting): DirectLayout {
   const tile = ([x0, x1, u]: readonly [number, number, number], ledge?: 'left' | 'right'): CrackRow => ({ x0: NX(x0), x1: NX(x1), y: Y(u), lands: top, home, ...(ledge ? { ledge } : {}) });
   const slab = (x0: number, x1: number, u: number, thin = 24): Floor => plain(NX(x0), NX(x1), Y(u), thin), U = N.under;
   return {
-    width: NX(U.wall + 60), height: F + 160, spawn: { x: E.spawn, floor: F }, exit: { x: NX(N.exit), floor: Y(N.high) }, gray: true,
+    width: NX(U.wall + 200), height: F + 160, spawn: { x: E.spawn, floor: F }, exit: { x: NX(N.exit), floor: Y(N.high) }, gray: true,
     beats: [{
       name: '8 the gate nobody reaches', x0: 0, x1: 1380,
       floors: [
-        { x0: 0, x1: NX(U.wall + 60), y: F, style: 'moss_stone' },
+        { x0: 0, x1: NX(U.wall + 200), y: F, style: 'moss_stone' },
         ...E.ledges.slice(0, 6).map((x, k) => plain(x, x + E.w, up(k + 1))),
         plain(E.way.x0, NX(0), top),
         // (over the gate, plain stone to the roof: no way over it)
