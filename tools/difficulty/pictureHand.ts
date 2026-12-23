@@ -14,9 +14,10 @@ import { WALL, type PicturePiece } from '../../src/game/pieces/picturePiece.ts';
 import type { DugHallPiece } from '../../src/game/pieces/dugHallPiece.ts';
 import { DigGame } from '../../src/game/pictures/dig.ts';
 import { CrossGame } from '../../src/game/pictures/cross.ts';
-import { dugCols, dugOver, leftOf, nodeKey, topOf } from '../../src/game/dugHall.ts';
+import { DUG, dugCols, dugOver, leftOf, nodeKey, topOf, type DugNode } from '../../src/game/dugHall.ts';
 import type { Way } from '../../src/game/pictures/picture.ts';
-import { roadTo, thumbFor, whereNow } from '../inspect/dugPlay.ts';
+import { thumbFor, whereNow } from '../inspect/dugPlay.ts';
+import { wayTo, type Step } from '../../src/game/dugFinds.ts';
 import { digHand, type Kind } from './digHand.ts';
 import { crossHand, NEAREST } from './crossHand.ts';
 import type { Who } from './hand.ts';
@@ -69,26 +70,39 @@ export function pictureHand(r: RealPlay, who: Who, seed: number, ways: HandWays 
   return { pad, plays, halls: out };
 }
 
-/** the hall that fell, walked from wherever he is in it to its way out: a pad a frame, null when he stands there. Lost (he fell, a crust went under him), he looks where he is and goes on from there */
-export function hallHand(r: RealPlay, H: DugHallPiece): () => Pad | null {
+/** the hall that fell, walked from wherever he is in it to its way out, or to `goal` (then he leaps from wall to wall as well): a pad a frame, null when he stands there. Lost (he fell, a crust went under him), he looks where he is and goes on from there */
+export function hallHand(r: RealPlay, H: DugHallPiece, goal?: (q: DugNode) => boolean): () => Pad | null {
   const h = H.hall;
-  let road: ReturnType<typeof roadTo> = null, i = 0, t = 0, still = 0;
+  let road: Step[] | null = null, first = '', i = 0, t = 0, still = 0, flies: Pad | null = null;
   return () => {
     const row = h.falls!.door.r, at = whereNow(h, r);
-    if (r.p.x > leftOf(h, dugCols(h)) - 10 && Math.abs(r.p.y - topOf(h, row + 1)) < 6 && r.p.grounded) return null;
-    if (!at) { t++; return {}; }
+    if (goal && at && goal(at)) return null;
+    if (!goal && r.p.x > leftOf(h, dugCols(h)) - 10 && Math.abs(r.p.y - topOf(h, row + 1)) < 6 && r.p.grounded) return null;
+    // (in a leap his thumb stays up and over till he has the wall across)
+    if (!at) { t++; return flies && !r.p.grounded ? flies : {}; }
+    if (t > 3) flies = null;
     while (road && i < road.length && nodeKey(road[i].to) === nodeKey(at)) { i++; t = 0; }
-    const from = road && i ? road[i - 1].to : null;
-    if (!road || i >= road.length || t > 240 || (from && t > 20 && nodeKey(at) !== nodeKey(from))) {
-      road = roadTo(h, at, (q) => q.c === dugCols(h) && q.r === row); i = 0; t = 0;
+    if (!road || i >= road.length || t > 240 || (t > 20 && nodeKey(at) !== (i ? nodeKey(road[i - 1].to) : first))) {
+      road = goal ? wayTo(h, at, goal) : wayTo(h, at, (q) => q.c === dugCols(h) && q.r === row, false); i = 0; t = 0; first = nodeKey(at);
       if (!road) { if (++still > 300) throw new Error(`no road out of the hall at ${h.x0} from ${nodeKey(at)}:\n${h.rows.join('\n')}`); return {}; }
       if (!road.length) return { right: true };
     }
     still = 0; t++;
     const s = road[i];
-    if (!s.drop) return thumbFor(h, r, at, s.to, t);
-    return at.s === 'C' ? { down: t % 6 < 3 } : at.s === 'F' ? {} : // (a press and no more: held, it is up the wall)
-      { ...(t % 12 === 1 ? { press: true } : {}), ...(at.s === 'R' ? { left: true } : { right: true }) };
+    // (round a wall's foot and under it: down held to the end drops him there, so for the last of it he steers toward the rock)
+    if (s.how === 'along' && s.to.s === 'C' && (at.s === 'L' || at.s === 'R') && s.to.r > at.r) {
+      const hold = (r.e as unknown as { dugHold: { hy: number } | null }).dugHold;
+      if (hold && topOf(h, at.r + 1) - hold.hy < DUG.foot - 6) return at.s === 'R' ? { right: true } : { left: true };
+    }
+    if (s.how === 'along') return thumbFor(h, r, at, s.to, t);
+    // (letting go: of a roof by a fresh thumb down; of a wall by climbing down it to its foot and past that)
+    if (s.how === 'drop') return at.s === 'C' ? { down: t % 6 < 3 } : at.s === 'F' ? {} : { down: true };
+    // (a leap: a press; held while he is on the wall still, it would be up it)
+    if (at.s === 'F') return {};
+    const over: Pad = at.s === 'R' ? { left: true } : { right: true };
+    if (t % 14 !== 1) return over;
+    flies = { jump: true, ...over };
+    return { press: true, ...over };
   };
 }
 

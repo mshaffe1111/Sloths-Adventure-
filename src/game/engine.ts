@@ -4337,6 +4337,7 @@ export class GameEngine {
       if (this.w5?.shut(c)) continue;
       // (a petal riding a log under a bank is hidden with it: never picked up through the bank)
       if (c.rides && this.riderHidden(c)) continue;
+      if (c.hidden && c.type === 'flower') continue; // (still in the rock of a hall that stands: dugFinds.ts)
 
       if (c.type === 'cage') {
         // Cage is freed when punched (handled in executePunchHitbox)
@@ -11016,6 +11017,8 @@ export class GameEngine {
       if (!this.onScreen(item.x, item.y, 260)) return;
       // (a thing in a search fern: the fern draws it, fernArt.ts)
       if (item.searchFern) return;
+      // (a petal still in the rock of a hall that has not fallen: dugFinds.ts, ENG-W7DIG)
+      if (item.hidden && item.type === 'flower') return;
       // (a petal riding a log under a bank is hidden with it, never drawn over the bank's art)
       if (item.rides && this.riderHidden(item)) return;
       if (this.w5?.shut(item)) return;

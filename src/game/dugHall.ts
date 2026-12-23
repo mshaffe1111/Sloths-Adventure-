@@ -36,7 +36,7 @@ export const DUG = {
 } as const;
 
 /** a dig laid as a hall: `x0` its left side, `y` its floor (the top of row 1), rows of '.' dug and '#' rock. Row 0 is the hall's own air, all of it open */
-export interface DugHall { x0: number; y: number; rows: readonly string[]; falls?: DugFalls; /** a hall that falls: the stage's blocks it may use, by id (laid with it) */ blocks?: readonly number[]; /** the row whose way out is open through its right side (DugFalls.door), once it has fallen */ out?: number; /** what fell and lies there (rock, as `rows` says; it only looks its part) */ rubble?: readonly Dug[] }
+export interface DugHall { x0: number; y: number; rows: readonly string[]; falls?: DugFalls; /** a hall that falls: the stage's blocks it may use, by id (laid with it) */ blocks?: readonly number[]; /** the petals that lie in its rock, by id (DugFalls.finds) */ finds?: readonly number[]; /** the row whose way out is open through its right side (DugFalls.door), once it has fallen */ out?: number; /** what fell and lies there (rock, as `rows` says; it only looks its part) */ rubble?: readonly Dug[] }
 /** a hall that still stands, `cols` across and `deep` rows under its air */
 export const wholeHall = (cols: number, deep: number): string[] => ['.'.repeat(cols), ...Array.from({ length: deep }, () => '#'.repeat(cols))];
 /**
@@ -47,7 +47,7 @@ export const wholeHall = (cols: number, deep: number): string[] => ['.'.repeat(c
  * way opens from it through whatever is left of the hall to its right, and out at that height
  */
 export interface Dug { readonly x: number; readonly y: number }
-export interface DugFalls { squares?: readonly Dug[]; rock?: readonly Dug[]; door: { c: number; r: number }; stands?: ReadonlyArray<DugStand | null>; /** a floor between two of his own tunnels is thin as the hall's floor is: he can ride it down */ cracks?: boolean }
+export interface DugFalls { squares?: readonly Dug[]; rock?: readonly Dug[]; door: { c: number; r: number }; stands?: ReadonlyArray<DugStand | null>; /** so many petals lie in the rock: when it has fallen they are on his crusts and in his rooms (dugFinds.ts, ENG-W7DIG) */ finds?: number; /** a floor between two of his own tunnels is thin as the hall's floor is: he can ride it down */ cracks?: boolean }
 export type DugStand = 'petal' | 'heart';
 /** the column of the sill he steps out on */
 export const SILL = 0;
@@ -180,6 +180,7 @@ export function dugFaults(h: DugHall): string[] {
     if (h.rows.slice(1).some((q) => q.includes('.'))) out.push('the dug hall: one that falls stands whole till it does (wholeHall)');
     if (f.door.r < 1 || f.door.r >= h.rows.length || f.door.c < 0 || f.door.c >= n) out.push(`the dug hall: no square at the door's ${f.door.c}, ${f.door.r}`);
     if (f.stands && f.stands.length !== n) out.push(`the dug hall: ${f.stands.length} things for ${n} bays (null for none)`);
+    if ((f.finds ?? 0) < 0 || (f.finds ?? 0) > 6) out.push(`the dug hall: ${f.finds} petals in its rock: six at most`);
     if (f.stands?.[SILL]) out.push('the dug hall: nothing stands on the sill, he steps out there');
     if (!out.length && f.squares) { const g = fallen(h); if (g.opened) out.push(`the dug hall: its first dig leaves no road: ${g.why}`); }
   }
