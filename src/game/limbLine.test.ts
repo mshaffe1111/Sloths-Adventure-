@@ -37,3 +37,28 @@ test('5-7: every floor over the ground that holds is a limb on both settings, a 
     assert.ok(all < 80e6, `${s}: ${(all / 1e6).toFixed(1)} MB if all were held at once`);
   }
 });
+
+test('a limb floor is DRAWN wherever it is laid: with the great tree or with no backdrop at all (5-6\'s fallen trunk was stood on and never drawn); every direct level, both settings', async () => {
+  await import('./headlessDom.ts');
+  const { BACKDROP_PIECE } = await import('./pieces/backdropPiece.ts'), { DIRECT_LEVELS } = await import('./direct/registry.ts'), { layDirect } = await import('./direct/lay.ts');
+  const { generateAllLevels } = await import('./worldsData.ts');
+  type Stage = Parameters<typeof BACKDROP_PIECE.start>[0];
+  /** the limb floors nothing draws wood under */
+  const bare = (st: Stage): number[] => {
+    const piece = BACKDROP_PIECE.start(st, {} as never) as { limbs: { at(x: number, y: number): boolean } | null } | null, out: number[] = [];
+    for (const p of st.platforms) if (p.art === 'limb') for (let x = p.x + 4; x < p.x + p.width; x += 20) if (!piece?.limbs?.at(x, p.y + 6)) { out.push(p.id); break; }
+    return out;
+  };
+  const alone = { platforms: [floor(300, 200, 100)], limbs: [{ ...good, sink: false }] } as unknown as Stage;
+  assert.deepEqual(bare(alone), [], 'no backdrop, no tree');
+  assert.deepEqual(bare({ ...alone, limbs: [] } as Stage), [1], 'planted: the floor laid, its limb left out');
+  assert.equal(BACKDROP_PIECE.start({ platforms: [] } as unknown as Stage, {} as never), null, 'neither: nothing to draw');
+  let seen = 0;
+  for (const l of generateAllLevels()) for (const o of DIRECT_LEVELS[l.id]?.layouts ?? []) for (const s of ['normal', 'easy'] as const) {
+    if (!o[s].beats.some((b) => b.limbs?.length || b.floors?.some((f) => (f as { limb?: boolean }).limb))) continue;
+    const st = layDirect({ ...l, unlocked: true }, o[s], s) as Stage;
+    seen += st.platforms.filter((p) => p.art === 'limb').length;
+    assert.deepEqual(bare(st), [], `${l.id} ${s}`);
+  }
+  assert.ok(seen > 20, `${seen} limb floors looked at`);
+});

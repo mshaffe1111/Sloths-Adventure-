@@ -265,6 +265,32 @@ With ENG-W5D; the test is not to be loosened.
 - On d314d640e: tsc; greatTree, lightHold, levelHolds, w5LightOnce, w5Rude 59 of 59; drawcheck of 5-9 and 5-49: 5-9 sideways still 36.75, 5-49 12.7 (it swings with the particles in the air).
 - NOT RUN on J6.1: the lock, the toys, the rest of drawcheck, the bots on the levels, the page, World 5's other tests, the whole suite.
 
+## J8: `2aefee46341bb50ef3b40d19e34e78059fab1ea7`, and the day's work on it (12-23)
+**What is in it, on J7.1:** release 0.10.20's candidate, ENG-W5D's b89e3d260, DIRECT-57's eb2dc1b1f. After it on the same branch: live main ba83039a1, ENG-W5D's dc61d885f, and the four jobs below.
+
+**What each clash settled**
+- w5LightLook.ts: the wash is the release's, the sky is ENG-LIGHT's soft stamp; both draw.
+- an unlit flag's gold rim is the release's; DIRECT-59's own warm light under it went, one rim and not two.
+
+**The four jobs**
+1. heroMidRead 5 and 7: each on the list with one line on why its read is right (the lead's yes).
+2. The time model knows rooms (stageTime.ts TIME.roomSec 2.9): 5-9 is 129 s typical, 105 fast. The 2.9 is one level's number until a second level has rooms.
+3. realPlay 8 knows a gate: a wall that the way through opens is no wall that shuts him in; two planted faults still fail.
+4. The pieces no level lays, code and tests together: `a99f7d30b29ca7de56c6ea9523196f172c429527`, one commit by itself. The list: OLD-PIECES.md section 6.
+
+**The suite on 2aefee463** (stopped at 917 of 1,099 files, when the head it judged was no longer the one to judge): red only heroMidRead (cured, job 1), w5ReachPieces 8 (below) and the old pieces' cases (gone, job 4).
+**w5ReachPieces 8, open:** its planted fault bites on no level today, so the test cannot prove itself. ENG-W5D's; the lead: find the place where the rule still decides, never a softer assertion.
+
+### Joined on the way to J9 (each with its lock against the join before it: 3,264 builds, all 102 stages, 16 layouts, both settings)
+| tip | what came in | lock |
+|---|---|---|
+| a99f7d30b | the pieces no level lays, out | nothing moved |
+| 0aaf516d3 | Dot's thirteen lines out; ENG-W5D 33b6c0d81 (floorsee's shut floors, a limb with no backdrop, a narrow top holds him: 5-2's settee) | nothing moved |
+| 2ea22faa8 | ENG-BOTS2's old-leap line (the 200 recorded runs: as recorded); DIRECT-57's 5-7 dfc130951; verdicts asks 6-7 | only 5-7 |
+| c0f8c3eef | ENG-BOTS2's view of Dot's flights | nothing moved |
+| 6fbfa2140 | DIRECT-58's 5-8 5e2931f05 (clash in w5Play drawDrift: the moon's posts in, the old petals and spiders stay out) | only 5-8 |
+| 59bb735ce | DIRECT-58's 4-9 petals 84b487c76 | only 4-9, its petals |
+
 ## J7.1: `1e98c9f6942d09bb6448e080625ad0e476ec8283`
 **What is in it, on J7:** 5-5 0ea1d80d5, 5-6 507304ec2, 5-7 3f1e67360, 5-8 8b650b261, 5-9 8eefa1f70; ENG-W5D's df3418c8e (no card over a live danger) and 46afd8456 (the door's words); ENG-LIGHT's
 36a81ecbe; REL-51's c3918fa2f with e3d276853 (the change of light, one strip at a time); ENG-LAIRDRAW's f6bf2c2d0; and this lane's medals, 2-8's flags, the 25 test files and the cures below.

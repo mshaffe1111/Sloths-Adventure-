@@ -120,7 +120,7 @@ test('with EVERY crumbling bough gone at once, every floor that holds still has 
   assert.ok(gone.size >= 20, `only ${gone.size} crumble`);
   // (the singing leaves are a way too, one way: the engine's own groups)
   const web = (new RealPlay('5-7', 1).e as unknown as { w5: { web: { groups: Parameters<typeof treePlan>[3] } } }).w5.web.groups;
-  assert.equal(web!.length, 2, 'the two groups of leaves');
+  assert.equal(web!.length, 3, 'the three groups of leaves');
   for (const seed of [1, 2, 3]) {
     const plan = treePlan(st, seed, gone, web);
     assert.ok(plan, 'no way up the tree');
