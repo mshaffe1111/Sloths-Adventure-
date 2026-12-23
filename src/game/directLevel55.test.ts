@@ -263,7 +263,8 @@ test("the game's own checks on both settings; 55 to 90 petals (the lead, 12-22: 
 test("each full leap's three petals lie on the leap itself: both jumps and the whole leaf, flown in the engine, pick them up (the old ones hung 170 px under him)", () => {
   played('normal', () => {
     const ends = new RealPlay('5-5', 1).platforms, petals = all('normal', 'petals').map((q) => q.x), out = L('normal').beats.find((b) => b.name.startsWith('8a'))!.x0;
-    const leaps = ends.filter((q) => { const r = q.x + q.width; return r < out && petals.some((x) => Math.abs(x - r - 135) < 2) && petals.some((x) => x - r > 420 && x - r < 465) && petals.some((x) => x - r > 510 && x - r < 556); }).sort((p, q) => p.x - q.x);
+    // (where the first petal hangs 135 past a lip, and the second and third 91 px apart, down the leaf's slant)
+    const leaps = ends.filter((q) => { const r = q.x + q.width; return r < out && petals.some((x) => Math.abs(x - r - 135) < 2) && petals.some((x) => x - r > 280 && x - r < 465 && petals.some((z) => Math.abs(z - x - 91) < 2)); }).sort((p, q) => p.x - q.x);
     assert.equal(leaps.length, 6, leaps.map((q) => q.x + q.width).join(' '));
     for (const from of leaps) {
       const sim = new RealPlay('5-5', 1), lip = from.x + from.width;
@@ -276,8 +277,8 @@ test("each full leap's three petals lie on the leap itself: both jumps and the w
         down = jump;
         if (t >= 0) t += 1 / 30;
       }
-      const left = sim.collectibles.filter((c) => c.type !== 'exit_totem' && c.x > lip && c.x < lip + 565 && !c.collected && Math.abs(c.y - from.y) < 150);
-      assert.ok(sim.p.grounded && sim.p.x > lip + 560, `the leap off ${lip} lands (x ${Math.round(sim.p.x)}, y ${Math.round(sim.p.y)})`);
+      const left = sim.collectibles.filter((c) => c.type !== 'exit_totem' && c.x > lip && c.x < Math.min(lip + 565, sim.p.x) && !c.collected && Math.abs(c.y - from.y) < 150);
+      assert.ok(sim.p.grounded && sim.p.x > lip + 430, `the leap off ${lip} lands (x ${Math.round(sim.p.x)}, y ${Math.round(sim.p.y)})`);
       assert.deepEqual(left.map((c) => `${Math.round(c.x)}@${Math.round(c.y)}`), [], `the leap off ${lip} (y ${from.y})`);
     }
   });

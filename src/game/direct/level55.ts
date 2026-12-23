@@ -45,7 +45,7 @@ export const TEMPO_55: TempoSpec = { beats: 4, bar: 2.85, easyStretch: 3.3 / 2.8
  *  tree's foot to its last leap is never a long way back; they are out of step, and that is the ask) */
 const REST = 2.2, CRUX = 1;
 /** the last leap of the level (px): off the breaking bough at the last dare */
-const LAST = 605;
+const LAST = 550;
 /** a petal floats this far over its floor (lay.ts PETAL_UP) */
 const PETAL = 34;
 
@@ -63,7 +63,8 @@ const ride = (x: number, top: number): Row[] => [petal(x, top + 190, 0), petal(x
 /** the line of a full leap of `len` from lip `x`: one petal over the hop and two down the leaf's long slant to the far wood, all on the flight
  *  itself as the engine flies it. (The second used to hang in the middle, 170 px under him: whoever steered for it fell short. None can hang in the
  *  middle at the true height: the level check's petal reach knows one jump and the leaf, not two, levelCheck.ts:1608) */
-const leapLine = (x: number, floor: number, len: number): Row[] => [petal(x + 135, floor, 125), petal(x + len - 146, floor, 42), petal(x + len - 55, floor, 14 + (605 - len) * 0.45)];
+const onArc = (x: number, drop: number) => Math.min(178 - (x - 180) * 0.455, 186 - drop);
+const leapLine = (x: number, floor: number, len: number, drop = 146): Row[] => [petal(x + 135, floor, 125), petal(x + len - 146, floor, onArc(len - 146, drop)), petal(x + len - 55, floor, onArc(len - 55, drop))];
 /** a hop's petals: up, over, down */
 const hop = (x: number, floor: number, half = 85): Row[] => [petal(x - half, floor, 60), petal(x, floor, 104), petal(x + half, floor, 60)];
 /** petals on the leaf's own arc from a lip onto a landing, at these shares of the way */
@@ -75,11 +76,11 @@ const glide = (x: number, y: number, mid: number, ty: number, shares: readonly n
 /** the heights (y of a top; y grows down) */
 export const Y = {
   start: 2700, first: 2650, basin: 2640, high: 2320, second: 2450, low: 2250, lip: 2146, perch: 2292, soft: 2176, third: 2366, bank: 2044, lamps: 2010,
-  swing: 2156, stair: 1600, look: 1320, foot: 1500, wilted: 1120, islet: 1012, mid: 908, top: 1312, last: 1196, height: 3300,
+  swing: 2060, stair: 1600, look: 1320, foot: 1500, wilted: 1120, islet: 1012, mid: 908, top: 924, last: 808, height: 3300,
 } as const;
 /** where each piece stands */
 export const X = {
-  spawn: 160, gold: [650, 4350, 9335, 19183], wilted: [16103, 17570],
+  spawn: 160, gold: [650, 4350, 9335, 18868], wilted: [16103, 17570],
   steady: 2150, basinPot: 3850, breath: 4840, real: 5840, third: 10170, one: 16563, two: 17243,
   nook: [4530, 4700], keepsake: 4610,
   lianas: [11485, 13223],
@@ -198,7 +199,7 @@ export function build55(s: Setting): DirectLayout {
 
   // 5e THE FULL LEAP again, off the lamps, with less time after it: the bough he lands on crumbles, solid wood right behind it. On Easy it holds
   beat('5e the full leap', 12235, 13035, {
-    floors: [{ ...bough(12815 - more(200), 12925, Y.swing), ...(easy ? {} : { crumble: true as const }) }, bough(12925, 13035, Y.swing)], flags: [at(12983, Y.swing)], petals: [...leapLine(12235, Y.lamps, 580)],
+    floors: [{ ...bough(12775 - more(200), 12925, Y.swing), ...(easy ? {} : { crumble: true as const }) }, bough(12925, 13035, Y.swing)], flags: [at(12983, Y.swing)], petals: [...leapLine(12235, Y.lamps, 540, 50)],
   });
 
   // 5f TWO LIANAS over the valley, and the climb they fly him into: its wall stands right after, so whoever leaves the second one high comes
@@ -238,7 +239,7 @@ export function build55(s: Setting): DirectLayout {
   // 7d TWO FULL LEAPS IN A ROW, and what he lands on between them is breaking: both jumps and the whole leaf, then again at once. Each is well
   //   inside the longest he can make (the lead, 12-22: at least 5%; the hard part is doing it twice). Easy: shorter, and the bough holds.
   //   Solid wood and the flag where the second one ends
-  const LEAP = 605, W = 150, edge = m + 210, mid = edge + LEAP, far2 = mid + W + LEAP, drop = Y.mid + 292;
+  const ONE = 440, TWO = 455, W = 150, edge = m + 210, mid = edge + ONE, far2 = mid + W + TWO, drop = Y.mid;
   // 7e THE LAST DARE (the lead's yes, 12-22 2:43 PM): a fourth golden post right after the crux. Kept, he rests here; picked, his rest is back before
   //   the crux, and this orchid has no bare post left to go to: he carries it out of the level. Dot shows him the way without a word. Then two
   //   flights in a row again, with a twist: what catches him between them is a pot's breath. Off its top he is down on a breaking bough (as long as
@@ -248,14 +249,14 @@ export function build55(s: Setting): DirectLayout {
   const k = xc + 445 + LAST, q = k + 420, z = q + 460;
   beat('7d the two leaps', edge, E, {
     // (Dot flies from the lip to the first bough and back, no word: upright a whole leap is wider than the view, and she says where it lands)
-    shows: [{ x: edge - 40, floor: Y.mid, to: { x: mid + 60, floor: Y.mid + 146 } }],
-    floors: [{ ...bough(mid - more(200), mid + W, Y.mid + 146), ...(easy ? {} : { crumble: true as const }) }, bough(far2 - more(200), E, drop)], posts: [at(P, drop)],
-    petals: [...leapLine(edge, Y.mid, LEAP), ...leapLine(mid + W, Y.mid + 146, LEAP)],
+    shows: [{ x: edge - 24, floor: Y.mid, to: { x: mid + 60, floor: Y.mid } }],
+    floors: [{ ...bough(mid - more(250), mid + W, Y.mid), ...(easy ? {} : { crumble: true as const }) }, bough(far2 - more(250), E, drop)], posts: [at(P, drop)],
+    petals: [...leapLine(edge, Y.mid, ONE, 0), ...leapLine(mid + W, Y.mid, TWO, 0)],
   });
   beat('7e the last dare', E, k, {
     floors: [bark(xc - 145 - wide, xc + 145 + wide, drop + 170), easy ? bough(last0, last1, S + 166) : { ...breaking(last0, last1, S + 166), crumbleAfter: 1.9 }],
     steam: [{ x: xc, floor: drop + 170, top: S, breath: { rest: REST, offset: 1 } }], shows: [{ x: P, floor: drop, to: { x: last0 + 40, floor: S + 166 } }],
-    petals: [petal(xc, S + 100, 0), petal(last0 + 130, S + 166), ...leapLine(last1, S + 166, k - last1)],
+    petals: [petal(xc, S + 100, 0), petal(last0 + 130, S + 166), ...leapLine(last1, S + 166, LAST, 50)],
   });
 
   // 8 THE EASY WAY OUT. The tune comes back at the top of it all: 5-5's own three notes, the far leaf opening first (the pads' own echo)
