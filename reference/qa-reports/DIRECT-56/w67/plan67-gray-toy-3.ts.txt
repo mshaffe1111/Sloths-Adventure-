@@ -1,14 +1,17 @@
 /** DIRECT-56's 6-7 row as a gray toy, the second (12-23, after the GO): the cellar is the Claw's, two storeys; every wheel leaves him where its water went */
 export function millToyLayout(setting: Setting): DirectLayout {
-  const H = 1500, high = 800, easy = setting === 'easy', r0 = 500, r1 = 1540, L1 = 1080, L3 = 640, dx = -120;
-  const q0 = 3380 + dx, q1 = 3800 + dx, w0 = 4160 + dx, w1 = 4860 + dx, cm = 1650, A = 1980, C = 2282, W = 2364, gray = 2444, cb = 2620, F = 1680, c0 = 1740, c1 = 3250;
+  const H = 1500, high = 880, easy = setting === 'easy', r0 = 500, r1 = 1540, L1 = 1160, L2 = 940, L3 = 640, dx = -120;
+  const q0 = 3380 + dx, q1 = 3800 + dx, w0 = 4160 + dx, w1 = 5000, cm = 1650, A = 1980, C = 2282, W = 2364, gray = 2444, cb = 2620, F = 1680, c0 = 1740, c1 = 3250;
   const step = (x0: number, x1: number, y: number): Floor => ({ x0, x1, y });
   const shelf = (x0: number, x1: number, y: number): Floor => ({ x0, x1, y, thin: 30, ...(x1 - x0 >= 60 ? { boards: true as const } : {}) });
   const wall = (x0: number, x1: number, y: number, to: number): Floor => ({ x0, x1, y, thin: to - y });
-  const ups = [112, 224, 342, 452, 570, 690], lx = [2500, 2670, 2490, 2630, 2450, 2260], ledges = ups.map((up, i) => ({ ...shelf(lx[i], lx[i] + (easy ? 118 : 110), H - up), thin: 24 }));
+  const ups = [104, 206, 316, 418, 522, 612], lx = [2500, 2670, 2490, 2630, 2450, 2260], ledges = ups.map((up, i) => ({ ...shelf(lx[i], lx[i] + 118, H - up), thin: 24 }));
   const pw = easy ? 116 : 100, posts = [1255, 970, 685], thorny = (x: number, w = 90) => ({ x0: x, x1: x + w, up: 205 });
+  // (a channel in the air: two sides and its floor; and what stands and hangs in it)
+  const trough = (x0: number, x1: number, y: number): Floor[] => [wall(x0 - 30, x0, y, y + 230), wall(x0, x1, y + 200, y + 230), wall(x1, x1 + 30, y, y + 230)];
+  const hang = (x: number, y: number): Floor => wall(x, x + 30, y - 260, y + 92), post = (x: number, y: number): Floor => wall(x, x + 30, y + 90, y + 200), weir = (x: number, y: number): Floor => wall(x, x + 80, y - 24, y + 200);
   return {
-    width: 7500, height: 2880, spawn: { x: 3980, floor: H }, exit: { x: 7300, floor: L3 },
+    width: 12300, height: 2880, spawn: { x: 3980, floor: H }, exit: { x: 12100, floor: L3 },
     beats: [
       {
         name: 'R the reeds, along to the left', x0: 0, x1: 1590,
@@ -21,15 +24,15 @@ export function millToyLayout(setting: Setting): DirectLayout {
       },
       {
         name: 'H the high wheel', x0: 1590, x1: 1694,
-        floors: [wall(1720, 2110, high, high + 44), step(1590, 1694, H + 90), ...ledges],
-        wheels: [{ id: 'high', x: 1850, floor: high, pipe: [[1850, high + 100], [1980, high + 100], [1980, H + 150], [2200, H + 150]], shows: { x: 2440, y: A - 200 }, then: { x: 4015, y: H + 60 } }],
-        buckets: [{ id: 'mill', wheel: 'reed', x: 1642, w: 96, bottom: H + 86, top: high - 170, speed: 90, every: 230 }],
+        floors: [wall(1900, 2110, high, high + 44), shelf(1698, 1786, H - 310), step(1590, 1694, H + 90), ...ledges],
+        wheels: [{ id: 'high', x: 2005, floor: high, pipe: [[2005, high + 100], [1980, high + 100], [1980, H + 150], [2200, H + 150]], shows: { x: 2440, y: A - 200 }, then: { x: 4015, y: H + 60 } }],
+        buckets: [{ id: 'mill', wheel: 'reed', x: 1642, w: 96, bottom: H + 86, top: H - 310 - 170, speed: 90, every: 230 }, { id: 'mill2', wheel: 'reed', x: 1842, w: 96, bottom: H - 210, top: high - 170, speed: 90, every: 230 }],
       },
       {
         name: 'C the bank, and the thorn crawl under it', x0: 1694, x1: q0,
-        floors: [step(1694, c0, H), wall(c0, 1960, H, H + 28), wall(1960, 2000, H, 1592), wall(1960, 2000, F, 2200), wall(2000, 2090, H, H + 28), wall(2090, 2114, H, 1750), step(c1, q0, H), wall(2400, c1, H, H + 130),
+        floors: [step(1694, c0, H), wall(c0, 1960, H, H + 28), wall(1960, 2000, H, 1592), wall(1960, 2000, F, 2200), wall(2000, 2088, H, H + 28), wall(2088, 2114, H, 1790), step(c1, q0, H), wall(2400, 3030, H, H + 130), wall(3030, 3140, H - 86, H + 130), wall(3140, c1, H, H + 130),
           // (the stairs down, and the ledge he rolls under from)
-          wall(2250, 2330, H + 128, A - 134), /* (one deck on the bank's side, a hand over the water's mark: where he climbs out) */ wall(2000, 2392, A, A + 34), /* (a beam at the crawl's mouth: from the last stair he leapt onto the first stump and over it all) */ wall(2330, 2400, H + 60, A - 134),
+          wall(2250, 2330, H + 128, A - 134), /* (one deck on the bank's side, a hand over the water's mark: where he climbs out) */ /* (nothing under the window but this floor, 300 px down: his highest leap is 185. A foot there let him in dry, still 04 of 12-23) */ wall(2000, 2392, A, A + 34), /* (a beam at the crawl's mouth: from the last stair he leapt onto the first stump and over it all) */ wall(2330, 2400, H + 60, A - 134),
           // (the end of the crawl, and the well up to the wheel, over the water's mark; the hatch over it)
           step(c0, 2390, W), ...[84, 164, 250, 328, 412, 492, 574].map((up, i) => shelf(i % 2 ? 1868 : c0, i % 2 ? 1960 : 1802, W - up)), shelf(1810, 1960, F), shelf(c0, 1804, F - 92), step(2390, c1, cb)],
         flags: [{ x: 2700, floor: H }],
@@ -40,13 +43,13 @@ export function millToyLayout(setting: Setting): DirectLayout {
           { x0: 2820, x1: 3154, y: C, roll: true, grows: 'right', stumps: [{ ...thorny(2900, 60), up: 170 }] },
           { x0: 2420, x1: 2716, y: C, roll: true, catch: true, grows: 'right', stumps: [{ ...thorny(2520, 80), up: 170 }] },
         ],
-        fireflies: { bunches: [{ x: 1890, y: F - 106 }, { x: 1850, y: high - 110 }] },
+        fireflies: { bunches: [{ x: 1890, y: F - 106 }, { x: 2005, y: high - 110 }] },
         wheels: [{ id: 'cellar', x: 1890, floor: F, pipe: [[1890, F + 60], [1890, W + 100], [1400, W + 100], [1400, H + 300]], shows: { x: 1080, y: H + 60 } }],
         tides: [{ id: 'cellar', x0: c0, x1: c1, bed: cb, from: 'dry', fish: 3, moves: [{ when: { wheel: 'high' }, to: cm }] }],
       },
       {
         name: 'F the first wheel, its ditch, and the pool', x0: q0, x1: w1,
-        floors: [step(q0 + 180, q1 - 85, H + 260), step(q0, q0 + 90, H + 90), step(q0 + 90, q0 + 180, H + 180), step(q1 - 85, q1, H + 130), step(q1, w0, H), step(w0, w1, H + 480), wall(4460 + dx, 4560 + dx, H - 900, H + 350)],
+        floors: [step(q0 + 180, q1 - 85, H + 260), step(q0, q0 + 90, H + 90), step(q0 + 90, q0 + 180, H + 180), step(q1 - 85, q1, H + 130), step(q1, w0, H), step(w0, w1, H + 480), wall(4230, 4290, H - 900, H + 350), step(4440, 4530, H - 20), wall(4690, 4750, H - 900, H + 350)],
         flags: [{ x: 3980, floor: H }],
         fireflies: { bunches: [{ x: 3870, y: H - 110 }] },
         wheels: [{ id: 'first', x: 3870, floor: H, pipe: [[3870, H + 60], [3870, H + 330], [3600 + dx, H + 330], [3600 + dx, H + 200]], shows: { x: 3590 + dx, y: H + 40 } }],
@@ -57,15 +60,21 @@ export function millToyLayout(setting: Setting): DirectLayout {
         says: [{ x: 3960, text: MILL_WORDS.start, story: 'Pokey' }, { x: 3820 + dx, text: MILL_WORDS.dive, teach: true, warn: true, on: 'tide:pool:2:rest', passX: w1 + 20 }],
       },
       {
-        name: 'X the mill awake, along', x0: w1, x1: 7500,
-        floors: [step(w1, 4974, H), step(4974, 5226, H + 100), /* (the tank lays its own floor and walls) */ shelf(5226, 5400, L1), wall(5400, 5430, L1, L1 + 230), wall(5430, 6130, L1 + 200, L1 + 230), wall(6130, 6160, L1, L1 + 230),
-          /* (in the channel: under one, over one, under one) */ wall(5590, 5620, L1 - 260, L1 + 92), wall(5770, 5800, L1 + 90, L1 + 200), wall(5950, 5980, L1 - 260, L1 + 92),
-          step(5226, 6160, H), /* (over the gray: a board, a swing, a board, the bucket) */ shelf(6310, 6410, L1 - 40), shelf(6690, 6790, L1 - 80), step(6160, 7050, H + 300), step(7050, 7500, L3)],
-        lianas: [{ x: 6550, top: L1 - 460, bottom: L1 - 110, free: true }],
-        flags: [{ x: 4960, floor: H }, { x: 5320, floor: L1 }, { x: 6350, floor: L1 - 40 }],
-        water: [{ kind: 'clear', x0: 5430, x1: 6130, y: L1 + 16, bed: L1 + 200 }, { kind: 'gray', x0: 6160, x1: 7050, y: H + 60, bed: H + 300 }],
-        tanks: [{ id: 'lock', wheel: 'high', x0: 5000, x1: 5200, low: H, high: L1, door: -1 }],
-        buckets: [{ id: 'k1', wheel: 'reed', x: 6985, w: 96, bottom: L1 + 100, top: L3 - 170, speed: 90, every: 230 }],
+        name: 'X the mill awake, along', x0: w1, x1: 12300,
+        floors: [step(w1, 5100, H), step(5100, 5234, H - 90), step(5234, 5486, H + 10), /* (the tanks lay their own floors and walls) */ shelf(5486, 5590, L1),
+          ...trough(5690, 6990, L1), hang(5910, L1), post(6160, L1), hang(6410, L1), post(6640, L1), hang(6840, L1), step(5486, 7020, H),
+          /* (over the gray: board, swing, board, and a thorn root: the cellar's own crawl, once more) */ shelf(7150, 7250, L1 - 40), shelf(7550, 7710, L1 - 60), step(7020, 8590, H + 300),
+          /* (the cellar's water: the second raft) */ wall(8590, 8730, L1, L1 + 230), wall(8730, 8982, L1 + 100, L1 + 230), shelf(8982, 9090, L2), step(8590, 10920, H),
+          ...trough(9190, 10790, L2), /* (out of the water and in again) */ weir(9520, L2), hang(9850, L2), weir(10190, L2), hang(10530, L2), wall(10820, 10920, L2, L2 + 230),
+          /* (old planks that give way, a board, the bucket) */ ...[11040, 11200, 11360].map((x, i) => ({ ...shelf(x, x + (easy ? 110 : 94), L2 - 30 - i * 20), boards: undefined, thin: 24, crumble: true as const, planks: true as const })), shelf(11530, 11630, L2 - 80), step(10920, 11880, H + 300), step(11880, 12300, L3)],
+        stiltRoots: [{ x: 7800, w: 64 }, { x: 8440, w: 64 }],
+        clawRoots: [{ x0: 7780, x1: 8500, y: L1 - 40, roll: true, grows: 'left', stumps: [thorny(7960), thorny(8250)] }],
+        lianas: [7400].map((x) => ({ x, top: L1 - 460, bottom: L1 - 110, free: true as const })),
+        flags: [{ x: 5050, floor: H }, { x: 5540, floor: L1 }, { x: 7190, floor: L1 - 40 }, { x: 7660, floor: L1 - 60 }, { x: 8660, floor: L1 }, { x: 9040, floor: L2 }, { x: 10870, floor: L2 }],
+        water: [{ kind: 'clear', x0: 5690, x1: 6990, y: L1 + 16, bed: L1 + 200 }, { kind: 'gray', x0: 7020, x1: 8590, y: H + 60, bed: H + 300 },
+          { kind: 'clear', x0: 9190, x1: 10790, y: L2 + 16, bed: L2 + 200 }, { kind: 'gray', x0: 10920, x1: 11880, y: H + 60, bed: H + 300 }],
+        tanks: [{ id: 'lock', wheel: 'high', x0: 5260, x1: 5460, low: H - 90, high: L1, door: -1 }, { id: 'lock2', wheel: 'cellar', x0: 8756, x1: 8956, low: L1, high: L2, door: -1 }],
+        buckets: [{ id: 'k1', wheel: 'reed', x: 11815, w: 96, bottom: L2 + 100, top: L3 - 170, speed: 90, every: 230 }],
       },
     ],
   };

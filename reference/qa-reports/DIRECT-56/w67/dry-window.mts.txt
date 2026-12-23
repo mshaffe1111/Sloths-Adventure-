@@ -1,0 +1,10 @@
+const R = process.argv[2]; await import(R+'/src/game/headlessDom.ts');
+const { millToyLayout } = await import(R+'/src/game/direct/millHarness.ts'); const { DIRECT_LEVELS } = await import(R+'/src/game/direct/registry.ts');
+const { withFixtureConfig, RealPlay } = await import(R+'/src/game/realPlay.ts'); const { threadFixtureLevel } = await import(R+'/src/game/threadFixtureStage.ts');
+DIRECT_LEVELS['6-74'] = { id: '6-74', layouts: [{ normal: millToyLayout('normal'), easy: millToyLayout('easy') }] };
+withFixtureConfig(threadFixtureLevel('6-74'), () => { let n = 0, inn = 0, up = 9999; const how: string[] = [];
+ for (const [x, y] of [[2060, 1498], [2345, 1498], [2290, 1626], [2100, 1978], [2030, 1978], [2200, 1978]]) for (const first of [-1, 1]) for (const turn of [0, 8, 16, 26, 40]) for (const j1 of [0, 6, 14, 24, 40]) for (const gap of [6, 10, 14, 18, 24, 32]) {
+  const s = new RealPlay('6-74', 1) as any; s.stand(x, y); n++; let hit = false;
+  for (let i = 0; i < 130; i++) { const d = i < turn ? first : -1; s.frame({ left: d < 0, right: d > 0, press: i === j1 || i === j1 + gap || i === j1 + gap + 34 || i === j1 + 2 * gap + 34, jump: i >= j1 }); const p = s.p; if (p.x < 2050 && p.x > 1960 && p.y > 1600) up = Math.min(up, p.y); if (p.grounded && p.x < 2002 && p.x > 1800 && Math.abs(p.y - 1680) < 6) hit = true; }
+  if (hit) { inn++; how.push(`${x},${y} ${first} ${turn} ${j1} ${gap}`); } }
+ console.log(n, 'dry tries,', inn, 'in; the highest his feet came beside the window:', Math.round(up), '(the sill 1680)', how.slice(0, 4).join(' | ')); });

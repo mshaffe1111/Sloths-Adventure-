@@ -135,7 +135,7 @@ Still owed: 12 seeds, both hands, for the broken order, on the newer base.
 `plan67-gray-toy-3.ts.txt`. It answers the lead's look at the stills: no floor 50 to 89 px thick any more (those were the black boxes); six uneven ledges up to the high wheel, not eight even ones; five steps in the well, not seven. The mill goes along: the raft in its tank, a channel in the air (under one, over one, under one), three boards over gray, one bucket, the door. Owed: played in all orders, stills, a light at each wheel, what the steps are fastened to.
 
 ## The third row, played (2:41 PM). CHECKED, on ENG-W6TIDE's a4f387a3b34cd5b3f487a6607dc666c7e0d41cac, which holds the fourth push
-72 plays, touch: six orders, grown-up and child, seeds 1 to 3, both settings. **All 72 reach the door. 35 without a lift, no play with more than 2.** (The second row had one of 48 not home, and up to 42.) The bots play with my scratch patches (`scratch-tools.patch`): without them they do worse, see below.
+72 plays, touch: six orders, grown-up and child, seeds 1 to 3, both settings. **All 72 reach the door. 34 without a lift, no play with more than 2.** (The second row had one of 48 not home, and up to 42.) The bots play with my scratch patches (`scratch-tools.patch`): without them they do worse, see below.
 
 | hub to wheel, middle one, seconds | hard | easy |
 |---|---|---|
@@ -148,3 +148,10 @@ Still owed: 12 seeds, both hands, for the broken order, on the newer base.
 **The well has seven steps again, not five:** a plain hop each. At 116 px each, bots and child hung there. The ledges up to the high wheel stay six.
 **What was the bots' and not the level's** (patched here, for the engine line): World 5's small steps skill called him back on the marked roots; a leg with a dive and a swing in it was laid straight through a wall; in a channel that is no tide he did not dive.
 **Stills:** `row3-sideways.jpg`, `row3-upright.jpg`, of the draft just before this one (ledges a little wider, no flag before the swing). "Which one first?" stands in many of them because my camera jumps; not proved yet.
+
+## The mill goes along, all three waters in it (3:22 PM). CHECKED on ENG-STEPFOOT's e641605bae738510dbd76bf42b2af211e83e7dca, with my bot patches
+**The crux, 6,900 px along, 860 up:** the high wheel's water lifts the first raft; a channel in the air, under, over, under; a swing and a thorn root over the gray (the cellar's own crawl, once more); the cellar's water lifts the second raft; a second channel he climbs out of and drops into again; old planks that give way; the reeds' water drives the one bucket; the door.
+**The pool** is a dive now: under, a small island, under.
+72 plays, touch, six orders, grown-up and child, seeds 1 to 3, both settings: all home, never more than 3 lifts.
+**A shortcut I had made myself, found in a still and closed:** for one hour the window had a foot under it. A child who drifts left in his fall stood on it, dry, one hop from the wheel, and the whole crawl was skipped (`shortcut-found.jpg`). No bot ever showed it. Now nothing is under the window for 300 px; his highest leap is 185. `dry-window.mts.txt` tries it with 1,800 thumbs: none in; in the row with the foot the same test got in 289 times. It becomes a test of the level.
+The two sheets `row3-*.jpg` are of the row WITH that foot (stills 03 to 05, 09 to 11); everything else in them stands.
