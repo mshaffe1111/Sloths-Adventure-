@@ -81,7 +81,7 @@ test('a petal over a moss run he comes onto is his; one out of his reach above i
  */
 function outOfReach(st: GeneratedStage, glide: boolean): Collectible[] {
   // (as the level check walks it: clear water is a floor at its top, and its bed none, openWater.ts swimView)
-  const world = (q: GeneratedStage) => ({ platforms: swimView(q).platforms, vines: q.vines, ropes: q.ropes, waterY: q.waterY, glide, moss: q.moss });
+  const world = (q: GeneratedStage) => ({ platforms: swimView(q).platforms, vines: q.vines, ropes: q.ropes, claws: q.clawRoots, waterY: q.waterY, glide, moss: q.moss });
   const met = mudDug(st), out = stageAt(met, () => false);
   // (under gray nothing is his, however near its bed: it puts him back before he is down. Where a light opens it, waterLight.ts, it is not asked here)
   const gray = (q: GeneratedStage, c: Collectible) => !!q.openWater?.some((w) => w.kind === 'gray' && !w.lights?.length && c.x > w.x0 && c.x < w.x1 && c.y > w.y + 14 && c.y < w.bed);
@@ -122,6 +122,17 @@ test('mud is dug and clear water is swum: a petal in the way he digs or swims is
   const at = (mud: boolean) => outOfReach({ platforms: [...land, { ...wall, ...(mud ? { mud: { push: 0 } } : {}) }], vines: [], collectibles: [flower(1, 1000, 730)], ...(mud ? { softMud: [{ id: 'a', kind: 'wall', x0: 950, x1: 1050, top: 610, floor: 770, plat: 3 }] } : {}) } as unknown as GeneratedStage, true).length;
   assert.equal(at(true), 0, 'in the mud: he digs it out');
   assert.equal(at(false), 1, 'in a rock of the same size: never');
+});
+
+test('a petal he passes hanging under a marked root is his, from end to end of it; under a root that is only a floor, too low, or past its end it is not (DIRECT-62, 6-2)', () => {
+  const P = (id: number, x0: number, x1: number, y: number): Platform => ({ id, x: x0, y, width: x1 - x0, height: 38, type: 'solid' });
+  // (a bank, a root 600 px long over gray, a bank: under it no floor to jump from, and none to come down on)
+  const root = { id: 5, x0: 500, x1: 1100, y: 560, thick: 38, roll: true as const }, gray = { kind: 'gray' as const, x0: 500, x1: 1100, y: 784, bed: 1100 };
+  const red = (x: number, y: number, more: object = {}) => outOfReach({ platforms: [P(1, 0, 500, 560), P(2, 1100, 1700, 560), P(5, 500, 1100, 560)], vines: [], collectibles: [flower(1, x, y)], openWater: [gray], clawRoots: [{ ...root, ...more }] } as unknown as GeneratedStage, false).length > 0;
+  for (const x of [520, 800, 1080]) for (const under of [4, 36, 68]) assert.equal(red(x, 598 + under), false, `x ${x}, ${under} px under it`);
+  assert.equal(red(800, 634, { roll: undefined, catch: true }), false, 'one he can only catch');
+  assert.equal(red(800, 634, { roll: undefined }), true, 'not marked: no way under it');
+  assert.equal(red(800, 598 + 140), true, 'under his feet');
 });
 
 test('a petal planted in the earth of every level with mud or a tide goes red, and only that one', () => {
