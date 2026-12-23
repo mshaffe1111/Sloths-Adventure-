@@ -18,9 +18,11 @@ export const RUNE = {
   mercy: 2, same: 60,
   /** the ring falls so long (s) */
   falls: 1.1,
+  /** THE BIG WAVE (SCOUT-W7): so long after the ring is down it comes out of the wall and takes him along to where the second round begins, and hurts nobody (s, px/s, px) */
+  sweep: { after: 0.55, v: 330, h: 40 },
 } as const;
-export interface FightRow { /** the wall the rune is in: -1 the left one, 1 the right one */ side: -1 | 1; /** its middle over the floor (px) */ high: number; /** the slab, of the beat's own floors: its two ends */ slab: { x0: number; x1: number } }
-export type FightPart = 'game' | 'one' | 'broken';
+export interface FightRow { /** the wall the rune is in: -1 the left one, 1 the right one */ side: -1 | 1; /** its middle over the floor (px) */ high: number; /** the slab, of the beat's own floors: its two ends */ slab: { x0: number; x1: number }; /** the second ring (golemHoles.ts): its slabs, how far down the lower floor is, and the heap the big wave leaves (px) */ under?: import('./golemHoles.ts').HolesRow & { deep: number; heap: { x0: number; x1: number; h: number } } }
+export type FightPart = 'game' | 'one' | 'broken' | 'two' | 'after';
 export interface Wave { x: number; d: 1 | -1; v: number; /** it only rolls him over */ free: boolean; /** it takes the slab as it goes by */ takes: boolean; had: boolean }
 export type FightEvent = { what: 'wakes' | 'crack' | 'slab' | 'over' | 'mercy' } | { what: 'hurt'; x: number; free: boolean; by: 'hand' | 'wave' };
 export interface Landed { k: 'hop' | 'punch'; x: number; f: 1 | -1; hit: boolean; /** when he did it, and when it came back (s) */ did: number; at: number }
@@ -42,6 +44,8 @@ export class GolemFight {
   readonly count = { hearts: 0, free: 0, knocks: 0 };
   readonly wall: number;
   constructor(readonly row: FightRow, readonly room: { x0: number; x1: number }, readonly easy: boolean) { this.wall = row.side < 0 ? room.x0 : room.x1; }
+  /** ring one is off the wall */
+  get down() { return this.part !== 'game' && this.part !== 'one'; }
   get need() { return RUNE.knocks[this.easy ? 'easy' : 'normal']; }
   /** is a knock at x, facing f, one on the rune */
   onRune(x: number, f: 1 | -1) { return f === this.row.side && Math.abs(x - this.wall) <= RUNE.reach; }
@@ -49,7 +53,7 @@ export class GolemFight {
   /** one step: what of the hand has just landed, and where Pokey is (`feet`: over the floor, px; `safe`: nothing can touch him now) */
   step(dt: number, landed: readonly Landed[], him: { x: number; feet: number; safe: boolean }): FightEvent[] {
     const out: FightEvent[] = [];
-    if (this.part === 'broken') { this.over += dt; return out; }
+    if (this.down) { this.over += dt; return out; }
     for (const q of landed) this.lands(q, out);
     const { h, half } = RUNE.wave, S = this.row.slab;
     for (const w of this.waves) {
