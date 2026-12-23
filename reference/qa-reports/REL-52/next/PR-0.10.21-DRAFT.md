@@ -44,7 +44,7 @@ Five new hand-made stages. They take the place of the old 5-5 to 5-9, which are 
   Most of what is left is the ground's own squares.
 - **5-4's memory** is over our own rule of about 300 MB of decoded pictures a stage, as on 0.10.20 (404 MB there by its count, 395 by the same count since; 334 MB of it can be unpacked at once, REL-51). [FILL: REL-51 reads it on the head that
   ships]
-- **How hard the five are, on Normal. 5-6 is the easy one.** Tries lost in one whole level. The test players hardly ever miss a leap, so a second reading uses a hand that is a little late, as people are.
+- **How hard the five are, on Normal: the readings do not agree yet, and we say so.** Tries lost in one whole level. The test players hardly ever miss a leap, so a second reading uses a hand that is a little late, as people are.
   Its habits are guesses, and only people can say how hard a level is. (REPORTED by the lead, from the levels' own lanes)
 
   | | the late hand: sure / ordinary / child | test players |
@@ -55,7 +55,9 @@ Five new hand-made stages. They take the place of the old 5-5 to 5-9, which are 
   | 5-8 | 0.8 / 1.4 / 9.1 | none lost |
   | 5-9 | 1.0 / 2.1 / 11.1, none costs a heart: a miss goes back to the room's own door (ENG-BOTS2 `14d9fa0d2`, on `c8078d32a`) | none lost a life |
 
+  By both, 5-6 asks least. But played with the page's own touch input (READ-2, 12-23), the child lost 3, 2 and 4 hearts in 5-6 and 0 or 1 in each of the other four; no life was lost. [FILL: the lead settles the two]
 - **5-9, room 6: the pot tips fast for a small child.** Left for after this release. (REPORTED by the lead)
+- **5-9, room 14 can be slow for a child.** From its far ledge 120 of 120 test plays get out alone, the longest in 87 seconds. (REPORTED, DIRECT-59) A foothold comes a little nearer after this release.
 - **5-9, helped past once in a while:** 2 of 360 test plays needed a lift (one on Normal in room 4, one on Easy at x 1,629). The other 358 finished alone. (REPORTED, DIRECT-59, `93a2cdec8`)
 - **5-5 upright on Normal: two mist banks lie nearly level** at x 6,660 and x 8,582, just at our own check's bar. (REPORTED, ENG-LIGHT)
 - **5-9: no test notices a room that makes him stand and wait.** The time test asks only that the model never says longer than a real play. A second row comes after this release. (CHECKED, REL-52)
@@ -97,7 +99,7 @@ difficulty meter's by ten beats whose pieces are gone), and a report.
 |---|---|---|---|
 | the whole test suite and every gate, CI 51411429661 | `d9f4d8650` | CI | [FILL] |
 | the dry run, 1,108 test files in four shares | `b3ffceed2` | REL-52, ENG-W5JOIN, ENG-W5T, REL-51 | four red files: artUse 1 (open), w5ReachPieces 5, labelSafe 3, roomLines 3 and 3b (three tests that stood at an older place of the levels, each put right by its lane) |
-| the full run, five shares | `852382d71` | five sessions | [FILL] |
+| the full run, 1,108 test files in five shares | `852382d71` | REL-52, ENG-W5JOIN, ENG-W5T, REL-51, DIRECT-56 | shares 2, 3 and 4: 830 of 831 files green, artUse 1 the red; share 1 [FILL]; share 5, w3Tower alone [FILL] |
 | the layout lock against live 0.10.20, 3,264 builds each side | `852382d71` | ENG-W5JOIN | no errors; 91 of 102 stages the same, the other 11 named above |
 | test players, 40 seeds, both settings: 5-6 | `c3bd6846c` | DIRECT-56 | 360 of 360 alone (REPORTED) |
 | the same: 5-7 | `6c4083996` | DIRECT-57 | all home, nobody put past; tries lost on average, Normal: kid 0.1, child 0.2, adult 0 (REPORTED). Two of its bars are red: a stand of over 15 s at a trolley the test players wait for on purpose, and one run of 6.4 s with nothing to do on Easy |
@@ -107,7 +109,9 @@ difficulty meter's by ten beats whose pieces are gone), and a report.
 | start to door on the page, both ways up, a kid on Normal | 5-5 and 5-6 `8d5a191f1`; 5-7 `6c4083996`; 5-8 `75b5c4ec7`; 5-9 `209f1759e` | the lead | door reached each time, no drift: 5-5 182 s, 5-6 196 s, 5-7 180 s, 5-9 197 s, 5-8 270 s and no heart lost |
 | the time model on 5-9's rooms | `93a2cdec8` | REL-52 | 1.6 s a room; twelve plays, quickest 140.9 s, the model 139.6 (CHECKED) |
 | the test page | `852382d71` | ENG-W5JOIN | 417 files of 480, the largest 9.0 MB of 13; opened in a browser on 5-9, no errors |
-| drawcheck, clipcheck, kbdcheck | `b3ffceed2` | DIRECT-58 | 58 of 58, PASS, PASS (REPORTED); [FILL: CI on the head that ships] |
+| drawcheck, clipcheck, kbdcheck | `852382d71` | DIRECT-58 | 58 of 58; PASS (83 known); PASS (REPORTED) |
+| paintcheck, 6,514 builds | `852382d71` | ENG-W5JOIN | 0 breaches; it failed only on 173 known entries that are cured, taken off the list in `d9f4d8650` (REPORTED) |
+| test players, 12 seeds, both settings, all five | `852382d71` | ENG-W5JOIN | 5-5, 5-7, 5-8 108 of 108; 5-6 107 (a child on Normal, x 1,672; by touch nobody needs a lift there); 5-9 107 (room 14, x 9,883: the test player misses a way that is on the screen, ruled by the lead) (REPORTED) |
 | the light of all nine levels, drawn against asked for | `750a77914` | ENG-W5JOIN | the same, all nine upright, 5-5, 5-6, 5-7 and 5-9 sideways (REPORTED) |
 | the store build | [FILL] | | [FILL] |
 
