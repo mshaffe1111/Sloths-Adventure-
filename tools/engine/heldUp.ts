@@ -28,7 +28,7 @@ const TOUCH = 12, FOOT = 6, BANK = 60;
 /** World 5's rows (proto.w5), each with what stands there and which of its numbers is its foot. Rows that are no thing in the world, or draw what holds them, say so */
 const STANDS: Record<string, readonly [string, 'y' | 'floor']> = { stumps: ['a stump', 'y'], beds: ['a moss bed', 'y'], shy: ['a shy orchid', 'y'], lights: ['a light', 'y'], tables: ['a table', 'y'], moons: ['a moonflower', 'y'], followers: ['a follower', 'y'],
   props: ['a thing set down', 'y'], blooms: ['a bloom', 'y'], cushions: ['a cushion', 'y'], figures: ['a figure', 'y'], dining: ['a table or chair', 'y'] };
-const OWN: Record<string, string> = { light: 'the light row', lightFoot: 'the light row', known: 'a list of words', web: 'its pads hang by their own silk', feast: 'its cakes and cookies draw their own stands', rude: 'its cloths, butlers and pots draw their own', trolleys: 'a rail of its own', firefly: 'it flies' };
+const OWN: Record<string, string> = { light: 'the light row', lightFoot: 'the light row', known: 'a list of words', web: 'its pads hang by their own silk', feast: 'its cakes and cookies draw their own stands', rude: 'its cloths, butlers and pots draw their own', trolleys: 'a rail of its own', firefly: 'it flies', storeys: 'a setting' };
 
 /** what holds a floor up, in words, or null: nothing the data can see */
 export function holderOf(p: Platform, all: readonly Platform[], vines: readonly Vine[], foot: number, seen: ReadonlySet<number> = new Set(), limbs: readonly Limb[] = []): string | null {
