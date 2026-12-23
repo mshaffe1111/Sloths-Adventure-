@@ -16,7 +16,8 @@ Stills: `road-evening.jpg` first (ten places, both shapes), then `road-upright.j
 ## Counted
 - **The door past the mast:** 0 of 2592 leaps reach it, on the row with the wide walls.
 - **Home by a script:** 53 s to the foot of the door (57.6 less 5 on the canoe, my script's fault). The third wall added about 3 s. Longest stretch with nothing to do: 5.2 s (it was 7.4).
-- **Out by bots:** 12 of 14 runs all the way, 62 to 73 s, the slow child 91 to 98. **Two stop at the creaking planks, x 2401** (expert, Normal, seed 2; child, Easy, seed 2). Cause not found yet. OPEN, mine.
+- **Out by bots:** 23 of 23 runs all the way (adult and expert seeds 1 to 3, kid 1 to 4, child 1 to 3): 61 to 73 s, the slow child 86 to 104. Two had stopped by the creaking planks: from the spoon's mound they had hopped up onto the wreck's
+  roof, where the keel shuts the way. The wreck now has a high bow (700) there: my row's fault, cured in the row.
 - **The quickest whole run still adds up to about 2:05**, and that is a sum, not a run. The first real run decides if the way home needs one thing more.
 
 ## A TRAP, for the engine

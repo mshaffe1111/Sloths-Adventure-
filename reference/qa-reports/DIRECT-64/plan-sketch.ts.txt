@@ -9,7 +9,7 @@ export const over = (x0: number, x1: number, lo: number, hi: number): Floor => (
 const HOLDS0: Array<[string, Floor]> = [
   ['door ledge', over(360, 560, 985, 1075)],
   ['HOLE 2', over(1390, 1640, 560, 1110)],
-  ['wreck deck', over(2150, 2780, 440, 580)], ['keel', over(2420, 2540, 580, 800)], ['bow', over(2150, 2260, 380, 440)],
+  ['wreck deck', over(2150, 2780, 440, 580)], ['keel', over(2420, 2540, 580, 800)], ['bow', over(2150, 2260, 380, 440)], ['bow', over(2150, 2200, 580, 700)],
   ['HOLE 1 (stern)', over(2890, 3130, 380, 1110)],
   ['arch', over(3330, 3470, 560, 770)], ['arch', over(5450, 5600, 480, 770)],
   ['boat in the trees', over(6900, 7700, 440, 590)], ['wheelhouse', over(7200, 7360, 590, 770)],
