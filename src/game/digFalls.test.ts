@@ -217,7 +217,7 @@ test('dig under a petal, lose the petal: what stands on the third hall is on the
     const things = () => sim.e.collectibles.filter((q: Collectible) => !q.collected && (q.type === 'flower' || q.type === 'heart')).map((q: Collectible) => Math.round((q.x - DUG_ROW.x0) / BAY.w - 0.5)).sort();
     assert.deepEqual(things(), [1, 2, 3, 4, 5, 6], 'all of it stands till the hall falls');
     until(() => H.mode === 'open', () => ({}), 12, 'it falls');
-    for (let i = 0; i < 60; i++) sim.frame({}); // (what stood on the first shaft goes down before his eyes)
+    // (at once: it went down in the picture, and goes once)
     assert.deepEqual(things(), [1, 2, 3, 4, 5, 6].filter((x) => !fell.includes(x)), `${who} ${seed} ${way}`);
     // (and they are seen there, not only laid: each at its place, on the stage's own layer)
     const seen: number[] = [], ctx = new Proxy({} as Record<string, unknown>, { get: (_t, k) => (k === 'translate' ? (x: number, y: number) => { if (Math.abs(y - (H.hall.y - 34)) < 1) seen.push(Math.round((x - DUG_ROW.x0) / BAY.w - 0.5)); } : () => {}), set: () => true }) as unknown as CanvasRenderingContext2D;
