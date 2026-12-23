@@ -2,7 +2,7 @@
  * waterLight — LIGHT CLEARS GRAY WATER (World 6, ENG-W6A): gray is clear, to its bed, and safe to swim, wherever a light falls on it. He swims out of
  * the light: rings round him, and a second to get back in or out of the water (Easy two), then what the gray costs. The light may stand still, move
  * there and back, or open and shut (a leaf in the roof, a firefly). IT NEVER MAKES ANYTHING SOLID: it is water he swims in, and it goes from under him.
- *   who gets the second   a swimmer, and one who leapt out of the water and comes down in the dark. One who falls into the dark from the dry pays
+ *   who gets the second   a swimmer, and one who leapt out of the water and has touched nothing dry since. One who falls into the dark from the dry pays
  *                         at once, as at any gray
  *   who comes up there    nobody: what is lit is safe, and a place in it does not ring (pieces/ringsPiece.ts asks)
  * It changes openWater.ts's own limit: gray may meet clear where he can swim in both (`swimsGray`), and he swims from one into the other.
@@ -35,6 +35,8 @@ export interface WaterLight {
 export const LIGHT = {
   /** out of the light and still in the water: this long (s) */
   grace: { normal: 1, easy: 2 },
+  /** and one who leapt out of the light has this much of it left when he comes down in the dark (s), however long he was in the air */
+  down: 0.5,
   easyR: 1.2,
   easySecs: 1.25,
   /** its soft edge, outside `r` (px); and how far into it still counts as lit, a kindness */

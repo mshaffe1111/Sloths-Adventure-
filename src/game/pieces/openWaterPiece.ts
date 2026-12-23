@@ -108,6 +108,9 @@ export class OpenWaterPiece implements StagePiece {
   private readonly lit: LitNow[][];
   private lightT = 0;
   darkT = 0;
+  /** he has been swimming and has touched nothing dry since: he comes down in the dark as a swimmer, with his second */
+  wet = false;
+  private fromLit = false;
   /** lights another piece holds: at this x, this far open (drive) */
   private readonly driven = new Map<string, { x?: number; k?: number }>();
   /** a light named `id` goes where another piece says from now (its middle x, how far open 0..1), null: by its own row again */
@@ -143,10 +146,16 @@ export class OpenWaterPiece implements StagePiece {
     if (!this.swims.some(Boolean)) return;
     this.setLights((this.lightT += dt));
     const p = host.player, i = this.rows.findIndex((r) => p.x >= r.x0 && p.x < r.x1);
-    // (in it, or over it in a leap out of it: a leap is not a way out)
-    const out = i >= 0 && this.swims[i] && (!!p.swim?.open || p.leapt !== undefined) && !this.litIn(i, p.x);
+    // (in it, or over it in a leap out of it, a second jump and the leaf with it: only wood under him or in his hands is a way out)
+    if (p.swim?.open) this.wet = true;
+    else if (p.grounded || p.climbing || p.hanging || p.isVineSwinging) this.wet = false;
+    const out = i >= 0 && this.swims[i] && this.wet && !this.litIn(i, p.x);
     if (out && this.darkT === 0) sound.playSplash(2);
     this.darkT = out ? this.darkT + dt : 0;
+    // (a leap out of the light, a second jump with it, lasts as long as the second itself: he has LIGHT.down of it left when he is down. One out of the
+    //  dark runs on, or he could leap across all of it)
+    if (p.swim) this.fromLit = !out;
+    else if (this.fromLit) this.darkT = Math.min(this.darkT, this.grace - LIGHT.down);
     this.warnX = p.x;
   }
   /** the lights cut the dark where a stage has one */
@@ -337,6 +346,7 @@ export class OpenWaterPiece implements StagePiece {
     this.mudAt.fill(NaN);
     this.school();
     this.lightT = this.darkT = 0;
+    this.wet = false;
     this.setLights(0);
     this.tn = 0;
     this.swum = 0;

@@ -89,8 +89,19 @@ test('out of the light: rings, and a second to get back (Easy two); in time it c
       // (leaping again and again out there is no way to stay)
       const j = drop(T.b.light), jh = lose(j);
       run(j, 20, {});
-      for (n = 0; n < 200 && !jh.n; n++) { hold(j, out); j.frame({ press: n % 6 === 0, jump: n % 6 < 3 }); }
-      assert.ok(jh.n === 1 && n / 30 < grace + 0.9, `${s}: leaping, ${n / 30} s`);
+      let leaps = 0;
+      for (n = 0; n < 300 && !jh.n; n++) { hold(j, out); const go = !!j.p.swim; if (go) leaps++; j.frame({ press: go, jump: go }); }
+      assert.ok(leaps >= 2 && jh.n === 1 && n / 30 < grace + 0.9, `${s}: ${leaps} leaps, ${n / 30} s`);
+      // (out of the light in a leap and a second jump, longer in the air than his second: he comes down a swimmer, half a second left)
+      const d = drop(T.b.light), dh = lose(d);
+      run(d, 20, {});
+      d.frame({ press: true, jump: true });
+      for (n = 0; n < 40 && d.p.swim; n++) d.frame({});
+      let air = 0;
+      for (n = 0; n < 90 && !d.p.swim; n++) { hold(d, out); air++; d.frame({ press: n === 12, jump: n === 12 }); }
+      assert.ok(d.p.swim && air / 30 > 1, `${s}: down in the dark after ${air / 30} s in the air`);
+      for (n = 0; n < 90 && !dh.n; n++) { hold(d, out); d.frame({}); }
+      assert.ok(n / 30 > LIGHT.down - 0.1, `${s}: had ${n / 30} s after he came down`);
     });
   }
 });
