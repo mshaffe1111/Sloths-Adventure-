@@ -6,8 +6,8 @@
  *   F  a face, asleep. Knocked on from below by his head, or trodden on from above, it hears him and opens a breath later (faceStone.ts breathNow): up it swings like a lid, and it stays open
  *   o  a hole that is there already
  *
- * A hole is 120 wide in a stone of 140: its rims stay. Beside a rim his body is held as by any wall; a rim he only grazes going up lets him by, moved over; and his feet just under the top, he
- * is on it. Pure rules: run by pieces/ceilingPiece.ts, laid by direct/lay.ts Beat.ceilings. No stage, no x of its own.
+ * A hole is 120 wide in a stone of 140: its rims stay. Beside a rim his body is held as by any wall; a rim he only grazes going up lets him by, moved over; and his feet
+ * just under the top, his paws have the edge (pawsOn). Pure rules: run by pieces/ceilingPiece.ts, laid by direct/lay.ts Beat.ceilings. No stage, no x of its own.
  */
 export const CEIL = {
   /** a stone, the hole in it, how thick (px) */
@@ -18,8 +18,16 @@ export const CEIL = {
   tall: 89,
   /** half his body as walls hold him; a rim he overlaps by no more than this going up lets him by (px) */
   half: 19, graze: 14,
-  /** his feet this little under the top, not rising fast: he is on it (px, px/s) */
-  lip: 20, lipV: 140,
+  /** THE PAWS (DIRECT-52's, measured): in a hole he has come up by, his feet this little under the top and rising no faster (px, px/s), his paws have the edge */
+  lip: 26, lipV: 120,
+  /** he can only have come up so far to it (px): from the foot of a high storey his paws find nothing, on Easy too, and he needs the step */
+  reach: 150,
+  /** a thumb toward a side with floor, or his own drift of this much (px/s): up on it he goes, this far in from the rim (px), so fast (px/s), from no further past the middle the other way (px) */
+  drift: 30, rim: 4, haul: 660, past: 27,
+  /** no side said, or none to stand on: he hangs, his feet so far under the top (px), this long (s), and drops; what holds him is his weight (px/s a second) */
+  hangs: 16, hang: 0.5, weigh: 1900,
+  /** with another ceiling low over it, his rise is spent as his feet pass the top: no more than this is left (px/s), and he does not bump his head on the way */
+  spent: 120,
   /** he knocks if his head comes up at it at least this fast (px/s) */
   knock: 60,
   /** it swings open (s) */
@@ -82,24 +90,52 @@ export function holdHim(r: CeilingRow, stones: readonly CeilingStone[], p: Him, 
     out.vy = Math.max(0, p.vy);
     return out;
   }
-  // in the hole, against its side: his feet just under the top, he is up; else held
-  if (p.y - r.y <= CEIL.lip && p.vy >= -CEIL.lipV && (side < 0 ? p.vx > 5 : p.vx < -5)) { out.y = r.y; out.vy = 0; out.x = side < 0 ? Math.max(p.x, x0 - h + 12) : Math.min(p.x, x1 + h - 12); return out; }
+  // in the hole, against its side: held
   out.x = side < 0 ? x0 - h : x1 + h;
   if (side < 0 ? p.vx > 0 : p.vx < 0) out.vx = 0;
   return out;
+}
+
+/** his paws on a hole's edge since he last stood: how long he has hung (s), and where he is being taken (x), or null */
+export interface Paws { hung: number; to: number | null }
+export const newPaws = (): Paws => ({ hung: 0, to: null });
+/**
+ * WHAT A HOLE'S EDGE DOES FOR HIM as he comes up by it (he last stood under this floor, a low storey at most: one who walks into a hole falls, as into any). `steer` his thumb; `low` another ceiling is low over this
+ * one here; `ends` there is floor to stand on beyond the row's ends. His new place and speed, or null
+ */
+export function pawsOn(r: CeilingRow, stones: readonly CeilingStone[], p: Him, was: { x: number; y: number }, paws: Paws, dt: number, now: { steer: number; low: boolean; ends: readonly [boolean, boolean] }): Him | null {
+  // (being taken up: over the edge and in, a few steps of it, whatever his thumb says now)
+  if (paws.to !== null) {
+    const d = paws.to - was.x, go = CEIL.haul * dt, x = Math.abs(d) <= go ? paws.to : was.x + Math.sign(d) * go;
+    if (x === paws.to) paws.to = null;
+    return { x, y: r.y, vx: 0, vy: 0 };
+  }
+  const i = Math.floor((p.x - r.x) / CEIL.w), s = stones[i], mid = stoneLeft(r, i) + CEIL.w / 2;
+  if (!s || isShut(s) || Math.abs(p.x - mid) >= CEIL.hole / 2) return null;
+  if (now.low && was.y > r.y + 0.5 && p.y <= r.y && p.vy < -CEIL.spent) return { ...p, vy: -CEIL.spent };
+  if ((p.y <= r.y && !paws.hung) || p.y > r.y + CEIL.lip || p.vy < -CEIL.lipV) return null;
+  const w = now.steer || (Math.abs(p.vx) > CEIL.drift ? Math.sign(p.vx) : 0), j = i + w, floor = w !== 0 && (j < 0 ? now.ends[0] : j >= stones.length ? now.ends[1] : isShut(stones[j]));
+  if (floor && (p.x - mid) * w > -CEIL.past) { paws.to = mid + w * (CEIL.hole / 2 + CEIL.rim); return pawsOn(r, stones, p, was, paws, dt, now); }
+  if (paws.hung >= CEIL.hang) return null;
+  paws.hung += dt;
+  // (held against his own weight, a step of it: falling, a thumb still down would open his leaf in the hole)
+  return { x: p.x, y: was.y + Math.max(-6, Math.min(3, r.y + CEIL.hangs - was.y)), vx: p.vx, vy: -CEIL.weigh * dt };
 }
 
 /** what is wrong with a row, in words (direct/lay.ts throws them). `floors`: the level's own; `rows`: all of the level's ceilings */
 export function ceilingFaults(r: CeilingRow, floors: ReadonlyArray<{ x0: number; x1: number; y: number; thin?: number }>, rows: readonly CeilingRow[]): string[] {
   const bad: string[] = [], at = `the ceiling at x ${r.x}, y ${r.y}`, w = r.stones.length * CEIL.w;
   if (!r.stones || /[^pFo]/.test(r.stones)) { bad.push(`${at}: stones '${r.stones}': one letter each, p plain, F a face, o a hole`); return bad; }
+  // (DIRECT-52's rule: both open, he would stand on the sliver between them, and his paws would have no side to take him to)
+  const two = r.stones.search(/[Fo][Fo]/);
+  if (two >= 0) bad.push(`${at}: stones ${two + 1} and ${two + 2} both open: a plain one between them, or there is no floor to come up on`);
   // (what he knocks from: the floor under each stone)
   for (let i = 0; i < r.stones.length; i++) {
     const x = stoneLeft(r, i) + CEIL.w / 2, ys = [...floors.filter((q) => q.y > r.y && x > q.x0 && x < q.x1).map((q) => q.y), ...rows.filter((q) => q !== r && q.y > r.y && x > q.x && x < q.x + q.stones.length * CEIL.w).map((q) => q.y)];
     if (!ys.length) { bad.push(`${at}: nothing under stone ${i + 1}: he falls through its hole and out of the world`); continue; }
     const deep = Math.min(...ys) - r.y;
     if (deep - CEIL.thick < 100) bad.push(`${at}: ${deep} over the floor under stone ${i + 1}: his head is at the stone before he hops (${CEIL.storey} is a storey)`);
-    else if (deep > 150 && deep < CEIL.high) bad.push(`${at}: ${deep} over the floor under stone ${i + 1}: neither in his reach nor out of it: ${CEIL.storey}, or ${CEIL.high} where he needs a step`);
+    else if (deep > CEIL.reach && deep < CEIL.high) bad.push(`${at}: ${deep} over the floor under stone ${i + 1}: neither in his reach nor out of it: ${CEIL.storey}, or ${CEIL.high} where he needs a step`);
   }
   if (floors.some((q) => q.y >= r.y - 1 && q.y < r.y + CEIL.thick && q.x0 < r.x + w - 1 && q.x1 > r.x + 1)) bad.push(`${at}: another floor lies in it: it would hold him where a hole is open`);
   return bad;

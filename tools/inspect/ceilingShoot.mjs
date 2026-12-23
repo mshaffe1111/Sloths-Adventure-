@@ -49,6 +49,12 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].map(async ([na
         if (waited !== 'open') throw new Error(`floor ${k + 1} did not open`);
         if (k < 2) { await shot(`floor-${k + 1}-opens`); await page.evaluate(() => { for (let f = 0; f < 12; f++) window.__s.step(); }); await shot(`floor-${k + 1}-open`); }
       } else await page.evaluate((x) => window.__s.walk(x), mid(i));
+      // (the first hole, once with no side said: his paws have the edge, he hangs there, and drops)
+      if (k === 0 && what === 'two') {
+        await page.evaluate(() => { const s = window.__s; s.step({ press: true, jump: true }); for (let f = 1; f < 24; f++) s.step({ press: f === 9, jump: true }); });
+        await shot('floor-1-hangs');
+        if (await page.evaluate((y) => { const s = window.__s, hung = Math.abs(s.p.y - y - 16) < 2; for (let f = 0; f < 60; f++) s.step(); return !hung || s.p.y < y + 130; }, r.y)) throw new Error('he did not hang, or did not drop');
+      }
       const ok = await page.evaluate(([y, right]) => { const s = window.__s; for (let go = 0; go < 6; go++) { s.step({ press: true, jump: true }); for (let f = 1; f < 45; f++) { s.step({ press: f === 9, jump: true, [right ? 'right' : 'left']: f > 14 }); if (s.p.grounded && s.p.y < y + 3) return true; if (s.p.grounded && f > 6) break; } for (let k = 0; k < 6; k++) s.step(); s.walk(s.p.x + (right ? -20 : 20)); } return false; }, [r.y, i === 1 ? (rows[k + 1]?.stones.indexOf('F') ?? 2) > 1 : i < 1]); // (he leans to the side the next face is on)
       await shot(`floor-${k + 1}-${ok ? 'up' : 'NOT-UP'}`);
       if (!ok) throw new Error(`not up through floor ${k + 1}`);

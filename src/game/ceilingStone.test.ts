@@ -7,7 +7,7 @@ import { chairToy } from './direct/chairsToy.ts';
 import { layDirect } from './direct/lay.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { CEILING_TOY, CEILING_WALL as W, ceilingLayout, petalAt } from './direct/ceilingHarness.ts';
-import { CEIL, ceilingFaults, type CeilingRow } from './ceilingStone.ts';
+import { CEIL, ceilingFaults, newPaws, newStone, pawsOn, type CeilingKind, type CeilingRow } from './ceilingStone.ts';
 import type { CeilingPiece } from './pieces/ceilingPiece.ts';
 import { breathNow } from './faceStone.ts';
 
@@ -71,6 +71,27 @@ test('up through a hole, as measured for 7-2: two hops, 135 up, from the middle 
     r.stand(mid(1) - 40, F - 135); for (let i = 0; i < 25; i++) { const x = r.p.x; r.frame({ right: true }); assert.ok(Math.abs(r.p.y - (F - 135)) < 1 && r.p.x - x < 14, `step ${i}: ${r.p.x}, ${r.p.y}`); }
   }
 });
+test('the paws on the edge: whichever hole of three and however late his thumb says a side with floor, he is up, and never bumps the ceiling over it; no side said, or a wall there, he hangs, his feet 16 under, half a second, and drops', () => {
+  for (const set of ['normal', 'easy'] as const) for (const [rows, i, dirs] of [[['pop', 'ppp'], 1, [1, -1]], [['opp', 'ppp'], 0, [1]], [['ppo', 'ppp'], 2, [-1]]] as const) {
+    const { r, C } = on([...rows], set);
+    for (const dir of dirs) for (const late of [0, 0.33, 0.45]) for (const off of [-38, 0, 38]) for (let k = 3; k <= 14; k += 2) {
+      r.stand(mid(i) + off, F); wait(r, 10); const said = C.log.length, h = hops(r, k, dir, k + late / DT);
+      assert.ok(h.up, `${set} ${rows[0]}, ${off} off, second hop at ${k}, a side ${late} s after: not up`);
+      assert.equal(C.log.length, said, 'his head on the next ceiling');
+      wait(r, 12); assert.ok(r.p.grounded && r.p.y === F - 135, `and there he stays: ${r.p.y - F}`);
+    }
+  }
+  for (const [rows, i, dir] of [[['pop', 'ppp'], 1, 0], [['opp', 'ppp'], 0, -1]] as const) {
+    const { r } = on([...rows]); r.stand(mid(i), F); wait(r, 10);
+    let hung = 0; for (let f = 0; f < 80; f++) { r.frame({ press: f === 0 || f === 8, jump: true, left: dir < 0 && f > 20 }); if (Math.abs(r.p.y - (F - 135) - CEIL.hangs) < 1) hung++; if (r.p.grounded && f > 12) break; }
+    assert.ok(hung / 30 > 0.25 && hung / 30 < 0.55, `${rows[0]}: hung ${(hung / 30).toFixed(2)} s`);
+    wait(r, 60); assert.ok(r.p.grounded && r.p.y === F, 'and is down again');
+  }
+  // (never up onto a stone that is open itself)
+  for (const stones of ['op', 'oo']) { const q = pawsOn({ x: 0, y: 0, stones }, [...stones].map((k) => newStone(k as CeilingKind)), { x: 70, y: 10, vx: 0, vy: 0 }, { x: 70, y: 10 }, newPaws(), 0.1, { steer: 1, low: false, ends: [false, false] })!; assert.ok(stones === 'op' ? q.x > 70 && q.y === 0 : q.x === 70 && q.y > 0, `${stones}: ${JSON.stringify(q)}`); }
+  // (from its own floor a hole is a hole: he runs at it and falls)
+  { const { r } = on(['pop', 'ppp']); r.stand(mid(0), F - 135); for (let f = 0; f < 60 && r.p.y < F - 5; f++) r.frame({ right: true }); assert.equal(r.p.y, F, 'he ran over it'); assert.ok(r.p.x < mid(2) - 60); }
+});
 test('in a hole he is held by its sides, never set down elsewhere: every way he moves near a rim, he goes no further in a step than he can', () => {
   for (const set of ['normal', 'easy'] as const) { const { r } = on(['pop', 'ppp'], set);
     for (let off = -70; off <= 70; off += 10) for (const dir of [1, -1]) for (const k of [5, 9, 13]) {
@@ -86,6 +107,8 @@ test('the toy: its petals lie on stone, never over a hole he came by; a ceiling 
   assert.equal(bad({}), '');
   assert.equal(bad({ y: 790 }), '');
   assert.match(bad({ stones: 'Fxp' }), /one letter each/);
+  for (const [two, n] of [['FFp', 1], ['pFo', 2], ['oFp', 1]] as const) assert.match(bad({ stones: two }), new RegExp(`stones ${n} and ${n + 1} both open: a plain one between them`));
+  assert.equal(bad({ stones: 'FpF' }), '');
   assert.match(bad({ y: 900 }), /his head is at the stone before he hops/);
   assert.match(bad({ y: 830 }), /neither in his reach nor out of it/);
   assert.match(bad({ x: 1800 }), /nothing under stone 2/);
