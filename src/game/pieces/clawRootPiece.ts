@@ -61,6 +61,7 @@ function paint(r: ClawRoot): Pic {
       const ex = f.end < 0 ? r.x0 : r.x1, y = r.y + h / 2, drop = f.y - y, d = f.end, foot = f.y + (f.wet ? SINK : 7);
       limb(c, curve([ex - d * 74, y + 2], [ex - d * 30, y + 6], [ex - d * 6, y + drop * 0.35], [ex + d * 4, foot], 14), (u) => 17 - 8 * u);
       limb(c, curve([ex - d * 20, y], [ex + d * 26, y - 3], [f.x + d * 2, y + drop * 0.2], [f.x + d * 4, foot]), (u) => h * 0.92 - (h * 0.92 - 17) * Math.min(1, u * 1.15), f.wet);
+      { const L = curve([ex - d * 20, y], [ex + d * 26, y - 3], [f.x + d * 2, y + drop * 0.2], [f.x + d * 4, foot]).slice(1, 9); c.beginPath(); L.forEach(([x, q], i) => c.lineTo(x + d * (i / 8) * 7, q - h * 0.36 * (1 - i / 11))); c.strokeStyle = BARK.pale; c.lineWidth = 5; c.globalAlpha = 0.85; c.stroke(); c.globalAlpha = 1; }
       if (!f.wet) for (const [dx, l] of [[-1, 24], [1, 28], [0.3, 15]] as const) limb(c, curve([f.x + d * 3, f.y - 13], [f.x + dx * l * 0.5, f.y - 9], [f.x + dx * l * 0.9, f.y - 4], [f.x + dx * l * 1.2, f.y + 5], 8), (u) => 10 - 7 * u);
     }
     // under the water's top it goes from sight
@@ -105,8 +106,25 @@ function paint(r: ClawRoot): Pic {
       }
       c.strokeStyle = `rgba(25,20,17,${a})`; c.lineWidth = 1.5; c.stroke();
     }
-    // the light along its top
-    c.beginPath(); for (let i = 0; i <= n; i++) { const t = i / n; if (covered(t * w)) c.moveTo(t * w, top(t) + 3.2); else c.lineTo(t * w, top(t) + 3.2); } c.strokeStyle = 'rgba(206,199,180,0.6)'; c.lineWidth = 2; c.stroke();
+    // THE WAY ON IS THE LIGHTEST WOOD IN THE PICTURE: its top edge worn pale from end to end (the light from above on wood that paws go over), its lower side uneven
+    const span = (x0: number, x1: number) => {
+      const m = Math.max(2, Math.round((x1 - x0) / 9)), deep = (k: number) => 8.5 + 2.4 * Math.sin(k * 1.7 + at(r, 5) * 6) + 1.6 * Math.sin(k * 0.61);
+      const y = (k: number) => top(Math.min(1, Math.max(0, (x0 + ((x1 - x0) * k) / m) / w)));
+      c.beginPath(); for (let k = 0; k <= m; k++) c.lineTo(x0 + ((x1 - x0) * k) / m, y(k) - 2);
+      for (let k = m; k >= 0; k--) c.lineTo(x0 + ((x1 - x0) * k) / m, y(k) + deep(k)); c.closePath();
+      const e = c.createLinearGradient(0, -2, 0, 13); e.addColorStop(0, '#fbf1d3'); e.addColorStop(0.45, BARK.pale); e.addColorStop(1, BARK.worn); c.fillStyle = e; c.fill();
+      c.beginPath(); for (let k = 0; k <= m; k++) c.lineTo(x0 + ((x1 - x0) * k) / m, y(k) + deep(k)); c.strokeStyle = 'rgba(31,26,23,0.45)'; c.lineWidth = 1.2; c.stroke();
+    };
+    let from = -14;
+    for (const [a, b] of [...wood].sort((p, q) => p[0] - q[0])) { if (a + 26 > from) span(from, a + 26); from = Math.max(from, b - 26); }
+    if (from < w) span(from, w + 14);
+    // (under a tree the way on is underneath: there the worn edge runs along its belly, so the pale line goes from end to end)
+    for (const [a, b] of wood) {
+      const x0 = Math.max(-6, a - 8), x1 = Math.min(w + 6, b + 8), m = Math.max(2, Math.round((x1 - x0) / 9)), y = (k: number) => low(Math.min(1, Math.max(0, (x0 + ((x1 - x0) * k) / m) / w)));
+      c.beginPath(); for (let k = 0; k <= m; k++) c.lineTo(x0 + ((x1 - x0) * k) / m, y(k) + 2);
+      for (let k = m; k >= 0; k--) c.lineTo(x0 + ((x1 - x0) * k) / m, y(k) - (8 + 2.2 * Math.sin(k * 1.9 + at(r, 6) * 6)) * Math.min(1, k / 2, (m - k) / 2));
+      c.closePath(); c.fillStyle = '#dcc89c'; c.fill(); c.strokeStyle = 'rgba(31,26,23,0.4)'; c.lineWidth = 1.2; c.stroke();
+    }
     // and his claws in it, in threes
     for (const [i, q] of worn.entries()) {
       const t = q.x / w, y = q.under ? low(t) - 1 : top(t) + 1, d = q.under ? -1 : 1, lean = (at(r, i + 100) - 0.5) * 8;
@@ -133,6 +151,8 @@ function paint(r: ClawRoot): Pic {
   });
 }
 
+/** the tree itself, a step darker than the root he takes: never the lightest wood */
+const TREE = { ...BARK, lit: '#5d574d', body: '#464139', shade: '#35312b', belly: '#221f1b' };
 /** a step dimmer: the stilt roots, back behind him */
 const DIM = { ...BARK, lit: '#4d4941', body: '#38342f', shade: '#2b2824', belly: '#1d1a18' };
 /** the trunk's stilt roots, one picture: arched out of its foot and down to the ground or the bed, dimmer still under clear water, gone under gray */
@@ -169,7 +189,7 @@ function upright(r: ClawRoot, x0: number, x1: number, y0: number, y1: number, ki
     if (flare) for (const i of [2, 1, 0]) for (const d of [-1, 1] as const) {
       const ex = d < 0 ? x0 : x1, far = Math.min(SPREAD - i * 26, d < 0 ? x0 - r.x0 - 4 : r.x1 - x1 - 4), a = at(r, n * 17 + i * 5 + d);
       if (far < 12) continue;
-      limb(c, curve([ex - d * (10 + i * 0.13 * w), y1 - 96 + i * 16], [ex - d * (4 + i * 0.1 * w), y1 - 34 + i * 10], [ex + d * far * 0.25, y1 + 3 + i * 9], [ex + d * far, y1 + 7 + i * 10 + a * 3]), (u) => (24 - i * 3) * (1 - u) ** 0.75 + 3);
+      limb(c, curve([ex - d * (10 + i * 0.13 * w), y1 - 96 + i * 16], [ex - d * (4 + i * 0.1 * w), y1 - 34 + i * 10], [ex + d * far * 0.25, y1 + 3 + i * 9], [ex + d * far, y1 + 7 + i * 10 + a * 3]), (u) => (24 - i * 3) * (1 - u) ** 0.75 + 3, false, TREE);
     }
     const sides = () => { c.lineTo(x0 + 2, y1 - (flare ? 74 : 0)); if (flare) c.quadraticCurveTo(x0 + 1, y1 - 22, x0 - 20, y1 + 4); };
     c.beginPath(); c.moveTo(x0 + 2, y0 + (kind === 'stump' ? 14 : 0)); sides();
@@ -183,13 +203,13 @@ function upright(r: ClawRoot, x0: number, x1: number, y0: number, y1: number, ki
     if (kind === 'stump') { const m = Math.max(4, Math.round(w / 16)); for (let i = m; i >= 0; i--) c.lineTo(x0 + (i / m) * w, y0 + (i % 2 ? -9 * at(r, n * 31 + i) : 5 + 9 * at(r, n * 31 + i))); }
     c.closePath();
     const g = c.createLinearGradient(x0, 0, x1, 0);
-    for (const [k, col] of [[0, BARK.shade], [0.22, BARK.lit], [0.5, BARK.body], [0.8, BARK.shade], [1, BARK.belly]] as const) g.addColorStop(k, col);
+    for (const [k, col] of [[0, TREE.shade], [0.22, TREE.lit], [0.5, TREE.body], [0.8, TREE.shade], [1, TREE.belly]] as const) g.addColorStop(k, col);
     c.fillStyle = g; c.fill();
     c.save(); c.clip();
     for (let i = 1, k = Math.round(w / 14); i < k; i++) {
       const x = x0 + (i * w) / k, a = at(r, i * 7 + n), spread = (y: number) => (flare && y > y1 - 74 ? ((x - (x0 + x1) / 2) / w) * 40 * ((y - y1 + 74) / 74) ** 2 : 0);
       c.beginPath(); for (let y = y0 - 10; y <= y1 + (flare ? 30 : 8); y += 10) c.lineTo(x + spread(y) + Math.sin(((y - y0) / RUN) * Math.PI * 2 * (1 + (i % 3)) + a * 6) * 3, y);
-      c.strokeStyle = i % 3 ? 'rgba(25,20,17,0.6)' : 'rgba(170,162,146,0.35)'; c.lineWidth = i % 3 ? 1.8 : 1.3; c.stroke();
+      c.strokeStyle = i % 3 ? 'rgba(25,20,17,0.6)' : 'rgba(120,113,100,0.3)'; c.lineWidth = i % 3 ? 1.8 : 1.3; c.stroke();
     }
     c.restore();
     c.strokeStyle = INK; c.lineWidth = 3;
