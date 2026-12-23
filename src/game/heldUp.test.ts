@@ -55,6 +55,17 @@ test("a claw's root (World 6, clawRoot.ts): held by its trunk, or by a foot in t
   const red = (r: object) => say({ ...at, clawRoots: [{ ...root, ...r }] }).length;
   assert.deepEqual([red({ trunk: { x0: 400, x1: 500 } }), red({ feet: [{ x: 900, y: 1600, wet: true }] }), red({ feet: [{ x: 60, y: 1500 }] }), red({ feet: [{ x: 700, y: 1500 }] }), red({})], [0, 0, 0, 1, 1]);
 });
+test("a claw's root that grows out of a stilt or a wall beside it (ENG-W6CLAW): held by what is really there; a stilt with a bare top holds nothing", () => {
+  const root = { x0: 1000, x1: 1300, y: 500 }, stilt = { x: 980, w: 64, top: -900, foot: 900, bare: false }, on = (x: number, what: string) => ({ ...root, grown: [{ end: -1, x, w: 64, on: what }] });
+  const red = (clawRoots: object[], more: object = {}) => heldUp({ config: { id: 't', levelHeight: 1200, worldIndex: 6 }, platforms: [], clawRoots, ...more } as never).all.filter((h) => !h.by).length;
+  assert.equal(red([on(980, 'stilt')], { stiltRoots: [stilt] }), 0);
+  assert.equal(red([on(980, 'stilt')]), 1, 'the row says a stilt, and none stands there');
+  assert.equal(red([on(980, 'stilt')], { stiltRoots: [{ ...stilt, bare: true }] }), 2, 'the stilt and the root on it');
+  assert.equal(red([on(980, 'stilt')], { stiltRoots: [{ ...stilt, foot: 400 }] }), 1, 'it ends above the root');
+  const wall = { id: 1, x: 700, y: 450, width: 290, height: 400, type: 'solid', style: 'moss_stone' };
+  assert.equal(red([on(990, 'wall')], { platforms: [wall] }), red([], { platforms: [wall] }));
+  assert.equal(red([on(990, 'wall')]), 1);
+});
 
 test('a row of World 5 this check does not know is named, never passed in silence', () => {
   const st = stage('5-5') as HeldStage & { proto: { w5: Record<string, unknown> } };
