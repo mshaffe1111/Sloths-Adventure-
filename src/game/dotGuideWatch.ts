@@ -256,3 +256,13 @@ export class StruggleWatch {
     return { kind: 'stuck', key: `struggle:stuck:${Math.round(this.clock / 1000)}`, text: STRUGGLE_LINES.stuck };
   }
 }
+
+/** how far under his feet a floor still is one he hops on (px): more than a jump's own rise */
+const FLOOR_UNDER = 260;
+/** What he does now needs his eyes (TickEnv.eyes): he is on a vine or a rope, or in the air with no floor under him. A hop on a floor does not */
+export function needsEyes(v: GuideView): boolean {
+  if (v.flight) return false;
+  if (v.climbing || v.swinging || v.hanging) return true;
+  if (v.grounded) return false;
+  return !v.platforms.some((p) => !p.broken && v.px >= p.x && v.px <= p.x + p.width && p.y >= v.py - 4 && p.y <= v.py + FLOOR_UNDER);
+}

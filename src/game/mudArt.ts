@@ -39,8 +39,9 @@ const cell: Partial<Record<MudFrame, Pic>> = {};
 /** a picture by its painted name: the one place a painted frame drops in */
 export function mudPic(name: MudFrame, i = 0): Pic | null {
   if (name === 'lump' || name === 'puddle' || name === 'crab') {
-    const img = sheet(name === 'crab' ? 'crab' : 'mud');
-    if (!img) return null;
+    const raw = sheet(name === 'crab' ? 'crab' : 'mud');
+    if (!raw) return null;
+    const img = name === 'crab' ? raw : (clods ??= clay(raw));
     const c = (cell[name] ??= { img, x: 0, y: 0, w: 0, h: 0 });
     c.img = img;
     if (name === 'crab') { c.x = i * 176; c.w = 176; c.h = 150; } else if (name === 'lump') { c.x = i * 144; c.w = c.h = 144; } else { c.x = 720; c.w = 480; c.h = 144; }
@@ -61,13 +62,44 @@ export function mudPic(name: MudFrame, i = 0): Pic | null {
   const f = MUD_FRAMES[name];
   return (cell[name] ??= { img: had, x: 0, y: 0, w: f.w * DENSITY, h: f.h * DENSITY });
 }
+/** the clods and the puddle, toward the clay: made once from the sheet */
+let clods: CanvasImageSource | null = null;
+function clay(img: HTMLImageElement): CanvasImageSource {
+  if (typeof document === 'undefined' || !img.width) return img;
+  const c = document.createElement('canvas'), g = c.getContext('2d');
+  if (!g) return img;
+  c.width = img.width; c.height = img.height;
+  g.drawImage(img, 0, 0);
+  toClay(c);
+  return c;
+}
 export function warmMud(holds: Iterable<DigHolds | undefined>): void {
   sheet('mud');
   mudPic('bubble');
   for (const h of holds) if (h === 'crab') sheet('crab'); else if (h === 'spoon' || h === 'lunch') mudPic(h);
 }
 
-const INK = '#2e2119', CLAY = '#6f543f', WET = '#faf2e4';
+const INK = '#29231f', CLAY = '#625a50', WET = '#ddd9cf';
+/** ONE LOOK FOR ALL OF WORLD 6 (the lead, 12-23: brown and shiny by night it read as chocolate; the evening of 6-4 made the same paint the gray clay it should be): every mud
+ *  picture is drawn toward this gray, this much, in every hour, and its shine is a wet film, never a glaze */
+export const MUD_CLAY = { tone: '#6c675f', k: 0.6, shine: 0.5 } as const;
+/** this canvas's whole picture drawn toward the clay; what is clear stays clear. At a bake only */
+let copy: HTMLCanvasElement | null = null;
+export function toClay(canvas: HTMLCanvasElement): void {
+  const g = canvas.getContext('2d'), c = (copy ??= document.createElement('canvas')), q = c.getContext('2d'), w = canvas.width, h = canvas.height;
+  if (!g || !q || !w || !h) return;
+  c.width = w; c.height = h;
+  q.drawImage(canvas, 0, 0);
+  g.save();
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  g.globalCompositeOperation = 'color'; g.globalAlpha = MUD_CLAY.k; g.fillStyle = MUD_CLAY.tone;
+  g.fillRect(0, 0, w, h);
+  g.globalCompositeOperation = 'destination-in'; g.globalAlpha = 1;
+  g.drawImage(c, 0, 0);
+  g.restore();
+  // (the copy is not kept: a wall's is two megabytes)
+  c.width = c.height = 1;
+}
 const PAINT: Record<'bubble' | 'cloud' | 'print' | 'spoon' | 'lunch', (g: G, w: number, h: number) => void> = {
   bubble(g, w, h) {
     g.beginPath(); g.arc(w / 2, h / 2, w / 2 - 2, 0, 7); g.fillStyle = CLAY; g.fill(); g.strokeStyle = INK; g.lineWidth = 2.2; g.stroke();
@@ -76,7 +108,7 @@ const PAINT: Record<'bubble' | 'cloud' | 'print' | 'spoon' | 'lunch', (g: G, w: 
   cloud(g, w, h) {
     for (const [x, y, r, a] of [[0.5, 0.56, 0.36, 0.8], [0.3, 0.52, 0.24, 0.55], [0.7, 0.48, 0.26, 0.55], [0.48, 0.32, 0.24, 0.48]] as const) {
       const q = g.createRadialGradient(x * w, y * h, 0, x * w, y * h, r * w);
-      q.addColorStop(0, `rgba(104, 74, 50, ${a})`); q.addColorStop(0.55, `rgba(112, 82, 56, ${0.55 * a})`); q.addColorStop(1, 'rgba(112, 82, 56, 0)');
+      q.addColorStop(0, `rgba(92, 84, 74, ${a})`); q.addColorStop(0.55, `rgba(100, 92, 82, ${0.55 * a})`); q.addColorStop(1, 'rgba(100, 92, 82, 0)');
       g.fillStyle = q; g.fillRect(0, 0, w, h);
     }
   },
@@ -272,7 +304,7 @@ export function bakeBody(canvas: HTMLCanvasElement, row: DigRow, box: { x: numbe
     g.globalAlpha = 0.4; g.drawImage(paint.img, 1210, 10, 124, 124, xa, base - 90, xb - xa, 150); g.globalAlpha = 1;
     g.strokeStyle = 'rgba(214, 178, 138, 0.34)'; g.lineWidth = 5; layer(-1); g.stroke();
     g.restore();
-    tips.forEach(([x, y, r], i) => { if (rnd(k * 23 + i) < 0.42) return; g.strokeStyle = 'rgba(255, 247, 232, 0.86)'; g.lineWidth = 2; g.beginPath(); g.moveTo(x - r * 0.45, y - 11); g.quadraticCurveTo(x - r * 0.6, y - 5, x - r * 0.2, y - 2.6); g.stroke(); });
+    tips.forEach(([x, y, r], i) => { if (rnd(k * 23 + i) < 0.42) return; g.strokeStyle = `rgba(255, 247, 232, ${0.86 * MUD_CLAY.shine})`; g.lineWidth = 2; g.beginPath(); g.moveTo(x - r * 0.45, y - 11); g.quadraticCurveTo(x - r * 0.6, y - 5, x - r * 0.2, y - 2.6); g.stroke(); });
   }
   // darker toward the foot, and on the side away from the light
   const shade = (a: [number, number, number, number], stops: Array<[number, string]>) => { const q = g.createLinearGradient(...a); for (const [u, c] of stops) q.addColorStop(u, c); g.fillStyle = q; g.fillRect(row.x0 - BULGE.side, row.top - BULGE.top, W, H); };
@@ -285,8 +317,8 @@ export function bakeBody(canvas: HTMLCanvasElement, row: DigRow, box: { x: numbe
     g.strokeStyle = 'rgba(214, 180, 142, 0.45)'; g.lineWidth = 2.2; for (const k of [-1, 0, 1]) { g.beginPath(); g.moveTo(x + d * 6, y + k * 9 - 4); g.quadraticCurveTo(x + d * 17, y + k * 9 - 1, x + d * 24, y + k * 9 + 5); g.stroke(); }
   }
   // the wet shine along its edge: under the outline, on the light's side whole, on the far side only here and there
-  outline(); g.strokeStyle = 'rgba(255, 240, 216, 0.34)'; g.lineWidth = 9; g.setLineDash([64, 20, 30, 44]); g.stroke();
-  outline(); g.strokeStyle = 'rgba(255, 250, 240, 0.72)'; g.lineWidth = 6.4; g.setLineDash([26, 70, 14, 96]); g.lineDashOffset = 18; g.stroke(); g.setLineDash([]); g.lineDashOffset = 0;
+  outline(); g.strokeStyle = `rgba(255, 240, 216, ${0.34 * MUD_CLAY.shine})`; g.lineWidth = 9; g.setLineDash([64, 20, 30, 44]); g.stroke();
+  outline(); g.strokeStyle = `rgba(255, 250, 240, ${0.72 * MUD_CLAY.shine})`; g.lineWidth = 6.4; g.setLineDash([26, 70, 14, 96]); g.lineDashOffset = 18; g.stroke(); g.setLineDash([]); g.lineDashOffset = 0;
   outline(); g.strokeStyle = INK; g.lineWidth = 3; g.stroke();
   g.restore();
   // a petal in it shows through a hollow
@@ -300,5 +332,6 @@ export function bakeBody(canvas: HTMLCanvasElement, row: DigRow, box: { x: numbe
     }
   }
   g.globalCompositeOperation = 'source-over';
+  toClay(canvas);
   return true;
 }

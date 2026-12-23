@@ -1,0 +1,59 @@
+/** 7-6 in gray (DIRECT-58; direct/level76.ts), on the real engine. Its last floor alone: palmToy.test.ts; its halls alone: digThree.test.ts. */
+import './headlessDom.ts';
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { chairToy } from './direct/chairsToy.ts';
+import { LEVEL_76, level76Layout, MARKS_76 } from './direct/level76.ts';
+import { BAY } from './dugHall.ts';
+import { play76 } from '../../tools/difficulty/level76Hand.ts';
+import type { DugHallPiece } from './pieces/dugHallPiece.ts';
+
+const BOTH = ['normal', 'easy'] as const;
+
+test('it lays on both settings: three digs, each with its own hall, each hall under the last, a flag on every sill', () => {
+  for (const s of BOTH) {
+    const r = chairToy(LEVEL_76, level76Layout, s), halls = (r.e as unknown as { pieces: Array<{ kind: string }> }).pieces.filter((q) => q.kind === 'dugHall') as unknown as DugHallPiece[], M = MARKS_76[s];
+    assert.deepEqual(halls.map((q) => [q.hall.x0, q.hall.y]), M.halls.map((q) => [q.x0, q.y]));
+    M.halls.forEach((h, k) => { assert.ok(h.out > h.y); if (k) assert.equal(h.y, M.halls[k - 1].out); });
+    const flags = (r.e as unknown as { currentStage: { checkpoints: Array<{ x: number }> } }).currentStage.checkpoints.map((q) => q.x);
+    for (const h of M.halls) assert.ok(flags.some((x) => x > h.x0 - 140 && x < h.x0), `a flag before the hall at ${h.x0}`);
+    assert.ok(flags.some((x) => x > M.halls[2].x0 + 9 * BAY.w && x < M.palm.a), 'and one before the last floor');
+  }
+});
+
+test('a miss on the three tiles is a heart and the ledge he left (Easy: only the ledge)', () => {
+  for (const s of BOTH) {
+    const r = chairToy(LEVEL_76, level76Layout, s), b = MARKS_76[s].beats.find((q) => q.name.startsWith('4'))!, hp = r.p.hp;
+    r.stand(b.x0 + 200, b.y);
+    for (let k = 0; k < 30 && r.p.x < b.x0 + 320; k++) r.frame({ right: true });
+    let fell = false;
+    for (let k = 0; k < 150; k++) { r.frame({}); fell ||= r.p.y > b.y + 300; }
+    assert.ok(fell, 'the tile went from under him');
+    assert.deepEqual([r.p.y, r.p.x < b.x0 + 260, r.p.hp], [b.y, true, hp - (s === 'normal' ? 1 : 0)]);
+  }
+});
+
+test('4: nobody goes over the low roof; the cracked stone is the only way on, and it takes his own head to bring it down', () => {
+  for (const s of BOTH) {
+    const r = chairToy(LEVEL_76, level76Layout, s), M = MARKS_76[s], O = M.once, y = M.beats[3].y;
+    // from the ground before it, the highest he gets, at the wall over the doorway: he stays on this side of it
+    r.stand(O.a - 90, y);
+    let up = 0;
+    for (let k = 0; k < 40; k++) { r.frame({ right: r.p.y < y - 60, jump: true, press: k === 0 || k === 12 }); up = Math.max(up, y - r.p.y); if (r.p.y < y - 150) assert.ok(r.p.x < O.a, 'over the top'); }
+    assert.ok(up > 150);
+    // under the cracked stones, running right with a hop now and then at the far wall: he never gets on
+    r.stand(O.k1 - 60, y);
+    for (let k = 0; k < 200; k++) r.frame({ right: true, jump: k % 40 < 12, press: k % 40 === 0 });
+    assert.ok(r.p.x < O.k1 && r.p.y > y - 60, `he is at ${r.p.x.toFixed(0)}, ${(y - r.p.y).toFixed(0)} up`);
+  }
+});
+
+test('from the first step to the door: three hands, both settings, nothing lost on the way; never under two minutes', () => {
+  for (const s of BOTH) for (const who of ['sure', 'ordinary', 'child'] as const) {
+    const q = play76(s, who, 1);
+    assert.ok(q.out, `${s} ${who}: ${q.at}`);
+    assert.equal(q.lost, 0, `${s} ${who}`);
+    assert.deepEqual(q.beats.map((b) => b.name), MARKS_76[s].beats.map((b) => b.name));
+    assert.ok(q.real >= 120, `${s} ${who}: ${q.real.toFixed(0)} s`);
+  }
+});

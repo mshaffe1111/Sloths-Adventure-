@@ -6,8 +6,8 @@
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import type { Platform } from '../types.ts';
 import { sound } from '../audio.ts';
-import { FACE, GATE, breathNow, faceLook, stoneLook, newFaceRun, stepFace, drowse, type FaceEvent, type FaceLaid, type FaceRun } from '../faceStone.ts';
-import { drawDust, drawFaceStone, drawGate, drawGroove, drawOwnGroove } from '../faceArt.ts';
+import { FACE, GATE, breathNow, faceLook, stoneLook, shineHead, shineWalls, SHINE, newFaceRun, stepFace, drowse, type FaceEvent, type FaceLaid, type FaceRun } from '../faceStone.ts';
+import { drawDust, drawFaceStone, drawGate, drawGroove, drawOwnGroove, drawShine, drawWallShine } from '../faceArt.ts';
 import { liftOver } from '../puzzlePlay.ts';
 
 /** half his body, as the walls hold him (engine.ts): a stone coming up beside him moves him aside, never through him */
@@ -25,6 +25,8 @@ export class FacePiece implements StagePiece {
   private readonly his = { x: 0, y: 0 };
   private ask: Array<Platform | undefined> = [];
   private stone: Array<Platform | undefined> = [];
+  /** a finger that has bent away (FaceRow.bends): since when (s) */
+  private sunk: number[] = [];
   /** the tiles that may come to lie on each asking stone (crackTile.ts) */
   private weights: Platform[][] = [];
 
@@ -46,6 +48,7 @@ export class FacePiece implements StagePiece {
     this.rows.forEach((l, i) => {
       const r = this.runs[i], s = this.stone[i];
       if (!s) return;
+      this.sunk[i] = this.ask[i]?.broken ? (this.sunk[i] ?? 0) + dt : 0;
       if (l.after !== undefined) drowse(r, this.runs[l.after]);
       const rides = p.grounded && host.standingOnId === l.stone;
       const across = p.x + HALF > s.x + 1 && p.x - HALF < s.x + s.width - 1;
@@ -63,7 +66,7 @@ export class FacePiece implements StagePiece {
       if (ev) {
         this.log.push({ t: host.t, row: i, what: ev });
         if (ev === 'heard' || ev === 'peek') sound.playStoneHears();
-        else if (ev === 'move' || ev === 'back') sound.playPuzzle('lift');
+        else if (ev === 'move' || ev === 'back') sound.playCrumble(); // (stone on stone: 'lift' is a rope and leaves; SCOUT-W7, the lead)
         else if (ev === 'top' || ev === 'shut') sound.playRock();
       }
     });
@@ -112,14 +115,25 @@ export class FacePiece implements StagePiece {
     this.rows.forEach((l, i) => {
       const a = this.ask[i], s = this.stone[i], r = this.runs[i];
       if (!a || !s || Math.max(a.x + a.width, s.x + s.width) < x0 || Math.min(a.x, s.x) > x1) return;
-      const look = faceLook(r), his = this.his;
+      const look = faceLook(r, l.gate), his = this.his;
       his.x = host.player.x; his.y = host.player.y - 50;
+      const lit = shineHead(l, r);
+      if (lit !== null) {
+        const walls = shineWalls(l, r)!;
+        drawShine(ctx, s.x, s.width, lit, s.y);
+        drawWallShine(ctx, Math.min(a.x, s.x), Math.max(a.x + a.width, s.x + s.width) - Math.min(a.x, s.x), SHINE.wide, walls.y, s.y, walls.u, r.t);
+      }
+      // (a finger that bent away takes its pole down with it)
+      const sunk = a.broken ? this.sunk[i] ?? 0 : 0, down = 0.5 * SHINE.g * sunk * sunk;
+      if (sunk > SHINE.sinks) { drawFaceStone(ctx, s.x, s.y, s.width, l.baseY + FACE.h, stoneLook(r), his); return; }
+      if (sunk) { ctx.save(); ctx.translate(0, down); }
       drawGroove(ctx, l.groove, look.light);
+      if (sunk) { drawFaceStone(ctx, a.x, a.y, a.width, a.y + a.height, look, his); ctx.restore(); }
       if (!l.gate && (r.phase === 'move' || (r.phase === 'back' && r.up < l.rise))) drawDust(ctx, s.x, s.width, l.baseY, r.t);
-      if (a !== s) drawFaceStone(ctx, a.x, a.y, a.width, a.y + FACE.h, look, his);
+      if (a !== s && !a.broken) drawFaceStone(ctx, a.x, a.y, a.width, a.y + (a.type === 'fragile' ? a.height : FACE.h), look, his);
       const peeks = a !== s && r.phase === 'shut' && r.peek > 0;
       if (peeks) { his.x = a.x + a.width / 2; his.y = a.y; }
-      if (l.gate) { drawGate(ctx, s.x, l.baseY, s.width, s.y + l.gate.h, stoneLook(r), his, r.phase === 'back' ? r.t : 0); return; }
+      if (l.gate) { drawGate(ctx, s.x, l.baseY, s.width, s.y + l.gate.h, stoneLook(r, l.gate), his, r.phase === 'back' ? r.t : 0); return; }
       drawFaceStone(ctx, s.x, s.y, s.width, l.baseY + FACE.h, a === s ? look : stoneLook(r), his);
       if (a === s) drawOwnGroove(ctx, s.x, s.y, s.width, look.light);
     });
