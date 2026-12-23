@@ -30,7 +30,7 @@ function drawBrow(t,W,H){S=state(t);const w=drawAt();
   for(const[d,y,v]of S.tips)drawTips(d,y,v);
   drawFace({x:X0,y:S.y,tilt:S.tilt,left:S.left,right:S.right,open:S.open,look:0});
   const on=a=>S.y+(a-X0)*Math.tan(S.tilt);sentries(t,on);pokey({x:S.p,y:on(S.p),f:S.f,go:S.go});
-  if(t>END+2.4)al(ez(u(t,END+2.4,END+2.9)),()=>{x.fillStyle='#fff1b8';x.font='700 54px system-ui,sans-serif';x.textAlign='center';x.fillText('GOOD.',HALL/2,S.y-150);x.textAlign='left'});
+  if(t>END+2.4)drawWords(S.y,t-END-2.4);
   x.restore()}
 const drawAt=()=>0;
 // the three: no hats, moss (ruled). They stand where he was half a second ago, 32 px apart; at the very end the moss goes up and stays up
