@@ -88,6 +88,8 @@ export interface GeneratedStage {
   ledges?: import('./phrase.ts').ListeningLedge[];
   /** a direct level's painted backdrops (backdrop.ts; pieces/backdropPiece.ts): a tall painted scene stood in the world behind everything */
   backdrops?: import('./backdrop.ts').Backdrop[];
+  /** the great tree's limbs (limbLine.ts; pieces/backdropPiece.ts draws them) */
+  limbs?: import('./limbLine.ts').Limb[];
   /** (ENG-W5C) up in the crown: where the forest floor behind fades to the view from the trees (direct/lay.ts DirectLayout.crown) */
   crown?: { from: number; over: number };
   /** a direct level's HUM COMPASS point (humPoint.ts; pieces/humPiece.ts): a low hum there, louder as he nears it. Read by nothing else */
