@@ -1,6 +1,6 @@
 # ENG-STEPFOOT: the square hole at the foot of a step, then the black slabs at a bank's end
 
-STATE, 12-22, 9:45 PM ET: for live main take **5109c5df7a6bb2037b5a0097d86d08414afe9501** (main 88d80496 + the 11 pace commits + 5 for World 5's rock and
+STATE, 12-22, 9:45 PM ET: for live main take **5109c5df7a6bb2037b5a0097d86d08414afe9501** (main 88d80496 + the 11 pace commits + 4 for World 5's rock and
 band; sections 8, 9, 11). For the World 5 join the pace alone is 11395e2b5; the rock is not cut for the join yet.
 
 Earlier: two hashes on `t-eng-stepfoot`, base main db5991b365c2410e8af774c5fe2ec930d96f5807. Drawing only.
@@ -234,7 +234,7 @@ Advice, nothing built: the roots' SHAPE never changes, only its colour. Make the
 The title card stands no longer: 5-1 main 3.5, 3.4 s, merge 3.4, 2.9; 1-1 main 3.5, 3.2 s, merge 2.9, 3.0.
 
 ## 11. The rock's softer edge and the band under the grass, World 5 (the lead's orders of 8:30 and 9:04 PM)
-**5109c5df7a6bb2037b5a0097d86d08414afe9501**, five commits on 5881719cb, which it replaces. The look of the rock was the lead's yes at 9:04 PM; the
+**5109c5df7a6bb2037b5a0097d86d08414afe9501**, four commits on 5881719cb, which it replaces. The look of the rock was the lead's yes at 9:04 PM; the
 band's sheet is sent with this. Sheets, before above after, the real page: stills/rock-edge/ (sheet-5-1, sheet-5-2-5-4, sheet-band).
 - The rock was solid from its face in to one width, so its inner side copied the face; on a low step it reached in past the bank's own back and
   the higher bank's earth cut it off upright. Now a small mask breaks it up into the earth, and on a low step it keeps inside its own bank.
