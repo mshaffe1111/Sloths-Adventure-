@@ -20,3 +20,31 @@ export function seenAfter(bot: object, key: string, since: number, was: number):
   k.since = since;
   return k.seen;
 }
+
+/**
+ * THE HAND THAT SWIMS: in the water, and in the leap out of it till he stands or holds something, the bot's thumb comes as late as the hand's: every new way he
+ * steers after SEE and 0 to HANDS.late more, a flick up after 0 to half of that (he sees the root he leaps coming), and one change in HANDS.early he dreams through for DREAMS s.
+ * Off unless HAND_EYE names a hand; `HAND_LOOK` (s): the first time he is at each new stretch of LOOKS px in the water he stops and looks that long (what somebody new to it needs).
+ */
+type P = { left?: boolean; right?: boolean; up?: boolean; down?: boolean; jump?: boolean; press?: boolean };
+const DREAMS = 1, LOOKS = 400, HOLD = 0.28;
+interface Thumb { r: number; wet: number; out: P; due: number; press: number; jump: number; seen: Set<number>; look: number }
+const thumbs = new WeakMap<object, Thumb>();
+export function lateThumb(bot: object, t: number, p: { swim?: unknown; grounded: boolean; climbing: boolean; hanging?: boolean; x: number }, pad: P): P {
+  const env = process.env.HAND_EYE, who = env === 'own' ? OWN[EYE.bot] : (env as Who | undefined), look = Number(process.env.HAND_LOOK ?? 0), [lx0, lx1] = (process.env.HAND_LOOK_AT ?? '-1e9:1e9').split(':').map(Number);
+  if (!who || !HANDS[who]) return pad;
+  let m = thumbs.get(bot);
+  if (!m) thumbs.set(bot, (m = { r: (EYE.seed * 104729 + 58) >>> 0, wet: -9, out: {}, due: NaN, press: NaN, jump: -9, seen: new Set(), look: -9 }));
+  const H = HANDS[who], rnd = () => (m!.r = (Math.imul(m!.r, 1664525) + 1013904223) >>> 0) / 4294967296;
+  if (p.swim) m.wet = t;
+  if (!p.swim && (p.grounded || p.climbing || p.hanging || t - m.wet > 1.5)) { m.out = pad; m.due = NaN; m.press = NaN; m.jump = -9; return pad; }
+  const key = (q: P) => `${+!!q.left}${+!!q.right}${+!!q.up}${+!!q.down}`;
+  if (look > 0 && p.swim && p.x >= lx0 && p.x <= lx1) { const k = Math.round(p.x / LOOKS); if (!m.seen.has(k)) { m.seen.add(k); m.look = t + look * (0.5 + rnd()); } }
+  if (key(pad) === key(m.out)) m.due = NaN;
+  else if (Number.isNaN(m.due)) m.due = t + SEE + rnd() * H.late + (rnd() < 1 / H.early ? DREAMS : 0);
+  if (t >= m.due) { m.out = { ...pad }; m.due = NaN; }
+  if (pad.press && Number.isNaN(m.press)) m.press = t + rnd() * H.late * 0.5;
+  const press = t >= m.press; if (press) { m.press = NaN; m.jump = t + HOLD; }
+  if (t < m.look) return {};
+  return { left: m.out.left, right: m.out.right, up: m.out.up, down: m.out.down, jump: press || t < m.jump || (!!pad.jump && Number.isNaN(m.press)), ...(press ? { press: true } : {}) };
+}

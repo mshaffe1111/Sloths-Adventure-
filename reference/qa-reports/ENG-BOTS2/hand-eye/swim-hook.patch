@@ -1,0 +1,21 @@
+diff --git a/tools/inspect/firsttimer.ts b/tools/inspect/firsttimer.ts
+index b973f0203d..557f9283dc 100644
+--- a/tools/inspect/firsttimer.ts
++++ b/tools/inspect/firsttimer.ts
+@@ -84,6 +84,7 @@ import { lightBotStep } from './lightSkill.ts'; // (ENG-W6A)
+ import { basketBotStep } from './basketSkill.ts'; // (ENG-W6BASKET)
+ import { clawBotStep } from './clawSkill.ts'; // (ENG-W6CLAW)
+ import { mudBotStep } from './mudSkill.ts'; // (ENG-W6MUD)
++import { lateThumb } from './handEye.ts'; // (ENG-BOTS2, a candidate)
+ import { tideBotStep, TIDE_SKILL } from './tideSkill.ts'; // [ENG-W6TIDE]
+ import { tideDeck, tideStops, tideWay } from './tideWay.ts'; // [ENG-W6TIDE]
+ import { firefliesBotStep, notIn } from './firefliesSkill.ts'; // (ENG-W6LIGHTS)
+@@ -10665,7 +10666,7 @@ export class FirstTimerRun {
+     while (this.t < cap) {
+       this.pressWant = undefined;
+       this.prog.overLine = !!this.lineOverhead();
+-      const pad = this.pad();
++      const pad = lateThumb(this, this.t, this.sim.p as never, this.pad()) as Pad;
+       this.sim.frame(pad);
+       this.thumbKept(pad);
+       this.watchRims();
