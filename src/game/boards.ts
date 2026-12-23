@@ -19,9 +19,9 @@ export const BOARDS = {
   least: 60,
 } as const;
 /** how far down each picture its boards go (px of the picture), and how thick that is under his feet */
-const CUT = { 'stilt-deck-ledge': 88, 'stilt-deck-perch': 82 } as const, TOP = { 'stilt-deck-ledge': 25.7, 'stilt-deck-perch': 24.6 } as const, WIDE = { 'stilt-deck-ledge': 600, 'stilt-deck-perch': 260 } as const;
+const CUT = { 'stilt-deck-ledge-tall': 88, 'stilt-deck-perch-tall': 82 } as const, TOP = { 'stilt-deck-ledge-tall': 25.7, 'stilt-deck-perch-tall': 24.6 } as const, WIDE = { 'stilt-deck-ledge-tall': 600, 'stilt-deck-perch-tall': 260 } as const;
 /** where its two posts stand under it, a share of its width */
-const POSTS = { 'stilt-deck-ledge': [0.15, 0.785], 'stilt-deck-perch': [0.13, 0.735] } as const;
+const POSTS = { 'stilt-deck-ledge-tall': [0.15, 0.785], 'stilt-deck-perch-tall': [0.13, 0.735] } as const;
 
 export interface BoardsLaid { ledges: StiltLedge[]; holds: StiltDecor[]; /** how each step is held, for the check and the tests */ by: Array<{ x0: number; x1: number; y: number; left: boolean; right: boolean; posts: Array<{ x: number; foot: number }> }> }
 
@@ -29,7 +29,7 @@ export interface BoardsLaid { ledges: StiltLedge[]; holds: StiltDecor[]; /** how
 export function layBoards(own: readonly Platform[], platforms: readonly Platform[], foot: number): BoardsLaid {
   const out: BoardsLaid = { ledges: [], holds: [], by: [] }, solid = platforms.filter((q) => q.type === 'solid' && !q.mud && !q.broken && q.height >= BOARDS.wall);
   own.forEach((p, i) => {
-    const x0 = p.x, x1 = p.x + p.width, wide = p.width > BOARDS.short, set = wide ? 'stilt-deck-ledge' : 'stilt-deck-perch', n = wide ? Math.max(1, Math.ceil(p.width / BOARDS.one)) : 1, w = p.width / n;
+    const x0 = p.x, x1 = p.x + p.width, wide = p.width > BOARDS.short, set = wide ? 'stilt-deck-ledge-tall' : 'stilt-deck-perch-tall', n = wide ? Math.max(1, Math.ceil(p.width / BOARDS.one)) : 1, w = p.width / n;
     const k = (w * BOARDS.over) / WIDE[set], deep = (CUT[set] - TOP[set]) * k, b = p.y + deep - 3;
     for (let c = 0; c < n; c++) out.ledges.push({ id: i * 10 + c, look: 'stilt-deck', set, x: x0 + c * w, y: p.y, w, n: 1, over: BOARDS.over, cut: CUT[set], ...((i + c) % 2 ? { flip: true } : {}) });
     // (the wall whose side is nearest that end, over and under the step)
