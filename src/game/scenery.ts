@@ -7,6 +7,7 @@
  */
 import { backdropHidden, drawOpen, openBoxes } from './backdropOpen.ts'; // ENG-W5G
 import { dropSoft, stampSoft } from './softStamp.ts';
+import { newStillView, stillView } from './stillView.ts';
 import { getSceneSeed, onSceneSeedChange } from './sceneSeed.ts';
 import { canvasLost } from './canvasLost.ts';
 import { fitInkRow, inkTop } from './stripInk.ts';
@@ -2913,8 +2914,11 @@ export function liftUnderVignette(a: number, x: number, y: number, vw: number, v
 }
 let vigPic: HTMLCanvasElement | null = null;
 let vigKey = '';
+const vigView = newStillView();
 /** the screen-edge darkening's picture for a view: painted once into a small canvas (smooth, so it needs no detail), to be stretched over it */
-function vignettePic(col: string, vw: number, vh: number): HTMLCanvasElement | null {
+function vignettePic(col: string, viewW: number, viewH: number): HTMLCanvasElement | null {
+  // (in shares of the view: kept while the camera opens wider or comes back, stillView.ts)
+  const { vw, vh } = stillView(vigView, viewW, viewH);
   const key = `${col}|${Math.round(vw)}x${Math.round(vh)}`;
   const bw = Math.max(16, Math.round(vw / 8));
   const bh = Math.max(16, Math.round(vh / 8));
