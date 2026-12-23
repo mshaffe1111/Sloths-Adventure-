@@ -59,7 +59,7 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390], ['lowest', 782
       await shot(v.say); if (v.tall) talls.push(v.tall); if (v.ok === false || v.tall < 40) { bad++; console.log(`${name}: ${v.say}: he is ${v.tall} px, ${v.ok ? '' : 'NOT all in the picture, clear of the hearts'}`); }
       if (v.lost) throw new Error('lost on the last climb'); done = !!v.done;
     }
-    await mark('top'); await walk(3540); await shot('the-door');
+    await mark('top'); await walk(3600); await shot('the-door');
     const w = await page.evaluate(() => ({ wrong: window.__s.hand.wrong, back: (window.__s.hand.back / 30).toFixed(1) }));
     console.log(`${name}${easy ? ' easy' : ''}: the whole road, ${n} stills; wrong ${w.wrong}, back at his question after ${w.back} s at the most; on the last climb he is ${Math.min(...talls)} to ${Math.max(...talls)} px; seconds: ${clock.join(', ')}`);
   } catch (e) { bad++; await shot('STUCK').catch(() => {}); console.log(`${name}: ${e.message.slice(0, 400)}`); }

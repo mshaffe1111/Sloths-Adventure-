@@ -65,14 +65,14 @@ export function drawChair(ctx: CanvasRenderingContext2D, x: number, y: number, a
 }
 /** the right one waves at him: a paw beside its chair's back */
 export function drawWave(ctx: CanvasRenderingContext2D, x: number, y: number, k: number, t: number) {
-  const a = -0.5 + 0.55 * Math.sin(t * 11), z = 0.72 + 0.28 * k, X = x + 28 * z, Y = y - (k > 0 ? 34 : 24);
+  const a = 0.35 + 0.45 * Math.sin(t * 11), z = 0.72 + 0.28 * k, X = x + 32 * z, Y = y - (k > 0 ? 34 : 24);
   ctx.save(); ctx.translate(X, Y); ctx.rotate(a); ctx.strokeStyle = AWAKE.fur; ctx.lineWidth = 11; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(9, -26); ctx.stroke();
   ctx.fillStyle = AWAKE.pale; ctx.beginPath(); ctx.arc(11, -33, 9, 0, Math.PI * 2); ctx.fill(); ctx.restore();
 }
-/** the wrong one sighs: a little cloud goes out before its nose, as its chair goes in */
-export function drawSigh(ctx: CanvasRenderingContext2D, x: number, y: number, k: number) {
+/** the wrong one sighs: a little cloud goes out from its nose at (x, y), away from him (`side`), as its chair goes in */
+export function drawSigh(ctx: CanvasRenderingContext2D, x: number, y: number, k: number, side: number) {
   const u = 1 - k; ctx.fillStyle = '#e9e8e0'; ctx.globalAlpha = 0.85 * (1 - u * 0.7);
-  for (const [dx, dy, r] of [[-6, -20, 6], [-18 - 14 * u, -23 - 6 * u, 8], [-34 - 26 * u, -30 - 14 * u, 10]]) { ctx.beginPath(); ctx.arc(x + dx, y + dy, r * (0.7 + 0.5 * u), 0, Math.PI * 2); ctx.fill(); }
+  for (const [dx, dy, r] of [[24, -20, 6], [36 + 14 * u, -23 - 6 * u, 8], [52 + 26 * u, -30 - 14 * u, 10]]) { ctx.beginPath(); ctx.arc(x + side * dx, y + dy, r * (0.7 + 0.5 * u), 0, Math.PI * 2); ctx.fill(); }
   ctx.globalAlpha = 1;
 }
 /** a chair on four legs of its own: on its back, all flat and its face asleep; then up it gets, a little too far and back, and looks at him */

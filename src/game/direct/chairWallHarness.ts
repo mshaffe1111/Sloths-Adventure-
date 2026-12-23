@@ -16,8 +16,9 @@ const F = 1400, W = CHAIR.cols * CHAIR.col;
 export const COURT = { floor: F, spawn: 200, carving: 560, second: 260, wall: 720, terrace: F - ledgeUp(1), gap: 200 } as const;
 const slab = (x0: number, x1: number, y: number, thin?: number): Floor => ({ x0, x1, y, style: 'moss_stone', ...(thin ? { thin } : {}) });
 
-/** the last wall at x, all that goes with it: the sill right across and on under the eleventh, the eleventh, the ledge with the door */
-const x9 = (x: number) => ({ eleventh: { x: x + 375, y: F - 960 }, door: F - 1000, floors: [slab(x, x + 460, F - ledgeUp(1), 24), slab(x + 505, x + 980, F - 1000, 40)] });
+/** the last wall at x, all that goes with it: the sill right across and on under the eleventh, the eleventh, the ledge with the door. (The eleventh 165 on from the last
+ *  column and 131 over the tenth, the ledge 112 past it and 40 over it: measured, so that nobody gets from the ninth to the eleventh, nor from the tenth to the ledge, on Easy either) */
+const x9 = (x: number) => ({ eleventh: { x: x + 390, y: F - 1011 }, door: F - 1051, floors: [slab(x, x + 580, F - ledgeUp(1), 24), slab(x + 544, x + 980, F - 1051, 40)] });
 
 export function chairWallLayout(s: Setting, what: ChairToy = 'climb', mode?: ChairMode, seed = 1): DirectLayout {
   const T = COURT, easy = s === 'easy', first = easy ? 'cross-easy' : 'cross', water = easy ? 'cross-water-easy' : 'cross-water', edge = T.wall + W - 66, T1 = 1160;
@@ -26,7 +27,7 @@ export function chairWallLayout(s: Setting, what: ChairToy = 'climb', mode?: Cha
     // (both carvings on the court, the wall ten high beside the second)
     const x = 1060, width = 2300;
     return {
-      width, height: 1800, spawn: { x: T.spawn, floor: F }, exit: { x: x + 640, floor: x9(x).door }, gray: true,
+      width, height: 1800, spawn: { x: T.spawn, floor: F }, exit: { x: x + 700, floor: x9(x).door }, gray: true,
       beats: [{
         name: 'the last climb', x0: 0, x1: width, flags: [{ x: 380, floor: F }],
         floors: [slab(0, width, F), ...x9(x).floors],
@@ -38,7 +39,7 @@ export function chairWallLayout(s: Setting, what: ChairToy = 'climb', mode?: Cha
   if (what === 'road') {
     const T0 = T.terrace, x = 2920;
     return {
-      width: 4000, height: 1800, spawn: { x: T.spawn, floor: F }, exit: { x: 3560, floor: x9(x).door }, gray: true,
+      width: 4000, height: 1800, spawn: { x: T.spawn, floor: F }, exit: { x: 3620, floor: x9(x).door }, gray: true,
       beats: [{
         name: 'one road', x0: 0, x1: 4000, flags: [{ x: 740, floor: F }, { x: 2600, floor: F }],
         floors: [slab(0, 4000, F), slab(1244, 1600, T0, 40), slab(1800, 2100, T0, 40), slab(2455, 2545, F - 38, 16), ...x9(x).floors],

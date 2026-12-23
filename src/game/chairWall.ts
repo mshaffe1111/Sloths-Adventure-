@@ -216,7 +216,7 @@ export class ChairWall {
     const mine = !!q && q.other >= 0 && (this.guestAt === null || this.guestAt.at === q.at);
     if (mine) this.guestAt = { at: q!.at, other: q!.other };
     // (the wrong one's lids fall as it sighs, and it goes; the question with it)
-    const holds = there && mine && !(q!.wrong >= CHAIR.notMe);
+    const holds = there && mine && q!.wrong < CHAIR.notMe;
     if (stepSeat(this.guest, dt, holds, mine && q!.wrong < CHAIR.notMe * 0.4)) out.push({ what: holds ? 'out' : 'in', seat: OTHER });
     if (q && q.wrong >= CHAIR.notMe) this.ask = null;
     if (this.guest.k <= 0 && this.guest.eyes <= 0 && !mine) { this.guestAt = null; this.guest.trod = -1; }
@@ -290,7 +290,7 @@ export function chairWallFaults(r: ChairWallRow, floors: ReadonlyArray<{ x0: num
   if (r.beyond) {
     const b = r.beyond, far = b.x - (r.x + (CHAIR.cols - 0.5) * CHAIR.col), up = r.floor - rowsUp(r.from.length * CHAIR.cols - 1) * CHAIR.row - b.y;
     if (!alone.some((q) => q.x === b.x && q.y === b.y)) bad.push(`${at}: no chair alone at ${b.x}, ${b.y}, where he goes on to from the last one (loneChairs)`);
-    if (far < 100 || far > 200 || up > 90 || up < -40) bad.push(`${at}: the chair he goes on to is ${far} from the last column and ${up} over it: 100 to 200, and 90 up at the most`);
+    if (far < 100 || far > 200 || up > 135 || up < 125) bad.push(`${at}: the chair he goes on to is ${far} from the last column and ${up} over it: 100 to 200, and 125 to 135 up (lower, he gets there from the chair before the last)`);
   } else if (!floors.some((q) => Math.abs(q.y - top) < 1 && q.x0 <= r.x + w + 60 && q.x1 >= r.x - 60)) bad.push(`${at}: no ledge at its top, one row over the last chair (y ${top}), within a hop of every column`);
   if (r.way === 'down') for (const q of floors) if (Math.abs(q.y - top) < 1 && q.x1 > r.x - 17 && q.x0 < r.x + w + 17) bad.push(`${at}: the ledge he starts down from (x ${q.x0} to ${q.x1}) hangs over a chair: it ends beside the wall, at ${r.x - 17} or before; straight down under him he lands 25 times in 100`);
   if (r.mode === 'asks' && r.way === 'down') bad.push(`${at}: it asks who sat down next, and on the way down that is the one before (way 'down': 'goes')`);

@@ -203,7 +203,7 @@ export class ChairWallPiece implements StagePiece {
         if (w.run.waves(i) && s.eyes > 0.5) drawWave(ctx, q.x, q.y, s.k, host.t);
       });
       const g = w.run.guestAt, gc = g ? w.run.order[g.other] : null;
-      if (g && gc !== null) { const q = seatAt(r, g.at, gc), s = w.run.guest, sighs = s.trod >= 0; drawChair(ctx, q.x, q.y, animalOf(g.other), s.k, sighs ? 0 : s.eyes, p, s); if (sighs) drawSigh(ctx, q.x, q.y, s.k); }
+      if (g && gc !== null) { const q = seatAt(r, g.at, gc), s = w.run.guest, sighs = s.trod >= 0; drawChair(ctx, q.x, q.y, animalOf(g.other), s.k, sighs ? 0 : s.eyes, p, s); if (sighs) drawSigh(ctx, s.lean > 0.3 ? p.x + s.side * CHAIR.peep : q.x, q.y - 12, s.k, s.side); }
       if (this.stage.gray) for (const f of w.falls) if (!f.it.collected) drawLoosePetal(ctx, f.it.x, f.it.y, host.t + f.at);
     }
     for (const l of this.lone) if (l.laid.x > x0 && l.laid.x < x1) {

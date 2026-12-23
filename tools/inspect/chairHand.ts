@@ -72,7 +72,7 @@ export class AskHand {
       const k = place === 'ground' ? 0 : 5, q = w.seats[k]; if (!q.broken) to = mid(q);
       // (it goes under it first)
       if (to && Math.abs(to.x - p.x) > 75) { this.goal = ''; this.hop = null; return to.x > p.x ? { right: true } : { left: true }; }
-    } else if (place === 'eleventh') to = { x: b.x + 190, y: b.y - 40 };
+    } else if (place === 'eleventh') to = { x: b.x + 215, y: b.y - 40 };
     else if (place === 'top') return {};
     else if (i === 4) to = { x: r.x + 125, y: sillY };
     else if (i === 9) to = b;
