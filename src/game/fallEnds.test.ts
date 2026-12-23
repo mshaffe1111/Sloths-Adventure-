@@ -8,7 +8,8 @@
  *    floor, or, where it is covered all along (a tray under its cake), on what stands on it (a jelly keeps
  *    him bouncing: he is never under the floor it stands on).
  *  BY THE GRAY (World 6: openWater.ts, a row of kind 'gray'): gray water is no floor to land on, it is an end of its own: he is let go over every stretch of
- *    it between two dry tops and within 10 s stands on dry ground outside it. The bed under it is no floor of the level: he never gets there. Gray that
+ *    it between two dry tops and within 10 s stands on dry ground outside it. Clear water, and gray while a light is on it, is an end he swims in: 10 s on he is
+ *    afloat in it, or back on dry ground. The bed under it is no floor of the level: he never gets there. Gray that
  *    only a tide brings (tide.ts) is not there as he goes out, and is asked by the tide's own check.
  *  AND OUT AGAIN: a floor that alone keeps a hole shut has a way on from it (the level check's own walk, levelCheck.ts CheckGraph, to the door or to what brings the tide; or warm air that lifts him off it, flown): a dry bed with no
  *    way out is no end of a fall, he sits there for good.
@@ -39,8 +40,9 @@ function gapsOf(floors: readonly Platform[]): Array<[number, number]> {
   return out;
 }
 type Planted = 'no put-back' | 'a floor taken out' | 'a dry bed with no way out' | 'the gray keeps him';
-/** gray that lies there from the start, and no light opens (waterLight.ts) */
-const grayOf = (st: GeneratedStage) => (st.openWater ?? []).filter((w, i) => w.kind === 'gray' && !w.mud && !w.lights?.length && !st.tides?.some((t) => t.water === i));
+/** water that lies there from the start: gray, with light on it or none (waterLight.ts), and clear water he swims in, the kind a gray front comes into later too */
+const waterOf = (st: GeneratedStage) => (st.openWater ?? []).filter((w, i) => !st.tides?.some((t) => t.water === i));
+const grayOf = (st: GeneratedStage) => waterOf(st).filter((w) => w.kind === 'gray');
 /** what is left of a floor's top once the gray over it is taken out: only what he can stand on */
 function dryOf(p: Platform, gray: ReturnType<typeof grayOf>): Platform[] {
   let out = [p];
@@ -56,7 +58,9 @@ function fallFaults(id: string, planted?: Planted): string[] {
       const sim = new RealPlay(id, 1), st = sim.stage as GeneratedStage;
       sim.safe = false;
       if (planted === 'no put-back') (sim.e as unknown as { pricedFall: () => boolean }).pricedFall = () => true;
-      if (planted === 'the gray keeps him') { const w = (sim.e as unknown as { openW: { costs(): undefined } | null }).openW; if (w) w.costs = () => undefined; }
+      if (planted === 'the gray keeps him') { const w = (sim.e as unknown as { openW: { costs(): undefined } | null }).openW; if (w) w.costs = () => undefined;
+        // (and the net under it: plain gray has no bed, and what falls through it is put back as out of any pit)
+        (sim.e as unknown as { pricedFall: () => boolean }).pricedFall = () => true; }
       let bed: Platform | undefined;
       if (planted === 'a dry bed with no way out') {
         // (laid across the first hole, far under both its lips)
@@ -66,7 +70,7 @@ function fallFaults(id: string, planted?: Planted): string[] {
         bed = { id: 99001, x: h[0], y: Math.min(st.config.levelHeight - 30, lip + 420), width: h[1] - h[0], height: 60, type: 'solid' } as Platform;
         sim.e.platforms = [...sim.platforms, bed];
       }
-      const gray = grayOf(st);
+      const gray = waterOf(st);
       const floors = sim.platforms.filter((p) => !p.broken && p.type === 'solid').flatMap((p) => dryOf(p, gray));
       // (the gray itself covers its stretch: neither a hole nor a gap; it is asked on its own)
       const wet = gray.map((w, i) => ({ id: -1 - i, x: w.x0, y: w.y, width: w.x1 - w.x0, height: 1, type: 'solid' }) as Platform), all = [...floors, ...wet];
@@ -154,6 +158,25 @@ function fallFaults(id: string, planted?: Planted): string[] {
           const from = tops.filter((p) => Math.abs(p.x + p.width - a) < 5).sort((p, q) => p.y - q.y)[0], rest = rests.filter((r) => r.x < a).sort((p, q) => q.x - p.x)[0];
           sim.stand(from ? a - Math.min(30, from.width / 2) : rest.x, from ? from.y : rest.y);
           for (let k = 0; k < 20; k++) sim.frame({});
+          // (past the door's wall nobody comes: the ground there is a picture)
+          const walls = (sim.e as unknown as { walls: { minX: number; maxX: number } }).walls;
+          if (a > walls.maxX || b < walls.minX) continue;
+          if (w.kind === 'clear' || w.lights?.length) {
+            // (water he can swim in is an end while he is afloat in it, clear or in the light; asked at the last, 10 s on, never as he falls in: a light may have
+            //  gone by then, and what the dark leaves him is a second or two, waterLight.ts LIGHT. Its ways out are waterFaults' and lightFaults', as it is laid)
+            let good = -1;
+            const lives = sim.e.lives;
+            sim.p.hp = sim.p.maxHp;
+            sim.fly((a + b) / 2, w.y - 4, 0, 60, 0);
+            for (let k = 0; k < 300; k++) {
+              sim.frame({});
+              const at = gray.find((q) => sim.p.x > q.x0 && sim.p.x < q.x1 && sim.p.y > q.y + 2);
+              // (standing in clear water is an end as well: a shelf just under its top)
+              if (at?.kind === 'clear' ? sim.p.grounded || sim.p.swim : sim.p.grounded ? !at : sim.p.swim && at && sim.e.openW!.litAt(sim.p.x, 0)) good = k;
+            }
+            if (good < 300 - 75 || sim.e.lives !== lives) out.push(`${setting}: the ${w.kind === 'gray' ? 'gray' : 'water'} at x ${Math.round(a)}..${Math.round(b)}: he is at ${Math.round(sim.p.x)},${Math.round(sim.p.y)}, ${sim.e.lives !== lives ? 'it cost a life' : 'neither afloat where he can swim nor back on dry ground'}`);
+            continue;
+          }
           const bad = letGo((a + b) / 2, w.y - 4, () => !gray.some((q) => sim.p.x > q.x0 && sim.p.x < q.x1 && sim.p.y > q.y + 2));
           if (bad) out.push(`${setting}: the gray at x ${Math.round(a)}..${Math.round(b)}: ${bad}, not back on dry ground`);
         }
@@ -179,7 +202,7 @@ function fallFaults(id: string, planted?: Planted): string[] {
         if (bad) out.push(`${setting}: the narrow gap at x ${Math.round(x)}: ${bad}`);
       }
       if (!holes.length && !keeps.length && !edges && !stretches) out.push(`${setting}: nothing to let him go over, so nothing is proved`);
-      if (!planted) console.log(`${id} ${setting}: ${holes.length} holes, ${keeps.length} floors that keep one shut, ${stretches} stretches of gray, ${narrow.length} narrow gaps, ${edges} edges`);
+      if (!planted) console.log(`${id} ${setting}: ${holes.length} holes, ${keeps.length} floors that keep one shut, ${stretches} stretches of water, ${narrow.length} narrow gaps, ${edges} edges`);
     } finally {
       setDifficulty('normal');
     }

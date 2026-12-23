@@ -322,7 +322,7 @@ const pencil = (into: Drawn[]): CanvasRenderingContext2D => {
 /** with canvases that can be told apart, for as long as `run` */
 const withCanvas = (run: () => void) => {
   const real = document.createElement;
-  (document as { createElement: unknown }).createElement = () => { const c = { width: 0, height: 0 } as Record<string, unknown>, g: object = new Proxy({}, { get: () => () => ({ addColorStop: () => {} }), set: () => true }); c.getContext = () => g; return c; };
+  (document as { createElement: unknown }).createElement = () => { const c = { width: 0, height: 0 } as Record<string, unknown>, g: object = new Proxy({}, { get: (_t, k) => (k === 'createImageData' ? (w: number, h: number) => ({ data: new Uint8ClampedArray(w * h * 4) }) : () => ({ addColorStop: () => {} })), set: () => true }); c.getContext = () => g; return c; };
   try { run(); } finally { (document as { createElement: unknown }).createElement = real; }
 };
 test('A VINE IS ATTACHED: no roof vine\'s top is ever seen, on either way of holding the phone, however wide the view, shut, open, sinking or at noon; and its leaf\'s stalk is wound round it', () => {
@@ -403,6 +403,37 @@ test('the lunch bell after noon: everybody who pulled takes one step back, away 
     now.forEach((x, i) => assert.ok(Math.abs(x - L.vine.x) - Math.abs(was[i] - L.vine.x) > 12, `${who[i]} steps back: ${Math.round(x - was[i])} px`));
     run(r, 3);
     at().forEach((x, i) => assert.ok(Math.abs(x - now[i]) < 1, `${who[i]}: one step`));
+  }));
+});
+
+test('the dark under the shut roof is the leaves\' to set, never the full dark: a wide gap in it needs no light of its own; in any other dark one still does', () => {
+  setDifficulty('normal');
+  const L = roofToyLayout('normal'), dug = (leaves: boolean): DirectLayout => ({ ...L, beats: L.beats.map((b) => ({ ...b, floors: b.floors!.map((f) => ({ ...f })), ...(leaves ? {} : { roofLeaves: undefined, inDark: undefined, says: undefined, water: b.water!.map((w) => ({ ...w, petals: undefined })) }) })) });
+  const gap = (M: DirectLayout) => { const f = M.beats[0].floors![0], g = { ...f }; f.x1 = f.x0 + 300; g.x0 = f.x1 + 150; M.beats[0].floors!.splice(1, 0, g); return M; };
+  const said = (M: DirectLayout) => validateStage(layDirect(threadFixtureLevel(ROOF_TOY), M, 'normal')).errors.filter((e) => /no light on it/.test(e));
+  assert.deepEqual(said(gap(dug(true))), []);
+  assert.ok(said(gap(dug(false))).length > 0, 'the rule itself stands');
+});
+
+test('a line laid on the moment it sticks has its time on the screen: the pull is no show till then, for a show takes every card down; and then it is one', () => {
+  toy(PULL_TOY, 'normal', (t) => {
+    const { r, e, q } = t, i = q.leaves.findIndex((o) => o.kind === 'stuck'), until = () => (e as unknown as { revealUntil: number }).revealUntil;
+    hang(t, i);
+    let stuck = NaN, shown = NaN;
+    for (let k = 0; k < 10 * S; k++) { r.frame({}); if (Number.isNaN(stuck) && e.moments.includes(ROOF_MOMENTS.stuck)) stuck = r.t; if (Number.isNaN(shown) && until() > r.t) shown = r.t; }
+    // (she needs about a second to be there, and "I'm helping." four to be read)
+    assert.ok(stuck > 0 && shown - stuck >= 5, `the show begins ${(shown - stuck).toFixed(1)} s after it stuck`);
+    assert.ok(q.now[i].done);
+  });
+});
+test('noon lies on the ground too, warm, and only on the ground: under his feet, never on open water, and not before noon', () => {
+  withCanvas(() => toy(PULL_TOY, 'normal', (t) => {
+    const { r, e, q } = t, L = q.leaves[4], look = () => { const into: Drawn[] = [], view = { x: L.vine.x - 700, y: L.vine.top - 100, w: 1500, h: 900, zoom: 1 }; q.draw(pencil(into), 'back', { ...e.pieceHost, player: r.p, view, platforms: r.platforms } as unknown as PieceHost); return into.filter((c) => c.of === pic('earth')); };
+    assert.equal(look().length, 0);
+    hang(t, 4); run(r, 12);
+    const on = look(), water = r.stage.openWater![1];
+    assert.ok(on.some((c) => c.x0 < water.x0 && c.y0 < water.y + 4), 'the bank');
+    assert.ok(on.every((c) => c.y0 > water.y + 20 || c.x1 <= water.x0 + 1 || c.x0 >= water.x1 - 1 || c.x1 - c.x0 < 1), 'none of it over the water');
   }));
 });
 
