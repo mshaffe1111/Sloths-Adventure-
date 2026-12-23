@@ -136,9 +136,9 @@ A false alarm of mine: at 3:15 PM I told the lead the pillars had doubled 5-1's 
 and 93). On the same banks the pillars cost some 10%.
 
 ## 8. The pace sideways: 5-1 and 5-2 beside 4-3 (the lead's order of 5:40 PM)
-**2e6ee8d43c00548555cc25415eaf398addce9419**, cut on d271f7b46 (the join). It replaces 7c8c8ed3: take this one, not that.
+**11395e2b55359f670850524040b2dddb2cb87625**, cut on d271f7b46 (the join). It replaces 7c8c8ed3 and 2e6ee8d43: take this one.
 
-Three causes, each found by timing the frame draw by draw:
+Four causes, each found by timing the frame draw by draw:
 1. **Painting one ground square made every bank near it, at any height, and each bank end whole.** 5-1 has 93 banks, so a new square cost
    48 to 50 ms here; it costs about 10 now. Only what lands in the square is made (groundPaint.ts offSquare). 227 squares compared, 0 differ.
 2. **5-2's webs, cocoons and bromeliads were drawn stroke by stroke on every frame, some 700 strokes and fills.** They have had pictures of
@@ -147,8 +147,26 @@ Three causes, each found by timing the frame draw by draw:
    stands in meanwhile (envKit.ts). This is every world's ground plants, not only World 5's.
 3. **World 5's older light (5-2, 5-3, 5-4) was three full-screen layers over the vignette and three beams.** Now two pictures in the gold, one
    at dusk, the vignette and the beams in them (w5Look.ts w5LightTwo).
+4. **The one long stop of 100 to 169 ms (the lead's message of 6:52 PM).** A code-drawn block's earth is filled from a picture painted whole on
+   the frame its kind first comes into view: on 5-2 upright at x 1241, 3 to 5 s into the walk. Every kind the stage's blocks need is now painted
+   under the title card (terrain.ts warmGroundKinds, stageReady.ts), in every world. No pixel changes, only when it is painted; it stops at the
+   card's own deadline, so on a very slow phone some may still be painted in play. groundWarm.test.ts: green, and red with the warming cut out.
 
-**The bar: 1.2x of 4-3, strict flushed timer, one build, medians of three passes.** I ran two sets; both are here (logs/pace-3x2-2e6ee8d43.txt).
+**The proof: 1.2x of 4-3, strict flushed timer, one build (11395e2b5), medians of three passes, nothing else running** (logs/pace-3-11395e2b5.txt).
+
+| | typical, ms (4-3) | ratio | p95, ms (4-3) | ratio |
+|---|---|---|---|---|
+| 5-1 upright | 24.7 (31.4) | 0.79x PASS | 37.9 (44.5) | 0.85x PASS |
+| 5-1 sideways | 32.4 (39.8) | 0.81x PASS | 46.6 (56.4) | 0.83x PASS |
+| 5-2 upright | 32.5 (31.4) | 1.04x PASS | 44.4 (44.5) | 1.00x PASS |
+| 5-2 sideways | 40.9 (39.8) | 1.03x PASS | 55.3 (56.4) | 0.98x PASS |
+
+Pass by pass, 5-2's p95: upright 0.99, 1.00, 1.00; sideways **1.23**, 0.98, 1.07. So one pass of the six was over the bar; the median is not.
+The machine slowed under all three levels as it ran (4-3 sideways, typical: 31.7, 43.3, 39.8 ms), so trust the ratios, not the milliseconds.
+The long stop: 8 of the 12 runs of 5-2 on 2e6ee8d43 had one (111 to 164 ms); 0 of these 6, and 0 of all 18. The longest frame of the 18 is
+84 ms, on 4-3.
+
+**The two sets before it, on 2e6ee8d43** (without cause 4; logs/pace-3x2-2e6ee8d43.txt):
 
 | | set one: typical | set one: p95 | set two: typical | set two: p95 |
 |---|---|---|---|---|
