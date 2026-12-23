@@ -32,6 +32,9 @@ const NEAR = { open: 6, root: 30 } as const;
 /** how near he comes to a thing he goes to (px) */
 const THERE = 8;
 
+/** he hangs by his hands over the water. THE CLAW JOINS HERE (its lane's `player.clawStill`, a number while he hangs under a marked root) */
+const hangs = (p: PieceHost['player']): boolean => !!p.hanging;
+
 export class TheVPiece implements StagePiece {
   readonly kind = 'theV';
   readonly layers: readonly PieceLayer[] = ['back', 'world', 'front'];
@@ -68,7 +71,7 @@ export class TheVPiece implements StagePiece {
   step(dt: number, host: PieceHost) {
     const p = host.player;
     this.px = p.x; this.py = p.y;
-    this.still = p.hanging && Math.abs(p.vx) < 5 ? this.still + dt : 0;
+    this.still = hangs(p) && Math.abs(p.vx) < 5 ? this.still + dt : 0;
     let under = false;
     for (const q of this.now) { this.fruits(q, dt, host); this.live(q, dt, host); if (q.mode === 'poke' && Math.abs(q.px - p.x) < 60) under = true; }
     // (his toes come up only for a spear: hanging with nobody under him he hangs as ever)
@@ -152,13 +155,13 @@ export class TheVPiece implements StagePiece {
     q.rest -= dt;
     // a small cough, now and then, when he has stood a while
     if (Math.abs(q.v) < 10 && (this.cough += dt) > COUGH) { this.cough = 0; if (Math.abs(q.x - p.x) < 300) sound.playPot(0); }
-    if (q.rest > 0 || off || q.there < 1 || p.invincibleTimer > 0 || !(p.grounded || p.hanging) || p.y > q.w.y - 4) return;
+    if (q.rest > 0 || off || q.there < 1 || p.invincibleTimer > 0 || !(p.grounded || hangs(p)) || p.y > q.w.y - 4) return;
     const to = standFor(r, p.x, q.x);
     // (the second of two comes at once, from where he is)
     const near = q.second ? V.at * 3 : V.at;
-    if (Math.abs(q.x - to) > near || (!p.hanging && !q.second && Math.abs(q.v) > 40) || this.lit(q.x, host) || this.lit(p.x, host)) return;
+    if (Math.abs(q.x - to) > near || (!hangs(p) && !q.second && Math.abs(q.v) > 40) || this.lit(q.x, host) || this.lit(p.x, host)) return;
     const up = q.w.y - p.y;
-    q.at = p.hanging ? 'hang' : barkOf(r, up) === 'dry' ? 'dry' : inMud(r, p.x) || Math.abs(to - p.x) > 2 ? 'mud' : 'root';
+    q.at = hangs(p) ? 'hang' : barkOf(r, up) === 'dry' ? 'dry' : inMud(r, p.x) || Math.abs(to - p.x) > 2 ? 'mud' : 'root';
     q.high = q.at === 'dry' ? Math.min(r.reach, up - 20) : r.reach;
     q.mode = 'poke'; q.t = 0; q.since = 0;
     q.px = q.at === 'root' ? Math.max(r.x0 + 10, Math.min(r.x1 - 10, p.x)) : to;
@@ -168,7 +171,7 @@ export class TheVPiece implements StagePiece {
     const p = host.player, r = q.row;
     q.since += dt;
     // (hanging, he walks along under him as he rings; it comes up where he is then. On a root it comes up where it rang)
-    if (q.at === 'hang' && q.since < this.t.rings) { if (p.hanging) this.walk(q, standFor(r, p.x, q.x), V.speed, dt, host); q.px = q.x; }
+    if (q.at === 'hang' && q.since < this.t.rings) { if (hangs(p)) this.walk(q, standFor(r, p.x, q.x), V.speed, dt, host); q.px = q.x; }
     else { q.v = 0; q.x += Math.max(-V.speed * dt, Math.min(V.speed * dt, q.px - q.x)); }
     if (q.since < this.t.rings && this.lit(q.px, host)) { this.done(q, V.pause.normal); return; }
     this.phase(q, host);
@@ -215,7 +218,7 @@ export class TheVPiece implements StagePiece {
     if (p.invincibleTimer > 0) return null;
     for (const q of this.now) {
       if (q.top < 14 || q.at === 'prod') continue;
-      const had = p.hanging ? Math.abs(p.x - q.px) < RISERS.spear.half + HIM.half && this.toes(q) < q.top : ringsHit('spear', q.px, q.w.y, q.top, p.x, p.y);
+      const had = hangs(p) ? Math.abs(p.x - q.px) < RISERS.spear.half + HIM.half && this.toes(q) < q.top : ringsHit('spear', q.px, q.w.y, q.top, p.x, p.y);
       if (had && !(p.swim && this.lit(q.px, host))) return { amount: 1, fromX: q.px, toRoot: true };
     }
     return null;
@@ -236,7 +239,7 @@ export class TheVPiece implements StagePiece {
 
   drawHero(ctx: CanvasRenderingContext2D, host: PieceHost): boolean {
     const p = host.player;
-    return !!p.hanging && this.tuck > 0.02 && drawRopeTuck(ctx, p, host.t, this.tuck);
+    return !!hangs(p) && this.tuck > 0.02 && drawRopeTuck(ctx, p, host.t, this.tuck);
   }
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     const v = host.view, x0 = v.x - 90, x1 = v.x + v.w / v.zoom + 90, t = host.t;

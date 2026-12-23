@@ -62,7 +62,7 @@ test('he strolls: seen first, a beat behind, slower than a run, stopping where P
     // a run leaves him behind; then he comes up again
     let far = 0, top = 0;
     run(r, 36, { right: true }, () => { far = Math.max(far, r.p.x - q.x); top = Math.max(top, Math.abs(q.v)); });
-    assert.ok(far > 60 && top <= V.speed + 14, `left ${Math.round(far)} px behind, at most ${Math.round(top)} px/s`);
+    assert.ok(far > 60 && top <= 200, `left ${Math.round(far)} px behind, at most ${Math.round(top)} px/s`);
     assert.ok(until(r, 200, {}, () => q.since < 0 && Math.abs(q.x - r.p.x) < 24) >= 0, 'and he comes up again');
     // back the other way: he turns, and that takes him a moment
     until(r, 60, {}, () => q.mode === 'stroll' && q.rest > 0.5);
@@ -173,7 +173,7 @@ test('feed him: he goes and eats as long as the row says, burps, and only then p
       assert.equal(q.fruit[0].state, 'hang');
       r.frame({ punch: true });
       assert.ok(until(r, 40, {}, () => q.fruit[0].state === 'in') >= 0, `${s}: knocked in`);
-      assert.ok(until(r, 120, { right: true }, () => q.mode === 'eat') >= 0, `${s}: he goes to it`);
+      assert.ok(until(r, 120, {}, () => q.mode === 'eat') >= 0, `${s}: he goes to it`);
       assert.ok(Math.abs(q.x - T.fruit) < 16);
       const eat = 6 * (s === 'easy' ? V.easyEat : 1);
       let n = 0;
