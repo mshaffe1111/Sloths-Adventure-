@@ -74,7 +74,7 @@ test('outside: six sills; Easy has them wider and nearer; under them the garden,
     const P = places72(s), L = layout72(s), out = L.beats.find((b) => b.name === 'outside')!;
     assert.equal(P.sills.length, 6);
     assert.ok(out.floors!.some((f) => f.x0 === P.out && f.x1 === P.inB && f.y === P.yA + GROUND_72.garden && f.thin === undefined), 'the garden lies under all of it');
-    assert.ok(out.climbs!.some((c) => c.x > P.sills[5].x1 && c.x < P.inB && c.bottom >= P.yA + GROUND_72.garden - 60 && c.top <= P.yA), 'a vine up to the second wall');
+    assert.ok(out.climbs!.some((c) => c.x > P.sills[5].x1 && c.x < P.inB && c.bottom >= P.yA + GROUND_72.garden - 60 && c.top <= P.yA + 10), 'a vine up to the second wall');
   }
 });
 

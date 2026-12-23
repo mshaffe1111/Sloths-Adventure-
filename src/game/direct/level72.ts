@@ -77,10 +77,11 @@ const slab = (x0: number, x1: number, y: number, thin?: number): Floor => ({ x0,
  * goes on to the right of the shaft: where it stops the garden and the sky show, and he sees them sink. In front of the wide water of the last storey everything else is over
  */
 export interface Band { /** the first storey over it (index) */ to: number; water: number; /** the old wall beside the shaft, to the right (px) */ right: number }
+export const FIRST_BANDS_72: readonly Band[] = [{ to: 2, water: 50, right: 0 }, { to: 5, water: 72, right: 0 }];
 export const BANDS_72: readonly Band[] = [
-  { to: 3, water: 56, right: 90 },
-  { to: 6, water: 96, right: 640 },
-  { to: 9, water: 150, right: 90 },
+  { to: 3, water: 96, right: 90 },
+  { to: 6, water: 130, right: 640 },
+  { to: 9, water: 176, right: 90 },
   { to: 10, water: 264, right: 640 },
 ];
 type Laid = Required<Pick<Beat, 'floors' | 'beams' | 'petals' | 'flags' | 'hearts' | 'climbStones' | 'noses' | 'birds'>>;
@@ -119,7 +120,7 @@ function layWall(storeys: readonly Storey[], W: WallAt, turn: number): Laid {
 }
 
 /** the foot and the garden (px). `path`: how far he walks before the wall; `under`: how far the path lies under the first wall's own floor; `landing`: the plain stone before and after the sills (before them so broad that from inside the first shaft no garden soil shows beside it) */
-export const GROUND_72 = { path: 1500, note: 520, bird: 960, under: 150, step: 75, landing: [430, 230], garden: 400, sills: [-16, 8, -20, 12, -14, 6], over: 1160, below: 240, gate: 330, pillar: 120, brow: 900, perch: 236, row: 300 } as const;
+export const GROUND_72 = { path: 1500, note: 520, bird: 960, under: 150, step: 75, landing: [430, 230], garden: 285, sills: [-16, 8, -20, 12, -14, 6], over: 1160, below: 240, gate: 330, pillar: 120, brow: 900, perch: 236, row: 300 } as const;
 /** the sills: how wide, and the air between two (px). 228 is a line: at 222 with sills of 74 a child lost two hearts here (counted, 12-23) */
 export const SILLS_72 = { normal: { w: 80, gap: 229 }, easy: { w: 115, gap: 185 } } as const;
 
@@ -149,6 +150,10 @@ export function layout72(s: Setting, from: Start72 = 'foot'): DirectLayout {
   const G = GROUND_72, T = WALL_72, P = places72(s), { A, B, yA, base, path, top } = P, first = layWall(FIRST_WALL, A, 0), last = layWall(SECOND_WALL, B, A.places.length % 3), mouth = A.far - T.face;
   // (the old wall behind it all ends behind the rock of the outer face, whose own broken edge is the outline)
   const behind = (l: readonly Storey[]) => T.wall + widest(l) + T.face - 70;
+  const waters = (bands: readonly Band[], W: WallAt, back: number) => bands.map((b, i) => {
+    const x0 = W.x0 + 210 - b.water / 2, x1 = x0 + b.water;
+    return { x0, x1, top: W.ys[b.to] + (b.to === W.ys.length - 2 ? 2 : 0), bottom: W.ys[i ? bands[i - 1].to : 0], foot: 'pool' as const, stone: [x0 - W.x0 + back, W.x1 - x1 + b.right] as [number, number] };
+  });
   const crux = SECOND_WALL.length - 2, starts: Record<Start72, { x: number; floor: number }> = {
     foot: { x: 120, floor: path }, nose: { x: A.x0 + 60, floor: A.ys[FIRST_WALL.length - 1] }, garden: { x: A.x1 + 60, floor: yA }, second: { x: P.inB + 60, floor: yA }, crux: { x: B.x0 + 60, floor: B.ys[crux] }, last: { x: B.x0 + 60, floor: B.ys[crux + 1] },
   };
@@ -171,13 +176,15 @@ export function layout72(s: Setting, from: Start72 = 'foot'): DirectLayout {
         beams: [...first.beams, { x0: mouth, x1: A.x0, y: base, thick: 30 }],
         flags: [{ x: A.x0 + 330, floor: base }, ...first.flags, { x: A.x1 + 110, floor: yA }],
         // (the old wall ends at the sixth floor's own line, under the open sky: a hand higher it read as one more floor. ENG-W5D, 12-23)
-        wallWater: [{ x0: A.x0 + 182, x1: A.x0 + 238, top: A.ys[FIRST_WALL.length - 1] + 2, bottom: base, foot: 'pool', stone: [182 + behind(FIRST_WALL), 182] }],
+        // (a thread of it at the foot, out of the nose; and wider with every few storeys, all the way up both walls)
+        wallWater: waters(FIRST_BANDS_72, A, behind(FIRST_WALL)),
         says: [{ x: A.x0 + 60, text: WORDS_72.bless, story: 'Pokey', band: [yA - 260, yA + 30] }],
       },
       {
         name: 'outside', x0: P.out, x1: P.inB,
-        floors: [slab(P.out, P.inB, yA + G.garden), slab(P.inB - 300, P.inB + G.landing[1] - T.face, yA - G.row, 20), ...P.sills.map((q) => slab(q.x0, q.x1, q.y, 26))],
-        climbs: [{ x: P.inB - 34, top: yA - 30, bottom: yA + G.garden - 30 }],
+        floors: [slab(P.out, P.inB, yA + G.garden), slab(P.inB - 300, P.inB + G.landing[1] - T.face, yA - G.row, 20), slab(P.inB - 104, P.inB, yA, 22), ...P.sills.map((q) => slab(q.x0, q.x1, q.y, 26))],
+        // (a pillar with a brown vine round it, under a ledge of its own: he climbs up through that)
+        climbs: [{ x: P.inB - 52, top: yA + 4, bottom: yA + G.garden - 30 }],
         // (the garden's own way: two asleep in the grass, who fly on ahead of him and wait at the top of the vine)
         // one asleep on each sill; afterwards they sit in a row over the second wall's door and look down at him
         birds: [
@@ -197,7 +204,7 @@ export function layout72(s: Setting, from: Start72 = 'foot'): DirectLayout {
         greatBird: { x: B.x1 + G.gate, floor: top, way: flight72(P) },
         flags: [{ x: P.inB + 60, floor: yA }, ...last.flags],
         // (it comes from the great water of the last storey, and is narrower the further down: BANDS_72)
-        wallWater: BANDS_72.map((b, i) => { const x0 = B.x0 + 210 - b.water / 2, x1 = x0 + b.water; return { x0, x1, top: B.ys[b.to], bottom: B.ys[i ? BANDS_72[i - 1].to : 0], foot: 'pool' as const, stone: [x0 - B.x0 + behind(SECOND_WALL), B.x1 - x1 + b.right] as [number, number] }; }),
+        wallWater: waters(BANDS_72, B, behind(SECOND_WALL)),
       },
     ],
   };
