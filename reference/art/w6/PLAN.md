@@ -5,7 +5,7 @@ Matt can say yes to one without the other. **Nothing is spent. Every run is Matt
 
 | | Buys | Price | On the machine |
 |---|---|---|---|
-| **Run 1: Worlds 6 and 7** | 59 pictures. All the animals and mud of World 6; for World 7 the Golem's sleeping face, the head he rides and its body, the sentries (dust, moss in hand, bald), the great hand | **$4.95 to $6.88** | 108 to 144 min |
+| **Run 1: Worlds 6 and 7** | 65 pictures. All the animals and mud of World 6; for World 7 the Golem's sleeping face, the head he rides and its body, the sentries (dust, moss in hand, bald), the three ledges, the great nose, the great hand | **$5.17 to $6.88** | 113 to 150 min |
 | **Run 3: the ten friends, and repairs** | 8 pictures: the ten stone heads, awake and asleep; and whatever of run 1 must be painted again | **$0.84 to $2.06** | 18 to 30 min, the rest is for repairs |
 | **Run 8: World 8** | 8 pictures and his walk: Pokey walking asleep, letting go of the flower, the flower, the bed of fireflies | **$1.58 to $2.75** | 35 to 57 min |
 | Run 2: World 6 nicer | 33 pictures nobody waits for: in-between faces, the mill, the river bed, the giant under 6-9, the ship's parts in paint | $2.46 to $3.67 | 54 to 74 min |
@@ -49,7 +49,7 @@ clearness at each level's own places. I shot one place, on a toy level.
 Sizes come from the engine lanes' own stand-ins (herd, basket, leaf, lights, mud, tide, stroke, claw), read from their branches this morning. A painted piece drops in by its name.
 Edits start from a picture picked in the same run, or from one we own, so an animal stays the same animal.
 
-### Run 1: everything Worlds 6 and 7 need: 59 pictures, 150 tries
+### Run 1: everything Worlds 6 and 7 need: 65 pictures, 158 tries
 | Picture | Kind | Size in the game, px | First level | Does he stand on it? | Tries |
 |---|---|---|---|---|---|
 | manatee | new | 336x176 | 6-3 | yes: 156 px of flat back, 26 over the water | 4 |
@@ -65,18 +65,18 @@ Edits start from a picture picked in the same run, or from one we own, so an ani
 | basket | new | 104x76 | 6-5 | he is in it | 3 |
 | lid | new | 112x30 | 6-5 | no | 2 |
 | raft | new | 140x40, seven in a row | 6-5 | yes | 2 |
-| cheeks | edit | her head 60x50, its foot at the rim | 6-5 | no | 3 |
+| cheeks | edit | her head 60x50, its foot at the rim | 6-5 | no | 2 |
 | cheekshalf | edit | her head 60x50, its foot at the rim | 6-5 | no | 2 |
 | spear | new | 30x165 | 6-2 | no: it hurts | 3 |
 | fish | new | 104x112 | 6-1 | no: he comes up through rings | 3 |
 | table | new | 180x90 | 6-4 | no: behind him | 3 |
-| pipe | new | 400x90, repeats | 6-7 | no: he runs along beside it | 3 |
-| pod | new | 72x92 | 6-6 | no | 3 |
+| pipe | new | 400x90, repeats | 6-7 | no: he runs along beside it | 2 |
+| pod | new | 72x92 | 6-6 | no | 2 |
 | rootbars | new | 32x270 | 6-6 | no: a firefly fits through, he does not | 3 |
 | rootsprung | new | 132x40 | 6-2 | yes: it throws the fruit | 2 |
 | jackfruit | new | 60x78 | 6-2 | no | 2 |
 | lunch | new | lunch 52x46, spoon 22x64 | 6-1, 6-4 | no | 3 |
-| farstilts | new | 264x400, far away | 6-1 | no: a far view | 3 |
+| farstilts | new | 264x400, far away | 6-1 | no: a far view | 2 |
 | manateewide | edit | 336x176 | 6-3 | yes | 2 |
 | manateeblink | edit | 336x176 | 6-3 | yes | 2 |
 | manateevine | edit | 250x160 of her | 6-9 | no | 2 |
@@ -90,7 +90,7 @@ Edits start from a picture picked in the same run, or from one we own, so an ani
 | caimanwide | edit | 262x96 | 6-3 | yes: not on the open jaw | 2 |
 | fishlook | edit | 104x112 | 6-1 | no | 2 |
 | calfhaul | edit | 136x104 | 6-9 | no | 2 |
-| heronhaul | edit | 150x104 | 6-9 | no | 3 |
+| heronhaul | edit | 150x104 | 6-9 | no | 2 |
 | turtlesit | edit | 96x60 | 6-9 | no | 2 |
 | turtlesitshut | edit | 96x60 | 6-9 | no | 2 |
 | turtlehaul | edit | 104x66 | 6-9 | no | 2 |
@@ -101,12 +101,18 @@ Edits start from a picture picked in the same run, or from one we own, so an ani
 | headeye | edit | 267 across | 7-4 | yes | 2 |
 | headeyeside | edit | 267 across | 7-4 | yes | 2 |
 | doorstand | edit | 260x440 to its hands | 7-4 | yes: he climbs its arms | 2 |
-| sentrysleep | edit | 96 tall with the spear | 7-5 | no | 3 |
-| dustheavy | edit | 96 tall | 7-5 | no | 3 |
+| sentrysleep | edit | 96 tall with the spear | 7-5 | no | 2 |
+| dustheavy | edit | 96 tall | 7-5 | no | 2 |
 | dustlight | edit | 96 tall | 7-5 | no | 2 |
-| mossoff | edit | 96 tall with the spear | 7-5, 7-9 | no | 2 |
+| ledges | new | three, each 84x34 | 7-2 | yes | 4 |
+| noseface | new | 370x270 and 265 wide; its nose 140 wide, 70 up | 7-2 | yes: on the upper side of the tip of its nose, nostrils under his feet | 4 |
+| ledgesawake | edit | three, each 84x34 | 7-2 | yes | 2 |
+| noseopen | edit | 370x270 | 7-2 | yes | 2 |
+| nosebreath | edit | 370x270 | 7-2 | yes | 2 |
+| nosesneeze | edit | 370x270 | 7-2 | no: he is in the air by then | 2 |
+| mossoff (his brow up) | edit | 96 tall with the spear, 75 to his head | 7-5, 7-8, 7-9 | no | 2 |
 | bald | edit | 96 tall with the spear | 7-5, 7-9 | no | 2 |
-| golemface | edit | 340x640 far off; 505 wide near | 7-1, 7-3, 7-7 | no | 4 |
+| golemface | edit | 340x640 far off; 505 wide near | 7-1, 7-3, 7-7 | no | 3 |
 | greathand | new | 300x110 | 7-6 | yes: in its palm | 3 |
 | brokenends | new | 60x300, two of them | 7-3, 7-6 | no | 3 |
 | pokeylookup | edit | his own size, 89 standing | 7-6 | he himself | 3 |
@@ -178,12 +184,10 @@ paint are in run 2: drawn by code they look right already. In: the haulers of 6-
 
 **Changed at 3:56 PM (the lead):** the green water is out (ENG-W6LEAF's, from World 4's, f16297404). 7-2's ledges are three, told apart by shape, and the great face with the nose is in
 (DIRECT-52's page, 9abeb4430: ledges 84 wide, face 370x270 and 265 wide, nose 140). The sentry lifts his cap of moss. The ten friends are in run 3: with them run 1 would have taken up to 175 minutes.
-To keep run 1 inside two and a half hours, twelve pictures had one try less.
+To keep run 1 inside two and a half hours, twelve pictures have one try less.
 **7-2's great faces, 4:11 PM (DIRECT-52, ruled by the lead):** a family of their own, not the Golem: broad, brown-green, moss for eyebrows, a cold in the nose. Four states: asleep, awake,
 the breath, the sneeze. The green water from the nose and the puff are the engine's, not painted.
-**6:46 PM (the lead): 7-2's stones and great noses are drawn by code** (`reference/art/w7-faces/`, $0), so their six pictures are out. The minutes went back to eight that had lost a try:
-cheeks, pipe, pod, farstilts, heronhaul, sentrysleep, dustheavy, the Golem's face. Rehearsed again with the stand-in painter: yes, no answer, stop.
-**Where they would have gone:** `src/assets/w7/faces/` by name (ENG-W6LEAF b921f72f0, `reference/qa-reports/ENG-W6LEAF/SOCKETS.md`). The small face, 265 wide with the SAME nose of 140, I make from the great one
+**Where they go:** `src/assets/w7/faces/` by name (ENG-W6LEAF b921f72f0, `reference/qa-reports/ENG-W6LEAF/SOCKETS.md`). The small face, 265 wide with the SAME nose of 140, I make from the great one
 when I cut it: the cheeks drawn in, the nose left alone. No paint for it.
 
 **World 7, not in the list yet:** the Golem in pieces (7-9) and as the boss, from the sleeping face, after Matt's yes to it. 7-6's sleepers in their niches and the pillar: no sizes yet.
@@ -196,7 +200,7 @@ Folder `day/`: `mkspec.py` (every prompt), `spec-1` (`1a` to `1d`), `-2, -3, -8.
 - **Create:** the exact arguments are in `caps.json` ("1", "2", "3", "8"). No bucket (it is refused).
 - **In it:** `mkdir -p /sbx/home/w && cd /sbx/home/w && curl -fsSO https://raw.githubusercontent.com/mshaffe1111/Sloths-Adventure-/<commit>/reference/art/w6/day/fetch.sh && sh fetch.sh <commit>`,
   then `nohup sh run.sh 1 > run.log 2>&1 &`.
-- **Run 1 paints in four parts** (`mkspec.py`): the manatee and four that others are made from; the Golem's face and every edit of a picture we own; the other new pictures; the other edits.
+- **Run 1 paints in four parts** (`mkspec.py`): the manatee and five that others are made from; the Golem's face and every edit of a picture we own; the other new pictures; the other edits.
   The Golem's face comes on a sheet of its own (sheet 1). Nothing in the run hangs on it, so his yes holds nothing up; if he wants it different, `extra.json` paints it again at once as long
   as part b runs (about half an hour), later in part d.
 - **Matt sees the first picture before all else:** the manatee in run 1, Pokey walking asleep in run 8. Four tries each. As soon as sheet 0 is whole, fetch it, push it and show him.
@@ -205,7 +209,7 @@ Folder `day/`: `mkspec.py` (every prompt), `spec-1` (`1a` to `1d`), `-2, -3, -8.
   - **He says stop:** `touch stop`. Nothing more is painted after the try in hand. Then end the machine, or it is charged to its limit.
   - **No answer yet:** everything that does not hang on it goes on. What does waits to the end, five minutes more, and is then left out.
 - **While it paints:** each other sheet comes as soon as its pictures are whole (`cat sheet-<k>.jpg.b64`). **What others are made from is picked then, by eye:** calf, heron, fish,
-  mudwall, mudmound, turtlesit, doorhead, headside, doorbody, sentrysleep (run 1), bloom (run 8). No line: it takes try 23. In part b `turtlesit` and `sentrysleep` are needed first,
+  mudwall, mudmound, turtlesit, doorhead, headside, doorbody, sentrysleep, ledges (run 1), bloom (run 8). No line: it takes try 23. In part b `turtlesit` and `sentrysleep` are needed first,
   about 20 minutes after the Golem's face; the others not before part d.
 - **His walk (run 8)** is made by Wan, as his idles were on 11-26: the picked picture is its first and its last frame, so it closes on itself. 33 frames, every second one is ours: 16.
 - **Bring back:** `python grab.py <tag> <take> ...`, then cat its parts and check the md5; the walk's parts are ready as `walk-s<seed>.p<k>`. Fetch as they land, never at the end: twice a run was lost that way.
@@ -218,7 +222,7 @@ about 33 s; edits 62 s on 12-21, about 70 s on 11-14; Wan 79 to 98 s for 33 fram
 
 | Run | Pictures | Tries: new, edits | Minutes | Limit | Price |
 |---|---|---|---|---|---|
-| 1 | 59 | 79, 71 | 108 to 144 | 150 | $4.95 to $6.88 |
+| 1 | 65 | 84, 74 | 113 to 150 | 150 | $5.17 to $6.88 |
 | 3 | 8, and repairs | 12, 8 | 18 to 30 | 45 | $0.84 to $2.06 |
 | 2 | 33 | 43, 32 | 54 to 74 | 80 | $2.46 to $3.67 |
 | 8 | 8 and 4 walks | 6, 16 | 35 to 57 | 60 | $1.58 to $2.75 |
