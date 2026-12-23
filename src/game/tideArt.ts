@@ -196,10 +196,10 @@ export function drawGush(ctx: G, g: { x: number; y: number; dir: -1 | 1 }, y: nu
   const c = pic('gush'), m = pic('foam'), f = TIDE_FRAMES.gush, F = TIDE_FRAMES.foam;
   if (!c || !m || k <= 0 || g.x < v.x0 - 220 || g.x > v.x1 + 220) return;
   // (from in under the bank's painted face, which leans back)
-  const h = Math.max(26, Math.min(f.h * 2.2, y - g.y + 23)), w = f.w * (0.8 + 0.2 * k) + Math.sin(time * 19) * 4 + 110, a = ctx.globalAlpha;
+  const h = Math.max(26, Math.min(f.h * 2.2, y - g.y + 23)), w = f.w * (0.8 + 0.2 * k) + Math.sin(time * 19) * 4 + 136, a = ctx.globalAlpha;
   ctx.save();
   ctx.globalAlpha = a * k;
-  ctx.translate(g.x - g.dir * 110, g.y - 23);
+  ctx.translate(g.x - g.dir * 136, g.y - 23);
   ctx.scale(g.dir, 1);
   ctx.drawImage(c, 0, 0, w, h + 8);
   ctx.drawImage(m, w - 100 + Math.sin(time * 13) * 5, h - F.h + 12, F.w, F.h * (0.9 + 0.2 * Math.sin(time * 23)));

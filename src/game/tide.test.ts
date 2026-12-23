@@ -21,7 +21,11 @@ import type { TankRow } from './tank.ts';
 import type { TankPiece } from './pieces/tankPiece.ts';
 import { TidePiece, type TideNow } from './pieces/tidePiece.ts';
 import type { OpenWaterPiece } from './pieces/openWaterPiece.ts';
-import type { Bed } from './openWaterArt.ts';
+import { topRuns, type Bed, type Stand } from './openWaterArt.ts';
+import { standsOf } from './pieces/openWaterPiece.ts';
+import { bankOpen, groundBanks, soilOutline } from './protoArt.ts';
+import { setSkyHour } from './skyHours.ts';
+import type { Platform } from './types.ts';
 import { swimView, type OpenWaterRow } from './openWater.ts';
 import { mudOpen } from './softMud.ts';
 import { setDifficulty } from './difficulty.ts';
@@ -121,6 +125,33 @@ test('under several things that hang on one another the floor still has its sand
     for (let x = 1690; x < 2110; x += 5) assert.ok(beds.some((b) => b.y === F.ground && !b.bare && x >= b.x0 - 5 && x < b.x1 + 5), `sand on the floor at x ${x}`);
     sandLies(r, 'the sea out');
   }, flats((_t, L) => { L.beats[0].floors!.push(...stack); }));
+});
+
+test('the sea\'s top is never seen inside the earth: none over a floor it has not reached, none across what stands out of it', () => {
+  const bed = (w0: number, w1: number, y: number, top?: number): Bed => ({ x0: w0, x1: w1, w0, w1, y, ...(top !== undefined ? { top } : {}) });
+  // (a low floor, a higher one, a rock over the higher one's far end that stands out of the full sea and is one with the bank there)
+  const beds = [bed(0, 500, 1000), bed(500, 800, 800), bed(800, 900, 400), bed(800, 900, 800, 408)], rock: Stand[] = [{ x0: 800, x1: 900, top: 350, foot: 640 }];
+  const at = (y: number) => topRuns({ kind: 'clear', x0: 0, x1: 900, y, bed: 1000 }, beds, rock.filter((s) => s.top < y - 4 && s.foot > y + 4), 0, 900);
+  assert.deepEqual(at(900), [[0, 500]], 'under the higher floor yet: over the low one alone');
+  assert.deepEqual(at(700), [[0, 900]], 'over both, and on in under the rock');
+  assert.deepEqual(at(400), [[0, 800]], 'full: it goes behind the rock');
+});
+
+test('a wall under what hangs on it is broken earth, no ruler line; its hanging piece is found whole', () => {
+  onToy(() => {
+    const r = new RealPlay(LOW_TOY, 1), row = water(r).rows[tide(r).row.water], all = (r.e as unknown as { platforms: Platform[] }).platforms, stands = standsOf(row, all);
+    assert.ok(stands.some((s) => s.x0 === F.x0 && s.x1 === F.x0 + 160 && s.top === F.land && s.foot === F.land + 300), JSON.stringify(stands));
+    const line = (hour: string | null) => {
+      setSkyHour(hour);
+      try {
+        const banks = groundBanks(all.map((p) => ({ ...p }))), wall = banks.find((p) => Math.abs(p.x + p.width - F.x0) < 2 && p.y === F.land)!;
+        return soilOutline(6, wall, bankOpen(wall, banks)!.open, 2400).pts.filter((q) => q[0] > F.x0 - 60 && q[1] > F.land + 330 && q[1] < F.ground - 40).map((q) => Math.round(q[0]));
+      } finally { setSkyHour(null); }
+    };
+    const xs = line('w6copper');
+    assert.ok(new Set(xs).size > 6 && Math.max(...xs) <= F.x0 + 1 && Math.min(...xs) >= F.x0 - 25, `its line: ${xs.join(' ')}`);
+    assert.equal(line(null).length, 0, 'and a stage with no hour of its own keeps its straight side');
+  }, flats((_t, L) => { L.beats[0].floors!.push({ x0: F.x0, x1: F.x0 + 160, y: F.land, thin: 300 }); L.spawn = { x: 560, floor: F.ground }; }));
 });
 
 test('a gray puddle in the sea\'s stretch: it has him while the sea is out, is gone once it is in, and lies there again at the next start', () => {
