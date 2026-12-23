@@ -296,11 +296,11 @@ test('by height every mood stands in the same trees, so one passes into the next
   }
   for (let k = 0; k <= 1.0001; k += 0.02) assert.ok((['far', 'mid', 'near', 'shaft'] as const).filter((q) => risePart(q, k) > 0 && risePart(q, k) < 1).length <= 1, `at ${k.toFixed(2)}`);
   const up = lightBackdrop(UP, 1, true, 1.5, 'height');
-  assert.deepEqual([up.a, up.b, up.k, up.rise, up.xA, up.xB], ['w5twi1', 'w5night', 0.5, true, 1560, 5000]);
+  assert.deepEqual([up.a, up.b, up.k, up.rise, up.xA, up.xB], ['w5high1', 'w5high2', 0.5, true, 1560, 5000]);
   assert.equal(lightBackdrop([{ x: 0, mood: 'gold' }, { x: 9000, mood: 'dusk' }], 0, true, 0.5).rise, undefined);
   // (one painting in two grades: two stops, told apart by where they begin, one set to hold)
   const foot = lightBackdrop(UP, 0, true, 0.5, 'height'), alone = lightBackdrop(UP, 1, false, 1, 'height');
-  assert.deepEqual([foot.a, foot.b, foot.gradeA === foot.gradeB, alone.a, alone.b, alone.k, alone.xB], ['w5twi1', 'w5twi1', false, 'w5twi1', 'w5twi1', 0, null]);
+  assert.deepEqual([foot.a, foot.b, foot.gradeA === foot.gradeB, alone.a, alone.b, alone.k, alone.xB], ['w5high1', 'w5high1', false, 'w5high1', 'w5high1', 0, null]);
 });
 
 test('by height, one light is held away from a passage and two around it, asked for RISE.ahead px before it begins; all he can see is held, up and down', () => {
