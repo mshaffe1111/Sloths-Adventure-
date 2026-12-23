@@ -356,3 +356,18 @@ test('THE BANK UNDER A WEB IS FAR BELOW, on both settings: every web of the leaf
   assert.deepEqual(faults('easy'), []);
   assert.ok(faults('easy', 200).length > 5, 'planted');
 });
+
+test('THE WEB HE IS AT is the one framed and lit: on every leaf of every web of the leaf song, both settings, though one hangs over another; planted (his feet taken for a web lower): RED', () => {
+  for (const s of SETTINGS) {
+    const st = layDirect(threadFixtureLevel(PADS_TOY), LEVEL_54.layouts[0][s], s) as unknown as { platforms: Platform[]; proto: { w5: { web: W5Web } } };
+    const wrong = (drop: number): string[] => (st.proto.w5.web.groups ?? []).flatMap((g, i) => g.pads.flatMap((p, k) => {
+      const w = new W5Pads(st.proto.w5.web, st.platforms, 900, { pads: 'p', silkline: 's' }), him = { x: p.x, y: p.y, grounded: true };
+      w.st.forEach((q) => { q.on = true; });
+      for (let n = 0; n < 30; n++) { w.frame({ x: him.x, y: him.y + drop }); w.step({ t: 0, easy: s === 'easy', player: him, tip: () => {} } as unknown as PadsHost, DT); w.st.forEach((q) => { q.on = true; }); }
+      const lit = w.focus.indexOf(Math.max(...w.focus));
+      return lit === i && w.focus[i] > 0.9 ? [] : [`${s} ${g.id} leaf ${k + 1}: ${w.groups[lit].id} is lit`];
+    }));
+    assert.deepEqual(wrong(0), []);
+    assert.ok(wrong(250).length > 0, 'planted');
+  }
+});

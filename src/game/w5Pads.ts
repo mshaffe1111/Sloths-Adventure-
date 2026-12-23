@@ -791,6 +791,7 @@ export class W5Pads {
       return { x0: Math.min(p.x, this.bow.x) - 60, x1: Math.max(p.x, this.bow.x) + 60, y0: this.bow.floor - 220, y1: this.bow.floor + 20 };
     }
     this.framed = -1;
+    let box: { x0: number; x1: number; y0: number; y1: number; foot?: number } | null = null, best = Infinity;
     for (const [i, g] of this.groups.entries()) {
       const a = g.pads[0], z = g.pads[g.pads.length - 1];
       const from = g.from.by === 'bark' ? g.from.x : a.x - g.dir * (PADS.w / 2);
@@ -798,13 +799,17 @@ export class W5Pads {
       if (behind > (g.ring && !this.st[i].on ? 0 : 190) || past > PADS.w / 2 + 40) continue;
       const ys = g.pads.map((q) => q.y);
       if (p.y > Math.max(...ys, g.from.y) + 60 || p.y < Math.min(...ys) - 260) continue;
-      const xs = [p.x - 44, p.x + 44, a.x - PADS.w / 2, a.x + PADS.w / 2, z.x - PADS.w / 2, z.x + PADS.w / 2];
+      // (of webs one over the other, the one whose leaf, or whose bark, is nearest his feet: the first that fitted was the web under his)
+      const far = Math.min(...[...g.pads, g.from].map((q) => Math.hypot(q.x - p.x, (q.y - p.y) * 2)));
+      if (far >= best) continue;
+      best = far;
       this.framed = i;
+      const xs = [p.x - 44, p.x + 44, a.x - PADS.w / 2, a.x + PADS.w / 2, z.x - PADS.w / 2, z.x + PADS.w / 2];
       // (and the far bark with its lantern, w5PadsLook.ts, as soon as he and it share the widest view: where he is going)
-      const far = g.to.by === 'bark' ? g.to.x + g.dir * 56 : null;
-      if (far !== null && Math.max(...xs, far) - Math.min(...xs, far) <= PADS.view) { xs.push(far); ys.push(g.to.y); }
-      return { x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys) - 70, y1: Math.max(...ys, p.y) + 40, foot: PADS.foot };
+      const bark = g.to.by === 'bark' ? g.to.x + g.dir * 56 : null;
+      if (bark !== null && Math.max(...xs, bark) - Math.min(...xs, bark) <= PADS.view) { xs.push(bark); ys.push(g.to.y); }
+      box = { x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys) - 70, y1: Math.max(...ys, p.y) + 40, foot: PADS.foot };
     }
-    return null;
+    return box;
   }
 }
