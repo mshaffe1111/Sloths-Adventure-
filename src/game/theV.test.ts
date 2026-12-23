@@ -21,7 +21,8 @@ import { threadFixtureConfig, threadFixtureFor, threadFixtureLevel } from './thr
 import { V_AT, V_TOY, vRow, vToyLayout } from './direct/theVHarness.ts';
 import { hangOf, inMud, MUD_OFF, pokeTimes, standFor, TOES, V, V_HELP, V_MOMENTS, type VRow } from './theV.ts';
 import { RINGS_HELP } from './ringsUp.ts';
-import { paintV, V_FRAMES, WAKE_LONG, type VFrame } from './theVArt.ts';
+import { SKY_HOURS } from './skyHours.ts';
+import { mudHour, paintV, V_FRAMES, WAKE_LONG, type VFrame } from './theVArt.ts';
 import type { PieceHost } from './stagePiece.types.ts';
 import { ROPE_FRAMES } from './heroRopeData.ts';
 import { ROPE_K } from './heroRope.ts';
@@ -622,4 +623,14 @@ test('THE MUD BANK is one solid gray heap before the roots\' legs: no brown in i
   for (const c of colours) { const [r, gr, b] = rgba(c); assert.ok((r - b) / Math.max(r, gr, b) <= 0.2, `${c} is brown`); }
   for (const [u, c] of body.filter(([u]) => u <= 0.4)) assert.equal(rgba(c)[3], 1, `see-through at ${u}: ${c}`);
   onToy(() => assert.ok(!piece(at(vRow('normal').dry[0] + 120, DRY)).layers.includes('back'), 'it is not laid behind the roots'));
+});
+
+test('THE MUD BANK in every hour: a cold one lays half of itself over the clay, a warm one nothing: it is never browner than by day (6-6 by night, 6-2 by its white morning)', () => {
+  assert.equal(mudHour(null), null, 'by day: the plain clay');
+  const seen = { cold: 0, warm: 0 };
+  for (const [name, h] of Object.entries(SKY_HOURS)) {
+    const q = mudHour(h);
+    if (h.wood[2] > h.wood[0]) { seen.cold++; assert.deepEqual(q, [h.wood[0], h.wood[1], h.wood[2], h.wood[3] / 2], name); } else { seen.warm++; assert.equal(q, null, `${name}: warm wood over gray clay is brown`); }
+  }
+  assert.ok(seen.cold > 0 && seen.warm > 0, `${seen.cold} cold hours, ${seen.warm} warm ones`);
 });

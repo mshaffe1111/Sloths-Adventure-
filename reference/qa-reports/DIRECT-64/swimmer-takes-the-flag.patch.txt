@@ -1,0 +1,15 @@
+diff --git a/src/game/engine.ts b/src/game/engine.ts
+index f42ebce66..b59947264 100644
+--- a/src/game/engine.ts
++++ b/src/game/engine.ts
+@@ -3877,7 +3877,9 @@ export class GameEngine {
+       // Checkpoints
+       for (const cp of this.currentStage.checkpoints ?? []) {
+         // (a flag on a shut fig gate's bough waits for the gate to open: never claimed from on or over the shut wood, fieldPlay.ts)
+-        if (!cp.reached && !cp.closed && Math.abs(p.x - cp.x) < 70 && p.y > cp.y - 150 && p.y < cp.y + 40 && !this.field?.flagWaits(cp.x, cp.y)) {
++        if (!cp.reached && !cp.closed && Math.abs(p.x - cp.x) < 70 && ((p.y > cp.y - 150 && p.y < cp.y + 40)
++          // (a flag over open water: he swims by under it, at any depth, and it is his)
++          || (!!p.swim?.open && p.y > cp.y && cp.y <= p.swim.surfaceY + 40 && cp.y > p.swim.surfaceY - 120)) && !this.field?.flagWaits(cp.x, cp.y)) {
+           cp.reached = true;
+           recorder.event('checkpoint', Math.round(cp.x));
+           // a flag touched while backtracking never replaces a later one (a tall climb goes up, a run goes right, a descent goes down)

@@ -963,6 +963,10 @@ export class Progress {
   /** follow him: true when he got further than he has been since he came back */
   step(p: Pt & { hanging?: boolean }): boolean {
     if (!this.pts.length) return false;
+    // (DIRECT-56: hanging under a marked root his place is on it, not on the storey under him; half way round he has not moved)
+    const c = p as { clawStill?: number; clawTurn?: number };
+    if (c.clawTurn !== undefined) return false;
+    if (c.clawStill !== undefined) p = { x: p.x, y: p.y - 124, hanging: true };
     let bi = this.cur, bd = this.d(this.cur, p);
     const lo = Math.max(this.floor, this.pinFloor, this.cur - 25), hi = this.cap(Math.min(this.pts.length - 1, this.cur + 40));
     for (let i = lo; i <= hi; i++) {
@@ -9094,6 +9098,8 @@ export class FirstTimerRun {
     if (((this.e.w5 as { rude?: { view: { under: number } } | null } | null | undefined)?.rude?.view.under ?? -1) >= 0) { this.roomSteps = null; return null; }
     const rooms = (this.e.w5 as { rooms?: W5Rooms | null } | null | undefined)?.rooms;
     const p = this.sim.p;
+    // (DIRECT-56: where there are marked roots and no rooms the Claw's skill and the tide's know the way; the small steps took him back, over and over)
+    if (!rooms && (this.sim.stage as { clawRoots?: readonly unknown[] }).clawRoots?.length) { this.roomSteps = null; return null; }
     if (!MOON_SKILL.steps || (!rooms && !this.leaps.some((q) => p.x > Math.min(q.x0, q.x1) - LEAP.most && p.x < Math.max(q.x0, q.x1) + LEAP.most)) || rooms?.crowd || p.climbing || p.hanging || p.isVineSwinging) { this.roomSteps = null; return null; }
     const r = rooms?.row.rooms[rooms.at];
     const toward = (x: number, near: number): Pad => (x - p.x > near ? { right: true } : p.x - x > near ? { left: true } : {});
