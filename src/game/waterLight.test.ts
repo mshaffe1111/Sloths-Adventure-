@@ -21,6 +21,7 @@ import { LIGHT_TOY, lightRow, lightToyLayout } from './direct/waterLightHarness.
 import { LIGHT, lightNow, type WaterLight } from './waterLight.ts';
 import { LIGHT_FRAMES, paintLight, type LightFrame } from './waterLightArt.ts';
 import { validateStage } from './levelCheck.ts';
+import { setSkyHour } from './skyHours.ts';
 import { setDifficulty } from './difficulty.ts';
 import type { OpenWaterPiece } from './pieces/openWaterPiece.ts';
 import type { RingsPiece } from './pieces/ringsPiece.ts';
@@ -261,6 +262,35 @@ test('it draws with no gradient, filter or clip in a frame, and few pictures; ev
   } finally { (document as { createElement: unknown }).createElement = real; }
   assert.equal(threadFixtureConfig('waterlight'), null);
   assert.equal(threadFixtureFor(LIGHT_TOY), null);
+});
+
+test('no picture of the water is made in play: the gray with its trees, and where clear water meets it, all under the title card', () => {
+  const real = document.createElement, was = (globalThis as { Image?: unknown }).Image, waiting: Array<() => void> = [];
+  let made = 0, trees = 0;
+  const strip = { isStrip: true };
+  const paint = () => new Proxy({} as Record<string, unknown>, { get: (t, k) => (k in t ? t[k as string] : k === 'getTransform' ? () => ({ a: 1, d: 1, e: 0, f: 0 }) : k === 'createImageData' || k === 'getImageData' ? () => ({ data: new Uint8ClampedArray(1 << 16) }) : (...q: unknown[]) => { if (k === 'drawImage' && (q[0] as typeof strip)?.isStrip) trees++; return { addColorStop() {} }; }), set: (t, k, v) => { t[k as string] = v; return true; } });
+  (document as { createElement: unknown }).createElement = () => { made++; const c = { width: 0, height: 0, getContext: () => g } as { width: number; height: number; getContext(): unknown }, g = paint(); (g as Record<string, unknown>).canvas = c; return c; };
+  (globalThis as { Image?: unknown }).Image = class { isStrip = true; naturalWidth = 2113; naturalHeight = 1302; onload: null | (() => void) = null; set src(_: string) { waiting.push(() => this.onload?.()); } };
+  try {
+    setDifficulty('normal');
+    // (an hour nothing here was baked in yet)
+    setSkyHour('w6honey');
+    onToy(() => {
+      const T = lightRow('normal'), r = new RealPlay(LIGHT_TOY, 1);
+      setSkyHour('w6honey');
+      const w = water(r), draw = (x: number) => { const host = { player: r.p, t: 1, easy: false, view: { x: x - 220, y: TOP - 420, w: 390, h: 844, zoom: 0.886 } } as unknown as PieceHost; for (const layer of ['under', 'back', 'world', 'front'] as PieceLayer[]) w.draw(paint() as unknown as CanvasRenderingContext2D, layer, host); };
+      w.settle();
+      assert.equal(trees, 0, 'the strip is still on its way');
+      waiting.splice(0).forEach((f) => f());
+      // (the strip in: every picture made again before play)
+      w.settle();
+      assert.ok(trees > 0, 'the trees are in the gray');
+      made = 0;
+      for (let x = T.a.light - 700; x < T.d.lights[0] + 900; x += 60) draw(x);
+      assert.equal(made, 0, `${made} pictures made in play`);
+      assert.equal(waiting.length, 0, 'and the strip is not asked for again');
+    });
+  } finally { setSkyHour(null); (document as { createElement: unknown }).createElement = real; (globalThis as { Image?: unknown }).Image = was; }
 });
 
 test('the bots cross by the light, on both settings; with the skill off none does', () => {

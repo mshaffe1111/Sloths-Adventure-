@@ -14,9 +14,11 @@ import type { Platform } from './types.ts';
 export const PLANKS = {
   /** a plank's share of the walk, and the gap between two */
   each: 76, gap: 7,
-  /** the shortest walk (two planks), the deepest floor (it is a thin thing); a hung board, shortest and longest */
-  least: 140, thin: 40, board: [100, 420],
+  /** the shortest walk (two short planks: 6-1's stump that looks like the walk), the deepest floor (it is a thin thing); a hung board, shortest and longest */
+  least: 90, thin: 40, board: [100, 420],
   sag: 14, sagIn: 0.22, near: 130,
+  /** with nothing beside an end and water or ground this near under it, that end is tied to an old post in it; further down it hangs */
+  post: 84,
   creak2: 0.4, wave: 0.055, tip: 9, tipIn: 0.13, dust: 0.75,
   /** all of it has let go this long after it breaks; how it falls: a breath behind him, never ahead of him */
   let: 0.33, lag: 0.05, g: 2300, fall: 900,
@@ -26,6 +28,8 @@ export const PLANKS = {
 } as const;
 
 export const plankCount = (width: number): number => Math.max(1, Math.round(width / PLANKS.each));
+/** a walk is two planks at the least: one is a stump */
+export const planksOf = (width: number): number => Math.max(2, plankCount(width));
 export const holdOf = (p: Platform): number => p.crumbleAfter ?? p.creak ?? p.hold ?? CRUMBLE_HOLD;
 const ease = (u: number): number => { const v = Math.max(0, Math.min(1, u)); return v * v * (3 - 2 * v); };
 /** a steady odd number for plank `i` of floor `id` (0..1) */
@@ -44,7 +48,7 @@ export const loadAt = (s: number): number => { const u = Math.min(1, s / PLANKS.
 export interface PlankPose { x: number; y: number; turn: number; /** gone under: how much of it still shows (0..1) */ a: number }
 /** plank `i` while it holds, `s` s since he landed (under 0: nobody has), him at `at`, his weight `load`: its middle, `y` px under the floor's top */
 export function plankAt(p: Pick<Platform, 'id' | 'x' | 'width'>, i: number, s: number, at: number, load: number): PlankPose {
-  const n = plankCount(p.width), w = p.width / n, x = p.x + (i + 0.5) * w;
+  const n = planksOf(p.width), w = p.width / n, x = p.x + (i + 0.5) * w;
   let turn = (odd(p.id, i) - 0.5) * 0.035, y = (odd(p.id, i, 1) - 0.5) * 2.4;
   if (load > 0) { const a = sagAt(p, x - w / 2, at, load), b = sagAt(p, x + w / 2, at, load); y += (a + b) / 2; turn += Math.atan2(b - a, w); }
   const mine = Math.max(0, Math.min(n - 1, Math.floor((at - p.x) / w))), far = Math.abs(i - mine);
@@ -60,7 +64,7 @@ export function plankAt(p: Pick<Platform, 'id' | 'x' | 'width'>, i: number, s: n
 
 /** when plank `i` lets go (s after the break), him at `at` as it broke */
 export function letGo(p: Pick<Platform, 'x' | 'width'>, i: number, at: number): number {
-  const n = plankCount(p.width), x = p.x + ((i + 0.5) * p.width) / n, most = Math.max(at - p.x, p.x + p.width - at, 1);
+  const n = planksOf(p.width), x = p.x + ((i + 0.5) * p.width) / n, most = Math.max(at - p.x, p.x + p.width - at, 1);
   return PLANKS.lag + PLANKS.let * Math.min(1, Math.abs(x - at) / most) - PLANKS.lag * Math.min(1, Math.abs(x - at) / most);
 }
 /** how far a plank has dropped `t` s after it let go, and how long a drop of `d` takes it */
@@ -68,7 +72,7 @@ export const dropped = (t: number): number => { const t1 = PLANKS.fall / PLANKS.
 export const dropTime = (d: number): number => { const t1 = PLANKS.fall / PLANKS.g, d1 = (PLANKS.fall * t1) / 2; return d <= 0 ? 0 : d < d1 ? Math.sqrt((2 * d) / PLANKS.g) : t1 + (d - d1) / PLANKS.fall; };
 /** the planks that float afterwards: three (two on a short walk), spread out, none over his head */
 export function floats(p: Pick<Platform, 'x' | 'width'>, at: number): number[] {
-  const n = plankCount(p.width), mine = Math.floor(((at - p.x) / p.width) * n), out: number[] = [];
+  const n = planksOf(p.width), mine = Math.floor(((at - p.x) / p.width) * n), out: number[] = [];
   for (const u of [0.18, 0.5, 0.82, 0.34, 0.66]) { const i = Math.round(u * (n - 1)); if (Math.abs(i - mine) > 1 && !out.includes(i)) out.push(i); }
   return out.slice(0, n > 6 ? PLANKS.float : 1);
 }

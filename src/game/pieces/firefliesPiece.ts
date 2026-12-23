@@ -5,6 +5,7 @@
  */
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import { sound } from '../audio.ts';
+import type { GuideW5 } from '../dotGuideView.ts';
 import type { VeilLight } from '../lightField.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import { calm, isStill, newStill, stepStill, type StillSetting } from '../stillness.ts';
@@ -68,6 +69,8 @@ export class FirefliesPiece implements StagePiece {
   private night = false;
   /** how dark it is now, eased */
   dark: number;
+  /** Flicker as a speaker (speaker.ts): his card points at him where he is */
+  readonly guideThings: GuideW5[] = [{ kind: 'flicker', x: 0, y: 0 }];
   // Flicker
   mode: FlickerMode = 'strap';
   fx = 0;
@@ -147,6 +150,8 @@ export class FirefliesPiece implements StagePiece {
     this.stepFlicker(dt, host, dry);
     this.stepLanterns(dt, host);
     this.lookDown(host);
+    this.guideThings[0].x = this.fx;
+    this.guideThings[0].y = this.fy;
     this.stepSettle(dt, host);
     // how dark
     const row = this.rowAt(p.x) ?? this.rows.find((q) => q.x0 > p.x) ?? this.rows[this.rows.length - 1];

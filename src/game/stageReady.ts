@@ -23,6 +23,7 @@ import { warmBadWater } from './badWaterArt.ts';
 import { creatureAnimsReady, settleCreatureBakes } from './creatureAnim.ts';
 import { settleSheetBakes, warmSheetMips } from './sheetBake.ts';
 import { warmFxCuts } from './bossFx.ts';
+import { hourDone } from './skyHours.ts';
 import { releaseDecorPics, settleDecorBakes } from './envKit.ts';
 import { loadPlain, plainUrls, warmPlain } from './plainSheets.ts';
 import { letAsidesGo } from './stripAside.ts';
@@ -47,6 +48,8 @@ export interface ReadyEngine {
   viewNow(): { x: number; y: number; vw: number; vh: number; k: number };
   /** the device scale at each lighter quality step still to come (engine.ts) */
   stepKs(): number[];
+  /** its pieces make what they draw from */
+  settlePieces?(): void;
 }
 
 /**
@@ -160,6 +163,8 @@ export async function readyBuiltStage(
   const mips = !live() && ctx ? warmSheetMips(ctx) : 0;
   // (and the ground plants those frames met become pictures, stamped from the first frame of play: envKit.ts)
   if (!live()) settleDecorBakes();
+  // (and the stage's pieces theirs: open water's gray with its trees, StagePiece.settle; then the hour's scratch is let go, skyHours.ts)
+  if (!live()) { engine.settlePieces?.(); hourDone(); }
   if (!live()) warmEnds(stage.platforms as readonly Platform[]);
   if (!live() && (stage.vines as ReadonlyArray<{ vineType?: string }> | undefined)?.some((v) => v.vineType === 'swing_liana')) warmLooseEnd(); // (ENG-W6STROKE)
   // (and the earth of the blocks further on, a kind at a time: terrain.ts)
