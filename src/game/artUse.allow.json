@@ -264,12 +264,6 @@
   "why": "unused on 2026-10-31 (start of the gate)"
  },
  {
-  "id": "src/game/leafAtlasData.ts#big_C11_2",
-  "owner": "lead (shared art)",
-  "world": "shared",
-  "why": "unused on 2026-10-31 (start of the gate)"
- },
- {
   "id": "src/game/mantisAtlasData.ts#disguise",
   "owner": "lead (creature placement)",
   "world": "creatures",

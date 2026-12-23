@@ -720,7 +720,8 @@ export function drawSwingLianaArt(ctx: CanvasRenderingContext2D, v: { x: number;
   ctx.restore();
   // the leafy clump it hangs from (the painted bush, hung upside down from the canopy)
   load2();
-  // (none in World 5: its vine goes on up, and the clump sat on it like an umbrella)
+  // (none in World 5: its vine goes on up, and the clump sat on it like an umbrella; two broad leaves at the turn, where it bends)
+  if (kitWorld === 5 && lianaTops) for (const [dx, rot, flip] of [[-19, -0.5, true], [19, 0.42, false]] as const) drawLeafPiece(ctx, 'big_B05_0', v.x + dx, v.topY + 5, 52, 0, { rot, flip });
   const bush = ready2 && lianaTops && kitWorld !== 5 ? img2 : null;
   if (bush) {
     const b = PROTO2_FRAMES.bushWide;
@@ -765,7 +766,7 @@ function drawHungSilk(ctx: CanvasRenderingContext2D, p: Platform, up: number) {
 
 /** the leaves on a World 5 climb's vine, at its top and (`low`) its foot: the leaf, where (px from the strand's end), its width, its turn */
 const CLIMB_LEAVES: ReadonlyArray<readonly [string, number, number, number, number, boolean]> = [
-  ['green_A01_3', -9, 1, 22, 0.7, false], ['green_A02_3', 9, 2, 22, -0.6, false], ['green_A03_0', 0, -5, 20, 0.1, false],
+  ['green_A01_3', -9, 1, 22, 0.7, false], ['green_A02_3', 9, 2, 22, -0.6, false], ['green_A09_0', 0, -5, 17, 0.1, false],
   ['green_A02_3', -8, 0, 20, 0.9, true], ['green_A01_3', 8, 1, 20, -0.8, true],
 ];
 
