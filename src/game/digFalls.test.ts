@@ -61,7 +61,7 @@ test('his own carving stays up as he is done and grows on to the hall: not a fra
     if (W.run) { assert.ok(W.run.full, 'it does not go back into its wall'); continue; }
     drawn = 0;
     H.draw(ctx, 'screen', host);
-    if (drawn) seen++; else if (H.mode !== 'fall') gap++;
+    if (drawn) seen++; else if ((H.mode as string) !== 'fall') gap++;
   }
   assert.equal(gap, 0);
   assert.ok(seen > 30);
