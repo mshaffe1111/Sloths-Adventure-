@@ -4,6 +4,7 @@
  *   in      by a basket before a watched stretch, he steps into it; he walks no watched ground without one
  *   freeze  ears or cheeks up: as soon as he has seen them his thumb is off the glass, till the look is over and he has seen that
  *   on      free: he shuffles on; where the basket stops he waits for the end of a look, then out, over, and into the next one
+ *   up      where the way on is over his head he goes back onto the step behind him, and up from there into the next basket
  *   line    in the queue he shuffles down the line whenever he is free, and off a raft that rings
  */
 import { BASKET, shuffleEnd } from '../../src/game/basketRow.ts';
@@ -14,9 +15,28 @@ import type { Platform, PlayerState } from '../../src/game/types.ts';
 export const BASKET_SKILL = { on: true };
 /** a run (px/s); from a lip a jump out of a stand: he goes from this near it (px) */
 const RUN = 285, LIP = 26;
+type Eyes = { row: RowNow | null; phase: string; since: number; saw: string; stepped: boolean };
+/** what stands right in front of him, higher than he walks up and no higher than he hops */
+const curb = (all: readonly Platform[], p: PlayerState): boolean => all.some((q) => q.type === 'solid' && q.x > p.x && q.x < p.x + 44 && q.y < p.y - 6 && q.y > p.y - 120 && q.y + q.height > p.y - 6);
+/** the next basket stands over his head: the wall it is on, and the step behind him that he goes up by (null: he just jumps) */
+function wayUp(all: readonly Platform[], p: PlayerState, next: { x: number; y: number } | undefined): { wall: Platform; step: Platform } | null {
+  if (!next) return null;
+  const wall = all.find((q) => q.type === 'solid' && next.x > q.x && next.x < q.x + q.width && Math.abs(q.y - next.y) < 4);
+  if (!wall || p.y - wall.y > 320) return null;
+  const step = all.find((q) => q !== wall && q.x + q.width < wall.x - 40 && q.x + q.width > wall.x - 300 && q.y < wall.y + 170 && q.y > wall.y + 60 && q.height < 60);
+  return step ? { wall, step } : null;
+}
+/** up by the step: from beside it, straight up and back onto it; then along it and over to the wall's top */
+function upBy({ wall, step }: { wall: Platform; step: Platform }, p: PlayerState, e: Eyes, early: boolean): Pad {
+  const edge = step.x + step.width;
+  if (p.grounded && Math.abs(p.y - step.y) < 6) { e.stepped = true; return p.x > edge - 30 ? { right: true, jump: true, press: true } : { right: true }; }
+  if (p.grounded) { e.stepped = false; return p.x < edge + 24 ? { right: true } : early ? { jump: true, press: true } : {}; }
+  if (e.stepped) return { right: true, jump: true, press: p.vy > 0 && p.y > wall.y - 10 };
+  return p.y > step.y - 14 ? { jump: true, press: p.vy > -60 && p.vy < 200, right: p.x < edge + 20 } : { left: p.x > edge - 40, jump: true };
+}
 interface Bot { e: { pieces?: ReadonlyArray<{ kind: string }>; standingOnId: number }; sim: { p: PlayerState; platforms: Platform[]; stage: unknown }; who: { stopReact: number }; t: number }
 /** when he saw the last change, a bot: his thumb follows it a moment late */
-const eyes = new WeakMap<object, { row: RowNow | null; phase: string; since: number; saw: string }>();
+const eyes = new WeakMap<object, Eyes>();
 
 export function basketBotStep(bot: unknown): { pad: Pad; wait?: true } | null {
   const b = bot as Bot;
@@ -31,17 +51,22 @@ export function basketBotStep(bot: unknown): { pad: Pad; wait?: true } | null {
   if (!first) return null;
   if (piece.caught) return { pad: {}, wait: true };
   // what he has seen of the otters, a moment late
-  const e = eyes.get(piece) ?? { row: null, phase: 'free', since: 0, saw: 'free' };
+  const e = eyes.get(piece) ?? { row: null, phase: 'free', since: 0, saw: 'free', stepped: false };
   eyes.set(piece, e);
   if (e.row !== row || e.phase !== row.phase) { e.row = row; e.phase = row.phase; e.since = b.t; }
   if (b.t - e.since >= Math.min(0.45, b.who.stopReact)) e.saw = e.phase;
   const free = e.saw === 'free' && row.phase === 'free', w = row.row;
   // out of a basket
+  // (the next one: still where it was laid; the one he has just hopped out of is not it)
+  const over = (from: number) => mine.filter((q) => q !== piece.worn && !q.left && !q.gone && q.x === q.home.x && q.x > from).sort((q, k) => q.x - k.x)[0];
   if (!piece.worn) {
+    const up = p.x > w.x0 ? wayUp(b.sim.platforms, p, over(p.x - 40)) : null;
+    if (up && p.y > up.wall.y + 4 && up.wall.x < p.x + 330) return { pad: upBy(up, p, e, row.phase === 'free' && row.since < 1) };
     if (!p.grounded) return p.x > w.x0 - 60 ? { pad: right } : null;
     const near = mine.filter((q) => Math.abs(q.y - p.y) < 90).sort((q, k) => Math.abs(q.x - p.x) - Math.abs(k.x - p.x))[0];
     if (p.x < w.x0) { // (before the stretch: into the first one)
       if (first.left && Math.abs(first.x - p.x) < BASKET.clear) return { pad: p.x > first.x ? right : left };
+      if (curb(b.sim.platforms, p) && p.x < first.x) return { pad: { right: true, jump: true, press: true } };
       return p.x < first.x - 6 ? { pad: right } : { pad: p.x > first.x + 6 ? left : right };
     }
     if (near && !near.left && near.x > p.x - 200 && Math.abs(near.x - p.x) < 420) return { pad: near.x > p.x ? right : left };
@@ -53,7 +78,8 @@ export function basketBotStep(bot: unknown): { pad: Pad; wait?: true } | null {
   if (end.x >= w.x1 - 12) return { pad: right };
   if (end.x - p.x > LIP) return { pad: right };
   // (the lip: out, over and in again takes this long; he goes only in the first of a free time, so he has all of it)
-  const next = mine.filter((q) => q !== piece.worn && q.x > end.x + 6).sort((q, k) => q.x - k.x)[0], takes = ((next?.x ?? w.x1) - p.x) / RUN + 0.35;
-  if (row.since >= 0 && row.t.free - row.since > takes) return { pad: { right: true, jump: true, press: true } };
+  const next = over(end.x + 6), back = !!wayUp(b.sim.platforms, p, next), takes = ((next?.x ?? w.x1) - p.x) / RUN + 0.35;
+  // (put back at a lip: nobody looks until he has moved, so now is the time)
+  if (Number.isNaN(row.clock) || (row.since >= 0 && row.t.free - row.since > takes)) return { pad: { [back ? 'left' : 'right']: true, jump: true, press: true } };
   return { pad: {}, wait: true };
 }
