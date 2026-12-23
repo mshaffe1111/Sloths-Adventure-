@@ -108,7 +108,7 @@ function watch(t: Toy, note: string) {
     });
     first = false;
     const way = hisWay(r, s, t.x());
-    const falls = way === null || (!s.ride && t.y() > way + 24);
+    const falls = way === null || (!s.ride && (t.y() > way + 24 || (!p.grounded && t.y() > way && wayAt(r, s, t.x()) === null)));
     gone = falls ? gone + 1 : 0;
     // (through a hole: back beside them in a moment. The most a hop over one and the fall last: 1.6 s)
     assert.ok(gone < 48, `${at}: he is off their floor for ${(gone / 30).toFixed(1)} s, at ${t.x().toFixed(0)}, ${t.y().toFixed(0)}`);
