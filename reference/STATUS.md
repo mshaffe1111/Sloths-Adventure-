@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8. Tue 12-22, rewritten 7:58 PM ET, last line added 10:13 PM.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8. Tue 12-22, rewritten 7:58 PM ET, last line added 10:08 PM.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 The lead's branch is `claude/practical-hopper-ddpvwh` (this session can push only there). Helpers read RULES.md, the cards and the methods from
@@ -12,7 +12,7 @@ play the 1.1 through 1.4, they are much better than this, or we're going to have
 1. **LIVE**: 0.10.18 (4-9) since 4:17 PM. **0.10.19 (5-1 to 5-4) MERGED by Matt 5:41 PM**, PR #96, main 88d80496dd59e30cd42f8ec00318cedcddba80fa; APK v0.10.19-64 on Releases; Publish run 51189090251 green,
    gh-pages d331f0a3b5 = 88d8049, live on the web since 6:43 PM (CHECKED). Matt was asked several times whether to stop it and did not answer, so it went out as merged, without the cures below.
 2. **THE CURES, for 0.10.20** (cut on main 88d80496d; nothing joined yet; "ACCEPTED" = the lead opened the stills):
-   - **10:13 PM. THE LEAD PLAYED M2 (81731f7e2) ON THE PAGE, all five levels, both shapes, every sheet opened (CHECKED)**: 4-9 194 s 0 hearts; 5-1 172 s 0; 5-2 161 s 2; 5-3 146 s 2; 5-4 207 s (kid 3) and 183 s (adult 3) 2; doors reached, 0 lives lost. 5-1 to 5-4 pass.
+   - **10:08 PM. THE LEAD PLAYED M2 (81731f7e2) ON THE PAGE, all five levels, both shapes, every sheet opened (CHECKED)**: 4-9 194 s 0 hearts; 5-1 172 s 0; 5-2 161 s 2; 5-3 146 s 2; 5-4 207 s (kid 3) and 183 s (adult 3) 2; doors reached, 0 lives lost. 5-1 to 5-4 pass.
      SENT BACK, one picture: 4-9's pale grey pillars (src/assets/w4-49/buttress.webp) look pasted on; ENG-SPIREFOOT redraws them mossy, same parts, no code; REL-52 then cherry-picks and runs what a picture can move.
      5-4's "pass false" = one rescue by the OLD test player at the first vine tree (x 2,417). CHECKED by hand: from the upper half of the vine every jump right lands on the bank; the cured player (t-eng-w5join tools/inspect) passes 4 of 4. The two falls near the end (x 16,000 to 16,500) are two ledges needing a double jump, a flag at their foot, a heart each: the crux, fair.
    - **ALL OF TONIGHT'S FRAME TIMES ARE STRUCK (10:05 PM, ENG-LIGHT and ENG-W5D, REPORTED)**: the game lowers its own picture quality when slow and the runs did not hold it, so 0.975, 0.979, 1.195, 1.147, 1.79, 1.35, 22.7 vs 29.0 ms, 5-3's 0.94 and 0.92 prove nothing (4-9's turning figures: asked). REL-52 alone times now: live / M2 / 4-3 in turns, quality held, sizes kept. "World 5 runs smoother." stays in What's New only if that shows it.
