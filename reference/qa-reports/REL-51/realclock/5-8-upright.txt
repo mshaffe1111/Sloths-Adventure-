@@ -1,0 +1,2 @@
+5-8 upright: 5146 screen frames, gap middle 16.7 p95 33.3 p99 50 worst 83.4 ms, quality ended at 1
+  gaps of 80 ms or more: 83.3@759,1090 83.3@4606,1436 83.4@4644,1436 83.3@8786,1390
