@@ -210,7 +210,7 @@ export function build62(s: Setting, from = 1, to = 10): { layout: DirectLayout; 
     b.says!.push({ x: f[0] + 80, text: LINES_62.cross, story: 'Dot', passX: f[1] + 120 });
     open(); const c0 = x;
     const a = root(82, 220, 20); petal(a[0] + 110, 20); root(96, 210, 26); 
-    const m = root(88, 240, 20); const d = root(82, 170, DRY); flag(d[0] + 90, DRY);
+    const m = root(88, 240, 20); const d = root(82, 170, DRY); flag(d[0] + 135, DRY);
     // (a short one, a single tree on it, and he is cross all the way under it: here the rings always come while he hangs)
     const c = claw(50, 420, kind, { trunk: [90, 340], knob: true, name: 'cross' });
     petal(c[0] + 50, kind);
@@ -221,7 +221,7 @@ export function build62(s: Setting, from = 1, to = 10): { layout: DirectLayout; 
     const post = (px: number, w: number, down: number, flip = false) => ({ n: 'mooring-post' as const, x: px, b: WATER + down, w, ...(flip ? { flip: true } : {}) });
     const board = (px: number, up: number, tx: number, down: number) => ({ n: 'brace' as const, x: px, b: Y(up), to: [tx, WATER + down] as [number, number], w: 17 });
     // (and the lantern flower that stands on mud wherever there is mud: beats 4, 7 and 8)
-    dress([{ n: 'lantern-flower', x: m[1] - 58, b: Y(14), w: 62 }, post(a[0] - 58, 62, 40), post(a[1] + 14, 58, 44), board(a[1] + 12, 50, a[1] + 88, 20), post(a[1] + 86, 52, 52, true), post(m[0] - 74, 56, 46), board(m[0] - 6, 44, m[0] - 66, 24), post(m[0] - 10, 60, 40, true), { n: 'moss-arch', x: d[0] + 155, b: WATER + 40, w: 420 }]);
+    dress([{ n: 'lantern-flower', x: m[1] - 58, b: Y(14), w: 62 }, post(a[0] - 58, 62, 40), post(a[1] + 14, 58, 44), board(a[1] + 12, 50, a[1] + 88, 20), post(a[1] + 86, 52, 52, true), post(m[0] - 74, 56, 46), board(m[0] - 6, 44, m[0] - 66, 24), post(m[0] - 10, 60, 40, true), { n: 'moss-arch', x: d[0] + 140, b: WATER + 40, w: 510 }]);
     // (the arch: a gate over the flag, so this hang is told from the others from far off)
   }
 
