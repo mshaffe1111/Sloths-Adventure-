@@ -283,6 +283,6 @@ export function build55(s: Setting): DirectLayout {
   return { width, height: Y.height, spawn: at(X.spawn, Y.start), exit, fall: 'rest', tempo: TEMPO_55, known: ['soft', 'pads'],
     // gold at the start, dusk from the lip after the breath over nothing, the lamps lit from the crux's flag to the door (the lead, 12-22)
     light: [{ x: 0, mood: 'gold' }, { x: F.perch, mood: 'dusk', over: 3000 }, { x: F.foot, mood: 'lamps', over: 3000 }],
-    crown: { from: 770, over: 180 }, beats };
+    crown: { from: 770, over: 180 }, boughMist: true, beats };
 }
 export const LEVEL_55: DirectLevel = { id: '5-5', layouts: [{ normal: build55('normal'), easy: build55('easy') }] };

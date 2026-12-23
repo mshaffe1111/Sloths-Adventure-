@@ -33,7 +33,8 @@ export function highOf(c: Climb | null, camY: number, vw: number, vh: number, ps
   if (!c) return null;
   const up = c.floor - camY - vh * (vh > vw ? HIGH.rest.tall : HIGH.rest.wide);
   if (up <= 0) return null;
-  const s = Math.min(1, Math.max(0, (up - c.from) / c.over)), u = Math.min(1, Math.max(0, (up - c.from) / Math.max(1, c.rise - c.from)));
+  // (the tops come in by where HE is, held either way: by the view's own rest, upright they came 130 px of climbing later, over a black gap under 5-9's landing)
+  const s = Math.min(1, Math.max(0, (c.floor - camY - vh * HIGH.rest.wide - c.from) / c.over)), u = Math.min(1, Math.max(0, (up - c.from) / Math.max(1, c.rise - c.from)));
   return { near: Math.max(0, up - Math.max(0, c.from - HIGH.lead)) * HIGH.near, far: HIGH.far * u * 720 * ps, k: s * s * (3 - 2 * s), u };
 }
 
