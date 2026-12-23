@@ -6,7 +6,7 @@
 **Merging:** please use **"Create a merge commit"** (the other two buttons would stop the live site from publishing).
 
 ## What a player gets
-Five hand-made stages take the place of World 5's old 5-5 to 5-9.
+Five new hand-made stages. They take the place of the old 5-5 to 5-9, which are on the live game today.
 - **5-5, The Golden Dare.** He can pick the golden orchid, but then that resting place is gone. What he took he can plant at a sleeping stump further on, where it is worth more. Teapots lift
   his open leaf, baskets hang over the drops, and near the end come two long leaps with a breaking bough between them.
 - **5-6, No Tea, Thank You.** He creeps under long tablecloths while polite butlers pour, always a beat late. Dot pulls the ribbons and does the rude bits. Ten places, no two alike.
@@ -27,28 +27,37 @@ Five hand-made stages take the place of World 5's old 5-5 to 5-9.
   petals), 5-1 to 5-4 (where Dot's help comes; 5-2's collectibles). Nothing else moved.
 - **World 5's medals count what is laid now**: treats left alone, and flowers from the shy orchids on a new counter. Medals already won are kept; a test opens a 0.10.19 save. [FILL: checked on the head]
 - World 5's climbs are drawn without the borrowed perch behind them; his paws hold every net (4-5's too); an unlit flag in World 5 has the soft light again, the gold rim stays elsewhere.
-- The boss lairs' drawings were gone over (ENG-LAIRDRAW). [FILL: one line from that lane on what a player sees]
+- **The ten boss lairs are cheaper to draw**: their soft lights are made once and kept, not made anew each frame, and a new stage gives back the last one's pictures. In the before and after stills, one or two
+  moments of each lair, there is no difference a player would notice. (REL-52 looked at 1-10 to 9-10 upright and 10-10 sideways.)
 - The old 5-5 to 5-9 and the pieces no level lays are deleted with their tests.
 
 ## Known, and left for later
-- **5-7 upright: one stop near its top.** [FILL: the reading, place and length, from its lane]
-- **5-4's memory** is over our own rule of about 300 MB of decoded pictures a stage, as on 0.10.20 (at most 404 MB there, upright). [FILL: read on this head]
-- **5-6 and 5-8 are easier than the lead asked**, by the test players and the shared hand (5-6 Normal: a kid loses 1.4 tries, a grown-up 1.0). The shared hand's habits are guesses: how hard the five are, only
+- **5-7 upright: one stop near its top**, at x 2,399, y 890: 167 ms and 117 ms, once, as the evening's trees are cut for the first time (REL-51, real clock, `6f791d1d9`). The level's last change touched
+  wood near there. [FILL: REL-51 times it again on the head that ships]
+- **Single stops, the worst time between two pictures on each level** (the same reading): 5-4 100 ms, 5-5 67 upright and 100 sideways, 5-6 67 and 83, 5-7 167 and 100, 5-8 83 and 100, 5-9 83 and 83.
+  Most of what is left is the ground's own squares.
+- **5-4's memory** is over our own rule of about 300 MB of decoded pictures a stage, as on 0.10.20 (404 MB there by its count, 395 by the same count since; 334 MB of it can be unpacked at once, REL-51). [FILL: REL-51 reads it on the head that
+  ships]
+- **5-6, 5-7 and 5-8 are easier than the lead asked**, by the test players and the shared hand (Normal, tries a kid loses: 5-6 1.4, 5-7 0.1, 5-8 none). The shared hand's habits are guesses: how hard the five are, only
   people can say.
 - **5-9, helped past once in a while:** 2 of 360 test plays needed a lift (one on Normal in room 4, one on Easy at x 1,629). The other 358 finished alone. (REPORTED, DIRECT-59, `93a2cdec8`)
 - **5-5 upright on Normal: two mist banks lie nearly level** at x 6,660 and x 8,582, just at our own check's bar. (REPORTED, ENG-LIGHT)
 - **5-9: no test notices a room that makes him stand and wait.** The time test asks only that the model never says longer than a real play. A second row comes after this release. (CHECKED, REL-52)
 - [FILL: every red of the full run, by name; w5ReachPieces 8 if it is still open]
 
-**Frame times** against 4-3, middle and p95; our bar is 1.2. One walk each, on a software renderer, not a phone; each lane's own reading on its own commit. [FILL: read all five again on the head that ships]
+**Frame times** against 4-3, middle and p95; our bar is 1.2. A software renderer, not a phone: read the ratios, not the ms. [FILL: REL-51 reads all five, and 5-4, on the head that ships]
 
-| | upright | sideways | read by, on |
-|---|---|---|---|
-| 5-5 | 1.04, 1.11 | 0.95, 1.06 | ENG-LIGHT, before its last small change to the haze |
-| 5-6 | 0.91, 0.82 | 1.03, 0.98 | the same |
-| 5-7 | [FILL] | [FILL] | last reading 1.20 upright (REL-51), before two leaps were added |
-| 5-8 | 1.09, 1.03 to 1.16 | 0.92, 0.86 | DIRECT-58, `2531065b`, before the new posts |
-| 5-9 | 1.00, 1.10 | 0.93, 1.10 | ENG-LIGHT, one run on its own commit; [FILL: with room 14 in it] |
+| | upright | sideways |
+|---|---|---|
+| 5-4 | 1.05, 1.01 (it was 1.36, 1.24) | 0.99, 0.98 |
+| 5-5 | 0.98, 1.06 | 0.91, 1.06 |
+| 5-6 | 0.76, 0.80 | 0.87, 0.88 |
+| 5-7 | 0.85, 0.92 (it was 1.37, 1.27) | 0.74, 0.77 |
+| 5-8 | 1.08, 0.96 | 1.04, 0.96 |
+| 5-9 | 1.00, 0.90 | 0.84, 0.89 |
+
+These are not of the head that ships. 5-6 is DIRECT-56's (`ae8cb86ff`), the others REL-51's (`f4dd3a127`; 5-9 on DIRECT-59's `de5b7e9df` with it merged in). ENG-LIGHT read three again after the new mist, one walk each:
+5-5 1.04 and 0.95, 5-6 0.91 and 1.03, 5-9 1.00 and 0.93 in the middle, the highest p95 1.11.
 
 **The change of light**, longest time between two pictures, real clock, one page (REL-51, `c3918fa2f`): 5-1 upright 200 to 300 ms, now 100 to 117; 5-1 sideways 267, now 100 (one run); 5-2 upright
 200 to 267, now 100 to 117.
@@ -65,11 +74,11 @@ Five hand-made stages take the place of World 5's old 5-5 to 5-9.
 | the dry run of the suite in four shares | `b3ffceed2` | four sessions | [FILL; proves nothing for the head that ships] |
 | the layout lock against live 0.10.20, 3,264 builds | [FILL] | | [FILL] |
 | test players, 40 seeds, both settings: 5-6 | `c3bd6846c` | DIRECT-56 | 360 of 360 alone (REPORTED) |
-| the same: 5-7 | | DIRECT-57 | [FILL on `6c4083996`] |
+| the same: 5-7 | `6c4083996` | DIRECT-57 | all home, nobody put past; tries lost on average, Normal: kid 0.1, child 0.2, adult 0 (REPORTED). Two of its bars are red: a stand of over 15 s at a trolley the test players wait for on purpose, and one run of 6.4 s with nothing to do on Easy |
 | the same: 5-8 | `8b650b26` | DIRECT-58 | 360 of 360 alone (REPORTED) |
 | the same: 5-9 | `93a2cdec8` | DIRECT-59 | 358 of 360 alone, none under two minutes (REPORTED) |
 | test players, 12 seeds: 5-5 | its last | DIRECT-55 | 108 of 108, two lives lost, quickest 2:11 (REPORTED) |
-| start to door on the built page, both ways up, all five | [FILL] | the lead | [FILL] |
+| start to door on the page, both ways up, a kid on Normal | 5-5 and 5-6 `8d5a191f1`; 5-7 `6c4083996`; 5-8 `75b5c4ec7`; 5-9 `209f1759e` | the lead | door reached each time, no drift: 5-5 182 s, 5-6 196 s, 5-7 180 s, 5-9 197 s, 5-8 [FILL its time] |
 | the time model on 5-9's rooms | `93a2cdec8` | REL-52 | 1.6 s a room; twelve plays, quickest 140.9 s, the model 139.6 (CHECKED) |
 | the store build, the test page (how many files), clipcheck, drawcheck | [FILL] | | [FILL] |
 
@@ -81,7 +90,7 @@ Five hand-made stages take the place of World 5's old 5-5 to 5-9.
 | 3, 4 | Nothing sent off the phone, nothing loaded from the web | [FILL the store build's check]. In the diff to `b3ffceed2`: no new address and no wake line; one new fetch, `stripAside.ts`, of the game's own backdrop strips [FILL: read on the head] |
 | 5 | Sound stops in the background | `src/audio` untouched |
 | 6 | Leaving, coming back and rotating keep the place | [FILL] |
-| 7 | No dead ends | [FILL: the lead's plays] |
+| 7 | No dead ends | the lead's plays, above; [FILL: on the head that ships, or say which hash] |
 | 8 | Saves survive | [FILL]: World 5's cake record keeps its stages now, and orchid flowers have a counter of their own; a 0.10.19 save is a test's fixture |
 
 The APK's build inputs (`android/`, `capacitor.config.ts`, `public/`, `scripts/`) are untouched up to `b3ffceed2`; only package.json's version number moves.
