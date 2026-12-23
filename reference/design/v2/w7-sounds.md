@@ -2,6 +2,8 @@
 
 **RULED by the lead, 1:56 PM: the breath is World 7's sound.** The face-stone toy gets the two sounds first (`w7-breath.md`, ENG-W6MUD builds them); the test there decides whether it goes on.
 
+**The list, sound by sound, with what we have and what must be made: `w7-sound-list.md` (12-23).**
+
 **A page to read. Nobody has heard any of it, and nothing is built from it.** For the lead, not for Matt: he hasn't picked yet. ◇ = the line moves if he picks another game there.
 
 ## The one idea: THE BREATH CAN BE HEARD

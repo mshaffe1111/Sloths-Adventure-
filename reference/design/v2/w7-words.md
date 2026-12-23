@@ -1,5 +1,7 @@
 # The words of World 7, 7-1 to 7-10, in the order a child meets them (SCOUT-W7, Wed 12-23)
 
+**ACCEPTED by the lead, 12-23, 4:34 PM,** with the two moved lines, the six goal cards (each only with its level) and both journal lines.
+
 For DIRECT-52 (7-2, 7-4, 7-6), DIRECT-54 (7-3, 7-7, 7-8, 7-9), DIRECT-63 (7-5), ENG-STEPFOOT (7-1), ENG-W7DIG (7-10). **No line is said in a level that isn't on this page.** Drafts are the lead's to finish, and Matt's to like.
 
 **How to read it.** BUILT = in the code today, word for word. SHORT = the built line in its short form (`dotLinesData.ts`). NEW = mine. ★ = only for my first idea in that level; Matt has not chosen yet. **He can't find it** = silent first: it is said only when a child has missed three times.
@@ -51,7 +53,7 @@ For DIRECT-52 (7-2, 7-4, 7-6), DIRECT-54 (7-3, 7-7, 7-8, 7-9), DIRECT-63 (7-5), 
 | | he has walked round to the far side, and it doesn't work | Pokey | I can push. I can't pull. | 4.5 | NEW |
 | | the first wrong edge; it has laughed and trundled back | Pokey | What's so funny? | 4 | NEW, once |
 | | the rest, the ledge | Pokey | A ledge just Dot's size, for complaining from. I check it anyway. | 7.5 | SHORT |
-| | the arms have closed. Four seconds of nothing | the stone | NOT | lit | |
+| | the arms have closed. One breath of nothing | the stone | NOT | lit | |
 | **7-8** | the card | goal | Climb to the top of the temple. | card | BUILT |
 | | the sentry waits at the foot, two doors | Pokey ★ | You take that side. I'll race you. | 5 | NEW |
 | | the top | | *nothing* | | |
