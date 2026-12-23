@@ -312,7 +312,7 @@ const shown = (at: readonly number[]): Array<[number, number]> => {
 /** one such stretch, one picture: the stilt as it stands there, run out into the paper at both ends (and into gray water a hand under its top) */
 function heldStilt(s: StiltRoot, y0: number, y1: number): Pic {
   const body = stilt(s, 'body'), foot = stilt(s, 'foot'), join = s.foot - FOOT;
-  const low = Math.min(y1, s.water && !s.water.clear && s.water.tide === undefined ? s.water.y + 60 : Infinity, s.foot + 14), top = Math.max(y0, s.top), at = join < low ? foot : body, x0 = s.x + at.x, wide = at.w;
+  const low = Math.min(y1, s.water && !s.water.clear ? s.water.y + 60 : Infinity, s.foot + 14), top = Math.max(y0, s.top), at = join < low ? foot : body, x0 = s.x + at.x, wide = at.w;
   const pic = sheet(x0, top, x0 + wide, low, (c) => {
     for (let y = join; y > top; y -= STEP) if (y - STEP < low) c.drawImage(body.cv, s.x + body.x, y + body.y, body.w, body.h);
     if (join < low) c.drawImage(foot.cv, s.x + foot.x, join + foot.y, foot.w, foot.h);
@@ -338,7 +338,7 @@ class ClawRootPiece implements StagePiece {
   private readonly held: Array<{ x: number; y0: number; y1: number; make: () => Pic; pic: Pic | null }> = [];
   /** each picture, the box it shows in, and where (a trunk's run is one picture, drawn one over another up out of the view) */
   private readonly rows: Array<{ x0: number; x1: number; y0: number; y1: number; run?: number; make: () => Pic; pic: Pic | null; /** drawn behind the floors: a tree that goes up into a storey (its picture hangs lower than its solid) */ behind?: boolean; /** it stands in water that moves */ wet?: StiltRoot['water'] }>;
-  constructor(roots: readonly ClawRoot[], behind: readonly StiltRoot[], /** the stage's own open waters: a tide moves its row */ private readonly waters: ReadonlyArray<{ y: number; kind: string }>, /** a stage that begins as ink on bare paper (stroke.ts) */ paper = false) {
+  constructor(roots: readonly ClawRoot[], behind: readonly StiltRoot[], /** the stage's own open waters: a tide moves its row */ private readonly waters: ReadonlyArray<{ y: number; kind: string }>, paper = false) {
     this.stilts = paper ? [] : behind.map((s) => ({ s, foot: null, body: null }));
     if (paper) for (const s of behind) for (const [y0, y1] of shown(roots.filter((r) => r.grown?.some((g) => g.on === 'stilt' && g.x === s.x)).map((r) => r.y + r.thick / 2))) this.held.push({ x: s.x, y0, y1, make: () => heldStilt(s, y0, y1), pic: null });
     this.rows = roots.flatMap((r) => {
