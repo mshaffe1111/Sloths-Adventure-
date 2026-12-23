@@ -22,7 +22,7 @@ import { flickerGone, MOON_MOMENT, MOON5_SIZE, breathAt, breathOf, DARK5, FOLLOW
 import { SOFT, W5_TEACH } from './w5Kit.ts';
 import type { W5Play } from './w5Play.ts';
 import { barkAt, MOOD_LOOK } from './w5LightLook.ts';
-import { barkStops, poolSlot } from './w5MoonLook.ts';
+import { barkStops, poolSlot, waned } from './w5MoonLook.ts';
 import { GuideQueue, hushAll, type GuideLine } from './dotGuide.ts';
 import type { DirectLayout, Setting } from './direct/lay.ts';
 import type { Platform } from './types.ts';
@@ -484,4 +484,13 @@ test("the flowers' pools share a few kept pictures and never fight over one: at 
   frame(); poolSlot(265, slots); poolSlot(357, slots); poolSlot(799, slots);
   assert.equal(poolSlot(1186, slots), first[0]);
   assert.equal(slots.length, 4);
+});
+
+test("a flower shows how late in its light it is (the lead, 12-23: 'a timing he cannot see'): it stands open at first, folds without a step back over the rest, and is folded before anything goes", () => {
+  for (const s of ['normal', 'easy'] as const) {
+    const M = MOON5[s], from = M.shade + M.over, at = (k: number) => waned(breathAt(from + M.light * k, 0, s));
+    assert.ok(waned(breathAt(M.shade / 2, 0, s)) === 0 && waned(breathAt(M.shade + M.over / 2, 0, s)) === 0 && at(0.01) === 0 && at(0.25) === 0, s);
+    for (let k = 0; k < 0.98; k += 0.02) assert.ok(at(k + 0.02) >= at(k), `${s} ${k}`);
+    assert.ok(at(0.65) >= 0.45 && at(0.99) > 0.97 && waned(breathAt(from + M.light + 0.05, 0, s)) === 1, `${s}: ${at(0.65)}`);
+  }
 });

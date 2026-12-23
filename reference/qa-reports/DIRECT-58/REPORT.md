@@ -33,7 +33,8 @@ Played on the BUILT page. Faults found and cured, worst first:
 4. THE FULL ASK (x 17,933 to 21,109), thirteen hops with no flag, was the hardest place for a late thumb, not the wave. A flag stands on the first
    bank between, and the middle step of the third flower is whole (the lead's ruling).
 5. A TIMING HE COULD NOT SEE: a sure hand fell 8 to 10 in 100 at the first drop, because nothing showed how late in the light it was. A flower now
-   folds slowly, and its petals pale, over the last part of its light (look-again/light-early-and-late-*.jpg). The rules did not move. The frozen
+   folds to two thirds of its width over the last part of its light, its glow shrinking with it, and in the last half second the petals dip and shiver
+   (look-again/one-light-five-moments-*.jpg: five moments of one light). The rules did not move. The frozen
    hand does not read this sign; a scratch copy that does not set out in the last 40% of the light fell 0 in 100 there (sure), 4 (ordinary).
 6. The flowers' light pools fought over three kept pictures and were stretched anew every frame at the wave. Four are kept now, by width.
 
@@ -73,7 +74,8 @@ CHECKED on 2531065b, before the new posts: frame time with pairwalk against 4-3 
 
 CHECKED on c982bfaf8 (12-23, J8 2aefee463 merged in; the level is unchanged since):
 - castBots 360 of 360 to the door, 0 hearts (five kinds of player, both settings, 40 seeds; logs/j8/castBots-5-8.txt).
-- The BUILT page, a grown-up on Normal, start to door, upright and sideways: 0 hearts, 155 s (look-again/play-j8/, a still every 3 s, all looked at).
+- The BUILT page, start to door, upright and sideways, 0 hearts: a grown-up on Normal, 155 s (look-again/play-j8/, a still every 3 s, all looked at); a child
+  on Easy, 334 s.
 - Frame time against 4-3, in turns on one quiet machine, upright: middle 0.95x, slowest twentieth 1.05x (bar 1.2x). A first run with other work beside it
   read 1.47x. Sideways, that first run: 0.92x and 1.01x. Slowest place: the wave, x 21,000 to 23,000. One frame of 125 ms at x 10,506, on J8 too. REL-51 has it.
 - The lock on 15 stages x 16 layouts x both settings against J8, on c6fa9d191: only 5-8 moved.
