@@ -31,7 +31,7 @@ export const STILL = STILLNESS.normal.speed;
 /** the basket: its share of a run, how near its middle he steps in (px), the deepest ledge it bumps down, its half width and height */
 export const BASKET = { speed: 0.46, in: 17, bump: 130, half: 46, tall: 80, clear: 46 } as const;
 /** the queue: the pull of the line (s), the quiet after it at the least (s); a raft's width (px); the fewest rafts */
-export const QUEUE = { pull: 0.6, rest: { normal: 0.5, easy: 0.6 }, least: 120, most: 200, rafts: 4, half: RISERS.spear.half + 30 } as const;
+export const QUEUE = { pull: 0.6, rest: { normal: 0.5, easy: 0.6 }, least: 120, most: 200, rafts: 4, /** he is this near the front (px): it is in the picture with him */ near: 330, half: RISERS.spear.half + 30 } as const;
 /** the sitter (s): the leap, on the stump, the flop */
 export const SIT = { leap: 0.6, sit: 1.9, flop: 0.45, half: 24, tall: 84 } as const;
 /** an otter on an upright phone with him: this near (px across) */

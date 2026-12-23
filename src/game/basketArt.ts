@@ -22,6 +22,8 @@ export const BASKET_FRAMES = {
   beam: { w: 300, h: 150, n: 1, what: 'the light of an otter\'s look, from his face at its left down to the floor at its right' },
   ears: { w: 40, h: 24, n: 1, what: 'two ears sprung straight up, bigger than life, over the otter\'s own' },
   start: { w: 40, h: 34, n: 1, what: 'three short strokes over his head as the ears go up, and as he is caught' },
+  blush: { w: 34, h: 16, n: 1, what: 'two red cheeks over the sitter\'s own' },
+  sweat: { w: 11, h: 16, n: 1, what: 'one drop of sweat' },
   otter: { w: 128, h: 128, n: 6, what: 'an otter: on watch, looking away; ears up; his head turned round to look; falling over backwards at what he found; asleep on his back; embarrassed, sitting. Matt\'s own sheet' },
 } as const;
 export type BasketFrame = keyof typeof BASKET_FRAMES;
@@ -182,6 +184,8 @@ const PAINT: Record<Exclude<BasketFrame, 'otter'>, (g: G, w: number, h: number, 
       oval(g, x + d * 1.5, h - 9, 3, 5.4, '#a8827a');
     }
   },
+  blush(g, w, h) { for (const d of [-1, 1]) { oval(g, w / 2 + d * 7.5, h / 2, 5, 3.8, 'rgba(255, 84, 92, 0.8)'); } },
+  sweat(g, w, h) { g.beginPath(); g.moveTo(w / 2, 1.5); g.bezierCurveTo(w / 2 + 1, h * 0.4, w - 1.5, h * 0.5, w - 1.5, h * 0.68); g.arc(w / 2, h * 0.68, w / 2 - 1.5, 0, Math.PI); g.bezierCurveTo(1.5, h * 0.5, w / 2 - 1, h * 0.4, w / 2, 1.5); g.fillStyle = '#d6f1fb'; g.fill(); g.lineWidth = 1.6; g.strokeStyle = INK; g.stroke(); },
   start(g, w, h) {
     g.lineCap = 'round';
     for (const [c, l] of [[INK, 7], ['#fff3b0', 3.8]] as const) { g.strokeStyle = c; g.lineWidth = l; for (const d of [-1, 0, 1]) { g.beginPath(); g.moveTo(w / 2 + d * 7, h - 6); g.lineTo(w / 2 + d * 15, 6 + Math.abs(d) * 5); g.stroke(); } }

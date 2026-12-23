@@ -202,6 +202,8 @@ export class BasketPiece implements StagePiece {
     if (d > 0 && p.grounded && p.x > q.x0 && p.x < q.x1 && Math.abs(p.y - q.floor) < 4) p.x = Math.max(q.x0 + 14, p.x - d);
     // (a basket he left on the line goes with it)
     if (d > 0) for (const b of this.baskets) if (b !== this.worn && !b.gone && b.x > q.x0 && b.x < q.x1 && Math.abs(b.y - q.floor) < 4) b.x = Math.max(q.x0 + 14, b.x - d);
+    // (upright the view shows little behind him: while the front raft is near enough to matter, he, it and the spear are one picture)
+    if (p.x > q.x0 - 40 && p.x < q.x0 + QUEUE.near) host.frame({ x0: q.x0 - 8, y0: q.floor - 190, x1: p.x + 70, y1: q.floor + 60 });
     if (r.phase === 'ears' && was === 'free' && r.pull === 1) r.bites++;
     r.pull = pull;
     const s = this.spear(r), then = this.spearWas;
@@ -312,6 +314,10 @@ export class BasketPiece implements StagePiece {
 
   // ── what the guide keeps off ──
 
+  /** the basket he goes to next is what the moment is about: no card on it */
+  guideWants(out: Array<{ x0: number; y0: number; x1: number; y1: number }>) {
+    for (const b of this.baskets) if (b !== this.worn && !b.gone && b.x > this.px - 60 && b.x < this.px + 420) out.push({ x0: b.x - 52, y0: b.y - 84, x1: b.x + 64, y1: b.y });
+  }
   /** the otter whose turn it is, the queue's spear, the sitter: no card on a warning */
   guideDangers(out: Array<{ x0: number; y0: number; x1: number; y1: number }>) {
     for (const r of this.rows) {
@@ -340,10 +346,10 @@ export class BasketPiece implements StagePiece {
     for (const r of this.rows) {
       const q = r.row.queue;
       if (!q || r.done || r.since < 0 || !on(q.x0)) continue;
-      const x = q.x0 + q.pitch / 2, y = q.floor + BASKET_FRAMES.raft.h - 8, s = this.spear(r), t = spearTimes(this.easy);
+      const x = q.x0 + q.pitch / 2, y = q.floor + BASKET_FRAMES.raft.h, s = this.spear(r), t = spearTimes(this.easy);
       if (s.phase === 'rings') drawWarning(ctx, x, y, s.u, r.since, q.pitch / 2 + 6);
       else if (s.phase !== 'quiet') {
-        drawRiser(ctx, 'spear', x, y, s.top + BASKET_FRAMES.raft.h - 8, s.phase, s.u);
+        drawRiser(ctx, 'spear', x, y, s.top + BASKET_FRAMES.raft.h, s.phase, s.u);
         // (it has the basket: up on its point, which shows through the lid, and down with it)
         const up = Math.max(0, s.top - 90), a = Math.sin(r.since * 26) * 0.05;
         ctx.save(); ctx.translate(x, q.floor - up); ctx.rotate(a); put(ctx, 'basket', 2, 0, 0, 0.78); put(ctx, 'lid', 1, 2, -49, 0.78); ctx.restore();
@@ -425,8 +431,9 @@ export class BasketPiece implements StagePiece {
     const c1 = Math.max(0, c - t.first), laps = Math.floor(c1 / every), free = Math.min(c, t.first) + laps * t.free + Math.max(0, c1 - laps * every - t.ears - t.look);
     const u = Math.min(1, (free * 70) / Math.abs(b - a)), x = a + (b - a) * u, y = floorUnder(host.platforms, x, r.row.floor - 60, 200)?.y ?? r.row.floor, go = r.phase === 'free' && u < 1 && u > 0;
     const hop = go ? Math.abs(Math.sin(free * 11)) * 3 : 0;
-    put(ctx, 'glow', 0, x, y + 42, 0.75, 0.75, 0.7 + 0.2 * Math.sin(host.t * 3));
     put(ctx, 'basket', 0, x, y - hop, 0.86); put(ctx, 'lid', 0, x, y - 54 - hop, 0.86);
+    // (somebody small and bright is in it. Nobody ever says who)
+    put(ctx, 'glow', 0, x + 14, y - hop + 6, 0.42, 0.42, 0.85 + 0.15 * Math.sin(host.t * 3.4));
   }
 
   private drawOpen(ctx: CanvasRenderingContext2D, b: BasketNow) {
@@ -495,7 +502,12 @@ export class BasketPiece implements StagePiece {
     } else if (q.phase === 'sit') {
       // (down with a bump, and then he looks at you)
       const s = q.u * SIT.sit, sq = s < 0.18 ? 0.72 + 0.28 * (s / 0.18) : 1;
-      putOtter(ctx, 'blush', row.stump, top + 1, this.px < row.stump ? -1 : 1, sq);
+      const f = this.px < row.stump ? -1 : 1;
+      putOtter(ctx, 'blush', row.stump, top + 1, f, sq);
+      // (red to the ears, one drop of sweat running down: what he wanted was the water)
+      put(ctx, 'blush', 0, row.stump + f * 14, top - 49 * sq, 1, 1, Math.min(1, s * 3));
+      const v = (s * 0.9) % 1;
+      if (s > 0.25) put(ctx, 'sweat', 0, row.stump - f * 7, top - 80 + 26 * v, 1, 1, 1 - v * v);
       if (s < 0.5) put(ctx, 'start', 0, row.stump, top - 92, 1, 1, 1 - s * 2);
     } else { const a = (q.clock - spearTimes(this.easy).rings - SIT.leap - SIT.sit - SIT.flop) / 0.7; if (a >= 0 && a < 1) drawAfter(ctx, row.from, w.y, a, room); }
   }

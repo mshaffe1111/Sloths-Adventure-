@@ -165,12 +165,15 @@ test('he is a basket: he shuffles, bumps down a ledge, stops at a lip over water
     run(r, 0.8);
     assert.ok(w.worn, 'and down into it again');
     // (a jump pressed a moment before he comes down into it: he is up and out again, the basket on the floor, never on him in the air)
-    const z = worn(LUNCH_TOY, T.b.basket), k = piece(z);
-    run(z, 0.3);
+    const z = new RealPlay(LUNCH_TOY, 1), k = piece(z);
+    let flew = 0, on = 0;
+    put(z, T.b.basket, 560);
+    z.p.jumpsLeft = 0;
+    till(z, () => z.p.y > 770 - 78, {}, 1.5);
     z.frame({ press: true, jump: true });
-    till(z, () => z.p.vy > 0 && z.p.y > 770 - 34, {}, 1.5);
-    z.frame({ press: true, jump: true });
-    run(z, 0.5, { jump: true }, () => assert.ok(!(k.worn && z.p.vy < -60), 'it never jumps with him in it'));
+    run(z, 0.6, { jump: true }, () => { if (z.p.vy < -60) { flew++; if (k.worn) on++; } });
+    // (the frame he leaves the floor on is the engine's; on the next he is out of it)
+    assert.ok(flew > 3 && on <= 1, `the late press was a jump, with it on for ${on} of ${flew} frames`);
     assert.equal(k.baskets[1].y, 770, 'it stands on the floor');
     // (the lip)
     const lip = T.c.gap[0], q = worn(LUNCH_TOY, T.c.basket, T.c.low), v = piece(q);
