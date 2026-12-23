@@ -18,7 +18,7 @@ export const W5_ROWS: Readonly<Record<string, { kind: string; built: string; /**
 };
 /** what else lay.ts builds for World 5, and why none of it makes a level World 5's by itself: dressing, a find, a hop or a bounce any world
  *  has under another look (the feast's cubes, sniffed cakes, ribbons, cloths, far table and icing too: W5_FEAST_OTHER; the camp's tagged pots and sleepers), the light, a painted figure (scenery) */
-export const W5_OTHER = ['figures', 'light', 'lightFoot', 'lights', 'stumps', 'props', 'shy', 'carvings', 'tables', 'firefly', 'cushions', 'blooms'];
+export const W5_OTHER = ['figures', 'light', 'lightFoot', 'storeys', 'lights', 'stumps', 'props', 'shy', 'carvings', 'tables', 'firefly', 'cushions', 'blooms'];
 /** the feast's built lists (w5Feast.ts FeastRow) that hold World 5's own things, and the rest of them */
 export const W5_FEAST_OWN = ['cream', 'bridges', 'cookies', 'drops', 'beetles'], W5_FEAST_OTHER = ['cubes', 'sniffs', 'ribbons', 'cloths', 'far', 'icing'];
 export type W5Built = {
