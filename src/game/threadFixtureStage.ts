@@ -70,9 +70,10 @@ import { PADS_TOY, padsToyLayout, RING_TOY, ringToyLayout, SILK_TOY, silkToyLayo
 import { TROLLEY_TOY, trolleyToyLayout } from './direct/trolleyHarness.ts';
 import { FALL_TOY, fallToyLayout } from './direct/fallHarness.ts'; // ENG-W5T
 import { FACE_TOY, faceToyLayout } from './direct/faceHarness.ts'; // ENG-W7FACE
-import { CLIMB_FORK, forkLayout, CLIMB_FOURTEEN, CLIMB_THREE, CLIMB_TOY, fourteenLayout, climbToyLayout } from './direct/climbStonesHarness.ts'; // (ENG-W6LEAF)
+import { CLIMB_FOURTEEN, CLIMB_THREE, CLIMB_TOY, fourteenLayout, climbToyLayout } from './direct/climbStonesHarness.ts'; // (ENG-W6LEAF)
 import { BIRD_TOY, GREAT_BIRD_TOY, birdToyLayout, greatBirdLayout } from './direct/stoneBirdHarness.ts'; // (ENG-W6LEAF)
 import { SNEEZE_TOY, sneezeToyLayout } from './direct/sneezeHarness.ts'; // (ENG-W6LEAF)
+import { CLIMB_FORK, forkLayout } from './direct/climbStonesHarness.ts'; // (ENG-W6LEAF)
 import { WALL_WATER_TOY, wallWaterLayout } from './direct/wallWaterHarness.ts'; // (ENG-W6LEAF)
 import { FIST_TOY, fistToyLayout } from './direct/fistHarness.ts'; // (ENG-W6LEAF)
 import { DIG_TOY, digToyLayout } from './direct/digHarness.ts'; // ENG-W7DIG
