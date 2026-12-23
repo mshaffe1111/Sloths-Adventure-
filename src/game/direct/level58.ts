@@ -273,7 +273,8 @@ export function build58(s: Setting): { layout: DirectLayout; marks: Marks58 } {
   road(200, 878, 60); petal(x - 60, 878); road(240, 890); petal(x - 60, 890); heart(x - 130, 890);
   {
     const lip = x;
-    b.pads = [{ id: 'five', at: ([[884, 0], [834, 4], [876, 1, true], [812, 6], [846, 2]] as Array<[number, number, true?]>).map(([y, n, w], i) => ({ x: lip + 66 + 110 * i, y: Y(y), n, ...(w ? { with: true as const } : {}) })) }];
+    // (the round starts as he comes to the lip, not 3 s before it: the first leaf opens in front of him)
+    b.pads = [{ id: 'five', wake: 330, at: ([[884, 0], [834, 4], [876, 1, true], [812, 6], [846, 2]] as Array<[number, number, true?]>).map(([y, n, w], i) => ({ x: lip + 66 + 110 * i, y: Y(y), n, ...(w ? { with: true as const } : {}) })) }];
     petal(lip + 66, 884, 74); petal(lip + 180, 834, 90); petal(lip + 396, 812, 90); petal(lip + 530, 846, 90);
     x = lip + 584;
     // (the wave's own flag, right at its foot: a miss is never further back than this)
@@ -310,13 +311,14 @@ export function build58(s: Setting): { layout: DirectLayout; marks: Marks58 } {
   x += n * 100;
   const top = GREAT - up * (n - 1);
   // (a broad bank, a screen of it past the door: the door stands in the middle of the picture, clear of the corner's button)
-  road(260, top, 90); petal(x - 240, top); road(1000, top - 50); const door = x - 640;
+  road(260, top, 90); petal(x - 240, top); // (it stands a step down in the lantern light: he comes to it from above, so its flower is clear of the bar at the top, held sideways)
+  road(280, top - 50); const door = x + 60, doorY = top + 10; road(740, doorY);
 
   // (Easy: a heart by every flag, on the side of it no petal floats)
   const petals = beats.flatMap((q) => q.petals ?? []) as Row[];
   if (easy) for (const q of beats) q.hearts = [...q.hearts!, ...(q.flags ?? []).map((f) => ({ x: f.x + ([60, -60, 95, -95].find((d) => !petals.some((p) => Math.abs(p.x - f.x - d) < 60 && Math.abs(p.floor - f.floor) < 130)) ?? 60), floor: f.floor }))];
   for (const q of beats) for (const k of ['petals', 'flags', 'moons', 'says', 'hearts'] as const) if (!q[k]!.length) delete q[k];
-  return { layout: { width: x, height: HEIGHT, spawn: { x: 160, floor: Y(620) }, exit: { x: door, floor: Y(top - 50) }, light: [{ x: 0, mood: 'moon' }], beats,
+  return { layout: { width: x, height: HEIGHT, spawn: { x: 160, floor: Y(620) }, exit: { x: door, floor: Y(doorY) }, light: [{ x: 0, mood: 'moon' }], beats,
     // (he learned the soft ground in 5-1: Dot does not say it again between the two halves of her cousin's nest; the lead, 12-22)
     known: ['soft'] } as DirectLayout, marks };
 }
