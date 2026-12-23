@@ -19,13 +19,18 @@ from PIL import Image
 D = 'src/assets/backdrops/'
 SCALE = 0.75
 UP = 0.86         # height over the join, in strips
-SETS = {          # the join (share of the strip's height), a seed, and how near its petals an orchid's magenta heart lies (px)
-    'w5dusk1': dict(join=0.321, seed=5, heart=17),
-    'w5dusk2': dict(join=0.300, seed=11),
-    'w5twi1': dict(join=0.262, seed=7),
-    'w5twi2': dict(join=0.430, seed=3),
-    'w5night': dict(join=0.3326, seed=7),
+# Each set, looked at by eye on the strip (px): `join`, the row it stands on (share of the height); `trunks`, each one's own edges there (a flower at its
+# side is no part of it); `keep`, the flowers the join cuts through, kept whole (x, y, half width, half height); `stems`, green that runs up to one of
+# them; `drop`, those that stand over it and go, with the bark they hid
+SETS = {
+    'w5dusk1': dict(join=0.321, seed=5, heart=17, trunks=[(50, 365), (849, 1079), (1654, 1868)],
+                    keep=[(12, 268, 122, 122), (135, 455, 66, 66), (815, 415, 78, 118), (1890, 332, 100, 112), (1885, 490, 104, 112)],
+                    stems=[(86, 300, 128, 419), (1758, 362, 1832, 419)], drop=[(375, 215, 112, 112), (865, 215, 125, 116), (925, 362, 26, 56)]),
+    'w5dusk2': dict(join=0.300, seed=11, trunks=[(2431, 2767), (877, 1080), (1673, 1850)],
+                    keep=[(1068, 380, 112, 120), (1652, 462, 108, 116), (1908, 418, 72, 116)],
+                    stems=[], drop=[(2400, 285, 130, 122)]),
 }
+WEB = 80          # rows over the join in which a web's threads are gone
 
 
 def smooth(v, r):
@@ -89,7 +94,7 @@ def orchids(rgb, a, reach):
         m = cv2.drawContours(np.zeros_like(m), cs, -1, 1, -1)
         # (no scrap of bark hanging off it, and only a flower with its heart showing: a bud is none)
         m = cv2.morphologyEx(m, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (31, 31)))
-        if (heart & (m > 0)).sum() < 500:
+        if (heart & (m > 0)).sum() < 500 or np.median((f.max(-1) - f.min(-1))[m > 0]) > 62:  # (nor the little pink sprays: theirs are)
             continue
         m = cv2.dilate(m, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9)))
         soft = np.minimum(cv2.GaussianBlur(m.astype(float), (0, 0), 1.2), a / 255.0)
@@ -128,35 +133,50 @@ def make(name, debug=None):
     fl = flowers(rgb, a)
     fat = cv2.dilate(fl.astype('uint8'), np.ones((9, 9), 'uint8')) > 0
     bark = (a > 200) & ~fl
-    # the trunks: long runs of bark at the join, small breaks in them closed
-    row = cv2.morphologyEx((a[j - 6:j + 6] > 200).all(0).astype('uint8')[None], cv2.MORPH_OPEN, np.ones((1, 61), 'uint8'))[0]
-    barkish = cv2.morphologyEx(bark[j:j + 150].astype('uint8'), cv2.MORPH_CLOSE, np.ones((1, 9), 'uint8')).mean(0)
-    d = np.diff(np.concatenate([[0], ((row > 0) & (barkish > 0.35)).astype(int), [0]]))
-    runs = [[s, e] for s, e in zip(np.where(d == 1)[0], np.where(d == -1)[0])]
-    merged = []
-    for s, e in runs:
-        if merged and s - merged[-1][1] < 70:
-            merged[-1][1] = e
-        else:
-            merged.append([s, e])
-    trunks = [(s, e) for s, e in merged if e - s > 110 and w <= (s + e) / 2 < 2 * w]
+    trunks = [(l + w, r + w) for l, r in cfg['trunks']]
     H = up
     E = np.zeros((H, w, 3))
     A = np.zeros((H, w))
     kinds = orchids(src[..., :3], src[..., 3], cfg.get('heart', 29))
+    # what stands across the join: the named flowers, whole, each with its inked edge
+    f = rgb.astype(float)
+    lum = f @ [0.3, 0.59, 0.11]
+    sat = f.max(-1) - f.min(-1)
+    pale = (lum > 148) & (sat < 92)
+    heart = (f[..., 0] - f[..., 1] > 38) & (f[..., 2] - f[..., 1] > 12) & (f[..., 0] > 105)
+    green = (f[..., 1] > f[..., 2] + 10) & (f[..., 1] > f[..., 0] - 26)
+    k2 = np.zeros((h, 3 * w))
+    ell = lambda r: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (r, r))
+    for x, y, rx, ry in cfg['keep']:
+        zone = np.zeros((h, 3 * w), 'uint8')
+        cv2.ellipse(zone, (int(x + w), int(y)), (int(rx), int(ry)), 0, 0, 360, 1, -1)
+        body = (pale & (zone > 0) & (a > 90)).astype('uint8')
+        body = cv2.morphologyEx(body, cv2.MORPH_OPEN, ell(9))
+        # (its heart: magenta with petals close by on most sides, never the lit bark beside it)
+        body |= (heart & (cv2.morphologyEx(body, cv2.MORPH_CLOSE, ell(75)) > 0) & (zone > 0)).astype('uint8')
+        body = cv2.morphologyEx(cv2.morphologyEx(body, cv2.MORPH_CLOSE, ell(11)), cv2.MORPH_OPEN, ell(9))
+        n, lab, st, _ = cv2.connectedComponentsWithStats(body)
+        body = np.isin(lab, [q for q in range(1, n) if st[q][4] > 700]).astype('uint8')
+        cs, _ = cv2.findContours(body, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+        body = cv2.drawContours(np.zeros_like(body), cs, -1, 1, -1)
+        k2 = np.maximum(k2, cv2.GaussianBlur(cv2.dilate(body, ell(9)).astype(float), (0, 0), 1.1))
+    for x0, y0, x1, y1 in cfg['stems']:
+        body = np.zeros((h, 3 * w), 'uint8')
+        body[y0:y1, x0 + w:x1 + w] = green[y0:y1, x0 + w:x1 + w]
+        body = cv2.morphologyEx(cv2.morphologyEx(body, cv2.MORPH_CLOSE, ell(9)), cv2.MORPH_OPEN, ell(7))
+        k2 = np.maximum(k2, cv2.GaussianBlur(cv2.dilate(body, ell(7)).astype(float), (0, 0), 1.1))
+    k2 = np.maximum(np.maximum(k2[:, :w], k2[:, w:2 * w]), k2[:, 2 * w:]) * (src[..., 3] / 255.0)
+    # where a flower of the strip stands or stood (soft): its bark there is not the trunk's
+    off = np.zeros((h, w), 'float32')
+    for x, y, rx, ry in cfg['drop']:
+        for x1 in (x - w, x, x + w):
+            cv2.ellipse(off, (int(x1), int(y)), (int(rx + 4), int(ry + 4)), 0, 0, 360, 1, -1)
+    off = np.maximum(cv2.GaussianBlur(off, (0, 0), 5), cv2.GaussianBlur(cv2.dilate((k2 > 0.4).astype('float32'), ell(5)), (0, 0), 1.5))
     band = min(300, round(0.24 * h))
     solid = cv2.morphologyEx(((a > 200) & ~(fl & False)).astype('uint8'), cv2.MORPH_CLOSE, np.ones((3, 3), 'uint8')) > 0
     spots = []
     for ti, (s, e) in enumerate(trunks):
-        # its edges under the join, flowers over them aside: a straight line through the rows where bark is the edge
-        Ls, Rs = [], []
-        for y in range(j, j + band):
-            xs = np.where(bark[y, max(0, s - 60):e + 60])[0]
-            if len(xs) > 40:
-                Ls.append((y, xs[0] + max(0, s - 60)))
-                Rs.append((y, xs[-1] + max(0, s - 60)))
-        L0 = np.median([x for y, x in Ls if y < j + 40]) if any(y < j + 40 for y, _ in Ls) else s
-        R0 = np.median([x for y, x in Rs if y < j + 40]) if any(y < j + 40 for y, _ in Rs) else e
+        L0, R0 = s, e
         # its bark's colour across it: the middle colour of each hundredth of its width, over the band, where it is bark and no flower
         U = 240
         got = [[] for _ in range(U)]
@@ -211,60 +231,51 @@ def make(name, debug=None):
             wx = xs % w
             E[y, wx] = c * al[:, None] + E[y, wx] * (1 - al[:, None])
             A[y, wx] = np.maximum(A[y, wx], al)
-        # over the join it is the strip's own bark still, passing into this in 170 rows
-        for k in range(170):
+        # over the join it is the strip's own bark still, all but where a flower stands or stood, passing into this in 120 rows
+        for k in range(120):
             y, sy = H - 1 - k, j - 1 - k
-            t = 1 - k / 170
+            t = 1 - k / 120
             t = t * t * (3 - 2 * t)
-            xs = np.arange(int(Lx[k]) + 3, int(Rx[k]) - 2)
-            ok = (a[sy, xs] > 230).astype(float) * t
+            xs = np.arange(int(Lx[k]) + 5, int(Rx[k]) - 4)
+            ok = (a[sy, xs] / 255.0) * t * (1 - off[sy, xs % w])
             E[y, xs % w] = rgb[sy, xs] * ok[:, None] + E[y, xs % w] * (1 - ok[:, None])
         # its orchids: every 230 to 400 rows, first one side then the other, each its own size and lean
         k = rng.uniform(60, 240)
         side = 1 if ti % 2 else -1
         while k < H - 40 and kinds:
+            edge = Lx[int(k)] if side < 0 else Rx[int(k)]
+            # (clear of the join, and of a flower of the strip's own that stands over it)
+            if k < 125 or any(np.hypot(((edge - x + w / 2) % w) - w / 2, (j - 1 - k) - y) < ry + 112 for x, y, rx, ry in cfg['keep']):
+                k += 20
+                continue
             pic, al = kinds[int(rng.integers(len(kinds)))]
             z = rng.uniform(0.72, 1.0)
             if rng.random() < 0.5:
                 pic, al = pic[:, ::-1], al[:, ::-1]
+            # (room round it to turn in, or its petals' tips are cut)
+            pic = cv2.copyMakeBorder(pic, 36, 36, 36, 36, cv2.BORDER_REPLICATE)
+            al = cv2.copyMakeBorder(al, 36, 36, 36, 36, cv2.BORDER_CONSTANT, value=0)
             ph, pw = al.shape
             rot = cv2.getRotationMatrix2D((pw / 2, ph / 2), rng.uniform(-24, 24), z)
             pic = cv2.warpAffine(pic, rot, (pw, ph), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
             al = cv2.warpAffine(al, rot, (pw, ph), flags=cv2.INTER_LINEAR)
-            edge = Lx[int(k)] if side < 0 else Rx[int(k)]
             cx = edge - side * rng.uniform(-8, 46)
             spots.append((pic, al, cx % w, H - 1 - k))
             k += rng.uniform(230, 420)
             side = -side if rng.random() < 0.75 else side
     for q in spots:
         lay(E, A, *q)
-    # what the strip itself has over the join that is no bark: flowers whole, webs, as painted
-    top = max(0, H - j)
-    own = src[max(0, j - H):j]
-    lum = own[..., :3].astype(float) @ [0.3, 0.59, 0.11]
-    f = own[..., :3].astype(float)
-    pale = (lum > 165) & (f.max(-1) - f.min(-1) < 80) & (own[..., 3] > 40)
-    near = cv2.dilate(pale.astype('uint8'), np.ones((25, 25), 'uint8')) > 0
-    heart = near & (f[..., 0] > 135) & (f[..., 2] > 95) & (f[..., 0] - f[..., 1] > 55) & (f[..., 2] - f[..., 1] > 15)
-    keep = cv2.morphologyEx((pale | heart).astype('uint8'), cv2.MORPH_CLOSE, np.ones((5, 5), 'uint8'))
-    # (a flower the strip's own top cuts through is left out whole; a web's threads fade out up there by themselves)
-    n, lab, st, _ = cv2.connectedComponentsWithStats(cv2.morphologyEx(keep, cv2.MORPH_OPEN, np.ones((9, 9), 'uint8')))
-    cut = np.zeros_like(keep)
-    for q in range(1, n):
-        x, y, ww, hh, area = st[q]
-        if y + top + j - H < 0.165 * h and y + hh < keep.shape[0] - 2 and area > 500:
-            cut |= (lab == q).astype('uint8')
-    cut = cv2.dilate(cut, np.ones((23, 23), 'uint8'))
-    n, lab, st, _ = cv2.connectedComponentsWithStats(keep)
-    keep = np.isin(lab, [q for q in range(1, n) if st[q][4] > 260]).astype('uint8')
-    # (and what is left thins out toward the strip's own top)
-    rise = np.clip(((np.arange(keep.shape[0]) + j - keep.shape[0]) / h - 0.16) / 0.07, 0, 1)[:, None]
-    n, lab, st, _ = cv2.connectedComponentsWithStats(cv2.morphologyEx(keep, cv2.MORPH_OPEN, np.ones((9, 9), 'uint8')))
-    whole = cv2.dilate(np.isin(lab, [q for q in range(1, n) if st[q][4] > 3500]).astype('uint8'), np.ones((9, 9), 'uint8'))
-    keep = cv2.dilate(keep, np.ones((7, 7), 'uint8')).astype(float) * (cut == 0) * np.maximum(rise, whole)
-    k2 = cv2.GaussianBlur(keep, (0, 0), 1.4) * (own[..., 3] / 255.0)
-    E[top:] = own[..., :3] * k2[..., None] + E[top:] * (1 - k2[..., None])
-    A[top:] = np.maximum(A[top:], k2)
+    top = H - j
+    # and the webs in the air beside the trunks, their threads fading out upward
+    air = np.ones(w)
+    for l, r in cfg['trunks']:
+        air[np.arange(l - 1, r + 2) % w] = 0
+    t = np.clip((np.arange(h) - (j - WEB)) / WEB, 0, 1)[:, None]
+    web = air[None] * t * t * (3 - 2 * t) * (src[..., 3] / 255.0) * (1 - off)
+    for m in (web, k2):
+        m = m[:j]
+        E[top:] = src[:j, :, :3] * m[..., None] + E[top:] * (1 - m[..., None])
+        A[top:] = np.maximum(A[top:], m)
     out = np.dstack([np.clip(E, 0, 255), A * 255]).round().astype('uint8')
     im = Image.fromarray(out, 'RGBA')
     small = im.resize((round(w * SCALE), round(H * SCALE)), Image.LANCZOS)
