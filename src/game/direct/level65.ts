@@ -121,8 +121,8 @@ function lay65(s: Setting): { layout: DirectLayout; marks: Marks65 } {
   x += 900;
   beat('5 behind the light', x, x + 860, {
     floors: [ground(x, x + 860, 90, true, true)], flags: [at(x + 70, 90)],
-    lunch: [{ x0: x + 292, x1: x + 688, floor: up(90), at: [x + 160, x + 500], otters: [{ x: x + 490 }] }],
-    petals: [petal(x + 188, 90), petal(x + 490, 90, 118), petal(x + 800, 90)],
+    lunch: [{ x0: x + 190, x1: x + 760, floor: up(90), at: [], otters: [{ x: x + 490 }], sweep: { reach: 260, hold: 1.5, first: [-1], late: [0] } }],
+    petals: [petal(x + 188, 90), petal(x + 340, 90), petal(x + 640, 90), petal(x + 800, 90)],
   });
   x += 860;
   leaps('5b low', x, x + 780, [[120, 240, 34], [610, 710, 52]], [[360, 480, 96]], [[215, 302, 170], [538, 618, 196]], [300, 550]);
@@ -142,8 +142,8 @@ function lay65(s: Setting): { layout: DirectLayout; marks: Marks65 } {
   const lip = x + 640, down = [196, 160, 122, 86, 58], step = 116, stop = lip + down.length * step + 90;
   beat('7 the roll', x, stop + 420, {
     floors: [ground(x, x + 190, 90, true), ground(x + 190, x + 340, 164), ground(x + 340, lip, 232), ...down.map((u, i) => ground(lip + i * step, lip + (i + 1) * step, u)), ground(lip + down.length * step, stop + 420, 30, false, true)], flags: [at(x + 70, 90), at(stop + 250, 30)],
-    lunch: [{ x0: lip - 20, x1: stop + 60, floor: up(110), at: [[lip - 130, up(232)]], otters: [{ x: lip + 150, floor: up(160) }, { x: lip + 400, floor: up(86) }, { x: stop + 145, floor: up(30) }] }],
-    says: [{ x: x + 340, text: LINES_65.look, story: 'Dot', on: BASKET_LOOKED, passX: stop + 900 }],
+    lunch: [{ x0: lip - 20, x1: stop + 60, floor: up(110), at: [[lip - 130, up(232)]], otters: [{ x: lip + 150, floor: up(160) }, { x: lip + 400, floor: up(86) }, { x: stop + 145, floor: up(30) }], roll: { from: lip, to: stop, otter: 2 }, blind: 'basket:rolled' }],
+    says: [{ x: x + 340, text: LINES_65.look, story: 'Dot', on: 'basket:rolled', passX: stop + 900 }],
     petals: [petal(x + 265, 164), petal(x + 420, 232), petal(stop + 375, 30)],
   });
   x = stop + 420;
@@ -152,7 +152,7 @@ function lay65(s: Setting): { layout: DirectLayout; marks: Marks65 } {
   x += 760;
   beat('8 into the basket', x, x + 880, {
     floors: [ground(x, x + 880, 100, true, true)], flags: [at(x + 70, 100)],
-    lunch: [{ x0: x + 330, x1: x + 690, floor: up(100), at: [x + 240], otters: [{ x: x + 620 }, { x: x + 330 }] }],
+    lunch: [{ x0: x + 330, x1: x + 690, floor: up(100), at: [x + 240], otters: [{ x: x + 620 }, { x: x + 330 }], gift: 0 }],
     // (the wooden rattle behind its fern, past him, on good earth)
     finds: [{ ...at(x + 790, 100), id: 'w6_keepsake' }], petals: [petal(x + 188, 100), petal(x + 470, 100)],
   });
@@ -161,12 +161,12 @@ function lay65(s: Setting): { layout: DirectLayout; marks: Marks65 } {
   // HIDE 8, THE RAFT: it drifts while they sit. Still IS how he travels
   x += 720;
   const dr = { x0: x + 330, x1: x + 330 + 760, floor: up(RAFT_UP) };
-  beat('9 the raft', x, dr.x1 + 260, {
-    floors: [ground(x, dr.x1 + 260, RAFT_UP, true, true)], flags: [at(x + 70, RAFT_UP)], 
-    lunch: [{ x0: dr.x0 - 10, x1: dr.x1 + 10, floor: dr.floor, at: [x + 160], otters: [{ x: dr.x0 + 185, floor: up(RAFT_UP) }, { x: dr.x0 + 575, floor: up(RAFT_UP) }]}],
-    petals: [petal(x + 192, RAFT_UP), petal(dr.x0 + 380, RAFT_UP, 110), petal(dr.x1 + 170, RAFT_UP)],
+  beat('9 the raft', x, dr.x1 + 420, {
+    floors: [ground(x, dr.x0, RAFT_UP, true), ground(dr.x1, dr.x1 + 260, RAFT_UP), ground(dr.x1 + 260, dr.x1 + 420, 66, false, true)], flags: [at(x + 70, RAFT_UP)], water: [{ ...gray(dr.x0, dr.x1), x0: dr.x0, x1: dr.x1 }],
+    lunch: [{ x0: dr.x0 + 138, x1: dr.x1 - 10, floor: dr.floor, at: [], otters: [{ x: dr.x0 + 335, post: 62 }, { x: dr.x0 + 640, post: 62 }], drift: dr }],
+    petals: [petal(x + 192, RAFT_UP), petal(dr.x0 + 487, RAFT_UP, 128), petal(dr.x1 + 170, RAFT_UP)],
   });
-  x = dr.x1 + 260;
+  x = dr.x1 + 420;
   // HIDE 9, ONE BREATH: a basket on the first little root, none on the second: over it and gone before the ears
   beat('10 one breath', x, x + 1220, {
     floors: [ground(x + 120, x + 420, 90, true, true), ground(x + 1010, x + 1220, 90, true, true)], flags: [at(x + 160, 90)],
@@ -180,8 +180,8 @@ function lay65(s: Setting): { layout: DirectLayout; marks: Marks65 } {
   x += 640;
   beat('11 two lights', x, x + 1240, {
     floors: [ground(x, x + 1240, 100, true, true)], flags: [at(x + 70, 100)],
-    lunch: [{ x0: x + 292, x1: x + 1038, floor: up(100), at: [x + 160, x + 500], otters: [{ x: x + 490 }, { x: x + 840 }] }],
-    petals: [petal(x + 188, 100), petal(x + 490, 100, 118), petal(x + 665, 100), petal(x + 840, 100, 118), petal(x + 1170, 100)],
+    lunch: [{ x0: x + 190, x1: x + 1110, floor: up(100), at: [], otters: [{ x: x + 490 }, { x: x + 840 }], sweep: { reach: 260, hold: 1.5, first: [-1, 1], late: [0, 0.5] } }],
+    petals: [petal(x + 188, 100), petal(x + 340, 100), petal(x + 665, 100), petal(x + 990, 100), petal(x + 1170, 100)],
   });
   x += 1240;
   // HIDE 11, THE LINE, the crux: the spear is AHEAD: each bite draws the line, and him, one raft on toward it. The way out is up: a board hung over the rafts, a basket on it;
@@ -214,7 +214,7 @@ function lay65(s: Setting): { layout: DirectLayout; marks: Marks65 } {
     petals: [petal(R + 1130, 240)],
   });
   // (between: at his ear while they are out of the basket. Never on a basket's stretch: there she sits in it with him, and a second Dot in the air spoils the joke)
-  const W = beats.flatMap((b) => b.lunch ?? []).map((w) => ({ x0: Math.min(...w.at.map((q) => (typeof q === 'number' ? q : q[0]))) - 60, x1: w.x1 + (w.breaks ? 0 : 330) })); // (past the broken lid she is out with him at once)
+  const W = beats.flatMap((b) => b.lunch ?? []).map((w) => ({ x0: Math.min(w.x0, w.drift?.x0 ?? Infinity, ...w.at.map((q) => (typeof q === 'number' ? q : q[0]))) - 60, x1: w.x1 + (w.breaks ? 0 : 330) })); // (past the broken lid she is out with him at once)
   for (const [i, w] of W.entries()) { const x0 = w.x1, x1 = W[i + 1]?.x0 ?? z - 160; if (x1 - x0 > 100) beats[i + 1].dot = [...(beats[i + 1].dot ?? []), { x0, x1, near: NEAR.ear }]; }
 
   // THE PLACES: mooring posts and reeds along the dock and the line, braided roots behind the hops; nothing in them touches him
