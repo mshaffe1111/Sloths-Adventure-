@@ -14,6 +14,7 @@
  *   7b UNDER THE TREE       a heavy leaf over a root he must go under
  *   8 THE CRUX              five heavy leaves, and each light shows another thing he knows: SWIM, RUN ACROSS, HANG STILL, KEEP BESIDE HIM, FLY. He reads the place and
  *                           picks the move; while he hangs nothing shuts
+ *  8b THE LETTING GO        6-8's: under a root to its blunt end, and down to the next
  *   9 EVERYBODY             the great leaf sticks, and they come, one after another. Noon
  *  10 THE BELL              the walk to somebody's table; past the door, all but this one
  *
@@ -36,6 +37,8 @@ export const LINES_69 = Object.fromEntries(Object.entries(LINE_IDS_69).map(([k, 
 export const SEA = 1100, BED = SEA + 260, HEIGHT = 1500;
 /** Easy: every gap this much narrower, every root this much wider (px) */
 export const EASY_69 = { gap: 14, root: 20 } as const;
+/** THE LETTING GO: the first root's height, how much lower the next lies and how far on (6-8's own numbers, its DROP: at 30 an ordinary hand misses about 39 in 100, a child 47; ENG-BOTS2) */
+export const LET_GO_69 = { high: 312, down: 140, on: { normal: 30, easy: 8 } } as const;
 /** THE LEAP (the lead, 12-23, on ENG-BOTS2's reading): 160 across, dark gray under it, from a low place onto one this far over it; Easy keeps the low one. A child misses about
  *  a third of them, an ordinary hand few, so each stands alone: a miss puts him back on the ground he leapt from, and costs that one leap */
 export const LEAP_69 = { across: 160, from: 24, rise: { normal: 76, easy: 54 } } as const;
@@ -45,16 +48,16 @@ const Y = (up: number): number => SEA - up;
 
 type Leaf = NonNullable<Beat['roofLeaves']>[number];
 type Water = NonNullable<Beat['water']>[number];
-export interface Marks69 { beats: Array<readonly [string, number]>; vines: Record<string, number>; crux: { flag: number; x0: number; x1: number }; heron: { x: number; ledge: number } }
+export interface Marks69 { beats: Array<readonly [string, number]>; vines: Record<string, number>; crux: { flag: number; x0: number; x1: number }; heron: { x: number; ledge: number }; letGo: { x: number; to: number } }
 
 export function build69(s: Setting): { layout: DirectLayout; marks: Marks69 } {
   const easy = s === 'easy', beats: Beat[] = [];
-  const marks: Marks69 = { beats: [], vines: {}, crux: { flag: 0, x0: 0, x1: 0 }, heron: { x: 0, ledge: 0 } };
+  const marks: Marks69 = { beats: [], vines: {}, crux: { flag: 0, x0: 0, x1: 0 }, heron: { x: 0, ledge: 0 }, letGo: { x: 0, to: 0 } };
   const HI = LEAP_69.from + LEAP_69.rise[s];
   const gap = (n: number): number => (easy ? n - EASY_69.gap : n);
   let x = 0, exit = 0, b: Beat = null!, w: { x0: number; kind: 'gray' | 'clear'; roots: Array<{ x0: number; x1: number; up: number }>; petals: Array<[number, number]> } | null = null;
   const beat = (name: string): void => {
-    b = { name, x0: x, x1: x, floors: [], petals: [], flags: [], hearts: [], says: [], water: [], roofLeaves: [], inDark: [], neighbours: [], clawRoots: [], theV: [], rings: [] };
+    b = { name, x0: x, x1: x, floors: [], petals: [], flags: [], hearts: [], says: [], water: [], roofLeaves: [], inDark: [], neighbours: [], clawRoots: [], stiltRoots: [], theV: [], rings: [] };
     beats.push(b); marks.beats.push([name.split(' ')[0], x]);
   };
   const petal = (px: number, up: number, over = PETAL): void => { (b.petals as Array<{ x: number; floor: number; n: number }>).push({ x: Math.round(px), floor: Math.round(Y(up) - (over - PETAL)), n: 1 }); };
@@ -191,9 +194,19 @@ export function build69(s: Setting): { layout: DirectLayout; marks: Marks69 } {
     const v = x - 28, v5 = v + gap(438); leaf('fly', v, 206, x, x + 200, 'heavy', { last: x + 40, shuts: 2.6 }); b.rings!.push({ at: v + 280, up: 'piranha', from: easy ? 620 : 400 }); leaf('last', v5, 126, v5 - 40, v5 + gap(420), 'light'); petal(v + 110, 150, 60); swim(v5 + 110, v5 + 350, 3, 80); x = v5 + gap(420); shut(0); ground([120, 24]); open(); root(92, 130, 24); const [hx, hz] = root(LEAP_69.across, 120, HI); petal((hx + hz) / 2, HI); shut(112); marks.crux.x1 = x; }
   { const [a, c] = ground([200, 66], [130, 112]); flag(a[0] + 44, 66, 30); petal(a[0] + 110, 66); petal(a[0] + 176, 66); petal(c[0] + 60, 112); }
 
+  // 8b THE LETTING GO (the lead, 12-23: 6-8's, there as everybody is there). Up on a ledge; a root with a broken tree on its far end, so he goes along under it; its end has NO curl, so there
+  // he lets go, and catches the next, a little on and lower. That one has a curl. Easy: the lower one is near. A miss is the gray, and the ledge again
+  beat('8b the letting go');
+  { const [, , k] = ground([130, 190], [130, 262], [190, LET_GO_69.high]); flag(k[0] + 60, LET_GO_69.high, 50); petal(k[0] + 150, LET_GO_69.high); open();
+    const a0 = x + 26, a1 = a0 + 300, c0 = a1 + LET_GO_69.on[s], c1 = c0 + (easy ? 260 : 240), low = LET_GO_69.high - LET_GO_69.down;
+    b.clawRoots!.push({ x0: a0, x1: a1, y: Y(LET_GO_69.high), roll: true, catch: true, grows: 'left', stumps: [{ x0: a0 + 130, x1: a1 - 8, up: 200 }] },
+      { x0: c0, x1: c1, y: Y(low), roll: true, catch: true, round: 'right', grows: 'left', stumps: [{ x0: c0 + 6, x1: c0 + 100, up: 120 }] });
+    b.stiltRoots!.push({ x: a0 - 12, w: 36 }, { x: c0 - 12, w: 36 }); petal(a0 + 190, LET_GO_69.high - 124, 46); marks.letGo = { x: a1, to: c0 };
+    x = c1; shut(52); }
+
   // 9 EVERYBODY. It sticks; Flicker lands on the vine, and nothing happens; then they come. Noon
   beat('9 everybody');
-  { const [a, c] = ground([120, 84], [180, 66]); petal(a[0] + 60, 84); petal(c[0] + 90, 66); open(); const p0 = x; root(84, 214, 22, true);
+  { const [a, c] = ground([120, 84], [180, 66]); petal(a[0] + 60, 84); open(); const p0 = x; root(84, 214, 22, true);
     leaf('great', p0 + 346, 106, p0 - 60, p0 + 930, 'stuck', { last: p0 + 150, pull: ['firefly', 'heron', 'turtle', 'calf', 'manatee'] });
     b.says!.push({ x: p0 + 340, text: LINES_69.help, story: 'Flicker', on: 'roof:stuck', passX: p0 + 900 });
     x = p0 + 850; shut(0); }
@@ -207,7 +220,7 @@ export function build69(s: Setting): { layout: DirectLayout; marks: Marks69 } {
 
   for (const q of beats) {
     q.dark = [{ x0: q.x0, x1: q.x1, floor: Y(66) }];
-    for (const k of ['petals', 'flags', 'hearts', 'says', 'water', 'floors', 'roofLeaves', 'inDark', 'neighbours', 'clawRoots', 'theV', 'rings'] as const) if (!(q[k] as unknown[]).length) delete q[k];
+    for (const k of ['petals', 'flags', 'hearts', 'says', 'water', 'floors', 'roofLeaves', 'inDark', 'neighbours', 'clawRoots', 'stiltRoots', 'theV', 'rings'] as const) if (!(q[k] as unknown[]).length) delete q[k];
   }
   return { layout: { width: x, height: HEIGHT, spawn: { x: 160, floor: Y(330) }, exit: { x: exit, floor: Y(66) }, dotAway: true, deeds: true, beats }, marks };
 }

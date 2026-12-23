@@ -14,7 +14,7 @@ import { STAGE_LINES } from './pokeyJournal.ts';
 import { DOT_LINES } from './dotLinesData.ts';
 import { stageLine } from './wayside.ts';
 import { layDirect, type Beat, type DirectLayout, type Setting } from './direct/lay.ts';
-import { LEAP_69, LEVEL_69, LINE_IDS_69, LINES_69, MARKS_69, SEA } from './direct/level69.ts';
+import { LEAP_69, LET_GO_69, LEVEL_69, LINE_IDS_69, LINES_69, MARKS_69, SEA } from './direct/level69.ts';
 import { validateAsJudged } from './levelCheck.ts';
 import { pickupCheck } from './petalPass.ts';
 import { withGoals } from './goals.ts';
@@ -58,11 +58,11 @@ test('the words, verbatim, each held in one place and laid once, twelve words at
   assert.equal(stageLine(6, 9), undefined, 'an aside still plays on 6-9');
 });
 
-test("the twelve beats, in the plan's order, end to end with no hole", () => {
+test("the thirteen beats, in the plan's order, end to end with no hole", () => {
   for (const s of SETTINGS) {
     const B = L(s).beats;
     assert.deepEqual(B.map((b) => b.name), ['1 under the lid', '2 the first leaf', '3 light to light', '4 the long glide', '5 it shuts behind you', '6 no leaf at all', '6b old friends', '7 the brightest shaft',
-      '7b under the tree', '8 the crux', '9 everybody', '10 the bell']);
+      '7b under the tree', '8 the crux', '8b the letting go', '9 everybody', '10 the bell']);
     B.forEach((b, i) => assert.equal(b.x0, i ? B[i - 1].x1 : 0, `${s}: a hole before ${b.name}`));
     assert.equal(B[B.length - 1].x1, L(s).width);
   }
@@ -165,6 +165,21 @@ test('the leap: four of them, in all three thirds, 160 across and 76 up on Norma
     }
   }
   assert.ok(LEAP_69.rise.easy < LEAP_69.rise.normal);
+});
+
+test("the letting go, 6-8's: from a blunt end to a lower hold over the gray, in the last third; no way over the top of either; a ledge and a flag before it; Easy's hold is near", () => {
+  for (const s of SETTINGS) {
+    const B = L(s).beats.find((b) => b.name === '8b the letting go')!, [a, c] = B.clawRoots!, w = B.water![0], top = B.floors!.filter((f) => f.y < SEA);
+    assert.ok(a.x0 > (2 / 3) * L(s).width, s);
+    assert.deepEqual([c.x0 - a.x1, c.y - a.y], [LET_GO_69.on[s], LET_GO_69.down], s);
+    assert.ok(a.round === undefined && a.catch && c.catch && c.round === 'right', 'the first has no curl at its far end, the second has');
+    // (a broken tree at the first one's far end, higher than he jumps, and one at the second one's near end: no walking over, no landing)
+    assert.ok(a.stumps![0].up >= 200 && a.x1 - a.stumps![0].x1 <= 8 && c.stumps![0].x0 - c.x0 <= 6);
+    assert.ok(w.kind === 'gray' && !w.roots?.length && w.x0 <= a.x0 && w.x1 >= c.x1, 'the gray under all of it');
+    const ledge = top[top.length - 1];
+    assert.ok(SEA - ledge.y === LET_GO_69.high && B.flags!.some((f) => f.x > ledge.x0 && f.x < ledge.x1), 'a miss puts him back on the ledge, a flag on it');
+  }
+  assert.ok(LET_GO_69.on.easy < LET_GO_69.on.normal);
 });
 
 test('flags never more than 2300 px apart, one just before the crux and three inside it; 90 to 130 petals', () => {
