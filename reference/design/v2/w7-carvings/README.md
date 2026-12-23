@@ -72,8 +72,8 @@ not the shared hand; they say which way a number pushes, not what a child will d
 ## 7-3, the second carving: the last five chairs, over the water
 ```
      A B C D E F G H I
- 0   c | c | c | c | c     the last five chairs
- 1   t t . . t t . . D     <  turtles in pairs, 1.8 s: they sink. D is a dry stone
+ 0   c | c | c | c | X     the last five chairs; X has its back to him until the other four are filled
+ 1   t t . . t t . . t     <  turtles in pairs, 1.8 s: they sink
  2   s s s . . . s s s     >  slabs of three, 1.4 s
  3   s s s s . . s a s     <  slabs of four, 1.5 s; one small animal riding by
  4   E . . . . . . . .     the middle bank; E the eleventh chair
@@ -82,12 +82,12 @@ not the shared hand; they say which way a number pushes, not what a child will d
  7   f . f . . f . f .     >  crocodiles, 1.3 s
  8   . a a . P . . a .     he starts here
 ```
-Rings of 12: row 7 `f.f..f.f....`, 5 `.f.f..f.f...`, 3 `ssss..ssss..`, 2 `sss...sss...`, 1 `tt..tt..tt..`. I1 is not in the ring: it stays where it is.
+Rings of 12: row 7 `f.f..f.f....`, 5 `.f.f..f.f...`, 3 `ssss..ssss..`, 2 `sss...sss...`, 1 `tt..tt..tt..`.
 - What he feared becomes what he needs: below the bank he dodges what moves, above it he must stand on it. It carries him a whole square on its beat; a ripple shows the next square 0.5 s before.
 - **A turtle he stands on for 2.4 s goes under,** both of the pair, for 1.5 s. It pulls its head in first.
 - In the water, or carried off the edge: a chip, and he is back **on the last bank he stood on**, not at the start.
 - **The polite one.** Stand still on a bank for 1.2 s and the lane in front stops, one foot in the air, for 1.8 s. Once a lane, each crossing. It is his oldest trick, and the giants have manners.
-- **The dry stone, I1.** It never moves and never sinks, and the turtles come out from under it. The corner chair is the farthest, but he can stand and breathe in front of it.
+- **The tenth chair is always the corner, I0.** It keeps its back to him, and turns round when the other four are filled. For it alone everybody is another 5 in 100 quicker.
 - **The eleventh chair** (RULED: middle bank, far left) is at A4. Plain, no carving, no wall round it, always open, and he passes it on every crossing. He can hop into it whenever he
   likes: nothing happens, and the procession stands still and looks the other way until he hops out. It costs nothing and gives nothing.
 - A chair already filled, or the wall between: he just doesn't go. No chip.
@@ -97,16 +97,15 @@ CHECKED (`python3 water_check.py`), the same three hands, 300 carvings each:
 
 | | Chips at each chair, first to last | In all | Time |
 |---|---|---|---|
-| Normal, child | 0.3, 0.2, 0.5, 0.5, 0.4 | 1.8 | 60 s |
-| Normal, ordinary | 0.1, 0.1, 0.2, 0.2, 0.1 | 0.6 | 50 s |
-| Normal, sure | none to speak of | 0.1 | 45 s |
-| Easy, child | 0.2, 0.2, 0.4, 0.4, 0.2 | 1.4 and never a heart | 69 s |
+| Normal, child | 0.3, 0.3, 0.5, 0.5, **2.1** | 3.7 | 91 s |
+| Normal, ordinary | 0.1, 0.1, 0.2, 0.2, **1.2** | 1.8 | 80 s |
+| Normal, sure | 0, 0, 0, 0.1, 0.1 | 0.2 | 56 s |
+| Easy, child | 0.3, 0.2, 0.5, 0.3, 1.8 | 3.1 and never a heart | 110 s |
 
 A planted water lane with nothing in it: nobody crosses.
-**What did it.** Before, the tenth chair alone cost a child 2.9 chips. Slower turtles alone brought it to 1.4 and the carving from 5.0 to 3.9. Everybody slower and the shadow 0.5 s: 2.6. The dry stone on top of that: 1.8.
-**Both carvings together, Normal: a child loses 3.2 chips, one heart's worth (the target), in a minute and three quarters.** It was 8. Chips are not carried from one carving to the next, so counted
-in hearts it is less: 83 in 100 children lose none in the first and 71 in 100 none in the second. If that is too soft in the hand, take the quickening back to 8 in 100 before anything else.
-The hard place is now the last three chairs and not one corner. The level's crux has to be out in the court.
+**One hard place, on purpose (RULED): the tenth chair.** The four before it are kind: 1.6 chips for a child, together.
+**Both carvings together, Normal: a child loses 1.1 hearts** (0.2 and 0.9: a heart is three chips in one carving, and chips are not carried to the next); an ordinary hand 0.3; a sure one none. In about two and a quarter minutes for a child.
+It makes no odds in which order he fills the four. (An earlier page put a dry stone under the corner. It made the tenth chair as easy as the rest, so it is gone.)
 Not measured: how much the polite one helps. My hand goes when it is clear and hardly ever stands still long enough to be seen.
 
 ## 7-6, the first carving: one stone, two sleepers
@@ -124,19 +123,20 @@ Not measured: how much the polite one helps. My hand goes when it is clear and h
 ```
 In the toy's own letters (`.` earth, `=` hollow, `B` beast, `P` the way in): row 0 `P========`, row 3 `....O....`, row 6 `.=B...B=.`, the rest `.........`. `@` is new.
 - **What it teaches, with no words:** down D, and the left room opens; along the bottom, and the right one does; back, up under the stone, and out sideways. They follow. The stone comes down on both.
+- **He holds the stone up while he is under it (RULED by the lead, 12-23),** paws over his head, and it trembles. It comes down 0.5 s after he leaves. So the question is never "am I quick enough", it is "when do I let go".
 - A sleeper sleeps until its room is opened. Then it yawns, for **3 s in this first picture**, and comes. (The toy's beasts walk about from the start. These must not.)
 - `@` looks out of the right-hand room. Opened, it is the way on: out in the hall a low door opens where it is.
 - Both under the stone, or one there and one gone home, or both gone home: it ends either way. Nobody is squashed. They are sat on, and offended.
 
-CHECKED at the toy's speeds (`python3 first_dig.py`: dig 4 squares a second, walk 5, beast 2.6, wobble 1.2 s). Along that road, by how long he dawdles under the stone:
+CHECKED at the toy's speeds (`python3 first_dig.py`: dig 4 squares a second, walk 5, beast 2.6, and the stone 0.5 s after he leaves it). Along that road, by how long he holds the stone up:
 
-| Yawn 3 s | goes straight on | dawdles 1 s | 1.5 s | 2 s | longer |
-|---|---|---|---|---|---|
-| sure | catches nobody | one | both | both | one, then he is touched |
-| ordinary | nobody | one | both | one | touched |
-| child | one | both | touched | touched | touched |
+| Yawn 3 s | goes straight on | holds 0.5 s | 1 s | 1.5 s | 2 s | 2.5 s | longer |
+|---|---|---|---|---|---|---|---|
+| sure | catches nobody | nobody | nobody | one | both | both | one, then he is touched |
+| ordinary | nobody | nobody | one | one | both | touched | touched |
+| child | nobody | one | one | both | touched | touched | touched |
 
-With a yawn of 1 s a child is touched every time; with 2 s, unless he goes straight on. So: 3 s here, 2 in the second picture, 1 in the third.
+With a yawn of 1 s a child is touched every time; with 2 s, unless he holds it less than a second. So: 3 s here, 2 in the second picture, 1 in the third.
 
 ## 7-6, the second carving: two in one room
 ```
@@ -160,17 +160,18 @@ In the toy's letters it is `PICTURE` in `second_dig.py`. Yawn 2 s. Picture: `7-6
 - No seeds and nothing on the top line. What his digging costs waits for the deep one: one thing at a time.
 - Three sleepers and two stones. If he wastes a stone he can still lead them off and go round to the face. It ends when he is there, settled or not.
 
-CHECKED (`python3 second_dig.py`), how many of the pair the stone takes, by how long he waits under it. No chips where a number stands alone:
+CHECKED (`python3 second_dig.py`), how many of the pair the stone takes, by how long he holds it up. No chips where a number stands alone:
 
-| The pair | at once | 0.5 s | 0.75 | 1.0 | 1.25 | 1.5 | 2.0 |
+| The pair | lets go at once | 0.5 s | 0.75 | 1.0 | 1.25 | 1.5 | 2.0 |
 |---|---|---|---|---|---|---|---|
-| far side, sure | 0 | 1 | **2** | **2** | **2** | 1 | 0 |
-| far side, ordinary | 1 | **2** | **2** | **2** | **2** | 1 | 0, a chip |
-| far side, child | **2** | **2** | **2** | 1 | 1, two chips | touched | touched |
-| back the way he came, anybody | 0 to 1 | 0 to 1 | 0 to 1 | 0 | 0 | 0; a child is touched | 0; all but the sure hand touched |
+| far side, sure | 0 | 0 | 1 | **2** | **2** | **2** | 1 |
+| far side, ordinary | 0 | 1 | 1 | **2** | **2** | **2** | 1, a chip |
+| far side, child | 0 | **2** | **2** | **2** | **2** | 1, two chips | touched |
+| back the way he came, anybody | 0 | 0 to 1 | 1 | 0 to 1 | 0 to 1 | 0; a child is touched | 0; all but the sure hand touched |
 
-**Back the way he came never gets both, for any hand at any wait.** Straight at the face past the pair: he is stopped, as he should be. The lone one gives a second and more to the quick hands and three quarters of one to a child.
-All three settled: 34 squares, 16 s for a hand that knows the way.
+**Holding it about a second works for every hand,** and letting go at once works for none: that is the lesson, and the held stone made it clearer than it was at 1.2 s.
+**Back the way he came never gets both, for any hand at any wait.** Straight at the face past the pair: he is stopped, as he should be. The lone one gives every hand a second or so.
+All three settled: 34 squares, 17 s for a hand that knows the way.
 **Out in the hall** four bays are gone, B, D, E and G, and nothing is thin. The low door is at H7, seven rows down his own shaft: 7 s, hand over hand. This is where he first climbs a shaft he dug himself, with nothing after him.
 
 ## 7-6, the deep carving: the lock
@@ -197,12 +198,12 @@ CHECKED (`python3 deep_check.py`), four roads at the toy's speeds, with a hand t
 
 | The road | Squares dug | Seeds | Sleepers settled | Chips, quick thumb / slow | The hall after |
 |---|---|---|---|---|---|
-| short | 19 | 2 of 5 | 2 of 3 | 0 / 4 | 1 bay gone |
+| short | 19 | 2 of 5 | 2 of 3 | 0 / 1 | 1 bay gone |
 | short, dawdling in the far room | 19 | 2 | 1 | 3 / 5 | 1 gone |
-| neat, all three | 26 | 2 | 3 | 0 / 3 | 2 gone, 1 thin |
-| greedy, every seed | 34 | 5 | 3 | 0 / 3 | 3 gone, 1 thin |
+| neat, all three | 26 | 2 | 3 | 0 / 1 | 2 gone, 1 thin |
+| greedy, every seed | 34 | 5 | 3 | 0 / 1 | 3 gone, 1 thin |
 
-These take 8 to 16 s because the hand already knows the answer; a person has to find it, and my guess is a minute. The slow thumb loses three or four chips: one trip out of the wall. That is the crux.
+These take 8 to 16 s because the hand already knows the answer; a person has to find it, and my guess is a minute. **The held stone made this one kinder:** the slow thumb loses one chip where it lost three or four. The far room is still the crux, but if it feels too easy in the hand, shorten the yawn to half a second before anything else.
 ## The hall falls where he dug: the rule, for a machine
 **Outside.** One square of the picture is one bay of the hall, 320 px wide and 140 deep (the lead's ruling; it was 120): 9 bays, 2,880 px. Row 0 is the hall's air and row 1 its floor.
 1. **AIR.** Every square he hollowed is air out there too.

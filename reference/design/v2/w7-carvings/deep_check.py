@@ -21,7 +21,7 @@ STONES = [k for k, ch in CELL.items() if ch == 'O']
 BEASTS = [k for k, ch in CELL.items() if ch == 'B']
 HOLLOW = {k for k, ch in CELL.items() if ch in '=BP'}
 SEEDS = {k for k, ch in CELL.items() if ch == 's'}
-DIG, WALK, BEAST, WOBBLE, FALL, YAWN = 1 / 4, 1 / 5, 1 / 2.6, 1.2, 9, 1.
+DIG, WALK, BEAST, WOBBLE, FALL, YAWN = 1 / 4, 1 / 5, 1 / 2.6, .5, 9, 1.   # WOBBLE: from when he leaves; he holds it up while he is under it
 STEP = {'L': (-1, 0), 'R': (1, 0), 'U': (0, -1), 'D': (0, 1)}
 
 def way(air, a, b):
@@ -63,8 +63,8 @@ def play(plan, thumb=.1):
         for s in st:
             if s['done']: continue
             c, r = s['at']
-            if s['loose'] is None:
-                if (c, r + 1) in air: s['loose'] = t + WOBBLE
+            if s['loose'] is None or (t < s['loose'] and him == (c, r + 1)):
+                if (c, r + 1) in air: s['loose'] = t + WOBBLE              # him right under it: paws up, and it waits
             elif t >= s['loose']:
                 foot = r
                 while (c, foot + 1) in air: foot += 1
@@ -106,7 +106,7 @@ def outside(dug, thin_gone=False, to=DOOR):
 FIRST = 'RRR' + 'DDD' + 'L' + 'R'                                 # stone C, on the first sleeper
 MIDDLE = 'DDDDDD' + 'RD'                                        # down E, and through under stone F
 LOCK = 'RR' + 'UUU' + 'R'                                       # into the far room, up under the lock, and aside
-OUT = '.' * 6 + 'L' + 'UU'                                      # it falls; up through the place where it was
+OUT = '.' * 4 + 'L' + 'UU'                                      # it falls; up through the place where it was
 PLANS = {
     'the short way        ': 'RRRR' + MIDDLE + LOCK + OUT,
     'the short way, dawdling': 'RRRR' + MIDDLE + 'R' + '..' + 'R' + '..' + 'UUU' + 'R' + OUT,

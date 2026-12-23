@@ -86,4 +86,4 @@ if __name__ == '__main__':
             rng = random.Random(5); a = [hand(rng, 0, 4, react, sloppy, lanes)[0] for _ in range(N)]; b = [hand(rng, 4, 8, react, sloppy, lanes)[0] for _ in range(N)]
             z = [carving(rng, react, sloppy, lanes) for _ in range(N // 2)]
             print(f'{name:6s} {who:9s} chipped on the first crossing {100 - 100 * sum(a) / N:3.0f}%, on the last {100 - 100 * sum(b) / N:3.0f}%; '
-                  f'the whole carving {sum(x[0] for x in z) / len(z):.1f} chips, {sorted(x[1] for x in z)[len(z) // 2]:.0f} s, no heart lost {100 * sum(x[0] < 3 for x in z) / len(z):.0f}%, two or more {100 * sum(x[0] > 5 for x in z) / len(z):.0f}%')
+                  f'the whole carving {sum(x[0] for x in z) / len(z):.1f} chips, {sorted(x[1] for x in z)[len(z) // 2]:.0f} s, hearts {sum(x[0] // 3 for x in z) / len(z):.1f} each, none lost {100 * sum(x[0] < 3 for x in z) / len(z):.0f}%, two or more {100 * sum(x[0] > 5 for x in z) / len(z):.0f}%')
