@@ -1820,6 +1820,15 @@ export function stripTop(part: keyof typeof STRIP_FIT, vh: number, s: number, yO
   return { top: vh * f.at - f.a * dh + yOff, dh };
 }
 
+/** where the painted backdrop's nearest strip ends in the view (its ground would be under it), as renderScenery lays it for this camera: what
+ *  stands with no ground over that line covers it (the turning spire: spire/spireFoot.ts drawFarCloud) */
+export function stripsFoot(world: number, camY: number, vh: number, stripVh = vh): number {
+  const ps = Math.min(vh, stripVh) / H, { top, dh } = stripTop('near', vh, grown(world, 'near', ps), stripSlide(camY) * ps);
+  return top + dh;
+}
+/** how far the strips slide with the climb (design px): gentle, so the stretch that keeps their edges covered stays unnoticeable */
+const stripSlide = (camY: number): number => -Math.min(30, Math.max(-30, camY * 0.03));
+
 /** how much of its far strip a sky overlaps at the bottom, fading into it (tools/art/hfbatch/skycut.py makes them so). The middle strips
  * whose top is solid paint fade out over their top 7% in the file instead (tools/art/edges/defringe.py --topfade): sideways those rows
  * are always off screen, upright the trees dissolve into the far strip's sky */
@@ -2558,8 +2567,7 @@ export function renderScenery(ctx: CanvasRenderingContext2D, world: number, camX
   const s = vh / H;
   // (the painted strips' scale: s sideways, the sideways scale upright)
   const ps = set.painted ? Math.min(vh, stripVh) / H : s;
-  // how far the layers slide with the climb: gentle, so the stretch that keeps their edges covered stays unnoticeable
-  const yo = -Math.min(30, Math.max(-30, camY * 0.03)) * ps;
+  const yo = stripSlide(camY) * ps;
   // a painted world's far strip is opaque and covers the view from its top edge (or its painted sky's top) down, so once it has faded in,
   // the drawn sky shows only above that edge: it is drawn there alone, or not at all (a full-screen gradient, the sun's full-screen glow
   // and the clouds every frame: PF-1)

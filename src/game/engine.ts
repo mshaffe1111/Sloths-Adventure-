@@ -84,7 +84,7 @@ import { newGlide, glideStep, glideBrake, glideLift, drawGlideLeaf, GLIDE } from
 import { MOSS, MOSS_SETBACK_LINE, mossAt, mossFlagRide, mossJump, mossLand, mossPath, mossS, mossStep, mossValley, type MossPath, type MossRide } from './mossSlide.ts';
 import { mossFaceIn, mossFaceOut, mossFaces, mossFills, type MossFace, type MossFill } from './mossBody.ts';
 import { drawGlideSprite, drawLeafBit } from './leafSprites.ts';
-import { renderScenery, renderOverlay, takeVignette, takeVignetteUnder, renderDrift, setCanopy, setLightBackdrop, lightSeen, startLightBackdrop, setBackdropStop, setReveal, setWeatherAvoid, lookFor } from './scenery.ts';
+import { renderScenery, stripsFoot, renderOverlay, takeVignette, takeVignetteUnder, renderDrift, setCanopy, setLightBackdrop, lightSeen, startLightBackdrop, setBackdropStop, setReveal, setWeatherAvoid, lookFor } from './scenery.ts';
 import { revealSet, setBackdropStage } from './paintedBackdrops.ts';
 import { lightBackdrop, MOOD_LOOK } from './w5LightLook.ts'; // (ENG-LIGHT)
 import { LIGHT_STEM } from './w5LightRow.ts';
@@ -114,10 +114,12 @@ import { drawJaguarSprite } from './jaguarSprite.ts';
 import { renderWorldObjects, drawWater, drawBounceCaps } from './terrain.ts';
 import { farness, spireCamX, type SpireSpec } from './spire/spire.ts';
 import { heldBits, lookAtPanel, PANEL_LOOK, panelLookU, startPanelLook, stepPanelLook, type PanelLook } from './pieces/lookDownPiece.ts';
-import { spireFootRelease } from './spire/spireFoot.ts';
+import { CLIMB_TIP, drawSpireClimbs, spireClimbRelease, warmSpireClimb } from './spire/spireClimb.ts';
+import { spireFernRelease, warmSpireFern } from './spire/spireFern.ts';
+import { drawFarCloud, FOOT_MIST, spireFootRelease } from './spire/spireFoot.ts';
 import { clipOutsideRock, drawSpire, FAR_LIGHT, LEDGE_LOOK, spireArtRelease, warmSpireArt } from './spire/spireArt.ts';
 import { SpireCtx } from './spire/spireCtx.ts';
-import { drawFallBodies } from './w4FallsArt.ts';
+import { drawSpireFalls, drawSpireSpray } from './spire/spireFalls.ts';
 import { doorAt, doorFrame, type DoorRun } from './spire/spireDoor.ts';
 import { ringAt, ringFallWhole } from './spire/ringFall.ts';
 import { drawDoorMouth } from './spire/spireDoorArt.ts';
@@ -1604,8 +1606,10 @@ export class GameEngine {
     this.ringStoodY = null;
     // (a crumbling ledge on the spire is stone: its look names its own tip, spireArt.ts LEDGE_LOOK; every other stage, the lesson's own)
     setLessonLookTip('crumble', this.spire ? LEDGE_LOOK.crumbleTip : null);
-    if (!this.spire) { spireArtRelease(); spireFootRelease(); }
-    else warmSpireArt();
+    // (and its way up is a ladder: spireClimb.ts CLIMB_TIP)
+    setLessonLookTip('climb', this.spire ? CLIMB_TIP : null);
+    if (!this.spire) { spireArtRelease(); spireFootRelease(); spireClimbRelease(); spireFernRelease(); }
+    else { warmSpireArt(); warmSpireClimb(); warmSpireFern(); }
     if (this.proto?.meeca) this.startMeeca(this.proto.meeca);
     this.slideRun = null;
     // (a chase section is drawn only by its chase drawer: a laid chase's piece, pieces/chasePiece.ts)
@@ -10387,8 +10391,10 @@ export class GameEngine {
 
   /** the stage's pickups, the exit totem among them (render's world pass; on a turning spire, renderSpire draws them through the
    *  projecting context, spire/spireCtx.ts) */
-  private drawCollectibles(ctx: CanvasRenderingContext2D) {
+  /** (`exit`: true the way out alone, false everything but it: a turning spire stands it in its wall, renderSpire; unset, all) */
+  private drawCollectibles(ctx: CanvasRenderingContext2D, exit?: boolean) {
     this.collectibles.forEach((item) => {
+      if (exit !== undefined && exit !== (item.type === 'exit_totem')) return;
       if (!this.onScreen(item.x, item.y, 260)) return;
       // (a thing in a search fern: the fern draws it, fernArt.ts)
       if (item.searchFern) return;
@@ -10451,11 +10457,15 @@ export class GameEngine {
     // (a far view laid by its level, layer 'far': after the strips, behind the rock and everything in the world, as on a flat stage)
     if (this.pieces.length) drawPieces(this.pieces, ctx, 'far', this.pieceHost);
     // (the far face: the falls pour past behind the spire, World 4's own falls, faded in by the angle round)
-    if (far > 0.02) drawFallBodies(ctx, { x: vw / 2 - s.r - FAR_LIGHT.fallsOut, width: 2 * (s.r + FAR_LIGHT.fallsOut), top: 0, bottom: vh }, 1, this.gameTime, far);
+    if (far > 0.02) drawSpireFalls(ctx, vw / 2, s.r, FAR_LIGHT.fallsOut, vh, this.gameTime, far);
+    // (and the backdrop's own foot in a far bank of cloud: a spire has no ground to cover it)
+    const cloudAt = stripsFoot(worldId, this.camera.y, vh, stripVh);
+    drawFarCloud(ctx, this.camera.x, vw, vh, this.gameTime, dpr * this.zoom, cloudAt, s.top - this.camera.y < cloudAt - vh * 0.25 ? [vw / 2 - s.r + 2, vw / 2 + s.r - 2] : null);
+    if (far > 0.02) drawSpireSpray(ctx, vw / 2, s.r, cloudAt - FOOT_MIST.far.over, this.gameTime, far);
     ctx.restore();
     profMark(ctx, 'bg');
     const k = dpr * this.zoom, t = this.gameTime;
-    drawSpire(ctx, s, { centre: this.camera.x + vw / 2, camY: this.camera.y, axis: vw / 2, vw, vh, k, t }, this.platforms);
+    drawSpire(ctx, s, { centre: this.camera.x + vw / 2, camY: this.camera.y, axis: vw / 2, vw, vh, k, t, look: !!this.panelLook }, this.platforms);
     profMark(ctx, 'ground');
     // (the stage's own things, drawn round by their own draw code through the projecting context, spire/spireCtx.ts: World 4's pieces
     //  (its chimes, fronds and the rest: w4Play), the gusts' strips, the ropes, the flags, the pickups and the exit, the stage's pieces)
@@ -10464,20 +10474,27 @@ export class GameEngine {
     const cv = { centre: this.camera.x + vw / 2, camX: this.camera.x, camY: this.camera.y, axis: vw / 2, k };
     const face = this.spireCtx.begin(ctx, s, cv);
     glowView(ctx, k);
-    renderWorldObjects(face, worldId, [], this.paintKit && protoArtReady() ? this.swingVines : this.drawnVines, [], this.camera, t, this.platforms);
+    renderWorldObjects(face, worldId, [], this.swingVines, [], this.camera, t, this.platforms);
     glowView(null);
     for (const d of s.doors ?? []) { drawDoorMouth(face, d.x, d.y, d.to !== null); if (d.to !== null) drawDoorMouth(face, d.to, d.y, true); }
-    if (s.exitDoor) drawDoorMouth(face, s.exitDoor.x, s.exitDoor.y, true);
+    // (the way out is a door in the wall too: its gate stood on the ledge's front, off the tower, over a second, smaller door;
+    //  its sill a few px into the ledge, as the doors' are)
+    face.save();
+    face.translate(0, 9);
+    this.drawCollectibles(face, true);
+    face.restore();
     this.spireCtx.end();
     // (then what stands on the ledges, at the ledges' front, so a thing's foot meets the ledge's top as it is drawn round: the exit too)
     const w = this.spireCtx.begin(ctx, s, { ...cv, out: s.depth });
+    // (every way up, leaning on the ledges' fronts: spire/spireClimb.ts)
+    drawSpireClimbs(w, this.vines, view);
     this.w4?.drawUnder(w, view);
     if (this.pieces.length) { drawPieces(this.pieces, w, 'under', this.pieceHost); drawPieces(this.pieces, w, 'back', this.pieceHost); }
     this.w4?.drawBack(w, t, view, this.currentStage.zones ?? [], this.platforms);
     drawZoneBases(w, this.currentStage.zones, { x: this.camera.x, y: this.camera.y, w: vw, h: vh }, t);
     if (this.ropes.length) drawRopes(w, this.ropes, t, { load: this.ropeLoad.amt > 0 ? this.ropeLoad : undefined });
     this.drawWaterAndFlags(w, world);
-    this.drawCollectibles(w);
+    this.drawCollectibles(w, false);
     this.w4?.drawOverShrine(w, t);
     if (this.pieces.length) drawPieces(this.pieces, w, 'world', this.pieceHost);
     this.spireCtx.end();
