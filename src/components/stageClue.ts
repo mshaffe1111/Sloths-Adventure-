@@ -80,7 +80,7 @@ export const STAGE_CLUES: Record<string, StageClue> = {
   '6-6': C('A Small Light', 'A small light rides on the satchel strap. It says it is just passing.'),
   '6-7': C('Something of Dot\'s', 'A green feather tucked in the roots, where only you would look.'),
   '6-8': C('Dry Wood', 'Go all the way up before you look back.'),
-  '6-9': C('Ripples', 'Ripples cross the black water, all of them coming from one place.'),
+  '6-9': C('Ripples', 'Ripples cross the gray, all of them coming from one place.'),
   '6-10': C('Half a Lunch', 'Half of the Reaver\'s lunch sits on a root, facing the path.'),
   // ── World 7 · Ancient Ruins (Dot is gone; Flicker is the light)
   '7-1': C('Heavy Footprints', 'The temple floor is scuffed by something heavy that walks very slowly.'),

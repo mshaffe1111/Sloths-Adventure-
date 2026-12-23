@@ -25,6 +25,7 @@ import type { OpenWaterPiece } from './pieces/openWaterPiece.ts';
 import { waysOut } from './openWater.ts';
 import type { PieceHost, PieceLayer } from './stagePiece.types.ts';
 import { validateStage } from './levelCheck.ts';
+import { emptyGuideView, type GuideView } from './dotGuideView.ts';
 import { setDifficulty } from './difficulty.ts';
 import { castRun } from '../../tools/inspect/castBots.ts';
 import { ROOF_SKILL } from '../../tools/inspect/roofLeafSkill.ts';
@@ -424,6 +425,25 @@ test('a line laid on the moment it sticks has its time on the screen: the pull i
     // (she needs about a second to be there, and "I'm helping." four to be read)
     assert.ok(stuck > 0 && shown - stuck >= 5, `the show begins ${(shown - stuck).toFixed(1)} s after it stuck`);
     assert.ok(q.now[i].done);
+  });
+});
+test('on his feet is on his feet: standing, and not on a vine, in the air or at ease in open water, where the guide counts him grounded', () => {
+  toy(ROOF_TOY, 'normal', (t) => {
+    const { r, e } = t, v = emptyGuideView(), see = () => { (e as unknown as { guideView(v: GuideView): void }).guideView(v); return v; };
+    run(r, 0.5); assert.equal(see().onFeet, true);
+    hang(t, 0); assert.equal(see().onFeet, false);
+    run(r, 1.5); r.frame(FLICK); run(r, 0.15, { right: true }); assert.equal(see().onFeet, false, 'in the air');
+    for (let i = 0; i < 90 && !r.p.swim; i++) r.frame({ right: true });
+    assert.ok(r.p.swim); run(r, 0.6);
+    assert.ok(see().grounded && !v.onFeet, 'in the water');
+  });
+});
+test('only the lights in the picture, or by it, are told to the dark, however many leaves stand open: it draws six fireflies in each', () => {
+  toy(PULL_TOY, 'normal', (t) => {
+    const { e, q } = t, told = (x: number) => { const out: Array<{ x: number; r: number }> = []; q.veil({ ...e.pieceHost, view: { x, y: 200, w: 438, h: 948, zoom: 0.89 } } as unknown as PieceHost, out as never); return out; };
+    q.now.forEach((s) => { s.k = 1; s.touched = true; });
+    for (const L of q.leaves) { const at = L.light.x - 219, on = told(at); assert.ok(on.some((l) => Math.abs(l.x - L.light.x) < 2), 'its own light'); assert.ok(on.every((l) => l.x + l.r > at - 700 && l.x - l.r < at + 438 + 700)); assert.ok(on.length <= 13, `${on.length} at the most`); }
+    assert.equal(told(9e5).length, 0);
   });
 });
 test('noon lies on the ground too, warm, and only on the ground: under his feet, never on open water, and not before noon', () => {

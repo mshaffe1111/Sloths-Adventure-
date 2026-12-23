@@ -13,6 +13,7 @@
  *
  * ONE CLOCK is the fairness: "freeze" and "move" are never within APART of each other, because the spear's rings begin the moment a look ends.
  */
+import { sweepFaults, type SweepRow } from './basketLight.ts';
 import type { OpenWaterRow } from './openWater.ts';
 import { PHYS } from './physics.ts';
 import { APART, grayAt, HIM, READ_BOX, RINGS, RISERS, placesOf, ringsTimes, type RingsRow, type RingsTimes } from './ringsUp.ts';
@@ -36,14 +37,14 @@ export const SAID = { more: 0.6, most: 2.6, tries: 2 } as const;
 /** the queue: the pull of the line (s), the quiet after it at the least (s); a raft's width (px); the fewest rafts */
 export const QUEUE = { pull: 0.6, rest: { normal: 0.5, easy: 0.6 }, least: 120, most: 200, rafts: 4, /** he is this near the front (px): it is in the picture with him */ near: 330, half: RISERS.spear.half + 30 } as const;
 /** the sitter (s): the leap, on the stump, the flop */
-export const SIT = { leap: 0.6, sit: 1.9, flop: 0.45, half: 24, tall: 84 } as const;
+export const SIT = { leap: 0.6, sit: 1.9, flop: 0.45, half: 24, tall: 84, /** where he starts, the farthest, and the view's own limit; how long he may sit (s) */ near: 230, far: 1200, view: 620, stay: [1.5, 8] } as const;
 /** an otter on an upright phone with him: this near (px across) */
 export const NEAR = 200;
 /** he comes this near a row and its clock starts; this far off it waits for him again (px) */
 export const COMES = 60, LEAVES = 320;
 /** the moments a line may wait on (direct/lay.ts Say.on) */
-export const BASKET_IN = 'basket:in', BASKET_LOOKED = 'basket:looked', BASKET_CAUGHT = 'basket:caught', BASKET_BROKE = 'basket:broke', SITTER_SEEN = 'basket:sat';
-export const BASKET_MOMENTS: readonly string[] = [BASKET_IN, BASKET_LOOKED, BASKET_CAUGHT, BASKET_BROKE, SITTER_SEEN];
+export const BASKET_IN = 'basket:in', BASKET_LOOKED = 'basket:looked', BASKET_CAUGHT = 'basket:caught', BASKET_BROKE = 'basket:broke', SITTER_SEEN = 'basket:sat', BASKET_ROLLED = 'basket:rolled', BASKET_GIFT = 'basket:gift';
+export const BASKET_MOMENTS: readonly string[] = [BASKET_IN, BASKET_LOOKED, BASKET_CAUGHT, BASKET_BROKE, SITTER_SEEN, BASKET_ROLLED, BASKET_GIFT];
 
 /** a place on the row's floor, or on a floor of its own */
 export type Place = number | readonly [x: number, floor: number];
@@ -65,6 +66,16 @@ export const frontOf = (q: QueueRow): { x: number; way: 1 | -1 } => (q.eats === 
 /** the floor over a line that is eaten at its far end: its top this far over the rafts (px), clear of a basket under it, begun this many rafts short of the front;
  *  and its far end: clear of the spear by this much, and no further than this from the bank past the line (a child's one jump from standing) */
 export const OVERLINE = { top: [130, 175], under: 104, short: 1.5, clear: 14, leap: 170 } as const;
+export interface DriftRow { /** its left edge where it lies first */ x0: number; /** its right edge where it ends */ x1: number; /** its top */ floor: number }
+/** the raft that drifts: its width (px), its way (px/s), how soon it has that way on it, how long he sits still before it goes (s), home again for him who is left on the bank (times its way);
+ *  the longest it may take (s) */
+export const DRIFT = { w: 140, v: 150, ease: 0.6, still: 0.35, home: 1.8, most: 6.6 } as const;
+export const driftMid = (d: DriftRow): { x: number; y: number } => ({ x: d.x0 + DRIFT.w / 2, y: d.floor });
+export interface RollRow { /** the lip it goes over */ from: number; /** where it comes to a stop */ to: number; /** whose nose that is under: his place in the row's otters */ otter: number }
+/** the roll: how fast it is off, gathers, goes at the most, and is held up at the end (px/s, px/s²); round once in so many px; a moment dizzy before the ears (s) */
+export const ROLL = { v0: 90, gain: 260, most: 340, brake: 620, round: 265, dizzy: 0.45, down: [100, 420], step: 70, long: [420, 1200], nose: [90, 190] } as const;
+/** somebody's lunch: he walks over (px/s), stands this far off (px), lifts the lid and lets it in, and looks round to see that nobody saw (s); no farther than this (px) */
+export const GIFT = { walk: 190, off: 66, lid: 0.7, round: 1, far: 360 } as const;
 export interface LunchRow {
   /** the stretch the otters watch, and its floor */
   x0: number;
@@ -83,6 +94,18 @@ export interface LunchRow {
   passer?: readonly [from: number, to: number];
   /** the otter who catches him says this, the first time he is caught anywhere on the level with this line, once a play (the same words on each row: said once) */
   caughtSay?: string;
+  /** THE RAFT THAT DRIFTS: it lies against the near bank with a basket on it (its own: not in `at`), goes once he is in it and still, passes the otters, and lies against the
+   *  far bank. The stretch they watch may be a part of the way */
+  drift?: DriftRow;
+  /** THE ROLL: over the lip with both of them in it, down the steps, to a stop under an otter's nose, who looks straight at it. His thumb does nothing on the way */
+  roll?: RollRow;
+  /** INTO THE BASKET: this one of the otters (his place in the row), his look sat out, comes over, lifts the lid, hides his lunch in it, looks round, and goes: a heart, once a play */
+  gift?: number;
+  /** THE LIGHT THAT SHINES ONE WAY (basketLight.ts): these do not look by turns; each has a lamp that lights one side of him, then the other. No basket needed: `at` may be [] */
+  sweep?: SweepRow;
+  /** SHE CANNOT LOOK: Dot has her wings over her eyes, and her cheeks tell nothing any more: only the otters do. For the whole level, from this row on (true), once
+   *  he is past this x, or once this moment has come (BASKET_MOMENTS) */
+  blind?: true | number | string;
 }
 export interface SitRow {
   /** where his rings are, in gray water */
@@ -91,6 +114,25 @@ export interface SitRow {
   stump: number;
   /** again and again, this often (s, Normal). Unset: once, and he is not seen again */
   every?: number;
+  /** his rings begin when he who comes is this near them (px; unset 230, what an upright phone shows ahead). A runner is past 230 before anybody has landed. Set (1,050
+   *  is good), he leaps only once they fit one picture, however slowly somebody comes, and the view eases wider to hold the two of them until he is by */
+  near?: number;
+  /** how long he sits there (s; unset SIT.sit) */
+  stay?: number;
+}
+
+/** ASLEEP ON HIS BACK, afloat on clear water, a clam on his chest that goes up and down as he breathes. A picture: he hurts nobody, and is no floor */
+export interface NapRow { /** his middle */ x: number; /** which way his head is; unset -1, left */ face?: 1 | -1 }
+export const NAP = { half: 66, breath: 3.2 } as const;
+export function napFaults(naps: readonly NapRow[], water: readonly OpenWaterRow[], platforms: readonly Platform[]): string[] {
+  const bad: string[] = [];
+  naps.forEach((q, i) => {
+    const name = `the otter asleep at x ${q.x}`, w = water.find((r) => r.kind === 'clear' && q.x - NAP.half - 14 >= r.x0 && q.x + NAP.half + 14 <= r.x1);
+    if (!w) { bad.push(`${name}: no clear water ${2 * (NAP.half + 14)} px wide to float on`); return; }
+    if (w.roots?.some((r) => r.x1 > q.x - NAP.half - 14 && r.x0 < q.x + NAP.half + 14) || platforms.some((p) => !p.broken && p.x < q.x + NAP.half && p.x + p.width > q.x - NAP.half && p.y < w.y + 40 && p.y + p.height > w.y - 70)) bad.push(`${name}: something stands in the water there, or hangs on his nose`);
+    if (naps.slice(i + 1).some((o) => Math.abs(o.x - q.x) < 2 * NAP.half + 20)) bad.push(`${name}: another sleeps on top of him`);
+  });
+  return bad;
 }
 
 /** a post stands this high over the row's floor (px) */
@@ -128,10 +170,10 @@ export function pullAt(since: number, easy: boolean): number {
 
 export type SitPhase = 'quiet' | 'rings' | 'leap' | 'sit' | 'flop' | 'done';
 /** `c` seconds after a sitter's rings began */
-export function sitAt(c: number, rings: number): { phase: SitPhase; u: number } {
+export function sitAt(c: number, rings: number, stay: number = SIT.sit): { phase: SitPhase; u: number } {
   if (c < 0) return { phase: 'quiet', u: 0 };
   let q = c;
-  for (const [phase, d] of [['rings', rings], ['leap', SIT.leap], ['sit', SIT.sit], ['flop', SIT.flop]] as const) { if (q < d) return { phase, u: q / d }; q -= d; }
+  for (const [phase, d] of [['rings', rings], ['leap', SIT.leap], ['sit', stay], ['flop', SIT.flop]] as const) { if (q < d) return { phase, u: q / d }; q -= d; }
   return { phase: 'done', u: 1 };
 }
 /** the leap onto the stump and the flop back: his feet, `u` through */
@@ -140,15 +182,27 @@ export function sitArc(row: SitRow, water: number, top: number, phase: 'leap' | 
   return { x: row.from + (row.stump - row.from) * v, y: water + 60 + (top - water - 60) * v - high * 4 * v * (1 - v) };
 }
 
+/** two floors this near (px each side of him) are one */
+const CRACK = 3;
 /** the floor a basket stands or shuffles on at x: a top within `down` px under y (and none over it) */
 export function floorUnder(platforms: readonly Platform[], x: number, y: number, down: number): Platform | undefined {
   let best: Platform | undefined;
   for (const p of platforms) if (!p.broken && !p.bed && p.type !== 'bouncy' && x >= p.x && x <= p.x + p.width && p.y >= y - 5 && p.y <= y + down && (!best || p.y < best.y)) best = p;
-  return best;
+  if (best) return best;
+  // (a crack between two floors at one height is no drop: a raft come to rest, two beats' floors that do not quite meet. DIRECT-65: he was held at one)
+  const at = (p: Platform) => !p.broken && !p.bed && p.type !== 'bouncy' && p.y >= y - 5 && p.y <= y + down, L = platforms.find((p) => at(p) && x > p.x + p.width && x - p.x - p.width <= CRACK), R = L && platforms.find((p) => at(p) && x < p.x && p.x - x <= CRACK && Math.abs(p.y - L.y) < 7);
+  return R && (L!.y < R.y ? L : R);
 }
 /** the rafts of each queue, as the one floor he stands on: it never moves (the line's pictures do, and carry him), never a ledge he is put back on (art 'kit') */
 export const RAFT_DEEP = 40;
-export const layQueues = (rows: readonly LunchRow[], id: () => number): Platform[] => rows.flatMap((r) => (r.queue ? [{ id: id(), x: r.queue.x0, y: r.queue.floor, width: r.queue.x1 - r.queue.x0, height: RAFT_DEEP, type: 'solid', style: 'log', art: 'kit' } as Platform] : []));
+const raftOf = (id: number, x: number, y: number, width: number): Platform => ({ id, x, y, width, height: RAFT_DEEP, type: 'solid', style: 'log', art: 'kit' }) as Platform;
+export const layQueues = (rows: readonly LunchRow[], id: () => number): Platform[] => rows.flatMap((r) => [...(r.queue ? [raftOf(id(), r.queue.x0, r.queue.floor, r.queue.x1 - r.queue.x0)] : []), ...(r.drift ? [raftOf(id(), r.drift.x0, r.drift.floor, DRIFT.w)] : [])]);
+/** the raft that drifts as the floor he can count on: the whole of its way (levelCheck.ts, tools/inspect/route.ts, as neighbours.ts neighbourView). The stage itself, untouched, where none is laid */
+export function driftView<S extends { lunch?: LunchRow[]; platforms: Platform[] }>(stage: S): S {
+  const ways = (stage.lunch ?? []).flatMap((r) => (r.drift ? [r.drift] : []));
+  if (!ways.length) return stage;
+  return { ...stage, platforms: stage.platforms.map((p) => { const d = p.art === 'kit' && p.width === DRIFT.w ? ways.find((q) => Math.abs(q.x0 - p.x) < 1 && Math.abs(q.floor - p.y) < 1) : undefined; return d ? { ...p, width: d.x1 - d.x0 } : p; }) };
+}
 /** how far a basket put down at (x, y) shuffles, going `dir`, before a drop too deep or a step up stops it */
 export function shuffleEnd(platforms: readonly Platform[], x: number, y: number, dir: 1 | -1, limit: number): { x: number; y: number } {
   let at = x, feet = y;
@@ -172,7 +226,16 @@ export function basketFaults(rows: readonly LunchRow[], sits: readonly SitRow[],
     if (!(r.x1 - r.x0 >= 200)) { bad.push(`${name}: a watched stretch is 200 px or longer`); return; }
     for (const q of rows.slice(i + 1)) if (q.x0 - LEAVES < r.x1 && q.x1 + LEAVES > r.x0) bad.push(`${name} and those at x ${q.x0}-${q.x1} are under ${LEAVES} px apart: two clocks on him at once`);
     if (r.caughtSay !== undefined && !(r.caughtSay.trim().length > 0 && r.caughtSay.length <= 60)) bad.push(`${name}: what the otter says who catches him: 1 to 60 letters`);
+    if (typeof r.blind === 'string' && !BASKET_MOMENTS.includes(r.blind)) bad.push(`${name}: Dot covers her eyes at '${r.blind}', which nothing says: ${BASKET_MOMENTS.join(', ')}`);
     if (r.free !== undefined && !(r.free >= LOOK.least.normal && r.free <= LOOK.most)) bad.push(`${name}: ${s2(r.free)} free between looks: ${LOOK.least.normal} to ${LOOK.most}`);
+    if (r.sweep) {
+      for (const o of r.otters) if (!stands(o.x, o.floor ?? r.floor, 20)) bad.push(`${name}: the otter at x ${o.x} stands on nothing at y ${o.floor ?? r.floor}`);
+      if (r.queue || r.breaks !== undefined || r.passer) bad.push(`${name}: a light that shines one way, and a queue, a lid that breaks or another basket: one thing at a time`);
+      if (!r.otters.length) bad.push(`${name}: nobody looks`);
+      bad.push(...sweepFaults(name, r.sweep, r.otters.map((o) => o.x), r.x0, r.x1, easy));
+      for (const f of flags) if (f.x > r.x0 + 40 && f.x < r.x1 && Math.abs(f.y - r.floor) < 320) bad.push(`${name}: a flag at x ${f.x} inside it: he would come back in the light. Before it, or past its end`);
+      return;
+    }
     const t = lookTimes(r, easy);
     // ("freeze" is the ears, "move" is the look's end; with a queue its rings begin with the look's end, so they are one)
     if (t.ears + t.look < apart || t.free < Math.max(apart, LOOK.least[s]) - 1e-6) bad.push(`${name}: on ${on} "freeze" and "move" come within ${apart} s of each other`);
@@ -188,11 +251,37 @@ export function basketFaults(rows: readonly LunchRow[], sits: readonly SitRow[],
     if (r.otters.filter((o) => o.sleepy).length > 1) bad.push(`${name}: one sleepy otter, not more`);
     // (his is the first look: where a sloth who has just come is, a shuffle into the stretch, he must be on the screen)
     for (const o of r.otters) if (o.sleepy && !(o.x >= r.x0 && o.x <= r.x0 + NEAR + 40)) bad.push(`${name}: the sleepy one, at x ${o.x}, has the first look: within ${NEAR + 40} px of the stretch's start, or it is over before he sees him`);
+    if (r.gift !== undefined && !r.otters[r.gift]) bad.push(`${name}: otter ${r.gift} hides his lunch, and there are ${r.otters.length}`);
+    else if (r.gift !== undefined && r.otters[r.gift].post !== undefined) bad.push(`${name}: the one who hides his lunch stands on a post: he cannot come over`);
+    if (r.drift) {
+      const d = r.drift, raft = `${name}: the raft at x ${d.x0}-${d.x1}`, w = grayAt(water, (d.x0 + d.x1) / 2, 40), secs = (d.x1 - d.x0 - DRIFT.w) / DRIFT.v + DRIFT.ease;
+      const bank = (x: number) => platforms.some((p) => p.type === 'solid' && !p.broken && !p.bed && x > p.x && x < p.x + p.width && Math.abs(p.y - d.floor) < 7 && p.width !== DRIFT.w);
+      if (r.queue || r.breaks !== undefined || r.passer) bad.push(`${raft}: and a queue, a lid that breaks or another basket: one thing at a time`);
+      if (!w || w.x0 > d.x0 + 1 || w.x1 < d.x1 - 1) bad.push(`${raft}: no gray water under all of its way`);
+      else if (!(w.y - d.floor >= 14 && w.y - d.floor <= 40)) bad.push(`${raft}: its top stands ${w.y - d.floor} px over the water: 14 to 40`);
+      if (!bank(d.x0 - 12) || !bank(d.x1 + 12)) bad.push(`${raft}: no bank level with it at ${bank(d.x0 - 12) ? 'its far end' : 'its near end'}`);
+      if (!(secs >= 3 && secs <= DRIFT.most)) bad.push(`${raft}: ${secs.toFixed(1)} s across: 3 to ${DRIFT.most}`);
+      if (platforms.some((p) => p.type === 'solid' && !p.broken && !p.bed && p.art !== 'kit' && p.x < d.x1 - 2 && p.x + p.width > d.x0 + 2 && p.y < d.floor + RAFT_DEEP && p.y + p.height > d.floor - BASKET.tall - 30)) bad.push(`${raft}: something stands in its way`);
+      if (!(r.x0 >= d.x0 - 12 && r.x0 < d.x1 - DRIFT.w && r.x1 > d.x0 + DRIFT.w && r.x1 <= d.x1 + 300)) bad.push(`${raft}: they watch x ${r.x0}-${r.x1}: from x ${d.x0 - 12} on, to x ${d.x1 + 300} at the most`);
+      for (const p of r.at) if (!stands(placeOf(p, r.floor).x, placeOf(p, r.floor).y, 34)) bad.push(`${name}: the basket at x ${placeOf(p, r.floor).x} has no floor under all of it`);
+      return;
+    }
     const at = r.at.map((p) => placeOf(p, r.floor)).sort((a, b) => a.x - b.x);
     if (!at.length) { bad.push(`${name}: no basket`); return; }
     for (const b of at) if (!stands(b.x, b.y, 34)) bad.push(`${name}: the basket at x ${b.x} has no floor under all of it at y ${b.y}`);
     // (he can be hidden before the first look: a basket just before the stretch, never one he finds already watched)
     if (!(at[0].x < r.x0 && at[0].x > r.x0 - 300)) bad.push(`${name}: its first basket stands before the stretch and within 300 px of it, not at x ${at[0].x}`);
+    if (r.roll) {
+      const { from, to, otter } = r.roll, roll = `${name}: the roll from x ${from} to ${to}`, top = (x: number) => floorUnder(platforms, x, r.floor - 260, 700)?.y ?? NaN, o = r.otters[otter];
+      if (!(to - from >= ROLL.long[0] && to - from <= ROLL.long[1])) bad.push(`${roll}: ${to - from} px long: ${ROLL.long[0]} to ${ROLL.long[1]}`);
+      let y = top(from - 20);
+      const y0 = y;
+      for (let x = from - 10; x <= to + 60; x += 10) { const n = top(x); if (!(n >= y - 1 && n <= y + ROLL.step)) { bad.push(`${roll}: at x ${x} the ground ${Number.isNaN(n) ? 'stops' : `goes ${n < y ? `up ${Math.round(y - n)}` : `down ${Math.round(n - y)}`} px`}: level, or a step down of ${ROLL.step} at the most, all the way and 60 px past the stop`); break; } y = n; }
+      if (!(y - y0 >= ROLL.down[0] && y - y0 <= ROLL.down[1])) bad.push(`${roll}: ${Math.round(y - y0)} px down in all: ${ROLL.down[0]} to ${ROLL.down[1]}`);
+      if (!at.some((b) => b.x < from - 40 && b.x > from - 300)) bad.push(`${roll}: no basket within 300 px before the lip`);
+      if (!o || !(o.x - to >= ROLL.nose[0] && o.x - to <= ROLL.nose[1])) bad.push(`${roll}: its otter stands ${o ? `${o.x - to} px past the stop` : 'nowhere'}: ${ROLL.nose[0]} to ${ROLL.nose[1]}`);
+      if (!(from >= r.x0 - 60 && to <= r.x1)) bad.push(`${roll} is not in the stretch they watch`);
+    }
     // (from where a basket stops, out and into the next one between two looks: a run, and half a second to see it is time)
     const reach = Math.round((t.free - 0.9) * PHYS.maxRun * 0.9);
     for (let x = at[0].x, y = at[0].y, k = 0; k < 40; k++) {
@@ -249,7 +338,9 @@ export function basketFaults(rows: readonly LunchRow[], sits: readonly SitRow[],
       const ok = platforms.some((p) => p !== top && p.type === 'solid' && !p.broken && !p.bed && p.y < w.y && [p.x + 24, p.x + p.width - 24].some((x) => x > p.x && x < p.x + p.width && Math.max(x, q.stump, q.from) - Math.min(x, q.stump, q.from) <= READ_BOX.w - 70));
       if (!ok) bad.push(`${name}: no dry place to read it from inside ${READ_BOX.w} px, what an upright phone shows`);
     }
-    const least = LOOK.look.normal + RINGS.rings * RINGS.easy + SIT.leap + SIT.sit + SIT.flop;
+    const least = LOOK.look.normal + RINGS.rings * RINGS.easy + SIT.leap + (q.stay ?? SIT.sit) + SIT.flop;
+    if (q.near !== undefined && !(q.near >= SIT.near && q.near <= SIT.far)) bad.push(`${name}: he starts ${q.near} px off: ${SIT.near} to ${SIT.far}`);
+    if (q.stay !== undefined && !(q.stay >= SIT.stay[0] && q.stay <= SIT.stay[1])) bad.push(`${name}: he sits ${q.stay} s: ${SIT.stay[0]} to ${SIT.stay[1]}`);
     if (q.every !== undefined && q.every < least) bad.push(`${name}: every ${q.every} s: ${least.toFixed(1)} or more, or there is no time to cross`);
     const lo = Math.min(q.from, q.stump) - SIT.half - HIM.half - 30, hi = Math.max(q.from, q.stump) + SIT.half + HIM.half + 30;
     for (const g of rings) for (const x of typeof g.at === 'string' ? [g.x0!, g.x1!] : placesOf(g)) if (x > lo && x < hi) bad.push(`${name} comes on the spot of the rings at x ${x} (${g.up}): two warnings on one spot, on clocks of their own`);

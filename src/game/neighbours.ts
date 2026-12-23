@@ -84,7 +84,7 @@ export const NO_JUMP = Math.ceil(DOUBLE_RISE + Math.max(FORGIVE.normal.mantle, F
 export const WAIT_MOST = 5;
 
 /** standing still this long he yawns (s), then the first of them, then each next to its right, then, late, the calf; how long one is; how far off (px) */
-export const YAWN = { still: 1.5, first: 0.9, next: 0.45, late: 0.9, lasts: 1.7, far: 560, again: 7 } as const;
+export const YAWN = { still: 1.5, first: 0.7, next: 0.45, late: 0.9, lasts: 1.7, far: 560, again: 7 } as const;
 /** the moments a line may wait on (direct/lay.ts Say.on): the row has yawned; she begins the great breath, and it has lifted him; he comes near the herd's bank and the water trembles; the herd sets off; he is over it; and they have all yawned at him */
 export const YAWNED = 'neighbours:yawned', BREATHES = 'neighbours:breathes', LIFTED = 'neighbours:lifted', HERD_NEAR = 'herd:near', HERD_RUNS = 'herd:runs', HERD_OVER = 'herd:over', HERD_YAWNED = 'herd:yawned';
 

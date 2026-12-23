@@ -9,7 +9,7 @@ import { DRY, FLOATS, MAST, mastTurn } from './tide.ts';
 import { TANK, type TankRow } from './tank.ts';
 import type { OpenWaterRow } from './openWater.ts';
 import { skyHour, skyHourKey, thin } from './skyHours.ts';
-import { clearFoot, drawBankToes, drawClearBody, drawClearFront, drawMud, drawSand, grayFoot, WATER_FRAMES, type Bed, type WaterView } from './openWaterArt.ts';
+import { clearFoot, drawBankToes, drawClearBody, drawClearFront, drawMud, drawSand, grayFoot, WATER_FRAMES, type Bed, type WaterView, UNDER_BANK } from './openWaterArt.ts';
 
 /** the floats' pictures: where on the sheet, how far down the picture its deck lies (a share of its height), how much wider than its floor it is drawn */
 export const FLOAT_URL = new URL('../assets/w6/tide-floats.webp', import.meta.url).href;
@@ -30,6 +30,7 @@ function floatsReady(): boolean {
 }
 
 export const TIDE_FRAMES = {
+  murkFoot: { w: 64, h: 34, what: 'the same gray thinning out again over the bed, from solid to nothing; repeats across' },
   murk: { w: 64, h: 110, what: 'the gray that is still there under clear water: its soft top, from nothing to solid; repeats across' },
   deepFade: { w: 64, h: 170, what: 'clear water\'s foot, coming in over its picture: its far roots go into the deep instead of ending on a line; repeats across' },
   nest: { w: 190, h: 190, what: 'a crow\'s nest seen from the side, for a floor 100 px across (its deck 112 px down the picture): a tub of planks with two iron hoops, a rail behind him broken on one side, a rag of flag on its own stick' },
@@ -47,6 +48,12 @@ const PAINT: Record<TideFrame, (g: G, w: number, h: number) => void> = {
   murk(g, w, h) {
     const s = g.createLinearGradient(0, 0, 0, h), c = grayFoot().join(', ');
     for (let k = 0; k <= 8; k++) { const u = k / 8; s.addColorStop(u, `rgba(${c}, ${(0.97 * u * u * (3 - 2 * u)).toFixed(3)})`); }
+    g.fillStyle = s;
+    g.fillRect(0, 0, w, h);
+  },
+  murkFoot(g, w, h) {
+    const s = g.createLinearGradient(0, 0, 0, h), c = grayFoot().join(', ');
+    for (let k = 0; k <= 8; k++) { const u = 1 - k / 8; s.addColorStop(k / 8, `rgba(${c}, ${(0.97 * u * u * (3 - 2 * u)).toFixed(3)})`); }
     g.fillStyle = s;
     g.fillRect(0, 0, w, h);
   },
@@ -181,13 +188,35 @@ export function drawWetFloor(ctx: G, r: { x0: number; x1: number; bed: number },
     ctx.drawImage(c, k * 430 - w / 2 + ((k * 61) % 90), b.y - 5, w, f.h);
   }
 }
-/** over everything in it: the gray that has not cleared yet, from `y` down */
-export function drawMurk(ctx: G, r: { x0: number; x1: number }, y: number, bed: number, time: number, v: WaterView): void {
-  const c = pic('murk'), f = TIDE_FRAMES.murk, x0 = Math.max(v.x0, r.x0), x1 = Math.min(v.x1, r.x1), top = y - 70 + Math.sin(time * 0.9) * 3;
+/** how far over the bed the murk before him has thinned out: the ground's own top is seen there, against the murk behind it */
+const MURK_FOOT = 34, MURK_UP = 70, /** the two lie this far over each other at a bank, or a light hair shows between them */ LAP = 1;
+/** from this height down (y) nothing is seen through murk that lies from `y` down */
+export const murkShut = (y: number): number => y - MURK_UP + TIDE_FRAMES.murk.h;
+/** murk over x0..x1, down to `foot` */
+function murkOn(ctx: G, x0: number, x1: number, top: number, foot: number, v: WaterView): void {
+  const c = pic('murk'), f = TIDE_FRAMES.murk, h = Math.min(f.h, foot - top), y0 = Math.max(v.y0, top + f.h - 0.5), y1 = Math.min(v.y1, foot);
+  x0 = Math.max(v.x0, x0); x1 = Math.min(v.x1, x1);
   if (!c || x1 <= x0 || top > v.y1) return;
-  if (top + f.h > v.y0) ctx.drawImage(c, 0, 0, c.width, c.height, x0, top, x1 - x0, f.h);
-  const y0 = Math.max(v.y0, top + f.h - 0.5), y1 = Math.min(v.y1, bed + 24);
+  if (h > 0 && top + h > v.y0) ctx.drawImage(c, 0, 0, c.width, (c.height * h) / f.h, x0, top, x1 - x0, h);
   if (y1 <= y0) return;
+  ctx.fillStyle = `rgba(${grayFoot().join(', ')}, 0.97)`;
+  ctx.fillRect(x0, y0, x1 - x0, y1 - y0);
+}
+/** the gray that has not cleared yet, from `y` down, over all that lies in it. Where it has shut over the bed it thins out just over the ground, so the ground's own top stands before it (murkBehind) */
+export function drawMurk(ctx: G, r: { x0: number; x1: number }, y: number, bed: number, time: number, v: WaterView): void {
+  const top = y - MURK_UP + Math.sin(time * 0.9) * 3, foot = bed - MURK_FOOT, m = murkShut(y) + 3 <= foot ? pic('murkFoot') : null;
+  murkOn(ctx, r.x0, r.x1, top, m ? foot : bed + 24, v);
+  const x0 = Math.max(v.x0, r.x0), x1 = Math.min(v.x1, r.x1);
+  if (m && x1 > x0 && foot < v.y1 && bed > v.y0) ctx.drawImage(m, 0, 0, m.width, m.height, x0, foot - 0.5, x1 - x0, MURK_FOOT);
+}
+/** the same behind the ground: at each end on in under the bank's painted face, which leans back from the water's end (it ended there on an upright line, clear water beside it), and along the
+ *  bed behind the ground's top */
+export function murkBehind(ctx: G, r: { x0: number; x1: number }, y: number, bed: number, time: number, v: WaterView): void {
+  const top = y - MURK_UP + Math.sin(time * 0.9) * 3, foot = bed + 24;
+  murkOn(ctx, r.x0 - UNDER_BANK, r.x0 + LAP, top, foot, v);
+  murkOn(ctx, r.x1 - LAP, r.x1 + UNDER_BANK, top, foot, v);
+  const x0 = Math.max(v.x0, r.x0), x1 = Math.min(v.x1, r.x1), y0 = Math.max(v.y0, bed - MURK_FOOT - 2), y1 = Math.min(v.y1, foot);
+  if (murkShut(y) + 3 > bed - MURK_FOOT || x1 <= x0 || y1 <= y0) return;
   ctx.fillStyle = `rgba(${grayFoot().join(', ')}, 0.97)`;
   ctx.fillRect(x0, y0, x1 - x0, y1 - y0);
 }
