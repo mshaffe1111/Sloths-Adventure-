@@ -13,7 +13,8 @@ sideways), then 12 without pictures (kid and child, Normal and Easy, three seeds
      crate at 121 to 123 s, Dot came to the ribbon, and he left with nothing said).
    - After that the bell stays on the screen, small, in mid-air or on the moss of a bough, under him: kid Normal upright 104 to 186 s, kid Easy
      sideways 100 to 170 s. It led him up for eight storeys; now it points down. A child: "I missed it. Do I go back?"
-2. **Nothing in it can go wrong.** 16 plays: no heart, no life, no fall, on Normal too. The one trolley (storey 1, x 1700 to 1900) was never met: all
+2. **Nothing in it can hurt him.** 16 plays: no heart and no life lost, on Normal too. A miss costs a short climb back (kid Normal upright missed the
+   leaves at 126 s and was back on them in 6 s). The one trolley (storey 1, x 1700 to 1900) was never met: all
    16 went over it on the high road. There is nobody to hide from, so no hiding place is ever tried. A child: "Pretty. When does it start?"
    Storeys 6 and 10 may answer this; the first five storeys (62 s, kid Normal) will still ask nothing.
 3. **Dot's cards are about something he is not doing, and two land on him.** Still 3.
@@ -37,8 +38,8 @@ sideways), then 12 without pictures (kid and child, Normal and Easy, three seeds
 
 ## Clear
 
-**Where to climb: yes, at every storey, both shapes.** A lamp burns at the foot of the ways up and petals or a flag show the next one; no play stopped
-to look. It reads as ONE tree: the trunk is behind every crossing, the boughs leave it, the sky goes from dusk to moon. I saw no bough floating, cut or
+**Where to climb: yes, at every storey, both shapes.** A lamp burns at the foot of the ways up and petals or a flag show the next one; no play stood
+over 5 s anywhere but at the leaves. It reads as ONE tree: the trunk is behind every crossing, the boughs leave it, the sky goes from dusk to moon. I saw no bough floating, cut or
 stretched. The dead boughs look dead. The top, with the moon behind the door, is the best picture in it.
 
 ## How far to trust it
