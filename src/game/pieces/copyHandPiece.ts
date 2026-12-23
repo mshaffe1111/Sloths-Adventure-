@@ -15,9 +15,17 @@ interface Dust { x: number; y: number; vx: number; vy: number; t: number; r: num
 /** a small random of its own: the same dust every time */
 const some = (n: number) => { const q = Math.sin(n * 91.7) * 43758.5; return q - Math.floor(q); };
 
+type Path = ReadonlyArray<readonly [number, number]>;
+/** a line through points, and one with a dark rim */
+const pens = (ctx: CanvasRenderingContext2D) => {
+  const line = (p: Path, w: number, c: string) => { ctx.strokeStyle = c; ctx.lineWidth = w; ctx.beginPath(); p.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.stroke(); };
+  return { line, both: (p: Path, w: number, c: string) => { line(p, w + 4, C.ink); line(p, w, c); } };
+};
+
 export class CopyHandPiece implements StagePiece {
   readonly kind = 'copyHand';
   readonly layers: readonly PieceLayer[] = ['world', 'front'];
+  get limp() { return this.it.rolled > 1e-9; }
   /** its breath is heard (the toy's switch) */
   static breathes = true;
   /** the sheet's open question, for the toy: a hop is remembered where he took off */
@@ -52,7 +60,7 @@ export class CopyHandPiece implements StagePiece {
     const q = it.todo[0];
     if (q && CopyHandPiece.breathes) sound.breathIn(VOICE, 1 - (q.at - it.t) / it.breath, q.at - it.t, 0);
     // (on his back he goes where he was sent, and his thumb does nothing)
-    if (it.rolled > 0) {
+    if (this.limp) {
       if (this.roll.up) { this.roll.up = false; host.toss?.(430, this.roll.vx); p.isDoubleJumping = true; p.somersaultAngle = 0; }
       p.vx = p.grounded && it.rolled < COPY.roll - 0.15 ? 0 : this.roll.vx;
       if (p.grounded && it.rolled < COPY.roll - 0.15) p.ducking = true;
@@ -88,7 +96,8 @@ export class CopyHandPiece implements StagePiece {
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     ctx.save();
     ctx.lineCap = ctx.lineJoin = 'round';
-    if (layer === 'world') this.drawHall(ctx, host); else { this.drawHand(ctx); this.drawFront(ctx, host); }
+    // (his arm is behind Pokey, and so is the hand while it lies: only what comes down on him is before him)
+    if (layer === 'world') { this.drawHall(ctx, host); this.drawArm(ctx, host); if (this.it.awake <= 0) this.drawHand(ctx); } else { if (this.it.awake > 0) this.drawHand(ctx); this.drawFront(ctx, host); }
     ctx.restore();
   }
   private drawHall(ctx: CanvasRenderingContext2D, host: PieceHost) {
@@ -98,8 +107,11 @@ export class CopyHandPiece implements StagePiece {
     // the giant, all of him that there is room for: shaken with the hall
     ctx.save();
     ctx.translate(mid + Math.sin(t * 90) * this.jolt * 0.5, F + Math.cos(t * 70) * this.jolt * 0.4);
+    // (as big as the view has room for: upright he goes up and up)
+    const { k: big, lift } = CopyHandPiece.size(host);
     const round = (x: number, y: number, ww: number, hh: number, r: number, f: string, o?: string) => { ctx.fillStyle = f; ctx.beginPath(); ctx.roundRect(x, y, ww, hh, r); ctx.fill(); if (o) { ctx.strokeStyle = o; ctx.lineWidth = 2; ctx.stroke(); } };
-    round(-200, -180, 400, 180, 50, C.far, C.ink);
+    round(-200 * big, -180 * big - lift, 400 * big, 180 * big + lift, 50, C.far, C.ink);
+    ctx.translate(0, -lift); ctx.scale(big, big);
     round(-158, -480, 316, 330, 46, C.body, C.ink);
     round(-136, -412, 272, 40, 16, C.brow);
     // (his eyes go with his hand, and wide the moment he has seen something)
@@ -133,23 +145,28 @@ export class CopyHandPiece implements StagePiece {
       ctx.globalAlpha = 0.35; ctx.fillStyle = C.eye; ctx.beginPath(); ctx.ellipse(px, q.y + 8, 9 + 36 * k, 3 + 8 * k, 0, 0, 7); ctx.fill(); ctx.globalAlpha = 1;
     }
   }
+  /** how much bigger than in a sideways view he is, and how much higher his head (px) */
+  private static size(host: PieceHost) { const k = Math.max(0, Math.min(1, (host.view.h - 560) / 400)); return { k: 1 + 0.4 * k, lift: 90 * k }; }
+  /** his arm, from the shoulder on the hand's side */
+  private drawArm(ctx: CanvasRenderingContext2D, host: PieceHost) {
+    const it = this.it, H = it.hand, R = this.row, F = R.floor, mid = (R.x0 + R.x1) / 2, a = H.x, b = H.y - H.up, l = a < mid ? -1 : 1, { k, lift } = CopyHandPiece.size(host), sh = [mid + l * 190, F - 158 * k - lift * 0.6 + (b - F) * 0.2] as const;
+    const { line, both } = pens(ctx);
+    if (it.awake <= 0) { both([[a + 34, b - 16], [a + 104, b - 40], sh], 34, C.arm); return; }
+    // (turning over and up: it comes up out of that)
+    const rise = it.awake * it.awake * (3 - 2 * it.awake), up = 92 * rise + 16 * (1 - rise), elbow = [a + l * 34, (b + F) / 2 - 146 + (F - b) * 0.1 - lift * 0.3] as const, w = H.act === 'climb' ? 70 : up;
+    both([[a, b - w], elbow, sh], 38, C.arm); line([elbow, sh], 34, C.arm2); line([[a, b - w], elbow], 34, C.arm);
+  }
   private drawHand(ctx: CanvasRenderingContext2D) {
-    const it = this.it, H = it.hand, R = this.row, F = R.floor, mid = (R.x0 + R.x1) / 2, a = H.x, b = H.y - H.up, f = H.f;
-    const line = (p: ReadonlyArray<readonly [number, number]>, w: number, c: string) => { ctx.strokeStyle = c; ctx.lineWidth = w; ctx.beginPath(); p.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.stroke(); };
-    const both = (p: ReadonlyArray<readonly [number, number]>, w: number, c: string) => { line(p, w + 4, C.ink); line(p, w, c); };
+    const it = this.it, H = it.hand, a = H.x, b = H.y - H.up, f = H.f, R = this.row, { line, both } = pens(ctx);
     const round = (x: number, y: number, w: number, h: number, r: number) => { ctx.fillStyle = C.hand; ctx.strokeStyle = C.ink; ctx.lineWidth = 2; ctx.beginPath(); ctx.roundRect(x, y, w, h, r); ctx.fill(); ctx.stroke(); };
-    const l = a < mid ? -1 : 1, sh = [mid + l * 190, F - 158 + (b - F) * 0.2] as const;
     if (it.awake <= 0) {
       // palm up on the floor, as it lay in 7-6: four fingers loosely open
-      both([[a + 34, b - 16], [a + 104, b - 40], sh], 34, C.arm);
       round(a - 40, b - 26, 80, 24, 11);
       for (let k = 0; k < 4; k++) both([[a - 34 + k * 5, b - 14], [a - 66 + k * 4, b - 20 - k * 4], [a - 78 + k * 7, b - 36 - k * 5]], 10, C.hand);
       both([[a + 14, b - 22], [a - 6, b - 40]], 12, C.hand);
       return;
     }
-    // (turning over and up: it comes up out of that)
-    const rise = it.awake * it.awake * (3 - 2 * it.awake), up = 92 * rise + 16 * (1 - rise);
-    both([[a, b - up], [a + l * 34, (b + F) / 2 - 146 + (F - b) * 0.1], sh], 38, C.arm); line([[a + l * 34, (b + F) / 2 - 146 + (F - b) * 0.1], sh], 34, C.arm2); line([[a, b - up], [a + l * 34, (b + F) / 2 - 146 + (F - b) * 0.1]], 34, C.arm);
+    const rise = it.awake * it.awake * (3 - 2 * it.awake);
     if (H.act === 'punch' && H.k > 0) {
       const back = (1 - H.k) * 62, p = a - f * back, y = b - 44 - (1 - H.k) * 34;
       round(p - 38, y - 35, 76, 68, 20);

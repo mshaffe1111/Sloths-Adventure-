@@ -76,7 +76,8 @@ export class CopyHand {
     this.t += dt;
     this.finger += dt;
     this.safe = Math.max(0, this.safe - dt);
-    const rolling = this.rolled > 0;
+    // (a hair left over of his roll is no roll: what he does on the frame he is up is his own doing)
+    const rolling = this.rolled > 1e-9;
     this.rolled = Math.max(0, this.rolled - dt);
     this.log.push({ t: this.t, x: him.x, y: him.y, f: him.facing, air: !him.grounded && !him.climbing, climb: him.climbing });
     while (this.log.length > 2 && this.log[1].t < this.t - this.breath - 0.2) this.log.shift();
@@ -107,7 +108,7 @@ export class CopyHand {
       Object.assign(H, { x, y: q.y, up: 0, f: q.f, act: q.k, k: 1 });
       this.landedAt = this.t;
       this.count.copied++;
-      const hit = !rolling && this.rolled <= 0 && this.safe <= 0 && !him.climbing && Math.abs(him.x - q.x) < COPY.hits && Math.abs(him.y - q.y) < COPY.tall;
+      const hit = !rolling && this.rolled <= 1e-9 && this.safe <= 0 && !him.climbing && Math.abs(him.x - q.x) < COPY.hits && Math.abs(him.y - q.y) < COPY.tall;
       if (hit) { this.rolled = COPY.roll; this.safe = COPY.roll + COPY.safe; this.count.oofs++; }
       out.push({ what: 'landed', k: q.k, x, y: q.y, f: q.f, hit, more: this.todo.length > 0 });
     }
@@ -134,10 +135,13 @@ export class CopyHand {
     H.f = m.f;
     if (m.climb && R.vine) {
       // hand over hand beside him
+      if (H.act !== 'climb') { H.y -= H.up; H.up = 0; }
       H.act = 'climb';
       H.x = by(H.x, R.vine.x - COPY.beside, COPY.pace * dt);
       const was = H.y;
-      H.y = by(H.y, m.y, COPY.pace * dt); H.up = by(H.up, 0, COPY.lift * dt);
+      H.y = by(H.y, m.y, COPY.pace * dt);
+      // (he stands under it: it keeps over his head)
+      H.up = by(H.up, Math.abs(H.x - him.x) < COPY.beside - 6 ? Math.max(0, H.y - (him.y - COPY.over)) : 0, COPY.lift * dt);
       H.walk += Math.abs(H.y - was) * 0.06;
       return;
     }
@@ -148,10 +152,10 @@ export class CopyHand {
     if (Math.abs(to - him.x) < COPY.beside) { to = him.x + side * COPY.beside; if (to < lo || to > hi) to = him.x - side * COPY.beside; }
     to = Math.max(lo, Math.min(hi, to));
     const over = (to - him.x) * (H.x - him.x) < 0 || Math.abs(H.x - him.x) < COPY.beside - 6;
-    H.up = by(H.up, Math.max(over ? COPY.over : 0, high), COPY.lift * dt);
+    H.up = by(H.up, Math.max(over ? H.y - him.y + COPY.over : 0, high), COPY.lift * dt);
     // (it does not go through him: up first)
     const next = by(H.x, to, COPY.pace * dt);
-    if (!over || H.up > COPY.over * 0.8 || Math.abs(next - him.x) >= COPY.beside - 1 || Math.abs(next - him.x) > Math.abs(H.x - him.x)) { H.walk += Math.abs(next - H.x) * 0.045; H.x = next; }
+    if (!over || H.y - H.up < him.y - COPY.over * 0.8 || Math.abs(next - him.x) >= COPY.beside - 1 || Math.abs(next - him.x) > Math.abs(H.x - him.x)) { H.walk += Math.abs(next - H.x) * 0.045; H.x = next; }
     H.y = by(H.y, this.ground(H.x), 600 * dt);
   }
   /** how much of its breath is left on the next thing it does (0..1), or null */

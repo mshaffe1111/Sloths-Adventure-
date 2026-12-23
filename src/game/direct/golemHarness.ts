@@ -6,8 +6,8 @@
 import type { DirectLayout, Floor, Setting } from './lay.ts';
 
 export const GOLEM_TOY = '7-87';
-const F = 1000;
-export const GOLEM_ROW = { x0: 370, x1: 810, floor: F, width: 1180, height: 1050, spawn: 520, slab: { x: 470, w: 148, h: 34 }, vine: { x: 782, high: 200 }, lies: 690 } as const;
+const F = 1250;
+export const GOLEM_ROW = { x0: 370, x1: 810, floor: F, width: 1180, height: 1300, spawn: 520, slab: { x: 470, w: 148, h: 34 }, vine: { x: 776, high: 200 }, lies: 690 } as const;
 export function golemToyLayout(_s: Setting): DirectLayout {
   const R = GOLEM_ROW, S = R.slab, block = (x0: number, x1: number, y: number, thin?: number): Floor => ({ x0, x1, y, style: 'moss_stone', ...(thin ? { thin } : {}) });
   return {
@@ -15,7 +15,7 @@ export function golemToyLayout(_s: Setting): DirectLayout {
     beats: [{
       name: 'he does what I did', x0: 0, x1: R.width,
       floors: [
-        block(0, R.width, F), block(0, R.x0, 200, F - 200), block(R.x1, R.x1 + 200, 200, F - 200),
+        block(0, R.width, F), block(0, R.x0, 100, F - 100), block(R.x1, R.x1 + 200, 100, F - 100),
         // (a slab 34 high that he walks up on: three low steps)
         ...[0, 1, 2].map((k) => block(S.x - S.w / 2 + k * 12, S.x + S.w / 2 - k * 12, F - (S.h / 3) * (k + 1), S.h / 3)),
       ],

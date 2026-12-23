@@ -227,6 +227,8 @@ export interface StagePiece {
   readonly layers: readonly PieceLayer[];
   /** one fixed step (dt s) */
   step(dt: number, host: PieceHost): void;
+  /** it has him on his back: his thumb does nothing for this step, and what he holds is his again after (pieces/copyHandPiece.ts) */
+  readonly limp?: boolean;
   /** draw on one of its layers (ctx is in world px for 'back', 'world' and 'front', screen px for 'screen') */
   draw?(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost): void;
   /** he has respawned at a flag: put back what his run changed (a required piece is whole again, STAGE-RULES) */
