@@ -87,7 +87,7 @@ export function build64(s: Setting): DirectLayout {
     water.push({ kind: 'gray', x0: from, x1, y: y(top), bed: y(Math.max(0, top - 150)), ...(roots.length ? { roots } : {}) });
     from = x1;
   });
-  const hold = easy ? 1.7 : undefined, plank = (x0: number, x1: number, up: number): Floor => ({ x0: easy ? x0 - 10 : x0, x1: easy ? x1 + 10 : x1, y: y(up), thin: 22, crumble: true, ...(hold ? { crumbleAfter: hold } : {}) });
+  const hold = easy ? 1.7 : undefined, plank = (x0: number, x1: number, up: number): Floor => ({ x0: easy ? x0 - 10 : x0, x1: easy ? x1 + 10 : x1, y: y(up), thin: 22, crumble: true, planks: true, ...(hold ? { crumbleAfter: hold } : {}) });
   // (the one step out of the water between keel and stern, a gap from either: out, round, and leap. Easy: it reaches nearer the keel)
   const step = over(KEEL_64.x1 + (easy ? 100 : 140), KEEL_64.x1 + 230, 640, 772);
   // ── the way home, as petals lie along it: [x, up]

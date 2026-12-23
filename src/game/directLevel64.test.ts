@@ -154,6 +154,8 @@ test('the crux cannot be gone round (the lead, 12-23): the keel stands down to t
   // (two jumps rise 218 at the most: the plank after next is out of reach but the one straight over him, on his own side)
   assert.ok(KEEL_64.top - PLANKS_64[PLANKS_64.length - 2][2] > 218, 'the last plank can be skipped');
   assert.equal(all('normal', 'floors').filter((f) => f.crumble).length, 5);
+  // (old planks on two ropes, never a stump in the air: the lead, 12-23)
+  for (const s of SETTINGS) for (const f of all(s, 'floors').filter((q) => q.crumble)) assert.equal(f.planks, true, `${s}: x ${f.x0} hangs on nothing`);
 });
 
 test('a piranha in the last two puddles and nowhere before; nobody speaks when he is hurt; a heart by every flag on Easy', () => {
