@@ -1,7 +1,9 @@
 # DIRECT-62: 6-2 "Flat Water", the report
 
-**State (12:22 PM ET, Wed 12-23):** laid, in the game, given to the lead to play. Code head e2c3a5d0939d440932887c33f8a7a9bc9873aa63 on World 6's base 5a02e1901.
-**Exact next step:** read the lock and the unit suite when they end (both started 12:18 PM on that head); then what the lead finds as he plays; then the list under "Owed".
+**State (12:40 PM ET, Wed 12-23):** the lead played it at f4491cb2c and accepted the level. His follow-ups are in at code head 3ea44cc520d480c14208cc1147f160c8d040356f
+(World 6's base 5a02e1901): the view sits higher over the gray (stills/view-before-after.jpg) and a moss arch marks the last hang (stills/arch-sideways.jpg).
+**Exact next step:** when ENG-W6A announces the next base (redrawn mud bank, tall stumps as trees), merge it, look at the lantern flowers' feet on the mud and at every stump, then run the
+whole bar once on that head.
 
 ## What it is
 `src/game/direct/level62.ts`, ten beats, 20,260 px, heights written as px over the water. Test: `src/game/directLevel62.test.ts`. Stills: `tools/engine/d62shoot.mjs` (stands him
@@ -28,22 +30,29 @@ bank until 6-7 ships.
 | the level's test | 6 of 6 | |
 | tsc | clean | |
 | drawcheck, 6-2 alone, both shapes | PASS | logs/drawcheck-e2c3a5d09.txt |
+| castBots 1-40, touch, Normal, on 3ea44cc52 | 120 of 120, 0 helped on, quickest 139 s | logs/bots-1-40-normal-3ea44cc52.txt |
 | lines | heard whole: just walking, the inch, he's counting and excuse me in 8 of 8 plays; the jackfruit's and black water in 6 of 8 | logs/lines-e2c3a5d09.txt |
-| lock | EARLIER HEAD: 52266913f against c820d7ff4, 3,200 builds, only 6-2 moved. On this head: running | logs/lock-52266913f.txt |
+| lock | 3,200 builds against 5a02e1901: only 6-2 moved | logs/lock-e2c3a5d09.txt |
 | generality, registry, what holds this up | EARLIER HEAD 52266913f: PASS, 0 RED of 128 things a setting | |
-| unit suite | running | |
+| unit suite | NOT DONE: stopped early when the level changed; 0 red in the part that ran. Owed on the final head | |
 
 ## Difficulty: not proven
 The bots miss no rings, so they lose next to nothing. With the ring habit taken away for one 3-second stretch in five (a GUESS), on 6c971a8d7: a first-timer lost 3, 4, 2, 2, 3, 0, 1, 5, 5, 2
 tries over ten seeds (target 4), the crux ten put-backs and beat 7 nine; two of the ten were helped on after three deaths in one place. Grown-up (one in ten) 3, 2, 0, 0, 1. Easy 0 or 1.
-The shared hand cannot read hanging yet. It decides.
+The shared hand 1.2 (200 goes a hop): every hop it can read has 0 misses, except the child on Normal, about 18 in 100 on beat 4's narrow dry stub. Six places a setting, all by a root or a
+rope, are NOT MEASURED: it cannot read hanging yet. It decides (logs/hand-1.2-*).
+
+## His score
+The petal combo pays 50 x the count with no top (src/game/engine.ts:4368), and petals 2.5 s apart keep it alive: 21 petals in beats 2 to 5 make one chain, 13,600 points in 16 s on a bot's
+run. The lead: change nothing.
 
 ## Rough, plainly
 - The mud is a cut-out brown shape: the V's drawing, with ENG-W6MUD.
+- The last high bank: about half an upright screen is earth, as before the view moved.
 - Who never stops walking may miss "Not afraid of black water" or the jackfruit's line (2 of 8 plays each).
 
 ## Owed
-Bots with the fake input; seedlist --check; frame time against 4-3 (bar 1.2x); generality, registry and held-up again on the final head; the hand on the claw; the lead's play.
+Bots with the fake input; seedlist --check; frame time against 4-3 (bar 1.2x); generality, registry and held-up again on the final head; the hand on the claw; the unit suite, lock, drawing and lines on the final head.
 
 ## Found, not mine (each reported)
 Mended: the V judged no claw root; he gave the fruit back too late; the jump finder took a tree, then a stump, on a root for a gap; Dot's "Jump, then flick up again" after a spear.

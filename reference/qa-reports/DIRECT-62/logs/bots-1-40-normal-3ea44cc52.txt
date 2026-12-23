@@ -1,0 +1,25 @@
+width 20260 marks {"beats":[0,2280,3608,5368,7054,8944,10788,13268,15984,18450],"roots":{"one":[540,1220],"two":[1280,1980],"stroll":[3674,4054],"half":[5730,6090],"bare":[6172,6422],"last":[6702,6972],"low":[7436,7996],"high":[7504,8614],"first":[9456,9846],"inch":[9936,10496],"over":[11138,11488],"round":[11578,12078],"under":[12158,12938],"cross":[14836,15596],"crux1":[16394,17014],"crux2":[17090,18050]},"fruit":[7395,12218,17052],"crux":16304}
+BY BEAT child normal 0 {"beat 3":1}
+child normal: 10/10 pass, tries lost 0,0,0,0,0,0,0,0,0,1 med 0, s 199,205,197,192,185,186,193,207,189,200, rescues 0000000000, back at {"5350":1}
+BY BEAT middle normal 0 {"beat 8":1,"beat 4":1,"beat 3":2}
+middle normal: 10/10 pass, tries lost 1,0,0,1,1,0,1,0,0,0 med 0, s 158,148,157,159,152,166,160,157,161,165, rescues 0000000000, back at {"5350":2,"7050":1,"14000":1}
+BY BEAT expert normal 0 {"beat 3":1,"beat 4":1}
+expert normal: 10/10 pass, tries lost 0,0,0,0,0,1,0,0,0,1 med 0, s 161,152,144,150,139,154,144,150,143,155, rescues 0000000000, back at {"5350":1,"6500":1}
+BY BEAT child normal 0 {}
+child normal: 10/10 pass, tries lost 0,0,0,0,0,0,0,0,0,0 med 0, s 214,207,194,191,192,188,193,208,197,205, rescues 0000000000, back at {}
+BY BEAT middle normal 0 {"beat 8":2}
+middle normal: 10/10 pass, tries lost 0,0,0,0,0,2,0,0,0,0 med 0, s 153,166,150,157,155,160,158,151,156,155, rescues 0000000000, back at {"13950":1,"14000":1}
+BY BEAT expert normal 0 {"beat 8":1}
+expert normal: 10/10 pass, tries lost 0,0,0,0,0,0,0,0,0,1 med 0, s 150,151,146,156,154,150,147,159,156,178, rescues 0000000000, back at {"15950":1}
+BY BEAT child normal 0 {"beat 8":1}
+child normal: 10/10 pass, tries lost 0,0,0,0,0,1,0,0,0,0 med 0, s 200,201,183,196,204,208,198,201,196,206, rescues 0000000000, back at {"15950":1}
+BY BEAT middle normal 0 {"beat 3":1}
+middle normal: 10/10 pass, tries lost 1,0,0,0,0,0,0,0,0,0 med 0, s 160,147,151,154,161,153,159,156,163,167, rescues 0000000000, back at {"5300":1}
+BY BEAT expert normal 0 {"beat 3":3,"beat 4":1,"beat 8":1}
+expert normal: 10/10 pass, tries lost 2,0,0,1,0,0,0,0,0,2 med 0, s 162,156,147,162,146,148,149,154,148,173, rescues 0000000000, back at {"5350":3,"7050":1,"15950":1}
+BY BEAT child normal 0 {"beat 8":1}
+child normal: 10/10 pass, tries lost 0,0,0,0,0,0,1,0,0,0 med 0, s 194,189,195,189,202,195,206,200,193,203, rescues 0000000000, back at {"15950":1}
+BY BEAT middle normal 0 {}
+middle normal: 10/10 pass, tries lost 0,0,0,0,0,0,0,0,0,0 med 0, s 160,158,160,159,162,168,150,160,151,159, rescues 0000000000, back at {}
+BY BEAT expert normal 0 {"beat 8":2,"beat 3":3}
+expert normal: 10/10 pass, tries lost 0,1,0,1,2,0,1,0,0,0 med 0, s 161,163,145,148,154,151,159,157,150,151, rescues 0000000000, back at {"4500":1,"5350":2,"14900":1,"15950":1}
