@@ -245,7 +245,7 @@ export class TheVPiece implements StagePiece {
     if (layer === 'world') {
       for (const b of this.bark) if (b.x1 > x0 && b.x0 < x1) drawBark(ctx, b.is, Math.max(b.x0, x0), Math.min(b.x1, x1), b.x0, b.x1, b.y);
       for (const q of this.now) {
-        for (const f of q.fruit) if (f.state !== 'eaten' && f.x > x0 && f.x < x1) drawFruit(ctx, f.x, f.y, q.row.fruit![q.fruit.indexOf(f)].up, q.w.y, f.state, t);
+        for (const f of q.fruit) if (f.x > x0 && f.x < x1) drawFruit(ctx, f.x, f.y, q.row.fruit![q.fruit.indexOf(f)].up, q.w.y, f.state, t, v.y - 8);
       }
       return;
     }

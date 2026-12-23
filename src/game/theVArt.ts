@@ -13,7 +13,7 @@ export const V_FRAMES = {
   burp: { w: 74, h: 66, n: 1, what: 'one great round bubble with a light on it, about to pop' },
   pop: { w: 96, h: 70, n: 1, what: 'the bubble gone: short strokes all round where it was' },
   fruit: { w: 46, h: 58, n: 1, what: 'a ripe jackfruit, lumpy, yellow and green, on a short stalk' },
-  stalk: { w: 40, h: 150, n: 1, what: 'the vine it hangs from, two leaves by its foot' },
+  stalk: { w: 40, h: 90, n: 1, what: 'the foot of the vine it hangs from, two leaves on it; the vine goes on up out of the picture' },
   wet: { w: 70, h: 38, n: 2, what: 'a clump of barnacles on wet, shining bark under his reach, a drip off it' },
   dry: { w: 40, h: 22, n: 2, what: 'a tuft of dry straw-coloured grass on bark over his reach' },
   mud: { w: 160, h: 132, n: 1, what: 'a bank of thick mud under the roots, standing a little out of the water, dull and wet on top, going down into the gray; repeats across' },
@@ -106,7 +106,7 @@ const PAINT: Record<VFrame, (g: G, w: number, h: number, i: number) => void> = {
   },
   stalk(g, w, h) {
     const m = w / 2;
-    for (const [c, lw] of [[INK, 6.5], ['#5f7a3c', 3]] as const) { g.strokeStyle = c; g.lineWidth = lw; g.beginPath(); g.moveTo(m, -4); g.quadraticCurveTo(m + 5, h * 0.5, m, h); g.stroke(); }
+    for (const [c, lw] of [[INK, 6.5], ['#5f7a3c', 3]] as const) { g.strokeStyle = c; g.lineWidth = lw; g.beginPath(); g.moveTo(m, -4); g.lineTo(m, h * 0.3); g.quadraticCurveTo(m + 5, h * 0.65, m, h); g.stroke(); }
     for (const d of [-1, 1]) { g.save(); g.translate(m, h - 12); g.scale(d, 1); g.rotate(0.35); g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(9, -10, 19, -1); g.quadraticCurveTo(9, 7, 0, 0); g.fillStyle = '#4f7d3f'; g.fill(); g.strokeStyle = INK; g.lineWidth = 2; g.stroke(); g.restore(); }
   },
   wet(g, _w, _h, i) {
@@ -178,9 +178,9 @@ export function drawMudBank(ctx: G, x0: number, x1: number, water: number): void
 export function drawWake(ctx: G, x: number, y: number, v: number, dir: 1 | -1, there: number, t: number): void {
   const go = Math.min(1, Math.abs(v) / 120), f = V_FRAMES.wake, len = 0.6 + 0.4 * go;
   put(ctx, 'wake', x - dir * (f.w * len * 0.5 - 12), y + (f.h - WAKE_MID) * (0.6 + 0.4 * go), dir * len, 0.6 + 0.4 * go, there * Math.min(1, go * 2.5));
-  put(ctx, 'nose', x, y + 5, 0.8 + 0.25 * go, 0.72 + 0.1 * Math.sin(t * 3.1), there);
+  put(ctx, 'nose', x, y + 5, 1.12 - 0.1 * go, 0.92 - 0.12 * go + 0.12 * Math.sin(t * 3.1), there);
   // (standing, a bubble or two: somebody is breathing down there)
-  if (go < 0.3) for (let k = 0; k < 2; k++) { const u = (t * 0.7 + k * 0.5) % 1; put(ctx, 'bubble', x + (k ? 15 : -13), y + 2 - 9 * u, 0.5 + 0.5 * u, undefined, there * (u < 0.85 ? 1 : 0)); }
+  if (go < 0.3) for (let k = 0; k < 2; k++) { const u = (t * 0.7 + k * 0.5) % 1; put(ctx, 'bubble', x + (k ? 19 : -17), y + 4 - 12 * u, 0.6 + 0.5 * u, undefined, there * (u < 0.85 ? 1 : 0)); }
 }
 /** he eats: bubbles over the place, and now and then bones thrown out */
 export function drawMeal(ctx: G, x: number, y: number, s: number, t: number): void {
@@ -196,10 +196,14 @@ export function drawBurp(ctx: G, x: number, y: number, u: number): void {
   if (u < 0.6) { const s = 0.3 + 0.7 * Math.sin((u / 0.6) * (Math.PI / 2)); put(ctx, 'burp', x, y + 10 - 8 * u, s, s); }
   else put(ctx, 'pop', x, y + 2, 0.8 + 0.5 * (u - 0.6), undefined, 1 - (u - 0.6) / 0.4);
 }
-/** a fruit: hanging (swaying a little), falling, or just gone under */
-export function drawFruit(ctx: G, x: number, y: number, up: number, water: number, state: 'hang' | 'fall' | 'in' | 'eaten', t: number): void {
+/** a fruit: hanging (swaying a little), falling, or just gone under; `sky`: the top of the view, where its vine comes from */
+export function drawFruit(ctx: G, x: number, y: number, up: number, water: number, state: 'hang' | 'fall' | 'in' | 'eaten', t: number, sky: number): void {
   const f = V_FRAMES.fruit, hang = water - up, sway = Math.sin(t * 1.3 + x) * 2;
-  put(ctx, 'stalk', x, hang - f.h / 2 + 4);
+  const foot = hang - f.h / 2 + 4, top = foot - V_FRAMES.stalk.h, c = pic('stalk');
+  put(ctx, 'stalk', x, foot);
+  // (its plain top rows, pulled up to the top of the view)
+  if (c && top > sky) ctx.drawImage(c, 0, 0, c.width, 16, x - V_FRAMES.stalk.w / 2, sky, V_FRAMES.stalk.w, top - sky + 1);
+  if (state === 'eaten') return;
   if (state === 'in') { put(ctx, 'bubble', x, water + 2, 0.9); return; }
   put(ctx, 'fruit', x + (state === 'hang' ? sway : 0), y + f.h / 2);
 }
