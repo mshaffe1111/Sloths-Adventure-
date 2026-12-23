@@ -1,6 +1,6 @@
 # 7-1's nine beats, in gray (ENG-STEPFOOT, 12-23)
 
-**DO NOT MERGE THE BRANCH t-eng-stepfoot WHOLE.** Its tree is World 7's toy; the merges on it only make World 6's commits reachable, and a whole merge would drop 47 of World 6's files (DIRECT-58 found it). Take single commits by hash. For World 7, in this order, on t-eng-w7face's 7e569b327: `53b14502d`, `4a13f8db8`, `1c17d3c0c` (719fd1186 is in it already).
+**DO NOT MERGE THE BRANCH t-eng-stepfoot WHOLE.** Its tree is World 7's toy; the merges on it only make World 6's commits reachable, and a whole merge would drop 47 of World 6's files (DIRECT-58 found it). Take single commits by hash. For World 7, in this order, on t-eng-w7face's 7e569b327: `53b14502d`, `4a13f8db8`, `1c17d3c0c`, `de0bbb22e` (the doorstep is a toe), `b7e2e91b0` (a gate's own rest) (719fd1186 is in it already).
 
 ## Beats 1 to 7 (1c17d3c0c), added in the evening
 Pictures: `beat-1.jpg` (start, on the toe, the eye, the yawn, open, going in) and `beats-2-to-7.jpg`. On the toy page: *From the first door*; out of the seventh he goes straight on into the eighth. Dev build: `window.__play('7-88')`. Rows and every x: `src/game/direct/openDoorHarness.ts` (SEVEN).
@@ -20,7 +20,7 @@ All three hands, both settings, 40 plays each: 240 of 240 to the end, nobody hur
 
 **Found by flying it:** a stone over a gate that is wider than the gate lets him up behind its edge and through (gate 2 and both of beat 6). The lay refuses such a stone now. On Easy the engine's landing help also nudged him on to a shut gate's hidden top; it now asks for room there first, as the lip's hoist always did. That second one is a line in `engine.ts`, so it touches every level. After both: 0 of 27,120 tries pass a gate of the seven unasked. Beat 8's gate, as published this afternoon, was never open to it: 0 of 9,744.
 
-**Rough or missing:** the toe looks like a plate more than a toe; the far face of beat 5 is not there; only one line of words, and only on the toy page. No person has played it.
+**Rough or missing:** the far face of beat 5 is not there; only one line of words, and only on the toy page. No person has played it.
 
 ## Beats 8 and 9
 DIRECT-62's plan (`reference/design/v2/w7-1-plan.md`, t-direct-62), laid as a toy: beat 8, the gate nobody reaches, and beat 9, the hard room. No paint, no words but one line.
@@ -74,6 +74,7 @@ They KNOW the way. This says the beats are fair and cannot be cheated; it says n
 |---|---|
 | `cracks: [{ x0, x1, y, lands, ledge?, hold?, home? }]` | **A cracked tile** (`crackTile.ts`). Holds 1.1 s from his first foot, whether he stays or steps back, then falls whole and lies on `lands`, 20 px thick. On a face it is a foot that never leaves. `ledge: 'left'` or `'right'`: a ledge in a wall, that side its wall. `home`: where he makes it whole again (a flag); a put-back does too. It never grows back by itself and never hurts him: under it, he is lifted on to it. At least 60 px wide, 88 px over what it lands on, nothing in between |
 | `faces: [{ ..., answer: { x, floor, gate: 200 }, rise: 174 }]` | **A gate that answers late.** Opens 2.0 s after its face hears (Easy 2.5), in 0.4 s; he fits under it till 5.8 s (Easy 7.2): it sags, its eyes drooping, and drops. It never comes down on him. A weight holds it open for good. Come up to it shut, it opens its eyes, looks at the stone he should ask, and shuts them |
+| the same row's `answer: { ..., rest: { normal, easy } }` | **This gate's own time open** before it sags (else 2.5 s, Easy 3.4). At least 0.3, Easy never the shorter. Its light and its sag follow it |
 | `whole: { x0, x1, y0, y1 }` | **A room seen whole** while he is in it, at most 630 by 690 px. Upright and sideways |
 | a floor row's `roof: true` | **Stone from below:** the only block that stops his head |
 
