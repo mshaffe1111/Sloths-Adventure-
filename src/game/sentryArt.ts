@@ -64,3 +64,43 @@ export function drawStripes(g: G, x0: number, x1: number, top: number, floor: nu
     g.globalAlpha = 1; g.fillRect(l, floor, r - l, 8);
   }
 }
+
+/** a ladder from its foot up past the floor's edge */
+export function drawLadderAt(g: G, x: number, top: number, foot: number) {
+  g.fillStyle = '#5b5b52'; g.fillRect(x - 16, top - 22, 5, foot - top + 22); g.fillRect(x + 11, top - 22, 5, foot - top + 22);
+  for (let q = foot - 14; q > top - 20; q -= 18) g.fillRect(x - 16, q, 32, 4);
+}
+/** one piece of the picture, its middle at (x, y) */
+export function drawPiece(g: G, x: number, y: number, turn: number, k: number) {
+  g.save(); g.translate(x, y); g.rotate(turn); g.scale(k, k);
+  g.fillStyle = '#7d4a12'; g.fillRect(-11, -9, 22, 18); g.fillStyle = '#e08a24'; g.fillRect(-9, -7, 18, 14); g.fillStyle = '#f6c069'; g.fillRect(-9, -7, 18, 4);
+  g.restore();
+}
+/** THE FRAME ON THE WALL, its middle at (x, y): `shows` of its four pieces, always in the same order: a tall body; a head, and an arm going up; somebody small below that arm;
+ *  the hand that holds a hat, and a ladder. `whole` (s): it has just been filled */
+export const FRAME = { w: 150, h: 108 } as const;
+export function drawFrame(g: G, x: number, y: number, shows: number, whole: number) {
+  const { w, h } = FRAME, l = x - w / 2, t = y - h / 2, m = 6, cw = w / 2 - m, ch = h / 2 - m;
+  if (whole >= 0 && whole < 2.4) { g.globalAlpha = 0.6 * Math.max(0, 1 - whole / 2.4); g.fillStyle = SUN; g.fillRect(l - 16, t - 16, w + 32, h + 32); g.globalAlpha = 1; }
+  g.fillStyle = '#8f867a'; g.fillRect(l - 5, t - 5, w + 10, h + 10);
+  const at = [[0, 1], [0, 0], [1, 1], [1, 0]] as const;
+  at.forEach(([cx, cy], i) => {
+    const px = l + m / 2 + cx * (cw + m), py = t + m / 2 + cy * (ch + m), on = i < shows;
+    g.fillStyle = on ? '#efe8d6' : '#c4bcae'; g.fillRect(px, py, cw, ch);
+    if (!on) return;
+    g.save(); g.beginPath(); g.rect(px, py, cw, ch); g.clip(); g.fillStyle = BODY; g.strokeStyle = BODY; g.lineWidth = 9; g.lineCap = 'butt';
+    if (i === 0) { g.fillRect(px + 22, py, 22, ch); g.beginPath(); g.moveTo(px + 40, py + 8); g.lineTo(px + cw + 4, py - 12); g.stroke(); }
+    if (i === 1) { g.fillRect(px + 22, py + ch - 11, 22, 11); g.fillStyle = HEAD; g.fillRect(px + 24, py + ch - 29, 18, 17); g.beginPath(); g.moveTo(px + 40, py + ch - 2); g.lineTo(px + cw + 4, py + ch - 22); g.stroke(); }
+    if (i === 2) { g.fillStyle = '#9b6236'; g.beginPath(); g.ellipse(px + 30, py + ch - 14, 12, 17, 0, 0, 7); g.fill(); g.fillStyle = '#b67b48'; g.beginPath(); g.arc(px + 30, py + ch - 31, 9.5, 0, 7); g.fill(); }
+    if (i === 3) { g.beginPath(); g.moveTo(px - 4, py + ch - 14); g.lineTo(px + 18, py + ch - 26); g.stroke(); g.fillRect(px + 8, py + ch - 34, 28, 5); g.fillRect(px + 13, py + ch - 46, 18, 13); g.fillStyle = '#5b5b52'; g.fillRect(px + 46, py, 3.5, ch - 6); g.fillRect(px + 60, py, 3.5, ch - 6); for (let q = 4; q < ch - 8; q += 7) g.fillRect(px + 46, py + q, 17, 2.4); }
+    g.restore();
+  });
+}
+/** one who comes and is not in the picture: his hat at its edge, a point on it the way he is */
+export function drawHatMark(g: G, x: number, y: number, dx: number, dy: number, chip: boolean, k: number) {
+  g.save(); g.translate(x, y); g.scale(k, k);
+  g.globalAlpha = 0.92; g.fillStyle = '#fffbe8'; g.beginPath(); g.arc(0, -8, 26, 0, 7); g.fill();
+  g.beginPath(); if (dx) { g.moveTo(dx * 36, -8); g.lineTo(dx * 22, -20); g.lineTo(dx * 22, 4); } else { g.moveTo(0, -8 + dy * 36); g.lineTo(-12, -8 + dy * 22); g.lineTo(12, -8 + dy * 22); } g.fill();
+  g.globalAlpha = 1; g.scale(0.7, 0.7); g.translate(0, 8); hat(g, 0, chip);
+  g.restore();
+}

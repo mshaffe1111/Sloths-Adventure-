@@ -90,7 +90,7 @@ import { paradeFaults, type HallRow, type ParadeRow } from '../parade.ts';
 import { friendPlatforms, friendsFaults, type FriendsLaid, type FriendsRow } from '../friends.ts';
 import { layPicture, type PictureLaid, type PictureRow } from '../pieces/picturePiece.ts';
 import { faceFaults, layFace, type FaceLaid, type FaceRow } from '../faceStone.ts';
-import { sentryFaults, type SentryLaid, type SentryRow } from '../sentryWalk.ts'; // (ENG-W7SENTRY)
+import { SENTRY, sentryFaults, type SentryLaid, type SentryRow } from '../sentryWalk.ts'; // (ENG-W7SENTRY)
 import type { Pool, Waterfall } from '../waterfalls.ts';
 import type { Capuchin } from '../capuchin.ts';
 import { mossFaults, mossPath, mossY, type MossRun } from '../mossSlide.ts';
@@ -1258,7 +1258,10 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     for (const h of b.sentries ?? []) { // (ENG-W7SENTRY)
       const bad = sentryFaults(h, L.beats.flatMap((q) => q.floors ?? []));
       if (bad.length) throw new Error(`direct level ${config.id}: beat '${b.name}': ${bad.join('; ')}`);
-      sentryHalls.push({ ...h, ids: h.faces.map((f) => { const pl = { id: pid++, x: f.x - 60, y: h.floors[f.on ?? 0], width: 120, height: 92, type: 'solid', art: 'kit', rises: true } as Platform; platforms.push(pl); return pl.id; }) });
+      // (its ladders are climbs like any, drawn by the piece; a face over a room is no thicker than a step, so its side is no wall to who jumps under it)
+      const ladder = (x: number, topY: number, bottomY: number) => { const v = { id: vines.length + 1, x, topY, bottomY, swaySpeed: 0, swayPhase: 0, vineType: 'tree_climb', rope: true } as Vine; vines.push(v); return v.id; };
+      for (const l of h.ladders ?? []) ladder(l.x, h.floors[l.on + 1], h.floors[l.on]);
+      sentryHalls.push({ ...h, ...(h.out ? { outVine: ladder(h.out.x, h.out.top, h.floors[h.floors.length - 1]) } : {}), ...(h.shuts ? { door: (() => { const pl = { id: pid++, x: h.x0 - 40, y: h.floors[0] - 2 * SENTRY.high, width: 40, height: SENTRY.high, type: 'solid', art: 'kit', rises: true } as Platform; platforms.push(pl); return pl.id; })() } : {}), ids: h.faces.map((f) => { const pl = { id: pid++, x: f.x - 60, y: h.floors[f.on ?? 0], width: 120, height: f.on ? SENTRY.slab - 2 : 92, type: 'solid', art: 'kit', rises: true } as Platform; platforms.push(pl); return pl.id; }) });
     }
     for (const q of b.pictures ?? []) pictures.push(layPicture(q, (p) => { const pl = { id: pid++, ...p } as Platform; platforms.push(pl); return pl; }));
     if (b.friends) {
