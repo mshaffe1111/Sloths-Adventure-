@@ -102,9 +102,12 @@ export function drawWorn(ctx: CanvasRenderingContext2D, x: number, floor: number
   ctx.fillStyle = '#d3d3d8'; ctx.beginPath(); ctx.moveTo(x - w / 2, floor); ctx.quadraticCurveTo(x, floor + 22, x + w / 2, floor); ctx.fill();
   ctx.fillStyle = '#b4b4bc'; ctx.beginPath(); ctx.moveTo(x - w / 2 + 8, floor); ctx.quadraticCurveTo(x, floor + 10, x + w / 2 - 8, floor); ctx.fill();
 }
-/** the slab that slides over a hole */
-export function drawLid(ctx: CanvasRenderingContext2D, x: number, y: number, w: number) {
-  ctx.fillStyle = EDGE; ctx.fillRect(x, y, w, 18); ctx.fillStyle = TOP; ctx.fillRect(x, y, w, 7);
+/** moss on a floor, x0 to x1: a soft dark strip with tufts standing up out of it */
+export function drawMoss(ctx: CanvasRenderingContext2D, x0: number, x1: number, floor: number) {
+  ctx.fillStyle = '#5f6b5c'; ctx.fillRect(x0, floor - 2, x1 - x0, 9);
+  ctx.beginPath();
+  for (let x = x0, k = 0; x < x1 - 4; x += 9, k++) { const h = 6 + ((k * 7) % 5); ctx.moveTo(x, floor); ctx.quadraticCurveTo(x + 2, floor - h, x + 4 + ((k * 3) % 4), floor - h); ctx.quadraticCurveTo(x + 7, floor - h * 0.5, x + 9, floor); }
+  ctx.fill();
 }
 export function drawGate(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, foot: number) {
   if (foot - y < 2) return;

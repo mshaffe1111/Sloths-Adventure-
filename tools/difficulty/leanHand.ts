@@ -8,20 +8,20 @@ import '../../src/game/headlessDom.ts';
 import { pathToFileURL } from 'node:url';
 import { DT, type Pad, type RealPlay } from '../../src/game/realPlay.ts';
 import { chairToy } from '../../src/game/direct/chairsToy.ts';
-import { CATCH_ROW as C, CATCH_TOY, catchToyLayout, LEAN_ROW as T, LEAN_TOY, leanToyLayout } from '../../src/game/direct/leanHarness.ts';
+import { CATCH_ROOMS, CATCH_TOY, catchToyLayout, roomX, LEAN_ROW as T, LEAN_TOY, leanToyLayout } from '../../src/game/direct/leanHarness.ts';
 import { sayLean, type LeanSay } from '../../src/game/leanWatch.ts';
 import type { RollerPiece } from '../../src/game/pieces/rollerPiece.ts';
 import { HANDS, HABITS, type Who } from './hand.ts';
 
 type Setting = 'normal' | 'easy';
 export interface LeanPlay { done: boolean; seconds: number; say: LeanSay; /** frames his body was inside a stone he should bump into */ inStone: number; /** the catch: how long he stood waiting in its way each time (s) */ waits: number[] }
-export function leanSim(setting: Setting, caught = false): { sim: RealPlay; piece: RollerPiece } {
-  const sim = caught ? chairToy(CATCH_TOY, catchToyLayout, setting) : chairToy(LEAN_TOY, leanToyLayout, setting);
+export function leanSim(setting: Setting, caught = false, from = 0): { sim: RealPlay; piece: RollerPiece } {
+  const sim = caught ? chairToy(CATCH_TOY, (s) => catchToyLayout(s, from), setting) : chairToy(LEAN_TOY, leanToyLayout, setting);
   return { sim, piece: (sim.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'roller') as unknown as RollerPiece };
 }
 /** the thumb of one player on one toy */
-function hand(setting: Setting, who: Who, seed: number, caught: boolean, eye?: (sim: RealPlay, w: RollerPiece) => void) {
-  const { sim, piece } = leanSim(setting, caught), H = HANDS[who], [little, big] = piece.stones, t0 = sim.t, cap = 240;
+function hand(setting: Setting, who: Who, seed: number, caught: boolean, eye?: (sim: RealPlay, w: RollerPiece) => void, from = 0) {
+  const { sim, piece } = leanSim(setting, caught, from), H = HANDS[who], [little, big] = piece.stones, t0 = sim.t, cap = 240;
   let r = seed * 7919 + 13, inStone = 0, slip = 0;
   const rnd = () => (r = (Math.imul(r, 1664525) + 1013904223) >>> 0) / 4294967296, out = () => sim.t - t0 > cap;
   const frame = (pad: Pad) => {
@@ -84,33 +84,54 @@ export function playLean(setting: Setting, who: Who, seed: number, wrong: boolea
   const done = lean(1, () => sim.p.x > T.exit - 40, 8);
   return end(done);
 }
-/** shove and catch. `late`: the first time, he does not go to catch it */
-export function playCatch(setting: Setting, who: Who, seed: number, late: boolean, eye?: (sim: RealPlay, w: RollerPiece) => void): LeanPlay {
-  const { sim, piece, little, big, out, see, until, lean, over, wait, end } = hand(setting, who, seed, true, eye);
-  const quiet = (q: typeof little) => q.r.phase === 'sleep' || q.r.phase === 'in';
+/** shove and catch, room by room. `late`: the first time in each room he does not go to catch it. `from`, `to`: these rooms only */
+export function playCatch(setting: Setting, who: Who, seed: number, late: boolean, eye?: (sim: RealPlay, w: RollerPiece) => void, from = 0, to = CATCH_ROOMS.length - 1): LeanPlay & { /** two at once: the big one lay in the hole this long before the little one got there (s) */ hole: number[] } {
+  const { sim, piece, H, rnd, out, see, until, lean, over, wait, end } = hand(setting, who, seed, true, (a, b) => { eye?.(a, b); look(); }, from);
+  const quiet = (q: typeof piece.stones[number]) => q.r.phase === 'sleep' || q.r.phase === 'in', hole: number[] = [];
+  let look = () => {};
   /** his shoulder to it till it has felt him, and off */
-  const shove = (q: typeof little, d: 1 | -1) => lean(d, () => q.r.phase === 'think' || q.r.phase === 'no', 4);
-  /** to a place on the floor, and stand */
-  const stand = (x: number) => { for (let n = 0; n < 4 && Math.abs(sim.p.x - x) > 9 && !out(); n++) { until(() => (sim.p.x < x ? { right: true } : { left: true }), () => Math.abs(sim.p.x - x) < 14, 6); wait(0.2); } };
-  shove(little, 1); until(() => ({}), () => little.r.phase === 'sleep' && little.r.y > T.floor - 60, 20); see();
-  for (let n = 0; n < 5 && big.r.phase !== 'in' && !out(); n++) {
-    if (sim.p.x < little.r.x + little.s.size) over(little, 1);
-    if (sim.p.x > big.r.x) over(big, -1);
-    shove(big, 1); until(() => ({}), () => quiet(big), 8);
-  }
-  for (const [k, worn] of C.worn.entries()) {
-    const there = () => quiet(little) && Math.abs(little.r.x + 26 - worn) <= 45;
-    for (let n = 0; n < 6 && !there() && !out(); n++) {
-      see();
-      if (sim.p.x > little.r.x) over(little, -1);
-      shove(little, 1);
-      if (!(late && k === 0 && n === 0)) { over(little, 1); stand(worn + 58); }
-      until(() => ({}), () => quiet(little), 16);
+  const shove = (q: typeof piece.stones[number], d: 1 | -1) => lean(d, () => q.r.phase === 'think' || q.r.phase === 'no', 4);
+  /** to a place, and stand */
+  const stand = (x: number) => { for (let n = 0; n < 4 && Math.abs(sim.p.x - x) > 9 && !out(); n++) { hopTo(x); wait(0.2); } };
+  /** run there, over whatever stands higher in his way */
+  const hopTo = (x: number) => {
+    const d = sim.p.x < x ? 1 : -1, k = (): Pad => (d > 0 ? { right: true } : { left: true });
+    let held = 0;
+    until(() => {
+      const p = sim.p, block = sim.platforms.some((q) => !q.broken && q.type === 'solid' && q.height >= 50 && p.y > q.y + 8 && p.y - 40 < q.y + q.height && (d > 0 ? q.x - p.x > 0 && q.x - p.x < 48 : p.x - q.x - q.width > 0 && p.x - q.x - q.width < 48));
+      const open = !sim.platforms.some((q) => !q.broken && q.type === 'solid' && q.x < p.x + d * 34 && q.x + q.width > p.x + d * 34 && q.y > p.y - 10 && q.y < p.y + 30);
+      if (p.grounded && (block || (open && Math.abs(x - p.x) > 60))) { held = 0.18; return { ...k(), press: true, jump: true }; }
+      held -= DT;
+      return { ...k(), ...(held > 0 ? { jump: true } : {}) };
+    }, () => (x - sim.p.x) * d < 14 && sim.p.grounded, 7);
+  };
+  for (const [i, room] of CATCH_ROOMS.entries()) {
+    if (i < from || i > to) continue;
+    const X = roomX(i), L = piece.stones.find((q) => q.row === i && q.s.id === 'little')!, B = piece.stones.find((q) => q.row === i && q.s.id === 'big'), home = () => quiet(L) && piece.ways[i].k + piece.ways[i].t > 0;
+    const two = room.of === 'big';
+    let filled = -1, over_ = false;
+    look = () => { if (!two || !B || over_) return; if (filled < 0 && B.r.phase === 'in') filled = sim.t; if (filled > 0 && L.r.phase === 'roll' && L.r.x + 26 >= X + room.hole![0]) { hole.push(sim.t - filled); over_ = true; } };
+    see();
+    if (room.rest !== undefined && B) for (let n = 0; n < 4 && Math.abs(B.r.x - X - 320) > 4 && !out(); n++) { hopTo(X + 595); see(); shove(B, -1); until(() => ({}), () => quiet(B), 9); }
+    for (let n = 0; n < 6 && !home() && !out(); n++) {
+      const lazy = late && n === 0 && room.n !== '1';
+      hopTo(L.r.x - 34); see();
+      shove(L, 1);
+      if (!lazy) {
+        wait(rnd() * H.late);
+        if (two && B && B.r.phase === 'sleep') { hopTo(B.r.x - 72); wait(rnd() * H.late); shove(B, 1); wait(rnd() * H.late); }
+        // (his place: behind the hollow, a little nearer than the middle of it)
+        if (room.stand !== undefined) { if (!two) over(L, 1); stand(X + room.stand); }
+      }
+      until(() => ({}), () => quiet(L), 14);
+      if (n > 3) see();
     }
-    until(() => ({}), () => piece.ways[k].k >= 1, 6);
+    until(() => ({}), () => piece.ways[i].k >= 1, 6);
+    look = () => {};
+    if (i === to && to !== CATCH_ROOMS.length - 1) return { ...end(piece.ways[i].k >= 1), hole };
+    hopTo(X + room.w + 80);
   }
-  if (sim.p.x < little.r.x) over(little, 1);
-  return end(lean(1, () => sim.p.x > T.exit - 40, 8));
+  return { ...end(lean(1, () => sim.p.x > roomX(CATCH_ROOMS.length - 1) + CATCH_ROOMS[CATCH_ROOMS.length - 1].w + 220, 8)), hole };
 }
 
 async function main() {
@@ -127,8 +148,15 @@ async function main() {
   for (const s of ['normal', 'easy'] as const) for (const who of ['sure', 'ordinary', 'child'] as const) {
     const plays = Array.from({ length: n }, (_, k) => playCatch(s, who, k + 1, k % 2 === 1)), ok = plays.filter((q) => q.done), waits = ok.flatMap((q) => q.waits).sort((x, y) => x - y);
     all += n; bad += n - ok.length;
-    console.log(`CATCH ${s.padEnd(6)} ${who.padEnd(8)} to the end ${ok.length} of ${n}; ${mean(ok.map((q) => q.seconds)).toFixed(0)} s; shoves ${mean(ok.map((q) => q.say.rows)).toFixed(1)}; stood waiting for it ${mean(waits).toFixed(1)} s a catch (${waits[0]?.toFixed(1)} to ${waits.at(-1)?.toFixed(1)}); laughed at ${plays.filter((q) => q.say.laughs).length}; inside a stone ${plays.reduce((x, q) => x + q.inStone, 0)} frames`);
+    console.log(`CATCH ${s.padEnd(6)} ${who.padEnd(8)} to the end ${ok.length} of ${n}; ${mean(ok.map((q) => q.seconds)).toFixed(0)} s; shoves ${mean(ok.map((q) => q.say.rows)).toFixed(1)}; stood waiting for it ${mean(waits).toFixed(1)} s a catch (${waits[0]?.toFixed(1)} to ${waits.at(-1)?.toFixed(1)}); two at once, the hole filled ${mean(ok.flatMap((q) => q.hole)).toFixed(1)} s before the little one (least ${Math.min(...ok.flatMap((q) => q.hole)).toFixed(1)}); laughed at ${plays.filter((q) => q.say.laughs).length}; inside a stone ${plays.reduce((x, q) => x + q.inStone, 0)} frames`);
     for (const q of plays.filter((z) => !z.done).slice(0, 1)) console.log(`    NOT DONE:\n      ${q.say.lines.join('\n      ')}`);
+  }
+  // (each room by itself, tried properly the first time: what he has to spare, and how long he stands with nothing to do)
+  const say3 = (v: number[]) => (v.length ? `${mean(v).toFixed(1)} s (${Math.min(...v).toFixed(1)} to ${Math.max(...v).toFixed(1)})` : '-');
+  for (const s of ['normal', 'easy'] as const) for (const [i, room] of CATCH_ROOMS.entries()) for (const who of ['sure', 'child'] as const) {
+    const plays = Array.from({ length: n }, (_, k) => playCatch(s, who, k + 1, false, undefined, i, i)), clean = plays.filter((q) => q.done && !q.say.laughs);
+    all += n; bad += plays.filter((q) => !q.done).length;
+    console.log(`ROOM ${room.n.padEnd(2)} ${s.padEnd(6)} ${who.padEnd(5)} right first time ${clean.length} of ${n}; ${mean(clean.map((q) => q.seconds)).toFixed(0)} s; there before it, standing: ${say3(clean.flatMap((q) => q.waits.slice(0, 1)))}; the hole filled before it: ${say3(clean.flatMap((q) => q.hole.slice(0, 1)))}`);
   }
   console.log(`leanHand: ${all} plays, ${bad} not to the end`);
   if (bad) process.exitCode = 1;

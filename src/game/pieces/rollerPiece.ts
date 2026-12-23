@@ -7,14 +7,15 @@ import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece
 import type { Platform } from '../types.ts';
 import { sound } from '../audio.ts';
 import { breathNow } from '../faceStone.ts';
-import { CATCH, givesNow, LEAN, leanBreath, leanFace, newRollerRun, rollerLook, solidNow, stepRoller, wornAt, type Around, type Wall, type RollerEvent, type RollerLaid, type RollerRun, type RollerStone } from '../roller.ts';
-import { drawGate, drawHollow, drawLid, drawRoller, drawSlip, drawWorn } from '../rollerArt.ts';
+import { CATCH, givesNow, LEAN, leanBreath, leanFace, newRollerRun, rollerLook, solidNow, stepRoller, inHollow, onMoss, type Around, type RollerEvent, type RollerLaid, type RollerRun, type RollerStone } from '../roller.ts';
+import { drawGate, drawHollow, drawMoss, drawRoller, drawSlip, drawWorn } from '../rollerArt.ts';
 
 /** half his body, as the walls hold him (engine.ts) */
 const HALF = 19;
 interface Live { s: RollerStone; r: RollerRun; plat?: Platform; /** how far its face is off upright (radians) */ face: number; was: number; quarter: number; row: number; /** givesNow, last step */ gives: number; /** seconds he has stood still in its way */ wait: number }
 
-interface Way { row: number; /** which hollow */ at: number; wall?: Wall; wallId?: number; lid?: { x: number; to: number; w: number; y: number }; lidId?: number; t: number; k: number }
+/** as wide a piece of a room as an upright phone shows (px) */
+const VIEW = 640;
 
 export class RollerPiece implements StagePiece {
   readonly kind = 'roller';
@@ -23,18 +24,15 @@ export class RollerPiece implements StagePiece {
   readonly log: Array<{ t: number; id: string; what: Exclude<RollerEvent, null>; /** how long he had leaned (let, go) */ s?: number }> = [];
   /** seconds he has leaned through its breaths, and with it rolling */
   readonly lean = { still: 0, rolling: 0 };
-  /** the walls that go down and the lids that slide, and how far each has (0..1) */
-  readonly ways: Way[];
+  /** each room's wall: seconds its little one has lain well, and how far it has gone down (0..1) */
+  readonly ways: Array<{ t: number; k: number }>;
   /** shove and catch: how long he stood waiting in its way before each catch (s) */
   readonly waits: number[] = [];
   private readonly his = { x: 0, y: 0 };
   private readonly at = { x: 0, y: 0 };
   constructor(readonly rows: readonly RollerLaid[]) {
     this.stones = rows.flatMap((l, row) => l.stones.map((s) => ({ s, r: newRollerRun(s), face: 0, was: 0, quarter: 0, row, gives: 0, wait: 0 })));
-    this.ways = rows.flatMap((l, row): Way[] => [
-      ...(l.gate ? [{ row, at: 0, wall: l.gate, wallId: l.gateId, t: 0, k: 0 }] : []),
-      ...(l.catch?.hollows ?? []).map((h, at) => ({ row, at, wall: h.gate, wallId: l.opens?.[at].gate, lid: h.lid, lidId: l.opens?.[at].lid, t: 0, k: 0 })),
-    ]);
+    this.ways = rows.map(() => ({ t: 0, k: 0 }));
   }
   private find(host: PieceHost) {
     for (const q of this.stones) if (!q.plat || !host.platforms.includes(q.plat)) q.plat = host.platforms.find((p) => p.id === this.rows[q.row].ids[q.s.id]);
@@ -50,8 +48,8 @@ export class RollerPiece implements StagePiece {
   private around(host: PieceHost, me: Live): Around {
     const mine = new Set(this.stones.map((q) => q.plat)), plain = host.platforms.filter((p) => !p.broken && p.type === 'solid' && !mine.has(p));
     const box = (q: Live) => ({ x: q.r.x, y: q.r.y, width: q.s.size, height: q.s.size }), near = this.stones.filter((q) => q !== me && solidNow(q.r)), others = near.map(box);
-    // (one that lies in its hole is a floor to the rest; one asleep on the floor is a wall, never climbed on)
-    const floors = [...plain, ...near.filter((q) => q.r.phase === 'in').map(box)];
+    // (another's back is a floor, if it lies as deep as that: in a hole, or against a step)
+    const floors = [...plain, ...others], row = this.rows[me.row], ends = row.catch?.bounds, full = row.holes.filter((h) => near.some((q) => q.r.phase !== 'in' && q.r.x + q.s.size > h.x0 && q.r.x < h.x1 && q.r.y + q.s.size > h.top + 4));
     return {
       under: (x, y) => { let best = Infinity; for (const p of floors) if (x >= p.x - 3 && x <= p.x + p.width + 3 && p.y >= y - 1 && p.y < best) best = p.y; return best; },
       wall: (x, dir, top, foot, stones) => {
@@ -61,6 +59,9 @@ export class RollerPiece implements StagePiece {
           const side = dir > 0 ? p.x : p.x + p.width;
           if ((side - x) * dir >= -4 && (side - best) * dir < 0) best = side;
         }
+        // (the room's ends; and a hole somebody else is lying in just now: it waits on the brink, it never drops on him)
+        const more = [...(ends ? [dir > 0 ? ends[1] : ends[0]] : []), ...(stones ? full.filter((h) => foot <= h.top + 1).map((h) => (dir > 0 ? h.x0 + me.s.size / 2 - 2 : h.x1 - me.s.size / 2 + 2)) : [])];
+        for (const side of more) if ((side - x) * dir >= -4 && (side - best) * dir < 0) best = side;
         return best;
       },
     };
@@ -79,7 +80,7 @@ export class RollerPiece implements StagePiece {
       // (shove and catch: a whole breath every time, and the three looks in turn)
       const play = caught ? { easy: host.easy, off: this.off(host, q) } : null;
       const ev = stepRoller(this.rows[q.row], s, r, dt, push, leanBreath(host.easy, caught ? 0 : r.met), this.around(host, q), clear, p.x, caught ? leanFace(0, all.reduce((n, z) => n + z.r.met, 0)) : leanFace(r.met, all.filter((z) => z !== q && z.r.met).length), play);
-      if (caught && was === 'roll') { q.wait = play!.off < 400 && Math.abs(p.vx) < 30 ? q.wait + dt : 0; if (ev === 'caught') this.waits.push(q.wait); } else q.wait = 0;
+      if (caught && (was === 'roll' || was === 'think')) { q.wait = play!.off < Infinity && Math.abs(p.vx) < 30 ? q.wait + dt : 0; if (ev === 'caught') this.waits.push(q.wait); } else q.wait = 0;
       // (home, and he stands in its bed: it eases him out by the side he is nearer, it never waits on him)
       if (r.phase === 'home' && !clear && r.x === r.home.x) { const mid = r.x + s.size / 2, d = p.x < mid ? -1 : 1, to = mid + d * (s.size / 2 + HALF + 3); p.x += Math.sign(to - p.x) * Math.min(Math.abs(to - p.x), 260 * dt); }
       if (push && r.phase === 'think') this.lean.still += dt;
@@ -101,7 +102,7 @@ export class RollerPiece implements StagePiece {
       q.face += turned;
       if (r.phase !== 'roll' && r.phase !== 'home' && r.phase !== 'fall' && r.phase !== 'bed') { q.face = Math.atan2(Math.sin(q.face), Math.cos(q.face)); q.face *= Math.exp(-dt * 9); }
       const quarter = Math.floor(Math.abs(r.rolled) / s.size);
-      if (quarter !== q.quarter) { q.quarter = quarter; sound.playLand(s.little ? 0.12 : 0.3); }
+      if (quarter !== q.quarter) { q.quarter = quarter; sound.playLand((s.little ? 0.12 : 0.3) * (onMoss(this.rows[q.row], s, r) ? 0.4 : 1)); }
       if (r.phase === 'think') { const n = Math.max(1, Math.round(r.breath / 0.55)), k = (v: number) => Math.floor((v / r.breath) * n); if (k(r.t) > k(t) && r.t < r.breath) sound.playStep(); }
       if (r.phase === 'laugh' && Math.floor(r.t / 0.3) > Math.floor(t / 0.3)) sound.playBounce();
       if (!ev) continue;
@@ -111,19 +112,21 @@ export class RollerPiece implements StagePiece {
       else if (ev === 'land') sound.playLand(0.5);
       else if (ev === 'caught') sound.playLand(0.2);
     }
-    for (const o of this.ways) {
-      const l = this.rows[o.row], home = this.stones.find((q) => q.row === o.row && q.s.id === (l.catch ?? l.hollow)!.of)!;
+    this.rows.forEach((l, i) => {
+      const w = l.gate ?? l.catch?.gate, gate = w && host.platforms.find((p) => p.id === l.gateId), home = this.stones.find((q) => q.row === i && q.s.id === (l.catch ?? l.hollow)!.of)!, o = this.ways[i];
       // (a breath after the little one sleeps where it was wanted; once begun, it opens for good)
-      const there = l.catch ? home.r.phase === 'sleep' && wornAt(l, home.s, home.r) === o.at : home.r.phase === 'in';
+      const there = l.catch ? home.r.phase === 'sleep' && inHollow(l, home.s, home.r) : home.r.phase === 'in';
       if (!o.k) o.t = there ? o.t + dt : 0;
-      if (o.k >= 1 || !(o.k || o.t >= (l.catch ? breathNow(host.easy) : LEAN.opens))) continue;
-      const lid = o.lid && host.platforms.find((p) => p.id === o.lidId), wall = o.wall && host.platforms.find((p) => p.id === o.wallId);
-      // (never over his head while he is down in the hole)
-      if (o.lid && lid && p.y > o.lid.y + 4 && p.x + HALF > Math.min(o.lid.to, o.lid.x) && p.x - HALF < Math.max(o.lid.to, o.lid.x) + o.lid.w) continue;
+      if (!w || !gate || o.k >= 1 || !(o.k || o.t >= (l.catch ? breathNow(host.easy) : LEAN.opens))) return;
       if (!o.k) sound.playPuzzle('lift');
       o.k = Math.min(1, o.k + dt / CATCH.opens);
-      if (wall && o.wall) { wall.y = o.wall.floor - o.wall.h * (1 - o.k); wall.height = Math.max(1, o.wall.floor - wall.y); wall.broken = o.k >= 1; }
-      if (lid && o.lid) lid.x = o.lid.x + (o.lid.to - o.lid.x) * o.k;
+      gate.y = w.floor - w.h * (1 - o.k); gate.height = Math.max(1, w.floor - gate.y); gate.broken = o.k >= 1;
+    });
+    // (the whole room in the picture, or as much of a long one as goes in, ahead of him)
+    const room = this.rows.find((l) => l.catch && p.x > l.catch.bounds[0] - 30 && p.x < l.catch.bounds[1] + 10)?.catch;
+    if (room) {
+      const [a, z] = room.bounds, x0 = z - a <= VIEW ? a : Math.max(a, Math.min(z - VIEW, p.x - 150));
+      host.frame({ x0: Math.min(x0, p.x - 24), x1: Math.max(Math.min(z, x0 + VIEW), p.x + 24), y0: Math.min(p.y - 96, room.hollow.floor - 150), y1: Math.max(p.y, room.hollow.floor) + 50 });
     }
   }
 
@@ -133,17 +136,14 @@ export class RollerPiece implements StagePiece {
     this.his.x = p.x; this.his.y = p.y - 50;
     for (const l of this.rows) {
       if (l.hollow) { const of = l.stones.find((s) => s.id === l.hollow!.of)!; drawHollow(ctx, l.hollow.x, (of.bed ?? of).floor, of.size / 2); }
-      for (const h of l.catch?.hollows ?? []) drawWorn(ctx, h.x, h.floor, CATCH.worn);
+      if (l.catch) drawWorn(ctx, l.catch.hollow.x, l.catch.hollow.floor, CATCH.worn);
     }
-    for (const o of this.ways) {
-      if (o.wall) drawGate(ctx, o.wall.x, o.wall.floor - o.wall.h * (1 - o.k), o.wall.w, o.wall.floor);
-      if (o.lid && o.k > 0) drawLid(ctx, o.lid.x + (o.lid.to - o.lid.x) * o.k, o.lid.y, o.lid.w);
-    }
+    this.rows.forEach((l, i) => { const w = l.gate ?? l.catch?.gate; if (w) drawGate(ctx, w.x, w.floor - w.h * (1 - this.ways[i].k), w.w, w.floor); });
     for (const q of this.stones) {
       const { s, r } = q, look = rollerLook(r), turn = r.rolled / (s.little ? s.size / 2 : (s.size * 2) / Math.PI);
       const still = r.phase !== 'roll' && r.phase !== 'home' && r.phase !== 'fall' && r.phase !== 'bed';
       // (lying still, the square ones lie flat: their body looks the same at any quarter, so it eases to the nearest)
-      const flat = still && !s.little ? 0 : turn, sunk = r.phase === 'in' && s.id === this.rows[q.row].hollow?.of ? LEAN.hollow * Math.min(1, r.t / 0.18) : 0;
+      const flat = still && !s.little ? 0 : turn, sunk = r.phase === 'in' && s.id === this.rows[q.row].hollow?.of ? LEAN.hollow * Math.min(1, r.t / 0.18) : onMoss(this.rows[q.row], s, r) && r.phase !== 'home' && r.phase !== 'fall' ? CATCH.sinks : 0;
       if (r.phase === 'think' && r.slack === 0) {
         const n = Math.max(1, Math.round(r.breath / 0.55)), k = (r.t / r.breath) * n;
         drawSlip(ctx, p.x - r.dir * 22, r.y + s.size, -r.dir as 1 | -1, k % 1);
@@ -152,6 +152,8 @@ export class RollerPiece implements StagePiece {
       this.at.x = beside ? beside.r.x + beside.s.size / 2 : this.his.x; this.at.y = beside ? beside.r.y + beside.s.size / 2 : this.his.y;
       drawRoller(ctx, r.x + q.gives, r.y + sunk, s.size, !!s.little, look, flat, q.face, -r.dir as 1 | -1, this.at);
     }
+    // (the tufts stand in front of a stone's foot: it lies in them)
+    for (const l of this.rows) for (const m of l.catch?.moss ?? []) drawMoss(ctx, m[0], m[1], l.catch!.hollow.floor);
   }
 }
 

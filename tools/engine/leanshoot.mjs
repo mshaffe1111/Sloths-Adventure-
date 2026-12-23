@@ -72,24 +72,24 @@ const SCENES = {
     await right(0, 'roll', 1.75); await h.shot('b9-over-its-back', st);
     await right(0, 'in', 0.3); await kb.up('ArrowRight'); await h.step(900); await h.shot('b10-home', st);
   },
-  /** shove and catch (toy 7-86) */
+  /** shove and catch (toy 7-86): its rooms, one after another */
   async catch(h) {
-    const st = state(h), kb = h.page.keyboard, hold = async (k, ms) => { await kb.down(k); await h.step(ms); await kb.up(k); };
-    const shove = async (i) => { await kb.down('ArrowRight'); await till(h, i, 'think'); await kb.up('ArrowRight'); };
-    await h.stand(920, 940, 300); await shove(0); await h.step(400); await h.shot('c1-one-shove', st);
-    await till(h, 0, 'roll', 0.8); await h.shot('c2-rolls-by-itself', st);
-    await till(h, 0, 'bed', 0.2); await till(h, 0, 'sleep', 0.2);
-    await h.stand(1355, 1000, 300); await shove(1); await till(h, 1, 'roll', 0.7); await h.shot('c3-the-big-one-by-itself', st);
-    await till(h, 1, 'in', 0.4);
-    await h.stand(1225, 1000, 300); await shove(0); await kb.down('ArrowRight'); await kb.down('ArrowUp'); await h.step(230); await h.shot('c4-over-it', st);
-    await kb.up('ArrowUp'); await h.step(900); await h.shot('c5-ahead-of-it', st); await kb.up('ArrowRight');
-    await h.stand(1815, 1000, 100); await till(h, 0, 'roll', 2.2); await h.shot('c6-here-it-comes', st);
-    await till(h, 0, 'sleep', 0.3); await h.shot('c7-caught', st);
-    await h.step(2500); await h.shot('c8-the-wall-and-the-lid', st);
-    await h.step(900); await h.stand(1720, 1000, 200); await shove(0); await till(h, 0, 'roll', 1.2); await h.shot('c9-over-the-lid', st);
-    // back at the start of the room: too late
-    await h.read(() => { const f = window.__engine().pieces.find((q) => q.kind === 'roller'), r = f.stones[0].r; for (const w of f.ways) { w.k = 0; w.t = 0; const p = window.__engine().platforms.find((q) => q.id === w.wallId); if (p && w.wall) { p.broken = false; p.y = w.wall.floor - w.wall.h; p.height = w.wall.h; } const l = window.__engine().platforms.find((q) => q.id === w.lidId); if (l) l.x = w.lid.x; } Object.assign(r, { x: 1700, y: 948, phase: 'sleep', v: 0 }); });
-    await h.stand(1660, 1000, 300); await shove(0); await till(h, 0, 'laugh', 0.4); await h.shot('c10-too-late', st);
+    const st = state(h), kb = h.page.keyboard, X = await h.read(() => window.__engine().pieces.find((q) => q.kind === 'roller').rows.map((l) => l.catch.bounds[0]));
+    const shove = async (i, key = 'ArrowRight') => { await kb.down(key); await till(h, i, 'think'); await kb.up(key); };
+    // 1
+    await h.stand(X[0] + 70, 920, 600); await h.shot('r1-the-room', st);
+    await shove(0); await till(h, 0, 'fall', 0.12); await h.shot('r1-down-the-step', st); await till(h, 0, 'sleep', 0.4); await h.shot('r1-the-wall-stopped-it', st);
+    // 2
+    await h.stand(X[1] + 60, 1000, 1200); await shove(1); await h.stand(X[1] + 432, 1000, 300); await till(h, 1, 'roll', 0.9); await h.shot('r2-here-it-comes', st); await till(h, 1, 'sleep', 0.3); await h.shot('r2-caught', st);
+    // 5
+    await h.stand(X[2] + 590, 1000, 1200); await shove(3, 'ArrowLeft'); await till(h, 3, 'roll', 0.5); await h.shot('r5-the-big-one-back', st); await till(h, 3, 'sleep', 0.3);
+    await h.stand(X[2] + 60, 920, 300); await shove(2); await h.stand(X[2] + 350, 920, 300); await till(h, 2, 'sleep', 0.3); await h.shot('r5-on-its-back', st);
+    // 7
+    await h.stand(X[4] - 20, 1000, 1200); await h.shot('r7-the-room', st);
+    await shove(6); await h.stand(X[4] + 370, 1000, 500); await shove(7); await h.shot('r7-wakes-the-big-one', st);
+    await till(h, 7, 'roll', 0.25); await h.shot('r7-both-on-their-way', st);
+    await h.stand(X[4] + 676, 1000, 200); await till(h, 7, 'in', 0.6); await h.shot('r7-filled-in-time', st);
+    await till(h, 6, 'sleep', 0.3); await h.shot('r7-caught', st);
   },
 };
 

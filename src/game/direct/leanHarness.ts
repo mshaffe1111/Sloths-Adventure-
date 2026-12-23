@@ -9,6 +9,7 @@
  *   The rows are long (4 to 5 s) so that he rolls a stone about twice as long as he leans on it asleep: a breath a row is only worth a long row.
  *   and the first mistake: the little one leaned on first bumps into the big one, or falls in the gap. It wakes, laughs, and trundles back to its bed
  */
+import type { RollerRow } from '../roller.ts';
 import type { DirectLayout, Setting } from './lay.ts';
 
 export const LEAN_TOY = '7-85';
@@ -23,32 +24,49 @@ export const LEAN_ROW = {
 } as const;
 
 /**
- * SHOVE AND CATCH (SCOUT-W7's second way; the lead wants to feel both): `7-86`, `?fixture=catch`. The same stones in the same room. One shove, one breath, and the
- * little one rolls by itself; he hops over it, runs ahead and stands in its way. The big one first: one shove, into the gap, no catch. Then two worn places: in
- * the first, a hole and a shut wall behind it, he sleeps and both close and open; the second is the end.
+ * SHOVE AND CATCH, `7-86`, `?fixture=catch`: rooms of SCOUT-W7's plan (reference/qa-reports/PLAN-77, on t-w7-scout) side by side, each with a wall that goes down when
+ * its little one sleeps in the hollow. x from the room's left end, `up` over F:
+ *
+ *   1  he rolls             one shove, he goes by himself, down a step, and a wall stops him: nobody has to catch him
+ *   2  be there             the hollow does not hold him, and behind it is an open hole: the first catch
+ *   5  on his back          the hollow is on the brink: he shoves a big one back against the step and stands on it to catch
+ *   7a two at once, small   moss: the little one is already on his way to an open hole; the big one asleep before it has to be in it first. A wall stops him (or he does)
+ *   7  two at once          THE HEART: the same, and then run on and be there
  */
 export const CATCH_TOY = '7-86';
-export const CATCH_ROW = { spawn: 760, little: 960, worn: [1760, 2110], hole: { x0: 1860, x1: 1916, deep: 52 }, wall: { x: 1960, w: 26, h: 290 } } as const;
-export function catchToyLayout(s: Setting): DirectLayout {
-  const T = LEAN_ROW, C = CATCH_ROW, L = leanToyLayout(s), beat = L.beats[0], row = beat.rollers![0], [little, big] = row.stones;
-  const plain = beat.floors!.slice(0, 3);
-  return {
-    ...L, spawn: { x: C.spawn, floor: F - T.ledge },
-    beats: [{
-      ...beat, name: 'he shoves, and catches',
-      floors: [...plain, { x0: T.gap.x1, x1: C.hole.x0, y: F, style: 'moss_stone' }, { x0: C.hole.x0, x1: C.hole.x1, y: F + C.hole.deep, style: 'moss_stone' }, { x0: C.hole.x1, x1: T.width, y: F, style: 'moss_stone' }],
-      rollers: [{
-        way: 1, stones: [{ ...little, x: C.little }, big], holes: [...row.holes, { x0: C.hole.x0, x1: C.hole.x1, top: F, foot: F + C.hole.deep }],
-        catch: {
-          of: 'little',
-          hollows: [
-            { x: C.worn[0], floor: F, gate: { ...C.wall, floor: F }, lid: { x: C.hole.x1 + 2, to: C.hole.x0, w: C.hole.x1 - C.hole.x0, y: F } },
-            { x: C.worn[1], floor: F, gate: { x: T.gate.x, w: T.gate.w, h: T.gate.h, floor: F } },
-          ],
-        },
-      }],
-    }],
-  };
+interface Room { n: string; w: number; floors: ReadonlyArray<readonly [number, number, number]>; little: readonly [number, number]; big?: number; bigWay?: -1; hole?: readonly [number, number]; of?: string; hollow: readonly [number, number]; /** his place to catch it (none: a wall does) */ stand?: number; rest?: number; /** moss from the room's left end to here */ moss?: number; out: number }
+export const CATCH_ROOMS: readonly Room[] = [
+  { n: '1', w: 640, floors: [[0, 240, 80], [240, 560, 0], [560, 640, 80]], little: [120, 80], hollow: [520, 0], out: 80 },
+  { n: '2', w: 640, floors: [[0, 480, 0], [560, 640, 0]], little: [120, 0], hole: [480, 560], hollow: [360, 0], stand: 432, out: 0 },
+  { n: '5', w: 640, floors: [[0, 320, 80], [320, 640, 0]], little: [120, 80], big: 520, bigWay: -1, hollow: [280, 80], stand: 348, rest: 320, out: 0 },
+  { n: '7a', w: 640, floors: [[0, 480, 0], [564, 640, 0]], little: [40, 0], big: 440, hole: [480, 564], of: 'big', hollow: [600, 0], stand: 621, moss: 480, out: 0 },
+  // (the moss ends at the hole: the work is done, so he comes on quicker. 90 px more moss gave a child 0.4 s more at the hole, and a quick hand over 4 s of standing)
+  { n: '7', w: 724, floors: [[0, 480, 0], [564, 724, 0]], little: [40, 0], big: 440, hole: [480, 564], of: 'big', hollow: [604, 0], stand: 676, moss: 480, out: 0 },
+];
+/** the way into a room (px), and where each room's left end lies */
+const IN = 160;
+export const roomX = (i: number): number => CATCH_ROOMS.slice(0, i).reduce((x, r) => x + r.w + IN, IN);
+/** `from`: he starts at that room's door (its place in CATCH_ROOMS) */
+export function catchToyLayout(_s: Setting, from = 0): DirectLayout {
+  const little = 52, big = 80, last = CATCH_ROOMS.length - 1, end = roomX(last) + CATCH_ROOMS[last].w;
+  const inAt = (r: Room) => r.floors[0][2], floors: Array<{ x0: number; x1: number; y: number; style: 'moss_stone' }> = [], rollers: RollerRow[] = [];
+  const lay = (x0: number, x1: number, up: number) => floors.push({ x0, x1, y: F - up, style: 'moss_stone' });
+  for (const [i, r] of CATCH_ROOMS.entries()) {
+    const X = roomX(i);
+    // (in: level with the room before to its wall's far side, then with this one)
+    lay(X - IN + (i ? 60 : 0), X, inAt(r));
+    for (const [a, b, up] of r.floors) lay(X + a, X + b, up);
+    if (r.hole) lay(X + r.hole[0], X + r.hole[1], -big);
+    lay(X + r.w, X + r.w + 60, r.out);
+    rollers.push({
+      way: 1,
+      stones: [{ id: 'little', x: X + r.little[0] - little / 2, floor: F - r.little[1], size: little, little: true }, ...(r.big === undefined ? [] : [{ id: 'big', x: X + r.big - big / 2, floor: F, size: big, ...(r.bigWay ? { way: r.bigWay } : {}) }])],
+      holes: r.hole ? [{ x0: X + r.hole[0], x1: X + r.hole[1], top: F, foot: F + big, ...(r.of ? { of: r.of } : {}) }] : [],
+      catch: { of: 'little', hollow: { x: X + r.hollow[0], floor: F - r.hollow[1] }, gate: { x: X + r.w, w: 26, h: 290, floor: F - r.out }, bounds: [X, X + r.w], ...(r.rest === undefined ? {} : { rest: [{ of: 'big', x: X + r.rest }] }), ...(r.moss ? { moss: [[X, X + r.moss] as const] } : {}) },
+    });
+  }
+  lay(end + 60, end + 460, 0);
+  return { width: end + 460, height: 1400, spawn: { x: roomX(from) - 60, floor: F - inAt(CATCH_ROOMS[from]) }, exit: { x: end + 260, floor: F }, gray: true, beats: [{ name: 'he shoves, and catches', x0: 0, x1: end + 460, floors, rollers }] };
 }
 
 export function leanToyLayout(_s: Setting): DirectLayout {

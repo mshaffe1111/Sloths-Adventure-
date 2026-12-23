@@ -4,10 +4,30 @@ normal child    to the end 40 of 40; 27 s; rows 3.8; let go too soon 0.0; leanin
 easy   sure     to the end 40 of 40; 26 s; rows 3.5; let go too soon 0.0; leaning through breaths 7.3 s, rolling 10.9 s, 1 to 1.5; laughed at 20; inside a stone 0 frames
 easy   ordinary to the end 40 of 40; 27 s; rows 3.7; let go too soon 0.0; leaning through breaths 7.5 s, rolling 10.9 s, 1 to 1.4; laughed at 20; inside a stone 0 frames
 easy   child    to the end 40 of 40; 28 s; rows 3.8; let go too soon 0.0; leaning through breaths 7.7 s, rolling 10.9 s, 1 to 1.4; laughed at 20; inside a stone 0 frames
-CATCH normal sure     to the end 40 of 40; 35 s; shoves 4.5; stood waiting for it 2.3 s a catch (0.4 to 2.4); laughed at 20; inside a stone 0 frames
-CATCH normal ordinary to the end 40 of 40; 35 s; shoves 4.5; stood waiting for it 2.3 s a catch (2.1 to 2.4); laughed at 20; inside a stone 0 frames
-CATCH normal child    to the end 40 of 40; 36 s; shoves 4.5; stood waiting for it 2.3 s a catch (1.7 to 2.4); laughed at 20; inside a stone 0 frames
-CATCH easy   sure     to the end 40 of 40; 39 s; shoves 4.5; stood waiting for it 2.8 s a catch (2.7 to 2.9); laughed at 20; inside a stone 0 frames
-CATCH easy   ordinary to the end 40 of 40; 40 s; shoves 4.5; stood waiting for it 2.8 s a catch (2.7 to 2.9); laughed at 20; inside a stone 0 frames
-CATCH easy   child    to the end 40 of 40; 40 s; shoves 4.5; stood waiting for it 2.8 s a catch (2.7 to 2.9); laughed at 20; inside a stone 0 frames
-leanHand: 480 plays, 0 not to the end
+CATCH normal sure     to the end 40 of 40; 81 s; shoves 10.0; stood waiting for it 2.9 s a catch (1.8 to 3.8); two at once, the hole filled 1.3 s before the little one (least 1.0); laughed at 20; inside a stone 0 frames
+CATCH normal ordinary to the end 40 of 40; 82 s; shoves 10.0; stood waiting for it 2.6 s a catch (1.7 to 3.7); two at once, the hole filled 1.0 s before the little one (least 0.4); laughed at 20; inside a stone 0 frames
+CATCH normal child    to the end 40 of 40; 88 s; shoves 10.3; stood waiting for it 2.5 s a catch (1.3 to 4.4); two at once, the hole filled 2.4 s before the little one (least 0.4); laughed at 24; inside a stone 0 frames
+CATCH easy   sure     to the end 40 of 40; 92 s; shoves 10.0; stood waiting for it 4.0 s a catch (2.5 to 5.4); two at once, the hole filled 2.1 s before the little one (least 1.6); laughed at 20; inside a stone 0 frames
+CATCH easy   ordinary to the end 40 of 40; 93 s; shoves 10.0; stood waiting for it 3.8 s a catch (2.0 to 5.3); two at once, the hole filled 1.9 s before the little one (least 1.4); laughed at 20; inside a stone 0 frames
+CATCH easy   child    to the end 40 of 40; 95 s; shoves 10.0; stood waiting for it 3.5 s a catch (1.8 to 5.1); two at once, the hole filled 1.6 s before the little one (least 0.7); laughed at 20; inside a stone 0 frames
+ROOM 1  normal sure  right first time 40 of 40; 9 s; there before it, standing: -; the hole filled before it: -
+ROOM 1  normal child right first time 40 of 40; 10 s; there before it, standing: -; the hole filled before it: -
+ROOM 2  normal sure  right first time 40 of 40; 8 s; there before it, standing: 2.2 s (1.9 to 2.3); the hole filled before it: -
+ROOM 2  normal child right first time 40 of 40; 9 s; there before it, standing: 1.9 s (1.3 to 2.3); the hole filled before it: -
+ROOM 5  normal sure  right first time 40 of 40; 17 s; there before it, standing: 2.1 s (1.5 to 2.1); the hole filled before it: -
+ROOM 5  normal child right first time 40 of 40; 18 s; there before it, standing: 1.7 s (1.2 to 2.1); the hole filled before it: -
+ROOM 7a normal sure  right first time 40 of 40; 11 s; there before it, standing: 3.6 s (3.2 to 3.8); the hole filled before it: 1.3 s (0.9 to 1.5)
+ROOM 7a normal child right first time 39 of 40; 11 s; there before it, standing: 2.9 s (2.2 to 3.3); the hole filled before it: 0.8 s (0.4 to 1.2)
+ROOM 7  normal sure  right first time 40 of 40; 12 s; there before it, standing: 3.6 s (3.2 to 3.9); the hole filled before it: 1.3 s (0.9 to 1.5)
+ROOM 7  normal child right first time 39 of 40; 13 s; there before it, standing: 2.9 s (2.3 to 3.4); the hole filled before it: 0.8 s (0.4 to 1.2)
+ROOM 1  easy   sure  right first time 40 of 40; 11 s; there before it, standing: -; the hole filled before it: -
+ROOM 1  easy   child right first time 40 of 40; 11 s; there before it, standing: -; the hole filled before it: -
+ROOM 2  easy   sure  right first time 40 of 40; 10 s; there before it, standing: 3.0 s (2.7 to 3.1); the hole filled before it: -
+ROOM 2  easy   child right first time 40 of 40; 10 s; there before it, standing: 2.7 s (2.1 to 3.1); the hole filled before it: -
+ROOM 5  easy   sure  right first time 40 of 40; 18 s; there before it, standing: 2.7 s (2.2 to 2.8); the hole filled before it: -
+ROOM 5  easy   child right first time 40 of 40; 19 s; there before it, standing: 2.5 s (1.3 to 2.8); the hole filled before it: -
+ROOM 7a easy   sure  right first time 40 of 40; 13 s; there before it, standing: 5.0 s (4.6 to 5.2); the hole filled before it: 2.1 s (1.6 to 2.2)
+ROOM 7a easy   child right first time 40 of 40; 13 s; there before it, standing: 4.3 s (3.7 to 4.7); the hole filled before it: 1.5 s (0.9 to 2.0)
+ROOM 7  easy   sure  right first time 40 of 40; 14 s; there before it, standing: 5.2 s (4.8 to 5.4); the hole filled before it: 2.1 s (1.6 to 2.2)
+ROOM 7  easy   child right first time 40 of 40; 15 s; there before it, standing: 4.4 s (3.8 to 4.9); the hole filled before it: 1.5 s (0.9 to 2.0)
+leanHand: 1280 plays, 0 not to the end
