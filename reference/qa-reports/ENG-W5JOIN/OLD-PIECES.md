@@ -102,5 +102,10 @@ type check, with every import of what went. The Queen's own spiders and chairs (
 **Tests kept by moving them** onto what is alive: hurtFloor's 17 cases (7-9's kit), doubleTaught (World 6's kits), w5Lips (5-2's lips and 7-1's soft pits).
 **Kept:** every picture. Eleven are marked "not used" in the art catalog: armchairLilac2, cakeTier, cocoonHanging, cocoonHangingTorn, orchidHalf, orchidHalf2, orchidSprout, wrappedArmchair2, wrappedChair,
 wrappedChair2 and the w5-sway sheet. The cake record in the save, the badge ids and the counts behind them.
-**Words nothing says any more** (W5_TEACH and their lines), left for the lead to rule on: silkline, chair, cake, ate, butler, pot, steam, thread, hummed, orchid, sway, cocoon, silk, spider.
+**Words nothing says any more** (W5_TEACH and their lines): chair, cake, ate, butler, pot, steam, thread, hummed, orchid, sway, cocoon, silk, spider. The lead: out, in a commit of its own. (My first list said fourteen; `silkline` was wrong on it: 5-4 says it, "Shiny ones let go!".)
 **Found on the way, no fault of the cut:** 5-2, the settee at x 8,650: sat against its far arm (x 8,808), one straight flick up, right against the arm, carries him over it into the gap: a heart on Normal, none on Easy (20 px off the arm he lands back on the seat).
+
+**Do the moved tests still bite?** (the lead asked; planted in the engine, 12-23, then taken out)
+- w5Lips, a flick's lean wins over the step he faces (the fault it was made for): 3 red, `seed 1: the 55 px lip at 240 (moss_stone), lean -1, 0 px off: landed at 1200`, and on 7-1 `the 38 px lip at 33608 (moss_stone), lean -1, 8 px off: landed at 490`.
+- w5Lips, "past the top" counts only for a top under 60 px wide. Planted, a flick that throws him 260 px on: 408 lines red with that limit, none without it.
+- hurtFloor on 7-9, the floor's fall never priced: 6 red, first `hurt, Normal, the real engine with the real heartFall and loseLife: 3 falls are 3 hearts`.

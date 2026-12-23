@@ -148,6 +148,9 @@ test('a jump into a face carries him over its top with the thumb lifted after it
   assert.equal(y, G);
 });
 
+/** a top he may come down past (px): a stool's 28 to 48. On anything this wide or wider he must land */
+const NARROW = 60;
+
 /** every face in a stage he could stand beside, below its top: the block, and the floor just left of it (a rise under STEP_UP.min he walks up) */
 function lipsOf(sim: RealPlay): Array<{ q: Platform; floor: number }> {
   const P = sim.platforms;
@@ -191,7 +194,7 @@ for (const id of ['5-2', '7-1']) {
                   sim.p.facing = 1;
                   sim.frame();
                 }
-                y = flicks(sim, lean, 0, () => { past ||= sim.p.x > q.x + q.width; });
+                y = flicks(sim, lean, 0, () => { past ||= q.width < NARROW && sim.p.x > q.x + q.width; });
                 if (!sim.p.isVineSwinging) break;
                 sim.vineClock += TIMED.period / 3;
               }
