@@ -60,8 +60,8 @@ const FLAT = 115, ground = (l) => (l.force < 48 || l.part < 0.4 ? 0 : l.part >= 
 /** ...and an even, light SHEET is ground too, or water, with no edge at all (READ-1 and the lead, 12-23: 5-5 x 5,150 to 6,800, things stood on it along one level line; 5-6 from
  *  its stair, x 9,133, the field under a bridged drop 200 px below him). EVEN: its colour moves less than this over 260 x 90 px; LIGHT: as light as this or lighter (a dark
  *  one is a hole). Asked in every crossing, and from every floor for what lies under him. On the joined builds of that morning: 5-5 0.5 to 4.9 at 140 to 171, the stair 4.9 at
- *  114; 5-6's crossings 10 and more; 5-8 and 5-9 as even as any, at 65 to 92 */
-const EVEN = 5.5, LIGHT = 110, sheetRed = (w) => !!w && w.even < EVEN && w.light >= LIGHT;
+ *  114, 5-9 between two banks (x 2,394) 4.9 at 107; 5-6's crossings 10 and more; the night of 5-8 as even as any, at 92 at the most */
+const EVEN = 5.5, LIGHT = 100, sheetRed = (w) => !!w && w.even < EVEN && w.light >= LIGHT;
 /** RED by the bar and looked at by a person, who saw no ground there: said on its line, and not counted (the lead, 12-23). Each at the height it was looked at,
  *  within 30 px: another edge at the same place is RED as any other */
 const LOOKED = [
