@@ -37,9 +37,10 @@ const line = (id: string): string => {
 export const LINES_64 = Object.fromEntries(Object.entries(LINE_IDS_64).map(([k, id]) => [k, line(id)])) as Record<keyof typeof LINE_IDS_64, string>;
 
 /** the world, its deepest mud, the sea's mark over it; the sea's two ends */
-export const Y64 = { width: 15726, height: 1700, bed: 1560, mark: 740, x0: 360, x1: 15426 } as const;
+export const Y64 = { width: 15726, height: 1700, bed: 1560, mark: 740, x0: 600, x1: 15426 } as const;
 /** the door, the nest and the start's floor (up): the door out of reach of any leap from the water, over the nest by a hop and a second one */
-export const DOOR_64 = { x: 290, up: 1030, start: 550, spawn: 470 } as const;
+// (he starts at 680, in a hollow that begins at 600: from the door, upright, all under the ledge is earth, never a corner of water (the lead, 12-23))
+export const DOOR_64 = { x: 290, up: 1030, start: 550, spawn: 680 } as const;
 /** the walls he dives under: their holes' floors and roofs (up) */
 export const WALLS_64 = { first: { x0: 1390, x1: 1640, floor: 430 }, stern: { x0: 3470, x1: 3710, floor: 250 }, root: { x0: 7436, x1: 7686, floor: 305 } } as const;
 /** the wreck's KEEL, solid down to its bed. Out, dry, he climbs over it by the planks inside the wreck; home, wet, nothing leads through it or
@@ -78,7 +79,7 @@ export function build64(s: Setting): DirectLayout {
   // ── the ground, end to end: [to, up], and a puddle is [to, 'puddle']
   type Run = readonly [number, number | 'puddle'];
   const RUN: Run[] = [
-    [360, DOOR_64.up], [860, 550], [965, 'puddle'], [1700, 430], [2090, 340], [2710, 250], [KEEL_64.x0, 'puddle'], [3690, 250], [4255, 220], [4405, 'puddle'], [4600, 297], [4745, 222], [4960, 175], [5040, 299],
+    [360, DOOR_64.up], [600, 765], [860, 550], [965, 'puddle'], [1700, 430], [2090, 340], [2710, 250], [KEEL_64.x0, 'puddle'], [3690, 250], [4255, 220], [4405, 'puddle'], [4600, 297], [4745, 222], [4960, 175], [5040, 299],
     [5180, 400], [5640, 510], [5850, 320], [6000, 'puddle'], [6135, 200], [6300, 150], [6360, 277], [6430, 200], [7064, 'puddle'], [7185, 288], [7260, 200], [7776, 305], [8026, 370], [8256, 400], [8406, 260], [8726, 250], [9076, 160], [9246, 240], [9626, 170], [9726, 250], [10146, 170], [10256, 260], [10366, 350], [10476, 440], [10616, 530], [10726, 440], [10836, 350], [10946, 260], [11366, 170], [11476, 200], [12110, 'puddle'], [12150, 305], [12205, 215], [13226, 170], [13326, 260], [13516, 190], [13666, 'puddle'],
     [13886, 267], [14156, 170], [14306, 'puddle'], [14506, 247], [15426, 170], [Y64.width, 780],
   ];
@@ -111,7 +112,7 @@ export function build64(s: Setting): DirectLayout {
   const beats: Beat[] = [
     {
       name: '1 the whole level, out and home', x0: 0, x1: Y64.width, floors: [
-        ...floors, over(360, 480, 940, DOOR_64.up), over(480, 670, 860, 950), over(360, 720, 675, 765),
+        ...floors, over(360, 480, 940, DOOR_64.up), over(480, 670, 860, 950), over(600, 720, 675, 765),
         wall(WALLS_64.first),
         over(2150, 2260, 380, 470, { hull: true }), over(2150, 2470, 440, 580, { hull: true }), over(2150, 2200, 580, 700, { hull: true }), over(2470, 2570, 440, 770, { hull: true }), over(2375, 2470, 580, 680, { hull: true }), over(KEEL_64.x0 - 2, KEEL_64.x1, 250, KEEL_64.top, { hull: true }), step, ...(easy ? [over(PLANKS_64[0][0] - 10, KEEL_64.x0, 100, PLANKS_64[0][2])] : []), { ...wall(WALLS_64.stern), hull: true as const }, ...PLANKS_64.slice(easy ? 1 : 0).map(([x0, x1, up]) => plank(x0, x1, up)),
         board(1730, 1850), deck(2560, 2930, 1020), board(3890, 4030), deck(4815, 4890, 295), over(6172, 6264, 150, 262, { hull: true }), board(5860, 6000), over(HALF_64.dive[0], HALF_64.dive[1], HALF_64.dive[2], TOP, { hull: true }), over(HALF_64.door[0], HALF_64.door[1], HALF_64.door[2], 763, { hull: true }), board(7210, 7360), wall(WALLS_64.root), over(8726, 9526, 440, 590, { hull: true }), over(8826, 8986, 590, 770, { hull: true }), over(FIN_64[0], FIN_64[1], FIN_64[2], 440, { hull: true }), over(RIBS_64.near[0], RIBS_64.near[1], 340, TOP, { hull: true }), over(RIBS_64.far[0], RIBS_64.far[1], 300, TOP, { hull: true }), board(10476, 10616),
@@ -126,7 +127,7 @@ export function build64(s: Setting): DirectLayout {
       // (a piranha in each of the last two puddles: rings, then up. He looks before he leaps: the lead, 12-23)
       rings: [{ at: 13586, up: 'piranha' }, { at: 14231, up: 'piranha', every: 3 }],
       // (his own way, out: seen again from over it, going home. Not on the wreck's wood)
-      prints: [{ x0: 360, x1: 2150, y0: y(560), y1: y(150) }, { x0: 3700, x1: 15426, y0: y(560), y1: y(150) }],
+      prints: [{ x0: 600, x1: 2150, y0: y(560), y1: y(150) }, { x0: 3700, x1: 15426, y0: y(560), y1: y(150) }],
       digs: [
         { id: 'first', kind: 'wall', x0: 1460, x1: 1560, top: y(560), floor: y(430), holds: 'petal', light: 'right' },
         { id: 'spoon', kind: 'mound', x0: 1790, x1: 1890, top: y(430), floor: y(340), holds: 'spoon' },
