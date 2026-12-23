@@ -35,7 +35,7 @@ If he only stands on the doorstep, it opens just the same. Trodden on again, it 
 | 10 | 2:14 | the last gate, the voice, the window | below | | | 3 s |
 
 **2:34 for a quick grown-up,** about 3:30 for a child. The quickest bot must stay over 2:00: if not, beats 4 and 8 grow, never a wait.
-**Tries lost, a guess:** child 4 (beat 6 one, 8 one, 9 two), grown-up 1. **No heart can be lost in 7-1:** a miss is a shut gate or a walk round. **Easy:** 0 to 1; there even the wrong order in beat 6 gets a sure hand through.
+**Tries lost, a guess:** child 5 (ruled, 12-23: the fifth in the last third, never in the first lessons), so beat 6 one, 8 one, 9 three; grown-up 1. The way out of beat 9 is a new question for him, so I add nothing until a child has played it. **No heart can be lost in 7-1:** a miss is a shut gate or a walk round. **Easy:** 0 to 1; there even the wrong order in beat 6 gets a sure hand through.
 
 ## The hard place (second drawing, after ENG-STEPFOOT flew the first)
 One room, 620 wide, 630 tall, all in view from the flag. Four loose tiles, two rises, two faces, two gates. Every number: the head of `w7-1-model/room.mjs`.
@@ -52,8 +52,12 @@ One room, 620 wide, 630 tall, all in view from the flag. Four loose tiles, two r
 | Can he be stuck? | No: 25 states, he can win from all 25 |
 | By asking a face with his own foot and running round? | No. A sure hand is 2.3 s late at gate A, 4.4 at B; Easy 0.9 and 3.0 |
 
-**HEIGHT holds him, no gap does. FLOWN by ENG-STEPFOOT, 2,436 tries a case:** he gets up 194 px at most, Easy 214, leaf and all. My first drawing had gaps of 180 under low beams, and he crossed them in 782 of those tries: he sinks below the floor's line, takes the second hop there and climbs in.
-Up to 400 px that way. No block in the game is hard from below, so a beam held nobody. **My sums said 170 and were wrong.** Now every rise that needs its tile is 250; a fallen tile is 20 high, which leaves 16 on Easy.
+**HEIGHT holds him, no gap does. FLOWN by ENG-STEPFOOT:** he gets up 194 px at most, Easy 214, leaf and all. My first drawing had gaps of 180 under low beams; my sums said nobody gets over, and he did, in 782 of 2,436 tries.
+**The room as it stands is laid in gray and flown** (t-eng-stepfoot, `reference/qa-reports/ENG-STEPFOOT/7-1/`; his path in it: `w7-1-room-path.jpg`): 0 of 31,500 tries get up a rise without its tile, on each setting. Hands that know the way go out in 240 of 240 plays, about 20 s. From every floor he gets
+back to the flag. By his own foot he is 4 s late at best. **Nobody has played it: whether BACK is fun is not known.** Easy's margin is 16 px, and a test watches it.
+
+**From the toy, kept (DIRECT-62):** beat 8's ledges are 112 apart, so nobody takes two at a time; he finds that gate shut, about 3.5 s late. The view opens to hold him, the tile and the face under it. A shut gate opens its eyes, looks at the stone he should ask, and shuts them.
+**The progress bar covers gate B.** Upright the room sits 110 px lower: half the picture under it is empty. Sideways it stands to the right of the bar, not under it. The bar stays where it is in every level.
 
 ## The last 20 seconds
 **2:14** gate B. A short stair, and quiet. **2:18** far inside, something enormous says one word. Dust comes down. It is cut over the door, and it lights: **MIND.** **2:24** a window. Far below, small, a ring of stone chairs, and one lies on its back. He looks as long as he likes; no card, no
