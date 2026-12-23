@@ -31,7 +31,10 @@ Live-levels compare: 571 stops, 105 opened, only the gap mist (5-1, 5-2, 5-3) go
 **World 6:** 6-2 GO (61988ffce; beats 2-4 ~11:00; needs the claw in ENG-W6A's base, asked for 11:05); every claw root grows from a trunk; `lookAlong` ENG-W6TIDE 11:05. ENG-W6MUD: Dot's place and jackfruit ACCEPTED, mud's look back once more (11:30, else ART-W6's paint list). ENG-W7FACE's plan accepted, stone 1 11:20.
 
 **10:50 AM:** THE V ACCEPTED (fefd3991f, picture sent to Matt), the claw's look ACCEPTED but the trunk (f43fb267d); ENG-W6A joins both = World 6's base. 6-8's brushstroke: way B kept, runs at 0.94 of an ordinary frame; its look (colour of the hour, a real brush, a painted look back) 11:25. ENG-W6BASKET playable, stills asked. The net's paws: YES for B if no jump in the picture by 11:30. ENG-W5T's moonflower 8380ef675 final.
-**DIRECT-63, 64, 68 started** (briefs-1223/direct-63, -64, -68.txt): plans (a) in 30 minutes, then the lead's GO.
+**DIRECT-63 (session_01FhBbYLWqc1U9kDbLq86aPf) and DIRECT-64 (session_01FhBbYKkCVyom3z2DgKnGDs) started 10:46**, plans (a) in 30 minutes, then the lead's GO. **DIRECT-68 (session_01FhBbYKYER9RnJxgrgnTD7Q) is made but NOT RUNNING:** the limit on running helpers is reached; it starts with one message when a lane ends.
+World 6's base: t-eng-w6a bb6d6ce10, REPORTED, lock and bots running; then the nine skies, soft mud, tide, neighbours, brushstroke. THE HERD (cf03ceaed) and THE FIREFLIES' POD (a64dc32b4) ACCEPTED as moves from film and stills, looks to finish. World 7's face stone 1 accepted (051a66cd9), its eyes are to turn to him.
+**World 6's painting:** plan accepted (t-art-w6 682f54cdc): run 1, 33 pictures, $2.39 to $3.67, Matt's tap; ask him AFTER the props yes. About $48 left by the log, not read from the bill.
+REL-52: the packed page waits for Matt's word; the route change goes after B, with quick compared with quick.
 
 1. **LIVE: 0.10.20**, merged by Matt 6:26 AM, main ba83039a1708e9db2fc63feadcbb327c9171e13c. Website: publish run 51320866558 and the pages build green, gh-pages e064ac993 says 0.10.20 (CHECKED 7:24). APK v0.10.20-65 on Releases (CHECKED 6:50).
 2. **0.10.20 (the cures of 4-9 and 5-1 to 5-4) = PR #97, opened 6:20 AM on his word, MERGED 6:26 AM.** Branch release-0.10.20, head 809bdd72d59e953ee3e9c36f55038f3ff2a8405d;
