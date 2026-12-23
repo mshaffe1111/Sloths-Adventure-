@@ -6896,9 +6896,11 @@ export class GameEngine {
     const jump = inp.jumpPressed && this.ropeGrace <= 0, lean = (jump ? (this.input.source === 'keys' ? dir : inp.jumpSlant) || 0 : 0) as -1 | 0 | 1;
     inp.jumpPressed = false;
     const q = dugStep(h, s, { x: dir, y: ((inp.down ? 1 : 0) - (inp.up ? 1 : 0)) as -1 | 0 | 1, jump, lean }, dt);
-    if (s.on === 'wall' && !s.turn) p.facing = s.d; else if (dir) p.facing = dir;
+    // (going round a corner he turns to the side he is coming to early on, so a hand of his is always on the rock)
+    const n = s.turn && s.turn.u > 0.1 ? s.turn : null, wall = (n ? n.then !== 'roof' : s.on === 'wall');
+    if (wall) p.facing = n ? n.d : s.d; else if (dir) p.facing = dir;
     p.walkCycle += Math.abs(q.vx || q.vy) * dt * 0.08;
-    Object.assign(p, { x: q.x, y: q.y, vx: q.vx, vy: 0, grounded: false, climbing: s.on === 'wall', hanging: s.on === 'roof' });
+    Object.assign(p, { x: q.x, y: q.y, vx: q.vx, vy: 0, grounded: false, climbing: wall, hanging: !wall });
     p.dugHold = s;
     this.dugFrom = { x: p.x, y: p.y };
     if (!q.off) return true;
