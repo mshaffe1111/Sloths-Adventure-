@@ -6,6 +6,7 @@ import { FOOT, footPlain, shaftWalk, STILT, stiltCut, underWater, type Stilt } f
 import { OpenWaterPiece } from './pieces/openWaterPiece.ts';
 import { PlankPiece } from './pieces/plankPiece.ts';
 import { plankFault } from './plankWalk.ts';
+import { waterFaults } from './openWater.ts';
 import type { GeneratedStage } from './stageGenerator.ts';
 
 /** the rows a walk lays, one after another */
@@ -92,4 +93,11 @@ test('what planks hang on is tied where the level says; else to the floor over t
   assert.deepEqual(up([roof], p(800)), [800, 800]);
   assert.deepEqual(up([roof], p(true)), [636, 636]);
   assert.deepEqual(up([], p()), [-Infinity, -Infinity]);
+});
+test('a root still wet from the water: laid on that root alone, from the water as it stands; refused in the waves, or up where he stands', () => {
+  const row = (wet?: number) => ({ kind: 'clear' as const, x0: 0, x1: 1000, y: 1600, bed: 1900, roots: [{ x0: 100, x1: 400, up: 68 }, { x0: 600, x1: 940, up: 68, ...(wet !== undefined ? { wet } : {}) }] });
+  const at = (new OpenWaterPiece({ openWater: [row(28)], platforms: [] } as unknown as GeneratedStage) as unknown as { roots: Array<Array<{ x: number; wet?: object }>> }).roots[0];
+  assert.deepEqual(at.filter((q) => q.wet).map((q) => [q.x, q.wet]), [[600, { y: 1600, up: 28 }]]);
+  const bad = (wet?: number) => waterFaults([row(wet)], [], { width: 1000, height: 2300 }).filter((f) => /wet/.test(f)).length;
+  assert.deepEqual([bad(), bad(28), bad(6), bad(60)], [0, 0, 1, 1]);
 });
