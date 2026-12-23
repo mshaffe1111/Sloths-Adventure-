@@ -1,7 +1,7 @@
-/** THE CLAW's rules (claw.ts), each with the wish it must respect */
+/** THE CLAW's rules (clawRoot.ts), each with the wish it must respect */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { CLAW, clawCatch, clawStep, clawUnder, type ClawPad, type ClawRoot, type ClawState } from './claw.ts';
+import { CLAW, clawCatch, clawStep, clawUnder, type ClawPad, type ClawRoot, type ClawState } from './clawRoot.ts';
 import { HAND_REACH, HANG_DROP } from './rope.ts';
 
 const DT = 1 / 30;

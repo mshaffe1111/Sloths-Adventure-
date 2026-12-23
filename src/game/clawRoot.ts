@@ -25,7 +25,7 @@ export const CLAW = {
   over: 12,
   under: 30,
   past: ROPE_GRAB,
-  /** after letting go, this long before he may take hold of the same root again (s) */
+  /** after a hop off, this long before he may take hold of the same root again (s). After a drop he chose: not until he has stood, or held something else */
   again: 0.4,
 } as const;
 
@@ -44,6 +44,25 @@ export interface ClawRoot {
   /** the ends he can go round */
   round?: 'left' | 'right' | 'both';
   speed?: number;
+}
+
+/** what a level writes: a root and what he may do on it */
+export type ClawRootRow = Omit<ClawRoot, 'id' | 'thick'> & { /** how thick it is (px), CLAW_THICK unless said */ thick?: number };
+export const CLAW_THICK = 38;
+
+/** a row he could not use as it says, in words: too short to hang on, nothing marked, or no room to hang under it */
+export function clawRootFaults(rows: readonly ClawRoot[], platforms: ReadonlyArray<{ id: number; x: number; y: number; width: number; height: number }>): string[] {
+  const out: string[] = [];
+  for (const r of rows) {
+    const at = `the claw root at x ${Math.round(r.x0)}`;
+    if (r.x1 - r.x0 < 60) out.push(`${at}: ${Math.round(r.x1 - r.x0)} px long, under 60`);
+    if (!r.roll && !r.catch) out.push(`${at}: he may neither roll under it nor catch it: lay a floor`);
+    if (r.round && !r.roll) out.push(`${at}: round at an end, but he may not roll under it`);
+    const top = r.y + r.thick, low = top + HANG_DROP + 6;
+    const hit = platforms.find((q) => q.id !== r.id && q.x < r.x1 && q.x + q.width > r.x0 && q.y < low && q.y + q.height > top);
+    if (hit) out.push(`${at}: no room to hang: a floor at y ${Math.round(hit.y)} is ${Math.round(hit.y - top)} px under it, ${HANG_DROP + 6} wanted`);
+  }
+  return out;
 }
 
 /** what his thumbs say this frame */

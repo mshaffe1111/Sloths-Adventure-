@@ -128,6 +128,7 @@ import { deepEnough, kitPools, poolAt, startsSwim, SWIM, SWIM_CAM, SWIM_FIRST_LI
 import { drawCalmRing, drawCalmWaterBack, drawCalmWaterFront, drawCalmWaterOver, drawCalmWaterPlain } from './calmWaterArt.ts';
 import { swimHeadY } from './heroSwim.ts';
 import { WADE, WATER_SHAKE } from './openWater.ts'; // (ENG-SWIM)
+import { CLAW, clawCatch, clawStep, clawUnder, type ClawRoot, type ClawState } from './clawRoot.ts'; // (ENG-W6CLAW)
 import type { OpenWaterPiece } from './pieces/openWaterPiece.ts'; // (ENG-SWIM)
 import { carry as carrySettle } from './vineFeel.ts'; // (ENG-SWIM)
 import { depthAt } from './swim.ts'; // (ENG-SWIM)
@@ -614,6 +615,12 @@ export class GameEngine {
   private platforms: Platform[];
   private vines: Vine[];
   private ropes: Rope[];
+  /** THE CLAW (clawRoot.ts, ENG-W6CLAW): the marked roots, how he holds one now, how long his thumb has been down on one, and the one just let go */
+  private clawRoots: readonly ClawRoot[] = [];
+  private claw: ClawState | null = null;
+  private clawHeld = 0;
+  private clawOff = { root: -1, t: 0 };
+  private clawFrom: { x: number; y: number } | null = null;
   /** climbable nets (net.ts): held anywhere, climbed any way (updateNet) */
   private nets: Net[] = [];
   private netCooldown = 0;
@@ -1473,6 +1480,11 @@ export class GameEngine {
     // each liana's own swing: its size (neighbours' swings never meet) and its place in the swing (physics.ts swingSetup)
     swingSetup(this.vines);
     this.ropes = this.currentStage.ropes ?? [];
+    this.clawRoots = this.currentStage.clawRoots ?? [];
+    this.claw = null;
+    this.clawFrom = null;
+    this.clawHeld = 0;
+    this.clawOff = { root: -1, t: 0 };
     // (the engine's own copies: a knot unties one in play, net.ts Net.off, and the stage as built keeps them as laid)
     this.nets = (this.currentStage.nets ?? []).map((n) => ({ ...n, ...(n.holes ? { holes: n.holes.map((h) => ({ ...h })) } : {}) }));
     this.ropesHung.clear();
@@ -2909,7 +2921,7 @@ export class GameEngine {
       const movingToward = toward !== 0 && p.vx * toward > 20;
       wantGrab = p.grounded ? !aimedAway : movingToward || !aimedAway;
     }
-    const onRope = this.updateRope(dt);
+    const onRope = (this.clawRoots.length > 0 && this.clawMove(dt)) || this.updateRope(dt);
     this.updateRopeLoad(dt);
     // (on a net the vine's climb below is skipped: updateNet has done all the moving, net.ts)
     const onNet = !onRope && this.updateNet(dt, wantGrab);
@@ -6786,6 +6798,69 @@ export class GameEngine {
       return true;
     }
     return true;
+  }
+
+  /**
+   * THE CLAW (clawRoot.ts): true while he holds a marked root (and this has done all his moving for the frame). He is `hanging` all the
+   * while, so the view, the thumb's rules on a rope and every "holding" check read him as on a rope.
+   */
+  private clawMove(dt: number): boolean {
+    const p = this.player, inp = this.input.state, from = this.clawFrom;
+    this.clawFrom = { x: p.x, y: p.y };
+    // (a root he let go of on purpose never takes him back: not until he has stood, or held something else)
+    if (p.grounded || p.climbing || p.isVineSwinging || p.swim || (p.hanging && !this.claw)) this.clawOff.t = 0;
+    else this.clawOff.t = Math.max(0, this.clawOff.t - dt);
+    // (let go by something else: a hurt, a respawn, the stage's own moves)
+    if (this.claw && !p.hanging) this.claw = null;
+    if (!this.claw) {
+      if (p.hanging || p.climbing || p.isVineSwinging || p.swim || this.kit?.holding || this.knocked > 0 || this.isGameOver) { this.clawHeld = 0; return false; }
+      const on = p.grounded ? this.clawRoots.find((r) => r.id === this.standingOnId) : undefined;
+      this.clawHeld = on && inp.down && !this.inputGrace ? this.clawHeld + dt : 0;
+      if (on) this.claw = clawUnder(on, p.x, this.clawHeld);
+      else if (!p.grounded && from && Math.abs(p.x - from.x) < 60 && Math.abs(p.y - from.y) < 60) {
+        const pad = { dir: ((inp.right ? 1 : 0) - (inp.left ? 1 : 0)) as -1 | 0 | 1, down: inp.down };
+        for (const r of this.clawRoots) if ((r.id !== this.clawOff.root || this.clawOff.t <= 0) && (this.claw = clawCatch(r, from, p, pad))) break;
+      }
+      if (!this.claw) return false;
+      this.clawHeld = 0;
+      Object.assign(p, { hanging: true, climbing: false, isVineSwinging: false, ducking: false, grounded: false, vx: 0, vy: 0, jumpsLeft: 1, isDoubleJumping: false, somersaultAngle: 0 });
+      this.standingOnId = -1;
+      this.ropeId = -1;
+      this.lineHeld = false;
+      this.glide = newGlide();
+      this.ropeGrace = 0.25; // (the press that brought him must not also take him off it)
+      inp.jumpPressed = false;
+      this.jumpBufferTimer = 0;
+      this.upIntent = 0;
+      sound.playVineGrab();
+    }
+    const root = this.clawRoots.find((r) => r.id === this.claw!.root)!;
+    this.ropeGrace = Math.max(0, this.ropeGrace - dt);
+    if (this.ropeGrace > 0) inp.jumpPressed = false;
+    const dir = ((inp.right ? 1 : 0) - (inp.left ? 1 : 0)) as -1 | 0 | 1;
+    const q = clawStep(root, this.claw, { dir, down: inp.down, jump: inp.jumpPressed, lean: inp.jumpPressed ? ((inp.jumpLean || dir) as -1 | 0 | 1) : 0 }, dt);
+    inp.jumpPressed = false;
+    if (dir !== 0) p.facing = dir as -1 | 1;
+    p.walkCycle += Math.abs(q.vx) * dt * 0.08;
+    Object.assign(p, { x: q.x, y: q.y, vx: q.vx, vy: 0, grounded: false });
+    this.clawFrom = { x: p.x, y: p.y };
+    if (!q.event) return true;
+    this.claw = null;
+    p.hanging = false;
+    if (q.event === 'top') {
+      Object.assign(p, { grounded: true, jumpsLeft: 2, vx: 0 });
+      this.standingOnId = root.id;
+      return true;
+    }
+    this.clawOff = { root: root.id, t: q.event === 'drop' ? Infinity : CLAW.again };
+    p.jumpsLeft = 1;
+    if (q.event === 'drop') { p.vy = 60; return false; }
+    const jd = q.hop || (p.facing as -1 | 1);
+    p.facing = jd;
+    Object.assign(p, { vx: jd * 230, vy: -PHYS.jumpV * 0.82, squashX: 0.8, squashY: 1.25 });
+    this.launched = true;
+    sound.playJump();
+    return false;
   }
 
   private updateRope(dt: number): boolean {
