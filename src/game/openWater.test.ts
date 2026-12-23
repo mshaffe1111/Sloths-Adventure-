@@ -158,11 +158,14 @@ test('gray 60 px over a floor, a ledge above it: a drop costs one heart, and he 
       const r = new RealPlay(TWO_WATERS_TOY, 1), e = r.e as unknown as { openW: OpenWaterPiece; lives: number }, row = e.openW.rows.find((q) => q.kind === 'gray')! as { x0: number; x1: number; y: number }, life = () => r.p.hp + 100 * e.lives;
       const mid = (row.x0 + row.x1) / 2, solid = (id: number, x: number, y: number, width: number) => ({ id, x, y, width, height: 24, type: 'solid', style: 'log' }) as Platform;
       r.safe = false;
-      r.e.platforms = [...r.platforms, solid(99010, mid - 60, row.y + 60, 120), solid(99011, row.x0 - 260, row.y - 200, 200), solid(99012, row.x0 - 560, row.y - 320, 200)];
+      r.e.platforms = [...r.platforms, solid(99010, mid - 150, row.y + 60, 300), solid(99011, row.x0 - 260, row.y - 200, 200), solid(99012, row.x0 - 560, row.y - 320, 200)];
       (r.e as unknown as { ledges: LedgeMemory }).ledges = new LedgeMemory(r.platforms);
+      // (the gray lies all over that floor)
+      row.x0 = Math.min(row.x0, mid - 150); (row as { x1: number }).x1 = Math.max(row.x1, mid + 150);
       const upper = [99012, 99011].map((id) => r.platforms.find((q) => q.id === id)!);
       for (const q of upper) { r.stand(q.x + 100, q.y); run(r, 6, {}); }
-      const drop = () => { r.p.x = mid; r.p.y = row.y - 30; r.p.vx = r.p.vy = 0; r.p.grounded = false; r.p.invincibleTimer = 0; };
+      // (as fast as out of a long fall, and so that one frame ends just under the top and the next on the drowned floor)
+      const drop = (high = 1) => { r.p.x = mid; r.p.y = row.y - high; r.p.vx = 0; r.p.vy = 950; r.p.grounded = false; r.p.invincibleTimer = 0; };
       let was = life();
       drop();
       run(r, 90, {});
