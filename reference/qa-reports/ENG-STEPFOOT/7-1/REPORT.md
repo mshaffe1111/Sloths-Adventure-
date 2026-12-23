@@ -54,10 +54,15 @@ They KNOW the way. This says the beats are fair and cannot be cheated; it says n
 | `whole: { x0, x1, y0, y1 }` | **A room seen whole** while he is in it, at most 630 by 690 px. Upright and sideways |
 | a floor row's `roof: true` | **Stone from below:** the only block that stops his head |
 
+## Added later the same day (53b14502d)
+- **The light runs back.** From the moment a gate stands open its light goes out of the line, evenly, from the gate down to the face: Normal 2.4 to 5.8 s after the ask, Easy 2.9 to 7.2. By the gate, never by him. A tile on the face keeps it lit. Asked again meanwhile, it is lit from the face again and the gate opens when it arrives.
+- **Beat 8's line goes up between the ledges**, in view all the way. He meets the light between the third and the fifth ledge of seven (20 plays each: Normal, a sure hand 4.0 to 4.3, a child 3.0 to 3.7; Easy 4.3 to 4.6 and 3.3 to 4.6). For it three ledges moved: the first by 6 px, the fourth and sixth by 86.
+- **The hard room is clear of the progress bar:** upright its roof is 144 px down the screen, sideways it stands from 60 to 92 in 100 of the width. The level must leave 190 px of its own over such a room and 160 to its right, or the view cannot go there: the lay says so.
+- **Sounds:** a short stone clunk on the low note as a face hears him, and stone grinding, not rope, as a stone moves. Nobody has listened to them. The slower grind (`speed: 0.6`) waits for ENG-W6LIGHTS' number to be on this base.
+
 ## What is rough, or open
 - **Whether stepping BACK is fun is not known.** No person has played it. The hands know the way.
 - Easy's margin in beat 9 is 16 px; the room at rises of 260 would be 660 tall and still fit the view.
-- In the real game the progress bar at the top lies over gate B and the way out, upright and sideways. The toy page has no bar, so it does not show there. The room should sit lower in the view, or the bar step aside.
 - Upright, the room fills the upper half of the screen, the way round the lower half.
 - The gates have World 7's gray face and nothing else; the ledge look (`ledge`) is drawn but laid nowhere yet, so 7-2 is its first real use.
 - A fallen tile is a step 20 px high that he runs past in front of, as he does a face on a block.
