@@ -1,0 +1,22 @@
+6-6 "LIGHTS IN THE ROOTS", DON'T BUMP THE LIGHTS: THE PLAN. For DIRECT-58, whose 5-8 is done. A PLAN ONLY for now: a page and a drawn row on t-direct-58, under reference/qa-reports/DIRECT-58/w66/.
+No World 6 code on t-direct-58: that branch is release B's. Where it is built, and on which branch, comes with my GO. Release B's work (the live check, your drawcheck share on J9) comes first whenever it calls.
+
+READ: `git fetch origin claude/practical-hopper-ddpvwh`: reference/design/v2/w6-plan.md (the rulings, 6-6 whole, 6-5's last beat, 6-7's first), w6-pitch-1.md 6-6 (Matt CHOSE this one), w6-pitch-2 and -3 for the parts tagged P2 and P3;
+a plan to measure yours by: `git show origin/t-direct-62:reference/qa-reports/DIRECT-62/PLAN.md`.
+THE PIECE: fireflies and lantern pods, ENG-W6LIGHTS (session_01FhBbYKfcRN8gpEwf9CBeS6, t-eng-w6lights, toys 6-79 and 6-80): play both before you draw. The V, light that clears gray, and swimming are in World 6's base (t-eng-w6a).
+
+MATT'S BAR, his words on our 4-9: "4-9 is just thrown together... Dont know where to climb... Bridges that atltent drawn right. Even the final stage door looks bad... dont ever half ass a level like this again."
+WHAT A CHILD SAYS: "If you're gentle they come back. And Flicker keeps the light on for me."
+THE LEVEL is the plan's 6-6, nine beats, in that order. It is the breath after 6-5's chase, and it is still a level: Normal, child 4 tries lost, grown-up 1 to 2. Easy 0 to 1.
+Dot is gone since the last level. Nobody says so. The picture leaves a space for her.
+THE THREE THINGS THAT CAN GO WRONG: 1. Not understood: a child gets across but cannot say the rule (the piece builder's own finding at the third pod). The level must teach it by what happens, no words before Flicker's one line in beat 4.
+ 2. Dark is not hard, it is only dark: at every rest he sees the next place to go, upright too. 3. It turns into 5-8 again: in 5-8 light MAKES his steps; here light only makes water safe. Never a step of light.
+What makes it hard is gentleness: under a bunch, past a bunch, and the light that shrinks when he hurries.
+WORDS (verbatim, one place each, pinned): "Don't look at me. Look where I'm lighting." (Flicker, beat 4); "You're slow. I like it." (Flicker, beat 9). Any other line: propose it, the lead rules.
+ALWAYS: the way on is the lightest thing in the picture, both shapes. Nobody who does right waits over 5 s. No run under 2:00, aim 2:20 or more, made of things to do. A bot that is stuck and lifted on is a fault you report by number.
+A hard place that can be skipped by a double jump is not there: test it. Lost tries are counted over the WHOLE level by the shared hand (branch t-direct-58, tools/difficulty/hand.ts); where it cannot read a move, say so.
+WHAT MAY FLOAT (Matt, STAGE-RULES line 593): a platform may; skinny things (branch, rope, vine, root) are attached; rocks, stumps, doors, signs, decoration never stand on air. No flat sheet behind a gap that reads as floor.
+A card says a thing when he can use it, and never lies on him or his next step. Easy is never harder in anything. Hearts and petals hang clear of doors, flags and cards.
+Today's 6-6 lines, keepsake, medals and first lessons: list them in (a) with what you suggest; the lead rules each.
+
+WRITE BY ABOUT 11:40, later if release B calls: the row drawn beat by beat with x, heights and what is asked of him; tries aimed for a beat; what you need from ENG-W6LIGHTS that is not there; today's 6-6 lines, keepsake (Dot's feather), medals and first lessons with what you suggest. Then WAIT FOR MY GO.
