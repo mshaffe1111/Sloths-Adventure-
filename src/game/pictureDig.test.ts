@@ -114,6 +114,11 @@ test('every picture is the one square board, and hands back one thing: the squar
   const g = new DigGame(DIG_SMALL, 1), was = [...g.dug];
   road(g, [[3, 0], [3, 2], [1, 2], [3, 2], [3, 4]], 0);
   assert.deepEqual(g.squares.map((q) => `${q.x},${q.y}`), ['3,1', '3,2', '2,2', '1,2', '3,3', '3,4']);
+  // (through the wall into a square he had dug before: open now, and not handed back again)
+  const n = g.squares.length;
+  road(g, [[2, 4], [2, 2]], 0);
+  assert.ok(g.open(2, 3, 'up'));
+  assert.equal(g.squares.length, n + 2);
   assert.deepEqual([...g.dug].flatMap((d, i) => (d && !was[i] ? [i] : [])).sort(), g.squares.map((q) => g.at(q.x, q.y)).sort());
 });
 
@@ -134,6 +139,9 @@ test('the picture on every phone: upright under the hearts with the foot of the 
     if (h > w) assert.ok(r.y >= FRAME.tall.hud && h - r.y - r.h >= free, `${w}x${h}: ${h - r.y - r.h} px under it`);
     else assert.ok(r.x >= free && w - r.x - r.w >= free, `${w}x${h}: ${r.x} px beside it`);
   }
+  // (a shorter phone keeps the foot free and lets the squares be a little smaller)
+  const short = pictureRect(BOARD, BOARD, 375, 667, true);
+  assert.ok(short.cell >= 36 && 667 - short.y - short.h >= 195, `${short.cell}, ${667 - short.y - short.h} px under it`);
   // (a short old phone gives a little of the foot up before the squares go under 28 px)
   const old = pictureRect(BOARD, BOARD, 320, 568, false);
   assert.ok(old.cell >= 28 && 568 - old.y - old.h >= 160, `${old.cell}`);
