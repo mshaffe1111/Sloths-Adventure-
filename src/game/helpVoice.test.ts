@@ -30,7 +30,10 @@ test('no help line is ever said by Pokey to Pokey, none is lost, and one that ca
 test("a stage's own end is its goal card's words, where nothing is counted; every other stage's card is as it was", () => {
   const card = (w: number, m: number) => goalInfo({ id: `${w}-${m}`, worldIndex: w, miniIndex: m, objectiveType: STAGE_PLAN[w][m - 1].type, targetCount: 0 }).line;
   assert.equal(card(6, 7), 'This stage: wake the old mill');
-  assert.equal(card(6, 3), 'This stage: swing to the end');
+  assert.equal(card(6, 3), 'This stage: reach the shrine'); // (hand-made, 12-23: no run of vines any more)
+  const vines = Object.entries(STAGE_PLAN).flatMap(([w, row]) => row.flatMap((s, i) => (s.type === 'vine_runner' && !s.end ? [[+w, i + 1]] : [])));
+  assert.ok(vines.length > 0);
+  for (const [w, m] of vines) assert.equal(card(w, m), 'This stage: swing to the end', `${w}-${m}`);
   assert.equal(card(6, 8), 'This stage: climb to the top');
   assert.deepEqual(Object.entries(STAGE_PLAN).flatMap(([w, row]) => row.flatMap((s, i) => (s.end ? [`${w}-${i + 1}`] : []))), ['6-7']);
 });
