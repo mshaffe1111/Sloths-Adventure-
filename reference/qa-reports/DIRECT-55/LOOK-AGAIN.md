@@ -25,13 +25,16 @@ All four plays reached the door, 0 px drift, no heart lost. What the eye found, 
 8. Easy: a heart just past every resting place. The last bough holds 1.9 s.
 
 ## Checked
-- Built page, last build, tape plays: adult Normal and child Easy, upright and sideways, all four at the door, no heart lost. All sheets of the adult's
-  plays one build back, and a part of the child's on this one, opened.
+- Built page, last build, tape plays: adult Normal and child Easy, upright and sideways, all four at the door, no heart lost. Opened: every
+  sheet of the adult's two plays (from the last two or three builds), and about half of the child's (sideways 4 of 11, upright 5 of 9).
 - castBots 1-12 touch, both settings: 108 of 108, one life lost (expert, one pit), before the flag and hearts moved a little (`logs/castbots-look-again-touch.txt`).
-- Frame time by pairwalk against 4-3, middle frame: upright 1.02x, sideways 0.96x (bar 1.2). drawcheck 5-5: PASS. Both before the sky line's cure.
+- Frame time by pairwalk against 4-3, middle frame: upright 1.02x, sideways 0.96x (bar 1.2). That was before the sky line's cure.
+- drawcheck 5-5 on this head: PASS.
 - My test 16 of 16, tsc clean.
 
 ## Left, worst first
+0. Where the gold garden gives way to the dusk one (x about 6600), the dark under the near strip changes colour at an upright edge: `scenery.ts` drawFitted, the
+   strip's foot (`stampSoft`): the strip above it comes in over a soft edge, its foot does not. ENG-LIGHT's. Still: `stills/look-again/left-dark-step-side.jpg`.
 1. The mist under the leaf pads (x 10700) has a thin level line across it where he looks up from below, and shows as a dark haze over solid ground: `w5GapMist.ts`
    under a web (LOW), ENG-W5E's. Not traced. Still: `stills/look-again/left-mist-line-up.jpg`.
 2. From the lip of the crux, upright, the landing is not in view.
