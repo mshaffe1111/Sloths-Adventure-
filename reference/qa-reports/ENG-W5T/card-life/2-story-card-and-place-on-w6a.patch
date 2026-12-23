@@ -1,9 +1,10 @@
-From 8d860621e15764e1810715ea15f8f9ac4c477b89 Mon Sep 17 00:00:00 2001
+From bc6c7b2edae1612a1f98573cb786f98fa3692cc8 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 23 Dec 2026 19:39:09 +0000
-Subject: [PATCH] A story card he has read leaves the screen once he climbs or
- drops 160 px, is on a vine or over a drop, or nears the door; the queue keeps
- its place, so no line after it moves; linesSaid.ts lists every card [skip ci]
+Subject: [PATCH 1/2] A story card he has read leaves the screen once he climbs
+ or drops 160 px, is on a vine or over a drop, or nears the door; the queue
+ keeps its place, so no line after it moves; linesSaid.ts lists every card
+ [skip ci]
 
 Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01FhBbYNPXPHK3rPFZSTBsJV
@@ -17,7 +18,7 @@ Claude-Session: https://claude.ai/code/session_01FhBbYNPXPHK3rPFZSTBsJV
  create mode 100644 src/game/storyRead.test.ts
 
 diff --git a/src/components/dot/DotGuide.tsx b/src/components/dot/DotGuide.tsx
-index c1fd7396c6..57509df35b 100644
+index 1453790676..32003c3664 100644
 --- a/src/components/dot/DotGuide.tsx
 +++ b/src/components/dot/DotGuide.tsx
 @@ -11,7 +11,7 @@ import { DotSay } from '../../game/dotSay.ts';
@@ -43,8 +44,8 @@ index c1fd7396c6..57509df35b 100644
        }
        run.wasReveal = v.reveal;
        run.engineNow = latest.current.engine;
--      run.lastEnv = { danger, hold: cardUp, roomDoor: run.view.roomDoor, room: run.view.room, moveCount: run.countMove, swinging: run.view.swinging, gone: run.gone, stale: run.stale, late: run.late, nearGoal: run.nearGoal, behind: run.behind, away: run.away, voiceless: run.voiceless, offView: run.offView, hush: v.reveal ? run.hushReveal : inRoom ? run.hushRoom : undefined, px: run.view.px,
-+      run.lastEnv = { danger, hold: cardUp, roomDoor: run.view.roomDoor, room: run.view.room, moveCount: run.countMove, swinging: run.view.swinging, gone: run.gone, stale: run.stale, late: run.late, nearGoal: run.nearGoal, behind: run.behind, away: run.away, voiceless: run.voiceless, offView: run.offView, hush: v.reveal ? run.hushReveal : inRoom ? run.hushRoom : undefined, px: run.view.px, py: run.view.py, eyes: needsEyes(run.view),
+-      run.lastEnv = { danger, hold: cardUp, roomDoor: run.view.roomDoor, room: run.view.room, moveCount: run.countMove, swinging: run.view.swinging, offFeet: !v.onFeet, gone: run.gone, stale: run.stale, late: run.late, nearGoal: run.nearGoal, behind: run.behind, away: run.away, voiceless: run.voiceless, offView: run.offView, hush: v.reveal ? run.hushReveal : inRoom ? run.hushRoom : undefined, px: run.view.px,
++      run.lastEnv = { danger, hold: cardUp, roomDoor: run.view.roomDoor, room: run.view.room, moveCount: run.countMove, swinging: run.view.swinging, offFeet: !v.onFeet, gone: run.gone, stale: run.stale, late: run.late, nearGoal: run.nearGoal, behind: run.behind, away: run.away, voiceless: run.voiceless, offView: run.offView, hush: v.reveal ? run.hushReveal : inRoom ? run.hushRoom : undefined, px: run.view.px, py: run.view.py, eyes: needsEyes(run.view),
          // (ENG-DOTQ: a kit line about a thing a line the level lays names just ahead waits behind it, dotTips laidAhead)
          laidAhead: (l) => !!l.mech && laidAhead(l.mech, v.hints, v.px, v.travel === 'right' ? 1 : v.travel === 'left' ? -1 : 0),
          // (and a repeat does not start with the level's own line due within her flight and the blink floor's walk ahead, the lead 12:52 and
@@ -83,10 +84,10 @@ index c1fd7396c6..57509df35b 100644
        // a story line counts as heard (and is not said again on a replay) once it has been up 1.5 s
        if (cur && cur.line.source === 'story' && !run.storyMarked && run.clock - cur.startedAt >= 1500) {
 diff --git a/src/game/dotGuide.ts b/src/game/dotGuide.ts
-index 6d04e15b5f..cb8419c975 100644
+index c0428ce5cf..d2e7dfc441 100644
 --- a/src/game/dotGuide.ts
 +++ b/src/game/dotGuide.ts
-@@ -321,6 +321,11 @@ export interface Showing {
+@@ -323,6 +323,11 @@ export interface Showing {
    landedAt?: number;
    /** ENG-CARDLIFE: his x when it landed (onScreen; the last tick's env.px): a card read in full leaves once he has moved LATE.px past it */
    landedX?: number;
@@ -98,7 +99,7 @@ index 6d04e15b5f..cb8419c975 100644
    /** the tap's lesson rides on this card (TAP_HINT): its words are read too */
    hint?: string;
    /** its reading time already had before a thing's first lesson cut it (Waiting.had) */
-@@ -372,6 +377,10 @@ export interface TickEnv {
+@@ -376,6 +381,10 @@ export interface TickEnv {
    hush?(l: GuideLine): boolean;
    /** his world x now: a laid line or an aside more than LATE.px from where it was queued is past its moment (ENG-QUEUE ruling 2) */
    px?: number;
@@ -109,7 +110,7 @@ index 6d04e15b5f..cb8419c975 100644
    /** ENG-DOTQ (the lead's ruling 12-19 12:19 PM): a line the level lays naming this line's thing stands just ahead of him (dotTips.ts
     *  laidAhead): this general line does not start; it waits behind the level's line, and once that has shown the thing is taught */
    laidAhead?(l: GuideLine): boolean;
-@@ -449,6 +458,13 @@ const firstTime = (l: GuideLine): boolean => l.source === 'lesson' || l.source =
+@@ -455,6 +464,13 @@ const teaches = (l: GuideLine): boolean => firstTime(l) || !!l.move || !!l.stage
  const rank = (l: GuideLine): number => (l.laid ? PRIORITY.teach + 0.25 : PRIORITY[l.kind] + (l.stageTeach ? 0.5 : 0));
  /** ENG-CARDLIFE: he has moved on from the card up: more than LATE.px (the line's moment) from his x where it landed */
  const movedOn = (s: Showing, env: TickEnv): boolean => s.landedX !== undefined && env.px !== undefined && Math.abs(env.px - s.landedX) > LATE.px;
@@ -122,8 +123,8 @@ index 6d04e15b5f..cb8419c975 100644
 +  s.line.kind === 'story' && ((s.landedY !== undefined && env.py !== undefined && Math.abs(env.py - s.landedY) > STORY_UP) || !!env.eyes || !!env.nearGoal?.());
  /** how far his x is from the thing a lesson is about (px) */
  const placeOff = (at: LessonPlace, px: number): number => Math.max(0, at.x0 - px, px - at.x1);
- const heldBack = (l: GuideLine, env?: TickEnv): boolean => (!!env?.swinging && l.topic === 'gap' && l.move === 'jump') || (!!env?.laidAhead && general(l) && env.laidAhead(l));
-@@ -545,7 +561,7 @@ export class GuideQueue {
+ const heldBack = (l: GuideLine, env?: TickEnv): boolean => (!!env?.offFeet && !!l.stands) || (!!env?.swinging && l.topic === 'gap' && l.move === 'jump') || (!!env?.laidAhead && general(l) && env.laidAhead(l));
+@@ -551,7 +567,7 @@ export class GuideQueue {
     */
    tap(now: number): boolean {
      const c = this.cur;
@@ -132,7 +133,7 @@ index 6d04e15b5f..cb8419c975 100644
      this.events.push({ type: 'end', show: c, why: 'tapped' });
      this.cur = null;
      this.clearCur = false;
-@@ -847,7 +863,8 @@ export class GuideQueue {
+@@ -853,7 +869,8 @@ export class GuideQueue {
        //  Job 7a: 3-9's "Slide your thumb down to climb down." came back 1,373 px past the vine: he left the bough on the cub's walk,
        //  never climbing down, so its lesson never went stale)
        const back = cur.line.pastX === undefined && at !== undefined && Number.isFinite(at) ? { ...cur.line, pastX: at } : cur.line;
@@ -142,7 +143,7 @@ index 6d04e15b5f..cb8419c975 100644
        this.cur = null;
      }
      this.begin(line, now, 0);
-@@ -1184,7 +1201,10 @@ export class GuideQueue {
+@@ -1192,7 +1209,10 @@ export class GuideQueue {
          const b = this.best(now, env);
          if (b?.line.thing && b.line.kind === 'teach') why = 'yield';
        }
@@ -154,7 +155,7 @@ index 6d04e15b5f..cb8419c975 100644
        this.events.push({ type: 'end', show: cur, why });
        this.cur = null;
        this.clearCur = false;
-@@ -1279,6 +1299,7 @@ export class GuideQueue {
+@@ -1287,6 +1307,7 @@ export class GuideQueue {
      c.onScreen = true;
      c.landedAt = now;
      if (this.lastEnv?.px !== undefined) c.landedX = this.lastEnv.px;
@@ -311,11 +312,11 @@ index 0000000000..b3a5f2e68b
 +  assert.ok(said.includes('w'));
 +});
 diff --git a/tools/inspect/linesSaid.ts b/tools/inspect/linesSaid.ts
-index b2c81a2f81..5fdf3d5280 100644
+index 02d87ca245..6194c3f806 100644
 --- a/tools/inspect/linesSaid.ts
 +++ b/tools/inspect/linesSaid.ts
 @@ -14,9 +14,9 @@ import { FADE_K, GuideQueue, isUrgent, readMs, repeatHoldPx, wholeHoldPx, type G
- import { engineGuideLine } from '../../src/game/dotLines.ts';
+ import { engineGuideLine, passedKeys } from '../../src/game/dotLines.ts';
  import { goalNear, goalTooNear, lessonDotLine, lessonOfLine, lessonSaidBy, lessonStale, lessonsSeen, type LessonId } from '../../src/game/lessons.ts';
  import { DotSay } from '../../src/game/dotSay.ts';
 -import { dotHelp, movesDone, seenSkills } from '../../src/game/dotGuideHelp.ts';
@@ -398,6 +399,377 @@ index b2c81a2f81..5fdf3d5280 100644
          if (ev.type === 'start') { if (row && row.up === null) { row.up = t; row.why = ''; } }
          else { if (row && row.off === null) row.off = t; const l = ev.show.line; if (l.next && (ev.why === 'done' || ev.why === 'read' || ev.why === 'tapped')) say(l.next); }
        }
+-- 
+2.43.0
+
+From 15548cf6d8b3b00c0eadb974ab0b872bae4149e2 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 21:06:18 +0000
+Subject: [PATCH 2/2] An aside may belong to a place (wayside.ts WayBox): said
+ where he stands there, gone about a second after he leaves its height, again
+ if he had not read it; the fern's hint after it, there. 6-8's: the shelf
+ (DIRECT-68) [skip ci]
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01FhBbYNPXPHK3rPFZSTBsJV
+---
+ src/components/dot/DotGuide.tsx | 15 +++++++-
+ src/game/dotGuide.ts            | 12 ++++++
+ src/game/storyReadPlays.test.ts | 22 +++++++++++
+ src/game/wayside.ts             | 50 ++++++++++++++++++++++---
+ src/game/waysidePlace.test.ts   | 65 +++++++++++++++++++++++++++++++++
+ tools/inspect/linesSaid.ts      | 13 +++++--
+ 6 files changed, 165 insertions(+), 12 deletions(-)
+ create mode 100644 src/game/storyReadPlays.test.ts
+ create mode 100644 src/game/waysidePlace.test.ts
+
+diff --git a/src/components/dot/DotGuide.tsx b/src/components/dot/DotGuide.tsx
+index 32003c3664..3102790ee3 100644
+--- a/src/components/dot/DotGuide.tsx
++++ b/src/components/dot/DotGuide.tsx
+@@ -56,7 +56,7 @@ import {
+   type SafeArea,
+   type Target,
+ } from '../../game/dotGuidePerch.ts';
+-import { HURT_WINDOW_MS, dotPresent, dueLine, hidesFern, isHurtFlag, markShown, wasShown, wayCard, waysideApplies, waysideEnabled, type HurtThing, type WayFlag } from '../../game/wayside.ts';
++import { HURT_WINDOW_MS, dotPresent, dueLine, hidesFern, isHurtFlag, markShown, wasShown, wayBox, WayPlace, wayCard, waysideApplies, waysideEnabled, type HurtThing, type WayFlag } from '../../game/wayside.ts';
+ import { findForStage, loadFinds } from '../../game/finds.ts';
+ import { DOT_ATLAS_SIZE, DOT_ATLAS_URL, DOT_FRAMES, flyFrame, warmDot } from '../../game/dotSprite.ts';
+ import { GLOWWORM_URL } from '../../game/lampArt.ts';
+@@ -287,6 +287,9 @@ export class GuideRun {
+   prevHp = -1;
+   storyMarked = false;
+   nextStoryCheck = 0;
++  /** the place this stage's aside belongs to (wayside.ts WayBox), and when its clock last ran */
++  place: WayPlace | null = null;
++  placeAt = 0;
+   // deaths and progress
+   prevLives = -1;
+   alive = { x: 0, y: 0, foe: false, falling: false };
+@@ -395,6 +398,8 @@ export class GuideRun {
+     this.replay = stageCleared(level.id);
+     this.applies = waysideApplies(level);
+     this.here = dotPresent(this.world, this.mini);
++    const box = wayBox(this.world, this.mini);
++    this.place = box ? new WayPlace(box) : null;
+     this.L = wasShown(this.world, this.mini, 'L');
+     this.H = wasShown(this.world, this.mini, 'H');
+     this.I = wasShown(this.world, this.mini, 'I');
+@@ -1758,6 +1763,9 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
+       // story asides (the "Story lines in stages" switch; Dot's help does not silence them)
+       // (not on 7-4's slide: an aside in the banner would cover the flume ahead; its line is in the hall, before it)
+       if (run.applies && run.storyOn && !v.slide && run.clock >= run.nextStoryCheck) {
++        // (the place this stage's line belongs to: left, it and the fern's go, and are said again there if they had not been read)
++        if (run.place?.step(v.py, run.clock - run.placeAt)) for (const f of ['L', 'F'] as const) if (q.leave(storyKey(f), run.clock)) run[f] = false;
++        run.placeAt = run.clock;
+         run.nextStoryCheck = run.clock + 200;
+         if (run.hurtAt >= 0 && run.clock - run.hurtAt > HURT_WINDOW_MS) run.hurtAt = -1;
+         const due = dueLine({
+@@ -1767,6 +1775,9 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
+           playedMs: run.clock,
+           hurtAgoMs: run.hurtAt >= 0 ? run.clock - run.hurtAt : undefined,
+           offFeet: !v.onFeet,
++          px: v.px,
++          py: v.py,
++          lineUnread: q.unread(storyKey('L'), run.clock),
+           lost: run.hurtLost,
+           by: run.hurtBy,
+           things: v.things,
+@@ -1802,7 +1813,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
+               return { key: `${storyKey(due.flag)}:${i + 1}`, text: swapLine(m.text)?.text ?? m.text, kind: 'story', who: m.who, source: 'story', waitMs: 60000, next: reply(i + 1) };
+             };
+             // (the fern card is about the stage's hidden find: once its fern is behind him the card is old news, ENG-DQ)
+-            const fernX = due.flag === 'F' ? hiddenFindX(v.collectibles) : undefined;
++            const fernX = due.flag === 'F' && !run.place ? hiddenFindX(v.collectibles) : undefined;
+             run.say({ key: storyKey(due.flag), text: sw?.text ?? due.line.text, kind: due.flag === 'F' ? 'info' : 'story', who: due.line.who, source: 'story', ...wayCard(due.flag), next: reply(0), ...(fernX !== undefined ? { pastX: fernX } : {}) });
+           }
+         }
+diff --git a/src/game/dotGuide.ts b/src/game/dotGuide.ts
+index d2e7dfc441..d2b6c6e803 100644
+--- a/src/game/dotGuide.ts
++++ b/src/game/dotGuide.ts
+@@ -847,6 +847,18 @@ export class GuideQueue {
+     }
+   }
+ 
++  /** (WayPlace) he has left the place this line belongs to: it goes, up or waiting. True when it had not been read whole (it may be said again) */
++  leave(key: string, now: number): boolean {
++    const unread = this.unread(key, now);
++    this.clear((l) => l.key === key, now, true);
++    return unread;
++  }
++  /** it waits its turn, or is up and has not had its reading time */
++  unread(key: string, now: number): boolean {
++    const c = this.cur?.line.key === key ? this.cur : null;
++    return c ? now - c.startedAt < readMs(c.line.text) || (this.seesScreen && !c.onScreen) : this.waiting.some((w) => w.line.key === key);
++  }
++
+   /**
+    * A want is calmed (engine.ts GuideOpts `closes`): every line about it (GuideLine.about), up or waiting, a card that waits to be
+    * tapped too, is done at once, and its calmed line (`line`, when it has one) is said AT ONCE, while the animal is in view. A line up
+diff --git a/src/game/storyReadPlays.test.ts b/src/game/storyReadPlays.test.ts
+new file mode 100644
+index 0000000000..bb8f0d5e5e
+--- /dev/null
++++ b/src/game/storyReadPlays.test.ts
+@@ -0,0 +1,22 @@
++/**
++ * NO TIP IS LOST TO A STORY CARD THAT LEFT (ENG-W5T; the lead, 12-23): 1-4 says its flag's tip in every play that has it to say, of the eight a level is counted by
++ * (tools/inspect/linesSaid.ts PLAYS: a grown-up and a kid, both settings, both shapes, new and played saves). A read aside ended outright on the climb there
++ * left an empty screen for it: it waited out the gap between two lines and was never said, in 2 of the 8. And in every play the aside before it does leave.
++ * (A played save knows flags: it has no such tip, so four plays have it. On Easy another line has always cut it after 2 to 3 s; on Normal it is read whole.)
++ *   npx tsx --test src/game/storyReadPlays.test.ts      (about 30 s)
++ */
++import { test } from 'node:test';
++import assert from 'node:assert/strict';
++import { linesSaid, PLAYS } from '../../tools/inspect/linesSaid.ts';
++
++test("1-4: the flag's tip is said in every play of a new save, read whole on Normal; the aside before it is off the screen once read, on the climb", () => {
++  let left = 0, said = 0;
++  for (const [bot, setting, shape, save] of PLAYS) {
++    const r = linesSaid('1-4', bot, setting, { upright: shape === 'upright', played: save === 'played' }), at = `${bot} ${setting} ${shape} ${save}`;
++    const flag = r.cards.filter((c) => /^A flag!/.test(c.text)), aside = r.cards.filter((c) => c.kind === 'story' && !c.tap);
++    if (save === 'new') { said++; assert.ok(flag.some((c) => c.seen >= (setting === 'normal' ? c.takes - 0.1 : 1.5)), `${at}: ${JSON.stringify(flag)}`); }
++    for (const c of aside) { assert.ok(c.over < 0.2, `${at}: "${c.text}" stood read over a climb or a leap ${c.over.toFixed(1)} s`); left++; }
++  }
++  assert.equal(said, 4);
++  assert.ok(left >= 6, `${left} asides seen`);
++});
+diff --git a/src/game/wayside.ts b/src/game/wayside.ts
+index 802fbab385..0681256f47 100644
+--- a/src/game/wayside.ts
++++ b/src/game/wayside.ts
+@@ -26,6 +26,31 @@ import { ctestEnabled } from './playRecorder.ts';
+ 
+ /** where a stage's line is due: at the start, halfway, near the exit, or `on` a moment of play its data names (StageWay.on) */
+ export type WayAt = 'start' | 'half' | 'near' | 'on';
++/**
++ * A PLACE of the level a line belongs to (world px; `y0` to `y1` the floors he stands on there), instead of a share of the road: said once he stands in it, and gone,
++ * up or waiting, when his feet have been out of its height PLACE.leftMs (WayPlace). Not read whole by then, it is said again if he comes back. On a road that
++ * climbs a share is no place: 6-8's last aside came on the climb to its shelf and stood on into the hardest part (DIRECT-68). The fern's hint of such a stage
++ * is said there too, after the stage's own line, never at the start
++ */
++export interface WayBox { x0: number; x1: number; y0: number; y1: number }
++export const PLACE = { leftMs: 1000, slack: 12 } as const;
++const highIn = (b: WayBox, py: number): boolean => py >= b.y0 - PLACE.slack && py <= b.y1 + PLACE.slack;
++/** he stands in it */
++export const standsIn = (b: WayBox, px: number, py: number, onFeet: boolean): boolean => onFeet && px >= b.x0 && px <= b.x1 && highIn(b, py);
++/** the clock of one place: step() is true the once he has been out of its height PLACE.leftMs, after he has been in it */
++export class WayPlace {
++  private was = false;
++  private out = 0;
++  constructor(readonly box: WayBox) {}
++  step(py: number, dtMs: number): boolean {
++    if (highIn(this.box, py)) { this.was = true; this.out = 0; return false; }
++    if (!this.was) return false;
++    this.out += dtMs;
++    if (this.out < PLACE.leftMs) return false;
++    this.was = false;
++    return true;
++  }
++}
+ /** which line of a stage: L its scripted line, H the aside after a fall (the letters after it the next ones, where a world has them: WorldWay.each), F the
+  *  hint that a Hush Fern is hiding something here */
+ export type WayFlag = 'L' | 'H' | 'I' | 'J' | 'K' | 'M' | 'N' | 'P' | 'F';
+@@ -48,7 +73,7 @@ export interface WayLine {
+   text: string;
+ }
+ interface StageWay extends WayLine {
+-  at: WayAt;
++  at: WayAt | WayBox;
+   /** an exchange: said after this line, one bubble each, in turn */
+   more?: WayLine[];
+   /** `at: 'on'`: the moment of play the line waits for, as the engine names it (GuideView.moments, e.g. 'cast:punch': the first animal
+@@ -75,7 +100,7 @@ interface WorldWay {
+ 
+ const dot = (at: WayAt, text: string): StageWay => ({ at, who: 'Dot', text });
+ const pokey = (at: WayAt, text: string): StageWay => ({ at, who: 'Pokey', text });
+-const petal = (at: WayAt, text: string): StageWay => ({ at, who: 'Petal', text });
++const petal = (at: WayAt | WayBox, text: string): StageWay => ({ at, who: 'Petal', text });
+ const flicker = (at: WayAt, text: string): StageWay => ({ at, who: 'Flicker', text });
+ /** Dot's line on a moment of play (StageWay.on) */
+ const dotOn = (on: string, text: string): StageWay => ({ at: 'on', on, who: 'Dot', text });
+@@ -219,7 +244,8 @@ export const WAYSIDE: Record<number, WorldWay> = {
+       // (Flicker lights the roots from here on: STORY-REVIEW-2026-10-27.md item 6, word for word)
+       6: flicker('start', 'Don\'t look at me. Look where I\'m lighting.'),
+       7: petal('half', 'The sealed note sits in the satchel. He doesn\'t touch it. He knows exactly where it is.'),
+-      8: petal('near', 'He saves Dot\'s spot. Flicker takes it. Roomy, for a firefly.'),
++      // (on the shelf of beat 8, both settings: DIRECT-68's test holds the shelf there)
++      8: petal({ x0: 1815, x1: 2136, y0: 1170, y1: 1170 }, 'He saves Dot\'s spot. Flicker takes it. Roomy, for a firefly.'),
+       9: pokey('start', 'Blackwater. Dot would have a name for it. Something rude. I\'m trying to think of one for her.'),
+     },
+     hurt: [
+@@ -332,10 +358,16 @@ export function waysideApplies(level: { worldIndex: number; miniIndex: number; s
+   return !!WAYSIDE[level.worldIndex];
+ }
+ 
+-export function stageLine(world: number, mini: number): (WayLine & { at: WayAt; more?: WayLine[]; on?: string }) | undefined {
++export function stageLine(world: number, mini: number): (WayLine & { at: WayAt | WayBox; more?: WayLine[]; on?: string }) | undefined {
+   return WAYSIDE[world]?.stages[mini];
+ }
+ 
++/** the place its line belongs to, if it has one */
++export function wayBox(world: number, mini: number): WayBox | undefined {
++  const at = stageLine(world, mini)?.at;
++  return typeof at === 'object' ? at : undefined;
++}
++
+ /** the aside after the first fall in a stage: a stable pick from this world's pool, so the same stage always says the same thing */
+ export function hurtLine(world: number, mini: number): WayLine | undefined {
+   const h = hurtLines(world, mini)[0];
+@@ -419,6 +451,11 @@ export interface WayProbe {
+   hurtAgoMs?: number;
+   /** he is not on his feet: the line about it waits till he stands, as long as it is still news (HURT_WINDOW_MS) (ENG-W6LEAF) */
+   offFeet?: boolean;
++  /** where he is (px his middle, py his feet), for a line that belongs to a place (WayBox) */
++  px?: number;
++  py?: number;
++  /** the stage's own line waits, or is up and not read yet: the fern's hint, said at the same place, comes after it */
++  lineUnread?: boolean;
+   /** the hearts it took (unset: not told, one) */
+   lost?: number;
+   /** what took them, where a line names it */
+@@ -447,7 +484,8 @@ export interface WayProbe {
+ const hers = (p: WayProbe, l: WayLine & { more?: readonly WayLine[] }): boolean => !!p.dotAway && (l.who === 'Dot' || !!l.more?.some((m) => m.who === 'Dot'));
+ export function dueLine(p: WayProbe): { flag: WayFlag; line: WayLine & { more?: WayLine[] } } | null {
+   // the fern's hint comes first, at the very start, and only while the fern is still waiting to be found
+-  if (p.fernOpen && !p.shownF && p.playedMs >= START_AFTER_MS) {
++  const box = wayBox(p.world, p.mini), here = !!box && standsIn(box, p.px ?? NaN, p.py ?? NaN, !p.offFeet);
++  if (p.fernOpen && !p.shownF && (box ? here && p.shownL && !p.lineUnread : p.playedMs >= START_AFTER_MS)) {
+     const line = fernLine(p.world, p.mini);
+     if (line && !hers(p, line)) return { flag: 'F', line };
+   }
+@@ -459,7 +497,7 @@ export function dueLine(p: WayProbe): { flag: WayFlag; line: WayLine & { more?:
+   }
+   const s = stageLine(p.world, p.mini);
+   if (s && !p.shownL && !hers(p, s)) {
+-    const ready = s.at === 'on' ? !!s.on && !!p.moments?.includes(s.on)
++    const ready = typeof s.at === 'object' ? here : s.at === 'on' ? !!s.on && !!p.moments?.includes(s.on)
+       : s.at === 'start' ? p.playedMs >= START_AFTER_MS : s.at === 'half' ? p.ratio >= HALF_AT : p.ratio >= NEAR_AT;
+     if (ready) return { flag: 'L', line: { who: s.who, text: s.text, ...(s.more ? { more: s.more } : {}) } };
+   }
+diff --git a/src/game/waysidePlace.test.ts b/src/game/waysidePlace.test.ts
+new file mode 100644
+index 0000000000..df653114aa
+--- /dev/null
++++ b/src/game/waysidePlace.test.ts
+@@ -0,0 +1,65 @@
++/**
++ * AN ASIDE THAT BELONGS TO A PLACE (wayside.ts WayBox; DIRECT-68 and the lead, 12-23): said once he stands there, gone, up or waiting, about a second after
++ * his feet leave its height, said again there if he had not had time to read it; the fern's hint after it, at the same place, never at the start. Played as
++ * the page plays it (DotGuide.tsx: a check every 200 ms, Dot lands 0.6 s after a card starts, Tips' 30 s gap), on 6-8's own row.
++ */
++import { test } from 'node:test';
++import assert from 'node:assert/strict';
++import { FADE_K, GUIDE, GuideQueue, readMs, TIPS_GAP_MS, type GuideLine } from './dotGuide.ts';
++import { dueLine, PLACE, standsIn, stageLine, wayBox, wayCard, WayPlace } from './wayside.ts';
++
++const [W, M] = [6, 8], BOX = wayBox(W, M)!, SHELF = BOX.y0, MID = (BOX.x0 + BOX.x1) / 2;
++type At = { px: number; py: number; air?: boolean };
++/** his way by the second; what went up and came down, and when (s) */
++function play(at: (t: number) => At, secs: number): Array<{ key: string; on: number; off: number }> {
++  const q = new GuideQueue(true, TIPS_GAP_MS), place = new WayPlace(BOX), shown = { L: false, F: false }, log: Array<{ key: string; on: number; off: number }> = [];
++  q.fadeK = FADE_K; q.readDone = true; q.seesScreen = true;
++  let landed = -1, last = 0;
++  for (let ms = 0; ms < secs * 1000; ms += 33) {
++    const { px, py, air } = at(ms / 1000), cur = q.tick(ms, { danger: false, moveCount: () => 0, px, py });
++    if (cur && landed !== cur.n && ms - cur.startedAt >= GUIDE.flyMs) { landed = cur.n; q.onScreen(ms); }
++    if (ms - last >= 200) {
++      if (place.step(py, ms - last)) for (const f of ['L', 'F'] as const) if (q.leave(`story:${f}`, ms)) shown[f] = false;
++      last = ms;
++      const due = dueLine({ world: W, mini: M, ratio: 0.9, playedMs: ms, px, py, offFeet: !!air, shownL: shown.L, shownH: true, fernOpen: true, shownF: shown.F, lineUnread: q.unread('story:L', ms) });
++      if (due && !q.has(`story:${due.flag}`)) {
++        shown[due.flag as 'L' | 'F'] = true;
++        q.push({ key: `story:${due.flag}`, text: due.line.text, kind: due.flag === 'F' ? 'info' : 'story', who: due.line.who, source: 'story', ...wayCard(due.flag) } as GuideLine, ms);
++      }
++    }
++    for (const e of q.drain()) if (e.type === 'start') log.push({ key: e.show.line.key, on: ms / 1000, off: Infinity }); else log.findLast((l) => l.key === e.show.line.key)!.off = ms / 1000;
++  }
++  return log;
++}
++const below = { px: MID, py: SHELF + 600 }, there = { px: MID, py: SHELF };
++
++test('said where he stands in it: not past it, not in the air over it, not at the start, nor at a share of the road', () => {
++  assert.ok(standsIn(BOX, MID, SHELF, true));
++  for (const [x, y, feet] of [[BOX.x0 - 5, SHELF, true], [BOX.x1 + 5, SHELF, true], [MID, SHELF + 40, true], [MID, SHELF - 40, true], [MID, SHELF, false]] as const) assert.equal(standsIn(BOX, x, y, feet), false, `${x}, ${y}, ${feet}`);
++  assert.deepEqual(play(() => below, 60), [], 'below it all through: nothing, the fern neither');
++});
++
++test('on the shelf: his line, whole, and then the fern', () => {
++  const log = play((t) => (t < 10 ? below : there), 60), read = readMs(stageLine(W, M)!.text) / 1000;
++  assert.deepEqual(log.map((l) => l.key), ['story:L', 'story:F']);
++  assert.ok(log[0].on >= 10 && log[0].on < 10.6, `up at ${log[0].on}`);
++  assert.ok(log[1].on - log[0].on >= read && log[1].on - log[0].on < read + 2, `the fern ${(log[1].on - log[0].on).toFixed(1)} s after it, read in ${read}`);
++});
++
++test('he climbs on before he has read it: gone about a second later, waiting ones too; back there, it is said again, once', () => {
++  const log = play((t) => (t < 5 ? below : t < 9 ? there : t < 30 ? { px: MID, py: SHELF - 500 } : there), 90);
++  assert.equal(log[0].key, 'story:L');
++  // (looked at every 0.2 s, as the page does)
++  assert.ok(Math.abs(log[0].off - 9 - PLACE.leftMs / 1000) <= 0.3, `gone at ${log[0].off}`);
++  assert.ok(!log.some((l) => l.on > 10.5 && l.on < 30), 'nothing on the way up');
++  assert.deepEqual(log.slice(1).map((l) => l.key), ['story:L', 'story:F']);
++  assert.ok(log[1].on >= 30);
++});
++
++test('a hop, or a short drop and back, does not take it; read, it is not said again', () => {
++  const hop = play((t) => (t < 5 ? below : (t % 2) < 0.7 ? { px: MID, py: SHELF - 90, air: true } : there), 13);
++  assert.equal(hop.filter((l) => l.key === 'story:L').length, 1);
++  assert.ok(hop[0].off > 11, `up till ${hop[0].off}`);
++  const again = play((t) => (t < 5 ? below : t < 16 ? there : t < 25 ? below : there), 120);
++  assert.equal(again.filter((l) => l.key === 'story:L').length, 1, 'read once');
++});
+diff --git a/tools/inspect/linesSaid.ts b/tools/inspect/linesSaid.ts
+index 6194c3f806..2e554f9248 100644
+--- a/tools/inspect/linesSaid.ts
++++ b/tools/inspect/linesSaid.ts
+@@ -21,7 +21,7 @@ import { findTarget } from '../../src/game/dotGuidePerch.ts';
+ import { laidAhead, laidSoon } from '../../src/game/dotTips.ts';
+ import { thingBehind } from '../../src/game/dotBehind.ts';
+ import { SPEAKER_KIND, speakerOn } from '../../src/game/speaker.ts';
+-import { dotPresent, dueLine, wayCard, type WayFlag } from '../../src/game/wayside.ts';
++import { dotPresent, dueLine, hidesFern, wayBox, wayCard, WayPlace, type WayFlag } from '../../src/game/wayside.ts';
+ import { CAST_BOTS } from './castBots.ts';
+ import { firstTimer } from './firsttimer.ts';
+ 
+@@ -50,6 +50,8 @@ export function linesSaid(id: string, bot: keyof typeof CAST_BOTS, setting: 'nor
+   const rows = new Map<string, SaidRow>(), ways = new Map<string, SaidRow>(), byKey = new Map<string, SaidRow>();
+   let q!: GuideQueue, dot!: DotSay, eng: Eng = null, clock = 0, ratio = 0, t = 0;
+   const v = emptyGuideView(), moves = new MoveWatch(), shownWay = new Set<WayFlag>();
++  const box = wayBox(world, mini);
++  let place = box ? new WayPlace(box) : null, placeAt = 0;
+   let wasReveal = false, airMs = 0, nextWay = 0;
+   const watch = new Map<GuideLine['key'], { line: GuideLine; at: number; row: SaidRow }>();
+   const say = (l: GuideLine, row?: SaidRow) => {
+@@ -61,7 +63,7 @@ export function linesSaid(id: string, bot: keyof typeof CAST_BOTS, setting: 'nor
+   const G = GameEngine.prototype as unknown as { update(dt: number): void }, U = G.update;
+   const hook = (e: Eng) => {
+     // (an engine the bot only looks at comes before the one it plays: the last one counts)
+-    eng = e; cards = []; rows.clear(); ways.clear(); byKey.clear(); watch.clear(); shownWay.clear(); clock = 0; t = 0; ratio = 0;
++    eng = e; cards = []; place = box ? new WayPlace(box) : null; placeAt = 0; rows.clear(); ways.clear(); byKey.clear(); watch.clear(); shownWay.clear(); clock = 0; t = 0; ratio = 0;
+     q = new GuideQueue(true);
+     q.fadeK = FADE_K; q.readDone = true; q.seesScreen = true; q.tapHint = !tapLearned();
+     dot = new DotSay(q, dotHelp(), seenSkills(), movesDone(), true);
+@@ -126,14 +128,17 @@ export function linesSaid(id: string, bot: keyof typeof CAST_BOTS, setting: 'nor
+       moves.step(v);
+       airMs = v.grounded || v.climbing || v.swinging || v.hanging || v.gliding ? 0 : airMs + 1000 / 30;
+       if (clock >= nextWay) {
++        // (an aside that belongs to a place, and the fern's there: DotGuide.tsx does the same)
++        if (place?.step(v.py, clock - placeAt)) for (const f of ['L', 'F'] as const) if (q.leave(`story:${f}`, clock)) shownWay.delete(f);
++        placeAt = clock;
+         nextWay = clock + 200;
+         const has = (f: WayFlag) => shownWay.has(f);
+-        const due = dueLine({ world, mini, ratio, playedMs: clock, things: v.things, shownL: has('L'), shownH: has('H'), shownI: has('I'), shownJ: has('J'), shownK: has('K'), shownM: has('M'), shownN: has('N'), shownP: has('P'), fernOpen: false, shownF: true, moments: v.moments } as never);
++        const due = dueLine({ world, mini, ratio, playedMs: clock, things: v.things, shownL: has('L'), shownH: has('H'), shownI: has('I'), shownJ: has('J'), shownK: has('K'), shownM: has('M'), shownN: has('N'), shownP: has('P'), fernOpen: !!place && hidesFern(world, mini), shownF: has('F'), px: v.px, py: v.py, offFeet: !v.onFeet, lineUnread: q.unread('story:L', clock), moments: v.moments } as never);
+         if (due && !q.has(`story:${due.flag}`)) {
+           shownWay.add(due.flag);
+           const row: SaidRow = { text: due.line.text, at: `aside ${due.flag}`, sent: t, up: null, off: null, seen: 0, takes: 0, why: 'waiting at the end', x: Math.round(v.px) };
+           ways.set(due.line.text, row);
+-          say({ key: `story:${due.flag}`, text: due.line.text, kind: 'story', who: due.line.who, source: 'story', ...wayCard(due.flag) } as GuideLine, row);
++          say({ key: `story:${due.flag}`, text: due.line.text, kind: due.flag === 'F' ? 'info' : 'story', who: due.line.who, source: 'story', ...wayCard(due.flag) } as GuideLine, row);
+         }
+       }
+       if (v.reveal && !wasReveal && q.cur?.line.kind === 'story') { const { line: l, away } = q.cur; q.clear((k) => k.key === l.key, clock, true); if (!away) q.push(l, clock); }
 -- 
 2.43.0
 

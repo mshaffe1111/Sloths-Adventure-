@@ -1,6 +1,6 @@
 # ENG-W5T: World 5's small engine asks, 12-22
 
-**12-23, latest: a read story card leaves the screen, stopped at 2:54 PM: `REPORT-card-life.md`.**
+**12-23, latest: World 6: narrow piers `REPORT-w6-piers.md`; a read story card leaves the screen, and an aside tied to a place, `REPORT-card-life.md`.**
 
 **12-23: Dot and her card are never over him: `REPORT-card.md`. The moonflower and the net: `REPORT-moon-net.md`. 2-8 on the page and the rooms nobody has played: `REPORT-2-8.md`.** Below is 12-22.
 
