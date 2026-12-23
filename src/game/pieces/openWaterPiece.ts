@@ -99,7 +99,7 @@ export class OpenWaterPiece implements StagePiece {
     this.platforms = stage.platforms;
     this.beds = this.rows.map((r) => (r.kind === 'clear' || swimsGray(r, stage.openWater!) ? bedsOf(r, stage.platforms) : []));
     this.stands = this.rows.map((r) => (r.kind === 'clear' ? standsOf(r, stage.platforms) : []));
-    this.roots = this.rows.map((r) => (r.roots ?? []).flatMap((q, k) => rootLook(q.x0, q.x1, r.y - q.up, k, q.up)));
+    this.roots = this.rows.map((r) => (r.roots ?? []).flatMap((q, k) => rootLook(q.x0, q.x1, r.y - q.up, k, q.up).map((l) => (q.wet !== undefined ? { ...l, wet: { y: r.y, up: q.wet } } : l))));
     if (this.rows.some((r) => r.roots?.length || r.dress?.length)) stiltArtReady();
     this.laidAt = this.rows.map((r) => r.y);
     this.dress = this.rows.map((r) => r.dress?.filter((d) => d.n !== 'stilt'));

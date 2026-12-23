@@ -12,7 +12,7 @@ import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece
 import type { GeneratedStage } from '../stageGenerator.ts';
 import type { OpenWaterRow } from '../openWater.ts';
 import type { Platform } from '../types.ts';
-import { drawRope, stiltArtReady } from '../w6StiltArt.ts';
+import { drawRope, drawRopeBent, stiltArtReady } from '../w6StiltArt.ts';
 import { drawAfter } from '../ringsArt.ts';
 import { putPost, warmBaskets } from '../basketArt.ts';
 import { BOARD, dipAt, fallenAt, holdOf, letGo, loadAt, odd, plankAt, plankCount, planksOf, PLANKS, sagAt, type PlankPose } from '../plankWalk.ts';
@@ -80,6 +80,18 @@ export interface WalkNow {
 interface HungNow { p: Platform; /** s since he landed, under 0: nobody on it; how far down, how far it leans */ s: number; down: number; lean: number; ups: readonly [number, number] }
 /** the underside of the lowest floor over (x, y): where a liana ends; none: it runs on */
 const overIt = (all: readonly Platform[], x: number, y: number): number => all.reduce((a, q) => (q.type === 'solid' && x > q.x && x < q.x + q.width && q.y + q.height < y ? Math.max(a, q.y + q.height - 4) : a), -Infinity);
+/** how thick the old rope is (px) */
+const ROPE = 8;
+/** a broken rope `t` s after it let go: held at (x, y), `long`, swung down from where it lay (`way` 1: it lay to the right) and hanging; six lengths, all of it `long` */
+export function brokenRope(x: number, y: number, way: number, t: number, long: number): Array<readonly [number, number]> {
+  const out: Array<readonly [number, number]> = [[x, y]], n = 6, fall = Math.exp(-4.2 * t) * Math.cos(t * 5.5);
+  for (let i = 1; i <= n; i++) {
+    // (its loose end is always a little behind the rest of it)
+    const a = Math.PI / 2 - (Math.PI / 2) * fall * (0.55 + (0.45 * i) / n), [px, py] = out[i - 1];
+    out.push([px + (way * Math.cos(a) * long) / n, py + (Math.sin(a) * long) / n]);
+  }
+  return out;
+}
 /** where what it hangs on is tied: where its level says, or to the floor over it, or out of sight */
 const upTo = (all: readonly Platform[], p: Platform, x: number): number => (typeof p.ropes === 'number' ? p.ropes : overIt(all, x, p.y));
 
@@ -230,7 +242,7 @@ export class PlankPiece implements StagePiece {
     if (p.ropes !== undefined) {
       // (made fast round a peg where it is tied, when a level says where)
       const peg = p.ropes === up ? pic('peg') : null;
-      drawRope(ctx, x, up, y, 8, false);
+      drawRope(ctx, x, up, y, ROPE, false);
       if (peg) ctx.drawImage(peg, x - 13, up - 13, 26, 26);
       return;
     }
@@ -270,6 +282,11 @@ export class PlankPiece implements StagePiece {
   /** what is left: two rope ends at each side, swung down and hanging */
   private ends(ctx: CanvasRenderingContext2D, w: WalkNow) {
     const p = w.p, t = w.broke;
+    if (p.ropes !== undefined) {
+      // (the very rope it hung on, one at each side)
+      for (const [e, way] of [[w.ends[0], 1], [w.ends[1], -1]] as const) drawRopeBent(ctx, brokenRope(e.x, p.y + (e.by === 'liana' ? 4 : -6), way, t, 112 * Math.min(1, p.width / 200)), ROPE);
+      return;
+    }
     ctx.lineCap = 'round';
     ctx.beginPath();
     for (const [x, way, d] of [[w.ends[0].x, 1, 1], [w.ends[1].x, -1, 1], [w.ends[0].x, 1, 21], [w.ends[1].x, -1, 21]] as const) {
