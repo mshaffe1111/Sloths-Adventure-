@@ -10,6 +10,7 @@
  */
 import { NET, netJoins } from '../../src/game/net.ts';
 import { swimView } from '../../src/game/openWater.ts'; // (ENG-SWIM)
+import { clawChains, clawLinks } from '../../src/game/clawReach.ts'; // (ENG-W6CLAW)
 import { validateAsJudged, jumpOK, lianaCaught, lineLinks, type CheckGraph } from '../../src/game/levelCheck.ts';
 import { missionOf, skillHeldAt } from '../../src/game/skills.ts';
 import { lesserArcs } from '../../src/game/gen2/reach.ts';
@@ -403,6 +404,8 @@ export function findRoute(stage: Stage, targets: Array<{ x: number; y: number }>
     if (jetty && street) { addEdge(keyOf(jetty), keyOf(street), 'wheel'); added++; }
   }
   // soldiers' lines over the white (4-4, ENG-44A): two ledges joined by a chain of lines and hanging lines (lineChains) are a rope's
+  // (ENG-W6CLAW: ledges joined by the undersides of marked roots, rolled to, caught, let go of)
+  if (stage.clawRoots?.length) for (const [a, b] of clawChains(clawLinks(stage.clawRoots, plats, skillHeldAt('glide', missionOf(stage.config.id))))) { const A = plats.find((q) => q.id === a), B = plats.find((q) => q.id === b); if (A && B) { addEdge(keyOf(A), keyOf(B), 'rope'); added++; } }
   for (const [a, b] of lineChains(stage, walkable)) { addEdge(keyOf(a), keyOf(b), 'rope'); added++; }
   // shimmy ropes: the two ledges they join (generously: the check asks for an exact fit, and only once every player has the skill)
   for (const r of stage.ropes ?? []) {

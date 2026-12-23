@@ -163,17 +163,14 @@ export function rowExtras(petals: readonly Collectible[]): Set<Collectible> {
 /** petals closer than this read as one clump: one of them goes */
 export const CLUMP_GAP = 50;
 
-/** petals a stage lays close on purpose and keeps whole: 5-3's orchid cups (petalPass.ts fills it) */
-export const KEEP = new WeakSet<Collectible>();
-
-/** of petals closer than CLUMP_GAP, all but one (the first along the route stays; a KEEP one never goes) */
+/** of petals closer than CLUMP_GAP, all but one (the first along the route stays) */
 export function clumpExtras(petals: readonly Collectible[]): Set<Collectible> {
   const out = new Set<Collectible>();
   const ps = [...petals].sort((a, b) => a.x - b.x || a.y - b.y);
   for (let i = 0; i < ps.length; i++) {
     if (out.has(ps[i])) continue;
     for (let k = i + 1; k < ps.length && ps[k].x - ps[i].x < CLUMP_GAP; k++) {
-      if (!out.has(ps[k]) && !KEEP.has(ps[k]) && Math.hypot(ps[k].x - ps[i].x, ps[k].y - ps[i].y) < CLUMP_GAP) out.add(ps[k]);
+      if (!out.has(ps[k]) && Math.hypot(ps[k].x - ps[i].x, ps[k].y - ps[i].y) < CLUMP_GAP) out.add(ps[k]);
     }
   }
   return out;
@@ -397,7 +394,6 @@ export function markWalked(stage: GeneratedStage): number {
   return off;
 }
 function walkedPetal(stage: GeneratedStage, ws: SpanStage, spans: readonly FallSpan[], c: Collectible): boolean {
-  if (KEEP.has(c)) return true;
   const p = stage.platforms.filter((q) => !q.broken && q.type !== 'bouncy' && c.x >= q.x && c.x <= q.x + q.width && q.y - c.y > 0 && q.y - c.y <= 60).sort((a, b) => a.y - b.y)[0];
   if (!p) return !inFall(spans, c);
   if (p.type !== 'solid' && p.type !== 'fragile') return true;

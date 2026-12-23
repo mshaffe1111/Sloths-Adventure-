@@ -1,0 +1,2 @@
+sideways one 5-1 x1: middle 27.1 p95 33.8 worst 52.7 | over 60: 
+sideways 5-1: pictures unpacked on the main thread inside a frame: 0, 0 ms in all; off it or between frames: 6
