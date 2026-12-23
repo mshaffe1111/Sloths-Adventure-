@@ -1615,7 +1615,9 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
         for (let k = ids.length; k < Math.ceil(dugCols(h) / 2) * (h.rows.length - 1); k++) ids.push(lays({ x: h.x0, y: dugTop(h, h.rows.length) + 40, w: 10, h: 10 }, true));
         h.falls.stands?.forEach((what, c) => { if (what) pick(what === 'heart' ? { type: 'heart', x: h.x0 + (c + 0.5) * DUG_BAY.w, y: h.y - 34 } : { type: 'flower', botanicalVariant: 'orchid', x: h.x0 + (c + 0.5) * DUG_BAY.w, y: h.y - 34 }); });
       }
-      dugs.push({ ...h, ...(h.falls ? { blocks: ids } : {}) });
+      // (petals in its rock: where they come to lie is known when it has fallen, dugFinds.ts)
+      const finds = Array.from({ length: h.falls?.finds ?? 0 }, (_, k) => { pick({ type: 'flower', botanicalVariant: 'orchid', x: h.x0 + (k + 1.5) * DUG_BAY.w, y: dugTop(h, h.rows.length) - DUG_BAY.h / 2, hidden: true }); return cid - 1; });
+      dugs.push({ ...h, ...(h.falls ? { blocks: ids } : {}), ...(finds.length ? { finds } : {}) });
       dugOwn.push(ids);
     }
     if ((b.nights?.length ?? 0) > 1) throw new Error(`direct level ${config.id}: beat '${b.name}' has ${b.nights!.length} nights: one`);

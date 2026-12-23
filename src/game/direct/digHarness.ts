@@ -7,7 +7,7 @@
 import type { DirectLayout, Setting } from './lay.ts';
 import { DEEP_FALLS, DUG_ROW, fallLayout } from './dugHarness.ts';
 import { BAY, topOf } from '../dugHall.ts';
-import { DIG_DEEP, DIG_FIRST, DIG_SECOND, DigGame, type DigSpec } from '../pictures/dig.ts';
+import { DIG_DEEP, DIG_FIRST, DIG_SECOND, DIG_SHORT, DigGame, type DigSpec } from '../pictures/dig.ts';
 import type { Stand } from '../pictures/picture.ts';
 import type { MaterialId } from '../pictures/materials.ts';
 
@@ -28,7 +28,7 @@ export function digToyLayout(_s: Setting, kind = 'dig', seed = 1, material: Mate
 }
 
 /** the three digs, what stands on the third's hall, whether the floors between his own tunnels crack (he rides them down), and the square beside the face, where each hall's way out begins (the first ends without him in it: H6) */
-const DIGS: Readonly<Record<string, { spec: DigSpec; door: { c: number; r: number }; stands?: readonly Stand[]; cracks?: boolean }>> = { dig: { spec: DIG_FIRST, door: { c: 7, r: 6 }, cracks: true }, 'dig-second': { spec: DIG_SECOND, door: { c: 7, r: 7 }, cracks: true }, 'dig-deep': { spec: DIG_DEEP, door: { c: 7, r: 2 }, stands: DEEP_FALLS.stands } };
+const DIGS: Readonly<Record<string, { spec: DigSpec; door: { c: number; r: number }; stands?: readonly Stand[]; cracks?: boolean; finds?: number }>> = { dig: { spec: DIG_FIRST, door: { c: 7, r: 6 }, cracks: true }, 'dig-short': { spec: DIG_SHORT, door: { c: 7, r: 4 }, cracks: true }, 'dig-second': { spec: DIG_SECOND, door: { c: 7, r: 7 }, cracks: true, finds: 3 }, 'dig-deep': { spec: DIG_DEEP, door: { c: 7, r: 2 }, stands: DEEP_FALLS.stands } };
 export const isDig = (kind: string): boolean => kind in DIGS || kind === THREE;
 /** the three of them on one road, each hall where the way out of the last one comes out */
 const THREE = 'dig-three';
@@ -39,13 +39,13 @@ export const THREE_GAP = 900;
  */
 export function digHallLayout(_s: Setting, kind = 'dig', seed = 1, material: MaterialId = 'stone'): DirectLayout {
   if (kind === THREE) return threeDigsLayout(_s, seed, material);
-  const { spec, door, stands, cracks } = DIGS[kind], g = new DigGame(spec), L = fallLayout({ door, stands, cracks, rock: spec.rows.flatMap((_, y) => (y ? [...Array(g.cols)].flatMap((_q, x) => (g.rock[g.at(x, y)] ? [{ x, y }] : [])) : [])) });
+  const { spec, door, stands, cracks, finds } = DIGS[kind], g = new DigGame(spec), L = fallLayout({ door, stands, cracks, ...(finds ? { finds } : {}), rock: spec.rows.flatMap((_, y) => (y ? [...Array(g.cols)].flatMap((_q, x) => (g.rock[g.at(x, y)] ? [{ x, y }] : [])) : [])) }, spec.rows.length - 1);
   return { ...L, gray: true, spawn: { x: DUG_ROW.x0 - 240, floor: DUG_ROW.y }, beats: L.beats.map((b) => ({ ...b, pictures: [{ x: DUG_ROW.x0 + BAY.w / 2, floor: DUG_ROW.y, kind, seed, material, stands }] })) };
 }
 
-/** 7-6's three digs on one road (ENG-W7DIG): what a level's layer may take as it is. Each hall's floor is where the last one's way out comes through; over that way lies the last one's own rock */
+/** 7-6's three digs on one road, the first of them four rows deep (ENG-W7DIG): what a level's layer may take as it is. Each hall's floor is where the last one's way out comes through; over that way lies the last one's own rock */
 export function threeDigsLayout(s: Setting, seed = 1, material: MaterialId = 'stone'): DirectLayout {
-  const kinds = Object.keys(DIGS), one = kinds.map((k, i) => digHallLayout(s, k, seed + i, material).beats[0]), wide = 9 * BAY.w, beats: DirectLayout['beats'][number][] = [];
+  const kinds = ['dig-short', 'dig-second', 'dig-deep'], one = kinds.map((k, i) => digHallLayout(s, k, seed + i, material).beats[0]), wide = 9 * BAY.w, beats: DirectLayout['beats'][number][] = [];
   let x: number = DUG_ROW.x0, y: number = DUG_ROW.y, foot = 0;
   one.forEach((b, i) => {
     const h = { ...b.dug!, x0: x, y }, dx = x - DUG_ROW.x0, x1 = x + wide, next = i + 1 < one.length ? x1 + THREE_GAP : x1 + DUG_ROW.after, over = topOf(h, h.falls!.door.r), out = topOf(h, h.falls!.door.r + 1);

@@ -8,7 +8,8 @@ import { DIG_TOY, digHallLayout, threeDigsLayout } from './direct/digHarness.ts'
 import type { DirectLayout, Setting } from './direct/lay.ts';
 import type { DugHallPiece } from './pieces/dugHallPiece.ts';
 import type { PicturePiece } from './pieces/picturePiece.ts';
-import { dugOver, leftOf, rockAt } from './dugHall.ts';
+import { BAY, dugGrab, dugOver, leftOf, rockAt, type DugHold } from './dugHall.ts';
+import { HAND_REACH, HANG_DROP } from './rope.ts';
 import type { DigGame } from './pictures/dig.ts';
 import { pictureHand } from '../../tools/difficulty/pictureHand.ts';
 import type { Who } from '../../tools/difficulty/hand.ts';
@@ -53,12 +54,13 @@ test('put back in the second hall he stands on its own sill, and it is as he dug
   const { r, halls } = open(), hand = pictureHand(r, 'ordinary', 1, { through: true });
   for (let f = 0; f < 200 * 30 && halls[1].mode !== 'open'; f++) r.frame(hand.pad() ?? { right: true });
   for (let f = 0; f < 60; f++) r.frame({});
-  const H = halls[1], rows = [...H.hall.rows], first = [...halls[0].hall.rows], k = [...H.thin.keys()][0];
+  const H = halls[1], asDug = (q: DugHallPiece) => [...(q as unknown as { his: { rows: readonly string[] } }).his.rows], k = [...H.thin.keys()][0];
   if (k !== undefined) { H.thin.get(k)!.gone = true; }
   (r.e as unknown as { respawnAtCheckpoint(why: string, life?: boolean): void }).respawnAtCheckpoint('hurt', false);
   for (let f = 0; f < 90; f++) r.frame({});
   assert.ok(Math.abs(r.p.y - H.hall.y) < 4 && r.p.x > H.hall.x0 - 200 && r.p.x < leftOf(H.hall, 1), `he stands at ${r.p.x.toFixed(0)}, ${r.p.y.toFixed(0)}; the hall is at ${H.hall.x0}, ${H.hall.y}`);
-  assert.deepEqual([H.mode, [...H.hall.rows], [...halls[0].hall.rows]], ['open', rows, first]);
+  // (and the first hall too: a crust that went under him there is back)
+  assert.deepEqual([H.mode, [...H.hall.rows], [...halls[0].hall.rows]], ['open', asDug(H), asDug(halls[0])]);
   assert.ok([...H.thin.values()].every((q) => !q.gone && q.t < 0));
 });
 
@@ -75,7 +77,7 @@ test('a hall he is far from rests; one that falls does not', () => {
 });
 
 test('one hall of three plays as it does alone: the same thumb, the same place, frame by frame, till he is out of it', () => {
-  const a = open('normal', 1, (s) => digHallLayout(s, 'dig', 1)), b = open(), A = pictureHand(a.r, 'ordinary', 1, { through: true }), B = pictureHand(b.r, 'ordinary', 1, { through: true });
+  const a = open('normal', 1, (s) => digHallLayout(s, 'dig-short', 1)), b = open(), A = pictureHand(a.r, 'ordinary', 1, { through: true }), B = pictureHand(b.r, 'ordinary', 1, { through: true });
   let n = 0;
   for (; n < 200 * 30 && !A.halls.length; n++) { a.r.frame(A.pad() ?? { right: true }); b.r.frame(B.pad() ?? { right: true }); assert.deepEqual([a.r.p.x, a.r.p.y], [b.r.p.x, b.r.p.y], `frame ${n}`); }
   assert.ok(A.halls.length === 1 && n > 600);
@@ -86,4 +88,27 @@ test('a level is refused whose hall no picture breaks, or two, or two halls in o
   bad((L) => ({ ...L, beats: L.beats.map((b, i) => (i === 1 ? { ...b, pictures: [] } : b)) }), /0 pictures hang over its floor/);
   bad((L) => ({ ...L, beats: L.beats.map((b, i) => (i === 1 ? { ...b, pictures: [...b.pictures!, { ...b.pictures![0], x: b.pictures![0].x + 600 }] } : b)) }), /2 pictures hang over its floor/);
   bad((L) => ({ ...L, beats: L.beats.map((b, i) => (i === 1 ? { ...b, dug: L.beats[0].dug } : b)) }), /two dug halls in one place/);
+});
+
+test('hand over hand under the roof of the way out he lets go where the hall ends: past it there is no roof of the hall\'s to hold, and he can\'t take one there (DIRECT-58)', () => {
+  const { r, halls } = open(), hand = pictureHand(r, 'ordinary', 1, { through: true });
+  for (let f = 0; f < 300 * 30 && !hand.halls.includes(2); f++) r.frame(hand.pad() ?? { right: true });
+  let seen = 0;
+  for (const H of halls) {
+    const h = H.hall, end = leftOf(h, 9), row = h.falls!.door.r, roof = h.y + (row - 1) * BAY.h, floor = roof + BAY.h;
+    if (!rockAt(h, 8, row - 1)) continue;
+    const e = r.e as unknown as { dugHold: DugHold | null };
+    // (he has come along it from inside: his hands are on it, 120 before the hall's end)
+    const hold: DugHold = { on: 'roof', d: 1, hx: end - 120, hy: roof, fresh: true };
+    e.dugHold = null; Object.assign(r.p, { x: end - 120, y: floor, vx: 0, vy: 0, grounded: true, climbing: false, hanging: false }); r.frame({});
+    Object.assign(r.p, { x: end - 120, y: roof + HANG_DROP, vx: 0, vy: 0, grounded: false, climbing: false, hanging: true }); e.dugHold = hold; (r.e as unknown as { dugFrom: unknown }).dugFrom = null;
+    r.frame({}); assert.equal(e.dugHold, hold, 'he has the roof');
+    seen++;
+    let far = 0; for (let f = 0; f < 120; f++) { r.frame(f < 4 ? {} : { right: true }); if (e.dugHold) far = Math.max(far, r.p.x); if (r.p.grounded && r.p.x > end + 60) break; }
+    assert.ok(far > end - 40 && far <= end + 2, `he holds on to ${(far - end).toFixed(0)} past the hall's end`);
+    assert.ok(r.p.grounded && Math.abs(r.p.y - floor) < 4, 'and stands on the way out');
+    const at = (x: number) => dugGrab(h, x, roof + HAND_REACH, { x, y: roof + HAND_REACH + 6 }, { x: 0, up: true, down: 0, grounded: false });
+    assert.equal(at(end - 60)?.on, 'roof'); assert.equal(at(end + 20), null, 'nothing to take there');
+  }
+  assert.ok(seen >= 2);
 });
