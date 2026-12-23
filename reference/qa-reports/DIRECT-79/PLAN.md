@@ -14,6 +14,8 @@
 9. **Coming in never counts as the four standing on it (ruled 4:46 PM for hall 4; one rule for every hall).** Where he comes in standing on a piece (4, 6, 7, 8), it goes only after he has stepped off it and back on, or hopped. In 6, 7 and 8, where it is the right one, **a petal hangs over it from the start: the hop for it sets off the first ride.** In 4, where it is the wrong one, none hangs. So he has all the time he wants to look at the hall first, and his thumb begins every ride. In hall 1 the three are awake.
 10. Standing still: 2.6 s at most is fine, the fifth is not chased (ruled 4:46 PM): while a floor rides, the floor moves, and that is something to see.
 11. **The right one stirs (ruled 5:14 PM, one rule for 7-3, 7-7 and 7-9):** after two wrong rides in the same place (Easy: after one) the piece that is next lifts one finger; only one he could stand on now. Which one, from every place: `next.json` (halls 3, 6, 7, 8; in 4 it is C, B, A).
+12. **He stops near the edge (ruled 5:38 PM):** after one breath the last of the three goes round to his other side, and the piece goes. My "missing finger taps" is out.
+13. **HALL 9 IS NEW: he has to be level** (the lead, 5:49 PM: the level's one place where a hand must JUDGE, about 1.5 tries). The rule, the numbers and a page to play: `hall9/README.md`. It replaces the row "9 The brow" below.
 
 **Ruled at 2:57 PM.** (1) **The push: YES,** with an easy hall of its own before it meets the hands: hall 3. (2) A lost ride is not a heart. 7-9 is the thinking level, 7-8's hard storey is the spike. **A lost ride is short and funny: under 6 s until his thumb works again, and he sees why.** (3) Sideways the view draws back once before each choice, so that everything he needs is in the picture, and goes in again; a hall that can't be shown that way loses a floor. **The hard hall lost one:** five floors would have made Pokey 34 px, 25 on the lowest phone. The new one has four, and the push is in it.
 
@@ -48,7 +50,7 @@ A "try" here is a ride that brought them nowhere. Quick hand; child / grown-up; 
 | **6 The push meets the hands** (THE TURN) | 24 | 1/0.5 | A goes down and holds on to B. The way on is B, and B has floor under it: they all go UP, and up there is C, which was over a hole before. Then C, three floors, **a hop for each: "again!"**, each landing a deep note lower (2.5 s a floor on the page). He beats the time | the hand is feeling its way down, and he sees it |
 | ~~7 Both walls~~ OUT, 4:17 PM | 22 | 1/0.5 | SCOUT-W7's second room: the ends in either order, the middle last, two hands at once. FLAG | |
 | **8 The whole of him** | 34 | 3/1 | Six pieces, four floors, five rides: C, B up, A, A, C. **It begins like hall 6, the other way round, and then the old answer runs out:** a third A would push him back up; it is C they need now. **With the last ride he lies there hand in hand from wall to wall.** Nobody says anything | he is looking for the next one |
-| **9 The brow** | 14 | 0 | see below | the furrows go smooth, one by one |
+| **9 The brow** (new: point 13) | 25 to 46 | 1.2 ordinary, 3.3 child | `hall9/` | the frown goes smooth, he comes together |
 
 **In all, before 4:17 PM,** 3:07 for a quick hand, five to six minutes for a child. **Now about 2:30 and 4:15 (GUESS)**: the three at his heels save another 1 to 2 s a hall.
 

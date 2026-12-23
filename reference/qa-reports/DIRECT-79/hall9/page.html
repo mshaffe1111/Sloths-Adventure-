@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Level headed</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box;min-width:0}body{margin:0;background:#1b1f29;color:#f1eee4;font:18px/1.55 system-ui,sans-serif;overflow-x:clip}
+canvas{display:block;width:100%;height:clamp(300px,78svh,720px);touch-action:none;user-select:none;-webkit-user-select:none;outline-offset:-4px}canvas:focus:not(:focus-visible){outline:none}
+.how{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding:12px 16px;background:#12151d;font-size:16px}.how .go{flex:1 0 100%;margin:0;font-size:20px;color:#ffd98a;font-weight:700}
+button{font:700 16px/1 system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:12px;border:2px solid #ffd98a;background:none;color:#ffd98a}#b{margin-left:auto}
+@media (orientation:landscape) and (max-height:500px){canvas{height:100svh}}
+</style></head><body>
+<canvas id="c" tabindex="0" role="img" aria-label="A small playable picture. Pokey and three stone sentries stand on the great stone face of the Golem, which tips. Keep it level and it sinks on to his body."></canvas>
+<div class="how"><p class="go">Keep him level: run to the hand.</p><span><b>Drag</b> to walk</span><span><b>Flick up</b> to hop</span><button id="b" type="button">Start again</button><button id="e" type="button">Easy: off</button></div>
+<script>
+@game
+</script></body></html>

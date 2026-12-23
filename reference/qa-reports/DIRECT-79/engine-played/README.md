@@ -10,4 +10,4 @@ Both ways up the same. **It is the page, on the engine, and it is good:** the le
 **The level is long enough now, by this:** the halls take a third longer than on the page, so seven of them and the brow come to about 2:25 (SUM). "Both walls" is not needed.
 
 One fault: **he stops 55 px into the piece, and for 6 s nothing happens** (tried). The last of the three has no room, two or three legs are out, and nobody says why.
-**Cure:** not to send the last one round to his other side; they come behind him, always. After one breath the MISSING finger (or leg) comes half out and taps, and the three look at him. A step, and it goes. No word.
+**Cure, as ruled (the lead, 5:38 PM):** after one breath the last one goes round to his other side, and the piece goes. (I had proposed that the missing finger taps; that is out.)
