@@ -1,0 +1,87 @@
+0.9 s start: he 160,940; little sleep 340, big sleep 1385
+8.2 s row 1: he 1092,940; little fall 1111, big sleep 1385
+9.9 s over the little one: he 1366,1000; little sleep 1265, big sleep 1385
+13.1 s big one: he 1526,990; little sleep 1265, big in 1528
+14.8 s back behind the little one: he 1208,1000; little sleep 1265, big in 1528
+21.2 s little one: he 2065,1000; little in 2084, big in 1528
+25.1 s end: he 2363,1000; little in 2084, big in 1528
+upright lean done true; leaning 8.7 standing 0.8 moving 15.3 s
+"12/23/2026, 8:25:43 PM, LEAN, Normal, a breath of 2 s, then 1.2, sound on
+  2.0 s  the little one goes, after a breath of 2.0 s
+  6.6 s  rolled for 4.6 s, and drops
+ 10.4 s  the big one goes, after a breath of 2.0 s
+ 11.2 s  rolled for 0.8 s, and drops
+ 11.5 s  the big one lies where it belongs
+ 14.7 s  the little one goes, after a breath of 1.2 s
+ 19.6 s  rolled for 4.9 s, and lies where it belongs
+rows 3, let go too soon 0, laughed at 0
+leaning through its breaths: 5.2 s; rolling it: 10.5 s
+ 23.5 s  at the way out"
+0.9 s start: he 160,940; little sleep 340, big sleep 1385
+8.1 s row 1: he 1092,940; little fall 1111, big sleep 1385
+9.9 s over the little one: he 1366,1000; little sleep 1265, big sleep 1385
+13.1 s big one: he 1526,990; little sleep 1265, big in 1528
+14.8 s back behind the little one: he 1202,1000; little sleep 1265, big in 1528
+21.2 s little one: he 2065,1000; little in 2084, big in 1528
+25.1 s end: he 2358,1000; little in 2084, big in 1528
+sideways lean done true; leaning 8.6 standing 0.8 moving 15.3 s
+"12/23/2026, 8:25:43 PM, LEAN, Normal, a breath of 2 s, then 1.2, sound on
+  2.0 s  the little one goes, after a breath of 2.0 s
+  6.6 s  rolled for 4.6 s, and drops
+ 10.4 s  the big one goes, after a breath of 2.0 s
+ 11.2 s  rolled for 0.8 s, and drops
+ 11.5 s  the big one lies where it belongs
+ 14.8 s  the little one goes, after a breath of 1.2 s
+ 19.7 s  rolled for 4.9 s, and lies where it belongs
+rows 3, let go too soon 0, laughed at 0
+leaning through its breaths: 5.2 s; rolling it: 10.5 s
+ 23.6 s  at the way out"
+0.0 s start: he 760,940; little sleep 960, big sleep 1385
+1.0 s shoved: he 941,940; little think 960, big sleep 1385
+4.8 s little lies: he 941,940; little sleep 1265, big sleep 1385
+6.7 s big shoved: he 1366,1000; little sleep 1265, big think 1385
+9.9 s big in: he 1366,1000; little sleep 1265, big in 1528
+11.1 s shoved: he 1246,1000; little think 1265, big in 1528
+13.4 s stands at 1818: he 1815,1000; little roll 1280, big in 1528
+16.1 s it lies: he 1815,1000; little sleep 1744, big in 1528
+18.8 s after the wall: he 1815,1000; little sleep 1744, big in 1528
+19.9 s shoved: he 1725,1000; little think 1744, big in 1528
+21.8 s stands at 2168: he 2166,1000; little think 1744, big in 1528
+24.3 s it lies: he 2166,1000; little sleep 2095, big in 1528
+26.9 s after the wall: he 2166,1000; little sleep 2095, big in 1528
+29.7 s end: he 2372,1000; little sleep 2095, big in 1528
+upright catch done true; leaning 3.1 standing 12.4 moving 9.0 s
+"12/23/2026, 8:25:49 PM, CATCH, Normal, a breath of 2 s every time, sound on
+  2.0 s  the little one goes, after a breath of 2.0 s
+  3.1 s  rolled for 1.1 s, and drops
+  7.7 s  the big one goes, after a breath of 2.0 s
+  8.6 s  rolled for 0.9 s, and drops
+  8.9 s  the big one lies where it belongs
+ 12.0 s  the little one goes, after a breath of 2.0 s
+ 15.1 s  CAUGHT the little one, after standing in its way 2.3 s
+ 20.9 s  the little one goes, after a breath of 2.0 s
+ 23.2 s  CAUGHT the little one, after standing in its way 2.3 s
+shoves 4, caught 2, laughed at 0
+ 28.6 s  at the way out"
+PLAY 1, 12/23/2026, 8:24:22 PM, Normal, he always comes, sound on
+out behind him in 10.6 s
+stood and let him come: 2 times, 3.5 s in all, the longest 3.0 s; ran 3.2 s
+1 knocks, 1 in the floor, over the hat 1, taken back 0
+2.8 s knocked, he was 3.5 stripes off: in after 3.1 s
+6.9 s over the hat
+
+PLAY 2, 12/23/2026, 8:24:33 PM, Normal, he always comes, sound on
+out behind him in 10.6 s
+stood and let him come: 1 times, 3.4 s in all, the longest 3.0 s; ran 3.2 s
+1 knocks, 1 in the floor, over the hat 1, taken back 0
+2.8 s knocked, he was 3.5 stripes off: in after 3.1 s
+6.9 s over the hat
+
+PLAY 3, 12/23/2026, 8:24:53 PM, Normal, he always comes, sound on
+out behind him in 18.9 s
+stood and let him come: 3 times, 8.1 s in all, the longest 3.0 s; ran 4.2 s
+2 knocks, 1 in the floor, over the hat 1, taken back 1
+5.3 s knocked, he was 1.0 stripes off: he had him first
+7.0 s taken back from x 606
+11.1 s knocked, he was 3.5 stripes off: in after 3.1 s
+15.2 s over the hat
