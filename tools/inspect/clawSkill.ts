@@ -32,7 +32,7 @@ interface Bot {
 /** what stands on it across his way: its stumps, and a trunk he cannot see the top of */
 const walls = (r: ClawRoot): Array<{ x0: number; x1: number; up: number }> => [...(r.stumps ?? []), ...(r.trunk ? [{ ...r.trunk, up: Infinity }] : [])];
 /** what he is in the middle of: the leap (its root, its way), and since when he has wanted the next thing */
-const MIND = new WeakMap<object, { leap?: { id: number; dir: -1 | 1; /** he let go: no leaf, only his way held */ drop?: true; /** the liana he let go of */ off?: number }; dir?: -1 | 1; want?: string; since: number }>();
+const MIND = new WeakMap<object, { leap?: { id: number; dir: -1 | 1; /** he let go: no leaf, only his way held */ drop?: true; /** the liana he let go of */ off?: number; /** and when (s) */ at?: number }; dir?: -1 | 1; want?: string; since: number }>();
 
 export function clawBotStep(bot: unknown): { pad: Pad; wait?: true } | null {
   const b = bot as Bot, roots = b.sim.stage.clawRoots;
@@ -60,18 +60,19 @@ export function clawBotStep(bot: unknown): { pad: Pad; wait?: true } | null {
     return { pad: { down: true } };
   }
   const liana = p.isVineSwinging ? b.sim.vines.find((v) => v.id === p.swingVineId) : undefined;
-  // (a press a beat early is held until the sweet spot: still on it, he keeps the thumb there. On another one, that leap is over)
-  if (liana && m.leap && m.leap.off !== liana.id) m.leap = undefined;
+  // (a press a beat early is held until the sweet spot: still on it, he keeps the thumb there, a moment. A press that never took him off is made again: a thumb left
+  //  on Jump climbs a liana, and he hung at its very top for good; 6-8, DIRECT-68. On another liana, that leap is over)
+  if (liana && m.leap && (m.leap.off !== liana.id || b.t - m.leap.at! > 0.4)) m.leap = undefined;
   if (liana && !m.leap) {
     const edge = (x0: number, x1: number) => ((dir > 0 ? x0 : x1) - liana.x) * dir, hands = p.y - 60;
     const next = roots.filter((r) => r.catch && edge(r.x0, r.x1) > GAP && edge(r.x0, r.x1) < SEES && Math.abs(r.y + r.thick - liana.bottomY) < 260).sort((q, r) => edge(q.x0, q.x1) - edge(r.x0, r.x1))[0];
     if (!next) return null;
-    const far = edge(next.x0, next.x1), nearer = b.sim.platforms.some((q) => q.type === 'solid' && edge(q.x, q.x + q.width) > 0 && edge(q.x, q.x + q.width) < far - 20 && q.y > hands - 120 && q.y < next.y + 200)
+    const far = edge(next.x0, next.x1), nearer = b.sim.platforms.some((q) => (q.type === 'solid' || q.type === 'fragile') && !q.broken && edge(q.x, q.x + q.width) > 0 && edge(q.x, q.x + q.width) < far - 20 && q.y > hands - 120 && q.y < liana.bottomY + 200)
       || b.sim.vines.some((v) => v !== liana && v.vineType === 'swing_liana' && (v.x - liana.x) * dir > 0 && (v.x - liana.x) * dir < far && Math.abs(v.topY - liana.topY) < 200);
     if (nearer) return null;
     const amp = vineAmp(liana);
     if (!ready('swing') || (amp > 0.05 && ((p.swingAngle ?? 0) * dir) / amp < FAR_END)) return { pad: {} };
-    m.leap = { id: next.id, dir, off: liana.id };
+    m.leap = { id: next.id, dir, off: liana.id, at: b.t };
     return { pad: { ...on(dir), jump: true, press: true } };
   }
   if (m.leap) {

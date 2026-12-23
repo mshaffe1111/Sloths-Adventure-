@@ -25,7 +25,7 @@ Read your own place: `npx tsx tools/difficulty/clawHand.ts` (it plays the toy's 
   or `grows: 'left' | 'right' | 'both'` (it grows out of a stilt or a big root's side there). THIS IS THE ONE FOR A ROOT IN MID-CLIMB: see below.
 - `stumps: [{ x0, x1, up }]` wood standing on it, solid. Up to 200 px it is drawn broken off, pale wood on top. Over 200 he can never jump
   onto it (his best rise is 167 px Normal, 186 Easy) and it is a tree: wood and picture both
-  go on up into the first floor over it, or out of the picture, whatever `up` says.
+  go on up into the first floor over it, or out of the picture, whatever `up` says. Under another marked root it stops at its `up`, broken off, so he can hang over it.
 
 ## A root in mid-climb, high among storeys
 `trunk` is solid from the root up out of the picture and cuts every storey over it; `from` wants ground or water within 420 px. High in the air use `grows`:
