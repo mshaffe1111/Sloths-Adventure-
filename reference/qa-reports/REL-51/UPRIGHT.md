@@ -3,6 +3,49 @@
 Branch `t-eng-longframes`. What went to the join for release B: `6f791d1d93a495fe4b133f5e144fb5d4ff0c11c6`. Last night's work is in LONG-FRAMES.md.
 Every number here is CHECKED on this machine unless it says otherwise. The machine draws WITHOUT a graphics chip: read ratios to 4-3, never the ms.
 
+## 0. The head that ships 0.10.21, `d9f4d86501a1b1b388415d2a08f3b6daf543b54f` (this table replaces the numbers of section 1 and the memory of section 5)
+
+Middle / slowest twentieth of the frames, the whole level, in turns with 4-3 of the same head and, for 5-5 to 5-7, with live 0.10.20's own level. The bar is 1.2 of 4-3.
+
+| level | upright, of 4-3 | upright, of live | sideways, of 4-3 | sideways, of live |
+|---|---|---|---|---|
+| 5-5 | 1.04 / 1.08 | 1.17 / **1.53** | 1.00 / 1.02 | 1.05 / 1.18 |
+| 5-6 | 0.91 / 0.90 | 0.81 / 0.92 | 1.03 / 0.99 | 0.90 / 0.95 |
+| 5-7 | 0.70 / 0.83 | 0.73 / 0.96 | 0.59 / 0.61 | 0.58 / 0.65 |
+| 5-8 | 1.10 / 1.01 | not measured | 1.19 / 1.09 | not measured |
+| 5-9 | 1.06 / 1.06 | not measured | 1.02 / 1.09 | not measured |
+
+- **5-5 upright is heavier than the level it replaces**, which was unusually light. It costs what 4-3 costs. The lead's ruling: it does not hold the release, and the PR says it.
+- 5-5's row is the first lap of each level. Live's is the longer walk, so the tool sends the new one round again, and putting him back from the end to the start in one step cost 322 ms: the tool, not play.
+- Section 1's 5-7 (0.85 / 0.92 and 0.74 / 0.77) was measured with the evening missing (3b). In this walk it was there: `tools/lightInWalk.py` read the light asked and the light drawn at
+  every frame, and at most 11 of 9,995 were more than 10% apart. Two lights at once cost 21.9 ms where one costs 13.6, upright; the level is lighter than before all the same, for the
+  waiting light had asked for its strips again every frame.
+- The stop near 5-7's top (x 2,399, y 890, 167 ms) is gone: it was the same fault as the stuck sky.
+
+**5-4's pictures in memory, upright, on the real clock** (`tools/memreal.mjs`: open bitmaps, and pictures that something has drawn, so that are really unpacked):
+
+| | most of the way | while the dusk comes in | after it |
+|---|---|---|---|
+| new | 334 MB | 396, for about a second and a half | 334 |
+| live 0.10.20 | 350 | 412 | 412 |
+
+Canvases come on top: at most 232 MB, live 216. Still over our own rule of 300. REL-52's `mem.mjs` reads 499 against 403 on the same two builds: it counts every picture by its size,
+unpacked or not, so the coming dusk is in it twice, as the copies made beside the game and as the files that are no longer unpacked.
+
+**Single stops on the real clock** (`realclock/realwalk.mjs`, one walk of each whole level, one page at a time): the longest, and how many of 80 ms or more.
+
+| level | upright, new | upright, live | sideways, new | sideways, live |
+|---|---|---|---|---|
+| 5-5 | 133 ms, 6 | 117, 4 | 117 ms, 10 | 83, 1 |
+| 5-6 | 117 ms, 1 | 100, 2 | 100 ms, 4 | 100, 2 |
+| 5-7 | 100 ms, 3 | 67, 0 | 83 ms, 1 | 83, 2 |
+| 5-8 | 83 ms, 4 | 200, 4 | 117 ms, 6 | 67, 0 |
+| 5-9 | 133 ms, 6 | 100, 5 | 117 ms, 6 | 83, 7 |
+| 4-3, same head | 133 ms, 10 | | 150 ms, 5 | |
+
+None is longer than 4-3's own longest. Seven of the ten are longer than live's. The longest of 5-5 upright and of 5-9 in both shapes are the ground painted anew, square by square
+(`drawGroundChunks`, 63 to 102 ms of the stop).
+
 ## 1. Frame time, against 4-3 beside it (middle / slowest twentieth)
 
 `tools/perf/pairwalk.mjs` at `d2e19ce63`, every level walked whole, in turns with 4-3; f4dd3a127, and 5-9 on DIRECT-59's de5b7e9df with it merged in.
