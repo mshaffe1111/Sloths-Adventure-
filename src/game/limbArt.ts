@@ -211,20 +211,35 @@ export class LimbSet {
     this.rows = limbs.flatMap((l) => limbBoxes(l).map((b) => ({ l, b, p: null as Pic | null }))).sort((a, z) => (a.b.rank ?? 0) - (z.b.rank ?? 0));
   }
 
-  draw(ctx: CanvasRenderingContext2D, v: Box) {
+  /** may a limb lie in this box? */
+  has(v: Box): boolean { return this.rows.some(({ b }) => b.x0 - 2 < v.x1 && b.x1 + 2 > v.x0 && b.y0 - 2 < v.y1 && b.y1 + 2 > v.y0); }
+
+  /** before a frame's drawing: one picture made ahead of the view, those far behind it let go, one the phone took back forgotten */
+  tend(v: Box) {
     if (!ready) return;
     let made = false;
-    // (drawn near its own size: smoothed 'low', as the great tree is)
-    const was = ctx.imageSmoothingQuality;
-    ctx.imageSmoothingQuality = 'low';
     for (const r of this.rows) {
       const { b } = r, off = Math.max(b.x0 - v.x1, v.x0 - b.x1, b.y0 - v.y1, v.y0 - b.y1);
       if (off > LIMB_LOOK.near) { if (r.p && off > LIMB_LOOK.far) { r.p.cv.width = 0; r.p = null; } continue; }
       if (r.p && canvasLost(r.p.cv, 'limb')) r.p = null;
-      // (one a frame ahead of the view; in it, at once)
-      if (!r.p && (off <= 0 || !made)) { made = true; r.p = bake(r.l, b, this.light, this.foot); }
-      if (r.p && off <= 0) ctx.drawImage(r.p.cv, r.p.x, r.p.y, r.p.w, r.p.h);
+      if (!r.p && off > 0 && !made) { made = true; r.p = bake(r.l, b, this.light, this.foot); }
+    }
+  }
+
+  /** the limbs in this box, a picture still missing made at once; false: their paint is not in yet */
+  draw(ctx: CanvasRenderingContext2D, v: Box): boolean {
+    if (!ready) return false;
+    // (drawn near its own size: smoothed 'low', as the great tree is)
+    const was = ctx.imageSmoothingQuality;
+    ctx.imageSmoothingQuality = 'low';
+    for (const r of this.rows) {
+      const { b } = r;
+      // (a picture runs on up to 2 px past its box: bake)
+      if (Math.max(b.x0 - v.x1, v.x0 - b.x1, b.y0 - v.y1, v.y0 - b.y1) > 2) continue;
+      r.p ??= bake(r.l, b, this.light, this.foot);
+      if (r.p) ctx.drawImage(r.p.cv, r.p.x, r.p.y, r.p.w, r.p.h);
     }
     ctx.imageSmoothingQuality = was;
+    return true;
   }
 }
