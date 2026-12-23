@@ -43,6 +43,8 @@ export class OpenWaterPiece implements StagePiece {
   private readonly pools: Array<CalmPool | null>;
   /** each water's floors as beds (a piece that moves the water reads them: ENG-W6TIDE) */
   readonly beds: Bed[][];
+  /** each water as it is drawn over what is in it: no further than the face of a bank its row ends inside (ashore) */
+  private readonly shown: Shown[];
   /** the beds' ends have been fitted to the banks' painted faces (once the ground's art is in) */
   fitted = false;
   private readonly platforms: readonly Platform[];
@@ -79,6 +81,7 @@ export class OpenWaterPiece implements StagePiece {
     if (this.swims.some(Boolean)) warmRings([]);
     this.pools = this.rows.map((r, i) => (r.kind === 'clear' || this.swims[i] ? poolOf(r) : null));
     this.platforms = stage.platforms;
+    this.shown = this.rows.map((r) => ashore(r, stage.platforms));
     this.beds = this.rows.map((r) => (r.kind === 'clear' || swimsGray(r, stage.openWater!) ? bedsOf(r, stage.platforms) : []));
     this.roots = this.rows.map((r) => (r.roots ?? []).flatMap((q, k) => rootLook(q.x0, q.x1, r.y - q.up, k)));
     if (this.rows.some((r) => r.roots?.length || r.dress?.length)) stiltArtReady();
@@ -459,7 +462,7 @@ export class OpenWaterPiece implements StagePiece {
       }
       const front = this.front(i), left = r.mud?.from === 'left';
       if (layer === 'under') {
-        if (r.kind === 'clear') { drawClearBody(ctx, r, v); drawClearEnds(ctx, r, this.beds[i], t, v, { l: !this.meets(r, r.x0), r: !this.meets(r, r.x1) }); if (front !== undefined) drawMudEnds(ctx, r, front, left ? 1 : -1, v); }
+        if (r.kind === 'clear') { drawClearBody(ctx, r, v); drawClearEnds(ctx, this.shown[i].row, this.beds[i], t, v, { l: !this.meets(r, r.x0), r: !this.meets(r, r.x1) }); if (front !== undefined) drawMudEnds(ctx, r, front, left ? 1 : -1, v); }
         if (r.kind === 'gray') {
           if (!this.swims[i]) drawGrayBody(ctx, r, v, r.x0, r.x1);
           else {
@@ -495,7 +498,7 @@ export class OpenWaterPiece implements StagePiece {
         if (this.swims[i]) this.drawPatchFronts(ctx, i, v, t, p);
         else if (p.y > r.y + 2 && p.x > r.x0 && p.x < r.x1) drawGray(ctx, r, v, Math.max(r.x0 + 26, p.x - 90), Math.min(r.x1 - 26, p.x + 90));
       } else {
-        drawClearFront(ctx, r, this.beds[i], t, v);
+        drawClearFront(ctx, this.shown[i].row, this.beds[i], t, v, this.shown[i].under);
         if (front !== undefined) drawMud(ctx, r, front, left ? 1 : -1, t, v);
         drawSand(ctx, r, this.beds[i], t, v);
         drawBankToes(ctx, this.beds[i], v);
@@ -659,6 +662,30 @@ export function rootLook(x0: number, x1: number, y: number, k: number): StiltLed
   return Array.from({ length: n }, (_, i) => ({ id: k * 10 + i, look: 'root-shelf', set, x: x0 + i * w, y, w, n: 1, over: ROOT_OVER, flip: (k + i) % 2 === 1 }));
 }
 
+/** a water as it is drawn over what is in it: `under`, the stretches that go on beneath a shore bank hung over it, each from its foot (y) down */
+export interface Shown { row: OpenWaterRow; under: Array<{ x0: number; x1: number; y: number }> }
+/** THE SHORE: the banks at a water's end that stand over it, one against the next, are land: its veil and its white top stop at the first one's face, and only go on under
+ *  one that hangs. Over the whole row they lay on the shore's earth and stopped inside it in an upright line (6-4's sea). The row is read live: a tide moves its top */
+export function ashore(r: OpenWaterRow, platforms: readonly Platform[]): Shown {
+  const banks = platforms.filter((p) => p.type === 'solid' && !p.bed && !p.mud && !p.broken && p.height >= 90 && p.y < r.y);
+  const under: Shown['under'] = [];
+  const face = (end: number, d: 1 | -1): number => {
+    // (land first: a bank down to the bed, at the row's end or over it)
+    if (!banks.some((p) => p.y + p.height >= r.bed && end >= p.x - 2 && end <= p.x + p.width + 2)) return end;
+    let at = end;
+    for (let p = banks[0]; p; ) {
+      p = banks.find((q) => (d > 0 ? q.x < at - 2 && q.x + q.width >= at - 2 : q.x <= at + 2 && q.x + q.width > at + 2))!;
+      if (!p) break;
+      const to = d > 0 ? p.x : p.x + p.width, foot = p.y + p.height;
+      if (foot < r.bed) under.push({ x0: Math.min(at, to), x1: Math.max(at, to), y: foot });
+      at = to;
+    }
+    return at;
+  };
+  const x0 = face(r.x0, -1), x1 = face(r.x1, 1);
+  if ((x0 === r.x0 && x1 === r.x1) || x1 <= x0) return { row: r, under: [] };
+  return { row: Object.create(r, { x0: { value: x0, enumerable: true }, x1: { value: x1, enumerable: true } }) as OpenWaterRow, under };
+}
 /** the floors under a clear water, as beds: each solid top in it, where nothing solid lies over it under the water */
 export function bedsOf(r: OpenWaterRow, platforms: readonly Platform[]): Bed[] {
   const out: Bed[] = [];

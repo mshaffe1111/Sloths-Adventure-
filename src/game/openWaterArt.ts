@@ -649,7 +649,15 @@ export function drawBankToes(ctx: CanvasRenderingContext2D, beds: readonly Bed[]
 }
 
 /** over him: the clear veil from the waterline down and the scalloped top */
-export function drawClearFront(ctx: CanvasRenderingContext2D, r: OpenWaterRow, beds: readonly Bed[], time: number, v: WaterView) {
+export function drawClearFront(ctx: CanvasRenderingContext2D, r: OpenWaterRow, beds: readonly Bed[], time: number, v: WaterView, under: ReadonlyArray<{ x0: number; x1: number; y: number }> = []) {
+  // (under a shore bank that hangs over it: from the bank's foot down)
+  if (under.length) {
+    ctx.fillStyle = veilNow();
+    for (const u of under) for (const q of beds) {
+      const l = Math.max(v.x0, u.x0, q.w0), e = Math.min(v.x1, u.x1, q.w1), top = Math.max(q.top ?? 0, r.y + 4, u.y), foot = Math.min(v.y1, q.y + 8);
+      if (e > l && foot > top) ctx.fillRect(l, top, e - l, foot - top);
+    }
+  }
   const a = Math.max(v.x0, r.x0), b = Math.min(v.x1, r.x1);
   if (b <= a) return;
   // (down to each bed's sand: the earth under a shelf is not under water)

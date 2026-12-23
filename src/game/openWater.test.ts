@@ -24,7 +24,7 @@ import { paintWater, WATER_FRAMES, type WaterFrame } from './openWaterArt.ts';
 import { setDifficulty } from './difficulty.ts';
 import { FORGIVE, PHYS } from './physics.ts';
 import { LedgeMemory } from './fallPrice.ts';
-import { bedsOf, type OpenWaterPiece } from './pieces/openWaterPiece.ts';
+import { ashore, bedsOf, type OpenWaterPiece } from './pieces/openWaterPiece.ts';
 import type { Platform } from './types.ts';
 import { castRun } from '../../tools/inspect/castBots.ts';
 import { SWIM_SKILL } from '../../tools/inspect/swimSkill.ts';
@@ -359,4 +359,21 @@ test('soft mud is no bed: no sand is laid on it, dug or not', () => {
   const floor = { x: 0, y: 300, width: 400, height: 200, type: 'solid' }, heap = { x: 150, y: 120, width: 90, height: 180, type: 'solid' };
   assert.equal(bedsOf(row, [floor, heap] as never).length, 3, 'a rock is a bed of its own');
   assert.equal(bedsOf(row, [floor, { ...heap, mud: { push: 1 } }] as never).length, 1);
+});
+
+test('a shore bank hung over the water\'s end is land: the veil and the white top stop at its face and go on only under its foot; a pillar out in the water stays in it (6-4\'s sea)', () => {
+  const r: OpenWaterRow = { kind: 'clear', x0: 360, x1: 16060, y: 820, bed: 1560 }, p = (x: number, y: number, width: number, height: number) => ({ type: 'solid', x, y, width, height });
+  const land = [p(0, 530, 360, 1170), p(16060, 780, 300, 920)], hung = p(15880, 780, 180, 450), pillar = p(2890, 450, 240, 730);
+  const at = (...more: object[]) => { const q = ashore(r, [...land, ...more] as never); return [q.row.x0, q.row.x1, q.under]; };
+  assert.deepEqual(at(pillar), [360, 16060, []], 'banks at its ends: the row as it is');
+  assert.deepEqual(at(pillar, hung), [360, 15880, [{ x0: 15880, x1: 16060, y: 1230 }]]);
+  // (two, one against the next, and the other shore)
+  assert.deepEqual(at(hung, p(15700, 700, 180, 300), p(360, 600, 100, 400)), [460, 15700, [{ x0: 360, x1: 460, y: 1000 }, { x0: 15880, x1: 16060, y: 1230 }, { x0: 15700, x1: 15880, y: 1000 }]]);
+  // (under the water's top it is a rock in it; and with no land at the end nothing is a shore)
+  assert.deepEqual(at(p(15880, 900, 180, 400)), [360, 16060, []]);
+  assert.equal(ashore(r, [hung] as never).row.x1, 16060);
+  // (a tide moves the row's top: the drawn one goes with it)
+  const q = ashore(r, [...land, hung] as never).row;
+  r.y = 1000;
+  assert.equal(q.y, 1000);
 });
