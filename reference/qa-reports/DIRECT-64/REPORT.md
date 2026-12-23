@@ -1,4 +1,4 @@
-# DIRECT-64: 6-4 "Low Tide". State, 12-23, 11:46 AM
+# DIRECT-64: 6-4 "Low Tide". State, 12-23, 11:44 AM
 
 **State.** The real level is written (`level64.ts.txt`, `level64-rows.diff.txt`) and is played out and home by every bot, in a throwaway copy. **It is not in the game's files on this branch yet**: it needs ENG-W6TIDE's 62730b9ee and ENG-W6MUD's
 ac59ce5cc in the base (this branch stands on c820d7ff4, where the row is refused).
