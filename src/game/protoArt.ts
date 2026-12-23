@@ -6,6 +6,7 @@
  * floor and the root wall. Every draw returns false until the atlas has loaded, and the caller then draws the old shapes.
  */
 import { w6Deck } from './w6Deck.ts';
+import { drawW6Trunk, warmW6Trunk } from './w6TrunkArt.ts'; // (ENG-W6HERD)
 import { drawLeafPiece } from './leafSprites.ts';
 import { drawW5, drawW5Trunk } from './w5Art.ts';
 import { drawHungSilk } from './hungSilk.ts';
@@ -63,6 +64,7 @@ let kitWorld = 1;
 export function setKitWorld(w: number) {
   kitWorld = hasKit(w) ? w : 1;
   stageWorld = w;
+  if (w === 6) warmW6Trunk(); // (ENG-W6HERD)
 }
 /** the world being played (World 1 paints its pits: w1Pits.ts) */
 let stageWorld = 1;
@@ -3088,6 +3090,15 @@ export function drawProtoScene(
         for (const [key, dx, dy, w, rot, low] of CLIMB_LEAVES) drawLeafPiece(ctx, key, v.x + dx, (low ? bottom - 8 : top + 26) + dy, w, 0, { rot });
         continue;
       }
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(v.x - tw, top, tw * 2, end - top);
+      ctx.clip();
+    }
+    // (ENG-W6HERD: World 6's own broken mangrove, splinters at its top and roots at its foot: w6TrunkArt.ts)
+    if (kitWorld === 6 && !cut && !st.pillars) {
+      ctx.restore();
+      if (drawW6Trunk(ctx, v.x, top, bottom, 74, vy0, vy1)) continue;
       ctx.save();
       ctx.beginPath();
       ctx.rect(v.x - tw, top, tw * 2, end - top);
