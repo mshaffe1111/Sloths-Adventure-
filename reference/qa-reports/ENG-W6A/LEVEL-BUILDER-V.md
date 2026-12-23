@@ -1,6 +1,6 @@
 # The V: how a level lays him (one page)
 
-Somebody strolls along under Pokey in the gray. Nobody ever sees him. Rules: `src/game/theV.ts`. Play it: `#fixture=the-v` (toy 6-70, `theVHarness.ts`).
+Somebody strolls along in the gray, a little behind Pokey. He runs in, two green eyes look up under the rings, then his spear. Nobody ever sees him out of the water. Rules: `src/game/theV.ts`. Play it: `#fixture=the-v` (toy 6-70, `theVHarness.ts`).
 
 ## One row in a beat
 ```ts
