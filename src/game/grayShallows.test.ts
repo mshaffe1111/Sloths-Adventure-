@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { bubbleAt, bubblePlaces, GRAY_BUBBLE, GrayShallows, sinceAt } from './grayShallows.ts';
-import { GRAY_UNDER, type OpenWaterRow } from './openWater.ts';
+import { GRAY_ANKLE, type OpenWaterRow } from './openWater.ts';
 import type { Platform } from './types.ts';
 
 const Y = 1600, X1 = 1400;
@@ -13,7 +13,7 @@ const gray: OpenWaterRow = { kind: 'gray', x0: 0, x1: X1, y: Y, bed: Y + 300, ro
 const water = (r: OpenWaterRow, limb: Platform[], more = {}) => ({ platforms: [...stumps, ...limb], openWater: [r], ...more });
 const limb = floor(0, 800, Y + 30);
 
-test('only where a floor lies nearer than the gray has him, between the footholds, and never over the deep', () => {
+test('only where a floor lies so near under the gray that he may take it for one, between the footholds, and never over the deep', () => {
   const at = bubblePlaces(water(gray, [limb]));
   assert.ok(at.length >= 5, `${at.length}`);
   for (const q of at) {
@@ -23,7 +23,9 @@ test('only where a floor lies nearer than the gray has him, between the foothold
   // (every gap over the limb has one: he sees it before he steps in)
   for (const [a, b] of [[0, 200], [340, 480], [620, 760]]) assert.ok(at.some((q) => q.x > a && q.x < b), `${a}..${b}`);
   assert.equal(bubblePlaces(water(gray, [])).length, 0, 'the deep never bubbles');
-  assert.equal(bubblePlaces(water(gray, [floor(0, 800, Y + GRAY_UNDER + 2)])).length, 0, 'a floor so deep that the gray has him first is the deep');
+  for (const d of [30, 40]) assert.ok(bubblePlaces(water(gray, [floor(0, 800, Y + d)])).length > 0, `a limb ${d} px under`);
+  assert.equal(bubblePlaces(water(gray, [floor(0, 800, Y + GRAY_BUBBLE.under + 2)])).length, 0, 'a floor that deep is the deep');
+  assert.equal(bubblePlaces(water(gray, [floor(0, 800, Y + GRAY_ANKLE)])).length, 0, 'what only wets his feet costs nothing, and says nothing');
   assert.equal(bubblePlaces(water({ ...gray, kind: 'clear' }, [limb])).length, 0, 'clear water he can see into has none');
 });
 
@@ -65,7 +67,7 @@ test('in a water that turns, only where the mud has got to; none where the gray 
     assert.equal(drawn(turns).length, 0, 'still blue');
     const part = drawn(turns, 420);
     assert.ok(part.length > 0 && part.every((x) => x > 420), 'only behind the front');
-    assert.equal(drawn(gray, undefined, 40).length, 0, 'the water has gone down under the floor');
+    assert.equal(drawn(gray, undefined, 25).length, 0, 'the water has gone down under the floor');
     assert.equal(bubblePlaces(water({ ...gray, lights: [{ x: 400, r: 90 }] } as OpenWaterRow, [limb])).length, 0);
   } finally { if (had === undefined) delete g.document; else g.document = had; }
 });

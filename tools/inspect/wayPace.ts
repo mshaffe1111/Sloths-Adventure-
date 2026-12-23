@@ -14,17 +14,23 @@ import { firstTimer } from './firsttimer.ts';
 import { CAST_BOTS } from './castBots.ts';
 import type { RealPlay } from '../../src/game/realPlay.ts';
 
-export const PACE = { /** a quick player's shortest, and the longest he may have nothing to do (s): eraRoll.ts RULES */ least: 120, quiet: 4, /** the most of a level that may be such stretches, and how long one is before it counts for that (s; analyze.ts NORMAL_GAP, EASY_GAP) */ share: 0.2, gap: { normal: 2, easy: 3 }, /** an animal is close (px) */ foe: { x: 260, y: 200 } } as const;
+export const PACE = { /** a quick player's shortest, and the longest he may have nothing to do (s): eraRoll.ts RULES */ least: 120, quiet: 4, /** the most of a level that may be such stretches, and how long one is before it counts for that (s; analyze.ts NORMAL_GAP, EASY_GAP) */ share: 0.2, gap: { normal: 2, easy: 3 }, /** an animal is close (px) */ foe: { x: 260, y: 200 }, /** what comes up out of the water counts this near (px): the gap before him, from the middle of his stump; never the one after */ rings: 170 } as const;
 export interface Quiet { x0: number; x1: number; y: number; t0: number; s: number }
 export interface Pace { bot: string; end: string; rescues: number; time: number; /** the longest first */ quiet: Quiet[] }
 
 interface Live { moments: readonly string[]; pieces: readonly { kind: string }[]; enemies?: ReadonlyArray<{ x: number; y: number; hp?: number; dead?: boolean; defeated?: boolean }>; currentStage: { zones?: ReadonlyArray<{ kind: string; x0: number; x1: number; top: number; bottom: number }> }; input: { state: { left: boolean; right: boolean; up: boolean; down: boolean } } }
 /**
  * THE DEED IS TO HOLD STILL, or to read a light and time his run: a piece that asks it now, where he stands (DIRECT-65, on ENG-W6BASKET's rows: from the ears
- * going up to the end of the look; a light that goes one way, while its clock runs). The walk before and the free time after are nothing, and stay so
+ * going up to the end of the look; a light that goes one way, while its clock runs). The walk before and the free time after are nothing, and stay so.
+ * And WHAT COMES UP OUT OF THE WATER BESIDE HIM (DIRECT-61, 6-1's otters): an animal that can cost him close by, as any foe is (PACE.foe), only that it is a piece and no foe on
+ * the stage's list. Less than a foe's: it counts from its first ring till it is down again, never while the water is still
  */
-export function watched(pieces: readonly { kind: string }[], x: number): boolean {
+export function watched(pieces: readonly { kind: string }[], x: number, y: number): boolean {
   for (const q of pieces) {
+    if (q.kind === 'rings') {
+      if ((q as unknown as { now?: ReadonlyArray<{ x: number; y: number; phase: string }> }).now?.some((r) => r.phase !== 'quiet' && Math.abs(r.x - x) < PACE.rings && Math.abs(r.y - y) < PACE.foe.y)) return true;
+      continue;
+    }
     if (q.kind !== 'basket') continue;
     for (const r of (q as unknown as { rows?: ReadonlyArray<{ row: { x0: number; x1: number; sweep?: unknown }; phase: string; clock: number }> }).rows ?? []) {
       if (x < r.row.x0 || x > r.row.x1) continue;
@@ -47,7 +53,7 @@ export class Doing {
     // (he pushes, and it holds him: mud, a wheel, a log)
     if (dir && moved < 1.5) on = true;
     if (e.moments.length !== this.moments) { this.moments = e.moments.length; on = true; }
-    if (watched(e.pieces, p.x)) on = true;
+    if (watched(e.pieces, p.x, p.y)) on = true;
     if (e.enemies?.some((q) => !q.dead && !q.defeated && Math.abs(q.x - p.x) < PACE.foe.x && Math.abs(q.y - p.y) < PACE.foe.y)) on = true;
     if (e.currentStage.zones?.some((z) => z.kind !== 'dark' && p.x > z.x0 - 120 && p.x < z.x1 + 120 && p.y > z.top - 60 && p.y - 80 < z.bottom)) on = true;
     this.was = { x: p.x, y: p.y };
