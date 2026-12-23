@@ -22,8 +22,8 @@ export interface StrokeRow { x0: number; x1: number; top: number; foot: number; 
 export const STROKE = {
   /** his line: it is kept this far over his feet (px) and drawn this wide */
   up: 34, wide: 17,
-  /** a place is kept where the way bends, this far from the last at the least (px), and on a straight run at the most */
-  step: 26, far: 130, bend: 0.13,
+  /** a place is kept where the way bends (`bend` px off the way it was going), at the least `step` from the last (px); on a straight run every `far` */
+  step: 26, far: 130, bend: 3,
   /** the most places kept: past it every other one goes, so the line is never cut short (6 bytes each) */
   most: 3000,
   /** moved further than this in one step (px), he was put there: a blot where he was, and the brush lifts */
@@ -88,19 +88,23 @@ export class StrokeLine {
   readonly blots: Array<{ x: number; y: number; at: number }> = [];
   private ang = NaN;
   private lift = true;
+  private lx = 0;
+  private ly = 0;
 
   get bytes(): number { return this.xy.byteLength + this.start.byteLength; }
   /** the brush lifts: the next place starts a new run */
   up() { this.lift = true; this.ang = NaN; }
   /** he is at (x, y): true when the place is kept */
   add(x: number, y: number): boolean {
-    if (this.lift) { this.keep(x, y, 1); this.lift = false; return true; }
-    const i = (this.n - 1) * 2, dx = x - this.xy[i], dy = y - this.xy[i + 1], d = Math.hypot(dx, dy);
-    if (d < STROKE.step * 2 ** this.thinned) return false;
-    const a = Math.atan2(dy, dx), turn = Number.isNaN(this.ang) ? 9 : Math.abs(Math.atan2(Math.sin(a - this.ang), Math.cos(a - this.ang)));
-    if (turn < STROKE.bend && d < STROKE.far) return false;
-    this.keep(x, y, 0);
-    this.ang = a;
+    if (this.lift) { this.keep(x, y, 1); this.lift = false; this.lx = x; this.ly = y; return true; }
+    const i = (this.n - 1) * 2, dx = x - this.xy[i], dy = y - this.xy[i + 1], d = Math.hypot(dx, dy), wx = this.lx, wy = this.ly, was = Math.hypot(wx - this.xy[i], wy - this.xy[i + 1]), step = STROKE.step * 2 ** this.thinned;
+    this.lx = x; this.ly = y;
+    if (d < step && was < step) return false;
+    // (it bends when he is this far off the way it was going: the place kept is the last one before the bend, so no corner is cut)
+    const aside = Number.isNaN(this.ang) ? 0 : Math.abs(dx * Math.sin(this.ang) - dy * Math.cos(this.ang)), on = Number.isNaN(this.ang) || dx * Math.cos(this.ang) + dy * Math.sin(this.ang) > 0;
+    if (Number.isNaN(this.ang)) this.ang = Math.atan2(dy, dx);
+    if (aside < STROKE.bend && on && d < STROKE.far) return false;
+    if (was >= step && d < STROKE.far * 2) { this.keep(wx, wy, 0); this.ang = Math.atan2(y - wy, x - wx); if (Math.hypot(x - wx, y - wy) < 0.5) this.ang = NaN; } else { this.keep(x, y, 0); this.ang = Math.atan2(dy, dx); }
     return true;
   }
   /** a blot at (x, y), `at` places into the line */
