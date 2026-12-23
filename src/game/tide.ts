@@ -241,6 +241,8 @@ export function tideFaults(rows: readonly TideLaid[], platforms: readonly Platfo
   for (const [i, r] of rows.entries()) {
     const name = `tide '${r.id}'`;
     if (rows.findIndex((q) => q.id === r.id) !== i) bad.push(`${name}: its id is used twice`);
+    // (a lit gray's pictures are baked for its depth: one that moves would bake them all again every frame, and keep each; REL-51)
+    if (waters[r.water]?.lights?.length) bad.push(`${name} has lights on its own water: lay them on a water that stays`);
     if (!r.moves.length && !r.follows) bad.push(`${name} never moves: lay it as plain water`);
     if (typeof r.from === 'number' && r.from >= r.bed) bad.push(`${name} starts at ${r.from}, under its bed ${r.bed}: say 'dry'`);
     if (r.x0 < 0 || r.x1 > world.width || r.bed > world.height) bad.push(`${name} runs out of the world`);
