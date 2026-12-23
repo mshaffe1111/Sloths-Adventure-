@@ -10,6 +10,9 @@ import assert from 'node:assert/strict';
 import { layBoards } from './boards.ts';
 import { hullsOf, topsOf, woodAt } from './hull.ts';
 import { bedsOf } from './pieces/openWaterPiece.ts';
+import { BoardsPiece } from './pieces/boardsPiece.ts';
+import { HullPiece } from './pieces/hullPiece.ts';
+import { setPlace } from './w6StiltArt.ts';
 import { layDirect, type DirectLayout } from './direct/lay.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { MILL_TOY, millToyLayout } from './direct/millHarness.ts';
@@ -28,6 +31,15 @@ test('boards: held by the wall beside them, by both, or on posts down to the gro
   // (a wall too far off, or that ends over the step, holds nothing; a pit under it: the posts go on out of the picture)
   assert.equal(layBoards([deep], [deep, p(200, 400, 200, 600), p(910, 300, 90, 310)], 1300).by[0].posts[0].foot, 1300);
   for (const h of layBoards([step], [ground, step, left], 1300).holds) assert.ok(h.to![0] < 280 && h.to![0] > 200 && h.to![1] > 700, `into the wall: ${h.to}`);
+});
+
+test('boards and hull are drawn, every one of them, on every layer they have', () => {
+  const ground = p(0, 1000, 2000, 300), ctx = document.createElement('canvas').getContext('2d')!, view = { x: 0, y: 300, w: 2400, h: 1200, zoom: 1 };
+  const laid = layBoards([p(300, 700, 160, 30), p(700, 600, 420, 30), p(1300, 600, 90, 30)], [ground, p(100, 400, 180, 600)], 1300);
+  const boards = new BoardsPiece(laid), hull = new HullPiece(hullsOf([p(500, 500, 320, 140), p(820, 400, 100, 330)]));
+  hull.settle();
+  for (const q of [boards, hull]) for (const l of q.layers) assert.doesNotThrow(() => q.draw(ctx, l, { view } as never), `${q.kind}, ${l}`);
+  for (const l of laid.ledges) { const q = setPlace(l.set!, l.x, l.y, l.w, l.over ?? 1, l.flip, l.cut); assert.ok(q.left <= l.x + 2 && q.left + q.width >= l.x + l.w - 2, 'wood under him from end to end'); }
 });
 
 test('hull: what touches is one ship; its tops; its wood at a height', () => {
