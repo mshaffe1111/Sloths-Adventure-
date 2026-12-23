@@ -32,3 +32,42 @@ upright: missed chair 2 (his y 240 up)
 sideways: missed chair 2 (his y 240 up)
 upright climb 0.3: 4.7 s, missed 1; waits 0.3 0.3 0.3 0.3 0.3; next chair's face hidden behind the hearts 0 times; zoom 0.54-0.89, turned in and out 1 times, fastest 115%/s; camera up/down at most 1542 px/s
 sideways climb 0.3: 4.7 s, missed 1; waits 0.3 0.3 0.3 0.3 0.3; next chair's face hidden behind the hearts 0 times; zoom 0.45-0.72, turned in and out 1 times, fastest 317%/s; camera up/down at most 2534 px/s
+== c8192ba7d h74-climb_0.4
+upright: missed chair 2 (his y 240 up)
+sideways: missed chair 2 (his y 240 up)
+upright climb 0.4: 5.9 s, missed 1; waits 0.4 0.4 0.4 0.4 0.4; next chair's face hidden behind the hearts 0 times; zoom 0.54-0.89, turned in and out 1 times, fastest 54%/s; camera up/down at most 982 px/s
+sideways climb 0.4: 6.3 s, missed 1; waits 0.5 0.4 0.4 0.4 0.4; next chair's face hidden behind the hearts 0 times; zoom 0.44-0.69, turned in and out 0 times, fastest 168%/s; camera up/down at most 1344 px/s
+== c8192ba7d h74-down_0.3
+upright: missed chair 5 (his y 317 up)
+upright: missed chair 4 (his y 0 up)
+upright: missed chair 3 (his y 0 up)
+upright: missed chair 2 (his y 0 up)
+upright: missed chair 1 (his y 0 up)
+upright down 0.3: 5.9 s, missed 5; waits 0.3 0.4 0.3 0.3 0.3; next chair's face hidden behind the hearts 0 times; zoom 0.54-0.89, turned in and out 1 times, fastest 224%/s; camera up/down at most 3413 px/s
+sideways: missed chair 1 (his y 0 up)
+sideways down 0.3: 6.1 s, missed 1; waits 0.4 0.3 0.3 0.3 0.3; next chair's face hidden behind the hearts 0 times; zoom 0.44-0.72, turned in and out 2 times, fastest 269%/s; camera up/down at most 13174 px/s
+== c8192ba7d h74-down_hurry
+upright: missed chair 5 (his y 303 up)
+upright: missed chair 4 (his y 0 up)
+upright: missed chair 3 (his y 0 up)
+upright: missed chair 2 (his y 0 up)
+upright: missed chair 1 (his y 0 up)
+upright down hurry: 5.1 s, missed 5; waits 0.2 0.2 0.2 0.2 0.2; next chair's face hidden behind the hearts 0 times; zoom 0.54-0.89, turned in and out 1 times, fastest 188%/s; camera up/down at most 2217 px/s
+sideways: missed chair 1 (his y 0 up)
+sideways down hurry: 5.3 s, missed 1; waits 0.2 0.2 0.2 0.2 0.2; next chair's face hidden behind the hearts 0 times; zoom 0.44-0.72, turned in and out 0 times, fastest 99%/s; camera up/down at most 619 px/s
+== c8192ba7d h74-last_0.4
+upright last 0.4: 15.8 s, missed 0; waits 0.4 0.5 0.6 1.5 0.6 0.4 0.6 0.4 1.7 0.4 1.7; next chair's face hidden behind the hearts 0 times; zoom 0.54-0.89, turned in and out 1 times, fastest 253%/s; camera up/down at most 2887 px/s
+sideways last 0.4: 15.7 s, missed 0; waits 0.4 0.4 0.7 1.5 0.7 0.4 0.6 0.4 1.7 0.4 1.7; next chair's face hidden behind the hearts 2 times; zoom 0.44-0.72, turned in and out 0 times, fastest 235%/s; camera up/down at most 1509 px/s
+== c8192ba7d h74-last_hurry
+sideways: missed chair 4 (his y 0 up)
+upright: missed chair 4 (his y 0 up)
+upright: missed chair 4 (his y 160 up)
+sideways: missed chair 4 (his y 0 up)
+upright: missed chair 5 (his y 0 up)
+sideways: missed chair 4 (his y 160 up)
+upright: missed chair 4 (his y 240 up)
+sideways: missed chair 5 (his y 240 up)
+sideways: missed the sill (his y 320 up)
+sideways last hurry: 17.3 s, missed 5; waits 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2; next chair's face hidden behind the hearts 2 times; zoom 0.44-0.72, turned in and out 0 times, fastest 175%/s; camera up/down at most 1063 px/s
+upright: missed chair 5 (his y 0 up)
+upright last hurry: 17.2 s, missed 5; waits 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2; next chair's face hidden behind the hearts 0 times; zoom 0.54-0.89, turned in and out 1 times, fastest 178%/s; camera up/down at most 2529 px/s
