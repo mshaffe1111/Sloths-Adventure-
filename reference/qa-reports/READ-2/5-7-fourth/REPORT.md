@@ -1,6 +1,6 @@
 # Fourth look at 5-7 (READ-2): only the points left open
 
-t-direct-57 at 6c408399, 12-23, 12:15 to 12:25 PM ET. Page plays to the door: kid Normal upright, kid Easy sideways. 6 without pictures (kid Normal 2, child Normal 2, kid Easy 2). No lift.
+t-direct-57 at 6c408399, 12-23, 12:15 to 12:20 PM ET. Page plays to the door: kid Normal upright, kid Easy sideways. 6 without pictures (kid Normal 2, child Normal 2, kid Easy 2). No lift.
 
 | open point | now |
 |---|---|
