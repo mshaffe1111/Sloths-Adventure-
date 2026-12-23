@@ -13,10 +13,10 @@ import { GRAY_ANKLE, GRAY_HOLD, GRAY_UNDER, graySwum, MUD, mudStart, mudStep, OP
 import { MOVED } from '../ringsUp.ts';
 import { drawFx } from '../bossFx.ts';
 import { skyHour } from '../skyHours.ts';
-import { UNDER_BED, bodyPast, bodyUnder, drawUnderDeep, drawBankToes, drawClearBed, drawClearBody, drawClearEnds, drawClearSteps, drawSand, sandPast, drawClearFront, drawClearBehind, drawGray, drawCones, drawDeep, drawGrayBody, drawMud, drawMudEnds, drawMudLaps, warmMudLap, drawPatchTop, snapWater, letMirrorGo, warmRow, warmTails, stamp, warmOpenWater, WATER_FRAMES, type Bed, type LampOn, type Stand } from '../openWaterArt.ts';
+import { dropTails, murkTop, MURK_ROWS, warmMurkEnds, type Face, type MurkFaces, FACE_ROWS, FACE_STEP, SAND_UP, bodyPast, bodyUnder, drawBankToes, drawClearBed, drawClearBody, drawClearEnds, drawSand, sandPast, drawClearFront, drawClearBehind, drawGray, drawCones, drawDeep, drawGrayBody, drawMud, drawMudEnds, drawMudLaps, warmMudLap, drawPatchTop, snapWater, letMirrorGo, warmRow, warmTails, stamp, warmOpenWater, WATER_FRAMES, type Bed, type LampOn, type Stand, UNDER_BED, drawUnderDeep, drawClearSteps } from '../openWaterArt.ts';
 import type { WaterCover } from '../protoArt.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
-import { bankOpen, groundBanks, protoArtReady } from '../protoArt.ts';
+import { bankOpen, bankSoil, groundBanks, groundCeilings, protoArtReady } from '../protoArt.ts';
 import { depthAt, SWIM, type CalmPool } from '../swim.ts';
 import type { Platform, PlayerState } from '../types.ts';
 import type { VeilLight } from '../lightField.ts';
@@ -103,6 +103,7 @@ export class OpenWaterPiece implements StagePiece {
   private tilt = 0;
 
   constructor(stage: GeneratedStage, private readonly easy = false) {
+    dropTails();
     this.rows = stage.openWater!;
     this.swims = this.rows.map((r) => swimsGray(r, this.rows));
     this.lit = this.rows.map((r) => (r.lights ?? []).map((l) => lightNow(l, 0, this.easy)));
@@ -163,8 +164,17 @@ export class OpenWaterPiece implements StagePiece {
     if (this.fitted || !protoArtReady()) return;
     this.fitted = true;
     this.rows.forEach((r, i) => { fitBeds(r, this.beds[i], this.platforms); warmTails(this.beds[i]); });
+    const banks = groundBanks(this.platforms), cs = groundCeilings(this.platforms, banks);
+    this.rows.forEach((r, i) => {
+      if (!this.swims[i]) return;
+      const at = (x: number, dir: 1 | -1) => faceAt(x, dir, r.bed, murkTop(r), MURK_ROWS, banks, () => cs), l = this.joins(r, r.x0) ? undefined : at(r.x0, -1), q = this.joins(r, r.x1) ? undefined : at(r.x1, 1);
+      this.murkFaces[i] = { ...(l ? { l } : {}), ...(q ? { r: q } : {}) };
+      warmMurkEnds(r, this.murkFaces[i]);
+    });
   }
 
+  /** the banks' painted faces at each lit gray's two ends */
+  private readonly murkFaces: MurkFaces[] = [];
   /** each clear water's fish, where they live */
   private school() {
     this.fish.length = 0;
@@ -711,7 +721,7 @@ export class OpenWaterPiece implements StagePiece {
     // (soft pictures near their own size: plain smoothing looks the same, at two thirds of the time)
     const q = ctx.imageSmoothingQuality;
     ctx.imageSmoothingQuality = 'low';
-    drawDeep(ctx, r, this.beds[i], on, t, v, { l: !this.joins(r, r.x0), r: !this.joins(r, r.x1) });
+    drawDeep(ctx, r, this.beds[i], on, t, v, { l: !this.joins(r, r.x0), r: !this.joins(r, r.x1) }, this.murkFaces[i]);
     drawCones(ctx, r, on, v, r.x0, r.x1);
     ctx.imageSmoothingQuality = q;
     r.lights?.forEach((l, k) => {
@@ -885,6 +895,47 @@ export function fitBeds(r: OpenWaterRow, all: Bed[], platforms: readonly Platfor
     if (b.y !== a.y) { const m = (end + b.w0) / 2, w = WATER_FRAMES.sandUnder.w; a.x1 = m + w; b.x0 = m - w; continue; }
     a.x1 = b.x0 = b.w0;
     a.endR = b.endL = undefined;
+  }
+  faces(laid, all, banks, platforms, r.kind === 'gray');
+}
+
+/** where the paint of the banks that stand over a bed at y `bed` begins, the way in (`dir`) past x `from`: `rows` rows from `top` down (openWaterArt.ts Face); nothing: no bank's near */
+function faceAt(from: number, dir: 1 | -1, bed: number, top: number, rows: number, banks: readonly Platform[], cs: () => ReturnType<typeof groundCeilings>): Face | undefined {
+  const walls = banks.filter((p) => p.y < bed - 4 && p.y + p.height > bed - SAND_UP && (dir === 1 ? p.x < from + UNDER_FACE && p.x + p.width > from + 4 : p.x < from - 4 && p.x + p.width > from - UNDER_FACE));
+  const soils = walls.map((p) => bankSoil(p, banks, bed + 120, cs())).filter((q) => q !== null);
+  if (!soils.length) return undefined;
+  const at = Array.from({ length: rows }, (_, k) => {
+    const y = top + k * FACE_STEP + 0.25;
+    let best = Infinity;
+    for (const pts of soils) {
+      const xs: number[] = [];
+      for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) if ((pts[i][1] > y) !== (pts[j][1] > y)) xs.push((pts[i][0] + ((y - pts[i][1]) / (pts[j][1] - pts[i][1])) * (pts[j][0] - pts[i][0]) - from) * dir);
+      xs.sort((p, q) => p - q);
+      // (its stretches of soil at this height, counted the way in: the first that goes on in past the floor's end)
+      for (let i = 0; i + 1 < xs.length; i += 2) if (xs[i + 1] > 2) { best = Math.min(best, Math.max(-30, xs[i])); break; }
+    }
+    return best < UNDER_FACE ? Math.round(best * 2) / 2 : Infinity;
+  }), on = Math.ceil((bed - top) / FACE_STEP);
+  // (under the bed the outline steps out to the floor's end, where the two earths are one: no face there, the sand's foot goes on in as far as over it)
+  for (let k = on; k < rows; k++) if (at[k] < at[k - 1] - 4) at[k] = at[k - 1];
+  const seen = at.slice(Math.max(0, on - 7), on + 17), least = Math.min(...seen);
+  return Number.isFinite(least) ? { at, from, least, most: Math.max(...seen) } : undefined;
+}
+/** each end that runs in under a bank: where that bank's paint begins, and the sand's own end no further in than it needs */
+function faces(beds: readonly Bed[], all: readonly Bed[], banks: readonly Platform[], platforms: readonly Platform[], gray: boolean): void {
+  let cs: ReturnType<typeof groundCeilings> | undefined;
+  for (const b of beds) for (const [end, dir] of [['L', -1], ['R', 1]] as const) {
+    if (b[`end${end}`] !== 'under') continue;
+    // (a run of several floors ends where its last one does; one that goes on past a narrow hill's foot has no face)
+    const slab = b[end === 'L' ? 'endR' : 'endL'] === 'open', from = end === 'L' ? (b.w0 - b.x0 <= UNDER_FACE ? b.w0 : NaN) : Math.max(...all.filter((k) => k.y === b.y && k.w1 <= b.x1 && k.w1 > b.x1 - UNDER_FACE - 1).map((k) => k.w1));
+    const face = Number.isFinite(from) ? faceAt(from, dir, b.y, b.y - SAND_UP, FACE_ROWS, banks, () => (cs ??= groundCeilings(platforms, banks))) : undefined;
+    if (!face) continue;
+    if (gray) face.murk = true;
+    b[`face${end}`] = face;
+    // (its picture begins on whole sand, well before the rock, and reaches it)
+    const far = Math.max(dir === 1 ? b.x1 - from : from - b.x0, Math.round(Math.min(face.most, UNDER_FACE - 4) + 4));
+    if (dir === 1) b.x1 = from + far; else b.x0 = from - far;
+    face.wide = far - Math.round(face.least) + 32;
   }
 }
 

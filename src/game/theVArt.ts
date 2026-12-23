@@ -6,7 +6,7 @@
  * a root to hang from has barnacles and drips under it where he can reach, straw where he cannot; high bark has tufts of dry grass; the mud is a brown bank that stands out of the water.
  */
 import { toClay } from './mudArt.ts';
-import { layHour, skyHour, skyHourKey } from './skyHours.ts';
+import { layHour, skyHour, skyHourKey, type SkyHour } from './skyHours.ts';
 type G = CanvasRenderingContext2D;
 export const V_FRAMES = {
   wake: { w: 112, h: 56, n: 1, what: 'the V: two soft bent lines from one point, spreading and fading behind him, pointing where he goes' },
@@ -303,16 +303,21 @@ export function drawGiven(ctx: G, x: number, y: number, top: number): void {
   const c = pic('fruit');
   if (c && show > 0) ctx.drawImage(c, 0, 0, f.w * DENSITY, show * DENSITY, x - f.w / 2, foot - f.h, f.w, show);
 }
+/**
+ * the hour on the clay: it is GRAY in every hour (the lead, 12-23), and gray is what it looks beside. In a cold hour, among blue roots, the plain clay reads as brown (6-6; DIRECT-58): it
+ * takes half of that hour, no more, or it melts into the roots. In a warm one any of it would make it brown (6-2's white morning): it takes none
+ */
+export const mudHour = (hour: Pick<SkyHour, 'wood'> | null): SkyHour['wood'] | null => (hour && hour.wood[2] > hour.wood[0] ? [hour.wood[0], hour.wood[1], hour.wood[2], hour.wood[3] / 2] : null);
 /** a low heap of wet mud, standing a little out of the water, from x0 to x1 (the rule's own: where he cannot get in). One picture a width, baked once */
 export function drawMudBank(ctx: G, x0: number, x1: number, water: number): void {
-  const w = Math.round(x1 - x0), W = w + 2 * MUD.side, h = MUD.line + MUD.deep, hour = skyHour(), key = `mudBank/${w}/${hour ? skyHourKey() : ''}`;
+  const w = Math.round(x1 - x0), W = w + 2 * MUD.side, h = MUD.line + MUD.deep, hour = mudHour(skyHour()), key = `mudBank/${w}/${hour ? skyHourKey() : ''}`;
   let c = baked.get(key);
   if (!c) {
     if (typeof document === 'undefined') return;
     c = document.createElement('canvas'); c.width = W * DENSITY; c.height = h * DENSITY;
     const g = c.getContext('2d');
     if (!g) return;
-    g.scale(DENSITY, DENSITY); g.translate(MUD.side, 0); paintHeap(g, w, h); toClay(c); if (hour) layHour(g, hour.wood, -MUD.side, 0, W, h); baked.set(key, c);
+    g.scale(DENSITY, DENSITY); g.translate(MUD.side, 0); paintHeap(g, w, h); toClay(c); if (hour) layHour(g, hour, -MUD.side, 0, W, h); baked.set(key, c);
   }
   ctx.drawImage(c, x0 - MUD.side, water - MUD.line, W, h);
 }

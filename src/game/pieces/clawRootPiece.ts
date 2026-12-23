@@ -8,6 +8,8 @@ import { layHour, skyHour } from '../skyHours.ts'; // (ENG-W6A)
 import { CLAW, roundsAt, TREE_TALL, TREE_TOP, type ClawRoot, type StiltRoot } from '../clawRoot.ts';
 import { drawRopeTuck } from '../heroRope.ts';
 import { drawHeroSprite } from '../heroSprite.ts';
+import { inkContext } from '../inkBox.ts';
+import { inkParts, stampParts, type InkPart } from '../inkCells.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 
 const INK = '#1f1a17';
@@ -20,6 +22,7 @@ const at = (r: ClawRoot, n: number): number => { const s = Math.sin((r.x0 * 0.37
 /** how far the wood's middle line leans off straight at t (0..1 along it), px: a long slow bend. The top he stands on stays within 3 px of flat */
 const bend = (r: ClawRoot, t: number): number => Math.sin(t * Math.PI * (1.3 + at(r, 1)) + at(r, 2) * 6) * 3;
 
+const partsOf = new WeakMap<HTMLCanvasElement, readonly InkPart[] | null>();
 type Pic = { cv: HTMLCanvasElement; x: number; y: number; w: number; h: number };
 type P = readonly [number, number];
 /** a picture over world box x0..x1, y0..y1, drawn in world px */
@@ -28,7 +31,10 @@ function sheet(x0: number, y0: number, x1: number, y1: number, draw: (c: CanvasR
   cv.width = Math.ceil((x1 - x0) * K); cv.height = Math.ceil((y1 - y0) * K);
   const c = cv.getContext('2d')!;
   c.scale(K, K); c.translate(-x0, -y0); c.lineCap = c.lineJoin = 'round';
-  draw(c);
+  // (where its paint goes is kept: only that is stamped. A long root was a quarter of the screen of air, twice over; ENG-W6LEAF)
+  const ink = inkContext(c);
+  draw(ink.ctx);
+  partsOf.set(cv, inkParts(ink.cells));
   const hour = inHour ? skyHour() : null;
   if (hour) layHour(c, hour.wood, x0, y0, x1 - x0, y1 - y0);
   // (a marked root is the way on: in a dark hour it keeps some light of its own, or it goes under in the wood behind it (6-9, SCOUT-W6))
@@ -299,7 +305,7 @@ const TUCK = { after: 0.12, over: 0.16 } as const;
 function stamp(ctx: CanvasRenderingContext2D, host: PieceHost | null, cv: HTMLCanvasElement, x: number, y: number, w: number, h: number, a = -Infinity, b = Infinity) {
   const from = Math.max(a, y), to = Math.min(b, y + h);
   if (to - from <= 0.5) return;
-  if (from === y && to === y + h) { if (!host?.inked?.(ctx, cv, x, y, w, h)) ctx.drawImage(cv, x, y, w, h); return; }
+  if (from === y && to === y + h) { if (!host?.inked?.(ctx, cv, x, y, w, h)) paintOnly(ctx, cv, x, y, w, h); return; }
   if (host?.inked) {
     ctx.save(); ctx.beginPath(); ctx.rect(x, from, w, to - from); ctx.clip();
     const done = host.inked(ctx, cv, x, y, w, h);
@@ -307,8 +313,14 @@ function stamp(ctx: CanvasRenderingContext2D, host: PieceHost | null, cv: HTMLCa
     if (done) return;
   }
   const k = cv.height / h;
-  ctx.drawImage(cv, 0, (from - y) * k, cv.width, (to - from) * k, x, from, w, to - from);
+  paintOnly(ctx, cv, x, from, w, to - from, (from - y) * k, (to - from) * k);
 }
+/** the picture's part from its own `sy` on, `sh` high, where it has paint */
+function paintOnly(ctx: CanvasRenderingContext2D, cv: HTMLCanvasElement, x: number, y: number, w: number, h: number, sy = 0, sh = cv.height) {
+  const parts = typeof ctx.getTransform === 'function' ? partsOf.get(cv) : null;
+  stampParts(ctx, cv, parts, parts ? ctx.getTransform() : ONE, 0, sy, cv.width, sh, x, y, w, h);
+}
+const ONE = { a: 1, d: 1, e: 0, f: 0 };
 
 /** WHAT GROWS ON A GREAT TRUNK (READ-2 on 6-2: "bare pipes"): a hollow, a broken bough, a cushion of moss, a knot, one every 200 to 300 px up it, never low enough to look like a way
  *  up (his best jump is 194; nothing under DRESS.from). The same tree always wears the same ones; drawn once each, over the bark that follows on itself */
@@ -316,11 +328,17 @@ const DRESS = { from: 262, step: 196, more: 96, top: 1900 } as const;
 type Grown = 'hollow' | 'bough' | 'moss' | 'knot' | 'toe';
 const GROWS: readonly Grown[] = ['bough', 'hollow', 'moss', 'bough', 'knot', 'moss', 'hollow'];
 const MOSS = ['#4c5434', '#66703f', '#87905a'] as const;
+/** in a dark hour: that hour lays its hue over all of a picture and leaves its lights, so pale moss came out as gray smoke on a dark trunk (6-9, READ-2). No lighter than the bark, and greener by
+ *  itself, some of which stays */
+const NIGHT_MOSS = ['#17300c', '#24480f', '#386314'] as const;
+export const mossNow = (): readonly string[] => (skyHour()?.mark ? NIGHT_MOSS : MOSS);
+/** the lightest of a great trunk's bark */
+export const barkLit = (): string => TREE.lit;
 const HALF: Readonly<Record<Grown, readonly [number, number, number]>> = { hollow: [44, 62, 66], bough: [120, 104, 66], moss: [46, 52, 60], knot: [32, 34, 34], toe: [44, 84, 92] };
 /** a cushion of moss along these points: lobes, dark under, light on top */
 function moss(c: CanvasRenderingContext2D, pts: readonly P[], size: number, seed: number) {
   for (const [k, [dy, z]] of ([[3, 1.12], [0, 1], [-3, 0.68]] as const).entries()) {
-    c.fillStyle = MOSS[k];
+    c.fillStyle = mossNow()[k];
     for (const [i, [x, y]] of pts.entries()) { const w = size * z * (0.72 + 0.4 * Math.abs(Math.sin(i * 2.3 + seed * 9))); c.beginPath(); c.ellipse(x, y + dy, w, w * 0.72, 0, 0, Math.PI * 2); c.fill(); }
   }
 }
@@ -346,11 +364,17 @@ function grownOn(r: ClawRoot, q: Upright, kind: Grown, y: number, n: number): Pi
       limb(c, curve([x - side * 15, y - 76], [x - side * 7, y - 44], [out + side * 4, y - 12], [out - side * 9, y + h + 6], 22), grows(1, 25, 5), true, TREE);
       moss(c, [0, 1, 2].map((i): P => [x + side * (1 + i * 4), y - 24 + i * 7]), 6, u);
     } else if (kind === 'moss') {
-      const pts = Array.from({ length: 9 }, (_, i): P => [x + side * 5 * Math.sin((i / 8) * Math.PI) - side * 4 * Math.sin(i * 1.9 + u * 6), y - 36 + i * 9.5]);
-      moss(c, pts, 12, u);
+      // small tufts grown together round the trunk's edge, two swells of them, thinning out over the bark (nine round lobes one over another were a plume of smoke; READ-2 on 6-9)
+      const tones = mossNow(), top = y - 42, long = 84, waist = 0.42 + 0.16 * u, rnd = (k: number) => at(r, n * 31 + k + 70);
+      const thick = (v: number) => (v < waist ? 0.62 * Math.sin((Math.PI * v) / waist) ** 0.7 : 1) * (v >= waist ? Math.sin((Math.PI * (v - waist * 0.72)) / (1 - waist * 0.72)) ** 0.7 : 1) + 0.12;
+      const tufts = Array.from({ length: 34 }, (_, s) => { const v = (s + 0.5) / 34, w = Math.max(0, thick(v)) || 0.12, d = -9 + 21 * rnd(s); return { x: x + side * d * w, y: top + long * v, z: 3.4 + 3.6 * w * (0.6 + 0.8 * rnd(s + 40)) }; });
+      for (const [k, [dx, dy, z]] of ([[0.8, 1.6, 1.25], [0, 0, 0.95], [-0.8, -1.8, 0.48]] as const).entries()) {
+        c.fillStyle = tones[k];
+        for (const [s, q] of tufts.entries()) if (k < 2 || s % 3 !== 1) { c.beginPath(); c.ellipse(q.x + side * dx, q.y + dy, q.z * z, q.z * z * 0.82, 0, 0, Math.PI * 2); c.fill(); }
+      }
       // a few threads hang from it
       c.lineCap = 'round';
-      for (let i = 0; i < 4; i++) { const px = x + side * (i * 5 - 8), l = 14 + 9 * at(r, n * 9 + i + 60); c.beginPath(); c.moveTo(px, y + 40); c.quadraticCurveTo(px + side * 2, y + 40 + l * 0.5, px - side, y + 40 + l); c.strokeStyle = MOSS[i % 2]; c.lineWidth = 2; c.stroke(); }
+      for (let i = 0; i < 4; i++) { const px = x + side * (i * 5 - 8), l = 14 + 9 * at(r, n * 9 + i + 60); c.beginPath(); c.moveTo(px, y + 40); c.quadraticCurveTo(px + side * 2, y + 40 + l * 0.5, px - side, y + 40 + l); c.strokeStyle = mossNow()[i % 2]; c.lineWidth = 2; c.stroke(); }
     } else {
       // a bough that broke off long ago: up and away from behind the trunk, its end pale
       const long = 62 + 34 * u, end: P = [x + side * long, y - 30 - 34 * u], line = curve([x - side * 26, y + 26], [x - side * 4, y + 16], [x + side * long * 0.45, y - 2], end, 16);
