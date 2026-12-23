@@ -12,6 +12,7 @@ import type { ChairWallPiece } from './pieces/chairWallPiece.ts';
 import type { PicturePiece } from './pieces/picturePiece.ts';
 import type { CrossGame } from './pictures/cross.ts';
 import { breathNow } from './faceStone.ts';
+import { sound } from './audio.ts';
 import { ANIMALS } from './animalArt.ts';
 import { AskHand, crossWay, Hop } from '../../tools/inspect/chairHand.ts';
 
@@ -162,6 +163,28 @@ test('an animal is only ever in one place: one he has climbed comes out over him
   r.stand(w.seats[3].x + 42, w.seats[3].y); wait(r, 25); assert.ok(!w.seats[j].broken && w.guest!.broken, 'and is back');
   const p = asked(o, seconds()[3]), W = p.w; wait(p.r, 40); assert.ok(W.seats[5].broken); p.r.stand(W.laid.row.x + 20, COURT.floor - ledgeUp(1)); wait(p.r, 20); assert.ok(!W.seats[5].broken);
   p.r.stand(W.laid.row.x - 60, COURT.floor); wait(p.r, 60); assert.ok(!W.seats[5].broken && !W.seats[4].broken, 'fallen down to the ground, all he passed is there'); void C;
+});
+test('the way down calls him: a petal over every chair as soon as his order is known, clear of the animal; by the chairs he has most of them, falling past few; and what he had he does not get again', () => {
+  const both = { chairs: 0, falls: 0 };
+  for (const [k, o] of orders().entries()) if (k % 12 === 0) for (const how of ['chairs', 'falls'] as const) {
+    const { r, C } = given('down', 'goes', [o]), w = C.walls[1], x = w.laid.row.x; r.safe = true;
+    assert.equal(w.petals.length, 5); r.stand(x - 60, COURT.terrace); wait(r, 45);
+    for (const [i, p] of w.petals.entries()) assert.ok(!p!.collected && p!.x === w.seats[i].x + CHAIR.w / 2 && w.seats[i].y - p!.y > CHAIR.back.h, `over chair ${i + 1}`);
+    if (how === 'falls') for (let f = 0; f < 90; f++) r.frame(r.p.x < x + 200 ? { right: true } : {}); else for (let i = 4; i >= 0; i--) { hop(r, C, 1, i); wait(r, 4); }
+    const had = w.petals.filter((p) => p!.collected).length; both[how] += had; wait(r, 60); assert.ok(w.petals.filter((p) => p!.collected).length >= had);
+  }
+  assert.ok(both.chairs >= 40 && both.falls <= 20, `of 50: by the chairs ${both.chairs}, falling past ${both.falls}`);
+  const { C } = given('climb', 'goes', [[2, 1, 3, 0, 4]]); assert.equal(C.walls[0].petals.length, 0, 'a wall that does not ask for them has none');
+});
+test('the wrong one sighs, and nothing thuds over it', () => {
+  const said: string[] = [], S = sound as unknown as Record<string, () => void>, was = { rock: S.playRock, sigh: S.playStoneSigh };
+  try {
+    const { r, w } = asked([2, 1, 3, 0, 4], [2, 1, 3, 0, 4], 'normal'); wait(r, 40);
+    r.stand(w.seats[0].x + 42, w.seats[0].y); for (let f = 0; f < 110 && w.guest!.broken; f++) r.frame({});
+    S.playRock = () => { said.push('rock'); }; S.playStoneSigh = () => { said.push('sigh'); };
+    r.stand(w.guest!.x + 42, w.guest!.y); for (let f = 0; f < 14; f++) r.frame({});
+    assert.deepEqual(said, ['sigh']);
+  } finally { S.playRock = was.rock; S.playStoneSigh = was.sigh; }
 });
 test('the wrong one lets him land, sighs, and goes in under him; what he had right stays out, the same two ask again, and he is back at once; to run on over it is no wrong answer; wrong twice (Easy: once), the right one waves', () => {
   for (const set of ['normal', 'easy'] as const) {

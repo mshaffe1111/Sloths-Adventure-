@@ -47,7 +47,7 @@ export function chairWallLayout(s: Setting, what: ChairToy = 'climb', mode?: Cha
         pictures: [{ ...one, x: 900 }, { x: 2760, floor: F, kind: water, id: 'second', seed, keeps: true }],
         chairWalls: [
           { x: 1060, floor: F, from: ['first'], mode: 'stays', shows: true },
-          { x: 2120, floor: F, from: ['first'], mode: 'goes', way: 'down' },
+          { x: 2120, floor: F, from: ['first'], mode: 'goes', way: 'down', petals: true },
           { x, floor: F, from: ['first', 'second'], mode: mode ?? 'asks', shows: true, beyond: x9(x).eleventh },
         ],
         loneChairs: [{ x: 1700, y: T0, animal: 5 }, { ...x9(x).eleventh, animal: null }],
@@ -62,7 +62,7 @@ export function chairWallLayout(s: Setting, what: ChairToy = 'climb', mode?: Cha
       // (the court runs on under all of it: whoever falls walks back to the wall)
       floors: [slab(0, width, F), slab(edge, g0, T.terrace, 40), slab(g1, far, T.terrace, 40)],
       pictures: [one],
-      chairWalls: [wall, ...(what === 'down' ? [{ x: foot, floor: F, from: ['first'], mode: mode ?? 'goes', way: 'down' } as const] : [])],
+      chairWalls: [wall, ...(what === 'down' ? [{ x: foot, floor: F, from: ['first'], mode: mode ?? 'goes', way: 'down', petals: true } as const] : [])],
       loneChairs: [{ x: (g0 + g1) / 2, y: T.terrace, animal: 5 }],
     }],
   };
