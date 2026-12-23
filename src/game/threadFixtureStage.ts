@@ -84,6 +84,7 @@ import { GOLEM_TOY, golemToyLayout } from './direct/golemHarness.ts';
 import { SENTRY_TOY, sentryToyLayout } from './direct/sentryHarness.ts'; // ENG-W7SENTRY
 import { HEAD_TOY, headToyLayout } from './direct/headHarness.ts'; // ENG-W7HEAD
 import { ALONG_TOY, alongToyLayout } from './direct/alongHarness.ts'; // ENG-W7SENTRY
+import { HALL75_TOY, hall75Layout } from './direct/hall75Harness.ts'; // DIRECT-63
 import { VOICE_TOY, voiceToyLayout } from './direct/voiceHarness.ts'; // ENG-W5T
 import * as CH from './direct/chairsHarness.ts'; // ENG-W5C
 import { RUDE_TOYS } from './direct/rudeHarness.ts'; // ENG-W5G
@@ -546,6 +547,7 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   golem: { id: GOLEM_TOY, layout: golemToyLayout, from: '7-1', cfg: { asides: false } },
   head: { id: HEAD_TOY, layout: headToyLayout, from: '7-1', cfg: { asides: false } },
   sentry: { id: SENTRY_TOY, layout: sentryToyLayout, from: '7-1', cfg: { asides: false } },
+  whoawake: { id: HALL75_TOY, layout: hall75Layout, from: '7-1', cfg: { asides: false } }, // (DIRECT-63: 7-5 in gray, without its heart)
   along: { id: ALONG_TOY, layout: alongToyLayout, from: '7-1', cfg: { asides: false } },
   faces: { id: FACE_TOY, layout: faceToyLayout, from: '7-1', cfg: { asides: false } },
   hall3: { id: HALL3_TOY, layout: hall3ToyLayout, from: '7-1', cfg: { objectiveType: 'sprint', targetCount: 0, travel: 'stay', asides: false } },
