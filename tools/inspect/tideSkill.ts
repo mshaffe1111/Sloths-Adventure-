@@ -60,6 +60,20 @@ function wadePad(b: Bot, tide: TidePiece | undefined): Pad | null {
   return on(d);
 }
 
+/** his way goes down off the end he stands at: he walks off it, and on, never a hop over it */
+function dropPad(b: Bot): Pad | null {
+  const p = b.sim.p, P = b.prog.pts;
+  // (hopped clean over the hole he was to go down: his way lies a storey under him now, so he looks back for where it went down)
+  const over = (P[b.prog.cur]?.y ?? 0) > p.y + 100;
+  let k = -1, bd = over ? 130 : 70;
+  for (let i = Math.max(0, b.prog.cur - (over ? 24 : 6)); i < Math.min(P.length, b.prog.cur + 14); i++) { const d = Math.hypot(P[i].x - p.x, P[i].y - p.y); if (d < bd) { bd = d; k = i; } }
+  if (k < 0) return null;
+  const on2 = P.slice(k, k + 5), low = on2.find((q) => q.y > p.y + 30 && !q.ride && !q.swim);
+  if (!low || Math.abs(low.x - p.x) > (over ? 140 : 60) || on2.some((q) => q.y < p.y - 6)) return null;
+  const here = b.sim.platforms.find((q) => q.id === b.e.standingOnId);
+  if (!here || (low.x > here.x - 4 && low.x < here.x + here.width + 4)) return null;
+  return on(low.x < here.x ? -1 : 1);
+}
 /** up in a bucket that runs, where his way goes by it */
 function ridePad(b: Bot, turn: TurnPiece | undefined): Pad | null {
   const p = b.sim.p, P = b.prog.pts;
@@ -95,6 +109,8 @@ export function tideBotStep(bot: unknown): { pad: Pad; wait?: true } | null {
   const swim = st.tides?.length ? swimPad(b) : null;
   if (swim) return { pad: swim };
   if (!p.grounded) return null;
+  const drop = dropPad(b);
+  if (drop) return { pad: drop };
   // (a bucket: on as one comes level, still while it takes him up, off beside the ledge)
   const ride = ridePad(b, turn);
   if (ride) return { pad: ride, wait: Object.keys(ride).length ? undefined : true };

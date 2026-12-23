@@ -62,7 +62,7 @@ export function millToyLayout(setting: Setting): DirectLayout {
         name: 'C the reeds', x0: 3060, x1: P.x0,
         floors: [
           { x0: 3060, x1: R.x0, y: H }, { x0: R.x0 + 200, x1: R.x1 - 200, y: R.bed }, ...[0, 1].flatMap((k) => [stair(R.x0 + k * 100, k, 90), stair(R.x1 - (k + 1) * 100, k, 90)]),
-          ...posts.map((x) => ({ x0: x, x1: x + pw, y: H, thin: R.bed - H })), { x0: R.x1, x1: P.x0, y: H },
+          ...posts.map((x) => ({ x0: x, x1: x + pw, y: H, thin: 30 })), { x0: R.x1, x1: P.x0, y: H },
         ],
         wheels: [{ id: 'reed', x: R.wheel, floor: H, pipe: [[R.wheel, H + 80], [R.wheel, 1900], [1440, 1900], [1440, H + 140]], shows: { x: 1440, y: 980 } }],
         tides: [{
