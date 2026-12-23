@@ -77,6 +77,8 @@ she's vibrating: the halfway scene); two dreams end to end; the tallest tree, up
 anyone who can't or won't let go. And 5-8 has steps that come and go with light: here nothing appears. The air is empty, and he walks on it anyway.
 
 ## World 9, the Volcanic Jungle: a teapot against a volcano
+
+**Older than `w9-deeper.md`, which wins where they differ.** The pot is the Drake's own, set out for visitors, not the Queen's; no tea and no cups before 9-10; and a step does not stay for good: he can have five, and a sixth melts the first.
 1. **Feeling:** "He's only grumpy because nobody ever comes."
 2. **Big thing: he pours his own ground.** Pokey has a teapot. **Hold the other thumb and he tips it.** Where water meets lava it goes black, hisses, and is stone, and it stays stone.
    - Walk and pour, and there is a road behind him. Stand and pour, and there is a step. Glide and pour, and there is a bridge down there to walk home on.

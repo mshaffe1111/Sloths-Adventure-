@@ -48,7 +48,7 @@ once he has let go, he can't.
 - **Grows:** a pair; a chain of three; a chain with one short, one long.
 - **Turns:** both friends start counting for him, out of step. Dot is early, as she always wants to be. Flicker is right, but quiet. Later there is a chain where Flicker can't see and Dot is right. Neither is always right.
 - **Crux:** five lianas, no floor, one of them already moving away when he arrives. **Thumbs off, once:** a bloom on the ledge before it; asleep, he walks the first gap.
-- **Honest worry:** the shipped 8-3 is lianas too. Its new half is the counting. If that isn't funny, this is the thinnest of the nine.
+- **Honest worry:** the shipped 8-3 is lianas too. Its new half is the counting. If that isn't funny, this is the thinnest of the nine. Then it is replaced, not polished: the second idea, **a seesaw bough and a night monkey**, is at the end of `w9-deeper.md`.
 
 ### 8-4 Lantern Run: the jar (built; Matt's pick)
 - **A child says:** "It's going down! Get a flower!"
