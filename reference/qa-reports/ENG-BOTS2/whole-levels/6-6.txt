@@ -1,0 +1,106 @@
+6-6 at 5c8cccb3195ac51b3088f6c0acfb10de19866984, Normal, layout 1. Leaps: hand 1.2, 200/200/300 goes. THE SWIMMING: the bots' way, every new way he steers 0 to half of 0.15 / 0.35 / 0.6 s late (hand-eye/, a CANDIDATE). s0, s30, s60, s100: he goes down for a bunch 150, 180, 210, 250 px before it, 24 plays each. 'own': the bots' own thumb.
+6-6 crossing by crossing: misses in 100 (fell / came down lower; "got nowhere" left out); sure | ordinary | child; then where a child misses
+x 1020-1160 y 730 (1)    0 (0/0) |  16 (0/16) |  14 (0/14)   x1020>1160:42
+x 1340-1490 y 640 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 2760-3100 y 692 (1)    0 (0/0) |   0 (0/0) |   1 (0/1)   x2760>3100:3
+x 3690-4100 y 770 (2)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 14910-15090 y 762 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 15330-15610 y 770 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 16250-16480 y 426 (1)    0 (0/0) |   0 (0/0) |   3 (3/0)   x16250>16480:10
+x 21130-21480 y 770 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 21710-21886 y 770 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 23450-24060 y 762 (2)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+sure expected tries lost a run where the hand can read: {'all': 0.0, 'fell': 0, 'low': 0}
+ordinary expected tries lost a run where the hand can read: {'all': 0.18, 'fell': 0.0, 'low': 0.18}
+child expected tries lost a run where the hand can read: {'all': 0.21, 'fell': 0.03, 'low': 0.17}
+ordinary hardest leaps: ['x 1020,730 > 1160,640: 16']
+child hardest leaps: ['x 1020,730 > 1160,640: 14', 'x 16250,426 > 16480,426: 3', 'x 2760,692 > 3100,710: 1']
+
+66-own {'expert': 12, 'adult': 12, 'kid': 12, 'child': 12} tries {'expert': 0.0, 'adult': 0.0, 'kid': 0.0, 'child': 0.0} warnings {'expert': 0.0, 'adult': 0.0, 'kid': 0.0, 'child': 0.0} put past {'expert': 0, 'adult': 0, 'kid': 0, 'child': 0}
+66-s0 {'expert': 24, 'adult': 24, 'child': 24} tries {'expert': 0.71, 'adult': 2.46, 'child': 3.88} warnings {'expert': 0.0, 'adult': 0.0, 'child': 0.0} put past {'expert': 0, 'adult': 12, 'child': 13}
+   (5000, 'soft fall, set back') [0.0, 0.0, 0.04]
+   (6500, 'soft fall, set back') [0.04, 0.04, 0.0]
+   (17500, 'soft fall, set back') [0.08, 0.08, 0.0]
+   (19000, 'soft fall, set back') [0.0, 0.0, 0.04]
+   (20000, 'soft fall, set back') [0.12, 0.04, 0.21]
+   (23000, 'PUT PAST: the bot could not do it') [0.0, 0.38, 0.46]
+   (23500, 'PUT PAST: the bot could not do it') [0.0, 0.0, 0.04]
+   (24500, 'soft fall, set back') [0.04, 0.08, 0.17]
+   (25000, 'fall (water)') [0.0, 0.0, 0.04]
+   (25000, 'fall (water), PUT PAST: the bot could no') [0.0, 0.0, 0.04]
+   (25000, 'soft fall, set back') [0.12, 0.08, 0.21]
+   (25000, 'soft fall, set back, PUT PAST: the bot c') [0.0, 0.0, 0.04]
+   (25500, 'fall (water)') [0.0, 0.0, 0.12]
+   (25500, 'fall (water), soft fall, set back, PUT P') [0.0, 0.0, 0.04]
+   (25500, 'soft fall, set back') [0.12, 0.38, 1.0]
+   (26000, 'fall (water)') [0.0, 0.0, 0.04]
+   (26000, 'fall (water), PUT PAST: the bot could no') [0.0, 0.04, 0.0]
+   (26000, 'soft fall, set back') [0.0, 0.25, 0.33]
+   (26000, 'soft fall, set back, PUT PAST: the bot c') [0.0, 0.08, 0.0]
+   (26500, 'soft fall, set back') [0.08, 0.12, 0.12]
+   (26500, 'soft fall, set back, PUT PAST: the bot c') [0.0, 0.08, 0.0]
+   (27000, 'fall (water)') [0.0, 0.0, 0.04]
+   (27000, 'soft fall, set back') [0.04, 0.54, 0.58]
+   (27000, 'soft fall, set back, PUT PAST: the bot c') [0.0, 0.04, 0.0]
+   (27500, 'soft fall, set back') [0.04, 0.08, 0.29]
+   (27500, 'soft fall, set back, PUT PAST: the bot c') [0.0, 0.12, 0.0]
+66-s30 {'expert': 24, 'adult': 24, 'child': 24} tries {'expert': 1.0, 'adult': 1.71, 'child': 2.67} warnings {'expert': 0.0, 'adult': 0.0, 'child': 0.0} put past {'expert': 0, 'adult': 13, 'child': 9}
+   (5000, 'soft fall, set back') [0.0, 0.0, 0.04]
+   (6500, 'soft fall, set back') [0.04, 0.04, 0.0]
+   (17500, 'soft fall, set back') [0.08, 0.08, 0.0]
+   (19000, 'soft fall, set back') [0.0, 0.0, 0.04]
+   (20000, 'soft fall, set back') [0.38, 0.04, 0.25]
+   (23000, 'PUT PAST: the bot could not do it') [0.0, 0.46, 0.29]
+   (23500, 'PUT PAST: the bot could not do it') [0.0, 0.04, 0.08]
+   (24500, 'soft fall, set back') [0.0, 0.08, 0.08]
+   (25000, 'fall (water)') [0.0, 0.0, 0.04]
+   (25000, 'soft fall, set back') [0.0, 0.17, 0.17]
+   (25000, 'soft fall, set back, PUT PAST: the bot c') [0.0, 0.04, 0.0]
+   (25500, 'soft fall, set back') [0.12, 0.12, 0.71]
+   (26000, 'soft fall, set back') [0.08, 0.12, 0.17]
+   (26500, 'PUT PAST: the bot could not do it') [0.0, 0.04, 0.0]
+   (26500, 'fall (water)') [0.0, 0.0, 0.04]
+   (26500, 'soft fall, set back') [0.17, 0.17, 0.08]
+   (27000, 'fall (water)') [0.0, 0.0, 0.04]
+   (27000, 'soft fall, set back') [0.08, 0.04, 0.38]
+   (27000, 'soft fall, set back, PUT PAST: the bot c') [0.0, 0.08, 0.0]
+   (27500, 'fall (water)') [0.0, 0.0, 0.04]
+   (27500, 'soft fall, set back') [0.04, 0.17, 0.17]
+   (28000, 'soft fall, set back') [0.0, 0.0, 0.04]
+66-s60 {'expert': 24, 'adult': 24, 'child': 24} tries {'expert': 1.0, 'adult': 1.29, 'child': 2.21} warnings {'expert': 0.0, 'adult': 0.0, 'child': 0.0} put past {'expert': 0, 'adult': 9, 'child': 11}
+   (5000, 'soft fall, set back') [0.0, 0.0, 0.04]
+   (6500, 'soft fall, set back') [0.04, 0.04, 0.0]
+   (17500, 'soft fall, set back') [0.08, 0.08, 0.0]
+   (19000, 'soft fall, set back') [0.0, 0.0, 0.04]
+   (20000, 'soft fall, set back') [0.5, 0.04, 0.33]
+   (23000, 'PUT PAST: the bot could not do it') [0.0, 0.38, 0.42]
+   (23500, 'PUT PAST: the bot could not do it') [0.0, 0.0, 0.04]
+   (24000, 'soft fall, set back') [0.0, 0.0, 0.04]
+   (24500, 'soft fall, set back') [0.0, 0.04, 0.04]
+   (25000, 'soft fall, set back') [0.08, 0.12, 0.29]
+   (25500, 'fall (water)') [0.0, 0.0, 0.04]
+   (25500, 'soft fall, set back') [0.0, 0.12, 0.12]
+   (26000, 'soft fall, set back') [0.0, 0.17, 0.21]
+   (26500, 'soft fall, set back') [0.08, 0.08, 0.12]
+   (27000, 'soft fall, set back') [0.12, 0.12, 0.12]
+   (27500, 'fall (water)') [0.0, 0.0, 0.08]
+   (27500, 'soft fall, set back') [0.08, 0.08, 0.25]
+66-s100 {'expert': 24, 'adult': 24, 'child': 24} tries {'expert': 1.04, 'adult': 1.12, 'child': 2.17} warnings {'expert': 0.0, 'adult': 0.0, 'child': 0.0} put past {'expert': 0, 'adult': 12, 'child': 11}
+   (5000, 'soft fall, set back') [0.0, 0.0, 0.04]
+   (6500, 'soft fall, set back') [0.04, 0.04, 0.0]
+   (17500, 'soft fall, set back') [0.08, 0.04, 0.0]
+   (20000, 'soft fall, set back') [0.5, 0.04, 0.25]
+   (23000, 'PUT PAST: the bot could not do it') [0.0, 0.42, 0.42]
+   (23500, 'PUT PAST: the bot could not do it') [0.0, 0.0, 0.04]
+   (24500, 'soft fall, set back') [0.04, 0.04, 0.04]
+   (25000, 'soft fall, set back') [0.04, 0.08, 0.17]
+   (25500, 'soft fall, set back') [0.08, 0.04, 0.21]
+   (26000, 'fall (water)') [0.0, 0.0, 0.04]
+   (26000, 'soft fall, set back') [0.0, 0.08, 0.08]
+   (26500, 'PUT PAST: the bot could not do it') [0.0, 0.04, 0.0]
+   (26500, 'soft fall, set back') [0.04, 0.04, 0.17]
+   (27000, 'fall (water)') [0.0, 0.0, 0.08]
+   (27000, 'soft fall, set back') [0.17, 0.12, 0.38]
+   (27000, 'soft fall, set back, PUT PAST: the bot c') [0.0, 0.04, 0.0]
+   (27500, 'soft fall, set back') [0.04, 0.04, 0.25]
+   (27500, 'soft fall, set back, PUT PAST: the bot c') [0.0, 0.04, 0.0]

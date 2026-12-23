@@ -1,0 +1,13 @@
+diff --git a/tools/inspect/firefliesSkill.ts b/tools/inspect/firefliesSkill.ts
+index 9648f2dfec..de37e767f4 100644
+--- a/tools/inspect/firefliesSkill.ts
++++ b/tools/inspect/firefliesSkill.ts
+@@ -14,7 +14,7 @@ import type { Platform, PlayerState } from '../../src/game/types.ts';
+ 
+ export const FIREFLIES_SKILL = { on: true };
+ /** how far into the place to stand he walks before he stops (px), and how far ahead of a bunch he goes under (px) */
+-const IN = 26, UNDER = 150;
++const IN = 26, UNDER = 150 + Number(process.env.HAND_SOON ?? 0);
+ 
+ interface Bot {
+   e: { pieces?: ReadonlyArray<{ kind: string }>; standingOnId: number };

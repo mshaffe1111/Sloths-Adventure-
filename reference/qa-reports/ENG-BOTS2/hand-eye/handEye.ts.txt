@@ -22,8 +22,9 @@ export function seenAfter(bot: object, key: string, since: number, was: number):
 }
 
 /**
- * THE HAND THAT SWIMS: in the water, and in the leap out of it till he stands or holds something, the bot's thumb comes as late as the hand's: every new way he
- * steers after SEE and 0 to HANDS.late more, a flick up after 0 to half of that (he sees the root he leaps coming), and one change in HANDS.early he dreams through for DREAMS s.
+ * THE HAND THAT SWIMS: in the water, and in the leap out of it till he stands or holds something, the bot's thumb comes as late as the hand's. He SEES what he steers for and round, so
+ * every new way he steers and every flick up comes 0 to half of HANDS.late late (hand.ts HABITS.flick); one change in HANDS.early he dreams through for DREAMS s.
+ * HAND_SWIM=reacts: every change after SEE and 0 to HANDS.late, as if each were a surprise. Too hard (6-6: a sure hand 8 tries at lights he sees 400 px off): an upper bound.
  * Off unless HAND_EYE names a hand; `HAND_LOOK` (s): the first time he is at each new stretch of LOOKS px in the water he stops and looks that long (what somebody new to it needs).
  */
 type P = { left?: boolean; right?: boolean; up?: boolean; down?: boolean; jump?: boolean; press?: boolean };
@@ -41,7 +42,7 @@ export function lateThumb(bot: object, t: number, p: { swim?: unknown; grounded:
   const key = (q: P) => `${+!!q.left}${+!!q.right}${+!!q.up}${+!!q.down}`;
   if (look > 0 && p.swim && p.x >= lx0 && p.x <= lx1) { const k = Math.round(p.x / LOOKS); if (!m.seen.has(k)) { m.seen.add(k); m.look = t + look * (0.5 + rnd()); } }
   if (key(pad) === key(m.out)) m.due = NaN;
-  else if (Number.isNaN(m.due)) m.due = t + SEE + rnd() * H.late + (rnd() < 1 / H.early ? DREAMS : 0);
+  else if (Number.isNaN(m.due)) m.due = t + (process.env.HAND_SWIM === 'reacts' ? SEE + rnd() * H.late : rnd() * H.late * 0.5) + (rnd() < 1 / H.early ? DREAMS : 0);
   if (t >= m.due) { m.out = { ...pad }; m.due = NaN; }
   if (pad.press && Number.isNaN(m.press)) m.press = t + rnd() * H.late * 0.5;
   const press = t >= m.press; if (press) { m.press = NaN; m.jump = t + HOLD; }
