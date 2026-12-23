@@ -9,6 +9,7 @@ CUT = {
     'canoe': ('w6to10/props-made/w6c.webp', (1068, 0, 428, 257), 13, 400),
     'barrel': ('w1to4art/w2-new.webp', (574, 1000, 129, 132), 0, 129),
     'boat': ('props/w2-wheel.webp', (1260, 0, 369, 158), 0, 369),
+    'mast': ('w2-1115/w2-loglong.webp', (0, 0, 1350, 149), 0, 760),
 }
 ims = {}
 for n, (f, (x, y, w, h), deg, wide) in CUT.items():

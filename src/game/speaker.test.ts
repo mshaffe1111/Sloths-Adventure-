@@ -231,3 +231,24 @@ test("an Otter's line: refused where no otter is laid, and as a lesson; said onc
   } finally { delete DIRECT_LEVELS[RINGS_TOY]; }
   assert.equal(engineGuideLine(text, RINGS_TOY, { dot: false, who: 'Otter', laid: true })?.who, 'Otter');
 });
+
+test("an otter's card stands by him, whichever way Pokey faces and however near he is, on every phone shape; the same card for the Butler's face goes far (the control)", () => {
+  // (his one line's card on the page)
+  const W = 118, H = 42;
+  const off = (b: { x: number; y: number }, x: number, y: number) => Math.max(b.x - x, x - b.x - W, b.y - 26 - y, y - b.y - H);
+  let far = 0;
+  for (const [w, h, z] of [[844, 390, 0.72], [932, 430, 0.8], [390, 844, 0.9], [360, 740, 0.85]] as const) for (const at of [0.36, 0.5]) for (const dx of [-30, 0, 30, 80, 130, 200]) for (const facing of [1, -1] as const) for (const kind of ['otter', undefined]) {
+    const v = emptyGuideView();
+    Object.assign(v, { live: true, cssW: w, cssH: h, zoom: z, px: (w * at) / z, py: (h * 0.55) / z - 60, facing });
+    v.platforms = [{ x: -2000, y: v.py + 60, width: 6000, height: 400, type: 'solid' }];
+    const by = { x: v.px + dx, y: v.py - 24, ...(kind ? { kind } : {}) }, safe = fallbackSafeArea(w, h), hard: Rect[] = [], must: Rect[] = [], law: Rect[] = [], soft: Rect[] = [];
+    lawRects(v, law, 34); softAhead(v, soft); hard.push(pokeyRect(v, 34));
+    const b = placeSpeaker(v, by, W, H, safe, [pokeyRect(v, 12)], hard, pokeyRect(v, 34), law, soft, [], must), x = by.x * z, y = by.y * z, d = off(b, x, y), body = pokeyRect(v, 0);
+    if (!kind) { if (d > 110) far++; continue; }
+    const what = `${w}x${h}, Pokey at ${at}, facing ${facing}, the otter ${dx} px off: ${Math.round(d)} px from him, card ${Math.round(b.x)}, ${Math.round(b.y)}`;
+    assert.ok(d <= 110, what);
+    assert.ok(b.x + W <= body.x0 || b.x >= body.x1 || b.y + H <= body.y0 || b.y >= body.y1, `${what}: not on Pokey`);
+    assert.ok(!safe.keepOut.some((q) => b.x < q.x1 && b.x + W > q.x0 && b.y - 26 < q.y1 && b.y + H > q.y0), `${what}: not under a thumb`);
+  }
+  assert.ok(far > 0, 'the control: without it a card goes far somewhere');
+});
