@@ -1,5 +1,7 @@
 # World 7, the Ancient Ruins, again: three OLD games for each level (SCOUT-W7, 12-23)
 
+**THE LAW OF WORLD 7 (RULED by the lead, 12-23): a face answers. A crack gives. Plain stone never moves.** For the levels, the pieces and the art.
+
 **What Matt asked for,** 11:56 AM: "I want some retro games built into it. Like Frogger. If there's a Dig Dug. Some real old school play that you can get creative
 with." So every game here is from 1978 to 1990, and is played whole: its one rule, its pressure, its greed, for a minute or more. This page replaces the games on
 `w7-scout.md`. The story, the hours, the great voice's sentence and the stones all stay.
@@ -204,7 +206,8 @@ are three doors.
 - What is ours: nobody is hurt; he is only lost.
 - Needs: nearly all HAVE. It could be the first half of 7-7.
 
-## 7-5 Stone Sentries: dig where he will be
+## 7-5 Stone Sentries: ask where he will be
+*(RULED 12-23, 1:20 PM: here he ASKS a floor stone that has a face, and it opens. The word for it is never "dig": that is 7-6's. And the sentries never speak: they lift their hats, late.)*
 **Noon outside, stripes of light inside.** Tries, child / grown-up on Normal, a target: 7 / 3 (THE SPIKE).
 **Moment.** A hall four floors high with ladders between. Stone sentries, very upright, walk toward him from both ends. They would like a word.
 **A child says:** "He's in the hole! Quick, over his head!"
@@ -214,17 +217,17 @@ are three doors.
   heals. Take all the gold and a ladder comes down. (seen)
 - Its rule, its pressure, its greed: gather everything, then the way out comes; they keep coming and the holes close; and the last relic is always at the bottom of a
   pit you have to dig yourself into.
-- Here: The floor stones have faces. Tap, and the one in front of him opens, a breath later. So he must dig where the sentry is going to be. The sentry sinks in up
-  to his hat. "Good... afternoon." Pokey walks across the hat.
+- Here: The floor stones have faces. Tap, and the one in front of him opens, a breath later. So he must ask where the sentry is going to be. The sentry sinks in up
+  to his hat, and lifts it, late. Pokey walks across the hat.
 - Grows: One sentry on one floor. Then two, from both ends. Then a relic he can reach only by standing on somebody's hat.
-- Turns: A relic over a gap with no floor to dig. A sentry is carrying it. So Pokey has to be followed, on purpose, all the way round the hall, to the one place
+- Turns: A relic over a gap with no floor to ask. A sentry is carrying it. So Pokey has to be followed, on purpose, all the way round the hall, to the one place
   where the floor will open.
 - The hard place: Three sentries, four relics, two holes. The whole hall is in view, sideways; upright, two floors at a time, so the crux hall is narrow and tall.
 - Ends: The ladder comes down. Behind him all three sentries are up to their hats, being patient. Then the halfway scene: "Excuse me. Do you know the way up?" The
   statue says nothing.
 - His hands: tap to ask the floor stone in front of him. Run, climb.
-- What is hard, by decisions: the order to take the relics in; which floor to be on; and never digging the hole you will need to stand on.
-- What is ours: nobody is buried: when the floor closes it lifts the sentry out, and he thanks it and sets off again. The late hole is ours, and it turns a
+- What is hard, by decisions: the order to take the relics in; which floor to be on; and never opening the floor you will need to stand on.
+- What is ours: nobody is buried: when the floor closes it lifts the sentry out, and he lifts his hat to it and sets off again. The late hole is ours, and it turns a
   quick-fingered game into a chess game a child can play.
 - Needs: ladders and one-screen halls HAVE; the sentry painted HAVE (`sentrySprite.ts`); floor that opens late and heals NEW S-M; sentries that find their way by
   ladders NEW M; one waist-deep pose NEW S, art. Bots NEW.

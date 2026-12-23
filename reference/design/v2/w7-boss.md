@@ -1,5 +1,7 @@
 # 7-10, the Stone Idol Golem: he does what I did (for a builder)
 
+**THE LAW OF WORLD 7 (RULED by the lead, 12-23): a face answers. A crack gives. Plain stone never moves.** For the levels, the pieces and the art: a child can check it with his eyes. Here: the hand answers because he has a face; the slabs that go in round 2 are cracked before they go; the plain stone in round 3 never moves.
+
 SCOUT-W7, Wed 12-23. **Nothing is built until Matt has said yes,** and he sees it after he has answered on the Reaver, not beside it. RULED by the lead: the idea; huge and behind; nobody hits him.
 **Play round 1 first:** `w7-boss-page/index.html`, one plain file (`game.js` is all of it, 75 lines; `build.py` puts it together). Gray shapes, no engine. px below are sums or that sketch's own numbers, never flown in the engine. Tries are aims.
 Today's fight and why it goes: `reference/qa-reports/W7-SCOUT/boss/`. It is the only stone in World 7 that doesn't answer late.
@@ -63,7 +65,7 @@ He has never finished a sentence in his life, because nobody ever waited. **Now 
 
 ## After it
 The hand opens, palm up, and Pokey is lifted to the hole. **Then the built scenes, word for word.** They fit better than they do today: "In... under... an hour. You are... so... fast." "The rune... is broken. The way up... is open. Behind... the rune..." and he has just broken it himself. Then the photograph, and Pokey sits down on the plain stone.
-**What changes in the words:** only the tip ("Dodge it, then punch the glowing rune on his chest"). Mine for it *(draft)*: "He does what I did. Only later."
+**What changes in the words:** only the tip ("Dodge it, then punch the glowing rune on his chest"). The new one (RULED): "He does what I did. Only later."
 
 ## Why he is the Reaver's opposite
 | The Reaver, 6-10 | The Golem, 7-10 |

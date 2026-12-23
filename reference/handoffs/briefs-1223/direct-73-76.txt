@@ -12,7 +12,7 @@ BOTH LEVELS
  WHO IS THERE: Pokey and Flicker. Dot is gone; nobody says so and she has no line. Pokey teaches himself in under 10 words. The lines below are the lead's, verbatim.
  HARD, Normal, tries lost child / grown-up: 7-3 5/2; 7-6 6/2 to 3. Easy 0 to 1. A chip is not a try; three chips are one (out of the wall, a heart). Never under 2:00.
  A drop costs one heart and puts him back on the ledge he left; on Easy only the put-back. Every flag is on plain stone. The carving is always right after a flag, and he never has to do one twice.
- PLAIN STONE NEVER MOVES, so what moves has a face, always. ROCKS CAN'T FLOAT: a chair stands on a floor, on the channel's bed, or comes out of a wall that holds it.
+ THE LAW OF WORLD 7 (the lead): A FACE ANSWERS. A CRACK GIVES. PLAIN STONE NEVER MOVES. For the art too: a child checks it with his eyes. ROCKS CAN'T FLOAT: a chair stands on a floor, on the channel's bed, or comes out of a wall that holds it.
 
 === 7-3 TEN CHAIRS. Morning, long shadows. The stone says STEP. ===
 A CHILD SAYS: "I put the crocodile in his chair, and then I climbed up him!"
@@ -104,7 +104,7 @@ THE HALL (new). Nine bays, 320 px wide; the picture's squares, 140 px deep each.
  A FALL IN THE HALLS: more than three rows (420 px) is a heart. A thin bay (earth with a hollow under it) cracks and goes a breath after he treads on it. It takes 1.1 s to cross. The danger is stopping.
  THE SLEEPERS HE LEFT are not out there: a tunnel is 140 high and nobody could get past one. They have gone home. Each one he SETTLED leaves a petal flower by the low door, so doing it well still pays.
  EASY: chips never cost a heart, yawns 1 s longer, a fall in the halls costs nothing, a floor under beats 5 and 8 where Normal has the drop.
- WORDS: p76crack, the first tile: "Cracked tiles. Don't stand still."  p76stone, first time he holds one: "I hold it up. Then I go."  p76fall, as the first hall falls: "What I dig in there falls out here."
+ WORDS: (the cracked tiles' line is 7-1's now: he meets them there, so 7-6's first tile has no words)  p76stone, first time he holds one: "I hold it up. Then I go."  p76fall, as the first hall falls: "What I dig in there falls out here."
   p76hold, first shaft: "If I dug it, I can hold it."  p76price, at the deep carving's top line: "Dig under a petal, lose the petal."
  KEEPS: the clue (Falling Dust), the journal line ("The old floors fell in a step behind me": true at last), the wayside line (9), Dot's ribbon ("My ribbon fell too": in a niche beside the first low door, on rock, so no dig can lose it).
 

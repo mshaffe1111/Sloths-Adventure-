@@ -1,5 +1,9 @@
 # World 7 as one journey (SCOUT-W7, Wed 12-23)
 
+**THE LAW OF WORLD 7 (RULED by the lead, 12-23): a face answers. A crack gives. Plain stone never moves.** For the levels, the pieces and the art: a child can check it with his eyes.
+
+**ACCEPTED by the lead, 1:20 PM, as World 7's page.** All sixteen faults are ruled as written here; the drafts for 7-9 and for the boss's tip too. No more pages about World 7 until Matt has picked.
+
 **Read, not played.** Nothing of the new World 7 is built except toys: the face stone, the three digs, the first crossing. This page lays my own pages end to end (`w7-old.md`, `w7-boss.md`, the brief for 7-3 and 7-6) and holds them against
 the story, the journal, the finds and the clues as they stand in the code on this branch. **Matt has not picked.** What his picks can still change is marked ◇, and gathered at the end. Lines marked *(draft)* are for the lead.
 
@@ -16,7 +20,7 @@ somebody to finish speaking, and is given the photograph.
 | **7-5** Stone Sentries ◇ | noon, stripes of light | **their orders** | three sentries, very upright | Lode Runner. *Whole, one hall* | ask the floor to open where somebody is going to be |
 | *halfway* | noon | *"Excuse me. Do you know the way up?" The statue said nothing* | | | |
 | **7-6** Falling Floors ◇ | afternoon, white dust | what is asleep under it | the sleepers; a great face, buried | Dig Dug, *whole, inside three carvings.* The halls are ours | dig, hold a stone up, let go. What he dug he can hold |
-| **7-7** *(new name owed)* ◇ | late gold | **holding somebody small** | the little stone one; the big statue with its arms round nothing | Sokoban. *Whole, room by room, no hurry* | push. He can't pull |
+| **7-7** *(a new name, see fault 2)* ◇ | late gold | **holding somebody small** | the little stone one; the big statue with its arms round nothing | Sokoban. *Whole, room by room, no hurry* | push. He can't pull |
 | **7-8** The Upper Temple ◇ | sunset | **ten friends round one table, arguing, and a gap** | the ten again, carved; more old heads | Tower Toppler. *Ours, old heart* | ask a whole storey to turn |
 | **7-9** The Golem's Hall ◇ | blue dusk | himself, one piece at a time | the sentries again; the Golem, in bits | BurgerTime. *Whole, one hall* | walk the length of a piece and it goes down |
 | **7-10** The Golem | the last light | **what you did, a breath ago** | the Golem, whole | Zelda II's last fight, *turned into a game with a friend* | do it, and be gone. Then: be still |
@@ -40,8 +44,8 @@ somebody to finish speaking, and is given the photograph.
 Nothing here is wrong in the big line. The faults are where my new levels meet words that were written for the old ones, and at the joins.
 | # | Where | What is wrong | What to change |
 |---|---|---|---|
-| 1 | **the opening scene, the halfway scene** | Both are set at dusk (`storyWorlds.ts`, W7 and W7_MID, `m: 'dusk'`). The day starts at dawn, and halfway is noon | Two words in the code. Only the photograph stays at dusk, and then night. The lead has ruled the dawn |
-| 2 | **7-7, today's clue** | "Behind a broken rune, a hollow, and a cloth folded around something flat." That is the photograph, three levels early. The level's name, "The Photograph", does it too | A new clue with the new name: "Two stone arms, worn smooth on the inside." *(draft)* |
+| 1 | **the opening scene, the halfway scene** | Both are set at dusk (`storyWorlds.ts`, W7 and W7_MID, `m: 'dusk'`). The day starts at dawn, and halfway is noon | Two words in the code. Only the photograph stays at dusk, and then night. RULED: it goes in with the first World 7 level, not before |
+| 2 | **7-7, today's clue** | "Behind a broken rune, a hollow, and a cloth folded around something flat." That is the photograph, three levels early. The level's name, "The Photograph", does it too | A new clue with the new name: "Two stone arms, worn smooth on the inside." (RULED). The name: three for the lead, **Heavy Sleeper**, **Rolling Home**, **One More Push** |
 | 3 | **7-5** | My sentry says "Good... afternoon." The journal says "The stone sentries don't talk either. I'm starting to miss being interrupted.", and the next scene's joke is a statue that says nothing | **They don't speak.** They lift their hats, late. The journal is right and I was wrong. The only stone voice before the boss is the great one |
 | 4 | **7-1 and 7-6** | "Cracked tiles. Don't stand still." is in 7-6's brief as a first lesson. But cracked tiles are first met in 7-1, five levels before | The line goes to 7-1. 7-6's first tile needs none: he knows them, only the cellar is new |
 | 5 | **everywhere** | I wrote "what moves has a face, always". Cracked tiles and the boss's slabs have none | Say it as three, and paint it as three: **a face answers. A crack gives. Plain stone never moves.** A child can check that with his eyes, and it is what the plain chair and the plain stone in the boss stand on |
