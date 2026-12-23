@@ -99,6 +99,7 @@ import { LIGHT_KIND, lightFaults, lightMoment, lightSourceFaults, type LightBy, 
 import { CLAW_THICK, clawFeet, clawGrown, clawRootFaults, clawStilts, clawTops, layStilts, stiltFaults, type ClawMove, type ClawRoot, type ClawRootRow, type StiltRow } from '../clawRoot.ts'; // (ENG-W6CLAW)
 import { GRAY_PRICE, ROOT_UNDER, WATER_SHAKE, waterFaults, type OpenWaterRow } from '../openWater.ts'; // (ENG-SWIM)
 import { swimsGray } from '../waterLight.ts'; // (ENG-W6A)
+import { strokeFaults, type StrokeRow } from '../stroke.ts'; // (ENG-W6STROKE)
 import { RINGS_SEEN, ringsFaults, type RingsRow } from '../ringsUp.ts'; // (ENG-W6A)
 import { thornFaults, type ThornRow } from '../thornBed.ts'; // [ENG-W6TIDE]
 import { firefliesFaults, FIREFLIES_MOMENTS, layBars, nightZones, type FirefliesLaid, type FirefliesRow } from '../fireflies.ts'; // (ENG-W6LIGHTS)
@@ -811,6 +812,9 @@ export interface DirectLayout {
   /** (ENG-W6LIGHTS) DOT IS AWAY for the whole level: she never flies in, and none of the engine's own lines are said (her move after put-backs, the first
    *  dark, a piece's tip). Only the level's lines are, each by its speaker (Say.story, never 'Dot': checked), and the locked exit's */
   dotAway?: true;
+  /** HIS CLIMB PAINTS THE PICTURE (stroke.ts, ENG-W6STROKE; 6-8): ink on bare paper, colour where his line has passed, the whole climb on one screen at
+   *  the door. Checked by strokeFaults */
+  stroke?: StrokeRow;
   beats: Beat[];
   /** the words the stage's count is said in (the counter and the end card: "Grandma's things"); unset: the world's own (stagePlan.ts) */
   count?: { one: string; many: string };
@@ -1127,6 +1131,14 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   // ── /ENG-W5H ──
   const pick = (c: Omit<Collectible, 'id' | 'collected' | 'bobPhase'>) => collectibles.push({ ...c, id: cid, collected: false, bobPhase: (cid++ * 2.48) % 6.28 } as Collectible);
   const floorPlats: Platform[] = [];
+  // ── ENG-W6STROKE ── (6-8's picture: its ink roots are floors and climbs like any, painted by their own piece)
+  if (L.stroke) {
+    const bad = strokeFaults(L.stroke, { width: L.width, height: L.height, exit: L.exit, spawn: L.spawn });
+    if (bad.length) throw new Error(`direct level ${config.id}: stroke: ${bad.join('; ')}`);
+    for (const q of L.stroke.roots ?? []) platforms.push({ id: pid++, x: q.x0, y: q.y, width: q.x1 - q.x0, height: 26, type: 'solid', style: 'log', art: 'stilt' } as Platform);
+    for (const c of L.stroke.climbs ?? []) vines.push({ id: vines.length + 1, x: c.x, topY: c.top, bottomY: c.bottom, swaySpeed: 0, swayPhase: 0, vineType: 'tree_climb', rope: true } as Vine);
+  }
+  // ── /ENG-W6STROKE ──
   for (const [bi, b] of L.beats.entries()) {
     for (const f of b.floors ?? []) {
       if (f.crumbleAfter !== undefined) {
@@ -1940,6 +1952,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     ...(digs.length ? { softMud: digs } : {}), ...(dotRows.length ? { dotPlaces: dotRows } : {}), ...(jacks.length ? { jackfruit: jacks } : {}), ...(bells.length ? { bells } : {}), // (ENG-W6MUD)
     ...(tides.length ? { tides } : {}), ...(wheels.length ? { wheels } : {}), ...(buckets.length ? { buckets } : {}), ...(lookAlong.length ? { lookAlong } : {}), ...(thorns.length ? { thorns } : {}), // [ENG-W6TIDE]
     ...(roofs.length ? { roofLeaves: roofs } : {}), ...(inDark.length ? { inDark } : {}), // (ENG-W6LEAF)
+    ...(L.stroke ? { stroke: L.stroke } : {}), // (ENG-W6STROKE)
     ...(dare ? { dare, ...(dare.steams.length ? { updrafts: [...updrafts, ...dives.map(wakeDraft), ...dare.steams.map(steamDraft)] } : {}) } : {}), // [ENG-W5F]
     ...(fallPrice ? { fallPrice } : {}),
     ...(helpAt !== undefined ? { helpAt } : {}),

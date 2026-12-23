@@ -118,6 +118,9 @@ export interface PieceHost {
   waterLit?(x: number): boolean;
   /** [ENG-W6LIGHTS] the light of this name on the gray water goes here / is this far open from now (openWaterPiece.ts drive); null: by its own row. Unset: no water */
   driveLight?(id: string, to: { x?: number; k?: number; later?: (s: number) => { x: number; k: number } } | null): void;
+  /** how much colour there is at (x, y) on a stage that begins as ink (pieces/strokePiece.ts, ENG-W6STROKE): 0 ink, 1 painted. A piece on such a stage draws its
+   *  ink picture under 1 (strokeArt.ts inkOf makes one from its paint). Unset, or always 1: a stage in colour */
+  colourAt?(x: number, y: number): number;
   /** the puzzle kit's glowing things this step (puzzlePlay.ts lights(): a bead set down, landed or flying, a lit cradle; a carried bead
    *  is dim and gives none): world middle and radius. Unlike lightAt it is the rooms' own state, the same headless. Unset: none */
   kitLights?(): ReadonlyArray<{ x: number; y: number; r: number }>;

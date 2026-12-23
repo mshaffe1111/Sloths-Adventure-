@@ -103,6 +103,7 @@ import { MUD_TOY, mudToyLayout, SWIM_TOY, SWIM_WORDS, swimToyLayout, TWO_WATERS_
 import { RINGS_TOY, ringsToyLayout, RINGS_WORDS } from './direct/ringsHarness.ts'; // (ENG-W6A)
 import { V_TOY, vToyLayout, V_WORDS } from './direct/theVHarness.ts'; // (ENG-W6A)
 import { CLAW_CLIMB_TOY, CLAW_CLIMB_WORDS, clawClimbLayout, CLAW_ROOT_TOY, CLAW_ROOT_WORDS, clawRootToyLayout } from './direct/clawRootHarness.ts'; // (ENG-W6CLAW)
+import { STROKE_TOY, STROKE_WORDS, strokeToyLayout } from './direct/strokeHarness.ts'; // (ENG-W6STROKE)
 import { LIGHT_TOY, lightToyLayout, LIGHT_WORDS } from './direct/waterLightHarness.ts'; // (ENG-W6A)
 import { SOFT_MUD_TOY, softMudToyLayout, SOFT_MUD_WORDS } from './direct/softMudHarness.ts'; // (ENG-W6MUD)
 import { DOT_PLACE_TOY, dotPlaceToyLayout, DOT_PLACE_WORDS } from './direct/dotPlaceHarness.ts'; // (ENG-W6MUD)
@@ -426,6 +427,7 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   pulltogether: { id: PULL_TOY, layout: pullToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...LEAF_WORDS.pull }, qa: true }, // (ENG-W6LEAF)
   fireflies: { id: GLOW_TOY, layout: glowToyLayout, from: '6-6', cfg: { asides: false, miniIndex: 6, objectiveType: 'sprint', ...GLOW_WORDS.gray }, qa: true }, // (ENG-W6LIGHTS)
   'fireflies-rest': { id: REST_TOY, layout: restToyLayout, from: '6-6', cfg: { asides: false, miniIndex: 6, objectiveType: 'sprint', ...GLOW_WORDS.rest }, qa: true }, // (ENG-W6LIGHTS)
+  stroke: { id: STROKE_TOY, layout: (s) => strokeToyLayout(s), from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...STROKE_WORDS.stroke }, qa: true }, // (ENG-W6STROKE)
   mud: { id: MUD_TOY, layout: mudToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...SWIM_WORDS.mud }, qa: true },
   // (World 5's soft ground, ENG-W5A: on 5-1's config, its world's look)
   soft: { id: SOFT_TOY, layout: softToyLayout, from: '5-1', cfg: { asides: false } },

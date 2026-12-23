@@ -197,6 +197,8 @@ export interface GeneratedStage {
   /** THE ROOF LEAF and who sits in the dark (roofLeaf.ts, ENG-W6LEAF; pieces/roofLeafPiece.ts runs and draws it; direct/lay.ts Beat.roofLeaves, Beat.inDark) */
   roofLeaves?: import('./roofLeaf.ts').RoofLeaf[];
   inDark?: import('./roofLeaf.ts').InDark[];
+  /** HIS CLIMB PAINTS THE PICTURE (stroke.ts; pieces/strokePiece.ts runs and draws it; direct/lay.ts DirectLayout.stroke, ENG-W6STROKE) */
+  stroke?: import('./stroke.ts').StrokeRow;
   /** ROCKS ACROSS A SLOPE (slideRocks.ts; the moss piece runs them; direct/lay.ts Beat.slideRocks): set off by him, over a moss run */
   slideRocks?: import('./slideRocks.ts').SlideRock[];
   /** THE LAST LIP (pieces/edgeExitPiece.ts; direct/lay.ts Beat.edgeExit): the shrine at a sheer edge, and the played ending off it */

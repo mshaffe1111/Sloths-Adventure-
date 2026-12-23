@@ -26,8 +26,8 @@ export const FAR_BY_STAGE: Record<number, Record<number, string>> = {
   3: { 2: 'w3crystal', 4: 'w3sinkhole', 5: 'w3crystal', 6: 'w3sinkhole', 7: 'w3cavern', 8: 'w3crystal', 9: 'w3cavern' },
   4: { 1: 'w4terraces', 2: 'w4storm', 3: 'w4terraces', 5: 'w4storm', 7: 'w4mist', 8: 'w4storm', 9: 'w4mist' },
   // (World 6 is one day, noon to noon, an hour a level: ART-W6's nine sets, 12-23. w6gold, the ink's own trees at sunrise, waits for the top of the climb:
-  // no level names it yet)
-  6: { 1: 'w6noon', 2: 'w6white', 3: 'w6honey', 4: 'w6copper', 5: 'w6plum', 6: 'w6night', 7: 'w6predawn', 8: 'w6ink', 9: 'w6roof' },
+  // only ENG-W6STROKE's toy names it)
+  6: { 1: 'w6noon', 2: 'w6white', 3: 'w6honey', 4: 'w6copper', 5: 'w6plum', 6: 'w6night', 7: 'w6predawn', 8: 'w6ink', 9: 'w6roof', 83: 'w6gold' },
   7: { 1: 'w7dawn', 2: 'w7court', 3: 'w7dawn', 5: 'w7court', 7: 'w7dusk', 8: 'w7court', 9: 'w7dusk' },
   8: { 1: 'w8dawn', 2: 'w8sunset', 3: 'w8dawn', 5: 'w8sunset', 7: 'w8night', 8: 'w8dawn', 9: 'w8night' },
   9: { 1: 'w9dawn', 2: 'w9ash', 3: 'w9dawn', 5: 'w9ash', 7: 'w9night', 8: 'w9ash', 9: 'w9night' },
