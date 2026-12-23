@@ -101,7 +101,7 @@ test('SHE STAYS: every hop of hers shorter than the last, and past the last one 
 test('nothing hangs in the air: every bough on two stilts that reach the earth or the water', () => {
   for (const s of SETTINGS) {
     const F = all(s, 'floors'), posts = all(s, 'water').flatMap((w) => w.dress ?? []).filter((d) => d.n === 'stilt');
-    for (const f of F.filter((q) => q.thin)) {
+    for (const f of F.filter((q) => q.thin && q.hung !== 'board')) {
       const own = posts.filter((d) => d.x > f.x0 && d.x < f.x1 && Math.abs(d.b - f.y - 14) < 1);
       assert.equal(own.length, 2, `${s}: the bough at ${f.x0}`);
       for (const d of own) assert.ok(d.foot! >= SEA || F.some((q) => !q.thin && d.x > q.x0 - 11 && d.x < q.x1 + 11 && Math.abs(q.y + 6 - d.foot!) < 1), `${s}: its stilt at ${d.x}`);
