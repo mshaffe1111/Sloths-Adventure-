@@ -7,6 +7,7 @@
  *                 B a great tree along the top nearly to its round end: under, and up round the end
  *                 C a gap only a glide crosses, the root's top walled: catch it from the air
  *                 D from under C's root let go and catch the next one's underside, lower and further on; past its tree, roll up
+ *   6-66 'claw climb'   roots high in a climb, each grown out of a stilt beside it, storeys over and under them: glide, catch, round the end, glide on
  */
 import type { DirectLayout, Floor, Setting } from './lay.ts';
 import type { ClawMove, ClawRootRow } from '../clawRoot.ts';
@@ -59,4 +60,29 @@ export function clawRootToyLayout(setting: Setting): DirectLayout {
   });
   const last = { name: 'the far bank', x0: T.gray.end, x1: T.width, floors: [ground(T.gray.end, T.width)], flags: [{ x: T.gray.end + 160, floor: BANK }] };
   return { width: T.width, height: 1400, spawn: { x: 120, floor: BANK }, exit: { x: T.exit, floor: BANK }, beats: [...beats, last] };
+}
+
+export const CLAW_CLIMB_TOY = '6-66';
+export const CLAW_CLIMB_WORDS = { climb: { name: 'Claw Climb', description: 'Glide from root to root.' } } as const;
+/** from the left cliff to the right one over gray far below: a glide to a root, round its end, a glide to the next, round, a hop off. A storey runs over the first and one under it */
+export const clawClimbRow = (setting: Setting) => {
+  const gap = setting === 'easy' ? 370 : 400, lip = 600, y = 780;
+  const a = { x0: lip + gap, x1: lip + gap + 330, y: y - 80 }, b = { x0: a.x1 + gap, x1: a.x1 + gap + 330, y: a.y - 80 };
+  return { lip, y, a, b, stiltA: a.x0 - 22, stiltB: b.x0 - 22, far: b.x1 + 60, farY: b.y + 60, over: { x0: a.x0 - 130, x1: a.x1 + 40, y: a.y - 330 }, under: { x0: a.x0 - 200, x1: a.x0 + 230, y: a.y + 420 }, water: 1500, width: b.x1 + 1060 };
+};
+export function clawClimbLayout(setting: Setting): DirectLayout {
+  const T = clawClimbRow(setting), bed = T.water + 260;
+  const root = (q: { x0: number; x1: number; y: number }): ClawRootRow => ({ ...q, roll: true, catch: true, round: 'right', grows: 'left' });
+  return {
+    width: T.width, height: 2100, spawn: { x: 150, floor: T.y }, exit: { x: T.width - 380, floor: T.farY },
+    beats: [
+      { name: 'the near cliff', x0: 0, x1: T.lip, floors: [{ x0: 0, x1: T.lip, y: T.y }], flags: [{ x: 380, floor: T.y }], says: [{ x: 230, text: CLAW_ROOT_WORDS.catch, teach: true, does: 'claw-catch' }] },
+      {
+        name: 'the climb', x0: T.lip, x1: T.far, water: [{ kind: 'gray', x0: T.lip, x1: T.far, y: T.water, bed }],
+        floors: [{ ...T.over, thin: 34 }, { ...T.under, thin: 34 }],
+        stiltRoots: [{ x: T.stiltA, top: T.over.y + 20, w: 72 }, { x: T.stiltB, w: 62 }], clawRoots: [root(T.a), root(T.b)],
+      },
+      { name: 'the far cliff', x0: T.far, x1: T.width, floors: [{ x0: T.far, x1: T.width, y: T.farY }], flags: [{ x: T.far + 200, floor: T.farY }] },
+    ],
+  };
 }

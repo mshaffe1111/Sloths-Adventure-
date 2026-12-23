@@ -4,7 +4,7 @@
  * thin bare end where he cannot. It always comes from somewhere: it arches down into the ground or the water, or hangs from a trunk. The engine does the moving (engine.ts clawMove); this only draws.
  */
 import { canvasLost } from '../canvasLost.ts';
-import { CLAW, roundsAt, type ClawRoot } from '../clawRoot.ts';
+import { CLAW, roundsAt, type ClawRoot, type StiltRoot } from '../clawRoot.ts';
 import { drawRopeTuck } from '../heroRope.ts';
 import { drawHeroSprite } from '../heroSprite.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
@@ -50,12 +50,39 @@ function limb(c: CanvasRenderingContext2D, pts: readonly P[], wide: (u: number) 
 }
 const curve = (a: P, b: P, d: P, e: P, n = 18): P[] => Array.from({ length: n + 1 }, (_, i) => { const t = i / n, u = 1 - t; return [u ** 3 * a[0] + 3 * u * u * t * b[0] + 3 * u * t * t * d[0] + t ** 3 * e[0], u ** 3 * a[1] + 3 * u * u * t * b[1] + 3 * u * t * t * d[1] + t ** 3 * e[1]]; });
 
+/** A STILT: its body is one tile of STEP px over and over, its bends periodic in it, from its splayed foot up out of the picture, or into a floor */
+const STEP = 640, FOOT = 170;
+const waver = (s: StiltRoot, y: number): number => { const a = (y / STEP) * Math.PI * 2, k = s.x * 0.013; return s.w * (0.13 * Math.sin(a + k) + 0.06 * Math.sin(a * 2 + k * 3)); };
+const swell = (s: StiltRoot, y: number): number => s.w * (1 + 0.07 * Math.sin((y / STEP) * Math.PI * 4 + s.x));
+/** `part`: 'foot' its end piece, 'body' the tile. y is measured UP from the foot piece's top (0 there), so the pieces meet */
+function stilt(s: StiltRoot, part: 'foot' | 'body'): Pic {
+  const h = part === 'body' ? STEP : FOOT + 14, wide = s.w * 0.75 + (part === 'foot' ? 110 : 26);
+  // (drawn round x 0, from y 0 at the join, up being less)
+  const y0 = part === 'foot' ? 0 : -h;
+  return sheet(-wide, y0, wide, y0 + h, (c) => {
+    if (part === 'foot') {
+      // its trunk on down into the ground, and its roots leaving its sides low and long, the far ones behind it
+      const mid = (y: number) => waver(s, -y), root = (d: number, y0: number, out: number, th: number) => limb(c, curve([mid(y0) + d * (s.w / 2 - 2), y0], [mid(y0) + d * s.w * 0.5, y0 + (FOOT - y0) * 0.5], [d * (s.w * 0.55 + out * 0.4), FOOT - 24], [d * (s.w * 0.5 + out), FOOT + 12], 14), (u) => th * Math.min(1, 0.12 + u * 3.2) * (1 - u * 0.62), true, TREE);
+      root(-1, 78, 40, 20); root(1, 70, 46, 20);
+      // (from the ground up, as its body is: the light falls on the same side of both)
+      limb(c, Array.from({ length: 20 }, (_, i): P => { const y = FOOT + 14 - (i * (FOOT + 44)) / 19; return [mid(y), y]; }), (u) => swell(s, u * (FOOT + 44) - FOOT - 14) * (1 + 0.12 * (1 - u) ** 3), true, TREE);
+      for (const d of [-0.3, 0.16, 0.36]) { c.beginPath(); for (let y = -10; y <= FOOT + 14; y += 8) c.lineTo(mid(y) + d * swell(s, -y) + 2 * Math.sin((-y / STEP) * Math.PI * 6 + d * 9), y); c.strokeStyle = d < 0 ? 'rgba(120,113,100,0.35)' : 'rgba(20,16,13,0.55)'; c.lineWidth = 1.6; c.stroke(); }
+      root(-1, 26, 66, 26); root(1, 40, 60, 24);
+      return;
+    }
+    const up = (y: number) => -y, pts = Array.from({ length: 41 }, (_, i): P => { const y = 24 - (i * (h + 48)) / 40; return [waver(s, up(y)), y]; });
+    limb(c, pts, (u) => swell(s, u * (h + 48) - 24), true, TREE);
+    // its long grain
+    for (const d of [-0.3, 0.16, 0.36]) { c.beginPath(); for (const [x, y] of pts) c.lineTo(x + d * swell(s, up(y)) + 2 * Math.sin((up(y) / STEP) * Math.PI * 6 + d * 9), y); c.strokeStyle = d < 0 ? 'rgba(120,113,100,0.35)' : 'rgba(20,16,13,0.55)'; c.lineWidth = 1.6; c.stroke(); }
+  }, 1.5);
+}
+
 /** the root itself, and its arching ends down to where they stand */
 function paint(r: ClawRoot): Pic {
-  const h = r.thick, w = r.x1 - r.x0, feet = r.feet ?? [], SINK = 46;
-  const low0 = Math.max(r.y + h + PAD, ...feet.map((f) => f.y + SINK)), wide = feet.length ? 130 : PAD;
-  return sheet(r.x0 - wide, r.y - PAD, r.x1 + wide, low0, (c) => {
-    const left = roundsAt(r, -1), right = roundsAt(r, 1), step = 12, n = Math.ceil(w / step), stands = (e: -1 | 1) => feet.some((f) => f.end === e);
+  const h = r.thick, w = r.x1 - r.x0, feet = r.feet ?? [], grown = r.grown ?? [], SINK = 46, over = grown.length ? 120 : PAD;
+  const low0 = Math.max(r.y + h + (grown.length ? 130 : PAD), ...feet.map((f) => f.y + SINK)), wide = feet.length || grown.length ? 130 : PAD;
+  return sheet(r.x0 - wide, r.y - over, r.x1 + wide, low0, (c) => {
+    const left = roundsAt(r, -1), right = roundsAt(r, 1), step = 12, n = Math.ceil(w / step), stands = (e: -1 | 1) => feet.some((f) => f.end === e) || grown.some((g) => g.end === e);
     // the ends that hold it: each arches out and down, a thinner one beside it, their toes in the earth, or lost in the water
     for (const f of feet) {
       const ex = f.end < 0 ? r.x0 : r.x1, y = r.y + h / 2, drop = f.y - y, d = f.end, foot = f.y + (f.wet ? SINK : 7);
@@ -148,6 +175,23 @@ function paint(r: ClawRoot): Pic {
       c.beginPath(); for (let a = 0; a < Math.PI * 4; a += 0.2) c.lineTo(x + s * Math.cos(a) * (2 + a * 1.25), y + Math.sin(a) * (2 + a * 1.25));
       c.strokeStyle = 'rgba(31,26,23,0.8)'; c.lineWidth = 2; c.stroke();
     }
+    c.translate(-r.x0, -r.y);
+    // an end grown out of a stilt or a wall: its edges sweep up and down into the wood that holds it, its grain with them, and its tone fades into that wood's: one tree, no seam
+    for (const g of grown) {
+      const ex = g.end < 0 ? r.x0 : r.x1, d = g.end, y = r.y + h / 2, in0 = ex - d * 46, hold = g.on === 'stilt' ? g.x + d * g.w * 0.1 : g.x + d * 14;
+      // (the edge at v, -1 its top .. 1 its underside: along the root, then round and away up or down the holder)
+      const edge = (v: number): P[] => curve([in0, y + v * h * 0.47], [ex + (hold - ex) * 0.1, y + v * h * 0.5], [ex + (hold - ex) * 0.72, y + v * (h * 0.5 + 14)], [hold - d * 2 * (1 - Math.abs(v)), y + v * (v < 0 ? 96 : 112)], 16);
+      const top = edge(-1), low = edge(1), across = (stops: ReadonlyArray<readonly [number, string]>) => { const k = c.createLinearGradient(in0, 0, hold, 0); for (const [q, col] of stops) k.addColorStop(q, col); return k; };
+      c.save(); c.beginPath(); top.forEach(([x, q]) => c.lineTo(x, q)); [...low].reverse().forEach(([x, q]) => c.lineTo(x, q)); c.closePath(); c.clip();
+      c.fillStyle = across([[0, 'rgba(70,65,57,0)'], [0.45, TREE.body], [0.72, TREE.body], [1, 'rgba(70,65,57,0)']]); c.fillRect(Math.min(in0, hold), y - 120, Math.abs(hold - in0), 240);
+      for (const [v, col, w] of [[-0.8, TREE.lit, 9], [-0.42, TREE.lit, 6], [0.35, TREE.shade, 9], [0.62, TREE.belly, 9], [0.88, TREE.belly, 8]] as const) { c.beginPath(); edge(v).forEach(([x, q]) => c.lineTo(x, q)); c.strokeStyle = across([[0, `${col}00`], [0.5, col], [1, col]]); c.lineWidth = w; c.globalAlpha = 0.7; c.stroke(); }
+      c.globalAlpha = 1;
+      for (const v of [-0.6, -0.25, 0.08, 0.45, 0.75]) { c.beginPath(); edge(v).forEach(([x, q]) => c.lineTo(x, q)); c.strokeStyle = across([[0, 'rgba(25,20,17,0)'], [0.35, 'rgba(25,20,17,0.7)'], [0.85, 'rgba(25,20,17,0.6)'], [1, 'rgba(25,20,17,0.1)']]); c.lineWidth = 1.6; c.stroke(); }
+      c.restore();
+      // the two outer edges in ink, thinning out along the holder
+      for (const e of [top, low]) for (let i = 1; i < e.length; i++) { c.beginPath(); c.moveTo(...e[i - 1]); c.lineTo(...e[i]); c.strokeStyle = INK; c.lineCap = 'round'; c.lineWidth = 2.8 * Math.min(1, 1.7 * (1 - i / e.length) + 0.15); c.stroke(); }
+      c.lineCap = 'butt';
+    }
   });
 }
 
@@ -226,15 +270,18 @@ const TUCK = { after: 0.12, over: 0.16 } as const;
 
 class ClawRootPiece implements StagePiece {
   readonly kind = 'clawRoot';
-  readonly layers: readonly PieceLayer[] = ['world'];
+  readonly layers: readonly PieceLayer[] = ['back', 'world'];
+  /** the stilts, behind the floors and him: each its foot and its body's tile */
+  private readonly stilts: Array<{ s: StiltRoot; foot: Pic | null; body: Pic | null }>;
   /** each picture, the box it shows in, and where (a trunk's run is one picture, drawn one over another up out of the view) */
   private readonly rows: Array<{ x0: number; x1: number; y0: number; y1: number; run?: number; make: () => Pic; pic: Pic | null }>;
-  constructor(roots: readonly ClawRoot[]) {
+  constructor(roots: readonly ClawRoot[], behind: readonly StiltRoot[]) {
+    this.stilts = behind.map((s) => ({ s, foot: null, body: null }));
     this.rows = roots.flatMap((r) => {
       const t = r.trunk, foot = r.y - 160, low = Math.max(r.y + r.thick + PAD, ...(r.feet ?? []).map((f) => f.y + 50));
       return [
         ...(t && r.stilts?.length ? [{ x0: t.x0 - 110, x1: t.x1 + 110, y0: r.y - 30, y1: Math.max(...r.stilts.map((q) => q.y)) + 12, make: () => stilts(r), pic: null }] : []),
-        { x0: r.x0 - 130, x1: r.x1 + 130, y0: r.y, y1: low, make: () => paint(r), pic: null },
+        { x0: r.x0 - 130, x1: r.x1 + 130, y0: r.y - (r.grown?.length ? 120 : 0), y1: low + (r.grown?.length ? 110 : 0), make: () => paint(r), pic: null },
         ...(t ? [
           { x0: t.x0, x1: t.x1, y0: -Infinity, y1: foot, run: foot, make: () => upright(r, t.x0, t.x1, foot - RUN, foot, 'run', 5), pic: null },
           { x0: t.x0 - 104, x1: t.x1 + 104, y0: foot, y1: r.y + r.thick, make: () => upright(r, t.x0, t.x1, foot, r.y, 'foot', 5), pic: null },
@@ -244,8 +291,9 @@ class ClawRootPiece implements StagePiece {
     });
   }
   step() { /* the engine moves him (engine.ts clawMove) */ }
-  draw(ctx: CanvasRenderingContext2D, _layer: PieceLayer, host: PieceHost) {
+  draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     const v = host.view, x0 = v.x - 60, x1 = v.x + v.w / v.zoom + 60, y0 = v.y - 60, y1 = v.y + v.h / v.zoom + 60;
+    if (layer === 'back') { for (const q of this.stilts) this.drawStilt(ctx, q, x0, x1, y0, y1); return; }
     for (const q of this.rows) {
       if (q.x1 < x0 || q.x0 > x1 || q.y1 < y0 || q.y0 > y1) continue;
       if (canvasLost(q.pic?.cv, 'clawRoot')) q.pic = null;
@@ -253,6 +301,26 @@ class ClawRootPiece implements StagePiece {
       if (q.run === undefined) { ctx.drawImage(cv, x, y, w, h); continue; }
       for (let b = q.run; b > y0; b -= RUN) if (b - RUN < y1) ctx.drawImage(cv, x, b - RUN, w, h);
     }
+  }
+  private drawStilt(ctx: CanvasRenderingContext2D, q: ClawRootPiece['stilts'][number], x0: number, x1: number, y0: number, y1: number) {
+    const { s } = q, join = s.foot - FOOT, tip = s.top, out = s.w + 110;
+    if (s.x + out < x0 || s.x - out > x1 || s.top > y1 || s.foot < y0) return;
+    const put = (part: 'foot' | 'body', y: number, cut = 0) => {
+      if (canvasLost(q[part]?.cv, 'clawRoot')) q[part] = null;
+      const p = (q[part] ??= stilt(s, part));
+      // (a strip of it, from y a to y b)
+      const strip = (a: number, b: number) => { const u = (a - y - p.y) / p.h, l = (b - a) / p.h; if (b - a > 0.5) ctx.drawImage(p.cv, 0, u * p.cv.height, p.cv.width, l * p.cv.height, s.x + p.x, a, p.w, b - a); };
+      // (a top that runs into a floor stops there. Clear water shows it paler, down to its foot; in gray it is lost a hand under the top)
+      const a = y + p.y + cut, b = y + p.y + p.h, W = s.water?.y ?? Infinity;
+      strip(a, Math.min(b, W));
+      if (b <= W) return;
+      const was = ctx.globalAlpha;
+      if (s.water!.clear) { ctx.globalAlpha = was * 0.5; strip(Math.max(a, W), b); }
+      else for (let k = 0; k < 10; k++) { ctx.globalAlpha = was * 0.7 * (1 - k / 10) ** 1.3; strip(Math.max(a, W + k * 6), Math.min(b, W + (k + 1) * 6)); }
+      ctx.globalAlpha = was;
+    };
+    for (let y = join; y > tip; y -= STEP) if (y - STEP < y1 && y > y0) put('body', y, Math.max(0, tip - (y - STEP)));
+    if (s.foot + 20 > y0 && join < y1) put('foot', join);
   }
   /** going round it he is a ball of fur: his own tucked turn (the double jump's), one whole turn from the top to hanging */
   drawHero(ctx: CanvasRenderingContext2D, host: PieceHost): boolean {
@@ -264,4 +332,4 @@ class ClawRootPiece implements StagePiece {
   }
 }
 
-export const CLAW_ROOT_PIECE: PieceKind = { id: 'clawRoot', start: (stage) => (stage.clawRoots?.length ? new ClawRootPiece(stage.clawRoots) : null) };
+export const CLAW_ROOT_PIECE: PieceKind = { id: 'clawRoot', start: (stage) => (stage.clawRoots?.length || stage.stiltRoots?.length ? new ClawRootPiece(stage.clawRoots ?? [], stage.stiltRoots ?? []) : null) };

@@ -40,3 +40,12 @@ LEARNED
 - When three different hands miss the same number, the measuring is broken, not the thumb: every second try began still hanging from the last.
 - Wait for a check before the commit it guards: once I published with the bots at 0 of 27.
 - Look for an existing file before writing one: `clawHarness.ts` was World 4's.
+
+## A ROOT IN MID-CLIMB (written 11:39 AM ET, 12-23)
+New: `grows` on a root and `stiltRoots` in a beat (LEVEL-BUILDER.md). 26 of 26 Claw tests (3 new, on the real engine). The five bots on toy 6-66: 108 of 108 plain, 108 of
+108 touch (logs/bots-midclimb-*.txt); skill off, 52 of 108 reached the end and 3 of 108 cleanly. Planted: "any end counts as fastened" turns the refusal test red.
+Stills looked at: mid-climb-glide-*, mid-climb-storeys-*, and stilt-foot-water-and-wall-sideways (a stilt on ground, in clear, in gray, and a root out of a cliff: laid for
+the picture only, on no toy).
+Rough: code-drawn, like the rest of the Claw. A stilt's foot spreads about 80 px each way: near a bank's edge its toes hang over.
+
+Found, not mine: toy 6-63, the kid bot, Easy, seed 7 fails here and on 86f9e3bbf alike (one rescue, at x 4179).
