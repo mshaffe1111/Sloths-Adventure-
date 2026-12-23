@@ -99,7 +99,7 @@ import { LIGHT_KIND, lightFaults, lightMoment, lightSourceFaults, type LightBy, 
 import { GRAY_PRICE, ROOT_UNDER, WATER_SHAKE, waterFaults, type OpenWaterRow } from '../openWater.ts'; // (ENG-SWIM)
 import { swimsGray } from '../waterLight.ts'; // (ENG-W6A)
 import { RINGS_SEEN, ringsFaults, type RingsRow } from '../ringsUp.ts'; // (ENG-W6A)
-import { firefliesFaults, GAP_FILLED, nightZones, type FirefliesLaid, type FirefliesRow } from '../fireflies.ts'; // (ENG-W6LIGHTS)
+import { firefliesFaults, GAP_FILLED, layBars, nightZones, type FirefliesLaid, type FirefliesRow } from '../fireflies.ts'; // (ENG-W6LIGHTS)
 import { V_MOMENTS, vFaults, type VRow } from '../theV.ts'; // (ENG-W6A)
 // (ENG-W5D: the feast at bug size)
 import { W5_TEACH } from '../w5Kit.ts'; // (ENG-W5D: DirectLayout.known)
@@ -1654,7 +1654,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   }
   // [ENG-W6LIGHTS: the fireflies' own check, and their dark]
   if (fireflies.length) {
-    const bad = firefliesFaults(fireflies, water, platforms, setting === 'easy');
+    const bad = [...layBars(fireflies, platforms), ...firefliesFaults(fireflies, water, platforms, setting === 'easy')];
     if (bad.length) throw new Error(`direct level ${config.id}: ${bad.join('; ')}`);
     zones.push(...nightZones(fireflies, L.height));
   }

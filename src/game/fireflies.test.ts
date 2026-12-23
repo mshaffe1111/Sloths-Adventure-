@@ -206,6 +206,8 @@ test('every bad row throws, in words', () => {
     [GLOW_TOY, (L: DirectLayout) => { f(L, 3).lanterns[0] = { ...f(L, 3).lanterns[0], x: 4900 }; }, /hangs 180 px back from the lip/],
     [GLOW_TOY, (L: DirectLayout) => { f(L, 1).lanterns.push({ x: 1860, y: 660, stand: [1700, 1890] }); }, /stand by both at once/],
     [GLOW_TOY, (L: DirectLayout) => { f(L, 1).bunches = [{ x: 1932, y: 660 }]; }, /are on the lantern/],
+    [GLOW_TOY, (L: DirectLayout) => { f(L, 4).bars = [{ x0: 6000, x1: 6030 }]; }, /no floor of the beat stands there/],
+    [GLOW_TOY, (L: DirectLayout) => { (L.beats[4].floors!.find((q) => q.x0 === 6700) as { y: number }).y = 600; }, /or he jumps them/],
     [REST_TOY, (L: DirectLayout) => { f(L, 0).bunches[0] = { ...f(L, 0).bunches[0], y: TOP - 60 }; }, /between the two nobody can tell/],
     [REST_TOY, (L: DirectLayout) => { f(L, 0).bunches[0] = { ...f(L, 0).bunches[0], light: 'under1' }; }, /not over their own light|already that of/],
     [REST_TOY, (L: DirectLayout) => { f(L, 1).bunches[0] = { ...f(L, 1).bunches[0], dims: 'under0' }; }, /no floating lantern/],

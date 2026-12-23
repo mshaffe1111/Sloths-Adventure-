@@ -14,6 +14,7 @@ export const BUG_FRAMES = {
   pod: { w: 72, h: 92, ax: 0.5, ay: 0.55, what: 'a seed pod hung open like a lantern, EMPTY: a cup with a little seat in it, dull' },
   podLit: { w: 72, h: 92, ax: 0.5, ay: 0.55, what: 'the same pod with a light in it: its walls glow' },
   cord: { w: 10, h: 150, ax: 0.5, ay: 1, what: 'the root it hangs by, running up out of the picture' },
+  rootBars: { w: 76, h: 280, ax: 0.5, ay: 1, what: 'mangrove roots standing close across the way, light between them: a firefly fits, a sloth does not. Solid 32 px wide in its middle' },
   boat: { w: 104, h: 34, ax: 0.5, ay: 0.4, what: 'a curled seed shell that floats, no bigger than a hat: it carries one lantern' },
 } as const;
 export type BugFrame = keyof typeof BUG_FRAMES;
@@ -48,6 +49,11 @@ const PAINT: Record<BugFrame, (g: G, w: number, h: number) => void> = {
   cord(g, w, h) {
     g.strokeStyle = '#1b1512'; g.lineWidth = 6; g.lineCap = 'round'; g.beginPath(); g.moveTo(w / 2, h); g.bezierCurveTo(w / 2 + 3, h * 0.66, w / 2 - 3, h * 0.33, w / 2, 0); g.stroke();
     g.strokeStyle = '#7d6650'; g.lineWidth = 3; g.stroke();
+  },
+  rootBars(g, w, h) {
+    // (four roots from the ground up, leaning into one another; dark, pale-edged, as the root shelves are)
+    const root = (x0: number, x1: number, wide: number, bend: number) => { for (const [c, k] of [['#1b1512', wide + 4], ['#5b4634', wide], ['#8a7054', wide * 0.34]] as const) { g.strokeStyle = c; g.lineWidth = k; g.lineCap = 'butt'; g.beginPath(); g.moveTo(x0 - (k < wide ? wide * 0.2 : 0), h); g.bezierCurveTo(x0 + bend, h * 0.7, x1 - bend, h * 0.32, x1 - (k < wide ? wide * 0.2 : 0), 0); g.stroke(); } };
+    root(w * 0.12, w * 0.3, 8, 5); root(w * 0.38, w * 0.44, 10, -5); root(w * 0.64, w * 0.58, 9, 5); root(w * 0.9, w * 0.72, 8, -4);
   },
   boat(g, w, h) {
     g.beginPath(); g.moveTo(3, h * 0.3); g.quadraticCurveTo(w * 0.5, h * 0.52, w - 3, h * 0.2); g.bezierCurveTo(w * 0.9, h * 1.02, w * 0.16, h * 1.06, 3, h * 0.3); g.closePath();

@@ -62,7 +62,7 @@ export function glowToyLayout(_setting: Setting): DirectLayout {
         ],
         climbs: [{ x: T.four.vine, top: T.four.high, bottom: LAND }], flags: [{ x: T.three.x1 + 90, floor: LAND }],
         water: [{ kind: 'gray', x0: T.four.x0, x1: T.four.x1, y: TOP, bed: BED, lights: [{ id: 'four', x: T.four.light, r: T.four.r, from: 'none' }] }],
-        fireflies: { night: 0.42, lanterns: [{ x: T.four.pod, y: POD, light: 'four', stand: T.four.stand }] },
+        fireflies: { night: 0.42, lanterns: [{ x: T.four.pod, y: POD, light: 'four', stand: T.four.stand }], bars: [{ x0: T.four.bars[0], x1: T.four.bars[1] }] },
       },
     ],
   };

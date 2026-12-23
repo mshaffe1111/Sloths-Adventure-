@@ -50,11 +50,14 @@ export interface FirefliesRow {
   bunches?: readonly Bunch[];
   lanterns?: readonly Lantern[];
   guides?: readonly Guide[];
+  /** ROOT BARS across his way, that a firefly fits through and a sloth does not: each names a floor block of the beat's own, by its two sides (wall and all,
+   *  its top over his reach); its picture is roots with light between them (firefliesArt.ts rootBars) */
+  bars?: ReadonlyArray<{ x0: number; x1: number }>;
   /** the dry stretch where they settle on him */
   settle?: { x0: number; x1: number };
 }
-/** a beat's row as the stage carries it */
-export interface FirefliesLaid extends FirefliesRow { x0: number; x1: number }
+/** a beat's row as the stage carries it (`barsAt`: its bars as they stand, set by layBars) */
+export interface FirefliesLaid extends FirefliesRow { x0: number; x1: number; barsAt?: Array<{ x: number; w: number; top: number; foot: number }> }
 
 export const BUG = {
   /** a bunch: half its size (Easy: this share of it), how many */
@@ -132,6 +135,26 @@ export function lightNamed(water: readonly OpenWaterRow[], id: string): { l: Wat
 /** each beat's dark, for the veil (zones.ts 'dark'): its box is the beat's, the whole height of the world */
 export const nightZones = (rows: readonly FirefliesLaid[], height: number): Zone[] =>
   rows.filter((r) => r.night !== undefined).map((r) => ({ kind: 'dark', x0: r.x0, x1: r.x1, top: -400, bottom: height + 400, baseY: height, dir: 1, period: 1, warn: 0, active: 1, force: 0, offset: 0, glow: true, night: true, lights: [] }));
+
+/** he cannot jump a wall this high (px): over his two jumps */
+const BARS_LEAST = 230;
+/** the floor blocks the rows call root bars: their own picture from now, no bank of earth. What is wrong, in words */
+export function layBars(rows: readonly FirefliesLaid[], platforms: Platform[]): string[] {
+  const bad: string[] = [];
+  for (const r of rows) for (const b of r.bars ?? []) {
+    const name = `the root bars at x ${b.x0}-${b.x1}`, p = platforms.find((q) => q.type === 'solid' && Math.abs(q.x - b.x0) < 1 && Math.abs(q.x + q.width - b.x1) < 1);
+    if (!p) { bad.push(`${name}: no floor of the beat stands there with those two sides`); continue; }
+    const by = platforms.filter((q) => q !== p && q.type === 'solid' && q.height > 80 && (Math.abs(q.x + q.width - b.x0) < 1 || Math.abs(q.x - b.x1) < 1)).map((q) => q.y), foot = Math.max(...by);
+    if (!(b.x1 - b.x0 >= 24 && b.x1 - b.x0 <= 60)) bad.push(`${name} are ${b.x1 - b.x0} px thick: 24 to 60`);
+    if (!by.length || foot - p.y < BARS_LEAST) { bad.push(`${name} stand ${by.length ? Math.round(foot - p.y) : 0} px over the ground beside them: ${BARS_LEAST} or more, or he jumps them`); continue; }
+    p.art = 'stilt';
+    // (the earth runs on under them: the floor before them goes as far as they do)
+    const under = platforms.find((q) => q !== p && q.type === 'solid' && Math.abs(q.x + q.width - b.x0) < 1 && Math.abs(q.y - foot) < 1);
+    if (under) under.width += b.x1 - b.x0;
+    (r.barsAt ??= []).push({ x: (b.x0 + b.x1) / 2, w: b.x1 - b.x0, top: p.y, foot });
+  }
+  return bad;
+}
 
 /** what is wrong with a stage's fireflies, in words (direct/lay.ts throws them); [] when they are right. Judged on the setting it is laid for */
 export function firefliesFaults(rows: readonly FirefliesLaid[], water: readonly OpenWaterRow[], platforms: readonly Platform[], easy: boolean): string[] {

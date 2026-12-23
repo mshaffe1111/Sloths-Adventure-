@@ -380,6 +380,7 @@ export class FirefliesPiece implements StagePiece {
     const v = host.view, x0 = v.x - 120, x1 = v.x + v.w + 120, t = this.t;
     if (layer === 'back') { for (const l of this.lanterns) if (l.to === undefined && l.x > x0 && l.x < x1) stampBug(ctx, 'cord', l.x, l.y - 46, 1, 1, 4); return; }
     if (layer === 'world') {
+      for (const r of this.rows) for (const b of r.barsAt ?? []) if (b.x > x0 && b.x < x1) stampBug(ctx, 'rootBars', b.x, b.foot + 4, 1, 1, (b.foot + 4 - b.top) / 280);
       for (const l of this.lanterns) {
         if (l.x < x0 || l.x > x1) continue;
         const i = this.lanterns.indexOf(l), sway = Math.sin(t * 1.3 + l.x) * 1.5, bob = l.to !== undefined ? Math.sin(t * 2) * 2 : 0;
