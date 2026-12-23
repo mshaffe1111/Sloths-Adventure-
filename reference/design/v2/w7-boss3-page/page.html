@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Let him finish</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#2b2f38;color:#f1eee4;font:18px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2{line-height:1.1;margin:0;font-weight:700;text-wrap:balance}h1{font-size:clamp(34px,7vw,52px)}h2{font-size:clamp(25px,4vw,36px)}
+p{margin:14px 0 0;max-width:56ch}
+canvas{display:block;width:100%;height:clamp(300px,72svh,640px);touch-action:none;cursor:pointer;outline-offset:-4px}canvas:focus:not(:focus-visible){outline:none}
+.how{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:12px max(16px,4vw);background:#20242b;font-size:16px}
+button{margin-left:auto;font:700 16px/1 system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:12px;border:2px solid #ffd98a;background:none;color:#ffd98a}
+.in{max-width:980px;margin:0 auto;padding:clamp(26px,5vw,52px) max(16px,4vw)}
+section .in{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(20px,5vw,56px);align-items:center}
+section:nth-of-type(odd){background:#363c47}figure{margin:0}img{display:block;width:100%;height:auto;border-radius:16px}
+#ask{background:#efe9da;color:#23262d}#ask .in{display:block}
+@media (orientation:landscape) and (max-height:500px){canvas{height:100svh}}
+@media(max-width:700px){section .in{grid-template-columns:minmax(0,1fr)}img{max-width:300px;margin:0 auto}}
+</style></head><body>
+<canvas id="c" tabindex="0" role="img" aria-label="A small playable picture. Three places glow in a hall. Knock on them, then stand still, and a giant stone hand does the same by the same road."></canvas>
+<div class="how"><span><b>Drag</b> to walk</span><span><b>Flick up</b> to hop</span><span><b>Tap</b> to knock</span><button id="b" type="button">Easy: off</button><button id="r" type="button" style="margin-left:0">Start again</button></div>
+<div class="in"><h1>Let him finish</h1>
+<p>The last ring has three places that glow. Knock on all three. Then stand still, and he does everything you did, all in one go.</p>
+<p>This is a sketch in gray shapes, not the game&rsquo;s art. Nothing is built. On the keys, the arrows walk and hop, and the space bar knocks.</p></div>
+<script>{
+@game
+const b=document.getElementById('b');b.onclick=()=>{const e=B===2;B=e?2.5:2;SAY=e?2.3:2.8;b.textContent='Easy: '+(e?'on':'off');reset();c.focus({preventScroll:true})};document.getElementById('r').onclick=()=>{reset();c.focus({preventScroll:true})};
+}</script></body></html>

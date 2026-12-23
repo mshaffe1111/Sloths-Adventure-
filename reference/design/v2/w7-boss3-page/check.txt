@@ -1,0 +1,20 @@
+Normal left, up, right | middle stone: RING BREAKS | left, under the steps: hit, a heart | right, under the steps: walked into, no heart | where he is: walked into, no heart
+Normal right, up, left | middle stone: RING BREAKS | left, under the steps: walked into, no heart | right, under the steps: hit, a heart | where he is: walked into, no heart
+Normal left, right, up | middle stone: walked into, no heart | left, under the steps: hit, a heart | right, under the steps: walked into, no heart | where he is: walked into, no heart
+Normal right, left, up | middle stone: walked into, no heart | left, under the steps: walked into, no heart | right, under the steps: hit, a heart | where he is: walked into, no heart
+Normal up, left, right | middle stone: walked into, no heart | left, under the steps: walked into, no heart | right, under the steps: walked into, no heart | where he is: walked into, no heart
+Normal up, right, left | middle stone: walked into, no heart | left, under the steps: walked into, no heart | right, under the steps: walked into, no heart | where he is: walked into, no heart
+Easy   left, up, right | middle stone: RING BREAKS | left, under the steps: hit, a heart | right, under the steps: walked into, no heart | where he is: walked into, no heart
+Easy   right, up, left | middle stone: RING BREAKS | left, under the steps: walked into, no heart | right, under the steps: hit, a heart | where he is: walked into, no heart
+Easy   left, right, up | middle stone: walked into, no heart | left, under the steps: hit, a heart | right, under the steps: walked into, no heart | where he is: walked into, no heart
+Easy   right, left, up | middle stone: walked into, no heart | left, under the steps: walked into, no heart | right, under the steps: hit, a heart | where he is: walked into, no heart
+Easy   up, left, right | middle stone: walked into, no heart | left, under the steps: walked into, no heart | right, under the steps: walked into, no heart | where he is: walked into, no heart
+Easy   up, right, left | middle stone: walked into, no heart | left, under the steps: walked into, no heart | right, under the steps: walked into, no heart | where he is: walked into, no heart
+longest he has to stand: 4.8 s
+left, right, up, then on the left steps (height 172): RING BREAKS
+right, left, up, then on the right steps (height 172): RING BREAKS
+up, left, right, then on the right steps (height 172): RING BREAKS
+up, right, left, then on the left steps (height 172): RING BREAKS
+never knocks, five minutes: hearts lost 0 plays 0
+tries anything, 80 hands: home 0, the middle one about never; each was hit 2.1, walked into 3.4, moved too soon 5.9 times
+knows the three places, any order, stands anywhere, 60 hands: the ring breaks at sentence number 12 in the middle, the slowest 99

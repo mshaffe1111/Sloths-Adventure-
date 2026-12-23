@@ -6,7 +6,7 @@ SCOUT-W7, Wed 12-23. **Nothing is built until Matt has said yes,** and he sees i
 **Play round 1 first:** `w7-boss-page/index.html`, one plain file (`game.js` is all of it, 75 lines; `build.py` puts it together). Gray shapes, no engine. px below are sums or that sketch's own numbers, never flown in the engine. Tries are aims.
 Today's fight and why it goes: `reference/qa-reports/W7-SCOUT/boss/`. It is the only stone in World 7 that doesn't answer late.
 
-## After Matt's picks (SCOUT-W7, 12-23, 3:50 PM). Proposals for the lead, except where it says ruled
+## After Matt's picks (SCOUT-W7, 12-23). RULED by the lead, 3:44 PM: all of it. The sentries turn round for the photograph; in round 2 the waves on the lower floor go
 **The rule and the three rounds stand.** What does not hold any more:
 1. **The roof in round 2 has lost its lesson.** Ice Climber was where a child learned to look at a ceiling. Now only 7-6 has one. So round 2 is the riskiest part: floor, then roof, then "my hop broke my roof", all new. Cut first there: the waves on the lower floor go, choosing the slabs stays.
 2. **The late playmate is no surprise any more.** In 7-8 somebody does his part a breath after a knock *(if Matt picks that card)*, in 7-9 three walk where Pokey was. That helps: the rule needs no teaching. But the minute of copying must then be BIGGER, not only the same thing once more: the whole hall shakes when the hand hops.
@@ -66,7 +66,7 @@ He has never finished a sentence in his life, because nobody ever waited. **Now 
 | **The place** | Ring three is as wide as the hall. Three places on it glow: low on the left, high in the middle (a ledge, 270 up, with two steps up each wall), low on the right. All three have to go in ONE sentence |
 | **The rule, unchanged** | The hand goes where he went, all the way, by the same road. **So don't stand on your own road.** In the middle of the floor there is one plain stone. It has no face, and it never moves |
 | **The choice** | the order. Left, right, then up: the road runs along the floor, straight through the plain stone, and the hand walks him off it. Left, UP, right: the road goes over his head |
-| **At most four things** | and he only needs three. A fifth puts out the first. The three lights show what he has said so far |
+| **Each place counts once** *(changed 12-23, after the gray page `w7-boss3-page/`)* | Knock on it again, and the old knock goes, with all that came before it. "At most four, a fifth puts out the first" let an old knock spoil the next try. The three lights show the order, and the road he has laid is drawn from the first step |
 | **How long he stands** | **Normal: 2.0 s of breath and 2.8 s of sentence, 4.8 in all. Easy: 2.5 and 2.3, also 4.8.** However long Pokey took to lay it, the sentence is played in that time. He may turn and look about him. A step is a step |
 | **If he moves** | The hand stops in the air. "Where... was I..." *(draft)* It goes back, and he waits again. No heart lost, nothing laid is lost: stand still, and he starts from the beginning |
 | **What costs** | being on the road where a punch lands. Being walked into only costs the sentence |

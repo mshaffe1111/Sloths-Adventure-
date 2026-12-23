@@ -24,4 +24,4 @@ L=[
 ('8-10','The Monarch','#51476a','#f6f0ff','Shut his eyes to see her. Open them to go to her.','No old game','nobody hits her. You let her come close, then hang up beside her.',
  bough(2,8,54)+line('M18 14v8M40 14v8')+f'<path d="M18 20q-12 6-10 26q5-6 10-3q5-3 10 3q2-20-10-26z" fill="#6b5a94" stroke="{E}" stroke-width="1.6"/>'+line('M14 32h2M20 32h2',Y,2)+Z(40,30,8))]
 page(d,'World 8 on one page','World 8 in one night','The Twilight Treetops, from last light to gray. He is so tired. Take both thumbs off, and he falls asleep.','#f0b48c','#2b1006','#51476a','#f6f0ff',L,
- ['8-4 is your own pick, and it is built, all but the sleep. The rest is a plan, and nothing of it is in the game until you pick.'])
+ ['8-4, the Lantern Run, is your own pick. It is in the game today and gets a rebuild; the sleep is new. The rest is a plan until you pick.'])

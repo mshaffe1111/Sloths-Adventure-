@@ -1,0 +1,10 @@
+7-10, round 3, "Let him finish", in gray (SCOUT-W7, 12-23, asked for by the lead at 3:44 PM). index.html is the page, check.cjs plays it without a picture, check.txt is what it said. Not published.
+Knock on the three places. Stand still for one breath. The hand does it all by the same road in 2.8 s (Easy: 2.5 and 2.3).
+WHY HE FAILED IS SHOWN: the road is drawn from the first step, gold for what the hand will do, pale for what he has walked since; a red ring marks where they met; one line from Pokey ("I was standing on his road." / "That is where I knocked.").
+CHANGED FROM w7-boss.md: "at most four things, a fifth puts out the first" is gone. An old knock from the last try spoiled the next one, even when the child did it right (check.cjs found it).
+ Now each place counts once: knock on it again, and the old knock goes, with all before it. Three knocks in a new order are always exactly the new sentence.
+CHECKED, by scripts: over the top (left, up, right, or the other way round) and then the middle stone: the ring breaks. The four orders that go along the floor: walked into on the middle stone, but each can be won
+ from the steps on the side he didn't climb. Longest he stands: 4.8 s, both settings. Never knocks: never hurt. A hand that tries anything never gets it, in ten minutes. By scripted touch at 390x844, 844x390 and 320x640:
+ one wrong sentence, then the right one, 22 to 23 s, no heart lost.
+ Being hit costs a heart only when he stands where he knocked FIRST. At the other places the hand has to walk to him, and moves him aside before it knocks. Kinder than the page said.
+NOT CHECKED: a person. The question for whoever plays it: after the first wrong one, do you know why?

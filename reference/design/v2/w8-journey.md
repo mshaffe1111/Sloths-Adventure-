@@ -32,7 +32,7 @@ the clues, the goals and the skies as they are in the code on this branch. **Onl
 | **8-1** As the Light Goes ◇ | last light | that he is still walking. He is | a thumb, for him; the fireflies hold him up | Moon Patrol. *Our kind of level* | **funny.** A sloth walks off the end of a branch, asleep |
 | **8-2** Night Blooms ◇ | first stars | gathering lights, and they follow him | the fireflies | **Snake,** *whole, a picture* | light, and quiet |
 | **8-3** Long Swings ◇ | night | one short walk over a gap | Dot and Flicker, both counting | Jungle Hunt. *Ours, old heart.* Spare: the seesaw and the night monkey | funny. The first long shadow over the moon |
-| **8-4** Lantern Run | deep blue | nothing. The jar goes out to feed while he sleeps | the lights in the jar | Adventure Island. *Built, Matt's own pick* | **the dark comes close,** and a flower pushes it back |
+| **8-4** Lantern Run | deep blue | nothing. The jar goes out to feed while he sleeps | the lights in the jar | Adventure Island *(our comparison)*. *In the game. Matt picked the Firefly Lantern Run by that name, 10-29* | **the dark comes close,** and a flower pushes it back |
 | **8-5** Next Branch ◇ | moon high | *awake* | | Joust. *Ours, old heart* | light: a very offended moth |
 | *halfway* | night | | *Dot asks about "a bird". "Next branch."* | | the tenderest minute in the world |
 | **8-6** Glide by Moonlight ◇ | moonlight | *awake* | **Pokey, for the first time:** he lands so nobody wakes | Lunar Lander. *Ours, old heart* | light. The breath |
