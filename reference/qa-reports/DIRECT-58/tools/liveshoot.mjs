@@ -28,7 +28,9 @@ const seed = () => {
   window.__seed = (n) => { a = n; };
   window.__hold = (x, y, n) => {
     const e = window.__E(), p = e.player, set = () => { Object.assign(p, { x, y, vx: 0, vy: 0, grounded: true, climbing: false, hanging: false, facing: 1, invincibleTimer: 0 }); e.lives = 9; e.health = e.maxHealth ?? e.health; };
-    for (let i = 0; i < n; i++) { set(); e.update(1 / 30); }
+    // (the page's clock goes with him: what fades in by the clock, live main's backdrop, stood half faded with it stopped)
+    if (!window.__skew) { window.__skew = 1; const now = performance.now.bind(performance), date = Date.now.bind(Date); performance.now = () => now() + window.__skew; Date.now = () => date() + Math.round(window.__skew); }
+    for (let i = 0; i < n; i++) { set(); window.__skew += 1000 / 30; e.update(1 / 30); if (i % 12 === 0) e.render(); }
     set();
   };
   window.__pic = () => { const e = window.__E(); e.render(); return e.canvas.toDataURL('image/png').slice(22); };
