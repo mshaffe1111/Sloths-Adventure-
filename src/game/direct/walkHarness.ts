@@ -9,20 +9,20 @@ import type { DirectLayout, Floor, Setting } from './lay.ts';
 
 export const WALK_TOY = '1-94';
 const F = 1000;
-export const TREE = { width: 1500, height: 1500, spawn: 200, bloom: 570, edge: 620, x0: 640, x1: 960, rise: 110, soft: 150, step: 75, far: 1130, top: [380, 640], exit: 430, hole: 60 } as const;
+export const TREE = { width: 1500, height: 1500, spawn: 200, bloom: 570, edge: 620, x0: 640, x1: 960, rise: 110, soft: 150, step: 75, far: 1130, top: [380, 640], exit: 520, hole: 60 } as const;
 const T = TREE;
 const solid = (x0: number, x1: number, y: number): Floor => ({ x0, x1, y, style: 'moss_stone' });
 export function walkToyLayout(_s: Setting): DirectLayout {
   const at = (k: number) => F - k * T.rise, w = T.hole;
   return {
-    width: T.width, height: T.height, spawn: { x: T.spawn, floor: F }, exit: { x: T.exit, floor: at(3) }, gray: 'night',
+    width: T.width, height: T.height, spawn: { x: T.spawn, floor: F }, exit: { x: T.exit, floor: at(3) }, gray: 'night', endsSelf: true,
     beats: [{
       name: 'the tall tree', x0: 0, x1: T.width,
       floors: [solid(0, T.edge, F), solid(T.edge, T.edge + T.step, F + T.step), solid(T.edge + T.step, T.far, F + T.soft), solid(T.far, T.width, F - 60), { x0: T.top[0], x1: T.top[1], y: at(3), thin: 26, style: 'moss_stone' }],
       nightBlooms: [{
         x: T.bloom, floor: F, gap: [T.edge, T.far], light: { x: T.top[1] - 24, y: at(3) - 70 },
         walk: {
-          soft: F + T.soft, waits: 1, stays: true, round: { x: 800, w: 150, top: at(3) - 190 }, talk: { x: 1030, y: at(2) + 8 },
+          soft: F + T.soft, waits: 1, stays: true, closing: ['Have you been standing here long?', 'I walked.'], round: { x: 800, w: 150, top: at(3) - 190 }, talk: { x: 1030, y: at(2) + 8 },
           storeys: [
             { x0: T.bloom + 30, x1: T.x1, y: F, holes: [{ x: 800, w }] },
             { x0: T.x1, x1: T.x0, y: at(1), holes: [{ x: 800, w }] },

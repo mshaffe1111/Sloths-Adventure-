@@ -4468,7 +4468,7 @@ export class GameEngine {
     }
 
     // Update Exit Totem locked visual in collectibles list
-    const exitItem = this.collectibles.find((c) => c.type === 'exit_totem');
+    const exitItem = this.currentStage.endsSelf ? undefined : this.collectibles.find((c) => c.type === 'exit_totem');
     this.exitItemRef = exitItem;
     if (exitItem) {
       exitItem.isLocked = !isExitUnlocked;
@@ -4492,29 +4492,17 @@ export class GameEngine {
       }
     }
     // Interactive Exit Totem / Sacred Portal Encounter
-    if (!this.exitTotemReached && this.currentStage.exitTotemX > 0) {
+    // (a level that ends by itself has no door to touch: its own piece says when, StagePiece.ends)
+    if (this.currentStage.endsSelf) {
+      if (!this.exitTotemReached && isExitUnlocked && this.pieces.some((q) => q.ends?.())) this.reachExit(false);
+    } else if (!this.exitTotemReached && this.currentStage.exitTotemX > 0) {
       // the door only counts when his body is really at it (rules.atExitDoor): level with it on the screen, past it, or
       // on another floor does not win. A sealed door stops him at its near side.
       const doorX = this.currentStage.exitTotemX;
       const doorY = this.currentStage.exitTotemY;
       if (isExitUnlocked ? atExitDoor(p, doorX, doorY) : atSealedDoor(p, doorX, doorY)) {
         if (isExitUnlocked) {
-          this.exitTotemReached = true;
-          // (he is in the door: its "Touch the door!" is done, sanctuaryDoor.ts doorCallShown; ENG-34L)
-          if (this.exitItemRef) this.exitItemRef.touched = true;
-          // (a short chime here; the full victory sting plays when the Stage Cleared card lands, StatusModals.tsx, SN-5)
-          sound.playExitChime();
-          buzz('clear');
-          // (a piece's exit moment starts here: 3-4's replay of his song, ENG-34D; a fresh input from now is a tap that ends it)
-          if (this.pieces.length) {
-            exitPieces(this.pieces, this.pieceHost);
-            this.exitOn = true;
-            this.exitTap = this.exitTapDown();
-          }
-          // (a tap still down from the run in does not end the wait for the level's closing lines: only a new one, ENG-DQ)
-          this.linesTap = this.exitTapDown();
-          this.spawnSparkBurst(this.currentStage.exitTotemX, p.y - 30, '#34d399');
-          this.addFloatingText(SHRINE_LINE[this.currentStage.config.worldIndex] ?? 'Onward.', p.x, p.y - 60, '#34d399');
+          this.reachExit(true);
         } else {
           // Push player back gently from sealed barrier and show clear reminder
           p.x = this.currentStage.exitTotemX - 35;
@@ -4548,7 +4536,8 @@ export class GameEngine {
 
     // with the new clips on (heroClips.ts, test), reaching the exit plays his cheer before the stage clears
     let cheering = false;
-    if (isWin && !this.isGameOver && this.exitTotemReached && heroClipsEnabled() && hasClip('cheer')) {
+    // (not where the level ends by itself: that ending is its piece's own, and quiet)
+    if (isWin && !this.isGameOver && this.exitTotemReached && !this.currentStage.endsSelf && heroClipsEnabled() && hasClip('cheer')) {
       if (p.cheerAt === undefined) {
         p.cheerAt = this.gameTime;
         this.cheerX = p.x;
@@ -6273,6 +6262,28 @@ export class GameEngine {
   private filed: StageStats | null = null;
 
   /** the run ended (a win, the last life, or the stage left with the run under way: `left`): tell the app */
+  /** THE LEVEL IS DONE: the one flag everything after a door hangs on (the record, the stars, the card, the next level). `door`: he touched it */
+  private reachExit(door: boolean) {
+    const p = this.player;
+    this.exitTotemReached = true;
+    // (he is in the door: its "Touch the door!" is done, sanctuaryDoor.ts doorCallShown; ENG-34L)
+    if (this.exitItemRef) this.exitItemRef.touched = true;
+    // (a short chime here; the full victory sting plays when the Stage Cleared card lands, StatusModals.tsx, SN-5)
+    if (door) sound.playExitChime();
+    buzz('clear');
+    // (a piece's exit moment starts here: 3-4's replay of his song, ENG-34D; a fresh input from now is a tap that ends it)
+    if (this.pieces.length) {
+      exitPieces(this.pieces, this.pieceHost);
+      this.exitOn = true;
+      this.exitTap = this.exitTapDown();
+    }
+    // (a tap still down from the run in does not end the wait for the level's closing lines: only a new one, ENG-DQ)
+    this.linesTap = this.exitTapDown();
+    if (!door) return;
+    this.spawnSparkBurst(this.currentStage.exitTotemX, p.y - 30, '#34d399');
+    this.addFloatingText(SHRINE_LINE[this.currentStage.config.worldIndex] ?? 'Onward.', p.x, p.y - 60, '#34d399');
+  }
+
   private report(win: boolean, stars: number, left = false) {
     // a stage won is over: no flag to come back to, even if the phone closes the app under the stage-cleared card
     if (win) clearFlag();
@@ -10609,6 +10620,7 @@ export class GameEngine {
   private drawCollectibles(ctx: CanvasRenderingContext2D, exit?: boolean) {
     this.collectibles.forEach((item) => {
       if (exit !== undefined && exit !== (item.type === 'exit_totem')) return;
+      if (item.type === 'exit_totem' && this.currentStage.endsSelf) return;
       if (!this.onScreen(item.x, item.y, 260)) return;
       // (a thing in a search fern: the fern draws it, fernArt.ts)
       if (item.searchFern) return;

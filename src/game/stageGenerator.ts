@@ -222,6 +222,8 @@ export interface GeneratedStage {
   nightBlooms?: import('./sleepBloom.ts').BloomLaid[];
   /** a gray toy: drawn flat, with no paint (pieces/grayPiece.ts) */
   gray?: true | 'night';
+  /** it has no door: a piece of it says when it is over (StagePiece.ends); its exit is only the place the way leads to */
+  endsSelf?: true;
   /** the laid amber eye pairs (eyes.ts; scenery far back, run by pieces/eyesPiece.ts) */
   eyes?: import('./eyes.ts').EyePair[];
   /** the laid frog lines (frogLine.ts; scenery that hops on a walker's footfalls, run by pieces/frogLinePiece.ts) and the scripted

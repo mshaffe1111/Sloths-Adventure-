@@ -187,6 +187,8 @@ export interface StagePiece {
   guideWants?(out: Array<{ x0: number; y0: number; x1: number; y1: number }>): void;
   /** what Dot reads of the light this frame (3-4's hum, dotLight.ts): a piece that makes her light writes `out` (on: true); others leave it */
   dotLight?(host: PieceHost, out: import('./dotLight.ts').DotLight): void;
+  /** on a stage that ends by itself (GeneratedStage.endsSelf): it ends now, where he stands. The engine then does all that a touched door does */
+  ends?(): boolean;
   /** he has reached the open exit (the door's own moment begins): a piece's exit moment starts here */
   exit?(host: PieceHost): void;
   /** a tap during the exit's moment: a piece's exit moment ends now, at its end state */

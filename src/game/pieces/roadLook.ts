@@ -55,6 +55,19 @@ export function drawRoad(ctx: CanvasRenderingContext2D, r: Road, w: WalkRun, t: 
     ctx.fillStyle = '#fff8d2'; ctx.beginPath(); ctx.arc(x, y, 5.6, 0, Math.PI * 2); ctx.fill();
   }
 }
+/** the end: the road lets go of its shape, from its foot up; each light rises past him and stays, a star */
+export function drawStars(ctx: CanvasRenderingContext2D, r: Road, t: number, now: number) {
+  const C = WALK.close, top = Math.min(...r.pts.map((q) => q.y)), x0 = Math.min(...r.pts.map((q) => q.x)), x1 = Math.max(...r.pts.map((q) => q.x)), n = Math.floor(r.len / EVERY);
+  for (let k = 0; k <= n; k++) {
+    const s = k * EVERY;
+    if (r.holes.some((h) => s > h.a && s < h.b)) continue;
+    const q = onRoad(r, s), u = Math.max(0, Math.min(1, (t - C.wait - (C.rise * k) / n) / C.up)), e = u * u * (3 - 2 * u), a = Math.abs(Math.sin(k * 78.233) * 43758.5453) % 1, b = Math.abs(Math.sin(k * 12.9898) * 24634.6345) % 1;
+    // (scattered over the sky above the last of the road, wider than it was)
+    const x = q.x + (x0 - 120 + (x1 - x0 + 330) * a - q.x) * e + 16 * Math.sin(u * 7 + k) * (1 - u) * u * 4, y = q.y + 5 + (top - 130 - 470 * b - q.y) * e, tw = 0.65 + 0.35 * Math.sin(now * (1.3 + a) + k);
+    ctx.fillStyle = `rgba(255, 222, 140, ${0.18 - 0.08 * e})`; ctx.beginPath(); ctx.arc(x, y, 15 + 7 * e, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = `rgba(255, 250, 220, ${1 - (1 - tw) * e})`; ctx.beginPath(); ctx.arc(x, y, 5.6 + (1.4 - 2.6 * b) * e, 0, Math.PI * 2); ctx.fill();
+  }
+}
 /** his eyelid, over the open eye his walk is painted with, till his walk asleep is painted (the lead's list) */
 export function drawLid(ctx: CanvasRenderingContext2D, x: number, y: number, dir: number, air: boolean) {
   ctx.save();

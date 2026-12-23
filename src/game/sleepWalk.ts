@@ -21,6 +21,8 @@ export interface WalkRow {
   talk?: { x: number; y: number };
   /** he wakes and what he saw asleep stays (the night has come) */
   stays?: true;
+  /** two or three lines said as it ends, one after another */
+  closing?: readonly string[];
 }
 export const WALK = {
   /** along the road (px/s); in the black, then the picture coming back, then standing while the lights settle into the road, before he goes (s) */
@@ -33,6 +35,9 @@ export const WALK = {
   sink: 230,
   /** a curl's bulge past the storeys' ends (px) */
   curl: 30,
+  /** THE END of a level that ends here: he stands a moment; the road rises light by light from its foot, over `rise`, each up for `up`; the lines, one
+   *  each `line`, from `first`; the last of it is held for `rest` (s) */
+  close: { first: 0.9, line: 2.4, wait: 1.6, rise: 4.6, up: 2.6, rest: 1.2 },
 } as const;
 
 interface Pt { x: number; y: number }

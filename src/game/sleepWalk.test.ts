@@ -4,7 +4,11 @@ import './headlessDom.ts';
 import { DT, type RealPlay } from './realPlay.ts';
 import { chairToy } from './direct/chairsToy.ts';
 import { TREE as T, WALK_TOY, walkToyLayout } from './direct/walkHarness.ts';
-import type { Setting } from './direct/lay.ts';
+import { layDirect, type Setting } from './direct/lay.ts';
+import { DIRECT_LEVELS } from './direct/registry.ts';
+import { SLEEP_TOY, sleepToyLayout } from './direct/sleepHarness.ts';
+import { threadFixtureLevel } from './threadFixtureStage.ts';
+import { generateAllLevels } from './worldsData.ts';
 import type { SleepPiece } from './pieces/sleepPiece.ts';
 import { layRoad, newWalk, onRoad, stepWalk, WALK, walkFaults, type WalkRow } from './sleepWalk.ts';
 import { HUD_BAND } from './cameraFollow.ts';
@@ -108,4 +112,49 @@ test('the whole road fits an upright picture and a sideways one', () => {
   // (and he is still a good size in it: never wider than half as much again as the usual view)
   const up = frameWide(440, 952, HUD_BAND.port, FOOT, box), side = frameWide(1168, 540, HUD_BAND.land, FOOT, box);
   assert.ok(Math.max(up, side) < Math.min(1.5, GIANT_FRAME.max), `upright ${up.toFixed(2)}, sideways ${side.toFixed(2)}`);
+});
+
+/** the toy on the real engine with the game's own callbacks heard, played to its card: by itself, or (planted `door`) the same row with a door at its top */
+function played(door: boolean) {
+  const lay = (s: Setting) => { const L = walkToyLayout(s); if (door) { delete L.endsSelf; const w = L.beats[0].nightBlooms![0].walk!; delete w.stays; delete w.closing; } return L; };
+  const sim = chairToy(WALK_TOY, lay, 'normal'), piece = (sim.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((q) => q.kind === 'sleep') as unknown as SleepPiece, road = piece.rows[0].road!;
+  const e = sim.e as unknown as { callbacks: Record<string, unknown>; input: Hands; isGameOver: boolean; exitTotemReached: boolean };
+  const heard: string[] = [], got: { win?: [number, number, number]; stats?: Record<string, unknown> } = {}, said: string[] = [];
+  Object.assign(e.callbacks, { onVictory: (...a: [number, number, number]) => { heard.push('victory'); got.win = a; }, onStageStats: (s: Record<string, unknown>) => { heard.push('stats'); got.stats = s; }, onDefeat: () => heard.push('defeat') });
+  (sim.e as unknown as { pieceHost: { say(s: string): void } }).pieceHost.say = (s) => { said.push(s); };
+  Object.assign(sim.p, { x: T.bloom - 50, y: 1000, vx: 0, vy: 0 });
+  const t = { sim, piece, road, tap: () => { e.input.touchesBegun++; } } as unknown as Toy;
+  const hop = hopper(t);
+  let top = -1;
+  for (let i = 0; i < 30 * 60 && !e.isGameOver; i++) { hop(); if (top < 0 && piece.walkLog.some((q) => q.what === 'end')) top = sim.t; sim.frame(door && top >= 0 && sim.t - top > 0.6 ? { left: true } : {}); }
+  return { e, heard, got, said, top, end: sim.t, sim, piece };
+}
+test('the end without a door counts for all a door counts: the same report, the same stars, the record\'s time without the closing', () => {
+  const own = played(false), door = played(true);
+  for (const q of [own, door]) { assert.ok(q.e.isGameOver && q.e.exitTotemReached); assert.deepEqual(q.heard, ['stats', 'victory'], 'the app hears the same two calls, once, in the same order'); }
+  assert.deepEqual(Object.keys(own.got.stats!).sort(), Object.keys(door.got.stats!).sort());
+  for (const k of ['win', 'stars', 'livesLost', 'heartsLost', 'floraTotal', 'floraCollected'] as const) assert.deepEqual(own.got.stats![k], door.got.stats![k], k);
+  assert.equal(own.got.win![0], door.got.win![0]);
+  assert.ok(Math.abs(own.got.win![1] - own.top) < 1.5, `his time is when he woke (${own.top.toFixed(1)} s), not when the last light was up: ${own.got.win![1]}`);
+  assert.ok(own.end - own.top > 8 && own.end - own.top < 14, `the card comes ${(own.end - own.top).toFixed(1)} s after`);
+  assert.deepEqual(own.said, ['Have you been standing here long?', 'I walked.']);
+});
+
+test('a tap of the thumb that hopped him does not cut the end short; a later one does', () => {
+  const t = toy(); t.walking(); t.until(() => t.piece.night, 40, hopper(t)); const e = t.sim.e as unknown as { isGameOver: boolean };
+  t.go(1); t.sim.frame({ press: true, jump: true }); t.go(2); assert.ok(!e.isGameOver);
+  t.go(2); t.sim.frame({ press: true, jump: true }); t.go(0.5); assert.ok(e.isGameOver);
+});
+
+test('no level but one that says so can end by itself, and one that says so must have the road that ends it', () => {
+  const lay = (f: (L: ReturnType<typeof walkToyLayout>) => void) => { const L = walkToyLayout('normal'); f(L); return layDirect(threadFixtureLevel(WALK_TOY), L, 'normal'); };
+  assert.throws(() => lay((L) => { delete L.beats[0].nightBlooms![0].walk!.stays; }), /ends by itself, and no road in it does/);
+  assert.throws(() => lay((L) => { delete L.endsSelf; }), /a closing, in a level with a door/);
+  assert.equal(lay(() => {}).endsSelf, true);
+  // (a level with a door whose piece says it is over: the engine does not listen)
+  const sim = chairToy(SLEEP_TOY, sleepToyLayout, 'normal'), e = sim.e as unknown as { pieces: Array<{ kind: string; ends?: () => boolean }>; exitTotemReached: boolean };
+  e.pieces.find((q) => q.kind === 'sleep')!.ends = () => true;
+  for (let i = 0; i < 30; i++) sim.frame({});
+  assert.equal(e.exitTotemReached, false);
+  for (const l of generateAllLevels()) assert.ok(!DIRECT_LEVELS[l.id] || DIRECT_LEVELS[l.id].layouts.every((q) => !q.normal.endsSelf && !q.easy.endsSelf), `${l.id} has its door`);
 });

@@ -10,7 +10,7 @@ import type { Platform } from '../types.ts';
 import { sound } from '../audio.ts';
 import { newWalk, onRoad, stepWalk, WALK, type WalkEvent, type WalkRun } from '../sleepWalk.ts';
 import { lullabyDegrees } from '../../audio/motifs.ts';
-import { drawLid, drawRoad, drawRound } from './roadLook.ts';
+import { drawLid, drawRoad, drawRound, drawStars } from './roadLook.ts';
 import { answerOrder, BOUGH, bowAt, breathAt, callsHim, fellPast, holds, inGap, ladderAt, newSleep, SLEEP, sleepTime, stepSleep, type BloomLaid, type Glass, type SleepEvent, type SleepRun } from '../sleepBloom.ts';
 
 const NONE: Glass & { spots: ReadonlyArray<{ x: number; y: number }> } = { fingers: 0, begun: 0, held: false, moves: 0, breaks: 0, away: false, spots: [] };
@@ -55,6 +55,9 @@ export class SleepPiece implements StagePiece {
   /** his eyes open: the picture changes back in a blink (s left); and the night that stays */
   private blink = 0;
   night = false;
+  /** the row whose road ended the level, and since when it closes (s; its lines said so far) */
+  over = -1;
+  private closing: { t: number; said: number; done: boolean } | null = null;
   /** he was set down by a miss on this row's road: its bloom stands lit till he is by it again (since, s) */
   private missed: Array<number | null>;
   private since = 0;
@@ -78,6 +81,7 @@ export class SleepPiece implements StagePiece {
 
   step(dt: number, host: PieceHost) {
     const p = host.player, glass = host.glass?.() ?? NONE, seconds = sleepTime(host.easy);
+    if (this.closing) this.close(dt, host);
     let mine = false;
     this.blink = Math.max(0, this.blink - dt);
     this.rows.forEach((l, i) => {
@@ -106,6 +110,14 @@ export class SleepPiece implements StagePiece {
     if (past < 0 && p.grounded) this.under = null;
   }
 
+  /** the end: the lines, the road going up to be stars, and the view opening after it */
+  private close(dt: number, host: PieceHost) {
+    const c = this.closing!, l = this.rows[this.over], says = l.walk!.closing ?? [], C = WALK.close, p = host.player;
+    c.t += dt;
+    if (c.said < says.length && c.t >= C.first + c.said * C.line) host.say?.(says[c.said++]);
+    if (c.t >= C.wait + C.rise + C.up + C.rest && c.t >= C.first + says.length * C.line) c.done = true;
+    host.frame({ x0: p.x - 60, x1: Math.max(...l.road!.pts.map((q) => q.x)) + 20, y0: p.y - 420, y1: p.y + 60 });
+  }
   /** one step of his walk asleep */
   private walk(i: number, dt: number, tap: boolean, host: PieceHost) {
     const w = this.walks[i]!, l = this.rows[i], r = this.runs[i], waits = host.easy ? Infinity : l.walk!.waits ?? 0;
@@ -118,7 +130,7 @@ export class SleepPiece implements StagePiece {
         this.walks[i] = null;
         this.runs[i] = { ...newSleep(host.glass?.()), falls: 0, said: r.said, bowed: r.bowed, armed: false, slept: r.slept + (what === 'end' ? 1 : 0) };
         if (what === 'down') this.missed[i] = host.t;
-        if (what === 'end' && l.walk!.stays) this.night = true; else this.blink = BLINK;
+        if (what === 'end' && l.walk!.stays) { this.night = true; this.over = i; } else this.blink = BLINK;
         const q = onRoad(l.road!, w.s), p = host.player;
         Object.assign(p, { x: q.x, y: what === 'down' ? l.road!.soft : q.y, vx: 0, vy: 0, grounded: true });
       }
@@ -141,6 +153,19 @@ export class SleepPiece implements StagePiece {
     p.drawDx = 0;
     p.grounded = !hop;
     return true;
+  }
+  ends(): boolean {
+    return this.over >= 0;
+  }
+  exit(): void {
+    if (this.over >= 0) this.closing ??= { t: 0, said: 0, done: false };
+  }
+  skip(): void {
+    // (the thumb that has just hopped him over the last hole does not end it)
+    if (this.closing && this.closing.t > WALK.close.wait + 2) this.closing.done = true;
+  }
+  exitHolds(): boolean {
+    return !!this.closing && !this.closing.done;
   }
   dreams(): boolean {
     return this.night || this.blink > BLINK / 2 || this.runs.some((r) => r.phase === 'walk');
@@ -226,16 +251,17 @@ export class SleepPiece implements StagePiece {
     const x0 = host.view.x - 200, x1 = host.view.x + host.view.w + 400;
     this.rows.forEach((l, i) => {
       const r = this.runs[i];
-      if (l.light) {
+      if (l.light && this.over !== i) {
         // (out of view past the side while he is by its bloom: it stands at the view's edge, or nobody upright knows there is a far side)
         const edge = host.view.x + host.view.w - 16, past = r.ready && l.light.x > edge && l.light.x - host.player.x < 1400;
         if (past || (l.light.x > x0 && l.light.x < x1)) this.lamp(ctx, past ? edge : l.light.x, l.light.y, past ? l.light.y : l.floor);
       }
       const w = this.walks[i];
       if (l.walk) drawRound(ctx, l.walk, this.dreams(), host.t);
+      if (this.over === i) drawStars(ctx, l.road!, this.closing?.t ?? 0, host.t);
       if (w) drawRoad(ctx, l.road!, w, host.t, w.phase === 'look' ? Math.max(0, Math.min(1, (w.t - WALK.clear * 0.6) / (WALK.look - WALK.clear))) : 1, host.view);
       if (l.walker && l.walker.x1 > x0 && l.walker.x0 < x1) this.walker(ctx, l.walker, l.floor, host.t);
-      if (r.phase === 'awake') l.wakes.forEach((w, k) => { if (w.x > x0 && w.x < x1) this.flies(ctx, w.x, w.y, k, host); });
+      if (r.phase === 'awake' && this.over !== i) l.wakes.forEach((w, k) => { if (w.x > x0 && w.x < x1) this.flies(ctx, w.x, w.y, k, host); });
       if (r.phase === 'done' && r.t >= SLEEP.spread) for (const w of l.wakes) if (w.x > x0 && w.x < x1) this.bough(ctx, w.x, w.y, w.w ?? BOUGH.w);
       if (this.guides?.row === i) this.guides.at.forEach((q, j) => this.fly(ctx, q.x, q.y, 1.35, (0.8 + 0.2 * Math.sin(host.t * 2.3 + j * 2.1)) * (1 - this.guides!.fade)));
       if (l.x > x0 && l.x < x1) this.bloom(ctx, l, r, this.lean[i], host.t, l.line ? bowAt(r) : null, this.beacon(i, host.t));

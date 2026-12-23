@@ -15,7 +15,7 @@ const EVERY = 240;
 class GrayPiece implements StagePiece {
   readonly kind = 'gray';
   readonly layers: readonly PieceLayer[] = ['world'];
-  constructor(private readonly out: { x: number; y: number }, private readonly look: typeof DAY) {}
+  constructor(private readonly out: { x: number; y: number } | null, private readonly look: typeof DAY) {}
   step() {}
   draw(ctx: CanvasRenderingContext2D, _layer: PieceLayer, host: PieceHost) {
     const GRAY = host.dream ? DREAM : this.look, v = host.view, w = v.w / v.zoom + 80, h = v.h / v.zoom + 80, x0 = v.x - 40, y0 = v.y - 40;
@@ -34,6 +34,7 @@ class GrayPiece implements StagePiece {
     }
     // the way out: a plain arch
     const e = this.out;
+    if (!e) return;
     ctx.fillStyle = GRAY.edge;
     ctx.fillRect(e.x - 46, e.y - 130, 92, 130);
     ctx.fillStyle = '#fffbe8';
@@ -44,6 +45,6 @@ class GrayPiece implements StagePiece {
 export const GRAY_PIECE: PieceKind = {
   id: 'gray',
   start(stage) {
-    return stage.gray ? new GrayPiece({ x: stage.exitTotemX, y: stage.exitTotemY }, stage.gray === 'night' ? NIGHT : DAY) : null;
+    return stage.gray ? new GrayPiece(stage.endsSelf ? null : { x: stage.exitTotemX, y: stage.exitTotemY }, stage.gray === 'night' ? NIGHT : DAY) : null;
   },
 };
