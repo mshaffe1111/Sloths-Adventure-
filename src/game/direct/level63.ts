@@ -56,19 +56,19 @@ export const CRUX = {
   // (the lead, 12-23: harder by decisions, not speed. A turtle or a calf that dives early: go at once; one that comes late: stay on the big one and look; then one long leap: run on.
   //  A late one lies only past a MANATEE: she is long and holds longest, so he sees from her back that nobody is up yet, and has the time to wait; the lead, 12-23)
   normal: { hold: 3.2, gap: 100, lines: [
-    { backs: ['manatee', { who: 'turtle', hold: 2.4 }, 'manatee', { who: 'calf', late: 1.2, hold: 2.6, gap: 124 }, { who: 'manatee', gap: 140 }], by: 440 },
+    { backs: ['manatee', { who: 'turtle', hold: 2.4 }, 'manatee', { who: 'calf', late: 1.2, hold: 2.6, gap: 124 }, { who: 'manatee', gap: 140 }], by: 310 },
     // (which one? The calf is going under already as he steps on the big one before her: quick over her, or over her in two jumps to the big one just past. Then the otter
     //  comes up between the last two: the one he waits on is a manatee, 3.2 s)
-    { backs: ['turtle', 'manatee', { who: 'calf', tired: 1.8, gap: 66 }, { who: 'manatee', gap: 66 }, { who: 'manatee', gap: 126 }], by: 440 },
+    { backs: ['turtle', 'manatee', { who: 'calf', tired: 1.8, gap: 66 }, { who: 'manatee', gap: 66 }, { who: 'manatee', gap: 126 }], by: 310 },
   ] },
   // (a stroll: longer on each, nearer together, and one small one fewer in each line)
   easy: { hold: 4.4, gap: 84, lines: [{ backs: ['manatee', 'turtle', 'manatee', 'manatee'], by: 440 }, { backs: ['manatee', 'calf', 'manatee', 'manatee'], by: 440 }] },
 } as const satisfies Record<Setting, Omit<HerdRow, 'x'>>;
 /** the third line, past the mud bank with the flag: nothing new in it, everything at once (the lead, 12-23): the late calf, the long leap, the tired calf, the otter, and the last of them breathes in */
 export const THIRD = {
-  normal: { hold: 3.2, gap: 100, lines: [{ by: 760, backs: [
+  normal: { hold: 3.2, gap: 100, lines: [{ by: 780, backs: [
     'manatee', { who: 'calf', late: 1.2, hold: 2.4, gap: 124 }, { who: 'manatee', gap: 140 }, { who: 'calf', tired: 1.7, gap: 66 }, { who: 'manatee', gap: 66 },
-    { who: 'turtle', hold: 2.4 }, 'manatee', { who: 'calf', late: 1.2, hold: 2.4, gap: 124 }, { who: 'manatee', gap: 140 }, { who: 'manatee', gap: 126 }] }] },
+    { who: 'calf', late: 1.2, hold: 2.4, gap: 124 }, { who: 'manatee', gap: 140 }, { who: 'manatee', gap: 126 }] }] },
   easy: { hold: 4.4, gap: 84, lines: [{ by: 420, backs: ['manatee', 'calf', 'manatee', 'turtle', 'manatee', 'calf', 'manatee', 'manatee'] }] },
 } as const satisfies Record<Setting, Omit<HerdRow, 'x'>>;
 const TAU = Math.PI * 2;
@@ -245,7 +245,7 @@ function lay63(s: Setting): { layout: DirectLayout; marks: Marks63 } {
   water('gray'); b.petals.push(petal(x + E(118) / 2, HIGH.ledge, 84)); x += E(118); shore();
   const runAt = x + 10;
   bank(180, 134, { p: [90] });
-  const lipBank = bank(280, 68, { flag: 80, heart: 160 });
+  const lipBank = bank(280, 68, { flag: 230, heart: 90 });
 
   // 8 THE STAMPEDE. It sets off when he steps on the first of them
   beat('8 the stampede');
@@ -256,7 +256,7 @@ function lay63(s: Setting): { layout: DirectLayout; marks: Marks63 } {
   const crux = herd(CRUX[s]);
   shore();
   // (a breath to take, a flag, and here come the rest of them)
-  const lines12 = x, mud = bank(230, 66, { flag: 90 });
+  const lines12 = x, mud = bank(150, 66, { flag: 75 });
   water('gray');
   const third = herd({ ...THIRD[s], breath: HIGH.breath, goodbye: ['manatee', 'turtle', 'manatee', 'turtle', 'manatee', 'calf'] });
   shore();
@@ -271,7 +271,7 @@ function lay63(s: Setting): { layout: DirectLayout; marks: Marks63 } {
   beat('9 five yawns');
   // (the way to the door turns him back once, over the water, in sight of them: up the step by the wall, back to the hung board (out of any jump from the bank: DOUBLE), and up. Whoever ran straight on was
   //  at the door before the calf had yawned, 12-23)
-  const over = bank(400, HIGH.bank, { flag: 90 }), step = bank(90, 330), back = bough(over.x0 + 60, over.x0 + 360, 464);
+  const over = bank(400, HIGH.bank, { flag: 40 }), step = bank(90, 330), back = bough(over.x0 + 60, over.x0 + 360, 464);
   b.petals.push(petal((back.x1 + step.x0) / 2, back.up, 60), petal((back.x1 + step.x1) / 2 + 20, HIGH.ridge, 50));
   say(over.x0, LINES_63.calf, { on: HERD_YAWNED, passX: step.x1 + 120 }); // (gone by the ridge: never over the door)
   // (a ridge, down behind it, and the door on the last root of all, over clear water: never on a wall of earth; the lead, 12-23)
