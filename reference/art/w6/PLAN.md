@@ -104,9 +104,9 @@ Edits start from a picture picked in the same run, or from one we own, so an ani
 | sentrysleep | edit | 96 tall with the spear | 7-5 | no | 2 |
 | dustheavy | edit | 96 tall | 7-5 | no | 2 |
 | dustlight | edit | 96 tall | 7-5 | no | 2 |
-| ledges | new | three, 84 wide, 29 to 40 high | 7-2 | yes | 4 |
+| ledges | new | three, each 84x34 | 7-2 | yes | 4 |
 | noseface | new | 370x270 and 265 wide; its nose 140 wide, 70 up | 7-2 | yes: on the upper side of the tip of its nose, nostrils under his feet | 4 |
-| ledgesawake | edit | three, 84 wide | 7-2 | yes | 2 |
+| ledgesawake | edit | three, each 84x34 | 7-2 | yes | 2 |
 | noseopen | edit | 370x270 | 7-2 | yes | 2 |
 | nosebreath | edit | 370x270 | 7-2 | yes | 2 |
 | nosesneeze | edit | 370x270 | 7-2 | no: he is in the air by then | 2 |
@@ -187,6 +187,8 @@ paint are in run 2: drawn by code they look right already. In: the haulers of 6-
 To keep run 1 inside two and a half hours, twelve pictures have one try less.
 **7-2's great faces, 4:11 PM (DIRECT-52, ruled by the lead):** a family of their own, not the Golem: broad, brown-green, moss for eyebrows, a cold in the nose. Four states: asleep, awake,
 the breath, the sneeze. The green water from the nose and the puff are the engine's, not painted.
+**Where they go:** `src/assets/w7/faces/` by name (ENG-W6LEAF b921f72f0, `reference/qa-reports/ENG-W6LEAF/SOCKETS.md`). The small face, 265 wide with the SAME nose of 140, I make from the great one
+when I cut it: the cheeks drawn in, the nose left alone. No paint for it.
 
 **World 7, not in the list yet:** the Golem in pieces (7-9) and as the boss, from the sleeping face, after Matt's yes to it. 7-6's sleepers in their niches and the pillar: no sizes yet.
 
