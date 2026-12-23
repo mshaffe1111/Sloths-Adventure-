@@ -71,7 +71,7 @@ import { TROLLEY_TOY, trolleyToyLayout } from './direct/trolleyHarness.ts';
 import { FALL_TOY, fallToyLayout } from './direct/fallHarness.ts'; // ENG-W5T
 import { FACE_TOY, faceToyLayout } from './direct/faceHarness.ts'; // ENG-W7FACE
 import { HALL3_TOY, hall3ToyLayout, HALL6_TOY, hall6ToyLayout, HALL7_TOY, hall7ToyLayout, HALL8_TOY, hall8ToyLayout, HALL1_TOY, hall1ToyLayout, HALL2_TOY, hall2ToyLayout, HALL4_TOY, hall4ToyLayout, HALLS_TOY, hallsToyLayout, BROW_TOY, browToyLayout } from './direct/hallHarness.ts';
-import { CLIMB_FOURTEEN, CLIMB_THREE, CLIMB_TOY, fourteenLayout, climbToyLayout } from './direct/climbStonesHarness.ts'; // (ENG-W6LEAF)
+import { CLIMB_FORK, forkLayout, CLIMB_FOURTEEN, CLIMB_THREE, CLIMB_TOY, fourteenLayout, climbToyLayout } from './direct/climbStonesHarness.ts'; // (ENG-W6LEAF)
 import { THIRD_TOY, thirdToyLayout } from './direct/thirdHarness.ts'; // (DIRECT-52)
 import { BIRD_TOY, GREAT_BIRD_TOY, birdToyLayout, greatBirdLayout } from './direct/stoneBirdHarness.ts'; // (ENG-W6LEAF)
 import { SNEEZE_TOY, sneezeToyLayout } from './direct/sneezeHarness.ts'; // (ENG-W6LEAF)
@@ -541,6 +541,7 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   'climb-stones': { id: CLIMB_TOY, layout: (s) => climbToyLayout(s), from: '7-2', cfg: { asides: false } }, // (ENG-W6LEAF)
   'stone-birds': { id: BIRD_TOY, layout: birdToyLayout, from: '7-2', cfg: { asides: false } }, // (ENG-W6LEAF)
   'great-bird': { id: GREAT_BIRD_TOY, layout: greatBirdLayout, from: '7-2', cfg: { asides: false } }, // (ENG-W6LEAF)
+  'climb-fork': { id: CLIMB_FORK, layout: forkLayout, from: '7-2', cfg: { asides: false } }, // (ENG-W6LEAF)
   'climb-fourteen': { id: CLIMB_FOURTEEN, layout: fourteenLayout, from: '7-2', cfg: { asides: false } }, // (ENG-W6LEAF)
   'climb-third': { id: THIRD_TOY, layout: (s) => thirdToyLayout(s), from: '7-2', cfg: { asides: false } }, // (DIRECT-52)
   'climb-three': { id: CLIMB_THREE, layout: (s) => climbToyLayout(s, 'three'), from: '7-2', cfg: { asides: false } }, // (ENG-W6LEAF)
