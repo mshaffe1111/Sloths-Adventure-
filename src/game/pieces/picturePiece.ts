@@ -15,7 +15,7 @@ export const WALL = {
   /** standing within this far of its middle (px), this still (px/s), this long (s) puts his paw on it; he must have been this far off since */
   near: 90, still: 12, paw: 0.5, away: 150,
   /** the picture on the wall: its longer side (px), and its middle over the floor */
-  long: 250, up: 165,
+  long: 216, up: 128,
   /** the real stone: its size (px), its wobble (s) and its fall (px/s²) */
   stone: 120, wobble: 1.2, g: 1800,
 } as const;
