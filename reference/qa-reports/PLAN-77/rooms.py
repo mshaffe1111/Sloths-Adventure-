@@ -1,7 +1,7 @@
 """7-7 "Heavy Sleeper": the push rooms as data, and a solver (SCOUT-W7, 12-23). Sums, not the game: what a push, a hop and a gap are was measured on the engine (push.mts).
   python3 rooms.py          every room: fewest rows, how many ways, the clock, how often it laughs
   python3 rooms.py plant    planted faults must go red
-One column is 70 px, one step of height 70. `h`: the ground, column by column. `L`: the little one, `S`: the other sleepers, (column). `go`: the column he must be rolled to.
+One column is 80 px, one step of height 80 (as big as the big stone). `h`: the ground, column by column. `L`: the little one, `S`: the other sleepers, (column). `go`: the column he must be rolled to.
 A stone is one column wide, one step high. CATCH: shoved, it thinks a breath and rolls till something stops it, or till he stands in its way. Without: he leans, and a row is one push without letting go. It can't go up. Off an edge it falls, rolls one column on
 if there is room (so that he can get behind it), and the row ends. In a hole one deep and one wide it lies flush: a floor, and nobody moves it again. It doesn't push another one. He pushes only from ground level with its foot, and catches only standing on ground level with it.
 He gets everywhere (a vine or a stair on every ledge). `lift`: (column asked at, column that rises, steps): a face stone, HAVE: it answers a breath later, stays up 2 s and goes down again; who stands on it goes with it."""
@@ -13,7 +13,7 @@ def tops(room, st):
     return H
 def reach(H, p): return set(range(len(H)))    # ONLY A STONE CAN BE IN A WRONG PLACE, NEVER HE: every ledge over two steps has a vine or a stair, so he gets everywhere
 CATCH = True                            # a shove, and it rolls till a wall, another stone or HE stops it. False: he leans, and lets go where he likes
-SPEED, RUN, BREATH, COL = 120, 285, 2.0, 70
+SPEED, RUN, BREATH, COL = 120, 285, 2.0, 80
 def moves(room, st, p, late=0.0):
     H = tops(room, st); R = reach(H, p); out = []; n = len(H)
     for i, (c, b, k) in enumerate(st):
@@ -106,7 +106,7 @@ LEVEL = [
  ('5 ON HIS BACK',     dict(h=[2,2,2,2,1,1,1,1], L=1, S=[6], go=3), 'the hollow is on the brink: nowhere to stand, but on the back of a big one'),
  ('6 A STAIR OF THEM', dict(h=[2,2,2,2,2,2,1,0], L=1, S=[3,5], go=5), 'each one he catches is where he stands to catch the next'),
 ]
-def race(run=13, big=7, hole=9, react=.2, easy=False):   # room 7, two at once: the little one is on his way to an open hole; the big one, asleep before it, must be in it first; then he is caught
+def race(run=10, big=7, hole=8, react=.2, easy=False):   # room 7, two at once: the little one is on his way to an open hole; the big one, asleep before it, must be in it first; then he is caught
     sp, br = (90, 2.5) if easy else (110, 2.0); there = br + (hole - 1) * COL / sp
     t = react + .35 + ((big - 1) * COL - 60) / RUN + .25; full = t + br + (hole - big) * COL / sp
     front = br + run * COL / sp - (full + react + ((run + 1) - (big - 1)) * COL / RUN + .35)

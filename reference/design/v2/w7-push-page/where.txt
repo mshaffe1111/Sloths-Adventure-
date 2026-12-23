@@ -1,0 +1,15 @@
+7-9, the push and the hard hall, in gray (SCOUT-W7, 12-23). Halls 3, 6 and 8 of DIRECT-54's plan (t-direct-54, f4683a869, reference/qa-reports/DIRECT-79/PLAN.md).
+index.html is the page (python3 build.py makes it from page.html and game.js). check.cjs plays it without a picture, check.txt is what it said. Not published.
+
+THE UP, WITHOUT A WORD. Air under a piece: its four fingers come up over the edge, one for each who gets on. Floor under it: they grow DOWN as legs, one for each. With the
+ fourth, all four touch the floor and it stands up. There it lies down and pulls them in (DIRECT-54's wish: left standing they hid the hole on the floor between. Seen both ways: right).
+AGAIN: a ride that has ended goes on only when somebody has stepped off, or Pokey hops.
+NO HAND: closes on air twice, the three look down and at him, everybody back up, hats.
+SIDEWAYS: the view draws back once whenever everybody stands still after a ride, 1.9 s, the whole hall in it, then goes in again. He can walk meanwhile.
+
+CHECKED, by scripts. The rule against both.py: 27 different rides, none differs. The right order gets home: hall 3 in 6 to 7 s, hall 6 in 19 to 23, hall 8 in 22 to 26.
+ No hand: 4.7 s from his hop till they are back up (the brief: under 6). The wrong way up and down again: 6.0 s for both rides.
+ Hands that try anything, 60 in each hall: all home (middle one 29, 132, 193 s). No sentry ever over nothing. They fall 12 to 14 times each in halls 6 and 8, Pokey only.
+ Played through by touch, scripted, at 390x844, 844x390 and 320x640, one wrong ride among them: 59 s for all three halls.
+ Pokey: 43 px upright (35 at 320 wide), 40 sideways with the whole hall in view.
+NOT CHECKED: a person's thumb, a real phone, and the one question that matters: does anybody understand, without a word, why B goes UP?

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Everybody on</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#1b1f29;color:#f1eee4;font:18px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1{line-height:1.1;margin:0;font-weight:700;text-wrap:balance;font-size:clamp(32px,7vw,50px)}
+p{margin:14px 0 0;max-width:58ch}
+canvas{display:block;width:100%;height:clamp(300px,74svh,680px);touch-action:none;-webkit-user-select:none;user-select:none;cursor:pointer;outline-offset:-4px}canvas:focus:not(:focus-visible){outline:none}
+.how{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding:12px max(16px,4vw);background:#12151d;font-size:16px}
+.how .go{flex:1 0 100%;margin:0;max-width:none;font-size:20px;color:#ffd98a;font-weight:700}
+button:first-of-type{margin-left:auto}button{font:700 16px/1 system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:12px;border:2px solid #ffd98a;background:none;color:#ffd98a}
+.in{max-width:980px;margin:0 auto;padding:clamp(26px,5vw,52px) max(16px,4vw)}
+@media (orientation:landscape) and (max-height:500px){canvas{height:100svh}}
+</style></head><body>
+<canvas id="c" tabindex="0" role="img" aria-label="A small playable picture. A hall with several floors. Big stone pieces lie between them, and three stone sentries follow Pokey. When all four stand on a piece it moves, down or up a floor."></canvas>
+<div class="how"><p class="go">Get everybody to the lit door. There are three halls.</p><span><b>Drag</b> to walk</span><span><b>Flick up</b> to hop</span><button id="b" type="button">Start again</button><button id="n" type="button">Next hall</button></div>
+<div class="in"><h1>Everybody on</h1>
+<p>Pieces of the Golem lie about in his hall. One moves when all four of you stand on it. If it has stopped, one hop means &ldquo;again!&rdquo;</p>
+<p>This is a sketch in gray shapes, not the game&rsquo;s art. Nothing is built. On the keys, the arrows walk and hop.</p></div>
+<script>{
+@game
+const b=document.getElementById('b');b.onclick=()=>{reset();c.focus({preventScroll:true})};document.getElementById('n').onclick=()=>{reset((hall+1)%HALLS.length);c.focus({preventScroll:true})};
+}</script></body></html>
