@@ -7,7 +7,8 @@
  *   edge   only a stub of it, under SEE px: open it and look (4-9: a ledge gone round the tower shows its end past the tower's side)
  *   led    it is not, but something that leads to it is: a petal on his way there, a warm draught, a bouncing thing
  *   hud    it is there, but only under the HUD's band (hearts, plank, leaf): open it and look
- *   BLIND  none of these: he must jump at nothing. RED
+ *   BLIND  none of these: he must jump at nothing. RED, where a third or more of the plays that got home went that way (a leap only one hand in nine takes is no
+ *          part of the road: said, not red)
  * On a turning tower (4-9) what has gone round its side is not seen: a thing counts by its width as it is drawn round.
  * Geometry only: whether it is DRAWN plainly is floorsee's. NOT looked at: ways no bot took (counted by how many plays there were), what opens and shuts.
  *   npx tsx tools/inspect/waysee.ts 5-7,4-9 [--setting normal,easy] [--seeds 1,2,3] [--who child,middle,expert] [--out file.json]
@@ -100,7 +101,8 @@ function viewAt(sim: RealPlay, x: number, y: number, to: number, shape: Look['sh
   Object.assign(e, { camLand: null, camLandX: 0, camLandY: 0, camStill: 0, camLandRest: false });
   const c = e.camera;
   c.x = Math.max(0, x - c.viewportWidth * 0.4); c.y = Math.max(0, y - c.viewportHeight * 0.6);
-  for (let k = 0, still = 0; k < 900 && still < 40; k++) { const [cx, cy] = [c.x, c.y]; Object.assign(p, { x, y }); e.updateCamera(1 / 30); still = Math.abs(c.x - cx) + Math.abs(c.y - cy) < 0.01 ? still + 1 : 0; }
+  // (and four seconds more: standing still, the view leans on to show what is ahead, cameraFollow.ts REST_LAND)
+  for (let k = 0, still = 0; k < 1200 && still < 120; k++) { const [cx, cy] = [c.x, c.y]; Object.assign(p, { x, y }); e.updateCamera(1 / 30); still = Math.abs(c.x - cx) + Math.abs(c.y - cy) < 0.01 ? still + 1 : 0; }
   const s = e.spire, band = (h > w ? HUD_BAND.port : HUD_BAND.land) / e.zoom, mid = c.x + c.viewportWidth / 2;
   const flat = (a: number, n: number) => Math.max(0, Math.min(a + n, c.x + c.viewportWidth) - Math.max(a, c.x));
   // (round the tower: how wide it is drawn there. A ledge stands out of the rock, so its end shows past the tower's side a little way round the back)
@@ -133,11 +135,11 @@ export function lookAt(sim: RealPlay, s: Step, petals: readonly Collectible[], s
     edge = n >= STUB && q.y > v.hud && q.y < v.y1;
   } else {
     const q = s.b.kind === 'vine' ? e.vines[s.b.id] : undefined, n = s.b.kind === 'net' ? e.nets?.find((f) => f.id === s.b.id) : undefined;
-    const [x0, x1, y0, y1] = q ? [q.x - 15, q.x + 15, q.topY, q.bottomY] : n ? [n.x0, n.x1, n.top, n.bottom] : [s.to.x - 15, s.to.x + 15, s.to.y - 60, s.to.y];
+    const [x0, x1, y0, y1] = q ? [Math.min(q.x, s.to.x) - 15, Math.max(q.x, s.to.x) + 15, q.topY, q.bottomY] /* (a liana swings: from where it is tied to where he catches it) */ : n ? [n.x0, n.x1, n.top, n.bottom] : [s.to.x - 15, s.to.x + 15, s.to.y - 60, s.to.y];
     if (v.wide(x0, x1 - x0) >= 15 && tall(y0, y1) >= SEE) return { shape, verdict: 'ok' };
     hud = v.wide(x0, x1 - x0) >= 15 && tall(y0, y1, v.y0) >= SEE;
   }
-  for (const o of others) { const l = lookAt(sim, { ...o, from: s.from, way: [] }, [], shape); if (l.verdict === 'ok') return { shape, verdict: 'other', by: `${o.b.kind} ${o.b.id} at ${Math.round(o.to.x)}, ${Math.round(o.to.y)}` }; }
+  for (const o of others) { const l = lookAt(sim, { ...o, from: s.from, way: [] }, [], shape); if (l.verdict === 'ok' || l.verdict === 'edge') return { shape, verdict: 'other', by: `${o.b.kind} ${o.b.id} at ${Math.round(o.to.x)}, ${Math.round(o.to.y)}` }; }
   if (edge) return { shape, verdict: 'edge' };
   const near = (x: number, y: number) => s.way.some((w) => Math.hypot(w.x - x, w.y - 30 - y) < NEAR);
   const petal = petals.find((c) => near(c.x, c.y) && at(c.x, c.y));
@@ -179,8 +181,9 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const t0 = Date.now(), who = names.flatMap((n) => BOTS[n as Tier][setting] ?? []);
     const r = waysee(id, setting, seeds, who);
     for (const s of r.steps) for (const l of s.looks) if (l.verdict !== 'ok' && l.verdict !== 'other') {
-      if (l.verdict === 'BLIND') red++;
-      console.log(l.verdict === 'BLIND' ? 'RED BLIND' : l.verdict, id, setting, l.shape, `${s.a.kind} ${s.a.id} at ${Math.round(s.from.x)}, ${Math.round(s.from.y)} to ${s.b.kind} ${s.b.id} at ${Math.round(s.to.x)}, ${Math.round(s.to.y)}`, l.by ? `by ${l.by}` : '', `(${s.plays} of ${r.home} plays)`);
+      const bad = l.verdict === 'BLIND' && s.plays * 3 >= r.home;
+      if (bad) red++;
+      console.log(bad ? 'RED BLIND' : l.verdict === 'BLIND' ? 'a rare leap, blind' : l.verdict, id, setting, l.shape, `${s.a.kind} ${s.a.id} at ${Math.round(s.from.x)}, ${Math.round(s.from.y)} to ${s.b.kind} ${s.b.id} at ${Math.round(s.to.x)}, ${Math.round(s.to.y)}`, l.by ? `by ${l.by}` : '', `(${s.plays} of ${r.home} plays)`);
     }
     console.log(id, setting, `${r.home} of ${r.plays} plays got home, ${r.steps.length} steps, ${Math.round((Date.now() - t0) / 1000)} s`);
     out.push({ id, setting, ...r });
