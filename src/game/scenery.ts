@@ -2723,7 +2723,7 @@ export function renderScenery(ctx: CanvasRenderingContext2D, world: number, camX
       if (part === 'far') drawStrip(ctx, im, 'far', 0.05, camX, vw, vh, farScale(q.sky, vh, ps, yo * 0.3), yo * 0.3 + (high?.far ?? 0), q.sky, farScale(q.sky, vh, ps, farMax));
       else if (part === 'mid') {
         stripUp = upOf(q === ltA ? lt!.pair.a : lt!.pair.b, q);
-        drawStrip(ctx, im, 'mid', 0.2, camX, vw, vh, ps, yo * 0.8 + (high?.mid ?? 0));
+        drawStrip(ctx, im, 'mid', 0.2, camX, vw, vh, ps, yo * 0.8);
         stripUp = null;
       } else {
         stripDeep = true;
@@ -2822,6 +2822,7 @@ export function renderScenery(ctx: CanvasRenderingContext2D, world: number, camX
         ctx.fillStyle = one === ltA ? gA : gB;
         ctx.fillRect(0, 0, vw, vh);
       }
+      if (high && high.k > 0) { const m = lightSeen(); if (m) drawHigh(ctx, high, camX, vw, vh, ps, devScale(ctx), { ...m, k: far }); }
       mistDrift(ctx, look, vw, vh, time);
       lanePool(ctx, look, world, vw, vh, true);
       return;
