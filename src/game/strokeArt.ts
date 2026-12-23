@@ -40,12 +40,15 @@ const SHEETS = {
   set: new URL('../assets/w6/ledges.webp', import.meta.url).href,
   d: new URL('../assets/w6to10/props-made/w6d.webp', import.meta.url).href,
 } as const;
-/** each stand-in by name: its sheet and frame, where its walkable top is (px down the frame), how much wider than its root it is drawn */
+/** each stand-in by name: its sheet and frame, where its walkable top is (px down the frame), how much wider than its root it is drawn; `fade`: the share of it
+ *  that runs out into the paper at its head and at its foot (nothing in ink ends in a straight cut) */
 export const INK_FRAMES = {
-  shelf: { sheet: 'set', x: 0, y: 0, w: 600, h: 200, top: 12.2, over: 1.12, what: 'a mossy root shelf, its own roots running on below' },
-  plank: { sheet: 'set', x: 0, y: 770, w: 600, h: 200, top: 51.3, over: 1.0, what: 'a wedged branch' },
-  arch: { sheet: 'd', x: 0, y: 0, w: 469, h: 305, top: 8, over: 1.06, what: 'a root arch' },
-  climb: { sheet: 'set', x: 54, y: 631, w: 62, h: 120, top: 0, over: 1, what: 'a climbing root, laid again and again' },
+  shelf: { sheet: 'set', x: 0, y: 0, w: 600, h: 200, top: 12.2, over: 1.12, fade: [0, 0.42], what: 'a mossy root shelf, its own roots running on below' },
+  plank: { sheet: 'set', x: 0, y: 770, w: 600, h: 200, top: 51.3, over: 1.0, fade: [0, 0.34], what: 'a wedged branch' },
+  arch: { sheet: 'd', x: 0, y: 0, w: 469, h: 305, top: 8, over: 1.06, fade: [0, 0.3], what: 'a root arch' },
+  climb: { sheet: 'set', x: 54, y: 631, w: 62, h: 120, top: 0, over: 1, fade: [0, 0], what: 'a climbing root, laid again and again' },
+  climbHead: { sheet: 'set', x: 54, y: 631, w: 62, h: 120, top: 0, over: 1, fade: [0.45, 0], what: 'its top end' },
+  climbFoot: { sheet: 'set', x: 54, y: 631, w: 62, h: 120, top: 0, over: 1, fade: [0, 0.6], what: 'its foot' },
 } as const;
 export type InkFrame = keyof typeof INK_FRAMES;
 /** a climbing root's width, and one laid length of it (px) */
@@ -101,6 +104,15 @@ function makePair(name: InkFrame, w: number): Pair | null {
   if (!paint || !ink || !a || !b) return null;
   a.imageSmoothingQuality = 'high';
   a.drawImage(imgs[f.sheet]!, f.x, f.y, f.w, f.h, 0, 0, paint.width, paint.height);
+  // (its head and its foot run out into the paper)
+  f.fade.forEach((u, i) => {
+    if (!u) return;
+    const h = paint.height * u, y = i ? paint.height - h : 0, g = a.createLinearGradient(0, i ? paint.height : 0, 0, i ? y : h);
+    g.addColorStop(0, 'rgba(0, 0, 0, 1)'); g.addColorStop(0.25, 'rgba(0, 0, 0, 0.8)'); g.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    a.globalCompositeOperation = 'destination-out';
+    a.fillStyle = g;
+    a.fillRect(0, y, paint.width, h);
+  });
   if (!inkOf(paint, b)) return null;
   const p = { ink, paint, w, h: f.h * k, top: f.top * k };
   pairs.set(key, p);
@@ -119,7 +131,10 @@ export function inkPieces(roots: readonly InkRoot[], climbs: readonly InkClimb[]
   const out: InkPiece[] = [];
   for (const c of climbs) {
     const n = Math.max(1, Math.round((c.bottom + 30 - c.top) / CLIMB.len)), h = (c.bottom + 30 - c.top) / n;
-    for (let i = 0; i < n; i++) out.push({ name: 'climb', x: c.x - CLIMB.w / 2, y: c.top + i * h, w: CLIMB.w, h: h + 0.6, pic: CLIMB.w, key: keyOf('climb', CLIMB.w), k: 0, on: false, mx0: c.x, mx1: c.x, my: c.top + (i + 0.5) * h });
+    for (let i = 0; i < n; i++) {
+      const name = i === 0 ? 'climbHead' : i === n - 1 ? 'climbFoot' : 'climb';
+      out.push({ name, x: c.x - CLIMB.w / 2, y: c.top + i * h, w: CLIMB.w, h: h + 0.6, pic: CLIMB.w, key: keyOf(name, CLIMB.w), k: 0, on: false, mx0: c.x, mx1: c.x, my: c.top + (i + 0.5) * h });
+    }
   }
   for (const r of roots) {
     const name = r.look ?? 'shelf', f = INK_FRAMES[name], w = r.x1 - r.x0, n = Math.max(1, Math.round(w / 330)), one = w / n, pic = Math.ceil((one * f.over) / 40) * 40;

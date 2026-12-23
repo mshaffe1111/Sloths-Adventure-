@@ -72,6 +72,8 @@ test('stopping never breaks it: a minute stood still keeps nothing and starts no
   for (let x = 0; x < 400; x += 9) l.add(x, 500);
   const n = l.n;
   for (let i = 0; i < 1800; i++) l.add(396 + (i % 3), 500);
+  // (and stood on the very place that was kept last)
+  for (let i = 0; i < 1800; i++) l.add(l.xy[l.n * 2 - 2], 500);
   assert.equal(l.n, n);
   l.add(430, 480);
   assert.equal([...l.start.subarray(0, l.n)].reduce((a, b) => a + b, 0), 1, 'one run');
