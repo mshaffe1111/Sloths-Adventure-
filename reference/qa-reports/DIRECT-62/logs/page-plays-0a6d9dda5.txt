@@ -1,0 +1,46 @@
+{"stage":"6-2","bot":"kid","setting":"normal","orient":"upright","wall":178,"end":"shrine","g":136.5,"x":19689,"exitX":19728,"lost":[],"hits":0,"rescues":0,"taps":6,"cardTaps":5,"pageErrors":0,"consoleErrors":0,"err":"","plats":[101,101],"endText":"STAGE CLEARED! Stage 6-2 · Flat Water Normal NEW MEDALS Not a scratch! Pokey got through without a single bump. TIME 2:16 SCORE 16,100 BEST New! PETALS 64/90 HI"}
+  SAID 2.1s x398: DotHold down on a pale root. Roll under!
+  SAID 3.4s x718: Dot+1Hold down on a pale root. Roll under!
+  SAID 5.2s x834: DotFlick up. Back on top.Tap here when you've read it. I'll wait!
+  SAID 6.6s x1002: Dot+1Flick up. Back on top.Tap here when you've read it. I'll wait!
+  SAID 10.3s x1596: DotKeep going. All the way around the end.Skip tips
+  SAID 12.2s x2241: Dot+1Keep going. All the way around the end.Skip tips
+  SAID 13.3s x2536: DotWas that ours? It didn't come down.
+  SAID 14.9s x2959: Dot+1Was that ours? It didn't come down.
+  SAID 15.4s x3097: DotFlick up to hop up or over.
+  SAID 16s x3263: Dot+1Flick up to hop up or over.
+  SAID 17.1s x3558: DotFlick up to hop up or over.
+  SAID 25s x5733: DotHe's just walking. Under us. In step with us.
+  SAID 27.7s x6460: DotHe's hungry. Knock it in.
+  SAID 28.3s x6616: Dot+1He's hungry. Knock it in.
+  SAID 29.3s x6902: DotHe's hungry. Knock it in.
+  SAID 48.6s x9515: PokeyThat was close to my good foot.
+  SAID 57.6s x10411: DotNot afraid of black water. Just what lives in it, with opinions.
+  SAID 59.3s x10588: Dot+1Not afraid of black water. Just what lives in it, with opinions.
+  SAID 61.4s x11178: DotNot afraid of black water. Just what lives in it, with opinions.
+  SAID 86s x13283: DotHe ate the last one. He wants another.
+  SAID 129.5s x18414: DotA flag! Fall, and you start again here.
+  SAID 130.6s x18541: DotHe said excuse me. Why is that worse?
+  SAID 131.3s x18657: Dot+1He said excuse me. Why is that worse?
+  SAID 132.8s x18908: DotHe said excuse me. Why is that worse?
+  SAID 133.4s x19054: Dot+1He said excuse me. Why is that worse?
+  SAID 133.4s x19054: FIND CARD closed
+  SAID 133.9s x19163: DotHe said excuse me. Why is that worse?
+{"stage":"6-2","bot":"kid","setting":"normal","orient":"sideways","wall":183,"end":"shrine","g":136.3,"x":19689,"exitX":19728,"lost":[],"hits":0,"rescues":0,"taps":6,"cardTaps":5,"pageErrors":0,"consoleErrors":0,"err":"","plats":[101,101],"endText":"STAGE CLEARED! Stage 6-2 · Flat Water Normal NEW MEDALS Not a scratch! TIME 2:16 SCORE 16,100 BEST New! PETALS 64/90 FOES 0 HITS 0 Meeca's trail: A Spear Tip A "}
+  SAID 2.2s x463: DotHold down on a pale root. Roll under!
+  SAID 3.2s x717: Dot+1Hold down on a pale root. Roll under!
+  SAID 4.9s x806: DotFlick up. Back on top.Tap here when you've read it. I'll wait!
+  SAID 6s x938: Dot+1Flick up. Back on top.Tap here when you've read it. I'll wait!
+  SAID 10.2s x1596: DotKeep going. All the way around the end.Skip tips
+  SAID 13.4s x2582: DotWas that ours? It didn't come down.
+  SAID 15s x3014: Dot+1Was that ours? It didn't come down.
+  SAID 15.5s x3153: DotFlick up to hop up or over.
+  SAID 20.9s x4645: Dot+1Flick up to hop up or over.
+  SAID 22.1s x4960: DotA flag! Fall, and you start again here.
+  SAID 24.9s x5742: DotHe's just walking. Under us. In step with us.
+  SAID 27.6s x6450: DotHe's hungry. Knock it in.
+  SAID 48.7s x9515: PokeyThat was close to my good foot.
+  SAID 57.4s x10440: DotNot afraid of black water. Just what lives in it, with opinions.
+  SAID 85.5s x13173: DotHe ate the last one. He wants another.
+  SAID 130.1s x18525: DotHe said excuse me. Why is that worse?
+  SAID 133.2s x19037: FIND CARD closed
