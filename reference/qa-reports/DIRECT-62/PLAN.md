@@ -19,7 +19,8 @@ Nothing is laid or played yet: every time and every try below is my arithmetic, 
 | 10 excuse me | to 18480 | The bank. The spear by his ear, the last fruit on it. A cough. Dot coughs back | 66, 100, 130 | 17010 | 14 s |
 
 - **Length:** the quickest run about 2:00, a grown-up about 2:45, both worked out. That is tight against "no run under 2:00": the first bots decide, and if one is under
-  I lengthen beats 3 and 8, never the waits. Longest gap between flags: 2540 px, from 4580 back to 2180, over the 2300 limit: one more flag at about 3900 when it is laid.
+  I lengthen beats 3 and 8, never the waits. Three gaps between flags are over the
+  2300 limit as drawn (2400, 2540 and 2430 px): when laid, one more flag at about 3900, beat 7's at 10200, beat 8's at 12480, beat 10's at 16860. Then the longest is 2280.
 - **Height line** (x:up): 0:66 560:134 1300:160 2080:66 2720:110 3082:70 3530:120 3870:70 4262:66 4842:20 5284:26 5616:70 5798:20 6130:66 6512:22 (over it 172) 7810:70
   8000:66 8240:100 8452:70 8570:192 9040:172 9720:24 9940:66 10030:90 10380:172 11430:22 (over it 172) 12430:66 12992:20 13288:26 13570:70 13700:172 14480:90 14880:172 15630:186
   15830:172 16490:22 16830:66 17280:100 17640:130.
@@ -42,7 +43,7 @@ The danger in it: root one could teach "he always misses". Root two's underside 
 The shared hand cannot read this level as it is: its own header leaves out ropes and creeping. I will count beats 4 to 9 with the level's bots and say so, unless you want the hand to learn the claw.
 
 ## Easy
-The same roots, heights and order. Gaps 70 (Normal 82 to 96). The piece's own Easy: rings half as long again, longer rests, never two in a row, the fruit 1.4 times as long, a spear costs only
+The same roots, heights and order. Gaps between low roots 70 (Normal 80 to 96). The piece's own Easy: rings half as long again, longer rests, never two in a row, the fruit 1.4 times as long, a spear costs only
 the way back. A second fruit in the crux, and mud under the first 120 px of each long underside. A heart by every flag. Nobody waits longer: a still is the same 1.0 s.
 
 ## The brave way
