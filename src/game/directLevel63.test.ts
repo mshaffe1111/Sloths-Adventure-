@@ -15,7 +15,7 @@ import { DOT_HINTS } from './finds.ts';
 import { DOT_LINES } from './dotLinesData.ts';
 import { stageLine } from './wayside.ts';
 import { layDirect, type Beat, type DirectLayout, type Setting } from './direct/lay.ts';
-import { CRUX, DOUBLE, HIGH, LEVEL_63, LINE_IDS_63, LINES_63, MARKS_63, SEA } from './direct/level63.ts';
+import { CRUX, DOUBLE, HIGH, LEAP, LEVEL_63, LINE_IDS_63, LINES_63, MARKS_63, SEA, THIRD } from './direct/level63.ts';
 import { HERD, HOP, WHO } from './neighbours.ts';
 import type { NeighboursPiece } from './pieces/neighboursPiece.ts';
 import { validateAsJudged } from './levelCheck.ts';
@@ -118,13 +118,23 @@ test('no double jump makes a ledge a heron lifts him to, nor the great breath\'s
     assert.ok(HIGH.ledge - WHO.heron.up >= DOUBLE && HIGH.bank - WHO.manatee.up >= DOUBLE);
     assert.equal(m.herons.length, 4);
     for (const h of m.herons) assert.equal(doubles(s, { row: rows.findIndex((q) => q.x === h.row.x) }, h.ledge), 0, `${s}: the heron at x ${h.row.x} is skipped`);
-    assert.equal(doubles(s, { herd: 1 }, m.crux.bank), 0, `${s}: the great breath is skipped`);
+    assert.equal(doubles(s, { herd: 2 }, m.crux.bank), 0, `${s}: the great breath is skipped`);
     // (the plant: the same flight does make a ledge 70 px lower, so a skip would be seen)
     assert.ok(doubles(s, { row: rows.findIndex((q) => q.x === m.herons[0].row.x) }, { x0: m.herons[0].ledge.x0, up: m.herons[0].ledge.up }, 70) > 0, `${s}: the flight cannot tell`);
   }
 });
 
-test('the stampede: five backs a line on Normal, an arch between, all within the piece; Easy is never harder', () => {
+test('the stampede: two lines and an arch, a mud bank with a flag, then a third line with all of it at once; Easy is never harder', () => {
+  const own = (l: (typeof CRUX.normal.lines)[number] | (typeof THIRD.normal.lines)[number], k: 'late' | 'tired') => l.backs.filter((q) => typeof q === 'object' && k in q).length;
+  assert.deepEqual([own(CRUX.normal.lines[0], 'late'), own(CRUX.normal.lines[1], 'tired')], [1, 1]);
+  assert.deepEqual([own(THIRD.normal.lines[0], 'late'), own(THIRD.normal.lines[0], 'tired')], [2, 1], 'the third asks for both at once');
+  assert.ok(THIRD.easy.hold >= THIRD.normal.hold && THIRD.easy.gap <= THIRD.normal.gap && THIRD.easy.lines[0].backs.length <= THIRD.normal.lines[0].backs.length);
+  for (const s of SETTINGS) {
+    const m = MARKS_63[s], rings = all(s, 'rings').filter((q) => q.at === 'herd');
+    assert.deepEqual(rings.map((q) => q.herd), [1, 2], `${s}: the otter once in each herd`);
+    assert.equal(m.third.mud.x0, m.crux.plan.x1);
+    assert.ok(all(s, 'flags').some((q) => q.x > m.third.mud.x0 && q.x < m.third.mud.x1), `${s}: a flag on the mud bank`);
+  }
   assert.ok(CRUX.easy.hold >= CRUX.normal.hold && CRUX.easy.gap <= CRUX.normal.gap);
   CRUX.easy.lines.forEach((l, i) => assert.ok(l.backs.length <= CRUX.normal.lines[i].backs.length && l.by <= CRUX.normal.lines[i].by));
   assert.ok(CRUX.normal.gap <= HERD.gapMost);
@@ -136,10 +146,19 @@ test('the stampede: five backs a line on Normal, an arch between, all within the
   assert.deepEqual(all('easy', 'flags').length, all('normal', 'flags').length);
 });
 
+test('the hard leap over gray: three of them, LEAP across and up, a flag close before the first and the second pair', () => {
+  const piers = all('normal', 'floors').filter((q) => q.x1 - q.x0 === 130 && SEA - q.y > 100 && q.x0 < MARKS_63.normal.arches.x1), ups = piers.map((q) => SEA - q.y);
+  assert.deepEqual(ups, [WHO.manatee.up + LEAP.up, WHO.manatee.up + LEAP.up, WHO.manatee.up + 2 * LEAP.up]);
+  const backs = all('normal', 'neighbours').filter((q) => q.who === 'manatee').map((q) => q.x + WHO.manatee.w / 2);
+  for (const q of piers.slice(0, 2)) assert.ok(backs.some((x) => Math.abs(q.x0 - x - LEAP.across) <= 1), `the pier at x ${q.x0} is ${LEAP.across} px off a manatee`);
+  assert.equal(piers[2].x0 - piers[1].x1, LEAP.across);
+  for (const q of [piers[0], piers[1]]) assert.ok(all('normal', 'flags').some((f) => f.x < q.x0 && q.x0 - f.x < 1200), `a flag before the leap at x ${q.x0}`);
+});
+
 test('flags: never more than 2300 px apart but across the stampede, where there is no ground; a flag a second before it', () => {
   for (const s of SETTINGS) {
-    const f = all(s, 'flags').map((q) => q.x), c = MARKS_63[s].crux;
-    f.slice(1).forEach((x, i) => assert.ok(x - f[i] <= 2300 || (f[i] < c.lip && x > c.plan.x1), `${s}: ${x - f[i]} px from ${f[i]} to ${x}`));
+    const f = all(s, 'flags').map((q) => q.x), c = MARKS_63[s].crux, third = MARKS_63[s].third;
+    f.slice(1).forEach((x, i) => assert.ok(x - f[i] <= 2300 || (f[i] < c.lip && x > c.plan.x1) || (f[i] < third.mud.x1 && x > third.plan.x1), `${s}: ${x - f[i]} px from ${f[i]} to ${x}`));
     assert.ok(c.lip - c.flag.x <= 285, `${s}: ${c.lip - c.flag.x} px from the flag to the first back`);
   }
 });
