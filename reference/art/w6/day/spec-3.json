@@ -1,0 +1,126 @@
+{
+ "gate": "",
+ "wait": [],
+ "items": [
+  {
+   "name": "friends1",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, clean dark brown outline, soft rounded shading, one soft light from the upper left, old temple colours, weathered stone with moss and hairline cracks, three separate carved stone animal heads far apart from one another in a row, friendly and simple, each a different animal: first a crocodile head in side view facing LEFT with a long snout, second a rabbit head from the front with two long upright ears, third an owl head from the front with two big round eyes; pale gray stone, clear dark outlines, eyes open, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain bright magenta pink background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, sloth, monkey, sky, clouds, cropped, cut off, gradient background, scenery behind, floor, cast shadow, three-quarter view, perspective, top view, human, man, woman, real religious figure, buddha, topknot, hair curls, long earlobes, crown, halo, moai, easter island, totem, body, legs, pedestal, fur, colour, four heads, teeth showing, angry",
+   "w": 1536,
+   "h": 640,
+   "seeds": [
+    11,
+    23,
+    37
+   ]
+  },
+  {
+   "name": "friends2",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, clean dark brown outline, soft rounded shading, one soft light from the upper left, old temple colours, weathered stone with moss and hairline cracks, three separate carved stone animal heads far apart from one another in a row, friendly and simple, each a different animal: first a bear head from the front with two small round ears, second a cat head from the front with two pointed ears and whiskers, third a frog head from the front with two eyes high on top and a very wide mouth; pale gray stone, clear dark outlines, eyes open, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain bright magenta pink background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, sloth, monkey, sky, clouds, cropped, cut off, gradient background, scenery behind, floor, cast shadow, three-quarter view, perspective, top view, human, man, woman, real religious figure, buddha, topknot, hair curls, long earlobes, crown, halo, moai, easter island, totem, body, legs, pedestal, fur, colour, four heads, angry",
+   "w": 1536,
+   "h": 640,
+   "seeds": [
+    11,
+    23,
+    37
+   ]
+  },
+  {
+   "name": "friends3",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, clean dark brown outline, soft rounded shading, one soft light from the upper left, old temple colours, weathered stone with moss and hairline cracks, two separate carved stone animal heads far apart from each other side by side, friendly and simple: on the left an elephant head from the front with two wide ears and a trunk hanging down, on the right a toucan head in side view facing LEFT with one huge curved bill; pale gray stone, clear dark outlines, eyes open, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain bright magenta pink background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, sloth, monkey, sky, clouds, cropped, cut off, gradient background, scenery behind, floor, cast shadow, three-quarter view, perspective, top view, human, man, woman, real religious figure, buddha, topknot, hair curls, long earlobes, crown, halo, moai, easter island, totem, body, legs, pedestal, colour, three heads, tusks, angry",
+   "w": 1216,
+   "h": 704,
+   "seeds": [
+    11,
+    23,
+    37
+   ]
+  },
+  {
+   "name": "friends4",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, clean dark brown outline, soft rounded shading, one soft light from the upper left, old temple colours, weathered stone with moss and hairline cracks, two separate carved stone animal heads far apart from each other side by side, friendly and simple: on the left a monkey head from the front with two round ears at its sides and a pale face, on the right a pig head from the front with a round flat snout and two folded ears; pale gray stone, clear dark outlines, eyes open, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain bright magenta pink background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, sloth, monkey, sky, clouds, cropped, cut off, gradient background, scenery behind, floor, cast shadow, three-quarter view, perspective, top view, human, man, woman, real religious figure, buddha, topknot, hair curls, long earlobes, crown, halo, moai, easter island, totem, body, legs, pedestal, fur, colour, three heads, angry",
+   "w": 1216,
+   "h": 704,
+   "seeds": [
+    11,
+    23,
+    37
+   ]
+  },
+  {
+   "name": "friends1shut",
+   "src": "file:out/pick-friends1.png",
+   "prompt": "The same carved stone animal heads as in the picture, exactly: the same animals, places, stone, colours, outline and size, on the same flat plain background. Change only this: every animal is asleep: all their eyes are softly shut",
+   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, open eyes",
+   "w": 1536,
+   "h": 640,
+   "margin": 0,
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "name": "friends2shut",
+   "src": "file:out/pick-friends2.png",
+   "prompt": "The same carved stone animal heads as in the picture, exactly: the same animals, places, stone, colours, outline and size, on the same flat plain background. Change only this: every animal is asleep: all their eyes are softly shut",
+   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, open eyes",
+   "w": 1536,
+   "h": 640,
+   "margin": 0,
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "name": "friends3shut",
+   "src": "file:out/pick-friends3.png",
+   "prompt": "The same carved stone animal heads as in the picture, exactly: the same animals, places, stone, colours, outline and size, on the same flat plain background. Change only this: every animal is asleep: all their eyes are softly shut",
+   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, open eyes",
+   "w": 1216,
+   "h": 704,
+   "margin": 0,
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "name": "friends4shut",
+   "src": "file:out/pick-friends4.png",
+   "prompt": "The same carved stone animal heads as in the picture, exactly: the same animals, places, stone, colours, outline and size, on the same flat plain background. Change only this: every animal is asleep: all their eyes are softly shut",
+   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, open eyes",
+   "w": 1216,
+   "h": 704,
+   "margin": 0,
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "seeds": [
+    11,
+    23
+   ]
+  }
+ ]
+}

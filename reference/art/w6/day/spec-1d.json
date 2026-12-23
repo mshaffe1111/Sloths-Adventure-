@@ -1,0 +1,404 @@
+{
+ "gate": "manatee",
+ "wait": [
+  "calf"
+ ],
+ "items": [
+  {
+   "name": "manateewide",
+   "src": "file:out/pick-manatee.png",
+   "prompt": "The same animal as in the picture, exactly: the same body, size, place, colours, outline and moss, on the same flat plain background. Change only this: she is in the middle of a huge slow sleepy YAWN: her mouth wide open, round and pink inside, no teeth, her muzzle lifted a little, her eye squeezed shut",
+   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, teeth, tusks, angry, roaring",
+   "w": 1344,
+   "h": 768,
+   "margin": 0,
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "name": "manateeblink",
+   "src": "file:out/pick-manatee.png",
+   "prompt": "The same animal as in the picture, exactly: the same body, size, place, colours, outline and moss, on the same flat plain background. Change only this: her eye is peacefully shut, her mouth closed in a small content line",
+   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, open eye, open mouth",
+   "w": 1344,
+   "h": 768,
+   "margin": 0,
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "name": "manateevine",
+   "src": "file:out/pick-manatee.png",
+   "prompt": "The same animal as in the picture, exactly: the same body, size, place, colours, outline and moss, on the same flat plain background. Change only this: she is holding the end of one pale rope-like vine in her closed mouth; the vine goes straight up from her lips out of the top of the picture; her eye is open and mild",
+   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, teeth, open mouth, many vines",
+   "w": 1344,
+   "h": 768,
+   "margin": 0,
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "name": "manateechew",
+   "src": "file:out/pick-manatee.png",
+   "prompt": "The same animal as in the picture, exactly: the same body, size, place, colours, outline and moss, on the same flat plain background. Change only this: she is chewing: her lower jaw pushed out to one side, one green leaf sticking out of her lips, her eye half shut",
+   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, teeth, open mouth",
+   "w": 1344,
+   "h": 768,
+   "margin": 0,
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "name": "mudbite1",
+   "src": "file:out/pick-mudwall.png",
+   "prompt": "The same wall of wet mud as in the picture, exactly: the same colours, outline, light and place, on the same flat plain background. Change only this: one big deep round scoop has been dug out of its left side in the lower half, at a small animal's paw height, about a third of its width gone, the torn edge ragged and wet",
+   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, hole through the middle, cave, dry",
+   "w": 960,
+   "h": 1056,
+   "margin": 0,
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "name": "mudbite2",
+   "src": "file:out/pick-mudwall.png",
+   "prompt": "The same wall of wet mud as in the picture, exactly: the same colours, outline, light and place, on the same flat plain background. Change only this: two thirds of its width have been dug away from the left side, only a thin sagging wet rest is left standing at the right, its top still hanging over, about to give way",
+   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, cave, dry, whole wall",
+   "w": 960,
+   "h": 1056,
+   "margin": 0,
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "name": "moundbite1",
+   "src": "file:out/pick-mudmound.png",
+   "prompt": "The same heap of wet mud as in the picture, exactly: the same colours, outline, light and place, on the same flat plain background. Change only this: one big deep round scoop has been dug out of its left side, about a third of its width gone, the torn edge ragged and wet",
+   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, cave, dry",
+   "w": 1280,
+   "h": 704,
+   "margin": 0,
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "name": "moundbite2",
+   "src": "file:out/pick-mudmound.png",
+   "prompt": "The same heap of wet mud as in the picture, exactly: the same colours, outline, light and place, on the same flat plain background. Change only this: two thirds of its width have been dug away from the left side, only a small sagging wet rest is left at the right",
+   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, cave, dry, whole heap",
+   "w": 1280,
+   "h": 704,
+   "margin": 0,
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "name": "calfwide",
+   "src": "file:out/pick-calf.png",
+   "prompt": "The same animal as in the picture, exactly: the same body, size, place, colours, outline and moss, on the same flat plain background. Change only this: a big YAWN: its little mouth wide open, round and pink inside, no teeth, its eye squeezed shut",
+   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, teeth, angry",
+   "w": 1152,
+   "h": 704,
+   "margin": 0,
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "name": "calfblink",
+   "src": "file:out/pick-calf.png",
+   "prompt": "The same animal as in the picture, exactly: the same body, size, place, colours, outline and moss, on the same flat plain background. Change only this: its eye is peacefully shut, its mouth closed",
+   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, open eye, open mouth",
+   "w": 1152,
+   "h": 704,
+   "margin": 0,
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "name": "fishlook",
+   "src": "file:out/pick-fish.png",
+   "prompt": "The same fish as in the picture, exactly: the same colours, outline and size, on the same flat plain background. Change only this: at the top of his leap: his body a little curved, both big crossed eyes turned toward the right, his mouth a small surprised round O",
+   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, water, splash",
+   "w": 896,
+   "h": 960,
+   "margin": 0,
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "name": "calfhaul",
+   "src": "file:out/pick-calf.png",
+   "prompt": "The same animal as in the picture, exactly: the same body, size, place, colours, outline and moss, on the same flat plain background. Change only this: it pulls with all its might: it holds the end of one thin pale vine tight in its closed mouth, the vine running up and to the right out of the picture, its eye squeezed tight shut, its little body leaning back",
+   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, teeth, open eye, many vines",
+   "w": 1152,
+   "h": 704,
+   "margin": 0,
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "name": "heronhaul",
+   "src": "file:out/pick-heron.png",
+   "prompt": "The same heron as in the picture, exactly: the same colours, outline, cap, bill and legs, on the same flat plain background. Change only this: he pulls with all his might: he leans far back on his heels, his long neck stretched forward and level, the end of one thin pale vine held in his closed bill, the vine running straight ahead out of the picture, both wings half open for balance, his eye squeezed shut",
+   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, flying, water, open bill",
+   "w": 1152,
+   "h": 832,
+   "margin": 0,
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "name": "headside",
+   "src": "file:out/pick-doorhead.png",
+   "prompt": "The same round stone head as in the picture, exactly: the same stone, colours, moss, outline, size and round shape, on the same flat plain background. Change only this: it has been turned to the side: now we see it in exact side profile facing RIGHT: one closed eyelid, the small nose and half the smile at the right edge, plain round stone at the left, the same moss cap",
+   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, front view, two eyes, neck, ears",
+   "w": 1024,
+   "h": 1024,
+   "margin": 0,
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "name": "headback",
+   "src": "file:out/pick-doorhead.png",
+   "prompt": "The same round stone head as in the picture, exactly: the same stone, colours, moss, outline, size and round shape, on the same flat plain background. Change only this: it has been turned right round: now we see it from BEHIND, a plain round ball of the same stone with a few cracks and the moss hanging down, no face at all",
+   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, face, eyes, nose, mouth, neck",
+   "w": 1024,
+   "h": 1024,
+   "margin": 0,
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "name": "headeye",
+   "src": "file:out/pick-doorhead.png",
+   "prompt": "The same round stone head as in the picture, exactly: the same stone, colours, moss, outline, size and round shape, on the same flat plain background. Change only this: ONE eye is open now, the one at the right: big, round and warm amber with a dark middle, awake and curious; the other eye stays shut; everything else stays",
+   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, both eyes open, angry, glowing blue, neck",
+   "w": 1024,
+   "h": 1024,
+   "margin": 0,
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "name": "headeyeside",
+   "src": "file:out/pick-headside.png",
+   "prompt": "The same round stone head as in the picture, exactly: the same stone, colours, moss, outline, size and round shape, on the same flat plain background. Change only this: its one eye is open now: round and warm amber with a dark middle, awake and curious; everything else stays",
+   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, front view, two eyes, angry, glowing blue",
+   "w": 1024,
+   "h": 1024,
+   "margin": 0,
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "name": "doorstand",
+   "src": "file:out/pick-doorbody.png",
+   "prompt": "The same stone doorkeeper as in the picture, exactly: the same stone, colours, moss and outline, on the same flat plain background. Change only this: it is STANDING up now at its full height on its short thick legs, both long heavy arms lifted straight up above its shoulders, the two open palms side by side like a little platform; still NO head, the round empty hollow between the shoulders",
+   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, head, face, sitting, weapon",
+   "w": 1024,
+   "h": 1536,
+   "margin": 0,
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "name": "ledgesawake",
+   "src": "file:out/pick-ledges.png",
+   "prompt": "The same three small stone ledges as in the picture, exactly: the same stones, places, colours and outline, on the same flat plain background. Change only this: the three little faces have woken up: the eyes of the round one and of the square one are wide open, round and warm amber; the third, sleepy one has its eyes only HALF open under its heavy eyelids",
+   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, closed eyes, angry, blue light",
+   "w": 1536,
+   "h": 640,
+   "margin": 0,
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "name": "noseopen",
+   "src": "file:out/pick-noseface.png",
+   "prompt": "The same great stone face as in the picture, exactly: the same stone, nose, brows, moss, outline, size and place, on the same flat plain background. Change only this: ONE eye is open now, the one at the right: big, round and warm amber, looking down at the end of its own nose; the other eye stays shut",
+   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, both eyes open, angry, mouth, blue light",
+   "w": 1344,
+   "h": 1024,
+   "margin": 0,
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "name": "nosesneeze",
+   "src": "file:out/pick-noseface.png",
+   "prompt": "The same great stone face as in the picture, exactly: the same stone, nose, moss, outline, size and place, on the same flat plain background. Change only this: it is just about to SNEEZE: both eyes squeezed tight shut with little wrinkles round them, both eyebrows pulled high up, both nostrils blown up wide and round; the flat end of its nose stays exactly where it is",
+   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, open eyes, angry, mouth, water, spray",
+   "w": 1344,
+   "h": 1024,
+   "margin": 0,
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "name": "calfup",
+   "src": "file:out/pick-calf.png",
+   "prompt": "The same animal as in the picture, exactly: the same body, size, place, colours, outline and moss, on the same flat plain background. Change only this: it looks up, its head and muzzle lifted toward the sky, its eye shining",
+   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, teeth, open mouth",
+   "w": 1152,
+   "h": 704,
+   "margin": 0,
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "seeds": [
+    11,
+    23
+   ]
+  }
+ ]
+}

@@ -1,0 +1,84 @@
+{
+ "gate": "manatee",
+ "wait": [
+  "calf"
+ ],
+ "items": [
+  {
+   "name": "manatee",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, clean dark brown outline, soft rounded shading, one soft light from the upper left, muted mossy mangrove swamp colours, one big old gentle manatee floating level in exact side profile, facing RIGHT, a long heavy round grey body like a smooth rock, a very broad back that is straight and level as a table along the whole middle half of its length, with a thin low even mat of patchy green moss lying flat on that level part, small kind dark eye, soft whiskery muzzle, one paddle flipper, one round paddle tail at the left, wrinkled soft skin, calm and kind, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain bright magenta pink background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, sloth, monkey, sky, clouds, cropped, cut off, gradient background, scenery behind, floor, cast shadow, three-quarter view, perspective, top view, walrus, tusks, seal, hippo, whale, ears, teeth, smile with teeth, back legs, sad, humped back, arched back, round back, tall moss, grass",
+   "w": 1344,
+   "h": 768,
+   "seeds": [
+    11,
+    23,
+    37,
+    51
+   ]
+  },
+  {
+   "name": "doorhead",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, clean dark brown outline, soft rounded shading, one soft light from the upper left, old temple colours, weathered stone with moss and hairline cracks, one great round stone head like a big smooth ball, a cheerful old doorkeeper carved very simply: two large heavy closed eyelids, a wide quiet smile, a small round nose, no neck, no ears, no hair, the outline almost a perfect circle, warm honey-coloured sandstone, a flat cap of green moss on top, a few cracks, seen exactly from the FRONT, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain bright magenta pink background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, sloth, monkey, sky, clouds, cropped, cut off, gradient background, scenery behind, floor, cast shadow, three-quarter view, perspective, top view, human, man, woman, real religious figure, buddha, topknot, hair curls, long earlobes, crown, halo, moai, easter island, totem, neck, body, ears, teeth, angry, gray stone, two heads",
+   "w": 1024,
+   "h": 1024,
+   "seeds": [
+    11,
+    23,
+    37,
+    51
+   ]
+  },
+  {
+   "name": "doorbody",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, clean dark brown outline, soft rounded shading, one soft light from the upper left, old temple colours, weathered stone with moss and hairline cracks, one great old stone doorkeeper sitting on the ground, with NO head: broad round shoulders, and between them on top one smooth shallow round empty hollow where a ball would sit, short thick legs stretched out in front, both heavy hands resting on its knees with the palms up, warm honey-coloured sandstone, moss in the folds, a few cracks, friendly and patient, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain bright magenta pink background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, sloth, monkey, sky, clouds, cropped, cut off, gradient background, scenery behind, floor, cast shadow, three-quarter view, perspective, top view, human, man, woman, real religious figure, buddha, topknot, hair curls, long earlobes, crown, halo, moai, easter island, totem, head, face, neck, helmet, armour, weapon, blood, scary, broken neck, gray stone, chair",
+   "w": 1152,
+   "h": 1024,
+   "seeds": [
+    11,
+    23,
+    37,
+    51
+   ]
+  },
+  {
+   "name": "heron",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, clean dark brown outline, soft rounded shading, one soft light from the upper left, muted mossy mangrove swamp colours, one tall grey-blue heron standing in exact side profile, facing LEFT, a long straight dagger bill, a flat black-capped crown, a long thin S-shaped neck held clear of the body, shaggy breast feathers, two very long thin straight yellow-brown legs side by side, dignified and a little insulted, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain bright magenta pink background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, sloth, monkey, sky, clouds, cropped, cut off, gradient background, scenery behind, floor, cast shadow, three-quarter view, perspective, top view, water, reeds, rock, post, flying, spread wings, one leg",
+   "w": 832,
+   "h": 1216,
+   "seeds": [
+    11,
+    23,
+    37
+   ]
+  },
+  {
+   "name": "mudwall",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, clean dark brown outline, soft rounded shading, one soft light from the upper left, muted mossy mangrove swamp colours, one tall slumped wall of dark wet river mud: at the top a thick torn clinging edge where it hangs on, a straight heavy body, bulging and sagging outward at the foot on both sides, heavy soft folds sliding down over one another, dark grey-brown, glistening wet highlights, a few slow drips, rounded and heavy everywhere, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain bright magenta pink background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, sloth, monkey, sky, clouds, cropped, cut off, gradient background, scenery behind, floor, cast shadow, three-quarter view, perspective, top view, rock, stone, bricks, holes, sponge, cork, bread, wood, roots, plants, face, animal, dessert, dry, cracked",
+   "w": 960,
+   "h": 1056,
+   "seeds": [
+    11,
+    23,
+    37
+   ]
+  },
+  {
+   "name": "noseface",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, clean dark brown outline, soft rounded shading, one soft light from the upper left, old temple colours, weathered stone with moss and hairline cracks, one great broad flat funny stone face as wide as a gate, built into a wall like one huge square block with rounded corners, seen exactly from the FRONT: two big closed eyelids, two short thick stone eyebrows, no mouth, and in the middle one ENORMOUS nose, narrow at the top and very wide at the bottom, its end sticking out like a broad flat level shelf with two round dark nostrils under it, gray stone, moss, cracks, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain bright magenta pink background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, sloth, monkey, sky, clouds, cropped, cut off, gradient background, scenery behind, floor, cast shadow, three-quarter view, perspective, top view, human, man, woman, real religious figure, buddha, topknot, hair curls, long earlobes, crown, halo, moai, easter island, totem, mouth, teeth, body, neck, ears, angry, open eyes, pointed nose, side view",
+   "w": 1344,
+   "h": 1024,
+   "seeds": [
+    11,
+    23,
+    37,
+    51
+   ]
+  }
+ ]
+}

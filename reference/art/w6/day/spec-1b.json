@@ -1,0 +1,245 @@
+{
+ "gate": "manatee",
+ "wait": [
+  "calf"
+ ],
+ "items": [
+  {
+   "name": "golemface",
+   "src": "file:refs/golem.png",
+   "prompt": "The same enormous stone face as in the picture, exactly: the same blocks, cracks, brow, nose, jaw, size and place. Change only this: he is deep asleep: both eyes are shut under heavy plain stone eyelids, no light in them, his brow is smooth and not angry, his mouth is a small quiet line; soft gray morning light, no blue glow",
+   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, open eyes, glowing eyes, angry, frown, human skin, hair",
+   "w": 1088,
+   "h": 1024,
+   "margin": 0.1,
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "seeds": [
+    11,
+    23,
+    37
+   ]
+  },
+  {
+   "name": "cheeks",
+   "src": "file:refs/dot-face.png",
+   "prompt": "The same painted hummingbird as in the picture, exactly: the same face from the front, feathers, colours, outline, place and size, on the same flat plain grey background. Change only this: she is holding her breath so as not to laugh: her beak is tightly SHUT, small and pointed, in the middle, and one round cheek is blown up on each side of it like two soft plump balloons in the magenta and green of her own feathers, the whole head with its cheeks only a little wider than it is high; both her eyes stay wide open, round and clearly visible ABOVE the cheeks, looking straight at you",
+   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, open beak, open mouth, tongue, teeth, human mouth, sunglasses, berries, balls, hidden eyes, closed eyes, bubble gum",
+   "w": 896,
+   "h": 896,
+   "margin": 0.1,
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "name": "cheekshalf",
+   "src": "file:refs/dot-face.png",
+   "prompt": "The same painted hummingbird as in the picture, exactly: the same face from the front, feathers, colours, outline, place and size, on the same flat plain grey background. Change only this: she is holding her breath so as not to laugh: her beak is tightly SHUT, small and pointed, in the middle, and both her cheeks are HALF blown up, a small round bulge on each side of it, in the magenta and green of her own feathers, the whole head with its cheeks only a little wider than it is high; both her eyes stay wide open, round and clearly visible ABOVE the cheeks, looking straight at you",
+   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, open beak, open mouth, tongue, teeth, human mouth, sunglasses, berries, balls, hidden eyes, closed eyes, bubble gum",
+   "w": 896,
+   "h": 896,
+   "margin": 0.1,
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "name": "caimanwide",
+   "src": "file:refs/caiman-calm.png",
+   "prompt": "The same animal as in the picture, exactly: the same body, size, place, colours, outline and moss, on the same flat plain background. Change only this: a huge slow YAWN: its upper jaw is lifted straight up, its mouth wide open and pink inside with a few small blunt teeth, its eye still shut; body, legs and tail do not move",
+   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, angry, open eye, roaring, blood",
+   "w": 1344,
+   "h": 768,
+   "margin": 0.1,
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "name": "turtlesit",
+   "src": "file:refs/turtle.png",
+   "prompt": "The same animal as in the picture, exactly: the same body, size, place, colours, outline and moss, on the same flat plain background. Change only this: he is a very old turtle sitting comfortably and looking up at the sky with a mild eye wide open, his brow smooth and not cross, his neck a little stretched up",
+   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, angry, frown, teeth",
+   "w": 1024,
+   "h": 768,
+   "margin": 0.1,
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "name": "turtlehaul",
+   "src": "file:refs/turtle.png",
+   "prompt": "The same animal as in the picture, exactly: the same body, size, place, colours, outline and moss, on the same flat plain background. Change only this: he pulls with all his might: his neck stretched straight forward, the end of one thin pale vine held tight in his closed mouth, the vine running straight ahead out of the picture, his feet braced wide, his eye squeezed shut, his brow not angry",
+   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, angry, teeth, open mouth",
+   "w": 1024,
+   "h": 768,
+   "margin": 0.1,
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "name": "sentrysleep",
+   "src": "file:refs/sentry.png",
+   "prompt": "The same small stone sentry as in the picture, exactly: the same body, spear, moss, colours, outline, size and place, on the same flat plain background. Change only this: he is fast asleep on his feet: both eyes shut, plain stone eyelids with no light in them, the sign on his chest dark, cut into the stone, with no light, his square head sunk a little forward",
+   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, glowing eyes, blue light, open eyes, sitting",
+   "w": 704,
+   "h": 1088,
+   "margin": 0.1,
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "name": "mossoff",
+   "src": "file:refs/sentry.png",
+   "prompt": "The same small stone sentry as in the picture, exactly: the same body, spear, glowing sign and eyes, colours, outline, size and place, on the same flat plain background. Change only this: he politely greets somebody: he has lifted the whole cap of green moss off his head and holds it up beside his head in his free hand like a hat; the top of his square head is bare now, smooth plain bald stone; he looks friendly",
+   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, moss on his head, real hat, hair, two spears, angry",
+   "w": 832,
+   "h": 1088,
+   "margin": 0.1,
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "name": "bald",
+   "src": "file:refs/sentry.png",
+   "prompt": "The same small stone sentry as in the picture, exactly: the same body, spear, glowing sign and eyes, colours, outline, size and place, on the same flat plain background. Change only this: the cap of green moss is gone from his head: the top of his square head is bare, smooth plain bald stone; everything else stays",
+   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, moss on his head, hat, hair, angry",
+   "w": 704,
+   "h": 1088,
+   "margin": 0.1,
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "name": "pokeylookup",
+   "src": "file:refs/pokey-climb.png",
+   "prompt": "The same cartoon sloth as in the picture, exactly: the same fur, brown satchel and strap, bandaged forearms, colours, outline, size and place, on the same flat plain grey background. Change only this: he has stopped to rest and tips his head far BACK to look straight up: his chin is lifted, his nose points at the sky, his eye looks up, hopeful; his body, both arms, both hands and both feet stay exactly as they are",
+   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, rope, vine, wall, backpack, looking down, closed eyes",
+   "lora": 0.6,
+   "w": 896,
+   "h": 1152,
+   "margin": 0.1,
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "seeds": [
+    11,
+    23,
+    37
+   ]
+  },
+  {
+   "name": "turtlesitshut",
+   "src": "file:out/pick-turtlesit.png",
+   "prompt": "The same animal as in the picture, exactly: the same body, size, place, colours, outline and moss, on the same flat plain background. Change only this: his eye is peacefully shut",
+   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, open eye",
+   "w": 1024,
+   "h": 768,
+   "margin": 0,
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "name": "dustheavy",
+   "src": "file:out/pick-sentrysleep.png",
+   "prompt": "The same small sleeping stone sentry as in the picture, exactly: the same body, spear, colours, outline, size and place, on the same flat plain background. Change only this: he has stood here for a hundred years: a high soft heap of pale grey dust has gathered over both his feet up to his knees, dust lies thick on his head, on his arm and on his hand, and one cobweb hangs from his elbow to his spear",
+   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, clean, glowing eyes, snow, fog",
+   "w": 704,
+   "h": 1088,
+   "margin": 0,
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "name": "dustlight",
+   "src": "file:out/pick-sentrysleep.png",
+   "prompt": "The same small sleeping stone sentry as in the picture, exactly: the same body, spear, colours, outline, size and place, on the same flat plain background. Change only this: only a thin little ring of pale grey dust lies on the floor round his toes; both his feet can be seen",
+   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, glowing eyes, snow, fog, heap, cobweb",
+   "w": 704,
+   "h": 1088,
+   "margin": 0,
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "seeds": [
+    11,
+    23
+   ]
+  }
+ ]
+}

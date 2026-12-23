@@ -3,7 +3,7 @@ and .b64 (under 70 KB, so it comes back in one cat). Ends when out/ALL is there 
 import json, os, subprocess, sys, time
 X = json.load(open(sys.argv[1])); I = X['items']; W = [X.get('gate'), *X.get('wait', [])]
 herd = lambda i: i['name'] in W or i.get('src', '')[14:-4] in W  # (they wait for his yes: never on a sheet with the rest)
-O = [i for i in I[1:] if not herd(i)]; B = [i for i in I[1:] if herd(i)]; G = [I[:1]] + [O[i:i + 3] for i in range(0, len(O), 3)] + [B[i:i + 3] for i in range(0, len(B), 3)]; done = set()
+A = X.get('alone', []); O = [i for i in I[1:] if not herd(i) and i['name'] not in A]; B = [i for i in I[1:] if herd(i)]; G = [I[:1]] + [[i] for i in I if i['name'] in A] + [O[i:i + 3] for i in range(0, len(O), 3)] + [B[i:i + 3] for i in range(0, len(B), 3)]; done = set()
 there = lambda it: sum(os.path.exists(f"out/{it['name']}-s{s}.png") for s in it['seeds'])
 while True:
     end = os.path.exists('out/ALL')
