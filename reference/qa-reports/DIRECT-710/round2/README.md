@@ -16,7 +16,7 @@ The idea and the lead's two conditions: `w7-boss.md`, round 2 (t-w7-scout 39e556
 | several at once | he may knock on all three and run: the hand does them one after the other, each a breath after its own. That is round 3 in small |
 
 **The lead's two questions**
-1. *Can a child SEE that he copies, a breath late, before the first miss?* The first copy is free, and every hand has seen 2 to 4.6 copies before it loses its first heart (COUNTED). Three signs at once: finger, eyes, print. Whether a child READS them, only a child can say.
+1. *Can a child SEE that he copies, a breath late, before the first miss?* The first copy is free, and every hand has seen 2 to 4.5 copies on average before it loses its first heart (COUNTED). Three signs at once: finger, eyes, print. Whether a child READS them, only a child can say.
 2. *One moment where copying makes him do something funny that the player caused?* The elbow. A child who hops once and then stands still gets four seconds of it, and nothing hurts (`elbow.jpg`, played by touch). If Pokey is under the hole meanwhile, the hand finds him and pats him once. **Whoever does the next thing at once cuts it short:** the hand is never late.
 
 **The hands** (`node hands.cjs`, 300 runs each; COUNTED, made-up hands, and their hearts are rough: a clumsy script stands badly)
