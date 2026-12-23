@@ -107,6 +107,12 @@ test('each timed room can be done by hand from a good moment, and none of 4, 7 a
   });
 });
 
+test('Easy: a heart at every flag, and none on a door: a door stands on the line between two rooms, its arch 45 px each way', () => {
+  const rooms = all('easy', 'rooms'), hearts = all('easy', 'hearts') as Array<{ x: number; floor: number }>, flags = all('easy', 'flags') as Array<{ x: number; floor: number }>;
+  for (const f of flags) assert.ok(hearts.some((h) => Math.abs(h.x - f.x) <= 140 && Math.abs(h.floor - f.floor) < 90), `no heart by the flag at ${f.x}`);
+  for (const h of hearts) for (const r of rooms) for (const d of [r.x0, r.x1]) assert.ok(Math.abs(h.x - d) >= 60 || h.floor > r.bottom + 100 || h.floor < r.top - 100, `the heart at ${h.x} hangs on the door at ${d}`);
+});
+
 test('Easy is never harder: no gap wider, no door higher; and every petal is kept by the petal rules', () => {
   const rise = (s: Setting) => all(s, 'rooms').map((r) => r.door.floor - r.out.floor);
   rise('easy').forEach((up, i) => assert.ok(up <= rise('normal')[i], `${ROOMS[i]}: ${up} on Easy, ${rise('normal')[i]} on Normal`));

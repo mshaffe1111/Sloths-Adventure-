@@ -128,8 +128,11 @@ const twoFlowers: MakeRoom = (a, s, near) => {
 };
 /** the card's words, in the empty room, the same room and on the last table */
 export const NAME_CARD = 'Mr. Pokey';
-/** the card with his name, past the chair, in the same place in both: by the door it stood in front of him */
-const CARD = 338;
+/** the card with his name, between the door and the chair, in the same place in both. Past the chair it stood in the chair's way: in the same room that comes right
+ *  up to the ledge, and slid into the teapot (the cold read of 5-9, 12-23) */
+const CARD = 93;
+/** and the chair of 11 never comes back as far as the card */
+const PAST_CARD = 132;
 /** how far room 9's floor runs on into room 10 */
 const ON = 260;
 /** 9 THE EMPTY ROOM: a chair. It never moves */
@@ -158,7 +161,7 @@ const same: MakeRoom = (a, s) => {
     name: '11 the same room', rise: up, way: [[120, 0], [348, 0], [285, 84]], top: up + 105, low: 40, over: CHAIR.over,
     beat: {
       floors: chairLedge(a, up), tagPots: [{ x: a.x(CARD), floor: a.y(0), tag: NAME_CARD }],
-      chairs: [{ x0: a.x(CHAIR.stretch[0]), x1: a.x(CHAIR.stretch[1]), floor: a.y(0), at: [a.x(SAME_CHAIR)], lane: 'right', bow: false, id: 'same', ladder: { x: a.x(CHAIR.face), floor: a.y(up) } }],
+      chairs: [{ x0: a.x(PAST_CARD), x1: a.x(CHAIR.stretch[1]), floor: a.y(0), at: [a.x(SAME_CHAIR)], lane: 'right', bow: false, id: 'same', ladder: { x: a.x(CHAIR.face), floor: a.y(up) } }],
     },
   };
 };
