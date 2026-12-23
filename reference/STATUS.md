@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8. Wed 12-23, 11:03 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8. Wed 12-23, 11:11 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time comes from `date`.
 The lead's branch: `claude/practical-hopper-ddpvwh` (the only one this session may push). Helpers read RULES.md, cards and methods from `ccr-30301e37-pzupmq`.
@@ -19,33 +19,34 @@ Everything before 11 AM today, with every hash and ruling: `reference/archive/st
 4. Later: "yes, you can push to t-eng-linkpack" in REL-52's chat; any objection to World 6's skies; should late World 5 falls cost a life.
 
 ## RELEASE B = 0.10.21: 5-5 to 5-9, and 4-9's two blind glides
-- **One base with all five levels: t-eng-w5join 0b0f84985a21929472643e2af97f562a0aecb320** (before J9). The lead is playing it now, both shapes, `scratchpad/pj12`.
+- **One base with all five levels: t-eng-w5join 0b0f84985a21929472643e2af97f562a0aecb320** (before J9). CHECKED: the lead played all five on it, kid, Normal, both shapes, every door reached: 5-5 182 s, 5-6 196 s (3 hearts), 5-7 160 s, 5-8 247 s, 5-9 189 s (`scratchpad/pj12`). Newer tip 8e4ff59f4 has ENG-W5T 7f9b49726.
 - **CLOCK:** ENG-LIGHT, REL-51, ENG-W5T, 5-6 11:30; 5-5 and 5-7 12:00; 5-9 12:20 (decide 12:30); J9 ~12:45; full set home ~1:40; the lead plays J9 (and 2-8); pictures to Matt; then ask about a release.
 - **The full set on J9:** ENG-W5JOIN, REL-52 (share 1), ENG-W6A (share 3), REL-51; READ-1 and READ-2 spare; drawcheck, clipcheck, kbdcheck DIRECT-58; bots 1 to 12 both settings; ENG-W5D floors and heldcheck by hand.
 | Level | In the base | Still to come |
 |---|---|---|
-| 5-5 | c9cf80369 | teapot x 10,060 half off its ledge; the flat lilac sheet sideways x 5,850 to 6,410 (ENG-LIGHT); page both shapes. Falls at x 18,200 to 18,850 and 12,300 to 12,725 cost a slow child 3 hearts a play (READ-2) |
+| 5-5 | c9cf80369 | all orders in, waits for ENG-LIGHT; ONE LEFT: upright the leap x 18,373 to 18,813 lands off screen (READ-2), sent back 11:11 |
 | 5-6 | f84703d85 | harder (aim child 4, ordinary 2); cloth line only at a cloth; tea may not hit him beside the table; a heart for the last stretch; card x 15,152 |
-| 5-7 | 84b0f6a83 | two fair places that cost a heart (storeys 4/5 and 9/10); camp chair x 1,790; three crates on loose feet, two square-cut limbs |
-| 5-8 | 75b5c4ec7, ACCEPTED | nothing |
-| 5-9 | e9d030ace | room 14, last scene, shorter flower breath, all plays over 2:00 |
+| 5-7 | 84b0f6a83 | two fair places that cost a heart; READ-2 reads every storey for "where do I climb"; crates on loose feet, square-cut limbs |
+| 5-8 | 75b5c4ec7, ACCEPTED, played whole | nothing |
+| 5-9 | e9d030ace | now 541c2eae1: room 14 and the last scene ACCEPTED from stills; left: several of him in "Look at them all", card off his chair sideways, two lifts on Easy |
 - **Hand over the whole level** (tries lost, sure / ordinary / child): 5-4 live 0.1/0.3/1.3; 5-5 0/0.7/6.0; 5-6 0/0.2/1.3 by leaps alone; 5-8 0.8/1.4/9.1; 5-7 and 5-9 on their new hashes.
 - YES for B: net paws and moonflower glow 308f8e593 (fallback 98e3edcb3); REL-51 ef40f688d + the bare-sky start cure; REL-52's What's New (12:20).
-- OPEN: w3Tower.test.ts gave no verdict in 55 minutes (alone now); lock and ~400 test files on 0b0f84985 running.
+- OPEN: w3Tower.test.ts is slow (34.5 min on CI), not stuck; first in its share; lock and ~400 test files on 0b0f84985 running.
 - Live levels stay TO THE PIXEL but for the list in the archive page.
-- AFTER B: heldcheck eab30d02a, chasePiece 288, threadPiece 288, lampPiece 66, heroMidRead widened; REL-52's route change; swing vines tied to nothing (one before/after to the lead); 5-4 x 13,230 and 15,749.
+- AFTER B: heldcheck 49e3056a5, chasePiece 288, threadPiece 288, lampPiece 66, heroMidRead widened; REL-52's route change; swing vines tied to nothing (one before/after to the lead); 5-4 x 13,230 and 15,749.
 
-## WORLD 6 (plan `design/v2/w6-plan.md`; base t-eng-w6a bb6d6ce106969284caacbdac67cd488f7b4c79fd)
+## WORLD 6 (plan `design/v2/w6-plan.md`; base t-eng-w6a ecc62b32cf1e15e4c9eb03eb244f84bf11ee9110, nine skies in, ACCEPTED; the earth takes each hour's light next)
 | Level | Who | Where it is |
 |---|---|---|
 | 6-1 | DIRECT-61 | plan GO; playable 12:15; READ-2 takes a first cold look; first gray against a bank |
 | 6-2 | DIRECT-62 | all ten beats play end to end (041298804); the inch CHECKED from stills; too easy, beats 7 to 9 harder; white light, wet undersides, paler root |
-| 6-3 | DIRECT-63 | plan GO 10:59 (15691eab1); beats 7 to 9 first, stills 12:15 |
-| 6-4 | DIRECT-64 | plan GO 11:04 (093d58389; mast at the start, his own footprints lead home); needs three tide cures 11:50; out and back 12:30 |
+| 6-3 | DIRECT-63 | all nine beats laid, too easy, made harder by decisions; may merge t-eng-w6herd hashes as announced; stills 12:15 |
+| 6-4 | DIRECT-64 | gray road out and back CHECKED (skip over the mast closed); waits for ENG-W6TIDE: his dug hole must look open FIRST, then the four needs, 11:50; the two tall walls get the great root body, no new painting |
 | 6-6 | DIRECT-58 | plan only, 11:40 |
-| 6-8 | DIRECT-68 | made, not running (limit on running sessions): ONE message when places are free, never a second session |
-| 6-5, 6-7, 6-9 | nobody yet | when their pieces are in the base |
-Pieces ACCEPTED by eye (each still owes lock, bots, faults): the V; claw (stilt legs to come, 11:15); tide and long look c6c66f598; herd 32ecfacc5 (far herd, trembling water 11:50); basket 1f796e3ed; fireflies a64dc32b4 (looks);
+| 6-8 | DIRECT-68 | running since 11:05; plan 11:38 |
+| 6-5, 6-9 | DIRECT-65 (session_01FhBbYLFMSjHqHmL8Qvgn4g), DIRECT-69 (session_01FhBbYKoVhBZEm1dN6K35jS) | made 11:09, start refused (limit on running sessions): ONE message each when places are free, never a second session |
+| 6-7 | nobody yet | when the three wheels are in the base |
+Pieces ACCEPTED by eye (each still owes lock, bots, faults): the V; claw 4b0913069 with stilt legs; tide and long look c6c66f598; herd 32ecfacc5 (far herd, trembling water 11:50); basket 1f796e3ed (all); fireflies 5aedf475f;
 leaf pull-together b128ea5a5; brushstroke add45427f (pictures sent to Matt 10:53). Mud: move yes, look by ART-W6; teaching cards by the deed (ENG-W6MUD, `unless`/`does`). ENG-W6A's list: V jobs (a) to (d), skies, the help ladder's line for a spear, joins.
 
 ## WORLD 7
