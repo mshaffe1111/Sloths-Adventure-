@@ -206,7 +206,7 @@ test('hall 6: he hops over the hole on to the far piece and stands: the three st
   // (a run along the first piece, a hop at its end, a second one in the air)
   while (t.x() < 210) { t.sim.frame({ right: true }); see(); }
   for (let i = 0; i < 90 && !(i > 5 && t.sim.p.grounded); i++) { t.sim.frame({ right: t.x() < 540, press: i === 0 || i === 11, jump: true }); see(); }
-  for (let i = 0; i < 40 && t.x() > 560; i++) { t.sim.frame({ left: true }); see(); }
+  for (let i = 0; i < 40 && t.x() > 500; i++) { t.sim.frame({ left: true }); see(); }
   for (let i = 0; i < 5; i++) { t.sim.frame({}); see(); }
   assert.ok(t.sim.p.grounded && colAt(HALL6, t.x()) === 2 && Math.abs(t.y()) < 8, `he is at ${t.x().toFixed(0)}, ${t.y().toFixed(0)}`);
   for (let i = 0; i < 150; i++) { t.sim.frame({}); see(); }
