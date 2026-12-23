@@ -1,0 +1,40 @@
+6-6 at e7cfd4dcd21136c878f288bf50dc713f0a12d879 (the night's hash), Normal, layout 1, written 5:31 PM ET.
+ONE WHO KNOWS IT, tries a run, sure / ordinary / child: 0.9 / 0.6 / 2.4. = late bots 0.86 / 0.42 / 2.18 + leaps 0 / 0.18 / 0.25 (as at f5b13bffc, the banks there not run again). LEFT OUT of the bots' number: 0.44 / 0.11 / 1.03 a run lost lying still, afloat, against a far bank (x 6,601 and 20,550; 66 and 68 px out of the water): the bot does not jump out. Somebody who holds his thumb right through the pool of beat 3 and jumps at the bank: 0 of 68 lost, by when he sets off.
+Crossings of beat 7, riding the high light and diving under the low one (100 goes a row): sure 6 / 4 / 6 lost, ordinary 6 / 5 / 8, child 7 / 5 / 4; all at the way in. The new low bunch at x 14,308: nobody lost anything there.
+
+expert own | down 150, 180, 210, 250 px before | mean of the late four; (put past)
+   beats 1, 2                 0.0 | 0.0 0.0 0.0 0.0 | 0.0 
+   3: x 4,650-6,730           0.0 | 1.33 0.0 0.0 0.0 | 0.33 (4)
+   4: to 11,640               0.0 | 0.0 0.0 0.0 0.0 | 0.0 
+   5a: the light that comes   0.0 | 0.04 0.25 0.0 0.04 | 0.08 
+   5b: roots over the dark    0.08 | 0.04 0.12 0.04 0.04 | 0.06 
+   6 the leap                 0.25 | 0.17 0.33 0.21 0.58 | 0.32 
+   6b bars, limbs             0.0 | 0.0 0.08 0.08 0.08 | 0.06 
+   7 crossings                0.08 | 0.12 0.17 0.08 0.04 | 0.1 
+   7 he goes first            0.0 | 0.0 0.0 0.0 0.0 | 0.0 
+   8 crux                     0.08 | 0.38 0.12 0.5 0.33 | 0.33 
+    ALL [0.5, 2.08, 1.08, 0.92, 1.12] mean 1.3
+adult own | down 150, 180, 210, 250 px before | mean of the late four; (put past)
+   beats 1, 2                 0.0 | 0.0 0.0 0.0 0.0 | 0.0 
+   3: x 4,650-6,730           0.0 | 0.29 0.08 0.04 0.04 | 0.11 
+   4: to 11,640               0.0 | 0.0 0.0 0.0 0.0 | 0.0 
+   5a: the light that comes   0.0 | 0.0 0.0 0.0 0.0 | 0.0 
+   5b: roots over the dark    0.0 | 0.0 0.0 0.0 0.0 | 0.0 
+   6 the leap                 0.0 | 0.0 0.0 0.0 0.0 | 0.0 
+   6b bars, limbs             0.0 | 0.04 0.0 0.0 0.0 | 0.01 
+   7 crossings                0.0 | 0.08 0.21 0.0 0.04 | 0.08 
+   7 he goes first            0.0 | 0.0 0.0 0.0 0.0 | 0.0 (50)
+   8 crux                     0.0 | 0.54 0.25 0.17 0.33 | 0.32 (1)
+    ALL [0.0, 0.96, 0.54, 0.21, 0.42] mean 0.53
+child own | down 150, 180, 210, 250 px before | mean of the late four; (put past)
+   beats 1, 2                 0.0 | 0.0 0.0 0.0 0.0 | 0.0 
+   3: x 4,650-6,730           0.0 | 1.71 1.25 0.75 0.75 | 1.11 (11)
+   4: to 11,640               0.0 | 0.0 0.04 0.0 0.0 | 0.01 
+   5a: the light that comes   0.0 | 0.0 0.04 0.0 0.0 | 0.01 
+   5b: roots over the dark    0.0 | 0.17 0.04 0.33 0.29 | 0.21 
+   6 the leap                 0.17 | 0.0 0.17 0.17 0.21 | 0.14 
+   6b bars, limbs             0.0 | 0.0 0.0 0.0 0.0 | 0.0 
+   7 crossings                0.0 | 0.08 0.04 0.25 0.17 | 0.14 
+   7 he goes first            0.0 | 0.17 0.04 0.0 0.0 | 0.05 (58)
+   8 crux                     0.17 | 2.83 0.83 1.04 1.46 | 1.54 (3)
+    ALL [0.33, 4.96, 2.46, 2.54, 2.88] mean 3.21
