@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8. Rewritten Wed 12-23, 6:27 AM ET, day started.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8. Rewritten Wed 12-23, 6:51 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 The lead's branch is `claude/practical-hopper-ddpvwh` (this session can push only there). Helpers read RULES.md, the cards and the methods from
@@ -9,8 +9,8 @@ The lead's branch is `claude/practical-hopper-ddpvwh` (this session can push onl
 **HIS BAR (5:56 PM, on the live 4-9):** "4-9 is just thrown together. This is just AI alop. Dont know where to climb... dont ever half ass a level like this again". No level goes out until the lead
 has gone through it at phone size, start to finish, both shapes, AND Matt has seen pictures of it. PR only on his word "push".
 
-1. **LIVE**: 0.10.19 (5-1 to 5-4), main 88d80496dd59e30cd42f8ec00318cedcddba80fa, APK v0.10.19-64.
-2. **0.10.20 (the cures of 4-9 and 5-1 to 5-4) = PR #97, opened 6:20 AM on his word, mergeable clean; HE MERGES. Then: deploy ran, live shows 0.10.20, APK on Releases.** Branch release-0.10.20, head 809bdd72d59e953ee3e9c36f55038f3ff2a8405d;
+1. **GOING LIVE**: 0.10.20, merged by Matt 6:26 AM, main ba83039a1708e9db2fc63feadcbb327c9171e13c. APK v0.10.20-65 is on Releases (CHECKED 6:50). Website publish run 51320866558 still running 6:50, nothing red; next look 7:21.
+2. **0.10.20 (the cures of 4-9 and 5-1 to 5-4) = PR #97, opened 6:20 AM on his word, MERGED 6:26 AM.** Branch release-0.10.20, head 809bdd72d59e953ee3e9c36f55038f3ff2a8405d;
    candidate 4f2bc17107e68a3a81bffe6f2932220d0468a828 (after it only reference/ changes).
    - Full run https://github.com/mshaffe1111/Sloths-Adventure-/actions/runs/51244576384 SUCCESS (CHECKED). REL-52's own list green on the locked packages (REPORTED). Played by the lead on the candidate, both shapes (CHECKED):
      4-9 194.1 s 0 hearts; 5-1 176.1 s 0; 5-2 135.3 s 1; 5-3 144.8 s 2; 5-4 207.4 s 2.
@@ -39,6 +39,16 @@ has gone through it at phone size, start to finish, both shapes, AND Matt has se
    (h) floorsee on other stages then CI; 5-4's bough x 6,777 and the 43 stretches; (i) ENG-LIGHT: crown rows 5-5 and 5-9, fading-foot test, six catalog rows, 5-7's near-black far trees (w5twi1-far.webp);
    (j) seven old-level test files rewritten, unused pieces deleted; (k) 5-4's picture memory and upright frame; test link file packing (440 at most, J7.1 reads 438);
    (l) the finish camera puts the door's orchid behind the progress bar (every world; seen again in 5-7 sideways); 1-10's lair 561 pictures, limit 400: ask live main; 8-4 dark from its first step (World 8's rebuild).
+
+## THIS MORNING (6:26 to 6:51 AM)
+- J8 = 2aefee46341bb50ef3b40d19e34e78059fab1ea7 (0.10.20 + the five levels), given to all lanes. Types, build, lock pass (only 5-7, 5-8 moved); about 830 of 1,099 test files run (REPORTED). Red: heroMidRead (cured on d00b033fe), old-piece
+  tests (code being deleted), w5ReachPieces 8 (its planted fault no longer bites 5-7). Still to join: main's merge commit ba83039a1, the test link asks for it.
+- RULED BY THE LEAD: 5-9's crux = room 13 (backward tune, long leap, high door). 5-6's list of nine places, six rebuilt (knoll, bridge, terrace, low butler, raft, over the top, fallen log). 5-5: three leaps land level, crux 35 to 45% ordinary, child at most
+  65%. 5-6 amber evening, 5-9 violet with a dawn strip (t-eng-light 217b700d1; pictures sent to Matt 6:45), five things to better. realPlay 8: a listed gate is played, two planted faults.
+- The shared hand: 145efc5cd42e8f938a4dbcc6fb6c9d4777e7e43c (t-direct-58, tools/difficulty/hand.ts). Test link packing: 109 of 480 files free, on REL-52's machine only until Matt's line; INLINE_KB 112.
+- **WORLD 6**: Matt's games 6:34 AM (`design/v2/w6-choice/matt-picks.txt`); brief briefs-1223/w6-pitch.txt; three pitches READ WHOLE by the lead and copied here (`design/v2/w6-pitch-1.md` c17c0eccf, `-2.md` 8f2898de1, `-3.md` 93ef556cc);
+  the page `design/v2/w6-pitches/index.html`. The lead's own picks: 6-1 P1, 6-2 P1, 6-3 P3, 6-4 P3, 6-5 P2, 6-6 P2, 6-7 P1, 6-8 P1, 6-9 P1. RULED: gray water costs one heart and the last root. If 6-6 is P2, W6_MID is cut in two.
+  After his mains: the lead writes w6-plan.md (main + best of the other two), then pieces first: join t-eng-swim, rings then spear, light clears water, the claw catch.
 
 ## Lanes (all on Opus 5.6; all running from 6:26 AM 12-23 but the resting ones)
 DIRECT-55 session_01FhBbYMTA8EL4Qp4ya7AH7K | DIRECT-56 session_01FhBbYKFw9T7FoCtTwYtyMt | DIRECT-57 session_01FhBbYNQ57hHgAAczi5PGfS | DIRECT-58 session_01FhBbYM5cpzCauXkxtV3aSX |
@@ -75,8 +85,8 @@ A FRAME FIGURE COUNTS ONLY from pairwalk.mjs of e3d276853 (each side in its own 
 - CALLS OF THIS SIZE ARE THE LEAD'S (Matt 12-21 5:48 PM: "Hey, I'll let you decide things like this."): decide, tell him in one line.
 
 ## Waiting on Matt
-- His merge of PR #97.
-- "ready" for the first painting tap (at most $8.94 for both), his World 6 picks (https://claude.ai/artifact/E3Ha64rC2nVs6M8xRPLJBY), how World 5's difficulty and the swim feel, whether later World 5 falls should cost a life.
+- WORLD 6 MAINS: one of three pitches a level, page https://claude.ai/artifact/R4iU5UAGsTMVTqSZVWHqih (asked 6:50 AM). His line in REL-52's chat: "yes, you can push to t-eng-linkpack" (its session may push only release-0.10.20).
+- "ready" for the first painting tap (at most $8.94 for both), how World 5's difficulty and the swim feel, whether later World 5 falls should cost a life.
 - PARKED: main still carries the pre-12-03 CLAUDE.md, laws hook and lead notes; the current ones ride in with a release, docs only, on his word.
 - Test link EnK5hmtGubQeKhKEdgignb is still 1:53 PM 12-22's build.
 
