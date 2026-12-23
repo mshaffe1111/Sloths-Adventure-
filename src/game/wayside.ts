@@ -214,7 +214,7 @@ export const WAYSIDE: Record<number, WorldWay> = {
   6: {
     stages: {
       2: dot('start', 'I\'m not afraid of black water. I\'m afraid of what lives in it and has opinions.'),
-      3: dot('half', 'From up here the water looks like a mirror. It looks back, mostly.'),
+      // (3: none. The mirror line went with the old 6-3, the lead, 12-23: the hand-made one says its own, direct/level63.ts)
       5: dot('start', 'I\'m saving a joke for the halfway. A real one. Don\'t let me forget it.'),
       // (Flicker lights the roots from here on: STORY-REVIEW-2026-10-27.md item 6, word for word)
       6: flicker('start', 'Don\'t look at me. Look where I\'m lighting.'),

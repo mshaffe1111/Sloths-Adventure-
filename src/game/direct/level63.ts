@@ -163,22 +163,22 @@ function lay63(s: Setting): { layout: DirectLayout; marks: Marks63 } {
   water('clear');
   for (const k of [0.2, 0.45, 0.7, 0.95]) b.petals.push(petal(x + 330 * k, 0, 266 - 130 * k * k));
   { w.roots = [{ x0: x, x1: x + BAR.w, up: BAR.up }]; x += 330; w.roots = [...w.roots, { x0: x, x1: x + 170, up: 60 }]; x += 170; }
-  const a = x, hi = [bough(a + 66, a + 390, 146), bough(a + 390 + E(125), a + 485 + E(125), 256)];
+  const a = x, hi = [bough(a + 66, a + 270, 146), bough(a + 270 + E(104), a + 362 + E(104), 250), bough(a + 362 + E(212), a + 454 + E(212), 350)];
   top = 84;
   backs({ who: 'turtle', g: 90, hold: 2.5 }, { who: 'calf', g: 72, by: 80 }, { who: 'turtle', g: 100, hold: 2.4 });
   top = 118;
   heron(82, HIGH.heron, 280, HIGH.ledge, { flag: 90 });
-  // (the road goes on up, over her: he may turn back up onto it from the ledge too, but the prize at its end is a leap from the road alone)
-  hi.push(bough(hi[1].x1 + E(135), hi[1].x1 + E(135) + 96, 370)); hi.push(bough(hi[2].x1 + E(165), hi[2].x1 + E(165) + 110, 440, easy ? {} : { crumble: true })); hi.push(bough(hi[3].x1 + E(185), hi[3].x1 + E(185) + 170, 474));
-  for (const [i, q] of hi.entries()) if (i > 0 && i < 4) b.petals.push(petal((q.x0 + q.x1) / 2, q.up));
-  { const q = hi[4], cx = (q.x0 + q.x1) / 2; for (let i = 0; i < 10; i++) b.petals.push(petal(cx + 74 * Math.cos((i * TAU) / 10), q.up, 104 + 70 * Math.sin((i * TAU) / 10))); b.hearts.push({ x: Math.round(cx), floor: SEA - q.up - 70 }); }
+  // (the road goes on over her ledge: he jumps off her head under it with room to spare, and from the ledge no double jump reaches it: only the road leads on)
+  { const L = herons[herons.length - 1].ledge; hi.push(bough(L.x0 - 60, L.x0 + 44, 460), bough(L.x0 + 44 + E(160), L.x0 + 154 + E(160), 472, easy ? {} : { crumble: true }), bough(L.x0 + 154 + E(345), L.x0 + 324 + E(345), 502)); }
+  for (const [i, q] of hi.entries()) if (i > 0 && i < hi.length - 1) b.petals.push(petal((q.x0 + q.x1) / 2, q.up));
+  { const q = hi[hi.length - 1], cx = (q.x0 + q.x1) / 2; for (let i = 0; i < 10; i++) b.petals.push(petal(cx + 74 * Math.cos((i * TAU) / 10), q.up, 104 + 70 * Math.sin((i * TAU) / 10))); b.hearts.push({ x: Math.round(cx), floor: SEA - q.up - 70 }); }
 
   // 4 FOUR ASLEEP: one never stirs, one yawns toward him, one yawns once he is on it, one at its far end as he comes
   beat('4 four asleep');
   say(x + 20, LINES_63.caiman);
   bank(180, 130, { p: [90] }); bank(200, 64, { p: [100] });
   water('clear');
-  backs({ who: 'caiman', g: 72 }, { who: 'caiman', g: 64, face: 'left', yawns: 'near' }, { who: 'caiman', g: 92, yawns: 'on' }, { who: 'caiman', g: 70, yawns: 'near' });
+  backs({ who: 'caiman', g: 72, face: 'left' }, { who: 'caiman', g: 64, face: 'left', yawns: 'near' }, { who: 'caiman', g: 92, yawns: 'on' }, { who: 'caiman', g: 70, yawns: 'near' });
   x += E(70); shore();
   bank(220, 60, { flag: 80, heart: 160 }); bank(180, 110, { p: [90] });
 
@@ -192,7 +192,7 @@ function lay63(s: Setting): { layout: DirectLayout; marks: Marks63 } {
   heron(86, HIGH.heron, 310, HIGH.ledge, { flag: 110, heart: 220 });
   bank(180, 104, { p: [90] });
   water('gray');
-  backs({ who: 'caiman', g: 78, yawns: 'on' }, { who: 'turtle', g: 70, hold: 2.4 }, { who: 'calf', g: 74, by: 80 });
+  backs({ who: 'caiman', g: 78, yawns: 'on' }, { who: 'turtle', g: 44, hold: 2.6 }, { who: 'calf', g: 74, by: 80 });
   root(92, 140, 70);
   backs({ who: 'caiman', g: 66, face: 'left', yawns: 'near' }, { who: 'turtle', g: 110, hold: 2.3 }, { who: 'turtle', g: 98, hold: 2.3 });
   x += E(88); shore();
@@ -221,13 +221,15 @@ function lay63(s: Setting): { layout: DirectLayout; marks: Marks63 } {
   backs({ who: 'turtle', g: 72, hold: 2.4 });
   heron(84, HIGH.heron, 380, HIGH.ledge, { p: [120, 250] });
   water('gray'); b.petals.push(petal(x + E(118) / 2, HIGH.ledge, 84)); x += E(118); shore();
-  say(x + 10, LINES_63.run);
+  const runAt = x + 10;
   bank(180, 134, { p: [90] });
   const lipBank = bank(280, 68, { flag: 80, heart: 160 });
 
   // 8 THE STAMPEDE. It sets off when he steps on the first of them
   beat('8 the stampede');
   const lip = x;
+  // (it goes as he steps on the second of them: nothing to read while he hops)
+  beats[6].says!.push({ x: runAt, text: LINES_63.run, story: 'Dot', passX: lip + 200 });
   water('gray');
   const crux = herd({ hold: CRUX.hold, gap: CRUX.gap, lines: CRUX.lines, breath: HIGH.breath, goodbye: ['manatee', 'turtle', 'manatee', 'turtle', 'manatee', 'calf'] });
   shore();
