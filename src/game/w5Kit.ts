@@ -707,7 +707,19 @@ export function recordCake(stageId: string, store: CakeStore = cakeStore()): Cak
   return next;
 }
 
-export const anyCakeEaten = (store: CakeStore = cakeStore()): boolean => loadCakes(store).eaten > 0;
+/** a stage of World 5 cleared with nothing sniffed or sipped: it is off the record again (the count of all he ever ate stays) */
+export function forgetCakes(stageId: string, store: CakeStore = cakeStore()): void {
+  const r = loadCakes(store);
+  if (!r.stages.includes(stageId)) return;
+  try {
+    store?.setItem(CAKE_KEY, JSON.stringify({ ...r, stages: r.stages.filter((s) => s !== stageId) }));
+  } catch {
+    /* storage blocked: the record stays as it was */
+  }
+}
+
+/** is a stage of World 5 still on the record: a treat taken on it, and not yet cleared since without one */
+export const anyCakeEaten = (store: CakeStore = cakeStore()): boolean => loadCakes(store).stages.length > 0;
 
 /** the Queen's line about the cake (storyBosses.ts, World 5's guardian): true only if no cake was eaten in all of World 5 */
 export function queenCakeLine(eaten: boolean): string {

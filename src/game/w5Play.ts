@@ -5,6 +5,7 @@
  * steps them against Pokey each frame, and draws them (w5Look.ts: stand-ins until the World 5 art lands). The engine only hands it
  * what it needs through `W5Host`, as World 4 does (w4Play.ts).
  */
+import { inShy, TemptWatch } from './w5Tempt.ts';
 import { drawPetal } from './petalSprites.ts';
 import { drawPaintedButterfly } from './butterflySprites.ts';
 import { drawFx } from './bossFx.ts';
@@ -225,6 +226,8 @@ export class W5Play {
   private tugAt = -99;
   /** for the Trophy Room: trays punched away, and the times he wiggled free of a soft seat (the Silk Shaker badge) */
   private traysKnocked = 0;
+  /** what tempts him on this level, and what he said no to: the medals' count (w5Tempt.ts) */
+  private tempts: TemptWatch;
   private silkShed = 0;
 
   /**
@@ -276,6 +279,7 @@ export class W5Play {
     if (this.feast) warmFeast();
     this.silkLines = vines.filter((v) => v.silk);
     this.eaten = (w5.cakes ?? []).map(() => false);
+    this.tempts = new TemptWatch(w5);
     this.butlers = (w5.butlers ?? []).map(() => newButler());
     this.trayFly = (w5.butlers ?? []).map(() => null);
     this.threadAt = (w5.threads ?? []).map(() => -99);
@@ -916,17 +920,21 @@ export class W5Play {
     this.rude?.setEasy(!!h.easy);
     const creep = this.rude && this.soft.phase === 'free' ? this.rude.step(dt, h) : 1;
     if (this.pourFaces.length) this.rude!.view.pourers.forEach((s, i) => Object.assign(this.pourFaces[i], pourerFace(w5.rude!.pourers![i], s.x))); // ENG-W5T
+    // (a sniff or a sip is a treat taken: the record the Queen's medal reads, as the old cakes' was)
+    if (this.tempts.step(heroMid(p), heroFeet(p), { sniffed: this.feast?.st.sniff.done, cups: this.rude?.view.cuppers, sat: this.seat?.span ?? null })) h.ate?.();
     return { speed: sleepySpeed(this.sleepy) * creep, pull: this.pull };
   }
 
   /**
-   * what this run did, for the Trophy Room (badges.ts StageStats): cakes avoided (every tray punched away, and on a clear every cake
-   * left uneaten), petals picked from the orchids' cups while they were open, and the times the silk was shaken off
+   * what this run did, for the Trophy Room (badges.ts StageStats): what he said no to (w5Tempt.ts, on a clear: the cakes, cups and seats he came by and left
+   * alone; and every old tray punched away and cake left uneaten), flowers picked from the shy orchids by the road, petals from an old orchid's open cup, and the
+   * times the silk was shaken off; `tookTreat`: a cake sniffed or a cup drunk on the way
    */
-  tally(collectibles: readonly Collectible[], win: boolean): { cakesAvoided: number; orchidPetals: number; silkShed: number } {
-    const uneaten = win ? this.eaten.filter((e) => !e).length : 0;
+  tally(collectibles: readonly Collectible[], win: boolean): { cakesAvoided: number; roadOrchids: number; orchidPetals: number; silkShed: number; tookTreat: boolean } {
+    const uneaten = win ? this.eaten.filter((e) => !e).length + this.tempts.refused : 0;
     const orchidPetals = collectibles.filter((c) => c.collected && this.orchidOf.has(c.id)).length;
-    return { cakesAvoided: this.traysKnocked + uneaten, orchidPetals, silkShed: this.silkShed };
+    const roadOrchids = collectibles.filter((c) => c.collected && c.type === 'flower' && inShy(this.w5.shy, c)).length;
+    return { cakesAvoided: this.traysKnocked + uneaten, roadOrchids, orchidPetals, silkShed: this.silkShed, tookTreat: this.tempts.tookTreat || this.eaten.some((e) => e) };
   }
 
   /** the shy orchids, BEHIND him (drawBack only; w5Draw.test.ts checks it): the painted open and closed blooms standing on their floor, each
