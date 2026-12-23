@@ -5,6 +5,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import os from 'node:os';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { generateAllLevels } from './worldsData.ts';
 import { buildStage, builtOnGen2, generateStage, setBuildRepeatForTest, setLayoutVariant } from './stageGenerator.ts';
 import type { GeneratedStage } from './stageGenerator.ts';
@@ -17,7 +19,6 @@ import { gen2Model } from './gen2/pipeline.ts';
 import { fastFloor, FLOOR_FAST, FLOOR_TYPICAL, MODEL_FAST, MODEL_TYPICAL, modelStage, targetSeconds } from './stageTime.ts';
 import { asPlayed } from './extraStages.ts';
 import { modelPlayed } from './climbTime.ts';
-import { castRun } from '../../tools/inspect/castBots.ts';
 
 const levels = generateAllLevels().filter((l) => l.objectiveType !== 'boss_lair');
 const horizontal = levels.filter((l) => l.objectiveType !== 'ascent');
@@ -97,9 +98,11 @@ function oldStage(l: (typeof levels)[number], variant: number | null): Generated
  * model reads a few steps of it. No level leaves the test for that: such a one is PLAYED, by the typical bot and by the quick one, and held to the same seconds
  */
 const outAndHome = (l: (typeof levels)[number]): boolean => !!DIRECT_LEVELS[l.id] && l.travel === 'up' && l.objectiveType !== 'ascent';
+/** in a process of its own: the bots bring a page with them (headlessDom.ts), and with a page the level list hands this file other stages */
 function playedSeconds(id: string, bot: 'middle' | 'expert'): number {
-  const q = castRun(bot, 'normal', id, 1, 'touch', false, true);
-  return q.end === 'shrine' && !q.rescues ? q.time : NaN;
+  const r = spawnSync(process.execPath, ['--import', 'tsx', fileURLToPath(new URL('../../tools/inspect/castBots.ts', import.meta.url)), '--stage', id, '--bots', bot, '--setting', 'normal', '--seeds', '1', '--input', 'touch', '--json'], { encoding: 'utf8', maxBuffer: 1 << 26 });
+  const row = r.stdout.split('\n').find((l) => l.startsWith('{')), q = row ? (JSON.parse(row) as { end: string; rescues: number; time: number }) : undefined;
+  return q?.end === 'shrine' && !q.rescues ? q.time : NaN;
 }
 
 test('every ordinary stage takes the typical player at least 125 s and the quick player at least 95 s (all 100 stages, several layouts)', () => {
