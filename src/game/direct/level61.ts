@@ -36,7 +36,9 @@ const line = (id: string): string => {
 export const LINES_61 = Object.fromEntries(Object.entries(LINE_IDS_61).map(([k, id]) => [k, line(id)])) as Record<keyof typeof LINE_IDS_61, string>;
 
 /** the water's top, and its bed */
-export const SEA = 1600, BED = SEA + 330;
+export const SEA = 1600, BED = SEA + 250;
+/** the world ends a little under the sand and the view never looks past it: upright the gray under him is a quarter of the picture and not half (the lead, 12-23) */
+const HEIGHT = BED + 40;
 /** a petal floats this far over its floor (lay.ts PETAL_UP) */
 const PETAL = 34;
 type Pt = { x: number; floor: number };
@@ -53,7 +55,7 @@ const petal = (x: number, u: number, over = PETAL) => ({ x: Math.round(x), floor
 /** the petals of a hop from height a to height b over a gap x0..x1: up, over, down */
 const hop = (x0: number, x1: number, a: number, b: number) => { const w = x1 - x0, m = Math.max(a, b); return w < 120 ? [petal(x0 + w / 2, m, 100)] : [petal(x0 + w * 0.15, m, 80), petal(x0 + w * 0.5, m, 112), petal(x0 + w * 0.85, m, 80)]; };
 /** petals along a sine in or over the water: `n` of them, `every` px apart, `d(u)` px under its top */
-const curve = (x0: number, n: number, every: number, d: (u: number) => number): Array<[number, number]> => Array.from({ length: n }, (_, i) => [x0 + i * every, Math.round(SEA + d(i / (n - 1)))]);
+const curve = (x0: number, n: number, every: number, d: (u: number) => number): Array<[number, number]> => Array.from({ length: n }, (_, i) => [x0 + i * every, Math.round(SEA + Math.min(d(i / (n - 1)), BED - SEA - 50))]);
 /** World 6's root arch in clear water, a sandbar under each foot (swimHarness.ts's own numbers) */
 const arch = (x: number, flip = false) => ({ n: 'root-arch' as const, x, b: SEA + 120, w: 470, flip });
 const bars = (x: number): Floor[] => [-170, 170].map((d) => ({ x0: x + d - 62, x1: x + d + 62, y: SEA + 112 }));
@@ -90,8 +92,8 @@ const uneven = (x: number, ws: readonly number[], gs: readonly number[], us: rea
 };
 /** the numbers the two settings differ in */
 export const EASE = {
-  normal: { g: 146, stump: 106, crux: { w: [100, 140, 118, 96, 150, 190], g: [96, 108, 142, 84, 78, 108, 100], every: 2.95, turn: 1.2, rings: 1, order: [4, 3], alone: [2], up: [22, 40, 22, 70, 24, 30] }, mud: 168 },
-  easy: { g: 72, stump: 140, crux: { w: [132, 140, 150, 140, 150, 190], g: [66, 72, 72, 72, 72, 66, 60], every: 3.4, turn: 3.4, rings: 1, order: [2], alone: [], up: [22, 22, 40, 22, 24, 40] }, mud: 120 },
+  normal: { g: 146, first: 150, stump: 110, crux: { w: [100, 140, 118, 96, 150, 190], g: [96, 108, 142, 84, 78, 108, 100], every: 2.95, turn: 1.2, rings: 1, order: [4, 3], alone: [2], up: [22, 40, 22, 70, 24, 30] }, mud: 168 },
+  easy: { g: 72, first: 96, stump: 140, crux: { w: [132, 140, 150, 140, 150, 190], g: [66, 72, 72, 72, 72, 66, 60], every: 3.4, turn: 3.4, rings: 1, order: [2], alone: [], up: [22, 22, 40, 22, 24, 40] }, mud: 120 },
 } as const;
 /** the boards of the fall: how long and how high they are (485: an upright phone shows about 430 under his feet, so nothing of the clear water); the ledge he drops onto them from,
  *  227 over them: whoever hears them creak and turns back cannot hop up again (a kid did, and stood over the hole: the bots, 12-23); the gate behind them, its top and its foot over the water */
@@ -113,9 +115,9 @@ function lay61(s: Setting): { layout: DirectLayout; marks: Marks61 } {
   // 1 THE GATE. CLEAR WATER BEFORE ANY GRAY, on the only road: a sunken limb across it, knee deep, fish and sand far under it, in and out as he likes (the lead, 12-23: "blue is
   //   fine" before "gray is not", without a word). He wades here and never swims: his surprise is kept for the fall. Then up the root steps, and
   //   the high root starts with two gaps over more of it: a miss is a splash
-  const KNEE = SEA + 40, DEEP = SEA + 230, clear = (x0: number, x1: number, fish: number, petals: Array<[number, number]>) => ({ kind: 'clear' as const, x0, x1, y: SEA, bed: DEEP, fish, petals });
+  const KNEE = SEA + 40, DEEP = SEA + 200, clear = (x0: number, x1: number, fish: number, petals: Array<[number, number]>) => ({ kind: 'clear' as const, x0, x1, y: SEA, bed: DEEP, fish, petals });
   const knee = (x0: number, x1: number): Floor[] => [{ ...bough(x0, x1, SEA - KNEE) }, { x0, x1, y: DEEP }];
-  const high = [bough(1270, 1480, 150), bough(1590, 1790, 150), bough(1900, 2600, 150), bough(2600, 3140, 137)];
+  const high = [bough(1270, 1480, 150), bough(1590, 1790, 150), bough(1900, 2560, 150), bough(2560 + E.first, 3140, 137)];
   beat('1 the gate', 0, 2100, {
     floors: [ground(0, 340, 60), ...knee(340, 830), ground(830, 1090, 60), ground(1090, 1270, 137), ...knee(1270, 1840), ground(1840, 2100, 60), ...high.slice(0, 3)],
     water: [clear(340, 830, 4, [[600, SEA + 4]]), clear(1270, 1840, 4, [[1535, SEA + 4], [1680, SEA + 4]])],
@@ -123,12 +125,13 @@ function lay61(s: Setting): { layout: DirectLayout; marks: Marks61 } {
     says: [dot(300, LINES_61.bell, { passX: 860 })],
     petals: [petal(900, 60), petal(1080, 60, 90), petal(1180, 137), ...hop(1480, 1590, 150, 150), ...hop(1790, 1900, 150, 150), petal(1960, 60)],
   });
-  // 2 THE HIGH ROOT, one long safe limb, low enough that a phone held sideways shows the water under it: the first otter comes up right under his feet
+  // 2 THE HIGH ROOT, low enough that a phone held sideways shows the water under it: the first otter comes up right under his feet, and cannot reach him; the next
+  //   comes up through the one gap in the root, and can (the lead, 12-23: a hard place early, one otter and one gap)
   beat('2 the high root', 2100, 3140, {
     floors: [high[3]], water: [gray(2100, 3140)],
-    rings: [{ at: 2350, up: 'otter', high: 112 }, { at: 2880, up: 'otter', high: 100 }],
-    says: [dot(2930, LINES_61.rings, { on: RINGS_SEEN, passX: 3900 })], flags: [at(2160, 150)],
-    petals: [petal(2330, 150), petal(2670, 137), petal(3060, 137)],
+    rings: [{ at: 2350, up: 'otter', high: 112 }, { at: 2560 + E.first / 2, up: 'otter', high: 270, every: 3, from: 430 }],
+    says: [dot(2400, LINES_61.rings, { on: RINGS_SEEN, passX: 3900 })], flags: [at(2160, 150)],
+    petals: [petal(2330, 150), petal(2800, 137), petal(3060, 137)],
   });
   // 3 THREE STUMPS. The first gray is narrow and a step down. Low: the stumps, rings in one gap at a time. High: wider leaps over the same gray, out of any otter's reach
   const s3 = 3900, r3 = row(s3, 3, E.stump, g, 22), e3 = r3.end;
@@ -204,11 +207,14 @@ function lay61(s: Setting): { layout: DirectLayout; marks: Marks61 } {
   // 7 BOARDS AGAIN, over water he can see to the bottom of: stand still and drop in, or run on along the bough and dive off its end. Then the mud
   const w7 = f6 + 900, e7 = w7 + 2900, m7 = w7 + 1130, b7: [number, number] = [w7 + 100, w7 + 460];
   const roots7: Root[] = [{ x0: w7, x1: w7 + 90, up: 20 }, ...(easy ? [330, 690, 1060] : [330, 690]).map((q) => w7 + q).map((x) => ({ x0: x, x1: x + 140, up: 22 })), ...Array.from({ length: 6 }, (_, k) => { const x = e7 - (6 - k) * (140 + E.mud); return { x0: x, x1: x + 140, up: 22 }; })];
-  const up7 = [bough(w7, b7[0], 200), boards(b7[0], b7[1], 200), bough(b7[1], b7[1] + 330, 200)];
+  // (112 up: a phone held sideways shows 235 px under his feet, so the heart 80 deep is in the picture in both shapes)
+  const up7 = [bough(w7, b7[0], 112), boards(b7[0], b7[1], 112), bough(b7[1], b7[1] + 330, 112)];
   beat('7 boards again, then the mud', w7, e7, {
     floors: [...up7, bed(w7, e7)],
-    water: [{ kind: 'clear', x0: w7, x1: e7, y: SEA, bed: BED, fish: 6, mud: { from: 'right', at: m7 }, roots: roots7, petals: [...curve(w7 + 210, 2, 90, () => 60), ...curve(w7 + 480, 2, 90, () => 90), ...roots7.slice(4).map((q): [number, number] => [q.x0 - E.mud / 2, SEA - 126])] }],
-    says: [dot(m7 + 20, LINES_61.mud, { passX: m7 + 420 })], petals: [petal(b7[1] + 280, 200)],
+    water: [{ kind: 'clear', x0: w7, x1: e7, y: SEA, bed: BED, fish: 6, mud: { from: 'right', at: m7 }, roots: roots7, petals: [...[[-94, 84], [-46, 34], [46, 34], [94, 84]].map(([d, deep]): [number, number] => [Math.round(w7 + 210 + d), SEA + deep]), ...roots7.slice(4).map((q): [number, number] => [q.x0 - E.mud / 2, SEA - 126])] }],
+    says: [dot(m7 + 20, LINES_61.mud, { passX: m7 + 420 })], hearts: [{ x: w7 + 210, floor: SEA + 80 + 46 }],
+    // (THE TREASURE UNDER THE BOARDS: a heart under a dome of petals, in clear water, straight under them, so that he stands still on purpose. No petal on the bough past them:
+    //  nobody of 13 dropped in, they all ran on; DIRECT-57 and the lead, 12-23)
   });
   // 8 THE CRUX. In by two roads; the flag; six stumps and two otters, turn about: one in the gap past 2, one past 5, and 5 is one of the boards
   const i8 = row(e7 + 240, 5, 110, g, 22), k8 = i8.end, C = k8 + 330, x8 = uneven(C, E.crux.w, E.crux.g, E.crux.up), five = x8.roots[4];
@@ -254,7 +260,7 @@ function lay61(s: Setting): { layout: DirectLayout; marks: Marks61 } {
     if (own.length) (wet as { dress?: typeof wet.dress }).dress = [...(wet.dress ?? []), ...own];
   }
   return {
-    layout: { width: end, height: 2300, spawn: at(160, 60), exit: at(end - 170, 400), beats },
+    layout: { width: end, height: HEIGHT, spawn: at(160, 60), exit: at(end - 170, 400), beats },
     marks: { softWall: at(wall6 - 145, 40), sat: q6.roots[2], crux: { flag: C - 44, roots: x8.roots, gaps: x8.gaps, end: x8.end }, pools: [[P0, P1], [w7, e7]], walk: [W0, W1], second: b7, exit: end - 170 },
   };
 }

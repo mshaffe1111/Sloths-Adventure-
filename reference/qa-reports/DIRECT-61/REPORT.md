@@ -67,3 +67,10 @@ The whole suite, the lock, castBots seeds 1 to 40, drawcheck, frame time against
 - **The otter who sat** (ENG-W6BASKET) sits on 6b's third stump with his line. Stills `sat-upright.webp`, `sat-sideways.webp`.
 - **The blue fish is out**: an otter in each place it had.
 - Learned: the stump after ANY leap he cannot look out from first must catch two jumps (gap and stump 260 or more); a tall stump (70) catches a kid's double jump that sails over a low one; look at a fall's last ten frames before blaming the danger beside it.
+
+## The lead's three last things (1:00 PM), on World 6's third push 9c329d67d
+- **The treasure under the second boards**: a heart under four petals, 80 deep. The walk hangs 112 up now (was 200), so a phone held sideways shows them too. Stills `second-boards-upright.webp`, `second-boards-sideways.webp`. No bot takes the swim still (0 of 30: child 6, kid 12, adult 12, counted just before a 10 px move of the petals): they run for the door. Whether a child does is Matt's or a child's play to say.
+- **The early hard place**: one 150 px gap in the high root (Easy 96), an otter up through it. Whoever runs without reading loses a try there; the bots that read do not.
+- **The world ends 290 px under the water's top** (was 700): upright the gray is about a third of the picture. The pools are 250 deep (were 330). Still `ends-sooner-upright.webp`.
+- 6b's stumps 110 wide (were 106): one kid in 28 had been lifted there.
+- "Hold your thumb where you want to swim." is in. The dive line is 10 words (a move tip may have 8): OPEN, the lead's.
