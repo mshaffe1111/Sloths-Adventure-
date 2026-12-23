@@ -44,9 +44,6 @@ export interface Guide {
   stops: ReadonlyArray<{ x: number; y: number; light?: string }>;
 }
 export interface FirefliesRow {
-  /** how dark the beat is with every firefly at home (0..NIGHT.most; Easy NIGHT.easy of it). Each scattered bunch adds NIGHT.step. Unset: no dark of its
-   *  own (the beat's `dark` row says it, and another piece how deep; its lights are cut in that) */
-  night?: number;
   bunches?: readonly Bunch[];
   lanterns?: readonly Lantern[];
   guides?: readonly Guide[];
@@ -56,8 +53,11 @@ export interface FirefliesRow {
   /** the dry stretch where they settle on him */
   settle?: { x0: number; x1: number };
 }
+/** A NIGHT over a beat (direct/lay.ts Beat.nights): how dark it is with every firefly at home (0..NIGHT.most; Easy NIGHT.easy of it); each scattered bunch
+ *  adds NIGHT.step. A beat with none has no dark of its own (its `dark` row says it, and another piece how deep; the lights are cut in that) */
+export interface NightRow { night: number }
 /** a beat's row as the stage carries it (`barsAt`: its bars as they stand, set by layBars) */
-export interface FirefliesLaid extends FirefliesRow { x0: number; x1: number; barsAt?: Array<{ x: number; w: number; top: number; foot: number }> }
+export interface FirefliesLaid extends FirefliesRow { night?: number; x0: number; x1: number; barsAt?: Array<{ x: number; w: number; top: number; foot: number }> }
 
 export const BUG = {
   /** a bunch: half its size (Easy: this share of it), how many */
@@ -139,9 +139,9 @@ export function lightNamed(water: readonly OpenWaterRow[], id: string): { l: Wat
   for (const w of water) for (const l of w.lights ?? []) if (l.id === id) return { l, w };
   return null;
 }
-/** each beat's dark, for the veil (zones.ts 'dark'): its box is the beat's, the whole height of the world */
-export const nightZones = (rows: readonly FirefliesLaid[], height: number): Zone[] =>
-  rows.filter((r) => r.night !== undefined).map((r) => ({ kind: 'dark', x0: r.x0, x1: r.x1, top: -400, bottom: height + 400, baseY: height, dir: 1, period: 1, warn: 0, active: 1, force: 0, offset: 0, glow: true, night: true, lights: [] }));
+/** a night's dark, for the veil (zones.ts 'dark'): its box is the beat's, the whole height of the world */
+export const nightZone = (b: { x0: number; x1: number }, height: number): Omit<Zone, 'kind'> =>
+  ({ x0: b.x0, x1: b.x1, top: -400, bottom: height + 400, baseY: height, dir: 1, period: 1, warn: 0, active: 1, force: 0, offset: 0, glow: true, night: true, lights: [] });
 
 /** he cannot jump a wall this high (px): over his two jumps */
 const BARS_LEAST = 230;

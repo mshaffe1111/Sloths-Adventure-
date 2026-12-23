@@ -167,6 +167,10 @@ export interface PieceHost {
   travel?(row: import('./lookAlong.ts').TravelRow): void;
   // [/ENG-W6TIDE]
   // [ENG-W6HERD: pieces/neighboursPiece.ts]
+  /** where the neighbour of this name is now, and whether he stands on her; null: none of that name */
+  neighbourAt?(id: string): { x: number; carries: boolean } | null;
+  /** the middle of the water between the last two backs of herd `k` as they stroll, while both hold; else null */
+  herdGap?(k: number): number | null;
   /** he is thrown up at `up` px/s, and across at `vx` (unset: as he goes): a launch, never cut short as a tapped jump is */
   toss?(up: number, vx?: number): void;
   // [/ENG-W6HERD]
@@ -223,6 +227,10 @@ export interface StagePiece {
   veil?(host: PieceHost, out: import('./lightField.ts').VeilLight[]): number | void;
   /** [ENG-W6LIGHTS] the dark veil's own look while this piece is on the stage: its ink, his own light's radius, no loose fireflies of the veil's */
   readonly veilLook?: { ink?: string; heroR?: number; fireflies?: boolean };
+  /** [ENG-W6LIGHTS] who of this piece's may speak, and where he is now (GuideView.w5, speaker.ts): one list, kept up to date in place */
+  readonly guideThings?: readonly import('./dotGuideView.ts').GuideW5[];
+  /** (ENG-W6A) under the title card, once every sheet the stage asked for is in: what it draws from is made now, so nothing is baked in play */
+  settle?(): void;
   /** [ENG-W6LIGHTS] every piece of the stage has started, before its first picture */
   placed?(host: PieceHost): void;
   /** [ENG-W6LIGHTS] a priced drop at x puts him back here, not on the last ledge he left (Flicker's lantern); null: the ledge, as ever */
