@@ -450,13 +450,14 @@ export function curateStage(stage: CurateStage, opt: CurateOptions): CurateResul
 // ───────────────────────────── stages and kits ─────────────────────────────
 
 /**
- * The toy world's own goal, clock and width: World 5's as they stood when its seeds were curated (toySeeds.ts, 2026-10-29). It took them
+ * The toy world's own goal, clock, width and height: World 5's as they stood when its seeds were curated (toySeeds.ts, 2026-10-29). It took them
  * from the shipped 5-N, so the toy's layouts moved the day 5-3 became a hand-made level (0.10.19): a shipped level never moves the fixture.
+ * (the height with them since 12-23: 5-7 went from 900 to 4,400 as a tower, and the toy was rolled as one)
  */
-const TOY_CONFIG: Readonly<Record<string, Pick<LevelConfig, 'objectiveType' | 'targetCount' | 'timeLimit' | 'levelWidth'>>> = {
-  '3': { objectiveType: 'harvest', targetCount: 42, timeLimit: 0, levelWidth: 20600 },
-  '4': { objectiveType: 'vine_runner', targetCount: 1, timeLimit: 355, levelWidth: 21200 },
-  '7': { objectiveType: 'stealth', targetCount: 1, timeLimit: 370, levelWidth: 22100 },
+const TOY_CONFIG: Readonly<Record<string, Pick<LevelConfig, 'objectiveType' | 'targetCount' | 'timeLimit' | 'levelWidth' | 'levelHeight'>>> = {
+  '3': { objectiveType: 'harvest', targetCount: 42, timeLimit: 0, levelWidth: 20600, levelHeight: 900 },
+  '4': { objectiveType: 'vine_runner', targetCount: 1, timeLimit: 355, levelWidth: 21200, levelHeight: 900 },
+  '7': { objectiveType: 'stealth', targetCount: 1, timeLimit: 370, levelWidth: 22100, levelHeight: 900 },
 };
 /**
  * A stage key to build: `toy-N` is the toy world (src/game/gen2/toyWorld.ts) at stage 5-N with its own goal, clock and width (TOY_CONFIG); `W-S` is the real stage with its
