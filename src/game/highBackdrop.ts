@@ -25,8 +25,8 @@ export const HIGH = {
 } as const;
 
 /** the climb as the engine tells it: his ground's height (world y), how far over it the level goes, and the crown row's `from` and `over` */
-export interface Climb { floor: number; rise: number; from: number; over: number }
-export interface High { /** how far the near row has sunk, and the far country (view px) */ near: number; far: number; /** how much the tops have come in */ k: number; /** how high, 0 to 1 */ u: number }
+export interface Climb { floor: number; rise: number; from: number; over: number; trees?: boolean }
+export interface High { /** how far the near row has sunk, and the far country (view px) */ near: number; far: number; /** how much the tops have come in */ k: number; /** the great trees stand on over them to the very top (the crown row's `trees`) */ trees: boolean; /** how high, 0 to 1 */ u: number }
 
 /** what the backdrop does with the camera's top at `camY`, in a view `vw` by `vh`; `ps` the strips' scale. Null: he is at his ground, or on no climb */
 export function highOf(c: Climb | null, camY: number, vw: number, vh: number, ps: number): High | null {
@@ -35,7 +35,7 @@ export function highOf(c: Climb | null, camY: number, vw: number, vh: number, ps
   if (up <= 0) return null;
   // (the tops come in by where HE is, held either way: by the view's own rest, upright they came 130 px of climbing later, over a black gap under 5-9's landing)
   const s = Math.min(1, Math.max(0, (c.floor - camY - vh * HIGH.rest.wide - c.from) / c.over)), u = Math.min(1, Math.max(0, (up - c.from) / Math.max(1, c.rise - c.from)));
-  return { near: Math.max(0, up - Math.max(0, c.from - HIGH.lead)) * HIGH.near, far: HIGH.far * u * 720 * ps, k: s * s * (3 - 2 * s), u };
+  return { near: Math.max(0, up - Math.max(0, c.from - HIGH.lead)) * HIGH.near, far: HIGH.far * u * 720 * ps, k: s * s * (3 - 2 * s), u, trees: !!c.trees };
 }
 
 const URLS = { back: new URL('../assets/backdrops/w5high-back.webp', import.meta.url).href, front: new URL('../assets/backdrops/w5high-front.webp', import.meta.url).href };
