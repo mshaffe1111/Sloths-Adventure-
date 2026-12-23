@@ -18,6 +18,7 @@ import { validateStage } from './levelCheck.ts';
 import { pickupCheck } from './petalPass.ts';
 import { setDifficulty } from './difficulty.ts';
 import { DOT_LINES } from './dotLinesData.ts';
+import { RealPlay } from './realPlay.ts';
 
 const SETTINGS: Setting[] = ['normal', 'easy'];
 const cfg = () => ({ ...generateAllLevels().find((l) => l.id === '6-2' && !l.secret)!, unlocked: true });
@@ -119,4 +120,35 @@ test('planted: a root laid at a height that says neither, and a beat taken alone
   bad.beats.flatMap((b) => b.clawRoots ?? [])[1].y += 24;
   assert.doesNotThrow(() => layDirect(cfg(), r, 'normal'));
   assert.throws(() => layDirect(cfg(), bad, 'normal'), /V at x/);
+});
+
+test("the lead's law: had by the spear, or fallen in, and then nobody touches the phone: standing where he is put back costs nothing, however long", () => {
+  for (const s of SETTINGS) played(s, () => {
+    let had = 0;
+    for (const w of all(s, 'water').filter((q) => q.kind === 'gray')) for (const q of (w.roots ?? []).filter((k) => k.up < REACH)) {
+      const r = new RealPlay('6-2', 1), e = r.e as unknown as { lives: number }, life = () => r.p.hp + 100 * e.lives, name = `${s}: the root at x ${q.x0}`;
+      const put = (x: number, y: number) => Object.assign(r.p, { x, y, vx: 0, vy: 0, grounded: false, invincibleTimer: 0 }), run = (n: number) => { for (let i = 0; i < n; i++) r.frame({}); };
+      r.safe = false;
+      // (he comes from the bank before this water; then he stands on the root, a little in from its left end: not over the mud, that lies at the right ends)
+      put(w.x0 - 50, WATER - 140); run(25);
+      assert.ok(r.p.grounded, `${name}: he stands on the bank first`);
+      put(q.x0 + 50, WATER - q.up - 4);
+      const was = life();
+      let hit = -1;
+      for (let i = 0; i < 500 && hit < 0; i++) { r.frame({}); if (r.p.invincibleTimer > 1) hit = i; }
+      if (hit >= 0) had++;
+      run(20);
+      const now = life(), x = r.p.x;
+      assert.ok(was - now <= 1, `${name}: one heart at most (${was - now})`);
+      // (forty seconds, and nobody at the glass)
+      run(1200);
+      assert.equal(life(), now, `${name}: hurt again where he was put back, x ${Math.round(x)}`);
+      // and a fall into the gray off this root's end
+      put(q.x0 - 30, WATER - 6); run(60);
+      const back = life();
+      run(1200);
+      assert.equal(life(), back, `${name}: hurt again after a fall, at x ${Math.round(r.p.x)}`);
+    }
+    assert.ok(had >= 6, `${s}: the spear had him on ${had} roots: the test proves nothing with fewer`);
+  });
 });
