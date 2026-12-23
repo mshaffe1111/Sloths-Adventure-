@@ -40,18 +40,18 @@ Five new hand-made stages. They take the place of the old 5-5 to 5-9, which are 
 ## Known, and left for later
 - **5-5 is a little rougher than before.** Held upright, 5-5 draws about a quarter slower than 4-3 for the few seconds in which the gold turns to dusk; the level as a whole is level with 4-3. It is first after
   this release. (REL-51, `d9f4d8650`: that stretch 1.29 / 1.22 of 4-3, middle frame / slowest twentieth; the whole level 1.04 / 1.08, and 1.00 / 1.12 in a second walk; our bar is 1.2)
-- **The longest single stop on each level**, the most time between two pictures, new level against the live one (REL-51, `d9f4d8650`):
+- **Single stops: a little longer than before on most of the five.** The longest in 5-5 to 5-9 is 133 ms, no longer than 4-3's own (133 upright, 150 sideways). But in seven of the ten walks the new level's
+  longest stop is longer than the old level's; in 5-8 upright it is far shorter. Held upright, 5-6 and 5-7 have one a little longer than the levels they replace; 5-7's three are all at one place.
+  The longest time between two pictures, and in brackets how many of 80 ms or more; real clock, one walk of each whole level (REL-51, `d9f4d8650` against live 0.10.20):
 
-  | | upright, new / live | sideways, new / live |
-  |---|---|---|
-  | 5-5 | 133 / 117 ms | 117 / 83 ms |
-  | 5-6 | 117 / 100 | 100 / 100 |
-  | 5-7 | 100 / 67 | 83 / 83 |
-  | 5-8, 5-9, 4-3 | [FILL: REL-51] | [FILL: REL-51] |
-
-  Held upright, 5-6 and 5-7 also have a single stop a little longer than the levels they replace (117 against 100 and 100 against 67 thousandths of a second).
-  Of stops of 80 or more, 5-6 upright has one (the live one two), 5-7 upright three, all at one place (the live one none). One walk of each level.
-  A stop of 167 ms near 5-7's top, read on an earlier version, is gone.
+  | | upright, new | upright, live | sideways, new | sideways, live |
+  |---|---|---|---|---|
+  | 5-5 | 133 ms (6) | 117 (4) | 117 (10) | 83 (1) |
+  | 5-6 | 117 (1) | 100 (2) | 100 (4) | 100 (2) |
+  | 5-7 | 100 (3) | 67 (0) | 83 (1) | 83 (2) |
+  | 5-8 | 83 (4) | 200 (4) | 117 (6) | 67 (0) |
+  | 5-9 | 133 (6) | 100 (5) | 117 (6) | 83 (7) |
+  | 4-3, to compare | 133 (10) | | 150 (5) | |
 
 - **5-4's memory**, upright, pictures really unpacked: 334 MB while playing, and 396 for about a second and a half as the dusk comes in. The live game: 350, then 412 to the end. Better than live, still over our
   own rule of 300. (REL-51, `d9f4d8650`)
