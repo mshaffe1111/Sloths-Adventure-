@@ -476,6 +476,10 @@ export interface Platform {
   hung?: boolean | 'board';
   /** THE FLOOR THAT BREAKS: old planks on two ropes (plankWalk.ts; pieces/plankPiece.ts draws and sounds it): a 'fragile' floor in every rule (draw only) */
   planks?: true;
+  /** [ENG-W6TIDE] a wreck's wood (hull.ts): no sand and no weed lies on it under water (draw only) */
+  hull?: true;
+  /** planks, or a hung board, that hang on OLD BROWN ROPE, never on lianas (a leaf means: climb this). A number: tied there (y), to something painted that he can see */
+  ropes?: true | number;
   /** the art director's cut World 1 piece it is drawn as (w1CutArt.ts W1_CUT; gen2 World 1's w1Finish picks it) */
   cut?: string;
 }
@@ -692,6 +696,8 @@ export interface Collectible {
    *  from that platform's left end and top; the engine sets it there every step (ridePickups.ts), so it goes where the platform goes, and
    *  while its log is under a bank it is hidden with it, never drawn or picked up */
   rides?: { id: number; dx: number; dy: number };
+  /** a piece of the stage has hold of it (a petal on a sleeper's nose, basketRow.ts NapRow): shown where the piece puts it, not to be picked up or drawn to him until it lets go */
+  held?: true;
 }
 
 export interface Particle {
@@ -723,6 +729,8 @@ export interface FloatingText {
   life: number;
   maxLife: number;
   scale: number;
+  /** a thing it is never drawn over (world px): it stands beside it, `side` chosen as it is first drawn */
+  off?: { x0: number; x1: number; top: number; side?: -1 | 0 | 1 };
 }
 
 export interface Camera {

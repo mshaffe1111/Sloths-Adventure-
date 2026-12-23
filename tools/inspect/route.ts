@@ -13,6 +13,7 @@ import { NET, netJoins } from '../../src/game/net.ts';
 import { swimView } from '../../src/game/openWater.ts'; // (ENG-SWIM)
 import { clawChains, clawLinks } from '../../src/game/clawReach.ts'; // (ENG-W6CLAW)
 import { neighbourView } from '../../src/game/neighbours.ts'; // (ENG-W6HERD)
+import { driftView } from '../../src/game/basketRow.ts'; // (ENG-W6BASKET)
 import { validateAsJudged, jumpOK, lianaCaught, lineLinks, type CheckGraph } from '../../src/game/levelCheck.ts';
 import { missionOf, skillHeldAt } from '../../src/game/skills.ts';
 import { lesserArcs } from '../../src/game/gen2/reach.ts';
@@ -268,7 +269,7 @@ const FALLS = new WeakMap<Stage, Map<Platform, Lands>>();
  * until they move onto it together with Worlds 5-7's findings (the lead's 11:30 AM ET ruling, S1; REPORT.md lists the four findings).
  */
 export function findRoute(stage: Stage, targets: Array<{ x: number; y: number }> = [], opts: { steps?: boolean; spurs?: boolean; /** (ENG-W5H) the full leap is a way on where there is no other, never a guess: leap.ts leapable */ leaps?: boolean } = {}): Route {
-  stage = swimView(neighbourView(stage)); // (ENG-SWIM: over clear water the way lies at its top, openWater.ts; ENG-W6HERD: and over the neighbours' backs)
+  stage = swimView(neighbourView(driftView(stage))); // (ENG-W6BASKET: over the raft's whole way; ENG-SWIM: over clear water the way lies at its top, openWater.ts; ENG-W6HERD: and over the neighbours' backs)
   stage = mudDug(stage); // (ENG-W6MUD: soft mud is a way through, softMud.ts)
   let graph: CheckGraph | null = null;
   // (the check as the game judges the stage: 1-1..1-3 on their flown arcs, levelCheck.ts validateAsJudged. validateStage alone read 1-1's

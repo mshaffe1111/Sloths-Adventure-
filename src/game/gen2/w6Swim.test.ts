@@ -23,6 +23,7 @@ import { RAFT_RISE, WATER, waterRoom, W6_SWIM_STAGES } from './worlds/w6Rooms.ts
 import { bankAhead, floatY, kitPools, poolAt, RAFT_SITS, startsSwim, SWIM, SWIM_FIRST_LINE, SWIM_LINES, swimStep, type CalmPool } from '../swim.ts';
 import { swimFrame } from '../heroSwim.ts';
 import type { Platform } from '../types.ts';
+import { rolledOf } from '../rolledSample.ts';
 
 const words = (s: string) => s.split(/\s+/).filter(Boolean).length;
 
@@ -57,7 +58,8 @@ test('swim.ts: he floats a set depth under the top, a dive stops at the floor, s
   assert.equal(swimFrame({ vx: 0, swim: { surfaceY: 0, under: 0 } }, 0).move, 'tread');
 });
 
-test("6-7's shipped rolls: the well holds calm water, down a wade and up to its lip, never over the floors; 6-7 loads the swim sheets", async () => {
+// (the well is 6-7's room on its rolls: laid by hand, 6-7 has none and loads its own sheets: handMade.test.ts)
+if (rolledOf(['6-7']).length) test("6-7's shipped rolls: the well holds calm water, down a wade and up to its lip, never over the floors; 6-7 loads the swim sheets", async () => {
   assert.deepEqual(W6_SWIM_STAGES, ['6-7']);
   const key = Object.keys(GEN2_SEEDS).find((k) => GEN2_SEEDS[k].stage === '6-7')!;
   const e = GEN2_SEEDS[key];
