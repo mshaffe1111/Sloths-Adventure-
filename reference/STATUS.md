@@ -14,7 +14,7 @@ play the 1.1 through 1.4, they are much better than this, or we're going to have
 2. **THE CURES, for 0.10.20** (cut on main 88d80496d; nothing joined yet; "ACCEPTED" = the lead opened the stills):
    - 4-9, ENG-SPIREFOOT (session_01FhBbYMSTTVcW5aD5rKzJ3f, t-eng-spirefoot 6603533b8c): LOOK ACCEPTED 7:18 PM: ladder, ledges, doors, buttresses, cloud sea, falls, and each of the six rings its own face, built into the wall, catalog art only.
      OPEN: the last walk and finish, three whole plays, bots, lock, frames, drawcheck, REPORT with one hash.
-   - 5-4, ENG-W5E (session_01FhBbYNm2hMdC3ukXFvWg9s, t-eng-w5e 4de20b86ba): LOOK ACCEPTED 7:25 PM, the bank under the webs too. OPEN: paintcheck in full, clipcheck, suite, build, 40 places sideways (p95 1.25x on a short run). Its tree holds five of ENG-LIGHT's commits.
+   - 5-4, ENG-W5E (session_01FhBbYNm2hMdC3ukXFvWg9s, t-eng-w5e 5d027edfff): LOOK ACCEPTED 7:25 PM on Normal. OPEN: on Easy the painted bank outshines the real floor (cure said yes to, 7:28 PM); paintcheck in full, clipcheck, suite, build, 40 places sideways (p95 1.25x on a short run). Its tree holds five of ENG-LIGHT's commits.
      It ran the lock and drawcheck before the lead's hold reached it; results set aside unseen, NOT COUNTED, until Matt answers.
    - 5-3, ENG-W5D (session_01FhBbYN5E3qL8hAgHtpMXJk, t-eng-w5d e002553b75): table, plates, cloths, ribbon ACCEPTED. OPEN: stills of the new cookies, jellies and cake crumb; suite.
    - 5-1, 5-2, ENG-LIGHT (session_01FhBbYNWETZhoKvYo8WhYSz, efa83d06173283d47ad972ffaa88a77922bc8dd1, by hash, not the tip): sky, pits, late evening ACCEPTED. OPEN: the join on every trunk (ghost petal, cut orchid, hard grey edge); stills proving the sky's square corner gone; whole plays.
