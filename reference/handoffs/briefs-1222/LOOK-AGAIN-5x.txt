@@ -1,0 +1,27 @@
+LOOK AGAIN: 5-5 to 5-9, to the standard 4-9 was sent back for. (The lead, Tue 12-22, 10:55 PM ET.)
+Why: Matt on the shipped 4-9: "thrown together ... Dont know where to climb... Bridges that atltent drawn right. Even the final stage door looks bad ...
+dont ever half ass a level like this again." Every check was green on it. So green checks do not finish a level: the look of a whole play does.
+He also asked for more difficulty as the game goes on, and no long straight runs. World 5 asks more than World 4.
+
+YOUR LEVEL, in this order
+1. PLAY IT on the BUILT page (tools/testlink/build.py, botTape.ts, tapeplay.mjs), upright and sideways, one child and one adult, start to door.
+   Use the newest version of your level (your own branch tip); no dev-page stills as proof.
+2. OPEN the stills at FULL SIZE, the whole play, not a sheet only. Ask at every screen:
+   a. Where do I go next? Would Matt know in one second, with no words? Every climb, ladder, pad and drop must read as what it is.
+   b. Is each thing drawn right: whole, joined to what holds it, its own size beside Pokey, feet on what he stands on, no cut edge, no box, no seam,
+      nothing floating, nothing in front that should be behind?
+   c. Does it belong: same light, same hand, same stone or cloth as its neighbours?
+   d. The start, every flag, the door: the door is a real place at the end of a real way, not a thing set down.
+   e. Is it a game: a straight run over 5 s with nothing to do is a fault. The hardest place comes late, after a flag, and is fair.
+3. WRITE THE LIST: every fault with its x, a still, whose it is (level data or a piece), worst first. Send me the worst five with their stills' paths and the
+   branch hash that holds the stills, within 30 minutes.
+4. CURE what is yours, worst first: level data in the level; a fault in a drawing or a piece is cured in the piece itself by you when it is a piece only
+   World 5 uses, and named to the lead when another world uses it. Never patched over inside the level. New painted art waits (no Hugging Face job runs).
+5. PLAY IT AGAIN, both shapes, and look again. Before and after stills at full size on your branch.
+
+RULES THAT HOLD
+- RULES.md, your card, LEVEL-COMMON.txt. A check is fixed, never loosened, skipped or re-pinned. REPORTED and CHECKED are said apart.
+- Frame time only with tools/perf/pairwalk.mjs (release-0.10.20), quality held and canvas size kept. Bar 1.2x of 4-3.
+- ENG-W5JOIN makes one base, J7: release-0.10.20 with 5-5 to 5-9 on it. When its hash comes, move your commits onto it; until then work on your tip.
+- COMMIT AND PUSH AT LEAST EVERY 20 MINUTES, [skip ci]. The week's allowance ends tonight and may stop any session without warning; unpushed work is lost.
+- Read clocks with `date`. Do not start other agents. Short messages: finding, hash, what is next.
