@@ -1,0 +1,50 @@
+# 6-7 "The Old Mill": the level (DIRECT-56, Wed 12-23, 4:50 PM)
+
+**Take these two commits by hash, never this branch as a whole.** Its history also holds 5-6, and its tree no longer does.
+- `fc668d0cf1f80241b3701bc63c11d27e28c0a27d`: the bots' cures (tools/inspect only), for ENG-BOTS2 to judge
+- `385789b730fa06d3c1b3ece59dbe637b96939964`: the level, its words, its tests
+Both stand on World 6's base ef97eb37610e25229709f1954f8d5cc14c476549 and touch nothing of World 5.
+
+## Look first
+`level-sideways.jpg`, `level-upright.jpg` (20 places), `three-orders.jpg` (what the first wheel changes), `shortcut-found.jpg` (closed).
+
+## CHECKED on 385789b730fa06d3c1b3ece59dbe637b96939964, unless a line says otherwise
+| What | Result |
+|---|---|
+| level67.test.ts, handMade, handMadePace | 20 of 20 |
+| the quickest bot, the house's order | 121 s Normal, 129 s Easy, no lift, never over 4 s with nothing to do |
+| the other five orders, the same bot | five clean, five lifted once or twice (nothing can be read off those) |
+| the gray, all 16 states of the wheels, both settings | no place to stand in it; graystand.ts: 0 places |
+| 12 seeds, high cellar reeds, touch and plain input (one small draft earlier) | 96 of 96 home, 74 without a lift, never more than 1 |
+| six orders, 3 seeds, 72 plays (one small draft earlier) | 72 home, 46 without a lift, never more than 3 |
+| "Three wheels. Which one first?" | once in 12 of 12 plays; "Oh. It was me." never twice |
+| the letter at the pool's bottom | he dives to it and has it with three wheels, not with two (a test) |
+| 39 test files that name 6-7 or a piece of it | 37 green, two red, below |
+
+## Red, and why
+1. **fallEnds.test.ts:** it does not know a pool that is gray from the start and moved by wheels: it takes the pool's bed for a floor and the first bank for a trap. The bank has the first wheel on it. The engine line's, not cured.
+2. **finds.test.ts:** its walk knows no floor he only comes to by diving, so the letter is "not reachable". The test above dives to it. The engine line's, not cured.
+
+## Rough
+- **The crux may be too kind, and I can't measure it well.** The bots miss nearly nothing there. With 300 sloppy thumbs a jump, a child loses about 1.8 tries on the planks and the caught root (Easy 0.8), a grown-up none. The swings and the root row are not measured. Asked: child 3 to 4, grown-up 1.5 to 2.
+- The first pool's gray is a plain dark plane sideways (01 to 03). The horizon is pale yellow: World 6's hour before dawn, not the level's.
+- 11 of the 96 needed one lift, all on the reeds' posts when the water is in: the bot wants to swim and stands on a post. I take it for the bot's; not cured.
+- 6-2's level must give up the letter (`w6_note`): it is 6-7's now (finds.ts FIND_STAGE_IN).
+- Frame time is over the bar: see the end.
+
+## Added 5:00 PM: drawcheck and frame time, on 385789b73
+**drawcheck: PASS,** upright and sideways (counts of drawing calls).
+**Frame time: RED. The bar is 1.2 times 4-3.** pairwalk's own road runs along the bed of the gray, where nobody is, so I walked a copy of it along the quickest bot's real way (from the last wheel to the door, every wheel turned by hand): the middle frame is **1.42 upright, 1.18 sideways;** the slowest twentieth 1.35 and 1.10.
+
+| Where | upright, against 4-3 | sideways |
+|---|---|---|
+| the reeds, full | 25.6 ms, 1.31 | 28.6 ms, 1.13 |
+| the bank over the full cellar | 34.0 ms, 1.73 | 34.2 ms, 1.35 |
+| the pool, clear | 27.9 ms, 1.42 | 32.9 ms, 1.30 |
+| first channel | 26.6 ms, 1.36 | 31.4 ms, 1.24 |
+| swings and roots, no clear water | 27.1 ms, 1.38 | 28.1 ms, 1.11 |
+| second channel | 33.8 ms, 1.72 | 31.6 ms, 1.25 |
+| old planks, no clear water | 24.0 ms, 1.22 | 23.8 ms, 0.94 |
+| last root, bucket | 26.5 ms, 1.35 | 24.6 ms, 0.97 |
+
+**What I read from it:** upright, the planks and the swings, with no clear water in the picture, are over the bar or near it already: that part is World 6's own picture, in every level. Where water fills the picture it costs up to 10 ms more. Nothing here was looked into function by function.
