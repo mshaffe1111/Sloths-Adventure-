@@ -14,13 +14,13 @@ let red = 0;
 for (const way of arg('ways', 'two,three,all').split(',') as TreeToy[]) for (const set of ['normal', 'easy'] as const) for (const react of [...arg('react', '3,9,15').split(',').map(Number), -1]) {
   const nights: number[] = [], beds: number[] = [], n: Record<string, number> = {}; let idle = 0, idleSum = 0, up = 0, all = 0;
   for (let seed = 0; seed < Number(arg('seeds', '3')); seed++) {
-    const r = chairToy(NIGHT_TREE_TOY, () => nightTreeLayout(way), set), P = (r.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'nightTree') as unknown as NightTreePiece, T = P.tree, h = new TreeHand(P, Math.max(0, react), react < 0, seed * 7 + 3), over = new Map<number, number>();
+    const r = chairToy(NIGHT_TREE_TOY, () => nightTreeLayout(way), set), P = (r.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'nightTree') as unknown as NightTreePiece, h = new TreeHand(P, Math.max(0, react), react < 0, seed * 7 + 3), over = new Map<number, number>();
     for (let i = 0; i < seed * 17; i++) r.frame(i < seed * 6 ? { right: true } : {});
     let since = 0, began = 0, k = 0;
     for (let f = 0; f < secs / DT; f++) {
       r.frame(h.pad(r.p));
       for (; k < P.log.length; k++) { const e = P.log[k]; n[e.what] = (n[e.what] ?? 0) + 1; if (e.what === 'over') over.set(e.who!, f); if (e.what === 'tucked') beds.push((f - over.get(e.who!)!) * DT); if (e.what === 'his') nights.push((f - began) * DT); if (e.what === 'night') began = f; }
-      const can = T.calm >= 0 || T.him.bed >= 0 || T.beasts.some((b) => b.mode === 'over' || (b.mode === 'stroll' && b.up > 0));
+      const T = P.tree, can = T.calm >= 0 || T.him.bed >= 0 || T.beasts.some((b) => b.mode === 'over' || (b.mode === 'stroll' && b.up > 0));
       since = can ? 0 : since + DT; if (f * DT > 3) { idle = Math.max(idle, since); if (!can) idleSum += DT; all += DT; } if (T.him.yawn > 0) up += DT;
     }
   }

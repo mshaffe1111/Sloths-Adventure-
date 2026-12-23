@@ -85,9 +85,9 @@ test('a hand that is late: a second bump leaves the one that lies where it lies;
   const a = tree([{ kind: 'tayra', up: 1, x: 490, over: true }]), q = a.beasts[0]; let x = q.x + 6; run(a, 0.4, () => { x += 285 / 30; return { x, y: q.y, vx: 285, vy: 0, grounded: true, steer: 1 }; }); assert.ok(q.mode === 'bed' || q.x > L + 500, `with him to the right: ${q.x - L}`);
 });
 test('the crossness wears off, a step every 8 s, and all of it in the tree; a harpy coming down where the bough still shakes goes over; and one long on her feet sits down and yawns', () => {
-  const t = tree([{ kind: 'tayra', up: 2, x: 400 }]), b = t.beasts[0]; b.times = 2; b.awake = -99; let f = 0; for (; f < 600 && b.times === 2 && b.mode === 'stroll'; f++) t.step(DT, FAR); assert.ok(b.times < 2 && f / 30 < TREE.calms + 0.1);
+  const t = tree([{ kind: 'tayra', up: 2, x: 400 }], [H(2, 1), H(2, -1)]), b = t.beasts[0]; b.times = 2; b.calm = 7.5; run(t, 0.4); assert.equal(b.times, 2); run(t, 0.3); assert.equal(Number(b.times), 1); assert.equal(b.mode, 'stroll'); assert.ok(b.calm < 0.3, 'and eight seconds more for the next');
   const h = tree([{ kind: 'harpy', up: 2, x: 230 }]), q = h.beasts[0]; for (let i = 0; i < 90 && q.hop < 0.4; i++) h.step(DT, FAR); assert.deepEqual(bump(h, 2, q.from + q.far - L), ['bump']); assert.ok(has(run(h, 0.4), 'over'), 'where she was going to land');
-  const y = tree([{ kind: 'ocelot', up: 3, x: 100 }], R.hollows.map((_, i) => i).filter((i) => R.hollows[i].up < 3)); let sat = false; for (let i = 0; i < 16 * 30 && !sat; i++) { y.step(DT, FAR); sat = y.beasts[0].sits > 0; } assert.ok(sat);
+const y = tree([{ kind: 'tayra', up: 3, x: 60 }]), z = y.beasts[0]; z.awake = 11; run(y, 0.9); assert.ok(z.sits <= 0); run(y, 0.3); const at = z.x; assert.ok(z.sits > 2 && z.yawn >= 0, 'twelve seconds on her feet'); run(y, 1); assert.equal(z.x, at); assert.deepEqual(bump(y, 3, z.x - L), ['bump', 'over0']);
 });
 test('NEVER A DEAD END: where every hollow from her storey down is full she goes up the bark, of herself and when she is rolled at it, under an open one if there is one, and sits a while; and from any place, whatever is full, somebody gets to a storey with an open one', () => {
   const low = [H(0, -1), H(0, 1), H(1, -1), H(1, 1)], t = tree([{ kind: 'tayra', up: 1, x: 300, over: true }], [...low, H(2, 1)]);
@@ -178,7 +178,7 @@ test('A CHILD IS THE HAND HALF A SECOND LATE: from a fresh start it has three in
 });
 test('the ocelot looks before she steps down, 0.7 s, over the spot where she comes down, and each edge once; one that has been bumped does not wait', () => {
   const t = tree([{ kind: 'ocelot', up: 2, x: 300, d: -1 }], [], false, { ...TWO, hollows: R.hollows }), b = t.beasts[0]; let looks = 0, x = 0, to = 0, f = 0; for (; f < 300 && b.up === 2; f++) { t.step(DT, FAR); if (b.peek > 0) { looks++; x = b.x + b.d * 24; to = t.below(b); } }
-  assert.ok(Math.abs(looks * DT - TREE.peeks) < 0.1, `${looks}`); for (; f < 600 && b.up < 0; f++) t.step(DT, FAR); assert.ok(b.y === to && Math.abs(b.x - x) < 45, `seen at ${x - L}, down at ${b.x - L}`);
+  assert.ok(Math.abs(looks * DT - 0.7) < 0.1, `${looks}`); for (; f < 600 && b.up < 0; f++) t.step(DT, FAR); assert.ok(b.y === to && Math.abs(b.x - x) < 45, `seen at ${x - L}, down at ${b.x - L}`);
   const c = tree([{ kind: 'ocelot', up: 2, x: 300, d: -1 }]); c.beasts[0].hits = 1; let n = 0; for (let k = 0; k < 90 && c.beasts[0].up === 2; k++) { c.step(DT, FAR); if (c.beasts[0].peek > 0) n++; } assert.equal(n, 0);
 });
 test('a small tree first: all in bed there, he sleeps, and wakes at the foot of the great one, the whole of it in the picture; and for each one in bed a petal hops out of its hollow, his to have', () => {
