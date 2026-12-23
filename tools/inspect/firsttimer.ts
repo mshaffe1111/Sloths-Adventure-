@@ -81,6 +81,7 @@ import { ringsBotStep } from './ringsSkill.ts'; // (ENG-W6A)
 import { vBotStep } from './vSkill.ts'; // (ENG-W6A)
 import { lightBotStep } from './lightSkill.ts'; // (ENG-W6A)
 import { clawBotStep } from './clawSkill.ts'; // (ENG-W6CLAW)
+import { herdBotStep } from './herdSkill.ts'; // (ENG-W6HERD)
 import type { OpenWaterPiece } from '../../src/game/pieces/openWaterPiece.ts'; // (ENG-SWIM)
 import type { FruitTree } from '../../src/game/w4Play.ts';
 import { airStep, ASSIST, blockBeside, canGrabSwing, lipHasRoom, WALL_H, DOUBLE_RISE, FORGIVE, secondJumpV, JUMP_RISE, PHYS, SWING, reachJump, reachJumpHeld, TIMED, pressLaunches, groundStep, takeOffStep, vineAmp, vinePeriod, LAND_HALF } from '../../src/game/physics.ts';
@@ -9274,6 +9275,7 @@ export class FirstTimerRun {
     const v = vBotStep(this); if (v) { if (v.wait) this.stillSpot = { until: this.t + DT }; return this.thumbOn(v.pad); } // the V under him (vSkill.ts, ENG-W6A)
     const claw = clawBotStep(this); if (claw) { if (claw.wait) this.stillSpot = { until: this.t + DT }; return this.thumbOn(claw.pad); } // the Claw's marked roots (clawSkill.ts, ENG-W6CLAW)
     const light = lightBotStep(this); if (light) { if (light.wait) this.stillSpot = { until: this.t + DT }; return this.thumbOn(light.pad); } // light on gray water (lightSkill.ts, ENG-W6A)
+    const herd = herdBotStep(this); if (herd) { if (herd.wait) this.stillSpot = { until: this.t + DT }; return this.thumbOn(herd.pad); } // the neighbours' backs and the herd (herdSkill.ts, ENG-W6HERD)
     const moon = this.moonPad(); // ENG-W5H
     if (moon) return this.thumbOn(moon); // ENG-W5H
     const step = this.roomPad(); // ENG-W5H

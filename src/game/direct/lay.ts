@@ -101,6 +101,7 @@ import { GRAY_PRICE, ROOT_UNDER, WATER_SHAKE, waterFaults, type OpenWaterRow } f
 import { swimsGray } from '../waterLight.ts'; // (ENG-W6A)
 import { RINGS_SEEN, ringsFaults, type RingsRow } from '../ringsUp.ts'; // (ENG-W6A)
 import { V_MOMENTS, vFaults, type VRow } from '../theV.ts'; // (ENG-W6A)
+import { layNeighbours, neighbourMoments, type HerdRow, type NeighbourRow } from '../neighbours.ts'; // (ENG-W6HERD)
 // (ENG-W5D: the feast at bug size)
 import { W5_TEACH } from '../w5Kit.ts'; // (ENG-W5D: DirectLayout.known)
 import { CREAM, feastEmpty, feastFaults, layFeast, newFeastRow, type FeastBeat } from '../w5Feast.ts';
@@ -316,6 +317,7 @@ const MOMENT_NAMERS: ReadonlyArray<(beats: readonly Beat[]) => readonly string[]
   (beats) => (beats.some((b) => b.water?.some((w) => w.kind === 'clear')) ? [WATER_SHAKE] : []), // he shakes himself dry (openWater.ts, ENG-SWIM)
   (beats) => (beats.some((b) => b.rings?.length) ? [RINGS_SEEN] : []), // one has come up and gone back in his sight (ringsUp.ts, ENG-W6A)
   (beats) => (beats.some((b) => b.theV?.length) ? Object.values(V_MOMENTS) : []), // the V: seen, short of him, eating, the burp (theV.ts, ENG-W6A)
+  (beats) => neighbourMoments(beats), // the neighbours have yawned; the herd sets off, he is over it (neighbours.ts, ENG-W6HERD)
 ];
 
 export interface Say { x: number; text: string; /** a water line (ENG-SWIM): it goes once he has done this, and is never said if he did it before (StageHint.does) */ does?: 'swim' | 'dive' | 'leap'; /** a stage's own teach line */ teach?: true; /** the thing it teaches (StageHint.thing: a dotTips.ts FIRST_OF thing, 'chimes'): said once per save on Tips, whichever line comes first */ thing?: string; /** a lesson he needs to pass: a must on every help setting (protoStage.ts StageHint.warn) */ warn?: true; /** a story line, by its speaker ('Butler': the card points at the butler nearest on the screen; none there, it is not said: speaker.ts) */ story?: SayWho; /** only while his feet are in this band of height */ band?: readonly [number, number]; /** and only while he is WEST of this x too (StageHint.beforeX): a line met going west on a loop waits for him there, never fires at a start east of it. Never under `x` */ beforeX?: number; /** a line about one place (a wide gap): it goes, up or waiting, once he stands on the ground EAST of this x (StageHint.passX). Past `x`, and never short of `beforeX` */ passX?: number; /** it waits for this MOMENT too (engine.ts moments; StageHint.on): one this level's rows publish (wantPlay.ts wantMomentNames: `want:<id>:calm`, `want:<id>:collar` ...; the other pieces': MOMENT_NAMERS), its `x` a floor. Checked: a name no row here publishes is an error */ on?: string; /** A HINT AFTER A WHILE (waitLine.ts): said once he has been this many seconds in its place, x to beforeX (added up, however he moves there) ... */ after?: number; /** ... and never once this moment has come (a name as `on`'s) */ unless?: string; /** the wants (ids) this line is ABOUT (GuideLine.about): it is done, up or waiting, when one is calmed. Only when the level says so; checked against this level's want ids */ about?: readonly string[] }
@@ -444,6 +446,14 @@ export interface Beat extends Omit<FeastBeat, 'cloths'>, Omit<RudeBeat, 'cloths'
   /** THE V (theV.ts, ENG-W6A): somebody strolling along under him in a stretch of gray, poking a spear up; fruit to feed him, mud he cannot get into.
    *  Checked (vFaults): bark wet or dry, room to step aside, a hang that is an inch out of reach or clear of it, never two warnings on one water */
   theV?: VRow[];
+  // [ENG-W6HERD: neighbours.ts; run by pieces/neighboursPiece.ts]
+  /** THE NEIGHBOURS: a manatee, her calf, turtles, a heron, caimans in this level's open water, whose backs he stands on: still, there and back, or a
+   *  ride; how long each holds him; a caiman that yawns. Checked (neighbourFaults): in the water, a hop from the next thing, no wait over 5 s */
+  neighbours?: NeighbourRow[];
+  /** THE HERD: lines of big backs that stroll with him from bank to bank once he steps on the first, an arch to hang from between two lines. The far
+   *  bank's lip and the arches are worked out: herdPlan(row, easy). Checked with the neighbours */
+  herds?: HerdRow[];
+  // [/ENG-W6HERD]
   /** a story find (finds.ts id): hidden by a fern unless it is a note or the snail, by its own kind (as every generated stage lays it) */
   finds?: Array<Spot & { id: string }>;
   /** the giants that walk this beat (gait.ts): move while one walks, be still when it stops */
@@ -1770,6 +1780,8 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   // (ENG-W5T: what a fall costs, the level's or its world's, and a beat's own; none said and none of the world's: the stage carries nothing)
   for (const [f, what] of [[L.fall, 'the level'] as const, ...L.beats.map((b) => [b.fall, `beat '${b.name}'`] as const)]) if (f !== undefined && !FALL_PRICES.includes(f)) throw new Error(`direct level ${config.id}: ${what}: a fall costs ${FALL_PRICES.join(', ')}, not '${f}'`);
   const fallAll = L.fall ?? WORLD_FALL[config.worldIndex], fallAt = L.beats.filter((b) => b.fall !== undefined).map((b) => ({ x0: b.x0, x1: b.x1, price: b.fall! }));
+  // (ENG-W6HERD: the neighbours and the herds: their backs, floors of their own, and the arches he hangs from, once the water is right)
+  const neighbours = layNeighbours(L.beats, { water, platforms, ropes, easy: setting === 'easy', id: () => pid++, level: config.id });
   // (ENG-W6A: gray water, and a clear one that can turn, has a price of its own where nobody names one: openWater.ts GRAY_PRICE. A beat's own is found first)
   const grays = fallAll === undefined ? water.filter((w) => w.kind === 'gray' || w.mud) : [];
   for (const w of grays) fallAt.push({ x0: w.x0, x1: w.x1, price: GRAY_PRICE });
@@ -1797,6 +1809,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     ...(rings.length ? { ringsUp: rings } : {}), // (ENG-W6A)
     ...(theV.length ? { theV } : {}), // (ENG-W6A)
     ...(clawRoots.length ? { clawRoots } : {}), // (ENG-W6CLAW)
+    ...(neighbours ? { neighbours } : {}), // (ENG-W6HERD)
     ...(dare ? { dare, ...(dare.steams.length ? { updrafts: [...updrafts, ...dives.map(wakeDraft), ...dare.steams.map(steamDraft)] } : {}) } : {}), // [ENG-W5F]
     ...(fallPrice ? { fallPrice } : {}),
     ...(helpAt !== undefined ? { helpAt } : {}),

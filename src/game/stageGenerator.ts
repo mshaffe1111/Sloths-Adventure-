@@ -173,6 +173,8 @@ export interface GeneratedStage {
   ringsUp?: import('./ringsUp.ts').RingsRow[];
   /** THE V (theV.ts; pieces/theVPiece.ts runs and draws it; direct/lay.ts Beat.theV): who strolls under him in its gray water */
   theV?: import('./theV.ts').VRow[];
+  /** THE NEIGHBOURS and THE HERD (neighbours.ts; pieces/neighboursPiece.ts runs them; direct/lay.ts Beat.neighbours, Beat.herds): backs he stands on (ENG-W6HERD) */
+  neighbours?: import('./neighbours.ts').Neighbours;
   /** ROCKS ACROSS A SLOPE (slideRocks.ts; the moss piece runs them; direct/lay.ts Beat.slideRocks): set off by him, over a moss run */
   slideRocks?: import('./slideRocks.ts').SlideRock[];
   /** THE LAST LIP (pieces/edgeExitPiece.ts; direct/lay.ts Beat.edgeExit): the shrine at a sheer edge, and the played ending off it */

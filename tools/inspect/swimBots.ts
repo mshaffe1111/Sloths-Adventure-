@@ -15,10 +15,12 @@ import { RINGS_SKILL } from './ringsSkill.ts';
 import { V_SKILL } from './vSkill.ts';
 import { V_TOYS } from '../../src/game/direct/theVHarness.ts';
 import { LIGHT_SKILL } from './lightSkill.ts';
+import { HERD_SKILL } from './herdSkill.ts'; // (ENG-W6HERD)
 import { LIGHT_TOYS } from '../../src/game/direct/waterLightHarness.ts';
 import { RINGS_TOYS } from '../../src/game/direct/ringsHarness.ts'; // (ENG-W6A)
 import { CLAW_ROOT_TOY, clawRootToyLayout } from '../../src/game/direct/clawRootHarness.ts'; // (ENG-W6CLAW)
 import { CLAW_SKILL } from './clawSkill.ts';
+import { HERD_TOYS } from '../../src/game/direct/herdHarness.ts'; // (ENG-W6HERD)
 
 const arg = (k: string) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : undefined; };
 const [a, b] = (arg('--seeds') ?? '1-12').split('-').map(Number);
@@ -29,8 +31,9 @@ if (process.argv.includes('--norings')) RINGS_SKILL.on = false;
 if (process.argv.includes('--nolight')) LIGHT_SKILL.on = false;
 if (process.argv.includes('--nov')) V_SKILL.on = false;
 if (process.argv.includes('--noclaw')) CLAW_SKILL.on = false; // (the control for the marked roots, clawSkill.ts)
+if (process.argv.includes('--noherd')) HERD_SKILL.on = false; // (ENG-W6HERD)
 let lines = 0, passes = 0, clean = 0, backs = 0;
-for (const [id, lay] of [...SWIM_TOYS, ...RINGS_TOYS, ...LIGHT_TOYS, ...V_TOYS, [CLAW_ROOT_TOY, clawRootToyLayout] as const]) {
+for (const [id, lay] of [...SWIM_TOYS, ...RINGS_TOYS, ...LIGHT_TOYS, ...V_TOYS, [CLAW_ROOT_TOY, clawRootToyLayout] as const, ...HERD_TOYS /* (ENG-W6HERD) */]) {
   if (only && !only.includes(id)) continue;
   DIRECT_LEVELS[id] = { id, layouts: [{ normal: lay('normal'), easy: lay('easy') }] };
   const sum: Record<string, { runs: number; pass: number; clean: number; times: number[] }> = {};
