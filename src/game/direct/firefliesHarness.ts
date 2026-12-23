@@ -21,9 +21,9 @@ const BUNCH = LAND - 58, POD = LAND - 96;
 export const GLOW_ROW = {
   dry: [900, 1400],
   /** each pool: its ends, its light (middle, half), its pod, where he stands for it */
-  one: { x0: 1900, x1: 2720, light: 2310, r: 440, pod: 1932, stand: [1780, 1896] as const },
-  two: { x0: 3280, x1: 4180, light: 3730, r: 480, pod: 3312, stand: [3160, 3276] as const, root: [3660, 3800] as const },
-  three: { x0: 5080, x1: 5900, light: 5490, r: 440, pod: 4870, stand: [4780, 4950] as const },
+  one: { x0: 1900, x1: 2720, light: 2310, r: 440, pod: 1932, stand: [1690, 1896] as const },
+  two: { x0: 3280, x1: 4180, light: 3730, r: 480, pod: 3312, stand: [3110, 3276] as const, root: [3660, 3800] as const },
+  three: { x0: 5080, x1: 5900, light: 5490, r: 440, pod: 4900, stand: [4810, 4990] as const },
   four: { x0: 6800, x1: 7370, light: 7040, r: 265, pod: 6860, stand: [6572, 6690] as const, bars: [6700, 6732] as const, shelf: [6440, 6880] as const, vine: 6420, high: LAND - 300, curtain: [7160, 7192] as const },
   width: 8250,
 } as const;
