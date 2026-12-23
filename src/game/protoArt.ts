@@ -1261,17 +1261,23 @@ export interface BankOpen {
 }
 /** [ENG-W6TIDE] the open stretches [from, to] down bank p's side, between what hangs on it and what lies at its foot. A side was open or closed, whole: under
  *  a hanging piece the wall came down as one ruler line, 6-4's two ends. Only in a stage with an hour of its own (World 6) */
-function nooks(p: Platform, banks: readonly Platform[], side: 'l' | 'r'): Array<readonly [number, number]> | undefined {
+function nooks(p: Platform, banks: readonly Platform[], side: 'l' | 'r', hangs: boolean): Array<readonly [number, number]> | undefined {
   const at = banks.filter((q) => q !== p && !q.soil && Math.abs(side === 'l' ? q.x + q.width - p.x : p.x + p.width - q.x) < 2 && q.y + q.height > p.y).sort((a, b) => a.y - b.y), out: Array<readonly [number, number]> = [];
   let foot = Infinity;
   for (const q of at) { if (q.y - foot >= SOIL_ROOM) out.push([foot, q.y]); foot = foot === Infinity ? q.y + q.height : Math.max(foot, q.y + q.height); }
+  // (what hangs itself, held only at its top: from its neighbour's foot down it is an open end)
+  if (hangs && foot !== Infinity && p.y + p.height - foot >= NOOK_END) out.push([foot, p.y + p.height]);
   return out.length ? out : undefined;
 }
+/** an open end's least height under what holds it (px) */
+const NOOK_END = 24;
 /** how far the wall stands back from its line in such a stretch, `y` between a and b: broken earth, never a ruler; none where it meets the piece over it and
  *  where the floor's sand meets it */
-function nookIn(y: number, a: number, b: number, x: number): number {
+function nookIn(y: number, a: number, b: number, x: number, end = false): number {
   const s = (u: number) => { const k = Math.max(0, Math.min(1, u)); return k * k * (3 - 2 * k); };
   const n = 0.5 + 0.26 * Math.sin(y / 23 + x) + 0.16 * Math.sin(y / 9.1 + x * 1.7) + 0.08 * Math.sin(y / 4.3 + 0.6);
+  // (an open end leans back all the way down, and rounds into its underside: soilOutline)
+  if (end) return (4 + 14 * n) * s((y - a) / 22) + 26 * Math.pow(Math.max(0, Math.min(1, (y - a) / Math.max(1, b - a))), 1.4);
   return (8 + 16 * n) * s((y - a) / 26) * s((b - y) / 22);
 }
 
@@ -1361,7 +1367,7 @@ export function soilOutline(w: number, p: Platform, open: BankOpen, viewBottom: 
       const own: Array<[number, number]> = [[x + d, soilTop], [x + d, bottom]], nook = right ? open.nookR : open.nookL;
       if (nook) {
         const line: Array<[number, number]> = [[x + d, soilTop]];
-        for (const [a, b] of nook) { const y0 = a - UNDER_WOB, y1 = b - 16; line.push([x + d, y0]); for (let y = y0 + 4; y < y1; y += 4) line.push([x - d * nookIn(y, y0, y1, x), y]); line.push([x + d, y1]); }
+        for (const [a, b] of nook) if (open.underside && b === foot) { line.push([x + d, a - 4]); for (let y = a; y < foot + 1; y += 4) line.push([x - d * nookIn(y, a - 4, foot, x, true), y]); return line; } else { const y0 = a - UNDER_WOB, y1 = b - 16; line.push([x + d, y0]); for (let y = y0 + 4; y < y1; y += 4) line.push([x - d * nookIn(y, y0, y1, x), y]); line.push([x + d, y1]); }
         return [...line, [x + d, bottom]];
       }
       if (!run || to === undefined || to <= soilTop || to >= (open.underside ? foot - UNDER_CORNER : bottom)) return own;
@@ -1398,8 +1404,9 @@ export function soilOutline(w: number, p: Platform, open: BankOpen, viewBottom: 
     }
     return out;
   };
-  R = upTo(R, open.right).map(clampY);
-  L = upTo(L, open.left).map(clampY);
+  const ends = (nook?: ReadonlyArray<readonly [number, number]>) => !!nook && nook[nook.length - 1][1] === foot;
+  R = upTo(R, open.right || ends(open.nookR)).map(clampY);
+  L = upTo(L, open.left || ends(open.nookL)).map(clampY);
   const [xr, yr] = R[R.length - 1], [xl, yl] = L[L.length - 1];
   const dR = yr - underY(xr, foot), dL = yl - underY(xl, foot);
   // (a pillar's two corners each round over its own half, as one round foot: over UNDER_ROUND both lifted its middle, a notch with a horn
@@ -2465,7 +2472,6 @@ export function bankOpen(p: Platform, banks: readonly Platform[], sig = bankSig(
     if (!open.right && banks.some((q) => q !== p && q.y < p.y - 2 && Math.abs(p.x + p.width - q.x) < 2)) open.wallR = true;
   }
   // (the lip runs further than LIP_UNDER only with earth behind it)
-  if (skyHour()) { if (!open.left) open.nookL = nooks(p, banks, 'l'); if (!open.right) open.nookR = nooks(p, banks, 'r'); }
   open.underL = Math.min(lipUnder(p, banks, false), open.footL === undefined ? LIP_UNDER : Infinity);
   open.underR = Math.min(lipUnder(p, banks, true), open.footR === undefined ? LIP_UNDER : Infinity);
   // (R-165.441: open space under it down to a lower bank: its soil stops at its own bottom, over a painted underside)
@@ -2473,6 +2479,7 @@ export function bankOpen(p: Platform, banks: readonly Platform[], sig = bankSig(
   // the ceiling's own underside, groundStack.ts. Hung as well, its soil stopped at its own bottom over a second underside with the
   // backdrop between the two: 2-7's upper leg once the soil fix met the release's stacked legs, INT-R5d 11-25. The ceiling owns its end)
   if (!(cs.length && ceilingsOver(p, cs).length) && soilHangs(p, open, banks, sig)) open.underside = true;
+  if (skyHour()) { if (!open.left) open.nookL = nooks(p, banks, 'l', !!open.underside); if (!open.right) open.nookR = nooks(p, banks, 'r', !!open.underside); }
   // (A HUNG BANK IS NO WALL, ENG-THORN 12-04: a wall's face runs from its lip down to its yard, so it needs earth all the way; a bank
   // whose soil stops at its own bottom over open space has none. Without this, on a way down (storeys stacked in one column of x) a
   // 90 px bank hanging in the shaft read as a wall over any bank, however many storeys below, whose end shared its x: on 3-1 a thorn

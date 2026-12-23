@@ -629,6 +629,8 @@ const bankTop = (banks: readonly Platform[], x: number, side: 'left' | 'right'):
 /** the beds' ends against the painted ground: worn off at a shelf's open edge, run on in under a face that leans back, flush to a straight one */
 function fitBeds(r: OpenWaterRow, all: Bed[], platforms: readonly Platform[]): void {
   const beds = all.filter((b) => b.top === undefined);
+  // (one step of the reading, 5 px, where a floor's end and a hanging thing's are not at one x: no bed)
+  for (const b of all) if (b.top !== undefined && b.w1 - b.w0 < 8) b.bare = true;
   /** whose sand drifts in against a low step */
   const drifts = new Set<Bed>();
   const banks = groundBanks(platforms);
@@ -637,11 +639,18 @@ function fitBeds(r: OpenWaterRow, all: Bed[], platforms: readonly Platform[]): v
     const p = banks.find((q) => Math.abs((side === 'left' ? q.x : q.x + q.width) - x) < 6 && q.y < y);
     return !!p && !!bankOpen(p, banks)?.open[side];
   };
+  // (a low wall that hangs, its face leaning back over open air: nothing meets the sand there, it ends worn off)
+  const hangs = (x: number, side: 'left' | 'right', y: number) => {
+    const p = banks.find((q) => Math.abs((side === 'left' ? q.x : q.x + q.width) - x) < 6 && q.y < y), o = p && bankOpen(p, banks)?.open;
+    return !!o?.underside && !!o[side];
+  };
+  // (the floor goes on lower there, under something that hangs over it: this one ends in the open)
+  const drops = (x: number, at: 'w0' | 'w1', y: number) => all.some((k) => k.top !== undefined && !k.bare && Math.abs(k[at] - x) < 7 && k.y > y + 4) && !platforms.some((p) => p.type === 'solid' && !p.mud && p.height > 80 && x + (at === 'w0' ? 3 : -3) > p.x && x + (at === 'w0' ? 3 : -3) < p.x + p.width && p.y < y - 6 && p.y + p.height > y - 20);
   beds.forEach((b, i) => {
     const l = beds[i - 1], q = beds[i + 1];
     // (the wall over it at that end: another bed's side, or the bank's. A low one, a shelf's bank, stands straight: the sand meets it flush)
     const upL = b.y - (l ? l.y : bankTop(banks, b.w0, 'right')), upR = b.y - (q ? q.y : bankTop(banks, b.w1, 'left'));
-    if (l && l.y > b.y) b.endL = 'open';
+    if ((l && l.y > b.y) || drops(b.w0, 'w1', b.y) || (upL > 0 && upL <= LOW_WALL && hangs(b.w0, 'right', b.y))) b.endL = 'open';
     else if (upL > LOW_WALL && leans(b.w0, 'right', b.y)) { b.endL = 'under'; b.x0 = b.w0 - UNDER_FACE; }
     // (a step of its own ground: the sand has drifted in against it and thins out, it never ends on a cut. Not on a
     // shelf with an open edge: that is a thin slab of its own; ENG-W6TIDE)
@@ -655,7 +664,7 @@ function fitBeds(r: OpenWaterRow, all: Bed[], platforms: readonly Platform[]): v
     // (between two feet of the same bed, a post narrower than two such ends: one bed runs on through under it)
     if (l && l.y < b.y && l.w1 - l.w0 < UNDER_FACE * 2 && beds[i - 2]?.y === b.y) { b.endL = undefined; b.x0 = b.w0; }
     if (onR) b.x1 = b.w1;
-    else if (q && q.y > b.y) b.endR = 'open';
+    else if ((q && q.y > b.y) || drops(b.w1, 'w0', b.y) || (upR > 0 && upR <= LOW_WALL && hangs(b.w1, 'left', b.y))) b.endR = 'open';
     else if (q && q.w1 - q.w0 < UNDER_FACE * 2 && beds[i + 2]?.y === b.y) b.x1 = q.w1;
     else if ((q && upR > 0 && upR <= LOW_WALL && b.endL !== 'open') || (upR > LOW_WALL && leans(b.w1, 'left', b.y))) { b.endR = 'under'; b.x1 = b.w1 + UNDER_FACE; if (upR <= LOW_WALL) drifts.add(b); }
   });

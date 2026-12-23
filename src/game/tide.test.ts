@@ -154,6 +154,20 @@ test('a wall under what hangs on it is broken earth, no ruler line; its hanging 
   }, flats((_t, L) => { L.beats[0].floors!.push({ x0: F.x0, x1: F.x0 + 160, y: F.land, thin: 300 }); L.spawn = { x: 560, floor: F.ground }; }));
 });
 
+test('a hung ledge held only at its top corner is an open end below it, and the sand beside a drop is worn off, never cut', () => {
+  // (a ledge over the floor, 90 deep, another touching its end from 60 over it to 10 under its top: 80 px of that end hang free)
+  onToy(() => {
+    const r = new RealPlay(LOW_TOY, 1), all = (r.e as unknown as { platforms: Platform[] }).platforms.map((p) => ({ ...p }));
+    setSkyHour('w6copper');
+    try {
+      const banks = groundBanks(all), low = banks.find((p) => p.x === 1300 && p.y === 760)!, o = bankOpen(low, banks)!.open;
+      assert.ok(!o.left && o.underside, 'it is joined there, and it hangs');
+      const line = soilOutline(6, low, o, 2400).pts.filter((q) => q[0] < 1300 + 60 && q[1] > 760 + 30 && q[1] < 760 + 80).map((q) => q[0]);
+      assert.ok(line.length > 6 && Math.min(...line) > 1301 && Math.max(...line) > 1316, `leaning back under what holds it: ${line.map(Math.round).join(' ')}`);
+    } finally { setSkyHour(null); }
+  }, flats((_t, L) => { L.beats[0].floors!.push({ x0: 1300, x1: 1480, y: 760, thin: 90 }, { x0: 1150, x1: 1300, y: 700, thin: 70 + 20 }); }));
+});
+
 test('a gray puddle in the sea\'s stretch: it has him while the sea is out, is gone once it is in, and lies there again at the next start', () => {
   onToy(() => {
     const r = new RealPlay(LOW_TOY, 1), mid = (F.puddle[0] + F.puddle[1]) / 2;
