@@ -1,10 +1,10 @@
-/** THE HEAD (headRoll.ts, pieces/headPiece.ts; ENG-W7HEAD), on the real engine and its toy (7-89). */
+/** THE HEAD (headRoll.ts, pieces/headPiece.ts; ENG-W7HEAD), on the real engine at 30 frames and its toy (7-89). The first proof (DIRECT-52, the lead): his feet never leave it by themselves. */
 import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { RealPlay, withFixtureConfig, type Pad } from './realPlay.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
-import { DOWN, HEAD_TOY, headToyLayout } from './direct/headHarness.ts';
+import { HEAD_TOY, headToyLayout } from './direct/headHarness.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { setDifficulty } from './difficulty.ts';
 import { layDirect } from './direct/lay.ts';
@@ -14,56 +14,79 @@ import { ride } from '../../tools/inspect/headPlay.ts';
 
 const BOTH = ['normal', 'easy'] as const;
 function onToy<R>(s: (typeof BOTH)[number], fn: () => R): R { setDifficulty(s); DIRECT_LEVELS[HEAD_TOY] = { id: HEAD_TOY, layouts: [{ normal: headToyLayout('normal'), easy: headToyLayout('easy') }] }; try { return withFixtureConfig(threadFixtureLevel(HEAD_TOY), fn); } finally { delete DIRECT_LEVELS[HEAD_TOY]; setDifficulty('normal'); } }
-function play() {
+function play(lets = true) {
   const r = new RealPlay(HEAD_TOY, 1), k = (r.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((q) => q.kind === 'head') as unknown as HeadPiece; r.safe = false;
+  let n = 0; while (k.on !== 'on' && n++ < 60) r.frame({ right: true }); assert.equal(k.on, 'on', 'he walks off his ledge and comes down on it'); if (lets) r.frame({});
   const go = (secs: number, pad: Pad = {}, each?: () => void) => { for (let i = 0; i < Math.round(secs * 30); i++) { r.frame(pad); each?.(); } };
-  let n = 0; while (k.on !== 'on' && n++ < 60) r.frame({ right: true }); assert.equal(k.on, 'on', 'he walks off his ledge and comes down on it'); go(0.8);
-  /** the head at x on floor n, rolling at v */
-  const put = (x: number, f: number, v = 0) => { Object.assign(k.ball, { x, y: DOWN.y[f] - HEAD.r, vx: v, vy: 0, air: false }); k.ball.hush(); Object.assign(r.p, { x, y: k.ball.top, vx: v, vy: 0, grounded: true }); r.frame({}); };
+  /** the head on floor n, `d` px along its open way, rolling `way` (1: the open way) */
+  const put = (f: number, d: number, way: 1 | -1 = 1) => { const q = k.row.path[f], b = k.ball; Object.assign(b, { k: f, x: q.x + q.way * d, y: q.y - HEAD.r, vx: q.way * way * HEAD.roll, vy: 0, air: false, asleep: false, dir: q.way * way, look: q.way * way, stun: 0, bumped: false, kept: null }); k.on = 'on'; Object.assign(r.p, { x: b.x, y: b.top, vx: b.vx, vy: 0, grounded: true }); r.frame({}); };
   return { r, k, b: () => k.ball, go, put, did: (w: string) => k.log.filter((q) => q.what === w).length };
 }
+/** whatever the head does this long, he is on its top's middle, or in a hop of his own that ends there; and nothing is lost */
+function stays(q: ReturnType<typeof play>, secs: number, pad: (i: number) => Pad, name: string) {
+  const hp = q.r.p.hp; let air = 0;
+  for (let i = 0; i < Math.round(secs * 30); i++) {
+    q.r.frame(pad(i)); const off = q.r.p.y - q.b().top, up = q.k.on === 'hop' || q.r.p.vy < -60;
+    assert.ok(q.k.on === 'on' || q.k.on === 'hop', `${name}, frame ${i}: he is ${q.k.on}`);
+    if (up) { air++; assert.ok(off < 3, `${name}, frame ${i}: ${off.toFixed(0)} px into the stone`); assert.ok(air < 45, `${name}: up for ${(air / 30).toFixed(2)} s`); }
+    else { air = 0; assert.ok(Math.abs(off) < 3, `${name}, frame ${i}: his feet are ${off.toFixed(1)} px from its top`); }
+    assert.ok(Math.abs(q.r.p.x - q.b().x) < 10, `${name}, frame ${i}: ${(q.r.p.x - q.b().x).toFixed(0)} px aside`);
+  }
+  assert.ok(q.r.p.hp === hp && q.did('bar') === 0, name);
+}
 
-test('A BREATH LATER: he leans, its eyes go there at once, and it goes only a breath after; it rolls on when he leans no more', () => {
+test('THE PROOF: his feet never leave it by themselves: asleep, setting off, trotting, over the edge, falling, landing, against the closed end and round again', () => {
   for (const s of BOTH) onToy(s, () => {
-    const q = play(), x = q.b().x; let t = 0; while (q.b().vx < 10 && t < 3) { q.r.frame({ right: true }); t += 1 / 30; }
-    assert.ok(Math.abs(t - HEAD.late[s]) < 0.09, `${s}: after ${t.toFixed(2)} s`); assert.ok(Math.abs(q.b().x - x) < 3);
-    q.go(0.1, { right: true }); const v = q.b().vx; q.go(HEAD.late[s] - 0.07); assert.ok(q.b().vx > v + 100, 'what he said before he let go still comes'); const w = q.b().vx; q.go(0.3); assert.ok(q.b().vx > w - 60, 'and it is heavy: it rolls on');
+    const a = play(); stays(a, 3, () => ({}), `${s} asleep`); assert.ok(a.b().asleep && a.b().vx === 0, 'it sleeps until he leans'); stays(a, 14, () => ({ right: true }), `${s} two floors and a closed end`); assert.ok(a.did('land') >= 2 && a.did('bump') >= 1 && a.did('turns') >= 1, a.k.log.map((e) => e.what).join(' '));
+    for (const pad of [{ left: true }, { right: true }, { down: true }] as Pad[]) { const q = play(); q.put(1, 200); stays(q, 2.2, () => pad, `${s} over an edge, ${JSON.stringify(pad)}`); assert.equal(q.did('drop'), 1); }
   });
 });
 
-test('HE STAYS ON TOP by himself, over its middle, in every fall and off every wall; a hop is his own hop, and it is under him when he comes down', () => {
-  onToy('normal', () => {
-    const q = play(); let worst = 0; const see = () => { if (q.k.on === 'on' || q.k.on === 'hop') worst = Math.max(worst, Math.abs(q.r.p.x - q.b().x)); if (q.k.on === 'on') assert.ok(Math.abs(q.r.p.y - q.b().top) < 45, `${Math.round(q.r.p.y - q.b().top)} px off its top`); };
-    q.go(5, { right: true }, see); q.go(4, { left: true }, see); assert.ok(worst < 14, `${worst.toFixed(0)} px`); assert.ok(q.did('thump') >= 2 && q.did('wall') >= 2);
-    q.put(350, 4, 250); q.r.frame({ press: true, jump: true, right: true }); let up = 0; q.go(0.25, { jump: true, right: true }, () => { up = Math.max(up, q.b().top - q.r.p.y); }); q.go(0.6, { right: true }, () => { up = Math.max(up, q.b().top - q.r.p.y); }); assert.ok(up > 80 && q.k.on === 'on', `${Math.round(up)} px up, ${q.k.on}`);
+test('THE PROOF, HOPPING: a hop begun at any frame before the edge, in the fall, or as it lands comes down on it again; a second jump too; and at the closed end', () => {
+  for (const s of BOTH) onToy(s, () => {
+    // (from 0.9 s before it drops to 0.3 s after it lands, every second frame; floors 0, 2 and 6 have no bar after them)
+    for (const two of [false, true]) for (let at = 0; at < 54; at += 2) { const q = play(); q.put(1, 158); stays(q, 3, (i) => ({ press: i === at || (two && i === at + 9), jump: i >= at && i < at + (two ? 16 : 9) }), `${s} hop at frame ${at}${two ? ', and again' : ''}`); assert.ok(q.did('drop') === 1 && q.did('land') === 1); }
+    for (let at = 0; at < 30; at += 3) { const q = play(); q.put(1, -110, -1); stays(q, 2, (i) => ({ press: i === at, jump: i >= at && i < at + 9 }), `${s} closed end, hop at ${at}`); assert.equal(q.did('bump'), 1); }
   });
 });
 
-test('THE BEAMS: over the low one with a hop, under the high one with a slide; standing, either has him off, no heart, and within four seconds it has him up again and lets him by', () => {
-  onToy('normal', () => {
-    // (his thumb held on while he is off it, either way: he sits, and it comes)
-    for (const pad of [{ left: true }, { right: true }, { right: true, jump: true, press: true }] as Pad[]) for (const i of [0, 1, 2]) { const z = play(), m = z.k.row.beams![i], v = i ? -280 : 280; z.put(m.x - Math.sign(v) * 85, [2, 3, 7][i], v); z.go(0.35); let t = 0; while (z.k.on !== 'on' && t < 6) { z.r.frame(pad); t += 1 / 30; } assert.ok(z.did('beam') === 1 && t < 3.3, `beam ${i}: ${t.toFixed(1)} s`); }
-    const [low, high] = [q0(0), q0(1)]; function q0(i: number) { return (q: ReturnType<typeof play>) => q.k.row.beams![i]; }
-    for (const [at, f, v, pad, said] of [[low, 2, 280, { jump: true }, 'over'], [high, 3, -280, { down: true }, 'under']] as const) {
-      const q = play(), m = at(q); q.put(m.x - Math.sign(v) * 85, f, v); if (said === 'over') q.r.frame({ press: true, jump: true }); q.go(0.6, pad); assert.ok(q.did(said) === 1 && q.did('beam') === 0, said);
-      const z = play(), hp = z.r.p.hp; z.put(m.x - Math.sign(v) * 85, f, v); z.go(0.5); assert.equal(z.did('beam'), 1); let t = 0; while (z.k.on !== 'on' && t < 6) { z.r.frame({}); t += 1 / 30; } assert.ok(t < 3.6 && z.r.p.hp === hp, `${t.toFixed(1)} s`);
-      z.go(3, v > 0 ? { right: true } : { left: true }); assert.equal(z.did('beam'), 1, 'not the same beam twice');
-    }
+test('IT KEEPS HIS LEAN FOR THE NEXT FLOOR: never the one it is on; its eyes go there at once; it never goes before its breath is out', () => {
+  for (const s of BOTH) onToy(s, () => {
+    const breath = HEAD.breath[s], q = play(); q.r.frame({ right: true }); assert.ok(!q.b().asleep && q.b().look === 1); let t = 0; while (q.b().vx === 0 && t < 5) { q.r.frame({ right: true }); t += 1 / 30; } assert.ok(Math.abs(t - breath) < 0.1, `${s}: awake, it goes after ${t.toFixed(2)} s`);
+    // (leaned early: it rolls on here, and goes the new way as it lands, without a wait where the breath is out)
+    const long = play(false); long.go(0.8, { right: true }); assert.ok(long.b().asleep, 'the thumb that ran him onto it is no lean'); long.go(0.5, { right: true }); assert.ok(!long.b().asleep);
+    const e = play(), f = e.k.row.path[1]; e.put(1, -60); e.r.frame({ left: true }); assert.equal(e.b().look, -1); e.go(1.5, {}, () => assert.equal(e.b().dir, f.way, 'not on this floor')); while (e.b().k === 1) e.r.frame({}); assert.equal(e.b().dir, -1); assert.ok(e.b().stun < 0.15 + (s === 'easy' ? 0.5 : 0), `${e.b().stun}`);
+    // (at the last moment: it lands, and waits for the rest of its breath)
+    const l = play(); l.put(1, 250); let since = 0; l.r.frame({ left: true }); while (l.b().k === 1 || l.b().vx === 0) { l.r.frame({}); since += 1 / 30; assert.ok(since < 5); } assert.ok(Math.abs(since - breath) < 0.15, `${s}: ${since.toFixed(2)} s after he said it`); assert.ok(l.b().vx < 0 && l.did('waits') === 1);
+    // (changed his mind: the last word counts)
+    const m = play(); m.put(1, 0); m.go(0.2, { left: true }); m.go(0.3, { right: true }); while (m.b().k === 1) m.r.frame({}); assert.equal(m.b().dir, 1);
   });
 });
 
-test('WHO LEANS EARLY gets down quicker; who only looks at the floor he is on gets down too, and so does he who sees no beam; the high road is for the early one', () => {
+test('THE BAR: the head goes under, he hops it, with a quarter of a second to spare; he who does not is off it, no heart, and up again in under two seconds', () => {
+  for (const s of BOTH) onToy(s, () => {
+    let ok = 0; for (let at = 0; at < 24; at++) { const q = play(); q.put(4, 60); q.go(1.4, {}, undefined); const z = play(); z.put(4, 60); for (let i = 0; i < 42; i++) z.r.frame({ press: i === at, jump: i >= at && i < at + 9 }); if (z.did('over') === 1 && z.did('bar') === 0) ok++; if (at === 0) assert.equal(q.did('bar'), 1); }
+    assert.ok(ok / 30 >= 0.25, `${s}: the hop may begin in ${(ok / 30).toFixed(2)} s`); console.log(`    ${s}: the hop over a bar may begin in a window of ${(ok / 30).toFixed(2)} s`);
+    for (const pad of [{}, { left: true }, { right: true, jump: true, press: true }] as Pad[]) { const q = play(), hp = q.r.p.hp; q.put(4, 110); let t = 0; while (q.did('bar') === 0 && t < 2) { q.r.frame({}); t += 1 / 30; } t = 0; while (q.k.on !== 'on' && t < 5) { q.r.frame(pad); t += 1 / 30; } assert.ok(t < 2 && q.r.p.hp === hp, `${t.toFixed(1)} s`); q.go(1); assert.equal(q.did('bar'), 1, 'not twice'); }
+  });
+});
+
+test('EVERYBODY GETS DOWN: who reads the next floor, who leans at the last moment, a first-time child, and who never leans again; who leans early is quickest', () => {
   for (const s of BOTH) {
-    const slow = ride('follows', s), quick = ride('thinks', s), blind = ride('follows', s, { beams: 0 }), high = ride('high', s);
-    for (const [n, q] of Object.entries({ slow, quick, blind, high })) assert.ok(q.down && q.t < 40, `${s} ${n}: ${q.t.toFixed(1)} s`);
-    assert.ok(quick.t < slow.t - (s === 'easy' ? 0.8 : 1.5), `${s}: ${quick.t.toFixed(1)} against ${slow.t.toFixed(1)}`); assert.equal(slow.gong, 0);
-    console.log(`    ${s}: follows ${slow.t.toFixed(1)} s, thinks ${quick.t.toFixed(1)}, sees no beam ${blind.t.toFixed(1)}, high road ${high.t.toFixed(1)} (gong ${high.gong}, smashed ${high.smashed})`);
+    const [sure, late, child, never] = (['sure', 'late', 'child', 'never'] as const).map((w) => [1, 2, 3].map((seed) => ride(w, s, { seed, bars: seed === 3 ? 0 : 1 })));
+    for (const [n, L] of Object.entries({ sure, late, child, never })) for (const q of L) assert.ok(q.down && q.t < 90 && q.feet < 3 && q.aside < 10, `${s} ${n}: ${q.down} ${q.t.toFixed(0)} s, feet ${q.feet.toFixed(1)}, aside ${q.aside.toFixed(1)}`);
+    assert.ok(sure[0].t < late[0].t - 3 && late[0].t < never[0].t - 10 && sure[0].bumps === 0);
+    console.log(`    ${s}: ${Object.entries({ sure, late, child, never }).map(([n, L]) => `${n} ${L.map((q) => `${q.t.toFixed(0)} s`).join('/')} (wrong ends ${L.map((q) => q.bumps).join('/')})`).join(', ')}`);
   }
 });
 
+test('AT THE END it lets him go: he walks off it and out by the door', () => {
+  onToy('normal', () => { const q = play(), last = q.k.row.path.length - 1; q.put(last, 200); let t = 0; while (!(q.r.e as unknown as { isGameOver: boolean }).isGameOver && t < 12) { q.r.frame({ right: true }); t += 1 / 30; } assert.ok(q.k.on === 'done' && q.r.p.x > q.k.row.end.x + 300, `${q.k.on} at ${Math.round(q.r.p.x)} after ${t.toFixed(1)} s`); });
+});
+
 test('a bad one throws, in words', () => {
-  const bad = (f: (L: ReturnType<typeof headToyLayout>) => void, say: RegExp) => { const L = headToyLayout('normal'); f(L); assert.throws(() => layDirect(threadFixtureLevel(HEAD_TOY), L, 'normal'), say); }, h = (L: ReturnType<typeof headToyLayout>) => L.beats[0].heads![0];
+  const bad = (f: (L: ReturnType<typeof headToyLayout>) => void, say: RegExp) => { const L = structuredClone(headToyLayout('normal')); f(L); assert.throws(() => layDirect(threadFixtureLevel(HEAD_TOY), L, 'normal'), say); }, h = (L: ReturnType<typeof headToyLayout>) => L.beats[0].heads![0];
   for (const s of BOTH) assert.doesNotThrow(() => layDirect(threadFixtureLevel(HEAD_TOY), headToyLayout(s), s));
-  bad((L) => { h(L).floor += 20; }, /no floor under all of it/); bad((L) => { h(L).x1 += 100; }, /720 px across: 400 to 640/); bad((L) => { h(L).beams![0].y1 += 30; }, /the head itself does not go under it/); bad((L) => { h(L).beams![0].y0 -= 40; h(L).beams![0].y1 -= 20; }, /neither for a hop/);
-  bad((L) => { h(L).crumbs![0].x = 800; }, /stands on nothing/); bad((L) => { L.beats[0].heads!.push(h(L)); }, /one a level/);
+  bad((L) => { L.beats[0].floors![2].x0 += 60; }, /no floor under it at x/); bad((L) => { L.beats[0].floors![2].x1 += 120; }, /its open end is not open/); bad((L) => { h(L).path[3].x += 40; }, /the next landing is at/); bad((L) => { h(L).path[4].bar = 60; }, /its bar hangs 60 px along/);
+  bad((L) => { h(L).end.y += 20; }, /the head's end/); bad((L) => { h(L).path.splice(3, 1); }, /the next landing is at/); bad((L) => { L.beats[0].heads!.push(h(L)); }, /one a level/);
 });

@@ -758,7 +758,7 @@ export interface Beat extends Omit<FeastBeat, 'cloths'>, Omit<RudeBeat, 'cloths'
   /** STONE SENTRIES (sentryWalk.ts SentryRow; ENG-W7SENTRY): one row is a hall, its faces that open late, and who walks after him in it. Its floors are the beat's own rows, open where a
    *  face is. Checked: sentryFaults */
   sentries?: SentryRow[];
-  /** THE HEAD (headRoll.ts HeadRow; ENG-W7HEAD): where it waits, its beams, what is brittle, its gongs. Its floors and walls are the beat's own rows. One a level. Checked: headFaults */
+  /** THE HEAD (headRoll.ts HeadRow; ENG-W7HEAD): the floors it goes down, each with its open end and its bar. The floors themselves are the beat's own rows. One a level. Checked: headFaults */
   heads?: HeadRow[];
   /** CARVED WALLS he goes into and plays (pieces/picturePiece.ts PictureRow): one row is a wall, its picture (pictures/kinds.ts) and the real
    *  stone that falls when it is done */
@@ -1262,7 +1262,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
       const bad = [...headFaults(h, L.beats.flatMap((q) => q.floors ?? [])), ...(heads.length ? ['a second head: one a level'] : [])];
       if (bad.length) throw new Error(`direct level ${config.id}: beat '${b.name}': ${bad.join('; ')}`);
       heads.push({ ...h, id: pid });
-      platforms.push({ id: pid++, x: h.x - 42, y: h.floor - 2 * HEAD.r, width: 84, height: 18, type: 'solid', art: 'kit', rises: true } as Platform);
+      platforms.push({ id: pid++, x: h.path[0].x - 42, y: h.path[0].y - 2 * HEAD.r, width: 84, height: 18, type: 'solid', art: 'kit', rises: true, moves: true } as Platform);
     }
     for (const h of b.sentries ?? []) { // (ENG-W7SENTRY)
       const bad = sentryFaults(h, L.beats.flatMap((q) => q.floors ?? []));

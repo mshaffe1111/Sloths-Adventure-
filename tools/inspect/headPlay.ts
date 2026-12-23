@@ -1,55 +1,52 @@
 /**
- * WHO RIDES THE HEAD HOW WELL (ENG-W7HEAD; headRoll.ts, toy 7-89): plain players on the real engine, by the pad, each seeing a moment late. What the toy must show: whoever
- * leans early gets down quicker, whoever only looks at the floor he is on still gets down, and nobody sticks.
- *   follows  leans for the hole of the floor he is on, and for the next one only when he sees it under him
- *   thinks   leans for the next floor's a breath and his own thumb before he is through the hole
- *   high     the same, and leans earlier still for the high road
- *   npx tsx tools/inspect/headPlay.ts [--late 0.4,0.6,0.8] [--setting normal,easy] [--say]
+ * WHO RIDES THE HEAD HOW WELL (ENG-W7HEAD; headRoll.ts, toy 7-89): plain riders on the real engine, by the pad. Everybody must get down, and nobody's feet leave it by themselves.
+ *   sure   reads the next floor's lamps as it lands and leans for it
+ *   late   leans for it only in the last half second before the drop
+ *   child  leans the way of the floor he is ON, a moment after he sees it (what a first-time hand does), and for the next one now and then
+ *   never  leans once to wake it, and then no more
+ *   npx tsx tools/inspect/headPlay.ts [--setting normal,easy] [--seeds 5] [--say]
  */
 import '../../src/game/headlessDom.ts';
 import { RealPlay, withFixtureConfig } from '../../src/game/realPlay.ts';
 import { DIRECT_LEVELS } from '../../src/game/direct/registry.ts';
-import { DOWN, HEAD_TOY, headToyLayout } from '../../src/game/direct/headHarness.ts';
+import { HEAD_TOY, headToyLayout } from '../../src/game/direct/headHarness.ts';
 import { threadFixtureLevel } from '../../src/game/threadFixtureStage.ts';
 import { setDifficulty } from '../../src/game/difficulty.ts';
 import { HEAD } from '../../src/game/headRoll.ts';
-import { HEAD_LATE, type HeadPiece } from '../../src/game/pieces/headPiece.ts';
+import type { HeadPiece } from '../../src/game/pieces/headPiece.ts';
 
-export type Rider = 'follows' | 'thinks' | 'high';
-export interface Ride { down: boolean; t: number; off: number; walls: number; gong: number; smashed: number; over: number; under: number; log: HeadPiece['log'] }
-/** `react`: how late his eyes and thumb are (s); `beams`: how often he sees to a beam (0..1) */
-export function ride(who: Rider, setting: 'normal' | 'easy', o: { late?: number; react?: number; beams?: number; seed?: number } = {}): Ride {
-  let s = (o.seed ?? 1) * 7919; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647, react = o.react ?? 0.25;
-  setDifficulty(setting); HEAD_LATE.now = o.late ?? null; DIRECT_LEVELS[HEAD_TOY] = { id: HEAD_TOY, layouts: [{ normal: headToyLayout('normal'), easy: headToyLayout('easy') }] };
+export type Rider = 'sure' | 'late' | 'child' | 'never';
+export interface Ride { down: boolean; t: number; bumps: number; bars: number; over: number; waits: number; /** the furthest his feet were from its top while he stood on it, and he from its middle (px) */ feet: number; aside: number; /** hops, and the longest of them (s) */ hops: number; air: number; log: HeadPiece['log'] }
+/** `bars`: how often he sees to a bar (0..1) */
+export function ride(who: Rider, setting: 'normal' | 'easy', o: { bars?: number; seed?: number } = {}): Ride {
+  let s = (o.seed ?? 1) * 7919; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  setDifficulty(setting); DIRECT_LEVELS[HEAD_TOY] = { id: HEAD_TOY, layouts: [{ normal: headToyLayout('normal'), easy: headToyLayout('easy') }] };
   try {
     return withFixtureConfig(threadFixtureLevel(HEAD_TOY), () => {
-      const r = new RealPlay(HEAD_TOY, 1), k = (r.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((q) => q.kind === 'head') as unknown as HeadPiece, late = o.late ?? HEAD.late[setting], end = DOWN.y.length - 1;
-      r.safe = false; let n = 0, t0 = 0, done = 0; const sees: Array<{ x: number; y: number; vx: number; air: boolean }> = [], will = new Map<number, boolean>(); let held = 0;
-      const hole = (f: number) => ({ right: 820, left: 400, none: DOWN.x1 - 40 })[DOWN.open[Math.min(end, f)]];
-      for (; n < 30 * 90 && !done; n++) {
-        const b = k.ball; sees.push({ x: b.x, y: b.y, vx: b.vx, air: b.air });
-        const w = sees[Math.max(0, sees.length - 1 - Math.round(react * 30))];
+      const r = new RealPlay(HEAD_TOY, 1), k = (r.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((q) => q.kind === 'head') as unknown as HeadPiece, path = k.row.path;
+      r.safe = false; let n = 0, t0 = 0, feet = 0, aside = 0, hops = 0, air = 0, long = 0, was = k.on, pressed = 0, floor = -1, since = 0, plan = 0, see = true;
+      for (; n < 30 * 240 && !k.ball.ended; n++) {
+        const b = k.ball, f = path[Math.min(b.k, path.length - 1)], next = path[Math.min(b.k + 1, path.length - 1)];
         if (k.on === 'waits') { r.frame({ right: true }); t0 = n; continue; }
-        const f = Math.max(0, DOWN.y.findIndex((y) => y >= w.y + 40)), here = hole(f);
-        let to = here;
-        // (where it will be when what he does now is done: over the hole, or through it, he leans for the next)
-        if (!w.air) { const ahead = who === 'follows' ? 0 : react + late, x = w.x + w.vx * ahead, d = Math.abs(here - w.x), through = Math.sign(here - w.x) !== Math.sign(here - x) || Math.abs(here - x) < 60; if (d < 40 || (who !== 'follows' && through)) to = hole(f + 1); if (who === 'high' && f === 3) to = x - (w.vx * Math.abs(w.vx)) / (2 * HEAD.gain) * -1 < DOWN.edge + 26 ? DOWN.x1 : 400; }
-        else if (who === 'high' && f === 4) to = DOWN.x1;
-        const m = (k.row.beams ?? []).findIndex((q) => q.y0 < b.y && q.y1 > b.top - 150 && (q.x - w.x) * w.vx > 0 && Math.abs(q.x - (w.x + w.vx * react)) < Math.abs(w.vx) * 0.36 + 24);
-        if (m >= 0 && !will.has(m)) will.set(m, rnd() < (o.beams ?? 1));
-        const q = m >= 0 && will.get(m) ? k.row.beams![m] : undefined, low = q && k.low(q);
-        r.frame({ right: to > w.x + 14, left: to < w.x - 14, ...(q && low ? { press: held === 0, jump: true } : {}), ...(q && !low ? { down: true } : {}) }); held = q && low ? held + 1 : 0;
-        if (b.y > DOWN.y[end] - HEAD.r - 4 && !b.air && b.x > DOWN.x1 - 110) done = n;
+        if (b.k !== floor) { floor = b.k; since = 0; see = rnd() < (o.bars ?? 1); plan = rnd() < 0.35 ? next.way : f.way; } since++;
+        const left = (HEAD.open - (b.x - f.x) * f.way) / HEAD.roll;
+        let to = b.look as number;
+        if (b.asleep) to = f.way; else if (!b.air) { if (who === 'sure' && since > 8) to = next.way; if (who === 'late' && left < 0.5) to = next.way; if (who === 'child' && since > 18) to = plan; }
+        const near = f.bar && !b.air && b.dir === f.way && b.stun <= 0 ? (f.bar - (b.x - f.x) * f.way) : 1e9, hop = see && near > 0 && near < Math.abs(b.vx) * 0.3 && Math.abs(b.vx) > 60;
+        r.frame({ right: to > 0, left: to < 0, ...(hop ? { jump: true, press: pressed === 0 } : {}) }); pressed = hop ? pressed + 1 : 0;
+        if (k.on === 'on' && was === 'on' && r.p.vy > -60) { feet = Math.max(feet, Math.abs(r.p.y - k.ball.top)); aside = Math.max(aside, Math.abs(r.p.x - k.ball.x)); }
+        if (k.on === 'hop') { if (was !== 'hop') hops++; air++; long = Math.max(long, air); } else air = 0;
+        was = k.on;
       }
       const c = (w: string) => k.log.filter((q) => q.what === w).length;
-      return { down: !!done, t: (n - t0) / 30, off: c('beam'), walls: c('wall'), gong: c('gong'), smashed: c('smash'), over: c('over'), under: c('under'), log: k.log };
+      return { down: k.ball.ended, t: (n - t0) / 30, bumps: c('bump'), bars: c('bar'), over: c('over'), waits: c('waits'), feet, aside, hops, air: long / 30, log: k.log };
     });
-  } finally { delete DIRECT_LEVELS[HEAD_TOY]; HEAD_LATE.now = null; setDifficulty('normal'); }
+  } finally { delete DIRECT_LEVELS[HEAD_TOY]; setDifficulty('normal'); }
 }
 if (process.argv[1]?.endsWith('headPlay.ts')) {
   const arg = (q: string, d: string) => { const i = process.argv.indexOf(`--${q}`); return i > 0 ? process.argv[i + 1] : d; };
-  for (const s of arg('setting', 'normal').split(',') as Array<'normal' | 'easy'>) for (const l of arg('late', '0.4,0.6,0.8').split(',').map(Number)) for (const who of ['follows', 'thinks', 'high'] as const) for (const beams of [1, 0]) {
-    const q = ride(who, s, { late: l, beams }); console.log(`${s} breath ${l} ${who}${beams ? '' : ', sees no beam'}: ${q.down ? 'down' : 'NOT DOWN'} in ${q.t.toFixed(1)} s, off ${q.off}, walls ${q.walls}, over ${q.over}, under ${q.under}, smashed ${q.smashed}, gong ${q.gong}`);
-    if (process.argv.includes('--say')) console.log('   ' + q.log.map((e) => `${e.t.toFixed(1)} ${e.what} ${e.x}`).join(' | '));
+  for (const s of arg('setting', 'normal,easy').split(',') as Array<'normal' | 'easy'>) for (const who of ['sure', 'late', 'child', 'never'] as const) for (const bars of [1, 0]) for (let i = 1; i <= Number(arg('seeds', '1')); i++) {
+    const q = ride(who, s, { bars, seed: i }); console.log(`${s} ${who}${bars ? '' : ', sees no bar'}: ${q.down ? 'down' : 'NOT DOWN'} in ${q.t.toFixed(1)} s, wrong ends ${q.bumps}, waited ${q.waits}, over ${q.over}, off ${q.bars}; feet ${q.feet.toFixed(1)} px, aside ${q.aside.toFixed(1)}, longest hop ${q.air.toFixed(2)} s`);
+    if (process.argv.includes('--say')) console.log('   ' + q.log.map((e) => `${e.t.toFixed(1)} ${e.what}`).join(' | '));
   }
 }

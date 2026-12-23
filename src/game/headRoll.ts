@@ -1,104 +1,98 @@
 /**
- * headRoll — THE HEAD (7-4, ENG-W7HEAD; the lead, 12-23): a great round stone head that rolls down through the temple with Pokey trotting on top of it. He leans, and A
- * BREATH LATER it goes that way: it does what his thumb said a moment ago, so he leans for the next corner while he hops for this one. It is heavy: it gathers, it rolls on
- * by itself, it thumps off a wall, it goes through anything brittle. The rule alone, plain and pure: pieces/headPiece.ts runs it on a stage, with him, and draws it;
- * direct/lay.ts Beat.heads lays it. It names no stage and no x.
+ * headRoll — THE HEAD (7-4, ENG-W7HEAD; the rule is DIRECT-52's, ruled by the lead 12-23): a great round stone head rolls down through the temple, floor by floor, with Pokey
+ * trotting on top. IT KEEPS HIS LEAN FOR THE NEXT FLOOR: its eyes go there at once, and it takes the new way as it lands. It never goes before its breath is out: who leans
+ * at the last moment lands, and waits. At a floor's closed end it bumps, waits one breath, and turns by itself. It sleeps until he leans the first time. The rule alone, plain
+ * and pure: pieces/headPiece.ts runs it on a stage, with him, and draws it; direct/lay.ts Beat.heads lays it. It names no stage and no x.
  */
-import type { Platform } from './types.ts';
-
 export const HEAD = {
-  /** half its height (px): it stands 124, Pokey 89 on top of it */
-  r: 62,
-  /** a breath: how long after his thumb it goes (s) */
-  late: { normal: 0.6, easy: 0.45 },
-  /** the most it rolls (px/s), how fast it gathers and turns (px/s²), and rolls out with no lean (px/s²); in the air a lean moves it this share as much (all of it: the fork is won in the fall) */
-  top: { normal: 330, easy: 280 }, gain: 620, out: 90, air: 1,
-  /** it falls (px/s², and the most px/s); off a wall it comes back with this share of its speed; a floor it lands on from this fast shakes (px/s) */
-  g: 2100, fall: 1150, back: 0.32, thump: 300,
-  /** through something brittle from this fast (px/s), and this share of its speed is left */
-  smash: 110, through: 0.86,
-  /** knocked off (px/s): back and up; it looks round (s), rolls home to him so fast (px/s), and from this near (px) has him up again (s); and from anywhere after so long (s) */
-  off: { x: 190, y: 380 }, looks: 0.35, home: 260, near: 92, up: 0.4, most: 2.5,
-  /** its shut eye opens and looks where he leans at once: heard; a blink now and then (s) */
-  blink: 3.1,
+  /** half its height (px): it stands 128, Pokey 89 on top of it */
+  r: 64,
+  /** its breath (s) */
+  breath: { normal: 2, easy: 2.5 },
+  /** it rolls so fast (px/s), gathers so (px/s²); falls so (px/s², at the most px/s), as he does; in the fall it comes over the middle of where it lands, so quickly (1/s) */
+  roll: 150, gain: 260, g: 2500, fall: 950, over: 9,
+  /** from where it lands to the open end, where it drops, and to the closed one, where it bumps (px); a floor's lamps hang along the open way; the next floor's landing is this far past the drop */
+  open: 290, shut: 180, past: 58,
+  /** a bar: it touches him who is under this high over its top (px) while it is this near its middle (px) */
+  bar: { feet: 26, near: 22 },
+  /** a bar has him off: up and back (px/s); it waits for him, and has him up again after so long, in so long (s) */
+  off: { x: 150, y: 330 }, sits: 0.9, up: 0.4,
+  /** a floor and the next one (px): it, him, and a whole hop */
+  floors: 340, slab: 26, blink: 3.1,
 } as const;
 
-/** a beam across the hall: hop over it (low) or duck under it (high) */
-export interface HeadBeam { x: number; y0: number; y1: number }
-/** something brittle: a thin wall of the hall's height, or a pot */
-export interface HeadCrumb { x: number; floor: number; kind: 'wall' | 'pot' }
-/** a gong on a wall: it rings when it is run into */
-export interface HeadGong { x: number; y: number }
-export interface HeadRow { /** where it waits, asleep, for him to come down on it */ x: number; floor: number; beams?: HeadBeam[]; crumbs?: HeadCrumb[]; gongs?: HeadGong[]; /** the shaft's two walls: the view holds all of it across */ x0: number; x1: number }
+export interface HeadFloor { /** where it lands */ x: number; y: number; /** which end is open */ way: 1 | -1; /** a bar over the open way, this far along it (px): it goes under, he hops it */ bar?: number }
+/** `path`: the floors in their order; `end`: the last one, where it stops. On the first it lies asleep */
+export interface HeadRow { path: HeadFloor[]; end: { x: number; y: number } }
 export interface HeadLaid extends HeadRow { /** the top he stands on, by its platform's id */ id: number }
+export type HeadEvent = 'lean' | 'wakes' | 'waits' | 'goes' | 'drop' | 'land' | 'bump' | 'turns' | 'end';
 
-export type HeadEvent = { what: 'thump' | 'wall' | 'smash' | 'gong'; at: number; v: number };
-/** the ball itself */
 export class Ball {
   x: number; y: number; vx = 0; vy = 0; air = false;
+  /** the floor it is on, or falls from; the last one is path.length */
+  k = 0;
+  /** the way it goes; where its eyes are; it is asleep */
+  dir: 1 | -1; look: 1 | -1 | 0 = 0; asleep = true;
+  /** the lean it keeps for the next floor, and when he said it */
+  kept: { way: 1 | -1; at: number } | null = null;
+  /** it waits so long yet (s): its breath, or after a bump */
+  stun = 0; bumped = false;
   /** how far round it has gone (rad) */
-  turn = 0;
-  /** what his thumb said, and when */
-  private readonly said: Array<{ t: number; lean: number }> = [];
-  private t = 0;
-  readonly broken: boolean[];
-  constructor(readonly row: HeadRow, readonly easy: boolean, public late: number = HEAD.late[easy ? 'easy' : 'normal']) { this.x = row.x; this.y = row.floor - HEAD.r; this.broken = (row.crumbs ?? []).map(() => false); }
+  turn = 0; t = 0; ended = false;
+  private leant = 0;
+  constructor(readonly row: HeadRow, readonly easy: boolean) { this.x = row.path[0].x; this.y = row.path[0].y - HEAD.r; this.dir = row.path[0].way; }
+  get breath(): number { return HEAD.breath[this.easy ? 'easy' : 'normal']; }
   get top(): number { return this.y - HEAD.r; }
-  /** the lean it is doing now: his thumb's, a breath ago */
-  get lean(): number { let v = 0; for (const s of this.said) if (s.t <= this.t - this.late) v = s.lean; else break; return v; }
-  /** forgets what was said (he is off it) */
-  hush() { this.said.length = 0; }
+  floor(k = this.k): { x: number; y: number; way?: 1 | -1; bar?: number } { return this.row.path[k] ?? this.row.end; }
+  /** how much of its breath is out, for the light that creeps round it (0 to 1), or -1 */
+  get out(): number { return this.kept ? Math.min(1, (this.t - this.kept.at) / this.breath) : this.stun > 0 && !this.bumped ? 1 - this.stun / this.breath : -1; }
 
-  /** one step; `lean`: his thumb now (-1, 0, 1), or `go`: a speed it makes for by itself */
-  step(dt: number, lean: number, solids: readonly Platform[], go?: number): HeadEvent[] {
-    const out: HeadEvent[] = [], most = HEAD.top[this.easy ? 'easy' : 'normal'], R = HEAD.r;
+  /** one step; `lean`: his thumb now (-1, 0, 1); `held`: he is off it, and it waits */
+  step(dt: number, lean: number, held = false): HeadEvent[] {
+    const out: HeadEvent[] = [], x0 = this.x;
     this.t += dt;
-    if (this.said.length === 0 || this.said[this.said.length - 1].lean !== lean) this.said.push({ t: this.t, lean });
-    while (this.said.length > 1 && this.said[1].t <= this.t - this.late) this.said.shift();
-    const l = go === undefined ? this.lean : 0, k = this.air ? HEAD.air : 1;
-    if (go !== undefined) this.vx += Math.sign(go - this.vx) * Math.min(Math.abs(go - this.vx), HEAD.gain * dt);
-    else if (l) this.vx = Math.max(-most, Math.min(most, this.vx + l * HEAD.gain * k * dt));
-    else if (!this.air) this.vx -= Math.sign(this.vx) * Math.min(Math.abs(this.vx), HEAD.out * dt);
-    // across, and what stands in its way
-    const x0 = this.x;
-    this.x += this.vx * dt;
-    (this.row.crumbs ?? []).forEach((c, i) => {
-      if (this.broken[i] || Math.abs(c.floor - (this.y + R)) > (c.kind === 'wall' ? 190 : 60) || Math.abs(c.x - this.x) > R - (c.kind === 'pot' ? 6 : 0)) return;
-      if (c.kind === 'pot' || Math.abs(this.vx) >= HEAD.smash) { this.broken[i] = true; if (c.kind === 'wall') this.vx *= HEAD.through; out.push({ what: 'smash', at: i, v: Math.abs(this.vx) }); }
-      else if ((c.x - x0) * this.vx > 0) { this.x = c.x - Math.sign(this.vx) * (R + 1); this.vx *= -HEAD.back; }
-    });
-    for (const p of solids) {
-      if (p.broken || p.type !== 'solid' || p.height < 50 || p.y > this.y + R - 14 || p.y + p.height < this.y - R + 14) continue;
-      // (a slab's own edge: the nearer its middle passes, the more of the round is in it)
-      const dy = Math.max(p.y - this.y, 0, this.y - p.y - p.height), half = Math.sqrt(Math.max(0, R * R - dy * dy));
-      const side = this.x < p.x + p.width / 2 ? -1 : 1, edge = side < 0 ? p.x - half : p.x + p.width + half;
-      if ((this.x - edge) * side < 0) { const v = this.vx * -side; this.x = edge; if (v > 0) { if (v > 60) { const g = (this.row.gongs ?? []).findIndex((q) => Math.abs(q.x - this.x) < R + 40 && Math.abs(q.y - this.y) < 90); out.push(g >= 0 ? { what: 'gong', at: g, v } : { what: 'wall', at: -1, v }); } this.vx *= -HEAD.back; } }
+    // (a new way is a new word to it; the one it looks already is none)
+    if (lean && lean !== this.leant && lean !== this.look) {
+      this.look = lean > 0 ? 1 : -1; out.push('lean');
+      if (this.asleep) { this.asleep = false; this.dir = this.look; this.stun = this.breath; out.push('wakes'); } else this.kept = { way: this.look, at: this.t };
     }
-    // down
-    const y0 = this.y;
-    this.vy = Math.min(HEAD.fall, this.vy + HEAD.g * dt);
-    this.y += this.vy * dt;
-    let floor = Infinity;
-    for (const p of solids) if (!p.broken && p.type === 'solid' && p.height >= 50 && this.x > p.x - 2 && this.x < p.x + p.width + 2 && p.y >= y0 + R - 6 && p.y <= this.y + R) floor = Math.min(floor, p.y);
-    if (floor < Infinity) { if (this.air && this.vy > HEAD.thump) out.push({ what: 'thump', at: -1, v: this.vy }); this.y = floor - R; this.vy = 0; this.air = false; } else this.air = true;
-    this.turn += (this.x - x0) / R;
+    this.leant = lean;
+    if (this.asleep || this.ended) { this.vx = 0; return out; }
+    if (this.air) this.falls(dt, out);
+    else if (this.stun > 0) {
+      this.vx = 0; if (!held) this.stun -= dt;
+      if (this.stun <= 0) { this.stun = 0; if (this.bumped) { this.bumped = false; this.dir = -this.dir as 1 | -1; if (!this.kept) this.look = this.dir; out.push('turns'); } else out.push('goes'); }
+    } else {
+      const f = this.row.path[this.k], want = held ? 0 : this.dir * HEAD.roll;
+      this.vx += Math.sign(want - this.vx) * Math.min(Math.abs(want - this.vx), (held ? 4 : 1) * HEAD.gain * dt); this.x += this.vx * dt;
+      const a = (this.x - f.x) * f.way;
+      if (a < -HEAD.shut && this.vx * f.way < 0) { this.x = f.x - f.way * HEAD.shut; this.vx = 0; this.bumped = true; this.stun = this.breath; out.push('bump'); }
+      else if (a > HEAD.open) { this.air = true; this.vy = 0; out.push('drop'); }
+    }
+    this.turn += (this.x - x0) / HEAD.r;
     return out;
+  }
+  private falls(dt: number, out: HeadEvent[]) {
+    const n = this.floor(this.k + 1);
+    this.vy = Math.min(HEAD.fall, this.vy + HEAD.g * dt); this.y += this.vy * dt; this.x += (n.x - this.x) * Math.min(1, dt * HEAD.over);
+    if (this.y < n.y - HEAD.r) return;
+    this.k++; this.y = n.y - HEAD.r; this.air = false; this.vy = 0; this.vx = 0; out.push('land');
+    if (this.k >= this.row.path.length) { this.ended = true; out.push('end'); return; }
+    if (this.kept) { this.dir = this.kept.way; this.stun = Math.max(0, this.breath - (this.t - this.kept.at)); this.kept = null; if (this.stun > 0) out.push('waits'); }
   }
 }
 
 /** what is wrong with one, in words */
 export function headFaults(h: HeadRow, floors: ReadonlyArray<{ x0: number; x1: number; y: number }>): string[] {
-  const bad: string[] = [], name = `the head at x ${h.x}`, stands = (x: number, y: number, room: number) => floors.some((q) => Math.abs(q.y - y) < 1 && q.x0 <= x - room && q.x1 >= x + room);
-  if (!stands(h.x, h.floor, HEAD.r)) bad.push(`${name}: no floor under all of it at y ${h.floor}`);
-  if (!(h.x1 - h.x0 >= 400 && h.x1 - h.x0 <= 640)) bad.push(`${name}: its shaft is ${h.x1 - h.x0} px across: 400 to 640, or an upright phone does not show all of it`);
-  for (const c of h.crumbs ?? []) if (!stands(c.x, c.floor, 10)) bad.push(`${name}: the ${c.kind} at x ${c.x} stands on nothing at y ${c.floor}`);
-  for (const b of h.beams ?? []) {
-    const f = floors.filter((q) => q.x0 <= b.x && q.x1 >= b.x && q.y > b.y1).map((q) => q.y).sort((p, q) => p - q)[0];
-    if (f === undefined) { bad.push(`${name}: the beam at x ${b.x} is over no floor`); continue; }
-    const under = f - b.y1, over = f - b.y0;
-    if (under < 2 * HEAD.r + 6) bad.push(`${name}: the beam at x ${b.x} is ${under} px over its floor: the head itself does not go under it (${2 * HEAD.r + 6})`);
-    // (low: he hops it, a plain jump with 25 px to spare; high: he ducks it, standing he does not go under)
-    else if (!(over <= 2 * HEAD.r + 78) && !(under >= 2 * HEAD.r + 52 && under <= 2 * HEAD.r + 72)) bad.push(`${name}: the beam at x ${b.x}, ${under} to ${over} px over its floor, is neither for a hop (its top ${2 * HEAD.r + 78} at the most) nor for a duck (its foot ${2 * HEAD.r + 52} to ${2 * HEAD.r + 72})`);
-  }
+  const bad: string[] = [], on = (x: number, y: number) => floors.some((q) => Math.abs(q.y - y) < 1 && q.x0 <= x && q.x1 >= x);
+  h.path.forEach((f, k) => {
+    const name = `the head's floor ${k + 1} at x ${f.x}`, n = h.path[k + 1] ?? h.end;
+    for (let d = -HEAD.shut - 40; d <= HEAD.open - 10; d += 10) if (!on(f.x + f.way * d, f.y)) { bad.push(`${name}: no floor under it at x ${f.x + f.way * d}: from ${HEAD.shut + 40} px on its closed side to ${HEAD.open - 10} on its open one`); break; }
+    if (on(f.x + f.way * (HEAD.open + HEAD.past), f.y)) bad.push(`${name}: its open end is not open at x ${f.x + f.way * (HEAD.open + HEAD.past)}`);
+    if (Math.abs(n.x - (f.x + f.way * (HEAD.open + HEAD.past))) > 30) bad.push(`${name}: it drops at x ${f.x + f.way * HEAD.open} and the next landing is at ${n.x}: ${HEAD.past} px on, within 30`);
+    if (n.y - f.y < HEAD.floors) bad.push(`${name}: the next floor is ${n.y - f.y} px down: ${HEAD.floors} or more, for it, him, and a hop`);
+    if (f.bar !== undefined && !(f.bar >= 120 && f.bar <= HEAD.open - 60)) bad.push(`${name}: its bar hangs ${f.bar} px along: 120 to ${HEAD.open - 60}, time to see it and to land`);
+  });
+  if (!on(h.end.x, h.end.y)) bad.push(`the head's end at x ${h.end.x}: no floor at y ${h.end.y}`);
   return bad;
 }

@@ -1,7 +1,7 @@
 /**
  * THE HEAD TOY AS ONE PAGE (ENG-W7HEAD): one shaft down, one great stone head to ride (direct/headHarness.ts) and nothing else: no menu, no HUD, no Dot, no save.
  * In place of App.tsx in the toy's own build only (python3 tools/testlink/build.py --toy head; vite.testlink.config.ts); never in the game.
- * A small switch, top left, holds the setting and HOW LONG THE BREATH IS (the toy's question); the plays written down are behind it.
+ * A small switch, top left, holds the setting and the sound; the plays written down are behind it.
  */
 import React from 'react';
 import { GameEngine } from '../game/engine.ts';
@@ -14,23 +14,21 @@ import { DIRECT_LEVELS } from '../game/direct/registry.ts';
 import { HEAD_TOY, headToyLayout } from '../game/direct/headHarness.ts';
 import { threadFixtureLevel } from '../game/threadFixtureStage.ts';
 import { sound } from '../game/audio.ts';
-import { HEAD_LATE, type HeadPiece } from '../game/pieces/headPiece.ts';
+import type { HeadPiece } from '../game/pieces/headPiece.ts';
 import type { PlayerState } from '../game/types.ts';
 
-interface Pick { setting: 'normal' | 'easy'; late: number }
-/** the breath (s) */
-const LATES = [0.4, 0.6, 0.8] as const;
+interface Pick { setting: 'normal' | 'easy' }
 interface Kept { when: string; pick: Pick; sound: boolean; lines: string[] }
 interface Inside { player: PlayerState; pieces: Array<{ kind: string }>; gameTime: number }
 const KEY = 'head-toy-plays';
 const load = (): Kept[] => { try { return JSON.parse(localStorage.getItem(KEY) ?? '[]') as Kept[]; } catch { return []; } };
-const text = (k: Kept, i: number) => `PLAY ${i + 1}, ${k.when}, ${k.pick.setting === 'easy' ? 'Easy' : 'Normal'}, a breath of ${k.pick.late} s, sound ${k.sound ? 'on' : 'off'}\n${k.lines.join('\n')}`;
+const text = (k: Kept, i: number) => `PLAY ${i + 1}, ${k.when}, ${k.pick.setting === 'easy' ? 'Easy' : 'Normal'}, sound ${k.sound ? 'on' : 'off'}\n${k.lines.join('\n')}`;
 
 /** a play in words */
 function lines(f: HeadPiece): string[] {
-  const n = (w: string) => f.log.filter((q) => q.what === w).length, t0 = f.log.find((q) => q.what === 'on')?.t ?? 0, end = f.log[f.log.length - 1].t;
-  return [`${(end - t0).toFixed(1)} s down; knocked off ${n('beam')}, over a beam ${n('over')}, under one ${n('under')}`, `against a wall ${n('wall')}, smashed ${n('smash')}, the gong ${n('gong')}`,
-    ...f.log.filter((q) => q.what === 'beam' || q.what === 'gong').map((q) => `${(q.t - t0).toFixed(1)} ${q.what === 'beam' ? 'a beam had him off' : 'the gong'}, ${q.y} px down`)];
+  const n = (w: string) => f.log.filter((q) => q.what === w).length, t0 = f.log.find((q) => q.what === 'on')?.t ?? 0, end = f.log[f.log.length - 1];
+  return [`${n('end') ? 'down' : `to floor ${end.k + 1}`} in ${(end.t - t0).toFixed(1)} s; wrong ends ${n('bump')}, leaned too late and waited ${n('waits')}`, `bars hopped ${n('over')}, knocked off by one ${n('bar')}`,
+    ...f.log.filter((q) => q.what === 'bump' || q.what === 'bar').map((q) => `${(q.t - t0).toFixed(1)} floor ${q.k + 1}: ${q.what === 'bar' ? 'a bar had him off' : 'the wrong end'}`)];
 }
 
 export default function App() {
@@ -39,7 +37,7 @@ export default function App() {
   const engine = React.useRef<GameEngine | null>(null);
   const piece = React.useRef<HeadPiece | null>(null);
   const written = React.useRef<HeadPiece | null>(null);
-  const [pick, setPick] = React.useState<Pick>({ setting: 'normal', late: 0.6 });
+  const [pick, setPick] = React.useState<Pick>({ setting: 'normal' });
   const now = React.useRef(pick);
   const [open, setOpen] = React.useState(false);
   const [done, setDone] = React.useState(false);
@@ -68,7 +66,6 @@ export default function App() {
     now.current = p;
     setPick(p); setOpen(false); setDone(false); setLog(false); setTold(true);
     setDifficulty(p.setting);
-    HEAD_LATE.now = p.late;
     DIRECT_LEVELS[HEAD_TOY] = { id: HEAD_TOY, layouts: [{ normal: headToyLayout('normal'), easy: headToyLayout('easy') }] };
     input.clearAll();
     const none = () => {};
@@ -92,7 +89,7 @@ export default function App() {
       const e = engine.current as unknown as Inside | null, f = e?.pieces.find((q) => q.kind === 'head') as unknown as HeadPiece | undefined;
       if (!e || !f) return;
       piece.current = f;
-      if (f.log.some((q) => q.what === 'thump')) setTold(false);
+      if (f.log.some((q) => q.k > 1)) setTold(false);
     };
     raf = requestAnimationFrame(look);
     (window as unknown as { __toy?: unknown }).__toy = { engine: () => engine.current };
@@ -104,18 +101,13 @@ export default function App() {
     <div className="ft">
       <canvas ref={canvas} className="ft-canvas" />
       {!done && <ControlSwitch inputEngine={input} world={7} />}
-      <button type="button" className="ft-chip" aria-expanded={open} onClick={() => setOpen(!open)}>{LATES.indexOf(pick.late as 0.6) + 1}</button>
-      {told && !done && !log && <p className="ft-line">Lean. A breath later, it goes.</p>}
+      <button type="button" className="ft-chip" aria-expanded={open} onClick={() => setOpen(!open)}>{pick.setting === 'easy' ? 'Easy' : 'Normal'}</button>
+      {told && !done && !log && <p className="ft-line">Lean for the NEXT floor. Follow the lamps.</p>}
       {open && (
-        <div className="ft-card ft-pick" role="dialog" aria-label="How long its breath is">
-          {(['normal', 'easy'] as const).map((s) => (
-            <div key={s} className="ft-row">
-              <span>{s === 'easy' ? 'Easy' : 'Normal'}</span>
-              {LATES.map((b, i) => (
-                <button type="button" key={b} className={pick.setting === s && pick.late === b ? 'on' : ''} onClick={() => start({ setting: s, late: b })}>{i + 1}: {b} s</button>
-              ))}
-            </div>
-          ))}
+        <div className="ft-card ft-pick" role="dialog" aria-label="Normal or Easy">
+          <div className="ft-row">
+            {(['normal', 'easy'] as const).map((s) => <button type="button" key={s} className={pick.setting === s ? 'on wide' : 'wide'} onClick={() => start({ setting: s })}>{s === 'easy' ? 'Easy' : 'Normal'}</button>)}
+          </div>
           <div className="ft-row">
             <button type="button" className="wide" onClick={() => { sound.toggleMute(); setMuted(sound.isMuted); }}>{muted ? 'Sound is off' : 'Sound is on'}</button>
             <button type="button" className="wide" onClick={() => { setLog(true); setOpen(false); }}>Plays: {plays.length}</button>
