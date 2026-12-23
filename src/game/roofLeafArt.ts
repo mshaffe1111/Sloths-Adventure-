@@ -18,7 +18,7 @@ export const ROOF_FRAMES = {
   shade: { w: 128, h: 128, n: 1, what: 'the dark still under it when all the rest is noon: soft at both sides and at its foot' },
   tie: { w: 112, h: 46, n: 1, what: 'the big leaf\'s own stalk, wound three times round the vine and knotted: what pulls the leaf open' },
   vine: { w: 30, h: 640, n: 1, what: 'the vine, pale worn bark, claw marks low on it, a curled foot; as long as it hangs, taken from its foot up' },
-  beam: { w: 150, h: 256, n: 1, what: 'one beam of noon, slanting, soft at both sides' },
+  beam: { w: 150, h: 256, n: 1, what: 'one beam of noon, slanting, soft at both sides and gone to nothing at its foot: it may fall on ground of any height' },
   bit: { w: 16, h: 10, n: 1, what: 'a scrap of leaf coming down in the light as a heavy leaf starts to go' },
   eyes: { w: 34, h: 16, n: 3, what: 'two sleepy eyes in the dark: open, half shut, shut' },
   turtle: { w: 96, h: 60, n: 2, what: 'a big old turtle sitting, blinking in the light: eyes open, eyes shut' },
@@ -169,7 +169,7 @@ const PAINT: Record<RoofFrame, (g: G, w: number, h: number, i: number) => void> 
   },
   cheek(g, w, h) { g.beginPath(); g.ellipse(w / 2, h / 2, w / 2 - 1.2, h / 2 - 1.2, 0, 0, 7); g.fillStyle = '#c9b9ae'; g.fill(); g.strokeStyle = '#33231f'; g.lineWidth = 1.3; g.stroke(); g.fillStyle = 'rgba(255, 246, 238, 0.6)'; g.beginPath(); g.ellipse(w * 0.42, h * 0.36, 3.6, 2, -0.3, 0, 7); g.fill(); },
   beam(g, w, h) {
-    for (let y = 0; y < h; y += 2) { const u = y / h, m = w * (0.34 + 0.24 * u), q = w * (0.2 + 0.2 * u), a = 0.8 * Math.min(1, u / 0.12) * (1 - 0.6 * u), s = g.createLinearGradient(m - q, 0, m + q, 0); s.addColorStop(0, 'rgba(255, 240, 180, 0)'); s.addColorStop(0.5, `rgba(255, 246, 206, ${a.toFixed(3)})`); s.addColorStop(1, 'rgba(255, 240, 180, 0)'); g.fillStyle = s; g.fillRect(m - q, y, q * 2, 2); }
+    for (let y = 0; y < h; y += 2) { const u = y / h, m = w * (0.34 + 0.24 * u), q = w * (0.2 + 0.2 * u), a = 0.8 * Math.min(1, u / 0.12) * (1 - 0.6 * u) * Math.min(1, (1 - u) / 0.24), s = g.createLinearGradient(m - q, 0, m + q, 0); s.addColorStop(0, 'rgba(255, 240, 180, 0)'); s.addColorStop(0.5, `rgba(255, 246, 206, ${a.toFixed(3)})`); s.addColorStop(1, 'rgba(255, 240, 180, 0)'); g.fillStyle = s; g.fillRect(m - q, y, q * 2, 2); }
   },
   bit(g, w, h) { leaf(g, 1, h / 2, w - 2, h * 0.8, 0, '#8db35f', '#c3da92', 1.4); },
   eyes(g, w, h, i) {
@@ -302,9 +302,11 @@ export function drawNoon(ctx: G, x: number, y: number, foot: number, k: number, 
   const beam = pic('beam'), g = ctx.globalAlpha;
   if (!beam || k <= 0) return;
   ctx.globalAlpha = g * k * 0.85;
-  for (const [dx, w] of [[-520, 260], [-230, 210], [70, 280], [380, 230], [680, 240]] as const) if (x + dx + w * 0.6 > x0 && x + dx - w * 0.4 < x1) ctx.drawImage(beam, x + dx - w * 0.4, y, w, foot - y);
+  for (const [dx, w] of [[-520, 260], [-230, 210], [70, 280], [380, 230], [680, 240]] as const) if (x + dx + w * 0.6 > x0 && x + dx - w * 0.4 < x1) ctx.drawImage(beam, x + dx - w * 0.4, y, w, foot + BEAM_IN - y);
   ctx.globalAlpha = g;
 }
+/** a beam goes this far past the water's top, fading (px) */
+const BEAM_IN = 70;
 /** noon's warmth over the whole picture, `k` how far it has come: one plain fill that only ever adds light */
 export function drawWarmth(ctx: G, x: number, y: number, w: number, h: number, k: number): void {
   const g = ctx.globalAlpha, o = ctx.globalCompositeOperation;
