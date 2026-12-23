@@ -159,7 +159,7 @@ const same: MakeRoom = (a, s) => {
 const last: MakeRoom = (a) => ({
   name: '12 the last room', rise: 352, way: [[215, 0], [400, 36], [314, 86], [226, 136], [138, 186], [50, 232], [236, 292]], top: 449, low: 4, door: 22,
   beat: {
-    floors: [ground(a, 0, 95, 0), ground(a, 95, ROOM.w, -60), shelf(a, 364, 446, 36), shelf(a, 0, 90, 232), shelf(a, 364, 440, 352)],
+    floors: [ground(a, -60, 95, 0), ground(a, 95, ROOM.w, -60), shelf(a, 364, 446, 36), shelf(a, 0, 90, 232), shelf(a, 364, 440, 352)],
     cookies: [{ x0: a.x(150), y: a.y(0), n: 1 }],
     pads: [{ id: 'last', at: leaves(a, LEAF.right.slice().reverse(), 36, [2, 4, 5]) }],
     moons: [{ x: a.x(418), floor: a.y(352), pool: { x0: a.x(120), x1: a.x(ROOM.w) }, steps: [{ x: a.x(236), y: a.y(292), w: 72, only: 'light' as const }] }],

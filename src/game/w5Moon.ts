@@ -373,6 +373,8 @@ export class W5Moon {
   private easy = false;
   /** the ground under each step, for its drawing: its trunk stands ON it, however deep, never drawn down through the soil (absent: over a drop) */
   readonly ground = new Map<MoonStep, number>();
+  /** rooms stand under this one (5-9): a post over a drop thins out into the air under it, never down through the room below (w5MoonLook.ts postArt) */
+  stacked = false;
 
   constructor(readonly moons: readonly Moon[], platforms: readonly Platform[]) {
     for (const m of moons) for (const q of m.steps) for (const id of [q.petal, q.bark]) {
@@ -380,7 +382,7 @@ export class W5Moon {
       if (pl) this.plat.set(pl.id, pl);
     }
     for (const m of moons) for (const q of m.steps) {
-      const under = platforms.filter((p) => !this.plat.has(p.id) && p.type === 'solid' && p.y > q.y && p.y < q.y + 1080 && p.x < q.x + q.w / 2 && p.x + p.width > q.x - q.w / 2).map((p) => p.y);
+      const under = platforms.filter((p) => !this.plat.has(p.id) && p.type === 'solid' && !p.pad && !p.soft && !p.ride && !p.broken && p.y > q.y && p.y < q.y + 1080 && p.x < q.x + q.w / 2 && p.x + p.width > q.x - q.w / 2).map((p) => p.y);
       if (under.length) this.ground.set(q, Math.min(...under));
     }
     this.dark = moons.map((m) => (m.dark ? { t: -1, lit: 0 } : null));

@@ -1,5 +1,46 @@
 # DIRECT-59: 5-9 "Table for One" (stopped 12-22, 3:47 PM ET, on the lead's word: the week's usage)
 
+## THE LOOK AGAIN, 12-22, 10:53 PM to midnight ET (newest; on J7 50bc1c35a302302ac1b4ca1afa02194c9959b901)
+
+Played on the built page before and after, stills opened. Fault list: look-again/LIST.md. Before and after at full size, both shapes: look-again/pairs/ (before first).
+
+**Cured**
+1. Where to climb: the climb is the brightest upright thing there, orchids on it as holds, its top joined to its ledge, its foot on the ground. The bark wall beside it is a plain cliff of earth.
+   (`holds: true` on a climb, lay.ts; drawHolds, w5RoomsLook.ts: any World 5 level may use it.)
+2. The table's card shows only to someone on the table's own floor (w5Play.ts, every World 5 table).
+3. The earth under the taught leap, and under every door: floors that touch are laid as one (oneFloor, level59.ts).
+4. Doors, one look for each meaning: NEXT alight inside with the white bloom; DONE shut with her lace, a petal over it; NOT YET open and dark.
+5. Room 4's step thins out under him, no post through the room below.
+6. The turn ends at a cliff; it was a pit that asked for a leap.
+7. A flag not yet reached: warm light, no black hole (every World 5 flag).
+8. The straight-sided boxes of shade: a floor hung high in the air no longer counts as a pit's wall (protoArt.ts, World 5 alone; SHARED FILE, other worlds' towers unread).
+9. New with J7: the cookies' and leaves' threads ruled white lines through the whole level. They end at the floor over them, or thin out at their room's top. Levels without rooms: unchanged.
+10. Easy: a heart at every flag.
+
+**Checked on the cured level**
+| what | result |
+|---|---|
+| built page, Normal, last build | adult upright and sideways: shrine, 147 s, 0 hearts, 0 lives. Kid upright, one build earlier (only the threads' ends were drawn anew since): shrine, 189 s, 0, 0 |
+| built page, Easy, one build earlier | kid upright and sideways 195 s, adult sideways 130 s: shrine, 0 hearts, 0 lives. Adult upright on Easy: not played |
+| bots, Normal and Easy (child, kid, middle, adult, expert; 3 to 4 seeds each) | all to the shrine, no lifts, no lives; ENG-W5JOIN's two stuck spots (x 3,527 and x 6,121) do not come back on the same bots and seeds |
+| ENG-WATCH3's count, 8 seeds | Easy kid 1 (0 to 1): OK. Normal adult 3: OK; Normal kid 3 against 5 to 6 (the lead accepted 3.0 this afternoon). The plain walk at the end is gone; the longest left is the opening, 3.5 s |
+| drawcheck 5-9 | PASS both shapes |
+| level check, pickups | 0 errors, both settings |
+| tests | directLevel59, petals, w5RealReach, pads, rooms, moon, chairs: 108 of 108; generality check PASS |
+
+**Red, and whose**
+- stageQuality's time test: 5-9 "typical 68 s". The plays take 130 to 195 s. The model does not know rooms' waits (ENG-W5JOIN).
+- easyMode 4 now stops at 5-5's flag at x 650. In that test 5-9 is not reached; its own hearts are laid at all its flags.
+- Red on J7 without my commits too: perchBody, perchFooting, perchVine, stageQuality "one species", w5Fair, w5Lips, w5Order, w5Play, w5QA5, w5QA6, w5SpiderView.
+- w5ReachPieces 'rooms': the plant now runs on 5-9 with each room's floors its own (`build59(..., false)`); with floors joined the search got through with the lesson off.
+
+**Left, worst first**
+1. Room 8's mist stands as a dark slope from the low bank to the high one, sideways above all (x 5,190 to 5,640; pairs/4-doors-sideways.jpg). ENG-LIGHT's w5GapMist, mistLine.
+2. Room 6's way out is up through the floor, with only a lit flower on it: the weakest "where next" in the level.
+3. Dot's late cards, and "No post, no door. It's back to the first one.": not measured again on J7.
+4. The other World 5 levels were not looked at with 2, 7 and 8.
+5. Not run: the lock, castBots 1 to 40, frame time (pairwalk).
+
 ## EVENING, 12-22, 5:41 to 6:02 PM ET (stopped again on the lead's word; this part is newer than all below it)
 
 On release B's base 4cda5837c3b77f0f2be644f528e6e62d23e96acf, merged. NOT in any join yet.

@@ -22,9 +22,10 @@ import { drawFigure, warmFigure } from './figuresLook.ts'; // ENG-W5T
 import { WALL_H } from './physics.ts';
 // ── ENG-W5H ──
 import { W5Moon } from './w5Moon.ts';
-import { drawMoonBack, drawMoonFront, warmMoonArt } from './w5MoonLook.ts';
+import { drawMoonBack, drawMoonFront, putWarm, warmMoonArt } from './w5MoonLook.ts';
 import { W5Rooms, type MissWhy, type RoomBox, type RoomPiece } from './w5Rooms.ts';
-import { drawCrowd, drawRoomsBack, drawRoomsFront } from './w5RoomsLook.ts';
+import { setSilkCeiling } from './hungSilk.ts';
+import { drawCrowd, drawHolds, drawRoomsBack, drawRoomsFront } from './w5RoomsLook.ts';
 // ── /ENG-W5H ──
 import { carvingsForPokey } from './meecaCarved.ts';
 import { FLICKER_CLIPS } from './flickerClips.ts';
@@ -156,6 +157,8 @@ const said = (key: string) => `tip:${key}`;
 /** what a cake or the tray did to him stays up this long (s): the engine's 0.8 s pop-up was gone before it was read */
 export const W5_POP_LIFE = 1.6;
 type W5Box = { x0: number; y0: number; x1: number; y1: number };
+/** a table's card is held out to him on its floor, and up to this far over it (px: a jump beside it keeps it up); never while he is under it */
+const CARD_LEVEL = 240;
 /** the table card is drawn at least as large on the screen as at this zoom (upright at 320 x 782, where it reads), up to this scale */
 export const CARD_READ_ZOOM = 0.87;
 const CARD_MAX_SCALE = 1.8;
@@ -206,6 +209,8 @@ export class W5Play {
   private cocoons: Array<CocoonState & { swing: number }>;
   /** the silk lines (World 5's lianas), for Dot's line as the first comes into view */
   private silkLines: Vine[];
+  /** the climbs laid with holds */
+  private heldClimbs: Vine[];
   /** the Seamstress at her knitting, and when her last lace was cast (for its flight to him) */
   private orchidOf = new Map<number, number>();
   /** where the table card was drawn last frame (world), for Dot's bubble to keep clear of; null when it is not up */
@@ -278,6 +283,7 @@ export class W5Play {
     this.feast = w5.feast ? new FeastPlay(w5.feast, platforms) : null; // (ENG-W5D)
     if (this.feast) warmFeast();
     this.silkLines = vines.filter((v) => v.silk);
+    this.heldClimbs = vines.filter((v) => v.holds);
     this.eaten = (w5.cakes ?? []).map(() => false);
     this.tempts = new TemptWatch(w5);
     this.butlers = (w5.butlers ?? []).map(() => newButler());
@@ -335,7 +341,14 @@ export class W5Play {
     // ── ENG-W5H ──
     this.moon = w5.moons?.length ? new W5Moon(w5.moons, platforms) : null;
     this.rooms = w5.rooms ? new W5Rooms(w5.rooms, platforms) : null;
+    const rooms = this.rooms?.row.rooms, hold = rooms ? platforms.filter((q) => q.type === 'solid' && !q.broken && !q.soft && !q.pad && q.width > 60) : [];
+    setSilkCeiling(rooms ? (x, y) => {
+      const over = Math.max(-Infinity, ...hold.filter((q) => x > q.x && x < q.x + q.width && q.y + q.height < y - 40).map((q) => q.y + q.height));
+      const room = rooms.find((r) => x > r.x0 && x < r.x1 && y > r.top - 20 && y < r.bottom + 20)?.top ?? y - 420;
+      return over > room ? { top: over - 6, loose: false } : { top: room, loose: true };
+    } : null);
     if (this.moon) {
+      this.moon.stacked = !!rooms;
       this.roomPieces.push(this.moon);
       warmMoonArt(w5.moons!.some((q) => q.dark));
     }
@@ -1031,6 +1044,7 @@ export class W5Play {
     if (nightNow) drawBoughMoss(ctx, this.platformsRef, nightNow, view);
     if (this.feast) { const v = viewRect(ctx, feastView, 4); drawFeastGround(ctx, this.feast, v); drawFeastBack(ctx, this.feast, v); } // (ENG-W5D)
     if (this.moon) drawMoonBack(ctx, this.moon, t, this.viewH(view), w5.light); // ENG-W5H
+    for (const v of this.heldClimbs) if (vis(v.x)) drawHolds(ctx, v, t);
     if (this.rooms) drawRoomsBack(ctx, this.rooms, t, this.viewH(view)); // ENG-W5H
     for (const d of w5.decor ?? []) if (!d.front && vis(d.x, d.w)) this.decor(ctx, d, t);
     this.rude?.drawBack(ctx, t, view); // ENG-W5G
@@ -1175,6 +1189,8 @@ export class W5Play {
     let card: W5Box | null = null;
     if (p) {
       for (const tb of [...(w5.tables ?? []), ...(this.chairs?.cards(p) ?? [])]) { // (ENG-W5C: and a card a chair holds out)
+        // (only on its own floor: 5-9's last table held its card out over the room two floors under it, and hid that room's way out)
+        if (p.y + p.height > tb.y + 40 || p.y + p.height < tb.y - CARD_LEVEL) continue;
         const d = Math.abs(p.x - tb.x);
         // (as large on the screen as upright at 320 x 782 shows it, where it reads: sideways and short the view is zoomed out, and at
         // 782 x 288 its words were too small to read; QA 5-1, 2026-10-26)
@@ -1345,12 +1361,8 @@ export class W5Play {
   /** a checkpoint as the painted lace pennant (its pole's foot at the flag's spot); false leaves the engine's plain flag */
   drawFlag(ctx: CanvasRenderingContext2D, cp: { x: number; y: number; reached: boolean }, t: number, world: number): boolean {
     if (!w5ArtReady()) return false;
-    if (!cp.reached) {
-      ctx.save();
-      ctx.translate(cp.x + 20, cp.y - 52);
-      drawAura(ctx, 'take', world, 30, 40, t, cp.x * 0.01);
-      ctx.restore();
-    }
+    // (its light is warm all through: the aura of a thing to take is dark in the middle, for a petal to lie on, and a pennant's thin pole left it a black hole)
+    if (!cp.reached) putWarm(ctx, cp.x + 20, cp.y - 52, 0.7 + 0.2 * Math.sin(t * 2.4 + cp.x), 1.1, 1.35);
     return drawPennant(ctx, cp.x, cp.y, cp.reached, t);
   }
 
