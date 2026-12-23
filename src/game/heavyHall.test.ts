@@ -101,7 +101,8 @@ test('A FRIEND\'S FOOT wakes a clean sleeper, a breath later, and shivers a dust
 
 test('A KNOCK A STEP TOO FAR OFF: he stirs, and sleeps on; from further he does not', () => {
   onAlong('normal', () => {
-    const q = goer(), m = q.k.men.men[ONE]; q.wait(() => q.r.p.grounded, 1); q.to(m.x - 260); q.frame({ punch: true }); q.wait(() => false, 0.6); assert.equal(did(q, 'stirs'), 0); q.to(m.x - 150); q.frame({ punch: true }); q.wait(() => false, 0.1); assert.ok(did(q, 'stirs') === 1 && m.stir > 0 && did(q, 'knock') === 0); q.wait(() => false, 4); assert.ok(m.phase === 'asleep' && m.stir === 0);
+    const q = goer(), m = q.k.men.men[ONE]; q.wait(() => q.r.p.grounded, 1); q.to(m.x - 260); q.frame({ punch: true }); q.wait(() => false, 0.6); assert.equal(did(q, 'stirs'), 0); q.to(m.x - 150); q.frame({ punch: true }); q.wait(() => false, 0.1); assert.ok(did(q, 'stirs') === 1 && m.stir > 0 && did(q, 'knock') === 0); let peek = 0; q.wait(() => { peek = Math.max(peek, m.peeks); return false; }, 0.7); assert.ok(peek > 0.9 && m.dust === 0, 'no dust on him: one eye comes half open, and no z');
+    const d = q.k.men.men[DUSTY]; q.to(d.x + 150); q.frame({ left: true }); q.frame({ punch: true }); q.wait(() => { peek = Math.max(0, d.peeks); return false; }, 0.3); assert.ok(d.stir > 0 && peek === 0, 'dust on him: he only stirs'); q.wait(() => false, 4); assert.ok(m.phase === 'asleep' && m.stir === 0);
   });
 });
 

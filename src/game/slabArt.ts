@@ -51,7 +51,7 @@ export function drawSlab(g: G, s: Slab): void {
   g.restore();
   // it falls, and lies in a small heap on the sill
   if (u > 0) {
-    if (s.t < SLAB.runs + 0.25) { g.fillStyle = '#c9bf9f'; for (let i = 0; i < 22; i++) { const k = (s.t * 2.6 + i * 0.137) % 1, x0 = ((i * 29) % 52) - 26, y0 = at - h / 2 + ((i * 47) % h); g.globalAlpha = 0.9 * (1 - Math.max(0, (s.t - SLAB.runs) / 0.25)); const y = y0 + (H - y0) * k * k; g.fillRect(x0 + (i % 3 - 1) * 5 * k, y, 3, 4 + 5 * k); } g.globalAlpha = 1; }
+    if (s.t < SLAB.runs + 0.25) { g.fillStyle = '#c9bf9f'; for (let i = 0; i < 22; i++) { const k = (s.t * 2.6 + i * 0.137) % 1, x0 = ((i * 29) % 52) - 26, y0 = at - h / 2 + ((i * 47) % h); g.globalAlpha = 0.9 * (1 - Math.max(0, (s.t - SLAB.runs) / 0.25)); const y = y0 + (H - y0) * k * k; const r = 1.6 + (i % 3) * 0.9 + 1.4 * k; g.globalAlpha *= 0.55; g.beginPath(); g.arc(x0 + (i % 3 - 1) * 6 * k, y, r * 1.7, 0, 7); g.fill(); g.globalAlpha /= 0.55; g.beginPath(); g.arc(x0 + (i % 3 - 1) * 6 * k, y, r, 0, 7); g.fill(); } g.globalAlpha = 1; }
     const k = Math.min(1, s.t / (SLAB.runs + 0.2)), w = 34 * k, t = 12 * k; g.beginPath(); g.moveTo(-w, H); g.bezierCurveTo(-w * 0.5, H - t * 0.7, -w * 0.25, H - t, 2, H - t); g.bezierCurveTo(w * 0.4, H - t, w * 0.5, H - t * 0.5, w, H); g.closePath(); g.fillStyle = '#c9bf9f'; g.fill(); g.lineWidth = 1.2; g.strokeStyle = 'rgba(27, 23, 18, 0.6)'; g.stroke();
   }
   g.restore();
