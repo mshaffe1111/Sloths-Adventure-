@@ -164,6 +164,8 @@ export interface PlayerState {
   leapt?: number;
   /** going round a marked root (clawRoot.ts): how far through that turn he is, 0..1 (for the drawing only: pieces/clawRootPiece.ts); unset: he is not */
   clawTurn?: number;
+  /** hanging under a marked root (clawRoot.ts): how long he has hung STILL (s), 0 while he creeps; unset: he hangs under none, or is still going round it */
+  clawStill?: number;
   /** how far the rope is drawn giving under him at his hands (world units, for the drawing only: ropeArt.ts ropeDip, heroRope.ts) */
   hangDip?: number;
   swingVineId?: number;

@@ -111,4 +111,13 @@ test('a flag, a fern, a cloth or the door on a marked root is refused by name, a
   assert.throws(lay({ cloths: [{ x0: at.x, x1: at.x + 40, floor: at.floor }] as never }), /a cloth at x .* stands on it/);
   assert.throws(lay({}, at), /the door at x .* stands on it/);
   assert.throws(lay({ floors: [{ x0: at.x, x1: at.x + 80, y: T.a.y + 38 + 60, thin: 20 }] }), /no room to hang/);
+  assert.throws(lay({ clawRoots: [{ x0: 200, x1: 400, y: 200, roll: true, stumps: [{ x0: 380, x1: 440, up: 100 }] }] }), /its stump at x 380 to 440/);
 });
+test('is he hanging still: seconds of it, 0 while he creeps, unset on top, going round, and let go', () => each((_s, _k, T, r) => {
+  r.stand(T.a.x0 + 80, T.a.y); r.frame({}); assert.equal(r.p.clawStill, undefined);
+  hold(r, { down: true }, () => r.p.clawTurn !== undefined, 20); assert.equal(r.p.clawStill, undefined);
+  hold(r, {}, () => r.p.clawStill !== undefined, 40); for (let i = 0; i < 30; i++) r.frame({});
+  assert.ok(Math.abs(r.p.clawStill! - 1) < 0.1, `${r.p.clawStill}`);
+  r.frame({ right: true }); r.frame({ right: true }); assert.equal(r.p.clawStill, 0);
+  r.frame({}); r.frame({ down: true }); assert.equal(r.p.clawStill, undefined);
+}));

@@ -1082,6 +1082,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     for (const { thick = CLAW_THICK, ...r } of b.clawRoots ?? []) {
       clawRoots.push({ ...r, id: pid, thick });
       platforms.push({ id: pid++, x: r.x0, y: r.y, width: r.x1 - r.x0, height: thick, type: 'solid', style: 'log', art: 'claw' } as Platform);
+      for (const q of r.stumps ?? []) platforms.push({ id: pid++, x: q.x0, y: r.y - q.up, width: q.x1 - q.x0, height: q.up, type: 'solid', style: 'log', art: 'claw' } as Platform);
     }
     for (const r of b.roots ?? []) {
       const rope: Rope = { id: ropes.length + 1, x0: r.x0, x1: r.x1, y: r.floor - r.up, g0: r.floor, g1: r.floor, required: !!r.required, look: 'root', speed: ROOT_SPEED };
