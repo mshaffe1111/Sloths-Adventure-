@@ -36,12 +36,17 @@ export const HALF = 19;
 // stays low by himself (he may let the duck go), a jump does nothing, and he turns round and leaves by either end as he likes. So he can
 // never stand up into the table and never be stuck. Over the top works too: the cloth is SOFT ground, and a butler above pours true there.
 
+export type ClothTint = 'rose' | 'honey';
 export interface Cloth {
   x0: number;
   x1: number;
   /** the floor it stands on */
   y: number;
   id?: string;
+  /** its cloth's colour (white when unset): baked into its one picture (w5RudeLook.ts CLOTH_TINT) */
+  tint?: ClothTint;
+  /** the level says this cloth's lesson itself, by a line of its own at its own place: the piece does not call it from 560 px off (5-6's first, told over the dip before it) */
+  told?: true;
   /** its two bodies' platform ids, one of them solid at a time: the laid cloth (its top soft) and the bare table (its top hard) */
   soft?: number;
   bare?: number;
@@ -116,8 +121,14 @@ export interface Pourer {
    *  low on the tray is missed. `fall`: how far down the tea goes when nothing is under it (y) */
   rail?: { fall: number };
   id?: string;
+  /** THE ENDS OF THE TABLES ON HIS WAY (x, and which way is out: 1 right, -1 left; the lead, 12-23): one who stands against a table's end is not poured on; the tea falls on the
+   *  cloth beside him (POUR.beside, POUR.onto). "Wait under the table", Dot says, and touching it was burnt */
+  ends?: ReadonlyArray<readonly [number, 1 | -1]>;
 }
 export const POUR = {
+  /** this near a table's end (px from it, his middle) he is standing at the table; and how far in over the cloth the tea falls then */
+  beside: 60,
+  onto: 22,
   /** the count (s), Normal and Easy: a slow three he can be read by, and the rest to go in */
   rest: [1.7, 2.2],
   lift: [0.7, 0.8],
@@ -195,6 +206,11 @@ export const upInFront = (b: Pourer, feet: number): boolean => feet < b.y - CLOT
 export const inPour = (b: Pourer, sx: number, p: Pick<PourInput, 'x' | 'feet'>): boolean =>
   Math.abs(p.x - sx) < POUR.half + POUR.body && p.feet > b.perch && p.feet <= b.y + 4;
 
+/** where he means to pour for one who is at `x`: there, but on the cloth for one who stands against a table's end */
+export function pourAim(b: Pourer, x: number): number {
+  for (const [at, out] of b.ends ?? []) { const off = (x - at) * out; if (off >= 0 && off < POUR.beside) return at - out * POUR.onto; }
+  return x;
+}
 export function stepPourer(b: Pourer, s0: PourerState, p: PourInput, dt: number): { s: PourerState; poured: boolean; hit: boolean; tipped: boolean } {
   const s: PourerState = { ...s0, t: s0.t + dt, clock: s0.clock + dt, trail: [...s0.trail, [s0.clock + dt, p.x] as const] };
   while (s.trail.length > 1 && s.trail[1][0] <= s.clock - POUR.late) s.trail.shift();
@@ -215,7 +231,7 @@ export function stepPourer(b: Pourer, s0: PourerState, p: PourInput, dt: number)
   }
   const up = upInFront(b, p.feet);
   // (he never tips AHEAD of one who is going on: not till the spout is behind him; nor beside the place he means. Late, always)
-  const from = s.trail[0][1], want = Math.max(b.x0, Math.min(b.x1, s.aim ?? (up ? p.x : from)));
+  const from = s.trail[0][1], want = Math.max(b.x0, Math.min(b.x1, s.aim ?? (up ? p.x : pourAim(b, from))));
   const going = Math.sign(p.x - from) * +(Math.abs(p.x - from) > 6);
   const ready = up || s.aim !== null ? Math.abs(s.x - want) < 14 : going ? (p.x - s.x) * going > POUR.behind || p.x < b.x0 - POUR.half - POUR.body || p.x > b.x1 + POUR.half + POUR.body : Math.abs(s.x - want) < 14;
   if (s.t >= pourSecs(s.phase, p.easy) && (s.phase !== 'lift' || ready)) {

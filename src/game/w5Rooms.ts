@@ -51,8 +51,18 @@ export const TRY = {
 export const CROWD = {
   /** how long the run takes (s), a room he cleared first time, and the look at him at the far door after */
   secs: 5.2, alone: 3.2, end: 0.8,
+  /** a long try that made it takes this long at most (s), so that it is seen whole wherever it can be */
+  long: 9,
+  /** it begins once he has stood on the floor of its spot this long (s): never as he lands */
+  stood: 0.4,
+  /** what is shown is a try he travels in: this long (s), and this far across or up in all (px) */
+  least: 1.7, far: 160,
+  /** it begins this long before he first goes anywhere (s, `go` px from the door): his wait at the door is not the run */
+  before: 0.5, go: 30,
   /** never faster than this many times as it was: past it (a long try that made it) only its last part runs, or he would flicker about */
   pace: 2.2,
+  /** nor slower than this */
+  slow: 0.6,
   /** the most Pokeys drawn beside him */
   most: 14,
   /** a tap ends it once it has run this long (s) */
@@ -215,6 +225,8 @@ export interface RoomsHost {
   on?(box: RoomBox, secs: number): void;
   /** [ENG-W5F] is the golden orchid post at (x, floor) still a rest for this miss (asked once a miss: an Easy bud is spent by it) */
   rest?(x: number, floor: number): boolean;
+  /** has that post given its orchid and its rest (only asks) */
+  spent?(x: number, floor: number): boolean;
   say(text: string): void;
   sfx(kind: 'pop' | 'ring' | 'free'): void;
 }
@@ -245,6 +257,11 @@ export class W5Rooms {
   /** every try at once, while it runs */
   crowd: { room: number; t: number; rate: number; made: Try; others: Try[]; secs: number; /** where in the try that made it he begins (s) */ from: number; home: { x: number; y: number; facing: 1 | -1 }; alone: boolean } | null = null;
   private crowdDone = false;
+  /** how long he has stood on the floor of the crowd's spot (s) */
+  private stood = 0;
+  /** THE GOLDEN DOOR: the room whose door in every miss goes back to now, his orchid picked, while he has a room that shares it before him (-1 none): the orchid
+   *  hangs over it (w5RoomsLook.ts), so he sees why he is there (the lead, 12-23) */
+  golden = -1;
   /** the room he left last, and how long ago (s) */
   left = { room: -1, t: 0 };
   /** WHERE A LINE IS SAID (GuideLine.room, ENG-W5T): the room he is in, or the way between two rooms (-1, then -2, ...: each its own place) */
@@ -368,7 +385,14 @@ export class W5Rooms {
 
   step(dt: number, h: RoomsHost): void {
     if (this.crowd) return this.stepCrowd(dt, h);
-    const p = h.player, rooms = this.row.rooms;
+    const p = h.player, rooms = this.row.rooms, mine = rooms[this.at];
+    this.golden = this.goldenDoor(h);
+    // (flung at a side faster than the side is deep, he was through it in one frame, out of the room and falling: he is held first. Set down far off, by a life
+    //  lost or a lift, he is not)
+    if (mine && p.y > mine.top - 90 && p.y < mine.bottom + ROOM.under + ROOM.clear) {
+      const [lo, hi] = roomSides(mine, p.y), step = Math.abs(p.vx) * dt + 2;
+      if ((p.x < lo && lo - p.x <= step) || (p.x > hi && p.x - hi <= step)) this.hold(mine, p);
+    }
     const now = this.roomNow(p);
     if (now !== this.at) {
       // (out of its door into the next room, or onto the floor past it: he made it. Back out the way he came in: that try is let go)
@@ -384,7 +408,11 @@ export class W5Rooms {
       this.pendingMiss = null;
       if (now >= 0) {
         this.restart(now, h);
-        this.begin(now);
+        // (back in over the way out of a room he has made: no new try. He goes out through its side in the air and drifts back over the line as he
+        //  comes down on the door's ledge: that was counted, a try of 0.2 s, and the crowd played it: the cold read of 5-9, 12-23)
+        const q = rooms[now], over = Math.abs(p.x - q.out.x) < Math.abs(p.x - q.door.x) && this.tries[now].some((t) => t.end === 'made');
+        if (over) this.rec = null;
+        else this.begin(now);
       }
     }
     this.holdOthers(dt, h, this.at);
@@ -392,7 +420,8 @@ export class W5Rooms {
       this.pendingMiss = null;
       this.wasHeld = h.held;
       const c = this.row.crowd;
-      if (c && !this.crowdDone && p.grounded && p.x >= c.x && Math.abs(p.y - c.floor) < 6) this.startCrowd(h);
+      this.stood = c && p.grounded && p.x >= c.x && Math.abs(p.y - c.floor) < 6 ? this.stood + dt : 0;
+      if (!this.crowdDone && this.stood > CROWD.stood) this.startCrowd(h);
       return;
     }
     const r = rooms[this.at];
@@ -413,6 +442,15 @@ export class W5Rooms {
     const g = this.row.shared?.find((q) => q.rooms.includes(this.row.rooms[i].id ?? ''));
     const ks = g ? g.rooms.map((id) => this.row.rooms.findIndex((r) => r.id === id)) : [];
     return !g || ks[0] === i || (h.rest?.(g.post.x, g.post.floor) ?? true) ? [i] : ks;
+  }
+
+  private goldenDoor(h: RoomsHost): number {
+    for (const g of this.row.shared ?? []) {
+      if (!h.spent?.(g.post.x, g.post.floor)) continue;
+      const ks = g.rooms.map((id) => this.row.rooms.findIndex((r) => r.id === id)), l = this.left.room;
+      if (ks.includes(this.at) || (this.at < 0 && l < ks[ks.length - 1])) return ks[0];
+    }
+    return -1;
   }
 
   private sendBack(why: MissWhy, h: RoomsHost): void {
@@ -436,11 +474,11 @@ export class W5Rooms {
 
   // ───────────────────────────── every try at once ─────────────────────────────
 
-  /** the room it plays in: the one that took him the most tries (the later of two alike), of those he made it through; -1 none */
+  /** the room it plays in: the one that took him the most tries (the later of two alike), of those he made it through in a try worth seeing; -1 none */
   crowdRoom(): number {
     let best = -1;
     this.count.forEach((n, i) => {
-      if (this.tries[i].some((t) => t.end === 'made') && (best < 0 || n >= this.count[best])) best = i;
+      if (this.tries[i].some(worthSeeing) && (best < 0 || n >= this.count[best])) best = i;
     });
     return best;
   }
@@ -450,14 +488,17 @@ export class W5Rooms {
     const i = this.crowdRoom();
     if (i < 0) return;
     const list = this.tries[i];
-    const made = list[list.map((t) => t.end).lastIndexOf('made')];
+    const made = list[list.map(worthSeeing).lastIndexOf(true)];
     const lost = list.filter((t) => t.end !== 'made');
     // (over the most drawn: spread over all he kept, the first and the last among them)
     const others = lost.length <= CROWD.most ? lost : Array.from({ length: CROWD.most }, (_, k) => lost[Math.round((k * (lost.length - 1)) / (CROWD.most - 1))]);
     const alone = this.misses === 0;
-    const secs = alone ? CROWD.alone : CROWD.secs;
-    const p = h.player, r = this.row.rooms[i];
-    const rate = Math.min(CROWD.pace, Math.max(0.6, made.secs / secs)), from = Math.max(0, made.secs - rate * secs);
+    // (the try that made it, whole from where he first goes, in as long as that takes; a very long one its last part)
+    const p = h.player, r = this.row.rooms[i], long = made.secs - setsOff(made);
+    // (a short one no longer than it and the lost ones take at the slowest: he stood at the far door for two seconds after)
+    const most = Math.max(long, ...others.map((q) => q.secs)) / CROWD.slow;
+    const secs = Math.min(CROWD.long, Math.max(Math.min(most, alone ? CROWD.alone : CROWD.secs), long / CROWD.pace));
+    const rate = Math.min(CROWD.pace, Math.max(CROWD.slow, long / secs)), from = Math.max(0, made.secs - rate * secs);
     this.crowd = { room: i, t: 0, rate, made, others, secs, from, home: { x: p.x, y: p.y, facing: p.facing < 0 ? -1 : 1 }, alone };
     this.restart(i, h);
     if (from > 0) h.on?.(boxOf(r), from);
@@ -491,6 +532,18 @@ export class W5Rooms {
   get mostBytes(): number {
     return this.row.rooms.length * TRY.bytes * ((TRY.keep - 1) * TRY.secs * TRY.rate + TRY.madeSecs * TRY.rate + 1);
   }
+}
+
+/** does he make the room in it, and go somewhere: what the crowd may show */
+export function worthSeeing(t: Try): boolean {
+  if (t.end !== 'made' || t.secs < CROWD.least) return false;
+  const wide = (o: 0 | 1): number => { let lo = Infinity, hi = -Infinity; for (let i = o; i < t.xy.length; i += 2) { lo = Math.min(lo, t.xy[i]); hi = Math.max(hi, t.xy[i]); } return hi - lo; };
+  return wide(0) + wide(1) >= CROWD.far;
+}
+/** how far into a try he first goes anywhere, and a moment before (s) */
+export function setsOff(t: Try): number {
+  for (let i = 0; i < t.doing.length; i++) if (Math.hypot(t.xy[2 * i] - t.xy[0], t.xy[2 * i + 1] - t.xy[1]) > CROWD.go) return Math.max(0, i / TRY.rate - CROWD.before);
+  return 0;
 }
 
 /** where a try was `t` s in (px from its room's left and top), how fast it went (px/s), what it was doing, and how long ago it ended (s) */

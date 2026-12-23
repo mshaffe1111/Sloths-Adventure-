@@ -13,6 +13,7 @@
  */
 import { MOOD_LOOK, lessMotion } from './w5LightLook.ts';
 import type { LightMood } from './w5LightRow.ts';
+import { canvasLost } from './canvasLost.ts';
 import { w5Mood } from './w5Backdrop.ts';
 import type { Platform } from './types.ts';
 
@@ -26,12 +27,8 @@ export const GAP_MIST = {
   dark: 250,
   /** how much of what is behind it a full mist hides */
   a: 0.97,
-  /** the least width it takes to come down to a lower lip, and the most it ever falls for its way (about 20 degrees: at 45 it stood as a dark wedge
-   *  with a straight side, 5-9's doors) */
-  slope: 120, steep: 0.36,
-  /** how far over the lower lip it may come, a share of the gap's width: up a high bank's side it stops there, and lies level. Lips less than `step`
-   *  apart meet whatever the gap's width, but for one narrower than that (`near` of it) */
-  over: 0.2, step: 60, near: 0.7,
+  /** the least width it takes to come down to a lower lip; a longer way down takes as wide as it is deep, where the gap has the room */
+  slope: 120, steep: 0.7,
   /** never begun more than this over the lower lip (a cliff's foot is not a lip he steps off) */
   rise: 300,
   /** a gap narrower than this is a crack */
@@ -45,6 +42,22 @@ export const GAP_MIST = {
 /** the drops under a web (`under`, drawGapMist; ENG-W5E, 5-4): the garden shows through its leaves, and the mist lies level, `down` px under the LOWER lip,
  *  thin at its top (whole by `full` px) and dark by `dark`: his web stands low in an upright view, so little of the deep is in it */
 export const LOW = { down: 200, dark: 150, full: 170 } as const;
+/** THE BOUGHS OVER A DROP (the lead and DIRECT-55, 12-23, 5-5): a drop's mist lay at its earth, and where the way over it hangs 270 px higher the painted bank ran
+ *  on behind the boughs at the height of their tops, like ground. On a level that asks for it (direct/lay.ts boughMist) no bank is painted over a drop at all (scenery.ts
+ *  setBankCuts), and over a way of boughs the mist lies in one level line, at the LOWEST of those in the view, and never over the floor he
+ *  stands on himself (the earth beside a drop too), nor climbing in a lump to a high one. It settles to the next height over `ease` seconds.
+ *  `high`: px over the lower lip a bough may hang and still be this drop's way; `chain`: the widest gap between two of them that is still one way; `fade`: px it
+ *  thins out over at an end that hangs in the open, or beside a lip lower than it (inside the drop: never over ground he walks); `air`: how far under a web's leaf;
+ *  `by`: with a lip lower than the boughs in the view, the most the mist lies over that lip: higher, it stood beside him there as a dark block */
+export const BOUGHS = { high: 460, chain: 900, fade: 300, air: 60, ease: 0.7, by: 120 } as const;
+/** its colours on such a level: no brown in the day's (the lead: lilac, as in the evening) */
+const AIR: Partial<Record<LightMood, { mist: readonly number[]; deep: readonly number[] }>> = {
+  gold: { mist: [214, 178, 196], deep: [43, 30, 54] }, dusk: { mist: [184, 146, 180], deep: [42, 30, 54] }, lamps: { mist: [128, 84, 146], deep: [32, 16, 48] },
+  // (the tea hour's: its own purple evening's)
+  hall: { mist: [140, 98, 160], deep: [36, 20, 54] }, clearing: { mist: [140, 98, 160], deep: [36, 20, 54] }, late: { mist: [104, 66, 132], deep: [26, 12, 42] },
+};
+/** the mist's colour in the light shown, on such a level, as 'r, g, b' (the haze behind its trees: scenery.ts setBankCuts) */
+export const airTone = (light: { a: LightMood; b: LightMood; k: number }): string => mixed('mist', light.a, light.b, Math.round(light.k * STEPS), true).map(Math.round).join(', ');
 /** how dark the bottom of it is, a share of the mood's own dark */
 const ABYSS = 0.5;
 /** the great trees' roots, gone down past the lips: behind everything, slower than the ground as he walks (`par` of his way), seen in the mist and
@@ -52,7 +65,9 @@ const ABYSS = 0.5;
 export const ROOTS = { w: 1280, h: 600, par: 0.6, a: 0.5, at: [[120, 96], [262, 13], [318, 20], [560, 40], [905, 124], [1010, 15], [1090, 26]] } as const;
 
 /** an open drop: its two sides, and its lips' tops (the left's, the right's) */
-export interface Drop { x0: number; x1: number; yl: number; yr: number; /** how far its mist may run on behind the ground each side */ ul: number; ur: number }
+export interface Drop { x0: number; x1: number; yl: number; yr: number; /** how far its mist may run on behind the ground each side */ ul: number; ur: number; /** the ways of boughs that hang over it (BOUGHS) */ boughs?: Way[] }
+/** one way of boughs, x0..x1 with its ends: what he stands on, left to right, whether each end thins out, and where its mist lies now (`y`, at time `t`) */
+export interface Way { x0: number; x1: number; feet: Array<{ x0: number; x1: number; y: number }>; fl: boolean; fr: boolean; /** the lips a thin end stands beside (null: none, or a higher one) */ yl: number | null; yr: number | null; y?: number; t?: number }
 
 /** a solid piece this deep is ground (a thinner one is a bough or a ledge) */
 const DEEP = 90;
@@ -107,16 +122,48 @@ export function openDrops(platforms: readonly Platform[], foot: number): Drop[] 
   return out;
 }
 
-/** its line over a gap with him at `x`: [x, y] from lip to lip. At each lip it lies at that lip's height; between them level with the lip on HIS side, on
- *  toward the other's as he crosses (never GAP_MIST.rise over the lower), and it comes to that aslant, gently. A lip high over
- *  the other it never climbs to (GAP_MIST.over): all that way aslant it stood as a pale shaft of light (5-1 upright, 57 s) or a dark wedge (5-9's
- *  doors), and level with the low lip it left the painted moss bare under the high one, like a floor */
+/** the ways over a drop: what he stands on up there, thin and of no use as ground, left to right; not over a web's leaves (`under`: LOW) */
+export function boughWays(g: Drop, platforms: readonly Platform[], under?: ReadonlyArray<{ x0: number; x1: number }>): Way[] {
+  // (a web's leaves have clear air round them: the mist lies `air` px under each, and garden shows between it and the leaf)
+  const low = Math.max(g.yl, g.yr), leaf = (q: Platform) => !!under?.some((u) => q.x + q.width / 2 >= u.x0 - 1 && q.x + q.width / 2 <= u.x1 + 1);
+  const on = platforms.filter((q) => q.height < DEEP && (q.type === 'solid' || q.type === 'fragile') && q.x + q.width > g.x0 && q.x < g.x1 && q.y >= low - BOUGHS.high)
+    .map((q) => ({ x0: Math.max(g.x0, q.x), x1: Math.min(g.x1, q.x + q.width), y: q.y + (leaf(q) ? BOUGHS.air : 0) })).sort((a, b) => a.x0 - b.x0);
+  // (one over the other: the lower one's height)
+  const row: typeof on = [];
+  for (const q of on) {
+    const p = row[row.length - 1];
+    if (p && q.x0 < p.x1 + 1) { p.x1 = Math.max(p.x1, q.x1); p.y = Math.max(p.y, q.y); } else row.push({ ...q });
+  }
+  const out: Way[] = [];
+  for (let i = 0; i < row.length; ) {
+    let j = i;
+    while (j + 1 < row.length && row[j + 1].x0 - row[j].x1 <= BOUGHS.chain) j++;
+    // (an end near a lip runs on to it: behind a higher one's earth it is hidden, beside a lower one it thins out before it)
+    const feet = row.slice(i, j + 1), a = row[i], b = row[j], low0 = Math.max(...feet.map((q) => q.y)), nearL = a.x0 - g.x0 <= BOUGHS.chain, nearR = g.x1 - b.x1 <= BOUGHS.chain;
+    const fl = !(nearL && g.yl <= low0), fr = !(nearR && g.yr <= low0);
+    out.push({ x0: nearL ? (fl ? g.x0 : g.x0 - g.ul) : Math.max(g.x0, a.x0 - BOUGHS.fade), x1: nearR ? (fr ? g.x1 : g.x1 + g.ur) : Math.min(g.x1, b.x1 + BOUGHS.fade), feet, fl, fr, yl: nearL && fl ? g.yl : null, yr: nearR && fr ? g.yr : null });
+    i = j + 1;
+  }
+  return out;
+}
+
+/** where a way's mist lies for a view: the lowest foothold of it in there (the nearest one's, with none), or his own floor (`his`), if that is lower */
+export function wayLies(w: Way, view: { x0: number; x1: number }, his = -Infinity): number {
+  const on = w.feet.filter((q) => q.x1 > view.x0 && q.x0 < view.x1), mid = (view.x0 + view.x1) / 2, off = (q: { x0: number; x1: number }) => Math.max(q.x0 - mid, mid - q.x1);
+  const lips = [w.yl !== null && w.x0 > view.x0 - BOUGHS.by ? w.yl - BOUGHS.by : -Infinity, w.yr !== null && w.x1 < view.x1 + BOUGHS.by ? w.yr - BOUGHS.by : -Infinity];
+  return Math.max(his, ...lips, on.length ? Math.max(...on.map((q) => q.y)) : w.feet.reduce((m, q) => (off(q) < off(m) ? q : m)).y);
+}
+
+/** (NOT to be tuned for a new level: 5-1 to 5-4 are played as they are, gapMist.test.ts pins every one of their drops; a new level asks for BOUGHS)
+ *  its line over a gap with him at `x`: [x, y] from lip to lip. At each lip it lies at that lip's height; between them level with the lip on HIS side, on
+ *  toward the other's as he crosses (never GAP_MIST.rise over the lower), and it comes to that aslant. Where one lip drops steeper than GAP_MIST.steep
+ *  of the gap's width, it lies level with the lower: aslant there it stood as a pale shaft of light across the drop (5-1 upright, 57 s) */
 export function mistLine(g: Pick<Drop, 'x0' | 'x1' | 'yl' | 'yr'>, x: number): Array<[number, number]> {
-  const wide = g.x1 - g.x0, over = Math.min(GAP_MIST.rise, Math.max(Math.min(GAP_MIST.step, GAP_MIST.near * wide), GAP_MIST.over * wide));
-  const cap = Math.max(g.yl, g.yr) - over, yl = Math.max(g.yl, cap), yr = Math.max(g.yr, cap);
+  const cap = Math.max(g.yl, g.yr) - GAP_MIST.rise, yl = Math.max(g.yl, cap), yr = Math.max(g.yr, cap), wide = g.x1 - g.x0;
   const mid = yl + (yr - yl) * Math.min(1, Math.max(0, (x - g.x0) / wide));
-  const run = (y: number) => (Math.abs(mid - y) < 0.01 ? 0 : Math.max(GAP_MIST.slope, Math.abs(mid - y) / GAP_MIST.steep));
+  const run = (y: number) => (Math.abs(mid - y) < 0.01 ? 0 : Math.max(GAP_MIST.slope, Math.abs(mid - y)));
   const l = run(yl), r = run(yr), fit = Math.min(1, wide / (l + r || 1)), a = g.x0 + l * fit, b = g.x1 - r * fit;
+  if (Math.abs(g.yl - g.yr) > GAP_MIST.steep * wide) return [[g.x0, Math.max(g.yl, g.yr)], [g.x1, Math.max(g.yl, g.yr)]];
   const line: Array<[number, number]> = [[g.x0, yl]];
   if (l && a < g.x1 - 0.5) line.push([a, mid]);
   if (r && b > g.x0 + 0.5 && b - line[line.length - 1][0] > 0.5) line.push([b, mid]);
@@ -143,13 +190,16 @@ export const mistEdge = (u: number): number => {
 
 const PW = 192, PH = 256, STEPS = 12;
 /** a colour of the light between two moods, in STEPS (r, g, b) */
-const mixed = (of: 'mist' | 'deep', a: LightMood, b: LightMood, n: number): number[] => MOOD_LOOK[a][of].map((v, i) => v + (MOOD_LOOK[b][of][i] - v) * (n / STEPS));
+const mixed = (of: 'mist' | 'deep', a: LightMood, b: LightMood, n: number, air = false): number[] => {
+  const [A, B] = [a, b].map((m) => (air && AIR[m]?.[of]) || MOOD_LOOK[m][of]);
+  return A.map((v, i) => v + (B[i] - v) * (n / STEPS));
+};
 const tones = new Map<string, string>();
 /** the dark that light goes down into, as 'r, g, b': the water in a gap sinks into the same (stageArt.ts setWaterSinks) */
-export function deepTone(light: { a: LightMood; b: LightMood; k: number }): string {
-  const n = Math.round(light.k * STEPS), key = `${light.a}>${light.b}:${n}`;
+export function deepTone(light: { a: LightMood; b: LightMood; k: number }, air = false): string {
+  const n = Math.round(light.k * STEPS), key = `${light.a}>${light.b}:${n}${air ? ' air' : ''}`;
   let t = tones.get(key);
-  if (!t) tones.set(key, (t = mixed('deep', light.a, light.b, n).map(Math.round).join(', ')));
+  if (!t) tones.set(key, (t = mixed('deep', light.a, light.b, n, air).map(Math.round).join(', ')));
   return t;
 }
 /** a picture's shape, worked out once: of each pixel how much of the mood's mist (`m`) and of its dark (`d`) it is, and how solid (`a`). A light between two
@@ -233,20 +283,46 @@ function rootShape(): Shape {
 }
 
 /** the mist's picture (and, `roots`, the roots') for the light between two moods */
-const pics = new Map<string, HTMLCanvasElement>();
-function pic(a: LightMood, b: LightMood, k: number, of: 'mist' | 'low' | 'roots'): HTMLCanvasElement | null {
-  const n = Math.round(k * STEPS), key = `${n === 0 ? a : n === STEPS ? b : `${a}>${b}:${n}`} ${of}`, hit = pics.get(key);
+const pics = new Map<string, HTMLCanvasElement>(), AIRY = new WeakSet<HTMLCanvasElement>();
+function pic(a: LightMood, b: LightMood, k: number, of: 'mist' | 'low' | 'roots', air = false): HTMLCanvasElement | null {
+  const n = Math.round(k * STEPS), key = `${n === 0 ? a : n === STEPS ? b : `${a}>${b}:${n}`} ${of}${air ? ' air' : ''}`, hit = pics.get(key);
   if (hit?.width) return hit;
-  const cv = tint(of === 'roots' ? rootShape() : mistShape(of === 'low'), mixed('mist', a, b, n), mixed('deep', a, b, n));
-  if (cv) pics.set(key, cv);
+  const cv = tint(of === 'roots' ? rootShape() : mistShape(of === 'low'), mixed('mist', a, b, n, air), mixed('deep', a, b, n, air));
+  if (cv) { pics.set(key, cv); if (air) AIRY.add(cv); }
   return cv;
 }
 
 let known: { of: readonly Platform[]; n: number; foot: number; gaps: Drop[] } | null = null;
-
-/** every open drop in the view, misted, with him at `hisX`; `under` names the spans of his way that hang over drops as webs do (LOW) (world space: after the backdrop, before the water, the banks and all he can touch) */
-export function drawGapMist(ctx: CanvasRenderingContext2D, platforms: readonly Platform[], foot: number, view: { x0: number; x1: number; y0: number; y1: number }, light: { a: LightMood; b: LightMood; k: number }, hisX: number, t: number, under?: ReadonlyArray<{ x0: number; x1: number }>): void {
-  if (known?.of !== platforms || known.n !== platforms.length || known.foot !== foot) known = { of: platforms, n: platforms.length, foot, gaps: openDrops(platforms, foot) };
+/** the open drops of a stage, as spans of its x (scenery.ts setBankCuts: no painted bank over them) */
+export function dropSpans(platforms: readonly Platform[], foot: number): Array<[number, number]> {
+  const earth = platforms.filter((q) => q.type === 'solid' && !q.broken && q.height >= DEEP && q.y + q.height >= foot - 1);
+  // (a narrow ledge at the foot of higher ground is the drop's too: the bank ended over it as a black smudge in the open, 5-6 sideways, 80 s; behind the higher earth it ends unseen)
+  const back = (x: number, y: number, d: 1 | -1) => {
+    const up = earth.filter((q) => q.y <= y - LEDGE.up).map((q) => (d > 0 ? q.x : q.x + q.width)).filter((e) => d * (e - x) >= 0 && d * (e - x) <= LEDGE.wide);
+    return up.length ? (d > 0 ? Math.min(...up) : Math.max(...up)) : x;
+  };
+  return openDrops(platforms, foot).map((g) => [back(g.x0, g.yl, -1), back(g.x1, g.yr, 1)]);
+}
+/** a ledge beside a drop: as wide at most, the ground behind it as much higher at least */
+const LEDGE = { wide: 320, up: 90 } as const;
+/** from which row (world y) down the mist hides ALL that is behind it, over each open drop between x0 and x1, left to right: [from, to, y]. Null before its first frame.
+ *  What it hides whole need not be painted (scenery.ts setBackdropStop) */
+export function mistHides(platforms: readonly Platform[], x0: number, x1: number, hisX: number, under?: ReadonlyArray<{ x0: number; x1: number }>, boughs?: number): Array<[number, number, number]> | null {
+  if (known?.of !== platforms || known.n !== platforms.length) return null;
+  const out: Array<[number, number, number]> = [];
+  for (const g of known.gaps) {
+    if (g.x1 + g.ur <= x0 || g.x0 - g.ul >= x1) continue;
+    const low = boughs === undefined && !!under?.some((q) => q.x0 < g.x1 && q.x1 > g.x0), line = low || boughs !== undefined ? [[0, Math.max(g.yl, g.yr)]] : mistLine(g, hisX);
+    out.push([g.x0 - g.ul, g.x1 + g.ur, Math.max(...line.map((q) => q[1]), ...(g.boughs ?? []).map((q) => Math.max(q.y ?? -Infinity, wayLies(q, { x0, x1 }, boughs)))) + (low ? LOW.down + LOW.full : GAP_MIST.dark) + GAP_MIST.wisp + 12]);
+  }
+  return out;
+}
+/** every open drop in the view, misted, with him at `hisX`; `boughs`, on a level with BOUGHS, the floor he stands on (world y); `under` names the spans of his way that hang over drops as webs do (LOW) (world space: after the backdrop, before the water, the banks and all he can touch) */
+export function drawGapMist(ctx: CanvasRenderingContext2D, platforms: readonly Platform[], foot: number, view: { x0: number; x1: number; y0: number; y1: number }, light: { a: LightMood; b: LightMood; k: number }, hisX: number, t: number, under?: ReadonlyArray<{ x0: number; x1: number }>, boughs?: number): void {
+  if (known?.of !== platforms || known.n !== platforms.length || known.foot !== foot) {
+    known = { of: platforms, n: platforms.length, foot, gaps: openDrops(platforms, foot) };
+    if (boughs !== undefined) for (const g of known.gaps) g.boughs = boughWays(g, platforms, under);
+  }
   // (their shapes at the first frame, drawn under the title card, not when the first drop comes into view)
   if (known.gaps.length) {
     mistShape(false);
@@ -257,32 +333,112 @@ export function drawGapMist(ctx: CanvasRenderingContext2D, platforms: readonly P
   ctx.imageSmoothingQuality = 'low';
   for (const g of known.gaps) {
     // (under a web the painted garden shows through its leaves, and the mist begins lower and darkens slower: LOW)
-    const low = !!under?.some((q) => q.x0 < g.x1 && q.x1 > g.x0), line = low ? [[g.x0, Math.max(g.yl, g.yr)], [g.x1, Math.max(g.yl, g.yr)]] as Array<[number, number]> : mistLine(g, hisX), top = low ? LOW.down : 0;
+    const low = boughs === undefined && !!under?.some((q) => q.x0 < g.x1 && q.x1 > g.x0), line = low || boughs !== undefined ? [[g.x0, Math.max(g.yl, g.yr)], [g.x1, Math.max(g.yl, g.yr)]] as Array<[number, number]> : mistLine(g, hisX), top = low ? LOW.down : 0;
+    for (const q of g.boughs ?? []) {
+      const to = wayLies(q, view, boughs), dt = q.t === undefined ? Infinity : t - q.t;
+      // (first seen, or after a jump: there at once)
+      q.y = q.y === undefined || !(dt >= 0 && dt < 0.5) ? to : to + (q.y - to) * Math.exp((-3 * dt) / BOUGHS.ease);
+      if (Math.abs(q.y - to) < 0.3) q.y = to;
+      q.t = t;
+    }
     const x0 = g.x0 - g.ul, x1 = g.x1 + g.ur;
-    if (x1 <= view.x0 || x0 >= view.x1 || Math.min(...line.map((q) => q[1])) + top + GAP_MIST.from >= view.y1) continue;
-    const p = pic(light.a, light.b, light.k, low ? 'low' : 'mist');
+    if (x1 <= view.x0 || x0 >= view.x1 || Math.min(...line.map((q) => q[1] + top), ...(g.boughs ?? []).map((q) => q.y!)) + GAP_MIST.from >= view.y1) continue;
+    const p = pic(light.a, light.b, light.k, low ? 'low' : 'mist', boughs !== undefined);
     if (!p) continue;
     const slip = lessMotion() ? 0 : t * GAP_MIST.drift, on: Array<[number, number]> = [[x0, line[0][1]], ...line, [x1, line[line.length - 1][1]]];
-    // (level stretches that meet are one)
-    for (let i = 1, a = on[0]; i < on.length; i++) {
-      const b = on[i], next = on[i + 1];
-      if (b[1] === a[1]) {
-        if (next && next[1] === b[1]) continue;
-        sheet(ctx, p, a[0], b[0], a[1] + top, view, slip);
-      } else {
-        const m = (b[1] - a[1]) / (b[0] - a[0]);
-        ctx.save();
-        ctx.transform(1, m, 0, 1, 0, a[1] + top - m * a[0]);
-        sheet(ctx, p, a[0], b[0], 0, { ...view, y1: view.y1 - Math.min(a[1], b[1]) - top }, slip);
-        ctx.restore();
-      }
-      a = b;
+    // (where a way of boughs has it whole and well over this, this is not laid under it)
+    let from = on[0][0];
+    const inner = (q: Way) => { const room = Math.min(BOUGHS.fade, (q.x1 - q.x0) / 2); return [q.x0 + (q.fl ? room : 0), q.x1 - (q.fr ? room : 0)] as const; };
+    for (const q of [...(g.boughs ?? []).filter((q) => on[0][1] + top >= q.y! + GAP_MIST.full + GAP_MIST.wisp), null]) {
+      const [a, b] = q ? inner(q) : [Infinity, Infinity];
+      if (Math.min(a, x1) - from > 0.5) lay(ctx, p, on, top, { ...view, x0: Math.max(view.x0, from), x1: Math.min(view.x1, a) }, slip);
+      from = Math.max(from, b);
+    }
+    for (const q of g.boughs ?? []) {
+      if (q.x1 <= view.x0 || q.x0 >= view.x1) continue;
+      const [l, m] = inner(q);
+      sheet(ctx, p, l, m, q.y!, view, slip);
+      if (q.fl && l > view.x0) thin(ctx, p, q.x0, l, 1, q.y!, view, slip);
+      if (q.fr && m < view.x1) thin(ctx, p, m, q.x1, -1, q.y!, view, slip);
     }
     // (the roots hang behind the whole gap, from under its lower lip: last, so the soft end between two heights of mist never cuts them)
-    const r = pic(light.a, light.b, light.k, 'roots');
+    // (not on a way of boughs: seen through that mist they read as folds in a curtain)
+    const r = boughs !== undefined ? null : pic(light.a, light.b, light.k, 'roots');
     if (r) sheet(ctx, r, x0, x1, Math.max(line[0][1], line[line.length - 1][1]) + top, view, -view.x0 * (1 - ROOTS.par), ROOTS);
   }
   ctx.imageSmoothingQuality = quality;
+}
+
+/** an end of a way's mist, a..b, coming in from nothing on its left (`dir` 1) or its right (-1): put together at its own small picture's size, thinned out there, and
+ *  stamped once. In alpha steps it stood in upright bars */
+let endCv: HTMLCanvasElement | null = null;
+function thin(ctx: CanvasRenderingContext2D, p: HTMLCanvasElement, a: number, b: number, dir: 1 | -1, y: number, view: { y1: number }, slip: number): void {
+  const k = PW / GAP_MIST.w, w = Math.ceil((b - a) * k);
+  if (w < 2 || typeof document === 'undefined') return;
+  if (!endCv || canvasLost(endCv, 'mist end')) endCv = document.createElement('canvas');
+  if (endCv.width !== w) endCv.width = w;
+  if (endCv.height !== PH) endCv.height = PH;
+  const c = endCv.getContext('2d');
+  if (!c) return;
+  c.globalCompositeOperation = 'copy';
+  // (its columns as they lie under a..b now; the picture meets itself)
+  const s = (((a + slip) % GAP_MIST.w) + GAP_MIST.w) % GAP_MIST.w * k;
+  c.drawImage(p, s, 0, PW - s, PH, 0, 0, PW - s, PH);
+  c.globalCompositeOperation = 'source-over';
+  if (PW - s < w) c.drawImage(p, 0, 0, PW, PH, PW - s, 0, PW, PH);
+  c.globalCompositeOperation = 'destination-in';
+  const g = c.createLinearGradient(0, 0, w, 0);
+  for (let i = 0; i <= 8; i++) { const u = i / 8, v = dir > 0 ? u : 1 - u; g.addColorStop(u, `rgba(0, 0, 0, ${v * v * (3 - 2 * v)})`); }
+  c.fillStyle = g;
+  c.fillRect(0, 0, w, PH);
+  const h = Math.min(GAP_MIST.h, view.y1 - y);
+  if (h > 0) ctx.drawImage(endCv, 0, 0, (b - a) * k, (h / GAP_MIST.h) * PH, a, y, b - a, h);
+  if (view.y1 > y + GAP_MIST.h) ctx.drawImage(endCv, 0, PH - 1, (b - a) * k, 1, a, y + GAP_MIST.h - 0.5, b - a, view.y1 - y - GAP_MIST.h + 0.5);
+}
+
+/** the mist under a line, `top` px lower, in the view given */
+function lay(ctx: CanvasRenderingContext2D, p: HTMLCanvasElement, on: ReadonlyArray<readonly [number, number]>, top: number, view: { x0: number; x1: number; y1: number }, slip: number): void {
+  if (view.x1 - view.x0 < 0.5) return;
+  // (level stretches that meet are one)
+  for (let i = 1, a = on[0]; i < on.length; i++) {
+    const b = on[i], next = on[i + 1];
+    if (b[1] === a[1]) {
+      if (next && next[1] === b[1]) continue;
+      sheet(ctx, p, a[0], b[0], a[1] + top, view, slip);
+    } else {
+      const m = (b[1] - a[1]) / (b[0] - a[0]);
+      ctx.save();
+      ctx.transform(1, m, 0, 1, 0, a[1] + top - m * a[0]);
+      sheet(ctx, p, a[0], b[0], 0, { ...view, y1: view.y1 - Math.min(a[1], b[1]) - top }, slip);
+      ctx.restore();
+    }
+    a = b;
+  }
+}
+
+/** the mist at the screen's own pixels, one of each kind (its light's, its size's): stretched over the view it cost a filter pass of all it covers every frame; stretched
+ *  ONCE into this it is stamped from it as it drifts and the view moves. While the view zooms it is stretched as before (a new one each frame would cost more) */
+const full = new Map<string, { of: HTMLCanvasElement; cv: HTMLCanvasElement; W: number; H: number; want: string; still: number }>();
+function atScreen(p: HTMLCanvasElement, kind: string, W: number, H: number): HTMLCanvasElement | null {
+  let q = full.get(kind);
+  if (!q) full.set(kind, (q = { of: p, cv: document.createElement('canvas'), W: 0, H: 0, want: '', still: 0 }));
+  if (q.of === p && q.W === W && q.H === H && !canvasLost(q.cv, 'mist')) return q.cv;
+  const want = `${W}x${H}`;
+  if (q.want !== want) { q.want = want; q.still = 0; }
+  if (q.W && (q.W !== W || q.H !== H) && ++q.still < 4) return null;
+  Object.assign(q, { of: p, W, H });
+  q.cv.width = W;
+  q.cv.height = H;
+  const c = q.cv.getContext('2d');
+  if (!c) return null;
+  c.imageSmoothingQuality = 'low';
+  c.drawImage(p, 0, 0, W, H);
+  return q.cv;
+}
+/** a stage starts: let go of them */
+export function dropMist(): void {
+  for (const q of full.values()) q.cv.width = q.cv.height = 0;
+  full.clear();
 }
 
 /** the mist over a..b, lying at y, down to the bottom of the view, its picture slid on by `slip` px */
@@ -294,6 +450,16 @@ function sheet(ctx: CanvasRenderingContext2D, p: HTMLCanvasElement, a: number, b
   const k = p.width / of.w;
   // (only the rows in the view)
   const h = Math.min(of.h, view.y1 - y), rows = (h / of.h) * p.height;
+  const big = AIRY.has(p) && of === GAP_MIST && m && m.a > 0 && m.a === m.d && !m.b && !m.c && typeof document !== 'undefined' ? atScreen(p, 'mist', Math.round(of.w * m.a), Math.round(of.h * m.a)) : null;
+  if (big && m) {
+    const Y = Math.round(y * m.a + m.f), X0 = Math.round(x0 * m.a + m.e), X1 = Math.round(x1 * m.a + m.e), H = Math.min(big.height, Math.round(view.y1 * m.a + m.f) - Y), W = big.width;
+    ctx.save();
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    // (its first column under X0)
+    let s = Math.round((((x0 + slip) % of.w) + of.w) % of.w * m.a) % W;
+    if (H > 0) for (let x = X0; x < X1; ) { const n = Math.min(X1 - x, W - s); ctx.drawImage(big, s, 0, n, H, x, Y, n, H); x += n; s = 0; }
+    ctx.restore();
+  } else
   for (let n = Math.floor((x0 + slip) / of.w); n * of.w - slip < x1; n++) {
     const l = Math.max(x0, on(n * of.w - slip)), r = Math.min(x1, on((n + 1) * of.w - slip)), s = Math.max(0, l + slip - n * of.w);
     if (r - l > 0.001) ctx.drawImage(p, s * k, 0, Math.min(r - l, of.w - s) * k, rows, l, y, r - l, h);

@@ -22,7 +22,7 @@ import { drawFigure, warmFigure } from './figuresLook.ts'; // ENG-W5T
 import { WALL_H } from './physics.ts';
 // ── ENG-W5H ──
 import { W5Moon } from './w5Moon.ts';
-import { drawMoonBack, drawMoonFront, drawMoonPosts, warmMoonArt } from './w5MoonLook.ts';
+import { drawMoonBack, drawMoonFront, drawMoonHeart, drawMoonPosts, warmMoonArt } from './w5MoonLook.ts';
 import { W5Rooms, type MissWhy, type RoomBox, type RoomPiece } from './w5Rooms.ts';
 import { setSilkCeiling } from './hungSilk.ts';
 import { drawCrowd, drawHolds, drawRoomsBack, drawRoomsFront } from './w5RoomsLook.ts';
@@ -42,7 +42,7 @@ import { ChairsPlay } from './w5ChairsPlay.ts'; // ENG-W5C
 import { drawLapThreads, SEAT_SINK } from './w5ChairsLook.ts'; // ENG-W5C
 import { warmW5Spider } from './w5Creatures.ts';
 import { W5_FRAMES } from './w5PropsData.ts';
-import { drawAura } from './readable.ts';
+import { drawAura, drawSoftAura } from './readable.ts';
 import type { Collectible, Enemy, Platform, PlayerState as Player, Vine } from './types.ts';
 // (ENG-W5E: the musical web)
 import { PADS, W5Pads, type PadsHost } from './w5Pads.ts';
@@ -119,6 +119,8 @@ export interface W5Host {
   hurt?(): void;
   /** [ENG-W5F] a golden orchid post still a rest for this miss (w5Rooms.ts SharedDoorRow; pieces/darePiece.ts rest) */
   rest?(x: number, floor: number): boolean;
+  /** has it given its orchid and its rest (asked every frame, for the gold on the shared door) */
+  spent?(x: number, floor: number): boolean;
 }
 
 /** each hop prop's painted piece (w5-props2.webp): the rug's two takes by where it lies */
@@ -385,6 +387,7 @@ export class W5Play {
         restart: (b: RoomBox) => { for (const q of this.roomPieces) q.restartRoom(b, h.t); },
         on: (b: RoomBox, secs: number) => { for (const q of this.roomPieces) q.roomOn?.(b, secs); },
         rest: (x, floor) => h.rest?.(x, floor) ?? true, // [ENG-W5F]
+        spent: (x, floor) => h.spent?.(x, floor) ?? false,
         say: (text) => h.roomSay?.(text),
         sfx: (k) => h.sfx(k),
       });
@@ -895,6 +898,7 @@ export class W5Play {
     const row = this.lightDrawn;
     if (row) drawLightRow(ctx, vw, vh, row, t, this.w5.lights, cam, under);
     else if (this.w5.mood) drawW5Light(ctx, vw, vh, this.w5.mood, t, under);
+    if (this.moon && cam) drawMoonHeart(ctx, this.moon, t, cam, vw);
     // (the firefly's one pass, in the view's own space at its left edge: his painted glow clip, small; no touch, no cost)
     const u = this.fireflyAt < 0 ? 1 : (t - this.fireflyAt) / FIREFLY.life;
     if (u >= 0 && u < 1) {
@@ -931,8 +935,8 @@ export class W5Play {
     if (!w5ArtReady()) return false;
     if (!cp.reached) {
       ctx.save();
-      ctx.translate(cp.x + 20, cp.y - 52);
-      drawAura(ctx, 'take', world, 30, 40, t, cp.x * 0.01, 1, false); // (the gold rim alone, as every world's flag: the dark pool read as a hole in it)
+      ctx.translate(cp.x + 14, cp.y - 58);
+      drawSoftAura(ctx, 66, 84, t, cp.x * 0.01); // (one soft light round the whole of it: neither the dark pool nor a hollow ring, readable.ts)
       ctx.restore();
     }
     return drawPennant(ctx, cp.x, cp.y, cp.reached, t);
