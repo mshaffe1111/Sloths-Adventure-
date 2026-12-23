@@ -215,11 +215,25 @@ test('the first wilted post is in sight before he climbs: sideways from the look
   assert.ok(w - X.flags.foot < PORTRAIT_VIEW_W * 0.6 && Y.foot - top < ((PORTRAIT_VIEW_W * 844) / 390) * 0.71 - 90, `upright: ${w - X.flags.foot} ahead, ${Y.foot - top} up`);
 });
 
+test('the bare tree has its foot in the ground, and the door stands on the ground, a step up (the lead, 12-22: a trunk and a door over nothing)', () => {
+  for (const s of SETTINGS) {
+    const F = all(s, 'floors'), tree = all(s, 'climbs').find((c) => c.top === Y.wilted)!, end = L(s).exit;
+    assert.ok(F.some((f) => !f.thin && f.y === tree.bottom && tree.x >= f.x0 && tree.x <= f.x1), `${s}: the tree's foot`);
+    const under = F.filter((f) => !f.thin && f.y === end.floor && end.x > f.x0 + 100 && end.x < f.x1 - 100);
+    assert.equal(under.length, 1, `${s}: the door's ground`);
+    assert.ok(F.some((f) => !f.thin && f.x1 === under[0].x0 && f.y > end.floor && f.y - end.floor <= 60), `${s}: the step`);
+  }
+});
+
 test('Easy is never harder: the same posts, pots, notes and flags; every floor at least as long; a heart by every flag', () => {
   for (const k of ['posts', 'flags', 'lianas', 'climbs', 'says'] as const) assert.deepEqual(all('easy', k), all('normal', k), k);
   const len = (s: Setting) => all(s, 'floors').map((f) => f.x1 - f.x0), n = len('normal');
   len('easy').forEach((e, i) => assert.ok(e >= n[i], `floor ${i}: ${e} against ${n[i]}`));
-  assert.equal(all('easy', 'hearts').length, all('easy', 'flags').length);
+  // (and none of its stretches between two plain flags, nor the one from the start, goes without a heart. The lead, 12-22)
+  const hearts = all('easy', 'hearts').map((q) => q.x), flags = all('easy', 'flags').map((q) => q.x), stops = [0, ...flags];
+  for (const x of flags) assert.ok(hearts.some((h) => Math.abs(h - x) <= 60), `the flag at ${x}`);
+  stops.slice(1).forEach((x, i) => assert.ok(hearts.some((h) => h >= stops[i] && h < x), `from ${stops[i]} to ${x}`));
+  assert.equal(all('normal', 'hearts').length, 0);
   assert.ok(BASKET.wEasy > BASKET.w);
 });
 
@@ -233,10 +247,10 @@ test("the game's own checks on both settings; 55 to 90 petals (the lead, 12-22: 
   });
 });
 
-test("each full leap's two petals lie on the leap itself: both jumps and the whole leaf, flown in the engine, pick them up (the old ones hung 170 px under him)", () => {
+test("each full leap's three petals lie on the leap itself: both jumps and the whole leaf, flown in the engine, pick them up (the old ones hung 170 px under him)", () => {
   played('normal', () => {
     const ends = new RealPlay('5-5', 1).platforms, petals = all('normal', 'petals').map((q) => q.x), out = L('normal').beats.find((b) => b.name.startsWith('8a'))!.x0;
-    const leaps = ends.filter((q) => { const r = q.x + q.width; return r < out && petals.some((x) => Math.abs(x - r - 110) < 2) && petals.some((x) => x - r > 480 && x - r < 530); }).sort((p, q) => p.x - q.x);
+    const leaps = ends.filter((q) => { const r = q.x + q.width; return r < out && petals.some((x) => Math.abs(x - r - 135) < 2) && petals.some((x) => x - r > 420 && x - r < 465) && petals.some((x) => x - r > 510 && x - r < 556); }).sort((p, q) => p.x - q.x);
     assert.equal(leaps.length, 6, leaps.map((q) => q.x + q.width).join(' '));
     for (const from of leaps) {
       const sim = new RealPlay('5-5', 1), lip = from.x + from.width;
@@ -249,7 +263,7 @@ test("each full leap's two petals lie on the leap itself: both jumps and the who
         down = jump;
         if (t >= 0) t += 1 / 30;
       }
-      const left = sim.collectibles.filter((c) => c.type !== 'exit_totem' && c.x > lip && c.x < lip + 560 && !c.collected && Math.abs(c.y - from.y) < 130);
+      const left = sim.collectibles.filter((c) => c.type !== 'exit_totem' && c.x > lip && c.x < lip + 565 && !c.collected && Math.abs(c.y - from.y) < 150);
       assert.ok(sim.p.grounded && sim.p.x > lip + 560, `the leap off ${lip} lands (x ${Math.round(sim.p.x)}, y ${Math.round(sim.p.y)})`);
       assert.deepEqual(left.map((c) => `${Math.round(c.x)}@${Math.round(c.y)}`), [], `the leap off ${lip} (y ${from.y})`);
     }

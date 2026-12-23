@@ -33,7 +33,7 @@ export type DareFrame = keyof typeof DARE_FRAMES;
 /** the pot's spout tip from its foot's middle, and its lid's seat (px; the painted frame brings its own) */
 export const POT_FIT = { tipX: 95, tipY: 105, lidX: -4, lidY: 112 } as const;
 /** the post's bloom: its middle over the post's foot (px): where an orchid flies from and to */
-export const BLOOM_UP = 98;
+export const BLOOM_UP = 120;
 
 /** start loading everything the stand-ins are made of */
 export function warmDareArt(): void {
@@ -71,24 +71,6 @@ function bake(key: string, n: W5Piece, o: { tint?: string; cut?: [number, number
   baked.set(key, c);
   return c;
 }
-/** a warm round glow, baked once */
-function glow(): HTMLCanvasElement | null {
-  const had = baked.get('glow');
-  if (had) return had;
-  if (typeof document === 'undefined') return null;
-  const c = document.createElement('canvas');
-  c.width = c.height = 96;
-  const g = c.getContext('2d');
-  if (!g) return null;
-  const r = g.createRadialGradient(48, 48, 4, 48, 48, 48);
-  r.addColorStop(0, 'rgba(255,226,130,0.85)');
-  r.addColorStop(0.5, 'rgba(255,205,90,0.32)');
-  r.addColorStop(1, 'rgba(255,205,90,0)');
-  g.fillStyle = r;
-  g.fillRect(0, 0, 96, 96);
-  baked.set('glow', c);
-  return c;
-}
 /** a soft round breath of steam, baked once: no edge anywhere */
 function breathPuff(): HTMLCanvasElement | null {
   const had = baked.get('breath');
@@ -108,8 +90,8 @@ function breathPuff(): HTMLCanvasElement | null {
   return c;
 }
 /** the plume's half-width at `v` of the way up (0 the spout, 1 its top), in widths of the lifting column: narrow at the spout, the whole column wide before half
- *  way, and a little past it at the top */
-const plumeHalf = (v: number): number => { const e = Math.min(1, v / 0.44); return 0.06 + 0.39 * e * (1.6 - 0.6 * e) + 0.1 * Math.max(0, v - 0.44); };
+ *  way, and a little past it at the top; swelling and drawing in as it goes, so its sides are never two straight lines */
+const plumeHalf = (v: number): number => { const e = Math.min(1, v / 0.44); return (0.06 + 0.39 * e * (1.6 - 0.6 * e) + 0.1 * Math.max(0, v - 0.44)) * (1 + 0.13 * Math.sin(v * 17) * e); };
 /** how thick it is there: full from just over the spout, thinning all through its upper half, nothing at the top */
 const plumeThick = (v: number): number => Math.min(1, 0.7 + v * 4) * Math.min(1, Math.max(0, (1 - v) / 0.5)) ** 0.7;
 /** the plume baked this wide (the column's width is `w` of it) and tall */
@@ -141,6 +123,23 @@ function steamBody(): HTMLCanvasElement | null {
     }
   }
   baked.set('body', c);
+  return c;
+}
+/** the plume's own shape in a cool mauve, for behind it in the gold light, baked once */
+function steamShade(): HTMLCanvasElement | null {
+  const had = baked.get('bodyShade'), body = had ? null : steamBody();
+  if (had) return had;
+  if (!body) return null;
+  const c = document.createElement('canvas');
+  c.width = body.width;
+  c.height = body.height;
+  const g = c.getContext('2d');
+  if (!g) return null;
+  g.drawImage(body, 0, 0);
+  g.globalCompositeOperation = 'source-in';
+  g.fillStyle = '#6f6f96';
+  g.fillRect(0, 0, c.width, c.height);
+  baked.set('bodyShade', c);
   return c;
 }
 /** one billow that climbs the plume, baked once: a lumpy heap of soft rounds, lit from over it, no edge anywhere */
@@ -236,10 +235,44 @@ function steamCurl(shape: number, light: keyof typeof CURL_TONE): HTMLCanvasElem
   baked.set(key, c);
   return c;
 }
+/** a small leaf the steam blows: World 5's own green, a dark rim, a pale rib; baked once */
+function blownLeaf(): HTMLCanvasElement | null {
+  const had = baked.get('blownLeaf');
+  if (had) return had;
+  if (typeof document === 'undefined') return null;
+  const c = document.createElement('canvas');
+  c.width = 80;
+  c.height = 44;
+  const g = c.getContext('2d');
+  if (!g) return null;
+  g.beginPath();
+  g.moveTo(5, 25);
+  g.quadraticCurveTo(28, -4, 74, 18);
+  g.quadraticCurveTo(42, 52, 5, 25);
+  const tone = g.createLinearGradient(0, 4, 0, 40);
+  tone.addColorStop(0, '#a9c65a');
+  tone.addColorStop(1, '#55803a');
+  g.fillStyle = tone;
+  g.fill();
+  g.lineWidth = 4;
+  g.lineJoin = 'round';
+  g.strokeStyle = '#2f3b22';
+  g.stroke();
+  g.beginPath();
+  g.moveTo(10, 25);
+  g.quadraticCurveTo(38, 14, 64, 19);
+  g.lineWidth = 2.5;
+  g.strokeStyle = '#dceba0';
+  g.stroke();
+  baked.set('blownLeaf', c);
+  return c;
+}
 /** the steam and its curls baked while a stage with a pot loads, in that stage's light (never on a frame of play: together they took over 100 ms) */
 export function warmSteam(): void {
   steamBody();
+  steamShade();
   steamBillow();
+  blownLeaf();
   CURL_TURN.forEach((_, i) => steamCurl(i, skyLight()));
 }
 /** the kit's painted rope, ten tiles in one strip, so a long rope is one or two draws */
@@ -272,16 +305,42 @@ function stamp(ctx: CanvasRenderingContext2D, im: HTMLCanvasElement | null, x: n
 /** the painted pot's lid in its own px (columns, rows): left out of the pot, drawn on its own */
 const LID: [number, number, number, number] = [46, 0, 126, 35];
 const GOLD = '#f2a81d', ASLEEP = '#8b8778';
-const POST_H = 82, POST_W = 46;
-const gold = () => bake('gold', 'orchidPink', { tint: GOLD });
+const POST_H = 88, POST_W = 100;
+/**
+ * THE GOLDEN ORCHID: the dare itself, so it is the first thing seen on a screen full of painted flowers, by day and at dusk (the lead, 12-22): the
+ * full-faced bloom with its own ink edge, as wide as Pokey is tall, deep gold, on a mossy stump with roots, and `amber` behind it
+ */
+const gold = () => bake('gold', 'orchidPink2', { tint: GOLD });
+/** the stump, awake or asleep */
+const post = (ctx: CanvasRenderingContext2D, x: number, y: number) => drawW5(ctx, 'mossRoot', x, y + 5, POST_W);
+const sleeping = () => bake('postAsleep', 'mossRoot', { tint: ASLEEP, fade: 0.85 });
+/** the light of its own the golden orchid gives, baked once: pale at its heart and deep amber round that, so it is seen on a pale gold sky as well as at dusk */
+function amber(): HTMLCanvasElement | null {
+  const had = baked.get('amber');
+  if (had) return had;
+  if (typeof document === 'undefined') return null;
+  const c = document.createElement('canvas');
+  c.width = c.height = 192;
+  const g = c.getContext('2d');
+  if (!g) return null;
+  const r = g.createRadialGradient(96, 96, 10, 96, 96, 96);
+  r.addColorStop(0, 'rgba(255,240,170,0.95)');
+  r.addColorStop(0.42, 'rgba(255,196,60,0.72)');
+  r.addColorStop(0.62, 'rgba(226,120,20,0.42)');
+  r.addColorStop(1, 'rgba(206,92,20,0)');
+  g.fillStyle = r;
+  g.fillRect(0, 0, 192, 192);
+  baked.set('amber', c);
+  return c;
+}
 /** the stand-ins, by frame name (each deleted as its painted frame lands) */
 const STAND_IN: Record<DareFrame, (ctx: CanvasRenderingContext2D, x: number, y: number, o: { k: number; rot: number; flip: boolean }) => boolean> = {
-  orchidPost: (ctx, x, y, o) => post(ctx, x, y) && stamp(ctx, gold(), x + 1, y - BLOOM_UP, 48 * o.k, { rot: o.rot, mid: true }),
-  orchidPostLit: (ctx, x, y, o) => stamp(ctx, glow(), x, y - BLOOM_UP, 150, { mid: true }) && post(ctx, x, y) && stamp(ctx, gold(), x + 1, y - BLOOM_UP, 62 * o.k, { rot: o.rot, mid: true }),
-  orchidPostBud: (ctx, x, y) => stamp(ctx, glow(), x, y - BLOOM_UP + 6, 80, { mid: true }) && post(ctx, x, y) && stamp(ctx, bake('bud', 'orchidClosed', { tint: GOLD }), x, y - POST_H + 8, 24),
-  orchidPostWilt: (ctx, x, y) => stamp(ctx, bake('postWilt', 'trunkShort', { tint: ASLEEP, fade: 0.85 }), x - 3, y + 4, POST_W * 0.94, { rot: 0.11 }) && stamp(ctx, bake('dry', 'orchidClosed', { tint: ASLEEP }), x + 17, y - POST_H + 11, 20, { rot: 2.3 }),
-  orchidPostAsleep: (ctx, x, y) => stamp(ctx, bake('postAsleep', 'trunkShort', { tint: ASLEEP, fade: 0.85 }), x, y + 3, POST_W) && stamp(ctx, bake('sprout', 'orchidClosed', { tint: ASLEEP }), x - 7, y - POST_H + 6, 20, { rot: -1.7 }),
-  goldBloom: (ctx, x, y, o) => stamp(ctx, gold(), x, y, 44 * o.k, { rot: o.rot, mid: true }),
+  orchidPost: (ctx, x, y, o) => stamp(ctx, amber(), x, y - BLOOM_UP, 190, { mid: true }) && post(ctx, x, y) && stamp(ctx, gold(), x, y - BLOOM_UP, 92 * o.k, { rot: o.rot, mid: true }),
+  orchidPostLit: (ctx, x, y, o) => stamp(ctx, amber(), x, y - BLOOM_UP, 270, { mid: true }) && post(ctx, x, y) && stamp(ctx, gold(), x, y - BLOOM_UP, 104 * o.k, { rot: o.rot, mid: true }),
+  orchidPostBud: (ctx, x, y) => stamp(ctx, amber(), x, y - BLOOM_UP + 14, 120, { mid: true }) && post(ctx, x, y) && stamp(ctx, bake('bud', 'orchidClosed', { tint: GOLD }), x, y - POST_H + 10, 34),
+  orchidPostWilt: (ctx, x, y) => stamp(ctx, sleeping(), x, y + 5, POST_W) && stamp(ctx, bake('dry', 'orchidClosed', { tint: ASLEEP }), x + 26, y - POST_H + 13, 24, { rot: 2.3 }),
+  orchidPostAsleep: (ctx, x, y) => stamp(ctx, sleeping(), x, y + 5, POST_W) && stamp(ctx, bake('sprout', 'orchidClosed', { tint: ASLEEP }), x - 8, y - POST_H + 10, 26, { rot: -1.7 }),
+  goldBloom: (ctx, x, y, o) => stamp(ctx, gold(), x, y, 60 * o.k, { rot: o.rot, mid: true }),
   steamPot: (ctx, x, y, o) => cutPot(ctx, 'pot', [0, 0, 178, 135], x, y, o.flip, o.rot, 0),
   steamPotLid: (ctx, x, y, o) => cutPot(ctx, 'lid', LID, x, y, o.flip, o.rot, 1),
   orchidBasket: (ctx, x, y, o) => {
@@ -292,7 +351,6 @@ const STAND_IN: Record<DareFrame, (ctx: CanvasRenderingContext2D, x: number, y: 
     return true;
   },
 };
-const post = (ctx: CanvasRenderingContext2D, x: number, y: number) => drawW5(ctx, 'trunkShort', x, y + 3, POST_W);
 /** the teapot's body, or its lid (cut from the same painting, so the lid can rattle on its own) */
 function cutPot(ctx: CanvasRenderingContext2D, key: string, cut: [number, number, number, number], x: number, y: number, flip: boolean, rot: number, lid: 0 | 1): boolean {
   const im = bake(key, 'teapot2', { cut, ...(lid ? {} : { hole: LID }) });
@@ -327,12 +385,21 @@ export function drawPost(ctx: CanvasRenderingContext2D, p: Post, s: PostState, s
       drawFx(ctx, fxFrame('spark', (t * 1.7 + i * 0.2) % 1), p.x + Math.cos(a) * r, p.y - BLOOM_UP + Math.sin(a) * r, 16 + 16 * h, { alpha: 0.4 + 0.6 * h });
     }
   } else if (saved && (s.phase === 'whole' || s.phase === 'planted' || s.phase === 'bud')) {
-    drawFx(ctx, fxFrame('spark', (t * 0.8 + p.x * 0.013) % 1), p.x + 20 * Math.sin(t * 0.9), p.y - BLOOM_UP - 12, 24, { alpha: 0.75 });
+    drawFx(ctx, fxFrame('spark', (t * 0.8 + p.x * 0.013) % 1), p.x + 20 * Math.sin(t * 0.9), p.y - BLOOM_UP - 30, 26, { alpha: 0.75 });
   }
 }
 
 /** an orchid on its way (`u` 0..1) from (x0, y0) to (x1, y1), over an arc, trailing gold */
-export function drawBloomFlight(ctx: CanvasRenderingContext2D, u: number, x0: number, y0: number, x1: number, y1: number, t: number): void {
+export function drawBloomFlight(ctx: CanvasRenderingContext2D, u: number, x0: number, y0: number, x1: number, y1: number, t: number, ghost = false): void {
+  if (ghost) {
+    // (THE DARE SHOWN, no word: standing by it he sees a pale orchid go the way it would go, and fade as it gets there)
+    const e = u * u * (3 - 2 * u), x = x0 + (x1 - x0) * e, y = y0 + (y1 - y0) * e - Math.sin(Math.PI * e) * 34;
+    ctx.save();
+    ctx.globalAlpha *= 0.72 * Math.min(1, u * 5) * Math.min(1, (1 - u) * 4);
+    drawDare(ctx, 'goldBloom', x, y, { k: 1.1 - 0.55 * e });
+    ctx.restore();
+    return;
+  }
   const at = (v: number) => ({ x: x0 + (x1 - x0) * v, y: y0 + (y1 - y0) * v - Math.sin(Math.PI * v) * 64 });
   for (let i = 1; i <= 4; i++) {
     const v = u - i * 0.07;
@@ -350,7 +417,7 @@ export function drawBunch(ctx: CanvasRenderingContext2D, x: number, y: number, n
     // (two, then a third over them, and so on: a bunch, never a row)
     const row = Math.floor(i / 2), side = i % 2 ? 1 : -1, one = n % 2 === 1 && i === n - 1;
     const nod = Math.sin(t * (Math.abs(vx) > 40 ? 13 : 2.2) + i * 1.3) * (Math.abs(vx) > 40 ? 0.16 : 0.06);
-    drawDare(ctx, 'goldBloom', x - facing * (2 + 1.5 * row) + (one ? 0 : side * 7), y - 1 - row * 9 - (i % 2) * 2, { k: 0.42, rot: nod + (one ? 0 : side * 0.3) });
+    drawDare(ctx, 'goldBloom', x - facing * (2 + 1.5 * row) + (one ? 0 : side * 7), y - 1 - row * 9 - (i % 2) * 2, { k: 0.36, rot: nod + (one ? 0 : side * 0.3) });
   }
 }
 
@@ -367,10 +434,17 @@ export function drawSteamPot(ctx: CanvasRenderingContext2D, s: Steam, st: SteamS
     //  steam is air, and an outlined puff reads as something to stand on)
     const w = s.x1 - s.x0, top = Math.min(a.top - 14 * st.puff, tip - 20), span = tip - top;
     const body = steamBody(), kx = w / PLUME.w, sway = 5 * Math.sin(t * 1.3);
+    const sun = light === 'sun', dim = sun ? steamShade() : null;
     if (body) {
       const ky = (span + 8) / (PLUME.ch - PLUME.foot - PLUME.head);
       ctx.save();
-      ctx.globalAlpha *= 0.66 * a.k;
+      // (in the gold light the sky is as pale as steam: a cool mauve shade of the same plume, wider, behind it, and the white stands off it)
+      if (dim) {
+        ctx.globalAlpha *= 0.55 * a.k;
+        ctx.drawImage(dim, s.x - (PLUME.cw / 2) * kx * 1.16 + sway * 0.5, tip - (PLUME.ch - PLUME.foot) * ky - 6, PLUME.cw * kx * 1.16, PLUME.ch * ky);
+        ctx.globalAlpha /= 0.55 * a.k;
+      }
+      ctx.globalAlpha *= (sun ? 1 : 0.72) * a.k;
       ctx.drawImage(body, s.x - (PLUME.cw / 2) * kx + sway * 0.5, tip - (PLUME.ch - PLUME.foot) * ky, PLUME.cw * kx, PLUME.ch * ky);
       ctx.restore();
     }
@@ -396,6 +470,14 @@ export function drawSteamPot(ctx: CanvasRenderingContext2D, s: Steam, st: SteamS
       ctx.globalAlpha *= (light === 'moon' ? 0.7 : 0.9) * a.k * Math.min(1, size * 2.5) * Math.min(1, room / 70);
       if (curl) ctx.drawImage(curl, -CURL.w / 2, 0, CURL.w, tall);
       ctx.restore();
+    }
+    // (WHAT IT CARRIES: small leaves riding it from the spout to the very height it lifts to now, at the speed it lifts him, turning as they go and
+    //  thrown out at the top: the wind is seen by what it blows, in any light)
+    for (let i = 0; i < 7; i++) {
+      const gone = t * GLIDE.liftMax + (i * run) / 7 + 37 * i, up = gone % run, y = s.floor - up, born = Math.floor(gone / run) + i * 3, room = y - a.top;
+      if (y > tip || room <= 0) continue;
+      const lane = ((born * 7) % 9) / 4 - 1, out = Math.max(0, 1 - room / 90);
+      stamp(ctx, blownLeaf(), s.x + lane * w * 0.36 * Math.min(1, (tip - y) / 110) + 13 * Math.sin(t * 2.6 + i * 2.1) + Math.sign(lane || 1) * 46 * out * out, y, 36, { mid: true, rot: t * (i % 2 ? 2.4 : -2.1) + i, alpha: a.k * Math.min(1, (tip - y) / 40) * (1 - out * out) });
     }
     // (and off its head two breaths curling away to nothing: it goes on as air)
     for (let i = 0; i < 2; i++) {
