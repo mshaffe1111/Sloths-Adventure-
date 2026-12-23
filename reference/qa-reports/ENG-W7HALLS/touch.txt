@@ -1,6 +1,4 @@
-sideways: out at 25.3 s; rides: down up down down down; petals 3; 25.3 s  OUT. Hops 3; standing with the thumb off 16.6 s, the longest 3.7 s; no page error
-upright: out at 25.5 s; rides: down up down down down; petals 3; 25.4 s  OUT. Hops 3; standing with the thumb off 16.7 s, the longest 3.7 s; no page error
-sideways: out at 16.2 s; rides: up back; petals 1; 16.2 s  OUT. Hops 2; standing with the thumb off 8.1 s, the longest 4.0 s; no page error
-upright: out at 16.5 s; rides: up back; petals 1; 16.4 s  OUT. Hops 2; standing with the thumb off 8.2 s, the longest 4.0 s; no page error
-sideways: out at 34.3 s; rides: up back back; petals 0; after 40 s of any touches he was at x -1, floor 0, the three at 98,66,34; 34.2 s  OUT. Hops 9; standing with the thumb off 4.0 s, the longest 0.8 s; no page error
-upright: out at 45.5 s; rides: up back back back; petals 0; after 40 s of any touches he was at x 427, floor 0, the three at 395,363,331; 45.4 s  OUT. Hops 22; standing with the thumb off 2.0 s, the longest 0.8 s; no page error
+upright: out at 25.3 s; rides: down up down down down; petals 3; 25.3 s  OUT. Hops 3; standing with the thumb off 16.6 s, the longest 3.7 s; no page error
+sideways: out at 25.4 s; rides: down up down down down; petals 3; 25.4 s  OUT. Hops 3; standing with the thumb off 16.5 s, the longest 3.7 s; no page error
+upright: out at 16.3 s; rides: up back; petals 1; 16.2 s  OUT. Hops 2; standing with the thumb off 8.1 s, the longest 4.0 s; no page error
+sideways: out at 16.4 s; rides: up back; petals 1; 16.3 s  OUT. Hops 2; standing with the thumb off 8.1 s, the longest 4.0 s; no page error

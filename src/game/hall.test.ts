@@ -189,11 +189,12 @@ test("Easy's second jump reaches no floor over them, from anywhere under it: he 
 });
 
 test("a second jump begun while the piece still feels for a hand reaches no floor either: he comes down with the three", () => {
-  for (const dir of ['left', 'right']) for (const at of [0.05, 0.12, 0.2, 0.3, 0.4]) {
+  for (const dir of ['left', 'right']) for (const at of [0.02, 0.06, 0.1, 0.14, 0.2, 0.3]) for (const second of [4, 5, 7, 9, 12]) {
     const t = toy('easy', 6);
-    while (!(t.s().ride?.ph === 'feel' && t.s().ride!.t >= at) && t.sim.t < 30) t.sim.frame(good(t));
+    while (!(t.s().ride?.ph === 'feel' && t.s().ride!.t >= at) && t.sim.t < 30) t.sim.frame(t.s().ride ? { [dir === 'left' ? 'right' : 'left']: true } : good(t));
     assert.ok(t.s().ride);
-    for (let i = 0; i < 80; i++) { t.sim.frame({ press: i === 0 || i === 5, jump: true, [dir]: true }); assert.ok(!t.sim.p.grounded || t.y() > 190, `${dir}, ${at}: he stands at ${t.y().toFixed(0)}`); }
+    // (from the piece's other end, so that he comes to the hole's edge as the ride ends)
+    for (let i = 0; i < 80; i++) { t.sim.frame({ press: i === 0 || i === second, jump: true, [dir]: true }); assert.ok(!t.sim.p.grounded || t.y() > 190, `${dir}, ${at}, ${second}: he stands at ${t.y().toFixed(0)}`); }
   }
 });
 
@@ -241,7 +242,9 @@ for (const hall of [3, 6] as const) test(`hall ${hall}, ${PLAYS} hands that try 
       // he stands still: within five seconds they are at his heels, or at the edge of a hole looking at him, or they ride with him
       for (let i = 0; i < 150 || (t.s().ride && i < 400); i++) { t.sim.frame({}); see(); }
       const s = t.s(), hole = String(run(t.r, s.pieces, s.g, t.x())) !== String(run(t.r, s.pieces, s.g, s.three[0].x));
-      for (const q of s.three) assert.ok(hole || Math.abs(q.x - t.x()) < 116, `hand ${k}: a sentry is left at ${q.x.toFixed(0)}, he stands at ${t.x().toFixed(0)}`);
+      // (with his toes over a hole's edge: they keep 20 px further back from it)
+      const near = wayAt(t.r, s, t.x()) === null ? 136 : 116;
+      for (const q of s.three) assert.ok(hole || Math.abs(q.x - t.x()) < near, `hand ${k}: a sentry is left at ${q.x.toFixed(0)}, he stands at ${t.x().toFixed(0)}`);
       const from = t.sim.t;
       while (!isOut(t) && t.sim.t - from < 60) { t.sim.frame(good(t)); see(); }
       assert.ok(isOut(t), `hand ${k}: not out from x ${t.x().toFixed(0)}, floor ${t.s().g}, pieces ${t.s().pieces.map((q) => `${q.c}:${q.g}`)}, the three at ${t.s().three.map((q) => q.x.toFixed(0))}`);
