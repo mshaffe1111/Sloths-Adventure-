@@ -1,0 +1,7 @@
+dugDigs 1-75: 75 halls played, 176 roads, 1527 steps of the edge, 76 let go; 0 RED; longest there and back 61 s of play
+dugDigs 1001-1700: 700 halls played, 1750 roads, 14994 steps of the edge, 814 let go; 0 RED; longest there and back 61 s of play
+dugDigs 151-225: 75 halls played, 182 roads, 1545 steps of the edge, 75 let go; 0 RED; longest there and back 56 s of play
+dugDigs 1701-2300: 600 halls played, 1536 roads, 12836 steps of the edge, 730 let go; 0 RED; longest there and back 59 s of play
+dugDigs 226-300: 75 halls played, 194 roads, 1597 steps of the edge, 89 let go; 0 RED; longest there and back 58 s of play
+dugDigs 301-1000: 700 halls played, 1734 roads, 15440 steps of the edge, 861 let go; 0 RED; longest there and back 65 s of play
+dugDigs 76-150: 75 halls played, 190 roads, 1731 steps of the edge, 93 let go; 0 RED; longest there and back 59 s of play

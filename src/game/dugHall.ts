@@ -162,7 +162,7 @@ export function dugStep(h: DugHall, s: DugHold, pad: DugPad, dt: number): DugPla
     // OUTER corner: the roof's rock ends: round it, onto its side
     s.hx = X;
     const d = -pad.x as -1 | 1, hy = s.hy - 4;
-    round(s, 'wall', d, X, hy, { x: X - d * DUG.body, y: hy + HANG_DROP }, { x: pad.x * CLAW.out, y: 0 });
+    round(s, 'wall', d, X, hy, { x: X - d * DUG.body, y: hy + HANG_DROP }, { x: 0, y: 0 }); // (his hand stays on the corner: swung out, he hung from nothing)
     return at();
   }
   const c = colAt(h, s.hx - s.d), wall = rowAt(h, s.hy + 0.01);
@@ -191,7 +191,7 @@ export function dugStep(h: DugHall, s: DugHold, pad: DugPad, dt: number): DugPla
   // OUTER: the wall's foot: round it, under its rock
   const roof = topOf(h, row), hx = s.hx + s.d * 6;
   s.hy = roof;
-  round(s, 'roof', s.d, hx, roof, { x: hx, y: roof + HANG_DROP }, { x: 0, y: 10 });
+  round(s, 'roof', s.d, hx, roof, { x: hx, y: roof + HANG_DROP }, { x: 0, y: 0 });
   return at();
 }
 
