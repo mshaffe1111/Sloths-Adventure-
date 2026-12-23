@@ -1,0 +1,24 @@
+{"stage":"5-6","bot":"child","setting":"easy","orient":"sideways","wall":316,"end":"shrine","g":259.6,"x":26445,"exitX":26482,"lost":[],"hits":0,"rescues":0,"taps":12,"cardTaps":12,"pageErrors":0,"consoleErrors":0,"err":"","plats":[119,119],"endText":"STAGE CLEARED! Stage 5-6 · No Tea, Thank You Easy NEW MEDALS Not a scratch! TIME 4:20 SCORE 12,050 BEST New! PETALS 73/115 FOES 0 HITS 0 Meeca's trail: A Tag Wi"}
+  SAID 3.7s x440: PokeyBe rude. I'm not very good at that.
+  SAID 19.4s x2430: DotSlide down and creep under the cloth.
+  SAID 24.2s x3104: DotStand by the ribbon. I'll do it.
+  SAID 39.1s x3898: DotThis way, Pokey! Try over here.Tap here when you've read it. I'll wait!
+  SAID 42.2s x4282: DotStand still. He'll take the hint.Skip tips
+  SAID 50.5s x5342: DotHe pours, then he rests. Go then.
+  SAID 53.5s x5835: DotSoft makes you sleepy, Pokey. Don't stop on it.
+  SAID 54.2s x6028: Dot+1Soft makes you sleepy, Pokey. Don't stop on it.
+  SAID 55.2s x6253: DotSoft makes you sleepy, Pokey. Don't stop on it.
+  SAID 59.2s x6807: ButlerTea, sir? It is always warm.
+  SAID 63.3s x7569: Butler+1Tea, sir? It is always warm.
+  SAID 64.6s x7736: PokeyIt smells lovely.
+  SAID 72.5s x8475: DotSorry! Not sorry. Sorry!Tap here when you've read it. I'll wait!
+  SAID 77.8s x9189: DotIt waits for you! Hop on and ride across.
+  SAID 97.8s x11501: DotEXCUSE ME! He's BUSY!
+  SAID 104.7s x12040: DotSteaming tea burns! Wait under the table.
+  SAID 128.5s x14025: PokeyThat one looks thirsty.
+  SAID 130.9s x14448: Pokey+1That one looks thirsty.
+  SAID 133.2s x14538: DotHe pours wherever you are, Pokey.
+  SAID 142.4s x14862: DotDuck! Your leaf will keep you dry.
+  SAID 238s x23884: PokeyIt has my name on it.
+  SAID 246.9s x25062: PokeyNo tea. Thank you.
+  SAID 251.7s x25336: DotThat was the rudest thing you've ever said.

@@ -1,0 +1,10 @@
+5-1 u 5185 [{"x":0,"mood":"gold"},{"x":24524,"mood":"dusk"}]
+5185 164 1143 stands 164 1143 q0 | asked gold>dusk 0.00 | drawn gold>gold 0.00
+5185 8563 1048 stands 8563 1048 q1 | asked gold>dusk 0.00 | drawn gold>gold 0.00
+5185 13057 711 stands 13057 711 q2 | asked gold>dusk 0.00 | drawn gold>gold 0.00
+5185 16784 1058 stands 16784 1058 q2 | asked gold>dusk 0.00 | drawn gold>gold 0.00
+5185 19709 1103 stands 19709 1103 q2 | asked gold>dusk 0.00 | drawn gold>gold 0.00
+5185 22627 1118 stands 22627 1118 q2 | asked gold>dusk 0.00 | drawn gold>dusk 0.00
+5185 25450 730 stands 25450 730 q2 | asked gold>dusk 0.99 | drawn gold>dusk 0.99
+5185 28966 878 stands 28966 878 q2 | asked dusk>dusk 0.00 | drawn dusk>dusk 0.00
+5185 32103 1208 stands 32103 1208 q2 | asked dusk>dusk 0.00 | drawn dusk>dusk 0.00

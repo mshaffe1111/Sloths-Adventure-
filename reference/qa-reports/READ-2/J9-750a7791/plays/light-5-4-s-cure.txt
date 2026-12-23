@@ -1,0 +1,10 @@
+5-4 s 5185 [{"x":0,"mood":"gold"},{"x":11846,"mood":"dusk"}]
+5185 163 973 stands 163 973 q0 | asked gold>dusk 0.00 | drawn gold>gold 0.00
+5185 5143 953 stands 5143 953 q1 | asked gold>dusk 0.00 | drawn gold>gold 0.00
+5185 7443 653 stands 7443 653 q2 | asked gold>dusk 0.00 | drawn gold>dusk 0.00
+5185 8857 738 stands 8857 738 q2 | asked gold>dusk 0.00 | drawn gold>dusk 0.00
+5185 10616 710 stands 8803 738 q2 | asked gold>dusk 0.02 | drawn gold>dusk 0.02
+5185 12028 1248 stands 12028 1248 q2 | asked gold>dusk 0.99 | drawn gold>dusk 0.99
+5185 13795 605 stands 13795 605 q2 | asked dusk>dusk 0.00 | drawn gold>dusk 1.00
+5185 15322 710 stands 13735 605 q2 | asked dusk>dusk 0.00 | drawn gold>dusk 1.00
+5185 16743 560 stands 16743 560 q2 | asked dusk>dusk 0.00 | drawn gold>dusk 1.00

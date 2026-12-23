@@ -1,0 +1,9 @@
+5-7 s 5185 [{"x":0,"mood":"dusk"},{"x":1560,"mood":"evening"},{"x":5000,"mood":"moon"}]
+5185 1161 4788 stands 1161 4788 q0 | asked dusk>evening 0.66 | drawn dusk>evening 0.56
+5185 1340 3938 stands 1340 3938 q0 | asked dusk>evening 0.99 | drawn evening>evening 0.00
+5185 2225 3353 stands 2225 3353 q0 | asked evening>moon 0.00 | drawn evening>evening 0.00
+5185 943 1958 stands 943 1958 q0 | asked evening>moon 0.16 | drawn evening>moon 0.16
+5185 1756 1568 stands 1756 1568 q0 | asked evening>moon 0.48 | drawn evening>moon 0.48
+5185 1503 1093 stands 1503 1358 q0 | asked evening>moon 0.66 | drawn evening>moon 0.66
+5185 1809 658 stands 1809 658 q0 | asked evening>moon 1.00 | drawn moon>moon 0.00
+5185 2570 474 stands 2570 474 q0 | asked moon>moon 0.00 | drawn moon>moon 0.00

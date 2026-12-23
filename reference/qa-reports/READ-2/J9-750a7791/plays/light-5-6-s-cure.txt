@@ -1,0 +1,9 @@
+5-6 s 5185 [{"x":0,"mood":"hall"},{"x":12193,"mood":"clearing"},{"x":21880,"mood":"late"}]
+5185 1907 1033 stands 1907 1033 q0 | asked hall>clearing 0.00 | drawn hall>hall 0.00
+5185 10843 1138 stands 10843 1138 q0 | asked hall>clearing 0.15 | drawn hall>clearing 0.15
+5185 13000 1198 stands 13000 1198 q1 | asked hall>clearing 0.99 | drawn hall>clearing 0.99
+5185 14811 1198 stands 14811 1198 q2 | asked clearing>late 0.00 | drawn hall>clearing 1.00
+5185 19791 1198 stands 19775 1198 q2 | asked clearing>late 0.00 | drawn clearing>late 0.00
+5185 21104 1048 stands 21104 1048 q2 | asked clearing>late 0.51 | drawn clearing>late 0.51
+5185 22834 1128 stands 22834 1128 q2 | asked clearing>late 0.99 | drawn clearing>late 0.99
+5185 26428 733 stands 26428 733 q2 | asked late>late 0.00 | drawn clearing>late 1.00

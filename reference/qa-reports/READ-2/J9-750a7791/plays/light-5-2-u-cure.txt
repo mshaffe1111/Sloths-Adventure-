@@ -1,0 +1,9 @@
+5-2 u 5185 [{"x":0,"mood":"dusk"},{"x":19662,"mood":"lamps","over":4400}]
+5185 568 1193 stands 568 1193 q0 | asked dusk>lamps 0.00 | drawn dusk>dusk 0.00
+5185 7320 1038 stands 7320 1038 q1 | asked dusk>lamps 0.00 | drawn dusk>dusk 0.00
+5185 11804 963 stands 11804 963 q2 | asked dusk>lamps 0.00 | drawn dusk>dusk 0.00
+5185 14012 1238 stands 14012 1238 q2 | asked dusk>lamps 0.00 | drawn dusk>dusk 0.00
+5185 16132 1003 stands 16132 1003 q2 | asked dusk>lamps 0.20 | drawn dusk>lamps 0.20
+5185 18533 1108 stands 18533 1108 q2 | asked dusk>lamps 0.74 | drawn dusk>lamps 0.74
+5185 20864 994 stands 20864 994 q2 | asked dusk>lamps 1.00 | drawn dusk>lamps 1.00
+5185 23679 1178 stands 18547 1108 q2 | asked dusk>lamps 0.75 | drawn dusk>lamps 0.75
