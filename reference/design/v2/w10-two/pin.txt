@@ -1,0 +1,36 @@
+net 280 damp 0
+  high, by the pulled pin          1.01 s  turned  90 deg  from (-280,40) to (42,280): 322 across, -240 up
+  low, under the pulled pin        1.30 s  turned  90 deg  from (-280,240) to (241,279): 521 across, -39 up
+  middle                           1.32 s  turned  90 deg  from (-140,140) to (140,140): 280 across, +0 up
+  low, under the pin that stays    1.37 s  turned  67 deg  from (-20,240) to (212,114): 232 across, +126 up
+  high, by the pin that stays      1.33 s  turned  87 deg  from (-20,40) to (39,22): 59 across, +18 up
+net 280 damp 0.15
+  high, by the pulled pin          1.05 s  turned  90 deg  from (-280,40) to (41,280): 321 across, -240 up
+  low, under the pulled pin        1.47 s  turned  88 deg  from (-280,240) to (232,286): 512 across, -46 up
+  middle                           1.32 s  turned  86 deg  from (-140,140) to (129,150): 269 across, -10 up
+  low, under the pin that stays    1.36 s  turned  63 deg  from (-20,240) to (205,126): 225 across, +114 up
+  high, by the pin that stays      1.32 s  turned  83 deg  from (-20,40) to (37,25): 57 across, +15 up
+net 320 damp 0
+  high, by the pulled pin          1.07 s  turned  90 deg  from (-320,40) to (42,320): 362 across, -280 up
+  low, under the pulled pin        1.40 s  turned  90 deg  from (-320,280) to (281,320): 601 across, -40 up
+  middle                           1.42 s  turned  90 deg  from (-160,160) to (160,160): 320 across, +0 up
+  low, under the pin that stays    1.47 s  turned  66 deg  from (-20,280) to (247,133): 267 across, +147 up
+  high, by the pin that stays      1.42 s  turned  88 deg  from (-20,40) to (39,22): 59 across, +18 up
+net 320 damp 0.15
+  high, by the pulled pin          1.12 s  turned  90 deg  from (-320,40) to (41,320): 361 across, -280 up
+  low, under the pulled pin        1.58 s  turned  88 deg  from (-320,280) to (267,331): 587 across, -51 up
+  middle                           1.41 s  turned  85 deg  from (-160,160) to (146,172): 306 across, -12 up
+  low, under the pin that stays    1.46 s  turned  62 deg  from (-20,280) to (239,148): 259 across, +132 up
+  high, by the pin that stays      1.42 s  turned  83 deg  from (-20,40) to (37,25): 57 across, +15 up
+net 360 damp 0
+  high, by the pulled pin          1.14 s  turned  90 deg  from (-360,40) to (42,360): 402 across, -320 up
+  low, under the pulled pin        1.50 s  turned  90 deg  from (-360,320) to (320,360): 680 across, -40 up
+  middle                           1.50 s  turned  90 deg  from (-180,180) to (180,180): 360 across, +0 up
+  low, under the pin that stays    1.56 s  turned  65 deg  from (-20,320) to (282,152): 302 across, +168 up
+  high, by the pin that stays      1.52 s  turned  88 deg  from (-20,40) to (39,21): 59 across, +19 up
+net 360 damp 0.15
+  high, by the pulled pin          1.19 s  turned  90 deg  from (-360,40) to (40,360): 400 across, -320 up
+  low, under the pulled pin        1.68 s  turned  87 deg  from (-360,320) to (301,376): 661 across, -56 up
+  middle                           1.50 s  turned  85 deg  from (-180,180) to (164,195): 344 across, -15 up
+  low, under the pin that stays    1.55 s  turned  62 deg  from (-20,320) to (272,170): 292 across, +150 up
+  high, by the pin that stays      1.51 s  turned  83 deg  from (-20,40) to (37,25): 57 across, +15 up

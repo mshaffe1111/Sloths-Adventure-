@@ -1,5 +1,19 @@
 # World 8 as one journey (SCOUT-W7, Wed 12-23)
 
+<!-- the last half's spine: the same words on top of all four journeys -->
+> **THE ONE THING THAT MAY NOT BE CUT (ruled by the lead, 12-23).** Four worlds ask four questions: **Who sat there? Who stays awake? Who is it for? Who is counting?** Every answer is one old sloth, the General. **The game never says so aloud.** A level may go, a game may change; whatever carries its world's question stays.
+>
+> **Matt's four favorites, and where they are** (◇ = Matt has not picked yet)
+>
+> | His favorite | In the last half | Already in Worlds 1 to 6 |
+> |---|---|---|
+> | **Frogger** | **7-3** Ten Chairs ◇, whole, inside a carving | World 2's river lanes, from the side |
+> | **Mario Bros.** (the 7800) | **8-8** Night Hunters ◇, whole, one tree, one screen | none found. The loud log planned for World 3 is not in the code (SCOUT-W6) |
+> | **Tower Toppler** | **7-8** The Upper Temple ◇: he asks a storey to turn | **4-9,** built and live: the eagle's spire |
+> | **Smurf** | **10-1** The Door Made for Him ◇: just walk, and the castle gets bigger | none as a level; World 1's mood |
+>
+> **All four are in. World 9 has none of them.** Second choices for 10-6 and 10-8 on the same two old games are in `w10-two.md`.
+
 **THE LAW OF WORLD 8 (RULED by the lead, 12-23): never frightening while he sleeps. Asleep is the safe place.** For the levels, the pieces, the sound and the art, and at the top of every brief.
 
 **ACCEPTED by the lead, 1:23 PM.** The fourteen faults are ruled as written: skies, a day between, both goals, the moon, the window and the smoke, the journal, the clue, the fireflies without words. The gray sky is on the painting list.

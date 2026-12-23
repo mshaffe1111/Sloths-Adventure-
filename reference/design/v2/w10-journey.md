@@ -1,9 +1,30 @@
 # World 10 as one journey (SCOUT-W7, Wed 12-23)
 
+<!-- the last half's spine: the same words on top of all four journeys -->
+> **THE ONE THING THAT MAY NOT BE CUT (ruled by the lead, 12-23).** Four worlds ask four questions: **Who sat there? Who stays awake? Who is it for? Who is counting?** Every answer is one old sloth, the General. **The game never says so aloud.** A level may go, a game may change; whatever carries its world's question stays.
+>
+> **Matt's four favorites, and where they are** (◇ = Matt has not picked yet)
+>
+> | His favorite | In the last half | Already in Worlds 1 to 6 |
+> |---|---|---|
+> | **Frogger** | **7-3** Ten Chairs ◇, whole, inside a carving | World 2's river lanes, from the side |
+> | **Mario Bros.** (the 7800) | **8-8** Night Hunters ◇, whole, one tree, one screen | none found. The loud log planned for World 3 is not in the code (SCOUT-W6) |
+> | **Tower Toppler** | **7-8** The Upper Temple ◇: he asks a storey to turn | **4-9,** built and live: the eagle's spire |
+> | **Smurf** | **10-1** The Door Made for Him ◇: just walk, and the castle gets bigger | none as a level; World 1's mood |
+>
+> **All four are in. World 9 has none of them.** Second choices for 10-6 and 10-8 on the same two old games are in `w10-two.md`.
+
 **Read, not played. Nothing of it is built but the story.** The designs are SCOUT-W6's: `last-half.md`, `w10-deeper.md`, `last-half-thumbs.md`, `last-half-story-check.md`, `last-half-words.md` on t-w6-scout. I changed none of them. I laid them end to end and held them against the story, the ending, the finds, the clues, the goals and the skies in the
 code on this branch. For 10-10 I propose something else in round 1, as the lead asked me to for 9-10. Lines marked *(draft)* are for the lead. Matt's open picks are marked ◇.
 
-**A law for World 10** *(draft)*: **holding on is always safe.** Both hands down, and nothing on this mountain can hurt him. The player must believe it completely, because the last minute of the game asks him to let go.
+**ACCEPTED by the lead, 1:41 PM. Ruled:**
+- **10-10 my way: HE IS ALWAYS EARLY.** Child 9, grown-up 4. Matt's one blow: yes, one, at the club, never at him, and his page says so when it comes.
+- **The law** below, yes. **The lightning ruling stays on top of every brief.** Skies as in fault 3. All four goal drafts. "It says for visitors. I'll bring it back.": yes.
+- **The falls counter** counts hearts and put-backs, and goes in before World 6 ships. The lead gives it to an engine builder.
+- **Too many boards,** agreed: 10-5 whole; 10-3 one minute and the big hand; 10-9 only the cleared table.
+- **10-6 and 10-8 are not good enough as they are below.** Three new ideas each: **`w10-two.md`** (rulings awaited).
+
+**THE LAW OF WORLD 10 (RULED by the lead, 12-23): holding on is always safe.** Both hands down, and nothing on this mountain can hurt him. The player must believe it completely, because the last minute of the game asks him to let go.
 
 **In one breath:** one night, dusk to first light, up a thousand steps in a storm. Everybody on this mountain is holding on too tight, and somebody at the top has counted every step. At the end one of them lets go with one hand, and the other loses count.
 

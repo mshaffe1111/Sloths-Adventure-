@@ -8,6 +8,7 @@ h1,h2{line-height:1.1;margin:0;font-weight:700;text-wrap:balance}h1{font-size:cl
 p{margin:14px 0 0;max-width:56ch}
 canvas{display:block;width:100%;height:clamp(300px,72svh,640px);touch-action:none;cursor:pointer;outline-offset:-4px}canvas:focus:not(:focus-visible){outline:none}
 .how{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:12px max(16px,4vw);background:#10121b;font-size:16px}
+.how .go{flex:1 0 100%;margin:0;max-width:none;font-size:20px;color:#ffd98a}
 button{margin-left:auto;font:700 16px/1 system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:12px;border:2px solid #ffd98a;background:none;color:#ffd98a}
 .in{max-width:980px;margin:0 auto;padding:clamp(26px,5vw,52px) max(16px,4vw)}
 section .in{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(20px,5vw,56px);align-items:center}
@@ -16,7 +17,7 @@ section:nth-of-type(odd){background:#232739}figure{margin:0}img{display:block;wi
 @media(max-width:700px){section .in{grid-template-columns:minmax(0,1fr)}img{max-width:300px;margin:0 auto}}
 </style></head><body>
 <canvas id="c" tabindex="0" role="img" aria-label="A small playable picture. A thumb on the glass keeps Pokey's eyes open: drag to walk, flick up to hang from the branch. Lift your thumb and he falls asleep, and then he can see the great bat."></canvas>
-<div class="how"><span><b>Thumb down:</b> eyes open</span><span><b>Drag</b> to walk</span><span><b>Flick up</b> to hang</span><span><b>Let go:</b> eyes shut</span><button id="b" type="button">Easy: off</button></div>
+<div class="how"><p class="go"><b>Put your thumb on the picture.</b></p><span><b>Thumb down:</b> eyes open</span><span><b>Drag</b> to walk</span><span><b>Flick up</b> to hang</span><span><b>Let go:</b> eyes shut</span><button id="b" type="button">Easy: off</button></div>
 <div class="in"><h1>How near do you let her come?</h1>
 <p>At the end of World 8 somebody has been awake all night, on the branch above, writing down everything Pokey did. She was told to stop him. She does it very softly.</p>
 <p>With his eyes open he can walk, but he can&rsquo;t see her, and she comes. With his eyes shut he sees her, and she stops, and hangs herself up on the nearest branch. She has never touched anybody who was asleep.</p>

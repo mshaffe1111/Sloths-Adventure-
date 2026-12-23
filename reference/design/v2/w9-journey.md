@@ -1,5 +1,19 @@
 # World 9 as one journey (SCOUT-W7, Wed 12-23)
 
+<!-- the last half's spine: the same words on top of all four journeys -->
+> **THE ONE THING THAT MAY NOT BE CUT (ruled by the lead, 12-23).** Four worlds ask four questions: **Who sat there? Who stays awake? Who is it for? Who is counting?** Every answer is one old sloth, the General. **The game never says so aloud.** A level may go, a game may change; whatever carries its world's question stays.
+>
+> **Matt's four favorites, and where they are** (◇ = Matt has not picked yet)
+>
+> | His favorite | In the last half | Already in Worlds 1 to 6 |
+> |---|---|---|
+> | **Frogger** | **7-3** Ten Chairs ◇, whole, inside a carving | World 2's river lanes, from the side |
+> | **Mario Bros.** (the 7800) | **8-8** Night Hunters ◇, whole, one tree, one screen | none found. The loud log planned for World 3 is not in the code (SCOUT-W6) |
+> | **Tower Toppler** | **7-8** The Upper Temple ◇: he asks a storey to turn | **4-9,** built and live: the eagle's spire |
+> | **Smurf** | **10-1** The Door Made for Him ◇: just walk, and the castle gets bigger | none as a level; World 1's mood |
+>
+> **All four are in. World 9 has none of them.** Second choices for 10-6 and 10-8 on the same two old games are in `w10-two.md`.
+
 **Read, not played. Nothing of it is built.** The designs are SCOUT-W6's: `last-half.md`, `w9-deeper.md`, `last-half-story-check.md`, `last-half-words.md` on t-w6-scout. I have changed none of them. I laid them end to end and held them against the story, the finds, the clues, the goals and the skies in the code on this branch.
 In one place, 9-10, I propose something else, as the lead asked. Lines marked *(draft)* are for the lead. Matt's open picks are marked ◇.
 
@@ -85,7 +99,7 @@ In the two worlds before nobody ever asked aloud. Here he does, and he asks the 
 | | Ends with | Begins with | |
 |---|---|---|---|
 | World 8 to 9-1 | Pell's lantern; "Good luck... Sir." | pepper, a voice the size of a hill | yes, a night later in feeling, not in time |
-| 9-1 to 9-2 | the pot | rings, badly made | yes, with one sentence so that nobody asks what the pot is for. Pokey, at the basin *(draft)*: **"It says for visitors. I'll bring it back."** He does: at 9-10 the Drake knows that pot, and after the end he comes with one full of tea |
+| 9-1 to 9-2 | the pot | rings, badly made | yes, with one sentence so that nobody asks what the pot is for. Pokey, at the basin *(ruled yes by the lead, 12-23)*: **"It says for visitors. I'll bring it back."** He does: at 9-10 the Drake knows that pot, and after the end he comes with one full of tea |
 | 9-2 to 9-3 | one perfect ring over the valley | lava; now the pot | yes |
 | 9-3 to 9-4 | the last step | a wall, and a coal over it | yes |
 | 9-4 to 9-5 | he hits the last one over, softly, and goes | red-hot columns | **the hardest cut in the world:** from the gentlest level to the spike. RULED: he looks back once |
