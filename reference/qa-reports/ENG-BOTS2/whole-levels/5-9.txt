@@ -1,0 +1,59 @@
+5-9 at c8078d32ade24ba1dbcaa2bba9af8634f8f45183, Normal, layout 1. Leaps: hand 1.2 (hand-1.2/), 200/200/300 goes. Butlers: handRoad.ts, a CANDIDATE, 200 goes a hand. Bots: levelcost with 3-watch-once.patch, 12 plays each.
+crossing | misses in 100: sure ordinary child (fell/low, nowhere) | tries
+the opening stairs | 0 (0/0) / 0 (0/0) / 0 (0/0) | 0.00 0.00 0.00 | child at {}
+r2 cakes | 0 (0/0) / 0 (0/0) / 0 (0/0) | 0.00 0.00 0.00 | child at {}
+r3 tune | 0 (1/0) / 0 (1/0) / 4 (11/0) | 0.01 0.01 0.04 | child at {'leap 2': 3, 'leap 3': 8}
+cookies after r3 | 0 (0/0) / 0 (0/0) / 0 (0/0) | 0.00 0.00 0.00 | child at {}
+turn gaps | 0 (0/0) / 0 (0/0) / 0 (0/0) | 0.00 0.00 0.00 | child at {}
+r4 answer | 0 (0/0) / 14 (25/0, nowhere 27) / 17 (50/0, nowhere 3) | 0.00 0.17 0.20 | child at {'leap 2': 53}
+vine gap | 0 (0/0) / 0 (0/0) / 0 (0/0) | 0.00 0.00 0.00 | child at {}
+r7 view1 | 3 (6/0, nowhere 1) / 14 (28/0, nowhere 3) / 46 (137/0, nowhere 2) | 0.03 0.17 0.85 | child at {'leap 2': 137, 'leap 1': 2}
+the taught leap | 0 (0/0) / 0 (0/0) / 44 (0/131) | 0.00 0.00 0.78 | child at {'leap 1': 131}
+r10 round | 0 (0/0) / 3 (6/0) / 25 (74/0) | 0.00 0.03 0.33 | child at {'leap 2': 74}
+r8 view2 | 0 (0/1) / 2 (0/4) / 42 (0/126, nowhere 2) | 0.01 0.02 0.73 | child at {'leap 3': 126, 'leap 2': 2}
+stairs again, up | 0 (0/0) / 0 (0/0) / 0 (0/0) | 0.00 0.00 0.00 | child at {}
+stairs again, down | 0 (0/0) / 0 (0/0) / 0 (0/0) | 0.00 0.00 0.00 | child at {}
+gap by the 2nd climb | 0 (0/0) / 0 (0/0) / 0 (0/0) | 0.00 0.00 0.00 | child at {}
+r12 last | 6 (0/12) / 22 (0/44) / 59 (0/175, nowhere 2) | 0.06 0.28 1.42 | child at {'leap 8': 68, 'leap 7': 56, 'leap 4': 31, 'leap 6': 13, 'leap 5': 7, 'leap 3': 2}
+r13 answered | 12 (0/24) / 15 (1/29, nowhere 1) / 47 (19/117, nowhere 13) | 0.14 0.18 0.90 | child at {'leap 5': 57, 'leap 6': 68, 'leap 2': 13, 'leap 3': 7, 'leap 4': 4}
+gap by the last climb | 0 (0/0) / 0 (0/0) / 0 (0/0) | 0.00 0.00 0.00 | child at {}
+three boughs | 0 (0/0) / 0 (0/0) / 1 (0/2) | 0.00 0.00 0.01 | child at {'leap 3': 1, 'leap 2': 1}
+gap at the top | 0 (0/0) / 0 (0/0) / 0 (0/0) | 0.00 0.00 0.00 | child at {}
+r14 breath | 0 (0/0) / 0 (0/0) / 0 (0/0, nowhere 6) | 0.00 0.00 0.00 | child at {'leap 2': 6}
+r14 breath, back | 7 (12/2) / 14 (14/13) / 60 (54/126) | 0.08 0.16 1.50 | child at {'leap 2': 127, 'leap 1': 53}
+{'sure': {'room': 0.32, 'low': 0, 'fell': 0}, 'ordinary': {'room': 1.01, 'low': 0, 'fell': 0}, 'child': {'room': 5.97, 'low': 0.78, 'fell': 0.0}}
+sure 1870 4480 {'hearts': 0.0, 'sent': 0.43, 'sits': 0.0, 'lost': 0.0, 'fell': 0.0}
+sure 1930 4140 {'hearts': 0.0, 'sent': 0.235, 'sits': 0.0, 'lost': 0.0, 'fell': 0.0}
+sure 3820 3519 {'hearts': 0.0, 'sent': 0.0, 'sits': 0.0, 'lost': 0.0, 'fell': 0.0}
+ordinary 1870 4480 {'hearts': 0.0, 'sent': 0.175, 'sits': 0.0, 'lost': 0.0, 'fell': 0.0}
+ordinary 1930 4140 {'hearts': 0.0, 'sent': 0.925, 'sits': 0.0, 'lost': 0.0, 'fell': 0.0}
+ordinary 3820 3519 {'hearts': 0.0, 'sent': 0.0, 'sits': 0.0, 'lost': 0.0, 'fell': 0.0}
+child 1870 4480 {'hearts': 0.0, 'sent': 0.1, 'sits': 0.0, 'lost': 0.0, 'fell': 0.0}
+child 1930 4140 {'hearts': 0.0, 'sent': 4.28, 'sits': 0.0, 'lost': 0.06, 'fell': 0.0}
+child 3820 3519 {'hearts': 0.0, 'sent': 0.0, 'sits': 0.0, 'lost': 0.0, 'fell': 0.0}
+('cloth', "sent back to the room's door: pour") [0.33, 0.5, 0.67, 0.75]
+('answer', "sent back to the room's door: fall") [0.67, 0.17, 0.5, 0.92]
+('round', "sent back to the room's door: fall") [0.0, 1.0, 1.08, 0.08]
+('answered', "sent back to the room's door: fall") [0.0, 0.0, 1.0, 1.08]
+('view1', "sent back to the room's door: fall") [0.33, 0.0, 0.5, 0.5]
+('same', "sent back to the room's door: fall") [0.17, 0.0, 0.25, 0.42]
+('breath', "sent back to the room's door: fall") [0.17, 0.0, 0.0, 0.58]
+('view2', 'a storey lost, climbed again (jumped)') [0.17, 0.0, 0.25, 0.25]
+('view2', "sent back to the room's door: fall") [0.25, 0.0, 0.0, 0.08]
+('round', "sent back to the room's door: pour") [0.0, 0.0, 0.08, 0.17]
+('same', "sent back to the room's door: sit") [0.08, 0.0, 0.0, 0.08]
+('empty', "sent back to the room's door: sit") [0.17, 0.0, 0.0, 0.0]
+('last', "sent back to the room's door: fall") [0.0, 0.0, 0.0, 0.08]
+('same', 'a storey lost, climbed again (jumped)') [0.0, 0.0, 0.0, 0.08]
+('x 3600,4700', 'a storey lost, climbed again (jumped)') [0.0, 0.08, 0.0, 0.0]
+('last', 'a storey lost, climbed again (jumped)') [0.0, 0.0, 0.0, 0.08]
+('same', "sent back to the room's door: fall, a storey lost, climbed a") [0.0, 0.0, 0.0, 0.08]
+{'expert': 2.33, 'adult': 1.75, 'kid': 4.33, 'child': 5.25}
+
+ROOM 6 (x 1,930), the pot's tip made longer in a scratch copy, 150 goes
+tip 0.6 s:   ordinary  56 in 100 lose a try or do not get over; sent back 0.95 a go, sat down 0.00; 11.8 s; back at the door: 142
+tip 0.6 s:   child     88 in 100 lose a try or do not get over; sent back 4.27 a go, sat down 0.00, 8 got nowhere; 24.6 s; back at the door: 640
+tip 0.8 s:   ordinary  22 in 100 lose a try or do not get over; sent back 0.22 a go, sat down 0.00; 9.1 s; back at the door: 33
+tip 0.8 s:   child     53 in 100 lose a try or do not get over; sent back 0.85 a go, sat down 0.00; 12.1 s; back at the door: 128
+tip 1.0 s:   ordinary  23 in 100 lose a try or do not get over; sent back 0.23 a go, sat down 0.00; 9.7 s; back at the door: 34
+tip 1.0 s:   child     22 in 100 lose a try or do not get over; sent back 0.22 a go, sat down 0.00; 9.8 s; back at the door: 33

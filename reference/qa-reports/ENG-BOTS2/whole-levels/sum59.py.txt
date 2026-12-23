@@ -1,0 +1,30 @@
+import json,collections
+S='/tmp/claude-0/s/827842345022/scratchpad/'
+g=collections.OrderedDict()
+for l in open(S+'rd/wl59.out'):
+  r=json.loads(l); g.setdefault((r['k'],r['way']),{})[r['who']]=r
+R=[json.loads(l) for l in open(S+'lc/59-wl.json') if l.strip()]
+H=('sure','ordinary','child'); tot={h:{'room':0,'low':0,'fell':0} for h in H}
+print('crossing | misses in 100: sure ordinary child (fell/low, nowhere) | tries')
+for k in sorted(g):
+  o=[];e=[]
+  for h in H:
+    q=g[k][h]['r']; n=g[k][h]['n']
+    if 'err' in q: o.append(q['err']); continue
+    m=n-q['lost']; t=(q['fell']+q['low'])/m if m else 0
+    o.append(f"{100*t:.0f} ({q['fell']}/{q['low']}{', nowhere '+str(q['lost']) if q['lost'] else ''})")
+    x=t/(1-t) if t<1 else 99
+    if q['lost']>n/2: e.append('not read'); continue
+    e.append(f'{x:.2f}')
+    if k[1][0]=='r' : tot[h]['room']+=x
+    elif t: tot[h]['fell']+=x*q['fell']/m/t; tot[h]['low']+=x*q['low']/m/t
+  print(k[1],'|',' / '.join(o),'|',' '.join(e),'| child at',g[k]['child']['r'].get('at'))
+print({h:{a:round(b,2) for a,b in tot[h].items()} for h in H})
+for h in H:
+  for r in json.load(open(S+f'rd/road59-{h}.json')): print(h,round(r['x0']),round(r['y']),{k:r[k]/200 for k in ('hearts','sent','sits','lost','fell')})
+bots=('expert','adult','kid','child')
+c=collections.defaultdict(lambda:collections.Counter())
+for p in R:
+  for q in p['lost']: c[(q.get('room') or f"x {round(q['x'],-2)},{round(q['y'],-2)}", q['why'][:60])][p['bot']]+=1
+for k,v in sorted(c.items(),key=lambda t:-sum(t[1].values())): print(k,[round(v[b]/12,2) for b in bots])
+print({b:round(sum(len(p['lost']) for p in R if p['bot']==b)/12,2) for b in bots})
