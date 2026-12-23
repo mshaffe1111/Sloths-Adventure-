@@ -44,19 +44,19 @@ try {
 
 test('the new look says a tip about a new thing even when its move was done earlier in the stage', () => {
   const q = new GuideQueue();
-  const cake = engineGuideLine(W5_TEACH.cake, '5-3', { dot: true })!;
-  assert.equal(cake.thing, true);
-  // (it names the cake and what it does, never the move: the lead's line bar, 2026-10-29)
-  assert.equal(cake.text, 'Cakes make you slow!');
-  assert.equal(cake.move, undefined);
+  const line = engineGuideLine(W5_TEACH.silkline, '5-4', { dot: true })!;
+  assert.equal(line.thing, true);
+  // (it names the thing and what it does, never the move: the lead's line bar, 2026-10-29)
+  assert.equal(line.text, 'Shiny ones let go! Green ones hold.');
+  assert.equal(line.move, undefined);
   let jumps = 40;
   const env = { danger: false, moveCount: (m: MoveId) => (m === 'jump' ? jumps : 0) };
-  q.push(cake, 0);
+  q.push(line, 0);
   q.tick(1000, env);
-  assert.equal(q.cur?.line.key, cake.key, 'up, though he has jumped forty times');
+  assert.equal(q.cur?.line.key, line.key, 'up, though he has jumped forty times');
   jumps++;
   q.tick(1400, env);
-  assert.equal(q.cur?.line.key, cake.key, 'up for its minimum time');
+  assert.equal(q.cur?.line.key, line.key, 'up for its minimum time');
   q.tick(30000, env);
   assert.equal(q.cur, null, 'read, then gone');
   // a plain move tip is still dropped when the move was done (QA v189)
@@ -66,23 +66,18 @@ test('the new look says a tip about a new thing even when its move was done earl
   q2.push(plain, 0);
   q2.tick(1000, { danger: false, moveCount: () => 3 });
   assert.equal(q2.cur, null);
-  // the Butler: said whatever moves he knows
-  const butler = engineGuideLine(W5_TEACH.butler, '5-3', { dot: true })!;
-  assert.ok(butler.thing && /butler/i.test(butler.text) && !/tap|punch/i.test(butler.text), butler.text);
+  // the chair that follows: said whatever moves he knows, and never how to beat it with a punch
+  const chair = engineGuideLine(W5_TEACH.follow, '5-2', { dot: true })!;
+  assert.ok(chair.thing && !/tap|punch/i.test(chair.text), chair.text);
 });
 
-test("Matt's line rules: World 5's new tips are 8 words or fewer, and the cake and the Butler say what they do", () => {
+test("Matt's line rules: World 5's tips about its things are 8 words or fewer in the new look", () => {
   const words = (s: string) => s.trim().split(/\s+/).length;
-  for (const text of [W5_TEACH.cake, W5_TEACH.ate, W5_TEACH.butler, W5_STEP_HELP]) {
+  // (the soft rule's and the rail's are the lead's own words, held verbatim by w5Soft.test.ts and trolleyRail.test.ts)
+  for (const text of [W5_TEACH.trolley, W5_TEACH.follow, W5_TEACH.back, W5_TEACH.pads, W5_TEACH.silkline, W5_TEACH.moon, W5_TEACH.room, W5_STEP_HELP]) {
     const l = engineGuideLine(text, '5-3', { dot: true })!;
     assert.ok(words(l.text) <= 8, `"${l.text}" is ${words(l.text)} words`);
   }
-  assert.match(engineGuideLine(W5_TEACH.cake, '5-3')!.text, /slow/i);
-  assert.match(engineGuideLine(W5_TEACH.ate, '5-3')!.text, /slow/i);
-  assert.match(W5_TEACH.cake, /slow/);
-  // (the Butler named, never how to beat him: the lead's line bar)
-  assert.match(engineGuideLine(W5_TEACH.butler, '5-3')!.text, /butler/i);
-  assert.doesNotMatch(engineGuideLine(W5_TEACH.butler, '5-3')!.text, /tap|punch/i);
 });
 
 test('World 5: jumping again and again at a step, the stuck-helper speaks, and standing on bark to read it costs nothing', () => {
@@ -172,5 +167,5 @@ test("the goal's \"Still {n}\" line says the count as it is when it is read, not
   }
   assert.ok(seen.size >= 3);
   // and a "Still {n}" line is the only one counted
-  assert.ok(!engineGuideLine(W5_TEACH.cocoon, '5-5', { dot: true })!.counted);
+  assert.ok(!engineGuideLine(W5_TEACH.silkline, '5-4', { dot: true })!.counted);
 });

@@ -909,17 +909,4 @@ export const W5_TEACH = {
   moon: 'The flower\'s breathing. Walk with it.',
   room: 'Miss one and it\'s back to its door.',
   // ── /ENG-W5H ──
-  chair: 'Soft chairs. They pull you in as you pass. Slide right on by, and never sit down',
-  cake: 'Tiny cakes! They look like treats, but they make you sleepy and slow. Flick up and jump over them',
-  ate: 'You ate the cake! Now you\'re sleepy and slow. Keep going, it wears off',
-  butler: 'A butler, offering cake. Tap to punch the tray away, or jump right over him',
-  pot: 'That teapot puffs sleepy steam. When the lid rattles, wait, then slide past between puffs',
-  steam: 'You breathed the steam! Sleepy for a bit. Go between puffs',
-  thread: 'Those threads hum if you touch them, and the spiders wake and come. Flick up and jump over them',
-  hummed: 'It hummed! Here come the spiders',
-  orchid: 'The big orchids close on a beat. When one shivers, it\'s about to shut. Flick up onto it while it\'s open',
-  sway: 'This orchid sways. Jump when it swings close.',
-  cocoon: 'Somebody\'s wrapped up in that cocoon! Tap to punch it open and set them free',
-  silk: 'A silk line, like a vine. Flick up into it to swing',
-  spider: 'A jumping spider! It crouches before it rushes. Tap to punch it, or jump on it',
 } as const;

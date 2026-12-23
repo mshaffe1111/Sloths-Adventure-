@@ -102,7 +102,7 @@ type check, with every import of what went. The Queen's own spiders and chairs (
 **Tests kept by moving them** onto what is alive: hurtFloor's 17 cases (7-9's kit), doubleTaught (World 6's kits), w5Lips (5-2's lips and 7-1's soft pits).
 **Kept:** every picture. Eleven are marked "not used" in the art catalog: armchairLilac2, cakeTier, cocoonHanging, cocoonHangingTorn, orchidHalf, orchidHalf2, orchidSprout, wrappedArmchair2, wrappedChair,
 wrappedChair2 and the w5-sway sheet. The cake record in the save, the badge ids and the counts behind them.
-**Words nothing says any more** (W5_TEACH and their lines): chair, cake, ate, butler, pot, steam, thread, hummed, orchid, sway, cocoon, silk, spider. The lead: out, in a commit of its own. (My first list said fourteen; `silkline` was wrong on it: 5-4 says it, "Shiny ones let go!".)
+**Words nothing says any more** (W5_TEACH and their lines): chair, cake, ate, butler, pot, steam, thread, hummed, orchid, sway, cocoon, silk, spider. The lead: out, in a commit of its own, DONE 12-23. Asked first: no level, card or listed line says one, on any of the 102 stages. (My first list said fourteen; `silkline` was wrong on it: 5-4 says it, "Shiny ones let go!".)
 **Found on the way, no fault of the cut:** 5-2, the settee at x 8,650: sat against its far arm (x 8,808), one straight flick up, right against the arm, carries him over it into the gap: a heart on Normal, none on Easy (20 px off the arm he lands back on the seat).
 
 **Do the moved tests still bite?** (the lead asked; planted in the engine, 12-23, then taken out)
