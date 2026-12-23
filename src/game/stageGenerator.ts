@@ -165,8 +165,10 @@ export interface GeneratedStage {
   cascades?: import('./pieces/fallsPiece.ts').FallsBox[];
   /** THE MOSS SLIDE's runs (mossSlide.ts; pieces/mossPiece.ts draws them; direct/lay.ts Beat.moss): wet moss he slides down */
   moss?: import('./mossSlide.ts').MossRun[];
-  /** OPEN WATER (openWater.ts; pieces/openWaterPiece.ts runs and draws it; direct/lay.ts Beat.water): clear, to swim in, and gray, a life */
+  /** OPEN WATER (openWater.ts; pieces/openWaterPiece.ts runs and draws it; direct/lay.ts Beat.water): clear, to swim in, and gray, a heart and the way back */
   openWater?: import('./openWater.ts').OpenWaterRow[];
+  /** RINGS, THEN UP (ringsUp.ts; pieces/ringsPiece.ts runs and draws it; direct/lay.ts Beat.rings): what comes up out of its gray water, where and when */
+  ringsUp?: import('./ringsUp.ts').RingsRow[];
   /** ROCKS ACROSS A SLOPE (slideRocks.ts; the moss piece runs them; direct/lay.ts Beat.slideRocks): set off by him, over a moss run */
   slideRocks?: import('./slideRocks.ts').SlideRock[];
   /** THE LAST LIP (pieces/edgeExitPiece.ts; direct/lay.ts Beat.edgeExit): the shrine at a sheer edge, and the played ending off it */

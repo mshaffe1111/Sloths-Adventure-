@@ -1,0 +1,115 @@
+/**
+ * pieces/ringsPiece — RINGS, THEN UP running on a stage (ringsUp.ts, ENG-W6A; direct/lay.ts Beat.rings): each row's clock starts as he comes near
+ * enough to see it, goes round while he is there, and waits again when he has gone; one that follows him rings where he stands. It asks the engine
+ * for a hurt and nothing else. All of it from the stage's rows; no stage id, world number or x of its own.
+ */
+import type { PieceHost, PieceHurt, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
+import { sound } from '../audio.ts';
+import type { GeneratedStage } from '../stageGenerator.ts';
+import type { OpenWaterRow } from '../openWater.ts';
+import { drawAfter, drawRiser, drawWarning, warmRings } from '../ringsArt.ts';
+import { GONE, grayAt, highOf, HIM, placesOf, RINGS, RINGS_SEEN, RISERS, ringsAt, ringsHit, ringsTimes, rootOf, SEE, type RingsPhase, type RingsRow, type RingsTimes } from '../ringsUp.ts';
+
+/** one place now: where, the water's top there, how long since its rings began (s; under 0: it has not), what it does */
+export interface RingsNow { row: RingsRow; x: number; y: number; since: number; phase: RingsPhase; u: number; top: number; /** its rings' room, a side (px) */ room: number; /** the rings before these (s ago), for the last ring after it */ t: RingsTimes }
+
+export class RingsPiece implements StagePiece {
+  readonly kind = 'rings';
+  readonly layers: readonly PieceLayer[] = ['front'];
+  readonly rows: readonly RingsRow[];
+  /** every place of every row, in order; a row that follows him has one */
+  readonly now: RingsNow[] = [];
+  /** each row's clock (s since its first rings began), NaN: it waits for him */
+  readonly clock: number[];
+  private readonly mine: RingsNow[][];
+  private readonly water: readonly OpenWaterRow[];
+  private seen = false;
+
+  constructor(stage: GeneratedStage, easy: boolean) {
+    this.rows = stage.ringsUp!;
+    this.water = stage.openWater ?? [];
+    this.clock = this.rows.map(() => NaN);
+    this.mine = this.rows.map((row) => {
+      const t = ringsTimes(row, easy), half = RISERS[row.up].half;
+      const at = (x: number): RingsNow => { const w = grayAt(this.water, x, half); return { row, x, y: w?.y ?? 0, since: -1, phase: 'quiet', u: 0, top: 0, room: w ? Math.max(26, Math.min(x - w.x0, w.x1 - x) - 2) : 60, t }; };
+      const all = row.at === 'him' ? [{ ...at(row.x0!), x: NaN }] : placesOf(row).map(at);
+      this.now.push(...all);
+      return all;
+    });
+    warmRings(this.rows.map((r) => r.up));
+  }
+
+  step(dt: number, host: PieceHost) {
+    const p = host.player;
+    this.rows.forEach((row, i) => {
+      const all = this.mine[i];
+      if (row.at === 'him') { this.follow(row, i, all[0], dt, host); return; }
+      let near = Infinity;
+      for (const q of all) near = Math.min(near, Math.abs(q.x - p.x));
+      if (Number.isNaN(this.clock[i])) { if (near < SEE) this.clock[i] = -RINGS.first; else return; }
+      else if (near > GONE) { this.clock[i] = NaN; for (const q of all) this.set(q, -1, host); return; }
+      const c = (this.clock[i] += dt);
+      all.forEach((q, k) => { const s = c - k * q.t.turn; this.set(q, s < 0 ? -1 : s % q.t.every, host); });
+    });
+    if (!this.seen) for (const q of this.now) if (q.since > q.t.rings + q.t.up && Math.abs(q.x - p.x) < SEE + 60) { this.seen = true; host.moment?.(RINGS_SEEN); break; }
+  }
+  /** the one that follows him: rings where he stands, on a root in the gray; it stays there till it has been; then where he stands next */
+  private follow(row: RingsRow, i: number, q: RingsNow, dt: number, host: PieceHost) {
+    const p = host.player;
+    if (!Number.isNaN(this.clock[i])) {
+      this.clock[i] += dt;
+      if (this.clock[i] < q.t.every) { this.set(q, this.clock[i], host); return; }
+      this.clock[i] = NaN;
+      this.set(q, -1, host);
+    }
+    if (!p.grounded || p.x < row.x0! || p.x > row.x1! || p.invincibleTimer > 0) return;
+    const w = grayAt(this.water, p.x, 0);
+    if (!w || !rootOf(w, p.x) || Math.abs(p.y - (w.y - rootOf(w, p.x)!.up)) > 6) return;
+    q.x = Math.max(w.x0 + RISERS[row.up].half, Math.min(w.x1 - RISERS[row.up].half, p.x));
+    q.y = w.y;
+    q.room = 60;
+    this.clock[i] = 0;
+    this.set(q, 0, host);
+  }
+  private set(q: RingsNow, since: number, host: PieceHost) {
+    const was = q.phase, s = ringsAt(since, q.t, highOf(q.row));
+    q.since = since; q.phase = s.phase; q.u = s.u; q.top = s.top;
+    if (was === s.phase || Math.abs(q.x - host.player.x) > 420) return;
+    if (s.phase === 'rings') sound.playSplash(2);
+    else if (s.phase === 'rise') { sound.playSplash(0); host.shake(0.08); }
+    else if (was === 'drop') sound.playSplash(1);
+  }
+
+  hurts(host: PieceHost): PieceHurt | null {
+    const p = host.player;
+    if (p.invincibleTimer > 0) return null;
+    for (const q of this.now) {
+      if (q.top <= 0 || !ringsHit(q.row.up, q.x, q.y, q.top, p.x, p.y)) continue;
+      // (in the air it would be the hit and then the water: it is the water's price, once; on his feet he stays where he stands)
+      return p.grounded ? { amount: 1, fromX: q.x, hold: true } : { amount: 1, fromX: q.x, toRoot: true };
+    }
+    return null;
+  }
+  /** put back or at his flag: every clock waits for him */
+  respawn() {
+    this.clock.fill(NaN);
+    for (const q of this.now) { q.since = -1; q.phase = 'quiet'; q.u = 0; q.top = 0; }
+  }
+  /** Dot's card keeps off the rings and where it will come up */
+  guideWants(out: Array<{ x0: number; y0: number; x1: number; y1: number }>) {
+    for (const q of this.now) if (q.since >= 0 && q.phase !== 'quiet') out.push({ x0: q.x - Math.max(HIM.half, q.room), y0: q.y - highOf(q.row), x1: q.x + Math.max(HIM.half, q.room), y1: q.y + 20 });
+  }
+
+  draw(ctx: CanvasRenderingContext2D, _layer: PieceLayer, host: PieceHost) {
+    const v = host.view, x0 = v.x - 80, x1 = v.x + v.w / v.zoom + 80, y0 = v.y - 40, y1 = v.y + v.h / v.zoom + 260;
+    for (const q of this.now) {
+      if (q.since < 0 || !(q.x > x0 && q.x < x1) || q.y < y0 || q.y > y1) continue;
+      if (q.phase === 'rings') drawWarning(ctx, q.x, q.y, q.u, q.since, q.room);
+      else if (q.phase !== 'quiet') drawRiser(ctx, q.row.up, q.x, q.y, q.top, q.phase, q.u);
+      const after = (q.since - q.t.rings - q.t.up) / 0.7;
+      if (after >= 0 && after < 1) drawAfter(ctx, q.x, q.y, after, q.room);
+    }
+  }
+}
+
+export const RINGS_PIECE: PieceKind = { id: 'rings', start: (stage, host) => (stage.ringsUp?.length ? new RingsPiece(stage, host.easy) : null) };

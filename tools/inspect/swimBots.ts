@@ -2,7 +2,8 @@
  * THE BOTS IN OPEN WATER (ENG-SWIM: 6-60 the gift, 6-61 two waters, 6-62 mud; direct/swimHarness.ts): castBots' tier bots and first-timers
  * on the real engine, both settings, each toy found by id while the run lasts. A run PASSES when it reaches the shrine with no rescue; CLEAN
  * when it passes with no life or heart lost and was never put back (gray water puts him back on his root: a drop's price, not a life). One JSON line a run, a summary a bot and setting, the counts.
- *   npx tsx tools/inspect/swimBots.ts [--seeds 1-12] [--toy 6-60] [--bots kid,adult,child,middle,expert] [--input fake|touch|pad] [--quiet]
+ * `--norings`: the control, the skill for what comes up out of the gray turned off (ringsSkill.ts).
+ *   npx tsx tools/inspect/swimBots.ts [--norings] [--seeds 1-12] [--toy 6-60] [--bots kid,adult,child,middle,expert] [--input fake|touch|pad] [--quiet]
  */
 import '../../src/game/headlessDom.ts';
 import { castRun, CAST_BOTS, type CastInput } from './castBots.ts';
@@ -10,14 +11,17 @@ import { withFixtureConfig } from '../../src/game/realPlay.ts';
 import { DIRECT_LEVELS } from '../../src/game/direct/registry.ts';
 import { threadFixtureLevel } from '../../src/game/threadFixtureStage.ts';
 import { SWIM_TOYS } from '../../src/game/direct/swimHarness.ts';
+import { RINGS_SKILL } from './ringsSkill.ts';
+import { RINGS_TOYS } from '../../src/game/direct/ringsHarness.ts'; // (ENG-W6A)
 
 const arg = (k: string) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : undefined; };
 const [a, b] = (arg('--seeds') ?? '1-12').split('-').map(Number);
 const seeds = Array.from({ length: (b ?? a) - a + 1 }, (_, i) => a + i);
 const only = arg('--toy')?.split(','), bots = (arg('--bots') ?? Object.keys(CAST_BOTS).join(',')).split(',');
 const input = (arg('--input') ?? 'fake') as CastInput, quiet = process.argv.includes('--quiet');
+if (process.argv.includes('--norings')) RINGS_SKILL.on = false;
 let lines = 0, passes = 0, clean = 0, backs = 0;
-for (const [id, lay] of SWIM_TOYS) {
+for (const [id, lay] of [...SWIM_TOYS, ...RINGS_TOYS]) {
   if (only && !only.includes(id)) continue;
   DIRECT_LEVELS[id] = { id, layouts: [{ normal: lay('normal'), easy: lay('easy') }] };
   const sum: Record<string, { runs: number; pass: number; clean: number; times: number[] }> = {};

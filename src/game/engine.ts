@@ -3847,7 +3847,9 @@ export class GameEngine {
     if (this.pieces.length) {
       const hurt = piecesHurt(this.pieces, this.pieceHost);
       // (`toFlag`: a heart and back to the flag, heartToFlag)
-      if (hurt) hurt.toFlag ? this.heartToFlag() : this.damagePlayer(hurt.amount, hurt.fromX, hurt.hold);
+      // (`toRoot`: what the gray water at that x costs, ENG-W6A)
+      if (hurt?.toRoot) { if (!this.isGameOver && !this.pricedFall('water', hurt.fromX)) this.loseLife('water'); }
+      else if (hurt) hurt.toFlag ? this.heartToFlag() : this.damagePlayer(hurt.amount, hurt.fromX, hurt.hold);
     }
     for (const e of this.enemies) {
       if (e.defeated) {
@@ -11316,9 +11318,9 @@ export class GameEngine {
    * deadly water. 'heart': Normal one heart, back on the ledge he left; 'rest': the same, back at his last rest; his last heart is a life lost
    * as any fall; Easy the same set-back, nothing lost. False: this drop has no price of its own ('life'): the stage's old rule
    */
-  private pricedFall(reason: 'water' | 'pit'): boolean {
+  private pricedFall(reason: 'water' | 'pit', x = this.player.x): boolean {
     const p = this.player;
-    const price = this.currentStage.fallPrice ? fallPriceAt(this.currentStage.fallPrice, p.x) : 'life';
+    const price = this.currentStage.fallPrice ? fallPriceAt(this.currentStage.fallPrice, x) : 'life';
     if (price === 'life') return false;
     if (this.down || this.isGameOver || this.heroCarried) return true;
     let hp = p.hp;

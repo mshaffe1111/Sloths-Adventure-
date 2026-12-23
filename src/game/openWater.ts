@@ -112,6 +112,12 @@ export function waterFaults(rows: readonly OpenWaterRow[], platforms: readonly P
       if (r.mud) bad.push(`${name}: mud is a clear water's`);
       if (r.petals?.some(([, y]) => y > r.y)) bad.push(`${name}: a petal under gray water, where nothing can be fetched`);
       // (gray meeting clear with nothing between is refused: a thumb held right would swim from a gift into a lost life)
+      // (ENG-W6A: low roots standing in it, to hop along)
+      for (const q of r.roots ?? []) {
+        if (q.x0 < r.x0 + 40 || q.x1 > r.x1 - 40) bad.push(`${name}: its root at x ${q.x0} is not in it, 40 px or more from its ends`);
+        if (!(q.up >= GRAY_LOW && q.up <= SWIM.climbOut)) bad.push(`${name}: its root at x ${q.x0} is ${q.up} px over the water: ${GRAY_LOW} to ${SWIM.climbOut}`);
+        if (q.x1 - q.x0 < 90) bad.push(`${name}: its root at x ${q.x0} is under 90 px wide`);
+      }
       for (const q of rows) if (q.kind === 'clear' && (Math.abs(q.x1 - r.x0) < 1 || Math.abs(q.x0 - r.x1) < 1)) bad.push(`${name} meets clear water with no root between them`);
       return;
     }

@@ -100,6 +100,7 @@ import { FROND_TOY, frondToyLayout, frondToyPatience } from './direct/frondHarne
 import type { RoomSpec } from './puzzleKit.ts';
 import { SHAFT_TOY, shaftToyLayout } from './direct/shaftHarness.ts';
 import { MUD_TOY, mudToyLayout, SWIM_TOY, SWIM_WORDS, swimToyLayout, TWO_WATERS_TOY, twoWatersToyLayout } from './direct/swimHarness.ts'; // (ENG-SWIM)
+import { RINGS_TOY, ringsToyLayout, RINGS_WORDS } from './direct/ringsHarness.ts'; // (ENG-W6A)
 import { qaBuild } from './playRecorder.ts'; // (ENG-SWIM)
 
 export const THREAD_FIXTURE_ID = '3-96';
@@ -402,6 +403,7 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   // (ENG-SWIM: World 6's open water, on 6-1's config, where 6-1 stands, so Dot is still with him; `qa`: Matt's test-link build opens them too)
   swim: { id: SWIM_TOY, layout: swimToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...SWIM_WORDS.gift }, qa: true },
   'clear-gray': { id: TWO_WATERS_TOY, layout: twoWatersToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...SWIM_WORDS.two }, qa: true },
+  rings: { id: RINGS_TOY, layout: ringsToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...RINGS_WORDS.rings }, qa: true }, // (ENG-W6A)
   mud: { id: MUD_TOY, layout: mudToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...SWIM_WORDS.mud }, qa: true },
   // (World 5's soft ground, ENG-W5A: on 5-1's config, its world's look)
   soft: { id: SOFT_TOY, layout: softToyLayout, from: '5-1', cfg: { asides: false } },
