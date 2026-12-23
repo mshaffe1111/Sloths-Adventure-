@@ -1,0 +1,15 @@
+draw check: 6-2 at q0, upright and sideways, 4 spots each
+[port 17:16:15] 6-2 port 94s 4 spots, 34 counted frames, 120 sites 
+[land 17:16:17] 6-2 land 96s 4 spots, 32 counted frames, 102 sites 
+
+✓ 6-2 port
+  note shrunkOver2_5x 1.00 at spot 2 (x 12908) (reported; fails over 32)
+      src/game/w6StiltArt.ts:219 (blit) 0.26/frame  | ctx.drawImage(own ?? img, f.x - ox, f.y - oy, f.w * cut, f.h, -w / 2, 0, w, h);
+✓ 6-2 land
+  note shrunkOver2_5x 3.00 at spot 2 (x 12908) (reported; fails over 32)
+      src/game/w6StiltArt.ts:219 (blit) 0.50/frame  | ctx.drawImage(own ?? img, f.x - ox, f.y - oy, f.w * cut, f.h, -w / 2, 0, w, h);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.50/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+
+played 2 of 2 asked (scenario x orientation)
+
+PASS (135 s; raw results in /tmp/drawcheck-WysoHR)

@@ -1,7 +1,7 @@
 /**
  * Stills of 6-2 (DIRECT-62) on the real page at phone size, 2x:
  *   node tools/engine/d62shoot.mjs <out dir> <upright|sideways|both> <scenes.json> [port] [easy]
- * A scene: { name, beat, x, up, hang?, until?, wait?, keys?, ms? }: in the whole level, him stood at `x` px past the start of beat `beat` (level62.ts MARKS_62), `up` px over the
+ * A scene: { name, beat, x, up, hang?, until?, wait?, keys?, ms?, walk? }: in the whole level, him stood at `x` px past the start of beat `beat` (level62.ts MARKS_62), `up` px over the
  * water (`hang`: rolled under the claw's root there), then `keys` held `ms`; the still is taken when the V is as `until` says ('rings', 'hang', 'eat', 'burp',
  * 'near'), at most 12 s on, or after `wait` ms. (d59shoot.mjs's harness; the clock is held, so a still is of that moment.)
  */
@@ -54,6 +54,8 @@ async function shoot(shape) {
     for (const k of q.keys ?? []) await page.keyboard.down(k);
     if (q.keys) await step(q.ms ?? 500);
     for (const k of q.keys ?? []) await page.keyboard.up(k);
+    // (`walk`: [keys, ms] one after another, as a thumb would: what a card does while he really moves)
+    for (const [ks, ms] of q.walk ?? []) { for (const k of ks) await page.keyboard.down(k); await step(ms); for (const k of ks) await page.keyboard.up(k); }
     let at = 'wait';
     if (q.until) {
       at = 'never';
