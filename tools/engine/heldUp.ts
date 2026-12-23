@@ -59,10 +59,13 @@ export function climbHolder(v: Vine, all: readonly Platform[]): string | null {
   return top ? `the ledge at its top (y ${Math.round(top.y)})` : low ? `the floor at its foot (y ${Math.round(low.y)})` : null;
 }
 
+/** drawn as a bough: the data's word 'branch', but not in World 5, whose kit draws every thin floor as one thick mossy log (5-3's nine, looked at 12-23; the lead) */
+const bough = (p: Platform, world?: number): boolean => p.style === 'branch' && !p.art && world !== 5;
+
 /** everything the stage holds, each with what holds it; and the rows this check has never heard of */
 export function heldUp(st: HeldStage): { all: Held[]; unknown: string[] } {
   const all: Held[] = [], unknown: string[] = [], P = st.platforms, V = st.vines ?? [], foot = st.config.levelHeight;
-  for (const p of P) all.push({ kind: p.style === 'branch' && !p.art ? 'skinny' : 'platform', what: p.style === 'branch' ? 'a bough' : p.height >= 90 ? 'an island of earth' : 'a log or ledge', x: Math.round(p.x), y: Math.round(p.y), by: holderOf(p, P, V, foot, undefined, st.limbs) });
+  for (const p of P) all.push({ kind: bough(p, st.config.worldIndex) ? 'skinny' : 'platform', what: bough(p, st.config.worldIndex) ? 'a bough' : p.height >= 90 ? 'an island of earth' : 'a log or ledge', x: Math.round(p.x), y: Math.round(p.y), by: holderOf(p, P, V, foot, undefined, st.limbs) });
   for (const v of V) if (v.vineType !== 'swing_liana') all.push({ kind: 'skinny', what: 'a climb', x: Math.round(v.x), y: Math.round(v.topY), by: climbHolder(v, P) });
   for (const r of st.clawRoots ?? []) {
     const down = r.feet?.find((f) => f.wet || P.some((p) => f.x >= p.x - TOUCH && f.x <= p.x + p.width + TOUCH && f.y >= p.y - TOUCH && f.y <= p.y + p.height));
