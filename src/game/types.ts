@@ -162,6 +162,8 @@ export interface PlayerState {
   swim?: { surfaceY: number; under: number; first?: number; open?: { stroke?: number; back: number; kick: boolean } };
   /** leapt out of open water: seconds since, until he is down, holds on, jumps again or is back in it (openWaterPiece.ts draws him over it) */
   leapt?: number;
+  /** he holds a side of the hall he dug (dugHall.ts, ENG-W6LIGHTS): how */
+  dugHold?: import('./dugHall.ts').DugHold;
   /** going round a marked root (clawRoot.ts): how far through that turn he is, 0..1 (for the drawing only: pieces/clawRootPiece.ts); unset: he is not */
   clawTurn?: number;
   /** hanging under a marked root (clawRoot.ts): how long he has hung STILL (s), 0 while he creeps; unset: he hangs under none, or is still going round it */
@@ -359,6 +361,8 @@ export interface Platform {
    *  (LET IT BREAK's big jelly, w5Feast.ts dropFaults: the level check climbs by it); `swellV` one only a well-timed hop gets (a jelly's
    *  swell: it may take a pickup, never the way on) */
   throwV?: number;
+  /** (ENG-W6LEAF) the level check's alone (climbView.ts): it throws him this far up (px), with no second jump on the way */
+  throwUp?: number;
   swellV?: number;
   /** World 7 ruin tiles: seconds the tile holds once stepped on (instead of the usual 1.1) */
   crumbleAfter?: number;
@@ -476,6 +480,11 @@ export interface Platform {
   hull?: true;
   /** planks, or a hung board, that hang on OLD BROWN ROPE, never on lianas (a leaf means: climb this). A number: tied there (y), to something painted that he can see */
   ropes?: true | number;
+  /** A ROOF (roofHold.ts, World 7): stone from below too. Every other block lets him rise up through its underside; this one stops his drawn
+   *  head there, and its end stops him in the air */
+  roof?: true;
+  /** a cracked tile where it fell (crackTile.ts): the stone with a face it lies on, by its platform's id: a foot that never leaves it */
+  weighs?: number;
   /** the art director's cut World 1 piece it is drawn as (w1CutArt.ts W1_CUT; gen2 World 1's w1Finish picks it) */
   cut?: string;
 }
