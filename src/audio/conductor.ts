@@ -13,7 +13,6 @@
 import { QuietBus } from './quietBus.ts';
 import { PHRASE_VOICE, type PhraseName } from './phrases.ts';
 import { Ambience, type AmbientType } from './ambience.ts';
-import { FarBell } from './farBell.ts'; // (ENG-W6MUD)
 import { COMBO_WINDOW, nextVariant } from './combat.ts';
 import { AudioCore, SFX_BUS } from './core.ts';
 import type { KeyInfo } from './music.ts';
@@ -100,7 +99,6 @@ export class Conductor {
   private ctx: AudioContext | null = null;
   private core: AudioCore | null = null;
   private amb: Ambience | null = null;
-  private bell: FarBell | null = null; // (ENG-W6MUD)
   private loops: LoopPlayer | null = null;
   private timer: ReturnType<typeof setInterval> | null = null;
 
@@ -408,19 +406,6 @@ export class Conductor {
 
   // ------------------------------------------------------------------------------------------- ambience
 
-  /** [ENG-W6MUD] the lunch bell, far off (farBell.ts), and the birds go quiet with it (ambience.ts hush). No sound (muted, not started): nothing. */
-  farBell(side: -1 | 0 | 1, birds: boolean) {
-    const core = this.core;
-    if (!core || this.muted || core.ctx.state !== 'running') return;
-    (this.bell ??= new FarBell(core)).ring(side);
-    if (birds) this.amb?.hush();
-  }
-  /** both cut now: a pause, a put-back, another level [/ENG-W6MUD] */
-  cutFarBell() {
-    this.bell?.stop();
-    this.amb?.wake();
-  }
-
   setAmbient(type: AmbientType | null) {
     this.wantAmbient = type;
     if (!this.amb) return;
@@ -566,7 +551,6 @@ export class Conductor {
     core.amb.gain.cancelScheduledValues(t);
     const amb = busLevels(this.musicVol, this.sfxVol).sfx;
     core.amb.gain.setTargetAtTime(p ? 0.18 * amb : 0.6 * amb, t, 0.1);
-    if (p) this.cutFarBell(); // (ENG-W6MUD)
   }
 
   setLowHealth(on: boolean) {

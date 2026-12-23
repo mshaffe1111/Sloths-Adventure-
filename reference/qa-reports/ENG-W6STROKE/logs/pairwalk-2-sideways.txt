@@ -1,8 +1,0 @@
-none 6-83 sideways {"frames":2090,"W":2300,"H":4240,"tall":true,"canvas":[1688,780]}
-plain 6-83 sideways {"frames":2090,"W":2300,"H":4240,"tall":true,"canvas":[1688,780]}
-patch 6-83 sideways {"frames":2090,"W":2300,"H":4240,"tall":true,"canvas":[1688,780]}
-storey 6-83 sideways {"frames":2090,"W":2300,"H":4240,"tall":true,"canvas":[1688,780]}
-sideways none 6-83 x1: middle 19.5 p95 35.5 worst 77.9 ms (2100 frames, every one drawn at 1688x780@q0) | over 33.4: 145 | over 50: 14 | over 85: 0 | to none: 1.000x middle, 1.000x p95
-sideways plain 6-83 x1: middle 12.6 p95 24.5 worst 79.1 ms (2100 frames, every one drawn at 1688x780@q0) | over 33.4: 25 | over 50: 4 | over 85: 0 | to none: 0.646x middle, 0.690x p95
-sideways patch 6-83 x1: middle 17.7 p95 31.8 worst 79.3 ms (2100 frames, every one drawn at 1688x780@q0) | over 33.4: 81 | over 50: 6 | over 85: 0 | to none: 0.908x middle, 0.896x p95
-sideways storey 6-83 x1: middle 15.8 p95 30.9 worst 81.7 ms (2100 frames, every one drawn at 1688x780@q0) | over 33.4: 78 | over 50: 6 | over 85: 0 | to none: 0.810x middle, 0.870x p95

@@ -1,9 +1,0 @@
-6-79 adult normal: 12/12 PASS, 12/12 CLEAN, times 38,38,38,38,38,38,38,38,38,38,38,38 s
-6-79 adult easy: 12/12 PASS, 12/12 CLEAN, times 37,37,37,37,37,37,37,37,37,37,37,37 s
-6-79 child normal: 12/12 PASS, 12/12 CLEAN, times 59,64,58,56,54,60,59,61,60,60,60,57 s
-6-79 child easy: 12/12 PASS, 12/12 CLEAN, times 50,60,46,46,44,52,46,46,49,49,46,49 s
-6-79 kid normal: 12/12 PASS, 12/12 CLEAN, times 38,38,38,38,38,38,38,38,38,38,38,38 s
-6-79 kid easy: 12/12 PASS, 12/12 CLEAN, times 37,37,37,37,37,37,37,37,37,38,37,37 s
-6-79 expert normal: 12/12 PASS, 12/12 CLEAN, times 43,38,43,43,41,41,41,39,41,40,41,41 s
-6-79 middle normal: 12/12 PASS, 12/12 CLEAN, times 41,49,43,42,41,45,43,41,42,41,44,42 s
-6-79 middle easy: 12/12 PASS, 12/12 CLEAN, times 42,42,40,45,40,40,41,41,42,39,43,42 s

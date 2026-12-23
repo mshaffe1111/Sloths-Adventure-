@@ -10,7 +10,6 @@
  * The stage lays them (w6Stages.ts) and the engine draws them with the ledges (a ledge painted here is art 'stilt': the engine's own
  * platform look leaves it alone). Nothing is drawn until its sheet has loaded.
  */
-import { layHour, skyHour, skyHourKey } from './skyHours.ts'; // (ENG-W6A)
 import { trackAtlas } from './atlasLoader.ts';
 import { drawRopeAlong } from './ropeArt.ts';
 
@@ -190,33 +189,13 @@ export function stiltArtReady(): boolean {
   return ready.size === Object.keys(SHEETS).length;
 }
 type View = { x0: number; x1: number; y0: number; y1: number };
-/** each piece in the stage's hour (skyHours.ts), its wood gone the hour's way: cut from its sheet once a stage, at its own size. Null: as painted */
-const hours = new Map<string, HTMLCanvasElement>();
-let madeIn = '';
-function inHour(s: Sheet, img: HTMLImageElement, f: Frame): HTMLCanvasElement | null {
-  if (madeIn !== skyHourKey()) { madeIn = skyHourKey(); hours.clear(); faded.clear(); }
-  const hour = skyHour();
-  if (!hour || typeof document === 'undefined') return null;
-  const key = `${s}:${f.x}:${f.y}:${f.w}:${f.h}`, had = hours.get(key);
-  if (had) return had;
-  const c = document.createElement('canvas');
-  c.width = Math.ceil(f.w); c.height = Math.ceil(f.h);
-  const g = c.getContext('2d');
-  if (!g) return null;
-  g.drawImage(img, f.x, f.y, f.w, f.h, 0, 0, f.w, f.h);
-  layHour(g, hour.wood, 0, 0, c.width, c.height);
-  hours.set(key, c);
-  return c;
-}
-function blit(ctx: CanvasRenderingContext2D, s: Sheet, f: Frame, x: number, y: number, w: number, h: number, flip = false, cut = 1, of: Frame = f) {
+function blit(ctx: CanvasRenderingContext2D, s: Sheet, f: Frame, x: number, y: number, w: number, h: number, flip = false, cut = 1) {
   const img = imgs.get(s);
   if (!img || !ready.has(s)) return;
-  // (`of`: the whole piece this is a part of, so a shaft cut to a new length is no new picture)
-  const own = inHour(s, img, of), ox = own ? of.x : 0, oy = own ? of.y : 0;
   ctx.save();
   ctx.translate(x + w / 2, y);
   if (flip) ctx.scale(-1, 1);
-  ctx.drawImage(own ?? img, f.x - ox, f.y - oy, f.w * cut, f.h, -w / 2, 0, w, h);
+  ctx.drawImage(img, f.x, f.y, f.w * cut, f.h, -w / 2, 0, w, h);
   ctx.restore();
 }
 /** a picture drawn with its right `fade` px fading out (the start's bank over its edge piece: no seam), made once per size */
@@ -231,9 +210,7 @@ function drawFaded(ctx: CanvasRenderingContext2D, s: Sheet, f: Frame, x: number,
     c.width = Math.ceil(w);
     c.height = Math.ceil(h);
     const g = c.getContext('2d')!;
-    const own = inHour(s, img, f);
-    if (own) g.drawImage(own, 0, 0, w, h);
-    else g.drawImage(img, f.x, f.y, f.w, f.h, 0, 0, w, h);
+    g.drawImage(img, f.x, f.y, f.w, f.h, 0, 0, w, h);
     g.globalCompositeOperation = 'destination-out';
     const gr = g.createLinearGradient(w - fade, 0, w, 0);
     gr.addColorStop(0, 'rgba(0,0,0,0)');
@@ -256,13 +233,13 @@ function drawLashed(ctx: CanvasRenderingContext2D, x: number, b: number, foot: n
   const L = LASHED[v];
   const k = w / L.shaft.w;
   const lashH = Math.min(L.lash.h * k, foot - b);
-  blit(ctx, 'set', { ...L.lash, h: lashH / k }, x - (L.lash.w * k) / 2, b, L.lash.w * k, lashH, flip, 1, L.lash as Frame);
+  blit(ctx, 'set', { ...L.lash, h: lashH / k }, x - (L.lash.w * k) / 2, b, L.lash.w * k, lashH, flip);
   const step = L.shaft.h * k;
   let y = b + lashH;
   if (view.y0 - 40 > y) y += Math.floor((view.y0 - 40 - y) / step) * step;
   for (; y < Math.min(foot, view.y1 + 40) - 0.5; y += step) {
     const h = Math.min(step, foot - y);
-    blit(ctx, 'set', { ...L.shaft, h: h / k }, x - w / 2, y, w, h, flip, 1, L.shaft as Frame);
+    blit(ctx, 'set', { ...L.shaft, h: h / k }, x - w / 2, y, w, h, flip);
   }
 }
 /** a brace: the post slanting from (x, y) down to (tx, ty), its cap at the top */
@@ -283,7 +260,7 @@ function drawPost(ctx: CanvasRenderingContext2D, x: number, b: number, foot: num
   const k = w / POST.w;
   const left = x - w / 2;
   const capH = Math.min(POST.cap * k, foot - b);
-  blit(ctx, 'balt', { x: POST.x, y: 0, w: POST.w, h: capH / k }, left, b, w, capH, flip, 1, { x: POST.x, y: 0, w: POST.w, h: POST.cap });
+  blit(ctx, 'balt', { x: POST.x, y: 0, w: POST.w, h: capH / k }, left, b, w, capH, flip);
   const [s0, s1] = POST.shaft;
   const step = (s1 - s0) * k;
   // (only the pieces in view: a post down into the water can be thousands of px long)
@@ -291,7 +268,7 @@ function drawPost(ctx: CanvasRenderingContext2D, x: number, b: number, foot: num
   if (view.y0 - 40 > y) y += Math.floor((view.y0 - 40 - y) / step) * step;
   for (; y < Math.min(foot, view.y1 + 40) - 0.5; y += step) {
     const h = Math.min(step, foot - y);
-    blit(ctx, 'balt', { x: POST.x, y: s0, w: POST.w, h: h / k }, left, y, w, h, flip, 1, { x: POST.x, y: s0, w: POST.w, h: s1 - s0 });
+    blit(ctx, 'balt', { x: POST.x, y: s0, w: POST.w, h: h / k }, left, y, w, h, flip);
   }
 }
 
@@ -344,7 +321,7 @@ export function drawStiltLedges(ctx: CanvasRenderingContext2D, ledges: readonly 
     if (l.set) {
       const f = SET_FRAMES[l.set];
       const pl = setPlace(l.set, l.x, l.y, l.w, l.over ?? 1, l.flip, l.cut);
-      if (seen(pl.left, pl.left + pl.width, pl.top, pl.foot, view)) blit(ctx, 'set', { ...f, h: pl.depth }, pl.left, pl.top, pl.width, pl.depth * pl.k, l.flip, 1, f);
+      if (seen(pl.left, pl.left + pl.width, pl.top, pl.foot, view)) blit(ctx, 'set', { ...f, h: pl.depth }, pl.left, pl.top, pl.width, pl.depth * pl.k, l.flip);
       continue;
     }
     const L = LEDGE_LOOKS[l.look as LedgeLook];
