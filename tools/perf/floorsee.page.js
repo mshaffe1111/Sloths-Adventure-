@@ -157,7 +157,11 @@
       return out;
     };
     for (const k of ['drawImage', 'fill', 'stroke', 'fillRect']) P[k] = wrap(k);
-    try { g.render(); } finally { for (const k of ['drawImage', 'fill', 'stroke', 'fillRect']) P[k] = orig[k]; rec = null; }
+    // (a great tree and its limbs come as squares of one picture, stillTiles.ts, REL-51: whose is what is asked of the very drawing the squares are made by, or a
+    //  limb before its trunk is one drawing with it, and 5-7's plain floors were RED, 12-23)
+    const T = window.__StillTiles?.prototype, stamp = T?.draw;
+    if (T) T.draw = function (c, v) { this.src.paint(c, v); };
+    try { g.render(); } finally { if (T) T.draw = stamp; for (const k of ['drawImage', 'fill', 'stroke', 'fillRect']) P[k] = orig[k]; rec = null; }
     return { own, ops };
   }
 
