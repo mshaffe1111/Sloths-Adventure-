@@ -9,9 +9,10 @@ import type { VeilLight } from '../lightField.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import type { Vine } from '../types.ts';
 import { MANGROVE_DARK } from '../mangroveDark.ts';
-import { drawCanopy, drawNoon, drawRoof, drawRoofVine, drawTail, drawWarmth, stampLean, stampRoof, warmRoof } from '../roofLeafArt.ts';
+import { drawCanopy, drawNoon, drawRoof, drawRoofVine, drawShade, drawStays, drawTail, drawTie, drawWarmth, stampLean, stampRoof, stampWho, warmRoof } from '../roofLeafArt.ts';
 import { goesAt, HAUL_ROOM, holds, holdsFor, jerk, leafBack, leafLight, leafNew, leafStep, PULL, pullAt, ROOF, ROOF_MOMENTS, sunk, tug, type InDark, type LeafNow, type RoofLeaf, type Who } from '../roofLeaf.ts';
 import { LIGHT } from '../waterLight.ts';
+import { BELL_RANG } from '../lunchBell.ts';
 
 /** how near a leaf is one he can see shut (px), and how long somebody takes to come (s) */
 const SEES = 700, COMES = 0.6;
@@ -19,6 +20,8 @@ const SEES = 700, COMES = 0.6;
 const LIFT = 330;
 /** no vine further than this is one he goes to from here (px; the hand: over 540 nobody has it, tools/difficulty/leafHand.ts --sweep) */
 const GLIDE_MOST = 540;
+/** the one that stays shut: it shakes this long, and again after this long while he is by it (s) */
+const STAYS = { shakes: 1.7, again: 7 };
 export class RoofLeafPiece implements StagePiece {
   readonly kind = 'roofLeaf';
   readonly ownDark = true;
@@ -40,6 +43,10 @@ export class RoofLeafPiece implements StagePiece {
   private warm = 0;
   /** since the stuck leaf gave (s), NaN: it has not */
   private gone = NaN;
+  /** how far they who pulled have stepped back since the lunch bell rang after noon, 0 to 1; and the one that stays shut: since it last began to shake (s) */
+  private back = 0;
+  private shook = 99;
+  private shown = false;
   private readonly wood: number[];
   private readonly roof: ReadonlyArray<{ a: number; b: number; y: number }>;
   /** the level's own lines, to be taken down when he has done what they say */
@@ -56,7 +63,7 @@ export class RoofLeafPiece implements StagePiece {
     this.vines = this.leaves.map((r) => stage.vines.find((v) => v.id === r.vineId)!);
     this.lit = this.sits.map(() => 0);
     this.litAt = this.sits.map(() => -9);
-    warmRoof([...this.sits.map((s) => s.who), ...this.leaves.flatMap((r) => r.pull ?? [])], this.leaves.some((r) => r.pull));
+    warmRoof([...this.sits.map((s) => s.who), ...this.leaves.flatMap((r) => r.pull ?? [])], this.leaves.some((r) => r.pull), this.leaves.some((r) => r.kind === 'shut'));
     // (what they who pull stand on, behind each stuck leaf's vine)
     this.wood = this.leaves.map((r) => { const at = r.vine.x + (r.light.x < r.vine.x ? 1 : -1) * HAUL_ROOM.near; return stage.platforms.find((p) => p.type === 'solid' && at >= p.x && at <= p.x + p.width && p.y < r.waterY && p.y > r.vine.top)?.y ?? r.waterY; });
     // (the shut roof runs on over the whole of the dark: each leaf's own height as far as half way to the next)
@@ -71,22 +78,32 @@ export class RoofLeafPiece implements StagePiece {
   private hang(i: number, host: PieceHost) {
     const r = this.leaves[i], s = this.now[i], v = this.vines[i], d = sunk(s, r.kind);
     v.topY = r.vine.top + d; v.bottomY = r.vine.foot + d;
-    if (v.roof) v.roof.holds = holds(s) || (this.hung === i && s.k < 1 && !s.done);
+    if (v.roof) v.roof.holds = holds(s) || (r.kind !== 'shut' && this.hung === i && s.k < 1 && !s.done); // (one that stays shut keeps nobody)
     leafLight(r, s.k + jerk(s), this.to[i]);
-    host.driveLight?.(r.lightId, this.to[i]);
+    if (r.kind !== 'shut') host.driveLight?.(r.lightId, this.to[i]);
   }
+  /** its shaking now, -1 to 1: they are all pulling at it, and it holds */
+  private rattle(t: number): number { return this.shook < STAYS.shakes ? Math.sin(t * 46) * Math.sin((this.shook / STAYS.shakes) * Math.PI) : 0; }
   private moment(name: string, host: PieceHost, id?: string) {
     if (!this.said.has(name)) { this.said.add(name); host.moment?.(name); }
     if (id) this.moment(`${name}:${id}`, host);
   }
 
   step(dt: number, host: PieceHost) {
-    const p = host.player;
+    const p = host.player, noonIs = this.now.some((s, i) => s.done && this.leaves[i].kind === 'stuck');
+    this.shook += dt;
+    if (this.gone > 2 && this.back < 1 && host.had?.(BELL_RANG)) this.back = Math.min(1, this.back + dt / 0.45);
     this.leaves.forEach((r, i) => {
       const s = this.now[i], v = this.vines[i], hung = !!p.isVineSwinging && p.swingVineId === v.id, was = s.k, held = holds(s), pullers = r.pull ?? [], t0 = s.pullT;
       const near = Math.abs(p.x - r.vine.x) < SEES;
       if (v.roof?.tugs) { v.roof.tugs = 0; if (held) { tug(s); sound.playVineGrab(); host.shake(0.06); } else if (hung && r.kind !== 'stuck' && s.k >= ROOF.keeps) this.kept = i; }
-      const shutting = r.kind !== 'light' && !hung && s.since <= holdsFor(this.easy) && s.since + dt > holdsFor(this.easy) && s.k > 0;
+      // (the roof is open: every leaf in it goes with the last one, and stays; ALL BUT ONE, which shakes when he is there to see it, and holds)
+      if (r.kind === 'shut') {
+        if (near && ((noonIs && this.shook > STAYS.again) || (hung && this.hung !== i))) { this.shook = 0; sound.playRock(); host.shake(0.08); if (noonIs) this.moment(ROOF_MOMENTS.stays, host, r.id); }
+        // (the first time, it is brought into the picture, either way he holds the phone)
+        if (noonIs && near && !hung && this.said.has(ROOF_MOMENTS.stays) && !this.shown) { host.frame({ x0: Math.min(p.x - 60, r.vine.x - 90), x1: Math.max(p.x + 60, r.light.x + 90), y0: r.vine.top - 110, y1: p.y + 50 }); if (this.shook > STAYS.shakes + 0.8) this.shown = true; }
+      } else if (noonIs) s.done = true;
+      const shutting = r.kind !== 'light' && !s.done && !hung && s.since <= holdsFor(this.easy) && s.since + dt > holdsFor(this.easy) && s.k > 0;
       leafStep(s, r, hung, dt, this.easy);
       // (he has flown from it: the lines that led up to it are over)
       if (!hung && this.hung === i && (s.k >= 1 || was >= 1)) {
@@ -130,7 +147,7 @@ export class RoofLeafPiece implements StagePiece {
   private next(r: RoofLeaf): RoofLeaf | undefined {
     const dir = r.light.x < r.vine.x ? -1 : 1;
     let best: RoofLeaf | undefined;
-    for (const q of this.leaves) { const d = (q.vine.x - r.vine.x) * dir; if (d > 0 && d < GLIDE_MOST && (!best || d < (best.vine.x - r.vine.x) * dir)) best = q; }
+    for (const q of this.leaves) if (q.kind !== 'shut') { const d = (q.vine.x - r.vine.x) * dir; if (d > 0 && d < GLIDE_MOST && (!best || d < (best.vine.x - r.vine.x) * dir)) best = q; }
     return best;
   }
   /** does a light fall at x now: one of these, or any other on the water */
@@ -183,19 +200,22 @@ export class RoofLeafPiece implements StagePiece {
     if (layer === 'world') {
       // (noon: the whole roof draws up out of the way)
       const lift = LIFT * this.warm * this.warm * (3 - 2 * this.warm);
-      if (this.warm > 0) { const i = this.now.findIndex((s) => s.done); if (i >= 0) drawNoon(ctx, this.leaves[i].light.x, Math.max(y0, this.leaves[i].vine.top - lift - 40), this.leaves[i].waterY, this.warm, x0, x1); }
+      if (this.warm > 0) { const i = this.leaves.findIndex((r) => r.kind === 'stuck'); if (i >= 0) drawNoon(ctx, this.leaves[i].light.x, Math.max(y0, this.leaves[i].vine.top - lift - 40), this.leaves[i].waterY, this.warm, x0, x1); }
       for (const q of this.roof) if (q.b > x0 && q.a < x1 && q.y - lift + 34 > y0) drawCanopy(ctx, Math.max(q.a, x0 - 20), Math.min(q.b, x1 + 20), q.y - lift, y0 - 20);
       this.leaves.forEach((r, i) => {
-        const s = this.now[i], k = s.k + jerk(s), top = r.vine.top - lift;
-        if (seen(r.light.x, 330, top - 110, top + 300)) drawRoof(ctx, r.light.x, top, r.vine.x, k, t, this.warm);
-        if (seen(r.vine.x, 20, top - 20, this.vines[i].bottomY + 20)) drawRoofVine(ctx, r.vine.x, top - 20, this.vines[i].bottomY);
+        const s = this.now[i], stays = r.kind === 'shut', k = s.k + jerk(s) + (stays ? this.rattle(t) * 0.018 : 0), top = r.vine.top - (stays ? 0 : lift), jog = stays ? this.rattle(t) * 4 : 0;
+        if (stays && seen(r.light.x, 400, y0, top + 70)) drawStays(ctx, r.light.x + jog, top, y0);
+        if (seen(r.light.x, 330, top - 110, top + 300)) drawRoof(ctx, r.light.x + jog, top, r.vine.x + jog, k, t, stays ? 0 : this.warm);
+        // (A VINE IS ATTACHED: up through the leaves and out of the picture, however wide the view; the leaf's own stalk is wound round it)
+        if (seen(r.vine.x, 20, y0, this.vines[i].bottomY + 20)) drawRoofVine(ctx, r.vine.x + jog, this.vines[i].bottomY, y0);
+        if (seen(r.vine.x, 90, top - 30, top + 130)) drawTie(ctx, r.light.x + jog, top, r.vine.x + jog, this.vines[i].topY - r.vine.top);
       });
       this.sits.forEach((q, i) => {
         if (this.lit[i] <= 0 || !seen(q.x, 130, q.y - 150, q.y)) return;
         // (just lit, he blinks at it, twice, then now and then)
         const u = t - this.litAt[i], blink = (u < 1.5 && (u % 0.5) > 0.27) || (t + i * 1.7) % 4.2 < 0.16;
         ctx.globalAlpha = g * this.lit[i];
-        stampRoof(ctx, q.who, q.who === 'turtle' && blink ? 1 : 0, q.x, q.y, q.left ? -1 : 1);
+        stampWho(ctx, q.who, blink, q.x, q.y, q.left ? -1 : 1, u);
         ctx.globalAlpha = g;
       });
       return;
@@ -212,6 +232,8 @@ export class RoofLeafPiece implements StagePiece {
         this.drawCrowd(ctx, i, t);
       });
       if (this.warm > 0.01) drawWarmth(ctx, v.x - 40, v.y - 40, v.w / v.zoom + 80, v.h / v.zoom + 80, this.warm);
+      // (and the dark that is still under the one that stays shut)
+      if (this.warm > 0.01) for (const r of this.leaves) if (r.kind === 'shut' && seen(r.light.x, r.light.r + 150, r.vine.top, r.waterY + 60)) drawShade(ctx, r.light.x, r.vine.top, r.light.r + 150, r.waterY + 60, this.warm);
       return;
     }
     // (over the dark: their eyes, slow and sleepy, never a scare; and Flicker's own glow)
@@ -238,6 +260,8 @@ export class RoofLeafPiece implements StagePiece {
     const heave = Number.isNaN(gone) ? Math.max(tugs, last * (0.75 + 0.25 * Math.sin(t * 21))) : 0;
     // (the tumble: over by 0.3 s, lying there, up again from 1.3 s)
     const over = Number.isNaN(gone) ? 0 : gone < 0.3 ? gone / 0.3 : gone < 1.3 ? 1 : Math.max(0, 1 - (gone - 1.3) / 0.35), fell = !Number.isNaN(gone);
+    // (the bell: one step back, all of them at once, with a little hop)
+    const step = this.back * this.back * (3 - 2 * this.back), up = Math.sin(this.back * Math.PI) * 7;
     pull.forEach((who, k) => {
       const u = Math.max(0, Math.min(1, (s.pullT - pullAt(k) + COMES) / COMES));
       if (u <= 0) return;
@@ -247,26 +271,26 @@ export class RoofLeafPiece implements StagePiece {
       else if (who === 'heron') {
         const hx = x - dir * (72 + heave * 7) - dir * off * 220, hy = wood - off * 240;
         if (on) stampLean(ctx, 'heronPull', 0, hx, hy, dir as 1 | -1, -0.05 - 0.13 * heave, 8);
-        else stampLean(ctx, 'heron', 0, hx - dir * over * 26, hy, dir as 1 | -1, -1.15 * over, -8);
+        else stampLean(ctx, 'heron', 0, hx - dir * (over * 26 + step * 20), hy - up, dir as 1 | -1, -1.15 * over, -8);
       } else if (who === 'turtle') {
         const tx = x - dir * (186 + heave * 10 + over * 14) - dir * off * 60, ty = wood + off * 46;
         if (on) stampLean(ctx, 'turtlePull', 0, tx, ty, dir as 1 | -1, -0.04 - 0.14 * heave, -20);
-        else stampLean(ctx, 'turtle', fell && gone < 0.9 ? 1 : 0, tx, ty - over * 4, dir as 1 | -1, -Math.PI * over + (over >= 1 ? Math.sin(t * 13) * 0.12 : 0), 0, 30);
+        else stampLean(ctx, 'turtle', fell && gone < 0.9 ? 1 : 0, tx - dir * step * 16, ty - over * 4 - up * 0.5, dir as 1 | -1, -Math.PI * over + (over >= 1 ? Math.sin(t * 13) * 0.12 : 0), 0, 30);
       } else if (who === 'calf') {
         const cx = x - dir * (292 + heave * 12 + over * 16) - dir * off * 70;
-        stampLean(ctx, 'calf', on ? 1 : 0, cx, r.waterY + 38 + off * 80 + over * 34, dir as 1 | -1, -0.1 * u - 0.12 * heave + 0.3 * over, 0, 50);
+        stampLean(ctx, 'calf', on ? 1 : 0, cx - dir * step * 26, r.waterY + 38 + off * 80 + over * 34, dir as 1 | -1, -0.1 * u - 0.12 * heave + 0.3 * over, 0, 50);
       } else {
         // (her mouth is 91 px before her middle, 72 over her foot; the vine's end goes to it, and tight)
         const mx = x + dir * (166 + heave * 16 + over * 20), my = r.waterY + 46 + off * 150 + (fell ? 14 + over * 26 : -8 * (1 - heave)), a = 0.1 + 0.12 * heave - 0.16 * over;
         const px = mx - dir * (91 * Math.cos(a) + 20 * Math.sin(a)), py = my - 52 - (20 * Math.cos(a) + 91 * Math.sin(a)) ;
         if (on) drawTail(ctx, x, foot - 6, px, py);
-        stampLean(ctx, 'manatee', on ? 1 : 0, mx, my, -dir as 1 | -1, a, 0, 52);
+        stampLean(ctx, 'manatee', on ? 1 : 0, mx + dir * step * 30, my, -dir as 1 | -1, a, 0, 52);
       }
       ctx.globalAlpha = g;
     });
   }
 }
 /** where each one's eyes are, from its middle and foot (px) */
-const EYES: Record<Who, { dx: number; up: number }> = { turtle: { dx: 32, up: 25 }, heron: { dx: 17, up: 117 }, calf: { dx: 30, up: 71 }, manatee: { dx: 53, up: 112 }, firefly: { dx: 0, up: 16 } };
+const EYES: Record<Who, { dx: number; up: number }> = { turtle: { dx: 32, up: 25 }, heron: { dx: 17, up: 117 }, calf: { dx: 30, up: 71 }, manatee: { dx: 53, up: 112 }, firefly: { dx: 0, up: 16 }, otter: { dx: 18, up: 60 }, otterBasket: { dx: 12, up: 76 } };
 
 export const ROOF_LEAF_PIECE: PieceKind = { id: 'roofLeaf', start: (stage, host) => (stage.roofLeaves?.length || stage.inDark?.length ? new RoofLeafPiece(stage, host) : null) };

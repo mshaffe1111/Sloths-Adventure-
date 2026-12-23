@@ -16,9 +16,10 @@ import { DIRECT_LEVELS } from './direct/registry.ts';
 import { layDirect, type DirectLayout } from './direct/lay.ts';
 import { threadFixtureConfig, threadFixtureFor, threadFixtureLevel } from './threadFixtureStage.ts';
 import { GLOW_ROW, GLOW_TOY, GLOW_TOYS, glowToyLayout, REST_ROW, REST_TOY, restToyLayout } from './direct/firefliesHarness.ts';
-import { BUG, bumped, FIREFLIES_MOMENTS, homeAt, nightNow, SETTLE, waitFor, type Bunch, type FirefliesRow } from './fireflies.ts';
+import { BUG, bumped, FIREFLIES_MOMENTS, homeAt, nightNow, SETTLE, waitFor, type Bunch, type FirefliesRow, RUSH } from './fireflies.ts';
 import { BUG_FRAMES, paintBug, type BugFrame } from './firefliesArt.ts';
 import { setDifficulty } from './difficulty.ts';
+import { ROOF_TOY, roofToyLayout } from './direct/roofLeafHarness.ts';
 import { engineGuideLine } from './dotLines.ts';
 import { validateStage } from './levelCheck.ts';
 import type { FirefliesPiece } from './pieces/firefliesPiece.ts';
@@ -186,6 +187,25 @@ test('the boat comes to whatever he stands on: fall anywhere on its way, and he 
   });
 });
 
+test('wait for me: he who swims on ahead of the boat and is put back three times sees Flicker dim while he hurries and brighten while he waits; it ends when he has kept in the circle; both settings', () => {
+  each(REST_TOY, (s) => {
+    const T = REST_ROW.wide, r = start(REST_TOY, T.stand[1] - 60), w = bugs(r);
+    run(r, 3);
+    assert.equal(mode(w), 'sit');
+    // (the thumb held to the right, every time)
+    let tries = 0, was = w.rushed;
+    for (let i = 0; i < 6000 && w.rushed < RUSH.times; i++) { assert.equal(w.dim, 0, `${s}: nothing before the third`); r.frame({ right: true }); if (w.rushed !== was) { tries++; was = w.rushed; } // (Easy lets him swim the last stretch in the dark: back to the start with him)
+      if (r.p.x > T.x1) { put(r, T.stand[1] - 60); run(r, 4); } }
+    assert.equal(tries, RUSH.times, `${s}: three times ahead of it, three times back`);
+    let low = 0; for (let i = 0; i < 60; i++) { r.frame({ right: true }); low = Math.max(low, w.dim); }
+    assert.ok(low > 0.95, `${s}: he hurries, Flicker dims (${low})`);
+    run(r, 4);
+    assert.equal(w.dim, 0, `${s}: he waits, Flicker shines`);
+    // (now he goes with it: only on when he has fallen behind its middle)
+    for (let i = 0; i < 1500 && w.rushed; i++) { const l = w.lanterns[0]; r.frame(r.p.grounded || r.p.x < l.x - 20 ? { right: true } : {}); }
+    assert.equal(w.rushed, 0, `${s}: he kept in the circle, and it is over`);
+  });
+});
 test('Dot is away: none of the engine\'s own lines, only the level\'s by their speakers; a line of hers is refused', () => {
   const away = (say: { text: string; story?: 'Pokey' | 'Dot' }) => (s: Setting): DirectLayout => { const L = glowToyLayout(s); L.dotAway = true; L.beats[0].says = [{ x: 500, ...say }]; return L; };
   setDifficulty('normal');
@@ -208,8 +228,9 @@ test('Dot is away: none of the engine\'s own lines, only the level\'s by their s
 
 test('Flicker speaks: his story line, his lesson and his warning, in his own name, with him on the screen; nobody else\'s name on them', () => {
   const lines = [{ x: 380, text: 'a story' }, { x: 900, text: 'a lesson', teach: true as const }, { x: 1300, text: 'a warning', warn: true as const }, { x: 2900, text: 'over there' }];
-  const own = (away: boolean, row = true) => (s: Setting): DirectLayout => { const L = glowToyLayout(s); if (away) L.dotAway = true; L.beats[0].says = lines.map((l) => ({ ...l, story: 'Flicker' as const })); if (!row) for (const b of L.beats) { delete b.fireflies; delete b.nights; b.water = b.water?.map((w) => ({ ...w, lights: w.lights?.map(({ id: _i, ...l }) => l) })); } return L; };
-  for (const away of [true, false]) onToy(GLOW_TOY, () => {
+  const own = (away: boolean, row = true, soft = false) => (s: Setting): DirectLayout => { const L = glowToyLayout(s); if (away) L.dotAway = true; if (soft) L.beats[0].floors!.push({ x0: 160, x1: 260, y: 620, thin: 18, style: 'branch', soft: true }); L.beats[0].says = lines.map((l) => ({ ...l, story: 'Flicker' as const })); if (!row) for (const b of L.beats) { delete b.fireflies; delete b.nights; b.water = b.water?.map((w) => ({ ...w, lights: w.lights?.map(({ id: _i, ...l }) => l) })); } return L; };
+  // (on a level with a soft floor or creaking wood World 5's kit runs too, with a list of its own: 6-8, where he was mute; DIRECT-68)
+  for (const [away, soft] of [[true, false], [false, false], [true, true]] as const) onToy(GLOW_TOY, () => {
     setDifficulty('normal');
     const r = start(GLOW_TOY, 300), w = bugs(r), said: Array<[string, string | undefined]> = [], c = (r.e as unknown as { callbacks: { onGuide?: (t: string, n: number, gone?: boolean, o?: { who?: string; teach?: true; warn?: true; laid?: true }) => void } }).callbacks, cam = (r.e as unknown as { camera: { x: number; viewportWidth: number } }).camera;
     c.onGuide = (t, _n, gone, o) => {
@@ -225,7 +246,7 @@ test('Flicker speaks: his story line, his lesson and his warning, in his own nam
     assert.deepEqual(said, lines.slice(0, 3).map((l) => [l.text, 'Flicker']), `Dot ${away ? 'away' : 'there'} (x ${Math.round(r.p.x)})`);
     // (his face, for the card)
     assert.deepEqual(w.guideThings, [{ kind: 'flicker', x: w.fx, y: w.fy }]);
-  }, own(away));
+  }, own(away, true, soft));
   assert.throws(() => layDirect(threadFixtureLevel(GLOW_TOY), own(true, false)('normal'), 'normal'), /it is Flicker's, and he is not on this level/);
   // (an empty row is enough: he rides on the strap)
   const bare = own(true, false)('normal');
@@ -293,6 +314,15 @@ test('never a step: the platforms are the same with every light on and off; the 
   assert.equal(threadFixtureFor(GLOW_TOY), null);
 });
 
+test('a roof leaf\'s own light on the gray is nobody\'s mistake: a level may have both (6-9); one that no piece holds is still refused', () => {
+  setDifficulty('normal');
+  const L = roofToyLayout('normal');
+  L.beats[0].fireflies = {};
+  assert.ok(layDirect(threadFixtureLevel(ROOF_TOY), L, 'normal').openWater!.some((w) => w.lights?.some((l) => l.id?.startsWith('roof:'))));
+  const M = glowToyLayout('normal');
+  M.beats[1].water![0] = { ...M.beats[1].water![0], lights: [...M.beats[1].water![0].lights!, { id: 'left over', x: GLOW_ROW.one.light, r: GLOW_ROW.one.r, from: 'none' }] };
+  assert.throws(() => layDirect(threadFixtureLevel(GLOW_TOY), M, 'normal'), /the light 'left over' at x \d+ is nobody's/);
+});
 test('every bad row throws, in words', () => {
   const lay = (id: string, change: (L: DirectLayout) => void, s: Setting = 'normal') => { const L = LAYS[id](s); change(L); return () => layDirect(threadFixtureLevel(id), L, s); };
   const f = (L: DirectLayout, i: number) => L.beats[i].fireflies as { -readonly [K in keyof FirefliesRow]: FirefliesRow[K] } & { bunches: Bunch[]; lanterns: Array<{ x: number; y: number; light?: string; stand?: [number, number] }> };

@@ -11,6 +11,7 @@ Working example: `src/game/direct/strokeHarness.ts` (6-83). To open it: `#fixtur
 | `x0`, `x1`, `top`, `foot` | the part of the world that is the picture | inside the world; the start and the door in it; the door higher than the start |
 | `roots` | `{ x0, x1, y, look }`: roots he stands on, ink until his line has passed | 90 px wide or more; `look` 'shelf', 'arch' or 'plank' |
 | `roots` with `creak: 2.4` | the CREAKING BRANCH: cracked to the eye, shivers under him, breaks after so many seconds; whole again when he comes back to life. One branch, about 260 px: a long one is no branch, and a slow child does not get over it. The toy holds 2.4 s, on Easy 3.4 | 0.8 s or more |
+| `roots` with `look: 'heron', creak: 1.4` | A PAPER BIRD: a step of blank folded paper. He stands on its back, it holds that long (settles, lifts its head, opens its wings), then gets up and flies; never coloured, never falls | 100 to 140 px wide; `creak` 0.8 to 3 s, always given |
 | `climbs` | `{ x, top, bottom }`: roots he climbs, coloured a length at a time as he goes up | 120 px tall or more |
 | `lianas` | `{ x, top, bottom }`: a liana that swings by itself. One on the stage's bar is laid as ever (`Beat.lianas`): every liana of the level is in ink. Under each gap it crosses lay a ledge, 90 px or less under the way on: without it a child who missed lost a storey, eight times | 160 px long or more |
 | `sun` | `{ x, y, r }`: the sun in the look back, behind what he painted. Unset: low, on the side the door is not | 80 or more, all of it in the picture |
@@ -29,10 +30,20 @@ Working example: `src/game/direct/strokeHarness.ts` (6-83). To open it: `#fixtur
    - Make it big: a curve 600 px across or more, 250 px or more between two passes of the line. Held sideways, 100 px of world is 12 px of a phone.
 
 ## What else is in ink, by itself
-- Every liana, every claw root (`Beat.clawRoots`, its trunk, stumps and stilts too) and the water (`Beat.water`, and a tide's): ink until his colour is there, and in the
+- Every liana, every claw root (`Beat.clawRoots`, its trunk, stumps and stilts too) and gray water (`Beat.water`, and a tide's; clear water has no ink over it, and one that turns loses it in half a second): ink until his colour is there, and in the
   look back. In the look back stand only the claw roots he has had on his screen. Water shows there only if it lies at the foot of the climb.
 - A piece not in this list stands in full colour. It needs one line where it draws its baked picture: `if (!host.inked?.(ctx, pic, x, y, w, h)) ctx.drawImage(...)`.
 - HOW NEAR THE GRAY COMES is the level's number already: `follows: { gap: 440, top }` on the tide (ENG-W6TIDE's row; 300 is its least).
+
+## Paper birds
+- Gaps of 50 to 60 px between them, each within 14 px of the last one's height. The toy has three, 1.4 s on Normal and 2 s on Easy: child, kid and grown-up all get over.
+- A bird that flew is a crumbled step (Matt's rule, 2026-10-28): it does not come back by itself.
+- **A fall from them to a floor under them puts him back** on the firm ground he left, and all are sitting there again. You lay nothing for it: any floor 60 px or more
+  under a bird, within 130 px of it, counts, if he came from firm ground higher up. So never lead the way DOWN under a flock.
+- Over the gray the water's own price puts him back, and the birds with him.
+- They look the way he goes: away from the climb he came up by.
+- A line may wait on the first one getting up: the moment `heron:up`.
+- The picture is a stand-in drawn in code (`strokeBirds.ts` `drawPaperBird`), until ART-W6's heron.
 
 ## The foot of the picture
 - A floor at `foot` or lower is the bed of the water it stands in and is never drawn: there is only paper, ink water and, where he has been, the gray itself.
