@@ -31,6 +31,7 @@ const SCENES = [
   { toy: '6-3', name: '5c-order', at: { row: 23, dx: 0 }, s: 3, shots: [1] },
   { toy: '6-3', name: '6a-arches', at: { herd: 0 }, s: 14, pilot: true, shots: [0.6, 3.2, 5.5, 8] },
   { toy: '6-3', name: '6b-ride', at: { row: 28, dx: 0 }, s: 6, shots: [1, 3.4, 5.4] },
+  { toy: '6-3', name: 'd-door', at: { x: 'door' }, s: 2, shots: [0.8] },
   { toy: '6-3', name: 'a-heron', at: { heron: 3 }, s: 5, shots: [0.3, 1.6, 2.6] },
   { toy: '6-3', name: 'b-look', at: { x: 'look' }, s: 3, shots: [1.6] },
   { toy: '6-3', name: 'c-herd', at: { herd: 1 }, s: 44, pilot: true, shots: ['bank', 'first', 'second', 'third', 'hang', 'pass', 'wait', 'dropped', 'calf', 'last', 'in', 'breath', 'over', 'yawns', 'late'] },
@@ -65,10 +66,12 @@ await Promise.all([{ id: 'upright', viewport: { width: 390, height: 844 } }, { i
   await page.waitForTimeout(1500);
   await page.evaluate(() => {
     const e = window.__engine(); e.isPaused = true; e.lives = 9;
+    const h0 = (g) => g.pieces.find((q) => q.kind === 'neighbours').herds[0].h.y;
     window.__set = (at) => {
       const w = e.pieces.find((q) => q.kind === 'neighbours'), p = e.player, h = at.herd !== undefined ? w.herds[at.herd] : null;
       w.respawn(e.pieceHost);
       if (at.heron !== undefined) at = { row: w.rows.indexOf(w.rows.filter((q) => q.row.who === 'heron')[at.heron]), dx: 0 };
+      if (at.x === 'door') { const st = e.currentStage; w.respawn(e.pieceHost); p.x = st.exitTotemX - 170; p.y = h0(e) - 566; p.vx = p.vy = 0; p.grounded = false; p.swim = undefined; p.hanging = false; e.camera.x = p.x - 260; window.__t = 0; window.__w = 0; window.__seen = {}; return; }
       if (at.x) { const hr = w.rows.filter((q) => q.row.who === 'heron').pop(); at = { row: w.rows.indexOf(hr), dx: 420, high: 240 }; }
       p.x = h ? h.h.row.x - 60 : w.rows[at.row].row.x + at.dx; p.y = h ? h.h.y - 72 : w.rows[at.row].plat.y - 4;
       if (!h && at.dx < -150) p.y = 700;
@@ -86,7 +89,7 @@ await Promise.all([{ id: 'upright', viewport: { width: 390, height: 844 } }, { i
         else if (sc.hopAt && window.__t > sc.hopAt && !p.grounded) pad = { right: p.x < w.rows[sc.at.row].head.x + 34 };
         if (sc.pilot) {
           const h = w.herds[sc.at.herd], q = h.now(), l = h.lines[h.line].b;
-          if (h.over) pad = p.x > h.h.plan.x1 + 120 ? { left: true } : {};
+          if (h.over) pad = {};
           else if (h.air >= 0 && !p.grounded) pad = { hold: true, right: p.y < h.h.y - 215 && p.x < h.h.plan.x1 + 40, left: p.x > h.h.plan.x1 + 90 };
           else if (p.hanging) pad = h.passing && l[0].phase === 'up' && Math.abs(l[0].x - p.x) < 40 && Math.abs(l[0].v) < 12 && (window.__w += 1 / 30) > 1 ? { down: true } : {};
           else if (p.grounded) {

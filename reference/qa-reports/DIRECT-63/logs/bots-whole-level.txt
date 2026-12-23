@@ -1,19 +1,27 @@
-adult normal 1 shrine 145 s tries 0 back -  
-adult normal 2 shrine 152 s tries 2 back 9600 18277  
-adult normal 3 shrine 153 s tries 1 back 19848  
-adult normal 4 shrine 157 s tries 1 back 20519  
-== adult normal: median 153 s, tries 1 (0 2 1 1)
-child normal 1 shrine 203 s tries 1 back 11394  
-child normal 2 shrine 213 s tries 2 back 9124 19329  
-child normal 3 shrine 184 s tries 0 back -  
-== child normal: median 203 s, tries 1 (1 2 0)
-kid easy 1 shrine 157 s tries 1 back 18659  
-kid easy 2 shrine 156 s tries 2 back 18354 18698  
-kid easy 3 shrine 151 s tries 0 back -  
-kid easy 4 shrine 144 s tries 0 back -  
-== kid easy: median 156 s, tries 1 (1 2 0 0)
-kid normal 1 shrine 145 s tries 1 back 19209  
-kid normal 2 shrine 137 s tries 0 back -  
-kid normal 3 shrine 144 s tries 0 back -  
-kid normal 4 shrine 139 s tries 0 back -  
-== kid normal: median 144 s, tries 0 (1 0 0 0)
+adult normal 1 shrine 159 s tries 0 back -  
+adult normal 2 shrine 156 s tries 0 back -  
+adult normal 3 shrine 155 s tries 0 back -  
+adult normal 4 shrine 156 s tries 0 back -  
+== adult normal: median 156 s, tries 0 (0 0 0 0)
+child normal 1 shrine 251 s tries 4 back 18199 18878 18653 19987  
+child normal 2 shrine 210 s tries 2 back 11793 18817  
+child normal 3 shrine 209 s tries 1 back 11667  
+== child normal: median 210 s, tries 2 (4 2 1)
+expert normal 1 shrine 169 s tries 1 back 20880  
+expert normal 2 shrine 166 s tries 0 back -  
+expert normal 3 shrine 218 s tries 7 back 10218 12777 19014 18967 18985 18978 20584 life:water@20756 
+== expert normal: median 169 s, tries 1 (1 0 7)
+kid easy 1 shrine 156 s tries 0 back -  
+kid easy 2 shrine 154 s tries 0 back -  
+kid easy 3 shrine 158 s tries 2 back 19422 19504  
+kid easy 4 shrine 155 s tries 1 back 19527  
+== kid easy: median 156 s, tries 1 (0 0 2 1)
+kid normal 1 shrine 154 s tries 1 back 18461  
+kid normal 2 shrine 154 s tries 0 back -  
+kid normal 3 shrine 151 s tries 0 back -  
+kid normal 4 shrine 156 s tries 1 back 20880  
+== kid normal: median 154 s, tries 1 (1 0 0 1)
+middle normal 1 shrine 178 s tries 1 back 19277  
+middle normal 2 shrine 170 s tries 0 back -  
+middle normal 3 shrine 178 s tries 1 back 20803  
+== middle normal: median 178 s, tries 1 (1 0 1)

@@ -40,7 +40,7 @@ export const EASY_GAP = 0.82;
 /** the least a lifted-to bank stands over the back that lifts him (px): two jumps clear 192 on Normal and 210 on Easy (ENG-W6HERD flew them, 12-23) */
 export const DOUBLE = 215;
 /** how far over the water a heron's head goes, and the ledge she lifts him to; the great breath and its bank */
-export const HIGH = { heron: 226, ledge: 240, breath: 316, bank: 246, /** the shelf the door stands on */ door: 506 } as const;
+export const HIGH = { heron: 226, ledge: 240, breath: 316, bank: 246, /** the shelf the door stands on */ door: 562 } as const;
 /** her own body stands between her head and the bank (px) */
 const BODY = 120;
 /** the bar she stands on, and the one at the foot of a high bank (px): over DOUBLE under any ledge she lifts him to */
@@ -54,7 +54,7 @@ export const CRUX = {
   // (the lead, 12-23: harder by decisions, not speed. Line 1: a turtle that dives early under him, and the back after it only just coming up: stay, and look; then a calf
   //  one long leap off: run on. Line 2: a calf nearly gone as he lands: go at once; one that comes late: wait on the big one; and the long leap last)
   normal: { hold: 3.2, gap: 100, lines: [
-    { backs: ['manatee', { who: 'turtle', hold: 2.4 }, { who: 'manatee', late: 0.7 }, { who: 'calf', gap: 140 }, 'manatee'], by: 440 },
+    { backs: ['manatee', { who: 'turtle', hold: 2.7 }, { who: 'manatee', late: 0.7 }, { who: 'calf', gap: 140 }, 'manatee'], by: 440 },
     { backs: ['turtle', { who: 'calf', hold: 2.3 }, 'manatee', { who: 'calf', late: 1.2, hold: 2.4 }, { who: 'manatee', gap: 136 }], by: 440 },
   ] },
   // (a stroll: longer on each, nearer together, and one small one fewer in each line)
@@ -254,10 +254,10 @@ function lay63(s: Setting): { layout: DirectLayout; marks: Marks63 } {
 
   // 9 FIVE YAWNS, and the calf, late
   beat('9 five yawns');
-  // (the way to the door turns him back over the water, twice, in sight of them: whoever ran straight on was at the door before the calf had yawned, 12-23)
-  const over = bank(480, HIGH.bank, { flag: 90 });
-  const back1 = bough(over.x0 + 350, over.x0 + 460, 330), back2 = bough(over.x0 + 150, over.x0 + 290, 416);
-  b.petals.push(petal(over.x0 + 320, 416, 60), petal((back1.x0 + back1.x1) / 2, back1.up), petal((back2.x0 + back2.x1) / 2, back2.up), petal(over.x0 + 390, HIGH.door, 60));
+  // (the way to the door turns him back once, over the water, in sight of them: up the step by the wall, back to the hung board (out of any jump from the bank: DOUBLE), and up. Whoever ran straight on was
+  //  at the door before the calf had yawned, 12-23)
+  const over = bank(400, HIGH.bank, { flag: 90 }), step = bank(120, 344), back = bough(over.x0 + 196, over.x0 + 340, 464);
+  b.petals.push(petal((step.x0 + step.x1) / 2, step.up), petal((back.x1 + step.x0) / 2, back.up, 60), petal((back.x0 + back.x1) / 2, back.up), petal((back.x1 + step.x1) / 2 + 20, HIGH.door, 50));
   say(over.x0, LINES_63.calf, { on: HERD_YAWNED });
   bank(420, HIGH.door);
   b.x1 = x;

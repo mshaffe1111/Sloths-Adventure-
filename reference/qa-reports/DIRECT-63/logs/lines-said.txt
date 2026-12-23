@@ -1,0 +1,23 @@
+up 4/4  read whole 0/4  (3 to 3 s)  x 1038 on neighbours:yawned | That rock yawned at me.
+up 4/4  read whole 0/4  (1.5 to 3.1 s)  x 1682 on neighbours:yawned | I'm not tired. I'm... haaah. Stop that!
+up 2/4  read whole 2/4  (0 to 10.9 s)  x 2072 | He'll hold you. He won't hold you long.
+      adult normal sideways played: dropped after 2.7 s at x 2678, up then: nothing
+      adult normal upright new: dropped after 2.7 s at x 2678, up then: nothing
+up 3/4  read whole 3/4  (0 to 5 s)  x 4162 | Down for the fish. Up to swallow.
+      kid normal sideways new: dropped after 3.0 s at x 4771, up then: nothing
+up 4/4  read whole 4/4  (4.5 to 4.5 s)  x 7192 | Not the end with the teeth.
+up 4/4  read whole 0/4  (2.4 to 2.7 s)  x 13550 | Low branch! Up and hang!
+up 4/4  read whole 4/4  (4 to 4 s)  x 17660 on herd:near | Is that... are they RUNNING?
+up 4/4  read whole 0/4  (1.8 to 1.8 s)  x 18110 on neighbours:breathes | She breathes in...
+up 4/4  read whole 4/4  (4 to 5.7 s)  x 21230 on herd:yawned | There's always one who's late.
+up 4/4  read whole 0/4  (2.9 to 3.3 s)  x 1025 on neighbours:yawned | That rock yawned at me.
+up 4/4  read whole 0/4  (1.5 to 2.7 s)  x 1655 on neighbours:yawned | I'm not tired. I'm... haaah. Stop that!
+up 4/4  read whole 4/4  (5.5 to 10.5 s)  x 2045 | He'll hold you. He won't hold you long.
+up 3/4  read whole 3/4  (0 to 5 s)  x 4009 | Down for the fish. Up to swallow.
+      adult easy sideways new: dropped after 2.7 s at x 4621, up then: He'll hold you. He won't hold you long.
+up 4/4  read whole 4/4  (4.5 to 4.5 s)  x 6950 | Not the end with the teeth.
+up 4/4  read whole 0/4  (2.8 to 2.9 s)  x 13020 | Low branch! Up and hang!
+up 4/4  read whole 4/4  (4 to 4 s)  x 17004 on herd:near | Is that... are they RUNNING?
+up 4/4  read whole 0/4  (2.7 to 2.7 s)  x 17454 on neighbours:breathes | She breathes in...
+up 3/4  read whole 3/4  (0 to 11.3 s)  x 19850 on herd:yawned | There's always one who's late.
+      kid easy upright new: dropped after 0.5 s at x 20075, its moment's place (20184, 1182) off the screen, up then: nothing

@@ -1,6 +1,6 @@
 # DIRECT-63, plan (a): 6-3 "Root to Root", the slow stampede
 
-State: waiting for the lead's GO. Written on bb6d6ce10 (t-eng-w6a), with the neighbours read and run at cf03ceaed (t-eng-w6herd, not merged).
+State: superseded by REPORT.md (this was plan (a), 10:58 AM). Written on bb6d6ce10 (t-eng-w6a), with the neighbours read and run at cf03ceaed (t-eng-w6herd, not merged).
 The row, drawn true to x and height: `plan-row.jpg`. Heights are px over the water. 21,476 px wide on Normal, 20,705 on Easy.
 **Counted:** the neighbours' own fault check on this row, 0 faults on both settings; x's, flags, shares; today's 6-3; the toys' bots.
 **Arithmetic:** every time and every try below. Nothing is laid in the game or played yet.
