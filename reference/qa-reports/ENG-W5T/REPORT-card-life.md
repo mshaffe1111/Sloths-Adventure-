@@ -13,18 +13,52 @@ No tip changes.
 - **"Tap here when you've read it. I'll wait!" stays where it is.** World 1 would still teach it on a tip, but that tip then holds 4 s longer and pushes the next lessons back
   (1-9, 2-2). So a card with those words still takes 4 s more to go, 6-3's among them: once a stage, until he has tapped a card once.
 
-**The count** (`linesSaid.ts`, which now lists every card, tips too; 74 levels, 1-1 to 8-2, eight plays each: Normal and Easy, both shapes, new and played saves; `card-life/count.txt`):
+**The count, all 102 levels** (`linesSaid.ts`, which now lists every card, tips too; eight plays each: Normal and Easy, both shapes, new and played saves; on `8d0330980`; "before" is
+the same build with only this rule off; `card-life/count.txt`):
 
-| 592 plays, 4,333 cards | before | after |
+| 816 plays, 4,896 cards | before | after |
 |---|---|---|
 | cards lost, or that came up at another moment | | 0 |
 | tips up shorter | | 0 |
-| story lines cut under their reading time that were not before | | 0 |
+| story cards that left before their reading time | | 0 |
 | plays that ended otherwise | | 0 |
-| a read story card over a climb, a leap or the door (s) | 213 | 50 |
+| a read story card over a climb, a leap or the door (s) | 197 | 52 |
 
-The 50 s left are cards with the tap's words. Card by card: `card-life/story-cards.tsv` (116 cards in 16 levels). Bots, not the page. Counted on `a1434ee22`; for about the first 40
-levels one guard was written otherwise (a card cut short by a calmed animal's word), the same in every play without one.
+The 52 s left are cards with the tap's words, and cards in the second before he has read them out. Bots, not the page.
+
+**THE LIVE LEVELS, BEFORE AND AFTER: every line that now leaves earlier** (107 cards in 13 levels; the seconds are the average of the plays where it does; play by play:
+`card-life/story-cards.tsv`). In every other level nothing changes. World 5 here is as it stands on World 6's base, not release B's.
+
+| level | line | to read (s) | up before | up after | plays of 8 |
+|---|---|---|---|---|---|
+| 1-4 | Meeca climbs this every Sunday. I waved from below. | 6 | 14.1 | 6.0 | 4 |
+| 2-2 | Sit tight! The pads come back up. | 5 | 8.7 | 6.5 | 1 |
+| 2-6 | Every house in the bank has a round door, and every door says PLEASE BE PATIENT. I'm climbing past them very patiently. | 12.5 | 26.4 | 12.5 | 7 |
+| 2-6 | Look at it all. Didn't lift a claw. | 5.5 | 12.3 | 5.7 | 7 |
+| 3-2 | Her note! Too dark for me. You read it. | 6 | 7.1 | 6.0 | 2 |
+| 3-8 | Throw it up! It knows the way. | 5 | 6.2 | 5.0 | 4 |
+| 3-8 | It goes the speed it goes. So do I. | 6 | 8.8 | 6.0 | 8 |
+| 3-8 | Did... the dark just blink? | 4 | 10.6 | 4.6 | 8 |
+| 3-8 | It always was. | 4 | 12.0 | 4.7 | 8 |
+| 3-9 | It's scared of us. Let's show it we're not scary. | 6.5 | 19.5 | 7.8 | 4 |
+| 3-9 | Pokey. He's wearing one. He's only little. | 5 | 7.1 | 5.1 | 7 |
+| 3-9 | They came back. For us! | 4 | 4.5 | 4.0 | 3 |
+| 4-4 | Somebody's on the other end of that. | 5 | 7.5 | 5.0 | 8 |
+| 4-7 | Dot flies with her bare patch to the wind, so it won't show. It shows. | 9 | 12.0 | 9.0 | 3 |
+| 5-2 | I keep thinking about that table, set for two. A trap only needs one cup. | 9 | 9.7 | 9.5 | 1 |
+| 5-4 | Hands off the silk. | 4 | 7.0 | 4.0 | 4 |
+| 5-4 | Did you hear that? Something heard that. | 5 | 9.4 | 6.0 | 4 |
+| 5-4 | Don't admire it, either. | 4 | 6.3 | 4.2 | 2 |
+| 5-4 | Hm, hm, hmm. | 4 | 12.0 | 7.8 | 3 |
+| 5-4 | Just one little ring. | 4 | 5.6 | 4.2 | 2 |
+| 5-4 | You're admiring it. | 4 | 4.6 | 4.3 | 1 |
+| 5-5 | My aunt nested in a teapot once. Very warm. | 6 | 13.3 | 8.5 | 6 |
+| 5-5 | The lid rattles first. Then whoosh. | 4.5 | 12.6 | 8.9 | 1 |
+| 5-8 | See what? | 4 | 11.6 | 10.3 | 4 |
+| 5-8 | Anyway! Did I tell you about my cousin's nest? | 6 | 14.0 | 11.8 | 1 |
+| 5-8 | It's a very bad nest. Keep walking. | 5 | 9.3 | 7.9 | 2 |
+| 5-9 | That's it? It's just a chair? | 4.5 | 8.6 | 8.5 | 1 |
+| 5-9 | Look at them all. Look at you. | 5 | 5.3 | 5.0 | 1 |
 
 **1-4's flag tip has its own test** (`storyReadPlays.test.ts`, the eight plays, 6 s; red with the card ended outright). What it can hold: four of the eight plays are new saves and all
 four say the tip; a played save knows flags and has none. On Normal it is read whole. On Easy it is cut after 2 to 3 s by "Reach the shrine to finish the stage.", before my change

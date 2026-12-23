@@ -1,1 +1,1 @@
-74 levels {'plays': 592, 'err': 0, 'endDiff': 0, 'cardsB': 4333, 'cardsA': 4333, 'lost': 0, 'gain': 0, 'storyB': 8062, 'storyA': 7541, 'overB': 213, 'overA': 50, 'tipOver': 553, 'shortStory': 121, 'newShort': 0, 'tipShorter': 0, 'tapB': 406, 'tapA': 406, 'taplost': 0}
+102 levels {'plays': 816, 'err': 0, 'endDiff': 0, 'cardsB': 4622, 'cardsA': 4622, 'lost': 0, 'gain': 0, 'storyB': 8186, 'storyA': 7690, 'overB': 197, 'overA': 52, 'tipOver': 591, 'shortStory': 135, 'newShort': 0, 'tipShorter': 0, 'tapB': 454, 'tapA': 454, 'taplost': 0}
