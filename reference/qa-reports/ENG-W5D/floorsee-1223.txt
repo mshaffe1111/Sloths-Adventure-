@@ -1,0 +1,52 @@
+4-9 sideways normal 298 stretches of 88 solids, 7 shut and not judged, 123 s
+4-9 sideways easy 298 stretches of 88 solids, 7 shut and not judged, 125 s
+4-9 upright normal 298 stretches of 88 solids, 7 shut and not judged, 132 s
+4-9 upright easy 298 stretches of 88 solids, 7 shut and not judged, 135 s
+5-1 upright normal 184 stretches of 143 solids, 0 shut and not judged, 155 s
+LOOK 5-1 upright easy x 30391 to 30551, y 1055, moss_stone fragile #140 with 0.52, under its top: protoArt.ts drawBranchArt 100%
+5-1 upright easy 188 stretches of 146 solids, 8 shut and not judged, 160 s
+5-1 sideways normal 184 stretches of 143 solids, 0 shut and not judged, 200 s
+5-1 sideways easy 188 stretches of 146 solids, 8 shut and not judged, 207 s
+5-2 upright normal 210 stretches of 168 solids, 18 shut and not judged, 102 s
+5-2 upright easy 208 stretches of 160 solids, 18 shut and not judged, 107 s
+5-3 upright normal 181 stretches of 154 solids, 0 shut and not judged, 61 s
+5-2 sideways normal 210 stretches of 168 solids, 18 shut and not judged, 123 s
+5-3 upright easy 249 stretches of 216 solids, 0 shut and not judged, 74 s
+LOOK 5-2 sideways easy x 14107 to 14359, y 1190, moss_stone solid #96 with 0.58, under its top: protoArt.ts drawGroundChunks 100%
+5-2 sideways easy 208 stretches of 160 solids, 18 shut and not judged, 132 s
+5-3 sideways normal 181 stretches of 154 solids, 0 shut and not judged, 63 s
+5-3 sideways easy 249 stretches of 216 solids, 0 shut and not judged, 76 s
+LOOK 5-4 upright normal x 6777 to 6897, y 815, moss_stone solid #33 with 0.47, under its top: protoArt.ts drawBranchArt 74%
+5-4 upright normal 115 stretches of 97 solids, 43 shut and not judged, 89 s
+5-4 sideways normal 115 stretches of 97 solids, 43 shut and not judged, 79 s
+LOOK 5-4 upright easy x 6777 to 6897, y 815, moss_stone solid #37 with 0.47, under its top: protoArt.ts drawBranchArt 74%
+LOOK 5-4 upright easy x 14255 to 14499, y 632, moss_stone solid #91 with 0.55, under its top: protoArt.ts drawGroundChunks 100%
+LOOK 5-4 upright easy x 14945 to 15241, y 862, moss_stone solid #98 with 0.58, under its top: protoArt.ts drawGroundChunks 100%
+5-4 upright easy 143 stretches of 114 solids, 43 shut and not judged, 116 s
+5-4 sideways easy 143 stretches of 114 solids, 43 shut and not judged, 111 s
+PASS
+
+real	10m43.035s
+user	1m29.348s
+sys	0m31.026s
+PLANT 4-9 1760,none
+RED 4-9 sideways normal x 1670 to 1945, y 2130, moss_stone solid #2 with 0.00, under its top: spireArt.ts drawWall 87%
+RED 4-9 sideways normal x 1740 to 1804, y 2130, moss_stone solid #7 with 0.00, under its top: spireArt.ts drawWall 77%
+RED: 2
+PLANT 4-9 1760,wall
+RED 4-9 sideways normal x 1670 to 1945, y 2130, moss_stone solid #2 with 0.00, under its top: ? 100%
+RED 4-9 sideways normal x 1740 to 1804, y 2130, moss_stone solid #7 with 0.00, under its top: ? 100%
+RED: 2
+PLANT 4-9 35700,none,510
+RED 4-9 sideways normal x 35570 to 35854, y 510, moss_stone solid #85 with 0.00, under its top: spireArt.ts shearStamp 74%
+RED: 1
+PLANT 4-9 35700,wall,510
+RED 4-9 sideways normal x 35570 to 35854, y 510, moss_stone solid #85 with 0.00, under its top: ? 100%
+RED: 1
+PLANT 5-2 13950,mist and wall
+RED 5-2 sideways easy x 13855 to 14107, y 1190, moss_stone solid #96 with 0.00, under its top: w5GapMist.ts eval 100%
+RED: 1
+RED 5-2 sideways easy x 13855 to 14107, y 1190, moss_stone solid #96 with 0.00, under its top: ? 100%
+RED: 1
+RED 5-2 sideways easy x 13855 to 14107, y 1190, moss_stone solid #96 with 0.00, under its top: w5GapMist.ts sheet 100%
+RED: 1

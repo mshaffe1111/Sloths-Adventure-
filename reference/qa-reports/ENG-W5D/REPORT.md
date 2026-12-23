@@ -185,3 +185,21 @@ safeLabelX slides a label back inside the screen, so with the door out of the pi
 gate; w5Look.ts, World 5's shrine) ask halfOnScreen first: at least half of the painted door's area. Counted on the real page, words drawn or not, Pokey walked up to the exits of 5-6 and
 9-2: upright they were up with 0 of the door in view, now first at 0.54 (none at 0.33); sideways as before. (1-2's exit drew no words in either build in this run: it shows nothing here.)
 Test: labelSafe.test.ts, red with the door file as it was. lockall.ts, 3 layouts, both settings: 102 of 102 stages unchanged. generality, tsc PASS. Stills: pics-door/.
+
+## 12-23: farSky.test.ts and floorsee (1:02 AM ET; code: 43eedfb89632f343b2262586d1d109e23c65c42b, on 46afd8456)
+
+**farSky (4d9b7e054).** A far thing counts only where it STANDS on the far table, by the drawing's own list of its lengths (farTables, used by both). Planted: a gap with no table under it is
+RED on every phone shape, and so is a level with no table at all; a gap with the table is clean, as before.
+
+**floorsee on 4-9: 18 places (each setting, each shape) to 0.** Both causes proven:
+- 17 pillars: a pillar and the ledge it carries have one top line. Only the pillar was taken away, the ledge still showed, "nothing changed". Now the floor on that LINE is taken away.
+- Her ledge (x 35,570): painted from the tower's data (spire.herLedge), so taking away the platform left its picture. Now its data goes too.
+Planted, still RED: no floor and a wall, at a pillar and at her ledge; no floor, a wall and mist on 5-2. 7 of 7.
+
+**Why LOOK readings moved between runs: four causes, each seen.** (1) The game's clock stood wherever loading had left it, and what sways behind a floor goes by it (5-4: 0.53 to 0.58).
+(2) Polite chairs bob on the stage's time (5-2 Normal: one chair back read 0.00 in one run, 1.00 in others). (3) The camera kept showing a landing from the last place: he was judged at
+the screen's EDGE for 5-2's first 3,400 px or so, and wherever looked at alone (1.00 alone, 0.57 whole). (4) It did not wait for the place's pictures. So the old "0 red" on 5-1 to 5-4 was partly
+read from the wrong view. Now: two whole runs of 5-2 sideways, both settings, 418 rows, the same in every field; alone and whole the same.
+
+**Read again with the cured tool** (floorsee-1223.txt), 4-9 and 5-1 to 5-4, both settings, both shapes: 0 RED, 6 LOOK (0.47 to 0.58). The lowest, 5-4 upright x 6,777, opened: a drawn bough,
+green on dim flowers; it could stand off better. NOT judged by it: 43 of 5-4's stretches are shut at the start (singing leaves). NOT run: other stages.
