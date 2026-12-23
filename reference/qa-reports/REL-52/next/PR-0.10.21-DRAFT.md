@@ -1,9 +1,6 @@
-<!-- DRAFT (REL-52, 12-23), read against 852382d716d0e8028e383bc7c2d853fd9595ce81; the head that ships, d9f4d86501a1b1b388415d2a08f3b6daf543b54f, moves no game file over it. From the dry-run candidate b3ffceed2 to it the game's own changes are five: the stuck light's cure
-     (scenery.ts, stripAside.ts), 5-7's far limbs (one picture), one petal in 5-9, the version, What's New. A line taken from a lane's report is REPORTED. Every [FILL] waits for a result on the head.
-     No pull request is opened from this: only on Matt's word. -->
 # Release 0.10.21: all the way up to her parlour (5-5 to 5-9 rebuilt)
 
-**Candidate:** `t-eng-w5join`, frozen at `d9f4d86501a1b1b388415d2a08f3b6daf543b54f`. Its full candidate run: 51411429661, 30 of 31 jobs green; the one red is artUse case 1, below. Built on 0.10.20 (PR #97, main `ba83039a1708e9db2fc63feadcbb327c9171e13c`).
+**Candidate:** `t-eng-w5join`, frozen at `{{HEAD}}`. Its full candidate run: {{CI_RUN}}, {{CI_LINE}} Built on 0.10.20 (PR #97, main `ba83039a1708e9db2fc63feadcbb327c9171e13c`).
 **Merging:** please use **"Create a merge commit"** (the other two buttons would stop the live site from publishing).
 
 ## What a player gets
@@ -65,8 +62,7 @@ Five new hand-made stages. They take the place of the old 5-5 to 5-9, which are 
 - **5-9: no test notices a room that makes him stand and wait.** The time test asks only that the model never says longer than a real play. A second row comes after this release. (CHECKED, REL-52)
 - **Known and not in this release:** World 7's backdrop has a carved head that looks like a holy figure; it is being painted over for the next release. 5-2's line "You'd be a chair. Forever." comes late; its
   cure (`a5264ce93`) is for the next one too. (REPORTED by the lead)
-- **One red, artUse case 1:** eight pictures in World 5's sheet that no level draws (cakeTier, cocoonHanging, cocoonHangingTorn, cupcake, wrappedArmchair2, wrappedChair, wrappedChair2, wrappedCup). They are left
-  from the old stages; a player never sees them. [FILL: Matt's word, and what was done]
+{{PICTURES}}
 
 **Speed.** 5-6 and 5-7 draw faster than the levels they replace; 5-5 upright is heavier than the old one, about the same as 4-3.
 (The lead's line.) REL-51 walked each level whole on `d9f4d8650`, in turns with 4-3 and with the old level. The machine has no graphics chip, so only the ratios count. Middle frame / slowest twentieth; our
@@ -95,12 +91,13 @@ The last hash of each lane, from ENG-W5JOIN:
 
 ## The checks
 The readings on `852382d71` count for the head that ships: over it `d9f4d8650` changes no game file, only two of the checks' lists of known debt, both shorter (paintcheck's by 173 cured entries, the
-difficulty meter's by ten beats whose pieces are gone), and a report.
+difficulty meter's by ten beats whose pieces are gone), and a report. {{OVER}}
 
 | Check | On | By | Result |
 |---|---|---|---|
+{{CI_ROW}}| the five new levels, played on the test link | | Matt, 12-23, 6:12 PM ET | "they're good to go" (REPORTED by the lead) |
 | the whole test suite and every gate, CI 51411429661 | `d9f4d8650` | CI, 1:50 to 2:54 PM ET | 30 of 31 jobs green. Tests, shards 1 to 6: 1223 / 1281 / 1301 / 1385 / 1307 / 1311 = **7,808**, 7,806 pass, 1 todo (R-165.312, as always), **1 fail: artUse case 1** (shard 4). By name against 0.10.20's run 51244576384: **+385 / -126**; the 126 are the old 5-5 to 5-9's and their pieces', and a few rewritten under a new name (CHECKED, REL-52, in both logs) |
-| the dry run, 1,108 test files in four shares | `b3ffceed2` | REL-52, ENG-W5JOIN, ENG-W5T, REL-51 | four red files: artUse 1 (open), w5ReachPieces 5, labelSafe 3, roomLines 3 and 3b (three tests that stood at an older place of the levels, each put right by its lane) |
+| the dry run, 1,108 test files in four shares | `b3ffceed2` | REL-52, ENG-W5JOIN, ENG-W5T, REL-51 | four red files: artUse 1 (the eight pictures), w5ReachPieces 5, labelSafe 3, roomLines 3 and 3b (three tests that stood at an older place of the levels, each put right by its lane) |
 | the full run by hand, 1,108 test files in five shares | `852382d71` | REL-52, ENG-W5JOIN, ENG-W5T, REL-51, DIRECT-56 | 1,107 green, the same one red; 7,807 cases (added up by ENG-W5JOIN) |
 | the 200 calibration runs of the test players | `d9f4d8650` | ENG-W5JOIN | 9 of 9, every run as committed (REPORTED) |
 | 5-1 to 5-4 and 4-9 beside the live game, both settings, both shapes | | DIRECT-58 | nothing worse (REPORTED) |
