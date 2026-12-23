@@ -24,7 +24,17 @@ Not the bar's own measure: that is a walk side by side. 4-3 alone read 21.6, 23.
 
 ## Two commits, on purpose
 1. `a8a50e499eda38f02346bbba42bc9c7c8b332645`: the tool and the thorn roots. World 6 only.
-2. `ec5fd2a77c457507906238760f75e85199631539`: the ground, in EVERY world. It changes a standing rule: ENG-PERF47 left squares with paint whole, because a cut one came out up to 6 of 255 different on a graphics chip. Two tests said so and now say: all its paint, px for px, nothing twice. In 4-3 I measured at most 1 of 255; **on a real graphics chip I measured nothing.** The lead's to take or leave.
+2. `ec5fd2a77c457507906238760f75e85199631539`: the ground, in EVERY world, and `30063e3237b7696fee100c61056a0b417e9cfbaf`: its tests with a number in them. ENG-PERF47's rule (a square with paint is stamped whole, because a cut one came out up to 6 of 255 different on a graphics chip) goes out by the lead's word of 5:28; the reason stands in `groundInk.test.ts`. In its place: never more than 9 of 255 from the whole square, still and through a zoom, with four planted bad cuts that go red (`headlessStamps.ts`). Three faults planted in the code itself go red too.
 
-CHECKED: 80 tests of both, types, generality. NOT run: the lock on this base, drawcheck, a phone.
+**Other worlds, frozen frame against frozen frame, 14 places each:**
+| | most apart, of 255 | ms before | after |
+|---|---|---|---|
+| 1-3 upright | 4 | 19.9 | 18.7 |
+| 3-4 sideways | 4 | 30.8 | 29.1 |
+| 5-1 upright | 6 | 19.4 | 18.3 |
+| 4-42 sideways (the old rule's own stage) | 1 | 38.1 | 36.6 |
+
+Stills, the worst place of each: `w67/worlds-1-5-3-whole-cut-difference.jpg`. All of this on this machine's software drawing; **on a real graphics chip I measured nothing.**
+
+CHECKED: 80 tests of both, types, generality. Lock on ec5fd2a77: 102 of 102 live stages unchanged. Draw check on it with 6-7 in: 6-7, 4-3 and 4-42 pass. NOT run: a phone.
 Tools: `w67/mill.mjs.txt` (every drawing timed, and what of it is seen), `w67/cut.mjs.txt` (old against new).
