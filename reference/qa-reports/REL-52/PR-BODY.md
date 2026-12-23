@@ -29,17 +29,24 @@
 Frame times are a software renderer's, with no phone behind them: read one side against the other, never the milliseconds alone. Whole walks, full picture size, live and new in turns (`tools/perf/pairwalk.mjs`).
 - **Over our bar of 1.2 times 4-3's middle frame:** 5-4 at 1.52 upright and 1.29 sideways, 5-1 upright at 1.27, 5-3 upright at 1.22. Against 0.10.19: 5-1 is
   3 to 4% faster at the middle, 5-3 is 3 to 6% slower and 5-4 is 3 to 9% slower; 5-1, 5-2 and 5-4 have a clearly lower p95, 5-3 the same.
-- **4-9 is slower than 0.10.19's:** upright 1.63 times at the middle (1.46 times 4-3), sideways 1.25 times (0.80 of 4-3).
+- **4-9 upright is over the bar and slower than 0.10.19's:** 1.32 times 4-3's middle frame (29.8 ms against 22.5; 19.0 on 0.10.19), p95 1.07 times;
+  929 of its 3,689 frames over 33 ms (0.10.19: 40), 32 over 50 ms (0.10.19: 2). (Measured by ENG-SPIREFOOT on its own cut, REPORTED; this lane's walk on the candidate goes beside it.)
+- **4-9's far cloud:** nothing is drawn under its solid part any more; 12 of 241 million pixels differ, by 1 of 255, inside the cloud: no difference a person can see. (REPORTED by ENG-SPIREFOOT, accepted by the lead.)
 - **Single slow frames, over 85 ms, are still there in 5-1 and 5-2**, one each at the same places as on 0.10.19: 5-1 upright near x 24,500 (the longest), 1,720 and 2,100, sideways at 1,355, 1,754 and 31,670; 5-2 at 2,152 upright and 1,753 sideways. Their cause is not found.
 
 ## Merged into this branch
 - ENG-W5E `f0c7c1936af189a595b405e5384be6ddd3c9670f` (with ENG-LIGHT's light and mist), ENG-SPIREFOOT `aac81adbc6ee79581d049d29a62e3939037aa78f` (one clash, an import line, both names kept),
-  ENG-STEPFOOT `5881719cb0a7f4ebf9a8906677d94d52b683d898` and `5109c5df7a6bb2037b5a0097d86d08414afe9501`, ENG-W5D `2e2493dc2eddcead30631e7397d20510aa1485c4` and `b43dfa2ae161fdac002edc1e2ef851165da71c71`.
+  ENG-STEPFOOT `5881719cb0a7f4ebf9a8906677d94d52b683d898` and `5109c5df7a6bb2037b5a0097d86d08414afe9501`, ENG-W5D `2e2493dc2eddcead30631e7397d20510aa1485c4` `b43dfa2ae161fdac002edc1e2ef851165da71c71` (the armchair)
+  and `46e91ba5b6a53b2c485e8c7242a83bc9876647f4` (floorsee, a tool), ENG-W5E `e2f01183a27e82c5639c5b1e9c963613d6713ea3` (World 5's light laid once, not stretched every frame),
+  ENG-SPIREFOOT `dfdd7742c1aa9899e382d0da7659143222f3202d` (the far cloud).
 - Picked: ENG-SPIREFOOT `893164eb2595884e3abbbb7270786eb4ae918f6f` (the buttress picture and one value).
-- Mine: one drawing of the silk (protoArt.ts uses hungSilk.ts), two descriptions put right, the version and the words, the walk tool.
+- Mine: one drawing of the silk (protoArt.ts uses hungSilk.ts), two descriptions put right, the unlit flag's glow with its test,
+  the version and the words, the walk tool.
 
 ## The checks
-To be filled from the frozen head's run.
+To be filled from the candidate's run.
+
+`tools/perf/floorsee.mjs` (can every floor be seen where he stands?) is new and is NOT in CI yet: it is run by hand on 4-9 and 5-1 to 5-4, both settings, both shapes.
 
 ## Play Store §6
 To be filled on the frozen head.
