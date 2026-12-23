@@ -1,4 +1,4 @@
-# 6-9 "Everybody Was There" (DIRECT-69, built by SCOUT-W6). State at 5:59 PM, 12-23: road and lines done; 40 seeds and the lock running
+# 6-9 "Everybody Was There" (DIRECT-69, built by SCOUT-W6). State at 6:05 PM, 12-23: DONE at c2e4d6599, upright frame time still owed (open item 2)
 
 **One idea.** The roof of leaves is shut. He hangs on a vine, his weight folds a leaf as big as a house open, light falls in, the gray turns to water, and somebody was sitting there in the dark all along.
 The level is `src/game/direct/level69.ts`, its test `src/game/directLevel69.test.ts`, the plan and the lead's rulings `PLAN.md`.
@@ -37,9 +37,9 @@ Four leaps of 160 across and 76 up (Easy: the low ones) stand on the road, ruled
 | lines, 8 whole plays | all five up for their whole reading time (logs/lines-read.txt) |
 | engine generality, registry, paint check (on 018ea0485, the same road) | PASS |
 | draw check, both shapes (on 018ea0485) | PASS (logs/draw-check.txt) |
-| bots, seeds 1-40, both settings, touch | RUNNING |
-| lock against 112f92b07 (on 018ea0485) | RUNNING |
-| the unit tests that touch this level | RUNNING |
+| bots, seeds 1-40, both settings, touch | 359 of 360 home by themselves (the expert plays Normal only), quickest 158.9 s. The one: the Easy kid, seed 11, misses the leap at x 5,023 three times the same way and is lifted over (logs/bots-40-seeds-touch.txt). The fake input, second in the bar, is not finished |
+| lock against 112f92b07 (on 018ea0485) | 3,264 builds of 102 stages: only 6-9 moved |
+| the unit tests that touch this level (on 018ea0485) | 45 of 47 files through, 1 red: artUse (open item 3) |
 | frame time against 4-3 | sideways 1.16x the middle, 1.19x p95 on bcb5be235 (under 1.2); upright: open item 2 |
 
 The whole unit suite was NOT run here to its end: the lead stopped it at 5:36 PM (86 files through, none red); it runs once, on ENG-W6A's joined head.
