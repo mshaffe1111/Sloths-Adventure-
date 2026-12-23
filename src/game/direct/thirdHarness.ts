@@ -60,7 +60,7 @@ export function thirdToyLayout(_s: Setting, from = 0): DirectLayout {
       name: 'beside the green water', x0: 0, x1: width, floors, beams, petals,
       climbStones: [{ x0: P.x0, x1: right, stones: [0, 1, 2].map((i) => ({ places: P.places.filter((_, n) => n % 3 === i), ...(i === 2 ? { sleepy: T.sleepy } : {}) })) }],
       // the green water comes out of the nose and runs down the whole shaft
-      wallWater: [{ x0: P.x0 + 182, x1: P.x0 + 238, top: P.ys[STOREYS.length - 1] - 40, bottom: base, foot: 'pool', stone: [182 + T.wall + T.room, 182] }],
+      wallWater: [{ x0: P.x0 + 182, x1: P.x0 + 238, top: P.ys[STOREYS.length - 1] - 40, bottom: base, foot: 'pool', stone: [182 + T.wall + T.room + 120, 182] }],
       noses: STOREYS.flatMap((s, k) => (s.nose ? [{ x: P.x0 + s.nose.x, y: P.ys[k] - s.nose.over, rise: s.nose.up - s.nose.over }] : [])),
     }],
   };
