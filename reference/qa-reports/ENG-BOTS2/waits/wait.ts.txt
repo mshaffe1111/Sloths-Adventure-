@@ -1,0 +1,24 @@
+// where he stands: _wait.ts stage seeds bots settings out  -> every stretch over 5 s inside a 30 x 30 px box
+import fs from 'node:fs';
+import { firstTimer } from './firsttimer.ts';
+import { CAST_BOTS } from './castBots.ts';
+const [stage, seeds, jobs, out] = process.argv.slice(2);
+const [a, b] = seeds.split('-').map(Number);
+for (const j of jobs.split(',')) { const [bot, set] = j.split(':'); for (let seed = a; seed <= (b ?? a); seed++) {
+  const lock = `${out}.${stage}.${bot}.${set}.${seed}.lock`; try { fs.writeFileSync(lock, '', { flag: 'wx' }); } catch { continue; }
+  const T: number[][] = []; let who: any = null, last = '';
+  const how: Array<[number, string]> = [];
+  const r = firstTimer(stage, seed, (CAST_BOTS[bot] as any)[set], { cap: 1200, dotSetting: true, realInput: true, onFrame: (sim: any, me: any) => { who = me; const p = sim.p; T.push([sim.t, p.x, p.y, p.grounded ? 0 : p.climbing ? 1 : p.isVineSwinging ? 2 : p.hanging ? 3 : 4]); } } as any);
+  const waits: any[] = [];
+  let i = 0;
+  while (i < T.length) {
+    let x0 = T[i][1], x1 = x0, y0 = T[i][2], y1 = y0, k = i;
+    while (k + 1 < T.length) { const [, x, y] = T[k + 1]; const nx0 = Math.min(x0, x), nx1 = Math.max(x1, x), ny0 = Math.min(y0, y), ny1 = Math.max(y1, y); if (nx1 - nx0 > 30 || ny1 - ny0 > 30) break; x0 = nx0; x1 = nx1; y0 = ny0; y1 = ny1; k++; }
+    const d = T[k][0] - T[i][0];
+    if (d > 3) { const mid = T[(i + k) >> 1]; const t0 = T[i][0], t1 = T[k][0];
+      waits.push({ x: Math.round((x0 + x1) / 2), y: Math.round(mid[2]), t: +t0.toFixed(1), d: +d.toFixed(1), st: mid[3], to: T[Math.min(T.length - 1, k + 45)].slice(1, 3).map(Math.round),
+        lines: (who.dot.shown as any[]).filter((q) => q.t0 < t1 && (q.t1 ?? q.t0 + 4) > t0).map((q) => `${(q.t0 - t0).toFixed(1)}: ${String(q.text ?? q.line ?? '').slice(0, 70)}`) }); i = k + 1; }
+    else i++;
+  }
+  fs.appendFileSync(out, JSON.stringify({ stage, bot, set, seed, end: r.end, time: r.time, rescues: r.rescues, lives: r.harms.length, waits }) + '\n');
+} }

@@ -1,0 +1,8 @@
+import '../../src/game/headlessDom.ts';
+import { DIRECT_LEVELS } from '../../src/game/direct/registry.ts';
+import { steamOf, steamPeriod } from '../../src/game/w5Dare.ts';
+const [id, xs] = process.argv.slice(2);
+for (const s of ['normal','easy'] as const) { const L: any = (DIRECT_LEVELS[id].layouts[0] as any)[s];
+  for (const b of L.beats) for (const r of b.steam ?? []) { const q: any = steamOf(r, s === 'easy'); if (q.breath) { const k = q.breath; console.log(id, s, 'POT x', Math.round(r.x), 'floor', Math.round(r.floor), 'round', steamPeriod(q).toFixed(1), 'from thinning to the next pour', (k.thin + k.sink + k.rest + k.rattle).toFixed(1), 'of it dead', (k.sink + k.rest + k.rattle).toFixed(1)); } else console.log(id, s, 'steady pot x', Math.round(r.x)); }
+  for (const x of xs.split(',').map(Number)) { const o: string[] = []; for (const b of L.beats) { for (const [k, v] of Object.entries(b)) if (Array.isArray(v) && !['floors','petals','hearts'].includes(k)) for (const q of v as any[]) { const p = q.x ?? q.x0 ?? q.at?.[0]?.x; if (p !== undefined && Math.abs(p - x) < 420) o.push(`${k}${q.kind ? ':' + q.kind : ''}${q.id ? '#' + q.id : ''}@${Math.round(p)}${q.x1 ? '..' + Math.round(q.x1) : ''},${Math.round(q.floor ?? q.y ?? q.bottom ?? q.at?.[0]?.y ?? 0)}${q.text ? ' "' + q.text.slice(0, 50) + '"' : ''}`); } }
+    const bn = L.beats.filter((b: any) => x >= b.x0 - 5 && x <= b.x1 + 5).map((b: any) => b.name).slice(0, 4); console.log(' ', s, x, '[', bn.join(' | '), ']', o.slice(0, 14).join('; ')); } }
