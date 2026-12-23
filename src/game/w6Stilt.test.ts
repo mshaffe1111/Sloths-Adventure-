@@ -1,7 +1,7 @@
 /** WORLD 6'S STILTS (w6Stilt.ts): one post with no joint in it, lashed under its deck, behind what it stands behind, its foot gone in the water */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { footPlain, shaftWalk, STILT, type Stilt } from './w6Stilt.ts';
+import { footPlain, shaftWalk, STILT, stiltCut, type Stilt } from './w6Stilt.ts';
 import { OpenWaterPiece } from './pieces/openWaterPiece.ts';
 import type { GeneratedStage } from './stageGenerator.ts';
 
@@ -42,4 +42,7 @@ test('on the ground its foot goes on into the earth in front of it; at the very 
   const at = (x: number) => s.stilts.find((q) => q.post.x === x)!;
   assert.ok(at(1200).post.foot > 1590 && !at(1200).edge);
   assert.ok(at(1004).edge && at(1004).wet === 0 && at(1004).post.foot > 1600);
+});
+test('no post is drawn from a picture more than 2.5 times its size (the draw check counts those), the thinnest the levels lay among them', () => {
+  for (const w of [14, 16, 20, 23, 24, 25, 28, 40, 62]) { const k = w / STILT.w; assert.ok(stiltCut(k) / k <= 2.5 && stiltCut(k) / k >= 0.99, `${w} wide: ${(stiltCut(k) / k).toFixed(2)}`); }
 });
