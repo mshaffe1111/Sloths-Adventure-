@@ -204,6 +204,8 @@ export function build59(s: Setting, only?: readonly string[]): Built59 {
   way.push({ x: 6110, y: y(3479), rope: true });
   by([6190, 3479], [W.exit, 3479]);
   oneFloor(beats);
+  // (Easy: a heart at every flag, on the far side of any petal there: the lead, 12-22)
+  if (s === 'easy') for (const b of beats) if (b.flags) b.hearts = b.flags.map((q) => ({ x: q.x + ([46, -46, 70, -70, 100].find((k) => beats.every((o) => !(o.petals ?? []).some((r) => Math.abs(r.x - q.x - k) < 60 && Math.abs(r.floor - q.floor) < 60)) && beats.some((o) => (o.floors ?? []).some((f) => Math.abs(f.y - q.floor) < 1 && q.x + k > f.x0 + 20 && q.x + k < f.x1 - 20))) ?? 46), floor: q.floor }));
   return { layout: { width: W.width, height: W.height, spawn: { x: W.spawn, floor: W.foot }, exit: { x: W.exit, floor: y(3479) }, light: [{ x: 0, mood: 'candles' }], beats }, rooms, way };
 }
 export const LEVEL_59: DirectLevel = { id: '5-9', layouts: [{ normal: build59('normal').layout, easy: build59('easy').layout }] };
