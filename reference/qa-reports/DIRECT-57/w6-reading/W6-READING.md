@@ -34,3 +34,11 @@ All three also open the same way: clear water first, gray after. Fair teaching o
 
 **A caution:** these bots go for the way on. A curious child may knock a fruit or drop in the water more often than they do.
 **Not done:** Easy was not watched; nor was the upright play of 6-1 past x 25,100: there the page and the recorded play part by 48 px, near the crux. My guess, not checked: the look along the row that only upright has.
+
+## 6-1 again, only what changed, at `8a3738a40cab117ac92e82d3a115eb5a9f455025`
+Watched upright, start to door (249 s, page and recording never apart; so I have now seen the crux and the end upright). Sideways I looked at the treasure only.
+- **The treasure works for the eye** (f5062, x about 20,130): a heart under a dome of petals in clear blue water, in the picture in both shapes the moment he steps on the boards. The child had three hearts of five there. I wanted it.
+- **Nobody took it:** 0 of 13 (child 6, kid 4, adult 3). The bots do not want things, so this does not say what a child does. In the play I watched, the boards went and he landed on the root in the middle (f5152), the heart behind him to the left. A child has to turn round and drop in; it is one step.
+- **The early gap is good** (f742 to f832): the long flat walk I was bored on now has one otter that can reach him.
+- **Hearts lost, seeds 1 to 4:** child 3, 2, 4, 2; kid 2, 0, 1, 1; adult 0, 0, 0, 0.
+- **Something I must take back a little:** I wrote that `lookAlong` makes upright recordings part from the page at the crux. The row is still in this version, and this recording did not part. I saw no look in my stills either (one every 3 seconds), so perhaps it did not run in this play. I do not know the cause for certain.
