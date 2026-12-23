@@ -97,6 +97,8 @@ export const SAME_CHAIR = 180;
  */
 /** how much later the second flower of room 8 breathes (of a breath) */
 const LATE = 0.5;
+/** the hollow under room 8 lies this far under its door (px) */
+export const HOLLOW = 190;
 const VIEW = { door: 226, floor: 102, up: [56, 112, 168], x: [148, 238, 328], w: 76 } as const;
 type Petals = { up: readonly number[]; x: readonly number[]; w: number; floor: number };
 const view = (name: string, flowers: ReadonlyArray<{ x: number; up: number; phase?: number; petals: readonly number[]; pool: [number, number] }>, P: Petals = VIEW) => (a: At, _s?: Setting, near = true): Made => ({
@@ -118,7 +120,11 @@ const oneLeap: MakeRoom = (a, s, near) => (easy(s) ? oneLeapEasy : oneLeapNormal
  *  jumps of 4 and 7 before its light goes too (Easy: three petals, stairs to the door) */
 const twoFlowersEasy = view('8 the view, two flowers', [{ x: 76, up: 0, petals: [0, 1], pool: [90, 290] }, { x: 428, up: VIEW.door, phase: 0.5, petals: [2], pool: [280, ROOM.w] }]);
 const twoFlowersLow = view('8 the view, two flowers', [{ x: 76, up: 0, petals: [0], pool: [90, 235] }, { x: 428, up: VIEW.door, phase: LATE, petals: [1], pool: [235, ROOM.w] }], { up: [36, 70], x: [184, 290], w: 72, floor: 102 });
-const twoFlowers: MakeRoom = (a, s, near) => (easy(s) ? twoFlowersEasy : twoFlowersLow)(a, s, near);
+const twoFlowers: MakeRoom = (a, s, near) => {
+  const r = (easy(s) ? twoFlowersEasy : twoFlowersLow)(a, s, near);
+  // (a hollow under it, its floor a miss lower than the room: over no floor at all the mist stood as a dark slope from the low bank to the high one)
+  return { ...r, beat: { ...r.beat, floors: [...r.beat.floors!, ground(a, 100, ROOM.w, -HOLLOW)] } };
+};
 /** the card's words, in the empty room, the same room and on the last table */
 export const NAME_CARD = 'Mr. Pokey';
 /** the card with his name, past the chair, in the same place in both: by the door it stood in front of him */
@@ -140,6 +146,8 @@ const round: MakeRoom = (a, s, near) => ({
   beat: {
     floors: [...(near ? [slab(a, 0, ON, 0, 260)] : []), easy(s) ? shelf(a, 286, 362, 96) : { ...shelf(a, 290, 362, 70), crumble: true }, ground(a, 390, ROOM.w + REST, 236)],
     butlers2: [{ kind: 'pour', x0: a.x(90), x1: a.x(212), floor: a.y(0), perch: a.y(200), stands: 'left', id: 'round' }],
+    // (from the bough the ledge is two jumps up: a petal at the top of the first, one at the top of the second)
+    petals: [[348, 150], [372, 236]].map(([x, up]) => ({ x: a.x(x), floor: a.y(up), n: 1 })),
   },
 });
 /** 11 THE SAME ROOM: what 9 taught him (hop over it, it is just a chair) seats him here. The highest ledge the piece was flown at */
@@ -167,14 +175,18 @@ const last: MakeRoom = (a) => ({
     moons: [{ x: a.x(418), floor: a.y(352), pool: { x0: a.x(120), x1: a.x(ROOM.w) }, steps: [{ x: a.x(236), y: a.y(292), w: 72, only: 'light' as const }] }],
   },
 });
-/** 13 ITS ANSWER, the crux: the same tune mirrored, back over his own head; and from its far bark the one long leap he has learned, 200 px across, onto a petal
- *  that is there only in the light, and off it to the door before it goes (Easy: the petal nearer and lower, but past his reach from the third leaf: nearer still, he stood on that leaf for the light until it folded under him) */
+/** 13 ITS ANSWER, THE CRUX (the lead, 12-23): the same tune mirrored, back over his own head; from its far bark the long leap he has learned, 204 px across, onto a
+ *  petal that is there only in the light; and off it by two jumps to a door as high over it as in 4 and 7, before the light goes. He may stand on the far
+ *  bark and watch the light as long as he likes (Easy: the petal nearer, wide, and a low door, but past his reach from the third leaf: nearer still, he stood
+ *  on that leaf for the light until it folded under him) */
 const answered: MakeRoom = (a, s) => {
-  const e = easy(s), px = e ? 140 : 124, up = e ? 240 : 290, w = e ? 96 : 72, door = up + 60;
+  const e = easy(s), px = e ? 140 : 124, up = e ? 240 : 195, w = e ? 96 : 72, door = e ? 300 : 361;
   return {
     name: '13 and the leap', rise: door, way: [[138, 50], [226, 100], [314, 150], [405, 200], [240, up + 60], [px, up]], top: door + 97, low: 2, door: 45, left: true,
     beat: {
       floors: [shelf(a, 0, 90, 0), shelf(a, 364, 446, 200), shelf(a, 0, 58, door)],
+      // (the leap, the petal and the two jumps are one move, and the petals draw it: from the far bark he sees them, the light and the door in one view)
+      petals: (e ? [[250, 290]] : [[300, 262], [215, 262], [84, 262]]).map(([x, up]) => ({ x: a.x(x), floor: a.y(up), n: 1 })),
       pads: [{ id: 'mirror', echo: 'last', at: LEAF.right.map((x, i) => ({ x: a.x(x), y: a.y(LEAF.up * (i + 1)) })) }],
       moons: [{ x: a.x(20), floor: a.y(door), pool: { x0: a.x(0), x1: a.x(px + 60) }, steps: [{ x: a.x(px), y: a.y(up), w, only: 'light' as const }] }],
     },
