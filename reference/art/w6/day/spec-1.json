@@ -68,19 +68,6 @@
    ]
   },
   {
-   "name": "noseface",
-   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, clean dark brown outline, soft rounded shading, one soft light from the upper left, old temple colours, weathered stone with moss and hairline cracks, one very BROAD low stone face, much wider than it is high, like a great squashed toad-shaped boulder set in a wall, seen exactly from the FRONT, sorry for itself and stuffed up with a bad cold: smooth dark brown-green river stone, two thick bushy tufts of green moss for eyebrows slanting sadly, two big puffy closed eyelids, a small unhappy crooked mouth, and in the middle low down one ENORMOUS swollen nose like a broad flat potato, with hardly any bridge, its thick round tip sticking out toward us: the upper side of that tip is a wide FLAT level shelf, and right under the shelf are two round dark nostrils, moss all over its head, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain bright magenta pink background",
-   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, sloth, monkey, sky, clouds, cropped, cut off, gradient background, scenery behind, floor, cast shadow, three-quarter view, perspective, top view, human, man, woman, real religious figure, buddha, topknot, hair curls, long earlobes, crown, halo, moai, easter island, totem, tall face, long face, solemn, noble, gray blocks, cracks in a grid, teeth, body, neck, ears, angry, open eyes, pointed nose, long nose bridge, side view, water, statue",
-   "w": 1408,
-   "h": 1024,
-   "seeds": [
-    11,
-    23,
-    37,
-    51
-   ]
-  },
-  {
    "name": "golemface",
    "src": "file:refs/golem.png",
    "prompt": "The same enormous stone face as in the picture, exactly: the same blocks, cracks, brow, nose, jaw, size and place. Change only this: he is deep asleep: both eyes are shut under heavy plain stone eyelids, no light in them, his brow is smooth and not angry, his mouth is a small quiet line; soft gray morning light, no blue glow",
@@ -96,7 +83,8 @@
    "seeds": [
     11,
     23,
-    37
+    37,
+    51
    ]
   },
   {
@@ -114,7 +102,8 @@
    ],
    "seeds": [
     11,
-    23
+    23,
+    37
    ]
   },
   {
@@ -204,7 +193,8 @@
    ],
    "seeds": [
     11,
-    23
+    23,
+    37
    ]
   },
   {
@@ -296,7 +286,8 @@
    ],
    "seeds": [
     11,
-    23
+    23,
+    37
    ]
   },
   {
@@ -478,7 +469,8 @@
    "h": 512,
    "seeds": [
     11,
-    23
+    23,
+    37
    ]
   },
   {
@@ -489,7 +481,8 @@
    "h": 1024,
    "seeds": [
     11,
-    23
+    23,
+    37
    ]
   },
   {
@@ -546,20 +539,8 @@
    "h": 1536,
    "seeds": [
     11,
-    23
-   ]
-  },
-  {
-   "name": "ledges",
-   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, clean dark brown outline, soft rounded shading, one soft light from the upper left, old temple colours, weathered stone with moss and hairline cracks, three separate small thick stone ledges far apart from one another in a row, each with one small simple sleeping face carved low in the middle of its front, eyelids shut: the first is a long ROUND stone like a loaf with fully rounded ends, the second is a SQUARE-cut block with sharp corners, the third is a soft slumped stone with very big heavy drooping eyelids and a tiny yawn-tired mouth; every one has a flat level top, and all three are equally wide and equally high, about two and a half times as wide as high, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain bright magenta pink background",
-   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, sloth, monkey, sky, clouds, cropped, cut off, gradient background, scenery behind, floor, cast shadow, three-quarter view, perspective, top view, human, man, woman, real religious figure, buddha, topknot, hair curls, long earlobes, crown, halo, moai, easter island, totem, open eyes, body, water, two faces on one stone, sloping top, four stones",
-   "w": 1536,
-   "h": 640,
-   "seeds": [
-    11,
     23,
-    37,
-    51
+    37
    ]
   },
   {
@@ -817,7 +798,8 @@
    ],
    "seeds": [
     11,
-    23
+    23,
+    37
    ]
   },
   {
@@ -899,78 +881,6 @@
    "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, head, face, sitting, weapon",
    "w": 1024,
    "h": 1536,
-   "margin": 0,
-   "pad": [
-    200,
-    200,
-    200
-   ],
-   "seeds": [
-    11,
-    23
-   ]
-  },
-  {
-   "name": "ledgesawake",
-   "src": "file:out/pick-ledges.png",
-   "prompt": "The same three small stone ledges as in the picture, exactly: the same stones, places, colours and outline, on the same flat plain background. Change only this: the three little faces have woken up: the eyes of the round one and of the square one are wide open, round and warm amber; the third, sleepy one has its eyes only HALF open under its heavy eyelids",
-   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, closed eyes, angry, blue light",
-   "w": 1536,
-   "h": 640,
-   "margin": 0,
-   "pad": [
-    200,
-    200,
-    200
-   ],
-   "seeds": [
-    11,
-    23
-   ]
-  },
-  {
-   "name": "noseopen",
-   "src": "file:out/pick-noseface.png",
-   "prompt": "The same great stone face as in the picture, exactly: the same stone, nose, moss eyebrows, outline, size and place, on the same flat plain background. Change only this: it has just woken up, surprised: both eyes are wide OPEN, big, round and warm amber, both looking at the tip of its own nose; the moss eyebrows are pulled up",
-   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, closed eyes, angry, blue light, water",
-   "w": 1408,
-   "h": 1024,
-   "margin": 0,
-   "pad": [
-    200,
-    200,
-    200
-   ],
-   "seeds": [
-    11,
-    23
-   ]
-  },
-  {
-   "name": "nosebreath",
-   "src": "file:out/pick-noseface.png",
-   "prompt": "The same great stone face as in the picture, exactly: the same stone, nose, moss eyebrows, outline, size and place, on the same flat plain background. Change only this: it is just about to SNEEZE and draws a long breath: both eyes narrowed to thin slits, the moss eyebrows pulled up high, both nostrils blown up very wide and round, the mouth a little open; the flat upper side of its nose tip stays exactly where it is",
-   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, wide open eyes, angry, teeth, water, spray",
-   "w": 1408,
-   "h": 1024,
-   "margin": 0,
-   "pad": [
-    200,
-    200,
-    200
-   ],
-   "seeds": [
-    11,
-    23
-   ]
-  },
-  {
-   "name": "nosesneeze",
-   "src": "file:out/pick-noseface.png",
-   "prompt": "The same great stone face as in the picture, exactly: the same stone, nose, moss eyebrows, outline, size and place, on the same flat plain background. Change only this: it SNEEZES: both eyes squeezed tight shut with wrinkles round them, the moss eyebrows pressed down, the nostrils wide, the mouth pulled crooked; no water and no spray, only the face",
-   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, open eyes, angry, teeth, water, spray, drops",
-   "w": 1408,
-   "h": 1024,
    "margin": 0,
    "pad": [
     200,

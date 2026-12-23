@@ -165,7 +165,8 @@
    "h": 512,
    "seeds": [
     11,
-    23
+    23,
+    37
    ]
   },
   {
@@ -176,7 +177,8 @@
    "h": 1024,
    "seeds": [
     11,
-    23
+    23,
+    37
    ]
   },
   {
@@ -233,20 +235,8 @@
    "h": 1536,
    "seeds": [
     11,
-    23
-   ]
-  },
-  {
-   "name": "ledges",
-   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, clean dark brown outline, soft rounded shading, one soft light from the upper left, old temple colours, weathered stone with moss and hairline cracks, three separate small thick stone ledges far apart from one another in a row, each with one small simple sleeping face carved low in the middle of its front, eyelids shut: the first is a long ROUND stone like a loaf with fully rounded ends, the second is a SQUARE-cut block with sharp corners, the third is a soft slumped stone with very big heavy drooping eyelids and a tiny yawn-tired mouth; every one has a flat level top, and all three are equally wide and equally high, about two and a half times as wide as high, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain bright magenta pink background",
-   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, sloth, monkey, sky, clouds, cropped, cut off, gradient background, scenery behind, floor, cast shadow, three-quarter view, perspective, top view, human, man, woman, real religious figure, buddha, topknot, hair curls, long earlobes, crown, halo, moai, easter island, totem, open eyes, body, water, two faces on one stone, sloping top, four stones",
-   "w": 1536,
-   "h": 640,
-   "seeds": [
-    11,
     23,
-    37,
-    51
+    37
    ]
   },
   {
