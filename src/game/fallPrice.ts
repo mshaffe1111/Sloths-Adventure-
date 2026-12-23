@@ -73,14 +73,14 @@ export class LedgeMemory {
   }
 
   /** where he is set down (feet), having fallen at `fellX`; null: he has stood on no ground since the last forget(). `safe`: what had him reaches some ground too (a
-   *  spear out of the gray, theV.ts): the last place he stood on that it does not reach, a ledge further back if it must be; none he remembers: the last one, as ever */
+   *  spear out of the gray, theV.ts): the last place he stood on that it does not reach, a ledge further back if it must be; none he remembers: null, his flag */
   back(platforms: readonly Platform[], enemies: ReadonlyArray<Pick<Enemy, 'x' | 'y' | 'defeated'>>, fellX: number, safe?: (x: number, feet: number) => boolean): { x: number; y: number } | null {
     while (this.last.length && !this.still(platforms.find((q) => q.id === this.last[this.last.length - 1].id))) this.last.pop();
     for (let k = this.last.length - 1; safe && k >= 0; k--) {
       const at = this.still(platforms.find((q) => q.id === this.last[k].id)) ? this.placeOn(this.last[k], platforms, enemies, fellX, safe) : null;
       if (at) return at;
     }
-    const l = this.last[this.last.length - 1];
+    const l = safe ? undefined : this.last[this.last.length - 1];
     return l ? this.placeOn(l, platforms, enemies, fellX) : null;
   }
   /** a place on that ledge with room for him and nobody by it; with `safe`, one that is, or null */

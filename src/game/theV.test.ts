@@ -566,6 +566,8 @@ test('his wake ends clear of the light, whichever way he whips round; by night h
   onToy(() => {
     const T = vRow('normal'), r = at(T.eOn[1] - 40, LOW), q = piece(r).now[4], w = r.e as unknown as { openW: { hushed(x: number): boolean } };
     run(r, 60, {});
+    // (nothing has him here: had, he would be back at his flag, and this is about the wake)
+    r.safe = true;
     // (a light that goes to and fro past him, as fast as one may, with room for him at both its sides)
     let f = 0, seen = 0, whips = 0, was = q.dir, tail = q.tail;
     const mid = (T.e[0] + T.e[1]) / 2, half = (T.e[1] - T.e[0]) / 2 - 90, light = () => mid + Math.sin((f / 30) * (140 / half)) * half;

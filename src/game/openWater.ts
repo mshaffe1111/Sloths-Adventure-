@@ -35,6 +35,12 @@ export const GRAY_PRICE: FallPrice = 'heart';
  * game promises him was out (ENG-W6A: 6-61). Under a swimmer (SWIM.float, 46), so mud still has him
  */
 export const GRAY_UNDER = 36;
+/**
+ * THE GRAY COSTS A HEART EVERYWHERE HE IS IN IT (the lead, 12-23: he stood chest-deep on 6-1's sunk boards with five hearts, and read-2 learned there that it is
+ * harmless). On firm ground less than GRAY_UNDER down it has him after this long (s), bubbles at his feet and his step held the while; only gray that wets his
+ * feet, no higher than his ankles (px), costs nothing
+ */
+export const GRAY_HOLD = 0.4, GRAY_ANKLE = 12;
 /** the least a bank stands over gray water (px) */
 export const GRAY_LOW = 14;
 
@@ -185,10 +191,23 @@ export const asLaid = <T extends object>(q: T): T => (q as { laid?: T }).laid ??
  */
 export const DECK = 29;
 const DECK_ID = 900000;
+/** how far under plain gray a floor may lie and still be one he could hop out from (px): deeper, no walk ever used it */
+const GRAY_SHELF = 160;
+/** the stage with no floor where gray stands over it higher than his ankles: there it has him (GRAY_HOLD), so no road runs over it */
+export function aboveGray<S extends { openWater?: OpenWaterRow[]; platforms: Platform[] }>(stage: S): S {
+  const gray = (stage.openWater ?? []).filter((r) => r.kind === 'gray' && !r.lights?.length), sunk = (p: Platform, r: OpenWaterRow) => p.type === 'solid' && p.y > r.y + GRAY_ANKLE && p.y <= Math.min(r.bed + 1, r.y + GRAY_SHELF) && p.x < r.x1 && p.x + p.width > r.x0;
+  if (!stage.platforms.some((p) => gray.some((r) => sunk(p, r)))) return stage;
+  const cut = (p: Platform): Platform[] => {
+    let left = [[p.x, p.x + p.width]];
+    for (const r of gray) if (sunk(p, r)) left = left.flatMap(([a, b]) => [[a, Math.min(b, r.x0)], [Math.max(a, r.x1), b]]).filter(([a, b]) => b - a > 1);
+    return left.length === 1 && left[0][0] === p.x && left[0][1] === p.x + p.width ? [p] : left.map(([a, b]) => ({ ...p, x: a, width: b - a }));
+  };
+  return { ...stage, platforms: stage.platforms.flatMap(cut) };
+}
 /** a floor of the view alone, the top of a clear water */
 export const isDeck = (p: { id: number }): boolean => p.id >= DECK_ID;
-export function swimView<S extends { openWater?: OpenWaterRow[]; platforms: Platform[]; collectibles: Array<{ x: number; y: number }> }>(stage: S): S {
-  const rows = stage.openWater ?? [], clear = rows.filter((r) => r.kind === 'clear' || swimsGray(r, rows));
+export function swimView<S extends { openWater?: OpenWaterRow[]; platforms: Platform[]; collectibles: Array<{ x: number; y: number }> }>(whole: S): S {
+  const stage = aboveGray(whole), rows = stage.openWater ?? [], clear = rows.filter((r) => r.kind === 'clear' || swimsGray(r, rows));
   if (!clear.length) return stage;
   let id = DECK_ID;
   const decks: Platform[] = [], beds = new Set<Platform>();

@@ -11655,7 +11655,7 @@ export class GameEngine {
       }
     }
     const lit = price === 'heart' ? this.pieces.map((q) => q.fallBack?.(p.x)).find((q) => !!q) : null; // (ENG-W6LIGHTS: back beside Flicker's lantern)
-    const at = lit ?? (price === 'heart' ? this.ledges?.back(this.platforms, this.enemies, p.x, safe) ?? null : null);
+    const at = lit ?? (price === 'heart' ? this.ledges?.back(this.platforms, this.enemies, p.x, this.openW || safe ? (x, feet) => !this.openW?.grayAt(x, feet) && (safe?.(x, feet) ?? true) : undefined) ?? null : null); // (never into gray water, nor where what had him reaches: else to his flag)
     if (at) this.ledgeBack(at.x, at.y);
     else this.restBack();
     p.hp = hp;
