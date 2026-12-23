@@ -113,7 +113,8 @@ export function build64(s: Setting): DirectLayout {
       hearts: easy ? [...outFlags.map((q) => ({ x: q.x - 60, floor: q.floor })), ...homeFlags.map((q) => ({ x: q.x + 40, floor: q.floor }))] : [f(6325, 277), f(10060, 170)],
       dot: [{ x0: 0, x1: Y64.width, sits: { x: DOOR_64.x + 95, floor: y(DOOR_64.up) }, sleeps: tideMoves('sea', 0), wakes: 400 }],
       lookAlong: [{ ...{ at: DOOR_64.spawn, floor: y(DOOR_64.start) }, path: [[400, y(1130)]], sideways: true }],
-      // (OWED: a fish in each of the last two puddles, the lead's yes of 12-23, once its picture is a dark one: rings: [{ at: 14220, up: 'fish' }, { at: 14865, up: 'fish', every: 3 }])
+      // (a piranha in each of the last two puddles: rings, then up. He looks before he leaps: the lead, 12-23)
+      rings: [{ at: 14220, up: 'piranha' }, { at: 14865, up: 'piranha', every: 3 }],
       // (his own way, out: seen again from over it, going home. Not on the wreck's wood)
       prints: [{ x0: 360, x1: 2150, y0: y(560), y1: y(150) }, { x0: 3700, x1: 16060, y0: y(560), y1: y(150) }],
       digs: [
