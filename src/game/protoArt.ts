@@ -80,6 +80,8 @@ export function setDecoTrunks(t: ReadonlyArray<DecoTrunk> | undefined, leaves?: 
 }
 /** a step down to the next bank this short (px) is a plinth's: its painted end stops at the lower bank's top with no fade */
 const SHORT_STEP = 60;
+/** a step this low on a narrow bank's other side leaves it no pillar: its rock goes over into the earth as a wide bank's does */
+const SOFT_STEP = 120;
 let groundOn = false;
 /** whether this stage paints its banks (engine.ts paintKit): the drawn ground then leaves them to the painted soil (bankPainted) */
 /** the zones the stage's lay stacks a leg under another (groundStack.ts stackZonesOf; engine.ts sets them at a stage's start): over each,
@@ -1403,6 +1405,10 @@ export function drawBankArt(
     //  whole: cut too, it left a straight edge down the bank's middle; and under a low step on its other side, whose piece stops there,
     //  it takes the bank's whole width, or the soil showed between them as a thin line)
     const own = GAPS_MENDED.has(w) && open.left && open.right && p.width < endPieceIn(w, x), hold = pillarHold(w, p, open);
+    // (and a wide bank's rock goes over into the earth in clods, on a bank against a higher one no further in than its own back)
+    //  (a pillar's two rocks meet and stay as they are, but over a low step on its other side the bank is earth all the way across)
+    const other = right ? open.leftStep : open.rightStep, wide = hold === undefined || (other !== undefined && other - p.y < SOFT_STEP);
+    const room = !GAPS_MENDED.has(w) || !wide ? undefined : (right ? open.left : open.right) ? Infinity : p.width;
     if (own) {
       ctx.save();
       ctx.beginPath();
@@ -1422,9 +1428,9 @@ export function drawBankArt(
       }
       ctx.clip();
     }
-    if (lift !== undefined && (cut === undefined || cut > lift)) drawEnd(ctx, w, x, p.y, right, lift, Math.min(46, (lift - p.y) / 2), depth, hold);
+    if (lift !== undefined && (cut === undefined || cut > lift)) drawEnd(ctx, w, x, p.y, right, lift, Math.min(46, (lift - p.y) / 2), depth, hold, room);
     // (a pillar's rock goes out into its soil slowly: it stopped as a block)
-    else drawEnd(ctx, w, x, p.y, right, cut ?? (hold === undefined ? undefined : p.y + 246), short ? 0 : cut === undefined && hold !== undefined ? 95 : undefined, depth, hold);
+    else drawEnd(ctx, w, x, p.y, right, cut ?? (hold === undefined ? undefined : p.y + 246), short ? 0 : cut === undefined && hold !== undefined ? 95 : undefined, depth, hold, room);
     if (own) ctx.restore();
   };
   if (open.bare) return true;
