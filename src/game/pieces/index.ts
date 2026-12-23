@@ -8,6 +8,7 @@
  * Order is the registry's order, every step and every layer, so two pieces never race.
  */
 import { noteScale } from '../plainDraw.ts';
+import { heartRow } from '../heartRow.ts';
 import { PARADE_PIECE } from './paradePiece.ts';
 import { FRIENDS_PIECE } from './friendsPiece.ts';
 import type { DotLight } from '../dotLight.ts';
@@ -117,6 +118,7 @@ PIECE_KINDS.push(ROLLER_PIECE); // (ENG-W6HERD)
 /** the stage's pieces: each kind its data lays, in the registry's order */
 export function startPieces(stage: GeneratedStage, host: PieceHost): StagePiece[] {
   const out: StagePiece[] = [];
+  heartRow.keepAway(false);
   for (const k of PIECE_KINDS) {
     const piece = k.start(stage, host);
     if (piece) out.push(piece);

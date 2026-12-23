@@ -18,6 +18,7 @@ import { HeroFaceIcon } from '../HeroFaceIcon.tsx';
 import { DotFace } from '../DotFace.tsx';
 import { BossHud } from '../BossHud.tsx';
 import { bloomUpdate, bloomView, cardKeepsOff, newBloom, nextBloomEdge, showsSlots, type HudValues } from './bloom.ts';
+import { heartRow } from '../../game/heartRow.ts';
 import { bossRect, centreGeo, centrePlace, chipTop, chipW, counterW, dotRoom, heartsShown, hudGeo, hudMode, hudSafeRect, type Insets } from './hudLayout.ts';
 import { goalInfo, goalShown } from './goalInfo.ts';
 import { thingUrl } from '../../game/thingArt.ts';
@@ -274,6 +275,8 @@ export const VineHud: React.FC<VineHudProps> = (props) => {
 
   // --- Dot's room, for the Dot helper (CSS variables on <html>) ---
   const nHearts = meeca ? 0 : heartsShown(mode, maxHp);
+  // (while nothing can be lost they are away, in their place, and come up when something can: heartRow.ts)
+  const noHearts = React.useSyncExternalStore(heartRow.listen, () => heartRow.away);
   // the goal counter hangs at the top centre and is the biggest thing up there (Matt, 2026-10-26). In a boss fight the bar takes
   // the top centre: the counter goes away, or (a fight that also counts something) hangs smaller under the bar.
   const boss = isBoss ? bossRect(vp.w, vp.h, ins) : null;
@@ -548,7 +551,7 @@ export const VineHud: React.FC<VineHudProps> = (props) => {
           </>
         )}
         {!meeca && <div className={`vh-hearts ${view.hearts}${hp <= 1 && hp > 0 ? ' low' : ''}`} role="img" aria-label={`Health: ${hp} of ${maxHp} hearts`}>
-          {hearts}
+          <span style={{ opacity: noHearts ? 0 : 1, transition: 'opacity .7s' }} aria-hidden={noHearts}>{hearts}</span>
           {folded && (
             <span className="vh-num" style={{ left: hx0 + hs / 2 + 3, top: vineY(hx0, base) + threads[0] + 1, fontSize: g.num - 2 }}>
               &times;{hp}

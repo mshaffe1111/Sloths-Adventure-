@@ -3,6 +3,7 @@
  * what lands, and adds the rune, the wave and what costs a heart. A level that lays `fight` beside `copies` has this one hand and not two (pieces/index.ts). NAMED STAND-INS, code-drawn.
  */
 import { sound } from '../audio.ts';
+import { heartRow } from '../heartRow.ts';
 import { COPY, type CopyRow } from '../copyHand.ts';
 import { GolemFight, RUNE, type FightRow, type Landed } from '../golemFight.ts';
 import { GolemHoles, HOLES } from '../golemHoles.ts';
@@ -64,6 +65,7 @@ export class GolemPiece extends CopyHandPiece {
     this.hurt = null;
     this.pulse += dt;
     this.view(host);
+    heartRow.keepAway(!this.fight.hearts && !this.fight.down);
     if (H) this.stepUnder(dt, host, H, two ? due.filter((q) => !it.todo.includes(q)).map((q, k) => ({ k: q.k, x: q.x, hit: landed[k].hit, down: below.has(q), did: q.t, at: it.t })) : []);
     const f = this.fight, F = this.room.floor;
     for (const e of f.step(dt, landed, { x: p.x, feet: F - p.y, safe: p.invincibleTimer > 0 || (it.rolled > 0 && !landed.some((q) => q.hit)) })) {
@@ -80,10 +82,13 @@ export class GolemPiece extends CopyHandPiece {
     if (this.bits.length) this.bits = this.bits.filter((b) => b.t > 0);
   }
   private wasDown: ReadonlySet<unknown> = new Set();
+  private shut = false;
   /** both storeys, once there are two; before, no more than the floor he plays on */
   private view(host: PieceHost) {
-    const R = this.room, U = this.fight.row.under;
+    const f0 = this.fight, R = this.room, U = f0.row.under;
     if (!U) return;
+    // (the second round's flag stands where the big wave sets him down: shut till then)
+    if (!this.shut) { this.shut = true; host.savePlace?.(f0.row.side < 0 ? U.heap.x1 + 22 : U.heap.x0 - 22, R.floor, 'shut'); }
     const p = host.player, two = this.fight.part === 'two' || this.fight.part === 'after';
     host.focus({ x0: Math.min(p.x - 30, R.x0), x1: Math.max(p.x + 30, R.x1), y0: two ? R.floor - 150 : R.floor - 900, y1: R.floor + (two ? U.deep + 44 : 44) });
   }
@@ -100,7 +105,7 @@ export class GolemPiece extends CopyHandPiece {
         this.sweep = null;
         f.part = 'two';
         f.hearts = false;
-        host.flagAt?.(end, F);
+        host.savePlace?.(end, F, 'open');
         this.told.push({ t: it.t, what: 'round two' });
       }
       return;

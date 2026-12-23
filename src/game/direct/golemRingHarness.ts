@@ -25,6 +25,7 @@ export function golemRingLayout(_s: Setting): DirectLayout {
         ...[0, 1, 2].map((k) => block(S.x - S.w / 2 + k * 12, S.x + S.w / 2 - k * 12, F - (S.h / 3) * (k + 1), S.h / 3)),
       ],
       climbs: [{ x: R.vine.x, top: F - R.vine.high, bottom: F }],
+      flags: [{ x: U.heap.x1 + 22, floor: F }],
       copies: { x0: R.x0, x1: R.x1, floor: F, lies: R.lies, vine: { x: R.vine.x, high: R.vine.high } },
       fight: { side: -1, high: R.rune, slab: { x0: S.x - S.w / 2, x1: S.x + S.w / 2 }, under: { ...U } },
     }],
