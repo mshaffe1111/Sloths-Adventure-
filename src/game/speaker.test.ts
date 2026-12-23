@@ -194,9 +194,9 @@ test('the maker: the toy passes the level check; his line without him, too far f
     f(L);
     layDirect(threadFixtureLevel(VOICE_TOY), L, 'normal');
   };
-  assert.throws(bad((L) => { for (const b of L.beats) delete b.trayButlers; }), /the Butler's, and this level has none/);
+  assert.throws(bad((L) => { for (const b of L.beats) delete b.butlers2; }), /the Butler's, and this level has none/);
   assert.throws(bad((L) => { L.beats[1].says![0].x = 3200; }), /never comes onto an upright screen/);
   assert.throws(bad((L) => { L.beats[0].says![0].teach = true; }), /a lesson or a warning is Dot's/);
-  assert.throws(bad((L) => { L.beats[0].trayButlers![0].floor = 700; }), /has no floor under him/);
+  assert.throws(bad((L) => { (L.beats[0].butlers2![0] as { floor: number }).floor = 700; }), /has no floor under him/);
   assert.equal(speakerFault({ x: 100, story: 'Pokey' }, []), null);
 });

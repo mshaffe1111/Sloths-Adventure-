@@ -3981,8 +3981,6 @@ export class GameEngine {
       } else if (e.type === 'spider') {
         // a spiderling waits, then rushes in short bursts with a pause between (the pause is the moment to stomp it)
         e.animTimer += dt;
-        // World 5's spiders sleep, or crouch before they rush (w5Play.ts): held, it stands still and harmless this frame
-        if (this.w5?.spiderHeld(e)) continue;
         const step = stepSpider(e, { x: p.x, y: p.y }, dt);
         if (step.ev.notice) this.addFloatingText('?', e.x, e.y - 30, '#fde047');
         // it ran onto a punch or kick already thrown at it: the blow wins, never a trade (QA v195: a heart lost on the frame he beat it)
@@ -4241,9 +4239,8 @@ export class GameEngine {
       // his feet, 86 px under the rope, it was out of reach on every rope of 8-2: w8-rope2)
       const dist = distance2D(p.x, p.y - (p.hanging ? HANG_PICK : 20), c.x, c.y);
       // swinging, he cannot steer to a flower the way he can running, so the reach is wider (the control test: flowers along the
-      // vines were the hardest thing to line up, 2026-10-23); and in World 5 an open orchid's cup gives up its petals to a hop that lands
-      // anywhere in it (w5Play.ts inCup)
-      if (dist < (p.isVineSwinging ? SWING_PICK : 34) || (this.w5 && !p.isVineSwinging && this.w5.inCup(c, p.x, p.y))) {
+      // vines were the hardest thing to line up, 2026-10-23)
+      if (dist < (p.isVineSwinging ? SWING_PICK : 34)) {
         // a heart is for when he is hurt: at full health it stays where it is, for later (the heart card says so)
         if (c.type === 'heart' && p.hp >= p.maxHp) {
           if (!this.zoneHinted.fullHeart) {
@@ -10066,8 +10063,7 @@ export class GameEngine {
         } else if (enemy.type === 'frog') {
           if (!drawFrogSprite(ctx, enemy, this.gameTime)) drawHazardEntity(ctx, enemy, this.gameTime);
         } else if (enemy.type === 'spider') {
-          // (World 5's jumping spiders: their trained clips, w5Play.ts)
-          if (!this.w5?.drawSpider(ctx, enemy, this.gameTime, this.player.x) && !drawSpiderSprite(ctx, enemy, this.gameTime, this.player.x)) drawHazardEntity(ctx, enemy, this.gameTime);
+          if (!drawSpiderSprite(ctx, enemy, this.gameTime, this.player.x)) drawHazardEntity(ctx, enemy, this.gameTime);
         } else {
           drawHazardEntity(ctx, enemy, this.gameTime);
         }
@@ -10289,13 +10285,11 @@ export class GameEngine {
     }
     if (bloom) drawBloom(ctx, rig, this.camera.viewportWidth, this.camera.viewportHeight);
     this.w5?.drawLight(ctx, this.camera.viewportWidth, this.camera.viewportHeight, this.gameTime, this.camera, washVignette);
-    drawDrowsyVeil(ctx, this.camera.viewportWidth, this.camera.viewportHeight, Math.max(this.drowsyShow, this.w5?.veil ?? 0), this.gameTime);
+    drawDrowsyVeil(ctx, this.camera.viewportWidth, this.camera.viewportHeight, this.drowsyShow, this.gameTime);
     if (this.w5) {
       ctx.save();
       ctx.translate(-snapCam(this.camera.x, snap) + shakeX, -snapCam(this.camera.y, snap) + shakeY);
       this.drawPopups(ctx);
-      // (and its warnings over all of it: a crouching spider's "!" is never under the words or the light)
-      this.w5.drawWarnings(ctx, this.gameTime, { x0: this.camera.x, x1: this.camera.x + this.camera.viewportWidth, zoom: this.zoom });
       ctx.restore();
     }
     if (this.fillVeil()) {

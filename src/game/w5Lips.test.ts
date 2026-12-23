@@ -15,9 +15,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { RealPlay } from './realPlay.ts';
 import { TIMED } from './physics.ts';
+import { STEP_UP } from './engine.ts';
 import { G } from './protoStage.ts';
 import type { Platform } from './types.ts';
-import { GARDEN } from './w5FindHarness.ts';
 
 /** a thumb on the glass: the touch jump help is the game's own */
 function touch(sim: RealPlay) {
@@ -28,7 +28,7 @@ function touch(sim: RealPlay) {
 /** a soft pit's far side, bare: the floor (710), the step at the far wall's foot (55 px, 70 wide), the bank (at G) from FAR */
 const FAR = 2000;
 function pitSide() {
-  const sim = touch(new RealPlay(GARDEN, 1));
+  const sim = touch(new RealPlay('5-1', 1));
   sim.bare([
     { id: 1, x: 0, y: 710, width: 4000, height: 90, type: 'solid', style: 'moss_stone' } as Platform,
     { id: 2, x: FAR - 70, y: 655, width: 70, height: 55, type: 'solid', style: 'moss_stone' } as Platform,
@@ -42,12 +42,13 @@ function pitSide() {
  * one or two flicks (`k`: the second this many frames after the first; 0, none), each held 7 frames (MIN_TOUCH_JUMP_HOLD_MS), each
  * leaning `lean` (the flick's slant: -1 up-left, 0 straight, 1 up-right), the thumb off the glass. The height he lands at.
  */
-function flicks(sim: RealPlay, lean: -1 | 0 | 1, k: number): number {
+function flicks(sim: RealPlay, lean: -1 | 0 | 1, k: number, each?: () => void): number {
   for (let i = 0; i < 120; i++) {
     if (sim.p.isVineSwinging) return NaN;
     const press = i === 0 || (k > 0 && i === k);
     if (press) sim.input.state.jumpLean = lean;
     sim.frame({ press, jump: i < 7 || (k > 0 && i >= k && i < k + 7) });
+    each?.();
     if (i > 3 && sim.p.grounded) return Math.round(sim.p.y);
   }
   return NaN;
@@ -108,7 +109,7 @@ test('at a soft pit\'s far side, a flick that leans either way climbs: one up ea
 test('a jump into a face carries him over its top with the thumb lifted after it, and steering away still drops him back', () => {
   // (a 125 px block: only the second jump climbs it. He steers to it and into it with the first flick, lifts, and flicks again)
   const block = () => {
-    const sim = touch(new RealPlay(GARDEN, 1));
+    const sim = touch(new RealPlay('5-1', 1));
     sim.bare([
       { id: 1, x: 0, y: G, width: 4000, height: 90, type: 'solid', style: 'log' } as Platform,
       { id: 2, x: 1000, y: G - 125, width: 120, height: 125, type: 'solid', style: 'moss_stone' } as Platform,
@@ -147,21 +148,21 @@ test('a jump into a face carries him over its top with the thumb lifted after it
   assert.equal(y, G);
 });
 
-/** every face in a stage he could stand beside, below its top: the block, and the floor just left of it (orchids aside) */
+/** every face in a stage he could stand beside, below its top: the block, and the floor just left of it (a rise under STEP_UP.min he walks up) */
 function lipsOf(sim: RealPlay): Array<{ q: Platform; floor: number }> {
   const P = sim.platforms;
   const out: Array<{ q: Platform; floor: number }> = [];
   for (const q of P) {
-    if (q.type !== 'solid' || q.height < 30 || q.art === 'orchid') continue;
+    if (q.type !== 'solid' || q.broken || q.height < 30) continue;
     const xs = q.x - 25;
-    const under = P.filter((f) => f.type === 'solid' && f.art !== 'orchid' && f.x <= xs - 10 && f.x + f.width >= xs + 6 && f.y > q.y && f.y - q.y <= 170);
+    const under = P.filter((f) => f.type === 'solid' && !f.broken && f.x <= xs - 10 && f.x + f.width >= xs + 6 && f.y - q.y >= STEP_UP.min && f.y - q.y <= 170);
     if (under.length) out.push({ q, floor: Math.min(...under.map((f) => f.y)) });
   }
   return out;
 }
 
-// (5-3 and 5-4 are direct levels since 12-22: no soft pit on 5-3; 5-4's ledges are flown by its own test and layDirect's checks)
-for (const id of [GARDEN]) {
+// (World 5's level of banks and boughs, and a rolled stage with soft pits: World 5's own soft pits went with its old kit, 12-23)
+for (const id of ['5-2', '7-1']) {
   test(`${id} in the real engine: every lip in the stage (its soft pits' steps and banks, its stumps) is climbed by a flick leaning either way`, () => {
     const bad: string[] = [];
     let n = 0;
@@ -180,7 +181,7 @@ for (const id of [GARDEN]) {
               n++;
               // (a lip under a chain's lines: the lines swing on their own, physics.ts, and a flick while one sweeps over him catches it,
               // as a player's would; he tries again once it has swung on, a third of a swing later, up to three times)
-              let y = NaN;
+              let y = NaN, past = false;
               for (let tries = 0; tries < 3; tries++) {
                 if (walked) {
                   sim.stand(x0 - 50, floor);
@@ -190,11 +191,13 @@ for (const id of [GARDEN]) {
                   sim.p.facing = 1;
                   sim.frame();
                 }
-                y = flicks(sim, lean, 0);
+                y = flicks(sim, lean, 0, () => { past ||= sim.p.x > q.x + q.width; });
                 if (!sim.p.isVineSwinging) break;
                 sim.vineClock += TIMED.period / 3;
               }
-              if (!(y <= q.y)) bad.push(`seed ${seed}: the ${rise} px lip at ${q.x} (${q.style}), lean ${lean}, ${gap} px off${walked ? ', walked up' : ''}: landed at ${y}`);
+              // (over the face: on it, or down past a top narrower than the hop carries him, a stool's 28 to 48 px; or, leaning at a step
+              // the other way, up onto that one: the lean is tried first, engine.ts)
+              if (!(y <= q.y) && !past && !(lean < 0 && y < floor)) bad.push(`seed ${seed}: the ${rise} px lip at ${q.x} (${q.style}), lean ${lean}, ${gap} px off${walked ? ', walked up' : ''}: landed at ${y}`);
             }
           }
         }

@@ -38,7 +38,6 @@ import { DT, RealPlay, type Pad } from './realPlay.ts';
 import { PHYS, reachGlide, reachJump, inSweetSpot, swingStep, TIMED } from './physics.ts';
 import { HANG_DROP, ropeYAt } from './rope.ts';
 import type { Collectible, Platform, Vine } from './types.ts';
-import { ORCHID, orchidAt, type Orchid } from './w5Kit.ts';
 import { PATIENCE, spotY, type PatienceSpot } from './patience.ts';
 import { nextWakeStart, type DiveRow } from './dive.ts';
 import { newSteam, steamDraft, steamPeriod, type Steam } from './w5Dare.ts'; // [ENG-W5F]
@@ -1518,11 +1517,7 @@ export class RealReach {
     const crosses = (w: { x: number; width: number }) => (span.length ? w.x < Math.max(...span) + 19 && w.x + w.width > Math.min(...span) - 19 : Math.abs(w.x - x) < 900);
     const zones = (sim.stage.zones ?? []).filter((z) => z.kind === 'wind' && z.x0 < x + 1200 && z.x1 > x - 1200);
     const surges: Array<{ surge: { pour: number; ease: number; quiet: number; offset: number } }> = (sim.w4?.w4?.falls ?? []).filter((w: { surge?: unknown; plug?: unknown; x: number; width: number }) => w.surge && !w.plug && crosses(w));
-    // World 5's closing orchids near where the move starts or ends (w5Kit orchidAt: open, then closing, still a ledge)
-    const ax0 = a.kind === 'p' ? a.a! : x, ax1 = a.kind === 'p' ? a.b! : x;
-    const near = (ox: number) => (ox > ax0 - 420 && ox < ax1 + 420) || (!!target && ox > target.x0 - 300 && ox < target.x1 + 300);
-    const orchids: Array<{ x: number; period: number; open: number; offset: number; platformId?: number }> = (sim.e.w5?.w5?.orchids ?? []).filter((o: { x: number }) => near(o.x));
-    if (!zones.length && !surges.length && !orchids.length) return;
+    if (!zones.length && !surges.length) return;
     // how long it stays calm from t: until the next gust blows (its warning is still calm)
     const calmFor = (t: number) => {
       let m = 4;
@@ -1536,12 +1531,6 @@ export class RealReach {
         const T = q.pour + q.ease + q.quiet;
         const c = cyclePos(t, q.offset, T);
         m = Math.min(m, c >= q.pour + q.ease * 0.7 ? T - c : 0);
-      }
-      // an orchid: how long it still holds him (open, then the closing shiver)
-      for (const o of orchids) {
-        const c = cyclePos(t, o.offset, o.period);
-        const hold = o.open + ORCHID.tell;
-        m = Math.min(m, c < hold ? hold - c : 0);
       }
       return m;
     };
@@ -1557,11 +1546,6 @@ export class RealReach {
       }
     }
     sim.t = best;
-    // (and the orchids are as they are at that moment from the very first frame of the move)
-    for (const o of orchids) {
-      const pl = o.platformId !== undefined ? this.platformById(o.platformId) : undefined;
-      if (pl) pl.broken = !orchidAt(o as Orchid, best).solid;
-    }
   }
 
   // ───────────── World 4's pieces ─────────────
