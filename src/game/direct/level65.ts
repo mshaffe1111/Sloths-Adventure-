@@ -81,12 +81,12 @@ function lay65(s: Setting): { layout: DirectLayout; marks: Marks65 } {
   beat('2 get in', 1990, 3040, {
     floors: [ground(2050, 2680, 110), ground(2680, 3040, 50, false, true)],
     // (the sleepy one well past where he is at the first look: his own basket must not hide him from an upright phone)
-    lunch: [{ x0: 2410, x1: 2780, floor: up(110), at: [2270], otters: [{ x: 2610, sleepy: true }] }],
+    lunch: [{ x0: 2410, x1: 2780, floor: up(110), at: [2330], otters: [{ x: 2610, sleepy: true }] }],
     says: [
       { x: 2210, text: LINES_65.still, teach: true, warn: true, does: 'still', on: BASKET_IN, passX: 4900 },
       { x: 2210, text: LINES_65.lunch, story: 'Pokey', on: BASKET_LOOKED, passX: 2820 },
     ],
-    petals: [petal(2160, 110), ...trail(2420, 110, 2), ...trail(2760, 50, 2)],
+    petals: [petal(2190, 110), ...trail(2430, 110, 2), ...trail(2760, 50, 2)],
   });
   /** a run of leaps from `x`: what stands in the gray (`r` roots, `p` on posts), the spears, the second road over it. Its far bank begins at `to` */
   const hops: Array<{ x0: number; x1: number }> = [];
@@ -101,21 +101,21 @@ function lay65(s: Setting): { layout: DirectLayout; marks: Marks65 } {
   x += 860;
   beat('3 the step down', x, x + 980, {
     floors: [ground(x, x + 450, 120, true), ground(x + 450, x + 560, 92), ground(x + 560, x + 680, 64), ground(x + 680, x + 980, 34, false, true)], flags: [at(x + 70, 120)],
-    lunch: [{ x0: x + 400, x1: x + 750, floor: up(120), at: [x + 290], otters: [{ x: x + 600, floor: up(64) }] }],
+    lunch: [{ x0: x + 400, x1: x + 750, floor: up(120), at: [x + 345], otters: [{ x: x + 702, floor: up(34) }, { x: x + 420, floor: up(120) }] }],
     petals: [petal(x + 200, 120), ...trail(x + 480, 92, 2, 130), petal(x + 860, 34)],
   });
   x += 980;
   leaps('3b up', x, x + 860, [], [[130, 260, 84], [380, 490, 162], [620, 740, 128]], [[15, 95, 132], [215, 300, 228], [500, 590, 262]], [325, 555], {}, 225);
   // HIDE 3, OUT, OVER, IN: two gaps, an otter on a post in each, and he goes over his head. THE BRAVE WAY: from the first lip over the middle basket and out of the watch in one free time
   x += 860;
-  beat('4 out and over', x, x + 1300, {
-    floors: [ground(x, x + 170, 110, true), ground(x + 170, x + 580, 90, false, true), isle(x + 700, x + 960, 50), ground(x + 1086, x + 1300, 84, true, true)], flags: [at(x + 60, 110)],
-    water: [gray(x + 580, x + 700), gray(x + 960, x + 1086)],
-    lunch: [{ x0: x + 440, x1: x + 1090, floor: up(80), ...(easy ? {} : { free: FREE }), at: [[x + 230, up(90)], [x + (easy ? 800 : 745), up(50)]], otters: [{ x: x + 640, floor: up(28), post: 62 }, { x: x + 1023, floor: up(28), post: 62 }] }],
-    says: [{ x: x + 370, text: LINES_65.hop, teach: true, warn: true, does: 'over', passX: x + 1290 }],
-    petals: [petal(x + 480, 90), ...arc(x + 580, x + 700, 90, 50), ...arc(x + 960, x + 1086, 50, 84), petal(x + 1210, 84)],
+  beat('4 out and over', x, x + 1340, {
+    floors: [ground(x, x + 170, 110, true), ground(x + 170, x + 580, 90, false, true), isle(x + 700, x + 1000, 50), ground(x + 1126, x + 1340, 84, true, true)], flags: [at(x + 60, 110)],
+    water: [gray(x + 580, x + 700), gray(x + 1000, x + 1126)],
+    lunch: [{ x0: x + (easy ? 420 : 440), x1: x + 1130, floor: up(80), ...(easy ? {} : { free: FREE }), at: [[x + 370, up(90)], [x + (easy ? 750 : 805), up(50)]], otters: [{ x: x + 722, floor: up(50) }, { x: x + (easy ? 615 : 640), floor: up(28), post: 62 }, { x: x + 1063, floor: up(28), post: 62 }] }],
+    says: [{ x: x + 375, text: LINES_65.hop, teach: true, warn: true, does: 'over', passX: x + 1330 }],
+    petals: [petal(x + 250, 90), petal(x + 480, 90), ...arc(x + 580, x + 700, 90, 50), ...arc(x + 1000, x + 1126, 50, 84), petal(x + 1250, 84)],
   });
-  x += 1300;
+  x += 1340;
   leaps('4b posts', x, x + 900, [[130, 250, 58]], [[390, 500, 120], [650, 770, 70]], [[90, 180, 190], [360, 450, 268], [640, 730, 214]], [325, 575], {}, 200);
   // HIDE 4, BEHIND THE LIGHT: no basket near enough. His lamp lights one side of him at a time: behind his back it is dark
   x += 900;
@@ -131,7 +131,7 @@ function lay65(s: Setting): { layout: DirectLayout; marks: Marks65 } {
   const crate: Root = [x + 565, x + 695, 168], WALL = 262, wall = x + 780;
   beat('6 back and up', x, x + 1080, {
     floors: [ground(x, x + 460, 100, true), ground(x + 460, wall, 50), ground(wall, x + 1080, WALL, false, true), { ...bough(crate[0], crate[1], crate[2]), thin: 26, style: 'log' }], flags: [at(x + 70, 100)],
-    lunch: [{ x0: x + 560, x1: wall + 30, floor: up(100), ...(easy ? {} : { free: FREE }), at: [[x + 300, up(100)], [wall + 90, up(WALL)]], otters: [{ x: x + 520, floor: up(50) }, { x: wall + 150, floor: up(WALL) }], passer: [x + 740, x + 230] }],
+    lunch: [{ x0: x + 560, x1: wall + 30, floor: up(100), ...(easy ? {} : { free: FREE }), at: [[x + 400, up(100)], [wall + 130, up(WALL)]], otters: [{ x: wall + 40, floor: up(WALL) }, { x: x + 520, floor: up(50) }], passer: [x + 688, x + 230] }],
     petals: [petal(x + 215, 100), petal(x + 640, 168), petal(x + 728, 168, 122), petal(x + 990, WALL)],
   });
   x += 1080;
@@ -150,13 +150,13 @@ function lay65(s: Setting): { layout: DirectLayout; marks: Marks65 } {
   leaps('7b on', x, x + 760, [[110, 230, 50]], [[360, 470, 110], [590, 690, 150]], [[70, 160, 170], [368, 462, 252]], [295, 530], {}, 210);
   // HIDE 7, INTO THE BASKET: one otter, close, alone. He looks long, comes over, lifts the lid, puts his fruit in, and looks round to see that nobody saw where he hid it
   x += 760;
-  beat('8 into the basket', x, x + 1000, {
-    floors: [ground(x, x + 1000, 100, true, true)], flags: [at(x + 70, 100)],
-    lunch: [{ x0: x + 530, x1: x + 780, floor: up(100), at: [x + 330], otters: [{ x: x + 720 }], gift: 0 }],
+  beat('8 into the basket', x, x + 880, {
+    floors: [ground(x, x + 880, 100, true, true)], flags: [at(x + 70, 100)],
+    lunch: [{ x0: x + 410, x1: x + 660, floor: up(100), at: [x + 330], otters: [{ x: x + 608 }], gift: 0 }],
     // (the wooden rattle behind its fern, past him, on good earth)
-    finds: [{ ...at(x + 910, 100), id: 'w6_keepsake' }], petals: [petal(x + 215, 100), petal(x + 460, 100)],
+    finds: [{ ...at(x + 790, 100), id: 'w6_keepsake' }], petals: [petal(x + 215, 100)],
   });
-  x += 1000;
+  x += 880;
   leaps('8b over', x, x + 720, [[100, 210, 40], [550, 650, 44]], [[320, 440, 104]], [[180, 262, 158], [500, 580, 214]], [265, 500], {}, 200);
   // HIDE 8, THE RAFT: it drifts while they sit. Still IS how he travels
   x += 720;
@@ -171,7 +171,7 @@ function lay65(s: Setting): { layout: DirectLayout; marks: Marks65 } {
   beat('10 one breath', x, x + 1220, {
     floors: [ground(x + 120, x + 420, 90, true, true), ground(x + 1010, x + 1220, 90, true, true)], flags: [at(x + 160, 90)],
     water: [gray(x, x + 120), gray(x + 420, x + 1010, [[x + 530, x + 690, 48], [x + 800, x + 910, 70]])],
-    lunch: [{ x0: x + 520, x1: x + 900, floor: up(60), at: [[x + 270, up(90)], [x + 590, up(48)]], otters: [{ x: x + 475, floor: up(28), post: 62 }, { x: x + 745, floor: up(28), post: 62 }], ...(easy ? {} : { free: SHORT }) }],
+    lunch: [{ x0: x + 520, x1: x + 900, floor: up(60), at: [[x + 270, up(90)], [x + 566, up(48)]], otters: [{ x: x + 475, floor: up(28), post: 62 }, { x: x + 745, floor: up(28), post: 62 }], ...(easy ? {} : { free: SHORT }) }],
     petals: [...arc(x + 420, x + 530, 90, 48), ...arc(x + 690, x + 800, 48, 70)],
   });
   x += 1220;
@@ -202,7 +202,7 @@ function lay65(s: Setting): { layout: DirectLayout; marks: Marks65 } {
   beat('13 the lid', E + 420, R + 930, {
     floors: [ground(E + 380, E + 770, 28, true, true), ground(E + 890, R, 28, true, true), pier(R + 400, R + 530, 117), pier(R + 680, R + 810, 194)], flags: [at(E + 425, 28), at(R - 45, 28)],
     water: [gray(E + 770, E + 890), gray(R, R + 930, [[R + 110, R + 250, 40]])], rings: [{ at: [R + 55, R + 325], up: 'spear' }],
-    lunch: [{ x0: E + 640, x1: R - 70, floor: up(28), at: [[E + 500, up(28)], [E + 950, up(28)]], otters: [{ x: E + 830, floor: up(28), post: 62 }, { x: E + 1100 }], breaks, ...(easy ? {} : { free: SHORT }) }],
+    lunch: [{ x0: E + (easy ? 618 : 640), x1: R - 70, floor: up(28), at: [[E + 500, up(28)], [E + 950, up(28)]], otters: [{ x: E + (easy ? 812 : 830), floor: up(28), post: 62 }, { x: E + 1100 }], breaks, ...(easy ? {} : { free: SHORT }) }],
     petals: [petal(E + 640, 28), ...arc(E + 770, E + 890, 28, 28), petal(R + 180, 40), petal(R + 465, 117), petal(R + 605, 194, 84), petal(R + 745, 194)],
   });
   // 9 SHE STAYS. No card, no petal, no flag past the first hop
