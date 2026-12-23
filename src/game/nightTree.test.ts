@@ -176,3 +176,19 @@ test('A CHILD IS THE HAND HALF A SECOND LATE: from a fresh start it has three in
     let f = 0; for (; f < most * 30 && !P.log.some((e) => e.what === 'his'); f++) r.frame(h.pad(r.p)); assert.ok(f < most * 30, `${what} ${set}, start ${s}: not in bed after ${most} s`);
   }
 });
+test('the ocelot looks before she steps down, 0.7 s, over the spot where she comes down, and each edge once; one that has been bumped does not wait', () => {
+  const t = tree([{ kind: 'ocelot', up: 2, x: 300, d: -1 }], [], false, { ...TWO, hollows: R.hollows }), b = t.beasts[0]; let looks = 0, x = 0, to = 0, f = 0; for (; f < 300 && b.up === 2; f++) { t.step(DT, FAR); if (b.peek > 0) { looks++; x = b.x + b.d * 24; to = t.below(b); } }
+  assert.ok(Math.abs(looks * DT - TREE.peeks) < 0.1, `${looks}`); for (; f < 600 && b.up < 0; f++) t.step(DT, FAR); assert.ok(b.y === to && Math.abs(b.x - x) < 45, `seen at ${x - L}, down at ${b.x - L}`);
+  const c = tree([{ kind: 'ocelot', up: 2, x: 300, d: -1 }]); c.beasts[0].hits = 1; let n = 0; for (let k = 0; k < 90 && c.beasts[0].up === 2; k++) { c.step(DT, FAR); if (c.beasts[0].peek > 0) n++; } assert.equal(n, 0);
+});
+test('a small tree first: all in bed there, he sleeps, and wakes at the foot of the great one, the whole of it in the picture; and for each one in bed a petal hops out of its hollow, his to have', () => {
+  const { r, P } = toy('first'), small = P.tree, e = r.e as unknown as { collectibles: Array<{ arc?: boolean; collected: boolean; x: number; y: number }>; camera: { x: number; y: number } }, petals = () => e.collectibles.filter((q) => q.arc && !q.collected);
+  assert.equal(petals().length, 0); assert.equal(small.r.next!.beasts.length, 7);
+  // (one rolled into 2 right by the rules' own hand)
+  const b = small.beasts[0], h = small.hollows.find((q) => q.up === 2 && q.end === 1)!; r.stand(h.x - 90, h.y); wait(r, 3); Object.assign(b, { mode: 'over', t: 5, up: 2, x: h.x - 40, y: h.y, vx: 0, vy: 0 });
+  for (let f = 0; f < 30 && b.mode !== 'bed'; f++) r.frame({ right: true }); assert.equal(b.mode, 'bed'); r.stand(h.x - 300, small.r.floor); wait(r, 30); const p = petals(); assert.equal(p.length, 1); assert.ok(p[0].y < h.y && p[0].y > h.y - 40 && h.x - p[0].x > 60 && h.x - p[0].x < 130, `${h.x - p[0].x}, ${h.y - p[0].y}`);
+  r.stand(p[0].x, h.y); wait(r, 6); assert.equal(petals().length, 0, 'he has it');
+  const o = small.beasts[1], g = small.hollows.find((q) => q.up === 2 && q.end === -1)!; Object.assign(o, { mode: 'bed', hollow: small.hollows.indexOf(g), x: g.x, y: g.y }); g.full = 1; const last = small.hollows.find((q) => !q.up)!;
+  r.stand(last.x - 40, small.r.floor); wait(r, 40 + TREE.snore * 30); const T = P.tree; assert.ok(T !== small && T.r === small.r.next && r.p.x > T.r.x && r.p.x < T.r.x + T.r.w && r.p.y === T.r.floor && !P.hold.hidden);
+  assert.ok(e.camera.x <= P.oneScreen.x0 + 1 && P.oneScreen.x0 > T.r.x - 100, 'the view is on it');
+});
