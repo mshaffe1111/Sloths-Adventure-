@@ -11,6 +11,7 @@
 - **5-2: the chairs are carved chairs**, in a dining room. An armchair he stands on no longer sinks under him (it did on 0.10.19 too).
 - **5-3: the feast is baked again**: jellies, cookies and cake on laid tables, in three cloths.
 - **5-4: his next leaf has a gold rim and a soft gold light**, the web he is at is lit, and the boughs hang by silk.
+- **5-1 to 5-4: a flag he has not reached glows with a plain gold rim**, as in every other world; on 0.10.19 it had a dark hole in the middle.
 - **World 5's ground**: the rock beside the pits goes over softly into the earth.
 - **What's New, 0.10.20, "Her tower, and the orchids, done properly"** (the lead's words): "Her tower is round now, and the ledges go all the way
   around it." / "On her tower I can see where to climb next." / "5-1: the drops go down into mist, and the evening comes in slowly." / "5-2: the chairs

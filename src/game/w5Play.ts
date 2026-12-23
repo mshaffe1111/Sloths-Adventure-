@@ -1333,7 +1333,7 @@ export class W5Play {
     if (!cp.reached) {
       ctx.save();
       ctx.translate(cp.x + 20, cp.y - 52);
-      drawAura(ctx, 'take', world, 30, 40, t, cp.x * 0.01);
+      drawAura(ctx, 'take', world, 30, 40, t, cp.x * 0.01, 1, false); // (the gold rim alone, as every world's flag: the dark pool read as a hole in it)
       ctx.restore();
     }
     return drawPennant(ctx, cp.x, cp.y, cp.reached, t);
