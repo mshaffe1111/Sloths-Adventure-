@@ -42,8 +42,10 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].map(async ([na
   await put(450, F); await step(1500); await shot('1-the-shaft');
   await put(A, F - 82); await step(68); await shot('2-he-lands');
   await is(0, 'in', 0.06); await shot('3-from-under-him'); await step(1400);
-  await put(480, F); await step(1400); await hop(A); await step(300); await hop(B); await step(500); await shot('4-he-hopped-off-it-went');
-  await hop(A); await step(300); await hop(B); await step(500); await shot('5-higher');
+  // (set down on the first again, home by now: a hop to the second, and the first goes as he leaves it)
+  await put(450, F); await step(1600); await put(A, F - 82); await step(500); await kb.down('ArrowRight'); await kb.down('ArrowUp'); await is(0, 'in', 0.05); await shot('4-he-hops-off-it-goes');
+  await kb.up('ArrowUp'); await till((x) => window.__engine().player.x > x, B - 26, 1500); await kb.up('ArrowRight'); await step(700);
+  await put(B, F - 165); await step(400); await shot('5-on-the-second');
   await put(290, F - 225); await step(200); await shot('6-the-other-way-they-heard-him');
   await is(1, 'rest'); await is(2, 'rest'); await step(200); await shot('7-and-came');
   await put(450, F); await step(120); await shot('8-fallen-they-come-back');

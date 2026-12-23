@@ -1,5 +1,5 @@
 # The stones that climb with him (7-2; ENG-W6LEAF, Wed 12-23)
-Gray toys: 7-88 one storey (`?fixture=climb-stones`), 7-89 three storeys (`climb-three`). LOOK: `climb/moments.jpg`, left to right: he lands / it slides out from under him / he hopped off and it went at once / higher / he took the plain ledges, they heard him / and came / he fell, they come back.
+Gray toys: 7-88 one storey (`?fixture=climb-stones`), 7-89 three storeys (`climb-three`). LOOK: `climb/moments.jpg`, left to right: he lands / he stood still, it slides out from under him / he hops off, it goes that moment / he is on the second one / he took the plain ledges, the one below has heard him / and came / he fell, two come back.
 The storeys are DIRECT-52's own numbers (DIRECT-72/water/index.html).
 
 **A level lays** a beat's `climbStones: [{ x0, x1, stones: [{ places: [{ x, y }, ...], sleepy? }] }]`: the shaft's walls, and each stone's places in the order it takes them (x: the ledge's middle, y: its top). One stone or three. The lay refuses a place outside the shaft, or with ground or another stone within 40 px of height of it.
