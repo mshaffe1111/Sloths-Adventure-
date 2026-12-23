@@ -104,7 +104,7 @@ import { RINGS_SEEN, ringsFaults, type RingsRow } from '../ringsUp.ts'; // (ENG-
 import { thornFaults, type ThornRow } from '../thornBed.ts'; // [ENG-W6TIDE]
 import { firefliesFaults, FIREFLIES_MOMENTS, layBars, nightZone, type NightRow, type FirefliesLaid, type FirefliesRow } from '../fireflies.ts'; // (ENG-W6LIGHTS)
 import { plankFault } from '../plankWalk.ts'; // (the plank walk, ENG-W6BASKET)
-import { BASKET_MOMENTS, basketFaults, layQueues, type LunchRow, type SitRow } from '../basketRow.ts'; // (ENG-W6BASKET)
+import { BASKET_MOMENTS, basketFaults, layQueues, napFaults, type LunchRow, type NapRow, type SitRow } from '../basketRow.ts'; // (ENG-W6BASKET)
 import { V_MOMENTS, vFaults, type VRow } from '../theV.ts'; // (ENG-W6A)
 import { digPlatform, mudFaults, mudMoments, type Dig, type DigRow } from '../softMud.ts'; // (ENG-W6MUD)
 import { dotFaults, dotMoments, type DotRow } from '../dotPlace.ts'; // (ENG-W6MUD)
@@ -477,6 +477,8 @@ export interface Beat extends Omit<FeastBeat, 'cloths'>, Omit<RudeBeat, 'cloths'
   lunch?: LunchRow[];
   /** THE OTTER WHO SITS (ENG-W6BASKET): up through rings and down ON a stump, embarrassed; then he flops off. He hurts nobody */
   sits?: SitRow[];
+  /** AN OTTER ASLEEP ON HIS BACK on clear water, a clam on his chest (ENG-W6BASKET). A picture: he hurts nobody, and is no floor */
+  naps?: NapRow[];
   /** THE V (theV.ts, ENG-W6A): somebody strolling along under him in a stretch of gray, poking a spear up; fruit to feed him, mud he cannot get into.
    *  Checked (vFaults): bark wet or dry, room to step aside, a hang that is an inch out of reach or clear of it, never two warnings on one water */
   theV?: VRow[];
@@ -1114,7 +1116,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   const clawRoots: ClawRoot[] = [], stiltRows = L.beats.flatMap((b) => b.stiltRoots ?? []); // (ENG-W6CLAW)
   const rings: RingsRow[] = []; // (ENG-W6A)
   const fireflies: FirefliesLaid[] = []; // (ENG-W6LIGHTS)
-  const lunch: LunchRow[] = [], sitters: SitRow[] = []; // (ENG-W6BASKET)
+  const lunch: LunchRow[] = [], sitters: SitRow[] = [], naps: NapRow[] = []; // (ENG-W6BASKET)
   const theV: VRow[] = []; // (ENG-W6A)
   const digs: Dig[] = [], dotRows: DotRow[] = [], jacks: JackRow[] = [], bells: BellRow[] = [], prints: PrintRow[] = []; // (ENG-W6MUD)
   const tides: TideLaid[] = [], wheels: WheelLaid[] = [], buckets: BucketLaid[] = [], lookAlong: LookAlongRow[] = [], thorns: ThornRow[] = []; // [ENG-W6TIDE]
@@ -1502,7 +1504,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     if ((b.nights?.length ?? 0) > 1) throw new Error(`direct level ${config.id}: beat '${b.name}' has ${b.nights!.length} nights: one`);
     if (b.fireflies || b.nights?.length) fireflies.push({ ...b.fireflies, ...b.nights?.[0], x0: b.x0, x1: b.x1 });
     // [/ENG-W6LIGHTS]
-    lunch.push(...(b.lunch ?? [])); sitters.push(...(b.sits ?? [])); platforms.push(...layQueues(b.lunch ?? [], () => pid++)); // (ENG-W6BASKET: and the rafts he stands on)
+    lunch.push(...(b.lunch ?? [])); sitters.push(...(b.sits ?? [])); naps.push(...(b.naps ?? [])); platforms.push(...layQueues(b.lunch ?? [], () => pid++)); // (ENG-W6BASKET: and the rafts he stands on)
     theV.push(...(b.theV ?? [])); // (ENG-W6A)
     // (ENG-W6MUD: each heap of mud a platform, solid till it is dug; a petal in it is laid as any petal)
     dotRows.push(...(b.dot ?? [])); jacks.push(...(b.jackfruit ?? [])); if (b.bell) bells.push(b.bell); prints.push(...(b.prints ?? []));
@@ -1841,8 +1843,8 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     if (bad.length) throw new Error(`direct level ${config.id}: ${bad.join('; ')}`);
   }
   // [/ENG-W6LIGHTS]
-  if (lunch.length || sitters.length) { // (ENG-W6BASKET)
-    const bad = basketFaults(lunch, sitters, rings, water, platforms, setting === 'easy', checkpoints);
+  if (lunch.length || sitters.length || naps.length) { // (ENG-W6BASKET)
+    const bad = [...basketFaults(lunch, sitters, rings, water, platforms, setting === 'easy', checkpoints), ...napFaults(naps, water, platforms)];
     if (bad.length) throw new Error(`direct level ${config.id}: ${bad.join('; ')}`);
   }
   if (theV.length) {
@@ -1996,7 +1998,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     ...(rings.length ? { ringsUp: rings } : {}), // (ENG-W6A)
     ...(fireflies.length ? { fireflies } : {}), // (ENG-W6LIGHTS)
     ...(L.dotAway ? { dotAway: true as const } : {}), // (ENG-W6LIGHTS)
-    ...(lunch.length ? { lunch } : {}), ...(sitters.length ? { sitters } : {}), // (ENG-W6BASKET)
+    ...(lunch.length ? { lunch } : {}), ...(sitters.length ? { sitters } : {}), ...(naps.length ? { naps } : {}), // (ENG-W6BASKET)
     ...(theV.length ? { theV } : {}), // (ENG-W6A)
     ...(clawRoots.length ? { clawRoots } : {}), ...(stiltRoots.length ? { stiltRoots } : {}), // (ENG-W6CLAW)
     ...(digs.length ? { softMud: digs } : {}), ...(dotRows.length ? { dotPlaces: dotRows } : {}), ...(jacks.length ? { jackfruit: jacks } : {}), ...(bells.length ? { bells } : {}), ...(prints.length ? { footprints: prints } : {}), // (ENG-W6MUD)

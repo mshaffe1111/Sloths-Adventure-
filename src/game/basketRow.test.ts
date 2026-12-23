@@ -9,6 +9,7 @@ import { DIRECT_LEVELS } from './direct/registry.ts';
 import { layDirect, type DirectLayout } from './direct/lay.ts';
 import { threadFixtureConfig, threadFixtureFor, threadFixtureLevel } from './threadFixtureStage.ts';
 import { basketRow, CRUX_TOY, cruxRow, cruxToyLayout, lunchToyLayout, LUNCH_TOY, QUEUE_TOY, queueRow, queueToyLayout } from './direct/basketHarness.ts';
+import { PLANK_TOY, plankRow, plankToyLayout } from './direct/plankHarness.ts';
 import { BASKET, BASKET_BROKE, BASKET_CAUGHT, BASKET_IN, BASKET_LOOKED, feetOf, floorUnder, LOOK, lookTimes, NEAR, queueNeeds, shuffleEnd, SITTER_SEEN, spearTimes, type LunchRow } from './basketRow.ts';
 import { BASKET_FRAMES, paintBasket, type BasketFrame } from './basketArt.ts';
 import { APART } from './ringsUp.ts';
@@ -489,6 +490,44 @@ test('the otter who sits: rings first, up and onto the stump, once; he hurts nob
   }
 });
 
+test('the otter who sits, started from far (`near`, `stay`): a runner has him in front of him two seconds, a slow one sees him leap all the same, and the view opens to him and closes again', () => {
+  for (const s of BOTH) for (const v of [285, 60]) {
+    const L = queueToyLayout(s), far = L.beats[0], sit = far.sits![0];
+    onToy(QUEUE_TOY, () => {
+      const r = new RealPlay(QUEUE_TOY, 1), k = piece(r), q = k.sitters[0], e = eng(r) as unknown as { camFrame: { x0: number; x1: number } | null };
+      r.safe = false; Object.assign(q.row, { near: 1050, stay: 4 });
+      // (carried toward him at a runner's speed, and at a crawl)
+      let x = sit.from - 1000, ahead = 0, leapt = NaN, framed = 0, apart = 0;
+      for (let i = 0; i < 30 * 30 && x < sit.stump + 640; i++) {
+        x += v / 30; Object.assign(r.p, { x, y: 700, vx: 0, vy: 0, grounded: false }); r.frame();
+        if (q.phase === 'leap' && Number.isNaN(leapt)) leapt = sit.stump - x;
+        if (q.phase === 'sit' && x < sit.stump - 24) ahead += 1 / 30;
+        if (e.camFrame) { framed++; apart = Math.max(apart, Math.abs(x - sit.stump)); assert.ok(e.camFrame.x0 < x && e.camFrame.x1 > sit.stump, 'the two of them'); }
+      }
+      assert.ok(leapt > 380 && leapt <= 632, `${s} ${v}: he leapt ${Math.round(leapt)} px ahead`);
+      assert.ok(ahead >= (v > 100 ? 1 : 3.5), `${s} ${v}: ${ahead.toFixed(1)} s in front`);
+      assert.ok(framed > 30 && apart <= 632 && !e.camFrame, `${s} ${v}: ${framed} frames, ${apart.toFixed(0)} px apart`);
+    });
+  }
+});
+
+test('the otter asleep on the water: on clear water, clear of everything; he hurts nobody and is no floor; a bad one throws, in words', () => {
+  const P = plankRow(), at = P.x1 + 500, lay = (naps: Array<{ x: number }>) => { const L = plankToyLayout('normal'); L.beats[0].naps = naps; return L; }, go = (naps: Array<{ x: number }>) => () => layDirect(threadFixtureLevel(PLANK_TOY), lay(naps), 'normal');
+  const st = go([{ x: at }])(), none = go([])();
+  assert.deepEqual(st.naps, [{ x: at }]); assert.equal(st.platforms.length, none.platforms.length, 'no floor of his');
+  assert.throws(go([{ x: 300 }]), /the otter asleep at x 300: no clear water 160 px wide/); assert.throws(go([{ x: P.x0 + 60 }]), /no clear water 160 px wide/);
+  assert.throws(go([{ x: P.x0 + 100 }]), /something stands in the water there/); assert.throws(go([{ x: at }, { x: at + 100 }]), /another sleeps on top of him/);
+  const was = DIRECT_LEVELS[PLANK_TOY];
+  DIRECT_LEVELS[PLANK_TOY] = { id: PLANK_TOY, layouts: [{ normal: lay([{ x: at }]), easy: lay([{ x: at }]) }] };
+  try {
+    withFixtureConfig(threadFixtureLevel(PLANK_TOY), () => {
+      const r = new RealPlay(PLANK_TOY, 1), hp = r.p.hp; r.safe = false; r.p.invincibleTimer = 0;
+      Object.assign(r.p, { x: at, y: P.sea - 60, vx: 0, vy: 0, grounded: false }); run(r, 2);
+      assert.ok(r.p.hp === hp && r.p.swim, 'through him into the water, and nothing lost');
+    });
+  } finally { if (was) DIRECT_LEVELS[PLANK_TOY] = was; else delete DIRECT_LEVELS[PLANK_TOY]; }
+});
+
 test('the rows: each bad one throws, in words', () => {
   const lay = (id: string, s: Setting, f: (L: DirectLayout, row: LunchRow) => void) => {
     const L = LAYS[id](s);
@@ -523,6 +562,8 @@ test('the rows: each bad one throws, in words', () => {
     [QUEUE_TOY, /no stump there to sit on/, (L) => set(L.beats[0].sits![0], { stump: Q.roots[1].x1 + 20 })],
     [QUEUE_TOY, /no gray water there to come up through/, (L) => set(L.beats[0].sits![0], { from: 300 })],
     [QUEUE_TOY, /he leaps \d+ px: 50 to 230/, (L) => set(L.beats[0].sits![0], { stump: Q.roots[1].x1 - 34 })],
+    [QUEUE_TOY, /he starts 100 px off: 230 to 1200/, (L) => set(L.beats[0].sits![0], { near: 100 })],
+    [QUEUE_TOY, /he sits 20 s: 1.5 to 8/, (L) => set(L.beats[0].sits![0], { stay: 20 })],
     [QUEUE_TOY, /or there is no time to cross/, (L) => set(L.beats[0].sits![0], { every: 3 })],
   ];
   for (const [id, say, f] of bad) assert.throws(lay(id, 'normal', f), say, String(say));
