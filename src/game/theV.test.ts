@@ -21,7 +21,8 @@ import { threadFixtureConfig, threadFixtureFor, threadFixtureLevel } from './thr
 import { V_AT, V_TOY, vRow, vToyLayout } from './direct/theVHarness.ts';
 import { hangOf, inMud, MUD_OFF, pokeTimes, standFor, TOES, V, V_HELP, V_MOMENTS, type VRow } from './theV.ts';
 import { RINGS_HELP } from './ringsUp.ts';
-import { paintV, V_FRAMES, type VFrame } from './theVArt.ts';
+import { paintV, V_FRAMES, WAKE_LONG, type VFrame } from './theVArt.ts';
+import type { PieceHost } from './stagePiece.types.ts';
 import { ROPE_FRAMES } from './heroRopeData.ts';
 import { ROPE_K } from './heroRope.ts';
 import { validateStage } from './levelCheck.ts';
@@ -463,4 +464,31 @@ test('every picture paints, no frame makes a gradient, a filter or a clip, and t
   for (const n of Object.keys(V_FRAMES) as VFrame[]) for (let i = 0; i < V_FRAMES[n].n; i++) assert.doesNotThrow(() => paintV(n, i, g as CanvasRenderingContext2D), n);
   assert.equal(threadFixtureConfig('the-v'), null);
   assert.equal(threadFixtureFor(V_TOY), null);
+});
+
+test('his wake ends clear of the light, whichever way he whips round; by night his eyes show where he rests, by day never', () => {
+  setDifficulty('normal');
+  onToy(() => {
+    const T = vRow('normal'), r = at(T.eOn[1] - 40, LOW), q = piece(r).now[4], w = r.e as unknown as { openW: { hushed(x: number): boolean } };
+    run(r, 60, {});
+    // (a light that goes to and fro past him, as fast as one may, with room for him at both its sides)
+    let f = 0, seen = 0, whips = 0, was = q.dir, tail = q.tail;
+    const mid = (T.e[0] + T.e[1]) / 2, half = (T.e[1] - T.e[0]) / 2 - 90, light = () => mid + Math.sin((f / 30) * (140 / half)) * half;
+    w.openW.hushed = (x) => Math.abs(x - light()) < 60;
+    run(r, 900, {}, () => {
+      if (q.dir !== was && Math.abs(q.v) > 60) { whips++; assert.ok(q.tail < 0.15, `frame ${f}: a wake ${q.tail} long at once`); }
+      was = q.dir; tail = q.tail;
+      if (q.there > 0 && tail > 0.08 && Math.abs(q.v) > 5) { seen++; for (let d = 0; d <= tail * WAKE_LONG + 30; d += 3) assert.ok(!w.openW.hushed(q.x - q.dir * d), `frame ${f}: lit ${d} px behind him, his wake ${Math.round(tail * WAKE_LONG)} px`); }
+      f++;
+    });
+    assert.ok(seen > 60 && whips > 0, `his wake was there to see ${seen} frames, ${whips} whips round`);
+    // his eyes: on the layer over the dark, at night alone
+    const v = piece(r) as unknown as { nights: Array<{ x0: number; x1: number; top: number; bottom: number }>; nightAt(x: number, y: number): number; draw: TheVPiece['draw'] };
+    const drawn = (since = -1) => { let n = 0; const ctx = new Proxy({}, { get: (_t, k) => (k === 'drawImage' ? () => { n++; } : k === 'globalAlpha' ? 1 : () => {}), set: () => true }) as unknown as CanvasRenderingContext2D; Object.assign(q, { x: r.p.x + 100, there: 1, since, mode: 'stroll' }); v.draw(ctx, 'glow', (r.e as unknown as { pieceHost: PieceHost }).pieceHost); return n; };
+    assert.equal(drawn(), 0, 'by day nothing');
+    v.nights = [{ x0: T.e[0] - 400, x1: T.e[1] + 400, top: -400, bottom: 4000 }];
+    assert.equal(v.nightAt(q.x, q.w.y), 1);
+    assert.equal(drawn(), 1, 'by night his eyes');
+    assert.equal(drawn(0.2), 0, 'and not while he pokes: he is seen by that');
+  });
 });

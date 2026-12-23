@@ -39,9 +39,9 @@ const FACE = 74;
 const COUGH = 4.2;
 /** his wake lies this far down the water's face (px): in the open, and passing a low root */
 const NEAR = { open: 6, root: 30 } as const;
-/** the light (px outside the water that counts as lit): his wake ends this far short of it, he stops this far short, and moves off when one comes this near. And
+/** the light (px outside the water that counts as lit): his wake ends this far short of it (30 px clear of where its edge has thinned out to the eye), he stops this far short, and moves off when one comes this near. And
  *  a night's edge: his eyes come out over this much of it */
-const LIT = { wake: 30, stop: 22, flee: 16, dusk: 120 } as const;
+const LIT = { wake: 64, stop: 22, flee: 16, dusk: 120 } as const;
 /** how near he comes to a thing he goes to (px) */
 const THERE = 8;
 
@@ -104,7 +104,7 @@ export class TheVPiece implements StagePiece {
     const gone = this.now.every((q) => q.there <= 0 || this.off(q) === here);
     for (const q of this.now) {
       this.fruits(q, dt, host);
-      if (this.off(q) === here) { if (gone || q.mode !== 'away') this.live(q, dt, host); }
+      if (this.off(q) === here) { if (gone || q.mode !== 'away') { this.live(q, dt, host); q.tail = Math.min(this.room(q, host), q.tail + dt / 0.4); } }
       else if (q.mode !== 'away' && q.mode !== 'gone') { q.since = -1; q.phase = 'quiet'; q.top = 0; if ((q.there -= dt / 0.4) <= 0) this.reset(q); }
       else if (q.mode === 'gone') q.there = Math.max(0, q.there - dt / 0.4);
       if (q.mode === 'poke' && Math.abs(q.px - p.x) < 60) under = true;
@@ -182,9 +182,8 @@ export class TheVPiece implements StagePiece {
       return;
     }
     if (off > GONE) { this.reset(q); return; }
-    // (a light over him and no way out of it, at a bank: he is gone under, and there again when it has passed; nor does his wake lie in the light)
+    // (a light over him and no way out of it, at a bank: he is gone under, and there again when it has passed; his wake: room)
     q.there = this.lit(q.x, host) ? Math.max(0, q.there - dt / 0.25) : Math.min(1, q.there + dt / 0.6);
-    q.tail = Math.min(this.room(q, host), q.tail + dt / 0.4);
     const by = this.bark.some((b) => b.is === 'wet' && q.x > b.x0 - 24 && q.x < b.x1 + 24) ? NEAR.root : NEAR.open;
     q.near += Math.max(-70 * dt, Math.min(70 * dt, by - q.near));
     q.t += dt;
