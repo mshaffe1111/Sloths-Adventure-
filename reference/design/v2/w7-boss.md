@@ -16,7 +16,7 @@ Today's fight and why it goes: `reference/qa-reports/W7-SCOUT/boss/`. It is the 
 6. **The doorkeeper of 7-4 is another stone** (ruled), so nothing of his face may look like the Golem's.
 7. **Hardness holds,** 7 / 2.5. But 7-7 and 7-9 cost no hearts now, so round 1 is the first place since 7-8 where he can lose one. The slab in round 1 stays on Normal too.
 **First toy, in the engine: only the minute before round 1.** One room, 440 wide. The real Pokey with walk, hop, punch and climb; one gray hand; the breath seen and heard; no hearts, no ring. Right if a child, inside a minute, makes the hand do something silly on purpose. The gray page has this already, but with a stand-in Pokey and without the sound.
-**Beside it, on paper money: round 3 as a gray page.** Nobody has tried it, and it is the one part that could turn out to be guessing.
+**Beside it, and cheap: round 3 as a gray page, no engine.** Nobody has tried it, and it is the one part that could turn out to be guessing.
 
 ## The one rule, all the way through
 **His hand does what Pokey did, in the same place, one breath later.** So: do it, and be gone. Nothing else is ever asked, only in harder places.
