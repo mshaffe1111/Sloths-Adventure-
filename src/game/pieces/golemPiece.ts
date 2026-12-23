@@ -12,8 +12,8 @@ import { COPY_HAND_PIECE, CopyHandPiece } from './copyHandPiece.ts';
 
 const C = { asleep: '#4f5663', lit: '#5ee0d0', glow: '#5ee0d033', dark: '#191b21', wave: '#e8ecf2', bits: '#c3c9d2' };
 interface Bit { x: number; y: number; vx: number; vy: number; t: number }
-/** (two things of the hand's own piece that have no door yet; asked of ENG-W7DIG, 12-23: a `tumble(way)`, and a floor read live) */
-interface Inside { roll: { vx: number; up: boolean }; it: { ground: (x: number) => number }; drawArm(ctx: CanvasRenderingContext2D, host: PieceHost): void }
+/** (two things of the hand's own piece that have no door: how he lies as he rides a slab down, and its arm, drawn again over the storey under the floor) */
+interface Inside { roll: { vx: number; up: boolean }; drawArm(ctx: CanvasRenderingContext2D, host: PieceHost): void }
 
 export class GolemPiece extends CopyHandPiece {
   readonly fight: GolemFight;
@@ -50,8 +50,6 @@ export class GolemPiece extends CopyHandPiece {
       this.heap = on(U.heap.x0, U.heap.x1, F - U.heap.h, F - U.heap.h)[0] ?? null;
       for (const q of [...this.fallen.flat(), ...(this.heap ? [this.heap] : [])]) q.broken = true;
     }
-    const low = [...this.slab, ...(this.heap ? [this.heap] : [])];
-    (this as unknown as Inside).it.ground = (x) => low.reduce((a, q) => (!q.broken && x >= q.x && x <= q.x + q.width ? Math.min(a, q.y) : a), F);
   }
   step(dt: number, host: PieceHost) {
     const it = this.it, due = [...it.todo], oofs = it.count.oofs, p = host.player, H = this.holes, two = this.fight.part === 'two', F0 = this.room.floor;
@@ -73,7 +71,7 @@ export class GolemPiece extends CopyHandPiece {
       if (e.what === 'crack' || e.what === 'over') { sound.playCrumble(); host.shake(e.what === 'over' ? 0.9 : 0.5); this.puff(f.wall - f.row.side * 14, F - f.row.high, e.what === 'over' ? 14 : 6); }
       else if (e.what === 'slab') { for (const q of this.slab) q.broken = true; sound.playCrumble(); this.puff((f.row.slab.x0 + f.row.slab.x1) / 2, F - 20, 10); }
       else if (e.what === 'hurt') {
-        if (e.by === 'wave') this.tumble(f.row.side < 0 ? 1 : -1);
+        if (e.by === 'wave') this.tumble(f.row.side < 0 ? 1 : -1, 160);
         if (!e.free) this.hurt = { amount: 1, fromX: e.x, hold: true };
       }
     }
@@ -120,7 +118,7 @@ export class GolemPiece extends CopyHandPiece {
       else if (e.what === 'place') { sound.playCrumble(); this.puff(H.mid(e.i), F + U.deep - 50, 10); }
       else if (e.what === 'tock') sound.playRock();
       else if (e.what === 'done') f.part = 'after';
-      else if (e.what === 'hurt') { if (e.by === 'slab') this.tumble(p.x < e.x ? -1 : 1); if (!e.free) this.hurt = { amount: 1, fromX: e.x, hold: true }; }
+      else if (e.what === 'hurt') { if (e.by === 'slab') this.tumble(p.x < e.x ? -1 : 1, 160); if (!e.free) this.hurt = { amount: 1, fromX: e.x, hold: true }; }
     }
     // HE FEELS ABOUT in the hole he has made, in to the elbow, till there is something to do
     if (this.feels && ((this.feels.t -= dt) <= 0 || it.todo.length)) this.feels = null;
@@ -146,12 +144,6 @@ export class GolemPiece extends CopyHandPiece {
     if (p.vy < 0 || p.y <= base - 60 || p.y > base + 12) return;
     const top = low.reduce((a, q) => (!q.broken && p.x >= q.x && p.x <= q.x + q.width ? Math.min(a, q.y) : a), base);
     if (p.y > top) { p.y = top; p.vy = 0; }
-  }
-  /** on his back, that way: as under the hand */
-  private tumble(way: 1 | -1) {
-    this.it.rolled = COPY.roll;
-    (this as unknown as Inside).roll = { vx: way * 160, up: true };
-    sound.playHitImpact(false);
   }
   private puff(x: number, y: number, n: number) { for (let k = 0; k < n; k++) this.bits.push({ x: x + (k - n / 2) * 8, y, vx: (k - n / 2) * 34, vy: -120 - 50 * (k % 3), t: 0.8 }); }
   hurts(): PieceHurt | null { return this.hurt; }
