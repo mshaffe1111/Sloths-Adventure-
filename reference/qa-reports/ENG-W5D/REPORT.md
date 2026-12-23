@@ -233,3 +233,25 @@ a ledge). A lone short hop is not counted. Known false alarm: 5-5 upright x 7,93
 5-5, 5-6, 5-8 and 5-9: a new light or a new backdrop wants an eye on its stills first.
 
 **Learned.** A tool that makes a picture is checked against the game first, spot by spot, before anything it says is passed on. Three times today a stranger's or the lead's eye found what it had passed. And a hero who stands still is only half the game: look from the air as well.
+
+## 12-23, the afternoon: J9 read, what the tools learned, World 6 begun (3:38 PM ET)
+
+| what | code | proof |
+|---|---|---|
+| floorsee --false: an even, light sheet; from the air, a vine, past a foothold; looking down from every floor | bb3c76e8ac5b6006813adb41574146a55904acb5 | J9 852382d716, 5-6 and 5-7: 0 RED; 5-5, 5-6, 5-8, 5-9 on the join 1a956c44b: 0 RED, eight places on 5-5 looked at by the lead |
+| heldcheck: what holds this up? | 45767051cda83762dd5d2b1d97469300454db159, claw roots grown out of a stilt 92a041223452fd2680fab8bd5bc1e70dd5767b8b | 7 of 7; 5-5 to 5-9 on b3ffceed29: 0 RED; 6-1 at 637b4acd95: PASS |
+| floorsee, the floors | 6d3cfb621ef129642ce25504250321598121b4aa | below |
+
+Floors, both shapes, both settings: 5-6 and 5-7 on J9 852382d716: 0 RED (floorsee-1223/J9-5-6.txt, J9-5-7.txt). 5-5, 5-8, 5-9 on b3ffceed29: 0 RED; on J9 itself running as this is written.
+6-1 at 637b4acd95 and 6-4 at 2175e76143: 0 RED, 0 LOOK. Shut floors that never opened are not judged: 24 or 25 a run on 5-6, 1 on 5-7, 1 on 6-4.
+
+**Five faults, all in my tool, each found by looking at a still or at a run that said nothing:**
+1. Walking to a shut floor he picked up a find; its card paused the stage and the tool waited 50 minutes without a word. The card is put away; a clock that stands still is now FAILED.
+2. The great tree and its limbs come as one stamped picture since REL-51: a limb read as its trunk, 3 false RED on 5-7. Asked of the drawing the squares are made by. Stamped against live, ten places: at most 41 of 352,000 px differ by more than 8 of 765.
+3. World 6: a plank bridge, a water's sand, deep water's bottom and a trunk's end read RED, 163 on 6-1. The first two are asked whose drawing begins there; the last two are counted and not asked.
+4. **A false pass:** a far painting whose edge lay just over his feet counted as a floor (6-1's bridge taken out of the picture still read ok). A far painting is never a floor now. The rows already read were searched for it: only 5-8 Easy's petal at x 12,634 turned RED.
+5. That petal was caught folding, at the one moment every floor is judged at. A floor that opens and folds by itself is judged once it is open (J9-5-8-easy-petal-12634-one-breath.jpg).
+
+A limb and a plank bridge left unpainted are now RED when planted (--plant <x>,none), a wall before them too.
+
+**Learned.** Plant the fault on every NEW kind of floor before believing a pass on it: the plant found number 4, no level did. And a long run says how far it has come, or it is not known to be running.
