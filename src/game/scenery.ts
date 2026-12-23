@@ -1984,6 +1984,7 @@ interface Fitted {
   d: number;
   /** (ENG-LIGHT) its soft first columns where it begins inside the view (softEdge) */
   edge?: { x: number; cv: HTMLCanvasElement };
+  footEdge?: { x: number; cv: HTMLCanvasElement };
   /** the first whole row of the sky, carried on up to the top of the view on a screen taller than it */
   sky0: number;
   /** the light's frame it was last stamped on (setLightBackdrop's `n`) */
@@ -1992,7 +1993,7 @@ interface Fitted {
 const fits = new WeakMap<Layer, Fitted[]>();
 /** a fit's pictures (itself, its foot, its soft edge) let go now, not whenever the collector gets to them */
 function freeFit(f: Fitted): void {
-  for (const cv of [f.cv, f.foot, f.edge?.cv]) if (cv) cv.width = cv.height = 0;
+  for (const cv of [f.cv, f.foot, f.edge?.cv, f.footEdge?.cv]) if (cv) cv.width = cv.height = 0;
 }
 /** the fits made while warming, for stampSceneryFits */
 const warmMade: HTMLCanvasElement[] = [];
@@ -2053,6 +2054,28 @@ function softEdge(f: Fitted, x: number, w: number): HTMLCanvasElement | null {
   c.fillStyle = g;
   c.fillRect(0, 0, w, cv.height);
   f.edge = { x, cv };
+  return cv;
+}
+
+/** the same columns of its foot */
+function softFoot(f: Fitted, x: number, w: number): HTMLCanvasElement | null {
+  if (!f.foot) return null;
+  const was = f.footEdge;
+  if (was && was.x === x && was.cv.width === w && !canvasLost(was.cv, 'backdrop foot edge')) return was.cv;
+  const cv = was?.cv ?? document.createElement('canvas');
+  cv.width = w;
+  cv.height = FOOT_H;
+  const c = cv.getContext('2d');
+  if (!c) return null;
+  const k = f.cv.width / FOOT_W;
+  for (const at of [-x, f.cv.width - 1 - x]) if (at < w && at + f.cv.width > 0) c.drawImage(f.foot, 0, 0, FOOT_W, FOOT_H, at, 0, k * FOOT_W, FOOT_H);
+  c.globalCompositeOperation = 'destination-in';
+  const g = c.createLinearGradient(0, 0, w, 0);
+  g.addColorStop(0, 'rgba(0,0,0,0)');
+  g.addColorStop(1, 'rgba(0,0,0,1)');
+  c.fillStyle = g;
+  c.fillRect(0, 0, w, FOOT_H);
+  f.footEdge = { x, cv };
   return cv;
 }
 
@@ -2296,8 +2319,14 @@ function drawFitted(ctx: CanvasRenderingContext2D, img: HTMLImageElement, part: 
     // the strip's last rows carry on down to the bottom of the view (up a climb the camera is in the air: drawStrip)
     if (gap > 0 && f.foot && stripLit) {
       // (ENG-LIGHT: the foot under its own columns only, stamped at the screen's own pixels: softStamp.ts)
-      const l = Math.max(c0 - soft, dx), n = Math.min(c1, dx + Math.min(bw, own) * r) - l;
+      // (and where the strip fades in, so does its foot: whole from its first column, the dark under the near strip changed at an upright edge, 5-5 x 6600)
+      const l = Math.max(c0, dx), n = Math.min(c1, dx + Math.min(bw, own) * r) - l;
       if (n > 0) stampSoft(ctx, `foot ${part} ${fitGrade}`, String(footId(f.foot)), f.foot, dx / k, top + dh - 1 / k, (bw * r) / k, gap + 2, ((gap + 2) * rowsToStop(top + dh - 1 / k, gap + 2, FOOT_H)) / FOOT_H, (l - dx) / (bw * r), (l - dx + n) / (bw * r));
+      const s1 = soft ? Math.round(span!.from * k) : 0;
+      if (soft && s1 >= dx && s1 < dx + Math.round(pitch * k)) {
+        const e = softFoot(f, Math.round(((span!.at ?? 0) * pitch * k) / r), Math.ceil(soft / r) + 1), rows = rowsToStop(top + dh - 1 / k, gap + 2, FOOT_H);
+        if (e && rows > 0) ctx.drawImage(e, 0, 0, soft / r, rows, s1 / k, top + dh - 1 / k, soft / k, ((gap + 2) * rows) / FOOT_H);
+      }
     } else if (gap > 0 && f.foot) {
       const fy = top + dh - 1 / k, rows = rowsToStop(fy, gap + 2, FOOT_H);
       if (rows === FOOT_H) ctx.drawImage(f.foot, 0, 0, FOOT_W, FOOT_H, px, fy, (bw * r) / k, gap + 2);

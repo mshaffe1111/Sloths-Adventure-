@@ -80,15 +80,16 @@ test('it lies level with the lip on his side, settles to the other as he crosses
   // (level between the slants: the longest stretch's height)
   assert.deepEqual([400, 1000, 1400, 1800, 2500].map((x) => { const l = mistLine(g, x); return l.slice(1).map((q, i) => [q[0] - l[i][0], q[1], l[i][1]]).filter((q) => q[1] === q[2]).sort((a, b) => b[0] - a[0])[0][1]; }), [800, 800, 865, 930, 930]);
   assert.deepEqual(mistLine({ ...g, yr: 800 }, 1400), [[1000, 800], [1800, 800]]);
-  assert.deepEqual(mistLine(g, 900), [[1000, 800], [1670, 800], [1800, 930]]);
-  assert.deepEqual(mistLine(g, 1400), [[1000, 800], [1120, 865], [1680, 865], [1800, 930]]);
-  assert.deepEqual(mistLine(g, 1900), [[1000, 800], [1130, 930], [1800, 930]]);
+  assert.deepEqual(mistLine(g, 900), [[1000, 800], [1800 - 130 / GAP_MIST.steep, 800], [1800, 930]]);
+  assert.deepEqual(mistLine(g, 1400), [[1000, 800], [1000 + 65 / GAP_MIST.steep, 865], [1800 - 65 / GAP_MIST.steep, 865], [1800, 930]]);
+  assert.deepEqual(mistLine(g, 1900), [[1000, 800], [1000 + 130 / GAP_MIST.steep, 930], [1800, 930]]);
   assert.deepEqual(mistLine({ x0: 1000, x1: 1100, yl: 800, yr: 860 }, 900), [[1000, 800], [1100, 860]], 'a narrow gap: aslant all the way');
-  assert.deepEqual(mistLine({ x0: 1000, x1: 1150, yl: 800, yr: 1030 }, 900), [[1000, 1030], [1150, 1030]], 'a steep one: level with the lower lip, no shaft of light across it');
-  assert.deepEqual(mistLine({ x0: 0, x1: 400, yl: 200, yr: 1200 }, 0), [[0, 1200], [400, 1200]], 'a cliff over a low bank: no wall of mist');
-  assert.equal(mistLine({ x0: 0, x1: 1000, yl: 600, yr: 1200 }, 0)[0][1], 1200 - GAP_MIST.rise, 'nor on a wide gap under a high one');
-  // (never steeper than it is wide, wherever he stands)
-  for (let dy = 0; dy <= 400; dy += 20) for (const wide of [80, 150, 300, 700]) for (const x of [0, 40, 100, 400]) { const l = mistLine({ x0: 0, x1: wide, yl: 800, yr: 800 + dy }, x); for (let i = 1; i < l.length; i++) assert.ok(Math.abs(l[i][1] - l[i - 1][1]) <= 1.01 * (l[i][0] - l[i - 1][0]), `${dy} over ${wide}, he at ${x}`); }
+  assert.deepEqual(mistLine({ x0: 1000, x1: 1150, yl: 800, yr: 1030 }, 900), [[1000, 970], [1150, 1030]], 'a high lip over a low one: it stops short of the high one, no shaft of light across it');
+  assert.deepEqual(mistLine({ x0: 0, x1: 400, yl: 200, yr: 1200 }, 0), [[0, 1120], [400 - 80 / GAP_MIST.steep, 1120], [400, 1200]], 'a cliff over a low bank: no wall of mist');
+  assert.equal(mistLine({ x0: 0, x1: 1000, yl: 600, yr: 1200 }, 0)[0][1], 1200 - GAP_MIST.over * 1000, 'nor on a wide gap under a high one');
+  assert.deepEqual(mistLine({ x0: 5190, x1: 5700, yl: 900, yr: 674 }, 5700), [[5190, 900], [5190 + 102 / GAP_MIST.steep, 798], [5700, 798]], "5-9's doors: never a wedge all the way up from a low bank to a high one");
+  // (never steeper than about 20 degrees, wherever he stands, but in a gap he hops over)
+  for (let dy = 0; dy <= 400; dy += 20) for (const wide of [80, 150, 300, 700]) for (const x of [0, 40, 100, 400]) { const l = mistLine({ x0: 0, x1: wide, yl: 800, yr: 800 + dy }, x); for (let i = 1; i < l.length; i++) assert.ok(Math.abs(l[i][1] - l[i - 1][1]) <= (wide < 300 ? 1.01 : GAP_MIST.steep + 0.001) * (l[i][0] - l[i - 1][0]), `${dy} over ${wide}, he at ${x}`); }
   assert.equal(mistAt(GAP_MIST.from), 0);
   assert.ok(GAP_MIST.full <= 70 && mistAt(90) >= 0.95, 'the painted bank, about 90 px under the lip, is gone');
   assert.equal(mistAt(GAP_MIST.full), GAP_MIST.a);
@@ -136,7 +137,7 @@ test('from lip to lip it is one sheet: no step in its line and no seam in its bi
   for (const [yl, yr] of [[800, 800], [800, 930], [930, 800], [800, 1050]]) for (const t of [0, 7.3, 41]) for (const his of [900, 1001, 1300, 1700, 1900]) {
     const q = laid([bank(0, 1000, yl), bank(1800, 900, yr)], t, undefined, his);
     assert.ok(q.length >= 2 && q[0][0] < 1000 && q[q.length - 1][2] > 1800);
-    assert.deepEqual([q[0][1], q[q.length - 1][3]], [yl, yr], 'at each lip, that lip\'s height');
+    assert.deepEqual([q[0][1], q[q.length - 1][3]], [yl, yr].map((y) => Math.max(y, Math.max(yl, yr) - 800 * GAP_MIST.over)), 'at each lip, that lip\'s height, or as near a high one as it climbs');
     for (let i = 1; i < q.length; i++) {
       assert.ok(Math.abs(q[i][0] - q[i - 1][2]) < 0.01 && Math.abs(q[i][1] - q[i - 1][3]) < 0.01, `${yl}/${yr} at ${t} s: a step at x ${q[i][0]}`);
       const d = Math.abs(q[i][4] - q[i - 1][5]) % 192;
