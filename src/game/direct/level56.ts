@@ -154,8 +154,7 @@ export function build56(s: Setting): { layout: DirectLayout; marks: Marks56 } {
   road('5a the butler over the cloth', 925, Y56.low, (at, y) => {
     const x0 = at(270), x1 = at(790);
     m.pin = { x: x1 - 40, y };
-    // (the butler who pours offers it, over the table Pokey is under, and "It smells lovely." answers him at the next one. At the cup butler it had no room: his lesson, and then the pour's, come there)
-    return { says: [{ x: at(560), text: LINES_56.tea, story: 'Butler' }], cloths: [cloth(x0, x1, y, 'two')], butlers2: [pour(x0 + (easy ? 350 : 240), x1 - 50, y)], finds: [{ id: 'w5_pocket', x: m.pin.x, floor: y }], petals: [petal(at(150), y), petal(at(400), y, TOP), petal(at(560), y, TOP), petal(at(870), y)] };
+    return { cloths: [cloth(x0, x1, y, 'two')], butlers2: [pour(x0 + (easy ? 350 : 240), x1 - 50, y)], finds: [{ id: 'w5_pocket', x: m.pin.x, floor: y }], petals: [petal(at(150), y), petal(at(400), y, TOP), petal(at(560), y, TOP), petal(at(870), y)] };
   });
   // 5b THE FIRST DASH: two tables well apart and a butler over both; under one he is safe, between them he is not (caught, he only sits: the lesson)
   road('5b before the dash', 230, 1105, (at, y) => ({ flags: [f(at(110), y)] }));
@@ -167,7 +166,9 @@ export function build56(s: Setting): { layout: DirectLayout; marks: Marks56 } {
     return { cloths: [cloth(at(IN), at(e0), y, ids[0]), cloth(at(s1), at(e1), y, ids[1])], butlers2: two === undefined ? [pour(at(IN + 60), at(e1 - 60), y, tea)] : [pour(at(IN + 60), at(e0 + gap / 2 - 30), y, { stands: 'left', ...tea }), pour(at(e0 + gap / 2 + 30), at(e1 - 60), y, { stands: 'right', start: two, ...tea })], petals: [petal(at(170), y), petal(at(IN + a * 0.35), y, TOP), petal(at(IN + a * 0.7), y, TOP), petal(at(e0 + gap / 2), y), petal(at(s1 + z / 2), y, TOP), petal(at(e1 + 80), y)], ...more };
   });
   // (under the first cloth, where he waits a pour out: "It smells lovely.")
-  dash('5b the first dash', easy ? 380 : 420, easy ? 300 : 360, 360, ['pair', 'pair2'], { says: [{ x: c.x + IN + 240, text: LINES_56.teaPokey, story: 'Pokey' }] });
+  // (the butler who pours offers it, over the table Pokey waits under, and Pokey answers him. Not at the cup butler, where his lesson and the pour's follow each other, nor over
+  //  the first cloth: he is off and running as the pour's lesson ends, and no butler is on the screen to say it)
+  dash('5b the first dash', easy ? 380 : 420, easy ? 300 : 360, 360, ['pair', 'pair2'], { says: [{ x: c.x + IN - 70, text: LINES_56.tea, story: 'Butler' }, { x: c.x + IN + 240, text: LINES_56.teaPokey, story: 'Pokey' }] });
   // 6 THE CLOTH WHIPPED OFF; and from here a miss costs
   /** a table whose cloth Dot whips off, the step up to the ledge past it; room before it to come down from the last step and stand still by the ribbon */
   const table = (name: string, y: number, w: number, id: string, tug: string, more: Partial<Beat> = {}) => road(name, TABLE.in + w + TABLE.out, y, (at) => ({
