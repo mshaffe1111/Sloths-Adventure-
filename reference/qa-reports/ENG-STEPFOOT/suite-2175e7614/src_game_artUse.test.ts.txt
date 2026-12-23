@@ -1,0 +1,67 @@
+TAP version 13
+# Subtest: every packed piece and art file is drawn, or on the reasoned allow-list (which only shrinks)
+not ok 1 - every packed piece and art file is drawn, or on the reasoned allow-list (which only shrinks)
+  ---
+  duration_ms: 31147.097642
+  type: 'test'
+  location: '/tmp/claude-0/s/143958468314/scratchpad/j5b/src/game/artUse.test.ts:20:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    unused art: draw it before it merges (artUse.allow.json only shrinks; knowncheck.mjs fails an added entry):
+    W5 src/game/w5PropsData.ts#cakeTier
+    W5 src/game/w5PropsData.ts#cocoonHanging
+    W5 src/game/w5PropsData.ts#cocoonHangingTorn
+    W5 src/game/w5PropsData.ts#cupcake
+    W5 src/game/w5PropsData.ts#wrappedArmchair2
+    W5 src/game/w5PropsData.ts#wrappedChair
+    W5 src/game/w5PropsData.ts#wrappedChair2
+    W5 src/game/w5PropsData.ts#wrappedCup
+    + actual - expected
+    
+    + [
+    +   'W5 src/game/w5PropsData.ts#cakeTier',
+    +   'W5 src/game/w5PropsData.ts#cocoonHanging',
+    +   'W5 src/game/w5PropsData.ts#cocoonHangingTorn',
+    +   'W5 src/game/w5PropsData.ts#cupcake',
+    +   'W5 src/game/w5PropsData.ts#wrappedArmchair2',
+    +   'W5 src/game/w5PropsData.ts#wrappedChair',
+    +   'W5 src/game/w5PropsData.ts#wrappedChair2',
+    +   'W5 src/game/w5PropsData.ts#wrappedCup'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'W5 src/game/w5PropsData.ts#cakeTier'
+    1: 'W5 src/game/w5PropsData.ts#cocoonHanging'
+    2: 'W5 src/game/w5PropsData.ts#cocoonHangingTorn'
+    3: 'W5 src/game/w5PropsData.ts#cupcake'
+    4: 'W5 src/game/w5PropsData.ts#wrappedArmchair2'
+    5: 'W5 src/game/w5PropsData.ts#wrappedChair'
+    6: 'W5 src/game/w5PropsData.ts#wrappedChair2'
+    7: 'W5 src/game/w5PropsData.ts#wrappedCup'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/143958468314/scratchpad/j5b/src/game/artUse.test.ts:29:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: THE TITLE'S FALLING LEAVES, picked by number: the tool credits only what that pick gives; planted twice (a set out of the mix; a title that draws no painted leaves): the leaves come back as unused
+ok 2 - THE TITLE'S FALLING LEAVES, picked by number: the tool credits only what that pick gives; planted twice (a set out of the mix; a title that draws no painted leaves): the leaves come back as unused
+  ---
+  duration_ms: 62934.840397
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 1
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 94225.359101
