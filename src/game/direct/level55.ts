@@ -203,8 +203,9 @@ export function build55(s: Setting): DirectLayout {
   //   first: hers was said when he was already in the air)
   const dusk = 12180 + D;
   beat('5d the lamps', dusk, 12235, {
-    // (Dot, once, before the first leap that lands level with him: the lead's words, 12-23)
-    says: [{ x: 11640, band: [Y.lamps - 6, Y.lamps + 6], passX: 12690, text: LINES_55.top, story: 'Dot' }],
+    // (Dot, once, before the first leap that lands level with him: the lead's words, 12-23. From the moment he is off the liana: a good swing sets him
+    //  down 200 px before the lip, and said only then it came as he leapt)
+    says: [{ x: 11700, passX: 12690, text: LINES_55.top, story: 'Dot' }],
     // (and she flies it: upright a whole leap is wider than the view, and the view opens as far as she goes)
     shows: [{ x: 12120, floor: Y.lamps, to: { x: 12710, floor: Y.swing } }],
     floors: [bough(dusk, 12235, Y.lamps)],
