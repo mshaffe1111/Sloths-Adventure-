@@ -53,13 +53,10 @@ export const LIGHT_STEM: Record<LightMood, string> = {
  */
 export type LightBy = 'height';
 /** THE TEA HOUR'S THREE STRETCHES (the lead, 12-23, 5-6): `hall` the forest, `clearing` the same hour with its trees away (the open sky and the hills), `late` the
- *  forest again with dusk down. How much of the trees is away, `k` of the way from one mood to the next: they thin out in the middle half of the passage, so they are
- *  never half seen for as much as a screen's width */
+ *  forest again with dusk down. The forest ENDS at the clearing's stop and begins again at the next, each between two of its trees, by the place he is at (scenery.ts):
+ *  thinned out all at once, the trees stood round him as ghosts (the lead and READ-2: a near tree is there or not there, never half). The clearings of a row, [from, to] */
 const CLEAR: Partial<Record<LightMood, 1>> = { clearing: 1 };
-export function clearOf(a: LightMood | undefined, b: LightMood | undefined, k: number): number {
-  const A = (a && CLEAR[a]) ?? 0, B = (b && CLEAR[b]) ?? 0, u = Math.min(1, Math.max(0, (k - 0.25) / 0.5));
-  return A + (B - A) * u * u * (3 - 2 * u);
-}
+export const clearings = (row: readonly LightStop[]): Array<[number, number]> => row.flatMap((q, i) => (CLEAR[q.mood] ? [[i ? q.x : -Infinity, row[i + 1]?.x ?? Infinity] as [number, number]] : []));
 /** a row whose moods all stand in ONE forest: one light comes over the other where he walks, as by height, and no tree passes for the next forest to begin */
 export const oneForest = (row: readonly LightStop[], by?: LightBy): boolean => !!by || (row.length > 1 && row.every((q) => LIGHT_STEM[q.mood] === LIGHT_STEM[row[0].mood]));
 export const RISE = {

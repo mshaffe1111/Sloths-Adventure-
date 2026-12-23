@@ -14,7 +14,7 @@ import { canvasLost } from './canvasLost.ts';
 import type { LightBackdrop } from './scenery.ts';
 import { stampSoft } from './softStamp.ts';
 import { newStillView, stillView, type StillView } from './stillView.ts';
-import { LIGHT_KIND, lightStem, moodAt, oneForest, passPart, risePart, type LightBy, type LightKind, type LightMood, type LightSource, type LightStop } from './w5LightRow.ts';
+import { clearings, LIGHT_KIND, lightStem, moodAt, oneForest, passPart, risePart, type LightBy, type LightKind, type LightMood, type LightSource, type LightStop } from './w5LightRow.ts';
 import type { W5Mood } from './w5Backdrop.ts';
 import { fillView } from './w5Look.ts';
 
@@ -315,6 +315,6 @@ export const barkAt = (row: readonly LightStop[] | undefined, x: number): string
 
 /** the backdrops to hold for the light shown: `pair` is the stop whose set is held, `two` the next one's with it, `s` where the light is */
 export function lightBackdrop(row: readonly LightStop[], pair: number, two: boolean, s: number, by?: LightBy): LightBackdrop {
-  const next = two ? Math.min(pair + 1, row.length - 1) : pair, a = row[pair].mood, b = row[next].mood;
-  return { moodA: a, moodB: b, a: lightStem(a, by), b: lightStem(b, by), k: next > pair ? Math.min(1, Math.max(0, s - pair)) : 0, gradeA: MOOD_LOOK[a].grade, gradeB: MOOD_LOOK[b].grade, xA: pair ? row[pair].x : null, xB: next > pair ? row[next].x : null, ...(oneForest(row, by) ? { rise: true as const } : {}) };
+  const next = two ? Math.min(pair + 1, row.length - 1) : pair, a = row[pair].mood, b = row[next].mood, clear = by ? [] : clearings(row);
+  return { moodA: a, moodB: b, a: lightStem(a, by), b: lightStem(b, by), k: next > pair ? Math.min(1, Math.max(0, s - pair)) : 0, gradeA: MOOD_LOOK[a].grade, gradeB: MOOD_LOOK[b].grade, xA: pair ? row[pair].x : null, xB: next > pair ? row[next].x : null, ...(oneForest(row, by) ? { rise: true as const } : {}), ...(clear.length ? { clear } : {}) };
 }
