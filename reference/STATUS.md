@@ -14,7 +14,7 @@ Everything before 11 AM today, with every hash and ruling: `reference/archive/st
 
 ## WAITING FOR MATT
 1. **"yes, take the eight unused props out"**, typed in the chat "ENG-W5JOIN: one base for World 5's levels" (asked 10:49; needed ~12:45; artUse is red without it).
-2. After that: his tap for World 6's painting run 1 (34 pictures, $2.44 to $3.67; the manatee alone first, he sees it before the rest). `reference/art/w6/PLAN.md` on t-art-w6. Nothing spent.
+2. After that: his tap for World 6's painting run 1 (43 pictures, $2.98 to $4.35, 95 min limit; READY at t-art-w6 b540a9d4a, ART-W6 makes the call in its own chat when he is at the screen; the manatee alone first, he sees her before the rest). `reference/art/w6/PLAN.md` on t-art-w6. Nothing spent.
 3. World 7's three-games page: https://claude.ai/artifact/PoJadqHYGSj5thsfNpe3np; picks go to `reference/design/v2/w7-choice/matt-picks.txt`, then three pitchers.
 4. Later: "yes, you can push to t-eng-linkpack" in REL-52's chat; any objection to World 6's skies; should late World 5 falls cost a life.
 
@@ -41,7 +41,7 @@ Everything before 11 AM today, with every hash and ruling: `reference/archive/st
 | 6-1 | DIRECT-61 | plan GO; playable 12:15; READ-2 takes a first cold look; first gray against a bank |
 | 6-2 | DIRECT-62 | all ten beats play end to end (041298804); the inch CHECKED from stills; too easy, beats 7 to 9 harder; white light, wet undersides, paler root |
 | 6-3 | DIRECT-63 | plan GO 10:59 (15691eab1); beats 7 to 9 first, stills 12:15 |
-| 6-4 | DIRECT-64 | plan (a) due 11:18 |
+| 6-4 | DIRECT-64 | plan GO 11:04 (093d58389; mast at the start, his own footprints lead home); needs three tide cures 11:50; out and back 12:30 |
 | 6-6 | DIRECT-58 | plan only, 11:40 |
 | 6-8 | DIRECT-68 | made, not running (limit on running sessions): ONE message when places are free, never a second session |
 | 6-5, 6-7, 6-9 | nobody yet | when their pieces are in the base |
