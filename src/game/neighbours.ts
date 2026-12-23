@@ -28,7 +28,7 @@ export const WHO: Record<Who, { w: number; up: number; high?: number; head?: num
   calf: { w: 100, up: 20 },
   turtle: { w: 108, up: 28 },
   heron: { w: 78, up: 24, high: 226 },
-  caiman: { w: 124, up: 22, head: 72 },
+  caiman: { w: 124, up: 30, head: 72 },
 };
 /** a back is this deep to a swimmer (px): he climbs out onto it, or swims under */
 export const BACK_DEEP = 40;
@@ -54,15 +54,18 @@ export const BREATH = { after: 0.5, first: 2.2, in: 1, easyIn: 1.4, out: 2.3, ea
 export const NEAR = 640, GONE = 1200;
 
 /**
- * the herd: the gap between two backs (Normal, Easy), how long each holds him, how fast the line strolls and gets there once he is on its last
- * back; how many are up ahead of him; how long after he has left one it goes under; how far off the ones that go by under an arch come up, how fast
+ * the herd: the gap between two backs (Normal, Easy), how long each holds him, how fast the line strolls (`leap`: while he is in the
+ * air, so a hop is as wide as it looks) and gets there once he is on its last back; how many are up ahead of him; how long after he has left one it goes under; how far off the ones that go by under an arch come up, how fast; upright, where
+ * in the view's height the water under them stands (0..1)
  */
-export const HERD = { gap: 84, easyGap: 66, hold: 4, stroll: 55, brisk: 200, last: 2.2, acc: 260, ahead: 2, left: 0.8, from: 480, pass: 240, arch: 130, gapLeast: 50, gapMost: 104 } as const;
+export const HERD = { gap: 84, easyGap: 66, hold: 4, stroll: 55, leap: 12, brisk: 200, last: 2.2, acc: 420, ahead: 2, left: 0.8, from: 480, pass: 240, arch: 130, gapLeast: 50, gapMost: 104, foot: 0.8 } as const;
 /**
  * he comes this near the bank (px) and they are heard: the water trembles, a beat every `beat` s (the first `thuds` of them shake the view), birds go up,
  * and far behind the line he rides there are more of them, `far` small pale backs, that stroll as it strolls (`deep`: how much of his way they go by)
  */
-export const COMING = { near: 360, gone: 760, beat: 0.8, thuds: 4, birds: 8, fly: 2.6, far: 10, deep: 0.4, roam: 0.7 } as const;
+export const COMING = { near: 360, gone: 760, beat: 0.8, thuds: 4, birds: 8, fly: 2.6, far: 7, deep: 0.4, roam: 0.7 } as const;
+/** one that comes up late is up this long before the one under him goes (s): seen, and jumped for */
+const LATE_SEEN = 1;
 /** the water's top to the root he hangs from (px): a hop off a back puts his hands on it, and whoever goes by under him never touches his feet */
 export const ARCH_UP = WHO.manatee.up + ROPE_RISE;
 /** him on one back and the next one with him fit an upright phone: this wide (px) */
@@ -107,9 +110,19 @@ export interface NeighbourRow {
   /** its name, for a piece that calls it (NeighboursPiece.call) */
   id?: string;
 }
+/** one back of a line with a way of its own; a name alone is one like the rest */
+export interface HerdBack {
+  who: Who;
+  /** s it holds him (Normal; Easy 1.4 times): one that dives early */
+  hold?: number;
+  /** px of water before it (Normal; on Easy never wider than the rest): one long leap */
+  gap?: number;
+  /** it only starts to come up this long after he steps on the one before it (s; Easy: at once, as the rest): he waits for it, or falls */
+  late?: number;
+}
 export interface HerdLine {
   /** the backs he hops along, in order. After an arch the first is the one that stops under him and waits; the next two have gone by under him */
-  backs: readonly Who[];
+  backs: ReadonlyArray<Who | HerdBack>;
   /** how far the whole line strolls with him (px) */
   by: number;
 }
@@ -145,6 +158,8 @@ export interface HerdRow {
   breath?: number;
   /** who comes up to look once he is over, left to right, to yawn; a calf is always late */
   goodbye?: readonly Who[] | Goodbye;
+  /** a herd that is only practice: no birds, no trembling water, no far herd, and none of the herd's own moments (HERD_NEAR, HERD_RUNS, HERD_OVER) from it */
+  calm?: true;
   id?: string;
 }
 /** the rows as laid: each with the ids of the floors that are its backs (direct/lay.ts) */
@@ -220,23 +235,26 @@ export function stepHold(b: Back, dt: number, on: boolean, easy: boolean, o: { c
 // ───────────── the herd as laid
 export interface HerdPlan {
   gap: number;
-  /** each line's backs: their middles where the line sets off, and how far it strolls */
-  lines: Array<{ who: readonly Who[]; at: number[]; by: number }>;
+  /** each line's backs: their middles where the line sets off, how long each holds him and how late it comes (s, this setting's), and how far the line strolls */
+  lines: Array<{ who: Who[]; at: number[]; by: number; hold: number[]; late: number[] }>;
   /** the arches he hangs from, one between each two lines */
   arches: Array<{ x0: number; x1: number; mid: number }>;
   /** the far bank's lip */
   x1: number;
 }
 /** where everything of a herd is on this setting: what a level's far bank and water are laid by */
+const backOf = (q: Who | HerdBack): HerdBack => (typeof q === 'string' ? { who: q } : q);
+/** who the backs of a row's lines are */
+export const herdWho = (h: HerdRow): Who[] => h.lines.flatMap((l) => l.backs.map((q) => backOf(q).who));
 export function herdPlan(r: HerdRow, easy: boolean): HerdPlan {
-  const g0 = r.gap ?? HERD.gap, gap = Math.round(easy ? (g0 * HERD.easyGap) / HERD.gap : g0);
+  const share = (g: number) => Math.round(easy ? (g * HERD.easyGap) / HERD.gap : g), gap = share(r.gap ?? HERD.gap);
   const lines: HerdPlan['lines'] = [], arches: HerdPlan['arches'] = [];
   let from = r.x + gap;
   r.lines.forEach((l, k) => {
-    const at: number[] = [];
-    let x = k === 0 ? from : arches[k - 1].mid - (WHO[l.backs[0]]?.w ?? 0) / 2;
-    for (const who of l.backs) { const w = WHO[who]?.w ?? 0; at.push(x + w / 2); x += w + gap; }
-    lines.push({ who: l.backs, at, by: l.by });
+    const at: number[] = [], own = l.backs.map(backOf);
+    let x = k === 0 ? from : arches[k - 1].mid - (WHO[own[0]?.who]?.w ?? 0) / 2;
+    own.forEach((q, i) => { const w = WHO[q.who]?.w ?? 0; if (i || k === 0) x += (q.gap === undefined ? gap : easy ? Math.min(gap, share(q.gap)) : q.gap) - gap; at.push(x + w / 2); x += w + gap; });
+    lines.push({ who: own.map((q) => q.who), at, by: l.by, hold: own.map((q) => holdOf(q.hold ?? (q.who === 'calf' ? r.calf : undefined) ?? r.hold ?? HERD.hold, easy)), late: own.map((q) => (easy ? 0 : q.late ?? 0)) });
     from = x + l.by;
     if (k < r.lines.length - 1) { const mid = at[at.length - 1] + l.by; arches.push({ x0: mid - HERD.arch, x1: mid + HERD.arch, mid }); }
   });
@@ -318,23 +336,33 @@ export function neighbourFaults(rows: readonly NeighbourRow[], herds: readonly H
   herds.forEach((h, i) => {
     const name = `the herd at x ${h.x}`;
     if (!h.lines.length) { bad.push(`${name}: it has no line`); return; }
-    const strange = h.lines.flatMap((l) => l.backs).find((q) => q !== 'manatee' && q !== 'calf' && q !== 'turtle');
+    const strange = herdWho(h).find((q) => q !== 'manatee' && q !== 'calf' && q !== 'turtle');
     if (strange) { bad.push(`${name}: a ${strange} does not run with a herd: manatee, calf, turtle`); return; }
     const plan = herdPlan(h, easy);
     if (!((h.gap ?? HERD.gap) >= HERD.gapLeast && (h.gap ?? HERD.gap) <= HERD.gapMost)) bad.push(`${name}: ${h.gap} px between two backs: ${HERD.gapLeast} to ${HERD.gapMost}`);
     if (!((h.hold ?? HERD.hold) >= 3 && (h.hold ?? HERD.hold) <= 7)) bad.push(`${name}: each holds him ${s1(h.hold!)}: 3 to 7`);
     if (h.calf !== undefined && !(h.calf >= 2.4 && h.calf <= (h.hold ?? HERD.hold))) bad.push(`${name}: its calf holds him ${s1(h.calf)}: 2.4 or more, and no longer than the rest (${s1(h.hold ?? HERD.hold)})`);
-    if (h.calf !== undefined && !h.lines.some((l) => l.backs.includes('calf'))) bad.push(`${name}: it says how long its calf holds him, and has no calf`);
+    if (h.calf !== undefined && !herdWho(h).includes('calf')) bad.push(`${name}: it says how long its calf holds him, and has no calf`);
     h.lines.forEach((l, k) => {
       if (l.backs.length < 1 || l.backs.length > 6) bad.push(`${name}: line ${k + 1} has ${l.backs.length} backs: 1 to 6`);
       if (!(l.by >= 0 && l.by <= 900)) bad.push(`${name}: line ${k + 1} strolls ${l.by} px: 0 to 900`);
       if (k > 0 && l.by < 240) bad.push(`${name}: line ${k + 1} strolls ${l.by} px after its arch: 240 or more, so he may drop on whoever goes by`);
-      for (let j = 1; j < l.backs.length; j++) { const two = WHO[l.backs[j - 1]].w + plan.gap + WHO[l.backs[j]].w; if (two > TWO_BACKS) bad.push(`${name}: line ${k + 1}: a ${l.backs[j - 1]}, the gap and a ${l.backs[j]} are ${two} px, over the ${TWO_BACKS} an upright phone shows`); }
+      const own = l.backs.map(backOf), who = plan.lines[k].who, at = plan.lines[k].at;
+      for (let j = 1; j < who.length; j++) { const two = Math.round(at[j] - at[j - 1] + (WHO[who[j - 1]].w + WHO[who[j]].w) / 2); if (two > TWO_BACKS) bad.push(`${name}: line ${k + 1}: a ${who[j - 1]}, the gap and a ${who[j]} are ${two} px, over the ${TWO_BACKS} an upright phone shows`); }
+      // (a way of its own: each can still be made, in time and in one hop)
+      own.forEach((q, j) => {
+        const one = `${name}: line ${k + 1}: the ${q.who}, back ${j + 1}`, before = own[j - 1], prev = before && (before.hold ?? (before.who === 'calf' ? h.calf : undefined) ?? h.hold ?? HERD.hold);
+        if (q.hold !== undefined && !(q.hold >= HOLD.least && q.hold <= 7)) bad.push(`${one}, holds him ${s1(q.hold)}: ${HOLD.least} to 7`);
+        if (q.gap !== undefined && !(q.gap >= HERD.gapLeast && q.gap <= HOP.normal)) bad.push(`${one}, lies ${q.gap} px off: ${HERD.gapLeast} to ${HOP.normal}, one hop`);
+        if (q.gap !== undefined && k > 0 && j === 0) bad.push(`${one}, comes up under him as he hangs: no gap of its own`);
+        if (q.late !== undefined && (j === 0 || (k > 0 && j <= HERD.ahead))) bad.push(`${one}, is late, and ${j === 0 && k === 0 ? 'nobody is before it' : 'it goes by under the arch'}: not there`);
+        else if (q.late !== undefined && !(q.late > 0 && prev && q.late + HOLD.rise + LATE_SEEN <= prev + 1e-9)) bad.push(`${one}, is up ${s1(q.late + HOLD.rise)} after he steps on the one before, and that holds him ${s1(prev ?? 0)}: up ${s1(LATE_SEEN)} or more before it goes`);
+      });
     });
     const w = lies(name, h.x + 13, plan.x1 - 13);
     if (!w) { bad.push(`${name}: on ${on} its far bank's lip is at x ${Math.round(plan.x1)} (herdPlan)`); return; }
     if (h.breath !== undefined) {
-      if (h.lines[h.lines.length - 1].backs.slice(-1)[0] !== 'manatee') bad.push(`${name}: its last back has the great breath, and only a manatee has`);
+      if (h.lines[h.lines.length - 1].backs.map(backOf).slice(-1)[0].who !== 'manatee') bad.push(`${name}: its last back has the great breath, and only a manatee has`);
       bad.push(...breathFaults(name, h.breath, w.y, WHO.manatee.up, plan.x1 - plan.gap, dry));
     }
     const bye = goodbyeOf(h, plan.x1);
@@ -418,11 +446,11 @@ export const neighbourMoments = (beats: readonly Rows[]): string[] => {
   const rows = beats.flatMap((b) => b.neighbours ?? []), herds = beats.flatMap((b) => b.herds ?? []), out: string[] = [];
   if (rows.length) out.push(YAWNED);
   if ([...rows, ...herds].some((r) => r.breath !== undefined)) out.push(BREATHES, LIFTED);
-  if (herds.length) out.push(HERD_NEAR, HERD_RUNS, HERD_OVER);
+  if (herds.some((h) => !h.calm)) out.push(HERD_NEAR, HERD_RUNS, HERD_OVER);
   if (herds.some((h) => h.goodbye)) out.push(HERD_YAWNED);
   if (rows.some((r) => r.ride)) out.push(onto('ride'));
   if (herds.some((h) => h.lines.length > 1)) out.push(onto('arch'));
-  return [...out, ...[...new Set([...rows.map((r) => r.who), ...herds.flatMap((h) => h.lines.flatMap((l) => l.backs))])].map(onto)];
+  return [...out, ...[...new Set([...rows.map((r) => r.who), ...herds.flatMap(herdWho)])].map(onto)];
 };
 /**
  * every row's backs as floors of their own (a piece's, art 'kit': never the ground he is put back on, fallPrice.ts), and each arch as a root to hang

@@ -106,18 +106,21 @@ const out = await page.evaluate(async (src) => {
   // a caiman: Matt's, asleep; basking, its mouth a little open; and wide, the same head with its upper jaw swung up
   const CK = 1.12, REST = [0, 395, 230, 56], BASK = [655, 188, 225, 61];
   const lid = (g, x, y) => { g.fillStyle = '#7f7d38'; g.beginPath(); g.ellipse(x, y, 6.2, 5.6, 0, 0, TAU); g.fill(); g.strokeStyle = INK; g.lineWidth = 2; g.lineCap = 'round'; g.beginPath(); g.arc(x, y - 1.5, 5, 0.3, Math.PI - 0.3); g.stroke(); };
+  /** a paler back than Matt's, so he stands out on dark water: the light from above, only where he is painted */
+  const light = (g) => { g.save(); g.globalCompositeOperation = 'source-atop'; const f = g.createLinearGradient(0, 16, 0, 96); f.addColorStop(0, 'rgba(236,232,176,0.42)'); f.addColorStop(0.6, 'rgba(226,222,170,0.2)'); f.addColorStop(1, 'rgba(226,222,170,0.05)'); g.fillStyle = f; g.fillRect(0, 0, 262, 96); g.restore(); };
   const caiman = (open) => (g) => {
-    if (!open) { g.save(); g.translate(0, 30); cut(g, 'caiman', REST, CK); g.restore(); return; }
+    if (!open) { g.save(); g.translate(0, 30); cut(g, 'caiman', REST, CK); g.restore(); light(g); return; }
     g.save(); g.translate(0, 26); g.scale(CK, CK);
     const jaw = [[161, 3], [168, -2], [180, -2], [227, -2], [227, 12], [206, 23], [190, 24], [174, 25], [163, 17]], hinge = [168, 22];
     g.save(); g.beginPath(); g.rect(-5, -30, 260, 120); jaw.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.closePath(); g.clip('evenodd'); g.drawImage(img.caiman, ...BASK, 0, 0, 225, 61); g.restore();
     const a = open === 2 ? -0.62 : -0.1;
     // the inside of the mouth between the jaws
-    if (open === 2) { g.fillStyle = '#7d2f38'; g.strokeStyle = INK; g.lineWidth = 1.6; g.beginPath(); g.moveTo(168, 14); g.quadraticCurveTo(180, 2, 204, -6); g.quadraticCurveTo(194, 14, 208, 36); g.lineTo(176, 33); g.closePath(); g.fill(); g.stroke(); g.fillStyle = '#d6838a'; g.beginPath(); g.ellipse(188, 31, 13, 4.5, 0.15, 0, TAU); g.fill(); }
+    if (open === 2) { g.fillStyle = '#b2303f'; g.strokeStyle = INK; g.lineWidth = 1.6; g.beginPath(); g.moveTo(168, 14); g.quadraticCurveTo(180, 2, 204, -6); g.quadraticCurveTo(194, 14, 208, 36); g.lineTo(176, 33); g.closePath(); g.fill(); g.stroke(); g.fillStyle = '#d6838a'; g.beginPath(); g.ellipse(188, 31, 13, 4.5, 0.15, 0, TAU); g.fill(); }
     g.save(); g.translate(...hinge); g.rotate(a); g.translate(-hinge[0], -hinge[1]); poly(g, jaw); g.clip(); g.drawImage(img.caiman, ...BASK, 0, 0, 225, 61); g.restore();
     const e = [176, 13], r = [hinge[0] + Math.cos(a) * (e[0] - hinge[0]) - Math.sin(a) * (e[1] - hinge[1]), hinge[1] + Math.sin(a) * (e[0] - hinge[0]) + Math.cos(a) * (e[1] - hinge[1])];
     lid(g, ...r);
     g.restore();
+    light(g);
   };
   // a heron: Matt's, its body on its leg, and its head alone; the neck between them is drawn as it bends (neighboursArt.ts)
   const HK = 0.66, LOOK = [1099, 2170, 242, 422];
@@ -143,9 +146,35 @@ const out = await page.evaluate(async (src) => {
   for (const [f, what] of Object.entries(faces)) if (!['chew', 'in', 'out'].includes(f)) add(`calf-${f}`, Math.ceil(344 * CS), Math.ceil(176 * CS), 168 * CS, 40 * CS, (g) => { g.scale(CS, CS); cow(g, f, true); }, what);
   // the ones who come up only to look: heads
   for (const who of ['manatee', 'calf']) for (const f of ['calm', 'wide']) add(`${who}-peek${f === 'wide' ? '-wide' : ''}`, 112, 96, 50, 40, (g) => cow(g, f, who === 'calf', true), f === 'wide' ? 'only its head out of the water, looking up: yawning' : 'only its head out of the water, looking up at him');
-  const turtleHead = (f, pts, dx, dy, eye) => (g) => { g.save(); g.translate(dx, dy); g.scale(TK, TK); poly(g, pts); g.clip(); g.drawImage(img.turtle, f[0], f[1], f[2], f[3], 0, 0, f[2], f[3]); g.restore(); if (eye) kind(g, { eye, brow: [eye[0] + 3, eye[1] - 6, 19, 7, 0.15], mouth: [eye[0] + 13, eye[1] + 19, 15, 7.5, 0], skin: '#7a8b74' }); };
-  add('turtle-peek', 104, 96, 44, 40, turtleHead([0, 190, 255, 198], [[150, 62], [172, 44], [200, 36], [236, 44], [256, 80], [250, 118], [214, 130], [176, 128], [156, 170], [128, 170], [132, 100]], -84, -20, [52, 23]), 'only its head and neck, looking up at him');
-  add('turtle-peek-wide', 104, 104, 44, 48, turtleHead([507, 190, 265, 218], [[176, 40], [190, 6], [236, -2], [266, 20], [266, 90], [240, 118], [206, 116], [184, 150], [120, 160], [118, 104]], -78, 4), 'only its head and neck: the yawn');
+  // (the turtle who comes up to look: the face on bare gray skin, the moss only on the shell behind it, so nobody takes it for an owl)
+  const turtleUp = (wide) => (g) => {
+    const oy = wide ? 8 : 0, SKIN = '#98a093', LOW = '#7b8478', BEAK = '#c9c3a6';
+    g.lineJoin = 'round'; g.lineCap = 'round'; g.strokeStyle = INK; g.save(); g.translate(0, oy);
+    // the rim of its shell, mossy, behind
+    g.beginPath(); g.moveTo(-6, 98); g.bezierCurveTo(-8, 56, 14, 44, 40, 60); g.lineTo(46, 98); g.closePath(); g.fillStyle = '#6d6a4c'; g.fill(); g.lineWidth = 3; g.stroke();
+    g.beginPath(); g.moveTo(-6, 72); g.bezierCurveTo(0, 48, 18, 42, 40, 56); g.quadraticCurveTo(30, 62, 22, 58); g.quadraticCurveTo(12, 70, 4, 64); g.quadraticCurveTo(0, 74, -6, 72); g.closePath(); g.fillStyle = '#5f7a43'; g.fill(); g.lineWidth = 2; g.stroke();
+    // neck and head
+    g.beginPath(); g.moveTo(26, 98); g.bezierCurveTo(24, 76, 18, 60, 20, 42); g.bezierCurveTo(22, 14, 62, 8, 78, 24); g.bezierCurveTo(88, 32, 94, 40, 94, 47); g.bezierCurveTo(90, 60, 74, 64, 62, 64); g.bezierCurveTo(58, 76, 60, 86, 62, 98); g.closePath(); g.fillStyle = SKIN; g.fill(); g.lineWidth = 3.2; g.stroke();
+    g.fillStyle = LOW; g.beginPath(); g.moveTo(30, 97); g.bezierCurveTo(30, 82, 34, 72, 46, 66); g.lineTo(60, 66); g.bezierCurveTo(57, 78, 58, 88, 60, 97); g.closePath(); g.fill();
+    g.strokeStyle = 'rgba(42,38,32,0.45)'; g.lineWidth = 1.8; for (const y of [74, 82, 90]) { g.beginPath(); g.moveTo(30, y); g.quadraticCurveTo(42, y + 5, 55, y - 1); g.stroke(); }
+    g.strokeStyle = INK;
+    if (wide) {
+      g.save(); g.fillStyle = '#7d2f38'; g.lineWidth = 2.8; g.beginPath(); g.moveTo(58, 44); g.lineTo(96, 26); g.bezierCurveTo(98, 50, 92, 74, 74, 80); g.bezierCurveTo(62, 74, 58, 58, 58, 44); g.closePath(); g.fill(); g.stroke();
+      g.fillStyle = '#d6838a'; g.beginPath(); g.ellipse(76, 66, 10, 7, -0.5, 0, TAU); g.fill();
+      g.fillStyle = BEAK; g.beginPath(); g.moveTo(58, 42); g.quadraticCurveTo(76, 22, 99, 20); g.quadraticCurveTo(99, 28, 95, 34); g.quadraticCurveTo(76, 34, 60, 48); g.closePath(); g.fill(); g.lineWidth = 2.6; g.stroke();
+      g.beginPath(); g.moveTo(60, 62); g.quadraticCurveTo(66, 80, 80, 80); g.quadraticCurveTo(76, 88, 66, 84); g.quadraticCurveTo(58, 76, 58, 64); g.closePath(); g.fillStyle = BEAK; g.fill(); g.stroke(); g.restore();
+    } else {
+      // a horny beak, and a long gentle smile
+      g.beginPath(); g.moveTo(74, 28); g.bezierCurveTo(86, 32, 93, 40, 94, 47); g.quadraticCurveTo(84, 54, 72, 52); g.quadraticCurveTo(68, 40, 74, 28); g.closePath(); g.fillStyle = BEAK; g.fill(); g.lineWidth = 2.4; g.stroke();
+      g.beginPath(); g.moveTo(93, 48); g.quadraticCurveTo(76, 58, 58, 48); g.lineWidth = 2.6; g.stroke();
+      g.fillStyle = INK; g.beginPath(); g.ellipse(86, 37, 1.8, 1.3, 0.5, 0, TAU); g.fill();
+    }
+    g.lineWidth = 2.8; g.beginPath(); g.arc(50, 30, 7, 0.3, Math.PI - 0.3); g.stroke(); g.lineWidth = 1.8; g.beginPath(); g.arc(49, 33, 14, Math.PI + 0.8, TAU - 0.8); g.stroke();
+    g.fillStyle = 'rgba(224,140,130,0.4)'; g.beginPath(); g.ellipse(42, 46, 7, 4.5, 0, 0, TAU); g.fill();
+    g.restore();
+  };
+  add('turtle-peek', 104, 96, 44, 40, turtleUp(false), 'only its head and neck, looking up at him, asleep on its feet: gray skin, a pale beak; moss only on the shell behind');
+  add('turtle-peek-wide', 104, 104, 44, 48, turtleUp(true), 'only its head and neck: the yawn');
   add('turtle-calm', 160, 110, 80, 10, turtle(false), 'asleep in the sun, its shell flat enough to stand on');
   add('turtle-wide', 181, 149, 72, 31, turtle(true), 'the yawn, wide');
   add('caiman-calm', 258, 94, 120, 44, caiman(0), 'asleep, its mouth shut: all of it is a floor');
@@ -164,10 +193,21 @@ const out = await page.evaluate(async (src) => {
   const bird = (up) => (g) => { g.lineJoin = 'round'; g.lineCap = 'round'; const wing = up ? [[[24, 22], [12, 14, 8, 6, 5, 2], [16, 4, 26, 10, 31, 20]], [[27, 21], [28, 12, 32, 6, 38, 3], [38, 12, 36, 18, 32, 23]]] : [[[24, 22], [16, 24, 10, 32, 8, 40], [18, 38, 28, 32, 32, 24]]]; g.fillStyle = '#f3f6f1'; g.strokeStyle = 'rgba(42,46,46,0.8)'; g.lineWidth = 1.7; for (const [m, a, b] of wing) { g.beginPath(); g.moveTo(...m); g.bezierCurveTo(...a); g.bezierCurveTo(...b); g.closePath(); g.fill(); g.stroke(); } g.beginPath(); g.moveTo(4, 26); g.bezierCurveTo(14, 20, 26, 18, 38, 20); g.bezierCurveTo(42, 16, 47, 16, 49, 19); g.bezierCurveTo(47, 23, 42, 24, 38, 25); g.bezierCurveTo(28, 30, 14, 29, 4, 26); g.closePath(); g.fill(); g.stroke(); g.strokeStyle = '#d99a3c'; g.lineWidth = 2.2; g.beginPath(); g.moveTo(49, 19); g.lineTo(56, 20.5); g.stroke(); };
   add('bird-up', 60, 44, 28, 22, bird(true), 'a white bird going up, its wings up');
   add('bird-down', 60, 44, 28, 22, bird(false), 'a white bird going up, its wings down');
-  const far = (w, h, hump, head) => (g) => { const f = g.createLinearGradient(0, 0, 0, h); f.addColorStop(0, 'rgba(196,212,210,0.92)'); f.addColorStop(1, 'rgba(160,180,182,0.75)'); g.fillStyle = f; g.beginPath(); g.moveTo(2, h); g.bezierCurveTo(5, h - hump * 1.3, w * 0.52, h - hump * 1.3, w * 0.66, h - 4); g.bezierCurveTo(w * 0.7, h - head * 1.3, w * 0.94, h - head * 1.3, w - 2, h); g.closePath(); g.fill(); };
-  add('far-manatee', 78, 26, 39, 25, far(78, 26, 20, 16), 'far off in the haze, pale, no line round it: a back and a head');
-  add('far-turtle', 52, 26, 26, 25, far(52, 26, 20, 9), 'far off in the haze: a turtle');
-  add('far-calf', 50, 26, 25, 25, far(50, 26, 12, 13), 'far off in the haze: a calf');
+  // (far off: no dark line round them, a pale light along their backs, the mist's own colours; a head with a nose, so they are somebody)
+  const FAR = '#8da3a4', RIM = 'rgba(222,233,229,0.9)', NOSE = '#b3c4c2', SOFT = 'rgba(62,82,86,0.75)';
+  const farOff = (w, h, back, head) => (g) => {
+    const hump = new Path2D(); hump.moveTo(3, h); hump.bezierCurveTo(w * 0.06, h - back * 1.32, w * 0.5, h - back * 1.32, w * 0.68, h); hump.closePath();
+    g.fillStyle = FAR; g.fill(hump); g.save(); g.clip(hump); g.strokeStyle = RIM; g.lineWidth = 5; g.stroke(hump); g.restore();
+    if (!head) return;
+    const [x, y, r] = head;
+    g.fillStyle = FAR; g.beginPath(); g.ellipse(x - r * 0.2, y, r * 1.05, r, 0.15, 0, TAU); g.fill(); g.fillRect(x - r * 1.1, y, r * 1.9, h - y);
+    g.strokeStyle = RIM; g.lineWidth = 2.4; g.beginPath(); g.ellipse(x - r * 0.2, y, r * 0.95, r * 0.9, 0.15, Math.PI + 0.5, TAU - 0.5); g.stroke();
+    g.fillStyle = NOSE; g.beginPath(); g.ellipse(x + r * 0.62, y + r * 0.28, r * 0.66, r * 0.5, 0.15, 0, TAU); g.fill();
+    g.fillStyle = SOFT; for (const [dx, dy, q] of [[0.05, -0.18, 1.9], [0.8, 0.05, 1.1], [1.02, 0.12, 1.1]]) { g.beginPath(); g.arc(x + r * dx, y + r * dy, q, 0, TAU); g.fill(); }
+  };
+  add('far-manatee', 118, 42, 56, 41, farOff(118, 42, 26, [92, 24, 16]), 'far off in the mist, pale, no dark line: a long back, a head and its nose');
+  add('far-turtle', 84, 40, 42, 39, (g) => { farOff(96, 40, 30, null)(g); g.fillStyle = 'rgba(126,152,132,0.75)'; g.beginPath(); g.ellipse(32, 19, 21, 7, 0, Math.PI, TAU); g.fill(); g.fillStyle = FAR; g.beginPath(); g.moveTo(50, 40); g.quadraticCurveTo(58, 24, 68, 20); g.lineTo(76, 32); g.quadraticCurveTo(68, 36, 68, 40); g.closePath(); g.fill(); g.beginPath(); g.ellipse(72, 25, 10, 8, -0.1, 0, TAU); g.fill(); g.strokeStyle = RIM; g.lineWidth = 2; g.beginPath(); g.ellipse(72, 25, 9, 7, -0.1, Math.PI + 0.4, TAU - 0.4); g.stroke(); g.fillStyle = SOFT; g.beginPath(); g.arc(75, 23, 1.6, 0, TAU); g.fill(); }, 'far off in the mist: a turtle, its high shell and small head');
+  add('far-calf', 74, 32, 36, 31, farOff(74, 32, 16, [54, 18, 12]), 'far off in the mist: a calf, mostly head');
   add('mist', 100, 24, 50, 23, (g) => { const f = g.createLinearGradient(0, 0, 0, 24); f.addColorStop(0, 'rgba(150,170,172,0)'); f.addColorStop(0.35, 'rgba(142,164,166,0.5)'); f.addColorStop(1, 'rgba(112,130,134,0.85)'); g.fillStyle = f; g.fillRect(0, 0, 102, 24); const e = g.createLinearGradient(0, 0, 78, 0); e.addColorStop(0, 'rgba(0,0,0,1)'); e.addColorStop(0.5, 'rgba(0,0,0,0.45)'); e.addColorStop(1, 'rgba(0,0,0,0)'); g.globalCompositeOperation = 'destination-out'; g.fillStyle = e; g.fillRect(0, 0, 78, 24); g.globalCompositeOperation = 'source-over'; }, 'its left end melting away (80 px), then the mist along the far edge of the water, drawn as wide as the view: the far herd stands in it');
   add('puff', 30, 26, 15, 13, (g) => { g.lineCap = 'round'; for (const [c, l] of [['rgba(35,43,46,0.45)', 5], ['#f1f6f3', 2.8]]) { g.strokeStyle = c; g.lineWidth = l; g.beginPath(); g.moveTo(9, 23); g.quadraticCurveTo(5, 12, 13, 5); g.moveTo(20, 21); g.quadraticCurveTo(17, 13, 23, 8); g.stroke(); } }, 'her breath: two short curls of air going up');
   add('arch', 420, 250, 210, 30, (g) => {

@@ -10,7 +10,7 @@ Every row is checked as it is laid; a bad one throws and says why. `neighbours: 
 | calf | 100 | 20 | drifts best |
 | turtle | 108 | 28 | `hold` |
 | heron | 78 | 24, up to `high` (200 to 240, unset 226) | steps on low, off high |
-| caiman | 124 + a 72 nose | 22 | `yawns: 'near'` or `'on'`: that nose is then no floor |
+| caiman | 124 + a 72 nose | 30 | `yawns: 'near'` or `'on'`: that nose is then no floor |
 
 - `face: 'left'`, `up` (14 to 48), `id` (for another piece's `call`, `there`, `where`).
 - `hold`: s it holds him, 2.2 to 9, the last second the warning (Easy 1.4 times). Unset: it never sinks. Never on a heron or a drifter.
@@ -21,6 +21,8 @@ Every row is checked as it is laid; a bad one throws and says why. `neighbours: 
 ## The herd: `{ x, lines, gap, hold, calf, breath, goodbye }`
 - `x`: the lip of the bank he leaves. `herdPlan(row, easy).x1` is the far bank's lip: **use it, it differs on Easy**; its `arches` give the arches' places.
 - `lines: [{ backs: ['manatee', 'turtle'], by: 260 }, ...]`: 1 to 6 backs (manatee, calf, turtle), how far the line strolls (0 to 900). Between two lines lies an arch; the line after it strolls 240 or more.
+- A back may be a name, or have a way of its own: `{ who, hold, gap, late }`. `hold` 2.2 to 7: one that dives early. `gap` 50 to 150: one long leap (two backs and the gap still 440 or less, so a long leap goes to or from a calf or a turtle). `late`: it only starts up this long after he steps on the one before it; up takes 0.7 s, and it must be up 1 s before the one under him goes: **`late` + 1.7 or less than that one's `hold`**. Never the first of a line, nor the two that go by under an arch. On Easy nobody is late, and no gap is wider than the rest.
+- `calm: true`: a practice herd. No birds, no trembling, no far herd, and none of `herd:near`, `herd:runs`, `herd:over` from it.
 - `gap` 50 to 104 (unset 84, Easy 66). `hold` 3 to 7 (unset 4). `calf` 2.4 up to `hold`: she holds shorter.
 - `breath`: 300 to 320 over the water; the last back must be a manatee. The bank is **241 or more over the water** and at least 64 under the breath: 242 to 256.
 - `goodbye`: names left to right, or `{ who, x, apart, big }` (unset: 58 px short of the bank, 76 apart, 1.5 times life size). **This is the last picture: keep it clear of cards and of the door**, and under about 600 px from the first head to his feet, or upright loses the first yawner.

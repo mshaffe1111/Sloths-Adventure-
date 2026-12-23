@@ -112,10 +112,10 @@ export class HerdRun {
   private readonly ropes: Rope[];
   constructor(readonly h: LaidHerd, platforms: readonly Platform[], ropes: readonly Rope[], private readonly easy: boolean) {
     this.ropes = h.arches.map((id) => { const r = ropes.find((q) => q.id === id); if (!r) throw new Error(`herd: no arch ${id}`); return r; });
-    const hold = holdOf(h.row.hold ?? HERD.hold, easy), small = holdOf(h.row.calf ?? h.row.hold ?? HERD.hold, easy), end = h.plan.lines.length - 1, of = (id: number) => { const q = platforms.find((p) => p.id === id); if (!q) throw new Error(`herd: no floor ${id}`); return q; };
-    const make = (who: Who, x: number, id: number) => ({ b: newBack(who, x, h.y, { hold: who === 'calf' ? small : hold, under: true }), plat: of(id) });
-    const row = (whos: readonly Who[], xs: readonly number[], ids: readonly number[]) => { const all = whos.map((w, i) => make(w, xs[i], ids[i])); return { b: all.map((q) => q.b), plat: all.map((q) => q.plat) }; };
-    this.lines = h.plan.lines.map((l, k) => row(l.who, l.at, h.backs[k]));
+    const end = h.plan.lines.length - 1, of = (id: number) => { const q = platforms.find((p) => p.id === id); if (!q) throw new Error(`herd: no floor ${id}`); return q; };
+    const make = (who: Who, x: number, id: number, hold: number) => ({ b: newBack(who, x, h.y, { hold, under: true }), plat: of(id) });
+    const row = (l: LaidHerd['plan']['lines'][number], ids: readonly number[]) => { const all = l.who.map((w, i) => make(w, l.at[i], ids[i], l.hold[i])); return { b: all.map((q) => q.b), plat: all.map((q) => q.plat) }; };
+    this.lines = h.plan.lines.map((l, k) => row(l, h.backs[k]));
     if (h.row.breath !== undefined) this.breather.hold = Infinity;
     const g = goodbyeOf(h.row, h.plan.x1);
     this.big = g?.big ?? 1;
@@ -127,13 +127,21 @@ export class HerdRun {
   readonly all: Array<{ b: Back; plat: Platform }>;
   /** everybody where he first met them: the first two up, the rest under */
   home(host: PieceHost | null): void {
-    this.line = 0; this.started = this.over = this.passing = this.homing = false; this.s = this.v = 0; this.cur = -1; this.overT = 0; this.air = NaN; this.coming = NaN; this.roam = 0;
+    this.line = 0; this.started = this.over = this.passing = this.homing = false; this.s = this.v = 0; this.cur = -1; this.curT = 0; this.overT = 0; this.air = NaN; this.coming = NaN; this.roam = 0;
     this.by = this.h.plan.lines[0].by;
     for (const r of this.ropes) r.shut = false;
     this.at = [...this.h.plan.lines[0].at];
-    this.lines.forEach((l, k) => l.b.forEach((b, i) => this.lay(b, l.plat[i], this.h.plan.lines[k].at[i], k === 0 && i < HERD.ahead, host)));
+    this.lines.forEach((l, k) => l.b.forEach((b, i) => this.lay(b, l.plat[i], this.h.plan.lines[k].at[i], k === 0 && i < HERD.ahead && this.due(i), host)));
     for (const b of this.bye) { b.phase = 'under'; b.up = -1e3; b.yawn = NaN; }
   }
+  /** may back `i` of his line be up: one that is late only so long after he stepped on the one before it, and nobody past it before it is */
+  private due(i: number): boolean {
+    const late = this.h.plan.lines[this.line].late, b = this.lines[this.line].b;
+    for (let j = Math.max(0, this.cur + 1); j <= i; j++) if (late[j] > 0 && !(j === this.cur + 1 && this.cur >= 0 && this.curT >= late[j]) && b[j].phase === 'under') return false;
+    return true;
+  }
+  /** s since he stepped on the back he was last on */
+  private curT = 0;
   private lay(b: Back, plat: Platform, x: number, up: boolean, host: PieceHost | null): void {
     b.x = x; b.phase = up ? 'up' : 'under'; b.up = up ? b.rest : b.rest - (b.rest + 74); b.t = 0; b.stood = 0; b.on = false; b.off = Infinity; b.v = 0; b.yawn = NaN;
     if (host) place(plat, x - b.w / 2, b.y - b.up, up, host); else { plat.x = x - b.w / 2; plat.y = b.y - b.up; plat.broken = !up; }
@@ -157,14 +165,15 @@ export class HerdRun {
       if (down) { this.home(host); for (const q of this.all) if (q.b.phase === 'up') { q.b.phase = 'under'; q.b.t = 0; q.b.up = -74; riseNow(q.b); } }
       return;
     }
-    this.near(dt, host, plan);
+    if (!this.h.row.calm) this.near(dt, host, plan);
     // who he is on
     if (on) {
       host.moment?.(onto(on.who));
       const i = l.b.indexOf(on);
-      if (i >= 0) { if (this.passing) this.takeOver(on, plan); else if (i !== this.cur) this.cur = i; }
-      if (!this.started) { this.started = true; host.moment?.(HERD_RUNS); host.shake(0.18); sound.playRock(); }
+      if (i >= 0) { if (this.passing) this.takeOver(on, plan); else if (i !== this.cur) { this.cur = i; this.curT = 0; } }
+      if (!this.started) { this.started = true; if (!this.h.row.calm) { host.moment?.(HERD_RUNS); host.shake(0.18); sound.playRock(); } }
     }
+    this.curT += dt;
     // hanging from the arch at the end of his line: the next line comes by under him
     const arch = plan.arches[this.line];
     if (this.started && !this.passing && arch && p.hanging && p.x > arch.x0 - 50 && p.x < arch.x1 + 50) {
@@ -177,19 +186,19 @@ export class HerdRun {
       d[0].x = arch.mid - HERD.from - (at[front] - at[0]);
     }
     if (this.passing) this.pass(dt, p.hanging ? p.x : NaN);
-    else if (this.started && !this.over) this.stroll(dt, !!on || (this.cur >= 0 && !p.grounded && l.b[this.cur].off < 1.1 && !p.swim));
+    else if (this.started && !this.over) this.stroll(dt, !!on, !!on || (this.cur >= 0 && !p.grounded && l.b[this.cur].off < 1.1 && !p.swim));
     // who is up: the one he is on and two ahead; the ones he has left go under
     const cur = this.lines[this.line].b;
     if (!this.passing) cur.forEach((b, i) => {
       if (this.over || i < this.cur ? b.off > HERD.left : false) sinkNow(b);
-      else if (!this.over && i > this.cur && i <= this.cur + HERD.ahead && b.phase === 'under' && !this.crowded(b)) riseNow(b);
+      else if (!this.over && i > this.cur && i <= this.cur + HERD.ahead && b.phase === 'under' && !this.crowded(b) && this.due(i)) riseNow(b);
     });
     this.lines.forEach((q, k) => { if (k < this.line) q.b.forEach((b) => { if (b.off > 0.12 && !b.on) sinkNow(b); }); });
     const last = this.cur === cur.length - 1 && !this.passing && this.s < this.by - 2;
     for (const q of this.all) this.hold(q, dt, on, host, !(last && q.b === cur[this.cur]));
     if (this.h.row.breath !== undefined) this.air = stepAir(this.breather, this.air, this.h.row.breath, this.s >= this.by - 2, this.easy, dt, host);
     // over: on the far bank
-    if (this.started && !this.over && p.grounded && !on && p.x > plan.x1 - 14) { this.over = true; this.overT = 0; host.moment?.(HERD_OVER); }
+    if (this.started && !this.over && p.grounded && !on && p.x > plan.x1 - 14) { this.over = true; this.overT = 0; if (!this.h.row.calm) host.moment?.(HERD_OVER); }
     if (this.over) this.goodbye(dt, host);
     // fallen, and dry again behind it: all of it as it was, at the first bank
     const lost = p.grounded && !on && !p.hanging && p.x < plan.x1 - 14;
@@ -209,7 +218,6 @@ export class HerdRun {
     const n = Math.floor(this.coming / COMING.beat);
     this.coming += dt;
     if (!this.started && n < COMING.thuds && Math.floor(this.coming / COMING.beat) > n) host.shake(0.09);
-    if (this.started && !this.passing && !p.hanging) this.roam += this.v * dt * COMING.roam;
   }
   private hold(q: { b: Back; plat: Platform }, dt: number, on: Back | null, host: PieceHost, counts: boolean): void {
     const was = q.b.phase;
@@ -223,12 +231,13 @@ export class HerdRun {
     return this.all.some((q) => q.b !== b && q.b.phase !== 'under' && Math.abs(q.b.x - b.x) < (q.b.w + b.w) / 2 + 20);
   }
   /** the line strolls with him, and gets there a little quicker once he is on its last back; it stops at its mark by itself */
-  private stroll(dt: number, his: boolean): void {
+  private stroll(dt: number, stands: boolean, his: boolean): void {
     const l = this.lines[this.line], rem = this.by - this.s, last = this.cur === l.b.length - 1;
-    const want = !his || rem <= 0 ? 0 : Math.min(last ? Math.max(HERD.stroll, Math.min(HERD.brisk, rem / HERD.last)) : HERD.stroll, rem * 3 + 6);
+    const want = !his || rem <= 0 ? 0 : Math.min(!stands ? HERD.leap : last ? Math.max(HERD.stroll, Math.min(HERD.brisk, rem / HERD.last)) : HERD.stroll, rem * 3 + 6);
     this.v += Math.max(-HERD.acc * dt, Math.min(HERD.acc * dt, want - this.v));
     this.v = Math.max(0, Math.min(this.v, rem / dt));
     this.s += this.v * dt;
+    this.roam += this.v * dt * COMING.roam;
     l.b.forEach((b, i) => { b.x = this.at[i] + this.s; b.v = this.v; });
   }
   /** they swim up under him while he hangs: two go by, and the one behind them stops under HIM, wherever on the arch he hangs, and waits */
@@ -251,6 +260,7 @@ export class HerdRun {
     this.s = 0;
     this.v = b.v;
     this.cur = l.b.indexOf(b);
+    this.curT = 0;
     this.passing = false;
     this.ropes[this.line - 1].shut = true;
   }
@@ -296,7 +306,7 @@ export class NeighboursPiece implements StagePiece {
       s: 0, dir: 1, wait: 0, speed: 0, lift: 0, gape: 0, gapeT: NaN, spat: 9, awake: false, air: NaN,
     }));
     this.herds = n.herds.map((h) => new HerdRun(h, platforms, stage.ropes ?? [], easy));
-    warmNeighbours(new Set([...n.rows.map((r) => r.row.who), ...n.herds.flatMap((h) => [...h.row.lines.flatMap((l) => l.backs), ...(goodbyeOf(h.row, 0)?.who ?? [])])]));
+    warmNeighbours(new Set([...n.rows.map((r) => r.row.who), ...n.herds.flatMap((h) => [...h.plan.lines.flatMap((l) => l.who), ...(goodbyeOf(h.row, 0)?.who ?? [])])]));
   }
 
   // ───────────── what another piece may ask
@@ -432,12 +442,13 @@ export class NeighboursPiece implements StagePiece {
     this.here = this.next = null;
     for (const h of this.herds) {
       // (over, and up on the bank: they are below him, come to look)
-      if (h.over && h.bye.length && h.overT < 12 && p.x > h.h.plan.x1 - 40 && p.x < h.h.plan.x1 + 420) { host.frame({ x0: Math.max(h.bye[0].x - 64 * h.big, p.x - 600), x1: p.x + 40, y0: p.y - 110, y1: h.h.y + 130 }); return; }
+      if (h.over && h.bye.length && h.overT < 12 && p.x > h.h.plan.x1 - 40 && p.x < h.h.plan.x1 + 420) { host.frame({ x0: Math.max(h.bye[0].x - 64 * h.big, p.x - 600), x1: p.x + 40, y0: p.y - 110, y1: h.h.y + 60, foot: HERD.foot }); return; }
       if (!h.started || h.over) continue;
       const n = h.now();
       this.here = n.here; this.next = n.next;
-      if (n.arch) host.frame({ x0: Math.min(p.x, n.arch.mid) - 190, x1: Math.max(p.x, n.arch.mid) + 150, y0: h.h.y - ARCH_UP - 30, y1: h.h.y + 60 });
-      else if (n.here) host.frame({ x0: Math.min(p.x - 40, n.here.x - n.here.w / 2), x1: n.next ? n.next.x + n.next.w / 2 : n.here.x + n.here.w / 2 + h.h.plan.gap + 90, y0: Math.min(p.y - 120, !n.next && h.h.row.breath !== undefined ? h.h.y - h.h.row.breath - 60 : Infinity), y1: h.h.y + 60 });
+      // (`foot`: upright they run low in the picture; the water under them is empty, and the sky and the far herd have the room)
+      if (n.arch) host.frame({ x0: Math.min(p.x, n.arch.mid) - 190, x1: Math.max(p.x, n.arch.mid) + 150, y0: h.h.y - ARCH_UP - 30, y1: h.h.y + 60, foot: HERD.foot });
+      else if (n.here) host.frame({ x0: Math.min(p.x - 40, n.here.x - n.here.w / 2), x1: n.next ? n.next.x + n.next.w / 2 : n.here.x + n.here.w / 2 + h.h.plan.gap + 90, y0: Math.min(p.y - 120, !n.next && h.h.row.breath !== undefined ? h.h.y - h.h.row.breath - 60 : Infinity), y1: h.h.y + 60, foot: HERD.foot });
       return;
     }
     const on = this.rows.find((q) => q.b.on);

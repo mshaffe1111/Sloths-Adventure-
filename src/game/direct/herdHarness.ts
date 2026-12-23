@@ -5,7 +5,7 @@
  *   6-75 'neighbours'  one new neighbour at a time over CLEAR water (a miss is a swim): a manatee who never sinks (stand still on her: the yawn),
  *                      turtles that hold him and go under, a calf that swims there and back, a heron that lifts him to a high ledge, caimans asleep, one yawning at each end; then the
  *                      same four over GRAY, one that drifts among them
- *   6-76 'herd'        a ride on one manatee; a low arch, learned over clear; then the herd over gray: three hops, an arch while two go by, a drop, the calf, and a great breath up to a high bank;
+ *   6-76 'herd'        a ride on one manatee; a low arch, learned over clear; then the herd over gray: three hops, the turtle diving early and the next one coming late, an arch while two go by, a drop, a long leap to the calf, and a great breath up to a high bank;
  *                      five yawns, left to right, and the calf's, late
  */
 import type { DirectLayout, Floor, Setting } from './lay.ts';
@@ -83,19 +83,20 @@ export function neighboursToyLayout(setting: Setting): DirectLayout {
   };
 }
 
-export const herdRow = (setting: Setting) => {
+/** `even`: every back like the rest (the tests' plain herd) */
+export const herdRow = (setting: Setting, even = false) => {
   const easy = setting === 'easy', g = easy ? 62 : 76, w = WHO.manatee.w, a0 = 760;
   const ride: NeighbourRow = { who: 'manatee', x: a0 + g + w / 2, to: a0 + g + w / 2 + 420, ride: true };
   const a1 = ride.to! + w / 2 + g, l0 = a1 + 420;
   // the arch, learned over clear water: one carries him to it, another comes for him
-  const learn: HerdRow = { x: l0, lines: [{ backs: ['manatee'], by: 330 }, { backs: ['manatee', 'turtle'], by: 240 }] }, lp = herdPlan(learn, easy);
+  const learn: HerdRow = { x: l0, lines: [{ backs: ['manatee'], by: 330 }, { backs: ['manatee', 'turtle'], by: 240 }], calm: true }, lp = herdPlan(learn, easy);
   const h0 = lp.x1 + 520;
-  const herd: HerdRow = { x: h0, lines: [{ backs: ['manatee', 'manatee', 'turtle', 'manatee'], by: 260 }, { backs: ['manatee', 'calf', 'manatee'], by: 300 }], breath: 312, calf: 3, goodbye: ['manatee', 'turtle', 'manatee', 'turtle', 'manatee', 'calf'] };
+  const herd: HerdRow = { x: h0, lines: even ? [{ backs: ['manatee', 'manatee', 'turtle', 'manatee'], by: 260 }, { backs: ['manatee', 'calf', 'manatee'], by: 300 }] : [{ backs: ['manatee', 'manatee', { who: 'turtle', hold: 2.8 }, { who: 'manatee', late: 1 }], by: 260 }, { backs: ['manatee', { who: 'calf', gap: 130 }, 'manatee'], by: 300 }], breath: 312, calf: 3, goodbye: ['manatee', 'turtle', 'manatee', 'turtle', 'manatee', 'calf'] };
   const plan = herdPlan(herd, easy);
   return { a0, a1, ride, l0, learn, lp, h0, herd, plan, width: plan.x1 + 1700 };
 };
-export function herdToyLayout(setting: Setting): DirectLayout {
-  const T = herdRow(setting), clear = (x0: number, x1: number): OpenWaterRow => ({ kind: 'clear', x0, x1, y: TOP, bed: BED });
+export function herdToyLayout(setting: Setting, even = false): DirectLayout {
+  const T = herdRow(setting, even), clear = (x0: number, x1: number): OpenWaterRow => ({ kind: 'clear', x0, x1, y: TOP, bed: BED });
   return {
     width: T.width, height: 1400, spawn: { x: 170, floor: LAND }, exit: { x: T.width - 300, floor: LAND },
     beats: [
