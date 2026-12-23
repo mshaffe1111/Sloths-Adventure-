@@ -20,8 +20,7 @@ export const V_FRAMES = {
   wetUnder: { w: 104, h: 46, n: 3, what: 'the underside of a root he can reach: a dark wet shine, bone-gray barnacles hanging from it mouth down, big and small in uneven clumps, its drips the brightest of it' },
   dryUnder: { w: 46, h: 40, n: 2, what: 'the underside of a root clear of him: a wisp of dry straw-coloured moss hanging' },
   dry: { w: 40, h: 22, n: 2, what: 'a tuft of dry straw-coloured grass on bark over his reach' },
-  mud: { w: 160, h: 132, n: 1, what: 'a bank of thick mud under the roots, standing a little out of the water, dull and wet on top, going down into the gray; repeats across' },
-  mudEnd: { w: 70, h: 132, n: 1, what: 'the mud bank\'s right side, sloping down and away (mirrored for the left)' },
+  mudBank: { w: 286, h: 158, n: 1, what: 'a low heap of thick wet mud (as wide as its row, 80 to 230 px), about 18 px out of the water in its middle, sloping into it both ways, its top uneven and shining wet; under the water a broad foot sloping out, no edge to it, lost in the gray 120 px down' },
 } as const;
 export type VFrame = keyof typeof V_FRAMES;
 /** how far down the wake's picture its point lies (px) */
@@ -51,8 +50,51 @@ const barnacle = (g: G, x: number, y: number, r: number) => {
   g.strokeStyle = 'rgba(58, 66, 64, 0.7)'; g.lineWidth = 1.1; g.beginPath(); for (const d of [-0.5, 0, 0.5]) { g.moveTo(x + d * r * 1.3, y); g.lineTo(x + d * r * 0.7, y - r * 1.05); } g.stroke();
   g.fillStyle = '#2f3b40'; g.beginPath(); g.ellipse(x, y - r * 1.28, r * 0.42, r * 0.2, 0, 0, 7); g.fill();
 };
-const mudTop = (x: number, w: number) => 9 + 3.5 * Math.sin((x / w) * Math.PI * 2) + 2 * Math.sin((x / w) * Math.PI * 6 + 1);
-const mudFill = (g: G, h: number) => { const s = g.createLinearGradient(0, 4, 0, h); s.addColorStop(0, '#7a6147'); s.addColorStop(0.22, '#5e4936'); s.addColorStop(0.6, 'rgba(78, 66, 56, 0.85)'); s.addColorStop(1, 'rgba(90, 92, 92, 0)'); return s; };
+/** a heap of mud, w px wide at the water: out of it low and uneven, running out thin to both sides; under it a broad soft foot, a little wider, lost in the gray (ENG-W6MUD) */
+const MUD = { line: 36, deep: 122, side: 58 } as const;
+const heap = (u: number, w: number): number => {
+  const e = Math.max(0, Math.min(1, Math.min(u, 1 - u) / 0.42)), rise = e * e * (3 - 2 * e), H = Math.max(13, Math.min(20, w * 0.12));
+  return MUD.line + 5 - (H + 5) * rise * (1 + 0.1 * Math.sin(u * 11 + w * 0.05) + 0.06 * Math.sin(u * 23 + 1));
+};
+const paintHeap = (g: G, w: number, h: number): void => {
+  const L = MUD.line, top = (x0: number, x1: number, d: number) => { for (let k = 0; k <= 48; k++) { const u = x0 + ((x1 - x0) * k) / 48; g.lineTo(w * u, heap(u, w) + d); } };
+  // under the water: soft clods laid over one another, five rows down, each row reaching further out and thinner than the one over it: a slope with no edge anywhere
+  for (let v = 0; v < 5; v++) {
+    const out = 4 + 7.5 * v, n = Math.max(4, Math.round((w + 2 * out) / 21)), r = 23 + 3.2 * v, a = [0.72, 0.62, 0.46, 0.3, 0.16][v];
+    for (let k = 0; k <= n; k++) {
+      const z = (k * 53 + v * 31) % 17, x = -out + 16 + ((w + 2 * out - 32) * k) / n + (z % 5) - 2, y = L + 13 + 15.5 * v + (z % 7) - 3, c = (k + v) % 3 ? '90, 69, 50' : '112, 88, 64', q = g.createRadialGradient(x, y, 0, x, y, r);
+      q.addColorStop(0, `rgba(${c}, ${a})`); q.addColorStop(0.55, `rgba(${c}, ${a * 0.55})`); q.addColorStop(1, `rgba(${c}, 0)`);
+      g.fillStyle = q; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
+    }
+  }
+  // its clods: rounded lumps heaped on one another, dark-edged as all that is hard here, each row further out, their edges thinning away as it goes down
+  for (let v = 3; v >= 0; v--) {
+    const out = 2 + 10 * v, n = Math.max(3, Math.round((w + 2 * out) / 40)), fade = [0.95, 0.8, 0.5, 0.24][v];
+    for (let k = 0; k < n; k++) {
+      const z = (k * 37 + v * 23) % 13, r = 20 + (z % 6) * 1.6, x = -out + r * 0.7 + ((w + 2 * out - r * 1.4) * (k + (v % 2 ? 0.5 : 0) * (n > 3 ? 0.6 : 0))) / Math.max(1, n - 1), y = L + 22 + 17 * v + (z % 5) - 2;
+      if (x > w + out - r * 0.5) continue;
+      const q = g.createLinearGradient(0, y - r, 0, y + r * 0.9);
+      q.addColorStop(0, `rgba(114, 95, 73, ${fade})`); q.addColorStop(0.5, `rgba(85, 69, 53, ${fade})`); q.addColorStop(1, 'rgba(84, 66, 50, 0)');
+      g.fillStyle = q; g.beginPath(); g.ellipse(x, y, r * 1.25, r * 0.9, 0, 0, 7); g.fill();
+      g.lineCap = 'round'; g.strokeStyle = `rgba(35, 32, 30, ${0.62 * fade})`; g.lineWidth = 2.4; g.beginPath(); g.ellipse(x, y, r * 1.25, r * 0.9, 0, Math.PI * 1.06, Math.PI * 1.94); g.stroke();
+      g.strokeStyle = `rgba(214, 198, 166, ${0.5 * fade})`; g.lineWidth = 2.2; g.beginPath(); g.ellipse(x, y + 4.5, r * 1.02, r * 0.78, 0, Math.PI * 1.2, Math.PI * 1.48); g.stroke();
+    }
+  }
+  // out of the water: solid
+  g.beginPath(); top(0, 1, 0); g.quadraticCurveTo(w / 2, L + 16, 0, heap(0, w)); g.closePath();
+  const s = g.createLinearGradient(0, 6, 0, L + 10);
+  s.addColorStop(0, '#80664a'); s.addColorStop(0.8, '#5d4835'); s.addColorStop(1, '#58442f');
+  g.fillStyle = s; g.fill();
+  // its folds, and the wet on it: a broad dull sheen along the crest, a few bright licks on that
+  g.strokeStyle = 'rgba(40, 29, 21, 0.4)'; g.lineWidth = 2.2;
+  for (const [a, b, d] of [[0.27, 0.4, 13], [0.46, 0.58, 17], [0.63, 0.74, 12]]) { g.beginPath(); g.moveTo(w * a, heap(a, w) + d - 3); g.quadraticCurveTo(w * (a + b) * 0.5, heap((a + b) / 2, w) + d + 3, w * b, heap(b, w) + d - 2); g.stroke(); }
+  const lick = (a: number, b: number, d: number, lw: number, c: string) => { g.strokeStyle = c; g.lineWidth = lw; g.beginPath(); top(a, b, d); g.stroke(); };
+  lick(0.24, 0.76, 7, 5.5, 'rgba(206, 196, 174, 0.28)');
+  lick(0.3, 0.43, 5.6, 2.4, 'rgba(244, 236, 214, 0.85)'); lick(0.475, 0.5, 6, 2.2, 'rgba(244, 236, 214, 0.7)'); lick(0.6, 0.7, 6.6, 2.2, 'rgba(244, 236, 214, 0.75)');
+  // its outline, thick over the top and thinning out to nothing where it meets the water
+  for (let k = 0; k < 48; k++) { const u = (k + 0.5) / 48, e = Math.min(1, Math.min(u, 1 - u) / 0.16); g.strokeStyle = INK; g.globalAlpha = 0.2 + 0.8 * e; g.lineWidth = 0.8 + 2 * e; g.beginPath(); g.moveTo((w * k) / 48, heap(k / 48, w)); g.lineTo((w * (k + 1)) / 48, heap((k + 1) / 48, w)); g.stroke(); }
+  g.globalAlpha = 1;
+};
 const PAINT: Record<VFrame, (g: G, w: number, h: number, i: number) => void> = {
   // (its point at the right: four ripples like arrowheads one behind another, each wider and thinner than the one before it, the near arm the longer)
   wake(g, w) {
@@ -187,21 +229,7 @@ const PAINT: Record<VFrame, (g: G, w: number, h: number, i: number) => void> = {
     for (let k = 0; k < n; k++) { blade(k); g.strokeStyle = INK; g.lineWidth = 4.2; g.stroke(); }
     for (let k = 0; k < n; k++) { blade(k); g.strokeStyle = k % 2 ? '#e8d18c' : '#cfae62'; g.lineWidth = 2.2; g.stroke(); }
   },
-  mud(g, w, h) {
-    const path = () => { g.beginPath(); for (let x = 0; x <= w; x += 4) g.lineTo(x, mudTop(x, w)); };
-    path(); g.lineTo(w, h); g.lineTo(0, h); g.closePath(); g.fillStyle = mudFill(g, h); g.fill();
-    g.lineCap = 'round';
-    g.strokeStyle = 'rgba(224, 206, 172, 0.8)'; g.lineWidth = 2.6; g.beginPath(); for (const [x, y, l] of [[16, 19, 20], [70, 15, 30], [122, 20, 18]]) { g.moveTo(x, y); g.quadraticCurveTo(x + l / 2, y - 4, x + l, y); } g.stroke();
-    g.strokeStyle = 'rgba(42, 32, 24, 0.55)'; g.lineWidth = 2.4; g.beginPath(); for (const [x, y, l] of [[8, 36, 34], [58, 31, 26], [100, 42, 40], [34, 54, 40]]) { g.moveTo(x, y); g.quadraticCurveTo(x + l / 2, y + 6, x + l, y); } g.stroke();
-    path(); g.strokeStyle = INK; g.lineWidth = 3; g.stroke();
-  },
-  mudEnd(g, w, h) {
-    const y0 = mudTop(0, 1), path = () => { g.beginPath(); g.moveTo(-3, y0); g.bezierCurveTo(w * 0.34, y0 + 1, w * 0.42, 30, w * 0.62, 58); g.quadraticCurveTo(w * 0.8, 86, w - 2, h); };
-    path(); g.lineTo(-3, h); g.closePath(); g.fillStyle = mudFill(g, h); g.fill();
-    // (its line thins out as it goes down into the gray)
-    const l = g.createLinearGradient(0, 0, 0, h * 0.75); l.addColorStop(0, INK); l.addColorStop(0.3, INK); l.addColorStop(1, 'rgba(35, 43, 46, 0)');
-    path(); g.strokeStyle = l; g.lineWidth = 3; g.stroke();
-  },
+  mudBank(g, w, h) { g.save(); g.translate(MUD.side, 0); paintHeap(g, w - 2 * MUD.side, h); g.restore(); },
 };
 
 const put = (ctx: G, name: VFrame, x: number, y: number, sx = 1, sy = Math.abs(sx), a = 1, i = 0) => {
@@ -212,12 +240,6 @@ const put = (ctx: G, name: VFrame, x: number, y: number, sx = 1, sy = Math.abs(s
   if (sx < 0) { ctx.save(); ctx.translate(x, 0); ctx.scale(-1, 1); ctx.drawImage(c, (-f.w * -sx) / 2, y - f.h * sy, f.w * -sx, f.h * sy); ctx.restore(); }
   else ctx.drawImage(c, x - (f.w * sx) / 2, y - f.h * sy, f.w * sx, f.h * sy);
   ctx.globalAlpha = was;
-};
-/** a picture that repeats across, from a to b, laid from `from` so it never swims with the view, its top at y */
-const strip = (ctx: G, name: VFrame, a: number, b: number, from: number, y: number) => {
-  const c = pic(name), f = V_FRAMES[name];
-  if (!c || b <= a) return;
-  for (let x = from + Math.floor((a - from) / f.w) * f.w; x < b; x += f.w) { const l = Math.max(a, x), q = Math.min(b, x + f.w); if (q > l) ctx.drawImage(c, (l - x) * DENSITY, 0, (q - l) * DENSITY, c.height, l, y, q - l, f.h); }
 };
 
 /** dry bark, over his reach, from the root's end x0 to its end x1, its top at y (only what lies from a to b is drawn): tufts of dry grass on it */
@@ -243,13 +265,18 @@ export function drawGiven(ctx: G, x: number, y: number, top: number): void {
   const c = pic('fruit');
   if (c && show > 0) ctx.drawImage(c, 0, 0, f.w * DENSITY, show * DENSITY, x - f.w / 2, foot - f.h, f.w, show);
 }
-/** thick mud under the water, standing a little out of it, from x0 to x1 */
+/** a low heap of wet mud, standing a little out of the water, from x0 to x1 (the rule's own: where he cannot get in). One picture a width, baked once */
 export function drawMudBank(ctx: G, x0: number, x1: number, water: number): void {
-  const f = V_FRAMES.mudEnd, y = water - 17, c = pic('mudEnd'), slope = f.w * 0.42;
-  if (!c) return;
-  strip(ctx, 'mud', x0 + slope, x1 - slope, x0, y);
-  ctx.drawImage(c, x1 - slope, y, f.w, f.h);
-  ctx.save(); ctx.translate(x0 + slope, y); ctx.scale(-1, 1); ctx.drawImage(c, 0, 0, f.w, f.h); ctx.restore();
+  const w = Math.round(x1 - x0), W = w + 2 * MUD.side, h = MUD.line + MUD.deep, key = `mudBank/${w}`;
+  let c = baked.get(key);
+  if (!c) {
+    if (typeof document === 'undefined') return;
+    c = document.createElement('canvas'); c.width = W * DENSITY; c.height = h * DENSITY;
+    const g = c.getContext('2d');
+    if (!g) return;
+    g.scale(DENSITY, DENSITY); g.translate(MUD.side, 0); paintHeap(g, w, h); baked.set(key, c);
+  }
+  ctx.drawImage(c, x0 - MUD.side, water - MUD.line, W, h);
 }
 /** how far his wake reaches behind him at its longest (px) */
 export const WAKE_LONG = V_FRAMES.wake.w - 9;
