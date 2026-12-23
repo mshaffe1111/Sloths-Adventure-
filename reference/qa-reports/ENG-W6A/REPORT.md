@@ -4,9 +4,11 @@ Branch `t-eng-w6a`. The water itself (the swim, gray, rings, light on gray): `RE
 All of it below is CHECKED by me unless it says REPORTED (a lane's own word).
 
 ## Worst first
-- **6-7 is the one level not on this base.** DIRECT-56 cuts it fresh; its third row has not been brought home by a bot yet (ENG-W6CLAW, REPORTED).
-- **Two small ones at one step in 6-4** (`step-6-4.webp`): a sand cut and a sliced stump. ENG-W6CLAW has cured both; they come next.
-- **A flat dark band stands between the painted lake and the gray's line** when Pokey is 200 px or more over the gray, held sideways (DIRECT-65). ENG-LIGHT's far water cures it; I looked at three places. It comes next, its cost on a slow phone measured first.
+- **World 6 is over the frame-time line of 1.2 times 4-3 where it was measured before today's savings** (all REPORTED): 6-4 with its sea in 1.43 upright and 1.35 sideways (DIRECT-64), 6-1 1.43 and 1.33
+  (DIRECT-61), 6-9 1.60 upright (SCOUT-W6). Five savings are in this push; the new numbers are not taken yet. 6-1's far strips are ENG-LIGHT's, still to come.
+- **6-7 has one red, fallEnds**: the test does not know a pool that starts gray and is cleared by wheels. With ENG-W6MUD.
+- **Worlds 1 to 5 lay some pictures across a view up to twice too wide** (`host.view.w` is in the world's px already, about 20 pieces divide it by the zoom again). Cured for World 6 alone; no live level may
+  change now. Worth a job after release B: the same picture for less.
 - **KNOWN: `artUse.test.ts` is red on every World 6 branch.** Eight World 5 pictures nothing draws any more, from ENG-W5JOIN's a99f7d30b in the base under us. It waits for Matt's word; not mine to touch.
 - **The whole of GitHub's list ran on the fourth push** (run 51416894678): six jobs red, none by World 6's play. Paintcheck in three parts and coveragecheck are World 5's old lists, green on release B's head
   d9f4d8650; artUse as above; the test link's room, cured since (406 files of 480). The levels themselves are not in this base, so their own reds show on their own branches.
@@ -21,6 +23,7 @@ All of it below is CHECKED by me unless it says REPORTED (a lane's own word).
 | third | 9c329d67d | 3264 of 3264, 102 of 102 (run on 769a23259; only drawing files since) | 392 of 396 on every toy; the four on 6-74 | PASS, 6-1 to 6-9, 6-64, 6-70, 6-81, both shapes; worst 5.98 of 7.5 screens, 217 of 400 pictures |
 | fourth | 5b19a9b7d | 3264 of 3264, 102 of 102 | 414 of 414 on every toy, 6-74's wheels among them (run on 2f1d328cc) | PASS, 28 of 28: 6-1 to 6-9, 6-64, 6-70, 6-81, 6-83, 6-90, both shapes (run on 573d1adc6) |
 | on top of it | 816ba906a | 3264 of 3264, 102 of 102 | 414 of 414 on every toy (run on 339733796) | PASS, 36 of 36: 6-1, 6-5, 6-9 and fifteen toys, both shapes |
+| for DIRECT-64, 5:00 PM | 718442c62 | 3264 of 3264, 102 of 102 | ENG-BOTS2 on f2adf497c with the levels in: 144 of 144 home on eight levels (REPORTED) | PASS, 32 of 32: 6-1, 6-5 and fourteen toys, both shapes |
 
 **On top of the fourth**: after 816ba906a only tests, bots' tools, the test link's packing and this folder changed. Tests: 53 files of 53 on 339733796, 14 of 14 on 816ba906a. Stage build time, run
 alone on 816ba906a: 349 ms, limit 500. Eight of the nine levels merged on it lay and pass the level check, both settings; 6-7 is not cut from it yet. Page for a level: `PUSH-5.md`. Logs: `logs/push5-*`.
@@ -72,3 +75,10 @@ Every picture in `openWaterArt.ts`, `waterLightArt.ts`, `ringsArt.ts` and `theVA
 - **Look at the level, not the toy.** The banks, the smear, the pool's edge and the door were each found in a builder's level in minutes. My toys had none of them.
 - **World 5 had already cured two of these for itself** (`pillarHold`, the pits). Before curing: ask which world has it.
 - **A list where nothing ran is not a pass.** `swimBots.ts` said "0/0 PASS" for toys it does not know; it now says so and fails.
+
+## The trial joins of all levels (4:07 to 5:06 PM)
+Nine levels on one head, types clean. What the join found that no level could see alone: "She's waiting." in two levels (the lead: both stay); a bots' rule of 6-8's that stopped 6-4's bot by a canoe; two ways to lay a
+find in plain sight (6-5, 6-6); the fern hint reworked twice (6-6, ENG-W5T); four World 6 levels with no line in the waysides' table. How each clash is settled: `PUSH-6.md` and, for the last four, the join's own commit.
+
+## The channel in the air
+`trough-6-7-sideways.webp`, `trough-6-7-upright.webp`: 6-7's two channels in plank walls, on posts. Before: `reference/qa-reports/DIRECT-56/w67/level-sideways.jpg` on t-direct-56, frames 12, 13 and 16.

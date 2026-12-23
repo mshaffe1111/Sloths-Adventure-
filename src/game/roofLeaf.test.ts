@@ -335,7 +335,7 @@ test('A VINE IS ATTACHED: no roof vine\'s top is ever seen, on either way of hol
       const look = (at: string) => q.leaves.forEach((L, i) => {
         const v = r.stage.vines.find((o) => o.id === L.vineId)!;
         for (const [w, h] of [[390, 844], [844, 390], [360, 640], [932, 430]]) for (const zoom of [1.1, 0.89, 0.68, 0.45]) for (const up of [0.3, 0.6, 0.9]) {
-          const view = { x: L.vine.x - w / zoom / 2, y: v.bottomY - (h / zoom) * up, w, h, zoom }, into: Drawn[] = [], here = `${id} ${s} ${at}, leaf ${i}, ${w}x${h} at ${zoom}`;
+          const view = { /* (as the engine gives it: engine.ts PieceHost.view, world px) */ x: L.vine.x - w / zoom / 2, y: v.bottomY - (h / zoom) * up, w: w / zoom, h: h / zoom, zoom }, into: Drawn[] = [], here = `${id} ${s} ${at}, leaf ${i}, ${w}x${h} at ${zoom}`;
           q.draw(pencil(into), 'world', { ...e.pieceHost, player: r.p, view } as unknown as PieceHost);
           const cuts = into.filter((c) => c.of === vine && c.x0 < L.vine.x && c.x1 > L.vine.x).sort((a, b) => a.y0 - b.y0);
           assert.ok(cuts.length > 0, `${here}: its vine is drawn`);

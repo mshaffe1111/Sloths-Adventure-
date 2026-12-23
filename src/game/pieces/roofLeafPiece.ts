@@ -9,7 +9,7 @@ import type { VeilLight } from '../lightField.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import type { Vine } from '../types.ts';
 import { MANGROVE_DARK } from '../mangroveDark.ts';
-import { drawCanopy, drawDeep, drawEarth, drawMoss, drawNoon, drawRoof, drawRoofVine, drawShade, drawStays, drawTail, drawTie, drawWarmth, stampLean, stampRoof, stampWho, warmRoof } from '../roofLeafArt.ts';
+import { drawCanopy, drawDeep, drawEarth, drawNoon, drawRoof, drawRoofVine, drawShade, drawStays, drawTail, drawTie, drawWarmth, stampLean, stampRoof, stampWho, warmRoof } from '../roofLeafArt.ts';
 import { goesAt, HAUL_ROOM, holds, holdsFor, jerk, leafBack, leafLight, leafNew, leafStep, PULL, pullAt, ROOF, ROOF_MOMENTS, sunk, tug, type InDark, type LeafNow, type RoofLeaf, type Who } from '../roofLeaf.ts';
 import { LIGHT } from '../waterLight.ts';
 import { BELL_RANG } from '../lunchBell.ts';
@@ -228,7 +228,8 @@ export class RoofLeafPiece implements StagePiece {
   }
 
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
-    const v = host.view, x0 = v.x - 20, x1 = v.x + v.w / v.zoom + 20, y0 = v.y - 20, y1 = v.y + v.h / v.zoom + 20, t = host.t, g = ctx.globalAlpha;
+    // (the view's size is in the world's own px: divided by the zoom again, the roof was laid a quarter of a picture past its right side)
+    const v = host.view, x0 = v.x - 20, x1 = v.x + v.w + 20, y0 = v.y - 20, y1 = v.y + v.h + 20, t = host.t, g = ctx.globalAlpha;
     const seen = (x: number, w: number, top: number, foot: number) => x + w > x0 && x - w < x1 && foot > y0 && top < y1;
     // (noon's warmth lies on what is behind the ground, never on the earth, on him or on anybody: the earth stays brown)
     if (layer === 'under') { if (this.warm > 0.01) drawWarmth(ctx, v.x - 40, v.y - 40, v.w + 80, v.h + 80, this.warm); return; }
@@ -238,6 +239,10 @@ export class RoofLeafPiece implements StagePiece {
       return;
     }
     if (layer === 'world') {
+      // (plain smoothing for the roof, as for World 4's falls, w4FallsArt.ts: dark leaves drawn at about their own size; under the game's 'high' they were the
+      //  dearest piece of 6-9, 4.8 ms a frame, 2026-12-23)
+      const fine = ctx.imageSmoothingQuality;
+      ctx.imageSmoothingQuality = 'low';
       // (noon: the whole roof draws up out of the way)
       const lift = LIFT * this.warm * this.warm * (3 - 2 * this.warm);
       if (this.warm > 0) { const i = this.leaves.findIndex((r) => r.kind === 'stuck'); if (i >= 0) drawNoon(ctx, this.leaves[i].light.x, Math.max(y0, this.leaves[i].vine.top - lift - 40), this.leaves[i].waterY, this.warm, x0, x1); }
@@ -252,6 +257,7 @@ export class RoofLeafPiece implements StagePiece {
         if (seen(r.vine.x, 20, y0, this.vines[i].bottomY + 20)) drawRoofVine(ctx, r.vine.x + jog, this.vines[i].bottomY, y0);
         if (seen(r.vine.x, 90, top - 30, top + 130)) drawTie(ctx, r.light.x + jog, top, r.vine.x + jog, this.vines[i].topY - r.vine.top);
       });
+      ctx.imageSmoothingQuality = fine;
       this.sits.forEach((q, i) => {
         if (this.lit[i] <= 0 || !seen(q.x, 130, q.y - 150, q.y)) return;
         // (just lit, he blinks at it, twice, then now and then)
@@ -277,8 +283,6 @@ export class RoofLeafPiece implements StagePiece {
       if (this.warm > 0.01) this.leaves.forEach((r, i) => { const w = this.pools[i]; if (r.kind === 'shut' && w && seen((w.x0 + w.x1) / 2, (w.x1 - w.x0) / 2, w.y, w.bed)) drawDeep(ctx, w.x0, w.x1, w.y + 2, w.bed, this.warm); });
       return;
     }
-    // (over the dark: the moss on each root; less of it where light falls, none at noon)
-    for (const q of this.roots) if (seen((q.x0 + q.x1) / 2, (q.x1 - q.x0) / 2 + 10, q.y - 30, q.y + 20)) drawMoss(ctx, q.x0 - v.x, q.x1 - v.x, q.y - v.y, (this.isLit((q.x0 + q.x1) / 2, host) ? 0.35 : 0.8) * (1 - this.warm));
     // (over the dark: their eyes, slow and sleepy, never a scare; and Flicker's own glow)
     this.sits.forEach((q, i) => {
       if (this.lit[i] >= 1 || !seen(q.x, 40, q.y - 120, q.y)) return;

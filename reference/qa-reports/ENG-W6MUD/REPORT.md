@@ -74,6 +74,9 @@ All in one lookup, `mudPic` in `mudArt.ts` (MUD_FRAMES), but the jackfruit (JACK
 | The court's wall | all 120 orders; 3,240 climbs by three hands, every one up | a0cb357cd |
 | The next but one, in ENG-W6LIGHTS's chairs | their tests 11 of 11; 24 rows of 120 climbs, no fall; the last climb without looking 12.2 s, 8.7 before | on 8a22561d9 |
 | World 7's breath in the game's own mix | the bed -28 to -37 dB, footsteps -17 to -25, the breath in -40 to -21, out from -22 | e2a757786 |
+| Gray with a floor close under it (6-1's turning pool): slow bubbles in every gap over it, before he steps in (picture: gray-shallows-6-1.jpg) | 4 tests; seen on the page in both shapes. Of the hand-made 6-1 to 6-5 and 6-8, only that pool has them. His ankles are ENG-W6A's (3e7f62785) | 80aa15aeb |
+| The V's mud bank (picture: mud-bank-6-2.jpg) | one solid gray heap before the roots' legs; its test is red on the old paint; seen upright at all four places in 6-2 | 7c91b5370 |
+| "Nothing past the shrine", for a level that comes home (6-4, DIRECT-64's find) | asked against the engine's own walls; green with 6-4 laid by hand | this push |
 
 ## Found, not mine
 - Water's tint stops at the top of a hanging rock: a straight-edged strip under it. ENG-W6TIDE has it.
@@ -93,6 +96,9 @@ All in one lookup, `mudPic` in `mudArt.ts` (MUD_FRAMES), but the jackfruit (JACK
 - **Fake the future once.** Making all nine levels hand-made in a throwaway tree showed eight more tests that would have gone red one by one over two days.
 - **Two lanes built 7-3's wall in the same hour.** Neither of us knew. Ask the lead who else holds the piece before the first line.
 - **Never shoot stills from the tree you are typing in:** every save reloads the page. A copy of `src` and `tools` beside it costs a second.
+- **e969c814e did not do what it says.** It was to turn the V's mud bank gray and changed one word in another file; the bank stayed brown, and I had handed it out as done. After a commit, read what it changed (`git show --stat`), and look at the thing itself, not at its neighbour. The bank has a test for its colours now.
+- 7c91b5370 was pushed before its tests had run: I gave my own script a pattern that matched no test. They ran after it, 185 green, before anybody had the hash.
+- **Look in World 6's base before a wish that came from a level.** ENG-W6A had built half of the bubbles for DIRECT-61 while I built the same half.
 
 ## Hours
 Start 10:04 AM, this page 12:49 PM. Work for this lane alone; no Hugging Face job, no money spent.
