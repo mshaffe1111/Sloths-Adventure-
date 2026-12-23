@@ -73,7 +73,9 @@ function beast(c: C, b: Beast, t: number, set: 'normal' | 'easy') {
   for (const [i, x] of [-len + 9, -len + 17, len - 15, len - 7].entries()) line(c, [[x, -h + 12], [x + walk * (i % 2 ? 8 : -8), -2]], 8, i % 2 ? f.body : f.dark);
   oval(c, 0, -h, len, cat ? 15 : 13, f.body);
   if (cat) for (const [x, y] of [[-17, -4], [-8, 3], [-3, -7], [6, 1], [12, -7], [-20, 4]]) { oval(c, x, -h + y, 4.4, 3.2, f.dark); oval(c, x, -h + y, 1.8, 1.2, f.body); }
-  const hx = len + 6, hy = -h - (cat ? 14 : 8) - yawn * 5, r = cat ? 17 : 15;
+  // (at an edge she puts her head down and looks where she will go)
+  const down = b.peek > 0 ? Math.min(1, (TREE.peeks - b.peek) * 6) : 0;
+  const hx = len + 6 + down * 6, hy = -h - (cat ? 14 : 8) - yawn * 5 + down * 26, r = cat ? 17 : 15;
   for (const s of [-1, 1]) { const flat = cross ? 0.45 : 1; c.fillStyle = f.dark; c.beginPath(); if (cat) { c.moveTo(hx + s * 14, hy - 6); c.lineTo(hx + s * (cross ? 21 : 13), hy - 12 - 14 * flat); c.lineTo(hx + s * 3, hy - 13); } else c.ellipse(hx + s * 10, hy - 11 * flat - 1, 5.5, 5.5 * flat + 1, 0, 0, TAU); c.fill(); }
   oval(c, hx, hy, r, r * 0.88, f.pale); if (cat) for (const q of [-4, 0, 4]) line(c, [[hx + q, hy - 14], [hx + q * 1.2, hy - 9]], 2, f.dark); else oval(c, hx, hy - 9, 11, 4, f.body);
   eyes(c, hx + 2, hy - 1, 13, 4.8, 1 - yawn, 1, cross);
@@ -154,6 +156,8 @@ export function drawNightTree(c: C, t: NightTree, v: { x: number; y: number; w: 
     const strip = (o0: number, o1: number, f: string, inn: number) => { c.fillStyle = f; c.beginPath(); at.forEach((x, i) => { const X = i === 0 ? x + (endL ? inn : 0) : i === at.length - 1 ? x - (endR ? inn : 0) : x; if (i) c.lineTo(X, y + o0 - lift[i]); else c.moveTo(X, y + o0 - lift[i]); }); for (let i = at.length - 1; i >= 0; i--) { const X = i === 0 ? at[i] + (endL ? inn : 0) : i === at.length - 1 ? at[i] - (endR ? inn : 0) : at[i]; c.lineTo(X, y + o1 - lift[i]); } c.closePath(); c.fill(); };
     strip(0, TREE.thick, G.boughUnder, 5); strip(0, TREE.thick - 8, G.bough, 1); strip(0, 5, G.boughTop, 0);
   }
+  // (she looks over an edge: crumbs of bark run down to where she will land)
+  for (const b of t.beasts) if (b.mode === 'stroll' && b.peek > 0) { const to = t.below(b), x = b.x + b.d * 24; c.fillStyle = G.cream; for (let k = 0; k < 7; k++) { const u = ((TREE.peeks - b.peek) * 2.2 + k * 0.143) % 1; if (u < (TREE.peeks - b.peek) * 2.2) c.fillRect(x + ((k * 7) % 17) - 8, b.y + 6 + (to - b.y - 10) * u * u, 4, 4); } c.globalAlpha = 0.5; oval(c, x, to - 1, 26, 4, G.cream); c.globalAlpha = 1; }
   for (const b of t.beasts) if (b.mode === 'stroll' || b.mode === 'over') { const y = b.y; if (b.up > 0) b.y = y - boughLift(t, b.up, b.x); beast(c, b, time, t.set); b.y = y; }
   // (snores)
   for (const [i, h] of t.hollows.entries()) if (h.full !== null) for (const k of [0, 0.5]) zed(c, h.x + h.end * 20, h.y - 62, 6, (time * 0.36 + i * 0.37 + k) % 1);
