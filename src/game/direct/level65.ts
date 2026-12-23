@@ -77,107 +77,96 @@ function lay65(s: Setting): { layout: DirectLayout; marks: Marks65 } {
     says: [{ x: 230, text: LINES_65.joke, story: 'Dot', passX: 1250 }],
     petals: [...arc(600, 666, 60, 20), ...r1.slice(1).flatMap(([a, , u], i) => arc(r1[i][1], a, r1[i][2], u)), ...arc(1742, 1832, 30, 70)],
   });
-  // 3 BE STILL: the dock, the sleepy one, and one who is awake
-  beat('3 be still', 1990, 3040, {
+  // HIDE 1, GET IN: the dock, and the sleepy one. One look, his, and it catches nobody
+  beat('2 get in', 1990, 3040, {
     floors: [ground(2050, 2680, 110), ground(2680, 3040, 50, false, true)],
     // (the sleepy one well past where he is at the first look: his own basket must not hide him from an upright phone)
-    lunch: [{ x0: 2410, x1: 2960, floor: up(110), at: [2270], otters: [{ x: 2610, sleepy: true }, { x: 2800, floor: up(50) }] }],
+    lunch: [{ x0: 2410, x1: 2780, floor: up(110), at: [2270], otters: [{ x: 2610, sleepy: true }] }],
     says: [
-      { x: 2210, text: LINES_65.still, teach: true, warn: true, does: 'still', on: BASKET_IN, passX: 4980 },
+      { x: 2210, text: LINES_65.still, teach: true, warn: true, does: 'still', on: BASKET_IN, passX: 4900 },
       { x: 2210, text: LINES_65.lunch, story: 'Pokey', on: BASKET_LOOKED, passX: 2820 },
     ],
     petals: [petal(2160, 110), ...trail(2420, 110, 2), ...trail(2760, 50, 2)],
   });
-  // the first hop: two roots, a spear between them; over them the boughs
-  beat('3b over', 3040, 3640, {
-    water: [gray(3040, 3640, [[3150, 3270, 40], [3400, 3520, 64]])], rings: [{ at: 3335, up: 'spear' }], floors: [bough(3080, 3180, 152), bough(3330, 3430, 218)],
-    petals: [petal(3130, 152), petal(3380, 218)],
+  /** a run of leaps from `x`: what stands in the gray (`r` roots, `p` on posts), the spears, the second road over it. Its far bank begins at `to` */
+  const hops: Array<{ x0: number; x1: number }> = [];
+  const leaps = (name: string, x: number, to: number, r: Root[], p: Root[], over: Root[], spears: number[], more: Partial<Beat> = {}, high?: number) => { hops.push({ x0: x, x1: to }); beat(name, x, to, {
+    water: [gray(x, to, r.map(([a, b, u]) => [x + a, x + b, u]))], floors: [...p, ...over].map(([a, b, u]) => bough(x + a, x + b, u)),
+    ...(spears.length ? { rings: [{ at: spears.length > 1 ? spears.map((q) => x + q) : x + spears[0], up: 'spear' as const, ...(spears.length > 1 ? { turn: 1.2 } : {}), ...(high ? { high } : {}) }] } : {}),
+    petals: over.map(([a, b, u]) => petal(x + (a + b) / 2, u)), ...more,
+  }); };
+  let x = 3040;
+  leaps('2b over', x, x + 860, [[110, 230, 40], [360, 480, 64], [610, 730, 68]], [], [[40, 140, 152], [290, 390, 218], [540, 640, 234]], [295, 545]);
+  // HIDE 2, THE STEP DOWN: the look finds him half down the stair
+  x += 860;
+  beat('3 the step down', x, x + 980, {
+    floors: [ground(x, x + 450, 120, true), ground(x + 450, x + 560, 92), ground(x + 560, x + 680, 64), ground(x + 680, x + 980, 34, false, true)], flags: [at(x + 70, 120)],
+    lunch: [{ x0: x + 400, x1: x + 750, floor: up(120), at: [x + 290], otters: [{ x: x + 600, floor: up(64) }] }],
+    petals: [petal(x + 200, 120), ...trail(x + 480, 92, 2, 130), petal(x + 860, 34)],
   });
-  // 4 BY TURNS, down onto the rafts
-  beat('4 by turns', 3640, 4990, {
-    floors: [ground(3640, 4370, 120, true), ground(4370, 4700, 70), ground(4700, 4990, 30, false, true)], flags: [at(3710, 120)],
-    lunch: [{ x0: 4040, x1: 4900, floor: up(120), at: [3930], otters: [{ x: 4210 }, { x: 4580, floor: up(70) }, { x: 4820, floor: up(30) }] }],
-    petals: [petal(3850, 120), ...trail(4090, 120, 2, 130), ...trail(4450, 70, 2, 130), petal(4800, 30)],
+  x += 980;
+  leaps('3b up', x, x + 860, [], [[130, 260, 84], [380, 490, 162], [620, 740, 128]], [[15, 95, 132], [215, 300, 228], [500, 590, 262]], [325, 555], {}, 225);
+  // HIDE 3, OUT, OVER, IN: two gaps, an otter on a post in each, and he goes over his head. THE BRAVE WAY: from the first lip over the middle basket and out of the watch in one free time
+  x += 860;
+  beat('4 out and over', x, x + 1300, {
+    floors: [ground(x, x + 170, 110, true), ground(x + 170, x + 580, 90, false, true), isle(x + 700, x + 960, 50), ground(x + 1086, x + 1300, 84, true, true)], flags: [at(x + 60, 110)],
+    water: [gray(x + 580, x + 700), gray(x + 960, x + 1086)],
+    lunch: [{ x0: x + 440, x1: x + 1090, floor: up(80), ...(easy ? {} : { free: FREE }), at: [[x + 230, up(90)], [x + (easy ? 800 : 745), up(50)]], otters: [{ x: x + 640, floor: up(28), post: 62 }, { x: x + 1023, floor: up(28), post: 62 }] }],
+    says: [{ x: x + 370, text: LINES_65.hop, teach: true, warn: true, does: 'over', passX: x + 1290 }],
+    petals: [petal(x + 480, 90), ...arc(x + 580, x + 700, 90, 50), ...arc(x + 960, x + 1086, 50, 84), petal(x + 1210, 84)],
   });
-  beat('4b up', 4990, 5600, {
-    floors: [pier(5120, 5250, 80), pier(5370, 5480, 160), bough(5005, 5085, 132), bough(5205, 5290, 226)], water: [gray(4990, 5600)], rings: [{ at: [5315, 5540], up: 'spear', high: 225, turn: 1.2 }],
-    petals: [petal(5045, 132), petal(5248, 226), petal(5325, 160, 96)],
+  x += 1300;
+  leaps('4b posts', x, x + 900, [[130, 250, 58]], [[390, 500, 120], [650, 770, 70]], [[90, 180, 190], [360, 450, 268], [640, 730, 214]], [325, 575], {}, 200);
+  // HIDE 5, SOMEBODY ELSE'S BASKET: it comes along the other way, a glow in it, and stops as they stop. Then the wall: out, the crate over his shoulder, up, and nobody watches there
+  x += 900;
+  const crate: Root = [x + 565, x + 695, 168], WALL = 262, wall = x + 780;
+  beat('6 back and up', x, x + 1080, {
+    floors: [ground(x, x + 460, 100, true), ground(x + 460, wall, 50), ground(wall, x + 1080, WALL, false, true), { ...bough(crate[0], crate[1], crate[2]), thin: 26, style: 'log' }], flags: [at(x + 70, 100)],
+    lunch: [{ x0: x + 560, x1: wall + 130, floor: up(100), ...(easy ? {} : { free: FREE }), at: [[x + 300, up(100)], [wall + 90, up(WALL)]], otters: [{ x: x + 520, floor: up(50) }, { x: wall + 150, floor: up(WALL) }], passer: [x + 740, x + 230] }],
+    petals: [petal(x + 215, 100), petal(x + 640, 168), petal(x + 728, 168, 122), petal(x + 990, WALL)],
   });
-  // 5 OUT, OVER, IN; and the other basket, going the other way
-  // THE BRAVE WAY: from the second lip right over the middle basket, along the two high petals, and into the last one in one free time: 2.5 to 3.0 s flown, and
-  // he is seen after 3.6 (its looks are 2.4 apart, the ears 1, the otter's grace 0.2). Whoever takes the middle one goes under them
-  // (the lips stand where he comes to them with time to go on or none at all: nobody who does right waits over 3 s. Found by trying: tools of DIRECT-65)
-  const c: Root[] = [[6180, 6300, 50], [6670, 6796, 84], [7100, 7230, 70]];
-  beat('5 out and over', 5600, 7920, {
-    floors: [ground(5600, 5770, 110, true), ground(5770, 6180, 90, false, true), isle(6300, 6670, 50), isle(6796, 7100, 84), ground(7230, 7470, 70, true), ground(7470, 7800, 30, false, true)], flags: [at(5660, 110), at(7720, 30)],
-    water: [...c.map(([a, b]) => gray(a, b)), gray(7800, 7920)],
-    lunch: [{ x0: easy ? 5960 : 5985, x1: 7560, floor: up(80), ...(easy ? {} : { free: FREE }), at: [[5830, up(90)], [easy ? 6400 : 6345, up(50)], [easy ? 6900 : 6860, up(84)], [7310, up(70)]], otters: [[6110, 90], [6490, 50], [6880, 84], [7250, 70], [7400, 70]].map(([x, u]) => ({ x, floor: up(u) })) }],
-    says: [{ x: 5970, text: LINES_65.hop, teach: true, warn: true, does: 'over', passX: 7110 }],
-    petals: [petal(6080, 90), ...arc(6180, 6300, 90, 50), ...arc(6670, 6796, 50, 84), petal(6890, 84, 132), ...arc(7100, 7230, 84, 70), petal(7410, 70), petal(7640, 30)],
+  x += 1080;
+  // (high up now, from post to post; the wooden rattle behind its fern on the bank past them, on good earth)
+  leaps('6b high', x, x + 900, [], [[130, 250, 212], [380, 490, 248], [630, 750, 212]], [[260, 340, 318], [560, 640, 346]], [315, 560], {}, 285);
+  x += 900;
+  // [HERE: 6 THE ROLL, 7 INTO THE BASKET, 8 THE RAFT]
+  beat('7 the bank', x, x + 420, { floors: [ground(x, x + 420, 200, true, true)], flags: [at(x + 70, 200)], finds: [{ ...at(x + 250, 200), id: 'w6_keepsake' }], petals: [petal(x + 350, 200)] });
+  x += 420;
+  // HIDE 9, ONE BREATH: a basket on the first little root, none on the second: over it and gone before the ears
+  beat('9 one breath', x, x + 1010, {
+    floors: [ground(x + 120, x + 420, 90, true, true)],
+    water: [gray(x, x + 120), gray(x + 420, x + 1010, [[x + 530, x + 690, 48], [x + 800, x + 910, 70]])],
+    lunch: [{ x0: x + 520, x1: x + 900, floor: up(60), at: [[x + 270, up(90)], [x + 590, up(48)]], otters: [{ x: x + 475, floor: up(28), post: 62 }, { x: x + 745, floor: up(28), post: 62 }], ...(easy ? {} : { free: SHORT }) }],
+    petals: [...arc(x + 420, x + 530, 90, 48), ...arc(x + 690, x + 800, 48, 70)],
   });
-  // 6 BACK AND UP. And as he sets off the other basket goes by, the other way, a glow in it: it stops as they stop, and nobody says a word
-  const crate: Root = [8485, 8615, 168], WALL = 262;
-  beat('6 back and up', 7920, 9500, {
-    floors: [ground(7920, 8380, 100, true), ground(8380, 8700, 50), ground(8700, 9090, WALL), ground(9090, 9500, 200, false, true), { ...bough(crate[0], crate[1], crate[2]), thin: 26, style: 'log' }], flags: [at(9440, 200)],
-    lunch: [{ x0: easy ? 8165 : 8260, x1: 9220, floor: up(170), ...(easy ? {} : { free: FREE }), at: [[easy ? 8060 : 8170, up(100)], [8790, up(WALL)]], otters: [{ x: 8360, floor: up(100) }, { x: 8545, floor: up(50) }, { x: 8900, floor: up(WALL) }, { x: 9140, floor: up(200) }], passer: [8300, 7950] }],
-    petals: [petal(8010, 100), petal(8560, 168), petal(8648, 168, 122), ...trail(8860, WALL, 2), ...trail(9130, 200, 2)],
-  });
-  beat('6b down', 9500, 9870, {
-    floors: [pier(9620, 9740, 180), bough(9565, 9660, 304), bough(9800, 9890, 262)], water: [gray(9500, 9870)], rings: [{ at: 9772, up: 'spear', high: 235 }],
-    // (the wooden rattle, behind a fern up on the second road)
-    finds: [{ ...at(9612, 304), id: 'w6_keepsake' }], petals: [petal(9845, 262)],
-  });
-  /** the otters over a line of rafts, on posts */
-  const posts = (x: number, n: number, pitch: number) => Array.from({ length: Math.ceil(n / 2) }, (_, i) => ({ x: Math.round(x + (0.9 + i * 2.1) * pitch), post: 62 })).filter((o) => o.x < x + n * pitch - 30);
-  // 7 ONLY TASTING: the spear AHEAD, seen here for the first time and kindly: four rafts, the board hangs just past the dock, and he comes down out of everybody's sight. (DIRECT-57 was
-  // bored by five rafts of the spear behind him; the crux asks the same in full: the lead, 12-23)
-  const q1 = { x0: 10260, x1: 10260 + 4 * 140, pitch: 140, floor: up(RAFT_UP), eats: 'far' as const }, T = q1.x1, hang: Root = [T - 418, T - 156, RAFT_UP + 154];
-  beat('7 only tasting', 9870, 11360, {
-    floors: [ground(9870, 10260, 60, true, true), ground(T, 11360, 28, true, true), { x0: hang[0], x1: hang[1], y: up(hang[2]), thin: 24, style: 'branch', hung: 'board' }], flags: [at(9930, 60)], water: [{ ...gray(q1.x0, q1.x1), x0: q1.x0, x1: q1.x1 }],
-    lunch: [{ x0: easy ? 10190 : 10250, x1: T + 40, floor: q1.floor, at: [[easy ? 10080 : 10150, up(60)], [hang[0] + (easy ? 138 : 70), up(hang[2])]], otters: [{ x: 10236, floor: up(60) }, { x: hang[1] - 34, floor: up(hang[2]) }, { x: T + 30 }], queue: q1 }],
-    lookAlong: [{ at: 9930, floor: up(60), path: [[T - 110, up(100)]], speed: 700 }],
-    petals: [petal(10040, 60), petal(hang[0] + 175, hang[2]), petal(T - 70, hang[2], 40), petal(T + 280, 28), petal(T + 430, 28)],
-  });
-  beat('7b up', 11360, 11700, {
-    floors: [pier(11456, 11590, 96), bough(11300, 11385, 128), bough(11500, 11590, 226), bough(11705, 11790, 216)], water: [gray(11360, 11700)], rings: [{ at: [11424, 11646], up: 'spear', high: 190, turn: 1.2 }],
-    petals: [petal(11342, 128), petal(11545, 226), petal(11747, 216), petal(11520, 96)],
-  });
-  // 7c ONE BREATH: the two of them on posts, both on an upright screen; from one basket to the next is one hop, and a hop is all there is time for.
-  // And then the surprise: on the second root no basket stands. Out in the open, over it and gone, before the ears (what the brave way in 5 taught whoever took it)
-  const o = 11700, B = o + 1070;
-  beat('7c one breath', o, B, {
-    floors: [ground(o, o + (easy ? 442 : 420), 90, true, true)], flags: [at(o + 95, 90)],
-    water: [gray(o + (easy ? 442 : 420), B, [[o + 530, o + 690, 48], [o + 800, o + 960, 70]])],
-    lunch: [{ x0: o + (easy ? 276 : 300), x1: o + 940, floor: up(60), at: [[o + (easy ? 178 : 270), up(90)], [o + 575, up(48)]], otters: [{ x: o + 475, floor: up(28), post: 62 }, { x: o + 745, floor: up(28), post: 62 }], ...(easy ? {} : { free: SHORT }) }],
-    petals: [ ...arc(o + 420, o + 530, 90, 48), ...arc(o + 690, o + 800, 48, 70), petal(o + 1015, 90, 100)],
-  });
-  // 8 THE CRUX. The line again, and this time the spear is AHEAD: each bite draws the line, and him, one raft on toward it. The way out is up: a board hung over the rafts, a
-  // basket on it; a shuffle; out over the spear as it takes the front one; in again. Then the gap, the lid, the roots
-  const q2 = { x0: B + 500, x1: B + 500 + 7 * 130, pitch: 130, floor: up(RAFT_UP), eats: 'far' as const }, E = q2.x1, flag = B + 240, board: Root = [E - (easy ? 530 : 460), E - 156, RAFT_UP + 154];
-  beat('8 the crux', B, E + 420, {
+  x += 1010;
+  // [HERE: 10 TWO LIGHTS CROSS]
+  // HIDE 11, THE LINE, the crux: the spear is AHEAD: each bite draws the line, and him, one raft on toward it. The way out is up: a board hung over the rafts, a basket on it;
+  // out over the spear as it takes the front one, and down
+  const B = x, q2 = { x0: B + 500, x1: B + 500 + 7 * 130, pitch: 130, floor: up(RAFT_UP), eats: 'far' as const }, E = q2.x1, flag = B + 240, board: Root = [E - (easy ? 530 : 460), E - 156, RAFT_UP + 154];
+  beat('11 the line', B, E + 420, {
     floors: [{ x0: board[0], x1: board[1], y: up(board[2]), thin: 24, style: 'branch', hung: 'board' }, ground(B, B + 260, 90, true), ground(B + 260, B + 500, 60), ground(E, E + 260, 28, false, true)],
     flags: [at(flag, 90)], water: [{ ...gray(q2.x0, q2.x1), x0: q2.x0, x1: q2.x1 }, gray(E + 260, E + 380)],
     // (none under the board, his lantern would stand up through it: one is ON it)
-    lunch: [{ x0: q2.x0 - (easy ? 60 : 10), x1: E + 240, floor: q2.floor, at: [[B + 390, up(60)], [board[0] + (easy ? 50 : 90), up(board[2])], [E + 110, up(28)]], queue: q2,
-      otters: [{ x: q2.x0 + 110, post: 62 }, { x: q2.x0 + 345, post: 62 }, { x: board[1] - 34, floor: up(board[2]) }, { x: E + 160 }] }],
+    lunch: [{ x0: q2.x0 - (easy ? 60 : 10), x1: E + 40, floor: q2.floor, at: [[B + 390, up(60)], [board[0] + (easy ? 50 : 90), up(board[2])]], queue: q2,
+      otters: [{ x: q2.x0 + 110, post: 62 }, { x: q2.x0 + 345, post: 62 }, { x: board[1] - 34, floor: up(board[2]) }, { x: E + 30 }] }],
     // (upright the picture goes along the line to its front once and back, before he sets off: the spear is there)
     lookAlong: [{ at: flag, floor: up(90), path: [[E - 130, up(110)]], speed: 760 }],
     petals: [petal(B + 90, 90), ...trail(B + 680, RAFT_UP, 2, 150), petal(board[0] + 170, board[2]), petal(board[0] + 260, board[2], 54), petal(E - 70, board[2], 40), ...arc(E + 260, E + 380, 28, 28)],
   });
-  // 8b THE LID: a clock of its own, the shortest there is (the line's own business takes 3.1 s, so it cannot be hurried); a gap; then it breaks. And the roots, two of the leaps wide
-  // and high, the spear in the first two gaps
-  const R = E + 1260, breaks = R - 150;
-  beat('8b the lid', E + 420, R + 930, {
+  // HIDE 12, THE LID: one look before a gap; into the next one, and it breaks; and he runs for the roots, two of the leaps wide and high, the spear in the first two gaps
+  const R = E + 1130, breaks = R - 90;
+  beat('12 the lid', E + 420, R + 930, {
     floors: [ground(E + 380, E + 770, 28, true, true), ground(E + 890, R, 28, true, true), pier(R + 400, R + 530, 117), pier(R + 680, R + 810, 194)], flags: [at(E + 425, 28), at(R - 45, 28)],
     water: [gray(E + 770, E + 890), gray(R, R + 930, [[R + 110, R + 250, 40]])], rings: [{ at: [R + 55, R + 325], up: 'spear' }],
-    lunch: [{ x0: E + 570, x1: R - 100, floor: up(28), at: [[E + 500, up(28)], [E + 950, up(28)]], otters: [{ x: E + 720 }, { x: E + 1060 }], breaks, ...(easy ? {} : { free: SHORT }) }],
+    lunch: [{ x0: E + 640, x1: R - 70, floor: up(28), at: [[E + 500, up(28)], [E + 950, up(28)]], otters: [{ x: E + 830, floor: up(28), post: 62 }, { x: E + 1100 }], breaks, ...(easy ? {} : { free: SHORT }) }],
     petals: [petal(E + 640, 28), ...arc(E + 770, E + 890, 28, 28), petal(R + 180, 40), petal(R + 465, 117), petal(R + 605, 194, 84), petal(R + 745, 194)],
   });
   // 9 SHE STAYS. No card, no petal, no flag past the first hop
   const z = R + 1350, r9: Root[] = [[z + 130, z + 250, 210], [z + 350, z + 460, 230], [z + 545, z + 665, 200], [z + 750, z + 2180, 214]];
   const last = [at(z - 40, 240), ...r9.map(([a, b, u], i) => at(i === 3 ? a + 28 : (a + b) / 2, u))];
   beat('9 she stays', R + 930, z + 2180, {
-    floors: [ground(R + 930, z, 240, true, true), ...r9.slice(0, 3).map((q) => pier(...q)), ground(r9[3][0], r9[3][1], r9[3][2], true)], flags: [at(R + 1010, 240)], water: [gray(z, r9[3][0])],
+    floors: [ground(R + 930, z, 240, true, true), ...r9.slice(0, 3).map((q) => pier(...q)), ground(r9[3][0], r9[3][1], r9[3][2], true)], flags: [at(R + 1240, 240)], water: [gray(z, r9[3][0])],
     dot: [{ x0: z - 160, x1: z + 2170, first: last }],
     petals: [petal(R + 1130, 240)],
   });
@@ -189,8 +178,7 @@ function lay65(s: Setting): { layout: DirectLayout; marks: Marks65 } {
   const braid = (x: number, w: number, flip = false): Pic => ({ n: 'root-arch', x, b: up(-26), w, flip }), reeds = (x: number, w: number, flip = false): Pic => ({ n: 'cattails', x, b: up(-8), w, flip }), mooring = (x: number, u: number): Pic => ({ n: 'mooring-post', x, b: up(u), w: 74 });
   const put = (name: string, ...pics: Pic[]) => { const w = beats.find((b) => b.name.startsWith(name))!.water![0] as { dress?: readonly Pic[] }; w.dress = [...(w.dress ?? []), ...pics]; };
   put('1', reeds(640, 100), braid(980, 520), reeds(1300, 110, true));
-  put('3b', reeds(3110, 90), reeds(3600, 100, true)); put('4b', reeds(5060, 90)); put('5', reeds(6240, 100), reeds(7100, 100, true), mooring(5790, 90));
-  put('7 ', mooring(10200, 60), reeds(11000, 100)); put('8', mooring(B + 460, 60), reeds(E + 320, 90));
+  put('2b', reeds(3110, 90), reeds(3860, 100, true)); put('11', mooring(B + 460, 60), reeds(E + 320, 90));
   // (the boughs grow: stilts from each one's underside down to what stands under it)
   const every = beats.flatMap((b) => b.floors ?? []);
   for (const b of beats) for (const f of (b.floors ?? []).filter((q) => q.thin && !q.hung)) {
@@ -206,7 +194,7 @@ function lay65(s: Setting): { layout: DirectLayout; marks: Marks65 } {
   const exit = z + 1850;
   return {
     layout: { width: z + 2180, height: HEIGHT, deeds: true, spawn: at(170, 60), exit: at(exit, 214), beats },
-    marks: { roots: r1, wall: { x: 8700, floor: 50, crate, top: WALL }, crux: { flag, x0: q2.x0, x1: q2.x1, breaks, end: R - 100 }, last, lunch: beats.flatMap((b) => b.lunch ?? []).map((w) => [w.x0, w.x1]), hops: [[3040, 3640], [4990, 5600], [9500, 9870], [11360, 11700]].map(([x0, x1]) => ({ x0, x1 })), exit },
+    marks: { roots: r1, wall: { x: wall, floor: 50, crate, top: WALL }, crux: { flag, x0: q2.x0, x1: q2.x1, breaks, end: R - 100 }, last, lunch: beats.flatMap((b) => b.lunch ?? []).map((w) => [w.x0, w.x1]), hops, exit },
   };
 }
 export const build65 = (s: Setting): DirectLayout => lay65(s).layout;

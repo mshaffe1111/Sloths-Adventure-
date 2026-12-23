@@ -75,26 +75,25 @@ test('the crux: in the last third, a flag right before it, the line, a gap, the 
   }
 });
 
-test('the spear AHEAD twice, kindly first: a shorter line, out of sight as he lands; then the crux, longer, in the watch to the end; shown from the flag both times', () => {
+test('THE LINE: the spear is ahead, shown from the flag before it; the way out is up; the landing past it is free', () => {
   for (const s of SETTINGS) {
-    const lines = all(s, 'lunch').filter((w) => w.queue), [a, b] = lines.map((w) => w.queue!);
-    assert.equal(lines.length, 2);
-    assert.ok([a, b].every((q) => q.eats === 'far') && b.x1 - b.x0 > a.x1 - a.x0 + 200, `${s}: ${a.x1 - a.x0} and ${b.x1 - b.x0} px`);
-    assert.ok(lines[0].x1 - a.x1 < 60 && lines[1].x1 - b.x1 > 200, `${s}: the first landing is free`);
-    assert.equal(all(s, 'lookAlong').length, 2);
+    const lines = all(s, 'lunch').filter((w) => w.queue), q = lines[0].queue!;
+    assert.equal(lines.length, 1, 'one line on the level: no two hides alike');
+    assert.ok(q.eats === 'far' && q.x1 - q.x0 >= 5 * q.pitch && lines[0].x1 - q.x1 < 60, `${s}: ${q.x1 - q.x0} px, watched to ${lines[0].x1 - q.x1} past it`);
+    const [look] = all(s, 'lookAlong');
+    assert.ok(all(s, 'lookAlong').length === 1 && look.path[0][0] > q.x1 - 200 && look.path[0][0] < q.x1, 'the look along it goes to its front');
   }
 });
 
-test('ONE BREATH: two otters, both on an upright screen, the shortest time between looks a row may have; one hop to the next basket, and then none: out in the open, near enough to be gone before the ears', () => {
+test('ONE BREATH: two otters, both on an upright screen, the shortest time between looks a row may have; a basket on the first root and none on the second: near enough to be gone before the ears', () => {
   for (const s of SETTINGS) {
-    const w = all(s, 'lunch')[5];
-    assert.equal(w.otters.length, 2);
+    const w = all(s, 'lunch').find((q) => q.otters.length === 2 && q.otters.every((o) => o.post) && !q.breaks && Math.abs(q.floor - (SEA - 60)) < 1)!;
     assert.ok(w.otters[1].x - w.otters[0].x < PORTRAIT_VIEW_W * 0.7, 'both in view');
     if (s === 'normal') assert.equal(w.free, Math.min(...all(s, 'lunch').map((q) => q.free ?? 9)), 'nowhere shorter');
     const at = w.at.map(xOf);
     assert.equal(at.length, 2, 'no basket on the second root');
+    assert.ok(at[0] < w.x0 && at[1] > w.x0, 'one before the watch, one in it');
     assert.ok(w.x1 - at[1] < 420, 'the open is short');
-    for (let i = 1; i < at.length; i++) assert.ok(at[i] - at[i - 1] < 400, `${s}: ${at.join(', ')}`);
   }
 });
 
