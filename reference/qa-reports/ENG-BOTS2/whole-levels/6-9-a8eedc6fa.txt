@@ -1,0 +1,65 @@
+6-9 at a8eedc6fa5785db77a89162c711fa1994d44c164 merged on ENG-W6A's f2adf497c (clean), Normal, layout 1, written 4:23 PM ET.
+ONE WHO KNOWS IT, tries a run, all hearts, sure / ordinary / child: 0.1 / 0.2 / 1.35. = leaps 0 / 0.03 / 0.77 + vine to vine 0 / 0 / 0.14 + the backs 0.05 / 0.05 / 0.2 (read at d0cdcbbdd, rough) + the V under the tree 0.03 / 0.07 / 0.12 + the pod's gray 0.03 / 0.03 / 0.05 + the spears, seen, 0 / 0 / 0.05.
+ONE WHO DOES NOT LOOK, more: the spear x 11,272: 0.5 / 0.9 / 0.7; the spear on the backs, x 18,900 and 19,120: 0.04 / 0.08 / 0.6; the two piranhas under the vines about 0.7 for all three (from SCOUT-W6's scan, 4 of 22 and 7 of 22 waits: REPORTED, not mine). The V not seen: lost every time (SCOUT-W6: REPORTED).
+HANGING STILL IN TIME under the tree (x 20,091): late by the hand's lateness, sure 39 of 40, ordinary 37 of 40, child 35 of 40.
+
+6-9 crossing by crossing: misses in 100 (fell / came down lower; "got nowhere" left out); sure | ordinary | child; then where a child misses
+x 720-1520 y 950 (2)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 2820-3440 y 1076 (3)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 4553-5796 y 1076 (7)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 9615-10070 y 1034 (3)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 10150-11989 y 1034 (7)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 11989-12544 y 1034 (4)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 16150-16975 y 928 (4)    0 (0/0) |   2 (2/0) |  25 (25/0)   x16335>16665:75
+x 19299-19469 y 1034 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 20270-20597 y 928 (2)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 23484-24777 y 1084 (6)    0 (0/0) |   1 (1/0) |  30 (30/0)   x23484>23784:90
+
+swing v2:v3     sure      misses   0 in 100 (fell 0, low 0); 13.4 s {}
+swing v2:v3     ordinary  misses   0 in 100 (fell 0, low 0); 13.4 s {}
+swing v2:v3     child     misses   5 in 100 (fell 5, low 0); 13.0 s {"fell, thumb let go":5}
+swing v3:v4     sure      misses   0 in 100 (fell 0, low 0); 13.3 s {}
+swing v3:v4     ordinary  misses   0 in 100 (fell 0, low 0); 13.3 s {}
+swing v3:v4     child     misses   5 in 100 (fell 0, low 5); 12.9 s {"low, thumb let go on f24":5}
+swing v5:v6     sure      misses   0 in 100 (fell 0, low 0); 13.7 s {}
+swing v5:v6     ordinary  misses   0 in 100 (fell 0, low 0); 13.7 s {}
+swing v5:v6     child     misses   8 in 100 (fell 0, low 8); 13.4 s {"low, thumb let go on f36":7,"low, let go blind on f36":1}
+swing v15:v16   sure      misses   0 in 100 (fell 0, low 0); 13.6 s {}
+swing v15:v16   ordinary  misses   0 in 100 (fell 0, low 0); 13.6 s {}
+swing v15:v16   child     misses   8 in 100 (fell 8, low 0); 13.3 s {"fell, thumb let go":7,"fell, let go blind":1}
+swing v10:f75+c75 sure      misses   0 in 100 (fell 0, low 0); 13.5 s {}
+swing v10:f75+c75 ordinary  misses   0 in 100 (fell 0, low 0); 13.5 s {}
+swing v10:f75+c75 child     misses   0 in 100 (fell 0, low 0); 13.0 s {}
+swing v13:f100+c100 sure      misses   0 in 100 (fell 0, low 0); 13.5 s {}
+swing v13:f100+c100 ordinary  misses   0 in 100 (fell 0, low 0); 13.4 s {}
+swing v13:f100+c100 child     misses   0 in 100 (fell 0, low 0); 13.0 s {}
+glide f18:v2    sure      misses   0 in 100 (fell 0, low 0); 0.5 s {}
+glide f18:v2    ordinary  misses   0 in 100 (fell 0, low 0); 0.5 s {}
+glide f18:v2    child     misses   0 in 100 (fell 0, low 0); 0.5 s {}
+glide f29:v5    sure      misses   0 in 100 (fell 0, low 0); 0.9 s {}
+glide f29:v5    ordinary  misses   0 in 100 (fell 0, low 0); 1.0 s {}
+glide f29:v5    child     misses   0 in 100 (fell 0, low 0); 1.0 s {}
+glide f95:v15   sure      misses   0 in 100 (fell 0, low 0); 0.6 s {}
+glide f95:v15   ordinary  misses   0 in 100 (fell 0, low 0); 0.6 s {}
+glide f95:v15   child     misses   0 in 100 (fell 0, low 0); 0.6 s {}
+
+69p-eye {'expert': 40, 'adult': 40, 'child': 40} tries {'expert': 0.17, 'adult': 0.1, 'child': 0.28} caught {'expert': 0.0, 'adult': 0.0, 'child': 0.0} warnings {'expert': 8.8, 'adult': 8.3, 'child': 8.7} put past {'expert': 0, 'adult': 0, 'child': 0}
+   (5000, 'soft fall, set back') [0.07, 0.0, 0.03]
+   (11500, 'soft fall, set back') [0.0, 0.0, 0.05]
+   (19000, 'soft fall, set back') [0.0, 0.0, 0.03]
+   (20000, 'soft fall, set back') [0.03, 0.07, 0.12]
+   (21500, 'soft fall, set back') [0.03, 0.0, 0.05]
+   (22000, 'soft fall, set back') [0.0, 0.03, 0.0]
+   (23500, 'soft fall, set back') [0.03, 0.0, 0.0]
+   (24000, 'soft fall, set back') [0.03, 0.0, 0.0]
+69p-blind {'expert': 24, 'adult': 24, 'child': 24} tries {'expert': 0.79, 'adult': 1.12, 'child': 1.58} caught {'expert': 0.0, 'adult': 0.0, 'child': 0.0} warnings {'expert': 5.2, 'adult': 4.7, 'child': 6.2} put past {'expert': 0, 'adult': 0, 'child': 0}
+   (5000, 'soft fall, set back') [0.04, 0.0, 0.04]
+   (11500, 'soft fall, set back') [0.46, 0.92, 0.67]
+   (16500, 'soft fall, set back') [0.0, 0.0, 0.04]
+   (19000, 'fall (water)') [0.0, 0.0, 0.04]
+   (19000, 'soft fall, set back') [0.04, 0.08, 0.62]
+   (20000, 'soft fall, set back') [0.08, 0.12, 0.12]
+   (21500, 'soft fall, set back') [0.04, 0.0, 0.0]
+   (22000, 'soft fall, set back') [0.04, 0.0, 0.04]
+   (23500, 'soft fall, set back') [0.04, 0.0, 0.0]
+   (24000, 'soft fall, set back') [0.04, 0.0, 0.0]

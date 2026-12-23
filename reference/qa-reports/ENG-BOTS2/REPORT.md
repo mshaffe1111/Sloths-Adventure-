@@ -1,4 +1,4 @@
-# ENG-BOTS2, 12-23: WORLD 6 IN ONE LOOK, Normal, tries one run costs a player who KNOWS the level (last change 3:25 PM ET)
+# ENG-BOTS2, 12-23: WORLD 6 IN ONE LOOK, Normal, tries one run costs a player who KNOWS the level (last change 4:23 PM ET)
 
 What it costs him to learn a new rule the first time comes on top; no tool here knows that. sure / ordinary / child. Tables: `whole-levels/`. READ AS ROUGH: every habit of the hand is a guess.
 
@@ -7,12 +7,12 @@ What it costs him to learn a new rule the first time comes on top; no tool here 
 | 6-1 | 34b059447 | 0.6 / 0.5 / 1.5 (child 2.2 by the high boughs) | nearly all | 1, 3: UNDER | the crux's otters, x 24,336 and 24,513: 0.4 / 0.1 / 0.4 tries |
 | 6-2 | 5857beed1 | 0.4 / 0.5 / 1.3 | all | child 2 to 3 | the last stretch, x 17,000 on: 0.1 / 0.1 / 0.4 tries |
 | 6-3 | 9257647ad | 0.5 / 0.7 / 2.4 | 0.5 / 0.65 / 2.0 | 1 to 1.5, 3.5 | beat 5's three leaps, each 0 / 6 / 35 |
-| 6-4 | 1c47764d5 | 0 / 0.4 / 3.4 (0.3 / 0 / 1.4 more for one who never looks at a piranha's rings) | 0 / 0.4 / 3.1 | 1, 3.5 | the two leaps past a piranha, x 13,421 and 14,136: 0 / 5 / 39 and 0 / 6 / 35 |
+| 6-4 | 244f45765 | 0 / 0.4 / 3.5 (0.3 / 0 / 1.4 more for one who never looks at a piranha's rings) | 0 / 0.4 / 3.1 | 1, 3.5 | the two leaps past a piranha, x 13,421 and 14,136: 0 / 5 / 39 and 0 / 6 / 35 |
 | 6-5 | 6d77c2028 (one more hash comes) | 0.1 / 0.45 / 1.6 | all | 1.2, 2 to 3 | the last roots, x 17,302 to 17,867: 0 / 13 / 53 |
 | 6-6 | c3f6eced6 | 0.3 / 1.1 / 2.1 (0.2 / 0.5 / 2.4 more for one who dives at once under a moving light) | nearly all | 1.5, 3.5 | the circle that goes with him: 0.2 / 0.6 / 1.4 tries |
 | 6-7 | | not laid whole | | | |
 | 6-8 | c14ef412a | 0.4 / 1.8 / 3.0 | 0.1 / 0.4 / 1.1 | 2, 5 | letting go of the blunt roots, twice: 10 / 39 / 47, strolls |
-| 6-9 | d0cdcbbdd | 0.1 / 0.1 / 1.3 (0.3 / 0.3 / 1.1 more for one who does not look) | all | under 4 (child) | two dark hops, x 16,353 and 21,626: 0 / 1 to 2 / 30 |
+| 6-9 | a8eedc6fa on f2adf497c | 0.1 / 0.2 / 1.35 (about 1.2 / 1.7 / 2.0 more for one who does not look) | all | under 1, 3 to 3.5 | two dark hops, x 16,335 and 23,484: 0 / 1 to 2 / 25 to 30 |
 
 THE TOOLS, all but the first CANDIDATES on this branch only:
 - `hand-1.2/`: the shared hand, leaps; a fall into gray water is a fall. World 6's builders have it.
