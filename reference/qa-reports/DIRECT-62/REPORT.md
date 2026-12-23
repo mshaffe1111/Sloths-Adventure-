@@ -1,8 +1,22 @@
 # DIRECT-62: 6-2 "Flat Water", the report
 
-**State (1:30 PM ET, Wed 12-23):** the lead accepted the level at f4491cb2c, then ordered changes (his own, and DIRECT-57's reading). All of them are in at code head
-c866a7f2f8212178107e264b5309133e03984d7b, on World 6's third push 9c329d67d plus two single commits of ENG-W6A's (`bump`, `near`).
-**Exact next step:** ENG-W6A's fourth push (2:30 PM): merge, look at every place again, then the whole bar once on that head. Then the lead plays 6-2 whole.
+**State (3:07 PM ET, Wed 12-23):** accepted by the lead (c866a7f2f, played whole). Now on World 6's fourth push, 70fc7b877, at code head cc9ce3f88e23045dc4d0ca4e429988f358213bda. READ-2 reads that one cold.
+**Exact next step:** ENG-W6A's next hash (five small commits, before 5 PM): merge, look again, then the FULL test suite, the lock, frame time and held-up once on that head.
+
+## Quick gates on cc9ce3f88
+| Check | Result |
+|---|---|
+| types; the level's test; data and pickups on both settings | clean; 7 of 7; clean, 90 petals |
+| castBots 1-8, touch, all bots and settings | 72 of 72, 0 helped on, quickest 123 s (logs/bots-1-8-cc9ce3f88.txt) |
+| fed, and the fruit given back | 13 of 13 (child Normal, kid Easy) |
+| drawcheck, 6-2 alone, both shapes | PASS (logs/drawcheck-cc9ce3f88.txt) |
+| generality, registry | PASS |
+| lines | every story line whole in 7 or 8 of 8 plays (logs/lines-final.txt) |
+| looks, ten places, both shapes | stills/push4-cc9ce3f88.jpg |
+| NOT RUN on it | the full suite, the lock, frame time, held-up |
+
+**"Hop. Grab it from underneath."** is said only to one who has not caught a root from below yet. In the traced plays nobody needs it: all had done it at x 537, over clear water, and again at x 7,177. (I first
+told the lead the harder place was the first such catch. That was wrong.)
 
 ## The orders, and what became of each
 | Order | Done | Shown by |
