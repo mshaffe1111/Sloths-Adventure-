@@ -40,6 +40,8 @@ export interface TideMove {
 }
 export type FloatKind = 'raft' | 'barrel' | 'canoe' | 'boat';
 export interface TideFloat { kind: FloatKind; /** its left end */ x: number; w: number; /** the floor it lies on when no water is under it */ on: number }
+/** A MAST that lies along the ground while the water is out, a floor to walk on, and stands up on its foot as it comes: its nest is a floor then, `long` px over the foot */
+export interface MastRow { /** its foot */ x: number; floor: number; long: number; /** the way its head lies from the foot */ lies: -1 | 1; /** its nest, across */ w: number; /** the water's top as it begins to stand; unset, just over its foot. Lower, where a float lies under it and would come up into it */ wakes?: number }
 export interface TideRow {
   id: string;
   x0: number;
@@ -54,18 +56,21 @@ export interface TideRow {
   /** its gray rises when he has climbed higher, this far under the highest he has stood or held, never over `top`; it rests when he rests */
   follows?: { gap: number; top: number };
   floats?: readonly TideFloat[];
+  masts?: readonly MastRow[];
   petals?: ReadonlyArray<readonly [number, number]>;
   dress?: readonly StiltDecor[];
   fish?: number;
 }
 /** a stage's tide: the row, which of its open waters it is, and its floats' floors (platform ids, in the row's order) */
-export interface TideLaid extends TideRow { water: number; floatIds: number[] }
+export interface TideLaid extends TideRow { water: number; floatIds: number[]; /** its masts' floors: lying, and the nest */ mastIds?: Array<[number, number]> }
 
 export const TIDE = {
   /** how fast it moves (px/s), and the most; no move takes longer than this (s); it sets off and stops over this long (s) */
   speed: 130, most: 210, longest: 5, ease: 0.45,
   /** gray going clear: how fast the clear comes down (px/s), and how deep it must be to swim in (px) */
   clears: 170, swims: 150,
+  /** its first `swims` px go clear this fast (px/s): one who leaps in the moment it clears lands in clear water */
+  clearsFirst: 700,
   /** gray that follows him up: how fast at the most (px/s), and the least it stays under him (px; Easy this much more) */
   follow: 80, gap: 300, easyGap: 90,
   /** it never comes nearer to the flag he goes back to than this (px) */
@@ -75,13 +80,29 @@ export const TIDE = {
 export const TIDE_LOOK = { go: 0.6, hold: 1.4, back: 0.5 } as const;
 /** where its row stands while it is dry: far under everything */
 export const DRY = 100000;
-/** a float: how high its deck stands off what it lies on, and off the water afloat (px) */
-export const FLOATS: Record<FloatKind, { h: number; free: number; least: number }> = {
-  raft: { h: 28, free: 16, least: 110 },
-  barrel: { h: 58, free: 34, least: 66 },
-  canoe: { h: 40, free: 22, least: 150 },
-  boat: { h: 66, free: 38, least: 180 },
+/** a float: how high its deck stands off what it lies on, and off the water afloat (px); `h`: how far down its side goes, for a swimmer to come up against (SIDE) */
+export const FLOATS: Record<FloatKind, { h: number; lies: number; free: number; least: number }> = {
+  raft: { h: 50, lies: 28, free: 16, least: 110 },
+  barrel: { h: 68, lies: 58, free: 34, least: 66 },
+  canoe: { h: 56, lies: 40, free: 22, least: 150 },
+  boat: { h: 72, lies: 66, free: 38, least: 180 },
 };
+/** a side he climbs out by goes this far down under the water's top at the least (px): one who comes a hand's breadth deeper swims in under a shallower one, and is held down by it instead of climbing it */
+export const SIDE = 16;
+/** the tops he can climb out onto at a mark: openWater.ts waysOut, their sides deep enough to stop him */
+export const climbsOut = (r: OpenWaterRow, platforms: readonly Platform[]): Platform[] => waysOut(r, platforms).filter((p) => p.y + p.height >= r.y + SIDE);
+
+/** a mast: how thick it lies and its nest is (px); it begins to stand with this much water over its foot, and stands once the water has come this much higher; its length, its nest */
+export const MAST = { thick: 34, nest: 26, from: 24, swing: 126, long: [160, 520], w: [96, 200], /** its nest is this far over the water at the most, unless a hop from something reaches it */ leap: 130 } as const;
+/** how far up a mast stands with the water's top at y: 0 it lies, 1 it stands */
+export const mastUp = (m: MastRow, y: number): number => Math.max(0, Math.min(1, ((m.wakes ?? m.floor - MAST.from) - y) / MAST.swing));
+/** how far round it has swung (radians: 0 it lies): it sets off and stops heavily */
+export const mastTurn = (up: number): number => (Math.PI / 2) * up * up * (3 - 2 * up);
+/** its two floors */
+export const mastFloors = (m: MastRow): { lying: { x: number; y: number; width: number; height: number }; nest: { x: number; y: number; width: number; height: number } } => ({
+  lying: { x: m.lies > 0 ? m.x : m.x - m.long, y: m.floor - MAST.thick, width: m.long, height: MAST.thick },
+  nest: { x: m.x - m.w / 2, y: m.floor - m.long, width: m.w, height: MAST.nest },
+});
 
 /** the moment a wheel is turned (what a tide and a line may wait on), and a plug is dug open: the one word shared with the soft mud */
 export const wheelTurned = (id: string): string => `wheel:${id}`;
@@ -114,7 +135,7 @@ export const rowOf = (r: TideRow): OpenWaterRow => ({
   ...(r.petals ? { petals: r.petals } : {}), ...(r.dress ? { dress: r.dress } : {}),
 });
 /** a float's deck with the water's top at y */
-export const deckAt = (f: TideFloat, y: number): number => Math.min(f.on - FLOATS[f.kind].h, y - FLOATS[f.kind].free);
+export const deckAt = (f: TideFloat, y: number): number => Math.min(f.on - FLOATS[f.kind].lies, y - FLOATS[f.kind].free);
 
 /** A PUDDLE in a tide's own stretch: gray, all of it inside. It costs while the water is out; once the water's top is over it, it is gone. The top and a mark lie this far apart (px) */
 export const PUDDLE = 40;
@@ -139,7 +160,7 @@ export const speedOf = (m: TideMove, d: number): number => Math.min(TIDE.most, M
 /** the stage as it stands after some moments (`had`): each tide's water at its mark, its floats on it. For the check, the bots and the tests */
 export function stageAt<S extends Pick<GeneratedStage, 'platforms' | 'openWater' | 'tides' | 'thorns'>>(stage: S, had: (name: string) => boolean): S {
   if (!stage.tides?.length && !stage.thorns?.length) return stage;
-  const water: OpenWaterRow[] = [], floats = new Map<number, number>(), gone: Array<{ x0: number; x1: number; y: number }> = [], dry: TideLaid[] = [];
+  const water: OpenWaterRow[] = [], floats = new Map<number, number>(), masts = new Map<number, boolean>(), gone: Array<{ x0: number; x1: number; y: number }> = [], dry: TideLaid[] = [];
   const now = (t: TideLaid): TideMark => { let n = 0; while (n < t.moves.length && whenDone(t.id, n, t.moves[n].when, had)) n++; return markAfter(t, n); };
   stage.openWater?.forEach((w, i) => {
     const t = stage.tides?.find((q) => q.water === i);
@@ -153,6 +174,7 @@ export function stageAt<S extends Pick<GeneratedStage, 'platforms' | 'openWater'
     }
     const s = now(t), row = rowOf(t);
     t.floats?.forEach((f, k) => floats.set(t.floatIds[k], deckAt(f, s.y)));
+    t.masts?.forEach((m, k) => { const u = mastUp(m, s.y); masts.set(t.mastIds![k][0], u > 0); masts.set(t.mastIds![k][1], u < 1); });
     if (s.y === DRY) { dry.push(t); return; }
     if (s.gray) gone.push({ x0: t.x0, x1: t.x1, y: s.y });
     water.push({ ...row, kind: s.gray ? 'gray' : 'clear', y: s.y, bed: Math.min(t.bed, s.clear), ...(s.mud ? { mud: s.mud } : {}) });
@@ -162,6 +184,7 @@ export function stageAt<S extends Pick<GeneratedStage, 'platforms' | 'openWater'
     platforms: stage.platforms.filter((p) => !stage.thorns?.some((h) => Math.abs(p.y - h.floor) < 2 && p.x < h.x1 && p.x + p.width > h.x0)).filter((p) => !gone.some((g) => p.y > g.y && p.x >= g.x0 - 1 && p.x + p.width <= g.x1 + 1)).map((p) => {
       const y = floats.get(p.id);
       if (y !== undefined) return { ...p, y };
+      if (masts.has(p.id)) return { ...p, broken: masts.get(p.id) };
       return p.bed && dry.some((t) => p.x < t.x1 && p.x + p.width > t.x0) ? { ...p, bed: undefined } : p;
     }),
   };
@@ -206,7 +229,13 @@ const hops = (a: Platform, b: Platform): boolean => a.y - b.y <= HOP.up && Math.
 export function tideFaults(rows: readonly TideLaid[], platforms: readonly Platform[], flags: ReadonlyArray<{ x: number; y: number }>, wheels: readonly string[], easy: boolean, waters: readonly OpenWaterRow[] = [], world: { width: number; height: number } = { width: Infinity, height: Infinity }): string[] {
   const bad: string[] = [];
   // (soft mud holds nothing and shuts nothing: he digs it away)
-  const mine = new Set(rows.flatMap((r) => r.floatIds)), still = platforms.filter((p) => !mine.has(p.id) && p.type === 'solid' && !p.broken && !p.mud);
+  const mine = new Set(rows.flatMap((r) => [...r.floatIds, ...(r.mastIds ?? []).flat()])), still = platforms.filter((p) => !mine.has(p.id) && p.type === 'solid' && !p.broken && !p.mud);
+  /** what floats, and the masts, with this tide's top at y; another tide's as they lie */
+  const masts = new Set(rows.flatMap((r) => (r.mastIds ?? []).flat()));
+  const moved = (r: TideLaid, y: number): Platform[] => [
+    ...platforms.filter((p) => mine.has(p.id) && !masts.has(p.id)).map((p) => { const k = r.floatIds.indexOf(p.id); return k < 0 ? p : { ...p, y: deckAt(r.floats![k], y) }; }),
+    ...(r.masts ?? []).flatMap((m, k) => { const u = mastUp(m, y), id = u === 0 ? r.mastIds![k][0] : u === 1 ? r.mastIds![k][1] : -1; return platforms.filter((p) => p.id === id).map((p) => ({ ...p, broken: false })); }),
+  ];
   for (const [i, r] of rows.entries()) {
     const name = `tide '${r.id}'`;
     if (rows.findIndex((q) => q.id === r.id) !== i) bad.push(`${name}: its id is used twice`);
@@ -272,20 +301,47 @@ export function tideFaults(rows: readonly TideLaid[], platforms: readonly Platfo
       if (f.w < F.least) bad.push(`${at} is ${f.w} px wide: ${F.least} or more`);
       if (f.x < r.x0 + 6 || x1 > r.x1 - 6) bad.push(`${at} leaves its water`);
       if (!still.some((p) => Math.abs(p.y - f.on) < 2 && p.x <= f.x + 10 && p.x + p.width >= x1 - 10)) bad.push(`${at} lies on no floor at ${f.on}`);
-      const high = deckAt(f, topMark(r)), low = f.on - F.h;
+      const high = deckAt(f, topMark(r)), low = f.on - F.lies;
       const roof = still.find((p) => p.x < x1 && p.x + p.width > f.x && p.y < low && p.y + p.height > high - 110);
       if (roof) bad.push(`${at} rises to ${Math.round(high)}, under the roof at x ${Math.round(roof.x)} (its underside ${Math.round(roof.y + roof.height)}): it would press him against it`);
       for (const q of r.floats!.slice(k + 1)) if (q.x < x1 && q.x + q.w > f.x) bad.push(`${at} and the ${q.kind} at x ${q.x} float into one another`);
+    }
+    // ── its masts
+    for (const m of r.masts ?? []) {
+      const at = `${name}: the mast at x ${m.x}`, { lying: l, nest: n } = mastFloors(m), x1 = l.x + l.width;
+      if (!(m.long >= MAST.long[0] && m.long <= MAST.long[1])) bad.push(`${at} is ${m.long} px long: ${MAST.long[0]} to ${MAST.long[1]}`);
+      if (!(m.w >= MAST.w[0] && m.w <= MAST.w[1])) bad.push(`${at}: its nest is ${m.w} px wide: ${MAST.w[0]} to ${MAST.w[1]}`);
+      if (Math.min(l.x, n.x) < r.x0 || Math.max(x1, n.x + n.width) > r.x1) bad.push(`${at} leaves its water`);
+      if (!still.some((p) => Math.abs(p.y - m.floor) < 2 && m.x > p.x + 4 && m.x < p.x + p.width - 4)) bad.push(`${at} has no floor under its foot at ${m.floor}`);
+      const hit = still.find((p) => p.x < Math.max(x1, n.x + n.width) - 2 && p.x + p.width > Math.min(l.x, n.x) + 2 && p.y < l.y - 2 && p.y + p.height > n.y - 110 && (p.x < n.x + n.width || p.y > n.y - m.w / 2) && (p.x + p.width > n.x || p.y > n.y - m.w / 2));
+      if (hit) bad.push(`${at} stands up through what is at x ${Math.round(hit.x)}, y ${Math.round(hit.y)}, or its nest has no room over it (110 px)`);
+      if (m.wakes !== undefined && m.wakes < m.floor - MAST.from) bad.push(`${at} wakes at ${m.wakes}, later than of itself (${m.floor - MAST.from}): leave it out`);
+      // (a float under it: clear of it dry, and the mast up and away before the water brings the float to it)
+      for (const q of r.floats ?? []) {
+        const near = m.lies > 0 ? q.x - m.x : m.x - q.x - q.w, far = near + q.w;
+        if (far <= 0 || near >= m.long) continue;
+        for (let y = r.bed; y > topMark(r); y -= 6) {
+          const turn = mastTurn(mastUp(m, y)), d = Math.max(0, near);
+          if (turn < 1.5 && d < m.long * Math.cos(turn) && deckAt(q, y) < m.floor - d * Math.tan(turn)) { bad.push(`${at} lies over the ${q.kind} at x ${q.x}, which comes up into it as the water stands at ${Math.round(y)}: \`wakes\` sooner (while the water stands lower: a greater y), or the ${q.kind} elsewhere`); break; }
+        }
+      }
+      const marks = Array.from({ length: r.moves.length + 1 }, (_, k) => markAfter(r, k)), up = marks.map((s) => mastUp(m, s.y));
+      up.forEach((u, k) => { if (u > 0 && u < 1) bad.push(`${at} stands half up at the mark ${marks[k].y}: it swings from ${m.wakes ?? m.floor - MAST.from} to ${(m.wakes ?? m.floor - MAST.from) - MAST.swing}, and a mark lies outside that`); });
+      if (!up.includes(1)) bad.push(`${at} never stands: no mark is as high as ${(m.wakes ?? m.floor - MAST.from) - MAST.swing}`);
+      up.forEach((u, k) => {
+        if (u < 1) return;
+        const over = marks[k].y - n.y, box = { x: n.x, width: n.width, y: n.y } as Platform;
+        const from = [...still, ...platforms.filter((p) => r.floatIds.includes(p.id)).map((p) => ({ ...p, y: deckAt(r.floats![r.floatIds.indexOf(p.id)], marks[k].y) }))];
+        if (over < 20) bad.push(`${at}: its nest stands ${Math.round(over)} px over the mark ${marks[k].y}: 20 or more`);
+        else if (over > MAST.leap && !from.some((p) => p.y > n.y && hops(p, box))) bad.push(`${at}: its nest stands ${Math.round(over)} px over the mark ${marks[k].y}, over ${MAST.leap}, and nothing beside it is a hop away (${HOP.up} px up, ${HOP.gap} across)`);
+      });
     }
     // ── at every mark: no water he cannot get out of
     for (let n = 0; n <= r.moves.length; n++) {
       const s = markAfter(r, n);
       if (s.y === DRY || s.gray) continue;
-      const at = `${name} at its mark ${s.y}`, bed = Math.min(r.bed, s.clear), floats = platforms.filter((p) => mine.has(p.id)).map((p) => {
-        const k = r.floatIds.indexOf(p.id);
-        return k < 0 ? p : { ...p, y: deckAt(r.floats![k], s.y) };
-      });
-      const all = [...still, ...floats], row = { ...rowOf(r), kind: 'clear' as const, y: s.y }, outs = waysOut(row, all), g = swimRooms(r, s.y, bed, all);
+      const at = `${name} at its mark ${s.y}`, bed = Math.min(r.bed, s.clear), floats = moved(r, s.y);
+      const all = [...still, ...floats], row = { ...rowOf(r), kind: 'clear' as const, y: s.y }, outs = climbsOut(row, all), g = swimRooms(r, s.y, bed, all);
       const deep = r.bed - s.y;
       if (deep < SWIM.minDepth) bad.push(`${at} is ${Math.round(deep)} px deep: under ${SWIM.minDepth} it is a wade, not a swim`);
       const ways = new Set<number>();
@@ -298,8 +354,9 @@ export function tideFaults(rows: readonly TideLaid[], platforms: readonly Platfo
         if (ways.has(v)) continue;
         const i0 = g.room.indexOf(v), size = g.room.reduce((a, q) => a + (q === v ? 1 : 0), 0);
         if (size < 6) continue;
+        const thin = waysOut(row, all).find((p) => !outs.includes(p) && p.x < r.x1 && p.x + p.width > r.x0);
         const [x, y] = g.at(Math.floor(i0 / g.rows), i0 % g.rows), top = Array.from({ length: g.cols }, (_, c) => g.room[c * g.rows]).includes(v);
-        bad.push(`${at}: ${top ? `no bank or float he can climb onto (none within ${SWIM.climbOut} px over the water)` : 'a room it fills to the roof, with no way out'} from x ${Math.round(x)}, y ${Math.round(y)}`);
+        bad.push(`${at}: ${top ? `no bank or float he can climb onto (none within ${SWIM.climbOut} px over the water)` : 'a room it fills to the roof, with no way out'} from x ${Math.round(x)}, y ${Math.round(y)}${thin ? `. (The one at x ${Math.round(thin.x)} goes only ${Math.round(thin.y + thin.height - s.y)} px down into the water: under ${SIDE} he swims under it)` : ''}`);
       }
       if (s.mud) {
         // (openWater.ts's own rules for mud, at this mark; the roots ahead of it are this mark's ways out)
@@ -321,7 +378,7 @@ export function tideFaults(rows: readonly TideLaid[], platforms: readonly Platfo
     for (let n = 0; n < r.moves.length; n++) {
       const was = markAfter(r, n), now = markAfter(r, n + 1);
       if (!(now.y > was.y) || was.gray) continue;
-      const tops = [...still, ...platforms.filter((p) => mine.has(p.id)).map((p) => { const k = r.floatIds.indexOf(p.id); return k < 0 ? p : { ...p, y: deckAt(r.floats![k], now.y) }; })];
+      const tops = [...still, ...moved(r, now.y)];
       const left = tops.filter((p) => p.x < r.x1 && p.x + p.width > r.x0 && p.y > was.y && p.y <= Math.min(now.y, r.bed + 1));
       // (out: a floor that was dry before, or the water still there)
       const out = new Set(tops.filter((p) => p.y <= was.y || (now.y < r.bed && p.y >= now.y - SWIM.climbOut && p.y < now.y + 40)));

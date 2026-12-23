@@ -103,7 +103,7 @@ import { RINGS_SEEN, ringsFaults, type RingsRow } from '../ringsUp.ts'; // (ENG-
 import { thornFaults, type ThornRow } from '../thornBed.ts'; // [ENG-W6TIDE]
 import { alongFaults, type LookAlongRow } from '../lookAlong.ts'; // [ENG-W6TIDE]
 import { BUCKET, bucketCount, bucketFaults, bucketY, WHEEL, wheelFaults, type BucketLaid, type BucketRow, type WheelLaid, type WheelRow } from '../wheels.ts'; // [ENG-W6TIDE]
-import { deckAt, FLOATS, rowOf, tideFaults, tideMomentNames, topMark, wheelTurned, type TideLaid, type TideRow } from '../tide.ts'; // [ENG-W6TIDE]
+import { deckAt, FLOATS, mastFloors, rowOf, tideFaults, tideMomentNames, topMark, wheelTurned, type TideLaid, type TideRow } from '../tide.ts'; // [ENG-W6TIDE]
 import { V_MOMENTS, vFaults, type VRow } from '../theV.ts'; // (ENG-W6A)
 import { digPlatform, mudFaults, mudMoments, type Dig, type DigRow } from '../softMud.ts'; // (ENG-W6MUD)
 import { dotFaults, type DotRow } from '../dotPlace.ts'; // (ENG-W6MUD)
@@ -1458,7 +1458,13 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
         platforms.push({ id: pid, x: f.x, y: deckAt(f, topMark(t)), width: f.w, height: FLOATS[f.kind].h, type: 'solid', style: 'log', art: 'kit', rises: true } as Platform);
         return pid++;
       });
-      tides.push({ ...t, water: -1, floatIds });
+      const mastIds = (t.masts ?? []).map((m): [number, number] => {
+        const { lying, nest } = mastFloors(m);
+        platforms.push({ id: pid, ...lying, type: 'solid', style: 'log', art: 'kit', rises: true } as Platform, { id: pid + 1, ...nest, type: 'solid', style: 'log', art: 'kit', rises: true, broken: true } as Platform);
+        pid += 2;
+        return [pid - 2, pid - 1];
+      });
+      tides.push({ ...t, water: -1, floatIds, ...(mastIds.length ? { mastIds } : {}) });
       for (const [x, y] of t.petals ?? []) pick({ type: 'flower', botanicalVariant: 'hibiscus', x, y });
     }
     lookAlong.push(...(b.lookAlong ?? []));
