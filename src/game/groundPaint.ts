@@ -654,6 +654,8 @@ export function endPieceIn(w: number, x: number): number {
 
 /** how far the wobble's centre keeps out from the bank's other side (its swing is at most 19), and the depth it eases out over */
 export const FACE_CLEAR = 28, FACE_EASE = 120;
+/** how far under its walking line a held pillar begins to lean: its painted rock is gone by there (protoArt.ts, 246) */
+const SWAY_FROM = 236;
 
 /**
  * The bank end's shape for a right end at x (the walkable end) with the walking line at y: where the face runs at each height, down to
@@ -678,7 +680,15 @@ export function endFace(w: number, x: number, y: number, bottom: number, right: 
     const back = paintedBack(w, e, yy - y);
     pts.push([x - dir * ((yy - y < HELD_TOP - 2 * HELD_STEP ? back : heldBack(back, hold)) + 1.2 + low * rough * (3 + 6 * Math.sin(yy / 13 + x))), yy]);
   }
+  // (a pillar leans a little to and fro on its way down, both its edges alike, so it keeps its width: held close they stood as two ruled lines
+  //  the whole height of the screen, 5-1 upright. From under its rock on, which keeps to the straight face)
+  const sway = (yy: number): number => {
+    if (hold === undefined || inner === undefined) return 0;
+    const t = yy - y - SWAY_FROM, c = (x + inner) / 2, u = Math.max(0, Math.min(1, t / 90));
+    return u * u * (3 - 2 * u) * Math.min(15, Math.abs(x - inner) * 0.2) * (0.65 * Math.sin(t / 38 + c) + 0.35 * Math.sin(t / 16 + c * 1.7));
+  };
   const [lx, ly] = pts[pts.length - 1];
+  if (hold !== undefined) for (const q of pts) q[0] += sway(q[1]);
   // (`inner`: the bank's other side. On a bank narrower than the piece's foot comes in (a 60-wide wall), the wobble swung back in past
   // that side, the soil's outline crossed itself, and past the floor's end nothing was painted from about 240 under the wall's foot down:
   // the lead's corner still, ENG-GROUND-e. Its centre keeps FACE_CLEAR out from that side, eased in over FACE_EASE, the wobble kept)
@@ -688,7 +698,7 @@ export function endFace(w: number, x: number, y: number, bottom: number, right: 
     const wob = 10 * Math.sin(t / 41 + lookHash(seed, 3) * 6) + 6 * Math.sin(t / 17 + lookHash(seed, 5) * 6) + (lookHash(seed + yy, 9) - 0.5) * 6;
     const u = Math.min(1, t / FACE_EASE), at = lx + (base - lx) * u * u * (3 - 2 * u);
     // (held: the edge keeps where the held face ends, its wobble smaller)
-    pts.push([hold === undefined ? at + dir * wob : lx + dir * wob * rough, yy]);
+    pts.push([hold === undefined ? at + dir * wob : lx + dir * wob * rough + sway(yy), yy]);
   }
   return pts;
 }

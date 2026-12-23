@@ -9,7 +9,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, readFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import allow from './artUse.allow.json' with { type: 'json' };
@@ -29,4 +29,20 @@ test('every packed piece and art file is drawn, or on the reasoned allow-list (w
   assert.deepEqual(fresh, [], `unused art: draw it before it merges (artUse.allow.json only shrinks; knowncheck.mjs fails an added entry):\n${fresh.join('\n')}`);
   const placed = list.filter(a => !unused.has(a.id)).map(a => a.id);
   assert.deepEqual(placed, [], `these are drawn now: take them off src/game/artUse.allow.json (the list only shrinks):\n${placed.join('\n')}`);
+});
+
+test('THE TITLE\'S FALLING LEAVES, picked by number: the tool credits only what that pick gives; planted twice (a set out of the mix; a title that draws no painted leaves): the leaves come back as unused', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'artuse-leaf-')), sheet = 'src/game/leafAtlasData.ts#';
+  const unused = (env: Record<string, string>): string[] => {
+    const out = join(dir, 'rows.json');
+    execFileSync(process.execPath, ['tools/art/artuse.mjs', '--json', out], { stdio: 'pipe', env: { ...process.env, ...env } });
+    return (JSON.parse(readFileSync(out, 'utf8')) as Row[]).filter((r) => r.id.startsWith(sheet)).map((r) => r.id.slice(sheet.length)).sort();
+  };
+  const noBig = unused({ ARTUSE_MIX: JSON.stringify({ green: 0.9, warm: 0.1, big: 0 }) });
+  assert.ok(noBig.includes('big_B05_0') && noBig.length >= 5 && noBig.every((k) => k.startsWith('big_')), `no big leaves in the mix: ${noBig.join(' ')}`);
+  const title = readFileSync('src/components/title/TitleScene.tsx', 'utf8'), bare = title.replace(/^.*\bdrawPaintedLeaf\(c, 1, m,.*$/m, '');
+  assert.notEqual(bare, title);
+  writeFileSync(join(dir, 'title.tsx'), bare);
+  const none = unused({ ARTUSE_TITLE: join(dir, 'title.tsx') });
+  assert.ok(noBig.every((k) => none.includes(k)) && none.includes('green_A03_0') && none.includes('green_A09_1'), `a title with no painted leaves: ${none.join(' ')}`);
 });

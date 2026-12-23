@@ -84,7 +84,7 @@ import { newGlide, glideStep, glideBrake, glideLift, drawGlideLeaf, GLIDE } from
 import { MOSS, MOSS_SETBACK_LINE, mossAt, mossFlagRide, mossJump, mossLand, mossPath, mossS, mossStep, mossValley, type MossPath, type MossRide } from './mossSlide.ts';
 import { mossFaceIn, mossFaceOut, mossFaces, mossFills, type MossFace, type MossFill } from './mossBody.ts';
 import { drawGlideSprite, drawLeafBit } from './leafSprites.ts';
-import { renderScenery, renderOverlay, takeVignette, takeVignetteUnder, renderDrift, setCanopy, setLightBackdrop, startLightBackdrop, setBackdropStop, setReveal, setWeatherAvoid, lookFor } from './scenery.ts';
+import { renderScenery, renderOverlay, takeVignette, takeVignetteUnder, renderDrift, setCanopy, setLightBackdrop, lightSeen, startLightBackdrop, setBackdropStop, setReveal, setWeatherAvoid, lookFor } from './scenery.ts';
 import { revealSet, setBackdropStage } from './paintedBackdrops.ts';
 import { lightBackdrop, MOOD_LOOK } from './w5LightLook.ts'; // (ENG-LIGHT)
 import { LIGHT_STEM } from './w5LightRow.ts';
@@ -880,6 +880,8 @@ export class GameEngine {
   /** a piece's frame is moving the view ACROSS on an upright screen (updateCamera): there and back it is held to CAM_RISE_STEP a
    *  frame over his own move; and where he was the frame before (his own move is not the view's) */
   private camFramedX = false;
+  /** the view stands over the stage's top for a frame with a foot (Box.foot), or is easing back from it */
+  private camOverTop = false;
   private camHeroXWas = NaN;
   private camLookX: number = CAM.lookAhead;
   /** the way the view looks (his facing, held through a swing), and the facing he caught the swinging vine with */
@@ -1634,7 +1636,7 @@ export class GameEngine {
     setBackdropStage(config.id);
     // (ENG-LIGHT: a level whose light passes by his x opens in its first stop's)
     const lightRow = this.proto?.w5?.light;
-    startLightBackdrop(config.worldIndex, lightRow ? MOOD_LOOK[lightRow[0].mood].base : null, lightRow ? LIGHT_STEM[lightRow[0].mood] : undefined);
+    startLightBackdrop(config.worldIndex, lightRow ? MOOD_LOOK[lightRow[0].mood].base : null, lightRow ? LIGHT_STEM[lightRow[0].mood] : undefined, lightRow ? [...new Set(lightRow.map((q) => LIGHT_STEM[q.mood]))] : []);
     // a stage that hangs its vines from painted boughs (2-4) draws no leafy clump at each liana's top
     setLianaTops(!this.proto?.decor?.some((d) => d.n === 'canopy' || d.n === 'swingFrame'));
     this.paintKit = !!this.proto || (hasKit(config.worldIndex) && paintedKitEnabled() && config.objectiveType !== 'boss_lair');
@@ -2497,15 +2499,16 @@ export class GameEngine {
       const sb = shelterFrame(this.platforms, rockDrops, this.player.x, this.shelterFeetY ?? this.player.y, this.camera.viewportWidth);
       // (a piece's step may have set the frame: PieceHost.frame)
       const cf = this.camFrame as Box | null;
-      if (sb) this.camFrame = cf ? { x0: Math.min(cf.x0, sb.x0), x1: Math.max(cf.x1, sb.x1), y0: Math.min(cf.y0, sb.y0), y1: Math.max(cf.y1, sb.y1) } : sb;
+      if (sb) this.camFrame = cf ? { ...cf, x0: Math.min(cf.x0, sb.x0), x1: Math.max(cf.x1, sb.x1), y0: Math.min(cf.y0, sb.y0), y1: Math.max(cf.y1, sb.y1) } : sb;
     }
     // (upright, at rest on an edge with a landing across that the narrow view cannot hold beside him: him and the landing's near part
     //  framed, the view widening for it as a piece's frame does, eased, capped at GIANT_FRAME.max; ENG-CAM39 job 17, cameraFollow.ts
     //  REST_LAND, restFrame. Sideways the view already holds it)
-    if (this.camLandRest && this.camLand && this.viewCssH > this.viewCssW && this.player.grounded) {
+    // (never while a frame says where its foot stands: the web's own frame shows the way on, and the low bough under it pulled the view down)
+    if (this.camLandRest && this.camLand && !this.camFrame?.foot && this.viewCssH > this.viewCssW && this.player.grounded) {
       const rb = restFrame(this.player.x, this.player.y, this.player.facing, this.camLand);
       const cf = this.camFrame as Box | null;
-      this.camFrame = cf ? { x0: Math.min(cf.x0, rb.x0), x1: Math.max(cf.x1, rb.x1), y0: Math.min(cf.y0, rb.y0), y1: Math.max(cf.y1, rb.y1) } : rb;
+      this.camFrame = cf ? { ...cf, x0: Math.min(cf.x0, rb.x0), x1: Math.max(cf.x1, rb.x1), y0: Math.min(cf.y0, rb.y0), y1: Math.max(cf.y1, rb.y1) } : rb;
     }
     for (const plat of this.platforms) {
       if (plat.type !== 'moving' || plat.broken || plat.ride || plat.pad || plat.wheel) continue;
@@ -3700,9 +3703,11 @@ export class GameEngine {
       const pool = waterY !== undefined && !river ? this.currentStage.safeWater?.find((s) => p.x > s.x0 && p.x < s.x1) : undefined;
       if (pool && p.y > waterY! + 20 && !this.isGameOver) {
         this.rungPutBack(p.x);
-        this.spawnWaterSplash(p.x, waterY!);
-        sound.playSplash(1);
-        this.addFloatingText('SPLASH!', p.x, waterY! - 40, '#7dd3fc');
+        if (!this.misted) {
+          this.spawnWaterSplash(p.x, waterY!);
+          sound.playSplash(1);
+          this.addFloatingText('SPLASH!', p.x, waterY! - 40, '#7dd3fc');
+        }
         p.x = pool.backX;
         p.y = pool.backY;
         this.follow?.setBack();
@@ -3733,9 +3738,13 @@ export class GameEngine {
         this.addFloatingText('SPLASH!', p.x, river.surfaceY - 40, '#7dd3fc');
         if (!this.pricedFall('water')) this.loseLife('water');
       } else if (waterY !== undefined && p.y > waterY + 20 && !this.isGameOver) {
-        this.spawnWaterSplash(p.x, waterY);
-        sound.playSplash(0);
-        this.addFloatingText('SPLASH!', p.x, waterY - 40, '#7dd3fc');
+        // (into the mist: nothing to splash in)
+        if (this.misted) sound.playPlayerHurt();
+        else {
+          this.spawnWaterSplash(p.x, waterY);
+          sound.playSplash(0);
+          this.addFloatingText('SPLASH!', p.x, waterY - 40, '#7dd3fc');
+        }
         if (!this.pricedFall('water')) this.loseLife('water');
       } else if (p.y > this.currentStage.config.levelHeight + 120 && !this.isGameOver) {
         if (this.lanternRun) this.lanternFall();
@@ -5709,7 +5718,7 @@ export class GameEngine {
       const b = wantBox(run);
       if (!b || !nearAcross(p.x, b)) continue;
       const me = this.camFrame ?? focusHero(p.x, p.y);
-      this.camFrame = { x0: said ? Math.min(me.x0, b.x0) : me.x0, x1: said ? Math.max(me.x1, b.x1) : me.x1, y0: Math.min(me.y0, b.y0), y1: Math.max(me.y1, b.y1) };
+      this.camFrame = { ...this.camFrame, x0: said ? Math.min(me.x0, b.x0) : me.x0, x1: said ? Math.max(me.x1, b.x1) : me.x1, y0: Math.min(me.y0, b.y0), y1: Math.max(me.y1, b.y1) };
     }
     // (a 'delivered' want's trader stands where its body is, on its floor: his offer within the kit's trade reach of HER counts)
     if (this.kit) for (const run of this.wants!.runs) {
@@ -7869,12 +7878,18 @@ export class GameEngine {
     setGuideKeepOuts(out, this.keepWorld.length);
   }
 
+  /** (ENG-LIGHT) every drop on this stage goes down into mist and dark (a World 5 level with a light row: w5GapMist.ts), with no water to see */
+  private get misted(): boolean {
+    return !!this.w5?.lightView;
+  }
+
   private drawWaterAndFlags(ctx: CanvasRenderingContext2D, world: (typeof WORLDS_DATA)[number]) {
     const waterY = this.currentStage.waterY;
     const t = this.gameTime;
     const x0 = this.camera.x - 20;
     const x1 = this.camera.x + this.camera.viewportWidth + 20;
-    if (waterY !== undefined) {
+    // (ENG-LIGHT: a misted drop has no floor and no water's line: its surface was a straight bright band across the dark. The rule of a fall is the same)
+    if (waterY !== undefined && !this.misted) {
       const bottom = this.camera.y + this.camera.viewportHeight + 40;
       drawWater(ctx, world.id, x0, x1, waterY, bottom, t);
     }
@@ -8337,6 +8352,8 @@ export class GameEngine {
     // (a framed box is kept in the clear view the same way, and across the view where it fits: bossCamera.ts keepInView)
     const fb = this.camFocus ?? this.camFrame;
     if (fb) this.camera.targetY = focusY(this.camera.targetY, fb, focusHero(p.x, p.y), vh, band);
+    // (a frame that says where its foot stands, upright: a web of leaves over a drop, w5Pads.ts PADS.foot)
+    if (this.camFrame?.foot && this.viewCssH > this.viewCssW) this.camera.targetY = Math.min(this.camera.targetY, this.camFrame.y1 - vh * this.camFrame.foot);
     if (this.camFrame) {
       // (a box wider than the view can show, at its cap or while it is still easing out: HIS end of it is kept, and as much of
       //  the rest as fits. Left unplaced, the view stayed where it was and showed neither end's far side)
@@ -8401,6 +8418,7 @@ export class GameEngine {
       if (!fb && Math.abs(this.camera.y - this.camera.targetY) < 1) this.camFocused = false;
     }
 
+    const upright = this.viewCssH > this.viewCssW;
     // Clamp camera within stage bounds (on a stage laid as a tower, its climb or way down: to WALL_SEE past its wall lines, so he and the
     // trunk at a wall stay whole in the view, R-165.669 cameraFollow.ts camXRange; any other stage keeps the level's own sides)
     const towerWalls = (this.currentStage as { gen2?: { tower?: unknown } }).gen2?.tower ? this.walls : null;
@@ -8413,7 +8431,12 @@ export class GameEngine {
     // pulled back further than the level is tall (upright): its foot stays the level's foot, the extra is sky over the top
     // (and so may a swing's eased-out view upright, cameraFollow.ts SWING_CAM: on a level shorter than the wider view, the extra is sky)
     const overTop = this.currentStage.arena || this.mc || this.roomZoom < 1 || this.revealZoom < 1 || this.swingWide > 1 || this.frameWide > 1;
-    this.camera.y = Math.max(overTop ? Math.min(0, maxY) - (this.mc ? 600 : 0) : 0, Math.min(maxY, this.camera.y));
+    const topY0 = overTop ? Math.min(0, maxY) - (this.mc ? 600 : 0) : 0;
+    // (a frame with a foot, upright, may too, and comes back as it eases: never a snap as the frame lets go)
+    if (this.camFrame?.foot && upright) this.camOverTop = true;
+    else if (y0 >= topY0) this.camOverTop = false;
+    const least = this.camOverTop ? (this.camFrame?.foot ? -Infinity : Math.min(topY0, y0)) : topY0;
+    this.camera.y = Math.max(least, Math.min(maxY, this.camera.y));
     markCam(this.camRepick, this.camera.x, this.camera.y);
   }
 
@@ -9611,7 +9634,10 @@ export class GameEngine {
       setBackdropStop(still && this.paintKit && protoArtReady() ? groundCoverTop(this.platforms, this.camera.x - 2, this.camera.x + vw + 2) - this.camera.y + 1 : Infinity);
       // (ENG-LIGHT: the backdrops the light is between, by his x)
       const lit = this.w5?.lightView;
-      if (lit) setLightBackdrop(world.id, lightBackdrop(this.proto!.w5!.light!, lit.pair, lit.two, lit.s));
+      if (lit) {
+        setLightBackdrop(world.id, lightBackdrop(this.proto!.w5!.light!, lit.pair, lit.two, lit.s));
+        this.w5!.lightSeen = lightSeen();
+      }
       renderScenery(ctx, world.id, this.camera.x - shakeX, this.camera.y - shakeY, vw, vh, this.gameTime, this.quality > 0, stripVh);
       setBackdropStop(Infinity);
       if (lit) this.w5!.drawSky(ctx, vw, vh, this.gameTime); // (ENG-LIGHT)
@@ -9643,10 +9669,11 @@ export class GameEngine {
     const snap = dpr * this.zoom;
     ctx.translate(-snapCam(this.camera.x, snap) + shakeX, -snapCam(this.camera.y, snap) + shakeY);
 
+    this.w5?.drawAir(ctx, { x0: this.camera.x - 20, x1: this.camera.x + vw + 20, y1: this.camera.y + vh + 20 }, this.platforms, dropFloor(this.currentStage)); // (ENG-W5E)
     // (ENG-LIGHT: on World 5's direct levels, what is painted behind an open drop sinks into mist)
-    const lightNow = gapLight(this.currentStage, this.w5?.lightView);
+    const lightNow = gapLight(this.currentStage, this.w5?.lightDrawn);
     setWaterSinks(lightNow && this.w5?.lightView ? deepTone(lightNow) : null);
-    if (lightNow) drawGapMist(ctx, this.platforms, dropFloor(this.currentStage), { x0: this.camera.x - 20, x1: this.camera.x + vw + 20, y0: this.camera.y, y1: this.camera.y + vh + 20 }, lightNow, heroMid(this.player), this.gameTime);
+    if (lightNow) drawGapMist(ctx, this.platforms, dropFloor(this.currentStage), { x0: this.camera.x - 20, x1: this.camera.x + vw + 20, y0: this.camera.y, y1: this.camera.y + vh + 20 }, lightNow, heroMid(this.player), this.gameTime, this.w5?.webSpans);
     this.drawWaterAndFlags(ctx, world);
     // 6-8: the root wall and the hides and arches behind the climb
     if (this.proto?.stilt) drawStiltDecor(ctx, this.proto.stilt, { x0: this.camera.x, x1: this.camera.x + this.camera.viewportWidth, y0: this.camera.y, y1: this.camera.y + this.camera.viewportHeight });
@@ -9756,6 +9783,7 @@ export class GameEngine {
     const w8set = (this.proto?.gen2 as { w8?: W8DecorSet } | undefined)?.w8;
     if (w8set) drawW8Decor(ctx, w8set, this.platforms, { x0: this.camera.x, x1: this.camera.x + this.camera.viewportWidth });
     setDepthView(this.camera.viewportHeight);
+    if (this.w5) this.protoScene.barkAt = (x) => this.w5?.barkAt(x) ?? null; // (ENG-W5E: its climbs' trunks in the evening's light)
     if (!(paintedGround && drawProtoScene(ctx, this.platforms, this.currentStage.trees, this.proto?.ladders ? this.swingVines : this.plainVines, this.gameTime, { x0: this.camera.x, x1: this.camera.x + this.camera.viewportWidth, y0: this.camera.y, y1: this.camera.y + this.camera.viewportHeight + 60 }, this.protoScene, drawBack)))
       for (const lg of this.pushLogs) if (this.onScreen(lg.x + lg.width / 2, lg.y, 200)) drawPushLog(ctx, lg, this.gameTime);
     this.feel?.drawWorld(ctx, this.gameTime, { x0: this.camera.x, x1: this.camera.x + this.camera.viewportWidth });

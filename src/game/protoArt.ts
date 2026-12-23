@@ -5,6 +5,8 @@
  * The log, the rock, the golden seed, the leaf curtain, the branches (whole, creaking, snapped), the perch, the earth banks, the moss
  * floor and the root wall. Every draw returns false until the atlas has loaded, and the caller then draws the old shapes.
  */
+import { drawLeafPiece } from './leafSprites.ts';
+import { drawW5, drawW5Trunk } from './w5Art.ts';
 import { capBox, drawW3Cap } from './w3CapsArt.ts';
 import { drawPickup, pickupReady } from './pickupSprites.ts';
 import { stageLooks } from './stagePlan.ts';
@@ -705,6 +707,8 @@ export function drawSwingLianaArt(ctx: CanvasRenderingContext2D, v: { x: number;
   const lift = f.h * fit.lift * k;
   const midH = Math.max(10, len + lift - topH - botH);
   const sy0 = f.y, sy1 = f.y + f.h * fit.capT, sy2 = f.y + f.h * (1 - fit.capB);
+  // (World 5: the vine comes down out of the great trees over the screen, where the leafy clump alone hung in the sky)
+  if (kitWorld === 5 && lianaTops) lianaStrand(ctx, v.x, v.topY - 1300, v.topY + 4);
   ctx.save();
   ctx.translate(v.x, v.topY);
   ctx.rotate(-ang);
@@ -716,7 +720,8 @@ export function drawSwingLianaArt(ctx: CanvasRenderingContext2D, v: { x: number;
   ctx.restore();
   // the leafy clump it hangs from (the painted bush, hung upside down from the canopy)
   load2();
-  const bush = ready2 && lianaTops ? img2 : null;
+  // (none in World 5: its vine goes on up, and the clump sat on it like an umbrella)
+  const bush = ready2 && lianaTops && kitWorld !== 5 ? img2 : null;
   if (bush) {
     const b = PROTO2_FRAMES.bushWide;
     const bw = 150 + (Math.abs(v.id) % 3) * 16;
@@ -729,6 +734,40 @@ export function drawSwingLianaArt(ctx: CanvasRenderingContext2D, v: { x: number;
   }
   return true;
 }
+
+/** a straight run of the painted liana's twisted middle from y0 to y1, its middle at x, `k` its thickness's share (World 5: up a climb's trunk,
+ *  and over a swinging one, on up out of sight) */
+function lianaStrand(ctx: CanvasRenderingContext2D, x: number, y0: number, y1: number, k = 1) {
+  const own = kitWorld !== 1 && !!KIT_FRAMES[kitWorld]?.liana, { img, f } = frameOf('liana');
+  const fit = (own ? LIANA_FIT[kitWorld] : LIANA_FIT[1]) ?? LIANA_DEFAULT, s = (LIANA_THICK / (fit.strand * f.w)) * k;
+  const sy = f.y + f.h * fit.capT, sh = f.h * (1 - fit.capT - fit.capB), n = Math.max(1, Math.round((y1 - y0) / (sh * s))), h = (y1 - y0) / n;
+  for (let i = 0; i < n; i++) ctx.drawImage(img, f.x, sy, f.w, sh, x - fit.ax * f.w * s, y0 + i * h - 0.5, f.w * s, h + 1);
+}
+
+/** a bough in a drop hangs by silk from the web over it (Platform.hung): a thread at each end, on up out of sight, tied round the bark */
+function drawHungSilk(ctx: CanvasRenderingContext2D, p: Platform, up: number) {
+  ctx.save();
+  ctx.lineCap = 'round';
+  for (const [col, lw] of [['rgba(58, 44, 84, 0.42)', 3.6], ['rgba(250, 246, 255, 0.8)', 1.9]] as const) {
+    ctx.strokeStyle = col;
+    ctx.lineWidth = lw;
+    ctx.beginPath();
+    for (const x of [p.x + 13, p.x + p.width - 13]) {
+      ctx.moveTo(x, up);
+      ctx.lineTo(x, p.y + 2);
+      // (three turns round the bark)
+      for (const d of [-4, 0, 4]) { ctx.moveTo(x + d - 1, p.y); ctx.lineTo(x + d + 1, p.y + p.height); }
+    }
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+/** the leaves on a World 5 climb's vine, at its top and (`low`) its foot: the leaf, where (px from the strand's end), its width, its turn */
+const CLIMB_LEAVES: ReadonlyArray<readonly [string, number, number, number, number, boolean]> = [
+  ['green_A01_3', -9, 1, 22, 0.7, false], ['green_A02_3', 9, 2, 22, -0.6, false], ['green_A09_0', 0, -5, 17, 0.1, false],
+  ['green_A02_3', -8, 0, 20, 0.9, true], ['green_A01_3', 8, 1, 20, -0.8, true],
+];
 
 /** the hollow log, with a puff of dust while it is moving */
 export function drawLogArt(ctx: CanvasRenderingContext2D, p: Platform, moving: boolean): boolean {
@@ -943,9 +982,16 @@ export function branchSlices(p: Pick<Platform, 'x' | 'width'>, span: PaintSpan |
   ];
 }
 
+/** the ground a broken bough's halves come down on (world y; Infinity over an open drop): the highest solid top under any of each half */
+export function landsOn(p: Platform, platforms: readonly Platform[]): [number, number] {
+  const under = (x0: number, x1: number) => Math.min(Infinity, ...platforms.filter((q) => q !== p && q.type === 'solid' && !q.broken && q.y > p.y && q.x < x1 - 6 && q.x + q.width > x0 + 6).map((q) => q.y));
+  return [under(p.x, p.x + p.width / 2), under(p.x + p.width / 2, p.x + p.width)];
+}
+/** a half that has landed lies there and is gone in this long (s) */
+const LAIN = 0.35;
 /** a bough that shows it will break before he stands on it (dryBough.ts) */
 const showsBreak = (p: Platform): boolean => SHOWS_BREAK.has(kitWorld) && breaks(p);
-export function drawBranchArt(ctx: CanvasRenderingContext2D, p: Platform, state: 'whole' | 'creak' | 'snapped', since: number): boolean {
+export function drawBranchArt(ctx: CanvasRenderingContext2D, p: Platform, state: 'whole' | 'creak' | 'snapped', since: number, land?: readonly [number, number]): boolean {
   if (!protoArtReady()) return false;
   // (a world whose shelves are cut from its own ground sheet: the lip and bank end over the banks' soil, one baked sprite, lipShelf.ts)
   if (state === 'whole' && drawLipShelf(ctx, kitWorld, p)) return true;
@@ -965,20 +1011,21 @@ export function drawBranchArt(ctx: CanvasRenderingContext2D, p: Platform, state:
       else blit(ctx, n, -w * 0.5, 0, w, ht * 1.3);
     };
     if (since > 1.4) return true;
-    const drop = 0.5 * 2200 * since * since;
     const half = p.width / 2;
-    ctx.save();
-    ctx.globalAlpha = Math.max(0, 1 - since / 1.4);
-    ctx.translate(p.x + half * 0.5, y + drop);
-    ctx.rotate(0.35 * since);
-    half1('snapL', half, h);
-    ctx.restore();
-    ctx.save();
-    ctx.globalAlpha = Math.max(0, 1 - since / 1.4);
-    ctx.translate(p.x + half * 1.5, y + drop * 1.1);
-    ctx.rotate(-0.4 * since);
-    half1('snapR', half, h);
-    ctx.restore();
+    // (`land`: over ground a half comes down on it and is gone; it fell on through, a pale end of wood standing out of the bank's earth)
+    const fall = (n: 'snapL' | 'snapR', x: number, g: number, turn: number, floor: number) => {
+      const far = floor - y - h * 0.9, drop = g * since * since, down = drop >= far, at = down ? Math.sqrt(Math.max(0, far) / g) : since;
+      const a = down ? 1 - (since - at) / LAIN : 1 - since / 1.4;
+      if (a <= 0) return;
+      ctx.save();
+      ctx.globalAlpha = Math.min(1 - at / 1.4, a);
+      ctx.translate(x, y + Math.min(drop, Math.max(0, far)));
+      ctx.rotate(turn * at);
+      half1(n, half, h);
+      ctx.restore();
+    };
+    fall('snapL', p.x + half * 0.5, 1100, 0.35, land?.[0] ?? Infinity);
+    fall('snapR', p.x + half * 1.5, 1210, -0.4, land?.[1] ?? Infinity);
     return true;
   }
   const { img, f: fr } = own ?? frameOf(name);
@@ -1694,6 +1741,16 @@ export function shadeSteps(top: number, fl: number): Array<[number, number, numb
   return out;
 }
 
+/** whether a pit's opening has a stretch with no piece of ground under it, wide enough to fall through (px) */
+export function openBeside(o: { x0: number; x1: number; pieces: ReadonlyArray<{ x: number; width: number }> }, least = 24): boolean {
+  let at = o.x0;
+  for (const p of [...o.pieces].sort((a, b) => a.x - b.x)) {
+    if (p.x - at >= least) return true;
+    at = Math.max(at, p.x + p.width);
+  }
+  return o.x1 - at >= least;
+}
+
 function pitShade(ctx: CanvasRenderingContext2D, o: { x0: number; x1: number; top: number; pieces: Platform[] }) {
   const SH = '12,18,32';
   const x0 = o.x0 - 40, x1 = o.x1 + 40;
@@ -1913,6 +1970,8 @@ function trunkVine(): HTMLCanvasElement | null {
 }
 
 export interface ProtoSceneState {
+  /** World 5: the light a trunk at x stands in, a colour laid on its bark (w5LightLook.ts barkAt) */
+  barkAt?: (x: number) => string | null;
   /** when each crumbling branch broke (game time) */
   brokeAt: Map<number, number>;
   /** game time each log last moved */
@@ -2049,6 +2108,9 @@ function drawGround(ctx: CanvasRenderingContext2D, platforms: Platform[], banks:
     if (o) o.pieces.push(p);
     else pits.set(k, { x0, x1, top: Math.max(L.y, R.y), pieces: [p] });
   }
+  // (a low pier standing in an open drop is no pit's floor: the shade, laid from lip to lip down to the pier's top, hung over the open air
+  // beside it as a grey band with a dead level foot, 5-4 x 6900; the drop's own mist is its depth, w5GapMist.ts)
+  if (GAPS_MENDED.has(kitWorld)) for (const [k, o] of pits) if (openBeside(o) || o.pieces.some((q) => q.lit)) pits.delete(k);
   const shaded = new Set<string>();
   const shadeUpTo = (y: number) => {
     // (a pit the stage's drawn water fills is water, not a dark hollow: its shade stood over the creek as a see-through box with straight
@@ -2787,6 +2849,20 @@ export function drawProtoScene(
     ctx.beginPath();
     ctx.rect(v.x - tw, top, tw * 2, end - top);
     ctx.clip();
+    // (World 5: its own great trunk, a real sawn top and a rooted foot, with a liana up it: the borrowed pole was cut flat at both ends)
+    if (kitWorld === 5 && !cut) {
+      ctx.restore();
+      if (drawW5Trunk(ctx, v.x, top - 8, bottom, 78, vy0, vy1, st.barkAt?.(v.x))) {
+        lianaStrand(ctx, v.x, Math.max(top + 26, vy0 - 260), bottom - 6, 0.8);
+        // (its two ends are in leaf: a run of the strand alone was cut flat)
+        for (const [key, dx, dy, w, rot, low] of CLIMB_LEAVES) drawLeafPiece(ctx, key, v.x + dx, (low ? bottom - 8 : top + 26) + dy, w, 0, { rot });
+        continue;
+      }
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(v.x - tw, top, tw * 2, end - top);
+      ctx.clip();
+    }
     const onFace = !!st.faces?.some((f) => v.x >= f.x0 && v.x <= f.x1 && top >= f.top && bottom <= f.bottom);
     const vine = onFace ? trunkVine()
       : st.pillars && drawFallsPillar(ctx, v.x, tw, top, bottom + 14) ? trunkVine()
@@ -2907,7 +2983,7 @@ export function drawProtoScene(
         // (a limb that is a drop trap's load falls as the load, castArt.ts drawTraps: no snapped halves)
         if ((p as { trapLoad?: true }).trapLoad) continue;
         if (!st.brokeAt.has(p.id)) st.brokeAt.set(p.id, t);
-        drawBranchArt(ctx, p, 'snapped', t - st.brokeAt.get(p.id)!);
+        drawBranchArt(ctx, p, 'snapped', t - st.brokeAt.get(p.id)!, SHOWS_BREAK.has(kitWorld) ? landsOn(p, platforms) : undefined);
       } else {
         st.brokeAt.delete(p.id);
         // (a creaking limb, World 1's: 1-2's rotten wood, 1-4's limbs, 1-5's snap twigs, shows its creaking crack before he steps on it:
@@ -2925,10 +3001,12 @@ export function drawProtoScene(
       continue;
     }
     drawBranchArt(ctx, p, 'whole', 0);
+    if (p.hung) drawHungSilk(ctx, p, vy0 - 20);
   }
   for (const p of platforms) {
     if (!vis(p)) continue;
-    if (p.cut) drawCutArt(ctx, p);
+    if (p.art === 'stumps') { for (const [x, flip] of [[0.27, true], [0.73, false]] as const) drawW5(ctx, 'mossRoot2', p.x + p.width * x + (flip ? 5 : -5), p.y + p.height + 6, (p.height + 8) * 1.36, { flip }); }
+    else if (p.cut) drawCutArt(ctx, p);
     else if (isPaintedRock(p)) drawRockArt(ctx, p);
     else if (p.hollow) drawHollowLog(ctx, p);
   }
