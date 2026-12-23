@@ -5,12 +5,15 @@ it, a fall leaves a blot. At the door the whole climb is on one screen and his l
 It asks nothing of the player and nothing of the bots. Every bad row throws as the level is laid and says what is wrong.
 Working example: `src/game/direct/strokeHarness.ts` (6-83). To open it: `#fixture=stroke`.
 
-## The row, one a level: `stroke: { x0, x1, top, foot, roots, climbs }` on the layout
+## The row, one a level: `stroke: { x0, x1, top, foot, roots, climbs, lianas, sun }` on the layout
 | Field | What | Limits |
 |---|---|---|
 | `x0`, `x1`, `top`, `foot` | the part of the world that is the picture | inside the world; the start and the door in it; the door higher than the start |
 | `roots` | `{ x0, x1, y, look }`: roots he stands on, ink until his line has passed | 90 px wide or more; `look` 'shelf', 'arch' or 'plank' |
+| `roots` with `creak: 1.2` | the CREAKING BRANCH: cracked to the eye, shivers under him, breaks after so many seconds; whole again when he comes back to life | 0.8 s or more |
 | `climbs` | `{ x, top, bottom }`: roots he climbs, coloured a length at a time as he goes up | 120 px tall or more |
+| `lianas` | `{ x, top, bottom }`: a liana that swings by itself. One on the stage's bar is laid as ever (`Beat.lianas`): every liana of the level is in ink | 160 px long or more |
+| `sun` | `{ x, y, r }`: the sun in the look back, behind what he painted. Unset: low, on the side the door is not | 80 or more, all of it in the picture |
 
 ## THE NUMBER: 2,300 px wide, 3,900 to 4,600 px tall
 - At most 2.2 times as tall as it is wide, at least 900 px tall. Past 2.2 it is refused: held sideways, the whole picture is a thread.
@@ -25,14 +28,18 @@ Working example: `src/game/direct/strokeHarness.ts` (6-83). To open it: `#fixtur
    - `roots` are level tops and `climbs` stand upright; a curve is drawn by lianas, round roots and glides.
    - Make it big: a curve 600 px across or more, 250 px or more between two passes of the line. Held sideways, 100 px of world is 12 px of a phone.
 
+## What else is in ink, by itself
+- Every liana, every claw root (`Beat.clawRoots`, its trunk and stumps too) and the water (`Beat.water`, and a tide's): ink until his colour is there, and in the
+  look back. In the look back stand only the claw roots he has had on his screen. Water shows there only if it lies at the foot of the climb.
+- A piece not in this list stands in full colour. It needs one line where it draws its baked picture: `if (!host.inked?.(ctx, pic, x, y, w, h)) ctx.drawImage(...)`.
+- HOW NEAR THE GRAY COMES is the level's number already: `follows: { gap: 440, top }` on the tide (ENG-W6TIDE's row; 300 is its least).
+
 ## The colours
-Violet at `foot`, rose, coral, gold at `top`, by height alone. The sky behind is the stage's own strips: 6-8's row in `stageBackdrops.ts` must name `w6gold`
-(the toy's does). His line and his blots are always the light that comes next, so they stand out. Ask for no other colours.
+Violet at `foot`, rose, coral, gold at `top`, by height alone. The sky behind is the stage's own strips. 6-8's row in `stageBackdrops.ts` says `w6ink` today;
+it must say `w6gold`: the ink is the paper's work, and `w6ink` would stay gray in the holes. His line and his blots are always the light that comes next, so they stand out. Ask for no other colours.
 
 ## Never
 - Never a painted ground block (`floors`) in it: only `roots` and `climbs` have an ink picture. Under the first storey is paper.
 - Never two rows, and never another piece's own back wall behind it (`backdrops`, `views`, `sky`): the paper lies over them.
-- Another piece in this level (a liana, a round root, a creaking branch, water) shows in its own colours from the start until it asks
-  `host.colourAt(x, y)` (0 ink, 1 painted) and draws its ink: one call makes that from the paint, `strokeArt.ts inkOf`.
 - Never count on his line after a restart: a level opened again at a flag begins its line there, and what is under it stays ink.
 - Leaves, fireflies and the dark edge of the screen are left out all level long.
