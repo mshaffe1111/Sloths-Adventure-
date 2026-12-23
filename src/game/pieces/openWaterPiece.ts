@@ -625,6 +625,8 @@ const bankTop = (banks: readonly Platform[], x: number, side: 'left' | 'right'):
 /** the beds' ends against the painted ground: worn off at a shelf's open edge, run on in under a face that leans back, flush to a straight one */
 function fitBeds(r: OpenWaterRow, all: Bed[], platforms: readonly Platform[]): void {
   const beds = all.filter((b) => b.top === undefined);
+  /** whose sand drifts in against a low step */
+  const drifts = new Set<Bed>();
   const banks = groundBanks(platforms);
   // (the bank whose side stands at x over this bed: does its face lean back?)
   const leans = (x: number, side: 'left' | 'right', y: number) => {
@@ -637,6 +639,9 @@ function fitBeds(r: OpenWaterRow, all: Bed[], platforms: readonly Platform[]): v
     const upL = b.y - (l ? l.y : bankTop(banks, b.w0, 'right')), upR = b.y - (q ? q.y : bankTop(banks, b.w1, 'left'));
     if (l && l.y > b.y) b.endL = 'open';
     else if (upL > LOW_WALL && leans(b.w0, 'right', b.y)) { b.endL = 'under'; b.x0 = b.w0 - UNDER_FACE; }
+    // (a step of its own ground: the sand has drifted in against it and thins out, it never ends on a cut. Not on a
+    // shelf with an open edge: that is a thin slab of its own; ENG-W6TIDE)
+    else if (l && upL > 0 && upL <= LOW_WALL && !(q && q.y > b.y)) { b.endL = 'under'; b.x0 = b.w0 - UNDER_FACE; drifts.add(b); }
     // (its foot stands over the water's and the sand's end there)
     if (!l && upL > 0 && upL <= LOW_WALL) b.lowL = b.y - upL;
     if (!q && upR > 0 && upR <= LOW_WALL) b.lowR = b.y - upR;
@@ -648,8 +653,21 @@ function fitBeds(r: OpenWaterRow, all: Bed[], platforms: readonly Platform[]): v
     if (onR) b.x1 = b.w1;
     else if (q && q.y > b.y) b.endR = 'open';
     else if (q && q.w1 - q.w0 < UNDER_FACE * 2 && beds[i + 2]?.y === b.y) b.x1 = q.w1;
-    else if (upR > LOW_WALL && leans(b.w1, 'left', b.y)) { b.endR = 'under'; b.x1 = b.w1 + UNDER_FACE; }
+    else if ((q && upR > 0 && upR <= LOW_WALL && b.endL !== 'open') || (upR > LOW_WALL && leans(b.w1, 'left', b.y))) { b.endR = 'under'; b.x1 = b.w1 + UNDER_FACE; if (upR <= LOW_WALL) drifts.add(b); }
   });
+  // (one floor, some of it open and some under what hangs there: one run of sand from end to end, drawn once, with the ends of its two outer beds)
+  const run = all.filter((b) => !b.bare).sort((a, b) => a.w0 - b.w0 || a.y - b.y), used = new Set<Bed>();
+  for (const b of run) {
+    if (used.has(b)) continue;
+    let last = b;
+    for (let next: Bed | undefined = b; next; ) { next = run.find((q) => !used.has(q) && q !== last && q.y === b.y && Math.abs(q.w0 - last.w1) < 1); if (next) { used.add(next); next.bare = true; last = next; } }
+    if (last !== b) {
+      b.x1 = last.x1; b.endR = last.endR;
+      // (a run that is a slab at its other end meets a step flush, as one bed alone does)
+      if (b.endR === 'open' && drifts.has(b)) { b.endL = undefined; b.x0 = b.w0; }
+      if (b.endL === 'open' && drifts.has(last)) { b.endR = undefined; b.x1 = last.w1; }
+    }
+  }
 }
 
 /** how much wider than the ground it covers a root's picture is drawn: its wood is seven tenths of the picture at the height he stands on */
@@ -701,16 +719,24 @@ export function bedsOf(r: OpenWaterRow, platforms: readonly Platform[]): Bed[] {
   for (const b of out) { b.w0 = b.x0; b.w1 = b.x1; }
   // (what hangs in the water has a floor under it too: its own water, and its sand where the hanging thing is wide. It had none: a strip with a hard edge; ENG-W6TIDE)
   const low: Bed[] = [];
+  /** down from a top at y through all that stands or hangs on it at x: where the open water begins again (several may lie on one another, a wreck's deck and its bow) */
+  const through = (x: number, y: number): number => {
+    let at = y + 1;
+    for (let more = true; more; ) { more = false; for (const q of floors) if (q.type === 'solid' && !q.broken && x > q.x - 4 && x < q.x + q.width + 4 && q.y <= at + 2 && q.y + q.height > at) { at = q.y + q.height; more = true; } }
+    return at;
+  };
   for (const b of out) {
-    const m = (b.x0 + b.x1) / 2, p = floors.find((q) => q.type === 'solid' && !q.broken && Math.abs(q.y - b.y) < 1 && m >= q.x - 4 && m <= q.x + q.width + 4), top = p ? p.y + p.height : Infinity;
-    if (top >= r.bed) continue;
     let last: Bed | null = null;
     for (let x = b.x0; x < b.x1; x += 5) {
-      const y = r.y + depthAt({ ...w, surfaceY: top - 0.5 }, x + 2, floors) + (top - 0.5 - r.y);
-      if (last && last.y === y) last.x1 = last.w1 = Math.min(b.x1, x + 5);
-      else low.push((last = { x0: x, x1: Math.min(b.x1, x + 5), y, w0: x, w1: Math.min(b.x1, x + 5), top: b.y + 8 }));
+      const from = through(x + 2, b.y), y = from >= r.bed - 2 ? r.bed : r.y + depthAt({ ...w, surfaceY: from - 0.5 }, x + 2, floors) + (from - 0.5 - r.y), x1 = Math.min(b.x1, x + 5);
+      if (from >= r.bed - 2 || y - from < 20) { last = null; continue; }
+      if (last && last.y === y) last.x1 = last.w1 = x1;
+      else low.push((last = { x0: x, x1, y, w0: x, w1: x1, top: b.y + 8 }));
     }
   }
+  // (one floor under several of them is one bed)
+  low.sort((a, b) => a.x0 - b.x0);
+  for (let k = low.length - 1; k > 0; k--) if (low[k].x0 === low[k - 1].x1 && low[k].y === low[k - 1].y && low[k].top === low[k - 1].top) { low[k - 1].x1 = low[k - 1].w1 = low[k].x1; low.splice(k, 1); }
   // (fitBeds runs the sand of two sides that lie level through under a narrow one by itself)
   for (const b of low) if (b.x1 - b.x0 < UNDER_FACE * 2 && out.some((q) => q.x1 === b.x0 && q.y === b.y) && out.some((q) => q.x0 === b.x1 && q.y === b.y)) b.bare = true;
   return [...out, ...low];

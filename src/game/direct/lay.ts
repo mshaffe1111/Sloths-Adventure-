@@ -104,6 +104,7 @@ import { strokeFaults, type StrokeRow } from '../stroke.ts'; // (ENG-W6STROKE)
 import { BIRD_UP } from '../strokeBirds.ts';
 import { RINGS_SEEN, ringsFaults, type RingsRow } from '../ringsUp.ts'; // (ENG-W6A)
 import { thornFaults, type ThornRow } from '../thornBed.ts'; // [ENG-W6TIDE]
+import { tankBoxes, tankFaults, type TankLaid, type TankRow } from '../tank.ts'; // [ENG-W6TIDE]
 import { firefliesFaults, FIREFLIES_MOMENTS, layBars, nightZone, type NightRow, type FirefliesLaid, type FirefliesRow } from '../fireflies.ts'; // (ENG-W6LIGHTS)
 import { plankFault } from '../plankWalk.ts'; // (the plank walk, ENG-W6BASKET)
 import { BASKET_MOMENTS, basketFaults, layQueues, type LunchRow, type SitRow } from '../basketRow.ts'; // (ENG-W6BASKET)
@@ -467,6 +468,8 @@ export interface Beat extends Omit<FeastBeat, 'cloths'>, Omit<RudeBeat, 'cloths'
   /** RINGS, THEN UP (ringsUp.ts, ENG-W6A): on gray water, rings for about a second, then a spear, an otter or a fish straight up at that place. Checked
    *  (ringsFaults): gray under it, time to cross, a dry place to read it from on an upright phone, never two warnings on one spot */
   rings?: RingsRow[];
+  /** A RAFT THAT RISES IN A TANK (tank.ts, ENG-W6TIDE): he steps on, a gate shuts behind him, water lifts him to the rim; off it, it sinks again. Checked (tankFaults) */
+  tanks?: TankRow[];
   /** THORNS on the bottom of a gap (thornBed.ts, ENG-W6TIDE): what a drop costs, once, and back on the ledge; water over them and he swims across. Checked (thornFaults) */
   thorns?: ThornRow[];
   /** FIREFLIES AND THE POD-LANTERNS (fireflies.ts, ENG-W6LIGHTS): how dark the beat is, bunches that scatter at a touch and come home to a still sloth,
@@ -1120,7 +1123,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   const lunch: LunchRow[] = [], sitters: SitRow[] = []; // (ENG-W6BASKET)
   const theV: VRow[] = []; // (ENG-W6A)
   const digs: Dig[] = [], dotRows: DotRow[] = [], jacks: JackRow[] = [], bells: BellRow[] = [], prints: PrintRow[] = []; // (ENG-W6MUD)
-  const tides: TideLaid[] = [], wheels: WheelLaid[] = [], buckets: BucketLaid[] = [], lookAlong: LookAlongRow[] = [], thorns: ThornRow[] = []; // [ENG-W6TIDE]
+  const tides: TideLaid[] = [], wheels: WheelLaid[] = [], buckets: BucketLaid[] = [], lookAlong: LookAlongRow[] = [], thorns: ThornRow[] = [], tanks: TankLaid[] = [], tankOwn = new Set<number>(); // [ENG-W6TIDE]
   const roofs: RoofLeaf[] = [], inDark: InDark[] = []; // (ENG-W6LEAF)
   const slideRockRows: Array<{ x: number; drop?: number; beat: string }> = [];
   let edgeExit: import('../pieces/edgeExitPiece.ts').EdgeExit | undefined;
@@ -1169,6 +1172,8 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   // ── /ENG-W6STROKE ──
   for (const [bi, b] of L.beats.entries()) {
     for (const f of b.floors ?? []) {
+      // [ENG-W6TIDE] (wood this deep has no picture: the painted earth begins at 90, a shelf ends under 50, and between them terrain.ts painted a dark box down to the foot of the view)
+      if (f.thin !== undefined && f.thin >= 50 && f.thin < 90 && (f.style ?? 'log') === 'log' && !f.stumps && !f.limb && !f.hung) throw new Error(`direct level ${config.id}: beat '${b.name}': the floor at x ${f.x0}-${f.x1}, y ${f.y} is ${f.thin} px thick: under 50 (a shelf) or 90 and more (earth); between them it is drawn as a dark box down to the foot of the picture`);
       if (f.crumbleAfter !== undefined) {
         const at = `direct level ${config.id}: floor at x ${f.x0}..${f.x1} (y ${f.y}) in beat '${b.name}'`;
         if (!f.crumble) throw new Error(`${at}: crumbleAfter ${f.crumbleAfter} on a floor that does not crumble`);
@@ -1542,6 +1547,11 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
       platforms.push({ id: pid, x: w.x - WHEEL.w / 2, y: w.floor - WHEEL.h, width: WHEEL.w, height: WHEEL.h, type: 'solid', style: 'log', art: 'kit' } as Platform);
       wheels.push({ ...w, post: pid++ });
     }
+    for (const t of b.tanks ?? []) {
+      const B = tankBoxes(t), lay = (q: { x: number; y: number; width: number; height: number }, more: Partial<Platform> = {}) => { platforms.push({ id: pid, ...q, type: 'solid', style: 'log', art: 'kit', ...more } as Platform); tankOwn.add(pid); return pid++; };
+      tanks.push({ ...t, raft: lay(B.raft, { rises: true } as Partial<Platform>), gate: lay(B.gate, { broken: true }) });
+      for (const q of B.walls) if (q.height > 0) lay(q);
+    }
     for (const c of b.buckets ?? []) {
       const w = c.w ?? BUCKET.w;
       buckets.push({ ...c, ids: Array.from({ length: bucketCount(c) }, (_, i) => {
@@ -1814,7 +1824,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     ...searchFerns.map((q) => ({ what: 'a fern', x0: q.x, x1: q.x, y: q.y })), { what: 'the door', x0: L.exit.x, x1: L.exit.x, y: L.exit.floor },
   ])]; if (bad.length) throw new Error(`direct level ${config.id}: ${bad.join('; ')}`); }
   if (water.length) {
-    for (const p of platforms) if (p.height >= 50 && !p.mud && water.some((w) => (w.kind === 'clear' || swimsGray(w, water)) && p.y > w.y && p.x < w.x1 && p.x + p.width > w.x0)) p.bed = true;
+    for (const p of platforms) if (p.height >= 50 && !p.mud && water.some((w) => (w.kind === 'clear' || swimsGray(w, water)) && p.y > w.y && p.y <= w.bed + 1 && p.x < w.x1 && p.x + p.width > w.x0)) p.bed = true; // (never one under its bed: a channel in the air has a floor below it; ENG-W6TIDE)
     for (const t of tides) for (const p of platforms) if (p.bed && p.x < t.x1 && p.x + p.width > t.x0) p.tide = t.from === 'dry' || p.y < t.from ? 'out' : 'under'; // [ENG-W6TIDE]
     const bad = waterFaults(water.filter((_, i) => !tides.some((t) => t.water === i)), platforms, L, setting === 'easy'); // [ENG-W6TIDE: a tide has a check of its own]
     bad.push(...tideFaults(tides, platforms, checkpoints, wheels.map((w) => w.id), setting === 'easy', water, L));
@@ -1831,8 +1841,12 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     // (their floor is no place to stand, wet or dry)
     for (const t of thorns) for (const p of platforms) if (p.type === 'solid' && Math.abs(p.y - t.floor) < 2 && p.x < t.x1 && p.x + p.width > t.x0) { p.bed = true; p.tide = undefined; }
   }
+  if (tanks.length) {
+    const bad = tankFaults(tanks, platforms, tankOwn, wheels.map((w) => w.id));
+    if (bad.length) throw new Error(`direct level ${config.id}: ${bad.join('; ')}`);
+  }
   if (wheels.length || buckets.length) {
-    const used = new Set([...tides.flatMap((t) => t.moves.flatMap((m) => ('wheel' in m.when ? [m.when.wheel] : 'wheels' in m.when ? [...m.when.wheels] : []))), ...buckets.map((c) => c.wheel)]);
+    const used = new Set([...tides.flatMap((t) => t.moves.flatMap((m) => ('wheel' in m.when ? [m.when.wheel] : 'wheels' in m.when ? [...m.when.wheels] : []))), ...buckets.map((c) => c.wheel), ...tanks.flatMap((t) => (t.wheel === undefined ? [] : [t.wheel]))]);
     const bad = [...wheelFaults(wheels, platforms, used, L), ...bucketFaults(buckets, platforms, wheels)];
     if (bad.length) throw new Error(`direct level ${config.id}: ${bad.join('; ')}`);
   }
@@ -2006,7 +2020,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     ...(theV.length ? { theV } : {}), // (ENG-W6A)
     ...(clawRoots.length ? { clawRoots } : {}), ...(stiltRoots.length ? { stiltRoots } : {}), // (ENG-W6CLAW)
     ...(digs.length ? { softMud: digs } : {}), ...(dotRows.length ? { dotPlaces: dotRows } : {}), ...(jacks.length ? { jackfruit: jacks } : {}), ...(bells.length ? { bells } : {}), ...(prints.length ? { footprints: prints } : {}), // (ENG-W6MUD)
-    ...(tides.length ? { tides } : {}), ...(wheels.length ? { wheels } : {}), ...(buckets.length ? { buckets } : {}), ...(lookAlong.length ? { lookAlong } : {}), ...(thorns.length ? { thorns } : {}), // [ENG-W6TIDE]
+    ...(tides.length ? { tides } : {}), ...(wheels.length ? { wheels } : {}), ...(buckets.length ? { buckets } : {}), ...(tanks.length ? { tanks } : {}), ...(lookAlong.length ? { lookAlong } : {}), ...(thorns.length ? { thorns } : {}), // [ENG-W6TIDE]
     ...(roofs.length ? { roofLeaves: roofs } : {}), ...(inDark.length ? { inDark } : {}), // (ENG-W6LEAF)
     ...(L.stroke ? { stroke: L.stroke } : {}), // (ENG-W6STROKE)
     ...(neighbours ? { neighbours } : {}), // (ENG-W6HERD)
