@@ -3069,6 +3069,8 @@ export function drawProtoScene(
           ctx.restore();
           drawCrumbs(ctx, p, (p.creak ?? 1.1) - p.fragileTimer, 26);
         } else drawBranchArt(ctx, p, p.fragileTimer !== undefined || p.creak !== undefined || showsBreak(p) ? 'creak' : 'whole', 0);
+        // (one hung by silk, World 5: its threads go when it breaks and are back when it is)
+        if (p.hung) drawHungSilk(ctx, p, vy0 - 20);
       }
       continue;
     }
