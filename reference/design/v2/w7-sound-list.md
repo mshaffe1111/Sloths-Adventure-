@@ -1,6 +1,6 @@
 # The sounds of World 7: what we have, what we can cut, what must be made (SCOUT-W7, Wed 12-23)
 
-**RULED by the lead, 12-23, 4:39 PM: YES to all five.** (1) The clunk over "it heard me": ENG-STEPFOOT, who has the faces, after 6-2's trunks. (2) Stone, never rope. (3) The bed 8 dB down indoors; the breath stops as the door into 7-9 goes in, and comes back with his eyes. (4) The slow breath at the rests only. (5) The search: `w7-sound-search.md`. **A take played slower or lower: one number, ENG-W6LIGHTS, after 7-3.**
+**RULED by the lead, 12-23, 4:39 PM: YES to all five.** (1) The clunk over "it heard me": ENG-STEPFOOT, who has the faces, after 6-2's trunks. (2) Stone, never rope. (3) The bed 8 dB down indoors; the breath stops as the door into 7-9 goes in, and comes back with his eyes. (4) The slow breath at the rests only. (5) The search: `w7-sound-search.md`. **A take played slower or lower: BUILT by ENG-W6LIGHTS** (`RecCall.speed`, 0.5 to 1.8; t-eng-w6lights 3698de09f, 5:00 PM), for example `{ fx: 'crumble', speed: 0.6 }`.
 
 **Nobody has heard any of this together. I measured, I can't hear.** The idea is `w7-sounds.md` and stands: the breath is the world's second voice. This page is the list. Nothing was made or bought.
 **HAVE** = in the game today, by name (`src/assets/sfxrec/takes.mp3`, 278 takes of 75 effects; `src/audio/`), or already built on t-eng-w7face (marked ⚙). **CUT** = from a take we have, or from a recording the game's tool already uses, free of rights. **MAKE** = neither will do.
@@ -10,7 +10,7 @@
 1. **"It heard me" can hardly be heard on a phone.** `stoneHears` ⚙ is three low notes, 110, 220 and 331 Hz. A phone loses about 19 dB of them. It is the most important small sound of the world: every face, every chair, every picture plays it. **CUT:** put `pz_press` over it, the short dry clunk of a stone plate (made of "stonehit1"; a phone loses 2.5). The low note stays for whoever has headphones.
 2. **The faces move with the sound of a rope.** They play `pz_lift` ⚙, and that is a creaking rope and leaves. Stone wants stone: `crumble` slowed to 0.6 (1.2 s, loses 1 to 2) with `rock` where it stops. For the big doors see MAKE 1.
 3. **World 7's background is wind** (`bed7`: gusts in trees, a howl). In 7-1 that is right: "you would say it was wind." But it goes on blowing indoors, and then nobody notices in 7-9 that the breath has stopped. **Indoors `bed7` goes down by 8 dB,** and a drip now and then (`shotDrips`). Not the cave of World 3 (`bed3`): it is 5 dB louder just where the breath lives, 400 to 1,400 Hz.
-4. **The game can't play a take slower or lower.** It only wobbles each one a little. One number more in `playRec` (S), and half of this list is done with what we have.
+4. *(Mended, 5:00 PM.)* **The game can't play a take slower or lower.** It only wobbles each one a little. One number more in `playRec` (S), and half of this list is done with what we have.
 
 ## The breath: where it begins, where it stops
 One big sleeper, one voice, never two of his breaths at once. HAVE ⚙ (`stoneBreath.ts`), but for the slow one.
@@ -46,6 +46,7 @@ One big sleeper, one voice, never two of his breaths at once. HAVE ⚙ (`stoneBr
 | | the bird: stone, then wings | CUT `crumble` slow, then HAVE `glide` (the cloth and the gust) lower |
 | **7-3** | ten pairs of feet, three sizes | CUT `landing` (big), `rock`, `hit_armor`, slower for bigger. Each pair always the same one |
 | | a chair comes out, a chair goes in | HAVE ⚙ `rock` |
+| | the wrong chair, on the last climb | HAVE ⚙ its own sigh (`playStoneSigh`, t-eng-w6lights; nobody has listened to it) |
 | **7-4** | the slide | stays as it is, whole |
 | | **the head rolls** | MAKE 2 |
 | | the head lands, a floor lower | CUT `rock` at 0.7 with `landing` (big): a phone loses 1. **Not `bossSlam`,** it loses 17 |
