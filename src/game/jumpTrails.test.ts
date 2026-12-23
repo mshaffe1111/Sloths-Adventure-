@@ -1,3 +1,4 @@
+import './headlessDom.ts'; // (first: without a page the level list hands out stages nobody plays)
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { generateAllLevels } from './worldsData.ts';
@@ -6,7 +7,8 @@ import { validateStage } from './levelCheck.ts';
 import { addJumpTrails, routeGaps } from './jumpTrails.ts';
 
 const levels = generateAllLevels().filter((l) => l.objectiveType !== 'boss_lair' && !l.secret && l.objectiveType !== 'ascent');
-const sample = ['1-2', '2-3', '3-6', '4-4', '5-4', '6-2', '7-5', '8-5', '9-7', '10-3'].map((id) => levels.find((l) => l.id === id)).filter((l) => !!l);
+// (5-6 where 5-4 was, 12-22: 5-4 is a hand-made level now, direct/level54.ts, its petals laid by its file; no trail pass runs on it)
+const sample = ['1-2', '2-3', '3-6', '4-4', '5-6', '6-2', '7-5', '8-5', '9-7', '10-3'].map((id) => levels.find((l) => l.id === id)).filter((l) => !!l);
 
 test('a trail pass adds arcs only over gaps the route crosses, never inside a platform, and never twice', () => {
   for (const l of sample) {

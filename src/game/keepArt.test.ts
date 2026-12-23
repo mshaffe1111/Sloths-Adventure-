@@ -8,6 +8,7 @@
  *   - a stage with a collared capuchin or a winch-gate asks for the paintings before its first frame (stageManifest.ts 'w4-48'); one
  *     without never does.
  */
+import './headlessDom.ts'; // (first: without a page the level list hands out stages nobody plays)
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

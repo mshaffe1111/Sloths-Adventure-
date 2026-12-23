@@ -1,6 +1,6 @@
 /**
  * The soft seat's wiggle line is said the moment he sits (ENG-W5A; w5Kit.ts SOFT, the lead's words 12-21): stopped in a soft chair's seat
- * on 5-1 and 5-2, Dot's "Wiggle!" comes within half a second of the sit, and in the new look's queue (dotGuide.ts) it is urgent: it breaks
+ * on 5-3 and 5-5, Dot's "Wiggle!" comes within half a second of the sit, and in the new look's queue (dotGuide.ts) it is urgent: it breaks
  * in over whatever she is saying then (a lesson's info line, a tip), so a player held in the seat is told how to get out at once.
  * (Replaces the stillness rule's "warned before the wrap" test: the wrap and its heart retired with it.)
  */
@@ -10,6 +10,7 @@ import { RealPlay } from './realPlay.ts';
 import { W5_TEACH, type W5Extras } from './w5Kit.ts';
 import { GuideQueue, classifyLine, isUrgent, type GuideLine } from './dotGuide.ts';
 import { swapLine } from './dotLines.ts';
+import { GARDEN } from './w5FindHarness.ts';
 
 /** the line as the new look's guide builds it from the engine's words (DotGuide.tsx engineLine) */
 function asGuideLine(text: string, stage: string): GuideLine {
@@ -18,7 +19,7 @@ function asGuideLine(text: string, stage: string): GuideLine {
   return { key: `engine:${sw?.line.id ?? text}`, text: sw?.text ?? text, kind: c.kind, who: 'Dot', move: c.move, topic: c.topic, source: 'engine' };
 }
 
-for (const stage of ['5-2', '5-3'] as const) {
+for (const stage of [GARDEN]) {
   test(`${stage}: stopped in a soft chair's seat, Dot's wiggle line comes at once, and in the new look it breaks in`, () => {
     const sim = new RealPlay(stage, 1);
     sim.safe = false;

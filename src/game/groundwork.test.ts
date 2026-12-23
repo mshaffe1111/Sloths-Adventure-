@@ -2,6 +2,7 @@
  * Game-wide rules of the 2026-10-28 groundwork: the goals' shares (goals.ts) and the crumbled platforms' slow, out-of-sight regrowth
  * (regrow.ts). (Worlds 1-4's backdrops through the day: stageBackdrops.test.ts.)
  */
+import './direct/registry.ts'; // (the levels laid by hand: without it the old builders' table has none to hand over)
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { GOAL_SHARE, easyGoalFor, goalCounts, normalGoal, onCrumbling, withGoals } from './goals.ts';

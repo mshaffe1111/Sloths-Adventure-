@@ -7,7 +7,7 @@
  * holding right and hopping every 1.5 s, from the start to the shrine (a fall goes back to the flag, as in the game). Every heart a spider
  * takes must come after a crouch that was fully on the screen for at least 0.6 s.
  */
-import { awakeSpiders, w5Where } from './w5FindHarness.ts';
+import { awakeSpiders, GARDEN, w5Where } from './w5FindHarness.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { DT, RealPlay } from './realPlay.ts';
@@ -96,7 +96,7 @@ function playThrough(id: string, w: number, h: number, every = 1.5, phase = 0.5)
   return { hits, rushes, reached: p.x >= end - 60, x: Math.round(p.x), end };
 }
 
-for (const id of ['5-2', '5-3']) {
+for (const id of [GARDEN]) {
   test(`${id}: every spider hit, upright and sideways, comes after a crouch on screen for ${WARN} s or more`, () => {
     assert.ok(SPIDER5.tell >= WARN);
     let all = 0;
@@ -107,9 +107,7 @@ for (const id of ['5-2', '5-3']) {
         const run = playThrough(id, w, h, every, 0.5);
         assert.ok(run.reached, `${id} ${w}x${h}: the run stopped at x ${run.x} of ${Math.round(run.end)}`);
         // (still a threat at every size: they come, and a player who never fights them back is caught)
-        // (5-3's spiders are a reminder among the orchids, a few of them: they come, but a quick hop can clear every one)
-        if (id === '5-3') assert.ok(run.rushes >= 2, `${id} ${w}x${h}: ${run.rushes} rushes`);
-        else assert.ok(run.rushes > 5 && run.hits.length > 0, `${id} ${w}x${h}: ${run.rushes} rushes, ${run.hits.length} hits`);
+        assert.ok(run.rushes > 5 && run.hits.length > 0, `${id} ${w}x${h}: ${run.rushes} rushes, ${run.hits.length} hits`);
         all += run.hits.length;
         for (const hit of run.hits) {
           if (hit.warned < WARN) bad.push(`${w}x${h} hop ${every} s: spider ${hit.id} at ${hit.t.toFixed(1)} s (dx ${hit.dx}) warned ${hit.warned.toFixed(2)} s`);
@@ -222,12 +220,12 @@ test('a punch or kick thrown at a rushing spider before it bites wins, never a t
 });
 
 // ── 5-5 Caught in Silk: its awake spiders, and the sleepers a thread's hum wakes, upright and sideways ──
-test(`5-5: every spider hit, upright and sideways, comes after a crouch on screen for ${WARN} s or more`, () => {
+test(`the garden toy: every spider hit, upright and sideways, comes after a crouch on screen for ${WARN} s or more`, () => {
   const bad: string[] = [];
   let rushes = 0;
   for (const [w, h] of VIEWS) {
     for (const every of [1.5, 1.1]) {
-      const run = playThrough('5-5', w, h, every, 0.5);
+      const run = playThrough(GARDEN, w, h, every, 0.5);
       assert.ok(run.reached, `5-5 ${w}x${h}: the run stopped at x ${run.x} of ${Math.round(run.end)}`);
       // (none rouses while the pouch scene plays, w5Play.ts: after it they come again, in every run)
       assert.ok(run.rushes >= 1, `5-5 ${w}x${h} hop ${every} s: no spider rushed at all`);

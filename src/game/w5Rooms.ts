@@ -248,7 +248,7 @@ export class W5Rooms {
   /** the room he left last, and how long ago (s) */
   private left = { room: -1, t: 0 };
   /** WHERE A LINE IS SAID (GuideLine.room, ENG-W5T): the room he is in, or the way between two rooms (-1, then -2, ...: each its own place) */
-  private here = -1;
+  here = -1;
   private halls = 1;
   /** the place he has just gone out of, till the engine takes it: its lines go with it, up or waiting */
   private gone: number | undefined = undefined;

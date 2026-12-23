@@ -23,10 +23,14 @@ import { LEVEL_48 } from './level48.ts';
 import { LEVEL_56 } from './level56.ts';
 import { LEVEL_49 } from './level49.ts';
 import { LEVEL_51 } from './level51.ts';
+import { LEVEL_52 } from './level52.ts';
+import { LEVEL_53 } from './level53.ts';
+import { LEVEL_54 } from './level54.ts';
 import { LEVEL_55 } from './level55.ts';
 import { LEVEL_57 } from './level57.ts';
 import { LEVEL_58 } from './level58.ts';
 import { LEVEL_59 } from './level59.ts';
+import { LAID } from './laidLevel.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import type { LevelConfig } from '../types.ts';
 
@@ -50,6 +54,9 @@ export const DIRECT_LEVELS: Record<string, DirectLevel> = {
   [LEVEL_56.id]: LEVEL_56,
   [LEVEL_49.id]: LEVEL_49,
   [LEVEL_51.id]: LEVEL_51,
+  [LEVEL_52.id]: LEVEL_52,
+  [LEVEL_53.id]: LEVEL_53,
+  [LEVEL_54.id]: LEVEL_54,
   [LEVEL_55.id]: LEVEL_55,
   [LEVEL_57.id]: LEVEL_57,
   [LEVEL_58.id]: LEVEL_58,
@@ -70,3 +77,4 @@ export function directStage(config: LevelConfig, setting: Setting, levels: Recor
   const toyed = level.w4 ? withToyW4(patient, level.w4) : patient;
   return level.w4Extras ? withW4Extras(toyed, level.w4Extras()) : toyed;
 }
+LAID.stage = (config, setting) => directStage(config, setting);
