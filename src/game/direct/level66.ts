@@ -6,19 +6,27 @@
  *   2 A BRUSH THROUGH THEM              fireflies chest high on his road: up they go, a step darker; he stops, they come home. Then under, over, under
  *   3 UNDER, AND UNDER THE WATER        three pools lit by three bunches: swim under one, dive under two
  *   4 HE GOES AND SITS IN IT            a pod at the lip; ONE POOL IN TWO HALVES (he stops by himself, twice, and there is only one of him); a pod off the end of a high root
- *
  *   5 TWO POOLS, ONE FLICKER            four pale roots over the dark without him, or stop, and swim with him
  *   6 LET GO                            bars he cannot pass and Flicker can; round in the dark, high up; one small warm circle under him. Drop
+ *   7 THE EDGE OF THE LIGHT             four crossings under bunches that drift, their water with them; the V paces outside. Then quiet ground, nothing to do
+ *   8 THE CRUX                          one circle that goes only with him in it, and every bump takes a step off it
+ *   9 THE GAP BESIDE HIS HEAD           they settle on him, but for a place the size of a hummingbird
  *
- * (Beats 7 to 9 to come.) Heights are px OVER THE GROUND (`up`). The fireflies, the pods and the water are frozen pieces;
+ * Heights are px OVER THE GROUND (`up`). The fireflies, the pods and the water are frozen pieces;
  * a bad row throws. Every step is wood: no light is ever a step. Easy: the same places in the same order; smaller balls, wider circles, shorter ways, a heart by every flag.
  */
 import type { Beat, DirectLayout, DirectLevel, Setting } from './lay.ts';
+import { FIREFLIES_MOMENTS } from '../fireflies.ts';
+import { DOT_LINES } from '../dotLinesData.ts';
+
+/** the level's own line by its dotLinesData id (the lead's words, 12-23: a change is a text edit in that one row). Flicker's other one is the stage's own, wayside.ts 6-6 */
+export const LINE_IDS_66 = { slow: 'say.6-6.slow' } as const;
+export const LINES_66 = Object.fromEntries(Object.entries(LINE_IDS_66).map(([k, id]) => { const r = DOT_LINES.find((q) => q[0] === id); if (!r?.[5]) throw new Error(`6-6: no line '${id}' in dotLinesData.ts`); return [k, r[5]]; })) as Record<keyof typeof LINE_IDS_66, string>;
 
 /** the ground, the water a hand under it, its bed, the world's height */
 export const LAND = 770, WATER = LAND + 14, BED = WATER + 260, HEIGHT = 1400;
 /** a bunch he walks into; one he goes under upright; one he jumps; one he swims under; one he dives under; a pod over dry ground (all: the ball's or pod's middle) */
-export const CHEST = LAND - 58, HEAD = LAND - 150, KNEE = LAND - 52, OVER = WATER - 104, LOW = WATER - 34, POD = LAND - 140;
+export const CHEST = LAND - 58, HEAD = LAND - 150, KNEE = LAND - 52, OVER = WATER - 104, LOW = WATER - 34, HIGH = WATER - 140, POD = LAND - 140;
 /** a root in the gray stands this far over it */
 const ROOT = 22;
 
@@ -28,7 +36,7 @@ type Light = NonNullable<Water['lights']>[number];
 export interface Marks66 { beats: number[]; pools: Record<string, readonly [number, number]>; pods: Record<string, { x: number; stand: readonly [number, number] }>; bunches: number[]; roots: Record<string, readonly [number, number]> }
 
 /** the level from its start to beat `to`, a bank after it (the tests and the bots may take fewer beats; the game takes them all) */
-export function build66(s: Setting, to = 6): { layout: DirectLayout; marks: Marks66 } {
+export function build66(s: Setting, to = 9): { layout: DirectLayout; marks: Marks66 } {
   const easy = s === 'easy', beats: Beat[] = [];
   const marks: Marks66 = { beats: [], pools: {}, pods: {}, bunches: [], roots: {} };
   let x = 0, b: Beat = null!;
@@ -141,7 +149,43 @@ export function build66(s: Setting, to = 6): { layout: DirectLayout; marks: Mark
     b.clawRoots!.push({ x0: c + 750, x1: c + 900, y: LAND - 120, roll: true, trunk: { x0: c + 780, x1: c + 870 } });
   }
 
-  if (to < 9) { const z = bank(900); b.x1 = x; void z; }
+  if (on(7)) {
+    beat('7 the edge of the light', 0.4);
+    // FOUR CROSSINGS, a bunch drifting to and fro over each, its water with it; the V paces outside and never comes in. He gets in as it comes by and keeps step. Easy: shorter ways
+    const f = bank(270); flag(f[0] + 110);
+    const W = easy ? 640 : 780, R = 130, r = easy ? 146 : 176, l: Array<readonly [string, number, number]> = [], roots: Array<readonly [string, number, number]> = [];
+    const a0 = x, w = 4 * W + 3 * R, way = W - 2 * r + 20, secs = way / 98;
+    for (let i = 0; i < 4; i++) { const u = i * (W + R); l.push([`v${i}a`, u + r - 10, r], [`v${i}b`, u + W - r + 10, r]); if (i < 3) roots.push([`v${i}`, u + W, R]); }
+    gray('edge', w, l, roots);
+    const q = b.water!.at(-1)!; b.water![b.water!.length - 1] = { ...q, lights: q.lights!.map((k, i) => ({ ...k, to: i % 2 ? k.x - way : k.x + way, secs, wait: 0.8 })) };
+    for (let i = 0; i < 4; i++) { const u = a0 + i * (W + R); bunch(u + r - 10, i >= 2 ? LOW : OVER, { light: `v${i}a` }); bunch(u + W - r + 10, OVER, { light: `v${i}b` }); }
+    b.flags!.push({ x: a0 + 2 * W + 1.5 * R, floor: WATER - ROOT });
+    b.theV = [{ x0: a0 + 20, x1: a0 + w - 20, reach: 40, mud: roots.map(([, at]) => ({ x0: a0 + at + 20, x1: a0 + at + R - 20 })) }];
+    // (nothing to do for a long root's length: he looks to his shoulder. The ground itself is quiet)
+    const g = bank(330); flag(g[0] + 90); bank(300, -50);
+  }
+
+  if (on(8)) {
+    beat('8 the crux', 0.44);
+    // ONE CIRCLE, and it goes only with him in it: over, low, over; a root half way with a flag, where it waits for him; low, over, low (Easy: two fewer). Three bumps are all of it
+    const f = bank(330); flag(f[0] + 90);
+    const r = 190, w = 3060, mid = [1450, 1570] as const;
+    const [a] = gray('wide', w, [['boat', 170, r]], [['half', mid[0], mid[1] - mid[0]]]);
+    const q = b.water!.at(-1)!; b.water![b.water!.length - 1] = { ...q, lights: [{ ...q.lights![0], to: a + w - 170, secs: (w - 340) / 98 }] };
+    pod(a + 170, 'boat', [a - 130, a - 12], WATER - 66);
+    b.flags!.push({ x: a + 1510, floor: WATER - ROOT });
+    for (const [at, y] of easy ? [[640, HIGH], [980, LOW], [2010, HIGH], [2560, LOW]] : [[620, HIGH], [930, LOW], [1230, HIGH], [1830, LOW], [2150, HIGH], [2560, LOW]]) (b.fireflies!.bunches as unknown[]).push({ x: a + at, y, dims: 'boat' }), marks.bunches.push(a + at);
+  }
+
+  if (on(9)) {
+    beat('9 the gap beside his head', 0.4);
+    // (dry land. They settle all over him, but for a place beside his head; Flicker sits in it)
+    const f = bank(420); flag(f[0] + 120); bank(300, 46);
+    const g = bank(820); b.fireflies!.settle = { x0: g[0] + 60, x1: g[0] + 460 };
+    b.says = [{ x: g[0] + 60, text: LINES_66.slow, story: 'Flicker', on: FIREFLIES_MOMENTS.gap }];
+  }
+
+  if (to < 9) bank(900);
   b.x1 = x;
   for (const q of beats) {
     for (const k of ['petals', 'flags', 'hearts', 'water', 'clawRoots', 'floors'] as const) if (!q[k]!.length) delete q[k];
