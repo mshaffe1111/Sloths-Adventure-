@@ -47,3 +47,17 @@ stretched. The dead boughs look dead. The top, with the moon behind the door, is
 Bots follow the main road and do not wander: a curious child may take the low road and meet the trolley, or stop at the chair, more often than
 these did. I looked at one still a second on Normal and one every 1.5 to 2 s on Easy, start to door, not at every still.
 Tools: ../tools (camp.ts: the note and the ribbon). Every play's lines: plays/.
+
+# Storeys 6 and 10, at 84b0f6a8
+
+Four page plays (as above) and 14 without pictures. All to the door; no heart, no life.
+
+7. **The two new high leaps on storey 6 can be jumped over, and both Normal page plays did it.** Still 6. From the lookout's perch (x 1740, his feet
+   level with the chair) a double jump to the left lands on storey 7's road at x 1340 (kid upright 67.7 to 69.5 s, child sideways 88.6 to 90.0 s). He
+   misses both leaps, the flag at x 1020, the net, the lamp and the start of storey 7, and Dot's "Just checking it's still there" comes a storey
+   late (x 2950 to 3000). Both Easy page plays and the four path-traced Normal ones went the long way.
+3b. **The trolley's card is still said on the high road**: x 1429 to 1507, all four page plays. It no longer lands on him in the stills I looked at (kid upright).
+   The steam's card comes with the pot in view, but over the pot, as he is already on the vine (kid upright 61 to 62 s).
+
+Storey 10 is good: three rising leaps, a petal over each, a bough under all of them. A child sees what to do at once, and it is the first place that
+looks like a dare. No play fell off it, so I have not seen the catch work.

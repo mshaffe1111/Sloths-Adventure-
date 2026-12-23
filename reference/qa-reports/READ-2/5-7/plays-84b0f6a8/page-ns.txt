@@ -1,0 +1,14 @@
+{"stage":"5-7","bot":"child","setting":"normal","orient":"sideways","wall":263,"end":"shrine","g":198.1,"x":3324,"exitX":3360,"lost":[],"hits":0,"rescues":0,"taps":6,"cardTaps":6,"pageErrors":0,"consoleErrors":0,"err":"","plats":[258,258],"endText":"STAGE CLEARED! Stage 5-7 · Just for a Minute Normal NEW MEDALS Not a scratch! TIME 3:18 SCORE 2,800 BEST New! PETALS 19/52 FOES 0 HITS 0 Meeca's trail: A Blanke"}
+  SAID 2.9s x507: DotThree ways up. They all meet.Tap here when you've read it. I'll wait!
+  SAID 11.8s x1456: DotHow polite. Flick up and hop over it.Skip tips
+  SAID 21.8s x1895: DotHe sat. Just for a minute, probably.
+  SAID 23.2s x1609: Dot+1He sat. Just for a minute, probably.
+  SAID 25.3s x1023: DotHe sat. Just for a minute, probably.
+  SAID 25.6s x940: Dot+1He sat. Just for a minute, probably.
+  SAID 27.7s x766: PokeyThere's a pink bell up there.
+  SAID 29.1s x787: DotStand by the ribbon. I'll do it.
+  SAID 39.8s x1814: DotA sparkle on bare bark. Stand by it a moment.
+  SAID 78.5s x2364: DotWarm steam! Open your leaf and ride it.
+  SAID 99.4s x2997: DotJust checking it's still there, it's there, it's there, I'll check again.
+  SAID 124.6s x935: DotWatch first. They go in order.
+  SAID 191.2s x3056: DotThat's where she was going.

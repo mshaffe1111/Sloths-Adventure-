@@ -1,0 +1,18 @@
+5-7 child normal seed 4: shrine 228.8s x3321 rescues 0 [] 
+   last scene: no; 
+   harms: 
+   still>5s: x934 y1910 145s for 6.2s | x1745 y1509 180s for 5.0s | x1032 y1175 191s for 10.5s
+   stuck: 
+   s per 1000px: 0:38 1:113 2:72 3:6
+5-7 child normal seed 5: shrine 226.8s x3325 rescues 0 [] 
+   last scene: no; 
+   harms: 
+   still>5s: x899 y1910 157s for 7.2s | x1033 y1175 193s for 7.8s
+   stuck: 
+   s per 1000px: 0:35 1:100 2:81 3:11
+5-7 child normal seed 6: shrine 223.4s x3321 rescues 0 [] 
+   last scene: no; 
+   harms: 
+   still>5s: x941 y1910 157s for 7.4s | x1034 y1175 189s for 6.8s | x2531 y395 210s for 8.1s
+   stuck: 
+   s per 1000px: 0:43 1:96 2:80 3:4
