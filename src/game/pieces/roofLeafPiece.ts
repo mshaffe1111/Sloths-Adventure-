@@ -9,7 +9,7 @@ import type { VeilLight } from '../lightField.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import type { Vine } from '../types.ts';
 import { MANGROVE_DARK } from '../mangroveDark.ts';
-import { drawCanopy, drawDeep, drawEarth, drawNoon, drawRoof, drawRoofVine, drawShade, drawStays, drawTail, drawTie, drawWarmth, stampLean, stampRoof, stampWho, warmRoof } from '../roofLeafArt.ts';
+import { ROOF_SOLID, drawCanopy, drawDeep, drawEarth, drawNoon, drawRoof, drawRoofVine, drawShade, drawStays, drawTail, drawTie, drawWarmth, stampLean, stampRoof, stampWho, warmRoof } from '../roofLeafArt.ts';
 import { goesAt, HAUL_ROOM, holds, holdsFor, jerk, leafBack, leafLight, leafNew, leafStep, PULL, pullAt, ROOF, ROOF_MOMENTS, sunk, tug, type InDark, type LeafNow, type RoofLeaf, type Who } from '../roofLeaf.ts';
 import { LIGHT } from '../waterLight.ts';
 import { BELL_RANG } from '../lunchBell.ts';
@@ -227,6 +227,14 @@ export class RoofLeafPiece implements StagePiece {
     });
   }
 
+  /** the shut roof is laid whole behind every leaf, the open ones too (their gap is a picture over it): solid down to where its underside begins. Not once noon lifts it */
+  coversTo(host: PieceHost): number | undefined {
+    if (this.warm > 0 || !this.roof.length) return undefined;
+    const x0 = host.view.x, x1 = x0 + host.view.w;
+    let y = Infinity;
+    for (const q of this.roof) if (q.b > x0 && q.a < x1) y = Math.min(y, q.y);
+    return y - ROOF_SOLID;
+  }
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     // (the view's size is in the world's own px: divided by the zoom again, the roof was laid a quarter of a picture past its right side)
     const v = host.view, x0 = v.x - 20, x1 = v.x + v.w + 20, y0 = v.y - 20, y1 = v.y + v.h + 20, t = host.t, g = ctx.globalAlpha;

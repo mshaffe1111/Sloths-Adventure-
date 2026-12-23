@@ -2320,7 +2320,7 @@ function drawFitted(ctx: CanvasRenderingContext2D, img: HTMLImageElement, part: 
     //  there, those pixels were laid twice and stood as a dark upright line in the sky. Then each copy ends where the next begins)
     const own = stripLit && ctx.globalAlpha < 1 ? (Math.round(snapDev(x + pitch, k) * k) - dx) / r : bw;
     // just the part of the copy that is on screen (whole rows and columns of the canvas: at r 1 each lands on a whole device pixel)
-    const sy = Math.max(ink, Math.floor(-y0 / r));
+    const sy = Math.max(ink, Math.floor(-y0 / r), backdropStart > 0 ? Math.floor((backdropStart * k - y0) / r) - STOP_KEEP : 0);
     const sh2 = Math.min(cv.height, Math.ceil((Hd - y0) / r)) - sy;
     for (const [b0, b1, b2, b3] of boxes) {
       const sx = Math.max(0, Math.floor((Math.max(c0, b0) - dx) / r));
@@ -2473,6 +2473,11 @@ export function renderSky(ctx: CanvasRenderingContext2D, world: number, vw: numb
 let backdropStop = Infinity;
 export function setBackdropStop(y: number): void {
   backdropStop = y;
+}
+/** (ENG-LIGHT) ... and where it begins (view px): over it something solid hangs before it from side to side (6-9's shut roof of leaves) */
+let backdropStart = -Infinity;
+export function setBackdropStart(y: number): void {
+  backdropStart = y;
 }
 /** source rows kept past the stop row in a cut draw */
 const STOP_KEEP = 2;
@@ -2994,6 +2999,15 @@ export function takeVignetteUnder(world: number, vw: number, vh: number): { pic:
   vignetteTaken = !!pic;
   return pic && { pic, key: vigKey };
 }
+/** the two parts of the vignette's picture (its own px) that have any shade in them, or null: no whole band through its middle is clear. Two of its px of clear are kept
+ *  at each cut, so the smoothing finds the same there as in the whole picture */
+export function vignetteClear(vw: number, vh: number, bw: number, bh: number): Array<[number, number, number, number]> | null {
+  const r0 = vigRings(vw, vh)[0], up = r0 > vw / 2 ? Math.sqrt(r0 * r0 - (vw * vw) / 4) : 0, out = r0 > vh / 2 ? Math.sqrt(r0 * r0 - (vh * vh) / 4) : 0;
+  if (vigRings(vw, vh)[1] <= r0) return null;
+  if (up / vh >= out / vw) { const a = Math.ceil(bh / 2 - (up * bh) / vh) + 2, b = bh - a; return b - a > 4 ? [[0, 0, bw, a], [0, b, bw, a]] : null; }
+  const a = Math.ceil(bw / 2 - (out * bw) / vw) + 2, b = bw - a;
+  return b - a > 4 ? [[0, 0, a, bh], [b, 0, a, bh]] : null;
+}
 /** the screen-edge darkening, stretched over the view */
 function drawVignette(ctx: CanvasRenderingContext2D, col: string, vw: number, vh: number) {
   const pic = vignettePic(col, vw, vh);
@@ -3003,7 +3017,10 @@ function drawVignette(ctx: CanvasRenderingContext2D, col: string, vw: number, vh
   ctx.imageSmoothingEnabled = true;
   // plain smoothing: the picture is one soft gradient, and the high-quality filter cost a full-screen pass of its own (PF-1)
   ctx.imageSmoothingQuality = 'low';
-  ctx.drawImage(pic, 0, 0, pic.width, pic.height, 0, 0, vw, vh);
+  // (in an hour of its own the middle of it is quite clear, side to side upright, top to foot sideways: only what lies past it is stamped. Every other stage as ever, whole)
+  const clear = skyHour() ? vignetteClear(vw, vh, pic.width, pic.height) : null;
+  if (!clear) ctx.drawImage(pic, 0, 0, pic.width, pic.height, 0, 0, vw, vh);
+  else for (const [x, y, w, h] of clear) ctx.drawImage(pic, x, y, w, h, (x * vw) / pic.width, (y * vh) / pic.height, (w * vw) / pic.width, (h * vh) / pic.height);
   ctx.imageSmoothingQuality = prevQ;
   ctx.imageSmoothingEnabled = prev;
 }

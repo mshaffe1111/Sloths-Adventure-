@@ -418,6 +418,8 @@ export interface Box {
   /** upright, the box's foot stands this far down the view (0..1): over a drop, the way he goes has the screen and not the drop */
   foot?: number;
   still?: true;
+  /** the view may open this wide for it (stagePiece.types.ts FocusBox.wide) */
+  wide?: number;
 }
 
 /** what to show of a landing at (x, y): the first of the ledge past it, and the space over it he comes down through. (Upright the

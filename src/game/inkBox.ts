@@ -9,9 +9,13 @@
  */
 export interface InkBox { x0: number; y0: number; x1: number; y1: number }
 
+import { GRID, type InkCells } from './inkCells.ts';
+
 type M = { a: number; b: number; c: number; d: number; e: number; f: number };
 
-export function inkContext(g: CanvasRenderingContext2D): { ctx: CanvasRenderingContext2D; box: (margin?: number) => InkBox | null } {
+const NO_NEW: ReadonlySet<string> = new Set(['destination-out', 'destination-in', 'source-atop']);
+
+export function inkContext(g: CanvasRenderingContext2D): { ctx: CanvasRenderingContext2D; box: (margin?: number) => InkBox | null; /** where the paint can be, cell by cell (inkCells.ts, ENG-W6LEAF) */ cells: InkCells } {
   let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
   // the path being built, in device pixels (its points as they are added, under the transform of that moment, as the canvas does)
   let px0 = Infinity, py0 = Infinity, px1 = -Infinity, py1 = -Infinity;
@@ -21,7 +25,15 @@ export function inkContext(g: CanvasRenderingContext2D): { ctx: CanvasRenderingC
   // the clip's box (device pixels): each clip() narrows it to the path's box, save/restore keep it as the canvas keeps its clip
   let cx0 = -Infinity, cy0 = -Infinity, cx1 = Infinity, cy1 = Infinity;
   const clips: number[][] = [];
-  const all = () => { x0 = 0; y0 = 0; x1 = W(); y1 = H(); };
+  const cells: InkCells = new Uint16Array(GRID);
+  /** marked with two pixels more all round: a picture is drawn smoothed */
+  const mark = (bx0: number, by0: number, bx1: number, by1: number) => {
+    // (rubbing out, and colour laid on paint alone, bring none where there was none)
+    if (NO_NEW.has(g.globalCompositeOperation)) return;
+    const w = W(), h = H(), at = (v: number, all: number) => Math.max(0, Math.min(GRID - 1, Math.floor((v * GRID) / all) || 0)), a = at(bx0 - 2, w), b = at(bx1 + 2, w), bits = ((2 << b) - 1) & ~((1 << a) - 1);
+    for (let y = at(by0 - 2, h), z = at(by1 + 2, h); y <= z; y++) cells[y] |= bits;
+  };
+  const all = () => { x0 = 0; y0 = 0; x1 = W(); y1 = H(); cells.fill(0xffff); };
   const m = (): M => g.getTransform();
   const pt = (t: M, x: number, y: number) => {
     const X = t.a * x + t.c * y + t.e, Y = t.b * x + t.d * y + t.f;
@@ -45,6 +57,7 @@ export function inkContext(g: CanvasRenderingContext2D): { ctx: CanvasRenderingC
     // (and to the canvas: a paint wholly off it takes nothing, else two off either side would box the whole canvas between them)
     bx0 = Math.max(bx0, cx0, 0); by0 = Math.max(by0, cy0, 0); bx1 = Math.min(bx1, cx1, W()); by1 = Math.min(by1, cy1, H());
     if (!(bx1 > bx0 && by1 > by0)) return;
+    mark(bx0, by0, bx1, by1);
     if (bx0 < x0) x0 = bx0; if (by0 < y0) y0 = by0; if (bx1 > x1) x1 = bx1; if (by1 > y1) y1 = by1;
   };
   const scaleOf = (t: M) => Math.max(Math.hypot(t.a, t.b), Math.hypot(t.c, t.d));
@@ -131,5 +144,5 @@ export function inkContext(g: CanvasRenderingContext2D): { ctx: CanvasRenderingC
     const bx1 = Math.min(W(), Math.ceil(x1) + margin), by1 = Math.min(H(), Math.ceil(y1) + margin);
     return bx1 > bx0 && by1 > by0 ? { x0: bx0, y0: by0, x1: bx1, y1: by1 } : null;
   };
-  return { ctx, box };
+  return { ctx, box, cells };
 }

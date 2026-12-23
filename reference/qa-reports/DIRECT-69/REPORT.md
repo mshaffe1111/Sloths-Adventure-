@@ -1,0 +1,69 @@
+# 6-9 "Everybody Was There" (DIRECT-69, built by SCOUT-W6). ACCEPTED by the lead (played whole, both ways up). State at 6:18 PM, 12-23: one drawing changed since, for READ-2
+
+**One idea.** The roof of leaves is shut. He hangs on a vine, his weight folds a leaf as big as a house open, light falls in, the gray turns to water, and somebody was sitting there in the dark all along.
+The level is `src/game/direct/level69.ts`, its test `src/game/directLevel69.test.ts`, the plan and the lead's rulings `PLAN.md`.
+
+## The road
+| Beat | What he does | Who was there |
+|---|---|---|
+| 1 under the lid | down out of the sun; one pool is clear already | |
+| 2 the first leaf | the first vine, over solid ground | two turtles |
+| 3 light to light | three vines, each lower; under the second flight something comes up: rings, he waits, he goes; a spear he reads from the root, then a leap | an otter; nobody, only his shadow; the old manatee |
+| 4 the long glide | a vine only a glide reaches; a lift to a ledge no jump makes | an otter with a basket; the heron |
+| 5 it shuts behind you | a swim with the dark at his heels; a light on two backs | a turtle, the calf |
+| 6 no leaf at all | Flicker goes first, root by root; a spear in two of the gaps | |
+| 6b old friends | boards break, and he knows the water; a wall of mud | a crab |
+| 7 the brightest shaft | the rest | the heron |
+| 7b under the tree | a heavy leaf over a root he must go under | |
+| 8 the crux | five heavy leaves: swim, run across, hang still, keep beside Flicker's little light, fly over what comes up | four backs in a row; the V |
+| 8b the letting go | hangs under a root with a blunt end, no curl: he lets go onto a lower one over the gray (30 on, 140 down; Easy 8 on). A miss: back on the ledge, a flag on it | |
+| 9 everybody | the great leaf sticks; they come and pull, one after another; noon | all of them |
+| 10 the bell | a jackfruit whistles down and lands before him; the walk to somebody's table; past the door one leaf stays shut | |
+
+## Five faults found and cured
+1. **Under two roots he swam past the next vine**, in beat 5 and in the crux: the crux's second question was never asked, and every bot count before 1:35 PM counted that. Both are banks down to the bed now.
+2. **Over the top of the tree's root** he walked past the V in the crux, on dry bark. The trunk now leaves only the last 140 px free, to climb out by.
+3. **A spear in a gap he climbs out of** cannot be read: the climb is longer than the quiet between two spears. ENG-BOTS2 found the first (x 11,052), my bots the second. None is left.
+4. **Three of the five lines went before they could be read** (their places were too short: he runs 285 px a second). Each has 2,000 px now; the test holds every line to its flight and reading time.
+
+Four leaps of 160 across and 76 up (Easy: the low ones) stand on the road, ruled in by the lead. A miss at any of them, or at the letting go, puts him back at the ledge before it.
+
+5. **The old manatee hung in the air** over his root in beat 3 (READ-2, x 4,625). He lies in the water behind it now, 46 px deep as at the great leaf; a test holds it. `stills/the-old-manatee-in-the-water.jpg`. Drawing only: no floor, water or time moved.
+
+## Checks, on c2e4d6599f1d56f4f658370214993e92818726de (ENG-W6A's 112f92b07 in it)
+| Check | Result |
+|---|---|
+| its own test | 17 of 17 |
+| tsc | clean |
+| the game's own check and the petal rules, both settings | 0 errors, 97 and 95 petals, 18 flags, none over 2,300 apart |
+| lines, 8 whole plays | all five up for their whole reading time (logs/lines-read.txt) |
+| engine generality, registry, paint check (on 018ea0485, the same road) | PASS |
+| draw check, both shapes (on 018ea0485) | PASS (logs/draw-check.txt) |
+| bots, seeds 1-40, both settings, touch | 359 of 360 home by themselves (the expert plays Normal only), quickest 158.9 s. The one: the Easy kid, seed 11, misses the leap at x 5,023 three times the same way and is lifted over (logs/bots-40-seeds-touch.txt). Fake input: 349 of 360 (logs/bots-40-seeds-fake.txt): ten stood on the low toe by the heron of beat 4 until they were lifted; from there he hops back to her and she carries him up (tried on the page); one missed the leap at x 5,023 |
+| lock against 112f92b07 (on 018ea0485) | 3,264 builds of 102 stages: only 6-9 moved |
+| the unit tests that touch this level (on 018ea0485) | 47 files, 1 red: artUse (open item 3) |
+| frame time against 4-3 | sideways 1.16x the middle, 1.19x p95 on bcb5be235 (under 1.2); upright: open item 2 |
+
+The whole unit suite was NOT run here to its end: the lead stopped it at 5:36 PM (86 files through, none red); it runs once, on ENG-W6A's joined head.
+
+## How hard (ENG-BOTS2, 018ea0485, 5:36 PM; tries a whole run)
+| Hand | Normal |
+|---|---|
+| sure | 0.1 |
+| ordinary | 0.85 |
+| child | 3.2 (the lead's mark: 3.0 to 3.5) |
+
+At the letting go, misses in 100: sure 0, ordinary 35, child 43 (6-8's, by the lead's numbers: 10 / 39 / 47); each costs a heart. Easy: 0 for all three. Whoever steers as he lets go never misses; steering only after: ordinary 60, child 74.
+Table: `reference/qa-reports/ENG-BOTS2/whole-levels/6-9-018ea0485.txt` on t-eng-bots2.
+
+## Polish check (stills at 2x from the running page: `stills/every-beat-upright.webp`, `stills/every-beat-sideways.webp`, `stills/the-letting-go.jpg`)
+- Light and dark: every leaf he opens lets light in on somebody or, once, on nobody; the gray turns to water only under it.
+- Where it glows he can stand: a rim of lit moss on every top in the dark, roots and broken trees too.
+- What can hurt him is seen first: rings before what comes up, both roots of the letting go from the ledge (sideways) or as he hangs (upright).
+- Rough and named: the heron, the turtles, the calf and the old manatee are drawn, not painted, and stand by painted ones (open item 1).
+
+## Open, with others
+1. The heron, the turtles, the calf, the old manatee and the jackfruit are drawn, not painted: ART-W6's list.
+2. Frame time upright: OVER the 1.2 limit. ENG-LIGHT's walk against 4-3 (slow setting, 370421fb1 with its last cuts, 239885ee9 on t-eng-light), 5:57 PM: 1.28x (was 1.35), slow frames 1.33x (was 1.38). Its work goes on.
+3. `artUse.test.ts`: World 5's pictures (ENG-W6A's note): red on eight pictures of World 5, none of this level's.
+4. The pale gray plume on both great trunks (READ-2) is the moss cushion the claw root piece grows on a trunk's edge (`pieces/clawRootPiece.ts` GROWS 'moss', b4545f840): its builder's.
