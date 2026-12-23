@@ -83,3 +83,11 @@ Both are one word on a floor row. Looks and sound only: his solid, the 1.1 s and
 - **`story: 'Otter'`** on a `says` line (ENG-W6LIGHTS' speaker): his card points at the otter whose ears are up, and stays with him until the next one's turn; or at the sitter while he is on the stump. Nobody has a face before the first ears of a row, so his line waits for them, and is given up 600 px past its x.
 - **`caughtSay: '<words>'`** on a `lunch` row: the otter who catches him says it (his own card), the first time he is caught, once a play. That catch holds till it has been read (about 2.1 s, 2.6 at most; any other catch is 1 s) and the card goes as he is put back. If another card was up and it was not read, it is said at the next catch, twice in all. Lay the same words on every row and whichever catch comes first says them, and no other. Up to 60 letters; its words still need their row in `dotLinesData.ts`. Not on a row that also has a line of Dot's on `basket:caught`: two at once.
 - **Both level clocks count a basket** (`basketTime.ts`): the shuffle at 131 px a second and each look he stands through. Do not make a level longer to reach a floor before you have run `stageQuality.test.ts` with it.
+
+## A line eaten AHEAD of him: `queue: { ..., eats: 'far' }` (toy 6-85, `#fixture=crux`; 6-5's crux)
+
+The rings, the spear and the front raft are at `x1`. Each bite draws the line, and him, one raft toward it, so he comes on twice as fast as in the ordinary queue (about 536 px a round, not 276) with no clock changed. Standing still brings him to the spear in the end; he can always shuffle back. The way on is up. Each of these throws in words if it is wrong:
+- **A floor over the line**, its top 130 to 175 px over the rafts, 104 px or more clear under it, begun 1.5 rafts or more short of the front. `hung: 'board'` reads best (420 px at most).
+- **It ends clear of the spear and near the bank**: 170 px at most from its end to `x1`, and not over the spear (the check gives the x; on 130 px rafts about `x1 - 150`). My first one ended 234 px short and every bot came down where the spear does.
+- **A basket on it**: he is watched up there too.
+- Upright he sees the front only from about two rafts off: show it to him first (`lookAlong`), or the first bites happen out of his sight.
