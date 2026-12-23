@@ -4135,7 +4135,7 @@ export class GameEngine {
     // --- Collectibles Magnet Attraction (when Nectar Magnet power-up is active) ---
     if (p.activePowerUp === 'magnet') {
       for (const c of this.collectibles) {
-        if (c.collected || c.type === 'cage' || c.type === 'exit_totem' || c.type === 'thorn_gate' || c.type === 'find' || c.hidden) continue;
+        if (c.collected || c.type === 'cage' || c.type === 'exit_totem' || c.type === 'thorn_gate' || c.type === 'find' || c.hidden || c.held) continue;
         // (a heart he cannot take yet is not dragged along after him)
         if (c.type === 'heart' && p.hp >= p.maxHp) continue;
         const dist = distance2D(p.x, p.y - 20, c.x, c.y);
@@ -4249,6 +4249,8 @@ export class GameEngine {
       if (c.collected) continue;
       // a petal in a shut orchid (World 5) waits for it to open
       if (this.w5?.shut(c)) continue;
+      // (a piece has hold of it: types.ts Collectible.held)
+      if (c.held) continue;
       // (a petal riding a log under a bank is hidden with it: never picked up through the bank)
       if (c.rides && this.riderHidden(c)) continue;
 

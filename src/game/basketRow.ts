@@ -121,16 +121,33 @@ export interface SitRow {
   stay?: number;
 }
 
-/** ASLEEP ON HIS BACK, afloat on clear water, a clam on his chest that goes up and down as he breathes. A picture: he hurts nobody, and is no floor */
-export interface NapRow { /** his middle */ x: number; /** which way his head is; unset -1, left */ face?: 1 | -1 }
-export const NAP = { half: 66, breath: 3.2 } as const;
+/** ASLEEP ON HIS BACK: afloat on clear water, a clam on his chest that goes up and down as he breathes; or, with a `floor`, on dry ground. He never wakes. A
+ *  picture: he hurts nobody, and is no floor. A PETAL may lie on a dry one's nose: it lifts as he breathes out, it flutters as somebody goes by, and a HOP near
+ *  him lifts it off: it flies to him who hopped, a petal like any other. He rubs his nose, and sleeps on */
+export interface NapRow { /** his middle */ x: number; /** which way his head is; unset -1, left */ face?: 1 | -1; /** the dry ground he lies on */ floor?: number; petal?: true }
+/** (px, s) `nose`: the petal, this far out from his middle to the side his head is, and up. `reach`: a hop this near it, his feet `over` this high, takes it. `lift`: his breath under it. `rub`: from so long after, for so long */
+export const NAP = { half: 66, breath: 3.2, nose: { x: 39, y: 60 }, lift: 12, reach: 62, over: 34, room: 200, rub: [0.45, 1.7] } as const;
+/** the petal is off his nose: the moment a line may wait for */
+export const NAP_PETAL = 'nap:petal';
+export const noseOf = (q: NapRow): { x: number; y: number } => ({ x: q.x + (q.face ?? -1) * NAP.nose.x, y: q.floor! - NAP.nose.y });
+/** how far his breath has the petal up, 0 to 1: down as he breathes in, up as he breathes out */
+export const breathUp = (t: number): number => { const u = ((t / NAP.breath) % 1 + 1) % 1; return u < 0.45 ? 0 : Math.sin(((u - 0.45) / 0.55) * Math.PI); };
 export function napFaults(naps: readonly NapRow[], water: readonly OpenWaterRow[], platforms: readonly Platform[]): string[] {
   const bad: string[] = [];
   naps.forEach((q, i) => {
-    const name = `the otter asleep at x ${q.x}`, w = water.find((r) => r.kind === 'clear' && q.x - NAP.half - 14 >= r.x0 && q.x + NAP.half + 14 <= r.x1);
+    const name = `the otter asleep at x ${q.x}`;
+    if (naps.slice(i + 1).some((o) => Math.abs(o.x - q.x) < 2 * NAP.half + 20)) bad.push(`${name}: another sleeps on top of him`);
+    if (q.floor !== undefined) {
+      const y = q.floor, solid = platforms.filter((p) => !p.broken && !p.bed && p.type === 'solid');
+      if (![-NAP.half, 0, NAP.half].every((d) => solid.some((p) => p.y === y && q.x + d >= p.x && q.x + d <= p.x + p.width))) bad.push(`${name}: no dry ground at ${y}, ${2 * NAP.half} px wide, to lie on`);
+      if (platforms.some((p) => !p.broken && p.x < q.x + NAP.half && p.x + p.width > q.x - NAP.half && p.y < y && p.y + p.height > y - NAP.room)) bad.push(`${name}: something stands on him, or less than ${NAP.room} px over him: nobody can hop there`);
+      if (water.some((r) => q.x > r.x0 && q.x < r.x1 && r.y < y)) bad.push(`${name}: his floor is under water`);
+      return;
+    }
+    if (q.petal) bad.push(`${name}: a petal lies only on the nose of one on dry ground (floor)`);
+    const w = water.find((r) => r.kind === 'clear' && q.x - NAP.half - 14 >= r.x0 && q.x + NAP.half + 14 <= r.x1);
     if (!w) { bad.push(`${name}: no clear water ${2 * (NAP.half + 14)} px wide to float on`); return; }
     if (w.roots?.some((r) => r.x1 > q.x - NAP.half - 14 && r.x0 < q.x + NAP.half + 14) || platforms.some((p) => !p.broken && p.x < q.x + NAP.half && p.x + p.width > q.x - NAP.half && p.y < w.y + 40 && p.y + p.height > w.y - 70)) bad.push(`${name}: something stands in the water there, or hangs on his nose`);
-    if (naps.slice(i + 1).some((o) => Math.abs(o.x - q.x) < 2 * NAP.half + 20)) bad.push(`${name}: another sleeps on top of him`);
   });
   return bad;
 }
