@@ -37,4 +37,20 @@ export function ceilingLayout(rows: readonly string[] = ['Fpp', 'ppF'], storeys:
 }
 /** 7-6's roof he knocks on (DIRECT-52): cracked stones, a petal on the first, and one that holds beside them */
 export const crackedLayout = (): DirectLayout => ceilingLayout(['ccp'], [CEIL.storey], [[0]]);
+/** 7-2's stair behind the wall (DIRECT-52): in by a doorway, up round the end of every beam, a foothold half way up each rise, and out at the top over the doorway's own wall. `n` beams, odd */
+export const STAIR = { x: 260, w: 540, gape: 72, peg: 44, wall: 26, door: 132, floor: F } as const;
+export function beamLayout(n = 3, h = 495): DirectLayout {
+  const S = STAIR, x0 = S.x, x1 = x0 + S.w, top = F - h, rise = h / (n + 1), y = (k: number) => Math.round(F - k * rise), width = x1 + 900;
+  const thin = (a: number, b: number, at: number): Floor => ({ x0: a, x1: b, y: at, style: 'moss_stone', thin: 14 });
+  return {
+    width, height: F + 400, spawn: { x: x1 + 420, floor: F }, exit: { x: x1 + 760, floor: top }, gray: true,
+    beats: [{
+      name: 'a stair of beams', x0: 0, x1: width, flags: [{ x: x1 + 330, floor: F }],
+      floors: [{ x0: 0, x1: width, y: F, style: 'moss_stone' }, { x0: 0, x1: x0, y: top - 200, style: 'moss_stone', thin: h + 200 }, thin(x1 + S.wall, width, top), thin(x1 - S.gape, x1, top),
+        ...Array.from({ length: n + 1 }, (_, k) => { const a = k % 2 ? x1 - S.peg : x0; return thin(a, a + S.peg, Math.round(F - (k + 0.5) * rise)); })],
+      beams: [...Array.from({ length: n }, (_, k) => ({ x0: x0 + (k % 2 ? 0 : S.gape), x1: x1 - (k % 2 ? S.gape : 0), y: y(k + 1), thick: 16 })), { x0, x1: x1 - S.gape, y: top, thick: 16 }, { x0: x1, x1: x1 + S.wall, y: top, thick: h - S.door }],
+      petals: Array.from({ length: n }, (_, k) => ({ x: k % 2 ? x0 + 120 : x1 - 120, floor: y(k + 1), n: 1 })),
+    }],
+  };
+}
 export const ceilingToyLayout = (_s: Setting): DirectLayout => ceilingLayout();

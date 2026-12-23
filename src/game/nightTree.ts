@@ -91,7 +91,7 @@ export interface Beast {
   /** in this mode, or till it ends (s) */ t: number;
   /** the storey it stands on, or -1 in the air */ up: number;
   hits: number; /** how often it has got up again */ times: number; quick: number; hollow: number;
-  /** her hop: from where, how long since (s), or -1: she is down; and how long she has been */ hop: number; from: number; sat: number;
+  /** her hop: from where, how far, how long since (s), or -1: she is down; and how long she has been */ hop: number; from: number; far: number; sat: number;
   /** a start, a yawn, a shake as it gets up: since, or -1 (s) */ start: number; yawn: number; again: number;
   /** out since (s); the storey she is running up to, or 0; how long she has strolled on this one (s) */ out: number; climb: number; here: number; /** rolling back past him yet; sitting yet, up the bark (s) */ by: number; sits: number;
 }
@@ -126,7 +126,7 @@ export class NightTree {
   }
   private wake() {
     for (const h of this.hollows) { h.full = null; h.t = 0; h.knock = -1; }
-    this.beasts = this.r.beasts.map((b) => ({ kind: b.kind, mode: 'wait', x: 0, y: 0, vx: 0, vy: 0, d: 1, t: 0, up: -1, hits: 0, times: 0, quick: b.quick ?? 1, hollow: b.hollow, hop: -1, from: 0, sat: 0, start: -1, yawn: -1, again: -1, out: 0, climb: 0, here: 0, by: 0, sits: 0 }));
+    this.beasts = this.r.beasts.map((b) => ({ kind: b.kind, mode: 'wait', x: 0, y: 0, vx: 0, vy: 0, d: 1, t: 0, up: -1, hits: 0, times: 0, quick: b.quick ?? 1, hollow: b.hollow, hop: -1, from: 0, far: 0, sat: 0, start: -1, yawn: -1, again: -1, out: 0, climb: 0, here: 0, by: 0, sits: 0 }));
     this.log = { left: this.r.log?.bumps ?? 0, t: -1 }; this.calm = -1; this.came = (this.r.every ?? 14) - FIRST;
   }
   hollowAt(up: number, end: -1 | 1): Hollow | undefined { return this.hollows.find((h) => h.up === up && h.end === end); }
@@ -206,7 +206,7 @@ export class NightTree {
       const h = this.hollows[b.hollow];
       // (it has been filled meanwhile: by the first that is open)
       if (h.full !== null) { const q = this.hollows.find((k) => k.full === null); if (q) Object.assign(b, { hollow: this.hollows.indexOf(q), t: TREE.eyes, x: q.x, y: q.y }); return; }
-      Object.assign(b, { mode: 'stroll', up: h.up, x: h.x - h.end * 6, y: h.y, d: -h.end, vy: 0, vx: 0, hop: -1, sat: 0 });
+      Object.assign(b, { mode: 'stroll', up: h.up, x: h.x - h.end * 6, y: h.y, d: -h.end, vy: 0, vx: 0, hop: -1, sat: 0, here: 0 });
       out.push({ what: 'out', who: i, x: b.x, y: b.y });
       return;
     }
@@ -247,16 +247,18 @@ export class NightTree {
       // (nothing open for her from here down. A while she stays on her bough, and turns at its edge: his to bump. Then for the end under the nearest open one, down through a gap if it is on the
       //  other side of one, and up the bark there)
       const shut = b.hop < 0 && this.shutIn(b.up), goes = shut && b.here > (b.up ? TREE.walks : TREE.foot);
-      if (goes) { b.d = this.under1(b.up, end); if (end === b.d && past > -rim - 4) { this.run(b, end, i, out); return; } }
+      if (goes) { b.d = this.under1(b.up, this.ends(b) ?? end); if (end === b.d && past > -rim - 4) { this.run(b, end, i, out); return; } }
       // (at the foot she makes straight for a way up: nobody can bump her down there)
       else if (b.up === 0 && b.hop < 0 && !shut) { const ways = this.hollows.filter((h) => h.up === 0 && this.way(h)).sort((p, q) => Math.abs(p.x - b.x) - Math.abs(q.x - b.x))[0]; if (ways) b.d = ways.end; }
-      else if (shut && b.up > 0 && !this.under(b.x + b.d * (K.hop ? K.hop.far : 12), b.y - 1, b.y + 1)) b.d = -b.d as -1 | 1;
+      // (she stays on her bough: turns at its edge. On the lowest one so long too, when from the foot she would only come back to it: off its short end she was down there half the time, and he waited)
+      const stays = b.up > 0 && !goes && (shut || (b.up === 1 && b.here <= TREE.walks && !this.hollows.some((h) => h.up > 1 && h.full === null))), room = stays && b.hop < 0 ? this.room(b, rim) : Infinity;
+      if (room < 24 && this.room({ ...b, d: -b.d as -1 | 1 }, rim) > room) b.d = -b.d as -1 | 1;
       if (!K.hop) b.x += b.d * this.speed(b) * (b.up === 0 ? TREE.trot : 1) * dt;
-      else if (b.hop < 0) { if ((b.sat += dt) >= K.hop.down[this.set] / ((this.set === 'easy' ? 1 : b.quick * AGAIN[Math.min(b.times, 2)]) * (b.up === 0 ? 2 * TREE.trot : 1))) { b.hop = 0; b.from = b.x; } }
+      else if (b.hop < 0) { if ((b.sat += dt) >= K.hop.down[this.set] / ((this.set === 'easy' ? 1 : b.quick * AGAIN[Math.min(b.times, 2)]) * (b.up === 0 ? 2 * TREE.trot : 1))) { b.hop = 0; b.from = b.x; b.far = stays ? Math.max(0, Math.min(K.hop.far, this.room(b, rim) - 10)) : K.hop.far; } }
       else {
         b.hop = Math.min(K.hop.t, b.hop + dt);
         const u = b.hop / K.hop.t, rimAt = b.d < 0 ? l + (side ? 2 : rim) : l + w - (side ? 2 : rim);
-        b.x = b.from + b.d * K.hop.far * u; if ((b.x - rimAt) * b.d > 0) b.x = rimAt;
+        b.x = b.from + b.d * b.far * u; if ((b.x - rimAt) * b.d > 0) b.x = rimAt;
         b.y = boughY(this.r, b.up) - Math.sin(Math.PI * u) * K.hop.high;
         if (b.hop >= K.hop.t) { b.hop = -1; b.sat = 0; b.y = boughY(this.r, b.up); }
       }
@@ -281,6 +283,10 @@ export class NightTree {
     this.him.yawn = TREE.yawn[this.set]; this.him.safe = this.him.yawn + TREE.after; b.yawn = 0;
     out.push({ what: 'yawn', who: i });
   }
+  /** the end of the tree her own bough comes to (none, or both: null) */
+  private ends(b: Pick<Beast, 'x' | 'up'>): -1 | 1 | null { const x = b.x - this.r.x, q = this.r.boughs.find((k) => k.up === b.up && x >= k.x0 - 1 && x <= k.x1 + 1); return !q || (q.x0 <= 0) === (q.x1 >= this.r.w) ? null : q.x0 <= 0 ? -1 : 1; }
+  /** how far she can go on her bough the way she looks, to its edge or to the bark (px) */
+  private room(b: Pick<Beast, 'x' | 'up' | 'd'>, rim: number): number { const x = b.x - this.r.x, q = this.r.boughs.find((k) => k.up === b.up && x >= k.x0 - 1 && x <= k.x1 + 1); return q ? (b.d < 0 ? x - Math.max(q.x0, rim) : Math.min(q.x1, this.r.w - rim) - x) : Infinity; }
   /** up the bark at this end, to the next storey */
   private run(b: Beast, end: -1 | 1, i: number, out: TreeEvent[]) { Object.assign(b, { mode: 'stroll', climb: b.up + 1, up: -1, x: end < 0 ? this.r.x + 26 : this.r.x + this.r.w - 26, vx: 0, vy: 0, hop: -1, d: -end }); out.push({ what: 'climbs', who: i }); }
   /** the end she goes up by from storey `up`: under the lowest open hollow over her; none is, or one at each end: the nearer, `near` */

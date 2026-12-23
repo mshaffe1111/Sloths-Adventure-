@@ -81,6 +81,7 @@ import { LOOK_ALONG_PIECE } from './lookAlongPiece.ts'; // [ENG-W6TIDE]
 import { LOOK_DOWN_PIECE } from './lookDownPiece.ts';
 import { FACE_PIECE } from './facePiece.ts';
 import { CEILING_PIECE } from './ceilingPiece.ts'; // (ENG-W6LIGHTS)
+import { BEAM_PIECE } from './beamPiece.ts'; // (ENG-W6LIGHTS)
 import { NIGHT_TREE_PIECE } from './nightTreePiece.ts'; // (ENG-W6LIGHTS)
 import { CHAIR_WALL_PIECE } from './chairWallPiece.ts'; // (ENG-W6LIGHTS)
 import { GRAY_PIECE } from './grayPiece.ts';
@@ -95,7 +96,7 @@ PIECE_KINDS.push(STROKE_PIECE); // (ENG-W6STROKE)
 PIECE_KINDS.push(LOOK_ALONG_PIECE, TURN_PIECE, TANK_PIECE, TIDE_PIECE); // [ENG-W6TIDE] (after the open water, which the tide moves)
 PIECE_KINDS.push(FOOTPRINTS_PIECE, MUD_PIECE, DOT_PLACE_PIECE, JACKFRUIT_PIECE, BELL_PIECE); // (ENG-W6MUD: Dot after what he digs and what is a danger this step)
 PIECE_KINDS.unshift(GRAY_PIECE); // (a gray toy's backdrop lies under every other piece: ENG-W7FACE)
-PIECE_KINDS.push(FACE_PIECE, PICTURE_PIECE, CHAIR_WALL_PIECE, CEILING_PIECE, NIGHT_TREE_PIECE); // (World 7: ENG-W7FACE)
+PIECE_KINDS.push(FACE_PIECE, PICTURE_PIECE, CHAIR_WALL_PIECE, CEILING_PIECE, BEAM_PIECE, NIGHT_TREE_PIECE); // (World 7: ENG-W7FACE)
 PIECE_KINDS.push(FIST_VINE_PIECE, SNEEZE_PIECE, CLIMB_STONES_PIECE); // (ENG-W6LEAF: World 7's)
 PIECE_KINDS.unshift(WALL_WATER_PIECE); // (ENG-W6LEAF: an old wall lies under every other piece)
 

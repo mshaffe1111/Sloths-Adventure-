@@ -40,26 +40,24 @@ export function thirdPlaces(): { x0: number; wall: number; stair: number; ys: nu
 export function thirdToyLayout(_s: Setting, from = 0): DirectLayout {
   const T = THIRD, P = thirdPlaces(), base = P.ys[0], top = P.ys[P.ys.length - 1], right = P.x0 + T.shaft, width = right + 460, style = 'moss_stone' as const;
   const slab = (x0: number, x1: number, y: number, thin?: number): Floor => ({ x0, x1, y, style, ...(thin ? { thin } : {}) }), floors: Floor[] = [slab(0, right, base), slab(right, width, top), slab(0, P.stair, top - 260, base - top + 260)];
-  const solid: BeamAt[] = P.beams.map(({ x0, x1, y }) => ({ x0, x1, y })), petals: NonNullable<Beat['petals']> = [];
+  const beams: NonNullable<Beat['beams']> = P.beams.map(({ x0, x1, y }) => ({ x0, x1, y, thick: T.beam })), petals: NonNullable<Beat['petals']> = [];
   STOREYS.forEach((s, k) => {
     const y = P.ys[k], up = P.ys[k + 1], stairs = s.beams > 0;
     // the floor over it: before the wall a thin one, he comes up through it; over the stair it holds his head, but for the plank at the near end
     floors.push(slab(P.x0, right, up, T.floor));
-    if (stairs) { solid.push({ x0: P.stair, x1: P.wall - T.plank, y: up }); floors.push(slab(P.wall - T.plank, P.x0, up, T.floor)); }
+    if (stairs) { beams.push({ x0: P.stair, x1: P.wall - T.plank, y: up, thick: T.beam }); floors.push(slab(P.wall - T.plank, P.wall, up, T.floor)); }
     // the wall: a door at every floor, and whole over it: an open window behind the last foothold took him out of it and down the storey (DIRECT-52's own thumb, first try)
-    floors.push(slab(P.wall, P.x0, up, s.h - T.door)); solid.push({ x0: P.wall, x1: P.x0, y: y - T.door - T.beam });
+    beams.push({ x0: P.wall, x1: P.x0, y: up, thick: s.h - T.door });
     s.petals.forEach((i) => { const [x, h] = s.stones[i]; petals.push({ x: P.x0 + x, floor: y - h, n: 1 }); });
     // (a stone bird's place: till its art is there, only the petal it sleeps on)
     P.beams.filter((b) => b.k === k && s.far.includes(b.i)).forEach((b) => petals.push({ x: b.i % 2 ? b.x0 + 48 : b.x1 - 48, floor: b.y, n: 1 }));
     if (s.nose) petals.push(...[210, 280, 350].map((h) => ({ x: P.x0 + s.nose!.x, floor: y - h, n: 1 })));
   });
   floors.push(...P.pegs.map((q) => slab(q.x - T.peg / 2, q.x + T.peg / 2, q.y, 14)));
-  // TILL THE BEAM PIECE IS THERE (ENG-W6LIGHTS): plain floors, which his head goes up through
-  floors.push(...solid.filter((q) => q.x1 - q.x0 > 100).map((q) => slab(q.x0, q.x1, q.y, T.beam)));
   return {
     width, height: base + T.foot, spawn: { x: P.x0 + (from ? 80 : 210), floor: P.ys[from] }, exit: { x: right + 300, floor: top },
     beats: [{
-      name: 'beside the green water', x0: 0, x1: width, floors, petals,
+      name: 'beside the green water', x0: 0, x1: width, floors, beams, petals,
       climbStones: [{ x0: P.x0, x1: right, stones: [0, 1, 2].map((i) => ({ places: P.places.filter((_, n) => n % 3 === i), ...(i === 2 ? { sleepy: T.sleepy } : {}) })) }],
       // the green water comes out of the nose and runs down the whole shaft
       wallWater: [{ x0: P.x0 + 182, x1: P.x0 + 238, top: P.ys[STOREYS.length - 1] - 40, bottom: base, foot: 'pool', stone: [182 + T.wall + T.room, 182] }],

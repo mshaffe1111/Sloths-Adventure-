@@ -57,3 +57,17 @@ Stills: `crack-sideways.jpg`, `crack-upright.jpg`. On the toy page: "A cracked o
 Lines may wait on `ceiling:bump`, `ceiling:knock`, `ceiling:open`; cracked: `ceiling:cracks`, `ceiling:falls`, `ceiling:lies`. Not in it: the cork, the beetles, the high floors' step, any paint. **Still wanted: a drawing of him holding an edge.** For the half second he hangs he is drawn as in a hop (`two-upright.jpg`, `floor-1-hangs`).
 
 A face trodden open from above stays open, as the lead asked; on DIRECT-52's page it shuts again after 1.5 s. One line to change if 7-2 wants that.
+
+## A plain beam (`beams`, for stairs behind a wall and the wall over a doorway; DIRECT-52)
+
+```
+beams: [{ x0: 332, x1: 800, y: F - 124, thick: 16 }, { x0: 800, x1: 826, y: F - 495, thick: 363 }],
+```
+
+Any width (24 at the least), its top at `y`, `thick` 16 to 30 for a beam (24 if you say nothing), up to 900 for a wall over a doorway. No face, never opens. He stands on it; from under it his head stops, always; past its end he falls, and up beside its end he goes. Two end to end hold as one.
+
+- **Refused in words:** less than 100 px of room under it; another floor lying in it (a foothold *beside* its end is fine); too narrow, too thin.
+- **A stair as in 7-2** (`beamLayout`, on the toy page: "A stair of beams"): room 540, beams 468, 72 open at one end and then the other, a 44 px foothold (an ordinary thin floor) half way up each rise in the open end. Rises of 124, 138 and 165 all climb, both settings.
+- **Good to know:** a head that overlaps a beam's end by 14 px or less is moved past it, as at a ceiling's rim. So under a beam that ends flush with a doorway's wall, he hops up to 14 px out into the doorway.
+- Gray stand-in: heavy timber, its cut ends seen; deeper than 40 px it is drawn as a wall's stones.
+

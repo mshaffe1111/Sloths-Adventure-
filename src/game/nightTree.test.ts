@@ -33,6 +33,13 @@ test('so near is near enough and no nearer: 45 px from his head it goes over, 46
   const o = tree([{ kind: 'ocelot', up: 1, x: 200 }], [H(0, -1), H(0, 1), H(1, -1), H(1, 1)]); assert.deepEqual(bump(o, 1, 200), ['bump', 'cross0']);
   for (let f = 0; f < 600 && o.beasts[0].up !== 2; f++) o.step(DT, FAR); assert.equal(o.beasts[0].up, 2); assert.deepEqual(bump(o, 2, o.beasts[0].x - L), ['bump', 'over0']);
 });
+test('the lowest bough: when nothing over it is open she stays up on it and paces, his to bump, and does not run off its short end at once; and her hops keep to it; with an open one higher up she goes on', () => {
+  const low = R.hollows.map((_, i) => i).filter((i) => ![H(1, 1), H(0, -1), H(0, 1)].includes(i));
+  for (const kind of ['tayra', 'ocelot', 'harpy'] as const) for (const easy of [false, true]) {
+    const on = (full: number[]) => { const t = tree([{ kind, up: 1, x: 530, d: -1 }], full, easy); let f = 0; for (; f < 600 && t.beasts[0].up === 1 && t.beasts[0].x > L + 479; f++) t.step(DT, FAR); return f / 30; };
+    assert.ok(on(low) > TREE.walks - 0.1 && on(low) < TREE.walks + 4, `${kind}: on the short bough ${on(low).toFixed(1)} s`); assert.ok(on([]) < 3, `${kind}: with open ones higher up ${on([]).toFixed(1)} s`);
+  }
+});
 test('she goes up the bark at the end that has the open hollow over it, though the other is nearer; and when nobody can be bumped the next one comes before her time', () => {
   for (const end of [-1, 1] as const) { const full = R.hollows.map((_, i) => i).filter((i) => i !== H(2, end)), t = tree([{ kind: 'tayra', up: 1, x: end < 0 ? 540 : 40 }], full); let f = 0; for (; f < 900 && !t.beasts[0].climb; f++) t.step(DT, FAR); assert.equal(Math.sign(t.beasts[0].x - L - R.w / 2), end, `the open one is at ${end}`); }
   const t = new NightTree({ ...R, every: 60 }, false); let f = 0; for (; f < 3000 && t.beasts[0].mode !== 'stroll'; f++) t.step(DT, FAR);
