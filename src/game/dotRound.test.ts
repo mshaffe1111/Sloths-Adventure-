@@ -61,12 +61,16 @@ test('WHEN: up to 4 s after she leaves he gets over; 5 s after he does not, the 
   for (const late of [0.4, 2, 4]) { const o = play('normal', late); assert.equal(o.t.piece.roundLog.length, 1, `${late} s after`); assert.ok(o.over > 0); }
   const o = play('normal', 5.4);
   assert.ok(o.t.piece.roundLog.length === 2 && o.over > 0, `${o.t.piece.roundLog.length} times woken, over at ${o.over}`);
+  assert.equal(o.said.filter((q) => q.startsWith('undefined')).length, 1, 'she calls the first time only');
   assert.equal(play('easy', 8).t.piece.roundLog.length, 1, 'Easy: 8 s after will do');
 });
 
 test('she does not go before he can see her go: only once he has hold of the flower', () => {
   let bad = 0; const o = play('normal', 0.4, 60, ({ dot, piece }) => { if (dot.phase === 'goes' && dot.t < 0.05 && !(piece.gripped && piece.gripped.t >= ROUND.sees)) bad++; });
   assert.equal(bad, 0); assert.equal(o.left.length, 1);
+  // (he takes his time below: she sits there, and goes when he is back at it)
+  const t = toy('normal'); Object.assign(t.sim.p, { x: Q.bloom - 300, y: 1000, vx: 0, vy: 0, grounded: true }); Object.assign(t.dot, { phase: 'here', t: 0, early: false, woke: 1, x: Q.perch[1] - 26, y: 1000 - Q.up - 17 });
+  for (let i = 0; i < 450; i++) { t.sim.frame({}); assert.equal(t.dot.phase, 'here'); }
 });
 
 test('by her he cannot nod off: his eyes open again, his hands hold on, and a thumb must come down before he can let go once more', () => {
@@ -78,6 +82,7 @@ test('by her he cannot nod off: his eyes open again, his hands hold on, and a th
   for (let i = 0; i < 30; i++) { sim.frame({}); most = Math.max(most, piece.runs[0].count); }
   assert.ok(piece.roundLog.length === 1 && !piece.roundLog[0].walking && piece.gripped && most < 0.8, `${most}`);
   for (let i = 0; i < 300; i++) { sim.frame({}); assert.equal(piece.runs[0].phase, 'awake', 'no thumb has been down since: he does not go by himself as she leaves'); }
+  assert.equal(piece.roundLog.length, 1, 'and she need not wake him twice');
 });
 
 test('one Dot, never two: out in the stage from the flower until he is over, the guide draws none by him; then she is his again', () => {
