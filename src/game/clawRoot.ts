@@ -57,6 +57,11 @@ export interface ClawRoot {
    *  trunk that goes up out of the picture (solid too: no way past on top). `from` and `trunk` may both be given */
   from?: 'left' | 'right' | 'both';
   trunk?: { x0: number; x1: number };
+  /** or, high in a climb, that end GROWS OUT of what stands right beside it: a stilt (StiltRoot), or the side of a big solid root or a bank. Nothing solid is
+   *  added over or under it, so it cuts no storey */
+  grows?: 'left' | 'right' | 'both';
+  /** what each grown end is fastened to (worked out, clawGrown) */
+  grown?: ReadonlyArray<{ end: -1 | 1; x: number; w: number; on: 'stilt' | 'wall' }>;
   /** where its arching ends come down (worked out as it is laid, clawFeet): the end, the foot, and whether it goes into water there */
   feet?: ReadonlyArray<{ end: -1 | 1; x: number; y: number; wet: boolean }>;
   /** its trunk's stilt roots (worked out too, clawStilts): how far along the trunk's foot each leaves it (0..1), where it stands, and the top of the water
@@ -65,8 +70,42 @@ export interface ClawRoot {
 }
 
 /** what a level writes: a root and what he may do on it */
-export type ClawRootRow = Omit<ClawRoot, 'id' | 'thick' | 'feet' | 'stilts' | 'tops'> & { /** how thick it is (px), CLAW_THICK unless said */ thick?: number };
+export type ClawRootRow = Omit<ClawRoot, 'id' | 'thick' | 'feet' | 'stilts' | 'tops' | 'grown'> & { /** how thick it is (px), CLAW_THICK unless said */ thick?: number };
 export const CLAW_THICK = 38;
+
+/** what a level writes for A STILT: one of the great upright roots of the mangrove, drawn behind him, solid nowhere. `x` its middle, `w` how thick (64 px). It runs on up out of
+ *  the picture, or into a floor: then `top` is anywhere in that floor. A bare end in the open sky is refused (the lead, 11:36 AM, 12-23) */
+export interface StiltRow { x: number; top?: number; w?: number }
+/** as laid: `foot`, the lowest ground or water's bed under it (`water` it goes down through first), or on down out of the world; `bare`: its top is in the open */
+export interface StiltRoot { x: number; w: number; top: number; foot: number; onto: boolean; water?: { y: number; clear: boolean }; bare: boolean }
+const OUT_OF_SIGHT = -900;
+export function layStilts(rows: readonly StiltRow[], platforms: readonly StiltBox[], water: ReadonlyArray<{ kind?: string; x0: number; x1: number; y: number; bed?: number }>, bottom: number): StiltRoot[] {
+  return rows.map(({ x, top = OUT_OF_SIGHT, w = 64 }) => {
+    const at = platforms.filter((q) => q.art !== 'claw' && x >= q.x && x <= q.x + q.width), pool = water.find((q) => x > q.x0 && x < q.x1 && q.y > top);
+    const low = Math.max(-Infinity, pool?.bed ?? -Infinity, ...at.filter((q) => q.y > top + 40).map((q) => q.y)), onto = low > -Infinity;
+    return { x, w, top, foot: onto ? low : bottom + 80, onto, ...(pool ? { water: { y: pool.y, clear: pool.kind === 'clear' } } : {}), bare: top > OUT_OF_SIGHT && !at.some((q) => q.y <= top && q.y + q.height >= top - 6) };
+  });
+}
+type StiltBox = Box & { type?: string; art?: string };
+/** how far a grown end may be from what holds it (px), how much of a stilt must stand over and under the root, and how tall a wall is */
+const GROW = { gap: 16, over: 60, wall: 90, wallGap: 24, in: 40 } as const;
+export function clawGrown(r: ClawRoot, stilts: readonly StiltRoot[], platforms: readonly StiltBox[]): NonNullable<ClawRoot['grown']> {
+  const out: Array<{ end: -1 | 1; x: number; w: number; on: 'stilt' | 'wall' }> = [];
+  for (const end of [-1, 1] as const) {
+    if (r.grows !== 'both' && r.grows !== (end < 0 ? 'left' : 'right')) continue;
+    const ex = end < 0 ? r.x0 : r.x1, low = r.y + r.thick;
+    const s = stilts.find((q) => Math.abs(q.x - ex) <= q.w / 2 + GROW.gap && q.top + GROW.over <= r.y && q.foot >= low + GROW.over);
+    if (s) { out.push({ end, x: s.x, w: s.w, on: 'stilt' }); continue; }
+    const wall = platforms.find((q) => q.type === 'solid' && q.art !== 'claw' && q.height >= GROW.wall && q.y <= r.y + 4 && q.y + q.height >= low && ((d) => d >= -GROW.in && d <= GROW.wallGap)(end < 0 ? ex - q.x - q.width : q.x - ex));
+    if (wall) out.push({ end, x: end < 0 ? wall.x + wall.width : wall.x, w: 0, on: 'wall' });
+  }
+  return out;
+}
+/** a stilt no root should hang from, in words */
+export const stiltFaults = (rows: readonly StiltRoot[]): string[] => rows.flatMap((s) => [
+  ...(s.bare ? [`the stilt at x ${Math.round(s.x)}: its top, y ${Math.round(s.top)}, is bare in the open: leave \`top\` out and it runs up out of the picture, or bring it up into a floor`] : []),
+  ...(s.w < 36 || s.w > 150 ? [`the stilt at x ${Math.round(s.x)}: ${s.w} px thick: 36 to 150`] : []), ...(s.foot - s.top < 200 ? [`the stilt at x ${Math.round(s.x)}: ${Math.round(s.foot - s.top)} px from its top to the ground: 200 or more`] : []),
+]);
 
 /** where he can stand on it: its top but for what stands on it. (A floor run on under a tree let Easy's kinder landing put him inside the wood, 12-23) */
 export function clawTops(r: Pick<ClawRoot, 'x0' | 'x1' | 'stumps' | 'trunk'>): Array<[number, number]> {
@@ -117,7 +156,13 @@ export function clawRootFaults(rows: readonly ClawRoot[], platforms: ReadonlyArr
   for (const r of rows) {
     const at = `the claw root at x ${Math.round(r.x0)}`;
     if (r.x1 - r.x0 < 60) out.push(`${at}: ${Math.round(r.x1 - r.x0)} px long, under 60`);
-    if (!r.from && !r.trunk) out.push(`${at}: held up by nothing: say \`from\` (it arches down at that end) or \`trunk\``);
+    if (!r.from && !r.trunk && !r.grows) out.push(`${at}: held up by nothing: say \`from\` (it arches down at that end), \`trunk\`, or \`grows\` (out of a stilt or a big root beside it)`);
+    for (const end of [-1, 1] as const) if (r.grows === 'both' || r.grows === (end < 0 ? 'left' : 'right')) {
+      const side = end < 0 ? 'left' : 'right';
+      if (!r.grown?.some((g) => g.end === end)) out.push(`${at}: its ${side} end (x ${Math.round(end < 0 ? r.x0 : r.x1)}) grows out of nothing: no stilt there with ${GROW.over} px of it over and under the root, and no solid side ${GROW.wall} px tall or more within ${GROW.wallGap} px`);
+      if (roundsAt(r, end)) out.push(`${at}: its ${side} end cannot both grow out of something and be round`);
+      if (r.from === 'both' || r.from === side) out.push(`${at}: its ${side} end cannot both grow out of something and arch down`);
+    }
     const ends = r.from === 'both' ? 2 : r.from ? 1 : 0;
     if ((r.feet?.length ?? 0) < ends) out.push(`${at}: it arches down at its ${r.from === 'both' ? 'ends' : `${r.from} end`} onto nothing: no floor or water within ${ARCH.most} px under it there`);
     for (const f of r.feet ?? []) if (r.round === 'both' || r.round === (f.end < 0 ? 'left' : 'right')) out.push(`${at}: its ${f.end < 0 ? 'left' : 'right'} end cannot both arch down and be round`);

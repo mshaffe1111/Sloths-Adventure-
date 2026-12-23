@@ -1,6 +1,7 @@
 # ENG-W6CLAW: under a root, back on top, round its end, from one to the next
 
-STATE: moves 1 to 4 built, the look accepted by the lead at 11:03 AM ET, 12-23. Not frozen until the lock on the final hash and drawcheck are home (below).
+STATE: FROZEN at 86f9e3bbf0e5f2358e6f47012dc3052e316134b8, moves 1 to 4 (the commits after it are this report and its logs only). The look accepted by
+the lead at 11:03 AM ET, 12-23.
 Base 9dc08cb3: the World 5 join 77d35594 with t-eng-w6a 04b98392 merged in. Published on t-eng-stepfoot (this session pushes nowhere else).
 
 WHAT IT IS: src/game/clawRoot.ts (the rules, pure), engine.ts clawMove (he is `hanging` all the while), clawReach.ts (the level check's flights),
@@ -17,7 +18,8 @@ tools/difficulty/clawHand.ts (the shared hand). A level's page: LEVEL-BUILDER.md
 | the five bots, plain input and touch | 27 of 27 and 27 of 27 | logs/bots-fake.txt, bots-touch.txt |
 | the bots with the skill off | 0 of 9 | logs/bots-control-noclaw.txt |
 | the shared hand | LEVEL-BUILDER.md, at the top | logs/hand-normal.txt, hand-easy.txt |
-| lock, 16 layouts, against 9dc08cb3 | f43fb267 and d9f7a47c: 102 of 102 stages unchanged, 3264 builds, 0 moved. Final hash: see the lead's message | logs/lock16-*.txt |
+| lock, 16 layouts, against 9dc08cb3 | 86f9e3bb: 102 of 102 stages unchanged, 3264 builds, 0 moved (f43fb267 and d9f7a47c the same) | logs/lock16-*.txt |
+| drawcheck, alone: the toy, 6-5, 1-4, 4-1, 5-5, both shapes | played 10 of 10 asked, PASS (229 s); not the gate's whole list | logs/drawcheck-86f9e3bb.txt |
 | tsc, generalitycheck | clean, PASS | |
 
 STILLS: stills/moves-1-2-*.jpg, moves-3-4-*.jpg, upright and sideways, looked at.
@@ -38,3 +40,11 @@ LEARNED
 - When three different hands miss the same number, the measuring is broken, not the thumb: every second try began still hanging from the last.
 - Wait for a check before the commit it guards: once I published with the bots at 0 of 27.
 - Look for an existing file before writing one: `clawHarness.ts` was World 4's.
+
+## A ROOT IN MID-CLIMB (written 11:39 AM ET, 12-23)
+New: `grows` on a root and `stiltRoots` in a beat (LEVEL-BUILDER.md). 26 of 26 Claw tests (3 new, on the real engine). The five bots on toy 6-66: 108 of 108 plain, 108 of
+108 touch (logs/bots-midclimb-*.txt); skill off, 52 of 108 reached the end and 3 of 108 cleanly. Planted: "any end counts as fastened" turns the refusal test red.
+Stills looked at: mid-climb-glide-*, mid-climb-storeys-*, and stilt-foot-water-and-wall-sideways (a stilt on ground, in clear, in gray, and a root out of a cliff: laid for
+the picture only, on no toy).
+Rough: code-drawn, like the rest of the Claw. A stilt's foot spreads about 80 px each way: near a bank's edge its toes hang over.
+Found, not mine: toy 6-63, the kid bot, Easy, seed 7 fails here and on 86f9e3bbf alike (one rescue, at x 4179).

@@ -96,7 +96,7 @@ const PHYS_RUN = PHYS.maxRun;
 import { lipFaults } from '../mossReach.ts';
 import { skillGuaranteedAt } from '../skills.ts';
 import { LIGHT_KIND, lightFaults, lightMoment, lightSourceFaults, type LightBy, type LightKind, type LightMoment, type LightStop } from '../w5LightRow.ts'; // (ENG-LIGHT)
-import { CLAW_THICK, clawFeet, clawRootFaults, clawStilts, clawTops, type ClawMove, type ClawRoot, type ClawRootRow } from '../clawRoot.ts'; // (ENG-W6CLAW)
+import { CLAW_THICK, clawFeet, clawGrown, clawRootFaults, clawStilts, clawTops, layStilts, stiltFaults, type ClawMove, type ClawRoot, type ClawRootRow, type StiltRow } from '../clawRoot.ts'; // (ENG-W6CLAW)
 import { GRAY_PRICE, ROOT_UNDER, WATER_SHAKE, waterFaults, type OpenWaterRow } from '../openWater.ts'; // (ENG-SWIM)
 import { swimsGray } from '../waterLight.ts'; // (ENG-W6A)
 import { RINGS_SEEN, ringsFaults, type RingsRow } from '../ringsUp.ts'; // (ENG-W6A)
@@ -445,6 +445,8 @@ export interface Beat extends Omit<FeastBeat, 'cloths'>, Omit<RudeBeat, 'cloths'
   softWater?: Array<{ x0: number; x1: number; back: Spot }>;
   /** CLAW ROOTS (clawRoot.ts, ENG-W6CLAW): a floor he may roll under, catch out of the air and go round an end of, each only as its row says */
   clawRoots?: ClawRootRow[];
+  /** STILTS (clawRoot.ts, ENG-W6CLAW): great upright roots behind him, solid nowhere, from `top` down to the lowest ground or water under them; a claw root `grows` out of one */
+  stiltRoots?: StiltRow[];
   /** OPEN WATER (openWater.ts, ENG-SWIM): clear, to swim in, or gray, a life; mud that turns a clear one gray; petals along a swim.
    *  Checked (waterFaults): banks and a bed, a way out at each end, never clear meeting gray, mud slower than he swims */
   water?: OpenWaterRow[];
@@ -1065,7 +1067,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   const cascades: FallsBox[] = [], sprays: FallsBox[] = [], shows: ShowSpot[] = [], feathers: FeatherRow[] = [], dives: DiveRow[] = [];
   const moss: MossRun[] = [];
   const water: OpenWaterRow[] = []; // (ENG-SWIM)
-  const clawRoots: ClawRoot[] = []; // (ENG-W6CLAW)
+  const clawRoots: ClawRoot[] = [], stiltRows = L.beats.flatMap((b) => b.stiltRoots ?? []); // (ENG-W6CLAW)
   const rings: RingsRow[] = []; // (ENG-W6A)
   const theV: VRow[] = []; // (ENG-W6A)
   const digs: Dig[] = [], dotRows: DotRow[] = [], jacks: JackRow[] = [], bells: BellRow[] = []; // (ENG-W6MUD)
@@ -1710,14 +1712,15 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   // (a floor a laid lip's picture covers is the lip's own rock: its art, never a bank of earth; lipRocks)
   for (const q of lipRocks(floorPlats, gorge.lips)) q.art = 'lipRock';
   // (ENG-W6CLAW: a marked root he cannot use as its row says)
-  for (const r of clawRoots) { r.feet = clawFeet(r, platforms, water); if (r.trunk) r.stilts = clawStilts(r, platforms, water); }
-  { const bad = clawRootFaults(clawRoots, platforms, [
+  const stiltRoots = layStilts(stiltRows, platforms, water, L.height);
+  for (const r of clawRoots) { if (r.grows) r.grown = clawGrown(r, stiltRoots, platforms); r.feet = clawFeet(r, platforms, water); if (r.trunk) r.stilts = clawStilts(r, platforms, water); }
+  { const bad = [...stiltFaults(stiltRoots), ...clawRootFaults(clawRoots, platforms, [
     ...L.beats.flatMap((b) => [
       ...(b.flags ?? []).map((q) => ({ what: 'a flag', x0: q.x, x1: q.x, y: q.floor })), ...(b.ferns ?? []).map((q) => ({ what: 'a fern', x0: q.x, x1: q.x, y: q.floor })),
       ...(b.cloths ?? []).map((q) => ({ what: 'a cloth', x0: q.x0, x1: q.x1, y: 'floor' in q ? q.floor : q.y })),
     ]),
     ...searchFerns.map((q) => ({ what: 'a fern', x0: q.x, x1: q.x, y: q.y })), { what: 'the door', x0: L.exit.x, x1: L.exit.x, y: L.exit.floor },
-  ]); if (bad.length) throw new Error(`direct level ${config.id}: ${bad.join('; ')}`); }
+  ])]; if (bad.length) throw new Error(`direct level ${config.id}: ${bad.join('; ')}`); }
   // (ENG-SWIM: the builder's check on the open water, once every floor and root in it is laid)
   if (water.length) {
     for (const p of platforms) if (p.height >= 50 && water.some((w) => (w.kind === 'clear' || swimsGray(w, water)) && p.y > w.y && p.x < w.x1 && p.x + p.width > w.x0)) p.bed = true;
@@ -1885,7 +1888,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     ...(water.length ? { openWater: water } : {}), // (ENG-SWIM)
     ...(rings.length ? { ringsUp: rings } : {}), // (ENG-W6A)
     ...(theV.length ? { theV } : {}), // (ENG-W6A)
-    ...(clawRoots.length ? { clawRoots } : {}), // (ENG-W6CLAW)
+    ...(clawRoots.length ? { clawRoots } : {}), ...(stiltRoots.length ? { stiltRoots } : {}), // (ENG-W6CLAW)
     ...(digs.length ? { softMud: digs } : {}), ...(dotRows.length ? { dotPlaces: dotRows } : {}), ...(jacks.length ? { jackfruit: jacks } : {}), ...(bells.length ? { bells } : {}), // (ENG-W6MUD)
     ...(tides.length ? { tides } : {}), ...(wheels.length ? { wheels } : {}), ...(buckets.length ? { buckets } : {}), ...(lookAlong.length ? { lookAlong } : {}), // [ENG-W6TIDE]
     ...(dare ? { dare, ...(dare.steams.length ? { updrafts: [...updrafts, ...dives.map(wakeDraft), ...dare.steams.map(steamDraft)] } : {}) } : {}), // [ENG-W5F]
