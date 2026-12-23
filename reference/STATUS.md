@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8. Wed 12-23, 9:26 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8. Wed 12-23, 9:50 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 The lead's branch is `claude/practical-hopper-ddpvwh` (this session can push only there). Helpers read RULES.md, the cards and the methods from
@@ -100,6 +100,13 @@ has gone through it at phone size, start to finish, both shapes, AND Matt has se
   5-9: five rooms back was the golden orchid's price (11, 8, 12, 13 share one door), not a fault. RULED: 13 leaves that chain, the crux starts at its own door. Easy's lit petals in 7, 8, 12 are to hold him (child now 24 to 35 in 100, bar 15).
   5-6: rose cloth and name card ACCEPTED. REL-51's work is on t-eng-longframes; THE TIMING TOOL IS NOW d2e19ce63.
   J9's FULL SET OVER FOUR MACHINES (ENG-W5JOIN, REL-52, ENG-W6A, REL-51; frame checks on DIRECT-58's), all on one hash; script and lists from ENG-W5JOIN by 11:00. Alone it would take till about 3:15 PM; shared, about 1:15 to 1:30 (the lead's sum). a99f7d30b's suite was cut off at 1,074 of 1,095; the last 21 run on 848a662a7. darkBots 42 of 42.
+- **9:50 AM, lane look 6.** JOIN 7d6e430a4 plus DIRECT-58's 8c578a044 (moon pools four, red at five): cart camera (ad5a78e43, ACCEPTED, 569 files due 10:15), REL-51's speed line (f4dd3a127, ACCEPTED: changed tests read, wide pairs alike). The slow 21 and 184 drawing files run on 7d6e430a4. Four shares ready (tools/team/share.sh, sharesplit.mjs), tried on REL-52's machine.
+  ENG-LIGHT, one cut: 5-3's live mist back to the pixel (36a81ecbe had changed it; found by DIRECT-58), the far meadow under 5-5's baskets and vines, the dark block, 5-6's violet. 5-5 upright 1.07x on the cut before (one run). RULED: 5-2's paled stalks and the soft flag light stay.
+  THE LEAD PLAYED 5-7 (f099d7bda): a real climb, both shapes to the door. Sent back: false ground left of the start (a heart), the orchids' hard top line, and TOO EASY (forty seeds: child 0, kid 0, adult 0 tries lost; 5-6 costs 3.6 / 2.5 / 1.6). Ordered: storey 6's leaps two in a row, storey 10's crux harder; word 10:50.
+  WAITS (ENG-BOTS2): the 19 s was the bots' habit of watching one whole round. RULED: watch till it has come once; recount of 5-5 to 5-9 owed; not in J9. Real waits: 5-5's pots 6 to 9 s (Easy longer than Normal, wrong), 5-6 x 6,755 (11 s) and x 21,523 on Easy: DIRECT-55 and 56.
+  5-9 de5b7e9df: Easy's petals hold (child 12 / 14 / 4 in 100), crux keeps its own door, thrown-out test on every room: REPORTED; the lead plays it now. ENG-W5T: 5-8's card off the lily and the flower, 10:45.
+  NEW CHECK: DIRECT-58 compares live 5-1 to 5-4 and 4-9 with the join, every difference listed; the lead reads the list before release. ENG-W5D cd03e2753: the false-ground tool now looks from play's own view; next also from the air and the vine. World 5's floors are being re-read; the old zeros stay UNPROVEN.
+  AFTER THIS RELEASE: 5-4 may have two false banks (x 13,230 and 15,749, live, being read).
 
 ## Lanes (all on Opus 5.6; all running from 6:26 AM 12-23 but the resting ones)
 DIRECT-55 session_01FhBbYMTA8EL4Qp4ya7AH7K | DIRECT-56 session_01FhBbYKFw9T7FoCtTwYtyMt | DIRECT-57 session_01FhBbYNQ57hHgAAczi5PGfS | DIRECT-58 session_01FhBbYM5cpzCauXkxtV3aSX |
