@@ -189,7 +189,7 @@ export interface PieceHost {
   /** he is thrown up at `up` px/s, and across at `vx` (unset: as he goes): a launch, never cut short as a tapped jump is */
   toss?(up: number, vx?: number): void;
   // [/ENG-W6HERD]
-  /** the view: its left and top in world px and its size in screen px, and the zoom (a 'screen' piece maps world to screen by it) */
+  /** the view: its left and top AND ITS SIZE in world px (never divide it by the zoom again), and the zoom (a 'screen' piece maps world to screen by it) */
   readonly view: { readonly x: number; readonly y: number; readonly w: number; readonly h: number; readonly zoom: number };
 }
 
@@ -245,6 +245,8 @@ export interface StagePiece {
   hurts?(host: PieceHost): PieceHurt | null;
   /** is (x, y) in rising air this piece blows now (4-6's wake, pieces/divePiece.ts): an open leaf there is lifted (engine.ts glideLift) */
   lifts?(x: number, y: number): boolean;
+  /** (ENG-LIGHT) what of the view this piece paints over whole and solid, behind the ground (world px, pushed onto `out`): nothing of the backdrop is drawn under it */
+  covers?(host: PieceHost, out: import('./protoArt.ts').WaterCover[]): void;
   /** the lights this piece cuts in the dark veil this frame (world px, pushed onto `out`): Dot's lamp (pieces/lampPiece.ts). Returns the
    *  veil's strongest strength it allows while it lights (the grotto's faint glow: 1 - LAMP.ambient), or nothing */
   veil?(host: PieceHost, out: import('./lightField.ts').VeilLight[]): number | void;

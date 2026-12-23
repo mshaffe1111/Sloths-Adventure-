@@ -192,7 +192,7 @@ export class PlankPiece implements StagePiece {
   }
 
   draw(ctx: CanvasRenderingContext2D, _layer: PieceLayer, host: PieceHost) {
-    const v = host.view, x0 = v.x - 160, x1 = v.x + v.w / v.zoom + 160;
+    const v = host.view, x0 = v.x - 160, x1 = v.x + v.w + 160;
     for (const b of this.boards) if (b.p.x + b.p.width > x0 && b.p.x < x1) this.hung(ctx, b, v.y - 20);
     for (const w of this.walks) {
       const p = w.p;

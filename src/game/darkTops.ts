@@ -20,15 +20,21 @@ export function rimAt(lit: number): number {
   const u = Math.max(0, Math.min(1, (DARK_TOPS.gone - lit) / (DARK_TOPS.gone - DARK_TOPS.full)));
   return u * u * (3 - 2 * u);
 }
+const without = (open: Array<[number, number]>, a: number, b: number): Array<[number, number]> => open.flatMap(([l, r]) => (a >= r || b <= l ? [[l, r]] : [[l, a], [b, r]]) as Array<[number, number]>).filter(([l, r]) => r - l > 24);
+/** a water as it lies now: its two ends and its top */
+export interface DarkWater { x0: number; x1: number; y: number }
 /** the parts of a top the glow may promise him: none under a higher ground over it, none of a water's bed or a floor the tide is over; nor of what breaks, throws or moves
  *  under him (only 'solid'), nor of what a piece of the stage's own is (`kit`: an animal's back sinks, a mud wall is dug away) */
-export function openTop(p: DarkTop, all: readonly DarkTop[]): Array<[number, number]> {
+export function openTop(p: DarkTop, all: readonly DarkTop[], waters: readonly DarkWater[] = []): Array<[number, number]> {
   if (p.type !== 'solid' || p.art === 'kit' || p.bed || p.broken || p.mud || p.tide === 'under') return [];
   let open: Array<[number, number]> = [[p.x, p.x + p.width]];
   for (const q of all) {
     if (q === p || q.broken || q.y >= p.y || q.y + q.height <= p.y - 2 || q.x >= p.x + p.width || q.x + q.width <= p.x) continue;
-    open = open.flatMap(([l, r]) => (q.x >= r || q.x + q.width <= l ? [[l, r]] : [[l, q.x], [q.x + q.width, r]]) as Array<[number, number]>).filter(([l, r]) => r - l > 24);
+    open = without(open, q.x, q.x + q.width);
   }
+  // (nor anything under a water's top, whatever it is called: a bed under plain gray is not marked `bed`, and glowed, a line of grass at the bottom of the water that costs him
+  //  a heart: SCOUT-W6, 12-23)
+  for (const w of waters) if (p.y > w.y) open = without(open, w.x0, w.x1);
   return open;
 }
 
@@ -67,16 +73,17 @@ function rimStrip(): HTMLCanvasElement | null {
 export function warmDarkTops(): void { rimStrip(); }
 
 /** lay them over the veil (view px): `lit`: how lit a world point is; `a`: how much of them there is; `ownLight`: the night he lights himself */
-export function drawDarkTops(ctx: CanvasRenderingContext2D, tops: readonly DarkTop[], v: { x: number; y: number; w: number; h: number }, lit: (x: number, y: number) => number, a: number, ownLight = false): void {
+export function drawDarkTops(ctx: CanvasRenderingContext2D, tops: readonly DarkTop[], v: { x: number; y: number; w: number; h: number }, lit: (x: number, y: number) => number, a: number, ownLight = false, waters: readonly DarkWater[] = []): void {
   if (ownLight) a *= DARK_TOPS.breath;
   if (a <= 0.01) return;
   const c = rimStrip();
   if (!c) return;
-  const was = ctx.globalAlpha, { step, end } = DARK_TOPS;
+  const was = ctx.globalAlpha, q0 = ctx.imageSmoothingQuality, { step, end } = DARK_TOPS;
+  ctx.imageSmoothingQuality = 'low';
   for (const p of tops) {
     if (ownLight && p.height < DARK_TOPS.earth) continue;
     if (p.y < v.y - RIM.h || p.y > v.y + v.h + RIM.h || p.x > v.x + v.w || p.x + p.width < v.x) continue;
-    for (const [l, r] of openTop(p, tops)) {
+    for (const [l, r] of openTop(p, tops, waters)) {
       const lay = (x0: number, x1: number, k: number) => {
         if (k < 0.02) return;
         ctx.globalAlpha = was * k;
@@ -99,4 +106,5 @@ export function drawDarkTops(ctx: CanvasRenderingContext2D, tops: readonly DarkT
     }
   }
   ctx.globalAlpha = was;
+  ctx.imageSmoothingQuality = q0;
 }

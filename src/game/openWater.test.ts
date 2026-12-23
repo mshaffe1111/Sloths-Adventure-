@@ -20,7 +20,7 @@ import { MUD_TOY, SWIM_ROW, SWIM_TOY, SWIM_TOYS, twoRow, TWO_WATERS_TOY } from '
 import { aboveGray, GRAY_ANKLE, GRAY_HOLD, GRAY_UNDER, graySwum, MUD, mudStart, mudStep, OPEN_FEEL, poolOf, swimView, type OpenWaterRow } from './openWater.ts';
 import { SWIM, swimStep, type CalmPool, type SwimState } from './swim.ts';
 import { validateStage } from './levelCheck.ts';
-import { paintWater, shore, topRuns, WATER_FRAMES, type WaterFrame } from './openWaterArt.ts';
+import { drawClearSteps, paintWater, shore, topRuns, WATER_FRAMES, type WaterFrame } from './openWaterArt.ts';
 import { setDifficulty } from './difficulty.ts';
 import { FORGIVE, PHYS } from './physics.ts';
 import { LedgeMemory } from './fallPrice.ts';
@@ -254,6 +254,19 @@ test('the mud costs only in full gray, the same price; he is back on the last ro
     assert.equal(w.front(0), undefined, 'clear again');
     assert.ok(r.p.y < TOP, `on dry wood, at ${Math.round(r.p.x)},${Math.round(r.p.y)}`);
   });
+  // (put back on a deck past its point, where it would start at once: he may stand there as long as he likes, and it comes only when he has moved. It came on under him, and his next leap
+  //  cost him another heart: 6-4, READ-2)
+  onToy(MUD_TOY, () => {
+    const r = new RealPlay(MUD_TOY, 1), w = water(r), row = w.rows.find((q) => q.mud)!, x = row.x0 + 420, hp = r.p.hp;
+    (row.mud as { at: number }).at = row.mud!.from === 'left' ? x - 200 : x + 200;
+    r.e.platforms = [...r.platforms, { id: 99002, x: x - 200, y: row.y - 30, width: 400, height: 24, type: 'solid' } as Platform];
+    r.stand(x, row.y - 30);
+    w.respawn((r.e as unknown as { pieceHost: never }).pieceHost);
+    run(r, 600, {});
+    assert.ok(w.front(w.rows.indexOf(row)) === undefined && r.p.hp === hp, 'twenty seconds where he was put back, and no gray');
+    run(r, 12, { right: true });
+    assert.ok(w.front(w.rows.indexOf(row)) !== undefined, 'he has moved: it comes');
+  });
   // (a shelf he waded on under the water, and no other ground since: his last rest, not the shelf)
   const st = layDirect(threadFixtureLevel(SWIM_TOY), lay(SWIM_TOY)('normal'), 'normal'), shelf = st.platforms.find((p) => p.bed)!;
   const mem = new LedgeMemory(st.platforms);
@@ -465,4 +478,19 @@ test('a shore bank hung over the water\'s end is land: the veil and the white to
   // (a tide moves the row's top: under the bank's foot it runs on to the land)
   assert.deepEqual(top([hung], 1300), [[360, 16060]]);
   assert.deepEqual(top([hung], 1000), [[360, 15880]]);
+});
+
+test('a tree that stands in the water is no bed, however tall: the floor under it is one sand from bank to bank, and none lies on the tree (6-8, DIRECT-68)', () => {
+  const P = (id: number, x: number, y: number, width: number, height: number, more: Partial<Platform> = {}): Platform => ({ id, x, y, width, height, type: 'solid', ...more });
+  const pool = { kind: 'clear' as const, x0: 0, x1: 2300, y: 4700, bed: 5110 }, floor = P(1, 0, 5110, 2300, 400, { bed: true });
+  const stump = (more: Partial<Platform>) => bedsOf(pool, [floor, P(2, 890, 4900, 80, 210, more)]).map((b) => [b.w0, b.w1, b.y]);
+  assert.deepEqual(stump({ art: 'claw' }), [[0, 2300, 5110]]);
+  assert.ok(stump({}).length > 1, 'a rock of the same size has its own sand');
+});
+
+test('the veil goes on in under a bank\'s lip inside a water, from the higher floor down to the lower, and nowhere else (6-4, READ-2: dark boxes with ruled sides)', () => {
+  const at: number[][] = [], ctx = { fillStyle: '', fillRect: (...q: number[]) => { at.push(q); } } as unknown as CanvasRenderingContext2D;
+  const bed = (w0: number, w1: number, y: number) => ({ x0: w0, x1: w1, w0, w1, y }), v = { x0: 0, x1: 2000, y0: 600, y1: 1200 };
+  drawClearSteps(ctx, { kind: 'clear', x0: 0, x1: 2000, y: 700, bed: 1100 }, [bed(0, 500, 800), bed(500, 900, 1100), bed(900, 1400, 850), bed(1400, 2000, 840)], v);
+  assert.deepEqual(at, [[430, 808, 70, 300], [900, 858, 70, 250]]);
 });
