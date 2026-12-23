@@ -21,3 +21,29 @@ CURED: ENG-LIGHT d3fd49ac08533d78ceb275bf8f0ecd5e201dcb47 joined in a scratch co
 5-6-sideways-normal 9 RED [] LOOK []
 5-6-upright-normal 9 RED [] LOOK []
 (5-5 upright 6360: looked at, flowers over the mist)
+
+CURED, the rest: Easy on 5-5 and 5-6 (joined as above), both settings on 5-8 (ddcdf57c07748e2aff27f88307cd695526991e36) and 5-9 (9015a81c59a008ae0e9a4d1e153a58a7d4f4c826), each joined with the same light cut
+5-8 upright normal 46 gaps that kill, 0 RED
+5-8 sideways normal 46 gaps that kill, 0 RED
+PASS
+5-9 upright normal 2 gaps that kill, 0 RED
+5-9 sideways normal 2 gaps that kill, 0 RED
+PASS
+RED 5-5 upright easy gap 6120 to 6730, floors at 2420 and 2292: false ground at 2354 on 0.48 of it, 145 px unbroken, force 94 (a floor here 171), seen in the air, 0.65 of the way
+known, looked at (flowers over the mist): 5-5 upright easy gap 6360 to 6730, floors at 2146 and 2292: false ground at 2108 on 0.45 of it, 144 px unbroken, force 86 (a floor here 0), seen in the air, 0.3 of the way
+LOOK 5-5 sideways easy gap 6120 to 6730, floors at 2420 and 2292: false ground at 2230 on 0.42 of it, 135 px unbroken, force 98 (a floor here 131), seen in the air, 0.65 of the way
+LOOK 5-5 sideways easy gap 6360 to 6730, floors at 2146 and 2292: false ground at 2082 on 0.42 of it, 130 px unbroken, force 122 (a floor here 150), seen in the air, 0.65 of the way
+RED 5-5 upright easy gap 18373 to 18563, floors at 908 and 948: false ground at 842 on 0.86 of it, 136 px unbroken, force 90 (a floor here 89), seen from its far end
+LOOK 5-5 upright easy gap 19878 to 20093, floors at 914 and 914: a ledge painted over his feet at 812 on 0.71 of it, 128 px unbroken, force 80 (a floor here 117), seen in the air, 0.3 of the way
+5-5 upright easy 16 gaps that kill, 2 RED
+5-5 sideways easy 16 gaps that kill, 0 RED
+RED: 2
+5-6 upright easy 9 gaps that kill, 0 RED
+5-6 sideways easy 9 gaps that kill, 0 RED
+PASS
+5-8 upright easy 28 gaps that kill, 0 RED
+5-8 sideways easy 28 gaps that kill, 0 RED
+PASS
+5-9 upright easy 1 gaps that kill, 0 RED
+5-9 sideways easy 0 gaps that kill, 0 RED
+PASS
