@@ -269,6 +269,9 @@ export interface StagePiece {
    * it does. While any piece carries him no life is lost and no fall sets him back (the engine, carryPieces)
    */
   carry?(host: PieceHost): boolean;
+  /** [ENG-W6LIGHTS] it is ROCK to him from below and from the side: asked each step once he has moved and before the floors are read (where a run's rock holds him too, mossBody.ts), it puts him
+   *  out of itself: his x, y, vx, vy (pieces/ceilingPiece.ts) */
+  rock?(host: PieceHost): void;
   /**
    * draws HIM this frame in a pose of this piece's own (4-7's moss: his painted slide frames turned to the slope, pieces/mossPiece.ts), in
    * place of the standard hero: true when it drew him. Asked where the engine draws him, after a kit's own poses; the first piece that
