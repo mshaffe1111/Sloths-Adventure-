@@ -1,86 +1,88 @@
-DIRECT-52, Wed 12-23 16:29 ET. hands.mjs 30 all: R = always the stones, L = always the stair, none = each storey as he likes
-R sure, right        up 30/30  71.1 s (70.9-71.3)  falls 0.0  went under him 0.0  petals 27.8  longest still 2  waits 33.1 of 0.53 s (max 1.4)
-                     s/storey 2.2 3 4.2 5.3 5.4 3.5 2.2 6.6 5.4 4.1 3.6 4.6 5.4 6 9.5
+DIRECT-52, Wed 12-23 16:42 ET. hands.mjs 30 all: R = always the stones, L = always the stair, none = each storey as he likes
+R sure, right        up 30/30  71 s (70.8-71.2)  falls 0.0  went under him 0.0  petals 27.8  longest still 2  waits 33.1 of 0.53 s (max 1.4)
+                     s/storey 2.2 3 4.2 5.3 5.4 3.5 2.2 6.6 5.4 4.1 3.6 4.6 5.4 5.9 9.5
                      falls    0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0
-R ordinary           up 30/30  78.2 s (76.8-80)  falls 0.0  went under him 0.0  petals 27.5  longest still 2  waits 24.7 of 0.28 s (max 1.02)
-                     s/storey 3 3 4.7 5.2 5.3 3.8 3 7.1 5.3 4.9 3.8 5.2 5.8 7 9.8
+R sure, left         up 30/30  76.8 s (76.6-76.9)  falls 0.0  went under him 0.0  petals 28.5  longest still 2  waits 33.1 of 0.53 s (max 1.4)
+                     s/storey 2.2 3 4.2 5.4 5.4 3.5 2.2 6.6 5.4 4.1 3.6 4.7 5.4 11.7 9.5
                      falls    0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0
-R child, knows it    up 30/30  98.3 s (93.3-102.7)  falls 0.0  went under him 0.0  petals 27.8  longest still 3.2  waits 10.9 of 0.18 s (max 0.62)
-                     s/storey 3.6 3.9 6.1 6.3 5.9 4 3.8 9 6.4 6.6 4.2 6.1 7.2 13.3 11
+R ordinary           up 30/30  78.1 s (76.7-79.9)  falls 0.0  went under him 0.0  petals 27.5  longest still 2  waits 24.7 of 0.28 s (max 1.02)
+                     s/storey 3 3 4.7 5.2 5.3 3.8 3 7.1 5.3 4.9 3.8 5.2 5.8 6.9 9.8
                      falls    0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0
-R child, first time  up 30/30  219.4 s (156.1-310.9)  falls 11.9  went under him 16.7  petals 27.6  longest still 4.3  waits 0.0 of 0 s (max 0)
-                     s/storey 5.8 5.7 14 12.3 12 4.1 5.9 26.9 13.7 9.7 4.3 10.9 10.9 14.7 26.2
-                     falls    0.4 0.3 1.1 0.9 0.8 0.0 0.3 1.9 1.1 0.7 0.0 0.6 1.0 0.1 2.7
- sure, left          up 30/30  149.1 s (148.4-149.5)  falls 0.0  went under him 0.0  petals 18.0  longest still 2.8  waits 0.0 of 0 s (max 0)
-                     s/storey 6.4 5.5 10.4 10.4 10.8 3.8 6.4 12.2 10.5 10.6 10.9 10.3 10.8 11.6 18.5
+R child, knows it    up 30/30  98.2 s (93.1-102.4)  falls 0.0  went under him 0.0  petals 27.8  longest still 3.2  waits 10.9 of 0.18 s (max 0.62)
+                     s/storey 3.6 3.9 6.1 6.3 5.9 4 3.8 9 6.4 6.6 4.2 6.1 7.2 13.1 11
                      falls    0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0
-L ordinary           up 30/30  175.7 s (173-179.4)  falls 0.0  went under him 0.0  petals 15.6  longest still 4  waits 0.0 of 0 s (max 0)
-                     s/storey 7.2 6.6 12.4 12.4 12.5 3.9 7.2 14.2 12.4 12.4 12.8 11.9 12.7 13.6 21.8
+R child, first time  up 30/30  223.6 s (157.4-310.7)  falls 12.7  went under him 17.4  petals 27.6  longest still 4.3  waits 0.0 of 0 s (max 0)
+                     s/storey 5.6 5.8 12.5 12.3 13.1 4.2 5.8 22.5 13.8 9.5 4.2 13.7 9.8 16.5 26.4
+                     falls    0.4 0.5 1.1 1.1 1.1 0.0 0.2 1.7 1.4 0.6 0.0 0.9 0.9 0.1 2.8
+L sure, right        up 30/30  149.4 s (148.7-149.8)  falls 0.0  went under him 0.0  petals 18.0  longest still 2.8  waits 0.0 of 0 s (max 0)
+                     s/storey 6.4 5.5 10.4 10.4 10.8 4 6.4 12.2 10.5 10.6 10.9 10.3 10.8 11.6 18.5
                      falls    0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0
-L child, knows it    up 30/30  206.1 s (198.3-210.3)  falls 0.0  went under him 0.0  petals 12.4  longest still 4.6  waits 0.0 of 0 s (max 0)
-                     s/storey 8.1 7.9 14.8 14.8 15.1 4.1 8.1 16.8 14.6 15.3 15 14 15.1 16.4 24.5
+L sure, left         up 30/30  149.4 s (148.7-149.8)  falls 0.0  went under him 0.0  petals 18.0  longest still 2.8  waits 0.0 of 0 s (max 0)
+                     s/storey 6.4 5.5 10.4 10.4 10.8 4 6.4 12.2 10.5 10.6 10.9 10.3 10.8 11.6 18.5
                      falls    0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0
-L child, first time  up 30/30  243 s (232.3-259)  falls 0.0  went under him 0.0  petals 7.0  longest still 6  waits 0.0 of 0 s (max 0)
-                     s/storey 8.6 9.1 18 17.5 18.1 4.6 9.6 20.4 17.6 17.4 18.3 16.4 17.1 19.9 28.8
+L ordinary           up 30/30  176 s (173.3-179.7)  falls 0.0  went under him 0.0  petals 15.6  longest still 4  waits 0.0 of 0 s (max 0)
+                     s/storey 7.2 6.6 12.4 12.4 12.5 4.2 7.2 14.2 12.4 12.4 12.8 11.9 12.7 13.6 21.8
                      falls    0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0
- ordinary            up 30/30  98.1 s (77.6-127.2)  falls 0.0  went under him 0.0  petals 26.5  longest still 4.9  waits 20.2 of 0.29 s (max 0.93)
-                     s/storey 3.2 3.9 4.8 5.3 5.3 3.8 3 7.3 5.4 5 3.9 12.8 9.9 8.7 9.9
+L child, knows it    up 30/30  205.8 s (200.2-209.4)  falls 0.0  went under him 0.0  petals 12.6  longest still 5.5  waits 0.0 of 0 s (max 0)
+                     s/storey 8 7.9 14.6 14.6 15.1 4.9 8 16.6 14.6 15 15.3 14 14.9 16.1 24.5
                      falls    0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0
- child, knows it     up 30/30  120.1 s (98.2-151.8)  falls 0.0  went under him 0.0  petals 24.9  longest still 6.3  waits 8.4 of 0.16 s (max 0.62)
-                     s/storey 4.4 4.3 6.7 6.7 6.9 4.1 4.6 10.4 6.7 6.8 4.6 6.9 8.2 13.6 12
+L child, first time  up 30/30  243.3 s (229.3-252.6)  falls 0.0  went under him 0.0  petals 7.0  longest still 5.7  waits 0.0 of 0 s (max 0)
+                     s/storey 8.7 10 16.7 17 18.4 5.6 9.7 19.6 17.1 18 18.4 16.3 17.4 18.7 29.7
                      falls    0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0
- child, first time   up 30/30  248.7 s (166.8-308.7)  falls 4.1  went under him 5.9  petals 18.0  longest still 6.7  waits 0.0 of 0 s (max 0)
-                     s/storey 5.5 8.8 17.1 16.7 17.4 4.3 8.2 24.7 18.3 18.5 6.2 16.8 20.5 20.2 29.9
-                     falls    0.1 0.2 0.3 0.3 0.4 0.0 0.2 0.6 0.6 0.4 0.0 0.4 0.2 0.0 0.5
+ sure, right         up 30/30  71 s (70.8-71.2)  falls 0.0  went under him 0.0  petals 27.8  longest still 2  waits 33.1 of 0.53 s (max 1.4)
+                     s/storey 2.2 3 4.2 5.3 5.4 3.5 2.2 6.6 5.4 4.1 3.6 4.6 5.4 5.9 9.5
+                     falls    0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0
+ sure, left          up 30/30  149.4 s (148.7-149.8)  falls 0.0  went under him 0.0  petals 18.0  longest still 2.8  waits 0.0 of 0 s (max 0)
+                     s/storey 6.4 5.5 10.4 10.4 10.8 4 6.4 12.2 10.5 10.6 10.9 10.3 10.8 11.6 18.5
+                     falls    0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0
+ ordinary            up 30/30  98.1 s (77.5-127.4)  falls 0.0  went under him 0.0  petals 26.5  longest still 4.9  waits 20.2 of 0.29 s (max 0.93)
+                     s/storey 3.2 3.9 4.8 5.3 5.3 3.8 3 7.3 5.4 5 3.9 12.8 9.9 8.5 9.9
+                     falls    0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0
+ child, knows it     up 30/30  126.7 s (98-151.6)  falls 0.0  went under him 0.0  petals 25.3  longest still 6.3  waits 8.1 of 0.16 s (max 0.65)
+                     s/storey 4.6 4.4 6.8 6.7 7 4.1 5.2 10.5 6.7 7.6 4.6 7 11 13.6 12.2
+                     falls    0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0
+ child, first time   up 30/30  243.3 s (180.6-294.4)  falls 4.5  went under him 6.2  petals 17.8  longest still 6.7  waits 0.0 of 0 s (max 0)
+                     s/storey 8 8.8 20 15.9 21.1 5.7 8.9 20.4 16.8 17.2 6.8 16.9 20 20.8 30.7
+                     falls    0.1 0.2 0.5 0.4 0.6 0.0 0.1 0.5 0.3 0.4 0.0 0.4 0.3 0.1 0.6
 EASY
-R ordinary           up 30/30  87 s (85.4-90.5)  falls 0.0  went under him 0.0  petals 27.2  longest still 2.5  waits 31.8 of 0.44 s (max 1.5)
-                     s/storey 3 3.5 5.3 6 6.3 4.3 3 8.1 6.1 5.4 4.3 5.7 6.4 7.4 11.3
+R ordinary           up 30/30  86.9 s (85.3-90.4)  falls 0.0  went under him 0.0  petals 27.2  longest still 2.5  waits 31.8 of 0.44 s (max 1.5)
+                     s/storey 3 3.5 5.3 6 6.3 4.3 3 8.1 6.1 5.4 4.3 5.7 6.4 7.3 11.3
                      falls    0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0
-R child, knows it    up 30/30  104.1 s (96.9-109.3)  falls 0.0  went under him 0.0  petals 27.5  longest still 3.6  waits 19.4 of 0.30 s (max 1.1)
-                     s/storey 3.9 3.9 5.9 6.5 6.4 4.5 3.7 9.1 6.4 6.5 4.6 6.7 7.2 15 11.8
+R child, knows it    up 30/30  103.4 s (99.1-109.1)  falls 0.0  went under him 0.0  petals 27.4  longest still 3.6  waits 18.8 of 0.32 s (max 1.1)
+                     s/storey 4.3 3.8 6 6.4 6.3 4.5 3.8 9.1 6.3 6.5 4.5 6.3 6.9 14.8 11.8
                      falls    0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0
-R child, first time  up 30/30  131 s (125.2-142.4)  falls 0.1  went under him 0.0  petals 27.2  longest still 5.1  waits 0.0 of 0 s (max 0)
-                     s/storey 5.5 5 7.8 8.4 8.6 7.7 5.9 12.4 8.7 8.1 5 8.1 9.5 15.4 14.8
+R child, first time  up 30/30  135.1 s (126.4-144.1)  falls 0.1  went under him 0.0  petals 27.4  longest still 4.8  waits 0.0 of 0 s (max 0)
+                     s/storey 5.3 5.3 8 8.9 8.7 7.6 6.2 12.4 8.5 8.1 5.2 8.7 9.6 16.7 15.7
                      falls    0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0
-L ordinary           up 30/30  175.9 s (172.7-179.3)  falls 0.0  went under him 0.0  petals 17.4  longest still 3.9  waits 0.0 of 0 s (max 0)
-                     s/storey 7.2 6.5 12.1 12.3 12.9 4.4 7.2 14.1 12.4 12.3 12.7 11.9 12.9 13.6 21.1
+L ordinary           up 30/30  176.2 s (173-179.6)  falls 0.0  went under him 0.0  petals 17.4  longest still 3.9  waits 0.0 of 0 s (max 0)
+                     s/storey 7.2 6.5 12.1 12.3 12.9 4.7 7.1 14.1 12.4 12.3 12.7 11.8 12.9 13.6 21.1
                      falls    0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0
-L child, knows it    up 30/30  205.4 s (198.6-212.4)  falls 0.0  went under him 0.0  petals 16.8  longest still 5.4  waits 0.0 of 0 s (max 0)
-                     s/storey 8.7 8 14.2 14.1 14.9 4.6 8 16.4 14.9 14.8 15.2 13.5 14.9 15.8 24.7
+L child, knows it    up 30/30  206.1 s (199.8-210.9)  falls 0.0  went under him 0.0  petals 16.6  longest still 5.1  waits 0.0 of 0 s (max 0)
+                     s/storey 8.1 7.8 14.9 14.6 15 5 8 16.8 14.8 15 15 13.8 14.7 16.3 24.8
                      falls    0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0
-L child, first time  up 30/30  247.5 s (237.1-261.5)  falls 0.0  went under him 0.0  petals 14.7  longest still 5.8  waits 0.0 of 0 s (max 0)
-                     s/storey 8.8 9.8 18.1 18 18.1 7.9 9.4 20.1 17.5 18.3 17.9 16 17.8 19 28.6
+L child, first time  up 30/30  247.4 s (237.4-261.7)  falls 0.0  went under him 0.0  petals 14.9  longest still 6.5  waits 0.0 of 0 s (max 0)
+                     s/storey 9.7 9.5 17.7 17.9 18.4 8.4 9.2 20.1 17.8 18.6 17.9 16.1 17.9 18.3 28.2
                      falls    0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0
 one storey more (?spare), and the first third as the page opens
-R sure, right        up 10/10  77 s (77-77.2)  falls 0.0  went under him 0.0  petals 30.1  longest still 2  waits 37.2 of 0.53 s (max 1.4)
-                     s/storey 2.2 3 4.2 5.4 5.4 3.5 2.2 6.6 5.4 6 4.1 3.6 4.7 5.4 6 9.5
+R sure, right        up 10/10  76.9 s (76.9-77.1)  falls 0.0  went under him 0.0  petals 30.1  longest still 2  waits 37.2 of 0.53 s (max 1.4)
+                     s/storey 2.2 3 4.2 5.4 5.4 3.5 2.2 6.6 5.4 6 4.1 3.6 4.7 5.4 5.9 9.5
                      falls    0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0
-node:events:497
-      throw er; // Unhandled 'error' event
-      ^
-
-Error: write EPIPE
-    at afterWriteDispatched (node:internal/stream_base_commons:159:15)
-    at writeGeneric (node:internal/stream_base_commons:150:3)
-    at Socket._writeGeneric (node:net:967:11)
-    at Socket._write (node:net:979:8)
-    at writeOrBuffer (node:internal/streams/writable:572:12)
-    at _write (node:internal/streams/writable:501:10)
-    at Writable.write (node:internal/streams/writable:510:10)
-    at console.value (node:internal/console/constructor:303:16)
-    at console.log (node:internal/console/constructor:405:26)
-    at file:///home/user/Sloths-Adventure-/reference/qa-reports/DIRECT-72/water/hands.mjs:50:11
-Emitted 'error' event on Socket instance at:
-    at emitErrorNT (node:internal/streams/destroy:170:8)
-    at emitErrorCloseNT (node:internal/streams/destroy:129:3)
-    at process.processTicksAndRejections (node:internal/process/task_queues:89:21) {
-  errno: -32,
-  code: 'EPIPE',
-  syscall: 'write'
-}
-
-Node.js v22.24.0
+R sure, left         up 10/10  82.8 s (82.6-82.8)  falls 0.0  went under him 0.0  petals 30.1  longest still 2  waits 37.0 of 0.53 s (max 1.4)
+                     s/storey 2.3 3 4.2 5.3 5.4 3.5 2.2 6.6 5.4 6 4.1 3.6 4.7 5.4 11.7 9.5
+                     falls    0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0
+R ordinary           up 10/10  85 s (83.1-86.2)  falls 0.0  went under him 0.0  petals 29.5  longest still 2  waits 27.9 of 0.27 s (max 0.97)
+                     s/storey 3 3 4.7 5.3 5.4 3.8 3 7.2 5.3 6.3 4.9 3.8 5.3 5.8 7.2 9.6
+                     falls    0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0
+R child, knows it    up 10/10  104.8 s (100.5-111.9)  falls 0.0  went under him 0.0  petals 29.1  longest still 2.6  waits 12.5 of 0.16 s (max 0.58)
+                     s/storey 3.8 3.8 5.8 6.3 5.8 4 4 9.2 5.9 7.8 5.7 4.4 5.7 7.1 13.1 10.5
+                     falls    0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0
+R child, first time  up 10/10  248.9 s (182-301.4)  falls 13.3  went under him 18.0  petals 29.3  longest still 3.9  waits 0.0 of 0 s (max 0)
+                     s/storey 7.3 4.5 18.6 13.7 14.8 4 5.8 22.6 10 10.8 7.8 4.3 7.4 17.6 16.2 30.3
+                     falls    0.5 0.3 0.9 1.2 1.2 0.0 0.3 2.0 0.6 0.7 0.2 0.0 0.4 1.7 0.1 3.2
 R sure, right        up 30/30  23.6 s (23.5-23.7)  falls 0.0  went under him 0.0  petals 9.0  longest still 2  waits 11.0 of 0.52 s (max 1.4)
+                     s/storey 2.3 3 4.2 5.4 5.4 3.5
+                     falls    0.0 0.0 0.0 0.0 0.0 0.0
+R sure, left         up 30/30  23.6 s (23.5-23.7)  falls 0.0  went under him 0.0  petals 9.0  longest still 2  waits 11.0 of 0.52 s (max 1.4)
                      s/storey 2.3 3 4.2 5.4 5.4 3.5
                      falls    0.0 0.0 0.0 0.0 0.0 0.0
 R ordinary           up 30/30  25.6 s (24.8-28.3)  falls 0.0  went under him 0.0  petals 9.0  longest still 1.9  waits 7.9 of 0.24 s (max 0.98)
@@ -92,3 +94,18 @@ R child, knows it    up 30/30  31.4 s (29.1-33.5)  falls 0.0  went under him 0.0
 R child, first time  up 30/30  64.1 s (37.5-104.6)  falls 3.6  went under him 5.5  petals 8.9  longest still 3.9  waits 0.0 of 0 s (max 0)
                      s/storey 5.8 5.6 14 13.3 14.6 4.2
                      falls    0.6 0.2 1.1 0.7 1.0 0.0
+ sure, right         up 30/30  23.6 s (23.5-23.7)  falls 0.0  went under him 0.0  petals 9.0  longest still 2  waits 11.0 of 0.52 s (max 1.4)
+                     s/storey 2.3 3 4.2 5.4 5.4 3.5
+                     falls    0.0 0.0 0.0 0.0 0.0 0.0
+ sure, left          up 30/30  47.5 s (47.3-47.8)  falls 0.0  went under him 0.0  petals 8.0  longest still 2.8  waits 0.0 of 0 s (max 0)
+                     s/storey 6.4 5.4 10.4 10.4 10.8 4
+                     falls    0.0 0.0 0.0 0.0 0.0 0.0
+ ordinary            up 30/30  30.8 s (24.7-37.3)  falls 0.0  went under him 0.0  petals 8.9  longest still 5  waits 6.8 of 0.25 s (max 0.98)
+                     s/storey 3.1 4.3 4.8 5.5 5.3 3.8
+                     falls    0.0 0.0 0.0 0.0 0.0 0.0
+ child, knows it     up 30/30  36.4 s (29.5-60.8)  falls 0.0  went under him 0.0  petals 8.7  longest still 5.3  waits 2.4 of 0.17 s (max 0.53)
+                     s/storey 4.6 5.1 6.5 6.5 6.9 4.1
+                     falls    0.0 0.0 0.0 0.0 0.0 0.0
+ child, first time   up 30/30  81 s (47.1-130.2)  falls 1.3  went under him 1.9  petals 6.9  longest still 6.4  waits 0.0 of 0 s (max 0)
+                     s/storey 9 10 18.9 16.3 19.2 4.5
+                     falls    0.1 0.2 0.4 0.4 0.3 0.0

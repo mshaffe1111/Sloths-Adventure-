@@ -22,7 +22,7 @@ The heart is SCOUT-W7's first idea, "the same stones, over and over"; the turn i
 | 7-9 | **2nd: the sides are changed,** so "right is quick" is no longer true, he has to look. In 8 they cross the water twice | |
 | 10-11 | the Sleepy One in the middle. A face again: now the nose is the short way, and he may choose | |
 | 12-13 | **3rd: one of the three comes out on the OTHER side of the water** (SCOUT-W7's: harder by looking, never by finer thumbs). The eyes in the wall say so a whole breath before; whoever only follows the beat hops into air. | |
-| **14** | **THE CRUX: over the nose the ladder has a gap.** He must first tread on the round stone, then get to the nose, be sneezed up, and the round stone comes out just where he flies. Or take the stair | |
+| **14** | **THE CRUX: over the nose the ladder has a gap.** He must first tread on the round stone, then get to the nose, be sneezed up, and the round stone comes out just where he flies. Or take the stair. The sneeze takes him 490 over the floor, 22 short of the stone at 512: at the old 530 one good lean carried him there past the whole question (`water/skip.mjs`, and my thumb on the engine) | |
 | 15 | the longest: nine stones, no floor between, two of them across the water | a real climb between the last sneeze and the bird |
 | top | the great bird. He takes its feet, one breath, and it goes up. THE | |
 
@@ -42,11 +42,12 @@ Storey 6 has only the nose. With single hops, as people will go, the stair is ab
 | quick | 71 s | 149 s | 0 / 0 |
 | ordinary | 78 | 176 | 0 / 0 |
 | child who knows it | 98 | 206 | 0 / 0 |
-| **child, first time** | 219 | 243 | **11.9 / 0**; each storey as he likes: 4.1 (your aim: 8 on the right, 4 on the left) |
+| **child, first time** | 224 | 243 | **12.7 / 0** (Easy 0.1); each storey as he likes: 4.5 (your aim: 8 on the right, 4 on the left) |
 
 - **The stones are harder than before for a first-timer:** nothing hangs under them any more, so a miss is the whole storey. He never looks and never learns, that is how I made him; a real child has the stair beside him.
 - **For a grown-up it is too easy as it stands,** 0 falls. The stones that cross in 8, 12 and 15 cost my hands nothing and may well cost a person something. Let Matt climb it first.
 - **He waits** 0.3 to 0.5 s at a time, longest 1.4, and never on a stone that goes from under him with nowhere to go (0 times in 90 climbs of the hands that look).
+- **Climbed by touch on the engine** (t-eng-w6leaf 7ad27e97e, 4:35 to 4:45 PM; `engine/storey14-by-touch.jpg`, still with the old throw): three noses one over another, and storey 14, upright, sideways and Easy: all to the top, 5 hearts. The nose throws 2.0 s after his tread, Easy 2.5.
 - Before a storey is changed: `clash.mjs`, `cheat.mjs`, `hands.mjs`.
 
 **In all:** foot 16*, wall 71, outside 16* (9.5 of it counted on the engine for the old plan), bird 18*: **2:01 for the quickest hand, 2:10 for an ordinary one.** * = a sum, 40 s of them. **Thin.** I call it 2:00 only when it is counted on the engine; if it falls short, one more storey after the ninth is ready (`?all&spare`: six stones, 6 s more for a quick hand, and nobody's turn above it changes).
@@ -56,7 +57,7 @@ Kept: the small birds; the row of six sills; the great bird; her note, at the fo
 **The name:** "Brown Vines" has no vine in it now. SCOUT-W7: hang dead brown ones on the plain side, thin and broken off, clearly nothing to hold; they say it was green once, and the water says it still is, inside. If they could be taken for a way up, leave them out. The words are yours.
 
 ## Ruled by the lead, 12-23, 3:56 PM
-1: a heart from storey 7 on, never on Easy, never after a sneeze. 2: yes, and nobody in the game says a word about it; if Matt doesn't laugh, it goes. 3: Matt's, asked once for the whole world. Harder by looking, not by finer thumbs, for the whole second half. Over 2:00 on the engine.
+1: a heart from storey 7 on, never on Easy, never after a sneeze. 2: yes, and nobody in the game says a word about the water ("Bless you." at the first nose is about the sneeze and stays, ruled 4:39 PM); if Matt doesn't laugh, it goes. 3: Matt's, asked once for the whole world. Harder by looking, not by finer thumbs, for the whole second half. Over 2:00 on the engine.
 
 ## What I had asked
 1. **What does a fall cost?** I propose: nothing in storeys 1 to 6, one heart from 7 on (your ruling for the old second wall), never on Easy, and never after a sneeze: the water sets him down.
