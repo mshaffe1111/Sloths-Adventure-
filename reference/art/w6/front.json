@@ -1,0 +1,11 @@
+{"note": "World 6's front, hour by hour (ART-W6, a first setting by eye from sheets/skies-*.jpg; front-light-mock.jpg shows it). bank: multiplied over ground, roots and front pieces, never over Pokey, Dot, the signs or the HUD. clear, gray: the water, its top and its foot. weather: what drifts in the air.",
+ "noon":    {"level": "6-1", "bank": "#fff8e6", "clear": ["#74efdc", "#22aaa4"], "gray": ["#66706b", "#4c5551"], "weather": "a few leaves, no fireflies"},
+ "white":   {"level": "6-2", "bank": "#fff0cc", "clear": ["#9cf2dc", "#3db4a8"], "gray": ["#857e66", "#645e49"], "weather": "nothing: the air stands still"},
+ "honey":   {"level": "6-3", "bank": "#f6cf8e", "clear": ["#86ead2", "#2ca79f"], "gray": ["#807257", "#5b4f36"], "weather": "slow gold dust"},
+ "copper":  {"level": "6-4", "bank": "#dd9068", "clear": ["#66dccf", "#23868c"], "gray": ["#775b54", "#523e3a"], "weather": "nothing, or a gull far off"},
+ "plum":    {"level": "6-5", "bank": "#a786c2", "clear": ["#6fdaf6", "#2a80c6"], "gray": ["#493c52", "#2f2739"], "weather": "a few fireflies, far off"},
+ "night":   {"level": "6-6", "bank": "#7490bd", "clear": ["#58e0de", "#17809a"], "gray": ["#2b323f", "#1a1f2a"], "weather": "none of its own: the only fireflies are the ones he can bump"},
+ "predawn": {"level": "6-7", "bank": "#aab7d0", "clear": ["#84eeee", "#2a9cb0"], "gray": ["#4d5260", "#363a45"], "weather": "low mist"},
+ "ink":     {"level": "6-8 foot", "bank": "#cfcbc4", "clear": ["#9cece4", "#52bcc0"], "gray": ["#747069", "#524f4a"], "weather": "nothing"},
+ "gold":    {"level": "6-8 top", "bank": "#ffd8a0", "clear": ["#a6f5cf", "#3dbba6"], "gray": ["#8d7683", "#66545f"], "weather": "petals"},
+ "roof":    {"level": "6-9", "bank": "#86a48c", "clear": ["#86f5c8", "#2aa57f"], "gray": ["#2b3832", "#1a2420"], "weather": "nothing in the dark; dust in a shaft of light"}}

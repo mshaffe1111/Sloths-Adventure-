@@ -67,6 +67,7 @@ def far_look(t, L):
         c = c * f * smooth(e, 0, 1)[None]; k = np.clip(c * amt, -1, 1)[..., None]; s = skyc[:c.shape[0]]
         skyc = np.concatenate([np.where(k > 0, s + (hx(col) - s) * k, s * (1 + k * .8)), skyc[c.shape[0]:]])
     m = smooth(Y, lo, hi) * up
+    if L.get('melt'): m = np.maximum(m, 1 - smooth(y, *L['melt']))  # (w6's tall trunks end flat where its sky begins: they melt into the light there)
     land = ramp(Y, L['land'])
     keep = L.get('keep', 0)
     if keep: c = t - Y[..., None]; land = land + c * keep
@@ -78,6 +79,10 @@ def far_look(t, L):
         wm = smooth(y, hz, hz + .01); wc = ramp(Y, L['water']); 
         if keep: wc = wc + (t - Y[..., None]) * keep
         out = out * (1 - wm[..., None]) + wc * wm[..., None]
+    if L.get('great'):  # another set's great near trees, dark, stood in front (cut by their own darkness, where nothing of them is cut off)
+        stem, roll, at, cols = L['great']; g = np.roll(tall(stem), -roll, 1); gy = lum(g); gm = 1 - smooth(gy, .27, .44)
+        gm = gm * (1 - smooth(np.arange(h)[:, None] / h, .80, .88)); e = np.minimum(np.arange(g.shape[1]), np.arange(g.shape[1])[::-1]); gm = (gm * smooth(e, 0, 40)[None])[..., None]
+        out[:, at:at + g.shape[1]] = out[:, at:at + g.shape[1]] * (1 - gm) + ramp(gy, cols) * gm
     for d in L.get('discs', []): 
         base = out; o2 = disc(out, d['x'] * w, d['y'] * h, d.get('r', 0), d['c'], d.get('glow', 0), d.get('g'), d.get('k', 1), d.get('core'))
         out = base * (1 - m[..., None] * 1) + o2 * m[..., None] if not d.get('all') else o2
@@ -100,10 +105,21 @@ def lanterns(a, spots):
         b[..., :3] = b[..., :3] * (1 - k) + lc * k; b[..., 3:] = np.maximum(b[..., 3:], k)
     return a
 
-def strip_look(src, flip, stops, keep, haze=None, hang=None):
+def wrecks(a, spots):
+    """our own painted canoe (props-made/w6c) as a wreck stuck in the flats, behind what the strip already has: (x of its middle, y of its foot, width, tilt, mirrored)"""
+    f = __import__('json').load(open('src/assets/w6to10/props-made/w6c.json')); f = (f.get('frames') or f)['canoe']
+    im = Image.open('src/assets/w6to10/props-made/w6c.webp').convert('RGBA').crop((f['x'], f['y'], f['x'] + f['w'], f['y'] + f['h']))
+    for x, y, w, tilt, flip in spots:
+        c = im.transpose(Image.FLIP_LEFT_RIGHT) if flip else im; c = c.resize((w, round(c.height * w / c.width)), Image.LANCZOS).rotate(-tilt if flip else tilt, Image.BICUBIC, expand=True)
+        b = Image.new('RGBA', (a.shape[1], a.shape[0])); b.paste(c, (x - c.width // 2, y - c.height)); b = np.asarray(b, float) / 255; b[y - 6:] = 0
+        k = a[..., 3:]; al = k + b[..., 3:] * (1 - k); a = np.dstack([(a[..., :3] * k + b[..., :3] * .8 * b[..., 3:] * (1 - k)) / np.maximum(al, 1e-4), al])
+    return a
+
+def strip_look(src, flip, stops, keep, haze=None, hang=None, wreck=None):
     a = load(BD + src.split('@')[0] + '.webp')
     if '@' in src: a = np.asarray(Image.fromarray((a * 255).astype('uint8')).resize((2113, H), Image.LANCZOS), float) / 255  # (a near strip's low roots, as a middle one: open country)
     a = a[:, ::-1] if flip else a
+    if wreck: a = wrecks(a, wreck)
     Y = lum(a); lo, hi = np.percentile(Y[a[..., 3] > .9][::97], [2, 98]); v = np.clip((Y - lo) / (hi - lo), 0, 1)
     c = ramp(v, stops) + (a[..., :3] - Y[..., None]) * keep
     if haze: y = np.arange(a.shape[0])[:, None] / a.shape[0]; c = c + (hx(haze[0]) - c) * haze[1]
