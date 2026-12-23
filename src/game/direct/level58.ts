@@ -110,8 +110,8 @@ export function build58(s: Setting): { layout: DirectLayout; marks: Marks58 } {
     flower(near, y0, st.slice(0, 2), { ...o, pool: { x0: near - 80, x1: st[1].x + 85 } });
     // (Easy: a low road under it all, the flowers standing on it, and steps up out of it: a miss is a walk, never a fall)
     const low = Math.max(y0, farY) + 110, up = Math.ceil((low - farY) / 82) - 1;
-    if (easy) { // (the wide step under the last post is all of it under it: no post stands half over a step's edge; and none of them narrower than he is, 44)
-      const cuts = [near + ISLE / 2, x - 180, x - 135, x - 46, x].filter((_, i) => i !== 1 || up > 2).filter((_, i, a) => up > 1 || i !== a.length - 3);
+    if (easy) { // (the wide step under the last post is all of it under it: no post stands half over a step's edge)
+      const cuts = [near + ISLE / 2, x - 180, x - 135, x - 38, x].filter((_, i) => i !== 1 || up > 2).filter((_, i, a) => up > 1 || i !== a.length - 3);
       cuts.slice(1).forEach((x1, i) => floor(cuts[i], x1, Math.round(low - (i * (low - farY)) / (up + 1)))); }
     for (let k = 2; k < st.length - 1; k++) {
       const foot = st[k].x + apart / 2 - (easy ? 20 : 0), y = easy ? low : ys[k] + 150;

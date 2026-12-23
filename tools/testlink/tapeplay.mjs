@@ -190,8 +190,6 @@ while (!s.done && !s.drift) {
   if (s.paused) {
     // (a pause the game made by itself: a find's note, a menu: counted and resumed as a thumb would)
     await page.evaluate(() => { window.__tape.pauses++; });
-    const shut = page.getByRole('button', { name: 'Close', exact: true }).last();
-    if (await shut.isVisible().catch(() => false)) { await shoot(`page-f${String(s.f).padStart(5, '0')}.jpg`); await shut.click({ timeout: 2000 }).catch(() => {}); }
   }
   if (s.f > tape.frames + 300) break;
 }

@@ -53,7 +53,7 @@ export function roomsToyLayout(_s: Setting, crowd = false): DirectLayout {
         moons: [{ x: 2040, floor: 660, pool: { x0: 1925, x1: 2355 }, steps: [{ x: 2020, y: 462, w: 84 }, { x: 2130, y: 427, w: 84 }, { x: 2225, y: 392, w: 84, only: 'light' }] }],
         rooms: [{ id: 'climb', ...R4, door: { x: 1980, floor: 660 }, out: { x: 2320, floor: T.top } }],
       },
-      { name: 'B the top', x0: R4.x1, x1: T.width, floors: [moss(R4.x1, T.width, T.top)], flags: [{ x: 2500, floor: T.top }], ...(crowd ? { crowd: { x: T.crowd, floor: T.top, seat: T.crowd + 90, sits: "It's been waiting a while.", say: 'Look at them all. Look at you.' } } : {}) },
+      { name: 'B the top', x0: R4.x1, x1: T.width, floors: [moss(R4.x1, T.width, T.top)], flags: [{ x: 2500, floor: T.top }], ...(crowd ? { crowd: { x: T.crowd, floor: T.top, say: 'Look at them all. Look at you.' } } : {}) },
     ],
   };
 }

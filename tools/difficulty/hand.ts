@@ -81,8 +81,8 @@ export function goingOf(sim: RealPlay, setting: Setting): (q: Platform) => boole
   (w5?.web?.groups ?? []).forEach((g, i) => g.pads.forEach((p, k) => pad.set(p.plat, [i, k])));
   return (q) => {
     const id = q.id as unknown as number, light = petal.get(id), shade = bark.get(id), at = pad.get(id);
-    if (light) return breathAt(w5!.moon!.clock(light), light.phase, light.turn ?? setting).phase === 'going';
-    if (shade) return breathAt(w5!.moon!.clock(shade), shade.phase, shade.turn ?? setting).phase === 'coming';
+    if (light) return breathAt(w5!.moon!.clock(light), light.phase, setting).phase === 'going';
+    if (shade) return breathAt(w5!.moon!.clock(shade), shade.phase, setting).phase === 'coming';
     if (at) return w5!.web!.at(at[0], at[1]).phase === 'fold';
     return q.type === 'fragile' && (q as { fragileTimer?: number }).fragileTimer !== undefined;
   };

@@ -31,7 +31,7 @@ import { barkAt } from './w5LightLook.ts';
 import { warmBoughMoss } from './w5NightWood.ts';
 import { warmCarving } from './w5Look.ts';
 import type { Carving } from './w5Kit.ts';
-import { backdropReady, backdropStem, firstViewStands, setsReady, revealSet, stageUsesCanopy } from './paintedBackdrops.ts';
+import { backdropReady, setsReady, revealSet, stageUsesCanopy } from './paintedBackdrops.ts';
 import { perfNote } from './perfLog.ts';
 import { warmGroundKinds } from './terrain.ts';
 import { warmEnds } from './protoArt.ts';
@@ -50,12 +50,10 @@ export interface ReadyEngine {
 }
 
 /**
- * how long after a stage is picked its sheets may hold the title card (ms): the card opens by itself only at VEIL_LIMIT_MS (ScreenVeil.tsx), and a
+ * how long after a stage is picked its sheets may hold the title card (ms): the card opens by itself at 8 s (ScreenVeil.tsx), and a
  * first visit on a slow connection is the only time this is reached (the offline cache has every sheet after that)
  */
 export const READY_MS = 6500;
-/** the most the card waits past that for the files of the first view's painted forest (ms); a phone with no line at all opens on the drawn layers */
-export const FOREST_MS = 4000;
 
 const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, Math.max(0, ms)));
 /** `n` animation frames (or `ms`, whichever first: a hidden tab gets none) */
@@ -120,8 +118,6 @@ export async function readyBuiltStage(
   frame();
   letAnimalsGo(cfg, keys);
   await waitAll(urls);
-  // (the time is up on a slow phone: the first view's forest stands all the same, or is waited for while its files are still coming)
-  if (!live()) await firstViewStands(light?.[0] ?? backdropStem(cfg.worldIndex, cfg.id), FOREST_MS);
   // each creature's clips baked (a clip sheet bakes as it arrives: this is a last check, for one still on its way), then shrunk to the
   // size the last stage's draws showed it needs: in play a bake only ever grows (creatureAnim.ts)
   const foes = keys.filter((k) => k.startsWith('foe:')).map((k) => k.slice(4));
@@ -246,7 +242,7 @@ function askBoss(world: number) {
 
 /** draw each loaded sheet once that has not been yet, until just after `deadline`; how many */
 function warm(ctx: CanvasRenderingContext2D, plains: readonly string[], deadline: number): number {
-  // (a second past the waiting's own deadline: so a slow phone's start is not held for long)
+  // (a second past the waiting's own deadline: the title card opens by itself at 8 s)
   const until = deadline + 1000;
   let n = 0;
   for (const u of unwarmedSheets()) {

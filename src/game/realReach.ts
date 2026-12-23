@@ -842,10 +842,10 @@ export class RealReach {
     }
     const moon = this.w5<W5Moon>('moon'), a = this.moonOf(on), b = this.moonOf(to);
     if (moon && (a || b)) {
-      const s = isEasy() ? 'easy' : 'normal', all = [a, b].filter((q): q is MoonPlace => !!q);
-      const holds = (t: number) => all.every((q) => { const w = breathAt(t, q.m.phase, q.m.turn ?? s); return q.petal ? w.petal : w.bark; });
+      const s = isEasy() ? 'easy' : 'normal', T = breathOf(s), all = [a, b].filter((q): q is MoonPlace => !!q);
+      const holds = (t: number) => all.every((q) => { const w = breathAt(t, q.m.phase, s); return q.petal ? w.petal : w.bark; });
       // (each flower's own clock, one started by its room included, moved on together: a wait. The longest time to come that keeps them all)
-      const m0 = all[0].m, now = moon.clock(m0), T = breathOf(m0.turn ?? s);
+      const m0 = all[0].m, now = moon.clock(m0);
       let best = 0, len = -1;
       for (let w = 0; w < T; w += 0.1) {
         let u = 0;

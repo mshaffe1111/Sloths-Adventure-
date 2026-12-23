@@ -285,14 +285,8 @@ for (const s of BOTH) {
       rooms.misses = 20;
       sim.stand(ROOMS_ROW.crowd - 60, ROOMS_ROW.top);
       let k = 0;
-      while (!rooms.seated && k++ < 90) sim.frame({ right: true });
-      const seat = rooms.row.crowd!.seat;
-      assert.ok(Math.abs(sim.p.x - seat) < 1 && sim.said.some((q) => q.text === "It's been waiting a while." && q.o?.who === 'Pokey') && !rooms.crowd, 'first he sits down in his own chair, and says so');
-      k = 0;
-      while (!rooms.crowd && k++ < 120) sim.frame({ right: true });
-      assert.ok(Math.abs(k * DT - CROWD.read) < 0.2, `his line stands ${(k * DT).toFixed(1)} s before the picture`);
+      while (!rooms.crowd && k++ < 60) sim.frame({ right: true });
       const c = rooms.crowd!, home = c.home.x, r = rooms.row.rooms[3];
-      assert.equal(home, seat);
       assert.equal(c.room, 3);
       assert.equal(c.others.length, CROWD.most);
       assert.ok(sim.said.some((q) => q.text === 'Look at them all. Look at you.'));
@@ -303,11 +297,9 @@ for (const s of BOTH) {
         secs += DT;
         if (rooms.crowd) { off = Math.max(off, Math.abs(sim.p.x - want)); last = sim.p.x; }
       }
-      assert.ok(secs <= 5.05 && Math.abs(secs - (CROWD.secs + CROWD.end)) < 0.2, `it took ${secs.toFixed(1)} s`);
+      assert.ok(Math.abs(secs - (CROWD.secs + CROWD.end)) < 0.2, `it took ${secs.toFixed(1)} s`);
       assert.ok(off < 24 && Math.abs(last - (r.x0 + 400)) < 24, `he ran it himself (off by ${off.toFixed(0)} px at most, to ${last.toFixed(0)})`);
-      assert.ok(rooms.seated && Math.abs(sim.p.x - home) < 4 && Math.abs(sim.p.y - ROOMS_ROW.top) < 2, 'back in his chair');
-      run(sim, CROWD.rest + 0.1);
-      assert.ok(!rooms.seated && !w5.held, 'his thumbs his own');
+      assert.ok(Math.abs(sim.p.x - home) < 4 && Math.abs(sim.p.y - ROOMS_ROW.top) < 2 && !w5.held, 'back where he stood, his thumbs his own');
       run(sim, 0.6, () => ({ left: true }));
       run(sim, 0.8, () => ({ right: true }));
       assert.equal(rooms.crowd, null, 'and once only');
@@ -324,7 +316,7 @@ for (const s of BOTH) {
       rooms.misses = 1;
       sim.stand(ROOMS_ROW.crowd - 60, ROOMS_ROW.top);
       let k = 0;
-      while (!rooms.crowd && k++ < 200) sim.frame({ right: true });
+      while (!rooms.crowd && k++ < 60) sim.frame({ right: true });
       const c = rooms.crowd!, r = rooms.row.rooms[3], m = w5.moon!.moons.find((q) => q.steps.every((z) => z.x > r.x0 && z.x < r.x1))!;
       // (px a frame at a pace: the quickest of its places, TRY.rate a second)
       const most = (rate: number) => Math.max(...there.slice(1).map((q, i) => Math.abs(q[0] - there[i][0]))) * TRY.rate * rate * DT;
@@ -343,20 +335,15 @@ for (const s of BOTH) {
       assert.ok(planted > 4 * step, 'PLANTED: the whole minute in the same time');
     });
   });
-  test(`${s}: nothing missed: he sits down in his chair, his line, and the door is his; no picture. And a tap ends the picture`, () => {
-    for (const missed of [0, 1]) onToy(CROWD_TOY, s, (sim, w5, rooms) => {
+  test(`${s}: a tap ends it; and a run with no miss at all: he runs it alone, shorter, and Dot says nothing`, () => {
+    onToy(CROWD_TOY, s, (sim, _w5, rooms) => {
       rooms.tries[1].push(mkTry(1, Array.from({ length: 20 }, (_, k): [number, number] => [60 + k * 18, 400]), 'made'));
-      rooms.count[1] = 1 + missed;
-      rooms.misses = missed;
+      rooms.count[1] = 1;
       sim.stand(ROOMS_ROW.crowd - 60, ROOMS_ROW.top);
-      let k = 0, sat = 0;
-      while (!rooms.crowd && k++ < 200) { sim.frame(sat && !rooms.rest ? {} : { right: true }); if (rooms.seated) sat += DT; }
-      assert.ok(sim.said.some((q) => q.text === "It's been waiting a while."));
-      if (!missed) {
-        assert.ok(!rooms.crowd && !w5.held && Math.abs(sat - CROWD.rest) < 0.2, `he sat ${sat.toFixed(1)} s, and no picture`);
-        assert.ok(!sim.said.some((q) => q.text.startsWith('Look at them all')));
-        return;
-      }
+      let k = 0;
+      while (!rooms.crowd && k++ < 60) sim.frame({ right: true });
+      assert.ok(rooms.crowd!.alone && rooms.crowd!.secs === CROWD.alone);
+      assert.ok(!sim.said.some((q) => q.text.startsWith('Look at them all')));
       run(sim, 1);
       assert.ok(rooms.crowd);
       run(sim, 0.2, (u) => ({ punch: u < DT }));
@@ -368,10 +355,9 @@ for (const s of BOTH) {
 test('the maker refuses a bad room: each fault, planted', () => {
   const plat = [{ x: 0, y: 900, width: 3000, type: 'solid' }, { x: 0, y: 800, width: 90, type: 'solid', soft: true }] as Array<Pick<Platform, 'x' | 'y' | 'width' | 'type' | 'broken' | 'soft'>>;
   const good: RoomRow = { id: 'a', x0: 400, x1: 800, top: 500, bottom: 930, door: { x: 460, floor: 900 }, out: { x: 760, floor: 900 } };
-  const f = (r: Partial<RoomRow>, st: Partial<Parameters<typeof roomFaults>[1]> = {}, more: RoomRow[] = [], crowd?: { x: number; floor: number; seat: number }) =>
+  const f = (r: Partial<RoomRow>, st: Partial<Parameters<typeof roomFaults>[1]> = {}, more: RoomRow[] = [], crowd?: { x: number; floor: number }) =>
     roomFaults({ rooms: [{ ...good, ...r }, ...more], ...(crowd ? { crowd } : {}) }, { platforms: plat, ...st }, { width: 3000, height: 1200 }).join('; ');
-  assert.equal(f({}, {}, [{ ...good, id: 'b', x0: 800, x1: 1200, door: { x: 860, floor: 900 }, out: { x: 1160, floor: 900 } }], { x: 1500, floor: 900, seat: 1600 }), '');
-  assert.match(f({}, {}, [], { x: 1500, floor: 900, seat: 600 }), /his own chair \(600\)/);
+  assert.equal(f({}, {}, [{ ...good, id: 'b', x0: 800, x1: 1200, door: { x: 860, floor: 900 }, out: { x: 1160, floor: 900 } }], { x: 1500, floor: 900 }), '');
   assert.match(f({ x1: 900 }), /over one screen's 440 x 460/);
   // (a way out by the top: near enough over its last floor, and a thin floor up there to come up through)
   const roof = { x: 380, y: 800, width: 440, height: 24, type: 'solid' as const }, low: Partial<RoomRow> = { top: 800, bottom: 965, out: { x: 760, floor: 900, up: true } };
@@ -388,7 +374,7 @@ test('the maker refuses a bad room: each fault, planted', () => {
   assert.match(f({}, { flags: [{ x: 600, y: 900 }] }), /a flag stands in it/);
   assert.match(f({}, { enemies: [{ x: 600, y: 900 }] }), /a walking animal in it/);
   assert.match(f({}, {}, [{ ...good, id: 'b', x0: 700, x1: 1100, door: { x: 760, floor: 900 }, out: { x: 1060, floor: 900 } }]), /overlaps room b/);
-  assert.match(f({}, {}, [], { x: 600, floor: 900, seat: 1600 }), /its spot is inside a room/);
-  assert.match(f({}, {}, [], { x: 1500, floor: 700, seat: 1600 }), /on no hard floor/);
+  assert.match(f({}, {}, [], { x: 600, floor: 900 }), /its spot is inside a room/);
+  assert.match(f({}, {}, [], { x: 1500, floor: 700 }), /on no hard floor/);
   assert.ok(doorOf(good).x === 460);
 });

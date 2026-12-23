@@ -10,10 +10,7 @@ import { REACH_W5, RealReach } from './realReach.ts';
 import { setDifficulty } from './difficulty.ts';
 import { build59 } from './direct/level59.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
-import type { DirectLayout } from './direct/lay.ts';
-import { SOFT_TOY } from './direct/softHarness.ts';
-import { withFixtureConfig } from './realPlay.ts';
-import { threadFixtureLevel } from './threadFixtureStage.ts';
+import { problemsOf } from './w5RealReachHarness.ts';
 
 const STOPS: ReadonlyArray<readonly [keyof typeof REACH_W5, string, string]> = [
   ['pot', '5-5', 'the shrine'], ['tug', '5-6', 'the shrine'], ['rail', '5-6', 'the shrine'], ['creep', '5-6', 'a find'], ['note', '5-7', 'a find'],
@@ -37,31 +34,13 @@ for (const [piece, id, what] of STOPS) test(`planted: '${piece}' off, and ${id} 
   }
 });
 
-test("planted: 'whole' off, and a crumbling step an earlier try broke is never stood on; on, it is (a toy of its own: no level of today has the fault, ENG-W5JOIN 12-23)", () => {
+test("planted: 'whole' off, and 5-7 is RED: a crumbling step an earlier try broke is never stood on", () => {
   setDifficulty('normal');
-  const ID = SOFT_TOY, was = DIRECT_LEVELS[ID];
-  // (bark, a crumbling step up beside a boulder-high ledge, and home: the step is the only way up)
-  const y = 900, layout: DirectLayout = {
-    width: 2400, height: 1300, spawn: { x: 160, floor: y }, exit: { x: 2200, floor: y - 220 },
-    beats: [{ name: 'toy', x0: 0, x1: 2400, floors: [{ x0: 0, x1: 900, y, style: 'moss_stone' }, { x0: 960, x1: 1040, y: y - 100, style: 'moss_stone', thin: 30, crumble: true }, { x0: 1110, x1: 2400, y: y - 220, style: 'moss_stone' }] }],
-  };
-  DIRECT_LEVELS[ID] = { id: ID, layouts: [{ normal: layout, easy: layout }] };
-  /** the search, the step left as an earlier try leaves it: broken, and he has not stood on it yet */
-  const play = (whole: boolean): { step: boolean; home: boolean } => {
-    REACH_W5.whole = whole;
-    return withFixtureConfig(threadFixtureLevel(ID), () => {
-      const rr = new RealReach(ID, 1, { traps: false }), step = rr.sim.platforms.find((q) => q.type === 'fragile')!;
-      step.broken = true;
-      const r = rr.search();
-      return { step: r.platforms.has(step.id), home: r.exitReached };
-    });
-  };
+  REACH_W5.whole = false;
   try {
-    assert.deepEqual(play(true), { step: true, home: true });
-    assert.deepEqual(play(false), { step: false, home: false });
+    const got = problemsOf('5-7', [1]);
+    assert.ok(got.length > 0 && got.every((q) => /the level check reaches platform \d+ .*, the engine never does/.test(q)), got.join('; '));
   } finally {
     REACH_W5.whole = true;
-    if (was) DIRECT_LEVELS[ID] = was;
-    else delete DIRECT_LEVELS[ID];
   }
 });

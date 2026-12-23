@@ -21,7 +21,7 @@ import {
   rudeMoment, stepCamp, stepCloth, stepCupper, stepPourer, stepThirsty, stepTug, THIRST, TUG, tugOut, tugShows, drawerSpan,
   type CampState, type ClothState, type CupperState, type Pourer, type PourerState, type RudeRows, type ThirstyState, type Tug, type TugState,
 } from './w5Rude.ts';
-import { drawBowSparks, drawBowTail, underPic, drawChina, drawCloth, drawLimb, limbPic, drawHotDrop, drawLeafRun, drawRude, drawTag, drawTailTip, tablePic, TEA, warmRude } from './w5RudeLook.ts';
+import { underPic, drawChina, drawCloth, drawLimb, limbPic, drawHotDrop, drawLeafRun, drawRude, drawTag, drawTailTip, tablePic, TEA, warmRude } from './w5RudeLook.ts';
 
 /** what W5Play hands on each frame; `miss`: a room (5-9) takes a set-back itself (ROOM-RESTART rule 5) */
 export type RudeHost = W5Host & { miss?: (why: string) => boolean };
@@ -58,8 +58,6 @@ export class RudePlay {
   private rise = false;
   /** a pour or a cup has sat him: seconds left, and until when no pour takes him again */
   private doze = 0;
-  /** sat in the empty chair (NoteChair.stop), this long more (s): never the tea's doze, so no mistake is counted and no tea is spared him */
-  private seat = 0;
   private spare = 0;
   private zzz = 0;
   private player: Player | null = null;
@@ -85,7 +83,7 @@ export class RudePlay {
     for (const q of platforms) this.plats.set(q.id, q);
     (w.noteChairs ?? []).forEach((c, i) => { if (c.note !== undefined) this.noteOf.set(c.note, i); });
     this.place();
-    warmRude({ tea: !!w.pourers?.length, guard: !!w.sleepers?.length, note: !!w.noteChairs?.length });
+    warmRude({ tea: !!w.pourers?.length, guard: !!w.sleepers?.length, chestArt: !!w.tugs?.some((g) => g.kind === 'drawer'), note: !!w.noteChairs?.length, ribbon: !!w.tugs?.length });
     if (w.pourers?.length || w.cuppers?.length) warmW5Butler();
   }
 
@@ -141,7 +139,7 @@ export class RudePlay {
   controls(inp: InputState, p: Player): void {
     this.player = p;
     const still = () => Object.assign(inp, { up: false, jumpPressed: false, jumpHeld: false, punchPressed: false, kickPressed: false, megaPunchPressed: false });
-    if (this.doze > 0 || this.seat > 0) {
+    if (this.doze > 0) {
       still();
       this.place();
       return;
@@ -182,7 +180,6 @@ export class RudePlay {
     const stood = this.stood;
 
     // he wakes by himself
-    this.seat = Math.max(0, this.seat - dt);
     const wasDoze = this.doze;
     this.doze = Math.max(0, this.doze - dt);
     this.spare = Math.max(0, this.spare - dt);
@@ -195,7 +192,7 @@ export class RudePlay {
       h.sfx('sink');
     };
 
-    for (const c of w.cloths ?? []) if (!c.told && ahead(c.x0, c.y)) say(RUDE_LINES.cloth, 4, { x0: c.x0, x1: c.x1, y: c.y });
+    for (const c of w.cloths ?? []) if (ahead(c.x0, c.y)) say(RUDE_LINES.cloth, 4, { x0: c.x0, x1: c.x1, y: c.y });
 
     // the pouring butlers, and where each pour that began this frame falls
     const pours: Array<{ x: number; y: number }> = [];
@@ -269,14 +266,7 @@ export class RudePlay {
 
     // the note on the empty chair: he stands by it, it lifts into Dot's claws, she brings it, and it is his (the engine's own pick-up)
     (w.noteChairs ?? []).forEach((c, i) => {
-      // (come to its middle, whichever way: he is down in it, and the note lifts at once)
-      const sat = !!c.stop && this.camps[i].phase === 'lie' && Math.abs(x - c.x) < CAMP.sit && feet <= c.y + 12 && feet > c.y - CAMP.bell;
-      if (sat) {
-        this.seat = CAMP.lift + CAMP.bring + CAMP.up;
-        p.vx = 0;
-        h.sfx('sink');
-      }
-      const r = stepCamp(c, this.camps[i], { x, feet, still, sat }, dt);
+      const r = stepCamp(c, this.camps[i], { x, feet, still }, dt);
       this.camps[i] = r.s;
       if (r.lifted) h.sfx('free');
       if (r.given) {
@@ -297,11 +287,7 @@ export class RudePlay {
         h.float('z', p.x + p.facing * 14, p.y - (this.under >= 0 ? CLOTH.up + 14 : 70), '#ddd6fe');
       }
     }
-    if (this.seat > 0) {
-      p.vx = 0;
-      if (p.grounded) p.sleepy = { droop: 1, seat: 'held' };
-    }
-    return this.doze > 0 || this.seat > 0 ? 0.001 : this.under >= 0 ? creepShare : 1;
+    return this.doze > 0 ? 0.001 : this.under >= 0 ? creepShare : 1;
   }
 
   /** the note lies on its chair until Dot has brought it: not picked up by walking past (drawn by drawBack till then) */
@@ -333,7 +319,6 @@ export class RudePlay {
     this.under = -1;
     this.rise = false;
     this.doze = 0;
-    this.seat = 0;
     this.spare = 0;
     this.cloths = this.cloths.map((s) => ({ ...s, under: false }));
     if (this.player) {
@@ -439,13 +424,12 @@ export class RudePlay {
   setEasy(easy: boolean): void {
     this.easyNow = easy;
   }
-  /** a ribbon's place now: up on the chest's lid, over the head of one who stands in front, till she yanks it (then on the drawer's end); or the cloth's corner */
+  /** a ribbon's place now: on the drawer's front (it comes out with it), or the cloth's corner */
   private knob(g: Tug, s: TugState): { x: number; y: number } {
-    if (g.kind === 'cloth') return { x: g.x, y: g.y - CLOTH.up + 8 };
+    if (g.kind === 'cloth') return { x: g.x, y: g.y - CLOTH.up + 14 };
     const side = g.side ?? -1, d = drawerSpan(g);
     const u = this.pullOf(s);
-    const lid = { x: g.x + side * 16, y: g.y - TUG.chestH - 6 }, end = { x: g.x + (side * TUG.chestW) / 2 + side * (d.x1 - d.x0), y: g.y - (g.up ?? TUG.up) + TUG.h / 2 };
-    return { x: lid.x + (end.x - lid.x) * u, y: lid.y + (end.y - lid.y) * u };
+    return { x: g.x + (side * TUG.chestW) / 2 + side * (d.x1 - d.x0) * u, y: g.y - (g.up ?? TUG.up) + TUG.h / 2 };
   }
   /** how far out a drawer is drawn (0 shut .. 1): it jumps out as she yanks */
   private pullOf(s: TugState): number {
@@ -472,9 +456,7 @@ export class RudePlay {
         const b = bellSeen({ x: c.x, y: c.y - CAMP.bell }, { x: (view.x0 + view.x1) / 2, y: (view.y0 + view.y1) / 2, hw: (view.x1 - view.x0) / 2, hh: (view.y1 - view.y0) / 2 });
         if (b) glow(ctx, b.x, b.y, 44 * b.size, b.alpha);
         if (b) drawRude(ctx, 'bell', b.x, b.y + 24 * b.size, { rot: Math.sin(t * 1.8) * 0.1, alpha: b.alpha, scale: b.size });
-      } else if (s.phase !== 'given' && vis(c.x)) drawRude(ctx, 'bell', c.x, c.y - CAMP.bell + 24, { rot: Math.sin(t * 1.8) * 0.1 });
-      // (the note is his: the bell has led him here, and goes out. It never hangs under him, pointing back down)
-      else if (s.t < 1 && vis(c.x)) drawRude(ctx, 'bell', c.x, c.y - CAMP.bell + 24 - 30 * s.t, { rot: Math.sin(t * 1.8) * 0.1, alpha: 1 - s.t });
+      } else if (vis(c.x)) drawRude(ctx, 'bell', c.x, c.y - CAMP.bell + 24, { rot: Math.sin(t * 1.8) * 0.1 });
       if (!vis(c.x)) return;
       drawRude(ctx, 'emptyChair', c.x, c.y, { flip: c.dir > 0 });
       if (s.phase === 'lie') drawRude(ctx, 'note', c.x, c.y - CAMP.seat + Math.sin(t * 2.2) * 2);
@@ -503,9 +485,7 @@ export class RudePlay {
       const s = this.tugs[i], u = this.pullOf(s), d = drawerSpan(g), side = g.side ?? -1;
       const y = g.y - (g.up ?? TUG.up) + TUG.h;
       if (u > 0) drawRude(ctx, 'drawerOut', (d.x0 + d.x1) / 2 - side * (d.x1 - d.x0) * (1 - u), y, { flip: side > 0 });
-      drawRude(ctx, 'chest', g.x, g.y, { flip: side > 0, open: u > 0 });
-      // (the bow's tail, over the chest's front to the knob of the drawer it pulls)
-      if (!u) { const k = this.knob(g, s); drawBowTail(ctx, k.x, k.y + 4, g.x + side * (TUG.chestW / 2 - 22), y - TUG.h / 2 - 1); }
+      drawRude(ctx, 'chest', g.x, g.y, { flip: side > 0 });
     });
     (w.cloths ?? []).forEach((c, i) => {
       if (c.x1 < view.x0 - 40 || c.x0 > view.x1 + 40) return;
@@ -568,7 +548,6 @@ export class RudePlay {
       if (!vis(g.x) || (g.kind === 'cloth' && tugOut(this.tugs[i]))) return;
       const k = this.knob(g, this.tugs[i]);
       drawRude(ctx, 'ribbon', k.x, k.y, { t: t + i });
-      if (['in', 'look', 'fly'].includes(this.tugs[i].phase) && !g.refuse) drawBowSparks(ctx, k.x, k.y, t + i * 0.4);
     });
     // (ducked on the tray by a butler: his own glide leaf up over his head, and the tea runs off it. Drawn only: the rule is the duck)
     if (p && this.leaf > 0.02) drawLeafOver(ctx, p.x + p.facing * 2, p.y - LEAF.up, LEAF.w, this.leaf, Math.sin(t * 9) * (this.wet ? 0.05 : 0.015));

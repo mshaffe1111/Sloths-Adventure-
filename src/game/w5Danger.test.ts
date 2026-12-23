@@ -4,7 +4,6 @@
  * it. Proved here in the real engine, on the real levels: each kind is in the guide's view where it stands NOW (W5Play.guideDangers, GuideView.dangers), a
  * card placed by DotGuide's own rule is off it, one it comes under is seen (cardOnDanger); planted, with the view's list empty, the card lies on it.
  */
-import { MARKS_56 } from './direct/level56.ts';
 import './headlessDom.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -47,8 +46,7 @@ function live(what: string, sim: RealPlay, x: number, y: number) {
 }
 
 test('5-6: a pouring butler where he stands on his bough, and his tea from its tip on; he walks on, and the box goes with him', () => {
-  // (the first dash's floor, from the level's own marks: 5-6 was laid again on 12-23 and this road is a bridge now)
-  const Y = MARKS_56.normal.pourers.find((b) => b.x0 < 7300 && b.x1 > 7300)!.y, sim = at('5-6', 7300, Y), r = eng(sim).w5.rude.view, i = r.w.pourers!.findIndex((b) => b.x0 < 7300 && b.x1 > 7300), b = r.w.pourers![i];
+  const sim = at('5-6', 7300, 1150), r = eng(sim).w5.rude.view, i = r.w.pourers!.findIndex((b) => b.x0 < 7300 && b.x1 > 7300), b = r.w.pourers![i];
   const face = () => r.pourers[i].x + b.side * POUR.spoutOut;
   for (const phase of ['rest', 'tip', 'pour'] as const) {
     assert.ok(until(sim, () => r.pourers[i].phase === phase), phase);
@@ -56,7 +54,7 @@ test('5-6: a pouring butler where he stands on his bough, and his tea from its t
     assert.equal(covers(seen(sim).dangers, r.pourers[i].x, b.y - 40), phase !== 'rest', `the tea's fall (${phase})`);
   }
   const x = face();
-  sim.stand(7700, Y);
+  sim.stand(7700, 1150);
   assert.ok(until(sim, () => Math.abs(face() - x) > 120), 'he walks');
   assert.ok(covers(seen(sim).dangers, face(), b.perch - 60) && !seen(sim).dangers.some((q) => x > q.x0 && x < q.x1 && q.y1 < b.perch), 'where he is, not where he was');
   // (planted: the list empty, a Dot under him has her card on him)

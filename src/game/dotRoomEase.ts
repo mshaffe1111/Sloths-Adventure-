@@ -78,37 +78,3 @@ export function glideCard(g: CardGlide, key: number, x: number, y: number, dt: n
   }
   return g;
 }
-
-/**
- * NEVER ACROSS HIM (ENG-W5T, the lead 12-23: "a card may never cover him, on a vine, a net or a rope as on the ground", nor what can hurt him,
- * nor the thing it is about). Its new place was clear, but it slid there in a straight line, over whatever lay between: 5-7 upright, from over
- * his head to under his feet, 0.3 s of it lying across him on his vine; 5-6 upright, over the butler as he poured. So: when what is left of
- * its way crosses one of `keep` (screen px) and its new place is clear of that one, it does not slide: it is put at its new place, and comes
- * in there as a new card does (the caller plays that). Every other way glides, as ENG-36K has it.
- */
-export interface KeepBox { x0: number; y0: number; x1: number; y1: number }
-/** does a card `w` x `h` (its name tab `tab` over it) going straight from (ax, ay) to (bx, by) pass over `k`? */
-export function wayCrosses(ax: number, ay: number, bx: number, by: number, w: number, h: number, tab: number, k: KeepBox): boolean {
-  // (the card as a point, the box grown by the card: the part of the way inside it, side to side and up and down)
-  let t0 = 0, t1 = 1;
-  for (const [a, b, lo, hi] of [[ax, bx, k.x0 - w, k.x1], [ay, by, k.y0 - h, k.y1 + tab]]) {
-    const d = b - a;
-    if (d === 0) {
-      if (a <= lo || a >= hi) return false;
-      continue;
-    }
-    const u = (lo - a) / d, v = (hi - a) / d;
-    t0 = Math.max(t0, Math.min(u, v));
-    t1 = Math.min(t1, Math.max(u, v));
-  }
-  return t0 < t1;
-}
-/** ... put past what it would cross: true when it was (the caller brings it in there). (ox, oy): what the glide's place is measured from */
-export function hopPast(g: CardGlide, key: number, x: number, y: number, ox: number, oy: number, w: number, h: number, tab: number, keep: readonly KeepBox[], held = false): boolean {
-  if (held || g.key !== key || !Number.isFinite(g.x) || !Number.isFinite(g.y) || (g.x === x && g.y === y)) return false;
-  const on = (k: KeepBox) => ox + x < k.x1 && ox + x + w > k.x0 && oy + y - tab < k.y1 && oy + y + h > k.y0;
-  if (!keep.some((k) => !on(k) && wayCrosses(ox + g.x, oy + g.y, ox + x, oy + y, w, h, tab, k))) return false;
-  g.x = x;
-  g.y = y;
-  return true;
-}

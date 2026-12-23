@@ -18,9 +18,6 @@ import { DOT_HINTS, findForStage } from './finds.ts';
 import { layDirect, type Beat, type DirectLayout, type Setting } from './direct/lay.ts';
 import { LEVEL_57, LINE_IDS_57, LINES_57, MARKS_57, TAG_57, TREE57, WAYS } from './direct/level57.ts';
 import { validateStage } from './levelCheck.ts';
-import { bankVeils } from './w5PadsLook.ts';
-import { limbPath } from './limbArt.ts';
-import type { Limb } from './limbLine.ts';
 import { easyStage } from './easyMode.ts';
 import { pickupCheck } from './petalPass.ts';
 import { setDifficulty } from './difficulty.ts';
@@ -66,8 +63,7 @@ test('the words, verbatim, each held in one place and said on its own storey onl
   assert.ok(!rows.some((r) => /thread hums/i.test(`${r[4]} ${r[5]}`)), "the old 5-7's wayside line");
   for (const s of SETTINGS) {
     const says = all(s, 'says');
-    const row = (Object.keys(WORDS) as Array<keyof typeof WORDS>).map((k): [string, string | undefined] => [WORDS[k], WHO[k]]);
-    assert.deepEqual(says.map((q) => [q.text, q.story]), row, `${s}: in the order he climbs`);
+    assert.deepEqual(says.map((q) => [q.text, q.story]), (Object.keys(WORDS) as Array<keyof typeof WORDS>).map((k) => [WORDS[k], WHO[k]]), `${s}: in the order he climbs`);
     // (the road folds back over the same x: a line is said only near its own storey's height)
     const lines = MARKS_57[s].storeys.map((q) => TREE57.ground - q.y);
     for (const q of says) {
@@ -75,9 +71,7 @@ test('the words, verbatim, each held in one place and said on its own storey onl
       const storeys = lines.filter((y) => y > q.band![0] - 60 && y < q.band![1] + 60).length;
       assert.ok(storeys <= 1, `${s}: '${q.text}' would be said on ${storeys} storeys`);
     }
-    // (no line waits for a moment: her answer is laid just past the chair, and nobody gets by that without the note: he sits down in it as he comes)
-    assert.deepEqual(says.filter((q) => q.on), []);
-    assert.equal(all(s, 'sleepers').filter((q) => q.note && q.stop).length, 1);
+    assert.deepEqual(says.filter((q) => q.on).map((q) => [q.text, q.on]), [[WORDS.note, 'rude:note'], [WORDS.note2, 'rude:note']]);
   }
 });
 
@@ -203,78 +197,4 @@ test("the game's own checks pass it on both settings, and every petal, heart and
     assert.ok(v.ok, `${s}: ${v.errors.slice(0, 4).join('; ')}`);
     assert.deepEqual(pickupCheck(st), [], s);
   });
-});
-
-test('NO UPRIGHT EDGE IN THE OPEN SKY: a web hung up the tree, over the garden\'s bank, has no veil under it (it ran down through every storey below); planted (the bank taken to be at every height): RED', () => {
-  for (const set of SETTINGS) on(set, () => {
-    const st = generateStage(cfg(), set) as unknown as { crown?: { from: number }; spawnY: number; platforms: Parameters<typeof bankVeils>[1]; proto: { w5: { web: { groups: Parameters<typeof bankVeils>[0]['groups'] } } } }, groups = st.proto.w5.web.groups, foot = LEVEL_57.layouts[0][set].height;
-    assert.ok(st.crown, 'its backdrop climbs');
-    assert.deepEqual(bankVeils({ groups }, st.platforms, foot, st.spawnY - st.crown.from), []);
-    assert.equal(bankVeils({ groups }, st.platforms, foot).length, groups.length, 'planted');
-  });
-});
-
-test('NO STOREY CAN BE SKIPPED: flown in the engine from every floor of every storey (its ends and every 90 px, left, right and straight up, four second jumps, the leaf held), he comes down on no floor of a storey above; only the ways between them lead up; planted (storey 7\'s low ledge hung 40 px lower): RED', () => {
-  const fly = (s: Setting, drop: number): { flights: number; skips: string[] } => {
-    const S = MARKS_57[s].storeys, sim = new RealPlay('5-7', 1);
-    sim.safe = false;
-    const rows = S.map((q) => { const d = q.to > q.from ? 1 : -1; return [...q.roads, ...q.high].map((r) => ({ x0: Math.min(q.from + d * r[0], q.from + d * r[1]), x1: Math.max(q.from + d * r[0], q.from + d * r[1]), y: TREE57.ground - q.y - r[2] })); });
-    const skips: string[] = [];
-    let flights = 0;
-    if (drop) {
-      const low = rows[6][rows[6].length - 1], it = sim.platforms.find((q) => q.y === low.y && Math.abs(q.x - low.x0) <= 24)!;
-      it.y += drop;
-      low.y += drop;
-    }
-    for (let k = drop ? 5 : 0; k + 1 < (drop ? 7 : rows.length); k++) for (const f of rows[k]) {
-      if (!rows.slice(k + 1).flat().some((u) => u.y > f.y - 330 && u.y < f.y - 60 && u.x1 > f.x0 - 420 && u.x0 < f.x1 + 420)) continue;
-      const xs = [Math.min(f.x0 + 14, f.x1), Math.max(f.x1 - 14, f.x0)];
-      for (let x = f.x0 + 90; x < f.x1 - 60; x += 90) xs.push(x);
-      for (const x of xs) for (const dir of [-1, 0, 1]) for (const second of [8, 11, 14, 18]) {
-        const p = sim.p as unknown as { x: number; y: number; grounded: boolean; climbing: boolean };
-        Object.assign(p, { x: Math.max(24, x), y: f.y, vx: dir * 285, vy: 0, grounded: true, climbing: false, netId: undefined, hanging: false, isVineSwinging: false, jumpsLeft: 2 });
-        for (const q of sim.platforms) if (q.type === 'fragile') { q.broken = false; q.fragileTimer = undefined; }
-        flights++;
-        for (let i = 0; i < 70; i++) {
-          sim.frame({ left: dir < 0, right: dir > 0, jump: true, press: i === 0 || i === second });
-          if (i > 4 && (p.grounded || p.climbing)) break;
-        }
-        if (p.climbing || !p.grounded || p.y > f.y - 60) continue;
-        const to = rows.findIndex((r, j) => j > k && r.some((u) => Math.abs(u.y - p.y) < 3 && p.x >= u.x0 - 26 && p.x <= u.x1 + 26));
-        if (to > k) skips.push(`${s}: from storey ${k + 1}, x ${Math.round(x)} y ${f.y}, onto storey ${to + 1} at ${Math.round(p.x)},${Math.round(p.y)}`);
-      }
-    }
-    return { flights, skips };
-  };
-  for (const s of SETTINGS) on(s, () => {
-    const now = fly(s, 0);
-    assert.ok(now.flights > 1500, `${now.flights} flights`);
-    assert.deepEqual(now.skips.slice(0, 6), []);
-    assert.ok(fly(s, 40).skips.length > 0, `${s}: planted`);
-  });
-});
-
-test('ONLY SKY IN A REAL DROP: where a gap in a storey\'s road has no floor and no ground anywhere under it, no painted limb crosses it (one ran up over it like a ramp, and he fell through it); planted (that limb): RED', () => {
-  const crossed = (s: Setting, more: Limb[] = []): { drops: number; bad: string[] } => {
-    // (a bough's own thin tip hangs this far past its end, px; on Easy each end reaches 20 further than its row says)
-    const TIP = s === 'easy' ? 56 : 36;
-    const floors = all(s, 'floors'), limbs = [...all(s, 'limbs'), ...more], bad: string[] = [];
-    let drops = 0;
-    for (const q of MARKS_57[s].storeys) {
-      const d = q.to > q.from ? 1 : -1, row = q.roads.map((r) => ({ x0: Math.min(q.from + d * r[0], q.from + d * r[1]), x1: Math.max(q.from + d * r[0], q.from + d * r[1]), y: TREE57.ground - q.y - r[2] })).sort((a, b) => a.x0 - b.x0);
-      row.slice(1).forEach((b, i) => {
-        const a = row[i], mid = (a.x1 + b.x0) / 2, top = Math.min(a.y, b.y);
-        if (b.x0 - a.x1 < 40 || floors.some((g) => g.y > top + 30 && g.x0 < mid && g.x1 > mid)) return;
-        drops++;
-        for (const l of limbs) for (const p of limbPath(l, 7)) if (p.x > a.x1 + TIP && p.x < b.x0 - TIP && p.y + p.w / 2 > top - 60) { bad.push(`${s}: ${q.name}: a limb at ${Math.round(p.x)},${Math.round(p.y)} in the drop ${a.x1}..${b.x0}`); break; }
-      });
-    }
-    return { drops, bad };
-  };
-  for (const s of SETTINGS) {
-    const now = crossed(s);
-    assert.ok(now.drops >= 1, `${s}: ${now.drops} real drops`);
-    assert.deepEqual(now.bad, []);
-    assert.equal(crossed(s, [{ pts: [[2003, 4250, 83], [2700, 4080, 70], [3098, 3927, 40], [3300, 3920, 14]] }]).bad.length, 1, 'planted');
-  }
 });

@@ -1,44 +1,5 @@
 # DIRECT-57: 5-7 "Just for a Minute"
 
-**State, 12-23, 7:54 AM ET: the version to take is `dfc130951a70c51ab435f8d54a7076a4e268d67d`, on J8.** The newest section is this one; the night's is under it.
-
-## What is left, worst first
-1. **By the bots Normal is still too easy:** median tries lost, kid 0 to 1, adult 0 to 0.5 (the lead wants 5 and 2). They almost never miss a leap. By the human hand the last crossing now costs something (below).
-2. **At the crux (storey 10's narrow bough) a few plays are helped past on Normal:** 2 of 40 kid plays and 1 of 40 adult plays. He overshoots, and the way round takes about 12 s. Inside the lead's bar.
-3. **Frame time upright:** 1.20x of 4-3 by REL-51 (REPORTED), before the second high bough was added. Not measured on this version.
-4. **From the last flag the singing leaves are not in view.** Upright he sees the first high bough and its petal; sideways both high boughs. The leaves come into view from the second bough.
-5. **Not run:** the whole suite, the lock, clipcheck, Easy's seeds 27 to 40.
-
-## What changed this morning
-| The lead's point | Done |
-|---|---|
-| 1. the vine at the last take-off | 80 px back from the edge; it had caught an ordinary hand's jump about half the time |
-| 2. the last crossing | two high leaps (128 px across, 92 up), two singing leaves, the door on its own limb. A miss drops him on the bough below, no heart; back at the edge in 3 to 6 s |
-| 3a. the high leap met first | storey 6, with a bough close under it |
-| 3b. the trolley on storey 10 | **not possible:** it needs 110 px of clear air over its tray, and the crux's boughs hang there. Instead the long road on storey 9 is broken once, 100 px, with a bough and a step under it. The trolley on storey 9 is gone |
-| 4. upright, foothold by foothold | every hold in view: 191 of 193 ways on Normal, 196 of 198 on Easy; the other four skip a nearer bough that is in view (`logs/footholds-*.json`) |
-| 5. the adult's 17 s place | gone: he had stood waiting for the trolley. Worst now 10.3 s over seeds 1 to 40 |
-
-| By DIRECT-58's hand, version 1, 300 crossings, misses in 100 (rough) | sure | ordinary | child |
-|---|---|---|---|
-| the last crossing, Normal | 2 | 29 | 49 |
-| storey 6's high leap, Normal | 0 | 4 | 12 |
-| the last crossing on Easy, from the first high bough (its net is not measured) | | | 3 |
-
-No single leap costs an ordinary hand more than about 17 in 100 at any height or width tried (`git log`: the sweep); two in a row add up.
-
-| Checked on `dfc130951` | Result |
-|---|---|
-| adult Normal and kid Easy, built page, both shapes | door reached, 0 hearts, 0 drift, all four |
-| bots: Normal seeds 1 to 40, Easy 1 to 26 (`logs/bots-1223-stair.txt`) | all home; every one of the lead's bars passes on both settings |
-| drawcheck on 5-7; types; generality; knowncheck | PASS both shapes; clean; PASS; PASS |
-| 159 tests in 15 files (level, limbs, World 5, finds, lights, pads, hand) | green |
-| reach tests for 5-7 | 2 of 2 |
-
-Stills: `look/stair/`.
-
-# The night of 12-22
-
 **State, 12-23, 1:21 AM ET: stopped for the night at a clean point.** 5-7 is one great tree now, all eleven storeys; the lead accepted the look at `ee1fd22d4`. The version to take is `eb2dc1b1fef39239895dedb1c43a79aff0d2a6f4` (J7 and ENG-LIGHT's height inside). J7.1 has `3f1e67360`, which is red on Easy's reach test; `eb2dc1b1f` cures that. Everything under "Before the tree" is older.
 
 ## What is left, worst first
