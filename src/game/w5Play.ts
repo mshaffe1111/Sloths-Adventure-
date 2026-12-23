@@ -7,6 +7,7 @@
  */
 import { inShy, TemptWatch } from './w5Tempt.ts';
 import { drawPetal } from './petalSprites.ts';
+import { doorCallShown } from './sanctuaryDoor.ts';
 import { drawPaintedButterfly } from './butterflySprites.ts';
 import { drawFx } from './bossFx.ts';
 import {
@@ -1344,7 +1345,7 @@ export class W5Play {
       ctx.translate(c.x, c.y - 100);
       drawAura(ctx, 'take', world, 58, 104, t, 0, 1);
       ctx.restore();
-      return drawShrineArt(ctx, c.x, c.y + 30, t, false);
+      return drawShrineArt(ctx, c.x, c.y + 30, t, false, doorCallShown(c));
     }
     return false;
   }
