@@ -4,18 +4,20 @@
  * makes a gradient, a filter or a clip (PERFORMANCE-RULES §2).
  */
 import { trackAtlas } from './atlasLoader.ts';
-import type { FloatKind } from './tide.ts';
-import { DRY } from './tide.ts';
+import type { FloatKind, MastRow } from './tide.ts';
+import { DRY, MAST, mastTurn } from './tide.ts';
 import type { OpenWaterRow } from './openWater.ts';
-import { drawClearFront, drawSand, WATER_FRAMES, type Bed, type WaterView } from './openWaterArt.ts';
+import { skyHour, skyHourKey, thin } from './skyHours.ts';
+import { clearFoot, drawClearFront, drawMud, drawSand, grayFoot, WATER_FRAMES, type Bed, type WaterView } from './openWaterArt.ts';
 
 /** the floats' pictures: where on the sheet, how far down the picture its deck lies (a share of its height), how much wider than its floor it is drawn */
 export const FLOAT_URL = new URL('../assets/w6/tide-floats.webp', import.meta.url).href;
-export const FLOAT_FRAMES: Record<FloatKind, { x: number; y: number; w: number; h: number; deck: number; over: number; what: string }> = {
+export const FLOAT_FRAMES: Record<FloatKind | 'mast', { x: number; y: number; w: number; h: number; deck: number; over: number; what: string }> = {
   raft: { x: 0, y: 0, w: 286, h: 101, deck: 0.34, over: 1.08, what: 'a raft of lashed logs, side on: afloat, and lying in the mud' },
   canoe: { x: 0, y: 105, w: 400, h: 167, deck: 0.44, over: 1.12, what: 'an old canoe, side on, a board across it to stand on' },
   barrel: { x: 0, y: 276, w: 129, h: 132, deck: 0.03, over: 1.04, what: 'a barrel standing on its end, afloat to its middle' },
   boat: { x: 0, y: 412, w: 369, h: 158, deck: 0.1, over: 1.04, what: 'a flat fishing boat, side on, decked over' },
+  mast: { x: 0, y: 574, w: 760, h: 84, deck: 0.28, over: 1, what: 'a ship\'s mast, lying: its foot at the left, 34 px thick to walk on, any length to 520 px; it stands up on that foot. Its nest is the barrel for now' },
 };
 let sheet: HTMLImageElement | null = null, sheetOk = false;
 function floatsReady(): boolean {
@@ -36,26 +38,26 @@ export type TideFrame = keyof typeof TIDE_FRAMES;
 const DENSITY = 2;
 const baked = new Map<TideFrame, HTMLCanvasElement>();
 type G = CanvasRenderingContext2D;
-/** the gray's own colour far down (openWaterArt.ts grayWash's foot) */
-const GRAY = [90, 101, 105] as const;
 const PAINT: Record<TideFrame, (g: G, w: number, h: number) => void> = {
   murk(g, w, h) {
-    const s = g.createLinearGradient(0, 0, 0, h), c = GRAY.join(', ');
+    const s = g.createLinearGradient(0, 0, 0, h), c = grayFoot().join(', ');
     for (let k = 0; k <= 8; k++) { const u = k / 8; s.addColorStop(u, `rgba(${c}, ${(0.97 * u * u * (3 - 2 * u)).toFixed(3)})`); }
     g.fillStyle = s;
     g.fillRect(0, 0, w, h);
   },
   puddle(g, w, h) {
     const s = g.createRadialGradient(0, 0, 4, 0, 0, w / 2);
-    s.addColorStop(0, 'rgba(206, 232, 222, 0.85)'); s.addColorStop(0.7, 'rgba(150, 190, 186, 0.7)'); s.addColorStop(1, 'rgba(120, 150, 140, 0)');
+    // (what lies in it is the sky: the hour's, as in the clear water's top)
+    const c = skyHour()?.clear;
+    s.addColorStop(0, c ? thin(c[0], 0.85) : 'rgba(206, 232, 222, 0.85)'); s.addColorStop(0.7, c ? thin(c[1], 0.7) : 'rgba(150, 190, 186, 0.7)'); s.addColorStop(1, c ? thin(c[1], 0) : 'rgba(120, 150, 140, 0)');
     g.save(); g.translate(w / 2, h / 2); g.scale(1, h / w); g.fillStyle = s; g.beginPath(); g.arc(0, 0, w / 2, 0, 7); g.fill(); g.restore();
     g.strokeStyle = 'rgba(255, 255, 246, 0.8)'; g.lineWidth = 1.6; g.lineCap = 'round';
     for (const [x, y, l] of [[0.3, 0.4, 26], [0.52, 0.58, 34], [0.66, 0.36, 18]] as const) { g.beginPath(); g.moveTo(w * x, h * y); g.lineTo(w * x + l, h * y); g.stroke(); }
   },
   gush(g, w, h) {
     const path = (top: number, foot: number, end: number) => { g.beginPath(); g.moveTo(0, top); g.quadraticCurveTo(w * 0.62, top, end, h); g.lineTo(end - foot, h); g.quadraticCurveTo(w * 0.36, top + 46, 0, top + 46); g.closePath(); };
-    path(6, 78, w - 8); g.fillStyle = 'rgba(120, 196, 186, 0.92)'; g.fill();
-    path(16, 40, w - 26); g.fillStyle = 'rgba(190, 236, 222, 0.9)'; g.fill();
+    path(6, 78, w - 8); const c = skyHour()?.clear; g.fillStyle = c ? thin(c[1], 0.92) : 'rgba(120, 196, 186, 0.92)'; g.fill();
+    path(16, 40, w - 26); g.fillStyle = c ? thin(c[0], 0.9) : 'rgba(190, 236, 222, 0.9)'; g.fill();
     g.strokeStyle = 'rgba(255, 255, 250, 0.92)'; g.lineWidth = 3; g.lineCap = 'round';
     for (const [t, e] of [[8, 10], [22, 34], [36, 62], [46, 84]] as const) { g.beginPath(); g.moveTo(0, t); g.quadraticCurveTo(w * (0.62 - t / 170), t, w - e, h); g.stroke(); }
   },
@@ -65,7 +67,10 @@ const PAINT: Record<TideFrame, (g: G, w: number, h: number) => void> = {
     g.fillStyle = 'rgba(170, 220, 208, 0.8)'; g.fillRect(8, h - 7, w - 16, 5);
   },
 };
+let madeIn = '';
 function pic(n: TideFrame): HTMLCanvasElement | null {
+  // (another stage's hour makes them again, skyHours.ts)
+  if (madeIn !== skyHourKey()) { madeIn = skyHourKey(); baked.clear(); }
   const had = baked.get(n);
   if (had) return had;
   if (typeof document === 'undefined') return null;
@@ -79,7 +84,7 @@ function pic(n: TideFrame): HTMLCanvasElement | null {
   return c;
 }
 /** all of it baked as the stage starts, never in play */
-export function warmTide(floats: readonly FloatKind[]): void {
+export function warmTide(floats: readonly string[]): void {
   for (const n of Object.keys(TIDE_FRAMES) as TideFrame[]) pic(n);
   if (floats.length) floatsReady();
 }
@@ -90,12 +95,17 @@ export function drawDeepWater(ctx: G, r: OpenWaterRow, bed: number, v: WaterView
   if (r.kind !== 'clear' || r.y >= DRY || foot >= bed + 20) return;
   const x0 = Math.max(v.x0, r.x0 - 70), x1 = Math.min(v.x1, r.x1 + 70), y0 = Math.max(v.y0, foot), y1 = Math.min(v.y1, bed + 20);
   if (x1 <= x0 || y1 <= y0) return;
-  ctx.fillStyle = '#2a7078';
+  ctx.fillStyle = clearFoot();
   ctx.fillRect(x0, y0, x1 - x0, y1 - y0);
 }
 /** behind the ground: its top and its veil run on in under a bank's face that leans back, as its body does (a tall one's shows that strip as the water rises) */
-export function drawUnderBanks(ctx: G, r: OpenWaterRow, time: number, v: WaterView): void {
-  for (const [a, b] of [[r.x0 - 70, r.x0], [r.x1, r.x1 + 70]] as const) if (b > v.x0 && a < v.x1) drawClearFront(ctx, { ...r, x0: a, x1: b }, [{ x0: a, x1: b, w0: a, w1: b, y: r.bed }], time, v);
+export function drawUnderBanks(ctx: G, r: OpenWaterRow, front: number | undefined, time: number, v: WaterView): void {
+  for (const [a, b] of [[r.x0 - 70, r.x0], [r.x1, r.x1 + 70]] as const) if (b > v.x0 && a < v.x1) {
+    const strip = { ...r, x0: a, x1: b };
+    drawClearFront(ctx, strip, [{ x0: a, x1: b, w0: a, w1: b, y: r.bed }], time, v);
+    // (and the mud with it, where it has come: clear water stood between it and the bank)
+    if (front !== undefined) drawMud(ctx, strip, front, r.mud!.from === 'left' ? 1 : -1, time, v);
+  }
 }
 /** the water is out: its sand lies there wet, a puddle here and there (the same sand as under water, so nothing changes under his feet as it comes) */
 export function drawWetFloor(ctx: G, r: { x0: number; x1: number; bed: number }, beds: readonly Bed[], time: number, v: WaterView): void {
@@ -114,7 +124,7 @@ export function drawMurk(ctx: G, r: { x0: number; x1: number }, y: number, bed: 
   if (top + f.h > v.y0) ctx.drawImage(c, 0, 0, c.width, c.height, x0, top, x1 - x0, f.h);
   const y0 = Math.max(v.y0, top + f.h - 0.5), y1 = Math.min(v.y1, bed + 24);
   if (y1 <= y0) return;
-  ctx.fillStyle = `rgba(${GRAY.join(', ')}, 0.97)`;
+  ctx.fillStyle = `rgba(${grayFoot().join(', ')}, 0.97)`;
   ctx.fillRect(x0, y0, x1 - x0, y1 - y0);
 }
 /** it pours in at (g.x, g.y), the way g.dir, down to `y`; `k` 0..1 as it starts and stops */
@@ -140,5 +150,21 @@ export function drawFloat(ctx: G, kind: FloatKind, x: number, y: number, w: numb
   if (bob) ctx.rotate(bob * 0.012);
   if (k % 2) ctx.scale(-1, 1);
   ctx.drawImage(sheet!, f.x, f.y, f.w, f.h, -dw / 2, -h * f.deck, dw, h);
+  ctx.restore();
+}
+/** a mast on its foot, `up` 0 (it lies) to 1 (it stands), swinging heavily; its nest at its head */
+export function drawMast(ctx: G, m: MastRow, up: number, time: number, v: WaterView): void {
+  if (m.x + m.long + 80 < v.x0 || m.x - m.long - 80 > v.x1 || !floatsReady()) return;
+  const f = FLOAT_FRAMES.mast, b = FLOAT_FRAMES.barrel, h = MAST.thick / (1 - f.deck), mid = MAST.thick / 2, turn = mastTurn(up), u = turn / (Math.PI / 2), w = m.w * b.over, bh = w * 0.74;
+  ctx.save();
+  // (standing, the middle of its wood is over its foot; afloat round its foot it never stands quite still)
+  ctx.translate(m.x, m.floor);
+  ctx.scale(m.lies, 1);
+  ctx.translate(mid * u, 0);
+  ctx.rotate(-turn + (up > 0 && up < 1 ? Math.sin(time * 5) * 0.012 : 0));
+  ctx.drawImage(sheet!, f.x, f.y, f.w, f.h, 0, -h, m.long - 6, h);
+  ctx.translate(m.long, -mid);
+  ctx.rotate(Math.PI / 2);
+  ctx.drawImage(sheet!, b.x, b.y, b.w, b.h, -w / 2, -bh * b.deck, w, bh);
   ctx.restore();
 }

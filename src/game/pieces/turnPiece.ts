@@ -3,11 +3,12 @@
  * and it goes round, for good; it says so (`wheel:<id>`), its water runs along its pipe, and the picture follows it once (PieceHost.travel: the engine holds
  * the world meanwhile). A bucket chain waits on its wheel here too. All of it from the stage's rows; no stage id, world number or x of its own.
  */
-import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
+import type { PieceHost, PieceHurt, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import { sound } from '../audio.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import { wheelTurned } from '../tide.ts';
 import { warmTide } from '../tideArt.ts';
+import { drawThorns, inThorns, warmThorns, type ThornRow } from '../thornBed.ts';
 import type { Platform } from '../types.ts';
 import { BUCKET, bucketY, pipeTime, WHEEL, wheelLook, type BucketLaid, type WheelLaid } from '../wheels.ts';
 import { drawBucket, drawPipe, drawRope, drawTurnWheel, warmWheels } from '../wheelsArt.ts';
@@ -20,6 +21,7 @@ export class TurnPiece implements StagePiece {
   readonly layers: readonly PieceLayer[] = ['back', 'world'];
   readonly wheels: WheelNow[];
   readonly chains: ChainNow[];
+  private readonly thorns: readonly ThornRow[];
   private clack = 0;
   constructor(stage: GeneratedStage, private readonly easy: boolean) {
     this.wheels = (stage.wheels ?? []).map((row) => {
@@ -28,7 +30,9 @@ export class TurnPiece implements StagePiece {
       return { row, u: 0, done: false, a: 0, v: 0, wet: 0, at };
     });
     this.chains = (stage.buckets ?? []).map((row) => ({ row, plats: row.ids.map((id) => stage.platforms.find((p) => p.id === id)!), d: 0, v: 0 }));
-    warmWheels();
+    this.thorns = stage.thorns ?? [];
+    if (this.thorns.length) warmThorns();
+    if (this.wheels.length) warmWheels();
     if (this.chains.length) warmTide(['boat']);
   }
   /** he stands against its post with his thumb held toward it */
@@ -54,6 +58,13 @@ export class TurnPiece implements StagePiece {
       if (w.done && w.wet < len) w.wet = Math.min(len, w.wet + (len / pipeTime(w.row)) * dt);
     }
     for (const c of this.chains) this.run(c, dt, host);
+  }
+  /** thorns: the price of a drop there, once, and back on the ledge; never a swimmer over them */
+  hurts(host: PieceHost): PieceHurt | null {
+    const p = host.player;
+    if (p.swim || p.invincibleTimer > 0) return null;
+    for (const t of this.thorns) if (inThorns(t, p.x, p.y)) return { amount: 1, fromX: p.x, toRoot: true };
+    return null;
   }
   private turned(w: WheelNow, host: PieceHost) {
     w.done = true;
@@ -83,6 +94,7 @@ export class TurnPiece implements StagePiece {
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     const h = host.view, v = { x0: h.x - 8, y0: h.y - 8, x1: h.x + h.w / h.zoom + 8, y1: h.y + h.h / h.zoom + 8 };
     if (layer === 'back') { for (const w of this.wheels) if (w.row.pipe) drawPipe(ctx, w.row, w.at, w.wet, host.t, v); return; }
+    for (const t of this.thorns) drawThorns(ctx, t, v);
     for (const c of this.chains) {
       const w = c.row.w ?? BUCKET.w;
       drawRope(ctx, c.row.x, c.row.top, c.row.bottom, w, v);
@@ -91,4 +103,4 @@ export class TurnPiece implements StagePiece {
     for (const w of this.wheels) drawTurnWheel(ctx, w.row.x, w.row.floor, w.a, v);
   }
 }
-export const TURN_PIECE: PieceKind = { id: 'turn', start: (stage, host) => (stage.wheels?.length || stage.buckets?.length ? new TurnPiece(stage, host.easy) : null) };
+export const TURN_PIECE: PieceKind = { id: 'turn', start: (stage, host) => (stage.wheels?.length || stage.buckets?.length || stage.thorns?.length ? new TurnPiece(stage, host.easy) : null) };

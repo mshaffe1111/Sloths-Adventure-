@@ -8,9 +8,11 @@ import { layDirect, type DirectLayout } from './direct/lay.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { validateStage } from './levelCheck.ts';
 import { setDifficulty } from './difficulty.ts';
-import { CLAW_ROOT_TOY, CLAW_ROOT_WORDS, clawRow, clawRootToyLayout } from './direct/clawRootHarness.ts';
+import { CLAW_CLIMB_TOY, CLAW_ROOT_TOY, CLAW_ROOT_WORDS, clawClimbLayout, clawClimbRow, clawRow, clawRootToyLayout } from './direct/clawRootHarness.ts';
 import { CLAW, clawSpan } from './clawRoot.ts';
 import { HANG_DROP } from './rope.ts';
+import { clawLinks } from './clawReach.ts';
+import { PHYS } from './physics.ts';
 
 function onToy<T>(fn: () => T): T {
   DIRECT_LEVELS[CLAW_ROOT_TOY] = { id: CLAW_ROOT_TOY, layouts: [{ normal: clawRootToyLayout('normal'), easy: clawRootToyLayout('easy') }] };
@@ -150,3 +152,86 @@ test("Dot's line about a move goes the moment he has done it, hanging or not, an
   Object.assign(q.p, { x: 200 }); const hint = (q.e as unknown as { proto: { hints: Array<{ text: string; done?: boolean }> } }).proto.hints.find((h) => h.text === CLAW_ROOT_WORDS.under)!;
   assert.ok(!hint.done); q.stand(T.b.x0 + 80, T.b.y); hold(q, { down: true }, () => q.p.clawStill !== undefined, 60); assert.ok(hint.done);
 }));
+
+// A ROOT IN MID-CLIMB: grown out of a stilt (or a big root's side) beside it, high among storeys (toy 6-66)
+const onClimb = (fn: (setting: 'normal' | 'easy', T: ReturnType<typeof clawClimbRow>, r: RealPlay) => void) => {
+  DIRECT_LEVELS[CLAW_CLIMB_TOY] = { id: CLAW_CLIMB_TOY, layouts: [{ normal: clawClimbLayout('normal'), easy: clawClimbLayout('easy') }] };
+  try { withFixtureConfig(threadFixtureLevel(CLAW_CLIMB_TOY), () => { for (const s of ['normal', 'easy'] as const) { setDifficulty(s); fn(s, clawClimbRow(s), new RealPlay(CLAW_CLIMB_TOY, 1)); } }); } finally { delete DIRECT_LEVELS[CLAW_CLIMB_TOY]; }
+};
+test('in mid-climb: glide, catch, creep, round the end, glide on, twice, over nothing; and the level check passes it, but not with a catch taken away', () => onClimb((s, T, r) => {
+  assert.deepEqual(validateStage(r.stage).errors, []);
+  for (const q of r.stage.clawRoots!) assert.ok(validateStage({ ...r.stage, clawRoots: r.stage.clawRoots!.map((c) => (c === q ? { ...c, catch: undefined } : c)) }).errors.some((e) => /not reachable/.test(e)), `the catch at x ${q.x0} taken away`);
+  r.stand(T.lip - 90, T.y);
+  for (const [lip, to] of [[T.lip, T.a], [T.a.x1, T.b]] as const) {
+    hold(r, { right: true }, () => r.p.x > lip - 14, 60); r.frame({ right: true, jump: true, press: true });
+    assert.ok(hold(r, { right: true, jump: true }, () => hangs(r) || r.p.y > to.y + 300, 200) > 0 && hangs(r), `${s}: holds on at x ${to.x0}`);
+    assert.ok(hold(r, { right: true }, () => r.p.grounded, 400) > 0, 'round its end, one thumb held'); assert.equal(Math.round(r.p.y), to.y); r.frame({});
+  }
+}));
+test('in mid-climb: nothing solid above it or below it, whatever storeys are there; its stilt is solid nowhere', () => onClimb((_s, T, r) => {
+  const bare = clawClimbLayout('normal'), boxes = (st: typeof r.stage) => st.platforms.filter((q) => q.art !== 'claw').map((q) => [q.x, q.y, q.width, q.height].join());
+  setDifficulty('normal'); bare.beats = bare.beats.map((b) => ({ ...b, clawRoots: undefined, stiltRoots: undefined }));
+  const without = layDirect(threadFixtureLevel(CLAW_CLIMB_TOY), bare, 'normal'), withRoots = layDirect(threadFixtureLevel(CLAW_CLIMB_TOY), clawClimbLayout('normal'), 'normal');
+  assert.deepEqual(boxes(withRoots), boxes(without));
+  assert.deepEqual(withRoots.platforms.filter((q) => q.art === 'claw').map((q) => q.y), withRoots.clawRoots!.map((q) => q.y), 'each root adds its own top and no more');
+  // (he walks the storey over the first root from end to end, straight past the stilt's head)
+  r.stand(T.over.x0 + 30, T.over.y); assert.ok(hold(r, { right: true }, () => r.p.x > T.over.x1 - 30, 300) > 0); assert.equal(Math.round(r.p.y), T.over.y);
+}));
+test('in mid-climb: a root that grows out of nothing is refused by name; out of a stilt, or the side of a big root or a cliff, it is laid', () => {
+  const T = clawClimbRow('normal'), L = clawClimbLayout('normal');
+  const lay = (root: object, stilts: Array<{ x: number; top?: number; w?: number }> = []) => () => layDirect(threadFixtureLevel(CLAW_CLIMB_TOY), { ...L, beats: [...L.beats, { name: 'one more', x0: 0, x1: T.width, clawRoots: [{ x0: 1100, x1: 1300, y: 60, roll: true, catch: true, ...root }], stiltRoots: stilts }] }, 'normal');
+  const at = (x: number) => [{ x }];
+  assert.equal(lay({ grows: 'left' }, at(1080))().clawRoots!.at(-1)!.grown![0].on, 'stilt');
+  lay({ grows: 'both' }, [...at(1080), ...at(1320)])();
+  assert.throws(lay({ grows: 'left' }), /its left end \(x 1100\) grows out of nothing/);
+  assert.throws(lay({ grows: 'both' }, at(1080)), /its right end \(x 1300\) grows out of nothing/);
+  assert.throws(lay({ grows: 'left' }, at(1000)), /grows out of nothing/, 'a stilt too far off');
+  assert.throws(lay({ grows: 'left' }, [{ x: 1080, top: -300 }]), /its top, y -300, is bare in the open/);
+  assert.throws(lay({ grows: 'left', round: 'left' }, at(1080)), /cannot both grow out of something and be round/);
+  assert.throws(lay({ grows: 'left', from: 'left' }, at(1080)), /cannot both grow out of something and arch down/);
+  assert.throws(lay({ grows: 'left' }, [{ x: 1080, w: 20 }]), /20 px thick/);
+  // (the near cliff's side, under its lip)
+  assert.equal(lay({ x0: T.lip + 4, x1: T.lip + 220, y: T.y + 120, grows: 'left' })().clawRoots!.at(-1)!.grown![0].on, 'wall');
+});
+
+// THE LEVEL CHECK'S SECOND JUMP TO AN UNDERSIDE (clawReach.ts), held against the engine: a root over a ledge, `up` px from the ledge to the root's top, one end `gap` px past its lip
+const secondJump = (up: number, gap: number, twice: boolean): { check: boolean; frames: number } => {
+  let frames = 0, check = false;
+  onClimb((s, T, q) => {
+    if (s !== 'normal') return;
+    const x0 = T.lip + gap, root = { ...q.stage.clawRoots![0], id: 900, x0, x1: x0 + 300, y: T.y - up, catch: true as const, roll: undefined, round: undefined, tops: [] };
+    const near = q.stage.platforms.filter((p) => p.x + p.width <= T.lip + 1), lip = near.find((p) => p.y === T.y)!;
+    check = clawLinks([root], near, false, twice).some(([a, b]) => a === `p${lip.id}` && b === 'c900');
+    // (the engine: off the lip at a run, and again so many frames on, the thumb up one frame before; no leaf: let go once he falls)
+    for (let k = 3; k < 24; k++) {
+      const r = new RealPlay(CLAW_CLIMB_TOY, 1); (r.e as unknown as { clawRoots: unknown[] }).clawRoots = [root];
+      r.stand(T.lip - 90, T.y); hold(r, { right: true }, () => r.p.x > T.lip - 14, 60);
+      r.frame({ right: true, jump: true, press: true });
+      for (let i = 1; i < 80 && !hangs(r) && r.p.y < T.y + 200; i++) r.frame({ right: true, jump: i !== k - 1 && (i < k ? r.p.vy < 0 : i === k || r.p.vy < 0), press: twice && i === k });
+      if (hangs(r)) frames++;
+    }
+  });
+  return { check, frames };
+};
+test('the level check flies a second jump to an underside where the engine makes it, and not where it does not', () => {
+  let made = 0, not = 0;
+  for (const up of [150, 200, 240, 270, 300, 330]) for (const gap of [120, 220, 320, 420, 520]) {
+    const two = secondJump(up, gap, true), one = secondJump(up, gap, false);
+    if (two.check) assert.ok(two.frames >= 3, `${up} up, ${gap} on: credited, but the engine makes it at ${two.frames} moments`);
+    if (two.frames >= 8) assert.ok(two.check, `${up} up, ${gap} on: the engine makes it at ${two.frames} moments, not credited`);
+    if (two.check && !one.check) { made++; assert.equal(one.frames, 0, `${up} up, ${gap} on: one jump was enough, and the check said not`); }
+    if (!two.check) not++;
+  }
+  assert.ok(made >= 3 && not >= 3, `the row proves nothing: ${made} only by a second jump, ${not} out of reach`);
+});
+test('a tall stump is a tree: solid as high as it is drawn, to the first storey over it or out of the picture; a short one stays as laid', () => {
+  const T = clawClimbRow('normal'), L = clawClimbLayout('normal'), row = { x0: 1100, x1: 1500, y: 60, roll: true as const, grows: 'left' as const, stumps: [{ x0: 1200, x1: 1260, up: 300 }, { x0: 1350, x1: 1400, up: 90 }] };
+  const lay = (floors: Array<{ x0: number; x1: number; y: number; thin: number }>) => layDirect(threadFixtureLevel(CLAW_CLIMB_TOY), { ...L, beats: [...L.beats, { name: 'one more', x0: 0, x1: T.width, clawRoots: [row], stiltRoots: [{ x: 1080 }], floors }] }, 'normal');
+  const wood = (st: ReturnType<typeof lay>, x: number) => { const p = st.platforms.find((q) => q.art === 'claw' && q.x === x && q.y < 60)!; return [p.y, p.y + p.height]; };
+  for (const [floors, top] of [[[], -600], [[{ x0: 1150, x1: 1450, y: -420, thin: 34 }], -386], [[{ x0: 1150, x1: 1450, y: -420, thin: 34 }, { x0: 1190, x1: 1300, y: -204, thin: 34 }], -170], [[{ x0: 1300, x1: 1500, y: -420, thin: 34 }], -600]] as const) {
+    const st = lay([...floors]);
+    assert.deepEqual(wood(st, 1200), [top, 98]); assert.deepEqual(wood(st, 1350), [-30, 98]);
+    assert.equal(st.clawRoots!.at(-1)!.stumps![0].up, 60 - top, 'the picture is told');
+  }
+  assert.equal(row.stumps[0].up, 300, 'the row he wrote is left alone');
+});

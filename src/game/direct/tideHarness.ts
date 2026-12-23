@@ -2,9 +2,9 @@
  * WATER TO A MARK on toy rows (ENG-W6TIDE; tide.ts, wheels.ts): `?fixture=lowtide`, `?fixture=marks` (or after a #), in a DEV build and in Matt's
  * test-link build; the shipped game has none of it. A toy HARNESS (generalitycheck.ts exempts *Harness.ts): it names its ids. On 6-1's own look.
  *
- *   6-72 'lowtide'  the sea floor, dry: under two walls with a hole high in each, past a canoe, a raft and a barrel lying about, to a wheel (it stands in
- *                   for the wet wall he digs, ENG-W6MUD's piece). The sea comes in and lifts him past all of it; home over the top, through the two holes,
- *                   the mud after him, to the door that stood far too high
+ *   6-72 'lowtide'  the sea floor, dry: under two walls with a hole high in each, over a mast that lies there, past a canoe, a raft and a barrel lying about, to a wet wall of mud in the
+ *                   rock. He digs it (softMud.ts). The sea comes in and lifts him past all of it; home over the top, through the two holes,
+ *                   the mud after him, up into the nest of the mast, which stands now, to the door that stood far too high
  *   6-73 'marks'    a pit whose water lifts a raft and a barrel to make a long leap hops; a pool that sinks and shows a way under a wall; gray that comes up
  *                   under him as he climbs, rests when he rests, and goes clear from the top down and carries him
  */
@@ -17,6 +17,7 @@ export const TIDE_WORDS = {
   low: { name: 'Low Tide', description: 'Let the sea in. Swim home.' },
   marks: { name: 'To The Mark', description: 'Move the water. Then use it.' },
   door: 'The door is way up there!',
+  dig: 'Wet mud! Push on against it!',
   push: 'Push on against the wheel!',
   sea: 'The sea is coming in! It carries you!',
   home: 'The mud is waking up. Swim home!',
@@ -26,30 +27,31 @@ export const TIDE_WORDS = {
   clears: 'It went clear! Let go!',
 } as const;
 
-/** 6-72: the basin from its left bank, where the door is, to the wheel at its right end */
-export const LOW = { width: 3400, height: 1640, bed: 1500, land: 744, mark: 760, x0: 360, x1: 3000, walls: [1080, 1960], wheel: 2920, spawn: 470 } as const;
+/** 6-72: the basin from its left bank, where the door is, to the wet mud at its right end */
+export const LOW = { width: 3400, height: 1640, bed: 1500, land: 560, mark: 760, start: 1080, x0: 360, x1: 3000, far: 744, walls: [1080, 1960], mud: [2840, 2930], spawn: 420 } as const;
 export function lowToyLayout(_setting: Setting): DirectLayout {
-  const T = LOW, wall = (x: number, hole: number): Floor[] => [{ x0: x, x1: x + 64, y: T.land - 120, thin: hole - (T.land - 120) }, { x0: x, x1: x + 64, y: hole + 170, thin: 1360 - hole - 170 }];
+  const T = LOW, wall = (x: number, hole: number): Floor[] => [{ x0: x, x1: x + 64, y: T.far - 120, thin: hole - (T.far - 120) }, { x0: x, x1: x + 64, y: hole + 170, thin: 1360 - hole - 170 }];
   return {
-    width: T.width, height: T.height, spawn: { x: T.spawn, floor: T.bed }, exit: { x: 150, floor: T.land },
+    width: T.width, height: T.height, spawn: { x: T.spawn, floor: T.start }, exit: { x: 150, floor: T.land },
     beats: [
       {
         name: 'A the sea floor', x0: 0, x1: T.x1,
-        floors: [{ x0: 0, x1: T.x0, y: T.land }, { x0: T.x0, x1: T.x1, y: T.bed }, ...wall(T.walls[0], 890), ...wall(T.walls[1], 1010), { x0: 1340, x1: 1500, y: 1250, thin: 26 }, { x0: 2440, x1: 2600, y: 1180, thin: 26 }],
+        floors: [{ x0: 0, x1: T.x0, y: T.land }, { x0: T.x0, x1: 640, y: T.start }, { x0: 640, x1: T.x1, y: T.bed }, { x0: 890, x1: 1040, y: T.start, thin: 40 }, { x0: T.x0, x1: 450, y: T.land, thin: 30 }, { x0: 380, x1: 480, y: 738, thin: 58 }, ...wall(T.walls[0], 890), ...wall(T.walls[1], 1010), { x0: 1340, x1: 1500, y: 1250, thin: 26 }, { x0: 2440, x1: 2600, y: 1180, thin: 26 }, { x0: T.mud[0] - 20, x1: T.mud[1] + 20, y: 1000, thin: 370 }],
         petals: [{ x: 700, floor: T.bed, n: 3, apart: 90 }, { x: 2350, floor: T.bed, n: 3, apart: 90 }],
-        wheels: [{ id: 'sea', x: T.wheel, floor: T.bed }],
+        digs: [{ id: 'sea', kind: 'wall', x0: T.mud[0], x1: T.mud[1], top: 1370, floor: T.bed }],
         tides: [{
           id: 'sea', x0: T.x0, x1: T.x1, bed: T.bed, from: 'dry', fish: 6,
-          moves: [{ when: { wheel: 'sea' }, to: T.mark, gush: { x: T.x1, y: 1330, dir: -1 }, mud: { from: 'right', at: 2700 }, back: { x: 3120, floor: T.land } }],
-          floats: [{ kind: 'canoe', x: 760, w: 170, on: T.bed }, { kind: 'raft', x: 1620, w: 170, on: T.bed }, { kind: 'barrel', x: 2230, w: 72, on: T.bed }],
+          moves: [{ when: { open: 'sea', at: { x: T.mud[0] - 30, floor: T.bed } }, to: T.mark, gush: { x: T.x1, y: 1330, dir: -1 }, mud: { from: 'right', at: 2700 }, back: { x: 3120, floor: T.far } }],
+          masts: [{ x: 560, floor: T.start, long: 430, lies: 1, w: 100 }],
+          floats: [{ kind: 'canoe', x: 1160, w: 170, on: T.bed }, { kind: 'raft', x: 1620, w: 170, on: T.bed }, { kind: 'barrel', x: 2230, w: 72, on: T.bed }],
           petals: [[2500, 800], [2100, 1090], [1990, 1120], [1880, 1080], [1420, 790], [1112, 980], [1010, 900], [620, 780]],
         }],
         says: [
-          { x: T.spawn, text: TIDE_WORDS.door, story: 'Pokey' }, { x: T.wheel - 330, text: TIDE_WORDS.push, teach: true, warn: true, unless: tideMoves('sea', 0) },
+          { x: T.spawn, text: TIDE_WORDS.door, story: 'Pokey' }, { x: T.mud[0] - 300, text: TIDE_WORDS.dig, teach: true, warn: true, unless: tideMoves('sea', 0) },
           { x: T.x0, text: TIDE_WORDS.sea, story: 'Pokey', on: tideMoves('sea', 0) }, { x: T.x0, text: TIDE_WORDS.home, teach: true, on: tideRests('sea', 0) },
         ],
       },
-      { name: 'B the far bank', x0: T.x1, x1: T.width, floors: [{ x0: T.x1, x1: T.width, y: T.land }] },
+      { name: 'B the far bank', x0: T.x1, x1: T.width, floors: [{ x0: T.x1, x1: T.width, y: T.far }] },
     ],
   };
 }

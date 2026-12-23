@@ -563,6 +563,9 @@ export interface Vine {
   /** (ENG-W5E) a silk line that LETS GO (w5Pads.ts SILK): it holds him a moment, stretches and drops him, and never throws him; never one of
    *  the stage's own vines, so no reach check credits it. `thin`: how near it is to letting go (0..1), drawn */
   slip?: { thin: number };
+  /** (ENG-W6LEAF) a ROOF LEAF's vine (roofLeaf.ts): it hangs still, sinks under him, and its piece draws it. `holds`: it keeps him (its leaf is still opening, or
+   *  the pull together is on): a flick is a tug, never a let-go; `tugs`: those since the piece last looked; `go`: he lets go now, a flick it has kept */
+  roof?: { holds: boolean; tugs: number; go?: boolean };
   /**
    * a puzzle piece's climb (puzzleKit.ts: a sapling, a silk line, a vine ladder): the kit draws it and says what climbing it does, and
    * the level check leaves it out (a room's own check puts it in when it is there: puzzleCheck.ts)
@@ -618,6 +621,10 @@ export interface Rope {
    *  post picture's mist puff) sinks under that grass line and is clipped there (lineArt.ts drawTautLine); a post over the white keeps it */
   stand0?: number;
   stand1?: number;
+  /** (ENG-W6HERD) there is no ledge under its ends: he holds on there, as on a soldiers' line; only a jump or Down lets go (a herd's arch, neighbours.ts) */
+  held?: true;
+  /** (ENG-W6HERD) not to be caught now: he has let go of it onto the back that waited, and is on his way (pieces/neighboursPiece.ts) */
+  shut?: boolean;
 }
 
 export interface Collectible {

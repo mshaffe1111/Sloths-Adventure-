@@ -64,14 +64,15 @@ export function clawBotStep(bot: unknown): { pad: Pad; wait?: true } | null {
   if (here) {
     const s = here.roll && walls(here).find((q) => q.up > TALL && (dir > 0 ? q.x0 - p.x : p.x - q.x1) > -10 && (dir > 0 ? q.x0 - p.x : p.x - q.x1) < NEAR);
     if (s) return ready('under') ? { pad: { down: true } } : { pad: {}, wait: true };
-    return null;
   }
   const floor = b.sim.platforms.find((q) => q.id === b.e.standingOnId);
   if (!floor) return null;
   const lip = dir > 0 ? floor.x + floor.width : floor.x;
   for (const r of roots) {
     const near = dir > 0 ? r.x0 : r.x1, gap = (near - lip) * dir, wall = walls(r).some((q) => q.up > TALL && Math.abs((dir > 0 ? q.x0 : q.x1) - near) < 60);
-    if (!r.catch || !wall || gap < GAP || (near - p.x) * dir > SEES) continue;
+    // (or high up with nothing on top to land on from here: its near end grows out of what holds it)
+    const high = !!r.grown?.some((g) => g.end === -dir) && r.y < floor.y;
+    if (r === here || !r.catch || !(wall || high) || gap < GAP || (near - p.x) * dir > SEES) continue;
     // (a higher ledge between is where he goes from, not this one)
     if (b.sim.platforms.some((q) => q !== floor && q.y < floor.y - 8 && !roots.some((c) => isTop(c, q.id)) && q.type === 'solid' && q.y > r.y - 40 && (q.x + q.width / 2 - p.x) * dir > 0 && (near - q.x - q.width / 2) * dir > 0)) continue;
     // (lower than his hands can come down to it from: not from here)

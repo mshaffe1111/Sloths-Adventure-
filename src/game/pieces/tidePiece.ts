@@ -8,11 +8,11 @@ import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece
 import { sound } from '../audio.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import type { OpenWaterPiece } from './openWaterPiece.ts';
-import { drawDeepWater, drawFloat, drawGush, drawMurk, drawUnderBanks, drawWetFloor, warmTide } from '../tideArt.ts';
+import { drawDeepWater, drawFloat, drawGush, drawMast, drawMurk, drawUnderBanks, drawWetFloor, warmTide } from '../tideArt.ts';
 import { warmOpenWater, type Bed } from '../openWaterArt.ts';
 import type { OpenWaterRow } from '../openWater.ts';
 import { depthAt, SWIM, SWIM_BODY, type CalmPool } from '../swim.ts';
-import { climbedName, TIDE_LOOK, deckAt, DRY, FLOATS, markAfter, speedOf, TIDE, tideMoves, tideRests, whenDone, type TideLaid, type TideMark } from '../tide.ts';
+import { climbedName, TIDE_LOOK, deckAt, DRY, FLOATS, isPuddle, markAfter, mastUp, speedOf, TIDE, tideMoves, tideRests, whenDone, type MastRow, type TideLaid, type TideMark } from '../tide.ts';
 import type { Platform } from '../types.ts';
 
 /** one tide as it stands now */
@@ -30,6 +30,10 @@ export interface TideNow {
   /** the highest he has stood, hung or climbed over it (a tide that follows him) */
   best: number;
   floats: Platform[];
+  /** its masts: how far up each stands (0 it lies), its two floors */
+  masts: Array<{ row: MastRow; up: number; lying: Platform; nest: Platform }>;
+  /** the gray puddles in its stretch, as they are laid: gone while its top is over theirs */
+  puddles: Array<{ row: OpenWaterRow; x0: number; x1: number; y: number }>;
   /** the floors it comes over */
   beds: Platform[];
   pool: CalmPool | null;
@@ -58,10 +62,10 @@ export class TidePiece implements StagePiece {
     this.platforms = stage.platforms;
     this.tides = stage.tides!.map((row) => {
       const s = markAfter(row, 0);
-      return { row, water: stage.openWater![row.water], y: s.y, done: 0, move: null, gray: s.gray, clear: s.clear, clearTo: s.clear, best: Infinity, beds: stage.platforms.filter((p) => p.tide && p.x < row.x1 && p.x + p.width > row.x0), floats: row.floatIds.map((id) => stage.platforms.find((p) => p.id === id)!), pool: null, sand: null, all: [] };
+      return { row, water: stage.openWater![row.water], y: s.y, done: 0, move: null, gray: s.gray, clear: s.clear, clearTo: s.clear, best: Infinity, masts: (row.masts ?? []).map((m, k) => ({ row: m, up: -1, lying: stage.platforms.find((p) => p.id === row.mastIds![k][0])!, nest: stage.platforms.find((p) => p.id === row.mastIds![k][1])! })), puddles: stage.openWater!.filter((w, i) => i !== row.water && isPuddle(w, row)).map((w) => ({ row: w, x0: w.x0, x1: w.x1, y: w.y })), beds: stage.platforms.filter((p) => p.tide && p.x < row.x1 && p.x + p.width > row.x0), floats: row.floatIds.map((id) => stage.platforms.find((p) => p.id === id)!), pool: null, sand: null, all: [] };
     });
     warmOpenWater(this.tides.some((q) => q.row.gray || q.row.moves.some((m) => m.mud)));
-    warmTide(this.tides.flatMap((q) => (q.row.floats ?? []).map((f) => f.kind)));
+    warmTide(this.tides.flatMap((q) => [...(q.row.floats ?? []).map((f) => f.kind), ...(q.masts.length ? ['mast'] : [])]));
     // (its floors are where the water has them before the first step: the way he is set down, and the first picture)
     for (const q of this.tides) this.float(q, null);
   }
@@ -83,7 +87,8 @@ export class TidePiece implements StagePiece {
   /** the water is as wide as the floors it stands over: a stair still dry over its top is earth, not water */
   private wet(q: TideNow) {
     if (!q.sand || !q.all.length || !this.theirs()!.fitted) return;
-    const on = q.y >= DRY ? q.all : q.all.filter((b) => b.y > q.y + 2);
+    // (nor is a puddle's floor bare sand while it lies there)
+    const on = q.all.filter((b) => (q.y >= DRY || b.y > q.y + 2) && !q.puddles.some((u) => u.row.y === u.y && b.y > u.y && b.w0 >= u.x0 - 6 && b.w1 <= u.x1 + 6));
     if (on.length === q.sand.length || !on.length) return;
     q.sand.length = 0;
     q.sand.push(...on);
@@ -94,6 +99,8 @@ export class TidePiece implements StagePiece {
   private sync(q: TideNow) {
     const w = q.water, swims = !q.gray && q.y < DRY && Math.min(q.clear, q.row.bed) - q.y >= (q.clear >= q.row.bed ? SWIM.minDepth : TIDE.swims);
     w.y = q.y;
+    // (clear water over a puddle: it is gone, wherever the open water looks for it; and there again if the water goes)
+    for (const u of q.puddles) { const gone = q.y <= u.y; u.row.y = gone ? DRY : u.y; u.row.x0 = gone ? -DRY : u.x0; u.row.x1 = gone ? -DRY : u.x1; }
     for (const p of q.beds) p.tide = p.y > q.y + 8 ? 'under' : 'out';
     // (gray until the clear is deep enough to swim in: then it is clear water to him, with a soft floor where the gray begins)
     w.kind = !swims && (q.gray || q.clear < q.row.bed) ? 'gray' : 'clear';
@@ -128,7 +135,7 @@ export class TidePiece implements StagePiece {
       // (from its bed, or down to it, where it is dry: the water shows from the floor up)
       const from = q.y === DRY ? q.row.bed : q.y, end = to.y === DRY ? q.row.bed : to.y, d = Math.abs(end - from);
       // (gray that clears and moves: clear enough to swim in first)
-      q.move = { k, from, to: end, v: 0, at: q.gray ? -TIDE.swims / TIDE.clears - 0.1 : 0, secs: d / speedOf(m, d) + TIDE.ease };
+      q.move = { k, from, to: end, v: 0, at: q.gray ? -TIDE.swims / TIDE.clearsFirst - 0.1 : 0, secs: d / speedOf(m, d) + TIDE.ease };
       q.y = from;
       host.shake(0.22);
       sound.playSplash(0);
@@ -169,7 +176,7 @@ export class TidePiece implements StagePiece {
       const to = Math.max(f.top, low, q.best + gap);
       if (to < q.y) q.y = Math.max(to, q.y - TIDE.follow * Math.min(1, (q.y - to) / 60 + 0.12) * dt);
     }
-    if (q.clear < q.clearTo) q.clear = Math.min(q.clearTo, q.clear + TIDE.clears * dt);
+    if (q.clear < q.clearTo) q.clear = Math.min(q.clearTo, q.clear + (q.clear < q.y + TIDE.swims ? TIDE.clearsFirst : TIDE.clears) * dt);
     if (busy && !q.move && q.clear >= q.clearTo) this.rests(q, host);
     if (q.y !== was || busy) {
       this.bear(q, q.y - was, host);
@@ -202,8 +209,16 @@ export class TidePiece implements StagePiece {
     if (floor && p.y > floor.y - 1) p.y = floor.y - 1;
     p.vy = 0;
   }
-  /** what floats is on it, or on its floor, and he with it */
+  /** what floats is on it, or on its floor, and he with it; its masts lie, or stand */
   private float(q: TideNow, host: PieceHost | null) {
+    for (const m of q.masts) {
+      const up = mastUp(m.row, q.y);
+      if (up === m.up) continue;
+      if (host && (m.up === 0 || up === 1)) { sound.playRock(); if (up === 1) host.shake(0.12); }
+      m.up = up;
+      m.lying.broken = up > 0;
+      m.nest.broken = up < 1;
+    }
     q.floats.forEach((f, k) => {
       const y = deckAt(q.row.floats![k], q.y), dy = y - f.y;
       if (!dy) return;
@@ -260,19 +275,20 @@ export class TidePiece implements StagePiece {
       const row = q.water;
       if (layer === 'under') {
         drawDeepWater(ctx, row, r.bed, v);
-        if (row.kind === 'clear' && q.y < DRY) drawUnderBanks(ctx, row, host.t, v);
+        if (row.kind === 'clear' && q.y < DRY) drawUnderBanks(ctx, row, this.open?.front(r.water), host.t, v);
         // (behind the bank it comes out of)
         const m = q.move, g = m && r.moves[m.k].gush;
         if (g && m.to < m.from) drawGush(ctx, g, Math.min(q.y, r.bed), host.t, Math.min(1, m.at / 0.3) * Math.min(1, (m.secs - m.at) / 0.4) * Math.max(0, Math.min(1, (q.y - g.y + 20) / 40)), v);
       }
       else if (layer === 'world') {
         q.floats.forEach((f, k) => {
-          const F = r.floats![k], up = f.y < F.on - FLOATS[F.kind].h - 0.5;
+          const F = r.floats![k], up = f.y < F.on - FLOATS[F.kind].lies - 0.5;
           drawFloat(ctx, F.kind, f.x, f.y, f.width, up ? Math.sin(host.t * 1.1 + k * 1.7) : 0, k, v);
         });
+        for (const m of q.masts) drawMast(ctx, m.row, m.up, host.t, v);
       } else if (layer === 'front') {
         // (its sand while it is out: the same floors the water has its own sand on, fitted to the banks' faces by that piece)
-        if (q.y >= DRY) drawWetFloor(ctx, r, q.all, host.t, v);
+        if (q.y >= DRY) drawWetFloor(ctx, r, q.sand ?? q.all, host.t, v);
         if (q.clear < r.bed && q.y < DRY && row.kind === 'clear') drawMurk(ctx, r, q.clear, r.bed, host.t, v);
       }
     }

@@ -27,6 +27,11 @@ export interface DigRow {
   top: number;
   floor: number;
   holds?: DigHolds;
+  /** the spoon he dug up turns up here, on the table at the one chair (`floor`: the height it lies on): once he has it, has passed this place, and it is out of
+   *  the picture. It is only seen: nothing to take */
+  lies?: { x: number; floor: number };
+  /** a wall, once it is dug and wholly under clear water: the day's last light falls through its hole, a shaft leaning up out of it to this side (mudArt.ts HOLE_LIGHT) */
+  light?: 'left' | 'right';
 }
 /** a row laid: its platform's id */
 export interface Dig extends DigRow { plat: number }
@@ -42,12 +47,16 @@ export const MOUND_UNDER = Math.floor(JUMP_RISE - 8);
 /** floor to stand on by each side it is dug from; between two of them; room under a plug, and the furthest it may drop him */
 export const DIG_STAND = 50, DIG_APART = 60, PLUG_ROOM = 110, PLUG_DROP = 900;
 
+/** a table's height at the most, for what lies on one (px) */
+export const TABLE = 90;
 /** the moment one is open, for a line that waits on it (direct/lay.ts Say.on); and the moment he has taken what it held */
 export const mudOpen = (id: string): string => `open:${id}`;
+/** the moment of its FIRST scoop: a line that says 'dig' is done then */
+export const mudDigging = (id: string): string => `dug:${id}`;
 export const mudFound = (id: string): string => `found:${id}`;
 /** every moment these beats' rows publish */
 export const mudMoments = (beats: ReadonlyArray<{ digs?: readonly DigRow[] }>): string[] =>
-  beats.flatMap((b) => (b.digs ?? []).flatMap((d) => [mudOpen(d.id), ...(d.holds === 'spoon' || d.holds === 'lunch' ? [mudFound(d.id)] : [])]));
+  beats.flatMap((b) => (b.digs ?? []).flatMap((d) => [mudDigging(d.id), mudOpen(d.id), ...(d.holds === 'spoon' || d.holds === 'lunch' ? [mudFound(d.id)] : [])]));
 
 /** the platform a row is laid as: solid while it is shut */
 export const digPlatform = (r: DigRow, id: number): Platform => ({ id, x: r.x0, y: r.top, width: r.x1 - r.x0, height: r.floor - r.top, type: 'solid', art: 'kit', mud: { push: 0 } });
@@ -60,9 +69,37 @@ export function scooped(p: { x: number; y: number; width: number; height: number
   p.width -= d;
 }
 
+/** how strongly the light stands in a dug hole now (0..1): none till the water's top is over the hole's, then in over this many px of it */
+export const LIGHT_IN = 60;
+export function holeLit(row: DigRow, left: number, water: ReadonlyArray<{ kind: string; x0: number; x1: number; y: number }>): { k: number; top: number } | null {
+  if (!row.light || left > 0) return null;
+  const w = water.find((q) => q.kind === 'clear' && q.x0 <= row.x0 && q.x1 >= row.x1 && q.y < row.top);
+  return w ? { k: Math.min(1, (row.top - w.y) / LIGHT_IN), top: w.y } : null;
+}
+
 /** the stage with all its mud dug, for whoever asks where he can get to (levelCheck.ts): any heap can be dug, from either side, at any time, and never comes back */
 export function mudDug<S extends { platforms: Platform[]; softMud?: readonly Dig[] }>(stage: S): S {
   return stage.softMud?.length ? { ...stage, platforms: stage.platforms.filter((p) => !p.mud), softMud: undefined } : stage;
+}
+
+/** the stage with these heaps dug and the others whole, for a way laid in legs (tools/inspect/tideWay.ts): on foot he may dig any he comes to, but once the
+ *  water is in he swims only through what he has dug */
+export function mudLeft<S extends { platforms: Platform[]; softMud?: readonly Dig[] }>(stage: S, dug: ReadonlySet<string>): S {
+  if (!stage.softMud?.length) return stage;
+  const gone = new Set(stage.softMud.filter((d) => dug.has(d.id)).map((d) => d.plat));
+  return { ...stage, platforms: stage.platforms.filter((p) => !gone.has(p.id)) };
+}
+/** the heaps a way (his feet, in order) goes through: these he digs as he goes */
+export function mudOnWay(rows: readonly DigRow[], pts: ReadonlyArray<{ x: number; y: number }>): string[] {
+  return rows.filter((r) => pts.some((b, i) => {
+    const a = pts[Math.max(0, i - 1)], lo = Math.min(a.x, b.x), hi = Math.max(a.x, b.x), y0 = Math.min(a.y, b.y), y1 = Math.max(a.y, b.y);
+    if (r.kind === 'plug') return hi > r.x0 && lo < r.x1 && y0 <= r.top + 6 && y1 >= r.floor - 6;
+    // (his height as he passes its middle: over it he hopped)
+    const m = (r.x0 + r.x1) / 2;
+    if (!(lo <= m && hi >= m)) return false;
+    const y = hi === lo ? b.y : a.y + ((b.y - a.y) * (m - a.x)) / (b.x - a.x);
+    return y > r.top + 8 && y <= r.floor + 6;
+  })).map((r) => r.id);
 }
 
 export interface MudWorld {
@@ -91,6 +128,11 @@ export function mudFaults(rows: readonly DigRow[], w: MudWorld): string[] {
     if (!r.id) bad.push(`${name} has no id`);
     if (rows.findIndex((q) => q.id === r.id) < i) bad.push(`${name}: its id is used twice`);
     if (!(wide > 0 && high > 0)) { bad.push(`${name}: x1 is over x0, and its floor under its top`); return; }
+    if (r.light !== undefined && (r.kind !== 'wall' || (r.light !== 'left' && r.light !== 'right'))) bad.push(`${name}: light '${r.light}': 'left' or 'right', and only in a wall's hole`);
+    if (r.lies) {
+      if (r.holds !== 'spoon') bad.push(`${name} holds no spoon to lie anywhere`);
+      if (!hard.some((p) => r.lies!.x >= p.x + 20 && r.lies!.x <= p.x + p.width - 20 && p.y >= r.lies!.floor - 1.5 && p.y <= r.lies!.floor + TABLE)) bad.push(`${name}: its spoon lies at x ${r.lies.x}, y ${r.lies.floor}: on no floor, nor within a table's height (${TABLE} px) of one`);
+    }
     if (r.holds !== undefined && !DIG_HOLDS.includes(r.holds)) bad.push(`${name} holds '${r.holds}': ${DIG_HOLDS.join(', ')}`);
     for (const p of hard) if (p.x < r.x1 - 1 && p.x + p.width > r.x0 + 1 && p.y < r.floor - 1.5 && p.y + p.height > r.top + 1.5) { bad.push(`${name} has something hard in it (at x ${Math.round(p.x)}, y ${Math.round(p.y)}): opened, it would still be shut`); break; }
     if (r.kind === 'plug') {
