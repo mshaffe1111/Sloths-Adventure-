@@ -1,4 +1,5 @@
 /**
+ * VERSION 1, 2026-12-23. FROZEN for this release (the lead, 12-23): every level reads by the same hand, so nobody edits it; what is wrong goes to the lead.
  * A HUMAN HAND ON A CROSSING (the lead's shared tool, 2026-12-23; made of DIRECT-58's hand for the wave of 5-8 and DIRECT-57's for the leaps of 5-7).
  * The bots count right and hardly miss a leap, so a place they never lose says nothing about a person. This takes one crossing over and over in the
  * real engine with thumbs that are late by a random bit each time, and prints how many of 300 fall: a sure hand, an ordinary one, a child.
@@ -11,11 +12,12 @@
  *     [--setting normal|easy] (normal)  [--hands sure,ordinary,child]  [--n 300]  [--seed 1] (the level's layout)  [--json file]
  *
  * READ IT AS ROUGH. The habits in HANDS are GUESSES, nobody's measured thumbs, and they move the numbers a lot: say "about". It is for laying two places,
- * or a place before and after a change, side by side. 300 crossings are good to about 6 in a hundred either way. A person will be worse than any of these.
+ * or a place before and after a change, side by side. 300 crossings are good to about 6 in a hundred either way.
  *
  * WHAT HE DOES: he waits on each hold till he sees the next one there and not going (a petal or a leaf that folds), goes a little late, now and
- * then goes without looking, slides toward it and flicks: from where he stands when a plain hop reaches it, else at the edge. Coming down short he
- * flicks again (the second jump, the leaf held); on a long leap he does it at the top of the first. Sat down by soft ground, he wiggles free. Caught by
+ * then goes without looking, slides toward it and flicks: from where he stands when a plain hop reaches it, else at the edge. Whether he
+ * means one jump or two is a chance that rises with the height and the gap: up to a high floor the second comes on a beat, over a wide gap at the top of the
+ * first. Meaning one, he jumps again as fast as he can when he sees, coming down, that it will not reach. Sat down by soft ground, he wiggles free. Caught by
  * a vine, his thumb goes on with the flick till he has seen it (that throws him back off a vine at a leap's edge); then he jumps on from it.
  * WHAT IT COUNTS, as misses: `fell`, with nothing under him; `low`, he came down on a floor under the crossing (a road back, or a storey to climb again:
  * look which); `lost`, he got nowhere in 60 s.
@@ -30,6 +32,8 @@ import { breathAt } from '../../src/game/w5Moon.ts';
 import type { Platform, Vine } from '../../src/game/types.ts';
 
 type Setting = 'normal' | 'easy';
+/** which hand a number was read by: name it with the number */
+export const VERSION = 'version 1, 2026-12-23';
 export type Who = 'sure' | 'ordinary' | 'child';
 /** THE HABITS, ALL GUESSES (the lead and DIRECT-58, 12-22: "a sure hand up to 0.15 s late, an ordinary one up to 0.35 s, a child up to 0.6 s, and now and
  *  then one hop too early"). `late`: each thing he does comes 0 to this many seconds late, any lateness as likely as another. `early`: one hop in
@@ -42,9 +46,10 @@ export const HANDS: Record<Who, { late: number; early: number }> = {
 /** and the smaller ones, the same for all three. `see`: he goes this long after the next hold is there (s), and his lateness; `stood`: going without
  *  looking he still lands first (s). `flick`: the flick comes 0 to this share of `late` after his slide; `hop`: a gap this wide he takes from where he
  *  stands (px), once the next hold's near side is within `reach` of him, a wider one at the edge: `edge` px before it, and up to `off` px a second of lateness after that. `again`: short, he flicks again
- *  after this long (s) and 0 to half his lateness; `tall`, `beat`: up to a floor this high over him he jumps twice, the second this long after
- *  the first (s), half his lateness early or late. `long`: over a gap this wide at the top of the first jump, `top` s after it. `hold`: a flick is held this long (s) */
-export const HABITS = { see: 0.2, stood: 0.15, flick: 0.5, hop: 110, reach: 150, edge: 34, off: 36, again: 0.12, long: 150, tall: 100, beat: 0.3, top: 0.05, hold: 0.28, vine: 0.3 } as const;
+ *  after this long (s) and 0 to half his lateness. `high`: up to a floor this high over him (px) he hardly ever means two jumps, up to one this high he
+ *  always does, a smooth chance between (a plain hop rises about 105), the second `beat` s after the first, half his lateness early or late. `wide`: the
+ *  same for the gap (px), the second at the top of the first, `top` s after it and 0 to half his lateness. `hold`: a flick is held this long (s) */
+export const HABITS = { see: 0.2, stood: 0.15, flick: 0.5, hop: 110, reach: 150, edge: 34, off: 36, again: 0.12, high: [60, 110], beat: 0.3, wide: [110, 170], top: 0.05, hold: 0.28, vine: 0.3 } as const;
 /** `lost`: he has got no further in LIMIT s. He is falling once he is this far under both floors of the hop (px); he is down on some other floor this far under them */
 const FELL = 130, LOW = 70, LIMIT = 60, DT = 1 / 30;
 
@@ -81,6 +86,15 @@ function goingOf(sim: RealPlay, setting: Setting): (q: Platform) => boolean {
   };
 }
 
+const ramp = (v: number, [a, b]: readonly [number, number]): number => { const u = Math.max(0, Math.min(1, (v - a) / (b - a))); return u * u * (3 - 2 * u); };
+/** he comes down and it will not reach: carried on as he goes, he is under the next floor before he is at its near side (his fall: 1.2 px a frame, a frame) */
+const short = (p: { x: number; y: number; vx: number; vy: number }, to: Platform, go: number): boolean => {
+  const near = (go > 0 ? to.x - p.x : p.x - to.x - to.width) - 6, over = to.y - p.y;
+  if (near <= 0 && over >= 0) return false;
+  if (over < 0) return true;
+  const v = p.vy * DT, n = (-v + Math.sqrt(v * v + 4.8 * over)) / 2.4;
+  return near > Math.max(0, p.vx * go * DT) * n;
+};
 /** `n` crossings of these floors by one hand. `sim`: a level, or a bare world of a test's own */
 export function cross(sim: RealPlay, spots: readonly Spot[], who: Who, setting: Setting, n = 300, seed = 58): HandResult {
   const H = HANDS[who], B = HABITS, holds = spots.map((s) => floorsAt(sim, s)), going = goingOf(sim, setting);
@@ -98,9 +112,10 @@ export function cross(sim: RealPlay, spots: readonly Spot[], who: Who, setting: 
     sim.wait(1 + rnd() * 8);
     // (what crumbled under the last one is whole again, as it is when he comes back in the game)
     for (const q of sim.platforms) if (q.type === 'fragile' && q.fragileTimer !== undefined) { q.broken = false; q.fragileTimer = undefined; q.regrowAt = undefined; }
-    sim.stand(from0, first.y);
+    // (never from the same pixel: a step is 9 px, and with one start every crossing would come to the edge on the same one)
+    sim.stand(from0 - dir * rnd() * 12, first.y);
     const t0 = sim.t;
-    let k = 0, wait = -1, late = rnd() * H.late, blind = rnd() < 1 / H.early, went = false, off = 0, hold = 0, press = 0, flick = 0, stood = 0, still = 0, wig = 0, lastX = sim.p.x, sat = false, hung = -1, slow = 0, air = 0, beat = 0, snagged = false, end = '';
+    let k = 0, wait = -1, late = rnd() * H.late, blind = rnd() < 1 / H.early, went = false, off = 0, hold = 0, press = 0, flick = 0, stood = 0, still = 0, wig = 0, lastX = sim.p.x, sat = false, hung = -1, slow = 0, air = 0, beat = 0, high = false, wide = false, snagged = false, end = '';
     for (let i = 0, since = 0; i - since < LIMIT / DT && !end; i++) {
       const p = sim.p, now = any(holds[k]), to = any(holds[k + 1]), last = k + 2 === holds.length, pad: { left?: boolean; right?: boolean; press?: boolean; jump?: boolean } = {};
       const go = to.x + to.width / 2 >= now.x + now.width / 2 ? 1 : -1, edge = go > 0 ? now.x + now.width : now.x, gap = go > 0 ? to.x - edge : edge - to.x - to.width;
@@ -113,7 +128,7 @@ export function cross(sim: RealPlay, spots: readonly Spot[], who: Who, setting: 
         // (he sees where he is, and jumps on from it)
         pad[go > 0 ? 'right' : 'left'] = true;
         pad.press = pad.jump = true;
-        hung = 0; went = true; off = 1; hold = 0; slow = rnd() * H.late;
+        hung = 0; went = true; off = 1; hold = 0; air = 0; slow = rnd() * H.late;
       } else {
         if (hung >= 0 && p.grounded) hung = -1;
         if (p.grounded && !went) {
@@ -121,7 +136,13 @@ export function cross(sim: RealPlay, spots: readonly Spot[], who: Who, setting: 
           // (his own hold is going: he goes while the next is there at all)
           const see = good(holds[k + 1]) || (k > 0 && !good(holds[k]) && !!there(holds[k + 1]));
           wait = see ? Math.max(0, wait) + DT : wait;
-          if ((see && wait > B.see + late) || (blind && stood > B.stood)) { went = true; press = 0; flick = rnd() * H.late * B.flick; off = 0; air = 0; beat = B.beat + (rnd() - 0.5) * H.late; }
+          if ((see && wait > B.see + late) || (blind && stood > B.stood)) {
+            went = true; press = 0; flick = rnd() * H.late * B.flick; off = 0; air = 0;
+            // (one jump or two: nobody knows it to the pixel, so it is a chance that rises with the height and with the gap)
+            high = rnd() < ramp(now.y - to.y, B.high);
+            wide = rnd() < ramp(gap, B.wide);
+            beat = B.beat + (rnd() - 0.5) * H.late;
+          }
           else if (k > 0 && Math.abs(p.x - now.x - now.width / 2) > 12 && now.width <= 140) pad[p.x < now.x + now.width / 2 ? 'right' : 'left'] = true;
         }
         if (went) {
@@ -133,10 +154,11 @@ export function cross(sim: RealPlay, spots: readonly Spot[], who: Who, setting: 
             reach = (go > 0 ? to.x - p.x : p.x - to.x - to.width) <= B.reach || atEdge;
           if (off === 0 && (!p.grounded || (gap > B.hop ? atEdge : press > flick && reach && (moving || press > 1.2)))) { pad.press = true; off = 1; hold = 0; }
           if (off >= 1 && off !== 2) { hold += DT; if (hold < B.hold) pad.jump = true; }
-          const tall = now.y - to.y > B.tall, falling = !p.grounded && p.vy > 0 && left > 40;
-          // (up to a tall ledge he means two jumps from the start: the second on the beat, not when he sees he is short)
-          if (off === 1 && tall && p.y > to.y) { if ((air += DT) >= beat) { pad.press = true; off = 3; } }
-          else if (off === 1 && falling && (gap > B.long || p.y > to.y - 10)) { off = 2; hold = -((gap > B.long ? B.top : B.again) + rnd() * H.late * 0.5); }
+          if (off === 1 && !p.grounded) air += DT;
+          // (up to a high floor he meant two jumps from the start: the second on the beat)
+          if (off === 1 && high && !p.grounded && !caught && air >= beat) { pad.press = true; off = 3; }
+          // (over a wide gap he meant the second at the top of the first; meaning one, he sees as he comes down that it will not reach, and jumps again)
+          else if (off === 1 && !high && !p.grounded && !caught && p.vy > 0 && (wide || short(p, to, go))) { off = 2; hold = -((wide ? B.top : B.again) + rnd() * H.late * 0.5); }
           else if (off === 2) { hold += DT; if (hold >= 0) { pad.press = true; off = 3; } }
           else if (off === 3) pad.jump = true;
         }
@@ -232,7 +254,7 @@ async function main(): Promise<void> {
     list = await crossings(stage, setting, seed);
     if (arg('place')) { const [a, b] = spots(arg('place')), x0 = Math.min(a.x, b.x) - 40, x1 = Math.max(a.x, b.x) + 40, y0 = Number.isNaN(a.y) ? -Infinity : Math.min(a.y, b.y) - 120, y1 = Number.isNaN(a.y) ? Infinity : Math.max(a.y, b.y) + 120; list = list.filter((c) => c.spots.some((s) => s.x >= x0 && s.x <= x1 && s.y >= y0 && s.y <= y1)); if (!list.length) console.log('no crossing there on the way the grown-up bot takes: name its floors with --leaps'); }
   }
-  console.log(`A HUMAN HAND ON ${stage}, ${setting}: ${n} crossings a hand. Rough: the habits are guesses (HANDS, HABITS in tools/difficulty/hand.ts)`);
+  console.log(`A HUMAN HAND ON ${stage}, ${setting}: ${n} crossings a hand (${VERSION}). Rough: the habits are guesses (HANDS, HABITS in tools/difficulty/hand.ts)`);
   const rows: unknown[] = [];
   for (const c of list) {
     const name = `x ${Math.round(c.spots[0].x)} to ${Math.round(c.spots[c.spots.length - 1].x)}, y ${Math.round(c.spots[0].y)} to ${Math.round(c.spots[c.spots.length - 1].y)}, ${c.spots.length - 1} leap${c.spots.length > 2 ? 's' : ''}`;
