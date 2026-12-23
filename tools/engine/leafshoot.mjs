@@ -1,5 +1,5 @@
 /**
- * Stills of THE ROOF LEAF's two toys (ENG-W6LEAF; src/game/direct/roofLeafHarness.ts) on the real page, 390x844 and 844x390 at 2x, both shapes at once:
+ * Stills of THE ROOF LEAF's two toys (ENG-W6LEAF; src/game/direct/roofLeafHarness.ts) on the real page, 390x844 and 844x390 at 2x, a page a toy and shape, all at once:
  *   node tools/engine/leafshoot.mjs <out dir> [port] [name,name] [easy]      (names as SHOTS below; a server already on the port is used)
  * He is set by the vine and caught by the engine's own catch; everything after it is keys and the game's clock.
  */
@@ -34,7 +34,7 @@ const SHOTS = [
 const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] });
 const errors = [];
 let shots = 0;
-async function shape(id, viewport) {
+async function shape(id, viewport, only) {
   const ctx = await browser.newContext({ viewport, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
   await ctx.route(/script\.google\.com/, (r) => r.abort());
   if (easy) await ctx.addInitScript(() => { try { localStorage.setItem('sloth_difficulty', 'easy'); } catch { /* */ } });
@@ -57,7 +57,7 @@ async function shape(id, viewport) {
     shot: async (name) => { await page.screenshot({ path: path.join(outDir, `${name}-${id}.png`) }); shots++; console.log(name, id, JSON.stringify(await page.evaluate(() => { const e = window.__engine(), p = e.player, q = e.pieces.find((r) => r.kind === 'roofLeaf'); return { x: Math.round(p.x), y: Math.round(p.y), on: !!p.isVineSwinging, k: q.now.map((s) => +s.k.toFixed(2)), zoom: +e.zoom.toFixed(2) }; }))); },
   };
   for (const [toy, name, run] of SHOTS) {
-    if (want && !want.includes(name)) continue;
+    if (toy !== only || (want && !want.includes(name))) continue;
     if (on !== toy) {
       for (let tries = 0; tries < 3; tries++) { await page.evaluate((t) => window.__play(t), toy); for (let i = 0; i < 12; i++) { await page.clock.runFor(250); await sleep(120); } if (await page.evaluate((t) => window.__engine?.()?.currentStage.config.id === t, toy)) break; }
       await step(5500);
@@ -67,7 +67,8 @@ async function shape(id, viewport) {
   }
   await ctx.close();
 }
-try { await Promise.all([shape('upright', { width: 390, height: 844 }), shape('sideways', { width: 844, height: 390 })]); }
+const toys = [...new Set(SHOTS.filter(([, n]) => !want || want.includes(n)).map(([t]) => t))];
+try { await Promise.all(toys.flatMap((t) => [shape('upright', { width: 390, height: 844 }, t), shape('sideways', { width: 844, height: 390 }, t)])); }
 finally { await browser.close(); if (vite) try { process.kill(-vite.pid); } catch { /* */ } }
 console.log(`shots ${shots}`);
 console.log(errors.length ? `page errors: ${[...new Set(errors)].join(' | ')}` : 'no page errors');

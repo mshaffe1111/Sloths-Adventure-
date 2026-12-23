@@ -19,7 +19,7 @@ export const LEAF_WORDS = {
   open: 'I can see the bottom! They were there in the dark!',
   leap: 'Flick to the next vine, and keep your thumb up: the leaf carries you!',
   heavy: 'This one is heavy. Let go, and it shuts behind you!',
-  low: 'Down is up here. Follow the light!',
+  low: 'Each one hangs lower. Go with the light!',
   stuck: 'It is stuck! Hang on! Pull!',
 } as const;
 const LAND = 770, TOP = LAND + 14, BED = TOP + 260;
@@ -48,24 +48,24 @@ export function roofToyLayout(setting: Setting): DirectLayout {
     beats: [
       {
         name: 'A hang, and noon falls in', x0: 0, x1: a.x1, floors: [land(0, a.x0), bed(a.x0, a.x1)], flags: [{ x: 420, floor: LAND }], dark: [{ x0: 0, x1: T.width, floor: LAND }],
-        water: [{ kind: 'gray', x0: a.x0, x1: a.x1, y: TOP, bed: BED, roots: [{ x0: a.x0 + 260, x1: a.x0 + 400, up: 22 }], petals: pool(a.x0 + 90, 3, 60) }],
+        water: [{ kind: 'gray', x0: a.x0, x1: a.x1, y: TOP, bed: BED, roots: [{ x0: a.x0 + 130, x1: a.x0 + 290, up: 22 }], petals: pool(a.x0 + 350, 3, 60) }],
         roofLeaves: [{ vine: v(a.vine), light: { x: a.x0 + 320, r: 340 }, kind: 'light' }],
-        inDark: [{ who: 'turtle', x: a.x0 + 304, y: TOP - 22 }, { who: 'turtle', x: a.x0 + 364, y: TOP - 22, left: true }],
-        says: [{ x: a.vine - 260, text: LEAF_WORDS.first, teach: true }, { x: a.vine - 260, text: LEAF_WORDS.open, on: ROOF_MOMENTS.open }],
+        inDark: [{ who: 'turtle', x: a.x0 + 176, y: TOP - 22 }, { who: 'heron', x: a.x0 + 262, y: TOP - 22, left: true }],
+        says: [{ x: a.vine - 260, text: LEAF_WORDS.first, teach: true, passX: a.vine + 20 }, { x: a.vine - 260, text: LEAF_WORDS.open, on: ROOF_MOMENTS.open }],
       },
       {
         name: 'B from light to light', x0: a.x1, x1: b.x1, floors: [land(a.x1, b.x0), bed(b.x0, b.x1)], flags: [{ x: a.x1 + 200, floor: LAND }],
         water: [{ kind: 'gray', x0: b.x0, x1: b.x1, y: TOP, bed: BED }],
         roofLeaves: [{ vine: v(b.v1), light: { x: b.v1 + 150, r: 190 }, kind: 'light' }, { vine: v(b.v2, 50), light: { x: b.v2 + 150, r: 190 }, kind: 'light' }],
         inDark: [{ who: 'heron', x: b.x1 - 70, y: TOP + 6, left: true }],
-        says: [{ x: b.x0 - 220, text: LEAF_WORDS.leap, teach: true }],
+        says: [{ x: b.x0 - 220, text: LEAF_WORDS.leap, teach: true, passX: b.x1 + 20 }],
       },
       {
         name: 'C a heavy one, from the bank', x0: b.x1, x1: c.x1, floors: [land(b.x1, c.x0), bed(c.x0, c.x1)], flags: [{ x: b.x1 + 200, floor: LAND }],
         water: [{ kind: 'gray', x0: c.x0, x1: c.x1, y: TOP, bed: BED, roots: [{ x0: c.x0 + 210, x1: c.x0 + 350, up: 22 }] }],
         roofLeaves: [{ vine: v(c.vine), light: { x: c.x0 + 280, r: 300 }, kind: 'heavy' }],
         inDark: [{ who: 'turtle', x: c.x0 + 280, y: TOP - 22 }],
-        says: [{ x: c.vine - 240, text: LEAF_WORDS.heavy, teach: true }],
+        says: [{ x: c.vine - 240, text: LEAF_WORDS.heavy, teach: true, passX: c.x0 + 120 }],
       },
       {
         name: 'D let go, and the light goes with you', x0: c.x1, x1: T.width, floors: [land(c.x1, d.x0), bed(d.x0, d.x1), land(d.x1, T.width)], flags: [{ x: c.x1 + 200, floor: LAND }],
@@ -93,13 +93,13 @@ export function pullToyLayout(setting: Setting): DirectLayout {
         water: [{ kind: 'gray', x0: T.x0, x1: T.x1, y: TOP, bed: BED, roots: [{ x0: T.root[0], x1: T.root[1], up: 22 }] }],
         roofLeaves: T.vines.map((q, i) => ({ vine: { x: q.x, top: q.foot - 290, foot: q.foot }, light: { x: q.x + T.g / 2, r: R, last: i === 0 ? T.x0 : i === 3 ? T.x1 : T.root[0] + 65 }, kind: 'heavy' as const })),
         inDark: [{ who: 'turtle', x: T.root[0] + 65, y: TOP - 22 }],
-        says: [{ x: T.x0 - 330, text: LEAF_WORDS.low, teach: true }],
+        says: [{ x: T.x0 - 330, text: LEAF_WORDS.low, teach: true, passX: T.vines[1].x }],
       },
       {
         name: 'B pull together', x0: T.x1, x1: T.width, floors: [land(T.x1, T.last.x0), bed(T.last.x0, T.last.x1), land(T.last.x1, T.width)], flags: [{ x: T.x1 + 200, floor: LAND }],
         water: [{ kind: 'gray', x0: T.last.x0, x1: T.last.x1, y: TOP, bed: BED, roots: [{ x0: T.last.x0 + 90, x1: T.last.x0 + 210, up: 22 }] }],
         roofLeaves: [{ vine: { x: T.last.vine, top: FOOT - 290, foot: FOOT - 8 }, light: { x: T.last.x0 + 410, r: 400, last: T.last.x0 + 150 }, kind: 'stuck', pull: ['firefly', 'heron', 'turtle', 'calf', 'manatee'] }],
-        inDark: [{ who: 'manatee', x: T.last.x1 - 160, y: TOP + 24, left: true }],
+        inDark: [{ who: 'turtle', x: T.last.x0 + 150, y: TOP - 22 }],
         says: [{ x: T.x1 + 100, text: LEAF_WORDS.stuck, on: ROOF_MOMENTS.stuck }],
       },
     ],

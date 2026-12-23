@@ -11,12 +11,13 @@ export const ROOF_FRAMES = {
   bigHole: { w: 520, h: 190, n: 1, what: 'the gap in the roof with noon in it, dark leaves hanging in round its rim' },
   shutRoof: { w: 520, h: 120, n: 1, what: 'the same place shut: overlapped dark leaves, one thread of light between two' },
   vine: { w: 30, h: 640, n: 1, what: 'the vine, pale worn bark, claw marks low on it, a curled foot; as long as it hangs, taken from its foot up' },
+  beam: { w: 150, h: 256, n: 1, what: 'one beam of noon, slanting, soft at both sides' },
   bit: { w: 16, h: 10, n: 1, what: 'a scrap of leaf coming down in the light as a heavy leaf starts to go' },
   eyes: { w: 34, h: 16, n: 3, what: 'two sleepy eyes in the dark: open, half shut, shut' },
   turtle: { w: 96, h: 60, n: 2, what: 'a big old turtle sitting, blinking in the light: eyes open, eyes shut' },
   heron: { w: 92, h: 150, n: 2, what: 'a heron standing; and leaning back with the vine in its beak' },
-  calf: { w: 132, h: 74, n: 2, what: 'the manatee\'s calf at the top of the water: looking up; pushing' },
-  manatee: { w: 250, h: 128, n: 2, what: 'the old manatee\'s head and shoulders out of the water: chewing; the vine\'s end in her mouth' },
+  calf: { w: 136, h: 104, n: 2, what: 'the manatee\'s calf at the top of the water: looking up; pushing' },
+  manatee: { w: 250, h: 160, n: 2, what: 'the old manatee\'s head and shoulders out of the water: chewing; the vine\'s end in her mouth' },
   firefly: { w: 44, h: 44, n: 1, what: 'Flicker: a firefly and his small glow' },
 } as const;
 export type RoofFrame = keyof typeof ROOF_FRAMES;
@@ -39,7 +40,7 @@ export function pic(name: RoofFrame, i = 0): HTMLCanvasElement | null {
 }
 /** bake what a stage needs as it starts, never in play */
 export function warmRoof(who: Iterable<Who>): void {
-  for (const n of ['bigLeaf', 'bigHole', 'shutRoof', 'vine', 'bit', 'eyes', ...new Set(who)] as RoofFrame[]) for (let i = 0; i < ROOF_FRAMES[n].n; i++) pic(n, i);
+  for (const n of ['bigLeaf', 'bigHole', 'shutRoof', 'vine', 'beam', 'bit', 'eyes', ...new Set(who)] as RoofFrame[]) for (let i = 0; i < ROOF_FRAMES[n].n; i++) pic(n, i);
 }
 export function paintRoof(name: RoofFrame, i: number, g: CanvasRenderingContext2D): void { PAINT[name](g, ROOF_FRAMES[name].w, ROOF_FRAMES[name].h, i); }
 
@@ -83,6 +84,9 @@ const PAINT: Record<RoofFrame, (g: G, w: number, h: number, i: number) => void> 
     // a pair of small leaves at the foot
     leaf(g, m + 2, foot - 8, 13, 9, 0.5, '#7fae57', '#b9d68a', 1.4);
   },
+  beam(g, w, h) {
+    for (let y = 0; y < h; y += 2) { const u = y / h, m = w * (0.34 + 0.24 * u), q = w * (0.2 + 0.2 * u), a = 0.5 * Math.min(1, u / 0.12) * (1 - 0.55 * u), s = g.createLinearGradient(m - q, 0, m + q, 0); s.addColorStop(0, 'rgba(255, 240, 180, 0)'); s.addColorStop(0.5, `rgba(255, 246, 206, ${a.toFixed(3)})`); s.addColorStop(1, 'rgba(255, 240, 180, 0)'); g.fillStyle = s; g.fillRect(m - q, y, q * 2, 2); }
+  },
   bit(g, w, h) { leaf(g, 1, h / 2, w - 2, h * 0.8, 0, '#8db35f', '#c3da92', 1.4); },
   eyes(g, w, h, i) {
     for (const x of [w * 0.27, w * 0.73]) {
@@ -108,21 +112,24 @@ const PAINT: Record<RoofFrame, (g: G, w: number, h: number, i: number) => void> 
     g.strokeStyle = '#2b3340'; g.lineWidth = 3; g.beginPath(); g.moveTo(62 + lean, 20); g.quadraticCurveTo(46 + lean, 14, 36 + lean, 20); g.stroke();
     eye(g, 63 + lean, 25, 3.2, true);
   },
+  // (the two in the water are drawn whole: what is under its top is seen through it. Their waterline: 42 px over the calf's foot, 52 over hers)
   calf(g, w, h, i) {
-    blob(g, '#93a3a6', () => { g.moveTo(4, h - 2); g.bezierCurveTo(6, h - 34, 48, h - 48, 74, h - 50 - i * 6); g.bezierCurveTo(100, h - 72 - i * 2, 130, h - 56, 128, h - 32); g.bezierCurveTo(126, h - 18, 108, h - 16, 104, h - 2); });
-    blob(g, '#b6c2c2', () => g.ellipse(115, h - 32, 13, 11, 0.2, 0, 7), 1.8);
-    for (const x of [111, 119]) { g.fillStyle = INK; g.beginPath(); g.arc(x, h - 36, 1.8, 0, 7); g.fill(); }
-    eye(g, 95, h - 45, 4, true);
+    blob(g, '#93a3a6', () => { g.moveTo(6, h - 34); g.bezierCurveTo(20, h - 66, 58, h - 74, 82, h - 78 - i * 6); g.bezierCurveTo(108, h - 98, 134, h - 84, 132, h - 58); g.bezierCurveTo(130, h - 34, 104, h - 30, 88, h - 18); g.bezierCurveTo(60, h - 2, 24, h - 4, 6, h - 34); });
+    blob(g, '#84959a', () => { g.moveTo(74, h - 26); g.quadraticCurveTo(66, h - 2, 52, h - 2); g.quadraticCurveTo(50, h - 18, 60, h - 32); }, 2);
+    blob(g, '#b6c2c2', () => g.ellipse(119, h - 58, 13, 11, 0.2, 0, 7), 1.8);
+    for (const x of [115, 123]) { g.fillStyle = INK; g.beginPath(); g.arc(x, h - 62, 1.8, 0, 7); g.fill(); }
+    eye(g, 98, h - 71, 4, true);
   },
   manatee(g, w, h, i) {
-    blob(g, '#7f8f92', () => { g.moveTo(4, h - 2); g.bezierCurveTo(10, h - 54, 84, h - 84, 138, h - 92); g.bezierCurveTo(180, h - 124, 244, h - 104, 244, h - 62); g.bezierCurveTo(244, h - 34, 212, h - 26, 204, h - 2); }, 3.2);
-    g.strokeStyle = '#6a797c'; g.lineWidth = 2.6; g.beginPath(); g.moveTo(150, h - 34); g.quadraticCurveTo(166, h - 48, 160, h - 66); g.moveTo(134, h - 28); g.quadraticCurveTo(148, h - 42, 142, h - 58); g.stroke();
-    blob(g, '#a9b6b6', () => g.ellipse(220, h - 58, 25, 21, 0.2, 0, 7), 2.4);
-    for (const x of [214, 228]) { g.fillStyle = INK; g.beginPath(); g.ellipse(x, h - 68, 3, 2.2, 0, 0, 7); g.fill(); }
-    g.fillStyle = INK; for (const [x, y] of [[208, 50], [214, 45], [230, 46], [236, 52]] as const) { g.beginPath(); g.arc(x, h - y, 1.1, 0, 7); g.fill(); }
-    g.strokeStyle = INK; g.lineWidth = 2.6; g.beginPath(); g.moveTo(200, h - 44); g.quadraticCurveTo(222, h - (i ? 34 : 30), 242, h - 46); g.stroke();
-    if (i) { g.fillStyle = '#d9c7a0'; g.fillRect(216, h - 46, 11, 10); }
-    eye(g, 176, h - 80, 5, true);
+    blob(g, '#7f8f92', () => { g.moveTo(4, h - 46); g.bezierCurveTo(20, h - 96, 92, h - 112, 140, h - 122); g.bezierCurveTo(182, h - 156, 246, h - 134, 246, h - 92); g.bezierCurveTo(246, h - 62, 214, h - 56, 192, h - 34); g.bezierCurveTo(150, h - 2, 50, h + 2, 4, h - 46); }, 3.2);
+    blob(g, '#718184', () => { g.moveTo(158, h - 44); g.quadraticCurveTo(150, h - 6, 126, h - 4); g.quadraticCurveTo(118, h - 26, 134, h - 52); }, 2.6);
+    g.strokeStyle = '#6a797c'; g.lineWidth = 2.6; g.beginPath(); g.moveTo(152, h - 66); g.quadraticCurveTo(168, h - 80, 162, h - 98); g.moveTo(136, h - 60); g.quadraticCurveTo(150, h - 74, 144, h - 90); g.stroke();
+    blob(g, '#a9b6b6', () => g.ellipse(222, h - 90, 25, 21, 0.2, 0, 7), 2.4);
+    for (const x of [216, 230]) { g.fillStyle = INK; g.beginPath(); g.ellipse(x, h - 100, 3, 2.2, 0, 0, 7); g.fill(); }
+    g.fillStyle = INK; for (const [x, y] of [[210, 82], [216, 77], [232, 78], [238, 84]] as const) { g.beginPath(); g.arc(x, h - y, 1.1, 0, 7); g.fill(); }
+    g.strokeStyle = INK; g.lineWidth = 2.6; g.beginPath(); g.moveTo(202, h - 76); g.quadraticCurveTo(224, h - (i ? 66 : 62), 244, h - 78); g.stroke();
+    if (i) { g.fillStyle = '#d9c7a0'; g.fillRect(216, h - 78, 11, 11); }
+    eye(g, 178, h - 112, 5, true);
   },
   firefly(g, w, h) {
     const m = w / 2, s = g.createRadialGradient(m, m, 1, m, m, m);
@@ -147,13 +154,25 @@ export function drawRoof(ctx: G, x: number, y: number, vx: number, k: number, t:
   if (shut && k < 0.4) { ctx.globalAlpha = g * (1 - k / 0.4); ctx.drawImage(shut, x - fs.w / 2, y - fs.h / 2, fs.w, fs.h); ctx.globalAlpha = g; }
   if (!big) return;
   // (hinged on the side behind him, over the vine's far side; it folds as it goes down, so open it hangs short and never before the way on)
-  const dir = x >= vx ? 1 : -1, fold = 1 - 0.42 * Math.min(1, k);
+  const dir = x >= vx ? 1 : -1, fold = 1 - 0.52 * Math.min(1, k);
   ctx.save();
   ctx.translate(vx - dir * 74, y - 4);
   ctx.scale(dir, 1);
   ctx.rotate(k * 1.42 + Math.sin(t * 1.1 + x) * 0.02 * (0.3 + k));
   ctx.drawImage(big, 0, -fb.h / 2, fb.w * fold, fb.h);
   ctx.restore();
+}
+/** the whole roof open: gaps either side of the last one, a beam under each, and noon's own warmth over all of it; `k` how far it has come */
+export function drawNoon(ctx: G, x: number, y: number, foot: number, k: number): void {
+  const hole = pic('bigHole'), beam = pic('beam'), f = ROOF_FRAMES.bigHole, g = ctx.globalAlpha;
+  if (!hole || !beam || k <= 0) return;
+  for (const [dx, w] of [[-640, 300], [-330, 250], [60, 330], [400, 280], [700, 240]] as const) {
+    ctx.globalAlpha = g * k;
+    if (dx !== 60) ctx.drawImage(hole, x + dx - f.w * 0.4, y - 20 - f.h * 0.35, f.w * 0.8, f.h * 0.8);
+    ctx.globalAlpha = g * k * 0.8;
+    ctx.drawImage(beam, x + dx - w * 0.4, y, w, foot - y);
+  }
+  ctx.globalAlpha = g;
 }
 /** the vine from the roof (`top`) to its foot, as it hangs now */
 export function drawRoofVine(ctx: G, x: number, top: number, foot: number): void {

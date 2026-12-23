@@ -78,6 +78,7 @@ import { CAP, awayLeft, looking, type CapState, type Capuchin } from '../../src/
 import { inFall, type Waterfall } from '../../src/game/waterfalls.ts';
 import { SwimThumb, waterDeck } from './swimSkill.ts'; // (ENG-SWIM)
 import { ringsBotStep } from './ringsSkill.ts'; // (ENG-W6A)
+import { roofBotStep } from './roofLeafSkill.ts'; // (ENG-W6LEAF)
 import { lightBotStep } from './lightSkill.ts'; // (ENG-W6A)
 import type { OpenWaterPiece } from '../../src/game/pieces/openWaterPiece.ts'; // (ENG-SWIM)
 import type { FruitTree } from '../../src/game/w4Play.ts';
@@ -9266,6 +9267,7 @@ export class FirstTimerRun {
     const held = this.softPad();
     if (held) return this.thumbOn(held);
     const rings = ringsBotStep(this); if (rings) { if (rings.wait) this.stillSpot = { until: this.t + DT }; return this.thumbOn(rings.pad); } // rings, then up (ringsSkill.ts, ENG-W6A)
+    const roof = roofBotStep(this); if (roof) { if (roof.wait) this.stillSpot = { until: this.t + DT }; return this.thumbOn(roof.pad); } // the roof leaf (roofLeafSkill.ts, ENG-W6LEAF)
     const light = lightBotStep(this); if (light) { if (light.wait) this.stillSpot = { until: this.t + DT }; return this.thumbOn(light.pad); } // light on gray water (lightSkill.ts, ENG-W6A)
     const moon = this.moonPad(); // ENG-W5H
     if (moon) return this.thumbOn(moon); // ENG-W5H

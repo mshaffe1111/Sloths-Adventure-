@@ -1,6 +1,7 @@
 /**
  * roofLeaf — THE ROOF LEAF (World 6, ENG-W6LEAF): a vine that sinks a little under his weight and folds a leaf as big as a house open; noon falls in and
  * the gray under it goes clear (waterLight.ts, driven by id). He may hang and look for ever: nothing here runs on a clock over his head.
+ * While a leaf opens its vine KEEPS him (under a second): an eager second flick let him go in the dark, into the gray (the bots found it, 6-82).
  *   'light'   once he has hung on it, it opens and stays open
  *   'heavy'   it swings slowly shut once he has let go, never while he hangs; caught again it opens again. The light goes out from BEHIND him: its near
  *             edge comes after him and the last of it lies at `last`, by the way out of the water, so a swimmer is always going the right way
@@ -48,6 +49,8 @@ export const ROOF = {
   shutsLeast: 2.4, shutsMost: 6,
   /** it sticks this far open, and gives this much at a tug, for this long (s) */
   half: 0.5, jerk: 0.07, jerkFor: 0.35,
+  /** while the leaf opens the vine keeps him: a flick before this far open is an eager thumb's and does nothing, one after it lets go when it is open */
+  keeps: 0.6,
 } as const;
 /** the pull together: the first comes this long after it sticks, each next one this long after the one before, the last one pulls this long after she has it,
  *  and the roof is open this long after that (s). A tug takes this much off the wait for the next */
@@ -124,7 +127,7 @@ export function leafLight(r: Pick<RoofLeaf, 'light' | 'last'>, k: number, out: {
   return out;
 }
 /** the light it lays on the gray row under it */
-export const lightOf = (r: RoofLeaf): WaterLight => ({ x: r.light.x, r: r.light.r, id: r.lightId, from: 'leaf', up: r.waterY - r.vine.top });
+export const lightOf = (r: RoofLeaf): WaterLight => ({ x: r.light.x, r: r.light.r, id: r.lightId, from: 'roof', up: r.waterY - r.vine.top });
 /** the vine it hangs on, as the engine's vine list takes it */
 export const vineOf = (r: RoofLeafRow, id: number): Vine => ({ id, x: r.vine.x, topY: r.vine.top, bottomY: r.vine.foot, swaySpeed: 1, swayPhase: 0, vineType: 'swing_liana', isSwingingVine: true, swingAmp: 0, roof: { holds: false, tugs: 0 } });
 export const lastOf = (r: RoofLeafRow): number => r.light.last ?? r.light.x + (r.light.x < r.vine.x ? -1 : 1) * r.light.r;
