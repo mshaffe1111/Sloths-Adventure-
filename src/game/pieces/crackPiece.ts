@@ -79,7 +79,7 @@ export class CrackPiece implements StagePiece {
 
   draw(ctx: CanvasRenderingContext2D, _layer: PieceLayer, host: PieceHost) {
     this.find(host);
-    const v = host.view, x0 = v.x - 60, x1 = v.x + v.w / v.zoom + 60;
+    const v = host.view, x0 = v.x - 60, x1 = v.x + v.w + 60;
     this.rows.forEach((l, i) => {
       const r = this.runs[i], q = this.tiles[i];
       if (!q || q.x > x1 || q.x + q.width < x0) return;
