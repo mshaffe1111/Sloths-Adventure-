@@ -381,7 +381,7 @@ function post(ctx: Ctx, run: W5Moon, q: MoonStep, a: number, kx: number, bark: s
     if (n !== 'barkHung' || a <= 0.01) return;
     ctx.save();
     ctx.globalAlpha *= Math.min(1, a);
-    drawHungSilk(ctx, { x: q.x - 41, y: q.y + 44, width: 82, height: 20 }, q.y - 900);
+    drawHungSilk(ctx, { x: q.x - 41, y: q.y + 44, width: 82, height: 20 }, q.y - 1400);
     ctx.restore();
     return;
   }

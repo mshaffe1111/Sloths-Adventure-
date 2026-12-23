@@ -405,7 +405,7 @@ export function limbPic(w: number): HTMLCanvasElement | null {
 /** the limb from x0 with his feet at y, hung on silk (hungSilk.ts), up past the view's top `y0`. It hung on leafy lianas, and a leafy rope means "climb me"
  *  (the lead, 12-23, from a cold read of 5-9: they ran down past his floor, and he could not) */
 export function drawLimb(ctx: CanvasRenderingContext2D, pic: HTMLCanvasElement, x0: number, y: number, w: number, y0: number, view: { x0: number; x1: number }): void {
-  drawSilkThreads(ctx, limbTies(w).map((at) => x0 + at).filter((x) => x > view.x0 - 10 && x < view.x1 + 10), y + 4, y0 - 20, x0 + w / 2);
+  drawSilkThreads(ctx, limbTies(w).map((at) => x0 + at).filter((x) => x > view.x0 - 10 && x < view.x1 + 10), y + 4, y0 - 20);
   ctx.drawImage(pic, x0, y - LIMB.top, w, LIMB.h);
 }
 /** A TROLLEY'S RAIL: two silk threads from bank to bank under its wheels (the painted dewy thread), dipping where it is and shivering as it rolls over them */
