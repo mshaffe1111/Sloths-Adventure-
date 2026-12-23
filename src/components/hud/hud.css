@@ -2,6 +2,9 @@
 
 .vh { position: fixed; inset: 0; z-index: 35; pointer-events: none; user-select: none; -webkit-user-select: none; transition: opacity .5s ease; }
 .vh.entering { opacity: 0; }
+/* the whole climb is on the screen (pieces/strokePiece.ts): nothing lies over it, and a tap anywhere ends it */
+html[data-look-back] .vh { opacity: 0; }
+html[data-look-back] .vh * { pointer-events: none !important; }
 .vh-probe { position: absolute; visibility: hidden; width: 0; height: 0; padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); }
 .vh-left { position: absolute; left: env(safe-area-inset-left, 0px); top: env(safe-area-inset-top, 0px); width: 640px; height: 200px; }
 .vh-right { position: absolute; right: env(safe-area-inset-right, 0px); top: env(safe-area-inset-top, 0px); width: 320px; height: 200px; }

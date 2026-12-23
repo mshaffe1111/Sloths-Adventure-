@@ -1,0 +1,2 @@
+sideways l43 4-3 x1: middle 24.8 p95 39.8 worst 59.7 ms (3408 frames, every one drawn at 1688x780@q0) | over 33.4: 264 | over 50: 61 | over 85: 0 | to l43: 1.000x middle, 1.000x p95
+sideways l68 6-8 x1: middle 25.9 p95 39.1 worst 63.8 ms (3408 frames, every one drawn at 1688x780@q0) | over 33.4: 587 | over 50: 9 | over 85: 0 | to l43: 1.044x middle, 0.982x p95
