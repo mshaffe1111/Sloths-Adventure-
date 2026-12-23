@@ -157,7 +157,7 @@ export function build62(s: Setting, from = 1, to = 10): { layout: DirectLayout; 
     b.says!.push({ x: f[1] - 150, text: LINES_62.fruit, teach: true, unless: V_MOMENTS.eats, passX: f[1] + 260 });
     const over = x + 150, low = root(82, 560, WET, 'low', true);
     for (const dx of [130, 330]) petal(low[0] + dx, WET);
-    root(82, 260, WET); petal(x - 130, WET); root(82, 230, 30); root(82, 130, DRY);
+    root(82, 260, WET); petal(x - 130, WET); root(82, 230, 30); root(82, 130, DRY, undefined, easy);
     // (the high road, laid over the low one)
     const keep = x; x = over; claw(0, 1110, kind, { from: 'right', stumps: [[150, 270], [770, 850]], trunk: [550, 730], name: 'high', bare: true }); petal(over + 410, kind); petal(over + 960, kind); x = keep;
     gray!.v = { fruit: [{ x: marks.fruit[0], up: 62 }], eat: 6 };
@@ -192,12 +192,13 @@ export function build62(s: Setting, from = 1, to = 10): { layout: DirectLayout; 
     gray!.v = { fruit: [{ x: marks.fruit.at(-1)!, up: 90 }], eat: 7, mud: [{ x0: x0 + 560, x1: x0 + 790 }] };
     petal(under[0] + 110, SHORT - 124, 46);
     x = under[1]; const r = root(80, 160, 66, undefined, true); flag(r[0] + 50, 66); shut(90, 66);
+    dress([{ n: 'lantern-flower', x: x0 + 768, b: Y(16), w: 42 }]);
   }
 
   if (on(8)) {
     // CROSS: two in a row, so one step aside is not enough. Then beneath a root in short stretches, a gap between them to come up in; twice in a row there too, at the first tree only
     beat('8 he is cross');
-    const f = bank(330, 66); flag(f[0] + 60, 66); petal(f[0] + 240, 66);
+    const f = bank(330, 66); flag(f[0] + 60, 66); petal(f[0] + 292, 66);
     b.says!.push({ x: f[0] + 80, text: LINES_62.cross, story: 'Dot', passX: f[1] + 120 });
     open(); const c0 = x;
     const a = root(82, 220, 20); petal(a[0] + 110, 20); root(96, 210, 26);
@@ -210,7 +211,8 @@ export function build62(s: Setting, from = 1, to = 10): { layout: DirectLayout; 
     shut(88, 66);
     const post = (px: number, w: number, down: number, flip = false) => ({ n: 'mooring-post' as const, x: px, b: WATER + down, w, ...(flip ? { flip: true } : {}) });
     const board = (px: number, up: number, tx: number, down: number) => ({ n: 'brace' as const, x: px, b: Y(up), to: [tx, WATER + down] as [number, number], w: 17 });
-    dress([post(a[0] - 58, 62, 40), post(a[1] + 14, 58, 44), board(a[1] + 12, 50, a[1] + 88, 20), post(a[1] + 86, 52, 52, true), post(m[0] - 74, 56, 46), board(m[0] - 6, 44, m[0] - 66, 24), post(m[0] - 10, 60, 40, true), post(c[0] + 330, 70, 42), post(c[0] + 410, 58, 52, true)]);
+    // (and the lantern flower that stands on mud wherever there is mud: beats 4, 7 and 8)
+    dress([{ n: 'lantern-flower', x: m[1] - 40, b: Y(14), w: 62 }, post(a[0] - 58, 62, 40), post(a[1] + 14, 58, 44), board(a[1] + 12, 50, a[1] + 88, 20), post(a[1] + 86, 52, 52, true), post(m[0] - 74, 56, 46), board(m[0] - 6, 44, m[0] - 66, 24), post(m[0] - 10, 60, 40, true), post(c[0] + 330, 70, 42), post(c[0] + 410, 58, 52, true)]);
   }
 
   if (on(9)) {
