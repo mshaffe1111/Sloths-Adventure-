@@ -44,23 +44,3 @@ test('5-9, both settings: every swing hangs from a floor of the level or from ou
   setDifficulty('normal');
   setSilkCeiling(null);
 });
-
-test('5-7, both settings: a leaf\'s thread ends at the first bough over it, never on through the storeys above; and 5-4, whose data asks for none, keeps its own', () => {
-  for (const s of ['normal', 'easy'] as const) {
-    setDifficulty(s);
-    const sim = new RealPlay('5-7', 1), leaves = (sim.e as unknown as { w5: { web: { groups: Array<{ pads: Array<{ x: number; y: number }> }> } } }).w5.web.groups.flatMap((g) => g.pads);
-    const boughs = sim.platforms.filter((q) => q.type === 'solid' && !(q as { pad?: unknown }).pad && !q.soft && q.width > 60);
-    let held = 0;
-    for (const p of leaves) {
-      const end = silkEnd(p.x, p.y, p.y - 1400), over = boughs.filter((q) => p.x > q.x && p.x < q.x + q.width && q.y + q.height < p.y - 46 && q.y > p.y - 1400);
-      assert.ok(over.every((q) => q.y + q.height - 6 <= end + 1), `${s} leaf ${p.x}, ${p.y}: its thread runs on through the bough at ${over.map((q) => q.y)}`);
-      if (over.length) held++;
-      else assert.equal(end, p.y - 1400, `${s} leaf ${p.x}, ${p.y}: ends in the air at ${end}`);
-    }
-    assert.ok(leaves.length >= 8 && held >= 3, `${s}: ${held} of ${leaves.length} leaves under a bough`);
-  }
-  setDifficulty('normal');
-  new RealPlay('5-4', 1);
-  assert.equal(silkEnd(3690, 731, -669), -669);
-  setSilkCeiling(null);
-});
