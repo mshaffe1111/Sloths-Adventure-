@@ -13,9 +13,9 @@ import { drawAfter, drawRiser, drawWarning, warmRings } from '../ringsArt.ts';
 import { grayAt, ringsAt, RISERS } from '../ringsUp.ts';
 import {
   BASKET, BASKET_BROKE, BASKET_CAUGHT, BASKET_IN, BASKET_LOOKED, COMES, SAID, feetOf, floorUnder, frontOf, LEAVES, LOOK, lookAt, lookTimes, NEAR, placeOf, pullAt, QUEUE, SIT, sitAt, sitArc,
-  SITTER_SEEN, spearTimes, STILL, type LunchRow, type LookPhase, type LookTimes, type OtterAt, type SitPhase, type SitRow,
+  SITTER_SEEN, spearTimes, STILL, NAP, type NapRow, type LunchRow, type LookPhase, type LookTimes, type OtterAt, type SitPhase, type SitRow,
 } from '../basketRow.ts';
-import { BASKET_FRAMES, LAMP, put, putLantern, putLeaper, putOtter, putPost, warmBaskets } from '../basketArt.ts';
+import { BASKET_FRAMES, LAMP, put, putLantern, putLeaper, putNapper, putOtter, putPost, warmBaskets } from '../basketArt.ts';
 
 /** his speed's share while he is held: nothing to see (at 0 itself the run code would brake him backward) */
 const HELD = 1e-4;
@@ -54,6 +54,8 @@ export class BasketPiece implements StagePiece {
   readonly rows: RowNow[];
   readonly baskets: BasketNow[] = [];
   readonly sitters: SitNow[] = [];
+  /** who sleeps on the water, and its top there */
+  readonly naps: Array<{ row: NapRow; y: number }> = [];
   /** the basket he is in, or null; how long he has been in it (s) */
   worn: BasketNow | null = null;
   wornT = 0;
@@ -78,6 +80,10 @@ export class BasketPiece implements StagePiece {
   private broke: { x: number; y: number; t: number } | null = null;
   private popped: { x: number; y: number; n: number; t: number } | null = null;
   private moved = 0;
+  /** she has her wings over her eyes from here on (LunchRow.blind) */
+  blind = false;
+  /** a catch not yet paid for: Normal, a heart; Easy, the put-back alone (the lead, 12-23) */
+  private due = false;
   private readonly easy: boolean;
 
   constructor(stage: GeneratedStage, host: PieceHost) {
@@ -89,6 +95,7 @@ export class BasketPiece implements StagePiece {
       const top = Math.min(...stage.platforms.filter((p) => p.type === 'solid' && !p.bed && row.stump >= p.x && row.stump <= p.x + p.width && p.y < w.y && p.y > w.y - 160).map((p) => p.y));
       this.sitters.push({ row, water: w, top, clock: NaN, phase: 'quiet', u: 0, done: false, short: false });
     }
+    for (const row of stage.naps ?? []) this.naps.push({ row, y: water.find((w) => w.kind === 'clear' && row.x > w.x0 && row.x < w.x1)!.y });
     warmBaskets();
     warmDot();
     if (this.rows.some((r) => r.row.queue) || this.sitters.length) warmRings(['spear']);
@@ -162,6 +169,7 @@ export class BasketPiece implements StagePiece {
     this.moved = !p.grounded || Math.abs(p.vx) > STILL ? this.moved + dt : 0;
     if (this.still !== null && (Math.abs(p.x - this.still) > MOVED || p.vy < -60)) this.still = null;
     if (this.still === null) for (const r of this.rows) this.stepRow(r, dt, host);
+    for (const { row: { blind, x0 } } of this.rows) if (blind !== undefined && (blind === true ? p.x > x0 - COMES : typeof blind === 'number' ? p.x > blind : !!host.had?.(blind))) this.blind = true;
     this.speaks();
   }
 
@@ -199,7 +207,9 @@ export class BasketPiece implements StagePiece {
       r.clock = 0;
       if (this.worn && p.grounded) this.back = { x: p.x, y: p.y, basket: this.worn, row: r };
     } else if (p.x < w.x0 - LEAVES || p.x > w.x1 + LEAVES) { this.rest(r); return; }
-    r.clock += dt;
+    // (out past the end nobody can catch him: no new ears go up for him there, nor her cheeks, which we have taught him mean freeze. The clock waits at the
+    //  very end of the free time: back inside, the ears are the first thing he gets. DIRECT-65)
+    if (!(p.x > w.x1 && r.phase === 'free' && lookAt(r.clock + dt, r.t).phase === 'ears')) r.clock += dt;
     if (w.breaks !== undefined && this.worn && p.x >= w.breaks && p.grounded) { this.burst(r, host); return; }
     const was = r.phase, now = lookAt(r.clock, r.t);
     r.phase = now.phase; r.s = now.s; r.u = now.u; r.since = now.since;
@@ -257,6 +267,7 @@ export class BasketPiece implements StagePiece {
 
   hurts(host: PieceHost): PieceHurt | null {
     const p = host.player;
+    if (this.due) { this.due = false; return { amount: 1, fromX: this.caught?.x ?? p.x, hold: true }; }
     if (p.invincibleTimer > 0 || this.caught) return null;
     for (const r of this.rows) {
       const q = r.row.queue;
@@ -276,6 +287,7 @@ export class BasketPiece implements StagePiece {
     if (b) { b.x = p.x; b.y = p.y; if (b.fish) this.popped = { x: p.x, y: p.y, n: b.fish, t: 0 }; b.fish = 0; }
     this.worn = null;
     p.vx = 0;
+    this.due = !this.easy;
     host.moment?.(BASKET_CAUGHT);
     this.speaks();
     const say = r.row.caughtSay;
@@ -291,15 +303,15 @@ export class BasketPiece implements StagePiece {
     // (his word is said while he stands there, and goes with the put-back: it is no line for an empty basket)
     if (c.say && Number.isNaN(c.read) && this.told.has(c.say)) c.read = c.t;
     if (c.t < (c.say ? Math.max(LOOK.tip, Math.min(SAID.most, Number.isNaN(c.read!) ? SAID.most : c.read! + SAID.more)) : LOOK.tip)) return;
-    if (c.say) host.passTip?.(c.say);
+    if (c.say) { host.passTip?.(c.say); c.say = undefined; }
     const at = this.back?.row === c.row ? this.back : (this.back = null);
     this.putBack = !!at;
     this.showAt = o;
-    if (at) host.setBack(at.x, at.y);
+    if (at) host.setBack(at.x, at.y, !this.easy);
     else {
       // (never got into one here: a little way back out of the stretch)
       const x = c.row.row.x0 - 30;
-      host.setBack(x, floorUnder(host.platforms, x, p.y - 160, 400)?.y ?? p.y);
+      host.setBack(x, floorUnder(host.platforms, x, p.y - 160, 400)?.y ?? p.y, !this.easy);
     }
     // (a set-back with nothing lost puts no piece back by itself: engine.ts softFall)
     this.respawn(host);
@@ -333,7 +345,9 @@ export class BasketPiece implements StagePiece {
     for (const [i, r] of this.rows.entries()) if (!over[i]) this.rest(r);
     for (const b of this.baskets) if (!over[b.row]) { b.x = b.home.x; b.y = b.home.y; b.left = b.gone = false; b.fish = 0; }
     for (const q of this.sitters) if (!q.done) { q.clock = NaN; q.phase = 'quiet'; q.u = 0; q.short = false; }
-    this.caught = null; this.worn = null; this.broke = null; this.moved = 0;
+    // (his last heart went with the catch: the otter's word goes with it)
+    if (this.caught?.say) host.passTip?.(this.caught.say);
+    this.caught = null; this.due = false; this.worn = null; this.broke = null; this.moved = 0;
     this.spearWas = 'quiet';
     // (caught: they put the lid back on him)
     if (at) { at.basket.x = at.x; at.basket.y = at.y; this.worn = at.basket; this.wornT = 0; } else {
@@ -352,20 +366,25 @@ export class BasketPiece implements StagePiece {
 
   private stepSitter(q: SitNow, dt: number, host: PieceHost) {
     if (q.done) return;
-    const p = host.player, near = Math.abs(p.x - q.row.from), t = spearTimes(this.easy).rings;
-    if (Number.isNaN(q.clock)) { if (near < 230) q.clock = -0.35; else return; }
+    const p = host.player, near = Math.abs(p.x - q.row.from), t = spearTimes(this.easy).rings, stay = q.row.stay ?? SIT.sit, from = q.row.near ?? SIT.near;
+    if (Number.isNaN(q.clock)) { if (near < from) q.clock = -0.35; else return; }
     q.clock += dt;
-    const was = q.phase, now = sitAt(q.clock, t);
+    // (started from farther off than an upright phone shows: his rings go on until the two of them fit one picture, however slowly somebody comes, and the view opens
+    //  to him then and holds him till he is by. Whoever comes sees him leap, miss, and sit)
+    const seen = Math.abs(p.x - q.row.stump) < SIT.view;
+    if (q.row.near !== undefined && !seen) q.clock = q.phase === 'quiet' || q.phase === 'rings' ? Math.min(q.clock, t - 0.02) : q.clock;
+    const was = q.phase, now = sitAt(q.clock, t, stay);
     q.phase = now.phase; q.u = now.u;
     // (somebody lands beside him: off he goes)
-    if (q.phase === 'sit' && p.grounded && Math.abs(p.y - q.top) < 6 && Math.abs(p.x - q.row.stump) < 90) { q.clock = t + SIT.leap + SIT.sit; q.phase = 'flop'; q.u = 0; }
-    if (was !== q.phase && near < 420) {
+    if (q.phase === 'sit' && p.grounded && Math.abs(p.y - q.top) < 6 && Math.abs(p.x - q.row.stump) < 90) { q.clock = t + SIT.leap + stay; q.phase = 'flop'; q.u = 0; }
+    if (q.row.near !== undefined && seen && (q.phase === 'rings' || q.phase === 'leap' || q.phase === 'sit')) host.frame({ x0: Math.min(p.x, q.row.stump, q.row.from) - 40, y0: Math.min(p.y, q.top) - 130, x1: Math.max(p.x, q.row.stump, q.row.from) + 40, y1: Math.max(p.y, q.water.y) + 20 });
+    if (was !== q.phase && near < Math.max(420, from)) {
       if (q.phase === 'rings') sound.playSplash(2);
       else if (q.phase === 'leap') sound.playSplash(0);
       else if (q.phase === 'sit') { sound.playLand(0.6); host.moment?.(SITTER_SEEN); }
       else if (q.phase === 'done') sound.playSplash(1);
     }
-    if (q.phase === 'done' && q.clock > t + SIT.leap + SIT.sit + SIT.flop + 0.8) {
+    if (q.phase === 'done' && q.clock > t + SIT.leap + stay + SIT.flop + 0.8) {
       if (q.row.every === undefined) q.done = true;
       else { const every = q.row.every * (this.easy ? 1.3 : 1); if (q.clock > every) q.clock = near < 420 ? -0.01 : NaN; }
     }
@@ -400,6 +419,7 @@ export class BasketPiece implements StagePiece {
       for (const r of this.rows) if (r.row.x1 > x0 && r.row.x0 < x1) this.drawRow(ctx, r, host, on);
       for (const b of this.baskets) if (b !== this.worn && !b.gone && on(b.x) && !(this.caught?.was === b)) this.drawOpen(ctx, b);
       for (const q of this.sitters) if (on(q.row.from) || on(q.row.stump)) this.drawSitter(ctx, q);
+      for (const n of this.naps) if (on(n.row.x)) putNapper(ctx, n.row.x, n.y, n.row.face ?? -1, host.t + n.row.x * 0.013, NAP.breath);
       return;
     }
     for (const r of this.rows) {
@@ -424,6 +444,7 @@ export class BasketPiece implements StagePiece {
 
   /** the warning now, 0..1: her cheeks and their ears, one clock */
   private puff(): { k: number; look: boolean } {
+    if (this.blind) return { k: 0, look: this.rows.some((r) => !Number.isNaN(r.clock) && !r.done && r.phase === 'look') };
     for (const r of this.rows) if (!Number.isNaN(r.clock) && !r.done) { if (r.phase === 'ears') return { k: Math.min(1, r.s / 0.16), look: false }; if (r.phase === 'look') return { k: 1, look: true }; if (r.since >= 0 && r.since < 0.25) return { k: 1 - r.since / 0.25, look: false }; }
     return { k: 0, look: false };
   }
@@ -511,13 +532,15 @@ export class BasketPiece implements StagePiece {
     if (going) for (const d of [-1, 1]) put(ctx, 'foot', 0, p.x + d * 15 + step * d * 5, p.y + 3 - (d * step > 0 ? 3 : 0));
     ctx.save(); ctx.translate(p.x + shiver, y); ctx.rotate(tilt); ctx.scale(squash, 2 - squash);
     // (his eyes to the left, her face to the right. The warning: her head comes up over the rim and her cheeks swell out of it, and the lid goes up on her side)
-    const her = -69 + down * (1 - 0.8 * k) - 17 * k;
-    put(ctx, 'gap', 0, 0, -46, 0.94, Math.max(0.35, (52 - down + 3 * k) / 46));
+    // (her eyes covered: her head up in the gap all the time, for there is nothing it warns of any more)
+    const up = this.blind ? 0.5 * (1 - this.duck) : k, her = -69 + down * (1 - 0.8 * up) - 17 * up;
+    put(ctx, 'gap', 0, 0, -46, 0.94, Math.max(0.35, (52 - down + 3 * up) / 46));
     put(ctx, 'pokey', this.duck > 0.5 ? 2 : going ? 1 : 0, -23, -49 + down * 0.8, 1);
     drawDotFrame(ctx, 'surprise', 24 + 3 * k, her, 0.7 + 0.06 * k, -1);
     if (puffed) put(ctx, 'cheeks', 0, 27, her + 9 + 17 * swell, swell);
+    if (this.blind) put(ctx, 'wings', 0, 20, her + 7 + (look ? 0.9 * Math.sin(t * 40) : 0.5 * Math.sin(t * 3)), 0.8);
     put(ctx, 'basket', 1, 0, 0);
-    ctx.translate(0, -102 + down * (1.6 - 0.9 * k) - 14 * k - (1 - drop) * 46); ctx.rotate(-0.2 * k + (going ? step * 0.04 : 0));
+    ctx.translate(0, -102 + down * (1.6 - 0.9 * up) - 14 * up - (1 - drop) * 46); ctx.rotate(-0.2 * up + (going ? step * 0.04 : 0));
     put(ctx, 'lid', 2, 0, 14);
     for (let i = 0; i < b.fish; i++) { const f = i === b.fish - 1 ? Math.max(0, 1 - b.fishT / 0.3) : 0; put(ctx, 'fish', i % 2, (i === 1 ? 14 : i === 2 ? -3 : -13), -6 - (i === 2 ? 11 : 0) - f * 90, 1, 1, 1 - f * 0.6); }
     ctx.restore();
@@ -561,7 +584,7 @@ export class BasketPiece implements StagePiece {
       putLeaper(ctx, q.phase === 'flop' ? 2 : u < 0.55 ? 0 : 1, at.x, at.y - SIT.tall, Math.abs(at.x - row.stump) < 40 ? top + 4 : w.y);
     } else if (q.phase === 'sit') {
       // (down with a bump, and then he looks at you)
-      const s = q.u * SIT.sit, sq = s < 0.18 ? 0.72 + 0.28 * (s / 0.18) : 1;
+      const s = q.u * (row.stay ?? SIT.sit), sq = s < 0.18 ? 0.72 + 0.28 * (s / 0.18) : 1;
       const f = this.px < row.stump ? -1 : 1;
       putOtter(ctx, 'blush', row.stump, top + 1, f, sq);
       // (red to the ears, one drop of sweat running down: what he wanted was the water)
@@ -569,8 +592,8 @@ export class BasketPiece implements StagePiece {
       const v = (s * 0.9) % 1;
       if (s > 0.25) put(ctx, 'sweat', 0, row.stump - f * 7, top - 80 + 26 * v, 1, 1, 1 - v * v);
       if (s < 0.5) put(ctx, 'start', 0, row.stump, top - 92, 1, 1, 1 - s * 2);
-    } else { const a = (q.clock - spearTimes(this.easy).rings - SIT.leap - SIT.sit - SIT.flop) / 0.7; if (a >= 0 && a < 1) drawAfter(ctx, row.from, w.y, a, room); }
+    } else { const a = (q.clock - spearTimes(this.easy).rings - SIT.leap - (row.stay ?? SIT.sit) - SIT.flop) / 0.7; if (a >= 0 && a < 1) drawAfter(ctx, row.from, w.y, a, room); }
   }
 }
 
-export const BASKET_PIECE: PieceKind = { id: 'basket', start: (stage, host) => (stage.lunch?.length || stage.sitters?.length ? new BasketPiece(stage, host) : null) };
+export const BASKET_PIECE: PieceKind = { id: 'basket', start: (stage, host) => (stage.lunch?.length || stage.sitters?.length || stage.naps?.length ? new BasketPiece(stage, host) : null) };

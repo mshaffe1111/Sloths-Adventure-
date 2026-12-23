@@ -33,10 +33,22 @@ what is wrong. Examples that work: `src/game/direct/basketHarness.ts`. To open t
 - Upright, the view holds the front raft with him while he is within 330 px of it. Nothing else may ask for the view there.
 - It takes the middle 76 px of the front raft. Seven rafts take about 27 s (Easy 23).
 
+## Caught: what it costs, and when she cannot look
+- **A catch costs one heart on Normal, only the put-back on Easy** (the lead, 12-23). Everywhere, no switch. His last heart is a life, as any last heart. It is one fall for the General's count either way.
+- **`blind: true | <x> | '<moment>'`** on any one `lunch` row: Dot has her wings over her eyes, and her cheeks tell nothing any more, in the basket or out of it. From that row on, once he is past that x, or once
+  that moment has come (`basket:in`, `looked`, `caught`, `broke`, `sat`). For good, through every put-back. The otter's ears, turn and look stay, so from there on he must be able to SEE the otter.
+
 ## The one who sits: `sits: [{ from, stump }]`
 - Rings at `from` in gray, and he lands on the stump at x `stump`, 50 to 230 px off. Once; `every: 6` for again and again. He hurts nobody, and goes at once if Pokey lands
   beside him.
 - Never on a spot a `rings` row uses.
+- **`near: 1050, stay: 4`** puts him IN FRONT of a runner. Without them he is behind anybody who runs (a runner covers 230 px in 0.8 s; his rings and leap take 2). With `near` set he waits in his
+  rings until the two of them fit one picture (620 px), then leaps, however slowly Pokey comes, and upright the view eases wider to hold them until he is by (up to about 720 px across, then back). On
+  6-1 with 1050 and 4: 30 plays by kid, adult and child, both shapes, every one saw the leap; he sat in view ahead of them 1.9 s in one, 2.2 s or more in 29. `near` 230 to 1,200, `stay` 1.5 to 8.
+
+## An otter asleep on the water: `naps: [{ x, face? }]`
+- On his back on `clear` water, a clam on his chest, breathing. A picture: hurts nobody, no floor, no sound, nothing to do. `face: 1` turns his head to the right.
+- 160 px of clear water round `x`, with no root, plank or floor within 40 px under him or 70 over.
 
 ## Every teaching line goes once he has done it: `does`
 Put it on the line (`says: [{ x, text, teach: true, does: 'still' }]`). It goes if it is up, and is never said if he did it before.

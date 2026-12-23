@@ -9,6 +9,7 @@ import { DIRECT_LEVELS } from './direct/registry.ts';
 import { layDirect, type DirectLayout } from './direct/lay.ts';
 import { threadFixtureConfig, threadFixtureFor, threadFixtureLevel } from './threadFixtureStage.ts';
 import { basketRow, CRUX_TOY, cruxRow, cruxToyLayout, lunchToyLayout, LUNCH_TOY, QUEUE_TOY, queueRow, queueToyLayout } from './direct/basketHarness.ts';
+import { PLANK_TOY, plankRow, plankToyLayout } from './direct/plankHarness.ts';
 import { BASKET, BASKET_BROKE, BASKET_CAUGHT, BASKET_IN, BASKET_LOOKED, feetOf, floorUnder, LOOK, lookTimes, NEAR, queueNeeds, shuffleEnd, SITTER_SEEN, spearTimes, type LunchRow } from './basketRow.ts';
 import { BASKET_FRAMES, paintBasket, type BasketFrame } from './basketArt.ts';
 import { APART } from './ringsUp.ts';
@@ -121,7 +122,7 @@ test('still in the basket he is never caught; the fish pile up on the lid, three
   }
 });
 
-test('caught: moving in a look, or out of a basket in one: tipped out, no heart, and back in his basket a little way off, that otter in the picture', () => {
+test('caught: moving in a look, or out of a basket in one: tipped out, a heart on Normal and none on Easy (the lead, 12-23), one fall either way, and back in his basket a little way off, that otter in the picture', () => {
   for (const s of BOTH) for (const how of ['moving', 'out'] as const) {
     setDifficulty(s);
     onToy(LUNCH_TOY, () => {
@@ -134,12 +135,45 @@ test('caught: moving in a look, or out of a basket in one: tipped out, no heart,
       assert.ok(eng(r).moments.includes(BASKET_CAUGHT));
       till(r, () => !w.caught, {}, 1.5);
       run(r, 0.3);
-      assert.ok(r.p.hp === hp && eng(r).lives === lives, `${s} ${how}: nothing lost`);
+      assert.ok(r.p.hp === hp - (s === 'easy' ? 0 : 1) && eng(r).lives === lives, `${s} ${how}: ${hp - r.p.hp} hearts`);
+      assert.equal((r.e as unknown as { buildStats(w: boolean, s: number): { falls: number } }).buildStats(false, 0).falls, 1, 'one fall');
       assert.ok(w.worn && r.p.grounded, `${s} ${how}: they put him back in it`);
       assert.ok(r.p.x <= at + 1 && Math.abs(r.p.x - o.x) + 120 <= 640 && at - r.p.x < 520, `${s} ${how}: back at ${Math.round(r.p.x)} from ${Math.round(at)}, the otter at ${o.x}`);
       till(r, () => !Number.isNaN(row.clock), { right: true });
       assert.ok(till(r, () => row.phase === 'ears') > 1, 'and a breath before the next one');
     });
+  }
+});
+
+test('caught with his last heart: a life, as any last heart, and he is back at his flag with nobody holding him', () => {
+  setDifficulty('normal');
+  onToy(LUNCH_TOY, () => {
+    const { r, w, row } = watched('normal'), e = r.e as unknown as { loseLife?: unknown; isRunning: boolean; down: unknown; lives: number; buildStats(w: boolean, s: number): { falls: number; livesLost: number } };
+    delete e.loseLife; e.isRunning = true; r.p.hp = 1; const lives = e.lives;
+    till(r, () => row.phase === 'look', { right: true }); till(r, () => !!w.caught, { right: true }, 1.2); run(r, 4);
+    const q = e.buildStats(false, 0);
+    assert.ok(e.lives === lives - 1 && !e.down && !w.caught && r.p.hp === r.p.maxHp && q.falls === 1 && q.livesLost === 1, `${e.lives} of ${lives}, ${q.falls} falls`);
+  });
+});
+
+test('she cannot look (`blind`): from an x, from a row, or from a moment on, her cheeks tell nothing, for good; the otters do as they did', () => {
+  setDifficulty('normal');
+  const T = basketRow('normal'), puff = (w: BasketPiece) => (w as unknown as { puff(): { k: number } }).puff().k;
+  for (const [blind, name] of [[undefined, 'never'], [T.b.x0 + 40, 'an x'], [BASKET_CAUGHT, 'a moment']] as const) {
+    DIRECT_LEVELS[LUNCH_TOY] = { id: LUNCH_TOY, layouts: [{ normal: lunchToyLayout('normal'), easy: lunchToyLayout('easy') }] };
+    for (const b of DIRECT_LEVELS[LUNCH_TOY].layouts[0].normal.beats) for (const q of b.lunch ?? []) { delete (q as { blind?: unknown }).blind; if (q.x0 === T.b.x0 && blind !== undefined) (q as { blind?: unknown }).blind = blind; }
+    try {
+      withFixtureConfig(threadFixtureLevel(LUNCH_TOY), () => {
+        const r = new RealPlay(LUNCH_TOY, 1), w = piece(r), row = w.rows[1]; r.safe = false;
+        put(r, T.b.basket, 760); till(r, () => !!w.worn); till(r, () => !Number.isNaN(row.clock) && r.p.x > T.b.x0, { right: true });
+        till(r, () => row.phase === 'ears'); run(r, 0.4); assert.ok(puff(w) === 1 && !w.blind, `${name}: her cheeks, as ever`);
+        till(r, () => row.phase === 'free'); if (name === 'an x') till(r, () => r.p.x > T.b.x0 + 44, { right: true });
+        if (name === 'a moment') { till(r, () => !!w.caught, { right: true }, 12); till(r, () => !w.caught); run(r, 0.3, { right: true }); }
+        till(r, () => row.phase === 'ears', {}, 12); run(r, 0.4);
+        assert.equal(w.blind, name !== 'never', name); assert.equal(puff(w), name === 'never' ? 1 : 0, name); assert.ok(row.phase === 'ears' && row.who >= 0, 'his ears are up all the same');
+        if (name !== 'never') { w.respawn(eng(r) as never); put(r, 520, 765); run(r, 1); assert.ok(w.blind, 'for good'); }
+      });
+    } finally { delete DIRECT_LEVELS[LUNCH_TOY]; }
   }
 });
 
@@ -378,6 +412,23 @@ test('whose line it is (story Otter): nobody before the first ears; then the one
   });
 });
 
+test('out past the end of the stretch no new ears go up, however long he stands there; back inside, they do, and in their own time', () => {
+  for (const s of BOTH) {
+    setDifficulty(s);
+    onToy(LUNCH_TOY, () => {
+      const T = basketRow(s), r = worn(LUNCH_TOY, T.a.basket), k = piece(r), n = k.rows[0], phases = new Set<string>();
+      till(r, () => r.p.x > T.a.x0 + 20, { right: true });
+      till(r, () => n.phase === 'look'); till(r, () => n.phase === 'free');
+      put(r, T.a.x1 + 60, n.row.floor); r.p.grounded = true;
+      run(r, 14, {}, () => phases.add(n.phase));
+      assert.deepEqual([...phases], ['free'], s); assert.ok(!Number.isNaN(n.clock), 'its clock has not been put back');
+      put(r, T.a.x1 - 60, n.row.floor); r.p.grounded = true;
+      let ears = 0; for (let i = 0; i < 30 * 4 && (n.phase as string) !== 'look'; i++) { r.frame({}); if ((n.phase as string) === 'ears') ears += 1 / 30; }
+      assert.ok(ears > (s === 'easy' ? 1.4 : 0.9), `${s}: ${ears.toFixed(2)} s of ears before the look`);
+    });
+  }
+});
+
 test('caughtSay: the otter who catches him says it, the first time on the level, once a play, whichever stretch that is', () => {
   setDifficulty('normal');
   const text = "This one's off.", lay = (s: Setting): DirectLayout => { const L = lunchToyLayout(s); return { ...L, beats: L.beats.map((b) => ({ ...b, lunch: b.lunch?.map((w) => ({ ...w, caughtSay: text })) })) }; };
@@ -472,6 +523,44 @@ test('the otter who sits: rings first, up and onto the stump, once; he hurts nob
   }
 });
 
+test('the otter who sits, started from far (`near`, `stay`): a runner has him in front of him two seconds, a slow one sees him leap all the same, and the view opens to him and closes again', () => {
+  for (const s of BOTH) for (const v of [285, 60]) {
+    const L = queueToyLayout(s), far = L.beats[0], sit = far.sits![0];
+    onToy(QUEUE_TOY, () => {
+      const r = new RealPlay(QUEUE_TOY, 1), k = piece(r), q = k.sitters[0], e = eng(r) as unknown as { camFrame: { x0: number; x1: number } | null };
+      r.safe = false; Object.assign(q.row, { near: 1050, stay: 4 });
+      // (carried toward him at a runner's speed, and at a crawl)
+      let x = sit.from - 1000, ahead = 0, leapt = NaN, framed = 0, apart = 0;
+      for (let i = 0; i < 30 * 30 && x < sit.stump + 640; i++) {
+        x += v / 30; Object.assign(r.p, { x, y: 700, vx: 0, vy: 0, grounded: false }); r.frame();
+        if (q.phase === 'leap' && Number.isNaN(leapt)) leapt = sit.stump - x;
+        if (q.phase === 'sit' && x < sit.stump - 24) ahead += 1 / 30;
+        if (e.camFrame) { framed++; apart = Math.max(apart, Math.abs(x - sit.stump)); assert.ok(e.camFrame.x0 < x && e.camFrame.x1 > sit.stump, 'the two of them'); }
+      }
+      assert.ok(leapt > 380 && leapt <= 632, `${s} ${v}: he leapt ${Math.round(leapt)} px ahead`);
+      assert.ok(ahead >= (v > 100 ? 1 : 3.5), `${s} ${v}: ${ahead.toFixed(1)} s in front`);
+      assert.ok(framed > 30 && apart <= 632 && !e.camFrame, `${s} ${v}: ${framed} frames, ${apart.toFixed(0)} px apart`);
+    });
+  }
+});
+
+test('the otter asleep on the water: on clear water, clear of everything; he hurts nobody and is no floor; a bad one throws, in words', () => {
+  const P = plankRow(), at = P.x1 + 500, lay = (naps: Array<{ x: number }>) => { const L = plankToyLayout('normal'); L.beats[0].naps = naps; return L; }, go = (naps: Array<{ x: number }>) => () => layDirect(threadFixtureLevel(PLANK_TOY), lay(naps), 'normal');
+  const st = go([{ x: at }])(), none = go([])();
+  assert.deepEqual(st.naps, [{ x: at }]); assert.equal(st.platforms.length, none.platforms.length, 'no floor of his');
+  assert.throws(go([{ x: 300 }]), /the otter asleep at x 300: no clear water 160 px wide/); assert.throws(go([{ x: P.x0 + 60 }]), /no clear water 160 px wide/);
+  assert.throws(go([{ x: P.x0 + 100 }]), /something stands in the water there/); assert.throws(go([{ x: at }, { x: at + 100 }]), /another sleeps on top of him/);
+  const was = DIRECT_LEVELS[PLANK_TOY];
+  DIRECT_LEVELS[PLANK_TOY] = { id: PLANK_TOY, layouts: [{ normal: lay([{ x: at }]), easy: lay([{ x: at }]) }] };
+  try {
+    withFixtureConfig(threadFixtureLevel(PLANK_TOY), () => {
+      const r = new RealPlay(PLANK_TOY, 1), hp = r.p.hp; r.safe = false; r.p.invincibleTimer = 0;
+      Object.assign(r.p, { x: at, y: P.sea - 60, vx: 0, vy: 0, grounded: false }); run(r, 2);
+      assert.ok(r.p.hp === hp && r.p.swim, 'through him into the water, and nothing lost');
+    });
+  } finally { if (was) DIRECT_LEVELS[PLANK_TOY] = was; else delete DIRECT_LEVELS[PLANK_TOY]; }
+});
+
 test('the rows: each bad one throws, in words', () => {
   const lay = (id: string, s: Setting, f: (L: DirectLayout, row: LunchRow) => void) => {
     const L = LAYS[id](s);
@@ -506,6 +595,9 @@ test('the rows: each bad one throws, in words', () => {
     [QUEUE_TOY, /no stump there to sit on/, (L) => set(L.beats[0].sits![0], { stump: Q.roots[1].x1 + 20 })],
     [QUEUE_TOY, /no gray water there to come up through/, (L) => set(L.beats[0].sits![0], { from: 300 })],
     [QUEUE_TOY, /he leaps \d+ px: 50 to 230/, (L) => set(L.beats[0].sits![0], { stump: Q.roots[1].x1 - 34 })],
+    [LUNCH_TOY, /Dot covers her eyes at 'nonsense', which nothing says/, (_L, r) => set(r, { blind: 'nonsense' })],
+    [QUEUE_TOY, /he starts 100 px off: 230 to 1200/, (L) => set(L.beats[0].sits![0], { near: 100 })],
+    [QUEUE_TOY, /he sits 20 s: 1.5 to 8/, (L) => set(L.beats[0].sits![0], { stay: 20 })],
     [QUEUE_TOY, /or there is no time to cross/, (L) => set(L.beats[0].sits![0], { every: 3 })],
   ];
   for (const [id, say, f] of bad) assert.throws(lay(id, 'normal', f), say, String(say));

@@ -13,6 +13,7 @@ export const BASKET_FRAMES = {
   gap: { w: 100, h: 62, n: 1, what: 'the dark between the lid and the rim, behind their heads' },
   pokey: { w: 54, h: 46, n: 3, what: 'Pokey\'s head up out of it, seen from the front: looking at you; peering to the right as he goes; eyes squeezed shut' },
   cheeks: { w: 62, h: 34, n: 1, what: 'Dot\'s two cheeks blown right up, one each side of her shut beak, growing out of her own face (her atlas\'s "surprise", 46 wide) as her head comes 16 px up over the rim: the warning. As wide as his head, her eyes over them, and never over his' },
+  wings: { w: 52, h: 34, n: 1, what: 'Dot\'s two wings up over her eyes, their tips crossed on her brow: she cannot look' },
   foot: { w: 24, h: 12, n: 1, what: 'one of his feet, out from under it as he shuffles' },
   fish: { w: 40, h: 26, n: 2, what: 'one fish lying on the lid, two ways up' },
   raft: { w: 140, h: 40, n: 1, what: 'a raft of tied logs, its deck level, drawn at the queue\'s own width' },
@@ -146,6 +147,17 @@ const PAINT: Record<Baked, (g: G, w: number, h: number, i: number) => void> = {
     // her beak, shut tight, pointing at us
     g.beginPath(); g.moveTo(m - 4.2, y - 6); g.quadraticCurveTo(m, y - 10, m + 4.2, y - 6); g.lineTo(m, y + 7); g.closePath(); g.fillStyle = '#4c4146'; g.fill(); g.lineWidth = 1.6; g.strokeStyle = INK; g.stroke();
   },
+  wings(g, w, h) {
+    // (each comes up from her side and lies over one eye, its long feathers fanned to her brow)
+    for (const d of [-1, 1]) {
+      g.save(); g.translate(w / 2 + d * 21, h - 3); g.scale(d, 1);
+      g.beginPath(); g.moveTo(3, 1); g.quadraticCurveTo(6, -16, -5, -27); g.quadraticCurveTo(-13, -32, -23, -27); g.quadraticCurveTo(-27, -21, -22, -13); g.quadraticCurveTo(-13, -1, 3, 1); g.closePath();
+      g.fillStyle = '#2f9c84'; g.fill(); g.lineWidth = 1.8; g.strokeStyle = '#17443f'; g.stroke();
+      g.beginPath(); g.moveTo(2, -2); g.quadraticCurveTo(3, -15, -6, -24); g.quadraticCurveTo(-8, -12, 2, -2); g.closePath(); g.fillStyle = '#5cc79f'; g.fill();
+      g.lineWidth = 1.5; g.strokeStyle = '#235f86'; for (const [x, y] of [[-23, -22], [-21, -15], [-16, -8]]) { g.beginPath(); g.moveTo(-1, -5); g.quadraticCurveTo(x * 0.5, y * 0.75 - 3, x, y); g.stroke(); }
+      g.restore();
+    }
+  },
   foot(g, w, h) { oval(g, w / 2, h / 2, w / 2 - 1.5, h / 2 - 1.5, '#8a5a34', 2); },
   fish(g, w, h, i) {
     g.save(); if (i) { g.translate(w, 0); g.scale(-1, 1); }
@@ -209,6 +221,24 @@ export function putOtter(ctx: G, pose: OtterPose, x: number, y: number, face: 1 
   if (face > 0) { ctx.drawImage(s, OTTER[pose] * CELL, 0, CELL, CELL, x - w / 2, y - h, w, h); return; }
   ctx.save(); ctx.translate(x, y); ctx.scale(-1, 1);
   ctx.drawImage(s, OTTER[pose] * CELL, 0, CELL, CELL, -w / 2, -h, w, h);
+  ctx.restore();
+}
+/** asleep on his back afloat, his middle at x, the water's top at y, breathing (`t`): his picture without the spear he lies on ashore, a clam on his chest, a bubble at his nose */
+export function putNapper(ctx: G, x: number, y: number, face: 1 | -1, t: number, breath: number): void {
+  const s = otters(), u = (t / breath) % 1, b = 0.5 - 0.5 * Math.cos(u * 2 * Math.PI), top = 0.55, foot = 0.918, W = CELL * OTTER_K, up = 34 + 2 * b + 1.4 * Math.sin(t * 1.1);
+  if (!s) return;
+  ctx.save(); ctx.translate(x, y - up); if (face > 0) ctx.scale(-1, 1);
+  // (his back round under the water, where the spear was)
+  ctx.save(); ctx.beginPath(); ctx.moveTo(-W / 2, -2); ctx.lineTo(W / 2, -2); ctx.lineTo(W / 2, 24); ctx.ellipse(0, 24, W / 2, (foot - top) * W - 25, 0, 0, Math.PI); ctx.closePath(); ctx.clip();
+  ctx.drawImage(s, OTTER.sleep * CELL, top * CELL, CELL, (foot - top) * CELL, -W / 2, 0, W, (foot - top) * W);
+  ctx.restore();
+  // (the clam, up and down with his breath)
+  const cx = -19, cy = 17 - 3 * b;
+  ctx.lineWidth = 2; ctx.strokeStyle = '#3a2a2c'; ctx.fillStyle = '#e9c9a0';
+  ctx.beginPath(); ctx.ellipse(cx, cy, 11, 8, 0, Math.PI, 0); ctx.quadraticCurveTo(cx, cy + 9, cx - 11, cy); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.lineWidth = 1.2; ctx.strokeStyle = '#a9764f'; ctx.beginPath(); for (const d of [-5, 0, 5]) { ctx.moveTo(cx, cy + 3); ctx.lineTo(cx + d, cy - 6.5); } ctx.stroke();
+  // (and a bubble at his nose, out as he breathes out, gone at the end of it)
+  if (u > 0.45 && u < 0.97) { const k = (u - 0.45) / 0.52, r = 2 + 7 * k; ctx.fillStyle = 'rgba(214, 244, 248, 0.45)'; ctx.strokeStyle = 'rgba(255, 255, 255, 0.9)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(-42 - r * 0.4, 9 - r, r, 0, 7); ctx.fill(); ctx.stroke(); }
   ctx.restore();
 }
 /** a mooring post, its top (where his feet are) at (x, y), drawn `down` px of it: the rest is under the rafts and the water */

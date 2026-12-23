@@ -48,7 +48,7 @@ export function lunchToyLayout(setting: Setting): DirectLayout {
       {
         name: 'C out and in again', x0: 3400, x1: T.width, floors: [ground(3400, T.c.gap[0], low), ground(T.c.gap[1], T.width, low)], flags: [{ x: 3480, floor: low }],
         water: [{ kind: 'gray', x0: T.c.gap[0], x1: T.c.gap[1], y: low + 42, bed: BED }],
-        lunch: [{ x0: T.c.x0, x1: T.c.x1, floor: low, at: [T.c.basket, T.c.next], otters: T.c.otters.map((x) => ({ x })), passer: [T.c.x1 + 60, T.c.next + 210] }],
+        lunch: [{ x0: T.c.x0, x1: T.c.x1, floor: low, at: [T.c.basket, T.c.next], otters: T.c.otters.map((x) => ({ x })), passer: [T.c.x1 + 60, T.c.next + 210], blind: true }],
         says: [{ x: T.c.gap[0] - 210, text: BASKET_WORDS.out, teach: true, warn: true, does: 'over', passX: T.c.gap[1] + 20 }],
       },
     ],

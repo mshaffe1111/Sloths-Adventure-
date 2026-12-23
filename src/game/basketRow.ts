@@ -36,7 +36,7 @@ export const SAID = { more: 0.6, most: 2.6, tries: 2 } as const;
 /** the queue: the pull of the line (s), the quiet after it at the least (s); a raft's width (px); the fewest rafts */
 export const QUEUE = { pull: 0.6, rest: { normal: 0.5, easy: 0.6 }, least: 120, most: 200, rafts: 4, /** he is this near the front (px): it is in the picture with him */ near: 330, half: RISERS.spear.half + 30 } as const;
 /** the sitter (s): the leap, on the stump, the flop */
-export const SIT = { leap: 0.6, sit: 1.9, flop: 0.45, half: 24, tall: 84 } as const;
+export const SIT = { leap: 0.6, sit: 1.9, flop: 0.45, half: 24, tall: 84, /** where he starts, the farthest, and the view's own limit; how long he may sit (s) */ near: 230, far: 1200, view: 620, stay: [1.5, 8] } as const;
 /** an otter on an upright phone with him: this near (px across) */
 export const NEAR = 200;
 /** he comes this near a row and its clock starts; this far off it waits for him again (px) */
@@ -83,6 +83,9 @@ export interface LunchRow {
   passer?: readonly [from: number, to: number];
   /** the otter who catches him says this, the first time he is caught anywhere on the level with this line, once a play (the same words on each row: said once) */
   caughtSay?: string;
+  /** SHE CANNOT LOOK: Dot has her wings over her eyes, and her cheeks tell nothing any more: only the otters do. For the whole level, from this row on (true), once
+   *  he is past this x, or once this moment has come (BASKET_MOMENTS) */
+  blind?: true | number | string;
 }
 export interface SitRow {
   /** where his rings are, in gray water */
@@ -91,6 +94,25 @@ export interface SitRow {
   stump: number;
   /** again and again, this often (s, Normal). Unset: once, and he is not seen again */
   every?: number;
+  /** his rings begin when he who comes is this near them (px; unset 230, what an upright phone shows ahead). A runner is past 230 before anybody has landed. Set (1,050
+   *  is good), he leaps only once they fit one picture, however slowly somebody comes, and the view eases wider to hold the two of them until he is by */
+  near?: number;
+  /** how long he sits there (s; unset SIT.sit) */
+  stay?: number;
+}
+
+/** ASLEEP ON HIS BACK, afloat on clear water, a clam on his chest that goes up and down as he breathes. A picture: he hurts nobody, and is no floor */
+export interface NapRow { /** his middle */ x: number; /** which way his head is; unset -1, left */ face?: 1 | -1 }
+export const NAP = { half: 66, breath: 3.2 } as const;
+export function napFaults(naps: readonly NapRow[], water: readonly OpenWaterRow[], platforms: readonly Platform[]): string[] {
+  const bad: string[] = [];
+  naps.forEach((q, i) => {
+    const name = `the otter asleep at x ${q.x}`, w = water.find((r) => r.kind === 'clear' && q.x - NAP.half - 14 >= r.x0 && q.x + NAP.half + 14 <= r.x1);
+    if (!w) { bad.push(`${name}: no clear water ${2 * (NAP.half + 14)} px wide to float on`); return; }
+    if (w.roots?.some((r) => r.x1 > q.x - NAP.half - 14 && r.x0 < q.x + NAP.half + 14) || platforms.some((p) => !p.broken && p.x < q.x + NAP.half && p.x + p.width > q.x - NAP.half && p.y < w.y + 40 && p.y + p.height > w.y - 70)) bad.push(`${name}: something stands in the water there, or hangs on his nose`);
+    if (naps.slice(i + 1).some((o) => Math.abs(o.x - q.x) < 2 * NAP.half + 20)) bad.push(`${name}: another sleeps on top of him`);
+  });
+  return bad;
 }
 
 /** a post stands this high over the row's floor (px) */
@@ -128,10 +150,10 @@ export function pullAt(since: number, easy: boolean): number {
 
 export type SitPhase = 'quiet' | 'rings' | 'leap' | 'sit' | 'flop' | 'done';
 /** `c` seconds after a sitter's rings began */
-export function sitAt(c: number, rings: number): { phase: SitPhase; u: number } {
+export function sitAt(c: number, rings: number, stay: number = SIT.sit): { phase: SitPhase; u: number } {
   if (c < 0) return { phase: 'quiet', u: 0 };
   let q = c;
-  for (const [phase, d] of [['rings', rings], ['leap', SIT.leap], ['sit', SIT.sit], ['flop', SIT.flop]] as const) { if (q < d) return { phase, u: q / d }; q -= d; }
+  for (const [phase, d] of [['rings', rings], ['leap', SIT.leap], ['sit', stay], ['flop', SIT.flop]] as const) { if (q < d) return { phase, u: q / d }; q -= d; }
   return { phase: 'done', u: 1 };
 }
 /** the leap onto the stump and the flop back: his feet, `u` through */
@@ -172,6 +194,7 @@ export function basketFaults(rows: readonly LunchRow[], sits: readonly SitRow[],
     if (!(r.x1 - r.x0 >= 200)) { bad.push(`${name}: a watched stretch is 200 px or longer`); return; }
     for (const q of rows.slice(i + 1)) if (q.x0 - LEAVES < r.x1 && q.x1 + LEAVES > r.x0) bad.push(`${name} and those at x ${q.x0}-${q.x1} are under ${LEAVES} px apart: two clocks on him at once`);
     if (r.caughtSay !== undefined && !(r.caughtSay.trim().length > 0 && r.caughtSay.length <= 60)) bad.push(`${name}: what the otter says who catches him: 1 to 60 letters`);
+    if (typeof r.blind === 'string' && !BASKET_MOMENTS.includes(r.blind)) bad.push(`${name}: Dot covers her eyes at '${r.blind}', which nothing says: ${BASKET_MOMENTS.join(', ')}`);
     if (r.free !== undefined && !(r.free >= LOOK.least.normal && r.free <= LOOK.most)) bad.push(`${name}: ${s2(r.free)} free between looks: ${LOOK.least.normal} to ${LOOK.most}`);
     const t = lookTimes(r, easy);
     // ("freeze" is the ears, "move" is the look's end; with a queue its rings begin with the look's end, so they are one)
@@ -249,7 +272,9 @@ export function basketFaults(rows: readonly LunchRow[], sits: readonly SitRow[],
       const ok = platforms.some((p) => p !== top && p.type === 'solid' && !p.broken && !p.bed && p.y < w.y && [p.x + 24, p.x + p.width - 24].some((x) => x > p.x && x < p.x + p.width && Math.max(x, q.stump, q.from) - Math.min(x, q.stump, q.from) <= READ_BOX.w - 70));
       if (!ok) bad.push(`${name}: no dry place to read it from inside ${READ_BOX.w} px, what an upright phone shows`);
     }
-    const least = LOOK.look.normal + RINGS.rings * RINGS.easy + SIT.leap + SIT.sit + SIT.flop;
+    const least = LOOK.look.normal + RINGS.rings * RINGS.easy + SIT.leap + (q.stay ?? SIT.sit) + SIT.flop;
+    if (q.near !== undefined && !(q.near >= SIT.near && q.near <= SIT.far)) bad.push(`${name}: he starts ${q.near} px off: ${SIT.near} to ${SIT.far}`);
+    if (q.stay !== undefined && !(q.stay >= SIT.stay[0] && q.stay <= SIT.stay[1])) bad.push(`${name}: he sits ${q.stay} s: ${SIT.stay[0]} to ${SIT.stay[1]}`);
     if (q.every !== undefined && q.every < least) bad.push(`${name}: every ${q.every} s: ${least.toFixed(1)} or more, or there is no time to cross`);
     const lo = Math.min(q.from, q.stump) - SIT.half - HIM.half - 30, hi = Math.max(q.from, q.stump) + SIT.half + HIM.half + 30;
     for (const g of rings) for (const x of typeof g.at === 'string' ? [g.x0!, g.x1!] : placesOf(g)) if (x > lo && x < hi) bad.push(`${name} comes on the spot of the rings at x ${x} (${g.up}): two warnings on one spot, on clocks of their own`);
