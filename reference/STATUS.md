@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8. Wed 12-23, 10:20 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8. Wed 12-23, 10:25 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 The lead's branch is `claude/practical-hopper-ddpvwh` (this session can push only there). Helpers read RULES.md, the cards and the methods from
@@ -8,6 +8,14 @@ The lead's branch is `claude/practical-hopper-ddpvwh` (this session can push onl
 **STARTED BY MATT 6:18 AM 12-23: "Let's do 0.10.20. And let's start up working at the same rate we were working yesterday."** Ten lanes sent 6:26 AM, all on J7.1; the day's page: `reference/handoffs/briefs-1223/DAY.txt`.
 **HIS BAR (5:56 PM, on the live 4-9):** "4-9 is just thrown together. This is just AI alop. Dont know where to climb... dont ever half ass a level like this again". No level goes out until the lead
 has gone through it at phone size, start to finish, both shapes, AND Matt has seen pictures of it. PR only on his word "push".
+
+**10:25 AM, THE COLD READS (READ-1 on 5-8, READ-2 on 5-9; the lead opened the stills and took back his own "accepted by eye" of both):**
+- 5-8: Easy ties him up 7 times a play for waiting on a stump; floating stump x 10,770; sideways x 6,750 the steps slide off the bottom; big moonflower blurred and torn (-> ENG-W5T, ~11:20); two Easy bank walls 38 px (x 14,556, 22,395). DIRECT-58, 11:40. The harder last place only after these. Table cards back: 0cd7967c8, in the join 57b6ae384.
+- 5-9: last scene rebuilt (sits first, then a see-through memory, 5 s at most, none without misses); nobody stands over ~7 s; the flower line reaches every player; room 14 "the whole breath" GO. DIRECT-59, 11:50 or a new time by 11:15.
+- A LEVEL CAN OPEN ON BARE SKY (~1 s, slow machine; 5-6 and 5-9): REL-51's first job, main or join?, hash 11:30.
+- 5-5: ONE new place near the end; fallback 055654a62 at 11:15. ENG-W5D: 5-5 and 5-6 Normal 0 false ground with d3fd49ac0 (was 15/15 and 9/9). ENG-W5D reads all five floors on J9.
+- After B: cure chasePiece.ts 288, threadPiece.ts 288, lampPiece.ts 66, then heroMidRead reads every game file, no named list (ENG-W5JOIN).
+- World 7: sentence "MIND THE STEP. THE FLOOR IS NOT VERY GOOD."; no floating stones in 7-9 (Matt's rule stands).
 
 1. **LIVE: 0.10.20**, merged by Matt 6:26 AM, main ba83039a1708e9db2fc63feadcbb327c9171e13c. Website: publish run 51320866558 and the pages build green, gh-pages e064ac993 says 0.10.20 (CHECKED 7:24). APK v0.10.20-65 on Releases (CHECKED 6:50).
 2. **0.10.20 (the cures of 4-9 and 5-1 to 5-4) = PR #97, opened 6:20 AM on his word, MERGED 6:26 AM.** Branch release-0.10.20, head 809bdd72d59e953ee3e9c36f55038f3ff2a8405d;
