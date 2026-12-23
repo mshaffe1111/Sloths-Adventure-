@@ -29,7 +29,7 @@ No tip changes.
 The 50 s left are cards with the tap's words. Card by card: `card-life/story-cards.tsv` (116 cards in 16 levels). Bots, not the page. Counted on `a1434ee22`; for about the first 40
 levels one guard was written otherwise (a card cut short by a calmed animal's word), the same in every play without one.
 
-**Checks:** `storyRead.test.ts` 15 cases, each half planted red; 88 test files that touch the guide, 850 cases, all pass on `339733796`; tsc clean. Not run: the whole suite, drawcheck, clipcheck.
+**Checks:** `storyRead.test.ts` 15 cases (red with the card ended outright, and with it coming back after a calmed word); 88 test files that touch the guide, 850 cases, all pass on `339733796`; tsc clean. Not run: the whole suite, drawcheck, clipcheck.
 
 **Tips over a climb, a leap or the door in World 6, for its builders** (seconds over eight plays): 6-8 "Spring tide! It's faster now." 23 and "A flag! ..." 12;
 6-7 "Careful! That water's dirty and fast. ..." 10; 6-1 "Poison frog. ..." 7. Not split yet into which were at a DOOR.
