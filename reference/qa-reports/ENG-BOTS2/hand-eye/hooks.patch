@@ -28,13 +28,13 @@ index d48c64dce4..78f6e14398 100644
  
  const arg = (k: string, d?: string): string | undefined => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
 diff --git a/tools/inspect/basketSkill.ts b/tools/inspect/basketSkill.ts
-index 89a4a4485e..16cf2b3003 100644
+index de7e422e1e..5255fb0afb 100644
 --- a/tools/inspect/basketSkill.ts
 +++ b/tools/inspect/basketSkill.ts
 @@ -8,6 +8,7 @@
   *   line    in the queue he shuffles down the line whenever he is free, and off a raft that rings
   */
- import { BASKET, shuffleEnd } from '../../src/game/basketRow.ts';
+ import { BASKET, OVERLINE, shuffleEnd } from '../../src/game/basketRow.ts';
 +import { EYE, seenAfter } from './handEye.ts';
  import type { BasketPiece, RowNow } from '../../src/game/pieces/basketPiece.ts';
  import type { Pad } from '../../src/game/realPlay.ts';
@@ -57,16 +57,6 @@ index 89a4a4485e..16cf2b3003 100644
    // out of a basket
    // (the next one: still where it was laid; the one he has just hopped out of is not it)
    const over = (from: number) => mine.filter((q) => q !== piece.worn && !q.left && !q.gone && q.x === q.home.x && q.x > from).sort((q, k) => q.x - k.x)[0];
-@@ -63,7 +65,8 @@ export function basketBotStep(bot: unknown): { pad: Pad; wait?: true } | null {
-     const up = p.x > w.x0 ? wayUp(b.sim.platforms, p, over(p.x - 40)) : null;
-     if (up && p.y > up.wall.y + 4 && up.wall.x < p.x + 330) return { pad: upBy(up, p, e, row.phase === 'free' && row.since < 1) };
-     if (!p.grounded) return p.x > w.x0 - 60 ? { pad: right } : null;
--    const near = mine.filter((q) => Math.abs(q.y - p.y) < 90).sort((q, k) => Math.abs(q.x - p.x) - Math.abs(k.x - p.x))[0];
-+    // (never back to the one he has just hopped out of, ENG-BOTS2: 6-5's last root of a stretch, 48 plays of 48 ran off it back into the gray)
-+    const near = mine.filter((q) => Math.abs(q.y - p.y) < 90 && !(q.x !== q.home.x && q.x < p.x - BASKET.clear)).sort((q, k) => Math.abs(q.x - p.x) - Math.abs(k.x - p.x))[0];
-     if (p.x < w.x0) { // (before the stretch: into the first one)
-       if (first.left && Math.abs(first.x - p.x) < BASKET.clear) return { pad: p.x > first.x ? right : left };
-       if (curb(b.sim.platforms, p) && p.x < first.x) return { pad: { right: true, jump: true, press: true } };
 diff --git a/tools/inspect/ringsSkill.ts b/tools/inspect/ringsSkill.ts
 index 6640985a81..26c1f754e1 100644
 --- a/tools/inspect/ringsSkill.ts
