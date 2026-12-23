@@ -1,4 +1,4 @@
-# 6-9 "Everybody Was There" (DIRECT-69, built by SCOUT-W6). State at 3:40 PM, 12-23: IN WORK
+# 6-9 "Everybody Was There" (DIRECT-69, built by SCOUT-W6). State at 5:59 PM, 12-23: road and lines done; 40 seeds and the lock running
 
 **One idea.** The roof of leaves is shut. He hangs on a vine, his weight folds a leaf as big as a house open, light falls in, the gray turns to water, and somebody was sitting there in the dark all along.
 The level is `src/game/direct/level69.ts`, its test `src/game/directLevel69.test.ts`, the plan and the lead's rulings `PLAN.md`.
@@ -8,7 +8,7 @@ The level is `src/game/direct/level69.ts`, its test `src/game/directLevel69.test
 |---|---|---|
 | 1 under the lid | down out of the sun; one pool is clear already | |
 | 2 the first leaf | the first vine, over solid ground | two turtles |
-| 3 light to light | three vines, each lower; under the second flight something comes up: rings, he waits, he goes | an otter; nobody, only his shadow; the old manatee |
+| 3 light to light | three vines, each lower; under the second flight something comes up: rings, he waits, he goes; a spear he reads from the root, then a leap | an otter; nobody, only his shadow; the old manatee |
 | 4 the long glide | a vine only a glide reaches; a lift to a ledge no jump makes | an otter with a basket; the heron |
 | 5 it shuts behind you | a swim with the dark at his heels; a light on two backs | a turtle, the calf |
 | 6 no leaf at all | Flicker goes first, root by root; a spear in two of the gaps | |
@@ -16,32 +16,51 @@ The level is `src/game/direct/level69.ts`, its test `src/game/directLevel69.test
 | 7 the brightest shaft | the rest | the heron |
 | 7b under the tree | a heavy leaf over a root he must go under | |
 | 8 the crux | five heavy leaves: swim, run across, hang still, keep beside Flicker's little light, fly over what comes up | four backs in a row; the V |
+| 8b the letting go | hangs under a root with a blunt end, no curl: he lets go onto a lower one over the gray (30 on, 140 down; Easy 8 on). A miss: back on the ledge, a flag on it | |
 | 9 everybody | the great leaf sticks; they come and pull, one after another; noon | all of them |
 | 10 the bell | a jackfruit whistles down and lands before him; the walk to somebody's table; past the door one leaf stays shut | |
 
-## Three holes found and shut, each held by a test
+## Four holes found and shut
 1. **Under two roots he swam past the next vine**, in beat 5 and in the crux: the crux's second question was never asked, and every bot count before 1:35 PM counted that. Both are banks down to the bed now.
 2. **Over the top of the tree's root** he walked past the V in the crux, on dry bark. The trunk now leaves only the last 140 px free, to climb out by.
 3. **A spear in a gap he climbs out of** cannot be read: the climb is longer than the quiet between two spears. ENG-BOTS2 found the first (x 11,052), my bots the second. None is left.
+4. **Three of the five lines went before they could be read** (their places were too short: he runs 285 px a second). Each has 2,000 px now; the test holds every line to its flight and reading time.
 
-## Checks, on d0915a669 unless it says otherwise
+Four leaps of 160 across and 76 up (Easy: the low ones) stand on the road, ruled in by the lead. A miss at any of them, or at the letting go, puts him back at the ledge before it.
+
+## Checks, on c2e4d6599f1d56f4f658370214993e92818726de (ENG-W6A's 112f92b07 in it)
 | Check | Result |
 |---|---|
-| its own test | 13 of 13 |
+| its own test | 16 of 16 |
 | tsc | clean |
-| the game's own check and the petal rules, both settings | 0 errors, 94 and 92 petals |
-| bots, 12 whole runs, touch | 12 home, nobody lifted, 0 or 1 try lost; quickest 2:35 Normal, 2:26 Easy; BEFORE one gap went from 110 to 92 px and one ring moved 10 px (logs/bots-whole-row-5.txt) |
-| let go of the vine after every wait, 22 waits | over what comes up: 4 lose in beat 3, 7 in the crux (Normal); 3 and 4 (Easy). logs/let-go-after-every-wait.txt |
-| unit suite | running |
-| paint check, drawing budget | PASS on earlier rows; to be run again |
-| lines | to be run again |
-| lock, bots 1-40 both inputs, frame time against 4-3, final stills | NOT DONE |
+| the game's own check and the petal rules, both settings | 0 errors, 97 and 95 petals, 18 flags, none over 2,300 apart |
+| lines, 8 whole plays | all five up for their whole reading time (logs/lines-read.txt) |
+| engine generality, registry, paint check (on 018ea0485, the same road) | PASS |
+| draw check, both shapes (on 018ea0485) | PASS (logs/draw-check.txt) |
+| bots, seeds 1-40, both settings, touch | RUNNING |
+| lock against 112f92b07 (on 018ea0485) | RUNNING |
+| the unit tests that touch this level | RUNNING |
+| frame time against 4-3 | sideways 1.16x the middle, 1.19x p95 on bcb5be235 (under 1.2); upright: open item 2 |
 
-## How hard
-ENG-BOTS2's reading of d0cdcbbdd (2:57 PM), tries a whole run, sure / ordinary / child: 0.1 / 0.1 / 1.3 for one who knows it, 0.4 / 0.4 / 2.4 for one who does not look: one of the easiest of World 6. The lead's mark: 3.0 to 3.5 for a child
-on Normal, an ordinary hand under 1, harder by reading and never by wider hops. The rows since then are not read yet.
+The whole unit suite was NOT run here to its end: the lead stopped it at 5:36 PM (86 files through, none red); it runs once, on ENG-W6A's joined head.
+
+## How hard (ENG-BOTS2, 018ea0485, 5:36 PM; tries a whole run)
+| Hand | Normal |
+|---|---|
+| sure | 0.1 |
+| ordinary | 0.85 |
+| child | 3.2 (the lead's mark: 3.0 to 3.5) |
+
+At the letting go, misses in 100: sure 0, ordinary 35, child 43 (6-8's, by the lead's numbers: 10 / 39 / 47); each costs a heart. Easy: 0 for all three. Whoever steers as he lets go never misses; steering only after: ordinary 60, child 74.
+Table: `reference/qa-reports/ENG-BOTS2/whole-levels/6-9-018ea0485.txt` on t-eng-bots2.
+
+## Polish check (stills at 2x from the running page: `stills/every-beat-upright.webp`, `stills/every-beat-sideways.webp`, `stills/the-letting-go.jpg`)
+- Light and dark: every leaf he opens lets light in on somebody or, once, on nobody; the gray turns to water only under it.
+- Where it glows he can stand: a rim of lit moss on every top in the dark, roots and broken trees too.
+- What can hurt him is seen first: rings before what comes up, both roots of the letting go from the ledge (sideways) or as he hangs (upright).
+- Rough and named: the heron, the turtles, the calf and the old manatee are drawn, not painted, and stand by painted ones (open item 1).
 
 ## Open, with others
-1. The V notices Pokey too late to be a danger; the lead wants it sooner. One word on his row does it (tried in a scratch copy: hanging still loses 0, creeping on loses every time): ENG-W6A.
-2. The heron, the turtles, the calf and the old manatee in the dark are drawn, not painted, and stand by painted ones: ART-W6's list.
-3. `artUse.test.ts` is red on every World 6 branch (ENG-W6A's note): World 5's pictures.
+1. The heron, the turtles, the calf, the old manatee and the jackfruit are drawn, not painted: ART-W6's list.
+2. Frame time upright: OVER the 1.2 limit. ENG-LIGHT's walk against 4-3 (slow setting, 370421fb1 with its last cuts, 239885ee9 on t-eng-light), 5:57 PM: 1.28x (was 1.35), slow frames 1.33x (was 1.38). Its work goes on.
+3. `artUse.test.ts`: World 5's pictures (ENG-W6A's note): red on eight pictures of World 5, none of this level's.
