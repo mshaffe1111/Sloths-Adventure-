@@ -1,0 +1,12 @@
+import '../src/game/headlessDom.ts';
+import { RealPlay } from '../src/game/realPlay.ts';
+const S = new RealPlay('6-4', 1), e = (S as any).e; S.useRealInput(); S.safe = false; const B = 1560, piece = e.pieces.find((q: any) => q.kind === 'rings');
+console.log('hearts fields', Object.keys(e.player).filter((k) => /h(p|ealth|eart)|inv/i.test(k)).join(','), 'now', JSON.stringify(piece.now.map((q: any) => [q.x, q.y && B - q.y])));
+let tries = 0, hits = 0; const by: Record<string, number> = {}, tot: Record<string, number> = {};
+for (const [i, x0, x1, up] of [[0, 13580, 13740, 260], [1, 14230, 14380, 170]] as const) for (let w = 0; w < 110; w += 2) {
+  piece.respawn(); S.stand(x0 - 60, B - up); for (let f = 0; f < w + 12; f++) S.frame({});
+  const h = e.player.hp; let bad = false, ph = '', hi = 0; let px = S.p.x;
+  for (let f = 0; f < 60; f++) { S.frame({ right: true, press: f === 2, jump: f >= 2 } as any); const q = piece.now[i]; if (S.p.x > x0 && S.p.x < x1 && q.top > 0) { ph = q.phase; hi = Math.max(hi, q.top - (q.y - S.p.y)); } if (e.player.hp < h || S.p.x < px - 40) { bad = true; break; } px = S.p.x; if (S.p.grounded && S.p.x > x1) break; }
+  const k = `${x0}:${ph || 'none'}`; tot[k] = (tot[k] ?? 0) + 1; if (bad || (e.player.hp) < h) by[k] = (by[k] ?? 0) + 1; e.player.hp = 5; e.player.invincibleTimer = 0;
+}
+console.log('of tries with the fish out while he is over it:', JSON.stringify(tot), 'hit:', JSON.stringify(by));

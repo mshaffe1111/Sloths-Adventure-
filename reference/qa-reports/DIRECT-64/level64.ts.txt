@@ -56,15 +56,19 @@ const HOLE = 130, TOP = 1110;
 export function build64(s: Setting): DirectLayout {
   const easy = s === 'easy', { bed } = Y64, y = (up: number) => bed - up;
   const land = (x0: number, x1: number, up: number): Floor => ({ x0, x1, y: y(up) });
-  /** something over his head, from its underside to its top */
-  const over = (x0: number, x1: number, lo: number, hi: number, o: Partial<Floor> = {}): Floor => ({ x0, x1, y: y(hi), thin: hi - lo, ...o });
+  /** something over his head, from its underside to its top. 90 px deep or more it is painted wood, under 50 a thin shelf; between the two the ground's
+   *  drawer takes it for earth and paints it down to the bottom of the picture: never that */
+  const over = (x0: number, x1: number, lo: number, hi: number, o: Partial<Floor> = {}): Floor => {
+    if (hi - lo >= 50 && hi - lo < 90) throw new Error(`6-4: the wood at x ${x0} is ${hi - lo} px deep: under 50, or 90 and more`);
+    return { x0, x1, y: y(hi), thin: hi - lo, ...o };
+  };
   const wall = (w: { x0: number; x1: number; floor: number }) => over(w.x0, w.x1, w.floor + HOLE, TOP);
   const f = (x: number, up: number) => ({ x, floor: y(up) });
   // ── the ground, end to end: [to, up], and a puddle is [to, 'puddle']
   type Run = readonly [number, number | 'puddle'];
   const RUN: Run[] = [
     [360, DOOR_64.up], [860, 550], [965, 'puddle'], [1700, 430], [2090, 340], [2440, 250], [2620, 'puddle'], [3130, 250], [3700, 290], [3850, 'puddle'], [4180, 230], [4345, 'puddle'], [4480, 230],
-    [4620, 330], [5080, 430], [5290, 320], [5440, 'puddle'], [5580, 200], [5725, 'puddle'], [5870, 170], [6535, 'puddle'], [6700, 200], [7330, 'puddle'], [7850, 290], [8100, 340], [8330, 400], [8480, 260], [8800, 250], [9150, 160], [9320, 240], [9700, 170], [9800, 250], [10220, 170], [10330, 260], [10440, 350], [10550, 440], [10690, 530], [10800, 440], [10910, 350], [11020, 260], [11440, 170], [11550, 260], [11700, 220], [11980, 250], [13300, 170], [13580, 260], [13740, 'puddle'],
+    [4620, 330], [5080, 430], [5290, 320], [5440, 'puddle'], [5580, 200], [5725, 'puddle'], [5870, 170], [6535, 'puddle'], [6700, 200], [7330, 'puddle'], [7850, 290], [8100, 340], [8330, 400], [8480, 260], [8800, 250], [9150, 160], [9320, 240], [9700, 170], [9800, 250], [10220, 170], [10330, 260], [10440, 350], [10550, 440], [10690, 530], [10800, 440], [10910, 350], [11020, 260], [11440, 170], [11550, 260], [11700, 220], [11980, 250], [12100, 170], [12200, 260], [13300, 170], [13580, 260], [13740, 'puddle'],
     [13960, 200], [14230, 170], [14380, 'puddle'], [14580, 210], [15500, 170], [Y64.width, 780],
   ];
   const floors: Floor[] = [], water: NonNullable<Beat['water']> = [];
@@ -79,7 +83,6 @@ export function build64(s: Setting): DirectLayout {
     from = x1;
   });
   const hold = easy ? 1.7 : undefined, plank = (x0: number, x1: number): Floor => ({ x0, x1, y: y(250), thin: 22, crumble: true, ...(hold ? { crumbleAfter: hold } : {}) });
-  const nest = easy ? { x0: 560, x1: 685 } : { x0: 570, x1: 670 };
   // ── the way home, as petals lie along it: [x, up]
   const HOME: Array<[number, number]> = [
     [15050, 690], [14500, 650], [14250, 700], [14100, 840], [13950, 700], [13300, 600], [13000, 505], [12760, 490], [12500, 510], [12200, 680], [11700, 790], [11500, 640], [11400, 330], [11230, 250], [11065, 330], [10850, 640], [10620, 840], [10400, 640], [10180, 330], [10010, 270], [9845, 350], [9700, 700], [9130, 700], [8980, 840], [8830, 700], [8300, 720],
@@ -91,16 +94,17 @@ export function build64(s: Setting): DirectLayout {
   const beats: Beat[] = [
     {
       name: '1 the whole level, out and home', x0: 0, x1: Y64.width, floors: [
-        ...floors, over(360, 480, 978, DOOR_64.up), over(nest.x0, nest.x1, 924, 950), over(easy ? 755 : 770, easy ? 895 : 880, 834, 860), over(360, 690, 735, 765),
+        ...floors, over(360, 480, 940, DOOR_64.up), over(480, 670, 860, 950), over(easy ? 755 : 770, easy ? 895 : 880, 834, 860), over(360, 720, 675, 765),
         wall(WALLS_64.first),
-        over(2150, 2260, 380, 440), over(2150, 2780, 440, 580), over(2150, 2200, 580, 700), over(2420, 2540, 580, 800), wall(WALLS_64.stern), plank(2440, 2530), plank(2530, easy ? 2595 : 2620),
+        over(2150, 2260, 380, 470), over(2150, 2780, 440, 580), over(2150, 2200, 580, 700), over(2420, 2540, 580, 800), wall(WALLS_64.stern), plank(2440, 2530), plank(2530, easy ? 2595 : 2620),
         over(3330, 3470, 560, 770), over(5300, 5440, 520, 770), over(6650, 6800, 480, 770), wall(WALLS_64.root), over(8800, 9600, 440, 590), over(8900, 9060, 590, 770), over(RIBS_64.near[0], RIBS_64.near[1], 340, TOP), over(RIBS_64.far[0], RIBS_64.far[1], 300, TOP), over(10550, 10690, 670, 770),
-        over(14030, 14170, 520, 770), over(12090, 12190, 234, 260), over(12250, 12350, 319, 345), over(12400, 13000, 300, 430), over(12640, 12860, 560, 780), over(15320, 15500, 330, 780),
+        over(14030, 14170, 520, 770), over(12280, 12400, 262, 352), over(12400, 13000, 300, 430), over(12640, 12860, 560, 780), over(15320, 15500, 330, 780),
       ],
       flags: [...outFlags, ...homeFlags], water,
       hearts: easy ? outFlags.map((q) => ({ x: q.x - 60, floor: q.floor })) : [f(5790, 170), f(9500, 170)],
       dot: [{ x0: 0, x1: Y64.width, near: 'gone' }],
       lookAlong: [{ ...{ at: DOOR_64.spawn, floor: y(DOOR_64.start) }, path: [[400, y(1130)]], sideways: true }],
+      rings: [{ at: 13660, up: 'fish' }, { at: 14305, up: 'fish', every: 3 }],
       digs: [
         { id: 'first', kind: 'wall', x0: 1460, x1: 1560, top: y(560), floor: y(430), holds: 'petal' },
         { id: 'spoon', kind: 'mound', x0: 1790, x1: 1890, top: y(430), floor: y(340), holds: 'spoon' },

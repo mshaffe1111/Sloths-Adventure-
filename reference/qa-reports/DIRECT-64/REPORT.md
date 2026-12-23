@@ -1,4 +1,4 @@
-# DIRECT-64: 6-4 "Low Tide". State, 12-23, 11:48 AM
+# DIRECT-64: 6-4 "Low Tide". State, 12-23, 11:54 AM
 
 **State.** The real level is written (`level64.ts.txt`, `level64-rows.diff.txt`) and is played out and home by every bot, in a throwaway copy. **It is not in the game's files on this branch yet**: it needs ENG-W6TIDE's 62730b9ee and ENG-W6MUD's
 ac59ce5cc in the base (this branch stands on c820d7ff4, where the row is refused).
@@ -28,12 +28,19 @@ By the shared hand (version 1.1, t-direct-58; 150 crossings each; about, not exa
 | crossbar to nest | 13 come down on the landing | 17 | not run |
 - Added up, the flats cost a child about 0.4 tries. My plan aimed for 1.5 there and 5 over the whole level. **Not there yet.**
 - The gray in the crux now starts 570 px behind him and comes at 115 px/s (the piece allows 118). Whether it catches a child I can't measure: the hand cannot swim. No bot was caught on this layout.
-- Asked of the lead: a fish the sea forgot, leaping out of two or three puddles, rings first. No answer yet.
+- **A fish in each of the last two puddles** (the lead's yes), rings first. Somebody who hops without looking is caught 27 and 38 times in 100 (55 leaps each, spread over the fish's beat), for one heart. Bots read it and pass. A child who half looks lies somewhere under that; not measured.
 - With the long puddles: 6 of 6 runs home on Normal (adult, kid, expert, seeds 1 and 2), 2:13 to 2:29, nobody lifted; three of them were put back by a puddle, four times in all. The stills and the table above are from just before.
 
+## The lead's six, from the stills (`first-puddles-stair.jpg`: 8 places, both shapes)
+1. **The black slab: FOUND AND GONE.** Wood 50 to 89 px deep is taken for earth and painted down to the bottom of the picture (`terrain.ts` terrainLook, `protoArt.ts` bankPainted from 90 up). Three ledges of mine were that deep, one at the wreck's bow too.
+   Now 90 and more, and the level file refuses anything between.
+2. **Floating stumps:** the landing, the top step and the door's ledge are one root stair out of the bank now; the step by the two walls stands on the ground, the next is a lip of the rock. **One stump is left: the mast's place**, until ENG-W6TIDE's mast is in.
+3. **Sand cut off straight:** the tide's drawing, where a floor goes under wood or a step (x 2090, 9800, 12,200). Told ENG-W6TIDE. The square light at the last wall was my stand-in; ENG-W6MUD's real light replaces it.
+4. **The green-brown block at the right edge of 21** is the front of the gray behind him. The base says muddied water runs to the bank now; I look again there.
+5. **"It's awake. Swim!"** is said once and stays 5.9 s, both shapes, timed in the page. The five places were my own camera jumping on every second.
+6. **The blue-gray puddles:** ENG-W6A's base e777cf925 lights gray by the hour; not seen on my level yet.
+
 ## Rough, named
-1. A black slab under the door's ledge, on the first screen and the last. I looked for what draws it and have not found it.
-2. The gray puddles are blue-gray, not of this evening.
-3. No mast, table, chair, Dot on the door or footprints yet: their builders have them. Nest, crossbar, landing and steps are gray stand-in stumps. Four rocks and a boat hang in the air (ART-W6 has it).
+3. No mast, table, chair, Dot on the door or footprints yet: their builders have them. One gray stump stands where the mast's nest will be. Four rocks and a boat hang in the air (ART-W6 has it).
 4. The digging line stays up past the first wall: the cure (`dug:first`) is in ENG-W6MUD's new hash.
 5. In the pictures I set him down from place to place, so some lines show where he would not hear them ("One chair" on the way home). The lines get their own trace.
