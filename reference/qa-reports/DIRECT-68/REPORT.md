@@ -1,6 +1,6 @@
 # DIRECT-68: 6-8 "Stilt Climb", his climb paints the picture
 
-STATE: the road is done and the lead has played it whole, both ways up, and accepted it as a road and as a picture (4:29 PM ET, 12-23). Level: `src/game/direct/level68.ts`; its test: `src/game/directLevel68.test.ts` (12).
+STATE, 6:05 PM: on World 6's last base 112f92b07. The road is done and the lead has played it whole, both ways up, and accepted it as a road and as a picture (4:29 PM ET, 12-23). Level: `src/game/direct/level68.ts`; its test: `src/game/directLevel68.test.ts` (12).
 
 ## The road, foot to door
 | Beat | What he does | What is new in it |
@@ -50,6 +50,12 @@ Bots by touch, seeds 1 to 40, on 0c29afe5f:
 | The sea lays sand on the broken trees' tops and cuts the bed far below | `src/game/pieces/openWaterPiece.ts:839` | ENG-W6A |
 | Dot's shelf line stands over the crux about 14 s | the card's rule | ENG-W5T |
 | `fallEnds.test.ts`, `flowerReach.test.ts` cannot ask a climb with a gray that follows | the tests | ENG-W6MUD |
+
+- Done since, in that base: the sand (ENG-W6A), the shelf line tied to its place (ENG-W5T: no card stood on the crux in the last play), `fallEnds` and `flowerReach` (ENG-W6MUD), the quiet door.
+- **Open:** "Sleep. I'll keep watch." is not seen. The sun's card stands up to 15 s with it waiting behind; by then its moment is past and it is dropped. Tried: tied to the steps, it comes, but late, and it was still up where "She's waiting." belongs. Taken out again; the lead decides.
+- **Open:** the shy holds, the forest and the sun in the look back, the lianas' leaves: ENG-W6STROKE's work, not in this hash.
+
+Sheets of a whole play, child, Normal, both ways up: `play6/all-upright.jpg`, `play6/all-sideways.jpg` (taken just before the heron's line was mended; nothing else moved).
 
 ## Learned (for the next builder of a climb)
 1. Time a CLEAN run first. A bot that falls makes a short level look long.
