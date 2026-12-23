@@ -1,9 +1,29 @@
 # DIRECT-68: 6-8 "Stilt Climb"
 
-STATE, 11:47 AM: beats 1 to 5 of 10 laid and played, on a scratch join of base c820d7ff4 and the brushstroke 05666eaaa (never pushed). The level's file is kept in `wip/level68.ts.txt`: it compiles
-only where the brushstroke is. NEXT: beats 5b to 8 with the claw roots of 71059be16.
+STATE, 12:02 PM: from the foot to the last hold of the crux is laid and played, on a scratch join (never pushed) of base c820d7ff4, the brushstroke 05666eaaa and the claw 71059be16. The level's file:
+`wip/level68.ts.txt`; it compiles only where all three are. NEXT: the water that carries him, the ruins and the door; then harder and longer; then the brave way with the album, near roots, herons.
 
-## Beats 1 to 5, bots by touch, seeds 1 to 12, the last lay
+## Foot to crux, bots by touch, Normal, seeds 1 to 8 (a door stands at the crux's top for now)
+| Bot | Climbs all of it alone | Median lost tries | Median seconds |
+|---|---|---|---|
+| child ("kid") | 8 of 8 | 1 | 106 |
+| grown-up | 5 of 8 | 1 | 98 |
+| middle | 8 of 8 | 1 | 91 |
+| child (slow) | 6 of 8 | 1 | 104 |
+
+- The 5 runs that did not are one thing: on the crux's first liana the bot does not know to let go with the leaf open, and is lifted on (told to ENG-STEPFOOT). Easy, child, seeds 1 to 5: 3 of 5; one of the
+  two also fell three times past the second liana.
+- **Can a person do it?** Every moment of a swing, flown in the engine: first liana 38 of 86 moments good from its foot; second liana about 27 of 86 once he has climbed it a little, 7 from its foot.
+- **Skipped?** 320 flights from every floor between the heights 2700 and 3560, a second jump at eight moments, the leaf held: neither crux liana, nor any storey there. The test had found one real short cut (from
+  beat 5's road up onto the stump root); that root was raised and it is gone. Beats 1 to 4 have not had this test.
+- **Not hard enough:** aim child 5, grown-up 2. **Not long enough:** the quickest run is 72 s, and the last two beats add about 12 (arithmetic).
+
+## Rough in the new stills (`stills/sheet-beats-6-to-9.jpg`)
+- The pale roots of 6 and 7 grow out of nothing: the upright roots behind them stop at the gray's HIGHEST mark (`clawRoot.ts:84`, `layStilts` reads the tide's row at its top). ENG-STEPFOOT has it.
+- The uprights' lower ends fade in a grid of small squares.
+- The black roots at the crux are still in full ink over colour in places: his line has not passed them there.
+
+## Beats 1 to 5 alone, as sent at 11:48, seeds 1 to 12
 | Bot | At the door | Seconds | Runs that lost a try |
 |---|---|---|---|
 | child, Normal | 12 of 12 | 33 to 49 | 2 |
