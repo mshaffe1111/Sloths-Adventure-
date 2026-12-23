@@ -4,6 +4,9 @@ Branch `t-eng-w6a`. The water itself (the swim, gray, rings, light on gray): `RE
 All of it below is CHECKED by me unless it says REPORTED (a lane's own word).
 
 ## Worst first
+- **RED on this push, and right to be: flags too far apart** (`levels.test.ts`: under 2300 px between two, under 2000 from the last to the exit). 6-1: 5,600 px over its first pool (x 6,168 to 11,768), 3,830
+  (19,646 to 23,476) and 2,320 from the last flag to the exit. By the same sum 6-2's first flag stands 10 px too far on (2,310) and 6-7 has three (2,700 to the first; 2,370 from x 5,050; 2,412 from x 10,336).
+  The levels' to cure, never the test's. My own list of tests did not hold this file; DIRECT-63 found it.
 - **Frame time against 4-3, the line is 1.2; one level is over it.** 6-9: 1.28 upright (ENG-LIGHT, REPORTED; I read 1.40 upright and 1.15 sideways before their last saving), a cheaper veil is being made.
   Upright / sideways, CHECKED unless marked: 6-1 1.04 / 1.11 (DIRECT-61, REPORTED), 6-2 0.71 to 0.96 / 0.93 to 0.99, 6-3 1.05 / 1.02, 6-4 with its sea in 1.11 / 1.08, 6-5 1.10 / not read, 6-6 1.00 / 1.00.
   **6-7 and 6-8 are not measured yet.** And the walk that reads them puts Pokey back when the gray takes a heart, so a part of its frames is the last flag's picture (ENG-W6MUD, on 6-6): the levels with
@@ -40,7 +43,7 @@ Fourth push's tests: 39 files of 39 green on 2f1d328cc; on 5b19a9b7d 50 files (4
 Third push's tests: 29 files of 29 green on 9c329d67d. Logs: `logs/push3-*`.
 
 ## The join of all nine (6:45 PM)
-One merge commit a level, each by its hash: 6-1 104a32206 and its lines 29a32c2b2, 6-2 cf2c8004c, 6-3 532f87f31, 6-4 16f63f163, 6-5 d9b8401f9, 6-6 c9b0d002c, 6-7 e80f4039a, 6-8 432b0960e then 530f62f4a,
+One merge commit a level, each by its hash: 6-1 104a32206 and its lines 29a32c2b2, 6-2 cf2c8004c, 6-3 532f87f31 and its lines b9025cfc4, 6-4 16f63f163, 6-5 d9b8401f9, 6-6 c9b0d002c, 6-7 e80f4039a, 6-8 432b0960e then 530f62f4a,
 6-9 e620cdc2d then 2a5829d9f. World 7's toys are not in it. **No line of any level was lost in a merge** (each level's own file compared with its builder's).
 - **5-8 comes with it, and it is release B's own 5-8, not a newer one.** Laid on d9f4d8650 and here: the same floors to the px, 396 rows, Normal and Easy. The two commits (084647761, 0ae26b9c6) are in release B's history.
 - **Tests:** 156 files of 157 run on aaf1553f7; stageQuality is GitHub's to run. Red there: helpVoice and wayside (both cured, green on 45f09b55f), handMadePace (below), artUse (World 5's eight pictures, above).
