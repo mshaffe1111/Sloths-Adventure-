@@ -1,18 +1,35 @@
 # DIRECT-62: 6-2 "Flat Water", the report
 
-**State (3:36 PM ET, Wed 12-23):** accepted by the lead (c866a7f2f, played whole). On World 6's 769c4a856 plus ENG-W6A's 916b9c396 (the V's put-back). READ-2's finds that are the level's are in, and the lead's
-law of the put-back is held by a test; code head 0d3970eedcb43483b2921ac74640d7dbff8f3ac7. READ-2 looks again.
-**Exact next step:** the 5:00 hash: merge, look, then what touches the level once more on that head. The lead then plays it whole.
+**State (4:27 PM ET, Wed 12-23):** accepted by the lead (c866a7f2f, played whole). On World 6's 769c4a856 plus ENG-W6A's 916b9c396 (the V's put-back). Every find of READ-2's two reads that is the level's is in; code head
+9db5a19ae719af03ec0c35ed8b51721dd65e766c.
+**Exact next step:** World 6's 6 PM base (take its side of theV.ts, engine.ts, fallPrice.ts; `reference/qa-reports/ENG-W6A/PUSH-6.md`): merge, look at the gray mud heap sideways, then lock, bots, drawcheck, frame time and the level's test once. The lead plays it
+whole. No full suite: once for all of World 6, on ENG-W6A's joined head (the lead).
+
+## Frame time against 4-3 (bar 1.2x): NOT GREEN, a little over in two of four
+Three runs each on 9db5a19ae, no graphics card (logs/frametime-9db5a19ae.txt).
+| | median | worst spot |
+|---|---|---|
+| upright | 1.04 | **1.25**, at the door |
+| sideways | **1.21** | 0.95 |
+
+The great trunks' one draw (`pieces/clawRootPiece.ts:296`) takes 16 to 21 ms of a 40 to 44 ms frame wherever they stand, for about a third of a million pixels: with ENG-STEPFOOT. At the door `readable.ts:70`, 7 of 41 ms. Sideways World 6's painted background draws a quarter more than 4-3's.
+
+## The full suite, stopped by the lead's word (bd8516277: 391 of 1,117 files, three red)
+| Red | Now |
+|---|---|
+| artUse | eight World 5 pictures, waits for Matt |
+| fallEnds | cured in the level: the two gaps of beat 1 are 90 px, so he falls in and does not catch the root (162b43ccb) |
+| flowerReach | the test did not know that he hangs under a marked root; bots took all 12 of the petals it named. Cured by ENG-W6A (1a1382f89), comes at 6 PM. Red here until then |
 
 ## READ-2's eight finds
 | # | Find | Now |
 |---|---|---|
 | 1 | hit again where he is put back, x 7,680 | CURED (916b9c396): put back on the last ground the spear does not reach, and nobody hunts until he moves. The level's test holds the lead's law on every wet root, both settings: had, or fallen in, then 40 s with nobody at the glass. The same test is red without the cure |
-| 2 | nobody says "hang still" | the lead's line, a step before the first hang that cannot cost |
+| 2 | nobody says "hang still" | the lead's line, to everybody, once, a step before the first hang that cannot cost; Pokey's own line only at the poke |
 | 3 | the round-the-end lesson was met by nobody | 17 of 17 traced plays fell in at the first root's tip: only 40 px of bare top past its tree. Now 170; 6 of 6 go round the end, and the card is up in 8 of 8, never to a swimmer |
 | 4 | a plain walk, x 2,150 to 3,500 | shorter, a step up and two hollows. The slow child still takes about 13 s there, five of them standing and reading |
 | 5 | reeds on nothing | gone |
-| 6 | the mud reads as a stain | WITH ENG-W6MUD |
+| 6 | the mud reads as a stain | CURED by ENG-W6MUD, comes at 6 PM: one solid gray heap |
 | 7 | the arch in the stump | gone |
 | 8 | the great trunks are bare pipes upright | WITH ENG-STEPFOOT |
 
