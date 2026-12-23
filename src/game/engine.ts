@@ -130,13 +130,14 @@ import { deepEnough, kitPools, poolAt, startsSwim, SWIM, SWIM_CAM, SWIM_FIRST_LI
 import { drawCalmRing, drawCalmWaterBack, drawCalmWaterFront, drawCalmWaterOver, drawCalmWaterPlain } from './calmWaterArt.ts';
 import { swimHeadY } from './heroSwim.ts';
 import { WADE, WATER_SHAKE } from './openWater.ts'; // (ENG-SWIM)
-import { DUG, dugGrab, dugStep, type DugHall, type DugHold } from './dugHall.ts'; // (ENG-W6LIGHTS)
+import { dugGrab, dugStep, holdsOn, type DugHall, type DugHold } from './dugHall.ts'; // (ENG-W6LIGHTS)
 import { CLAW, clawCatch, clawStep, clawUnder, isTop, type ClawRoot, type ClawState } from './clawRoot.ts'; // (ENG-W6CLAW)
 import type { OpenWaterPiece } from './pieces/openWaterPiece.ts'; // (ENG-SWIM)
 import { startTravel, stepTravel, travelEye, type Travel, type TravelRow } from './lookAlong.ts'; // [ENG-W6TIDE]
 import { carry as carrySettle } from './vineFeel.ts'; // (ENG-SWIM)
 import { depthAt } from './swim.ts'; // (ENG-SWIM)
 import type { BasketPiece } from './pieces/basketPiece.ts'; // (ENG-W6BASKET)
+import type { DugHallPiece } from './pieces/dugHallPiece.ts'; // (ENG-W6LIGHTS)
 import type { PlankPiece } from './pieces/plankPiece.ts'; // (ENG-W6BASKET)
 import { CLUE_NAME, clearOfHollowLogs, drawHollowLog, drawW1Clue, drawW1Dress, insideHollow } from './w1NewArt.ts';
 import { drawMudSplash, drawW1Creek } from './w1Creek.ts';
@@ -626,6 +627,7 @@ export class GameEngine {
   private clawRoots: readonly ClawRoot[] = [];
   /** THE HALL HE DUG (dugHall.ts, ENG-W6LIGHTS): it, how he holds it now, the thumb's time down on a floor of it, where he was, and what he let go of */
   private dug: DugHall | null = null;
+  private dugP: DugHallPiece | null = null;
   private dugHold: DugHold | null = null;
   private dugDown = 0;
   private dugFrom: { x: number; y: number } | null = null;
@@ -1520,8 +1522,6 @@ export class GameEngine {
     swingSetup(this.vines);
     this.ropes = this.currentStage.ropes ?? [];
     this.clawRoots = this.currentStage.clawRoots ?? [];
-    this.dug = this.currentStage.dug ?? null; // (ENG-W6LIGHTS)
-    this.dugHold = this.dugFrom = null;
     this.claw = null;
     this.clawFrom = null;
     this.clawHeld = 0;
@@ -2785,6 +2785,7 @@ export class GameEngine {
     }
     // (ENG-SWIM: wading knee deep he is slow, as a sloth is on his feet; then the bed drops away and he is quick)
     if (this.openW?.wading(p)) this.dragSpeed *= WADE;
+    if (this.dugP?.holds) this.dragSpeed *= this.dugP.still(this.input.state, p); // (ENG-W6LIGHTS: the hall is falling: he stands and looks)
     // [ENG-W6BASKET] (in a basket he shuffles, and a flick is him getting out of it)
     if (this.basket) this.dragSpeed *= this.basket.steer(this.input.state, this.pieceHost);
     // [/ENG-W6BASKET]
@@ -5756,6 +5757,9 @@ export class GameEngine {
     this.openW = (this.pieces.find((q) => q.kind === 'openWater') as OpenWaterPiece | undefined) ?? null; // (ENG-SWIM)
     for (const q of this.pieces) if (q.placed) { q.placed(this.pieceHost); this.openW?.respawn(); } // (ENG-W6LIGHTS: a stage's first picture has its lights as they are)
     this.basket = (this.pieces.find((q) => q.kind === 'basket') as BasketPiece | undefined) ?? null; // (ENG-W6BASKET)
+    this.dugP = (this.pieces.find((q) => q.kind === 'dugHall') as DugHallPiece | undefined) ?? null; // (ENG-W6LIGHTS: its hall as it is now)
+    this.dug = this.dugP?.hall ?? null;
+    this.dugHold = this.dugFrom = null;
     this.planks = (this.pieces.find((q) => q.kind === 'planks') as PlankPiece | undefined) ?? null; // (ENG-W6BASKET)
     this.openCamK = 0;
     if (this.dare && this.w5?.rooms && !this.w5.roomPieces.includes(this.dare)) this.w5.roomPieces.push(this.dare); // [ENG-W5F] (a room starts its pots again)
@@ -6873,6 +6877,8 @@ export class GameEngine {
     this.dugFrom = { x: p.x, y: p.y };
     // (let go by something else: a hurt, a respawn, the stage's own moves)
     if (this.dugHold && (!(p.hanging || p.climbing) || Math.hypot(p.x - from.x, p.y - from.y) > 60)) this.dugHold = null;
+    // (the rock went from under his hand)
+    if (this.dugHold && !holdsOn(h, this.dugHold)) { this.dugHold = null; p.hanging = p.climbing = false; }
     if (p.grounded) this.dugOff = 0; else this.dugOff = Math.max(0, this.dugOff - dt);
     if (!this.dugHold) p.dugHold = undefined;
     const dir = ((inp.right ? 1 : 0) - (inp.left ? 1 : 0)) as -1 | 0 | 1;
@@ -13029,12 +13035,13 @@ export class GameEngine {
 
   /** World 5's own things to point at, or the pieces' (ENG-W6LIGHTS: Flicker, an otter) */
   private speakers(): readonly GuideW5[] {
-    if (this.w5) return this.w5.guideThings;
-    // (one piece's own list as it is; of several, one list filled again, never a new one a frame)
-    let one: readonly GuideW5[] | null = null, all = false;
+    // (World 5's kit runs on any level with creaking wood, 6-8's too: its things AND the pieces', or Flicker is mute there. DIRECT-68)
+    // (one list as it is; of several, one list filled again, never a new one a frame)
+    let one: readonly GuideW5[] | null = this.w5?.guideThings.length ? this.w5.guideThings : null, all = false;
     for (const q of this.pieces) if (q.guideThings) { if (one) all = true; one ??= q.guideThings; }
     if (!all) return one ?? NO_W5_THINGS;
     this.voices.length = 0;
+    if (this.w5) this.voices.push(...this.w5.guideThings);
     for (const q of this.pieces) if (q.guideThings) this.voices.push(...q.guideThings);
     return this.voices;
   }

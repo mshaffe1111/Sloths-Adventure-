@@ -4,7 +4,7 @@
  * it (SCOUT-W7, deep_check.py): shafts, two dead ends, a long roof, and the lock's shaft up to the little room by the face. The way out is over the far bank.
  */
 import type { DirectLayout, Setting } from './lay.ts';
-import { BAY } from '../dugHall.ts';
+import { BAY, topOf, wholeHall, type DugFalls } from '../dugHall.ts';
 
 export const DUG_TOY = '7-82';
 export const DUG_WORDS = { name: 'What He Dug', description: 'He has dug it. Now he is in it.' } as const;
@@ -33,3 +33,23 @@ export function dugLayout(rows: readonly string[]): DirectLayout {
   };
 }
 export const dugToyLayout = (_s: Setting): DirectLayout => dugLayout(NEAT_DIG);
+
+// ───────────── the hall that falls
+export const FALLEN_TOY = '7-83';
+export const FALLEN_WORDS = { name: 'What Falls Out Here', description: 'He dug it in there. Look out here.' } as const;
+/** 7-6's first carving dug along the road it teaches (first_dig.py ROAD, in his order), the two rooms with the sleepers gone, and the hollow the stone left */
+export const FIRST_FALLS: DugFalls = {
+  squares: [[3, 1], [3, 2], [3, 3], [3, 4], [3, 5], [3, 6], [2, 6], [1, 6], [4, 6], [5, 6], [6, 6], [7, 6], [4, 5], [4, 4], [4, 3], [5, 4], [5, 3], [5, 2], [5, 1]],
+  rock: [[8, 6]], door: { c: 7, r: 6 },
+};
+/** its deep carving dug the greedy way (deep_check.py), with what stands on that hall: petals on B C D E G, a heart on F */
+export const DEEP_FALLS: DugFalls = {
+  squares: NEAT_DIG.flatMap((q, r) => (r ? [...q].flatMap((s, c) => (s === '.' ? [[c, r] as const] : [])) : [])), rock: [[7, 1], [8, 1], [6, 2], [8, 2], [6, 3], [6, 4], [6, 5], [2, 6], [6, 6], [0, 8], [8, 8]], door: { c: 7, r: 2 },
+  stands: [null, 'petal', 'petal', 'petal', 'petal', 'heart', 'petal', null, null],
+};
+/** a hall nine by eight that falls so, he comes to it from the left and its way out is the door in it */
+export function fallLayout(falls: DugFalls): DirectLayout {
+  const L = dugLayout(wholeHall(9, 8)), h = { x0: DUG_ROW.x0, y: DUG_ROW.y, rows: wholeHall(9, 8), falls }, { c, r } = falls.door;
+  return { ...L, exit: { x: h.x0 + (c + 1) * BAY.w - 56, floor: topOf(h, r + 1) }, beats: L.beats.map((b) => ({ ...b, flags: [{ x: DUG_ROW.x0 - 90, floor: DUG_ROW.y }], dug: h })) };
+}
+export const fallenToyLayout = (_s: Setting): DirectLayout => fallLayout(FIRST_FALLS);
