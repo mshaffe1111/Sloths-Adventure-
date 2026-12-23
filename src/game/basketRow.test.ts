@@ -9,7 +9,7 @@ import { DIRECT_LEVELS } from './direct/registry.ts';
 import { layDirect, type DirectLayout } from './direct/lay.ts';
 import { threadFixtureConfig, threadFixtureFor, threadFixtureLevel } from './threadFixtureStage.ts';
 import { basketRow, CRUX_TOY, cruxRow, cruxToyLayout, lunchToyLayout, LUNCH_TOY, QUEUE_TOY, queueRow, queueToyLayout, TRICKS_TOY, tricksRow, tricksToyLayout } from './direct/basketHarness.ts';
-import { clearRun, darkAt, inLight, lightAt, longestWait } from './basketLight.ts';
+import { clearRun, darkAt, inLight, lightAt, litSpans, longestWait } from './basketLight.ts';
 import { PLANK_TOY, plankRow, plankToyLayout } from './direct/plankHarness.ts';
 import { BASKET, BASKET_BROKE, BASKET_CAUGHT, BASKET_GIFT, BASKET_ROLLED, BASKET_IN, BASKET_LOOKED, feetOf, floorUnder, LOOK, lookTimes, NEAR, queueNeeds, shuffleEnd, SITTER_SEEN, spearTimes, type LunchRow } from './basketRow.ts';
 import { BASKET_FRAMES, paintBasket, type BasketFrame } from './basketArt.ts';
@@ -670,6 +670,15 @@ test('the otter who sits, started from far (`near`, `stay`): a runner has him in
       assert.ok(framed > 30 && apart <= 632 && !e.camFrame, `${s} ${v}: ${framed} frames, ${apart.toFixed(0)} px apart`);
     });
   }
+});
+
+test('WHAT THE LIGHT LIES ON: each floor under it on its own top, the water between them faint, nothing at his feet, on a floor over his lamp or past its reach', () => {
+  const f = (x: number, width: number, y: number, more = {}) => ({ id: x, x, y, width, height: 24, type: 'solid', ...more }) as never, sea = [{ x0: 700, x1: 1400, y: 900 }];
+  // (he stands on the pillar 940 to 1,060 at 800; one lower, one higher, one over his lamp, one broken, the bank from 1,200)
+  const got = litSpans([f(940, 120, 800), f(780, 90, 830), f(1100, 60, 770), f(1090, 80, 700), f(700, 60, 800, { broken: true }), f(1200, 400, 810)], sea, 1000, 800, 260);
+  assert.deepEqual(got, [{ x0: 740, x1: 780, y: 900, wet: true }, { x0: 780, x1: 870, y: 830 }, { x0: 870, x1: 940, y: 900, wet: true }, { x0: 940, x1: 966, y: 800 },
+    { x0: 1034, x1: 1060, y: 800 }, { x0: 1060, x1: 1100, y: 900, wet: true }, { x0: 1100, x1: 1160, y: 770 }, { x0: 1160, x1: 1200, y: 900, wet: true }, { x0: 1200, x1: 1260, y: 810 }]);
+  assert.deepEqual(litSpans([f(0, 2000, 800)], [], 1000, 800, 260), [{ x0: 740, x1: 966, y: 800 }, { x0: 1034, x1: 1260, y: 800 }], 'one floor: one patch a side, as before');
 });
 
 test('the otter asleep on the water: on clear water, clear of everything; he hurts nobody and is no floor; a bad one throws, in words', () => {

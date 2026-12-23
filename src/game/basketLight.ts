@@ -4,6 +4,7 @@
  * he is caught; behind him it is dark, and AT HIS FEET it is dark both ways. The rule alone, plain and pure; pieces/basketPiece.ts runs it and draws it.
  */
 import { PHYS } from './physics.ts';
+import type { Platform } from './types.ts';
 
 export interface SweepRow {
   /** how far his light lies on the ground from him (px) */
@@ -18,6 +19,8 @@ export interface SweepRow {
 /** dark at his feet, this far each side of him (px); the going over (s); the ears before it (s); Easy's share of the hold; the row's clock runs from this far off, and the view holds him and an otter this far ahead (px) */
 export const LIGHT = { feet: 34, over: 0.35, ears: { normal: 0.7, easy: 1 }, easy: 1.15, comes: 700, view: 640, reach: [140, 340], hold: [1, 2.4], /** the longest anybody who does right may have to stand in one place for it (s) */ wait: { normal: 3, easy: 3.6 } } as const;
 
+/** a floor's top less than this over his feet, or under them, has his light on it (px) */
+export const LIES = { over: 62, under: 240 } as const;
 export interface LightNow { /** the side it lights; 0 while it goes over */ lit: 1 | -1 | 0; /** the side it comes from, and how far over it is (0..1; 1: there) */ side: 1 | -1; over: number; /** the ears, how long they have been up (s), or -1 */ ears: number }
 export const lightPeriod = (s: SweepRow, easy: boolean): number => 2 * (s.hold * (easy ? LIGHT.easy : 1) + LIGHT.over);
 /** otter `i`'s light, `c` seconds on the row's clock */
@@ -29,6 +32,22 @@ export function lightAt(s: SweepRow, i: number, c: number, easy: boolean): Light
 }
 /** is x in this light: on its side, past his feet, within its reach */
 export const inLight = (s: SweepRow, at: number, now: LightNow, x: number): boolean => now.lit !== 0 && (x - at) * now.lit > LIGHT.feet && (x - at) * now.lit < s.reach;
+/** WHAT HIS LIGHT LIES ON, right and left of him to its full reach: the top of each floor under it, the highest where two are; and where there is none, the
+ *  water's top, faint. He stands at (at, y); a floor over his lamp gets none of it, one far below neither (px) */
+export interface LitSpan { x0: number; x1: number; y: number; wet?: true }
+export function litSpans(platforms: readonly Platform[], water: ReadonlyArray<{ x0: number; x1: number; y: number }>, at: number, y: number, reach: number): LitSpan[] {
+  const out: LitSpan[] = [], tops = platforms.filter((p) => !p.broken && !p.bed && p.type !== 'bouncy' && p.y > y - LIES.over && p.y < y + LIES.under), pools = water.filter((w) => w.y > y - LIES.over && w.y < y + LIES.under);
+  for (const [a, b] of [[at - reach, at - LIGHT.feet], [at + LIGHT.feet, at + reach]]) {
+    const cuts = [...new Set([a, b, ...[...tops.flatMap((p) => [p.x, p.x + p.width]), ...pools.flatMap((w) => [w.x0, w.x1])].filter((x) => x > a && x < b)])].sort((m, n) => m - n);
+    for (let i = 1; i < cuts.length; i++) {
+      const m = (cuts[i - 1] + cuts[i]) / 2, f = tops.filter((p) => p.x <= m && p.x + p.width >= m).sort((p, q) => p.y - q.y)[0], w = f ? undefined : pools.find((q) => q.x0 <= m && q.x1 >= m), top = f?.y ?? w?.y;
+      if (top === undefined) continue;
+      const last = out[out.length - 1];
+      if (last && last.x1 === cuts[i - 1] && last.y === top && !last.wet === !w) last.x1 = cuts[i]; else out.push({ x0: cuts[i - 1], x1: cuts[i], y: top, ...(w ? { wet: true as const } : {}) });
+    }
+  }
+  return out;
+}
 /** the places nobody ever lights: at each one's feet, and out of every reach */
 export const darkAt = (s: SweepRow, otters: readonly number[], x: number): boolean => otters.every((o) => Math.abs(x - o) <= LIGHT.feet || Math.abs(x - o) >= s.reach);
 /** from x, going right at `v` from now (`c`): does he get to the next place that is always dark with no light on him, `room` seconds to the good either way */
