@@ -480,6 +480,11 @@ export interface Platform {
   hull?: true;
   /** planks, or a hung board, that hang on OLD BROWN ROPE, never on lianas (a leaf means: climb this). A number: tied there (y), to something painted that he can see */
   ropes?: true | number;
+  /** A ROOF (roofHold.ts, World 7): stone from below too. Every other block lets him rise up through its underside; this one stops his drawn
+   *  head there, and its end stops him in the air */
+  roof?: true;
+  /** a cracked tile where it fell (crackTile.ts): the stone with a face it lies on, by its platform's id: a foot that never leaves it */
+  weighs?: number;
   /** the art director's cut World 1 piece it is drawn as (w1CutArt.ts W1_CUT; gen2 World 1's w1Finish picks it) */
   cut?: string;
 }

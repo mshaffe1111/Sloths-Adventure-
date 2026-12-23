@@ -119,7 +119,8 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].map(async ([na
     }
     else {
       // (SCOUT-W7's road: the lone one first; then the pair, brought out and under the one stone together; then round to the face)
-      const hold = async (n, side) => { await lift(); await until((q) => near(q.g) < 2.3, 8); await shot(n); await slide(...V[side]); await page.waitForTimeout(260); };
+      // (caught three times, the one that caught him stays away: nobody is coming, and he goes on)
+      const hold = async (n, side) => { await lift(); await until((q) => near(q.g) < 2.3 || q.g.beasts.every((b) => b === 'gone' || b === 'sleep'), 8); await shot(n); await slide(...V[side]); await page.waitForTimeout(260); };
       for (const p of [[3, 0], [3, 6], [2, 6], [2, 4]]) await to(...p);
       await hold('4-second-the-lone-one', 'left'); await to(1, 4); await to(1, 0); await to(4, 0); await to(4, 7); await to(5, 7); await to(5, 5);
       await hold('5-second-the-pair', 'right'); await to(6, 5); await lift(); await until((q) => q.g.stones.every((t) => t.state !== 'wobble'), 3); await page.waitForTimeout(250); await shot('6-second-both');
