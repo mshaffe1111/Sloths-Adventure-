@@ -161,3 +161,22 @@ export function drawOldRope(ctx: CanvasRenderingContext2D, img: HTMLImageElement
   const e = loose ? ropeEnd(q) : null;
   if (e) ctx.drawImage(e, x - 20 * k, foot - 12 * k, 40 * k, 34 * k);
 }
+/** the same rope along a line that bends (a broken one, swinging): straight lengths, each turned its way, the twist running on through them, its end bound and frayed */
+export function drawOldRopeAlong(ctx: CanvasRenderingContext2D, img: HTMLImageElement, line: ReadonlyArray<readonly [number, number]>, w: number): void {
+  if (bakedIn !== skyHourKey()) { bakedIn = skyHourKey(); bakes.clear(); }
+  const R = OLD_ROPE, k = w / R.w, q = stiltCut(k), s = strand(img, q), e = ropeEnd(q);
+  if (!s || !e) return;
+  let at = 0;
+  for (let i = 1; i < line.length; i++) {
+    const [x, y] = line[i - 1], [x1, y1] = line[i], long = Math.hypot(x1 - x, y1 - y), n = long / k;
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(Math.atan2(y1 - y, x1 - x) - Math.PI / 2);
+    // (a hair over the next one: no gap opens on the outside of a bend)
+    const over = i < line.length - 1 ? 1.5 : 0;
+    ctx.drawImage(s, 0, at * q, R.wide * q, (n + over / k) * q, (-R.wide / 2) * k, 0, R.wide * k, long + over);
+    if (i === line.length - 1) ctx.drawImage(e, -20 * k, long - 12 * k, 40 * k, 34 * k);
+    ctx.restore();
+    at = (at + n) % (R.n * (R.times - 4));
+  }
+}
