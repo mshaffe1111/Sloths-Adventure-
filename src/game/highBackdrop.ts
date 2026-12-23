@@ -3,7 +3,7 @@
  * and the black under it stood behind him at every height, as if the ground came along. A World 5 level that climbs (its `crown` row, backdrop.ts) has this:
  *   the ground stays where it is in the world: the near row, then the trees, sink away under him as he leaves it (highOf `near`, `mid`)
  *   over them come the tops of the forest, seen from above: two rows (tools/art/w5/high.py), the far one hazier, lower under him the higher he goes
- *   the far country sinks a little too, and over it is only the sky.
+ *   the far country (tools/art/w5/highfar.py: open hills, no tree beside him) sinks too, and near the top most of the view is sky, its moon over the hills.
  * scenery.ts lays it, between the far strip and the mist. Every other stage: `highOf` is null, and nothing of this runs.
  */
 import { trackAtlas } from './atlasLoader.ts';
@@ -13,7 +13,7 @@ export const HIGH = {
   /** where in the view his ground stands before the backdrop begins to sink (a share of its height, upright and sideways): a little under where the camera rests it */
   rest: { tall: 0.8, wide: 0.66 },
   /** px the near row and the trees go down for each px he goes up; the far country's whole way down, a share of the strips' height */
-  near: 0.62, mid: 0.34, far: 0.1,
+  near: 0.62, mid: 0.34, far: 0.38,
   /** a row's top in the view as it comes in and with him at the very top (shares of the view's height), its size (px of the picture a design px), and how much of his
    *  walk it goes by with (between the far strip's 0.05 and the trees' 0.2; the near strip's is 0.42) */
   back: { at: [0.47, 0.69], size: 0.66, par: 0.1 },
