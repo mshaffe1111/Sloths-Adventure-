@@ -1,9 +1,9 @@
-<!-- DRAFT (REL-52, 12-23), read against the head that ships, 852382d716d0e8028e383bc7c2d853fd9595ce81. From the dry-run candidate b3ffceed2 to it the game's own changes are five: the stuck light's cure
+<!-- DRAFT (REL-52, 12-23), read against 852382d716d0e8028e383bc7c2d853fd9595ce81; the head that ships, d9f4d86501a1b1b388415d2a08f3b6daf543b54f, moves no game file over it. From the dry-run candidate b3ffceed2 to it the game's own changes are five: the stuck light's cure
      (scenery.ts, stripAside.ts), 5-7's far limbs (one picture), one petal in 5-9, the version, What's New. A line taken from a lane's report is REPORTED. Every [FILL] waits for a result on the head.
      No pull request is opened from this: only on Matt's word. -->
 # Release 0.10.21: all the way up to her parlour (5-5 to 5-9 rebuilt)
 
-**Candidate:** `[FILL branch]`, frozen at `852382d716d0e8028e383bc7c2d853fd9595ce81`. Its full candidate run: [FILL run, result]. Built on 0.10.20 (PR #97, main `ba83039a1708e9db2fc63feadcbb327c9171e13c`).
+**Candidate:** `[FILL branch]`, frozen at `d9f4d86501a1b1b388415d2a08f3b6daf543b54f`. Its full candidate run: 51411429661, [FILL result]. Built on 0.10.20 (PR #97, main `ba83039a1708e9db2fc63feadcbb327c9171e13c`).
 **Merging:** please use **"Create a merge commit"** (the other two buttons would stop the live site from publishing).
 
 ## What a player gets
@@ -90,9 +90,12 @@ The last hash of each lane, from ENG-W5JOIN:
   `9f86d4d5d599c0e2d044917be98cbfb2e19a0c34`; ENG-BOTS2 and ENG-STEPFOOT as ENG-W5JOIN's report names them.
 
 ## The checks
+The readings on `852382d71` count for the head that ships: over it `d9f4d8650` changes no game file, only two of the checks' lists of known debt, both shorter (paintcheck's by 173 cured entries, the
+difficulty meter's by ten beats whose pieces are gone), and a report.
+
 | Check | On | By | Result |
 |---|---|---|---|
-| the whole test suite and every gate, CI | the head that ships | CI | [FILL] |
+| the whole test suite and every gate, CI 51411429661 | `d9f4d8650` | CI | [FILL] |
 | the dry run, 1,108 test files in four shares | `b3ffceed2` | REL-52, ENG-W5JOIN, ENG-W5T, REL-51 | four red files: artUse 1 (open), w5ReachPieces 5, labelSafe 3, roomLines 3 and 3b (three tests that stood at an older place of the levels, each put right by its lane) |
 | the full run, five shares | `852382d71` | five sessions | [FILL] |
 | the layout lock against live 0.10.20, 3,264 builds each side | `852382d71` | ENG-W5JOIN | no errors; 91 of 102 stages the same, the other 11 named above |
