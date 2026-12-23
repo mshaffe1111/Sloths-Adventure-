@@ -1,3 +1,23 @@
+# 6-7 "The Old Mill": where it stands (DIRECT-56, 12-23, 6:45 PM ET)
+**The level is commit 9849a6c64b038e7075dfe52d7453634d7a0cebd3**, on World 6's join 5635de26ef988f5c0410a7ea3feb7d173e7b7456. What follows below this section was written of the first cut (385789b73) and is kept as history.
+
+**CHECKED on this commit's tree**
+- level67, wayside, handMade, handMadePace, finds, fallEnds, dotLines tests: 93 of 94. The red one is 6-8's pace on Normal ("stranded"); it is red on the join without this commit too.
+- 108 plays (kid, adult, child; 3 seeds; six orders; both settings): all reach the door. Pace 12 of 12 with no lift, quickest 126 s Normal, 125 s Easy. Misses a play: Normal 0.3 each, Easy 0.0.
+- Lines: all three read whole in 8 of 8 plays, and in all six orders.
+- Petals: 47 Normal, 45 Easy, at most 6 on a screen.
+
+**Second cut and third cut, what changed:** plank troughs for both channels; the crux (two leaps of 160 across and 76 up, one letting go onto a root 214 lower); a plain way out of the dry cellar; petals; the second bank one block; planks under both shafts; the cellar's bank down into its water and its upper stumps broken off at 200 px (as trees they threw a swimmer back 200 px); "Oh. It was me." moved to the reeds or the buckets; the narrator's line to the first raft.
+
+**NOT CLEAN**
+- 20 of the 108 plays were lifted by the tool, all in orders with the cellar before the high wheel or reed first and high last: 17 at one place, on the way down from the high wheel, where he lands on the bank and the bot calls it a fall (one play traced). Three single lifts are not traced.
+- The petals in the reeds' ditch can be had dry, by dropping into it. The two under the cellar's bank and the two on the bucket ropes cannot.
+- Not played start to door on the built page by me. Draw check and whole suite not run on this commit. Frame time: see the end.
+
+Pictures: petals-*.jpg, banks-and-cellar-*.jpg (newest), level-*.jpg (second cut), dry-way-out-sideways.jpg. The petal sheets were shot before the shaft planks and the cellar's bank were changed.
+
+---
+
 # 6-7 "The Old Mill": the level (DIRECT-56, Wed 12-23, 4:50 PM)
 
 **Take these two commits by hash, never this branch as a whole.** Its history also holds 5-6, and its tree no longer does.
