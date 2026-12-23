@@ -31,9 +31,18 @@ export const strokeRoad = (setting: Setting) => {
   }
   return { roots, climbs, petals, flags };
 };
+/** the way up it, a place every 9 px: along each storey and up the climb at its end */
+const road = (R: { roots: InkRoot[]; climbs: InkClimb[] }): Array<[number, number]> => {
+  const out: Array<[number, number]> = [[200, FOOT]];
+  const to = (x: number, y: number) => { const [a, b] = out[out.length - 1], n = Math.max(1, Math.round(Math.hypot(x - a, y - b) / 9)); for (let i = 1; i <= n; i++) out.push([a + ((x - a) * i) / n, b + ((y - b) * i) / n]); };
+  for (const c of R.climbs) { to(c.x, c.bottom); to(c.x, c.top); }
+  to(W - 240, TOP);
+  return out;
+};
 export function strokeToyLayout(setting: Setting, paint?: StrokePaint | 'none'): DirectLayout {
   const R = strokeRoad(setting), asked = typeof location !== 'undefined' ? /[?&#]paint=(\w+)/.exec(location.href)?.[1] ?? (import.meta.env?.VITE_STROKE_PAINT as string | undefined) : undefined, by = paint ?? (asked as StrokePaint | 'none' | undefined) ?? 'patch';
   BARE.on = by === 'none';
+  BARE.walked = import.meta.env?.VITE_STROKE_WALKED ? road(R) : null;
   return {
     width: W, height: FOOT + 260, spawn: { x: 200, floor: FOOT }, exit: { x: W - 240, floor: TOP },
     stroke: { x0: 0, x1: W, top: TOP - 420, foot: FOOT + 180, paint: by === 'none' ? 'patch' : by, roots: R.roots, climbs: R.climbs },

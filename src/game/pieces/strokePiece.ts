@@ -6,12 +6,17 @@
  */
 import type { GeneratedStage } from '../stageGenerator.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
+import type { PlayerState } from '../types.ts';
+import { drawHeroSloth } from '../vectorArt.ts';
 import { LOOK_BACK, lookBackSecs, PaperGrid, PICTURE, STROKE, StrokeLine, type StrokePaint, type StrokeRow } from '../stroke.ts';
 import { Brush, drawBlot, drawInk, drawStorey, deepAt, freeInk, INK, inkBytes, inkPieces, PaperSheet, Picture, warmBlots, warmFront, warmInk, type Dab, type InkPiece } from '../strokeArt.ts';
 
-/** for the cost runs alone (direct/strokeHarness.ts `paint=none`): the same climb with no paper, no line and every root painted */
-export const BARE = { on: false };
+/** for the cost runs alone (direct/strokeHarness.ts). `on`: the same climb with no paper, no line and every root painted; `walked`: this road is behind him
+ *  already as the stage starts (his feet), so a check that sets him down anywhere sees the coloured picture */
+export const BARE: { on: boolean; walked: ReadonlyArray<readonly [number, number]> | null } = { on: false, walked: null };
 
+/** he is never drawn smaller than this in the look back (a share of his size) */
+const HIM = 0.5;
 const ease = (u: number) => (u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u));
 
 export class StrokePiece implements StagePiece {
@@ -42,6 +47,8 @@ export class StrokePiece implements StagePiece {
   back = NaN;
   private from = { x: 0, y: 0 };
   private roll = NaN;
+  /** him, small, running up his own line in it */
+  private him: PlayerState | null = null;
 
   constructor(readonly row: StrokeRow, world: { width: number; height: number }, private readonly bare = BARE.on) {
     this.paint = row.paint ?? 'patch';
@@ -54,6 +61,7 @@ export class StrokePiece implements StagePiece {
     if (this.paint === 'storey') warmFront();
     warmInk(this.pieces);
     if (bare) for (const q of this.pieces) { q.on = true; q.k = 1; }
+    else if (BARE.walked) this.walk(BARE.walked);
   }
   /** over bare paper hang no leaves, no fireflies and no dark edge: the engine's overlay is left undrawn */
   get bareAir(): boolean { return !this.bare; }
@@ -92,6 +100,15 @@ export class StrokePiece implements StagePiece {
     // (a root takes its colour over the time a dab soaks)
     for (const q of this.pieces) if (q.on && q.k < 1) q.k = Math.min(1, q.k + dt / STROKE.soak);
   }
+  private walk(way: ReadonlyArray<readonly [number, number]>) {
+    for (const [x, y] of way) {
+      this.line.add(x, y - STROKE.up);
+      if (Math.hypot(x - this.lastDab.x, y - STROKE.up - this.lastDab.y) >= STROKE.dab) { this.dab(x, y - STROKE.up); this.sheet?.press(this.dabs[0], 1, this.dabN); this.dabs.length = 0; }
+      if (this.paint === 'storey') this.stepFront(9, y);
+    }
+    for (const q of this.pieces) if (q.on) q.k = 1;
+    this.line.up();
+  }
   private dab(x: number, y: number) {
     this.lastDab.x = x; this.lastDab.y = y;
     const r = this.paint === 'band' ? STROKE.band : STROKE.round;
@@ -112,6 +129,7 @@ export class StrokePiece implements StagePiece {
     if (this.bare || this.back >= 0) return;
     const v = host.view;
     this.back = 0;
+    this.him = { ...host.player, vx: 0, vy: 0, grounded: true, climbing: false, facing: 1 };
     this.from = { x: v.x, y: v.y };
     this.picture ??= new Picture(this.row);
   }
@@ -178,6 +196,24 @@ export class StrokePiece implements StagePiece {
     ctx.stroke();
     this.line.blots.forEach((b, i) => { if (b.at <= n) drawBlot(ctx, i, b.x * k + ox, b.y * k + oy, Math.max(0.16, s * 1.3)); });
     ctx.lineCap = 'butt'; ctx.lineJoin = 'miter';
+    this.drawHim(ctx, host, n - 1, k, ox, oy);
+  }
+  /** at the tip of the line, bigger than he would be (a true one is a speck): he goes the way he went */
+  private drawHim(ctx: CanvasRenderingContext2D, host: PieceHost, i: number, k: number, ox: number, oy: number) {
+    const p = this.him, { xy, start, n } = this.line;
+    if (!p) return;
+    const dx = i && !start[i] ? xy[i * 2] - xy[i * 2 - 2] : 0, dy = i && !start[i] ? xy[i * 2 + 1] - xy[i * 2 - 1] : 0, done = i >= n - 1, s = Math.max(k, HIM);
+    if (Math.abs(dx) > 4) p.facing = dx > 0 ? 1 : -1;
+    p.climbing = !done && Math.abs(dy) > Math.abs(dx) * 2;
+    p.grounded = done || !p.climbing;
+    p.vx = done || p.climbing ? 0 : 285 * p.facing;
+    p.vy = p.climbing ? -200 : 0;
+    p.x = p.y = 0;
+    ctx.save();
+    ctx.translate(xy[i * 2] * k + ox, xy[i * 2 + 1] * k + oy + STROKE.up * k);
+    ctx.scale(s, s);
+    drawHeroSloth(ctx, p, host.t + this.back);
+    ctx.restore();
   }
   free() { this.sheet?.free(); this.picture?.free(); freeInk(); }
 }
