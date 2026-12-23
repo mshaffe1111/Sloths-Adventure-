@@ -1,5 +1,7 @@
 # World 6, nine levels as one story (SCOUT-W6, Wed 12-23)
 
+**The lead, 6:39 PM: yes to all the words**, with "Ink" for 6-8's title and "A Fork" for 6-1's card; "Meeca's trail:" goes from World 6 on; "You're slow" keeps its exception; "Wait. I know those feet." is for 6-10 when it is built. The words are in.
+
 **Read on** 5635de26e (ENG-W6A's join, 6:18 PM): the goal, the lines, the asides, the end card, the journal, the finds and the scenes of all nine levels. **Played** by bots, eight whole plays a level (`linesSaid.ts`), so this says what a player gets to read and not only what is written. I did not play the nine by hand. Everything marked *draft* is my words, for the lead to change.
 
 **In one breath:** it holds, and it is better than at midday. Lunch, then hiding, then backs, then the door, then two in one basket. Dot goes, a light comes, he climbs out, and everybody was there. The road tells it well. What fails is at the edges: lines that vanish, and four places where a card, a goal or the journal says something the level doesn't do.
@@ -7,7 +9,7 @@
 ## The list, worst first
 | # | Where | What is wrong | What to change | Whose |
 |---|---|---|---|---|
-| 1 | **6-8, the end** | "Sleep. I'll keep watch." / "She's waiting." is the heart of the second half. At 530f62f4a it is read on Normal, 4 of 4, and never on Easy, 0 of 4: the bot bobs in the water under the steps until the game lifts him | Find out first whether a child on Easy can get stuck there too. Then the lines | DIRECT-68, told |
+| 1 | ~~6-8, the end~~ **TAKEN BACK, 6:49 PM** | I wrote that "Sleep. I'll keep watch." is never read on Easy because the bot is stuck in the water. The level is sound: the join's bots had lost their way (8d495191e). With the bots of the commit before, both lines are read whole in 8 of 8, both settings | nothing | |
 | 2 | **6-4, the start** | "You dig. I'll sit on this door." is up in 0 of 8. So nobody learns why Dot isn't with him, on the first level where she isn't | Shorter words, and not in the same seconds as the jump lesson: "You dig. I'll sit on this door." *(draft)* | DIRECT-64, told |
 | 3 | **6-7** | Not one word of Pokey's is read in the level: "Three wheels. Which one first?" 0 of 8, "Oh. It was me." up for 0.4 s | In hand | DIRECT-56, told |
 | 4 | **6-7, the journal** | "There was a letter at the bottom. Half of it was for me. I read that half." The journal says so to everybody. The letter lies at the bottom of the pool and can be missed: two bots of two went by it | A line that is true either way: **"Three wheels, and every one of them moved something I wasn't looking at. I said sorry to the mill."** *(draft)*. The letter tells itself when he finds it | words: lead |
@@ -27,7 +29,7 @@
 ## Said twice
 | What | Where | My advice |
 |---|---|---|
-| "She's waiting." | the ends of 6-4 and 6-8 | **Keep.** First to Dot, then to Flicker. It is the best echo in the world, and the reason 1 comes first |
+| "She's waiting." | the ends of 6-4 and 6-8 | **Keep.** First to Dot, then to Flicker. It is the best echo in the world |
 | nobody | "I'm very brave with nobody." (6-9), "I'm still here." (6-9), "I thought I was alone in there." (its journal) | **Keep.** Flicker sits on his strap while he says it, and that is what "I'm still here" answers |
 | "hang on" | the goals of 6-2 and 6-9 | Keep. Seven levels apart, and they mean different things |
 | the gray, "flat" and "gray" | the opening scene, then 6-1's end card with the title "Flat Water", which is also 6-2's name | Small. If 6-1's card is touched: **"A Fork": "One fork, very clean, stuck in a root."** *(draft)* |
