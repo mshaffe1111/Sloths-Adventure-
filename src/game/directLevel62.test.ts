@@ -32,7 +32,7 @@ const under = (up: number) => up - CLAW_THICK;
 const WORDS: Record<keyof typeof LINE_IDS_62, string> = {
   under: 'Hold down on a pale root. Roll under!', up: 'Flick up. Back on top.', round: 'Keep going. All the way around the end.',
   black: 'Not afraid of black water. Just what lives in it, with opinions.', jack: "Was that ours? It didn't come down.", stroll: "He's just walking. Under us. In step with us.", fruit: "He's hungry. Knock it in.", inch: 'That was close to my good foot.',
-  cross: 'He ate the last one. He wants another.', sorry: 'He said excuse me. Why is that worse?',
+  cross: 'He ate the last one. He wants another.', catch: 'Hop. Grab it from underneath.', sorry: 'He said excuse me. Why is that worse?',
 };
 
 test('the registry: 6-2 is its hand-made file on both settings, the same stage on every build; its row and its words as the lead gave them', () => {

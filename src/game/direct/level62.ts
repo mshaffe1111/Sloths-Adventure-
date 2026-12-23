@@ -23,7 +23,7 @@ import { JACK_UP } from '../jackfruit.ts';
 import { DOT_LINES } from '../dotLinesData.ts';
 
 /** the level's lines by their dotLinesData id (the lead's words, 12-23: a change is a text edit in that one row) */
-export const LINE_IDS_62 = { under: 'say.6-2.under', up: 'say.6-2.up', round: 'say.6-2.round', jack: 'say.6-2.jack', black: 'say.6-2.black', stroll: 'say.6-2.stroll', fruit: 'say.6-2.fruit', inch: 'say.6-2.inch', cross: 'say.6-2.cross', sorry: 'say.6-2.sorry' } as const;
+export const LINE_IDS_62 = { under: 'say.6-2.under', up: 'say.6-2.up', round: 'say.6-2.round', jack: 'say.6-2.jack', black: 'say.6-2.black', stroll: 'say.6-2.stroll', fruit: 'say.6-2.fruit', inch: 'say.6-2.inch', cross: 'say.6-2.cross', catch: 'say.6-2.catch', sorry: 'say.6-2.sorry' } as const;
 const line = (id: string): string => {
   const r = DOT_LINES.find((q) => q[0] === id);
   if (!r?.[4]) throw new Error(`6-2: no line '${id}' in dotLinesData.ts`);
@@ -241,6 +241,8 @@ export function build62(s: Setting, from = 1, to = 10): { layout: DirectLayout; 
     // (each wet root begins under the end he drops from; from the first to the next root is a small gap: a hold missed is a step back, not the water)
     const z = root(-80, 210, WET, 'wet', true);
     const both = claw(20, 430, kind, { trunk: [0, 170], stumps: [[200, 430]], name: 'both', bare: true });
+    // (the first hold taken from below: said as he creeps up to the drop, and never to one who has caught a root out of the air already)
+    b.says!.push({ x: two[1] - 150, text: LINES_62.catch, teach: true, does: 'claw-catch', passX: both[1] });
     const out = root(-80, 210, WET, 'out', true); petal(out[0] + 150, WET);
     const lip = x + gap(80);
     // (hungry, he is cross from the second root on: two in a row. Fed, he is gone for its tree and back, cross, for the end: when to spend it is the whole question.

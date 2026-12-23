@@ -12,6 +12,11 @@ up 4/4  read whole 0/4  (1.5 to 1.5 s)  x 6340 | He's hungry. Knock it in.
 up 4/4  read whole 4/4  (5 to 6 s)  x 8908 on v:short | That was close to my good foot.
 up 4/4  read whole 4/4  (7.5 to 7.5 s)  x 10400 | Not afraid of black water. Just what lives in it, with opinions.
 up 4/4  read whole 4/4  (5.5 to 5.5 s)  x 13140 | He ate the last one. He wants another.
+up 0/4  read whole 0/4  (0 to 0 s)  x 17318 | Hop. Grab it from underneath.
+      adult normal sideways played: the engine never said it
+      kid normal upright played: the engine never said it
+      kid normal sideways new: the engine never said it
+      adult normal upright new: the engine never said it
 up 4/4  read whole 4/4  (5.5 to 5.5 s)  x 18258 on v:gives | He said excuse me. Why is that worse?
 up 3/4  read whole 3/4  (0 to 8.4 s)  x 5554 | He's just walking. Under us. In step with us.
       adult easy sideways new: dropped after 2.6 s at x 6162, up then: nothing
@@ -19,4 +24,9 @@ up 4/4  read whole 0/4  (1.5 to 1.5 s)  x 6314 | He's hungry. Knock it in.
 up 4/4  read whole 4/4  (5 to 7.6 s)  x 8984 on v:short | That was close to my good foot.
 up 4/4  read whole 4/4  (7.5 to 7.5 s)  x 10524 | Not afraid of black water. Just what lives in it, with opinions.
 up 4/4  read whole 4/4  (5.5 to 5.5 s)  x 13284 | He ate the last one. He wants another.
+up 0/4  read whole 0/4  (0 to 0 s)  x 17390 | Hop. Grab it from underneath.
+      kid easy upright new: the engine never said it
+      adult easy sideways new: the engine never said it
+      kid easy sideways played: the engine never said it
+      adult easy upright played: the engine never said it
 up 4/4  read whole 4/4  (5.5 to 5.5 s)  x 18320 on v:gives | He said excuse me. Why is that worse?

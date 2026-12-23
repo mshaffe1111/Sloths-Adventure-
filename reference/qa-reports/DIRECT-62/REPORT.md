@@ -8,7 +8,7 @@ c866a7f2f8212178107e264b5309133e03984d7b, on World 6's third push 9c329d67d plus
 | Order | Done | Shown by |
 |---|---|---|
 | The first fruit in the arc of a hop he must make | Yes. Fed in 13 of 13 of the reader's plays and in 36 of 36 more; the fruit given back in all of them | logs/fed-13-plays.txt, fed-36-plays.txt |
-| The low hops cut to half | Yes: 1,760 px to 896. The black-water line moved to after the inch: it stood in the way of "just walking" | logs/lines-130pm.txt |
+| The low hops cut to half | Yes: 1,760 px to 896. The black-water line moved to after the inch: it stood in the way of "just walking" | logs/lines-final.txt |
 | Two of the pale roots different | Yes: beat 7's has a row of petals all along under it; beat 8's is short and he is cross all the way under it, behind the moss arch | stills/orders-1-28pm-upright.jpg |
 | One harder place, both lessons together | Yes, at the end of beat 9: down on wet bark, off it, up and still, down again. ENG-BOTS2 on 34d5d8505: child 0.42 there (0.15 before), ordinary 0.05. The lead keeps the full warning | their reading |
 | Five lines | Yes, word for word | the level's test |

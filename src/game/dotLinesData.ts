@@ -317,6 +317,7 @@ export const DOT_LINES: readonly DotLineRow[] = [
   ["say.6-2.fruit", "6-2", "stage hint", "info", "He's hungry. Knock it in.", "He's hungry. Knock it in.", null, null, null],
   ["say.6-2.inch", "6-2", "stage hint", "story", "That was close to my good foot.", "That was close to my good foot.", null, null, null],
   ["say.6-2.cross", "6-2", "stage hint", "story", "He ate the last one. He wants another.", "He ate the last one. He wants another.", null, null, null],
+  ["say.6-2.catch", "6-2", "stage hint", "info", "Hop. Grab it from underneath.", "Hop. Grab it from underneath.", null, null, null],
   ["say.6-2.sorry", "6-2", "stage hint", "story", "He said excuse me. Why is that worse?", "He said excuse me. Why is that worse?", null, null, null],
   // (5-8 "Where She Stopped", direct/level58.ts: the lead's words, 12-22, reference/handoffs/briefs-1222/direct-58.txt)
   ["say.5-8.stare", "5-8", "stage hint", "story", "Anyway! Did I tell you about my cousin's nest?", "Anyway! Did I tell you about my cousin's nest?", null, null, null],
