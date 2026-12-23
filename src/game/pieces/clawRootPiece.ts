@@ -204,9 +204,14 @@ function paint(r: ClawRoot): Pic {
 const TREE = { ...BARK, lit: '#5d574d', body: '#464139', shade: '#35312b', belly: '#221f1b' };
 /** a step dimmer: the stilt roots, back behind him */
 const DIM = { ...BARK, lit: '#4d4941', body: '#38342f', shade: '#2b2824', belly: '#1d1a18' };
+/** gray water has taken a root this far under its top (px) */
+const GONE = 26;
 /** the trunk's stilt roots, one picture: arched out of its foot and down to the ground or the bed, dimmer still under clear water, gone under gray */
 function stilts(r: ClawRoot): Pic {
-  const t = r.trunk!, S = r.stilts ?? [], top = r.y - 30, low = Math.max(...S.map((q) => q.y)) + 12, w = t.x1 - t.x0;
+  const t = r.trunk!, S = r.stilts ?? [], top = r.y - 30, sunk = S.find((q) => q.water && q.water.tide === undefined && !q.water.clear)?.water, w = t.x1 - t.x0;
+  // (still gray water takes them a hand under its top: nothing of the picture is kept below that. It went down to the bed, 400 px of air on every frame: 2.6 of the 6.5 ms these
+  //  trees took of 6-2's 20, DIRECT-62)
+  const low = Math.min(Math.max(...S.map((q) => q.y)) + 12, sunk ? sunk.y + GONE + 1 : Infinity);
   return sheet(t.x0 - 110, top, t.x1 + 110, low, (c) => {
     // (the outer two last: they stand a little nearer)
     for (const q of [...S].sort((a, b) => Math.abs(a.u - 0.5) - Math.abs(b.u - 0.5))) {
@@ -222,7 +227,7 @@ function stilts(r: ClawRoot): Pic {
       const wide = 110 + w / 2, x = (t.x0 + t.x1) / 2, y = q.water.y;
       c.save(); c.globalCompositeOperation = 'destination-out';
       if (q.water.clear) { c.fillStyle = 'rgba(0,0,0,0.5)'; c.fillRect(x - wide, y + 3, wide * 2, low - y); }
-      else { const g = c.createLinearGradient(0, y, 0, y + 26); g.addColorStop(0, 'rgba(0,0,0,0.3)'); g.addColorStop(1, 'rgba(0,0,0,1)'); c.fillStyle = g; c.fillRect(x - wide, y, wide * 2, low - y); }
+      else { const g = c.createLinearGradient(0, y, 0, y + GONE); g.addColorStop(0, 'rgba(0,0,0,0.3)'); g.addColorStop(1, 'rgba(0,0,0,1)'); c.fillStyle = g; c.fillRect(x - wide, y, wide * 2, low - y + 8); }
       c.restore();
       break;
     }
@@ -244,8 +249,9 @@ const thicker = (r: ClawRoot, x: number): number => 9 * Math.max(0, ...uprights(
   return out >= 1 ? 0 : (0.5 + 0.5 * Math.cos(out * Math.PI)) * Math.min(1, (x - r.x0) / 60, (r.x1 - x) / 60);
 }));
 function upright(r: ClawRoot, q: Upright, y0: number, y1: number, kind: 'stump' | 'foot' | 'run', n: number): Pic {
-  const { x0, x1 } = q, w = x1 - x0, cx = (x0 + x1) / 2, flare = kind !== 'run', L = flare ? reach(r, q, -1) : 0, R = flare ? reach(r, q, 1) : 0, deep = r.thick;
-  return sheet(x0 - L - PAD, y0 - (kind === 'stump' ? PAD : 0), x1 + R + PAD, y1 + (flare ? deep + 16 : 0), (c) => {
+  const { x0, x1 } = q, w = x1 - x0, cx = (x0 + x1) / 2, flare = kind !== 'run', pad = flare ? PAD : 6, L = flare ? reach(r, q, -1) : 0, R = flare ? reach(r, q, 1) : 0, deep = r.thick;
+  // (a length of trunk is as wide as its wood and its ink, no air beside it)
+  return sheet(x0 - L - pad, y0 - (kind === 'stump' ? PAD : 0), x1 + R + pad, y1 + (flare ? deep + 16 : 0), (c) => {
     // ONE BODY WITH THE ROOT: every line of its bark comes down the tree, turns, and runs on along the root, the outer ones along its top, the inner ones deeper. u: -1 its left side .. 1 its right
     const wob = (y: number, i: number, a: number) => Math.sin(((y - y0) / RUN) * Math.PI * 2 * (1 + (i % 3)) + a * 6) * 3;
     const line = (u: number, i = 0, a = 0, k = 0): P[] => {
@@ -379,6 +385,9 @@ class ClawRootPiece implements StagePiece {
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     const v = host.view, x0 = v.x - 60, x1 = v.x + v.w + 60, y0 = v.y - 60, y1 = v.y + v.h + 60;
     if (!this.made) this.makeAll(host);
+    // (pictures near the size they are drawn at: plain smoothing looks the same, at two thirds of the time; as openWaterPiece.ts drawPatches)
+    const fine = ctx.imageSmoothingQuality;
+    ctx.imageSmoothingQuality = 'low';
     if (layer === 'back') {
       for (const q of this.stilts) this.drawStilt(ctx, host, q, x0, x1, y0, y1);
       for (const q of this.held) {
@@ -397,6 +406,7 @@ class ClawRootPiece implements StagePiece {
       if (q.run === undefined) stamp(ctx, this.paper ? host : null, cv, x, y, w, h);
       else for (let b = q.run; b > Math.max(y0, q.y0); b -= RUN) if (b - RUN < y1) stamp(ctx, this.paper ? host : null, cv, x, b - RUN, w, h, q.y0);
     }
+    ctx.imageSmoothingQuality = fine;
   }
   private readonly fades = new WeakMap<Pic, { cv: HTMLCanvasElement; key: number; ink?: boolean }>();
   /** a picture standing in water, as the water stands NOW: whole over its top; under it paler and down to the foot in clear water, and lost a hand under the top in gray */
