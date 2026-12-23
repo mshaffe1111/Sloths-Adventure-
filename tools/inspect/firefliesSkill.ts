@@ -39,6 +39,17 @@ export function firefliesBotStep(bot: unknown): { pad: Pad; wait?: true } | null
     const limb = b.sim.platforms.find((q) => q.id === b.e.standingOnId), lip = limb ? (dir > 0 ? limb.x + limb.width : limb.x) : NaN;
     const drop = w.lanterns.find((q) => q.lit && q.k > 0.96 && q.to === undefined && q.water && limb && limb.y < q.water.y - 120 && Math.abs(lip + dir * 34 - q.water.x) < q.r - 20);
     if (drop && Math.abs(lip - p.x) < 260 && !notIn(b)) { dropping.set(b, { x: drop.water!.x, r: drop.r }); return { pad: on(dir) }; }
+    // (up on a limb over gray with a light that goes to and fro under its lip, and nothing further on in reach: he waits at the lip till it is under him as he
+    //  comes down, clear of its bunch, and lets himself off)
+    const o = (b.e as unknown as { openW?: { litAt(x: number, s?: number): boolean } | null }).openW, sea = limb && o ? b.sim.stage.openWater?.find((q) => lip + dir * 40 > q.x0 && lip + dir * 40 < q.x1 && limb.y < q.y - 100) : undefined;
+    const rides = sea ? w.bunches.filter((q) => { const l = (sea as unknown as { lights?: Array<{ id?: string; to?: number }> }).lights?.find((k) => k.id !== undefined && k.id === q.row.light); return l?.to !== undefined; }) : [];
+    if (limb && o && rides.length && !b.sim.platforms.some((q) => q !== limb && q.type === 'solid' && !q.bed && q.y < sea!.y && (dir > 0 ? q.x : -q.x - q.width) - dir * lip > 0 && (dir > 0 ? q.x - lip : lip - q.x - q.width) < 420)) {
+      if ((lip - p.x) * dir > 34) return { pad: on(dir) };
+      const x = lip + dir * 90, go = [0.45, 0.6, 0.9].every((s) => o.litAt(x - 30, s) && o.litAt(x + 30, s)) && rides.every((q) => q.home && Math.abs(q.x - x) > 112);
+      if (!go) return { pad: {}, wait: true };
+      dropping.set(b, { x, r: 110 });
+      return { pad: on(dir) };
+    }
     // (Flicker's boat is on its way to him, where he stands: he waits for it at the lip)
     const come = w.lanterns.find((l) => l.to !== undefined && l.lit && w.waitsFor(p, b.sim.platforms, l) !== null);
     if (come) {
@@ -71,6 +82,11 @@ export function firefliesBotStep(bot: unknown): { pad: Pad; wait?: true } | null
     if (deep < IN) return { pad: on(dir) };
     return { pad: {}, wait: true };
   }
+  // (stepped off a lip toward a bunch that hangs over the water ahead: he lets himself in, and does not leap up through it)
+  if (!p.swim && !p.climbing && !p.grounded && p.vy > -40) {
+    const r = b.sim.stage.openWater?.find((q) => p.x > q.x0 - 30 && p.x < q.x1);
+    if (r && p.y > r.y - 60 && w.bunches.some((q) => q.home && q.y < r.y && (q.x - p.x) * dir > 0 && (q.x - p.x) * dir < 460)) return { pad: on(dir) };
+  }
   if (!p.swim) return null;
   // under a bunch he would brush
   const float = w.lanterns.find((l) => l.to !== undefined && l.lit && Math.abs(p.x - l.x) < l.r * 1.3);
@@ -95,9 +111,17 @@ export function notIn(bot: unknown): boolean {
   const b = bot as Bot, p = b.sim.p;
   if (!b.e.pieces?.some((q) => q.kind === 'fireflies') || !p.grounded) return false;
   const f = b.sim.platforms.find((q) => q.id === b.e.standingOnId), w = b.sim.stage.openWater?.find((q) => p.x > q.x0 - 200 && p.x < q.x1);
-  if (!f || !w || f.y > w.y - 120) return false;
+  if (!f || !w) return false;
   const dir = b.way < 0 ? -1 : 1, lip = dir > 0 ? f.x + f.width : f.x;
+  if (f.y > w.y - 120) return outAbove(b, f, lip, dir);
   return b.sim.platforms.some((q) => q !== f && q.type === 'solid' && q.width >= 60 && Math.abs(q.y - f.y) < 110 && ((dir > 0 ? q.x : q.x + q.width) - lip) * dir > 4 && ((dir > 0 ? q.x : q.x + q.width) - lip) * dir < 330);
+}
+/** a root over his head goes further out over the gray, and no light ever comes to the lip he stands at: the way is up there */
+function outAbove(b: Bot, f: { x: number; width: number; y: number }, lip: number, dir: -1 | 1): boolean {
+  const o = (b.e as unknown as { openW?: { litAt(x: number, s?: number): boolean } | null }).openW;
+  if (!o || !b.sim.platforms.some((q) => q.type === 'solid' && !q.bed && q.y < f.y - 60 && q.y > f.y - 180 && q.x < lip && q.x + q.width > lip && (dir > 0 ? q.x + q.width - lip : lip - q.x) > 90)) return false;
+  for (let s = 0; s < 9; s += 0.25) if (o.litAt(lip + dir * 40, s)) return false;
+  return true;
 }
 export function barredAhead(bot: unknown): boolean {
   const b = bot as Bot, p = b.sim.p;
