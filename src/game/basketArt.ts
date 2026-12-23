@@ -147,17 +147,20 @@ const PAINT: Record<Baked, (g: G, w: number, h: number, i: number) => void> = {
       oval(g, m + d * 15.5, y - 7, 3.4, 2.2, '#ffe0ee');
       g.strokeStyle = 'rgba(100, 31, 69, 0.4)'; g.lineWidth = 1.2; for (const q of [4, 8]) for (let x = -6; x <= 6; x += 6) { g.beginPath(); g.arc(m + d * 13.5 + x, y + q, 3, 0.2, Math.PI - 0.2); g.stroke(); }
     }
-    // her beak, shut tight, pointing at us
-    g.beginPath(); g.moveTo(m - 4.2, y - 6); g.quadraticCurveTo(m, y - 10, m + 4.2, y - 6); g.lineTo(m, y + 7); g.closePath(); g.fillStyle = '#4c4146'; g.fill(); g.lineWidth = 1.6; g.strokeStyle = INK; g.stroke();
+    // her beak, shut tight, pointing at us, well out over the two of them
+    g.beginPath(); g.moveTo(m - 6, y - 9); g.quadraticCurveTo(m, y - 15, m + 6, y - 9); g.lineTo(m, y + 11); g.closePath(); g.fillStyle = '#4c4146'; g.fill(); g.lineWidth = 1.6; g.strokeStyle = INK; g.stroke();
   },
   wings(g, w, h) {
-    // (each comes up from her side and lies over one eye, its long feathers fanned to her brow)
+    // (one from each side, laid over one eye as a hand would be: four long feathers, their round tips apart, toward her beak, and the shoulder they come from)
     for (const d of [-1, 1]) {
-      g.save(); g.translate(w / 2 + d * 21, h - 3); g.scale(d, 1);
-      g.beginPath(); g.moveTo(3, 1); g.quadraticCurveTo(6, -16, -5, -27); g.quadraticCurveTo(-13, -32, -23, -27); g.quadraticCurveTo(-27, -21, -22, -13); g.quadraticCurveTo(-13, -1, 3, 1); g.closePath();
-      g.fillStyle = '#2f9c84'; g.fill(); g.lineWidth = 1.8; g.strokeStyle = '#17443f'; g.stroke();
-      g.beginPath(); g.moveTo(2, -2); g.quadraticCurveTo(3, -15, -6, -24); g.quadraticCurveTo(-8, -12, 2, -2); g.closePath(); g.fillStyle = '#5cc79f'; g.fill();
-      g.lineWidth = 1.5; g.strokeStyle = '#235f86'; for (const [x, y] of [[-23, -22], [-21, -15], [-16, -8]]) { g.beginPath(); g.moveTo(-1, -5); g.quadraticCurveTo(x * 0.5, y * 0.75 - 3, x, y); g.stroke(); }
+      g.save(); g.translate(w / 2 + d * 18.5, h / 2 + 1); g.scale(-d, 1);
+      for (const [a, l, c] of [[0.52, 17, '#256f9c'], [0.2, 22, '#2f9c84'], [-0.14, 24, '#256f9c'], [-0.48, 23, '#2f9c84']] as const) {
+        g.save(); g.rotate(a);
+        g.beginPath(); g.moveTo(-2, -4); g.lineTo(l - 4, -4.6); g.arc(l - 4, 0, 4.6, -Math.PI / 2, Math.PI / 2); g.lineTo(-2, 4); g.closePath();
+        g.fillStyle = c; g.fill(); g.lineWidth = 1.7; g.strokeStyle = '#17343f'; g.stroke();
+        g.restore();
+      }
+      oval(g, -1, -1, 6.4, 11, '#5cc79f', 1.7, '#17343f'); g.lineWidth = 1.2; g.strokeStyle = '#2f8f76'; for (const y of [-6, 0, 6]) { g.beginPath(); g.arc(-1, y - 2, 3.4, 0.3, Math.PI - 0.3); g.stroke(); }
       g.restore();
     }
   },

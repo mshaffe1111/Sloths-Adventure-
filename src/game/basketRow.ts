@@ -246,6 +246,8 @@ export function basketFaults(rows: readonly LunchRow[], sits: readonly SitRow[],
     if (r.otters.filter((o) => o.sleepy).length > 1) bad.push(`${name}: one sleepy otter, not more`);
     // (his is the first look: where a sloth who has just come is, a shuffle into the stretch, he must be on the screen)
     for (const o of r.otters) if (o.sleepy && !(o.x >= r.x0 && o.x <= r.x0 + NEAR + 40)) bad.push(`${name}: the sleepy one, at x ${o.x}, has the first look: within ${NEAR + 40} px of the stretch's start, or it is over before he sees him`);
+    if (r.gift !== undefined && !r.otters[r.gift]) bad.push(`${name}: otter ${r.gift} hides his lunch, and there are ${r.otters.length}`);
+    else if (r.gift !== undefined && r.otters[r.gift].post !== undefined) bad.push(`${name}: the one who hides his lunch stands on a post: he cannot come over`);
     if (r.drift) {
       const d = r.drift, raft = `${name}: the raft at x ${d.x0}-${d.x1}`, w = grayAt(water, (d.x0 + d.x1) / 2, 40), secs = (d.x1 - d.x0 - DRIFT.w) / DRIFT.v + DRIFT.ease;
       const bank = (x: number) => platforms.some((p) => p.type === 'solid' && !p.broken && !p.bed && x > p.x && x < p.x + p.width && Math.abs(p.y - d.floor) < 7 && p.width !== DRIFT.w);
@@ -264,8 +266,6 @@ export function basketFaults(rows: readonly LunchRow[], sits: readonly SitRow[],
     for (const b of at) if (!stands(b.x, b.y, 34)) bad.push(`${name}: the basket at x ${b.x} has no floor under all of it at y ${b.y}`);
     // (he can be hidden before the first look: a basket just before the stretch, never one he finds already watched)
     if (!(at[0].x < r.x0 && at[0].x > r.x0 - 300)) bad.push(`${name}: its first basket stands before the stretch and within 300 px of it, not at x ${at[0].x}`);
-    if (r.gift !== undefined && !r.otters[r.gift]) bad.push(`${name}: otter ${r.gift} hides his lunch, and there are ${r.otters.length}`);
-    else if (r.gift !== undefined && r.otters[r.gift].post !== undefined) bad.push(`${name}: the one who hides his lunch stands on a post: he cannot come over`);
     if (r.roll) {
       const { from, to, otter } = r.roll, roll = `${name}: the roll from x ${from} to ${to}`, top = (x: number) => floorUnder(platforms, x, r.floor - 260, 700)?.y ?? NaN, o = r.otters[otter];
       if (!(to - from >= ROLL.long[0] && to - from <= ROLL.long[1])) bad.push(`${roll}: ${to - from} px long: ${ROLL.long[0]} to ${ROLL.long[1]}`);

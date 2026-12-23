@@ -11,7 +11,7 @@ import { threadFixtureConfig, threadFixtureFor, threadFixtureLevel } from './thr
 import { basketRow, CRUX_TOY, cruxRow, cruxToyLayout, lunchToyLayout, LUNCH_TOY, QUEUE_TOY, queueRow, queueToyLayout, TRICKS_TOY, tricksRow, tricksToyLayout } from './direct/basketHarness.ts';
 import { clearRun, darkAt, inLight, lightAt, longestWait } from './basketLight.ts';
 import { PLANK_TOY, plankRow, plankToyLayout } from './direct/plankHarness.ts';
-import { BASKET, BASKET_BROKE, BASKET_CAUGHT, BASKET_IN, BASKET_LOOKED, feetOf, floorUnder, LOOK, lookTimes, NEAR, queueNeeds, shuffleEnd, SITTER_SEEN, spearTimes, type LunchRow } from './basketRow.ts';
+import { BASKET, BASKET_BROKE, BASKET_CAUGHT, BASKET_GIFT, BASKET_ROLLED, BASKET_IN, BASKET_LOOKED, feetOf, floorUnder, LOOK, lookTimes, NEAR, queueNeeds, shuffleEnd, SITTER_SEEN, spearTimes, type LunchRow } from './basketRow.ts';
 import { BASKET_FRAMES, paintBasket, type BasketFrame } from './basketArt.ts';
 import { APART } from './ringsUp.ts';
 import { PHYS } from './physics.ts';
@@ -23,6 +23,8 @@ import { castRun } from '../../tools/inspect/castBots.ts';
 import { BASKET_SKILL } from '../../tools/inspect/basketSkill.ts';
 
 type Setting = 'normal' | 'easy';
+/** the top of the roll's hill (y) */
+const LAND_TOP = 770 - 176;
 const BOTH = ['normal', 'easy'] as const, LAYS = { [LUNCH_TOY]: lunchToyLayout, [QUEUE_TOY]: queueToyLayout, [CRUX_TOY]: cruxToyLayout, [TRICKS_TOY]: tricksToyLayout } as Record<string, (s: Setting) => DirectLayout>;
 function onToy<T>(id: string, fn: () => T): T {
   DIRECT_LEVELS[id] = { id, layouts: [{ normal: LAYS[id]('normal'), easy: LAYS[id]('easy') }] };
@@ -244,6 +246,51 @@ test('THE RAFT THAT DRIFTS: it goes once he is in its basket and still, never be
   setDifficulty('normal');
   const bad = (f: (r: LunchRow, L: DirectLayout) => void, say: RegExp) => { const L = tricksToyLayout('normal'); f(L.beats[2].lunch![0], L); assert.throws(() => layDirect(threadFixtureLevel(TRICKS_TOY), L, 'normal'), say); };
   bad((r) => { r.drift!.x1 += 200; }, /no gray water under all of its way/); bad((r) => { r.drift!.floor -= 40; }, /its top stands 68 px over the water|no bank level/); bad((r) => { r.x1 += 600; }, /they watch x/); bad((r) => { r.drift!.x1 -= 300; }, /no bank level with it at its far end/);
+});
+
+test('THE ROLL: over the lip it goes by itself, his thumb does nothing, no look on the way; it stops where it is told, says so, and the one it lies in front of has the look; caught there, he is put back there', () => {
+  for (const s of BOTH) {
+    setDifficulty(s);
+    onToy(TRICKS_TOY, () => {
+      const T = tricksRow(s).d, fresh = () => { const r = new RealPlay(TRICKS_TOY, 1), k = piece(r), n = k.rows[3]; r.safe = false; put(r, T.lip - 130, LAND_TOP - 40); till(r, () => !!k.worn && r.p.grounded); till(r, () => n.roll!.at === 'goes', { right: true }); return { r, k, n }; };
+      for (const pad of [{}, { left: true }, { right: true, jump: true, press: true, punch: true }] as Pad[]) {
+        const { r, k, n } = fresh(), hp = r.p.hp; let t = 0, was = r.p.x, y = r.p.y;
+        while (n.roll!.at === 'goes' && t < 6) { r.frame(pad); t += 1 / 30; assert.ok(r.p.x >= was && r.p.x - was < 14 && r.p.y >= y - 0.5 && n.phase === 'free' && !!k.worn, `${s}: at ${r.p.x} after ${was}, y ${r.p.y} after ${y}, ${n.phase}, worn ${!!k.worn}, ${JSON.stringify(pad)}`); was = r.p.x; y = r.p.y; }
+        assert.ok(t > 1.8 && t < 3.6 && Math.abs(r.p.x - T.stop) < 1, `${s}: ${t.toFixed(1)} s, at ${Math.round(r.p.x)} of ${T.stop}`);
+        assert.ok(eng(r).moments.includes(BASKET_ROLLED)); r.frame(); assert.ok(k.blind, 'and she cannot look');
+        const d = till(r, () => n.phase === 'ears', {}, 2); assert.ok(d > 0.3 && d < 0.8 && n.who === 2 && n.side === -1, `${s}: ${d.toFixed(2)} s dizzy, then the ears of ${n.who}`);
+        till(r, () => n.phase === 'look'); till(r, () => n.phase === 'free'); assert.ok(r.p.hp === hp && !k.caught, 'still is right');
+        till(r, () => n.phase === 'ears'); assert.notEqual(n.who, -1);
+      }
+      const { r, k, n } = fresh(); till(r, () => n.phase === 'look', {}, 8); till(r, () => !!k.caught, { right: true }, 1.2); till(r, () => !k.caught); run(r, 0.3);
+      assert.ok(Math.abs(r.p.x - T.stop) < 4 && k.worn && n.roll!.at === 'over', `${s}: put back at ${Math.round(r.p.x)}`);
+      till(r, () => r.p.x > T.x1 + 20, { right: true }); // (and on)
+      // (a fall takes him back before the lip: it is there to be rolled again)
+      put(r, T.lip - 300, LAND_TOP - 40); k.respawn((r.e as unknown as { pieceHost: never }).pieceHost); assert.equal(n.roll!.at, 'before');
+    });
+  }
+  setDifficulty('normal');
+  const bad = (f: (r: LunchRow, L: DirectLayout) => void, say: RegExp) => { const L = tricksToyLayout('normal'); f(L.beats[3].lunch![0], L); assert.throws(() => layDirect(threadFixtureLevel(TRICKS_TOY), L, 'normal'), say); };
+  bad((r) => { r.roll!.to += 200; }, /its otter stands -55 px past the stop: 90 to 190/); bad((r) => { r.roll!.to -= 300; }, /254 px long: 420 to 1200/); bad((_r, L) => { L.beats[3].floors![3].x1 -= 40; }, /the ground stops/); bad((_r, L) => { L.beats[3].floors![4].y -= 60; }, /the ground goes up/); bad((r) => { r.at = [[tricksRow('normal').d.lip - 340, LAND_TOP]]; }, /no basket within 300 px before the lip|its first basket/);
+});
+
+test("SOMEBODY'S LUNCH: his look sat out he comes over, hides it, looks round, and goes: a heart, once a play; moving at any time of it is caught, and he tries again", () => {
+  for (const s of BOTH) {
+    setDifficulty(s);
+    onToy(TRICKS_TOY, () => {
+      const T = tricksRow(s).e, fresh = () => { const r = new RealPlay(TRICKS_TOY, 1), k = piece(r), n = k.rows[4]; r.safe = false; put(r, T.basket, 730); till(r, () => !!k.worn && r.p.grounded); till(r, () => r.p.x > T.x0 + 12, { right: true }); return { r, k, n }; };
+      { const { r, k, n } = fresh(), most = r.p.maxHp; r.p.hp = 2;
+        till(r, () => n.gift!.t >= 0); assert.equal(n.who, 0); let t = 0, heart = NaN; while (!n.gift!.done && t < 6) { r.frame(); t += 1 / 30; if (Number.isNaN(heart) && r.p.hp === 3) heart = t; assert.ok((n.phase === 'look' || n.gift!.done) && !k.caught, `${t} ${n.phase} ${!!k.caught}`); }
+        assert.ok(t > 2 && t < 4 && heart > 0.9 && heart < t && eng(r).moments.includes(BASKET_GIFT), `${s}: ${t.toFixed(1)} s, the heart at ${heart.toFixed(1)}`);
+        run(r, 26); assert.ok(r.p.hp === 3 && most >= 3 && !k.caught, 'once'); }
+      { const { r, k, n } = fresh(); r.p.hp = 3; till(r, () => n.gift!.t > 0.5); till(r, () => !!k.caught, { right: true }, 1.2); assert.ok(n.gift!.t < 0 && !n.gift!.done); till(r, () => !k.caught); run(r, 0.2); const hp = r.p.hp; assert.equal(hp, s === 'easy' ? 3 : 2); run(r, 0.2, { right: true });
+        till(r, () => !!n.gift!.done, {}, 16); assert.equal(r.p.hp, hp + 1, 'he tries again'); }
+      { const { r, n } = fresh(); till(r, () => !!n.gift!.done, {}, 16); assert.equal(r.p.hp, r.p.maxHp, 'whole already: whole he stays'); }
+    });
+  }
+  setDifficulty('normal');
+  const bad = (gift: number, say: RegExp) => { const L = tricksToyLayout('normal'); L.beats[4].lunch![0].gift = gift; assert.throws(() => layDirect(threadFixtureLevel(TRICKS_TOY), L, 'normal'), say); }; bad(5, /otter 5 hides his lunch, and there are 2/);
+  const L = tricksToyLayout('normal'); L.beats[2].lunch![0].gift = 0; assert.doesNotThrow(() => layDirect(threadFixtureLevel(TRICKS_TOY), tricksToyLayout('normal'), 'normal')); assert.throws(() => layDirect(threadFixtureLevel(TRICKS_TOY), L, 'normal'), /stands on a post: he cannot come over/);
 });
 
 test('the sleepy one cannot catch him the first time, whatever he does; after that he can', () => {
