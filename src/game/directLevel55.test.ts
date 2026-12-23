@@ -292,9 +292,11 @@ test('the five full leaps of the lamps, the crux, the last dare and the way home
     const leaps = shows.filter((q) => q.x !== all(s, 'posts')[5].x);
     assert.equal(leaps.length, 5, s);
     for (const q of leaps) {
-      const from = floors.find((f) => f.y === q.floor && q.x >= f.x0 && q.x <= f.x1)!, to = floors.find((f) => f.y === q.to.floor && q.to.x >= f.x0 && q.to.x <= f.x1)!;
+      // (the way home's is shown from the last leaf, one hop before the short bough he leaps from)
+      const leaf = all(s, 'pads').flatMap((g) => g.at).find((a) => a.x === q.x && a.y === q.floor);
+      const from = leaf ? floors.find((f) => f.x0 > leaf.x && f.x0 - leaf.x < 150)! : floors.find((f) => f.y === q.floor && q.x >= f.x0 && q.x <= f.x1)!, to = floors.find((f) => f.y === q.to.floor && q.to.x >= f.x0 && q.to.x <= f.x1)!;
       assert.ok(from && to && from !== to, `${s}: ${q.x} is no flight from wood to wood`);
-      assert.ok(to.x0 - from.x1 <= (s === 'easy' ? 260 : 440) && from.x1 - q.x <= 200, `${s}: from ${q.x} over ${to.x0 - from.x1}`);
+      assert.ok(to.x0 - from.x1 <= (s === 'easy' ? 260 : 440) && from.x1 - q.x <= (leaf ? 260 : 200), `${s}: from ${q.x} over ${to.x0 - from.x1}`);
     }
   }
 });

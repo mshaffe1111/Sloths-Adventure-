@@ -274,7 +274,8 @@ export function build55(s: Setting): DirectLayout {
   //   the last wood and its flag. The flag before stands right at the leaves; Dot flies the leap
   beat('8a the tune comes back', k, last + 300, {
     floors: [bough(k - more(200), q, Y.top), bough(z, z + G, Y.last), bough(last - more(200), last + 300, Y.last)], flags: [at(k + 60, Y.top), at(last + 90, Y.last)],
-    shows: [{ x: z + 50, floor: Y.last, to: { x: last + 40, floor: Y.last } }],
+    // (from the last leaf, one hop before the short bough: upright the view needs the time of that hop to open as far as the last wood)
+    shows: [{ x: q + 376, floor: Y.top - 75, to: { x: last + 40, floor: Y.last } }],
     // (over there, and he still has one with him: said when he is safe on the far side, never in the air. The lead, 12-22)
     says: [{ x: k + 30, band: [Y.top - 6, Y.top + 6], text: LINES_55.gift, story: 'Pokey', on: DARE_MOMENTS.carried }],
     pads: [{ id: 'back', echo: 'three', at: [{ x: q + 76, y: Y.top - 5 }, { x: q + 226, y: Y.top - 40 }, { x: q + 376, y: Y.top - 75 }] }],
