@@ -17,7 +17,7 @@ The stretch lies in one gray water. There is one of him, and no `rings` rows on 
 ## What he can reach (reach 52)
 | Pokey is | Over the water | What happens | What shows it |
 |---|---|---|---|
-| on a low root | under 52 | rings where he stands, a second, then the spear | barnacles, drips |
+| on a low root | under 52 | rings where he stands, a second, then the spear | nothing: it is low |
 | on a high root | 66 to 70 | the spear stops under it. He may stand there for ever | dry grass |
 | over the mud | any | it comes up at the empty end nearest | a brown bank |
 | hanging under a marked root (`clawRoots`) | its underside 130 to 142 | still: an inch short. Creeping on, or going round it: it has him | barnacles under it; his toes tuck up |

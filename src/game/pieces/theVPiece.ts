@@ -316,7 +316,7 @@ export class TheVPiece implements StagePiece {
     // (mud lies in the water, behind the roots that stand in it)
     if (layer === 'back') { for (const q of this.now) for (const m of q.row.mud ?? []) if (m.x1 > x0 && m.x0 < x1) drawMudBank(ctx, m.x0, m.x1, q.w.y); return; }
     if (layer === 'world') {
-      for (const b of this.bark) if (b.x1 > x0 && b.x0 < x1) drawBark(ctx, b.is, Math.max(b.x0, x0), Math.min(b.x1, x1), b.x0, b.x1, b.y);
+      for (const b of this.bark) if (b.is === 'dry' && b.x1 > x0 && b.x0 < x1) drawBark(ctx, Math.max(b.x0, x0), Math.min(b.x1, x1), b.x0, b.x1, b.y);
       for (const b of this.bellies) if (b.x1 > x0 && b.x0 < x1) drawBelly(ctx, b.is, x0, x1, b.x0, b.x1, b.y);
       for (const q of this.now) {
         for (const f of q.fruit) if (f.x > x0 && f.x < x1) drawFruit(ctx, f.x, f.y, q.row.fruit![q.fruit.indexOf(f)].up, q.w.y, f.state, t, v.y - 8);
