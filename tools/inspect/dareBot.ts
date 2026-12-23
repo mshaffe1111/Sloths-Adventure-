@@ -67,8 +67,9 @@ function steam(d: DarePiece, sim: RealPlay, m: Mem, go: (x: number) => Pad, eye:
     if (p.grounded && sim.t - r.from > 0.25) m.ride = null;
     else {
       const inside = d.lifts(p.x, p.y - 32), mid = s.x - p.x;
-      // (carried to its top, or it is over: on toward the way on, the leaf held till he is down)
-      if (!r.topped && (p.y - 32 < at(r.i).top + 26 || (!inside && p.y < s.top + 160 && sim.t - r.from > 0.8 && p.vy > 0))) r.topped = true;
+      // (carried to where its lift ends; while the lid still rattles or the pour is still rising, the steam's top is under him and has carried him nowhere
+      //  (a human eye goes a little early: DIRECT-55). Or it is over. Then on toward the way on, the leaf held till he is down)
+      if (!r.topped && ((at(r.i).top <= s.top + 4 && p.y - 32 < at(r.i).top + 26) || (!inside && p.y < s.top + 160 && sim.t - r.from > 0.8 && p.vy > 0))) r.topped = true;
       if (r.topped) return { pad: { ...go(r.dir), jump: true }, wait: false };
       const steer: Pad = Math.abs(mid) > 24 ? go(mid) : {};
       return { pad: { ...steer, jump: true }, wait: false };

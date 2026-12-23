@@ -155,8 +155,13 @@ export interface GuideView {
   /** the want kit (world px boxes): every wanting animal's drawn box, a bodyless one too, and the answer Dot points at while her ring
    *  shows (wantArt.ts wantKeepOuts): her card is about them, so it never covers them (dotGuidePerch.ts dangerRects). Empty elsewhere */
   wants: readonly { x0: number; x1: number; y0: number; y1: number }[];
+  /** what is LIVE and may cost him, where it is now (world px boxes; w5Play.ts guideDangers): no card lies on one, one that comes under a card moves it,
+   *  and a card is put with DANGER_ROOM to walk in beside it (dotGuidePerch.ts wantRects). Empty elsewhere */
+  dangers: readonly { x0: number; x1: number; y0: number; y1: number }[];
   /** 3-4's hum: the light he makes, which Dot keeps to (dotLight.ts; filled in place by the engine; `on` false on every other stage) */
   light?: DotLight;
+  /** (ENG-W5T) he has reached the way out: its middle (world x). Dot is beside him, on his free side of it (dotGuidePerch.ts besideSpot) */
+  door?: number;
   /** a story panel is holding play (stagePanel.ts, StagePanel.tsx): her tips WAIT while it is up, and a card up when it comes steps aside
    *  and comes back after it closes: never over the story's words (ENG-CAM39 job 15; 4-84's "A f... drifted down out of the mist") */
   storyPanel?: boolean;
@@ -225,6 +230,7 @@ export function emptyGuideView(): GuideView {
     fernHelp: { x: NaN, y: NaN },
     kit: NONE,
     wants: NONE,
+    dangers: NONE,
     moments: NONE,
     w5: NONE,
     popups: NONE,

@@ -1,0 +1,159 @@
+/**
+ * NEVER OVER HIM (ENG-W5T, the lead 12-23): her card slid across him on his vine (5-7 upright) and across the butler as he poured (5-6 upright):
+ * placed clear, it went there in a straight line; and at the door she hung on his face and on the green words there: her place is a spot on
+ * the screen, and he had moved under it. The frames run as DotGuide.tsx runs them; each check is shown to catch the old way.
+ */
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { glideCard, hopPast, newCardGlide, wayCrosses, type KeepBox } from './dotRoomEase.ts';
+import { BUBBLE_TAG_H, besideSpot, cardKeeps, cardOnDanger, cardOnHim, DOT_HALF, dotOnHim, easeAside, fallbackSafeArea, flyLift, hoverSpot, lawRects, nextFoothold, nudgeClear, offHim, placeBubble, pokeyRect, type Rect } from './dotGuidePerch.ts';
+import { emptyGuideView, toScreenX, type GuideView } from './dotGuideView.ts';
+
+const SHAPES = [[390, 844], [844, 390], [320, 640], [915, 412]] as const;
+const DT = 1000 / 30;
+function view(w: number, h: number, sx: number, feet: number, o: Partial<GuideView> = {}): GuideView {
+  return Object.assign(emptyGuideView(), { live: true, cssW: w, cssH: h, px: sx, py: feet, ...o });
+}
+
+/** a card up at `from` and placed again at `to`: the frames it lies on him or on what is live. `hop`: as DotGuide.tsx has it now */
+function framesOver(v: GuideView, from: [number, number], to: [number, number], bw: number, bh: number, hop: boolean): number {
+  const g = newCardGlide(), keeps: Rect[] = [];
+  glideCard(g, 1, ...from, DT);
+  let n = 0;
+  for (let i = 0; i < 45; i++) {
+    if (hop) hopPast(g, 1, ...to, 0, 0, bw, bh, BUBBLE_TAG_H, cardKeeps(v, keeps));
+    glideCard(g, 1, ...to, DT);
+    if (cardOnHim(v, g.x, g.y, bw, bh) || cardOnDanger(v, g.x, g.y, bw, bh)) n++;
+  }
+  assert.deepEqual([g.x, g.y], to, 'it is at its new place');
+  return n;
+}
+
+test('her card placed again on the other side of him never lies on him on the way: on the ground, a vine, a net, a rope (5-7 upright)', () => {
+  for (const [w, h] of SHAPES) for (const hold of [{}, { climbing: true }, { swinging: true }, { hanging: true }]) {
+    const v = view(w, h, w / 2, h * 0.55, hold), p = pokeyRect(v, 0), bw = Math.min(270, w - 20), bh = 50;
+    const x = w / 2 - bw / 2, over = p.y0 - 40 - bh, under = p.y1 + 40;
+    for (const [a, b] of [[over, under], [under, over]]) {
+      assert.ok(framesOver(v, [x, a], [x, b], bw, bh, false) >= 3, `${w}x${h}: the old slide lies on him (the check sees it)`);
+      assert.equal(framesOver(v, [x, a], [x, b], bw, bh, true), 0, `${w}x${h}`);
+    }
+  }
+});
+
+test('... nor on the butler who pours (5-6 upright): what is live is crossed no more than he is', () => {
+  const v = view(390, 844, 120, 430, { dangers: [{ x0: 130, x1: 190, y0: 270, y1: 335 }] });
+  assert.ok(framesOver(v, [40, 470], [40, 180], 275, 45, false) >= 3, 'the old slide lies on him');
+  assert.equal(framesOver(v, [40, 470], [40, 180], 275, 45, true), 0);
+});
+
+test('a way that crosses nothing still glides (ENG-36K); a pressed card stays under his finger', () => {
+  const him: KeepBox = { x0: 180, y0: 400, x1: 220, y1: 460 };
+  const g = newCardGlide();
+  glideCard(g, 1, 20, 100, DT);
+  assert.equal(hopPast(g, 1, 20, 200, 0, 0, 270, 50, 14, [him]), false);
+  assert.equal(hopPast(g, 1, 20, 600, 0, 0, 270, 50, 14, [him], true), false, 'pressed');
+  assert.equal(g.y, 100);
+  assert.equal(hopPast(g, 1, 20, 600, 0, 0, 270, 50, 14, [him]), true);
+  assert.equal(g.y, 600);
+  assert.equal(wayCrosses(0, 0, 0, 0, 10, 10, 0, { x0: 50, y0: 50, x1: 60, y1: 60 }), false);
+  // (nowhere clear: its new place is on him too; it glides, it does not flicker)
+  assert.equal(hopPast(g, 1, 20, 420, 0, 0, 270, 50, 14, [him]), false);
+});
+
+test('with his half of the screen full, the whole screen is looked at, the earth under him too, and the card is clear', () => {
+  // (he stands low, a butler and his pour fill the upper half between the edges)
+  const v = view(390, 844, 120, 470, { dangers: [{ x0: -40, x1: 430, y0: 90, y1: 400 }] });
+  const law = lawRects(v, []), at = placeBubble(195, 420, 275, 45, fallbackSafeArea(390, 844), [], ['above', 'below', 'left', 'right'], 0, [pokeyRect(v)], 0, pokeyRect(v), law, [], [], []);
+  assert.ok(!cardOnHim(v, at.x, at.y, 275, 45) && !cardOnDanger(v, at.x, at.y, 275, 45), `${at.x}, ${at.y}`);
+  assert.ok(at.y > 470, 'under his feet');
+});
+
+const box = (x: number, y: number): Rect => ({ x0: x - DOT_HALF.w, y0: y - DOT_HALF.h, x1: x + DOT_HALF.w, y1: y + DOT_HALF.h });
+const meet = (a: Rect, b: Rect) => a.x0 < b.x1 && a.x1 > b.x0 && a.y0 < b.y1 && a.y1 > b.y0;
+
+test('at the way out she is beside him, on the side the door is not, off his face and off the green words, every shape and either way in', () => {
+  for (const [w, h] of SHAPES) for (const f of [1, -1] as const) for (const at of [0.35, 0.5, 0.65]) {
+    const sx = w * at, feet = h * 0.6;
+    const v = view(w, h, sx, feet, { facing: f, door: sx + f * 40, popups: [{ x: sx, y: feet - 60 }] });
+    // (where she landed: beside where he was 90 px back; the view stood still and he came on, under her)
+    const spot = { ...hoverSpot(view(w, h, sx + f * 90, feet, { facing: f })) };
+    assert.ok(dotOnHim(v, spot.x, spot.y), `${w}x${h}: her old place is on him (the check sees it)`);
+    for (let i = 0; i < 30; i++) {
+      easeAside(v, spot, besideSpot(v, spot.x, spot.y), DT);
+      assert.ok(!dotOnHim(v, spot.x, spot.y), `${w}x${h} f${f} frame ${i}: on him (${spot.x.toFixed(0)}, ${spot.y.toFixed(0)})`);
+    }
+    const cx = toScreenX(v, v.px);
+    assert.ok((spot.x - cx) * f < 0, `${w}x${h} f${f}: on the door's side`);
+    assert.ok(Math.abs(spot.y - (pokeyRect(v, 0).y0 + pokeyRect(v, 0).y1) / 2) < 2, 'at his chest');
+    // (the words: up to 110 px either side of him, one line, over his head and rising)
+    assert.ok(!meet(box(spot.x, spot.y), { x0: cx - 110, y0: feet - 78, x1: cx + 110, y1: feet - 56 }), 'on the green words');
+  }
+});
+
+test('on a vine, a net or a rope he comes under her: she goes aside to the side she is on, and is never on him from then', () => {
+  for (const [w, h] of SHAPES) for (const hold of ['climbing', 'swinging', 'hanging'] as const) for (const s of [1, -1] as const) {
+    const v = view(w, h, w / 2, h * 0.6, { [hold]: true, facing: 1 }), p = pokeyRect(v, 0);
+    const at = { x: w / 2 + s * 14, y: (p.y0 + p.y1) / 2 - 10 };
+    assert.ok(dotOnHim(v, at.x, at.y));
+    for (let i = 0; i < 30; i++) {
+      v.py -= 4; // (he climbs on)
+      easeAside(v, at, besideSpot(v, at.x, at.y), DT);
+      assert.ok(!dotOnHim(v, at.x, at.y, 5), `${w}x${h} ${hold} frame ${i}`);
+    }
+    assert.ok((at.x - w / 2) * s > 0, 'on the side she was');
+  }
+});
+
+test('she flies over him, never across him: in from the corner, past him to his other side, and away', () => {
+  for (const [w, h] of SHAPES) for (const s of [1, -1]) {
+    const v = view(w, h, w / 2, h * 0.6), y = pokeyRect(v, 0).y0 + 10, from = w / 2 - s * 150, to = w / 2 + s * 150;
+    let old = 0, lift = 0, wasY = y, step = 0;
+    for (let i = 0; i <= 18; i++) {
+      const u = i / 18, at = { x: from + (to - from) * u, y };
+      if (dotOnHim(v, at.x, at.y, 0)) old++;
+      lift = flyLift(v, at.x, at.y, to, lift, DT);
+      at.y -= lift;
+      offHim(v, at);
+      assert.ok(!dotOnHim(v, at.x, at.y, 5), `${w}x${h} frame ${i}`);
+      step = Math.max(step, Math.abs(at.y - wasY));
+      wasY = at.y;
+    }
+    assert.ok(old >= 4, 'the old way crosses him (the check sees it)');
+    assert.ok(step < 30, `no jump: ${step.toFixed(0)} px in a frame`);
+  }
+});
+
+test('he comes against a card that is up: it gives way by as little as clears him; with no room that near, it is placed again', () => {
+  const v = view(390, 844, 120, 430), keeps = cardKeeps(v, []), safe = { x0: 16, y0: 130, x1: 374, y1: 780 };
+  const n = nudgeClear(16, 425, 270, 50, keeps, safe)!;
+  assert.ok(n && n.x === 16 && n.y > 425 && n.y < 465 && !cardOnHim(v, n.x, n.y, 270, 50));
+  assert.equal(nudgeClear(16, 380, 270, 50, keeps, safe), null, 'right across him: too far to nudge');
+  assert.equal(nudgeClear(16, 425, 270, 50, keeps, { ...safe, y1: 480 }), null, 'off the screen');
+});
+
+test('his next foothold is the nearest ledge ahead he can land on, and a card is kept off it', () => {
+  const v = view(844, 390, 200, 250, { platforms: [{ x: 100, y: 250, width: 160 }, { x: 330, y: 220, width: 300 }, { x: 700, y: 200, width: 100 }] as unknown as GuideView['platforms'] });
+  const f = nextFoothold(v)!;
+  assert.deepEqual([f.x0, f.x1], [330, 450]);
+  assert.ok(f.y0 < 220 && f.y1 > 220);
+  const n = nudgeClear(250, 150, 90, 50, [f], { x0: 16, y0: 60, x1: 828, y1: 380 })!;
+  assert.ok(n && (n.y + 50 <= f.y0 || n.x + 90 <= f.x0));
+});
+
+test('high on the screen, with no room over his head under the HUD, she keeps to his side and is not on him', () => {
+  for (const [w, h] of SHAPES) {
+    const v = view(w, h, w / 2, fallbackSafeArea(w, h).rect.y0 + 62, { facing: 1 }), at = { x: w / 2 + 12, y: fallbackSafeArea(w, h).rect.y0 + 20 };
+    assert.ok(dotOnHim(v, at.x, at.y));
+    for (let i = 0; i < 20; i++) easeAside(v, at, besideSpot(v, at.x, at.y), DT);
+    assert.ok(!dotOnHim(v, at.x, at.y, 5) && at.y >= fallbackSafeArea(w, h).rect.y0 + 19, `${w}x${h}: ${at.x}, ${at.y}`);
+  }
+});
+
+test('DotGuide.tsx runs both: the card is never slid without hopPast, and she is moved aside', () => {
+  const src = readFileSync(new URL('../components/dot/DotGuide.tsx', import.meta.url), 'utf8');
+  assert.match(src, /if \(hopPast\([^\n]+\) hopped = true;\n\s+const gl = glideCard\(/);
+  assert.equal(src.match(/[^.]\bglideCard\(/g)?.length, 1);
+  assert.match(src, /if \(out \|\| dotOnHim\(v, p\.sx, p\.sy\)\) run\.aside = true;/);
+  assert.match(src, /easeAside\(v, asideAt, to, dt\);/);
+});

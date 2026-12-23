@@ -1,6 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import crypto from 'node:crypto';
+import fs from 'node:fs';
 import { firstInkRow, fitInkRow, inkTop } from './stripInk.ts';
+import { STRIP_INK, STRIP_SHA } from './stripInkData.ts';
 
 /** RGBA rows `w` wide, `h` tall, clear except the pixels listed ([x, y, alpha]) */
 function pixels(w: number, h: number, ink: Array<[number, number, number]>) {
@@ -43,4 +46,19 @@ test('stripInk: a fit leaves out only rows above its paint, less a margin for th
     const row = fitInkRow(ink, 0, d, ih);
     assert.ok(ink * d - row >= 2 * Math.max(1, d / ih) + 2, `d ${d}: trimmed to ${row}, paint at ${ink * d}`);
   }
+});
+
+test('stripInk: every shipped strip has its row, measured on the picture as it is now (else run node tools/perf/stripink.mjs)', () => {
+  const dir = new URL('../assets/backdrops/', import.meta.url), files = fs.readdirSync(dir).filter((f) => /^w\d+.*-.*\.webp$/.test(f)).map((f) => f.slice(0, -5)).sort();
+  assert.ok(files.length > 150, `${files.length} strips`);
+  assert.deepEqual(Object.keys(STRIP_INK).sort(), files);
+  const old = files.filter((f) => crypto.createHash('sha1').update(fs.readFileSync(new URL(`${f}.webp`, dir))).digest('hex').slice(0, 10) !== STRIP_SHA[f]);
+  assert.deepEqual(old, [], 'changed since they were measured');
+});
+
+test("stripInk: a set's strips are made ready one at a time, a frame of play between each, and never measured in play", () => {
+  const src = fs.readFileSync(new URL('./paintedBackdrops.ts', import.meta.url), 'utf8');
+  assert.equal(src.match(/readyInTurn\(/g)?.length, 4, 'its one maker, and the sets, the canopies and the reveals');
+  assert.ok(!/measureInk/.test(src), 'no strip is measured where it loads');
+  assert.match(src, /if \(i\) await new Promise<void>\(\(r\) => \{ setTimeout\(r, STRIP_TURN_MS\); \}\);/);
 });

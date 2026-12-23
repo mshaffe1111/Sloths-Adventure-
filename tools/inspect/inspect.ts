@@ -143,16 +143,9 @@ function pickRoute(type: string, st: Stage) {
   return { quick, pickups, which, used: which === 'pickups' ? pickups : quick };
 }
 
-/** World 5's rule: standing still lets the silk creep up, so a quiet stretch there is a light beat; its seconds count half (not on the rest branch) */
+/** World 5's rule: standing still lets the silk creep up, so a quiet stretch there is a light beat; its seconds count half */
 function silkLight(st: Stage): ((d: Dead) => number) | undefined {
-  const w5 = st.proto?.w5;
-  if (!w5) return undefined;
-  const rest = w5.rest;
-  return (d) => {
-    const lo = Math.min(d.x0, d.x1), hi = Math.max(d.x0, d.x1);
-    const inRest = rest ? Math.max(0, Math.min(hi, rest.x1) - Math.max(lo, rest.x0)) / Math.max(1, hi - lo) : 0;
-    return 0.5 * (1 - inRest) + inRest;
-  };
+  return st.proto?.w5 ? () => 0.5 : undefined;
 }
 
 const BAND: Record<string, [number, number]> = { harvest: [0.85, 0.9], purge: [0.7, 0.8], gauntlet: [0.7, 0.8], rescue: [1, 1] };
@@ -182,7 +175,7 @@ function goalCheck(e: StageEntry, st: Stage, easy: Stage, samples: ReturnType<ty
   const near = (x: number, y: number) => samples.some((s) => Math.abs(s.x - x) < 80 && s.y - y > -60 && s.y - y < 260);
   let nearRoute = 0;
   if (type === 'harvest') nearRoute = st.collectibles.filter((c) => (c.type === 'flower' || c.type === 'leaf') && near(c.x, c.y)).length;
-  else if (type === 'rescue') nearRoute = st.collectibles.filter((c) => c.type === 'cage' && near(c.x, c.y)).length + (st.proto?.w5?.cocoons ?? []).filter((c) => near(c.x, c.y)).length;
+  else if (type === 'rescue') nearRoute = st.collectibles.filter((c) => c.type === 'cage' && near(c.x, c.y)).length;
   else if (type === 'relic_hunt') nearRoute = st.collectibles.filter((c) => c.type === 'relic' && near(c.x, c.y)).length;
   else if (type === 'purge' || type === 'gauntlet') nearRoute = st.enemies.filter((m) => near(m.x, m.y + 20)).length + (n.animals - st.enemies.length);
   const easyAvailable = pick(ne);
@@ -216,7 +209,7 @@ function sections(st: Stage, samples: ReturnType<typeof sampleRoute>, beats: Bea
 function goalTargets(type: string, st: Stage): Array<{ x: number; y: number }> {
   let pts: Array<{ x: number; y: number }> = [];
   if (type === 'harvest') pts = st.collectibles.filter((c) => c.type === 'flower' || c.type === 'leaf');
-  else if (type === 'rescue') pts = [...st.collectibles.filter((c) => c.type === 'cage'), ...(st.proto?.w5?.cocoons ?? [])];
+  else if (type === 'rescue') pts = st.collectibles.filter((c) => c.type === 'cage');
   else if (type === 'relic_hunt') pts = st.collectibles.filter((c) => c.type === 'relic');
   else if (type === 'purge' || type === 'gauntlet') {
     pts = st.enemies.filter((m) => m.type !== 'eagle').map((m) => ({ x: m.x, y: surfaceOf(m) - 20 }));

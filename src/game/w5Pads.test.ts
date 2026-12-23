@@ -14,6 +14,8 @@ import { PORTRAIT_VIEW_W } from './cameraFollow.ts';
 import { GIANT_FRAME } from './bossCamera.ts';
 import { setTimedSwing, TIMED } from './physics.ts';
 import { TUNE_KEY } from './humTune.ts';
+import { bankVeils } from './w5PadsLook.ts';
+import { LEVEL_54 } from './direct/level54.ts';
 import type { Platform } from './types.ts';
 
 const { CAST_BOTS } = await import('../../tools/inspect/castBots.ts');
@@ -286,4 +288,86 @@ test('THE FAR BELL: any touch of silk rings it, twice softly, a ripple with it, 
   }
   assert.ok(rings.length >= 4, `${rings.length} rings in 9 s`);
   for (let i = 1; i < rings.length; i++) assert.ok(rings[i] - rings[i - 1] >= BELL.apart - 1e-6, `${(rings[i] - rings[i - 1]).toFixed(2)} s apart`);
+});
+
+test('HIS NEXT LEAF is always onward: from the bark the first, on a leaf the one after, in the air one still ahead of him, none from the last; every leaf of every web, 5-4 and the toys, both settings, both shapes; planted (the old rule, the leaf trod and one): RED', () => {
+  type At = { web: W5Web; platforms: Platform[]; name: string };
+  const all: At[] = SETTINGS.flatMap((s) => [
+    ...Object.keys(WEB_TOYS).map((id) => ({ ...webOf(id, s), name: `${id} ${s}` })),
+    { ...((st) => ({ web: st.proto.w5.web, platforms: st.platforms }))(layDirect(threadFixtureLevel(PADS_TOY), LEVEL_54.layouts[0][s], s) as unknown as { platforms: Platform[]; proto: { w5: { web: W5Web } } }), name: `the leaf song ${s}` },
+  ]);
+  const faults = (next?: (w: W5Pads, i: number) => number): { out: string[]; seen: number } => {
+    const out: string[] = [];
+    let seen = 0;
+    for (const { web, platforms, name } of all) for (const view of [{ x: 440, y: 952 }, { x: 1240, y: 573 }]) (web.groups ?? []).forEach((g, i) => {
+      const n = g.pads.length, bark = g.from.by === 'bark' ? [{ x: g.from.x - g.dir * 30, y: g.from.y, down: true, want: 0 }] : [];
+      // (where he may be, in order: on the bark; on each leaf at its near edge, its middle and its far edge; over each hop)
+      const walk = [...bark, ...g.pads.flatMap((p, k) => {
+        const q = g.pads[k + 1];
+        return [
+          ...[-1, 0, 1].map((e) => ({ x: p.x + g.dir * e * (PADS.w / 2 - 4) * (q && Math.abs(q.x - p.x) < PADS.w ? 0.4 : 1), y: p.y, down: true, want: k + 1 < n ? k + 1 : -1 })),
+          ...(q ? [0.1, 0.3, 0.5, 0.7, 0.9].map((u) => ({ x: p.x + (q.x - p.x) * u, y: Math.min(p.y, q.y) - 70, down: false, want: k + 1 })) : []),
+        ];
+      })];
+      const run = (from: number, to: number) => {
+        const w = new W5Pads(web, platforms, 900, { pads: 'p', silkline: 's' });
+        for (const a of walk.slice(from, to)) {
+          w.st[i].on = true;
+          w.st[i].t = 0.1;
+          w.step({ t: 0, easy: name.endsWith('easy'), player: { x: a.x, y: a.y, grounded: a.down }, tip: () => {}, view: { x0: a.x - view.x / 2, x1: a.x + view.x / 2, y0: a.y - view.y / 2, y1: a.y + view.y / 2 } } as unknown as PadsHost, DT);
+          if (!w.st[i].on) continue;
+          const k = next ? next(w, i) : w.hisNext(i);
+          seen++;
+          if (k !== a.want || (k >= 0 && (g.pads[k].x - a.x) * g.dir <= 0)) out.push(`${name} ${g.id}: at x ${Math.round(a.x)} the mark is on leaf ${k + 1}, not ${a.want + 1}`);
+        }
+      };
+      // (the whole crossing, and each place on its own: he may be there with no leaf trodden, off a swing, a fall or a line)
+      run(0, walk.length);
+      walk.forEach((_a, k) => run(k, k + 1));
+    });
+    return { out, seen };
+  };
+  const now = faults();
+  assert.ok(now.seen > 2000, `${now.seen} places`);
+  assert.deepEqual(now.out.slice(0, 8), []);
+  const old = faults((w, i) => (w.st[i].trod >= w.groups[i].pads.length - 1 ? -1 : w.st[i].trod + 1));
+  assert.ok(old.out.length > 100, `the old rule: ${old.out.length} faults`);
+});
+
+test('THE BANK UNDER A WEB IS FAR BELOW, on both settings: every web of the leaf song has its shade, from side to side of what lies under it, beginning under its lowest leaf and over any real floor there, so the floor is drawn on it and is the bright one; planted (a floor lifted over where it begins): RED', () => {
+  const faults = (s: 'normal' | 'easy', lift = 0): string[] => {
+    const L = LEVEL_54.layouts[0][s], st = layDirect(threadFixtureLevel(PADS_TOY), L, s) as unknown as { platforms: Platform[]; proto: { w5: { web: W5Web } } };
+    const groups = st.proto.w5.web.groups ?? [], rows = bankVeils({ groups }, st.platforms, L.height), out: string[] = [];
+    let floors = 0;
+    groups.forEach((g, i) => {
+      const v = rows.find((q) => q.i === i), xs = g.pads.map((p) => p.x), low = Math.max(...g.pads.map((p) => p.y));
+      if (!v) return void out.push(`${g.id}: no shade`);
+      if (v.x0 > Math.min(...xs) - PADS.w || v.x1 < Math.max(...xs) + PADS.w) out.push(`${g.id}: it stops short of its leaves`);
+      if (v.y < low) out.push(`${g.id}: it lies over a leaf`);
+      const beds = st.platforms.filter((q) => q.soft && q.x < Math.max(...xs) && q.x + q.width > Math.min(...xs) && q.y > low);
+      if (beds.length) floors++;
+      for (const q of beds) if (q.y - lift < v.y + 40) out.push(`${g.id}: its floor at ${q.y} lies over the shade's edge`);
+    });
+    if (floors < (s === 'easy' ? groups.length : 2)) out.push(`${floors} webs over a floor`);
+    if (!rows.some((v) => !v.always) || rows.filter((v) => v.always).length < 6) out.push('of webs one over the other only the lowest is always shaded');
+    return out;
+  };
+  assert.deepEqual(faults('normal'), []);
+  assert.deepEqual(faults('easy'), []);
+  assert.ok(faults('easy', 200).length > 5, 'planted');
+});
+
+test('THE WEB HE IS AT is the one framed and lit: on every leaf of every web of the leaf song, both settings, though one hangs over another; planted (his feet taken for a web lower): RED', () => {
+  for (const s of SETTINGS) {
+    const st = layDirect(threadFixtureLevel(PADS_TOY), LEVEL_54.layouts[0][s], s) as unknown as { platforms: Platform[]; proto: { w5: { web: W5Web } } };
+    const wrong = (drop: number): string[] => (st.proto.w5.web.groups ?? []).flatMap((g, i) => g.pads.flatMap((p, k) => {
+      const w = new W5Pads(st.proto.w5.web, st.platforms, 900, { pads: 'p', silkline: 's' }), him = { x: p.x, y: p.y, grounded: true };
+      w.st.forEach((q) => { q.on = true; });
+      for (let n = 0; n < 30; n++) { w.frame({ x: him.x, y: him.y + drop }); w.step({ t: 0, easy: s === 'easy', player: him, tip: () => {} } as unknown as PadsHost, DT); w.st.forEach((q) => { q.on = true; }); }
+      const lit = w.focus.indexOf(Math.max(...w.focus));
+      return lit === i && w.focus[i] > 0.9 ? [] : [`${s} ${g.id} leaf ${k + 1}: ${w.groups[lit].id} is lit`];
+    }));
+    assert.deepEqual(wrong(0), []);
+    assert.ok(wrong(250).length > 0, 'planted');
+  }
 });

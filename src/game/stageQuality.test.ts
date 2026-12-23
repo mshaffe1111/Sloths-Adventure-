@@ -488,6 +488,8 @@ test('a row or an arc of flowers is one species', () => {
   //  four horizontal stages per world, 180; and a direct level (direct/registry.ts) lays its petals one by one, 150+ px apart, never in
   //  rows, so it holds no row to judge: its place goes to the world's next generated stage, 187. Every stage added lays rows as the game
   //  lays them (the designed layout); the same question asked of more rows, never a lower guard, as INT-11)
+  // (six a world since 12-23: all nine of World 5's are laid by hand now, so it gives no rows, and four a world left 125 neighbours, under the guard. Six give
+  //  163. The guard and the share stay as they are: the same question of more rows. The lead's yes, 12:06 AM)
   const taken = new Map<number, number>();
   const sample = horizontal
     .filter((x) => !DIRECT_LEVELS[x.id])
@@ -495,7 +497,7 @@ test('a row or an arc of flowers is one species', () => {
     .filter((x) => {
       const n = taken.get(x.worldIndex) ?? 0;
       taken.set(x.worldIndex, n + 1);
-      return n < 4;
+      return n < 6;
     });
   for (const l of sample) {
     const s = stage(l, null);

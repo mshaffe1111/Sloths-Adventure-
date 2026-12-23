@@ -14,7 +14,7 @@ import { heroFeet, heroMid } from '../heroPoint.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import { DARE_MOMENTS, DARE_TEACH, lidHop, newPost, newSteam, orchidCount, POST, postOffers, POST_PHASES, REST_SAY, steamAt, steamLifts, stepPost, stepSteam, type DareLaid, type PostState, type SteamState } from '../w5Dare.ts';
-import { BLOOM_UP, POT_FIT, drawBasket, drawBloomFlight, drawBunch, drawPost, drawSteamPot, warmDareArt } from '../w5DareLook.ts';
+import { BLOOM_UP, POT_FIT, drawBasket, drawBloomFlight, drawBunch, drawPost, drawSteamPot, warmDareArt, warmSteam } from '../w5DareLook.ts';
 import { inSight } from '../w5Sight.ts';
 
 /** a piece comes into view for its line this far ahead (px); heard this far off; an orchid's flight (s); he has walked on (px past); he has
@@ -25,6 +25,8 @@ const SAY_S = 4;
 /** his satchel's mouth, from his middle (px behind him, the way he faces) and his feet (px up), standing and crouched, measured on his
  *  painted frames: where a picked orchid goes, and where the ones he carries peep out */
 const SATCHEL = { back: 13, up: 33, duckBack: 18, duckUp: 27 } as const;
+/** the dare shown (s): how long he stands by a post first, how often, and how long the pale orchid takes */
+const SHOWN = { after: 0.5, every: 2, takes: 1.2 } as const;
 const satchelAt = (p: { x: number; y: number; facing: number; ducking?: boolean }) => ({ x: heroMid(p) - p.facing * (p.ducking ? SATCHEL.duckBack : SATCHEL.back), y: heroFeet(p) - (p.ducking ? SATCHEL.duckUp : SATCHEL.up) });
 
 type Checkpoint = NonNullable<GeneratedStage['checkpoints']>[number];
@@ -55,6 +57,7 @@ export class DarePiece implements StagePiece {
     this.heard = laid.steams.map(() => -1);
     this.rideFrom = laid.steams.map(() => NaN);
     warmDareArt();
+    if (laid.steams.length) warmSteam();
   }
 
   get count(): { picked: number; carries: number; of: number } {
@@ -196,9 +199,8 @@ export class DarePiece implements StagePiece {
 
   /** Dot's card stays off the post he stands at, and off a pot near him: its lid's rattle is the warning, seen with the sound off */
   guideWants(out: Array<{ x0: number; y0: number; x1: number; y1: number }>): void {
-    this.laid.posts.forEach((q, i) => {
-      if (this.posts[i].stood > 0 || this.posts[i].hold > 0) out.push({ x0: q.x - 50, y0: q.y - 135, x1: q.x + 50, y1: q.y });
-    });
+    // (every post in sight, not only the one he stands at: the orchid is the dare, and it is never read from behind a card. The lead, 12-22)
+    for (const q of this.laid.posts) if (Math.abs(q.x - this.mid) < SEE) out.push({ x0: q.x - 60, y0: q.y - 172, x1: q.x + 60, y1: q.y });
     for (const s of this.laid.steams) {
       if (Math.abs(s.x - this.mid) > SEE) continue;
       const px = s.x - (s.flip ? -1 : 1) * POT_FIT.tipX;
@@ -213,6 +215,15 @@ export class DarePiece implements StagePiece {
       const bag = satchelAt(p);
       // (the ones he carries, in a bunch out of his satchel: a child counts his treasures on Pokey himself. One still flying is not in it yet)
       drawBunch(ctx, bag.x, bag.y, this.count.carries - this.flights.filter((f) => f.home).length, p.facing, p.vx, h.t);
+      // (standing by an orchid he may take, or a bare post he may give one to: a pale orchid shows the way it would go, over and over, till he ducks)
+      this.laid.posts.forEach((q, i) => {
+        const st = this.posts[i];
+        if (st.stood < SHOWN.after || st.hold > 0 || this.flights.length || !this.offers(i)) return;
+        const u = ((st.stood - SHOWN.after) % SHOWN.every) / SHOWN.takes, top = { x: q.x, y: q.y - BLOOM_UP };
+        if (u >= 1) return;
+        if (this.posts[i].phase === 'whole') drawBloomFlight(ctx, u, top.x, top.y, bag.x, bag.y, h.t, true);
+        else drawBloomFlight(ctx, u, bag.x, bag.y, top.x, top.y, h.t, true);
+      });
       for (const f of this.flights) {
         const q = this.laid.posts[f.post], u = Math.min(1, f.t / FLY), e = u * u * (3 - 2 * u);
         const top = { x: q.x, y: q.y - BLOOM_UP };

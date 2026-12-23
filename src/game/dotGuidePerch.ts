@@ -279,7 +279,7 @@ export function choosePerch(v: GuideView, t: Target, safe: SafeArea): Perch | nu
     if (d < Math.max(PERCH_NEAR.min, Math.min(t.r * z, 50) + 24) || d > maxD) return Infinity;
     // clear of animals and hazards, and of a want's drawn box (the animal her line may be about: she sits by it, never on it, job 8b)
     for (const e of v.enemies) if (!e.defeated && Math.hypot(e.x - x, e.y - y) < 110) return Infinity;
-    for (const b of v.wants) if (x > b.x0 - 30 && x < b.x1 + 30 && y > b.y0 - 30 && y < b.y1 + 40) return Infinity;
+    for (const l of [v.wants, v.dangers]) for (const b of l) if (x > b.x0 - 30 && x < b.x1 + 30 && y > b.y0 - 30 && y < b.y1 + 40) return Infinity;
     for (const h of v.hazards) if (Math.hypot(h.x - x, h.y - y) < 140) return Infinity;
     // closer to the best distance is better; above the target a little better (she looks down at it)
     return Math.abs(d - PERCH_NEAR.best) + (sy < ty ? -25 : 0);
@@ -489,16 +489,74 @@ export function placeSpeaker(v: GuideView, by: { x: number; y: number }, w: numb
 /** Has a want's box (wantRects: its animal, the answer she points at) come under a card that is up (at bx, by, size bw x bh, screen px)?
  *  Then it is placed again (DotGuide.tsx), as for Pokey. Job 9a */
 export function cardOnWant(v: GuideView, bx: number, by: number, bw: number, bh: number): boolean {
-  if (!v.wants.length) return false;
-  const c = { x0: bx, y0: by - BUBBLE_TAG_H, x1: bx + bw, y1: by + bh };
-  return wantRects(v, WANT_CARD).some((b) => c.x0 < b.x1 && c.x1 > b.x0 && c.y0 < b.y1 && c.y1 > b.y0);
+  return cardOn(v, v.wants, bx, by, bw, bh);
 }
-const WANT_CARD: Rect[] = [];
+/** ... or has something live (GuideView.dangers: a butler on his walk, his tea, a chair on its hop)? */
+export function cardOnDanger(v: GuideView, bx: number, by: number, bw: number, bh: number): boolean {
+  return cardOn(v, v.dangers, bx, by, bw, bh);
+}
+function cardOn(v: GuideView, boxes: GuideView['wants'], bx: number, by: number, bw: number, bh: number): boolean {
+  if (!boxes.length) return false;
+  CARD_ON.length = 0;
+  return wantBoxes(v, boxes, WANT_CLEAR, CARD_ON).some((b) => bx < b.x1 && bx + bw > b.x0 && by - BUBBLE_TAG_H < b.y1 && by + bh > b.y0);
+}
+const CARD_ON: Rect[] = [];
 
 export function cardOnHim(v: GuideView, bx: number, by: number, bw: number, bh: number): boolean {
   const pr = pokeyRect(v, 4);
   return bx < pr.x1 && bx + bw > pr.x0 && by - BUBBLE_TAG_H < pr.y1 && by + bh > pr.y0 - 8;
 }
+
+/** what a card may not lie on or slide over, where it is now: him (as cardOnHim has him), what its line is about, what is live (ENG-W5T) */
+export function cardKeeps(v: GuideView, out: Rect[]): Rect[] {
+  out.length = 0;
+  const pr = pokeyRect(v, 4);
+  pr.y0 -= 8;
+  out.push(pr);
+  wantBoxes(v, v.wants, WANT_CLEAR, out);
+  return wantBoxes(v, v.dangers, WANT_CLEAR, out);
+}
+
+/**
+ * his next foothold on screen: of the platforms ahead he can land on (landingRects), the near 120 px of the nearest one's top, and where he
+ * stands on it. Null: none near. A card that is up gives way before it too (the lead, 12-23)
+ */
+export function nextFoothold(v: GuideView): Rect | null {
+  const z = v.zoom, f = v.facing, down = v.travel === 'down', front = f > 0 ? viewRight(v) : viewLeft(v), mid = viewMid(v);
+  let best: GuideView['platforms'][number] | null = null, near = Infinity;
+  for (const q of v.platforms) {
+    if (q.broken || (q.x <= viewRight(v) && q.x + q.width >= viewLeft(v) && Math.abs(q.y - v.py) < 8)) continue;
+    const ahead = down ? Math.max(0, q.x - mid, mid - q.x - q.width) : ((f > 0 ? q.x : q.x + q.width) - front) * f;
+    if (ahead < -40 || ahead > JUMP_LEN || q.y > v.py + (down ? 400 : 160) || q.y < v.py - (down ? -8 : JUMP_RISE)) continue;
+    const d = Math.hypot(Math.max(0, ahead), q.y - v.py);
+    if (d < near) { near = d; best = q; }
+  }
+  if (!best) return null;
+  const a = down ? Math.max(best.x, Math.min(best.x + best.width, mid) - 60) : f > 0 ? Math.max(best.x, front) : Math.max(best.x, Math.min(best.x + best.width, front) - 120);
+  return { x0: toScreenX(v, a), y0: toScreenY(v, best.y) - 40 * z, x1: toScreenX(v, Math.min(best.x + best.width, a + 120)), y1: toScreenY(v, best.y) + 10 * z };
+}
+
+/** the furthest a card is nudged in a frame (px): his fastest fall on the screen, and a little */
+const NUDGE_MAX = 44;
+/**
+ * He comes against a card that is up (a jump, a fall, a step): it gives way before him by as little as clears it, and is read on, rather than
+ * going to the other end of the screen each time he jumps. Null: no such place this near inside `safe`, clear of every keep (it is placed again)
+ */
+export function nudgeClear(bx: number, by: number, bw: number, bh: number, keeps: readonly Rect[], safe: Rect): { x: number; y: number } | null {
+  const on = (x: number, y: number) => keeps.filter((k) => x < k.x1 && x + bw > k.x0 && y - BUBBLE_TAG_H < k.y1 && y + bh > k.y0);
+  let best: { x: number; y: number } | null = null, far = NUDGE_MAX;
+  for (const k of on(bx, by)) {
+    for (const [x, y] of [[bx, k.y0 - bh - 4], [bx, k.y1 + BUBBLE_TAG_H + 4], [k.x0 - bw - 4, by], [k.x1 + 4, by]]) {
+      const d = Math.abs(x - bx) + Math.abs(y - by);
+      if (d > far || x < safe.x0 || x + bw > safe.x1 || y < safe.y0 || y + bh > safe.y1 || on(x, y).length) continue;
+      best = { x, y };
+      far = d;
+    }
+  }
+  return best;
+}
+/** ... and placed again it stands clear of where he and what is live may be a moment on, when there is such a place (px round each) */
+export const KEEP_ROOM = 56;
 
 /** Pokey's box on screen, grown by `m` */
 export function pokeyRect(v: GuideView, m = 24): Rect {
@@ -535,6 +593,8 @@ export function dangerRects(v: GuideView, out: Rect[]): Rect[] {
 }
 /** how far (css px) her card keeps off a want's box (wantRects): a hair of air, so its edge never touches the art */
 export const WANT_CLEAR = 8;
+/** ... and, as a card is put down, off the sides of what is live (GuideView.dangers): a butler walks 170 px/s, a chair hops 56 */
+export const DANGER_ROOM = 56;
 /**
  * The want kit on screen (GuideView.wants: wantArt.ts wantKeepOuts): each wanting animal's drawn box, the hanging bat's too (it is no
  * Enemy), and the answer her point ring shows (the hook, the seat). Her card is about them, so it never covers them: they are in the
@@ -543,11 +603,17 @@ export const WANT_CLEAR = 8;
  * the animals alone it still lost to a spot near her (an overlap there cost less than the distance to a clear one)
  */
 export function wantRects(v: GuideView, out: Rect[]): Rect[] {
-  if (out === WANT_SPOT || out === WANT_CARD) out.length = 0;
-  for (const b of v.wants) {
+  const now = out === WANT_SPOT;
+  if (now) out.length = 0;
+  wantBoxes(v, v.wants, WANT_CLEAR, out);
+  // (what is live: for where she hovers, where it is; to put a card, with room beside it to walk in, or it was under it again at once)
+  return wantBoxes(v, v.dangers, now ? WANT_CLEAR : DANGER_ROOM, out);
+}
+function wantBoxes(v: GuideView, boxes: GuideView['wants'], side: number, out: Rect[]): Rect[] {
+  for (const b of boxes) {
     const x0 = toScreenX(v, b.x0), x1 = toScreenX(v, b.x1), y0 = toScreenY(v, b.y0), y1 = toScreenY(v, b.y1);
     if (x1 < -60 || x0 > v.cssW + 60 || y1 < -60 || y0 > v.cssH + 60) continue;
-    out.push({ x0: x0 - WANT_CLEAR, y0: y0 - WANT_CLEAR, x1: x1 + WANT_CLEAR, y1: y1 + WANT_CLEAR });
+    out.push({ x0: x0 - side, y0: y0 - WANT_CLEAR, x1: x1 + side, y1: y1 + WANT_CLEAR });
   }
   return out;
 }
@@ -599,6 +665,72 @@ export function hoverSpot(v: GuideView): { x: number; y: number } {
     for (const b of wantRects(v, WANT_SPOT)) if (x + 26 > b.x0 && x - 26 < b.x1 && y + 20 > b.y0 && y - 20 < b.y1) y = Math.max(top, b.y0 - 22);
   }
   return { x, y };
+}
+/** half of her as she hovers (px): what of her must keep off him */
+export const DOT_HALF = { w: 26, h: 20 };
+/** is she, hovering at (x, y), over him? His painted head and ears stand over his box, his arms past its sides */
+export function dotOnHim(v: GuideView, x: number, y: number, m = 6): boolean {
+  const p = pokeyRect(v, m);
+  return x + DOT_HALF.w > p.x0 && x - DOT_HALF.w < p.x1 && y + DOT_HALF.h > p.y0 - 8 && y - DOT_HALF.h < p.y1;
+}
+/**
+ * Where she goes when he has come under her as she hovers (ENG-W5T, the lead 12-23: at the door she hung on his face, and on the green words
+ * there). She landed beside him, but her place is a spot on the SCREEN and he moves on it: up a vine, or on to a door where the view stands
+ * still. Off him, off the words that float up (popups), off what is live or wanted and off her own card. On the ground behind him (hoverSpot);
+ * on a vine, a net or a rope, where he has no punch, on the side she is already; at the door on the side he came from, at his
+ * chest, under the words.
+ */
+export function besideSpot(v: GuideView, x: number, y: number, card: Rect | null = null): { x: number; y: number } {
+  const p = pokeyRect(v, 0), cx = (p.x0 + p.x1) / 2, half = (p.x1 - p.x0) / 2, off = half + 64;
+  const top = guideSafeArea(v.cssW, v.cssH).rect.y0 + 20;
+  const door = v.door !== undefined;
+  const y0 = Math.max(top, door ? (p.y0 + p.y1) / 2 : p.y0 - 14);
+  const home = hoverSpot(v);
+  // (the free side of the door is the one he came from: as he cheers he steps on through it, and she does not change sides for that)
+  const side = door ? -v.facing : x >= cx ? 1 : -1;
+  // (held on the screen: near its edge she is a little nearer him, as long as she is clear of him)
+  const hold = (x1: number) => Math.max(28, Math.min(v.cssW - 28, x1));
+  const sides = [{ x: hold(cx + side * off), y: y0 }, { x: hold(cx - side * off), y: y0 }];
+  const over = { x: hold(cx + side * half * 0.6), y: Math.max(top, p.y0 - 62) };
+  const list = door || v.climbing || v.swinging || v.hanging ? [...sides, home, over] : [home, over];
+  const hit = (q: { x: number; y: number }, b: Rect) => q.x + DOT_HALF.w > b.x0 && q.x - DOT_HALF.w < b.x1 && q.y + DOT_HALF.h > b.y0 && q.y - DOT_HALF.h < b.y1;
+  const clear = (q: { x: number; y: number }) =>
+    q.x >= 28 && q.x <= v.cssW - 28 && !dotOnHim(v, q.x, q.y) && !(card && hit(q, card)) && !wantRects(v, WANT_SPOT).some((b) => hit(q, b)) &&
+    !v.popups.some((n) => Math.abs(toScreenX(v, n.x) - q.x) < 70 && Math.abs(toScreenY(v, n.y) - 6 - q.y) < DOT_HALF.h + 10);
+  return list.find(clear) ?? list.find((q) => q.x >= 28 && q.x <= v.cssW - 28 && !dotOnHim(v, q.x, q.y)) ?? home;
+}
+/** the highest she hovers (her middle, px): under the HUD's band */
+const hoverTop = (v: GuideView): number => guideSafeArea(v.cssW, v.cssH).rect.y0 + 20;
+/** she eases to her new place this fast (ms, as 1 - exp(-dt / this)): she is off him in a wingbeat or two */
+export const ASIDE_MS = 90;
+/** ... one frame on, from (at.x, at.y) to `to`: over his head when it is on his other side, and never on him on the way (moved in place) */
+export function easeAside(v: GuideView, at: { x: number; y: number }, to: { x: number; y: number }, dt: number): void {
+  const p = pokeyRect(v, 6), cx = (p.x0 + p.x1) / 2, up = p.y0 - 8 - DOT_HALF.h;
+  // (no room over his head, under the HUD: she stays on her side of him)
+  const across = (at.x - cx) * (to.x - cx) < 0 && to.y > up && up >= hoverTop(v);
+  const k = 1 - Math.exp(-Math.max(0, dt) / ASIDE_MS);
+  at.y += ((across ? up - 12 : to.y) - at.y) * k;
+  // (she goes across only once she is over his ears)
+  if (!across || at.y <= up) at.x += (to.x - at.x) * k;
+  if (Math.hypot(to.x - at.x, to.y - at.y) < 0.5) { at.x = to.x; at.y = to.y; }
+  if (!dotOnHim(v, at.x, at.y)) return;
+  offHim(v, at, across);
+}
+/** she is moved off him the short way (in place): off her side, or up over his head when that is nearer (`over`: only up). He moves faster than she eases */
+export function offHim(v: GuideView, at: { x: number; y: number }, over = false): void {
+  if (!dotOnHim(v, at.x, at.y)) return;
+  const p = pokeyRect(v, 6), cx = (p.x0 + p.x1) / 2, up = p.y0 - 8 - DOT_HALF.h;
+  const s = at.x >= cx ? 1 : -1, sx = s > 0 ? p.x1 + DOT_HALF.w : p.x0 - DOT_HALF.w;
+  if (up >= hoverTop(v) && (over || Math.abs(sx - at.x) > at.y - up || sx < DOT_HALF.w || sx > v.cssW - DOT_HALF.w)) at.y = up;
+  else at.x = sx;
+}
+/** she flies over him, never across him: how far up (px) she is lifted off her way at (x, y), bound for `toX`, one frame on from `lift` */
+export function flyLift(v: GuideView, x: number, y: number, toX: number, lift: number, dt: number): number {
+  const p = pokeyRect(v, 6), up = p.y0 - 8 - DOT_HALF.h;
+  // (he is on what is left of her way, or a wingbeat behind her)
+  const meets = Math.max(x, toX) + DOT_HALF.w > p.x0 && Math.min(x, toX) - DOT_HALF.w < p.x1 && y - DOT_HALF.h < p.y1;
+  const want = meets && up >= hoverTop(v) ? Math.max(0, y - up + 4) : 0;
+  return lift + (want - lift) * (1 - Math.exp(-Math.max(0, dt) / ASIDE_MS));
 }
 /** (reused for her spot's want check: nothing made per call beyond the list's fill) */
 const WANT_SPOT: Rect[] = [];

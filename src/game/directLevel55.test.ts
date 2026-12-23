@@ -42,20 +42,21 @@ test('its row, journal and clue as the lead gave them; the words verbatim, each 
   }
   for (const s of SETTINGS) {
     assert.deepEqual(all(s, 'says').map((q) => [q.text, q.story ?? null, q.on ?? null]), [
-      [WORDS.rested, 'Dot', DARE_MOMENTS.rested], [WORDS.keep, 'Dot', DARE_MOMENTS.kept], [WORDS.take, 'Dot', DARE_MOMENTS.taken], [DARE_TEACH.warmSteam, null, null], [WORDS.gift, 'Pokey', DARE_MOMENTS.taken2], [WORDS.rattle, 'Dot', null]]);
+      [WORDS.rested, 'Dot', DARE_MOMENTS.rested], [WORDS.keep, 'Dot', DARE_MOMENTS.kept], [WORDS.take, 'Dot', DARE_MOMENTS.taken], [DARE_TEACH.warmSteam, null, null], [WORDS.rattle, 'Dot', null], [WORDS.gift, 'Pokey', DARE_MOMENTS.carried]]);
     assert.equal(JSON.stringify(generateStage(cfg(), s)), JSON.stringify(layDirect(cfg(), L(s), s)), `${s}: the loader changed what the file placed`);
   }
 });
 
-test('three golden posts, then two wilted ones: the first before the last crossing, the second at the lip of the crux, a plain flag between the pots (the lead, 12-22 1:49 PM: a rest within 10 s of it)', () => {
+test('three golden posts, two wilted ones, the first before the last crossing, the second at the lip of the crux, a plain flag between the pots (a rest within 10 s of it), then the last golden one right after the crux, with no bare post past it', () => {
   for (const s of SETTINGS) {
     const posts = all(s, 'posts');
-    assert.deepEqual(posts.map((p) => !!p.wilted), [false, false, false, true, true]);
-    const pots = all(s, 'steam').filter((q) => q.breath).map((q) => q.x).slice(-2);
+    assert.deepEqual(posts.map((p) => !!p.wilted), [false, false, false, true, true, false]);
+    const pots = all(s, 'steam').filter((q) => q.breath).map((q) => q.x).slice(-3);
     const leap = L(s).beats.find((b) => b.name.startsWith('7d'))!.x0;
     assert.ok(posts[3].x < pots[0] && pots[1] < posts[4].x && leap - posts[4].x > 70 && leap - posts[4].x < 200, `${s}: the second at the crux's lip`);
     assert.ok(all(s, 'flags').some((f) => f.x > pots[0] && f.x < pots[1]), `${s}: a flag between the pots`);
-    assert.ok(all(s, 'basketRows').some((r) => r.from.x > posts[4].x), `${s}: the baskets past the second`);
+    const land = L(s).beats.find((b) => b.name.startsWith('7e'))!.x0;
+    assert.ok(posts[5].x > leap && land - posts[5].x <= 120 && pots[2] > land, `${s}: the last golden post where the crux lands him, its pot past it`);
   }
 });
 
@@ -63,7 +64,7 @@ test('what a post costs: the first nothing, each one after it more than the one 
   for (const s of SETTINGS) {
     const flags = all(s, 'flags').map((f) => f.x), posts = all(s, 'posts');
     const back = posts.filter((p) => !p.wilted).map((p) => p.x - Math.max(X.spawn, ...flags.filter((x) => x < p.x)));
-    assert.ok(back[1] > back[0] && back[2] > back[1], `${s}: ${back.join(', ')} px back`);
+    assert.ok(back[1] > back[0] && back[2] > back[1] && back[3] > back[1], `${s}: ${back.join(', ')} px back`);
     // (free to learn on: past the first post nothing costs a life before the next plain flag, every stretch has a floor)
     const next = Math.min(...flags.filter((x) => x > posts[0].x));
     for (let x = posts[0].x; x < next; x += 20) assert.ok(all(s, 'floors').some((f) => x >= f.x0 && x <= f.x1), `${s}: a drop at ${x}`);
@@ -130,6 +131,53 @@ test('the first two breaking boughs are met where a drop costs nothing, on both 
   }
 });
 
+test('the last dare: Dot shows the breaking bough from the post without a word; the bough is whole again on every return; "They\'re for somebody." only for whoever still carries one, standing safe on the far side', () => {
+  const post = X.gold[3];
+  for (const s of SETTINGS) {
+    const b = L(s).beats.find((q) => q.name.startsWith('7e'))!, bough = b.floors!.at(-1)!, far = L(s).beats.find((q) => q.name.startsWith('8a'))!, home = far.floors![0];
+    assert.deepEqual(b.shows!.map((q) => [q.x, q.to.x > bough.x0 && q.to.x < bough.x1, q.to.floor]), [[post, true, bough.y]], s);
+    assert.ok(!L(s).beats.flatMap((q) => q.says ?? []).some((q) => q.x > X.wilted[1] && q.x < home.x0), `${s}: nobody speaks between the crux and the far side`);
+    assert.equal(!!bough.crumble, s === 'normal');
+    played(s, () => {
+      const sim = new RealPlay('5-5', 1);
+      sim.safe = false;
+      const plank = () => sim.platforms.find((p) => p.x === bough.x0 && p.y === bough.y)!;
+      sim.stand(post, b.floors![0].y - 170); for (let i = 0; i < 20; i++) sim.frame({});
+      for (let n = 0; n < 2; n++) {
+        sim.stand((bough.x0 + bough.x1) / 2, bough.y);
+        for (let i = 0; i < 75; i++) sim.frame({});
+        assert.equal(!!plank().broken, s === 'normal', `${s}, time ${n + 1}: 2.5 s on it`);
+        if (s === 'easy') sim.stand(bough.x1 + 120, Y.height - 200);
+        for (let i = 0; i < 200 && !(sim.p.grounded && Math.abs(sim.p.x - post) < 60); i++) sim.frame({});
+        assert.ok(Math.abs(sim.p.x - post) < 60 && !plank().broken, `${s}, time ${n + 1}: back at the post (${Math.round(sim.p.x)}), the bough whole`);
+      }
+      // (in the air over the far side: not a word; standing on it: said, but only while he has one)
+      for (const carries of [false, true]) {
+        const r = new RealPlay('5-5', 1), said = () => r.said.some((q) => q.text === WORDS.gift);
+        if (carries) { r.stand(post, b.floors![0].y - 170); for (let i = 0; i < 20; i++) r.frame({}); for (let i = 0; i < 60; i++) r.frame({ down: true }); }
+        r.fly(home.x1 - 200, home.y - 330, 0, 0, 0); for (let i = 0; i < 8; i++) r.frame({});
+        assert.ok(!r.p.grounded && !said(), `${s}: not in the air`);
+        for (let i = 0; i < 90; i++) r.frame({});
+        assert.equal(said(), carries, `${s}, carrying: ${carries}: ${r.said.map((q) => q.text).join(' / ')}`);
+      }
+    });
+  }
+});
+
+test('a first fall at the crux costs little: the breaking bough gone and he with it, he is back at the flag between the pots, one leap away, and the bough is whole again', () => {
+  played('normal', () => {
+    const sim = new RealPlay('5-5', 1), flag = X.flags.between, b = L('normal').beats.find((q) => q.name.startsWith('7d'))!.floors![0];
+    sim.safe = false;
+    const plank = () => sim.platforms.find((p) => p.x === b.x0 && p.y === b.y)!;
+    sim.stand(flag, Y.islet); for (let i = 0; i < 20; i++) sim.frame({});
+    sim.stand((b.x0 + b.x1) / 2, b.y);
+    for (let i = 0; i < 60; i++) sim.frame({});
+    assert.ok(plank().broken, 'the bough breaks');
+    for (let i = 0; i < 200 && !(sim.p.grounded && Math.abs(sim.p.x - flag) < 60); i++) sim.frame({});
+    assert.ok(Math.abs(sim.p.x - flag) < 60 && !plank().broken, `back at ${Math.round(sim.p.x)}, the bough ${plank().broken ? 'gone' : 'whole'}`);
+  });
+});
+
 test('the plant card is only for whoever carries an orchid: with none, the wilted post says nothing', () => {
   for (const s of SETTINGS) for (const carries of [false, true]) played(s, () => {
     const sim = new RealPlay('5-5', 1);
@@ -181,11 +229,24 @@ test('the first wilted post is in sight before he climbs: sideways from the look
   assert.ok(w - X.flags.foot < PORTRAIT_VIEW_W * 0.6 && Y.foot - top < ((PORTRAIT_VIEW_W * 844) / 390) * 0.71 - 90, `upright: ${w - X.flags.foot} ahead, ${Y.foot - top} up`);
 });
 
-test('Easy is never harder: the same posts, pots, notes and flags; every floor at least as long; a heart by every flag', () => {
+test('the bare tree has its foot in the ground, and the door stands on the ground, a step up (the lead, 12-22: a trunk and a door over nothing)', () => {
+  for (const s of SETTINGS) {
+    const F = all(s, 'floors'), tree = all(s, 'climbs').find((c) => c.top === Y.wilted)!, end = L(s).exit;
+    assert.ok(F.some((f) => !f.thin && f.y === tree.bottom && tree.x >= f.x0 && tree.x <= f.x1), `${s}: the tree's foot`);
+    const under = F.filter((f) => !f.thin && f.y === end.floor && end.x > f.x0 + 100 && end.x < f.x1 - 100);
+    assert.equal(under.length, 1, `${s}: the door's ground`);
+    assert.ok(F.some((f) => !f.thin && f.x1 === under[0].x0 && f.y > end.floor && f.y - end.floor <= 60), `${s}: the step`);
+  }
+});
+
+test('Easy is never harder: the same posts, pots, notes and flags; every floor at least as long; a heart past every resting place', () => {
   for (const k of ['posts', 'flags', 'lianas', 'climbs', 'says'] as const) assert.deepEqual(all('easy', k), all('normal', k), k);
   const len = (s: Setting) => all(s, 'floors').map((f) => f.x1 - f.x0), n = len('normal');
   len('easy').forEach((e, i) => assert.ok(e >= n[i], `floor ${i}: ${e} against ${n[i]}`));
-  assert.equal(all('easy', 'hearts').length, all('easy', 'flags').length);
+  // (every resting place, and so every stretch from one to the next: the lead, 12-22)
+  const hearts = all('easy', 'hearts').map((q) => q.x), rests = [...all('easy', 'flags'), ...all('easy', 'posts')].map((q) => q.x).sort((a, b) => a - b);
+  rests.forEach((x, i) => assert.ok(hearts.some((h) => h > x && h < (rests[i + 1] ?? Infinity) && h - x <= 130), `a heart past ${x}`));
+  assert.equal(all('normal', 'hearts').length, 0);
   assert.ok(BASKET.wEasy > BASKET.w);
 });
 
@@ -196,5 +257,28 @@ test("the game's own checks on both settings; 55 to 90 petals (the lead, 12-22: 
     assert.deepEqual(pickupCheck(st), [], s);
     const n = st.collectibles.filter((c) => c.type === 'flower').length;
     assert.ok(n >= 55 && n <= 90, `${s}: ${n} petals`);
+  });
+});
+
+test("each full leap's three petals lie on the leap itself: both jumps and the whole leaf, flown in the engine, pick them up (the old ones hung 170 px under him)", () => {
+  played('normal', () => {
+    const ends = new RealPlay('5-5', 1).platforms, petals = all('normal', 'petals').map((q) => q.x), out = L('normal').beats.find((b) => b.name.startsWith('8a'))!.x0;
+    const leaps = ends.filter((q) => { const r = q.x + q.width; return r < out && petals.some((x) => Math.abs(x - r - 135) < 2) && petals.some((x) => x - r > 420 && x - r < 465) && petals.some((x) => x - r > 510 && x - r < 556); }).sort((p, q) => p.x - q.x);
+    assert.equal(leaps.length, 6, leaps.map((q) => q.x + q.width).join(' '));
+    for (const from of leaps) {
+      const sim = new RealPlay('5-5', 1), lip = from.x + from.width;
+      sim.stand(Math.max(from.x + 12, lip - 120), from.y);
+      let t = -1, down = false;
+      for (let i = 0; i < 240 && !(t > 0.6 && sim.p.grounded); i++) {
+        if (t < 0 && sim.p.x >= lip - 14) t = 0;
+        const jump = t >= 0 && (t < 0.3 || t >= 0.4);
+        sim.frame({ right: true, jump, press: jump && !down } as never);
+        down = jump;
+        if (t >= 0) t += 1 / 30;
+      }
+      const left = sim.collectibles.filter((c) => c.type !== 'exit_totem' && c.x > lip && c.x < lip + 565 && !c.collected && Math.abs(c.y - from.y) < 150);
+      assert.ok(sim.p.grounded && sim.p.x > lip + 560, `the leap off ${lip} lands (x ${Math.round(sim.p.x)}, y ${Math.round(sim.p.y)})`);
+      assert.deepEqual(left.map((c) => `${Math.round(c.x)}@${Math.round(c.y)}`), [], `the leap off ${lip} (y ${from.y})`);
+    }
   });
 });

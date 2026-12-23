@@ -123,6 +123,8 @@ export interface PlayerState {
   drawDx?: number;
   /** no ground shadow under him this frame (World 5: on a trolley's seat, narrower than the shadow: w5Play.ts) */
   noShadow?: boolean;
+  /** the level top he stands on, when his shadow is to keep to it (World 5; polish.ts topRun, set by engine.ts as he is drawn) */
+  shadowRun?: { x0: number; x1: number };
   /** standing still at a ledge's end, stepping back from it or settled there, the drop this way (1 its right end, -1 its left; 0 not at
    * one): the step-back and teeter clips play while he faces it (heroClips.ts) */
   edgeSide?: -1 | 0 | 1;
@@ -381,6 +383,8 @@ export interface Platform {
   /** a boss ledge that starts cracking (becomes fragile) from this phase of the fight */
   crackFrom?: number;
   broken?: boolean;
+  /** what flies up as it breaks is drawn by its own piece (a cookie's crumbs, w5FeastLook.ts): the engine throws no earth there */
+  ownCrumbs?: true;
   /** a broken crumbling platform grows back at this game time (engine.ts), so nothing that breaks can ever be needed to finish */
   regrowAt?: number;
   moveRange?: number;
@@ -418,7 +422,7 @@ export interface Platform {
    *  feet it is the one he stands on, as a moving one is (lift.ts pickFloor), so it never rises without him */
   rises?: true;
   /** drawn by a painted piece instead of the platform look: the lift's basket, a step of the carved steps, a porch deck (riverArt.ts), World 4's fern bridge, a bud's pad (patience.ts), a pushed boulder and a pool's floating log (w4Play.ts), and World 4's little mossy rocks to hop (`rock`, protoArt drawRockArt), the mailbox post at a porch's dead end in 2-6 (`post`, a knot: `lip`), and 6-8's ledges in World 6's pieces (`stilt`, w6StiltArt.ts), and a direct level's lip rock under a laid lip's picture (`lipRock`, direct/lay.ts lipRocks) */
-  art?: 'lift' | 'steps' | 'porch' | 'frond' | 'boulder' | 'poolLog' | 'orchid' | 'kit' | 'rock' | 'post' | 'stilt' | 'hidden' | 'crownLily' | 'snapStone' | 'lipRock' | 'bud' | 'deck';
+  art?: 'lift' | 'steps' | 'porch' | 'frond' | 'boulder' | 'poolLog' | 'orchid' | 'kit' | 'rock' | 'post' | 'stilt' | 'hidden' | 'crownLily' | 'snapStone' | 'lipRock' | 'bud' | 'deck' | 'stumps' | 'limb';
   /** a piece's own block that IS the level's ground (the feast's tablecloth and cake, w5Feast.ts): a fall may set him back on it (fallPrice.ts), though a
    *  piece draws it (`art` 'kit') */
   ground?: true;
@@ -442,6 +446,10 @@ export interface Platform {
   /** drawn as its own kind, never given another look for variety (platformPlan.ts planThin): a world whose painted kit draws its pieces,
    *  where variety comes from the sections (W1-ART-AUDIT §3.1, Matt's approval 11-05: gen2 World 1) */
   ownLook?: boolean;
+  /** (World 5) a floor low between two banks that is there to be landed on: no pit's shade is laid on it (protoArt.ts drawGround) */
+  lit?: boolean;
+  /** (World 5) a thin bough that hangs by silk threads from over the screen (protoArt.ts): drawn only */
+  hung?: boolean;
   /** the art director's cut World 1 piece it is drawn as (w1CutArt.ts W1_CUT; gen2 World 1's w1Finish picks it) */
   cut?: string;
 }
@@ -530,6 +538,8 @@ export interface Vine {
   rope?: boolean;
   /** a silk line in World 5 (w5Kit.ts silkLine): it swings like a liana and is drawn as shining silk (terrain.ts) */
   silk?: boolean;
+  /** World 5: a climb laid with orchids for holds (direct/lay.ts Climb.holds) */
+  holds?: true;
   /** (ENG-W5E) a silk line that LETS GO (w5Pads.ts SILK): it holds him a moment, stretches and drops him, and never throws him; never one of
    *  the stage's own vines, so no reach check credits it. `thin`: how near it is to letting go (0..1), drawn */
   slip?: { thin: number };
@@ -609,6 +619,8 @@ export interface Collectible {
   isLocked?: boolean;
   /** the open door has been touched (he is in it): its "Touch the door!" is no longer drawn (ENG-34L) */
   touched?: boolean;
+  /** he stands on the door's own floor, or took off from it (sanctuaryDoor.ts onDoorFloor): only then does the open door call */
+  here?: boolean;
   /** the sanctuary door, sealed, with the new HUD (beta): how many of the goal are still missing (the door shows it) */
   missing?: number;
   /** a relic drawn as one of Meeca's trail marks (the mixer's 1-5 marks goal): her M cut in a slab of bark, glowing; or a petal drawn

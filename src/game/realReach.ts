@@ -22,6 +22,9 @@
  *      leaf starts at the moment of the round the tune has him there, and a bell's leaves only once he has held the silk line that rings them.
  *      The round then runs on in the engine: a leaf that folds under him drops him. (That one round is long enough to walk the whole row is
  *      the row's own check, w5Pads.ts walkFaults, not this search's.)
+ *      World 5's second half (ENG-W5D, REACH_W5) as each piece asks: he stands still by Dot's ribbon till the drawer or the cloth is out, by a thirsty flower
+ *      till it stands, by the empty chair till Dot has brought its note, under a dark moonflower till its steps are lit; walks away from the great one; waits
+ *      for a breathing one; rides a rail's trolley over; creeps under a cloth for what lies there; and in a one-screen room begins as its door has him.
  *   3. Every collectible still lying there is tried from the places near it: touched for a flower, a heart or a seed, punched open for a
  *      nest's netting, crouched beside for a keepsake in a fern. Only the engine saying it was picked up counts.
  *   4. From every place reached, the way on to the shrine is looked for (a move that leads somewhere already known to lead there); a
@@ -35,7 +38,6 @@ import { DT, RealPlay, type Pad } from './realPlay.ts';
 import { PHYS, reachGlide, reachJump, inSweetSpot, swingStep, TIMED } from './physics.ts';
 import { HANG_DROP, ropeYAt } from './rope.ts';
 import type { Collectible, Platform, Vine } from './types.ts';
-import { ORCHID, orchidAt, type Orchid } from './w5Kit.ts';
 import { PATIENCE, spotY, type PatienceSpot } from './patience.ts';
 import { nextWakeStart, type DiveRow } from './dive.ts';
 import { newSteam, steamDraft, steamPeriod, type Steam } from './w5Dare.ts'; // [ENG-W5F]
@@ -55,6 +57,10 @@ import { chairParts, ladderDir } from './w5Chairs.ts'; // (ENG-W5C)
 import type { ChairsPlay } from './w5ChairsPlay.ts'; // (ENG-W5C)
 import { PADS, type W5Pads } from './w5Pads.ts'; // (ENG-W5E)
 import { DOOR, type SpireDoor } from './spire/spireDoor.ts';
+import { bloomUp, TUG, tugOut, type RudeRows, type ThirstyState, type TugState } from './w5Rude.ts'; // (ENG-W5D)
+import { breathAt, breathOf, type Moon, type MoonStep, type W5Moon } from './w5Moon.ts'; // (ENG-W5D)
+import type { W5Rooms } from './w5Rooms.ts'; // (ENG-W5D)
+import type { Trolley } from './w5Kit.ts'; // (ENG-W5D)
 
 export type NodeKind = 'p' | 'v' | 'r' | 'l' | 'b' | 'n';
 /** where a move can start: a stretch of a platform, a trunk, a rope, a liana (as caught), a mushroom (where he bounced), a net (the part of
@@ -209,6 +215,12 @@ export const REACH_CHAIR = { ladder: true };
  *  `rung`: a bell's leaves play once its line has been held (off: they never do) */
 export const REACH_PADS = { tune: true, rung: true };
 
+/** World 5's second half (ENG-W5D): a pot in the middle of his floor (5-5), Dot's tug, the thirsty flower, the trolley's rail and the creep under a cloth (5-6), the note on the empty chair (5-7),
+ *  the moonflowers' steps (5-8), the one-screen rooms (5-9), a crumbling step whole again after each try (5-7); on unless planted off (w5ReachPieces.test.ts plants each off: RED) */
+export const REACH_W5 = { pot: true, tug: true, note: true, moon: true, rooms: true, whole: true, rail: true, creep: true };
+/** one place a moonflower's breath brings and takes */
+interface MoonPlace { m: Moon; st: MoonStep; petal: boolean }
+
 export class RealReach {
   readonly sim: RealPlay;
   readonly reached = new Map<string, Anchor>();
@@ -268,12 +280,6 @@ export class RealReach {
       if (this.opts.single && !p.grounded) p.jumpsLeft = 0;
       return frame(pad);
     };
-    // (5-5's first cocoon, tied across the path, starts punched open: what is searched here is where he can get to. Its gate, three taps
-    // and then on, is played in w5Stage55.test.ts)
-    const w5 = this.sim.e.w5 as { w5?: { cocoons?: Array<{ block?: boolean }> }; cocoons?: Array<{ freed: boolean }> } | null;
-    (w5?.w5?.cocoons ?? []).forEach((c, i) => {
-      if (c.block && w5?.cocoons?.[i]) w5.cocoons[i].freed = true;
-    });
     // (a puzzle kit room's lift starts solved: its plank stands aside and a trunk stands where it rises, from the ground under it to the
     // top of the lift's climb. What is searched here is where he can get to; each room is worked through in the real engine in its own
     // test, w4Puzzles.test.ts for World 4's)
@@ -435,6 +441,7 @@ export class RealReach {
     const sim = this.sim;
     for (const dir of [-1, 1] as const) {
       sim.stand(x, pl.y);
+      this.setPieces(pl.id, undefined); // (ENG-W5D)
       this.playTune(pl.id); // (ENG-W5E)
       let last = x;
       let still = 0;
@@ -616,7 +623,7 @@ export class RealReach {
     while (this.pending.length) {
       const q = this.pending.shift()!;
       const fp = this.platformById(q.fromId), tp = this.platformById(q.id);
-      if (!fp || !tp || (tp.broken && tp.art !== 'orchid' && !this.padOf(tp.id))) continue; // (ENG-W5E: padOf)
+      if (!fp || !tp || (tp.broken && tp.art !== 'orchid' && !this.comes(tp.id))) continue; // (ENG-W5E, ENG-W5D: comes)
       const from = this.standAnchor(fp, q.fromX);
       const to = this.standAnchor(tp, q.x);
       this.add(to, from.key);
@@ -658,6 +665,15 @@ export class RealReach {
     const lo = Math.min(d.x0, d.x1 + d.dir * 420), hi = Math.max(d.x0, d.x1 + d.dir * 420);
     if (t.x1 < lo || t.x0 > hi) return false;
     return t.kind === 'p' ? Math.abs(t.y - d.cliff) < 60 : t.kind === 'c' && t.y > d.cliff - 260 && t.y < d.y;
+  }
+
+  /** World 5's crumbling floors are whole as each move begins, and as the next target is looked for (ENG-W5D): each move is a try of its own, and every
+   *  set-back makes them whole (engine.ts crumbledWhole). Left as an earlier try broke it, a step he had not stood on yet was no place to go for any
+   *  later one: 5-7's at (1780, 672) */
+  private wholeCrumble() {
+    if (!REACH_W5.whole || this.sim.stage.config.worldIndex !== 5) return;
+    const cookies = new Set(this.feast()?.row.cookies.map((c) => c.id));
+    for (const q of this.sim.platforms) if (q.type === 'fragile' && !cookies.has(q.id) && (q.broken || q.fragileTimer !== undefined)) Object.assign(q, { broken: false, fragileTimer: undefined, regrowAt: undefined });
   }
 
   /**
@@ -713,6 +729,7 @@ export class RealReach {
   private placeAt(a: Anchor, m: MoveSpec, target?: Target) {
     const sim = this.sim;
     this.wholeCookies();
+    this.wholeCrumble();
     // (every move is played from a place on the way, before the shrine: the engine latches the exit once an earlier move reached it, and
     // with it latched every frame is the win again (isGameOver), which refuses every rope grab (engine updateRope). The trap search runs
     // after the shrine is reached, so a jump from a hung deck to the line over it was never caught there, though the engine allows it)
@@ -765,7 +782,114 @@ export class RealReach {
       sim.fly(a.x!, a.y!, 0, -(m.swell ? this.platformById(a.id)!.swellV! : PHYS.bounceV), 1);
       sim.e.launched = true;
     }
+    this.setPieces(a.kind === 'p' ? a.id : undefined, target?.kind === 'p' ? target.id : undefined); // (ENG-W5D)
     this.playTune(a.kind === 'p' ? a.id : undefined, target?.kind === 'p' ? target.id : undefined); // (ENG-W5E)
+  }
+
+  // ───────────── World 5's second half (ENG-W5D; REACH_W5) ─────────────
+
+  private w5<T>(k: 'rude' | 'moon' | 'rooms'): T | null {
+    return ((this.sim.e.w5 as unknown as Record<string, unknown> | null)?.[k] as T | undefined) ?? null;
+  }
+
+  /** a place a moonflower's breath brings and takes (w5Moon.ts), by its platform; null: none, or one that stays once it is lit */
+  private moonOf(id: number | undefined): MoonPlace | null {
+    const moon = REACH_W5.moon && id !== undefined ? this.w5<W5Moon>('moon') : null;
+    for (const m of moon?.moons ?? []) if (!m.dark && !m.follow) for (const st of m.steps) if (st.petal === id || st.bark === id) return { m, st, petal: st.petal === id };
+    return null;
+  }
+
+  /** is it away for now only: a leaf of the web's, a moonflower's step, what Dot has pulled out, a flower that stands (put back as he was put down) */
+  private comes(id: number): boolean {
+    if (this.padOf(id) || this.moonOf(id)) return true;
+    const w = this.w5<{ view: { w: RudeRows } }>('rude')?.view.w;
+    return !!w && ([...this.tugged].some((i) => w.tugs![i].step === id || (w.tugs![i].cloth !== undefined && w.cloths![w.tugs![i].cloth!].bare === id)) || [...this.bloomed].some((i) => w.thirsty![i].bloom === id));
+  }
+
+  /** the tugs Dot has done and the flowers that stand, for good on this side of them (w5RudePlay.ts puts them back only for a fall to before them) */
+  private tugged = new Set<number>();
+  private bloomed = new Set<number>();
+
+  /**
+   * World 5's pieces as they are when he sets off from here (`on`: what he stands on, `to`: what he goes for): what Dot has pulled out for him is
+   * out; in a one-screen room it is the room he is in, just come in by its door; and he waits for the moonflowers: he goes in the part of their
+   * breath that keeps both the step he is on and the one he goes for there the longest (a player watches and waits; that a careful child can
+   * always leave each step in time is the rows' own check, w5Moon.ts moonHolds). From there on the engine plays
+   */
+  private setPieces(on: number | undefined, to: number | undefined) {
+    const sim = this.sim, p = sim.p, w5 = sim.e.w5 as unknown as { roomPieces: Array<{ restartRoom(b: { x0: number; x1: number; y0: number; y1: number }, t: number): void }>; last: { x: number; y: number } } | null;
+    if (!w5) return;
+    const rooms = REACH_W5.rooms ? this.w5<W5Rooms>('rooms') : null;
+    if (rooms) {
+      const i = rooms.roomAt(p.x, p.y), me = rooms as unknown as { at: number; left: { room: number; t: number }; restart(i: number, h: { restart(b: unknown): void }): void };
+      Object.assign(me, { at: i, left: { room: -1, t: 0 } });
+      if (i >= 0) me.restart(i, { restart: (b) => { for (const q of w5.roomPieces) q.restartRoom(b as { x0: number; x1: number; y0: number; y1: number }, sim.t); } });
+      w5.last = { x: p.x, y: p.y };
+    }
+    // (after the room: what he asked for in it he asked for since he came in)
+    const rude = this.w5<{ tugs: TugState[]; thirsty: ThirstyState[]; placed: boolean; w: RudeRows; plats: Map<number, Platform>; cloths: Array<{ off: boolean }> }>('rude');
+    if (rude && (this.tugged.size || this.bloomed.size)) {
+      const there = (id: number | undefined, b: boolean) => { const q = id === undefined ? undefined : rude.plats.get(id); if (q) q.broken = !b; };
+      rude.placed = false;
+      for (const i of this.tugged) {
+        const g = rude.w.tugs![i];
+        rude.tugs[i] = { phase: 'out', t: 9, still: 0, near: 0 };
+        there(g.step, true);
+        if (g.cloth !== undefined) { rude.cloths[g.cloth].off = true; there(rude.w.cloths![g.cloth].soft, false); there(rude.w.cloths![g.cloth].bare, true); }
+      }
+      for (const i of this.bloomed) { rude.thirsty[i] = { ...rude.thirsty[i], up: 9 }; there(rude.w.thirsty![i].bloom, true); }
+      w5.last = { x: p.x, y: p.y };
+    }
+    const moon = this.w5<W5Moon>('moon'), a = this.moonOf(on), b = this.moonOf(to);
+    if (moon && (a || b)) {
+      const s = isEasy() ? 'easy' : 'normal', T = breathOf(s), all = [a, b].filter((q): q is MoonPlace => !!q);
+      const holds = (t: number) => all.every((q) => { const w = breathAt(t, q.m.phase, s); return q.petal ? w.petal : w.bark; });
+      // (each flower's own clock, one started by its room included, moved on together: a wait. The longest time to come that keeps them all)
+      const m0 = all[0].m, now = moon.clock(m0);
+      let best = 0, len = -1;
+      for (let w = 0; w < T; w += 0.1) {
+        let u = 0;
+        while (u < T && holds(now + w + u)) u += 0.1;
+        if (u > len + 0.05) { best = w; len = u; }
+      }
+      moon.t += best;
+      (moon as unknown as { place(): void }).place();
+      if (a?.petal && p.grounded) p.y = this.platformById(on!)!.y;
+      w5.last = { x: p.x, y: p.y };
+    }
+  }
+
+  /**
+   * Dot's tug (w5Rude.ts Tug), asked for the way the game asks: from every reached floor it hangs over he stands still by its ribbon until
+   * she has pulled the drawer out, or the cloth off. And the thirsty flower: he stays by it until the butler's pours have it standing. True
+   * when one of them changed the way on
+   */
+  private workRude(): boolean {
+    const rude = REACH_W5.tug ? this.w5<{ view: { w: RudeRows; tugs: readonly TugState[]; thirsty: readonly ThirstyState[] } }>('rude') : null;
+    if (!rude) return false;
+    const sim = this.sim, w = rude.view.w;
+    let changed = false;
+    const by = (x: number, y: number, reach: number) => [...this.reached.values()].find((q) => q.kind === 'p' && Math.abs(q.y! - y) < 4 && q.b! >= x - reach && q.a! <= x + reach);
+    const stay = (x: number, y: number, reach: number, secs: number, done: () => boolean): boolean => {
+      const a = by(x, y, reach);
+      if (!a) return false;
+      sim.stand(Math.max(a.a!, Math.min(a.b!, x)), a.y!);
+      this.setPieces(a.id, undefined);
+      for (let f = 0; f < secs / DT && !done() && !sim.died; f++) { sim.frame(); this.frames++; }
+      if (done()) { this.openArea.clear(); changed = true; }
+      return done();
+    };
+    (w.tugs ?? []).forEach((g, i) => {
+      if (g.refuse || this.tugged.has(i) || !by(g.x, g.y, TUG.reach - 20)) return;
+      if (stay(g.x, g.y, TUG.reach - 20, 20, () => tugOut(rude.view.tugs[i]))) this.tugged.add(i);
+      this.notes.push(`tug ${g.id ?? i} at x ${Math.round(g.x)}: ${this.tugged.has(i) ? 'pulled' : 'NOT pulled'}`);
+    });
+    (w.thirsty ?? []).forEach((f, i) => {
+      if (this.bloomed.has(i) || !by(f.x, f.y, 200)) return;
+      if (stay(f.x, f.y, 200, 90, () => bloomUp(rude.view.thirsty[i]))) this.bloomed.add(i);
+      this.notes.push(`the thirsty flower at x ${Math.round(f.x)}: ${this.bloomed.has(i) ? 'stands' : 'does NOT stand'}`);
+    });
+    return changed;
   }
 
   // ───────────── a move ─────────────
@@ -1203,6 +1327,12 @@ export class RealReach {
         const edge = d > 0 ? B : A;
         for (const k of [2, 30, 80]) for (const db of [undefined, 10]) viaMoves.push({ start: clampAB(edge - d * (k + 40)), takeoff: clampAB(edge - d * k), dir: d, dbl: db, glide: true, aim: aimFor(ux), via: i });
         viaMoves.push({ start: clampAB(edge - d * 60), takeoff: null, dir: d, glide: true, aim: aimFor(ux), via: i });
+        // (a pot on his own floor, away from its ends: a run at it and up into it, the leaf held; 5-5, ENG-W5D)
+        if (REACH_W5.pot && i >= this.steamFrom && ux > A + 90 && ux < B - 90) {
+          const on: MoveSpec[] = [];
+          for (const db of [undefined, 10]) for (const e of [1, -1] as const) on.push({ start: clampAB(ux - e * 120), takeoff: clampAB(ux - e * 60), dir: e, dbl: db, glide: true, aim: aimFor(ux), via: i });
+          viaMoves.unshift(...on);
+        }
       }
       // by way of the moss: walked off either end onto the slide, the leaf held or not (the slide plays itself; at a lip a held move
       // presses as it is thrown: run())
@@ -1302,10 +1432,11 @@ export class RealReach {
   /** every place not reached yet: each platform's parts not walked yet (and not buried under a block), trunks, lianas, ropes, mushrooms */
   private openTargets(): Target[] {
     const sim = this.sim;
+    this.wholeCrumble();
     const out: Target[] = [];
     for (const pl of sim.platforms) {
       // (a closing orchid shut just now opens again: it is still somewhere to get to)
-      if (pl.broken && pl.art !== 'orchid' && !this.padOf(pl.id)) continue; // (nor a leaf of the web's: ENG-W5E, padOf)
+      if (pl.broken && pl.art !== 'orchid' && !this.comes(pl.id)) continue; // (nor a leaf of the web's, ENG-W5E; nor what else of World 5's comes and goes, ENG-W5D)
       if (pl.type === 'bouncy') {
         if (!this.reached.has(`b${pl.id}`)) out.push({ key: `b${pl.id}`, kind: 'b', x0: pl.x, x1: pl.x + pl.width, y: pl.y, id: pl.id });
         continue;
@@ -1380,11 +1511,7 @@ export class RealReach {
     const crosses = (w: { x: number; width: number }) => (span.length ? w.x < Math.max(...span) + 19 && w.x + w.width > Math.min(...span) - 19 : Math.abs(w.x - x) < 900);
     const zones = (sim.stage.zones ?? []).filter((z) => z.kind === 'wind' && z.x0 < x + 1200 && z.x1 > x - 1200);
     const surges: Array<{ surge: { pour: number; ease: number; quiet: number; offset: number } }> = (sim.w4?.w4?.falls ?? []).filter((w: { surge?: unknown; plug?: unknown; x: number; width: number }) => w.surge && !w.plug && crosses(w));
-    // World 5's closing orchids near where the move starts or ends (w5Kit orchidAt: open, then closing, still a ledge)
-    const ax0 = a.kind === 'p' ? a.a! : x, ax1 = a.kind === 'p' ? a.b! : x;
-    const near = (ox: number) => (ox > ax0 - 420 && ox < ax1 + 420) || (!!target && ox > target.x0 - 300 && ox < target.x1 + 300);
-    const orchids: Array<{ x: number; period: number; open: number; offset: number; platformId?: number }> = (sim.e.w5?.w5?.orchids ?? []).filter((o: { x: number }) => near(o.x));
-    if (!zones.length && !surges.length && !orchids.length) return;
+    if (!zones.length && !surges.length) return;
     // how long it stays calm from t: until the next gust blows (its warning is still calm)
     const calmFor = (t: number) => {
       let m = 4;
@@ -1398,12 +1525,6 @@ export class RealReach {
         const T = q.pour + q.ease + q.quiet;
         const c = cyclePos(t, q.offset, T);
         m = Math.min(m, c >= q.pour + q.ease * 0.7 ? T - c : 0);
-      }
-      // an orchid: how long it still holds him (open, then the closing shiver)
-      for (const o of orchids) {
-        const c = cyclePos(t, o.offset, o.period);
-        const hold = o.open + ORCHID.tell;
-        m = Math.min(m, c < hold ? hold - c : 0);
       }
       return m;
     };
@@ -1419,11 +1540,6 @@ export class RealReach {
       }
     }
     sim.t = best;
-    // (and the orchids are as they are at that moment from the very first frame of the move)
-    for (const o of orchids) {
-      const pl = o.platformId !== undefined ? this.platformById(o.platformId) : undefined;
-      if (pl) pl.broken = !orchidAt(o as Orchid, best).solid;
-    }
   }
 
   // ───────────── World 4's pieces ─────────────
@@ -1511,7 +1627,10 @@ export class RealReach {
       if (!come()) { this.notes.push(`the chair for the ledge at x ${Math.round(L.x)} never came`); continue; }
       let end: Anchor | null = null;
       for (let up = 0, f = 0; f < 8 / DT && !sim.died && !end; f++) {
-        const p = sim.p, { back } = chairParts(row, come()!), dx = (back.x0 + back.x1) / 2 - p.x;
+        // (a one-screen room begun again takes its chair back to where it started: this try is over; 5-9, ENG-W5D)
+        const chair = come();
+        if (!chair) break;
+        const p = sim.p, { back } = chairParts(row, chair), dx = (back.x0 + back.x1) / 2 - p.x;
         if (p.grounded && Math.abs(p.y - L.y) < 3) { const pl = this.platformById(sim.standingOn); if (pl) end = this.standAnchor(pl, p.x); break; }
         if (p.grounded && Math.abs(p.y - back.y) < 3) { up = 1; sim.frame({ ...go(d), jump: true, press: true }); }
         else if (up && !p.grounded) { const u = up++ * DT; sim.frame({ ...go(d), jump: u < 0.26 || u > 0.31, press: u > 0.31 && u < 0.31 + DT * 1.5 }); }
@@ -1530,6 +1649,8 @@ export class RealReach {
   /** stand still where Dot picks a knot, and on a frond's spot, wherever those spots have been reached */
   private workPieces(): boolean {
     const sim = this.sim;
+    // (each in turn, all of them; ENG-W5D)
+    if ([this.workRude(), this.workMoon(), this.workRail()].some(Boolean)) return true;
     const w4 = sim.w4?.w4;
     if (!w4) return false;
     let changed = false;
@@ -1713,6 +1834,9 @@ export class RealReach {
       if (c.collected) continue;
       this.waitAtStump(c);
       if (c.collected) continue;
+      this.creepFor(c); // (ENG-W5D)
+      if (!c.collected) this.fromTray(c); // (ENG-W5D)
+      if (c.collected) continue;
       const places = [...this.reached.values()].filter((a) => this.bound(a, t));
       places.sort((p, q) => distTo(p, c) - distTo(q, c));
       for (const a of places.slice(0, this.opts.deepPlaces * 2)) {
@@ -1731,10 +1855,138 @@ export class RealReach {
   private waitAtStump(c: Collectible) {
     const w5 = this.sim.e.w5 as unknown as { w5?: { stumps?: Array<{ x: number; y: number; petalId?: number }> } } | null;
     const st = w5?.w5?.stumps?.find((q) => q.petalId === c.id);
-    if (!st) return;
+    if (!st) return this.waitAtNote(c);
     const a = [...this.reached.values()].find((q) => q.kind === 'p' && Math.abs(q.y! - st.y) < 2 && st.x >= q.a! && st.x <= q.b!);
     if (!a) return;
     this.sim.stand(st.x, a.y!);
+    for (let f = 0; f < 30 * 6 && !c.collected; f++) { this.sim.frame(); this.frames++; }
+  }
+
+  /**
+   * The moonflowers whose steps stay once they are lit (w5Moon.ts): under a dark one he stands near its first step till Flicker has lit all three; from the
+   * great one he walks away, on and on, and its steps open ahead of his feet. True when a step came
+   */
+  private litMoons = new Set<Moon>();
+  private workMoon(): boolean {
+    const moon = REACH_W5.moon ? this.w5<W5Moon>('moon') : null, sim = this.sim;
+    let changed = false;
+    (moon?.moons ?? []).forEach((m, i) => {
+      if ((!m.dark && !m.follow) || this.litMoons.has(m)) return;
+      const first = m.steps[0], dir = m.steps[m.steps.length - 1].x >= first.x ? 1 : -1, at = m.dark ? first.x - dir * (first.w / 2 + 60) : m.x + dir * 40;
+      const a = [...this.reached.values()].find((q) => q.kind === 'p' && Math.abs(q.y! - (m.dark ? first.y : m.y)) < 200 && at >= q.a! - 30 && at <= q.b! + 30);
+      if (!a) return;
+      sim.stand(Math.max(a.a!, Math.min(a.b!, at)), a.y!);
+      this.setPieces(a.id, undefined);
+      const done = () => (m.dark ? moon!.dark[i]!.lit >= m.steps.length : moon!.follow[i]!.opened.every((t) => t >= 0));
+      for (let f = 0; f < 20 / DT && !done() && !sim.died; f++) { sim.frame(m.dark ? {} : dir > 0 ? { right: true } : { left: true }); this.frames++; }
+      this.notes.push(`the ${m.dark ? 'dark' : 'great'} flower at x ${Math.round(m.x)}: its steps ${done() ? 'are lit' : 'are NOT all lit'}`);
+      if (!done()) return;
+      this.litMoons.add(m);
+      this.openArea.clear();
+      changed = true;
+    });
+    return changed;
+  }
+
+  /** a trolley on a rail (w5Kit.ts stepRail; 5-6): its rail's row, and where it is now */
+  private rails(): Array<{ tr: Trolley; at: () => number }> {
+    if (!REACH_W5.rail) return [];
+    const w = this.sim.e.w5 as unknown as { trolleyView?: ReadonlyArray<{ tr: Trolley; st: { x: number } }> } | null;
+    return (w?.trolleyView ?? []).flatMap((q, i) => (q.tr.rail ? [{ tr: q.tr, at: () => w!.trolleyView![i].st.x }] : []));
+  }
+  private ridden = new Set<string>();
+  /** a place he got to on the bank that holds x (the trolley, come to meet him, may stand in the way of the rest of it) */
+  private onBank(tr: Trolley, x: number): Anchor | undefined {
+    return [...this.reached.values()].find((n) => { const pl = n.kind === 'p' && Math.abs(n.y! - tr.y) < 2 ? this.platformById(n.id) : undefined; return !!pl && x >= pl.x && x <= pl.x + pl.width; });
+  }
+  /** put him on a rail trolley's tray where it stands at the bank he comes from (`side`: that bank); its top's platform, or null */
+  private onTray(q: { tr: Trolley; at: () => number }, side: -1 | 1): Platform | null {
+    const sim = this.sim, tr = q.tr, bank = side < 0 ? tr.rail!.x0 - 30 : tr.rail!.x1 + 30;
+    const a = this.onBank(tr, bank);
+    const body = tr.body === undefined ? undefined : this.platformById(tr.body);
+    if (!a || !body) return null;
+    // (he waits on the bank for it: it comes back over for him)
+    sim.stand(Math.max(a.a!, Math.min(a.b!, bank + side * 120)), tr.y);
+    let still = 0, was = q.at();
+    for (let f = 0; f < 40 / DT && still < 20; f++) { sim.frame(); this.frames++; still = Math.abs(q.at() - was) < 0.01 && Math.abs(q.at() - bank) < 200 ? still + 1 : 0; was = q.at(); }
+    if (still < 20) return null;
+    sim.stand(body.x + body.width / 2, body.y);
+    (sim.e.w5 as unknown as { last: { x: number; y: number } }).last = { x: sim.p.x, y: sim.p.y };
+    return body;
+  }
+  /** he steps onto a rail trolley's tray and stands: it carries him over the gap, and he walks off on the far bank. True when that found somewhere new */
+  private workRail(): boolean {
+    const sim = this.sim;
+    let found = false;
+    for (const q of this.rails()) for (const side of [-1, 1] as const) {
+      const key = `rail${Math.round(q.tr.rail!.x0)}${side}`, from = side < 0 ? q.tr.rail!.x0 - 30 : q.tr.rail!.x1 + 30;
+      const a = this.onBank(q.tr, from);
+      if (!a || this.ridden.has(key)) continue;
+      this.ridden.add(key);
+      const body = this.onTray(q, side);
+      if (!body) { this.notes.push(`the rail at x ${Math.round(q.tr.rail!.x0)}: its trolley never came to him`); continue; }
+      const over = side < 0 ? q.tr.rail!.x1 : q.tr.rail!.x0;
+      for (let f = 0; f < 40 / DT && !sim.died && (sim.p.x - over) * -side < 0; f++) { sim.frame(); this.frames++; }
+      let end: Anchor | null = null;
+      for (let f = 0; f < 3 / DT && !sim.died && !end; f++) {
+        sim.frame(side < 0 ? { right: true } : { left: true });
+        this.frames++;
+        const pl = sim.p.grounded && sim.standingOn !== body.id && sim.standingOn >= 0 ? this.platformById(sim.standingOn) : undefined;
+        if (pl && pl.id !== q.tr.seatId) end = this.standAnchor(pl, sim.p.x);
+      }
+      this.notes.push(`the rail at x ${Math.round(q.tr.rail!.x0)} from its ${side < 0 ? 'left' : 'right'}: ${end ? `over to ${end.key}` : 'NOT over'}`);
+      if (!end) continue;
+      const fresh = !this.reached.has(end.key);
+      this.add(end, a.key);
+      this.flushPending();
+      if (fresh) found = true;
+    }
+    return found;
+  }
+  /** a pickup over a rail's gap: he rides under it and jumps as he comes to it */
+  private fromTray(c: Collectible) {
+    for (const q of this.rails()) {
+      const r = q.tr.rail!;
+      if (c.x < r.x0 - 60 || c.x > r.x1 + 60 || c.y > q.tr.y || c.y < q.tr.y - 330) continue;
+      for (const side of [-1, 1] as const) for (const dbl of [undefined, 10]) for (const early of [10, 40, -10]) {
+        if (c.collected) return;
+        if (!this.onTray(q, side)) break;
+        const sim = this.sim, d = -side;
+        let f = 0;
+        for (; f < 30 / DT && !sim.died && !c.collected && (c.x - sim.p.x) * d > early; f++) { sim.frame(); this.frames++; }
+        for (let u = 0; u < 45 && !sim.died && !c.collected; u++) { const dx = c.x - sim.p.x; sim.frame({ press: u === 0 || u === dbl, jump: u !== (dbl ?? 0) - 1, ...(Math.abs(dx) > 12 ? (dx > 0 ? { right: true } : { left: true }) : {}) }); this.frames++; }
+      }
+    }
+  }
+
+  /** a pickup under a long tablecloth (w5Rude.ts Cloth; 5-6): in at either end, the slide down held, creeping, and still a moment beside a hidden one */
+  private creepFor(c: Collectible) {
+    const rude = REACH_W5.creep ? this.w5<{ view: { w: RudeRows } }>('rude') : null, sim = this.sim;
+    for (const q of rude?.view.w.cloths ?? []) {
+      if (c.x < q.x0 || c.x > q.x1 || Math.abs(c.y + 26 - q.y) > 40) continue;
+      for (const d of [1, -1] as const) {
+        const at = d > 0 ? q.x0 - 40 : q.x1 + 40;
+        const a = [...this.reached.values()].find((n) => n.kind === 'p' && Math.abs(n.y! - q.y) < 2 && at >= n.a! - 20 && at <= n.b! + 20);
+        if (!a || c.collected) continue;
+        sim.stand(Math.max(a.a!, Math.min(a.b!, at)), q.y);
+        const go = d > 0 ? { right: true } : { left: true };
+        let still = 0;
+        for (let f = 0; f < 30 * 30 && !sim.died && !c.collected && (sim.p.x - (d > 0 ? q.x1 : q.x0)) * d < 20; f++) {
+          const by = Math.abs(sim.p.x - c.x) < 8 && still < 90;
+          if (by) still++;
+          sim.frame(by ? { down: true } : { down: true, ...go });
+          this.frames++;
+        }
+      }
+    }
+  }
+
+  /** the note on the camp's empty chair (w5Rude.ts NoteChair: past it, it stays; stopped by it, Dot brings it him): he stands still there (ENG-W5D) */
+  private waitAtNote(c: Collectible) {
+    const n = REACH_W5.note ? this.w5<{ view: { w: RudeRows } }>('rude')?.view.w.noteChairs?.find((q) => q.note === c.id) : undefined;
+    const a = n && [...this.reached.values()].find((q) => q.kind === 'p' && Math.abs(q.y! - n.y) < 2 && n.x >= q.a! && n.x <= q.b!);
+    if (!n || !a) return;
+    this.sim.stand(n.x, a.y!);
     for (let f = 0; f < 30 * 6 && !c.collected; f++) { this.sim.frame(); this.frames++; }
   }
 
@@ -1864,27 +2116,34 @@ export class RealReach {
     }
     // what the level check says he can stand on and the moves above have not found: tried again, harder, from the places nearest it
     this.notes.push(`explore: ${this.trials} moves, ${this.frames} frames`);
-    // (and every trunk, liana, rope and mushroom not got to yet, since a way to those ledges may go by one)
-    for (let pass = 0; pass < 2; pass++) {
-      let found = false;
-      for (const t of this.openTargets()) {
-        if (t.kind === 'p' || t.kind === 'b' ? !this.opts.claimed?.has(t.id!) : false) continue;
-        // (a sliver of a platform already stood on elsewhere is left: the level check knows platforms, not the stretches walls cut)
-        if (t.kind === 'p' && t.x1 - t.x0 < 150 && [...this.reached.values()].some((a) => a.kind === 'p' && a.id === t.id)) continue;
-        const near = [...this.reached.values()].filter((a) => this.bound(a, t));
-        near.sort((p, q) => gapToTarget(p, t) - gapToTarget(q, t));
-        for (const a of near.slice(0, this.opts.deepPlaces)) {
-          this.failed.get(a.key)?.delete(t.key);
-          if (this.tryTarget(a, t, this.opts.deepMoves)) break;
+    // (going for a pickup can find a place nothing had got to: the ways on from there are looked for in turn, and what lies along them; 5-5, ENG-W5D)
+    for (let again = 0; again < 6; again++) {
+      const had = this.reached.size;
+      // (and every trunk, liana, rope and mushroom not got to yet, since a way to those ledges may go by one)
+      for (let pass = 0; pass < 2; pass++) {
+        let found = false;
+        for (const t of this.openTargets()) {
+          if (t.kind === 'p' || t.kind === 'b' ? !this.opts.claimed?.has(t.id!) : false) continue;
+          // (a sliver of a platform already stood on elsewhere is left: the level check knows platforms, not the stretches walls cut)
+          if (t.kind === 'p' && t.x1 - t.x0 < 150 && [...this.reached.values()].some((a) => a.kind === 'p' && a.id === t.id)) continue;
+          const near = [...this.reached.values()].filter((a) => this.bound(a, t));
+          near.sort((p, q) => gapToTarget(p, t) - gapToTarget(q, t));
+          for (const a of near.slice(0, this.opts.deepPlaces)) {
+            this.failed.get(a.key)?.delete(t.key);
+            if (this.tryTarget(a, t, this.opts.deepMoves)) break;
+          }
+          if (!this.stillOpen(t)) found = true;
         }
-        if (!this.stillOpen(t)) found = true;
+        if (!found) break;
+        this.giveUps.clear();
+        this.explore();
       }
-      if (!found) break;
-      this.giveUps.clear();
+      this.notes.push(`deep: ${this.trials} moves, ${this.frames} frames`);
+      this.collect();
+      if (this.reached.size === had) break;
+      this.requeue();
       this.explore();
     }
-    this.notes.push(`deep: ${this.trials} moves, ${this.frames} frames`);
-    this.collect();
     this.notes.push(`collect: ${this.trials} moves, ${this.frames} frames`);
     const { traps, dieOnly } = this.opts.traps ? this.findTraps() : { traps: [], dieOnly: [] };
     const exitPl = this.exitPlatform();

@@ -246,7 +246,7 @@ export class W5Rooms {
   crowd: { room: number; t: number; rate: number; made: Try; others: Try[]; secs: number; /** where in the try that made it he begins (s) */ from: number; home: { x: number; y: number; facing: 1 | -1 }; alone: boolean } | null = null;
   private crowdDone = false;
   /** the room he left last, and how long ago (s) */
-  private left = { room: -1, t: 0 };
+  left = { room: -1, t: 0 };
   /** WHERE A LINE IS SAID (GuideLine.room, ENG-W5T): the room he is in, or the way between two rooms (-1, then -2, ...: each its own place) */
   here = -1;
   private halls = 1;

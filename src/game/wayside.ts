@@ -33,10 +33,10 @@ export type WayFlag = 'L' | 'H' | 'I' | 'J' | 'K' | 'M' | 'N' | 'P' | 'F';
 export type HurtThing = 'tea';
 /** a thing a line may name where the level lays it (HurtWay.where), read from the level's own pieces */
 export type LaidThing = 'web' | 'cake';
-export function laidThings(w5: { web?: unknown; sheets?: readonly unknown[]; cocoons?: readonly unknown[]; cakes?: readonly unknown[]; feast?: unknown } | undefined): LaidThing[] {
+export function laidThings(w5: { web?: unknown; feast?: unknown } | undefined): LaidThing[] {
   const out: LaidThing[] = [];
-  if (w5?.web || w5?.sheets?.length || w5?.cocoons?.length) out.push('web');
-  if (w5?.cakes?.length || w5?.feast) out.push('cake');
+  if (w5?.web) out.push('web');
+  if (w5?.feast) out.push('cake');
   return out;
 }
 /** the asides after a fall: a world's pool in its order (WorldWay.each); one a stage: H */
@@ -180,15 +180,17 @@ export const WAYSIDE: Record<number, WorldWay> = {
     ],
   },
   // silk, a table set for two, and a letter in a pouch
-  // 2 Don't Sit · 3 Closing Orchids · 4 Silk Bridges · 5 Caught in Silk · 6 Meeca's Messages · 7 Don't Touch the Silk · 8 Up the Bloom Trees · 9 The Queen's Garden
+  // 2 Don't Sit · 3 Not One Crumb · 4 Silk Bridges · 5 Caught in Silk · 6 Meeca's Messages · 7 Don't Touch the Silk · 8 Up the Bloom Trees · 9 The Queen's Garden
   5: {
     stages: {
-      2: pokey('start', 'I keep thinking about that table, set for two. A trap only needs one cup.'),
-      3: petal('start', 'The orchids fold shut as he passes, one after another, like doors closing down a hall.'),
-      4: dot('half', 'It\'s a bridge. It\'s a lovely bridge. I\'m not admiring it. You\'re not admiring it.'),
-      // (5-5 is the golden orchid posts now, direct/level55.ts: no silk, no tally marks; the old stage's line went with it)
-      // (6: halfway, on calm ground after the first ride (H4's first stretch, before the rest's panel: direct/level46.ts sets its exit
-      //  so the bar's halfway falls there), never at the start: the lead's ruling 12-17; no dive moment exists)
+      // (halfway, the table long behind him: at the start 5-2's own lines came in over it and it was said twice; the lead, 12-22)
+      2: pokey('half', 'I keep thinking about that table, set for two. A trap only needs one cup.'),
+      3: petal('half', 'Somebody baked all night for this. Nobody came.'),
+      // (5-4: its story is the level's own lines, direct/level54.ts; the silk bridges' line went with them, 12-22)
+      // (5-5 "The Golden Dare", direct/level55.ts: as the light has turned to dusk, on the bough after four teapots and before the web, a quiet stretch.
+      //  The lead's words, 12-22)
+      5: dotOn('light:dusk', 'My aunt nested in a teapot once. Very warm.'),
+      // (5-6 is the tables and the butlers now, direct/level56.ts: its story is the level's own lines; the carved reply's line went with the old one)
       // (7: her pouch, the plant for the scene that explains it. It was 5-8's; 5-8 carries no aside now and 5-7's old one was about humming
       //  threads the new stage hasn't got, so it moved here word for word: the lead's ruling, 12-22)
       7: dot('half', 'I\'m just checking it\'s still there. It\'s still there... I\'m going to check again.'),

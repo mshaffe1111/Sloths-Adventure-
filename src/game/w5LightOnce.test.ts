@@ -22,6 +22,7 @@ function canvas(): Cv {
 }
 (globalThis as unknown as { document: { createElement: () => Cv; addEventListener(): void } }).document = { createElement: canvas, addEventListener() {} };
 const { drawLightBehind, drawLightRow } = await import('./w5LightLook.ts');
+const { drawW5Light } = await import('./w5Look.ts');
 
 const VW = 440, VH = 952, mix = (k = 0, a = 'gold', b = 'dusk') => ({ a, b, k }) as Parameters<typeof drawLightBehind>[3];
 const screen = () => { const cv = canvas(); return { cv, ctx: cv.getContext() as CanvasRenderingContext2D, draws: () => cv.calls.filter((c) => c === 'fill' || c === 'fillRect' || c.startsWith('drawImage')) }; };
@@ -41,6 +42,19 @@ test('the wash and the vignette under it are one picture on the screen, made aga
   const t = screen();
   drawLightRow(t.ctx, VW, VH, mix(), 1);
   assert.deepEqual(t.draws(), ['fill']);
+});
+
+test('at rest the wash is laid pixel for pixel at the size of the screen, not stretched over it each frame; while the light passes it is stretched, as before', () => {
+  const vig = { pic: canvas() as unknown as HTMLCanvasElement, key: 'still' }, s = screen(), k = 1.5;
+  Object.assign(s.ctx, { getTransform: () => ({ a: k, b: 0, c: 0, d: k, e: 0, f: 0 }) });
+  const laid = (m = mix()) => { const n = s.draws().length; drawLightRow(s.ctx, VW, VH, m, 1, [], { x: 0, y: 0 }, vig); const d = s.draws().slice(n); assert.equal(d.length, 1); return d[0]; };
+  const full = `drawImage:${Math.round(VW * k)}x${Math.round(VH * k)}`;
+  const seen = Array.from({ length: 8 }, () => laid());
+  assert.notEqual(seen[0], full);
+  assert.deepEqual(seen.slice(4), Array(4).fill(full));
+  assert.equal(bakes(() => laid()) - 1, 0, 'kept');
+  // (every frame another light: never one made for a single frame)
+  for (let i = 1; i <= 10; i++) assert.notEqual(laid(mix(i / 32)), full);
 });
 
 test("the sun's glow and its three beams are one picture on the screen, composed a few times a second and when the sun sinks", () => {
@@ -83,4 +97,22 @@ test('by height (lightBy): the wash changes as he climbs and is still one pictur
   const d = screen();
   drawLightBehind(d.ctx, VW, VH, up(0.7), 10);
   assert.deepEqual(d.draws(), []);
+});
+
+test("the older light (5-2 to 5-4): vignette, glow and wash are two pictures in the gold, one at dusk, made again only when the view or the light changes", () => {
+  const vig = { pic: canvas() as unknown as HTMLCanvasElement, key: 'v1' };
+  const pics = (mood: 'gold' | 'dusk' | 'twilight', u: typeof vig | null, t = 1) => { const s = screen(); drawW5Light(s.ctx, VW, VH, mood, t, u); return s.draws().map((c) => c.split(':')[0]); };
+  // (the gold's three drifting beams are laid into the second)
+  assert.deepEqual(pics('gold', vig), ['drawImage', 'drawImage']);
+  const only = (f: () => void) => bakes(f) - 1; // (the screen itself)
+  assert.equal(only(() => pics('gold', vig)), 0, 'kept');
+  assert.equal(only(() => pics('gold', vig, 1.4)), 0, 'kept for a few frames');
+  assert.equal(only(() => pics('gold', vig, 1.6)), 1, 'the beams have drifted: that one made again');
+  assert.ok(only(() => pics('gold', { ...vig, key: 'v2' })) > 0, 'the view or its vignette changes: made again');
+  assert.deepEqual(pics('dusk', vig), ['drawImage']);
+  assert.deepEqual(pics('twilight', vig), ['drawImage']);
+  assert.equal(only(() => pics('twilight', vig)), 0, 'kept');
+  // (no vignette given: the layers alone, as before)
+  assert.deepEqual(pics('gold', null), ['fill', 'fill', 'fill', 'fill', 'fill']);
+  assert.deepEqual(pics('dusk', null), ['fill']);
 });

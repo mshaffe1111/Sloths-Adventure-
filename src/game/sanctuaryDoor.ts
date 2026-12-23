@@ -1,4 +1,4 @@
-import { safeLabelX } from './labelSafe.ts';
+import { halfOnScreen, safeLabelX } from './labelSafe.ts';
 import { FONT_UI } from './fonts.ts';
 /**
  * The way out at the end of a stage: each world's own painted gate (stageArt.ts drawGateArt, hf-art-stage 2026-10-29, VI-10), shut while
@@ -8,7 +8,7 @@ import { FONT_UI } from './fonts.ts';
  * The origin of the call is the old door's origin (its ground 24 below it), so the stage generator, the door-reach test (rules.ts) and
  * the camera are unchanged.
  */
-import { drawGateArt, GATE_H } from './stageArt.ts';
+import { drawGateArt, GATE_H, gateWidth } from './stageArt.ts';
 
 /** where the gate's ground-centre lands relative to the call's origin */
 const BASE_Y = 24;
@@ -65,23 +65,43 @@ function missingPlate(ctx: CanvasRenderingContext2D, n: number) {
   ctx.restore();
 }
 
-/** the open door calls "Touch the door!" until he has touched it: once he is in it the call is done (ENG-34L; 34Y's finding, the call
- *  stayed over him through 3-4's whole exit replay), on every stage; a shut door never calls (its plate speaks) */
-export const doorCallShown = (door: { isLocked?: boolean; touched?: boolean }): boolean => !door.isLocked && !door.touched;
+/** the open door calls "Touch the door!" while he is on its own floor, until he has touched it: once he is in it the call is done (ENG-34L; 34Y's finding, the
+ *  call stayed over him through 3-4's whole exit replay), on every stage; a shut door never calls (its plate speaks). From any other floor the words said
+ *  "touch it" of a door he could not get to yet (5-9: from two rooms before it, half behind the progress bar; the lead, 12-23) */
+export const doorCallShown = (door: { isLocked?: boolean; touched?: boolean; here?: boolean }): boolean => !door.isLocked && !door.touched && !!door.here;
+
+/** a door's floor lies this far under the exit item (px), on every stage */
+export const DOOR_FLOOR = 30;
+/** the floor a door at (x, y) stands on, all of it: every top at its height that joins on to the one under it (px) */
+export function doorFloor(platforms: ReadonlyArray<{ x: number; y: number; width: number }>, x: number, y: number): { x0: number; x1: number; y: number } | null {
+  const top = y + DOOR_FLOOR, line = platforms.filter((q) => Math.abs(q.y - top) <= 8), under = line.find((q) => x >= q.x && x <= q.x + q.width);
+  if (!under) return null;
+  let x0 = under.x, x1 = under.x + under.width;
+  for (let more = true; more; ) {
+    more = false;
+    for (const q of line) if (q.x <= x1 + 2 && q.x + q.width >= x0 - 2 && (q.x < x0 || q.x + q.width > x1)) { x0 = Math.min(x0, q.x); x1 = Math.max(x1, q.x + q.width); more = true; }
+  }
+  return { x0, x1, y: top };
+}
+/** does he, his feet at (x, y), stand on it (his body half over its end counts)? */
+export const onDoorFloor = (f: ReturnType<typeof doorFloor>, x: number, y: number): boolean => !f || (Math.abs(y - f.y) <= 12 && x >= f.x0 - 20 && x <= f.x1 + 20);
 
 /**
  * Draw the gate with its ground-centre BASE_Y below the call's origin. `locked` = shut (the stage's goal is not done yet). `world` picks
  * the world's gate.
  */
-export function drawSanctuaryDoor(ctx: CanvasRenderingContext2D, time: number, locked: boolean, _missing?: number, world = 1, touched = false) {
+export function drawSanctuaryDoor(ctx: CanvasRenderingContext2D, time: number, locked: boolean, _missing?: number, world = 1, touched = false, here = false) {
   if (!drawGateArt(ctx, world, BASE_Y, locked, time)) return;
-  if (!doorCallShown({ isLocked: locked, touched })) {
+  if (!doorCallShown({ isLocked: locked, touched, here })) {
     // (shut: its plate, how many are still missing, is drawn over Pokey with the other words in play: drawDoorPlate, engine.ts drawPopups;
     // touched: he is in the way through, and the call is done)
     // A shut gate says nothing more here: the HUD already shows "Sanctuary sealed", and the text used to collide with it near the top
     // of the screen.
     return;
   }
+  // (the words come with the door: labelSafe.ts halfOnScreen)
+  const half = gateWidth(world) / 2;
+  if (!halfOnScreen(ctx, -half, BASE_Y - GATE_H, half, BASE_Y)) return;
   const bounce = Math.sin(time * 5) * 4;
   ctx.save();
   ctx.font = `bold 15px ${FONT_UI}`;
