@@ -22,8 +22,10 @@ import { inSight } from '../w5Sight.ts';
 const SEE = 560, HEAR = 760, FLY = 0.8, PAST = 170, RIDDEN = 120;
 /** how long each line stays up (s) */
 const SAY_S = 4;
+/** he stands by pot n (`pot:1` on, in their order): on its own floor, this near its middle (px). A moment a line may wait for; it goes as he goes */
+export const POT_BY = 330;
 /** keepCard's times (s) */
-const CARD = { each: 0.5, after: 15 } as const;
+const CARD = { each: 0.5, after: 15, past: 420, again: 45 } as const;
 /** his satchel's mouth, from his middle (px behind him, the way he faces) and his feet (px up), standing and crouched, measured on his
  *  painted frames: where a picked orchid goes, and where the ones he carries peep out */
 const SATCHEL = { back: 13, up: 33, duckBack: 18, duckUp: 27 } as const;
@@ -73,9 +75,14 @@ export class DarePiece implements StagePiece {
   /**
    * THE POST'S CARD GOES WITH ITS ORCHID: it is about the golden one in front of him, and it came back 8 s after he had picked it, beside the bare
    * stump, and again 1,500 px on (READ-1, 12-23: a story line had pushed it aside to wait, and one word that it was done came too soon). So for
-   * `CARD.after` s once none stands in his sight any more, every `CARD.each`, the word goes again: up or waiting, it is done
+   * `CARD.after` s once none is near him any more (picked, or `CARD.past` px behind; a hop never counts as gone), every `CARD.each`, the word goes
+   * again: up or waiting, it is done. Whoever has picked none hears it once more at a later one, `CARD.again` s on
    */
   private cardOut = Infinity;
+  private told = false;
+  private by: boolean[] = [];
+  /** since the card was first said (s) */
+  private since = 0;
   private keepCard(dt: number, h: PieceHost, inView: boolean): void {
     if (inView) { this.cardOut = 0; return; }
     if (this.cardOut >= CARD.after) return;
@@ -85,7 +92,8 @@ export class DarePiece implements StagePiece {
 
   step(dt: number, h: PieceHost): void {
     const p = h.player, mid = (this.mid = heroMid(p)), feet = heroFeet(p);
-    this.keepCard(dt, h, this.laid.posts.some((q, i) => !q.wilted && this.posts[i].phase === 'whole' && inSight(p, q.x, q.y, SEE)));
+    this.keepCard(dt, h, this.laid.posts.some((q, i) => !q.wilted && this.posts[i].phase === 'whole' && q.x - mid < SEE && mid - q.x < CARD.past));
+    this.since += dt;
     for (const f of this.flights) f.t += dt;
     if (this.flights.some((f) => f.t >= FLY)) this.flights = this.flights.filter((f) => f.t < FLY);
 
@@ -103,7 +111,11 @@ export class DarePiece implements StagePiece {
         p.facing = -side as 1 | -1;
       }
       if (inSight(p, post.x, post.y, SEE)) {
-        if (!post.wilted && r.s.phase === 'whole') h.tip?.('tip:w5.post', DARE_TEACH.post, SAY_S);
+        if (!post.wilted && r.s.phase === 'whole') {
+          // (asked every frame: while he is still gliding in, the engine says nothing yet; each key once a stage)
+          if (!this.told) { this.told = true; this.since = 0; }
+          h.tip?.(!this.count.picked && this.since > CARD.again ? 'tip:w5.post:again' : 'tip:w5.post', DARE_TEACH.post, SAY_S);
+        }
         if (post.wilted && r.s.phase === 'bare' && carries > 0) h.tip?.('tip:w5.plant', DARE_TEACH.plant, SAY_S);
       }
       if (!post.wilted && saved && r.s.phase === 'whole' && Math.abs(mid - post.x) > PAST && !this.posts.some((q, k) => k !== i && q.phase !== 'whole' && !this.laid.posts[k].wilted)) h.moment?.(DARE_MOMENTS.kept);
@@ -126,6 +138,8 @@ export class DarePiece implements StagePiece {
     });
 
     this.laid.steams.forEach((s, i) => {
+      const by = p.grounded && Math.abs(s.x - mid) < POT_BY && Math.abs(feet - s.floor) < 40;
+      if (by !== this.by[i]) { this.by[i] = by; h.moment?.(`pot:${i + 1}`, by); }
       const was = steamAt(s, this.steams[i].t);
       const riding = !p.grounded && steamLifts(s, this.steams[i].t, mid, feet - 32) && p.vy < 0;
       this.steams[i] = stepSteam(this.steams[i], riding, dt);
