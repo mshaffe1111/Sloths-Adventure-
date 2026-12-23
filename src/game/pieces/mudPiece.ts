@@ -14,8 +14,9 @@ import type { OpenWaterRow } from '../openWater.ts';
 
 /** the crab: how long it stands there cross (s), its walk (px/s), how long it is seen for (s), and how long it takes to dig itself in (s) */
 export const CRAB = { cross: 1.1, speed: 74, lasts: 5.5, sink: 0.6 } as const;
-/** what hops out: its hop (px/s up), how near he takes it (px), how long it takes to go to him (s) */
-const HOP = { v: 330, near: 42, go: 0.45 } as const;
+/** what hops out: its hop (px/s up), how long he sees it first (s), how near he takes it (px: he runs on as the mud opens, and must not leave it behind), how
+ *  long it takes to fly to him (s) */
+const HOP = { v: 330, seen: 0.34, near: 150, go: 0.45 } as const;
 /** holding down this near a plug's edge he shuffles onto it, this fast (px, px/s) */
 const PLUG_NEAR = 48, SHUFFLE = 170;
 /** he is this near the table (px), and the spoon hops over in this long (s), this high (px) */
@@ -55,6 +56,7 @@ export class MudPiece implements StagePiece {
   private readonly drops = Array.from({ length: DROPS }, () => ({ x: 0, y: 0, vx: 0, vy: 0, at: -99, up: false }));
   private on = -1;
   private hisX = 0;
+  private hisY = 0;
   private ln = 0;
   private dn = 0;
   private soundT = 0;
@@ -80,7 +82,7 @@ export class MudPiece implements StagePiece {
   }
 
   step(dt: number, host: PieceHost): void {
-    this.on = host.standingOnId; this.hisX = host.player.x;
+    this.on = host.standingOnId; this.hisX = host.player.x; this.hisY = host.player.y;
     const p = host.player, each = host.easy ? DIG.easy : DIG.each;
     for (const m of this.now) {
       if (m.left > 0) {
@@ -174,7 +176,7 @@ export class MudPiece implements StagePiece {
       if (q.vy === 0) q.x = nx;
       return;
     }
-    if (since > 0.45 && Math.abs(p.x - q.x) < HOP.near && Math.abs(p.y - q.y) < 70) { q.taken = host.t; m.took = true; sound.playRelicFound(); host.moment?.(mudFound(m.row.id)); }
+    if (since > HOP.seen && Math.abs(p.x - q.x) < HOP.near && Math.abs(p.y - q.y) < 130) { q.taken = host.t; m.took = true; sound.playRelicFound(); host.moment?.(mudFound(m.row.id)); }
   }
 
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost): void {
@@ -268,7 +270,8 @@ export class MudPiece implements StagePiece {
       return;
     }
     const u = Number.isNaN(q.taken) ? 0 : (t - q.taken) / HOP.go, bob = u || q.vy ? 0 : Math.sin(t * 4) * 2;
-    stampMud(ctx, h as 'spoon' | 'lunch', 0, q.x, q.y - 4 - bob - 70 * u, 1 - 0.3 * u, 1 - 0.3 * u, 1 - u * u);
+    // (taken: up in an arc and into his bag, wherever he has run to)
+    stampMud(ctx, h as 'spoon' | 'lunch', 0, q.x + (this.hisX - q.x) * u, q.y - 4 - bob + (this.hisY - 34 - q.y) * u - 60 * Math.sin(Math.PI * u), 1 - 0.45 * u, 1 - 0.45 * u, u < 0.85 ? 1 : (1 - u) / 0.15);
   }
 }
 
