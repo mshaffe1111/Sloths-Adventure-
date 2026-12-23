@@ -21,7 +21,21 @@ const thumb = async (secs, until, take = {}) => { let was = ''; for (let t = 0; 
 await step(4500);
 const flick = async () => { await page.keyboard.down('ArrowUp'); await step(300); await page.keyboard.up('ArrowUp'); };
 const run = async (n, x, up, secs, until, take, each) => { await stand(x, up, 300); if (n) await shot(n); await thumb(secs, until, take); if (each) await shot(each); };
+const film1 = async (f) => { const [x, u, until, gap, pre, num] = f.split(':'); await stand(+x, +u, 300); let n = 0, t = 0, was = ''; const N = +(num ?? 12);
+    while (n < N && t < 400) { const s = await st(); const go = (s.ph === 'free' || s.ph === '') && !s.caught && s.x < +until && s.since !== undefined; await right(go); await step(100); t++; if (t % +gap === 0) { await shot(pre + String(n).padStart(2, '0')); n++; } } await right(false); };
 const scenes = {
+  // each hide at its telling moment: name:x:up:until-phase:wait-after(ms)[:x he goes no further than]
+  async twelve() { for (const q of process.env.TW.split(' ')) { const [n, x, u, ph, after, stop] = q.split(':'); await page.evaluate(() => { const w = window.__engine().pieces.find((k) => k.kind === 'basket'); w.caught = null; }); await stand(+x, +u, 200);
+    for (let t = 0; t < 130; t++) { const s = await st(); if (s.ph === ph && (!stop || s.x >= +stop - 40)) break; await right((s.ph === 'free' || s.ph === '') && s.x < +(stop ?? 1e9)); await step(100); } await right(false); await step(+after); await shot(n); } },
+  async end() { const z = +process.env.Z; await stand(z - 330, 240, 900); await shot('n0'); for (const [i, [x, u]] of [[z - 60, 240], [z + 200, 210], [z + 430, 230], [z + 600, 214]].entries()) { await stand(x, u, 1500); await shot('n' + (i + 1)); } await right(true); for (let i = 0; i < 6; i++) { await step(700); await shot('o' + i); } await right(false); },
+  async film() { for (const f of process.env.FILM.split(' ')) await film1(f); },
+
+  async raft() { const Q = +process.env.RQ; await stand(Q + 300, 28, 300); await thumb(3, (s) => s.x > Q + 395); let was = ''; for (let i = 0; i < 62; i++) { await step(100); const s = await st(); if (s.ph !== was || i % 12 === 0) { was = s.ph; await shot('r' + String(i).padStart(2, '0')); } } },
+  async tricks() { const [L, Q, C] = (process.env.TR ?? '').split(' ').map(Number);
+    await stand(L + 150, 90, 300); await step(700); await shot('t1-light'); await stand(L + 205, 90, 100); for (const i of [1, 2, 3]) { await step(1100); await shot('t2-light' + i); }
+    await stand(Q + 300, 28, 300); await thumb(3, (s) => s.x > Q + 395); for (const i of [1, 2, 3, 4]) { await step(1300); await shot('t3-raft' + i); }
+    await stand(C + 205, 100, 100); for (const i of [1, 2, 3]) { await step(1000); await shot('t4-two' + i); } },
+  async spots() { for (const q of (process.env.SPOTS ?? '').split(' ').filter(Boolean)) { const [n, x, u] = q.split(':'); await stand(+x, +u, 1100); await shot(n); } },
   async fix() { await stand(5180, 80, 900); await shot('Fa-4b'); await stand(8080, 100, 300); await thumb(4, (s) => s.in, {}); await step(900); await shot('Fb-glow'); await thumb(3, (s) => s.ph === 'ears', {}); await step(300); await shot('Fc-glow-stop'); await stand(9680, 180, 700); await shot('Fd-6b'); await stand(12275, 48, 1500); await shot('Fe-breath'); await stand(E + 1490, 176, 500); await shot('Ff-roots'); await stand(z + 190, 210, 1500); await shot('Fg-nine'); },
   async view() { for (const [i, [x, u]] of [[570, 60], [2150, 110], [5180, 80], [6500, 50], [9000, 262], [12000, 90], [12870, 90], [z + 190, 210]].entries()) { await stand(x, u, 900); await shot(`V${i + 1}`); } },
   async one() { await stand(200, 60, 1500); await shot('1a-start'); for (const [i, [x, u]] of [[560, 60], [741, 20], [1194, 26], [1667, 30]].entries()) { await stand(x, u, 1400); await shot(`1${'bcde'[i]}`); } },

@@ -4,6 +4,24 @@
 **Next step:** ENG-W6A's fourth push (2:30 PM): merge it, look at the post stands (seams, square feet) and the light otter in this level, then the long bars ONCE on that head: the whole suite, 40 seeds both settings, lock, drawcheck, frame time against 4-3, the hand.
 **The first line of rafts (the lead, 1:16 PM):** four, not five, and the spear ahead is met there first, kindly. **How hard, settled:** ENG-BOTS2 read 4c37d7bdb as 0.3 / 0.7 / 2.4 tries (sure, ordinary, child); the lead ACCEPTED it, no harder.
 
+## ROUND 2, after READ-2 and the lead's ruling (12-23, 2:49 PM ET, code 4f70d4572). What is below this part is round 1
+
+**Twelve hides, no two alike.** Pictures: `round2-twelve-upright.webp`, `round2-twelve-sideways.webp`.
+
+| | READ-2's level | now |
+|---|---|---|
+| stops in a basket, kid, Normal (`tools/run65.ts`, seed 1) | 24 | 12 |
+| standing still, kid, Normal | 63 of 177 s | 38 of 182 s (21%; 4.9 s of it is the raft's ride) |
+| adult / child, Normal | 170 / 230 s | 182 / 252 s |
+| kid / child, Easy | not read then | 178 / 222 s |
+
+CHECKED on this code: lays and passes the level check on both settings, petals and hearts reached; the level's 13 tests; dotLines and basketRow tests; seed 1 (adult, kid, child, middle) and seed 2 (all five bots), all home, no catch.
+Waits over 3 s: the lunch in the basket 4.4 s (a show, he must hold still); Easy's one breath 3.4 to 3.6 s, its other lips 3.0 to 3.4 s.
+
+NOT RUN on round 2: 40 seeds, the lock, the draw check, frame time, the thumb simulation, the whole unit suite, the lines trace. Every number for them below is round 1's.
+
+STILL OPEN: the picture that holds them both when she stays (ENG-W6STROKE, waits for a commit); the ruled wall (ENG-W6TIDE); the day-green fern and the dark band (ENG-W6A); the basket hanging over the raft's edge when he pushes on (ENG-W6BASKET).
+
 ## The lead's points
 | Asked | Laid |
 |---|---|
