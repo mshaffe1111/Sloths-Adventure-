@@ -130,6 +130,9 @@ export interface PieceHost {
    *  he claims it where he stands, as any flag), or still does ('same'): the app's kept flag is written again each time with what he holds */
   savePlace?(x: number, y: number, how: 'shut' | 'open' | 'same'): void;
   // [/ENG-W5F]
+  /** open a carved picture (pictures/pictureRun.ts): the stage holds still while it plays. `wall`: its place in the world now, which it
+   *  grows out of and goes back into. Unset on a host with no engine (a test's) */
+  openPicture?(run: import('./pictures/pictureRun.ts').PictureRun, wall: () => { x: number; y: number; w: number; h: number }): void;
   /** the view: its left and top in world px and its size in screen px, and the zoom (a 'screen' piece maps world to screen by it) */
   readonly view: { readonly x: number; readonly y: number; readonly w: number; readonly h: number; readonly zoom: number };
 }
