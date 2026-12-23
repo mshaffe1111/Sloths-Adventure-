@@ -79,7 +79,7 @@ places to look at (0.53 to 0.58 of the top changes); the lowest upright and the 
 | 3, 4 | Nothing sent off the phone, nothing loaded from the web | no new address, fetch or wake line in the diff |
 | 5 | Sound stops in the background | no sound or music line changed |
 | 6 | Leaving, coming back and rotating keep the place | nothing a save holds was changed |
-| 7 | No dead ends | the lead took each level start to finish on the built page at phone size, both ways up, with a recorded play, and opened every sheet of pictures (REPORTED): every door reached, 0 lives lost. 4-9 on this code; 5-1 and 5-3 on `81731f7e2`, 5-2 on `6102c321d`, 5-4 on `822b6f0de`; all four are being run again on the candidate |
+| 7 | No dead ends | the lead took each level start to finish on the built page of `4f2bc1710` at phone size, both ways up, with a recorded play, and opened every sheet of pictures (REPORTED): every door reached, 0 lives lost. 4-9 194.1 s, 0 hearts; 5-1 176.1 s, 0; 5-2 135.3 s, 1; 5-3 144.8 s, 2; 5-4 207.4 s, 2 |
 | 8 | Saves survive | no save field added, changed or removed |
 
 The APK's build inputs (`android/`, `capacitor.config.ts`, `public/`, `scripts/`) are untouched; only package.json's version number moves.
