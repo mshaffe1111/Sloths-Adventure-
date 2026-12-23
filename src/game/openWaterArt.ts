@@ -8,7 +8,7 @@
  * One lookup (`pic`) hands out every picture, so a painted frame drops in by name.
  */
 import { css, layHour, skyHour, skyHourKey, thin } from './skyHours.ts';
-import { trackAtlas } from './atlasLoader.ts';
+import { keepSmall, trackAtlas } from './atlasLoader.ts';
 import type { OpenWaterRow } from './openWater.ts';
 
 /** the stand-ins, by the painted frame's name: size in game px (Pokey stands 89), how many pictures, what it is */
@@ -782,6 +782,23 @@ function deepPic(kind: DeepPic, depth: number, from = 0, dir: 1 | -1 = 1): HTMLC
 }
 /** bake what a lit gray of this depth is drawn with, as the stage starts */
 export function warmDeep(depth: number): void { for (const k of Object.keys(DEEP_W) as DeepPic[]) if (k !== 'bodyIn') deepPic(k, depth); }
+/** where the gray's own picture stands at a, for the one that comes in out of nothing there (drawDeep) */
+const bodyFrom = (a: number) => ((a % DEEP_W.body) + DEEP_W.body) % DEEP_W.body;
+/** a lit gray's pictures of this row, all of them, the ones where clear water meets it too (`soil`: drawDeep's) */
+export function warmRow(r: OpenWaterRow, soil: { l: boolean; r: boolean }): void {
+  const depth = r.bed - r.y;
+  warmDeep(depth);
+  if (!soil.l) deepPic('bodyIn', depth, bodyFrom(r.x0), 1);
+  if (!soil.r) deepPic('bodyIn', depth, bodyFrom(r.x1 - DEEP_W.bodyIn), -1);
+}
+/** every picture is baked, the gray's with its trees in: the strip they came from goes (11 MB unpacked). A gray baked after this asks for it again */
+export function letMirrorGo(): void {
+  const small = baked.get('grayBody0');
+  if (!mirrorOk || !mirrorImg || !small) return;
+  keepSmall(MIRROR.url, mirrorImg, small);
+  mirrorImg = null;
+  mirrorOk = false;
+}
 /** a light on the water now, for the drawing: its middle, and half its lit width at the top */
 export interface LampOn { x: number; r: number }
 /** under and round the lights (`soil`: which ends lie at a bank; at the others clear water meets it and the gray comes in softly): the bed's own water, weed and sand lying still, the murk over them parted under each light, the gray over all of it */
@@ -821,7 +838,7 @@ export function drawDeep(ctx: CanvasRenderingContext2D, r: OpenWaterRow, beds: r
   const w = DEEP_W.bodyIn;
   for (const [on, x, dir] of [[!soil.l, r.x0, 1], [!soil.r, r.x1, -1]] as const) {
     if (!on || x < v.x0 - w || x > v.x1 + w) continue;
-    const a = dir > 0 ? x : x - w, murkIn = deepPic('murkIn', depth), bodyIn = deepPic('bodyIn', depth, ((a % DEEP_W.body) + DEEP_W.body) % DEEP_W.body, dir), p = snap(a), wide = snap(a + w) - p;
+    const a = dir > 0 ? x : x - w, murkIn = deepPic('murkIn', depth), bodyIn = deepPic('bodyIn', depth, bodyFrom(a), dir), p = snap(a), wide = snap(a + w) - p;
     if (murkIn) { ctx.save(); ctx.translate(dir > 0 ? p : p + wide, top); ctx.scale(dir, 1); ctx.drawImage(murkIn, 0, 0, wide, high); ctx.restore(); }
     if (bodyIn) ctx.drawImage(bodyIn, p, r.y, wide, bodyIn.height / DENSITY);
   }

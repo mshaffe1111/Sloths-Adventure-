@@ -12,7 +12,7 @@ import { drawHeroSloth } from '../vectorArt.ts';
 import { GRAY_UNDER, graySwum, MUD, mudStart, mudStep, OPEN_FEEL, poolOf, swimView, type OpenWaterRow } from '../openWater.ts';
 import { drawFx } from '../bossFx.ts';
 import { skyHour } from '../skyHours.ts';
-import { drawBankToes, drawClearBed, drawClearBody, drawSand, drawClearFront, drawGray, drawCones, drawDeep, drawGrayBody, drawMud, drawMudEnds, drawPatchTop, snapWater, warmDeep, stamp, warmOpenWater, type Bed, type LampOn } from '../openWaterArt.ts';
+import { drawBankToes, drawClearBed, drawClearBody, drawSand, drawClearFront, drawGray, drawCones, drawDeep, drawGrayBody, drawMud, drawMudEnds, drawPatchTop, snapWater, letMirrorGo, warmRow, stamp, warmOpenWater, type Bed, type LampOn } from '../openWaterArt.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import { bankOpen, groundBanks, protoArtReady } from '../protoArt.ts';
 import { depthAt, SWIM, type CalmPool } from '../swim.ts';
@@ -76,7 +76,7 @@ export class OpenWaterPiece implements StagePiece {
     this.rows = stage.openWater!;
     this.swims = this.rows.map((r) => swimsGray(r, this.rows));
     this.lit = this.rows.map((r) => (r.lights ?? []).map((l) => lightNow(l, 0, this.easy)));
-    if (this.swims.some(Boolean)) { warmLight(); warmRings([]); this.rows.forEach((r, i) => { if (this.swims[i]) warmDeep(r.bed - r.y); }); }
+    if (this.swims.some(Boolean)) { warmLight(); warmRings([]); }
     this.pools = this.rows.map((r, i) => (r.kind === 'clear' || this.swims[i] ? poolOf(r) : null));
     this.platforms = stage.platforms;
     this.beds = this.rows.map((r) => (r.kind === 'clear' || swimsGray(r, stage.openWater!) ? bedsOf(r, stage.platforms) : []));
@@ -90,7 +90,19 @@ export class OpenWaterPiece implements StagePiece {
     });
     this.school();
     swimAtlasReady();
+    this.bake();
+  }
+  private bake() {
     warmOpenWater(this.rows.some((r) => r.kind === 'gray' || r.mud));
+    this.rows.forEach((r, i) => { if (this.swims[i]) warmRow(r, { l: !this.joins(r, r.x0), r: !this.joins(r, r.x1) }); });
+  }
+  /** under the title card, its strips in: the gray's pictures made again with the trees in them, never in play (its first gray cost a slow phone a quarter of a second as he came to it; REL-51) */
+  settle() {
+    this.bake();
+    letMirrorGo();
+    // (its roots and the wood it stands dressed in, each cut in the stage's hour as it is first drawn: once here, onto a scrap nobody sees)
+    const g = document.createElement('canvas').getContext('2d'), all = { x0: -Infinity, x1: Infinity, y0: -Infinity, y1: Infinity };
+    if (g) this.rows.forEach((r, i) => { drawStiltLedges(g, this.roots[i], all); if (r.dress) drawStiltDecor(g, r.dress, all); });
   }
 
   /** each clear water's fish, where they live */
@@ -541,8 +553,12 @@ export class OpenWaterPiece implements StagePiece {
   /** over the ground, behind him: the bed under its murk, the gray, the lights' water in it, and what each light comes from */
   private drawPatches(ctx: CanvasRenderingContext2D, i: number, v: { x0: number; x1: number; y0: number; y1: number }, t: number) {
     const r = this.rows[i], on = this.lamps(i, v);
+    // (soft pictures near their own size: plain smoothing looks the same, at two thirds of the time)
+    const q = ctx.imageSmoothingQuality;
+    ctx.imageSmoothingQuality = 'low';
     drawDeep(ctx, r, this.beds[i], on, t, v, { l: !this.joins(r, r.x0), r: !this.joins(r, r.x1) });
     drawCones(ctx, r, on, v, r.x0, r.x1);
+    ctx.imageSmoothingQuality = q;
     r.lights?.forEach((l, k) => {
       const q = this.lit[i][k], from = l.from ?? (l.to !== undefined ? 'firefly' : 'leaf');
       if (q.x + l.r * 1.4 < v.x0 || q.x - l.r * 1.4 > v.x1) return;

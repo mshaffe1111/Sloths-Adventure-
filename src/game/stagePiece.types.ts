@@ -229,6 +229,8 @@ export interface StagePiece {
   readonly veilLook?: { ink?: string; heroR?: number; fireflies?: boolean };
   /** [ENG-W6LIGHTS] who of this piece's may speak, and where he is now (GuideView.w5, speaker.ts): one list, kept up to date in place */
   readonly guideThings?: readonly import('./dotGuideView.ts').GuideW5[];
+  /** (ENG-W6A) under the title card, once every sheet the stage asked for is in: what it draws from is made now, so nothing is baked in play */
+  settle?(): void;
   /** [ENG-W6LIGHTS] every piece of the stage has started, before its first picture */
   placed?(host: PieceHost): void;
   /** [ENG-W6LIGHTS] a priced drop at x puts him back here, not on the last ledge he left (Flicker's lantern); null: the ledge, as ever */
