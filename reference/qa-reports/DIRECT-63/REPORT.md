@@ -49,3 +49,20 @@ Five sampled 6-3 as a rolled stage and now ask `rolledSample.ts` for one by what
 
 ## What changed outside level63.ts
 Its rows (registry, stagePlan, journal, length, seeds, lines), the old mirror aside taken out, 6-3 off the old maker's lists, `tools/engine/d63bots.ts` and `d63shoot.mjs`.
+
+## Learned (for the next builder)
+1. **A wider gap is not a harder one.** The leap to the late calf was missed less at 145 px than at 100: he flies longer, and she is up by then. What catches people is leaping before the next place is there. Measure before widening.
+2. **Bots that read every warning cannot tell you how hard a level is.** Mine lost 0.1 to 0.4 a run where a late thumb loses 2.4. Use the hand on the leaps, and ENG-BOTS2's lateness on the whole.
+3. **The hand has its own blind spots.** It plays with hurts switched off and does not read rings, so the otter showed 0 misses with and without it. A number that does not move when you add a danger is a broken measurement, not a safe level.
+4. **One number can be a cliff.** The tired calf: 0 in 100 at 2.2 s, 48 at 1.6. Sweep it.
+5. **A way that turns back confuses the route.** The bots' route glided from the hung board over a narrow ridge to the far root, and they stood at the wall. A ridge wide enough to be the next floor cured it.
+6. **An animal that drifts away gives a late thumb no moment to hop.** One slow child stood eleven minutes.
+7. **When one pool changes length, everything hung over it moves out of place.** The high road is laid from the pool's start, the heron from its end.
+8. **Upright, the ground a door stands on is half the picture.** Stand it on a root over water.
+
+## Proposed rule changes (the lead decides)
+- level.md: "Harder comes from what he must read, not from width: a gap over 124 px is measured by the hand before it is laid."
+- level.md: "A back or a floor that comes and goes is swept at five values, not set at one."
+
+## Hours
+Plan 10:59 AM, GO 11:00 AM. First whole level 12:14 PM. Accepted by the lead 1:56 PM. No Hugging Face spend.
