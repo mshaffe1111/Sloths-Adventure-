@@ -35,8 +35,15 @@ const stopsOf = (st: GeneratedStage): TideStop[] => STOPS.get(st) ?? STOPS.set(s
 /** in a tide's water: his thumb along the way; null where it is none of its business */
 function swimPad(b: Bot): Pad | null {
   const p = b.sim.p, st = b.sim.stage as GeneratedStage;
-  if (!p.swim?.open || !st.tides!.some((t) => p.x >= t.x0 && p.x < t.x1)) return null;
+  if (!p.swim?.open || !st.tides!.some((t) => p.x >= t.x0 && p.x < t.x1) && !b.prog.pts.slice(Math.max(0, b.prog.cur - 4), b.prog.cur + 12).some((q) => q.swim)) return null; // (DIRECT-56: nor only in a tide's: a channel in the air his way swims, too)
   const P = b.prog.pts;
+  // (DIRECT-56: he fell in, off a way that goes on high over him: his place is where that way comes by next, near him. Left up there, he floated under it for good)
+  const lost = P[b.prog.cur], g = b.prog as unknown as { ahead(k: number): boolean };
+  if (lost && Math.hypot(lost.x - p.x, lost.y - p.y) > 420) {
+    let near = -1, far = 1000;
+    for (let i = b.prog.cur + 1; i < Math.min(P.length, b.prog.cur + 120); i++) { const d = Math.hypot(P[i].x - p.x, P[i].y - p.y); if (d < far) { far = d; near = i; } }
+    if (near > 0) g.ahead(near);
+  }
   // (where he heads: the furthest point of the swim ahead he could go straight to, by his eye: a few strokes on)
   let k = b.prog.cur, bd = Infinity;
   for (let i = Math.max(0, b.prog.cur - 4); i < Math.min(P.length, b.prog.cur + 60); i++) if (P[i].swim) { const d = Math.hypot(P[i].x - p.x, P[i].y - p.y); if (d < bd) { bd = d; k = i; } }
@@ -183,6 +190,17 @@ export function tideBotStep(bot: unknown): { pad: Pad; wait?: true } | null {
   }
   // (and the mud that lets a water in or out, come to and still shut: on against it)
   if (MUD_SKILL.on) for (const s of did) if (s.dig && !b.e.moments.includes(s.name) && Math.abs(p.y - s.y) < 6 && next && Math.abs(next.x - s.x) < 60 && Math.abs(s.dig.x - p.x) < 200) return { pad: on(s.dig.x - p.x) };
+  // (DIRECT-56: a turned wheel's post stands between him and where he goes next: over it, as anybody would)
+  const far = b.prog.target(p, 90);
+  if (far) for (const w of turn?.wheels ?? []) {
+    const d = Math.sign(far.x - p.x), gap = (w.row.x - p.x) * d;
+    if (w.done && Math.abs(p.y - w.row.floor) < 6 && gap > 0 && gap < WHEEL.w / 2 + 60 && (far.x - w.row.x) * d > 0) {
+      if (gap >= WHEEL.w / 2 + 34) return { pad: on(d) };
+      // (held till he is over it, like any hop of his way)
+      HOPS.set(b, { x: w.row.x + d * (WHEEL.w / 2 + 44), y: w.row.floor, at: b.t, y0: p.y });
+      return { pad: { ...on(d), jump: true, press: true } };
+    }
+  }
   const hop = hopPad(b);
   if (hop) return { pad: hop };
   const wade = wadePad(b, tide);
