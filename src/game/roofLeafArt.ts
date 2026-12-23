@@ -70,13 +70,18 @@ const HOLE_Y = 130;
 const PAINT: Record<RoofFrame, (g: G, w: number, h: number, i: number) => void> = {
   bigLeaf(g, w, h) { leaf(g, 6, h / 2, w - 12, h * 0.8, 0, '#3b6b3c', '#86ac62', 4); },
   canopy(g, w, h) {
-    g.fillStyle = '#12241a'; g.fillRect(0, 0, w, h - 96);
+    g.fillStyle = '#12241a'; g.fillRect(0, 0, w, h - 170);
     // (leaf over leaf, each drawn again one width to either side so that it repeats with no join; the lowest hang ragged)
     const cols = ['#15291d', '#1a3222', '#1f3b28', '#183021', '#234430'];
     let r = 7; const rnd = () => (r = (r * 16807) % 2147483647) / 2147483647;
     for (let row = 0; row < 7; row++) for (let k = 0; k < 8; k++) {
       const x = ((k + (row % 2) * 0.5) / 8) * w + (rnd() - 0.5) * 34, y = 6 + row * 48 + rnd() * 22, l = 120 + rnd() * 70, a = (rnd() < 0.5 ? 0.35 : Math.PI - 0.35) + (rnd() - 0.5) * 0.5, c = cols[(row + k * 2) % 5];
       for (const dx of [-w, 0, w]) leaf(g, x + dx, y, l, 58, a, c, '#2d5236', 2.6);
+    }
+    // (its underside: leaves hanging down off it, no two alike, over any straight edge)
+    for (let k = 0; k < 13; k++) {
+      const x = ((k + 0.5) / 13) * w + (rnd() - 0.5) * 22, y = h - 186 + rnd() * 34, l = 96 + rnd() * 52, a = (k % 2 ? 0.85 : Math.PI - 0.85) + (rnd() - 0.5) * 0.7, c = cols[k % 5];
+      for (const dx of [-w, 0, w]) leaf(g, x + dx, y, l, 50, a, c, '#2d5236', 2.6);
     }
   },
   bigHole(g, w, h) {

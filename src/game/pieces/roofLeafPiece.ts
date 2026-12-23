@@ -64,6 +64,7 @@ export class RoofLeafPiece implements StagePiece {
     this.roof = line.map((r, i) => ({ a: i ? (line[i - 1].vine.x + r.vine.x) / 2 : -1e5, b: i < line.length - 1 ? (line[i + 1].vine.x + r.vine.x) / 2 : 1e6, y: r.vine.top }));
     this.says = ((stage as { proto?: { hints?: Array<{ x: number; text: string; on?: string }> } }).proto?.hints ?? []).filter((q) => q.on === undefined).map((q) => ({ x: q.x, text: q.text }));
     this.to = this.leaves.map((r, i) => ({ x: 0, k: 0, later: (s) => leafLight(r, this.openIn(i, s, false)) }));
+    for (const v of this.vines) v.roof = { holds: false, tugs: 0 };
     this.leaves.forEach((_, i) => this.hang(i, host));
   }
   /** leaf i's vine and light put where the leaf is now */
