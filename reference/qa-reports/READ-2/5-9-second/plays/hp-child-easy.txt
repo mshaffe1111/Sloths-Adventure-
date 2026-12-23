@@ -1,0 +1,3 @@
+5-9 child easy 1: shrine 198.6s lost [] harms 0 softFalls 0 [] rescues 0
+5-9 child easy 2: shrine 239.6s lost [] harms 0 softFalls 0 [] rescues 0
+5-9 child easy 3: shrine 214.8s lost [] harms 0 softFalls 0 [] rescues 0

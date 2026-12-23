@@ -1,0 +1,21 @@
+5-9 child easy seed 1: shrine 198.6s x10161 rescues 0 [] 
+   last scene: room 4 at 187s, 4.4s, 1 beside him; tries [1,1,1,2,2,1,1,1,1,1,1,1,1,1]
+   again 7.8s softFalls 0 stops 3/0 lives 0 hits 0 tries 38
+   harms: 
+   still>5s: x1347 y5671 12s for 5.1s | x2246 y5186 23s for 9.0s | x2613 y4756 50s for 7.0s | x7706 y2325 146s for 15.1s
+   stuck: 
+   s per 1000px: 0:9 1:30 2:55 3:19 4:10 5:12 6:8 7:33 8:8 9:13 10:2
+5-9 child easy seed 2: shrine 239.6s x10163 rescues 0 [] 
+   last scene: room 3 at 227s, 4.4s, 2 beside him; tries [1,1,1,3,1,1,1,1,2,1,1,1,1,1]
+   again 8.9s softFalls 0 stops 4/0 lives 0 hits 0 tries 31
+   harms: 
+   still>5s: x1323 y5671 12s for 5.2s | x2279 y5186 26s for 9.1s | x2613 y4756 65s for 7.1s | x3722 y3569 119s for 8.9s | x7743 y2325 172s for 14.9s | x9186 y1455 208s for 7.0s
+   stuck: 
+   s per 1000px: 0:6 1:30 2:60 3:39 4:18 5:9 6:5 7:38 8:8 9:27 10:1
+5-9 child easy seed 3: shrine 214.8s x10165 rescues 0 [] 
+   last scene: no; tries [1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+   again 1.4s softFalls 0 stops 3/0 lives 0 hits 0 tries 39
+   harms: 
+   still>5s: x2245 y5186 20s for 9.1s | x2613 y4756 52s for 7.1s | x7725 y2325 141s for 14.9s | x9217 y1455 181s for 7.1s
+   stuck: {"x":9320,"y":1213,"t":192.3,"dur":16.6,"what":"a drop of 212 px ahead","step":null,"dip":null,"puzzle":false,"rescued":false}
+   s per 1000px: 0:7 1:25 2:45 3:25 4:13 5:8 6:10 7:36 8:12 9:34 10:2

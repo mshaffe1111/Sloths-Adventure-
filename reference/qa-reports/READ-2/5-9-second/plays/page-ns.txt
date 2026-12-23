@@ -1,0 +1,22 @@
+{"stage":"5-9","bot":"child","setting":"normal","orient":"sideways","wall":435,"end":"shrine","g":296.2,"x":10164,"exitX":10200,"lost":[],"hits":0,"rescues":0,"taps":5,"cardTaps":5,"pageErrors":0,"consoleErrors":0,"err":"","plats":[110,110],"endText":"×3 Pokey And don't stop."}
+  SAID 5.9s x371: DotHer trees stop here. It's just us.Tap here when you've read it. I'll wait!
+  SAID 13.1s x1106: DotMiss one and it's back to its door.Skip tips
+  SAID 16.6s x1351: DotIt moved! Look at it and it stops.
+  SAID 17.6s x1351: Dot+1It moved! Look at it and it stops.
+  SAID 21.1s x1532: DotCookies crack. Don't stand about.
+  SAID 28.9s x2281: DotWatch first. They go in order.
+  SAID 66.8s x2596: DotThe flower's breathing. Walk with it.
+  SAID 74.1s x2180: DotSlide down and creep under the cloth.
+  SAID 75.4s x2137: Dot+1Slide down and creep under the cloth.
+  SAID 78.5s x2137: DotHe pours, then he rests. Go then.
+  SAID 97.4s x1389: DotSoft makes you sleepy, Pokey. Don't stop on it.
+  SAID 120.6s x2856: DotJump, jump, then hold the leaf.
+  SAID 125.2s x3342: DotThe wooden back is safe. The seat isn't.
+  SAID 127.4s x3410: Dot+1The wooden back is safe. The seat isn't.
+  SAID 131.5s x3496: DotThat's it? It's just a chair?
+  SAID 134.1s x3750: Dot+1That's it? It's just a chair?
+  SAID 153.2s x4840: DotWiggle! Left, right, left, right!
+  SAID 281.2s x9730: PokeyIt's been waiting a while.
+  SAID 284.8s x7749: DotLook at them all. Look at you.
+  SAID 293.7s x10050: PokeyDon't sit. Don't eat. Hands off. No tea.
+  SAID 295s x10128: Pokey+1Don't sit. Don't eat. Hands off. No tea.
