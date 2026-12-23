@@ -4,6 +4,8 @@
 //   drawHall(gone)                          both storeys; gone = [bool x5]: the light falls through every hole on that column and one to each side
 //   drawSlab(i, { y, crack, shake })        y = its top (0 in its place, LOW-34 when it lies below), crack 0..1 (its last breath), shake px
 //   drawPlace(i, state)                     a place to knock on, under slab i: 'dark', 'lit', 'cracked' (Pokey's knock, waiting for his), 'done', 'covered'
+//   drawCovered(i, crack)                   a slab has come down ON a place: it leans on the wall right over it, its rubble 34 high at its foot. Instead of drawSlab(i, {y: LOW-34}) there; draw drawPlace first
+//   drawStump(a, b, high)                   what is left of round 1's slab, from x a to b on the sill, `high` px
 //   drawPrint(x, y, q)                      q 1..0: burns down for one breath
 //   drawHand({ x, y, act, k, f, finger, up })   x, y = what it stands or lands on. act: 'stand' | 'hop' (k 0..1 over its arc) | 'tock' (knocks on a shut slab from above, k 0..1) |
 //                                           'elbow' (it is in the hole up to the elbow, x = the hole, k = seconds it has been feeling about) | 'reach' (through hole x to the place at to, k 0..1) | 'pat' (k 0..1, on what stands at to)
@@ -47,3 +49,11 @@ function drawHand(o){const k=o.k||0,a=o.x,b=o.y||0,f=o.f||1,side=a<220?-1:1,sh=[
   if(o.finger){ln([[a+f*24,y-84],[a+f*32,y-134]],18,GD);ln([[a+f*24,y-84],[a+f*32,y-134]],13,'#aeb8c6')}else{ln([[a+f*26,y-76],[a+f*42,y-64]],18,GD);ln([[a+f*26,y-76],[a+f*42,y-64]],13,ST3)}}
 // what lies in front of an arm in a hole: draw it after drawHand. The lip of the slabs beside it
 function drawLip(i){x.fillStyle='#a3adba';for(const d of[-1,1]){const a=mid(i)+d*38;ln([[a,2],[a+d*10,2]],6,'#a3adba')}}
+
+function drawCovered(i,crack=0){const a=mid(i),b=LOW-58;x.save();x.translate(a+3,b+2);x.rotate(-1.18);x.translate(-a,-TH/2);drawSlab(i,{crack});x.restore();
+  // the foot of it: two broken pieces, as high as he has to walk
+  x.lineJoin='round';for(const p of[[[-37,0],[-31,-19],[-12,-27],[2,-14],[5,0]],[[0,0],[6,-24],[22,-31],[33,-17],[37,0]]]){x.beginPath();p.forEach((q,k)=>k?x.lineTo(a+q[0],LOW+q[1]):x.moveTo(a+q[0],LOW+q[1]));x.closePath();x.fillStyle='#7d8696';x.fill();x.strokeStyle=GD;x.lineWidth=2.4;x.stroke()}
+  ln([[a-30,LOW-18],[a-13,LOW-25]],4,'#a3adba');ln([[a+8,LOW-23],[a+21,LOW-29]],4,'#a3adba');if(crack)ln([[a+14,LOW-26],[a+19,LOW-14],[a+13,LOW-3]],2.2+2.4*crack,GOLD)}
+function drawStump(a,b,h){const w=b-a,P=[[0,0],[.06,-.82],[.2,-1],[.36,-.78],[.5,-.95],[.66,-.6],[.8,-.66],[1,0]];x.save();x.lineJoin='round';x.beginPath();P.forEach((q,k)=>k?x.lineTo(a+q[0]*w,q[1]*h):x.moveTo(a+q[0]*w,q[1]*h));x.closePath();x.fillStyle='#8b95a4';x.fill();x.strokeStyle=GD;x.lineWidth=2.6;x.stroke();
+  // the broken side is lighter, the old top still has its moss
+  ln([[a+.36*w,-.72*h],[a+.42*w,-.4*h],[a+.34*w,-.12*h]],2.2,'#39404c');ln([[a+.68*w,-.52*h],[a+.62*w,-.25*h]],2.2,'#39404c');ln([[a+.1*w,-.78*h],[a+.2*w,-.93*h]],4,'#b6bfcb');el(a+.16*w,-.92*h,w*.13,4,'#6f8f4a');for(const[q,r]of[[-.16,4],[1.12,5],[1.28,3]])el(a+q*w,-r*.7,r,r*.8,'#7d8696',GD);x.restore()}

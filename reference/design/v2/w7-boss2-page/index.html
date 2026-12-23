@@ -93,6 +93,8 @@ function drawWords(y,v){const W=[['MIND','THE','STEP.','THE','FLOOR'],['IS','NOT
 //   drawHall(gone)                          both storeys; gone = [bool x5]: the light falls through every hole on that column and one to each side
 //   drawSlab(i, { y, crack, shake })        y = its top (0 in its place, LOW-34 when it lies below), crack 0..1 (its last breath), shake px
 //   drawPlace(i, state)                     a place to knock on, under slab i: 'dark', 'lit', 'cracked' (Pokey's knock, waiting for his), 'done', 'covered'
+//   drawCovered(i, crack)                   a slab has come down ON a place: it leans on the wall right over it, its rubble 34 high at its foot. Instead of drawSlab(i, {y: LOW-34}) there; draw drawPlace first
+//   drawStump(a, b, high)                   what is left of round 1's slab, from x a to b on the sill, `high` px
 //   drawPrint(x, y, q)                      q 1..0: burns down for one breath
 //   drawHand({ x, y, act, k, f, finger, up })   x, y = what it stands or lands on. act: 'stand' | 'hop' (k 0..1 over its arc) | 'tock' (knocks on a shut slab from above, k 0..1) |
 //                                           'elbow' (it is in the hole up to the elbow, x = the hole, k = seconds it has been feeling about) | 'reach' (through hole x to the place at to, k 0..1) | 'pat' (k 0..1, on what stands at to)
@@ -137,13 +139,21 @@ function drawHand(o){const k=o.k||0,a=o.x,b=o.y||0,f=o.f||1,side=a<220?-1:1,sh=[
 // what lies in front of an arm in a hole: draw it after drawHand. The lip of the slabs beside it
 function drawLip(i){x.fillStyle='#a3adba';for(const d of[-1,1]){const a=mid(i)+d*38;ln([[a,2],[a+d*10,2]],6,'#a3adba')}}
 
+function drawCovered(i,crack=0){const a=mid(i),b=LOW-58;x.save();x.translate(a+3,b+2);x.rotate(-1.18);x.translate(-a,-TH/2);drawSlab(i,{crack});x.restore();
+  // the foot of it: two broken pieces, as high as he has to walk
+  x.lineJoin='round';for(const p of[[[-37,0],[-31,-19],[-12,-27],[2,-14],[5,0]],[[0,0],[6,-24],[22,-31],[33,-17],[37,0]]]){x.beginPath();p.forEach((q,k)=>k?x.lineTo(a+q[0],LOW+q[1]):x.moveTo(a+q[0],LOW+q[1]));x.closePath();x.fillStyle='#7d8696';x.fill();x.strokeStyle=GD;x.lineWidth=2.4;x.stroke()}
+  ln([[a-30,LOW-18],[a-13,LOW-25]],4,'#a3adba');ln([[a+8,LOW-23],[a+21,LOW-29]],4,'#a3adba');if(crack)ln([[a+14,LOW-26],[a+19,LOW-14],[a+13,LOW-3]],2.2+2.4*crack,GOLD)}
+function drawStump(a,b,h){const w=b-a,P=[[0,0],[.06,-.82],[.2,-1],[.36,-.78],[.5,-.95],[.66,-.6],[.8,-.66],[1,0]];x.save();x.lineJoin='round';x.beginPath();P.forEach((q,k)=>k?x.lineTo(a+q[0]*w,q[1]*h):x.moveTo(a+q[0]*w,q[1]*h));x.closePath();x.fillStyle='#8b95a4';x.fill();x.strokeStyle=GD;x.lineWidth=2.6;x.stroke();
+  // the broken side is lighter, the old top still has its moss
+  ln([[a+.36*w,-.72*h],[a+.42*w,-.4*h],[a+.34*w,-.12*h]],2.2,'#39404c');ln([[a+.68*w,-.52*h],[a+.62*w,-.25*h]],2.2,'#39404c');ln([[a+.1*w,-.78*h],[a+.2*w,-.93*h]],4,'#b6bfcb');el(a+.16*w,-.92*h,w*.13,4,'#6f8f4a');for(const[q,r]of[[-.16,4],[1.12,5],[1.28,3]])el(a+q*w,-r*.7,r,r*.8,'#7d8696',GD);x.restore()}
+
 // the film: six moments of round 2, one after the other. Only to look at the drawing
-const T=21;
+const T=24;
 function moment(t,W,H){const gone=[0,0,0,0,0],P=(a,b,o={})=>pokey({x:a,y:b,f:o.f||1,go:o.go,air:o.air});let look=0,wide=0;const pl=['dark',0,'dark',0,'dark'];
   // 0 to 2.6 he hops on slab 4; print, finger; he walks off. 2.6 the hand hops there. 3 to 7 through, up to the elbow. 7 to 9.5 finds him, pats him. 9.5 to 12.5 knocks on a shut slab. 12.5 to 17 the place, both of them. 17 on: two holes, all three lit
-  const s=t<3?0:t<7?1:t<9.8?2:t<12.8?3:t<17?4:5;
-  if(s>0&&s!==3)gone[3]=1;if(s===5)gone[1]=1;if(s===3)gone[3]=1;
-  const lit=i=>gone[i]||gone[i-1]||gone[i+1];for(const i of[0,2,4])pl[i]=lit(i)?'lit':'dark';if(s===4)pl[4]=t<13.4?'lit':t<15.6?'cracked':'done';if(s===5)pl[4]='done';
+  const s=t<3?0:t<7?1:t<9.8?2:t<12.8?3:t<17?4:t<21?5:6;
+  if(s>0&&s!==3)gone[3]=1;if(s===5)gone[1]=1;if(s===6){gone[1]=0;gone[2]=1}if(s===3)gone[3]=1;
+  const lit=i=>gone[i]||gone[i-1]||gone[i+1];for(const i of[0,2,4])pl[i]=lit(i)?'lit':'dark';if(s===4)pl[4]=t<13.4?'lit':t<15.6?'cracked':'done';if(s>=5)pl[4]='done';
   look=s===0?.5:s===5?0:s===3?-.6:.5;wide=s===0&&t>.7&&t<1.3?1:s===1?.8:.2;drawBack({look,wide});drawHall(gone);for(const i of[0,2,4])drawPlace(i,pl[i]);
   const L=LOW-TH;for(let i=0;i<5;i++)if(!gone[i])drawSlab(i,{crack:s===0&&i===3?u(t,.7,2.7):0,shake:s===0&&i===3&&t>2.4?2:0});
   if(gone[3])drawSlab(3,{y:s===1?mix(0,L,cl(u(t,3,3.35)**2)):L});if(gone[1])drawSlab(1,{y:L});
@@ -152,6 +162,8 @@ function moment(t,W,H){const gone=[0,0,0,0,0],P=(a,b,o={})=>pokey({x:a,y:b,f:o.f
   if(s===2){P(mid(3)-6,L,{f:-1});if(t<8.3)drawHand({x:mid(3),act:'elbow',k:t-7,found:1,foundY:L-88});else drawHand({x:mid(3),act:'pat',k:(t-8.3)/1.3,to:mid(3)-4,toY:L-88});drawLip(3)}
   if(s===3){drawPrint(mid(0),LOW,1-u(t,9.8,11.4));drawHand({x:mid(0)+6,act:'tock',k:(t-11.2)/1.3});P(mid(1)+16,LOW,{f:-1})}
   if(s===4){const p=way(t,[[13.5,14.2,mid(4)-34,LOW,mid(2)+10,LOW,0]]);if(t>13.4)drawPrint(mid(4),LOW,1-u(t,13.4,15.4));if(t>15)drawHand({x:mid(3),act:'reach',to:mid(4)-6,k:u(t,15,15.5)*(1-u(t,16.2,16.8))});else drawHand({x:mid(2)+8,act:'stand',finger:t>13.4&&t<14});if(t>15)drawLip(3);P(p.x,p.y,{f:t<13.5?1:t<14.2?-1:1,go:p.go})}
+  // 21 on: he has hopped everywhere. A slab on the place, and the stump upstairs
+  if(s===6){drawCovered(2,t>22?1:0);drawStump(-10,38,40);drawHand({x:mid(4),act:'stand',finger:t>22&&t<22.7,f:-1});P(mid(3)-30,LOW,{f:-1})}
   if(s===5){drawHand({x:mid(2),act:'stand',walk:t*8});P(mid(2),LOW,{f:-1})}}
 function drawBoss(t,W,H){x.fillStyle='#0f1218';x.fillRect(0,0,W,H);x.save();const top=-420,z=Math.min(W/HW,H/(LOW+60-top)),land=W>H;if(land){const z2=H/(LOW+50+190);x.translate(W/2-220*z2,190*z2);x.scale(z2,z2)}else{x.translate(W/2-220*z,(H-(LOW+60-top)*z)*.4-top*z);x.scale(z,z)}
   for(let i=-6;i<12;i++)rr(i*110-30,-1200,34,1200,4,'#171b24');moment(t,W,H);x.restore()}
