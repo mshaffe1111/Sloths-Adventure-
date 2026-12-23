@@ -36,12 +36,17 @@ export const HALF = 19;
 // stays low by himself (he may let the duck go), a jump does nothing, and he turns round and leaves by either end as he likes. So he can
 // never stand up into the table and never be stuck. Over the top works too: the cloth is SOFT ground, and a butler above pours true there.
 
+export type ClothTint = 'rose' | 'honey';
 export interface Cloth {
   x0: number;
   x1: number;
   /** the floor it stands on */
   y: number;
   id?: string;
+  /** its cloth's colour (white when unset): baked into its one picture (w5RudeLook.ts CLOTH_TINT) */
+  tint?: ClothTint;
+  /** the level says this cloth's lesson itself, by a line of its own at its own place: the piece does not call it from 560 px off (5-6's first, told over the dip before it) */
+  told?: true;
   /** its two bodies' platform ids, one of them solid at a time: the laid cloth (its top soft) and the bare table (its top hard) */
   soft?: number;
   bare?: number;

@@ -70,11 +70,13 @@ test('each lands where it lay, to the pixel', () => {
   for (const want of [at(600, 290, 760, 470), at(300, 272, 320, 320)]) assert.ok(s.screen.drew.some((d) => d.to.every((v, i) => Math.abs(v - want[i]) <= 1)), want.join());
 });
 
-test('a level of twelve flowers keeps three pools, not twelve', () => {
+// (four, not three, since c982bfaf8, 12-23: at 5-8's wave, sideways, the view's left edge from x 21,440 to 21,800, flowers of four pool widths are lit at once
+//  (522, 265, 357, 799). With three kept each took another's picture and was stretched anew frame after frame; the fourth adds at most 3 MB sideways, 5 upright)
+test('a level of twelve flowers keeps four pools, not twelve', () => {
   const s = start(Array.from({ length: 12 }, (_, i) => flower(300 + i * 900, 500 + i * 20)));
   for (camX = 0; camX < 11000; camX += 40) drawMoonBack(s.ctx, s.run, camX / 1200, view());
   const wide = kept(s.screen).filter((c) => c.width > 700);
-  assert.ok(wide.length >= 2 && wide.length <= 3, `${wide.length} wide pictures`);
+  assert.ok(wide.length >= 2 && wide.length <= 4, `${wide.length} wide pictures`);
   assert.ok(s.screen.drew.length > 1000);
 });
 

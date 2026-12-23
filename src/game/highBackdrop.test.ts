@@ -22,17 +22,17 @@ test('at his ground, and on a stage that does not climb, there is nothing of it'
     assert.equal(highOf(C, cam(0, vh), vw, vh, ps), null, `${vw}x${vh}: at the start`);
   }
   const rows = Object.values(DIRECT_LEVELS).filter((l) => l.layouts.some((q) => q.normal.crown)).map((l) => l.id);
-  assert.deepEqual(rows.filter((id) => /^[1-9]-\d$/.test(id)), ['5-7'], 'the levels with a crown row');
+  assert.deepEqual(rows.filter((id) => /^[1-9]-\d$/.test(id)), ['5-5', '5-7', '5-9'], 'the levels with a crown row');
   assert.equal(highReady(), false, 'and with no pictures in, the old ground stays');
 });
 
 test('the ground sinks as he climbs, a little for every px, and is out of the view by the time the tops are in', () => {
   for (const { vw, vh, ps } of VIEWS) {
-    let was = { near: 0, mid: 0, far: 0, k: 0, u: 0 };
+    let was = { near: 0, far: 0, k: 0, u: 0 };
     for (let up = 0; up <= C.rise; up += 10) {
       const q = highOf(C, cam(up, vh), vw, vh, ps);
       if (!q) continue;
-      for (const i of ['near', 'mid', 'far', 'k', 'u'] as const) assert.ok(q[i] >= was[i] && q[i] - was[i] <= (i === 'k' ? 0.05 : i === 'u' ? 0.01 : 10), `${vw}x${vh}, ${up} up: ${i} from ${was[i]} to ${q[i]}`);
+      for (const i of ['near', 'far', 'k', 'u'] as const) assert.ok(q[i] >= was[i] && q[i] - was[i] <= (i === 'k' ? 0.05 : i === 'u' ? 0.01 : 10), `${vw}x${vh}, ${up} up: ${i} from ${was[i]} to ${q[i]}`);
       was = q;
       if (q.k < 1) continue;
       // (the near strip's grass line, 72 hundredths down it, under the near row of tops: no floor behind him)
@@ -40,6 +40,9 @@ test('the ground sinks as he climbs, a little for every px, and is out of the vi
       assert.ok(near.top + 0.72 * near.dh > rowAt('front', q, vh, ps, 455).top, `${vw}x${vh}, ${up} up: the forest floor still shows`);
     }
     assert.ok(was.u > 0.8 && was.k === 1);
+    // (a level of hills, whose tops come in late: its ground stays till a little before)
+    const hills = { ...C, from: 880, over: 200 };
+    assert.equal(highOf(hills, C.floor - 500 - vh * (vh > vw ? HIGH.rest.tall : HIGH.rest.wide), vw, vh, ps)!.near, 0);
   }
 });
 
@@ -50,7 +53,7 @@ test('the tops always stand under the middle of the view, the near row over the 
     const b = rowAt('back', q, vh, ps, 402), f = rowAt('front', q, vh, ps, 455);
     assert.ok(b.top >= vh * 0.46 && f.top > b.top + vh * 0.1 && f.top < vh * 0.84);
   }
-  assert.ok(HIGH.back.par < HIGH.front.par && HIGH.near > HIGH.mid);
+  assert.ok(HIGH.back.par < HIGH.front.par);
 });
 
 test('under a row there is no gap to the foot of the view: each goes on down in its own last colour', () => {
@@ -78,4 +81,18 @@ test('under a row there is no gap to the foot of the view: each goes on down in 
 
 test('its pictures are in the game, and small', () => {
   for (const n of ['back', 'front']) assert.ok(fs.statSync(new URL(`../assets/backdrops/w5high-${n}.webp`, import.meta.url)).size < 200_000);
+});
+
+test('a level may keep its great trees to the very top (the crown row\'s `trees`): 5-9 does, and their strip never ends over the tops they stand in', () => {
+  const asks = Object.values(DIRECT_LEVELS).filter((l) => /^[1-9]-\d$/.test(l.id) && l.layouts.some((q) => q.normal.crown?.trees || q.easy.crown?.trees));
+  assert.deepEqual(asks.map((l) => l.id), ['5-9']);
+  for (const q of asks[0].layouts) assert.ok(q.normal.crown!.trees && q.easy.crown!.trees, 'both settings');
+  for (const { vw, vh, ps } of VIEWS) {
+    assert.equal(highOf(C, cam(900, vh), vw, vh, ps)!.trees, false);
+    for (let up = 800; up <= C.rise; up += 50) {
+      const q = highOf({ ...C, trees: true }, cam(up, vh), vw, vh, ps)!, mid = stripTop('mid', vh, ps, 0), row = rowAt('back', q, vh, ps, 402);
+      assert.equal(q.trees, true);
+      if (q.k === 1) assert.ok(mid.top + mid.dh >= row.top + 108 * HIGH.back.size * ps, `${vw}x${vh}, ${up} up: the trees end at ${(mid.top + mid.dh).toFixed(0)}, over the tops at ${row.top.toFixed(0)}`);
+    }
+  }
 });

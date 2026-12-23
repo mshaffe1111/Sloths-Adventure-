@@ -1,0 +1,82 @@
+diff --git a/src/game/pieces/darePiece.ts b/src/game/pieces/darePiece.ts
+index 87cd6ae40e..10d868bdf7 100644
+--- a/src/game/pieces/darePiece.ts
++++ b/src/game/pieces/darePiece.ts
+@@ -13,7 +13,7 @@ import { sound } from '../audio.ts';
+ import { heroFeet, heroMid } from '../heroPoint.ts';
+ import type { GeneratedStage } from '../stageGenerator.ts';
+ import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
+-import { DARE_MOMENTS, DARE_TEACH, lidHop, newPost, newSteam, orchidCount, POST, postOffers, POST_PHASES, REST_SAY, steamAt, steamLifts, stepPost, stepSteam, type DareLaid, type PostState, type SteamState } from '../w5Dare.ts';
++import { DARE_MOMENTS, DARE_TEACH, lidHop, newPost, newSteam, orchidCount, POST, postOffers, POST_PHASES, REST_SAY, steamAt, steamLifts, stepPost, stepSteam, steamWakes, type DareLaid, type PostState, type SteamState } from '../w5Dare.ts';
+ import { BLOOM_UP, POT_FIT, drawBasket, drawBloomFlight, drawBunch, drawPost, drawSteamPot, warmDareArt, warmSteam } from '../w5DareLook.ts';
+ import { inSight } from '../w5Sight.ts';
+ 
+@@ -112,7 +112,9 @@ export class DarePiece implements StagePiece {
+     this.laid.steams.forEach((s, i) => {
+       const was = steamAt(s, this.steams[i].t);
+       const riding = !p.grounded && steamLifts(s, this.steams[i].t, mid, feet - 32) && p.vy < 0;
+-      this.steams[i] = stepSteam(this.steams[i], riding, dt);
++      // (a pot that wakes: gone far he leaves it asleep at 0, near he never finds it quiet)
++      const st = steamWakes(s, this.steams[i], Math.abs(s.x - mid));
++      this.steams[i] = stepSteam(st, riding, s.breath?.wake && !st.t ? 0 : dt);
+       // (he has ridden: up RIDDEN px on the leaf. The steam's card has said it: it leaves, and never lies over a pot again)
+       if (!riding) this.rideFrom[i] = NaN;
+       else if (Number.isNaN(this.rideFrom[i])) this.rideFrom[i] = feet;
+diff --git a/src/game/w5Dare.ts b/src/game/w5Dare.ts
+index 335aa07da6..86a7497783 100644
+--- a/src/game/w5Dare.ts
++++ b/src/game/w5Dare.ts
+@@ -155,12 +155,13 @@ export function postFaults(posts: readonly Post[], platforms: readonly Floorish[
+  * steam as a level lays it (direct/lay.ts Beat.steam): the column's middle `x`, the hard floor the pot stands on, and `top`, the height every
+  * pour carries an open leaf to. With no `breath` it is a STEADY pot. `breath`: it BREATHES: `rest` s quiet (at least STEAM.restMin), the lid
+  * rattles, it pours; `high`: a pour first swells to this height, then settles to `top` (in early he rides high, in late low); `offset` s into
+- * its cycle at the start (two pots out of step). `flip`: the pot stands right of its column, not left
++ * its cycle at the start (two pots out of step). `wake`, only where a level asks: no quiet while he is near (steamWakes): as he comes the lid
++ * rattles, and after a pour it rattles again at once. `flip`: the pot stands right of its column, not left
+  */
+-export interface SteamRow { x: number; floor: number; top: number; high?: number; breath?: { rest: number; offset?: number }; flip?: true }
++export interface SteamRow { x: number; floor: number; top: number; high?: number; breath?: { rest: number; offset?: number; wake?: true }; flip?: true }
+ export interface Steam {
+   x: number; x0: number; x1: number; floor: number; top: number; high: number; flip?: true;
+-  breath?: { rest: number; rattle: number; rise: number; high: number; ease: number; low: number; thin: number; sink: number; offset: number };
++  breath?: { rest: number; rattle: number; rise: number; high: number; ease: number; low: number; thin: number; sink: number; offset: number; wake?: true };
+ }
+ /**
+  * the steam's numbers: the column's width (Easy wider), the least rise worth a leaf, the least rest, the lid's rattle (Easy longer), the
+@@ -184,7 +185,7 @@ export function steamOf(r: SteamRow, easy: boolean): Steam {
+     ...(r.breath ? {
+       breath: {
+         rest: r.breath.rest, rattle: easy ? STEAM.rattleEasy : STEAM.rattle, rise: STEAM.rise, high: high < r.top ? ride(r.floor, high) : 0, ease: high < r.top ? STEAM.ease : 0,
+-        low: STEAM.low, thin: ride(r.floor, r.top), sink: STEAM.sink, offset: r.breath.offset ?? 0,
++        low: STEAM.low, thin: ride(r.floor, r.top), sink: STEAM.sink, offset: r.breath.offset ?? 0, ...(r.breath.wake ? { wake: true as const } : {}),
+       },
+     } : {}),
+   };
+@@ -196,6 +197,19 @@ export interface SteamState { t: number; puff: number; riding: boolean }
+ export const newSteam = (_s: Steam): SteamState => ({ t: 0, puff: 0, riding: false });
+ export const stepSteam = (st: SteamState, riding: boolean, dt: number): SteamState => ({ t: st.t + dt, puff: riding && !st.riding ? 1 : Math.max(0, st.puff - dt * 1.6), riding });
+ 
++/** a pot that wakes (`wake`) has no rest while he is this `near` its middle (px: further than anyone stands to watch one, so none ever stays quiet before
++ *  him); `gone` px past that it is back asleep at its start */
++export const WAKE = { near: 480, gone: 260 } as const;
++/** the clock of a pot that wakes, with him `far` px from its middle: near, its quiet is over at once and the lid rattles; further off it breathes on as
++ *  any pot, and gone far it stands at 0. Any other pot's clock is left alone */
++export function steamWakes(s: Steam, st: SteamState, far: number): SteamState {
++  const b = s.breath;
++  if (!b?.wake) return st;
++  if (far > WAKE.near + WAKE.gone) return st.t ? newSteam(s) : st;
++  const c = st.t % steamPeriod(s);
++  return far <= WAKE.near && c < b.rest ? { ...st, t: st.t + b.rest - c } : st;
++}
++
+ export type SteamPhase = 'steady' | 'rest' | 'rattle' | 'pour' | 'thin' | 'sink';
+ /**
+  * where a pot is `t` s into its own clock: its phase, how far into it (0..1), the height the column lifts to now (`top`; the floor when it
+@@ -254,6 +268,7 @@ export function steamFaults(all: readonly Steam[], platforms: readonly Floorish[
+     if (s.high > s.top || (s.high < s.top && s.top - s.high < STEAM.clear)) out.push(`${at}: its high (${s.high}) is not ${STEAM.clear} px over its top (${s.top})`);
+     if (s.high < s.top && !s.breath) out.push(`${at}: a steady pot has one height (high needs breath)`);
+     if (s.breath && !(s.breath.rest >= STEAM.restMin)) out.push(`${at}: its rest ${s.breath.rest} s is under ${STEAM.restMin} s`);
++    if (s.breath?.wake && s.breath.offset) out.push(`${at}: it wakes as he comes, so its offset says nothing`);
+     if (!onHard(platforms, s.x0, s.x1, s.floor)) out.push(`${at}: no hard floor at ${s.floor} under all of its width (${s.x0}..${s.x1})`);
+     const shut = platforms.find((p) => !p.broken && p.x < s.x1 && p.x + p.width > s.x0 && p.y < s.floor - 1 && p.y + p.height > s.high);
+     if (shut) out.push(`${at}: a solid at x ${shut.x} y ${shut.y} stands in its column`);
