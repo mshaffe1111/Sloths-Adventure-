@@ -13,6 +13,7 @@
 import { canvasLost } from './canvasLost.ts';
 import type { LightBackdrop } from './scenery.ts';
 import { stampSoft } from './softStamp.ts';
+import { newStillView, stillView, type StillView } from './stillView.ts';
 import { LIGHT_KIND, lightStem, moodAt, passPart, risePart, type LightBy, type LightKind, type LightMood, type LightSource, type LightStop } from './w5LightRow.ts';
 import type { W5Mood } from './w5Backdrop.ts';
 import { fillView } from './w5Look.ts';
@@ -217,12 +218,14 @@ const SKY_HZ = { sun: 6, moon: 2 } as const;
 const SKY_PX = 2;
 /** how far under the ground line a slanting beam's faded end reaches (a share of the ground line) */
 const SKY_DOWN = 1.06;
-const skies = new Map<'sun' | 'moon', { cv: HTMLCanvasElement; key: string }>();
-function staySky(ctx: CanvasRenderingContext2D, which: 'sun' | 'moon', vw: number, ground: number, strong: number, t: number, how: GlobalCompositeOperation): void {
+const skies = new Map<'sun' | 'moon', { cv: HTMLCanvasElement; key: string; view: StillView }>();
+function staySky(ctx: CanvasRenderingContext2D, which: 'sun' | 'moon', viewW: number, viewGround: number, strong: number, t: number, how: GlobalCompositeOperation): void {
   if (typeof document === 'undefined') return;
-  const w = Math.ceil(vw / SKY_PX), h = Math.ceil((ground * SKY_DOWN) / SKY_PX), key = `${w}x${h}|${strong.toFixed(3)}|${lessMotion() ? 0 : t}`;
   let s = skies.get(which);
-  if (!s || canvasLost(s.cv, 'sky light')) skies.set(which, (s = { cv: document.createElement('canvas'), key: '' }));
+  if (!s || canvasLost(s.cv, 'sky light')) skies.set(which, (s = { cv: document.createElement('canvas'), key: '', view: newStillView() }));
+  // (composed for the view he stood in, and laid over the view as it is: the same light on the screen while the camera opens wider, stillView.ts)
+  const { vw, vh: ground } = stillView(s.view, viewW, viewGround), wide = viewW / vw;
+  const w = Math.ceil(vw / SKY_PX), h = Math.ceil((ground * SKY_DOWN) / SKY_PX), key = `${w}x${h}|${strong.toFixed(3)}|${lessMotion() ? 0 : t}`;
   if (s.key !== key) {
     if (s.cv.width !== w || s.cv.height !== h) {
       s.cv.width = w;
@@ -241,7 +244,7 @@ function staySky(ctx: CanvasRenderingContext2D, which: 'sun' | 'moon', vw: numbe
   }
   ctx.save();
   ctx.globalCompositeOperation = how;
-  stampSoft(ctx, which, key, s.cv, 0, 0, w * SKY_PX, h * SKY_PX);
+  stampSoft(ctx, which, key, s.cv, 0, 0, w * SKY_PX * wide, h * SKY_PX * wide);
   ctx.restore();
 }
 function paintSky(g: CanvasRenderingContext2D, which: 'sun' | 'moon', vw: number, ground: number, strong: number, t: number): void {
