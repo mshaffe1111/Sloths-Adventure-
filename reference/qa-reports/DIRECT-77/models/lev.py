@@ -1,5 +1,5 @@
 from edges import *
-# the whole road (first room 6) was seven rows with a second big one on the middle ledge and a second hole (git: 8b8dbbf06); played, it took a minute, so it is the shorter one now (12-23, 5:10 PM)
+# the whole road (first room 6) was seven rows with a second big one on the middle ledge and a second hole (git: 8b8dbbf06); played, it took a minute, so it is the shorter one now (12-23, 5:04 PM)
 LEVEL=[
 Room('1 TWO EDGES','''
 ........

@@ -24,7 +24,7 @@ He puts his shoulder to it: one eye opens, a breath, and it rolls as long as he 
 | **The slope** | 1 | 8 / 11 | 0.5 / 0.2 (GUESS) | He leans, and there is nothing to lean on: **flat on his nose.** The little one trundles off down four steps, asleep. Over it, past it, and BE THERE | he lies there and looks |
 | **The arms** | 1 | 14 / 16 | 0 | below | - |
 
-**PLAYED, 5:10 PM (`rooms-played/README.md`): the climbing was missing in these sums.** With it the rooms take about 164 s for a sure hand and 175 for a child, the whole level **about 3:40 and 4:15**, lost pushes on top. No padding.
+**PLAYED, 5:04 PM (`rooms-played/README.md`): the climbing was missing in these sums.** With it the rooms take about 164 s for a sure hand and 175 for a child, the whole level **about 3:40 and 4:15**, lost pushes on top. No padding.
 CHECKED: every room can be done, every one has wrong rows on the way, and without any one of its big ones it can't be done. Rooms 1 to 5 have one shortest way, room 6 two.
 
 ## The last half minute
