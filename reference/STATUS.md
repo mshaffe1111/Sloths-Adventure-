@@ -68,6 +68,11 @@ has gone through it at phone size, start to finish, both shapes, AND Matt has se
   ENG-BOTS2: leap line, then showPiece.ts:68 (the view follows Dot's newest flight; 4-2 live, 5-5, 5-9) by 10:00. World 5's unlit flag = one soft light (the lead, 12-23, over the lead's 11-14 rim).
   World 6: rings then up works (t-eng-w6a a35916eb1; stills opened; bolder rings asked), job 4 light clears gray running.
   ENG-LIGHT's session may not run the lock, seeds or drawcheck; the join runs its whole list itself on J9.
+- **8:14 AM, lane look 3.** Join tip c0f8c3eef (5-7 dfc130951 in; leap line and Dot's-view cure in; locks running). 4-9's two glides cured (84b487c76, data only, ACCEPTED by eye; bots to come).
+  WAYSEE: 0 blind leaps in 5-5 to 5-9, both shapes and settings (833489ac3, REPORTED); to look at: 5-5 upright x 8,553, 5-8 upright x 11,599.
+  5-5 IS HELD: the painted mossy bank reads as ground over five killing gaps (found by the lead's eye, every check passed it). Cause named: w5GapMist.ts measures from deep earth, never a thin bough. ENG-LIGHT cures it there by 10:30 (touches 5-1 to 5-4 live: pairs first).
+  ENG-W5D builds the missing check (a painted edge that looks like a floor over a killing gap), list for 5-5 to 5-9 by noon.
+  The lead plays 5-7 (join) and 5-8 + 4-9 (84b487c76) now. World 6: ENG-W6A job 4 light clears gray in at d7b9fd92e, bots next.
 
 ## Lanes (all on Opus 5.6; all running from 6:26 AM 12-23 but the resting ones)
 DIRECT-55 session_01FhBbYMTA8EL4Qp4ya7AH7K | DIRECT-56 session_01FhBbYKFw9T7FoCtTwYtyMt | DIRECT-57 session_01FhBbYNQ57hHgAAczi5PGfS | DIRECT-58 session_01FhBbYM5cpzCauXkxtV3aSX |
