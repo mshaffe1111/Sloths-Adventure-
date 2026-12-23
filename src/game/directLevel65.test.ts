@@ -30,7 +30,7 @@ const played = <T>(s: Setting, f: () => T): T => { setDifficulty(s); try { retur
 const xOf = (q: number | readonly [number, number]) => (typeof q === 'number' ? q : q[0]);
 
 const WORDS = {
-  joke: "I'm saving a joke for the halfway. A real one. Don't let me forget it.", still: 'My cheeks puff? Be STILL!', lunch: 'He thinks we are lunch.', hop: 'Nobody looking? Hop out, over, and in again!', off: "This one's off.",
+  joke: "I'm saving a joke for halfway. A real one. Remind me.", still: 'When my cheeks puff, be STILL!', lunch: 'He thinks we are lunch.', hop: 'Nobody looking? Hop over!', off: "This one's off.",
 } as const;
 
 test('its row, journal and clue as the lead gave them; the words verbatim, each held in one place', () => {
@@ -75,13 +75,15 @@ test('the crux: in the last third, a flag right before it, the line, a gap, the 
   }
 });
 
-test('ONE BREATH: two otters, both on an upright screen, the shortest time between looks a row may have; from each basket the next one is a single hop', () => {
+test('ONE BREATH: two otters, both on an upright screen, the shortest time between looks a row may have; one hop to the next basket, and then none: out in the open, near enough to be gone before the ears', () => {
   for (const s of SETTINGS) {
     const w = all(s, 'lunch')[5];
     assert.equal(w.otters.length, 2);
     assert.ok(w.otters[1].x - w.otters[0].x < PORTRAIT_VIEW_W * 0.7, 'both in view');
     if (s === 'normal') assert.equal(w.free, Math.min(...all(s, 'lunch').map((q) => q.free ?? 9)), 'nowhere shorter');
     const at = w.at.map(xOf);
+    assert.equal(at.length, 2, 'no basket on the second root');
+    assert.ok(w.x1 - at[1] < 420, 'the open is short');
     for (let i = 1; i < at.length; i++) assert.ok(at[i] - at[i - 1] < 390, `${s}: ${at.join(', ')}`);
   }
 });

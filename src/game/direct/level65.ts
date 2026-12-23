@@ -30,7 +30,8 @@ const line = (id: string): string => {
 };
 export const LINES_65 = Object.fromEntries(Object.entries(LINE_IDS_65).map(([k, id]) => [k, line(id)])) as Record<keyof typeof LINE_IDS_65, string>;
 
-export const SEA = 1600, BED = SEA + 330;
+/** the world ends a little under the water's bed and the view never looks past it, so the gray has a quarter of an upright picture, not nearly half (the lead, 12-23; 6-2 does the same) */
+export const SEA = 1600, BED = SEA + 200, HEIGHT = SEA + 255;
 /** Easy's share: a gap this much narrower at each side (px) */
 export const EASY = 12;
 /** a petal floats this far over its floor (lay.ts PETAL_UP) */
@@ -73,7 +74,7 @@ function lay65(s: Setting): { layout: DirectLayout; marks: Marks65 } {
   beat('1 follow dot', 0, 1990, {
     floors: [ground(0, 600, 60, false, true), ground(1832, 2050, 70, true)], flags: [at(300, 60), at(1960, 70)], water: [gray(600, 1832, r1)],
     dot: [{ x0: 460, x1: 1990, first: [at(570, 60), ...r1.map(([a, b, u]) => at((a + b) / 2, u)), at(1890, 70)] }],
-    says: [{ x: 230, text: LINES_65.joke, story: 'Dot', passX: 640 }],
+    says: [{ x: 230, text: LINES_65.joke, story: 'Dot', passX: 1900 }],
     petals: [...arc(600, 666, 60, 20), ...r1.slice(1).flatMap(([a, , u], i) => arc(r1[i][1], a, r1[i][2], u)), ...arc(1742, 1832, 30, 70)],
   });
   // 3 BE STILL: the dock, the sleepy one, and one who is awake
@@ -83,7 +84,7 @@ function lay65(s: Setting): { layout: DirectLayout; marks: Marks65 } {
     lunch: [{ x0: 2410, x1: 2960, floor: up(110), at: [2270], otters: [{ x: 2610, sleepy: true }, { x: 2800, floor: up(50) }] }],
     says: [
       { x: 2210, text: LINES_65.still, teach: true, warn: true, does: 'still', on: BASKET_IN, passX: 4980 },
-      { x: 2210, text: LINES_65.lunch, story: 'Pokey', on: BASKET_LOOKED, passX: 2900 },
+      { x: 2210, text: LINES_65.lunch, story: 'Pokey', on: BASKET_LOOKED, passX: 2820 },
     ],
     petals: [petal(2160, 110), ...trail(2420, 110, 2), ...trail(2760, 50, 2)],
   });
@@ -95,7 +96,7 @@ function lay65(s: Setting): { layout: DirectLayout; marks: Marks65 } {
   // 4 BY TURNS, down onto the rafts
   beat('4 by turns', 3640, 4990, {
     floors: [ground(3640, 4370, 120, true), ground(4370, 4700, 70), ground(4700, 4990, 30, false, true)], flags: [at(3710, 120)],
-    lunch: [{ x0: 4040, x1: 4900, floor: up(120), at: [3930], otters: [{ x: 4150 }, { x: 4350 }, { x: 4580, floor: up(70) }, { x: 4820, floor: up(30) }] }],
+    lunch: [{ x0: 4040, x1: 4900, floor: up(120), at: [3930], otters: [{ x: 4210 }, { x: 4580, floor: up(70) }, { x: 4820, floor: up(30) }] }],
     petals: [petal(3850, 120), ...trail(4090, 120, 2, 130), ...trail(4450, 70, 2, 130), petal(4800, 30)],
   });
   beat('4b up', 4990, 5600, {
@@ -110,7 +111,7 @@ function lay65(s: Setting): { layout: DirectLayout; marks: Marks65 } {
   beat('5 out and over', 5600, 7920, {
     floors: [ground(5600, 5770, 110, true), ground(5770, 6180, 90, false, true), isle(6300, 6670, 50), isle(6796, 7100, 84), ground(7230, 7470, 70, true), ground(7470, 7800, 30, false, true)], flags: [at(5660, 110), at(7720, 30)],
     water: [...c.map(([a, b]) => gray(a, b)), gray(7800, 7920)],
-    lunch: [{ x0: easy ? 5960 : 5985, x1: 7560, floor: up(80), ...(easy ? {} : { free: FREE }), at: [[5830, up(90)], [easy ? 6400 : 6345, up(50)], [easy ? 6900 : 6860, up(84)], [7310, up(70)]], otters: [[6060, 90], [6150, 90], [6500, 50], [6635, 50], [6960, 84], [7075, 84], [7390, 70]].map(([x, u]) => ({ x, floor: up(u) })) }],
+    lunch: [{ x0: easy ? 5960 : 5985, x1: 7560, floor: up(80), ...(easy ? {} : { free: FREE }), at: [[5830, up(90)], [easy ? 6400 : 6345, up(50)], [easy ? 6900 : 6860, up(84)], [7310, up(70)]], otters: [[6110, 90], [6490, 50], [6880, 84], [7250, 70], [7400, 70]].map(([x, u]) => ({ x, floor: up(u) })) }],
     says: [{ x: 5970, text: LINES_65.hop, teach: true, warn: true, does: 'over', passX: 7110 }],
     petals: [petal(6080, 90), ...arc(6180, 6300, 90, 50), ...arc(6670, 6796, 50, 84), petal(6890, 84, 132), ...arc(7100, 7230, 84, 70), petal(7410, 70), petal(7640, 30)],
   });
@@ -139,12 +140,13 @@ function lay65(s: Setting): { layout: DirectLayout; marks: Marks65 } {
     floors: [pier(11456, 11590, 96), bough(11300, 11385, 128), bough(11500, 11590, 226), bough(11705, 11790, 216)], water: [gray(11360, 11700)], rings: [{ at: [11424, 11646], up: 'spear', high: 190, turn: 1.2 }],
     petals: [petal(11342, 128), petal(11545, 226), petal(11747, 216), petal(11520, 96)],
   });
-  // 7c ONE BREATH: the two of them on posts, both on an upright screen; from one basket to the next is one hop, and a hop is all there is time for
+  // 7c ONE BREATH: the two of them on posts, both on an upright screen; from one basket to the next is one hop, and a hop is all there is time for.
+  // And then the surprise: on the second root no basket stands. Out in the open, over it and gone, before the ears (what the brave way in 5 taught whoever took it)
   const o = 11700, B = o + 1070;
   beat('7c one breath', o, B, {
     floors: [ground(o, o + (easy ? 442 : 420), 90, true, true)], flags: [at(o + 150, 90)],
     water: [gray(o + (easy ? 442 : 420), B, [[o + 530, o + 690, 48], [o + 800, o + 960, 70]])],
-    lunch: [{ x0: o + (easy ? 276 : 300), x1: o + 940, floor: up(60), at: [[o + (easy ? 195 : 270), up(90)], [o + 575, up(48)], [o + 845, up(70)]], otters: [{ x: o + 475, floor: up(28), post: 62 }, { x: o + 745, floor: up(28), post: 62 }], ...(easy ? {} : { free: SHORT }) }],
+    lunch: [{ x0: o + (easy ? 276 : 300), x1: o + 940, floor: up(60), at: [[o + (easy ? 195 : 270), up(90)], [o + 575, up(48)]], otters: [{ x: o + 475, floor: up(28), post: 62 }, { x: o + 745, floor: up(28), post: 62 }], ...(easy ? {} : { free: SHORT }) }],
     petals: [petal(o + 40, 90), ...arc(o + 420, o + 530, 90, 48), ...arc(o + 690, o + 800, 48, 70), petal(o + 1015, 90, 100)],
   });
   // 8 THE CRUX
@@ -155,7 +157,7 @@ function lay65(s: Setting): { layout: DirectLayout; marks: Marks65 } {
     flags: [at(flag, 90), at(E + 755, 28)],
     water: [{ ...gray(q2.x0, q2.x1), x0: q2.x0, x1: q2.x1 }, gray(E + 260 + k8, E + 380 + k8), gray(E + 800, E + 1680, out)],
     rings: [{ at: [E + 855, E + 1115], up: 'spear' }],
-    lunch: [{ x0: q2.x0 - 10, x1: E + 700, floor: q2.floor, at: [[B + 390, up(60)], [E + 460 + k8, up(28)]], queue: q2, breaks, otters: [...posts(q2.x0, 8, 130), { x: E + 100 }, { x: E + 160 }, { x: E + 560 }, { x: E + 690 }] }],
+    lunch: [{ x0: q2.x0 - 10, x1: E + 700, floor: q2.floor, at: [[B + 390, up(60)], [E + 460 + k8, up(28)]], queue: q2, breaks, otters: [...posts(q2.x0, 8, 130), { x: E + 160 }, { x: E + 560 }] }],
     // (upright the picture goes along the line once and back, before he sets off)
     lookAlong: [{ at: flag, floor: up(90), path: [[flag + 800, up(110)]], speed: 760 }],
     petals: [petal(B + 90, 90), ...trail(B + 740, RAFT_UP, 5, 165), petal(E + 60, 28), ...arc(E + 260 + k8, E + 380 + k8, 28, 28), petal(E + 980, 40), petal(E + 1250, 100), ...arc(E + 1320, E + 1425, 100, 176), petal(E + 1490, 176)],
@@ -192,7 +194,7 @@ function lay65(s: Setting): { layout: DirectLayout; marks: Marks65 } {
   for (const w of beats.flatMap((b) => b.lunch ?? [])) (w as { caughtSay?: string }).caughtSay = LINES_65.off;
   const exit = z + 1850;
   return {
-    layout: { width: z + 2180, height: 2300, deeds: true, spawn: at(170, 60), exit: at(exit, 214), beats },
+    layout: { width: z + 2180, height: HEIGHT, deeds: true, spawn: at(170, 60), exit: at(exit, 214), beats },
     marks: { roots: r1, wall: { x: 8700, floor: 50, crate, top: WALL }, crux: { flag, x0: q2.x0, x1: q2.x1, breaks, end: E + 700 }, last, lunch: beats.flatMap((b) => b.lunch ?? []).map((w) => [w.x0, w.x1]), hops: [[3040, 3640], [4990, 5600], [9500, 9870], [11360, 11700]].map(([x0, x1]) => ({ x0, x1 })), exit },
   };
 }
