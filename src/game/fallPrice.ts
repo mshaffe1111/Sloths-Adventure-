@@ -51,11 +51,11 @@ export class LedgeMemory {
 
   /** ground he may be put back on: solid, wide enough, laid as a floor and not as a piece, and nothing that moves, sinks or gives way */
   private ground(q: Platform): boolean {
-    return q.type === 'solid' && !q.broken && q.width >= LEDGE_MIN && (q.art !== 'kit' || !!q.ground) && !q.push && !q.chase && !q.ride && !q.wheel && !q.lift && !q.drift && !q.pad && !q.lily && !q.bed && q.crumbleAfter === undefined && q.pit !== 'hurt';
+    return q.type === 'solid' && !q.broken && q.width >= LEDGE_MIN && (q.art !== 'kit' || !!q.ground) && !q.push && !q.chase && !q.ride && !q.wheel && !q.lift && !q.drift && !q.pad && !q.lily && (!q.bed || !!q.tide) && /* [ENG-W6TIDE] */ q.crumbleAfter === undefined && q.pit !== 'hurt';
   }
   private still(q: Platform | undefined): boolean {
     const l = q && this.laid.get(q.id);
-    return !!q && !!l && !q.broken && q.x === l.x && q.y === l.y && q.width === l.w;
+    return !!q && !!l && !q.broken && q.tide !== 'under' && /* [ENG-W6TIDE] */ q.x === l.x && q.y === l.y && q.width === l.w;
   }
 
   /** he stands on this one (his x) */

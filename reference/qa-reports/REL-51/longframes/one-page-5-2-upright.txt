@@ -1,0 +1,5 @@
+upright one 5-2 x1: middle 23.4 p95 33.1 worst 69.4 | over 60: x1496 64.7; x4831 67.4; x14682 69.4
+upright 5-2: pictures unpacked on the main thread inside a frame: 3, 30 ms in all; off it or between frames: 7
+   f708 x 7291 frame 32 ms: 2.9 ms 448x196 | w5-tabletop.webp 448x196, never drawn before in the walk
+   f1486 x 14682 frame 69.4 ms: 22.1 ms 1856x840 | no picture came back in it
+   f2013 x 19689 frame 38.7 ms: 5.3 ms 633x399 | dry-bough.webp 633x399, never drawn before in the walk

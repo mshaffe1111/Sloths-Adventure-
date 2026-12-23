@@ -84,3 +84,34 @@ Section 0 is cured (e3ecf5f2e, 1d1b60fc8): the medals count what is laid. The `c
   four give 163, 0 mixed: DONE, the lead's yes. STILL TO DO with the seven (the lead): a sample that skips the hand-laid levels judges less each week, so it must judge the laid ones too.
 - **stageQuality's time test, 5-9 at 68 s** (played: 147 s adult, 189 s child, the lead's numbers): teach the model rooms, the way through each in turn, or judge a roomed level by a recorded play. No
   exception for 5-9 by name. Red and named until then.
+
+## 6. What went (12-23, one commit by itself; the lead's word: "delete the piece's code and its tests together, only where nothing lays it")
+**Asked first, CHECKED:** all 102 stages on both settings and 3 layouts; the hidden Hollow, 4-D, 5-M and the boss scenes; every recipe (no listed roll, kit or tool builds from World 5's old kit); the
+type check, with every import of what went. The Queen's own spiders and chairs (5-10) are the engine's and the boss sheet's: untouched.
+
+| went | its code | its tests |
+|---|---|---|
+| World 5's roll-a-level kit | gen2/worlds/w5.ts, w5Sections.ts, w5Arena.ts; tools/inspect/gardenToy.ts (the toy that rolled it) | w5.test, w5Arena.test, gameReal.test |
+| the tugging chairs, wrapped or not | w5Kit CHAIR, chairPull, seatedIn; w5Play, w5Look | w5Kit 1; w5Teach 1, w5Fair 6 and 7, medalStats 2 now sit him on 5-1's soft bed |
+| cakes on the ground, the tray Butler | CAKE, stepButler, trayAt (BUTLER's size and face stay: 5-6's use them) | w5Kit 2, 4; w5Order 4; medalStats 1 |
+| teapots, low threads, silk sheets | TEAPOT, threadTouched, humReaches and their painters (the tea table's pot stays) | w5Kit 5, 6; clockMove 4 (its half); w5Danger 5; drawCounts59 6 keeps the cake |
+| the old jumping spiders | SPIDER5, stepGate, drawW5Spider, the "!" | w5Kit 7, 8; w5SpiderView; w5Fair 8, 9; w5QA5 1 (its played half), 2 |
+| closing and swaying orchids, their cups | ORCHID, SWAY, orchidAt; petals.ts KEEP | w5Kit 10; clockMove 4; w5Order 6; w5QA6 3, 4, 5 |
+| cocoons, the thrower of rings, old silk lines | COCOON, silkLine, the Seamstress's row (she knits on in 5-4: figures.ts) | w5Kit 11, 12 (half); w5Play.test; w5QA5 4 and w5QA6 11 now ask 5-4 |
+
+**Tests kept by moving them** onto what is alive: hurtFloor's 17 cases (7-9's kit), doubleTaught (World 6's kits), w5Lips (5-2's lips and 7-1's soft pits).
+**Kept:** every picture. Eleven are marked "not used" in the art catalog: armchairLilac2, cakeTier, cocoonHanging, cocoonHangingTorn, orchidHalf, orchidHalf2, orchidSprout, wrappedArmchair2, wrappedChair,
+wrappedChair2 and the w5-sway sheet. The cake record in the save, the badge ids and the counts behind them.
+**Words nothing says any more** (W5_TEACH and their lines): chair, cake, ate, butler, pot, steam, thread, hummed, orchid, sway, cocoon, silk, spider. The lead: out, in a commit of its own, DONE 12-23. Asked first: no level, card or listed line says one, on any of the 102 stages. (My first list said fourteen; `silkline` was wrong on it: 5-4 says it, "Shiny ones let go!".)
+**Found on the way, no fault of the cut:** 5-2, the settee at x 8,650: sat against its far arm (x 8,808), one straight flick up, right against the arm, carries him over it into the gap: a heart on Normal, none on Easy (20 px off the arm he lands back on the seat).
+
+**Do the moved tests still bite?** (the lead asked; planted in the engine, 12-23, then taken out)
+- w5Lips, a flick's lean wins over the step he faces (the fault it was made for): 3 red, `seed 1: the 55 px lip at 240 (moss_stone), lean -1, 0 px off: landed at 1200`, and on 7-1 `the 38 px lip at 33608 (moss_stone), lean -1, 8 px off: landed at 490`.
+- w5Lips, "past the top" counts only for a top under 60 px wide. Planted, a flick that throws him 260 px on: 408 lines red with that limit, none without it.
+- hurtFloor on 7-9, the floor's fall never priced: 6 red, first `hurt, Normal, the real engine with the real heartFall and loseLife: 3 falls are 3 hearts`.
+
+## 7. Five of the seven, rewritten (12-23): levels, skills, zones, recipes, ascentFair
+Each now runs with a page, so it asks the stages that are PLAYED. No number moved. 4-D and 5-M are asked in their own tests (dotFlightStage, meecaStage).
+**8-4 stays IN (the lead, 12-23):** live main's check never asked the 8-4 that is played, only an old one nobody plays (green). The check now knows a carried light: light is where he is. What is left is one
+named find with its number (knownFindsHarness.ts), red if it grows or goes: its flags are listed out of order, and up to 3,295 px apart (rule 2,300). For World 8's rebuild list. recipes asks only the stages the generator builds. ascentFair: 7-4 is laid by hand, no climb, so it is asked for its way through and not for a climb's strip.
+stageQuality's one-species sample, which must learn to judge laid levels, is still to do. **safeStart is left as it was**, without a page: 8-4 dark from the first step is for World 8's rebuild (the lead).

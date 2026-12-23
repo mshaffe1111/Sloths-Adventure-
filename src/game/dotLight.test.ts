@@ -307,7 +307,8 @@ test('4 the open door\'s "Touch the door!" goes at the door touch, on every stag
       const door = sim.collectibles.find((c) => c.type === 'exit_totem')!;
       // (the bar toy's goal is the door: it is open from the start)
       sim.stand(door.x - 140, door.y + 24);
-      sim.frame();
+      // (set down 6 px over it: landed, he stands on the door's own floor, and only from there does it call)
+      for (let i = 0; i < 4; i++) sim.frame();
       assert.equal(doorCallShown(door), !door.isLocked, `${setting}: the bar toy's door calls while open`);
       for (let i = 0; i < 200 && !(sim.e as unknown as { exitTotemReached: boolean }).exitTotemReached; i++) sim.frame({ right: true });
       assert.ok((sim.e as unknown as { exitTotemReached: boolean }).exitTotemReached, `${setting}: the bar toy's door reached`);
