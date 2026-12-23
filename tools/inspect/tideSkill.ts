@@ -42,7 +42,18 @@ function swimPad(b: Bot): Pad | null {
   for (let i = Math.max(0, b.prog.cur - 4); i < Math.min(P.length, b.prog.cur + 60); i++) if (P[i].swim) { const d = Math.hypot(P[i].x - p.x, P[i].y - p.y); if (d < bd) { bd = d; k = i; } }
   const top = p.swim.surfaceY + SWIM.float;
   let to = P[Math.min(P.length - 1, k + 4)];
-  if (!P[k].swim || bd > 420) to = b.prog.target(p, 120) ?? to;
+  // (wood right over him in the water, and his way goes on over it: the water rose with him under it. He sees its ends and swims out by the one his way climbs out by, or, of a short
+  //  piece, the nearer. Held along the way over it he lay under it till he was lifted: 6-8's last branches and its ruins, ENG-BOTS2)
+  const lid = b.sim.platforms.find((q) => !q.broken && q.type === 'solid' && !q.bed && q.x < p.x + SWIM.half && q.x + q.width > p.x - SWIM.half && q.y < p.y - 20 && q.y + q.height > p.y - 96), c = b.prog.cur;
+  if (lid && P[c].y <= lid.y + (P[c].swim ? -20 : 6)) {
+    let out = c; while (out > 0 && !P[out].swim && c - out < 40) out--;
+    // (by the place he climbs out at, he is on his way: the thumb below knows it. This is for one who is well past it, or under wood that has gone under altogether)
+    if (!P[out].swim || Math.abs(P[out].x - p.x) > 125 || lid.y > p.swim.surfaceY + 60) {
+      const by = P[out].swim && lid.width > 260 ? P[out].x : p.x, r = st.tides!.find((t) => p.x >= t.x0 && p.x < t.x1)!;
+      const end = [lid.x - SWIM.half - 8, lid.x + lid.width + SWIM.half + 8].filter((x) => x > r.x0 + 4 && x < r.x1 - 4 && !b.sim.platforms.some((q) => q !== lid && q.type === 'solid' && !q.bed && q.x < x && q.x + q.width > x && q.y < p.y && q.y + q.height > p.y - 60)).sort((q, w) => Math.abs(q - by) - Math.abs(w - by))[0];
+      if (end !== undefined) return on(end - p.x);
+    }
+  }
   const dx = to.x - p.x, dy = Math.max(top, to.y) - p.y, dir = Math.abs(dx) > 10 ? Math.sign(dx) : 0, under = p.y - top > 30;
   // (wood in his way, a hand's breadth on: the way goes under it or over it, so he lets go of the side first. Held toward it he is taken up it)
   const wood = dir !== 0 && b.sim.platforms.some((q) => !q.broken && q.type === 'solid' && (dir > 0 ? q.x < p.x + 120 && q.x > p.x : q.x + q.width > p.x - 120 && q.x + q.width < p.x) && q.y < p.y - 8 && q.y + q.height > p.y - 50);
@@ -97,6 +108,9 @@ function hopPad(b: Bot): Pad | null {
     // (come down short, on something between: his way goes on lower, just past its end: off it)
     const here = b.sim.platforms.find((q) => q.id === b.e.standingOnId), low = here && P.slice(Math.max(from, b.prog.cur - 1), to).find((q) => !q.swim && !q.ride && q.y > p.y + 30 && Math.abs(q.x - p.x) < 90);
     if (!low || (low.x >= here!.x && low.x <= here!.x + here!.width)) return null;
+    // (not where that lower point lies BEHIND him: his way comes up from it onto the very floor he stands on. 6-8's top step: he came down on it, went back off its end, and hopped up again,
+    //  over and over. ENG-BOTS2)
+    if (P.slice(P.indexOf(low) + 1, to + 4).some((q) => !q.swim && Math.abs(q.y - here!.y) < 6 && q.x >= here!.x && q.x <= here!.x + here!.width)) return null;
     // (and on down clear of that end, or he steers back onto it in the air, over and over)
     const way = low.x < here!.x ? -1 : 1;
     HOPS.set(b, { x: way < 0 ? here!.x - 28 : here!.x + here!.width + 28, y: low.y, off: true, at: b.t, y0: p.y, way });
@@ -156,7 +170,7 @@ export function tideBotStep(bot: unknown): { pad: Pad; wait?: true } | null {
   if (b.prog.pts[b.prog.cur]?.own && !b.sim.p.swim) return null;
   const p = b.sim.p, turn = b.e.pieces.find((q) => q.kind === 'turn') as unknown as TurnPiece | undefined, tide = b.e.pieces.find((q) => q.kind === 'tide') as unknown as TidePiece | undefined;
   // (a wheel that is turned is behind him, wherever he stood to turn it: the way on past it counts from now)
-  const g = b.prog as unknown as { pin: number; pinFloor: number }, did = stopsOf(st).filter((s) => s.wheel || s.dig), turned = did.filter((s) => b.e.moments.includes(s.name)).length;
+  const g = b.prog as unknown as { pin: number; pinFloor: number }, did = stopsOf(st).filter((s) => s.wheel || s.dig || s.stand), turned = did.filter((s) => b.e.moments.includes(s.name)).length;
   if (g.pin < turned && b.prog.pins.length >= turned) { g.pin = turned; b.prog.cur = g.pinFloor = b.prog.pins[turned - 1]; }
   // (and one he has only come near is not: he stood by it a moment and went back the way the water would have taken him)
   if (g.pin > turned && turned < b.prog.pins.length) { g.pin = turned; b.prog.cur = Math.min(b.prog.cur, b.prog.pins[turned]); g.pinFloor = turned ? b.prog.pins[turned - 1] : 0; }
