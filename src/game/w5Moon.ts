@@ -49,6 +49,9 @@ export const MOON5_CHILD = { see: 0.4, go: 0.3, hop: 110, up: 62, down: 170, aft
 /** how large a breathing flower may be painted (1: 186 x 210 px open). Past `most` its painting goes soft at 2x */
 export const MOON5_SIZE = { least: 0.8, most: 1.5 } as const;
 
+/** how far round him a flower or a step is his to read now (px): a leap and a half */
+const MOON5_READ = 435;
+
 export const DARK5 = {
   /** exactly this many steps under a dark flower */
   steps: 3,
@@ -430,6 +433,21 @@ export class W5Moon {
   }
   breath(m: Moon): Breath {
     return breathAt(this.clock(m), m.phase, this.setting);
+  }
+
+  /** what he reads before he leaps, for Dot's card (W5Play.guideDangers): the head of each flower near him, open or shut (its opening is his clock),
+   *  and each step near him but the one he is on, there or not: he waits for it, looking at it (the lead, 12-23, 5-8 sideways) */
+  guideLive(p: { x: number; y: number }, out: Array<{ x0: number; x1: number; y0: number; y1: number }>): void {
+    for (const m of this.moons) {
+      if (m.follow) continue;
+      const k = m.size ?? 1;
+      if (Math.abs(m.x - p.x) < MOON5_READ) out.push({ x0: m.x - 93 * k, x1: m.x + 93 * k, y0: m.y - 212 * k, y1: m.y - 70 * k });
+      for (const q of m.steps) {
+        const d = Math.abs(q.x - p.x);
+        if (d > MOON5_READ || (d < q.w / 2 + 12 && Math.abs(q.y - p.y) < 48)) continue;
+        out.push({ x0: q.x - q.w / 2, x1: q.x + q.w / 2, y0: q.y - MOON5_STEP.rise - 24, y1: q.y + MOON5_STEP.thin });
+      }
+    }
   }
 
   /** a room started again, or held still at its first moment while he is outside it (w5Rooms.ts: then every frame): the flowers whose steps
