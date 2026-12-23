@@ -54,4 +54,4 @@ Found, not mine: toy 6-63, the kid bot, Easy, seed 7 fails here and on 86f9e3bbf
 Drawing only: one file, pieces/clawRootPiece.ts. A tree's foot runs out into the root both ways over about its own width, its bark's lines turning into the root's; the root
 is up to 9 px thicker under a tree. The spikes the lead saw in 6-2 were stumps 300 px tall: over 200 px a stump is now drawn as a tree, out of the picture; under it, broken
 off with pale wood on top. Before and after: stills/one-body-before-after-*.jpg (stumps laid for the picture only; no toy has them). moves-1-2-* and moves-3-4-* shot again.
-Rough: a tall stump's solid still ends at its `up`, so the picture is taller than the wood. No jump reaches it from the root; something higher could.
+A tall stump's wood now goes as high as its picture: into the first floor over it, or to the top a trunk has (y -600). Never through a storey.

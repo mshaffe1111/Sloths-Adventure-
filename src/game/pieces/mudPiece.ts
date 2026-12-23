@@ -8,7 +8,7 @@ import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece
 import type { GeneratedStage } from '../stageGenerator.ts';
 import type { Platform } from '../types.ts';
 import { sound } from '../audio.ts';
-import { bakeBody, BULGE, HOLE_LIGHT, stampHoleLight, stampLump, stampMud, warmHole, warmMud } from '../mudArt.ts';
+import { bakeBody, BULGE, HOLE_LIGHT, stampHoleLight, stampLump, stampMud, stampSpoonLying, warmHole, warmMud } from '../mudArt.ts';
 import { DIG, holeLit, mudDigging, mudFound, mudOpen, scooped, type Dig } from '../softMud.ts';
 import type { OpenWaterRow } from '../openWater.ts';
 
@@ -32,6 +32,10 @@ export interface MudNow {
   /** when it opened (game time), NaN: it has not; and the way he went in */
   at: number;
   way: -1 | 1;
+  /** its spoon, his now, is on its way to the table (DigRow.lies): he has passed the place since; and it lies there */
+  took?: boolean;
+  passed?: boolean;
+  laid?: boolean;
   /** what it held, out and about */
   thing: { x: number; y: number; vy: number; face: -1 | 1; sink: number; taken: number } | null;
 }
@@ -50,6 +54,7 @@ export class MudPiece implements StagePiece {
   private readonly drops = Array.from({ length: DROPS }, () => ({ x: 0, y: 0, vx: 0, vy: 0, at: -99 }));
   private on = -1;
   private hisX = 0;
+  private wasX = NaN;
   private ln = 0;
   private dn = 0;
   private soundT = 0;
@@ -87,7 +92,9 @@ export class MudPiece implements StagePiece {
         if (this.soundT <= 0) { this.soundT = 0.21; sound.playStep(); }
         if (m.u >= 1) this.scoop(m, host);
       } else if (m.thing) this.stepThing(m, dt, host);
+      if (m.row.lies && m.left === 0 && !m.laid) this.layTable(m, host);
     }
+    this.wasX = p.x;
     for (const l of this.lumps) {
       if (l.down > -99 || l.at < 0) continue;
       l.vy += G * dt; l.x += l.vx * dt; l.y += l.vy * dt;
@@ -137,6 +144,14 @@ export class MudPiece implements StagePiece {
     m.thing = { x: holds === 'crab' && push !== 2 ? (push === 1 ? m.row.x1 : m.row.x0) + push * 24 : mid, y: push === 2 ? m.row.floor : m.row.floor - 30, vy: holds === 'crab' ? -210 : -HOP.v, face: holds === 'crab' ? (-m.way as -1 | 1) : 1, sink: 0, taken: NaN };
   }
 
+  /** the spoon he took turns up on the table: once he has gone by it since, and never while the place is in the picture */
+  private layTable(m: MudNow, host: PieceHost): void {
+    const t = m.row.lies!, x = host.player.x, v = host.view, was = this.wasX;
+    if (m.thing || !m.took) return;
+    if (!Number.isNaN(was) && (was < t.x) !== (x < t.x)) m.passed = true;
+    if (m.passed && (t.x < v.x - 60 || t.x > v.x + v.w / v.zoom + 60 || t.floor < v.y - 60 || t.floor > v.y + v.h / v.zoom + 60)) m.laid = true;
+  }
+
   private stepThing(m: MudNow, dt: number, host: PieceHost): void {
     const q = m.thing!, p = host.player, since = host.t - m.at;
     // (its floor: the first hard top under it)
@@ -155,7 +170,7 @@ export class MudPiece implements StagePiece {
       if (q.vy === 0) q.x = nx;
       return;
     }
-    if (since > 0.45 && Math.abs(p.x - q.x) < HOP.near && Math.abs(p.y - q.y) < 70) { q.taken = host.t; sound.playRelicFound(); host.moment?.(mudFound(m.row.id)); }
+    if (since > 0.45 && Math.abs(p.x - q.x) < HOP.near && Math.abs(p.y - q.y) < 70) { q.taken = host.t; m.took = true; sound.playRelicFound(); host.moment?.(mudFound(m.row.id)); }
   }
 
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost): void {
@@ -173,6 +188,7 @@ export class MudPiece implements StagePiece {
       return;
     }
     this.drawLight(ctx, host);
+    for (const m of this.now) if (m.laid) { const q = m.row.lies!; if (q.x > x0 && q.x < x1 && q.floor > y0 && q.floor < y1) stampSpoonLying(ctx, q.x, q.floor); }
     this.now.forEach((m, i) => {
       const r = m.row;
       if (r.x1 < x0 || r.x0 > x1 || r.floor < y0 || r.top > y1) return;

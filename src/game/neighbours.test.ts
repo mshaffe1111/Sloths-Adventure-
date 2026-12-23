@@ -408,6 +408,21 @@ test('a back of a line with a way of its own: one dives early, the next comes up
   });
 });
 
+test('over clear water nothing sets him back: he swims out onto the bank he came from, and the herd is there as he first met it', () => {
+  each(HERD_TOY, (s) => {
+    const T = herdRow(s), r = fresh(HERD_TOY), h = piece(r).herds[0], first = h.lines[0].b[0];
+    put(r, T.l0 - 100, 766);
+    run(r, 40, pilot(r, h, 0.5), () => h.started && h.s > 120);
+    assert.ok(h.started && h.s > 120, 'well on his way');
+    // (off her, and out again on the near bank)
+    put(r, T.l0 - 120, 766); run(r, 0.3);
+    const ready = run(r, WAIT_MOST, {}, () => !h.started && h.s === 0 && h.cur === -1 && first.phase === 'up' && Math.abs(first.x - T.lp.lines[0].at[0]) < 0.5);
+    assert.ok(ready >= 0 && ready < 3, `${s}: there again after ${ready.toFixed(1)} s`);
+    run(r, 60, pilot(r, h, 0.5), () => h.over);
+    assert.ok(h.over, `${s}: and over, the second time`);
+  });
+});
+
 test('a hop is as wide as it looks: while he is in the air the line all but stops, and it strolls on with him', () => {
   each(HERD_TOY, (s) => {
     const T = herdRow(s), r = fresh(HERD_TOY), h = herdOf(r);

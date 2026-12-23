@@ -61,4 +61,5 @@ for (const [id, lay] of [...SWIM_TOYS, ...RINGS_TOYS, ...LIGHT_TOYS, ...HERD_TOY
   for (const [k, s] of Object.entries(sum)) console.log(`${k}: ${s.pass}/${s.runs} PASS, ${s.clean}/${s.runs} CLEAN, times ${s.times.join(',')} s`);
 }
 console.log(`swimBots ${input} input, seeds ${seeds[0]}-${seeds[seeds.length - 1]}: ${passes}/${lines} PASS, ${clean}/${lines} CLEAN, ${backs} put-backs`);
-console.log(`EXIT ${passes === lines ? 0 : 1}`);
+if (!lines) console.log(`no such toy here: ${only} (the basket's are basketBots.ts's, the fireflies' firefliesBots.ts's)`);
+console.log(`EXIT ${lines && passes === lines ? 0 : 1}`);

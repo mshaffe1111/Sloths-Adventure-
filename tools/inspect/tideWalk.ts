@@ -6,7 +6,7 @@
  */
 import type { Platform } from '../../src/game/types.ts';
 
-export interface WalkPt { x: number; y: number; ride?: string; rope?: true; swim?: true }
+export interface WalkPt { x: number; y: number; ride?: string; rope?: true; swim?: true; /** he hops here: where he comes down, and whether it takes the second jump */ hop?: { x: number; y: number; two?: true } }
 export interface Chain { id: string; x: number; w: number; bottom: number; top: number }
 /** a plain hop and a double jump: up, and across (px) */
 const HOP = { up: 98, gap: 112 }, DBL = { up: 150, gap: 205, flat: 50 }, BODY = 89, HALF = 20, THIN = 50, OVER = 84;
@@ -38,9 +38,9 @@ export function walker(platforms: readonly Platform[], chains: readonly Chain[] 
     if (!room) continue;
     if (up > 0) {
       // (up through a thin one, from under it)
-      if (q.height < THIN && gap < -2 * HALF) for (const x of [Math.max(p.x, q.x) + HALF + 4, Math.min(px1, qx1) - HALF - 4]) if ((up <= HOP.up || dbl) && clear(x - HALF, x + HALF, q.y - BODY, p.y - 2, [p, q])) link(p, x, q, x, [{ x, y: p.y }, { x, y: q.y }], up > HOP.up ? 120 : 30);
+      if (q.height < THIN && gap < -2 * HALF) for (const x of [Math.max(p.x, q.x) + HALF + 4, Math.min(px1, qx1) - HALF - 4]) if ((up <= HOP.up || dbl) && clear(x - HALF, x + HALF, q.y - BODY, p.y - 2, [p, q])) link(p, x, q, x, [{ x, y: p.y, hop: { x, y: q.y, ...(up > HOP.up ? { two: true as const } : {}) } }, { x, y: q.y }], up > HOP.up ? 120 : 30);
       // (up its side)
-      for (const [x, z] of [[q.x - HALF - 6, q.x + HALF + 6], [qx1 + HALF + 6, qx1 - HALF - 6]] as const) if (x > p.x + 2 && x < px1 - 2 && (up <= HOP.up || dbl) && clear(Math.min(x, z) - HALF, Math.max(x, z) + HALF, q.y - BODY, q.y - 2, [q]) && clear(x - HALF + 2, x + HALF - 2, q.y - BODY, p.y - 2, [p, q])) link(p, x, q, z, [{ x, y: p.y }, { x: z, y: q.y }], up > HOP.up ? 120 : 20);
+      for (const [x, z] of [[q.x - HALF - 6, q.x + HALF + 6], [qx1 + HALF + 6, qx1 - HALF - 6]] as const) if (x > p.x + 2 && x < px1 - 2 && (up <= HOP.up || dbl) && clear(Math.min(x, z) - HALF, Math.max(x, z) + HALF, q.y - BODY, q.y - 2, [q]) && clear(x - HALF + 2, x + HALF - 2, q.y - BODY, p.y - 2, [p, q])) link(p, x, q, z, [{ x, y: p.y, hop: { x: z, y: q.y, ...(up > HOP.up ? { two: true as const } : {}) } }, { x: z, y: q.y }], up > HOP.up ? 120 : 20);
     }
     // (off its end, straight down)
     if (up < 0) for (const [x, z] of [[p.x + 8, p.x - HALF - 8], [px1 - 8, px1 + HALF + 8]] as const) if (z > q.x + 2 && z < qx1 - 2 && clear(z - HALF + 3, z + HALF - 3, p.y - BODY, q.y - 2, [q]) && clear(z - HALF + 3, z + HALF - 3, p.y + 2, q.y - 2, [q, p], true)) link(p, x, q, z, [{ x, y: p.y }, { x: z, y: p.y + 8 }, { x: z, y: q.y }], 20);
@@ -50,7 +50,7 @@ export function walker(platforms: readonly Platform[], chains: readonly Chain[] 
     if (gap > 0) {
       const right = q.x >= px1, x = right ? px1 - 8 : p.x + 8, z = right ? q.x + HALF : qx1 - HALF, l = Math.min(x, z), r = Math.max(x, z);
       const plain = gap <= HOP.gap && up <= HOP.up - 8, two = dbl && ((gap <= DBL.gap && up <= DBL.flat) || (gap <= 150 && up <= DBL.up - 20));
-      if ((plain || two) && clear(l, r, Math.min(p.y, q.y) - BODY - (plain ? 20 : 40), Math.min(p.y, q.y) - 2, [p, q]) && (up > -40 || clear(z - HALF + 3, z + HALF - 3, p.y - BODY, q.y - 2, [q], true))) link(p, x, q, z, [{ x, y: p.y }, ...(up < -40 ? [{ x: z, y: p.y }] : []), { x: z, y: q.y }], plain ? 40 : 160);
+      if ((plain || two) && clear(l, r, Math.min(p.y, q.y) - BODY - (plain ? 20 : 40), Math.min(p.y, q.y) - 2, [p, q]) && (up > -40 || clear(z - HALF + 3, z + HALF - 3, p.y - BODY, q.y - 2, [q], true))) link(p, x, q, z, [{ x, y: p.y, hop: { x: z, y: q.y, ...(plain ? {} : { two: true as const }) } }, ...(up < -40 ? [{ x: z, y: p.y }] : []), { x: z, y: q.y }], plain ? 40 : 160);
     }
   }
   // (a bucket: on from a floor beside it, off onto one beside it, higher)
@@ -93,6 +93,7 @@ function spread(legs: readonly WalkPt[][]): WalkPt[] {
     const was = out[out.length - 1];
     if (was) { const n = Math.floor(Math.hypot(q.x - was.x, q.y - was.y) / 24); for (let i = 1; i < n; i++) out.push({ x: was.x + ((q.x - was.x) * i) / n, y: was.y + ((q.y - was.y) * i) / n, ...(q.ride && was.ride ? { ride: q.ride } : {}) }); }
     if (!was || Math.hypot(q.x - was.x, q.y - was.y) > 1) out.push(q);
+    else if (q.hop) out[out.length - 1] = { ...was, hop: q.hop };
   }
   return out;
 }

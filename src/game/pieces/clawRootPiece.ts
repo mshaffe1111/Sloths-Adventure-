@@ -5,7 +5,7 @@
  */
 import { canvasLost } from '../canvasLost.ts';
 import { layHour, skyHour } from '../skyHours.ts'; // (ENG-W6A)
-import { CLAW, roundsAt, type ClawRoot, type StiltRoot } from '../clawRoot.ts';
+import { CLAW, roundsAt, TREE_TALL, TREE_TOP, type ClawRoot, type StiltRoot } from '../clawRoot.ts';
 import { drawRopeTuck } from '../heroRope.ts';
 import { drawHeroSprite } from '../heroSprite.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
@@ -228,8 +228,6 @@ function stilts(r: ClawRoot): Pic {
 
 /** upright wood growing out of the root, x0 to x1: `kind` a stump broken off at y0; a trunk's foot; or a length of trunk that follows on itself */
 const RUN = 340;
-/** a stump taller than this is a tree to him (his best jump rises 186 px, Easy): it is drawn on up out of the picture, never broken off in the open sky (the lead, 11:36 AM, 12-23) */
-const TREE_TALL = 200;
 interface Upright { x0: number; x1: number; up: number }
 const uprights = (r: ClawRoot): Upright[] => [...(r.trunk ? [{ ...r.trunk, up: Infinity }] : []), ...(r.stumps ?? [])];
 /** how far its foot runs out into the root on side d: about its own width, short of the root's end, and of the next tree's foot */
@@ -306,7 +304,7 @@ class ClawRootPiece implements StagePiece {
           const L = reach(r, q, -1) + PAD, R = reach(r, q, 1) + PAD;
           if (q.up <= TREE_TALL) return [{ x0: q.x0 - L, x1: q.x1 + R, y0: r.y - q.up - PAD, y1: r.y + r.thick + 16, make: () => upright(r, q, r.y - q.up, r.y, 'stump', n), pic: null }];
           return [
-            { x0: q.x0, x1: q.x1, y0: -Infinity, y1: foot, run: foot, make: () => upright(r, q, foot - RUN, foot, 'run', n), pic: null },
+            { x0: q.x0, x1: q.x1, y0: r.y - q.up > TREE_TOP ? r.y - q.up : -Infinity, y1: foot, run: foot, make: () => upright(r, q, foot - RUN, foot, 'run', n), pic: null },
             { x0: q.x0 - L, x1: q.x1 + R, y0: foot, y1: r.y + r.thick + 16, make: () => upright(r, q, foot, r.y, 'foot', n), pic: null },
           ];
         }),
@@ -316,23 +314,29 @@ class ClawRootPiece implements StagePiece {
   step() { /* the engine moves him (engine.ts clawMove) */ }
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     const v = host.view, x0 = v.x - 60, x1 = v.x + v.w / v.zoom + 60, y0 = v.y - 60, y1 = v.y + v.h / v.zoom + 60;
-    if (layer === 'back') { for (const q of this.stilts) this.drawStilt(ctx, q, x0, x1, y0, y1); return; }
+    if (layer === 'back') { for (const q of this.stilts) this.drawStilt(ctx, q, x0, x1, y0, y1, host); return; }
     for (const q of this.rows) {
       if (q.x1 < x0 || q.x0 > x1 || q.y1 < y0 || q.y0 > y1) continue;
       if (canvasLost(q.pic?.cv, 'clawRoot')) q.pic = null;
       const { cv, x, y, w, h } = (q.pic ??= q.make());
       if (q.run === undefined) { if (!host.inked?.(ctx, cv, x, y, w, h)) ctx.drawImage(cv, x, y, w, h); continue; } // (in ink on a stage that begins so, ENG-W6STROKE)
-      for (let b = q.run; b > y0; b -= RUN) if (b - RUN < y1 && !host.inked?.(ctx, cv, x, b - RUN, w, h)) ctx.drawImage(cv, x, b - RUN, w, h);
+      // (a tree that ends in a storey over it stops there: only that much of its last length)
+      for (let b = q.run; b > Math.max(y0, q.y0); b -= RUN) if (b - RUN < y1) {
+        const cut = q.y0 > b - RUN;
+        if (cut) { ctx.save(); ctx.beginPath(); ctx.rect(x, q.y0, w, h); ctx.clip(); }
+        if (!host.inked?.(ctx, cv, x, b - RUN, w, h)) ctx.drawImage(cv, x, b - RUN, w, h);
+        if (cut) ctx.restore();
+      }
     }
   }
-  private drawStilt(ctx: CanvasRenderingContext2D, q: ClawRootPiece['stilts'][number], x0: number, x1: number, y0: number, y1: number) {
+  private drawStilt(ctx: CanvasRenderingContext2D, q: ClawRootPiece['stilts'][number], x0: number, x1: number, y0: number, y1: number, host: PieceHost) {
     const { s } = q, join = s.foot - FOOT, tip = s.top, out = s.w + 110;
     if (s.x + out < x0 || s.x - out > x1 || s.top > y1 || s.foot < y0) return;
     const put = (part: 'foot' | 'body', y: number, cut = 0) => {
       if (canvasLost(q[part]?.cv, 'clawRoot')) q[part] = null;
       const p = (q[part] ??= stilt(s, part));
       // (a strip of it, from y a to y b)
-      const strip = (a: number, b: number) => { const u = (a - y - p.y) / p.h, l = (b - a) / p.h; if (b - a > 0.5) ctx.drawImage(p.cv, 0, u * p.cv.height, p.cv.width, l * p.cv.height, s.x + p.x, a, p.w, b - a); };
+      const strip = (a: number, b: number) => { const u = (a - y - p.y) / p.h, l = (b - a) / p.h; if (b - a > 0.5 && !host.inked?.(ctx, p.cv, s.x + p.x, y + p.y, p.w, p.h, a, b)) ctx.drawImage(p.cv, 0, u * p.cv.height, p.cv.width, l * p.cv.height, s.x + p.x, a, p.w, b - a); };
       // (a top that runs into a floor stops there. Clear water shows it paler, down to its foot; in gray it is lost a hand under the top)
       const a = y + p.y + cut, b = y + p.y + p.h, W = s.water?.y ?? Infinity;
       strip(a, Math.min(b, W));

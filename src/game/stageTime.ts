@@ -29,6 +29,7 @@ import { JUMP_RISE, PHYS } from './physics.ts';
 import { ropeSpeed } from './rope.ts';
 import { gaitFloor } from './gaitTime.ts';
 import { GLIDE } from './glide.ts';
+import { basketSeconds } from './basketTime.ts'; // (ENG-W6BASKET)
 import { diveSeconds, diveWaitSeconds } from './diveTime.ts';
 import { hornSeconds } from './hornTime.ts';
 import { stretchLen } from './gait.ts';
@@ -262,6 +263,8 @@ export function modelStage(stage: GeneratedStage, P: ModelParams = MODEL_TYPICAL
   special += beadRoomSeconds(stage, P);
   // (her dives: each ride's rise and a great dive's forced wait, diveTime.ts; read alike in every branch, as Dot's knots are)
   special += playedDiveSeconds(stage, P);
+  // (two in one basket: the shuffle and the looks he stands through, basketTime.ts; ENG-W6BASKET)
+  special += basketSeconds(stage.lunch, v, P.name === 'fast', P.easy);
   // (a horn lookout's stretch, World 4's keep: each open leg veil to veil inside one of its turn-aways, his wait behind the water the rest
   //  of it, hornTime.ts; the typical player meets its clock anywhere in it: the mean over arrivals, less the walk counted above; ENG-48D)
   special += hornSeconds(stage as never, (a, b) => (b - a) / v, 'mean');
