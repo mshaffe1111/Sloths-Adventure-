@@ -10,7 +10,7 @@ import { drawRopeTuck } from '../heroRope.ts';
 import { drawAfter, drawRiser, drawWarning, warmRings } from '../ringsArt.ts';
 import { GONE, HIM, RINGS, RINGS_HELP, RISERS, ringsAt, ringsHit, SEE, type RingsPhase, type RingsTimes } from '../ringsUp.ts';
 import { barkOf, hangOf, inMud, pokeTimes, standFor, TOES, V, V_HELP, V_MOMENTS, type VRow } from '../theV.ts';
-import { drawBark, drawBelly, drawBurp, drawFruit, drawGiven, drawLurk, drawMeal, drawMudBank, drawWake, warmV } from '../theVArt.ts';
+import { drawBark, drawBelly, drawBurp, drawFruit, drawGiven, drawLurk, drawMeal, drawMudBank, drawPeep, drawWake, WAKE_LONG, warmV } from '../theVArt.ts';
 
 export type VMode = 'away' | 'stroll' | 'poke' | 'hurry' | 'eat' | 'burp' | 'prod' | 'give' | 'gone';
 export interface VFruit { x: number; y: number; vy: number; state: 'hang' | 'fall' | 'in' | 'eaten'; at: number }
@@ -22,7 +22,7 @@ export interface VNow {
   /** a poke: where, s since its rings began (under 0: none), what it does, how far its top is out (px), how high it goes, how it was begun */
   px: number; since: number; phase: RingsPhase; u: number; top: number; high: number; at: 'root' | 'hang' | 'mud' | 'dry' | 'prod' | 'give'; second: boolean;
   fruit: VFruit[]; meal: number; prodded: number; prodX: number;
-  /** how much of his wake shows (0..1): none of it lies in the light */
+  /** how much of his wake's length there is room for (0..1): it ends LIT.wake short of the light behind him */
   tail: number;
   /** how far toward us he passes (px down the water): round the near side of a low root, whose wood hides the water's top */
   near: number;
@@ -39,6 +39,9 @@ const FACE = 74;
 const COUGH = 4.2;
 /** his wake lies this far down the water's face (px): in the open, and passing a low root */
 const NEAR = { open: 6, root: 30 } as const;
+/** the light (px outside the water that counts as lit): his wake ends this far short of it, he stops this far short, and moves off when one comes this near. And
+ *  a night's edge: his eyes come out over this much of it */
+const LIT = { wake: 30, stop: 22, flee: 16, dusk: 120 } as const;
 /** how near he comes to a thing he goes to (px) */
 const THERE = 8;
 
@@ -47,8 +50,10 @@ const hangs = (p: PieceHost['player']): boolean => !!p.hanging;
 
 export class TheVPiece implements StagePiece {
   readonly kind = 'theV';
-  readonly layers: readonly PieceLayer[] = ['back', 'world', 'front'];
+  readonly layers: readonly PieceLayer[] = ['back', 'world', 'front', 'glow'];
   readonly now: VNow[];
+  /** the dark there is on this stage (zones.ts 'dark'): in it he rests with his eyes over the water. None: he is drawn as by day, no eyes */
+  private readonly nights: ReadonlyArray<{ x0: number; x1: number; top: number; bottom: number }>;
   private readonly t: RingsTimes;
   /** marked roots over his stretches: their undersides, and what those say */
   private readonly bellies: Array<{ x0: number; x1: number; y: number; is: 'wet' | 'dry' }> = [];
@@ -69,6 +74,7 @@ export class TheVPiece implements StagePiece {
 
   constructor(stage: GeneratedStage, private readonly easy: boolean) {
     this.t = pokeTimes(easy);
+    this.nights = (stage.zones ?? []).filter((z) => z.kind === 'dark');
     this.now = stage.theV!.map((row) => {
       const w = stage.openWater!.find((q) => q.kind === 'gray' && row.x0 >= q.x0 && row.x1 <= q.x1)!;
       for (const p of stage.platforms) if (p.type === 'solid' && !p.bed && p.y < w.y && w.y - p.y < row.reach + BARK && p.x < row.x1 && p.x + p.width > row.x0) this.bark.push({ x0: Math.max(p.x, row.x0), x1: Math.min(p.x + p.width, row.x1), y: p.y, is: barkOf(row, w.y - p.y) });
@@ -122,15 +128,33 @@ export class TheVPiece implements StagePiece {
   }
   /** may he be at x: never in the light */
   private lit(x: number, host: PieceHost): boolean { return !!host.waterHushed?.(x); }
+  /** is a light over him, or so near on one side that he moves off */
+  private crowded(q: VNow, host: PieceHost): boolean {
+    return this.lit(q.x, host) || this.lit(q.x - LIT.flee, host) !== this.lit(q.x + LIT.flee, host);
+  }
+  /** how much of his wake's length there is room for behind him: it ends short of the light, and at night at the water's end too */
+  private room(q: VNow, host: PieceHost): number {
+    let d = 0;
+    while (d < WAKE_LONG + LIT.wake && !this.lit(q.x - q.dir * d, host)) d += 4;
+    const land = this.nightAt(q.x, q.w.y) > 0 ? (q.dir > 0 ? q.x - q.w.x0 : q.w.x1 - q.x) : WAKE_LONG;
+    return Math.max(0, Math.min(d >= WAKE_LONG + LIT.wake ? WAKE_LONG : d - 4 - LIT.wake, land)) / WAKE_LONG;
+  }
+  /** is it night at (x, y): 0 by day, 1 well inside a dark place */
+  private nightAt(x: number, y: number): number {
+    let n = 0;
+    for (const z of this.nights) if (y > z.top && y < z.bottom) n = Math.max(n, Math.min(1, Math.min(x - z.x0, z.x1 - x) / LIT.dusk));
+    return n;
+  }
   /** toward `to`, at most `max` px/s, slow to turn, stopping there; the light's edge stops him */
   private walk(q: VNow, to: number, max: number, dt: number, host: PieceHost) {
-    // (a light that has come over him: out of it, by the nearest side)
-    if (this.lit(q.x, host)) {
+    // (a light that has come over him, or up to him: out of it, by the nearest side)
+    if (this.crowded(q, host)) {
       let d = 10;
       while (d < 700 && this.lit(q.x - d, host) && this.lit(q.x + d, host)) d += 10;
-      const s = !this.lit(q.x - d, host) && (this.lit(q.x + d, host) || to < q.x) ? -1 : 1;
-      q.dir = s; q.v = s * V.hurry;
-      q.x = Math.max(q.row.x0 + 12, Math.min(q.row.x1 - 12, q.x + q.v * dt));
+      const near = !this.lit(q.x, host), s = near ? (this.lit(q.x + LIT.flee, host) ? -1 : 1) : !this.lit(q.x - d, host) && (this.lit(q.x + d, host) || to < q.x) ? -1 : 1, was = q.x;
+      q.x = Math.max(q.row.x0 + 12, Math.min(q.row.x1 - 12, q.x + s * V.hurry * dt));
+      // (at the bank he is still, and has no wake)
+      q.dir = s; q.v = q.x === was ? 0 : s * V.hurry;
       return;
     }
     const far = to - q.x, want = Math.abs(far) < THERE ? 0 : far > 0 ? 1 : -1;
@@ -144,7 +168,7 @@ export class TheVPiece implements StagePiece {
       q.v += Math.max(-V.acc * 1.6 * dt, Math.min(V.acc * dt * (max > V.speed ? 2 : 1), top - q.v));
     }
     const x = q.x + q.v * dt;
-    if (this.lit(x + Math.sign(q.v) * 14, host)) { q.v = 0; if (Math.abs(this.px - q.x) < 420) host.moment?.(V_MOMENTS.lit); return; }
+    if (this.lit(x + Math.sign(q.v) * LIT.stop, host)) { q.v = 0; if (Math.abs(this.px - q.x) < 420) host.moment?.(V_MOMENTS.lit); return; }
     q.x = Math.max(q.row.x0 + 12, Math.min(q.row.x1 - 12, x));
   }
   private live(q: VNow, dt: number, host: PieceHost) {
@@ -160,8 +184,7 @@ export class TheVPiece implements StagePiece {
     if (off > GONE) { this.reset(q); return; }
     // (a light over him and no way out of it, at a bank: he is gone under, and there again when it has passed; nor does his wake lie in the light)
     q.there = this.lit(q.x, host) ? Math.max(0, q.there - dt / 0.25) : Math.min(1, q.there + dt / 0.6);
-    const dark = !this.lit(q.x - q.dir * 34, host) && !this.lit(q.x - q.dir * 84, host);
-    q.tail = Math.max(0, Math.min(1, q.tail + (dark ? dt / 0.4 : -dt / 0.15)));
+    q.tail = Math.min(this.room(q, host), q.tail + dt / 0.4);
     const by = this.bark.some((b) => b.is === 'wet' && q.x > b.x0 - 24 && q.x < b.x1 + 24) ? NEAR.root : NEAR.open;
     q.near += Math.max(-70 * dt, Math.min(70 * dt, by - q.near));
     q.t += dt;
@@ -346,6 +369,14 @@ export class TheVPiece implements StagePiece {
       for (const b of this.bellies) if (b.x1 > x0 && b.x0 < x1) drawBelly(ctx, b.is, x0, x1, b.x0, b.x1, b.y);
       for (const q of this.now) {
         for (const f of q.fruit) if (f.x > x0 && f.x < x1) drawFruit(ctx, f.x, f.y, q.row.fruit![q.fruit.indexOf(f)].up, q.w.y, f.state, t, v.y - 8);
+      }
+      return;
+    }
+    if (layer === 'glow') {
+      // (over the dark, in view px: his eyes, where he goes and where he rests; not while he eats, burps or pokes: then he is seen by that)
+      if (this.nights.length) for (const q of this.now) {
+        if (q.there <= 0 || q.x < x0 || q.x > x1 || q.mode === 'eat' || q.mode === 'burp' || q.since >= 0) continue;
+        drawPeep(ctx, q.x - v.x, q.w.y + q.near - v.y, q.dir, q.there * this.nightAt(q.x, q.w.y), t);
       }
       return;
     }
