@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { lastStageBefore, missionOf, skillsFrom, skillGuaranteedAt, newlyLearned, SKILLS } from './skills.ts';
 import { generateAllLevels } from './worldsData.ts';
 import { DOT_STAGE_ID, MEECA_STAGE_ID } from './extraStages.ts';
-import { LANTERN_STAGE_ID } from './w8Lantern.ts';
+import { lessKnown } from './knownFindsHarness.ts';
 import { generateStage, setLayoutVariant } from './stageGenerator.ts';
 import { validateAsJudged, validateStage } from './levelCheck.ts';
 
@@ -46,10 +46,11 @@ test('no stage needs a rope before the skill is guaranteed, and every stage stay
         ropes++;
         if (!skillGuaranteedAt('shimmy', at)) assert.ok(!r.required, `${lvl.id} v${variant}: rope required before the skill is taught`);
       }
-      // (Dot's flight has no floor, Meeca's walk ends at a tree, and 8-4's light is the jar he carries: each is judged in its own test, dotFlightStage, meecaStage and lantern)
-      if (lvl.id === DOT_STAGE_ID || lvl.id === MEECA_STAGE_ID || lvl.id === LANTERN_STAGE_ID) continue;
+      // (Dot's flight has no floor and Meeca's walk ends at a tree: every roll of each is judged in its own test, dotFlightStage and meecaStage)
+      if (lvl.id === DOT_STAGE_ID || lvl.id === MEECA_STAGE_ID) continue;
       const res = validateAsJudged(stage); // (1-1 on its flown arcs: INT-1-1)
-      assert.equal(res.ok, true, `${lvl.id} v${variant}: ${res.errors.slice(0, 3).join('; ')}`);
+      const errors = lessKnown(lvl.id, res.errors);
+      assert.equal(errors.length, 0, `${lvl.id} v${variant}: ${errors.slice(0, 3).join('; ')}`);
     }
   }
   setLayoutVariant(null);

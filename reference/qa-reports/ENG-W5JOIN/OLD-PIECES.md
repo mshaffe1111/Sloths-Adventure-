@@ -111,6 +111,7 @@ wrappedChair2 and the w5-sway sheet. The cake record in the save, the badge ids 
 - hurtFloor on 7-9, the floor's fall never priced: 6 red, first `hurt, Normal, the real engine with the real heartFall and loseLife: 3 falls are 3 hearts`.
 
 ## 7. Five of the seven, rewritten (12-23): levels, skills, zones, recipes, ascentFair
-Each now runs with a page, so it asks the stages that are PLAYED. No number moved. What no longer fits a rule is asked in its own test, by name in the file: 4-D (dotFlightStage), 5-M (meecaStage) and
-8-4's lantern run (lantern: its light is the jar he carries, a fall puts him back at his last flower). recipes asks only the stages the generator builds. ascentFair: 7-4 is laid by hand, no climb, so it is asked for its way through and not for a climb's strip.
+Each now runs with a page, so it asks the stages that are PLAYED. No number moved. 4-D and 5-M are asked in their own tests (dotFlightStage, meecaStage).
+**8-4 stays IN (the lead, 12-23):** live main's check never asked the 8-4 that is played, only an old one nobody plays (green). The check now knows a carried light: light is where he is. What is left is one
+named find with its number (knownFindsHarness.ts), red if it grows or goes: its flags are listed out of order, and up to 3,295 px apart (rule 2,300). For World 8's rebuild list. recipes asks only the stages the generator builds. ascentFair: 7-4 is laid by hand, no climb, so it is asked for its way through and not for a climb's strip.
 stageQuality's one-species sample, which must learn to judge laid levels, is still to do. **safeStart is left as it was**, without a page: 8-4 dark from the first step is for World 8's rebuild (the lead).
