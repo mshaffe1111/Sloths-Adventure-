@@ -21,6 +21,7 @@ import type { BasketPiece } from './pieces/basketPiece.ts';
 import type { PieceHost } from './stagePiece.types.ts';
 import { castRun } from '../../tools/inspect/castBots.ts';
 import { BASKET_SKILL } from '../../tools/inspect/basketSkill.ts';
+import type { Platform } from './types.ts';
 
 type Setting = 'normal' | 'easy';
 /** the top of the roll's hill (y) */
