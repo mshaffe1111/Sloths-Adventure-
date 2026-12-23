@@ -61,7 +61,7 @@ function draw(s,W,H){T0=s.t;const land=W>H,z=Math.min(W/HW,H/(560+(land?64:110))
   const say=s.mode==='say',it=itches(s),h=s.hand,lk=say?h.x:s.x;drawBack({look:cl((lk-220)/170,-1,1),wide:it?0:v.wide,smile:it||s.won?1:v.smile,lids:it||s.won>0&&s.won<SAYS?1:0,up:ROOM3.up,rings:s.won>.05?0:1,crack:s.set});
   if(!say&&!it&&v.ear>.03)drawEar(v.ear);if(it)drawScratch(s.won?s.won-.6:s.t-s.his);drawRoom3();
   // ring three goes all round the hall; at the end it falls
-  const set=Q.sets[Math.min(s.set,2)],n=q=>s.knocks.findIndex(k=>k.q===q)+1;Q.place.forEach(([a,b],i)=>{if(s.won>.35)return;drawSpot(a,-b,s.lit[i]?'done':!set.includes(i)?'dark':n(i)?'laid':'lit',n(i))});
+  const set=Q.sets[Math.min(s.set,2)],n=q=>s.knocks.findIndex(k=>k.q===q)+1;Q.place.forEach(([a,b],i)=>{if(s.won>.35)return;drawSpot(a,-b,s.lit[i]?'done':!set.includes(i)?'dark':n(i)?'laid':'lit',n(i),s.mode==='ear'&&!s.go?spotBeat(s.still,n(i)):0)});
   if(s.won>.05)drawRingFalls(s.won-.05);
   if(s.knocks.length&&!s.won){const e=s.knocks.at(-1).i+1,P=s.path.map(q=>[q[0],-q[1]]);if(P.length>e)drawRoad(P.slice(e-1),{pale:1});let run;if(say){const w=where(s.say);run=w[0]/s.say.all}drawRoad(P.slice(0,e),{run,hit:s.bad?[s.bad.x,-s.bad.y]:undefined})}
   if(say){const o={x:h.x,y:-h.y,act:h.act==='punch'?'fist':'stand',k:h.k,f:h.f,walk:v.walk};drawHand(o)}

@@ -1,5 +1,7 @@
 # 7-4 "Two heads, one sloth" (SCOUT-W7, Wed 12-23, 7 PM ET). Matt's pick, 6:43 PM. For DIRECT-56 (level), ENG-W6BASKET (heads), ENG-STEPFOOT (bodies), ART-W6 (drawing)
 
+**ACCEPTED by the lead, 6:58 PM, with five rulings, all in the text now:** two floors out (12 and 16 of the first count: it is 18 now), floor 10's bump goes too if 7 and 8 have taught it when flown · the three lines as they stand · **floor 18 is flown ALONE first;** if an ordinary hand loses more than 1.2 there, or a cold reader says he guesses, near-and-far goes and "both at the same time" stays · on Normal a fall between two moving heads costs a heart, and he always lands on the floor below, never in nothing · the round window at the edge is one habit for the whole world.
+
 Picture: `sketch.png`, five moments, upright, roughly to scale. Stands on PLAN-SHARED.md (DIRECT-52) and the built head (ENG-W6BASKET, 0610ea9eb). His slide stays whole before it.
 **Not smaller, only one thing at a time.** All numbers marked SUM are reckoned, none is flown. **A child says: "They're friends! I have to bring them BOTH!"**
 
@@ -17,20 +19,20 @@ Out of 3 comes the joke and the cure at once: **the "wrong" end, where somebody 
 ## Why he needs both, from the first floor on
 Under the slide's hole one sleeps in the floor, in a round hollow. **Beside it is a second bed, three-cornered, and it is empty.** Nobody says a word. In the hall above, before the slide, the worn carving shows it already: two sitting friends, four arms up, somebody very small climbing between them (instead of one doorkeeper). At each landing the same two beds. At the bottom two bodies without heads, facing each other.
 
-## Floor by floor (345 px apart; 20 floors)
+## Floor by floor (345 px apart; 18 floors)
 | Floors | What | New for him | Seconds, quick (SUM) |
 |---|---|---|---|
 | **1** | One sleeps, the second bed is empty. He leans, a breath, it rolls | it does what I say, late | 5 |
 | **2 to 6** | One head alone, 150 px/s. Lamps at the open end. From 4 on a bar or a turn on every floor. At the first closed end: "No, no. My fault." | lean for the NEXT floor | 14 |
 | **7 THE MEETING** | Both ends of the road lead into the other one, asleep in the middle. His head bumps it, whatever he does. A breath. It opens its eyes. They look at each other, and both roll off, the new one ahead | **a bump wakes** | 6 |
 | **8 to 10** | The new one rolls ahead, BELOW him, where he sees it. On 10 it has a wall before it, and sleeps, and snores. The road leads him into it once more, for nothing | it keeps going until a wall | 9 |
-| **11 to 13** | First real choice: petals and the open end one way, the snoring the other. **Who forgets it learns it at the next landing** | lean toward the snoring | 11 |
-| **14 THE LANDING** | Both ends shut, the two beds at the two ends. The two bump in the middle, and because no end is open both fall asleep again, side by side. **So he has to get on each of them once and lean it to its bed.** In the wrong bed it doesn't fit, looks sorry and rolls over to the right one. Both in: the floor opens. FLAG. **No clock.** It is floor 20 without the hurry | hop over to the other | 8 |
-| **15 to 19** | 190 px/s, bars, both on the move. On 17 a wall for the front one just where the bar hangs for him | all of it | 14 |
-| **20 THE HARD PLACE** | below. FLAG on 19 | both words at once | 10 |
+| **11, 12** | First real choice: petals and the open end one way, the snoring the other. **Who forgets it learns it at the next landing** | lean toward the snoring | 8 |
+| **13 THE LANDING** | Both ends shut, the two beds at the two ends. The two bump in the middle, and because no end is open both fall asleep again, side by side. **So he has to get on each of them once and lean it to its bed.** In the wrong bed it doesn't fit, looks sorry and rolls over to the right one. Both in: the floor opens. FLAG. **No clock.** It is floor 18 without the hurry | hop over to the other | 8 |
+| **14 to 17** | 190 px/s, bars, both on the move. On 15 a wall for the front one just where the bar hangs for him | all of it | 11 |
+| **18 THE HARD PLACE** | below. FLAG on 17 | both words at once | 10 |
 | **The bottom** | the bodies, the four hands, the sky | | 20 |
 
-**With the slide about 3:45 for a quick one (SUM: hall 6, slide 113, this 97, a look here and there).** That is 20 s more than planned. If the lead wants them back: floors 12 and 16 go first.
+**With the slide about 3:35 for a quick one (SUM: hall 6, slide 113, this 91, a look here and there);** 3:30 if floor 10 goes.
 
 ## Forgotten? Never lost, never a dead end
 - **It sleeps at the wall, and he can hear where.** The landings stop him: without both nothing opens. So a head is never more than six floors behind him, mostly one or two.
@@ -45,38 +47,38 @@ Under the slide's hole one sleeps in the floor, in a round hollow. **Beside it i
 3. **Its rumble** comes from its side, louder the nearer. With the sound off nothing is missing, 2 says the same.
 4. Sideways a whole floor and the next are in the picture.
 
-## THE HARD PLACE, floor 20: "both at once"
+## THE HARD PLACE, floor 18: "both at once"
 Both ends shut. A bed at each end. Between them, big, **a face in the wall with both eyes shut.** A head in its own bed opens ITS eye, a breath later. **The eye stays open only 1.4 s after the other should have come.** Both open together: the mouth opens, that is the way down.
-- **From above, on 19, he must send the FAR one first.** Both come down at the same end; one bed is right there, the other 400 px away (2.1 s, SUM). Far one first: 1.3 s apart, it works. Near one first: 2.9 s, the eye has shut again. **That is what a grown-up has to judge: who goes first, and who gets which word.** He sees both beds from 19 before he speaks.
+- **From above, on 17, he must send the FAR one first.** Both come down at the same end; one bed is right there, the other 400 px away (2.1 s, SUM). Far one first: 1.3 s apart, it works. Near one first: 2.9 s, the eye has shut again. **That is what a grown-up has to judge: who goes first, and who gets which word.** He sees both beds from 17 before he speaks.
 - **Missed:** the eye shuts, the face yawns, the floor tips to the middle, both roll together and sleep, side by side. No heart. Now it is slower and plainer: **lean the one, hop over, lean the other,** and in time.
 - **Each miss makes the eye stay open 0.5 s longer.** Easy: 3.8 s from the start.
 - **SUM** (`hard.py`, made-up hands): lost here sure 0.2, **ordinary 1.0, child 2.5**; Easy ordinary 0.7, child 1.1. With one forgotten head on the way an ordinary hand comes to about 1.5 a run. The one screw to turn is the 1.4 s.
-- What costs a heart in the ride: only falling between two moving heads on 15 to 19, on Normal. Bars push him off, no heart.
+- What costs a heart in the ride: only falling between two moving heads on 14 to 17, on Normal, and he lands on the floor below. Bars push him off, no heart.
 
 ## The way up: two friends, four hands
 Both bodies sit, hands on their knees, 300 px apart, both in the upright picture. Each head rolls up its own arm. The round one: click, a sigh. The three-cornered one doesn't fit, turns once more, again, click. A breath. They stand up and look at each other.
 **Then four palms, flat, between them: left friend, right friend, left, right,** each 90 px higher than where the last one stops. He treads on one, a breath later it goes up 175 px, he hops on to the other's. A petal over each, for the breath. *The same rule as all the way down, now it carries him up.* Not one of them lifts him (list C): the bird flies him, 7-6's hand rises once, **here he climbs between two.** The last bit is his own: broken edge, two hops, the root, the sky. THE.
 He looks back down: they sit side by side, heads leaning together, asleep. (Ruled: no goodbye here, 7-5's three are the first.)
 
-## Words (drafts, the lead's to finish). 7-4 is the wordiest level, so three new and three out
+## Words (ACCEPTED, 6:58 PM). 7-4 is the wordiest level, so three new and three out
 | When | Who | Line | |
 |---|---|---|---|
 | first lean has come true | Pokey | Lean now, for the next floor. | stays |
 | first closed end | Pokey | No, no. My fault. | stays |
 | floor 7, both eyes open | Pokey | **Oh. There are two of you.** | NEW, 4.5 s |
 | landing with one, 3 s, once | Pokey | **Somebody's still snoring.** | NEW, 4 s, can't find it |
-| floor 20, missed twice, once | Pokey | **Both at the same time.** | NEW, 4 s, can't find it |
+| floor 18, missed twice, once | Pokey | **Both at the same time.** | NEW, 4 s, can't find it |
 | the click | | nothing | the click is the joke |
 Out: "Sorry. I didn't see you there." (the empty bed must be silent), and whatever of mine still stood at the doorkeeper.
 
 ## What is new for each of you
-- **ENG-W6BASKET:** a head without a rider keeps its direction until a wall, sleeps, snores; the bump; changing heads by a hop (210 px); a sleeper takes the lean for this floor; beds that hold only their own; a floor that opens with both; the face with two eyes and its time; the window at the edge; Easy's waiting. **First to be flown: floors 6 to 10, then 20 alone.**
-- **DIRECT-56:** the 20 floors, lamps, bars, vines under every opening, the two flags. A test player that forgets one, and one that never changes heads: both must get to 20.
+- **ENG-W6BASKET:** a head without a rider keeps its direction until a wall, sleeps, snores; the bump; changing heads by a hop (210 px); a sleeper takes the lean for this floor; beds that hold only their own; a floor that opens with both; the face with two eyes and its time; the window at the edge; Easy's waiting. **First to be flown: floors 6 to 10, and 18 alone.**
+- **DIRECT-56:** the 18 floors, lamps, bars, vines under every opening, the two flags. A test player that forgets one, and one that never changes heads: both must get to 18.
 - **ENG-STEPFOOT:** two bodies, sitting, standing; heads that roll up the arm; four palms, a breath late, 175 px.
 - **ART-W6:** drawing as you wrote it; poses are in my message of 6:54.
 
 ## Where it may be wrong, worst first
-1. **Floor 20 is three thoughts at once** (whose bed, who first, hop). If children only guess there, the near-and-far goes and only "both at the same time" stays: then an ordinary hand loses about half as much.
+1. **Floor 18 is three thoughts at once** (whose bed, who first, hop). If children only guess there, the near-and-far goes and only "both at the same time" stays: then an ordinary hand loses about half as much.
 2. **Two bumps for nothing (7 and 10) may be one too many** for a grown-up. Then 10 goes.
-3. **He may never notice before 14 that he can change heads.** That is all right: 14 lets nobody by who hasn't been on both.
+3. **He may never notice before 13 that he can change heads.** That is all right: 13 lets nobody by who hasn't been on both.
 4. The window at the edge looks like 7-5's. Two levels in a row: a habit, or worn out? I say habit.
