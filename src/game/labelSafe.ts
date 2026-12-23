@@ -23,3 +23,15 @@ export function safeLabelX(ctx: CanvasRenderingContext2D, text: string, x: numbe
   const want = Math.min(hi, Math.max(lo, at));
   return want === at ? x : (want - m.e) / m.a;
 }
+
+/**
+ * Is at least half of the thing in this local box (its painted picture) on the screen? Words about a thing are drawn only then: safeLabelX keeps them whole
+ * inside the screen's edge, so with the thing itself out of the picture they stood there alone ("Touch the door!" with no door in sight, 5-6 upright; the
+ * lead, 12-22). Both ways at once: half its width and all its height, or the other way round, is half
+ */
+export function halfOnScreen(ctx: CanvasRenderingContext2D, x0: number, y0: number, x1: number, y1: number): boolean {
+  const m = ctx.getTransform?.(), cw = ctx.canvas?.width, ch = ctx.canvas?.height;
+  if (!m || !cw || !ch || !(m.a > 0) || !(m.d > 0)) return true;
+  const part = (a: number, b: number, size: number): number => Math.max(0, Math.min(b, size) - Math.max(a, 0)) / (b - a);
+  return part(m.a * x0 + m.e, m.a * x1 + m.e, cw) * part(m.d * y0 + m.f, m.d * y1 + m.f, ch) >= 0.5;
+}

@@ -24,7 +24,7 @@ import {
 } from './wayside.ts';
 import { DOT_LINES } from './dotLinesData.ts';
 import { swapLine } from './dotLines.ts';
-import { FADE_K, GuideQueue } from './dotGuide.ts';
+import { FADE_K, GuideQueue, TIPS_GAP_MS } from './dotGuide.ts';
 import { lessonDotLine } from './lessons.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
 import { layDirect } from './direct/lay.ts';
@@ -103,7 +103,8 @@ test('the lines know which stage they are in: flowers, cages, sneaking', () => {
   assert.match(stageLine(1, 2)!.text, /petals/);
   assert.match(stageLine(1, 7)!.text, /bush/, '1-7 is A Very Good Bush');
   assert.match(stageLine(2, 3)!.text, /cage/, '2-3 is a rescue');
-  assert.match(stageLine(5, 5)!.text, /silk|threads/, '5-5 frees creatures caught in silk');
+  // (5-5 is the golden orchid posts and the teapots now, direct/level55.ts: nobody caught in silk)
+  assert.match(stageLine(5, 5)!.text, /teapot/, '5-5 rides the teapots\' steam');
   // (3-7 is the hidden door now, direct/level37.ts: its wayside line is the hum's, DIRECT-37; the bell line went with the old relic hunt)
   assert.match(stageLine(3, 7)!.text, /humming/, '3-7 is the hidden door: the hum past the dead end');
   assert.equal(hurtLine(6, 3)!.who, 'Dot');
@@ -115,7 +116,8 @@ test('the lines know which stage they are in: flowers, cages, sneaking', () => {
 test('plants and payoffs are where the story needs them', () => {
   // Dot's pouch is seen before the scene that explains it (world 5 halfway), and again after
   assert.match(stageLine(3, 3)!.text, /pouch/);
-  assert.match(stageLine(5, 8)!.text, /still there/);
+  // (said on 5-7, not 5-8, since the lead's ruling of 12-22: the plant is kept word for word, only its place moved)
+  assert.match(stageLine(5, 7)!.text, /still there/);
   assert.match(stageLine(9, 6)!.text, /pouch/);
   // his tail: denial before the halfway scene in world 4, the bare patch after it
   assert.match(stageLine(4, 3)!.text, /tail/);
@@ -141,8 +143,9 @@ test('a scripted line waits for its moment', () => {
   const start = { world: 1, mini: 2, ratio: 0, shownL: false, shownH: false };
   assert.equal(dueLine({ ...start, playedMs: START_AFTER_MS - 1 }), null);
   assert.equal(dueLine({ ...start, playedMs: START_AFTER_MS })?.flag, 'L');
-  // a "near" line (world 5 stage 5)
-  const near = { world: 5, mini: 5, playedMs: 60_000, shownL: false, shownH: false };
+  // a "near" line (the first stage that has one: it was 5-5's till its new level landed)
+  const [world, mini] = Array.from({ length: 90 }, (_, k) => [1 + Math.floor(k / 9), 1 + (k % 9)]).find(([w, m]) => stageLine(w, m)?.at === 'near')!;
+  const near = { world, mini, playedMs: 60_000, shownL: false, shownH: false };
   assert.equal(dueLine({ ...near, ratio: 0.8 }), null);
   assert.equal(dueLine({ ...near, ratio: 0.86 })?.flag, 'L');
 });
@@ -328,7 +331,7 @@ test('World 5 after a fall: the lead\'s three lines, each once a stage, never tw
 });
 
 test('no line after a fall stands over play longer than 4 s, in any world, left untapped on the phone; a stage\'s own story line still has its reading time', () => {
-  const up = (text: string, card: { waitMs: number; capMs?: number }) => {
+  const up = (text: string, card: ReturnType<typeof wayCard>) => {
     const q = new GuideQueue(true);
     q.fadeK = FADE_K;
     q.readDone = true;
@@ -355,11 +358,11 @@ test('World 5\'s first bounce is a flower, and its lesson says so; every other w
 
 // ── the lead, 12-22, from 5-6: he was hit by hot tea and Dot spoke of webs and cake, in a level with neither ──
 /** what a World 5 line may name, and the pieces that make it true in a level */
-type W5Of = { vines: Array<{ silk?: boolean }>; proto?: { hints?: Array<{ text: string }>; w5?: Record<string, unknown> & { feast?: { cakes?: unknown[]; bridges?: unknown[] }; rude?: { pourers?: unknown[]; cuppers?: unknown[] } } } };
+type W5Of = { vines: Array<{ silk?: boolean }>; dare?: { steams?: unknown[] }; proto?: { hints?: Array<{ text: string }>; w5?: Record<string, unknown> & { feast?: { cakes?: unknown[]; bridges?: unknown[] }; rude?: { pourers?: unknown[]; cuppers?: unknown[] } } } };
 const THINGS: ReadonlyArray<[name: string, words: RegExp, laid: (s: W5Of, w: NonNullable<NonNullable<W5Of['proto']>['w5']>) => boolean]> = [
   ['a web', /\b(webs?|silk)\b/i, (s, w) => !!(w.web || w.sheets || w.cocoons || w.threads) || s.vines.some((v) => v.silk)],
   ['cake', /\bcakes?\b/i, (_s, w) => !!(w.cakes || w.feast)],
-  ['tea', /\b(tea|teapots?|hot)\b/i, (_s, w) => !!(w.rude || w.pots || w.butlers || w.tables || w.trolleys)],
+  ['tea', /\b(tea|teapots?|hot)\b/i, (s, w) => !!(w.rude || w.pots || w.butlers || w.tables || w.trolleys || s.dare?.steams?.length)], // (5-5's steam pots are teapots)
   ['a humming thread', /\bthreads?\b.*\bhums?\b/i, (_s, w) => !!w.threads],
   ['a bridge', /\bbridges?\b/i, (_s, w) => !!w.feast?.bridges?.length],
   ['a chair', /\bchairs?\b/i, (_s, w) => !!(w.chairs || w.followers || w.dining || w.tables)],
@@ -389,4 +392,36 @@ test('every hand-laid level of World 5: its story lines and its wayside line nam
     }
   }
   assert.ok(n >= 2, `${n} layouts read`);
+});
+
+test('a line after a fall is not lost behind a lesson that is only waiting out Tips\' gap (5-6 on the page); planted, not brief: lost; a warning still goes first', () => {
+  let stood = 0;
+  const run = (card: object, extra?: 'danger' | 'teach' | 'soon') => {
+    const q = new GuideQueue(true, TIPS_GAP_MS), said: string[] = [];
+    stood = 0;
+    q.fadeK = FADE_K;
+    q.readDone = true;
+    const env = { danger: false, moveCount: () => 0, px: 0 };
+    q.push({ key: 'one', text: 'Slide down and creep under the cloth.', kind: 'info', who: 'Dot', source: 'engine', capMs: 4000 }, 0);
+    for (let t = 0; t < 26000; t += 33) {
+      if (t === 5016) q.push({ key: 'two', text: 'He pours, then he rests. Go then.', kind: 'info', who: 'Dot', source: 'engine', waitMs: 60000 }, t);
+      if (t === 9900) {
+        q.push({ key: 'story:K', text: 'Hot! Hot! Blow on it next time.', kind: 'story', who: 'Dot', source: 'story', ...card }, t);
+        if (extra === 'danger') q.push({ key: 'warn', text: 'Look out!', kind: 'danger', who: 'Dot', source: 'engine' }, t);
+      }
+      if ((extra === 'teach' || extra === 'soon') && t === 11022) q.push({ key: 'lesson', text: 'Flick up onto the bloom to bounce.', kind: 'teach', move: 'bounce', who: 'Dot', source: 'lesson', ...(extra === 'soon' ? { soon: true } : {}), waitMs: 30000 }, t);
+      const s = q.tick(t, env);
+      if (s?.line.key === 'story:K') stood += 33;
+      if (s && said[said.length - 1] !== s.line.key) said.push(s.line.key);
+    }
+    return said;
+  };
+  assert.deepEqual(run(wayCard('K')), ['one', 'story:K']);
+  assert.ok(stood > 3500 && stood < 3900, `${stood} ms`);
+  assert.deepEqual(run(wayCard('K'), 'teach'), ['one', 'story:K'], 'a lesson that comes while it is up (and has its own gap to wait out) does not cut it short, and it does not come back after');
+  assert.ok(stood > 3500 && stood < 3900, `${stood} ms`);
+  assert.deepEqual(run(wayCard('K'), 'soon'), ['one', 'story:K', 'lesson', 'two'], 'a hazard about to hit comes in over it, and it does not come back either');
+  assert.ok(stood >= 1500 && stood < 3500, `${stood} ms`);
+  assert.deepEqual(run({ waitMs: 9000, capMs: 4000 }), ['one']);
+  assert.deepEqual(run(wayCard('K'), 'danger').slice(0, 2), ['one', 'warn']);
 });

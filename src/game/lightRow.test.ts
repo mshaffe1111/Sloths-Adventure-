@@ -21,7 +21,7 @@ import { rowsToyLayout, ROWS_TOY } from './direct/rowsHarness.ts';
 import { withFixtureConfig, RealPlay } from './realPlay.ts';
 import { setDifficulty } from './difficulty.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
-import { LIGHT, LIGHT_KIND, LIGHT_LOAD, LIGHT_STEM, lightAt, moodAt, HE_STANDS, lightFaults, lightMix, newLight, passOver, passPart, seamAt, stepLight, type LightMoment, type LightStop } from './w5LightRow.ts';
+import { LIGHT, LIGHT_KIND, LIGHT_LOAD, LIGHT_STEM, lightAt, lightByOf, lightPlace, lightStem, moodAt, RISE, risePart, lightSourceFaults, HE_STANDS, lightFaults, lightMix, newLight, passOver, passPart, seamAt, stepLight, type LightMoment, type LightStop } from './w5LightRow.ts';
 import { barkAt, drawLightRow, lightBackdrop, MOOD_LOOK, WASH_ON_HIM } from './w5LightLook.ts';
 
 const { castRun, CAST_BOTS } = await import('../../tools/inspect/castBots.ts');
@@ -267,4 +267,108 @@ test("in every mood the carved trunk's bark comes out near the painted trees' ow
     assert.ok(a <= 0.6);
   }
   assert.ok(far(BARK, TREES.moon) > 90, 'as it was, under the moon');
+});
+
+// ── the light by height (the lead, for 5-7: a road that folds back over one x eleven times) ──
+const UP: LightStop[] = [{ x: 0, mood: 'dusk' }, { x: 1560, mood: 'evening' }, { x: 5000, mood: 'moon' }];
+const upToy = (row: LightStop[] = UP) => ({ ...hallToyLayout('normal'), height: 1300, light: row, lightBy: 'height' as const });
+
+test('by height: the same row read by how far he has climbed; nothing of a level lit by x is touched', () => {
+  const w = { light: UP, lightFoot: 5900 };
+  assert.deepEqual([lightPlace(w, 300, 5900), lightPlace(w, 3000, 5900), lightPlace(w, 300, 900)], [0, 0, 5000], 'only his height counts');
+  assert.equal(lightPlace({ light: UP }, 300, 5900), 300);
+  assert.equal(lightByOf({ light: UP }), undefined);
+  assert.deepEqual([0, 1560, 3700, 5000].map((x) => lightAt(UP, x, 'height')), [0, 1, 1, 2]);
+  assert.ok(lightAt(UP, 960, 'height') === 0.5, 'half way through a passage of RISE.over');
+  // (up and down again: at a stop the painting before it goes, and it is asked for again only a little under it, with no flutter between)
+  let st = newLight(UP, 0, undefined, 'height');
+  const go = (x: number) => { for (let i = 0; i < 200; i++) st = stepLight(UP, st, x, 1 / 30, undefined, 'height'); return st.pair; };
+  const back = RISE.back * RISE.over;
+  assert.deepEqual([go(1559), go(1560), go(1560 - back), go(1559 - back), go(1559)], [0, 1, 1, 0, 0]);
+  assert.ok(back >= 150, 'more than a bough, so a hop down and up again there loads nothing');
+  assert.equal(risePart('near', 1 - RISE.back - 0.03), 1, 'under a stop the old painting is asked for before any strip of it shows');
+});
+
+test('by height every mood stands in the same trees, so one passes into the next without a ghost; one strip at a time', () => {
+  for (const [a, b] of [['dusk', 'evening'], ['evening', 'moon']] as const) {
+    const A = W5_SEAMS[lightStem(a, 'height')], B = W5_SEAMS[lightStem(b, 'height')];
+    assert.deepEqual([A.mid.from, A.near.from, A.near.cover], [B.mid.from, B.near.from, B.near.cover], `${a} and ${b}`);
+  }
+  for (let k = 0; k <= 1.0001; k += 0.02) assert.ok((['far', 'mid', 'near', 'shaft'] as const).filter((q) => risePart(q, k) > 0 && risePart(q, k) < 1).length <= 1, `at ${k.toFixed(2)}`);
+  const up = lightBackdrop(UP, 1, true, 1.5, 'height');
+  assert.deepEqual([up.a, up.b, up.k, up.rise, up.xA, up.xB], ['w5high1', 'w5high2', 0.5, true, 1560, 5000]);
+  assert.equal(lightBackdrop([{ x: 0, mood: 'gold' }, { x: 9000, mood: 'dusk' }], 0, true, 0.5).rise, undefined);
+  // (one painting in two grades: two stops, told apart by where they begin, one set to hold)
+  const foot = lightBackdrop(UP, 0, true, 0.5, 'height'), alone = lightBackdrop(UP, 1, false, 1, 'height');
+  assert.deepEqual([foot.a, foot.b, foot.gradeA === foot.gradeB, alone.a, alone.b, alone.k, alone.xB], ['w5high1', 'w5high1', false, 'w5high1', 'w5high1', 0, null]);
+});
+
+test('by height, one light is held away from a passage and two around it, asked for RISE.ahead px before it begins; all he can see is held, up and down', () => {
+  const two: number[] = [];
+  let st = newLight(UP, 0, undefined, 'height'), changes = 0;
+  const climb = (x0: number, x1: number) => {
+    // (at a quick climb: 120 px a second)
+    for (let x = x0; Math.sign(x1 - x0) * (x1 - x) >= 0; x += Math.sign(x1 - x0) * 4) {
+      const was = `${st.pair}${st.two}`;
+      st = stepLight(UP, st, x, 1 / 30, undefined, 'height');
+      if (`${st.pair}${st.two}` !== was) changes++;
+      const held = st.two ? [st.pair, st.pair + 1] : [st.pair];
+      // (what of the passage is on the screen: with its last strip over, only the new painting is, though the shafts still come)
+      const i = Math.floor(st.s), k = st.s - i;
+      for (const n of [...(k < 1 && risePart('near', k) < 1 ? [i] : []), ...(k > 0 ? [i + 1] : [])]) assert.ok(held.includes(n), `climbed ${x}: the light of stop ${n} shows, held ${held}`);
+      if (st.two) two.push(x);
+    }
+  };
+  climb(0, 5290);
+  // (from RISE.ahead before each passage to its stop, and not a step later: 60 to 1560, and 3500 to 5000)
+  assert.ok(Math.abs(two.length * 4 - (1500 + 1500)) <= 12, `two held over ${two.length * 4} px of 5290`);
+  assert.ok(two.every((x) => x < 1560 || x >= 5000 - 1200 - 300 - 4), 'none between storey 5 and the last stretch');
+  assert.equal(two.find((x) => x > 2500), 3500, 'the moon is asked for 300 px before it begins to show');
+  assert.equal(changes, 4, 'up: the next in, the last out, twice; at the door only the moon is held');
+  changes = 0;
+  climb(5290, 0);
+  assert.equal(changes, 3, 'down: the evening asked for again, the moon out, the dusk in (the evening is still inside its 3 s at the foot, at this pace)');
+  assert.deepEqual([st.pair, st.two], [0, true]);
+});
+
+test('by height, what may not be laid: a mood with other trees, one mood twice, a passage too short, a stop over the top, lightBy with no row', () => {
+  const bad = (row: LightStop[], rise = 5900) => lightFaults(row, { width: 3800, world: 5, rise }).join(' | ');
+  assert.equal(bad(UP), '');
+  assert.match(bad([{ x: 0, mood: 'gold' }, { x: 2000, mood: 'evening' }]), /'gold' has other trees/);
+  assert.match(bad([{ x: 0, mood: 'dusk' }, { x: 2000, mood: 'evening' }, { x: 4000, mood: 'dusk' }]), /'dusk' twice/);
+  assert.match(bad([{ x: 0, mood: 'dusk' }, { x: 800, mood: 'evening' }]), /in 500 px, under 700/);
+  assert.match(bad(UP, 4000), /the stop at 5000 is outside/);
+  const { light: _, ...none } = upToy();
+  assert.throws(() => layDirect(threadFixtureLevel(HALL_TOY), none as never, 'normal'), /lightBy with no light row/);
+  // (lamps one over the other on a folded road: only those that share a view are counted together)
+  const lamps = [0, 1, 2, 3, 4].map((i) => ({ kind: 'lantern' as const, x: 500, y: 900 + i * 1300, floor: 900 + i * 1300 })), floors = lamps.map((q) => ({ x: 0, y: q.floor, width: 2000 }));
+  assert.ok(lightSourceFaults(lamps, floors).length && !lightSourceFaults(lamps, floors, 'height').length);
+});
+
+test('by height, in play: walking never moves it, a hop never moves it, standing higher does, and down again brings the foot\'s light back', () => {
+  const tower = () => ({
+    width: 2400, height: 2400, spawn: { x: 200, floor: 2200 }, exit: { x: 2200, floor: 2200 }, light: [{ x: 0, mood: 'dusk' as const }, { x: 1050, mood: 'evening' as const }], lightBy: 'height' as const,
+    beats: [{ name: 'A the tower', x0: 0, x1: 2400, floors: [{ x0: 0, x1: 2400, y: 2200, style: 'moss_stone' as const }, { x0: 800, x1: 1400, y: 1640, style: 'moss_stone' as const, thin: 30 }, { x0: 800, x1: 1400, y: 1100, style: 'moss_stone' as const, thin: 30 }], flags: [{ x: 400, floor: 2200 }] }],
+  });
+  const sim = play(HALL_TOY, tower as never, 'normal'), now = () => lit(sim).lightView!;
+  const at = (x: number, y: number, t: number) => { sim.stand(x, y); for (let i = 0; i < t * 30; i++) sim.frame(); };
+  at(200, 2200, 0.5);
+  assert.deepEqual([now().a, now().k], ['dusk', 0]);
+  at(2000, 2200, 4);
+  assert.equal(now().s, 0, 'all along the ground: the same');
+  at(1000, 1640, 5);
+  const half = now().s;
+  assert.ok(half > 0.2 && half < 0.5, `on the first ledge ${half}`);
+  // (in the air over the ledge: held where he last stood)
+  const p = (sim.e as unknown as { player: { y: number; vy: number; grounded: boolean } }).player;
+  p.y -= 120; p.vy = -200; p.grounded = false;
+  for (let i = 0; i < 6; i++) sim.frame();
+  assert.ok(!p.grounded && Math.abs(now().s - half) < 1e-3, 'a hop is not a climb');
+  // (carried up through the air for as long as a pot's steam does it: it follows)
+  for (let i = 0; i < 60; i++) { p.y = 1300; p.vy = 0; p.grounded = false; sim.frame(); }
+  assert.ok(now().s > half + 0.1, `a long ride up ${now().s}`);
+  at(1000, 1100, 6);
+  assert.deepEqual([now().a, now().s, lit(sim).moment('light:evening')], ['evening', 1, true]);
+  at(200, 2200, 8);
+  assert.equal(now().s, 0);
 });

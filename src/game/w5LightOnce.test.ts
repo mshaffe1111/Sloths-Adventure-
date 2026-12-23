@@ -67,6 +67,25 @@ test("the moon's shafts add their light, as they did", () => {
   assert.ok(s.cv.calls.includes('blend lighter'));
 });
 
+test('by height (lightBy): the wash changes as he climbs and is still one picture on the screen, made again only when a step of it changes', () => {
+  const vig = { pic: canvas() as unknown as HTMLCanvasElement, key: 'v1' }, s = screen(), up = (k: number) => ({ ...mix(k, 'evening', 'moon'), rise: true });
+  const front = (k: number) => drawLightRow(s.ctx, VW, VH, up(k), 1, [], { x: 0, y: 0 }, vig), behind = (k: number, t = 10) => drawLightBehind(s.ctx, VW, VH, up(k), t);
+  front(0.2);
+  assert.equal(s.draws().length, 1);
+  const only = (f: () => void) => Math.max(0, bakes(f) - 1);
+  assert.equal(only(() => front(0.2)), 0, 'he stands: kept');
+  // (a whole passage climbed in 300 frames, 10 s: the wash in its 32 steps, the moon's light in no more)
+  const n = only(() => {}) + Array.from({ length: 300 }, (_, i) => only(() => front(0.2 + (0.8 * i) / 300))).reduce((a, b) => a + b, 0);
+  assert.ok(n >= 20 && n <= 32, `the wash made ${n} times over the passage`);
+  let m = 0;
+  for (let i = 0; i < 300; i++) m += bakes(() => behind(i / 300)) > 1 ? 1 : 0;
+  assert.ok(m >= 10 && m <= 32, `the moon's light made ${m} times over the passage`);
+  // (nothing of it before the trees have passed: RISE_PASS)
+  const d = screen();
+  drawLightBehind(d.ctx, VW, VH, up(0.7), 10);
+  assert.deepEqual(d.draws(), []);
+});
+
 test("the older light (5-2 to 5-4): vignette, glow and wash are two pictures in the gold, one at dusk, made again only when the view or the light changes", () => {
   const vig = { pic: canvas() as unknown as HTMLCanvasElement, key: 'v1' };
   const pics = (mood: 'gold' | 'dusk' | 'twilight', u: typeof vig | null, t = 1) => { const s = screen(); drawW5Light(s.ctx, VW, VH, mood, t, u); return s.draws().map((c) => c.split(':')[0]); };

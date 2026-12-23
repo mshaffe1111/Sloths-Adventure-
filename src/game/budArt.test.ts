@@ -10,6 +10,7 @@
  *   - the great bud holding the shrine shut is drawn over the shrine's door (W4Play.drawOverShrine, after the door), never behind it; open,
  *     it gives way to the shrine's light.
  */
+import './headlessDom.ts'; // (first: without a page the level list hands out stages nobody plays)
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

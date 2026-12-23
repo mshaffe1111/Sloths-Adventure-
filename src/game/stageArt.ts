@@ -306,6 +306,11 @@ export function drawNetArt(ctx: CanvasRenderingContext2D, x: number, floor: numb
 // ───────────────────────────── the exit gate ─────────────────────────────
 /** how tall the exit gate stands (world px) */
 export const GATE_H = 250;
+/** how wide a world's open gate is drawn (world px) */
+export function gateWidth(world: number): number {
+  const f = GATE_FRAMES[gateWorld(world)]?.open;
+  return f ? (GATE_H * f.w) / f.h : 0;
+}
 /**
  * A world's exit gate with its foot's middle at (0, ground): shut while the stage's goal is not done, open after, warm light breathing
  * out of the way through.

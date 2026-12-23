@@ -8,6 +8,7 @@ import { missionOf, SKILL_BY_ID } from './skills.ts';
 import { isGen2Stage } from './gen2/game.ts';
 import { builtOnGen2 } from './stageGenerator.ts';
 import type { GeneratedStage } from './stageGenerator.ts';
+import type { RealPlay } from './realPlay.ts';
 
 const levels = generateAllLevels();
 
@@ -53,11 +54,20 @@ test('ascent stages get taller by world', () => {
 });
 
 /**
+ * A STRETCH NOTHING CAN PUT HIM BACK ON (the lead's ruling, 2026-12-22, DIRECT-58). The rule is that nobody walks more than 2300 px again after
+ * a fall. Between these two flags no fall is there to have: 5-8's silent walk, where a "CHECKPOINT!" would stand beside his look at the great
+ * flower. The row spares that one gap, by its two x's, and only while this file's last test proves it, in the same run: him crossing it on
+ * both settings, jumping at every rhythm and turning back, and no drop he can reach, nothing that hurts, nothing that breaks for good. The
+ * 2300 does not move, and every other stretch of every stage is held to it. A row whose flags have moved is red too
+ */
+const SAFE_STRETCH: ReadonlyArray<{ id: string; x0: number; x1: number }> = [{ id: '5-8', x0: 23637, x1: 27307 }];
+
+/**
  * the flag gaps a player walks (ENG-TESTS): along x from the stage's left edge; or, on a stage whose flags carry `order` (a LOOP,
  * DirectLayout.flagsMet: the engine takes them in that order, gen2/tower.ts flagFurther, and levelCheck reads it), in that order
  * starting from the SPAWN's x, each |dx|. Each under 2300 px, the last within 2000 of the exit. Every other stage exactly as before
  */
-function flagGaps(s: GeneratedStage): string[] {
+function flagGaps(s: GeneratedStage, safe: ReadonlyArray<{ x0: number; x1: number }> = []): string[] {
   const cps = s.checkpoints ?? [];
   // (a flag's met order, where the stage lays one: read loosely, so this reads a stage built before or after the field landed)
   const ord = (c: unknown): number | undefined => (c as { order?: number }).order;
@@ -72,7 +82,7 @@ function flagGaps(s: GeneratedStage): string[] {
     return out;
   }
   let prev = 0;
-  for (const c of cps) { if (c.x - prev >= 2300) out.push(`flag gap ${c.x - prev}`); prev = c.x; }
+  for (const c of cps) { if (c.x - prev >= 2300 && !safe.some((q) => q.x0 === prev && q.x1 === c.x)) out.push(`flag gap ${c.x - prev}`); prev = c.x; }
   if (s.exitTotemX - prev >= 2000) out.push('last flag too far from goal');
   return out;
 }
@@ -96,7 +106,7 @@ test('every level has a flag every ~1500px (never more than 2300 apart) and a li
     // (the old generator's spacing; a gen2 stage lays its flags by the clock, at its rests and every 35 s, as far apart as the
     // hand-built stages have them: gen2/game.test.ts)
     if (!builtOnGen2(l)) {
-      const faults = flagGaps(s);
+      const faults = flagGaps(s, SAFE_STRETCH.filter((q) => q.id === l.id));
       assert.deepEqual(faults, [], `${l.id}: ${faults.join('; ')}`);
     }
     // (a gen2 stage of a world whose pits are soft has no water but its sections' own creeks (World 6's water gaps): a fall lands in a
@@ -236,4 +246,26 @@ test('random layouts are not stuck in "safe mode": vine-swing stages really have
   }
   setLayoutVariant(null);
   assert.equal(withSwing, Math.min(12, vineLevels.length), 'a Vine Swing stage came out without a single swing');
+});
+
+test('a stretch longer than 2300 px is spared only while nothing on it can put him back: no drop he can reach, nothing that hurts, nothing that breaks for good; planted, one step of the walk gone, RED', async () => {
+  // (loaded here, last: the engine's headless page changes what some old stages lay (2-8's flags), and the tests above judge them without it)
+  const { CROSSINGS, putBacks } = await import('./direct/crossHarness.ts');
+  for (const q of SAFE_STRETCH) {
+    const xs = (generateStage(levels.find((l) => l.id === q.id)!).checkpoints ?? []).map((c) => c.x);
+    assert.ok(xs.includes(q.x0) && xs[xs.indexOf(q.x0) + 1] === q.x1, `${q.id}: its row says flags at ${q.x0} and ${q.x1}, one after the other; they stand at ${xs.slice(-3).join(', ')}`);
+    for (const setting of ['normal', 'easy'] as const) assert.deepEqual(putBacks(q.id, setting, q.x0, q.x1, CROSSINGS), [], `${q.id} ${setting}`);
+  }
+  // (planted: the walk's ninth step is not there)
+  const gone = (sim: RealPlay) => {
+    const e = sim.e as unknown as { platforms: Array<{ id: number; y: number }>; currentStage: { proto: { w5: { moons: Array<{ follow?: true; steps: Array<{ bark?: number }> }> } } } };
+    const id = e.currentStage.proto.w5.moons.find((m) => m.follow)!.steps[8].bark;
+    e.platforms.find((p) => p.id === id)!.y += 9000;
+  };
+  const q = SAFE_STRETCH[0], red = putBacks(q.id, 'normal', q.x0, q.x1, CROSSINGS.slice(0, 1), gone);
+  assert.match(red.join('; '), /he fell/, 'the proof sees the hole');
+  // (and the row spares its own gap alone)
+  const st = (a: number, b: number) => ({ spawnX: 0, exitTotemX: b + 100, checkpoints: [2000, a, b].map((x) => ({ x, y: 0, reached: false })) }) as unknown as GeneratedStage;
+  assert.deepEqual(flagGaps(st(4000, 7000), [{ x0: 4000, x1: 7000 }]), []);
+  assert.deepEqual(flagGaps(st(4000, 7001), [{ x0: 4000, x1: 7000 }]), ['flag gap 3001']);
 });

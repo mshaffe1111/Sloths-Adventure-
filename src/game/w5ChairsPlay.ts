@@ -7,8 +7,9 @@ import { notBehind } from './dotGuide.ts';
 import { heroFeet, heroMid } from './heroPoint.ts';
 import { beatAt, chairParts, CHAIRS, DINING, LADDER, ladderDir, LIP, lipCatches, lipEdge, lipToss, newStretch, stepChairs, stumpWatched, type ChairState, type ChairStretch, type Cushion, type DiningPiece, type StretchState } from './w5Chairs.ts';
 import { cushionHung, drawCushion, drawDining, drawFollower, drawSeatFront } from './w5ChairsLook.ts';
-import { popLanding, W5_TEACH, type SoftPhase, type SoftSpan } from './w5Kit.ts';
+import { popLanding, W5_TEACH, type DangerBox, type SoftPhase, type SoftSpan } from './w5Kit.ts';
 import type { Platform, PlayerState } from './types.ts';
+import { onHisLevel } from './w5Sight.ts';
 
 /** what World 5's play lends the chairs each frame (W5Host's own, w5Play.ts) */
 export interface ChairsHost {
@@ -39,6 +40,8 @@ export class ChairsPlay {
   private readonly pl: Array<Array<{ seat?: Platform; back?: Platform }>>;
   /** the chair whose seat has him: its stretch and its place in it */
   private sat: { s: number; i: number } | null = null;
+  /** the chair on whose wooden back he stands (its look only: it holds still) */
+  private stoodOn: { s: number; i: number } | null = null;
   private saidFollow = -1;
   private thrown: number[];
   /** how many times each dining piece's seat has had him: the second time it pops him on over the far back, never the same way twice */
@@ -191,10 +194,12 @@ export class ChairsPlay {
       }
     });
     this.place();
+    this.stoodOn = null;
+    if (p.grounded && !p.climbing) this.pl.forEach((row, s) => row.forEach(({ back: q }, i) => { if (q && !q.broken && Math.abs(p.y - q.y) < 3 && heroMid(p) > q.x - CHAIRS.half && heroMid(p) < q.x + q.width + CHAIRS.half) this.stoodOn = { s, i }; }));
     // Dot's line about the wood: the first back he can stand on, once her line about looking has had its time
     const mid = heroMid(p);
-    const back = (this.rows.dining ?? []).find((d) => d.kind === 'back' && Math.abs(d.x0 - mid) < BACK_SEE && Math.abs(d.y - p.y) < 260 && notBehind(d.x0, d.x1, p));
-    const seat = back ? undefined : rows.flatMap((row, s) => (Math.abs(row.y - p.y) < 260 ? this.st[s].chairs.filter((c, i) => this.solid(s, i) && Math.abs(c.x - mid) < BACK_SEE && notBehind(c.x, c.x, p)).map((c) => ({ x0: c.x, x1: c.x, y: row.y })) : []))[0];
+    const back = (this.rows.dining ?? []).find((d) => d.kind === 'back' && Math.abs(d.x0 - mid) < BACK_SEE && onHisLevel(p.y, d.y) && notBehind(d.x0, d.x1, p));
+    const seat = back ? undefined : rows.flatMap((row, s) => (onHisLevel(p.y, row.y) ? this.st[s].chairs.filter((c, i) => this.solid(s, i) && Math.abs(c.x - mid) < BACK_SEE && notBehind(c.x, c.x, p)).map((c) => ({ x0: c.x, x1: c.x, y: row.y })) : []))[0];
     const near = back ? { x0: back.x0, x1: back.x1, y: back.y } : seat;
     if (near && !held && (this.saidFollow < 0 ? !rows.some((row) => !row.still && mid > row.x0 - CHAIRS.follow && mid < row.x1 + CHAIRS.follow) : h.t - this.saidFollow > BACK_AFTER)) h.tip(`tip:${W5_TEACH.back}`, W5_TEACH.back, 4, undefined, near);
     (this.rows.cushions ?? []).forEach((c, i) => {
@@ -254,7 +259,7 @@ export class ChairsPlay {
     for (const d of this.rows.dining ?? []) if (vis((d.x0 + d.x1) / 2, (d.x1 - d.x0) / 2 + 40)) drawDining(ctx, d);
     (this.rows.cushions ?? []).forEach((c, i) => { if (vis(c.x, 80)) drawCushion(ctx, c.x, c.y, this.thrown[i], cushionHung(c, this.platforms)); });
     (this.rows.followers ?? []).forEach((row, s) => this.st[s].chairs.forEach((c, i) => {
-      if (vis(c.x, 80)) drawFollower(ctx, c, row.y, this.st[s].t, { card: !!row.card && i === row.at.length - 1, hops: this.st[s].easy ? beatAt(this.st[s].t).n % CHAIRS.every.easy === CHAIRS.every.easy - 1 && ready(row, c, true) : ready(row, c, false) });
+      if (vis(c.x, 80)) drawFollower(ctx, c, row.y, this.st[s].t, { stood: this.stoodOn?.s === s && this.stoodOn.i === i, card: !!row.card && i === row.at.length - 1, hops: this.st[s].easy ? beatAt(this.st[s].t).n % CHAIRS.every.easy === CHAIRS.every.easy - 1 && ready(row, c, true) : ready(row, c, false) });
     }));
   }
 
@@ -281,6 +286,13 @@ export class ChairsPlay {
     (this.rows.followers ?? []).forEach((row, s) => {
       const xs = row.lip ? [row.at[0], lipEdge(row).x + (lipEdge(row).d * CHAIRS.w) / 2] : [];
       for (const c of this.st[s].chairs) if (c.x + 46 > view.x0 && c.x - 46 < view.x1) out.push({ x0: Math.min(c.x, ...xs) - 46, y0: row.y - 116, x1: Math.max(c.x, ...xs) + 46, y1: row.y + 4 });
+    });
+  }
+
+  /** the chairs that may hop now (W5Play.guideDangers): out on the road, not still ones, nor one at its ladder's place for good */
+  dangers(out: DangerBox[]) {
+    (this.rows.followers ?? []).forEach((row, s) => {
+      if (!row.still) for (const c of this.st[s].chairs) if (c.phase !== 'beside' && !c.latched) out.push({ x0: c.x - 46, y0: row.y - 116, x1: c.x + 46, y1: row.y });
     });
   }
 

@@ -6,7 +6,7 @@
  * when it says a line and shows the new ones; a cut line is not said at all.
  */
 import { DOT_LINES, type DotLineKind, type DotLineRow } from './dotLinesData.ts';
-import { W5_DOT_LINES, W5_SCENE_IDS, W5_SPEAKERS, W5_THING_TIPS } from './w5Lines.ts';
+import { W5_DOT_LINES, W5_SPEAKERS, W5_THING_TIPS } from './w5Lines.ts';
 import type { GuideKind, GuideLine, GuideWho, MoveId, TopicId } from './dotGuide.ts';
 import { GUIDE, classifyLine, topicOf } from './dotGuide.ts';
 import { firstOf, PUZZLE_LATER, PUZZLE_STEPS, roomLineOf } from './dotTips.ts';
@@ -179,8 +179,6 @@ export function gestureMove(gesture: string | null, topic: TopicId | undefined):
 
 /** how long a puzzle's first line may wait its turn (ms) */
 export const PUZZLE_NAME_WAIT_MS = 45000;
-/** how long a line of a scene played in a stage (5-5's pouch scene) may wait its turn (ms) */
-export const SCENE_WAIT_MS = 150000;
 /** a stage's own story moment from the engine (a race's end, GuideOpts `who`): news for seconds, not a minute; a line up may hold it this long */
 export const RACE_END_WAIT_MS = 9000;
 /** how long Dot's help when he is lost may wait its turn (ms): he is lost until he finds new ground, so it keeps a while (lostWatch.ts) */
@@ -195,6 +193,13 @@ export const isThingTip = (id: string): boolean => W5_THING_TIPS.has(id);
  * comes from those words (a warning, the locked exit, a tip and the move that closes it), and what is said is Matt's approved line for
  * it. Null: a cut line, not said. (Here, not in the component, so the tests queue exactly what the game does.)
  */
+/** the keys a line of the engine's may have been queued under, for taking it down by its words ("its moment has passed"): its row's in the
+ *  switchboard, or, laid with its speaker (GuideOpts.who), its own words (5-6's flower line, once it had a row, was never found again) */
+export function passedKeys(text: string, stageId: string, dot: boolean): ReadonlySet<string> {
+  const l = engineGuideLine(text, stageId, { dot });
+  return new Set([`engine:${text}`, ...(l ? [l.key] : [])]);
+}
+
 /** how long a stage's own teach line (StageHint.teach) may wait for a clear moment: it is the lesson for its beat, never old news */
 export const TEACH_WAIT_MS = 60000;
 export function engineGuideLine(text: string, stageId: string, o: { boss?: boolean; flight?: boolean; dot?: boolean; ms?: number; teach?: boolean; lock?: boolean; who?: SayWho; warn?: boolean; laid?: boolean; pastX?: number; lost?: { key: string; at?: { x: number; y: number } }; thing?: string; gustLane?: number } = {}): GuideLine | null {
@@ -258,9 +263,8 @@ export function engineGuideLine(text: string, stageId: string, o: { boss?: boole
     kind = 'info';
     move = undefined;
   }
-  // (a scene's line says who speaks it: 5-5's pouch scene is Pokey, Dot and the narrator in turn, w5Lines.ts)
+  // (a line that is not hers says who speaks it: w5Lines.ts W5_SPEAKERS)
   const who: GuideWho = (sw && W5_SPEAKERS.get(sw.line.id)) ?? (o.dot === false ? 'Pokey' : 'Dot');
-  const scene = !!sw && W5_SCENE_IDS.has(sw.line.id);
   const key = `engine:${late ? 'goal.late' : sw?.line.id ?? text}`;
   // (what Tips says, dotTips.ts: the first line about a new thing, and a puzzle's steps)
   const room = roomLineOf(text);
@@ -295,8 +299,6 @@ export function engineGuideLine(text: string, stageId: string, o: { boss?: boole
     // (a thing's tip is taught once per thing, whatever moves this phone has seen: "Just reminders" still says it the first time)
     skill: thing ? sw!.line.id : kind === 'teach' && move ? `move:${move}` : c.skill,
     ...(thing ? { thing: true } : {}),
-    // (a scene's lines are sent one after another, and may wait behind tips and the moments a spider is near: they keep their place)
-    ...(scene ? { scene: true, waitMs: SCENE_WAIT_MS } : {}),
     // (the goal's "Still {n}" line, whoever owns its words: its number as it is when read, dotGuide.ts countedText)
     ...(late ? { counted: true } : {}),
     // (the engine's own time is for its old, longer words: the reading time of the new ones is the floor)
