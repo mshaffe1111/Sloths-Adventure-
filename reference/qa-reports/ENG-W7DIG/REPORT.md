@@ -53,7 +53,10 @@ with every cracked floor gone.
 - **He calls:** with a stone held over his head a tap ends their yawning and they come. Anywhere else a tap is nothing. By practice hands it changes next to nothing (1.6 s at most): an answer for a
   thumb that waits, not a new skill.
 - **Out of the hall under its roof he lets go where the hall ends** (DIRECT-58's find: he hung on along thin air).
-- Not yet: a finger on the three-dig page, the great hand (DIRECT-58's numbers came 6:17 PM).
+- **The great hand** of the last floor (`pieces/greatHandArt.ts`; a faces row with `hand: true`): the finger he drops on to stands on its own joints with its print to him, bends back into its hole;
+  the palm comes up flat like a hand under a tray. DIRECT-58's rule and numbers are untouched, and the row plays frame for frame as it did in stone. No face on it; print and creases glow as it hears.
+  `great-hand.png`, `great-hand-upright.jpg`, `great-hand-sideways.jpg` (a hand in the page plays it).
+- On the page by finger: the four-row dig, the first dig of the three-dig road and dig 2, both ways up. Nobody has played the three-dig road through by finger.
 
 ## What DIRECT-52 met by touch, and what was done
 | Met | Now |
