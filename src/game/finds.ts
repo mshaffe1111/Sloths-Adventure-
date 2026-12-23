@@ -451,7 +451,7 @@ export const DOT_HINTS: Record<string, string> = {
   w6_note: "Somewhere in Flat Water there's a pink bell. Keep looking!",
   w6_keepsake: 'The Spear. Crouch by every fern, even the boring ones.',
   w6_book: 'Stilt Climb: the wide rest shelf, far from its flag.',
-  w6_pocket: "Lights in the Roots. My feather's down there. Don't laugh.",
+  w6_pocket: "Lights in the Roots. There's a feather down there. Don't ask.",
   w6_snail: "Root to Root, he's taking his time. Check the start too.",
   w7_note: 'Brown Vines: look along the bottom before you start climbing.',
   w7_keepsake: 'Past the Stone Sentries, a fern is keeping a secret.',

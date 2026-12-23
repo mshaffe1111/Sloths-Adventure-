@@ -9,7 +9,12 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { cross, goingOf, HANDS, misses, say, type Who } from './hand.ts';
-import { RealPlay } from '../../src/game/realPlay.ts';
+import { RealPlay, withFixtureConfig } from '../../src/game/realPlay.ts';
+import { DIRECT_LEVELS } from '../../src/game/direct/registry.ts';
+import type { DirectLayout } from '../../src/game/direct/lay.ts';
+import { TWO_WATERS_TOY } from '../../src/game/direct/swimHarness.ts';
+import { threadFixtureLevel } from '../../src/game/threadFixtureStage.ts';
+import { setDifficulty } from '../../src/game/difficulty.ts';
 import type { W5Moon } from '../../src/game/w5Moon.ts';
 import type { Platform, Vine } from '../../src/game/types.ts';
 
@@ -64,4 +69,24 @@ test('the same crossing and seed is the same number every time, a floor under it
   const c = cross(under, LEAPS.slice(0, 2), 'ordinary', 'normal', 40);
   assert.ok(c.low > 5 && c.fell === 0, JSON.stringify(c));
   assert.throws(() => cross(top57(null), [{ x: 100, y: 100 }, LEAPS[1]], 'sure', 'normal', 1), /no floor at 100,100/);
+});
+
+// (DIRECT-65, 12-23: gray water has him 36 px under its top, a heart gone and back on his bank. Version 1.1 looked for 130 px or a lost life: on Normal it saw none of
+//  the first four, on Easy none at all, and called a gap nobody can cross `got nowhere`)
+test('a fall into gray water is a fall, every one of them, on both settings: planted, a gray no jump crosses, `fell` each time and never `got nowhere`; a hop over 90 px of it is no miss', () => {
+  const lay = (gap: number): DirectLayout => ({ width: 2600, height: 1400, spawn: { x: 170, floor: 770 }, exit: { x: 2400, floor: 770 }, beats: [{ name: 'gray', x0: 0, x1: 2600, floors: [{ x0: 0, x1: 1000, y: 770 }, { x0: 1000 + gap, x1: 2600, y: 770 }], flags: [{ x: 300, floor: 770 }], water: [{ kind: 'gray', x0: 1000, x1: 1000 + gap, y: 784, bed: 1044 }] }] });
+  try {
+    for (const setting of ['normal', 'easy'] as const) {
+      setDifficulty(setting);
+      for (const [gap, n] of [[90, 60], [900, 4], [900, 12]] as const) {
+        DIRECT_LEVELS[TWO_WATERS_TOY] = { id: TWO_WATERS_TOY, layouts: [{ normal: lay(gap), easy: lay(gap) }] };
+        withFixtureConfig(threadFixtureLevel(TWO_WATERS_TOY), () => {
+          const sim = new RealPlay(TWO_WATERS_TOY, 1), r = cross(sim, [{ x: 980, y: 770 }, { x: 1040 + gap, y: 770 }], 'sure', setting, n);
+          console.log(`  ${setting}, ${gap} px: ${say(r)}`);
+          assert.deepEqual([r.fell, r.low, r.lost], gap === 90 ? [0, 0, 0] : [n, 0, 0], `${setting}, ${gap} px`);
+          assert.ok(!Object.hasOwn(sim.e, 'pricedFall'), 'the level is left as it was');
+        });
+      }
+    }
+  } finally { delete DIRECT_LEVELS[TWO_WATERS_TOY]; setDifficulty('normal'); }
 });

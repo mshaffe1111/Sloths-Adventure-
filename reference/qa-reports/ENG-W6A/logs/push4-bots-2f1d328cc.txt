@@ -1,0 +1,20 @@
+basketBots_ts: COUNT 54/54 PASS, 51/54 CLEAN, 3 put-backs
+firefliesBots_ts: firefliesBots seeds 1-2: 36/36 PASS, 29/36 CLEAN
+strokeBots_ts: strokeBots touch input, seeds 1-2: 18/18 PASS
+swimBots_ts___toy_6_60___input_touch: swimBots touch input, seeds 1-2: 18/18 PASS, 18/18 CLEAN, 0 put-backs
+swimBots_ts___toy_6_61___input_touch: swimBots touch input, seeds 1-2: 18/18 PASS, 17/18 CLEAN, 1 put-backs
+swimBots_ts___toy_6_62___input_touch: swimBots touch input, seeds 1-2: 18/18 PASS, 18/18 CLEAN, 0 put-backs
+swimBots_ts___toy_6_63___input_touch: swimBots touch input, seeds 1-2: 18/18 PASS, 11/18 CLEAN, 17 put-backs
+swimBots_ts___toy_6_64___input_touch: swimBots touch input, seeds 1-2: 18/18 PASS, 17/18 CLEAN, 1 put-backs
+swimBots_ts___toy_6_65___input_touch: swimBots touch input, seeds 1-2: 18/18 PASS, 17/18 CLEAN, 1 put-backs
+swimBots_ts___toy_6_66___input_touch: swimBots touch input, seeds 1-2: 18/18 PASS, 18/18 CLEAN, 0 put-backs
+swimBots_ts___toy_6_67___input_touch: swimBots touch input, seeds 1-2: 18/18 PASS, 13/18 CLEAN, 9 put-backs
+swimBots_ts___toy_6_68___input_touch: swimBots touch input, seeds 1-2: 18/18 PASS, 15/18 CLEAN, 4 put-backs
+swimBots_ts___toy_6_70___input_touch: swimBots touch input, seeds 1-2: 18/18 PASS, 9/18 CLEAN, 18 put-backs
+swimBots_ts___toy_6_72___input_touch: swimBots touch input, seeds 1-2: 18/18 PASS, 18/18 CLEAN, 0 put-backs
+swimBots_ts___toy_6_73___input_touch: swimBots touch input, seeds 1-2: 18/18 PASS, 17/18 CLEAN, 1 put-backs
+swimBots_ts___toy_6_74___input_touch: swimBots touch input, seeds 1-2: 18/18 PASS, 18/18 CLEAN, 0 put-backs
+swimBots_ts___toy_6_75___input_touch: swimBots touch input, seeds 1-2: 18/18 PASS, 18/18 CLEAN, 0 put-backs
+swimBots_ts___toy_6_76___input_touch: swimBots touch input, seeds 1-2: 18/18 PASS, 17/18 CLEAN, 1 put-backs
+swimBots_ts___toy_6_81___input_touch: swimBots touch input, seeds 1-2: 18/18 PASS, 18/18 CLEAN, 0 put-backs
+swimBots_ts___toy_6_82___input_touch: swimBots touch input, seeds 1-2: 18/18 PASS, 13/18 CLEAN, 7 put-backs
