@@ -159,7 +159,7 @@ export function build62(s: Setting, from = 1, to = 10): { layout: DirectLayout; 
     for (const dx of [130, 330]) petal(low[0] + dx, WET);
     root(82, 260, WET); petal(x - 130, WET); root(82, 230, 30); root(82, 130, DRY);
     // (the high road, laid over the low one)
-    const keep = x; x = over; claw(0, 1110, SHORT, { from: 'right', stumps: [[150, 270], [770, 850]], trunk: [550, 730], name: 'high', bare: true }); petal(over + 410, SHORT); petal(over + 960, SHORT); x = keep;
+    const keep = x; x = over; claw(0, 1110, kind, { from: 'right', stumps: [[150, 270], [770, 850]], trunk: [550, 730], name: 'high', bare: true }); petal(over + 410, kind); petal(over + 960, kind); x = keep;
     gray!.v = { fruit: [{ x: marks.fruit[0], up: 62 }], eat: 6 };
     shut(82, 66);
   }
@@ -181,15 +181,15 @@ export function build62(s: Setting, from = 1, to = 10): { layout: DirectLayout; 
     const f = bank(280, 90); flag(f[0] + 210, 90); petal(f[0] + 60, 90);
     open();
     const over = claw(70, 350, SHORT, { from: 'left', name: 'over' }); petal(over[0] + 70, SHORT); petal(over[0] + 200, SHORT);
-    claw(90, 600, kind, { trunk: [120, 290], stumps: [[404, 554]], knob: true, name: 'round' });
-    const x0 = x + 80, under = claw(80, 900, SHORT, { trunk: [120, 330], stumps: [[366, 446], [570, 650], [760, 854]], knob: true, name: 'under', bare: true });
-    // (two gaps between the trees to come up in: go on beneath, or up and wait him out? And the knob is no place to be when it rings)
+    claw(90, 500, kind, { trunk: [120, 270], stumps: [[360, 430]], knob: true, name: 'round' });
+    const x0 = x + 80, under = claw(80, 780, SHORT, { trunk: [120, 300], stumps: [[336, 416], [640, 720]], knob: true, name: 'under', bare: true });
+    // (a wide gap between the trees to come up in: go on beneath, or up and wait him out? And the knob is no place to be when it rings)
     // (under it the hungry road, the brave way: wet roots one step ahead of the rings, to a heart with a ring of petals over it, on the mud: five, the game's own most on one screen is six)
     marks.fruit.push(x0 + 60);
-    gray!.roots.push({ x0: x0 + 110, x1: x0 + 420, up: WET }, { x0: x0 + 510, x1: x0 + 880, up: WET });
-    b.hearts!.push({ x: x0 + 740, floor: Y(WET) });
-    for (const [dx, up] of [[-126, 36], [-74, 74], [0, 88], [74, 74], [126, 36]]) petal(x0 + 740 + dx, WET, up);
-    gray!.v = { fruit: [{ x: marks.fruit.at(-1)!, up: 90 }], eat: 7, mud: [{ x0: x0 + 620, x1: x0 + 880 }] };
+    gray!.roots.push({ x0: x0 + 110, x1: x0 + 390, up: WET }, { x0: x0 + 480, x1: x0 + 790, up: WET });
+    b.hearts!.push({ x: x0 + 655, floor: Y(WET) });
+    for (const [dx, up] of [[-126, 36], [-74, 74], [0, 88], [74, 74], [126, 36]]) petal(x0 + 655 + dx, WET, up);
+    gray!.v = { fruit: [{ x: marks.fruit.at(-1)!, up: 90 }], eat: 7, mud: [{ x0: x0 + 560, x1: x0 + 790 }] };
     petal(under[0] + 110, SHORT - 124, 46);
     x = under[1]; const r = root(80, 160, 66, undefined, true); flag(r[0] + 50, 66); shut(90, 66);
   }
@@ -222,11 +222,11 @@ export function build62(s: Setting, from = 1, to = 10): { layout: DirectLayout; 
     b.lookAlong = [{ at: f[0] + 285, floor: Y(90), path: [[x + 330, Y(150)], [x + 830, Y(170)]] }];
     claw(90, 620, SHORT, { from: 'left', trunk: [180, 350], stumps: [[440, 520]], knob: true, name: 'crux1' });
     petal(marks.crux + 180, SHORT); marks.fruit.push(x + 38);
-    const two = claw(76, 960, SHORT, { trunk: [210, 420], stumps: [[456, 580], [700, 780], [816, 914]], knob: true, name: 'crux2' });
+    const two = claw(76, 960, SHORT, { trunk: [190, 380], stumps: [[414, 520], [624, 700], [734, 810], [844, 914]], knob: true, name: 'crux2' });
     petal(two[0] + 130, SHORT);
     const z = root(60, 260, WET); petal(z[0] + 130, WET);
-    // (hungry, he is cross beneath the second half: two in a row. Fed in time, he is not there at all: that is what the fruit is worth)
-    gray!.v = { ...(on(10) ? { gives: { x: x + gap(80) + 45, floor: Y(66) } } : {}), cross: [two[0] + 210, two[1]], fruit: [{ x: marks.fruit.at(-1)!, up: SHORT + 42 }, ...(easy ? [{ x: f[1] + 45, up: 116 }] : [])], eat: 7 }; // (Easy: a second fruit, by the flag's own lip)
+    // (hungry, he is cross beneath the second half: two in a row. Fed, he is gone for the first trees and back, cross, for the last: when to spend it is the whole question)
+    gray!.v = { ...(on(10) ? { gives: { x: x + gap(80) + 45, floor: Y(66) } } : {}), cross: [two[0] + 190, two[1]], fruit: [{ x: marks.fruit.at(-1)!, up: SHORT + 42 }, ...(easy ? [{ x: f[1] + 45, up: 116 }] : [])], eat: easy ? 7 : 4 }; // (Easy: a second fruit, by the flag's own lip)
     shut(80, 66);
   }
 

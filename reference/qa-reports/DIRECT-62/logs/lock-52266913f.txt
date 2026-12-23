@@ -1,0 +1,8 @@
+lockall --layouts 16, both settings, 100 stages: base c820d7ff4 against 52266913f
+
+real	11m44.959s
+user	31m37.588s
+sys	0m24.228s
+3200 3200 moved: ['6-2']
+
+[exited with code 0]
