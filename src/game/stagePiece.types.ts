@@ -134,6 +134,20 @@ export interface PieceHost {
    *  he claims it where he stands, as any flag), or still does ('same'): the app's kept flag is written again each time with what he holds */
   savePlace?(x: number, y: number, how: 'shut' | 'open' | 'same'): void;
   // [/ENG-W5F]
+  // [ENG-W6TIDE: water to a mark, pieces/tidePiece.ts]
+  /** has this moment come on this stage run (`moment`, above)? */
+  had?(name: string): boolean;
+  /** the stage's open water as it runs, or none */
+  openWater?(): import('./pieces/openWaterPiece.ts').OpenWaterPiece | null;
+  /** the place a lost life puts him back at now (his last flag, or the start) */
+  flag?(): { x: number; y: number } | null;
+  /** the ground he stood on before now is no place to put him back on (it lies under water) */
+  forgetGround?(): void;
+  /** the way his thumb is held now (pieces/turnPiece.ts: pushing on against a wheel), 0 for neither */
+  readonly steer?: -1 | 0 | 1;
+  /** the picture leaves him, follows this wheel's pipe to what it changes and comes back; the world is held meanwhile (wheels.ts FlowLook) */
+  flow?(w: import('./wheels.ts').WheelRow): void;
+  // [/ENG-W6TIDE]
   /** the view: its left and top in world px and its size in screen px, and the zoom (a 'screen' piece maps world to screen by it) */
   readonly view: { readonly x: number; readonly y: number; readonly w: number; readonly h: number; readonly zoom: number };
 }

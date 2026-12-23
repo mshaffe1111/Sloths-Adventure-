@@ -169,6 +169,11 @@ export interface GeneratedStage {
   openWater?: import('./openWater.ts').OpenWaterRow[];
   /** RINGS, THEN UP (ringsUp.ts; pieces/ringsPiece.ts runs and draws it; direct/lay.ts Beat.rings): what comes up out of its gray water, where and when */
   ringsUp?: import('./ringsUp.ts').RingsRow[];
+  /** WATER TO A MARK (tide.ts; pieces/tidePiece.ts moves it; direct/lay.ts Beat.tides): which of its open waters rise and sink because he did something, ENG-W6TIDE */
+  tides?: import('./tide.ts').TideLaid[];
+  /** WHEELS HE TURNS, and the bucket chains they set going (wheels.ts; pieces/turnPiece.ts; direct/lay.ts Beat.wheels, Beat.buckets), ENG-W6TIDE */
+  wheels?: import('./wheels.ts').WheelLaid[];
+  buckets?: import('./wheels.ts').BucketLaid[];
   /** ROCKS ACROSS A SLOPE (slideRocks.ts; the moss piece runs them; direct/lay.ts Beat.slideRocks): set off by him, over a moss run */
   slideRocks?: import('./slideRocks.ts').SlideRock[];
   /** THE LAST LIP (pieces/edgeExitPiece.ts; direct/lay.ts Beat.edgeExit): the shrine at a sheer edge, and the played ending off it */

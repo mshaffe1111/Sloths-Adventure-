@@ -129,6 +129,7 @@ import { drawCalmRing, drawCalmWaterBack, drawCalmWaterFront, drawCalmWaterOver,
 import { swimHeadY } from './heroSwim.ts';
 import { WADE, WATER_SHAKE } from './openWater.ts'; // (ENG-SWIM)
 import type { OpenWaterPiece } from './pieces/openWaterPiece.ts'; // (ENG-SWIM)
+import { flowEye, startFlow, stepFlow, type FlowLook, type WheelRow } from './wheels.ts'; // [ENG-W6TIDE]
 import { carry as carrySettle } from './vineFeel.ts'; // (ENG-SWIM)
 import { depthAt } from './swim.ts'; // (ENG-SWIM)
 import { CLUE_NAME, clearOfHollowLogs, drawHollowLog, drawW1Clue, drawW1Dress, insideHollow } from './w1NewArt.ts';
@@ -993,6 +994,14 @@ export class GameEngine {
     lightAt: (x, y) => e.lightAt(x, y),
     waterHushed: (x) => !!e.openW?.hushed(x), // (ENG-W6A)
     waterShiver: (x, k) => e.openW?.shiver(x, k),
+    // [ENG-W6TIDE]
+    had: (name) => e.moments.includes(name),
+    openWater: () => e.openW,
+    flag: () => e.checkpoint ?? { x: e.currentStage.spawnX, y: e.currentStage.spawnY },
+    forgetGround: () => e.ledges?.forget(),
+    get steer(): -1 | 0 | 1 { return e.inputGrace > 0 ? 0 : e.input.state.left ? -1 : e.input.state.right ? 1 : 0; },
+    flow: (w) => e.startFlow(w),
+    // [/ENG-W6TIDE]
     kitLights: () => e.kit?.lights() ?? [],
     wantOut: (id) => !!e.wants?.output(id),
     addRope: (r) => {
@@ -1533,6 +1542,7 @@ export class GameEngine {
     this.skyWoke.clear();
     this.skyZ = 1;
     this.panelLook = null;
+    this.flowLook = null; // [ENG-W6TIDE]
     this.frameWide = 1;
     this.camFrame = null;
     this.lookFrame = null;
@@ -2322,6 +2332,13 @@ export class GameEngine {
     // (and the look down it closes on: held as it was, the view alone moves: pieces/lookDownPiece.ts PANEL_LOOK)
     if (this.panelLook) {
       this.stepPanelLook(dt);
+      this.drumStep();
+      this.humStep();
+      return;
+    }
+    // [ENG-W6TIDE] (the picture follows a wheel's water to what it changed: the world held, the water alone runs: wheels.ts)
+    if (this.flowLook) {
+      this.stepFlow(dt);
       this.drumStep();
       this.humStep();
       return;
@@ -8723,6 +8740,32 @@ export class GameEngine {
     // (the press that ended it is spent; a direction still held walks him on)
     this.input.dropPresses();
   }
+
+  // [ENG-W6TIDE] the picture along a wheel's pipe (wheels.ts FlowLook), under way: and what was held down the step before
+  private flowLook: (FlowLook & { held: number }) | null = null;
+  private startFlow(w: WheelRow) {
+    const c = this.camera, l = startFlow(w, { x: c.x + c.viewportWidth / 2, y: c.y + c.viewportHeight / 2 }, stillMarks());
+    if (l) this.flowLook = { ...l, held: heldBits(this.input.state) };
+  }
+  private stepFlow(dt: number) {
+    const l = this.flowLook!, c = this.camera, cfg = this.currentStage.config;
+    this.input.update(dt);
+    const now = heldBits(this.input.state), press = (now & ~l.held) !== 0;
+    l.held = now;
+    this.gameTime += dt;
+    for (const q of this.pieces) if (q.kind === 'tide' || q.kind === 'turn') q.step(dt, this.pieceHost);
+    this.pieceHost.show();
+    const on = stepFlow(l, press, dt), at = flowEye(l);
+    const inX = (x: number) => Math.max(0, Math.min(Math.max(0, cfg.levelWidth - c.viewportWidth), x)), inY = (y: number) => Math.max(0, Math.min(Math.max(0, cfg.levelHeight - c.viewportHeight), y));
+    c.x = inX(at.x - c.viewportWidth / 2);
+    c.y = inY(at.y - c.viewportHeight / 2);
+    if (on) return;
+    this.flowLook = null;
+    c.x = inX(l.from.x - c.viewportWidth / 2);
+    c.y = inY(l.from.y - c.viewportHeight / 2);
+    this.input.dropPresses();
+  }
+  // [/ENG-W6TIDE]
 
   /** a story panel is holding play, its look down with it (the bots and the app read it) */
   public get panelHolding(): string | null {
