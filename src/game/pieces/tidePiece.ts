@@ -123,8 +123,8 @@ export class TidePiece implements StagePiece {
       q.clearTo = to.clear;
       sound.playSplash(1);
     }
-    if (m.mud) { q.water.mud = m.mud; }
-    if (m.back) host.respawnAt(m.back.x, m.back.floor);
+    if (m.mud && !q.move) q.water.mud = m.mud;
+    if (m.back) host.flagAt?.(m.back.x, m.back.floor);
     // (the ground he left lies under water from here on, or gray is coming: a drop from now puts him back on what he stands on next)
     host.forgetGround?.();
     host.moment?.(tideMoves(q.row.id, k));
@@ -151,13 +151,19 @@ export class TidePiece implements StagePiece {
       if (to < q.y) q.y = Math.max(to, q.y - TIDE.follow * Math.min(1, (q.y - to) / 60 + 0.12) * dt);
     }
     if (q.clear < q.clearTo) q.clear = Math.min(q.clearTo, q.clear + TIDE.clears * dt);
-    if (busy && !q.move && q.clear >= q.clearTo) host.moment?.(tideRests(q.row.id, q.done - 1));
+    if (busy && !q.move && q.clear >= q.clearTo) this.rests(q, host);
     if (q.y !== was || busy) {
       this.bear(q, q.y - was, host);
       this.sync(q);
     }
     this.float(q, host);
     this.keepFish(q);
+  }
+  /** it has come to its mark: only now does the mud it brings wake up behind him */
+  private rests(q: TideNow, host: PieceHost) {
+    const m = q.row.moves[q.done - 1];
+    if (m.mud) q.water.mud = m.mud;
+    host.moment?.(tideRests(q.row.id, q.done - 1));
   }
   /** a swimmer at its top goes with it, and one it leaves on a shelf is on his feet */
   private bear(q: TideNow, dy: number, host: PieceHost) {
@@ -217,7 +223,7 @@ export class TidePiece implements StagePiece {
       if (q.move) q.y = s.y;
       q.move = null;
       q.clear = q.clearTo;
-      if (was >= 0) host.moment?.(tideRests(q.row.id, was));
+      if (was >= 0) this.rests(q, host);
       this.sync(q);
       this.float(q, null);
       this.keepFish(q);

@@ -141,6 +141,8 @@ export interface PieceHost {
   openWater?(): import('./pieces/openWaterPiece.ts').OpenWaterPiece | null;
   /** the place a lost life puts him back at now (his last flag, or the start) */
   flag?(): { x: number; y: number } | null;
+  /** from now a lost life puts him back here, whichever way the level runs: his old place is under water (`respawnAt` only ever moves it on) */
+  flagAt?(x: number, y: number): void;
   /** the ground he stood on before now is no place to put him back on (it lies under water) */
   forgetGround?(): void;
   /** the way his thumb is held now (pieces/turnPiece.ts: pushing on against a wheel), 0 for neither */

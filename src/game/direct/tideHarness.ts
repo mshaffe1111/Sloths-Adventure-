@@ -55,9 +55,9 @@ export function lowToyLayout(_setting: Setting): DirectLayout {
 }
 
 /** 6-73: the gray that climbs when he climbs, and carries him; a pit and its raft; a pool that sinks */
-export const MARKS = { width: 4700, height: 2000, low: 1400, shaft: 1060, shaftBed: 1800, land: 640, pit: [1760, 2420], pitBed: 980, pool: [3000, 3940], poolBed: 1004 } as const;
-/** the shaft's ledges: from side to side, each a plain hop up from the one under it, and wider on Easy */
-export const marksSteps = (setting: Setting): Floor[] => Array.from({ length: 8 }, (_, i) => { const w = setting === 'easy' ? 210 : 180, x = i % 2 ? 540 : 760; return { x0: x, x1: x + w, y: MARKS.low - 92 * (i + 1), thin: 30 }; });
+export const MARKS = { width: 4700, height: 2000, low: 1340, shaft: 1060, shaftBed: 1800, land: 640, pit: [1760, 2420], pitBed: 980, pool: [3000, 3940], poolBed: 1004 } as const;
+/** the shaft's ledges: from side to side, each a plain hop up from the one under it, and wider on Easy. The first is over the bank: a miss there is dry */
+export const marksSteps = (setting: Setting): Floor[] => Array.from({ length: 8 }, (_, i) => { const w = setting === 'easy' ? 210 : 180, x = i % 2 ? 750 : 500; return { x0: x, x1: x + w, y: MARKS.low - 84 * (i + 1), thin: 30 }; });
 export function marksToyLayout(setting: Setting): DirectLayout {
   const T = MARKS, [p0, p1] = T.pit, [q0, q1] = T.pool, land = (x0: number, x1: number, y: number = T.land): Floor => ({ x0, x1, y });
   const steps = marksSteps(setting), last = steps[steps.length - 1], stair = (x: number, w: number, y: number, bed: number): Floor => ({ x0: Math.min(x, x + w), x1: Math.max(x, x + w), y, thin: bed - y });

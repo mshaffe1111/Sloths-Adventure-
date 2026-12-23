@@ -998,6 +998,7 @@ export class GameEngine {
     had: (name) => e.moments.includes(name),
     openWater: () => e.openW,
     flag: () => e.checkpoint ?? { x: e.currentStage.spawnX, y: e.currentStage.spawnY },
+    flagAt: (x, y) => { e.checkpoint = { x, y }; },
     forgetGround: () => e.ledges?.forget(),
     get steer(): -1 | 0 | 1 { return e.inputGrace > 0 ? 0 : e.input.state.left ? -1 : e.input.state.right ? 1 : 0; },
     flow: (w) => e.startFlow(w),

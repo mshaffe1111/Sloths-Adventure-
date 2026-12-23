@@ -23,7 +23,7 @@ interface Bot {
   sim: { p: PlayerState; platforms: Platform[]; stage: unknown };
   t: number;
   seed: number;
-  prog: { cur: number; pts: TidePt[]; target(p: PlayerState, ahead: number): TidePt | null };
+  prog: { cur: number; pts: TidePt[]; pins: number[]; target(p: PlayerState, ahead: number): TidePt | null };
 }
 const on = (d: number): Pad => (d > 0 ? { right: true } : { left: true });
 
@@ -38,19 +38,37 @@ function swimPad(b: Bot): Pad | null {
   const top = p.swim.surfaceY + SWIM.float;
   let to = P[Math.min(P.length - 1, k + 4)];
   if (!P[k].swim || bd > 420) to = b.prog.target(p, 120) ?? to;
-  // (out of the water: at the bank it is the bank's side he swims into)
-  const dx = to.x - p.x, dy = Math.max(top, to.y) - p.y, dir = Math.abs(dx) > 10 ? Math.sign(dx) : 0;
-  const under = p.y - top > 30;
-  if (dy > 22) return Math.abs(dx) < 34 ? { down: true } : { ...on(dir || 1), down: true };
-  if (dy < -30 && under) return Math.abs(dx) < 30 ? {} : Math.abs(dx) > 70 || dy > -60 ? on(dir) : {};
+  const dx = to.x - p.x, dy = Math.max(top, to.y) - p.y, dir = Math.abs(dx) > 10 ? Math.sign(dx) : 0, under = p.y - top > 30;
+  // (wood in his way, a hand's breadth on: the way goes under it or over it, so he lets go of the side first. Held toward it he is taken up it)
+  const wood = dir !== 0 && b.sim.platforms.some((q) => !q.broken && q.type === 'solid' && (dir > 0 ? q.x < p.x + 120 && q.x > p.x : q.x + q.width > p.x - 120 && q.x + q.width < p.x) && q.y < p.y - 8 && q.y + q.height > p.y - 50);
+  if (dy > 22) return wood || Math.abs(dx) < 34 ? { down: true } : { ...on(dir || 1), down: true };
+  if (dy < -30 && under) return wood || Math.abs(dx) < 30 ? {} : on(dir);
   if (!to.swim && Math.abs(dx) < 30) return on(Math.sign((P[Math.min(P.length - 1, k + 9)].x - p.x) || dx || 1));
   return dir ? on(dir) : {};
+}
+/** on his feet in a tide's own ground (its bed as it comes in, a float, a root), his way going on in the water: he lets it lift him, or gets in */
+function wadePad(b: Bot, tide: TidePiece | undefined): Pad | null {
+  const p = b.sim.p, P = b.prog.pts, q = tide?.tides.find((t) => p.x >= t.row.x0 - 30 && p.x <= t.row.x1 + 30);
+  if (!q || q.gray || q.y >= DRY) return null;
+  let k = -1, bd = Infinity;
+  for (let i = Math.max(0, b.prog.cur - 2); i < Math.min(P.length, b.prog.cur + 40); i++) { const d = Math.hypot(P[i].x - p.x, P[i].y - p.y); if (d < bd) { bd = d; k = i; } }
+  if (k < 0) return null;
+  const on2 = P.slice(k, k + 6).find((w) => w.swim);
+  if (!on2) return null;
+  if (q.move && p.y > q.y - 4) return {};
+  const to = P[Math.min(P.length - 1, k + 8)], d = Math.sign(to.x - p.x) || 1;
+  return on(d);
 }
 
 export function tideBotStep(bot: unknown): { pad: Pad; wait?: true } | null {
   const b = bot as Bot, st = b.sim.stage as GeneratedStage;
   if (!TIDE_SKILL.on || !(st.tides?.length || st.wheels?.length)) return null;
   const p = b.sim.p, turn = b.e.pieces.find((q) => q.kind === 'turn') as unknown as TurnPiece | undefined, tide = b.e.pieces.find((q) => q.kind === 'tide') as unknown as TidePiece | undefined;
+  // (a wheel that is turned is behind him, wherever he stood to turn it: the way on past it counts from now)
+  const g = b.prog as unknown as { pin: number; pinFloor: number }, turned = turn?.wheels.filter((w) => w.done).length ?? 0;
+  if (g.pin < turned && b.prog.pins.length >= turned) { g.pin = turned; b.prog.cur = g.pinFloor = b.prog.pins[turned - 1]; }
+  // (and one he has only come near is not: he stood by it a moment and went back the way the water would have taken him)
+  if (g.pin > turned && turned < b.prog.pins.length) { g.pin = turned; b.prog.cur = Math.min(b.prog.cur, b.prog.pins[turned]); g.pinFloor = turned ? b.prog.pins[turned - 1] : 0; }
   const swim = st.tides?.length ? swimPad(b) : null;
   if (swim) return { pad: swim };
   if (!p.grounded) return null;
@@ -62,6 +80,8 @@ export function tideBotStep(bot: unknown): { pad: Pad; wait?: true } | null {
     if (Math.abs(d) > WHEEL.w / 2 + 130 || !next || Math.abs(next.x - w.row.x) > 60) continue;
     return { pad: on(d) };
   }
+  const wade = wadePad(b, tide);
+  if (wade) return { pad: wade, wait: Object.keys(wade).length ? undefined : true };
   // (a pit by his feet that is filling or emptying: he looks on till it rests)
   for (const q of tide?.tides ?? []) if (q.move && q.y < DRY && p.y <= q.y + 40) {
     const dir = next ? Math.sign(next.x - p.x) : 0, lip = b.sim.platforms.find((s) => s.id === b.e.standingOnId);
