@@ -76,3 +76,21 @@ export function clawLinks(roots: readonly ClawRoot[], plats: readonly Ledge[], l
   }
   return [...out.values()];
 }
+
+/** the ledges a way through the Claw joins, one to another (platform ids): on through undersides alone, however many. A root's own top is one of them */
+export function clawChains(links: ReadonlyArray<readonly [string, string]>): Array<[number, number]> {
+  const next = new Map<string, string[]>();
+  for (const [a, b] of links) next.set(a, [...(next.get(a) ?? []), b]);
+  const out: Array<[number, number]> = [];
+  for (const a of next.keys()) {
+    if (!a.startsWith('p')) continue;
+    const seen = new Set<string>(), todo = next.get(a)!.filter((b) => b.startsWith('c'));
+    while (todo.length) {
+      const c = todo.pop()!;
+      if (seen.has(c)) continue;
+      seen.add(c);
+      for (const b of next.get(c) ?? []) if (b.startsWith('c')) todo.push(b); else if (b !== a) out.push([Number(a.slice(1)), Number(b.slice(1))]);
+    }
+  }
+  return out;
+}

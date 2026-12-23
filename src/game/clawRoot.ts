@@ -46,11 +46,37 @@ export interface ClawRoot {
   speed?: number;
   /** old stumps standing on it, x0 to x1 and this high (px): solid, so his way on is underneath */
   stumps?: ReadonlyArray<{ x0: number; x1: number; up: number }>;
+  /** what holds it up, always one of these (nothing floats): it arches down at an end into the ground or the water there, or hangs from a living
+   *  trunk that goes up out of the picture (solid too: no way past on top). `from` and `trunk` may both be given */
+  from?: 'left' | 'right' | 'both';
+  trunk?: { x0: number; x1: number };
+  /** where its arching ends come down (worked out as it is laid, clawFeet): the end, the foot, and whether it goes into water there */
+  feet?: ReadonlyArray<{ end: -1 | 1; x: number; y: number; wet: boolean }>;
 }
 
 /** what a level writes: a root and what he may do on it */
-export type ClawRootRow = Omit<ClawRoot, 'id' | 'thick'> & { /** how thick it is (px), CLAW_THICK unless said */ thick?: number };
+export type ClawRootRow = Omit<ClawRoot, 'id' | 'thick' | 'feet'> & { /** how thick it is (px), CLAW_THICK unless said */ thick?: number };
 export const CLAW_THICK = 38;
+
+/** the deepest an arching end reaches down for its foot (px), and how far out it goes for it, for a drop of this much */
+const ARCH = { most: 420, out: (drop: number) => Math.round(34 + Math.min(60, drop * 0.25)) } as const;
+type Box = { id: number; x: number; y: number; width: number; height: number };
+/** where each arching end of `r` comes down: on the first floor under it, or into the water; an end with neither has no foot (clawRootFaults refuses it) */
+export function clawFeet(r: ClawRoot, platforms: readonly Box[], water: ReadonlyArray<{ x0: number; x1: number; y: number }>): NonNullable<ClawRoot['feet']> {
+  const out: Array<{ end: -1 | 1; x: number; y: number; wet: boolean }> = [];
+  for (const end of [-1, 1] as const) {
+    if (r.from !== 'both' && r.from !== (end < 0 ? 'left' : 'right')) continue;
+    for (const near of [ARCH.out(60), ARCH.out(400)]) {
+      const x = (end < 0 ? r.x0 : r.x1) + end * near;
+      const floor = Math.min(...platforms.filter((q) => q.id !== r.id && x >= q.x && x <= q.x + q.width && q.y > r.y + 20).map((q) => q.y));
+      const wet = Math.min(...water.filter((w) => x > w.x0 && x < w.x1 && w.y > r.y).map((w) => w.y)), y = Math.min(floor, wet);
+      if (y - r.y > ARCH.most) continue;
+      out.push({ end, x, y, wet: wet < floor });
+      break;
+    }
+  }
+  return out;
+}
 
 /** a row he could not use as it says, in words: too short to hang on, nothing marked, no room to hang under it, or a thing on it that down is already for */
 export function clawRootFaults(rows: readonly ClawRoot[], platforms: ReadonlyArray<{ id: number; x: number; y: number; width: number; height: number }>, things: ReadonlyArray<{ what: string; x0: number; x1: number; y: number }> = []): string[] {
@@ -58,6 +84,11 @@ export function clawRootFaults(rows: readonly ClawRoot[], platforms: ReadonlyArr
   for (const r of rows) {
     const at = `the claw root at x ${Math.round(r.x0)}`;
     if (r.x1 - r.x0 < 60) out.push(`${at}: ${Math.round(r.x1 - r.x0)} px long, under 60`);
+    if (!r.from && !r.trunk) out.push(`${at}: held up by nothing: say \`from\` (it arches down at that end) or \`trunk\``);
+    const ends = r.from === 'both' ? 2 : r.from ? 1 : 0;
+    if ((r.feet?.length ?? 0) < ends) out.push(`${at}: it arches down at its ${r.from === 'both' ? 'ends' : `${r.from} end`} onto nothing: no floor or water within ${ARCH.most} px under it there`);
+    for (const f of r.feet ?? []) if (r.round === 'both' || r.round === (f.end < 0 ? 'left' : 'right')) out.push(`${at}: its ${f.end < 0 ? 'left' : 'right'} end cannot both arch down and be round`);
+    if (r.trunk && (r.trunk.x0 < r.x0 || r.trunk.x1 > r.x1 || r.trunk.x1 - r.trunk.x0 < 60)) out.push(`${at}: its trunk at x ${Math.round(r.trunk.x0)} to ${Math.round(r.trunk.x1)}: on the root, 60 px wide or more`);
     if (!r.roll && !r.catch) out.push(`${at}: he may neither roll under it nor catch it: lay a floor`);
     for (const q of r.stumps ?? []) if (q.x0 < r.x0 || q.x1 > r.x1 || q.x1 - q.x0 < 40 || q.up < 40) out.push(`${at}: its stump at x ${Math.round(q.x0)} to ${Math.round(q.x1)}, ${q.up} high: on the root, 40 px wide and high or more`);
     if (r.round && !r.roll) out.push(`${at}: round at an end, but he may not roll under it`);

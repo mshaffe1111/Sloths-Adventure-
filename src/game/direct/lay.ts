@@ -96,7 +96,7 @@ const PHYS_RUN = PHYS.maxRun;
 import { lipFaults } from '../mossReach.ts';
 import { skillGuaranteedAt } from '../skills.ts';
 import { LIGHT_KIND, lightFaults, lightMoment, lightSourceFaults, type LightBy, type LightKind, type LightMoment, type LightStop } from '../w5LightRow.ts'; // (ENG-LIGHT)
-import { CLAW_THICK, clawRootFaults, type ClawRoot, type ClawRootRow } from '../clawRoot.ts'; // (ENG-W6CLAW)
+import { CLAW_THICK, clawFeet, clawRootFaults, type ClawRoot, type ClawRootRow } from '../clawRoot.ts'; // (ENG-W6CLAW)
 import { GRAY_PRICE, ROOT_UNDER, WATER_SHAKE, waterFaults, type OpenWaterRow } from '../openWater.ts'; // (ENG-SWIM)
 import { swimsGray } from '../waterLight.ts'; // (ENG-W6A)
 import { RINGS_SEEN, ringsFaults, type RingsRow } from '../ringsUp.ts'; // (ENG-W6A)
@@ -1082,6 +1082,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     for (const { thick = CLAW_THICK, ...r } of b.clawRoots ?? []) {
       clawRoots.push({ ...r, id: pid, thick });
       platforms.push({ id: pid++, x: r.x0, y: r.y, width: r.x1 - r.x0, height: thick, type: 'solid', style: 'log', art: 'claw' } as Platform);
+      if (r.trunk) platforms.push({ id: pid++, x: r.trunk.x0, y: -600, width: r.trunk.x1 - r.trunk.x0, height: r.y + 600, type: 'solid', style: 'log', art: 'claw' } as Platform);
       for (const q of r.stumps ?? []) platforms.push({ id: pid++, x: q.x0, y: r.y - q.up, width: q.x1 - q.x0, height: q.up, type: 'solid', style: 'log', art: 'claw' } as Platform);
     }
     for (const r of b.roots ?? []) {
@@ -1637,6 +1638,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   // (a floor a laid lip's picture covers is the lip's own rock: its art, never a bank of earth; lipRocks)
   for (const q of lipRocks(floorPlats, gorge.lips)) q.art = 'lipRock';
   // (ENG-W6CLAW: a marked root he cannot use as its row says)
+  for (const r of clawRoots) r.feet = clawFeet(r, platforms, water);
   { const bad = clawRootFaults(clawRoots, platforms, [
     ...L.beats.flatMap((b) => [
       ...(b.flags ?? []).map((q) => ({ what: 'a flag', x0: q.x, x1: q.x, y: q.floor })), ...(b.ferns ?? []).map((q) => ({ what: 'a fern', x0: q.x, x1: q.x, y: q.floor })),
