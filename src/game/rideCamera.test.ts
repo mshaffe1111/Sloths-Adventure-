@@ -84,7 +84,7 @@ for (const [name, w, h] of PHONES) test(`${name}: on a log going his way he sits
   for (const dir of [1, -1] as const) for (const facing of [dir, -dir]) {
     const { sim, e, P, on } = river(w, h, dir);
     // (he came from the bank or log behind him, whichever way he faces now)
-    (sim.e as unknown as { rideOn: Platform }).rideOn = P.filter((q) => (on.x - q.x) * dir > 0).sort((a, b) => (b.x - a.x) * dir)[0];
+    Object.assign(sim.e, { rideOn: null, rideAt: on.x + (dir > 0 ? -90 : 210) });
     for (let i = 0; i < 45; i++) { sim.frame({}); e.player.facing = facing; }
     const a = dir > 0 ? across(e) : 1 - across(e);
     assert.ok(a > 0.2 && a < 0.4, `carried ${dir}, facing ${facing}: ${a.toFixed(2)} from the side he comes from`);
@@ -103,7 +103,7 @@ for (const [name, w, h] of PHONES) test(`${name}: on a log going his way he sits
 });
 for (const [name, w, h] of PHONES) test(`${name}: hopping back against the current is no ride: the view never swings round, and the log he hops to is in it`, () => {
   const { sim, e, P, on } = river(w, h, -1);
-  (sim.e as unknown as { rideOn: Platform }).rideOn = P.filter((q) => q.x < on.x).sort((a, b) => b.x - a.x)[0];
+  Object.assign(sim.e, { rideOn: null, rideAt: on.x - 90 });
   let air = 0;
   for (let i = 0; i < 60; i++) {
     sim.frame(i > 30 && i < 40 ? { right: true, jump: true } : {});
@@ -113,6 +113,17 @@ for (const [name, w, h] of PHONES) test(`${name}: hopping back against the curre
     if (i === 29) { const next = P.filter((q) => q.x > on.x).sort((p, q) => p.x - q.x)[0]; assert.ok(next.x + 40 < e.camera.x + e.camera.viewportWidth, 'the next log is in view'); }
   }
   assert.ok(air > 5, 'he hopped');
+});
+test('which way he was heading is read from where he stood, not from the middle of the ground he stood on', () => {
+  const sim = new RealPlay('2-1', 1);
+  sim.bare([{ id: 1, x: 0, y: 960, width: 9000, height: 200, type: 'solid' }, { id: 2, x: 1100, y: 900, width: 90, height: 57, type: 'solid' }] as Platform[]);
+  const e = withCamera(sim, 412, 915), cart = (sim.e as unknown as { platforms: Platform[] }).platforms[1];
+  sim.stand(1050, 960);
+  for (let i = 0; i < 10; i++) sim.frame({});
+  sim.stand(1145, 900);
+  Object.assign(sim.e, { camAnchorY: 900 });
+  for (let i = 0; i < 60; i++) { cart.x += 2; e.player.x += 2; sim.frame({}); e.player.facing = -1; }
+  assert.ok(Math.abs(across(e) - RIDE_CAM.behind) < 0.05, `carried on, facing back: ${across(e).toFixed(2)} across`);
 });
 test('a ledge that sways to and fro, and a bucket of a wheel, carry him nowhere: the view stays with the way he faces', () => {
   for (const more of [{ type: 'moving', baseX: 3000, moveRange: 150, moveSpeed: 1 }, { type: 'moving', baseX: 3000, moveRange: 600, moveSpeed: 0.3, wheel: {} }] as unknown as Partial<Platform>[]) {

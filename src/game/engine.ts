@@ -1674,6 +1674,7 @@ export class GameEngine {
     this.camRide = newRideCam();
     this.rideOn = null;
     this.rideDir = this.rideV = this.rideCame = 0;
+    this.rideAt = NaN;
     this.camLand = null;
     this.travelStart();
 
@@ -8295,7 +8296,7 @@ export class GameEngine {
     let landX = 0;
     let landY = 0;
     // (put back at a flag, or a stage begun: nothing of the last ride is left)
-    if (!Number.isFinite(prevAnchor)) { this.camRide = newRideCam(); this.rideOn = null; this.rideDir = 0; }
+    if (!Number.isFinite(prevAnchor)) { this.camRide = newRideCam(); this.rideOn = null; this.rideDir = 0; this.rideAt = NaN; }
     const carried = this.carriedDir(dt);
     if (!look && !kf && !this.currentStage.arena && !atTip) {
       let land = this.landingToShow(dt);
@@ -8514,6 +8515,8 @@ export class GameEngine {
   private camRide = newRideCam();
   private rideOn: Platform | null = null;
   private rideCame = 0;
+  /** where he last stood */
+  private rideAt = NaN;
   private rideX = NaN;
   private rideV = 0;
   private rideDir = 0;
@@ -8526,15 +8529,18 @@ export class GameEngine {
     // (in the air, off it or on to the next: as it was)
     if (!p.grounded) return this.rideDir;
     if (this.rideOn?.id !== this.standingOnId) {
-      const from = this.rideOn;
+      const from = this.rideAt;
       this.rideOn = this.standingOnId >= 0 ? this.platforms.find((q) => q.id === this.standingOnId) ?? null : null;
-      this.rideCame = from && this.rideOn ? Math.sign(this.rideOn.x + this.rideOn.width / 2 - from.x - from.width / 2) : 0;
+      // (from where he stood, not from the middle of what he stood on: 5-1's bank runs on far past its trolley)
+      this.rideCame = Number.isFinite(from) && this.rideOn ? Math.sign(this.rideOn.x + this.rideOn.width / 2 - from) : 0;
+      this.rideAt = p.x;
       this.rideX = this.rideOn?.x ?? NaN;
       this.rideV = 0;
       this.rideMoved = false;
       if (!this.rideOn) this.rideDir = 0;
       return this.rideDir;
     }
+    this.rideAt = p.x;
     const q = this.rideOn;
     if (!q) return (this.rideDir = 0);
     const d = q.x - this.rideX;
