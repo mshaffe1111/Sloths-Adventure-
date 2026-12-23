@@ -1,0 +1,131 @@
+diff --git a/src/game/chairWall.test.ts b/src/game/chairWall.test.ts
+index 8d9f957ad0..97d2dd6842 100644
+--- a/src/game/chairWall.test.ts
++++ b/src/game/chairWall.test.ts
+@@ -126,7 +126,7 @@ test('a wall that goes: each goes a breath after he treads, never before; fallen
+     foot(r, C); for (let i = 0; i < 5; i++) assert.ok(hop(r, C, 0, i) || r.p.y <= w.seats[i].y, `${set}: chair ${i + 1}`);
+   }
+ });
+-test('a wall that calls: he always sees the next one and the one after it, never more (Easy: one more); what he left goes; ten of them, two flights and the sill, any order of either', () => {
++test('a wall that calls: from the ground only the first two are out (Easy: three), and never one further on than the next but one; the next is there before his own goes; ten of them, two flights and the sill, any order of either', () => {
+   const some = orders().filter((_, i) => i % 17 === 0);
+   for (const [k, o] of some.entries()) for (const set of ['normal', 'easy'] as const) {
+     const { r, C } = given('last', 'calls', [o, some[(k * 3 + 1) % some.length]], set), w = C.walls[0], out = () => w.seats.flatMap((q, i) => (q.broken ? [] : [i])), more = set === 'easy' ? 3 : 2;
+@@ -143,6 +143,22 @@ test('a wall that calls: he always sees the next one and the one after it, never
+     }
+   }
+ });
++test('the next but one, by the clock: its eyes open as he treads, it is there in the same breath as his own goes, and never before; a chair passed over leaves no hole', () => {
++  for (const set of ['normal', 'easy'] as const) {
++    const { r, C } = given('last', 'calls', [[2, 1, 3, 0, 4], [2, 1, 3, 0, 4]], set), w = C.walls[0], more = set === 'easy' ? 3 : 2, S = w.run.seats, breath = set === 'easy' ? 2.5 : 2;
++    wait(r, 40); foot(r, C); wait(r, 90);
++    assert.deepEqual(S.map((q) => q.k), Array.from({ length: 10 }, (_, i) => (i < more ? 1 : 0)));
++    const on = (i: number) => { r.fly(w.seats[i].x + CHAIR.w / 2, w.seats[i].y - 12); for (let f = 0; f < 15 && S[i].trod < 0; f++) r.frame({}); };
++    on(0);
++    assert.ok(S[0].trod >= 0 && S[more].call >= 0 && S[more].k === 0, `${set}: called (${S.map((q) => q.k.toFixed(1)).join(' ')})`);
++    let t = 0, both = 0;
++    while (S[0].k > CHAIR.solid && t < 4) { r.frame({}); t += 1 / 30; if (S[more].k > CHAIR.solid) { both += 1 / 30; assert.ok(t > breath - CHAIR.slide - 0.05, `there after ${t.toFixed(2)} s`); } }
++    assert.ok(both > 0.05 && both < 0.4, `${set}: both there for ${both.toFixed(2)} s`);
++    // (past the second straight on to the third: the fourth, which the second would have called, comes all the same)
++    on(2); wait(r, Math.ceil(breath * 30) + 1);
++    for (let k = 3; k <= 2 + more; k++) assert.ok(S[k].k > CHAIR.solid, `${set}: chair ${k + 1}`);
++  }
++});
+ test('down: last one in, first one down; each goes a breath after, he is let down to the bank by it; and from any order the first is within a hop of the ledge', () => {
+   for (const [k, o] of orders().entries()) if (k % 5 === 0) {
+     const { r, C } = given('down', 'goes', [o]), w = C.walls[1], x = w.laid.row.x;
+@@ -155,7 +171,8 @@ test('down: last one in, first one down; each goes a breath after, he is let dow
+   const { r, C } = given('down', 'calls', [[2, 1, 3, 0, 4]]), w = C.walls[1], out = () => w.seats.flatMap((q, i) => (q.broken ? [] : [i]));
+   r.stand(w.laid.row.x - 60, COURT.terrace); wait(r, 60);
+   assert.deepEqual(out(), [3, 4]);
+-  assert.ok(hop(r, C, 1, 4)); for (let f = 0; f < 45 && !out().includes(2); f++) r.frame({});
++  assert.ok(hop(r, C, 1, 4)); wait(r, 30); assert.ok(!out().includes(2) && w.run.seats[2].call >= 0 && w.run.seats[2].eyes > 0, 'called: its eyes are open in its block');
++  for (let f = 0; f < 45 && !out().includes(2); f++) r.frame({});
+   assert.ok(out().includes(2) && !out().includes(1), `${out()}`);
+ });
+ test('he stands on one: its head comes out beside him, on the side he leaves free, and goes back when he has gone; a chair alone stands on a column down to the ground', () => {
+diff --git a/src/game/chairWall.ts b/src/game/chairWall.ts
+index 03a34ab24a..f70ee267a0 100644
+--- a/src/game/chairWall.ts
++++ b/src/game/chairWall.ts
+@@ -5,7 +5,8 @@
+  *
+  *   stays   they come out from the first to the last, and stay
+  *   goes    all are out; one he treads on blinks, and goes in a breath later (faceStone.ts breathNow). Standing on plain ground again, all are out again
+- *   calls   only the next ones are out: one he treads on goes in a breath later, and within that breath the next but one comes out
++ *   calls   only the first two are out (Easy: three). He treads on one: a breath later it goes in, and in that same breath THE NEXT BUT ONE has come out (Easy: next but two). Its eyes open
++ *           in its closed block the moment it is called, so he sees where. Hurry, and he stands waiting on a chair that is leaving (ENG-W6MUD's rule, courtWall.ts)
+  *
+  * `way` 'down' is the same wall from the top: the last one he sat down is the first he treads on. A CHAIR ALONE (ChairRow) goes in, or down with him, a breath after he treads, and is whole
+  * again. Pure rules: run by pieces/chairWallPiece.ts, laid by direct/lay.ts Beat.chairWalls and Beat.loneChairs. No stage, no x of its own.
+@@ -66,9 +67,10 @@ export interface Seat {
+   /** open eyes, 0 to 1 */ eyes: number;
+   blink: number;
+   /** how far its head has come out beside him, 0 to 1, and to which side */ lean: number; side: 1 | -1;
++  /** since it was called by the one he trod on, its eyes open in its block (s); -1: not called */ call: number;
+   /** it has gone in under him, and is not out again till he has stood on plain ground */ gone: boolean;
+ }
+-export const newSeat = (): Seat => ({ k: 0, trod: -1, eyes: 0, blink: 0, lean: 0, side: 1, gone: false });
++export const newSeat = (): Seat => ({ k: 0, trod: -1, eyes: 0, blink: 0, lean: 0, side: 1, call: -1, gone: false });
+ const to = (now: number, want: number, by: number): number => (now < want ? Math.min(want, now + by) : Math.max(want, now - by));
+ /** one step of one chair: `want` it out, `awake` its eyes open. True on the step it begins to come or to go */
+ export function stepSeat(s: Seat, dt: number, want: boolean, awake: boolean): boolean {
+@@ -100,6 +102,8 @@ export class ChairWall {
+   /** the last one trodden on, counted the way he goes (-1: none yet), and how long he has stood on plain ground */
+   private at = -1;
+   private rest = 0;
++  /** a wall that calls: the first chair on his way from the ledge he last stood on, counted the way he goes: it and the next stand out */
++  private first = 0;
+   constructor(readonly row: ChairWallRow, readonly easy: boolean) {
+     this.order = row.from.flatMap((q) => (typeof q === 'string' ? Array(CHAIR.cols).fill(null) : [...q]));
+     this.seats = this.order.map(newSeat);
+@@ -135,26 +139,34 @@ export class ChairWall {
+     if (him.seat >= 0) {
+       const s = this.seats[him.seat];
+       this.at = this.seq(him.seat);
+-      if (s.trod < 0 && s.k > CHAIR.solid) { s.trod = 0; if (this.row.mode !== 'stays') s.blink = CHAIR.blink; out.push({ what: 'trod', seat: him.seat }); }
++      if (s.trod < 0 && s.k > CHAIR.solid) { s.trod = 0; if (this.row.mode !== 'stays') s.blink = CHAIR.blink; out.push({ what: 'trod', seat: him.seat });
++        // (it calls the next but one, once; and one before that nobody has called, for he came past the chair that would have)
++        if (this.row.mode === 'calls') for (let k = this.at + 1; k <= this.at + this.ahead && k < n; k++) { const j = this.seq(k), next = this.seats[j]; if (next.call < 0 && next.trod < 0 && next.k === 0) { next.call = 0; next.gone = false; out.push({ what: 'eyes', seat: j }); } }
++      }
+     }
+     // on plain ground: a wall that goes is whole again
+     this.rest = him.ground !== null ? this.rest + dt : 0;
+     if (him.ground !== null && this.rest >= CHAIR.whole && this.row.mode !== 'stays') {
+       for (const s of this.seats) if (s.gone || s.trod >= 0) { s.gone = false; s.trod = -1; }
++      // (called ones past the first are back in their blocks too: this is how he first met it)
++      for (const s of this.seats) s.call = -1;
+       // (the ones on the way from where he stands: over him going up, under him going down)
+       const y = him.ground, on = (i: number) => { const q = this.row.floor - rowsUp(i) * CHAIR.row; return this.row.way === 'down' ? q > y + 8 : q < y - 8; };
+       let first = n; for (let i = 0; i < n; i++) if (on(i)) first = Math.min(first, this.seq(i));
+       this.at = first - 1;
++      this.first = first;
+     }
+     for (let i = 0; i < n; i++) {
+       const s = this.seats[i], q = this.seq(i), mode = this.row.mode;
+-      if (s.trod >= 0 && mode !== 'stays') { s.trod += dt; if (s.trod >= breath) { s.gone = true; s.trod = -1; } }
++      if (s.trod >= 0 && mode !== 'stays') { s.trod += dt; if (s.trod >= breath) { s.gone = true; s.trod = -1; s.call = -1; } }
+       // (they come one after another, never all in one step)
+       let want = this.t >= (this.row.way === 'down' ? n - 1 - i : i) * CHAIR.step && !s.gone, awake = !s.gone;
+       if (mode === 'calls') {
+-        const under = this.at < 0 ? undefined : this.seats[this.row.way === 'down' ? n - 1 - this.at : this.at], half = !under || under.trod < 0 || under.trod >= breath / 2, far = this.at + this.ahead;
+-        awake = !s.gone && (s.trod >= 0 || (q > this.at && q <= far + 1));
+-        want = want && (s.trod >= 0 || (q > this.at && (q < far || (q === far && (half || s.k > 0)))));
++        if (s.call >= 0) s.call += dt;
++        const out = q >= this.first && q < this.first + this.ahead;
++        // (all the way out as the breath ends, its own going in)
++        want = want && (out || s.trod >= 0 || s.call >= breath - CHAIR.slide);
++        awake = !s.gone && (want || s.call >= 0);
+       }
+       if (stepSeat(s, dt, want, awake)) out.push({ what: want ? 'out' : 'in', seat: i });
+     }
+@@ -162,7 +174,8 @@ export class ChairWall {
+   }
+   /** put back: his order is kept, every chair is whole */
+   respawn(): void {
+-    this.at = -1; this.rest = 0;
++    this.at = -1; this.rest = 0; this.first = 0;
++    for (const s of this.seats) s.call = -1;
+     if (this.phase !== 'open') { this.begin(); return; }
+     for (const s of this.seats) { s.gone = false; s.trod = -1; s.blink = 0; }
+   }

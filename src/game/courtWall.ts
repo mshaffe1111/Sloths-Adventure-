@@ -128,9 +128,8 @@ export function stepCourt(r: Pick<CourtRow, 'way'>, run: CourtRun, dt: number, o
   const c = C[on];
   if (c && r.way !== 'stay' && c.go === null && c.to === 1) {
     c.go = breath; c.t = 0; say('heard', on);
-    const next = C[on + ahead];
-    // (it is all the way out in that same breath)
-    if (r.way === 'call' && next && next.to === 0 && next.come === null) { next.come = Math.max(0, breath - COURT.slide); next.t = 0; say('called', on + ahead); }
+    // (it is all the way out in that same breath. And one before it that nobody has called, for he came past the chair that would have: no hole in his stair)
+    if (r.way === 'call') for (let k = on + 1; k <= on + ahead && k < C.length; k++) { const next = C[k]; if (next.to === 0 && next.come === null) { next.come = Math.max(0, breath - COURT.slide); next.t = 0; say('called', k); } }
   }
   C.forEach((q, k) => {
     q.t += dt;

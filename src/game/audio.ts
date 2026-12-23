@@ -307,6 +307,10 @@ class SoundEngine {
   /** the lunch bell, far off, once, and the birds go quiet with it; and both cut now (pieces/bellPiece.ts) [ENG-W6MUD] */
   playFarBell(side: -1 | 0 | 1, birds: boolean) { this.c.farBell(side, birds); }
   cutFarBell() { this.c.cutFarBell(); }
+  /** the breath of a stone with a face: in, asked every step with how far through it is and how long is left; out, once, as it moves; all of them cut (pieces/facePiece.ts) [ENG-W6MUD] */
+  breathIn(key: string, u: number, left: number, side = 0) { this.c.breathIn(key, u, left, side); }
+  breathOut(key: string, side = 0) { this.c.breathOut(key, side); }
+  cutBreath() { this.c.cutBreath(); }
   /** a war horn far above (World 4: the General's, no words; pieces/hornPiece.ts) */
   playHorn() { this.c.fx('horn'); }
   /** World 3's thorn vines lashing (they used to whoosh) */

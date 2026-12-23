@@ -17,6 +17,8 @@ const HOIST = 26;
 
 export class FacePiece implements StagePiece {
   readonly kind = 'face';
+  /** its breath is heard (the toy's switch; ENG-W6MUD) */
+  static breathes = true;
   readonly layers: readonly PieceLayer[] = ['world'];
   readonly runs: FaceRun[];
   readonly log: Array<{ t: number; row: number; what: Exclude<FaceEvent, null> }> = [];
@@ -45,6 +47,12 @@ export class FacePiece implements StagePiece {
       const rides = p.grounded && host.standingOnId === l.stone;
       const held = !rides && r.phase === 'back' && liftOver(s, l.baseY, p.x, p.y) && p.x + HALF > s.x + 1 && p.x - HALF < s.x + s.width - 1;
       const ev = stepFace(l, r, dt, p.grounded && host.standingOnId === l.ask, held, breathNow(host.easy), l.ask !== l.stone && rides);
+      // (it breathes in for as long as he waits, on its own clock, and out as it moves: audio/stoneBreath.ts, ENG-W6MUD)
+      if (FacePiece.breathes) {
+        const side = Math.max(-1, Math.min(1, (s.x + s.width / 2 - p.x) / 400));
+        if (r.phase === 'breath') sound.breathIn(`face:${i}`, r.t / r.breath, r.breath - r.t, side);
+        else if (ev === 'move') sound.breathOut(`face:${i}`, side);
+      }
       const y = l.baseY - r.up, dy = y - s.y;
       if (dy) this.move(s, l, y, dy, rides, host);
       if (ev) {
@@ -80,6 +88,7 @@ export class FacePiece implements StagePiece {
 
   respawn(host: PieceHost) {
     this.find(host);
+    sound.cutBreath();
     this.rows.forEach((l, i) => {
       this.runs[i] = newFaceRun();
       const s = this.stone[i];
