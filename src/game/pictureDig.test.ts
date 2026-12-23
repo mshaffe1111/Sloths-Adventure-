@@ -444,6 +444,14 @@ test('awake, a beast always comes the shortest road he has dug, turning round if
 
 test('a human hand finishes every one of them; on the first, most plays send both beasts under a stone, in 25 to 40 s', () => {
   for (const who of ['sure', 'ordinary', 'child'] as const) for (let k = 1; k <= 15; k++) assert.ok(play(DIG_SECOND, who, k).done, `the second, ${who} ${k}`);
+  // (the lock: straight to it, a stone on each sleeper first, or every seed first)
+  for (const kind of ['short', 'neat', 'greedy'] as const) for (const who of ['sure', 'ordinary', 'child'] as const) {
+    let seeds = 0, sent = 0;
+    for (let k = 1; k <= 15; k++) { const p = play(DIG_DEEP, who, k, 240, kind); assert.ok(p.done, `the lock, ${kind} ${who} ${k}`); seeds += p.seeds; sent += p.sent; }
+    if (kind === 'greedy') assert.ok(seeds / 15 > 4, `greedy, ${who}: ${seeds / 15} seeds`);
+    // (a child's hand is caught too often for so few plays to say more than that it gets there)
+    if (who !== 'child') assert.ok(sent / 15 > 1.8, `${kind} ${who}: ${sent / 15} sent off`);
+  }
   for (const [who, most] of [['sure', 30], ['ordinary', 40], ['child', 50]] as const) {
     const q = Array.from({ length: 50 }, (_, k) => play(DIG_FIRST, who, k + 1)), t = q.map((p) => p.seconds).sort((a, b) => a - b);
     assert.ok(q.every((p) => p.done));

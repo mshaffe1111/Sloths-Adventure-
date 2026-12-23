@@ -1,5 +1,5 @@
 /**
- * THE DUG CARVING'S PAGE, PLAYED BY A FINGER on the built page in real time, both ways up (ENG-W7DIG): node tools/testlink/digplay.mjs <out dir> [kind: dig|dig-second|cross|cross-easy|cross-water|cross-water-easy] [fireflies]
+ * THE DUG CARVING'S PAGE, PLAYED BY A FINGER on the built page in real time, both ways up (ENG-W7DIG): node tools/testlink/digplay.mjs <out dir> [kind: dig|dig-second|dig-deep|cross|cross-easy|cross-water|cross-water-easy] [fireflies]
  * One finger (real touch events, never lifted at a corner) goes up under a stone, holds it till a beast is close and steps aside; stills of each moment, how long each
  * turn took from the finger to the picture, what was written down, any page error.
  */
@@ -102,6 +102,17 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].map(async ([na
       late.sort((a, b) => a - b);
       console.log(`${name}: the crossing by a finger: chairs ${q.g?.order.join(' ')}, chips ${q.g?.chips}, done ${q.g?.done}; ${late.length} flicks, each from the finger down to the hop: middle ${late[late.length >> 1]} ms, slowest ${late.at(-1)} ms`);
       if (!q.g?.done && q.phase === 'play') throw new Error('not across in time');
+    }
+    else if (kind === 'dig-deep') {
+      // (the short road: down, through the middle one's room, into the far room, up under the lock, out aside, and up through where it was)
+      for (const p of [[4, 0], [4, 6], [5, 6], [5, 7], [7, 7], [7, 4]]) await to(...p);
+      await lift(); await until((q) => near(q.g) < 2.6, 8); await shot('4-deep-under-the-lock');
+      await slide(...V.right); await page.waitForTimeout(260); await lift(); await until((q) => q.g.stones.every((t) => t.state !== 'wobble'), 3); await page.waitForTimeout(150); await shot('5-deep-it-drops-on-them');
+      await until((q) => q.g.stones.every((t) => t.x !== 7 || t.state === 'gone'), 6); await to(7, 4); await to(7, 2); await lift();
+      const q = await until((v) => !v.g || v.g.done, 20);
+      await page.waitForTimeout(150);
+      await shot('6-deep-the-face');
+      console.log(`${name}: the third picture by a finger: sent off by a stone ${q.g?.sent}, rubbed out ${q.g?.rubs}, seeds ${q.g?.seeds.filter((k) => k.got).length}, done ${q.g?.done}`);
     }
     else {
       // (SCOUT-W7's road: the lone one first; then the pair, brought out and under the one stone together; then round to the face)
