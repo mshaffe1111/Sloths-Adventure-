@@ -1,0 +1,41 @@
+import json,sys,re
+S='/tmp/claude-0/s/827842345022/scratchpad'
+ANY=len(sys.argv)>3; n=sys.argv[1]; st='5-'+n[1]; outs=sys.argv[2].split(',')
+W=json.load(open(f'{S}/rd/W{n}.json')); R=[json.loads(l) for l in open(f'{S}/lc/{n}-wl.json') if l.strip()]
+g={}
+for f in outs:
+  for l in open(f'{S}/rd/{f}.out'):
+    r=json.loads(l)
+    if r['stage']==st: g.setdefault(r['k'],{})[r['who']]=r
+H=('sure','ordinary','child'); B={'sure':'expert','ordinary':'adult','child':'child'}
+rows=[]
+lost={b:[q for r in R if r['bot']==b for q in r['lost']] for b in ('expert','adult','kid','child')}; plays={b:sum(r['bot']==b for r in R) for b in lost}
+used={b:set() for b in lost}
+for k in sorted(g):
+  v=g[k]; sp=next(iter(v.values()))['spots']; e={}
+  if any(v[h]['r']['lost']>0.5*v[h]['n'] for h in H):
+    W['no'].append(f"x {sp[0]['x']:.0f},{sp[0]['y']:.0f} to {sp[-1]['x']:.0f},{sp[-1]['y']:.0f}: hand stuck"); continue
+  for h in H:
+    q=v[h]['r']; m=v[h]['n']-q['lost']; f,l=q['fell']/m,q['low']/m; t=f+l; e[h]=(100*t,100*f,100*l,(t/(1-t) if t<1 else 99),q)
+  xs=[s['x'] for s in sp]; ys=[s['y'] for s in sp]
+  bl={}
+  for b in lost:
+    c=[i for i,q in enumerate(lost[b]) if i not in used[b] and min(xs)-60<=q['x']<=max(xs)+60 and (ANY or min(ys)-420<=q['y']<=max(ys)+900)]; used[b]|=set(c); bl[b]=len(c)/max(1,plays[b])
+  rows.append((min(xs),'HAND',f"x {sp[0]['x']:.0f} to {sp[-1]['x']:.0f}",len(sp)-1,e,bl))
+for s in W['no']:
+  m=re.match(r'x (-?\d+),(-?\d+) to (-?\d+),(-?\d+): (.*)',s); a,ya,b_,yb=map(int,m.groups()[:4])
+  bl={}
+  for b in lost:
+    c=[i for i,q in enumerate(lost[b]) if i not in used[b] and min(a,b_)-150<=q['x']<=max(a,b_)+150 and (ANY or min(ya,yb)-420<=q['y']<=max(ya,yb)+900)]; used[b]|=set(c); bl[b]=len(c)/max(1,plays[b])
+  rows.append((min(a,b_),'BOTS',f"x {a} to {b_}",m.group(5),None,bl))
+tot={h:0 for h in H}; tf={h:0 for h in H}
+print(f"{st}: what | leaps | sure / ordinary / child, misses in 100 (fall) | bots, tries lost a play: expert adult kid child")
+for r in sorted(rows,key=lambda r:r[0]):
+  bs=' '.join(f"{r[5][b]:.2f}" for b in ('expert','adult','kid','child'))
+  if r[1]=='HAND':
+    for h in H: tot[h]+=r[4][h][3]; tf[h]+=r[4][h][3]*(r[4][h][1]/r[4][h][0] if r[4][h][0] else 0)
+    print(f"{r[2]:24s} {r[3]:2d} leaps | "+' / '.join(f"{r[4][h][0]:3.0f} ({r[4][h][1]:.0f})" for h in H)+f" | {bs}")
+  else: print(f"{r[2]:24s} {r[3]:9s}| not read | {bs}")
+print('elsewhere, bots:',{b:round((len(lost[b])-len(used[b]))/plays[b],2) for b in lost},'plays',plays)
+print('HAND SUM (tries lost a run, of them falls):',{h:(round(tot[h],1),round(tf[h],1)) for h in H})
+nb={b:sum(r[5][b] for r in rows if r[1]=='BOTS') for b in lost}; print('BOTS where the hand cannot read:',{b:round(v,2) for b,v in nb.items()}); print('TOTAL',{h:round(tot[h]+nb[B[h]],1) for h in H})

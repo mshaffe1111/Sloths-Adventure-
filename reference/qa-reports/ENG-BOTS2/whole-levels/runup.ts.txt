@@ -1,0 +1,8 @@
+// what stands in a crossing's run-up (the hand starts up to 320 px back from the lip): _ob.ts W.json
+import fs from 'node:fs'; import '../../src/game/headlessDom.ts';
+import { RealPlay } from '../../src/game/realPlay.ts'; import { setDifficulty } from '../../src/game/difficulty.ts';
+const d = JSON.parse(fs.readFileSync(process.argv[2], 'utf8')); setDifficulty('normal'); const g = new RealPlay(d.stage, 1);
+for (const p of d.ps) { const [a, b] = p.spots, dir = b.x > a.x ? 1 : -1; const f = g.platforms.filter((q) => a.x >= q.x - 60 && a.x <= q.x + q.width + 60 && Math.abs(q.y - a.y) <= 80).sort((q, r) => Math.abs(q.y - a.y) - Math.abs(r.y - a.y))[0];
+  const edge = dir > 0 ? f.x + f.width : f.x, run = Math.min(f.width - 24, 320), from = edge - dir * run, x0 = Math.min(from, edge) - 20, x1 = Math.max(from, edge) + 10;
+  const ob = g.platforms.filter((q) => q !== f && !q.broken && q.x < x1 && q.x + q.width > x0 && q.y < f.y - 3 && q.y > f.y - 110 && q.y + q.height > f.y - 40);
+  if (ob.length) console.log(d.stage, `x ${Math.round(a.x)},${Math.round(a.y)} > ${Math.round(b.x)}`, 'run from', Math.round(from), 'in the way:', ob.map((q: any) => `${Math.round(q.x)}..${Math.round(q.x + q.width)} y${Math.round(q.y)} (${Math.round(f.y - q.y)} high)${q.soft ? ' soft' : ''} ${q.style}`).join('; ')); }

@@ -1,0 +1,55 @@
+// my reader over the shared hand (hand.ts untouched): the grown-up bot's way on each setting, cut at rests, at legs the hand cannot do and where the way turns back
+import { cross, misses, type Spot, type Who } from './hand.ts';
+import fs from 'node:fs';
+import { RealPlay } from '../../src/game/realPlay.ts';
+import { setDifficulty } from '../../src/game/difficulty.ts';
+import { firstTimer, taughtBefore } from '../inspect/firsttimer.ts';
+import { CAST_BOTS } from '../inspect/castBots.ts';
+import { inSteamLift } from '../inspect/dareBot.ts';
+type S = 'normal' | 'easy';
+const stage = process.argv[2], set = process.argv[3] as S, out = process.argv[4];
+type Leg = { q: any; x: number; deep: boolean; by: string };
+function wayOf(setting: S): Leg[] {
+  setDifficulty(setting);
+  const way: Leg[] = []; let lastId: unknown = null, deep = false, by = '';
+  firstTimer(stage, Number(process.argv[5] ?? 1), CAST_BOTS.adult[setting]!, { cap: 1200, dotSetting: true, knows: [...new Set([...taughtBefore(stage, setting), 'double', 'jump', 'glide'])], realInput: true,
+    onFrame: (sim: RealPlay) => {
+      const p = sim.p, e = sim.e as any;
+      if (p.climbing) by = 'climb'; else if (p.isVineSwinging) by = 'liana/line'; else if (p.hanging) by = 'rope'; else if (!p.grounded && inSteamLift(sim)) by ||= 'steam'; else if (!p.grounded && p.vy < -720) by ||= 'thrown';
+      if (!p.grounded) { if (!sim.platforms.some((q) => !q.broken && p.x >= q.x && p.x <= q.x + q.width && q.y >= p.y - 6 && q.y < p.y + 200)) deep = true; return; }
+      const q = sim.platforms.find((z) => z.id === e.standingOnId);
+      if (!q || q.id === lastId) return;
+      if (['moving', 'drift'].includes(q.type)) by ||= 'moving floor';
+      if (e.w5?.moon?.moons.some((m: any) => (m.dark || m.follow) && m.steps.some((s: any) => s.bark === q.id || s.petal === q.id))) by ||= 'opened steps';
+      way.push({ q: { ...q }, x: p.x, deep, by }); lastId = q.id; deep = false; by = '';
+    } } as never);
+  return way;
+}
+const flagsOf = () => { setDifficulty(set); const g = new RealPlay(stage, 1); return ((g.stage as any).checkpoints ?? []).map((c: any) => [Math.round(c.x), Math.round(c.y ?? 0)]); };
+const cx = (q: any) => q.x + q.width / 2;
+const lastDir = (c: Leg[]): number => { for (let i = c.length - 1; i > 0; i--) { const d = cx(c[i].q) - cx(c[i - 1].q); if (Math.abs(d) > 8) return Math.sign(d); } return 0; };
+type Piece = { spots: Spot[]; w: number[]; t: string[] };
+function pieces(way: Leg[]): { ps: Piece[]; no: string[] } {
+  const ps: Piece[] = [], no: string[] = []; let cur: Leg[] = [];
+  const close = () => { const c = cur; if (c.length > 1 && c.slice(1).some((l) => l.deep)) {
+      const sp = c.map((l, i) => i === 0 ? { x: cx(l.q), y: l.q.y } : { x: cx(l.q), y: l.q.y });
+      const keep = sp.map((s, i) => !i || Math.abs(s.x - sp[i - 1].x) > 8);
+      const dir = Math.sign(sp[1].x - sp[0].x);
+      const f = (s: Spot, i: number) => { const q = c[i].q; return i === 0 ? { x: dir > 0 ? q.x + q.width - 20 : q.x + 20, y: s.y } : i === c.length - 1 && q.width > 110 ? { x: dir > 0 ? q.x + 30 : q.x + q.width - 30, y: s.y } : s; };
+      ps.push({ spots: sp.map(f).filter((_, i) => keep[i]), w: c.filter((_, i) => keep[i]).map((l) => Math.round(l.q.width)), t: c.filter((_, i) => keep[i]).map((l) => l.q.type + (l.q.soft ? '/soft' : '')) }); } };
+  for (const l of way) {
+    const prev = cur[cur.length - 1];
+    if (prev) {
+      if (l.by) { if (l.deep || true) no.push(`x ${Math.round(cx(prev.q))},${Math.round(prev.q.y)} to ${Math.round(cx(l.q))},${Math.round(l.q.y)}: ${l.by}`); close(); cur = [l]; continue; }
+      if (cur.length > 1 && Math.abs(cx(l.q) - cx(prev.q)) > 8 && lastDir(cur) !== 0 && Math.sign(cx(l.q) - cx(prev.q)) !== lastDir(cur)) { close(); cur = [prev]; }
+    }
+    cur.push(l);
+    if (l.q.type === 'solid' && !l.q.soft && l.q.width >= 200) { close(); cur = [l]; }
+  }
+  close();
+  const seen = new Set<string>();
+  return { ps: ps.filter((p) => { const k = p.spots.map((s) => `${Math.round(s.x)},${Math.round(s.y)}`).join(); return p.spots.length > 1 && !seen.has(k) && !!seen.add(k); }), no: [...new Set(no)] };
+}
+const w = wayOf(set), { ps, no } = pieces(w);
+fs.writeFileSync(out, JSON.stringify({ stage, setting: set, ps, no, flags: flagsOf(), way: w.map((l) => [Math.round(l.q.x), Math.round(l.q.y), Math.round(l.q.width), l.q.type + (l.q.soft ? '/soft' : ''), l.deep ? 1 : 0, l.by]) }));
+console.log(stage, set, ps.length, 'pieces', ps.reduce((a, p) => a + p.spots.length - 1, 0), 'leaps; not read', no.length);
