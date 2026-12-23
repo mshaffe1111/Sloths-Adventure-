@@ -1,6 +1,35 @@
 # DIRECT-59: 5-9 "Table for One" (stopped 12-22, 3:47 PM ET, on the lead's word: the week's usage)
 
-## THE LOOK AGAIN, 12-22, 10:53 PM to midnight ET (newest; on J7 50bc1c35a302302ac1b4ca1afa02194c9959b901)
+## THE LOOK AGAIN, SECOND ROUND, 12-22 11:58 PM to 12-23 12:18 AM ET (newest; the lead's seven points)
+
+| the lead's point | now |
+|---|---|
+| 1. Stuck 20 s at x 3,530 and x 6,121 | Not seen again. On the last layout 54 plays (seeds 1 to 6: Normal five bots, Easy four) all reach the shrine, 0 lifts, 0 lives; 81 more on the layout before it, the same. x 6,121's dip and wall were relaid, so that place is cured. x 3,527 never came back on its own seeds, so it is NOT proved to have been the bot. logs/bar-look-again-2.txt |
+| 2. Room 6's way out | A climb with orchid holds goes up to the lit flower, a petal over it, and Dot flies up it first. pairs/7-out-of-room-6 |
+| 3. The turn | It ends at a plain cliff. As he reaches the flag Dot flies back left past him, petals the way he must go, both shapes. pairs/6-the-turn |
+| 4. The climb | One whole trunk with its foot on the ground, the vine from top to bottom, no pale patch. pairs/1-climb |
+| 5. The shade step | A solid stump with a foot, hung on two silk threads tied to its bark. It still fades as the flower opens: that is the room's rule. pairs/5-shade-step |
+| 6. Room 8's dark slope | Not mine, not touched (ENG-LIGHT) |
+| 7. 5-1 to 5-4 | 15 stills opened (table, flag, pit, climb; 5-4 has no table), sideways, Normal, held views on the dev page: nothing broken. The stage card covers the table itself in 5-1 and 5-2. look-again/5-1-to-5-4-after-my-shared-changes.jpg |
+
+**Shared file, for ENG-W5JOIN:** protoArt.ts: World 5's climbs are no longer drawn with the borrowed perch body over the trunk. Every World 5 climb changes look.
+
+**Checked on the last layout**
+| what | result |
+|---|---|
+| built page of the final code | adult Normal upright and sideways: shrine, 144.7 s, 0 hearts, 0 lives, 0 px drift |
+| built page, one build earlier (only the stump's threads moved 8 px since) | kid Normal sideways 219.9 s, adult Easy upright 131.3 s: shrine, 0, 0 |
+| drawcheck 5-9 | PASS both shapes |
+| level and piece tests | 111 of 111; tsc clean; generality check PASS |
+
+**Left, worst first**
+1. Room 8's mist stands as a dark slope (ENG-LIGHT).
+2. "Touch the door!" stands behind the progress bar sideways in rooms 12 and 13.
+3. Dot's late cards, and "No post, no door. It's back to the first one.": not measured again on J7.
+4. The opening run is 3.5 s with nothing to do.
+5. Not run: the lock, castBots 1 to 40, the whole suite, frame time (pairwalk). Kid Easy was not played on the built page on this layout (bots only).
+
+## THE LOOK AGAIN, 12-22, 10:53 PM to midnight ET (first round; its "Left" list is replaced by the one above; on J7 50bc1c35a302302ac1b4ca1afa02194c9959b901)
 
 Played on the built page before and after, stills opened. Fault list: look-again/LIST.md. Before and after at full size, both shapes: look-again/pairs/ (before first).
 
