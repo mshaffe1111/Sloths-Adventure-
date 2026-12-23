@@ -203,12 +203,14 @@ test('where the way over a drop hangs high over its lips, the mist lies at the b
   assert.ok(Math.abs(y(1430) - 908) < 0.5, 'level between two at one height');
   const stair = [all[0], thin(1000, 200, 900), thin(1300, 200, 1100), thin(1600, 200, 820), all[4]], up = boughWays(openDrops(stair, 1400)[0], stair)[0].line;
   for (let n = 1; n < up.length; n++) if (up[n][0] - up[n - 1][0] > 1) assert.ok(Math.abs(up[n][1] - up[n - 1][1]) / (up[n][0] - up[n - 1][0]) <= BOUGHS.steep + 0.02, `a wedge at ${up[n][0]}`);
-  // (a higher lip hides its end, a bough under the lips lowers it to where he walks; under a web, or one alone far up, there is none)
+  // (a higher lip hides its end, a bough under the lips lowers it to where he walks; one alone far up is none)
   const high = [bank(0, 1000, 880), thin(1100, 200, 908), ...all.slice(2)];
   assert.equal(boughWays(openDrops(high, 1400)[0], high)[0].fl, false);
   const hung = [bank(0, 1000, 900), thin(1300, 700, 1010), bank(2300, 600, 900)], w = boughWays(openDrops(hung, 1400)[0], hung)[0];
   assert.ok(!w.fl && !w.fr && w.line.every((q) => q[1] >= 1009), 'a hung bridge: the mist lies at its planks, not up at the lips');
-  assert.deepEqual(boughWays(g, all, [{ x0: 900, x1: 2900 }]), []);
+  // (under a web's leaves it lies a little lower: clear air round each)
+  const web = [all[0], thin(1300, 96, 900, { height: 16 }), thin(1450, 96, 870, { height: 16 }), all[4]], [air] = boughWays(openDrops(web, 1400)[0], web, [{ x0: 1348, x1: 1498 }]);
+  assert.ok(air.line.filter((q) => q[0] >= 1300 && q[0] <= 1396).every((q) => q[1] >= 900 + BOUGHS.air - 0.5));
   assert.deepEqual(boughWays(g, [all[0], thin(1300, 200, 500), all[4]]), []);
   // (drawn: over every gap between two boughs something lies from just under their tops; without the level's word, only down at the lips)
   const tops = (on: boolean) => {
