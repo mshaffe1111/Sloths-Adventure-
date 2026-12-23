@@ -88,7 +88,8 @@ import { renderScenery, stripsFoot, renderOverlay, takeVignette, takeVignetteUnd
 import { stageMade } from './creatureAnim.ts';
 import { revealSet, setBackdropStage } from './paintedBackdrops.ts';
 import { stageBackdropStem } from './stageBackdrops.ts'; // (ENG-W6A)
-import { setSkyHour } from './skyHours.ts'; // (ENG-W6A)
+import type { NeighboursPiece } from './pieces/neighboursPiece.ts'; // (ENG-W6HERD)
+import { setSkyHour, skyHour } from './skyHours.ts'; // (ENG-W6A)
 import { lightBackdrop, MOOD_LOOK } from './w5LightLook.ts'; // (ENG-LIGHT)
 import { lightByOf, lightStem } from './w5LightRow.ts';
 import { deepTone, drawGapMist, dropFloor, gapLight } from './w5GapMist.ts';
@@ -525,7 +526,7 @@ function drawFxParticle(ctx: CanvasRenderingContext2D, pt: Particle) {
       return;
     case 'splash':
       if (pt.color === 'mud' && drawMudSplash(ctx, pt.x, pt.y, pt.size * (0.7 + 0.45 * u), pt.size * (0.75 + 0.35 * Math.sin(Math.PI * Math.min(1, u * 1.3))) * 0.75, Math.min(1, (1 - u) * 2.2))) return;
-      drawFx(ctx, 'splash', pt.x, pt.y, pt.size * (0.7 + 0.45 * u), { ay: 1, h: pt.size * (0.75 + 0.35 * Math.sin(Math.PI * Math.min(1, u * 1.3))) * 0.75, alpha: Math.min(1, (1 - u) * 2.2), cut: true });
+      drawFx(ctx, 'splash', pt.x, pt.y, pt.size * (0.7 + 0.45 * u), { ay: 1, h: pt.size * (0.75 + 0.35 * Math.sin(Math.PI * Math.min(1, u * 1.3))) * 0.75, alpha: Math.min(1, (1 - u) * 2.2), cut: true, recolor: skyHour()?.clear[1] }); // (in the hour's water, skyHours.ts)
       return;
     case 'feather':
       drawFx(ctx, 'feather', pt.x, pt.y, pt.size * 4.5, { rot: seed * 6 + Math.sin(u * 8 + seed * 5) * 0.8, alpha: fade, flipX: seed > 0.5, cut: true });
@@ -1024,6 +1025,8 @@ export class GameEngine {
     waterLit: (x) => !!e.openW?.litAt(x), // (ENG-W6LEAF)
     colourAt: (x, y) => e.stroke?.colourAt(x, y) ?? 1, // (ENG-W6STROKE)
     // [ENG-W6HERD]
+    neighbourAt: (id) => (e.pieces.find((q) => q.kind === 'neighbours') as NeighboursPiece | undefined)?.where(id) ?? null,
+    herdGap: (k) => (e.pieces.find((q) => q.kind === 'neighbours') as NeighboursPiece | undefined)?.gapAt(k) ?? null,
     toss: (up, vx) => {
       e.player.vy = -up;
       if (vx !== undefined) e.player.vx = vx;
@@ -1031,6 +1034,7 @@ export class GameEngine {
       e.launched = true;
     },
     // [/ENG-W6HERD]
+    inked: (ctx, pic, x, y, w, h) => e.stroke?.inked(ctx, pic, x, y, w, h) ?? false,
     kitLights: () => e.kit?.lights() ?? [],
     wantOut: (id) => !!e.wants?.output(id),
     addRope: (r) => {
@@ -1630,9 +1634,9 @@ export class GameEngine {
     if (this.wants) warmCubArt();
     if (this.kit && this.wants) this.kit.wantOut = (id) => this.wants!.output(id);
     // (a false liana is a snake, drawn by its piece (vineSnakePiece.ts): never drawn as a liana)
-    this.plainVines = this.vines.filter((v) => !v.kit && !isFalseLiana(v));
+    this.plainVines = this.vines.filter((v) => !v.kit && !isFalseLiana(v) && !this.ownLiana(v));
     // (a soldiers' hanging line is drawn by its piece, pieces/linePiece.ts: never as a liana)
-    this.drawnVines = this.vines.filter((v) => !isFalseLiana(v) && !v.line && !v.roof);
+    this.drawnVines = this.vines.filter((v) => !isFalseLiana(v) && !v.line && !v.roof && !this.ownLiana(v));
     this.feel = this.currentStage.feelRoom ? new FeelRoom(this.currentStage.feelRoom, this.vines, !!this.currentStage.pods?.length) : null;
     this.clusters = (this.currentStage.clusters ?? []).map((c) => ({ ...c }));
     this.clustersFreed = 0;
@@ -1708,7 +1712,7 @@ export class GameEngine {
     if (this.paintKit) {
       const painted = paintedPlatforms(this.platforms);
       this.paintedPlats = this.platforms.filter((pl) => !painted.has(pl.id) && !pl.chase && !pl.crown && !pl.art);
-      this.swingVines = this.vines.filter((v) => v.vineType !== 'tree_climb' && !isFalseLiana(v) && !v.line && !v.roof);
+      this.swingVines = this.vines.filter((v) => v.vineType !== 'tree_climb' && !isFalseLiana(v) && !v.line && !v.roof && !this.ownLiana(v));
       this.protoScene = { brokeAt: new Map(), movedAt: new Map(), pillars: !!this.proto?.w4?.pillarTrunks, ...(this.currentStage.gorge?.faces.length ? { faces: this.currentStage.gorge.faces } : {}) };
       protoArtReady(); // start loading the props
     }
@@ -9443,6 +9447,8 @@ export class GameEngine {
   private get nightPiece(): boolean { return this.pieces.some((q) => q.veilLook?.fireflies === false); }
   /** ENG-SWIM: the stage's open water (openWater.ts, its running piece), or none */
   private openW: OpenWaterPiece | null = null;
+  /** a liana the ink's own piece draws (pieces/strokePiece.ts) */
+  private ownLiana(v: Vine): boolean { return !!this.currentStage.stroke && v.vineType === 'swing_liana' && !v.line; }
   private stroke: import('./pieces/strokePiece.ts').StrokePiece | null = null; // (ENG-W6STROKE)
   /** ENG-W6BASKET: the stage's baskets and the otters who look (pieces/basketPiece.ts), or none */
   private basket: BasketPiece | null = null;

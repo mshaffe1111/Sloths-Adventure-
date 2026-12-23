@@ -22,6 +22,8 @@ export interface VNow {
   /** a poke: where, s since its rings began (under 0: none), what it does, how far its top is out (px), how high it goes, how it was begun */
   px: number; since: number; phase: RingsPhase; u: number; top: number; high: number; at: 'root' | 'hang' | 'mud' | 'dry' | 'prod' | 'give'; second: boolean;
   fruit: VFruit[]; meal: number; prodded: number; prodX: number;
+  /** how much of his wake shows (0..1): none of it lies in the light */
+  tail: number;
   /** how far toward us he passes (px down the water): round the near side of a low root, whose wood hides the water's top */
   near: number;
   /** how long he has walked along with Pokey (s); the fruit given back: once */
@@ -79,7 +81,7 @@ export class TheVPiece implements StagePiece {
     warmRings(['spear']);
   }
   private reset(q: VNow) {
-    Object.assign(q, { x: (q.row.x0 + q.row.x1) / 2, v: 0, dir: 1, mode: 'away', t: 0, rest: V.first, turning: 0, there: 0, px: NaN, since: -1, phase: 'quiet', u: 0, top: 0, high: q.row.reach, at: 'root', second: false, meal: -1, near: NEAR.open, side: -1, along: 0, prodded: 0, prodX: q.row.prods?.x ?? NaN } satisfies Partial<VNow>);
+    Object.assign(q, { x: (q.row.x0 + q.row.x1) / 2, v: 0, dir: 1, mode: 'away', t: 0, rest: V.first, turning: 0, there: 0, px: NaN, since: -1, phase: 'quiet', u: 0, top: 0, high: q.row.reach, at: 'root', second: false, meal: -1, near: NEAR.open, tail: 1, side: -1, along: 0, prodded: 0, prodX: q.row.prods?.x ?? NaN } satisfies Partial<VNow>);
     q.fruit = (q.row.fruit ?? []).map((f) => ({ x: f.x, y: q.w.y - f.up, vy: 0, state: 'hang', at: 0 }));
   }
   /** where somebody he prods is now, by its name (VRow.prods), for a piece that moves it */
@@ -156,7 +158,10 @@ export class TheVPiece implements StagePiece {
       return;
     }
     if (off > GONE) { this.reset(q); return; }
-    q.there = Math.min(1, q.there + dt / 0.6);
+    // (a light over him and no way out of it, at a bank: he is gone under, and there again when it has passed; nor does his wake lie in the light)
+    q.there = this.lit(q.x, host) ? Math.max(0, q.there - dt / 0.25) : Math.min(1, q.there + dt / 0.6);
+    const dark = !this.lit(q.x - q.dir * 34, host) && !this.lit(q.x - q.dir * 84, host);
+    q.tail = Math.max(0, Math.min(1, q.tail + (dark ? dt / 0.4 : -dt / 0.15)));
     const by = this.bark.some((b) => b.is === 'wet' && q.x > b.x0 - 24 && q.x < b.x1 + 24) ? NEAR.root : NEAR.open;
     q.near += Math.max(-70 * dt, Math.min(70 * dt, by - q.near));
     q.t += dt;
@@ -190,7 +195,10 @@ export class TheVPiece implements StagePiece {
       if (Math.abs(q.x - q.fruit[meal].x) < THERE + 4) { q.mode = 'eat'; q.t = 0; q.v = 0; host.moment?.(V_MOMENTS.eats); }
       return;
     }
-    if (r.prods && !q.prodded && p.x > r.prods.from) { q.mode = 'prod'; q.t = 0; q.since = -1; return; }
+    // (a neighbour goes where she goes; nobody pokes her while she carries Pokey)
+    const her = r.prods ? host.neighbourAt?.(r.prods.name) ?? null : null;
+    if (her) this.prodAt(r.prods!.name, her.x);
+    if (r.prods && !q.prodded && p.x > r.prods.from && !her?.carries) { q.mode = 'prod'; q.t = 0; q.since = -1; return; }
     const to = standFor(r, p.x, q.x), wait = !off && !q.second && q.rest > V.runIn ? this.behind(q, to, host) : NaN;
     this.walk(q, Number.isNaN(wait) ? to : wait, off || !Number.isNaN(wait) ? V.speed : V.hurry, dt, host);
     // (waiting there he turns to face him, so he is ready to go)
@@ -249,9 +257,11 @@ export class TheVPiece implements StagePiece {
   private done(q: VNow, rest: number) { q.mode = 'stroll'; q.t = 0; q.rest = rest; q.since = -1; q.phase = 'quiet'; q.top = 0; }
   /** he prods somebody, twice, politely; nothing comes of it, and he goes */
   private prod(q: VNow, dt: number, host: PieceHost) {
+    const her = host.neighbourAt?.(q.row.prods!.name) ?? null;
+    if (her) this.prodAt(q.row.prods!.name, her.x);
     if (q.since < 0) {
       this.walk(q, q.prodX, V.speed, dt, host);
-      if (Math.abs(q.x - q.prodX) < THERE + 4) { q.since = 0; q.at = 'prod'; q.high = V.prodHigh; q.px = q.x; }
+      if (Math.abs(q.x - q.prodX) < THERE + 4 && !her?.carries) { q.since = 0; q.at = 'prod'; q.high = V.prodHigh; q.px = q.x; }
       return;
     }
     q.since += dt;
@@ -348,7 +358,7 @@ export class TheVPiece implements StagePiece {
       if (q.there <= 0 || q.x < x0 || q.x > x1) continue;
       if (q.mode === 'eat') drawMeal(ctx, q.x, q.w.y, q.t, t);
       else if (q.mode === 'burp') drawBurp(ctx, q.x, q.w.y, q.t / V.burp);
-      else if (q.phase === 'quiet' || q.at === 'mud') drawWake(ctx, q.x, q.w.y + q.near, q.v, q.dir, q.there, t);
+      else if (q.phase === 'quiet' || q.at === 'mud') drawWake(ctx, q.x, q.w.y + q.near, q.v, q.dir, q.there, t, q.tail);
       if (q.since < 0) continue;
       const rings = q.at === 'prod' ? V.prodRings : this.t.rings;
       if (q.at === 'give') {

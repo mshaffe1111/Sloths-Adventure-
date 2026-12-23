@@ -18,6 +18,8 @@ export interface SkyHour {
   pale?: number;
   edge: Rgba;
   wood: Rgba;
+  /** the world's own fireflies drift in this hour (scenery.ts): at dusk and under the shut roof. By day there are none, and at night the only ones are those a level lays */
+  flies?: true;
   /** behind Pokey, soft (scenery.ts lanePool): light at every hour, so he is the dark shape on it and never stands in a smudge */
   pool: { col: string; a: number };
   clear: readonly [string, string, string, string];
@@ -30,17 +32,17 @@ export interface SkyHour {
 export const SKY_HOURS: Readonly<Record<string, SkyHour>> = {
   w6noon: {
     earth: [126, 108, 66, 0.16], edge: [255, 244, 190, 0.38], wood: [196, 184, 138, 0.18], pool: { col: '#eefbe8', a: 0.3 },
-    clear: ['#c4f7e4', '#86e2d0', '#44b0a8', '#22848a'], top: [[172, 246, 228, 0.55], [220, 255, 242, 0.8]], gray: ['#7f8884', '#66706b', '#4a5350'],
+    clear: ['#c8f4f0', '#86dfe0', '#3ea9bd', '#1f7a96'], top: [[172, 246, 228, 0.55], [220, 255, 242, 0.8]], gray: ['#7f8884', '#66706b', '#4a5350'],
     sand: ['#fff3c8', '#f3dca0', '#d8ba80', '#ae9262'],
   },
   w6white: {
     earth: [204, 194, 166, 0.3], pale: 0.24, edge: [255, 252, 232, 0.55], wood: [232, 224, 198, 0.36], pool: { col: '#fffdf2', a: 0.34 },
-    clear: ['#ecfaea', '#b4ecda', '#66c0b2', '#3a9690'], top: [[214, 248, 232, 0.55], [246, 255, 246, 0.85]], gray: ['#9a9480', '#857e66', '#645e49'],
+    clear: ['#f6f6e2', '#d2ecd8', '#8fc9b6', '#5a9f92'], top: [[214, 248, 232, 0.55], [246, 255, 246, 0.85]], gray: ['#9a9480', '#857e66', '#645e49'],
     sand: ['#fffaea', '#f6ead0', '#ddcda8', '#b9a884'],
   },
   w6honey: {
     earth: [148, 104, 50, 0.32], edge: [255, 208, 116, 0.52], wood: [204, 156, 92, 0.38], pool: { col: '#fff0c4', a: 0.32 },
-    clear: ['#fbe6b0', '#b9e0ba', '#4fa99f', '#1f7a7c'], top: [[255, 232, 168, 0.5], [255, 246, 212, 0.78]], gray: ['#96866a', '#7d6e52', '#574b34'],
+    clear: ['#ffe6a4', '#d6dc9c', '#7fae7e', '#3a7a62'], top: [[255, 232, 168, 0.5], [255, 246, 212, 0.78]], gray: ['#96866a', '#7d6e52', '#574b34'],
     sand: ['#ffe9ac', '#f2cd7e', '#d2a558', '#a47c3e'],
   },
   // (the water and the sand: DIRECT-64's, the lead's pick)
@@ -50,8 +52,8 @@ export const SKY_HOURS: Readonly<Record<string, SkyHour>> = {
     sand: ['#e0955c', '#d4864a', '#bc723b', '#97582d'],
   },
   w6plum: {
-    earth: [92, 62, 102, 0.4], edge: [236, 170, 216, 0.38], wood: [134, 102, 150, 0.4], pool: { col: '#ffd6ec', a: 0.24 },
-    clear: ['#e2bcf0', '#92b8ea', '#3f84c6', '#1f5292'], top: [[226, 186, 244, 0.5], [246, 226, 255, 0.78]], gray: ['#5a4a64', '#463950', '#2d2536'],
+    flies: true, earth: [92, 62, 102, 0.4], edge: [236, 170, 216, 0.38], wood: [134, 102, 150, 0.4], pool: { col: '#ffd6ec', a: 0.24 },
+    clear: ['#ecb8e6', '#a8a6e4', '#5a78c2', '#2e4a8c'], top: [[226, 186, 244, 0.5], [246, 226, 255, 0.78]], gray: ['#5a4a64', '#463950', '#2d2536'],
     sand: ['#e6c2d8', '#cfa0c0', '#a87aa0', '#7c567c'],
   },
   w6night: {
@@ -61,12 +63,12 @@ export const SKY_HOURS: Readonly<Record<string, SkyHour>> = {
   },
   w6predawn: {
     earth: [78, 92, 120, 0.4], edge: [200, 214, 236, 0.44], wood: [124, 138, 166, 0.4], pool: { col: '#e2ecf8', a: 0.28 },
-    clear: ['#d4eaee', '#8ed0d8', '#4096a8', '#1e627a'], top: [[190, 226, 236, 0.5], [234, 248, 252, 0.8]], gray: ['#5a6070', '#4b515f', '#343843'],
+    clear: ['#dfe8f0', '#a6c8dc', '#5a90ac', '#2a5a78'], top: [[190, 226, 236, 0.5], [234, 248, 252, 0.8]], gray: ['#5a6070', '#4b515f', '#343843'],
     sand: ['#dcdfe0', '#c0c6cc', '#98a2ae', '#707a88'],
   },
   w6ink: {
     earth: [86, 90, 94, 0.46], pale: 0.18, edge: [230, 226, 218, 0.46], wood: [132, 130, 126, 0.42], pool: { col: '#fbf9f4', a: 0.32 },
-    clear: ['#dcf2ec', '#a2e0da', '#62b8b8', '#38868a'], top: [[206, 240, 234, 0.5], [242, 254, 250, 0.8]], gray: ['#807c76', '#6c6863', '#4c4945'],
+    clear: ['#eef4f0', '#c2dcd8', '#86b4b4', '#4c7c82'], top: [[206, 240, 234, 0.5], [242, 254, 250, 0.8]], gray: ['#807c76', '#6c6863', '#4c4945'],
     sand: ['#e6e2d8', '#cdc8bc', '#a8a398', '#7e7a70'],
   },
   w6gold: {
@@ -75,7 +77,7 @@ export const SKY_HOURS: Readonly<Record<string, SkyHour>> = {
     sand: ['#ffeab8', '#f4d08e', '#d6aa6a', '#a9824e'],
   },
   w6roof: {
-    earth: [36, 74, 54, 0.44], edge: [134, 214, 160, 0.36], wood: [74, 110, 86, 0.44], pool: { col: '#a8ecc4', a: 0.22 },
+    flies: true, earth: [36, 74, 54, 0.44], edge: [134, 214, 160, 0.36], wood: [74, 110, 86, 0.44], pool: { col: '#a8ecc4', a: 0.22 },
     clear: ['#a8f4d0', '#58c8a0', '#2c9074', '#14584a'], top: [[150, 240, 200, 0.5], [216, 255, 236, 0.78]], gray: ['#34433b', '#28352f', '#18211d'],
     sand: ['#b6d0ac', '#94b48e', '#6c8c6c', '#4a664c'],
   },
@@ -87,6 +89,8 @@ export function setSkyHour(stem: string | null): void { now = stem !== null && S
 export const skyHour = (): SkyHour | null => now?.hour ?? null;
 /** its name, for what keeps a baked picture ('' : none) */
 export const skyHourKey = (): string => now?.stem ?? '';
+/** a #rrggbb with an opacity of its own */
+export const thin = (hex: string, a: number): string => `rgba(${[1, 3, 5].map((k) => parseInt(hex.slice(k, k + 2), 16)).join(', ')}, ${a})`;
 export const css = (c: Rgba, k = 1): string => `rgba(${c[0]}, ${c[1]}, ${c[2]}, ${+(c[3] * k).toFixed(3)})`;
 
 let keep: HTMLCanvasElement | null = null;

@@ -233,9 +233,9 @@ export function drawMudBank(ctx: G, x0: number, x1: number, water: number): void
   ctx.save(); ctx.translate(x0 + slope, y); ctx.scale(-1, 1); ctx.drawImage(c, 0, 0, f.w, f.h); ctx.restore();
 }
 /** the V at x, going `v` px/s, facing `dir`, `there` of him to be seen (0..1): long at a stroll, closed up over his head where he stands */
-export function drawWake(ctx: G, x: number, y: number, v: number, dir: 1 | -1, there: number, t: number): void {
+export function drawWake(ctx: G, x: number, y: number, v: number, dir: 1 | -1, there: number, t: number, tail = 1): void {
   const go = Math.min(1, Math.abs(v) / 120), f = V_FRAMES.wake, len = 0.6 + 0.4 * go;
-  put(ctx, 'wake', x - dir * (f.w * len * 0.5 - 12), y + (f.h - WAKE_MID) * (0.6 + 0.4 * go), dir * len, 0.6 + 0.4 * go, there * Math.min(1, go * 2.5));
+  put(ctx, 'wake', x - dir * (f.w * len * 0.5 - 12), y + (f.h - WAKE_MID) * (0.6 + 0.4 * go), dir * len, 0.6 + 0.4 * go, there * tail * Math.min(1, go * 2.5));
   put(ctx, 'nose', x, y + 5, 1.12 - 0.1 * go, 0.92 - 0.12 * go + 0.12 * Math.sin(t * 3.1), there);
   // (standing, a bubble or two: somebody is breathing down there)
   if (go < 0.3) for (let k = 0; k < 2; k++) { const u = (t * 0.7 + k * 0.5) % 1; put(ctx, 'bubble', x + (k ? 19 : -17), y + 4 - 12 * u, 0.6 + 0.5 * u, undefined, there * (u < 0.85 ? 1 : 0)); }

@@ -14,6 +14,8 @@ Every bad row throws as the level is laid and says what is wrong. Examples: `src
 - 50 px of level floor on both sides; 60 px between two of them; never on a flag, the start or the way out.
 - `holds`: `'petal'` (a pickup, shows in it), `'spoon'`, `'lunch'` (hops out, he takes it), `'crab'` (cross, walks off, harmless).
 - Moments: `dug:<id>` at the first scoop, `open:<id>` when he is through, and `found:<id>` for a spoon or a lunch. A line waits on one with `on`; water waits with ENG-W6TIDE's row.
+- `light: 'left' | 'right'` on a wall: once dug and wholly under CLEAR water, the evening's last light falls through its hole, a shaft leaning up out of it to that side.
+  Put it on the walls the way home leads through. 60 px of water over the hole before it is full. Pokey crosses it as a dark shape.
 - **Two moves, two lines.** Teach the push at the first wall and hold-down at the first plug.
 - **Never:** a plug on or beside a root marked for the claw (hold down rolls him under there; NOT checked until ENG-STEPFOOT joins); a plug as the only way back up.
 - The level check walks the level as if ALL mud is dug. So a plug in a road he must also cross is judged as a gap: keep it one he can jump.

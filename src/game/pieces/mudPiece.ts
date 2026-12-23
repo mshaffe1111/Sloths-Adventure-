@@ -8,8 +8,9 @@ import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece
 import type { GeneratedStage } from '../stageGenerator.ts';
 import type { Platform } from '../types.ts';
 import { sound } from '../audio.ts';
-import { bakeBody, BULGE, stampLump, stampMud, warmMud } from '../mudArt.ts';
-import { DIG, mudDigging, mudFound, mudOpen, scooped, type Dig } from '../softMud.ts';
+import { bakeBody, BULGE, HOLE_LIGHT, stampHoleLight, stampLump, stampMud, warmHole, warmMud } from '../mudArt.ts';
+import { DIG, holeLit, mudDigging, mudFound, mudOpen, scooped, type Dig } from '../softMud.ts';
+import type { OpenWaterRow } from '../openWater.ts';
 
 /** the crab: how long it stands there cross (s), its walk (px/s), how long it is seen for (s), and how long it takes to dig itself in (s) */
 export const CRAB = { cross: 1.1, speed: 74, lasts: 5.5, sink: 0.6 } as const;
@@ -57,7 +58,7 @@ export class MudPiece implements StagePiece {
   /** a lump on its way to her: when it is by her (game time), NaN: none */
   atDot = NaN;
 
-  constructor(rows: readonly Dig[], platforms: readonly Platform[]) {
+  constructor(rows: readonly Dig[], platforms: readonly Platform[], private readonly water: readonly OpenWaterRow[] = []) {
     this.now = rows.map((row) => {
       const plat = platforms.find((p) => p.id === row.plat)!;
       // (whole at every start of the level: the same stage may be played again)
@@ -68,6 +69,7 @@ export class MudPiece implements StagePiece {
     this.drawn = rows.map(() => '');
     this.hung = rows.map((r) => r.kind === 'wall' && platforms.some((p) => p.type === 'solid' && !p.mud && p.x <= r.x0 + 1 && p.x + p.width >= r.x1 - 1 && p.y < r.top && Math.abs(p.y + p.height - r.top) <= 4));
     warmMud(rows.map((r) => r.holds));
+    if (rows.some((r) => r.light)) warmHole();
   }
 
   step(dt: number, host: PieceHost): void {
@@ -170,6 +172,7 @@ export class MudPiece implements StagePiece {
       for (const d of this.drops) if (t - d.at < 0.7) { ctx.beginPath(); ctx.arc(d.x, d.y, 2.6 - 2 * (t - d.at), 0, 7); ctx.fill(); }
       return;
     }
+    this.drawLight(ctx, host);
     this.now.forEach((m, i) => {
       const r = m.row;
       if (r.x1 < x0 || r.x0 > x1 || r.floor < y0 || r.top > y1) return;
@@ -183,6 +186,17 @@ export class MudPiece implements StagePiece {
     for (const l of this.lumps) {
       const a = (t - l.down) / SPLAT;
       if (l.down >= 0 && a < 1) stampMud(ctx, 'puddle', 0, l.x, l.y + 8, 0.27 * (1 + 0.12 * a), 0.26, a < 0.7 ? 1 : (1 - a) / 0.3);
+    }
+  }
+
+  /** the last light through a hole he dug, once the sea is over it: behind him, so he crosses it as a shape */
+  private drawLight(ctx: CanvasRenderingContext2D, host: PieceHost): void {
+    const v = host.view, x0 = v.x, x1 = v.x + v.w / v.zoom, y1 = v.y + v.h / v.zoom;
+    for (const m of this.now) {
+      const r = m.row, x = (r.x0 + r.x1) / 2, side = r.light === 'left' ? -1 : 1;
+      if (!r.light || m.left > 0 || x + HOLE_LIGHT.x1 < x0 || x - HOLE_LIGHT.x1 > x1) continue;
+      const lit = holeLit(r, m.left, this.water);
+      if (lit) stampHoleLight(ctx, x, (r.top + r.floor) / 2, side, Math.max(lit.top, v.y), Math.min(r.floor, y1), x0, x1, lit.k * (0.9 + 0.1 * Math.sin(host.t * 0.9)));
     }
   }
 
@@ -233,7 +247,7 @@ export const MUD_PIECE: PieceKind = {
   id: 'mud',
   start(stage: GeneratedStage, host): StagePiece | null {
     if (!stage.softMud?.length) return null;
-    const m = new MudPiece(stage.softMud, host.platforms);
+    const m = new MudPiece(stage.softMud, host.platforms, stage.openWater);
     mudOf.set(stage, m);
     return m;
   },

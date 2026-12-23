@@ -393,6 +393,14 @@ test('light: he never comes into it, wherever Pokey swims in it; he paces its ed
     run(r, 300, {}, () => { assert.ok(q.x < a || q.x > b, `at ${q.x}`); near = Math.min(near, Math.abs(q.x - a), Math.abs(q.x - b)); });
     assert.ok(near < 40 && q.since < 0 && moments(r).includes(V_MOMENTS.lit), `${Math.round(near)} px from its edge`);
     assert.ok(r.p.swim, 'and he swims there');
+    // (a light that comes over him with nowhere to go, at a bank: he is gone under, no wake in it; and there again when it has passed)
+    const w = r.e as unknown as { openW: { hushed(x: number): boolean } }, was = w.openW.hushed.bind(w.openW);
+    w.openW.hushed = () => true;
+    run(r, 20, {});
+    assert.ok(q.there === 0 && q.tail === 0, `under the light ${q.there} of him, ${q.tail} of his wake`);
+    w.openW.hushed = was;
+    run(r, 60, {});
+    assert.ok((q.there as number) > 0.9, 'back when it has gone');
   });
 });
 
@@ -408,6 +416,22 @@ test('he prods somebody else, twice, and gives up and goes; a piece may move the
     assert.ok(n === V.prods && most <= V.prodHigh && moments(r).includes(V_MOMENTS.gone), `${n} prods, ${most} px`);
     run(r, 200, {});
     assert.ok(q.there === 0 && q.since < 0, 'he is gone');
+  }, layout);
+});
+
+test('a neighbour of that name: he prods her where she is, and never while she carries Pokey', () => {
+  setDifficulty('normal');
+  const layout = (s: Setting): DirectLayout => { const L = vToyLayout(s), T = vRow(s), b = L.beats[0]; b.theV = [{ ...b.theV![0], mud: undefined, prods: { name: 'mum', x: T.dry[0] + 100, from: T.dry[0] + 60 } }]; return L; };
+  onToy(() => {
+    const T = vRow('normal'), r = at(T.dry[0] + 120, DRY), w = piece(r), q = w.now[0], her = { x: T.dry[0] + 200, carries: true };
+    const host = (r.e as unknown as { pieceHost: { neighbourAt(id: string): typeof her | null } }).pieceHost;
+    assert.equal(host.neighbourAt('mum'), null, 'none of that name on this row');
+    host.neighbourAt = (id) => (assert.equal(id, 'mum'), her);
+    run(r, 200, {}, () => { assert.ok(q.mode !== 'prod', 'she carries him: he keeps his spear to himself'); });
+    her.carries = false;
+    let n = 0, was = 'quiet';
+    until(r, 700, {}, () => { her.x += 0.3; if (q.phase === 'rise' && was !== 'rise') { n++; assert.ok(Math.abs(q.px - her.x) < 40, `at ${Math.round(q.px)}, she is at ${Math.round(her.x)}`); } was = q.phase; return q.mode === 'gone'; });
+    assert.equal(n, V.prods);
   }, layout);
 });
 

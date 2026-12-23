@@ -7,7 +7,7 @@
  *   gray    a ruler-straight top that never moves; solid; nothing in it but the trees upside down
  * One lookup (`pic`) hands out every picture, so a painted frame drops in by name.
  */
-import { css, layHour, skyHour, skyHourKey } from './skyHours.ts';
+import { css, layHour, skyHour, skyHourKey, thin } from './skyHours.ts';
 import { trackAtlas } from './atlasLoader.ts';
 import type { OpenWaterRow } from './openWater.ts';
 
@@ -72,8 +72,6 @@ export function warmOpenWater(gray: boolean): void {
 /** the sand's colours, top to foot: by day, or the hour's (skyHours.ts) */
 const SAND = ['#fbeec2', '#eed79c', '#d3b67c', '#a98d5f'] as const;
 const sandNow = (): readonly string[] => skyHour()?.sand ?? SAND;
-/** a colour with an opacity of its own */
-const thin = (hex: string, a: number): string => `rgba(${[1, 3, 5].map((k) => parseInt(hex.slice(k, k + 2), 16)).join(', ')}, ${a})`;
 /** the sand slab's own light, top to foot */
 const slabPaint = (g: CanvasRenderingContext2D, h: number) => {
   const s = g.createLinearGradient(0, 6, 0, h), c = sandNow();
