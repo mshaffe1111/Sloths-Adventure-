@@ -17,6 +17,7 @@ export const BASKET_FRAMES = {
   foot: { w: 24, h: 12, n: 1, what: 'one of his feet, out from under it as he shuffles' },
   fish: { w: 40, h: 26, n: 2, what: 'one fish lying on the lid, two ways up' },
   raft: { w: 140, h: 40, n: 1, what: 'a raft of tied logs, its deck level, drawn at the queue\'s own width' },
+  lunch: { w: 26, h: 26, n: 1, what: 'the otter\'s lunch: a round red fruit in the shape of a heart, a leaf at its stalk' },
   foam: { w: 46, h: 12, n: 1, what: 'the water curling white at the end of a raft that goes' },
   post: { w: 136, h: 186, n: 1, what: 'a thick mooring post an otter stands on, its foot down in the water. PAINTED: the game\'s own (w6c)' },
   stick: { w: 40, h: 136, n: 1, what: 'the tall stick a watcher\'s lantern hangs on, with its short arm: it holds the lamp over his head' },
@@ -191,6 +192,10 @@ const PAINT: Record<Baked, (g: G, w: number, h: number, i: number) => void> = {
     const q = g.createLinearGradient(0, 0, w, 0);
     q.addColorStop(0, 'rgba(255, 238, 170, 0.62)'); q.addColorStop(0.7, 'rgba(255, 232, 160, 0.34)'); q.addColorStop(1, 'rgba(255, 228, 150, 0)');
     g.fillStyle = q; g.beginPath(); g.moveTo(0, 26); g.lineTo(w, 0); g.lineTo(w, h); g.lineTo(0, 40); g.closePath(); g.fill();
+  },
+  lunch(g, w, h) {
+    const m = w / 2; g.beginPath(); g.moveTo(m, h - 2); g.bezierCurveTo(1, h * 0.62, 2, 6, 8, 6.5); g.quadraticCurveTo(m - 1, 6, m, 11); g.quadraticCurveTo(m + 1, 6, w - 8, 6.5); g.bezierCurveTo(w - 2, 6, w - 1, h * 0.62, m, h - 2); g.closePath();
+    g.fillStyle = '#d8323f'; g.fill(); g.lineWidth = 2; g.strokeStyle = INK; g.stroke(); oval(g, 8, 11, 2.6, 2, 'rgba(255, 220, 214, 0.9)'); oval(g, m + 4, 4, 5, 2.4, '#5da04a', 1.2);
   },
   foam(g, w, h) { for (const [x, y, rx, ry] of [[12, 7, 10, 3.4], [25, 6, 11, 4.4], [37, 8, 7, 2.8]] as const) oval(g, x, y, rx, ry, 'rgba(240, 250, 250, 0.85)'); oval(g, 24, h - 3, 15, 1.8, 'rgba(150, 176, 182, 0.7)'); void w; },
   patch(g, w, h) {
