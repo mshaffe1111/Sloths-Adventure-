@@ -139,7 +139,7 @@ export function build69(s: Setting): { layout: DirectLayout; marks: Marks69 } {
   beat('6b old friends');
   { const [k, l] = ground([130, 170], [150, 236]); petal(k[0] + 65, 170); petal(l[0] + 75, 236); const d0 = x; b.floors!.push({ x0: d0, x1: d0 + 330, y: Y(236), thin: 24, crumble: true, planks: true } satisfies Floor); for (const d of [90, 250]) petal(d0 + d, 236);
     ground([60, 66]); open('clear'); swim(d0 + 480, d0 + 940, 4, 120); x += 640; root(0, 150, 24, true); shut(110); }
-  { const [m] = ground([520, 66]); petal(m[0] + 90, 66);  b.digs = [{ id: 'crab', kind: 'wall', x0: m[0] + 230, x1: m[0] + 330, top: Y(66) - 236, floor: Y(66), holds: 'crab' }]; const [, c] = ground([140, 66], [160, 108]); flag(m[1] + 60, 66); petal(m[1] - 110, 66); petal(c[0] + 80, 108); }
+  { const [m] = ground([520, 66]); petal(m[0] + 90, 66);  b.digs = [{ id: 'crab', kind: 'wall', x0: m[0] + 230, x1: m[0] + 330, top: Y(66) - 236, floor: Y(66), holds: 'crab' }]; const [, c] = ground([140, 66], [160, 108]); flag(m[1] + 60, 66); petal(m[1] - 150, 66); petal(m[1] - 40, 66); petal(c[0] + 80, 108); }
 
   // 7 THE BRIGHTEST SHAFT: the rest
   beat('7 the brightest shaft');
@@ -173,15 +173,15 @@ export function build69(s: Setting): { layout: DirectLayout; marks: Marks69 } {
   { const [a, c] = ground([130, 66], [170, 136], [56, 66]); flag(a[0] + 60, 66, 40); petal(c[0] + 85, 136); open();
     // FLY: nothing down there but water. So: the long one
     const v = x - 28, v5 = v + gap(438); leaf('fly', v, 226, x, v5 - 10, 'heavy', { last: x + 40, shuts: 2.6 }); leaf('last', v5, 146, v5 - 40, v5 + 600, 'light'); petal(v + 110, 170, 60); swim(v5 + 120, v5 + 400, 4, 80); x = v5 + 420; root(0, 160, 16, true); root(160, 120, 70); shut(112); marks.crux.x1 = x; }
-  { const [a, c] = ground([200, 66], [130, 112]); flag(a[0] + 44, 66); petal(a[0] + 170, 66); petal(c[0] + 60, 112); }
+  { const [a, c] = ground([200, 66], [130, 112]); flag(a[0] + 44, 66, 30); petal(a[0] + 110, 66); petal(a[0] + 176, 66); petal(c[0] + 60, 112); }
 
   // 9 EVERYBODY. It sticks; Flicker lands on the vine, and nothing happens; then they come. Noon
   beat('9 everybody');
-  { const [a, c] = ground([120, 84], [180, 66]); petal(a[0] + 60, 84); petal(c[0] + 90, 66); open(); const p0 = x, r = root(84, 214, 22, true); swim(r[1] + 60, r[1] + 380, 3, 60);
+  { const [a, c] = ground([120, 84], [180, 66]); petal(a[0] + 60, 84); petal(c[0] + 90, 66); open(); const p0 = x; root(84, 214, 22, true);
     leaf('great', p0 + 346, 106, p0 - 60, p0 + 930, 'stuck', { last: p0 + 150, pull: ['firefly', 'heron', 'turtle', 'calf', 'manatee'] });
-    b.says!.push({ x: p0 + 200, text: LINES_69.help, story: 'Flicker', on: 'roof:stuck' });
+    b.says!.push({ x: p0 + 346, text: LINES_69.help, story: 'Flicker', on: 'roof:stuck', passX: p0 + 900 });
     x = p0 + 850; shut(0); }
-  { const [a] = ground([420, 66]); flag(a[0] + 100, 66); b.says!.push({ x: a[0] + 10, text: LINES_69.fruit, story: 'Pokey', on: 'roof:noon', passX: a[0] + 1000 }); }
+  { const [a] = ground([420, 66]); flag(a[0] + 100, 66); petal(a[0] + 40, 66); b.says!.push({ x: a[0] + 10, text: LINES_69.fruit, story: 'Pokey', on: 'roof:noon', passX: a[0] + 1000 }); }
 
   // 10 THE BELL: the walk to somebody's table, flat on purpose
   beat('10 the bell');
