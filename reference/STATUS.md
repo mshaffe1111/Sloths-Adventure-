@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8. Rewritten Wed 12-23, 1:28 AM ET, at the stop.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8. Rewritten Wed 12-23, 1:30 AM ET, at the stop.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 The lead's branch is `claude/practical-hopper-ddpvwh` (this session can push only there). Helpers read RULES.md, the cards and the methods from
@@ -17,7 +17,7 @@ has gone through it at phone size, start to finish, both shapes, AND Matt has se
    - ON HIS "PUSH": PR into main, not a draft, REST; body = `reference/qa-reports/REL-52/PR-BODY.md` on that branch with ONE correction: floorsee reads 0 red on 4-9 with ENG-W5D's cured tool (b89e3d260), both causes the tool's own;
      5-1 to 5-4 0 red, 6 to look at (lowest 5-4 upright x 6,777, 0.47); 43 of 5-4's stretches shut at the start were not judged. After his merge: the deploy ran, the APK is on Releases.
    - OPEN IN IT, said in the PR: 5-4 upright 1.42x of 4-3 (bar 1.2x, same as live); the 200 to 300 ms stop at the change of light in 5-1 and 5-2 (on live too; cured in B); 5-4's pictures 404 MB (rule 300).
-3. **RELEASE B (5-5 to 5-9): J7.1 = 1e98c9f6942d09bb6448e080625ad0e476ec8283** on t-eng-w5join (tip bef6aa6e7 adds the report). NOT a release.
+3. **RELEASE B (5-5 to 5-9): J7.1 = 1e98c9f6942d09bb6448e080625ad0e476ec8283** on t-eng-w5join (tip cfc077bfe21592d4614011da56f08eb9a18ef581 adds only reports). NOT a release.
    - PLAYED BY THE LEAD on that one build, recorded plays, both shapes, every sheet opened (CHECKED 1:27 AM; sideways and upright, grown-up, Normal, one play each): 5-5 148.3 s; 5-6 174.8 s; 5-7 143.0 s; 5-8 155.2 s;
      5-9 132.6 s; all to the door, 0 hearts, 0 lives, 0 px drift. Two pictures of each sent to Matt: `reference/qa-reports/LEAD-J71/five-new-levels.jpg`.
    - THE LEAD'S EYE: no floating floor, no hole, every way on reads. To better: (a) 5-6 and 5-9 share one grey-violet evening, flowers washed out: tell them apart; (b) 5-6's middle is butler, table, butler, table: check it is
@@ -27,11 +27,12 @@ has gone through it at phone size, start to finish, both shapes, AND Matt has se
    | 5-5 | 0ea1d80d5d6ae2a698f607b4a626287b0eff82f6 (in J7.1) | mist line x 10,700; crux landing out of view upright; crown row |
    | 5-6 | 507304ec2bc4b5fdc208ee758643a2e1a72d4cf3 (in J7.1; report tip a6e4a9d15) | drawer reads as a crate; "Sorry! Not sorry. Sorry!" twice; (a) and (b) above |
    | 5-7 | eb2dc1b1fef39239895dedb1c43a79aff0d2a6f4 (NOT in J7.1, which has 3f1e67360 and is red on Easy's reach test; report tip d207fbafb) | A TRAP: at the first of the last three leaps a flick to jump catches the vine and throws him back (ordinary hand falls 52%). RULED: vine 80 px back (top-vine.patch), then the middle bough a singing leaf, aim 35 to 50% for an ordinary hand, under 20% a child on Easy. 1.25x upright (bar 1.2x), 0.84x sideways. Grown-up over 15 s at one place in 3 of 12. Next foothold in view, upright, not checked. Seeds 13 to 40, lock |
-   | 5-8 | 8b650b26121649c09623e256eef257d4ad867c6d (in J7.1) | posts warmer or a moon edge; "last word" of DIRECT-58 if any |
+   | 5-8 | 8b650b26121649c09623e256eef257d4ad867c6d (in J7.1) | posts stand forward from the trees (warmer bark or a thin moon edge), then frame time again (not read since the new posts). castBots 360 of 360, drawcheck pass (REPORTED). Report tip 30fedb7dd |
    | 5-9 | 8eefa1f70794f953b000c890ce524b4a2555a84f (in J7.1; butlers on vine boughs, tables with legs now) | opening 3.5 s empty; "Touch the door!" behind the bar in rooms 12 and 13; crown and light rows; pairwalk |
    - REPORTED on J7.1 or a few merges before: lock moves only 5-5 to 5-9, 2-8's flags and what was accepted in 5-1 to 5-4; drawcheck pass on 5-1, 5-5 to 5-9, 2-8; bots 27 of 27 but 5-7 26 of 27.
    - RED BY NAME: 5-7 Easy reach (cured by eb2dc1b1f); stageQuality time on 5-9 (the model must learn rooms, no exception by name); heroMidRead 5 and 7 (each read needs one line saying why it is safe before the lead lists it);
-     realPlay 8 (4-8's pit, the number); 12 tests of pieces no level lays (go with their code). NOT RUN: whole suite (about 620 of 1,095 files), clipcheck, kbdcheck, paintcheck, frame time.
+     realPlay 8 (4-8's pit, the number); 12 tests of pieces no level lays (go with their code). Suite stopped at 1:29 AM, on three heads, not all J7.1: 858 files green, these 9 red, 5 cut off by the time limit
+     and so NOT proven (heldBots, stageQuality, vineSelfSwing, w1Overhang, w5ReachPieces), 224 not run (gen2/). NOT RUN: clipcheck, kbdcheck, paintcheck, frame time. Next day: the whole suite on ONE head.
    - ENG-LIGHT's session was refused some checks by the permission check (lock, seeds 1 to 12, drawcheck). They must pass on the joined build before B goes out; never handed on as a way round.
 4. **FIRST NEXT WORK DAY, in this order**: (a) 0.10.20 if not yet out; (b) joins into J7.1: 0.10.20's candidate, b89e3d26019dcf6d8eb906ead72dc5fbf6613b41 (floorsee, farSky), 5-7's eb2dc1b1f; (c) 5-7's trap, harder place, frame time
    (DIRECT-57, REL-51); (d) J7.1's reds; (e) the lead's eye list above; (f) the lead plays 5-5 to 5-9 AND 2-8 (its flags moved; promised to Matt) again on that build, kid and grown-up; pictures to Matt; (g) full proof of B;
@@ -39,7 +40,7 @@ has gone through it at phone size, start to finish, both shapes, AND Matt has se
    (j) seven old-level test files rewritten, unused pieces deleted; (k) 5-4's picture memory and upright frame; test link file packing (440 at most, J7.1 reads 438);
    (l) the finish camera puts the door's orchid behind the progress bar (every world; seen again in 5-7 sideways); 1-10's lair 561 pictures, limit 400: ask live main; 8-4 dark from its first step (World 8's rebuild).
 
-## Lanes (all on Opus 5.6; all done and stopped but DIRECT-58 and ENG-W5JOIN, finishing by 1:45 AM)
+## Lanes (all on Opus 5.6; all pushed and stopped)
 DIRECT-55 session_01FhBbYMTA8EL4Qp4ya7AH7K | DIRECT-56 session_01FhBbYKFw9T7FoCtTwYtyMt | DIRECT-57 session_01FhBbYNQ57hHgAAczi5PGfS | DIRECT-58 session_01FhBbYM5cpzCauXkxtV3aSX |
 DIRECT-59 session_01FhBbYNLyLZzW9642tPiDG8 | ENG-LIGHT session_01FhBbYNWETZhoKvYo8WhYSz (code a2fcb26fc) | ENG-W5D session_01FhBbYN5E3qL8hAgHtpMXJk | ENG-W5JOIN session_01FhBbYKMaiB9cyUX73xcqaf |
 REL-51 session_01FhBbYP7uJg1vyVtaQQLg1w | REL-52 session_01FhBbYNkzDVWVCfHCwa76yD | resting: ENG-W5E session_01FhBbYNm2hMdC3ukXFvWg9s, ENG-SPIREFOOT session_01FhBbYMSTTVcW5aD5rKzJ3f, ENG-LAIRDRAW session_01FhBbYN2yci2JT6oPfummaC, ENG-STEPFOOT session_01FhBbYNLr9hCrjvymVezNSJ, ART-W5C session_01FhBbYMvA6MKTGtSy2XAWj8.
