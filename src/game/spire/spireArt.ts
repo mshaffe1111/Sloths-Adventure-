@@ -154,7 +154,8 @@ function bakeLedgeEnd(deep: number): Pic | null {
   return pic(dimmed(cv, LEDGE_END.dark));
 }
 /** where in the middle's painting (px) that stone is, and how dark its side */
-const LEDGE_END = { from: 62, dark: 0.42 } as const;
+const LEDGE_END = { from: 62, dark: 0.42, /** it comes in between these turns (radians): nearer the front the ledge's own round end stone ends it, and this
+  *  stood beside it as a loose square */ shows: [0.95, 1.2] } as const;
 /** a copy of a baked picture, darker inside its own shape */
 function dimmed(im: HTMLCanvasElement, dark: number): HTMLCanvasElement {
   const cv = canvas(im.width, im.height), g = cv.getContext('2d')!;
@@ -214,7 +215,25 @@ function bakeFaces(): { pic: Pic; dark: Pic } | null {
   if (!im) return null;
   const cv = canvas(im.naturalWidth, im.naturalHeight), g = cv.getContext('2d')!;
   g.drawImage(im, 0, 0);
-  return { dark: pic(dimmed(cv, 1)), pic: pic(cv) };
+  // (its shade is laid from a copy a half the size: a soft dark has no detail to lose)
+  const small = canvas(cv.width / 2, cv.height / 2);
+  small.getContext('2d')!.drawImage(im, 0, 0, small.width, small.height);
+  return { dark: pic(dimmed(small, 1)), pic: pic(cv) };
+}
+/** THE WALL BY HEIGHT: greener and damper low, paler and warmer high (its stops from the foot, 0, to the top, 1), so the climb is felt in the
+ *  stone itself. One picture a px wide, laid over the rock in view */
+const WASH: ReadonlyArray<readonly [number, string]> = [[0, 'rgba(20, 74, 46, 0.3)'], [0.3, 'rgba(34, 84, 58, 0.13)'], [0.5, 'rgba(120, 130, 100, 0)'], [0.7, 'rgba(226, 176, 128, 0.12)'], [0.84, 'rgba(240, 184, 128, 0.18)'], [1, 'rgba(240, 184, 128, 0)']];
+let wash: HTMLCanvasElement | null = null;
+function drawWash(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireView, yA: number, yB: number): void {
+  if (!wash) {
+    wash = canvas(1, 512);
+    const g = wash.getContext('2d')!, q = g.createLinearGradient(0, 0, 0, 512);
+    for (const [at, col] of WASH) q.addColorStop(1 - at, col);
+    g.fillStyle = q;
+    g.fillRect(0, 0, 1, 512);
+  }
+  const k = v.k, L = Math.round((v.axis - s.r) * k), w = Math.round((v.axis + s.r) * k) - L, tall = s.foot - s.top, y0 = Math.max(yA, s.top), y1 = Math.min(yB, s.foot);
+  if (y1 > y0) ctx.drawImage(wash, 0, ((y0 - s.top) / tall) * 512, 1, Math.max(0.5, ((y1 - y0) / tall) * 512), L, Math.round((y0 - v.camY) * k), w, Math.round((y1 - y0) * k));
 }
 /** the things in the wall in view, each in slices, then its shade over it, inside its own shape */
 function drawFaces(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireView, b: { pic: Pic; dark: Pic }): void {
@@ -228,7 +247,7 @@ function drawFaces(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireView, b:
       const e = Math.min(a1, a + sliceWidth(a, s.r, TILT_SIN, k)), u = sx + (a - a0) * s.r * TS, uw = Math.max(0.5, (e - a) * s.r * TS), x0 = rx(s, v, a), x1 = rx(s, v, e), y0 = (top - v.camY - rise(s.r, a)) * k, y1 = (top - v.camY - rise(s.r, e)) * k;
       shearStamp(ctx, b.pic, u, uw, sh, x0, x1, y0, y1, h * k, sy);
       const dark = darkAt(Math.sin((a + e) / 2));
-      if (dark > 0.02) { ctx.globalAlpha = dark; shearStamp(ctx, b.dark, u, uw, sh, x0, x1, y0, y1, h * k, sy); ctx.globalAlpha = 1; }
+      if (dark > 0.02) { ctx.globalAlpha = dark; shearStamp(ctx, b.dark, u / 2, uw / 2, sh / 2, x0, x1, y0, y1, h * k, sy / 2); ctx.globalAlpha = 1; }
       a = e;
     }
   }
@@ -389,7 +408,10 @@ function drawLedgeEnds(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireView
     if (l.broken || going(l) > 0 || l.y + LEDGE_FACE.h < v.camY || l.y - up > v.camY + v.vh) continue;
     for (const [x, way] of [[l.x, 1], [l.x + l.width, -1]] as const) {
       const a = (x - v.centre) / s.r;
-      if (a * way > 0 && a * way < Math.PI / 2) sideStone(ctx, s, v, im, a, 0, l.y - LIP.top, LEDGE_FACE.h, null);
+      if (a * way <= LEDGE_END.shows[0] || a * way >= Math.PI / 2) continue;
+      ctx.globalAlpha = Math.min(1, (a * way - LEDGE_END.shows[0]) / (LEDGE_END.shows[1] - LEDGE_END.shows[0]));
+      sideStone(ctx, s, v, im, a, 0, l.y - LIP.top, LEDGE_FACE.h, null);
+      ctx.globalAlpha = 1;
     }
   }
 }
@@ -625,10 +647,10 @@ function drawWall(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireView, b: 
   const end = Math.min(Math.round((yB - v.camY) * k), Math.ceil(v.vh * k)), topPx = (s.top - v.camY) * k;
   let from = 0;
   if (topPx > 0) {
-    // (the rock's own top is in the view: it is curved, so the wall is laid round from it down to the first of the tile's lines clear of the
-    //  curve, on the copies' own px, and the copies go on from that line)
+    // (the rock's own top is in the view: it is curved, so the wall is laid round from it down to where the curve is clear, on the copies' own
+    //  px, and the copies go on from there, the first a part of one)
     const c0 = copyTop(s.ringY, v.camY, v.vh, k, t.h, 0), clear = topPx + lift * k;
-    from = Math.min(end, c0 + Math.ceil((clear - c0) / t.h) * t.h);
+    from = Math.min(end, Math.ceil(clear));
     const per = t.h / WALL_H, v0 = ((((s.top - s.ringY) % WALL_H) + WALL_H) % WALL_H), top = c0 + Math.round((topPx - c0 - v0 * per) / t.h) * t.h + v0 * per;
     const tall = from - top + lift * k + 2;
     stampRound(ctx, s, v, b.rock, top, tall, v0 * TS, (tall / per) * TS, Math.PI / 2, ROCK_BAND.tiles * WALL_H * TS);
@@ -718,6 +740,7 @@ export function drawSpire(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireV
     const cTop = s.top + CROWN.foot - b.crown.height / TS;
     if (cTop - lift < v.camY + v.vh && s.top + CROWN.foot > v.camY) drawCrown(ctx, s, v, b, b.crown, Math.round((v.axis - s.r) * k), Math.round((v.axis + s.r) * k) - Math.round((v.axis - s.r) * k));
   }
+  if (b && s.faces) drawWash(ctx, s, v, yA, yB);
   if (b?.faces && s.faces) drawFaces(ctx, s, v, b.faces);
   if (b?.column) drawColumns(ctx, s, v, b.column, ledges, false);
   if (b?.ledges) drawLedges(ctx, s, v, b, b.ledges, drawn, false);

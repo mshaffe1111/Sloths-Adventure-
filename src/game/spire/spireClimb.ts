@@ -13,6 +13,8 @@ import type { Vine } from '../types.ts';
 
 /** the ladder (world px): its width, and how far its rails stand over the ledge it leads to and under the one it stands on (its lip) */
 export const LADDER = { w: 84, over: 30, under: 3 } as const;
+/** what Dot says of the first one (dotLinesData.ts; the lead, 12-22): on her spire the way up is a ladder, never a trunk */
+export const CLIMB_TIP = { tip: 'lesson.climb.grab.ladder', pad: 'Jump at the ladder, hold Pad up.', keys: 'Jump at the ladder, hold W.' } as const;
 /** the painting's rows (px at 2x: 168 x 517): a rung every 78, the cuts midway between two; the foot from its last cut to the rails' curled
  *  ends (its twin upside down is the top) */
 const ROWS = { pitch: 78, cuts: [117, 195, 273, 351], foot: 429, end: 517 } as const;

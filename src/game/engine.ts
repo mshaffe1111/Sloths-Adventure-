@@ -114,12 +114,12 @@ import { drawJaguarSprite } from './jaguarSprite.ts';
 import { renderWorldObjects, drawWater, drawBounceCaps } from './terrain.ts';
 import { farness, spireCamX, type SpireSpec } from './spire/spire.ts';
 import { heldBits, lookAtPanel, PANEL_LOOK, panelLookU, startPanelLook, stepPanelLook, type PanelLook } from './pieces/lookDownPiece.ts';
-import { drawSpireClimbs, spireClimbRelease, warmSpireClimb } from './spire/spireClimb.ts';
+import { CLIMB_TIP, drawSpireClimbs, spireClimbRelease, warmSpireClimb } from './spire/spireClimb.ts';
 import { spireFernRelease, warmSpireFern } from './spire/spireFern.ts';
-import { drawFarCloud, spireFootRelease } from './spire/spireFoot.ts';
+import { drawFarCloud, FOOT_MIST, spireFootRelease } from './spire/spireFoot.ts';
 import { clipOutsideRock, drawSpire, FAR_LIGHT, LEDGE_LOOK, spireArtRelease, warmSpireArt } from './spire/spireArt.ts';
 import { SpireCtx } from './spire/spireCtx.ts';
-import { drawFallBodies } from './w4FallsArt.ts';
+import { drawSpireFalls, drawSpireSpray } from './spire/spireFalls.ts';
 import { doorAt, doorFrame, type DoorRun } from './spire/spireDoor.ts';
 import { ringAt, ringFallWhole } from './spire/ringFall.ts';
 import { drawDoorMouth } from './spire/spireDoorArt.ts';
@@ -1604,6 +1604,8 @@ export class GameEngine {
     this.ringStoodY = null;
     // (a crumbling ledge on the spire is stone: its look names its own tip, spireArt.ts LEDGE_LOOK; every other stage, the lesson's own)
     setLessonLookTip('crumble', this.spire ? LEDGE_LOOK.crumbleTip : null);
+    // (and its way up is a ladder: spireClimb.ts CLIMB_TIP)
+    setLessonLookTip('climb', this.spire ? CLIMB_TIP : null);
     if (!this.spire) { spireArtRelease(); spireFootRelease(); spireClimbRelease(); spireFernRelease(); }
     else { warmSpireArt(); warmSpireClimb(); warmSpireFern(); }
     if (this.proto?.meeca) this.startMeeca(this.proto.meeca);
@@ -10427,9 +10429,11 @@ export class GameEngine {
     // (a far view laid by its level, layer 'far': after the strips, behind the rock and everything in the world, as on a flat stage)
     if (this.pieces.length) drawPieces(this.pieces, ctx, 'far', this.pieceHost);
     // (the far face: the falls pour past behind the spire, World 4's own falls, faded in by the angle round)
-    if (far > 0.02) drawFallBodies(ctx, { x: vw / 2 - s.r - FAR_LIGHT.fallsOut, width: 2 * (s.r + FAR_LIGHT.fallsOut), top: 0, bottom: vh }, 1, this.gameTime, far);
+    if (far > 0.02) drawSpireFalls(ctx, vw / 2, s.r, FAR_LIGHT.fallsOut, vh, this.gameTime, far);
     // (and the backdrop's own foot in a far bank of cloud: a spire has no ground to cover it)
-    drawFarCloud(ctx, this.camera.x, vw, vh, this.gameTime, dpr * this.zoom, stripsFoot(worldId, this.camera.y, vh, stripVh));
+    const cloudAt = stripsFoot(worldId, this.camera.y, vh, stripVh);
+    drawFarCloud(ctx, this.camera.x, vw, vh, this.gameTime, dpr * this.zoom, cloudAt);
+    if (far > 0.02) drawSpireSpray(ctx, vw / 2, s.r, cloudAt - FOOT_MIST.far.over, this.gameTime, far);
     ctx.restore();
     profMark(ctx, 'bg');
     const k = dpr * this.zoom, t = this.gameTime;

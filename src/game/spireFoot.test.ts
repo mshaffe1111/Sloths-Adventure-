@@ -72,12 +72,12 @@ const isBank = (c: Call) => c.what === 'draw' && c.img instanceof Cv && c.img.he
 /** the wall's stamps on the view: a copy of its round tile (spireArt.ts drawWall: WALL_H at K device px), or a slice of the baked band (where
  *  the rock's own top is in the view) */
 const isCopy = (c: Call) => c.what === 'draw' && c.img instanceof Cv && c.img.height === WALL_H * K;
-const isSlice = (c: Call) => c.what === 'draw' && c.img instanceof Cv && c.img.height === 5 * 720 + 32;
+const isSlice = (c: Call) => c.what === 'draw' && c.img instanceof Cv && c.img.height === ROCK_BAND.tiles * WALL_H * 2 + ROCK_BAND.over;
 const isRock = (c: Call) => isCopy(c) || isSlice(c);
 
 const s = spire49(), K = 2, C = 2 * Math.PI * s.r;
 const SHAPES = [[440, 952], [1169, 540]] as const;
-const { drawSpire, clipOutsideRock, copyTop, CROWN, WALL_H } = await import('./spire/spireArt.ts');
+const { drawSpire, clipOutsideRock, copyTop, CROWN, ROCK_BAND, WALL_H } = await import('./spire/spireArt.ts');
 const { solidY, solidRow, FOOT_MIST } = await import('./spire/spireFoot.ts');
 const draw = (centre: number, camY: number, vw: number, vh: number, t = 0) => {
   const sh = sheet();
@@ -174,10 +174,11 @@ test('a hop or a climb on one spot lays nothing round again; a step round does; 
   assert.equal(t.laid, was, 'the view moved up and down: the tile is as it was');
   draw(2001, 1000, 440, 952);
   assert.ok(t.laid > was + 5, 'a step round: laid again');
+  const H = Math.round(WALL_H * 1.7727);
   for (let y = 0; y < 400; y += 0.37) {
-    const top = copyTop(s.ringY, 900 + y, 952, 1.7727, 638, 0), line = s.ringY + Math.round((900 + y + 476 - s.ringY) / WALL_H) * WALL_H, at = (line - 900 - y) * 1.7727;
-    const off = (((top - at) % 638) + 638) % 638;
-    assert.ok(top <= 0 && top > -638 && Math.min(off, 638 - off) <= 0.5 + 1e-6, `the copies are ${off} px off the wall's line`);
+    const top = copyTop(s.ringY, 900 + y, 952, 1.7727, H, 0), line = s.ringY + Math.round((900 + y + 476 - s.ringY) / WALL_H) * WALL_H, at = (line - 900 - y) * 1.7727;
+    const off = (((top - at) % H) + H) % H;
+    assert.ok(top <= 0 && top > -H && Math.min(off, H - off) <= 0.5 + 1e-6, `the copies are ${off} px off the wall's line`);
   }
 });
 
@@ -185,9 +186,9 @@ test("behind the crown's ragged foot stands the wall's own stone, laid first, fr
   // (the painted crown is whole down to its row 395 of 427 at 2x: 16 px over its foot, 5 over the wall's top; measured on w4-49/crown-band.webp)
   const RAGGED = 16;
   for (const [vw, vh] of SHAPES) for (let n = 0; n < 24; n++) {
-    const camY = s.top - 260, calls = draw(300 + (n / 24) * C, camY, vw, vh), at = calls.filter((c) => c.img instanceof Cv && c.img.height > 1 && !isRock(c) && !isBank(c));
+    const camY = s.top - 260, calls = draw(300 + (n / 24) * C, camY, vw, vh), at = calls.filter((c) => c.img instanceof Cv && c.img.log.some((q) => q.img instanceof Cv && q.img.height === 427));
     assert.equal(at.length, 1, `the crown is one picture on the view (${at.length})`);
-    const cv = at[0].img as Cv, wallTop = (s.top - camY) * K - at[0].y0, stone = cv.log.filter((q) => q.img instanceof Cv && q.img.height === 5 * 720 + 32), crown = cv.log.filter((q) => q.img instanceof Cv && q.img.height === 427);
+    const cv = at[0].img as Cv, wallTop = (s.top - camY) * K - at[0].y0, stone = cv.log.filter((q) => q.img instanceof Cv && q.img.height === ROCK_BAND.tiles * WALL_H * 2 + ROCK_BAND.over), crown = cv.log.filter((q) => q.img instanceof Cv && q.img.height === 427);
     assert.ok(Number.isInteger(at[0].y0) && stone.length > 5 && crown.length > 5, `turn ${n}: ${stone.length} slices of stone, ${crown.length} of the crown`);
     assert.ok(cv.log.indexOf(stone[stone.length - 1]) < cv.log.indexOf(crown[0]), 'the stone is behind the crown');
     // (each slice's own top and foot, its side lifted by the look down on the spire; the front's, the lowest)

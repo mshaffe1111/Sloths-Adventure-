@@ -192,23 +192,22 @@ export function spire49(): SpireSpec {
     far: { at: stripU({ r: SPIRE.r, x0: SPIRE.x0 } as SpireSpec, d[DOOR.first].to!) },
     exitDoor: { x: exitX(), y: top },
     herLedge: { x0: Math.round(START[7] + MOVES.top.ledge[0]), x1: Math.round(START[7] + MOVES.top.ledge[1]), y: top },
-    faces: FACES_49.flatMap((row, k) => row.map(([art, u]) => ({ art, u, y: ringY(k) - FACE_UP }))),
+    faces: FACES_49.flatMap((row, k) => row.map(([art, u, up]) => ({ art, u, y: ringY(k) - up }))),
   };
 }
 
-/** EACH RING'S OWN FACE (the lead, 12-22): three things set in the wall over each ring's floor, its middle FACE_UP over it, over his head and
- *  under the next ring's slab; where round the tower (turn space), clear of that ring's ways up, doors and buttresses. The story of the climb:
- *  the jungle has hold of it; what flowers on it; it is coming down; somebody carved it, for somebody like him; the wind has it; barred and
- *  chained, the light behind; and then it is hers */
-const FACE_UP = 156;
-const FACES_49: ReadonlyArray<ReadonlyArray<readonly [SpireFace['art'], number]>> = [
-  [['mossCurtain', 230], ['rootCurtain', 405], ['fernFall', 750]],
-  [['bellFlowers', 325], ['bigLeaves', 560], ['fernBank', 990]],
-  [['gapDark', 265], ['friezeFallen', 515], ['gapSky', 895]],
-  [['slothStone', 212], ['glyphs', 470], ['frieze', 868]],
-  [['bannerPale', 265], ['bells', 505], ['bannerTorn', 868]],
-  [['chainRing', 250], ['windowBarred', 440], ['windowTwin', 868]],
-  [['claws', 345], ['nestHole', 480], ['featherFan', 868]],
+/** EACH RING'S OWN FACE (the lead, 12-22): what is built into the wall over each ring's floor: one or two big things and a small one, where
+ *  round the tower (turn space) and how far its middle stands over the floor; clear of that ring's doors and, where they fit, its ways up. The
+ *  story of the climb: the jungle has hold of it; what flowers on it; it is coming down; somebody carved it, for somebody like him; the wind
+ *  has it; barred, the light behind; and then it is hers */
+const FACES_49: ReadonlyArray<ReadonlyArray<readonly [SpireFace['art'], number, number]>> = [
+  [['mossFall', 300, 118], ['fernFall', 742, 122], ['stoneOutFern', 992, 150]],
+  [['bellFlowers', 20, 116], ['bigLeaves', 322, 116], ['bellOne', 560, 142]],
+  [['gapDark', 262, 136], ['gapSky', 512, 122], ['stoneOut', 898, 158]],
+  [['carvedCourse', C / 4, 157.5], ['carvedCourse', (3 * C) / 4, 157.5], ['slothNiche', 462, 136], ['glyphs', 862, 90]],
+  [['bannerPale', 262, 114], ['bannerTorn', 512, 114], ['slit', 868, 142]],
+  [['windowTwin', 285, 128], ['windowBarred', 500, 128], ['grate', 880, 150]],
+  [['nestHole', 432, 126], ['claws', 822, 128], ['featherCrack', 600, 176]],
 ];
 
 function layout(setting: Setting): DirectLayout {

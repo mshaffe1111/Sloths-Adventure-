@@ -199,9 +199,18 @@ test('the crumble tip follows the look: on the spire\'s stone, "Cracked ledges f
     assert.equal(lessonDotLine('crumble', 'screen')?.text, 'Cracked ledges fall. Keep moving!');
     assert.equal(dotText(LEDGE_LOOK.crumbleTip), 'Cracked ledges fall. Keep moving!');
   });
+  // (and the way up is a ladder there, with what the lesson says next after it; the lead's words, 12-22)
+  inMoves('normal', (make) => {
+    make();
+    const l = lessonDotLine('climb', 'screen')!;
+    assert.deepEqual([l.text, l.next?.text], ['Flick up by the ladder to grab on.', 'Slide your thumb up to climb.']);
+    assert.equal(lessonDotLine('climb', 'pad')?.text, 'Jump at the ladder, hold Pad up.');
+  });
   // (a stage of the game with crumbling branches, no spire: the engine puts the lesson's own words back as it starts)
   new RealPlay('1-5', 1);
   assert.equal(lessonDotLine('crumble', 'screen')?.text, "Shaky branches drop. Don't stop on them!");
+  assert.equal(lessonDotLine('climb', 'screen')?.text, 'Flick up into the trunk to grab it.');
+  assert.equal(lessonDotLine('climb', 'pad')?.text, 'Jump at the trunk, hold Pad up.');
 });
 
 function inMoves<R>(s: S, fn: (make: () => RealPlay) => R): R {

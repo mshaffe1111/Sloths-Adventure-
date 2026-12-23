@@ -159,6 +159,9 @@ for (const s of ['normal', 'easy'] as const) {
       const a = way * 1.4, xw = (VW / 2 + e.spire.r * Math.sin(a)) * K, xf = at(e, a), y = (VH / 2 - lift(e, a)) * K;
       const end = frame(e, x - a * e.spire.r, l.y).filter((q) => q.of.includes('ledge-lip') && q.w === e.spire.depth * K && Math.abs(q.x0 - Math.min(xw, xf)) <= 1 && Math.abs(q.x1 - Math.max(xw, xf)) <= 1 && q.y0 <= y && q.y1 >= y + 30 * K);
       assert.ok(end.length > 0, `the ledge ${l.x}..${l.x + l.width} at y ${l.y}: its end at ${x} is not drawn from the side`);
+      // (and nearer the front, where the end is the front's own round stone, there is no loose square beside it)
+      const b = way * 0.6, loose = frame(e, x - b * e.spire.r, l.y).filter((q) => q.of.includes('ledge-lip') && q.w === e.spire.depth * K && Math.abs(q.x0 - Math.min((VW / 2 + e.spire.r * Math.sin(b)) * K, at(e, b))) <= 1);
+      assert.deepEqual(loose, [], `the ledge ${l.x}..${l.x + l.width} at y ${l.y}: a loose square by its end at ${x}`);
     }
   });
 
