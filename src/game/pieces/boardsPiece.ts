@@ -9,7 +9,7 @@ export class BoardsPiece implements StagePiece {
   constructor(readonly laid: BoardsLaid) { stiltArtReady(); }
   step() { /* nothing in it moves */ }
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
-    const h = host.view, v = { x0: h.x - 8, y0: h.y - 8, x1: h.x + h.w / h.zoom + 8, y1: h.y + h.h / h.zoom + 8 };
+    const h = host.view, v = { x0: h.x - 8, y0: h.y - 8, x1: h.x + h.w + 8, y1: h.y + h.h + 8 };
     if (layer === 'back') drawStiltDecor(ctx, this.laid.holds, v);
     else drawStiltLedges(ctx, this.laid.ledges, v);
   }

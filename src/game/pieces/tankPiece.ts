@@ -45,7 +45,7 @@ export class TankPiece implements StagePiece {
   /** put back or at his flag: it lies at its foot, its gate open */
   respawn() { for (const t of this.tanks) { t.y = t.raft.y = t.row.low; t.v = 0; t.on = 0; t.off = 9; t.shut = 0; t.gate.broken = true; } }
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
-    const h = host.view, v = { x0: h.x - 8, y0: h.y - 8, x1: h.x + h.w / h.zoom + 8, y1: h.y + h.h / h.zoom + 8 };
+    const h = host.view, v = { x0: h.x - 8, y0: h.y - 8, x1: h.x + h.w + 8, y1: h.y + h.h + 8 };
     for (const t of this.tanks) drawTank(ctx, t.row, t.y, t.shut, Math.abs(t.v), layer as 'back' | 'world' | 'front', host.t, v);
   }
 }

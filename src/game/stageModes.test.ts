@@ -6,6 +6,7 @@ import './headlessDom.ts';
 import { MODES, travelSpan } from './stageModes.ts';
 import { HelpLadder } from './helpLadder.ts';
 import { RealPlay } from './realPlay.ts';
+import { DIRECT_LEVELS } from './direct/registry.ts';
 import { generateAllLevels } from './worldsData.ts';
 import { stageSpec } from './stagePlan.ts';
 import { STAGE_TABLE } from './gen2/worlds/stageTable.ts';
@@ -78,12 +79,15 @@ test('the data: a stage laid down reads down, every climb reads up, the rest nam
   // (and a LISTED stage-table stage whose plan lays it DOWN reads down: read from the table and the plan, never an id (the lead's ruling
   //  12-03, READY-31-a: 3-1 is laid down on purpose, stageTable.ts '3-1', stagePlan.ts travel 'down'))
   const downRows = Object.keys(STAGE_TABLE).filter((id) => { const [w, m] = id.split('-').map(Number); return stageSpec(w, m)?.travel === 'down'; });
+  // (and a DIRECT level whose plan says it goes UP reads up, whatever its goal: no wall at its door, he goes on both sides of it; read from the plan, never an id)
+  const upRows = Object.keys(DIRECT_LEVELS).filter((id) => { const [w, m] = id.split('-').map(Number); return stageSpec(w, m)?.travel === 'up'; });
   for (const c of generateAllLevels()) {
-    const want = downRows.includes(c.id) ? 'down' : c.objectiveType === 'ascent' ? 'up' : undefined;
+    const want = downRows.includes(c.id) ? 'down' : c.objectiveType === 'ascent' || upRows.includes(c.id) ? 'up' : undefined;
     assert.equal(c.travel, want, c.id);
   }
   if (!downRows.length) throw new Error('no stage is laid down: the down mode has nothing to read');
   for (const id of downRows) assert.equal(new RealPlay(id, 1).e.mode, MODES.down, `${id}: its builder lays it in the down mode`);
+  for (const id of upRows) assert.equal(new RealPlay(id, 1).e.mode, MODES.up, `${id}: the game plays it in the up mode`);
   assert.equal(new RealPlay('1-1', 1).e.mode, MODES.right);
 });
 

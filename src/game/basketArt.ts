@@ -14,18 +14,24 @@ export const BASKET_FRAMES = {
   gap: { w: 100, h: 62, n: 1, what: 'the dark between the lid and the rim, behind their heads' },
   pokey: { w: 54, h: 46, n: 3, what: 'Pokey\'s head up out of it, seen from the front: looking at you; peering to the right as he goes; eyes squeezed shut' },
   cheeks: { w: 62, h: 34, n: 1, what: 'Dot\'s two cheeks blown right up, one each side of her shut beak, growing out of her own face (her atlas\'s "surprise", 46 wide) as her head comes 16 px up over the rim: the warning. As wide as his head, her eyes over them, and never over his' },
+  wings: { w: 52, h: 34, n: 1, what: 'Dot\'s two wings up over her eyes, their tips crossed on her brow: she cannot look' },
   foot: { w: 24, h: 12, n: 1, what: 'one of his feet, out from under it as he shuffles' },
   fish: { w: 40, h: 26, n: 2, what: 'one fish lying on the lid, two ways up' },
   raft: { w: 140, h: 40, n: 1, what: 'a raft of tied logs, its deck level, drawn at the queue\'s own width' },
+  lunch: { w: 26, h: 26, n: 1, what: 'the otter\'s lunch: a round red fruit in the shape of a heart, a leaf at its stalk' },
+  foam: { w: 46, h: 12, n: 1, what: 'the water curling white at the end of a raft that goes' },
   post: { w: 136, h: 186, n: 1, what: 'a thick mooring post an otter stands on, its foot down in the water. PAINTED: the game\'s own (w6c)' },
   stick: { w: 40, h: 136, n: 1, what: 'the tall stick a watcher\'s lantern hangs on, with its short arm: it holds the lamp over his head' },
   lantern: { w: 30, h: 60, n: 2, what: 'a watcher\'s own lamp, hung over his shoulder: dim; lit (he is the one who looks next). PAINTED: the game\'s own (dressnew-w6)' },
   glow: { w: 180, h: 180, n: 1, what: 'the lit lantern\'s light' },
   beam: { w: 300, h: 150, n: 1, what: 'the light of an otter\'s look, from his face at its left down to the floor at its right' },
+  patch: { w: 220, h: 20, n: 1, what: 'the light lying on the ground, warm, its two ends clear to see: how far a one-way light goes' },
   ears: { w: 36, h: 18, n: 1, what: 'two small round ears sprung straight up, a little bigger than the otter\'s own' },
   start: { w: 40, h: 34, n: 1, what: 'three short strokes over his head as the ears go up, and as he is caught' },
   blush: { w: 34, h: 16, n: 1, what: 'two red cheeks over the sitter\'s own' },
   sweat: { w: 11, h: 16, n: 1, what: 'one drop of sweat' },
+  rub: { w: 26, h: 16, n: 1, what: 'a sleeping otter\'s forearm, its paw at the left, with which he rubs his nose' },
+  snore: { w: 24, h: 24, n: 1, what: 'the bubble at a sleeper\'s nose at its fullest, a light in it' },
   otter: { w: 128, h: 128, n: 6, what: 'an otter: on watch, looking away; ears up; his head turned round to look; falling over backwards at what he found; asleep on his back; embarrassed, sitting. Matt\'s own sheet' },
 } as const;
 export type BasketFrame = keyof typeof BASKET_FRAMES;
@@ -144,8 +150,22 @@ const PAINT: Record<Baked, (g: G, w: number, h: number, i: number) => void> = {
       oval(g, m + d * 15.5, y - 7, 3.4, 2.2, '#ffe0ee');
       g.strokeStyle = 'rgba(100, 31, 69, 0.4)'; g.lineWidth = 1.2; for (const q of [4, 8]) for (let x = -6; x <= 6; x += 6) { g.beginPath(); g.arc(m + d * 13.5 + x, y + q, 3, 0.2, Math.PI - 0.2); g.stroke(); }
     }
-    // her beak, shut tight, pointing at us
-    g.beginPath(); g.moveTo(m - 4.2, y - 6); g.quadraticCurveTo(m, y - 10, m + 4.2, y - 6); g.lineTo(m, y + 7); g.closePath(); g.fillStyle = '#4c4146'; g.fill(); g.lineWidth = 1.6; g.strokeStyle = INK; g.stroke();
+    // her beak, shut tight, pointing at us, well out over the two of them
+    g.beginPath(); g.moveTo(m - 6, y - 9); g.quadraticCurveTo(m, y - 15, m + 6, y - 9); g.lineTo(m, y + 11); g.closePath(); g.fillStyle = '#4c4146'; g.fill(); g.lineWidth = 1.6; g.strokeStyle = INK; g.stroke();
+  },
+  wings(g, w, h) {
+    // (one from each side, laid over one eye as a hand would be: four long feathers, their round tips apart, toward her beak, and the shoulder they come from)
+    for (const d of [-1, 1]) {
+      g.save(); g.translate(w / 2 + d * 18.5, h / 2 + 1); g.scale(-d, 1);
+      for (const [a, l, c] of [[0.52, 17, '#256f9c'], [0.2, 22, '#2f9c84'], [-0.14, 24, '#256f9c'], [-0.48, 23, '#2f9c84']] as const) {
+        g.save(); g.rotate(a);
+        g.beginPath(); g.moveTo(-2, -4); g.lineTo(l - 4, -4.6); g.arc(l - 4, 0, 4.6, -Math.PI / 2, Math.PI / 2); g.lineTo(-2, 4); g.closePath();
+        g.fillStyle = c; g.fill(); g.lineWidth = 1.7; g.strokeStyle = '#17343f'; g.stroke();
+        g.restore();
+      }
+      oval(g, -1, -1, 6.4, 11, '#5cc79f', 1.7, '#17343f'); g.lineWidth = 1.2; g.strokeStyle = '#2f8f76'; for (const y of [-6, 0, 6]) { g.beginPath(); g.arc(-1, y - 2, 3.4, 0.3, Math.PI - 0.3); g.stroke(); }
+      g.restore();
+    }
   },
   foot(g, w, h) { oval(g, w / 2, h / 2, w / 2 - 1.5, h / 2 - 1.5, '#8a5a34', 2); },
   fish(g, w, h, i) {
@@ -179,12 +199,28 @@ const PAINT: Record<Baked, (g: G, w: number, h: number, i: number) => void> = {
     q.addColorStop(0, 'rgba(255, 238, 170, 0.62)'); q.addColorStop(0.7, 'rgba(255, 232, 160, 0.34)'); q.addColorStop(1, 'rgba(255, 228, 150, 0)');
     g.fillStyle = q; g.beginPath(); g.moveTo(0, 26); g.lineTo(w, 0); g.lineTo(w, h); g.lineTo(0, 40); g.closePath(); g.fill();
   },
+  lunch(g, w, h) {
+    const m = w / 2; g.beginPath(); g.moveTo(m, h - 2); g.bezierCurveTo(1, h * 0.62, 2, 6, 8, 6.5); g.quadraticCurveTo(m - 1, 6, m, 11); g.quadraticCurveTo(m + 1, 6, w - 8, 6.5); g.bezierCurveTo(w - 2, 6, w - 1, h * 0.62, m, h - 2); g.closePath();
+    g.fillStyle = '#d8323f'; g.fill(); g.lineWidth = 2; g.strokeStyle = INK; g.stroke(); oval(g, 8, 11, 2.6, 2, 'rgba(255, 220, 214, 0.9)'); oval(g, m + 4, 4, 5, 2.4, '#5da04a', 1.2);
+  },
+  foam(g, w, h) { for (const [x, y, rx, ry] of [[12, 7, 10, 3.4], [25, 6, 11, 4.4], [37, 8, 7, 2.8]] as const) oval(g, x, y, rx, ry, 'rgba(240, 250, 250, 0.85)'); oval(g, 24, h - 3, 15, 1.8, 'rgba(150, 176, 182, 0.7)'); void w; },
+  patch(g, w, h) {
+    oval(g, w / 2, h / 2, w / 2 - 1, h / 2 - 1, 'rgba(255, 226, 130, 0.38)'); oval(g, w / 2, h / 2, w / 2 - 7, h / 2 - 4, 'rgba(255, 240, 178, 0.5)');
+  },
   ears(g, w, h) {
     // (small and round, as an otter's are)
     // (his fur as his lamp lights it: they are up only while it is lit. Their pale ring went with the line round his picture)
     for (const d of [-1, 1]) { const x = w / 2 + d * 11; oval(g, x, h / 2 + 2, 5.6, 6, '#8a6450', 1.6); oval(g, x, h / 2 + 3, 2.6, 3.1, '#d3a08c'); }
   },
   blush(g, w, h) { for (const d of [-1, 1]) { oval(g, w / 2 + d * 5.8, h / 2, 4.4, 3.4, 'rgba(255, 84, 92, 0.8)'); } },
+  rub(g, w, h) {
+    const m = h / 2, FUR = '#7b594e';
+    g.lineCap = 'round'; for (const [c, l] of [['#2c1c1a', 8.6], [FUR, 6.2]] as const) { g.strokeStyle = c; g.lineWidth = l; g.beginPath(); g.moveTo(w - 6, m + 1); g.quadraticCurveTo(w - 13, m + 1.6, 8, m); g.stroke(); }
+    oval(g, 7.4, m, 5.4, 4.8, '#8d695b', 1.2, '#2c1c1a');
+    g.strokeStyle = 'rgba(226, 184, 150, 0.6)'; g.lineWidth = 1.2; g.beginPath(); g.moveTo(w - 8, m - 1.6); g.quadraticCurveTo(w - 13, m - 1, 12, m - 2.2); g.stroke();
+    g.strokeStyle = '#2c1c1a'; g.lineWidth = 0.9; for (const d of [-1.7, 1.2]) { g.beginPath(); g.moveTo(2.6, m + d); g.lineTo(5.4, m + d * 0.8); g.stroke(); }
+  },
+  snore(g, w, h) { oval(g, w / 2, h / 2, w / 2 - 1.5, h / 2 - 1.5, 'rgba(206, 236, 250, 0.5)', 1.8, 'rgba(244, 252, 255, 0.95)'); oval(g, w * 0.36, h * 0.33, 3.4, 2.4, 'rgba(255, 255, 255, 0.95)'); },
   sweat(g, w, h) { g.beginPath(); g.moveTo(w / 2, 1.5); g.bezierCurveTo(w / 2 + 1, h * 0.4, w - 1.5, h * 0.5, w - 1.5, h * 0.68); g.arc(w / 2, h * 0.68, w / 2 - 1.5, 0, Math.PI); g.bezierCurveTo(1.5, h * 0.5, w / 2 - 1, h * 0.4, w / 2, 1.5); g.fillStyle = '#d6f1fb'; g.fill(); g.lineWidth = 1.6; g.strokeStyle = INK; g.stroke(); },
   start(g, w, h) {
     g.lineCap = 'round';
@@ -207,12 +243,14 @@ export function put(ctx: G, name: Baked, i: number, x: number, y: number, sx = 1
  * soft rim on that side alone, and his face, where his beam begins. Baked as his sheet comes in and stamped in its place: no draw more.
  */
 const LIT = { ears: 0, look: 2 } as const;
+/** and the one who sleeps on dry ground, in the evening's light, from over his head and before him: a soft warm rim along the top of him (its place on the baked sheet) */
+const DUSK = 4;
 /** in his picture's px: the lamp (33 px out from his middle, LAMP.up over his feet), how far its light goes, his face in each pose */
 export const LIT_LAMP = { out: 64, y: 62, reach: 190, warm: [255, 206, 128], face: { ears: [140, 134], look: [52, 146] }, faceReach: 58 } as const;
 let litCv: HTMLCanvasElement | null = null;
 /** the picture's px (CELL square, rgba) lit in place, the lamp on its right (1) or its left (-1) */
-export function lightOtter(d: Uint8ClampedArray, pose: keyof typeof LIT, side: 1 | -1): void {
-  const L = LIT_LAMP, lx = CELL / 2 + side * L.out, [fx, fy] = L.face[pose], was = Uint8ClampedArray.from(d);
+export function lightOtter(d: Uint8ClampedArray, pose: keyof typeof LIT | 'sleep', side: 1 | -1): void {
+  const L = pose === 'sleep' ? { ...LIT_LAMP, y: 84, reach: 230 } : LIT_LAMP, lx = CELL / 2 + side * L.out, [fx, fy] = pose === 'sleep' ? [52, 180] : LIT_LAMP.face[pose], was = Uint8ClampedArray.from(d);
   const solid = (x: number, y: number) => (x < 0 || y < 0 || x >= CELL || y >= CELL ? 0 : was[(y * CELL + x) * 4 + 3] / 255);
   for (let y = 0; y < CELL; y++) for (let x = 0; x < CELL; x++) {
     const i = (y * CELL + x) * 4;
@@ -231,7 +269,7 @@ function litSheet(): HTMLCanvasElement | null {
   if (litCv && !canvasLost(litCv, 'lit otter')) return litCv;
   if (!s || typeof document === 'undefined') return null;
   const c = document.createElement('canvas');
-  c.width = CELL * 4;
+  c.width = CELL * 5;
   c.height = CELL;
   // (worked out on a canvas of its own: one that is read back is kept off the graphics chip, and the one stamped each frame must not be)
   const one = document.createElement('canvas');
@@ -247,13 +285,17 @@ function litSheet(): HTMLCanvasElement | null {
     k.putImageData(im, 0, 0);
     g.drawImage(one, (LIT[pose] + (side > 0 ? 1 : 0)) * CELL, 0);
   }
+  k.clearRect(0, 0, CELL, CELL);
+  k.drawImage(s, OTTER.sleep * CELL, 0, CELL, CELL, 0, 0, CELL, CELL);
+  const im = k.getImageData(0, 0, CELL, CELL);
+  if (im) { lightOtter(im.data, 'sleep', -1); k.putImageData(im, 0, 0); g.drawImage(one, DUSK * CELL, 0); }
   one.width = one.height = 0;
   return (litCv = c);
 }
 /** an otter on his feet at (x, y), looking `face` (1 right) as his picture is drawn; `lamp`: his lantern is lit, on this side of him */
 export function putOtter(ctx: G, pose: OtterPose, x: number, y: number, face: 1 | -1, sy = 1, lamp: 1 | -1 | 0 = 0): void {
-  const lit = lamp && (pose === 'ears' || pose === 'look') ? litSheet() : null;
-  const s = lit ?? otters(), at = lit ? LIT[pose as keyof typeof LIT] + (lamp * face > 0 ? 1 : 0) : OTTER[pose], w = CELL * OTTER_K, h = w * sy;
+  const lit = lamp && (pose === 'ears' || pose === 'look' || pose === 'sleep') ? litSheet() : null;
+  const s = lit ?? otters(), at = !lit ? OTTER[pose] : pose === 'sleep' ? DUSK : LIT[pose as keyof typeof LIT] + (lamp * face > 0 ? 1 : 0), w = CELL * OTTER_K, h = w * sy;
   if (!s) { // (only until his sheet is here: a plain dark shape, so the one who looks is never unseen)
     ctx.fillStyle = '#4a3632'; ctx.fillRect(x - 14, y - 84 * sy, 28, 84 * sy);
     return;
@@ -262,6 +304,45 @@ export function putOtter(ctx: G, pose: OtterPose, x: number, y: number, face: 1 
   ctx.save(); ctx.translate(x, y); ctx.scale(-1, 1);
   ctx.drawImage(s, at * CELL, 0, CELL, CELL, -w / 2, -h, w, h);
   ctx.restore();
+}
+/** asleep on his back afloat, his middle at x, the water's top at y, breathing (`t`): his picture without the spear he lies on ashore, a clam on his chest, a bubble at his nose */
+export function putNapper(ctx: G, x: number, y: number, face: 1 | -1, t: number, breath: number): void {
+  const s = otters(), u = (t / breath) % 1, b = 0.5 - 0.5 * Math.cos(u * 2 * Math.PI), top = 0.55, foot = 0.918, W = CELL * OTTER_K, up = 34 + 2 * b + 1.4 * Math.sin(t * 1.1);
+  if (!s) return;
+  ctx.save(); ctx.translate(x, y - up); if (face > 0) ctx.scale(-1, 1);
+  // (his back round under the water, where the spear was)
+  ctx.save(); ctx.beginPath(); ctx.moveTo(-W / 2, -2); ctx.lineTo(W / 2, -2); ctx.lineTo(W / 2, 24); ctx.ellipse(0, 24, W / 2, (foot - top) * W - 25, 0, 0, Math.PI); ctx.closePath(); ctx.clip();
+  ctx.drawImage(s, OTTER.sleep * CELL, top * CELL, CELL, (foot - top) * CELL, -W / 2, 0, W, (foot - top) * W);
+  ctx.restore();
+  // (the clam, up and down with his breath)
+  const cx = -19, cy = 17 - 3 * b;
+  ctx.lineWidth = 2; ctx.strokeStyle = '#3a2a2c'; ctx.fillStyle = '#e9c9a0';
+  ctx.beginPath(); ctx.ellipse(cx, cy, 11, 8, 0, Math.PI, 0); ctx.quadraticCurveTo(cx, cy + 9, cx - 11, cy); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.lineWidth = 1.2; ctx.strokeStyle = '#a9764f'; ctx.beginPath(); for (const d of [-5, 0, 5]) { ctx.moveTo(cx, cy + 3); ctx.lineTo(cx + d, cy - 6.5); } ctx.stroke();
+  // (and a bubble at his nose, out as he breathes out, gone at the end of it)
+  if (u > 0.45 && u < 0.97) { const k = (u - 0.45) / 0.52, r = 2 + 7 * k; ctx.fillStyle = 'rgba(214, 244, 248, 0.45)'; ctx.strokeStyle = 'rgba(255, 255, 255, 0.9)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(-42 - r * 0.4, 9 - r, r, 0, 7); ctx.fill(); ctx.stroke(); }
+  ctx.restore();
+}
+/** asleep on dry ground, his middle at x: the watcher's own picture in the evening's light, breathing, and he SNORES: a bubble at his nose swells as he breathes out and is
+ *  gone at the end of it (`t`: his clock; `up`: how full it is, 0 to 1). `eye` (0 to 1, or -1): one eye opens, looks to `at` (-1 to 1), and shuts. `rub` (the same): he
+ *  rubs his nose with a paw, and sleeps on */
+export function putSleeper(ctx: G, x: number, y: number, face: 1 | -1, t: number, breath: number, up: number, eye: number, at: number, rub: number): void {
+  const wag = rub < 0 ? 0 : Math.sin(rub * Math.PI) * Math.sin(rub * 34), sy = 1 + 0.03 * Math.sin((t / breath) * 2 * Math.PI);
+  putOtter(ctx, 'sleep', x + wag * 0.8, y, face === 1 ? -1 : 1, sy, -1);
+  if (eye >= 0) {
+    // (the lid up, quick; a look; and down, slow)
+    const k = Math.min(1, eye * 9, (1 - eye) * 3.2), ex = x + face * 45, ey = y - 41.5 * sy;
+    if (k > 0.05) { oval(ctx, ex, ey, 5.4, 5.4 * k, '#fff6df', 1.5); oval(ctx, ex + 2.1 * at, ey - 0.6 * k, 2.5, 2.5 * k, INK); }
+    return;
+  }
+  if (rub >= 0) {
+    const c = pic('rub'), f = BASKET_FRAMES.rub, r = Math.min(1, rub * 7, (1 - rub) * 7);
+    if (!c) return;
+    // (from his shoulder to his nose and back)
+    ctx.save(); ctx.translate(x + face * 24, y - 32); if (face > 0) ctx.scale(-1, 1); ctx.rotate(-0.5 + 1.35 * r + 0.3 * wag); ctx.drawImage(c, -f.w + 4, -f.h / 2, f.w, f.h); ctx.restore();
+    return;
+  }
+  if (up > 0.04) { const k = 0.18 + 0.82 * up, w = BASKET_FRAMES.snore.w; put(ctx, 'snore', 0, x + face * (34 - (w / 2) * k), y - 45 * sy + (w / 2) * k * 0.35, k, k, Math.min(1, up * 4)); }
 }
 /** a mooring post, its top (where his feet are) at (x, y), drawn `down` px of it: the rest is under the rafts and the water */
 export function putPost(ctx: G, x: number, y: number, down: number): void {

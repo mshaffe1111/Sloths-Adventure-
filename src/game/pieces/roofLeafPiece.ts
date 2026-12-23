@@ -18,6 +18,8 @@ import { BELL_RANG } from '../lunchBell.ts';
 const SEES = 700, COMES = 0.6;
 /** a line laid on the moment it sticks is up and read in this long (s) */
 const SAID = 5.2;
+/** a light this near the picture is still told to the dark (px) */
+const VEIL_BY = 200;
 /** how far up the roof draws at noon (px) */
 const LIFT = 520;
 /** no vine further than this is one he goes to from here (px; the hand: over 540 nobody has it, tools/difficulty/leafHand.ts --sweep) */
@@ -51,6 +53,8 @@ export class RoofLeafPiece implements StagePiece {
   private shown = false;
   /** the ground noon falls on, floors side by side at one height as one; `left`, `right`: an end that is a bank's, no more ground beside it */
   private readonly grounds: Array<{ a: number; b: number; y: number; foot: number; left: boolean; right: boolean }> = [];
+  /** the roots he may stand on in gray water: in the dark each has a light of its own, so the next place to stand is always seen */
+  private readonly roots: ReadonlyArray<{ x0: number; x1: number; y: number }>;
   /** the water each one's light falls on */
   private readonly pools: ReadonlyArray<{ x0: number; x1: number; y: number; bed: number } | undefined>;
   private readonly wood: number[];
@@ -69,6 +73,7 @@ export class RoofLeafPiece implements StagePiece {
     this.easy = host.easy;
     this.now = this.leaves.map(leafNew);
     this.vines = this.leaves.map((r) => stage.vines.find((v) => v.id === r.vineId)!);
+    this.roots = (stage.openWater ?? []).filter((w) => w.kind === 'gray' && (stage.zones ?? []).some((z) => z.kind === 'dark' && w.x1 > z.x0 && w.x0 < z.x1)).flatMap((w) => (w.roots ?? []).map((q) => ({ x0: q.x0, x1: q.x1, y: w.y - q.up })));
     this.pools = this.leaves.map((r) => stage.openWater?.find((w) => r.light.x > w.x0 && r.light.x < w.x1));
     for (const p of stage.platforms.filter((q) => q.type === 'solid' && q.height > 60).sort((a, b) => a.x - b.x)) {
       const g = this.grounds.find((q) => Math.abs(q.b - p.x) < 3 && Math.abs(q.y - p.y) < 2);
@@ -197,15 +202,19 @@ export class RoofLeafPiece implements StagePiece {
   }
 
   /** the shafts cut the dark, and each vine keeps a little light of its own: the way on is always the lightest thing he sees. Never darker than `inside` */
-  veil(_host: PieceHost, out: VeilLight[]): number {
+  veil(host: PieceHost, out: VeilLight[]): number {
+    // (only the lights in the picture or near it: the dark lets six fireflies fly in each, seen or not; with every leaf of a long level open they were 288 pictures a frame)
+    const v = host.view, near = (x: number, r: number) => x + r > v.x - VEIL_BY && x - r < v.x + v.w + VEIL_BY;
     this.leaves.forEach((r, i) => {
-      const s = this.now[i], q = leafLight(r, s.k, this.at), v = this.vines[i], R = r.light.r * q.k;
-      out.push({ x: r.vine.x, y: v.bottomY - 70, r: 64, ry: 130, a: 0.6, still: true });
+      if (!near(Math.min(r.vine.x, r.light.x), 330) && !near(Math.max(r.vine.x, r.light.x), 330)) return;
+      const s = this.now[i], q = leafLight(r, s.k, this.at), R = r.light.r * q.k;
+      out.push({ x: r.vine.x, y: this.vines[i].bottomY - 70, r: 64, ry: 130, a: 0.6, still: true });
       if (q.k < 0.03) return;
       const h = r.waterY - r.vine.top;
       out.push({ x: r.light.x, y: r.vine.top + 20, r: 210, ry: 150, a: 0.9 * q.k, still: true });
       out.push({ x: (r.light.x + q.x) / 2, y: r.vine.top + h * 0.5, r: 90 + R * 0.75, ry: h * 0.55, a: 0.85 * q.k, still: true });
     });
+    for (const q of this.roots) if (near((q.x0 + q.x1) / 2, (q.x1 - q.x0) / 2)) out.push({ x: (q.x0 + q.x1) / 2, y: q.y - 4, r: (q.x1 - q.x0) / 2 + 26, ry: 34, a: 0.5, still: true });
     return MANGROVE_DARK.inside * (1 - 0.94 * this.noon);
   }
   /** Dot's card keeps off the vine he hangs on or is about to take, and off the light on the water under it */
@@ -219,7 +228,8 @@ export class RoofLeafPiece implements StagePiece {
   }
 
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
-    const v = host.view, x0 = v.x - 20, x1 = v.x + v.w / v.zoom + 20, y0 = v.y - 20, y1 = v.y + v.h / v.zoom + 20, t = host.t, g = ctx.globalAlpha;
+    // (the view's size is in the world's own px: divided by the zoom again, the roof was laid a quarter of a picture past its right side)
+    const v = host.view, x0 = v.x - 20, x1 = v.x + v.w + 20, y0 = v.y - 20, y1 = v.y + v.h + 20, t = host.t, g = ctx.globalAlpha;
     const seen = (x: number, w: number, top: number, foot: number) => x + w > x0 && x - w < x1 && foot > y0 && top < y1;
     // (noon's warmth lies on what is behind the ground, never on the earth, on him or on anybody: the earth stays brown)
     if (layer === 'under') { if (this.warm > 0.01) drawWarmth(ctx, v.x - 40, v.y - 40, v.w + 80, v.h + 80, this.warm); return; }
@@ -229,6 +239,10 @@ export class RoofLeafPiece implements StagePiece {
       return;
     }
     if (layer === 'world') {
+      // (plain smoothing for the roof, as for World 4's falls, w4FallsArt.ts: dark leaves drawn at about their own size; under the game's 'high' they were the
+      //  dearest piece of 6-9, 4.8 ms a frame, 2026-12-23)
+      const fine = ctx.imageSmoothingQuality;
+      ctx.imageSmoothingQuality = 'low';
       // (noon: the whole roof draws up out of the way)
       const lift = LIFT * this.warm * this.warm * (3 - 2 * this.warm);
       if (this.warm > 0) { const i = this.leaves.findIndex((r) => r.kind === 'stuck'); if (i >= 0) drawNoon(ctx, this.leaves[i].light.x, Math.max(y0, this.leaves[i].vine.top - lift - 40), this.leaves[i].waterY, this.warm, x0, x1); }
@@ -243,6 +257,7 @@ export class RoofLeafPiece implements StagePiece {
         if (seen(r.vine.x, 20, y0, this.vines[i].bottomY + 20)) drawRoofVine(ctx, r.vine.x + jog, this.vines[i].bottomY, y0);
         if (seen(r.vine.x, 90, top - 30, top + 130)) drawTie(ctx, r.light.x + jog, top, r.vine.x + jog, this.vines[i].topY - r.vine.top);
       });
+      ctx.imageSmoothingQuality = fine;
       this.sits.forEach((q, i) => {
         if (this.lit[i] <= 0 || !seen(q.x, 130, q.y - 150, q.y)) return;
         // (just lit, he blinks at it, twice, then now and then)

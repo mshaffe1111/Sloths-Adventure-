@@ -52,7 +52,7 @@ const hangs = (p: PieceHost['player']): boolean => !!p.hanging;
 
 export class TheVPiece implements StagePiece {
   readonly kind = 'theV';
-  readonly layers: readonly PieceLayer[] = ['back', 'world', 'front', 'glow'];
+  readonly layers: readonly PieceLayer[] = ['world', 'front', 'glow'];
   readonly now: VNow[];
   /** the dark there is on this stage (zones.ts 'dark'): in it he rests with his eyes over the water. None: he is drawn as by day, no eyes */
   private readonly nights: ReadonlyArray<{ x0: number; x1: number; top: number; bottom: number }>;
@@ -240,7 +240,7 @@ export class TheVPiece implements StagePiece {
     if (!Number.isNaN(wait) && Math.abs(q.v) < 5 && Math.abs(q.x - wait) < THERE + 2) q.dir = to > q.x ? 1 : -1;
     q.rest = Number.isNaN(this.spared) ? q.rest - dt : Math.max(q.rest, V.first);
     // (he has walked along with him, and now they have both stopped: Pokey may notice that, before the first poke of all)
-    if (!this.noticed && !off) {
+    if (!this.noticed && !off && !r.known) {
       if (Math.abs(p.vx) > 40 && Math.abs(q.v) > 40) q.along += dt;
       this.quiet = Math.abs(p.vx) < 5 && (p.grounded || hangs(p)) ? this.quiet + dt : 0;
       if (q.along >= V.along && this.quiet >= V.both) {
@@ -382,10 +382,10 @@ export class TheVPiece implements StagePiece {
     return !!hangs(p) && this.tuck > 0.02 && drawRopeTuck(ctx, p, host.t, this.tuck);
   }
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
-    const v = host.view, x0 = v.x - 90, x1 = v.x + v.w / v.zoom + 90, t = host.t;
-    // (mud lies in the water, behind the roots that stand in it)
-    if (layer === 'back') { for (const q of this.now) for (const m of q.row.mud ?? []) if (m.x1 > x0 && m.x0 < x1) drawMudBank(ctx, m.x0, m.x1, q.w.y); return; }
+    const v = host.view, x0 = v.x - 90, x1 = v.x + v.w + 90, t = host.t;
     if (layer === 'world') {
+      // (a mud bank stands before the legs of the roots over it: behind them it was a stain in the water; READ-2, DIRECT-62)
+      for (const q of this.now) for (const m of q.row.mud ?? []) if (m.x1 > x0 && m.x0 < x1) drawMudBank(ctx, m.x0, m.x1, q.w.y);
       for (const b of this.bark) if (b.is === 'dry' && b.x1 > x0 && b.x0 < x1) drawBark(ctx, Math.max(b.x0, x0), Math.min(b.x1, x1), b.x0, b.x1, b.y);
       for (const b of this.bellies) if (b.x1 > x0 && b.x0 < x1) drawBelly(ctx, b.is, x0, x1, b.x0, b.x1, b.y);
       for (const q of this.now) {
