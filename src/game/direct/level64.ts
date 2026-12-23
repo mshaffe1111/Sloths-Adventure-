@@ -49,6 +49,8 @@ export const KEEL_64 = { x0: 2920, x1: 3160, top: 880 } as const;
 export const PLANKS_64: ReadonlyArray<readonly [number, number, number]> = [[2790, 2920, 320], [2580, 2750, 430], [2830, 2920, 540], [2645, 2790, 648], [2830, 2920, 755]];
 /** the ribs of the great wreck, hanging over two valleys with a hill between: going home he dives under the far one, over the hill, under the near one */
 export const RIBS_64 = { near: [9811, 10061], far: [11031, 11281] } as const;
+/** a piece of the boat's own keel, hung under it: [x0, x1, up of its foot]. Without it he swims home under the ribs and the boat for 5.5 s with a still thumb (wayPace.ts) */
+export const FIN_64 = [9300, 9400, 320] as const;
 /** where the gray wakes, and where its front begins: out of his picture behind the crux's flag */
 export const CRUX_64 = { flag: 3960, at: 5060, /** one more past the keel, before the last dive (the lead, 12-23); too far from the wreck to be reached dry */ last: 1790 } as const;
 /** the narrow roots standing in the two long puddles: from, to, over the water */
@@ -110,7 +112,7 @@ export function build64(s: Setting): DirectLayout {
         ...floors, over(360, 480, 940, DOOR_64.up), over(480, 670, 860, 950), over(360, 720, 675, 765),
         wall(WALLS_64.first),
         over(2150, 2260, 380, 470), over(2150, 2470, 440, 580), over(2150, 2200, 580, 700), over(2470, 2570, 440, 770), over(2375, 2470, 580, 680), over(KEEL_64.x0 - 2, KEEL_64.x1, 250, KEEL_64.top), step, ...(easy ? [over(PLANKS_64[0][0] - 10, KEEL_64.x0, 100, PLANKS_64[0][2])] : []), wall(WALLS_64.stern), ...PLANKS_64.slice(easy ? 1 : 0).map(([x0, x1, up]) => plank(x0, x1, up)),
-        board(1730, 1850), deck(2560, 2930, 1020), board(3890, 4030), deck(4815, 4890, 295), over(6172, 6264, 150, 262), board(5860, 6000), board(7210, 7360), wall(WALLS_64.root), over(8726, 9526, 440, 590), over(8826, 8986, 590, 770), over(RIBS_64.near[0], RIBS_64.near[1], 340, TOP), over(RIBS_64.far[0], RIBS_64.far[1], 300, TOP), board(10476, 10616),
+        board(1730, 1850), deck(2560, 2930, 1020), board(3890, 4030), deck(4815, 4890, 295), over(6172, 6264, 150, 262), board(5860, 6000), board(7210, 7360), wall(WALLS_64.root), over(8726, 9526, 440, 590), over(8826, 8986, 590, 770), over(FIN_64[0], FIN_64[1], FIN_64[2], 440), over(RIBS_64.near[0], RIBS_64.near[1], 340, TOP), over(RIBS_64.far[0], RIBS_64.far[1], 300, TOP), board(10476, 10616),
         board(13956, 14096), over(12206, 12326, 262, 352), over(12326, 12926, 300, 430), over(12566, 12786, 560, 780), over(15246, 15426, 330, 780),
       ],
       flags: [...outFlags, ...homeFlags], water, petals: OUT.map(([x, up]) => ({ ...f(x, up), n: 1 })),
