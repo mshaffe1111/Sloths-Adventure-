@@ -330,6 +330,16 @@ export const DOT_LINES: readonly DotLineRow[] = [
   ["say.5-1.end", "5-1", "stage hint", "story", "It's set for two.", "It's set for two.", null, null, null],
   ["say.5-1.end.dot", "5-1", "stage hint", "story", "We're not staying.", "We're not staying.", null, null, null],
   // (5-2 "Manners", direct/level52.ts: the lead's words, 12-22, reference/handoffs/briefs-1222/direct-52.txt)
+  // (6-3 "Root to Root", direct/level63.ts: the lead's words, 12-23, reference/handoffs/briefs-1223/direct-63.txt; arch and breath from his GO)
+  ["say.6-3.rock", "6-3", "stage hint", "story", "That rock yawned at me.", "That rock yawned at me.", null, null, null],
+  ["say.6-3.yawn", "6-3", "stage hint", "story", "I'm not tired. I'm... haaah. Stop that!", "I'm not tired. I'm... haaah. Stop that!", null, null, null],
+  ["say.6-3.turtle", "6-3", "stage hint", "story", "He'll hold you. He won't hold you long.", "He'll hold you. He won't hold you long.", null, null, null],
+  ["say.6-3.heron", "6-3", "stage hint", "story", "Down for the fish. Up to swallow.", "Down for the fish. Up to swallow.", null, null, null],
+  ["say.6-3.caiman", "6-3", "stage hint", "story", "Not the end with the teeth.", "Not the end with the teeth.", null, null, null],
+  ["say.6-3.arch", "6-3", "stage hint", "move", "Low branch! Up and hang!", "Low branch! Up and hang!", null, null, null],
+  ["say.6-3.run", "6-3", "stage hint", "story", "Is that... are they RUNNING?", "Is that... are they RUNNING?", null, null, null],
+  ["say.6-3.breath", "6-3", "stage hint", "info", "She breathes in...", "She breathes in...", null, null, null],
+  ["say.6-3.calf", "6-3", "stage hint", "story", "There's always one who's late.", "There's always one who's late.", null, null, null],
   ["say.5-2.start", "5-2", "stage hint", "story", "I'd only sit for a minute.", "I'd only sit for a minute.", null, null, null],
   ["say.5-2.start.dot", "5-2", "stage hint", "story", "You'd be a chair. Forever.", "You'd be a chair. Forever.", null, null, null],
   ["say.5-2.look", "5-2", "stage hint", "story", "They're very quiet, for chairs.", "They're very quiet, for chairs.", null, null, null],
