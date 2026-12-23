@@ -1,0 +1,8 @@
+import '../../src/game/headlessDom.ts';
+import { firstTimer, taughtBefore } from '../inspect/firsttimer.ts'; import { CAST_BOTS } from '../inspect/castBots.ts';
+import { setDifficulty } from '../../src/game/difficulty.ts';
+const stage='5-7',setting='normal'; setDifficulty(setting as any);
+for (const seed of [1,5,9]) { let got:any[]=[]; let trail:string[]=[]; let id:any=null;
+ firstTimer(stage, seed, (CAST_BOTS as any).adult[setting], { cap:1200, dotSetting:true, knows:[...new Set([...taughtBefore(stage,setting as any),'double','jump','glide'])], realInput:true,
+  onFrame:(sim:any)=>{ got=sim.e.currentStage.checkpoints.filter((c:any)=>!c.reached).map((c:any)=>`${Math.round(c.x)},${Math.round(c.y)}`); const p=sim.p; if (p.y<1560&&p.y>1100&&p.x<1900&&p.grounded&&sim.e.standingOnId!==id) { id=sim.e.standingOnId; trail.push(`${Math.round(p.x)},${Math.round(p.y)}@${sim.t.toFixed(0)}`);} } } as never);
+ console.log(seed,'flags not touched:',got.join(' | '),'| trail',trail.join(' ')); }
