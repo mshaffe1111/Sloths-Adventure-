@@ -1,7 +1,7 @@
 """8-10, THE MONARCH: how near do you let her come? (SCOUT-W7, 12-23) A model of round 1's numbers, not game code.   python3 monarch_check.py
 Awake she comes to him in the dark at COME px/s from FAR away. Dot's feathers go up at FEATHERS px. Both thumbs off, and SHUT s later his eyes
-are shut: she hangs herself up on the nearest perch (one every PERCH px) and stays. He looks LOOK s, opens his eyes, and has one BREATH to get
-beside her: run, and HOP s to get up to her bough. If she is within TOUCH before his eyes are shut she lifts him off: that is the loss."""
+are half shut, which is enough for her: she hangs herself up on the nearest perch (one every PERCH px) and stays. At 2.0 s he sees her; he opens his eyes, and has one BREATH to get
+beside her: run, and HOP s to get up to her bough. If she is within TOUCH before that she lifts him off: that is the loss."""
 import random
 FAR, COME, FEATHERS, SHUT, PERCH, TOUCH, RUN, HOP, BESIDE, OPEN = 900, 200, (650, 480, 330), .6, 160, 40, 285, .6, 60, .2
 HANDS = (('child', .5, .16), ('ordinary', .3, .08), ('sure', .2, .04))

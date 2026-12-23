@@ -19,6 +19,7 @@ SCOUT-W7, Wed 12-23. **Words first, no toy yet. Nothing is built until Matt has 
 ## The rule
 **Eyes open, he can move, and he can't see her. She comes. Eyes shut, he sees her, and she stops.**
 She was told to stop him, and she does it softly: if she reaches him awake, she picks him up by the scruff and carries him back. **But she has never in her life touched anybody who was asleep.** So when he shuts his eyes she hangs herself up on the nearest bough, quite still, and waits.
+**The clock is the one World 8 is learning already** (`briefs-1223/eng-w8sleep.txt`, DIRECT-59 is building that toy): thumbs off, 0.6 s his eyes are half shut, 2.0 s he is asleep. **At half shut she stops. Asleep, he sees her.** So letting go saves him quickly, and looking takes the whole two seconds.
 When he opens them she needs one breath to let go again: **2.0 s, Easy 2.5.** In that breath he has to be hanging beside her.
 
 **A bat and a sloth are the only two in the forest who sleep upside down.** That is the picture the whole fight goes toward: two of them, on one bough, side by side, the wrong way up.
@@ -34,7 +35,7 @@ When he opens them she needs one breath to let go again: **2.0 s, Easy 2.5.** In
 **How he knows how near, awake, in the dark: Dot's three feathers.** She sits on his head, facing backward. One goes up at 650 px, two at 480, three at 330. She talks all the while, faster and faster, and at the third she stops. With the sound off it is feathers, and the fireflies going out one after another where something passes.
 (In the scene right after this fight she shouts "Look at my three feathers!" *(built)*. Now we have.)
 
-CHECKED, one approach at 200 px a second, eyes shut 0.6 s after the last thumb is off, 4,000 tries a hand:
+CHECKED, one approach at 200 px a second, half shut 0.6 s after the last thumb is off, 4,000 tries a hand:
 | Normal | lets go at the first feather | at the second | at the third | at the third, but hangs on up to 1.4 s |
 |---|---|---|---|---|
 | child (0.5 s) | gets there 1 in 100 | 50 | **97** | 24, and taken 76 |
@@ -86,7 +87,7 @@ The page is his rest: about 3 s, nothing can happen in it. No petal is ever ment
 
 ### Round 3: be there first (pages 7 to 9)
 - The dark is getting thin. She is tired, and doesn't stop for him any more: she flies her round, from perch to perch, always the same one, five of them. **Eyes shut, he sees the round and where she is on it.** Awake he hears her pass.
-- So now he doesn't go to her. He goes where she is **going to be,** hangs himself up, and shuts his eyes. If they are shut when she comes, she takes the place beside him. If they are open, she takes him.
+- So now he doesn't go to her. He goes where she is **going to be,** hangs himself up, and shuts his eyes. If they are shut (half is enough) when she comes, she takes the place beside him. If they are open, she takes him.
 - **The choice:** the next perch, with hardly time to get there; or the one after, and a long wait with your eyes shut and wings coming.
 - For two rounds he shut his eyes to stop her. **Now he shuts them so that she will come.**
 - **Tries lost:** child 2, grown-up 0.8.
@@ -110,7 +111,7 @@ The next scene begins "The Monarch was gone, and the fireflies came back one at 
 
 ## On the phone
 - **Asleep the view opens, awake it closes.** Upright 440 px across is right for awake. Asleep it has to show about 1,400: small points of light, no figures but the two. **That change happens with his eyelids, never as a camera move.** Whether the engine can do it without a stutter, twenty times in a fight, is the first thing to try.
-- **Letting go:** both thumbs off counts at once, as at the blooms; shut at 0.6 s, fully asleep at 2.0 s. A thumb laid down opens his eyes at once. The setting "Rest a thumb to sleep" must work here too: a thumb that lies still for 0.6 s counts.
+- **Letting go:** the sleep toy's piece, with two things more: a bloom is always near enough in this wood, and he may be hanging, not only standing. A thumb laid down opens his eyes at once. The setting "Rest a thumb to sleep" must work here too: a thumb that lies still for 0.6 s stops her.
 - **A phone call or the app going away is a pause,** never a letting go.
 - **Loud and quiet:** wingbeats get softer as she gets nearer, not louder. Everything has its picture too: feathers, fireflies going out, a leaf that turns over.
 
@@ -141,6 +142,6 @@ One that lets go at the third feather, one at the first, one that never lets go;
 ## Where I would push back on myself
 - **Once you know "the third feather", round 1 is solved.** I think that is right for a first round. If it is dull for a grown-up, the feathers go up unevenly in round 2, and Dot apologises.
 - **Is she frightening?** Something you can't see, coming up behind you, for a child of seven. The first time must be funny. If the toy frightens, let her hum.
-- **Lifting both thumbs under pressure, again and again,** may simply be tiring. Nine times is about the most I'd ask. If hands say so, six pages.
+- **Lifting both thumbs under pressure, again and again,** may simply be tiring. Nine times is about the most I'd ask, and nine looks are eighteen seconds of black. If hands say so, six pages.
 - **Round 3 is the hardest to understand.** If the round can't be read in one look, she flies three perches and not five.
 - **The nine pages only work if the nine levels do.** They are written for SCOUT-W6's plans as they stand. If Matt changes a level, a page changes with it.
