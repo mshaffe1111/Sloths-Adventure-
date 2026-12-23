@@ -1,0 +1,25 @@
+# 7:27:43 PM load 3.65 5.82 4.59 | w43 4-3 412x915 r1
+SPIREPROF 4-3-412x915-x1-q0 card=false frames=628 fps=24.75 work p50=33.1 p95=50.2 max=75 draw p95=49.6 gaps>50=75 worstGap=91.7 quality=0 hero={"x":1781,"y":1800,"zoom":0.9363636363636364}
+# 7:28:21 PM load 2.98 5.42 4.50 | main49 4-9 412x915 r1
+SPIREPROF 4-9-412x915-x1-q0 card=false frames=769 fps=29.62 work p50=20.8 p95=33.1 max=41 draw p95=32.3 gaps>50=1 worstGap=50.1 quality=0 hero={"x":3361,"y":2400,"zoom":0.9363636363636364}
+# 7:28:59 PM load 2.27 4.93 4.38 | head49 4-9 412x915 r1
+SPIREPROF 4-9-412x915-x1-q0 card=false frames=687 fps=27.33 work p50=26.8 p95=50 max=78.9 draw p95=49.1 gaps>50=53 worstGap=83.6 quality=0 hero={"x":1721,"y":2400,"zoom":0.9363636363636364}
+# 7:29:37 PM load 2.52 4.71 4.33 | w43 4-3 915x412 r1
+SPIREPROF 4-3-915x412-x1-q0 card=false frames=538 fps=21.11 work p50=40.1 p95=58.8 max=87.6 draw p95=58.2 gaps>50=228 worstGap=99.7 quality=0 hero={"x":1781,"y":1800,"zoom":0.762962962962963}
+# 7:30:16 PM load 2.23 4.40 4.24 | main49 4-9 915x412 r1
+SPIREPROF 4-9-915x412-x1-q0 card=false frames=775 fps=29.82 work p50=19.8 p95=32.3 max=37.2 draw p95=31.7 gaps>50=3 worstGap=50.3 quality=0 hero={"x":3361,"y":2400,"zoom":0.762962962962963}
+# 7:30:55 PM load 1.86 4.04 4.12 | head49 4-9 915x412 r1
+SPIREPROF 4-9-915x412-x1-q0 card=false frames=751 fps=28.78 work p50=27.5 p95=44.8 max=57.6 draw p95=44 gaps>50=36 worstGap=80.6 quality=0 hero={"x":1721,"y":2326,"zoom":0.762962962962963}
+# 7:31:34 PM load 2.42 3.97 4.10 | w43 4-3 412x915 r2
+SPIREPROF 4-3-412x915-x1-q0 card=false frames=633 fps=24.8 work p50=32.7 p95=51 max=89.3 draw p95=50.1 gaps>50=88 worstGap=109 quality=0 hero={"x":1781,"y":1800,"zoom":0.9363636363636364}
+# 7:32:13 PM load 2.77 3.92 4.08 | main49 4-9 412x915 r2
+SPIREPROF 4-9-412x915-x1-q0 card=false frames=776 fps=29.89 work p50=19.4 p95=31.3 max=43.5 draw p95=30.8 gaps>50=3 worstGap=51.3 quality=0 hero={"x":3361,"y":2400,"zoom":0.9363636363636364}
+# 7:32:52 PM load 2.31 3.68 3.99 | head49 4-9 412x915 r2
+SPIREPROF 4-9-412x915-x1-q0 card=false frames=631 fps=25.17 work p50=26.1 p95=57.1 max=75.3 draw p95=56.4 gaps>50=107 worstGap=84.3 quality=0 hero={"x":3361,"y":2400,"zoom":0.9363636363636364}
+# 7:33:29 PM load 1.67 3.36 3.87 | w43 4-3 915x412 r2
+SPIREPROF 4-3-915x412-x1-q0 card=false frames=594 fps=23.39 work p50=35.8 p95=54.5 max=71.3 draw p95=53.9 gaps>50=132 worstGap=75.5 quality=0 hero={"x":1781,"y":1800,"zoom":0.762962962962963}
+# 7:34:07 PM load 1.90 3.25 3.81 | main49 4-9 915x412 r2
+SPIREPROF 4-9-915x412-x1-q0 card=false frames=768 fps=29.73 work p50=20.3 p95=31.8 max=41.9 draw p95=31.4 gaps>50=2 worstGap=51.1 quality=0 hero={"x":3361,"y":2400,"zoom":0.762962962962963}
+# 7:34:46 PM load 1.58 3.02 3.72 | head49 4-9 915x412 r2
+SPIREPROF 4-9-915x412-x1-q0 card=false frames=709 fps=28.17 work p50=27.8 p95=46.2 max=66.2 draw p95=45.5 gaps>50=44 worstGap=69.2 quality=0 hero={"x":1721,"y":2382,"zoom":0.762962962962963}
+DONE

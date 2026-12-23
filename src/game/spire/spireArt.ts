@@ -233,8 +233,15 @@ function drawWash(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireView, yA:
     g.fillRect(0, 0, 1, 512);
   }
   const k = v.k, L = Math.round((v.axis - s.r) * k), w = Math.round((v.axis + s.r) * k) - L, tall = s.foot - s.top, y0 = Math.max(yA, s.top), y1 = Math.min(yB, s.foot);
-  if (y1 > y0) ctx.drawImage(wash, 0, ((y0 - s.top) / tall) * 512, 1, Math.max(0.5, ((y1 - y0) / tall) * 512), L, Math.round((y0 - v.camY) * k), w, Math.round((y1 - y0) * k));
+  if (y1 <= y0) return;
+  // (its steps are a 512th of the way up, each far too faint to see: copied plainly, not smoothed over half the view)
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(wash, 0, ((y0 - s.top) / tall) * 512, 1, Math.max(0.5, ((y1 - y0) / tall) * 512), L, Math.round((y0 - v.camY) * k), w, Math.round((y1 - y0) * k));
+  ctx.imageSmoothingEnabled = true;
 }
+/** its slices are this much wider than the wall's (a side then strays under a px and a half from the curve, on a thing with no long line but
+ *  the carved course), and a shade fainter than this is not laid */
+const FACE_SLICE = 1.6, FACE_DARK = 0.07;
 /** the things in the wall in view, each in slices, then its shade over it, inside its own shape */
 function drawFaces(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireView, b: { pic: Pic; dark: Pic }): void {
   const half = Math.PI / 2, c = circ(s), u0 = stripU(s, v.centre), k = v.k;
@@ -244,10 +251,10 @@ function drawFaces(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireView, b:
     // (the turn of it nearest the front)
     const off = ((((f.u - u0 + c / 2) % c) + c) % c) - c / 2, a0 = (off - w / 2) / s.r, a1 = Math.min(half, (off + w / 2) / s.r);
     for (let a = Math.max(-half, a0); a < a1 - 1e-6; ) {
-      const e = Math.min(a1, a + sliceWidth(a, s.r, TILT_SIN, k)), u = sx + (a - a0) * s.r * TS, uw = Math.max(0.5, (e - a) * s.r * TS), x0 = rx(s, v, a), x1 = rx(s, v, e), y0 = (top - v.camY - rise(s.r, a)) * k, y1 = (top - v.camY - rise(s.r, e)) * k;
+      const e = Math.min(a1, a + sliceWidth(a, s.r, TILT_SIN, k) * FACE_SLICE), u = sx + (a - a0) * s.r * TS, uw = Math.max(0.5, (e - a) * s.r * TS), x0 = rx(s, v, a), x1 = rx(s, v, e), y0 = (top - v.camY - rise(s.r, a)) * k, y1 = (top - v.camY - rise(s.r, e)) * k;
       shearStamp(ctx, b.pic, u, uw, sh, x0, x1, y0, y1, h * k, sy);
       const dark = darkAt(Math.sin((a + e) / 2));
-      if (dark > 0.02) { ctx.globalAlpha = dark; shearStamp(ctx, b.dark, u / 2, uw / 2, sh / 2, x0, x1, y0, y1, h * k, sy / 2); ctx.globalAlpha = 1; }
+      if (dark > FACE_DARK) { ctx.globalAlpha = dark; shearStamp(ctx, b.dark, u / 2, uw / 2, sh / 2, x0, x1, y0, y1, h * k, sy / 2); ctx.globalAlpha = 1; }
       a = e;
     }
   }
