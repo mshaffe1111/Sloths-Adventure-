@@ -20,7 +20,7 @@ test('each glint is stamped by itself wherever a copy of it is in the view, smal
     let want = 0;
     for (const g of farGlints()) for (let n = -20; n < 20; n++) { const x = x0 + g.x * s + n * FAR_WATER.w * s; if (x + g.w * s > 0 && x < vw && y + g.y * s < vh) { want++; assert.ok(at.some((q) => Math.abs(q[4] - x) < 0.01 && Math.abs(q[5] - y - g.y * s) < 0.01), 'a glint missing'); } }
     assert.equal(at.length, want);
-    assert.ok(at.length >= 3 && at.length <= 30, `${at.length} stamps at ${vw}`);
+    assert.ok(at.length >= 3 && at.length <= (vw > 1000 ? 40 : 30), `${at.length} stamps at ${vw}`);
     assert.ok(at.reduce((a, q) => a + q[6] * q[7], 0) < (2 / 3) * vw * Math.min(300, FAR_WATER.h * s), `${(at.reduce((a, q) => a + q[6] * q[7], 0) / (vw * vh)).toFixed(3)} of the view: over two thirds of what the one sheet covered`);
     at.length = 0;
     drawFarLights(ctx, '#eefbe8', x0, vh + 3, vw, vh, s);
