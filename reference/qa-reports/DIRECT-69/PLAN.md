@@ -32,21 +32,21 @@ Every level before gave him one thing to do. Here a leaf opens and he has to see
 | Leaf | The light shows | He | What goes wrong | Can he skip it? |
 |---|---|---|---|---|
 | 1 swim | deep clear water, 740 px of it | drops in and goes, the dark at his heels | he looks back, or swims for petals | too wide for a double jump and the leaf (about 640, my sum) |
-| 2 run across | two backs, 142, 132 and 140 px apart, each holds 2.2 s | hop, hop, off | he stops on one. In the dark the spear comes up in the gaps | the same: 632 px. The spear is why he wants the light |
+| 2 run across | two backs, 142, 132 and 140 px apart, each holds 2.2 s | hop, hop, off | he stops on one. In the dark the spear comes up in the gaps | the same: 622 px. The spear is why he wants the light |
 | 3 hang still | a pale root with a tree on it | under, and on; or, if the light has gone, still. An inch short | he creeps while the V is under him | the tree goes up out of the picture |
-| 4 fly | nothing. Water | the long one, 425 px, to the last vine | he lets go too low, or lets his thumb up | from the step, 865 px of water |
+| 4 fly | nothing. Water | the long one, 425 px, to the last vine | he lets go too low, or lets his thumb up | from the step, about 870 px of water |
 
-- **Counted:** with the leaves switched off in their heads, two bots of two never get past the first. In the 15 Normal runs, 8 of the 9 tries lost are at leaf 3 (two of the three slow children, and the middle bot); one in beat 3.
+- **Counted:** with the leaves switched off in their heads, two bots of two never get past the first. In the 15 Normal runs, 7 of the 8 tries lost are at leaf 3 (the slow child in two runs of three, the middle bot in two of three); one is in beat 3.
 - **So leaf 3 bites, and 1, 2 and 4 do not cost a bot anything.** They read everything and never hesitate. A child will. How much, I can't say: the shared hand doesn't swim. If 1 and 2 turn out free, my knobs are the leaf's shutting time and the backs' hold.
 - **It isn't 6-8's crux:** there he hangs from one thing to the next. Here only one of the four is a glide. It is also not one long breath: there is wood to stand on between 2 and 3, and between 3 and 4.
 - **"In view from the flag" is not true here, on purpose.** He sees one question at a time, in full light, from the vine. Your brief asked for four vines in view; I would give that up for this.
 
 ## Length, ground, flags
-- **2:07 to 2:09 for the quickest on Normal, 2:05 on Easy, 3:09 to 3:17 for the slow child.** Over the floor, short of your 2:20. The good line's petals and the brave way will add some; if not, beat 6 gets two more roots. Never a wait.
+- **2:07 to 2:09 for the quickest on Normal, 2:05 to 2:06 on Easy, 3:09 to 3:17 for the slow child.** Over the floor, short of your 2:20. The good line's petals and the brave way will add some; if not, beat 6 gets two more roots. Never a wait.
 - **Height line** (x:up): 0:330 330:236 540:150 740:66 1490:66 3130:130 3330:200 3660:66 5254:66 5634:150 5784:240 6084:66 7110:246 7410:160 7580:66 9486:66 10172:40 10492:62 11054:58 11868:140 12218:236 12368:66 13328:66 15288:130 15438:66 16394:66 16734:104 17034:66 18716:66 18886:136 19056:66 19814:136 19984:66 21117:66 22597:66.
 - **Flat at one height for 500 px or more: 18%.** The longest is 1,220, at the end, over the bell. I break the others up as I dress it: today it is too many plain banks at 66.
 - **Two roads:** beat 2 (hop the roots or swim), beat 3 (fly or swim the light), beat 5 (over the backs or, late, back to the root), 7 (swim or hop).
-- **Flags:** 13. One in the MIDDLE of the crux (18,776), because it is 4,100 px long. The widest gap is 2,451 px, 151 over your limit; I move one.
+- **Flags:** 13. One in the MIDDLE of the crux (18,776), because it is about 4,000 px long. The widest gap is 2,451 px, 151 over your limit; I move one.
 
 ## The brave way
 Beat 3: leave the leaves shut and glide the row in the dark, off the high bank. The best petals hang there, and you only see them by their own little light. *(Matt's pitch.)* No find lives in 6-9.
@@ -84,7 +84,7 @@ No teaching card anywhere. Dot is away, and `dotAway` is on.
 
 ## Rough, or a risk
 - **Upright, can he see the landing before he lets go?** The leaf's page says the view eases wider for the next vine. In the crux he also has to see the backs and the root. That is the first thing I look at.
-- **Eleven vines before the crux ends the surprise.** Each one must show somebody different, or by the sixth it is only a door handle. That is why the pictures in 3 matter more than any number here.
+- **Ten vines before the crux can wear the surprise out.** Each one must show somebody different, or by the sixth it is only a door handle. That is why the pictures in 3 matter more than any number here.
 - **The third leaf in the crux and beat 7b are the same ask twice.** 7b teaches it, with a flag right before. If it feels like a repeat, 7b keeps the root and loses the V.
 
 ## After GO
