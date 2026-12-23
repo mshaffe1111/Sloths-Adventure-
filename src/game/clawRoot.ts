@@ -101,6 +101,14 @@ export function clawGrown(r: ClawRoot, stilts: readonly StiltRoot[], platforms: 
   }
   return out;
 }
+/** a stump taller than this is a tree to him (his best jump rises 186 px, Easy): wood and picture both go on up, into the first storey over it, or out of the picture
+ *  as a trunk does (the lead, 11:58 AM, 12-23: a fall from above never lands inside a tree) */
+export const TREE_TALL = 200, TREE_TOP = -600;
+export function treeUp(r: Pick<ClawRoot, 'y'>, q: { x0: number; x1: number; up: number }, platforms: readonly StiltBox[]): number {
+  if (q.up <= TREE_TALL) return q.up;
+  const over = platforms.filter((p) => p.type === 'solid' && p.x < q.x1 && p.x + p.width > q.x0 && p.y + p.height <= r.y - TREE_TALL).map((p) => p.y + p.height);
+  return r.y - Math.max(TREE_TOP, ...over);
+}
 /** a stilt no root should hang from, in words */
 export const stiltFaults = (rows: readonly StiltRoot[]): string[] => rows.flatMap((s) => [
   ...(s.bare ? [`the stilt at x ${Math.round(s.x)}: its top, y ${Math.round(s.top)}, is bare in the open: leave \`top\` out and it runs up out of the picture, or bring it up into a floor`] : []),

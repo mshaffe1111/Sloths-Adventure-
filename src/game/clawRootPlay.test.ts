@@ -224,3 +224,14 @@ test('the level check flies a second jump to an underside where the engine makes
   }
   assert.ok(made >= 3 && not >= 3, `the row proves nothing: ${made} only by a second jump, ${not} out of reach`);
 });
+test('a tall stump is a tree: solid as high as it is drawn, to the first storey over it or out of the picture; a short one stays as laid', () => {
+  const T = clawClimbRow('normal'), L = clawClimbLayout('normal'), row = { x0: 1100, x1: 1500, y: 60, roll: true as const, grows: 'left' as const, stumps: [{ x0: 1200, x1: 1260, up: 300 }, { x0: 1350, x1: 1400, up: 90 }] };
+  const lay = (floors: Array<{ x0: number; x1: number; y: number; thin: number }>) => layDirect(threadFixtureLevel(CLAW_CLIMB_TOY), { ...L, beats: [...L.beats, { name: 'one more', x0: 0, x1: T.width, clawRoots: [row], stiltRoots: [{ x: 1080 }], floors }] }, 'normal');
+  const wood = (st: ReturnType<typeof lay>, x: number) => { const p = st.platforms.find((q) => q.art === 'claw' && q.x === x && q.y < 60)!; return [p.y, p.y + p.height]; };
+  for (const [floors, top] of [[[], -600], [[{ x0: 1150, x1: 1450, y: -420, thin: 34 }], -386], [[{ x0: 1150, x1: 1450, y: -420, thin: 34 }, { x0: 1190, x1: 1300, y: -204, thin: 34 }], -170], [[{ x0: 1300, x1: 1500, y: -420, thin: 34 }], -600]] as const) {
+    const st = lay([...floors]);
+    assert.deepEqual(wood(st, 1200), [top, 98]); assert.deepEqual(wood(st, 1350), [-30, 98]);
+    assert.equal(st.clawRoots!.at(-1)!.stumps![0].up, 60 - top, 'the picture is told');
+  }
+  assert.equal(row.stumps[0].up, 300, 'the row he wrote is left alone');
+});
