@@ -3,6 +3,16 @@
 **STATE:** DONE, 12-22. Code head cb125f98e74a16d253bf1d7c0f7034a23a9c73fa (this report is the commit after it). ENG-W5JOIN has it for J5.
 **EXACT NEXT STEP:** none in this lane; what is left is under Owed.
 
+## 5-4's look, the lead's five faults (12-22, written 7:00 PM ET)
+Matt rejected 4-9 as thrown together; the lead sent 5-4 back with five faults. Stills: `look54/` (all-upright, all-sideways: before and after at the same seconds of the same play; after-upright-final: with the level mist; easy-upright, easy-sideways: a whole Easy play).
+- **The band over the pit**: `protoArt.ts` drawGround shaded a pit from lip to lip down to a low pier's top, over open air. World 5 no longer shades a pit with no floor under it (`openBeside`).
+- **The leaves** (`w5PadsLook.ts`): open = his glide leaf, deep green, pale rim; folding = yellow; shut = small and dark; HIS NEXT (`W5Pads.hisNext`) = a gold rim and a soft gold light, always onward (tested over every leaf, planted RED with the old rule). A haze behind the leaves only; a lit lantern on the far bark; webs he is not at stand back.
+- **The camera** (`Box.foot`, `PADS.foot` 0.71): upright, the lowest leaf stands 71% down the view; the far bark comes in as soon as it fits.
+- **Nothing hangs on nothing**: every bough of 5-4 hangs by silk (`Floor.hung`), two mossy stumps for the lump of earth (`Floor.stumps`), the vines come down from over the screen.
+- **The climbs, every World 5 stage**: World 5's own painted trunk (`w5Art.ts` drawW5Trunk), its light by `barkAt`. Looked at in 5-1, 5-2, 5-3 upright.
+- **The pit's dark** is ENG-LIGHT's (`w5GapMist.ts` LOW), told where the webs hang (`W5Play.webSpans`).
+- Method: a play's still every 3 s, laid beside the same second of the old one, shows what a single still hides (the camera jumping at 52 s, the mark behind him at 57 s).
+
 ## For the level builder (read first): each piece, one row, its limits, what must never be set
 Rows on a `DirectLayout` beat (`src/game/direct/lay.ts`); rules, numbers and faults in `src/game/w5Pads.ts`; worked rows to copy in
 `src/game/direct/webHarness.ts`. The maker THROWS on a bad row and says why. Numbers are the rule: never change them for one level.
