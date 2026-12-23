@@ -91,6 +91,8 @@ import { friendPlatforms, friendsFaults, type FriendsLaid, type FriendsRow } fro
 import { layPicture, type PictureLaid, type PictureRow } from '../pieces/picturePiece.ts';
 import { ceilingFaults, type CeilingRow } from '../ceilingStone.ts'; // (ENG-W6LIGHTS)
 import { layCeiling, type CeilingLaid } from '../pieces/ceilingPiece.ts'; // (ENG-W6LIGHTS)
+import { treeFaults, type NightTreeRow } from '../nightTree.ts'; // (ENG-W6LIGHTS)
+import { layNightTree, type NightTreeLaid } from '../pieces/nightTreePiece.ts'; // (ENG-W6LIGHTS)
 import { chairWallFaults, loneChairFaults, type ChairRow, type ChairWallRow } from '../chairWall.ts'; // (ENG-W6LIGHTS)
 import { layChair, layChairWall, type ChairLaid, type ChairWallLaid } from '../pieces/chairWallPiece.ts'; // (ENG-W6LIGHTS)
 import { faceFaults, layFace, type FaceLaid, type FaceRow } from '../faceStone.ts';
@@ -764,6 +766,8 @@ export interface Beat extends Omit<FeastBeat, 'cloths'>, Omit<RudeBeat, 'cloths'
   /** (ENG-W6LIGHTS) CEILINGS THAT STOP HIS HEAD (ceilingStone.ts): a row is one floor of heavy stones, 'Fpp': p plain, F a face that opens a breath after a knock or a tread, o a hole.
    *  Checked: ceilingFaults (a floor under every stone, a storey he can hop or one he can't, no other floor in it) */
   ceilings?: CeilingRow[];
+  /** (ENG-W6LIGHTS) THE TREE THAT WON'T GO TO BED (nightTree.ts), one screen, one a level. Checked: treeFaults (both ends, a gap on every storey, a hollow each and one for him, 40 px on the lowest phone) */
+  nightTree?: NightTreeRow;
   /** CARVED WALLS he goes into and plays (pieces/picturePiece.ts PictureRow): one row is a wall, its picture (pictures/kinds.ts) and the real
    *  stone that falls when it is done */
   pictures?: PictureRow[];
@@ -1146,6 +1150,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   const lunch: LunchRow[] = [], sitters: SitRow[] = []; // (ENG-W6BASKET)
   const theV: VRow[] = []; // (ENG-W6A)
   let dug: DugHall | undefined; // (ENG-W6LIGHTS)
+  let nightTree: NightTreeLaid | undefined; // (ENG-W6LIGHTS)
   const digs: Dig[] = [], dotRows: DotRow[] = [], jacks: JackRow[] = [], bells: BellRow[] = [], prints: PrintRow[] = []; // (ENG-W6MUD)
   const tides: TideLaid[] = [], wheels: WheelLaid[] = [], buckets: BucketLaid[] = [], lookAlong: LookAlongRow[] = [], thorns: ThornRow[] = []; // [ENG-W6TIDE]
   const roofs: RoofLeaf[] = [], inDark: InDark[] = []; // (ENG-W6LEAF)
@@ -1263,6 +1268,12 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
       faces.push(layFace(f, (q) => { const pl = { id: pid++, ...q } as Platform; platforms.push(pl); return pl; }, f.after !== undefined ? faceIds.get(f.after) : undefined));
     }
     for (const q of b.pictures ?? []) pictures.push(layPicture(q, (p) => { const pl = { id: pid++, ...p } as Platform; platforms.push(pl); return pl; }));
+    // [ENG-W6LIGHTS] the tree of night animals
+    if (b.nightTree) {
+      const bad = [...treeFaults(b.nightTree), ...(nightTree ? ['a second night tree: the view holds one'] : [])];
+      if (bad.length) throw new Error(`direct level ${config.id}: beat '${b.name}': ${bad.join('; ')}`);
+      nightTree = layNightTree(b.nightTree, (p) => { platforms.push({ id: pid++, type: 'solid', art: 'kit', ...p } as Platform); return pid - 1; });
+    }
     // [ENG-W6LIGHTS] ceilings that stop his head
     for (const r of b.ceilings ?? []) {
       const bad = ceilingFaults(r, L.beats.flatMap((q) => q.floors ?? []), L.beats.flatMap((q) => q.ceilings ?? []));
@@ -2055,7 +2066,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     config: { ...config, levelWidth: L.width, levelHeight: L.height, ...(setting === 'easy' && config.countSet ? { targetCount: heldEasyGoal(config.targetCount) } : {}) }, trees: [], platforms, vines, ropes, enemies, boss: null, collectibles,
     spawnX: L.spawn.x, spawnY: L.spawn.floor, exitTotemX: L.exit.x, exitTotemY: L.exit.floor, checkpoints: L.flagsMet ? checkpoints : checkpoints.sort((a, b) => a.x - b.x),
     ...(quiet.length ? { quiet } : {}), ...(zones.length ? { zones } : {}), ...(lamp.length ? { lamp } : {}), ...(panels.length ? { panels } : {}), ...(claw.stretches.length ? { claw } : {}), ...(horns.length ? { horns: horns.sort((a, b) => a - b) } : {}), ...(winches.length ? { winches } : {}), ...(notches.length ? { notches } : {}), ...(views.length ? { views } : {}), ...(winchGates.length ? { winchGates } : {}), ...(L.sky ? { sky: L.sky } : {}), ...(hungRows.length ? { hung: hungRows.map((h) => ({ x0: h.x0, x1: h.x1, y: h.y, line: h.line })) } : {}), ...(gorge.faces.length || gorge.lips.length || gorge.mists.length ? { gorge } : {}), ...(cascades.length ? { cascades } : {}), ...(shows.length ? { shows } : {}), ...(feathers.length ? { feathers } : {}), ...(sprays.length ? { sprays } : {}), ...(sprays.length || dives.length ? { updrafts: dives.length ? [...updrafts, ...dives.map(wakeDraft)] : updrafts } : {}), ...(dives.length ? { dives } : {}), ...(moss.length ? { moss } : {}), ...(slideRocks.length ? { slideRocks } : {}), ...(edgeExit ? { edgeExit } : {}), ...(gaits.length ? { gaits } : {}), ...(L.waterY !== undefined ? { waterY: L.waterY } : {}), ...(safeWater.length ? { safeWater } : {}), ...(looks.length ? { looks } : {}),
-    ...(L.clocks?.length ? { clocks: L.clocks } : {}), ...(threads.length ? { threads } : {}), ...(fuses.length ? { fuses } : {}), ...(eyes.length ? { eyes } : {}), ...(parades.length ? { parades } : {}), ...(halls.length ? { halls } : {}), ...(friends.length ? { friends } : {}), ...(faces.length ? { faces } : {}), ...(chairWalls.length ? { chairWalls } : {}), ...(loneChairs.length ? { loneChairs } : {}), ...(ceilings.length ? { ceilings } : {}) /* (ENG-W6LIGHTS) */, ...(pictures.length ? { pictures } : {}), ...(L.gray ? { gray: true as const } : {}), ...(frogLines.length ? { frogLines } : {}), ...(walkers.length ? { walkers } : {}),
+    ...(L.clocks?.length ? { clocks: L.clocks } : {}), ...(threads.length ? { threads } : {}), ...(fuses.length ? { fuses } : {}), ...(eyes.length ? { eyes } : {}), ...(parades.length ? { parades } : {}), ...(halls.length ? { halls } : {}), ...(friends.length ? { friends } : {}), ...(faces.length ? { faces } : {}), ...(chairWalls.length ? { chairWalls } : {}), ...(loneChairs.length ? { loneChairs } : {}), ...(ceilings.length ? { ceilings } : {}), ...(nightTree ? { nightTree } : {}) /* (ENG-W6LIGHTS) */, ...(pictures.length ? { pictures } : {}), ...(L.gray ? { gray: true as const } : {}), ...(frogLines.length ? { frogLines } : {}), ...(walkers.length ? { walkers } : {}),
     ...(L.crown ? { crown: { ...L.crown } } : {}), ...(L.tempo ? { tempo: L.tempo } : {}), ...(pods.length ? { pods } : {}), ...(ledges.length ? { ledges } : {}), ...(limbs.length ? { limbs } : {}), ...(backdrops.length ? { backdrops } : {}),
     ...(lanterns.length || leaves.length || border ? { hush: { lanterns, leaves, ...(border ? { border } : {}) } } : {}),
     ...(kit ? { kit } : {}),

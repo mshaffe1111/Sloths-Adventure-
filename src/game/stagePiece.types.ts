@@ -272,6 +272,8 @@ export interface StagePiece {
   /** [ENG-W6LIGHTS] it is ROCK to him from below and from the side: asked each step once he has moved and before the floors are read (where a run's rock holds him too, mossBody.ts), it puts him
    *  out of itself: his x, y, vx, vy (pieces/ceilingPiece.ts) */
   rock?(host: PieceHost): void;
+  /** [ENG-W6LIGHTS] this stage is ONE picture: the whole box in view, both ways up, and the view never moves (oneScreen.ts; pieces/nightTreePiece.ts) */
+  readonly oneScreen?: FocusBox;
   /**
    * draws HIM this frame in a pose of this piece's own (4-7's moss: his painted slide frames turned to the slope, pieces/mossPiece.ts), in
    * place of the standard hero: true when it drew him. Asked where the engine draws him, after a kit's own poses; the first piece that

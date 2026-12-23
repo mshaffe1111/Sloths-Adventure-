@@ -72,11 +72,13 @@ export function slabsOf(r: CeilingRow, stones: readonly CeilingStone[]): Slab[] 
 }
 export interface Him { x: number; y: number; vx: number; vy: number }
 /** WHAT THE STONE DOES TO HIM this step, `was` where he was a step ago: his new place and speed, and the stone his head knocked on (-1: none). null: nothing */
-export function holdHim(r: CeilingRow, stones: readonly CeilingStone[], p: Him, was: { x: number; y: number }): (Him & { knocked: number }) | null {
-  const under = r.y + CEIL.thick, h = CEIL.half, head = p.y - CEIL.tall;
+export const holdHim = (r: CeilingRow, stones: readonly CeilingStone[], p: Him, was: { x: number; y: number }) => holdUnder(r.y, CEIL.thick, slabsOf(r, stones), p, was);
+/** the same for any slabs of one height, their top at `y`, so thick (nightTree.ts: a bough over his head) */
+export function holdUnder(y: number, thick: number, slabs: readonly Slab[], p: Him, was: { x: number; y: number }): (Him & { knocked: number }) | null {
+  const under = y + thick, h = CEIL.half, head = p.y - CEIL.tall;
   // (over it, or on it a step ago: that is a floor's to say; or his head not up to it)
-  if (p.y <= r.y + 0.5 || was.y <= r.y + 0.5 || head >= under) return null;
-  const slabs = slabsOf(r, stones), hit = slabs.filter((s) => p.x + h > s.x0 && p.x - h < s.x1);
+  if (p.y <= y + 0.5 || was.y <= y + 0.5 || head >= under) return null;
+  const hit = slabs.filter((s) => p.x + h > s.x0 && p.x - h < s.x1);
   if (!hit.length) return null;
   // (joined: rims beside shut stones are one piece)
   const whole = (at: number): [number, number] => { let a = at, b = at; for (let go = true; go; ) { go = false; for (const s of slabs) { if (s.x0 < a && s.x1 >= a - 0.5) { a = s.x0; go = true; } if (s.x1 > b && s.x0 <= b + 0.5) { b = s.x1; go = true; } } } return [a, b]; };

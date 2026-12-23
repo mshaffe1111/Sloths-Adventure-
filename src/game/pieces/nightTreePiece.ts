@@ -1,0 +1,115 @@
+/**
+ * pieces/nightTreePiece — THE TREE THAT WON'T GO TO BED (nightTree.ts has the rules, nightTreeArt.ts the look; direct/lay.ts Beat.nightTree lays it; 8-8, ENG-W6LIGHTS) on the piece hook: his head on
+ * the boughs, his paws on their ends, the hollows he goes in at, one screen. It never hurts him, and names no stage.
+ */
+import { sound } from '../audio.ts';
+import { askYawn } from '../heroClips.ts';
+import type { FocusBox, PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
+import type { GeneratedStage } from '../stageGenerator.ts';
+import type { Platform } from '../types.ts';
+import { CEIL, holdUnder } from '../ceilingStone.ts';
+import { boughY, NightTree, sideAt, topOf, TREE, treeSlabs, type NightTreeRow, type TreeEvent, type TreeHold } from '../nightTree.ts';
+import { drawNightTree, drawTreeFront } from '../nightTreeArt.ts';
+
+/** a tree as the stage holds it: its boughs, and its log, as platforms */
+export interface NightTreeLaid { row: NightTreeRow; ids: number[]; }
+type Put = (p: { x: number; y: number; width: number; height: number }) => number;
+export const layNightTree = (r: NightTreeRow, put: Put): NightTreeLaid => ({ row: r, ids: r.boughs.map((b) => put({ x: r.x + b.x0, y: boughY(r, b.up), width: b.x1 - b.x0, height: TREE.thick })) });
+/** the moments a line may wait on */
+export const TREE_MOMENTS = { over: 'tree:over', tucked: 'tree:tucked', full: 'tree:full', calm: 'tree:calm', his: 'tree:his' } as const;
+
+export class NightTreePiece implements StagePiece {
+  readonly kind = 'nightTree';
+  readonly layers: readonly PieceLayer[] = ['world', 'front'];
+  readonly tree: NightTree;
+  readonly oneScreen: FocusBox;
+  readonly log: Array<TreeEvent & { t: number }> = [];
+  private readonly ids: Set<number>;
+  private was: { x: number; y: number } | null = null;
+  private stood = -Infinity;
+  private dt = 1 / 30;
+  private knocked: { up: number; x: number } | null = null;
+  /** his paws have a bough's end: where they take him (x), and its top */
+  private haul: { to: number; y: number } | null = null;
+  hold: TreeHold = { held: false, hidden: false, to: null, toss: 0 };
+  private at = { x: 0, y: 0 };
+
+  constructor(laid: NightTreeLaid, easy: boolean) {
+    const r = laid.row;
+    this.tree = new NightTree(r, easy);
+    this.ids = new Set(laid.ids);
+    this.oneScreen = { x0: r.x - TREE.side - 4, x1: r.x + r.w + TREE.side + 4, y0: boughY(r, topOf(r)) - TREE.over, y1: r.floor + 18, foot: 0.64 };
+  }
+
+  step(dt: number, host: PieceHost) {
+    const p = host.player, T = this.tree, out: TreeEvent[] = [];
+    if (this.knocked) { if (this.knocked.up) T.bump(this.knocked.up, this.knocked.x, out); else T.thump(out); this.knocked = null; }
+    const s = T.step(dt, { x: p.x, y: p.y, vx: p.vx, vy: p.vy, grounded: p.grounded, steer: this.hold.held ? 0 : host.steer ?? 0 });
+    const held = this.hold.held;
+    this.hold = s.hold;
+    for (const e of [...out, ...s.out]) { this.log.push({ ...e, t: host.t }); this.tell(e, host); }
+    if (T.calm > 0 && T.calm <= dt * 1.5) host.moment?.(TREE_MOMENTS.calm);
+    if (s.hold.to) { Object.assign(p, { x: s.hold.to.x, y: s.hold.to.y, vx: 0, vy: 0, facing: s.hold.to.d }); this.at = { x: p.x, y: p.y }; }
+    if (s.hold.held && !held) this.at = { x: p.x, y: p.y };
+    if (s.hold.toss) { if (host.toss) host.toss(s.hold.toss); else p.vy = -s.hold.toss; }
+    if (p.grounded) { this.stood = p.y; this.haul = null; }
+    this.dt = dt;
+    this.was = { x: p.x, y: p.y };
+  }
+  private tell(e: TreeEvent, host: PieceHost) {
+    const m = TREE_MOMENTS;
+    switch (e.what) {
+      case 'bump': sound.playLog(); host.shake(0.06); break;
+      case 'over': sound.playBounce(); host.moment?.(m.over); break;
+      case 'startled': case 'cross': sound.playPunch(); break;
+      case 'full': sound.playRock(); host.moment?.(m.full); break;
+      case 'tucked': sound.playPuzzle('lift'); host.moment?.(m.tucked); break;
+      case 'log': case 'split': sound.playRock(); sound.playLog(); host.shake(0.5); break;
+      case 'yawn': askYawn(host.t); sound.playWhoosh(); break;
+      case 'through': case 'out': sound.playLeafPickup(); break;
+      case 'his': sound.playExitChime(); host.moment?.(m.his); break;
+      case 'bounce': case 'leap': sound.playBounce(); break;
+    }
+  }
+
+  /** he has moved: the boughs over his head, their ends, the tree's sides */
+  rock(host: PieceHost) {
+    const p = host.player, T = this.tree, r = T.r;
+    if (this.hold.held) {
+      // (yawning in the air he comes down first)
+      if (this.hold.hidden || p.grounded || p.y > this.at.y) { p.x = this.at.x; if (this.hold.hidden || p.vy < 0) { p.y = this.at.y; p.vy = 0; } } else p.x = this.at.x;
+      p.vx = 0;
+      return;
+    }
+    const w = this.was, far = !w || Math.hypot(p.x - w.x, p.y - w.y) > 80, was = far ? { x: p.x, y: p.y } : w!, steer = host.steer ?? 0;
+    const l = sideAt(T, -1, p.y), x1 = sideAt(T, 1, p.y);
+    if (p.x < l) { p.x = l; p.vx = Math.max(0, p.vx); } else if (p.x > x1) { p.x = x1; p.vx = Math.min(0, p.vx); }
+    if (this.haul) {
+      const d = this.haul.to - was.x, go = CEIL.haul * this.dt;
+      Object.assign(p, { x: Math.abs(d) <= go ? this.haul.to : was.x + Math.sign(d) * go, y: this.haul.y, vx: 0, vy: 0 });
+      if (p.x === this.haul.to) this.haul = null;
+      return;
+    }
+    for (const { y, thick, up, slabs } of treeSlabs(r, T.log.left > 0)) {
+      // (up past a bough's end from the storey under it: his rise is spent, so he does not bump the next one unasked; his paws have the end if his thumb goes its way)
+      if (up && this.stood > y + thick && this.stood < y + CEIL.reach) {
+        if (up < topOf(r) && was.y > y + 0.5 && p.y <= y && p.vy < -CEIL.spent && steer) p.vy = -CEIL.spent;
+        if (steer && p.y > y && p.y <= y + CEIL.lip && p.vy >= -CEIL.lipV) {
+          const end = slabs.map((q) => (steer > 0 ? q.x0 : q.x1)).find((x) => (x - p.x) * steer > -12 && (x - p.x) * steer < TREE.half + 24);
+          if (end !== undefined) { this.haul = { to: end + steer * 6, y }; Object.assign(p, { y, vx: 0, vy: 0 }); return; }
+        }
+      }
+      const q = holdUnder(y, thick, slabs, p, was);
+      if (!q) continue;
+      Object.assign(p, { x: q.x, y: q.y, vx: q.vx, vy: q.vy });
+      if (q.knocked >= 0) this.knocked = { up, x: p.x };
+    }
+  }
+  respawn() { this.was = null; this.haul = null; this.stood = -Infinity; }
+  /** in a hollow he is not to be seen; asleep in his own, nightTreeArt.ts draws him there */
+  drawHero() { return this.hold.hidden; }
+  draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
+    if (layer === 'world') drawNightTree(ctx, this.tree, host.view, host.t, host.player); else drawTreeFront(ctx, this.tree, host.t);
+  }
+}
+export const NIGHT_TREE_PIECE: PieceKind = { id: 'nightTree', start: (stage: GeneratedStage & { platforms: Platform[] }, host) => (stage.nightTree ? new NightTreePiece(stage.nightTree, host.easy) : null) };
