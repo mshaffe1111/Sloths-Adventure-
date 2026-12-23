@@ -17,7 +17,7 @@ import assert from 'node:assert/strict';
   decode() { return { then: (ok: () => void) => ok() }; }
 };
 
-const { drawAura, drawFlagAura } = await import('./readable.ts');
+const { drawAura, drawFlagAura, drawGateAura } = await import('./readable.ts');
 const { SKY_HOURS } = await import('./skyHours.ts');
 const { RealPlay } = await import('./realPlay.ts');
 const { generateAllLevels, WORLDS_DATA } = await import('./worldsData.ts');
@@ -90,4 +90,12 @@ test('by the hour: World 6\'s flag is dimmer in its dark hours than by day, and 
   const at: number[] = [], ctx = { globalAlpha: 1, drawImage(this: { globalAlpha: number }) { at.push(this.globalAlpha); } } as unknown as CanvasRenderingContext2D;
   drawFlagAura(ctx, 6, 0, 0, 1); drawFlagAura(ctx, 6, 0, 0, 0.62);
   assert.ok(Math.abs(at[1] / at[0] - 0.62) < 1e-9 && ctx.globalAlpha === 1);
+});
+
+test("a door's light: World 6's is the one soft light too, with no ring to stand out beside its posts; every other world's, World 5's among them, as ever", () => {
+  for (const { id } of WORLDS_DATA) {
+    const n = noting();
+    drawGateAura(n.ctx, id, 0, 1);
+    assert.deepEqual(n.pics, id === 6 ? [SOFT] : [POOL, RIM], `World ${id}`);
+  }
 });
