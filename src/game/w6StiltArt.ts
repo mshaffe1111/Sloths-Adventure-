@@ -13,6 +13,7 @@
 import { layHour, skyHour, skyHourKey } from './skyHours.ts'; // (ENG-W6A)
 import { trackAtlas } from './atlasLoader.ts';
 import { drawRopeAlong } from './ropeArt.ts';
+import { drawStilt, type Stilt, type StiltWater } from './w6Stilt.ts';
 
 type Frame = { x: number; y: number; w: number; h: number };
 const SHEETS = {
@@ -244,26 +245,10 @@ function drawFaded(ctx: CanvasRenderingContext2D, s: Sheet, f: Frame, x: number,
   }
   ctx.drawImage(c, x, y, w, h);
 }
-/**
- * a lashed stilt (the lead's review, 2026-10-29: the gauge posts read as grey pipes): the ledge set's own stilt deck post, cut from its
- * tall picture: its rope lashing at the top, then its plain shaft laid again and again down to the foot. `w` is the shaft's width
- */
-const LASHED = [
-  { lash: { x: 40, y: 381 + 90, w: 90, h: 145 }, shaft: { x: 54, y: 381 + 250, w: 62, h: 120 } },
-  { lash: { x: 420, y: 381 + 90, w: 90, h: 145 }, shaft: { x: 434, y: 381 + 250, w: 62, h: 120 } },
-] as const;
-function drawLashed(ctx: CanvasRenderingContext2D, x: number, b: number, foot: number, w: number, v: 0 | 1, view: View, flip = false) {
-  const L = LASHED[v];
-  const k = w / L.shaft.w;
-  const lashH = Math.min(L.lash.h * k, foot - b);
-  blit(ctx, 'set', { ...L.lash, h: lashH / k }, x - (L.lash.w * k) / 2, b, L.lash.w * k, lashH, flip, 1, L.lash as Frame);
-  const step = L.shaft.h * k;
-  let y = b + lashH;
-  if (view.y0 - 40 > y) y += Math.floor((view.y0 - 40 - y) / step) * step;
-  for (; y < Math.min(foot, view.y1 + 40) - 0.5; y += step) {
-    const h = Math.min(step, foot - y);
-    blit(ctx, 'set', { ...L.shaft, h: h / k }, x - w / 2, y, w, h, flip, 1, L.shaft as Frame);
-  }
+/** a lashed stilt (w6Stilt.ts), from the underside of what it holds down to its foot, in the water where there is some */
+export function drawLashed(ctx: CanvasRenderingContext2D, post: Stilt, view: View, water?: StiltWater) {
+  const img = imgs.get('set');
+  if (img && ready.has('set')) drawStilt(ctx, img, post, view, water);
 }
 /** a brace: the post slanting from (x, y) down to (tx, ty), its cap at the top */
 function drawBrace(ctx: CanvasRenderingContext2D, x: number, y: number, tx: number, ty: number, w: number, flip = false) {
@@ -311,7 +296,7 @@ export function drawStiltDecor(ctx: CanvasRenderingContext2D, items: readonly St
     }
     if (d.n === 'stilt') {
       const foot = d.foot ?? d.b;
-      if (seen(d.x - d.w * 1.5, d.x + d.w * 1.5, d.b, foot, view)) drawLashed(ctx, d.x, d.b, foot, d.w, d.v ?? 0, view, d.flip);
+      if (seen(d.x - d.w * 1.5, d.x + d.w * 1.5, d.b, foot, view)) drawLashed(ctx, { x: d.x, top: d.b, foot, w: d.w, v: d.v ?? 0, flip: d.flip }, view);
       continue;
     }
     if (d.n === 'post') {

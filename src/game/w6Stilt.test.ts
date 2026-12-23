@@ -1,0 +1,39 @@
+/** WORLD 6'S STILTS (w6Stilt.ts): one post with no joint in it, lashed under its deck, behind what it stands behind, its foot gone in the water */
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { footPlain, shaftWalk, STILT, type Stilt } from './w6Stilt.ts';
+import { OpenWaterPiece } from './pieces/openWaterPiece.ts';
+import type { GeneratedStage } from './stageGenerator.ts';
+
+/** the rows a walk lays, one after another */
+const rows = (v: 0 | 1) => shaftWalk(v).flatMap(([row, n, up]) => Array.from({ length: n }, (_, i) => (up ? row + n - 1 - i : row + i)));
+test('the shaft: every row laid is next to the one before it in the paint, from the head\'s last row on and round into itself again: no step anywhere, at any height', () => {
+  for (const v of [0, 1] as const) {
+    const all = rows(v);
+    assert.ok(all.length >= STILT.tile, `${all.length} rows`);
+    let was: number = STILT.end - 1;
+    for (const r of [...all, ...all]) { assert.ok(Math.abs(r - was) <= 1, `post ${v}: row ${was} then ${r}`); was = r; }
+    assert.ok(Math.min(...all) >= STILT.turn[0] && Math.max(...all) < STILT.end, 'the shaft\'s own rows, none of the lashing');
+  }
+});
+test('it turns at a new place each time: no two turns running alike', () => {
+  for (const v of [0, 1] as const) { const ups = shaftWalk(v).filter((q) => q[2]).map((q) => `${q[0]}:${q[1]}`); for (let i = 1; i < ups.length; i++) assert.notEqual(ups[i], ups[i - 1]); }
+});
+test('its foot: plainest at the top of the water, fainter all the way down, and nothing left where it ends in the gray', () => {
+  for (let u = 0.1; u <= 1.001; u += 0.1) assert.ok(footPlain(true, u) < footPlain(true, u - 0.1));
+  assert.ok(footPlain(true, 1) < 1e-9);
+});
+const plat = (x: number, y: number, width: number, height: number) => ({ id: `${x}:${y}`, x, y, width, height, type: 'solid' });
+const laid = (dress: object[]) => (new OpenWaterPiece({
+  openWater: [{ kind: 'gray', x0: 0, x1: 1000, y: 1600, bed: 1800, dress }], platforms: [plat(100, 1400, 100, 24), plat(90, 1500, 120, 24), plat(1000, 1560, 400, 300)],
+} as unknown as GeneratedStage) as unknown as { stilts: Array<{ post: Stilt; wet: number }>; dress: Array<Array<{ n: string }>> });
+test('lashed under the planks it holds, wherever behind them the level laid it from; one that holds none begins where it was laid', () => {
+  const s = laid([{ n: 'stilt', x: 120, b: 1414, w: 28, foot: 1626 }, { n: 'stilt', x: 180, b: 1400, w: 28, foot: 1626 }, { n: 'stilt', x: 600, b: 1300, w: 28, foot: 1626 }, { n: 'cattails', x: 300, b: 1600, w: 90 }]);
+  const top = (x: number) => s.stilts.find((q) => q.post.x === x)!.post.top;
+  assert.equal(top(120), top(180)); assert.ok(top(120) > 1424 && top(120) < 1440, `${top(120)}`); assert.equal(top(600), 1300);
+  assert.deepEqual(s.dress[0].map((d) => d.n), ['cattails'], 'no stilt is left among what is drawn in front of the decks');
+});
+test('a taller stand\'s posts are drawn before a lower one\'s, however the level lists them', () => {
+  const s = laid([{ n: 'stilt', x: 125, b: 1514, w: 28, foot: 1626 }, { n: 'stilt', x: 120, b: 1414, w: 28, foot: 1626 }]);
+  assert.deepEqual(s.stilts.map((q) => q.post.x), [120, 125]);
+});
