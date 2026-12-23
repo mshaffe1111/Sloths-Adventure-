@@ -24,7 +24,7 @@ import { paintWater, WATER_FRAMES, type WaterFrame } from './openWaterArt.ts';
 import { setDifficulty } from './difficulty.ts';
 import { FORGIVE, PHYS } from './physics.ts';
 import { LedgeMemory } from './fallPrice.ts';
-import type { OpenWaterPiece } from './pieces/openWaterPiece.ts';
+import { bedsOf, type OpenWaterPiece } from './pieces/openWaterPiece.ts';
 import type { Platform } from './types.ts';
 import { castRun } from '../../tools/inspect/castBots.ts';
 import { SWIM_SKILL } from '../../tools/inspect/swimSkill.ts';
@@ -352,4 +352,11 @@ test('the live game has none of it: no toy opens there, and a pool with no `feel
   for (let i = 0; i < 30; i++) swimStep(b, st, w, { steer: 1, down: false, jump: false }, 1 / 30, []);
   assert.equal(b.vx, SWIM.speed);
   assert.deepEqual(Object.keys(st), ['diveT', 'firstLeft']);
+});
+
+test('soft mud is no bed: no sand is laid on it, dug or not', () => {
+  const row: OpenWaterRow = { kind: 'clear', x0: 0, x1: 400, y: 0, bed: 300 };
+  const floor = { x: 0, y: 300, width: 400, height: 200, type: 'solid' }, heap = { x: 150, y: 120, width: 90, height: 180, type: 'solid' };
+  assert.equal(bedsOf(row, [floor, heap] as never).length, 3, 'a rock is a bed of its own');
+  assert.equal(bedsOf(row, [floor, { ...heap, mud: { push: 1 } }] as never).length, 1);
 });
