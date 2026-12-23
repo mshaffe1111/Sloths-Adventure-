@@ -7,7 +7,7 @@ const HANDS = { sure: { late: 0.15, early: 40 }, ordinary: { late: 0.35, early: 
 type Who = keyof typeof HANDS;
 const OWN: Record<string, Who> = { expert: 'sure', adult: 'ordinary', child: 'child' };
 const mem = new WeakMap<object, { r: number; by: Map<string, { since: number; seen: number }> }>();
-export const EYE = { bot: '', seed: 1, count: { warned: 0, missed: 0 } };
+export const EYE = { bot: '', seed: 1, count: { warned: 0, missed: 0, at: [] as number[], t: -9 } };
 /** how long after its rings begin he acts on this warning (s); `was`: what the bot has without a hand's eye */
 export function seenAfter(bot: object, key: string, since: number, was: number): number {
   const env = process.env.HAND_EYE; if (env === 'blind') return Infinity; const who = env === 'own' ? OWN[EYE.bot] : (env as Who | undefined);
