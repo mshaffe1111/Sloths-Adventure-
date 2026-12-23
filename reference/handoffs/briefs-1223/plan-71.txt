@@ -21,6 +21,7 @@ He runs 285 px a second: something 240 px away can be fetched, there and back, i
  THEN THE TURN, which he must do BY ACCIDENT first: a cracked tile in his way hangs over a face. He crosses it, it drops, it lands on the face and stays. The door stays open. After that he needs it on purpose: every loose tile is a bit of road or a weight, never both.
 
 THE HARD PLACE: four loose tiles, three gaps, two faces, all in view from the flag. One tile too many spent as road, and none is left to hold the door. The tiles are whole again when he comes back. No room may be left without a way out.
+ALSO THE FIRST TIME ANYBODY COULD SEE IT (ruled, w7-face.md): far off, in an old tree, a great stone face, asleep. Show it on purpose at the window, upright and sideways. Nobody mentions it.
 THE END: at the last exit the great voice, far inside, one word, cut over the door and lit: MIND. Then a window: far below, small, a ring of chairs, and one lying on its back.
 
 HAVE: the face and its stone (faceStone.ts, t-eng-w7face), a gate (puzzleKit.ts), tiles that give and grow back (regrow.ts, 'ruin').

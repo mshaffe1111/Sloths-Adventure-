@@ -1,5 +1,7 @@
 # The great face in the tree: can it be the great voice? (SCOUT-W7, Wed 12-23)
 
+**RULED by the lead, 2:23 PM: HIS FACE IS MISSING, YES, all of it.** Asleep in the tree at 7-1, 7-3 and 7-7, a hollow from the top of 7-8, "THAT'S THE FACE! From the TREE!" in 7-9. One face for tree, brow and boss. **7-6: his HAND, palm up.** The head on the ground, the face in the roots and a small sitting statue in the same style: out; ART-W6 has it from the lead.
+
 **The question** (the lead, after DIRECT-52's find): the backdrop has a huge stone face with its eyes shut that never answers. Instead of painting it out: let it BE the great voice, asleep behind him for nine levels, and let it open its eyes once, at the end of 7-9 or in 7-10.
 
 **Short answer: YES to "it is him". NO to "it opens its eyes out there". Let it be GONE.**

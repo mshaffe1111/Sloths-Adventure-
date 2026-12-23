@@ -14,6 +14,11 @@ THE ONE RULE: a long piece of the Golem lies across the hall like a bridge. IT G
  Nothing floats: every piece lies on something until it goes. No ladders. The pieces are the way down, and when they lie one on the other, the way up.
 ASK THIS OF EVERY PIECE: WHAT DOES HE DO WITH THESE TWO SECONDS? LATE IS FUNNY, SLOW ISN'T. The seconds here are the others arriving, 1.6 or so. A petal overhead to hop for. An edge to get closer to. Somebody to go back for.
 
+ WHERE I WOULD LOOK FOR THE DIFFICULTY FIRST (SCOUT-W7, asked by the lead; not tried):
+  (a) THE LINE CAN BE CUT. Pokey hops, they don't. A gap one hop wide, a step, a piece that has already gone: and two are on one side and one on the other. Hard is getting everybody to the same place, with no clock at all.
+  (b) THE ORDER. What goes down first is what the next one lands on, and what they will walk on. Bring down the wrong one and somebody has no way across; then a piece has to be fetched back up, or the flag.
+  Only if both are still too easy: a piece that gets tired and rises again when only two or three have stood on it a while. That is a clock, and I'd rather not.
+
  THE FIRST PIECE teaches: they come along.   He walks past three sentries. A moment later three hats go up, and they turn and follow. Give him floor to run up and down on, just to see it.
  AN ARM teaches: all four.   Long, walls both sides. He walks out on it. One finger. He waits. Four.
  A FOOT teaches: where I stand.   Its far end is open. He has to go near the edge, or the last one isn't on.
@@ -21,6 +26,7 @@ ASK THIS OF EVERY PIECE: WHAT DOES HE DO WITH THESE TWO SECONDS? LATE IS FUNNY, 
  THE PIECES KNOCK ON: one that comes down lands on another, and that one gives a floor as well, with all of them on it. A long way down in one go, and it ought to be the best three seconds in the hall.
  THE TURN: a piece they can't get to. They don't hop. He has to bring something down first, so that it lies where they can walk.
  THE HARD PLACE: the whole of him. Six pieces, feet, knees, belt, chest, hands, brow, and the order matters: what is on the floor first is what the rest will lie on. All of it in view from the flag, or as much as a phone shows.
+ THE BROW IS THE FACE FROM THE TREE (ruled, w7-face.md): it has hung asleep in the old tree far off since 7-1, and from the top of 7-8 the tree had a hollow in it. "THAT'S THE FACE! From the TREE!" The same carving on its forehead, tree, brow and boss. Nobody mentions it.
  THE END: everything is there but the brow, and they are standing on it. It opens its eyes. The great voice, and it is right under his feet: GOOD. The whole sentence lights along the wall: MIND THE STEP. THE FLOOR IS NOT VERY GOOD. There is a crack in the floor. The three lift their hats, and stay up there.
 
 THE UPRIGHT PICTURE. The toy settles it: a hall 560 px wide, four floors 200 apart, whole on a phone of 390 by 844. Taller than that, and the view goes with him.
