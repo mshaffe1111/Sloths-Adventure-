@@ -55,8 +55,9 @@ export const CRUX = {
   //  A late one lies only past a MANATEE: she is long and holds longest, so he sees from her back that nobody is up yet, and has the time to wait; the lead, 12-23)
   normal: { hold: 3.2, gap: 100, lines: [
     { backs: ['manatee', { who: 'turtle', hold: 2.4 }, 'manatee', { who: 'calf', late: 1.2, hold: 2.6 }, { who: 'manatee', gap: 140 }], by: 440 },
-    // (the otter comes up between the last two: the one he waits on is a manatee, 3.2 s)
-    { backs: ['turtle', 'manatee', { who: 'calf', hold: 2.3 }, 'manatee', { who: 'manatee', gap: 126 }], by: 440 },
+    // (which one? The calf is going under already as he steps on the big one before her: quick over her, or over her in two jumps to the big one just past. Then the otter
+    //  comes up between the last two: the one he waits on is a manatee, 3.2 s)
+    { backs: ['turtle', 'manatee', { who: 'calf', tired: 2.4, gap: 66 }, { who: 'manatee', gap: 66 }, { who: 'manatee', gap: 126 }], by: 440 },
   ] },
   // (a stroll: longer on each, nearer together, and one small one fewer in each line)
   easy: { hold: 4.4, gap: 84, lines: [{ backs: ['manatee', 'turtle', 'manatee', 'manatee'], by: 440 }, { backs: ['manatee', 'calf', 'manatee', 'manatee'], by: 440 }] },
@@ -248,8 +249,8 @@ function lay63(s: Setting): { layout: DirectLayout; marks: Marks63 } {
   water('gray');
   const crux = herd({ ...CRUX[s], breath: HIGH.breath, goodbye: ['manatee', 'turtle', 'manatee', 'turtle', 'manatee', 'calf'] });
   shore();
-  // (RINGS MEAN UP once more, where he has least time to read them: the otter, between the last two backs of all)
-  b.rings.push({ at: 'herd', herd: 1, x0: lip + 20, x1: x - 20, up: 'otter' });
+  // (RINGS MEAN UP once more, where he has least time to read them: the otter, between the last two backs of all; ringing before he lands on the fourth, up as he comes to her lip)
+  b.rings.push({ at: 'herd', herd: 1, x0: lip + 20, x1: x - 20, up: 'otter', from: 400 });
   // (one petal, at its far end: a row under it drew him down off the root into the foam; the lead, 12-23)
   for (const c of crux.plan.arches) b.petals.push(petal(c.x1 - 24, 0, 96));
   for (const [d, u] of [[60, 180], [30, 240], [-10, 290]]) b.petals.push(petal(x - crux.plan.gap - d, 0, u));
