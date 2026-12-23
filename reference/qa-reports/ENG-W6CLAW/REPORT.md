@@ -11,6 +11,8 @@ Take the hashes, never the branch: t-eng-stepfoot's own tree is World 7's toy.
 | 58dc3bb1f | The same trunks at about half the cost: 6-2's frame beside one 20.4 to 16.5 ms and 21.3 to 17.5 | same picture as before | 78 tests, lock 102 of 102, drawcheck 12 of 12 |
 | 76ae6ae97 | No strip of sand ends on a ruled line; the mud laps on over the sand's foot | `sand-no-ruled-cuts.jpg` | 102 tests, lock, drawcheck 12 of 12 twice |
 
+Known, not cured (SCOUT-W6, 6-9 on Easy, x 5,630 and 17,454): where a floor steps down 12 to 18 px the shade under the higher turf ends on a faint upright line about 40 px deep. It is the shared ground painter's (`protoArt.ts`), so every world's low steps have it; a cure needs its own before-and-after round over the shipped levels. Picture: t-w6-scout, `reference/qa-reports/DIRECT-69/stills/easy-small-steps-close.jpg`.
+
 Rough, and known: under the gray a gap of 2 to 5 px of murk stands between the sand and the rock; it reads as shade. 6-3, 6-5 and 6-7 were read by the check and not looked at.
 
 
