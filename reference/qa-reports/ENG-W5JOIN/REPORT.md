@@ -329,6 +329,12 @@ On the candidate: drawcheck 58 of 58, clipcheck, kbdcheck PASS (DIRECT-58). ligh
 ### The head that ships (0.10.21)
 On the candidate: the petal e6cc73106, the five cures above, DIRECT-57's limbs de8d3d15d, REL-52's version and What's New (0ec6953af). Its hash, checks and the full run are in the message to the lead and in the next commit of this report.
 The full run: five shares (shares/share-1.txt to share-5.txt, w3Tower alone).
+Cut as 852382d716d0e8028e383bc7c2d853fd9595ce81. Lock: against the candidate only 5-9's petal; against live 0.10.20 eleven stages (5-1 to 5-9, 2-8, 4-9), 91 the same. Test page: 417 files of 480, main script 5.27 MB.
+Two gates failed on it, on lists of their own and nothing in the game: paintcheck still listed 173 cured faults of the rolled 5-5 (48), 5-7 (66) and 5-9 (59), no breach in any of its three parts;
+coveragecheck still listed the ten beats whose pieces a99f7d30b took out (this lane's miss: only the pieces' code and tests were looked through for their names, not reference/design). Both lists are shorter now
+(tools/engine/paintcheck.known.json, reference/design/meter-coverage.json); no other file moved.
+The plan of the full run had left out seven of CI's gates: coveragecheck, roadmapcheck, timecheck, greencheck, slotcheck, the seed lists, the rolled units. By the lead's word CI itself proves them, on this commit
+(candidate.yml runs the whole set on a t- branch); the five shares by hand go on beside it.
 
 ### After B
 heroMidRead's gate for every file, its three cured; after-B-share-tools.patch; touched.ts learns the tests that go over every level; stageQuality judges laid levels; ENG-BOTS2's four patches (71e2d97ac, w5/j8); ENG-W5D's floorsee 5f7347fd6; a second row for stageTimeRooms (REL-52); 5-7: "Warm steam! Open your leaf and ride it." comes back at the three swinging leaves, the steam behind him (the lead).
