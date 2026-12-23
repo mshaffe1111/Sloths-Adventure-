@@ -7,9 +7,12 @@ import { chairToy } from './direct/chairsToy.ts';
 import { DUG_ROW } from './direct/dugHarness.ts';
 import { DIG_TOY, digHallLayout } from './direct/digHarness.ts';
 import { DigGame } from './pictures/dig.ts';
+import { drawDig } from './pictures/digArt.ts';
+import { MATERIALS } from './pictures/materials.ts';
+import type { PictureLook } from './pictures/picture.ts';
 import type { PicturePiece } from './pieces/picturePiece.ts';
 import type { DugHallPiece } from './pieces/dugHallPiece.ts';
-import { BAY, dugRoad, rockAt, type DugNode } from './dugHall.ts';
+import { BAY, dugRoad, FALLS, rockAt, type DugNode } from './dugHall.ts';
 import { digHand, type Kind } from '../../tools/difficulty/digHand.ts';
 import { nodeKey } from './dugHall.ts';
 import { playStep, roadTo, whereNow } from '../../tools/inspect/dugPlay.ts';
@@ -43,32 +46,67 @@ test('he digs, and it falls: every square he hollowed is air out there, every ot
   }
 });
 
-test('his own carving stays up as he is done and grows on to the hall: not a frame without it, from where it stood to where it lies', () => {
+for (const [name, w, h, zoom] of [['upright', 390, 844, 0.85], ['sideways', 844, 390, 0.72]] as const) test(`${name}: his own carving stays up as he is done, and the view draws back till all of it lies on all of the hall; the first shaft goes first; then in again to where the stage is framed`, () => {
   const sim = chairToy(DIG_TOY, (s) => digHallLayout(s, 'dig', 3), 'normal'), W = piece<PicturePiece>(sim, 'picture'), H = piece<DugHallPiece>(sim, 'dugHall');
   for (let i = 0; i < 300 && sim.p.x < DUG_ROW.x0 + BAY.w / 2 - 30; i++) sim.frame({ right: true });
   for (let i = 0; i < 90; i++) sim.frame({});
-  const run = W.run!, game = run.game as unknown as { game: DigGame; draw: (c: unknown, cell: number, m: unknown) => void }, host = { view: { x: 900, y: 600, w: 390, h: 844, zoom: 0.85 }, t: 0, player: sim.p } as never;
-  let drawn = 0;
-  const own = game.draw.bind(game);
-  game.draw = (c, cell, m) => { if (cell === 1) drawn++; void own; void c; void m; };
-  const at: Array<[number, number, number, number]> = [];
-  let m = [0, 0, 1, 1];
-  const ctx = new Proxy({} as Record<string, unknown>, { get: (t, k) => (k === 'translate' ? (x: number, y: number) => { m = [x, y, 1, 1]; } : k === 'scale' ? (x: number, y: number) => { m = [m[0], m[1], x, y]; at.push([m[0], m[1], x, y]); } : t[k as string] ?? (() => {})), set: (t, k, v) => { t[k as string] = v; return true; } }) as unknown as CanvasRenderingContext2D;
-  for (const b of game.game.beasts) b.state = 'gone';
-  let gap = 0, seen = 0;
-  for (let i = 0; i < 240 && H.mode !== 'fall'; i++) {
+  const g = (W.run!.game as unknown as { game: DigGame }).game, T = H as unknown as { look: PictureLook | null; drops: Array<{ c: number; at: number }>; now: number };
+  g.squares.push(...[[3, 1], [3, 2], [4, 2], [5, 2], [5, 3], [5, 4], [5, 5], [5, 6], [6, 6], [7, 6]].map(([x, y]) => ({ x, y })));
+  for (const b of g.beasts) b.state = 'gone';
+  // (as the engine gives it: the view's size in the stage's px, the layer drawn at the stage's scale)
+  const view = { x: 860, y: 500, w: w / zoom, h: h / zoom, zoom }, host = { view, get t() { return sim.e.gameTime; }, player: sim.p, platforms: [] } as never;
+  const drawn: Array<[number, number, number, number]> = [], frame: Array<{ z: number; x: number; y: number }> = [];
+  // a canvas that knows only where it stands
+  let m: { a: number; e: number; f: number } = { a: zoom, e: 0, f: 0 };
+  const kept: Array<typeof m> = [], can: Record<string, unknown> = {
+    save: () => { kept.push({ ...m }); }, restore: () => { m = kept.pop()!; }, scale: (k: number) => { m = { ...m, a: m.a * k }; },
+    translate: (x: number, y: number) => { m = { a: m.a, e: m.e + m.a * x, f: m.f + m.a * y }; if (kept.length === 2) frame.push({ z: m.a, x: -m.e / m.a, y: -m.f / m.a }); },
+  };
+  const ctx = new Proxy(can, { get: (t, k) => t[k as string] ?? (() => {}), set: (t, k, v) => { t[k as string] = v; return true; } }) as unknown as CanvasRenderingContext2D;
+  let whole = true, gap = 0, seen = 0, down = 9, first: PictureLook | null = null, last = drawn[0], went: number[] = [];
+  for (let i = 0; i < 400 && H.mode !== 'open'; i++) {
     sim.frame({});
     if (W.run) { assert.ok(W.run.full, 'it does not go back into its wall'); continue; }
-    drawn = 0;
+    if (T.look && T.look !== first) { const own: PictureLook = T.look; first = { round: own.round, dim: own.dim, rect: own.rect, draw: (_c, x, y, a, b) => { drawn.push([m.e + m.a * x, m.f + m.a * y, m.a * a, m.a * b]); } }; T.look = first; }
+    const n = drawn.length;
     H.draw(ctx, 'screen', host);
-    if (drawn) seen++; else if ((H.mode as string) !== 'fall') gap++;
+    assert.deepEqual([kept.length, m], [0, { a: zoom, e: 0, f: 0 }], 'and it leaves the canvas as it was');
+    // (from the moment it leaves the wall until the last shaft has fallen: on the screen, and all of it)
+    if ((H.mode as string) === 'breath' || ((H.mode as string) === 'fall' && H.t <= FALLS.go + FALLS.hold)) {
+      if (drawn.length === n) gap++; else last = drawn.at(-1)!;
+      seen += DT;
+      whole &&= last[0] >= -1 && last[1] >= -1 && last[0] + last[2] <= w + 1 && last[1] + last[3] <= h + 1;
+    }
+    if ((H.mode as string) === 'fall' && H.t > FALLS.go + FALLS.hold) down = Math.min(down, ...T.drops.map((d) => T.now - d.at));
+    if ((H.mode as string) === 'fall') { const gone = [...new Set(T.drops.filter((d) => d.at <= T.now).map((d) => d.c))]; went = [...went, ...gone.filter((c) => !went.includes(c))]; }
   }
-  assert.equal(gap, 0);
-  assert.ok(seen > 30);
-  const first = at[0], last = at.at(-1)!;
-  assert.ok(first[2] === first[3], 'square, as it stood');
-  assert.ok(Math.abs(last[2] - BAY.w * 0.85) < 1 && Math.abs(last[3] - BAY.h * 0.85) < 1, `each square on its bay: ${last}`);
-  assert.ok(Math.abs(last[0] - (DUG_ROW.x0 - 900) * 0.85) < 1);
+  assert.equal(H.mode, 'open');
+  assert.equal(gap, 0, 'not a frame without it, until the last shaft has fallen');
+  assert.ok(seen > 3 && seen < 5.5, `long enough to read, and no longer: ${seen.toFixed(1)} s`);
+  const r = first!.rect(w, h), at = drawn[0];
+  assert.ok(Math.hypot(at[0] - r.x, at[1] - r.y, at[2] - r.w, at[3] - r.h) < 2, `it stands where it stood: ${at}`);
+  assert.ok(last[0] >= 0 && last[1] >= 0 && last[0] + last[2] <= w && last[1] + last[3] <= h, `all of it is in the picture: ${last}`);
+  assert.ok(Math.abs(last[2] / 9 / (last[3] / 9) - BAY.w / BAY.h) < 0.01 && last[2] > (h > w ? 0.85 : 0.5) * w, `lying on the hall, square on bay: ${last}`);
+  assert.ok(down > 0.8, `the last shaft is down before the view goes: ${down.toFixed(2)} s`);
+  assert.deepEqual(went, [3, 4, 5, 6, 7, 8], 'one column after another, from the first he dug to the way out');
+  assert.ok(whole, 'and never a corner of it off the screen');
+  const f = frame.at(-1)!;
+  assert.ok(Math.abs(f.z - zoom) < 0.001 && Math.abs(f.x - view.x) < 0.5 && Math.abs(f.y - view.y) < 0.5, `it lets go where the stage is framed: ${JSON.stringify(f)}`);
+});
+
+test('what lies on the hall is what falls: his own squares and the air he starts in; a den he never opened is not on it', () => {
+  let dens = 0;
+  for (const [kind, seed] of [['dig', 3], ['dig-second', 3], ['dig-deep', 1], ['dig-deep', 2], ['dig-deep', 3]] as const) {
+    const { g } = dug(kind, 'ordinary', seed), at = (bare: boolean) => {
+      const on = new Set<string>(), ctx = new Proxy({} as Record<string, unknown>, { get: (_t, k) => (k === 'lineTo' ? (x: number, y: number) => { if (Math.abs(x % 1 - 0.001) < 1e-6 && Number.isInteger(y)) on.add(`${Math.floor(x)},${y}`); } : () => {}), set: () => true });
+      drawDig(ctx as unknown as CanvasRenderingContext2D, g, 1, MATERIALS.stone, bare);
+      return on;
+    };
+    const his = new Set([...g.squares.map((q) => `${q.x},${q.y}`), ...Array.from({ length: 9 }, (_, x) => `${x},0`)]);
+    assert.deepEqual([...at(true)].sort(), [...his].sort(), kind);
+    dens += [...at(false)].filter((q) => !his.has(q)).length;
+  }
+  assert.ok(dens > 0, 'some hand left a den shut');
 });
 
 test('and he gets out by it: down his own shaft and along his own tunnels, by thumb alone, out at the door of each of the three', () => {

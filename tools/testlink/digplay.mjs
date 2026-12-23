@@ -132,11 +132,12 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].map(async ([na
     if (kind.startsWith('dig')) {
       // (out of the picture, standing where he stood: a breath, his picture grows on to the hall, and it falls where he dug)
       await until((q) => q.phase === null, 6);
-      await until((q) => q.hall === 'breath', 4); await page.waitForTimeout(250); await shot(`9-${kind}-hall-a-breath`); await page.waitForTimeout(550); await shot(`9-${kind}-hall-ab-it-grows`); await page.waitForTimeout(500); await shot(`9-${kind}-hall-b-it-lies-on-it`);
-      await until((q) => q.hall === 'fall', 4); await page.waitForTimeout(900); await shot(`9-${kind}-hall-c-it-falls`); await page.waitForTimeout(1000); await shot(`9-${kind}-hall-d-to-the-door`);
-      await until((q) => q.hall === 'open', 8); await page.waitForTimeout(300); await shot(`9-${kind}-hall-e-his`);
+      await until((q) => q.hall === 'breath', 4);
+      const t0 = Date.now(), shots = [[150, 'a'], [650, 'b'], [1250, 'c'], [1800, 'd'], [2500, 'e'], [3300, 'f'], [4300, 'g']];
+      for (const [ms, n] of shots) { await page.waitForTimeout(Math.max(0, ms - (Date.now() - t0))); await shot(`9-${kind}-fall-${n}`); }
+      await until((q) => q.hall === 'open', 8); await page.waitForTimeout(300); await shot(`9-${kind}-fall-x-his`);
       const kb = page.keyboard, y0 = (await S()).y;
-      await kb.down('ArrowRight'); await until((q) => q.y > y0 + 200, 12); await kb.up('ArrowRight'); await until((q) => q.y > y0 + 500, 4).catch(() => {}); await page.waitForTimeout(500); await shot(`9-${kind}-hall-f-down-in-it`);
+      await kb.down('ArrowRight'); await until((q) => q.y > y0 + 200, 12); await kb.up('ArrowRight'); await until((q) => q.y > y0 + 500, 4).catch(() => {}); await page.waitForTimeout(500); await shot(`9-${kind}-fall-y-down-in-it`);
       const q = await S();
       console.log(`${name}: it fell where he dug, and he went down into it: x ${Math.round(q.x - q.wall)}, ${Math.round(q.y - y0)} under the floor`);
     } else {

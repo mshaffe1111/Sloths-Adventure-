@@ -44,7 +44,7 @@ export class PictureRun {
     const g = this.game, m = this.material, hud = this.hud;
     return {
       round: m.round, dim: FRAME.dim, rect: (w, h) => pictureRect(g.cols, g.rows, w, h, hud),
-      draw: (ctx, x, y, w, h) => { ctx.save(); ctx.translate(x, y); ctx.scale(w / g.cols, h / g.rows); g.draw(ctx, 1, m); ctx.restore(); },
+      draw: (ctx, x, y, w, h, bare) => { ctx.save(); ctx.translate(x, y); ctx.scale(w / g.cols, h / g.rows); g.draw(ctx, 1, m, bare); ctx.restore(); },
     };
   }
 

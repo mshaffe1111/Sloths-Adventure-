@@ -21,7 +21,7 @@ class DigPicture implements PictureGame<DigEvent> {
   get done() { return this.game.done; }
   get squares() { return this.game.squares; }
   step(dt: number, way: Way | null) { const ev = this.game.step(dt, way); for (const e of ev) DIG_SOUND[e](); return ev; }
-  draw(ctx: CanvasRenderingContext2D, cell: number, m: Material) { drawDig(ctx, this.game, cell, m); }
+  draw(ctx: CanvasRenderingContext2D, cell: number, m: Material, bare = false) { drawDig(ctx, this.game, cell, m, bare); }
 }
 
 const CROSS_SOUND: Readonly<Record<CrossEvent, () => void>> = {
