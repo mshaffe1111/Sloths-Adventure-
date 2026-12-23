@@ -10,6 +10,8 @@ Pictures: `rooms.png`, `end.png`. The rooms in px: `rooms.json`. **CHECKED** = m
 ## The rule, in three lines he can see
 He puts his shoulder to it: one eye opens, a breath, and it rolls as long as he leans. Let go, and it settles. Off an edge it drops straight down and sleeps on. Where it lies it is a floor. Where it can't be right any more, it wakes, laughs, and trundles back to where it lay before that push.
 
+**After a wrong push:** one breath (2.0 s, Easy 2.5), then the laugh (ruled 5:08 PM; it replaces the 4 s and Easy's laugh at once). **The right one stirs** (ruled 5:14 PM, one rule for 7-3, 7-7 and 7-9): after two wrong pushes in the same place, Easy after one, the stone that is next opens one eye and looks toward its edge. Which one, from every place: `next.json`.
+
 ## Room by room (each drops into the next: the hollow opens under him, and Pokey jumps after)
 | | rows | s, quick / child (SUM) | rows lost, child / grown-up (SUM, made-up hands) | The one new thought | What a child tries first |
 |---|---|---|---|---|---|
