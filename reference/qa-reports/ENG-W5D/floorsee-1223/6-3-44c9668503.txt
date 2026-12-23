@@ -1,0 +1,22 @@
+floorsee.mjs 6-3 on t-direct-63 44c96685031811b74cd5c25e1118bcca28fc9fe7, tool 73cb4caed6, 12-23; heldcheck PASS
+LOOK 6-3 upright normal x 4786 to 4842, y 1576, kit solid #67 seen 0.52, under its top: neighboursArt.ts put 52%
+LOOK 6-3 upright normal x 6704 to 6760, y 1576, kit solid #71 seen 0.46, under its top: scenery.ts drawFitted 54%
+LOOK 6-3 upright normal x 10578 to 10634, y 1576, kit solid #85 seen 0.51, under its top: neighboursArt.ts put 51%
+LOOK 6-3 upright normal x 15488 to 15544, y 1576, kit solid #91 seen 0.43, under its top: scenery.ts drawFitted 57%
+6-3 upright normal 95 stretches of 90 solids, 0 shut and not judged, 49 of deep water's bottom not asked, 172 s
+LOOK 6-3 upright easy x 4606 to 4662, y 1576, kit solid #67 seen 0.36, under its top: scenery.ts drawFitted 64%
+LOOK 6-3 upright easy x 6463 to 6519, y 1576, kit solid #71 seen 0.54, under its top: neighboursArt.ts put 54%
+LOOK 6-3 upright easy x 10169 to 10225, y 1576, kit solid #85 seen 0.49, under its top: scenery.ts drawFitted 51%
+LOOK 6-3 upright easy x 14875 to 14931, y 1576, kit solid #91 seen 0.49, under its top: scenery.ts drawFitted 51%
+6-3 upright easy 96 stretches of 91 solids, 0 shut and not judged, 46 of deep water's bottom not asked, 178 s
+LOOK 6-3 sideways normal x 4786 to 4842, y 1576, kit solid #67 seen 0.54, under its top: neighboursArt.ts put 54%
+LOOK 6-3 sideways normal x 6704 to 6760, y 1576, kit solid #71 seen 0.41, under its top: scenery.ts drawFitted 59%
+LOOK 6-3 sideways normal x 10578 to 10634, y 1576, kit solid #85 seen 0.51, under its top: neighboursArt.ts put 51%
+LOOK 6-3 sideways normal x 15488 to 15544, y 1576, kit solid #91 seen 0.37, under its top: scenery.ts drawFitted 63%
+6-3 sideways normal 95 stretches of 90 solids, 0 shut and not judged, 49 of deep water's bottom not asked, 190 s
+LOOK 6-3 sideways easy x 4606 to 4662, y 1576, kit solid #67 seen 0.32, under its top: scenery.ts drawFitted 68%
+LOOK 6-3 sideways easy x 6463 to 6519, y 1576, kit solid #71 seen 0.51, under its top: neighboursArt.ts put 51%
+LOOK 6-3 sideways easy x 10169 to 10225, y 1576, kit solid #85 seen 0.51, under its top: neighboursArt.ts put 51%
+LOOK 6-3 sideways easy x 14875 to 14931, y 1576, kit solid #91 seen 0.51, under its top: neighboursArt.ts put 51%
+6-3 sideways easy 96 stretches of 91 solids, 0 shut and not judged, 46 of deep water's bottom not asked, 199 s
+PASS

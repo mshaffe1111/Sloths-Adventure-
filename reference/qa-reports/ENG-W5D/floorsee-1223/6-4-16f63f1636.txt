@@ -1,0 +1,6 @@
+floorsee.mjs 6-4 on t-direct-64 16f63f1636e0e054baab1b0dd6a0d186c381dd13, tool 73cb4caed6, 12-23; heldcheck PASS
+6-4 upright easy 124 stretches of 98 solids, 1 shut and not judged, 12 of deep water's bottom not asked, 237 s
+6-4 upright normal 123 stretches of 98 solids, 1 shut and not judged, 12 of deep water's bottom not asked, 237 s
+6-4 sideways normal 123 stretches of 98 solids, 1 shut and not judged, 12 of deep water's bottom not asked, 246 s
+6-4 sideways easy 124 stretches of 98 solids, 1 shut and not judged, 12 of deep water's bottom not asked, 247 s
+PASS

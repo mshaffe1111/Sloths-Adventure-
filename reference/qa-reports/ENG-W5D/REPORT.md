@@ -262,3 +262,5 @@ A limb and a plank bridge left unpainted are now RED when planted (--plant <x>,n
 Read with it, both shapes, both settings, all 0 RED: J9 852382d716, all five levels (J9-all-five-second.txt); 6-1 at 63ba8f8233, 6-5 at 94b24b6a4e, 6-6 at e7cfd4dcd2. 6-3 at 7e077f4e94 and 6-4 were read before it; their second reading runs as this is written.
 heldcheck found one real fault: a forgotten plank in the air on 6-6 (x 3,160), now a hump of ground. The herons of 6-3 carry him about 10 px over the beak (6-3-heron-in-play.jpg): with DIRECT-63.
 6-6 wants one more reading when ENG-LIGHT's glow is in it; 6-4 when its last hash comes.
+
+After that: 6-3 at 44c9668503 (the heron's floor follows her painted head: seen in play, 6-3-heron-cured.jpg) and 6-4 at 16f63f1636, whole levels, both shapes, both settings: 0 RED, heldcheck PASS.
