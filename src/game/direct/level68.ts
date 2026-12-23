@@ -60,8 +60,8 @@ export const DROP = { normal: 30, easy: 8 } as const;
 /** the upright roots the pale ones grow out of: thin (the lead, 12-23), half as wide as the claw's own (px) */
 const STILT = 36;
 
-/** the trunk's top storey: where each bird stands (its left end, its back) */
-const BIRDS = [[960, 1235], [800, 1330], [960, 1425]] as const, BIRD_W = 120;
+/** a paper bird's back (px) */
+const BIRD_W = 120;
 
 /** how far a glide carries him from one root to the next (px; the claw's builder measured 420 and 380 as the most) */
 export const GLIDE = { normal: 400, easy: 370 } as const;
@@ -112,10 +112,9 @@ export function build68(s: Setting, to = 8): { layout: DirectLayout; marks: Mark
   // (the trunk, from side to side; each ledge runs on past the climb over it, so a leap off a climb the wrong way lands on wood)
   root(1030 + ASIDE, 1440, 750); flag(1180, 750);
   climb(1270, 750, 1140);
-  root(760, 1270 - ASIDE, 1140); say(900, 1235, LINES_68.heron); flag(1120, 1140);
-  // PAPER BIRDS (their look is ENG-W6STROKE's; creaking branches until it is there): four hops up, the first three onto a bit of blank paper that holds one breath,
-  // gets up and flies. The ledge under them runs on, so a miss is a hop back
-  for (const [x0, up] of BIRDS) bird(x0, up);
+  root(760, 1270 - ASIDE, 1140); say(1150, 1140, LINES_68.heron); flag(1120, 1140);
+  // (PAPER BIRDS go here, four hops up in place of this climb, once a bird can come back: ENG-W6STROKE. Gone for good over a floor, they strand him)
+  climb(1030, 1140, 1520);
   root(1030 + ASIDE, 1300, 1520);
 
   beat('4 lianas');
@@ -204,7 +203,7 @@ export function build68(s: Setting, to = 8): { layout: DirectLayout; marks: Mark
     say(940, 4210, LINES_68.sleep); say(800, 4210, LINES_68.she, { beforeX: 940 });
   }
 
-  marks.way.push([560, 0], [830, 14], [1100, 28], [1350, 14], [1560, 0], [1560, 310], [1460, 320], [1190, 400], [1090, 350], [1030, 350], [1030, 740], [1130, 750], [1270, 750], [1270, 1130], [1170, 1140], [1020, 1235], [860, 1330], [1020, 1425],
+  marks.way.push([560, 0], [830, 14], [1100, 28], [1350, 14], [1560, 0], [1560, 310], [1460, 320], [1190, 400], [1090, 350], [1030, 350], [1030, 740], [1130, 750], [1270, 750], [1270, 1130], [1170, 1140], [1030, 1140], [1030, 1510],
     [1130, 1520], [1300, 1520], [1390, 1600], [1460, 1590], [1560, 1620], [1660, 1568], [1770, 1568], [1770, 1890], [1670, 1900], [1400, 1900], [1265, 1960], [1115, 2020], [965, 2000], [810, 2070],
     [650, 2040], [500, 2100], [400, 2030], [265, 2030], [265, 2340], [360, 2350], [660, 2350], [700, 2410], [790, 2366], [900, 2410], [980, 2350], [1290, 2350], [1350, 2420], [1450, 2312], [1580, 2312], [1630, 2370], [1600, 2436], [1700, 2480], [1825, 2352], [1890, 2420], [1970, 2350], [2144, 2350], [2144, 2790], [2040, 2790], [1860, 2810], [1700, 2836], [1640, 2712], [1450, 2712], [1380, 2712], [1010, 2712], [960, 2572], [760, 2572], [730, 2630], [750, 2696], [640, 2750], [545, 2710], [440, 2770], [330, 2740], [214, 2740], [214, 3240], [320, 3240], [550, 3240], [680, 3330], [940, 3196], [1220, 3196], [1290, 3056], [1470, 3056], [1530, 3120], [1490, 3180], [1620, 3270], [1880, 3136], [2070, 3136], [2130, 3200], [2160, 3260], [2220, 3260], [2220, 3720],
     [2040, 3720], [1755, 3720], [1590, 3760], [1420, 3800], [1140, 3616], [880, 3616], [840, 3680], [870, 3740], [740, 3790], [600, 3900], [480, 3845], [330, 3845], [240, 3928], [300, 3942], [700, 3942], [1150, 3950], [1400, 4100], [1520, 4210], [1600, 4232], [1776, 4232], [1776, 4410], [1640, 4410], [1400, 4410],
