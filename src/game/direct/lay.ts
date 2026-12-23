@@ -1636,7 +1636,13 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   // (a floor a laid lip's picture covers is the lip's own rock: its art, never a bank of earth; lipRocks)
   for (const q of lipRocks(floorPlats, gorge.lips)) q.art = 'lipRock';
   // (ENG-W6CLAW: a marked root he cannot use as its row says)
-  { const bad = clawRootFaults(clawRoots, platforms); if (bad.length) throw new Error(`direct level ${config.id}: ${bad.join('; ')}`); }
+  { const bad = clawRootFaults(clawRoots, platforms, [
+    ...L.beats.flatMap((b) => [
+      ...(b.flags ?? []).map((q) => ({ what: 'a flag', x0: q.x, x1: q.x, y: q.floor })), ...(b.ferns ?? []).map((q) => ({ what: 'a fern', x0: q.x, x1: q.x, y: q.floor })),
+      ...(b.cloths ?? []).map((q) => ({ what: 'a cloth', x0: q.x0, x1: q.x1, y: 'floor' in q ? q.floor : q.y })),
+    ]),
+    ...searchFerns.map((q) => ({ what: 'a fern', x0: q.x, x1: q.x, y: q.y })), { what: 'the door', x0: L.exit.x, x1: L.exit.x, y: L.exit.floor },
+  ]); if (bad.length) throw new Error(`direct level ${config.id}: ${bad.join('; ')}`); }
   // (ENG-SWIM: the builder's check on the open water, once every floor and root in it is laid)
   if (water.length) {
     for (const p of platforms) if (p.height >= 50 && water.some((w) => (w.kind === 'clear' || swimsGray(w, water)) && p.y > w.y && p.x < w.x1 && p.x + p.width > w.x0)) p.bed = true;

@@ -4,6 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { RealPlay, withFixtureConfig, type Pad } from './realPlay.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
+import { layDirect, type DirectLayout } from './direct/lay.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { validateStage } from './levelCheck.ts';
 import { setDifficulty } from './difficulty.ts';
@@ -76,10 +77,38 @@ test('4. UNDER TO UNDER: a fresh slide down lets go, the thumb lifted: the same 
   assert.ok(!hangs(r), 'let go');
   assert.ok(hold(r, { right: true }, () => { if (hangs(r) && r.p.y < T.d.y + 100) back = true; return hangs(r); }, 60) >= 0, `${s} ${k}: the next one`);
   assert.equal(back, false); assert.equal(Math.round(r.p.y), T.d.y + 38 + HANG_DROP);
-  hold(r, { right: true }, () => r.p.x > T.d.x0 + 60, 60); r.frame({}); flickUp(r);
+  hold(r, { right: true }, () => r.p.x > T.stumpD[1] + 40, 200); r.frame({}); flickUp(r);
   assert.ok(hold(r, {}, () => r.p.grounded, 40) > 0, 'up on D');
 }));
 test('let go of on purpose in mid-root, thumb lifted at once: he falls, the same root does not take him back', () => each((_s, _k, T, r) => {
   r.stand(T.a.x0 + 80, T.a.y); hold(r, { down: true }, () => hangs(r) && r.p.y === T.a.y + 38 + HANG_DROP, 40); r.frame({}); r.frame({ down: true });
   assert.ok(!hangs(r)); for (let i = 0; i < 40; i++) { r.frame({}); assert.ok(!hangs(r), `frame ${i}`); }
 }));
+test('the level check stands on the Claw: over gray, with either catch taken away, the toy cannot be finished (over clear a miss is a swim)', () => onToy(() => {
+  setDifficulty('normal'); const st = new RealPlay(CLAW_ROOT_TOY, 1).stage, roots = st.clawRoots!;
+  assert.equal(roots.length, 8);
+  assert.deepEqual(validateStage(st).errors, [], 'whole, it can');
+  for (const catches of roots.filter((r) => r.catch && r.x0 > clawRow('normal').clear.end)) {
+    const without = { ...st, clawRoots: roots.map((r) => (r === catches ? { ...r, catch: undefined } : r)) };
+    assert.ok(validateStage(without).errors.some((e) => /not reachable/.test(e)), `the catch at x ${catches.x0} taken away`);
+  }
+}));
+test('a liana in reach on the same step wins over a marked root (ENG-W6LEAF)', () => onToy(() => {
+  setDifficulty('normal'); const r = new RealPlay(CLAW_ROOT_TOY, 1), T = clawRow('normal').clear, e = r.e as unknown as { vines: unknown[]; claw: unknown };
+  const x = T.c.x0 - 20, y = T.c.y + 38 + 70;
+  const drop = () => { Object.assign(r.p, { x, y: y - 60, vx: 0, vy: 100, grounded: false }); hold(r, { jump: true }, () => r.p.isVineSwinging || hangs(r) || r.p.y > y + 200, 60); };
+  drop(); assert.ok(hangs(r) && e.claw, 'the root alone takes him');
+  const q = new RealPlay(CLAW_ROOT_TOY, 1); (q.e as unknown as { vines: unknown[] }).vines.push({ id: 900, x, topY: y - 260, bottomY: y + 40, vineType: 'swing_liana', swingAmp: 0, swingPhase: 0, swingAngle: 0, swingSpeed: 0, length: 300, width: 8 });
+  Object.assign(q.p, { x, y: y - 60, vx: 0, vy: 100, grounded: false }); hold(q, { jump: true }, () => q.p.isVineSwinging || hangs(q) || q.p.y > y + 200, 60);
+  assert.ok(q.p.isVineSwinging && !q.p.hanging, 'the vine');
+}));
+test('a flag, a fern, a cloth or the door on a marked root is refused by name, and so is a floor too close under one', () => {
+  const T = clawRow('normal').clear, at = { x: T.a.x0 + 60, floor: T.a.y };
+  const lay = (more: Partial<DirectLayout['beats'][number]>, exit?: DirectLayout['exit']) => () => { const L = clawRootToyLayout('normal'); return layDirect(threadFixtureLevel(CLAW_ROOT_TOY), { ...L, ...(exit ? { exit } : {}), beats: [...L.beats, { name: 'one more', x0: T.a.x0, x1: T.a.x1, ...more }] }, 'normal'); };
+  lay({})();
+  assert.throws(lay({ flags: [at] }), /a flag at x .* stands on it/);
+  assert.throws(lay({ ferns: [at] }), /a fern at x .* stands on it/);
+  assert.throws(lay({ cloths: [{ x0: at.x, x1: at.x + 40, floor: at.floor }] as never }), /a cloth at x .* stands on it/);
+  assert.throws(lay({}, at), /the door at x .* stands on it/);
+  assert.throws(lay({ floors: [{ x0: at.x, x1: at.x + 80, y: T.a.y + 38 + 60, thin: 20 }] }), /no room to hang/);
+});

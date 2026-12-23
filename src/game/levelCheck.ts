@@ -8,6 +8,7 @@
  * and the quota items are all reachable.
  */
 import { swimView } from './openWater.ts'; // (ENG-SWIM)
+import { clawLinks } from './clawReach.ts'; // (ENG-W6CLAW)
 import { spireKindFaults } from './spire/spireKinds.ts';
 import { spireDoorFaults } from './spire/spireDoor.ts';
 import { netJoins, netsHeld, netTouches } from './net.ts';
@@ -1412,6 +1413,9 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
         link(pid(b), pid(a));
       }
     }
+
+    // (ENG-W6CLAW: the marked roots' undersides, clawReach.ts: rolled to, caught, let go of)
+    if (stage.clawRoots?.length) for (const [a, b] of clawLinks(stage.clawRoots, plats, allowGlide)) link(a, b);
 
     // 3b'. the soldiers' lines over the white (4-4; lineLinks, ENG-44A): each line a node, linked by the hops and swings that reach it
     if (ropesCount) {

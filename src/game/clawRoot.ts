@@ -50,8 +50,8 @@ export interface ClawRoot {
 export type ClawRootRow = Omit<ClawRoot, 'id' | 'thick'> & { /** how thick it is (px), CLAW_THICK unless said */ thick?: number };
 export const CLAW_THICK = 38;
 
-/** a row he could not use as it says, in words: too short to hang on, nothing marked, or no room to hang under it */
-export function clawRootFaults(rows: readonly ClawRoot[], platforms: ReadonlyArray<{ id: number; x: number; y: number; width: number; height: number }>): string[] {
+/** a row he could not use as it says, in words: too short to hang on, nothing marked, no room to hang under it, or a thing on it that down is already for */
+export function clawRootFaults(rows: readonly ClawRoot[], platforms: ReadonlyArray<{ id: number; x: number; y: number; width: number; height: number }>, things: ReadonlyArray<{ what: string; x0: number; x1: number; y: number }> = []): string[] {
   const out: string[] = [];
   for (const r of rows) {
     const at = `the claw root at x ${Math.round(r.x0)}`;
@@ -60,6 +60,8 @@ export function clawRootFaults(rows: readonly ClawRoot[], platforms: ReadonlyArr
     if (r.round && !r.roll) out.push(`${at}: round at an end, but he may not roll under it`);
     const top = r.y + r.thick, low = top + HANG_DROP + 6;
     const hit = platforms.find((q) => q.id !== r.id && q.x < r.x1 && q.x + q.width > r.x0 && q.y < low && q.y + q.height > top);
+    // (down there already means something else, or he comes back to life there: the thumb must mean one thing on it)
+    for (const q of things) if (Math.abs(q.y - r.y) < 4 && q.x0 < r.x1 && q.x1 > r.x0) out.push(`${at}: ${q.what} at x ${Math.round(q.x0)} stands on it: down there must only roll him under`);
     if (hit) out.push(`${at}: no room to hang: a floor at y ${Math.round(hit.y)} is ${Math.round(hit.y - top)} px under it, ${HANG_DROP + 6} wanted`);
   }
   return out;
