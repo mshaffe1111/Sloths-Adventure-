@@ -21,3 +21,18 @@ that was my script, put right in `road-walls.jpg`.
 3. **Upright, over the table, he sees blank blue** with one petal in it. The footprints are needed there most.
 4. **Sideways, the door and the nest are behind the HUD** or off the top. The slow look at the start must run sideways too, and the nest must not stand under the bar.
 5. The rocks and the boat hang, as known.
+
+## Ready to lay with the level (nothing of this is in the game's files yet)
+| What | Where | Words |
+|---|---|---|
+| Dot, first dig, gone at the first scoop | dotLinesData `say.6-4.dig` | That's mud, not a wall. Dig! |
+| the seven story lines | dotLinesData `say.6-4.*` | the brief's, verbatim |
+| goal line | stagePlan.ts, world 6, fourth row | The door is up there. The sea is out. |
+| loading clue | components/stageClue.ts | His Own Prints: Small claw marks in wet mud, heading out. None heading back. |
+| journal | pokeyJournal.ts | Dug a hole. Dug another. Let the whole sea in and swam home through my own holes. I would like that noted. |
+
+- **The frog's lesson needs no move** (counted on layout 1, Normal): 6-1, 6-3, 6-5, 6-6, 6-7 and 6-9 lay frogs and each already teaches it by itself. 6-8 lays three and says nothing, today as well.
+- **The tide gates' lesson** (`w6.tide`, "Mud flats. The tide comes back.") is on 6-4 alone: it goes with the old level.
+
+## Exact next step
+When the tide's cures and the mud are in t-eng-w6a: merge that base, lay `src/game/direct/level64.ts` from the sketch, register it, run the bots out and home, new stills to the lead.
