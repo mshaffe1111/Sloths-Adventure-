@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8. Wed 12-23, 12:20 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8. Wed 12-23, 12:30 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time comes from `date`.
 The lead's branch: `claude/practical-hopper-ddpvwh` (the only one this session may push). Helpers read RULES.md, cards and methods from `ccr-30301e37-pzupmq`.
@@ -23,15 +23,15 @@ Everything before 11 AM today, with every hash and ruling: `reference/archive/st
 
 ## RELEASE B = 0.10.21: 5-5 to 5-9, and 4-9's two blind glides
 - **One base with all five levels: t-eng-w5join 0b0f84985a21929472643e2af97f562a0aecb320** (before J9). CHECKED: the lead played all five on it, kid, Normal, both shapes, every door reached: 5-5 182 s, 5-6 196 s (3 hearts), 5-7 160 s, 5-8 247 s, 5-9 189 s (`scratchpad/pj12`). Newer tip 648eeb3999 has ENG-W5T 7f9b49726 and 5-6 ae8cb86ff.
-- **CLOCK (12:20):** both last hashes are home: 5-7 6c4083996c392ea55dd25b2ecb15a7535d5feda5, 5-9 c8078d32ade24ba1dbcaa2bba9af8634f8f45183; roomSec 1.6 STANDS (REL-52, twelve seeds, smallest 1.69). ENG-W5JOIN joins them as **J9-candidate**; shares 1 to 4 run on it as a DRY RUN to find reds (it may find, never prove); artUse stays red until Matt types yes. The lead plays 5-7, 5-8, 5-9, 2-8 on it. The full run is once, on the exact head that ships.
+- **CLOCK (12:30):** **J9-candidate b3ffceed29c9c09981a25990b4f984b90b637ae2** (t-eng-w5join), dry run going (shares 1 to 4; it may find, never prove). ALL FIVE LEVELS PLAYED AND ACCEPTED by the lead, both shapes; 2-8 by ENG-W5T's sheets (rooms build as on live, 32 of 32; bots cannot play its cages). Pictures of 5-5 to 5-9 sent to Matt 12:30. INTO THE HEAD THAT SHIPS, nothing else: 5-9's petal e6cc731069e06736c75c3342dcc08ab132d6a496; w5ReachPieces' own example (ENG-W5D); whatever the dry run finds; 5-6 Easy sideways x 14,755 looked at by ENG-W5D; the props on Matt's yes; What's New (eight lines, YES) and version 0.10.21 by REL-52; then the full run once.
 - **The full set on J9:** ENG-W5JOIN, REL-52 (share 1), ENG-W5T (share 3), REL-51 (share 4); READ-1 castBots on 5-7; DIRECT-56 w3Tower alone; drawcheck, clipcheck, kbdcheck DIRECT-58; bots 1 to 12 both settings; ENG-W5D floors and heldcheck by hand. REL-51 drawcheck 5-1 to 5-9 and 4-3 PASS on 6f791d1d9.
 | Level | In the base | Still to come |
 |---|---|---|
 | 5-5 | c9cf80369 | LAST HASH b6da92d047f61b5117d856ead8bac82b72ebd252, twelve stills opened by the lead, taken for J9; a light sheet at the dusk end (x 20,713, sideways) to be looked at by DIRECT-55 |
 | 5-6 | ae8cb86ff ACCEPTED, played whole on 648eeb3999 (199.7 s, 3 hearts, both shapes); final hash 8191fab4f (silk, card), child 1.9 and grown-up 1.0 tries by touch, taken | nothing; wayside.test 1 and 5: a line the level says itself counts, ENG-W5JOIN/DIRECT-55 cure the test with a planted fault |
-| 5-7 | 6c4083996, in J9-candidate | the lead plays it now; owed by DIRECT-57: the 11:27 list point by point, counts on this hash. Upright once 167 ms near its top (2,399, 890): after B |
+| 5-7 | 6c4083996 ACCEPTED, played both shapes, 180 s | nothing for B. After: the leaves' second turn, the long walk on storey 6 |
 | 5-8 | 75b5c4ec7, ACCEPTED, played whole | nothing |
-| 5-9 | c8078d32a, in J9-candidate | 72 of 72 home, none under 2:00 (REPORTED); the lead plays it; look first at the three breaking boughs after room 13, the last scene in a real play, room 13's first leaf |
+| 5-9 | 209f1759e ACCEPTED, played both shapes, 197 s; petal e6cc73106 goes in | nothing for B |
 - **Hand over the whole level** (tries lost, sure / ordinary / child): 5-4 live 0.1/0.3/1.3; 5-5 0/0.7/6.0; 5-6 0/0.2/1.3 by leaps alone; 5-8 0.8/1.4/9.1; 5-7 0/1.5/3.8 (only 0.14 of it a heart); 5-9 on its last hash.
 - YES for B: net paws and moonflower glow 308f8e593 (fallback 98e3edcb3); REL-51 6f791d1d93a495fe4b133f5e144fb5d4ff0c11c6 (bare sky and wrong forest on a slow phone); 5-6 8191fab4f8c743aabd36db88079da65c8d0d0c8c; REL-52's What's New (12:20).
 - REDS KNOWN on the join (114 of 409 files run at 11:20): wayside 1 and 5 (ruled), flowerReach 5 (5-7), fallEnds 1 (5-9; 5-7's side), artUse 1 (Matt). w3Tower slow, verdict owed. READ-1 takes castBots on 5-7 in place of ENG-W6LEAF.
@@ -42,7 +42,7 @@ Everything before 11 AM today, with every hash and ruling: `reference/archive/st
 | Level | Who | Where it is |
 |---|---|---|
 | 6-1 | DIRECT-61 | 67d706c93 PLAYED by the lead, both shapes, door 140.5 s: THE BREAKING FLOOR ACCEPTED; open: crux harder by two otters in turns (child 2 to 3), blue fish out, World 6's base in; then played once more |
-| 6-2 | DIRECT-62 | 821b28534: the "excuse me" ending ACCEPTED (8 of 8 read it), old landing ACCEPTED; mud bank to be drawn like mud, one hop before the jackfruit; then one head on 5a02e1901 and the lead plays it |
+| 6-2 | DIRECT-62 | f4491cb2c PLAYED by the lead, both shapes: ACCEPTED. Open: the view over the gray upright (nearly half the screen empty), one hang that looks different, what gives +9,000 points, mud bank (ENG-W6MUD), the hand (child 2 to 3) |
 | 6-3 | DIRECT-63 | 4e7fd9525 playable start to door, 21 of 21 bots; both noon sheets opened: the new end (back over the water by the herd) ACCEPTED; child about 1: rings between the last two backs after the third push, then count; aim child 1.5+, grown-up 0.5+ |
 | 6-4 | DIRECT-64 | 0abff68a0, 32 pictures opened: the wreck at sunset is the best swim we have. Dot's "water's watching" OUT of 6-4; he jumps through undug mud (ENG-W6MUD first); the crux can be gone round by the cabins: must be closed or cost time |
 | 6-6 | DIRECT-58 | 9c5874bb2: beat 4 (pods) and pod 3 on the root ACCEPTED; beats 1 to 3 sent back (flat walk); READ-1 says if beat 4 is understood; soft flag light ENG-LIGHT after B; beats 5, 6 on |
@@ -54,7 +54,7 @@ Pieces ACCEPTED by eye (each still owes lock, bots, faults): the V; claw FROZEN 
 leaf 8a6381ee015ee5edaee8f9f73585ae6fa1684986 (393 of 420 test files NOT run); basket proven b4668aab2; brushstroke with ink and sun 8326ed51112c3d24c782fc48607b791e8cf245cb (never c31655fd1); tide 12e25dd5e; mud 5ea10d014. Mud: move yes, look by ART-W6; teaching cards by the deed (ENG-W6MUD, `unless`/`does`). **ENG-W6A's ONE JOIN, first of all:** tide 62730b9ee and mud ac59ce5cc, claw 71059be16, lights 2f6f841fb, leaf 8a6381ee0, then herd, basket, stroke as their locks go green; first push 12:20. Then "He said excuse me", blue-gray puddles in 6-4, smudge, smear in 6-3. The hand must learn to count a fall into gray (ENG-BOTS2, after 5-9).
 
 ## WORLDS 7 TO 10: "every old game is the inside of somebody's head" (last-half.md d936ed152 on t-w6-scout, ACCEPTED; short page for Matt from last-half-matt.md 1:00)
-ENG-W7FACE: one FRAME and rules as data, digging toy 2:00, crossing from above second. ENG-W6LEAF: each thumb one of his hands (10-4), 2:15. SCOUT-W7: the two carvings square by square, upright, 1:15. No Tetris (their ruling and mine).
+ENG-W7FACE: one FRAME, now ONE SQUARE PICTURE 9 by 9 for both shapes (ruled 12:25), digging toy 2:00, crossing second: giants drawn as LEGS LIKE TREE TRUNKS (way B, t-w7-scout eb4e4846b). The hall falls where he dug needs a creep under the roofs he dug (a piece still to give out; ENG-STEPFOOT knows claws). ENG-W6LEAF: each thumb one of his hands (10-4), 2:15. **World 8 one step deeper: `w8-deeper.md` 80bf55dca, ACCEPTED**; its first piece, FALLING ASLEEP, goes to DIRECT-59 (brief eng-w8sleep.txt, 8c6ef6370). SCOUT-W6: World 9 the same way, 2:00. SCOUT-W7: water and deep carving, 2:15. DIRECT-57 reads 6-1, 6-2, 6-3 as a player.
 **Talking stones, Matt's private page: https://claude.ai/artifact/EVe2qdFcRSPheVegQnZAvg** (slug 6d467321-b91e-471d-af87-47075b201add, 59139d166; played by the lead to the way out, both shapes). After he has played, ask one at a time: 1. The first time a face opened its eyes and nothing moved yet, what did you think was happening? 2. By the last stones, what were you doing while they made up their minds? 3. Was the wait too short, too long, or about right, and would you want to do another one? His plays (number at the top left, Plays, Copy) go to ENG-W7FACE.
 
 ## NUMBERS WORTH KEEPING
