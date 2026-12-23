@@ -8,6 +8,7 @@
  */
 import { trackAtlas } from './atlasLoader.ts';
 import { drawSwingLianaArt } from './protoArt.ts';
+import { drawPaperBird, type PaperBird } from './strokeBirds.ts';
 import { STROKE, type InkClimb, type InkRoot, type StrokeLine } from './stroke.ts';
 
 type Ctx = CanvasRenderingContext2D;
@@ -159,6 +160,8 @@ export function inkPieces(roots: readonly InkRoot[], climbs: readonly InkClimb[]
     }
   }
   for (const r of roots) {
+    // (a paper bird is drawn by its own hand, never in colour: strokeBirds.ts)
+    if (r.look === 'heron') continue;
     const name: InkFrame = r.creak ? 'creak' : (r.look ?? 'shelf'), f = INK_FRAMES[name], w = r.x1 - r.x0, n = Math.max(1, Math.round(w / 330)), one = w / n, pic = Math.ceil((one * f.over) / 40) * 40;
     for (let i = 0; i < n; i++) {
       const m = r.x0 + (i + 0.5) * one, k = pic / f.w;
@@ -438,17 +441,19 @@ export class PaperSheet {
     g.drawImage(paper, x0, y0, rw, rh, x0, y0, rw, rh);
   }
   /** THE WATER in ink: paper over it but for the holes (world px), a thin gray wash, and a brushed line along its top where there is no colour yet.
+   *  `a`: how much of all that there is. CLEAR water has none of it: it is never to be taken for gray.
    *  Straight and still, as gray water is everywhere (openWaterArt.ts): only the brush is heavier here and lighter there */
-  water(ctx: Ctx, r: { x0: number; x1: number; y: number }, v: View, k: Colour) {
+  water(ctx: Ctx, r: { x0: number; x1: number; y: number }, v: View, k: Colour, a = 1) {
     const cv = this.paper, x0 = Math.max(r.x0, v.x0, 0), x1 = Math.min(r.x1, v.x1), y0 = Math.max(r.y, v.y0, 0), y1 = Math.min(v.y1, (cv?.height ?? 0) * SHEET);
     if (!cv || x1 <= x0 || y1 <= y0) return;
     const q = ctx.imageSmoothingQuality;
     ctx.imageSmoothingQuality = 'low';
+    ctx.globalAlpha = a;
     ctx.drawImage(cv, x0 / SHEET, y0 / SHEET, (x1 - x0) / SHEET, (y1 - y0) / SHEET, x0, y0, x1 - x0, y1 - y0);
     ctx.fillStyle = INK.water;
     ctx.fillRect(x0, y0, x1 - x0, y1 - y0);
     ctx.imageSmoothingQuality = q;
-    if (r.y < v.y0 - 30) return;
+    if (r.y < v.y0 - 30) { ctx.globalAlpha = 1; return; }
     ctx.strokeStyle = INK.ink;
     ctx.lineCap = 'round';
     for (const [dy, w, gap] of [[0, 3.6, 0], [17, 2.4, 0.4], [36, 1.8, 0.58]] as const) {
@@ -462,6 +467,7 @@ export class PaperSheet {
       ctx.stroke();
     }
     ctx.lineCap = 'butt';
+    ctx.globalAlpha = 1;
   }
   /** the paper over the view (view px): its texels spread smooth */
   draw(ctx: Ctx, x: number, y: number, vw: number, vh: number) {
@@ -659,6 +665,7 @@ export interface PictureOf {
   pieces: readonly InkPiece[];
   seen: readonly Seen[];
   inked: Inked;
+  birds: readonly PaperBird[];
   lianas: ReadonlyArray<{ x: number; top: number; bottom: number }>;
   /** water that lies at the foot of it (its top) */
   water: ReadonlyArray<{ x0: number; x1: number; y: number }>;
@@ -698,6 +705,7 @@ export class Picture {
       return;
     }
     this.onto((c) => {
+      for (const b of of.birds) drawPaperBird(c, b, 0, true);
       for (const l of of.lianas) drawInkLiana(c, l.x, l.top, l.bottom - l.top, 0, of.colour);
     });
     this.done = true;

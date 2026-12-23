@@ -1161,7 +1161,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   if (L.stroke) {
     const bad = strokeFaults(L.stroke, { width: L.width, height: L.height, exit: L.exit, spawn: L.spawn });
     if (bad.length) throw new Error(`direct level ${config.id}: stroke: ${bad.join('; ')}`);
-    for (const q of L.stroke.roots ?? []) platforms.push({ id: pid++, x: q.x0, y: q.y, width: q.x1 - q.x0, height: 26, type: q.creak ? 'fragile' : 'solid', style: 'log', art: 'stilt', ...(q.creak ? { hold: q.creak } : {}) } as Platform);
+    for (const q of L.stroke.roots ?? []) platforms.push({ id: pid++, x: q.x0, y: q.y, width: q.x1 - q.x0, height: 26, type: q.creak ? 'fragile' : 'solid', style: 'log', art: 'stilt', ...(q.creak ? { hold: q.creak } : {}), ...(q.look === 'heron' ? { ownCrumbs: true, flies: true } : {}) } as Platform);
     for (const q of L.stroke.lianas ?? []) vines.push({ id: vines.length + 1, x: q.x, topY: q.top, bottomY: q.bottom, swaySpeed: 1.1, swayPhase: (q.x * 0.013) % 6.28, vineType: 'swing_liana', isSwingingVine: true } as Vine);
     for (const c of L.stroke.climbs ?? []) vines.push({ id: vines.length + 1, x: c.x, topY: c.top, bottomY: c.bottom, swaySpeed: 0, swayPhase: 0, vineType: 'tree_climb', rope: true } as Vine);
   }

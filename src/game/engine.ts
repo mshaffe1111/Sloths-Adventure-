@@ -3898,7 +3898,7 @@ export class GameEngine {
           plat.broken = true;
           plat.regrowAt = this.gameTime + regrowDelay(plat.id);
           if (!plat.ownCrumbs) this.spawnDebrisBurst(plat.x + plat.width * 0.5, plat.y, '#a16207');
-          sound.playCrumble();
+          if (plat.flies) sound.playLeafPickup(); else sound.playCrumble(); // (a paper bird rustles, ENG-W6STROKE)
           // (a creaky limb that is a drop trap's load falls as the load, and chases off what it lands beside: castPlay.ts limbGone)
           this.cast?.limbGone(plat.id);
         }

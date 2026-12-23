@@ -10,6 +10,7 @@ import type { OpenWaterRow } from '../openWater.ts';
 import type { Platform, PlayerState, Vine } from '../types.ts';
 import { drawHeroSloth } from '../vectorArt.ts';
 import { LOOK_BACK, lookBackSecs, PaperGrid, STROKE, StrokeLine, wideAt, type InkSun, type StrokeRow } from '../stroke.ts';
+import { drawPaperBird, PaperBirds } from '../strokeBirds.ts';
 import { Brush, Inked, drawBlot, drawInk, drawInkLiana, freeInk, hueAt, INK, inkBytes, inkPieces, PaperSheet, Picture, warmBlots, warmInk, warmLiana, type Dab, type InkPiece } from '../strokeArt.ts';
 
 /** for a draw check alone (direct/strokeHarness.ts): this road (his feet) is behind him already as the stage starts, so a check that sets him down
@@ -52,7 +53,10 @@ export class StrokePiece implements StagePiece {
 
   /** the stage's own lianas (their swing is the engine's), its waters, and every picture another piece has shown in ink */
   private readonly others: Inked;
+  readonly flock: PaperBirds;
   private hung = false;
+  /** how much ink lies on each water, 1 on gray, 0 on clear: a water may change as he plays (a tide), and the ink goes or comes over half a second */
+  private readonly inkOn = new Map<OpenWaterRow, number>();
   readonly sun: InkSun;
 
   constructor(readonly row: StrokeRow, world: { width: number; height: number }, private readonly lianas: readonly Vine[] = [], private readonly water: readonly OpenWaterRow[] = [], floors: readonly Platform[] = [], door = { x: 0, y: 0 }) {
@@ -64,6 +68,7 @@ export class StrokePiece implements StagePiece {
     for (const q of this.pieces) if (q.name === 'creak') q.floor = floors.find((p) => p.type === 'fragile' && p.y === q.my && p.x <= q.mx0 && p.x + p.width >= q.mx1);
     this.brush = new Brush(this.line, row);
     this.sheet = new PaperSheet(world.width, world.height, row);
+    this.flock = new PaperBirds(row.roots ?? [], floors, row.climbs ?? []);
     this.others = new Inked(this.sheet.paper, this.grid);
     warmBlots();
     this.baked = warmInk(this.pieces);
@@ -89,6 +94,10 @@ export class StrokePiece implements StagePiece {
     // (the picture is made a part a step, under the climb still on the screen; then the look back begins)
     if (this.back >= 0) { if (this.picture && !this.picture.done) this.picture.grow(); else this.back += dt; return; }
     this.others.step(dt, this.dabs.length > 0);
+    for (const r of this.water) { const to = r.kind === 'clear' ? 0 : 1, was = this.inkOn.get(r) ?? to; this.inkOn.set(r, was + Math.max(-dt * 2, Math.min(dt * 2, to - was))); }
+    // (a fall from the paper birds is a put-back: strokeBirds.ts)
+    const fell = this.flock.step(p, host.platforms, host.moment);
+    if (fell) host.setBack(fell.x, fell.y);
     const x = p.x, y = p.y - STROKE.up;
     if (!Number.isNaN(this.px) && Math.hypot(x - this.px, y - this.py) > STROKE.put) { this.line.add(this.px, this.py); this.line.blot(this.px, this.py + STROKE.up * 0.6); this.line.up(); this.high = NaN; }
     if (p.grounded || p.climbing || p.hanging || p.isVineSwinging || p.swim) {
@@ -134,8 +143,8 @@ export class StrokePiece implements StagePiece {
     this.from = { x: v.x, y: v.y };
     while (this.dabs.length) { const d = this.dabs.pop()!; this.sheet.press(d, 1, this.dabN); this.grid.soak(d.x, d.y, STROKE.round, 1); }
     const low = this.row.foot - (this.row.foot - this.row.top) * 0.14;
-    this.picture = new Picture({ row: this.row, sun: this.sun, paper: this.sheet.paper, pieces: this.pieces, seen: [...this.others.all.values()], inked: this.others, colour: this.colourAt,
-      lianas: this.lianas.map((v) => ({ x: v.x, top: v.topY, bottom: v.bottomY })), water: this.water.filter((r) => r.y > low && r.y < this.row.foot) });
+    this.picture = new Picture({ row: this.row, sun: this.sun, paper: this.sheet.paper, pieces: this.pieces, seen: [...this.others.all.values()], inked: this.others, birds: this.flock.birds, colour: this.colourAt,
+      lianas: this.lianas.map((v) => ({ x: v.x, top: v.topY, bottom: v.bottomY })), water: this.water.filter((r) => r.kind !== 'clear' && r.y > low && r.y < this.row.foot) });
     this.again = new Brush(this.line, this.row, LOOK_BACK.fat);
   }
   skip() { if (this.back >= 0) this.back = Math.max(this.back, lookBackSecs); }
@@ -161,9 +170,10 @@ export class StrokePiece implements StagePiece {
       return;
     }
     const box = { x0: v.x - 20, x1: v.x + vw + 20, y0: v.y - 20, y1: v.y + vh + 20 };
-    if (layer === 'under') { for (const r of this.water) this.sheet.water(ctx, r, box, this.colourAt); return; }
+    if (layer === 'under') { for (const r of this.water) { const a = this.inkOn.get(r) ?? (r.kind === 'clear' ? 0 : 1); if (a > 0) this.sheet.water(ctx, r, box, this.colourAt, a); } return; }
     if (layer === 'back') {
       drawInk(ctx, this.pieces, box, host.t);
+      for (const b of this.flock.birds) if (b.x1 > box.x0 - 700 && b.x0 < box.x1 + 700 && b.y > box.y0 - 120 && b.y < box.y1 + 1300) drawPaperBird(ctx, b, host.t);
       if (!this.lianas.length || !(this.hung ||= warmLiana())) return;
       for (const v of this.lianas) { const n = v.bottomY - v.topY; if (v.x > box.x0 - n && v.x < box.x1 + n && v.topY < box.y1 && v.bottomY + 60 > box.y0) drawInkLiana(ctx, v.x, v.topY, n, v.swingAngle ?? 0, this.colourAt); }
       return;
