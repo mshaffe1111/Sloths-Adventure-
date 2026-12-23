@@ -17,6 +17,8 @@ export const V_FRAMES = {
   fruit: { w: 46, h: 58, n: 1, what: 'a ripe jackfruit, lumpy, yellow and green, on a short stalk' },
   stalk: { w: 40, h: 90, n: 1, what: 'the foot of the vine it hangs from, two leaves on it; the vine goes on up out of the picture' },
   wet: { w: 104, h: 54, n: 2, what: 'a clump of barnacles on wet, shining bark under his reach, a drip off it' },
+  wetUnder: { w: 104, h: 46, n: 2, what: 'the underside of a root he can reach: a dark wet shine, barnacles hanging from it mouth down, two long drips' },
+  dryUnder: { w: 46, h: 40, n: 2, what: 'the underside of a root clear of him: a wisp of dry straw-coloured moss hanging' },
   dry: { w: 40, h: 22, n: 2, what: 'a tuft of dry straw-coloured grass on bark over his reach' },
   mud: { w: 160, h: 132, n: 1, what: 'a bank of thick mud under the roots, standing a little out of the water, dull and wet on top, going down into the gray; repeats across' },
   mudEnd: { w: 70, h: 132, n: 1, what: 'the mud bank\'s right side, sloping down and away (mirrored for the left)' },
@@ -143,6 +145,20 @@ const PAINT: Record<VFrame, (g: G, w: number, h: number, i: number) => void> = {
     const x = i ? 55 : 49;
     g.beginPath(); g.moveTo(x, 41); g.quadraticCurveTo(x + 5.4, 48.5, x, 52.6); g.quadraticCurveTo(x - 5.4, 48.5, x, 41); g.fillStyle = PALE; g.fill(); g.strokeStyle = INK; g.lineWidth = 1.6; g.stroke();
   },
+  wetUnder(g, w, _h, i) {
+    g.fillStyle = 'rgba(12, 22, 28, 0.55)'; g.beginPath(); g.ellipse(w / 2, 3, 50, 9, 0, 0, 7); g.fill();
+    g.strokeStyle = 'rgba(214, 232, 236, 0.9)'; g.lineWidth = 2.4; g.lineCap = 'round'; g.beginPath(); g.moveTo(18, 5); g.quadraticCurveTo(w / 2, 10, w - 20, 5); g.stroke();
+    g.save(); g.scale(1, -1);
+    for (const [x, y, r] of i ? [[30, -4, 9.5], [76, -4, 10.5], [54, -4, 13]] : [[28, -4, 10.5], [74, -4, 9], [49, -4, 13]]) barnacle(g, x, y, r);
+    g.restore();
+    for (const [x, y, k] of i ? [[54, 24, 1], [78, 19, 0.7]] : [[49, 24, 1], [27, 19, 0.7]]) { g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + 5 * k, y + 12 * k, x, y + 17 * k); g.quadraticCurveTo(x - 5 * k, y + 12 * k, x, y); g.fillStyle = PALE; g.fill(); g.strokeStyle = INK; g.lineWidth = 1.6; g.stroke(); }
+  },
+  dryUnder(g, w, _h, i) {
+    g.lineCap = 'round';
+    const wisp = (k: number) => { const x = w / 2 + (k - 3) * 5, l = [15, 24, 31, 35, 28, 21, 13][(k + i * 2) % 7]; g.beginPath(); g.moveTo(x, 0); g.quadraticCurveTo(x + (k % 2 ? 4 : -4), l * 0.55, x + (k - 3) * 1.2, l); };
+    for (let k = 0; k < 7; k++) { wisp(k); g.strokeStyle = INK; g.lineWidth = 4.4; g.stroke(); }
+    for (let k = 0; k < 7; k++) { wisp(k); g.strokeStyle = k % 2 ? '#e8d18c' : '#cfae62'; g.lineWidth = 2.4; g.stroke(); }
+  },
   dry(g, w, h, i) {
     g.lineCap = 'round';
     const n = 7, blade = (k: number) => { const a = (k - 3 + (i ? 0.5 : -0.3)) * 0.27, l = (h - 4) * (1 - Math.abs(k - 3) * 0.13), x = w / 2 + (k - 3) * 2.6; g.beginPath(); g.moveTo(x, h - 1); g.quadraticCurveTo(x + Math.sin(a) * l * 0.4, h - l * 0.6, x + Math.sin(a) * l * 1.2, h - Math.cos(a) * l); };
@@ -192,6 +208,20 @@ export function drawBark(ctx: G, is: 'wet' | 'dry', a: number, b: number, x0: nu
     if (wet) put(ctx, 'wet', x, y + 46 + ((k * 5) % 4), 1, 1, 1, k & 1);
     else put(ctx, 'dry', x, y + 5, k & 1 ? -1 : 1, 0.9 + ((k * 3) % 4) * 0.08, 1, k % 3 === 1 ? 1 : 0);
   }
+}
+/** the same of a marked root's underside, at y */
+export function drawBelly(ctx: G, is: 'wet' | 'dry', a: number, b: number, x0: number, x1: number, y: number): void {
+  const wet = is === 'wet', f = V_FRAMES[wet ? 'wetUnder' : 'dryUnder'], inset = wet ? 58 : 36, room = x1 - x0 - 2 * inset, n = Math.max(1, Math.round(room / (wet ? 150 : 96)) + 1);
+  for (let k = 0; k < n; k++) {
+    const x = x0 + inset + (n > 1 ? (room * k) / (n - 1) : room / 2) + (k > 0 && k < n - 1 ? ((k * 37) % 23) - 11 : 0);
+    if (x > a - 60 && x < b + 60) put(ctx, wet ? 'wetUnder' : 'dryUnder', x, y - 2 + f.h, 1, 1, 1, k & 1);
+  }
+}
+/** the fruit on the point of his spear, held out: the point's top `top` px over the water at y */
+export function drawGiven(ctx: G, x: number, y: number, top: number): void {
+  const f = V_FRAMES.fruit, foot = y - top + 12 + f.h, show = Math.min(f.h, y - (foot - f.h));
+  const c = pic('fruit');
+  if (c && show > 0) ctx.drawImage(c, 0, 0, f.w * DENSITY, show * DENSITY, x - f.w / 2, foot - f.h, f.w, show);
 }
 /** thick mud under the water, standing a little out of it, from x0 to x1 */
 export function drawMudBank(ctx: G, x0: number, x1: number, water: number): void {
