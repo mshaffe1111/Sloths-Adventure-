@@ -210,7 +210,7 @@ export class BasketPiece implements StagePiece {
     } else this.stepIn(host);
     for (const r of this.rows) if (r.raft) this.stepRaft(r, dt, host);
     // (he sits where a long run starts: the picture opens until the next safe place is in it)
-    if (this.worn && p.grounded) for (const r of this.rows) for (const { from, to } of r.done ? [] : r.dashes ?? []) if (p.x > from.x - DASH.near && p.x < from.x + 12 && Math.abs(p.y - from.y) < BASKET.bump) host.frame({ x0: p.x - BASKET.half, x1: to.x + BASKET.half, y0: Math.min(p.y, to.y) - 130, y1: Math.max(p.y, to.y) + 24, wide: DASH.wide });
+    if (this.worn && p.grounded) for (const r of this.rows) for (const { from, to } of r.done ? [] : r.dashes ?? []) if (p.x > from.x - DASH.near && p.x < from.x + 12 && Math.abs(p.y - from.y) < BASKET.bump) host.frame({ x0: p.x - 6, x1: to.x + 6, y0: Math.min(p.y, to.y) - 130, y1: Math.max(p.y, to.y) + 24, wide: DASH.wide });
     this.moved = !p.grounded || Math.abs(p.vx) > STILL || (this.strains && !!this.worn) ? this.moved + dt : 0;
     if (this.still !== null && (Math.abs(p.x - this.still) > MOVED || p.vy < -60)) this.still = null;
     if (this.still === null) for (const r of this.rows) if (!r.row.sweep) this.stepRow(r, dt, host);

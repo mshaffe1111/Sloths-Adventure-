@@ -166,9 +166,9 @@ export function lookTimes(row: Pick<LunchRow, 'free' | 'queue'>, easy: boolean):
   const free = Math.max(row.free !== undefined ? row.free * (easy ? k : 1) : LOOK.free[s], row.queue ? queueNeeds(easy) : 0);
   return { ears: LOOK.ears[s], look: LOOK.look[s], free, first: LOOK.first[s], grace: LOOK.grace[s] };
 }
-/** a long run (s): what must be left over, a late thumb, his start out of a stand; the share of a full run his hops leave him; the view's own cap (Pokey still 42 css px
+/** a long run (s): what must be left over by this careful sum (by the clock it is 0.5: measured on 6-5, 750 px, ruled by the lead 12-23), a late thumb, his start out of a stand; the share of a full run his hops leave him; the view's own cap (Pokey still 40 css px
  *  tall on an upright phone), and how near its start he sits when it opens (px) */
-export const DASH = { left: 0.4, thumb: 0.2, start: 0.25, share: 0.96, wide: 1.88, near: 120 } as const;
+export const DASH = { left: 0.2, thumb: 0.2, start: 0.25, share: 0.96, wide: 1.94, near: 120 } as const;
 /** the free time is his, and the ears, and the grace: what is left of them after a run of so many px (s); and the longest run there may be (px) */
 export const dashSpare = (t: LookTimes, px: number): number => t.free + t.ears + t.grace - DASH.thumb - DASH.start - px / (PHYS.maxRun * DASH.share);
 export const dashReach = (t: LookTimes): number => Math.floor(dashSpare(t, DASH.left * PHYS.maxRun * DASH.share) * PHYS.maxRun * DASH.share);
