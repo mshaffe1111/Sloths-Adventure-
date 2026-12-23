@@ -42,13 +42,12 @@ function pitSide() {
  * one or two flicks (`k`: the second this many frames after the first; 0, none), each held 7 frames (MIN_TOUCH_JUMP_HOLD_MS), each
  * leaning `lean` (the flick's slant: -1 up-left, 0 straight, 1 up-right), the thumb off the glass. The height he lands at.
  */
-function flicks(sim: RealPlay, lean: -1 | 0 | 1, k: number, each?: () => void): number {
+function flicks(sim: RealPlay, lean: -1 | 0 | 1, k: number): number {
   for (let i = 0; i < 120; i++) {
     if (sim.p.isVineSwinging) return NaN;
     const press = i === 0 || (k > 0 && i === k);
     if (press) sim.input.state.jumpLean = lean;
     sim.frame({ press, jump: i < 7 || (k > 0 && i >= k && i < k + 7) });
-    each?.();
     if (i > 3 && sim.p.grounded) return Math.round(sim.p.y);
   }
   return NaN;
@@ -148,9 +147,6 @@ test('a jump into a face carries him over its top with the thumb lifted after it
   assert.equal(y, G);
 });
 
-/** a top he may come down past (px): a stool's 28 to 48. On anything this wide or wider he must land */
-const NARROW = 60;
-
 /** every face in a stage he could stand beside, below its top: the block, and the floor just left of it (a rise under STEP_UP.min he walks up) */
 function lipsOf(sim: RealPlay): Array<{ q: Platform; floor: number }> {
   const P = sim.platforms;
@@ -184,7 +180,7 @@ for (const id of ['5-2', '7-1']) {
               n++;
               // (a lip under a chain's lines: the lines swing on their own, physics.ts, and a flick while one sweeps over him catches it,
               // as a player's would; he tries again once it has swung on, a third of a swing later, up to three times)
-              let y = NaN, past = false;
+              let y = NaN;
               for (let tries = 0; tries < 3; tries++) {
                 if (walked) {
                   sim.stand(x0 - 50, floor);
@@ -194,13 +190,14 @@ for (const id of ['5-2', '7-1']) {
                   sim.p.facing = 1;
                   sim.frame();
                 }
-                y = flicks(sim, lean, 0, () => { past ||= q.width < NARROW && sim.p.x > q.x + q.width; });
+                // (a low one he has walked straight up, 5-2's 22 px arm at a run: he is on it, there is no lip left to flick at)
+                if (sim.p.grounded && sim.p.y <= q.y + 0.5) { y = sim.p.y; break; }
+                y = flicks(sim, lean, 0);
                 if (!sim.p.isVineSwinging) break;
                 sim.vineClock += TIMED.period / 3;
               }
-              // (over the face: on it, or down past a top narrower than the hop carries him, a stool's 28 to 48 px; or, leaning at a step
-              // the other way, up onto that one: the lean is tried first, engine.ts)
-              if (!(y <= q.y) && !past && !(lean < 0 && y < floor)) bad.push(`seed ${seed}: the ${rise} px lip at ${q.x} (${q.style}), lean ${lean}, ${gap} px off${walked ? ', walked up' : ''}: landed at ${y}`);
+              // (on it, however narrow: w5NarrowTop.test.ts; or, leaning at a step the other way, up onto that one: the lean is tried first, engine.ts)
+              if (!(y <= q.y) && !(lean < 0 && y < floor)) bad.push(`seed ${seed}: the ${rise} px lip at ${q.x} (${q.style}), lean ${lean}, ${gap} px off${walked ? ', walked up' : ''}: landed at ${y}`);
             }
           }
         }
