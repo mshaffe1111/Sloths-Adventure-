@@ -16,7 +16,7 @@ import { DIRECT_LEVELS } from './direct/registry.ts';
 import { layDirect, type DirectLayout, type Floor } from './direct/lay.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { LOW_TOY } from './direct/tideHarness.ts';
-import { MAST, mastUp, MUD_BEHIND, stageAt, tideRests, type MastRow, type TideRow } from './tide.ts';
+import { MAST, mastUp, MUD_BEHIND, stageAt, tideFaults, tideRests, type MastRow, type TideLaid, type TideRow } from './tide.ts';
 import type { TankRow } from './tank.ts';
 import type { TankPiece } from './pieces/tankPiece.ts';
 import { TidePiece, type TideNow } from './pieces/tidePiece.ts';
@@ -319,6 +319,13 @@ test('a bad row is refused, in words', () => {
       for (const [what, tweak, says] of cases) assert.throws(() => layDirect(threadFixtureLevel(LOW_TOY), flats(tweak)(s), s), says, `${what}, ${s}`);
     }
   });
+});
+
+test('a tide with a light on its own water is refused: its baked pictures would be made again every frame it moves', () => {
+  const row: TideLaid = { id: 'sea', x0: 0, x1: 900, bed: 1200, from: 1000, moves: [], follows: { gap: 120, top: 900 }, water: 0, floatIds: [] };
+  const say = (lights?: unknown) => tideFaults([row], [], [], [], false, [{ kind: 'gray', x0: 0, x1: 900, y: 900, bed: 1200, ...(lights ? { lights } : {}) } as never]).filter((q) => /has lights on its own water/.test(q)).length;
+  assert.equal(say([{ x: 300, r: 120 }]), 1);
+  assert.equal(say(), 0);
 });
 
 test('the raft in its tank: up because he stands on it, the gate shut behind him; down once he is off; nobody walks in under it', () => {

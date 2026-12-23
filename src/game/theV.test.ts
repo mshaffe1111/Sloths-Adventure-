@@ -19,8 +19,10 @@ import { DIRECT_LEVELS } from './direct/registry.ts';
 import { layDirect, type DirectLayout } from './direct/lay.ts';
 import { threadFixtureConfig, threadFixtureFor, threadFixtureLevel } from './threadFixtureStage.ts';
 import { V_AT, V_TOY, vRow, vToyLayout } from './direct/theVHarness.ts';
-import { hangOf, inMud, MUD_OFF, pokeTimes, standFor, TOES, V, V_MOMENTS, type VRow } from './theV.ts';
-import { paintV, V_FRAMES, type VFrame } from './theVArt.ts';
+import { hangOf, inMud, MUD_OFF, pokeTimes, standFor, TOES, V, V_HELP, V_MOMENTS, type VRow } from './theV.ts';
+import { RINGS_HELP } from './ringsUp.ts';
+import { paintV, V_FRAMES, WAKE_LONG, type VFrame } from './theVArt.ts';
+import type { PieceHost } from './stagePiece.types.ts';
 import { ROPE_FRAMES } from './heroRopeData.ts';
 import { ROPE_K } from './heroRope.ts';
 import { validateStage } from './levelCheck.ts';
@@ -337,6 +339,51 @@ test('he gives the last fruit back: on the bank, once, slowly, beside his ear, w
   }
 });
 
+test('he is there to give it: from a good way short of the bank he leaves his fruit and goes to wait; up in a second, the line while it is held out', () => {
+  for (const s of BOTH) {
+    setDifficulty(s);
+    // (no light in his way, and the row's own distance)
+    const layout = (q: Setting): DirectLayout => { const L = vToyLayout(q), T = vRow(q), b = L.beats[L.beats.length - 1]; b.water = b.water!.map((w) => ({ ...w, lights: undefined })); b.theV = [{ ...b.theV![0], fruit: undefined, gives: { x: T.e[1] + 34, floor: 770 } }]; return L; };
+    onToy(() => {
+      const T = vRow(s), r = at(T.e[0] - 60, 765), q = piece(r).now[4];
+      run(r, 30, {});
+      Object.assign(q, { mode: 'eat', t: 0, meal: -1, there: 1, x: T.e[0] + 40 });
+      put(r, T.e[1] - 500, 700);
+      // (carried along at a run, over his water)
+      let pokes = 0;
+      for (let i = 0; i < 135; i++) { put(r, Math.min(T.e[1] - 40, T.e[1] - 500 + i * 4), 700); r.frame({}); if (q.since >= 0) pokes++; }
+      assert.ok(Math.abs(q.x - (T.e[1] - 14)) < 24 && pokes === 0, `${s}: he waits at ${Math.round(q.x)}, the bank at ${T.e[1]}`);
+      put(r, T.e[1] + 34, 765);
+      const n = until(r, 90, {}, () => moments(r).includes(V_MOMENTS.gives));
+      assert.ok(n >= 0 && n / 30 < 1.5 && q.phase === 'hang', `${s}: the line after ${n / 30} s, the fruit held out`);
+    }, layout);
+  }
+});
+
+test("had by the spear a few times, Dot's help is about him: hang still, or watch for rings; never a jump's; both settings the same", () => {
+  for (const s of BOTH) {
+    setDifficulty(s);
+    onToy(() => {
+      const T = vRow(s);
+      // (creeping on through the rings, again and again; then stood on a low root, again and again)
+      for (const [how, want] of [['hung', V_HELP], ['stood', RINGS_HELP]] as const) {
+        const said: string[] = [], first = how === 'hung' ? hung(T.hang[0] + 70).r : at(T.road2[0] + 100, LOW);
+        const cb = (first.e as unknown as { callbacks: { onGuide?: (t: string, ms: number, down?: boolean) => void } }).callbacks, was = cb.onGuide;
+        cb.onGuide = (t, ms, down) => { if (!down) said.push(t); was?.(t, ms, down); };
+        const q = piece(first).now[how === 'hung' ? 2 : 1];
+        for (let n = 0; n < 4; n++) {
+          if (how === 'hung') { put(first, T.hang[0] + 70, 740); until(first, 20, { up: true, jump: true, press: true }, () => !!first.p.hanging); } else put(first, T.road2[0] + 100, LOW);
+          until(first, 400, {}, () => q.phase === 'rings');
+          until(first, 120, how === 'hung' ? { right: true } : {}, () => first.p.invincibleTimer > 0);
+          run(first, 40, {});
+        }
+        assert.ok(said.includes(want), `${s}, ${how}: she says '${want}', not ${JSON.stringify(said)}`);
+        assert.ok(!said.some((t) => /[Jj]ump|flick/.test(t)), `${s}, ${how}: nothing about a jump`);
+      }
+    });
+  }
+});
+
 test('light: he never comes into it, wherever Pokey swims in it; he paces its edge', () => {
   setDifficulty('normal');
   onToy(() => {
@@ -347,6 +394,14 @@ test('light: he never comes into it, wherever Pokey swims in it; he paces its ed
     run(r, 300, {}, () => { assert.ok(q.x < a || q.x > b, `at ${q.x}`); near = Math.min(near, Math.abs(q.x - a), Math.abs(q.x - b)); });
     assert.ok(near < 40 && q.since < 0 && moments(r).includes(V_MOMENTS.lit), `${Math.round(near)} px from its edge`);
     assert.ok(r.p.swim, 'and he swims there');
+    // (a light that comes over him with nowhere to go, at a bank: he is gone under, no wake in it; and there again when it has passed)
+    const w = r.e as unknown as { openW: { hushed(x: number): boolean } }, was = w.openW.hushed.bind(w.openW);
+    w.openW.hushed = () => true;
+    run(r, 20, {});
+    assert.ok(q.there === 0 && q.tail === 0, `under the light ${q.there} of him, ${q.tail} of his wake`);
+    w.openW.hushed = was;
+    run(r, 60, {});
+    assert.ok((q.there as number) > 0.9, 'back when it has gone');
   });
 });
 
@@ -362,6 +417,22 @@ test('he prods somebody else, twice, and gives up and goes; a piece may move the
     assert.ok(n === V.prods && most <= V.prodHigh && moments(r).includes(V_MOMENTS.gone), `${n} prods, ${most} px`);
     run(r, 200, {});
     assert.ok(q.there === 0 && q.since < 0, 'he is gone');
+  }, layout);
+});
+
+test('a neighbour of that name: he prods her where she is, and never while she carries Pokey', () => {
+  setDifficulty('normal');
+  const layout = (s: Setting): DirectLayout => { const L = vToyLayout(s), T = vRow(s), b = L.beats[0]; b.theV = [{ ...b.theV![0], mud: undefined, prods: { name: 'mum', x: T.dry[0] + 100, from: T.dry[0] + 60 } }]; return L; };
+  onToy(() => {
+    const T = vRow('normal'), r = at(T.dry[0] + 120, DRY), w = piece(r), q = w.now[0], her = { x: T.dry[0] + 200, carries: true };
+    const host = (r.e as unknown as { pieceHost: { neighbourAt(id: string): typeof her | null } }).pieceHost;
+    assert.equal(host.neighbourAt('mum'), null, 'none of that name on this row');
+    host.neighbourAt = (id) => (assert.equal(id, 'mum'), her);
+    run(r, 200, {}, () => { assert.ok(q.mode !== 'prod', 'she carries him: he keeps his spear to himself'); });
+    her.carries = false;
+    let n = 0, was = 'quiet';
+    until(r, 700, {}, () => { her.x += 0.3; if (q.phase === 'rise' && was !== 'rise') { n++; assert.ok(Math.abs(q.px - her.x) < 40, `at ${Math.round(q.px)}, she is at ${Math.round(her.x)}`); } was = q.phase; return q.mode === 'gone'; });
+    assert.equal(n, V.prods);
   }, layout);
 });
 
@@ -409,4 +480,35 @@ test('every picture paints, no frame makes a gradient, a filter or a clip, and t
   for (const n of Object.keys(V_FRAMES) as VFrame[]) for (let i = 0; i < V_FRAMES[n].n; i++) assert.doesNotThrow(() => paintV(n, i, g as CanvasRenderingContext2D), n);
   assert.equal(threadFixtureConfig('the-v'), null);
   assert.equal(threadFixtureFor(V_TOY), null);
+});
+
+test('his wake ends clear of the light, whichever way he whips round; by night his eyes show where he rests, by day never', () => {
+  setDifficulty('normal');
+  onToy(() => {
+    const T = vRow('normal'), r = at(T.eOn[1] - 40, LOW), q = piece(r).now[4], w = r.e as unknown as { openW: { hushed(x: number): boolean } };
+    run(r, 60, {});
+    // (a light that goes to and fro past him, as fast as one may, with room for him at both its sides)
+    let f = 0, seen = 0, whips = 0, was = q.dir, tail = q.tail;
+    const mid = (T.e[0] + T.e[1]) / 2, half = (T.e[1] - T.e[0]) / 2 - 90, light = () => mid + Math.sin((f / 30) * (140 / half)) * half;
+    w.openW.hushed = (x) => Math.abs(x - light()) < 60;
+    run(r, 900, {}, () => {
+      if (q.dir !== was && Math.abs(q.v) > 60) { whips++; assert.ok(q.tail < 0.15, `frame ${f}: a wake ${q.tail} long at once`); }
+      was = q.dir; tail = q.tail;
+      if (q.there > 0 && tail > 0.08 && Math.abs(q.v) > 5) { seen++; for (let d = 0; d <= tail * WAKE_LONG + 30; d += 3) assert.ok(!w.openW.hushed(q.x - q.dir * d), `frame ${f}: lit ${d} px behind him, his wake ${Math.round(tail * WAKE_LONG)} px`); }
+      f++;
+    });
+    assert.ok(seen > 60 && whips > 0, `his wake was there to see ${seen} frames, ${whips} whips round`);
+    // his eyes: on the layer over the dark, at night alone
+    const v = piece(r) as unknown as { nights: Array<{ x0: number; x1: number; top: number; bottom: number }>; nightAt(x: number, y: number): number; draw: TheVPiece['draw'] };
+    const drawn = (x: number, since = -1) => { let n = 0; const ctx = new Proxy({}, { get: (_t, k) => (k === 'drawImage' ? () => { n++; } : k === 'globalAlpha' ? 1 : () => {}), set: () => true }) as unknown as CanvasRenderingContext2D; Object.assign(q, { x, there: 1, since, mode: 'stroll' }); v.draw(ctx, 'glow', (r.e as unknown as { pieceHost: PieceHost }).pieceHost); return n; };
+    const open = T.light, under = (T.eOn[0] + T.eOn[1]) / 2;
+    r.e.camera.x = open - 200;
+    assert.equal(drawn(open) + drawn(under), 0, 'by day nothing');
+    v.nights = [{ x0: T.e[0] - 400, x1: T.e[1] + 400, top: -400, bottom: 4000 }];
+    assert.equal(v.nightAt(q.x, q.w.y), 1);
+    assert.equal(drawn(open), 2, 'by night his head, and the ring it makes on the water');
+    r.e.camera.x = under - 200;
+    assert.equal(drawn(under), 1, 'under a root his eyes alone');
+    assert.equal(drawn(under, 0.2), 0, 'and not while he pokes: he is seen by that');
+  });
 });

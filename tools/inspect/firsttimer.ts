@@ -79,11 +79,15 @@ import { inFall, type Waterfall } from '../../src/game/waterfalls.ts';
 import { SwimThumb, waterDeck } from './swimSkill.ts'; // (ENG-SWIM)
 import { ringsBotStep } from './ringsSkill.ts'; // (ENG-W6A)
 import { vBotStep } from './vSkill.ts'; // (ENG-W6A)
+import { roofBotStep } from './roofLeafSkill.ts'; // (ENG-W6LEAF)
 import { lightBotStep } from './lightSkill.ts'; // (ENG-W6A)
-import { tideBotStep, TIDE_SKILL } from './tideSkill.ts'; // [ENG-W6TIDE]
-import { tideDeck, tideStops, tideWay } from './tideWay.ts'; // [ENG-W6TIDE]
+import { basketBotStep } from './basketSkill.ts'; // (ENG-W6BASKET)
 import { clawBotStep } from './clawSkill.ts'; // (ENG-W6CLAW)
 import { mudBotStep } from './mudSkill.ts'; // (ENG-W6MUD)
+import { tideBotStep, TIDE_SKILL } from './tideSkill.ts'; // [ENG-W6TIDE]
+import { tideDeck, tideStops, tideWay } from './tideWay.ts'; // [ENG-W6TIDE]
+import { firefliesBotStep, notIn } from './firefliesSkill.ts'; // (ENG-W6LIGHTS)
+import { herdBotStep } from './herdSkill.ts'; // (ENG-W6HERD)
 import type { OpenWaterPiece } from '../../src/game/pieces/openWaterPiece.ts'; // (ENG-SWIM)
 import type { FruitTree } from '../../src/game/w4Play.ts';
 import { airStep, ASSIST, blockBeside, canGrabSwing, lipHasRoom, WALL_H, DOUBLE_RISE, FORGIVE, secondJumpV, JUMP_RISE, PHYS, SWING, reachJump, reachJumpHeld, TIMED, pressLaunches, groundStep, takeOffStep, vineAmp, vinePeriod, LAND_HALF } from '../../src/game/physics.ts';
@@ -9277,11 +9281,15 @@ export class FirstTimerRun {
     const held = this.softPad();
     if (held) return this.thumbOn(held);
     const rings = ringsBotStep(this); if (rings) { if (rings.wait) this.stillSpot = { until: this.t + DT }; return this.thumbOn(rings.pad); } // rings, then up (ringsSkill.ts, ENG-W6A)
+    const glow = firefliesBotStep(this); if (glow) { if (glow.wait) this.stillSpot = { until: this.t + DT }; return this.thumbOn(glow.pad); } // fireflies and pod-lanterns (firefliesSkill.ts, ENG-W6LIGHTS)
     const v = vBotStep(this); if (v) { if (v.wait) this.stillSpot = { until: this.t + DT }; return this.thumbOn(v.pad); } // the V under him (vSkill.ts, ENG-W6A)
     const claw = clawBotStep(this); if (claw) { if (claw.wait) this.stillSpot = { until: this.t + DT }; return this.thumbOn(claw.pad); } // the Claw's marked roots (clawSkill.ts, ENG-W6CLAW)
-    const light = lightBotStep(this); if (light) { if (light.wait) this.stillSpot = { until: this.t + DT }; return this.thumbOn(light.pad); } // light on gray water (lightSkill.ts, ENG-W6A)
+    const roof = roofBotStep(this); if (roof) { if (roof.wait) this.stillSpot = { until: this.t + DT }; return this.thumbOn(roof.pad); } // the roof leaf (roofLeafSkill.ts, ENG-W6LEAF)
+    const light = notIn(this) ? null : lightBotStep(this); if (light) { if (light.wait) this.stillSpot = { until: this.t + DT }; return this.thumbOn(light.pad); } // light on gray water (lightSkill.ts, ENG-W6A)
+    const lunch = basketBotStep(this); if (lunch) { if (lunch.wait) this.stillSpot = { until: this.t + DT }; return this.thumbOn(lunch.pad); } // two in one basket (basketSkill.ts, ENG-W6BASKET)
     const mud = mudBotStep(this); if (mud) return this.thumbOn(mud); // soft mud (mudSkill.ts, ENG-W6MUD)
     const tide = tideBotStep(this); if (tide) { if (tide.wait) this.stillSpot = { until: this.t + DT }; return this.thumbOn(tide.pad); } // water that moves, and the wheels that move it (tideSkill.ts, ENG-W6TIDE)
+    const herd = herdBotStep(this); if (herd) { if (herd.wait) this.stillSpot = { until: this.t + DT }; return this.thumbOn(herd.pad); } // the neighbours' backs and the herd (herdSkill.ts, ENG-W6HERD)
     const moon = this.moonPad(); // ENG-W5H
     if (moon) return this.thumbOn(moon); // ENG-W5H
     const step = this.roomPad(); // ENG-W5H

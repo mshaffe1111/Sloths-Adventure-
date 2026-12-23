@@ -3,6 +3,9 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { CLAW, clawCatch, clawStep, clawUnder, type ClawPad, type ClawRoot, type ClawState } from './clawRoot.ts';
 import { HAND_REACH, HANG_DROP } from './rope.ts';
+import { jumpEdges } from './stageMetrics.ts';
+import type { GeneratedStage } from './stageGenerator.ts';
+import type { Platform } from './types.ts';
 
 const DT = 1 / 30;
 const R: ClawRoot = { id: 1, x0: 1000, x1: 1400, y: 500, thick: 40, roll: true, catch: true, round: 'right' };
@@ -47,9 +50,9 @@ test('near a round end, down takes him under by that end; steering back he creep
   assert.equal(p.at(-1)!.event, null);
   assert.ok(p.at(-1)!.x < R.x1 - 60);
 });
-test('an end that is not round: he holds on there', () => {
-  const p = play(R, under(1010), 60, () => pad({ dir: -1 }));
-  assert.deepEqual([p.at(-1)!.event, p.at(-1)!.x], [null, R.x0]);
+test('an end that is not round: he holds on there, his hands on wood, not at its very tip', () => {
+  const p = play(R, under(1060), 60, () => pad({ dir: -1 }));
+  assert.deepEqual([p.at(-1)!.event, p.at(-1)!.x], [null, R.x0 + CLAW.tip]);
 });
 test('falling or gliding past the underside or the end he takes hold, at any speed of fall', () => {
   const hands = 540 + HAND_REACH;
@@ -71,4 +74,17 @@ test('caught out past an end he slides onto it, never a jump', () => {
   const p = play(R, s, 10, () => pad());
   assert.equal(p.at(-1)!.x, R.x1);
   assert.ok(p.every((q, i) => Math.abs(q.x - (i ? p[i - 1].x : 1430)) <= 14.1));
+});
+
+test('two floors of one marked root, a tree between them, are no gap to leap: jumpEdges leaves the pair out, and nothing else (DIRECT-62)', () => {
+  const top = (id: number, x: number, w: number) => ({ id, x, y: 600, width: w, height: 38, type: 'solid' }) as unknown as Platform;
+  const a = top(1, 0, 200), b = top(2, 290, 200), c = top(3, 640, 200);
+  const stage = (roots: unknown[]) => ({ platforms: [a, b, c], clawRoots: roots }) as unknown as GeneratedStage;
+  const pairs = (s: GeneratedStage) => jumpEdges(s).map((j) => `${j.from.id}-${j.to.id}`).join(' ');
+  assert.equal(pairs(stage([])), '1-2 2-3');
+  assert.equal(pairs(stage([{ id: 1, tops: [{ id: 1, x0: 0, x1: 200 }, { id: 2, x0: 290, x1: 490 }] }])), '2-3');
+  // (and the tops of two stumps on it, high over it, 6-2)
+  const S = [top(1, 0, 600), { ...top(2, 100, 80), y: 300, height: 300 }, { ...top(3, 324, 80), y: 300, height: 300 }] as Platform[], root = { id: 1, y: 600, stumps: [{ x0: 100, x1: 180, up: 300 }, { x0: 324, x1: 404, up: 300 }] };
+  const leaps = (r: unknown[]) => jumpEdges({ platforms: S, clawRoots: r } as unknown as GeneratedStage).filter((j) => j.from.id === 2 && j.to.id === 3).length;
+  assert.deepEqual([leaps([]), leaps([root])], [1, 0]);
 });

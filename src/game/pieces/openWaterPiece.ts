@@ -10,14 +10,16 @@ import { sound } from '../audio.ts';
 import { drawOpenSwim, swimAtlasReady } from '../heroSwim.ts';
 import { drawHeroSloth } from '../vectorArt.ts';
 import { GRAY_UNDER, graySwum, MUD, mudStart, mudStep, OPEN_FEEL, poolOf, swimView, type OpenWaterRow } from '../openWater.ts';
-import { drawBankToes, drawClearBed, drawClearBody, drawSand, drawClearFront, drawGray, drawCones, drawDeep, drawGrayBody, drawMud, drawPatchTop, snapWater, warmDeep, stamp, warmOpenWater, type Bed, type LampOn } from '../openWaterArt.ts';
+import { drawFx } from '../bossFx.ts';
+import { skyHour } from '../skyHours.ts';
+import { drawBankToes, drawClearBed, drawClearBody, drawSand, drawClearFront, drawGray, drawCones, drawDeep, drawGrayBody, drawMud, drawMudEnds, drawPatchTop, snapWater, letMirrorGo, warmRow, stamp, warmOpenWater, type Bed, type LampOn } from '../openWaterArt.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import { bankOpen, groundBanks, protoArtReady } from '../protoArt.ts';
 import { depthAt, SWIM, type CalmPool } from '../swim.ts';
 import type { Platform, PlayerState } from '../types.ts';
 import type { VeilLight } from '../lightField.ts';
 import { LIGHT, lightNow, swimsGray, type LitNow, type WaterLight } from '../waterLight.ts';
-import { drawLight, warmLight } from '../waterLightArt.ts';
+import { CROWN_HALF, drawLight, warmLight } from '../waterLightArt.ts';
 import { drawWarning, warmRings } from '../ringsArt.ts';
 import { drawStiltDecor, drawStiltLedges, SET_FRAMES, stiltArtReady, type StiltLedge } from '../w6StiltArt.ts';
 
@@ -25,7 +27,7 @@ import { drawStiltDecor, drawStiltLedges, SET_FRAMES, stiltArtReady, type StiltL
 export const SCHOOL = { see: 420, from: 110, after: 0.45, first: 8, each: 5, top: 620, circle: 74, home: 90 } as const;
 /** he shakes himself dry on the bank: once still this long (s), for this long (s); any thumb ends it */
 export const SHAKE = { still: 0.25, lasts: 0.85, within: 8 } as const;
-const TRAIL = 72, RINGS = 28, DROPS = 64;
+const TRAIL = 72, RINGS = 28, DROPS = 64, /** a crown's life (s) */ CROWN = 0.55;
 
 interface Fish { row: number; kind: number; hx: number; hy: number; x: number; y: number; dir: 1 | -1; join: number; rot: number; out: boolean; ph: number }
 
@@ -57,6 +59,9 @@ export class OpenWaterPiece implements StagePiece {
   private ringN = 0;
   private readonly rings = Array.from({ length: RINGS }, () => ({ x: 0, y: 0, at: -9, s: 1 }));
   private dropN = 0;
+  /** the crowns of water thrown up, painted (bossFx.ts 'splash'): BEHIND him, so none is ever over his face */
+  private readonly crowns = Array.from({ length: 3 }, () => ({ x: 0, y: 0, w: 0, at: -9 }));
+  private crownN = 0;
   private readonly drops = Array.from({ length: DROPS }, () => ({ x: 0, y: 0, vx: 0, vy: 0, at: -9, up: false, s: 1, end: 0 }));
   private bubbleT = 0;
   private rippleT = 0;
@@ -71,7 +76,7 @@ export class OpenWaterPiece implements StagePiece {
     this.rows = stage.openWater!;
     this.swims = this.rows.map((r) => swimsGray(r, this.rows));
     this.lit = this.rows.map((r) => (r.lights ?? []).map((l) => lightNow(l, 0, this.easy)));
-    if (this.swims.some(Boolean)) { warmLight(); warmRings([]); this.rows.forEach((r, i) => { if (this.swims[i]) warmDeep(r.bed - r.y); }); }
+    if (this.swims.some(Boolean)) warmRings([]);
     this.pools = this.rows.map((r, i) => (r.kind === 'clear' || this.swims[i] ? poolOf(r) : null));
     this.platforms = stage.platforms;
     this.beds = this.rows.map((r) => (r.kind === 'clear' || swimsGray(r, stage.openWater!) ? bedsOf(r, stage.platforms) : []));
@@ -85,7 +90,20 @@ export class OpenWaterPiece implements StagePiece {
     });
     this.school();
     swimAtlasReady();
+    this.bake();
+  }
+  private bake() {
+    if (this.swims.some(Boolean)) warmLight();
     warmOpenWater(this.rows.some((r) => r.kind === 'gray' || r.mud));
+    this.rows.forEach((r, i) => { if (this.swims[i]) warmRow(r, { l: !this.joins(r, r.x0), r: !this.joins(r, r.x1) }); });
+  }
+  /** under the title card, its strips in: the gray's pictures made again with the trees in them, never in play (its first gray cost a slow phone a quarter of a second as he came to it; REL-51) */
+  settle() {
+    this.bake();
+    letMirrorGo();
+    // (its roots and the wood it stands dressed in, each cut in the stage's hour as it is first drawn: once here, onto a scrap nobody sees)
+    const g = document.createElement('canvas').getContext('2d'), all = { x0: -Infinity, x1: Infinity, y0: -Infinity, y1: Infinity };
+    if (g) this.rows.forEach((r, i) => { drawStiltLedges(g, this.roots[i], all); if (r.dress) drawStiltDecor(g, r.dress, all); });
   }
 
   /** each clear water's fish, where they live */
@@ -250,11 +268,21 @@ export class OpenWaterPiece implements StagePiece {
     const r = this.rings[this.ringN++ % RINGS];
     r.x = x; r.y = y; r.at = t; r.s = s;
   }
+  /** a crown of water thrown up at x, `w` px wide */
+  crown(x: number, y: number, t: number, w: number) { const c = this.crowns[this.crownN++ % 3]; c.x = x; c.y = y; c.w = w; c.at = t; }
+  private drawCrowns(ctx: CanvasRenderingContext2D, t: number, v: { x0: number; x1: number }) {
+    for (const c of this.crowns) {
+      const u = (t - c.at) / CROWN;
+      if (u < 0 || u >= 1 || c.x + c.w < v.x0 || c.x - c.w > v.x1) continue;
+      const h = c.w * 0.75 * (0.75 + 0.35 * Math.sin(Math.PI * Math.min(1, u * 1.3))), w = c.w * (0.7 + 0.45 * u);
+      drawFx(ctx, 'splash', c.x, c.y + 6, w, { ay: 1, h, alpha: Math.min(1, (1 - u) * 2.2), cut: true, recolor: skyHour()?.clear[1] });
+    }
+  }
   /** water thrown up where he goes in or out: `n` drops, `v` px/s at the most */
   burst(x: number, y: number, t: number, n: number, v: number) {
     for (let i = 0; i < n; i++) {
       const u = (i + 0.5) / n, a = -Math.PI / 2 + (u - 0.5) * 1.7, k = 0.55 + 0.45 * (((i * 7 + this.dropN) % 5) / 4);
-      this.drop(x + (u - 0.5) * 40, y - 2, Math.cos(a) * v * k, Math.sin(a) * v * k, t, 0.6 + 0.35 * ((i * 3) % 4) / 3, false, y);
+      this.drop(x + (u - 0.5) * 40 + (u < 0.5 ? -14 : 14), y - 2, Math.cos(a) * v * k, Math.sin(a) * v * k, t, 0.6 + 0.35 * ((i * 3) % 4) / 3, false, y);
     }
   }
   private drop(x: number, y: number, vx: number, vy: number, t: number, s: number, up = false, end = 0) {
@@ -404,6 +432,7 @@ export class OpenWaterPiece implements StagePiece {
     this.tilt = 0;
     for (const r of this.rings) r.at = -9;
     for (const d of this.drops) d.at = -9;
+    for (const c of this.crowns) c.at = -9;
   }
 
   // ───────────── drawing
@@ -423,10 +452,14 @@ export class OpenWaterPiece implements StagePiece {
     }
     for (let i = 0; i < this.rows.length; i++) {
       const r = this.rows[i];
-      if (r.x1 + 80 < v.x0 || r.x0 - 80 > v.x1 || r.y - 40 > v.y1 || r.bed + 80 < v.y0) continue;
+      if (r.x1 + 80 < v.x0 || r.x0 - 80 > v.x1 || r.y - 40 > v.y1 || r.bed + 80 < v.y0) {
+        // (its dress may stand past its ends, on the land beside it: each picture by its own place)
+        if (layer === 'world' && r.dress) drawStiltDecor(ctx, r.dress, v);
+        continue;
+      }
       const front = this.front(i), left = r.mud?.from === 'left';
       if (layer === 'under') {
-        if (r.kind === 'clear') drawClearBody(ctx, r, v);
+        if (r.kind === 'clear') { drawClearBody(ctx, r, v); if (front !== undefined) drawMudEnds(ctx, r, front, left ? 1 : -1, v); }
         if (r.kind === 'gray') {
           if (!this.swims[i]) drawGrayBody(ctx, r, v, r.x0, r.x1);
           else {
@@ -468,6 +501,7 @@ export class OpenWaterPiece implements StagePiece {
         drawBankToes(ctx, this.beds[i], v);
       }
     }
+    if (layer === 'world') this.drawCrowns(ctx, t, v);
     if (layer !== 'front') return;
     const g = ctx.globalAlpha;
     for (const r of this.rings) {
@@ -520,12 +554,17 @@ export class OpenWaterPiece implements StagePiece {
   /** over the ground, behind him: the bed under its murk, the gray, the lights' water in it, and what each light comes from */
   private drawPatches(ctx: CanvasRenderingContext2D, i: number, v: { x0: number; x1: number; y0: number; y1: number }, t: number) {
     const r = this.rows[i], on = this.lamps(i, v);
+    // (soft pictures near their own size: plain smoothing looks the same, at two thirds of the time)
+    const q = ctx.imageSmoothingQuality;
+    ctx.imageSmoothingQuality = 'low';
     drawDeep(ctx, r, this.beds[i], on, t, v, { l: !this.joins(r, r.x0), r: !this.joins(r, r.x1) });
     drawCones(ctx, r, on, v, r.x0, r.x1);
+    ctx.imageSmoothingQuality = q;
     r.lights?.forEach((l, k) => {
       const q = this.lit[i][k], from = l.from ?? (l.to !== undefined ? 'firefly' : 'leaf');
-      if (q.x + l.r * 1.4 < v.x0 || q.x - l.r * 1.4 > v.x1) return;
-      drawLight(ctx, from, q.x, r.y, q.r, q.k, l.up ?? (from === 'firefly' ? LIGHT.flyUp : LIGHT.leafUp), t);
+      const wide = Math.max(l.r * 1.4, from === 'leaf' ? CROWN_HALF : 0);
+      if (q.x + wide < v.x0 || q.x - wide > v.x1) return;
+      drawLight(ctx, from, q.x, r.y, q.r, q.k, l.up ?? (from === 'firefly' ? LIGHT.flyUp : LIGHT.leafUp), t, v.y0);
       // (small fish keep to the light, nearer its middle the deeper they are)
       if (q.r > 60) for (let n = 0; n < 3; n++) {
         const w = t * (0.5 + n * 0.13) + n * 2.1 + k, fx = q.x + Math.sin(w) * (q.r * (0.72 - 0.14 * n)), fy = r.y + Math.min(r.bed - r.y - 60, 70 + n * 44) + Math.sin(w * 1.7) * 10;
@@ -623,7 +662,8 @@ export function bedsOf(r: OpenWaterRow, platforms: readonly Platform[]): Bed[] {
   const out: Bed[] = [];
   const w = poolOf(r);
   let at: Bed | null = null;
-  const floors = platforms.filter((p) => p.height > 80 && !p.mud); // (soft mud is no floor: he digs it away, and its sand would hang in the hole; ENG-W6TIDE)
+  // (soft mud is no bed: dug, it is gone, and its sand would hang in the hole; softMud.ts)
+  const floors = platforms.filter((p) => p.height > 80 && !p.mud);
   for (let x = r.x0; x < r.x1; x += 5) {
     const y = r.y + depthAt(w, Math.min(r.x1 - 5, Math.max(r.x0 + 5, x + 2)), floors);
     if (at && at.y === y) at.x1 = Math.min(r.x1, x + 5);
