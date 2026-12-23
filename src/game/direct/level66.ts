@@ -180,14 +180,15 @@ export function build66(s: Setting, to = 9): { layout: DirectLayout; marks: Mark
 
   if (on(8)) {
     beat('8 the crux', 0.44);
-    // ONE CIRCLE, and it goes only with him in it: over, low, over; a root half way with a flag, where it waits for him; low, over, low, over (Easy: three fewer). Three bumps are all of it
+    // ONE CIRCLE, and it goes only with him in it. The low bunches come in pairs, a stroke to come up in between two, a longer one under a high bunch between pairs: down for both,
+    // or up in the middle? A root half way with a flag, where it waits for him (far enough on that he has come up again). Three bumps at once are all of it. Easy: fewer
     const f = bank(330); flag(f[0] + 90);
-    const r = 190, w = 3640, mid = [1700, 1820] as const;
+    const r = 190, w = 3640, mid = [1780, 1900] as const;
     const [a] = gray('wide', w, [['boat', 170, r]], [['half', mid[0], mid[1] - mid[0]]]);
     const q = b.water!.at(-1)!; b.water![b.water!.length - 1] = { ...q, lights: [{ ...q.lights![0], to: a + w - 170, secs: (w - 340) / 98 }] };
     pod(a + 170, 'boat', [a - 130, a - 12], WATER - 66);
-    b.flags!.push({ x: a + 1760, floor: WATER - ROOT });
-    for (const [at, y] of easy ? [[640, LOW], [960, HIGH], [1300, LOW], [2200, LOW], [2560, HIGH], [2900, LOW]] : [[600, LOW], [900, HIGH], [1180, LOW], [1490, LOW], [2050, LOW], [2340, LOW], [2620, HIGH], [2900, LOW], [3190, LOW]]) (b.fireflies!.bunches as unknown[]).push({ x: a + at, y, dims: 'boat' }), marks.bunches.push(a + at);
+    b.flags!.push({ x: a + 1840, floor: WATER - ROOT });
+    for (const [at, y] of easy ? [[640, LOW], [960, HIGH], [1300, LOW], [2230, LOW], [2580, HIGH], [2920, LOW]] : [[480, LOW], [750, LOW], [935, HIGH], [1120, LOW], [1390, LOW], [2120, LOW], [2380, LOW], [2570, HIGH], [2760, LOW], [3020, LOW], [3280, LOW]]) (b.fireflies!.bunches as unknown[]).push({ x: a + at, y, dims: 'boat' }), marks.bunches.push(a + at);
   }
 
   if (on(9)) {
