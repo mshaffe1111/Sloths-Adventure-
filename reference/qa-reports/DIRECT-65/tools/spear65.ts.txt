@@ -1,0 +1,14 @@
+import '../../src/game/headlessDom.ts';
+import { cross, type Who } from '../difficulty/hand.ts';
+import { RealPlay } from '../../src/game/realPlay.ts';
+import { LEVEL_65 } from '../../src/game/direct/level65.ts';
+// how often a hand that never looks at the rings is hit, crossing a spear's hop, by when the row starts (`from`) and its beat
+const N = Number(process.argv[2] ?? 40), E = 14310, beats = LEVEL_65.layouts[0].normal.beats;
+const T: Array<[string, string, Array<[number, number]>]> = [['3b over', '3b', [[3000, 50], [3210, 40], [3460, 64], [3700, 120]]], ['4b up', '4b', [[5185, 80], [5425, 160], [5660, 110]]], ['6b down', '6b', [[9680, 180], [9930, 60]]], ['7b up', '7b', [[11300, 28], [11523, 96], [11760, 90]]], ['crux roots', '8 ', [[E + 760, 28], [E + 980, 40], [E + 1250, 100], [E + 1490, 176], [E + 1740, 240]]]];
+for (const [name, beat, pts] of T) { const row = beats.find((b) => b.name.startsWith(beat))!.rings![0] as { from?: number; turn?: number; every?: number };
+  for (const v of [{}] as Array<Record<string, number>>) {
+    void row;  const o: string[] = [];
+    for (const who of ['ordinary', 'child'] as Who[]) { const s = new RealPlay('6-5', 1); let hit = 0, fell = 0, hp = 5; const fr = s.frame.bind(s);
+      s.frame = (pad?: never) => { s.safe = false; if (s.p.invincibleTimer > 100) s.p.invincibleTimer = 0; const y = s.p.y; s.p.hp = 5; (s.e as unknown as { lives: number }).lives = 9; fr(pad); if (s.p.hp < 5) { s.died = true; if (y > 1600 + 20) fell++; else hit++; } void hp; };
+      const r = cross(s, pts.map(([x, u]) => ({ x, y: 1600 - u })), who, 'normal', N); o.push(`${who} hit ${(hit / N).toFixed(2)} fell ${(fell / N).toFixed(2)} lost ${r.lost}`); }
+    console.log(name, JSON.stringify(v), o.join(' | ')); } }

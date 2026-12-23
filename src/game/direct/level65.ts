@@ -5,8 +5,8 @@
  *   1 FOLLOW DOT       five roots over gray; she lands, he jumps to her, she flies on
  *   3 BE STILL         the dock: into a basket, both; the sleepy otter's look catches nobody (whoever runs it learns it in 4)
  *   4 BY TURNS         the otters look by turns; the basket bumps down onto the rafts
- *   5 OUT, OVER, IN    three gaps, each to another height; at its end another basket goes by, a glow in it, and nobody says a word
- *   6 BACK AND UP      his basket meets a wall no double jump clears: out, back onto the crate over his shoulder, up and in again
+ *   5 OUT, OVER, IN    three gaps, each to another height
+ *   6 BACK AND UP      another basket goes by, a glow in it, and nobody says a word; then his basket meets a wall no double jump clears: out, back onto the crate over his shoulder, up and in again
  *   7 ONLY TASTING     five rafts: the spear takes the front basket, and the line moves up with him on it
  *   7c ONE BREATH      two otters, turn about, over two little roots: 2.2 s between their looks, and one hop is what fits in it
  *   8 THE CRUX         eight rafts, a gap, the lid breaks, up the roots with the spear behind
@@ -106,16 +106,16 @@ function lay65(s: Setting): { layout: DirectLayout; marks: Marks65 } {
   beat('5 out and over', 5600, 7920, {
     floors: [ground(5600, 5770, 110, true), ground(5770, 6180, 90, false, true), isle(6300, 6670, 50), isle(6796, 7100, 84), ground(7230, 7470, 70, true), ground(7470, 7800, 30, false, true)], flags: [at(5660, 110), at(7720, 30)],
     water: [...c.map(([a, b]) => gray(a, b)), gray(7800, 7920)],
-    lunch: [{ x0: easy ? 5960 : 5985, x1: 7560, floor: up(80), ...(easy ? {} : { free: FREE }), at: [[5830, up(90)], [easy ? 6400 : 6345, up(50)], [easy ? 6900 : 6860, up(84)], [7310, up(70)]], otters: [[6060, 90], [6150, 90], [6500, 50], [6635, 50], [6960, 84], [7075, 84], [7390, 70]].map(([x, u]) => ({ x, floor: up(u) })), passer: [7780, 7540] }],
+    lunch: [{ x0: easy ? 5960 : 5985, x1: 7560, floor: up(80), ...(easy ? {} : { free: FREE }), at: [[5830, up(90)], [easy ? 6400 : 6345, up(50)], [easy ? 6900 : 6860, up(84)], [7310, up(70)]], otters: [[6060, 90], [6150, 90], [6500, 50], [6635, 50], [6960, 84], [7075, 84], [7390, 70]].map(([x, u]) => ({ x, floor: up(u) })) }],
     says: [{ x: 5970, text: LINES_65.hop, teach: true, warn: true, does: 'over', passX: 7110 }],
     petals: [petal(6080, 90), ...arc(6180, 6300, 90, 50), ...arc(6670, 6796, 50, 84), ...arc(7100, 7230, 84, 70), petal(7410, 70), petal(7640, 30)],
   });
-  // 6 BACK AND UP
-  const crate: Root = [8430, 8590, 168], WALL = 262;
+  // 6 BACK AND UP. And as he sets off the other basket goes by, the other way, a glow in it: it stops as they stop, and nobody says a word
+  const crate: Root = [8485, 8615, 168], WALL = 262;
   beat('6 back and up', 7920, 9500, {
     floors: [ground(7920, 8380, 100, true), ground(8380, 8700, 50), ground(8700, 9090, WALL), ground(9090, 9500, 200, false, true), { ...bough(crate[0], crate[1], crate[2]), thin: 26, style: 'log' }], flags: [at(9440, 200)],
-    lunch: [{ x0: easy ? 8165 : 8260, x1: 9220, floor: up(170), ...(easy ? {} : { free: FREE }), at: [[easy ? 8060 : 8170, up(100)], [8790, up(WALL)]], otters: [{ x: 8330, floor: up(100) }, { x: 8530, floor: up(50) }, { x: 8900, floor: up(WALL) }, { x: 9140, floor: up(200) }] }],
-    petals: [petal(8010, 100), petal(8510, 168), petal(8640, 168, 120), ...trail(8860, WALL, 2), ...trail(9130, 200, 2)],
+    lunch: [{ x0: easy ? 8165 : 8260, x1: 9220, floor: up(170), ...(easy ? {} : { free: FREE }), at: [[easy ? 8060 : 8170, up(100)], [8790, up(WALL)]], otters: [{ x: 8360, floor: up(100) }, { x: 8545, floor: up(50) }, { x: 8900, floor: up(WALL) }, { x: 9140, floor: up(200) }], passer: [8300, 7950] }],
+    petals: [petal(8010, 100), petal(8560, 168), petal(8648, 168, 122), ...trail(8860, WALL, 2), ...trail(9130, 200, 2)],
   });
   beat('6b down', 9500, 9870, {
     floors: [isle(9620, 9740, 180), bough(9565, 9660, 304), bough(9800, 9890, 262)], water: [gray(9500, 9620), gray(9740, 9870)], rings: [{ at: 9772, up: 'spear', high: 235 }],
@@ -139,8 +139,8 @@ function lay65(s: Setting): { layout: DirectLayout; marks: Marks65 } {
   beat('7c one breath', o, B, {
     floors: [ground(o, o + (easy ? 436 : 420), 90, true, true), isle(o + 530, o + 690, 60), isle(o + 800, o + 960, 84)], flags: [at(o + 150, 90)],
     water: [gray(o + (easy ? 436 : 420), o + 530), gray(o + 690, o + 800), gray(o + 960, B)],
-    lunch: [{ x0: o + (easy ? 276 : 300), x1: o + 940, floor: up(72), at: [[o + (easy ? 215 : 270), up(90)], [o + 575, up(60)], [o + 845, up(84)]], otters: [{ x: o + 475, post: 74 }, { x: o + 745, post: 74 }], ...(easy ? {} : { free: SHORT }) }],
-    petals: [petal(o + 50, 90), ...arc(o + 420, o + 530, 90, 60), ...arc(o + 690, o + 800, 60, 84), petal(o + 1015, 84, 100)],
+    lunch: [{ x0: o + (easy ? 276 : 300), x1: o + 940, floor: up(72), at: [[o + (easy ? 195 : 270), up(90)], [o + 575, up(60)], [o + 845, up(84)]], otters: [{ x: o + 475, post: 74 }, { x: o + 745, post: 74 }], ...(easy ? {} : { free: SHORT }) }],
+    petals: [petal(o + 40, 90), ...arc(o + 420, o + 530, 90, 60), ...arc(o + 690, o + 800, 60, 84), petal(o + 1015, 84, 100)],
   });
   // 8 THE CRUX
   const q2 = { x0: B + 500, x1: B + 500 + 8 * 130, pitch: 130, floor: up(RAFT_UP) }, E = q2.x1, breaks = E + 640, flag = B + 150;
@@ -183,6 +183,8 @@ function lay65(s: Setting): { layout: DirectLayout; marks: Marks65 } {
     })];
   }
   // (the door is a walk past her, out of the picture held either way: the last root is hers)
+  // (caught, the otter who caught him says it: once a play, whichever stretch that is)
+  for (const w of beats.flatMap((b) => b.lunch ?? [])) (w as { caughtSay?: string }).caughtSay = LINES_65.off;
   const exit = z + 1850;
   return {
     layout: { width: z + 2180, height: 2300, deeds: true, spawn: at(170, 60), exit: at(exit, 214), beats },

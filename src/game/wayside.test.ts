@@ -123,7 +123,10 @@ test('plants and payoffs are where the story needs them', () => {
   assert.match(stageLine(4, 3)!.text, /tail/);
   assert.ok(Number(Object.entries(WAYSIDE[4].stages).find(([, s]) => /bare patch/.test(s.text))![0]) > 5);
   // the joke he saves for the halfway of world 6 is a line before stage 5 ends, and he has lost it by world 8
-  assert.match(stageLine(6, 5)!.text, /joke/);
+  // (6-5 says it itself since it is a direct level, direct/level65.ts, as he sets off after her: laid once, at its start)
+  const joke = LEVEL_65.layouts[0].normal.beats.flatMap((b) => b.says ?? []).filter((q) => /joke/.test(q.text));
+  assert.deepEqual(joke.map((q) => [q.story, q.x < 700]), [['Dot', true]]);
+  assert.equal(stageLine(6, 5), undefined);
   assert.match(stageLine(8, 2)!.text, /joke/);
   // someone on the iron road is helping, badly: a net tied with a bow, a thread dropped where he will find it, a hole sewn shut
   assert.match(stageLine(8, 8)!.text, /bow/);
@@ -271,6 +274,7 @@ test('where Dot is away, the thought is Pokey\'s own', () => {
 });
 
 import { GUIDE_MAX_MS, guideShowMs } from './wayside.ts';
+import { LEVEL_65 } from './direct/level65.ts';
 
 test("a guiding line stays up long enough to read (the journal note waits that long too), and never past the cap", () => {
   const line = 'That vine is tied up out of reach. Walk up to the knot and wait there';
