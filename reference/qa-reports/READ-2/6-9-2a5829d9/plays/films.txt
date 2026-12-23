@@ -1,0 +1,3 @@
+{"stage":"6-9","bot":"child","setting":"normal","orient":"upright","wall":273,"end":"shrine","g":227.9,"x":28568,"exitX":28600,"lost":[],"hits":0,"rescues":0,"taps":5,"cardTap
+{"stage":"6-9","bot":"kid","setting":"normal","orient":"sideways","wall":216,"end":"shrine","g":172.6,"x":28562,"exitX":28600,"lost":[],"hits":0,"rescues":0,"taps":4,"cardTaps
+{"stage":"6-9","bot":"child","setting":"easy","orient":"upright","wall":258,"end":"shrine","g":211.7,"x":28196,"exitX":28230,"lost":[],"hits":0,"rescues":0,"taps":5,"cardTaps"
