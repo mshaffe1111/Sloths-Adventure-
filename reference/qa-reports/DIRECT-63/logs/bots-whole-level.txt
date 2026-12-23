@@ -1,0 +1,19 @@
+adult normal 1 shrine 145 s tries 0 back -  
+adult normal 2 shrine 152 s tries 2 back 9600 18277  
+adult normal 3 shrine 153 s tries 1 back 19848  
+adult normal 4 shrine 157 s tries 1 back 20519  
+== adult normal: median 153 s, tries 1 (0 2 1 1)
+child normal 1 shrine 203 s tries 1 back 11394  
+child normal 2 shrine 213 s tries 2 back 9124 19329  
+child normal 3 shrine 184 s tries 0 back -  
+== child normal: median 203 s, tries 1 (1 2 0)
+kid easy 1 shrine 157 s tries 1 back 18659  
+kid easy 2 shrine 156 s tries 2 back 18354 18698  
+kid easy 3 shrine 151 s tries 0 back -  
+kid easy 4 shrine 144 s tries 0 back -  
+== kid easy: median 156 s, tries 1 (1 2 0 0)
+kid normal 1 shrine 145 s tries 1 back 19209  
+kid normal 2 shrine 137 s tries 0 back -  
+kid normal 3 shrine 144 s tries 0 back -  
+kid normal 4 shrine 139 s tries 0 back -  
+== kid normal: median 144 s, tries 0 (1 0 0 0)

@@ -19,7 +19,7 @@
  */
 import type { Beat, DirectLayout, DirectLevel, Floor, Say, Setting } from './lay.ts';
 import type { OpenWaterRow } from '../openWater.ts';
-import { BREATHES, HERD_YAWNED, herdPlan, LIFTED, WHO, YAWNED, type HerdPlan, type HerdRow, type NeighbourRow, type Who } from '../neighbours.ts';
+import { BREATHES, HERD_YAWNED, herdPlan, LIFTED, WHO, YAWNED, type HerdPlan, type HerdRow, type NeighbourRow } from '../neighbours.ts';
 import { DOT_LINES } from '../dotLinesData.ts';
 
 /** the level's lines by their dotLinesData id (the lead's words, 12-23: a change is a text edit in that one row) */
@@ -47,8 +47,14 @@ const BODY = 120;
 const BAR = { w: 100, up: 24 } as const;
 /** a petal floats this far over its floor (lay.ts PETAL_UP) */
 const PETAL = 34;
-/** the stampede: s each back holds him, px between two (Normal; Easy its own share, neighbours.ts HERD) */
-export const CRUX = { hold: Number(globalThis.process?.env?.D63H ?? 3.4), gap: Number(globalThis.process?.env?.D63G ?? 96), lines: ((globalThis.process?.env?.D63L ?? 'manatee.manatee.turtle.manatee/manatee.calf.manatee.manatee').split('/')).map((q) => ({ backs: q.split('.') as Who[], by: 470 })) };
+/**
+ * the stampede: s each back holds him, px between two (Normal; Easy its own share, neighbours.ts HERD), and who runs in each line. Small backs between big ones.
+ * The bots, 12-23: four backs at 3.4 s and 96 px cost a child nothing, five at 3 s and 104 px about one try
+ */
+export const CRUX = {
+  hold: 3, gap: 104,
+  lines: [{ backs: ['manatee', 'turtle', 'manatee', 'calf', 'manatee'], by: 440 }, { backs: ['turtle', 'calf', 'manatee', 'calf', 'manatee'], by: 440 }],
+} as const satisfies { hold: number; gap: number; lines: HerdRow['lines'] };
 const TAU = Math.PI * 2;
 
 type Pt = { x: number; floor: number };
@@ -140,7 +146,7 @@ function lay63(s: Setting): { layout: DirectLayout; marks: Marks63 } {
 
   // 2 TURTLES, wet: each holds him a little less, each hop is a little wider
   beat('2 turtles');
-  say(x - 60, LINES_63.turtle);
+  say(x - 60, LINES_63.turtle, { unless: 'on:turtle' });
   bank(210, 70, { flag: 70 });
   water('clear');
   backs({ who: 'turtle', g: 70, hold: 3.4 }, { who: 'turtle', g: 88, hold: 2.9 }, { who: 'turtle', g: 108, hold: 2.5 });
@@ -154,7 +160,7 @@ function lay63(s: Setting): { layout: DirectLayout; marks: Marks63 } {
 
   // 3 THE HERON. On low, off high; then the leaf, from the ledge down over clear water; and a second one, under the broken high road
   beat('3 the heron');
-  say(x + 20, LINES_63.heron);
+  say(x + 20, LINES_63.heron, { unless: 'on:heron' });
   bank(170, 104, { flag: 90 }); bank(130, 64);
   water('clear');
   backs({ who: 'calf', g: 74, by: 80 });
@@ -175,7 +181,7 @@ function lay63(s: Setting): { layout: DirectLayout; marks: Marks63 } {
 
   // 4 FOUR ASLEEP: one never stirs, one yawns toward him, one yawns once he is on it, one at its far end as he comes
   beat('4 four asleep');
-  say(x + 20, LINES_63.caiman);
+  say(x + 20, LINES_63.caiman, { unless: 'on:caiman' });
   bank(180, 130, { p: [90] }); bank(200, 64, { p: [100] });
   water('clear');
   backs({ who: 'caiman', g: 72, face: 'left' }, { who: 'caiman', g: 64, face: 'left', yawns: 'near' }, { who: 'caiman', g: 92, yawns: 'on' }, { who: 'caiman', g: 70, yawns: 'near' });
@@ -204,7 +210,7 @@ function lay63(s: Setting): { layout: DirectLayout; marks: Marks63 } {
   water('clear');
   const low = herd({ lines: [{ backs: ['manatee'], by: 330 }, { backs: ['manatee', 'calf'], by: 260 }, { backs: ['manatee'], by: 300 }] });
   shore();
-  say(low.plan.lines[0].at[0] - 60, LINES_63.arch, { story: undefined, teach: true, passX: Math.round(low.plan.arches[0].x1) });
+  say(low.plan.lines[0].at[0] - 60, LINES_63.arch, { story: undefined, teach: true, passX: Math.round(low.plan.arches[0].x1), unless: 'on:arch' });
   for (const c of low.plan.arches) for (const d of [-80, 0, 80]) b.petals.push(petal(c.mid + d, 0, 96));
   bank(200, 66, { flag: 80 }); bank(180, 120, { p: [90] }); bank(150, 66);
   water('gray');
@@ -229,12 +235,12 @@ function lay63(s: Setting): { layout: DirectLayout; marks: Marks63 } {
   beat('8 the stampede');
   const lip = x;
   // (it goes as he steps on the second of them: nothing to read while he hops)
-  beats[6].says!.push({ x: runAt, text: LINES_63.run, story: 'Dot', passX: lip + 200 });
+  beats[6].says!.push({ x: runAt, text: LINES_63.run, story: 'Dot', on: 'herd:near', passX: lip + 200 });
   water('gray');
   const crux = herd({ hold: CRUX.hold, gap: CRUX.gap, lines: CRUX.lines, breath: HIGH.breath, goodbye: ['manatee', 'turtle', 'manatee', 'turtle', 'manatee', 'calf'] });
   shore();
   for (const c of crux.plan.arches) for (const d of [-80, 0, 80]) b.petals.push(petal(c.mid + d, 0, 96));
-  for (const u of [190, 245, 300]) b.petals.push(petal(x - crux.plan.gap / 2, 0, u));
+  for (const [d, u] of [[60, 180], [30, 240], [-10, 290]]) b.petals.push(petal(x - crux.plan.gap - d, 0, u));
   say(lip, LINES_63.breath, { story: undefined, warn: true, on: BREATHES, unless: LIFTED });
 
   // 9 FIVE YAWNS, and the calf, late
