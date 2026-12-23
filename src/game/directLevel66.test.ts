@@ -119,10 +119,10 @@ test("the game's own checks pass on both settings, and every petal can be picked
 test('planted: a bunch between over and under, and a pod too far back, are refused; a part of the level stands alone', () => {
   const r = build66('normal', 4).layout;
   assert.doesNotThrow(() => layDirect(cfg(), r, 'normal'));
-  const bunch = structuredClone(r) as DirectLayout, b = bunch.beats.flatMap((q) => (q.fireflies?.bunches ?? []) as Array<{ x: number; y: number; light?: string }>).find((q) => q.light === 'w1')!;
+  const bunch = structuredClone(r) as DirectLayout, b = bunch.beats.flatMap((q) => (q.fireflies?.bunches ?? []) as unknown as Array<{ x: number; y: number; light?: string }>).find((q) => q.light === 'w1')!;
   b.y = WATER - 60;
   assert.throws(() => layDirect(cfg(), bunch, 'normal'), /nobody can tell/);
-  const back = structuredClone(r) as DirectLayout, l = back.beats.flatMap((q) => (q.fireflies?.lanterns ?? []) as Array<{ x: number; light?: string }>).find((q) => q.light === 'one')!;
+  const back = structuredClone(r) as DirectLayout, l = back.beats.flatMap((q) => (q.fireflies?.lanterns ?? []) as unknown as Array<{ x: number; light?: string }>).find((q) => q.light === 'one')!;
   l.x -= 200;
   assert.throws(() => layDirect(cfg(), back, 'normal'), /back from the lip/);
 });
