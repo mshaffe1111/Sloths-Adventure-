@@ -48,3 +48,22 @@ SCOUT-W7's hall (`w7-toys.md`, part 2) with the lead's ONE AT A TIME (5:49 PM). 
 | Pokey alone: both eyes shut. One: one eye. Both: the mouth opens. He stops and looks back, two mosses, the flower first | CHECKED |
 | Never stuck: 16 random thumbs for 40 s, then a player finishes; 30 bot plays, all out, nobody hurt | CHECKED |
 | The built page by real touch: Normal stopping, Easy running, both ways up | CHECKED |
+
+# A STONE WITH A LETTER IN IT (toy 7-77), 7-5's first beat, any World 7 floor
+
+DIRECT-63's plan, ruled by the lead: no dip. On World 7's one base (REL-52, version 2): `git fetch reference/qa-reports/ENG-W7SENTRY/w7slab.bundle local-w7head`. Picture: `stone-with-a-letter.webp`, in World 7's own painted floor.
+
+**Worst first**
+- **The dust's heap is one shape for every letter,** and the chips that fall are small squares drawn in code. The stone itself is cut from World 7's painted page (`kits/w7.webp`).
+- **The toy opens in gray;** the picture was taken with the painted floor switched on by hand (`slabToyLayout(s, false)`). No page of its own: nobody has asked for one.
+- **The letters are lit by nothing.** In a dark hall the clean letter is dark on dark; I have only seen it in 7-1's light.
+- The plants and small stones of the floor stand in front of its top edge, as on any floor.
+
+| | |
+|---|---|
+| He runs down the hall and spells F, FL, FLO, FLOO, FLOOR; nothing slows him, his feet stay at one height, no heart | CHECKED, both settings |
+| A hop over it and standing beside it do nothing; clean stays clean after a put-back | CHECKED |
+| 220 px wide, front 110 high, letter 80 high, dust out in 0.6 s, a small heap on the sill below | CHECKED |
+| Every letter A to Z can be cut | CHECKED |
+
+**To lay one:** `slabs: [{ x, floor, letter }]` on a beat; `x` its middle. Under it one flat floor, 220 px wide and 130 deep; the next one 250 px on or more. Moments: `slab:1`, `slab:2` ... in the order he frees them, `slabs:all`.
