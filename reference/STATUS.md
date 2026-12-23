@@ -17,6 +17,10 @@ has gone through it at phone size, start to finish, both shapes, AND Matt has se
 - After B: cure chasePiece.ts 288, threadPiece.ts 288, lampPiece.ts 66, then heroMidRead reads every game file, no named list (ENG-W5JOIN).
 - World 7: sentence "MIND THE STEP. THE FLOOR IS NOT VERY GOOD."; no floating stones in 7-9 (Matt's rule stands).
 
+**10:35 AM:** World 7's page is with Matt: https://claude.ai/artifact/PoJadqHYGSj5thsfNpe3np (slug b8a01913-0e6e-4692-bbeb-f5b41787b901, private to him); his picks -> `reference/design/v2/w7-choice/matt-picks.txt`, then three pitchers as for World 6. SCOUT-W7 is done.
+DIRECT-62 (6-2, `direct-62.txt`) session_01FhBbYPAfWCbpZhixtMSi6s started. ENG-W6A holds World 6's base once THE V and THE CLAW are frozen. World 6's nine skies ACCEPTED by the lead, two sheets with Matt (t-art-w6 a3ea006ed); the front's light row + World 6 tint 0 = ENG-LIGHT after B.
+Accepted into B: ENG-W5T's cards 2e21d3815 (in the join 967e46e5e); 5-5's new last leap 67939abe3 on numbers (child 5.3, ordinary 0.9), stills owed.
+
 1. **LIVE: 0.10.20**, merged by Matt 6:26 AM, main ba83039a1708e9db2fc63feadcbb327c9171e13c. Website: publish run 51320866558 and the pages build green, gh-pages e064ac993 says 0.10.20 (CHECKED 7:24). APK v0.10.20-65 on Releases (CHECKED 6:50).
 2. **0.10.20 (the cures of 4-9 and 5-1 to 5-4) = PR #97, opened 6:20 AM on his word, MERGED 6:26 AM.** Branch release-0.10.20, head 809bdd72d59e953ee3e9c36f55038f3ff2a8405d;
    candidate 4f2bc17107e68a3a81bffe6f2932220d0468a828 (after it only reference/ changes).
