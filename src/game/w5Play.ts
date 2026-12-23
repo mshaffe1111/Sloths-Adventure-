@@ -267,6 +267,7 @@ export class W5Play {
     if (w5.followers?.length || w5.dining?.length || w5.cushions?.length) { this.chairs = new ChairsPlay(w5, platforms); w5bArtReady(); } // ENG-W5C
     this.shySt = (w5.shy ?? []).map(() => ({ open: 1, shut: false }));
     this.trolleyPl = (w5.trolleys ?? []).map((tr) => ({ body: platforms.find((q) => q.id === tr.body), seat: platforms.find((q) => q.id === tr.seatId) }));
+    (w5.trolleys ?? []).forEach((tr, i) => { const q = this.trolleyPl[i].body; if (q && tr.rail) q.over = true; });
     this.placeTrolleys();
     for (const tr of w5.trolleys ?? []) { const q = tr.rail && platforms.find((f) => f.id === tr.rail!.plank); if (q) q.broken = true; } // ENG-W5G: the level check's plank
     if (w5.rude) this.rude = new RudePlay(w5.rude, platforms); // ENG-W5G
