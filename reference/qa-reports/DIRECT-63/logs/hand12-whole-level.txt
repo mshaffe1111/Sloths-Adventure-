@@ -1,148 +1,66 @@
-HAND 1.2 over the whole of 6-3 at a450b01cc, 100 crossings a hand. It does not wait on a heron's lift, a breath, or hang; it does not read rings.
-A HUMAN HAND ON 6-3, normal: 100 crossings a hand (version 1.2, 2026-12-23). Rough: the habits are guesses (HANDS, HABITS in tools/difficulty/hand.ts)
+HAND 1.2 over the whole of 6-3 at 25469bc6c, Normal, 60 crossings a hand. It does not wait on a heron's lift, a breath or a late back, does not hang, and does not read rings.
+A HUMAN HAND ON 6-3, normal: 60 crossings a hand (version 1.2, 2026-12-23). Rough: the habits are guesses (HANDS, HABITS in tools/difficulty/hand.ts)
 
 x 870 to 1682, y 1538 to 1536, 2 leaps
-  child    about  0 in 100 miss (0 of 100); 4.0 s each
+  ordinary about  0 in 100 miss (0 of 60); 3.9 s each
+  child    about  0 in 100 miss (0 of 60); 3.9 s each
 
 x 2112 to 3274, y 1488 to 1440, 5 leaps
-  child    about  0 in 100 miss (0 of 100); 9.7 s each
+  ordinary about  0 in 100 miss (0 of 60); 8.6 s each
+  child    about  0 in 100 miss (0 of 60); 9.7 s each
 
 x 3544 to 3942, y 1440 to 1536, 2 leaps
-  child    about  0 in 100 miss (0 of 100); 4.8 s each
+  ordinary about  0 in 100 miss (0 of 60); 4.5 s each
+  child    about  0 in 100 miss (0 of 60); 4.8 s each
 
 x 4122 to 5004, y 1536 to 1360, 5 leaps
-  child    about 70 in 100 miss (70 of 100: 70 got nowhere); where: leap 5 70; 47.8 s each
+  ordinary about 98 in 100 miss (59 of 60: 59 got nowhere); where: leap 5 59; 64.2 s each
+  child    about 70 in 100 miss (42 of 60: 42 got nowhere); where: leap 5 42; 47.8 s each
 
 x 5234 to 6050, y 1360 to 1454, 2 leaps
-  child    about  0 in 100 miss (0 of 100); 5.2 s each
+  ordinary about  0 in 100 miss (0 of 60); 5.0 s each
+  child    about  0 in 100 miss (0 of 60); 5.2 s each
 
 x 6204 to 6922, y 1454 to 1360, 4 leaps
-  child    about 78 in 100 miss (78 of 100: 20 come down on a floor under it, 58 got nowhere); where: leap 4 58, leap 1 11, leap 2 9; 39.7 s each
+  ordinary about 93 in 100 miss (56 of 60: 5 come down on a floor under it, 51 got nowhere); where: leap 4 51, leap 1 3, leap 2 2; 55.5 s each
+  child    about 77 in 100 miss (46 of 60: 15 come down on a floor under it, 31 got nowhere); where: leap 4 31, leap 2 8, leap 1 7; 35.7 s each
 
-x 7152 to 8734, y 1360 to 1540, 7 leaps
-  child    about  0 in 100 miss (0 of 100); 11.0 s each
+x 7152 to 8734, y 1360 to 1540, 6 leaps
+  ordinary about  0 in 100 miss (0 of 60); 8.6 s each
+  child    about  0 in 100 miss (0 of 60); 8.8 s each
 
-x 9294 to 10506, y 1532 to 1360, 6 leaps
-  child    about 66 in 100 miss (66 of 100: 66 fall); where: leap 6 66; 8.9 s each
+x 8904 to 10796, y 1540 to 1360, 8 leaps
+  ordinary about 100 in 100 miss (60 of 60: 60 fall); where: leap 8 55, leap 5 5; 13.0 s each
+  child    about 78 in 100 miss (47 of 60: 47 fall); where: leap 8 28, leap 5 19; 12.3 s each
 
-x 10766 to 12406, y 1360 to 1538, 6 leaps
-  child    about  0 in 100 miss (0 of 100); 10.6 s each
+x 11056 to 12478, y 1360 to 1538, 7 leaps
+  ordinary about 20 in 100 miss (12 of 60: 12 fall); where: leap 5 7, leap 6 5; 9.0 s each
+  child    about 53 in 100 miss (32 of 60: 32 fall); where: leap 6 19, leap 5 13; 9.3 s each
 
-x 12986 to 14462, y 1534 to 1534, 5 leaps: NOT MEASURED, it goes by a rope
+x 13058 to 14534, y 1534 to 1534, 5 leaps: NOT MEASURED, it goes by a rope
 
-x 14612 to 15634, y 1534 to 1360, 4 leaps
-  child    about 70 in 100 miss (70 of 100: 70 fall); where: leap 4 70; 7.7 s each
+x 14684 to 15706, y 1534 to 1360, 5 leaps
+  ordinary about 98 in 100 miss (59 of 60: 59 fall); where: leap 5 59; 8.7 s each
+  child    about 73 in 100 miss (44 of 60: 44 fall); where: leap 5 44; 8.9 s each
 
-x 15964 to 16312, y 1360 to 1532, 2 leaps
-  child    about  0 in 100 miss (0 of 100); 3.8 s each
+x 16036 to 16384, y 1360 to 1532, 2 leaps
+  ordinary about  0 in 100 miss (0 of 60); 3.6 s each
+  child    about  0 in 100 miss (0 of 60); 3.9 s each
 
-x 16542 to 19102, y 1532 to 1574, 10 leaps: NOT MEASURED, it goes by a rope
+x 16614 to 19786, y 1532 to 1534, 11 leaps: NOT MEASURED, it goes by a rope
 
-x 19282 to 19690, y 1574 to 1354, 1 leap
-  child: NOT MEASURED, no floor at 19281.515712454475,1574
+x 19966 to 22848, y 1534 to 1574, 10 leaps
+  ordinary: NOT MEASURED, no floor at 20559.266666666666,1580
+  child: NOT MEASURED, no floor at 20559.266666666666,1580
 
-x 20040 to 20210, y 1354 to 1064, 3 leaps: NOT MEASURED, his way turned back in it
+x 23028 to 23306, y 1574 to 1354, 1 leap
+  ordinary: NOT MEASURED, no floor at 23028.333333333332,1574
+  child: NOT MEASURED, no floor at 23028.333333333332,1574
 
-x 20560 to 20610, y 1064 to 1534, 1 leap
-  child    about  0 in 100 miss (0 of 100); 1.8 s each
+x 23656 to 23436, y 1354 to 1136, 2 leaps: NOT MEASURED, his way turned back in it
 
-x 20780 to 20900, y 1534 to 1532, 1 leap
-  child    about  0 in 100 miss (0 of 100); 1.2 s each
-A HUMAN HAND ON 6-3, normal: 100 crossings a hand (version 1.2, 2026-12-23). Rough: the habits are guesses (HANDS, HABITS in tools/difficulty/hand.ts)
+x 23616 to 23826, y 1136 to 1054, 1 leap
+  ordinary about  2 in 100 miss (1 of 60: 1 come down on a floor under it); where: leap 1 1; 2.3 s each
+  child    about 27 in 100 miss (16 of 60: 16 come down on a floor under it); where: leap 1 16; 2.6 s each
 
-x 870 to 1682, y 1538 to 1536, 2 leaps
-  ordinary about  0 in 100 miss (0 of 100); 3.9 s each
-
-x 2112 to 3274, y 1488 to 1440, 5 leaps
-  ordinary about  0 in 100 miss (0 of 100); 8.8 s each
-
-x 3544 to 3942, y 1440 to 1536, 2 leaps
-  ordinary about  0 in 100 miss (0 of 100); 4.6 s each
-
-x 4122 to 5004, y 1536 to 1360, 5 leaps
-  ordinary about 98 in 100 miss (98 of 100: 98 got nowhere); where: leap 5 98; 64.0 s each
-
-x 5234 to 6050, y 1360 to 1454, 2 leaps
-  ordinary about  0 in 100 miss (0 of 100); 5.0 s each
-
-x 6204 to 6922, y 1454 to 1360, 4 leaps
-  ordinary about 92 in 100 miss (92 of 100: 8 come down on a floor under it, 84 got nowhere); where: leap 4 84, leap 1 5, leap 2 3; 55.0 s each
-
-x 7152 to 8734, y 1360 to 1540, 7 leaps
-  ordinary about  0 in 100 miss (0 of 100); 10.7 s each
-
-x 9294 to 10506, y 1532 to 1360, 6 leaps
-  ordinary about 94 in 100 miss (94 of 100: 94 fall); where: leap 6 94; 8.6 s each
-
-x 10766 to 12406, y 1360 to 1538, 6 leaps
-  ordinary about  0 in 100 miss (0 of 100); 9.8 s each
-
-x 12986 to 14462, y 1534 to 1534, 5 leaps: NOT MEASURED, it goes by a rope
-
-x 14612 to 15634, y 1534 to 1360, 4 leaps
-  ordinary about 96 in 100 miss (96 of 100: 96 fall); where: leap 4 96; 7.6 s each
-
-x 15964 to 16312, y 1360 to 1532, 2 leaps
-  ordinary about  0 in 100 miss (0 of 100); 3.5 s each
-
-x 16542 to 19102, y 1532 to 1574, 10 leaps: NOT MEASURED, it goes by a rope
-
-x 19282 to 19690, y 1574 to 1354, 1 leap
-  ordinary: NOT MEASURED, no floor at 19281.515712454475,1574
-
-x 20040 to 20210, y 1354 to 1064, 3 leaps: NOT MEASURED, his way turned back in it
-
-x 20560 to 20610, y 1064 to 1534, 1 leap
-  ordinary about  0 in 100 miss (0 of 100); 1.6 s each
-
-x 20780 to 20900, y 1534 to 1532, 1 leap
-  ordinary about  0 in 100 miss (0 of 100); 1.1 s each
-A HUMAN HAND ON 6-3, easy: 100 crossings a hand (version 1.2, 2026-12-23). Rough: the habits are guesses (HANDS, HABITS in tools/difficulty/hand.ts)
-
-x 870 to 1655, y 1538 to 1536, 2 leaps
-  child    about  0 in 100 miss (0 of 100); 3.9 s each
-
-x 2085 to 3182, y 1488 to 1440, 5 leaps
-  child    about  0 in 100 miss (0 of 100); 8.6 s each
-
-x 3452 to 3789, y 1440 to 1536, 2 leaps
-  child    about  0 in 100 miss (0 of 100); 2.6 s each
-
-x 3969 to 4824, y 1536 to 1360, 4 leaps
-  child    about 51 in 100 miss (51 of 100: 51 got nowhere); where: leap 4 51; 38.1 s each
-
-x 5054 to 5870, y 1360 to 1454, 2 leaps
-  child    about  0 in 100 miss (0 of 100); 5.3 s each
-
-x 6024 to 6680, y 1454 to 1360, 4 leaps
-  child    about 42 in 100 miss (42 of 100: 1 come down on a floor under it, 41 got nowhere); where: leap 4 41, leap 1 1; 30.1 s each
-
-x 6910 to 8424, y 1360 to 1540, 7 leaps
-  child    about  0 in 100 miss (0 of 100); 10.1 s each
-
-x 8984 to 10124, y 1532 to 1360, 6 leaps
-  child    about 51 in 100 miss (51 of 100: 51 fall); where: leap 6 51; 8.4 s each
-
-x 10384 to 11924, y 1360 to 1538, 6 leaps
-  child    about  0 in 100 miss (0 of 100); 10.3 s each
-
-x 12504 to 13926, y 1534 to 1534, 5 leaps: NOT MEASURED, it goes by a rope
-
-x 14076 to 15056, y 1534 to 1360, 5 leaps
-  child    about 40 in 100 miss (40 of 100: 40 fall); where: leap 5 40; 8.5 s each
-
-x 15386 to 15713, y 1360 to 1532, 2 leaps
-  child    about  0 in 100 miss (0 of 100); 2.7 s each
-
-x 15943 to 17730, y 1532 to 1574, 8 leaps: NOT MEASURED, it goes by a rope
-
-x 17910 to 18389, y 1574 to 1354, 1 leap
-  child: NOT MEASURED, no floor at 17910.306564416136,1574
-
-x 18739 to 18909, y 1354 to 1064, 3 leaps: NOT MEASURED, his way turned back in it
-
-x 19259 to 19309, y 1064 to 1534, 1 leap
-  child    about  0 in 100 miss (0 of 100); 2.2 s each
-
-x 19479 to 19586, y 1534 to 1532, 1 leap
-  child    about  0 in 100 miss (0 of 100); 1.2 s each
+x 24176 to 24226, y 1054 to 1534, 1 leap

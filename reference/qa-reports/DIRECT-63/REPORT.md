@@ -1,32 +1,41 @@
 # DIRECT-63: 6-3 "Root to Root", the slow stampede
 
-**State, Wed 12-23, 1:08 PM:** all nine beats, the lead's mends and DIRECT-57's two changes are in, on World 6's third push. The lead plays it next.
-**Next step:** the lead's word; then the full proof once, on the final head: castBots 1 to 40, the unit suite, the lock, drawcheck, frame time.
+**State, Wed 12-23, 1:52 PM:** the lead's order of 1:20 PM is in: a third line, the herd all round him, three hard leaps in beat 5. Head 25469bc6c59b856b7f35258657c32a9d7168b544.
+**Next step:** the lead plays it; ENG-BOTS2 reads it; then World 6's fourth push and the full proof once: castBots 1 to 40, the unit suite, the lock, drawcheck, frame time.
 
-## Counted at a450b01cca77cfeba3334a0df96fffe6a46f0be5
-- **Bots**, whole level, 25 runs: all to the door, none lifted on, fastest 124 s (`logs/bots-a450b01cc.txt`).
+## Counted at 25469bc6c
+- **Bots**, whole level, 27 runs: all to the door, none lifted on (`logs/bots-25469bc6c.txt`).
 
 | | Runs | Seconds | Tries lost |
 |---|---|---|---|
-| child ("kid"), Normal | 8 | 124 to 129 | 1 0 1 1 0 0 0 0 |
-| slow child ("child"), Normal | 4 | 151 to 180 | 0 0 0 0 |
-| grown-up, Normal | 7 | 126 to 131 | 1 0 0 0 0 0 0 |
-| child, Easy | 6 | 124 to 126 | 1 0 0 0 0 0 |
+| child ("kid"), Normal | 8 | 140 to 150 | 0 1 0 1 0 0 2 0 |
+| slow child ("child"), Normal | 5 | 181 to 194 | 2 0 2 0 0 |
+| grown-up, Normal | 8 | 141 to 147 | 1 0 0 0 0 0 0 2 |
+| child, Easy | 6 | 131 to 150 | 0 0 0 0 2 0 |
 
-- **The hand 1.2, whole level** (`logs/hand12-whole-level.txt`): no misses on any plain hop. Its misses are all at the herons, because it does not wait for her lift.
-- **The hand 1.2, the stampede's two lines** (laid bare; 200 crossings, on 55689bae6, the same lines): line 1 child 7 in 100, grown-up 5, all at the leap to the late calf; line 2 none. **The otter:** a player who does not read the rings is hit 41 in 100 (child) and 95 (grown-up).
-- **6-3's own test:** 10 of 10, with pickupCheck in it. The level check: 0 problems, both settings.
+- **The hand 1.2**, misses in 100 crossings, Normal (`logs/hand12-whole-level.txt`; the lines laid bare):
+
+| | Child | Grown-up |
+|---|---|---|
+| beat 5, the first hard leap | 32 | 8 |
+| beat 5, the pair of them | 53 | 20 |
+| stampede, line 1 | 9 | 3 |
+| stampede, line 3 | 13 | 11 |
+
+- **The otter**, for a hand that does not read the rings: hit in line 3 about 74 times in 100 (child) and 57 (grown-up).
+- **6-3's own test:** 11 of 11. The level check and pickupCheck: 0 problems, both settings.
 
 ## The lead's changes
-1. The ride over gray is out. Gray water first moves under him in the stampede.
-2. The two middle otters and the dry roots are out; a manatee to stop on in each group.
-3. The tired calf is third in line 2; the otter rings before he lands on the fourth.
-4. The door stands on the last root, over clear water, past a hung board and a ridge.
-5. A late back lies only past a manatee.
-Films: `stampede-upright.mp4`, `stampede-sideways.mp4`. Stills: `mends/`.
+1. The stampede, now 40 s for a grown-up bot and 51 for a slow child: lines 1 and 2, a mud bank with a flag, then a third line of ten backs with two late calves, a tired one and the otter. The far herd, the nearer herd and the birds are ENG-W6HERD's.
+2. Beat 5: three leaps 150 px across and 77 up, onto earth pillars; a flag before the first and before the pair.
+3. x 11,430: a manatee lies where his leaf brings him down.
+4. The long ride and the two middle otters are out. Gray water first moves under him in the stampede.
+5. The door stands on the last root, over clear water.
+6. The calf under the high road lies still: a slow child waited there for minutes (ENG-BOTS2's x 6,323).
+Films: `stampede-upright.mp4`, `stampede-sideways.mp4` (lines 1 and 2, then line 3). Stills: `mends/`.
 
 ## Merged, each as its builder announced it
-ENG-W6HERD 32ecfacc5, def51dc02, 735f77ed6, 561b2135e, b72fa2e57, 72a4458c4, 47791d3ac, 7f38daaff; ENG-W6A's bases 5a02e1901 and 9c329d67d; the basket 6b849c3a3.
+ENG-W6HERD 32ecfacc5, def51dc02, 735f77ed6, 561b2135e, b72fa2e57, 72a4458c4, 47791d3ac, 7f38daaff, c6e38ae7b; ENG-W6A's bases 5a02e1901 and 9c329d67d; the basket 6b849c3a3.
 
 ## A cause I got wrong
 I told the lead and ENG-W6HERD that the late back made the bots fall at x 18660 to 18930. It did not: the bots saw the herd as one long floor. ENG-W6HERD mended it.
