@@ -25,6 +25,10 @@
 - **The otter**, for a hand that does not read the rings: hit in line 3 about 74 times in 100 (child) and 57 (grown-up).
 - **6-3's own test:** 11 of 11. The level check and pickupCheck: 0 problems, both settings.
 
+- **ENG-BOTS2's reading of 9257647ad** (168 plays, nobody helped): sure 0.5, ordinary 0.7, child 2.4 tries a run. A late thumb reads the otter's rings.
+- **What a frame of the running herd costs** (`tools/engine/d63herdcost.mjs`: the pilot rides all three lines, against 4-3 walked, in turns, 1,512 frames each; bar 1.2): upright 1.08 times 4-3 on the middle frame and 0.97 on the slowest twentieth, sideways 0.90 and 0.86.
+- **The tired calf** (hand 1.2, line 3, a child's falls at her in 100): 2.2 s left none, 2.0 5, 1.9 8, 1.8 18, 1.7 32, 1.6 48. Laid at 1.8 in line 2 and 1.7 in line 3.
+
 ## The lead's changes
 1. The stampede, now 40 s for a grown-up bot and 51 for a slow child: lines 1 and 2, a mud bank with a flag, then a third line of ten backs with two late calves, a tired one and the otter. The far herd, the nearer herd and the birds are ENG-W6HERD's.
 2. Beat 5: three leaps 150 px across and 77 up, onto earth pillars; a flag before the first and before the pair.
