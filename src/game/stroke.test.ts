@@ -83,12 +83,15 @@ test('a fall from the paper birds puts him back on the ground he left for them; 
   const back = step(birds[1].x0, low.y);
   assert.ok(back && back.y === Y && back.x >= ledge.x0 + 30, 'back on the ledge he came from, clear of its rim');
   assert.equal(step(birds[0].x0 - 120, Y), null, 'over them');
+  // (off a bird's back any lower floor is a fall, however far he flew; and once he is over, a way down is only a way down)
+  const wide = { x: -900, y: low.y, width: 300, height: 26, type: 'solid', id: 9001 } as Platform, far0 = [...st.platforms, wide];
+  assert.equal(k.step(at(-700, low.y), far0), null, 'he walked down there');
+  step(ledge.x0 + 60, Y); step(birds[1].x0 + 9, birds[1].y); assert.ok(k.step(at(-700, low.y), far0), 'he flew there off a bird');
   k.birds[1].floor.broken = true; step(birds[0].x0 - 120, Y); step(birds[0].x0 - 120, Y);
   assert.deepEqual(said, [BIRD_UP], 'said once');
   // (far under the birds he falls from something else: a liana, two storeys down)
   const far = R.roots.filter((q) => q.y > low.y + 300 && q.x0 < 900 && q.x1 > 700).sort((a, b) => a.y - b.y);
-  step((far[0].x0 + far[0].x1) / 2, far[0].y);
-  for (const q of far.slice(1)) assert.equal(step((q.x0 + q.x1) / 2, q.y), null, `${q.y}`);
+  for (const q of far) assert.equal(step((q.x0 + q.x1) / 2, q.y), null, `${q.y}`);
   assert.equal(st.platforms.filter((p) => p.flies).length, 3);
 });
 
@@ -218,14 +221,19 @@ test('it asks nothing of him: he is never moved, hurt or held, on either setting
 test('the look back: the card waits for it, under 8 s, and a tap ends it at once', () => {
   assert.ok(lookBackSecs < 8, `${lookBackSecs}`);
   assert.ok(LOOK_BACK.line >= 4 && LOOK_BACK.line <= 5, 'the lead: 4 to 5 s');
+  const doc = (globalThis as unknown as { document: { documentElement: { dataset: Record<string, string> } } }).document.documentElement.dataset;
   for (const tap of [false, true]) {
     const p = hero(200, 3980), h = host(p), q = new StrokePiece(ROW, WORLD);
     for (let i = 0; i < 60; i++) { p.x += 9; q.step(DT, h); }
     assert.equal(q.exitHolds(), false);
-    q.exit(h);
+    let hushed = 0;
+    q.exit({ ...h, hush: () => void hushed++ } as PieceHost);
+    assert.ok(hushed === 1 && doc.lookBack === '1', 'no line over it, and the bar and the hearts away');
     let n = 0;
     while (q.exitHolds() && n < 999) { q.step(DT, h); if (tap && ++n === 20) q.skip(); else if (!tap) n++; }
     assert.ok(tap ? n === 20 : n * DT >= lookBackSecs - 0.05 && n * DT < lookBackSecs + 0.3, `${n}`); // (the picture is made a part a step first)
+    q.step(DT, h);
+    assert.equal(doc.lookBack, undefined, 'and back');
   }
 });
 test('what it holds: the paper under 2 MB, his line 21 KB, the picture nothing until the door', () => {

@@ -92,7 +92,7 @@ export class StrokePiece implements StagePiece {
   step(dt: number, host: PieceHost) {
     const p = host.player;
     // (the picture is made a part a step, under the climb still on the screen; then the look back begins)
-    if (this.back >= 0) { if (this.picture && !this.picture.done) this.picture.grow(); else this.back += dt; return; }
+    if (this.back >= 0) { this.alone(this.back < lookBackSecs); if (this.picture && !this.picture.done) this.picture.grow(); else this.back += dt; return; }
     this.others.step(dt, this.dabs.length > 0);
     for (const r of this.water) { const to = r.kind === 'clear' ? 0 : 1, was = this.inkOn.get(r) ?? to; this.inkOn.set(r, was + Math.max(-dt * 2, Math.min(dt * 2, to - was))); }
     // (a fall from the paper birds is a put-back: strokeBirds.ts)
@@ -139,6 +139,8 @@ export class StrokePiece implements StagePiece {
     if (this.back >= 0) return;
     const v = host.view;
     this.back = 0;
+    host.hush?.();
+    this.alone(true);
     this.him = { ...host.player, vx: 0, vy: 0, grounded: true, climbing: false, facing: 1 };
     this.from = { x: v.x, y: v.y };
     while (this.dabs.length) { const d = this.dabs.pop()!; this.sheet.press(d, 1, this.dabN); this.grid.soak(d.x, d.y, STROKE.round, 1); }
@@ -147,6 +149,8 @@ export class StrokePiece implements StagePiece {
       lianas: this.lianas.map((v) => ({ x: v.x, top: v.topY, bottom: v.bottomY })), water: this.water.filter((r) => r.kind !== 'clear' && r.y > low && r.y < this.row.foot) });
     this.again = new Brush(this.line, this.row, LOOK_BACK.fat);
   }
+  /** the hearts, the way bar and the leaf fade out while the picture is up (hud.css) */
+  private alone(on: boolean) { const d = typeof document === 'undefined' ? undefined : document.documentElement?.dataset; if (d && !!d.lookBack !== on) { if (on) d.lookBack = '1'; else delete d.lookBack; } }
   skip() { if (this.back >= 0) this.back = Math.max(this.back, lookBackSecs); }
   exitHolds(): boolean { return this.back >= 0 && this.back < lookBackSecs; }
 
@@ -241,7 +245,7 @@ export class StrokePiece implements StagePiece {
     drawHeroSloth(ctx, p, host.t + this.back);
     ctx.restore();
   }
-  free() { this.others.free(); this.sheet.free(); this.picture?.free(); freeInk(); }
+  free() { this.alone(false); this.others.free(); this.sheet.free(); this.picture?.free(); freeInk(); }
 }
 
 let last: StrokePiece | null = null;

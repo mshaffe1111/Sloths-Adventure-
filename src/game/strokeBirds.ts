@@ -17,8 +17,10 @@ export const BIRD = {
   settled: 0.25, head: 0.6,
   /** it is out of the picture (s), and it looks back at him for so long */
   gone: 2.4, looks: 0.55,
-  /** a floor this far under a bird, and this near it across, is where a miss lands (px) */
-  under: 60, near: 130,
+  /** a floor this far under a bird, and this near it across, is where a miss lands (px): a long leap flies past. Off a bird's back, any floor lower down is */
+  under: 60, near: 420,
+  /** ... and no deeper than this under the ground he leapt from: past it he is a storey down, by his own way (px) */
+  deep: 330,
   /** the birds he left firm ground for are no more than this over it (px): three hops up */
   over: 420,
 } as const;
@@ -47,6 +49,8 @@ export class PaperBirds {
   /** the last firm ground he stood on that is no bird */
   private firm: { x: number; y: number } | null = null;
   private up = false;
+  /** the lowest bird he has stood on since, or none */
+  private rode: number | null = null;
   constructor(roots: readonly InkRoot[], floors: readonly Platform[], climbs: readonly InkClimb[] = []) {
     this.birds = roots.filter((q) => q.look === 'heron').flatMap((q) => {
       const floor = floors.find((p) => p.type === 'fragile' && p.x === q.x0 && p.y === q.y);
@@ -61,9 +65,14 @@ export class PaperBirds {
     if (!this.up && this.birds.some((b) => b.floor.broken)) { this.up = true; moment?.(BIRD_UP); }
     if (!p.grounded) return null;
     const on = floors.find((f) => !f.broken && Math.abs(f.y - p.y) < 8 && p.x >= f.x - 14 && p.x <= f.x + f.width + 14);
-    if (!on || this.birds.some((b) => b.floor === on)) return null;
+    if (!on) return null;
+    const bird = this.birds.find((b) => b.floor === on);
+    if (bird) { this.rode = Math.max(this.rode ?? -Infinity, bird.y); return null; }
     const from = this.firm;
-    if (from && from.y < on.y - BIRD.under && this.birds.some((b) => on.y > b.y + BIRD.under && b.y > from.y - BIRD.over && b.y < from.y + 160 && p.x > b.x0 - BIRD.near && p.x < b.x1 + BIRD.near)) return from;
+    const rode = this.rode;
+    this.rode = null;
+    if (from && rode !== null && on.y > rode + BIRD.under && on.y > from.y + BIRD.under) return from;
+    if (from && from.y < on.y - BIRD.under && on.y < from.y + BIRD.deep && this.birds.some((b) => on.y > b.y + BIRD.under && b.y > from.y - BIRD.over && b.y < from.y + 160 && p.x > b.x0 - BIRD.near && p.x < b.x1 + BIRD.near)) return from;
     const rim = Math.min(36, on.width / 2);
     this.firm = { x: Math.max(on.x + rim, Math.min(on.x + on.width - rim, p.x)), y: on.y };
     return null;
