@@ -18,6 +18,7 @@ import { playStep, roadTo, whereNow } from './dugPlay.ts';
 const arg = (k: string) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : undefined; };
 const [a, b] = (arg('--digs') ?? '1-75').split('-').map(Number), plant = arg('--plant'), touch = arg('--input') !== 'keys', COLS = 9, ROWS = 9;
 const rngOf = (n: number) => { let x = (n * 2654435761) >>> 0; return () => { x = (x + 0x6d2b79f5) >>> 0; let t = Math.imul(x ^ (x >>> 15), 1 | x); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
+const xy = (list: ReadonlyArray<readonly [number, number]>) => list.map(([x, y]) => ({ x, y }));
 /** a random dig in one piece, from the top left: `greed` 0 goes for the door, 1 wanders (SCOUT-W7, dig_check.py) */
 function dig(rng: () => number, door: { c: number; r: number }): Array<[number, number]> {
   let c = 0, r = 1; const out: Array<[number, number]> = [[c, r]], n = 10 + Math.floor(rng() * 61), greed = rng();
@@ -56,13 +57,13 @@ function put(h: DugHall, r: RealPlay, q: DugNode) {
 if (process.argv.includes('--falls')) {
   let n = 0, red = 0, thinGone = 0, plans = 0, hearts = 0, most = 0, refused = 0;
   for (let k = a; k <= (b ?? a); k++) for (const set of ['normal', 'easy'] as const) {
-    const rng = rngOf(k), sq = dig(rng, { c: 8, r: 2 + Math.floor(rng() * 6) }).map(([c, r]) => [c + (c === 0 && r === 1 ? 1 : 0), r] as [number, number]), rows = hallOf(sq, COLS, ROWS), outer = outerEdge({ x0: 0, y: 0, rows });
+    const rng = rngOf(k), sq = dig(rng, { c: 8, r: 2 + Math.floor(rng() * 6) }).map(([c, r]) => [c + (c === 0 && r === 1 ? 1 : 0), r] as [number, number]), rows = hallOf(xy(sq), COLS, ROWS), outer = outerEdge({ x0: 0, y: 0, rows });
     const at = [...sq].reverse().find(([c, r]) => outer.has(`${c},${r}`) && r > 0);
     if (!at) continue;
     setDifficulty(set);
-    const lay = fallLayout({ squares: sq, door: { c: at[0], r: at[1] } }); DIRECT_LEVELS[FALLEN_TOY] = { id: FALLEN_TOY, layouts: [{ normal: lay, easy: lay }] };
-    const plan = fallen({ x0: 0, y: 0, rows: wholeHall(COLS, ROWS - 1), falls: { squares: sq, door: { c: at[0], r: at[1] } } });
-    if (plan.opened) { refused++; if (refused < 4) console.log(`dig ${k}, door ${at}: refused as a level's first dig: ${plan.why}\n${hallOf(sq, COLS, ROWS).join('\n')}`); continue; }
+    const lay = fallLayout({ squares: xy(sq), door: { c: at[0], r: at[1] } }); DIRECT_LEVELS[FALLEN_TOY] = { id: FALLEN_TOY, layouts: [{ normal: lay, easy: lay }] };
+    const plan = fallen({ x0: 0, y: 0, rows: wholeHall(COLS, ROWS - 1), falls: { squares: xy(sq), door: { c: at[0], r: at[1] } } });
+    if (plan.opened) { refused++; if (refused < 4) console.log(`dig ${k}, door ${at}: refused as a level's first dig: ${plan.why}\n${hallOf(xy(sq), COLS, ROWS).join('\n')}`); continue; }
     withFixtureConfig(threadFixtureLevel(FALLEN_TOY), () => {
       const r = new RealPlay(FALLEN_TOY, 1), w = (r.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((q) => q.kind === 'dugHall') as unknown as DugHallPiece, h = w.hall, mode = (): string => w.mode;
       r.safe = false; r.useRealInput();
@@ -92,9 +93,9 @@ if (process.argv.includes('--falls')) {
 }
 let halls = 0, roads = 0, steps = 0, drops = 0, bad = 0, model = 0, secs = 0, longest = 0;
 for (let k = a; k <= (b ?? a); k++) {
-  const rng = rngOf(k), first = { c: 8, r: 2 + Math.floor(rng() * 6) }, squares = dig(rng, first), squareRows = hallOf(squares, COLS, ROWS), outer = outerEdge({ x0: 0, y: 0, rows: squareRows }), at = [...squares].reverse().find(([c, r]) => outer.has(`${c},${r}`))!, door = { c: at[0], r: at[1] }; // (a door is in the hall's own rock, never in the middle of a hollow or in a lump that stands free in one)
+  const rng = rngOf(k), first = { c: 8, r: 2 + Math.floor(rng() * 6) }, squares = dig(rng, first), squareRows = hallOf(xy(squares), COLS, ROWS), outer = outerEdge({ x0: 0, y: 0, rows: squareRows }), at = [...squares].reverse().find(([c, r]) => outer.has(`${c},${r}`))!, door = { c: at[0], r: at[1] }; // (a door is in the hall's own rock, never in the middle of a hollow or in a lump that stands free in one)
   if (plant === 'pieces') { squares.push([7, 7], [8, 7]); }
-  const rows = hallOf(squares, COLS, ROWS), h: DugHall = { x0: DUG_ROW.x0, y: DUG_ROW.y, rows }, faults = dugFaults(h);
+  const rows = hallOf(xy(squares), COLS, ROWS), h: DugHall = { x0: DUG_ROW.x0, y: DUG_ROW.y, rows }, faults = dugFaults(h);
   if (faults.length) { bad++; console.log(`dig ${k}: refused: ${faults[0]}`); continue; }
   const why = dugRoad(h, door, { wall: true, roof: plant !== 'roof', inner: plant !== 'inner', outer: true });
   if (why) { model++; bad++; if (model < 4) console.log(`dig ${k} (${squares.length} squares), door ${door.c},${door.r}: the check on his dig: ${why}\n${rows.join('\n')}`); continue; }

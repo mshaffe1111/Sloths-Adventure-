@@ -116,6 +116,7 @@ test('a hall that cannot be is refused in words; the check on his dig says where
 });
 
 // ───────────── the hall that falls where he dug (pieces/dugHallPiece.ts)
+const xy = (list: ReadonlyArray<readonly [number, number]>) => list.map(([x, y]) => ({ x, y }));
 const falling = <T>(falls: DugFalls, fn: (r: RealPlay, w: DugHallPiece) => T, set: 'normal' | 'easy' = 'normal'): T => {
   setDifficulty(set);
   const lay = fallLayout(falls);
@@ -138,7 +139,7 @@ test('he steps out on the sill: whole till then; a breath, and it falls out wher
     assert.deepEqual([...w.hall.rows], wholeHall(9, 8));
     const s = stepOut(r, w);
     assert.ok(s >= FALLS.breath[set] - 0.1 && s < 6, `${set}: ${s.toFixed(1)} s`);
-    const want = hallOf([...FIRST_FALLS.squares, [8, 6]], 9, 9); // (and the way out, through the last bay)
+    const want = hallOf([...FIRST_FALLS.squares!, { x: 8, y: 6 }], 9, 9); // (and the way out, through the last bay)
     assert.deepEqual([...w.hall.rows], want);
     assert.equal(w.opened, false);
     // (the stage's own blocks are that hall: every square asked at its middle)
@@ -157,7 +158,7 @@ test('the first hall by thumb alone: from the sill down his own shaft and along 
   });
 });
 test('a thin bay: whole till he treads on it; a breath after, it goes, blocks and all, and what stood on it; a hand that keeps going is over it in time; put back, it is there again, and what fell is lost', () => {
-  const thinFalls: DugFalls = { squares: [[1, 1], [1, 2], [2, 2], [3, 2], [4, 2], [4, 3]], door: { c: 4, r: 3 }, stands: [null, null, 'petal', 'heart', null, 'petal', null, null, null] };
+  const thinFalls: DugFalls = { squares: xy([[1, 1], [1, 2], [2, 2], [3, 2], [4, 2], [4, 3]]), door: { c: 4, r: 3 }, stands: [null, null, 'petal', 'heart', null, 'petal', null, null, null] };
   falling(thinFalls, (r, w) => {
     const things = things0(r).filter((q) => q.type === 'flower' || q.type === 'heart'), at = (c: number) => things.find((q) => Math.abs(q.x - leftOf(w.hall, c) - 160) < 2)!;
     assert.equal(things.length, 3);
@@ -177,10 +178,10 @@ test('a thin bay: whole till he treads on it; a breath after, it goes, blocks an
     assert.deepEqual([...w.thin.values()].map((q) => q.t), [-1, -1, -1]);
   });
   // (what stands on a bay he hollowed is lost as it falls; one he left alone is not)
-  falling({ ...thinFalls, squares: [...thinFalls.squares, [2, 1]] }, (r, w) => { stepOut(r, w); const t = things0(r).filter((q) => q.type === 'flower' || q.type === 'heart').map((q) => [Math.floor((q.x - w.hall.x0) / 320), q.collected]); assert.deepEqual(t, [[2, true], [3, false], [5, false]]); });
+  falling({ ...thinFalls, squares: [...thinFalls.squares!, { x: 2, y: 1 }] }, (r, w) => { stepOut(r, w); const t = things0(r).filter((q) => q.type === 'flower' || q.type === 'heart').map((q) => [Math.floor((q.x - w.hall.x0) / 320), q.collected]); assert.deepEqual(t, [[2, true], [3, false], [5, false]]); });
 });
 test('a fall of more than three rows costs a heart on Normal and nothing on Easy; three rows cost nothing; the rock that goes from under his hand lets him go', () => {
-  const deep: DugFalls = { squares: [[1, 1], [1, 2], [1, 3], [1, 4], [1, 5], [1, 6], [2, 6], [3, 1], [3, 2], [3, 3], [2, 3]], door: { c: 2, r: 6 } };
+  const deep: DugFalls = { squares: xy([[1, 1], [1, 2], [1, 3], [1, 4], [1, 5], [1, 6], [2, 6], [3, 1], [3, 2], [3, 3], [2, 3]]), door: { c: 2, r: 6 } };
   for (const set of ['normal', 'easy'] as const) for (const [c, costs] of [[1, set === 'normal' ? 1 : 0], [3, 0]] as const) falling(deep, (r, w) => {
     stepOut(r, w);
     r.safe = false; r.p.invincibleTimer = 0;
@@ -191,7 +192,7 @@ test('a fall of more than three rows costs a heart on Normal and nothing on Easy
     assert.equal(hp - r.p.hp, costs, `${set}, column ${c}`);
   }, set);
   // (he hangs under a thin bay as it goes)
-  falling({ squares: [[1, 1], [1, 2], [2, 2]], door: { c: 2, r: 2 } }, (r, w) => {
+  falling({ squares: xy([[1, 1], [1, 2], [2, 2]]), door: { c: 2, r: 2 } }, (r, w) => {
     stepOut(r, w);
     put(w.hall, r, { c: 2, r: 2, s: 'C' });
     for (let i = 0; i < 5; i++) r.frame({});
@@ -206,19 +207,36 @@ test('whatever he dug, the hall it leaves has a road, before its thin floor goes
   for (let k = 0; k < 400; k++) {
     let c = Math.floor(rnd() * 8) + 1, r = 1; const sq: Array<[number, number]> = [[c, 1]];
     for (let i = 0; i < 10 + rnd() * 60; i++) { const [a, b] = ([[1, 0], [-1, 0], [0, 1], [0, -1]] as const)[Math.floor(rnd() * 4)]; if (c + a < 0 || c + a > 8 || r + b < 1 || r + b > 8 || (c + a === SILL && r + b === 1)) continue; c += a; r += b; sq.push([c, r]); }
-    const h: DugHall = { x0: 0, y: 0, rows: wholeHall(9, 8), falls: { squares: sq, door: { c, r } } }, g = fallen(h);
+    const h: DugHall = { x0: 0, y: 0, rows: wholeHall(9, 8), falls: { squares: xy(sq), door: { c, r } } }, g = fallen(h);
     if (g.opened) assert.match(g.why, /no way to the door/, 'only a door in mid-air, off every wall');
     for (const q of [g.hall, without(g.hall, thinOf(g.hall))]) assert.doesNotMatch(dugRoad(q), /./, `dig ${k}`);
   }
   // (its thin floor goes at both sides of the middle, and that hangs free with the door's square on it: the way out is still his, from its other end)
   const rows = ['.........', '#.#######', '...#####.', '##.###...', '##..#....', '##.......', '##..###..', '######...', '#######..'], sq = rows.flatMap((q, r) => (r ? [...q].flatMap((k, c) => (k === '.' ? [[c, r] as const] : [])) : []));
-  const free = fallen({ x0: 0, y: 0, rows: wholeHall(9, 8), falls: { squares: sq, door: { c: 6, r: 3 } } });
+  const free = fallen({ x0: 0, y: 0, rows: wholeHall(9, 8), falls: { squares: xy(sq), door: { c: 6, r: 3 } } });
   assert.deepEqual([free.opened, thinOf(free.hall)], [false, [2, 8]]);
   assert.match(dugRoad(without(free.hall, [2, 8]), { c: 6, r: 3 }), /no way to the door/);
   assert.equal(dugRoad(without(free.hall, [2, 8]), { c: 9, r: 3 }), '');
   // (the sill is rock, dig it or not)
-  assert.equal(fallen({ x0: 0, y: 0, rows: wholeHall(9, 8), falls: { squares: [[0, 1], [1, 1], [1, 2], [0, 2]], door: { c: 1, r: 2 } } }).hall.rows[1][SILL], '#');
+  assert.equal(fallen({ x0: 0, y: 0, rows: wholeHall(9, 8), falls: { squares: xy([[0, 1], [1, 1], [1, 2], [0, 2]]), door: { c: 1, r: 2 } } }).hall.rows[1][SILL], '#');
   // (a door his dig never came to)
-  const off = fallen({ x0: 0, y: 0, rows: wholeHall(9, 8), falls: { squares: [[1, 1]], door: { c: 6, r: 4 } } });
+  const off = fallen({ x0: 0, y: 0, rows: wholeHall(9, 8), falls: { squares: xy([[1, 1]]), door: { c: 6, r: 4 } } });
   assert.ok(off.opened && /not in his dig/.test(off.why) && dugRoad(off.hall, { c: 6, r: 4 }) === '');
+});
+test('no list yet: the hall stands, however often he treads on the sill; the picture hands his squares over, and it falls by them; a list that comes late changes nothing; a room beside the door never opened: its column is opened down to it', () => {
+  falling({ rock: FIRST_FALLS.rock, door: FIRST_FALLS.door }, (r, w) => {
+    Object.assign(r.p, { x: w.hall.x0 - 60, y: w.hall.y - 4, vx: 0, vy: 0, grounded: false });
+    for (let i = 0; i < 150; i++) r.frame({ right: i < 40 });
+    assert.equal(mode(w), 'whole');
+    assert.ok(r.p.x > w.hall.x0 + 100, 'he walks about on it');
+    // (he left the right hand room shut: H6 is in no list)
+    w.give(FIRST_FALLS.squares!.filter((q) => !(q.y === 6 && q.x > 5)));
+    stepOut(r, w);
+    assert.equal(w.opened, true);
+    assert.deepEqual([1, 2, 3, 4, 5, 6].map((k) => w.hall.rows[k][7]), ['.', '.', '.', '.', '.', '.']);
+    const is = [...w.hall.rows];
+    w.give([{ x: 1, y: 1 }]);
+    for (let i = 0; i < 90; i++) r.frame({});
+    assert.deepEqual([...w.hall.rows], is);
+  });
 });

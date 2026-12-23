@@ -7,7 +7,7 @@ import { sound } from '../audio.ts';
 import type { PieceHost, PieceHurt, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import type { Collectible, Platform, PlayerState } from '../types.ts';
-import { BAY, dugBlocks, dugCols, fallen, FALLS, leftOf, rockAt, rowAt, SILL, thinOf, topOf, without, type DugHall } from '../dugHall.ts';
+import { BAY, dugBlocks, dugCols, fallen, FALLS, leftOf, rockAt, rowAt, SILL, thinOf, topOf, without, type Dug, type DugHall } from '../dugHall.ts';
 
 const GRAY = { rock: '#6d7278', deep: '#565b61', line: '#2b2f33', back: '#a9afb3', mark: 'rgba(214, 220, 222, 0.75)', door: '#e8d59a' } as const;
 /** he is held to this share of his pace while it falls (a hair, not nothing: nothing in the engine divides by it) */
@@ -46,6 +46,9 @@ export class DugHallPiece implements StagePiece {
     }
     this.lay();
   }
+  private get dug(): readonly Dug[] { return this.hall.falls?.squares ?? []; }
+  /** his picture is done and this is what he hollowed: from now it falls when he steps out on the sill. A list that comes after it has fallen changes nothing */
+  give(squares: readonly Dug[]) { if (this.mode === 'whole' && this.hall.falls) this.hall.falls = { ...this.hall.falls, squares: squares.map((q) => ({ x: q.x, y: q.y })) }; }
   private get breath(): number { return this.easy ? FALLS.breath.easy : FALLS.breath.normal; }
   /** all holds still, and he with it */
   get holds(): boolean { return this.mode === 'breath' || this.mode === 'fall'; }
@@ -84,7 +87,7 @@ export class DugHallPiece implements StagePiece {
     if (!f) return;
     this.falling(host.t);
     if (this.mode === 'whole') {
-      if (p.grounded && Math.abs(p.y - h.y) < 4 && p.x > leftOf(h, SILL) + 60 && p.x < leftOf(h, SILL + 1) + 60) { this.mode = 'breath'; this.t = 0; host.moment?.(DUG_MOMENTS.breath); }
+      if (f.squares && p.grounded && Math.abs(p.y - h.y) < 4 && p.x > leftOf(h, SILL) + 60 && p.x < leftOf(h, SILL + 1) + 60) { this.mode = 'breath'; this.t = 0; host.moment?.(DUG_MOMENTS.breath); }
       return;
     }
     if (this.mode === 'breath') {
@@ -101,7 +104,7 @@ export class DugHallPiece implements StagePiece {
       this.mode = 'fall';
       host.shake(0.4); sound.playCrumble();
       host.moment?.(DUG_MOMENTS.fell);
-      const y = (r: number) => topOf(h, r) + BAY.h / 2, first = Math.min(...f.squares.map(([c]) => c).filter((c) => c !== SILL));
+      const y = (r: number) => topOf(h, r) + BAY.h / 2, first = Math.min(door.c, ...this.dug.map((q) => q.x).filter((c) => c !== SILL));
       host.travel?.({ path: [[leftOf(h, first) + BAY.w / 2, h.y + 30], [x1, y(door.r)]], go: FALLS.go, hold: FALLS.hold, back: FALLS.back, runs: true });
       return;
     }
@@ -188,7 +191,7 @@ export class DugHallPiece implements StagePiece {
     const e = Math.max(0, Math.min(1, (this.t / this.breath - 0.55) / 0.4)), k = e * e * (3 - 2 * e), mix = (a: number, b: number) => a + (b - a) * k;
     const w = mix(s, BAY.w * v.zoom), d = mix(s, BAY.h * v.zoom), x = mix((v.w - s * n) / 2, (h.x0 - v.x) * v.zoom), y = mix(tall ? v.h * 0.156 : (v.h - s * rows) / 2, (topOf(h, 0) - v.y) * v.zoom), was = ctx.globalAlpha;
     ctx.globalAlpha = was * Math.min(1, this.t / 0.15);
-    const dug = new Set(h.falls!.squares.map(([c, r]) => r * n + c));
+    const dug = new Set(this.dug.map((q) => q.y * n + q.x));
     for (let r = 0; r < rows; r++) for (let c = 0; c < n; c++) {
       if (r === 0 && k > 0) continue;
       const open = r === 0 || dug.has(r * n + c);

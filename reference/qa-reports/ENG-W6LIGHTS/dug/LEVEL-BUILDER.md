@@ -5,7 +5,7 @@ One row on a beat, `dug: { x0, y, rows: wholeHall(9, 8), falls: { ... } }`, one 
 | Field | What it is |
 |---|---|
 | `x0`, `y` | the hall's left side and its floor. A square is 320 by 140, nine across, eight deep: 2,880 by 1,120 |
-| `falls.squares` | what he dug, `[column, row]` in his order: the carving's own list |
+| `falls.squares` | leave it out. The carving hands its list over when the picture is done: `DugHallPiece.give(walls[i].game.squares)`, whole squares `{ x, y }` as ENG-W7DIG's picture keeps them. Until then the hall stands, however often he treads on the sill. Given in the row (the toys do), it falls at his first step out |
 | `falls.rock` | the squares the picture would not let him dig (they never crack) |
 | `falls.door` | the square the way out begins in. A plain low way opens from it to the hall's right side, and comes out there |
 | `falls.stands` | nine entries, `'petal'`, `'heart'` or `null`: what stands on each bay. Never on the sill (A), never anything the road needs |
