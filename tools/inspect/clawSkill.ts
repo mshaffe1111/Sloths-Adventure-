@@ -7,7 +7,7 @@
  *   on      an end he can neither go round nor come up at: he lets go with a slide down, his way held, and the next root takes him
  *   leap    a marked root over a gap, its near end walled on top: off the lip at a run, the leaf held open till his claws have it
  */
-import { clawSpan, roundsAt, type ClawRoot } from '../../src/game/clawRoot.ts';
+import { clawSpan, isTop, roundsAt, type ClawRoot } from '../../src/game/clawRoot.ts';
 import { clawRoom } from '../../src/game/clawReach.ts';
 import type { Pad } from '../../src/game/realPlay.ts';
 import type { Platform, PlayerState } from '../../src/game/types.ts';
@@ -60,7 +60,7 @@ export function clawBotStep(bot: unknown): { pad: Pad; wait?: true } | null {
     m.leap = undefined;
   }
   if (!p.grounded) return null;
-  const here = roots.find((r) => r.id === b.e.standingOnId);
+  const here = roots.find((r) => isTop(r, b.e.standingOnId));
   if (here) {
     const s = here.roll && walls(here).find((q) => q.up > TALL && (dir > 0 ? q.x0 - p.x : p.x - q.x1) > -10 && (dir > 0 ? q.x0 - p.x : p.x - q.x1) < NEAR);
     if (s) return ready('under') ? { pad: { down: true } } : { pad: {}, wait: true };
@@ -73,7 +73,7 @@ export function clawBotStep(bot: unknown): { pad: Pad; wait?: true } | null {
     const near = dir > 0 ? r.x0 : r.x1, gap = (near - lip) * dir, wall = walls(r).some((q) => q.up > TALL && Math.abs((dir > 0 ? q.x0 : q.x1) - near) < 60);
     if (!r.catch || !wall || gap < GAP || (near - p.x) * dir > SEES) continue;
     // (a higher ledge between is where he goes from, not this one)
-    if (b.sim.platforms.some((q) => q !== floor && q.y < floor.y - 8 && !roots.some((c) => c.id === q.id) && q.type === 'solid' && q.y > r.y - 40 && (q.x + q.width / 2 - p.x) * dir > 0 && (near - q.x - q.width / 2) * dir > 0)) continue;
+    if (b.sim.platforms.some((q) => q !== floor && q.y < floor.y - 8 && !roots.some((c) => isTop(c, q.id)) && q.type === 'solid' && q.y > r.y - 40 && (q.x + q.width / 2 - p.x) * dir > 0 && (near - q.x - q.width / 2) * dir > 0)) continue;
     // (lower than his hands can come down to it from: not from here)
     if (floor.y > r.y + r.thick + 70) continue;
     if ((lip - p.x) * dir > LIP) return { pad: on(dir) };

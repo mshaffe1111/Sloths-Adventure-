@@ -11,36 +11,36 @@ import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece
 
 const INK = '#1f1a17';
 /** the picture's px a world px, sharp on a phone; room round the wood */
-const K = 2, PAD = 26;
+const SHARP = 2, PAD = 26;
 /** World 6's own root bark (the roots under its shelves and stools): lit, its body, its shade, its dark belly; and the pale wood his claws have worn bare */
-const BARK = { lit: '#8d8678', body: '#645d54', shade: '#474139', belly: '#2b2622', pale: '#eadbb6', worn: '#c4ad80' } as const;
+const BARK = { lit: '#8d8678', body: '#645d54', shade: '#474139', belly: '#2b2622', pale: '#eadbb6', worn: '#c4ad80' };
 /** a steady 0..1 for the nth mark of this root: the same root always looks the same */
 const at = (r: ClawRoot, n: number): number => { const s = Math.sin((r.x0 * 0.37 + n * 12.9898) * 43.758) * 1000; return s - Math.floor(s); };
 /** how far the wood's middle line leans off straight at t (0..1 along it), px: a long slow bend. The top he stands on stays within 3 px of flat */
 const bend = (r: ClawRoot, t: number): number => Math.sin(t * Math.PI * (1.3 + at(r, 1)) + at(r, 2) * 6) * 3;
 
-type Pic = { cv: HTMLCanvasElement; x: number; y: number };
+type Pic = { cv: HTMLCanvasElement; x: number; y: number; w: number; h: number };
 type P = readonly [number, number];
 /** a picture over world box x0..x1, y0..y1, drawn in world px */
-function sheet(x0: number, y0: number, x1: number, y1: number, draw: (c: CanvasRenderingContext2D) => void): Pic {
+function sheet(x0: number, y0: number, x1: number, y1: number, draw: (c: CanvasRenderingContext2D) => void, K = SHARP): Pic {
   const cv = document.createElement('canvas');
   cv.width = Math.ceil((x1 - x0) * K); cv.height = Math.ceil((y1 - y0) * K);
   const c = cv.getContext('2d')!;
   c.scale(K, K); c.translate(-x0, -y0); c.lineCap = c.lineJoin = 'round';
   draw(c);
-  return { cv, x: x0, y: y0 };
+  return { cv, x: x0, y: y0, w: cv.width / K, h: cv.height / K };
 }
 /** a tapering root along points: its two sides, lit from above, its contour lines running with it */
-function limb(c: CanvasRenderingContext2D, pts: readonly P[], wide: (u: number) => number, open = false) {
+function limb(c: CanvasRenderingContext2D, pts: readonly P[], wide: (u: number) => number, open = false, tone = BARK) {
   const n = pts.length - 1, side = (d: number): P[] => pts.map(([x, y], i) => {
     const a = pts[Math.max(0, i - 1)], b = pts[Math.min(n, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, w = (wide(i / n) / 2) * d;
     return [x + ((b[1] - a[1]) / l) * w, y - ((b[0] - a[0]) / l) * w];
   });
   const A = side(1), B = side(-1);
   c.beginPath(); A.forEach(([x, y]) => c.lineTo(x, y)); [...B].reverse().forEach(([x, y]) => c.lineTo(x, y)); c.closePath();
-  c.fillStyle = BARK.body; c.fill();
+  c.fillStyle = tone.body; c.fill();
   c.save(); c.clip();
-  for (const [d, col, w] of [[-0.62, BARK.belly, 0.5], [-0.25, BARK.shade, 0.4], [0.6, BARK.lit, 0.26]] as const) { c.beginPath(); side(d).forEach(([x, y]) => c.lineTo(x, y)); c.strokeStyle = col; c.lineWidth = wide(0.3) * w; c.globalAlpha = 0.75; c.stroke(); }
+  for (const [d, col, w] of [[-0.62, tone.belly, 0.5], [-0.25, tone.shade, 0.4], [0.6, tone.lit, 0.26]] as const) { c.beginPath(); side(d).forEach(([x, y]) => c.lineTo(x, y)); c.strokeStyle = col; c.lineWidth = wide(0.3) * w; c.globalAlpha = 0.75; c.stroke(); }
   c.globalAlpha = 1;
   for (const d of [-0.4, 0.1, 0.42]) { c.beginPath(); side(d).forEach(([x, y], i) => c.lineTo(x + Math.sin(i * 0.9 + d * 9) * 1.2, y)); c.strokeStyle = 'rgba(25,20,17,0.55)'; c.lineWidth = 1.3; c.stroke(); }
   c.restore();
@@ -82,7 +82,9 @@ function paint(r: ClawRoot): Pic {
     c.save(); c.clip();
     // where paws go: the bark worn through to pale wood, a hand's breadth at a time, along the top edge and round the belly
     const worn: Array<{ x: number; under: boolean }> = [];
-    for (let i = 0, x = 30; x < w - 24; i++, x += 50 + 30 * at(r, i + 80)) worn.push({ x, under: i % 2 === 1 });
+    // (none on top where wood stands on it, nor right at its foot: no paw goes there)
+    const wood = [...(r.stumps ?? []), ...(r.trunk ? [r.trunk] : [])].map((q) => [q.x0 - r.x0 - 34, q.x1 - r.x0 + 34] as const), covered = (x: number) => wood.some(([a, b]) => x > a && x < b);
+    for (let i = 0, x = 30; x < w - 24; i++, x += 50 + 30 * at(r, i + 80)) if (i % 2 === 1 || !covered(x)) worn.push({ x, under: i % 2 === 1 });
     for (const [i, q] of worn.entries()) {
       const t = q.x / w, y = q.under ? low(t) : top(t), d = q.under ? -1 : 1, R = 24 + 6 * at(r, i + 90);
       c.beginPath(); c.moveTo(q.x - R, y - d * 4);
@@ -104,7 +106,7 @@ function paint(r: ClawRoot): Pic {
       c.strokeStyle = `rgba(25,20,17,${a})`; c.lineWidth = 1.5; c.stroke();
     }
     // the light along its top
-    c.beginPath(); for (let i = 0; i <= n; i++) { const t = i / n; c.lineTo(t * w, top(t) + 3.2); } c.strokeStyle = 'rgba(206,199,180,0.6)'; c.lineWidth = 2; c.stroke();
+    c.beginPath(); for (let i = 0; i <= n; i++) { const t = i / n; if (covered(t * w)) c.moveTo(t * w, top(t) + 3.2); else c.lineTo(t * w, top(t) + 3.2); } c.strokeStyle = 'rgba(206,199,180,0.6)'; c.lineWidth = 2; c.stroke();
     // and his claws in it, in threes
     for (const [i, q] of worn.entries()) {
       const t = q.x / w, y = q.under ? low(t) - 1 : top(t) + 1, d = q.under ? -1 : 1, lean = (at(r, i + 100) - 0.5) * 8;
@@ -129,6 +131,32 @@ function paint(r: ClawRoot): Pic {
       c.strokeStyle = 'rgba(31,26,23,0.8)'; c.lineWidth = 2; c.stroke();
     }
   });
+}
+
+/** a step dimmer: the stilt roots, back behind him */
+const DIM = { ...BARK, lit: '#4d4941', body: '#38342f', shade: '#2b2824', belly: '#1d1a18' };
+/** the trunk's stilt roots, one picture: arched out of its foot and down to the ground or the bed, dimmer still under clear water, gone under gray */
+function stilts(r: ClawRoot): Pic {
+  const t = r.trunk!, S = r.stilts ?? [], top = r.y - 30, low = Math.max(...S.map((q) => q.y)) + 12, w = t.x1 - t.x0;
+  return sheet(t.x0 - 110, top, t.x1 + 110, low, (c) => {
+    // (the outer two last: they stand a little nearer)
+    for (const q of [...S].sort((a, b) => Math.abs(a.u - 0.5) - Math.abs(b.u - 0.5))) {
+      const d = q.u < 0.5 ? -1 : 1, out = Math.abs(q.u - 0.5) * 2, from: P = [t.x0 + w * (0.14 + 0.72 * q.u), r.y - 16], drop = q.y - from[1], far = q.x - from[0];
+      const leg = curve(from, [from[0] + far * (0.5 + 0.5 * out), from[1] + 34 + 30 * (1 - out)], [q.x + d * 12 * out, from[1] + drop * 0.42], [q.x, q.y + 8], 22);
+      limb(c, leg, (u) => 24 - 13 * Math.min(1, u * 1.6) + 3 * Math.sin(u * 9 + q.x) * u, true, DIM);
+      // a thinner one parts from it on its way down
+      const k = 9, off = d * (18 + 16 * at(r, q.x)), P0 = leg[k];
+      limb(c, curve(P0, [P0[0] + off * 0.7, P0[1] + 14], [P0[0] + off, P0[1] + drop * 0.25], [q.x + off, q.y + 8], 14), (u) => 10 - 4 * u, true, DIM);
+    }
+    for (const q of S) if (q.water) {
+      const wide = 110 + w / 2, x = (t.x0 + t.x1) / 2, y = q.water.y;
+      c.save(); c.globalCompositeOperation = 'destination-out';
+      if (q.water.clear) { c.fillStyle = 'rgba(0,0,0,0.5)'; c.fillRect(x - wide, y + 3, wide * 2, low - y); }
+      else { const g = c.createLinearGradient(0, y, 0, y + 26); g.addColorStop(0, 'rgba(0,0,0,0.3)'); g.addColorStop(1, 'rgba(0,0,0,1)'); c.fillStyle = g; c.fillRect(x - wide, y, wide * 2, low - y); }
+      c.restore();
+      break;
+    }
+  }, 1.5);
 }
 
 /** upright wood standing on the root, x0 to x1: `kind` a stump with a broken crown `up` high; a trunk's foot; or a length of trunk that follows on itself */
@@ -168,7 +196,8 @@ function upright(r: ClawRoot, x0: number, x1: number, y0: number, y1: number, ki
     if (kind === 'stump') { c.stroke(); return; }
     // (a trunk has no line across where it runs on)
     for (const [x, s] of [[x0 + 2, -1], [x1 - 2, 1]] as const) { c.beginPath(); c.moveTo(x, y0 - 4); c.lineTo(x, y1 - (flare ? 74 : -4)); if (flare) c.quadraticCurveTo(x - s, y1 - 22, x + s * 18, y1 + 4); c.stroke(); }
-    if (flare) { const m = Math.max(3, Math.round(w / 30)), dx = (w + 40) / m; c.beginPath(); c.moveTo(x0 - 20, y1 + 4); for (let i = 0; i < m; i++) { const a = x0 - 20 + i * dx; c.quadraticCurveTo(a + dx * 0.5, y1 + 14 + r.thick * 0.55 * (0.5 + 0.5 * at(r, n * 13 + i)), a + dx, y1 + (i === m - 1 ? 4 : 7 + 5 * at(r, n * 11 + i))); } c.lineWidth = 2; c.stroke(); }
+    // (no hem: a trunk's foot melts into the root it runs out into)
+    if (kind === 'foot') { const f = c.createLinearGradient(0, y1 - 2, 0, y1 + r.thick * 0.62); f.addColorStop(0, 'rgba(0,0,0,0)'); f.addColorStop(1, 'rgba(0,0,0,1)'); c.globalCompositeOperation = 'destination-out'; c.fillStyle = f; c.fillRect(x0 - 10, y1 - 2, w + 20, r.thick + 12); c.globalCompositeOperation = 'source-over'; }
   });
 }
 
@@ -184,6 +213,7 @@ class ClawRootPiece implements StagePiece {
     this.rows = roots.flatMap((r) => {
       const t = r.trunk, foot = r.y - 160, low = Math.max(r.y + r.thick + PAD, ...(r.feet ?? []).map((f) => f.y + 50));
       return [
+        ...(t && r.stilts?.length ? [{ x0: t.x0 - 110, x1: t.x1 + 110, y0: r.y - 30, y1: Math.max(...r.stilts.map((q) => q.y)) + 12, make: () => stilts(r), pic: null }] : []),
         { x0: r.x0 - 130, x1: r.x1 + 130, y0: r.y, y1: low, make: () => paint(r), pic: null },
         ...(t ? [
           { x0: t.x0, x1: t.x1, y0: -Infinity, y1: foot, run: foot, make: () => upright(r, t.x0, t.x1, foot - RUN, foot, 'run', 5), pic: null },
@@ -199,7 +229,7 @@ class ClawRootPiece implements StagePiece {
     for (const q of this.rows) {
       if (q.x1 < x0 || q.x0 > x1 || q.y1 < y0 || q.y0 > y1) continue;
       if (canvasLost(q.pic?.cv, 'clawRoot')) q.pic = null;
-      const { cv, x, y } = (q.pic ??= q.make()), w = cv.width / K, h = cv.height / K;
+      const { cv, x, y, w, h } = (q.pic ??= q.make());
       if (q.run === undefined) { ctx.drawImage(cv, x, y, w, h); continue; }
       for (let b = q.run; b > y0; b -= RUN) if (b - RUN < y1) ctx.drawImage(cv, x, b - RUN, w, h);
     }

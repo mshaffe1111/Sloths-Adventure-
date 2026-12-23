@@ -24,7 +24,9 @@ export const CLAW_ROOT_WORDS = {
 
 /** the roots' tops, a hop up from the banks; the bank he leaps to C from; the water, just under his toes as he hangs; its bed */
 const Y = 640, BANK = Y + 86, HIGH = BANK - 146, TOP = BANK + 68, BED = TOP + 260;
-/** (C hangs where a leaf opened at the cliff's lip carries his hands: 97 px up, then 39 under the lip 400 px out, measured) */
+/** (D begins right under C's end: let go there and he drops straight to it, no hand missed. Further on he must steer as he falls: about 27 ordinary
+ *  tries in 100 miss at 30 px and 37 at 50, a child's 39 and 45; tools/difficulty/clawHand.ts)
+ *  (C hangs where a leaf opened at the cliff's lip carries his hands: 97 px up, then 39 under the lip 400 px out, measured) */
 
 /** one run of the four from `x`; everything a test or a bot asks where it is */
 export const clawRun = (x: number, setting: Setting) => {
@@ -32,7 +34,7 @@ export const clawRun = (x: number, setting: Setting) => {
   const bankA = [x, x + 460] as const, a = { x0: bankA[1] + 16, x1: bankA[1] + 516, y: Y };
   const bankB = [a.x1 + 16, a.x1 + 376] as const, b = { x0: bankB[1] + 16, x1: bankB[1] + 536, y: Y };
   const bankC = [b.x1 + 50, b.x1 + 700] as const, step = bankC[0] + 300, cliff = bankC[1] - 90;
-  const c = { x0: cliff + far, x1: cliff + far + 420, y: HIGH - 80 }, d = { x0: c.x1 + 50, x1: c.x1 + 510, y: Y };
+  const c = { x0: cliff + far, x1: cliff + far + 420, y: HIGH - 80 }, d = { x0: c.x1 + 6, x1: c.x1 + 466, y: Y };
   return { bankA, a, bankB, b, bankC, step, cliff, c, d, end: d.x1 + 16, treeA: [a.x0 + 210, a.x0 + 290] as const, treeB: [b.x0 + 150, b.x1 - 46] as const, trunkC: { x0: c.x0, x1: c.x0 + 180 }, treeD: [d.x0, d.x1 - 130] as const };
 };
 export const clawRow = (setting: Setting) => {
