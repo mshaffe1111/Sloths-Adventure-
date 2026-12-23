@@ -39,7 +39,7 @@ A plain back, no face, on a column of its own down to the sill. He comes from te
 ## The chair on its back
 84 wide, he bumps into it. He pushes (0.3 s): nothing. A breath. Then it gets up with a grunt, towards him, **and stands exactly where he stood.** If he is still there it moves him gently aside; it never hurts. Once up, it stays.
 
-## The rafts (found and tried, 4:20 PM; `models/rafts.patch`, two lines in `pictures/cross.ts`)
+## The rafts (found and tried, 4:12 PM; `models/rafts.patch`, two lines in `pictures/cross.ts`)
 The lead's bar: my hand needs at most 60 s inside and is put out at most once. **Slower alone is not the cure:** all three rows slower, or only the slabs, is no better or worse, and it hangs on the exact number (turtles 2.2: worse than today). Wider AND slower is:
 - turtles in threes, `ttt.ttt.ttt.`, a step every **2.4 s** (was `tt..tt..tt..`, 1.8)
 - the middle row slabs of four like the other, `ssss..ssss..` (was `sss...sss...`), its 1.4 s stays
