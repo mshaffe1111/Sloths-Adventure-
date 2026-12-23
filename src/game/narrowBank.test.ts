@@ -16,8 +16,8 @@ import assert from 'node:assert/strict';
   decode() { return { then: (ok: () => void) => ok() }; }
 };
 const { setSkyHour } = await import('./skyHours.ts');
-const { bankOpen, drawBankArt, floorThrough, protoArtReady, setKitWorld, shadeSteps, GAPS_MENDED, pillarHold, pitsOf, soilOutline } = await import('./protoArt.ts');
-const { END_H, END_TURF, endPieceIn, warmGround } = await import('./groundPaint.ts');
+const { bankOpen, drawBankArt, floorThrough, protoArtReady, setKitWorld, shadeSteps, GAPS_MENDED, pillarHold, pitsOf, setOpenWaterBanks, soilOutline } = await import('./protoArt.ts');
+const { END_H, END_TURF, endFace, endPieceIn, warmGround } = await import('./groundPaint.ts');
 type Platform = import('./types.ts').Platform;
 type Box = [number, number, number, number];
 
@@ -198,11 +198,16 @@ test('in an hour of its own (World 6, banks alone in deep gray water) no bank ge
   protoArtReady(); warmGround(6); setKitWorld(6);
   try {
     assert.ok(least(130) < 0.1, 'as painted it ends in a string (and this test can see it)');
+    // (and where the stage lays open water, in whatever hour or none: toy 6-87, two roots over the gray under no hour of its own, hung on ribbons)
+    setOpenWaterBanks(true);
+    for (const width of [50, 70, 90, 100, 116, 130, 180, 240, 280, 319, 321, 400]) assert.ok(least(width) >= 0.5, `open water, ${width} wide: ${least(width).toFixed(2)} of its top`);
+    setOpenWaterBanks(false);
+    assert.ok(least(130) < 0.1, 'with neither it is drawn as it was');
     for (const stem of ['w6noon', 'w6copper', 'w6night']) {
       setSkyHour(stem);
       for (const width of [50, 70, 90, 130, 180, 240, 280, 319, 321, 400]) assert.ok(least(width) >= 0.5, `${stem}, ${width} wide: ${least(width).toFixed(2)} of its top`);
     }
-  } finally { setSkyHour(null); }
+  } finally { setSkyHour(null); setOpenWaterBanks(false); }
 });
 
 test('in an hour of its own, no pit is seen between a ledge and a pillar that hang in the air over a far floor (6-4: a brown block smeared across its sky); a real pit still is', () => {
@@ -218,4 +223,25 @@ test('in an hour of its own, no pit is seen between a ledge and a pillar that ha
     assert.equal(across(air), 0);
     assert.equal(pitsOf(pit, []).size, 1, 'a floor sunk between two banks is a pit');
   } finally { setSkyHour(null); }
+});
+
+test("World 6's held pier has no corners under its rock: its edge turns a little at a time", () => {
+  protoArtReady(); warmGround(6); setKitWorld(6);
+  setOpenWaterBanks(true);
+  try {
+    for (const width of [60, 100, 116, 180, 240]) for (let x = 1000; x < 3000; x += 137) {
+      const p = { ...bank(width), x }, R = endFace(6, p.x + width, p.y, p.y + 900, true, p.x, pillarHold(6, p, { left: true, right: true })), slope = (i: number) => (R[i + 1][0] - R[i][0]) / (R[i + 1][1] - R[i][1]);
+      for (let i = R.findIndex((q) => q[1] >= p.y + 250); i < R.length - 2; i++) assert.ok(R[i + 1][1] - R[i][1] <= 7 && Math.abs(slope(i + 1) - slope(i)) < 1, `${width} at ${x}: a corner at ${Math.round(R[i][1] - p.y)}`);
+    }
+  } finally { setOpenWaterBanks(false); }
+});
+
+test("World 6's held rock is slid by where its paint really ends, so its earth meets it: laid by the frame's `face` the rock stood out past it, a ledge at its foot", () => {
+  protoArtReady(); warmGround(6); setKitWorld(6);
+  // (how far back from its end the rock's own edge is painted, at some depths under the walking line: src/assets/ground/w6.webp)
+  const hold = 34, p = { ...bank(300), x: 2000 }, R = endFace(6, p.x + 300, p.y, p.y + 900, true, p.x, hold);
+  for (const [d, painted] of [[52.6, 11.5], [90.1, 24.5], [140.1, 27.6], [190.1, 45.3], [215.1, 42.2]] as const) {
+    const q = R.reduce((a, b) => (Math.abs(b[1] - p.y - d) < Math.abs(a[1] - p.y - d) ? b : a)), held = p.x + 300 - q[0] - 1.2;
+    assert.ok(Math.abs(-hold * Math.log(1 - held / hold) - painted) < 3.5, `${d} down: taken as ${(-hold * Math.log(1 - held / hold)).toFixed(1)} back, painted ${painted}`);
+  }
 });
