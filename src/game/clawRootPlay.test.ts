@@ -9,7 +9,7 @@ import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { validateStage } from './levelCheck.ts';
 import { setDifficulty } from './difficulty.ts';
 import { CLAW_ROOT_TOY, clawRow, clawRootToyLayout } from './direct/clawRootHarness.ts';
-import { CLAW } from './clawRoot.ts';
+import { CLAW, clawSpan } from './clawRoot.ts';
 import { HANG_DROP } from './rope.ts';
 
 function onToy<T>(fn: () => T): T {
@@ -42,13 +42,13 @@ test('1. ROLL UNDER and UP: past a stump no jump clears, back on top at the same
   assert.ok(hold(r, { down: true }, () => hangs(r) && r.p.y === T.a.y + 38 + HANG_DROP, 40) > 0, `${s} ${k}: under`);
   assert.equal(Math.round(r.p.x), T.a.x0 + 120);
   assert.equal(hold(r, { down: true }, () => !hangs(r), 120), -1, 'the thumb that brought him never drops him');
-  assert.ok(hold(r, { right: true }, () => r.p.x > T.stumpA[1] + 40) > 0, 'past the stump');
+  assert.ok(hold(r, { right: true }, () => r.p.x > T.treeA[1] + 40) > 0, 'past the stump');
   r.frame({}); const x = r.p.x; flickUp(r);
   assert.ok(hold(r, {}, () => r.p.grounded, 40) > 0, 'on top');
   assert.equal(r.p.x, x); assert.equal(Math.round(r.p.y), T.a.y);
 }));
 test('a flick up under a stump leaves him hanging: he never comes up inside it', () => each((_s, _k, T, r) => {
-  r.stand(T.a.x0 + 120, T.a.y); hold(r, { down: true }, () => hangs(r), 40); hold(r, { right: true }, () => r.p.x > T.stumpA[0] + 40);
+  r.stand(T.a.x0 + 120, T.a.y); hold(r, { down: true }, () => hangs(r), 40); hold(r, { right: true }, () => r.p.x > T.treeA[0] + 40);
   flickUp(r); for (let i = 0; i < 30; i++) r.frame({}); assert.ok(hangs(r));
 }));
 test('2. ROUND: under the stumps and up round the end, one thumb held, no stop in it', () => each((s, k, T, r) => {
@@ -72,12 +72,12 @@ test('3. THE CATCH: out of a glide he takes the root by its end, his leaf shut; 
   for (const no of [{ down: true }, { left: true, jump: true }] as Pad[]) assert.equal(glideToC(new RealPlay(CLAW_ROOT_TOY, 1), T, no), false, `${s} ${k}: never against his wish`);
 }));
 test('4. UNDER TO UNDER: a fresh slide down lets go, the thumb lifted: the same root never takes him back, the one below does', () => each((s, k, T, r) => {
-  glideToC(r, T, { right: true, jump: true }); hold(r, { right: true }, () => r.p.x >= T.c.x1 - 1, 200); r.frame({});
+  glideToC(r, T, { right: true, jump: true }); hold(r, { right: true }, () => r.p.x >= clawSpan({ ...T.c, id: 0, thick: 38 })[1] - 1, 200); r.frame({});
   let back = false; r.frame({ down: true });
   assert.ok(!hangs(r), 'let go');
   assert.ok(hold(r, { right: true }, () => { if (hangs(r) && r.p.y < T.d.y + 100) back = true; return hangs(r); }, 60) >= 0, `${s} ${k}: the next one`);
   assert.equal(back, false); assert.equal(Math.round(r.p.y), T.d.y + 38 + HANG_DROP);
-  hold(r, { right: true }, () => r.p.x > T.stumpD[1] + 40, 200); r.frame({}); flickUp(r);
+  hold(r, { right: true }, () => r.p.x > T.treeD[1] + 40, 200); r.frame({}); flickUp(r);
   assert.ok(hold(r, {}, () => r.p.grounded, 40) > 0, 'up on D');
 }));
 test('let go of on purpose in mid-root, thumb lifted at once: he falls, the same root does not take him back', () => each((_s, _k, T, r) => {
@@ -126,4 +126,13 @@ test('is he hanging still: seconds of it, 0 while he creeps, unset on top, going
   assert.ok(Math.abs(r.p.clawStill! - 1) < 0.1, `${r.p.clawStill}`);
   r.frame({ right: true }); r.frame({ right: true }); assert.equal(r.p.clawStill, 0);
   r.frame({}); r.frame({ down: true }); assert.equal(r.p.clawStill, undefined);
+}));
+test('nobody gets inside a tree that stands on a root: at it from either side, on top and in the air, the kinder landings of Easy too', () => each((s, k, T, r) => {
+  const walls = [T.treeA, T.treeB, [T.trunkC.x0, T.trunkC.x1] as const, T.treeD], ys = [T.a.y, T.b.y, T.c.y, T.d.y];
+  walls.forEach(([x0, x1], i) => {
+    for (const [from, dir] of [[x0 - 40, 1], [x1 + 40, -1]] as const) for (const up of [-60, -10, 0, 14, 40]) for (const vx of [0, 280]) {
+      Object.assign(r.p, { x: from, y: ys[i] + up, vx: dir * vx, vy: 100, grounded: false, hanging: false, swim: undefined });
+      for (let f = 0; f < 20; f++) { r.frame(dir > 0 ? { right: true } : { left: true }); assert.ok(r.p.y > ys[i] + 38 || r.p.x <= x0 - 15 || r.p.x >= x1 + 15, `${s} ${k}: inside tree ${i} at x ${Math.round(r.p.x)}, from ${from}, ${up} px up, ${vx} px/s`); }
+    }
+  });
 }));
