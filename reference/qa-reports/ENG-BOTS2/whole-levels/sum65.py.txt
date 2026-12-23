@@ -1,0 +1,23 @@
+import json,collections,sys
+S='/tmp/claude-0/s/827842345022/scratchpad/lc/'
+Z=[('before 4 (x<6,300)',0,6300),('4 THE LIGHT',6300,6950),('to 9',6950,13000),('9 ONE BREATH',13000,13560),('10 TWO LIGHTS',13560,14900),('11 THE LINE',14900,16250),('12 THE LID',16250,17150),('last roots',17150,99999)]
+for f in sys.argv[1:]:
+  R=[json.loads(l) for l in open(S+f+'.json') if l.strip()]
+  print(f,'tries a run, one catch one try: caught / in the gray; expert(sure) | adult(ordinary) | child')
+  tot=collections.defaultdict(lambda:[0,0])
+  for n,a,b in Z:
+    o=[]
+    for w in ('expert','adult','child'):
+      P=[p for p in R if p['bot']==w]; c=g=0
+      for p in P:
+        last=-99
+        for q in sorted(p['lost'],key=lambda q:q['t']):
+          kind='other' in q['why']
+          if q['t']-last<6 and not kind: continue
+          if kind: last=q['t']
+          if a<=q['x']<b:
+            if kind: c+=1
+            else: g+=1
+      o.append(f'{c/len(P):.2f} / {g/len(P):.2f}'); tot[w][0]+=c/len(P); tot[w][1]+=g/len(P)
+    print(f'  {n:20}',' | '.join(o))
+  print('   ALL                ',' | '.join(f'{tot[w][0]:.2f} / {tot[w][1]:.2f}' for w in ('expert','adult','child')))

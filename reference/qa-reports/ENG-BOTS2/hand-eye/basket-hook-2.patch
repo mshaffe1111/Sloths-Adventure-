@@ -1,0 +1,87 @@
+diff --git a/tools/inspect/basketSkill.ts b/tools/inspect/basketSkill.ts
+index 63beee4550..e82722eb45 100644
+--- a/tools/inspect/basketSkill.ts
++++ b/tools/inspect/basketSkill.ts
+@@ -10,6 +10,7 @@
+  */
+ import { BASKET, floorUnder, OVERLINE, shuffleEnd } from '../../src/game/basketRow.ts';
+ import { clearRun, darkAt } from '../../src/game/basketLight.ts';
++import { EYE, lateGo, seenAfter } from './handEye.ts';
+ import type { BasketPiece, RowNow } from '../../src/game/pieces/basketPiece.ts';
+ import type { Pad } from '../../src/game/realPlay.ts';
+ import type { Platform, PlayerState } from '../../src/game/types.ts';
+@@ -17,7 +18,7 @@ import type { Platform, PlayerState } from '../../src/game/types.ts';
+ export const BASKET_SKILL = { on: true };
+ /** a run (px/s); from a lip a jump out of a stand: he goes from this near it (px) */
+ const RUN = 285, LIP = 26;
+-type Eyes = { row: RowNow | null; phase: string; since: number; saw: string; stepped: boolean };
++type Eyes = { at?: number; row: RowNow | null; phase: string; since: number; saw: string; stepped: boolean };
+ /** what stands right in front of him, higher than he walks up and no higher than he hops */
+ const curb = (all: readonly Platform[], p: PlayerState): boolean => all.some((q) => q.type === 'solid' && q.x > p.x && q.x < p.x + 44 && q.y < p.y - 6 && q.y > p.y - 120 && q.y + q.height > p.y - 6);
+ /** the next basket stands over his head: the wall it is on, and the step behind him that he goes up by (null: he just jumps) */
+@@ -48,6 +49,7 @@ export function basketBotStep(bot: unknown): { pad: Pad; wait?: true } | null {
+   const right: Pad = { right: true }, left: Pad = { left: true };
+   const row = piece.rows.find((r) => !r.done && p.x > r.row.x0 - 300 && p.x < r.row.x1 + 4 && Math.abs(p.y - r.row.floor) < 320);
+   if (!row) return null;
++  const got = () => { const at = Math.round(p.x); if (!EYE.count.at.length || b.t - EYE.count.t > 3) EYE.count.at.push(at); EYE.count.t = b.t; };
+   // (out of a basket, on over whatever there is: over each gap and up each step as on any road)
+   const all = b.sim.platforms, run = (): Pad => {
+     if (p.grounded) return !floorUnder(all, p.x + 22, p.y, 60) || curb(all, p) ? { right: true, jump: true, press: true } : right;
+@@ -56,15 +58,16 @@ export function basketBotStep(bot: unknown): { pad: Pad; wait?: true } | null {
+   };
+   if (row.row.sweep) {
+     const s = row.row.sweep, at = row.row.otters.map((o) => o.x), easy = (piece as unknown as { easy: boolean }).easy;
+-    if (piece.caught) return { pad: {}, wait: true };
++    if (piece.caught) { got(); return { pad: {}, wait: true }; }
+     // (at the next one's feet he may have to stop, on 68 px: a thumb off in time)
+     const stop = at.find((x) => x > p.x - 10 && x - p.x < Math.max(24, p.vx * 0.3));
+-    if (stop !== undefined && p.vx > 60 && !clearRun(s, at, row.clock + (stop - p.x) / RUN, stop, RUN * 0.8, easy, 0.05)) return { pad: p.grounded || p.vy > 0 ? {} : { jump: true } };
++    if (stop !== undefined && p.vx > 60 && !clearRun(s, at, row.clock + (stop - p.x) / RUN, stop, RUN * 0.8, easy, 0.05)) return lateGo(b, b.t, false) ? { pad: run() } : { pad: p.grounded || p.vy > 0 ? {} : { jump: true } };
+     if (Number.isNaN(row.clock) || p.x < at[0] - s.reach - 30 || !darkAt(s, at, p.x)) return { pad: run() };
+     // (at one's feet: to the middle of the dark, so a slow thumb is still in it)
+     const feet = at.find((x) => Math.abs(p.x - x) <= 34);
+     const room = Math.min(0.45, b.who.stopReact), go = clearRun(s, at, row.clock + 0.1, p.x, RUN * 0.8, easy, Math.min(0.15, room / 2));
+-    if (go || !p.grounded) return { pad: run() };
++    if (!p.grounded) return { pad: run() };
++    if (process.env.HAND_EYE ? lateGo(b, b.t, go) : go) return { pad: run() };
+     return feet !== undefined && p.x < feet - 10 ? { pad: right } : { pad: {}, wait: true };
+   }
+   if (row.raft) {
+@@ -76,13 +79,17 @@ export function basketBotStep(bot: unknown): { pad: Pad; wait?: true } | null {
+   const mine = piece.baskets.filter((q) => piece.rows[q.row] === row && !q.gone);
+   const first = mine.reduce((m, q) => (q.home.x < m.home.x ? q : m), mine[0]);
+   if (!first) return null;
+-  if (piece.caught) return { pad: {}, wait: true };
++  if (piece.caught) { got(); return { pad: {}, wait: true }; }
+   // what he has seen of the otters, a moment late
+   const e = eyes.get(piece) ?? { row: null, phase: 'free', since: 0, saw: 'free', stepped: false };
+   eyes.set(piece, e);
+   if (e.row !== row || e.phase !== row.phase) { e.row = row; e.phase = row.phase; e.since = b.t; }
+-  if (b.t - e.since >= Math.min(0.45, b.who.stopReact)) e.saw = e.phase;
+-  const free = e.saw === 'free' && row.phase === 'free', w = row.row;
++  const own = Math.min(0.45, b.who.stopReact), sees = row.phase === 'ears' || row.phase === 'free';
++  const set = row.phase === 'free' ? process.env.HAND_FREE : row.phase === 'ears' ? process.env.HAND_EARS : undefined;
++  if (b.t - e.since >= (set !== undefined ? Number(set) : sees ? seenAfter(b, `${row.phase === 'ears' ? 'l' : 'f'} ${row.row.x0}`, b.t - e.since, own) : own)) { if (e.saw !== e.phase) e.at = b.t; e.saw = e.phase; }
++  // (THE HAND: he goes when he sees it is free, and does not know that he saw it too late for the way on)
++  const fresh = !!process.env.HAND_EYE && e.saw === 'free' && b.t - (e.at ?? -9) < 0.12;
++  const free = e.saw === 'free' && (row.phase === 'free' || !!process.env.HAND_EYE), w = row.row;
+   // out of a basket
+   // (the next one: still where it was laid; the one he has just hopped out of is not it)
+   const over = (from: number) => mine.filter((q) => q !== piece.worn && !q.left && !q.gone && q.x === q.home.x && q.x > from).sort((q, k) => q.x - k.x)[0];
+@@ -109,7 +116,7 @@ export function basketBotStep(bot: unknown): { pad: Pad; wait?: true } | null {
+     const off = hop.x - 40 - p.x;
+     if (off > 14) return { pad: right };
+     if (off < -20) return { pad: left };
+-    return row.since >= 0 && row.since < 1.2 ? { pad: { jump: true, press: true } } : { pad: {}, wait: true };
++    return row.since >= 0 && (fresh || row.since < 1.2) ? { pad: { jump: true, press: true } } : { pad: {}, wait: true };
+   }
+   // in one
+   if (!free) return { pad: {}, wait: true };
+@@ -119,6 +126,6 @@ export function basketBotStep(bot: unknown): { pad: Pad; wait?: true } | null {
+   // (the lip: out, over and in again takes this long; he goes only in the first of a free time, so he has all of it)
+   const next = over(end.x + 6), back = !!wayUp(b.sim.platforms, p, next), takes = ((next?.x ?? w.x1) - p.x) / RUN + 0.35;
+   // (put back at a lip: nobody looks until he has moved, so now is the time)
+-  if (Number.isNaN(row.clock) || (row.since >= 0 && row.t.free - row.since > takes)) return { pad: { [back ? 'left' : 'right']: true, jump: true, press: true } };
++  if (Number.isNaN(row.clock) || (row.since >= 0 && (fresh || row.t.free - row.since > takes))) return { pad: { [back ? 'left' : 'right']: true, jump: true, press: true } };
+   return { pad: {}, wait: true };
+ }

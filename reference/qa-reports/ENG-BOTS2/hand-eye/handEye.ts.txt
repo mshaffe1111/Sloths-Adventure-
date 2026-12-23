@@ -49,3 +49,16 @@ export function lateThumb(bot: object, t: number, p: { swim?: unknown; grounded:
   if (t < m.look) return {};
   return { left: m.out.left, right: m.out.right, up: m.out.up, down: m.out.down, jump: press || t < m.jump || (!!pad.jump && Number.isNaN(m.press)), ...(press ? { press: true } : {}) };
 }
+
+/** ON THE DRY, a light that comes and goes where he can see it (6-5's lamps): he sets off, and stops, 0 to half of HANDS.late after he should; one time in HANDS.early he dreams on for DREAMS s */
+const gos = new WeakMap<object, { r: number; out: boolean; due: number }>();
+export function lateGo(bot: object, t: number, want: boolean): boolean {
+  const env = process.env.HAND_EYE, who = env === 'own' ? OWN[EYE.bot] : (env as Who | undefined);
+  if (!who || !HANDS[who]) return want;
+  let m = gos.get(bot);
+  if (!m) gos.set(bot, (m = { r: (EYE.seed * 15485863 + 58) >>> 0, out: want, due: NaN }));
+  const rnd = () => (m!.r = (Math.imul(m!.r, 1664525) + 1013904223) >>> 0) / 4294967296;
+  if (want === m.out) m.due = NaN; else if (Number.isNaN(m.due)) m.due = t + rnd() * HANDS[who].late * 0.5 + (rnd() < 1 / HANDS[who].early ? DREAMS : 0);
+  if (t >= m.due) { m.out = want; m.due = NaN; }
+  return m.out;
+}

@@ -1,0 +1,45 @@
+6-5 at 6d77c2028722707c1bbbf6dba64cbaa6aa8d46a6 (laid anew; a catch costs a heart), Normal, layout 1, written 3:25 PM ET.
+ONE WHO KNOWS IT, tries a run, all hearts, sure / ordinary / child: 0.1 / 0.45 / 1.6. = leaps 0 / 0.24 / 1.27 + caught 0.1 / 0.2 / 0.35.
+The bots (hand-eye/, basket-hook-2.patch) act on ears, on 'free' and on the lamps as late as the hand; he goes when he SEES it is free and does not know when that was too late. 60 plays each. Their own falls in the gray are not counted here: the leaps are the hand's.
+HOW MUCH TIME HE HAS: the grown-up bot, made to set out so long after the look is over: at 2.1 s late nobody was caught at 9 ONE BREATH, 11 THE LINE, 12 THE LID (8 plays). The hand is late by 0.2 to 0.8 s (child), 0.55 (ordinary), 0.35 (sure). One slack of 0.6 s would catch the child about 1 in 3, the ordinary man never; 0.5 s: 1 in 2 and 1 in 7.
+ONE WHO NEVER HEEDS THE EARS (8 plays): caught three times each at x 4,550 to 4,600 and at 10,900 to 10,950 (he does the same again), 0.1 at the first lamp; nowhere else, for elsewhere he has moved in the free time already.
+NOT READ: moving on the drifting raft by mistake; the spears on the last roots.
+
+6-5 crossing by crossing: misses in 100 (fell / came down lower; "got nowhere" left out); sure | ordinary | child; then where a child misses
+x 580-1862 y 1540 (6)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 3020-3930 y 1550 (5)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 4330-5080 y 1480 (5)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 5440-5610 y 1510 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 5860-6036 y 1550 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 6200-6932 y 1516 (3)    0 (0/0) |   0 (0/0) |   3 (3/0)   x6632>6932:5 x6273>6632:3
+x 7662-7712 y 1550 (2)    0 (0/0) |   0 (0/0) |   1 (0/1)   x7532>7712:2
+x 9250-10120 y 1570 (4)    0 (0/0) |   8 (8/0) |  10 (10/0)   x9668>9908:30
+x 10950-11110 y 1500 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 12340-12670 y 1572 (2)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 12920-13560 y 1510 (2)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 13860-14802 y 1510 (3)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 15746-16332 y 1418 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 16672-16842 y 1572 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 17102-18082 y 1572 (4)    0 (0/0) |  13 (13/0) |  53 (53/0)   x17302>17587:103 x17587>17867:56
+x 18452-19014 y 1480 (3)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+
+65n-own tries a run, one catch one try: caught / in the gray; expert(sure) | adult(ordinary) | child
+  before 4 (x<6,300)   0.00 / 0.00 | 0.00 / 0.00 | 0.00 / 0.08
+  4 THE LIGHT          0.00 / 0.00 | 0.00 / 0.00 | 0.00 / 0.00
+  to 9                 0.00 / 0.50 | 0.00 / 0.00 | 0.00 / 0.17
+  9 ONE BREATH         0.00 / 0.00 | 0.00 / 0.00 | 0.00 / 0.00
+  10 TWO LIGHTS        0.00 / 0.00 | 0.00 / 0.00 | 0.00 / 0.00
+  11 THE LINE          0.00 / 0.00 | 0.00 / 0.00 | 0.00 / 0.00
+  12 THE LID           0.00 / 0.00 | 0.00 / 0.00 | 0.00 / 0.00
+  last roots           0.00 / 0.42 | 0.00 / 0.00 | 0.00 / 0.25
+   ALL                 0.00 / 0.92 | 0.00 / 0.00 | 0.00 / 0.50
+65n-eye2 tries a run, one catch one try: caught / in the gray; expert(sure) | adult(ordinary) | child
+  before 4 (x<6,300)   0.03 / 0.23 | 0.08 / 0.00 | 0.03 / 0.28
+  4 THE LIGHT          0.03 / 0.00 | 0.03 / 0.00 | 0.05 / 0.00
+  to 9                 0.00 / 0.12 | 0.00 / 0.00 | 0.13 / 0.13
+  9 ONE BREATH         0.00 / 0.00 | 0.00 / 0.00 | 0.00 / 0.00
+  10 TWO LIGHTS        0.03 / 0.00 | 0.10 / 0.00 | 0.12 / 0.00
+  11 THE LINE          0.00 / 0.00 | 0.00 / 0.00 | 0.02 / 0.00
+  12 THE LID           0.00 / 0.00 | 0.00 / 0.00 | 0.00 / 0.00
+  last roots           0.00 / 0.57 | 0.00 / 0.18 | 0.00 / 0.27
+   ALL                 0.10 / 0.92 | 0.22 / 0.18 | 0.35 / 0.68
