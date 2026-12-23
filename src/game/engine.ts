@@ -629,6 +629,8 @@ export class GameEngine {
   private claw: ClawState | null = null;
   private clawHeld = 0;
   private clawOff = { root: -1, t: 0 };
+  /** the height of the footing he last left (clawMove) */
+  private clawStood = -Infinity;
   private clawFrom: { x: number; y: number } | null = null;
   /** climbable nets (net.ts): held anywhere, climbed any way (updateNet) */
   private nets: Net[] = [];
@@ -998,6 +1000,7 @@ export class GameEngine {
       e.guide(text, seconds);
     },
     passTip: (text) => e.callbacks.onGuide?.(text, 0, true),
+    hush: () => e.clearGuide(), // (ENG-W6STROKE)
     moment: (name, on = true) => {
       const i = e.moments.indexOf(name);
       if (on && i < 0) e.moments.push(name);
@@ -1014,6 +1017,7 @@ export class GameEngine {
     waterHushed: (x) => !!e.openW?.hushed(x), // (ENG-W6A)
     waterShiver: (x, k) => e.openW?.shiver(x, k),
     did: (what) => e.waterDid(what), // (ENG-W6BASKET)
+    says: (text, who) => e.saysAs(text, who), // (ENG-W6BASKET)
     dangers: (out) => { e.w5?.guideDangers(out); piecesGuideDangers(e.pieces, out); }, // (ENG-W6MUD)
     // [ENG-W6TIDE]
     had: (name) => e.moments.includes(name),
@@ -2085,6 +2089,7 @@ export class GameEngine {
     if (typeof document !== 'undefined') {
       delete document.documentElement.dataset.wayLow;
       delete document.documentElement.dataset.wayBoss;
+      delete document.documentElement.dataset.lookBack; // (ENG-W6STROKE)
     }
     this.wayLow = false;
     this.isRunning = false;
@@ -3898,7 +3903,7 @@ export class GameEngine {
           plat.broken = true;
           plat.regrowAt = this.gameTime + regrowDelay(plat.id);
           if (!plat.ownCrumbs) this.spawnDebrisBurst(plat.x + plat.width * 0.5, plat.y, '#a16207');
-          sound.playCrumble();
+          if (plat.flies) sound.playLeafPickup(); else sound.playCrumble(); // (a paper bird rustles, ENG-W6STROKE)
           // (a creaky limb that is a drop trap's load falls as the load, and chases off what it lands beside: castPlay.ts limbGone)
           this.cast?.limbGone(plat.id);
         }
@@ -6493,6 +6498,7 @@ export class GameEngine {
   private takeShown() {
     for (const text of takeGuideShown()) {
       this.w5?.feast?.heard(text); // (ENG-W5D: a sniff's line is said once it has been read)
+      this.basket?.heard(text); // (ENG-W6BASKET: and an otter's)
       // (which of Dot's lines was really shown, for the testers' "did Dot's tips help?": recorderLabels.ts)
       if (recorder.on) recorder.event('dot', dotLogId(text, this.currentStage.config.id));
       const i = this.stuckSent.findIndex((s) => s.text === text);
@@ -6869,6 +6875,8 @@ export class GameEngine {
   private clawMove(dt: number): boolean {
     const p = this.player, inp = this.input.state, from = this.clawFrom;
     this.clawFrom = { x: p.x, y: p.y };
+    // (the footing he last left, for 'claw-below': none once he has held or swum in something)
+    if (p.grounded) this.clawStood = p.y; else if (p.hanging || p.climbing || p.isVineSwinging || p.swim) this.clawStood = -Infinity;
     // (a root he let go of on purpose never takes him back: not until he has stood, or held something else)
     if (p.grounded || p.climbing || p.isVineSwinging || p.swim || (p.hanging && !this.claw)) this.clawOff.t = 0;
     else this.clawOff.t = Math.max(0, this.clawOff.t - dt);
@@ -6885,6 +6893,8 @@ export class GameEngine {
         for (const r of this.clawRoots) if ((r.id !== this.clawOff.root || this.clawOff.t <= 0) && (this.claw = clawCatch(r, from, p, pad))) break;
         // (Dot's line about it goes as he does it: hanging, he never stands past its spot)
         if (this.claw) this.waterDid(this.clawOff.t === Infinity ? 'claw-next' : 'claw-catch');
+        const held = this.claw && this.clawRoots.find((r) => r.id === this.claw!.root);
+        if (held && this.clawStood > held.y + held.thick) this.waterDid('claw-below');
       }
       if (!this.claw) return false;
       this.clawHeld = 0;
@@ -9470,7 +9480,9 @@ export class GameEngine {
   private planks: PlankPiece | null = null;
   /** the calm water at x he may swim in: a puzzle room's (6-7's well), or the stage's own open water */
   private swimWater(x: number): CalmPool | undefined {
-    return poolAt(this.calmPools(), x) ?? this.openW?.pool(x, !!this.player.swim || this.openW.wet); // (ENG-W6A: a swimmer, or one who leapt out of it, swims in gray too, for the second it gives him)
+    // [ENG-W6TIDE] (a channel in the air: well under its bed he is under it, not in it)
+    const w = this.openW?.pool(x, !!this.player.swim || this.openW.wet), over = !!w && this.player.y > w.bottomY + 60;
+    return poolAt(this.calmPools(), x) ?? (over ? undefined : w); // (ENG-W6A: a swimmer, or one who leapt out of it, swims in gray too, for the second it gives him)
   }
   /** the calm water of this stage (swim.ts): today, the water a puzzle room's raft floats in (6-7's well) */
   private calmPools(): CalmPool[] {
@@ -12971,6 +12983,8 @@ export class GameEngine {
     ctx.restore();
   }
 
+  /** a piece's own line from its row, by a speaker who stands in the stage (stagePiece.types.ts says; ENG-W6BASKET) */
+  saysAs(text: string, who: SayWho) { this.sayLaid(text, TIP_SAY_S, who); }
   /**
    * A line in the stage's own words that its data lays at a place (a says row, StageHint.story; a piece's own line from its row, a
    * wrong or rude fern's `say`): said as the level's story line by its speaker, so her queue shows it on every help setting with the
@@ -12990,12 +13004,13 @@ export class GameEngine {
 
   /** World 5's own things to point at, or the pieces' (ENG-W6LIGHTS: Flicker, an otter) */
   private speakers(): readonly GuideW5[] {
-    if (this.w5) return this.w5.guideThings;
-    // (one piece's own list as it is; of several, one list filled again, never a new one a frame)
-    let one: readonly GuideW5[] | null = null, all = false;
+    // (World 5's kit runs on any level with creaking wood, 6-8's too: its things AND the pieces', or Flicker is mute there. DIRECT-68)
+    // (one list as it is; of several, one list filled again, never a new one a frame)
+    let one: readonly GuideW5[] | null = this.w5?.guideThings.length ? this.w5.guideThings : null, all = false;
     for (const q of this.pieces) if (q.guideThings) { if (one) all = true; one ??= q.guideThings; }
     if (!all) return one ?? NO_W5_THINGS;
     this.voices.length = 0;
+    if (this.w5) this.voices.push(...this.w5.guideThings);
     for (const q of this.pieces) if (q.guideThings) this.voices.push(...q.guideThings);
     return this.voices;
   }
@@ -13004,6 +13019,8 @@ export class GameEngine {
   /** a guiding line: kept as the stage hint (one at a time), and handed to the app for Dot to say */
   private guide(text: string, seconds: number, o?: GuideOpts) {
     // (Dot is away on this level: only its own lines, by their speakers, and the locked exit's; ENG-W6LIGHTS)
+    // (nothing is said over the whole climb: ENG-W6STROKE)
+    if (this.stroke && this.stroke.back >= 0) return;
     if (this.currentStage.dotAway && !o?.lock && !(o?.who && o.who !== 'Dot')) return;
     // (the recorder's `dot` moment is logged when she has shown it, takeShown)
     // (the tips just marked sent are kept on the phone once this line has been shown: tipMemory.ts)

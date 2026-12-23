@@ -47,7 +47,7 @@ const door = (e: string[]) => e.filter((q) => /door|exit/.test(q));
 test('a level with a tide is walked with the water out and with it in: the small one, the low water toy and the mill are whole on both settings', () => {
   for (const s of ['normal', 'easy'] as const) {
     assert.deepEqual(errors(laid(small(), s), s), [], `the small one, ${s}`);
-    for (const [id, layout] of [TIDE_TOYS[0], MILL_TOYS[0]]) assert.deepEqual(errors(laid(layout, s, id), s), [], `${id}, ${s}`);
+    for (const [id, layout] of [TIDE_TOYS[0], MILL_TOYS[0]]) assert.deepEqual(errors(laid(layout, s, id), s), [], `${id}, ${s}`); // (the mill: three wheels in any order, a pool that clears by thirds, a raft in its tank)
   }
 });
 
@@ -60,7 +60,7 @@ test('planted: a level he can cross only while the sea is out, after it has come
   assert.ok(e.includes("after 'sea' is dug open there is no floor and no water under him at x 2350, y 1060"), e.join('; '));
   assert.ok(e.includes("after 'sea' is dug open and he is put back at his flag he cannot come to the door from x 3000, y 700"), e.join('; '));
   // and where he does stand over it: the plug on a rock in the bay, and gray between him and the door
-  const rock = door(errors(laid(small((L) => { L.beats[0].floors!.push({ x0: 2150, x1: 2370, y: 660, thin: 60 }, { x0: 2020, x1: 2140, y: 860, thin: 30 }, { x0: 2300, x1: 2370, y: 960, thin: 30 }); }), 'normal', ID, (q) => { q.tides![0].gray = true; (q.tides![0].moves[0].when as { at: { x: number; floor: number } }).at = { x: 2260, floor: 660 }; })));
+  const rock = door(errors(laid(small((L) => { L.beats[0].floors!.push({ x0: 2150, x1: 2370, y: 660, thin: 40 }, { x0: 2020, x1: 2140, y: 860, thin: 30 }, { x0: 2300, x1: 2370, y: 960, thin: 30 }); }), 'normal', ID, (q) => { q.tides![0].gray = true; (q.tides![0].moves[0].when as { at: { x: number; floor: number } }).at = { x: 2260, floor: 660 }; })));
   assert.ok(rock.includes("after 'sea' is dug open he cannot come to the door from x 2260, y 660"), rock.join('; '));
 });
 
@@ -78,6 +78,13 @@ test('planted: put back at his flag he must come home too; and a way that only t
   })));
   assert.equal(never.length, 1, never.join('; '));
   assert.match(never[0], /exit platform \d+ is not reachable/);
+});
+
+test('planted: the mill, its wheels in any order: a raft that no longer comes to its rim, or waits for a wheel nobody can turn, shuts the door', () => {
+  const [id, layout] = MILL_TOYS[0];
+  const e = (change: (st: GeneratedStage) => void) => door(errors(laid(layout, 'normal', id, change)));
+  assert.ok(e((q) => { q.tanks![0].high = q.tanks![0].low - 60; }).length > 0, 'the raft');
+  assert.ok(e((q) => { q.wheels!.find((w) => w.id === q.tanks![0].wheel)!.floor = 100; }).length > 0, 'its wheel out of reach');
 });
 
 test('a petal one of the walks comes to is his; one neither does is red; and a pickup is in the open where it is laid', () => {

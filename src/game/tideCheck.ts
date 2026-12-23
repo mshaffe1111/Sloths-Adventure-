@@ -8,6 +8,7 @@
  *               One place where he does not, and the level is red, whatever way there was before the water came
  *   the rest    a flag or a pickup is right when one of the walks comes to it; anything else wrong in any of them is wrong
  *
+ * A raft that rises in a tank (tank.ts) is walked the same way: it waits for a wheel, and is a lift from then on.
  * The two walks are as sharp as the check is (levelCheck.ts); what he meets in the water, its gray and its rooms are tideFaults' (tide.ts)
  */
 import { neighbourView } from './neighbours.ts';
@@ -31,18 +32,23 @@ const FEET = 6, /** from a plug's face, his body before it and a little */ NEAR 
 const words = (name: string) => (name.startsWith('open:') ? `'${name.slice(5)}' is dug open` : name.startsWith('wheel:') ? `the wheel '${name.slice(6)}' is turned` : `he has climbed ('${name}')`);
 
 export function tideCheck(stage: GeneratedStage, opts: CheckOptions, check: (st: GeneratedStage, opts: CheckOptions) => CheckResult): CheckResult {
-  const tides = stage.tides!, plugs = new Map((stage.softMud ?? []).map((d) => [d.id, d.plat])), waits = new Map<string, TideWhen>();
+  const tides = stage.tides ?? [], plugs = new Map((stage.softMud ?? []).map((d) => [d.id, d.plat])), waits = new Map<string, TideWhen>();
   const wheel = (id: string) => (stage.wheels ?? []).find((w) => w.id === id);
   for (const t of tides) t.moves.forEach((m, k) => {
     const w = m.when;
     for (const [name, one] of ('wheels' in w ? w.wheels.map((id) => [wheelTurned(id), { wheel: id }] as const) : [['open' in w ? isOpen(w.open) : 'wheel' in w ? wheelTurned(w.wheel) : climbedName(t.id, k), w] as const])) waits.set(name, one);
   });
 
+  // (a raft in a tank that waits for a wheel, tank.ts: a way up from then on)
+  for (const t of stage.tanks ?? []) if (t.wheel !== undefined) waits.set(wheelTurned(t.wheel), { wheel: t.wheel });
+
   /** the level as it stands when he has done these: a plug that brings water is rock until he digs it, all other mud is dug */
   const stands = (had: ReadonlySet<string>): GeneratedStage => {
     const whole = new Set([...waits.keys()].filter((n) => n.startsWith('open:') && !had.has(n)).map((n) => plugs.get(n.slice(5))));
-    const st = stageAt(stage, (n) => had.has(n));
-    return { ...st, softMud: undefined, platforms: st.platforms.flatMap((p) => (!p.mud ? [p] : whole.has(p.id) ? [{ ...p, mud: undefined }] : [])) };
+    const st = stageAt(stage, (n) => had.has(n)), rafts = new Map((stage.tanks ?? []).filter((t) => t.wheel === undefined || had.has(wheelTurned(t.wheel))).map((t) => [t.raft, t]));
+    // (a raft that rises is a lift: one floor at its foot and at its rim)
+    const lift = (p: Platform): Platform => { const t = rafts.get(p.id); return t ? { ...p, lift: { top: t.high, bottom: t.low } as Platform['lift'] } : p; };
+    return { ...st, tides: undefined, tanks: undefined, softMud: undefined, platforms: st.platforms.flatMap((p) => (!p.mud ? [lift(p)] : whole.has(p.id) ? [{ ...p, mud: undefined }] : [])) };
   };
   /** where he starts on the level as it now stands: on that floor; in clear water over it, at the tops of the water he can swim up to; null: nowhere */
   const startAt = (st: GeneratedStage, at: Spot): { x: number; y: number } | null => {
@@ -130,14 +136,17 @@ export function tideCheck(stage: GeneratedStage, opts: CheckOptions, check: (st:
     if (!g) { bad.push(at ? `after ${did} there is no floor and no water under him at x ${Math.round(at.x)}, y ${Math.round(at.y)}` : 'no platform under the spawn point'); known.set(id, false); return false; }
     if (by && start) join(by, start);
     const door = g.plats.some((p) => g.seen.has(g.key(p)) && stage.exitTotemX >= p.x && stage.exitTotemX <= p.x + p.width && Math.abs(p.y - stage.exitTotemY) < FEET);
-    const flags = (stage.checkpoints ?? []).filter((c) => g.plats.some((p) => g.seen.has(g.key(p)) && c.x >= p.x && c.x <= p.x + p.width && Math.abs(p.y - c.y) < FEET)), mine = flags.length ? { x: flags[flags.length - 1].x, y: flags[flags.length - 1].y } : flag;
+    // the flag he holds as he does it: the last he came to and can still come from (one past a way he cannot take back is not behind him yet)
+    const reach = (from: string) => { const met = new Set([from]); for (const k of met) for (const m of g.adj.get(k) ?? []) met.add(m); return met; };
+    const flags = (stage.checkpoints ?? []).flatMap((c) => { const p = g.plats.find((q) => g.seen.has(g.key(q)) && c.x >= q.x && c.x <= q.x + q.width && Math.abs(q.y - c.y) < FEET); return p ? [{ x: c.x, y: c.y, met: reach(g.key(p)) }] : []; });
+    const flagBefore = (key: string): Spot | null => { const f = flags.filter((q) => q.met.has(key)).pop(); return f ? { x: f.x, y: f.y } : flag; };
     let on = false;
     for (const name of waits.keys()) {
       if (had.has(name)) continue;
       const d = doneAt(name, g);
       if (!d) continue;
       const next = new Set([...had, name]), moved = tides.flatMap((t) => t.moves.filter((m, k) => whenDone(t.id, k, m.when, (n) => next.has(n)) && !whenDone(t.id, k, m.when, (n) => had.has(n))));
-      const back = moved.map((m) => m.back).filter((b) => !!b).pop(), said = words(name), home = back ? { x: back.x, y: back.floor } : mine;
+      const back = moved.map((m) => m.back).filter((b) => !!b).pop(), said = words(name), home = back ? { x: back.x, y: back.floor } : flagBefore(d.key);
       const here = through(next, d.at, home, w.key(g.plats.find((p) => g.key(p) === d.key)!), said), again = !home || through(next, home, home, '', `${said} and he is put back at his flag`);
       if (here && again) on = true;
     }

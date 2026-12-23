@@ -37,6 +37,8 @@ export interface NeighbourLook {
   gray: boolean;
   /** only its head is up, to look */
   peek: boolean;
+  /** a tired one ahead of him: low in the water, nodding slowly, nobody on her yet */
+  tired?: boolean;
   /** drawn this much bigger than life (they have come close) */
   big: number;
   /** her great breath: in, out, and how far through (0..1) */
@@ -61,9 +63,9 @@ const yawnOf = (b: Back): 0 | 1 | 2 => { const u = b.yawn / YAWN.lasts; return !
 const shut = (b: Back, L: NeighbourLook, t: number): boolean => L.shiver > 0 || b.phase === 'sink' || (t * 0.9 + b.rest * 1.7 + b.w * 0.37 + b.x * 0.0001) % 4.3 < 0.16;
 
 export function drawNeighbour(ctx: CanvasRenderingContext2D, b: Back, L: NeighbourLook, t: number): void {
-  const ph = b.w * 0.7 + b.rest, breath = Math.sin(t * 1.5 + ph), y = b.y - b.up + (L.shiver > 0 && !L.peek ? Math.sin(t * 47) * 1.1 : 0), cut = L.gray ? b.y + 1.5 : NaN;
+  const ph = b.w * 0.7 + b.rest, breath = Math.sin(t * 1.5 + ph), y = b.y - b.up + (L.tired ? 6 + 3 * Math.sin(t * 2.4) : L.shiver > 0 && !L.peek ? Math.sin(t * 47) * 1.1 : 0), cut = L.gray ? b.y + 1.5 : NaN;
   // (the shiver: quick, small, side to side; and a stroll's slow roll)
-  const x = b.x + (L.shiver > 0 ? Math.sin(t * 58) * (1.8 + 2 * L.shiver) : 0), sy = 1 + 0.018 * breath, yawn = yawnOf(b);
+  const x = b.x + (L.shiver > 0 && !L.tired ? Math.sin(t * 58) * (1.8 + 2 * L.shiver) : 0), sy = 1 + 0.018 * breath, yawn = yawnOf(b);
   // (only its head is up: they have come to look)
   if (L.peek) { if (b.who !== 'heron' && b.who !== 'caiman') put(ctx, `${b.who}-peek${yawn === 2 ? '-wide' : ''}`, b.x, b.y - b.up * L.big + 1.6 * breath, b.face, b.y + 1.5, L.big, L.big); return; }
   if (b.who === 'heron') { heron(ctx, b, L, t, cut, yawn > 0); return; }
@@ -108,8 +110,10 @@ export function drawFar(ctx: CanvasRenderingContext2D, x0: number, x1: number, y
   const g = ctx.globalAlpha, mid = (view0 + view1) / 2, im = sheet(), m = NEIGHBOUR_FRAMES.mist, a = Math.max(x0, view0), b = Math.min(x1, view1);
   if (!im || b <= a) return;
   ctx.globalAlpha = g * there;
-  for (let i = 0; i < COMING.far; i++) {
-    const at = x0 + 60 + ((i + 0.34 * ((i * 7) % 3)) * (x1 - x0)) / COMING.far + roam, x = mid + (at - mid) * COMING.deep;
+  const many = Math.ceil((x1 - x0) / COMING.far), first = Math.max(0, Math.floor((mid + (a - mid) / COMING.deep - x0 - roam) / COMING.far) - 1);
+  for (let i = first; i < many; i++) {
+    const at = x0 + 60 + (i + 0.34 * ((i * 7) % 3)) * COMING.far + roam, x = mid + (at - mid) * COMING.deep;
+    if (x > b) break;
     if (x < a + 58 || x > b - 58) continue;
     // (one of them goes under for a while, and is back)
     const dip = i % 4 === 2 ? Math.max(0, Math.sin(t * 0.7 + i)) : 0, y0 = y - FAR_UP + 6;
@@ -121,6 +125,30 @@ export function drawFar(ctx: CanvasRenderingContext2D, x0: number, x1: number, y
   if (r > l) ctx.drawImage(im, m.x + (MIST_END + 2) * k, m.y, 12 * k, m.h, l, top, r - l, h);
   if (r < b) { ctx.save(); ctx.scale(-1, 1); ctx.drawImage(im, m.x, m.y, MIST_END * k, m.h, -x1, top, MIST_END, h); ctx.restore(); }
   ctx.globalAlpha = g;
+}
+/** the ones beside him: bigger, nearer, still pale and without a line; each rises, goes along, and dips in a little spray, no two together */
+export function drawBeside(ctx: CanvasRenderingContext2D, x0: number, x1: number, y: number, view0: number, view1: number, roam: number, there: number, t: number): void {
+  const g = ctx.globalAlpha, mid = (view0 + view1) / 2, w = x1 - x0, many = Math.ceil(w / COMING.by), a = Math.max(x0, view0) + 96, b = Math.min(x1, view1) - 96, y0 = y - 13;
+  for (let i = 0; i < many; i++) {
+    // (one in three swims faster than the line he rides, and passes him; at the end of the water it begins again at the other)
+    const at = x0 + ((i * COMING.by + 90 * ((i * 5) % 3) + roam * (1 + 0.55 * (i % 3))) % w), x = mid + (at - mid) * COMING.side;
+    if (x < a || x > b) continue;
+    const u = (t * 0.27 + i * 0.37) % 1, up = u < 0.12 ? u / 0.12 : u < 0.68 ? 1 : u < 0.8 ? (0.8 - u) / 0.12 : 0, near = Math.min(1, (x - a) / 60, (b - x) / 60);
+    const k = up * up * (3 - 2 * up), z = i % 4 === 1 ? 1.15 : 1.3, name = i % 4 === 1 ? 'far-turtle' : i % 4 === 3 ? 'far-calf' : 'far-manatee';
+    ctx.globalAlpha = g * there * near;
+    if (k > 0) put(ctx, name, x, y0 + 58 * (1 - k) + 1.5 * Math.sin(t * 1.4 + i * 2), 1, y0 + 2, z, z);
+    const spray = u < 0.2 ? 1 - Math.abs(u - 0.08) / 0.12 : u > 0.66 && u < 0.86 ? 1 - Math.abs(u - 0.76) / 0.1 : 0;
+    if (spray > 0) { ctx.globalAlpha = g * there * near * spray * 0.7; put(ctx, 'foam', x + (u < 0.2 ? 34 : -20), y0 + 5, 1, NaN, 0.62, 0.42 + 0.3 * spray); }
+  }
+  ctx.globalAlpha = g;
+}
+/** a small flight of white birds going along with them, high over his head */
+export function drawFlight(ctx: CanvasRenderingContext2D, y: number, view0: number, view1: number, t: number): void {
+  const n = Math.floor(t / COMING.flight), u = (t % COMING.flight) / COMING.flight, w = view1 - view0;
+  for (let k = 0; k < 4; k++) {
+    const x = view0 - 60 + (w + 300) * u - 46 * k, z = 0.62 + 0.05 * ((k * 3 + n) % 3);
+    if (x > view0 - 40 && x < view1 + 40) put(ctx, (t * 4.4 + k * 0.3) % 1 < 0.5 ? 'bird-up' : 'bird-down', x, y - 250 - 34 * ((n * 2) % 3) + (k % 2 ? 16 : -4) * k - 12 * Math.sin(u * 5 + k), 1, NaN, z, z);
+  }
 }
 /** the water trembles: on every beat small rings jump all over it at once, and are gone; quieter once they run. Never one alone, and never where a head
  *  comes up: one ring by itself, wide and staying, is somebody else's (ringsUp.ts) */

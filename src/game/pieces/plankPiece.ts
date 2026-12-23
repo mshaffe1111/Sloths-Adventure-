@@ -187,10 +187,11 @@ export class PlankPiece implements StagePiece {
         if (gone) poses.push({ ...fallenAt(p, i, w.broke, w.at, hold, w.below, w.wet), loose: w.broke > letGo(p, i, w.at) });
         else poses.push({ ...plankAt(p, i, w.s, w.at, w.load), down: -1, loose: false });
       }
-      for (const e of w.ends) if (e.by === 'liana') this.liana(ctx, e.x, p.y + 4, Math.max(e.up, v.y - 20)); else if (e.by === 'post') this.post(ctx, e.x, p.y, w.below);
+      for (const e of w.ends) if (e.by === 'liana') this.liana(ctx, e.x, p.y + 4, Math.max(e.up, v.y - 20));
       if (gone) this.ends(ctx, w); else this.rope(ctx, w, poses, 1);
       poses.forEach((q, i) => { if (q.a > 0.01 && q.x > x0 && q.x < x1) this.plank(ctx, p, i, q, p.width / n); });
       if (!gone) this.rope(ctx, w, poses, 21);
+      for (const e of w.ends) if (e.by === 'post') this.post(ctx, e.x, p.y, w.below);
       const peg = pic('peg');
       if (peg) for (const e of w.ends) if (e.by === 'earth') ctx.drawImage(peg, e.x - 15, p.y - 15, 30, 30);
       if (w.s >= PLANKS.creak2) this.dust(ctx, w, n, gone ? hold + w.broke : w.s);
@@ -207,15 +208,18 @@ export class PlankPiece implements StagePiece {
     ctx.rotate(q.turn);
     // (turned about where he would stand; loose, about its own middle)
     const y = q.loose ? -h / 2 : -TOP + 3;
-    if (s) ctx.drawImage(s, Math.floor(odd(p.id, i, 5) * 3) * 170, 0, 170, 70, -w / 2 - 1, y, w + 2, (70 / 170) * (w + 2));
+    const from = Math.floor(odd(p.id, i, 5) * 3) * 170, short = w < 56;
+    // (a short plank is as thick as a long one: its two painted ends, met in the middle)
+    if (s && short) for (const d of [0, 1]) { const half = w / 2 + 1, cut = (half / h) * 70; ctx.drawImage(s, from + (d ? 170 - cut : 0), 0, cut, 70, d ? 0 : -half, y, half, h); }
+    else if (s) ctx.drawImage(s, from, 0, 170, 70, -w / 2 - 1, y, w + 2, (70 / 170) * (w + 2));
     else { ctx.fillStyle = '#6f4636'; ctx.fillRect(-w / 2, y, w, h); }
-    if (lash) for (const d of [-1, 1]) ctx.drawImage(lash, d * (w / 2 - 11) - 5, y - 3, 10, 36);
+    if (lash) for (const d of short ? [0] : [-1, 1]) ctx.drawImage(lash, d * (w / 2 - 11) - 5, y - 3, 10, 36);
     ctx.restore();
   }
   /** an old post in the water (the game's own painted mooring post, slim), the ropes made fast round its head */
   private post(ctx: CanvasRenderingContext2D, x: number, y: number, below: number) {
     const k = 0.5;
-    ctx.save(); ctx.translate(x, y - 14); ctx.scale(k, k); putPost(ctx, 0, 0, (below + 14 + 24) / k); ctx.restore();
+    ctx.save(); ctx.translate(x, y - 14); ctx.scale(k, k); putPost(ctx, 0, 0, (below + 14 + 2) / k); ctx.restore();
   }
   /** a liana from (x, y) up to `up`: its picture laid end to end, never a loop in it */
   private liana(ctx: CanvasRenderingContext2D, x: number, y: number, up: number) {
@@ -258,7 +262,7 @@ export class PlankPiece implements StagePiece {
     ctx.lineCap = 'round';
     ctx.beginPath();
     for (const [x, way, d] of [[w.ends[0].x, 1, 1], [w.ends[1].x, -1, 1], [w.ends[0].x, 1, 21], [w.ends[1].x, -1, 21]] as const) {
-      const a = Math.PI / 2 - (Math.PI / 2) * Math.exp(-4.2 * t) * Math.cos(t * 5.5 + (d > 9 ? 0.3 : 0)), l = d > 9 ? 88 : 118, y = p.y + (d > 9 ? 8 : -6);
+      const a = Math.PI / 2 - (Math.PI / 2) * Math.exp(-4.2 * t) * Math.cos(t * 5.5 + (d > 9 ? 0.3 : 0)), l = (d > 9 ? 88 : 118) * Math.min(1, p.width / 260), y = p.y + (d > 9 ? 8 : -6);
       ctx.moveTo(x, y);
       ctx.quadraticCurveTo(x + way * Math.cos(a * 0.7) * l * 0.5, y + Math.sin(a * 0.7) * l * 0.5, x + way * Math.cos(a) * l, y + Math.sin(a) * l);
     }
