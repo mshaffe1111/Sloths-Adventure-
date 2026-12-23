@@ -1,10 +1,10 @@
-# ENG-BOTS2, 12-23: WORLD 6 IN ONE LOOK, Normal, tries one run costs a player who KNOWS the level (last change 5:12 PM ET)
+# ENG-BOTS2, 12-23: WORLD 6 IN ONE LOOK, Normal, tries one run costs a player who KNOWS the level (last change 5:17 PM ET)
 
 What it costs him to learn a new rule the first time comes on top; no tool here knows that. sure / ordinary / child. Tables: `whole-levels/`. READ AS ROUGH: every habit of the hand is a guess.
 
 | level | hash | tries a run | hearts among them | aim (ordinary, child) | its hardest place, misses in 100 |
 |---|---|---|---|---|---|
-| 6-1 | 34b059447 | 0.6 / 0.5 / 1.5 (child 2.2 by the high boughs) | nearly all | 1, 3: UNDER | the crux's otters, x 24,336 and 24,513: 0.4 / 0.1 / 0.4 tries |
+| 6-1 | b279d1588 | 0.9 / 0.65 / 1.8 (2.8 / 2.2 / 2.3 more for one who never looks at a ring) | all but 0.4 of the child's | 1, 3: stays as it is (the lead) | the crux's otters, x 24,266 and 24,443: 0.55 / 0.2 / 0.25 tries |
 | 6-2 | fb3dcacf5 | 0.4 / 0.5 / 1.7 (more for one who misreads the wet roots: not measured, 4 at the worst) | all | child 2 | the wet roots of beat 8: 0.07 / 0 / 0.5 tries |
 | 6-3 | 9257647ad | 0.5 / 0.7 / 2.4 | 0.5 / 0.65 / 2.0 | 1 to 1.5, 3.5 | beat 5's three leaps, each 0 / 6 / 35 |
 | 6-4 | 244f45765 | 0 / 0.4 / 3.5 (0.3 / 0 / 1.4 more for one who never looks at a piranha's rings) | 0 / 0.4 / 3.1 | 1, 3.5 | the two leaps past a piranha, x 13,421 and 14,136: 0 / 5 / 39 and 0 / 6 / 35 |
