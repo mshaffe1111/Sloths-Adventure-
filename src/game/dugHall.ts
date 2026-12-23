@@ -23,9 +23,14 @@ export const DUG = {
   reach: 34,
   /** thumb down this near a floor's end takes him over it, onto the wall below (px) */
   lip: 44,
-  /** walked over the end of a floor he dug under, with this many rows and more below it, he turns and takes hold of his own wall: `over` px past the end. A thumb that steers him
-   *  toward the rock this near a wall's foot takes him round it, as down does (px) */
-  deep: 3, over: 2, foot: 30,
+  /** walked off the end of a floor with this many rows and more of his own digging below it, he catches his own wall */
+  deep: 3,
+  /** a thumb that steers him toward the rock this near a wall's foot takes him round it, as down does (px) */
+  foot: 30,
+  /** up held this long at a wall's top takes him up on it: a flick is over sooner, and is a jump (s) */
+  flick: 0.2,
+  /** he walked off and hangs there with the thumb still held the way he went: this long to see where he is, then he lets go and drops (s) */
+  hang: 0.5,
   /** his hand this far under the top of a wall: up he goes, onto it (px) */
   top: 14,
 } as const;
@@ -63,8 +68,6 @@ export const FALLS = {
   brink: 16,
   /** this near an edge he dug, facing it, the view sinks to show where he would land (px) */
   near: 230,
-  /** he falls further than this in the hall: a heart, on Normal (px: three rows, and half a row of room, for the step or the hop he went off with) */
-  most: 3.5 * 140,
 } as const;
 /** a square of rock's name, for the thin ones: in the hall's floor its column, and so on down */
 export const thinKey = (h: DugHall, c: number, r: number): number => c + (r - 1) * dugCols(h);
@@ -129,7 +132,7 @@ export function heap(h: DugHall, ok: (h: DugHall) => boolean): DugHall {
   return rubble.length ? lay(rubble) : h;
 }
 /**
- * THE LAW OF THE HOLE (the lead, 12-23): sideways a deep leap can't be seen to its end, so nothing under the hall's floor may hurt him, and there is always a floor. Whatever a level
+ * THE LAW OF THE HOLE (the lead, 12-23): sideways a deep leap can't be seen to its end, so nothing under the hall's floor may hurt him, there is always a floor, and no fall in there costs him a heart, however deep. Whatever a level
  * lays in there, but for things to pick up, is refused, in words: anything of the stage with a place of its own in it, whatever kind it is and whoever adds it later. `own`: the hall's own blocks
  */
 export function holeFaults(h: DugHall, stage: object, own: readonly number[] = h.blocks ?? []): string[] {
@@ -208,6 +211,14 @@ export interface DugHold {
   turn?: { u: number; from: { x: number; y: number }; to: { x: number; y: number }; bow: { x: number; y: number }; then: 'roof' | 'wall' | 'floor'; d: -1 | 1; hx: number; hy: number };
   /** the thumb that brought him has been off it (a roof is let go of by a fresh one) */
   fresh: boolean;
+  /** how long up has been held (s) */
+  up?: number;
+  /** a jump pressed as he turned on to it, and the way it leaned: his as soon as he holds */
+  leap?: -1 | 0 | 1;
+  /** the thumb that walked him off is still down, away from the wall: for so long since he has hold (s); undefined once it has been anything else */
+  kept?: number;
+  /** he slipped into this hold and has not climbed from it: thumb down lets go at once, where on any other wall it climbs down (the lead, 12-23) */
+  slip?: boolean;
 }
 export interface DugPad { x: -1 | 0 | 1; y: -1 | 0 | 1; jump: boolean; lean: -1 | 0 | 1 }
 /** is there still rock where his hand is, or is coming to (a floor square can go from under it) */
@@ -216,7 +227,7 @@ export const holdsOn = (h: DugHall, s: DugHold): boolean => {
   return q.on === 'roof' ? rockAt(h, colAt(h, q.hx), rowAt(h, q.hy + 1) - 1) : rockAt(h, colAt(h, q.hx + q.d), rowAt(h, q.hy + 0.01));
 };
 /** where his feet are; `off`: what let him go: up on a floor (or down on one), let go, a leap */
-export interface DugPlace { x: number; y: number; vx: number; vy: number; off: null | 'floor' | 'drop' | 'leap' }
+export interface DugPlace { x: number; y: number; vx: number; vy: number; off: null | 'floor' | 'drop' | 'leap'; /** a leap pressed before he held: the way it leaned */ lean?: -1 | 0 | 1 }
 
 const feet = (q: Pick<DugHold, 'on' | 'd' | 'hx' | 'hy'>) => ({ x: q.on === 'roof' ? q.hx : q.hx - q.d * DUG.body, y: q.hy + HANG_DROP });
 /** the wall's face at column c's side d */
@@ -236,8 +247,7 @@ export function dugGrab(h: DugHall, x: number, y: number, from: { x: number; y: 
     const r = rowAt(h, y - 2);
     // (over the end of the floor he stands on, onto its side)
     // (his middle may be past it already: he stands on it by his heels)
-    const walks = (d: -1 | 1) => { const e = [c, c - d].find((k) => rockAt(h, k, r + 1) && !rockAt(h, k, r)); if (e === undefined || pad.x !== d || (x - face(h, e, d)) * d < DUG.over) return false; for (let i = 1; i <= DUG.deep; i++) if (rockAt(h, e + d, r + i)) return false; return true; };
-    for (const d of [-1, 1] as const) if (pad.down >= CLAW.press || walks(d)) {
+    for (const d of [-1, 1] as const) if (pad.down >= CLAW.press) {
       const f = [c, c - d].find((k) => rockAt(h, k, r + 1) && !rockAt(h, k, r) && Math.abs(face(h, k, d) - x) <= DUG.lip);
       if (f === undefined || rockAt(h, f + d, r + 1) || rockAt(h, f + d, r)) continue;
       const s: DugHold = { on: 'wall', d: -d as -1 | 1, hx: face(h, f, d), hy: topOf(h, r + 1) + DUG.top + 4, fresh: false };
@@ -263,6 +273,19 @@ export function dugGrab(h: DugHall, x: number, y: number, from: { x: number; y: 
   }
   return null;
 }
+/** HE WALKED OFF A DEEP EDGE OF HIS OWN, last on the floor at (x, y), going `d`: the wall under it, to catch (null: none, or not deep). The engine lets him take it once the time a late
+ *  jump is forgiven has run out (dugMove), so whoever meant to jump has jumped */
+export function dugCatch(h: DugHall, x: number, y: number, d: -1 | 1): DugHold | null {
+  const r = rowAt(h, y - 2), c = colAt(h, x), e = [c, c - d].find((k) => rockAt(h, k, r + 1) && !rockAt(h, k, r));
+  if (e === undefined || Math.abs(face(h, e, d) - x) > DUG.lip) return null;
+  for (let i = 0; i <= DUG.deep; i++) if (rockAt(h, e + d, r + i)) return null;
+  return { on: 'wall', d: -d as -1 | 1, hx: face(h, e, d), hy: topOf(h, r + 1) + DUG.top + 4, fresh: true, kept: 0, slip: true };
+}
+/** he takes it from where he is: over to it, turning round */
+export function dugTurnTo(s: DugHold, x: number, y: number): DugHold {
+  s.turn = { u: 0, from: { x, y }, to: feet(s), bow: { x: 0, y: 0 }, then: 'wall', d: s.d, hx: s.hx, hy: s.hy };
+  return s;
+}
 /** on a roof in square (c, r): his hand no nearer to a wall beside it than his body's room */
 const clampRoof = (h: DugHall, c: number, r: number, x: number): number =>
   Math.max(leftOf(h, c) + (rockAt(h, c - 1, r) ? DUG.body : 0), Math.min(leftOf(h, c + 1) - (rockAt(h, c + 1, r) ? DUG.body : 0), x));
@@ -270,6 +293,9 @@ const clampRoof = (h: DugHall, c: number, r: number, x: number): number =>
 /** one frame of holding on: changes `s`, says where his feet are and whether he left it */
 export function dugStep(h: DugHall, s: DugHold, pad: DugPad, dt: number): DugPlace {
   if (pad.y !== 1) s.fresh = true;
+  s.up = pad.y < 0 ? (s.up ?? 0) + dt : 0;
+  if (s.turn && pad.jump) s.leap = pad.lean;
+  if (pad.x !== -s.d || pad.y || pad.jump) s.kept = undefined;
   const was = s.turn ? null : feet(s), at = (off: DugPlace['off'] = null): DugPlace => { const p = feet(s); return { ...p, vx: was ? (p.x - was.x) / dt : 0, vy: was ? (p.y - was.y) / dt : 0, off }; };
   if (s.turn) {
     const q = s.turn;
@@ -300,8 +326,13 @@ export function dugStep(h: DugHall, s: DugHold, pad: DugPad, dt: number): DugPla
     round(s, 'wall', d, X, hy, { x: X - d * DUG.body, y: hy + HANG_DROP }, { x: 0, y: 0 }); // (his hand stays on the corner: swung out, he hung from nothing)
     return at();
   }
-  const c = colAt(h, s.hx - s.d), wall = rowAt(h, s.hy + 0.01);
+  const c = colAt(h, s.hx - s.d), wall = rowAt(h, s.hy + 0.01), early = s.leap;
+  s.leap = undefined;
+  if (early !== undefined && early !== s.d) return { ...at('leap'), lean: early };
   if (pad.jump && pad.lean !== s.d) return at('leap');
+  if (pad.y < 0) s.slip = undefined;
+  if (s.slip && pad.y > 0) return at('drop');
+  if (s.kept !== undefined && (s.kept += dt) >= DUG.hang) return at('drop');
   // (at a wall's top under a roof, the thumb away from the wall: on along the roof)
   if (pad.x === -s.d && !pad.y && rockAt(h, c, wall - 1) && s.hy - topOf(h, wall) <= 6) {
     Object.assign(s, { on: 'roof', hx: s.hx - s.d * DUG.body, hy: topOf(h, wall) });
@@ -317,6 +348,7 @@ export function dugStep(h: DugHall, s: DugHold, pad: DugPad, dt: number): DugPla
     if (rockAt(h, c + s.d, wall - 1)) { s.hy = ny; return at(); } // (the wall goes on)
     s.hy = ny;
     if (ny > top + DUG.top) return at();
+    if (s.up < DUG.flick) { s.hy = top + DUG.top; return at(); }
     // OUTER: the wall's head: up on it
     round(s, 'floor', s.d, s.hx, top, { x: s.hx + s.d * (DUG.body - 4), y: top }, { x: 0, y: -10 });
     return at();

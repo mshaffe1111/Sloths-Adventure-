@@ -11,8 +11,9 @@ Walk to the big carving, stand still, and he is in. Thumb anywhere. The "••�
 ## Worst first
 1. **Whether any of it is fun is unknown.** Practice hands say it can be done, not that anybody wants to.
 2. **Sideways he still can't see the foot of a deep shaft:** nearly four rows, a shaft can be seven. So nothing down there can hurt: a level that lays anything in the hole
-   but things to pick up is refused, a leap he couldn't see to its end costs nothing, and walking off a deep edge he turns and holds his own wall.
-3. **Nobody has played this last version by a real finger.** DIRECT-52 played bdf553392 by touch and its three faults are mended here; the tests play them on the engine.
+   but things to pick up is refused, no fall in his own hall costs a heart (ruled 3:29 PM), and walking off a deep edge he turns and holds his own wall.
+3. **Nobody has played the very last change by hand.** My finger script is green on the built page for all three digs and their halls, both ways up. DIRECT-52 played it by touch
+   to 56f3b3ed1 and said yes to that one for Matt's page; the grip on the far wall came after.
 4. **"A lot goes" is mostly what he can ride down, not what drops by itself:** a typical first dig by a practice hand opens 2 of 9 bays, and leaves 6 cracked bays and
    3 cracked floors between his tunnels (none between tunnels in 3 of 60; in 12 of 60 for the child's hand).
 5. **Sideways he is small** while the view is drawn back for that first look.
@@ -50,7 +51,12 @@ with every cracked floor gone.
 | Not let in at the carving's left edge | the whole frame lets him in |
 | Down on a stone: no answer | it shrugs, with a sound |
 | **Let in at the carving's left edge, he digs it, wins, and the hall never falls** | it falls because he is done, wherever he stood |
-| The first step off his edge costs a heart | off a drop of three rows and more he turns and holds his own wall |
+| The first step off his edge costs a heart | off a drop of three rows and more he slips, turns and holds his own wall |
+| Hanging there he can't jump, and a jump just before or after the edge is swallowed | the wall has him only when a late jump is no longer forgiven; a flick is a jump, up held 0.2 s climbs; a jump as he turns is kept: 144 of 144 go across on the engine |
+| (The lead's finger script) thumb held right from before the edge, he hangs there for ever | half a second, then he lets go and drops; down lets go at once, up climbs, a fresh press away waits for the jump, lifted he hangs. `tools/inspect/dugRight.ts`: right held the whole way through 210 halls, 28 out by the door, 134 where up goes on, 48 in dead ends of his own where turning back does, none stuck |
+| A flick from the hang with nothing after it, and he slides past the far wall he leapt at | the leap counts as his thumb till he says otherwise: he grips it (after 56f3b3ed1) |
+| A very short flick (35, 45 px) from a thumb already down climbs him back on top | NOT done: how far a flick must go is the touch layer's, the same in every live level |
+| The heap reads as a carved floor | broken lumps, tipped, no line runs on (`heap.jpg`) |
 | He falls through the floor he should ride | he rides the slab till it lands, then it breaks up |
 | At a wall's lower corner steering toward the tunnel does nothing | it takes him round, as thumb down does |
 
@@ -133,11 +139,11 @@ enough for the wall to take him again. A level's row names the rule and the mate
 One switch by which a mode owns both thumbs: `InputEngine.takeThumbs(reader)` (src/game/thumbs.ts). With no owner the touch layer is as it was.
 
 ## Checks
-- `pictureDig.test.ts` 27 pass, `pictureCross.test.ts` 14, `digFalls.test.ts` 14, ENG-W6LIGHTS's `dugHall.test.ts` 14 and `chairWall.test.ts` 10.
-- Planted faults: 61 in the pictures and 7 in the join, before; since then 43 in the fall, the cracks, the law, the heap and DIRECT-52's list. Six were green because my tests had holes, closed
+- `pictureDig.test.ts` 27 pass, `pictureCross.test.ts` 14, `digFalls.test.ts` 17, ENG-W6LIGHTS's `dugHall.test.ts` 14 and `chairWall.test.ts` 10.
+- Planted faults: 61 in the pictures and 7 in the join, before; since then 55 in the fall, the cracks, the law, the heap and DIRECT-52's list. Six were green because my tests had holes, closed
   and seen red; two change nothing anybody could see.
-- **The lock: 100 of 100 stages unchanged**, on 86afd5cc8 with World 6's base in (against 967e46e5's); since then the pictures' own files, the hall's, and the check in lay.ts changed: it runs once more at the end.
-- **The game build and its size check pass** on 86afd5cc8. tsc and generalitycheck clean. `dugCarved.ts`, 90 halls dug and walked: 0 red.
+- **The lock: 100 of 100 stages unchanged, and the game build and its size check pass**, on 56f3b3ed1, World 6's base in it. tsc and generalitycheck clean. `dugCarved.ts` and
+  `dugRight.ts`: 0 red.
 - The drawing check has NOT been run since the merge.
 - The wide tests (1,186 files) are running on f272bbfcc as this is written. An earlier run, on f76bfaaf9, before this fall: over 3,200 passed, 1 failed, stopped before its end when the code moved on.
   The one, artUse (World 5 pictures nobody draws), is red on World 6's own base too, and waits for Matt.
