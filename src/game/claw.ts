@@ -1,0 +1,145 @@
+import { HANG_DROP, HAND_REACH, ROPE_GRAB, ROPE_SLIDE, ROPE_SPEED } from './rope.ts';
+
+/**
+ * THE CLAW (World 6's fourth piece; reference/design/v2/w6-plan.md): a sloth is as happy under a branch as on it. On a root a level MARKS
+ * (never on every floor) he rolls round to its underside and hangs, creeps along it, comes back on top at the same x, goes round a round end
+ * in one move, and takes hold of it out of a fall or a glide. Pure rules: the engine feeds them once a frame and applies what they say.
+ *
+ * On top he is on an ordinary floor and nothing here moves him, until his thumb has been down for `press`. Never against his wish: a thumb
+ * held down, or steering out past the end, is not caught; and the thumb that rolled him under never lets him drop (only a fresh one does).
+ */
+export const CLAW = {
+  /** a thumb down this long on top rolls him under (s); a quicker one is the duck it is on any floor */
+  press: 0.2,
+  /** round to the underside, and back on top (s) */
+  roll: 0.34,
+  /** round a round end (s) */
+  round: 0.46,
+  /** how fast he creeps under it (px/s), unless the row says */
+  speed: ROPE_SPEED,
+  /** on top, this near a round end (px), he goes under by that end */
+  near: 44,
+  /** round an end his body swings out this far from the root's own end (px) */
+  out: 20,
+  /** hands this far over / under the underside take hold (px), and out past an end this far */
+  over: 12,
+  under: 30,
+  past: ROPE_GRAB,
+  /** after letting go, this long before he may take hold of the same root again (s) */
+  again: 0.4,
+} as const;
+
+/** one marked root, as the level's row lays it */
+export interface ClawRoot {
+  id: number;
+  x0: number;
+  x1: number;
+  /** its top, and how thick it is (px) */
+  y: number;
+  thick: number;
+  /** he may roll under it and back */
+  roll?: true;
+  /** he may take hold of it from the air */
+  catch?: true;
+  /** the ends he can go round */
+  round?: 'left' | 'right' | 'both';
+  speed?: number;
+}
+
+/** what his thumbs say this frame */
+export interface ClawPad {
+  dir: -1 | 0 | 1;
+  down: boolean;
+  /** a jump asked for this frame, and the way its flick leaned (0: straight up) */
+  jump: boolean;
+  lean: -1 | 0 | 1;
+}
+
+export interface ClawState {
+  root: number;
+  /** 'under': he hangs and creeps. 'roll': straight round, at one x. 'round': round an end */
+  mode: 'under' | 'roll' | 'round';
+  /** which way a roll or a round goes: -1 up onto the top, 1 down to the underside */
+  to: -1 | 1;
+  /** how far through it (0 to 1) */
+  u: number;
+  /** the end he goes round */
+  end: -1 | 1;
+  x: number;
+  /** the thumb has been off "down" since he came: from now on down lets go */
+  fresh: boolean;
+}
+
+export type ClawEvent = 'top' | 'drop' | 'hop' | null;
+export interface ClawPlace { x: number; y: number; vx: number; event: ClawEvent; /** 'hop': the way he goes */ hop: -1 | 0 | 1 }
+
+const ease = (u: number): number => u * u * (3 - 2 * u);
+const underY = (r: ClawRoot): number => r.y + r.thick + HANG_DROP;
+export const roundsAt = (r: ClawRoot, end: -1 | 1): boolean => r.round === 'both' || r.round === (end < 0 ? 'left' : 'right');
+
+/** where his feet are, `u` of the way from the top (0) to the underside (1) of `r`: straight round at `x`, or round an `end` */
+export function clawPlace(r: ClawRoot, mode: ClawState['mode'], u: number, x: number, end: -1 | 1): { x: number; y: number } {
+  if (mode === 'under') return { x, y: underY(r) };
+  const k = ease(Math.max(0, Math.min(1, u)));
+  const y = r.y + (underY(r) - r.y) * k;
+  if (mode === 'roll') return { x, y };
+  return { x: (end < 0 ? r.x0 : r.x1) + end * CLAW.out * Math.sin(k * Math.PI), y };
+}
+
+/** standing on top with the thumb down for `held` s: does he go under now, and how? */
+export function clawUnder(r: ClawRoot, x: number, held: number): ClawState | null {
+  if (!r.roll || held < CLAW.press || x < r.x0 || x > r.x1) return null;
+  const end: -1 | 1 = x - r.x0 < r.x1 - x ? -1 : 1, edge = end < 0 ? r.x0 : r.x1;
+  if (roundsAt(r, end) && Math.abs(x - edge) <= CLAW.near) return { root: r.id, mode: 'round', to: 1, u: 0, end, x, fresh: false };
+  return { root: r.id, mode: 'roll', to: 1, u: 0, end, x, fresh: false };
+}
+
+/** in the air: his feet were at `from`, are at `to`. Does he take hold? */
+export function clawCatch(r: ClawRoot, from: { x: number; y: number }, to: { x: number; y: number }, pad: Pick<ClawPad, 'dir' | 'down'>): ClawState | null {
+  if (!r.catch || pad.down || to.x < r.x0 - CLAW.past || to.x > r.x1 + CLAW.past) return null;
+  // (steering out past the end he is over: he means to go by)
+  if ((to.x > r.x1 && pad.dir > 0) || (to.x < r.x0 && pad.dir < 0)) return null;
+  const at = r.y + r.thick, a = from.y - HAND_REACH, b = to.y - HAND_REACH;
+  // (the band his hands reach in, swept from the frame before: a fast fall steps right over it)
+  if (Math.max(a, b) < at - CLAW.over || Math.min(a, b) > at + CLAW.under) return null;
+  return { root: r.id, mode: 'under', to: 1, u: 1, end: to.x > (r.x0 + r.x1) / 2 ? 1 : -1, x: to.x, fresh: !pad.down };
+}
+
+/** one frame of holding on. Changes `s`; says where his feet are, and whether he left it */
+export function clawStep(r: ClawRoot, s: ClawState, pad: ClawPad, dt: number): ClawPlace {
+  if (!pad.down) s.fresh = true;
+  const place = (event: ClawEvent, vx = 0, hop: -1 | 0 | 1 = 0): ClawPlace => ({ ...clawPlace(r, s.mode, s.u, s.x, s.end), vx, event, hop });
+  if (s.mode !== 'under') {
+    s.u += (s.to * dt) / (s.mode === 'roll' ? CLAW.roll : CLAW.round);
+    if (s.to > 0 && s.u >= 1) {
+      if (s.mode === 'round') s.x = s.end < 0 ? r.x0 : r.x1;
+      Object.assign(s, { mode: 'under', u: 1 });
+      return place(null);
+    }
+    if (s.to < 0 && s.u <= 0) {
+      s.u = 0;
+      return place('top');
+    }
+    return place(null);
+  }
+  if (pad.jump) {
+    if (pad.lean !== 0 || !r.roll) return place('hop', 0, pad.lean);
+    Object.assign(s, { mode: 'roll', to: -1, u: 1 });
+    // (back on top at the same x: caught out past an end, onto the end)
+    s.x = Math.max(r.x0, Math.min(r.x1, s.x));
+    return place(null);
+  }
+  if (pad.down && s.fresh) return place('drop');
+  const v = pad.dir * (r.speed ?? CLAW.speed), was = s.x;
+  s.x += v * dt;
+  // (caught out past an end he comes onto it at a hand's slide, never a jump)
+  if (was < r.x0) s.x = Math.min(r.x0, was + ROPE_SLIDE * dt);
+  else if (was > r.x1) s.x = Math.max(r.x1, was - ROPE_SLIDE * dt);
+  else if (s.x <= r.x0 || s.x >= r.x1) {
+    const end: -1 | 1 = s.x <= r.x0 ? -1 : 1;
+    s.x = end < 0 ? r.x0 : r.x1;
+    // (past a round end: up its side and on; any other end he holds on at)
+    if (pad.dir === end && roundsAt(r, end)) Object.assign(s, { mode: 'round', to: -1, u: 1, end });
+  }
+  return place(null, (s.x - was) / dt);
+}
