@@ -16,6 +16,7 @@ Today's fight and why it goes: `reference/qa-reports/W6-SCOUT/boss/`.
 
 ## Before it
 The door of 6-9, noon, and the last leaf shut over his pool. The bell. **The opening scene shows no portrait of him: eyes in the dark, rings, a voice.** The built words stay, but "Wait. I know those feet." moves out of them, to the noon (it was row 2 in `w6-journey.md`). No name card with his picture on it, and no roar.
+**Why that leaf is shut:** he holds it shut himself. He eats alone, in the dark, on purpose. In 6-9 everybody pulls and it will not open. (Proposed in `w6-9-reader.md`.)
 In the middle of the pool: a raft, a table with a white cloth, an empty plate, **one chair.** It is there from the first second.
 
 ## First course: in the dark (3 fruits)
@@ -39,11 +40,11 @@ In the middle of the pool: a raft, a table with a white cloth, an empty plate, *
 | **The choice** | which pod. Each one makes one fruit easy and closes the road to another |
 | **What costs** | the second poke, mostly |
 | **Tries lost** | child 3, grown-up 1.25 |
-| **It ends** | Eight on. He can hardly lift it. The V goes round and round, slower. Then nothing. A flag, high, by the last leaf |
+| **It ends** | Eight on. He can hardly lift it, **and he needs both hands for it, so he has let go of the leaf.** The V goes round and round, slower. Then nothing. A flag, high, by the last leaf |
 
 ## Third course: noon (the jackfruit)
 1. **The leaf.** One vine. He hangs on it, the leaf folds, noon falls straight down and the water goes clear from the top. **And there he is,** standing up to his chest in the middle of it, holding a kebab taller than he is, one eye shut against the sun, a napkin round his neck. Three quiet seconds. "Wait. I know those feet." *(draft)*
-2. **The jackfruit** hangs over the middle, about 420 over the water: far bigger than the plate. He sees it. He looks at Pokey. He looks at it again.
+2. **The jackfruit** hangs over the middle, about 420 over the water: far bigger than the plate. **It is the one from 6-2** that went up and "didn't come down". 6-9's noon shows it up there, stuck by its stalk. He sees it. He looks at Pokey. He looks at it again.
 3. **Same rule, the other way up.** He doesn't poke now, he LEAPS, at Pokey. So Pokey has to be above the jackfruit. Two ways up: **two vines side by side** in the middle, twice as fast, right over his head (the old game); or one vine at the edge, slow, with two boughs to rest on.
 4. **He leaps three times,** each when Pokey has stopped somewhere on the way: at 150, at 280, and above the fruit. **His face says it all.** He looks at the place, wiggles down until the water is at his nose, holds it, and goes. About 1.4 s, Easy 2.
    He goes where he LOOKED. So: see him look, and let go, or swing across. **Hanging still doesn't help any more: he can see you.** Every child will try it once. That one costs nothing but a wet nose bump and a drop.
