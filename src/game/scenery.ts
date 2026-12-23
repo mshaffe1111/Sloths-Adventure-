@@ -2725,6 +2725,8 @@ function spareFits(im: Layer, n: number, grade?: string): void {
   fits.set(im, live!);
 }
 /** a set's copies unpacked aside are let go (stripAside.ts) */
+/** two sets with a painted strip in common (one painting in two tints, or one's trees under the other's sky) */
+const sharesStrips = (a: PaintedSet, b: PaintedSet): boolean => { const of = [a.far, a.mid, a.near, a.sky, a.midup]; return [b.far, b.mid, b.near, b.sky, b.midup].some((im) => !!im && of.includes(im)); };
 const letSetGo = (s: PaintedSet): void => { for (const im of [s.far, s.mid, s.near, s.sky, s.midup]) letAsideGo(im); };
 // (a set let go by paintedBackdrops.ts, a new stage's start or a third world's: its fits with it)
 onSetGone((set) => { for (const im of [set.far, set.mid, set.near]) if (im) freeFits(im); letSetGo(set); });
@@ -2910,12 +2912,14 @@ export function renderScenery(ctx: CanvasRenderingContext2D, world: number, camX
         const m = planned(q, g);
         fitSliced = fitAway = false;
         // (every fit of it is cut: its unpacked copies go. Under the title card the lighter picture steps' are still to come: stageReady.ts)
-        if (m === 'fit' && !warming && !going) letSetGo(q);
         if (wait) fitBudget = kept;
         return m;
       };
       fitBudget = warming ? Infinity : 1;
       const mA = ltA ? plan(ltA, gA) : 'raw', mB = ltB ? plan(ltB, gB) : 'raw';
+      // (a set all of whose fits are cut lets its unpacked copies go; but not while the other set still waits to be cut from them: by height, or in one forest, the two are ONE
+      //  painting in two tints, and dusk, whole, threw away each frame what evening had sent for: 5-7's sky stood on dusk nearly to the top, READ-2, 12-23)
+      if (!warming && !going) for (const [q, m, other, mo] of [[ltA, mA, ltB, mB], [ltB, mB, ltA, mA]] as const) if (q && m === 'fit' && (!other || mo === 'fit' || !sharesStrips(q, other))) letSetGo(q);
       stripMode = 'raw';
       if (warming) return;
       if (lt.pair.rise) {
