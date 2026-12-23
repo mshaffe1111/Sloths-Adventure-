@@ -7,29 +7,38 @@ Pictures, taken by a thumb that played the built page: `played-upright.jpg`, `pl
 
 ## Worst first
 - **No person has played it.** Hands on the engine and a thumb on the page have.
-- **On Easy a child who only watches keeps his thumb still for up to 4.7 s** (4.2 on Normal; the aim is 4). It is a breath, his ride and the child's own delay, after a face. Whoever goes straight on never waits so long.
-- **The cracked tile goes in every play,** because everybody runs over it on the way to the first face, before it means anything. It has cost nobody a fall in the sure hand's plays, but it may teach "tiles just fall". SCOUT-W7 to say.
-- **The wind on the face catches few** (0 to 0.3 times a play). It is gentle: 45 px a second.
+- **A child falls 2 to 5 times a climb,** three in four of them off the cracked tile. A fall costs a climb back up, never a heart (none lost in 96 climbs), and the way is always open.
+- **The wind blows a child off the face about once a climb on Normal,** hardly ever on Easy (0.1). The ordinary hand is never blown off on Normal and 0.2 times on Easy.
+- **On Easy his floor goes 0.4 s before the breath is over,** so that nobody waits long. Everything else on Easy keeps the whole breath.
 - All of it is drawn in code. His stone, the faces, the shutter and the two sides want paint.
 
 ## Numbers (24 plays each, on the engine)
-| Hand | Normal | Easy | Falls a play (Normal, Easy) |
-|---|---|---|---|
-| sure, goes on while his friend is still on his way | 35 to 36 s | 39 s | 0, 0 |
-| ordinary | 48 to 56 s | 51 to 62 s | 0.1, 0 |
-| child | 57 to 128 s, the middle one 73 | 61 to 107 s, the middle one 75 | 1.4, 0.9 |
-| after 15 to 60 s of nonsense, a sure hand goes on | up, 24 of 24 | up, 24 of 24 | |
+| Hand | Time, Normal (middle) | Time, Easy (middle) | Falls (Normal, Easy) | Tile gone (Normal, Easy) | Thumb still at most (Normal, Easy) |
+|---|---|---|---|---|---|
+| sure, goes on while his friend is still on his way | 34 to 35 s (35) | 36 s (36) | 0, 0 | 1.0, 1.0 | 2.7, 2.7 s |
+| ordinary | 45 to 56 s (47) | 49 to 60 s (50) | 0.1, 0.1 | 1.2, 1.2 | 3.1, 3.2 s |
+| child, knocks as he lands on the tile | 58 to 107 s (68) | 60 to 91 s (69) | 2.5, 1.9 | 1.8, 1.8 | 3.8, 3.9 s |
+| child, lands on the tile, lets go and thinks | 63 to 137 s (79) | 60 to 116 s (77) | 4.9, 3.5 | 3.5, 3.2 | 3.8, 3.9 s |
+| after 15 to 60 s of nonsense, a sure hand goes on | up, 24 of 24 | up, 24 of 24 | | | |
 
-All 192 get up. A sure hand is about 13 s quicker than an ordinary one; how much of that is the kept knock and how much his quicker thumb is not measured apart.
-On the page, by real touch, Normal and Easy, both ways up: up every time with the last version, 46 to 58 s (the fourth run, sideways on Easy, was still going when this was written; the version before it took 51 s there).
+Falls and tiles are a climb's average. All 240 get up.
+On the built page, by real touch, Normal and Easy, both ways up: up all four times, 48 to 49 s.
+
+## Changed after SCOUT-W7's and the lead's words (6 PM)
+- **The cracked tile is where he knocks on storey 2,** and the first ledge is plain. It is 88 px wide, wider than asked and toward the gap, so that a child has room to land. A knock counts even if the tile goes at once. It is whole again after 2.5 s.
+- **Nobody's thumb is still for 4 s.** It was 4.2 on Normal and 4.7 on Easy: the breath, his ride and the child's own delay. A storey's ride is now 0.6 s, not 1, and on Easy he is up 2.7 s after the tread at the latest.
+- **The wind is seen at once:** it bends Pokey, leaves and streaks go by, dust at his feet. 60 px a second on Normal, 45 on Easy.
+- **Five petals,** each over the way to the next thing. The page draws them itself: a gray toy's backdrop covers the game's own.
+- **Pokey has his light in the dark,** as his friend has.
+- **Who is who** is the first line on the page.
 
 ## Changed from the plan, and why
 - Once he has gone up from a storey its stone stays out: else a fall below him is for good.
 - The window shuts behind them, at once and not a breath later: in that breath Pokey, leaning on the spot to knock, would walk out through it. The worn spot is on the shutter.
 - A slim pole up the outer side instead of parapets of 30: two hops with the thumb held went clean over them.
 - The wind reaches past the ledge's end: a calm strip there was a place to stand off the face for ever.
-- His floor goes at 240 px a second, not 160, for the thumb that waits.
+- His floor goes at 400 px a second, not 160, for the thumb that waits.
 
 ## The tests
-`src/game/twoWays.test.ts`, 12 tests; 15 planted faults, all red (three got by at first; the tests were sharpened, and one line of code was not needed at all). `tools/difficulty/waysHand.ts` has the hands, `tools/testlink/waysplay.mjs` the thumb.
+`src/game/twoWays.test.ts`, 16 tests. 22 planted faults, all red in the end; five got by at first, and the tests were sharpened for them. `tools/difficulty/waysHand.ts` has the hands, `tools/testlink/waysplay.mjs` the thumb.
 My first Easy numbers were Normal's: the hands had never been on Easy. Seen because both rows were the same to the tenth.

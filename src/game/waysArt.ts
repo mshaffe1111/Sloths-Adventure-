@@ -34,8 +34,13 @@ export function drawHalo(g: G, x: number, y: number, inside: boolean): void {
   g.fillStyle = l; g.fillRect(x - 70, y - 112, 140, 140);
 }
 /** the dark he goes up in: a veil, and a bar of light through every hole a stone came out of, from below his feet to where it leads */
-export function drawDark(g: G, r: WaysLaid, d: { x0: number; x1: number; y0: number; y1: number }, s: WaysRun): void {
-  g.fillStyle = 'rgba(14, 15, 26, 0.42)'; g.fillRect(d.x0, d.y0, d.x1 - d.x0, d.y1 - d.y0);
+export function drawDark(g: G, r: WaysLaid, d: { x0: number; x1: number; y0: number; y1: number }, s: WaysRun, him: { x: number; y: number }): void {
+  // (it is thin round Pokey: he is the one the thumb looks for)
+  const dark = 'rgba(14, 15, 26, 0.42)', cx = him.x, cy = him.y - 44, R = 92, l = g.createRadialGradient(cx, cy, 34, cx, cy, R); l.addColorStop(0, 'rgba(14, 15, 26, 0)'); l.addColorStop(1, dark);
+  g.save(); g.beginPath(); g.rect(d.x0, d.y0, d.x1 - d.x0, d.y1 - d.y0); g.clip();
+  g.fillStyle = dark; g.beginPath(); g.rect(d.x0, d.y0, d.x1 - d.x0, d.y1 - d.y0); g.arc(cx, cy, R, 0, Math.PI * 2, true); g.fill();
+  g.fillStyle = l; g.beginPath(); g.arc(cx, cy, R, 0, Math.PI * 2); g.fill();
+  g.restore();
   r.stones.forEach((q, i) => {
     const o = s.stones[i].out; if (q.from !== 'left' || q.x0 !== d.x0 || o <= 0) return;
     const l = g.createLinearGradient(d.x0, 0, d.x1, 0); l.addColorStop(0, `rgba(255, 214, 150, ${0.5 * o})`); l.addColorStop(1, 'rgba(255, 214, 150, 0)');
@@ -113,6 +118,25 @@ export function drawWind(g: G, w: { x0: number; x1: number; floor: number; high:
     g.globalAlpha = 0.9 * Math.sin(u * Math.PI); g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + w.dir * 22, y - 5, x + w.dir * 46, y + 1); g.stroke();
   }
   g.globalAlpha = 1; g.lineCap = 'butt';
+}
+/** what the wind takes along: leaves over the whole ledge, before him and behind; and at his feet, while it has him, dust */
+export function drawSpray(g: G, w: { x0: number; x1: number; floor: number; high: number; dir: 1 | -1 }, t: number, him: { x: number; y: number }, has: number): void {
+  const L = w.x1 - w.x0 + 160, from = w.dir < 0 ? w.x1 + 70 : w.x0 - 70;
+  for (let k = 0; k < 7; k++) {
+    const u = (t * (0.62 + 0.05 * (k % 3)) + k * 0.29) % 1, x = from + w.dir * u * L, y = w.floor - 12 - ((k * 37) % (w.high - 24)) + Math.sin(t * 5 + k * 2) * 7;
+    g.save(); g.globalAlpha = Math.min(1, 5 * u, 5 * (1 - u)); g.translate(x, y); g.rotate(t * 7 + k); g.fillStyle = '#5c2c22'; g.beginPath(); g.ellipse(0, 0, 9, 5, 0, 0, 7); g.fill(); g.fillStyle = k % 2 ? '#f2b04a' : '#e2703c'; g.beginPath(); g.ellipse(0, 0, 7, 3.4, 0, 0, 7); g.fill(); g.restore();
+  }
+  if (has < 0.1 || Math.abs(him.y - w.floor) > 12) return;
+  g.fillStyle = '#fff4e0';
+  for (let k = 0; k < 5; k++) { const u = (t * 2.1 + k * 0.2) % 1; g.globalAlpha = 0.7 * (1 - u) * has; g.beginPath(); g.arc(him.x + w.dir * (6 + u * 58), him.y - 4 - 12 * u * ((k % 3) + 0.4), 3 + 4 * u, 0, 7); g.fill(); }
+  g.globalAlpha = 1;
+}
+/** a petal in its glow (a plain toy's backdrop lies over the game's own ones) */
+export function drawPetal(g: G, x: number, y: number, t: number): void {
+  const b = y + Math.sin(t * 2.2 + x) * 3, l = g.createRadialGradient(x, b, 4, x, b, 27); l.addColorStop(0, 'rgba(255, 236, 160, 0.95)'); l.addColorStop(0.6, 'rgba(255, 226, 140, 0.45)'); l.addColorStop(1, 'rgba(255, 226, 140, 0)');
+  g.fillStyle = l; g.fillRect(x - 28, b - 28, 56, 56);
+  g.save(); g.translate(x, b); g.rotate(0.35 + 0.12 * Math.sin(t * 1.7 + x)); g.fillStyle = '#7d2348'; g.beginPath(); g.moveTo(0, 14); g.bezierCurveTo(-17, 5, -14, -15, 0, -11); g.bezierCurveTo(14, -15, 17, 5, 0, 14); g.fill();
+  g.fillStyle = '#ef6f9f'; g.beginPath(); g.moveTo(0, 11.5); g.bezierCurveTo(-14, 4, -11.5, -12.5, 0, -8.5); g.bezierCurveTo(11.5, -12.5, 14, 4, 0, 11.5); g.fill(); g.strokeStyle = '#ffd0df'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(0, 8); g.lineTo(0, -5); g.stroke(); g.restore();
 }
 /** what his spear does to the wall: the stone's place in it bulges as he is at it */
 export const pushing = (s: WaysRun, i: number): boolean => s.push === i && !s.stones[i].pushed;

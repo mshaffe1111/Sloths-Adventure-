@@ -15,7 +15,7 @@ import { setDifficulty } from '../game/difficulty.ts';
 import { sound } from '../game/audio.ts';
 import type { WaysPiece } from '../game/pieces/waysPiece.ts';
 
-const BEFORE = 'Knock on the worn spot. Step on a face. He is always one breath late.', LINE = "You take that side. I'll race you.", AFTER = 'You\'re both up.';
+const WHO = 'You are Pokey. He is the stone sentry.', BEFORE = 'Knock on the worn spot. Step on a face. He is always one breath late.', LINE = "You take that side. I'll race you.", AFTER = 'You\'re both up.';
 interface Inside { pieces: Array<{ kind: string }>; gameTime: number; input: { state: Record<string, unknown> } }
 const SAID: Record<string, string> = { knock: 'knocks for stone #', kept: '(he is still on his way: kept)', out: 'stone # is out', tread: 'steps on face #', 'left it': 'the wind has him off the face', lifts: 'his floor goes up', there: 'he is there: #', shut: 'they have changed sides', gone: 'the tile is gone' };
 
@@ -86,6 +86,7 @@ export default function App() {
       {!begun && (
         <div className="ft-over">
           <div className="ft-card ft-first">
+            <p className="ft-who">{WHO}</p>
             <p>{BEFORE}</p>
             <button type="button" className="ft-again" onClick={() => { setBegun(true); start(); }}>Play</button>
           </div>
@@ -140,7 +141,7 @@ const CSS = `
 @media (orientation: landscape) { .ft-pick { grid-template-columns: 1fr 1fr; } }
 .ft-row { display: flex; gap: 8px; align-items: center; }
 .ft-over { position: absolute; inset: 0; z-index: 70; display: flex; align-items: center; justify-content: center; padding: 64px 12px 16px; background: rgba(217, 217, 222, 0.6); }
-.ft-first { display: grid; gap: 14px; justify-items: center; max-width: 320px; text-align: center; font-size: 18px; } .ft-first p { margin: 0; }
+.ft-first { display: grid; gap: 14px; justify-items: center; max-width: 320px; text-align: center; font-size: 18px; } .ft-first p { margin: 0; } .ft-first .ft-who { font-size: 15px; white-space: nowrap; }
 .ft .ft-again { min-height: 72px; padding: 0 28px; font-size: 20px; background: #fffbe8; }
 .ft-log { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 640px; max-height: 100%; }
 .ft-log pre { margin: 0; overflow: auto; flex: 1; min-height: 60px; white-space: pre-wrap; font: 13px/1.45 ui-monospace, monospace; user-select: text; -webkit-user-select: text; }

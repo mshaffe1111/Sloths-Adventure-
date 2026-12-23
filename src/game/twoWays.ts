@@ -18,8 +18,10 @@ import { SENTRY } from './sentryMan.ts';
 import type { Platform } from './types.ts';
 
 export const WAYS = {
-  /** his floor going up (px/s) */
-  lift: 240,
+  /** his floor going up (px/s): a storey in 0.6 s, so that a child who watches him come waits under 4 s in all, on Easy too */
+  lift: 400,
+  /** and he is up at most so long after the tread (s): on Easy, where the breath is longer, his floor goes that much before the breath is over. Not off a face to be held in the wind */
+  up: 2.7,
   /** a stone: how thick (px), how long it takes to come or go, how long it stays out (s) */
   thick: 30, slide: 0.4, out: 4,
   /** his spear against the stone: he stands this near the wall for it (px), and is at it so long before it moves (s) */
@@ -101,11 +103,20 @@ export function spotNear(r: WaysRow, him: Pick<Him, 'x' | 'y' | 'facing'>): numb
   return r.stones.findIndex((q) => Math.abs(q.spot.x - him.x) <= WAYS.spot && Math.abs(q.spot.floor - him.y) < 24 && him.facing === q.spot.looks);
 }
 
+/** a face trodden on sends his floor up so long after (s); its eyes open over that time */
+export const floorGoes = (r: WaysRow, i: number, easy: boolean): number => {
+  const q = r.treads[i], l = r.lifts.find((k) => k.through.slice(0, -1).includes(q.by))!, a = stand(r, q.by), b = stand(r, l.through[l.through.indexOf(q.by) + 1]);
+  return q.hold ? breathNow(easy) : Math.min(breathNow(easy), WAYS.up - (a.floor - b.floor) / WAYS.lift);
+};
+
 /** how fast the wind carries somebody who stands here (px/s, its sign the way) */
 export function windOn(r: WaysRow, x: number, y: number, grounded: boolean): number {
   const w = grounded ? r.winds?.find((q) => x > q.x0 && x < q.x1 && Math.abs(y - q.floor) < 12) : undefined;
   return !w || (w.dir < 0 ? x <= w.x0 + 30 : x >= w.x1 - 30) ? 0 : w.dir * w.speed;
 }
+
+/** the wind he is in, standing or in the air (it bends him; whom it carries off: windOn) */
+export const inWind = (r: WaysRow, x: number, y: number): WindRow | undefined => r.winds?.find((q) => x > q.x0 && x < q.x1 && y < q.floor + 12 && y > q.floor - q.high);
 
 /** one step of all of it */
 export function stepWays(r: WaysRow, s: WaysRun, dt: number, him: Him, easy: boolean, say: (w: WaysEvent, id: string) => void): void {
@@ -126,7 +137,7 @@ export function stepWays(r: WaysRow, s: WaysRun, dt: number, him: Him, easy: boo
     if (!f.done && on && Number.isNaN(f.heard)) { f.heard = 0; say('tread', q.id); } else if (!Number.isNaN(f.heard)) f.heard += dt;
     if (q.hold && !f.done && !Number.isNaN(f.heard) && f.heard < breath && !on) { f.heard = NaN; say('left it', q.id); }
     f.on = on;
-    const want = Number.isNaN(f.heard) || f.done ? 0 : Math.min(1, f.heard / breath) ** 2;
+    const want = Number.isNaN(f.heard) || f.done ? 0 : Math.min(1, f.heard / floorGoes(r, i, easy)) ** 2;
     f.eyes += Math.sign(want - f.eyes) * Math.min(Math.abs(want - f.eyes), dt * 2.5);
   });
   // ── the stones
@@ -154,7 +165,7 @@ export function stepWays(r: WaysRow, s: WaysRun, dt: number, him: Him, easy: boo
     if (asked >= 0 || called) s.idle = 0;
     const change = r.changes.find((c) => c.from === s.at && him.grounded && (him.x - c.past) * c.side > 0 && Math.abs(him.y - c.floor) < 40);
     const call = s.stones.findIndex((q, i) => r.stones[i].by === s.at && !Number.isNaN(q.heard) && q.heard >= (q.kept ? 0 : breath - walkTo - WAYS.push));
-    const up = r.treads.findIndex((q, i) => q.by === s.at && !s.treads[i].done && !Number.isNaN(s.treads[i].heard) && s.treads[i].heard >= breath);
+    const up = r.treads.findIndex((q, i) => q.by === s.at && !s.treads[i].done && !Number.isNaN(s.treads[i].heard) && s.treads[i].heard >= floorGoes(r, i, easy));
     if (call >= 0) { s.push = call; go('pushes'); say('pushes', r.stones[call].id); s.idle = 0; }
     else if (change) { go('changes'); s.idle = 0; say('changes', change.to); }
     else if (up >= 0) { s.treads[up].done = true; go('rides'); s.idle = 0; say('lifts', r.treads[up].id); }

@@ -4,7 +4,7 @@
  * 7-8 is laid by it. Its x and its heights h are the plan's: 640 wide, outside 0 to 300, the wall 300 to 340, inside 340 to 640; h up from the foot
  *
  *   1        he inside, Pokey outside: the stone, the ledge, the face, his lift
- *   2        the spot is out on a sill, and the way back from it is one cracked tile; at the top of it the wind blows him off the face, and he has to stay on it for one breath
+ *   2        the spot is over a cracked tile: knock, and be off; at the top of it the wind blows him off the face, and he has to stay on it for one breath
  *   window   they change sides, and it shuts: the next worn spot is on its shutter
  *   3        Pokey inside, he outside, two floors high: a knock while he is still on his way up is kept
  *   the top  he comes up beside the wall's end; Pokey hops over to him
@@ -34,14 +34,17 @@ export const WAYS_ROW: WaysRow = {
     { id: 'three', x0: x(560), x1: x(630), floor: y(720), by: 'out2' }, { id: 'four', x0: x(560), x1: x(630), floor: y(960), by: 'out3' },
   ],
   changes: [{ from: 'in2', to: 'out2', past: x(352), side: 1, floor: y(480), shut: { x0: x(300), x1: x(340), y: y(610) } }],
-  cracks: [{ x0: x(70), x1: x(150), y: y(240) }],
+  cracks: [{ x0: x(212), x1: x(300), y: y(240) }],
   starts: 'in0', ends: { stand: 'out4', near: 90 },
   // (only on the ledge with the face, and past its end: a strip without wind there was a place to stand off the face for ever)
   winds: [{ x0: x(0), x1: x(185), floor: y(480), high: 120, dir: -1, speed: 45 }],
   dark: { x0: x(340), x1: x(640), y0: y(1300), y1: y(480) },
 };
 
-export function waysToyLayout(_s: Setting): DirectLayout {
+/** the wind a third stronger on Normal (the lead, 6:01 PM) */
+export const waysRow = (s: Setting): WaysRow => (s === 'easy' ? WAYS_ROW : { ...WAYS_ROW, winds: WAYS_ROW.winds!.map((w) => ({ ...w, speed: 60 })) });
+
+export function waysToyLayout(s: Setting): DirectLayout {
   const style = 'moss_stone' as const, box = (a: number, b: number, top: number, thin?: number): Floor => ({ x0: x(a), x1: x(b), y: top, style, ...(thin ? { thin } : {}) });
   /** a ledge he comes up through; the wall between two heights */
   const ledge = (a: number, b: number, h: number) => box(a, b, y(h), 24), wall = (a: number, b: number, h0: number, h1: number) => box(a, b, y(h1), h1 - h0);
@@ -55,13 +58,15 @@ export function waysToyLayout(_s: Setting): DirectLayout {
         wall(300, 340, 0, 480), wall(300, 340, 610, 960), wall(640, 664, 0, 1300),
         // (a pole up the outer side, and one at the end of the top ledge: two hops with the thumb held carried him clean over a ledge and off it)
         wall(-14, 0, 216, 720), wall(86, 100, 936, 1200),
-        // outside: the first ledge up to the tile, the sill with the second spot, the second ledge, the last one
-        ledge(0, 70, 240), ledge(235, 300, 240), ledge(0, 150, 480), ledge(100, 225, 960),
+        // outside: the first ledge (over the gap from it the tile with the second spot), the second ledge, the last one
+        ledge(0, 150, 240), ledge(0, 150, 480), ledge(100, 225, 960),
         // inside, round his lift: floors at 240 and 480; then Pokey's landings and the sill with the last spot
         ledge(340, 460, 240), ledge(560, 640, 240), ledge(340, 460, 480), ledge(560, 640, 480), ledge(500, 640, 720), ledge(340, 390, 720), ledge(480, 640, 960),
       ],
       flags: [{ x: x(110), floor: G }],
-      ways: [WAYS_ROW],
+      // (a petal for each breath he has to wait: at the ledge's far end, a hop up, while the second stone is on its way; and after each face over the way to the next thing)
+      petals: ([[24, 240], [192, 240], [188, 480], [445, 720], [410, 960]] as const).map(([a, h], k) => ({ x: x(a), floor: y(h) - (k ? 52 : 74), n: 1 })),
+      ways: [waysRow(s)],
     }],
   };
 }

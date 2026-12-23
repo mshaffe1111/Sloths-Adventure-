@@ -10,11 +10,14 @@ import { WORLD_VIEW_H } from '../cameraFollow.ts';
 import { breathNow } from '../faceStone.ts';
 import type { Man } from '../sentryMan.ts';
 import { drawSentryMan, warmSentries } from '../sentryArt.ts';
-import { crackHolds, newWays, shutHolds, spotNear, stepWays, stoneHolds, windOn, type Him, type WaysEvent, type WaysLaid, type WaysRun } from '../twoWays.ts';
-import { drawCrack, drawDark, drawFloorFace, drawHalo, drawShutter, drawLift, drawSpot, drawStone, drawTower, drawWind, pushing } from '../waysArt.ts';
+import { crackHolds, newWays, shutHolds, inWind, spotNear, stepWays, stoneHolds, windOn, type Him, type WaysEvent, type WaysLaid, type WaysRun } from '../twoWays.ts';
+import { drawHeroSloth } from '../vectorArt.ts';
+import { drawCrack, drawDark, drawFloorFace, drawHalo, drawPetal, drawShutter, drawLift, drawSpot, drawStone, drawTower, drawSpray, drawWind, pushing } from '../waysArt.ts';
 
 /** the picture opens this wide for the tower, times the usual upright one */
 const WIDE = 1.7;
+/** the wind bends him so far (of his height, sideways), and this fast (a second) */
+const BEND = 0.27, BENDS = 6;
 /** how high on the wall a paw knocks (px over his feet) */
 const PAW = 46;
 
@@ -26,10 +29,12 @@ export class WaysPiece implements StagePiece {
   private men: Man[];
   private floors: Array<{ lifts: Platform[]; stones: Platform[]; cracks: Platform[]; shuts: Array<Platform | undefined> }> = [];
   private hit = false;
+  /** how far the wind bends him now: -1 to 1, its sign the way */
+  bent = 0;
   private readonly rung: number[][];
   private readonly box = { x0: 0, y0: 0, x1: 0, y1: 0, wide: WIDE };
   private step_ = 0;
-  constructor(readonly rows: readonly WaysLaid[], private readonly out: { x: number; y: number }) { this.runs = rows.map(newWays); this.men = rows.map((r, i) => this.man(r, i)); this.rung = rows.map((r) => r.stones.map(() => NaN)); warmSentries(); }
+  constructor(readonly rows: readonly WaysLaid[], private readonly out: { x: number; y: number }, private readonly petals: ReadonlyArray<{ type: string; x: number; y: number; collected: boolean }> = []) { this.runs = rows.map(newWays); this.men = rows.map((r, i) => this.man(r, i)); this.rung = rows.map((r) => r.stones.map(() => NaN)); warmSentries(); }
   settle() { warmSentries(); }
   private man(_r: WaysLaid, i: number): Man { const s = this.runs[i]; return { row: { x: s.x, floor: s.y, flower: true }, x: s.x, y: s.y, face: s.face, phase: 'awake', t: 0, eyes: 1, moss: 0, down: 0, looksDown: false, goes: false, gone: 0, dust: 0, gift: null, given: false }; }
   /** the thick wall, from its outer face to its inner one: what they push at from each side */
@@ -50,6 +55,8 @@ export class WaysPiece implements StagePiece {
 
   step(dt: number, host: PieceHost) {
     this.find(host);
+    const w = this.rows.map((r) => inWind(r, host.player.x, host.player.y)).find(Boolean), bend = w ? w.dir : 0;
+    this.bent += Math.sign(bend - this.bent) * Math.min(Math.abs(bend - this.bent), dt * BENDS);
     const p = host.player, tap = (p.punching || p.kicking) && !this.hit, on = host.standingOnId;
     this.hit = !!(p.punching || p.kicking);
     this.rows.forEach((r, i) => {
@@ -88,6 +95,14 @@ export class WaysPiece implements StagePiece {
   }
   respawn(host: PieceHost) { this.find(host); this.runs = this.rows.map(newWays); this.men = this.rows.map((r, i) => this.man(r, i)); this.rows.forEach((_r, i) => this.sync(i)); }
 
+  /** in the wind he is bent from his feet up, and shaken (his shadow stays flat on the floor) */
+  drawHero(ctx: CanvasRenderingContext2D, host: PieceHost): boolean {
+    const p = host.player, b = this.bent;
+    if (Math.abs(b) < 0.02) return false;
+    ctx.save(); ctx.translate(p.x, p.y); ctx.transform(1, 0, -b * (BEND + 0.035 * Math.sin(host.t * 17) + 0.03 * Math.sin(host.t * 5.3)), 1, 0, 0); ctx.translate(-p.x, -p.y); drawHeroSloth(ctx, p, host.t); ctx.restore();
+    return true;
+  }
+
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     const v = host.view, y0 = v.y - 60, y1 = v.y + v.h + 60, p = host.player, breath = breathNow(host.easy);
     this.rows.forEach((r, i) => {
@@ -95,7 +110,9 @@ export class WaysPiece implements StagePiece {
       if (r.x1 + 60 < v.x || r.x0 - 60 > v.x + v.w || !f) return;
       const inner = r.lifts[0];
       if (layer === 'front') {
-        if (r.dark) drawDark(ctx, r, r.dark, s);
+        if (r.dark) drawDark(ctx, r, r.dark, s, p);
+        for (const w of r.winds ?? []) drawSpray(ctx, w, s.t, p, Math.abs(this.bent));
+        for (const c of this.petals) if (!c.collected && c.x > r.x0 && c.x < r.x1) drawPetal(ctx, c.x, c.y, s.t);
         // (over the dark: what he is to find. A spot on a window's shutter is there with the shutter)
         const near = p.grounded ? spotNear(r, p) : -1;
         r.stones.forEach((q, k) => { if (!s.stones[k].good && !r.changes.some((c, j) => c.shut && s.shut[j] < 1 && q.spot.floor === c.floor)) drawSpot(ctx, q.spot.looks > 0 ? q.x1 : q.x0, q.spot.floor - PAW, q.spot.looks, this.rung[i][k] / breath, near === k); });
@@ -114,6 +131,7 @@ export class WaysPiece implements StagePiece {
       });
       for (const w of r.winds ?? []) drawWind(ctx, w, s.t);
       drawHalo(ctx, s.x, s.y, s.x > this.wall(r)[1]);
+      if (p.x > this.wall(r)[1] && p.x < r.x1 && p.y > r.top - 340) drawHalo(ctx, p.x, p.y, false);
       const m = this.men[i], sits = s.doing === 'waits' && s.idle > 1.6 && !s.ended;
       if (!sits) { drawSentryMan(ctx, m, host.t); return; }
       // (he sits: his feet out of the picture, the floor's own line over them)
@@ -121,4 +139,4 @@ export class WaysPiece implements StagePiece {
     });
   }
 }
-export const WAYS_PIECE: PieceKind = { id: 'ways', start(stage) { return stage.ways?.length ? new WaysPiece(stage.ways, { x: stage.exitTotemX, y: stage.exitTotemY }) : null; } };
+export const WAYS_PIECE: PieceKind = { id: 'ways', start(stage) { return stage.ways?.length ? new WaysPiece(stage.ways, { x: stage.exitTotemX, y: stage.exitTotemY }, stage.collectibles.filter((c) => c.type === 'flower')) : null; } };

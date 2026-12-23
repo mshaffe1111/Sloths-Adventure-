@@ -8,8 +8,8 @@
 import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { newWays, stepWays, stoneHolds, WAYS, waysFaults, windOn, type Him, type WaysEvent, type WaysRow } from './twoWays.ts';
-import { TOWER, WAYS_ROW as ROW, WAYS_TOY } from './direct/waysHarness.ts';
+import { newWays, stepWays, stoneHolds, WAYS, waysFaults, floorGoes, inWind, windOn, type Him, type WaysEvent, type WaysRow } from './twoWays.ts';
+import { TOWER, WAYS_ROW as ROW, WAYS_TOY, waysRow } from './direct/waysHarness.ts';
 import { breathNow } from './faceStone.ts';
 import { RealPlay } from './realPlay.ts';
 import { climbTower, onTower, pieceOf } from '../../tools/difficulty/waysHand.ts';
@@ -106,6 +106,47 @@ test('a knock while he is still on his way up is kept: he answers as soon as he 
   p.run(8, { x: x(500), y: y(960) });
   assert.ok(p.at('out', 'D') - p.at('there', 'out3') < 1.1, `${(p.at('out', 'D') - p.at('there', 'out3')).toFixed(2)} s after he came`);
   assert.equal(p.s.at, 'out4', 'and up again, for the face that was trodden on meanwhile');
+});
+
+test('the spot over the tile: a knock from it counts though the tile goes; it is whole again in time to knock again, and never comes back into Pokey', () => {
+  const p = play(), q = ROW.stones[1].spot, c = ROW.cracks[0];
+  assert.ok(q.x > c.x0 && q.x < c.x1 && q.floor === c.y, 'the spot is on the tile');
+  p.tread(0); p.run(6, { x: x(100), y: y(0) });
+  p.run(WAYS.crack + 0.1, { x: q.x, y: q.floor, facing: 1, pushes: true, crack: 0 });
+  assert.deepEqual([p.n('knock', 'B'), p.n('gone')], [1, 1]);
+  p.run(WAYS.whole + 1, { x: q.x, y: c.y + 40, grounded: false });
+  assert.equal(p.n('whole'), 0, 'he is in the place of it');
+  p.run(0.2, { x: x(100), y: y(240), grounded: true });
+  assert.deepEqual([p.n('whole'), stoneHolds(p.s, 1)], [1, true]);
+});
+
+test('he is up at most 2.7 s after a tread, both settings; off the face in the wind only when it was held for the whole breath', () => {
+  for (const easy of [false, true]) {
+    const p = play(ROW, easy);
+    p.tread(0); p.run(5, { x: x(100), y: y(0) });
+    const up = p.at('there', 'in1') - p.at('tread', 'one');
+    assert.ok(up > breathNow(false) && up < WAYS.up + 0.1, `${easy ? 'Easy' : 'Normal'}: ${up.toFixed(2)} s`);
+    assert.equal(floorGoes(ROW, 1, easy), breathNow(easy));
+  }
+  assert.equal(floorGoes(ROW, 0, false), breathNow(false), 'on Normal his floor goes a breath later, not sooner');
+});
+
+test('NOBODY WAITS LONG: the child who only watches never has his thumb still for 4 s, both settings', () => {
+  for (const easy of [false, true]) for (const stops of [false, true]) for (const seed of [1, 2, 3, 4]) { const q = climbTower('child', seed, easy, 0, 240, stops); assert.ok(q.still <= 4, `${q.still} s at ${q.stillAt}`); }
+});
+
+test('the wind: a third stronger on Normal; it bends him as soon as he is in it, in the air too, and lets him go outside it', () => {
+  const [n, e] = (['normal', 'easy'] as const).map((k) => waysRow(k).winds![0].speed);
+  assert.ok(Math.abs(n / e - 4 / 3) < 0.01, `${n} and ${e}`);
+  assert.ok(inWind(ROW, x(90), y(480)) && inWind(ROW, x(90), y(540)) && !inWind(ROW, x(90), y(240)) && !inWind(ROW, x(90), y(620)) && !inWind(ROW, x(250), y(480)));
+  onTower(false, () => {
+    const sim = new RealPlay(WAYS_TOY, 1), w = pieceOf(sim);
+    sim.stand(x(100), y(480)); for (let k = 0; k < 9; k++) sim.frame({});
+    assert.ok(w.bent < -0.9, `${w.bent}`);
+    sim.stand(x(100), y(240)); for (let k = 0; k < 9; k++) sim.frame({});
+    assert.equal(w.bent, 0);
+  });
+  for (const easy of [false, true]) onTower(easy, () => assert.equal(pieceOf(new RealPlay(WAYS_TOY, 1)).rows[0].winds![0].speed, easy ? e : n, 'the stage has its own setting\'s wind'));
 });
 
 test('both up: only the two of them side by side, for a breath', () => {

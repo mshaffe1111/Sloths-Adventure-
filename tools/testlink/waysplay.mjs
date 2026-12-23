@@ -45,7 +45,7 @@ for (const [name, width, height] of [['upright', 390, 844], ['sideways', 844, 39
           if (q.h < 20) { if (q.out[0]) { await once('2-stone'); await goTo(165); await hop(240); } else if (called(0)) { if (Math.abs(q.x - 165) > 20) await goTo(165); await wait(60); } else { await goTo(262); await push(1); } }
           else if (on(200, 300, 125)) await hop(108);
           else if (on(0, 150, 240)) { if (!q.trod[0]) await goTo(45); else if (q.at === 'in0') { if (q.x > 70) await goTo(45); await wait(60); } else if (q.out[1]) { await goTo(126); await hop(245); } else if (called(1)) { if (q.x > 70) await goTo(40); await wait(60); } else { await goTo(126); await hop(262); } }
-          else if (on(235, 300, 240)) { if (!called(1)) await push(1); else { await wait(700); await hop(45); } }
+          else if (on(212, 300, 240)) { if (!called(1)) await push(1); else await hop(60); }
           else if (on(200, 300, 365)) await hop(105);
           else if (on(0, 150, 480)) { if (!q.done[1]) { if (q.x < 98) await lean(1); else { await lean(0); if (q.eyes > 0.4) await once('3-wind'); } await wait(10); } else { await goTo(130); await hop(262); } }
           else if (on(225, 340, 480)) await goTo(470);
