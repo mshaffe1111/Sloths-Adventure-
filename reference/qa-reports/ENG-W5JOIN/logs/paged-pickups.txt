@@ -1,0 +1,35 @@
+TAP version 13
+# Subtest: no pickup sits inside a platform or on top of another, in the shipped layouts and in random ones
+ok 1 - no pickup sits inside a platform or on top of another, in the shipped layouts and in random ones
+  ---
+  duration_ms: 35024.580787
+  type: 'test'
+  ...
+# Subtest: the validator turns down a pickup inside a platform, two on top of each other, and one out in the margin
+ok 2 - the validator turns down a pickup inside a platform, two on top of each other, and one out in the margin
+  ---
+  duration_ms: 85.772148
+  type: 'test'
+  ...
+# Subtest: no animal patrols within the clear approach of the start, a flag or the exit
+ok 3 - no animal patrols within the clear approach of the start, a flag or the exit
+  ---
+  duration_ms: 21134.349486
+  type: 'test'
+  ...
+# Subtest: the validator judges a kit sweeper by the stretch its eye crosses: never over the start or the shrine; a flag in it is fair
+ok 4 - the validator judges a kit sweeper by the stretch its eye crosses: never over the start or the shrine; a flag in it is fair
+  ---
+  duration_ms: 75.256975
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 57864.224377
+EXIT 0 (59 s)

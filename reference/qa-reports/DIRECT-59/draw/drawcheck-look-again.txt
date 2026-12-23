@@ -1,0 +1,37 @@
+draw check: 5-9 at q0, upright and sideways, 4 spots each
+[land 04:45:36] 5-9 land 39s 4 spots, 32 counted frames, 213 sites 
+[port 04:45:36] 5-9 port 38s 4 spots, 32 counted frames, 193 sites 
+
+✓ 5-9 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 5.33 (limit 7.5)
+    drawImageCalls 100.00 (limit 400)
+    fillStrokeCalls 308.00 (limit 1800)
+    clips 1.00 (limit 19)
+    shrunkOver2_5x 4.75 (limit 32)
+  note shrunkOver2_5x 4.75 at spot 3 (x 6715) (reported; fails over 32)
+      src/game/w5Art.ts:65 (drawW5) 0.94/frame  | else ctx.drawImage(img!, f.x, f.y, f.w, f.h, -w / 2, -h, w, h);
+      src/game/sheetBake.ts:127 (drawSheet) 0.50/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.25/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/w5PadsLook.ts:102 (drawWebPiece) 0.25/frame  | ctx.drawImage(cv, -f.w / 2 - PAD, -f.h / 2 - PAD, f.w + PAD * 2, f.h + PAD * 2);
+✓ 5-9 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 5.69 (limit 7.5)
+    drawImageCalls 164.00 (limit 400)
+    fillStrokeCalls 456.00 (limit 1800)
+    clips 5.00 (limit 19)
+    shrunkOver2_5x 22.75 (limit 32)
+  note shrunkOver2_5x 22.75 at spot 3 (x 6715) (reported; fails over 32)
+      src/game/w5Art.ts:65 (drawW5) 3.75/frame  | else ctx.drawImage(img!, f.x, f.y, f.w, f.h, -w / 2, -h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.75/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/sheetBake.ts:127 (drawSheet) 0.56/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.50/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/w5Art.ts:445 (drawW5Part) 0.50/frame  | ctx.drawImage((sheet === 2 ? imgTop : sheet ? imgB : img)!, r[0], r[1], r[2], r[3], x, y, 
+
+played 2 of 2 asked (scenario x orientation)
+
+PASS (60 s; raw results in /tmp/drawcheck-zmRpIj)

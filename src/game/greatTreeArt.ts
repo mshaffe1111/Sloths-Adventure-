@@ -6,6 +6,7 @@
  */
 import { nightWood, woodKey, type WoodLight } from './w5NightWood.ts';
 import { canvasLost } from './canvasLost.ts';
+import { backdropBox, type Backdrop } from './backdrop.ts';
 const URLS = {
   greatTree: new URL('../assets/w5tree/w5-greattree.webp', import.meta.url).href,
   treeArch: new URL('../assets/w5tree/w5-treearch.webp', import.meta.url).href,
@@ -57,6 +58,15 @@ export const TRUNK_SOLID: ReadonlyArray<readonly [number, number]> = [
 ];
 /** px of the picture kept clear of the run's ends: smoothing mixes a pixel with its neighbours */
 const TRUNK_IN = 2;
+/** the picture's width (px): what the table's columns are of */
+const TREE_PX = 1056;
+/** the trunk's own wood at a world height, [x0, x1], off the table alone (limbLine.ts: what a limb may grow from); null: no great tree there */
+export function trunkAt(rows: readonly Backdrop[], y: number): readonly [number, number] | null {
+  const b = rows.find((q) => q.kind === 'greatTree');
+  if (!b) return null;
+  const box = backdropBox(b), i = Math.floor(((y - box.y) / box.h) * TRUNK_SOLID.length), r = TRUNK_SOLID[Math.min(TRUNK_SOLID.length - 1, i)];
+  return i < 0 || y > b.floor + 40 ? null : [box.x + (r[0] / TREE_PX) * box.w, box.x + (r[1] / TREE_PX) * box.w];
+}
 type Box = { x: number; y: number; w: number; h: number };
 type Span = { x0: number; x1: number; y0: number; y1: number };
 /** the biggest upright box of the view (world px) that the solid trunk covers; null: none, or the picture is not in */

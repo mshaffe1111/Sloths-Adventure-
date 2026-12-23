@@ -54,7 +54,11 @@ function frame(ctx: CanvasRenderingContext2D, n: ChairFrame, x: number, b: numbe
   const sx = o.sx ?? 1;
   const lay = (ps: readonly Part[] = []) => { for (const [sheet, r, [px, up, w, h]] of ps) ok = drawW5Part(ctx, sheet, r, px * sx, -up, w * sx, h) && ok; };
   lay(f.parts);
+  // (a polite armchair's frame is stiff wood: as it bobs and crouches on the floor only its cushions give, so the top he may land on stays where it is)
+  const stiff = f.wood === 'politeBack' && n !== 'followHop' && tall !== 1;
+  if (stiff) { ctx.save(); ctx.scale(1 / (2 - tall), 1 / tall); }
   if (f.wood) ok = drawWood(ctx, f.wood, 0, 0, o.h) && ok;
+  if (stiff) ctx.restore();
   lay(f.over);
   ctx.restore();
   return ok;
@@ -70,24 +74,25 @@ export function chairFrame(c: ChairState, card = false): ChairFrame {
 
 /** a chair: its frame, bobbing on the room's one beat (never while it is furniture); its HOP: a crouch as the beat comes, up with a tilt back
  *  and over with a tilt forward, a settle as it lands; its shadow on the floor, smaller and fainter as it rises; and the wobble of one caught
- *  mid-hop. `hops`: it will hop on the beat that is coming */
-export function drawFollower(ctx: CanvasRenderingContext2D, c: ChairState, floor: number, t: number, o: { card?: boolean; hops?: boolean } = {}): void {
-  const n = chairFrame(c, o.card), air = c.phase === 'hop', beat = beatAt(t).u;
+ *  mid-hop. `hops`: it will hop on the beat that is coming. `stood`: he is on its wooden back: it stands up straight and holds still, so the wood is where
+ *  his feet are (it bobbed, bowed and crouched under him: the wood up to 16 px below him; floorsee, 12-22) */
+export function drawFollower(ctx: CanvasRenderingContext2D, c: ChairState, floor: number, t: number, o: { card?: boolean; hops?: boolean; stood?: boolean } = {}): void {
+  const n = o.stood ? 'followStand' : chairFrame(c, o.card), air = c.phase === 'hop', beat = beatAt(t).u;
   const u = air ? Math.min(1, c.t / CHAIRS.hopT) : 0, rise = Math.sin(u * Math.PI);
   const k = c.hop === 'sheepish' ? 0.35 : c.hop === 'turn' ? 0.6 : 1;
   const beside = c.phase === 'beside' ? 1 : air && c.hop === 'out' ? 1 - u : air && c.hop === 'sorry' ? u : 0;
   const up = CHAIRS.beside * beside, live = !air && c.pose === 0 && c.away > 0;
   let tall = 1, rot = 0;
-  if (air) {
+  if (o.stood) { /* (still) */ } else if (air) {
     // (which way it goes against the way it faces: a hop back tilts the other way)
     const way = Math.sign(c.to - c.from) * c.face;
     tall = 1 + 0.08 * rise * k;
     rot = way * k * 0.17 * (u < 0.5 ? -Math.sin(u * 2 * Math.PI) : Math.sin((u - 0.5) * 2 * Math.PI));
   } else if (live) tall = 1 - 0.04 * Math.max(0, Math.cos(beat * 2 * Math.PI));
-  if (live && o.hops && beat > 0.8) tall *= 1 - 0.16 * Math.sin(((beat - 0.8) / 0.2) * (Math.PI / 2));
-  if (!air && c.phase === 'stand' && c.t < 0.28) tall *= 1 - 0.15 * Math.cos((c.t / 0.28) * Math.PI * 1.5) * (1 - c.t / 0.28);
+  if (!o.stood && live && o.hops && beat > 0.8) tall *= 1 - 0.16 * Math.sin(((beat - 0.8) / 0.2) * (Math.PI / 2));
+  if (!o.stood && !air && c.phase === 'stand' && c.t < 0.28) tall *= 1 - 0.15 * Math.cos((c.t / 0.28) * Math.PI * 1.5) * (1 - c.t / 0.28);
   // (caught: it teeters for a moment, then holds its breath)
-  if (!air && c.pose && c.t < 0.7) rot += Math.sin(c.t * 26) * 0.09 * (1 - c.t / 0.7);
+  if (!o.stood && !air && c.pose && c.t < 0.7) rot += Math.sin(c.t * 26) * 0.09 * (1 - c.t / 0.7);
   groundShadow(ctx, c.x, floor + 2 - up, (CHAIRS.w / 2 + 4) * (1 - 0.42 * rise * k), 7 * (1 - 0.4 * rise * k), 0.4 * (1 - 0.3 * rise * k));
   frame(ctx, n, c.x, floor + CHAIR_FOOT - up - CHAIRS.arc * rise * k, { flip: c.face < 0, tall, rot });
 }

@@ -10,11 +10,11 @@ import { CHAIRS, DINING } from './w5Chairs.ts';
 type G = CanvasRenderingContext2D;
 const GRAIN = [686, 960, 66, 110] as const, LINE = '#2d1812', RES = 3;
 /** the woods: over the grain, its light and its shade */
-const OAK = { over: '#d8803c', hi: 'rgba(255, 214, 150, 0.6)', lo: 'rgba(70, 26, 16, 0.5)' }, FAR = { ...OAK, over: '#8f5230' };
+export const OAK = { over: '#d8803c', hi: 'rgba(255, 214, 150, 0.6)', lo: 'rgba(70, 26, 16, 0.5)' }, FAR = { ...OAK, over: '#8f5230' };
 type Path = () => void;
 
 /** a wooden part: its shape filled with the painted grain, coloured, lit from the left, and lined */
-function wood(g: G, path: Path, box: readonly [number, number, number, number], w = OAK, line = 1.8): void {
+export function wood(g: G, path: Path, box: readonly [number, number, number, number], w = OAK, line = 1.8): void {
   const [x, y, bw, bh] = box, img = w5Sheet();
   g.save();
   g.beginPath(); path(); g.clip();
@@ -29,7 +29,7 @@ function wood(g: G, path: Path, box: readonly [number, number, number, number], 
   g.beginPath(); path(); g.lineWidth = line; g.lineJoin = 'round'; g.strokeStyle = LINE; g.stroke();
 }
 const rect = (g: G, x: number, y: number, w: number, h: number, r = 1.5): Path => () => { g.roundRect(x, y, w, h, r); };
-const stroke = (g: G, col: string, w: number, path: Path) => { g.beginPath(); path(); g.strokeStyle = col; g.lineWidth = w; g.lineCap = 'round'; g.lineJoin = 'round'; g.stroke(); };
+export const stroke = (g: G, col: string, w: number, path: Path) => { g.beginPath(); path(); g.strokeStyle = col; g.lineWidth = w; g.lineCap = 'round'; g.lineJoin = 'round'; g.stroke(); };
 
 /** the flat worn top he stands on: its upper edge exactly at `up`, its two ends rolled over */
 function cap(g: G, x0: number, x1: number, up: number): void {
@@ -111,7 +111,7 @@ function cushion(g: G, U: number, front: 0 | 1): void {
 }
 
 /** a turned leg `h` tall, `w` at its widest, its foot's middle at x: a block, rings, a long vase, a ball foot */
-function leg(g: G, x: number, h: number, w: number, tone = OAK): void {
+export function leg(g: G, x: number, h: number, w: number, tone = OAK): void {
   const R: ReadonlyArray<readonly [number, number]> = h > 34
     ? [[0, 0.34], [0.03, 0.5], [0.08, 0.5], [0.11, 0.28], [0.15, 0.42], [0.18, 0.3], [0.42, 0.42], [0.6, 0.5], [0.72, 0.34], [0.75, 0.52], [0.79, 0.52], [0.82, 0.36], [0.84, 0.5], [1, 0.5]]
     : [[0, 0.32], [0.08, 0.46], [0.2, 0.46], [0.28, 0.28], [0.6, 0.5], [0.74, 0.34], [0.8, 0.5], [1, 0.5]];

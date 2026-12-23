@@ -5,6 +5,7 @@
  * Everything a row remembers is its one state (newX), on its own clock, so restartRoom puts any row back to a fresh start in one call and lets
  * go of him: out from under a cloth, awake.
  */
+import { BUTLER_BOX, butlerBox, type DangerBox } from './w5Kit.ts';
 import type { Collectible, InputState, Platform, PlayerState as Player } from './types.ts';
 import type { W5Host } from './w5Play.ts';
 import { isStill } from './patience.ts';
@@ -20,7 +21,7 @@ import {
   rudeMoment, stepCamp, stepCloth, stepCupper, stepPourer, stepThirsty, stepTug, THIRST, TUG, tugOut, tugShows, drawerSpan,
   type CampState, type ClothState, type CupperState, type Pourer, type PourerState, type RudeRows, type ThirstyState, type Tug, type TugState,
 } from './w5Rude.ts';
-import { BOUGH, boughPic, drawChina, drawCloth, drawHang, drawHotDrop, drawLeafRun, drawRude, drawTag, drawTailTip, tablePic, TEA, warmRude } from './w5RudeLook.ts';
+import { underPic, drawChina, drawCloth, drawLimb, limbPic, drawHotDrop, drawLeafRun, drawRude, drawTag, drawTailTip, tablePic, TEA, warmRude } from './w5RudeLook.ts';
 
 /** what W5Play hands on each frame; `miss`: a room (5-9) takes a set-back itself (ROOM-RESTART rule 5) */
 export type RudeHost = W5Host & { miss?: (why: string) => boolean };
@@ -368,6 +369,18 @@ export class RudePlay {
     }
   }
 
+  /** what is live now and must be seen (W5Play.guideDangers): each pouring butler where he stands on his bough, what he pours from its tip to where it
+   *  falls, and a cup held out */
+  dangers(out: DangerBox[]): void {
+    (this.w.pourers ?? []).forEach((b, i) => {
+      const s = this.pourers[i], far = s.x + b.side * (POUR.spoutOut + BUTLER_BOX.half);
+      out.push({ x0: Math.min(s.x, far), x1: Math.max(s.x, far), y0: b.perch - BUTLER_BOX.up, y1: b.perch - BUTLER_BOX.foot });
+      // (over a rail he pours at one place, whoever comes: that stays clear from the start, so no card has to move as he tips)
+      if (b.rail || s.phase === 'tip' || s.phase === 'pour') out.push({ x0: s.x - POUR.half - 6, x1: s.x + POUR.half + 6, y0: b.perch - POUR.spoutUp, y1: b.rail ? this.underPour(b, s.x, this.player) : b.y });
+    });
+    (this.w.cuppers ?? []).forEach((b, i) => { if (this.cuppers[i].phase === 'offer') out.push(butlerBox(b)); });
+  }
+
   // ───────────────────────────── drawing ─────────────────────────────
 
   /** where Dot is on an errand (null: by him, the guide's own), and how she looks */
@@ -479,6 +492,8 @@ export class RudePlay {
       const s = this.cloths[i], wd = c.x1 - c.x0;
       const bare = this.pic(i, false);
       // (the wood shows once the cloth is off, and under the hem while he is in it)
+      const under = s.off ? null : (this.pics.get(`u${i}`) ?? underPic(wd));
+      if (under) { this.pics.set(`u${i}`, under); ctx.drawImage(under, c.x0, c.y - CLOTH.up - 8, wd, CLOTH.up + 8); }
       if (bare && s.off) ctx.drawImage(bare, c.x0, c.y - CLOTH.up - 8, wd, CLOTH.up + 8);
       if (s.off) drawRude(ctx, 'clothHeap', c.x0 - 52, c.y + 1);
       const bump = this.under === i && p ? p.x : null;
@@ -501,12 +516,10 @@ export class RudePlay {
     (w.pourers ?? []).forEach((b, i) => {
       const s = this.pourers[i], bx = boughSpan(b).x0, bw = boughSpan(b).x1 - bx;
       if (bx < view.x1 && bx + bw > view.x0) {
-        const q = this.pics.get(`p${i}`) ?? boughPic(bw);
+        const q = this.pics.get(`p${i}`) ?? limbPic(bw);
         if (q) {
           this.pics.set(`p${i}`, q);
-          // (over a gap nothing holds his bough but silk: two threads up out of sight)
-          if (b.rail) for (const at of [0.16, 0.84]) drawHang(ctx, bx + bw * at, b.perch - 2, Math.max(460, b.perch - (view.y0 ?? 0) + 60));
-          ctx.drawImage(q, bx, b.perch - BOUGH.top, bw, BOUGH.h);
+          drawLimb(ctx, q, bx, b.perch, bw, view.y0 ?? b.perch - 700, view);
         }
       }
       if (!vis(s.x)) return;
@@ -552,10 +565,12 @@ export class RudePlay {
       if (s.phase !== 'pour') return;
       const c = this.w.cloths?.find((q, k) => Math.abs(q.y - b.y) < 1 && s.x > q.x0 && s.x < q.x1 && !(this.under === k && p && Math.abs(p.x - s.x) < 40));
       // (over a rail: down to the tray going by under it, or his back, low on it; else to the water)
-      const foot = b.rail ? this.underPour(b, s.x, p) : c ? c.y - CLOTH.up : b.y;
+      const on = b.rail ? this.underPour(b, s.x, p) : c ? c.y - CLOTH.up : b.y;
+      // (a drop of World 5's goes down into mist, no water to see: a pour that meets nothing falls on down it, out of sight, and splashes on nothing)
+      const gone = !!b.rail && on >= b.rail.fall, foot = gone ? on + 260 : on;
       const u = Math.min(1, s.t / (b.rail ? 0.3 : 0.16)), hot = b.hot;
       drawRude(ctx, 'teaStream', s.x, top + (foot - top) * u, { h: (foot - top) * u, t, flip: b.side < 0, hot });
-      if (u >= 1) drawRude(ctx, 'teaSplash', s.x, foot, { t, hot });
+      if (u >= 1 && !gone) drawRude(ctx, 'teaSplash', s.x, foot, { t, hot });
       if (u >= 1 && b.rail && p && this.leaf > 0.5 && Math.abs(p.x - s.x) < LEAF.w * 0.42) drawLeafRun(ctx, p.x, p.y - LEAF.up, LEAF.w, !!hot, t);
     });
     const d = this.dotAt(t);
