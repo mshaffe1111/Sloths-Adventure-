@@ -100,10 +100,11 @@ export const WAYS: readonly WaysRow[] = [
 /** A BOUGH THAT BENDS: from `a` to `b` (along the storey), its height through the points given, laid as short floors each at most BEND over the
  *  last. A floor under 50 px deep has no side: he walks up onto one 14 px higher at most, and at any more he walks in under it and drops a
  *  storey (engine.ts WALL_H; tried at every height, 12-22). So the road's height changes by bends like this or across a break he can see */
+/** (never level with the road it comes up to: a last sliver at the road's own height is a floor nobody is ever found standing on) */
 const BEND = 4;
 const bend = (...pts: Array<readonly [number, number]>): Seg[] => pts.slice(1).flatMap(([b, h1], i) => {
   const [a, h0] = pts[i], n = Math.max(1, Math.ceil(Math.abs(h1 - h0) / BEND));
-  return Array.from({ length: n }, (_, k) => [Math.round(a + ((b - a) * k) / n), Math.round(a + ((b - a) * (k + 1)) / n), Math.round(h0 + ((h1 - h0) * (k + 1)) / n)] as const);
+  return Array.from({ length: n }, (_, k) => [Math.round(a + ((b - a) * k) / n), Math.round(a + ((b - a) * (k + 1)) / n), Math.round(h0 + ((h1 - h0) * (k + 1)) / (n + 1))] as const);
 });
 /** HOW THE TREE GROWS: the wood under a storey's floors, by one rule. `trunk`: the trunk's two edges along the storey. A road over the trunk grows
  *  out of its face; one further out comes out from under it on a limb of its own, lower the further it goes, so the limbs of a side fan out
@@ -362,7 +363,7 @@ export function build57(s: Setting): { layout: DirectLayout; marks: Marks57 } {
   // 8 THE TURN AND THE CAMP: storey 3's picture; the ledge would have taken him over the camp. The net down behind the sleepers, or the vine
   //   up and over them, and down to the empty chair in the bowl of the bough. No petals here
   storey('8 the camp', 2600,
-    [[0, 240, -12], ...bend([240, -12], [340, 0]), [340, 910, 0], [910, 1040, -206], ...bend([1040, -206], [1110, -230]), [1110, 1690, -230], ...bend([1690, -230], [1760, -206]), [1760, 1880, -206], ...bend([1965, -190], [2370, 0]), [2370, 2600 + OUT_LEFT - 60, 0]],
+    [[0, 240, -12], ...bend([240, -12], [340, 0]), [340, 910, 0], [910, 1020, -206], ...bend([1020, -206], [1110, -230]), [1110, 1690, -230], ...bend([1690, -230], [1760, -206]), [1760, 1880, -206], ...bend([1965, -190], [2370, 0]), [2370, 2600 + OUT_LEFT - 60, 0]],
     [[907, 1150, 210], [254, 790, 300], [870, 1150, 310], [1115, 1210, 90]],
     (q) => {
       marks.bell = { x: q.x(1380), y: q.y(-230) - 150 };

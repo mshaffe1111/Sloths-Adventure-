@@ -1,0 +1,28 @@
+draw check: 4-9 at q0, upright and sideways, 4 spots each
+[land 04:07:38] 4-9 land 36s 4 spots, 32 counted frames, 63 sites 
+[port 04:07:41] 4-9 port 38s 4 spots, 32 counted frames, 68 sites 
+
+✓ 4-9 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 5.73 (limit 7.5)
+    drawImageCalls 142.13 (limit 400)
+    fillStrokeCalls 10.00 (limit 1800)
+    clips 8.00 (limit 19)
+    shrunkOver2_5x 0.00 (limit 32)
+✓ 4-9 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 4.71 (limit 7.5)
+    drawImageCalls 131.38 (limit 400)
+    fillStrokeCalls 10.00 (limit 1800)
+    clips 9.00 (limit 19)
+    shrunkOver2_5x 1.00 (limit 32)
+  note shrunkOver2_5x 1.00 at spot 1 (x 13242) (reported; fails over 32)
+      src/game/w4FallsArt.ts:48 (blit) 0.50/frame  | ctx.drawImage(img!, f.x, sy, f.w, sh, 0, dy, w, dh);
+
+played 2 of 2 asked (scenario x orientation)
+
+PASS (69 s; raw results in /tmp/drawcheck-9dNZBs)
