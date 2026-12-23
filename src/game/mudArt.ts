@@ -14,6 +14,7 @@ export const MUD_FRAMES = {
   bubble: { w: 26, h: 26, n: 1, what: 'a mud bubble swelling before it pops' },
   crab: { w: 88, h: 75, n: 11, what: 'a very cross crab: 7 of its walk, 4 snapping at him (Matt\'s own)' },
   spoon: { w: 22, h: 64, n: 1, what: 'a big wooden soup spoon, muddy' },
+  print: { w: 27, h: 13, n: 1, what: 'his small footprint pressed in wet mud, from low beside it: a pad and three claw marks ahead of it, walking right; dark and wet inside, a lit rim at its near edge' },
   lunch: { w: 52, h: 46, n: 1, what: 'a packed lunch tied up in a checked cloth, its two ears up' },
 } as const;
 export type MudFrame = keyof typeof MUD_FRAMES;
@@ -66,10 +67,19 @@ export function warmMud(holds: Iterable<DigHolds | undefined>): void {
 }
 
 const INK = '#2e2119', CLAY = '#6f543f', WET = '#faf2e4';
-const PAINT: Record<'bubble' | 'spoon' | 'lunch', (g: G, w: number, h: number) => void> = {
+const PAINT: Record<'bubble' | 'print' | 'spoon' | 'lunch', (g: G, w: number, h: number) => void> = {
   bubble(g, w, h) {
     g.beginPath(); g.arc(w / 2, h / 2, w / 2 - 2, 0, 7); g.fillStyle = CLAY; g.fill(); g.strokeStyle = INK; g.lineWidth = 2.2; g.stroke();
     g.strokeStyle = WET; g.lineWidth = 2.4; g.lineCap = 'round'; g.beginPath(); g.arc(w / 2, h / 2, w / 2 - 6, 3.5, 4.7); g.stroke();
+  },
+  print(g, w, h) {
+    // (pressed in: the lit rim first, a hair lower, and the dark of the print over it)
+    const foot = (dy: number, ink: string) => {
+      g.fillStyle = g.strokeStyle = ink; g.lineCap = 'round';
+      g.beginPath(); g.ellipse(8, h / 2 + dy, 6.6, 3.9, 0, 0, 7); g.fill();
+      for (const [y, x, lw] of [[-4, 21, 2.3], [0, 24.4, 2.6], [4, 21, 2.3]] as const) { g.lineWidth = lw; g.beginPath(); g.moveTo(16, h / 2 + dy + y * 0.72); g.lineTo(x, h / 2 + dy + y); g.stroke(); }
+    };
+    foot(1.5, 'rgba(255, 240, 214, 0.62)'); foot(0, 'rgba(64, 40, 26, 0.86)');
   },
   spoon(g, w, h) {
     const m = w / 2;
@@ -100,6 +110,14 @@ export function stampMud(ctx: G, name: MudFrame, i: number, x: number, y: number
   if (sx < 0) { ctx.save(); ctx.translate(x, 0); ctx.scale(-1, 1); ctx.drawImage(c.img, c.x, c.y, c.w, c.h, -w / 2, y - h, w, h); ctx.restore(); }
   else ctx.drawImage(c.img, c.x, c.y, c.w, c.h, x - w / 2, y - h, w, h);
   if (a < 1) ctx.globalAlpha = was;
+}
+export const warmPrint = (): void => { mudPic('print'); };
+/** one footprint, its middle at (x, y), the way he went: the one picture, no more state than a mirror */
+export function stampPrint(ctx: G, x: number, y: number, way: 1 | -1): void {
+  const c = mudPic('print');
+  if (!c) return;
+  const f = MUD_FRAMES.print;
+  if (way < 0) { ctx.save(); ctx.translate(x, y); ctx.scale(-1, 1); ctx.drawImage(c.img, -f.w / 2, -f.h / 2, f.w, f.h); ctx.restore(); } else ctx.drawImage(c.img, x - f.w / 2, y - f.h / 2, f.w, f.h);
 }
 /** one lump flying, its middle at (x, y), its tail to `turn`, drawn out by `long` */
 export function stampLump(ctx: G, i: number, x: number, y: number, k: number, turn: number, long: number): void {

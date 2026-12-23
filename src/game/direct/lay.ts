@@ -103,6 +103,7 @@ import { digPlatform, mudFaults, mudMoments, type Dig, type DigRow } from '../so
 import { dotFaults, dotMoments, type DotRow } from '../dotPlace.ts'; // (ENG-W6MUD)
 import { jackFaults, jackMoments, type JackRow } from '../jackfruit.ts'; // (ENG-W6MUD)
 import { bellFaults, bellMoments, type BellRow } from '../lunchBell.ts'; // (ENG-W6MUD)
+import { printFaults, type PrintRow } from '../footprints.ts'; // (ENG-W6MUD)
 import { deedFaults } from '../teachLines.ts'; // (ENG-W6MUD)
 // (ENG-W5D: the feast at bug size)
 import { W5_TEACH } from '../w5Kit.ts'; // (ENG-W5D: DirectLayout.known)
@@ -454,6 +455,8 @@ export interface Beat extends Omit<FeastBeat, 'cloths'>, Omit<RudeBeat, 'cloths'
   jackfruit?: JackRow[];
   /** THE LUNCH BELL, far off, once, as he passes or once a moment has come; `birds`: the birds go quiet with it (lunchBell.ts). Checked (bellFaults) */
   bell?: BellRow;
+  /** HIS FOOTPRINTS stay in this stretch, where he really stepped (footprints.ts). Checked (printFaults) */
+  prints?: PrintRow[];
   // [/ENG-W6MUD]
   /** a story find (finds.ts id): hidden by a fern unless it is a note or the snail, by its own kind (as every generated stage lays it) */
   finds?: Array<Spot & { id: string }>;
@@ -1044,7 +1047,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   const moss: MossRun[] = [];
   const water: OpenWaterRow[] = []; // (ENG-SWIM)
   const rings: RingsRow[] = []; // (ENG-W6A)
-  const digs: Dig[] = [], dotRows: DotRow[] = [], jacks: JackRow[] = [], bells: BellRow[] = []; // (ENG-W6MUD)
+  const digs: Dig[] = [], dotRows: DotRow[] = [], jacks: JackRow[] = [], bells: BellRow[] = [], prints: PrintRow[] = []; // (ENG-W6MUD)
   const slideRockRows: Array<{ x: number; drop?: number; beat: string }> = [];
   let edgeExit: import('../pieces/edgeExitPiece.ts').EdgeExit | undefined;
   const looks: import('../pieces/lookDownPiece.ts').LookRow[] = [];
@@ -1407,7 +1410,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     // (ENG-SWIM: open water, and the petals along a swim, laid where the row puts them)
     rings.push(...(b.rings ?? [])); // (ENG-W6A)
     // (ENG-W6MUD: each heap of mud a platform, solid till it is dug; a petal in it is laid as any petal)
-    dotRows.push(...(b.dot ?? [])); jacks.push(...(b.jackfruit ?? [])); if (b.bell) bells.push(b.bell);
+    dotRows.push(...(b.dot ?? [])); jacks.push(...(b.jackfruit ?? [])); if (b.bell) bells.push(b.bell); prints.push(...(b.prints ?? []));
     for (const r of b.digs ?? []) {
       digs.push({ ...r, plat: pid });
       platforms.push(digPlatform(r, pid++));
@@ -1669,9 +1672,9 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     const bad = deedFaults(L.beats.flatMap((b) => (b.says ?? []).map((s) => ({ ...s, beat: b.name }))));
     if (bad.length) throw new Error(`direct level ${config.id}: ${bad.join('; ')}`);
   }
-  if (digs.length || dotRows.length || jacks.length || bells.length) {
+  if (digs.length || dotRows.length || jacks.length || bells.length || prints.length) {
     const stands = [{ x: L.spawn.x, y: L.spawn.floor, what: 'the start' }, { x: L.exit.x, y: L.exit.floor, what: 'the way out' }, ...checkpoints.map((c) => ({ x: c.x, y: c.y, what: 'a flag' }))];
-    const bad = [...mudFaults(digs, { platforms, stands, water }), ...dotFaults(dotRows, platforms, rings.flatMap((r) => (r.at === 'him' ? [] : typeof r.at === 'number' ? [r.at] : [...r.at])), L.width, levelMoments), ...jackFaults(jacks, platforms), ...bellFaults(bells, L.width, levelMoments)];
+    const bad = [...mudFaults(digs, { platforms, stands, water }), ...dotFaults(dotRows, platforms, rings.flatMap((r) => (r.at === 'him' ? [] : typeof r.at === 'number' ? [r.at] : [...r.at])), L.width, levelMoments), ...jackFaults(jacks, platforms), ...bellFaults(bells, L.width, levelMoments), ...printFaults(prints, platforms, L.width)];
     if (bad.length) throw new Error(`direct level ${config.id}: ${bad.join('; ')}`);
   }
   // [/ENG-W6MUD]
@@ -1806,7 +1809,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     ...(letDowns.length ? { letDowns: letDowns.map(({ bi, ...d }) => ({ ...d, after: flagBeat.filter((f) => f.bi > bi).map((f) => ({ x: f.x, y: f.y })) })) } : {}),
     ...(water.length ? { openWater: water } : {}), // (ENG-SWIM)
     ...(rings.length ? { ringsUp: rings } : {}), // (ENG-W6A)
-    ...(digs.length ? { softMud: digs } : {}), ...(dotRows.length ? { dotPlaces: dotRows } : {}), ...(jacks.length ? { jackfruit: jacks } : {}), ...(bells.length ? { bells } : {}), // (ENG-W6MUD)
+    ...(digs.length ? { softMud: digs } : {}), ...(dotRows.length ? { dotPlaces: dotRows } : {}), ...(jacks.length ? { jackfruit: jacks } : {}), ...(bells.length ? { bells } : {}), ...(prints.length ? { footprints: prints } : {}), // (ENG-W6MUD)
     ...(dare ? { dare, ...(dare.steams.length ? { updrafts: [...updrafts, ...dives.map(wakeDraft), ...dare.steams.map(steamDraft)] } : {}) } : {}), // [ENG-W5F]
     ...(fallPrice ? { fallPrice } : {}),
     ...(helpAt !== undefined ? { helpAt } : {}),

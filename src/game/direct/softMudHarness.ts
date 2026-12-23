@@ -37,7 +37,7 @@ export function softMudToyLayout(_setting: Setting): DirectLayout {
     beats: [
       {
         name: 'A the wall', x0: 0, x1: 1200, floors: [{ x0: 0, x1: 2200, y: LAND }, rock(720, 1000, 330, T.first.top)], flags: [{ x: 420, floor: LAND }],
-        dot: [{ x0: 0, x1: 1200, near: NEAR.feet }],
+        dot: [{ x0: 0, x1: 1200, near: NEAR.feet }], prints: [{ x0: 0, x1: T.width }],
         digs: [{ id: 'first', kind: 'wall', ...pick(T.first), floor: LAND, holds: 'petal' }],
         says: [{ x: T.first.x0 - 480, beforeX: T.first.x0, passX: T.first.x1 + 30, text: SOFT_MUD_WORDS.push, teach: true, warn: true, unless: mudDigging('first') }],
       },
