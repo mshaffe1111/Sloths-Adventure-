@@ -62,7 +62,7 @@ const SAY_BAND = 110;
 export type Seg = readonly [number, number, number, 'c'?];
 /** a LIMB as the level writes it: [along the storey, height over its line, how thick]. `root`: its middle line from the wood it grows out of;
  *  `walk`: what he walks, by its TOP (none: it only holds something up). `foot`: heights are over the storey under it instead */
-export interface Wood { root: Array<readonly [number, number, number]>; walk?: Array<readonly [number, number, number]>; foot?: true; /** a net hangs from it, its two sides */ net?: readonly [number, number, number?]; /** it stands on the ground */ sink?: false; /** how many of `walk`'s last points are only its thinning tip */ tip?: number }
+export interface Wood { root: Array<readonly [number, number, number]>; walk?: Array<readonly [number, number, number]>; foot?: true; /** a net hangs from it, its two sides */ net?: readonly [number, number, number?]; /** it stands on the ground */ sink?: false; /** in front of the other limbs */ front?: true; /** two limbs out of one place, each way */ join?: true; /** how many of `walk`'s last points are only its thinning tip */ tip?: number }
 /** THE WAYS UP: each measured inward from the ways' outer edge (under 0: outside it) and up from their foot */
 export interface WaysRow { rise: number; /** Easy: nets where Normal has its vines (no letting go to think about, and slower) */ easyNets?: Array<readonly [number, number, number, number?]>; /** the storey's road starts here */ from: number; /** the boughs grown straight up out of the storey under (or the ground), that the small ones are side boughs of: where each stands, how high it goes (up into the road, unless it says) from how high, and how far over its foot stands */ posts?: ReadonlyArray<readonly [number, number?, number?, number?]>; nets?: Array<readonly [number, number, number, number?]>; vines?: Array<readonly [number, number, number]>; boughs?: Seg[] }
 const NET_OVER = 70;
@@ -141,7 +141,7 @@ function grow(rows: readonly Seg[], [t0, t1]: readonly [number, number], thin = 
       } else { const in0 = Math.max(24, Math.min(115, room(near, way) - 34)); out.push({ root: [[near - way * in0, h - (thin ? 95 : 165), w * 1.25], [near - way * in0 * 0.36, h - (thin ? 50 : 84), w * 1.1]], walk }); }
     };
     // (right across the trunk: two limbs out of its middle, one each way)
-    if (room(g.a, 1) < 130 && room(g.b, -1) < 130 && g.b - g.a > 300) { const c = Math.min(45, half - 60); put(1, mid - c); put(-1, mid + c); continue; }
+    if (room(g.a, 1) < 130 && room(g.b, -1) < 130 && g.b - g.a > 300) { const c = Math.min(45, half - 60); put(1, mid - c); put(-1, mid + c); for (const q of out.slice(-2)) q.join = true; continue; }
     const way = room(g.a, 1) >= 130 && room(g.b, -1) >= 130 ? (Math.abs(g.b - mid) >= Math.abs(g.a - mid) ? 1 : -1) : room(g.a, 1) >= room(g.b, -1) ? 1 : -1;
     put(way, way > 0 ? g.a : g.b);
   }
@@ -159,10 +159,12 @@ function twigs(rows: readonly Seg[], wood: readonly Wood[], [t0, t1]: readonly [
 /** side boughs off a bough that grows straight up (`post`, its middle line, heights over the storey under) */
 function steps(boughs: readonly Seg[], post: Wood): Wood[] {
   const at = (h: number) => { const P = post.root; for (let i = 0; i + 1 < P.length; i++) if (h >= P[i][1] && h <= P[i + 1][1]) return P[i][0] + ((P[i + 1][0] - P[i][0]) * (h - P[i][1])) / (P[i + 1][1] - P[i][1]); return h < P[0][1] ? P[0][0] : P[P.length - 1][0]; };
-  return boughs.map(([a, b, h, c]) => {
+  return boughs.flatMap(([a, b, h, c]): Wood[] => {
     const p = at(h - 60), right = Math.abs(b - p) >= Math.abs(a - p), near = right ? a : b, far = right ? b : a, off = Math.abs(near - p), low = 66 + off * 0.35, q = at(h - low);
-    if (c) return { foot: true, root: [[q, h - low - 14, 18], [q + ((a + b) / 2 - q) * 0.6, h - 52, 15], [(a + b) / 2, h - 26, 12]] };
-    return { foot: true, root: [[q, h - low - 12, 18], [q + (near - q) * (off > 30 ? 0.62 : 0.1), h - 36 - off * 0.12, 22]], walk: [[near, h, 27], [far, h, 13]] };
+    // (across the upright: a bough to each side of it)
+    if (!c && p - a > 30 && b - p > 30) return ([1, -1] as const).map((way) => ({ foot: true, join: true as const, root: [[p, h - 74, 18], [p - way * 4, h - 40, 20]], walk: [[p - way * 7, h, 25], [way > 0 ? b : a, h, 13]] }));
+    if (c) return [{ foot: true, root: [[q, h - low - 14, 18], [q + ((a + b) / 2 - q) * 0.6, h - 52, 15], [(a + b) / 2, h - 26, 12]] }];
+    return [{ foot: true, root: [[q, h - low - 12, 18], [q + (near - q) * (off > 30 ? 0.62 : 0.1), h - 36 - off * 0.12, 22]], walk: [[near, h, 27], [far, h, 13]] }];
   });
 }
 /** the bough a net hangs from: out of the road beside it, up and over its two hooks. `to`: the road's side; `h`: the net's top less its hooks */
@@ -204,7 +206,7 @@ export function build57(s: Setting): { layout: DirectLayout; marks: Marks57 } {
       const W = [...g.walk], way = W[W.length - 1][0] > W[0][0] ? 1 : -1, base = g.foot ? foot0 : line;
       // (as `floors` lays them: only an end no other floor of its row shares)
       const more = ([u, h]: readonly [number, number, number], out: number): number => {
-        for (const [rows, at, reach] of laid) for (const q of rows) if (at === base && Math.abs(q[2] - h) <= 1 && q[out > 0 ? 1 : 0] === u && !rows.some((o) => o[0] !== q[0] && (o[0] === u || o[1] === u))) return reach;
+        for (const [rows, at, reach] of laid) for (const q of rows) if (at === base && Math.abs(q[2] - h) <= BEND && q[out > 0 ? 1 : 0] === u && !rows.some((o) => o[0] !== q[0] && (o[0] === u || o[1] === u))) return reach;
         return 0;
       };
       const a = more(W[0], -way), b = more(W[W.length - 1], way), z0 = W[W.length - 1];
@@ -227,6 +229,7 @@ export function build57(s: Setting): { layout: DirectLayout; marks: Marks57 } {
     })();
     const limbs: Limb[] = [...all, ...more].map(finish).map((g) => ({
       ...(g.sink === false || (g.foot && foot0 === T.ground && g.root[0][1] < 10) ? { sink: false as const } : {}),
+      ...(g.join ? { join: true as const } : {}), ...(g.front ? { front: true as const } : {}),
       ...(g.net ? { loops: [g.net[0], g.net[1]].map((u) => [x(u), (g.foot ? foot0 : line) - (g.foot ? g.root[0][1] + 18 : 0) - (g.net![2] ?? NET_OVER)] as const) } : {}),
       pts: [...g.root.map(([u, h, t]) => [x(u), (g.foot ? foot0 : line) - h, t] as const), ...(g.walk ?? []).map(([u, h, t]) => [x(u), (g.foot ? foot0 : line) - h + t / 2, t] as const)],
       ...(g.walk ? { walk: [g.root.length, g.root.length + g.walk.length - 1 - (g.tip ?? 0)] as const } : {}),
@@ -266,7 +269,7 @@ export function build57(s: Setting): { layout: DirectLayout; marks: Marks57 } {
       trolleys: [{ ...span(q.x(1300), q.x(1590)), floor: q.y(-20), id: 'tree' }],
       tagPots: [{ x: q.x(-135), floor: q.y(-130), tag: TAG_57 }],
       petals: [{ x: q.x(-172), floor: q.y(-130) - 40, n: 1 }, { x: q.x(-98), floor: q.y(-130) - 40, n: 1 }, { x: q.x(48), floor: q.y(-190), n: 1 }, { x: q.x(378), floor: q.y(-170), n: 1 }, { x: q.x(48), floor: q.y(-40), n: 1 }, ...q.pet([460], 100), ...q.pet([775], 110), ...q.hi([1205], 110), ...q.hi([1520], 60), ...q.hi([1655], 90), ...q.pet([1825], 90)],
-      flags: q.flag(600, 2030),
+      lights: [{ kind: 'lamp', x: q.x(2255), floor: q.y(0) }], flags: q.flag(600, 2030),
     }), undefined, [
       // the hidden perch beside the net: a young stem's one bough
       { root: [[-62, -336, 32], [-70, -240, 26], [-66, -176, 24]], walk: [[-80, -130, 24], [-190, -130, 13]], sink: false },
@@ -280,8 +283,7 @@ export function build57(s: Setting): { layout: DirectLayout; marks: Marks57 } {
       sleepers: [{ x: q.x(990), floor: q.y(-96), face: q.back }],
       says: [q.say(740, -65, 'Dot', 'sleep'), q.say(1090, -65, 'Pokey', 'sleep2'), q.say(1760, 0, 'Pokey', 'bell')],
       petals: [...q.pet([345], 100), ...q.hi([965], 100), ...q.hi([1130], 60), ...q.pet([1410], 110), ...q.pet([1640], 100)],
-      // (the light stands where the way turns up)
-      lights: [{ kind: 'lantern', x: q.x(1935), floor: q.y(0) }], flags: q.flag(200, 1790),
+      lights: [{ kind: 'lamp', x: q.x(1935), floor: q.y(0) }], flags: q.flag(200, 1790),
     }), () => [
       // the outer bough he comes up on, out of the trunk's far side, and what holds the net over its tip
       { root: [[720, -300, 84], [560, -225, 72], [390, -95, 58]], walk: [[290, 0, 48], [0, 0, 26]] },
@@ -308,7 +310,7 @@ export function build57(s: Setting): { layout: DirectLayout; marks: Marks57 } {
       tugs: [{ kind: 'drawer', x: q.x(500), floor: q.y(0), side: q.on, id: 'chest' }],
       stumps: [{ x: q.x(1680), floor: q.y(-10), id: 'low' }],
       petals: [...q.pet([905], 100), ...q.hi([1000], 100), ...q.pet([1835], 90)],
-      flags: q.flag(230, 1950),
+      lights: [{ kind: 'lamp', x: q.x(2012), floor: q.y(0) }], flags: q.flag(230, 1950),
     }));
 
   // 4 THE STAIR: hop by hop to the top of it, along the net over the break, and down
@@ -318,11 +320,11 @@ export function build57(s: Setting): { layout: DirectLayout; marks: Marks57 } {
     (q) => ({
       nets: [{ ...span(q.x(970), q.x(1470)), top: q.y(150 + NET_OVER), bottom: q.y(20) }],
       petals: [...q.pet([385], 100), ...q.pet([590], 100), ...q.pet([1120, 1320], 30), ...q.pet([1655], 60), ...q.pet([1835], 60)],
-      flags: q.flag(250, 920, 1960),
+      lights: [{ kind: 'lamp', x: q.x(1885), floor: q.y(0) }], flags: q.flag(250, 920, 1960),
     }), undefined, [
       // two arms out of the trunk hold the net over the break
-      { root: [[1130, 120, 60], [1200, 205, 44], [1330, 250, 28], [1486, 236, 11]], net: [1470, 1470, 220] },
-      { root: [[1125, 120, 56], [1080, 205, 40], [1036, 245, 26], [956, 236, 11]], net: [970, 970, 220] },
+      { root: [[1130, 120, 60], [1200, 205, 44], [1330, 250, 28], [1486, 236, 11]], net: [1470, 1470, 220], front: true },
+      { root: [[1125, 120, 56], [1080, 205, 40], [1036, 245, 26], [956, 236, 11]], net: [970, 970, 220], front: true },
     ]);
 
   // 5 THE TEA THEY HAD: over their cups; boughs that crumble, or the high road; and the pot they left, still steaming
@@ -334,7 +336,7 @@ export function build57(s: Setting): { layout: DirectLayout; marks: Marks57 } {
       sleepers: [{ x: q.x(1645), floor: q.y(-10), face: q.back }],
       steam: [{ x: q.x(2100), floor: q.y(0), top: q.y(680), ...(d < 0 ? { flip: true as const } : {}), ...(easy ? { breath: { rest: 3 } } : {}) }],
       petals: [...q.pet([520], 90), ...q.hi([790], 110), ...q.hi([1000], 100), ...q.hi([1215], 100), ...q.pet([1200], 100), ...q.pet([1780], 100), { x: q.x(2100), floor: q.y(260), n: 1 }],
-      lights: [{ kind: 'lantern', x: q.x(890), floor: q.y(205) }], flags: q.flag(280, 1480),
+      lights: [{ kind: 'lamp', x: q.x(1965), floor: q.y(0) }], flags: q.flag(280, 1480),
     }));
 
   // 6 THE WATCH: boughs that crumble, or the stair to the lookout's perch, and the lookout on it, asleep at his post
@@ -344,7 +346,7 @@ export function build57(s: Setting): { layout: DirectLayout; marks: Marks57 } {
     (q) => ({
       sleepers: [{ x: q.x(1190), floor: q.y(175), face: q.on }],
       petals: [...q.hi([790], 110), ...q.pet([1425], 100)],
-      flags: q.flag(420, 1690),
+      lights: [{ kind: 'lamp', x: q.x(2020), floor: q.y(0) }], flags: q.flag(420, 1690),
     }));
 
   // 7 THE KNOT: over the knot in the trunk, or under it, where somebody hid to sit down
@@ -354,7 +356,7 @@ export function build57(s: Setting): { layout: DirectLayout; marks: Marks57 } {
     (q) => ({
       sleepers: [{ x: q.x(285), floor: q.y(235 - 480), face: q.back }, { x: q.x(1010), floor: q.y(-158), face: q.back }], stumps: [{ x: q.x(1420), floor: q.y(-158), id: 'hid' }],
       petals: [...q.pet([508], 90), ...q.pet([880], 90), ...q.pet([1040], 100), ...q.pet([1200], 100), ...q.pet([1695], 90), ...q.pet([2100], 90)],
-      lights: [{ kind: 'lantern', x: q.x(2330), floor: q.y(0) }], flags: q.flag(340, 2260),
+      lights: [{ kind: 'lamp', x: q.x(2330), floor: q.y(0) }], flags: q.flag(340, 2260),
     }));
 
   // 8 THE TURN AND THE CAMP: storey 3's picture; the ledge would have taken him over the camp. The net down behind the sleepers, or the vine
@@ -371,7 +373,7 @@ export function build57(s: Setting): { layout: DirectLayout; marks: Marks57 } {
         steam: [{ x: q.x(2500), floor: q.y(0), top: q.y(780), breath: { rest: easy ? 3 : 1.6 } }],
         // the trunk itself, hollow at its foot (it lays its own solid): everyone goes on through the arch where the empty chair stands
         backdrops: [{ kind: 'treeArch', x: q.x(1380), floor: q.y(-230) }],
-        lights: [{ kind: 'lantern', x: q.x(300), floor: q.y(300) }],
+        lights: [{ kind: 'lamp', x: q.x(2445), floor: q.y(0) }],
         sleepers: [...([[978, -206], [1154, -230], [1640, -230], [1810, -206]] as const).map(([u, h]) => ({ x: q.x(u), floor: q.y(h), face: u < 1380 ? q.on : q.back })), { x: q.x(1380), floor: q.y(-230), face: q.back, note: 'w5_note' }],
         petals: [...q.pet([2130])],
         // (the note's page first; then he asks; she answers as he goes on)
@@ -383,11 +385,11 @@ export function build57(s: Setting): { layout: DirectLayout; marks: Marks57 } {
   // 9 THE LEAVES: three of 5-4's singing leaves, the only way over the break. He watches, then goes; a miss lands on the bough hung right
   //   under them, and the small boughs of the way up bring him back (and a bough laid over the top of the camp's hollow trunk)
   storey('9 the leaves', 2270, [[247, 382, 0], [900, 1150, 160], [1150, 1230, 160, 'c'], [1230, 1400, 160], ...bend([1400, 160], [1660, 60]), [1660, 2270 + OUT, 60]], [[530, 1148, -290], [1118, 1322, -35]],
-    (q) => ({ pads: [{ id: 'nine', at: ([[458, 42, 0], [634, 92, 2], [810, 142, 4]] as const).map(([u, h, n]) => ({ x: q.x(u), y: q.y(h), n })) }], petals: [...q.pet([1010], 60)], lights: [{ kind: 'lantern', x: q.x(360), floor: q.y(0) }], flags: q.flag(310, 2100) }));
+    (q) => ({ pads: [{ id: 'nine', at: ([[458, 42, 0], [634, 92, 2], [810, 142, 4]] as const).map(([u, h, n]) => ({ x: q.x(u), y: q.y(h), n })) }], petals: [...q.pet([1010], 60)], lights: [{ kind: 'lamp', x: q.x(2170), floor: q.y(60) }], flags: q.flag(310, 2100) }));
   // 10 THE CRUX, and no words: small boughs, every other one crumbling, straight after a flag; storey 9's road lies right under all of it, by the way up. Then the
   //    bough is broken off past a chest: Dot, who would not at the camp, gives the ribbon its tug without being asked twice; or a hop
   storey('10 on up again', 2070, [[60, 300, 0], [364, 420, -20, 'c'], [482, 600, 0], [672, 732, -20, 'c'], [788, 880, 0], [955, 1230, 0], [1310, 2070 + OUT, 0]], [[1227, 1370, 210]],
-    (q) => ({ tugs: [{ kind: 'drawer', x: q.x(1030), floor: q.y(0), side: q.on, id: 'again' }], petals: [...q.pet([636], 100), ...q.pet([915], 100), ...q.pet([1330], 100)], lights: [{ kind: 'lantern', x: q.x(970), floor: q.y(0) }], flags: q.flag(288, 1820) }));
+    (q) => ({ tugs: [{ kind: 'drawer', x: q.x(1030), floor: q.y(0), side: q.on, id: 'again' }], petals: [...q.pet([636], 100), ...q.pet([915], 100), ...q.pet([1330], 100)], lights: [{ kind: 'lamp', x: q.x(1905), floor: q.y(0) }], flags: q.flag(288, 1820) }));
   // 11 THE TOP BOUGH: it lifts out over the valley, and on Normal it is broken three times: leaps on the open leaf, one after the other, straight
   //    after a flag. Under them hangs a bough with a vine straight back up. Easy walks it. She speaks once he is over
   storey('11 the top bough', 2290, [[96, 560, 0], ...bend([560, 0], [900, 60]), [900, easy ? TOP[1] : TOP[0], 60], [TOP[1], easy ? TOP[3] : TOP[2], 60], [TOP[3], easy ? TOP[5] : TOP[4], 60], [TOP[5], 2530, 60]], [[TOP[0] - 18, 2390, -190]],

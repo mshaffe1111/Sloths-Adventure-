@@ -73,16 +73,19 @@ export function limbPath(l: Limb, step: number): At[] {
 }
 
 interface Pic { cv: HTMLCanvasElement; x: number; y: number; w: number; h: number }
-interface Box { x0: number; x1: number; y0: number; y1: number }
+interface Box { x0: number; x1: number; y0: number; y1: number; /** which are drawn first: what only holds (0), a root on its way to where he walks (1), what he walks (2), an arm that must be seen (3) */ rank?: number }
 /** a limb's pictures: it is cut along x into pieces this wide (LIMB_LOOK.cut), each only as tall as the wood in it (a long limb that slants is mostly air) */
 export function limbBoxes(l: Limb): Box[] {
   const A = limbPath(l, 12), m = LIMB_LOOK.pad + (l.loops ? 14 : 0), x0 = Math.min(...A.map((q) => q.x - q.w / 2)) - m, x1 = Math.max(...A.map((q) => q.x + q.w / 2)) + m, n = Math.max(1, Math.round((x1 - x0) / LIMB_LOOK.cut)), out: Box[] = [];
   // (never cut through the root's faded end: two pieces' shared px would show there)
   const soft = A.filter((q) => l.sink !== false && q.s <= LIMB_LOOK.sink + 12).map((q) => [q.x - q.w / 2 - 6, q.x + q.w / 2 + 6]), s0 = Math.min(...soft.map((q) => q[0])), s1 = Math.max(...soft.map((q) => q[1]));
   const cuts = Array.from({ length: n + 1 }, (_, i) => Math.floor(x0 + ((x1 - x0) * i) / n)).filter((x, i) => i === 0 || i === n || x < s0 || x > s1);
+  // (cut where the moss begins, so a root always passes behind any limb he walks, whichever storey's)
+  const at0 = A.find((q) => q.on >= -46), side = l.walk ? Math.sign(l.pts[l.walk[1]][0] - l.pts[l.walk[0]][0]) : 0, w0 = Math.round(at0?.x ?? 0), split = !!l.walk && !!at0 && (w0 < s0 || w0 > s1) && w0 > x0 + 20 && w0 < x1 - 20;
+  if (split) { const keep = cuts.filter((x, i) => i === 0 || i === cuts.length - 1 || Math.abs(x - w0) > 40); cuts.length = 0; cuts.push(...[...keep, w0].sort((a, b) => a - b)); }
   for (let i = 0; i + 1 < cuts.length; i++) {
     const a = cuts[i], b = cuts[i + 1], at = A.filter((q) => q.x + q.w / 2 + m >= a && q.x - q.w / 2 - m <= b);
-    if (at.length) out.push({ x0: a, x1: b, y0: Math.floor(Math.min(...at.map((q) => q.y - q.w / 2))) - m, y1: Math.ceil(Math.max(...at.map((q) => q.y + q.w / 2))) + m + (l.walk ? 8 : l.loops ? 30 : 0) });
+    if (at.length) out.push({ x0: a, x1: b, y0: Math.floor(Math.min(...at.map((q) => q.y - q.w / 2))) - m, y1: Math.ceil(Math.max(...at.map((q) => q.y + q.w / 2))) + m + (l.walk ? 8 : l.loops ? 30 : 0), rank: l.front ? 3 : !l.walk ? 0 : split && ((a + b) / 2 - w0) * side < 0 ? 1 : 2 });
   }
   return out;
 }
@@ -154,10 +157,11 @@ function bake(l: Limb, cut: Box, light: WoodLight | null, foot: { y: number; h: 
 
   // THE MOSS, along the edge he walks: the painted log's own, thinning out toward the root and rounded off at the tip
   if (l.walk) {
-    const W = A.filter((q) => q.on >= -46 && q.off >= -4), rim = mood ? MOOD_LOOK[mood].rim ?? 0 : 0, m = 0.6;
-    const thin = (q: At) => Math.min(1, Math.max(0.12, (q.on + 46) / 60), Math.max(0.15, (q.off + 6) / 26));
+    // (over its shoulder and a little down its root; where two limbs share a floor's middle, no further than the floor)
+    const lead = l.join ? 2 : 46, W = A.filter((q) => q.on >= -lead && q.off >= -4), rim = mood ? MOOD_LOOK[mood].rim ?? 0 : 0, m = 0.6;
+    const thin = (q: At) => Math.min(1, Math.max(0.12, (q.on + lead) / (lead + 14)), Math.max(0.15, (q.off + 6) / 26));
     A.forEach((q, i) => {
-      if (q.on < -46 || q.off < -6) return;
+      if (q.on < -lead || q.off < -6) return;
       const h = Math.min(m, (q.w * 1.25) / KIT.moss) * thin(q);
       // (from its second row: the bark's last lies right over its first)
       lay(q, i, KIT.mossRound, m, KIT.bark + 2, KIT.moss - 2, -q.w / 2 - (KIT.mossTop - 2) * h - 0.5, (KIT.moss - 2) * h);
@@ -203,8 +207,8 @@ function bake(l: Limb, cut: Box, light: WoodLight | null, foot: { y: number; h: 
 export class LimbSet {
   private readonly rows: Array<{ l: Limb; b: Box; p: Pic | null }>;
   constructor(limbs: readonly Limb[], private readonly light: WoodLight | null, private readonly foot: { y: number; h: number }) {
-    // (the ones that only hold stand behind the ones he walks)
-    this.rows = [...limbs].sort((a, z) => (a.walk ? 1 : 0) - (z.walk ? 1 : 0)).flatMap((l) => limbBoxes(l).map((b) => ({ l, b, p: null })));
+    // (bare wood stands behind mossed wood, always)
+    this.rows = limbs.flatMap((l) => limbBoxes(l).map((b) => ({ l, b, p: null as Pic | null }))).sort((a, z) => (a.b.rank ?? 0) - (z.b.rank ?? 0));
   }
 
   draw(ctx: CanvasRenderingContext2D, v: Box) {

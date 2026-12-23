@@ -12,6 +12,10 @@ export interface Limb {
   walk?: readonly [number, number];
   /** the hooks of a net that hangs from it, [x, y]: a loop of rope round the bough at each */
   loops?: ReadonlyArray<readonly [number, number]>;
+  /** it shares the middle of a floor with a limb that goes the other way */
+  join?: true;
+  /** in front of every other limb: an arm whose loops must be seen */
+  front?: true;
   /** false: its root is not sunk in bark (it stands on the ground) */
   sink?: false;
 }
