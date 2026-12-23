@@ -144,6 +144,21 @@ test('the end without a door counts for all a door counts: the same report, the 
   assert.ok(at[1] - at[0] >= 4 && own.end - at[1] >= 4, `each is up long enough to read: ${at.map((q) => q.toFixed(1))}, the end ${own.end.toFixed(1)}`);
 });
 
+test('as he wakes at the top the box the camera is asked for holds him and the whole tree, crown and foot, and is no wider than an upright phone can show', () => {
+  const t = toy(); t.walking(); t.until(() => t.piece.night, 40, hopper(t));
+  const host = (t.sim.e as unknown as { pieceHost: { frame(b: { x0: number; x1: number; y0: number; y1: number }): void } }).pieceHost, boxes: Array<{ x0: number; x1: number; y0: number; y1: number }> = [], was = host.frame;
+  host.frame = (b) => { boxes.push(b); was(b); };
+  t.go(1);
+  const b = boxes[boxes.length - 1], tree = t.piece.rows[0].walk!.round!;
+  assert.ok(b.x0 <= t.sim.p.x - 40 && b.y1 >= 1000 + T.soft && b.y0 <= tree.top - 270, JSON.stringify(b));
+  // (the crown is 330 to each side; the view keeps GIANT_FRAME.padX of air round the box, and upright it is 440 wide, opened at most GIANT_FRAME.max)
+  assert.ok(b.x0 - GIANT_FRAME.padX <= tree.x - 330 && b.x1 + GIANT_FRAME.padX >= tree.x + 330);
+  assert.ok(b.x1 - b.x0 + 2 * GIANT_FRAME.padX <= 440 * GIANT_FRAME.max, `${b.x1 - b.x0} wide`);
+  // (and the engine shows that box and no more: the limb he rests on, added to it, pulled the view off the crown)
+  const cam = t.sim.e as unknown as { camFrame: { x0: number; x1: number; foot?: number } };
+  assert.ok(cam.camFrame.foot && cam.camFrame.x0 === b.x0 && cam.camFrame.x1 === b.x1);
+});
+
 test('a tap of the thumb that hopped him does not cut the end short; a later one does', () => {
   const t = toy(); t.walking(); t.until(() => t.piece.night, 40, hopper(t)); const e = t.sim.e as unknown as { isGameOver: boolean };
   t.go(1); t.sim.frame({ press: true, jump: true }); t.go(2); assert.ok(!e.isGameOver);
