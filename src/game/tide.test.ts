@@ -255,7 +255,7 @@ test('a bad row is refused, in words', () => {
 });
 
 test('a tide with a light on its own water is refused: its baked pictures would be made again every frame it moves', () => {
-  const row: TideLaid = { id: 'sea', x0: 0, x1: 900, bed: 1200, from: 1000, moves: [{ when: 'flag', to: 900 } as never], water: 0, floatIds: [] };
+  const row: TideLaid = { id: 'sea', x0: 0, x1: 900, bed: 1200, from: 1000, moves: [], follows: { gap: 120, top: 900 }, water: 0, floatIds: [] };
   const say = (lights?: unknown) => tideFaults([row], [], [], [], false, [{ kind: 'gray', x0: 0, x1: 900, y: 900, bed: 1200, ...(lights ? { lights } : {}) } as never]).filter((q) => /has lights on its own water/.test(q)).length;
   assert.equal(say([{ x: 300, r: 120 }]), 1);
   assert.equal(say(), 0);
