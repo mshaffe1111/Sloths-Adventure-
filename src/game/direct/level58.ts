@@ -206,13 +206,14 @@ export function build58(s: Setting): { layout: DirectLayout; marks: Marks58 } {
     petal(marks.steam, 1100, 110);
     x += 262;
     const at = x;
+    // (earth on Normal; on Easy the low road runs on under it, so it hangs by silk there)
     // (a broad ledge, higher: the steam carries an open leaf up and over onto it; a small one he would sail past)
-    floor(x, x + 340, 1060, { thin: 40 }); petal(x + 60, 1060); flag(x + 140, 1060); x += 340;
+    floor(x, x + 340, 1060, easy ? { style: 'branch', thin: 26, hung: true } : {}); petal(x + 60, 1060); flag(x + 140, 1060); x += 340;
     flower(at + 280, 1060, run(easy ? 'bblb' : 'ssbl', [1048, 1010, 975, 938], easy ? APART : FULL), { phase: 0.5, pool: { x0: at, x1: x } });
     // THE SHADE, the brave way: down beside the steam, over crumbling bark under the light's own steps, to the stump the light can't reach and
     // the album in the fern by it; the same way back, and the steam up. (Easy: one floor under it all, steps out at both ends)
     if (easy) { floor(lip, lip + 80, 1240); floor(lip + 80, x - 372, low); floor(x - 372, x - 300, 1245); floor(x - 300, x - 228, 1160); floor(x - 228, x - 72, 1080); floor(x - 72, x, 1003); }
-    else { floor(lip, lip + 240, low); crumb(lip + 330, lip + 410, low - 5); crumb(lip + 490, lip + 570, low - 15); crumb(lip + 655, lip + 735, low - 5); floor(marks.steam - 145, marks.steam + 145, low); }
+    else { floor(lip, lip + 240, low); crumb(lip + 330, lip + 410, low - 5); crumb(lip + 490, lip + 570, low - 15); crumb(lip + 655, lip + 735, low - 5); floor(marks.steam - 145, marks.steam + 131, low); }
     marks.stump = lip + (easy ? 300 : 60);
     const fern = lip + (easy ? 480 : 165);
     b.stumps = [{ x: marks.stump, floor: Y(low), id: 'shade' }];
