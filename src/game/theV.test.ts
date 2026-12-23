@@ -298,6 +298,19 @@ test('cross: two in a row with 1.2 s between them, then a rest; never on Easy', 
   }
 });
 
+test('one Pokey has met on a level before (known) comes to his first poke sooner; his rings are as long as ever', () => {
+  for (const s of BOTH) {
+    setDifficulty(s);
+    const first = (known: boolean) => onToy(() => {
+      const T = vRow(s), r = at(T.road[0] + 280, LOW), q = piece(r).now[1], n = until(r, 400, {}, () => q.since >= 0);
+      return { at: n / 30, rings: until(r, 200, {}, () => q.phase === 'rise') / 30 };
+    }, (k) => { const L = vToyLayout(k); if (known) for (const b of L.beats) b.theV = b.theV?.map((v) => ({ ...v, known: true as const })); return L; });
+    const was = first(false), now = first(true);
+    assert.ok(was.at >= V.notice && now.at < was.at - 1.5 && now.at >= V.first, `${s}: ${was.at.toFixed(1)} s, known ${now.at.toFixed(1)} s`);
+    assert.ok(Math.abs(was.rings - now.rings) < 0.05, `${s}: rings ${was.rings} and ${now.rings}`);
+  }
+});
+
 test('he stopped when Pokey stopped: noticed once, before his first poke, with time for a line; never when Pokey only stood there', () => {
   setDifficulty('normal');
   onToy(() => {
@@ -592,4 +605,21 @@ test('his wake ends clear of the light, whichever way he whips round; by night h
     assert.equal(drawn(under), 1, 'under a root his eyes alone');
     assert.equal(drawn(under, 0.2), 0, 'and not while he pokes: he is seen by that');
   });
+});
+
+test('THE MUD BANK is one solid gray heap before the roots\' legs: no brown in it, nothing seen through its upper half (READ-2 on 6-2: a see-through brown one read as a stain)', () => {
+  const colours: string[] = [], body: Array<[number, string]> = [];
+  let grads = 0;
+  const set = new Map<PropertyKey, unknown>();
+  const g = new Proxy({}, {
+    get: (_, k) => (k === 'createLinearGradient' || k === 'createRadialGradient' ? () => { const n = grads++; return { addColorStop: (u: number, c: string) => { colours.push(c); if (n === 0) body.push([u, c]); } }; } : set.has(k) ? set.get(k) : () => undefined),
+    set: (_, k, v) => { if ((k === 'fillStyle' || k === 'strokeStyle') && typeof v === 'string') colours.push(v); set.set(k, v); return true; },
+  }) as unknown as CanvasRenderingContext2D;
+  paintV('mudBank', 0, g);
+  const rgba = (c: string) => (c[0] === '#' ? [1, 3, 5].map((k) => parseInt(c.slice(k, k + 2), 16)) : c.match(/[\d.]+/g)!.map(Number));
+  assert.ok(colours.length > 40, `${colours.length} colours`);
+  // (brown: red well over blue; the old heap's paints were up to 0.46)
+  for (const c of colours) { const [r, gr, b] = rgba(c); assert.ok((r - b) / Math.max(r, gr, b) <= 0.2, `${c} is brown`); }
+  for (const [u, c] of body.filter(([u]) => u <= 0.4)) assert.equal(rgba(c)[3], 1, `see-through at ${u}: ${c}`);
+  onToy(() => assert.ok(!piece(at(vRow('normal').dry[0] + 120, DRY)).layers.includes('back'), 'it is not laid behind the roots'));
 });

@@ -9,7 +9,7 @@ import { DRY, FLOATS, MAST, mastTurn } from './tide.ts';
 import { TANK, type TankRow } from './tank.ts';
 import type { OpenWaterRow } from './openWater.ts';
 import { skyHour, skyHourKey, thin } from './skyHours.ts';
-import { clearFoot, drawBankToes, drawClearBody, drawClearFront, drawMud, drawSand, grayFoot, WATER_FRAMES, type Bed, type WaterView, UNDER_BANK } from './openWaterArt.ts';
+import { clearFoot, drawBankToes, drawClearBody, drawClearFront, drawMud, drawSand, grayFoot, WATER_FRAMES, type Bed, type WaterView, UNDER_BANK, UNDER_BED } from './openWaterArt.ts';
 
 /** the floats' pictures: where on the sheet, how far down the picture its deck lies (a share of its height), how much wider than its floor it is drawn */
 export const FLOAT_URL = new URL('../assets/w6/tide-floats.webp', import.meta.url).href;
@@ -159,8 +159,8 @@ export function warmTide(floats: readonly string[]): void {
 /** behind the ground: what a clear water deeper than its picture has under that picture (never the picture twice: it is light at its top) */
 export function drawDeepWater(ctx: G, r: OpenWaterRow, bed: number, v: WaterView): void {
   const foot = r.y + WATER_FRAMES.clearBody.h - 1;
-  if (r.kind !== 'clear' || r.y >= DRY || foot >= bed + 20) return;
-  const x0 = Math.max(v.x0, r.x0 - 70), x1 = Math.min(v.x1, r.x1 + 70), y0 = Math.max(v.y0, foot), y1 = Math.min(v.y1, bed + 20);
+  if (r.kind !== 'clear' || r.y >= DRY || foot >= bed + UNDER_BED) return;
+  const x0 = Math.max(v.x0, r.x0 - 70), x1 = Math.min(v.x1, r.x1 + 70), y0 = Math.max(v.y0, foot), y1 = Math.min(v.y1, bed + UNDER_BED);
   if (x1 <= x0) return;
   const c = pic('deepFade'), f = TIDE_FRAMES.deepFade;
   if (c && foot > v.y0 && foot - f.h < v.y1) ctx.drawImage(c, 0, 0, c.width, c.height, x0, foot - f.h + 1, x1 - x0, f.h);

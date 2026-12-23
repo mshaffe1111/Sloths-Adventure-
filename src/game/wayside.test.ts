@@ -48,7 +48,9 @@ test('every world has lines, in the right places and the right lengths', () => {
     const way = WAYSIDE[w];
     assert.ok(way, `world ${w} has lines`);
     const minis = Object.keys(way.stages).map(Number);
-    assert.ok(minis.length >= 4, `world ${w} has at least four stage lines`);
+    // (a level laid by hand may speak for itself, its story in its own lines and none here: say.6-2.jack)
+    const selves = new Set(DOT_LINES.filter((r) => r[1].startsWith(`${w}-`) && r[0].startsWith(`say.${r[1]}.`) && r[3] === 'story' && !minis.includes(Number(r[1].split('-')[1]))).map((r) => r[1]));
+    assert.ok(minis.length + selves.size >= 4, `world ${w} has at least four stage lines`);
     for (const m of minis) assert.ok(m >= 2 && m <= 9, `world ${w} stage ${m} is a playable stage after the first`);
     assert.ok(way.hurt.length >= 3, `world ${w} has a pool of fall lines`);
     for (const s of Object.values(way.stages)) {

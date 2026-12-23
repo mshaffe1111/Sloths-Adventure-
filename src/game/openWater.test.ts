@@ -151,6 +151,41 @@ test('gray he stands in costs a heart as gray he falls in does, after 0.4 s of b
   setDifficulty('normal');
 });
 
+test('gray 60 px over a floor, a ledge above it: a drop costs one heart, and he stands on the ledge; drowned since he stood there, a ledge is passed over for the one before it (DIRECT-68, 6-8)', () => {
+  for (const setting of ['normal', 'easy'] as const) {
+    setDifficulty(setting);
+    onToy(TWO_WATERS_TOY, () => {
+      const r = new RealPlay(TWO_WATERS_TOY, 1), e = r.e as unknown as { openW: OpenWaterPiece; lives: number }, row = e.openW.rows.find((q) => q.kind === 'gray')! as { x0: number; x1: number; y: number }, life = () => r.p.hp + 100 * e.lives;
+      const mid = (row.x0 + row.x1) / 2, solid = (id: number, x: number, y: number, width: number) => ({ id, x, y, width, height: 24, type: 'solid', style: 'log' }) as Platform;
+      r.safe = false;
+      r.e.platforms = [...r.platforms, solid(99010, mid - 150, row.y + 60, 300), solid(99011, row.x0 - 260, row.y - 200, 200), solid(99012, row.x0 - 560, row.y - 320, 200)];
+      (r.e as unknown as { ledges: LedgeMemory }).ledges = new LedgeMemory(r.platforms);
+      // (the gray lies all over that floor)
+      row.x0 = Math.min(row.x0, mid - 150); (row as { x1: number }).x1 = Math.max(row.x1, mid + 150);
+      const upper = [99012, 99011].map((id) => r.platforms.find((q) => q.id === id)!);
+      for (const q of upper) { r.stand(q.x + 100, q.y); run(r, 6, {}); }
+      // (as fast as out of a long fall, and so that one frame ends just under the top and the next on the drowned floor)
+      const drop = (high = 1) => { r.p.x = mid; r.p.y = row.y - high; r.p.vx = 0; r.p.vy = 950; r.p.grounded = false; r.p.invincibleTimer = 0; };
+      let was = life();
+      drop();
+      run(r, 90, {});
+      assert.equal(was - life(), setting === 'easy' ? 0 : 1, `${setting}: one price`);
+      assert.ok(r.p.grounded && Math.abs(r.p.y - upper[1].y) < 2 && Math.abs(r.p.x - upper[1].x - 100) < 110, `${setting}: on the ledge above, at ${Math.round(r.p.x)},${Math.round(r.p.y)}`);
+      // (the gray rises over that ledge as he falls again: the higher one)
+      const top = row.y, x0 = row.x0;
+      was = life();
+      drop();
+      row.y = upper[1].y - 40; row.x0 = upper[1].x - 40;
+      r.p.y = row.y + 20;
+      run(r, 90, {});
+      assert.equal(was - life(), setting === 'easy' ? 0 : 1, `${setting}: one price again`);
+      assert.ok(r.p.grounded && Math.abs(r.p.y - upper[0].y) < 2, `${setting}: on the higher ledge, at ${Math.round(r.p.x)},${Math.round(r.p.y)}`);
+      row.y = top; row.x0 = x0;
+    });
+  }
+  setDifficulty('normal');
+});
+
 test('no road runs over ground in gray: the level check sees none there deeper than his ankles', () => {
   const row = { kind: 'gray', x0: 500, x1: 900, y: 784, bed: 1050 } as OpenWaterRow, floor = (id: number, x: number, y: number, width: number) => ({ id, x, y, width, height: 24, type: 'solid' }) as Platform;
   const left = (y: number, r = row) => aboveGray({ openWater: [r], platforms: [floor(1, 300, y, 400), floor(2, 600, 1050, 100)] }).platforms.map((p) => [p.id, p.x, p.x + p.width]);
@@ -430,4 +465,12 @@ test('a shore bank hung over the water\'s end is land: the veil and the white to
   // (a tide moves the row's top: under the bank's foot it runs on to the land)
   assert.deepEqual(top([hung], 1300), [[360, 16060]]);
   assert.deepEqual(top([hung], 1000), [[360, 15880]]);
+});
+
+test('a tree that stands in the water is no bed, however tall: the floor under it is one sand from bank to bank, and none lies on the tree (6-8, DIRECT-68)', () => {
+  const P = (id: number, x: number, y: number, width: number, height: number, more: Partial<Platform> = {}): Platform => ({ id, x, y, width, height, type: 'solid', ...more });
+  const pool = { kind: 'clear' as const, x0: 0, x1: 2300, y: 4700, bed: 5110 }, floor = P(1, 0, 5110, 2300, 400, { bed: true });
+  const stump = (more: Partial<Platform>) => bedsOf(pool, [floor, P(2, 890, 4900, 80, 210, more)]).map((b) => [b.w0, b.w1, b.y]);
+  assert.deepEqual(stump({ art: 'claw' }), [[0, 2300, 5110]]);
+  assert.ok(stump({}).length > 1, 'a rock of the same size has its own sand');
 });
