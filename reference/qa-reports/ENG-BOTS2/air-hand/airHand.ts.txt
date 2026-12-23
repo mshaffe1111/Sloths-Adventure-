@@ -6,6 +6,7 @@
  *   npx tsx tools/difficulty/airHand.ts 6-8 --round c42:v15      under claw root 42, round its end onto its top, then as a glide
  *   npx tsx tools/difficulty/airHand.ts 6-8 --swing v12:v13[:up]  off liana 12 to liana 13, a root or a floor; `up`: he climbs it that many px first
  *   npx tsx tools/difficulty/airHand.ts 6-8 --creak f20:f21      onto the branch that gives (20), and off it to 21
+ *   npx tsx tools/difficulty/airHand.ts 6-8 --fall f37:c60      runs off floor 37's end and opens the leaf as he falls (HABITS.see and his lateness after the lip)
  * WHAT HE DOES: DROP: he creeps till his hands stop, lets go with a slide, 0 to his lateness after it; half of them steer the way on as they slide, half only 0 to their lateness later.
  * GLIDE: a run, the jump at the lip as on a leap, the second at the top of it, and the thumb kept up (one in HANDS.early lets it go early). SWING: he sees it swing his way (HABITS.see), and flicks
  * somewhere in the second half of a swing forward, 0 to half his lateness late; one in HANDS.early anywhere at all; he keeps his thumb up as often as leafHand's KEEPS.
@@ -91,6 +92,15 @@ function read(kind: string, from: string, tos: string, who: Who, up = 0, seed = 
         play(8, (k) => { if (r.p.vy > 0 && Number.isNaN(top)) top = k; const again = wide && !second && k >= top + beat; if (again) second = true; return { ...way(), jump: second ? k < let0 : k < HABITS.hold, ...(again ? { press: true, jump: true } : {}) }; }, () => got() || lost());
       }
     }
+    if (kind === 'fall') {
+      // off the end of a floor at a run, no jump; he falls, sees it, and opens the leaf
+      const lip = dir > 0 ? A.x1 : A.x0;
+      r.stand(lip - dir * (150 + rnd() * 60), A.y); paid = false;
+      play(3, way(), () => !r.p.grounded || lost());
+      const w = HABITS.see + late(); how = w > 0.4 ? 'leaf late' : 'leaf soon';
+      play(w, way(), () => got() || lost());
+      if (!got() && !lost()) { r.frame({ ...way(), press: true, jump: true }); play(8, () => ({ ...way(), jump: true }), () => got() || lost()); }
+    }
     if (kind === 'swing') {
       const v = r.vines.find((q) => `v${q.id}` === from)!, len = v.bottomY - v.topY - 20 - up;
       (r.e as unknown as { vineClock: number }).vineClock = rnd() * 60;
@@ -121,7 +131,7 @@ function k0(r: RealPlay, from: string): boolean { return heldBy(r) === from; }
 
 if (process.argv.includes('--list')) { const r = open(); for (const c of clawsOf(r)) console.log(`c${c.id} claw root x ${c.x0} to ${c.x1}, y ${c.y}`); for (const v of r.vines) if (v.vineType !== 'tree_climb') console.log(`v${v.id} liana x ${v.x}, y ${v.topY} to ${v.bottomY}`); for (const q of r.platforms) console.log(`f${q.id} ${q.type} x ${Math.round(q.x)} to ${Math.round(q.x + q.width)}, y ${Math.round(q.y)}`); process.exit(0); }
 console.log(`THE HAND IN THE AIR, ${stage}, ${setting}, ${n} goes a hand (${VERSION}; a candidate, rough)`);
-for (const kind of ['drop', 'glide', 'round', 'swing', 'creak']) for (const q of arg(kind).split(',').filter(Boolean)) {
+for (const kind of ['drop', 'glide', 'round', 'swing', 'creak', 'fall']) for (const q of arg(kind).split(',').filter(Boolean)) {
   const [a, b, up] = q.split(':');
   for (const who of hands) { const z = read(kind, a, b, who, Number(up ?? 0)); console.log(`${kind} ${q.padEnd(9)} ${who.padEnd(9)} misses ${String(Math.round((100 * (n - z.on)) / n)).padStart(3)} in 100 (fell ${z.fell}, low ${z.low}); ${z.secs.toFixed(1)} s ${JSON.stringify(z.how)}`); }
 }

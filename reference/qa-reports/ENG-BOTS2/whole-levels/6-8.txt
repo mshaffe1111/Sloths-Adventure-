@@ -1,0 +1,94 @@
+6-8 at 5453f48d59e28cc93b0c68256733fd9cbb7677e8, Normal, layout 1. Leaps: hand 1.2, 200/200/300 goes. The air: air-hand/airHand.ts.txt, a CANDIDATE, 200 goes a hand. 'low on f32', 'f35' in the two drops: he stands on the hold under it. The bots: 12 plays each; every one is helped on at x 1,635, y 552: he has swum out onto the bough and the bot goes to and fro at its flag (the bot's route, not the level).
+6-8 crossing by crossing: misses in 100 (fell / came down lower; "got nowhere" left out); sure | ordinary | child; then where a child misses
+x 1270-1100 y 4450 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 1060-784 y 3630 (2)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 640-985 y 2420 (2)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 1870-1745 y 1980 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 2060-2150 y 1510 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 1420-1290 y 360 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 1060-930 y 310 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 820-1230 y 3250 (2)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 1300-1990 y 2420 (5)  n/a |   0 (0/0, lost 91) |   0 (0/0, lost 58)   x1400>1530:170 x1300>1400:5
+x 1290-1370 y 3250 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 1590-1680 y 3292 (1)    1 (1/0, lost 9) |   3 (3/0, lost 8) |   7 (7/0, lost 6)   x1590>1680:39
+sure expected tries lost a run where the hand can read: {'all': 0.01, 'fell': 0.01, 'low': 0.0}
+ordinary expected tries lost a run where the hand can read: {'all': 0.03, 'fell': 0.03, 'low': 0.0}
+child expected tries lost a run where the hand can read: {'all': 0.08, 'fell': 0.08, 'low': 0.0}
+ordinary hardest leaps: ['x 1400,2434 > 1530,2448: 1125', 'x 1590,3292 > 1680,3202: 11', 'x 1300,2420 > 1400,2434: 11']
+child hardest leaps: ['x 1400,2434 > 1530,2448: 142', 'x 1590,3292 > 1680,3202: 14', 'x 1300,2420 > 1400,2434: 4']
+
+drop c48:c52   sure      misses  10 in 100 (fell 0, low 19); 4.5 s {"low, steered late on f32":19}
+drop c48:c52   ordinary  misses  39 in 100 (fell 70, low 8); 4.7 s {"fell, steered late":70,"low, steered late on f32":8}
+drop c48:c52   child     misses  47 in 100 (fell 86, low 8); 4.8 s {"fell, steered late":86,"low, steered late on f32":8}
+drop c54:c56   sure      misses  10 in 100 (fell 0, low 19); 3.3 s {"low, steered late on f35":19}
+drop c54:c56   ordinary  misses  39 in 100 (fell 0, low 78); 3.4 s {"low, steered late on f35":78}
+drop c54:c56   child     misses  47 in 100 (fell 0, low 94); 3.5 s {"low, steered late on f35":94}
+round c56:c58   sure      misses   1 in 100 (fell 0, low 2); 4.5 s {"low, leaf shut early on f31":2}
+round c56:c58   ordinary  misses   4 in 100 (fell 0, low 7); 4.6 s {"low, leaf shut early on f31":7}
+round c56:c58   child     misses   9 in 100 (fell 9, low 8); 4.8 s {"fell":9,"low, leaf shut early on f31":8}
+round c52:v15   sure      misses   0 in 100 (fell 0, low 0); 2.8 s {}
+round c52:v15   ordinary  misses   0 in 100 (fell 0, low 0); 3.0 s {}
+round c52:v15   child     misses   7 in 100 (fell 13, low 0); 3.6 s {"fell":13}
+round c58:f36   sure      misses   0 in 100 (fell 0, low 0); 3.4 s {}
+round c58:f36   ordinary  misses   0 in 100 (fell 0, low 0); 3.6 s {}
+round c58:f36   child     misses   0 in 100 (fell 0, low 0); 3.8 s {}
+round c47:f30+f29 sure      misses   1 in 100 (fell 1, low 0); 4.5 s {"fell, leaf shut early":1}
+round c47:f30+f29 ordinary  misses   1 in 100 (fell 2, low 0); 4.6 s {"fell, leaf shut early":2}
+round c47:f30+f29 child     misses   0 in 100 (fell 0, low 0); 4.8 s {}
+glide f34:c54   sure      misses   2 in 100 (fell 0, low 4); 2.8 s {"low, leaf shut early on f53":4}
+glide f34:c54   ordinary  misses   5 in 100 (fell 2, low 8); 2.7 s {"low, leaf shut early on f53":8,"fell, leaf shut early":2}
+glide f34:c54   child     misses  12 in 100 (fell 3, low 20); 2.6 s {"low, leaf shut early on f53":7,"low on f35":13,"fell, leaf shut early":3}
+swing v11:f19   sure      misses   2 in 100 (fell 1, low 2); 1.8 s {"fell, let go blind":1,"low, let go blind on f18":2}
+swing v11:f19   ordinary  misses   3 in 100 (fell 4, low 2); 2.1 s {"fell, let go blind":1,"fell, thumb let go":3,"low, let go blind on f18":2}
+swing v11:f19   child     misses   6 in 100 (fell 11, low 1); 2.2 s {"fell, let go blind":6,"fell, thumb let go":5,"low, let go blind on f18":1}
+swing v12:v13   sure      misses   2 in 100 (fell 4, low 0); 2.1 s {"fell, let go blind":1,"fell":3}
+swing v12:v13   ordinary  misses   6 in 100 (fell 5, low 6); 2.4 s {"fell":3,"low, let go blind on f14":6,"fell, let go blind":2}
+swing v12:v13   child     misses  12 in 100 (fell 22, low 1); 2.8 s {"fell, thumb let go":4,"fell":14,"fell, let go blind":4,"low, let go blind on f14":1}
+swing v13:v14   sure      misses   2 in 100 (fell 4, low 0); 2.2 s {"fell, let go blind":1,"fell":3}
+swing v13:v14   ordinary  misses   6 in 100 (fell 11, low 0); 2.5 s {"fell":3,"fell, let go blind":8}
+swing v13:v14   child     misses  12 in 100 (fell 23, low 0); 2.8 s {"fell, thumb let go":3,"fell":14,"fell, let go blind":6}
+swing v14:f21   sure      misses   1 in 100 (fell 1, low 0); 2.2 s {"fell, let go blind":1}
+swing v14:f21   ordinary  misses   4 in 100 (fell 8, low 0); 2.4 s {"fell":1,"fell, let go blind":7}
+swing v14:f21   child     misses   6 in 100 (fell 12, low 0); 2.6 s {"fell":9,"fell, let go blind":3}
+round c60:f39   sure      misses 100 in 100 (fell 0, low 200); 3.3 s {"low on f59":197,"low, leaf shut early on f59":3}
+round c60:f39   ordinary  misses 100 in 100 (fell 0, low 200); 3.4 s {"low, leaf shut early on f59":9,"low on f59":191}
+round c60:f39   child     misses 100 in 100 (fell 0, low 200); 3.6 s {"low, leaf shut early on f59":9,"low on f59":191}
+round c59:v17   sure      misses   0 in 100 (fell 0, low 0); 3.7 s {}
+round c59:v17   ordinary  misses   0 in 100 (fell 0, low 0); 3.9 s {}
+round c59:v17   child     misses   4 in 100 (fell 7, low 0); 4.3 s {"fell":6,"fell, leaf shut early":1}
+swing v15:f33   sure      misses   1 in 100 (fell 2, low 0); 1.9 s {"fell, let go blind":1,"fell, thumb let go":1}
+swing v15:f33   ordinary  misses   4 in 100 (fell 7, low 0); 2.1 s {"fell, thumb let go":1,"fell, let go blind":6}
+swing v15:f33   child     misses   5 in 100 (fell 9, low 0); 2.3 s {"fell, thumb let go":6,"fell, let go blind":3}
+swing v16:c59   sure      misses   3 in 100 (fell 0, low 5); 3.0 s {"low, let go blind on c60":1,"low on f61":2,"low, thumb let go on f61":2}
+swing v16:c59   ordinary  misses  10 in 100 (fell 6, low 13); 3.3 s {"fell, thumb let go":6,"low on f60":1,"low, let go blind on c60":7,"low, thumb let go on f61":4,"low, let go blind on f61":1}
+swing v16:c59   child     misses  16 in 100 (fell 8, low 24); 3.4 s {"low, thumb let go on f61":6,"fell, thumb let go":8,"low on f60":9,"low, let go blind on f61":3,"low, let go blind on c60":3,"low, thumb let go on f60":3}
+swing v17:f41+c62 sure      misses   2 in 100 (fell 4, low 0); 2.2 s {"fell, let go blind":1,"fell":3}
+swing v17:f41+c62 ordinary  misses   5 in 100 (fell 10, low 0); 2.6 s {"fell":3,"fell, let go blind":7}
+swing v17:f41+c62 child     misses  10 in 100 (fell 20, low 0); 3.0 s {"fell":14,"fell, let go blind":4,"fell, thumb let go":2}
+swing v17:f41+c62:120 sure      misses   0 in 100 (fell 0, low 0); 2.2 s {}
+swing v17:f41+c62:120 ordinary  misses   4 in 100 (fell 7, low 0); 2.6 s {"fell, let go blind":7}
+swing v17:f41+c62:120 child     misses   1 in 100 (fell 1, low 0); 2.6 s {"fell, let go blind":1}
+glide f41:c62   sure      misses   0 in 100 (fell 0, low 0); 1.0 s {}
+glide f41:c62   ordinary  misses   0 in 100 (fell 0, low 0); 1.0 s {}
+glide f41:c62   child     misses   0 in 100 (fell 0, low 0); 1.0 s {}
+glide f39:c59   sure      misses   0 in 100 (fell 0, low 0); 0.4 s {}
+glide f39:c59   ordinary  misses   0 in 100 (fell 0, low 0); 0.4 s {}
+glide f39:c59   child     misses   0 in 100 (fell 0, low 0); 0.5 s {}
+creak f25:f26   sure      misses 100 in 100 (fell 0, low 200); 1.2 s {"low on c47":196,"low, leaf shut early on c47":4}
+creak f25:f26   ordinary  misses 100 in 100 (fell 0, low 200); 1.3 s {"low on c47":189,"low, leaf shut early on c47":11}
+creak f25:f26   child     misses 100 in 100 (fell 0, low 200); 1.5 s {"low on c47":189,"low, leaf shut early on c47":11}
+creak f28:f29   sure      misses   0 in 100 (fell 0, low 0); 1.1 s {}
+creak f28:f29   ordinary  misses   0 in 100 (fell 0, low 0); 1.3 s {}
+creak f28:f29   child     misses   0 in 100 (fell 0, low 0); 1.4 s {}
+creak f29:f30   sure      misses   0 in 100 (fell 0, low 0); 1.2 s {}
+creak f29:f30   ordinary  misses   0 in 100 (fell 0, low 0); 1.3 s {}
+creak f29:f30   child     misses   0 in 100 (fell 0, low 0); 1.5 s {}
+creak f23:f25   sure      misses   0 in 100 (fell 0, low 0); 1.2 s {}
+creak f23:f25   ordinary  misses   9 in 100 (fell 0, low 18); 1.4 s {"low on v13":15,"low, leaf shut early on v13":3}
+creak f23:f25   child     misses   6 in 100 (fell 0, low 12); 1.5 s {"low on v13":10,"low, leaf shut early on v13":2}
+fall f37:c60   sure      misses   0 in 100 (fell 0, low 0); 1.9 s {}
+fall f37:c60   ordinary  misses  46 in 100 (fell 85, low 6); 2.3 s {"fell, leaf late":85,"low, leaf late on f57":6}
+fall f37:c60   child     misses  65 in 100 (fell 106, low 23); 2.1 s {"fell, leaf late":106,"low, leaf late on f57":23}
+fall f37:v16   sure      misses 100 in 100 (fell 0, low 200); 1.9 s {"low, leaf soon on c60":200}
+fall f37:v16   ordinary  misses 100 in 100 (fell 85, low 115); 2.3 s {"low, leaf soon on c60":109,"fell, leaf late":85,"low, leaf late on f57":6}
+fall f37:v16   child     misses 100 in 100 (fell 106, low 94); 2.1 s {"fell, leaf late":106,"low, leaf soon on c60":71,"low, leaf late on f57":23}
