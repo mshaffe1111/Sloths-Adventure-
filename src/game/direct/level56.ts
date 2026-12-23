@@ -49,7 +49,7 @@ export const TAG_56 = 'Mr. Pokey';
 export const Y56 = { low: 1150, water: 1200, height: 1330, bough: 205, close: 175, bank: 1110 } as const;
 /** a ledge only a drawer reaches, a bare table's (a little lower: a good double jump gets there from the road too, so nobody is stuck past a table), a ledge only the flower reaches; the first ride's gap, which only the trolley
  *  crosses (ENG-W5G measured his best flight at 620 px, 680 on Easy: directLevel56.test.ts flies it again), and the second's, a bold leap or a patient ride (px) */
-export const NEED = { tug: 217, table: 172, flower: 220, ride: 720 } as const;
+export const NEED = { tug: 217, table: 150, flower: 220, ride: 720 } as const;
 /** a table's road: before its cloth, and past it to the ledge (px) */
 const TABLE = { in: 380, out: 132 } as const;
 /** HOT TEA, from the second third on: a pour that catches him in the open costs a heart on Normal (on Easy he only sits); under a cloth never */
