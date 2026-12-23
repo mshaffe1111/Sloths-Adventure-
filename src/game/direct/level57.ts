@@ -329,14 +329,14 @@ export function build57(s: Setting): { layout: DirectLayout; marks: Marks57 } {
 
   // 5 THE TEA THEY HAD: over their cups; boughs that crumble, or the high road; and the pot they left, still steaming
   storey('5 the tea they had', 2200,
-    [[0, 460, 0], [580, 960, 20], [1060, 1150, 50, 'c'], [1235, 1335, 35, 'c'], [1420, 1730, -10], [1830, 2200 + OUT, 0]],
+    [[0, 320, 0], [440, 960, 20], [1060, 1150, 50, 'c'], [1235, 1335, 35, 'c'], [1420, 1730, -10], [1830, 2200 + OUT, 0]],
     [[650, 740, 155], [840, 950, 205], [1055, 1165, 205], [1265, 1390, 190]],
     (q) => ({
       props: [{ kind: 'pot', x: q.x(720), floor: q.y(20) }, { kind: 'cup', x: q.x(1530), floor: q.y(-10) }],
       sleepers: [{ x: q.x(1645), floor: q.y(-10), face: q.back }],
       steam: [{ x: q.x(2100), floor: q.y(0), top: q.y(680), ...(d < 0 ? { flip: true as const } : {}), ...(easy ? { breath: { rest: 3 } } : {}) }],
-      petals: [...q.pet([520], 90), ...q.hi([790], 110), ...q.hi([1000], 100), ...q.hi([1215], 100), ...q.pet([1200], 100), ...q.pet([1780], 100), { x: q.x(2100), floor: q.y(260), n: 1 }],
-      lights: [{ kind: 'lamp', x: q.x(1965), floor: q.y(0) }], flags: q.flag(280, 1480),
+      petals: [...q.pet([380], 90), ...q.hi([790], 110), ...q.hi([1000], 100), ...q.hi([1215], 100), ...q.pet([1200], 100), ...q.pet([1780], 100), { x: q.x(2100), floor: q.y(260), n: 1 }],
+      lights: [{ kind: 'lamp', x: q.x(1965), floor: q.y(0) }], flags: q.flag(215, 1480),
     }));
 
   // 6 THE WATCH: boughs that crumble, or the stair to the lookout's perch, and the lookout on it, asleep at his post
