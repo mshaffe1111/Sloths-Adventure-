@@ -105,7 +105,7 @@ import { thornFaults, type ThornRow } from '../thornBed.ts'; // [ENG-W6TIDE]
 import { firefliesFaults, FIREFLIES_MOMENTS, layBars, nightZones, type FirefliesLaid, type FirefliesRow } from '../fireflies.ts'; // (ENG-W6LIGHTS)
 import { V_MOMENTS, vFaults, type VRow } from '../theV.ts'; // (ENG-W6A)
 import { digPlatform, mudFaults, mudMoments, type Dig, type DigRow } from '../softMud.ts'; // (ENG-W6MUD)
-import { dotFaults, type DotRow } from '../dotPlace.ts'; // (ENG-W6MUD)
+import { dotFaults, dotMoments, type DotRow } from '../dotPlace.ts'; // (ENG-W6MUD)
 import { jackFaults, jackMoments, type JackRow } from '../jackfruit.ts'; // (ENG-W6MUD)
 import { bellFaults, bellMoments, type BellRow } from '../lunchBell.ts'; // (ENG-W6MUD)
 import { deedFaults } from '../teachLines.ts'; // (ENG-W6MUD)
@@ -329,9 +329,9 @@ const MOMENT_NAMERS: ReadonlyArray<(beats: readonly Beat[]) => readonly string[]
   (beats) => (beats.some((b) => b.fireflies) ? Object.values(FIREFLIES_MOMENTS) : []), // they are home, Flicker is in the pod, he sits in the gap (fireflies.ts, ENG-W6LIGHTS)
   (beats) => (beats.some((b) => b.rings?.length) ? [RINGS_SEEN] : []), // one has come up and gone back in his sight (ringsUp.ts, ENG-W6A)
   (beats) => (beats.some((b) => b.theV?.length) ? Object.values(V_MOMENTS) : []), // the V: seen, short of him, eating, the burp (theV.ts, ENG-W6A)
-  mudMoments, jackMoments, bellMoments, // mud dug through, what it held taken; the jackfruit gone, and come down (softMud.ts, jackfruit.ts, ENG-W6MUD)
   (beats) => [...tideMomentNames(beats.flatMap((b) => b.tides ?? [])), ...beats.flatMap((b) => (b.wheels ?? []).map((w) => wheelTurned(w.id)))], // a water sets off, and rests: 'tide:<id>:0', 'tide:<id>:0:rest' (tide.ts, ENG-W6TIDE)
   roofMomentNames, // a roof leaf open, shut, stuck, the whole roof open (roofLeaf.ts, ENG-W6LEAF)
+  mudMoments, jackMoments, bellMoments, dotMoments, // mud dug through, what it held taken; the jackfruit gone, and come down (softMud.ts, jackfruit.ts, ENG-W6MUD)
 ];
 
 export interface Say { x: number; text: string; /** a water line (ENG-SWIM) or a Claw line (ENG-W6CLAW): it goes once he has done this, and is never said if he did it before (StageHint.does) */ does?: 'swim' | 'dive' | 'leap' | ClawMove; /** a stage's own teach line */ teach?: true; /** the thing it teaches (StageHint.thing: a dotTips.ts FIRST_OF thing, 'chimes'): said once per save on Tips, whichever line comes first */ thing?: string; /** a lesson he needs to pass: a must on every help setting (protoStage.ts StageHint.warn) */ warn?: true; /** a story line, by its speaker ('Butler': the card points at the butler nearest on the screen; none there, it is not said: speaker.ts) */ story?: SayWho; /** only while his feet are in this band of height */ band?: readonly [number, number]; /** and only while he is WEST of this x too (StageHint.beforeX): a line met going west on a loop waits for him there, never fires at a start east of it. Never under `x` */ beforeX?: number; /** a line about one place (a wide gap): it goes, up or waiting, once he stands on the ground EAST of this x (StageHint.passX). Past `x`, and never short of `beforeX` */ passX?: number; /** it waits for this MOMENT too (engine.ts moments; StageHint.on): one this level's rows publish (wantPlay.ts wantMomentNames: `want:<id>:calm`, `want:<id>:collar` ...; the other pieces': MOMENT_NAMERS), its `x` a floor. Checked: a name no row here publishes is an error */ on?: string; /** A HINT AFTER A WHILE (waitLine.ts): said once he has been this many seconds in its place, x to beforeX (added up, however he moves there) ... */ after?: number; /** ... and never once this moment has come (a name as `on`'s) */ unless?: string; /** the wants (ids) this line is ABOUT (GuideLine.about): it is done, up or waiting, when one is calmed. Only when the level says so; checked against this level's want ids */ about?: readonly string[] }
@@ -1811,7 +1811,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   }
   if (digs.length || dotRows.length || jacks.length || bells.length) {
     const stands = [{ x: L.spawn.x, y: L.spawn.floor, what: 'the start' }, { x: L.exit.x, y: L.exit.floor, what: 'the way out' }, ...checkpoints.map((c) => ({ x: c.x, y: c.y, what: 'a flag' }))];
-    const bad = [...mudFaults(digs, { platforms, stands, water }), ...dotFaults(dotRows, platforms, rings.flatMap((r) => (r.at === 'him' ? [] : typeof r.at === 'number' ? [r.at] : [...r.at])), L.width), ...jackFaults(jacks, platforms), ...bellFaults(bells, L.width, levelMoments)];
+    const bad = [...mudFaults(digs, { platforms, stands, water }), ...dotFaults(dotRows, platforms, rings.flatMap((r) => (r.at === 'him' ? [] : typeof r.at === 'number' ? [r.at] : [...r.at])), L.width, levelMoments), ...jackFaults(jacks, platforms), ...bellFaults(bells, L.width, levelMoments)];
     if (bad.length) throw new Error(`direct level ${config.id}: ${bad.join('; ')}`);
   }
   // [/ENG-W6MUD]

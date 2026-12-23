@@ -44,10 +44,12 @@ export const DIG_STAND = 50, DIG_APART = 60, PLUG_ROOM = 110, PLUG_DROP = 900;
 
 /** the moment one is open, for a line that waits on it (direct/lay.ts Say.on); and the moment he has taken what it held */
 export const mudOpen = (id: string): string => `open:${id}`;
+/** the moment of its FIRST scoop: a line that says 'dig' is done then */
+export const mudDigging = (id: string): string => `dug:${id}`;
 export const mudFound = (id: string): string => `found:${id}`;
 /** every moment these beats' rows publish */
 export const mudMoments = (beats: ReadonlyArray<{ digs?: readonly DigRow[] }>): string[] =>
-  beats.flatMap((b) => (b.digs ?? []).flatMap((d) => [mudOpen(d.id), ...(d.holds === 'spoon' || d.holds === 'lunch' ? [mudFound(d.id)] : [])]));
+  beats.flatMap((b) => (b.digs ?? []).flatMap((d) => [mudDigging(d.id), mudOpen(d.id), ...(d.holds === 'spoon' || d.holds === 'lunch' ? [mudFound(d.id)] : [])]));
 
 /** the platform a row is laid as: solid while it is shut */
 export const digPlatform = (r: DigRow, id: number): Platform => ({ id, x: r.x0, y: r.top, width: r.x1 - r.x0, height: r.floor - r.top, type: 'solid', art: 'kit', mud: { push: 0 } });
@@ -63,6 +65,26 @@ export function scooped(p: { x: number; y: number; width: number; height: number
 /** the stage with all its mud dug, for whoever asks where he can get to (levelCheck.ts): any heap can be dug, from either side, at any time, and never comes back */
 export function mudDug<S extends { platforms: Platform[]; softMud?: readonly Dig[] }>(stage: S): S {
   return stage.softMud?.length ? { ...stage, platforms: stage.platforms.filter((p) => !p.mud), softMud: undefined } : stage;
+}
+
+/** the stage with these heaps dug and the others whole, for a way laid in legs (tools/inspect/tideWay.ts): on foot he may dig any he comes to, but once the
+ *  water is in he swims only through what he has dug */
+export function mudLeft<S extends { platforms: Platform[]; softMud?: readonly Dig[] }>(stage: S, dug: ReadonlySet<string>): S {
+  if (!stage.softMud?.length) return stage;
+  const gone = new Set(stage.softMud.filter((d) => dug.has(d.id)).map((d) => d.plat));
+  return { ...stage, platforms: stage.platforms.filter((p) => !gone.has(p.id)) };
+}
+/** the heaps a way (his feet, in order) goes through: these he digs as he goes */
+export function mudOnWay(rows: readonly DigRow[], pts: ReadonlyArray<{ x: number; y: number }>): string[] {
+  return rows.filter((r) => pts.some((b, i) => {
+    const a = pts[Math.max(0, i - 1)], lo = Math.min(a.x, b.x), hi = Math.max(a.x, b.x), y0 = Math.min(a.y, b.y), y1 = Math.max(a.y, b.y);
+    if (r.kind === 'plug') return hi > r.x0 && lo < r.x1 && y0 <= r.top + 6 && y1 >= r.floor - 6;
+    // (his height as he passes its middle: over it he hopped)
+    const m = (r.x0 + r.x1) / 2;
+    if (!(lo <= m && hi >= m)) return false;
+    const y = hi === lo ? b.y : a.y + ((b.y - a.y) * (m - a.x)) / (b.x - a.x);
+    return y > r.top + 8 && y <= r.floor + 6;
+  })).map((r) => r.id);
 }
 
 export interface MudWorld {

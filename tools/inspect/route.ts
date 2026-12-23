@@ -8,6 +8,7 @@
  * Times are for a brisk player who holds run: Pokey's top run speed (PHYS.maxRun), climbs at the engine's 220 px/s, swings at about
  * 430 px/s, shimmies at ROPE_SPEED, with stageTime.ts's overheads scaled to its quick player.
  */
+import { mudDug } from '../../src/game/softMud.ts'; // (ENG-W6MUD)
 import { NET, netJoins } from '../../src/game/net.ts';
 import { swimView } from '../../src/game/openWater.ts'; // (ENG-SWIM)
 import { clawChains, clawLinks } from '../../src/game/clawReach.ts'; // (ENG-W6CLAW)
@@ -267,6 +268,7 @@ const FALLS = new WeakMap<Stage, Map<Platform, Lands>>();
  */
 export function findRoute(stage: Stage, targets: Array<{ x: number; y: number }> = [], opts: { steps?: boolean; spurs?: boolean; /** (ENG-W5H) the full leap is a way on where there is no other, never a guess: leap.ts leapable */ leaps?: boolean } = {}): Route {
   stage = swimView(stage); // (ENG-SWIM: over clear water the way lies at its top, openWater.ts)
+  stage = mudDug(stage); // (ENG-W6MUD: soft mud is a way through, softMud.ts)
   let graph: CheckGraph | null = null;
   // (the check as the game judges the stage: 1-1..1-3 on their flown arcs, levelCheck.ts validateAsJudged. validateStage alone read 1-1's
   // 253-256 px double test gaps as past reach, so its Normal route needed a presumed hop on every layout: S1, 11-13)
