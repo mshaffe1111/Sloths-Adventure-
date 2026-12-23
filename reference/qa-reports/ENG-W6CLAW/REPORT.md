@@ -5,6 +5,7 @@ Take the hashes, never the branch: t-eng-stepfoot's own tree is World 7's toy.
 
 | Hash | What | Picture | Checked |
 |---|---|---|---|
+| 7116f0a10 (on ENG-W6A's e66184f62) | The moss on a great trunk is tufts, not a stack of lobes, and in a dark hour it is green and no paler than the bark: in 6-9 it was a gray plume (READ-2). A test holds the tones for every hour | `moss-on-the-trunks.jpg` | tsc, generality, 37 clawRoot tests. Seen: 6-9 upright, 6-2 upright. Drawcheck, lock and whole suite NOT RUN on it: one baked picture changed, not how often it is stamped |
 | 7ebdf1992 (two commits on 112f92b07) | The sea bed's sand and the murk over it stop at the bank's painted rock: the soft gray smear on the roots is gone. `tools/engine/sandCuts.ts` now names any end that lies on rock, with a plant in `sandCuts.test.ts` | `sand-stops-at-the-rock.jpg` | tsc, generality, drawcheck 12 of 12, the four sand and water test files. The smear check on 6-1 to 6-8 as their branches stood at 6:12 PM: none. Seen: 6-6, 6-4 (sea in and out), 6-1, 6-2. Lock and whole suite NOT RUN |
 | 5f4a24443 | The great trunks lean, with a hollow, broken boughs, moss and knots; a root's end curls a toe where it was cut square | `trunks-before-and-after.jpg` | 113 tests, drawcheck 12 of 12. Seen on 6-2 only |
 | 58dc3bb1f | The same trunks at about half the cost: 6-2's frame beside one 20.4 to 16.5 ms and 21.3 to 17.5 | same picture as before | 78 tests, lock 102 of 102, drawcheck 12 of 12 |
