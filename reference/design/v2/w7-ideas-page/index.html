@@ -83,10 +83,10 @@ const SCENE={
    head(a,b,R,(t<3?1:-1)*(a-70)/R,{});rr(300,0,30,58,3,'#5b6373',E);const hx=a,hy=b-R;const jump=0;
    const duck=t>1.2&&t<1.95;x.save();if(duck){x.translate(hx,hy);x.scale(1,.55);x.translate(-hx,-hy)}pokey({x:hx,y:hy,f:t>.4&&t<3?-1:t<3?1:-1,go:1},{trot:1});x.restore();
    if(t>.4&&t<1)arrow(hx-34,hy-40,hx-84,hy-40);breath(t,.6,hx+52,hy-40,13);if(t>3&&t<3.9)arrow(a-92,b,a-140,b,'#ffd98a')}},
- b2:{T:7,still:5.1,draw(t){wall('#2a2320','#302825');plain(0,356,640,60);const R=92,go=ez(u(t,2.5,4.3)),a=mix(150,356,go),look=ez(u(t,2.4,2.8)),bite=t>4.55?t<4.95?u(t,4.55,4.75):t<5.2?1-u(t,4.95,5.05):0:0,broke=t>5;
-   if(!broke)for(let i=0;i<4;i++)for(let k=0;k<2;k++)rr(470+k*46,176+i*45,44,43,4,'#6a5a4c',E);else{for(let i=0;i<8;i++){const v=t-5;el(480+i*14,330-160*v*Math.sin(i+1)*.6+240*v*v,Math.max(0,12-v*8),Math.max(0,12-v*8),'#6a5a4c')}al(u(t,5.1,5.6),()=>{for(let i=0;i<3;i++)petal(520+i*36,320)})}
-   head(a,356-R,R,0,{ears:1,look,bite});const top=356-2*R,ear=356-R-34;let p;if(t<.5)p={x:a,y:top,f:1};else if(t<.95){const v=u(t,.5,.95);p={x:a+v*96,y:mix(top,ear,v)-140*v*(1-v),f:1,air:1}}else if(t<2.55)p={x:a+96,y:ear,f:1};else if(t<3){const v=u(t,2.55,3);p={x:a+96*(1-v),y:mix(ear,top,v)-170*v*(1-v),f:1,air:1}}else p={x:a,y:top,f:1};
-   if(t>.95)breath(t,.75,a+150,ear-44,13);if(t>3&&t<3.25)for(const d of[-1,1])ln([[a+d*34,top-6],[a+d*52,top-16]],5,'#ffd98a');breath(t,2.9,a-52,top-40,13);pokey(p)}},
+ b2:{T:8.6,still:2.95,draw(t){wall('#2a2320','#302825');plain(196,190,444);plain(0,398,640,30);const R=46,a=t<4.35?mix(500,124,u(t,.2,3.4)):mix(124,408,ez(u(t,4.35,6.1)))+110*ez(u(t,7,8.2)),b=mix(144,352,u(t,3.4,3.95)**2),look=mix(-1,1,ez(u(t,2.7,2.95))),bite=t>6.35?t<6.8?u(t,6.35,6.55):1-u(t,6.8,6.9):0,broke=t>6.8;
+   if(!broke)for(let i=0;i<4;i++)for(let k=0;k<2;k++)rr(470+k*46,214+i*46,44,44,4,'#6a5a4c',E);else{for(let i=0;i<8;i++){const v=t-6.8;el(480+i*14,350-160*v*Math.sin(i+1)*.6+240*v*v,Math.max(0,12-v*8),Math.max(0,12-v*8),'#6a5a4c')}al(u(t,6.9,7.4),()=>{for(let i=0;i<3;i++)petal(566+i*26,350)})}
+   head(a,b,R,0,{ears:1,look,bite});const top=b-R,ear=b-16,E1=60;let p;if(t<.4)p={x:a,y:top,f:-1};else if(t<.8){const v=u(t,.4,.8);p={x:a+v*E1,y:mix(top,ear,v)-110*v*(1-v),f:1,air:1}}else if(t<3)p={x:a+E1,y:ear,f:1};else if(t<3.35){const v=u(t,3,3.35);p={x:a+E1*(1-v),y:mix(ear,top,v)-120*v*(1-v),f:1,air:1}}else if(t>4&&t<4.35){const v=u(t,4,4.35);p={x:a,y:top-130*v*(1-v),f:1,air:1}}else p={x:a,y:top,f:1};
+   breath(t,.7,a-84,b-60,13);if(t>4.35&&t<4.6)for(const d of[-1,1])ln([[a+d*24,top-4],[a+d*40,top-13]],5,'#ffd98a');breath(t,4.35,a-70,b-70,13);if(t>4.35&&t<5.2)arrow(a+80,b,a+128,b,'#ffd98a');pokey(p)}},
  b3:{T:7.8,still:3.4,draw(t){wall('#2a2320','#302825');x.scale(.8,.8);const R=46,A=mix(400,94,ez(u(t,2.4,4.6))),B=mix(400,694,ez(u(t,3.8,6.0))),n1=ez(u(t,4.7,5.2))*9,n2=ez(u(t,6.1,6.6))*9;
    const body=(a,b,h)=>{rr(a-48,b-h,96,150,14,'#707a89',E);for(const d of[-1,1])rr(a+d*58-11,b+16-h,22,88,9,'#707a89',E);rr(a-34,b+148-h,26,62,8,'#707a89',E);rr(a+8,b+148-h,26,62,8,'#707a89',E)};
    plain(0,398,630,120);body(94,190,n1);body(694,398,n2);plain(168,190,632);
@@ -137,9 +137,9 @@ const IDEAS=[
  {id:'7-4',name:'The Way Up',game:'Super Mario Land',bg:'#4a2f1c',ink:'#ffeed6',
   all:'Your slide stays whole, and it is the way in. Then he rides a great stone head down through the temple, until it finds its body, and that stands up and lifts him home.',
   hard:'Meant to be harder than 6-9: you always steer for later and hop for now.',
-  c:[['b1','Lean for the corner after this one','He trots on top. Lean, and a breath later the head goes that way.','Meanwhile, duck or hop what is in front of him right now.'],
-     ['b2','It goes where it looks','Hop to its left ear or its right, and a breath later it looks there and goes.','Stamp on its crown, and a breath later it bites through a wall.'],
-     ['b3','Two heads, one sloth','The head you leave rolls on the way you last leaned it.','Bring both of them down, because two bodies are waiting.']]},
+  c:[['b1','Lean for the corner after this one','He trots on top. Lean, and that’s the way the head goes on the next floor down.','Meanwhile, duck or hop what is in front of him right now.'],
+     ['b2','It goes where it looks','Hop to its left ear or its right. It looks there, and that’s the way it goes on the next floor down.','Stamp on its crown, and a breath later it bites through a wall.'],
+     ['b3','Two heads, one sloth','The head you leave rolls on the way you last leaned it.','Bring both of them down, because two bodies are waiting. On a phone held upright only one head fits the screen at a time: the other goes on ahead.']]},
  {id:'7-5',name:'Stone Sentries',game:'Zelda II',bg:'#7fa3a6',ink:'#0c1f22',
   all:'A long hall of stone sentries, all asleep but some. Knock on one, wait a breath, and it’s a present, or he wakes up. Look at their feet: no dust means he walks at night.',
   hard:'Meant to be harder than 6-9: every knock is a choice, and you live with it.',
