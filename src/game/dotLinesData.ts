@@ -322,6 +322,12 @@ export const DOT_LINES: readonly DotLineRow[] = [
   ["say.6-2.sorry", "6-2", "stage hint", "story", "He said excuse me. Why is that worse?", "He said excuse me. Why is that worse?", null, null, null],
   // (6-6 "Lights in the Roots", direct/level66.ts: the lead's words, 12-23, reference/handoffs/briefs-1223/direct-66.txt)
   ["say.6-6.slow", "6-6", "stage hint", "story", "You're slow. I like it.", "You're slow. I like it.", null, null, null],
+  // (6-8 "Stilt Climb", direct/level68.ts: the lead's words, 12-23, reference/handoffs/briefs-1223/direct-68.txt)
+  ["say.6-8.line", "6-8", "stage hint", "story", "It's coming out of your foot!", "It's coming out of your foot!", null, null, null],
+  ["say.6-8.heron", "6-8", "stage hint", "story", "That bit of paper just flew off.", "That bit of paper just flew off.", null, null, null],
+  ["say.6-8.sun", "6-8", "stage hint", "story", "That's not me. That's the sun.", "That's not me. That's the sun.", null, null, null],
+  ["say.6-8.sleep", "6-8", "stage hint", "story", "Sleep. I'll keep watch.", "Sleep. I'll keep watch.", null, null, null],
+  ["say.6-8.she", "6-8", "stage hint", "story", "She's waiting.", "She's waiting.", null, null, null],
   // (5-8 "Where She Stopped", direct/level58.ts: the lead's words, 12-22, reference/handoffs/briefs-1222/direct-58.txt)
   ["say.5-8.stare", "5-8", "stage hint", "story", "Anyway! Did I tell you about my cousin's nest?", "Anyway! Did I tell you about my cousin's nest?", null, null, null],
   ["say.5-8.stare2", "5-8", "stage hint", "story", "It's a very bad nest. Keep walking.", "It's a very bad nest. Keep walking.", null, null, null],
