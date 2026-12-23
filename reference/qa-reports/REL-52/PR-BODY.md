@@ -45,6 +45,7 @@ read with all the games in one shared browser, which made long frames of its own
 - **Open: 5-4 upright is over the bar**, 1.42 times 4-3's middle frame, and no faster than live there; its slow frames are fewer.
 - **4-9 is slower than 0.10.19's**, 1.48 times upright and 1.16 sideways: the tower has far more on it. Upright it stands just under the bar.
 - **4-9's far cloud:** nothing is drawn under its solid part any more; 12 of 241 million pixels differ, by 1 of 255, inside the cloud: no difference a person can see. (REPORTED by ENG-SPIREFOOT, accepted by the lead.)
+- **On 5-1 and 5-4 the older test player in this release gives up at two spots; the newer one, run on the same version, finishes 20 of 20.** (The lead, on `4f2bc1710`, Normal, a kid and an adult, seeds 1 to 5: the older one 4 of 10 and 3 of 10 home, stopping at x 2,340 and x 2,415, the two spots 0.10.19's PR named. The newer one comes with the next release.)
 - **What 5-4 holds in memory**, at full quality, upright: canvases at most 217 MB (0.10.19: 189), decoded pictures at most 404 MB (0.10.19: 431), both together at most 621 MB (619).
   Our own rule asks for under about 300 MB of decoded pictures a stage: over it on 0.10.19 and here. The count takes every picture the page still holds, so it is a ceiling.
 
