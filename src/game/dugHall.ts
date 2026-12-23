@@ -66,8 +66,6 @@ export const FALLS = {
   brink: 16,
   /** this near an edge he dug, facing it, the view sinks to show where he would land (px) */
   near: 230,
-  /** he falls further than this in the hall: a heart, on Normal (px: three rows, and half a row of room, for the step or the hop he went off with) */
-  most: 3.5 * 140,
 } as const;
 /** a square of rock's name, for the thin ones: in the hall's floor its column, and so on down */
 export const thinKey = (h: DugHall, c: number, r: number): number => c + (r - 1) * dugCols(h);
@@ -132,7 +130,7 @@ export function heap(h: DugHall, ok: (h: DugHall) => boolean): DugHall {
   return rubble.length ? lay(rubble) : h;
 }
 /**
- * THE LAW OF THE HOLE (the lead, 12-23): sideways a deep leap can't be seen to its end, so nothing under the hall's floor may hurt him, and there is always a floor. Whatever a level
+ * THE LAW OF THE HOLE (the lead, 12-23): sideways a deep leap can't be seen to its end, so nothing under the hall's floor may hurt him, there is always a floor, and no fall in there costs him a heart, however deep. Whatever a level
  * lays in there, but for things to pick up, is refused, in words: anything of the stage with a place of its own in it, whatever kind it is and whoever adds it later. `own`: the hall's own blocks
  */
 export function holeFaults(h: DugHall, stage: object, own: readonly number[] = h.blocks ?? []): string[] {

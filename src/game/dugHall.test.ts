@@ -183,20 +183,20 @@ test('a thin bay: whole till he treads on it; a breath after, it goes, blocks an
   // (what stands on a bay he hollowed is lost as it falls; one he left alone is not)
   falling({ ...thinFalls, squares: [...thinFalls.squares!, { x: 2, y: 1 }] }, (r, w) => { stepOut(r, w); const t = things0(r).filter((q) => q.type === 'flower' || q.type === 'heart').map((q) => [Math.floor((q.x - w.hall.x0) / 320), q.collected]); assert.deepEqual(t, [[2, true], [3, false], [5, false]]); });
 });
-test('a fall of more than three rows costs a heart on Normal and nothing on Easy, nor where he could not see to its end; three rows cost nothing; the rock that goes from under his hand lets him go', () => {
-  const deep: DugFalls = { squares: xy([[1, 1], [1, 2], [1, 3], [1, 4], [1, 5], [1, 6], [2, 6], [3, 1], [3, 2], [3, 3], [2, 3]]), door: { c: 2, r: 6 } };
-  for (const set of ['normal', 'easy'] as const) for (const [c, costs, sees] of [[1, set === 'normal' ? 1 : 0, true], [3, 0, true], [1, 0, false]] as const) falling(deep, (r, w) => {
+test('no fall inside his own hall costs a heart, however deep, seen or not, on either setting; the rock that goes from under his hand lets him go', () => {
+  const deep: DugFalls = { squares: xy([[1, 1], [1, 2], [1, 3], [1, 4], [1, 5], [1, 6], [1, 7], [1, 8], [2, 6]]), door: { c: 2, r: 6 } };
+  for (const set of ['normal', 'easy'] as const) for (const sees of [true, false]) falling(deep, (r, w) => {
     stepOut(r, w);
-    // (what he can't see as he leaps costs nothing: the law of the hole)
+    // (as the phone is held: his landing in the view as he leaps, or far under it)
     const cam = (r.e as unknown as { camera: { y: number; viewportHeight: number } }).camera;
     cam.y = w.hall.y - 400; cam.viewportHeight = sees ? 2000 : 700;
     r.frame({});
     r.safe = false; r.p.invincibleTimer = 0;
     const hp = r.p.hp;
-    Object.assign(r.p, { x: leftOf(w.hall, c) + 160, y: w.hall.y - 40, vx: 0, vy: 0, grounded: false }); // (off a hop)
+    Object.assign(r.p, { x: leftOf(w.hall, 1) + 160, y: w.hall.y - 40, vx: 0, vy: 0, grounded: false }); // (off a hop)
     for (let i = 0; i < 90; i++) r.frame({});
-    assert.ok(r.p.grounded, `${set}, column ${c}: he is down`);
-    assert.equal(hp - r.p.hp, costs, `${set}, column ${c}`);
+    assert.ok(r.p.grounded && r.p.y > w.hall.y + 7 * 140, `${set}: he is down, all eight rows`);
+    assert.equal(r.p.hp, hp, `${set}, ${sees}`);
   }, set);
   // (he hangs under a thin bay as it goes)
   falling({ squares: xy([[1, 1], [1, 2], [2, 2]]), door: { c: 2, r: 2 } }, (r, w) => {

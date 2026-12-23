@@ -9,7 +9,7 @@ import { FRAME } from '../pictures/pictureRun.ts';
 import { stayAwake } from '../heroClips.ts';
 import { drawStand } from '../pictures/digArt.ts';
 import { MATERIALS } from '../pictures/materials.ts';
-import type { PieceHost, PieceHurt, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
+import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import type { Collectible, Platform, PlayerState } from '../types.ts';
 import { BAY, colAt, dugBlocks, dugCols, fallen, FALLS, firstShaft, leftOf, rockAt, rowAt, SILL, thinAt, thinOf, topOf, without, type Dug, type DugHall } from '../dugHall.ts';
@@ -42,11 +42,6 @@ export class DugHallPiece implements StagePiece {
   /** the clock the fall is seen by (PieceHost.t) */
   private now = 0;
   private readonly things: Array<{ c: number; it: Collectible; y0: number; at: number }> = [];
-  /** the highest he was since he last stood or held (px), for what a fall costs */
-  private high = NaN;
-  /** the foot of the view as he last stood or held (px): what lies under it he had not seen */
-  private foot = Infinity;
-  private hurt = false;
   opened = false;
 
   constructor(private readonly stage: GeneratedStage, private readonly easy: boolean) {
@@ -141,7 +136,6 @@ export class DugHallPiece implements StagePiece {
     this.t += dt;
     this.rides(host);
     this.fresh = Math.max(0, this.fresh - dt);
-    this.fallCost(host);
     if (!f) return;
     this.falling(host.t);
     if (this.mode === 'whole') {
@@ -221,23 +215,12 @@ export class DugHallPiece implements StagePiece {
     // (the bay he is set down on holds: he has not so much as moved)
     for (const k of thinOf(this.hall)) if (k !== first - 1) this.thin.set(k, { t: -1, gone: false });
     host.setDown?.(leftOf(h, first) - FALLS.beside, h.y, 1);
-    this.high = NaN;
     this.mode = 'fall'; this.above = true;
     host.moment?.(DUG_MOMENTS.fell);
   }
-  /** a fall of more than three rows, inside the hall, costs a heart on Normal: if he could see where he would land as he left. A leap into the unseen costs nothing (the law of the hole) */
-  private fallCost(host: PieceHost) {
-    const p = host.player, h = this.hall, held = p.grounded || !!p.hanging || !!p.climbing, inside = p.x > h.x0 && p.x < leftOf(h, dugCols(h));
-    if (!held) { this.high = Number.isNaN(this.high) ? p.y : Math.min(this.high, p.y); return; }
-    const seen = p.y <= this.foot;
-    this.foot = host.view.y + host.view.h;
-    if (p.grounded && inside && seen && p.y > h.y + 4 && !this.easy && p.y - this.high > FALLS.most) this.hurt = true;
-    this.high = NaN;
-  }
-  hurts(host: PieceHost): PieceHurt | null { if (!this.hurt) return null; this.hurt = false; return { amount: 1, fromX: host.player.x, hold: true }; }
   /** put back: the hall stays as he dug it; its thin bays are whole again, and cracked */
   respawn() {
-    this.high = NaN; this.hurt = false; this.drops.length = 0;
+    this.drops.length = 0;
     if (this.ride) { this.ride.slab.broken = true; this.ride = null; }
     if (this.mode === 'breath') { this.mode = 'whole'; return; }
     if (this.mode === 'fall') this.mode = 'open';
@@ -297,16 +280,29 @@ export class DugHallPiece implements StagePiece {
     if (this.stage.gray) for (const { it } of this.things) if (!it.collected) drawStand(ctx, it.type === 'heart' ? 'heart' : 'petal', it.x, it.y, 24, MATERIALS.stone);
     this.drawDrops(ctx, x0, y0, x1, y1);
   }
-  /** broken stone of the carving, in a heap: flat on top, where he stands */
+  /** broken stone of the carving, in a heap: each square two or three lumps, tipped and shifted, each with a piece of his carving from somewhere else on it, so that no line of it
+   *  runs on from stone to stone. Flat on top, where he stands */
   private drawRubble(ctx: CanvasRenderingContext2D, q: Dug) {
-    const x = leftOf(this.hall, q.x), y = topOf(this.hall, q.y), W = BAY.w, H = BAY.h, s = (q.x * 5 + q.y * 3) % 4;
-    if (this.piece) this.piece(ctx, q, x, y, W, H); else { ctx.fillStyle = GRAY.rock; ctx.fillRect(x, y, W, H); }
-    ctx.strokeStyle = GRAY.line; ctx.lineWidth = 5; ctx.lineJoin = 'round'; ctx.beginPath();
-    ctx.moveTo(x + 60 + s * 22, y); ctx.lineTo(x + 96 + s * 12, y + 62); ctx.lineTo(x + 40 + s * 10, y + H);
-    ctx.moveTo(x + 96 + s * 12, y + 62); ctx.lineTo(x + 214 - s * 9, y + 78); ctx.lineTo(x + 250 - s * 20, y);
-    ctx.moveTo(x + 214 - s * 9, y + 78); ctx.lineTo(x + 262, y + H); ctx.moveTo(x, y + 88 - s * 9); ctx.lineTo(x + 70 + s * 11, y + 84);
-    ctx.moveTo(x + W, y + 60 + s * 9); ctx.lineTo(x + 232, y + 102);
-    ctx.stroke();
+    const X = leftOf(this.hall, q.x), Y = topOf(this.hall, q.y), W = BAY.w, H = BAY.h, s = (q.x * 5 + q.y * 3) % 4, his = this.dug, cut = W * (0.42 + s * 0.06), low = H * (0.5 + (s % 3) * 0.08);
+    ctx.fillStyle = GRAY.deep; ctx.fillRect(X, Y, W, H + 1);
+    // (left lump, right lump over a flat one: the seams of a square meet no seam of the next)
+    const lumps: ReadonlyArray<readonly [ReadonlyArray<readonly [number, number]>, number]> = [
+      [[[2, 0], [cut - 5, 0], [cut + 16, low], [cut - 14, H], [0, H], [6, low * 0.8]], -0.07 - s * 0.02],
+      [[[cut + 5, 0], [W - 2, 0], [W - 8, low - 5], [cut + 25, low - 4]], 0.09 - s * 0.03],
+      [[[cut + 24, low + 5], [W - 5, low + 4], [W, H], [cut - 4, H]], 0.05 + s * 0.03],
+    ];
+    lumps.forEach(([at, lean], k) => {
+      const from = his[(q.x * 7 + q.y * 11 + k * 5) % Math.max(1, his.length)];
+      ctx.save();
+      ctx.beginPath(); at.forEach(([x, y], i) => (i ? ctx.lineTo(X + x, Y + y) : ctx.moveTo(X + x, Y + y))); ctx.closePath();
+      ctx.save(); ctx.clip();
+      ctx.translate(X + W / 2 + (k - 1) * 26, Y + H / 2 + (s - 1.5) * 12); ctx.rotate(lean * 1.6);
+      if (this.piece && from) this.piece(ctx, from, -W * 0.7, -H * 0.85, W * 1.4, H * 1.7); else { ctx.fillStyle = GRAY.rock; ctx.fillRect(-W, -H, W * 2, H * 2); }
+      ctx.restore();
+      ctx.strokeStyle = GRAY.line; ctx.lineWidth = 5; ctx.lineJoin = 'round';
+      ctx.beginPath(); at.forEach(([x, y], i) => (i ? ctx.lineTo(X + x, Y + y) : ctx.moveTo(X + x, Y + y))); ctx.closePath(); ctx.stroke();
+      ctx.restore();
+    });
   }
   /** the slabs that fall, and the ones that shake before they do */
   private drawDrops(ctx: CanvasRenderingContext2D, x0: number, y0: number, x1: number, y1: number) {
