@@ -111,7 +111,7 @@ export function places72(s: Setting, second: readonly Storey[] = SECOND_WALL) {
 
 export function layout72(s: Setting, second: readonly Storey[] = SECOND_WALL): DirectLayout {
   const G = GROUND_72, T = WALL_72, P = places72(s, second), { A, B, yA, base, path, top } = P, first = layWall(FIRST_WALL, A, 0), last = layWall(second, B, A.places.length % 3), mouth = A.stair - T.face;
-  const water = (W: WallAt, storey: number, foot: number, stone: number) => ({ x0: W.x0 + 182, x1: W.x0 + 238, top: W.ys[storey] - 40, bottom: foot, foot: 'pool' as const, stone: [182 + T.wall + stone, 182] as [number, number] });
+  const water = (W: WallAt, top: number, foot: number, stone: number) => ({ x0: W.x0 + 182, x1: W.x0 + 238, top, bottom: foot, foot: 'pool' as const, stone: [182 + T.wall + stone, 182] as [number, number] });
   const crux = second.length - 2;
   return {
     width: P.width, height: P.height, spawn: { x: 120, floor: path }, exit: { x: B.x1 + 320, floor: top }, fall: 'heart', flagsMet: true,
@@ -130,8 +130,8 @@ export function layout72(s: Setting, second: readonly Storey[] = SECOND_WALL): D
         ],
         beams: [...first.beams, { x0: mouth, x1: A.x0, y: base, thick: 30 }],
         flags: [{ x: A.x0 + 330, floor: base }, ...first.flags, { x: A.x1 + 110, floor: yA }],
-        wallWater: [water(A, FIRST_WALL.length - 1, base, G.rooms[0] + T.face)],
-        says: [{ x: A.x1 + 40, text: WORDS_72.bless, story: 'Pokey', band: [yA - 260, yA + 30] }],
+        wallWater: [water(A, A.ys[FIRST_WALL.length - 1] - 40, base, G.rooms[0] + T.face)],
+        says: [{ x: A.x0 + 60, text: WORDS_72.bless, story: 'Pokey', band: [yA - 260, yA + 30] }],
       },
       {
         name: 'outside', x0: P.out, x1: P.inB,
@@ -144,7 +144,8 @@ export function layout72(s: Setting, second: readonly Storey[] = SECOND_WALL): D
         floors: [...last.floors, slab(P.inB, B.x1, yA), slab(B.stair - T.face, B.stair, top - 260, yA - T.door - 24 - top + 260), slab(B.x1, P.width, top)],
         beams: [...last.beams, { x0: B.stair - T.face, x1: B.stair, y: yA - T.door - 24, thick: 24 }],
         flags: [{ x: P.inB + 60, floor: yA }, ...last.flags],
-        wallWater: [water(B, crux, yA, G.rooms[1] + T.face), { ...water(B, crux + 1, B.ys[crux + 1], G.rooms[1] + T.face), x0: B.x0 + 78, x1: B.x0 + 342, top, stone: [78 + T.wall + G.rooms[1] + T.face, 78] }],
+        // (it comes from the great water of the last storey, the one time it is wide)
+        wallWater: [water(B, B.ys[crux + 1], yA, G.rooms[1] + T.face), { ...water(B, top, B.ys[crux + 1], G.rooms[1] + T.face), x0: B.x0 + 78, x1: B.x0 + 342, stone: [78 + T.wall + G.rooms[1] + T.face, 78] }],
       },
     ],
   };
