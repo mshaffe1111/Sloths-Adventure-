@@ -101,25 +101,25 @@ const LATE = 0.5;
 export const HOLLOW = 190;
 const VIEW = { door: 226, floor: 102, up: [56, 112, 168], x: [148, 238, 328], w: 76 } as const;
 type Petals = { up: readonly number[]; x: readonly number[]; w: number; floor: number };
-const view = (name: string, flowers: ReadonlyArray<{ x: number; up: number; phase?: number; petals: readonly number[]; pool: [number, number]}>, P: Petals = VIEW, /** firm ledges between the petals, [middle, up]: where he may stand and watch the light */ firm: ReadonlyArray<readonly [number, number]> = []) => (a: At, _s?: Setting, near = true): Made => ({
+const view = (name: string, flowers: ReadonlyArray<{ x: number; up: number; phase?: number; petals: readonly number[]; pool: [number, number]}>, P: Petals = VIEW, /** firm ledges between the petals, [middle, up]: where he may stand and watch the light */ firm: ReadonlyArray<readonly [number, number]> = [], /** bark under every petal: as the light goes it sets him down there, and never lets him fall (Easy) */ bark = false) => (a: At, _s?: Setting, near = true): Made => ({
   name, rise: VIEW.door, way: P.x.map((x, i) => [x, P.up[i]] as const), top: VIEW.door + 105, low: 60,
   beat: {
     floors: [...(near ? [shelf(a, 0, P.floor, 0)] : []), shelf(a, 372, ROOM.w, VIEW.door), ...firm.map(([x, up]) => shelf(a, x - 38, x + 38, up))],
     moons: flowers.map((f) => ({
       x: a.x(f.x), floor: a.y(f.up), ...(f.phase ? { phase: f.phase } : {}), pool: { x0: a.x(f.pool[0]), x1: a.x(f.pool[1]) },
-      steps: f.petals.map((k) => ({ x: a.x(P.x[k]), y: a.y(P.up[k]), w: P.w, only: 'light' as const })),
+      steps: f.petals.map((k) => ({ x: a.x(P.x[k]), y: a.y(P.up[k]), w: P.w, ...(bark ? {} : { only: 'light' as const }) })),
     })),
   },
 });
 /** 7 one flower, one petal: a long hop out to it in the light, and off it by two jumps to a door high over it, before it goes. On Easy a firm
  *  ledge stands between the petal and the door: he waits for the light at the door he came by, and no jump asks for the second one at its right moment */
 const oneLeapNormal = view('7 the view, one petal', [{ x: 60, up: 0, petals: [0], pool: [90, ROOM.w] }], { up: [60], x: [246], w: 72, floor: 102 });
-const oneLeapEasy = view('7 the view, one petal', [{ x: 60, up: 0, petals: [0], pool: [90, ROOM.w] }], { up: [56, 126], x: [160, 262], w: 84, floor: 102 }, [[262, 126]]);
+const oneLeapEasy = view('7 the view, one petal', [{ x: 60, up: 0, petals: [0], pool: [90, ROOM.w] }], { up: [56, 112], x: [160, 262], w: 84, floor: 102 }, [[262, 112]], true);
 const oneLeap: MakeRoom = (a, s, near) => (easy(s) ? oneLeapEasy : oneLeapNormal)(a, s, near);
 /** 8 two flowers, the second later than the first: he sets off as the first is already closing on him. One petal each, and off the second, low, by the two
  *  jumps of 4 and 7 before its light goes too (Easy: a petal, a firm ledge to watch the second flower from, a petal: the shared hand of a child missed three
  *  petals in a row 9 times in 10, more than all of Normal's room) */
-const twoFlowersEasy = view('8 the view, two flowers', [{ x: 76, up: 0, petals: [0], pool: [90, 215] }, { x: 428, up: VIEW.door, phase: LATE, petals: [2], pool: [260, ROOM.w] }], { ...VIEW, up: [56, 142, 168] }, [[238, 142]]);
+const twoFlowersEasy = view('8 the view, two flowers', [{ x: 76, up: 0, petals: [0], pool: [90, 215] }, { x: 428, up: VIEW.door, phase: LATE, petals: [2], pool: [260, ROOM.w] }], { ...VIEW, up: [56, 130, 182] }, [[238, 130]], true);
 const twoFlowersLow = view('8 the view, two flowers', [{ x: 76, up: 0, petals: [0], pool: [90, 235] }, { x: 428, up: VIEW.door, phase: LATE, petals: [1], pool: [235, ROOM.w] }], { up: [36, 70], x: [184, 290], w: 72, floor: 102 });
 const twoFlowers: MakeRoom = (a, s, near) => {
   const r = (easy(s) ? twoFlowersEasy : twoFlowersLow)(a, s, near);
@@ -164,16 +164,16 @@ const same: MakeRoom = (a, s) => {
 };
 /**
  * 12 THE LAST ROOM, the crux's first half: over the cookie to the post, the tune back left, and off its shelf by the petal that is there only in the light to a
- * door across it all (the long leap makes it too, for whoever dares; Easy: a firm ledge half way, and the petal after it). The low floor under the cookie is only what the cookie's maker asks for: the
+ * door across it all (the long leap makes it too, for whoever dares; Easy: a firm ledge half way and no flower: a petal there sat a dawdling child down, which is a miss, 1 time in 5). The low floor under the cookie is only what the cookie's maker asks for: the
  * room's foot is over it, so a fall is a miss, and his price is the try
  */
 const last: MakeRoom = (a, s) => ({
-  name: '12 the last room', rise: 352, way: [[215, 0], [400, 36], [314, 86], [226, 136], [138, 186], [50, 232], easy(s) ? [229, 286] : [236, 292]], top: 449, low: 4, door: 22,
+  name: '12 the last room', rise: 352, way: [[215, 0], [400, 36], [314, 86], [226, 136], [138, 186], [50, 232], easy(s) ? [236, 290] : [236, 292]], top: 449, low: 4, door: 22,
   beat: {
-    floors: [ground(a, -60, 95, 0), ground(a, 95, ROOM.w, -60), shelf(a, 364, 446, 36), shelf(a, 0, 90, 232), shelf(a, 364, 440, 352), ...(easy(s) ? [shelf(a, 196, 262, 286)] : [])],
+    floors: [ground(a, -60, 95, 0), ground(a, 95, ROOM.w, -60), shelf(a, 364, 446, 36), shelf(a, 0, 90, 232), shelf(a, 364, 440, 352), ...(easy(s) ? [shelf(a, 196, 276, 290)] : [])],
     cookies: [{ x0: a.x(150), y: a.y(0), n: 1 }],
     pads: [{ id: 'last', at: leaves(a, LEAF.right.slice().reverse(), 36, [2, 4, 5]) }],
-    moons: [{ x: a.x(22), floor: a.y(232), pool: { x0: a.x(120), x1: a.x(ROOM.w) }, steps: [{ x: a.x(easy(s) ? 300 : 236), y: a.y(292), w: 72, only: 'light' as const }] }],
+    ...(easy(s) ? {} : { moons: [{ x: a.x(22), floor: a.y(232), pool: { x0: a.x(120), x1: a.x(ROOM.w) }, steps: [{ x: a.x(236), y: a.y(292), w: 72, only: 'light' as const }] }] }),
   },
 });
 /** Easy's ledge in the crux: its height over the room's door (px) */
