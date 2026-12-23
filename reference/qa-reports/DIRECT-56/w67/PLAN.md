@@ -4,7 +4,7 @@ State (Wed 12-23, noon ET): waiting for the lead's GO. The row is drawn in `plan
 bots have read it. Nothing of it is on a level branch (`plan67-gray-toy.ts.txt` is that row). CHECKED means run there; the rest is my judgement. Bots, not children.
 
 ## The one thing the toy found that decides the level
-**As pitched, "you made it easy" is not true for two arms of three.** Time from the last wheel to the next, a grown-up bot on Normal, all six orders, 3 seeds (CHECKED):
+**As pitched, "you made it easy" is not true for two arms of three.** Time from the last wheel to the next, a grown-up bot on Normal, all six orders, 3 seeds, plays with a lift left out, so 3 to 9 readings a figure (CHECKED):
 
 | Arm | the hard way | after its helper wheel | my first row | the child bot, second row |
 |---|---|---|---|---|
@@ -35,7 +35,7 @@ In three of the six orders he meets one hard arm, in the other three two. Never 
 **Where I left the pitch:** the pool is not in the middle of the three ways. Two waters may not share an x, so a way in under the reeds cannot be laid. The three arms lie to the left, the pool and the mill together on the right.
 
 ## What the bots say (CHECKED, touch, seeds 1 to 3, on my first row)
-- **All 90 plays, six orders, grown-up, child and expert, reach the door.** About a quarter had one lift, one had two; no spot holds everyone. The grown-up is quickest at 89 s on Easy and 98 on Normal; the child takes 133 to 270 s.
+- **All 90 plays, six orders, grown-up, child and expert, reach the door.** 19 of the 90 had a lift, in different places; no spot holds everyone. The quickest is 89 s on Easy and 97 on Normal; the child takes 133 to 270 s.
 - **Nobody can be stuck** (his own check): every state the wheels can bring, every floor in every basin, has a way on. Both rows, both settings.
 - **Too short:** our floor is 2:00. The real cellar, the swing, the raft and the channel are not in it. I expect them to add 30 s for the quickest; to be counted, not trusted.
 - The second row was played for the arms' times only (36 plays), not counted for lifts.
