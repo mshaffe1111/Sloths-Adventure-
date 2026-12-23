@@ -11,6 +11,9 @@
  * A floor shut when the stage starts (a singing leaf, a moon's step, a drawer) is judged as it opens, he waiting by it, then walking to it; one that opens for
  * neither (WAIT s, WALK s) is NOT judged, and counted as shut. NOT judged either: how WELL a floor stands off its background.
  *   node tools/perf/floorsee.mjs 5-3,5-4 [--setting normal,easy] [--shape upright,sideways] [--x 2300,2600] [--shots 1] [--out dir] [--jobs 4] [--port 5711] [--plant 14200,wall|none|mist[,y]] (a planted fault at x, on the floor at y: must be RED)
+ * --false asks the OTHER question (the lead, 12-23: 5-5's crux): in every gap that kills, does something that is no foothold look like one? A bank painted behind, at the
+ * height he goes at: one material under one long edge. RED: on 0.6 of the gap, 180 px of it unbroken, a change of 75; LOOK: 0.5, 150, 60. About 1 min a stage and shape.
+ *   node tools/perf/floorsee.mjs 5-5 --false [the same options]
  * Exit 1 on a RED or a run that failed. About 1 to 3.5 minutes a stage and shape, four at a time. The same build reads the
  * same twice: everything is judged at one second of the stage's own time (START), the camera at rest, the pictures of the place all in.
  */
@@ -35,6 +38,38 @@ const START = 9;
 /** ... and how long he waits by a floor that is shut (s) */
 const WAIT = 14, WALK = 5;
 const VIEW = { upright: { width: 400, height: 880 }, sideways: { width: 880, height: 400 } };
+/** he is stood at `s` and the picture waited for: the same three times running, up to about 4 s. A place's light has backdrops of its own, which come in and then FADE
+ *  in by the clock: it runs meanwhile, the stage held still. How often it was the same (2: it stands) */
+async function settled(page, s) {
+  let same = 0;
+  for (let k = 0; k < 24 && same < 2; k++) {
+    same = (await page.evaluate((q) => window.__floorsee.steady(q), s)) ? same + 1 : 0;
+    if (same >= 2) break;
+    await page.evaluate(() => window.__floorsee.held(true));
+    await page.clock.runFor(120);
+    await page.evaluate(() => window.__floorsee.held(false));
+    await sleep(40);
+  }
+  return same;
+}
+/** --false: in every gap that kills, a long flat edge that is no foothold (floorsee.page.js gaps, edge). Its bars were set by eye on 5-5 at 77b63e138, 17 gaps
+ *  seen sideways: those whose bank read as ground were RED, the mist's edges and the flowers were not */
+async function falseOnes(page, stage, shape, setting) {
+  const rows = [];
+  for (const q of await page.evaluate(() => window.__floorsee.gaps())) {
+    if (only && !only.split(',').some((x) => q.x0 <= Number(x) && q.x1 >= Number(x))) continue;
+    await settled(page, { x0: q.x0 - 20, x1: q.x0 - 8, y: q.ya });
+    const r = await page.evaluate((z) => window.__floorsee.lookFalse(z), q);
+    const worst = r.looks.filter((l) => l.false).map((l) => ({ ...l.false, at: l.at, share: l.real ? l.false.force / l.real : 0, real: l.real })).sort((p, z) => z.run * Math.min(1, z.share) - p.run * Math.min(1, p.share))[0];
+    const v = !worst ? 'ok' : worst.part >= 0.6 && worst.run >= 180 && worst.force >= 75 ? 'RED' : worst.part >= 0.5 && worst.run >= 150 && worst.force >= 60 ? 'LOOK' : 'ok';
+    if (v === 'RED') reds++;
+    rows.push({ stage, shape, setting, ...r, worst, verdict: v });
+    if (v !== 'ok') console.log(v, stage, shape, setting, `gap ${Math.round(q.x0)} to ${Math.round(q.x1)}, floors at ${Math.round(q.ya)} and ${Math.round(q.yb)}:`, `false ground at ${worst.y} on ${worst.part.toFixed(2)} of it, ${worst.run} px unbroken, force ${worst.force.toFixed(0)} (a floor here ${worst.real.toFixed(0)}), seen ${['from its near end', 'over its middle', 'from its far end'][worst.at]}`);
+    if (arg('--shots', '') && worst) { const z = await page.evaluate(([v, at]) => window.__floorsee.stillFalse(v, at), [q, worst.at]); fs.writeFileSync(path.join(out, `false-${stage}-${shape}-${setting}-${Math.round(q.x0)}.jpg`), Buffer.from(z.u.split(',')[1], 'base64')); }
+  }
+  console.log(stage, shape, setting, `${rows.length} gaps that kill, ${rows.filter((r) => !r.worst).length} too small to look at`);
+  fs.writeFileSync(path.join(out, `false-${stage}-${shape}-${setting}.json`), rows.map((r) => JSON.stringify(r)).join('\n') + '\n');
+}
 const verdict = (r) => { const v = r.listed ? r.with : r.seen + r.loose; return v < (r.listed ? 0.05 : 0.1) ? 'RED' : v < 0.6 ? 'LOOK' : 'ok'; };
 async function one(stage, shape, setting) {
   const t0 = Date.now(), ctx = await browser.newContext({ viewport: VIEW[shape], deviceScaleFactor: 1, isMobile: true, hasTouch: true });
@@ -59,6 +94,7 @@ async function one(stage, shape, setting) {
   const at = await now();
   if (Math.abs(at - START) > 0.02) console.log('LATE', stage, shape, setting, `judged at ${at.toFixed(2)} s of the stage, not ${START}`);
   await page.addScriptTag({ path: path.join(here, 'floorsee.page.js') });
+  if (process.argv.includes('--false')) { await falseOnes(page, stage, shape, setting); await ctx.close(); return; }
   let list = await page.evaluate(() => window.__floorsee.list());
   const [px, how, py] = arg('--plant', '').split(',');
   if (px) { list = list.filter((s) => s.x0 <= Number(px) && s.x1 >= Number(px) && !s.shut && (!py || s.y === Number(py))); await page.evaluate(([s, h]) => window.__floorsee.plant(s, h), [list[0], how]); }
@@ -66,9 +102,7 @@ async function one(stage, shape, setting) {
   const rows = [];
   let restless = 0;
   for (const s of list) {
-    // (the same picture three times running, a moment apart; up to about 4 s)
-    let same = 0;
-    for (let k = 0; k < 40 && same < 2; k++) { same = (await page.evaluate((q) => window.__floorsee.steady(q), s)) ? same + 1 : 0; if (same < 2) await sleep(60); }
+    const same = await settled(page, s);
     if (same < 2) restless++;
     const r = await page.evaluate((q) => window.__floorsee.look(q), s); rows.push({ stage, shape, setting, ...(same < 2 ? { restless: true } : {}), ...r }); if (arg('--shots', '')) { const q = await page.evaluate((z) => window.__floorsee.still(z), s); fs.writeFileSync(path.join(out, `${stage}-${shape}-${setting}-${Math.round(s.x0)}-${s.id}.jpg`), Buffer.from(q.u.split(',')[1], 'base64')); fs.appendFileSync(path.join(out, 'boxes.txt'), `${stage}-${shape}-${setting}-${Math.round(s.x0)}-${s.id} ${q.b.x} ${Math.round(q.b.y + 64 * q.b.k)} ${q.b.w} ${q.b.k}
 `); } }
