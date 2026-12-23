@@ -13,7 +13,7 @@ def tops(room, st):
     return H
 def reach(H, p): return set(range(len(H)))    # ONLY A STONE CAN BE IN A WRONG PLACE, NEVER HE: every ledge over two steps has a vine or a stair, so he gets everywhere
 CATCH = True                            # a shove, and it rolls till a wall, another stone or HE stops it. False: he leans, and lets go where he likes
-SPEED, RUN, BREATH, COL = 120, 285, 2.0, 80
+SPEED, RUN, BREATH, COL = 170, 285, 2.0, 80
 def moves(room, st, p, late=0.0):
     H = tops(room, st); R = reach(H, p); out = []; n = len(H)
     for i, (c, b, k) in enumerate(st):
@@ -31,7 +31,7 @@ def moves(room, st, p, late=0.0):
                     x += d; s += 1; fell = fell or G[x] < y; y = G[x]
                     # he stands one column on, on the same level, and it stops at his feet. Is he there in time? A breath, and its roll, against his run and a hop
                     q = x + d
-                    if 0 <= q < n and G[q] == y and q in R and abs(q - f) * COL / RUN + .6 + late <= BREATH + s * COL / SPEED: out.append((k, c, d, x, fell, put(x, y), q))
+                    if 0 <= q < n and G[q] == y and q in R and abs(q - f) * COL / RUN + .5 + late <= BREATH + s * COL / SPEED: out.append((k, c, d, x, fell, put(x, y), q))
                 if s: out.append((k + '.', c, d, x, fell, put(x, y), x - d))       # nobody caught it: it goes on to the end
             else:
                 while 0 <= x + d < n and G[x + d] <= y:
@@ -106,18 +106,18 @@ LEVEL = [
  ('5 ON HIS BACK',     dict(h=[2,2,2,2,1,1,1,1], L=1, S=[6], go=3), 'the hollow is on the brink: nowhere to stand, but on the back of a big one'),
  ('6 A STAIR OF THEM', dict(h=[2,2,2,2,2,2,1,0], L=1, S=[3,5], go=5), 'each one he catches is where he stands to catch the next'),
 ]
-def race(run=10, big=7, hole=8, react=.2, easy=False):   # room 7, two at once: the little one is on his way to an open hole; the big one, asleep before it, must be in it first; then he is caught
-    sp, br = (90, 2.5) if easy else (110, 2.0); there = br + (hole - 1) * COL / sp
-    t = react + .35 + ((big - 1) * COL - 60) / RUN + .25; full = t + br + (hole - big) * COL / sp
-    front = br + run * COL / sp - (full + react + ((run + 1) - (big - 1)) * COL / RUN + .35)
+def race(run=8, big=6, hole=7, react=.2, easy=False, sp=0):   # room 7 (on moss: 110, Easy 90), two at once: the little one is on his way to an open hole; the big one, asleep before it, must be in it first; then he is caught
+    br = 2.5 if easy else 2.0; sp = sp or (90 if easy else 110); there = br + (hole - 1) * COL / sp
+    t = react + ((big - 1) * COL - 60) / RUN + .25; full = t + br + (hole - big) * COL / sp
+    front = br + run * COL / sp - (full + react + ((run + 1) - (big - 1)) * COL / RUN)
     return there - full, front, br + run * COL / sp
 def clock(room, r, hand, easy=False):            # seconds for the best way, and the least a catch leaves to spare
-    think, react, sp, br = {'quick': (.6, .2, 110, 2.0), 'child': (3.0, .5, 110, 2.0)}[hand]
-    if easy: sp, br = 90, 2.5
+    think, react, sp, br = {'quick': (.6, .2, 170, 2.0), 'child': (3.0, .5, 170, 2.0)}[hand]
+    if easy: sp, br = 140, 2.5
     t = 0; spare = []; at = room.get('P', 0); need = []
     for k, c, d, x, fell, _, pp in r['path']:
         t += think + abs((c - d) - at) * COL / RUN + .25; roll = br + abs(x - c) * COL / sp + (.35 if fell else 0)
-        if '.' not in k: go = react + (abs(x - c) * COL + 110) / RUN + .35; spare.append(roll - go)
+        if '.' not in k: go = react + (abs(x - c) * COL + 110) / RUN; spare.append(roll - go)
         t += roll; at = pp
     return t, spare
 if __name__ == '__main__':
