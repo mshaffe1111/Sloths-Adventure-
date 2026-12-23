@@ -74,7 +74,7 @@ const PAINT: Record<'bubble' | 'cloud' | 'print' | 'spoon' | 'lunch', (g: G, w: 
     g.strokeStyle = WET; g.lineWidth = 2.4; g.lineCap = 'round'; g.beginPath(); g.arc(w / 2, h / 2, w / 2 - 6, 3.5, 4.7); g.stroke();
   },
   cloud(g, w, h) {
-    for (const [x, y, r, a] of [[0.5, 0.56, 0.36, 0.62], [0.3, 0.52, 0.24, 0.4], [0.7, 0.48, 0.26, 0.4], [0.48, 0.32, 0.24, 0.34]] as const) {
+    for (const [x, y, r, a] of [[0.5, 0.56, 0.36, 0.8], [0.3, 0.52, 0.24, 0.55], [0.7, 0.48, 0.26, 0.55], [0.48, 0.32, 0.24, 0.48]] as const) {
       const q = g.createRadialGradient(x * w, y * h, 0, x * w, y * h, r * w);
       q.addColorStop(0, `rgba(104, 74, 50, ${a})`); q.addColorStop(0.55, `rgba(112, 82, 56, ${0.55 * a})`); q.addColorStop(1, 'rgba(112, 82, 56, 0)');
       g.fillStyle = q; g.fillRect(0, 0, w, h);
