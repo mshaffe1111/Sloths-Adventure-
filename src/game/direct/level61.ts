@@ -20,6 +20,7 @@
 import type { Beat, DirectLayout, DirectLevel, Floor, Say, Setting } from './lay.ts';
 import type { RingsRow } from '../ringsUp.ts';
 import { RINGS_SEEN } from '../ringsUp.ts';
+import { SITTER_SEEN } from '../basketRow.ts';
 import { DOT_LINES } from '../dotLinesData.ts';
 
 /** the level's lines by their dotLinesData id (the lead's words, 12-23: a change is a text edit in that one row) */
@@ -184,14 +185,16 @@ function lay61(s: Setting): { layout: DirectLayout; marks: Marks61 } {
     rings: [{ at: [r6.gaps[1], r6.gaps[3]], turn: 0.9, up: 'otter', high: easy ? 235 : 255 }, { at: [r6.gaps[2], r6.gaps[4]], turn: 0.9, up: 'otter', high: easy ? 235 : 255 }],
     petals: [...r6.roots.map((q, i) => petal((q.x0 + q.x1) / 2, H6[i])), ...lows.slice(1, 3).map((q) => petal((q.x0 + q.x1) / 2, 22)), petal(e6 + 60, 40), petal(e6 + 150, 186), petal(wall6 + 170, 230)],
   });
-  // 6b THE OTTER WHO SAT (ENG-W6BASKET lands it on the third stump; until then an otter comes up beside it like any other)
-  const b6 = wall6 + 260, s6 = b6 + 230, q6 = row(s6, 5, E.stump, g + 4, 24);
+  // 6b THE OTTER WHO SAT (ENG-W6BASKET's `sits`: rings in the gap before the third stump, so whoever has learned to wait sees it all from the second: he leaps, misses, and
+  // lands ON the stump; he hurts nobody and flops back in)
+  const b6 = wall6 + 260, s6 = b6 + 230, q6 = row(s6, 5, E.stump, g + 4, 24), c6 = q6.end + 280;
   beat('6b the otter who sat', b6, q6.end, {
     floors: [ground(b6, s6, 60)], water: [gray(s6, q6.end, q6.roots)], rings: [{ at: [q6.gaps[1], q6.gaps[3]], turn: 0.6, up: 'otter' }, { at: q6.gaps[5], up: 'fish' }],
-    petals: [0, 2, 4].map((i) => petal(q6.gaps[i], 24, 104)),
+    sits: [{ from: q6.gaps[2], stump: (q6.roots[2].x0 + q6.roots[2].x1) / 2 }], says: [dot(s6 - 60, LINES_61.sat, { on: SITTER_SEEN, passX: c6 })],
+    petals: [petal(q6.gaps[0], 24, 104), petal(q6.gaps[4], 24, 104), petal((q6.roots[4].x0 + q6.roots[4].x1) / 2, 24)],
   });
   // 6c TWO ROADS: low roots with otters, or up the step and over by the boughs, where a miss falls through to the gray
-  const c6 = q6.end + 280, l6 = row(c6, 5, 100, g + 6, 20), f6 = l6.end, up6 = [bough(c6 + 20, c6 + 150, 145), bough(c6 + 280, c6 + 410, 215), bough(c6 + 550, c6 + 680, 240), bough(c6 + 820, f6 + 160, 205), bough(c6 + 180, c6 + 1070, 424)], g6 = easy ? 72 : 92;
+  const l6 = row(c6, 5, 100, g + 6, 20), f6 = l6.end, up6 = [bough(c6 + 20, c6 + 150, 145), bough(c6 + 280, c6 + 410, 215), bough(c6 + 550, c6 + 680, 240), bough(c6 + 820, f6 + 160, 205), bough(c6 + 180, c6 + 1070, 424)], g6 = easy ? 72 : 92;
   beat('6c two roads', q6.end, f6 + 900, {
     floors: [ground(q6.end, c6, 60), ...up6, ground(f6, f6 + 260, 50), ground(f6 + 260 + g6, f6 + 560, 125), ground(f6 + 560 + g6, f6 + 900, 200), bough(f6 + 300, f6 + 420, 262), bough(f6 + 520, f6 + 660, 300)],
     water: [gray(c6, f6, l6.roots), gray(f6 + 260, f6 + 260 + g6), gray(f6 + 560, f6 + 560 + g6)],

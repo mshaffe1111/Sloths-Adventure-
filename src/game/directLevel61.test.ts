@@ -22,6 +22,7 @@ import { RealPlay } from './realPlay.ts';
 import { PORTRAIT_VIEW_W } from './cameraFollow.ts';
 import { DOUBLE_RISE } from './physics.ts';
 import { RINGS_SEEN, ringsTimes, SEE } from './ringsUp.ts';
+import { SITTER_SEEN } from './basketRow.ts';
 
 const SETTINGS: Setting[] = ['normal', 'easy'];
 const cfg = () => ({ ...generateAllLevels().find((l) => l.id === '6-1')!, unlocked: true });
@@ -35,7 +36,7 @@ const WORDS = {
   sat: "He's embarrassed. Don't look at him.", mud: "I could see the bottom. I can't see the bottom. Out! Out!", feet: "Still nine feet. They're just closer feet now.",
 } as const;
 
-test('its row, journal and clue as the lead gave them; the words verbatim, each held in one place, in order; the otter who sat keeps his line until he is there', () => {
+test('its row, journal and clue as the lead gave them; the words verbatim, each held in one place, in order; the otter who sat brings his own line with him', () => {
   assert.deepEqual([stageSpec(6, 1)?.type, stageSpec(6, 1)?.name, stageSpec(6, 1)?.desc], ['sprint', 'The Root Maze', "Swim where it's clear. Hop where it's gray."]);
   assert.equal(STAGE_LINES['6-1'], 'A maze of roots over black water. I took every wrong turn there was, and I took them carefully.');
   assert.equal(STAGE_CLUES['6-1'].title, 'Flat Water');
@@ -45,7 +46,7 @@ test('its row, journal and clue as the lead gave them; the words verbatim, each 
   }
   for (const s of SETTINGS) {
     assert.deepEqual(all(s, 'says').map((q) => [q.text, q.story ?? null, q.on ?? q.does ?? null]), [
-      [WORDS.bell, 'Dot', null], [WORDS.rings, 'Dot', RINGS_SEEN], [WORDS.gray, null, null], [WORDS.swim, null, 'swim'], [WORDS.dive, null, 'dive'], [WORDS.good, 'Pokey', null], [WORDS.leap, null, 'leap'], [WORDS.mud, 'Dot', null], [WORDS.feet, 'Dot', null]]);
+      [WORDS.bell, 'Dot', null], [WORDS.rings, 'Dot', RINGS_SEEN], [WORDS.gray, null, null], [WORDS.swim, null, 'swim'], [WORDS.dive, null, 'dive'], [WORDS.good, 'Pokey', null], [WORDS.leap, null, 'leap'], [WORDS.sat, 'Dot', SITTER_SEEN], [WORDS.mud, 'Dot', null], [WORDS.feet, 'Dot', null]]);
     assert.equal(JSON.stringify(generateStage(cfg(), s)), JSON.stringify(layDirect(cfg(), L(s), s)), `${s}: the loader changed what the file placed`);
   }
 });
