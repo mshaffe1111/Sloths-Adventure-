@@ -341,14 +341,10 @@ export class W5Play {
     // ── ENG-W5H ──
     this.moon = w5.moons?.length ? new W5Moon(w5.moons, platforms) : null;
     this.rooms = w5.rooms ? new W5Rooms(w5.rooms, platforms) : null;
-    const rooms = this.rooms?.row.rooms, hold = rooms ? platforms.filter((q) => q.type === 'solid' && !q.broken && !q.soft && !q.pad && q.width > 60) : [];
-    setSilkCeiling(rooms ? (x, y) => {
-      const over = Math.max(-Infinity, ...hold.filter((q) => x > q.x && x < q.x + q.width && q.y + q.height < y - 40).map((q) => q.y + q.height));
-      const room = rooms.find((r) => x > r.x0 && x < r.x1 && y > r.top - 20 && y < r.bottom + 20)?.top ?? y - 420;
-      return over > room ? { top: over - 6, loose: false } : { top: room, loose: true };
-    } : null);
+    const hold = this.rooms ? platforms.filter((q) => q.type === 'solid' && !q.broken && !q.soft && !q.pad && q.width > 60).map((q) => ({ x0: q.x, x1: q.x + q.width, under: q.y + q.height - 6 })) : [];
+    setSilkCeiling(this.rooms ? (x, y) => { let top = -Infinity; for (const q of hold) if (x > q.x0 && x < q.x1 && q.under < y - 46 && q.under > top) top = q.under; return top; } : null);
     if (this.moon) {
-      this.moon.stacked = !!rooms;
+      this.moon.stacked = !!this.rooms;
       this.roomPieces.push(this.moon);
       warmMoonArt(w5.moons!.some((q) => q.dark));
     }
