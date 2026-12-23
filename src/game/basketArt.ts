@@ -5,6 +5,7 @@
  * The one warning is told twice, by shape and motion, with the sound off: the otter's ears spring up, and Dot's cheeks swell out of the basket's gap.
  */
 import { trackAtlas } from './atlasLoader.ts';
+import { canvasLost } from './canvasLost.ts';
 
 /** the stand-ins by the painted frame's name: size in game px (Pokey stands 89), how many pictures (its states), what it is */
 export const BASKET_FRAMES = {
@@ -39,17 +40,17 @@ const CELL = 256, DENSITY = 2;
 
 type G = CanvasRenderingContext2D;
 const INK = '#2b2019', STRAW = '#b98a4c', STRAW_L = '#dcb273', STRAW_D = '#835a2e', DARK = '#1c1512';
-const sheet = (url: string) => {
+const sheet = (url: string, then?: () => void) => {
   let img: HTMLImageElement | null = null, ok = false;
   return (): HTMLImageElement | null => {
     if (!img && typeof Image !== 'undefined') {
       const im = (img = new Image()), gone = () => { img = null; ok = false; };
-      trackAtlas(im, url, () => { ok = true; }, gone, gone);
+      trackAtlas(im, url, () => { ok = true; then?.(); }, gone, gone);
     }
     return ok ? img : null;
   };
 };
-const otters = sheet(new URL('../assets/w6/basket-otters.webp', import.meta.url).href);
+const otters = sheet(new URL('../assets/w6/basket-otters.webp', import.meta.url).href, () => { litSheet(); });
 /** ENG-W6A's three (ringsArt.ts): rising, startled in the air, diving; each picture's top at its cell's top, 128 px a cell */
 const leapers = sheet(new URL('../assets/w6/rings-otter.webp', import.meta.url).href);
 
@@ -180,7 +181,8 @@ const PAINT: Record<Baked, (g: G, w: number, h: number, i: number) => void> = {
   },
   ears(g, w, h) {
     // (small and round, as an otter's are)
-for (const d of [-1, 1]) { const x = w / 2 + d * 11; oval(g, x, h / 2 + 2, 6.2, 6.6, 'rgba(214, 226, 220, 0.85)'); oval(g, x, h / 2 + 2, 4.8, 5.2, '#4b3733', 1.2); oval(g, x, h / 2 + 3, 2, 2.6, '#94706a'); }
+    // (his fur as his lamp lights it: they are up only while it is lit. Their pale ring went with the line round his picture)
+    for (const d of [-1, 1]) { const x = w / 2 + d * 11; oval(g, x, h / 2 + 2, 5.6, 6, '#8a6450', 1.6); oval(g, x, h / 2 + 3, 2.6, 3.1, '#d3a08c'); }
   },
   blush(g, w, h) { for (const d of [-1, 1]) { oval(g, w / 2 + d * 5.8, h / 2, 4.4, 3.4, 'rgba(255, 84, 92, 0.8)'); } },
   sweat(g, w, h) { g.beginPath(); g.moveTo(w / 2, 1.5); g.bezierCurveTo(w / 2 + 1, h * 0.4, w - 1.5, h * 0.5, w - 1.5, h * 0.68); g.arc(w / 2, h * 0.68, w / 2 - 1.5, 0, Math.PI); g.bezierCurveTo(1.5, h * 0.5, w / 2 - 1, h * 0.4, w / 2, 1.5); g.fillStyle = '#d6f1fb'; g.fill(); g.lineWidth = 1.6; g.strokeStyle = INK; g.stroke(); },
@@ -199,16 +201,66 @@ export function put(ctx: G, name: Baked, i: number, x: number, y: number, sx = 1
   ctx.drawImage(c, x - (f.w * sx) / 2, y - f.h * sy, f.w * sx, f.h * sy);
   ctx.globalAlpha = was;
 }
-/** an otter on his feet at (x, y), looking `face` (1 right) as his picture is drawn */
-export function putOtter(ctx: G, pose: OtterPose, x: number, y: number, face: 1 | -1, sy = 1): void {
-  const s = otters(), w = CELL * OTTER_K, h = w * sy;
+/**
+ * HIS OWN LANTERN'S LIGHT ON HIM (the lead, 12-23: in 6-5 the one who looks, the one a child must see, stood nearly black on dark plum right under his lit lamp).
+ * Only the two poses he has while it is lit, with the lamp before him or behind him in the picture: his own picture, warmer and lighter the nearer the lamp, a
+ * soft rim on that side alone, and his face, where his beam begins. Baked as his sheet comes in and stamped in its place: no draw more.
+ */
+const LIT = { ears: 0, look: 2 } as const;
+/** in his picture's px: the lamp (33 px out from his middle, LAMP.up over his feet), how far its light goes, his face in each pose */
+export const LIT_LAMP = { out: 64, y: 62, reach: 190, warm: [255, 206, 128], face: { ears: [140, 134], look: [52, 146] }, faceReach: 58 } as const;
+let litCv: HTMLCanvasElement | null = null;
+/** the picture's px (CELL square, rgba) lit in place, the lamp on its right (1) or its left (-1) */
+export function lightOtter(d: Uint8ClampedArray, pose: keyof typeof LIT, side: 1 | -1): void {
+  const L = LIT_LAMP, lx = CELL / 2 + side * L.out, [fx, fy] = L.face[pose], was = Uint8ClampedArray.from(d);
+  const solid = (x: number, y: number) => (x < 0 || y < 0 || x >= CELL || y >= CELL ? 0 : was[(y * CELL + x) * 4 + 3] / 255);
+  for (let y = 0; y < CELL; y++) for (let x = 0; x < CELL; x++) {
+    const i = (y * CELL + x) * 4;
+    if (!was[i + 3]) continue;
+    const dx = lx - x, dy = L.y - y, far = Math.hypot(dx, dy) || 1, near = Math.max(0, 1 - far / L.reach), face = Math.max(0, 1 - Math.hypot(x - fx, y - fy) / L.faceReach);
+    // (the rim: how open it is a little way toward the lamp, near and nearer, so it is soft and only on that side)
+    let open = 0;
+    for (const n of [2, 4, 6]) open += (1 - solid(Math.round(x + (dx / far) * n), Math.round(y + (dy / far) * n))) / 3;
+    // (his pale chest takes little of it: what is light already would burn out, and he be another animal)
+    const dark = 1 - 0.8 * Math.min(1, (was[i] + was[i + 1] + was[i + 2]) / 480), k = (0.95 * near + 0.5 * face) * dark, add = 0.42 * open * Math.min(1, near * 1.8) + (0.1 * near + 0.07 * face) * dark;
+    for (let c = 0; c < 3; c++) d[i + c] = was[i + c] * (1 + k * (L.warm[c] / 255)) + L.warm[c] * add;
+  }
+}
+function litSheet(): HTMLCanvasElement | null {
+  const s = otters();
+  if (litCv && !canvasLost(litCv, 'lit otter')) return litCv;
+  if (!s || typeof document === 'undefined') return null;
+  const c = document.createElement('canvas');
+  c.width = CELL * 4;
+  c.height = CELL;
+  // (worked out on a canvas of its own: one that is read back is kept off the graphics chip, and the one stamped each frame must not be)
+  const one = document.createElement('canvas');
+  one.width = one.height = CELL;
+  const g = c.getContext('2d'), k = one.getContext('2d', { willReadFrequently: true });
+  if (!g || !k || typeof k.getImageData !== 'function') return null;
+  for (const pose of ['ears', 'look'] as const) for (const side of [-1, 1] as const) {
+    k.clearRect(0, 0, CELL, CELL);
+    k.drawImage(s, OTTER[pose] * CELL, 0, CELL, CELL, 0, 0, CELL, CELL);
+    const im = k.getImageData(0, 0, CELL, CELL);
+    if (!im) return null;
+    lightOtter(im.data, pose, side);
+    k.putImageData(im, 0, 0);
+    g.drawImage(one, (LIT[pose] + (side > 0 ? 1 : 0)) * CELL, 0);
+  }
+  one.width = one.height = 0;
+  return (litCv = c);
+}
+/** an otter on his feet at (x, y), looking `face` (1 right) as his picture is drawn; `lamp`: his lantern is lit, on this side of him */
+export function putOtter(ctx: G, pose: OtterPose, x: number, y: number, face: 1 | -1, sy = 1, lamp: 1 | -1 | 0 = 0): void {
+  const lit = lamp && (pose === 'ears' || pose === 'look') ? litSheet() : null;
+  const s = lit ?? otters(), at = lit ? LIT[pose as keyof typeof LIT] + (lamp * face > 0 ? 1 : 0) : OTTER[pose], w = CELL * OTTER_K, h = w * sy;
   if (!s) { // (only until his sheet is here: a plain dark shape, so the one who looks is never unseen)
     ctx.fillStyle = '#4a3632'; ctx.fillRect(x - 14, y - 84 * sy, 28, 84 * sy);
     return;
   }
-  if (face > 0) { ctx.drawImage(s, OTTER[pose] * CELL, 0, CELL, CELL, x - w / 2, y - h, w, h); return; }
+  if (face > 0) { ctx.drawImage(s, at * CELL, 0, CELL, CELL, x - w / 2, y - h, w, h); return; }
   ctx.save(); ctx.translate(x, y); ctx.scale(-1, 1);
-  ctx.drawImage(s, OTTER[pose] * CELL, 0, CELL, CELL, -w / 2, -h, w, h);
+  ctx.drawImage(s, at * CELL, 0, CELL, CELL, -w / 2, -h, w, h);
   ctx.restore();
 }
 /** a mooring post, its top (where his feet are) at (x, y), drawn `down` px of it: the rest is under the rafts and the water */
