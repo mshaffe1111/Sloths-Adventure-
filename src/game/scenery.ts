@@ -11,7 +11,7 @@ import { newStillView, stillView } from './stillView.ts';
 import { getSceneSeed, onSceneSeedChange } from './sceneSeed.ts';
 import { canvasLost } from './canvasLost.ts';
 import { fitInkRow, inkTop } from './stripInk.ts';
-import { asideIn, drawAside, letAsideGo, makeHalf } from './stripAside.ts';
+import { asideIn, drawAside, letAsideGo, makeHalf, spentCopies } from './stripAside.ts';
 import { drawPaintedLeaf } from './leafSprites.ts';
 import { drawPetal } from './petalSprites.ts';
 import { renderLifeBack, renderLifeFront } from './life.ts';
@@ -2713,7 +2713,13 @@ function spareFits(im: Layer, n: number, grade?: string): void {
   fits.set(im, live!);
 }
 /** a set's copies unpacked aside are let go (stripAside.ts) */
-const letSetGo = (s: PaintedSet): void => { for (const im of [s.far, s.mid, s.near, s.sky, s.midup]) letAsideGo(im); };
+const picturesOf = (s: PaintedSet) => [s.far, s.mid, s.near, s.sky, s.midup];
+const letSetGo = (s: PaintedSet, stillCut: PaintedSet | null = null): void => { for (const im of spentCopies(picturesOf(s), stillCut && picturesOf(stillCut))) letAsideGo(im); };
+/** a set on its way in play sends for the copies of every strip it has still to cut, together: one after another, a slow phone waited for each in turn */
+function sendFor(s: PaintedSet, grade?: string): void {
+  for (const [im, over] of [[s.far, s.sky], [s.mid, s.midup], [s.near, null]] as const)
+    if (im && !fits.get(im)?.some((f) => grade === undefined || f.grade === grade)) for (const q of [im, over]) if (q instanceof HTMLImageElement) asideIn(q);
+}
 // (a set let go by paintedBackdrops.ts, a new stage's start or a third world's: its fits with it)
 onSetGone((set) => { for (const im of [set.far, set.mid, set.near]) if (im) freeFits(im); letSetGo(set); });
 function freeFits(im: Layer): void {
@@ -2888,10 +2894,9 @@ export function renderScenery(ctx: CanvasRenderingContext2D, world: number, camX
         // (nor a set in view with a fit of another size to show meanwhile: the phone turned, or the picture's quality stepped)
         fitSliced = !warming && (away || has);
         fitAway = away;
+        if (away) sendFor(q, lt.pair.rise ? g : undefined);
         const m = planned(q, g);
         fitSliced = fitAway = false;
-        // (every fit of it is cut: its unpacked copies go. Under the title card the lighter picture steps' are still to come: stageReady.ts)
-        if (m === 'fit' && !warming && !going) letSetGo(q);
         if (wait) fitBudget = kept;
         return m;
       };
@@ -2899,6 +2904,9 @@ export function renderScenery(ctx: CanvasRenderingContext2D, world: number, camX
       const mA = ltA ? plan(ltA, gA) : 'raw', mB = ltB ? plan(ltB, gB) : 'raw';
       stripMode = 'raw';
       if (warming) return;
+      // (every fit of a set is cut: its unpacked copies go, but for those the other light still needs. Under the title card the lighter picture steps' are
+      //  still to come: stageReady.ts)
+      if (!going) for (const [q, m, other, mo] of [[ltA, mA, ltB, mB], [ltB, mB, ltA, mA]] as const) if (q && m === 'fit') letSetGo(q, mo === 'fit' ? null : other);
       if (lt.pair.rise) {
         // (BY HEIGHT: the same trees twice, so each strip of the second mood comes in over the first's own, column on column: no ghosts)
         const one = !ltB || (ltA && (mB === 'raw' || (ltA === ltB && gA === gB))) ? 0 : !ltA || mA === 'raw' ? 1 : null;
