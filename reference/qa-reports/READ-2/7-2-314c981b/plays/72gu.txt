@@ -1,0 +1,12 @@
+   0.0 s  walks off the edge
+   1.7 s  down at 3126, 6669 (5 hearts)
+   1.7 s  down in the garden, on to the vine
+  10.8 s  the second wall
+  14.1 s  the second wall, storey 1  (5 hearts)
+  15.8 s  missed 5887, 6104: down at 5941, 6187 (5 hearts)
+  18.3 s  the second wall, storey 2  (5 hearts)
+  26.7 s  the second wall, storey 3  (5 hearts)
+  29.0 s  missed 5887, 5114: down at 5864, 5279 (5 hearts)
+  35.3 s  the second wall, storey 4  (5 hearts)
+  42.6 s  the second wall, storey 5  (5 hearts)
+  45.5 s  NOT AT THE TOP: at 6117, 3959, missed 2, 5 hearts

@@ -1,0 +1,6 @@
+   0.0 s  the second wall
+   0.0 s  the second wall, storey 1  (5 hearts)
+  10.9 s  at the top, on to the door
+  13.6 s  STUCK at 6548, 620 on the way to 7007
+  13.7 s  6548, 620
+  16.7 s  THE TOP. Missed 0, 5 hearts

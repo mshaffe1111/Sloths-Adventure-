@@ -1,0 +1,21 @@
+   7.9 s  in under the wall
+   9.6 s  the first wall, storey 1  (5 hearts)
+  13.2 s  the first wall, storey 2  (5 hearts)
+  17.3 s  the first wall, storey 3  (5 hearts)
+  23.4 s  the first wall, storey 4  (5 hearts)
+  30.3 s  the first wall, storey 5  (5 hearts)
+  37.7 s  the first wall, storey 6  (5 hearts)
+  42.4 s  out in the garden
+  54.2 s  the second wall
+  57.4 s  the second wall, storey 1  (5 hearts)
+  58.4 s  missed 5882, 6187: down at 5992, 6269 (5 hearts)
+  61.9 s  the second wall, storey 2  (5 hearts)
+  71.4 s  the second wall, storey 3  (5 hearts)
+  78.2 s  the second wall, storey 4  (5 hearts)
+  86.4 s  the second wall, storey 5  (5 hearts)
+  92.9 s  the second wall, storey 6  (5 hearts)
+  97.7 s  the second wall, storey 7  (5 hearts)
+ 105.1 s  the second wall, storey 8  (5 hearts)
+ 112.5 s  the second wall, storey 9  (5 hearts)
+ 120.4 s  the second wall, storey 10  (5 hearts)
+ 133.6 s  THE TOP. Missed 1, 5 hearts

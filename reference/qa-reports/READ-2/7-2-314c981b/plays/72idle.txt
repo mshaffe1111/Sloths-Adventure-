@@ -1,0 +1,10 @@
+  10.8 s  on stone 1? 2598, 8834 want 8752
+  10.8 s  8834|rest:0 rest:0 rest:0|5
+  21.5 s  on stone 2? 2607, 8669 want 8669
+  21.5 s  8669|in:0 rest:0 rest:0|5
+  21.6 s  8669|in:0 breath:0 rest:0|5
+  23.0 s  8669|out:1 breath:0 rest:0|5
+  23.2 s  8669|rest:1 breath:0 rest:0|5
+  23.5 s  8669|rest:1 in:0 rest:0|5
+  23.7 s  8672|rest:1 in:0 rest:0|5
+  24.0 s  8822|rest:1 rest:1 rest:0|5

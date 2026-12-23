@@ -1,0 +1,20 @@
+   7.9 s  in under the wall
+  11.7 s  the first wall, stair of storey 1  (5 hearts)
+  19.8 s  the first wall, stair of storey 2  (5 hearts)
+  28.4 s  the first wall, stair of storey 3  (5 hearts)
+  45.3 s  the first wall, stair of storey 4  (5 hearts)
+  62.0 s  the first wall, stair of storey 5  (5 hearts)
+  79.5 s  the first wall, storey 1  (5 hearts)
+  83.9 s  out in the garden
+  98.8 s  the second wall
+  98.8 s  the second wall, stair of storey 1  (5 hearts)
+ 106.4 s  the second wall, stair of storey 2  (5 hearts)
+ 126.0 s  the second wall, stair of storey 3  (5 hearts)
+ 144.8 s  the second wall, stair of storey 4  (5 hearts)
+ 163.0 s  the second wall, stair of storey 5  (5 hearts)
+ 181.8 s  the second wall, stair of storey 6  (5 hearts)
+ 200.4 s  the second wall, stair of storey 7  (5 hearts)
+ 218.9 s  the second wall, stair of storey 8  (5 hearts)
+ 237.5 s  the second wall, stair of storey 9  (5 hearts)
+ 255.9 s  the second wall, stair of storey 10  (5 hearts)
+ 283.1 s  THE TOP. Missed 1, 5 hearts

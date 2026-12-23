@@ -1,0 +1,24 @@
+   0.0 s  the second wall
+   0.0 s  the second wall, storey 1  (5 hearts)
+   4.7 s  the sneeze: down at 6115, 2052
+   8.1 s  the sneeze: down at 6150, 2052
+  11.4 s  the sneeze: down at 6141, 2052
+  14.7 s  the sneeze: down at 6133, 2052
+  18.1 s  the sneeze: down at 6141, 2052
+  21.4 s  the sneeze: down at 6133, 2052
+  24.7 s  the sneeze: down at 6141, 2052
+  28.1 s  the sneeze: down at 6133, 2052
+  31.4 s  the sneeze: down at 6141, 2052
+  34.7 s  the sneeze: down at 6133, 2052
+  38.1 s  the sneeze: down at 6141, 2052
+  41.4 s  the sneeze: down at 6133, 2052
+  44.7 s  the sneeze: down at 6135, 2052
+  48.1 s  the sneeze: down at 6137, 2052
+  51.4 s  the sneeze: down at 6146, 2052
+  54.7 s  the sneeze: down at 6137, 2052
+  58.1 s  the sneeze: down at 6146, 2052
+  61.4 s  the sneeze: down at 6137, 2052
+  64.7 s  the sneeze: down at 6146, 2052
+  68.1 s  the sneeze: down at 6137, 2052
+  71.4 s  the sneeze: down at 6146, 2052
+  71.4 s  NOT AT THE TOP: at 6146, 2052, missed 21, 5 hearts
