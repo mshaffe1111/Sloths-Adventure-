@@ -270,3 +270,11 @@ test('off a swinging liana to a root 500 px on, the leaf held, to the right and 
     } finally { delete DIRECT_LEVELS[id]; }
   });
 });
+test('a tall stump under another marked root stops as it was laid, broken off: the way he hangs over it stays open', () => {
+  const T = clawClimbRow('normal'), L = clawClimbLayout('normal');
+  const lay = (up: number) => layDirect(threadFixtureLevel(CLAW_CLIMB_TOY), { ...L, beats: [...L.beats, { name: 'two more', x0: 0, x1: T.width, stiltRoots: [{ x: 1080 }], clawRoots: [
+    { x0: 1100, x1: 1500, y: 60, roll: true, grows: 'left', stumps: [{ x0: 1200, x1: 1300, up }] }, { x0: 1100, x1: 1500, y: -290, roll: true, catch: true, grows: 'left' }] }] }, 'normal');
+  const st = lay(210), q = st.clawRoots!.at(-2)!.stumps![0], wood = st.platforms.find((p) => p.art === 'claw' && p.x === 1200 && p.y < 60)!;
+  assert.deepEqual([q.up, q.broken, wood.y, wood.y + wood.height], [210, true, -150, 98]);
+  assert.throws(() => lay(280), /no room to hang/, 'laid too high it is still refused');
+});

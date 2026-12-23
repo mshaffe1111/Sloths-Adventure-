@@ -1796,7 +1796,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   // (a tall stump is a tree: its wood goes on up into the first storey over it, or as high as a trunk's; every floor is laid by now)
   for (const r of clawRoots) for (const q of r.stumps ?? []) {
     const wood = platforms.find((p) => p.art === 'claw' && p.x === q.x0 && p.y === r.y - q.up && p.y + p.height === r.y + r.thick)!;
-    q.up = treeUp(r, q, platforms); wood.y = r.y - q.up; wood.height = q.up + r.thick;
+    Object.assign(q, treeUp(r, q, platforms)); wood.y = r.y - q.up; wood.height = q.up + r.thick;
   }
   // (every water is in its place by now, the tides last: a tide at its lowest, and before the puddles in its own stretch)
   const roots0 = [...tides.map((t) => ({ ...water[t.water], y: lowMark(t), tide: t.water })), ...water.filter((_, i) => !tides.some((t) => t.water === i))];
