@@ -20,7 +20,7 @@ export const WAYS_ROW: WaysRow = {
   id: 'tower', x0: x(0), x1: x(640), foot: G, top: y(960),
   stands: [
     { id: 'in0', x: x(510), floor: y(0), wall: x(340) }, { id: 'in1', x: x(510), floor: y(240), wall: x(340) }, { id: 'in2', x: x(510), floor: y(480), wall: x(340) },
-    { id: 'out2', x: x(258), floor: y(480), wall: x(300) }, { id: 'out3', x: x(258), floor: y(720), wall: x(300) }, { id: 'out4', x: x(258), floor: y(960), wall: x(300) },
+    { id: 'out2', x: x(258), floor: y(480), wall: x(300) }, { id: 'out3', x: x(258), floor: y(720), wall: x(300) }, { id: 'out4', x: x(246), floor: y(960), wall: x(300) },
   ],
   lifts: [{ id: 'inside', x0: x(460), x1: x(560), through: ['in0', 'in1', 'in2'] }, { id: 'sill', x0: x(225), x1: x(300), through: ['out2', 'out3', 'out4'] }],
   stones: [
@@ -36,8 +36,8 @@ export const WAYS_ROW: WaysRow = {
   changes: [{ from: 'in2', to: 'out2', past: x(352), side: 1, floor: y(480), shut: { x0: x(300), x1: x(340), y: y(610) } }],
   cracks: [{ x0: x(70), x1: x(150), y: y(240) }],
   starts: 'in0', ends: { stand: 'out4', near: 90 },
-  // (only on the ledge with the face)
-  winds: [{ x0: x(0), x1: x(150), floor: y(480), high: 120, dir: -1, speed: 45 }],
+  // (only on the ledge with the face, and past its end: a strip without wind there was a place to stand off the face for ever)
+  winds: [{ x0: x(0), x1: x(185), floor: y(480), high: 120, dir: -1, speed: 45 }],
   dark: { x0: x(340), x1: x(640), y0: y(1300), y1: y(480) },
 };
 
@@ -51,9 +51,10 @@ export function waysToyLayout(_s: Setting): DirectLayout {
       name: 'you go one way, he goes the other', x0: 0, x1: TOWER.width,
       floors: [
         box(-X0, TOWER.width - X0, G),
-        // the thick wall, a window in it at h 480; the wall on the right; the parapets
+        // the thick wall, a window in it at h 480; the wall on the right
         wall(300, 340, 0, 480), wall(300, 340, 610, 960), wall(640, 664, 0, 1300),
-        ...[240, 480].map((h) => wall(-14, 0, h - 24, h + 100)),
+        // (a pole up the outer side, and one at the end of the top ledge: two hops with the thumb held carried him clean over a ledge and off it)
+        wall(-14, 0, 216, 720), wall(86, 100, 936, 1200),
         // outside: the first ledge up to the tile, the sill with the second spot, the second ledge, the last one
         ledge(0, 70, 240), ledge(235, 300, 240), ledge(0, 150, 480), ledge(100, 225, 960),
         // inside, round his lift: floors at 240 and 480; then Pokey's landings and the sill with the last spot

@@ -1,6 +1,6 @@
 /**
  * pieces/waysPiece — YOU GO ONE WAY, HE GOES THE OTHER, running on a stage (twoWays.ts has the rule; direct/lay.ts Beat.ways lays it; ENG-W6MUD). It hears Pokey's knock (he walks
- * against the worn spot, or taps at it) and his foot on a face, runs the sentry, his floors, the stones and the tiles, carries Pokey where a floor goes up under him, and keeps the
+ * against the worn spot, or taps at it) and his foot on a face, runs the sentry, his floors, the stones and the tiles, and keeps the
  * whole width of the tower in the picture, so he always sees both of them. It never hurts him and names no stage. `log`: what each did and when.
  */
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
@@ -39,10 +39,10 @@ export class WaysPiece implements StagePiece {
     const get = (id: number) => host.platforms.find((p) => p.id === id)!;
     this.floors = this.rows.map((r) => ({ lifts: r.liftIds.map(get), stones: r.stoneIds.map(get), cracks: r.crackIds.map(get), shuts: r.shutIds.map((id) => (id < 0 ? undefined : get(id))) }));
   }
-  /** its floors as the rule has them; whoever stands on one that goes up goes with it */
-  private sync(i: number, host: PieceHost) {
-    const f = this.floors[i], s = this.runs[i], p = host.player;
-    f.lifts.forEach((q, k) => { const d = s.liftY[k] - q.y; if (d) { if (host.standingOnId === q.id) p.y += d; q.y = s.liftY[k]; } });
+  /** its floors as the rule has them (the engine keeps whoever stands on one that goes up on it) */
+  private sync(i: number) {
+    const f = this.floors[i], s = this.runs[i];
+    f.lifts.forEach((q, k) => { q.y = s.liftY[k]; });
     f.stones.forEach((q, k) => { q.broken = !stoneHolds(s, k); });
     f.cracks.forEach((q, k) => { q.broken = !crackHolds(s, k); });
     f.shuts.forEach((q, k) => { if (q) q.broken = !shutHolds(s, k); });
@@ -57,7 +57,7 @@ export class WaysPiece implements StagePiece {
       if (p.x < r.x0 - 420 || p.x > r.x1 + 420) return;
       const thumb = host.steer ?? 0, him: Him = { x: p.x, y: p.y, grounded: p.grounded, facing: p.facing, taps: tap, pushes: thumb !== 0 && thumb === p.facing && Math.abs(p.vx) < 30, stone: f.stones.findIndex((q) => q.id === on), crack: f.cracks.findIndex((q) => q.id === on) };
       stepWays(r, s, dt, him, host.easy, (what, id) => this.said(i, what, id, host));
-      this.sync(i, host);
+      this.sync(i);
       p.x += windOn(r, p.x, p.y, p.grounded) * dt;
       this.rung[i].forEach((t, k) => { this.rung[i][k] = t + dt; });
       const m = this.men[i];
@@ -86,7 +86,7 @@ export class WaysPiece implements StagePiece {
     else if (what === 'there') { sound.playLand(0.35); host.moment?.(`ways:${r.id}:there:${id}`); }
     else if (what === 'both up') { sound.playPuzzle('lift'); host.moment?.(`ways:${r.id}:both-up`); }
   }
-  respawn(host: PieceHost) { this.find(host); this.runs = this.rows.map(newWays); this.men = this.rows.map((r, i) => this.man(r, i)); this.rows.forEach((_r, i) => this.sync(i, host)); }
+  respawn(host: PieceHost) { this.find(host); this.runs = this.rows.map(newWays); this.men = this.rows.map((r, i) => this.man(r, i)); this.rows.forEach((_r, i) => this.sync(i)); }
 
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     const v = host.view, y0 = v.y - 60, y1 = v.y + v.h + 60, p = host.player, breath = breathNow(host.easy);

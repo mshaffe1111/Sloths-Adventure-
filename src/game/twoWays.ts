@@ -19,7 +19,7 @@ import type { Platform } from './types.ts';
 
 export const WAYS = {
   /** his floor going up (px/s) */
-  lift: 190,
+  lift: 240,
   /** a stone: how thick (px), how long it takes to come or go, how long it stays out (s) */
   thick: 30, slide: 0.4, out: 4,
   /** his spear against the stone: he stands this near the wall for it (px), and is at it so long before it moves (s) */

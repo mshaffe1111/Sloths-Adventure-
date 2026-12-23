@@ -44,6 +44,7 @@ test('leaning on the spot for long is one knock; a knock too many costs nothing'
   const p = play(), q = ROW.stones[0].spot;
   p.run(1.5, { x: q.x, y: q.floor, facing: 1, pushes: true });
   assert.equal(p.n('knock'), 1);
+  { const l = play(); l.run(20, { x: q.x, y: q.floor, facing: 1, pushes: true }); assert.deepEqual([l.n('knock'), l.n('in')], [1, 1], 'he leans on through the whole of it: the stone comes and goes once'); }
   for (let k = 0; k < 4; k++) p.run(DT, { x: q.x, y: q.floor, facing: 1, taps: true });
   p.run(3, { x: x(150), y: y(0) });
   assert.ok(Math.abs(p.at('out', 'A') - p.at('knock', 'A') - breathNow(false) - WAYS.slide) < 0.12);
@@ -102,7 +103,7 @@ test('a knock while he is still on his way up is kept: he answers as soon as he 
   assert.equal(p.s.doing, 'rides');
   p.knock(3); p.tread(3);
   assert.equal(p.n('kept', 'D'), 1);
-  p.run(8, { x: x(600), y: y(960) });
+  p.run(8, { x: x(500), y: y(960) });
   assert.ok(p.at('out', 'D') - p.at('there', 'out3') < 1.1, `${(p.at('out', 'D') - p.at('there', 'out3')).toFixed(2)} s after he came`);
   assert.equal(p.s.at, 'out4', 'and up again, for the face that was trodden on meanwhile');
 });
@@ -119,6 +120,8 @@ test('both up: only the two of them side by side, for a breath', () => {
 });
 
 test('on the engine: every hand goes up it, both settings, and nobody loses a heart', () => {
+  const sure = [false, true].map((easy) => climbTower('sure', 1, easy).time);
+  assert.ok(sure[1] > sure[0] + 1.5, `Easy is played on Easy, its breath half a second longer: ${sure}`);
   for (const easy of [false, true]) for (const who of ['sure', 'ordinary', 'child'] as const) { const q = climbTower(who, 1, easy); assert.ok(q.done, `${who}${easy ? ', Easy' : ''}: ${q.ends}`); if (who === 'sure') assert.ok(q.kept >= 1 && q.time < 60, `${q.time} s, ${q.kept} kept`); }
 });
 

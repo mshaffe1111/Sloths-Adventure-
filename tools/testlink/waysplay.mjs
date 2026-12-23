@@ -20,25 +20,45 @@ for (const [name, width, height] of [['upright', 390, 844], ['sideways', 844, 39
   const cdp = await ctx.newCDPSession(page), pts = new Map(), one = (id) => [{ id, x: pts.get(id)[0], y: pts.get(id)[1] }], all = () => [...pts.keys()].flatMap(one);
   const down = async (id, x, y) => { pts.set(id, [x, y]); await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: all() }); }, move = async (id, x, y) => { pts.set(id, [x, y]); await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: all() }); }, up = async (id) => { if (!pts.has(id)) return; const t = one(id); pts.delete(id); await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: t }); };
   const L = [width * 0.25, height * 0.78], R = [width * 0.78, height * 0.72], wait = (ms) => page.waitForTimeout(ms), shot = (n) => page.screenshot({ path: path.join(out, `${n}-${name}.jpg`), type: 'jpeg', quality: 86 });
-  const S = () => page.evaluate(() => { const e = window.__toy.engine(), k = e.pieces.find((q) => q.kind === 'ways'), r = k.runs[0], p = e.player; return { x: p.x - 440, h: 1560 - p.y, g: p.grounded, at: r.at, does: r.doing, out: r.stones.map((q) => q.out >= 1), shut: r.shut[0] >= 1, done: r.treads.map((q) => q.done), ended: r.ended, log: k.log.map((q) => `${q.what} ${q.id}`) }; });
+  const S = () => page.evaluate(() => { const e = window.__toy.engine(), k = e.pieces.find((q) => q.kind === 'ways'), r = k.runs[0], p = e.player; return { x: p.x - 440, h: 1560 - p.y, g: p.grounded, at: r.at, does: r.doing, out: r.stones.map((q) => q.out >= 1), shut: r.shut[0] >= 1, done: r.treads.map((q) => q.done), trod: r.treads.map((q) => q.done || q.heard > 0), eyes: r.treads[1].eyes, heard: r.stones.map((q) => q.heard >= 0), good: r.stones.map((q) => q.good), pushed: r.stones.map((q, i) => q.pushed || r.push === i), ended: r.ended, log: k.log.map((q) => `${q.what} ${q.id}`) }; });
   let way = 0; const lean = async (d) => { if (d === way) return; if (!d) await up(1); else { if (!pts.has(1)) await down(1, ...L); await move(1, L[0] + 24 * d, L[1]); await move(1, L[0] + 52 * d, L[1]); } way = d; };
   const until = async (f, ms, what) => { const t = Date.now(); let q; while (Date.now() - t < ms) { q = await S(); if (await f(q)) return q; await wait(12); } throw new Error(`never: ${what}; he is at ${Math.round(q.x)},h${Math.round(q.h)}, his friend ${q.at} ${q.does}; ${q.log.slice(-4).join(' | ')}`); };
   const goTo = async (x, near = 12) => { await until(async (q) => { const d = x - q.x; if (Math.abs(d) < near) return true; await lean(Math.sign(d)); return false; }, 6000, `walks to ${x}`); await lean(0); await wait(140); };
   const flick = async () => { await down(2, ...R); for (const k of [30, 70, 110]) await move(2, R[0], R[1] - k); await wait(230); await up(2); };
-  /** two flicks toward x, down on the floor at h */
-  const hop = async (x, h) => { for (let n = 0; ; n++) { const from = await S(); await lean(Math.sign(x - from.x)); await flick(); await wait(40); await flick(); const q = await until(async (z) => { const d = x - z.x; await lean(Math.abs(d) < 48 ? 0 : Math.sign(d)); return z.g; }, 4000, 'comes down'); await lean(0); await wait(120); if (Math.abs(q.h - h) < 14) return; if (Math.abs(q.h - from.h) > 14 || n > 4) throw new Error(`a hop to ${x},h${h} came down at ${Math.round(q.x)},h${Math.round(q.h)}`); await goTo(from.x); } };
+  /** two flicks toward x, till he stands again, wherever that is */
+  const hop = async (x) => { const from = await S(); await lean(Math.sign(x - from.x)); await flick(); await wait(30); await flick(); await until(async (z) => { const d = x - z.x; await lean(Math.abs(d) < 48 ? 0 : Math.sign(d)); return z.g; }, 5000, 'comes down'); await lean(0); await wait(100); };
   const push = async (d) => { await lean(d); await wait(380); await lean(0); await wait(80); };
   for (const pick of arg('picks', 'Normal').split(',')) {
     if (await page.locator('.ft-first button').count()) { await shot(`${pick}-0-before`); await page.locator('.ft-first button').tap(); await wait(500); }
     if (pick === 'Easy') { await page.tap('.ft-chip'); await wait(150); await page.locator('.ft-pick').getByText(pick, { exact: true }).tap(); await wait(600); }
     let good = false; const t0 = Date.now();
     try {
-      await wait(700); await shot(`${pick}-1-start`); await goTo(262); await push(1); await goTo(165); await until((q) => q.out[0], 9000, 'stone A'); await shot(`${pick}-2-stone`); await hop(238, 125); await hop(110, 240); await goTo(45); await until((q) => q.at === 'in1', 9000, 'he comes up to 1');
-      await goTo(125); await hop(262, 240); await push(1); await wait(700); await hop(38, 240); await until((q) => q.out[1], 9000, 'stone B'); await goTo(128); await hop(245, 365); await hop(108, 480);
-      const t = Date.now(); while (!(await S()).done[1] && Date.now() - t < 20000) { const q = await S(); if (q.x < 98) await lean(1); else await lean(0); await wait(10); } await lean(0); await shot(`${pick}-3-wind`); await until((q) => q.at === 'in2', 9000, 'he comes up to 2');
-      await goTo(130); await hop(262, 480); await goTo(470); await until((q) => q.shut, 9000, 'the window shuts'); await goTo(372); await push(-1); await goTo(472); await until((q) => q.out[2], 9000, 'stone C'); await shot(`${pick}-4-dark`); await hop(395, 605); await hop(530, 720); await goTo(592); await wait(200);
-      await goTo(518); await hop(368, 720); await push(-1); await hop(532, 720); await shot(`${pick}-5-kept`); await until((q) => q.out[3], 12000, 'stone D'); await goTo(520); await hop(395, 845); await hop(522, 960); await goTo(592); await until((q) => q.at === 'out4', 12000, 'he comes up to the top');
-      await goTo(502); await hop(305, 960); await goTo(285); await until((q) => q.ended, 9000, 'both up'); await wait(500); await shot(`${pick}-6-both-up`); await wait(2200); await shot(`${pick}-7-after`); good = true;
+      await wait(700); await shot(`${pick}-1-start`);
+      const seen = new Set(), once = async (n) => { if (!seen.has(n)) { seen.add(n); await shot(`${pick}-${n}`); } };
+      // (he looks where he is and what is open, and does the next thing, as tools/difficulty/waysHand.ts does; a hop that fails is only climbed again)
+      for (const t = Date.now(); Date.now() - t < 170000; ) {
+        const q = await S(), on = (a, b, h) => q.x > a - 18 && q.x < b + 18 && Math.abs(q.h - h) < 16, called = (i) => q.heard[i] || q.good[i] || q.pushed[i];
+        if (q.ended) { good = true; break; }
+        if (!q.g) { await wait(20); continue; }
+        if (q.h > 930) { if (q.x < 345) { if (Math.abs(q.x - 314) > 14) await goTo(314); await wait(150); } else if (!q.trod[3]) await goTo(592); else if (q.at === 'out4') { await goTo(505); await hop(300); } else await wait(100); continue; }
+        if (q.x < 300) {
+          if (q.h < 20) { if (q.out[0]) { await once('2-stone'); await goTo(165); await hop(240); } else if (called(0)) { if (Math.abs(q.x - 165) > 20) await goTo(165); await wait(60); } else { await goTo(262); await push(1); } }
+          else if (on(200, 300, 125)) await hop(108);
+          else if (on(0, 150, 240)) { if (!q.trod[0]) await goTo(45); else if (q.at === 'in0') { if (q.x > 70) await goTo(45); await wait(60); } else if (q.out[1]) { await goTo(126); await hop(245); } else if (called(1)) { if (q.x > 70) await goTo(40); await wait(60); } else { await goTo(126); await hop(262); } }
+          else if (on(235, 300, 240)) { if (!called(1)) await push(1); else { await wait(700); await hop(45); } }
+          else if (on(200, 300, 365)) await hop(105);
+          else if (on(0, 150, 480)) { if (!q.done[1]) { if (q.x < 98) await lean(1); else { await lean(0); if (q.eyes > 0.4) await once('3-wind'); } await wait(10); } else { await goTo(130); await hop(262); } }
+          else if (on(225, 340, 480)) await goTo(470);
+          else { await wait(200); await goTo(q.x + 30); }
+        } else if (Math.abs(q.h - 480) < 16) { if (!q.done[1]) { await goTo(262); await hop(110); } else if (q.out[2]) { await once('4-dark'); await goTo(472); await hop(395); } else if (called(2)) { if (Math.abs(q.x - 472) > 20) await goTo(472); await wait(60); } else if (q.shut) { await goTo(374); await push(-1); } else { if (q.x < 440) await goTo(470); await wait(60); } }
+        else if (on(340, 440, 605)) await hop(530);
+        else if (on(500, 640, 720)) { if (!q.trod[2]) await goTo(592); else if (q.out[3]) { await goTo(520); await hop(395); } else if (called(3)) { await once('5-he-has-heard'); await wait(60); } else { await goTo(518); await hop(368); } }
+        else if (on(340, 390, 720)) { if (!called(3)) await push(-1); else await hop(532); }
+        else if (on(340, 440, 845)) await hop(522);
+        else { await goTo(q.x < 500 ? 380 : 600).catch(() => {}); await hop(q.x < 500 ? 380 : 600); }
+      }
+      if (!good) throw new Error('170 s, and not up');
+      await wait(500); await shot(`${pick}-6-both-up`); await wait(2200); await shot(`${pick}-7-after`);
     } catch (e) { console.log(`${name} ${pick}: ${e.message}`); await shot(`${pick}-STUCK`); bad++; }
     await lean(0); const q = await S(); console.log(`${name} ${pick}: ${good ? 'UP' : 'NOT UP'} in ${((Date.now() - t0) / 1000).toFixed(0)} s; kept knocks ${q.log.filter((z) => z.startsWith('kept')).length}`);
   }

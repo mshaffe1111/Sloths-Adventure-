@@ -13,7 +13,7 @@ import { threadFixtureLevel } from '../../src/game/threadFixtureStage.ts';
 import { DIRECT_LEVELS } from '../../src/game/direct/registry.ts';
 import { TOWER, WAYS_TOY, waysToyLayout } from '../../src/game/direct/waysHarness.ts';
 import type { WaysPiece } from '../../src/game/pieces/waysPiece.ts';
-import { withSetting } from '../../src/game/settingDials.ts';
+import { setDifficulty } from '../../src/game/difficulty.ts';
 
 export const HANDS = { sure: { wait: 0.05, x: 0, t: 0, half: 0, ahead: true }, ordinary: { wait: 0.35, x: 14, t: 0.06, half: 0.03, ahead: false }, child: { wait: 0.9, x: 26, t: 0.12, half: 0.16, ahead: false } } as const;
 export type Hand = keyof typeof HANDS;
@@ -23,7 +23,9 @@ const rnd = (seed: number) => { let a = seed * 2654435761 >>> 0; return () => { 
 export function onTower<T>(easy: boolean, fn: () => T): T {
   const had = DIRECT_LEVELS[WAYS_TOY];
   DIRECT_LEVELS[WAYS_TOY] = { id: WAYS_TOY, layouts: [{ normal: waysToyLayout('normal'), easy: waysToyLayout('easy') }] };
-  try { return withSetting(easy ? 'easy' : 'normal', () => withFixtureConfig(threadFixtureLevel(WAYS_TOY), fn)); } finally { if (had) DIRECT_LEVELS[WAYS_TOY] = had; else delete DIRECT_LEVELS[WAYS_TOY]; }
+  // (the engine reads the player's own setting: withSetting only turns the generator's dials, and Easy was Normal)
+  setDifficulty(easy ? 'easy' : 'normal');
+  try { return withFixtureConfig(threadFixtureLevel(WAYS_TOY), fn); } finally { setDifficulty('normal'); if (had) DIRECT_LEVELS[WAYS_TOY] = had; else delete DIRECT_LEVELS[WAYS_TOY]; }
 }
 export const pieceOf = (sim: RealPlay): WaysPiece => (sim.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((q) => q.kind === 'ways') as unknown as WaysPiece;
 
@@ -49,7 +51,7 @@ export function climbTower(hand: Hand, seed: number, easy = false, wild = 0, cap
       const outside = x < 300;
       // [what he does here, how]
       const next = (): [string, () => void] => {
-        if (y > 940) return x > 460 ? (done(3) || s().treads[3].heard > 0 ? (s().at === 'out4' && s().doing === 'waits' ? ['over to him', () => { go(500); hop(300); }] : ['waits', () => pause(0.1)]) : ['the last face', () => go(595)]) : ['beside him', () => { go(280); pause(0.2); }];
+        if (y > 940) return x > 460 ? (done(3) || s().treads[3].heard > 0 ? (s().at === 'out4' && s().doing === 'waits' ? ['over to him', () => { go(500); hop(300); }] : ['waits', () => pause(0.1)]) : ['the last face', () => go(595)]) : ['beside him', () => { go(314); pause(0.2); }];
         if (outside) {
           if (y < 14) return out(0) ? ['up on A', () => { go(170); hop(240); }] : called(0) ? ['waits', () => { if (Math.abs(x - 170) > 20) go(170); else pause(0.1); }] : ['knocks A', () => { go(268); push(1); }];
           if (on(200, 300, 125)) return ['the first ledge', () => hop(110)];
