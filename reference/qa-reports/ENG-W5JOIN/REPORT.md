@@ -1,7 +1,8 @@
 # ENG-W5JOIN: one base for every World 5 level
 
-**STATE (12-23, 1:16 AM ET): J7.1 IS OUT: `1e98c9f6942d09bb6448e080625ad0e476ec8283`** (code; later commits on the branch are reports). Release 0.10.20 with 5-5 to 5-9 looked at again. NOT a
-release, nothing goes to main. What is proven, red and not in it: "J7.1" below. NEXT WORK DAY: the reds there; the seven test files and the code no stage lays (OLD-PIECES.md); clipcheck, kbdcheck and
+**STATE (12-23, 1:30 AM ET, STOPPED for the night): J7.1 IS OUT: `1e98c9f6942d09bb6448e080625ad0e476ec8283`** (code; later commits on the branch are reports). Release 0.10.20 with 5-5 to 5-9 looked at again. NOT a
+release, nothing goes to main. What is proven, red and not in it: "J7.1" below. NEXT WORK DAY, when Matt says so (the lead's order): 1. release 0.10.20's candidate into this tip
+(it holds World 5's flag glow, 4f2bc1710), 2. ENG-W5D's b89e3d260 (floorsee, farSky), 3. heroMidRead 5 and 7, each with one line on why its read is safe; then the reds there; the seven test files and the code no stage lays (OLD-PIECES.md); clipcheck, kbdcheck and
 paintcheck; the whole suite on one head; then "To finish release B". A pushed join is never rewritten.
 
 ## For the level builder: what is new in J1 (rows on a `DirectLayout` beat, `src/game/direct/lay.ts`; the maker throws on a fault)
@@ -284,14 +285,14 @@ With ENG-W5D; the test is not to be loosened.
 | reach search, 5-1 to 5-9 | Normal c9460dc33; Easy the same, 5-8's last change perhaps in it | Normal 10 of 10. Easy 9 of 10: 5-7, a 12 px slab (x 2060 to 2072, y 2700) level with the floor beside it that he walks over and never stands on; shrine and pickups reached. DIRECT-57 is told |
 | five bots, seeds 1 to 3 (the expert Normal only) | 1e98c9f69 | 5-5, 5-6, 5-8, 5-9: 27 of 27. 5-7: 26 of 27 (kid, Normal, seed 1: fell back 3 times at x 1,568, lifted once, finished) |
 | 5-6's lines (linesSaid.ts, not the page) | c9460dc33 | all come up but the last, "That was the rudest thing you've ever said."; DIRECT-56 saw it on the page (REPORTED) |
-| the whole suite | @@SUITE@@ | |
+| the whole suite, STOPPED at 1:29 AM by the clock | files run between 12:32 and 1:29 AM on 9d73d7cff, 77028dd40 or 1e98c9f69, not all on one head | of 1,098 files: 858 green (6,199 cases), 9 red (named below), 5 cut off by their time limit (heldBots, stageQuality, vineSelfSwing, w1Overhang, w5ReachPieces), 224 not run, all of them the generator's (gen2/); w5RealReach and its Easy are the row above. Every file: logs/j7.1/suite.txt |
 | NOT run | | clipcheck, kbdcheck, paintcheck; no frame time of this lane's |
 
-**Red, by name:** w5RealReachEasy 7 (above); stageQuality's time test (5-9 at 68 s, the model); heroMidRead 5 and 7 (two lists kept by name: ENG-W5T changed a listed line of engine.ts, ENG-W5E's
+**Red, by name:** w5RealReachEasy 7 (above); stageQuality's time test (5-9 at 68 s, the model; last seen on 7d381621b, cut off on J7.1); heroMidRead 5 and 7 (two lists kept by name: ENG-W5T changed a listed line of engine.ts, ENG-W5E's
 linesSaid.ts is a caller not listed; the lead's yes is needed to list them); realPlay 8 (the 4-8 pit, the test's number); the 12 old-piece cases (w5Fair 9, w5Lips 4, w5Order 4, w5Play 2, w5QA5 1 and 4,
 w5QA6 11, w5SpiderView 1 to 5).
 **5-7's frame time** 1.95x and 1.73x of 4-3 (REPORTED by DIRECT-57, before its limbs were made lighter): in J7.1 for the look only, not to go out before it is under the bar (the lead).
-**Not in J7.1:** World 5's flag glow (no hash was given).
+**Not in J7.1:** World 5's flag glow (it is in 0.10.20's candidate, 4f2bc1710: the next join).
 
 **Looked at** (pics/J7.1-asked.png, J7.1-moon-steps.png): 5-9's butlers stand on DIRECT-56's limb on vines and its tables have legs, the same pieces as 5-6's; 5-7's climb and 5-5's trunk climb stand right. 5-6 and 5-8
 lay no plain climb.
