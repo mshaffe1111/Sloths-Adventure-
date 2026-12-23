@@ -46,11 +46,12 @@ type Row = { x: number; floor: number; n: number; apart?: number };
 export const TREE57 = { left: 420, width: 3800, ground: 5900, height: 6150, trunk: 1790, tall: 5650 } as const;
 /** the ground there is: the tree's own foot. Off either end of a bough there is nothing (World 5's price: one heart, and back on the bough he
  *  left; Easy: back, nothing lost) */
-const GROUND = [340, 2930] as const;
+// (to the level's left edge: the painted garden there stands at the ground's own height, and it held nobody)
+const GROUND = [-80, 2930] as const;
 const PETAL = 34, DECK = 34, BOUGH = 30;
 /** a road runs on this far past the ways at its end, so a step off their outer side lands on it, never at the tree's foot */
 const OUT = 230;
-/** at the left he started under these ends: they reach out past the ground's edge, so a step off drops him clear of it */
+/** at the left he started under these ends: storey 2's reaches out so far (a step off it lands on the first earth), and 4's, 6's and 8's run to the level's edge: nobody falls from up there to the start */
 const OUT_LEFT = 430;
 /** THE LAST CROSSING, along the top bough: the road's end; two high boughs, each a leap 128 px across and 92 up (about where a hop just will not
  *  do: he wants his second jump. By DIRECT-58's hand, version 1, an ordinary hand misses one such leap about 17 times in 100; on Easy a net hangs
@@ -322,7 +323,7 @@ export function build57(s: Setting): { layout: DirectLayout; marks: Marks57 } {
 
   // 4 THE STAIR: hop by hop to the top of it, along the net over the break, and down
   storey('4 the stair', 2050,
-    [[50, 330, 0], [440, 540, 50], [640, 740, 100], [840, 1000, 144], [1450, 1610, 150], [1685, 1765, 80, 'c'], [1840, 2050 + OUT_LEFT, 0]],
+    [[50, 330, 0], [440, 540, 50], [640, 740, 100], [840, 1000, 144], [1450, 1610, 150], [1685, 1765, 80, 'c'], [1840, 2690, 0]],
     [],
     (q) => ({
       nets: [{ ...span(q.x(970), q.x(1470)), top: q.y(150 + NET_OVER), bottom: q.y(20) }],
@@ -341,7 +342,7 @@ export function build57(s: Setting): { layout: DirectLayout; marks: Marks57 } {
     (q) => ({
       props: [{ kind: 'pot', x: q.x(720), floor: q.y(20) }, { kind: 'cup', x: q.x(1530), floor: q.y(-10) }],
       sleepers: [{ x: q.x(1645), floor: q.y(-10), face: q.back }],
-      steam: [{ x: q.x(2100), floor: q.y(0), top: q.y(680), ...(d < 0 ? { flip: true as const } : {}), ...(easy ? { breath: { rest: 3 } } : {}) }],
+      steam: [{ x: q.x(2100), floor: q.y(0), top: q.y(680), ...(d < 0 ? { flip: true as const } : {}) }],
       petals: [...q.pet([380], 90), ...q.hi([790], 110), ...q.hi([1000], 100), ...q.hi([1215], 100), ...q.pet([1200], 100), ...q.pet([1780], 100), { x: q.x(2100), floor: q.y(260), n: 1 }],
       // (the steam's own card, said as he lands on the last bough before the pot: the piece says it 130 px later, and it lay over him on the vine)
       says: [{ x: q.x(1420), text: DARE_TEACH.warmSteam, teach: true, thing: 'warmSteam', band: [q.y(0) - SAY_BAND, q.y(0) + SAY_BAND] }],
@@ -351,7 +352,7 @@ export function build57(s: Setting): { layout: DirectLayout; marks: Marks57 } {
   // 6 THE WATCH: boughs that crumble, or the stair to the lookout's perch, and the lookout on it, asleep at his post; and the HIGH LEAP, met here
   //   first, with a bough close under it (the top bough asks it again, over nothing he likes)
   storey('6 the watch', 2200,
-    [[250, 560, 0], [655, 745, -30, 'c'], [845, 935, -40, 'c'], [1040, 1330, -15], [1458, 1620, 85], [1700, 2200 + OUT_LEFT, 0]],
+    [[250, 560, 0], [655, 745, -30, 'c'], [845, 935, -40, 'c'], [1040, 1330, -15], [1458, 1620, 85], [1700, 2840, 0]],
     // (and the bough hung close under the high leap: a miss lands on it, one hop from where he leapt)
     [[640, 740, 75], [840, 930, 130], [1030, 1290, 175], [1290, 1510, -112]],
     (q) => ({
@@ -382,7 +383,7 @@ export function build57(s: Setting): { layout: DirectLayout; marks: Marks57 } {
         tugs: [{ kind: 'drawer', x: q.x(710), floor: q.y(0), side: q.on, refuse: true, id: 'no' }],
         nets: [{ ...span(q.x(910), q.x(1102)), top: q.y(70), bottom: q.y(-206) }],
         climbs: [{ x: q.x(230), top: q.y(300), bottom: q.y(-12) }],
-        steam: [{ x: q.x(2545), floor: q.y(0), top: q.y(780), breath: { rest: easy ? 3 : 1.6 } }],
+        steam: [{ x: q.x(2545), floor: q.y(0), top: q.y(780), ...(easy ? {} : { breath: { rest: 1.6 } }) }],
         // the trunk itself, hollow at its foot (it lays its own solid): everyone goes on through the arch where the empty chair stands
         backdrops: [{ kind: 'treeArch', x: q.x(1380), floor: q.y(-230) }],
         lights: [{ kind: 'lamp', x: q.x(2466), floor: q.y(0) }],
