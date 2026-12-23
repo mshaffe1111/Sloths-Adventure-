@@ -21,6 +21,17 @@
   /** can he stand at x on p's top: nothing solid fills the 40 px over it */
   const open = (all, p, x) => !all.some((q) => q !== p && !gone(q) && q.type !== 'fragile' && x >= q.x && x <= q.x + q.width && q.y < p.y - 3 && q.y + q.height > p.y - 40);
 
+  /** no floor he has to find with his eyes (World 6, 12-23): `deep` the bottom of a water he swims in, over his head or not to be stood in at all; `trunk` the end of
+   *  a claw's trunk, up out of the picture. Said and counted, not judged */
+  const DEEP = 60;
+  function notAsked(p) {
+    if (p.art === 'claw' && p.y < 0) return 'trunk';
+    const x = p.x + p.width / 2;
+    return (e().openW?.rows ?? []).some((w) => p.x + p.width > w.x0 && p.x < w.x1 && x > w.x0 && x < w.x1 && p.y > w.y + DEEP) ? 'deep' : undefined;
+  }
+  /** its picture is not its block's own but a piece's, and stays when the block is taken away (plankPiece.ts, a water's sand): asked whose drawing begins there */
+  const byPiece = (p) => !!(p.planks || p.hung === 'board' || p.bed);
+
   function list() {
     const g = e(), all = g.platforms, out = [];
     const own = new Set([...(g.paintedPlats ?? []), ...(g.drawPlats ?? [])].map((p) => p.id));
@@ -32,7 +43,7 @@
       const cut = () => {
         if (run.length * 8 >= 24) {
           const a = run[0] - 4, b = run[run.length - 1] + 4, n = Math.max(1, Math.round((b - a) / STRETCH));
-          for (let k = 0; k < n; k++) out.push({ i, id: p.id, x0: a + ((b - a) * k) / n, x1: a + ((b - a) * (k + 1)) / n, y: p.y, px: p.x, w: p.width, h: p.height, type: p.type, style: p.style, art: p.art, tag: p.tag, soft: !!p.soft, listed: own.has(p.id), shut: !!p.broken });
+          for (let k = 0; k < n; k++) out.push({ i, id: p.id, x0: a + ((b - a) * k) / n, x1: a + ((b - a) * (k + 1)) / n, y: p.y, px: p.x, w: p.width, h: p.height, type: p.type, style: p.style, art: p.art, tag: p.tag, soft: !!p.soft, listed: own.has(p.id) && !byPiece(p), shut: !!p.broken, no: notAsked(p) });
         }
         run = [];
       };
@@ -226,7 +237,7 @@
    */
   /** set down as far back on its own line as 700 px, on the side the stage comes from, to walk there; which way he goes then (0: no room to) */
   function back(s) {
-    const g = e(), mid = (s.x0 + s.x1) / 2, on = list().filter((q) => !q.shut && Math.abs(q.y - s.y) <= 1).sort((a, b) => a.x0 - b.x0);
+    const g = e(), mid = (s.x0 + s.x1) / 2, on = list().filter((q) => !q.shut && !q.no && Math.abs(q.y - s.y) <= 1).sort((a, b) => a.x0 - b.x0);
     let a = s.x0, b = s.x1;
     for (let more = true; more; ) { more = false; for (const q of on) if (q.x0 <= b + 2 && q.x1 >= a - 2 && (q.x0 < a || q.x1 > b)) { a = Math.min(a, q.x0); b = Math.max(b, q.x1); more = true; } }
     const from = g.currentStage.exitTotemX >= mid ? Math.max(a + 16, mid - 700) : Math.min(b - 16, mid + 700);
@@ -249,7 +260,7 @@
     if (e().helpAsking) e().answerHelp(false);
     if (e().isPaused) e().resume();
     const g = e(), x = (s.x0 + s.x1) / 2, far = (q) => Math.hypot(Math.max(q.x0 + 12 - x, 0, x - q.x1 + 12), 2 * (q.y - s.y));
-    const at = list().filter((q) => !q.shut && !all.some((z) => z.id === q.id)).sort((a, b) => far(a) - far(b))[0];
+    const at = list().filter((q) => !q.shut && !q.no && !all.some((z) => z.id === q.id)).sort((a, b) => far(a) - far(b))[0];
     if (walk) g.player.hp = g.player.maxHp;
     else if (at) Object.assign(g.player, { x: Math.max(at.x0 + 12, Math.min(at.x1 - 12, x)), y: at.y, vx: 0, vy: 0, facing: x >= g.player.x ? 1 : -1, grounded: true, climbing: false, hanging: false, hp: g.player.maxHp });
     const now = new Map(g.platforms.map((q) => [q.id, q]));
