@@ -4,7 +4,7 @@ Branch `t-eng-w6a`, base 2aefee46341bb50ef3b40d19e34e78059fab1ea7. **Code head: 
 unless it says otherwise; the log is named beside it, in `logs/`. For the level builder: `LEVEL-BUILDER.md`, one page.
 
 ## Worst first
-@@WORST@@
+- **NOT FINISHED: the 530 test files, the play comparison and the last bot runs are still running on this head. Cells that say STILL RUNNING are not results.**
 - **No thumb on glass has played any of this.** The bots say it can be crossed and is fair. Whether it is fun is Matt's to say: `#fixture=clear-gray`, `rings`, `waterlight`.
 - **Held sideways the leaf in the roof is mostly above the picture.** The shaft and the water tell it. A lower leaf would stand in front of the trees he reads.
 - **"Dark he must not cross: 700 px"** in the builder's page is worked out from his speeds, not flown.
@@ -33,22 +33,22 @@ unless it says otherwise; the log is named beside it, in `logs/`. For the level 
 |---|---|---|---|
 | before (ENG-SWIM's log, repeated on the join: 68 of 108 clean) | 79 | | 108 |
 | now, the same old input (3a8d578fc) | 0 | 24 | 108 |
-| now, the phone's touch | 0 | @@B61@@ | @@P61@@ |
+| now, the phone's touch | 0 | STILL RUNNING | STILL RUNNING |
 
 **The lead's question: does the late-jump fix change any live stage's play? No.** It lives in the open-water piece, and no live stage lays open water. 48 live stages have ordinary
 deadly water, whose code is untouched: 2-1 2-2 2-4 2-5 2-7 2-8 2-9 3-2 3-3 3-4 3-5 3-6 3-7 3-8 3-9 4-2 4-3 4-4 4-6 4-7 4-8 5-1 5-2 5-6 6-1 6-2 6-3 6-6 6-7 6-8 7-1 7-3 7-5 7-6 7-7
-7-9 9-1 9-3 9-4 9-5 9-6 9-8 9-9 10-1 10-3 10-6 10-7 10-9. @@PLAY@@
+7-9 9-1 9-3 9-4 9-5 9-6 9-8 9-9 10-1 10-3 10-6 10-7 10-9. STILL RUNNING
 
 ## The proof
 | Check | Result | Log |
 |---|---|---|
 | tsc; generality | clean; PASS, 24 literals, 24 known | |
 | Lock against the base | **3264 of 3264 builds the same, 102/102 stages unchanged** | `lock-597d0d914.txt` |
-| Test files that import a file I touched | @@TESTS@@ | `tests-597d0d914.txt` |
+| Test files that import a file I touched | STILL RUNNING | `tests-597d0d914.txt` |
 | My tests | openWater 16, waterLight 9, ringsUp 8, ringsCard 3, openWaterThumb 3: all pass | |
-| Planted faults | job 2: 7 of 7 red. Job 3: 6 of 6. Job 4: 12 planted, all red in the end; two were green at first (below) | `job*-planted.txt` |
+| Planted faults | job 2: 7 of 7 red. Job 3: 6 of 6. Job 4: 13 planted, all red in the end; two were green at first (below) | `job*-planted.txt` |
 | Drawcheck, 6-60 to 6-64, both shapes | 10 of 10 pass. Him afloat in the light: worst 5.80 of 7.5 screens, 278 of 400 pictures, no gradient, filter or clip a frame | `drawcheck-*.txt` |
-| Bots, seeds 1-12, both settings, phone's touch | @@BOTS@@ | `bots-*-597d0d914.txt` |
+| Bots, seeds 1-12, both settings, phone's touch | STILL RUNNING | `bots-*-597d0d914.txt` |
 | Bots with the skill off | 6-63: 91 put-backs against 28 on the same 27 runs. 6-64: 0 of 18 reach the door | `job3-bots-no-skill.txt` |
 
 **What the planted faults found.** A leap out of the dark had him on the very frame he left the water, because his feet are still under as he takes off. And a leap with a second jump
@@ -79,4 +79,4 @@ All words in the three toys are stand-ins too: `SWIM_WORDS`, `RINGS_WORDS`, `LIG
 - `RealPlay` holds him unhurt unless `safe = false`. A test of anything that hurts passes for nothing without it.
 
 ## Hours
-6:53 AM to @@END@@ ET. The session tool shows me no cost.
+6:53 AM to STILL RUNNING ET. The session tool shows me no cost.
