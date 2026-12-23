@@ -128,7 +128,7 @@ test('the stampede: three herds, a mud bank with a flag between each; the arch i
   const own = (l: { backs: ReadonlyArray<string | object> }, k: 'late' | 'tired') => l.backs.filter((q) => typeof q === 'object' && k in q).length;
   assert.deepEqual([CRUX.normal.lines.length, own(CRUX.normal.lines[1], 'late')], [2, 1]);
   assert.deepEqual([own(SECOND.normal.lines[0], 'late'), own(SECOND.normal.lines[0], 'tired')], [0, 1]);
-  assert.deepEqual([own(THIRD.normal.lines[0], 'late'), own(THIRD.normal.lines[0], 'tired')], [2, 1], 'the third asks for both at once');
+  assert.deepEqual([own(THIRD.normal.lines[0], 'late'), own(THIRD.normal.lines[0], 'tired')], [1, 2], 'the third asks for both at once, and for the tired one twice (the lead, 12-23: harder by looking)');
   for (const q of [SECOND, THIRD]) assert.ok(q.easy.hold >= q.normal.hold && q.easy.gap <= q.normal.gap && q.easy.lines[0].backs.length <= q.normal.lines[0].backs.length && q.easy.lines[0].by <= q.normal.lines[0].by);
   for (const s of SETTINGS) {
     const m = MARKS_63[s], rings = all(s, 'rings').filter((q) => q.at === 'herd');

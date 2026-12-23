@@ -68,11 +68,12 @@ export const SECOND = {
   normal: { hold: 3.2, gap: 100, lines: [{ backs: ['turtle', 'manatee', { who: 'calf', tired: 1.8, gap: 66 }, { who: 'manatee', gap: 66 }, { who: 'manatee', gap: 126 }], by: 640 }] },
   easy: { hold: 4.4, gap: 84, lines: [{ backs: ['turtle', 'manatee', 'calf', 'manatee', 'manatee'], by: 480 }] },
 } as const satisfies Record<Setting, Omit<HerdRow, 'x'>>;
-/** the third, past another: nothing new in it, everything at once (the lead, 12-23): two late calves, a tired one, the otter, and the last of them breathes in. (Ten backs were over the 2,300 standing still) */
+/** the third, past another: nothing new in it, everything at once (the lead, 12-23): a late calf, then two that are going under already as he comes, the calf and a shell, a manatee to
+ *  rest on between; the otter; and the last of them breathes in. Harder by looking: the shared hand, a child's, misses 55 crossings in 100 here and 13 in the second herd */
 export const THIRD = {
   normal: { hold: 3.2, gap: 60, lines: [{ by: 270, backs: [
-    'manatee', { who: 'calf', late: 1.2, hold: 2.4, gap: 124 }, { who: 'turtle', gap: 140, hold: 2.6 }, { who: 'calf', tired: 1.7, gap: 66 }, { who: 'manatee', gap: 66 },
-    { who: 'calf', late: 1.2, hold: 2.4, gap: 124 }, { who: 'manatee', gap: 140 }, { who: 'manatee', gap: 126 }] }] },
+    'manatee', { who: 'calf', late: 1.2, hold: 2.4, gap: 124 }, { who: 'turtle', gap: 140, hold: 2.6 }, { who: 'calf', tired: 1.6, gap: 66 }, { who: 'manatee', gap: 66 },
+    { who: 'turtle', tired: 1.6, gap: 66 }, { who: 'manatee', gap: 66 }, { who: 'manatee', gap: 126 }] }] },
   easy: { hold: 4.4, gap: 60, lines: [{ by: 270, backs: ['manatee', 'calf', 'turtle', 'calf', 'manatee', 'calf', 'manatee', 'manatee'] }] },
 } as const satisfies Record<Setting, Omit<HerdRow, 'x'>>;
 const TAU = Math.PI * 2;
@@ -177,7 +178,7 @@ function lay63(s: Setting): { layout: DirectLayout; marks: Marks63 } {
   // (on the dry root, half way: at the first turtle Dot's yawn is still up, and it stays its whole reading time)
   say(x - 140, LINES_63.turtle, { story: undefined, warn: true });
   { const o = bough(x + 70, x + 390, 160); for (const k of easy ? [0.5] : [0.2, 0.8]) b.petals.push(petal(o.x0 + (o.x1 - o.x0) * k, 160)); }
-  top = 84; // (under the bough)
+  top = 56; // (under the bough: low enough for a hop to reach, flowerReach.test.ts)
   backs({ who: 'turtle', g: 84, hold: 2.5 }, { who: 'calf', g: 78, by: 80 }, { who: 'turtle', g: 96, hold: 2.3 });
   top = 118;
   x += E(84); shore();
@@ -195,7 +196,7 @@ function lay63(s: Setting): { layout: DirectLayout; marks: Marks63 } {
   for (const k of [0.2, 0.45, 0.7]) b.petals.push(petal(x + 330 * k, 0, 266 - 130 * k * k));
   { w.roots = [{ x0: x, x1: x + BAR.w, up: BAR.up }]; x += 330; w.roots = [...w.roots, { x0: x, x1: x + 170, up: 60 }]; x += 170; }
   const a = x, hi = [bough(a + 66, a + 270, 146), bough(a + 270 + E(104), a + 374 + E(104), 250), bough(a + 374 + E(204), a + 478 + E(204), 350)];
-  top = 84;
+  top = 56;
   // (this calf lies still: one that drifted off from a turtle gave a late thumb no moment to hop, ENG-BOTS2's slow children at x 6323, 12-23)
   if (easy) x += 16; // (the high road over it keeps its place over the heron on both settings)
   backs({ who: 'turtle', g: 104, hold: 2.5 }, { who: 'calf', g: 110 }, { who: 'turtle', g: 110, hold: 2.4 });
@@ -274,14 +275,14 @@ function lay63(s: Setting): { layout: DirectLayout; marks: Marks63 } {
   b.rings.push({ at: 'herd', herd: 2, x0: mud1.x1 + 20, x1: mud.x0 - 20, up: 'otter', from: 400 }, { at: 'herd', herd: 3, x0: mud.x1 + 20, x1: x - 20, up: 'otter', from: 400 });
   // (one petal, at its far end: a row under it drew him down off the root into the foam; the lead, 12-23)
   for (const c of crux.plan.arches) b.petals.push(petal(c.x1 - 24, 0, 96));
-  for (const [d, u] of [[60, 180], [30, 240], [-10, 290]]) b.petals.push(petal(x - third.plan.gap - d, 0, u));
+  for (const [d, u] of [[70, 240], [30, 270], [-10, 300]]) b.petals.push(petal(x - third.plan.gap - d, 0, u));
   say(mud.x1, LINES_63.breath, { story: undefined, warn: true, on: BREATHES, unless: LIFTED });
 
   // 9 FIVE YAWNS, and the calf, late
   beat('9 five yawns');
   // (the way to the door turns him back once, over the water, in sight of them: up the step by the wall, back to the hung board (out of any jump from the bank: DOUBLE), and up. Whoever ran straight on was
   //  at the door before the calf had yawned, 12-23)
-  // (the step narrow and 70 px off the board: from it he comes down on the board's near half. Nearer, he landed past its middle, ran off its far end and went round again, one run in 360; 12-23)
+  // (the step narrow and 70 px off the board: from it he comes down on the board's near half. Nearer, he landed past its middle, ran off its far end and went round again, one run in 360; 12-23. 474 is no accident: at 482 a child on Easy no longer gets up onto it from the step)
   const over = bank(430, HIGH.bank, { flag: 40 }), step = bank(60, 330), back = bough(over.x0 + 60, over.x0 + 360, 474);
   b.petals.push(petal((back.x1 + step.x0) / 2, back.up, 60), petal((back.x1 + step.x1) / 2 + 20, HIGH.ridge, 50));
   say(over.x0, LINES_63.calf, { on: HERD_YAWNED, passX: step.x1 + 120 }); // (gone by the ridge: never over the door)
