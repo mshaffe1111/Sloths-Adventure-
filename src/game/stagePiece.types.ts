@@ -285,6 +285,8 @@ export interface StagePiece {
    * it does. While any piece carries him no life is lost and no fall sets him back (the engine, carryPieces)
    */
   carry?(host: PieceHost): boolean;
+  /** while a piece carries him: it lays the picture's top left corner (world px) after the view has eased on, or leaves it (ENG-W6LEAF: pieces/greatBirdPiece.ts) */
+  layView?(host: PieceHost, cam: { x: number; y: number }): void;
   /**
    * draws HIM this frame in a pose of this piece's own (4-7's moss: his painted slide frames turned to the slope, pieces/mossPiece.ts), in
    * place of the standard hero: true when it drew him. Asked where the engine draws him, after a kit's own poses; the first piece that
