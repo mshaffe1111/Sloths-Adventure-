@@ -58,6 +58,9 @@ test('clear water never has the gray\'s ink over it: gone within half a second o
 test('a paper bird: refused without its breath or too wide; it holds always the same long, flies up and away, and is never in colour', () => {
   const cfg = threadFixtureLevel(STROKE_TOY), lay = strokeToyLayout('normal'), bad = (q: object) => () => layDirect(cfg, { ...lay, stroke: { ...lay.stroke!, roots: [...lay.stroke!.roots!, { x0: 1000, x1: 1120, y: 3000, look: 'heron', ...q }] as never } }, 'normal');
   assert.throws(bad({}), /holds for ever/); assert.throws(bad({ creak: 1.2, x1: 1300 }), /300 px wide/); assert.doesNotThrow(bad({ creak: 1.2 }));
+  // (a line may wait on the first one getting up, and only where there is one)
+  const says = (roots: unknown) => () => layDirect(cfg, { ...lay, stroke: { ...lay.stroke!, roots: roots as never }, beats: lay.beats.map((b) => ({ ...b, says: [{ x: 420, text: 'It flew off.', on: BIRD_UP }] })) } as never, 'normal');
+  assert.doesNotThrow(says(lay.stroke!.roots)); assert.throws(says(lay.stroke!.roots!.filter((r) => r.look !== 'heron')), /heron:up/);
   const f = { id: 7, hold: 1.2, fragileTimer: undefined, broken: false } as never as Platform;
   assert.equal(birdNow(f, 5).breath, 0);
   f.fragileTimer = 0.6; assert.ok(Math.abs(birdNow(f, 5).breath - 0.5) < 1e-9 && Number.isNaN(birdNow(f, 5).flown));
@@ -72,17 +75,23 @@ test('a fall from the paper birds puts him back on the ground he left for them; 
   const at = (x: number, y: number) => ({ x, y, grounded: true }), Y = birds[0].y, low = R.roots.find((q) => q.y === Y + 200)!, k = new PaperBirds(R.roots, st.platforms, R.climbs), step = (x: number, y: number) => k.step(at(x, y), st.platforms, (n) => said.push(n));
   assert.equal(k.birds.length, 3);
   assert.deepEqual(k.birds.map((b) => b.dir), [-1, -1, -1], 'all look the way he goes');
+  // (he leaves it from its very rim)
   assert.equal(step(birds[2].x1 + 120, Y), null);
+  const ledge = R.roots.find((q) => q.y === Y && q.x0 > birds[2].x1)!;
+  assert.equal(step(ledge.x0 + 4, Y), null);
   for (const b of [...birds].reverse()) assert.equal(step((b.x0 + b.x1) / 2, b.y), null, 'on a bird');
   const back = step(birds[1].x0, low.y);
-  assert.ok(back && back.y === Y && back.x > birds[2].x1 + 30, 'back on the ledge he came from, clear of its rim');
+  assert.ok(back && back.y === Y && back.x >= ledge.x0 + 30, 'back on the ledge he came from, clear of its rim');
   assert.equal(step(birds[0].x0 - 120, Y), null, 'over them');
+  // (off a bird's back any lower floor is a fall, however far he flew; and once he is over, a way down is only a way down)
+  const wide = { x: -900, y: low.y, width: 300, height: 26, type: 'solid', id: 9001 } as Platform, far0 = [...st.platforms, wide];
+  assert.equal(k.step(at(-700, low.y), far0), null, 'he walked down there');
+  step(ledge.x0 + 60, Y); step(birds[1].x0 + 9, birds[1].y); assert.ok(k.step(at(-700, low.y), far0), 'he flew there off a bird');
   k.birds[1].floor.broken = true; step(birds[0].x0 - 120, Y); step(birds[0].x0 - 120, Y);
   assert.deepEqual(said, [BIRD_UP], 'said once');
   // (far under the birds he falls from something else: a liana, two storeys down)
   const far = R.roots.filter((q) => q.y > low.y + 300 && q.x0 < 900 && q.x1 > 700).sort((a, b) => a.y - b.y);
-  step((far[0].x0 + far[0].x1) / 2, far[0].y);
-  for (const q of far.slice(1)) assert.equal(step((q.x0 + q.x1) / 2, q.y), null, `${q.y}`);
+  for (const q of far) assert.equal(step((q.x0 + q.x1) / 2, q.y), null, `${q.y}`);
   assert.equal(st.platforms.filter((p) => p.flies).length, 3);
 });
 
@@ -212,14 +221,19 @@ test('it asks nothing of him: he is never moved, hurt or held, on either setting
 test('the look back: the card waits for it, under 8 s, and a tap ends it at once', () => {
   assert.ok(lookBackSecs < 8, `${lookBackSecs}`);
   assert.ok(LOOK_BACK.line >= 4 && LOOK_BACK.line <= 5, 'the lead: 4 to 5 s');
+  const doc = (globalThis as unknown as { document: { documentElement: { dataset: Record<string, string> } } }).document.documentElement.dataset;
   for (const tap of [false, true]) {
     const p = hero(200, 3980), h = host(p), q = new StrokePiece(ROW, WORLD);
     for (let i = 0; i < 60; i++) { p.x += 9; q.step(DT, h); }
     assert.equal(q.exitHolds(), false);
-    q.exit(h);
+    let hushed = 0;
+    q.exit({ ...h, hush: () => void hushed++ } as PieceHost);
+    assert.ok(hushed === 1 && doc.lookBack === '1', 'no line over it, and the bar and the hearts away');
     let n = 0;
     while (q.exitHolds() && n < 999) { q.step(DT, h); if (tap && ++n === 20) q.skip(); else if (!tap) n++; }
     assert.ok(tap ? n === 20 : n * DT >= lookBackSecs - 0.05 && n * DT < lookBackSecs + 0.3, `${n}`); // (the picture is made a part a step first)
+    q.step(DT, h);
+    assert.equal(doc.lookBack, undefined, 'and back');
   }
 });
 test('what it holds: the paper under 2 MB, his line 21 KB, the picture nothing until the door', () => {
@@ -272,9 +286,9 @@ test('any piece asks one question and is drawn in ink or in colour, and stands i
   assert.ok(turns >= 3 && both >= turns / 2, `${both} of ${turns} looks changed both`);
   const last = [a.sum, b.sum];
   for (let i = 0; i < 60; i++) two();
-  const still = [a.sum, b.sum];
+  const still = [a.sum, b.sum], looks = (others as unknown as { turn: number }).turn;
   for (let i = 0; i < 30; i++) two();
-  assert.deepEqual([a.sum, b.sum], still, `he stands: nothing is made (${last})`);
+  assert.deepEqual([a.sum, b.sum, (others as unknown as { turn: number }).turn], [...still, looks], `he stands: nothing is made, the paper is not looked at (${last})`);
   for (let i = 0; i < 40; i++) q.step(DT, h);
   others.step(DT, true);
   assert.ok(!a.mix && !b.mix, 'long out of the view: let go');
