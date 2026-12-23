@@ -13,7 +13,7 @@ on is in the log's name, in `logs/`. Between e7125abd8 and the code head only dr
 - **No test holds the light's shape or the bed under it.** They are judged by eye, from the stills. The tests hold the rule, the widths at the surface and the drawing rules.
 - **After a put-back, a card moving off his feet is shown by a test, not by a still**: no card was up in the runs I shot.
 - **The plain-hop losses are the game's own.** These bots miss about 9 in 100 hops of 76 to 86 px over any drop, wet or dry. Gray now matches that. It is not lower.
-- I read the lead's 7:23 and 7:50 messages only at 8:17. His points are in, later than they should have been.
+- I read the lead's 7:23 and 7:50 messages only at 8:17. The lead's points are in, later than they should have been.
 - Commit cf08a586c was pushed with one test red (my own new card test). 597d0d914, minutes later, is green.
 
 ## What it is
