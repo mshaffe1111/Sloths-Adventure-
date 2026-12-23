@@ -89,7 +89,7 @@ import { stageMade } from './creatureAnim.ts';
 import { revealSet, setBackdropStage } from './paintedBackdrops.ts';
 import { lightBackdrop, MOOD_LOOK } from './w5LightLook.ts'; // (ENG-LIGHT)
 import { lightByOf, lightStem } from './w5LightRow.ts';
-import { airTone, deepTone, drawGapMist, dropFloor, dropMist, dropSpans, gapLight, mistHides } from './w5GapMist.ts';
+import { deepTone, drawGapMist, dropFloor, dropMist, dropSpans, gapLight, hazeBank, mistHides } from './w5GapMist.ts';
 import { polishEnabled, polishTier, setPolishTier, pskip, rigFor, drawGroundShadow, topRun, drawBackGlow, drawLit, drawBloom, type Rig } from './polish.ts';
 import { setSceneSeed, rollSceneSeed, getSceneSeed } from './sceneSeed.ts';
 import { drawEagleSprite } from './eagleSprite.ts';
@@ -9786,7 +9786,7 @@ export class GameEngine {
       }
       // (behind a great tree's solid trunk nothing of the backdrop or its light can show: they are cut to what is open beside it. Upright the
       //  trunk is most of the view, and the forest under it was a third of 5-7's frame. Not while the view shakes, as above. ENG-W5G)
-      setBankCuts(this.bankCuts()?.map(([a, b]) => [a - this.camera.x + shakeX, b - this.camera.x + shakeX] as const) ?? null, this.currentStage.boughMist ? airTone(gapLight(this.currentStage, this.w5?.lightDrawn) ?? { a: 'evening', b: 'evening', k: 0 }) : null);
+      setBankCuts(this.bankCuts()?.map(([a, b]) => [a - this.camera.x + shakeX, b - this.camera.x + shakeX] as const) ?? null, this.currentStage.boughMist ? hazeBank(gapLight(this.currentStage, this.w5?.lightDrawn) ?? { a: 'evening', b: 'evening', k: 0 }) : null);
       setBackdropHidden(still ? this.behindTrunk(wallView, dpr * this.zoom) : null);
       renderScenery(ctx, world.id, this.camera.x - shakeX, this.camera.y - shakeY, vw, vh, this.gameTime, this.quality > 0, stripVh);
       setBackdropStop(Infinity);
