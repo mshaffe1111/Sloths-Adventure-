@@ -31,7 +31,7 @@ const under = (up: number) => up - CLAW_THICK;
 /** the lead's words for 6-2, verbatim (reference/handoffs/briefs-1223/direct-62.txt and his GO, 12-23): the one place a test holds them */
 const WORDS: Record<keyof typeof LINE_IDS_62, string> = {
   under: 'Hold down on the pale ones. Roll under!', up: 'Flick up. Back on top.', round: 'Keep going. Right round the end.',
-  stroll: "He's just walking. Under us. In step with us.", fruit: "He's hungry. Knock it in.", inch: 'That was close to my good foot.',
+  jack: "Was that ours? It didn't come down.", stroll: "He's just walking. Under us. In step with us.", fruit: "He's hungry. Knock it in.", inch: 'That was close to my good foot.',
   cross: "He's had nothing since the last one. He's counting.", sorry: 'He said excuse me. Why is that worse?',
 };
 

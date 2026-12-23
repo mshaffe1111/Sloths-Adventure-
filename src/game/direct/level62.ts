@@ -18,10 +18,11 @@
  */
 import type { Beat, DirectLayout, DirectLevel, Setting } from './lay.ts';
 import { V_MOMENTS } from '../theV.ts';
+import { JACK_UP } from '../jackfruit.ts';
 import { DOT_LINES } from '../dotLinesData.ts';
 
 /** the level's lines by their dotLinesData id (the lead's words, 12-23: a change is a text edit in that one row) */
-export const LINE_IDS_62 = { under: 'say.6-2.under', up: 'say.6-2.up', round: 'say.6-2.round', stroll: 'say.6-2.stroll', fruit: 'say.6-2.fruit', inch: 'say.6-2.inch', cross: 'say.6-2.cross', sorry: 'say.6-2.sorry' } as const;
+export const LINE_IDS_62 = { under: 'say.6-2.under', up: 'say.6-2.up', round: 'say.6-2.round', jack: 'say.6-2.jack', stroll: 'say.6-2.stroll', fruit: 'say.6-2.fruit', inch: 'say.6-2.inch', cross: 'say.6-2.cross', sorry: 'say.6-2.sorry' } as const;
 const line = (id: string): string => {
   const r = DOT_LINES.find((q) => q[0] === id);
   if (!r?.[5]) throw new Error(`6-2: no line '${id}' in dotLinesData.ts`);
@@ -36,6 +37,8 @@ export const REACH = 52, WET = 22, DRY = 70;
 /** a claw root's top: `SHORT`, the spear stops an inch under his toes if he hangs still, and has him if he creeps; `CLEAR`, a hand higher, it falls short
  *  even as he creeps; a stump on one, taller than any jump of his (px) */
 export const SHORT = 172, CLEAR = 192, STUMP = 300;
+/** the last bank, a vine's climb over the water (px) */
+export const TOP_BANK = 336;
 /** a petal floats this far over its floor (lay.ts PETAL_UP) */
 const PETAL = 34;
 const Y = (up: number): number => WATER - up;
@@ -88,6 +91,8 @@ export function build62(s: Setting, from = 1, to = 10): { layout: DirectLayout; 
   };
   /** a root that is an inch short on Normal and out of his reach on Easy: there only the heart, the long one and the crux ask him to be still */
   const kind = easy ? CLEAR : SHORT;
+  /** pictures standing in the beat's last gray, behind him: nothing in them touches him */
+  const dress = (d: NonNullable<NonNullable<Beat['water']>[number]['dress']>) => { const w = b.water!.at(-1)!; b.water![b.water!.length - 1] = { ...w, dress: d }; };
   const on = (n: number): boolean => n >= from && n <= to;
 
   if (from > 1) { beat('0 the near bank'); bank(420, 66); }
@@ -98,19 +103,23 @@ export function build62(s: Setting, from = 1, to = 10): { layout: DirectLayout; 
     const a = bank(480, 66); petal(a[0] + 330, 66);
     const x0 = x;
     const one = claw(60, 680, 134, { from: 'left', stumps: [[240, 320]], trunk: [470, 640], name: 'one' }); petal(one[0] + 110, 134);
-    b.says!.push({ x: a[1] - 170, text: LINES_62.under, teach: true, warn: true, passX: one[0] + 330 }, { x: one[0] + 180, text: LINES_62.up, teach: true, passX: one[0] + 470 });
+    b.says!.push({ x: a[1] - 170, text: LINES_62.under, teach: true, warn: true, does: 'claw-under', passX: one[0] + 330 }, { x: one[0] + 180, text: LINES_62.up, teach: true, does: 'claw-up', passX: one[1] + 240 });
     const two = claw(60, 700, 160, { trunk: [170, 350], stumps: [[430, 510], [580, 654]], knob: true, name: 'two' }); petal(two[0] + 80, 160);
-    b.says!.push({ x: two[0] + 200, text: LINES_62.round, teach: true, passX: two[1] + 10 });
+    b.says!.push({ x: two[0] + 200, text: LINES_62.round, teach: true, does: 'claw-round', passX: two[1] + 10 });
     x += 80;
-    b.water!.push({ kind: 'clear', x0, x1: x, y: WATER, bed: BED, petals: [[x0 + 420, WATER + 120], [x0 + 900, WATER + 90]] });
+    b.water!.push({ kind: 'clear', x0, x1: x, y: WATER, bed: BED, fish: 9, dress: [{ n: 'root-arch', x: x0 + 640, b: BED + 6, w: 430 }, { n: 'cattails', x: x0 + 1180, b: WATER + 74, w: 90 }], petals: [[x0 + 420, WATER + 120], [x0 + 900, WATER + 90]] });
     b.floors!.push({ x0, x1: x, y: BED });
     const c = bank(220, 66); flag(c[0] + 100, 66);
   }
 
   if (on(2)) {
     beat('2 the jackfruit');
-    const a = bank(430, 66); petal(a[0] + 60, 66); petal(a[0] + 350, 66, 90);
-    bank(240, 110); petal(x - 60, 110, 90); flag(x - 150, 110);
+    const a = bank(430, 66); petal(a[0] + 350, 66, 90);
+    b.jackfruit = [{ x: a[0] + 150, floor: Y(66), way: 'up' }];
+    b.says!.push({ x: a[0], text: LINES_62.jack, story: 'Dot', on: JACK_UP });
+    const c = bank(280, 118); petal(c[0] + 170, 118, 90); flag(c[0] + 90, 118);
+    // (room to have read her line and laughed, before the gray says anything)
+    const d = bank(270, 96); petal(d[0] + 160, 96);
   }
 
   if (on(3)) {
@@ -121,7 +130,7 @@ export function build62(s: Setting, from = 1, to = 10): { layout: DirectLayout; 
     // (from here every hop is another length, and each lands on less)
     const c = root(82, 250, DRY + 0); petal(c[0] + 150, DRY);
     root(112, 180, 66); const e = root(136, 210, DRY); petal(e[0] + 120, DRY); root(96, 130, 66);
-    shut(118, 66);
+    shut(118, 66); dress([{ n: 'cattails', x: a[1] + 40, b: WATER + 52, w: 104 }, { n: 'cattails', x: c[1] + 62, b: WATER + 60, w: 130, flip: true }, { n: 'cattails', x: e[0] - 74, b: WATER + 50, w: 112 }]);
   }
 
   if (on(4)) {
@@ -134,7 +143,7 @@ export function build62(s: Setting, from = 1, to = 10): { layout: DirectLayout; 
     // (the third: mud under its last strides only, so he crosses the wet part between two pokes)
     const last = root(82, 270, 20, 'last'); petal(last[1] - 40, 20); petal(bare[0] + 125, 26);
     gray!.v = { mud: [{ x0: half[0] + 180, x1: half[1] }, { x0: last[1] - 80, x1: last[1] }] };
-    shut(82, 66);
+    shut(82, 66); dress([{ n: 'reed-hide', x: half[1] - 30, b: WATER + 26, w: 210 }, { n: 'reed-hide', x: last[1] + 20, b: WATER + 26, w: 170, flip: true }]);
   }
 
   if (on(5)) {
@@ -194,7 +203,8 @@ export function build62(s: Setting, from = 1, to = 10): { layout: DirectLayout; 
     petal(c[0] + 60, kind);
     const z = root(70, 230, 24); petal(z[1] - 30, 24);
     gray!.v = { cross: [c0, c[0] + 200], mud: [{ x0: m[1] - 80, x1: m[1] }] };
-    shut(88, 66);
+    // (a landing stage stood here once: its posts are all that is left)
+    shut(88, 66); dress([[a[0] - 44, 78], [a[1] + 46, 66], [m[0] - 42, 84], [d[1] + 24, 70], [c[0] + 330, 76], [c[0] + 520, 62]].map(([px, w], i) => ({ n: 'mooring-post' as const, x: px, b: WATER + 42 + (i % 3) * 9, w, ...(i % 2 ? { flip: true } : {}) })));
   }
 
   if (on(9)) {
@@ -202,6 +212,8 @@ export function build62(s: Setting, from = 1, to = 10): { layout: DirectLayout; 
     beat('9 the crux');
     const f = bank(320, 90); flag(f[0] + 285, 90); petal(f[0] + 120, 90);
     open(); marks.crux = x;
+    // (upright, one slow look along it from the flag: over, beneath, the fruit, and where he can rest past it)
+    b.lookAlong = [{ at: f[0] + 285, floor: Y(90), path: [[x + 330, Y(150)], [x + 830, Y(170)]] }];
     claw(90, 620, SHORT, { from: 'left', trunk: [180, 360], stumps: [[460, 574]], knob: true, name: 'crux1' });
     petal(marks.crux + 180, SHORT); marks.fruit.push(x + 42);
     const two = claw(84, 960, SHORT + 8, { trunk: [210, 420], stumps: [[456, 580], [700, 780], [816, 914]], knob: true, name: 'crux2' });
@@ -215,12 +227,14 @@ export function build62(s: Setting, from = 1, to = 10): { layout: DirectLayout; 
   if (on(10)) {
     beat('10 excuse me');
     // (the spear comes up beside his ear with the last fruit on it, sinks; then her line. The flag stands past it)
-    const f = bank(400, 66); flag(f[0] + 105, 66); petal(f[0] + 330, 66);
+    const f = bank(230, 66); flag(f[0] + 105, 66);
     if (on(9)) b.says!.push({ x: f[0], text: LINES_62.sorry, story: 'Dot', on: V_MOMENTS.gives });
-    const n = bank(360, 100); petal(n[0] + 90, 100); petal(n[0] + 310, 100, 90); petal(f[0] + 200, 66);
+    // (a vine up the bank's face, right there: he is climbing beside it while the spear comes up, and nobody has to be told to wait)
+    b.climbs = [{ x: f[1] + 24, top: Y(TOP_BANK), bottom: Y(66) }];
+    const n = bank(440, TOP_BANK); petal(n[0] + 110, TOP_BANK); petal(n[0] + 390, TOP_BANK, 90);
     // (Meeca's letter, in plain sight past the cough, until 6-7 ships and takes it: a keepsake can always be found. The lead, 12-23)
-    b.finds = [{ id: 'w6_note', x: n[0] + 230, floor: Y(100) }];
-    const z = bank(840, 130); for (const dx of [90, 260, 420]) petal(z[0] + dx, 130, dx === 260 ? 90 : PETAL);
+    b.finds = [{ id: 'w6_note', x: n[0] + 260, floor: Y(TOP_BANK) }];
+    const z = bank(840, TOP_BANK + 40); for (const dx of [90, 260, 420]) petal(z[0] + dx, TOP_BANK + 40, dx === 260 ? 90 : PETAL);
   }
 
   // (Easy's hearts by the flags: on the side of each where no petal is)
