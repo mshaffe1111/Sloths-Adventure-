@@ -1,6 +1,6 @@
 # ENG-LIGHT: the light of World 5 by his x (gold, dusk, lamps, evening, moon; hall and candles on stand-in backdrops)
 
-**THE DROPS OF 5-5 TO 5-9, 12-23, 11:47 AM ET: code head 9f67f7f8e63d5e92b274ef754ff0bed9650a3be5, the last hash for release B, with ENG-W5JOIN.**
+**THE DROPS OF 5-5 TO 5-9, 12-23, 11:39 AM ET: code head 9f67f7f8e63d5e92b274ef754ff0bed9650a3be5, the last hash for release B, with ENG-W5JOIN.**
 Why: over a drop the painted bank, then the far meadow, read as ground to step on; then my own haze over it read as a flat floor.
 - **Now** (only on levels with `boughMist: true` in their data): two uneven banks of cloud that go down into the hour's violet, one behind the
   trees, one before their feet (`w5GapMist.ts` hazeBank, `scenery.ts` layHaze); the near garden slopes off at a drop (`slope`); a narrow ledge
