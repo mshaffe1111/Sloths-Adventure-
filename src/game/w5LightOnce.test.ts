@@ -44,6 +44,19 @@ test('the wash and the vignette under it are one picture on the screen, made aga
   assert.deepEqual(t.draws(), ['fill']);
 });
 
+test('at rest the wash is laid pixel for pixel at the size of the screen, not stretched over it each frame; while the light passes it is stretched, as before', () => {
+  const vig = { pic: canvas() as unknown as HTMLCanvasElement, key: 'still' }, s = screen(), k = 1.5;
+  Object.assign(s.ctx, { getTransform: () => ({ a: k, b: 0, c: 0, d: k, e: 0, f: 0 }) });
+  const laid = (m = mix()) => { const n = s.draws().length; drawLightRow(s.ctx, VW, VH, m, 1, [], { x: 0, y: 0 }, vig); const d = s.draws().slice(n); assert.equal(d.length, 1); return d[0]; };
+  const full = `drawImage:${Math.round(VW * k)}x${Math.round(VH * k)}`;
+  const seen = Array.from({ length: 8 }, () => laid());
+  assert.notEqual(seen[0], full);
+  assert.deepEqual(seen.slice(4), Array(4).fill(full));
+  assert.equal(bakes(() => laid()) - 1, 0, 'kept');
+  // (every frame another light: never one made for a single frame)
+  for (let i = 1; i <= 10; i++) assert.notEqual(laid(mix(i / 32)), full);
+});
+
 test("the sun's glow and its three beams are one picture on the screen, composed a few times a second and when the sun sinks", () => {
   const s = screen(), at = (t: number, k = 0) => drawLightBehind(s.ctx, VW, VH, mix(k), t);
   at(10);
