@@ -25,6 +25,7 @@ import { fallbackSafeArea, lawRects, placeBubble, pokeyRect, softAhead, placeSpe
 import { mayBeSaid, speakerFault, speakerOn, SPEAKER_WAIT } from './speaker.ts';
 import { BUTLER_TOY, butlerToyLayout } from './direct/rudeHarness.ts';
 import { POUR } from './w5Rude.ts';
+import { RINGS_TOY, ringsToyLayout } from './direct/ringsHarness.ts'; // (ENG-W6LIGHTS)
 import { VOICE_ROW as R, VOICE_TOY, voiceToyLayout } from './direct/voiceHarness.ts';
 
 const VIEW = { x0: 1000, x1: 1390, y0: 400, y1: 1000 };
@@ -194,9 +195,39 @@ test('the maker: the toy passes the level check; his line without him, too far f
     f(L);
     layDirect(threadFixtureLevel(VOICE_TOY), L, 'normal');
   };
-  assert.throws(bad((L) => { for (const b of L.beats) delete b.trayButlers; }), /the Butler's, and this level has none/);
+  assert.throws(bad((L) => { for (const b of L.beats) delete b.butlers2; }), /the Butler's, and this level has none/);
   assert.throws(bad((L) => { L.beats[1].says![0].x = 3200; }), /never comes onto an upright screen/);
   assert.throws(bad((L) => { L.beats[0].says![0].teach = true; }), /a lesson or a warning is Dot's/);
-  assert.throws(bad((L) => { L.beats[0].trayButlers![0].floor = 700; }), /has no floor under him/);
+  assert.throws(bad((L) => { (L.beats[0].butlers2![0] as { floor: number }).floor = 700; }), /the butler with the cup at 1500: where he offers: no floor at 700/);
   assert.equal(speakerFault({ x: 100, story: 'Pokey' }, []), null);
+});
+
+// ── Flicker and an Otter (World 6, ENG-W6LIGHTS). Flicker's own lines on the real engine: fireflies.test.ts ──
+test("an Otter's line: refused where no otter is laid, and as a lesson; said once, in his name, only while his piece shows him on the screen", () => {
+  assert.match(speakerFault({ x: 100, story: 'Otter' }, []) ?? '', /this level has none/);
+  assert.equal(speakerFault({ x: 100, story: 'Otter' }, [], { otter: true }), null);
+  assert.match(speakerFault({ x: 100, story: 'Otter', teach: true }, [], { otter: true }) ?? '', /a lesson or a warning is Dot's/);
+  assert.match(speakerFault({ x: 100, story: 'Flicker' }, []) ?? '', /he is not on this level/);
+  assert.equal(speakerFault({ x: 100, story: 'Flicker', warn: true }, [], { flicker: true }), null, 'where Dot is away a warning may be his');
+  const text = "This one's off.";
+  const lay = (s: 'normal' | 'easy') => { const L = ringsToyLayout(s); L.beats[1].says = [{ x: L.beats[1].x0 + 60, text, story: 'Otter' }]; return L; };
+  setDifficulty('normal');
+  DIRECT_LEVELS[RINGS_TOY] = { id: RINGS_TOY, layouts: [{ normal: lay('normal'), easy: lay('easy') }] };
+  try {
+    withFixtureConfig(threadFixtureLevel(RINGS_TOY), () => {
+      const x0 = lay('normal').beats[1].x0;
+      for (const shown of [false, true]) {
+        const r = new RealPlay(RINGS_TOY, 1), face: GuideW5 = { kind: 'otter', x: x0 + 300, y: 700 }, e = r.e as unknown as { pieces: unknown[] };
+        // (as his piece will list him, stagePiece.types.ts guideThings; beside another piece that lists one)
+        e.pieces.push({ kind: 'planted', layers: [], step() {}, guideThings: [{ kind: 'flicker', x: 0, y: 0 }] }, { kind: 'planted', layers: [], step() {}, guideThings: shown ? [face] : [] });
+        r.p.x = x0 + 90; r.p.y = 765;
+        // (the camera does not run on this row headless: it is put on him)
+        (r.e as unknown as { camera: { x: number } }).camera.x = x0 - 100;
+        for (let i = 0; i < 40; i++) r.frame({});
+        const his = r.said.filter((l) => l.text === text);
+        assert.deepEqual(his.map((l) => l.o?.who), shown ? ['Otter'] : [], shown ? 'he is there: said once, as his' : 'nobody there: not said');
+      }
+    });
+  } finally { delete DIRECT_LEVELS[RINGS_TOY]; }
+  assert.equal(engineGuideLine(text, RINGS_TOY, { dot: false, who: 'Otter', laid: true })?.who, 'Otter');
 });

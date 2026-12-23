@@ -10,13 +10,15 @@ import { sound } from '../audio.ts';
 import { drawOpenSwim, swimAtlasReady } from '../heroSwim.ts';
 import { drawHeroSloth } from '../vectorArt.ts';
 import { GRAY_UNDER, graySwum, MUD, mudStart, mudStep, OPEN_FEEL, poolOf, swimView, type OpenWaterRow } from '../openWater.ts';
-import { drawBankToes, drawClearBed, drawClearBody, drawSand, drawClearFront, drawGray, drawCones, drawDeep, drawGrayBody, drawMud, drawPatchTop, snapWater, warmDeep, stamp, warmOpenWater, type Bed, type LampOn } from '../openWaterArt.ts';
+import { drawFx } from '../bossFx.ts';
+import { skyHour } from '../skyHours.ts';
+import { drawBankToes, drawClearBed, drawClearBody, drawSand, drawClearFront, drawGray, drawCones, drawDeep, drawGrayBody, drawMud, drawMudEnds, drawPatchTop, snapWater, warmDeep, stamp, warmOpenWater, type Bed, type LampOn } from '../openWaterArt.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import { bankOpen, groundBanks, protoArtReady } from '../protoArt.ts';
 import { depthAt, SWIM, type CalmPool } from '../swim.ts';
 import type { Platform, PlayerState } from '../types.ts';
 import type { VeilLight } from '../lightField.ts';
-import { LIGHT, lightNow, swimsGray, type LitNow } from '../waterLight.ts';
+import { LIGHT, lightNow, swimsGray, type LitNow, type WaterLight } from '../waterLight.ts';
 import { drawLight, warmLight } from '../waterLightArt.ts';
 import { drawWarning, warmRings } from '../ringsArt.ts';
 import { drawStiltDecor, drawStiltLedges, SET_FRAMES, stiltArtReady, type StiltLedge } from '../w6StiltArt.ts';
@@ -25,21 +27,24 @@ import { drawStiltDecor, drawStiltLedges, SET_FRAMES, stiltArtReady, type StiltL
 export const SCHOOL = { see: 420, from: 110, after: 0.45, first: 8, each: 5, top: 620, circle: 74, home: 90 } as const;
 /** he shakes himself dry on the bank: once still this long (s), for this long (s); any thumb ends it */
 export const SHAKE = { still: 0.25, lasts: 0.85, within: 8 } as const;
-const TRAIL = 72, RINGS = 28, DROPS = 64;
+const TRAIL = 72, RINGS = 28, DROPS = 64, /** a crown's life (s) */ CROWN = 0.55;
 
 interface Fish { row: number; kind: number; hx: number; hy: number; x: number; y: number; dir: 1 | -1; join: number; rot: number; out: boolean; ph: number }
 
 /** a lit stretch of gray water at its top (patches) */
 interface Patch { a: number; b: number }
 
+/** where a piece holds a light: its middle, how far open; `later`: the same, s from now (unset: as it is now) */
+export interface Driven { x?: number; k?: number; later?: (s: number) => { x?: number; k?: number } }
 export class OpenWaterPiece implements StagePiece {
   readonly kind = 'openWater';
   readonly layers: readonly PieceLayer[] = ['under', 'back', 'world', 'front'];
   readonly rows: readonly OpenWaterRow[];
   private readonly pools: Array<CalmPool | null>;
-  private readonly beds: Bed[][];
+  /** each water's floors as beds (a piece that moves the water reads them: ENG-W6TIDE) */
+  readonly beds: Bed[][];
   /** the beds' ends have been fitted to the banks' painted faces (once the ground's art is in) */
-  private fitted = false;
+  fitted = false;
   private readonly platforms: readonly Platform[];
   /** each row's roots, as World 6's painted root shelves */
   private readonly roots: StiltLedge[][];
@@ -54,6 +59,9 @@ export class OpenWaterPiece implements StagePiece {
   private ringN = 0;
   private readonly rings = Array.from({ length: RINGS }, () => ({ x: 0, y: 0, at: -9, s: 1 }));
   private dropN = 0;
+  /** the crowns of water thrown up, painted (bossFx.ts 'splash'): BEHIND him, so none is ever over his face */
+  private readonly crowns = Array.from({ length: 3 }, () => ({ x: 0, y: 0, w: 0, at: -9 }));
+  private crownN = 0;
   private readonly drops = Array.from({ length: DROPS }, () => ({ x: 0, y: 0, vx: 0, vy: 0, at: -9, up: false, s: 1, end: 0 }));
   private bubbleT = 0;
   private rippleT = 0;
@@ -72,7 +80,7 @@ export class OpenWaterPiece implements StagePiece {
     this.pools = this.rows.map((r, i) => (r.kind === 'clear' || this.swims[i] ? poolOf(r) : null));
     this.platforms = stage.platforms;
     this.beds = this.rows.map((r) => (r.kind === 'clear' || swimsGray(r, stage.openWater!) ? bedsOf(r, stage.platforms) : []));
-    this.roots = this.rows.map((r) => (r.roots ?? []).map((q, k) => rootLook(q.x0, q.x1, r.y - q.up, k)));
+    this.roots = this.rows.map((r) => (r.roots ?? []).flatMap((q, k) => rootLook(q.x0, q.x1, r.y - q.up, k)));
     if (this.rows.some((r) => r.roots?.length || r.dress?.length)) stiltArtReady();
     this.mudAt = this.rows.map(() => NaN);
     this.gaps = this.rows.flatMap((r) => {
@@ -117,27 +125,33 @@ export class OpenWaterPiece implements StagePiece {
   wet = false;
   private fromLit = false;
   /** lights another piece holds: at this x, this far open (drive) */
-  private readonly driven = new Map<string, { x?: number; k?: number }>();
-  /** a light named `id` goes where another piece says from now (its middle x, how far open 0..1), null: by its own row again */
-  drive(id: string, to: { x?: number; k?: number } | null) { if (to) this.driven.set(id, to); else this.driven.delete(id); }
+  private readonly driven = new Map<string, Driven>();
+  /** a light named `id` goes where another piece says from now (its middle x, how far open 0..1; `later`: where it will be, s from now, for who asks
+   *  ahead), null: by its own row again */
+  drive(id: string, to: Driven | null) { if (to) this.driven.set(id, to); else this.driven.delete(id); }
   private setLights(t: number) {
     this.rows.forEach((r, i) => r.lights?.forEach((l, k) => {
-      const q = lightNow(l, t, this.easy, this.lit[i][k]), d = l.id !== undefined ? this.driven.get(l.id) : undefined;
-      if (d?.x !== undefined) q.x = d.x;
-      if (d?.k !== undefined) { q.k = Math.max(0, Math.min(1, d.k)); q.r = l.r * (this.easy ? LIGHT.easyR : 1) * q.k; }
+      this.held(l, lightNow(l, t, this.easy, this.lit[i][k]), 0);
     }));
+  }
+  /** a light as its own row has it, moved to where the piece that drives it has it now, or says it will be `later` s from now */
+  private held(l: WaterLight, q: LitNow, later: number): LitNow {
+    const now = l.id !== undefined ? this.driven.get(l.id) : undefined, d = later && now?.later ? now.later(later) : now;
+    if (d?.x !== undefined) q.x = d.x;
+    if (d?.k !== undefined) { q.k = Math.max(0, Math.min(1, d.k)); q.r = l.r * (this.easy ? LIGHT.easyR : 1) * q.k; }
+    return q;
   }
   /** a light falls on row i's water at x (a little kind at its edge); one all but shut lights nothing */
   private litIn(i: number, x: number): boolean {
     for (const q of this.lit[i]) if (q.r > 24 && Math.abs(x - q.x) < q.r + LIGHT.kind) return true;
     return false;
   }
-  /** is the water at x lit now, or `later` s from now by the lights' own rows (a player who has watched one go round) */
+  /** is the water at x lit now, or `later` s from now by the lights' own rows (a player who has watched one go round); one that is driven, as `held` */
   litAt(x: number, later = 0): boolean {
     const i = this.rows.findIndex((r) => x >= r.x0 && x < r.x1);
     if (i < 0) return false;
     if (!later) return this.litIn(i, x);
-    return !!this.rows[i].lights?.some((l) => { const q = lightNow(l, this.lightT + later, this.easy, this.peek); return q.r > 24 && Math.abs(x - q.x) < q.r + LIGHT.kind; });
+    return !!this.rows[i].lights?.some((l) => { const q = this.held(l, lightNow(l, this.lightT + later, this.easy, this.peek), later); return q.r > 24 && Math.abs(x - q.x) < q.r + LIGHT.kind; });
   }
   private readonly peek: LitNow = { x: 0, r: 0, k: 0 };
   /** how long he may be out of the light (s) */
@@ -222,7 +236,7 @@ export class OpenWaterPiece implements StagePiece {
   private want: { x0: number; y0: number; x1: number; y1: number } | null = null;
   /** where the open air ends at x: the water's top, or the ground's (what floats in the air stays over it, scenery.ts setWeatherFloor) */
   airTop(x: number): number {
-    for (const r of this.rows) if (x > r.x0 && x < r.x1) return r.y;
+    for (const r of this.rows) if (x > r.x0 && x < r.x1 && r.y < r.bed) return r.y; // (r.y under its bed: a tide that is out; ENG-W6TIDE)
     let y = Infinity;
     for (const p of this.platforms) if (p.height >= 90 && x >= p.x && x <= p.x + p.width && p.y < y) y = p.y;
     return y;
@@ -241,11 +255,21 @@ export class OpenWaterPiece implements StagePiece {
     const r = this.rings[this.ringN++ % RINGS];
     r.x = x; r.y = y; r.at = t; r.s = s;
   }
+  /** a crown of water thrown up at x, `w` px wide */
+  crown(x: number, y: number, t: number, w: number) { const c = this.crowns[this.crownN++ % 3]; c.x = x; c.y = y; c.w = w; c.at = t; }
+  private drawCrowns(ctx: CanvasRenderingContext2D, t: number, v: { x0: number; x1: number }) {
+    for (const c of this.crowns) {
+      const u = (t - c.at) / CROWN;
+      if (u < 0 || u >= 1 || c.x + c.w < v.x0 || c.x - c.w > v.x1) continue;
+      const h = c.w * 0.75 * (0.75 + 0.35 * Math.sin(Math.PI * Math.min(1, u * 1.3))), w = c.w * (0.7 + 0.45 * u);
+      drawFx(ctx, 'splash', c.x, c.y + 6, w, { ay: 1, h, alpha: Math.min(1, (1 - u) * 2.2), cut: true, recolor: skyHour()?.clear[1] });
+    }
+  }
   /** water thrown up where he goes in or out: `n` drops, `v` px/s at the most */
   burst(x: number, y: number, t: number, n: number, v: number) {
     for (let i = 0; i < n; i++) {
       const u = (i + 0.5) / n, a = -Math.PI / 2 + (u - 0.5) * 1.7, k = 0.55 + 0.45 * (((i * 7 + this.dropN) % 5) / 4);
-      this.drop(x + (u - 0.5) * 40, y - 2, Math.cos(a) * v * k, Math.sin(a) * v * k, t, 0.6 + 0.35 * ((i * 3) % 4) / 3, false, y);
+      this.drop(x + (u - 0.5) * 40 + (u < 0.5 ? -14 : 14), y - 2, Math.cos(a) * v * k, Math.sin(a) * v * k, t, 0.6 + 0.35 * ((i * 3) % 4) / 3, false, y);
     }
   }
   private drop(x: number, y: number, vx: number, vy: number, t: number, s: number, up = false, end = 0) {
@@ -395,6 +419,7 @@ export class OpenWaterPiece implements StagePiece {
     this.tilt = 0;
     for (const r of this.rings) r.at = -9;
     for (const d of this.drops) d.at = -9;
+    for (const c of this.crowns) c.at = -9;
   }
 
   // ───────────── drawing
@@ -414,10 +439,14 @@ export class OpenWaterPiece implements StagePiece {
     }
     for (let i = 0; i < this.rows.length; i++) {
       const r = this.rows[i];
-      if (r.x1 + 80 < v.x0 || r.x0 - 80 > v.x1 || r.y - 40 > v.y1 || r.bed + 80 < v.y0) continue;
+      if (r.x1 + 80 < v.x0 || r.x0 - 80 > v.x1 || r.y - 40 > v.y1 || r.bed + 80 < v.y0) {
+        // (its dress may stand past its ends, on the land beside it: each picture by its own place)
+        if (layer === 'world' && r.dress) drawStiltDecor(ctx, r.dress, v);
+        continue;
+      }
       const front = this.front(i), left = r.mud?.from === 'left';
       if (layer === 'under') {
-        if (r.kind === 'clear') drawClearBody(ctx, r, v);
+        if (r.kind === 'clear') { drawClearBody(ctx, r, v); if (front !== undefined) drawMudEnds(ctx, r, front, left ? 1 : -1, v); }
         if (r.kind === 'gray') {
           if (!this.swims[i]) drawGrayBody(ctx, r, v, r.x0, r.x1);
           else {
@@ -459,6 +488,7 @@ export class OpenWaterPiece implements StagePiece {
         drawBankToes(ctx, this.beds[i], v);
       }
     }
+    if (layer === 'world') this.drawCrowns(ctx, t, v);
     if (layer !== 'front') return;
     const g = ctx.globalAlpha;
     for (const r of this.rings) {
@@ -594,11 +624,14 @@ function fitBeds(r: OpenWaterRow, beds: Bed[], platforms: readonly Platform[]): 
   });
 }
 
-/** a root shelf's picture over its solid top: its long one on a wide root, its perch on a narrow one, turned about so two never look alike */
-export function rootLook(x0: number, x1: number, y: number, k: number): StiltLedge {
-  const w = x1 - x0, set = w >= 150 ? 'root-shelf-ledge-tall' : 'root-shelf-perch-tall';
+/** how much wider than the ground it covers a root's picture is drawn: its wood is seven tenths of the picture at the height he stands on */
+const ROOT_OVER = 1.38;
+/** the root shelves' pictures over one solid top: its long one, its perch on a narrow one, two or three side by side on a wide one, so there is wood
+ *  under him from end to end; turned about so two never look alike */
+export function rootLook(x0: number, x1: number, y: number, k: number): StiltLedge[] {
+  const n = Math.max(1, Math.round((x1 - x0) / 270)), w = (x1 - x0) / n, set = w >= 150 ? 'root-shelf-ledge-tall' : 'root-shelf-perch-tall';
   if (!SET_FRAMES[set]) throw new Error(`no picture ${set}`);
-  return { id: k, look: 'root-shelf', set, x: x0, y, w, n: 1, over: 1.12, flip: k % 2 === 1 };
+  return Array.from({ length: n }, (_, i) => ({ id: k * 10 + i, look: 'root-shelf', set, x: x0 + i * w, y, w, n: 1, over: ROOT_OVER, flip: (k + i) % 2 === 1 }));
 }
 
 /** the floors under a clear water, as beds: each solid top in it, where nothing solid lies over it under the water */
@@ -606,7 +639,8 @@ export function bedsOf(r: OpenWaterRow, platforms: readonly Platform[]): Bed[] {
   const out: Bed[] = [];
   const w = poolOf(r);
   let at: Bed | null = null;
-  const floors = platforms.filter((p) => p.height > 80);
+  // (soft mud is no bed: dug, it is gone, and its sand would hang in the hole; softMud.ts)
+  const floors = platforms.filter((p) => p.height > 80 && !p.mud);
   for (let x = r.x0; x < r.x1; x += 5) {
     const y = r.y + depthAt(w, Math.min(r.x1 - 5, Math.max(r.x0 + 5, x + 2)), floors);
     if (at && at.y === y) at.x1 = Math.min(r.x1, x + 5);

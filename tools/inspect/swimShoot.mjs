@@ -1,7 +1,8 @@
 /**
  * OPEN WATER in the real page (ENG-SWIM): the toy played by a script one engine step at a time, a still at each named moment.
- *   node tools/inspect/swimShoot.mjs <toy id> <out dir> <script.json> [normal|easy]      ONLY=upright|sideways  DPR=1|2  PORT=n
- * The script is a list of steps: { s: seconds, right, left, down, flick, shot: 'name', every: n (a still every n frames), set: { x, y } }.
+ *   node tools/inspect/swimShoot.mjs <toy id> <out dir> <script.json> [normal|easy]      ONLY=upright|sideways  DPR=1|2  PORT=n  HOUR=w6copper
+ * The script is a list of steps: { s: seconds, right, left, down, flick, punch, shot: 'name', every: n (a still every n frames), set: { x, y } }.
+ * `until`: a test on the engine (`e`, `p` him, `piece(kind)`) that ends the step early, `s` the most it may take: { s: 9, until: "piece('theV').now[0].phase === 'hang'", shot: 'up' }
  * A server already on PORT is used (npx vite --port n); else one is started and stopped.
  */
 import { spawn } from 'node:child_process';
@@ -32,6 +33,8 @@ await Promise.all([{ id: 'upright', viewport: { width: 390, height: 844 } }, { i
   await page.goto(`http://127.0.0.1:${port}/?lessons=off`, { timeout: 300000 });
   await page.waitForFunction(() => typeof window.__play === 'function', null, { timeout: 300000 });
   await page.waitForTimeout(1500);
+  // (HOUR=w6copper: a toy in one of the painted hours, its sky and all: skyHours.ts)
+  if (process.env.HOUR) await page.evaluate(async ([s, h]) => { const m = await import('/src/game/stageBackdrops.ts'), [w, n] = s.split('-').map(Number); (m.FAR_BY_STAGE[w] ??= {})[n] = h; }, [stage, process.env.HOUR]);
   let ok = false;
   for (let i = 0; i < 20 && !ok; i++) {
     await page.evaluate((s) => window.__play?.(s, 1), stage).catch(() => {});
@@ -47,23 +50,28 @@ await Promise.all([{ id: 'upright', viewport: { width: 390, height: 844 } }, { i
     const frames = Math.max(1, Math.round((q.s ?? 0) * 30));
     for (let done = 0; done < frames; ) {
       const k = q.every ? Math.min(q.every, frames - done) : frames;
-      await page.evaluate(async ([q, k, first]) => {
+      const met = await page.evaluate(async ([q, k, first]) => {
         const e = window.__engine(), i = e.input, p = e.player;
         e.isPaused = true;
         if (first && q.set) { p.x = q.set.x; p.y = q.set.y; p.vx = p.vy = 0; p.grounded = false; e.camera.x = Math.max(0, p.x - 200); }
-        for (let f = 0; f < k; f++) {
+        const met = q.until ? new Function('e', 'p', 'piece', `return !!(${q.until});`) : null, piece = (kind) => e.pieces.find((c) => c.kind === kind);
+        let hit = false;
+        for (let f = 0; f < k && !hit; f++) {
           i.triggerTouchMove(q.right ? 'right' : q.left ? 'left' : 'none');
           i.triggerTouchDuck(!!q.down);
           if (first && f === 0 && q.flick) i.triggerTouchUp(0);
+          if (first && f === 0 && q.punch) i.triggerTouchPunch(0);
           if (f === 3) i.releaseTouchUp();
           e.update(1 / 30);
+          hit = !!met && met(e, p, piece);
           // (Dot's cards keep play time, but count 0.1 s of it at the most for each frame the page draws (DotGuide.tsx): stepped by the second, a card
           //  stood in the stills long after he had done its thing. So the page draws after every second step; ENG-W6MUD)
           if (f % 2) { e.render(); await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); }
         }
         e.render();
+        return hit;
       }, [q, k, done === 0]);
-      done += k;
+      done = met ? frames : done + k;
       if (q.every || (q.shot && done >= frames)) {
         const name = `${o.id}-${String(n++).padStart(2, '0')}-${q.shot ?? 'f'}.png`;
         await page.screenshot({ path: path.join(out, name) });
