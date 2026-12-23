@@ -24,7 +24,7 @@ import { w1Finish, w1World } from './gen2/worlds/w1.ts';
 import { capFlagSpans, heartBy } from './easyMode.ts';
 import { dipWayOut } from './dipWayOut.ts';
 import type { Difficulty } from './difficulty.ts';
-import { buildW2Stage, W2_STAGES } from './w2Stages.ts';
+import { buildW2Stage, W2_STAGES, dryBanks, W2_FLAG_SPAN, W2_LAST_SPAN } from './w2Stages.ts';
 import { DOT_STAGE_ID, dotGeneratedStage } from './dotFlightStage.ts';
 import { MEECA_STAGE_ID } from './extraStages.ts';
 import { meecaGeneratedStage } from './meecaStage.ts';
@@ -3058,6 +3058,10 @@ function generateStageOn(config: LevelConfig, difficulty: Difficulty): Generated
     const st = flagsCapped(buildW2Stage(config, layoutVariant ?? 1, W2_STAGES[config.id]));
     addMissingFind(st);
     addDress(st, layoutVariant ?? 1);
+    // (a flag in the middle of each stretch that is still too long, on dry bank: last, so nothing else of the stage moves)
+    capFlagSpans(st as never, W2_FLAG_SPAN, dryBanks(st));
+    const lastStretch = st.exitTotemX - Math.max(...(st.checkpoints ?? []).map((f) => f.x));
+    if (lastStretch > W2_LAST_SPAN) capFlagSpans(st as never, lastStretch - 1, dryBanks(st));
     return st;
   }
   // the new generator's stages (gen2/game.ts: 5-7 and 5-9): one of the curated rolls, then the shared passes below; and the test link's

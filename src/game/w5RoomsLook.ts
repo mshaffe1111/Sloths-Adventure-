@@ -28,14 +28,62 @@ type Ctx = CanvasRenderingContext2D;
 
 /** behind him: the doors. Between two rooms there is one, drawn at the first one's way out. The door he WANTS is lit: a warm glow, breathing, and
  *  an open orchid over it, so the way reads at once (the lead, 12-22); the one he came in by is plain stone */
+/** the holds of a climb that is laid with them (lay.ts Climb.holds): orchids out of its bark, left and right, a hand's reach apart, softly lit from foot to top */
+export function drawHolds(ctx: Ctx, v: { x: number; topY: number; bottomY?: number }, t: number): void {
+  const foot = v.bottomY ?? v.topY + 300, tall = foot - v.topY;
+  putWarm(ctx, v.x, foot - tall / 2, 0.55 + 0.1 * Math.sin(t * 2.1), 1.5, (tall + 90) / 128);
+  const n = Math.max(2, Math.round((tall - 60) / 52));
+  for (let k = 0; k < n; k++) {
+    const y = foot - 44 - (k * (tall - 74)) / (n - 1), side = k % 2 ? 1 : -1;
+    drawW5(ctx, k % 2 ? 'orchidPink2' : 'orchidPink', v.x + side * 20, y + 17, 40, { flip: side > 0, rot: side * 0.12 });
+  }
+}
+
+/** THREE LOOKS, one meaning each, on every door (the lead, 12-22: a child tells them apart without words): NEXT is alight inside, the white bloom over it;
+ *  DONE is shut, her lace across it and his petal over it; NOT YET stands open and dark. `next`: the room whose way out he wants, or, between rooms, whose way
+ *  in; every room before it is done */
+function nextRoom(run: W5Rooms): { room: number; inside: boolean } {
+  if (run.crowd) return { room: run.crowd.room, inside: true };
+  if (run.at >= 0) return { room: run.at, inside: true };
+  const l = run.left.room;
+  return { room: l < 0 ? 0 : run.tries[l].at(-1)?.end === 'made' ? l + 1 : l, inside: false };
+}
+function lit(ctx: Ctx, x: number, y: number, t: number): void {
+  const breath = 0.5 + 0.5 * Math.sin(t * 2.1);
+  putWarm(ctx, x, y - 44, 0.95, 0.62, 0.82);
+  drawW5(ctx, 'orchidOpen', x, y - 92, 54 + 3 * breath, { rot: Math.sin(t * 1.4) * 0.05 });
+}
+function lace(ctx: Ctx, x: number, floor: number): void {
+  const w = 25, top = floor - 86;
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(x - w, floor - 3);
+  ctx.lineTo(x - w, top + w);
+  ctx.arc(x, top + w, w, Math.PI, 0);
+  ctx.lineTo(x + w, floor - 3);
+  ctx.closePath();
+  ctx.clip();
+  drawW5(ctx, 'doily', x, floor + 8, 104);
+  ctx.restore();
+  drawPetal(ctx, 0.17, x, floor - 108, 26, 0.35, 1, 1);
+}
 export function drawRoomsBack(ctx: Ctx, run: W5Rooms, t: number, view: View): void {
   const vis = (x: number, y: number) => x > view.x0 - 120 && x < view.x1 + 120 && y > view.y0 - 20 && y < view.y1 + 200;
-  const at = run.crowd ? run.crowd.room : run.at;
+  const next = nextRoom(run);
   run.row.rooms.forEach((r, i) => {
+    const done = i < next.room;
     const prev = run.row.rooms[i - 1], dir = r.out.x >= r.door.x ? 1 : -1;
     const shared = !!prev && Math.abs(prev.out.x - r.door.x) < 160 && Math.abs(prev.out.floor - r.door.floor) < 4;
-    if (!shared && vis(r.door.x, r.door.floor)) drawW5(ctx, ROOM_ART.in.piece, r.door.x, r.door.floor + ROOM_ART.in.sink, ROOM_ART.in.w);
-    const want = i === at, breath = 0.5 + 0.5 * Math.sin(t * 2.1);
+    if (!shared && vis(r.door.x, r.door.floor)) {
+      drawW5(ctx, ROOM_ART.in.piece, r.door.x, r.door.floor + ROOM_ART.in.sink, ROOM_ART.in.w);
+      if (done || (i === next.room && next.inside)) lace(ctx, r.door.x, r.door.floor);
+      else if (i === next.room) {
+        putWarm(ctx, r.door.x, r.door.floor - 52, 0.9, 2.1, 2.0);
+        drawW5(ctx, ROOM_ART.in.piece, r.door.x, r.door.floor + ROOM_ART.in.sink, ROOM_ART.in.w);
+        lit(ctx, r.door.x, r.door.floor, t);
+      }
+    }
+    const want = i === next.room && next.inside, breath = 0.5 + 0.5 * Math.sin(t * 2.1);
     if (r.out.up) {
       // (out by the top: no arch at a side; light comes down through the floor over him, the bloom in it)
       if (!want || !vis(r.out.x, r.out.floor)) return;
@@ -47,10 +95,12 @@ export function drawRoomsBack(ctx: Ctx, run: W5Rooms, t: number, view: View): vo
     if (!vis(x, y)) return;
     if (want) putWarm(ctx, x, y - 52, 0.8 + 0.2 * breath, 2.1 + 0.12 * breath, 2.0);
     drawW5(ctx, ROOM_ART.out.piece, x, y + ROOM_ART.out.sink, ROOM_ART.out.w);
-    if (!want) return;
+    if (!want) {
+      if (done) lace(ctx, x, y);
+      return;
+    }
     // (its inside alight, and the bloom over it)
-    putWarm(ctx, x, y - 44, 0.95, 0.62, 0.82);
-    drawW5(ctx, 'orchidOpen', x, y - 92, 54 + 3 * breath, { rot: Math.sin(t * 1.4) * 0.05 });
+    lit(ctx, x, y, t);
   });
 }
 

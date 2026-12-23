@@ -27,3 +27,32 @@ test('an in-world label is moved inside the screen margin, never cut at either e
   const xw = safeLabelX(fakeCtx(atRight, w, 900), 'x', 0);
   assert.ok(Math.abs(atRight.e + a * xw - w / 2) < 0.01, 'too wide: centred');
 });
+
+test('words about a thing come only with at least half of it in the picture, off any side or corner, upright and sideways; every "Touch the door!" asks first', async () => {
+  const { halfOnScreen, safeLabelX } = await import('./labelSafe.ts');
+  const { gateWidth, GATE_H } = await import('./stageArt.ts');
+  for (const [w, h] of [[780, 1688], [1688, 780], [640, 1564]]) for (const world of [1, 3, 5, 9]) {
+    const a = 1.6, g = gateWidth(world), half = g / 2;
+    assert.ok(g > 120 && g < 330, `world ${world}'s gate is ${g.toFixed(0)} wide`);
+    // (its foot's middle at (e, f) on the canvas)
+    const seen = (e: number, f: number) => halfOnScreen(Object.assign(fakeCtx({ a, b: 0, c: 0, d: a, e, f }, w, 110), { canvas: { width: w, height: h, clientWidth: w / 2 } }) as CanvasRenderingContext2D, -half, -GATE_H, half, 0);
+    const at = `${w}x${h}, world ${world}`, mid = Math.min(h - 40, h / 2 + 200);
+    assert.ok(seen(w / 2, mid), `${at}: whole`);
+    // (off the right, the left: its middle is the edge)
+    for (const [edge, out] of [[w, 1], [0, -1]]) {
+      assert.ok(seen(edge - out * 4, mid), `${at}: a hair more than half in`);
+      assert.ok(!seen(edge + out * 4, mid), `${at}: a hair less`);
+      assert.ok(!seen(edge + out * (half * a + 60), mid), `${at}: out of the picture (the words slid in and stood there alone)`);
+    }
+    // (up over the top, and off a corner: half of a half is not half)
+    assert.ok(seen(w / 2, (GATE_H * a) / 2 + 4) && !seen(w / 2, (GATE_H * a) / 2 - 4), `${at}: over the top`);
+    assert.ok(!seen(w - half * a * 0.2, GATE_H * a * 0.6), `${at}: a corner of it`);
+  }
+  // (what the rule is there for: with the door 200 px off the right, the label alone was drawn inside the edge)
+  const off = { a: 1.6, b: 0, c: 0, d: 1.6, e: 980, f: 800 };
+  assert.ok(off.e + off.a * safeLabelX(fakeCtx(off, 780, 110), 'Touch the door!', 0) < 780, 'safeLabelX still slides it in');
+  const fs = await import('node:fs'), dir = new URL('.', import.meta.url);
+  const draws = fs.readdirSync(dir).filter((f) => f.endsWith('.ts') && !f.endsWith('.test.ts')).filter((f) => /(safeLabelX|fillText)\([^;]*Touch the door!|text = 'Touch the door!'/.test(fs.readFileSync(new URL(f, dir), 'utf8')));
+  assert.deepEqual(draws.sort(), ['sanctuaryDoor.ts', 'w5Look.ts'], 'who draws it');
+  for (const f of draws) assert.match(fs.readFileSync(new URL(f, dir), 'utf8'), /if \(!halfOnScreen\(ctx/, `${f} asks first`);
+});

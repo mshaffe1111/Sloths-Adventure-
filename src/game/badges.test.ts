@@ -7,7 +7,11 @@ import {
 import { parseBadgeStore } from './badgeStore.ts';
 import { ROAD_STAGES } from './journalMet.ts';
 import { FINDS } from './finds.ts';
-import { WORLDS_DATA } from './worldsData.ts';
+import { generateAllLevels, WORLDS_DATA } from './worldsData.ts';
+import { generateStage, setLayoutVariant } from './stageGenerator.ts';
+import { inShy } from './w5Tempt.ts';
+import type { ShyOrchid } from './w5Kit.ts';
+import type { Collectible } from './types.ts';
 import { EMBLEM_FRAMES, MEDALLION_FRAMES, MEDAL_ATLAS_SIZE } from './medalAtlasData.ts';
 
 const levels = (stars: (w: number, m: number) => number, done = true): LevelRecord[] => {
@@ -60,11 +64,24 @@ test('a fresh game has no medals', () => {
   assert.deepEqual(evaluate({ store: emptyStore(), ...base }), []);
 });
 
+/** the most flowers the shy orchids of any one laid stage hold, over both settings and all sixteen layouts (read off the stages, never typed) */
+function mostRoadOrchids(): number {
+  let most = 0;
+  for (const cfg of generateAllLevels().filter((l) => /^5-[1-9]$/.test(l.id))) for (const setting of ['normal', 'easy'] as const) for (let seed = 1; seed <= 16; seed++) {
+    setLayoutVariant(seed);
+    const st = generateStage({ ...cfg, unlocked: true }, setting) as unknown as { collectibles: Collectible[]; proto?: { w5?: { shy?: ShyOrchid[] } } };
+    setLayoutVariant(null);
+    most = Math.max(most, st.collectibles.filter((c) => c.type === 'flower' && inShy(st.proto?.w5?.shy, c)).length);
+  }
+  assert.ok(most > 0, 'no shy orchid holds a flower: Orchid Catcher cannot be won');
+  return most;
+}
+
 test('no silver or gold comes from playing one ordinary stage', () => {
   // the approved single-stage feats (Untouchable, Sky Stomper, Garden Keeper, the guardian, 4-D, 5-M and 5-10 ones) are skill medals;
   // the counters' silvers and golds need much more than one stage
   const big = stage({ kills: { snake: 40 }, stomps: 40, floraCollected: 200, floraTotal: 260, glideSec: 100, shimmySec: 100, swings: 30,
-    punches: 60, kicks: 60, freed: 20, cakesAvoided: 20, orchidPetals: 88, silkShed: 10, maxCombo: 20, timeSec: 300 });
+    punches: 60, kicks: 60, freed: 20, cakesAvoided: 20, orchidPetals: 88, roadOrchids: mostRoadOrchids(), silkShed: 10, maxCombo: 20, timeSec: 300 });
   const s = recordStage(emptyStore(), big);
   const tiered = BADGES.filter((b) => b.progress && b.tier !== 'bronze' && !b.world).map((b) => b.id);
   const got = evaluate({ store: s, ...base, finds: [] });
@@ -139,10 +156,10 @@ test('counters add up across stages and tiers unlock', () => {
 
 test('the new counters (from 2026-10-26) add up: play time, swings, punches, kicks, friends freed, World 5', () => {
   let s = emptyStore();
-  const one = stage({ timeSec: 600, swings: 9, punches: 20, kicks: 25, freed: 4, cakesAvoided: 5, orchidPetals: 13, silkShed: 3, heartsLost: 0 });
+  const one = stage({ timeSec: 600, swings: 9, punches: 20, kicks: 25, freed: 4, cakesAvoided: 5, orchidPetals: 13, roadOrchids: 1, silkShed: 3, heartsLost: 0 });
   for (let i = 0; i < 3; i++) s = recordStage(s, one);
   const c = s.counters;
-  assert.deepEqual([c.playSec, c.swings, c.punches, c.kicks, c.freed, c.cakesAvoided, c.orchidPetals, c.silkShed, c.noHitClears], [1800, 27, 60, 75, 12, 15, 39, 9, 3]);
+  assert.deepEqual([c.playSec, c.swings, c.punches, c.kicks, c.freed, c.cakesAvoided, c.orchidPetals, c.roadOrchids, c.silkShed, c.noHitClears], [1800, 27, 60, 75, 12, 15, 39, 3, 9, 3]);
   const got = evaluate({ store: s, ...base });
   for (const id of ['playtime_1800', 'swings_25', 'punches_50', 'kicks_50', 'freed_10', 'cakes_10', 'orchids_25', 'silk_5']) assert.ok(got.includes(id), id);
   assert.ok(!got.includes('playtime_18000') && !got.includes('ghost_walk'));

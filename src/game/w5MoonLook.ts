@@ -14,6 +14,7 @@ import { NIGHT_ART } from './meecaNightData.ts';
 import { trackAtlas } from './atlasLoader.ts';
 import { w5ArtReady, drawW5, drawW5Box } from './w5Art.ts';
 import { fillTile, groundSheetImage, SOIL_TILE, warmGround } from './groundPaint.ts';
+import { drawHungSilk } from './hungSilk.ts';
 import { barkAt } from './w5LightLook.ts';
 import type { LightStop } from './w5LightRow.ts';
 import { FOLLOW5, followDir, MOON5, MOON5_STEP, type Moon, type MoonStep, type W5Moon } from './w5Moon.ts';
@@ -97,21 +98,104 @@ const trunkTop = (c: Ctx, w: number, h: number) => {
     c.restore();
   }
 };
-/** a trunk that goes on down as far as it must: its top, then its body's own bark over and over, every other piece turned over so no seam shows */
-const trunkLong = (c: Ctx, w: number, h: number) => {
-  // (its body's right edge is col 117: past it a branch stub sticks out, which came back as a notch at every piece)
-  const k = w / 106, piece = 64 * k, body = (117.5 - 16) * k;
-  trunkTop(c, w, 62);
-  for (let y = 62, i = 0; y < h; y += piece - 1, i++) {
-    c.save();
-    c.beginPath();
-    c.rect(0, y, body, Math.min(piece, h - y));
-    c.clip();
-    if (i % 2) { c.translate(0, 2 * y + piece); c.scale(1, -1); }
-    c.translate(-16 * k + 70 * k, y - 64 * k);
-    drawW5(c, 'trunkB', 0, 214 * k, 140 * k);
-    c.restore();
+/**
+ * THE TALL TRUNK'S BODY AND FOOT (World 5's painted trunkTall, 220 x 460: the lead, 2026-12-22, "bark on the body, a slightly uneven side, a
+ * rooted foot"): its body is cols 41 to 171 of rows 136 to 310 (a moss patch on its side begins there), bark lines, knots and an uneven outline on both sides; its foot, roots and
+ * moss, the rows under that
+ */
+const TALL = { w: 220, h: 460, mid: 106, across: 130, body: [136, 310] } as const;
+/** its rows `r0` to `r1` laid from `y0` to `y1`, its body as wide as the post (`flip`: the last row at the top, so two pieces meet on the same row) */
+const tallRows = (c: Ctx, w: number, mid: number, r0: number, r1: number, y0: number, y1: number, flip = false) => {
+  const k = w / TALL.across, ky = (y1 - y0) / (r1 - r0);
+  c.save();
+  c.beginPath();
+  c.rect(0, y0, mid * 2, y1 - y0 + 0.6);
+  c.clip();
+  if (flip) { c.translate(0, y0 + y1); c.scale(1, -1); }
+  c.translate(mid + (TALL.w / 2 - TALL.mid) * k, y0 - r0 * ky);
+  c.scale(1, ky / k);
+  drawW5(c, 'trunkTall', 0, TALL.h * k, TALL.w * k);
+  c.restore();
+};
+/** its body from `y0` to `y1`, over and over, every other piece turned over, each stretched a little so the last one ends where it must */
+const tallBody = (c: Ctx, w: number, mid: number, y0: number, y1: number, rooted = false) => {
+  const [r0, r1] = TALL.body, m = Math.max(1, Math.round((y1 - y0) / ((r1 - r0) * (w / TALL.across))));
+  // (an odd number over a foot, so the piece that meets the foot ends on the row the foot begins with)
+  const n = rooted && m % 2 === 0 ? m - 1 : m, each = (y1 - y0) / n;
+  for (let i = 0; i < n; i++) tallRows(c, w, mid, r0, r1, y0 + i * each, y0 + (i + 1) * each, i % 2 === 1);
+};
+/** the bark's furrows down a post from `y0` to `y1`, in its painter's own ink: broken wavering lines, a pale edge beside each, a knot now and then;
+ *  only on the wood already there, and always the same for the same post */
+const furrows = (c: Ctx, w: number, mid: number, y0: number, y1: number) => {
+  let s = 7;
+  const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  c.save();
+  c.globalCompositeOperation = 'source-atop';
+  c.lineCap = 'round';
+  for (let i = 0; i < 9; i++) {
+    const x = mid - w / 2 + w * (0.09 + 0.102 * i) + (rnd() - 0.5) * 5;
+    for (let y = y0 + rnd() * 34; y < y1 - 8;) {
+      const len = Math.min(y1 - y, 24 + rnd() * 74), lean = (rnd() - 0.5) * 7;
+      for (const [dx, wide, ink] of [[1.7, 1.2, 'rgba(255, 236, 214, 0.20)'], [0, 1.5, 'rgba(36, 20, 40, 0.62)']] as const) {
+        c.beginPath();
+        c.moveTo(x + dx, y);
+        c.bezierCurveTo(x + dx + lean, y + len * 0.35, x + dx - lean, y + len * 0.65, x + dx + lean * 0.4, y + len);
+        c.lineWidth = wide;
+        c.strokeStyle = ink;
+        c.stroke();
+      }
+      y += len + 12 + rnd() * 40;
+    }
   }
+  for (let y = y0 + 58 + rnd() * 40; y < y1 - 60; y += 190 + rnd() * 120) {
+    const x = mid + (rnd() - 0.5) * w * 0.5;
+    for (const k of [1, 0.5]) {
+      c.beginPath();
+      c.ellipse(x, y, 8.5 * k, 11 * k, 0.15, 0, Math.PI * 2);
+      c.fillStyle = 'rgba(60, 36, 50, 0.22)';
+      c.strokeStyle = 'rgba(36, 20, 40, 0.6)';
+      c.lineWidth = 1.4;
+      c.fill();
+      c.stroke();
+    }
+  }
+  c.restore();
+};
+/** a post's own cut top, `at` px in from the picture's left, melting into the bark under it over its last px (no seam) */
+const cutTop = (c: Ctx, w: number, at: number, h: number) => {
+  const cv = document.createElement('canvas'), H = Math.ceil(h);
+  cv.width = w * 2;
+  cv.height = H * 2;
+  const o = cv.getContext('2d');
+  if (!o) return;
+  o.scale(2, 2);
+  trunkTop(o, w, H);
+  const g = o.createLinearGradient(0, H - 26, 0, H);
+  g.addColorStop(0, 'rgba(0,0,0,0)');
+  g.addColorStop(1, 'rgba(0,0,0,1)');
+  o.globalCompositeOperation = 'destination-out';
+  o.fillStyle = g;
+  o.fillRect(0, H - 26, w, 26);
+  c.drawImage(cv, at, 0, w, H);
+};
+/** how wide the body is under a cut top `w` wide, and where its middle is (the top's own wood: its edge stands 1 px in on the left, 4 on the right) */
+const under = (w: number, mid: number): [number, number] => [w - 6, mid - 1.5];
+/** a post with no ground under it: it goes on down into the mist */
+const trunkLong = (c: Ctx, w: number, h: number) => {
+  const [bw, bm] = under(w, w / 2);
+  tallBody(c, bw, bm, 32, h);
+  furrows(c, bw, bm, 56, h);
+  cutTop(c, w, 0, 62);
+};
+/** a post that stands on the ground `h` px under its top: bark, then its roots spread on the ground */
+const POST = { w: 104, pic: 190, foot: 108 } as const;
+const trunkRooted = (c: Ctx, w: number, h: number) => {
+  const mid = w / 2, foot = Math.min(POST.foot, h - 48), top = h - foot;
+  const [bw, bm] = under(POST.w, mid);
+  if (top > 34) tallBody(c, bw, bm, 32, top + 0.5, true);
+  tallRows(c, bw, bm, TALL.body[1], TALL.h - 4, top, h);
+  furrows(c, bw - 6, bm, 56, h - foot * 0.55);
+  cutTop(c, POST.w, mid - POST.w / 2, Math.min(62, h - foot * 0.6));
 };
 /** into the pit's own dark: the bark as it is near his feet, the night's blue by `to` px down */
 const intoDark = (c: Ctx, w: number, h: number, from: number, to: number) => {
@@ -160,6 +244,8 @@ export const MOON_ART = {
   bark: { w: 104, h: 300, ax: 52, ay: 14, ready: () => w5ArtReady(), make: (c, w, h, bark) => { trunkLong(c, w, h); inLight(c, w, h, bark, 0.5); } },
   /** the same over a drop: it never ends in mid-air (ENG-W5JOIN's note, 12-22), it goes down past the screen's bottom, into the pit's dark */
   barkDeep: { w: 104, h: 1100, ax: 52, ay: 14, ready: () => w5ArtReady(), make: (c, w, h, bark) => { trunkLong(c, w, h); inLight(c, w, h, bark, 0.5); intoDark(c, w, h, 130, 560); } },
+  /** the same where another room lies under the drop: a whole stump with its own foot, hung on two threads (post) */
+  barkHung: { w: 124, h: 190, ax: 60, ay: 14, ready: () => w5ArtReady(), make: (c, w, h, bark) => { drawW5(c, 'trunkB', w / 2, h, w); inLight(c, w, h, bark, 0.5); } },
   barkLit: { w: 104, h: 120, ax: 52, ay: 14, ready: () => w5ArtReady(), make: (c, w, h, bark) => { trunkTop(c, w, h); inLight(c, w, h, bark, 0.3, 0.7); tone(c, w, h, 'rgba(190, 206, 255, 0.12)'); footFade(c, w, h, h * 0.22); } },
   /** where she stood: World 5's own soil showing through the moss, trodden pale, its edge soft (from the ground's painted sheet) */
   worn: { w: 210, h: 34, ax: 105, ay: 13, ready: () => warmGround(5) && !!groundSheetImage(5), make: (c, w, h) => {
@@ -231,6 +317,22 @@ function art(n: MoonArt, bark: string | null = null): HTMLCanvasElement | null {
   baked.set(key, cv);
   return cv;
 }
+/** a post that stands on ground `h` px under its top, made once for each height and light: its picture, or null until the paint has loaded */
+function rooted(h: number, bark: string | null): HTMLCanvasElement | null {
+  const key = `rooted ${h}|${bark}`, had = baked.get(key);
+  if (had) return had;
+  if (typeof document === 'undefined' || !w5ArtReady()) return null;
+  const cv = document.createElement('canvas');
+  cv.width = POST.pic * 2;
+  cv.height = Math.round((h + MOON_ART.bark.ay) * 2);
+  const c = cv.getContext('2d');
+  if (!c) return null;
+  c.scale(2, 2);
+  trunkRooted(c, POST.pic, h + MOON_ART.bark.ay);
+  inLight(c, POST.pic, h + MOON_ART.bark.ay, bark, 0.5);
+  baked.set(key, cv);
+  return cv;
+}
 /** a soft warm glow (the door he wants: w5RoomsLook.ts) */
 export const putWarm = (ctx: Ctx, x: number, y: number, a: number, kx: number, ky: number): void => put(ctx, 'warm', x, y, a, kx, ky);
 /** draw a picture with its anchor at (x, y), `kx` and `ky` times its size about it, `alpha` shown */
@@ -267,15 +369,26 @@ function stepOrder(m: Moon): number[] {
   }
   return o;
 }
-/** a step's post: standing on the floor under it, or, with none, down into the dark */
+/** a step's post: rooted on the ground under it; with none, hung on silk where rooms lie one over another, and else down into the dark */
 function post(ctx: Ctx, run: W5Moon, q: MoonStep, a: number, kx: number, bark: string | null): void {
-  const foot = run.ground.get(q);
-  put(ctx, postArt(run, q), q.x, q.y, a, kx, 1, foot === undefined ? undefined : foot + 6, bark);
+  const foot = run.ground.get(q), was = ctx.globalAlpha;
+  if (foot === undefined) {
+    const n = hungOrDeep(run);
+    put(ctx, n, q.x, q.y, a, kx, 1, undefined, bark);
+    if (n !== 'barkHung' || a <= 0.01) return;
+    ctx.save();
+    ctx.globalAlpha *= Math.min(1, a);
+    drawHungSilk(ctx, { x: q.x - 41, y: q.y + 44, width: 82, height: 20 }, q.y - 900);
+    ctx.restore();
+    return;
+  }
+  const cv = a > 0.01 ? rooted(Math.round(foot + 5 - q.y), bark) : null;
+  if (!cv) return;
+  ctx.globalAlpha = was * Math.min(1, a);
+  ctx.drawImage(cv, q.x - (POST.pic / 2) * kx, q.y - MOON_ART.bark.ay, POST.pic * kx, cv.height / 2);
+  ctx.globalAlpha = was;
 }
-const postArt = (run: W5Moon, q: MoonStep): MoonArt => {
-  const foot = run.ground.get(q);
-  return foot !== undefined && foot - q.y < MOON_ART.bark.h - 30 ? 'bark' : 'barkDeep';
-};
+const hungOrDeep = (run: W5Moon): MoonArt => (run.stacked ? 'barkHung' : 'barkDeep');
 /** every post made in its light, and drawn once (its upload too), with the first frame drawn once the bark is in: that one is under the loading card
  *  (stageReady.ts), so none is made in play */
 const warmed = new WeakSet<W5Moon>();
@@ -285,10 +398,10 @@ function warmPosts(ctx: Ctx, run: W5Moon, light: readonly LightStop[] | undefine
   const done = new Set<string>();
   for (const m of run.moons) for (const q of m.steps) {
     if (q.bark === undefined) continue;
-    const n = m.follow ? 'barkLit' : postArt(run, q), bark = barkAt(light, q.x), key = `${n}|${bark}`;
+    const n = m.follow ? 'barkLit' : hungOrDeep(run), bark = barkAt(light, q.x), foot = m.follow ? undefined : run.ground.get(q), h = foot === undefined ? 0 : Math.round(foot + 5 - q.y), key = `${foot === undefined ? n : h}|${bark}`;
     if (done.has(key)) continue;
     done.add(key);
-    const cv = art(n, bark);
+    const cv = foot === undefined ? art(n, bark) : rooted(h, bark);
     if (cv) ctx.drawImage(cv, 0, 0, 2, 2);
   }
 }

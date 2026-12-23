@@ -1,0 +1,26 @@
+WHAT 5-6 COSTS: 108 plays, seeds 1-12, castBots' bots in the real engine, on the phone's touch layer
+
+== NORMAL ==
+1. STRAIGHT RUNS over 700 px (adult's cleanest play, seed 11, 170.6 s): 2, 9 s in all, 6% of the level
+   x 243 -> 1349: 1098 px, 5.4 s; from the start to jump over a drop; in 12 of 12 plays
+   x 25809 -> 26905: 1096 px, 4 s; from cuppers to the end; in 12 of 12 plays
+2. TRIES LOST a play (hearts + falls + put-backs + storeys climbed again), the median
+   kid       4 (3-7)  target 4: OK; got there 12/12, put past a spot in 0; where: x 20031-20630 31% (silk 15); x 22100-22660 27% (silk 12, fall (silk) 1); x 13147-13674 16% (silk 8)
+   adult   1.5 (0-3)  target 2: OK; got there 12/12, put past a spot in 0; where: x 22094-22127 50% (silk 7); x 18714-18723 43% (silk 6); x 13146-13146 7% (silk 1)
+   child   4.5 (3-7); got there 12/12, put past a spot in 0; where: x 20031-20270 27% (silk 13, fall (silk) 2); x 22094-22127 23% (silk 12, fall (silk) 1); x 13146-13360 21% (silk 12)
+   middle    3 (1-4); got there 12/12, put past a spot in 0; where: x 13147-13619 26% (silk 9); x 22095-22688 24% (silk 8); x 20474-20879 21% (silk 7)
+   expert    2 (0-3); got there 12/12, put past a spot in 0; where: x 22094-22633 42% (silk 8); x 20547-20878 32% (silk 6); x 18714-18762 16% (silk 3)
+3. THE CRUX (kid and adult): x 22094-22660, 20 tries in 24 plays (silk 19, fall (silk) 1); 86% through the level; 9.4 s after the flag or the put-back
+4. THE LEAD'S BARS: PASS the slow child at most 8 tries, put past a spot in at most 1 play of 12; PASS the crux at 60% or later
+
+== EASY ==
+1. STRAIGHT RUNS over 700 px (adult's cleanest play, seed 1, 175.9 s): 2, 9 s in all, 5% of the level
+   x 243 -> 1369: 1117 px, 4.9 s; from the start to jump over a drop; in 12 of 12 plays
+   x 25101 -> 26188: 1087 px, 3.9 s; from cuppers to the end; in 12 of 12 plays
+2. TRIES LOST a play (hearts + falls + put-backs + storeys climbed again), the median
+   kid       0 (0-0)  target 0 to 1: OK; got there 12/12, put past a spot in 0
+   adult     0 (0-0); got there 12/12, put past a spot in 0
+   child     0 (0-0); got there 12/12, put past a spot in 0
+   middle    0 (0-0); got there 12/12, put past a spot in 0
+3. THE CRUX: none. Nobody loses a try anywhere.
+4. THE LEAD'S BARS: PASS Easy at most 35% straight, no run over 6 s

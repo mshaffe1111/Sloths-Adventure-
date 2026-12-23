@@ -5,6 +5,7 @@
  * steps them against Pokey each frame, and draws them (w5Look.ts: stand-ins until the World 5 art lands). The engine only hands it
  * what it needs through `W5Host`, as World 4 does (w4Play.ts).
  */
+import { inShy, TemptWatch } from './w5Tempt.ts';
 import { drawPetal } from './petalSprites.ts';
 import { drawPaintedButterfly } from './butterflySprites.ts';
 import { drawFx } from './bossFx.ts';
@@ -15,15 +16,16 @@ import {
   type GateState, type SoftSpan, type SoftState, type ViewBox, type W5Extras, WOBBLE,
 } from './w5Kit.ts';
 import { propPiece, CARVING_HIGH, cocoonStop, FIREFLY, fireflyAt, HOP_PROP, newTrolley, SHY, SOFT_SINK, stepShy, seatOpen, seatOut, stepTrolley, STUMP, stumpPetalAt, stumpSpot, TROLLEY, trolleyHomeX, trolleySeat, type HopPropKind, type SwayBloom, type Trolley, type TrolleyState } from './w5Kit.ts';
-import { butlerFaces, cupRock, pourerFace, propSpan, type HopProp, type ShyState } from './w5Kit.ts'; // ENG-W5T
+import { butlerBox, butlerFaces, cupRock, pourerFace, propSpan, type DangerBox, type HopProp, type ShyState } from './w5Kit.ts'; // ENG-W5T
 import type { GuideW5 } from './dotGuideView.ts'; // ENG-W5T
 import { drawFigure, warmFigure } from './figuresLook.ts'; // ENG-W5T
 import { WALL_H } from './physics.ts';
 // ── ENG-W5H ──
 import { W5Moon } from './w5Moon.ts';
-import { drawMoonBack, drawMoonFront, warmMoonArt } from './w5MoonLook.ts';
+import { drawMoonBack, drawMoonFront, putWarm, warmMoonArt } from './w5MoonLook.ts';
 import { W5Rooms, type MissWhy, type RoomBox, type RoomPiece } from './w5Rooms.ts';
-import { drawCrowd, drawRoomsBack, drawRoomsFront } from './w5RoomsLook.ts';
+import { setSilkCeiling } from './hungSilk.ts';
+import { drawCrowd, drawHolds, drawRoomsBack, drawRoomsFront } from './w5RoomsLook.ts';
 // ── /ENG-W5H ──
 import { carvingsForPokey } from './meecaCarved.ts';
 import { FLICKER_CLIPS } from './flickerClips.ts';
@@ -49,7 +51,7 @@ import { drawAura } from './readable.ts';
 import type { Collectible, Enemy, Platform, PlayerState as Player, Vine } from './types.ts';
 import { FONT_UI } from './fonts.ts';
 // (ENG-W5E: the musical web)
-import { W5Pads, type PadsHost } from './w5Pads.ts';
+import { PADS, W5Pads, type PadsHost } from './w5Pads.ts';
 import { bankVeils, drawPadsAir, drawPadsBack, drawPadsFront, type Veil } from './w5PadsLook.ts';
 import type { LessonPlace } from './dotGuide.ts';
 // (ENG-W5D: the feast at bug size)
@@ -155,6 +157,8 @@ const said = (key: string) => `tip:${key}`;
 /** what a cake or the tray did to him stays up this long (s): the engine's 0.8 s pop-up was gone before it was read */
 export const W5_POP_LIFE = 1.6;
 type W5Box = { x0: number; y0: number; x1: number; y1: number };
+/** a table's card is held out to him on its floor, and up to this far over it (px: a jump beside it keeps it up); never while he is under it */
+const CARD_LEVEL = 240;
 /** the table card is drawn at least as large on the screen as at this zoom (upright at 320 x 782, where it reads), up to this scale */
 export const CARD_READ_ZOOM = 0.87;
 const CARD_MAX_SCALE = 1.8;
@@ -205,6 +209,8 @@ export class W5Play {
   private cocoons: Array<CocoonState & { swing: number }>;
   /** the silk lines (World 5's lianas), for Dot's line as the first comes into view */
   private silkLines: Vine[];
+  /** the climbs laid with holds */
+  private heldClimbs: Vine[];
   /** the Seamstress at her knitting, and when her last lace was cast (for its flight to him) */
   private orchidOf = new Map<number, number>();
   /** where the table card was drawn last frame (world), for Dot's bubble to keep clear of; null when it is not up */
@@ -225,6 +231,8 @@ export class W5Play {
   private tugAt = -99;
   /** for the Trophy Room: trays punched away, and the times he wiggled free of a soft seat (the Silk Shaker badge) */
   private traysKnocked = 0;
+  /** what tempts him on this level, and what he said no to: the medals' count (w5Tempt.ts) */
+  private tempts: TemptWatch;
   private silkShed = 0;
 
   /**
@@ -275,7 +283,9 @@ export class W5Play {
     this.feast = w5.feast ? new FeastPlay(w5.feast, platforms) : null; // (ENG-W5D)
     if (this.feast) warmFeast();
     this.silkLines = vines.filter((v) => v.silk);
+    this.heldClimbs = vines.filter((v) => v.holds);
     this.eaten = (w5.cakes ?? []).map(() => false);
+    this.tempts = new TemptWatch(w5);
     this.butlers = (w5.butlers ?? []).map(() => newButler());
     this.trayFly = (w5.butlers ?? []).map(() => null);
     this.threadAt = (w5.threads ?? []).map(() => -99);
@@ -331,7 +341,14 @@ export class W5Play {
     // ── ENG-W5H ──
     this.moon = w5.moons?.length ? new W5Moon(w5.moons, platforms) : null;
     this.rooms = w5.rooms ? new W5Rooms(w5.rooms, platforms) : null;
+    const rooms = this.rooms?.row.rooms, hold = rooms ? platforms.filter((q) => q.type === 'solid' && !q.broken && !q.soft && !q.pad && q.width > 60) : [];
+    setSilkCeiling(rooms ? (x, y) => {
+      const over = Math.max(-Infinity, ...hold.filter((q) => x > q.x && x < q.x + q.width && q.y + q.height < y - 40).map((q) => q.y + q.height));
+      const room = rooms.find((r) => x > r.x0 && x < r.x1 && y > r.top - 20 && y < r.bottom + 20)?.top ?? y - 420;
+      return over > room ? { top: over - 6, loose: false } : { top: room, loose: true };
+    } : null);
     if (this.moon) {
+      this.moon.stacked = !!rooms;
       this.roomPieces.push(this.moon);
       warmMoonArt(w5.moons!.some((q) => q.dark));
     }
@@ -443,7 +460,8 @@ export class W5Play {
       if (rooms.at >= 0) h.tip(said(W5_TEACH.room), W5_TEACH.room, 3.6);
     }
     if (!moon) return;
-    moon.step(dt * (rooms?.rate ?? 1), { player: p, easy: !!h.easy, steer: h.steer, standing: h.standing, sfx: (k) => h.sfx(k), moment: (id) => h.moment?.(id) });
+    moon.step(dt * (rooms?.rate ?? 1), { player: p, easy: !!h.easy, steer: h.steer, standing: h.standing, sfx: (k) => h.sfx(k), moment: (id) => h.moment?.(id),
+      note: (k) => h.notes?.([{ g: h.t, kind: 'soft', step: PADS.ladder[Math.min(k + 2, PADS.ladder.length - 1)], dur: 1.1 }]) });
     if (!this.moonTold && moon.moons.some((m) => !m.dark && !m.follow && Math.abs(m.steps[0].x - p.x) < 620 && onHisLevel(p.y, m.y))) {
       this.moonTold = true;
       h.tip(said(W5_TEACH.moon), W5_TEACH.moon, 4);
@@ -916,17 +934,21 @@ export class W5Play {
     this.rude?.setEasy(!!h.easy);
     const creep = this.rude && this.soft.phase === 'free' ? this.rude.step(dt, h) : 1;
     if (this.pourFaces.length) this.rude!.view.pourers.forEach((s, i) => Object.assign(this.pourFaces[i], pourerFace(w5.rude!.pourers![i], s.x))); // ENG-W5T
+    // (a sniff or a sip is a treat taken: the record the Queen's medal reads, as the old cakes' was)
+    if (this.tempts.step(heroMid(p), heroFeet(p), { sniffed: this.feast?.st.sniff.done, cups: this.rude?.view.cuppers, sat: this.seat?.span ?? null })) h.ate?.();
     return { speed: sleepySpeed(this.sleepy) * creep, pull: this.pull };
   }
 
   /**
-   * what this run did, for the Trophy Room (badges.ts StageStats): cakes avoided (every tray punched away, and on a clear every cake
-   * left uneaten), petals picked from the orchids' cups while they were open, and the times the silk was shaken off
+   * what this run did, for the Trophy Room (badges.ts StageStats): what he said no to (w5Tempt.ts, on a clear: the cakes, cups and seats he came by and left
+   * alone; and every old tray punched away and cake left uneaten), flowers picked from the shy orchids by the road, petals from an old orchid's open cup, and the
+   * times the silk was shaken off; `tookTreat`: a cake sniffed or a cup drunk on the way
    */
-  tally(collectibles: readonly Collectible[], win: boolean): { cakesAvoided: number; orchidPetals: number; silkShed: number } {
-    const uneaten = win ? this.eaten.filter((e) => !e).length : 0;
+  tally(collectibles: readonly Collectible[], win: boolean): { cakesAvoided: number; roadOrchids: number; orchidPetals: number; silkShed: number; tookTreat: boolean } {
+    const uneaten = win ? this.eaten.filter((e) => !e).length + this.tempts.refused : 0;
     const orchidPetals = collectibles.filter((c) => c.collected && this.orchidOf.has(c.id)).length;
-    return { cakesAvoided: this.traysKnocked + uneaten, orchidPetals, silkShed: this.silkShed };
+    const roadOrchids = collectibles.filter((c) => c.collected && c.type === 'flower' && inShy(this.w5.shy, c)).length;
+    return { cakesAvoided: this.traysKnocked + uneaten, roadOrchids, orchidPetals, silkShed: this.silkShed, tookTreat: this.tempts.tookTreat || this.eaten.some((e) => e) };
   }
 
   /** the shy orchids, BEHIND him (drawBack only; w5Draw.test.ts checks it): the painted open and closed blooms standing on their floor, each
@@ -1023,6 +1045,7 @@ export class W5Play {
     if (nightNow) drawBoughMoss(ctx, this.platformsRef, nightNow, view);
     if (this.feast) { const v = viewRect(ctx, feastView, 4); drawFeastGround(ctx, this.feast, v); drawFeastBack(ctx, this.feast, v); } // (ENG-W5D)
     if (this.moon) drawMoonBack(ctx, this.moon, t, this.viewH(view), w5.light); // ENG-W5H
+    for (const v of this.heldClimbs) if (vis(v.x)) drawHolds(ctx, v, t);
     if (this.rooms) drawRoomsBack(ctx, this.rooms, t, this.viewH(view)); // ENG-W5H
     for (const d of w5.decor ?? []) if (!d.front && vis(d.x, d.w)) this.decor(ctx, d, t);
     this.rude?.drawBack(ctx, t, view); // ENG-W5G
@@ -1167,6 +1190,8 @@ export class W5Play {
     let card: W5Box | null = null;
     if (p) {
       for (const tb of [...(w5.tables ?? []), ...(this.chairs?.cards(p) ?? [])]) { // (ENG-W5C: and a card a chair holds out)
+        // (only on its own floor: 5-9's last table held its card out over the room two floors under it, and hid that room's way out)
+        if (p.y + p.height > tb.y + 40 || p.y + p.height < tb.y - CARD_LEVEL) continue;
         const d = Math.abs(p.x - tb.x);
         // (as large on the screen as upright at 320 x 782 shows it, where it reads: sideways and short the view is zoomed out, and at
         // 782 x 288 its words were too small to read; QA 5-1, 2026-10-26)
@@ -1337,12 +1362,8 @@ export class W5Play {
   /** a checkpoint as the painted lace pennant (its pole's foot at the flag's spot); false leaves the engine's plain flag */
   drawFlag(ctx: CanvasRenderingContext2D, cp: { x: number; y: number; reached: boolean }, t: number, world: number): boolean {
     if (!w5ArtReady()) return false;
-    if (!cp.reached) {
-      ctx.save();
-      ctx.translate(cp.x + 20, cp.y - 52);
-      drawAura(ctx, 'take', world, 30, 40, t, cp.x * 0.01);
-      ctx.restore();
-    }
+    // (its light is warm all through: the aura of a thing to take is dark in the middle, for a petal to lie on, and a pennant's thin pole left it a black hole)
+    if (!cp.reached) putWarm(ctx, cp.x + 20, cp.y - 52, 0.7 + 0.2 * Math.sin(t * 2.4 + cp.x), 1.1, 1.35);
     return drawPennant(ctx, cp.x, cp.y, cp.reached, t);
   }
 
@@ -1372,6 +1393,31 @@ export class W5Play {
     // (and the Seamstress with the "!" over her: her tell is the warning, never under the bubble)
     for (const sm of this.w5.seamstresses ?? []) {
       if (sm.x + 80 > view.x0 && sm.x - 80 < view.x1) out.push({ x0: sm.x - 80, y0: sm.y - seamTop('tell') - 70, x1: sm.x + 80, y1: sm.y });
+    }
+  }
+
+  /**
+   * What is LIVE now and may cost him (a heart, a sit, a sleepy spell), boxed for the guide's view (GuideView.dangers): no card is put on one, and
+   * one that comes under a card moves it (dotGuidePerch.ts cardOnWant). keepOuts are marks on the page a card is only placed by: a butler who walked in
+   * under a card already up was hidden as he poured (DIRECT-56, 12-22). World 5's pieces, gone through once:
+   *   in:  the pouring butlers and their tea, a cup held out (w5RudePlay.ts), the chairs that hop (w5ChairsPlay.ts), a trolley rolling or with its seat
+   *        out, a cake held out, a teapot from its rattle on
+   *   not: the spiders (the animals', v.enemies); the Seamstress, cards, carvings and cocoons (they stand still: keepOuts); a trolley on a rail (his own
+   *        ride); the soft beds and seats that never move; the feast, the web, the moonflowers, the posts and the steam that lifts (they cost him nothing)
+   */
+  guideDangers(out: DangerBox[]): void {
+    this.rude?.dangers(out);
+    this.chairs?.dangers(out);
+    (this.w5.trolleys ?? []).forEach((tr, i) => {
+      const s = this.trolleySt[i];
+      if (tr.rail || s.phase === 'home') return;
+      const seat = seatOut(s) ? trolleySeat(tr, s) : null;
+      out.push({ x0: Math.min(s.x, seat?.x0 ?? s.x), x1: Math.max(s.x + TROLLEY.w, seat?.x1 ?? s.x), y0: tr.y - TROLLEY.drawH, y1: tr.y });
+    });
+    (this.w5.butlers ?? []).forEach((b, i) => { if (this.butlers[i].phase === 'offer') out.push(butlerBox(b)); });
+    for (const q of this.w5.pots ?? []) if (potAt(q, this.clock).phase !== 'idle') {
+      const at = spoutOf(q);
+      out.push({ x0: Math.min(q.x - 40, at.x - TEAPOT.half), x1: Math.max(q.x + 40, at.x + TEAPOT.half), y0: at.y - TEAPOT.rise, y1: q.y });
     }
   }
 

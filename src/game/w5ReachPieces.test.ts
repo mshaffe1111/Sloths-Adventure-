@@ -8,6 +8,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { REACH_W5, RealReach } from './realReach.ts';
 import { setDifficulty } from './difficulty.ts';
+import { build59 } from './direct/level59.ts';
+import { DIRECT_LEVELS } from './direct/registry.ts';
 import { problemsOf } from './w5RealReachHarness.ts';
 
 const STOPS: ReadonlyArray<readonly [keyof typeof REACH_W5, string, string]> = [
@@ -17,6 +19,10 @@ const STOPS: ReadonlyArray<readonly [keyof typeof REACH_W5, string, string]> = [
 for (const [piece, id, what] of STOPS) test(`planted: '${piece}' off, and ${id} is RED: ${what} is never got to`, (t) => {
   setDifficulty('normal');
   REACH_W5[piece] = false;
+  // (5-9 with each room's floors its own: since they are laid as one floor from door to door, 12-22, the search gets from room to room along it, the lesson
+  //  off or on)
+  const was = DIRECT_LEVELS[id];
+  if (piece === 'rooms') DIRECT_LEVELS[id] = { ...was, layouts: [{ normal: build59('normal', undefined, false).layout, easy: build59('easy', undefined, false).layout }] };
   try {
     const r = new RealReach(id, 1, { traps: false }).search();
     t.diagnostic(`shrine ${r.exitReached}, missed ${r.missed.map((c) => `${c.type}@${Math.round(c.x)}`).slice(0, 4).join(' ')}`);
@@ -24,6 +30,7 @@ for (const [piece, id, what] of STOPS) test(`planted: '${piece}' off, and ${id} 
     else assert.deepEqual(r.missed.map((c) => c.type), ['find']);
   } finally {
     REACH_W5[piece] = true;
+    DIRECT_LEVELS[id] = was;
   }
 });
 

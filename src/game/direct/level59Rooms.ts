@@ -82,6 +82,8 @@ const thirsty: MakeRoom = (a) => ({
     floors: [shelf(a, 0, 360, 0), shelf(a, 360, 440, 230)],
     butlers2: [{ kind: 'pour', x0: a.x(170), x1: a.x(310), floor: a.y(0), perch: a.y(200), stands: 'left', id: 'late' }],
     thirsty: [{ x: a.x(270), floor: a.y(0), id: 'thirsty' }],
+    // (from the ledge the way on is UP, through the floor: the climb he knows from the landing, its orchids for holds)
+    climbs: [{ x: a.x(404), top: a.y(335), bottom: a.y(230), holds: true }],
     petals: [195, 335].map((x) => ({ x: a.x(x), floor: a.y(0), n: 1 })),
   },
 });
@@ -159,7 +161,7 @@ const same: MakeRoom = (a, s) => {
 const last: MakeRoom = (a) => ({
   name: '12 the last room', rise: 352, way: [[215, 0], [400, 36], [314, 86], [226, 136], [138, 186], [50, 232], [236, 292]], top: 449, low: 4, door: 22,
   beat: {
-    floors: [ground(a, 0, 95, 0), ground(a, 95, ROOM.w, -60), shelf(a, 364, 446, 36), shelf(a, 0, 90, 232), shelf(a, 364, 440, 352)],
+    floors: [ground(a, -60, 95, 0), ground(a, 95, ROOM.w, -60), shelf(a, 364, 446, 36), shelf(a, 0, 90, 232), shelf(a, 364, 440, 352)],
     cookies: [{ x0: a.x(150), y: a.y(0), n: 1 }],
     pads: [{ id: 'last', at: leaves(a, LEAF.right.slice().reverse(), 36, [2, 4, 5]) }],
     moons: [{ x: a.x(418), floor: a.y(352), pool: { x0: a.x(120), x1: a.x(ROOM.w) }, steps: [{ x: a.x(236), y: a.y(292), w: 72, only: 'light' as const }] }],

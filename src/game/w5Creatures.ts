@@ -160,7 +160,7 @@ export function warmW5Seamstress(): boolean {
 const seamAnim = makeCreatureAnim(SEAMSTRESS_ANIM_URL, SEAMSTRESS_ANIM, SEAMSTRESS_SEQ, SEAMSTRESS_ANIM_UP);
 /** her knitting alone, the same frames cut into a sheet of their own (tools/art/w5/seamknit.py): it is all a stage shows of her, and with the
  *  whole sheet a stage held 92 MB for one small figure. The whole sheet loads the first time she does anything else */
-const seamKnit = makeCreatureAnim(SEAMSTRESS_KNIT_URL, SEAMSTRESS_KNIT, { idle: SEAMSTRESS_SEQ.idle }, SEAMSTRESS_ANIM_UP);
+const seamKnit = makeCreatureAnim(SEAMSTRESS_KNIT_URL, SEAMSTRESS_KNIT, { idle: SEAMSTRESS_SEQ.idle }, SEAMSTRESS_ANIM_UP, 'seamstress-knit');
 /** where in her attack clip a pose stands: the tell is its first 60% (needles up), the cast the rest (the lace flies); u 0..1 through each */
 export const seamClipAt = (pose: SeamPose, u: number): number => {
   const v = Math.max(0, Math.min(1, u));
