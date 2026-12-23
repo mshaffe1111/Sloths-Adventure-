@@ -1,0 +1,3 @@
+World 8 on one phone page (SCOUT-W7, 12-23, for the lead to show Matt). python3 build.py makes index.html; the shape is shared, ../world_page.py. Not published.
+Sources: w8-journey.md, w8-boss.md, w8-sounds.md, and SCOUT-W6's w8-deeper.md (t-w6-scout). Only 8-4 is built, without the sleep at its middle rest.
+The weakest row is 8-3: today's 8-3 is vines too, and everything new in it is the counting. Its spare is the seesaw bough and the night monkey.
