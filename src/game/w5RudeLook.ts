@@ -15,8 +15,9 @@ import { W4_FALLS_URL } from './w4FallsArt.ts';
 import { FONT_READ } from './fonts.ts';
 import { CLOTH, THIRST, TUG } from './w5Rude.ts';
 import { drawLeafPiece } from './leafSprites.ts';
-import { lianaStrand, protoArtReady } from './protoArt.ts';
-import { LIMB, limbVines, paintCloth, paintLegs, paintLimb, paintTable } from './w5RudeWood.ts';
+import { drawSilkThreads } from './hungSilk.ts';
+import { protoArtReady } from './protoArt.ts';
+import { LIMB, limbTies, paintCloth, paintLegs, paintLimb, paintTable } from './w5RudeWood.ts';
 import { railSag, TROLLEY, type Trolley, type TrolleyState } from './w5Kit.ts';
 
 /** every frame the pieces ask for (the art lane's list) */
@@ -401,22 +402,10 @@ export function limbPic(w: number): HTMLCanvasElement | null {
   const q = sheetFor(w, LIMB.h);
   return q && paintLimb(q.c, w) ? q.cv : null;
 }
-/** one length of the vine it hangs on, made once: the painted liana, thin, in leaf */
-const VINE = { w: 44, h: 260 } as const;
-let vinePic: HTMLCanvasElement | null = null;
-function vine(): HTMLCanvasElement | null {
-  if (vinePic) return vinePic;
-  const q = protoArtReady() ? sheetFor(VINE.w, VINE.h) : null;
-  if (!q) return null;
-  lianaStrand(q.c, VINE.w / 2, 0, VINE.h, 0.42);
-  let ok = true;
-  for (const [key, dx, y, w, rot] of [['green_A01_3', -8, 34, 17, 0.8], ['green_A02_3', 8, 78, 16, -0.7], ['green_A09_0', -7, 132, 15, 0.5], ['green_A01_3', 8, 171, 17, -0.9], ['green_A02_3', -8, 226, 16, 0.6]] as const) ok = drawLeafPiece(q.c, key, VINE.w / 2 + dx, y, w, 0, { rot }) && ok;
-  return ok ? (vinePic = q.cv) : null;
-}
-/** the limb from x0 with his feet at y, hung on its vines, up past the view's top `y0` */
+/** the limb from x0 with his feet at y, hung on silk (hungSilk.ts), up past the view's top `y0`. It hung on leafy lianas, and a leafy rope means "climb me"
+ *  (the lead, 12-23, from a cold read of 5-9: they ran down past his floor, and he could not) */
 export function drawLimb(ctx: CanvasRenderingContext2D, pic: HTMLCanvasElement, x0: number, y: number, w: number, y0: number, view: { x0: number; x1: number }): void {
-  const v = vine();
-  if (v) for (const at of limbVines(w)) if (x0 + at > view.x0 - VINE.w && x0 + at < view.x1 + VINE.w) for (let b = y + 4, i = 0; b > y0 - 20; b -= VINE.h - 1, i++) ctx.drawImage(v, x0 + at - VINE.w / 2, b - VINE.h, VINE.w, VINE.h);
+  drawSilkThreads(ctx, limbTies(w).map((at) => x0 + at).filter((x) => x > view.x0 - 10 && x < view.x1 + 10), y + 4, y0 - 20, x0 + w / 2);
   ctx.drawImage(pic, x0, y - LIMB.top, w, LIMB.h);
 }
 /** A TROLLEY'S RAIL: two silk threads from bank to bank under its wheels (the painted dewy thread), dipping where it is and shivering as it rolls over them */
