@@ -12,6 +12,7 @@ from collections import deque
 COLS, ROWS, SAFE = 9, 8, 3
 DOOR = (8, 6)          # the door is in the right-hand wall of this square; it counts once the square is hollow
 FULL = frozenset({'wall', 'roof', 'corner'})
+ROCK = set()           # squares that can't be dug, and so are never thin
 
 def solid(air, c, r):
     if r < 0: return False                      # above the hall: open
@@ -57,7 +58,7 @@ def reach(air, start, can):
             if m not in seen: seen.add(m); todo.append(m)
     return seen
 
-def thin(air): return [c for c in range(COLS) if (c, 1) not in air and (c, 2) in air]
+def thin(air): return [c for c in range(COLS) if (c, 1) not in air and (c, 1) not in ROCK and (c, 2) in air]
 
 def check(dug, can=FULL):
     """'' when the dig leaves a road; else what is wrong. The worst case is all the thin floor gone; both ends are looked at."""

@@ -260,13 +260,16 @@ round rooms. He puts his paw on it.
   under it shivers, thinks for a breath, and falls.
 - Grows: A small carving: one stone, two sleepers, no hurry. He steps out, a breath, and a piece of the hall drops: a step down he needed. A second: he needs a hole
   there and a floor here, and he draws it.
-- Turns: The third carving is of the hall he is standing in. The way on is under the far end. Everything he hollows between here and there he will have to cross.
-- The hard place: Out of the wall and across the hall, ten to fifteen seconds, the floor going a breath behind him exactly where he dug it. If he was greedy it is a hard
-  run. If he was neat it is a stroll. He can go back in and dig again.
+- Turns: The third carving is of the hall he is standing in, and its top line shows what stands on every bay: petals, a heart. Whatever he hollows under them, he
+  loses them. And the stone he used to drop on sleepers is standing in his own way out: he has to bring it down behind him.
+- The hard place: The far room at the bottom, with one way in and somebody already coming through it. Dig under the stone, step aside, up through the place where it
+  stood. Then out of the wall and across the hall, ten to fifteen seconds, the floor going a breath behind him exactly where he dug it. He can always go back in and
+  dig again.
 - Ends: At the bottom of it all, in the biggest hole he made, is a great face that was buried there. It opens its eyes to tell him about the floor.
 - His hands: hold a way and he digs that way. Tap close to a sleeper to tickle it: it holds its breath and swells, and can't move until it has laughed.
 - What is hard, by decisions: where to put the tunnel, twice over. It has to bring them under the stone. **And whatever he hollows out in here is where the real
-  floor falls in out there.** Dig too much and he has no road home.
+  floor falls in out there,** with whatever stood on it: seeds in the wall, or petals in the hall? (Corrected 12-23: this page said a greedy digger gets a hard run
+  and may lose his road. A model of the hall says no: his own tunnels are always a road. The price is what stood on the floor. See `w7-carvings/README.md`.)
 - What is ours: the tickle, the sleepers, and most of all the hall above. The original's level was gone when you finished it. Here he has to go and walk on it.
 - Needs: the digging carving, a gray toy at ENG-W7FACE now; stones that fall a breath late NEW S on it; the hall that falls where he dug: crumbling floors HAVE, laid
   from his own tunnels NEW M; a check that every dig leaves some road NEW S-M; sleepers NEW, art.

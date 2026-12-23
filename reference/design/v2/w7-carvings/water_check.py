@@ -1,19 +1,20 @@
 """7-3: THE LAST FIVE CHAIRS, over the water (SCOUT-W7, 12-23). Design, not game code.   python3 water_check.py
-Rows 7, 6, 5 are giants' feet as in cross_check.py; row 4 is the middle bank; rows 3, 2, 1 are water; row 0 the chairs.
+Rows 7 and 5 are giants' feet as in cross_check.py, a bank after each (6, 4); rows 3, 2, 1 are water; row 0 the chairs.
 In a water lane 's' is a slab and 't' a turtle. They go by whole squares on their lane's beat and carry him along. The square they come to
 next shows a ripple SHADOW s before. A turtle he has stood on for SINK s goes under, for DOWN s, all of its pair together.
 Off his footing, or carried off the edge: a chip, and he is back on the last bank he stood on.
 THE POLITE ONE: stand still on a bank for WAIT s in front of row 5 or row 7, and that lane stops, one foot in the air, for HELD s. Once a crossing each."""
 import random
 W, RING, TICK, HOP, SHADOW, SINK, DOWN, WAIT, HELD = 9, 12, .05, .15, .4, 1.6, 1.5, 1.2, 1.8
-FEET = {7: ('f.f.....f.f.', 1, 1.2), 6: ('.f.f....f.f.', -1, 1.1), 5: ('.f.f..f.f...', 1, 1.0)}
+FEET = {7: ('f.f..f.f....', 1, 1.0), 5: ('.f.f..f.f...', -1, .9)}
 WATER = {3: ('ssss..ssss..', -1, 1.3), 2: ('sss...sss...', 1, 1.2), 1: ('tt..tt..tt..', -1, 1.4)}
-QUICK, BANKS = .94, (8, 4)
+QUICK, BANKS = .94, (8, 6, 4)
 
 class Picture:
+    water = WATER
     def __init__(s, filled, easy=False, polite=True):
         k = QUICK ** filled * (1.25 if easy else 1); s.k = k; s.sh = SHADOW * (1.5 if easy else 1); s.polite = polite
-        s.lane = {r: [p, d, b * k, 0., 0] for r, (p, d, b) in {**FEET, **WATER}.items()}      # pattern, way, beat, time in the beat, steps
+        s.lane = {r: [p, d, b * k, 0., 0] for r, (p, d, b) in {**FEET, **s.water}.items()}      # pattern, way, beat, time in the beat, steps
         s.held, s.asked, s.under, s.stood = {}, set(), {}, 0.
     def at(s, r, c, ahead=0):
         p, d, _, _, n = s.lane[r]; i = (c - d * (n + ahead)) % RING
@@ -32,7 +33,6 @@ class Picture:
         s.stood = s.stood + TICK if still else 0.
         for f in (7, 5):
             if s.polite and r == f + 1 and r in BANKS and s.stood >= WAIT and f not in s.asked: s.asked.add(f); s.held[f] = HELD
-            if s.polite and f == 5 and r == 6 and s.stood >= WAIT and f not in s.asked: pass
         for f in list(s.held):
             s.held[f] -= TICK
             if s.held[f] <= 0: del s.held[f]
@@ -84,9 +84,12 @@ def cross(rng, filled, chair, react, sloppy, easy=False, polite=True):
 HANDS = (('child', .45, .06), ('ordinary', .30, .03), ('sure', .18, .0))
 ORDER = (4, 2, 6, 0, 8)
 if __name__ == '__main__':
+    Picture.water = {**WATER, 2: ('............', 1, 1.2)}; rng = random.Random(1)
+    print('planted, a water lane with nothing in it:', 'nobody crosses, as it should be' if all(cross(rng, 0, 4, .18, 0)[1] >= 120 or cross(rng, 0, 4, .18, 0)[0] >= 30 for _ in range(4)) else 'CROSSED, AND SHOULD NOT')
+    Picture.water = WATER
     for easy in (False, True):
         for who, react, sloppy in HANDS:
-            rng = random.Random(5); n = 60; per = [0.] * 5; secs = []; why = {}
+            rng = random.Random(5); n = 150; per = [0.] * 5; secs = []; why = {}
             for _ in range(n):
                 tot = 0.
                 for f, ch in enumerate(ORDER):

@@ -21,7 +21,7 @@ of the screen, so his thumb lies on the bottom rows. So for both carvings here:
 - Upright: hearts and chips on top (132 px, the toy's own number), then the picture, then nothing but thumb. In `pictureRect` that is `foot` 240 upright, where it was 14.
 - Sideways: hearts to the left of the picture and chips to the right, not above it. Above it the lowest phone would have 22 px squares, too small to read.
 - 9 is odd, so there is a middle; five chairs fit with a wall between each two; and a square is as wide as in the toy today, so its drawing can stay.
-- Pictures: `7-3-giants-A.png`, `7-3-giants-B.png`, `7-6-upright-390.png`, `7-6-sideways-844.png`. Code-drawn, for the layout only.
+- Pictures: `7-3-giants-B.png` (and A, not taken), `7-3-water-390.png`, `7-6-upright-390.png`, `7-6-sideways-844.png`, `7-6-deep-390.png`. Code-drawn, for the layout only.
 
 ## His thumb
 A square is something to see, never something to hit. He touches anywhere, and best in the free part.
@@ -46,8 +46,8 @@ A square is something to see, never something to hit. He touches anywhere, and b
 ```
 **The lanes have moved since 82bafda05:** a bank after every lane. Where two lanes touched, the giants stood on each other's feet and nobody could have read it.
 
-**The giants must read as giants at 42 px.** Two ways, upright: `7-3-giants-A.png` (the whole giant from above, see-through, feet solid) and `7-3-giants-B.png` (legs like tree trunks, fading out above).
-**My pick is B.** Seen at the phone's own size, B says "somebody enormous is walking past" before you look twice. A says "a strange animal": from above, a paw in front of a head looks like the head.
+**The giants must read as giants at 42 px.** Two ways were drawn: `7-3-giants-A.png` (the whole giant from above, see-through, feet solid) and `7-3-giants-B.png` (legs like tree trunks, fading out above).
+**RULED by the lead: B.** Seen at the phone's own size, B says "somebody enormous is walking past" before you look twice. A says "a strange animal": from above, a paw in front of a head looks like the head.
 B is what the old games did too: the floor from above, everybody on it from in front. Its price: a shin covers part of the square above, so it fades to nothing there and never covers a small animal or him.
 
 - `f` is a foot that is down. A lane is a ring of 12 squares, 9 in view: `f.f.....f.f.`, `.f.f...f.f..`, `.f.f...f.f..`, `.f.f.f......` for rows 7, 5, 3, 1.
@@ -67,6 +67,42 @@ CHECKED (`python3 cross_check.py`), with a model hand that sees only the square 
 
 A careful road was there from 200 of 200 starts. A planted lane with no gap: nobody crosses. A quarter quicker, the child loses 8 chips and not 3. These hands are mine,
 not the shared hand; they say which way a number pushes, not what a child will do.
+
+## 7-3, the second carving: the last five chairs, over the water
+```
+     A B C D E F G H I
+ 0   c | c | c | c | c     the last five chairs
+ 1   t t . . t t . . t     <  turtles in pairs, 1.4 s: they sink
+ 2   s s s . . . s s s     >  slabs of three, 1.2 s
+ 3   s s s s . . s a s     <  slabs of four, 1.3 s; one small animal riding by
+ 4   . . . . . . . . .     the middle bank
+ 5   . f . f . . f . f     <  panthers, 0.9 s
+ 6   . . . . . . . . .     a bank
+ 7   f . f . . f . f .     >  crocodiles, 1.0 s
+ 8   . a a . P . . a .     he starts here
+```
+Rings of 12: row 7 `f.f..f.f....`, 5 `.f.f..f.f...`, 3 `ssss..ssss..`, 2 `sss...sss...`, 1 `tt..tt..tt..`.
+- What he feared becomes what he needs: below the bank he dodges what moves, above it he must stand on it. It carries him a whole square on its beat; a ripple shows the next square 0.4 s before.
+- **A turtle he stands on for 1.6 s goes under,** both of the pair, for 1.5 s. It pulls its head in first.
+- In the water, or carried off the edge: a chip, and he is back **on the last bank he stood on**, not at the start.
+- **The polite one.** Stand still on a bank for 1.2 s and the lane in front stops, one foot in the air, for 1.8 s. Once a lane, each crossing. It is his oldest trick, and the giants have manners.
+- The eleventh chair is not in the row of five. It stands on the middle bank's far left, plain, always open. (Where, exactly, is the lead's: it is one square of bank.)
+- A chair already filled, or the wall between: he just doesn't go. No chip.
+- Each chair filled, every lane is 6 in 100 quicker.
+
+CHECKED (`python3 water_check.py`), the same three hands, 150 carvings each:
+
+| | Chips at each chair, first to last | In all | Time |
+|---|---|---|---|
+| Normal, child | 0.5, 0.3, 0.6, 0.8, **2.9** | 5.0 (a heart and a half) | 98 s |
+| Normal, ordinary | 0.3, 0.2, 0.5, 0.4, **1.3** | 2.7 | 68 s |
+| Normal, sure | 0, 0, 0.3, 0, 0.4 | 0.7 | 44 s |
+| Easy, child | 0.3, 0.2, 0.4, 0.5, 2.1 | 3.4 and never a heart | 95 s |
+
+**The tenth chair is the hard place, as the page wanted:** the corner, one turtle's width, and everybody at their quickest. A planted water lane with nothing in it: nobody crosses.
+Not measured: how much the polite one helps. My hand goes when it is clear and hardly ever stands still long enough to be seen.
+Both carvings together, on Normal: a child loses about eight chips, so two hearts and most of a third, in two and a half minutes; an ordinary hand three or four chips, in under two. That is most of the level,
+and it is dear for a child. If it proves too dear in the hand, slow the turtles first.
 
 ## 7-6, the first carving: one stone, two sleepers
 ```
@@ -97,6 +133,38 @@ CHECKED at the toy's speeds (`python3 first_dig.py`: dig 4 squares a second, wal
 
 With a yawn of 1 s a child is touched every time; with 2 s, unless he goes straight on. So: 3 s here, 2 in the second picture, 1 in the third.
 
+## 7-6, the deep carving: the lock
+```
+     A B C D E F G H I
+ 0   P . . . . . . . .     the hall, with what stands on it: petals on B C D E G, a heart on F
+ 1   . . . . . . s # #     # is rock: it can't be dug, and it never falls
+ 2   . s O . . . # = @     @ the face, and the little hole beside it
+ 3   . . . . . . # O .     THE LOCK: the stone at H stands in the only way to that hole
+ 4   . = B . s . # . .
+ 5   . . . . . O # s .
+ 6   . . # . . . # . .
+ 7   s . . . B = . = B     the wall of rock in G has one gap, down here
+ 8   # . . . . . . . #
+```
+In the toy's letters it is `PICTURE` in `deep_check.py`, ready to copy (`@` and the yawn are new to the toy).
+- **One idea, turned round.** Until now a stone was a thing to drop on somebody. This one is a door. Dig under it from the far room, step aside to I, and it comes down; go up through the place where it stood.
+- **And the far room has one way in.** Whoever he woke on the way is coming in behind him. So the stone he has to drop for the door is the stone that drops on them. That is the picture's best moment.
+- Each sleeper has a stone near it: C over the first, F over the second, the lock over the third. A sleeper yawns 1 s here.
+- Five seeds, all off the road. The one at G1 hangs right under the hall's floor.
+- The door is at H2, up a rise: he goes to the bottom to get to the top. When he is there the face opens its eyes, and the picture is over, settled or not.
+
+CHECKED (`python3 deep_check.py`), four roads at the toy's speeds, with a hand that knows the way:
+
+| The road | Squares dug | Seeds | Sleepers settled | Chips, quick thumb / slow | The hall after |
+|---|---|---|---|---|---|
+| short | 19 | 2 of 5 | 2 of 3 | 0 / 4 | 1 bay gone |
+| short, dawdling in the far room | 19 | 2 | 1 | 3 / 5 | 1 gone |
+| neat, all three | 26 | 2 | 3 | 0 / 3 | 2 gone, 1 thin |
+| greedy, every seed | 34 | 5 | 3 | 0 / 3 | 3 gone, 1 thin |
+
+These take 8 to 16 s because the hand already knows the answer; a person has to find it, and my guess is a minute. The slow thumb loses three or four chips: one trip out of the wall. That is the crux.
+**The second carving of 7-6,** between the small one and this, is not laid out.
+
 ## The hall falls where he dug: the rule, for a machine
 **Outside.** One square of the picture is one bay of the hall, 320 px wide and 140 deep (the lead's ruling; it was 120): 9 bays, 2,880 px. Row 0 is the hall's air and row 1 its floor.
 1. **AIR.** Every square he hollowed is air out there too.
@@ -120,11 +188,22 @@ CHECKED (`python3 dig_check.py 1500`), random digs of 10 to 70 squares, from nea
 **So the roof is the piece to build.** Without the creep under a roof he dug, one dig in four traps him. World 6's claw (roll under, go round, creep) is the nearest thing we have: ask ENG-STEPFOOT whether it can hold
 a side it is given instead of a marked root. The model counts no jumps, so it is harder on him than the game. Two planted faults go red: a cave he can only walk in, and a dig in two pieces.
 
-**What greed costs.** Thin floor over a drop that takes a heart: 0.28 a hall for a neat digger, 0.50 for a middling one, 0.83 for a greedy one. Open shafts cost him time: down one wall and up the other.
-Crossing 9 bays is about 10 s at a run, more with holes. (`w7-old.md` said twenty seconds; corrected there.) A thin bay takes 1.1 s to cross and the breath is 2.0, so a child who keeps moving is never dropped.
-The danger is stopping, and the sleepers he left.
+**What greed costs: I had it wrong, and the model caught it.** `w7-old.md` said a greedy digger gets a hard run and a neat one a stroll. He doesn't. He can hold whatever he dug, so his own
+tunnels are always a short cut, and more digging is no slower. The deep carving, dug neatly and then with more squares hollowed at random, 120 halls each:
+
+| Squares more than neat | To the door | Bays gone or thin, of the 7 that can go |
+|---|---|---|
+| none | 11.5 s | 3.0 |
+| 8 | 11.0 s | 3.9 |
+| 16 | 11.0 s | 4.8 |
+| 24 | 11.7 s | 6.0 |
+
+**What does go up is the floor he loses. So the price is what stood on it.** The top line of the picture is the hall, and it shows what stands on each bay: petals, a heart. A bay that is gone, or that goes under him, takes its things
+with it. Seeds in the wall or petals in the hall: he can see both, and he chooses. It is a fair price, it needs no words, and it is one line of data a bay.
+Moving the way out to the hall's far end does not help (22.0, 21.0, 20.6, 20.8 s); I tried it.
+The hall is 11 to 14 s to the door, my sums at 285 px a second, 220 climbing and 130 creeping. A thin bay takes 1.1 s to cross and the breath is 2.0, so a child who keeps moving is never dropped. The danger is stopping, and the sleepers he left.
 
 ## Not known
 - Nothing here has been in a hand. The 24 px, the shadow's 0.4 s, the yawn and the bay's size are guesses to try.
-- The deep carving of 7-6 and the water carving of 7-3 are not laid out yet.
+- The eleventh chair's square, and 7-6's second carving.
 - The rule has not been tried in the engine. The check counts squares, not px, so 140 for 120 changes nothing in it (run again: the same 0 of 500).
