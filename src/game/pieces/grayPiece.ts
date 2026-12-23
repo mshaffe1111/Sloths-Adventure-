@@ -4,13 +4,15 @@
  * question about a rule: a painted ruin answers for it (World 7's own backdrop has a great sleeping face in it). It steps nothing.
  */
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
+import { drawLoosePetal } from '../chairArt.ts'; // (ENG-W6LIGHTS)
+import type { Collectible } from '../types.ts'; // (ENG-W6LIGHTS)
 
 const GRAY = { back: '#d9d9de', upright: '#cdcdd3', stone: '#74747c', edge: '#55555c', top: '#8e8e97', every: 240 } as const;
 
 class GrayPiece implements StagePiece {
   readonly kind = 'gray';
   readonly layers: readonly PieceLayer[] = ['world'];
-  constructor(private readonly out: { x: number; y: number }) {}
+  constructor(private readonly out: { x: number; y: number }, private readonly petals: readonly Collectible[] = []) {}
   step() {}
   draw(ctx: CanvasRenderingContext2D, _layer: PieceLayer, host: PieceHost) {
     const v = host.view, w = v.w / v.zoom + 80, h = v.h / v.zoom + 80, x0 = v.x - 40, y0 = v.y - 40;
@@ -27,6 +29,8 @@ class GrayPiece implements StagePiece {
       ctx.fillStyle = GRAY.edge;
       ctx.fillRect(q.x, q.y + 8, q.width, 3);
     }
+    // (ENG-W6LIGHTS: the petals, over this flat ground: painted under it nobody ever saw them. Those a piece hangs and drops itself (`arc`) it draws itself)
+    for (const q of this.petals) if (!q.collected && q.x > x0 && q.x < x0 + w && q.y > y0 && q.y < y0 + h) drawLoosePetal(ctx, q.x, q.y, host.t * 0.6 + q.id);
     // the way out: a plain arch
     const e = this.out;
     ctx.fillStyle = GRAY.edge;
@@ -39,6 +43,6 @@ class GrayPiece implements StagePiece {
 export const GRAY_PIECE: PieceKind = {
   id: 'gray',
   start(stage) {
-    return stage.gray ? new GrayPiece({ x: stage.exitTotemX, y: stage.exitTotemY }) : null;
+    return stage.gray ? new GrayPiece({ x: stage.exitTotemX, y: stage.exitTotemY }, stage.collectibles.filter((q) => q.type === 'flower' && !q.arc)) : null;
   },
 };

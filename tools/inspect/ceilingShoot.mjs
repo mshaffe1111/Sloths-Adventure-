@@ -1,6 +1,6 @@
 /**
  * CEILINGS THAT STOP HIS HEAD, PLAYED ON THE REAL PAGE one step at a time, both ways up (ENG-W6LIGHTS): TOY=ceiling npx vite -c tools/testlink/vite.testlink.config.ts --port 5213, then
- *   node tools/inspect/ceilingShoot.mjs <out dir> [two|six|crack] [easy]      PORT=5213 DPR=1|2
+ *   node tools/inspect/ceilingShoot.mjs <out dir> [two|six|crack|beams] [easy]      PORT=5213 DPR=1|2
  * Plain: he hops and bumps. The face: he knocks, runs for the petal while it draws its breath, comes back and is up. Stills of each moment; a page error, or not getting to the top, fails it.
  */
 import fs from 'node:fs';
@@ -21,8 +21,25 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].map(async ([na
     const up = () => page.waitForFunction(() => window.__toy?.engine?.()?.player?.grounded, null, { timeout: 180000 });
     await up();
     if (easy) { await page.tap('.ft-chip'); await page.getByText('Normal').tap(); await up(); }
-    if (what !== 'two') { await page.tap('.ft-chip'); await page.locator('.ft-pick > button').nth(['two', 'six', 'crack'].indexOf(what)).tap(); await up(); }
+    if (what !== 'two') { await page.tap('.ft-chip'); await page.locator('.ft-pick > button').nth(['two', 'six', 'crack', 'beams'].indexOf(what)).tap(); await up(); }
     await page.waitForTimeout(400);
+    if (what === 'beams') {
+      // (the stair behind the wall: in by the doorway, a hop at the wall over it and one at the lowest beam, then up round every end by the footholds)
+      await page.evaluate(async () => {
+        const { Hop } = await import('/tools/inspect/chairHand.ts'), e = window.__toy.engine(), i = e.input, p = e.player, b = e.pieces.find((q) => q.kind === 'beam'); e.isPaused = true;
+        const s = (window.__s = { held: false, p, b, rows: b.laid.map((q) => q.row),
+          step(q = {}) { i.triggerTouchMove(q.left ? 'left' : q.right ? 'right' : 'none'); if (q.press) { i.triggerTouchUp(0); s.held = true; } else if (s.held && !q.jump) { i.releaseTouchUp(); s.held = false; } e.update(1 / 30); },
+          walk(x) { for (let f = 0; f < 300 && Math.abs(p.x - x) > 10; f++) s.step(p.x < x ? { right: true } : { left: true }); for (let k = 0; k < 5; k++) s.step(); },
+          hop(x, y) { const h = new Hop({ x, y }, 3); for (let f = 0; f < 120; f++) { s.step(h.pad(p)); if (p.grounded && p.y < y + 2 && f > 4) return true; } return false; } });
+      });
+      const B = await page.evaluate(() => window.__s.rows), door = B[B.length - 1], x1 = door.x0, x0 = B[B.length - 2].x0, n = B.length - 2, F = door.y + (door.thick + 132), rise = (F - door.y) / (n + 1);
+      await page.evaluate((x) => window.__s.walk(x), door.x1 + 60); await shot('the-doorway');
+      await page.evaluate((x) => { window.__s.walk(x); window.__s.step({ press: true, jump: true }); for (let k = 0; k < 2; k++) window.__s.step({ jump: true }); }, x1 - 150); await shot('his-head-at-the-beam');
+      let ok = true;
+      for (let k = 0; k <= n; k++) { const far = k % 2 ? x1 : x0, d = k % 2 ? -1 : 1; ok = (await page.evaluate(([w, px, py, x, y]) => { const s = window.__s; for (let f = 0; f < 30; f++) s.step(); s.walk(w); return s.hop(px, py) && s.hop(x, y); }, [far + d * 94, far + d * 22, Math.round(F - (k + 0.5) * rise), k === n ? far + d * 22 : far + d * 106, k === n ? door.y : Math.round(F - (k + 1) * rise)])) && ok; await shot(k === n ? 'out-at-the-top' : `on-beam-${k + 1}`); }
+      if (!ok || errors.length) bad++;
+      console.log(`${name}: beams: ${ok ? 'up the stair' : 'NOT UP'}${errors.length ? ` ERRORS ${errors.join(' | ')}` : ''}`); await ctx.close(); return;
+    }
     const rows = await page.evaluate(() => {
       const e = window.__toy.engine(), i = e.input, p = e.player, c = e.pieces.find((q) => q.kind === 'ceiling');
       e.isPaused = true;
