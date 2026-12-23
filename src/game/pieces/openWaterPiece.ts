@@ -675,12 +675,15 @@ export class OpenWaterPiece implements StagePiece {
 const LIGHT_CLEAR = 110;
 /** how far in under a bank's face that leans back the bed's sand runs (px), thinning out to nothing */
 const UNDER_FACE = 84;
+/** a shelf's sand against the bank it grows from runs in this far (px): a tongue, no more (ENG-W6HERD). A shelf's own side over a deeper bed always leans back as
+ *  it is painted: that bed runs in under it as under any face, where it had stopped at a straight cut */
+const UNDER_SLAB = 48;
 /** a wall this low (px) has no lean to run in under */
 const LOW_WALL = 120;
 /** the top of the bank whose `side` stands at x, or nothing's: far up */
 const bankTop = (banks: readonly Platform[], x: number, side: 'left' | 'right'): number => banks.find((q) => Math.abs((side === 'left' ? q.x : q.x + q.width) - x) < 6)?.y ?? -Infinity;
 /** the beds' ends against the painted ground: worn off at a shelf's open edge, run on in under a face that leans back, flush to a straight one */
-function fitBeds(r: OpenWaterRow, all: Bed[], platforms: readonly Platform[]): void {
+export function fitBeds(r: OpenWaterRow, all: Bed[], platforms: readonly Platform[]): void {
   const beds = all.filter((b) => b.top === undefined);
   // (one step of the reading, 5 px, where a floor's end and a hanging thing's are not at one x: no bed)
   for (const b of all) if (b.top !== undefined && b.w1 - b.w0 < 8) b.bare = true;
@@ -704,7 +707,7 @@ function fitBeds(r: OpenWaterRow, all: Bed[], platforms: readonly Platform[]): v
     // (the wall over it at that end: another bed's side, or the bank's. A low one, a shelf's bank, stands straight: the sand meets it flush)
     const upL = b.y - (l ? l.y : bankTop(banks, b.w0, 'right')), upR = b.y - (q ? q.y : bankTop(banks, b.w1, 'left'));
     if ((l && l.y > b.y) || drops(b.w0, 'w1', b.y) || (upL > 0 && upL <= LOW_WALL && hangs(b.w0, 'right', b.y))) b.endL = 'open';
-    else if (upL > LOW_WALL && leans(b.w0, 'right', b.y)) { b.endL = 'under'; b.x0 = b.w0 - UNDER_FACE; }
+    else if (upL > LOW_WALL && (l || leans(b.w0, 'right', b.y))) { b.endL = 'under'; b.x0 = b.w0 - (q && q.y > b.y ? UNDER_SLAB : UNDER_FACE); }
     // (a step of its own ground: the sand has drifted in against it and thins out, it never ends on a cut. Not on a
     // shelf with an open edge: that is a thin slab of its own; ENG-W6TIDE)
     else if (l && upL > 0 && upL <= LOW_WALL && !(q && q.y > b.y)) { b.endL = 'under'; b.x0 = b.w0 - UNDER_FACE; drifts.add(b); }
@@ -719,7 +722,7 @@ function fitBeds(r: OpenWaterRow, all: Bed[], platforms: readonly Platform[]): v
     if (onR) b.x1 = b.w1;
     else if ((q && q.y > b.y) || drops(b.w1, 'w0', b.y) || (upR > 0 && upR <= LOW_WALL && hangs(b.w1, 'left', b.y))) b.endR = 'open';
     else if (q && q.w1 - q.w0 < UNDER_FACE * 2 && beds[i + 2]?.y === b.y) b.x1 = q.w1;
-    else if ((q && upR > 0 && upR <= LOW_WALL && b.endL !== 'open') || (upR > LOW_WALL && leans(b.w1, 'left', b.y))) { b.endR = 'under'; b.x1 = b.w1 + UNDER_FACE; if (upR <= LOW_WALL) drifts.add(b); }
+    else if ((q && upR > 0 && upR <= LOW_WALL && b.endL !== 'open') || (upR > LOW_WALL && (q || leans(b.w1, 'left', b.y)))) { b.endR = 'under'; b.x1 = b.w1 + (b.endL === 'open' ? UNDER_SLAB : UNDER_FACE); if (upR <= LOW_WALL) drifts.add(b); }
   });
   // (the foot of a wall under what hangs on it, broken earth, protoArt.ts nooks: the sand thins out just inside it, or on a thin shelf meets it flush)
   const nooked = (x: number, side: 'left' | 'right', y: number) => {
