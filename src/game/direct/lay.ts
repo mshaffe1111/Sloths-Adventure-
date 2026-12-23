@@ -1842,7 +1842,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   }
   // [ENG-W6LIGHTS: the fireflies' own check, and their dark]
   if (fireflies.length) {
-    const bad = [...layBars(fireflies, platforms), ...firefliesFaults(fireflies, water, platforms, setting === 'easy')];
+    const bad = [...layBars(fireflies, platforms), ...firefliesFaults(fireflies, water, platforms, setting === 'easy', roofs.map((q) => q.lightId))]; // (a roof leaf's light is its own: SCOUT-W6)
     if (bad.length) throw new Error(`direct level ${config.id}: ${bad.join('; ')}`);
   }
   // [/ENG-W6LIGHTS]
