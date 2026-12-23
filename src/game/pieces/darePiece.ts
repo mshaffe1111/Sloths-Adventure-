@@ -22,6 +22,8 @@ import { inSight } from '../w5Sight.ts';
 const SEE = 560, HEAR = 760, FLY = 0.8, PAST = 170, RIDDEN = 120;
 /** how long each line stays up (s) */
 const SAY_S = 4;
+/** keepCard's times (s) */
+const CARD = { each: 0.5, after: 15 } as const;
 /** his satchel's mouth, from his middle (px behind him, the way he faces) and his feet (px up), standing and crouched, measured on his
  *  painted frames: where a picked orchid goes, and where the ones he carries peep out */
 const SATCHEL = { back: 13, up: 33, duckBack: 18, duckUp: 27 } as const;
@@ -68,8 +70,22 @@ export class DarePiece implements StagePiece {
     return !!this.cps[i]?.reached && !this.cps[i]?.closed;
   }
 
+  /**
+   * THE POST'S CARD GOES WITH ITS ORCHID: it is about the golden one in front of him, and it came back 8 s after he had picked it, beside the bare
+   * stump, and again 1,500 px on (READ-1, 12-23: a story line had pushed it aside to wait, and one word that it was done came too soon). So for
+   * `CARD.after` s once none stands in his sight any more, every `CARD.each`, the word goes again: up or waiting, it is done
+   */
+  private cardOut = Infinity;
+  private keepCard(dt: number, h: PieceHost, inView: boolean): void {
+    if (inView) { this.cardOut = 0; return; }
+    if (this.cardOut >= CARD.after) return;
+    if (Math.floor(this.cardOut / CARD.each) !== Math.floor((this.cardOut - dt) / CARD.each)) h.passTip?.(DARE_TEACH.post);
+    this.cardOut += dt;
+  }
+
   step(dt: number, h: PieceHost): void {
     const p = h.player, mid = (this.mid = heroMid(p)), feet = heroFeet(p);
+    this.keepCard(dt, h, this.laid.posts.some((q, i) => !q.wilted && this.posts[i].phase === 'whole' && inSight(p, q.x, q.y, SEE)));
     for (const f of this.flights) f.t += dt;
     if (this.flights.some((f) => f.t >= FLY)) this.flights = this.flights.filter((f) => f.t < FLY);
 

@@ -21,7 +21,7 @@ import {
   rudeMoment, stepCamp, stepCloth, stepCupper, stepPourer, stepThirsty, stepTug, THIRST, TUG, tugOut, tugShows, drawerSpan,
   type CampState, type ClothState, type CupperState, type Pourer, type PourerState, type RudeRows, type ThirstyState, type Tug, type TugState,
 } from './w5Rude.ts';
-import { underPic, drawChina, drawCloth, drawLimb, limbPic, drawHotDrop, drawLeafRun, drawRude, drawTag, drawTailTip, tablePic, TEA, warmRude } from './w5RudeLook.ts';
+import { drawBowSparks, drawBowTail, underPic, drawChina, drawCloth, drawLimb, limbPic, drawHotDrop, drawLeafRun, drawRude, drawTag, drawTailTip, tablePic, TEA, warmRude } from './w5RudeLook.ts';
 
 /** what W5Play hands on each frame; `miss`: a room (5-9) takes a set-back itself (ROOM-RESTART rule 5) */
 export type RudeHost = W5Host & { miss?: (why: string) => boolean };
@@ -83,7 +83,7 @@ export class RudePlay {
     for (const q of platforms) this.plats.set(q.id, q);
     (w.noteChairs ?? []).forEach((c, i) => { if (c.note !== undefined) this.noteOf.set(c.note, i); });
     this.place();
-    warmRude({ tea: !!w.pourers?.length, guard: !!w.sleepers?.length, chestArt: !!w.tugs?.some((g) => g.kind === 'drawer'), note: !!w.noteChairs?.length, ribbon: !!w.tugs?.length });
+    warmRude({ tea: !!w.pourers?.length, guard: !!w.sleepers?.length, note: !!w.noteChairs?.length });
     if (w.pourers?.length || w.cuppers?.length) warmW5Butler();
   }
 
@@ -192,7 +192,7 @@ export class RudePlay {
       h.sfx('sink');
     };
 
-    for (const c of w.cloths ?? []) if (ahead(c.x0, c.y)) say(RUDE_LINES.cloth, 4, { x0: c.x0, x1: c.x1, y: c.y });
+    for (const c of w.cloths ?? []) if (!c.told && ahead(c.x0, c.y)) say(RUDE_LINES.cloth, 4, { x0: c.x0, x1: c.x1, y: c.y });
 
     // the pouring butlers, and where each pour that began this frame falls
     const pours: Array<{ x: number; y: number }> = [];
@@ -424,12 +424,13 @@ export class RudePlay {
   setEasy(easy: boolean): void {
     this.easyNow = easy;
   }
-  /** a ribbon's place now: on the drawer's front (it comes out with it), or the cloth's corner */
+  /** a ribbon's place now: up on the chest's lid, over the head of one who stands in front, till she yanks it (then on the drawer's end); or the cloth's corner */
   private knob(g: Tug, s: TugState): { x: number; y: number } {
-    if (g.kind === 'cloth') return { x: g.x, y: g.y - CLOTH.up + 14 };
+    if (g.kind === 'cloth') return { x: g.x, y: g.y - CLOTH.up + 8 };
     const side = g.side ?? -1, d = drawerSpan(g);
     const u = this.pullOf(s);
-    return { x: g.x + (side * TUG.chestW) / 2 + side * (d.x1 - d.x0) * u, y: g.y - (g.up ?? TUG.up) + TUG.h / 2 };
+    const lid = { x: g.x + side * 16, y: g.y - TUG.chestH - 6 }, end = { x: g.x + (side * TUG.chestW) / 2 + side * (d.x1 - d.x0), y: g.y - (g.up ?? TUG.up) + TUG.h / 2 };
+    return { x: lid.x + (end.x - lid.x) * u, y: lid.y + (end.y - lid.y) * u };
   }
   /** how far out a drawer is drawn (0 shut .. 1): it jumps out as she yanks */
   private pullOf(s: TugState): number {
@@ -485,7 +486,9 @@ export class RudePlay {
       const s = this.tugs[i], u = this.pullOf(s), d = drawerSpan(g), side = g.side ?? -1;
       const y = g.y - (g.up ?? TUG.up) + TUG.h;
       if (u > 0) drawRude(ctx, 'drawerOut', (d.x0 + d.x1) / 2 - side * (d.x1 - d.x0) * (1 - u), y, { flip: side > 0 });
-      drawRude(ctx, 'chest', g.x, g.y, { flip: side > 0 });
+      drawRude(ctx, 'chest', g.x, g.y, { flip: side > 0, open: u > 0 });
+      // (the bow's tail, over the chest's front to the knob of the drawer it pulls)
+      if (!u) { const k = this.knob(g, s); drawBowTail(ctx, k.x, k.y + 4, g.x + side * (TUG.chestW / 2 - 22), y - TUG.h / 2 - 1); }
     });
     (w.cloths ?? []).forEach((c, i) => {
       if (c.x1 < view.x0 - 40 || c.x0 > view.x1 + 40) return;
@@ -548,6 +551,7 @@ export class RudePlay {
       if (!vis(g.x) || (g.kind === 'cloth' && tugOut(this.tugs[i]))) return;
       const k = this.knob(g, this.tugs[i]);
       drawRude(ctx, 'ribbon', k.x, k.y, { t: t + i });
+      if (['in', 'look', 'fly'].includes(this.tugs[i].phase) && !g.refuse) drawBowSparks(ctx, k.x, k.y, t + i * 0.4);
     });
     // (ducked on the tray by a butler: his own glide leaf up over his head, and the tea runs off it. Drawn only: the rule is the duck)
     if (p && this.leaf > 0.02) drawLeafOver(ctx, p.x + p.facing * 2, p.y - LEAF.up, LEAF.w, this.leaf, Math.sin(t * 9) * (this.wet ? 0.05 : 0.015));
