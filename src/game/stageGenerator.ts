@@ -173,6 +173,8 @@ export interface GeneratedStage {
   softMud?: import('./softMud.ts').Dig[];
   dotPlaces?: import('./dotPlace.ts').DotRow[];
   jackfruit?: import('./jackfruit.ts').JackRow[];
+  /** the lunch bell far off, and the birds go quiet (lunchBell.ts, pieces/bellPiece.ts; Beat.bell) */
+  bells?: import('./lunchBell.ts').BellRow[];
   /** ROCKS ACROSS A SLOPE (slideRocks.ts; the moss piece runs them; direct/lay.ts Beat.slideRocks): set off by him, over a moss run */
   slideRocks?: import('./slideRocks.ts').SlideRock[];
   /** THE LAST LIP (pieces/edgeExitPiece.ts; direct/lay.ts Beat.edgeExit): the shrine at a sheer edge, and the played ending off it */

@@ -3,11 +3,12 @@
  * test-link build; the shipped game has none of it. A toy HARNESS (generalitycheck.ts exempts *Harness.ts): it names its ids. On 6-1's own look.
  *
  *   6-71 'dot's place'   nine feet back; at his ear, a springy root with a jackfruit on it; she goes first, root by root over gray, and on the last
- *                        one she does not fly on; then she is gone; and the jackfruit comes down
+ *                        one she does not fly on; then she is gone; and the jackfruit comes down. The lunch bell, far off: near the start, with the
+ *                        birds gone quiet, and again after the fruit
  */
 import type { DirectLayout, Floor, Setting } from './lay.ts';
 import { NEAR } from '../dotPlace.ts';
-import { JACK_UP } from '../jackfruit.ts';
+import { JACK_DOWN, JACK_UP } from '../jackfruit.ts';
 
 export const DOT_PLACE_TOY = '6-71';
 /** STAND-INS (the words are the lead's) */
@@ -30,7 +31,7 @@ export function dotPlaceToyLayout(setting: Setting): DirectLayout {
     beats: [
       {
         name: 'A nine feet', x0: 0, x1: T.ear, floors: [ground(0, T.gray.x0), { x0: 620, x1: 800, y: LAND - 84, style: 'log', thin: 30 }],
-        dot: [{ x0: 0, x1: T.ear, near: NEAR.feet }],
+        dot: [{ x0: 0, x1: T.ear, near: NEAR.feet }], bell: { x: 420, side: 1, birds: true },
       },
       {
         name: 'B at his ear', x0: T.ear, x1: T.first, floors: [],
@@ -46,7 +47,7 @@ export function dotPlaceToyLayout(setting: Setting): DirectLayout {
       {
         name: 'D gone, and it comes down', x0: T.gone, x1: T.width, floors: [], flags: [{ x: T.gone + 200, floor: LAND }],
         dot: [{ x0: T.gone, x1: T.width, near: 'gone' }],
-        jackfruit: [{ x: T.jackDown, floor: LAND, way: 'down' }],
+        jackfruit: [{ x: T.jackDown, floor: LAND, way: 'down' }], bell: { x: T.jackDown - 300, on: JACK_DOWN, after: 1.5 },
       },
     ],
   };

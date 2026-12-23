@@ -313,7 +313,7 @@ export const SFX: Record<string, Fx> = {
    *  this many tenths of a second, lower and louder all the way to the ground */
   fruitWhistle(core, _k, arg = 0) {
     const t = core.ctx.currentTime, d = out(core, 0.8), up = arg <= 0, secs = up ? 1.1 : arg / 10;
-    for (const [r, peak] of [[1, 0.07], [2.01, 0.012]] as const) tone(core, { t, f0: (up ? 620 : 2250) * r, f1: (up ? 2500 : 640) * r, sweep: secs, attack: up ? 0.05 : secs * 0.96, dec: up ? secs : 0.05, peak: up ? peak * 0.8 : peak, dst: d });
+    for (const [r, peak] of [[1, 0.056], [2.01, 0.01]] as const) tone(core, { t, f0: (up ? 620 : 2250) * r, f1: (up ? 2500 : 640) * r, sweep: secs, attack: up ? 0.05 : secs * 0.96, dec: up ? secs : 0.05, peak: up ? peak * 0.8 : peak, dst: d });
     noise(core, { t, type: 'bandpass', f0: up ? 1300 : 3600, f1: up ? 4200 : 1100, q: 3, peak: up ? 0.03 : 0.05, attack: up ? 0.05 : secs * 0.96, dec: up ? secs : 0.05, dst: d });
   },
 
