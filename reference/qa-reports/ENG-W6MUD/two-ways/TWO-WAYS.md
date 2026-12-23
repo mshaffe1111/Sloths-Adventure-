@@ -20,8 +20,8 @@ Pictures, taken by a thumb that played the built page: `played-upright.jpg`, `pl
 | child | 57 to 128 s, the middle one 73 | 61 to 107 s, the middle one 75 | 1.4, 0.9 |
 | after 15 to 60 s of nonsense, a sure hand goes on | up, 24 of 24 | up, 24 of 24 | |
 
-All 192 get up. The kept knock saves a grown-up about 12 s over the whole tower, more than the 2 s the plan hoped for, because he also does not wait for the faces.
-On the page, by real touch, Normal and Easy, both ways up: up every time, 49 to 68 s.
+All 192 get up. A sure hand is about 13 s quicker than an ordinary one; how much of that is the kept knock and how much his quicker thumb is not measured apart.
+On the page, by real touch, Normal and Easy, both ways up: up every time with the last version, 46 to 58 s (the fourth run, sideways on Easy, was still going when this was written; the version before it took 51 s there).
 
 ## Changed from the plan, and why
 - Once he has gone up from a storey its stone stays out: else a fall below him is for good.
