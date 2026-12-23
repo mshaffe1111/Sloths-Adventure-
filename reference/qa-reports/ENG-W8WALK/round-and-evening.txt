@@ -20,3 +20,13 @@ sideways: to the end; over at 15, 36, 68, 88 s; Dot woke him 1 time(s); no page 
 upright: to the end; over at 15, 36, 67, 88 s; Dot woke him 1 time(s); no page error
 upright, a thumb from the first second: to the end; over at 18, 38, 94, 114 s; Dot woke him 2 time(s); no page error
 sideways, a thumb from the first second: to the end; over at 18, 39, 95, 115 s; Dot woke him 2 time(s); no page error
+
+After the tree's foot and ART-W6's mended strip:
+sideways: to the end; over at 15, 36, 68, 88 s; Dot woke him 1 time(s); no page error
+upright: to the end; over at 15, 36, 68, 88 s; Dot woke him 1 time(s); no page error
+
+--slow 4, both ways up at once, the whole test set running beside it:
+upright at 1/4 speed: 1980 frames, the middle one after 50 ms, one in twenty over 117; the longest: 550 ms at 2.4 s (hangs, quality 0); 383 ms at 0.7 s (hangs, quality 0); 383 ms at 2.5 s (hangs, quality 0); 383 ms at 4.8 s (hangs, black, quality 1); 333 ms at 50.7 s (awake, quality 2); 283 ms at 2.9 s (hangs, quality 0); 267 ms at 53.8 s (awake, quality 2); 250 ms at 4.9 s (hangs, black, quality 1)
+upright: to the end; over at 15, 36, 79, 100 s; Dot woke him 1 time(s); no page error
+sideways at 1/4 speed: 1879 frames, the middle one after 50 ms, one in twenty over 117; the longest: 550 ms at 50.9 s (awake, quality 2); 383 ms at 3.1 s (hangs, quality 0); 350 ms at 0.6 s (hangs, quality 0); 300 ms at 2.8 s (hangs, quality 0); 283 ms at 3.5 s (hangs, quality 0); 283 ms at 4 s (hangs, quality 0); 283 ms at 4.1 s (hangs, quality 0); 283 ms at 4.2 s (hangs, quality 0)
+sideways: to the end; over at 15, 36, 83, 104 s; Dot woke him 1 time(s); no page error

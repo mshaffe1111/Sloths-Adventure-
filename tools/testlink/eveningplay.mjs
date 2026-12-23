@@ -3,7 +3,7 @@
  *   node tools/testlink/eveningplay.mjs <out dir> [--grab] [--late 6]
  * It serves tools/testlink/dist-toy-evening. Nothing is touched until he is over the first gap (`--grab`: a thumb pushes on from the first second, lifted after three). Then: out onto
  * each flower, a second and a half hanging there, and the thumb off; every hole hopped; at Dot's round he is woken, climbs back and lets go as she leaves (`--late n`: n s after that,
- * the first time); round the tree, and the end. Exit 1 when the end was not reached or an error came.
+ * the first time; `--slow 4`: at a quarter of the speed, with the longest waits between frames); round the tree, and the end. Exit 1 when the end was not reached or an error came.
  */
 import fs from 'node:fs';
 import http from 'node:http';
@@ -11,7 +11,7 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 const { chromium } = createRequire(import.meta.url)('playwright');
-const dist = path.join(path.dirname(fileURLToPath(import.meta.url)), 'dist-toy-evening'), out = process.argv[2], grab = process.argv.includes('--grab'), late = Number(process.argv[process.argv.indexOf('--late') + 1 || 1e9] ?? 0.2) || 0.2;
+const dist = path.join(path.dirname(fileURLToPath(import.meta.url)), 'dist-toy-evening'), out = process.argv[2], grab = process.argv.includes('--grab'), slow = process.argv.includes('--slow') ? Number(process.argv[process.argv.indexOf('--slow') + 1]) : 1, late = Number(process.argv[process.argv.indexOf('--late') + 1 || 1e9] ?? 0.2) || 0.2;
 fs.mkdirSync(out, { recursive: true });
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.mp3': 'audio/mpeg', '.webm': 'audio/webm' };
 const srv = http.createServer((q, r) => {
@@ -32,6 +32,9 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].map(async ([n,
   const push = async () => { await send('touchStart', W * 0.25, H * 0.8); for (let d = 8; d <= 56; d += 8) await send('touchMove', W * 0.25 + d, H * 0.8); };
   const shot = (k) => page.screenshot({ path: path.join(out, `${n}${grab ? '-grab' : ''}-${k}.jpg`), type: 'jpeg', quality: 84 });
   let said = '';
+  // (`--slow 4`: the machine at a quarter of its speed, and the longest waits between two frames of play, with what he was doing)
+  if (slow > 1) await c.send('Emulation.setCPUThrottlingRate', { rate: slow });
+  await page.addInitScript(() => { window.__gaps = []; let was = 0; const f = (t) => { requestAnimationFrame(f); const e = window.__toy?.engine?.(), q = e?.pieces?.find((z) => z.kind === 'sleep'); if (q && e.gameTime > 0.5 && was) window.__gaps.push([Math.round(t - was), +e.gameTime.toFixed(1), q.walks.find(Boolean)?.phase ?? (q.gripped ? 'hangs' : 'awake') + (q.runs.some((r) => r.phase === 'asleep') ? ', black' : ''), e.quality]); was = q && e.gameTime > 0.5 ? t : 0; }; requestAnimationFrame(f); });
   try {
     await page.goto(url); await page.waitForFunction(() => window.__toy?.engine?.()?.pieces?.length, null, { timeout: 60000 });
     if (grab) { await until((q) => q.t > 0.4, 30, 'the start'); await push(); await page.waitForTimeout(3000); await shot('0-pushes-on'); await send('touchEnd'); }
@@ -65,6 +68,8 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].map(async ([n,
     said = `to the end; over at ${at.map((v) => v.toFixed(0)).join(', ')} s; Dot woke him ${(await st()).woke} time(s)`;
   } catch (e) { bad++; said = `NOT TO THE END: ${e.message.slice(0, 260)}`; await shot('9-fail'); }
   if (errors.length) bad++;
+  const g = (await page.evaluate(() => window.__gaps)).sort((a, b) => b[0] - a[0]);
+  if (slow > 1 && g.length) console.log(`${n} at 1/${slow} speed: ${g.length} frames, the middle one after ${g[g.length >> 1][0]} ms, one in twenty over ${g[Math.floor(g.length / 20)][0]}; the longest: ${g.slice(0, 8).map((q) => `${q[0]} ms at ${q[1]} s (${q[2]}, quality ${q[3]})`).join('; ')}`);
   console.log(`${n}${grab ? ', a thumb from the first second' : ''}: ${said}; ${errors.length ? 'PAGE ERRORS ' + errors.join(' | ') : 'no page error'}`);
   await ctx.close();
 }));
