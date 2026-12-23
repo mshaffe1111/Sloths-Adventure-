@@ -16,7 +16,8 @@ import { fillTile, groundSheetImage, SOIL_TILE, warmGround } from './groundPaint
 import { drawHungSilk } from './hungSilk.ts';
 import { barkAt } from './w5LightLook.ts';
 import type { LightStop } from './w5LightRow.ts';
-import { type Breath, FOLLOW5, followDir, MOON5, MOON5_STEP, type Moon, type MoonStep, type W5Moon } from './w5Moon.ts';
+import { type Breath, FOLLOW5, followDir, MAY_GO, MOON5_STEP, turnOf, type Moon, type MoonStep, type W5Moon } from './w5Moon.ts';
+import { drawPetal } from './petalSprites.ts';
 
 const LOTUS_URL = new URL('../assets/w2-1115/w2-crown-open.webp', import.meta.url).href;
 let lotus: HTMLImageElement | null = null, lotusReady = false;
@@ -228,7 +229,8 @@ export const MOON_ART = {
   /** the same over a drop: it never ends in mid-air (ENG-W5JOIN's note, 12-22), it goes down past the screen's bottom, into the pit's dark */
   barkDeep: { w: 104, h: 1100, ax: 52, ay: 14, ready: () => w5ArtReady(), make: (c, w, h, bark) => { trunkLong(c, w, h); inLight(c, w, h, bark, 0.5); intoDark(c, w, h, 130, 560); } },
   /** the same where another room lies under the drop: a whole stump with its own foot, hung on two threads (post) */
-  barkHung: { w: 124, h: 190, ax: 60, ay: 14, ready: () => w5ArtReady(), make: (c, w, h, bark) => { drawW5(c, 'trunkB', w / 2, h, w); inLight(c, w, h, bark, 0.5); } },
+  // (a low stump: a tall one's foot stuck out under the screen's top in the room below it, sawn off in the air: the cold read of 5-9, 12-23)
+  barkHung: { w: 124, h: 104, ax: 60, ay: 14, ready: () => w5ArtReady(), make: (c, w, h, bark) => lowStump(c, w, h, bark) },
   barkLit: { w: 104, h: 120, ax: 52, ay: 14, ready: () => w5ArtReady(), make: (c, w, h, bark) => { trunkTop(c, w, h); inLight(c, w, h, bark, 0.3); tone(c, w, h, 'rgba(190, 206, 255, 0.12)'); footFade(c, w, h, h * 0.22); } },
   /** where she stood: World 5's own soil showing through the moss, trodden pale, its edge soft (from the ground's painted sheet) */
   worn: { w: 210, h: 34, ax: 105, ay: 13, ready: () => warmGround(5) && !!groundSheetImage(5), make: (c, w, h) => {
@@ -363,7 +365,7 @@ function post(ctx: Ctx, run: W5Moon, q: MoonStep, a: number, kx: number, bark: s
     if (n !== 'barkHung' || a <= 0.01) return;
     ctx.save();
     ctx.globalAlpha *= Math.min(1, a);
-    drawHungSilk(ctx, { x: q.x - 41, y: q.y + 44, width: 82, height: 20 }, q.y - 1400);
+    drawHungSilk(ctx, { x: q.x - 41, y: q.y + 26, width: 82, height: 20 }, q.y - 1400);
     ctx.restore();
     return;
   }
@@ -372,6 +374,23 @@ function post(ctx: Ctx, run: W5Moon, q: MoonStep, a: number, kx: number, bark: s
   ctx.globalAlpha = was * Math.min(1, a);
   ctx.drawImage(cv, q.x - (POST.pic / 2) * kx, q.y - MOON_ART.bark.ay, POST.pic * kx, cv.height / 2);
   ctx.globalAlpha = was;
+}
+/** the hung stump: low, in half as much of the night as the trunks behind it, with a pale edge all round: in the dark it is the one place to go (made once) */
+function lowStump(c: Ctx, w: number, h: number, bark: string | null): void {
+  const m = c.getTransform(), own = (): [HTMLCanvasElement, Ctx] => { const cv = document.createElement('canvas'); cv.width = Math.ceil(w * m.a); cv.height = Math.ceil(h * m.d); const k = cv.getContext('2d')!; k.setTransform(m); return [cv, k]; };
+  const stump = (k: Ctx): void => { k.save(); k.scale(1, 0.49); drawW5(k, 'trunkB', w / 2, (h - 3) / 0.49, w - 8); k.restore(); };
+  const [body, b] = own(), [edge, e] = own();
+  stump(b);
+  inLight(b, w, h, bark, 0.25);
+  stump(e);
+  e.globalCompositeOperation = 'source-in';
+  e.fillStyle = '#f3e6ff';
+  e.fillRect(0, 0, w, h);
+  c.save();
+  c.globalAlpha = 0.5;
+  for (let i = 0; i < 8; i++) c.drawImage(edge, 2 * Math.cos((i * Math.PI) / 4), 2 * Math.sin((i * Math.PI) / 4), w, h);
+  c.restore();
+  c.drawImage(body, 0, 0, w, h);
 }
 const hungOrDeep = (run: W5Moon): MoonArt => (run.stacked ? 'barkHung' : 'barkDeep');
 /** every post made in its light, and drawn once (its upload too), with the first frame drawn once the bark is in: that one is under the loading card
@@ -441,6 +460,21 @@ export function poolSlot(w: number, slots = pools): number {
   return i;
 }
 
+/** the loose petal that hops ahead over the steps for one who has waited a whole breath (w5Moon.ts MAY_GO), a soft glow round it so it is seen at night */
+function drawSign(ctx: Ctx, run: W5Moon): void {
+  const g = run.sign;
+  if (!g) return;
+  const n = g.way.length - 1, u = (run.t - g.at) / MAY_GO.hop;
+  const at = (w: number): [number, number] => { const k = Math.min(n - 1, Math.floor(w)), v = w - k, a = g.way[k], b = g.way[k + 1]; return [a.x + (b.x - a.x) * v, a.y + (b.y - a.y) * v - Math.sin(v * Math.PI) * MAY_GO.arc]; };
+  if (u < 0 || u >= n) return;
+  const alpha = Math.min(1, u * 5, (n - u) * 3), [x, y] = at(u);
+  // (three glimmers follow it on its way, so the way itself is seen)
+  for (let k = 3; k > 0; k--) if (u > k * 0.16) { const [tx, ty] = at(u - k * 0.16); put(ctx, 'light', tx, ty, alpha * (0.95 - 0.22 * k), 0.17 - 0.03 * k); }
+  put(ctx, 'light', x, y, alpha, 0.5);
+  // (never edge on: it rocks as it goes)
+  drawPetal(ctx, 0.17, x, y, 40, 0.5 * Math.sin(u * 4), 0.86 + 0.14 * Math.cos(u * 5), alpha);
+}
+
 /** behind him: the light, the flowers, the steps */
 export function drawMoonBack(ctx: Ctx, run: W5Moon, t: number, view: View, light?: readonly LightStop[]): void {
   warmPosts(ctx, run, light);
@@ -464,8 +498,8 @@ export function drawMoonBack(ctx: Ctx, run: W5Moon, t: number, view: View, light
         if (big !== 1) ctx.scale(big, big);
         // (the bud swells, then the bloom springs open out of it: never the two over each other for long, which reads as a ghost)
         // (in the shade the bud breathes: a faint slow pulse, then two quicker ones just before it opens, so the wait has something to watch)
-        const left = b.phase === 'shade' ? (1 - b.u) * MOON5[run.setting].shade : 0, soon = b.phase === 'shade' ? Math.max(0, 1 - left / 1.1) : 0;
-        const pulse = b.phase === 'shade' ? 0.25 * (0.5 + 0.5 * Math.sin(b.u * MOON5[run.setting].shade * 2.4 - 1.5)) * (1 - soon) + soon * (0.5 - 0.5 * Math.cos(soon * Math.PI * 4)) : 0;
+        const left = b.phase === 'shade' ? (1 - b.u) * turnOf(m.turn ?? run.setting).shade : 0, soon = b.phase === 'shade' ? Math.max(0, 1 - left / 1.1) : 0;
+        const pulse = b.phase === 'shade' ? 0.25 * (0.5 + 0.5 * Math.sin(b.u * turnOf(m.turn ?? run.setting).shade * 2.4 - 1.5)) * (1 - soon) + soon * (0.5 - 0.5 * Math.cos(soon * Math.PI * 4)) : 0;
         if (pulse > 0.02) put(ctx, 'light', 0, -128, 0.75 * pulse, 0.55 + 0.25 * pulse, 0.7 + 0.25 * pulse);
         if (lit < 0.42) put(ctx, 'bud', 0, 0, Math.min(1, (0.42 - lit) * 9), 1 + 0.16 * lit + 0.045 * pulse, 1 + 0.05 * lit + 0.02 * pulse);
         // (a larger one from the great flower's bake, twice the pixels)
@@ -476,7 +510,7 @@ export function drawMoonBack(ctx: Ctx, run: W5Moon, t: number, view: View, light
     }
     // (the light is seen to TRAVEL, the lead 12-22: as the flower opens its glow runs out along the steps, the nearest first, a third of a
     //  second from one to the next, and back the same way as it closes. Light only: every petal is where the breath has it)
-    const order = m.dark ? [] : stepOrder(m), T = MOON5[run.setting], lap = Math.min(GLOW_STEP, (T.over * 0.75) / Math.max(1, m.steps.length - 1));
+    const order = m.dark ? [] : stepOrder(m), T = turnOf(m.turn ?? run.setting), lap = Math.min(GLOW_STEP, (T.over * 0.75) / Math.max(1, m.steps.length - 1));
     m.steps.forEach((q, k) => {
       if (!vis(q.x, 140)) return;
       const kx = q.w / 96;
@@ -577,6 +611,7 @@ export function drawMoonHeart(ctx: Ctx, run: W5Moon, t: number, cam: { x: number
 
 /** over him: the dark ahead of the great flower's light (he is always in the light: it starts past its edge), and the firefly */
 export function drawMoonFront(ctx: Ctx, run: W5Moon, t: number, view: View, him: { x: number; y: number; facing: number }): void {
+  drawSign(ctx, run);
   run.moons.forEach((m, i) => {
     if (m.follow) {
       const f = run.follow[i]!, dir = followDir(m), last = m.steps[dir > 0 ? m.steps.length - 1 : 0];

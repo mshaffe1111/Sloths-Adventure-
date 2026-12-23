@@ -4,6 +4,8 @@ import { PaintedIcon } from './icons/PaintedIcon.tsx';
 
 /** App.tsx sends this once a stage's first frames are drawing (the iris opens on it) */
 export const STAGE_LIVE_EVENT = 'sloth-stage-live';
+/** the longest the name card stays up: past all stageReady.ts may wait (READY_MS and FOREST_MS), and the slowest phone's work after it */
+export const VEIL_LIMIT_MS = 20000;
 
 /**
  * How one screen hands over to the next (2026-10-28):
@@ -40,7 +42,8 @@ export const ScreenVeil: React.FC<{ screen: GameScreen; stage: { kicker: string;
         hold = window.setTimeout(() => requestAnimationFrame(() => requestAnimationFrame(() => setVeil((v) => (v && v.n === n ? { ...v, open: true } : v)))), wait);
       };
       window.addEventListener(STAGE_LIVE_EVENT, open, { once: true });
-      const limit = window.setTimeout(open, 8000);
+      // (a stage that never says it is live is shown all the same; a slow phone is still getting it ready at 8 s, and saw it unfinished: stageReady.ts)
+      const limit = window.setTimeout(open, VEIL_LIMIT_MS);
       return () => {
         window.removeEventListener(STAGE_LIVE_EVENT, open);
         window.clearTimeout(limit);

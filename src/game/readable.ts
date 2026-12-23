@@ -56,6 +56,21 @@ function ringPic(kind: AuraKind): HTMLCanvasElement {
   });
 }
 
+/** one soft light, whole in the middle and gone by its edge: 'yours to take' round a thing that is no blob, a flag on its pole. The ring lay half beside it, with
+ *  the picture's own dark in its middle, and whatever stood over an end of it bit a piece out (the lead, 12-23: a broken plate) */
+export function drawSoftAura(ctx: CanvasRenderingContext2D, rx: number, ry: number, time: number, phase = 0): void {
+  const pic = make('soft|take', (g, n) => {
+    const gr = g.createRadialGradient(n / 2, n / 2, 0, n / 2, n / 2, n / 2);
+    for (const [at, a] of [[0, 0.62], [0.3, 0.5], [0.6, 0.22], [0.82, 0.06], [1, 0]] as const) gr.addColorStop(at, `rgba(${RIM.take},${a})`);
+    g.fillStyle = gr;
+    g.fillRect(0, 0, n, n);
+  });
+  const prev = ctx.globalAlpha;
+  ctx.globalAlpha = prev * (0.8 + 0.2 * (0.5 + 0.5 * Math.sin(time * 3.1 + phase)));
+  ctx.drawImage(pic, -rx, -ry, rx * 2, ry * 2);
+  ctx.globalAlpha = prev;
+}
+
 /** how deep the dark pool should be on this world: a light backdrop needs more of it, a dark one barely any */
 export function poolDepth(world: number): number {
   const L = BACKDROP_L[Math.max(0, Math.min(BACKDROP_L.length - 1, world - 1))];

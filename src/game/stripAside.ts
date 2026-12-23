@@ -48,6 +48,21 @@ function idle(img: HTMLImageElement): void {
     else idle(img);
   }, ASIDE_IDLE_MS);
 }
+/**
+ * May a fit be cut from this strip now without unpacking it here? Asked in play, where one is cut again (the picture's quality stepped, the phone turned) long
+ * after the copies went: the first asking sends for the copy, and until it is in, or will not be, the answer is no. (170 ms in one frame, 5-4 at a step.)
+ */
+export function asideIn(img: HTMLImageElement): boolean {
+  if (asides.has(img) || typeof createImageBitmap !== 'function' || typeof fetch !== 'function' || !img.src) return true;
+  const s = asked.get(img);
+  if (s === 'never') return true;
+  if (s !== 'coming') {
+    asked.set(img, 'coming');
+    void unpackAside(img, img.src).then(() => { asked.set(img, asides.has(img) ? 'came' : 'never'); });
+  }
+  return false;
+}
+const asked = new WeakMap<HTMLImageElement, 'coming' | 'came' | 'never'>();
 export const hasAside = (img: object): boolean => asides.has(img as HTMLImageElement);
 /** how many copies are held, and their MB (for the checks) */
 export const asidesHeld = (): { n: number; mb: number } => {

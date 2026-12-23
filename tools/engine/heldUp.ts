@@ -1,0 +1,88 @@
+/**
+ * WHAT HOLDS THIS UP? (the lead, 12-23; by Matt's ruling of 11-07, STAGE-RULES "What may float"): "If it looks like it can be a platform, it can float. If it looks
+ * like it's a skinny little object, like a branch or a rope or vine, it needs to be attached to something. If it's a rock or something that should be fastened to
+ * the ground ... or is just used as decoration, it doesn't float." Three kinds, so:
+ *   SKINNY   a floor drawn as a branch, a climb, a claw's root: held at an end, or RED
+ *   GROUNDED a flag, a post, a stump, a door, a table, a lamp: a floor under its foot, or RED
+ *   PLATFORM a log, a ledge, an island of earth: on open air it is printed ("floats, allowed"), never RED
+ * It reads the laid stage's data, no picture: what a painted piece draws for its own holding (a pad's silk, a basket's rope) it takes on that piece's word, and
+ * it names every row it does not know, so that a new piece is never passed in silence. Pure; heldcheck.ts runs it.
+ */
+import type { Platform, Vine } from '../../src/game/types.ts';
+import { inLimb, type Limb } from '../../src/game/limbLine.ts';
+
+export type Kind = 'skinny' | 'grounded' | 'platform';
+export interface Held { kind: Kind; what: string; x: number; y: number; by: string | null }
+interface Spot { x: number; y: number }
+type Row = Record<string, unknown>;
+export interface HeldStage {
+  config: { id: string; levelHeight: number; worldIndex?: number };
+  platforms: Platform[]; vines?: Vine[]; checkpoints?: Array<Spot & { post?: boolean }>; exitTotemX?: number; exitTotemY?: number;
+  dare?: { posts?: Spot[]; steams?: Array<{ x: number; floor: number }> } | null; proto?: unknown; limbs?: Limb[]; clawRoots?: Array<{ x0: number; x1: number; y: number }>;
+}
+
+/** a floor's end touches what it grows from when it is this near (px); a foot stands on a top this near; a body this deep is a bank, not another shelf */
+const TOUCH = 12, FOOT = 6, BANK = 60;
+/** World 5's rows (proto.w5), each with what stands there and which of its numbers is its foot. Rows that are no thing in the world, or draw what holds them, say so */
+const STANDS: Record<string, readonly [string, 'y' | 'floor']> = { stumps: ['a stump', 'y'], beds: ['a moss bed', 'y'], shy: ['a shy orchid', 'y'], lights: ['a light', 'y'], tables: ['a table', 'y'], moons: ['a moonflower', 'y'], followers: ['a follower', 'y'],
+  props: ['a thing set down', 'y'], blooms: ['a bloom', 'y'], cushions: ['a cushion', 'y'], figures: ['a figure', 'y'], dining: ['a table or chair', 'y'] };
+const OWN: Record<string, string> = { light: 'the light row', lightFoot: 'the light row', known: 'a list of words', web: 'its pads hang by their own silk', feast: 'its cakes and cookies draw their own stands', rude: 'its cloths, butlers and pots draw their own', trolleys: 'a rail of its own', firefly: 'it flies' };
+
+/** what holds a floor up, in words, or null: nothing the data can see */
+export function holderOf(p: Platform, all: readonly Platform[], vines: readonly Vine[], foot: number, seen: ReadonlySet<number> = new Set(), limbs: readonly Limb[] = []): string | null {
+  const end = p.y + p.height, over = (q: Platform) => q !== p && !seen.has(q.id) && Math.min(p.x + p.width, q.x + q.width) - Math.max(p.x, q.x) > 0;
+  if (end >= foot - 2) return 'the bed';
+  if (p.hung) return 'silk from above';
+  if (p.art === 'limb') return "the great tree's limb (checked as it is laid, limbLine.ts)";
+  // (a dead bough on the great tree stands on a twig drawn to it: 5-7)
+  if (limbs.some((l) => [0.15, 0.5, 0.85].some((u) => inLimb(l, p.x + p.width * u, end, TOUCH)))) return "a limb of the great tree under it";
+  if (p.art === 'stilt' || p.art === 'stumps') return 'its own legs';
+  if (p.art) return `its own picture (${p.art})`;
+  const on = new Set([...seen, p.id]);
+  // (it rests on another: that one's top at its foot, or its foot sunk in the other's body; and the other is held itself)
+  for (const q of all) if (over(q) && q.y >= p.y + 1 && q.y <= end + TOUCH && q.y + q.height >= end - 1 && holderOf(q, all, vines, foot, on, limbs)) return `the floor under it (x ${Math.round(q.x)}, y ${Math.round(q.y)})`;
+  // (an end grown to a bank's side, or a trunk he climbs that goes up past it)
+  for (const q of all) {
+    if (q === p || seen.has(q.id) || q.height < BANK || p.y < q.y - 2 || p.y > q.y + q.height) continue;
+    if ((Math.abs(q.x + q.width - p.x) <= TOUCH || Math.abs(p.x + p.width - q.x) <= TOUCH || (over(q) && (p.x < q.x || p.x + p.width > q.x + q.width))) && holderOf(q, all, vines, foot, on, limbs)) return `the bank beside it (x ${Math.round(q.x)}, y ${Math.round(q.y)})`;
+  }
+  const trunk = vines.find((v) => v.vineType !== 'swing_liana' && v.x >= p.x - TOUCH && v.x <= p.x + p.width + TOUCH && v.topY <= p.y + 4 && v.bottomY >= p.y);
+  return trunk ? `the trunk he climbs (x ${Math.round(trunk.x)})` : null;
+}
+
+/** what a climb hangs from or stands on, or null */
+export function climbHolder(v: Vine, all: readonly Platform[]): string | null {
+  const by = (y: number, up: number, down: number) => all.find((p) => v.x >= p.x - 70 && v.x <= p.x + p.width + 70 && y >= p.y - up && y <= p.y + Math.max(p.height, 0) + down);
+  const top = by(v.topY, 80, 20), low = all.find((p) => v.x >= p.x - TOUCH && v.x <= p.x + p.width + TOUCH && Math.abs(p.y - v.bottomY) <= 40);
+  return top ? `the ledge at its top (y ${Math.round(top.y)})` : low ? `the floor at its foot (y ${Math.round(low.y)})` : null;
+}
+
+/** everything the stage holds, each with what holds it; and the rows this check has never heard of */
+export function heldUp(st: HeldStage): { all: Held[]; unknown: string[] } {
+  const all: Held[] = [], unknown: string[] = [], P = st.platforms, V = st.vines ?? [], foot = st.config.levelHeight;
+  for (const p of P) all.push({ kind: p.style === 'branch' && !p.art ? 'skinny' : 'platform', what: p.style === 'branch' ? 'a bough' : p.height >= 90 ? 'an island of earth' : 'a log or ledge', x: Math.round(p.x), y: Math.round(p.y), by: holderOf(p, P, V, foot, undefined, st.limbs) });
+  for (const v of V) if (v.vineType !== 'swing_liana') all.push({ kind: 'skinny', what: 'a climb', x: Math.round(v.x), y: Math.round(v.topY), by: climbHolder(v, P) });
+  for (const r of st.clawRoots ?? []) {
+    const at = [r.x0, r.x1].map((x) => P.find((p) => x >= p.x - TOUCH && x <= p.x + p.width + TOUCH && r.y >= p.y - BANK && r.y <= p.y + p.height && (p.x !== r.x0 || p.x + p.width !== r.x1)));
+    all.push({ kind: 'skinny', what: "a claw's root", x: r.x0, y: r.y, by: at[0] || at[1] ? 'a bank at its end' : null });
+  }
+  const stands = (what: string, x: number, y: number) => { const p = P.find((q) => x >= q.x - TOUCH && x <= q.x + q.width + TOUCH && Math.abs(q.y - y) <= FOOT); all.push({ kind: 'grounded', what, x: Math.round(x), y: Math.round(y), by: p ? 'the floor under it' : null }); };
+  for (const c of st.checkpoints ?? []) if (!c.post) stands('a flag', c.x, c.y);
+  if (st.exitTotemX !== undefined && st.exitTotemY !== undefined) stands('the shrine', st.exitTotemX, st.exitTotemY);
+  for (const q of st.dare?.posts ?? []) stands('a golden post', q.x, q.y);
+  for (const q of st.dare?.steams ?? []) stands('a steaming pot', q.x, q.floor);
+  const w5 = ((st.proto as { w5?: Row } | null | undefined)?.w5 ?? {}) as Row;
+  for (const [k, v] of Object.entries(w5)) {
+    if (v === undefined || v === null || v === false || (Array.isArray(v) && !v.length)) continue;
+    if (k === 'rooms') { for (const r of (v as { rooms: Array<{ id: string; door?: { x: number; floor: number }; out?: { x: number; floor: number } }> }).rooms) for (const d of [r.door, r.out]) if (d) stands(`a door of '${r.id}'`, d.x, d.floor); continue; }
+    // (words cut in a trunk of its own)
+    if (k === 'carvings') { for (const c of v as Array<{ x: number; y: number; trunk?: { ground: number } }>) if (c.trunk) stands('a carved trunk', c.x, c.trunk.ground); continue; }
+    if (OWN[k]) continue;
+    if (!STANDS[k] || !Array.isArray(v)) { unknown.push(`w5.${k}`); continue; }
+    for (const q of v as Row[]) { const x = Number(q.x ?? (Number(q.x0) + Number(q.x1)) / 2), y = Number(q[STANDS[k][1]]); if (Number.isFinite(x) && Number.isFinite(y)) stands(STANDS[k][0], x, y); else unknown.push(`w5.${k} (no place)`); }
+  }
+  return { all, unknown };
+}
+
+/** RED: skinny with nothing holding it, grounded with no floor. Never a platform (Matt, 11-07) */
+export const reds = (r: { all: readonly Held[] }): Held[] => r.all.filter((h) => h.by === null && h.kind !== 'platform');
