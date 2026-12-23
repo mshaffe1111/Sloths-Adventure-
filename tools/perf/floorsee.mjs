@@ -42,13 +42,13 @@ const VIEW = { upright: { width: 400, height: 880 }, sideways: { width: 880, hei
  *  in by the clock: it runs meanwhile, the stage held still. How often it was the same (2: it stands) */
 async function settled(page, s) {
   let same = 0;
-  for (let k = 0; k < 24 && same < 2; k++) {
+  for (let k = 0; k < 80 && same < 4; k++) {
     same = (await page.evaluate((q) => window.__floorsee.steady(q), s)) ? same + 1 : 0;
-    if (same >= 2) break;
+    if (same >= 4) break;
     await page.evaluate(() => window.__floorsee.held(true));
     await page.clock.runFor(120);
     await page.evaluate(() => window.__floorsee.held(false));
-    await sleep(40);
+    await sleep(80);
   }
   return same;
 }
@@ -60,7 +60,8 @@ const FLAT = 115, ground = (l) => (l.force < 48 || l.part < 0.4 ? 0 : l.part >= 
 /** ...and an even, light SHEET is ground too, or water, with no edge at all (READ-1 and the lead, 12-23: 5-5 x 5,150 to 6,800, things stood on it along one level line; 5-6 from
  *  its stair, x 9,133, the field under a bridged drop 200 px below him). EVEN: its colour moves less than this over 260 x 90 px; LIGHT: as light as this or lighter (a dark
  *  one is a hole). Asked in every crossing, and from every floor for what lies under him. On the joined builds of that morning: 5-5 0.5 to 4.9 at 140 to 171, the stair 4.9 at
- *  114, 5-9 between two banks (x 2,394) 4.9 at 107; 5-6's crossings 10 and more; the night of 5-8 as even as any, at 92 at the most */
+ *  114, 5-9 between two banks (x 2,394) 4.9 at 107; 5-6's crossings 10 and more; the night of 5-8 as even as any, at 92 at the most.
+ *  BEFORE YOU MOVE LIGHT: the margin is thin. A real fault stands at 103 (5-5 x 21,245) and 107 (5-9), the harmless night at 92: open the stills on both sides first */
 const EVEN = 5.5, LIGHT = 100, sheetRed = (w) => !!w && w.even < EVEN && w.light >= LIGHT;
 /** RED by the bar and looked at by a person, who saw no ground there: said on its line, and not counted (the lead, 12-23). Each at the height it was looked at,
  *  within 30 px: another edge at the same place is RED as any other */
@@ -71,13 +72,14 @@ const LOOKED = [
 ];
 const from = (at) => (at === 0 ? 'from its near end' : at === 1 ? 'from its far end' : at === 2 ? 'gliding on past the foothold it begins at' : `in the air, ${at} of the way`);
 async function falseOnes(page, stage, shape, setting) {
-  const rows = [];
+  const rows = [], restless = [];
   for (const q of await page.evaluate(() => window.__floorsee.gaps())) {
     if (only && !only.split(',').some((x) => q.x0 <= Number(x) && q.x1 >= Number(x))) continue;
-    await settled(page, { x0: q.x0 - 20, x1: q.x0 - 8, y: q.ya });
+    if ((await settled(page, { x0: q.x0 - 20, x1: q.x0 - 8, y: q.ya })) < 4) restless.push(Math.round(q.x0));
     const r = await page.evaluate((z) => window.__floorsee.lookFalse(z), q);
     let worst = r.looks.filter((l) => l.false).map((l) => ({ ...l.false, at: l.at, share: l.real ? l.false.force / l.real : 0, real: l.real })).sort((p, z) => ground(z) - ground(p) || z.run - p.run)[0];
     const flat = r.looks.map((l) => ({ ...l.sheet, at: l.at })).filter((w) => w.even !== undefined && sheetRed(w)).sort((p, z) => p.even - z.even)[0];
+    if (flat && arg('--shots', '')) { const z = await page.evaluate(([v, at]) => window.__floorsee.stillFalse(v, at), [q, flat.at]); fs.writeFileSync(path.join(out, `sheet-${stage}-${shape}-${setting}-gap-${Math.round(q.x0)}.jpg`), Buffer.from(z.u.split(',')[1], 'base64')); }
     if (flat) { reds++; console.log('RED', stage, shape, setting, `gap ${Math.round(q.x0)} to ${Math.round(q.x1)}: an even, light sheet by x ${flat.x}, y ${flat.y} (its colour moves ${flat.even.toFixed(1)}, light ${Math.round(flat.light)}), seen ${from(flat.at)}`); }
     // (a hop too short for a floor to show in it, and no part of a longer crossing: nothing to mistake, and not counted)
     if (!worst) continue;
@@ -95,16 +97,18 @@ async function falseOnes(page, stage, shape, setting) {
   const down = [];
   for (const s of (await page.evaluate(() => window.__floorsee.list())).filter((z) => !z.shut)) {
     if (only && !only.split(',').some((x) => s.x0 <= Number(x) && s.x1 >= Number(x))) continue;
-    await settled(page, s);
+    if ((await settled(page, s)) < 4) restless.push(Math.round((s.x0 + s.x1) / 2));
     const w = await page.evaluate((z) => window.__floorsee.lookDown(z), s);
     if (w) down.push({ stage, shape, setting, from: Math.round((s.x0 + s.x1) / 2), y: s.y, sheet: w });
-    if (sheetRed(w) && arg('--shots', '')) { const z = await page.evaluate((v) => window.__floorsee.still(v), s); fs.writeFileSync(path.join(out, `sheet-${stage}-${shape}-${setting}-${Math.round((s.x0 + s.x1) / 2)}-${Math.round(s.y)}.jpg`), Buffer.from(z.u.split(',')[1], 'base64')); }
+    if (sheetRed(w) && arg('--shots', '')) { const u = await page.evaluate(([v, f]) => window.__floorsee.stillDown(v, f), [s, w.facing]); fs.writeFileSync(path.join(out, `sheet-${stage}-${shape}-${setting}-${Math.round((s.x0 + s.x1) / 2)}-${Math.round(s.y)}.jpg`), Buffer.from(u.split(',')[1], 'base64')); }
   }
   fs.writeFileSync(path.join(out, `sheet-${stage}-${shape}-${setting}.json`), down.map((r) => JSON.stringify(r)).join('\n') + '\n');
   const fields = [];
   for (const d of down.filter((r) => sheetRed(r.sheet)).sort((a, b) => a.sheet.even - b.sheet.even)) if (!fields.some((f) => Math.abs(f.sheet.x - d.sheet.x) < 500 && Math.abs(f.sheet.y - d.sheet.y) < 300)) fields.push(d);
   reds += fields.length;
   for (const d of fields.sort((a, b) => a.from - b.from)) console.log('RED', stage, shape, setting, `from x ${d.from}, y ${Math.round(d.y)}: an even, light sheet under him by x ${d.sheet.x}, y ${d.sheet.y} (its colour moves ${d.sheet.even.toFixed(1)}, light ${Math.round(d.sheet.light)})`);
+  // (a picture that never came to rest is no reading: on a busy machine 5-6's field read 8 for its 3, 12-23)
+  if (restless.length) { reds++; console.log('RED', stage, shape, setting, `NOT READ, the picture never came to rest: x ${restless.join(', ')}`); }
   console.log(stage, shape, setting, `${rows.length} gaps that kill, ${rows.filter((r) => (r.verdict === 'RED' && !r.known) || r.flat).length} RED`);
   fs.writeFileSync(path.join(out, `false-${stage}-${shape}-${setting}.json`), rows.map((r) => JSON.stringify(r)).join('\n') + '\n');
 }
@@ -142,8 +146,8 @@ async function one(stage, shape, setting) {
   let restless = 0;
   for (const s of list) {
     const same = await settled(page, s);
-    if (same < 2) restless++;
-    const r = await page.evaluate((q) => window.__floorsee.look(q), s); rows.push({ stage, shape, setting, ...(same < 2 ? { restless: true } : {}), ...r }); if (arg('--shots', '')) { const q = await page.evaluate((z) => window.__floorsee.still(z), s); fs.writeFileSync(path.join(out, `${stage}-${shape}-${setting}-${Math.round(s.x0)}-${s.id}.jpg`), Buffer.from(q.u.split(',')[1], 'base64')); fs.appendFileSync(path.join(out, 'boxes.txt'), `${stage}-${shape}-${setting}-${Math.round(s.x0)}-${s.id} ${q.b.x} ${Math.round(q.b.y + 64 * q.b.k)} ${q.b.w} ${q.b.k}
+    if (same < 4) restless++;
+    const r = await page.evaluate((q) => window.__floorsee.look(q), s); rows.push({ stage, shape, setting, ...(same < 4 ? { restless: true } : {}), ...r }); if (arg('--shots', '')) { const q = await page.evaluate((z) => window.__floorsee.still(z), s); fs.writeFileSync(path.join(out, `${stage}-${shape}-${setting}-${Math.round(s.x0)}-${s.id}.jpg`), Buffer.from(q.u.split(',')[1], 'base64')); fs.appendFileSync(path.join(out, 'boxes.txt'), `${stage}-${shape}-${setting}-${Math.round(s.x0)}-${s.id} ${q.b.x} ${Math.round(q.b.y + 64 * q.b.k)} ${q.b.w} ${q.b.k}
 `); } }
   // the shut ones, last: he waits by each until it opens by itself, WAIT s of the stage at the most, and every one near him that has been open for half a
   // second by then (its picture all in) is judged there and then
