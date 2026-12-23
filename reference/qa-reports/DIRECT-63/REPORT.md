@@ -9,7 +9,7 @@
 - **Level check and pickupCheck:** 0 problems, both settings.
 - **Drawcheck, 6-3:** PASS, both shapes.
 - **Lock against the sixth push:** 3,264 builds of 102 stages; only 6-3's 32 differ.
-- **Floors** (ENG-W5D, on 44c966850, before the step was widened): 0 red, both shapes, both settings.
+- **Floors** (ENG-W5D, on this hash, 6:05 PM): 0 red, both shapes, both settings.
 
 | castBots, seeds 1 to 40 | Home, not lifted on | Seconds, middle run | Shortest |
 |---|---|---|---|
