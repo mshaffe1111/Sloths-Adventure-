@@ -217,7 +217,6 @@ export class CrossGame {
     this.rest = 0;
     if (!this.free(x, y)) { if (this.inside(x, y)) this.out.push('bump'); return; }
     Object.assign(h, { fromX: h.x, fromY: h.y, x, y, hop: 0 });
-    this.stood = 0;
     this.hops++;
     this.out.push('hop');
   }
