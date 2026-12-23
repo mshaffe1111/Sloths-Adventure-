@@ -2,106 +2,118 @@ TAP version 13
 # Subtest: normal: every climb on 4-9 is drawn, from over the ledge it leads to down to the ledge it stands on
 ok 1 - normal: every climb on 4-9 is drawn, from over the ledge it leads to down to the ledge it stands on
   ---
-  duration_ms: 223.258566
+  duration_ms: 235.050494
   type: 'test'
   ...
 # Subtest: normal: every wall is drawn whole, standing on the ledge he meets it on, its foot over the ledge's front
 ok 2 - normal: every wall is drawn whole, standing on the ledge he meets it on, its foot over the ledge's front
   ---
-  duration_ms: 121.702859
+  duration_ms: 145.861303
   type: 'test'
   ...
 # Subtest: normal: at the tower's edge a wall is stone seen from the side, seated on its ledge's end
 ok 3 - normal: at the tower's edge a wall is stone seen from the side, seated on its ledge's end
   ---
-  duration_ms: 215.337381
+  duration_ms: 227.685645
   type: 'test'
   ...
 # Subtest: normal: a ledge's end at the tower's edge is a slab standing out of it, from the rock to its front
 ok 4 - normal: a ledge's end at the tower's edge is a slab standing out of it, from the rock to its front
   ---
-  duration_ms: 317.075211
+  duration_ms: 763.647239
   type: 'test'
   ...
 # Subtest: normal: the painted backdrop ends in cloud, in both shapes, at every height of the spire
 ok 5 - normal: the painted backdrop ends in cloud, in both shapes, at every height of the spire
   ---
-  duration_ms: 203.206577
+  duration_ms: 198.422926
   type: 'test'
   ...
 # Subtest: normal: the look down near the top shows every ring he climbed; in play no ring is drawn where no floor is
 ok 6 - normal: the look down near the top shows every ring he climbed; in play no ring is drawn where no floor is
   ---
-  duration_ms: 41.859793
+  duration_ms: 50.23955
   type: 'test'
   ...
 # Subtest: normal: the ledges are drawn as they are walked: one piece where the floors meet, an end only where the floor ends or a wall stands
 ok 7 - normal: the ledges are drawn as they are walked: one piece where the floors meet, an end only where the floor ends or a wall stands
   ---
-  duration_ms: 18.467122
+  duration_ms: 8.891531
   type: 'test'
   ...
 # Subtest: easy: every climb on 4-9 is drawn, from over the ledge it leads to down to the ledge it stands on
 ok 8 - easy: every climb on 4-9 is drawn, from over the ledge it leads to down to the ledge it stands on
   ---
-  duration_ms: 90.425593
+  duration_ms: 98.36509
   type: 'test'
   ...
 # Subtest: easy: every wall is drawn whole, standing on the ledge he meets it on, its foot over the ledge's front
 ok 9 - easy: every wall is drawn whole, standing on the ledge he meets it on, its foot over the ledge's front
   ---
-  duration_ms: 104.547922
+  duration_ms: 118.362142
   type: 'test'
   ...
 # Subtest: easy: at the tower's edge a wall is stone seen from the side, seated on its ledge's end
 ok 10 - easy: at the tower's edge a wall is stone seen from the side, seated on its ledge's end
   ---
-  duration_ms: 243.769318
+  duration_ms: 239.881905
   type: 'test'
   ...
 # Subtest: easy: a ledge's end at the tower's edge is a slab standing out of it, from the rock to its front
 ok 11 - easy: a ledge's end at the tower's edge is a slab standing out of it, from the rock to its front
   ---
-  duration_ms: 309.968937
+  duration_ms: 744.514178
   type: 'test'
   ...
 # Subtest: easy: the painted backdrop ends in cloud, in both shapes, at every height of the spire
 ok 12 - easy: the painted backdrop ends in cloud, in both shapes, at every height of the spire
   ---
-  duration_ms: 147.51986
+  duration_ms: 195.733118
   type: 'test'
   ...
 # Subtest: easy: the look down near the top shows every ring he climbed; in play no ring is drawn where no floor is
 ok 13 - easy: the look down near the top shows every ring he climbed; in play no ring is drawn where no floor is
   ---
-  duration_ms: 38.641977
+  duration_ms: 49.641503
   type: 'test'
   ...
 # Subtest: easy: the ledges are drawn as they are walked: one piece where the floors meet, an end only where the floor ends or a wall stands
 ok 14 - easy: the ledges are drawn as they are walked: one piece where the floors meet, an end only where the floor ends or a wall stands
   ---
-  duration_ms: 4.693821
+  duration_ms: 6.26614
+  type: 'test'
+  ...
+# Subtest: each ring has a face of its own: two big things or more, none of them twice on the tower, over its own floor and under the next, clear of the doors
+ok 15 - each ring has a face of its own: two big things or more, none of them twice on the tower, over its own floor and under the next, clear of the doors
+  ---
+  duration_ms: 4.051944
+  type: 'test'
+  ...
+# Subtest: what is built into the wall is drawn, each at its place, over the rock and behind every ledge, wall and way up
+ok 16 - what is built into the wall is drawn, each at its place, over the rock and behind every ledge, wall and way up
+  ---
+  duration_ms: 106.760231
   type: 'test'
   ...
 # Subtest: a ledge of any length: its picture runs on with no stretch past a third, its middle whole from joint to joint, its caps at its ends
-ok 15 - a ledge of any length: its picture runs on with no stretch past a third, its middle whole from joint to joint, its caps at its ends
+ok 17 - a ledge of any length: its picture runs on with no stretch past a third, its middle whole from joint to joint, its caps at its ends
   ---
-  duration_ms: 0.555625
+  duration_ms: 0.598631
   type: 'test'
   ...
 # Subtest: the fern's deck: whole lengths of leaf at near its own size, for every gap 4-9 has and any other
-ok 16 - the fern's deck: whole lengths of leaf at near its own size, for every gap 4-9 has and any other
+ok 18 - the fern's deck: whole lengths of leaf at near its own size, for every gap 4-9 has and any other
   ---
-  duration_ms: 0.260711
+  duration_ms: 0.518682
   type: 'test'
   ...
-1..16
-# tests 16
+1..18
+# tests 18
 # suites 0
-# pass 16
+# pass 18
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 3703.563372
+# duration_ms 4810.804598
 EXIT 0

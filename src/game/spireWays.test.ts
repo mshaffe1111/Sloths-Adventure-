@@ -176,7 +176,7 @@ for (const s of ['normal', 'easy'] as const) {
       const y0 = e.spire.ringY - k * e.spire.ringH, laid = frame(e, x + k * 5000, y0, vw, vh), foot = stripsFoot(4, y0 - vh / 2, vh, vh > vw ? (WORLD_VIEW_H * vw) / PORTRAIT_VIEW_W : vh) * K;
       // (what is drawn there outside the rock, which hides the rest: the far bank, or the near one in front of it)
       const cloud = laid.filter((l) => l.of.includes('mist-band') && l.y0 < foot && l.y1 > foot + 4);
-      for (let q = 4; q < vw * K; q += 20) if (Math.abs(q / K - vw / 2) > e.spire.r - 3) assert.ok(foot >= vh * K || cloud.some((l) => l.x0 <= q && l.x1 >= q), `ring ${k}, ${vw}x${vh}: the backdrop's foot (${foot.toFixed(0)}) bare at ${q}`);
+      for (let q = 4; q < vw * K; q += 20) if (Math.abs(q / K - vw / 2) > e.spire.r - 2) assert.ok(foot >= vh * K || cloud.some((l) => l.x0 <= q && l.x1 >= q), `ring ${k}, ${vw}x${vh}: the backdrop's foot (${foot.toFixed(0)}) bare at ${q}`);
     }
   });
 

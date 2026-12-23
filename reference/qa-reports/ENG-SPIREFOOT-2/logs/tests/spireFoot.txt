@@ -1,148 +1,53 @@
 TAP version 13
 # Subtest: until the cloud is in, the rock runs on down out of the view: no cut then either
-not ok 1 - until the cloud is in, the rock runs on down out of the view: no cut then either
+ok 1 - until the cloud is in, the rock runs on down out of the view: no cut then either
   ---
-  duration_ms: 2.591086
+  duration_ms: 5.17707
   type: 'test'
-  location: '/home/user/Sloths-Adventure-/src/game/spireFoot.test.ts:1:3244'
-  failureType: 'testCodeFailure'
-  error: 'p.createRadialGradient is not a function'
-  code: 'ERR_TEST_FAILURE'
-  name: 'TypeError'
-  stack: |-
-    bakeColumn (/home/user/Sloths-Adventure-/src/game/spire/spireArt.ts:300:18)
-    bake (/home/user/Sloths-Adventure-/src/game/spire/spireArt.ts:198:37)
-    drawSpire (/home/user/Sloths-Adventure-/src/game/spire/spireArt.ts:666:13)
-    draw (/home/user/Sloths-Adventure-/src/game/spireFoot.test.ts:84:3)
-    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/spireFoot.test.ts:92:38)
-    Test.runInAsyncScope (node:async_hooks:214:14)
-    Test.run (node:internal/test_runner/test:1047:25)
-    Test.start (node:internal/test_runner/test:944:17)
-    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
   ...
 # Subtest: wherever the foot is on screen the rock goes on into the cloud and ends only under solid white, laid after it to the view's foot
-not ok 2 - wherever the foot is on screen the rock goes on into the cloud and ends only under solid white, laid after it to the view's foot
+ok 2 - wherever the foot is on screen the rock goes on into the cloud and ends only under solid white, laid after it to the view's foot
   ---
-  duration_ms: 15.646628
+  duration_ms: 69.534155
   type: 'test'
-  location: '/home/user/Sloths-Adventure-/src/game/spireFoot.test.ts:1:3572'
-  failureType: 'testCodeFailure'
-  error: 'p.createRadialGradient is not a function'
-  code: 'ERR_TEST_FAILURE'
-  name: 'TypeError'
-  stack: |-
-    bakeColumn (/home/user/Sloths-Adventure-/src/game/spire/spireArt.ts:300:18)
-    bake (/home/user/Sloths-Adventure-/src/game/spire/spireArt.ts:198:37)
-    drawSpire (/home/user/Sloths-Adventure-/src/game/spire/spireArt.ts:666:13)
-    draw (/home/user/Sloths-Adventure-/src/game/spireFoot.test.ts:84:3)
-    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/spireFoot.test.ts:103:19)
-    Test.runInAsyncScope (node:async_hooks:214:14)
-    Test.run (node:internal/test_runner/test:1047:25)
-    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
-    Test.postRun (node:internal/test_runner/test:1173:19)
-    Test.run (node:internal/test_runner/test:1101:12)
   ...
 # Subtest: with the foot off the screen the cloud costs nothing: not one call; and the backdrop is never drawn under the solid white
-not ok 3 - with the foot off the screen the cloud costs nothing: not one call; and the backdrop is never drawn under the solid white
+ok 3 - with the foot off the screen the cloud costs nothing: not one call; and the backdrop is never drawn under the solid white
   ---
-  duration_ms: 0.275913
+  duration_ms: 1.483143
   type: 'test'
-  location: '/home/user/Sloths-Adventure-/src/game/spireFoot.test.ts:1:5138'
-  failureType: 'testCodeFailure'
-  error: 'p.createRadialGradient is not a function'
-  code: 'ERR_TEST_FAILURE'
-  name: 'TypeError'
-  stack: |-
-    bakeColumn (/home/user/Sloths-Adventure-/src/game/spire/spireArt.ts:300:18)
-    bake (/home/user/Sloths-Adventure-/src/game/spire/spireArt.ts:198:37)
-    drawSpire (/home/user/Sloths-Adventure-/src/game/spire/spireArt.ts:666:13)
-    draw (/home/user/Sloths-Adventure-/src/game/spireFoot.test.ts:84:3)
-    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/spireFoot.test.ts:130:19)
-    Test.runInAsyncScope (node:async_hooks:214:14)
-    Test.run (node:internal/test_runner/test:1047:25)
-    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
-    Test.postRun (node:internal/test_runner/test:1173:19)
-    Test.run (node:internal/test_runner/test:1101:12)
   ...
 # Subtest: no two rows of the bank have a puff at the same place along; the solid row is the one under the last px that lets anything through
 ok 4 - no two rows of the bank have a puff at the same place along; the solid row is the one under the last px that lets anything through
   ---
-  duration_ms: 0.362618
+  duration_ms: 0.324698
   type: 'test'
   ...
 # Subtest: the wall is one tile laid round and copied down: whole px, one tile from copy to copy, its rows one to one, nothing missed or laid twice
-not ok 5 - the wall is one tile laid round and copied down: whole px, one tile from copy to copy, its rows one to one, nothing missed or laid twice
+ok 5 - the wall is one tile laid round and copied down: whole px, one tile from copy to copy, its rows one to one, nothing missed or laid twice
   ---
-  duration_ms: 0.271388
+  duration_ms: 45.45547
   type: 'test'
-  location: '/home/user/Sloths-Adventure-/src/game/spireFoot.test.ts:1:6421'
-  failureType: 'testCodeFailure'
-  error: 'p.createRadialGradient is not a function'
-  code: 'ERR_TEST_FAILURE'
-  name: 'TypeError'
-  stack: |-
-    bakeColumn (/home/user/Sloths-Adventure-/src/game/spire/spireArt.ts:300:18)
-    bake (/home/user/Sloths-Adventure-/src/game/spire/spireArt.ts:198:37)
-    drawSpire (/home/user/Sloths-Adventure-/src/game/spire/spireArt.ts:666:13)
-    draw (/home/user/Sloths-Adventure-/src/game/spireFoot.test.ts:84:3)
-    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/spireFoot.test.ts:152:91)
-    Test.runInAsyncScope (node:async_hooks:214:14)
-    Test.run (node:internal/test_runner/test:1047:25)
-    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
-    Test.postRun (node:internal/test_runner/test:1173:19)
-    Test.run (node:internal/test_runner/test:1101:12)
   ...
 # Subtest: a hop or a climb on one spot lays nothing round again; a step round does; and the copies move with the view, never a px apart from its line
-not ok 6 - a hop or a climb on one spot lays nothing round again; a step round does; and the copies move with the view, never a px apart from its line
+ok 6 - a hop or a climb on one spot lays nothing round again; a step round does; and the copies move with the view, never a px apart from its line
   ---
-  duration_ms: 0.164233
+  duration_ms: 10.057075
   type: 'test'
-  location: '/home/user/Sloths-Adventure-/src/game/spireFoot.test.ts:1:7673'
-  failureType: 'testCodeFailure'
-  error: 'p.createRadialGradient is not a function'
-  code: 'ERR_TEST_FAILURE'
-  name: 'TypeError'
-  stack: |-
-    bakeColumn (/home/user/Sloths-Adventure-/src/game/spire/spireArt.ts:300:18)
-    bake (/home/user/Sloths-Adventure-/src/game/spire/spireArt.ts:198:37)
-    drawSpire (/home/user/Sloths-Adventure-/src/game/spire/spireArt.ts:666:13)
-    draw (/home/user/Sloths-Adventure-/src/game/spireFoot.test.ts:84:3)
-    tile (/home/user/Sloths-Adventure-/src/game/spireFoot.test.ts:171:23)
-    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/spireFoot.test.ts:172:13)
-    Test.runInAsyncScope (node:async_hooks:214:14)
-    Test.run (node:internal/test_runner/test:1047:25)
-    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
-    Test.postRun (node:internal/test_runner/test:1173:19)
   ...
 # Subtest: behind the crown's ragged foot stands the wall's own stone, laid first, from the wall's top up past where the crown is whole, at every turn; one strip shades both
-not ok 7 - behind the crown's ragged foot stands the wall's own stone, laid first, from the wall's top up past where the crown is whole, at every turn; one strip shades both
+ok 7 - behind the crown's ragged foot stands the wall's own stone, laid first, from the wall's top up past where the crown is whole, at every turn; one strip shades both
   ---
-  duration_ms: 0.25806
+  duration_ms: 28.065559
   type: 'test'
-  location: '/home/user/Sloths-Adventure-/src/game/spireFoot.test.ts:1:8421'
-  failureType: 'testCodeFailure'
-  error: 'p.createRadialGradient is not a function'
-  code: 'ERR_TEST_FAILURE'
-  name: 'TypeError'
-  stack: |-
-    bakeColumn (/home/user/Sloths-Adventure-/src/game/spire/spireArt.ts:300:18)
-    bake (/home/user/Sloths-Adventure-/src/game/spire/spireArt.ts:198:37)
-    drawSpire (/home/user/Sloths-Adventure-/src/game/spire/spireArt.ts:666:13)
-    draw (/home/user/Sloths-Adventure-/src/game/spireFoot.test.ts:84:3)
-    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/spireFoot.test.ts:188:39)
-    Test.runInAsyncScope (node:async_hooks:214:14)
-    Test.run (node:internal/test_runner/test:1047:25)
-    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
-    Test.postRun (node:internal/test_runner/test:1173:19)
-    Test.run (node:internal/test_runner/test:1101:12)
   ...
 1..7
 # tests 7
 # suites 0
-# pass 1
-# fail 6
+# pass 7
+# fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 223.833582
-EXIT 1
+# duration_ms 622.213435
+EXIT 0
