@@ -1,0 +1,41 @@
+TAP version 13
+# Subtest: the falls toy lays: its three falls (the pouring one first) and its pool, and the level check passes it, both settings
+ok 1 - the falls toy lays: its three falls (the pouring one first) and its pool, and the level check passes it, both settings
+  ---
+  duration_ms: 127.24604
+  type: 'test'
+  ...
+# Subtest: a plugged fall (the falls toy): sliding the boulder into its channel dries the fall, and its pool drains so the log sinks
+ok 2 - a plugged fall (the falls toy): sliding the boulder into its channel dries the fall, and its pool drains so the log sinks
+  ---
+  duration_ms: 52.662129
+  type: 'test'
+  ...
+# Subtest: pouring water (the falls toy): it pushes him down in the air and folds the leaf; out of it, the leaf opens
+ok 3 - pouring water (the falls toy): it pushes him down in the air and folds the leaf; out of it, the leaf opens
+  ---
+  duration_ms: 12.109729
+  type: 'test'
+  ...
+# Subtest: a surging fall (the falls toy) pours and goes quiet on its own beat, in the running game
+ok 4 - a surging fall (the falls toy) pours and goes quiet on its own beat, in the running game
+  ---
+  duration_ms: 35.924895
+  type: 'test'
+  ...
+# Subtest: the thief (the falls toy): it takes the petal when he comes near, drops it when he catches it at a post, and then the petal is his
+ok 5 - the thief (the falls toy): it takes the petal when he comes near, drops it when he catches it at a post, and then the petal is his
+  ---
+  duration_ms: 8.027707
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2807.767355
+EXIT 0

@@ -5,6 +5,7 @@
  *
  * Each picture is made ONCE (tone, crop, a foot that fades), then drawn with one drawImage a frame. The light is soft glow only.
  */
+import { stampSoft } from './softStamp.ts';
 import { drawFx } from './bossFx.ts';
 import { FLICKER_CLIPS } from './flickerClips.ts';
 import { FLICKER_ANIM_FPS, FLICKER_ANIM_H, FLICKER_SEQ } from './flickerAnimData.ts';
@@ -13,6 +14,8 @@ import { NIGHT_ART } from './meecaNightData.ts';
 import { trackAtlas } from './atlasLoader.ts';
 import { w5ArtReady, drawW5, drawW5Box } from './w5Art.ts';
 import { fillTile, groundSheetImage, SOIL_TILE, warmGround } from './groundPaint.ts';
+import { barkAt } from './w5LightLook.ts';
+import type { LightStop } from './w5LightRow.ts';
 import { FOLLOW5, followDir, MOON5, MOON5_STEP, type Moon, type MoonStep, type W5Moon } from './w5Moon.ts';
 
 const LOTUS_URL = new URL('../assets/w2-1115/w2-crown-open.webp', import.meta.url).href;
@@ -32,14 +35,17 @@ function load(): void {
   }
   w5ArtReady();
   nightArtReady();
-  FLICKER_CLIPS.ready();
 }
-/** start the pictures (the piece's start, stagePreload) */
-export const warmMoonArt = load;
+/** start the pictures (the piece's start, stagePreload). `dark`: one of the flowers is a dark one, the only kind Flicker comes to, and there he only
+ *  glows: just that clip of his is kept (creatureAnim.ts only) */
+export function warmMoonArt(dark: boolean): void {
+  load();
+  if (dark) FLICKER_CLIPS.only(['glow']);
+}
 export const MOON_ART_URLS: readonly string[] = [LOTUS_URL, NIGHT_ART_URL];
 
 type Ctx = CanvasRenderingContext2D;
-interface Art { /** its size in the game (px) */ w: number; h: number; /** where its anchor is in it: a flower's or a trunk's foot, a step's top under his feet (px from its left and top) */ ax: number; ay: number; ready: () => boolean; make: (c: Ctx, w: number, h: number) => void }
+interface Art { /** its size in the game (px) */ w: number; h: number; /** where its anchor is in it: a flower's or a trunk's foot, a step's top under his feet (px from its left and top) */ ax: number; ay: number; ready: () => boolean; make: (c: Ctx, w: number, h: number, bark: string | null) => void }
 const nightPic = (c: Ctx, n: 'moonBud' | 'moonOpen', w: number, h: number) => {
   const f = NIGHT_ART[n];
   c.drawImage(night!, f.x, f.y, f.w, f.h, 0, 0, w, h);
@@ -116,6 +122,22 @@ const intoDark = (c: Ctx, w: number, h: number, from: number, to: number) => {
   c.fillRect(0, from, w, h - from);
   c.globalCompositeOperation = 'source-over';
 };
+/** the colour of the light its place stands in, laid on the bark as on the carved trunks (w5LightLook.ts barkAt): the whole of it down its body, `top`
+ *  of it on its cut top, which stays the lighter: that is what he stands on. In daylight, and with no light row, as painted */
+export function barkStops(bark: string | null, top: number, body = 1): Array<[at: number, colour: string]> {
+  if (!bark) return [];
+  const at = (k: number) => bark.replace(/[\d.]+\)$/, (a) => `${(parseFloat(a) * k).toFixed(3)})`);
+  return [[0, at(top)], [0.45, at(top)], [0.62, at(body)], [1, at(body)]];
+}
+const inLight = (c: Ctx, w: number, h: number, bark: string | null, top: number, body = 1) => {
+  if (!bark) return;
+  const g = c.createLinearGradient(0, 0, 0, 60);
+  for (const [t, colour] of barkStops(bark, top, body)) g.addColorStop(t, colour);
+  c.globalCompositeOperation = 'source-atop';
+  c.fillStyle = g;
+  c.fillRect(0, 0, w, h);
+  c.globalCompositeOperation = 'source-over';
+};
 const glowDisc = (c: Ctx, w: number, h: number, rgb: string, a: number) => {
   c.save();
   c.translate(w / 2, h / 2);
@@ -135,10 +157,10 @@ export const MOON_ART = {
   dark: { w: 72, h: 210, ax: 28, ay: 207, ready: () => nightReady, make: (c, w, h) => { nightPic(c, 'moonBud', w, h); tone(c, w, h, 'rgba(38, 40, 66, 0.62)'); } },
   great: { w: 370, h: 420, ax: 170, ay: 414, ready: () => nightReady, make: (c, w, h) => { nightPic(c, 'moonOpen', w, h); softRim(c, w, h); } },
   petal: { w: 128, h: 74, ax: 64, ay: 24, ready: () => lotusReady, make: (c, w, h) => { c.drawImage(lotus!, 0, 0, 360, 262, 0, 0, w, h); tone(c, w, h, 'rgba(176, 200, 255, 0.34)'); } },
-  bark: { w: 104, h: 300, ax: 52, ay: 14, ready: () => w5ArtReady(), make: (c, w, h) => trunkLong(c, w, h) },
+  bark: { w: 104, h: 300, ax: 52, ay: 14, ready: () => w5ArtReady(), make: (c, w, h, bark) => { trunkLong(c, w, h); inLight(c, w, h, bark, 0.5); } },
   /** the same over a drop: it never ends in mid-air (ENG-W5JOIN's note, 12-22), it goes down past the screen's bottom, into the pit's dark */
-  barkDeep: { w: 104, h: 1100, ax: 52, ay: 14, ready: () => w5ArtReady(), make: (c, w, h) => { trunkLong(c, w, h); intoDark(c, w, h, 130, 560); } },
-  barkLit: { w: 104, h: 120, ax: 52, ay: 14, ready: () => w5ArtReady(), make: (c, w, h) => { trunkTop(c, w, h); tone(c, w, h, 'rgba(190, 206, 255, 0.12)'); footFade(c, w, h, h * 0.22); } },
+  barkDeep: { w: 104, h: 1100, ax: 52, ay: 14, ready: () => w5ArtReady(), make: (c, w, h, bark) => { trunkLong(c, w, h); inLight(c, w, h, bark, 0.5); intoDark(c, w, h, 130, 560); } },
+  barkLit: { w: 104, h: 120, ax: 52, ay: 14, ready: () => w5ArtReady(), make: (c, w, h, bark) => { trunkTop(c, w, h); inLight(c, w, h, bark, 0.3, 0.7); tone(c, w, h, 'rgba(190, 206, 255, 0.12)'); footFade(c, w, h, h * 0.22); } },
   /** where she stood: World 5's own soil showing through the moss, trodden pale, its edge soft (from the ground's painted sheet) */
   worn: { w: 210, h: 34, ax: 105, ay: 13, ready: () => warmGround(5) && !!groundSheetImage(5), make: (c, w, h) => {
     // (a stretch of the first soil tile with no stone in it: 145 px in and 122 down of its SOIL_TILE square)
@@ -190,10 +212,10 @@ export const MOON_ART = {
 } as const satisfies Record<string, Art>;
 export type MoonArt = keyof typeof MOON_ART;
 
-const baked = new Map<MoonArt, HTMLCanvasElement>();
-/** a picture, made once at 2x its game size; null until what it is made from has loaded */
-function art(n: MoonArt): HTMLCanvasElement | null {
-  const had = baked.get(n);
+const baked = new Map<string, HTMLCanvasElement>();
+/** a picture, made once at 2x its game size (the bark ones once for each light they stand in); null until what it is made from has loaded */
+function art(n: MoonArt, bark: string | null = null): HTMLCanvasElement | null {
+  const key = bark ? `${n}|${bark}` : n, had = baked.get(key);
   if (had) return had;
   if (typeof document === 'undefined') return null;
   load();
@@ -205,22 +227,29 @@ function art(n: MoonArt): HTMLCanvasElement | null {
   const c = cv.getContext('2d');
   if (!c) return null;
   c.scale(2, 2);
-  a.make(c, a.w, a.h);
-  baked.set(n, cv);
+  a.make(c, a.w, a.h, bark);
+  baked.set(key, cv);
   return cv;
 }
 /** a soft warm glow (the door he wants: w5RoomsLook.ts) */
 export const putWarm = (ctx: Ctx, x: number, y: number, a: number, kx: number, ky: number): void => put(ctx, 'warm', x, y, a, kx, ky);
 /** draw a picture with its anchor at (x, y), `kx` and `ky` times its size about it, `alpha` shown */
-function put(ctx: Ctx, n: MoonArt, x: number, y: number, alpha = 1, kx = 1, ky = kx, foot?: number): void {
+function put(ctx: Ctx, n: MoonArt, x: number, y: number, alpha = 1, kx = 1, ky = kx, foot?: number, bark: string | null = null): void {
   if (alpha <= 0.01) return;
-  const cv = art(n);
+  const cv = art(n, bark);
   if (!cv) return;
   const a = MOON_ART[n], was = ctx.globalAlpha;
   ctx.globalAlpha = was * Math.min(1, alpha);
   // (`foot`: nothing of it is drawn under this height: it stands on the ground there)
   const top = y - a.ay * ky, k = foot === undefined ? 1 : Math.max(0, Math.min(1, (foot - top) / (a.h * ky)));
-  if (k > 0) ctx.drawImage(cv, 0, 0, cv.width, cv.height * k, x - a.ax * kx, top, a.w * kx, a.h * ky * k);
+  if (k > 0) {
+    // (plain smoothing: a soft light stretched wide looks the same, and so does a picture drawn near its own size; the high-quality filter over
+    //  these was a tenth of 5-8's frame. A picture drawn at under half its bake keeps it, or its lines would crawl as it sways)
+    const plain = n === 'light' || n === 'warm' || kx >= 0.7, quality = ctx.imageSmoothingQuality;
+    if (plain) ctx.imageSmoothingQuality = 'low';
+    ctx.drawImage(cv, 0, 0, cv.width, cv.height * k, x - a.ax * kx, top, a.w * kx, a.h * ky * k);
+    if (plain) ctx.imageSmoothingQuality = quality;
+  }
   ctx.globalAlpha = was;
 }
 
@@ -239,27 +268,60 @@ function stepOrder(m: Moon): number[] {
   return o;
 }
 /** a step's post: standing on the floor under it, or, with none, down into the dark */
-function post(ctx: Ctx, run: W5Moon, q: MoonStep, a: number, kx: number): void {
+function post(ctx: Ctx, run: W5Moon, q: MoonStep, a: number, kx: number, bark: string | null): void {
   const foot = run.ground.get(q);
-  put(ctx, foot !== undefined && foot - q.y < MOON_ART.bark.h - 30 ? 'bark' : 'barkDeep', q.x, q.y, a, kx, 1, foot === undefined ? undefined : foot + 6);
+  put(ctx, postArt(run, q), q.x, q.y, a, kx, 1, foot === undefined ? undefined : foot + 6, bark);
+}
+const postArt = (run: W5Moon, q: MoonStep): MoonArt => {
+  const foot = run.ground.get(q);
+  return foot !== undefined && foot - q.y < MOON_ART.bark.h - 30 ? 'bark' : 'barkDeep';
+};
+/** every post made in its light, and drawn once (its upload too), with the first frame drawn once the bark is in: that one is under the loading card
+ *  (stageReady.ts), so none is made in play */
+const warmed = new WeakSet<W5Moon>();
+function warmPosts(ctx: Ctx, run: W5Moon, light: readonly LightStop[] | undefined): void {
+  if (warmed.has(run) || !w5ArtReady()) return;
+  warmed.add(run);
+  const done = new Set<string>();
+  for (const m of run.moons) for (const q of m.steps) {
+    if (q.bark === undefined) continue;
+    const n = m.follow ? 'barkLit' : postArt(run, q), bark = barkAt(light, q.x), key = `${n}|${bark}`;
+    if (done.has(key)) continue;
+    done.add(key);
+    const cv = art(n, bark);
+    if (cv) ctx.drawImage(cv, 0, 0, 2, 2);
+  }
 }
 const springy = (u: number) => (u >= 1 ? 1 : 1 - Math.pow(1 - u, 3) * Math.cos(u * 5.2));
 
+/** the soft light over (x, y), as `put` draws it, kept at the screen's own pixels and stamped (softStamp.ts): for one that holds its size, however it
+ *  moves or brightens. `name`: one picture is kept for each (a wide one is some megabytes, so the flowers' pools share a few, handed on along the way) */
+const POOLS = 3;
+function shine(ctx: Ctx, name: string, x: number, y: number, alpha: number, kx: number, ky = kx): void {
+  const cv = alpha > 0.01 ? art('light') : null;
+  if (!cv) return;
+  const a = MOON_ART.light, was = ctx.globalAlpha, w = a.w * kx, h = a.h * ky;
+  ctx.globalAlpha = was * Math.min(1, alpha);
+  stampSoft(ctx, `moon ${name}`, 'light', cv, x - w / 2, y - h / 2, w, h);
+  ctx.globalAlpha = was;
+}
+
 /** behind him: the light, the flowers, the steps */
-export function drawMoonBack(ctx: Ctx, run: W5Moon, t: number, view: View): void {
+export function drawMoonBack(ctx: Ctx, run: W5Moon, t: number, view: View, light?: readonly LightStop[]): void {
+  warmPosts(ctx, run, light);
   const vis = (x: number, pad: number) => x > view.x0 - pad && x < view.x1 + pad;
   run.moons.forEach((m, i) => {
-    if (m.follow) return drawGreat(ctx, run, m, i, t, view);
+    if (m.follow) return drawGreat(ctx, run, m, i, t, view, light);
     const b = run.breath(m), lit = m.dark ? 0 : b.lit;
     const mid = (m.pool.x0 + m.pool.x1) / 2, w = m.pool.x1 - m.pool.x0;
     const ys = m.steps.map((q) => q.y), low = Math.max(...ys);
     // (its light on the valley: one wide soft pool over its steps, breathing with it, and the bloom's own glow)
-    if (lit > 0.02 && vis(mid, w)) put(ctx, 'light', mid, low - 90, lit * 0.62, (w + 160) / 256, 470 / 256);
+    if (lit > 0.02 && vis(mid, w)) shine(ctx, `pool ${i % POOLS}`, mid, low - 90, lit * 0.62, (w + 160) / 256, 470 / 256);
     if (vis(m.x, 160 * (m.size ?? 1))) {
       if (m.dark) put(ctx, 'dark', m.x, m.y + 3);
       else {
         const sway = Math.sin(t * 1.1 + m.x) * 0.012, big = m.size ?? 1;
-        if (lit > 0.02) put(ctx, 'light', m.x, m.y - 128 * big, lit * 0.9, 1.25 * big);
+        if (lit > 0.02) shine(ctx, `bloom ${big}`, m.x, m.y - 128 * big, lit * 0.9, 1.25 * big);
         ctx.save();
         ctx.translate(m.x, m.y + 3);
         ctx.rotate(sway);
@@ -286,14 +348,14 @@ export function drawMoonBack(ctx: Ctx, run: W5Moon, t: number, view: View): void
         const d = run.dark[i]!;
         if (k >= d.lit) return;
         const u = Math.min(1, (d.t - 2.1 - (k + 1) * 0.7) / 0.5 + 0.2);
-        post(ctx, run, q, u, kx);
+        post(ctx, run, q, u, kx, barkAt(light, q.x));
         put(ctx, 'warm', q.x, q.y - 6, 0.55 * u, 1.3, 0.8);
         return;
       }
       if (q.bark !== undefined) {
         // (in the shade it stands; as the light has it, it sinks back into the dark of the valley)
         const a = b.phase === 'light' ? 0 : b.phase === 'coming' ? 1 - 0.55 * b.u : b.phase === 'going' ? 0.45 + 0.55 * b.u : 1;
-        if (b.bark) post(ctx, run, q, a, kx);
+        if (b.bark) post(ctx, run, q, a, kx, barkAt(light, q.x));
       }
       if (q.petal !== undefined && b.petal) {
         const y = q.y - MOON5_STEP.rise * b.up;
@@ -305,7 +367,8 @@ export function drawMoonBack(ctx: Ctx, run: W5Moon, t: number, view: View): void
         const glow = Math.max(0, Math.min(1, since / 0.35));
         // (as it reaches a step it flares a moment, then settles)
         const flare = b.phase === 'coming' && since > 0 ? Math.max(0, 1 - since / 0.6) : 0;
-        put(ctx, 'light', q.x, y + 2 - 10 * flare, Math.min(1, (0.8 + 0.6 * flare) * glow), (0.72 + 0.5 * flare) * kx, 0.4 + 0.5 * flare);
+        if (flare > 0) put(ctx, 'light', q.x, y + 2 - 10 * flare, Math.min(1, (0.8 + 0.6 * flare) * glow), (0.72 + 0.5 * flare) * kx, 0.4 + 0.5 * flare);
+        else shine(ctx, `step ${q.w}`, q.x, y + 2, 0.8 * glow, 0.72 * kx, 0.4);
         if (flare > 0.05) drawFx(ctx, `spark${Math.floor(t * 12 + k) % 6}` as 'spark0', q.x, y - 16 - 26 * (1 - flare), 34, { alpha: flare });
         put(ctx, 'petal', q.x + shiver, y, a, kx * grow, 0.55 + 0.45 * grow);
       }
@@ -314,13 +377,14 @@ export function drawMoonBack(ctx: Ctx, run: W5Moon, t: number, view: View): void
 }
 
 /** the great flower, and its light walking on with him: a glow that reaches from it to just ahead of his feet, each step opening in it */
-function drawGreat(ctx: Ctx, run: W5Moon, m: Moon, i: number, t: number, view: View): void {
+function drawGreat(ctx: Ctx, run: W5Moon, m: Moon, i: number, t: number, view: View, light?: readonly LightStop[]): void {
   const f = run.follow[i]!, dir = followDir(m);
   const breath = 0.5 + 0.5 * Math.sin(t * 0.9);
   if (m.waited?.worn !== undefined) put(ctx, 'worn', m.waited.worn, m.y);
   if (m.waited?.strand !== undefined) put(ctx, 'strand', m.waited.strand, m.y);
   if (m.x > view.x0 - 420 && m.x < view.x1 + 420) {
-    put(ctx, 'light', m.x, m.y - 250, 0.9, 2.7 + 0.12 * breath, 2.6);
+    // (it widens as it breathes, by steps too small to see: each is kept a dozen frames)
+    shine(ctx, 'great', m.x, m.y - 250, 0.9, 2.7 + 0.12 * (Math.round(breath * 8) / 8), 2.6);
     ctx.save();
     ctx.translate(m.x, m.y + 5);
     ctx.rotate(Math.sin(t * 0.8) * 0.008);
@@ -332,19 +396,19 @@ function drawGreat(ctx: Ctx, run: W5Moon, m: Moon, i: number, t: number, view: V
   if (go > 30) {
     const back = 250, x = f.front - dir * back;
     const y = nearestY(m, f.front) - 46;
-    put(ctx, 'light', x, y, 0.55 + 0.1 * breath, 2.5, 1.35);
-    put(ctx, 'light', x - dir * 120, y + 20, 0.34, 1.9, 0.9);
+    shine(ctx, 'with him', x, y, 0.55 + 0.1 * breath, 2.5, 1.35);
+    shine(ctx, 'behind him', x - dir * 120, y + 20, 0.34, 1.9, 0.9);
   }
   // (while he looks, the very first step is all but seen in the dark, and no second: the lead, 12-22)
   if (f.opened.every((o) => o < 0)) {
     const q = m.steps.reduce((a, o) => ((o.x - a.x) * dir < 0 ? o : a));
-    put(ctx, 'barkLit', q.x, q.y, 0.34, q.w / 92, 1);
+    put(ctx, 'barkLit', q.x, q.y, 0.34, q.w / 92, 1, undefined, barkAt(light, q.x));
   }
   m.steps.forEach((q, k) => {
     if (f.opened[k] < 0 || q.x < view.x0 - 140 || q.x > view.x1 + 140) return;
     const u = Math.min(1, (run.t - f.opened[k]) / FOLLOW5.bloom), e = springy(u);
     put(ctx, 'light', q.x, q.y + 4, 0.5 * Math.min(1, u * 2), 0.62 * e + 0.1, 0.34);
-    put(ctx, 'barkLit', q.x, q.y + (1 - u) * (1 - u) * 26, Math.min(1, u * 2.2), q.w / 92, 1);
+    put(ctx, 'barkLit', q.x, q.y + (1 - u) * (1 - u) * 26, Math.min(1, u * 2.2), q.w / 92, 1, undefined, barkAt(light, q.x));
     // (small night flowers open along its back edge as the light comes, one after the other: the painted step carries its own, OWED)
     for (const [j, [dx, w]] of [[-0.3, 20], [0.34, 24]].entries()) {
       const v = springy(Math.max(0, Math.min(1, (run.t - f.opened[k] - 0.22 - j * 0.2) / 0.6)));
@@ -376,17 +440,24 @@ export function drawMoonFront(ctx: Ctx, run: W5Moon, t: number, view: View, him:
       const near = Math.max(0, Math.min(1, 1 - (Math.abs(him.x - m.x) - 1500) / 300)), end = dir > 0 ? view.x1 : view.x0;
       const cv = left * near > 0.01 && (end - edge) * dir > 0 && him.x * dir > (m.x - dir * 900) * dir ? art('night') : null;
       if (cv) {
-        const h = view.y1 - view.y0, was = ctx.globalAlpha, soft = Math.min(330, vw * 0.42), x1 = edge + dir * soft;
+        // (its two parts meet on a whole pixel of the screen: no line down the dark)
+        const M = ctx.getTransform?.(), whole = (x: number) => (M && M.a > 0 ? (Math.round(x * M.a + M.e) - M.e) / M.a : x);
+        const h = view.y1 - view.y0, was = ctx.globalAlpha, soft = Math.min(330, vw * 0.42), x0 = whole(edge), x1 = x0 + (dir * Math.round(soft * (M?.a || 1))) / (M?.a || 1);
         ctx.globalAlpha = was * left * near;
-        if (dir > 0) {
-          ctx.drawImage(cv, edge, view.y0, soft, h);
-          if (end > x1) ctx.drawImage(cv, cv.width - 2, 0, 2, cv.height, x1, view.y0, end - x1, h);
-        } else {
+        if (dir > 0) stampSoft(ctx, 'moon night', 'night', cv, x0, view.y0, x1 - x0, h);
+        else {
+          const quality = ctx.imageSmoothingQuality;
+          ctx.imageSmoothingQuality = 'low';
           ctx.save();
           ctx.scale(-1, 1);
-          ctx.drawImage(cv, -edge, view.y0, soft, h);
-          if (end < x1) ctx.drawImage(cv, cv.width - 2, 0, 2, cv.height, -x1, view.y0, x1 - end, h);
+          ctx.drawImage(cv, -x0, view.y0, x0 - x1, h);
           ctx.restore();
+          ctx.imageSmoothingQuality = quality;
+        }
+        if ((end - x1) * dir > 0) {
+          // (the dark where it is whole: one colour, the picture's last)
+          ctx.fillStyle = 'rgba(14, 14, 38, 0.838)';
+          ctx.fillRect(Math.min(x1, end), view.y0, Math.abs(end - x1), h);
         }
         ctx.globalAlpha = was;
       }

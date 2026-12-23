@@ -1,45 +1,21 @@
 # ENG-LIGHT: the light of World 5 by his x (gold, dusk, lamps, evening, moon; hall and candles on stand-in backdrops)
 
-## 5-1 AND 5-2 AS PLAYERS HAVE THEM (12-22, 6:00 PM to 10 PM ET), cut on main 88d80496d
-
-**Code head 6e4744773f1284844605b3229520b3671c75abbe** (take the hash, not the branch tip: `t-eng-light` also holds the J6.1 line). Stills: `pics-main/`.
-
-| what the player saw | what it was | what it is now |
-|---|---|---|
-| a ruled line across the evening sky under the HUD | the sky picture ended in a band of lines | the sky grows out of the strip; the great cloud has a rounded top and sides (`tools/art/w5/skyjoin.py`) |
-| evening trees folded, with mirrored buds | the engine folded their own bark upward | painted on up (`<set>-midup.webp`, `tools/art/w5/trunksup.py`; laid by `scenery.ts` `carryUp`) |
-| pits a flat block with a glitter line across | the stage's water, drawn over the mist | no water drawn where there is a light row; mist, then dark, then the trees' roots (`w5GapMist.ts`). The fall costs what it did |
-| a pale shard in a bank, 5-1 at 62% | half a broken log falling on in front of the ground | it lands and is gone (`protoArt.ts` `landsOn`) |
-| evening mist over the afternoon's forest | on a slow line the evening's files came late | files fetched from the first second (`fetchSets`); mist and wash take the light the backdrop shows (`lightSeen`) |
-| narrow pillars with ruled edges | their edge held close to stay solid | they lean a little (`groundPaint.ts` `endFace`) |
-| the root mound rubbed out at its tip; a torn orchid and a hard seam on 5-2's widest trunk | in the strips as painted | a broken stump; whole bark, a whole orchid (`tools/art/w5/mend.py`) |
-
-**To repaint:** put back the originals from 88d80496d, then `mend.py`, `skyjoin.py w5dusk1 w5`, `trunksup.py w5dusk1 w5dusk2`, `seams.py`, in that order.
-
-**Faults of my own, found and cured on the way:** a dark hill of mist round him by a lower lip; a pale shaft of mist across a steep drop; a hitch of about
-170 ms at each step of the light (nine in 5-1), its pictures being painted afresh each time; a one-pixel hair where two copies of the mist met. Each has a test.
-
-**The join, my commits oldest first:** 0e88d2f71, 3819e0fb4, b056a8154, 94d011410, (7563e320e is ENG-W5E's e85a54d16: skip it if you have theirs), 7dea69630,
-efa83d061, 909f66950, 21147c638, 7edb4b9d1, 6e4744773. Pick them; do not merge the cut into a branch that already holds some.
-
-| check on 6e4744773 | result |
-|---|---|
-| tsc; generality | 0; PASS |
-| the lock and drawcheck | NOT RUN by me: this session's auto mode had blocked them. **Run by the lead**, on Matt's yes to the lead, against main 88d80496d. Lock, 3,264 builds a side, 102 stages: 101 unchanged; 5-4 moved ("platforms", all 32 builds) by 7563e320e, ENG-W5E's own commit; mine move none. Drawcheck 5-1 and 5-2, both shapes, 4 spots each: PASS (full-screen pictures 4.78 / 6.20 and 4.75 / 5.45, limit 7.5; draws 107 of 400; fills 552 of 1800; shrunk 13 of 32) |
-| the late evening | the evening's files held back until 175 s: mist and forest turn together, at full and at lowest quality (`4-late-evening.jpg`) |
-| the cost of fetching early | none measurable, 6 runs a side on a 360x640 phone (first 3 s of frames, page memory) |
-| frame time beside main 88d80496d | no slower. Both open at once, turns of 60 frames, both held at full quality and drawn at one size (780x1688, 1688x780), 984 frames each: 5-1 upright **0.986**, sideways **0.985**; 5-2 upright **0.989**, sideways **0.987** (`logs/sidebyside-6e4744773.txt`) |
-| frame time against 4-3, bar 1.2 | **NOT KNOWN.** The figures I gave that evening are withdrawn: the game lowers its own picture quality when frames run slow, and I had not held it. ENG-W5D measures the level's own cost |
-| the hitch and the hair | gone: a step of the light mixes colours in 2-6 ms (about 200 before, same picture); no upright hair over 0.5 of 255 in five stills of the mist (2.5 before) (`12-light-turns-*.jpg`) |
-| tests naming the files touched | 2,286 passed, 0 failed, reference/art present (`logs/tests-6e4744773.txt`) |
-| the build; chunkcheck; artcheck | PASS; PASS; PASS |
-
-**The timing tool:** `node tools/perf/sidebyside.mjs <checkout A> <checkout B> upright "5-1:/tmp/road51.json" 1000`, the road from
-`npx tsx tools/perf/sidebyside.road.mts 5-1 /tmp/road51.json`. It holds the quality, prints the drawn size, and refuses a pair drawn at two sizes.
-
-**Lessons:** a picture painted pixel by pixel in play is a hitch, so work its shape out once and only tint it; time two builds together, never minutes apart; a figure
-nearly twice as good as it should be is a fault in the measuring; look at the finished still again after the cure (one hash did not cure the sky's corner, and the still showed it).
-
+**WORLD 5 HOLDS ONLY WHAT A LEVEL SHOWS, 12-22, 3:28 PM ET: code head 19936a6e32f79f3739b37fdbd5dbcdb76575b94e, sent to ENG-W5JOIN for J6.1.**
+- **Why**: a level in the registry but not in `HAND_STAGES` was taken for a rolled one (`stageSheets.ts`), so 5-7 loaded the gold snake, eagle,
+  ocelot, tayra and boa and laid none. Its sleeping soldiers are one frame of a 45 MB sheet, held with a 34 MB copy.
+- **Cure**: the early list reads the registry; `creatureAnim.ts only()` keeps the frames a level names and frees the sheet (soldier, firefly);
+  by height the backdrop behind goes at the stop (`w5LightRow.ts holdRise`). By x nothing changed. A frame no level named brings the sheet back.
+- **Held, upright, the same road** (`logs/held-road-5-7.txt`): 5-7 599 to 630 MB, 687 with two backdrops; now 442 to 471, and 529. The old build's
+  last stretch was not read (its page failed to open). Two backdrops during the turn still cost about 85 MB. Beside it (`logs/held-not-shown.txt`):
+  5-1 547 to 534, 5-4 631 to 562 (with ENG-LAIRDRAW's Seamstress, a small sheet of her own).
+- **Laid against asked for**: 5-1 to 5-4, 5-6 and 5-8 were clean; 5-5 asked for a spider it does not lay; 5-9 on DIRECT-59's 1c2e2676d is clean.
+- **Same picture** (`pics-held/`): the sleeper at 12 breaths and three sizes, at most 15 of 255 apart. The firefly was NOT compared by eye.
+- **Loaded in play on 5-7**: the moon's backdrop (asked for ahead; twice on this road, he fell back) and the note's close button.
+- **A miss of mine**: my first word to the lead came from the lists alone and did not see 5-4's 631 MB; the page did. And `only()` first left the
+  sheet alive in the loader's own calls: only the page's reading showed it. Both have a test or a reading now.
+- **CHECKED**: 230 touched test files, 2274 pass, 0 fail (`logs/touched-19936a6e3.txt`); tsc 0; generality, build, chunkcheck PASS.
+  **NOT RUN by me**: the lock, seeds 1-12, drawcheck (ENG-W5JOIN's).
+- **Next, not asked for**: the turn's 85 MB could fall by about half if each strip came and went by itself (RISE_PASS); an estimate.
 
 **STATE, 12-22, 11:27 AM ET: built and pushed. Final code head a3bd321b89802ee379eb158e3dae2d797f0cced2 on t-eng-light** (later commits hold only
 stills, logs and this page).
@@ -86,7 +62,8 @@ closing run was blocked by this session's auto mode and I did not go round it.
 | lock against 8b4c8a2d0, 16 layouts, both settings | bea1a3c2a | builds 3264, 102/102 unchanged, moved 0 |
 | my five toys, every bot, both settings, seeds 1-12 | bea1a3c2a | runs 540 bad 0 |
 | drawcheck, my five toys | bea1a3c2a | PASS; worst 5.48 screens of images upright (5-80), 5.10 sideways; limit 7.5 |
-| `gapMist.test.ts` + `lightRow.test.ts`; tsc; generalitycheck | the last head | pass 68, fail 0; 0 errors; PASS |
+| `gapMist.test.ts` + `lightRow.test.ts`; tsc; generalitycheck | 7b8bde891 | pass 69, fail 0; 0 errors; PASS |
+| 10 World 5 test files, on the join 2416a9b8c with this laid on it | 7b8bde891 | pass 170, fail 1: `w5Joined.test.ts` 10, two toys named 5-98; red there before this too |
 | the 250 test files that import a touched file | 310cc98dc | pass 2095, fail 2: the same two reds as below |
 | the 9 test files that import the carving and light files | 0e86e460f | pass 136, fail 0 |
 | vite build, chunkcheck | 3f5591cbf | built; PASS |
@@ -105,9 +82,13 @@ since then `drawW5Light` is the base's own code again. Not compared as pictures.
 **What it is.** Over a gap whose fall costs a heart, everything painted behind the play sinks into soft mist in the mood's own colour, so the
 bright mossy bank no longer reads as a floor. Real ledges, boughs, chairs, pads and petals are drawn after it and stay crisp. Over ground
 nothing changes. `src/game/w5GapMist.ts`, one call in `engine.ts`, the colours in `MOOD_LOOK` (`w5LightLook.ts`), 9 tests in `gapMist.test.ts`.
-**Where it stays off.** Water he climbs out of (`safeWater` over half the gap or more); a dry gap on Easy; any fall that lands on a floor below
-(all of 5-7); every live stage and every other world. No row needed: a World 5 laid-out level without one takes its number's own mood.
-**Costly gaps found:** 5-1 has 29 on Normal and 0 on Easy; 5-3 has 29 and 1; 5-7 has none.
+**Where it is: every open drop, on both settings** (7b8bde891; the lead, playing the joined 5-1). It used to be only where a fall costs a heart; 31 of
+5-1's 44 drops are free pools whose water lies 28 to 610 px down, so misted and bare holes stood side by side and read as two kinds. A drop is any
+opening between two pieces of ground that go down to the water or the level's foot; the water itself is drawn over the mist, so a pond stays a pond.
+What hangs in the air is no ground: 5-2's chair legs used to cut its mist into hard upright stripes.
+**Drops now (Normal / Easy):** 5-1 44 / 3, 5-2 10 / 3, 5-3 30 / 1, 5-4 12 / 0, 5-8 12 / 6, 5-7 none.
+**Kinds that have none:** a crack under 24 px; an opening with real ground below it, even below the view (all of 5-7; 5-1 left of the vine by x 11900):
+he lands there; the live stages and the other worlds.
 **Two departures from the lead's numbers, both from stills:** it starts AT the lip and is near full by 50 px (asked: 20 and 70), because on 5-3
 at x 12020 the moss sits level with the lip; and it is measured from the lip on HIS side, moving to the far lip as he crosses, because under
 the lower lip alone the bank at 5-1's 09-lip stayed.
@@ -123,11 +104,15 @@ soft end with no seam.
 | upright | 6.37 | 6.70 | 0.33 | 4 |
 | sideways | 6.17 | 6.38 | 0.29 | 11 |
 
+With every drop misted, on the joined 5-1 (2416a9b8c, 16 spots, the middle frame of each): worst 6.73 upright (was 6.72) and 6.38 sideways (was
+6.34); the most added at one spot 0.52 and 0.61 screens, 9 and 15 draws. At x 25192 sideways one frame in eight draws 67 screens, with or without this:
+the ground bakes two chunk pictures there in play (`protoArt.ts:2865`). Not the light's; found, not fixed.
 Its picture is baked once a mood, so it makes no gradient per frame.
-**Before and after:** `pics-mist/k51-*` (09-bank, 09-lip), `k53-*` (cookie run), `k57-*` (camp: no change, by design), `kmoods-*` (lamps, hall,
+**Before and after:** `pics-mist/every-drop-*` (six of 5-1's bare gaps, two of 5-2's chair runs), `pics-mist/k51-*` (09-bank, 09-lip), `k53-*` (cookie run), `k57-*` (camp: no change, by design), `kmoods-*` (lamps, hall,
 moon, candles toys). The `k57` sheets are dd72fd28d's, `kmoods` 310cc98dc's, `k51` and `k53` the last
 head's (gold's new colours).
-**Still rough:** 5-3 x 12020 sideways shows a little moss above the lip line; 09-lip sideways shows the painted bank in the last 60 px or so by
+**Still rough:** 5-1 x 5220 upright, a faint level line in the mist under the log: a shade baked into the ground's own picture
+(`protoArt.ts` drawGroundChunks), there before the mist, clearer with it. 5-3 x 12020 sideways shows a little moss above the lip line; 09-lip sideways shows the painted bank in the last 60 px or so by
 the far pier. 5-3 and 5-7 had no light row at the commits I shot, so the trunks stop upright, and the smeared bars show wherever there is no mist.
 
 **Him against the mist** (`logs/contrast-mist.txt`; `lightshoot.mjs` gap: he is put over the gap, 60 and 130 px under the lip; floor 18).
@@ -141,11 +126,57 @@ the far pier. 5-3 and 5-7 had no light row at the commits I shot, so the trunks 
 Gold's mist went down through the brown of his own fur. Its colour was changed (rosier at the lip, darker below), not the floor. My first
 readings (6 to 10) were the tool's fault: in the air his soft glow filled the measured box; it now reads his body alone there.
 
+Over the newly misted gaps (five in 5-1, one in 5-2) his lowest is 18.4 upright (5-1 x 2706) and 25.4 sideways.
+
 ## The carved trunks (the lead, for 5-8)
 Meeca's carved trunk stood in daylight beige under the moon. It now takes the light of the place it stands in, as the painted trees do
 (`w5LightRow.ts` moodAt, `w5LightLook.ts` `bark`), baked once before play (`stageReady.ts`); its words are drawn as before. No light row: as
 painted. `pics-carving/5-8-*` before and after, on t-direct-58 d33b53e04; `moods-upright-first-moon-colour.jpg` has the lamps, hall and
 candles as they are and the moon before it was eased. **Not looked at:** a trunk in the dusk or evening mood (the test holds their colour).
+
+## 5-7: the great tree, its boughs, and the light by height (built on ENG-W5JOIN's J4)
+**The tree and the boughs** (a2cf466c1, `w5NightWood.ts`): the level sets nothing; both follow its light row. The tree's picture is laid over once
+as it loads, darker toward every edge (`greatTreeArt.ts`); every thin bough carries pale moss in the evening and moon moods (`MoodLook.rim`), so 5-8's
+do too; one that shakes or is gone has none. Him on the trunk 38.3 to 42.1 upright, the boughs' tops 32.1 to 36.2 (`logs/contrast-5-7-tree.txt`).
+**The light by height.** For the level builder: `lightBy: 'height'` beside `light`; each stop's `x` is then px climbed over the spawn's floor. Only
+`dusk`, `evening`, `moon`, each once; a passage takes at least 700 px of climbing with 300 steady before it. The stills use
+`light: [{ x: 0, mood: 'dusk' }, { x: 1560, mood: 'evening' }, { x: 5000, mood: 'moon' }], lightBy: 'height'`. The lamp budget then counts only
+lights within one upright view of each other. The great tree is coloured along its height to match.
+Why only those moods: climbing, no tree passes him where one forest could end, so all three stand in the same trees (`w5night` is `w5twi1` repainted:
+their outlines match), and each strip passes into its other painting with no ghost. A hop does not move the light; over 1.2 s in the air does.
+**Without `lightBy` nothing changes:** the new path is entered only by it. **Cost** on 5-7, 24 spots: worst 6.93 screens upright, 7.00 sideways,
+limit 7.5 (its first build read 7.88: the moon's shafts now come last). `pics-57/` has the sheets; the steps sheet is from before that last change.
+
+**Moonlight on the crowns** (the lead): a thin line along the tree's top edges, in the tree's own picture, no draw more; full in the moon's light, a
+trace in the evening's (`MoodLook.edgeLight`). `pics-57/crown-moonlight-*`.
+**The hollow's block of trunk** (the "dark square box" at the camp) is solid and its top can be stood on, so it is not hidden: its top corners are
+rounded and its top has the boughs' moss. `pics-57/hollow-*`, on t-direct-57 as it is now, where a bough lies over it.
+**The whole climb, played by the bots** (`logs/climb-5-7-bots.txt`): every bot that passes ends in the moon's light; the light moves under 0.02 of a
+stop in a frame, once 0.039 (the kid's long fall and its put-back). The adult on Normal runs out of time below the third storey (1012 px up), with or without this.
+Bots in the engine, not a person's hand, and the light's number, not pictures.
+**Tests:** 185 files that import the light, tree and scenery code, on 88161ebe9: pass 1878, fail 4 (`logs/touched-88161ebe9.txt`). One was mine and is
+cured: `w5OwnRows` 1, the new field `lightFoot` was not named. Three are J4's, red on 262b76e18 without me: `rudeRow` 25 and `treeFold` 1 (the
+walk-under check on toy 5-54), `padsRow` 5 (toy 5-73, the child on Normal is rescued once). Not run: `generality`, `hurtFloor`, `w3Teach32` in gen2.
+**Lock, seeds 1-12 and drawcheck on this head: NOT RUN.** The lead asked for them before hand-over; this session's permission check refused that bar
+at 7b1fc0ca6 and leaves it to the user to allow.
+
+## J5.2 merged in, and who holds a backdrop (4272418b9)
+J5.2 (b18108b2b) brought ENG-LAIRDRAW's picture memory. A level by height now goes by the same rules: a set is known by the stop it begins at
+(`xA`/`xB` are the stops' heights), one is held away from a passage and two around it (`w5LightRow.ts` holdRise: asked for 300 px of climbing ahead,
+let go 200 px past the stop and 3 s after). One painting in two grades is held as two fits of one set (`scenery.ts` dropGrades, spareFits by grade).
+**What 5-7 holds, every picture alive on the page** (`logs/held-5-7.txt`): one light 540 to 548 MB upright, twilight into night 566, night into moon
+**625 at its most** (sideways 609), and back to 540 after, up and down. Two wastes let go on the way, 57 MB: the canopy's crown strips, asked for and
+never drawn on a level with a light row (so **5-7's `crown` row shows nothing**), and the tree's daylight picture once its night copy is made.
+**5-1 and toys 5-80, 5-90:** within 2.6 MB of J5.2 in the same runs; picture by picture on 5-1, nothing held that J5.2 does not hold.
+**In play** the next picture is asked for 5 s or more before its light begins (three bots' climbs); it needs about 1.5.
+**Cost** on 5-7 now: worst 7.02 upright, 7.04 sideways (x 1578, y 1520), limit 7.5. **Tests:** 199 files, pass 2045, fail 0; J4's three reds are
+gone. Build and chunkcheck PASS. Lock, seeds and drawcheck run in ENG-W5JOIN's J6 bar.
+
+## J6a merged in: World 5's light in two pictures, by height too (50f8f5cea)
+ENG-LAIRDRAW's two pictures (4334504db) hold as they are: height only moves the mix between two moods, which their key covers. The moon's light is
+made in 1/32 steps on a climb (it was composed on 52 of a passage's 300 frames, now 32 at most); `w5LightOnce.test.ts` 4 holds both.
+**Beside World 4, the same measure, upright** (`logs/held-5-7-beside-4-3-and-4-9.txt`): the most held is 4-3 387 MB, 4-9 425, **5-7 626**; away from
+the turn into the moon 5-7 holds 542 to 568. One run read 14 MB more throughout: runs differ by that much. Tests: 199 files, pass 2049, fail 0.
 
 ## Contrast, him against what is behind him (colour step, delta E, median; `lightshoot.mjs` contrast)
 Floors: him 18, a spider 21, soft 22, a hop prop 23, the bark's top 17. I set them under my own readings; bark was drafted at 18 and set to 17

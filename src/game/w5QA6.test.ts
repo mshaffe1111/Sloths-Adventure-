@@ -15,7 +15,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { RealPlay } from './realPlay.ts';
-import { w5Orchids } from './w5FindHarness.ts';
+import { stepToy, w5Orchids } from './w5FindHarness.ts';
 import { G } from './protoStage.ts';
 import { HERO_KEEP, keepHeroX } from './cameraFollow.ts';
 import { TouchGestures, type GestureEnv, type GestureSink } from './touchGestures.ts';
@@ -23,7 +23,7 @@ import { BUBBLE_TAG_H, fallbackSafeArea, placeBubble, type Rect } from './dotGui
 import { SEAMSTRESS } from './w5Kit.ts';
 import { SEAM_STILL, seamTop } from './w5Creatures.ts';
 import { SEAMSTRESS_FRAMES } from './seamstressAtlasData.ts';
-import { W5_LESSON_ORCHID } from './w5Stages.ts';
+import { W5_LESSON_ORCHID } from './gen2/worlds/w5.ts';
 import { MEECA_CARD, MEECA_SAY } from './meecaLines.ts';
 import { LEVEL_54 } from './direct/level54.ts';
 import type { Platform } from './types.ts';
@@ -97,7 +97,7 @@ test('5-4 upright (320 x 782): pumping a long liana and letting go at any moment
 
 const lessonOf = (sim: RealPlay) => (sim.e as Engine).proto.w5.orchids.find((o: { lesson?: boolean }) => o.lesson);
 
-// (5-7 and 5-9 hold the closing orchids since the direct 5-3, 12-22: found by property, w5FindHarness.ts w5Orchids)
+// (the closing orchids are on the garden toy, found by property: w5FindHarness.ts w5Orchids)
 test('a closing orchid over the ground: a plain hop up from the ground lands on it, with its cup\'s petals, whenever it is open', () => {
   for (const q of w5Orchids(4)) {
     for (const s of [0.2, q.o.open / 2, q.o.open]) {
@@ -240,12 +240,12 @@ function stepsOf(sim: RealPlay): Array<{ q: Platform; floor: number }> {
   return out;
 }
 
-for (const id of ['5-5']) {
-  test(`${id} in the real engine: walking into every one-step face and flicking with the steer still held lands on it, at any lean`, () => {
+{
+  test('in the real engine: walking into every one-step face (the step toy: 40 to 95 px, 260 px across) and flicking with the steer still held lands on it, at any lean', () => {
     const bad: string[] = [];
     let n = 0;
-    for (const seed of [1, 38]) {
-      const sim = new RealPlay(id, seed);
+    for (const seed of [1, 2]) {
+      const { sim } = stepToy(seed === 1 ? [40, 50, 60, 64, 70] : [76, 80, 84, 88, 95], 260);
       (sim.input as unknown as { source: string }).source = 'gesture';
       for (const { q, floor } of stepsOf(sim)) {
         for (const lean of [-1, 0, 1] as const) {
@@ -268,7 +268,7 @@ for (const id of ['5-5']) {
         }
       }
     }
-    assert.ok(n > 100, `${n} tries`);
+    assert.ok(n >= 60, `${n} tries`);
     assert.deepEqual(bad, []);
   });
 }

@@ -44,6 +44,12 @@ export const SPRITES: Readonly<Record<string, SpriteSheets>> = {
   guard: plain(GUARD_SHEETS, warmGuardSprite),
 };
 
+/** the painted-pose sheets of every creature but these */
+export function idleSpriteUrls(keep: ReadonlySet<string>): string[] {
+  const kept = new Set([...keep].flatMap((n) => [...(SPRITES[n]?.urls() ?? [])]));
+  return Object.keys(SPRITES).flatMap((n) => [...SPRITES[n].urls()]).filter((u) => !kept.has(u));
+}
+
 /** start loading these creatures' painted-pose sheets; their addresses (a name with no sprite sheets adds nothing) */
 export function warmSprites(names: Iterable<string>): string[] {
   const urls: string[] = [];

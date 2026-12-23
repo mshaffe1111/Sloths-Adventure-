@@ -17,6 +17,7 @@ import { PHYS, SWING, TIMED } from './physics.ts';
 import type { HumCue } from './humMusic.ts';
 import type { LessonPlace } from './dotGuide.ts';
 import type { Platform, PlayerState as Player, Vine } from './types.ts';
+import { inSight, onHisLevel } from './w5Sight.ts';
 
 // ───────────────────────────── the leaf pads ─────────────────────────────
 
@@ -48,6 +49,8 @@ export const PADS = {
   /** the widest a group may be, him on the bark at its lip included, to be watched whole on an upright phone (px: cameraFollow.ts
    *  PORTRAIT_VIEW_W 440 opened bossCamera.ts GIANT_FRAME.max 1.65 times, less its pads; w5Pads.test.ts holds it to them) */
   view: 638,
+  /** upright, the lowest leaf stands this far down the view: the web over him has the screen, not the drop under it */
+  foot: 0.71,
   /** he comes this near the group's first pad: its tune begins, at its first note; this far off it goes to sleep again (px) */
   near: 620, far: 1500,
   /** a flag at most this far before a group with no floor under it (px) */
@@ -540,6 +543,8 @@ export class W5Pads {
   bowSt: BowState;
   look: LookState = newLook();
   ripples: Ripple[] = [];
+  /** how much each group is the one he is at (0 .. 1, eased): the others stand back, dim, so of three webs one over the other his is plain */
+  readonly focus: number[] = [];
   /** which way the spider faces: him, as it came down */
   bowFace: -1 | 1 = -1;
   private times: PadTimes[] = [];
@@ -592,6 +597,18 @@ export class W5Pads {
     let best = -1, o = Infinity;
     T.open.forEach((v, k) => { if (v > s.t && v < o) { o = v; best = this.groups[i].pads[k].beat; } });
     return best;
+  }
+
+  /** HIS next leaf in group i, always onward to its far side: on a leaf, the one after it; in the air, the first whose middle is still ahead of
+   *  him and past the leaf he left; from the bark, the first. None from the last leaf on, nor while the web sleeps */
+  hisNext(i: number): number {
+    const s = this.st[i], g = this.groups[i], p = this.him;
+    if (!s.on || !p) return -1;
+    let on = -1, near: number = PADS.w / 2 + PADS.edge;
+    g.pads.forEach((q, k) => { const d = Math.abs(q.x - p.x); if (Math.abs(q.y - p.y) < 3 && d <= near) { on = k; near = d; } });
+    const ahead = g.pads.findIndex((q) => (q.x - p.x) * g.dir > 0), n = g.pads.length;
+    const next = on >= 0 ? on + 1 : Math.max(s.trod + 1, ahead < 0 ? n : ahead);
+    return next < n ? next : -1;
   }
 
   /** every platform where its state says: a leaf open or folding is a floor, a shut one and a bud are not */
@@ -680,7 +697,7 @@ export class W5Pads {
     this.silk.forEach((r, i) => {
       const s = this.silkSt[i], v = this.vines[i];
       const mine = !!p.isVineSwinging && p.swingVineId === v.id;
-      if (r.id === undefined && Math.abs(r.x - p.x) < 520 && r.x > p.x - 40 && Math.abs(r.bottom - p.y) < 300) h.tip('tip:' + this.words.silkline, this.words.silkline, 4, undefined, { x0: r.x, x1: r.x, y: r.bottom });
+      if (r.id === undefined && inSight(p, r.x, r.bottom, 520, true)) h.tip('tip:' + this.words.silkline, this.words.silkline, 4, undefined, { x0: r.x, x1: r.x, y: r.bottom });
       const was = silkStretch(s, !!h.easy);
       if (mine) {
         if (s.phase !== 'held') {
@@ -713,7 +730,7 @@ export class W5Pads {
         s.rang[k] = 0;
         if (dx < 900) this.note(h.t, 'band', g.pads[k].n);
       }
-      if (!g.ring && dx < 520 && (a.x - p.x) * g.dir > -40) h.tip('tip:' + this.words.pads, this.words.pads, 4, undefined, { x0: Math.min(a.x, z.x), x1: Math.max(a.x, z.x), y: a.y });
+      if (!g.ring && dx < 520 && (a.x - p.x) * g.dir > -40 && onHisLevel(p.y, g.from.y)) h.tip('tip:' + this.words.pads, this.words.pads, 4, undefined, { x0: Math.min(a.x, z.x), x1: Math.max(a.x, z.x), y: a.y });
       if (r.played && dx < 420 && s.trod < 0 && down) { s.heard = true; h.moment?.(`pads:${g.id}:heard`); }
       // (he plays it himself: a leaf plucks its note again as he lands on it; across, the web hums the tune back, quick)
       if (s.sang >= 0 && (s.sang += dt) > 3) s.sang = -1;
@@ -739,6 +756,7 @@ export class W5Pads {
       }
     });
     this.wasDown = down;
+    this.groups.forEach((_, i) => { const to = this.framed === i ? 1 : 0; this.focus[i] = (this.focus[i] ?? 0) + (to - (this.focus[i] ?? 0)) * Math.min(1, dt * 4); });
 
     if (this.bow && this.bowSt.phase === 'wait') this.bowFace = p.x < this.bow.x ? -1 : 1;
     if (this.bow && stepBow(this.bow, this.bowSt, p, dt, { waiting: this.look.is === 'on', screen: h.view ? h.view.x1 - h.view.x0 : undefined })) h.moment?.('bow', { x: this.bow.x, y: this.bow.floor });
@@ -765,12 +783,16 @@ export class W5Pads {
     return true;
   }
 
+  /** the group framed now, none -1 */
+  private framed = -1;
   /** the group he is watching or crossing, framed with him (engine.ts camFrame): the whole tune in view from the bark, and held while he crosses */
-  frame(p: { x: number; y: number }): { x0: number; x1: number; y0: number; y1: number } | null {
+  frame(p: { x: number; y: number }): { x0: number; x1: number; y0: number; y1: number; foot?: number } | null {
     // (the bow: the spider and him together)
     if (this.bow && this.bowSt.phase !== 'wait' && this.bowSt.phase !== 'gone' && Math.abs(p.x - this.bow.x) < 420) {
       return { x0: Math.min(p.x, this.bow.x) - 60, x1: Math.max(p.x, this.bow.x) + 60, y0: this.bow.floor - 220, y1: this.bow.floor + 20 };
     }
+    this.framed = -1;
+    let box: { x0: number; x1: number; y0: number; y1: number; foot?: number } | null = null, best = Infinity;
     for (const [i, g] of this.groups.entries()) {
       const a = g.pads[0], z = g.pads[g.pads.length - 1];
       const from = g.from.by === 'bark' ? g.from.x : a.x - g.dir * (PADS.w / 2);
@@ -778,12 +800,17 @@ export class W5Pads {
       if (behind > (g.ring && !this.st[i].on ? 0 : 190) || past > PADS.w / 2 + 40) continue;
       const ys = g.pads.map((q) => q.y);
       if (p.y > Math.max(...ys, g.from.y) + 60 || p.y < Math.min(...ys) - 260) continue;
+      // (of webs one over the other, the one whose leaf, or whose bark, is nearest his feet: the first that fitted was the web under his)
+      const far = Math.min(...[...g.pads, g.from].map((q) => Math.hypot(q.x - p.x, (q.y - p.y) * 2)));
+      if (far >= best) continue;
+      best = far;
+      this.framed = i;
       const xs = [p.x - 44, p.x + 44, a.x - PADS.w / 2, a.x + PADS.w / 2, z.x - PADS.w / 2, z.x + PADS.w / 2];
       // (and the far bark with its lantern, w5PadsLook.ts, as soon as he and it share the widest view: where he is going)
-      const far = g.to.by === 'bark' ? g.to.x + g.dir * 56 : null;
-      if (far !== null && Math.max(...xs, far) - Math.min(...xs, far) <= PADS.view) { xs.push(far); ys.push(g.to.y); }
-      return { x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys) - 70, y1: Math.max(...ys, p.y) + 40 };
+      const bark = g.to.by === 'bark' ? g.to.x + g.dir * 56 : null;
+      if (bark !== null && Math.max(...xs, bark) - Math.min(...xs, bark) <= PADS.view) { xs.push(bark); ys.push(g.to.y); }
+      box = { x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys) - 70, y1: Math.max(...ys, p.y) + 40, foot: PADS.foot };
     }
-    return null;
+    return box;
   }
 }

@@ -11,6 +11,11 @@
  */
 import type { Platform, TreeStructure, Vine } from './types.ts';
 import { drawLairRope, drawLairRopeLine } from './ropeArt.ts';
+import { fillAlong, fillAt, keptGradient } from './artKit.ts';
+import { unitLine } from './lairKit.ts';
+
+/** the boardwalks' kept gradients: the posts, their stain, the lantern's light and the log, laid wherever they stand; the river's */
+const MIRE = {};
 
 interface Cam {
   x: number;
@@ -47,33 +52,30 @@ function drawMudBank(ctx: CanvasRenderingContext2D, p: Platform, cam: Cam, time:
     ctx.fill();
   };
 
-  const mud = ctx.createLinearGradient(0, top, 0, top + 50);
-  mud.addColorStop(0, '#5b4838');
-  mud.addColorStop(1, '#2f2419');
+  // (the bank never moves: its layers' gradients are made once and kept with it)
+  const layer = (key: number, y0: number, y1: number, c0: string, c1: string) => keptGradient(p, key, () => {
+    const g = ctx.createLinearGradient(0, y0, 0, y1);
+    g.addColorStop(0, c0);
+    g.addColorStop(1, c1);
+    return g;
+  });
+  const mud = layer(0, top, top + 50, '#5b4838', '#2f2419');
   band(top + 4, top + 50, 0, 1, mud);
-  const clay = ctx.createLinearGradient(0, top + 46, 0, top + 92);
-  clay.addColorStop(0, '#6a4f3a');
-  clay.addColorStop(1, '#4a3829');
+  const clay = layer(1, top + 46, top + 92, '#6a4f3a', '#4a3829');
   band(top + 46, top + 92, 1, 2, clay);
-  const silt = ctx.createLinearGradient(0, top + 88, 0, top + 130);
-  silt.addColorStop(0, '#6f7b78');
-  silt.addColorStop(1, '#3c4d52');
+  const silt = layer(2, top + 88, top + 130, '#6f7b78', '#3c4d52');
   band(top + 88, top + 130, 2, 3, silt);
 
   // the river under the bank
   const wy = top + 126;
-  const water = ctx.createLinearGradient(0, wy, 0, Math.max(bottom, wy + 120));
-  water.addColorStop(0, '#0f4a68');
-  water.addColorStop(0.35, '#082d47');
-  water.addColorStop(1, '#030a16');
-  ctx.fillStyle = water;
+  const water = keptGradient(MIRE, 0, () => unitLine(ctx, [[0, '#0f4a68'], [0.35, '#082d47'], [1, '#030a16']]));
   ctx.beginPath();
   ctx.moveTo(x0, bottom);
   ctx.lineTo(x0, wy + wob(x0, 3) + Math.sin(x0 * 0.03 + time * 1.5) * 2);
   for (let x = x0; x <= x1 + 12; x += 12) ctx.lineTo(Math.min(x, x1), wy + wob(x, 3) + Math.sin(Math.min(x, x1) * 0.03 + time * 1.5) * 2);
   ctx.lineTo(x1, bottom);
   ctx.closePath();
-  ctx.fill();
+  fillAlong(ctx, water, 0, wy, 0, Math.max(bottom, wy + 120));
   ctx.strokeStyle = 'rgba(186, 230, 253, 0.5)';
   ctx.lineWidth = 2;
   ctx.beginPath();
@@ -170,12 +172,16 @@ function drawMudBank(ctx: CanvasRenderingContext2D, p: Platform, cam: Cam, time:
 
 function drawPost(ctx: CanvasRenderingContext2D, x: number, y0: number, y1: number, seed: number) {
   const w = 13;
-  const g = ctx.createLinearGradient(x - w / 2, 0, x + w / 2, 0);
-  g.addColorStop(0, '#2a2014');
-  g.addColorStop(0.7, '#4a3a28');
-  g.addColorStop(1, '#6a7a82');
-  ctx.fillStyle = g;
-  ctx.fillRect(x - w / 2, y0, w, y1 - y0);
+  ctx.fillStyle = keptGradient(MIRE, 1, () => {
+    const g = ctx.createLinearGradient(-w / 2, 0, w / 2, 0);
+    g.addColorStop(0, '#2a2014');
+    g.addColorStop(0.7, '#4a3a28');
+    g.addColorStop(1, '#6a7a82');
+    return g;
+  });
+  ctx.translate(x, 0);
+  ctx.fillRect(-w / 2, y0, w, y1 - y0);
+  ctx.translate(-x, 0);
   ctx.strokeStyle = '#0a0705';
   ctx.lineWidth = 2;
   ctx.strokeRect(x - w / 2, y0, w, y1 - y0);
@@ -197,11 +203,15 @@ function drawPost(ctx: CanvasRenderingContext2D, x: number, y0: number, y1: numb
     ctx.lineTo(x + w / 2 + 1, y + 3);
     ctx.stroke();
   }
-  const stain = ctx.createLinearGradient(0, y1 - 40, 0, y1);
-  stain.addColorStop(0, 'rgba(20, 60, 50, 0)');
-  stain.addColorStop(1, 'rgba(20, 60, 50, 0.6)');
-  ctx.fillStyle = stain;
-  ctx.fillRect(x - w / 2, y1 - 40, w, 40);
+  ctx.fillStyle = keptGradient(MIRE, 2, () => {
+    const stain = ctx.createLinearGradient(0, 0, 0, 40);
+    stain.addColorStop(0, 'rgba(20, 60, 50, 0)');
+    stain.addColorStop(1, 'rgba(20, 60, 50, 0.6)');
+    return stain;
+  });
+  ctx.translate(0, y1 - 40);
+  ctx.fillRect(x - w / 2, 0, w, 40);
+  ctx.translate(0, 40 - y1);
   ctx.strokeStyle = RIM;
   ctx.lineWidth = 1.2;
   ctx.beginPath();
@@ -299,11 +309,19 @@ function drawBoardwalk(ctx: CanvasRenderingContext2D, p: Platform, groundY: numb
     ctx.quadraticCurveTo(lx - 10, p.y - 54, lx - 18, p.y - 46);
     ctx.stroke();
     const fl = 0.8 + 0.2 * Math.sin(time * 9 + p.id) + 0.1 * Math.sin(time * 23 + p.id * 3);
-    const lg = ctx.createRadialGradient(lx - 18, p.y - 36, 2, lx - 18, p.y - 36, 74);
-    lg.addColorStop(0, `rgba(253, 224, 120, ${0.5 * fl})`);
-    lg.addColorStop(1, 'rgba(253, 190, 80, 0)');
-    ctx.fillStyle = lg;
-    ctx.fillRect(lx - 92, p.y - 110, 150, 150);
+    // (its flicker is the draw's alpha, so the light itself is made once)
+    const lg = keptGradient(MIRE, 3, () => {
+      const gl = ctx.createRadialGradient(0, 0, 2, 0, 0, 74);
+      gl.addColorStop(0, 'rgba(253, 224, 120, 1)');
+      gl.addColorStop(1, 'rgba(253, 190, 80, 0)');
+      return gl;
+    });
+    const was = ctx.globalAlpha;
+    ctx.globalAlpha = was * 0.5 * fl;
+    ctx.beginPath();
+    ctx.rect(lx - 92, p.y - 110, 150, 150);
+    fillAt(ctx, lg, lx - 18, p.y - 36);
+    ctx.globalAlpha = was;
     ctx.fillStyle = '#1c1409';
     ctx.fillRect(lx - 25, p.y - 44, 14, 3);
     ctx.fillRect(lx - 25, p.y - 24, 14, 3);
@@ -342,14 +360,9 @@ function drawHangingLog(ctx: CanvasRenderingContext2D, p: Platform, cam: Cam, ti
   // the log: a rounded trunk, bark ridges, grain rings on the ends, rope lashings
   const w = p.width;
   const h = p.height;
-  const g = ctx.createLinearGradient(0, p.y, 0, p.y + h + 6);
-  g.addColorStop(0, '#7b6446');
-  g.addColorStop(0.3, '#5c4630');
-  g.addColorStop(1, '#2a1f14');
-  ctx.fillStyle = g;
   ctx.beginPath();
   ctx.roundRect(p.x, p.y, w, h + 2, 12);
-  ctx.fill();
+  fillAlong(ctx, keptGradient(MIRE, 4, () => unitLine(ctx, [[0, '#7b6446'], [0.3, '#5c4630'], [1, '#2a1f14']])), 0, p.y, 0, p.y + h + 6);
   ctx.strokeStyle = '#0a0705';
   ctx.lineWidth = 3;
   ctx.stroke();
@@ -410,12 +423,14 @@ function drawMangroveTrunk(ctx: CanvasRenderingContext2D, t: TreeStructure, cam:
   const bottom = t.groundY + 4;
   const half = 52;
   ctx.save();
-  const g = ctx.createLinearGradient(t.x - half, 0, t.x + half, 0);
-  g.addColorStop(0, '#07131d');
-  g.addColorStop(0.55, '#102a3a');
-  g.addColorStop(0.92, '#2a5670');
-  g.addColorStop(1, '#4d8fb0');
-  ctx.fillStyle = g;
+  ctx.fillStyle = keptGradient(t, 0, () => {
+    const g = ctx.createLinearGradient(t.x - half, 0, t.x + half, 0);
+    g.addColorStop(0, '#07131d');
+    g.addColorStop(0.55, '#102a3a');
+    g.addColorStop(0.92, '#2a5670');
+    g.addColorStop(1, '#4d8fb0');
+    return g;
+  });
   ctx.beginPath();
   ctx.moveTo(t.x - half * 0.8, top);
   ctx.lineTo(t.x + half * 0.8, top);

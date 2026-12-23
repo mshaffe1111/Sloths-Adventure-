@@ -159,6 +159,14 @@ test('World 5: a narrow bank is one solid pillar, never a ribbon under its rock 
   assert.equal(pillarHold(5, bank(240), { left: true, right: true }), undefined);
   assert.ok(Math.min(...across(4, 124)) < 60, 'World 4 as it was (and this test can see a ribbon)');
 });
+test("World 5: a narrow bank hung over open space has one round foot, its middle the lowest (5-9 x 1720's two horns)", () => {
+  for (const width of [40, 68, 102, 180]) {
+    const p = { ...bank(width), height: 249 }, { under } = soilOutline(5, p, { left: true, right: true, underside: true } as never, 0);
+    assert.ok(under, 'it has an underside');
+    const at = (t: number) => under!.edge(under!.xl + (under!.xr - under!.xl) * t), mid = at(0.5);
+    assert.ok(mid > at(0) + 8 && mid > at(1) + 8, `${width} wide: its middle at ${(mid - p.y).toFixed(0)}, its sides at ${(at(0) - p.y).toFixed(0)} and ${(at(1) - p.y).toFixed(0)}`);
+  }
+});
 test("World 5: a pillar's edges are never ruled lines under its rock: each wanders at least 8 px in any 260 px of its way down, both alike (5-1 upright)", () => {
   setKitWorld(5);
   for (const width of [64, 85, 102, 124, 200]) for (const x of [3475, 4698, 10764, 15810, 21186]) {

@@ -24,16 +24,19 @@ import { settleSheetBakes, warmSheetMips } from './sheetBake.ts';
 import { warmFxCuts } from './bossFx.ts';
 import { releaseDecorPics, settleDecorBakes } from './envKit.ts';
 import { loadPlain, plainUrls, warmPlain } from './plainSheets.ts';
-import { LIGHT_STEM, newLight, type LightStop } from './w5LightRow.ts';
+import { lightByOf, lightPlace, lightStem, newLight, type LightStop } from './w5LightRow.ts';
 import { barkAt } from './w5LightLook.ts';
+import { warmBoughMoss } from './w5NightWood.ts';
 import { warmCarving } from './w5Look.ts';
 import type { Carving } from './w5Kit.ts';
 import { backdropReady, setsReady, revealSet, stageUsesCanopy } from './paintedBackdrops.ts';
 import { perfNote } from './perfLog.ts';
+import { warmGroundKinds } from './terrain.ts';
+import { warmEnds } from './protoArt.ts';
 import { builtStageKeys, revealOf, type BuiltStage, type RevealStrips } from './stageManifest.ts';
 import { readyInvDress } from './art/invDress.ts';
-import { preloadEnabled, start } from './stagePreload.ts';
-import type { LevelConfig } from './types.ts';
+import { letAnimalsGo, preloadEnabled, start } from './stagePreload.ts';
+import type { LevelConfig, Platform } from './types.ts';
 
 /** what stageReady needs of the engine (GameEngine): its built stage, where it draws, and drawing one frame (never while it plays) */
 export interface ReadyEngine {
@@ -87,7 +90,7 @@ export async function readyBuiltStage(
   const plainDone = loadPlain(plains);
   // (and the strips it reveals at its top, 6-8's crown: World 7's, decoded on their own, paintedBackdrops.ts)
   const reveal = revealOf(stage);
-  const w5 = (stage.proto as { w5?: { light?: LightStop[]; carvings?: Carving[] } } | null | undefined)?.w5;
+  const w5 = (stage.proto as { w5?: { light?: LightStop[]; lightFoot?: number; carvings?: Carving[] } } | null | undefined)?.w5;
   // (ENG-LIGHT: a level whose light passes by his x: the backdrop it opens in, and the next one's where a turn is near, in place of the
   //  stage's own: w5LightRow.ts HOLD)
   const light = lightSets(stage, engine);
@@ -111,6 +114,7 @@ export async function readyBuiltStage(
   const inv = (stage.proto as { invDress?: Parameters<typeof readyInvDress>[0] } | null | undefined)?.invDress;
   if (inv?.length) await Promise.race([readyInvDress(inv, cfg.worldIndex), sleep(left())]);
   frame();
+  letAnimalsGo(cfg, keys);
   await waitAll(urls);
   // each creature's clips baked (a clip sheet bakes as it arrives: this is a last check, for one still on its way), then shrunk to the
   // size the last stage's draws showed it needs: in play a bake only ever grows (creatureAnim.ts)
@@ -130,7 +134,8 @@ export async function readyBuiltStage(
   const k = engine.viewNow().k;
   warmStageArt(cfg.worldIndex, k, ctx);
   // (ENG-LIGHT: and Meeca's carved trunks, each in the light it stands in)
-  for (const c of w5?.carvings ?? []) warmCarving(ctx, c, barkAt(w5?.light, c.x));
+  for (const c of w5?.carvings ?? []) warmCarving(ctx, c, barkAt(w5!.light, lightPlace(w5!, c.x, c.trunk?.ground ?? c.y)));
+  if (w5?.light) warmBoughMoss(stage.platforms as readonly Platform[], w5.light);
   if (keys.includes('bad-water')) warmBadWater(k, ctx);
   // (the particles' pieces, each cut from the effects sheet into its own canvas and handed to the graphics now: every stage draws dust and
   // sparks, and drawn from the whole sheet they cost every frame there was one: bossFx.ts warmFxCuts, ENG-SPIRE2 job 1)
@@ -149,6 +154,13 @@ export async function readyBuiltStage(
   const mips = !live() && ctx ? warmSheetMips(ctx) : 0;
   // (and the ground plants those frames met become pictures, stamped from the first frame of play: envKit.ts)
   if (!live()) settleDecorBakes();
+  if (!live()) warmEnds(stage.platforms as readonly Platform[]);
+  // (and the earth of the blocks further on, a kind at a time: terrain.ts)
+  for (const make of warmGroundKinds(ctx)) {
+    if (live() || left() <= 0) break;
+    make();
+    await sleep(0);
+  }
   // and the first frame of play drawn once more, still under the card, from everything just baked and fitted: the sprite copies, the
   // fitted backdrop strips and the plant pictures are new canvases, and the first draw of each is the browser's upload of it. Left to
   // play, that upload was the first frame: 1.2-1.9 s of frozen first frame entering 1-1 and 8-1 on a slow CPU (warmup-5m, 2026-11-01).
@@ -167,10 +179,11 @@ export async function readyBuiltStage(
 
 /** the strip sets a level with a light row opens on (null: a level with none) */
 function lightSets(stage: BuiltStage, engine: ReadyEngine): string[] | null {
-  const row = (stage.proto as { w5?: { light?: LightStop[] } } | null | undefined)?.w5?.light;
+  const w = (stage.proto as { w5?: { light?: LightStop[]; lightFoot?: number } } | null | undefined)?.w5, row = w?.light, by = w && lightByOf(w);
   if (!row) return null;
-  const v = engine.viewNow(), { pair, two } = newLight(row, stage.spawnX ?? 0, { camX: v.x, vw: v.vw });
-  return row.slice(pair, pair + (two ? 2 : 1)).map((q) => LIGHT_STEM[q.mood]);
+  // (by height he starts at the foot: its stops are measured from the spawn's floor)
+  const v = engine.viewNow(), { pair, two } = newLight(row, by ? 0 : stage.spawnX ?? 0, { camX: v.x, vw: v.vw }, by);
+  return row.slice(pair, pair + (two ? 2 : 1)).map((q) => lightStem(q.mood, by));
 }
 
 /**

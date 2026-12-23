@@ -14,7 +14,7 @@ import {
   touchesCake, trayAt, W5_TEACH, onScreen, SPIDER5, SEAMSTRESS, type ButlerState, type CocoonState,
   type GateState, type SoftSpan, type SoftState, type ViewBox, type W5Extras, WOBBLE,
 } from './w5Kit.ts';
-import { propPiece, CARVING_HIGH, cocoonStop, FIREFLY, fireflyAt, HOP_PROP, newTrolley, SHY, SOFT_SINK, stepShy, onRest, seatOpen, seatOut, stepTrolley, STUMP, stumpPetalAt, stumpSpot, TROLLEY, trolleyHomeX, trolleySeat, type HopPropKind, type SwayBloom, type Trolley, type TrolleyState } from './w5Kit.ts';
+import { propPiece, CARVING_HIGH, cocoonStop, FIREFLY, fireflyAt, HOP_PROP, newTrolley, SHY, SOFT_SINK, stepShy, seatOpen, seatOut, stepTrolley, STUMP, stumpPetalAt, stumpSpot, TROLLEY, trolleyHomeX, trolleySeat, type HopPropKind, type SwayBloom, type Trolley, type TrolleyState } from './w5Kit.ts';
 import { butlerFaces, cupRock, pourerFace, propSpan, type HopProp, type ShyState } from './w5Kit.ts'; // ENG-W5T
 import type { GuideW5 } from './dotGuideView.ts'; // ENG-W5T
 import { drawFigure, warmFigure } from './figuresLook.ts'; // ENG-W5T
@@ -30,14 +30,14 @@ import { FLICKER_CLIPS } from './flickerClips.ts';
 import { FLICKER_ANIM_FPS, FLICKER_ANIM_H, FLICKER_SEQ } from './flickerAnimData.ts';
 import { full, isStill, newPatience, onSpot, stepPatience, type PatienceSpot, type PatienceState } from './patience.ts';
 import { heroFeet, heroMid } from './heroPoint.ts';
-import { W5_POUCH } from './w5Lines.ts';
 import { readMs } from './dotGuide.ts';
 import {
   carvingBox, drawBlossom, drawButler, drawCake, drawCard, drawCarving, drawChair, drawCocoon, drawDoily, drawFern, drawFlyingTray, drawOrchid,
   drawPennant, drawPiece, drawPinkBell, drawShrineArt, drawSilkSheet, drawSleepyOnPokey, drawSteam, drawTeaTable, drawTeapot, drawThread,
   drawSwayOrchid, drawW5Light, drawWrappedChair, takeAt,
 } from './w5Look.ts';
-import { LIGHT_KIND, lightMix, newLight, stepLight, type LightMoment, type LightState } from './w5LightRow.ts';
+import { LIGHT_KIND, lightByOf, lightMix, lightPlace, newLight, RISE, stepLight, type LightMoment, type LightState } from './w5LightRow.ts';
+import { drawBoughMoss } from './w5NightWood.ts'; // ENG-LIGHT
 import { barkAt, drawLightBehind, drawLightRow, lightSnow } from './w5LightLook.ts';
 import { drawW5, drawW5b, w5ArtReady, w5bArtReady, w5Height, w5Width, type W5BPiece, type W5Piece as ArtPiece } from './w5Art.ts';
 import { W5B_FRAMES } from './w5Props2Data.ts';
@@ -50,7 +50,7 @@ import type { Collectible, Enemy, Platform, PlayerState as Player, Vine } from '
 import { FONT_UI } from './fonts.ts';
 // (ENG-W5E: the musical web)
 import { W5Pads, type PadsHost } from './w5Pads.ts';
-import { drawPadsBack, drawPadsFront } from './w5PadsLook.ts';
+import { bankVeils, drawPadsAir, drawPadsBack, drawPadsFront, type Veil } from './w5PadsLook.ts';
 import type { LessonPlace } from './dotGuide.ts';
 // (ENG-W5D: the feast at bug size)
 import { FeastPlay } from './w5Feast.ts';
@@ -60,6 +60,7 @@ const feastView = { x0: 0, x1: 0, y0: 0, y1: 0 };
 import { RudePlay } from './w5RudePlay.ts'; // ENG-W5G
 import { railSag } from './w5Kit.ts'; // ENG-W5G
 import { drawRail } from './w5RudeLook.ts'; // ENG-W5G
+import { inSight, onHisLevel, SIGHT } from './w5Sight.ts'; // ENG-W5T
 
 /** what the engine lends World 5 each frame */
 export interface W5Host {
@@ -185,6 +186,8 @@ export class W5Play {
   fireflyAt = -1;
   /** (ENG-LIGHT) the light by his x (w5LightRow.ts); null until his first step, and on a stage with no light row */
   private lightSt: LightState | null = null;
+  private lightAtHim = 0;
+  private aloft = 0;
   /** the shy orchids by the road (w5Kit.ts stepShy): how open each is, and whether it is shut for him */
   private shySt: ShyState[] = [];
   /** ENG-W5C: the polite chairs, the dining room and the cushions (w5ChairsPlay.ts), where the stage has them */
@@ -302,7 +305,6 @@ export class W5Play {
     if (w5.butlers?.length) warmW5Butler();
     if (w5.seamstresses?.length) warmW5Seamstress();
     for (const f of w5.figures ?? []) warmFigure(f.name); // ENG-W5T
-    this.silks = vines.filter((v) => v.silk);
     this.softPlats = platforms.filter((q) => q.soft);
     this.stumpSpots = (w5.stumps ?? []).map(stumpSpot);
     this.stumpSt = this.stumpSpots.map(() => newPatience());
@@ -318,7 +320,7 @@ export class W5Play {
         if (k) Object.assign(c, { lines: [...k.lines], ...(k.high ? { y: c.y - CARVING_HIGH } : {}) });
       }
     }
-    if (w5.firefly) FLICKER_CLIPS.ready();
+    if (w5.firefly) FLICKER_CLIPS.only(['glow']);
     if (w5.trolleys?.length || w5.props?.length || w5.beds?.length || w5.stumps?.length) w5bArtReady();
     if (w5.followers?.length || w5.dining?.length || w5.cushions?.length) { this.chairs = new ChairsPlay(w5, platforms); w5bArtReady(); } // ENG-W5C
     this.shySt = (w5.shy ?? []).map(() => ({ open: 1, shut: false }));
@@ -331,7 +333,7 @@ export class W5Play {
     this.rooms = w5.rooms ? new W5Rooms(w5.rooms, platforms) : null;
     if (this.moon) {
       this.roomPieces.push(this.moon);
-      warmMoonArt();
+      warmMoonArt(w5.moons!.some((q) => q.dark));
     }
     // (ENG-W5JOIN: a room restarts every piece in it, and holds the rooms near him at their first moment by a restart every frame, so a piece joins this list
     //  only once its restartRoom touches nothing of HIS while he is outside the box. ENG-W5F's posts and steam join in engine.ts)
@@ -384,11 +386,11 @@ export class W5Play {
     return this.lightView && (this.lightSeen ?? this.lightView);
   }
   /** the light shown now (the two moods, how far between, and which stops' backdrops to hold); null on a stage with no light row */
-  get lightView(): (ReturnType<typeof lightMix> & { s: number; pair: number; two: boolean }) | null {
+  get lightView(): (ReturnType<typeof lightMix> & { s: number; pair: number; two: boolean; rise?: boolean }) | null {
     const row = this.w5.light;
     if (!row) return null;
-    const { s, pair, two } = this.lightSt ?? newLight(row, this.player?.x ?? 0);
-    return { ...lightMix(row, s), s, pair, two };
+    const { s, pair, two } = this.lightSt ?? newLight(row, lightPlace(this.w5, this.player?.x ?? 0, this.player?.y ?? this.w5.lightFoot ?? 0), undefined, lightByOf(this.w5));
+    return { ...lightMix(row, s), s, pair, two, ...(this.w5.lightFoot === undefined ? {} : { rise: true }) };
   }
   /** has this moment come yet ('light:dusk': he has walked into the dusk)? Once come, it stays */
   moment(m: LightMoment): boolean {
@@ -442,7 +444,7 @@ export class W5Play {
     }
     if (!moon) return;
     moon.step(dt * (rooms?.rate ?? 1), { player: p, easy: !!h.easy, steer: h.steer, standing: h.standing, sfx: (k) => h.sfx(k), moment: (id) => h.moment?.(id) });
-    if (!this.moonTold && moon.moons.some((m) => !m.dark && !m.follow && Math.abs(m.steps[0].x - p.x) < 620 && Math.abs(m.y - p.y) < 420)) {
+    if (!this.moonTold && moon.moons.some((m) => !m.dark && !m.follow && Math.abs(m.steps[0].x - p.x) < 620 && onHisLevel(p.y, m.y))) {
       this.moonTold = true;
       h.tip(said(W5_TEACH.moon), W5_TEACH.moon, 4);
     }
@@ -477,7 +479,7 @@ export class W5Play {
       }
     }
     if (popped && this.seat) {
-      const to = this.moon!.landing(at, h.platforms, SOFT.pop + 0.4);
+      const to = this.moon!.landing(at, h.platforms, SOFT.pop + 0.4, (x, y) => this.clearOf(x, y));
       st.land = { x: to.x, y: to.y };
     }
   }
@@ -596,24 +598,24 @@ export class W5Play {
       this.pendingTip = null;
       h.tip(pt.key, pt.text, pt.seconds);
     }
-    this.stepRest(h, dt);
     this.enemies = h.enemies;
     this.player = p;
     // back at a flag (or placed there): a fresh start, no silk carried over
     if (Number.isFinite(this.last.x) && Math.hypot(p.x - this.last.x, p.y - this.last.y) > 260) this.calm();
     this.last = { x: p.x, y: p.y };
-    const ahead = (x: number, y: number, far = SEE) => x > p.x - 40 && x - p.x < far && Math.abs(y - p.y) < 260;
+    // (on his own road: at his level, the way he faces: w5Sight.ts)
+    const ahead = (x: number, y: number, far = SEE) => inSight(p, x, y, far), over = (x: number, y: number, far = SEE) => inSight(p, x, y, far, true);
 
     // the orchids: open, closing (it shivers: still a ledge), shut (no ledge, and its petals cannot be picked), opening
     (w5.orchids ?? []).forEach((o, i) => {
       const s = orchidAt(o, h.t);
       const pl = this.orchidPlat.get(i);
       if (pl) pl.broken = !s.solid;
-      if (ahead(o.x, o.y)) h.tip(said(W5_TEACH.orchid), W5_TEACH.orchid, 4, undefined, spot(o.x, o.y));
+      if (over(o.x, o.y)) h.tip(said(W5_TEACH.orchid), W5_TEACH.orchid, 4, undefined, spot(o.x, o.y));
     });
 
     // the swaying orchids: Dot's line as the first comes into view (they never close: the timing is the jump)
-    for (const { pl } of this.swayPlat) if (ahead(pl.x + pl.width / 2, pl.y)) h.tip(said(W5_TEACH.sway), W5_TEACH.sway, 4, undefined, spot(pl.x + pl.width / 2, pl.y));
+    for (const { pl } of this.swayPlat) if (over(pl.x + pl.width / 2, pl.y)) h.tip(said(W5_TEACH.sway), W5_TEACH.sway, 4, undefined, spot(pl.x + pl.width / 2, pl.y));
 
     // the soft chairs tug him toward their seats as he passes (a seat is soft ground: stop in it and he sits)
     let pull = 0;
@@ -632,14 +634,14 @@ export class W5Play {
 
     // the silk lines: Dot's line as the first comes into view (they swing like lianas: the engine's vine rules)
     for (const v of this.silkLines) {
-      if (!ahead(v.x, v.bottomY)) continue;
+      if (!over(v.x, v.bottomY)) continue;
       h.tip(said(W5_TEACH.silk), W5_TEACH.silk, 4, undefined, spot(v.x, v.bottomY));
       break;
     }
 
     // the first bounce bloom over water: Dot's line as it comes into view
     for (const b of w5.blooms ?? []) {
-      if (!b.wet || !ahead(b.x, b.y, 700)) continue;
+      if (!b.wet || !over(b.x, b.y, 700)) continue;
       h.tip(said(W5_TEACH.bloom), W5_TEACH.bloom, 4, undefined, spot(b.x, b.y));
       break;
     }
@@ -647,8 +649,11 @@ export class W5Play {
     // the firefly: once, the first time he reaches its x (drawn at the screen's left edge: drawLight)
     // (ENG-LIGHT: and its moment has come, where its row waits for one)
     if (w5.light) {
-      const was = this.lightSt, at = h.view && { camX: h.view.x0, vw: h.view.x1 - h.view.x0, flag: h.flag };
-      this.lightSt = was ? stepLight(w5.light, was, p.x, dt, at) : newLight(w5.light, p.x, at);
+      const was = this.lightSt, by = lightByOf(w5), at = h.view && { camX: h.view.x0, vw: h.view.x1 - h.view.x0, flag: h.flag };
+      // (by height: where he last stood or held on, so no hop moves the light; a long ride up on steam does)
+      this.aloft = p.grounded || p.climbing ? 0 : this.aloft + dt;
+      if (!by || !was || this.aloft === 0 || this.aloft > RISE.aloft) this.lightAtHim = lightPlace(w5, p.x, p.y);
+      this.lightSt = was ? stepLight(w5.light, was, this.lightAtHim, dt, at, by) : newLight(w5.light, this.lightAtHim, at, by);
       if (this.lightSt.seen !== was?.seen) for (const m of this.lightSt.seen) h.moment?.(m);
     }
     if (w5.firefly && this.fireflyAt < 0 && p.x >= w5.firefly.x && (!w5.firefly.when || this.moment(w5.firefly.when))) this.fireflyAt = h.t;
@@ -668,7 +673,7 @@ export class W5Play {
       const onSeat = (seatOut(st) && p.grounded && mid >= sp.x0 - 6 && mid <= sp.x1 + 6 && Math.abs(feet - sp.y) <= 3) || (this.soft.phase !== 'free' && !!this.seat && this.seat.span.y === sp.y && this.seat.span.x0 === sp.x0);
       if (onSeat && p.grounded) this.onTrolleySeat = true;
       p.noShadow = this.onTrolleySeat || undefined;
-      const r = stepTrolley(tr, st, { mid, feet, onTop, onSeat, seen: ahead(st.x + TROLLEY.w / 2, tr.y, TROLLEY.meet) && Math.abs(feet - tr.y) < TROLLEY.level }, dt);
+      const r = stepTrolley(tr, st, { mid, feet, onTop, onSeat, seen: ahead(st.x + TROLLEY.w / 2, tr.y, TROLLEY.meet) && Math.abs(feet - tr.y) < SIGHT.level }, dt);
       this.trolleySt[i] = r.s;
       if (onTop && r.dx) p.x += r.dx;
       // ENG-W5G: on a rail the silk dips under them both, and hums as it rolls out over the gap
@@ -704,7 +709,7 @@ export class W5Play {
     // (ENG-W5C: a chair that carries him takes him along; back where it started it tips him out; and a pop is off it where it stands now)
     if (this.seat && this.chairs?.carried) this.seat.x += this.chairs.carried;
     if (this.chairs?.tips && r.s.phase === 'held') { Object.assign(r.s, { phase: 'pop', t: 0 }); h.sfx('pop'); }
-    if (this.seat && r.s.phase === 'pop' && r.s.t === 0) { const l = this.chairs?.landNow(); if (l) this.seat.land = l; }
+    if (this.seat && r.s.phase === 'pop' && r.s.t === 0) { const l = this.chairs?.landNow(); if (l) this.seat.land = this.clearOf(l.x, l.y) ? l : { x: this.seat.x, y: this.seat.y }; }
     if (span && r.s.droop >= 0.3) h.tip(said(W5_TEACH.soft), W5_TEACH.soft, 3.6, undefined, { x0: span.x0, x1: span.x1, y: span.y });
     if (r.sat && span) {
       // (the way he came: from behind him as he faces; the pop sets him down past the soft's end on that side, on its floor there)
@@ -716,7 +721,7 @@ export class W5Play {
       const lx = to ? popLanding(span, to) : p.x;
       this.seat = { x: p.x, y: p.y, span, back, land: { x: lx, y: to ? this.floorAt(lx, span.y) : p.y } };
       const off = this.chairs?.popOf(span, back); // ENG-W5C: off a chair's front, or onto the dining seat's wooden back
-      if (off) Object.assign(this.seat, { back: off.back, land: { x: off.x, y: off.y } });
+      if (off && this.clearOf(off.x, off.y)) Object.assign(this.seat, { back: off.back, land: { x: off.x, y: off.y } });
       h.sfx('sink');
       h.clearTip?.();
       this.pendingTip = { key: said(W5_TEACH.sat), text: W5_TEACH.sat, seconds: 3.6, at: h.t + 0.15 };
@@ -741,7 +746,8 @@ export class W5Play {
     } else if (st && r.s.phase === 'free') {
       // (set down: on the floor found there, or let fall where there was none)
       Object.assign(p, { x: st.land.x, y: st.land.y ?? st.y, vx: 0, vy: 0, grounded: st.land.y !== null });
-      if (this.softPlats.some((q) => !q.broken && onSoftSpan({ x0: q.x, x1: q.x + q.width, y: q.y }, p.x, p.y, true))) this.spared = { x: p.x, y: p.y };
+      // (never on a moonflower's petal: it folds away under him, and the seat is what sets him down safe then: seatOnPetal)
+      if (this.softPlats.some((q) => !q.broken && !q.rises && onSoftSpan({ x0: q.x, x1: q.x + q.width, y: q.y }, p.x, p.y, true))) this.spared = { x: p.x, y: p.y };
       this.seat = null;
       // (the wiggle card goes the frame he stands free: it outlived the sit by its seconds, the lead 12-21, ENG-W5B's stills)
       this.pendingTip = this.pendingTip?.text === W5_TEACH.sat ? null : this.pendingTip;
@@ -757,7 +763,7 @@ export class W5Play {
     //  4's frond has one, w4Play.ts frondCue): the lead's ruling 12-21, the others are secrets and stay secrets)
     const still = isStill(p) && h.steer === 0 && !p.climbing && !this.onSoftNow && this.soft.phase === 'free';
     (w5.stumps ?? []).forEach((s, i) => {
-      if (this.stumpOutAt[i] < 0 && ahead(s.x, s.y)) h.tip(said(W5_TEACH.stump), W5_TEACH.stump, 4, undefined, spot(s.x, s.y));
+      if (this.stumpOutAt[i] < 0 && over(s.x, s.y)) h.tip(said(W5_TEACH.stump), W5_TEACH.stump, 4, undefined, spot(s.x, s.y));
       const here = onSpot(this.stumpSpots[i], heroMid(p), heroFeet(p));
       const was = this.stumpSt[i];
       const now = stepPatience(this.stumpSpots[i], was, here && !this.onSoftNow, still && (this.chairs?.stumpOk(s.x, s.y, p) ?? true), dt); // (ENG-W5C: never behind a chair's back)
@@ -819,9 +825,6 @@ export class W5Play {
 
     // the humming threads: a touch makes it hum, and the spiders that hear it turn and come
     const alarms = new Set<number>();
-    // (while 5-5's pouch scene plays, the garden holds its breath: no spider rouses and a hum calls none, so the scene is never read
-    // over a fight. QA, v198: he took two or three hits reading it as he went on)
-    const hush = this.restPlaying(h.t);
     (w5.threads ?? []).forEach((th, i) => {
       if (ahead(th.x0, th.y, 520)) h.tip(said(W5_TEACH.thread), W5_TEACH.thread, 3.8, undefined, { x0: Math.min(th.x0, th.x1), x1: Math.max(th.x0, th.x1), y: th.y });
       if (h.t - this.threadAt[i] < THREAD.cool || !threadTouched(th, p.x, p.y, !!p.ducking)) return;
@@ -829,7 +832,7 @@ export class W5Play {
       h.sfx('hum');
       h.float('HMMMM...', (th.x0 + th.x1) / 2, th.y - 50, '#fff7d6');
       let heard = false;
-      for (const s of hush ? [] : w5.spiders ?? []) {
+      for (const s of w5.spiders ?? []) {
         const e = h.enemies.find((q) => q.id === s.id);
         if (!e || e.defeated || !humReaches(th, e.x, e.y)) continue;
         alarms.add(s.id);
@@ -848,9 +851,7 @@ export class W5Play {
       const dx = p.x - e.x;
       const dy = p.y - (e.y + 12);
       // (its line well before it can see him and crouch: QA, 2026-10-26, the tip came on the frame of the first bite)
-      if (!g.dozing && ahead(e.x, e.y, SPIDER_SEE)) h.tip(said(W5_TEACH.spider), W5_TEACH.spider, 3.6, undefined, spot(e.x, e.y));
-      // (the scene's hush: a spider still calm stays so, held where it stands, harmless)
-      if (hush && g.phase === 'calm') continue;
+      if (!g.dozing && over(e.x, e.y, SPIDER_SEE)) h.tip(said(W5_TEACH.spider), W5_TEACH.spider, 3.6, undefined, spot(e.x, e.y));
       const v = h.view;
       const seen = !v || onScreen(v, e.x, e.y, e.width, e.height, SPIDER5.edge);
       const shown = !v || onScreen(v, e.x, e.y, e.width, e.height);
@@ -908,7 +909,6 @@ export class W5Play {
         h.float('z', p.x + p.facing * 16, p.y - 66, '#ddd6fe');
       }
     }
-    this.stepSilks(h);
     this.web?.step(h, dt); // (ENG-W5E)
     this.feast?.step(dt, h); // (ENG-W5D)
     this.veil = this.sleepy > 0 ? 0.55 * Math.min(1, this.sleepy) : 0;
@@ -987,7 +987,11 @@ export class W5Play {
    *  the seat is no floor for him: he was set down inside it, with nothing under him, and fell out of the world */
   private clearAt(x: number, y: number): boolean {
     const feet = this.floorAt(x, y);
-    return feet !== null && !this.platformsRef.some((q) => !q.broken && q.type === 'solid' && q.height >= WALL_H && x > q.x - TROLLEY.half && x < q.x + q.width + TROLLEY.half && q.y < feet - 2 && q.y + q.height > feet - WALL_H);
+    return feet !== null && this.clearOf(x, feet);
+  }
+  /** his body at x, his feet at `feet`, is in no block: every pop asks it, whatever seat chose the place (a chair, the dining room, a petal) */
+  private clearOf(x: number, feet: number): boolean {
+    return !this.platformsRef.some((q) => !q.broken && q.type === 'solid' && q.height >= WALL_H && x > q.x - TROLLEY.half && x < q.x + q.width + TROLLEY.half && q.y < feet - 2 && q.y + q.height > feet - WALL_H);
   }
 
   /** the top of the floor under x nearest to y (a platform's top within a storey of it), or null: none there */
@@ -1014,8 +1018,11 @@ export class W5Play {
   drawBack(ctx: CanvasRenderingContext2D, t: number, view: { x0: number; x1: number; y0?: number; y1?: number }) {
     const w5 = this.w5;
     const vis = (x: number, pad = 300) => x > view.x0 - pad && x < view.x1 + pad;
+    // (ENG-LIGHT: by night a crust of moonlit moss on every thin bough, or they are lost on the dark wood)
+    const nightNow = this.lightView;
+    if (nightNow) drawBoughMoss(ctx, this.platformsRef, nightNow, view);
     if (this.feast) { const v = viewRect(ctx, feastView, 4); drawFeastGround(ctx, this.feast, v); drawFeastBack(ctx, this.feast, v); } // (ENG-W5D)
-    if (this.moon) drawMoonBack(ctx, this.moon, t, this.viewH(view)); // ENG-W5H
+    if (this.moon) drawMoonBack(ctx, this.moon, t, this.viewH(view), w5.light); // ENG-W5H
     if (this.rooms) drawRoomsBack(ctx, this.rooms, t, this.viewH(view)); // ENG-W5H
     for (const d of w5.decor ?? []) if (!d.front && vis(d.x, d.w)) this.decor(ctx, d, t);
     this.rude?.drawBack(ctx, t, view); // ENG-W5G
@@ -1024,8 +1031,7 @@ export class W5Play {
     });
     this.drawShy(ctx, vis);
     // (ENG-W5E: its lace turns rose with the gold light, where white would be lost on the cream sky)
-    const lv = this.web ? this.lightDrawn : null;
-    if (this.web) drawPadsBack(ctx, this.web, t, view, lv ? (lv.a === 'gold' ? 1 - lv.k : 0) + (lv.b === 'gold' ? lv.k : 0) : 0);
+    if (this.web) drawPadsBack(ctx, this.web, t, view, this.goldNow());
     // (ENG-LIGHT: the lamps, lanterns and candles themselves; their light is laid over the world in drawLight)
     for (const q of w5.lights ?? []) if (vis(q.x, 100)) drawW5(ctx, LIGHT_KIND[q.kind].piece, q.x, q.y + 2, w5Width(LIGHT_KIND[q.kind].piece, LIGHT_KIND[q.kind].h));
     // (the hop props and the soft beds, painted at their own size (w5-props2.webp); a soft piece sunk SOFT_SINK into the ground line)
@@ -1040,7 +1046,7 @@ export class W5Play {
       if (!tr.rail && vis(hx, 200)) for (const k of TROLLEY_GRASS) drawFern(ctx, hx + k.dx * tr.home, tr.y + 4, k.w, t);
     });
     (w5.carvings ?? []).forEach((c, i) => {
-      if (vis(c.x, 200)) drawCarving(ctx, c, i * 13 + 5, barkAt(w5.light, c.x));
+      if (vis(c.x, 200)) drawCarving(ctx, c, i * 13 + 5, barkAt(w5.light, lightPlace(w5, c.x, c.trunk?.ground ?? c.y)));
     });
     for (const s of w5.sheets ?? []) {
       if (!vis((s.x0 + s.x1) / 2, s.x1 - s.x0)) continue;
@@ -1238,17 +1244,40 @@ export class W5Play {
     void t;
   }
 
+  /** how much of the gold light there is now (0 .. 1) */
+  private goldNow(): number {
+    const lv = this.lightDrawn;
+    return lv ? (lv.a === 'gold' ? 1 - lv.k : 0) + (lv.b === 'gold' ? lv.k : 0) : 0;
+  }
+  /** the light a trunk at x stands in (w5LightLook.ts barkAt): a colour laid on its bark, none in the gold */
+  barkAt(x: number): string | null {
+    return barkAt(this.w5.light, x);
+  }
+  /** where the webs' leaves hang (world x): the mist lies lower under them (w5GapMist.ts LOW) */
+  get webSpans(): Array<{ x0: number; x1: number }> {
+    return (this.spans ??= (this.web?.groups ?? []).map((g) => { const xs = g.pads.map((q) => q.x); return { x0: Math.min(...xs), x1: Math.max(...xs) }; }));
+  }
+  private spans: Array<{ x0: number; x1: number }> | null = null;
+  /** (ENG-W5E) the haze behind a web's leaves (world space, after the backdrop, before the mist and the ground) */
+  drawAir(ctx: CanvasRenderingContext2D, view: { x0: number; x1: number; y1: number }, platforms: readonly Platform[], foot: number) {
+    if (this.web) drawPadsAir(ctx, this.web, view, this.goldNow(), (this.veils ??= bankVeils(this.web, platforms, foot)));
+  }
+  private veils: Veil[] | null = null;
+
   /** (ENG-LIGHT) a light row's sun or moon in the sky (screen space, after the backdrop, before the world) */
   drawSky(ctx: CanvasRenderingContext2D, vw: number, vh: number, t: number) {
     const row = this.lightDrawn;
     if (row) drawLightBehind(ctx, vw, vh, row, t);
   }
 
+  /** whether the stage stands in one light all through, World 5's older way (w5Look.ts drawW5Light) */
+  get oldLight(): boolean { return !this.lightView && !!this.w5.mood; }
+
   /** the light of the stage (screen space, after the world is drawn) */
   drawLight(ctx: CanvasRenderingContext2D, vw: number, vh: number, t: number, cam?: { x: number; y: number }, under: { pic: HTMLCanvasElement; key: string } | null = null) {
     const row = this.lightDrawn;
     if (row) drawLightRow(ctx, vw, vh, row, t, this.w5.lights, cam, under);
-    else if (this.w5.mood) drawW5Light(ctx, vw, vh, this.w5.mood, t);
+    else if (this.w5.mood) drawW5Light(ctx, vw, vh, this.w5.mood, t, under);
     // (the firefly's one pass, in the view's own space at its left edge: his painted glow clip, small; no touch, no cost)
     const u = this.fireflyAt < 0 ? 1 : (t - this.fireflyAt) / FIREFLY.life;
     if (u >= 0 && u < 1) {
@@ -1335,73 +1364,21 @@ export class W5Play {
     const room = this.rooms?.crowd ? undefined : this.rooms?.row.rooms[this.rooms.at];
     if (room) out.push({ x0: room.out.x - 60, y0: room.out.floor - 152, x1: room.out.x + 92, y1: room.out.floor + 6 });
     // ── /ENG-W5H ──
-    // (and every cocoon not yet open, and, while the pouch scene plays, Pokey himself: a scene line covered him up to his head and hid a
-    // cocoon, so she walked past it, QA v198 sideways)
+    // (and every cocoon not yet open)
     (this.w5.cocoons ?? []).forEach((c, i) => {
       if (this.cocoons[i]?.freed || c.x + 40 < view.x0 || c.x - 40 > view.x1) return;
       out.push({ x0: c.x - 36, y0: c.y - COCOON.mid - 48, x1: c.x + 36, y1: c.y + 8 });
     });
-    const p = this.player;
-    if (p && this.restPlaying(this.clock)) out.push({ x0: p.x - 34, y0: p.y - 78, x1: p.x + 34, y1: p.y + 4 });
     // (and the Seamstress with the "!" over her: her tell is the warning, never under the bubble)
     for (const sm of this.w5.seamstresses ?? []) {
       if (sm.x + 80 > view.x0 && sm.x - 80 < view.x1) out.push({ x0: sm.x - 80, y0: sm.y - seamTop('tell') - 70, x1: sm.x + 80, y1: sm.y });
     }
   }
 
-  // ───────────────────────────── 5-5: the rest branch and its scene, the silk lines' first line, the freed creatures ─────────────────────────────
+  // ───────────────────────────── the silk lines' first line, the freed creatures ─────────────────────────────
 
   /** the silk lines in the stage (Vines with `silk`) */
   private silks: Vine[] = [];
-  /** the pouch scene's place in its lines: the next to say, when, and when the last one has been read */
-  private scene: { i: number; next: number; end: number } | null = null;
-
-  /**
-   * The rest branch (5-5): when he comes to it, the pouch scene plays (w5Lines.ts W5_POUCH), one line at a time, each after the one
-   * before has had its reading time (the guide queues them in order if something comes between). While the scene plays, standing on the
-   * branch is resting, not sitting: the stillness does not count there (Pokey stood, because the note said so). Off the branch, it does.
-   * It plays only on the calm stretch, the branch and the quiet garden after it up to its flag (RestBranch.calm): walked on past that,
-   * it waits, and the line up is taken down. It used to play on over the soft pits and the spiders after it (QA v198, sideways).
-   */
-  private stepRest(h: W5Host, dt: number) {
-    const rest = this.w5.rest;
-    if (!rest) return;
-    const p = h.player;
-    const sc = (this.scene ??= { i: -1, next: 0, end: 0 });
-    const was = this.inCalm;
-    this.inCalm = p.x >= rest.x0 + 30 && p.x <= (rest.calm ?? Infinity);
-    if (sc.i < 0 && this.inCalm) {
-      sc.i = 0;
-      sc.next = h.t;
-    }
-    if (sc.i >= 0 && !this.inCalm) {
-      // (paused: its clock waits for him, and the line he walked off with is not read over the pits)
-      sc.next += dt;
-      sc.end += dt;
-      if (was) {
-        // (every line of it already sent goes, up or waiting in Dot's queue: none of it is read over the pits)
-        for (let k = 0; k < sc.i && k < W5_POUCH.length; k++) h.passTip?.(W5_POUCH[k].text);
-      }
-      return;
-    }
-    while (sc.i >= 0 && sc.i < W5_POUCH.length && h.t >= sc.next) {
-      const l = W5_POUCH[sc.i];
-      h.tip(`scene:${l.id}`, l.text, readMs(l.text) / 1000);
-      sc.i++;
-      const wait = readMs(l.text) / 1000 + SCENE_BREATH;
-      sc.next = h.t + (W5_POUCH[sc.i]?.after ?? wait);
-      sc.end = h.t + wait;
-    }
-  }
-  /** he is on the rest branch's calm stretch (where the pouch scene plays) */
-  private inCalm = false;
-
-  /** the pouch scene is playing: started, not yet over (its last line still being read), and he is on its calm stretch */
-  restPlaying(t: number): boolean {
-    const sc = this.scene;
-    return !!sc && this.inCalm && sc.i >= 0 && (sc.i < W5_POUCH.length || t < sc.end);
-  }
-
   /** a silk line's first-time line, as it comes into view (it swings like a vine: the liana system) */
   private stepSilks(h: W5Host) {
     const p = h.player;
@@ -1427,8 +1404,6 @@ export class W5Play {
   }
 }
 
-/** a breath between one line of a scene and the next (a little over dotGuide.ts GUIDE.breathMs) */
-const SCENE_BREATH = 0.8;
 /** a lesson's thing in one place (W5Host.tip `at`) */
 const spot = (x: number, y: number): LessonPlace => ({ x0: x, x1: x, y });
 
