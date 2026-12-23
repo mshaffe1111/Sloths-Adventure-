@@ -28,12 +28,12 @@ button:first-of-type{margin-left:auto}button{font:700 16px/1 system-ui,sans-seri
 // The moss goes up for good day and for goodbye, and for nothing else.
 const c=document.getElementById('c'),x=c.getContext('2d'),FH=200,PW=190,LW=22,TH=44,RUN=285,AIR=340,HOP=640,MARCH=190,GAP=32,LAG=.5,SINK=8;
 const NAMES=[1,2,3,4,6,8],HALLS=[
- // 1: three who sleep standing. big: the usual size, the picture goes with him. four: the door wants all four of them
+ // 1: three on guard, awake, looking at the door he comes in by (nobody is asleep in 7-9). big: the usual size, the picture goes with him. four: the door wants all four of them
  {H:1,cols:[[],[],[],[]],solid:[[0,0],[1,0],[2,0],[3,0]],hd:[],in:[-1,0],out:[1,0],big:1,sleep:[300,350,400],four:1,pet:[[560,-138],[690,-138],[800,-138]]},
  // 2: an arm, then a foot. ih: a hand held out by a pillar, [column, side, floor]. part: a piece of floor inside a column, [column, floor, from, to]
  {H:3,cols:[[],[0],[1],[]],solid:[[0,0],[3,2]],hd:[],ih:[[1,-1,1],[2,1,2]],part:[[3,1,96,190]],in:[-1,0],out:[1,2],big:1,pet:[[790,60],[830,60]]},
  {H:3,cols:[[],[1]],solid:[[0,0],[0,1],[0,2],[1,2]],hd:[],in:[-1,1],out:[-1,0]},
- // 4: three in a row and one hand. lid: where a piece went down, the floor above shuts. link: a stair behind the wall, back up
+ // 4: three in a row and one hand. He comes in standing on A: that one goes only after he has stepped off it or hopped (first), so he may look as long as he likes. lid: where a piece went down, the floor above shuts. link: a stair behind the wall, back up
  {H:2,cols:[[0],[0],[0]],solid:[],hd:['R1'],in:[-1,0],out:[-1,1],lid:1,link:1},
  {H:4,cols:[[0],[1],[0]],solid:[[1,2],[1,3],[0,2]],hd:['R1','R2','R3'],in:[-1,0],out:[1,3],again:[[2,1],[2,2]]},
  {H:4,cols:[[0,2],[1,3],[0,2]],solid:[[1,2]],hd:['L1','L2','L3','R1','R3'],in:[1,0],out:[1,3],again:[[0,1]]}];
@@ -42,7 +42,7 @@ const x0=k=>LW+k*(PW+LW),solid=(k,f)=>L.solid.some(q=>q[0]===k&&q[1]===f),wallHa
 function reset(to=hall){hall=to;L={...HALLS[hall]};L.solid=L.solid.slice();pets=(L.pet||[]).map(p=>({x:p[0],y:p[1]}));met=L.sleep?0:1;N=L.cols.length;WD=N*(PW+LW)+LW;g=L.in[1];const s=L.in[0],e=s<0?0:WD;R=null;
   Q=[];L.cols.forEach((a,k)=>a.forEach(f=>Q.push({id:Q.length+k,c:k,g:f,y:0,sag:0,n:0,t:0,armed:1,f:[0,0,0,0],d:[0,0,0,0],reach:[0,0],grab:[0,0],glow:9})));
   P={link:0,x:L.big?56:e-s*(LW+PW*.5+34),h:0,vy:0,f:-s,walk:0,air:0,off:0,fall:0};G=[0,1,2].map(i=>({x:L.sleep?L.sleep[2-i]:e+s*(26+i*34),f:L.sleep?-1:-s,hat:0,wait:.1+i*.17,off:0,go:0,look:0,i,zz:!!L.sleep}));
-  log=[];won=0;dust=[];back=L.big?0:2.6;calm=1;stat={rides:'',wrong:0,falls:0};size()}
+  if(L.lid)Q[0].first=1;log=[];won=0;dust=[];back=L.big?0:2.6;calm=1;stat={rides:'',wrong:0,falls:0};size()}
 const at=(k,f)=>Q.find(q=>q.c===k&&q.g===f),col=v=>{const k=Math.floor((v-LW)/(PW+LW));return k>=0&&k<N&&v<x0(k)+PW?k:-1};
 const pieceAt=v=>{const k=col(v);return k<0?null:at(k,g)||null};
 // how high the way is at v on the floor they are on; null: nothing there
@@ -55,7 +55,7 @@ function rule(q){let ps=[q],want=q.g+1,ok=1;for(;;){if(want>=L.H||solid(q.c,want
   ps=[q];want=q.g-1;for(;;){if(want<0||solid(q.c,want))return{kind:'stuck',ps:[q],hs:[]};const u=at(q.c,want);if(!u)break;ps.push(u);want--}return{kind:'up',ps,hs:[]}}
 // what lies under a piece, for the four fingers to stand on
 const under=q=>{for(let f=q.g+1;f<L.H;f++){if(solid(q.c,f))return f*FH;const u=at(q.c,f);if(u)return f*FH}return(L.H-1)*FH+TH};
-function flick(){if(P.air||won||P.fall)return;P.vy=-HOP;P.air=1;const q=pieceAt(P.x);if(q&&!R)q.armed=1}
+function flick(){if(P.air||won||P.fall)return;for(const q of Q)q.first=0;P.vy=-HOP;P.air=1;const q=pieceAt(P.x);if(q&&!R)q.armed=1}
 function puff(a,b,k){for(let i=0;i<k;i++)dust.push({x:a+(Math.random()-.5)*26,y:b+Math.random()*20,vx:(Math.random()-.5)*46,vy:10+Math.random()*30,t:.6+Math.random()*.4,r:2+Math.random()*3})}
 const ends=(q,k)=>{puff(x0(q.c)+8,q.g*FH+q.y+12,k);puff(x0(q.c)+PW-8,q.g*FH+q.y+12,k)},hats=(k=.9)=>{for(const s of G)s.hat=k};
 const mv=(a,b,m)=>a+Math.sign(b-a)*Math.min(m,Math.abs(b-a));
@@ -88,12 +88,12 @@ function step(dt){t+=dt;for(const d of dust){d.t-=dt;d.x+=d.vx*dt;d.vy+=160*dt;d
         if(w!==null&&Math.abs(n-s.x)>.01){const a=way(n)??h;if(h!==null&&!R&&Math.abs(a-h)>3)s.off+=h-a;s.x=n;s.go=1}}edge=side<0?Math.min(edge,s.x):Math.max(edge,s.x)}}
   if(R)ride(dt);
   let still=!R&&!P.fall&&!P.air&&!I.dx&&G.every(s=>!s.go&&!(s.wait>0));
-  for(const q of Q){const i=q.c,mine=q.g===g&&!P.fall,k=mine?G.filter(s=>col(s.x)===i).length:0,his=mine&&col(P.x)===i,n=k+(his?1:0),busy=R&&R.ps.includes(q);if(n!==q.n&&!busy)ends(q,3);q.n=n;q.glow+=dt;if(n<4)q.armed=1;
+  for(const q of Q){const i=q.c,mine=q.g===g&&!P.fall,k=mine?G.filter(s=>col(s.x)===i).length:0,his=mine&&col(P.x)===i,n=k+(his?1:0),busy=R&&R.ps.includes(q);if(n!==q.n&&!busy)ends(q,3);q.n=n;q.glow+=dt;if(n<4)q.armed=1;if(!his)q.first=0;
     // four fingers. With air under it they come up over the edge, one for each. With floor under it they grow DOWN, one for each, and stand on it
     const stands=busy?R.kind==='up'||R.kind==='stuck':rule(q).kind==='up'||rule(q).kind==='stuck';q.down=stands;
     q.f=q.f.map((v,j)=>v+((!stands&&j<n?1:0)-v)*Math.min(1,dt*11));if(busy&&stands)q.base=R.base;else if(stands&&n)q.base=under(q);q.d=q.d.map((v,j)=>v+((stands&&(j<n||busy)?1:0)-v)*Math.min(1,dt*(stands?9:4.5)));
     if(!busy)q.sag+=(n*SINK-q.sag)*Math.min(1,dt*8);
-    if(!R&&n===4&&q.armed&&!P.fall&&!won&&(still||rule(q).kind!=='stuck')){q.t+=dt;if(q.t>.35){const r=rule(q);R={q,...r,ph:r.kind==='back'?'down':r.kind,t:0,v:0,base:under(q)};q.t=0;q.armed=0;back=0;pets=pets.filter(p=>!p.r);if(r.kind!=='back'&&r.kind!=='stuck')pets.push({r:q,u:0,h:134,s:P.x<x0(q.c)+PW/2?1:-1});break}}else q.t=0}
+    if(!R&&n===4&&q.armed&&!q.first&&!P.fall&&!won&&(still||rule(q).kind!=='stuck')){q.t+=dt;if(q.t>.35){const r=rule(q);R={q,...r,ph:r.kind==='back'?'down':r.kind,t:0,v:0,base:under(q)};q.t=0;q.armed=0;back=0;pets=pets.filter(p=>!p.r);if(r.kind!=='back'&&r.kind!=='stuck')pets.push({r:q,u:0,h:134,s:P.x<x0(q.c)+PW/2?1:-1});break}}else q.t=0}
   // the petals: hanging ones, and the one that floats across the piece he rides on, from the side he isn't on
   for(const p of pets){if(p.got){p.got+=dt;continue}if(p.r){p.u+=dt;const q=p.r,a=p.wait?Math.sin(p.u*2)*12:p.s*(1-Math.min(1,p.u/1.9)*2)*62;p.x=x0(q.c)+PW/2+a;p.y=q.g*FH+q.y+q.sag-p.h+Math.sin(p.u*3)*4}if(!P.fall&&Math.abs(p.x-P.x)<27&&Math.abs(p.y-(PY()-45))<50){p.got=.01;stat.pet=(stat.pet||0)+1}}pets=pets.filter(p=>!(p.got>.5));
   // sideways the view draws back once before each choice: when everybody stands still after a ride
@@ -114,7 +114,7 @@ function palm(a,b,d,out,g,col='#8f99a9'){const e='#343943';const k=1+.3*Math.min
 function sentry(s){const st='#939ba8',ed='#2c313a',w=s.go?Math.sin(t*9+(met?0:s.x))*7:0,h=s.hat>0?Math.sin(Math.min(1,(s.hat>9?1:(.9-s.hat)*3.4),s.hat*3.4)*Math.PI/2)*17:0;x.save();x.translate(s.x,(way(s.x)??g*FH)+s.off+(s.go?-Math.abs(Math.cos(t*9))*2:0));
   ln([[-s.f*15,-4],[-s.f*15,-90]],4,'#6b5a45');ln([[-s.f*15,-84],[-s.f*15,-95]],7,'#b9c0cb');
   ln([[-6,-14],[-6+w,-4]],9,ed);ln([[6,-14],[6-w,-4]],9,ed);ln([[-6,-14],[-6+w,-4]],6,st);ln([[6,-14],[6-w,-4]],6,st);rr(-14,-51,28,39,7,st,ed);x.save();if(s.look){x.translate(s.f*4,-51);x.rotate(s.look===1?s.f*.34:-s.f*.16);x.translate(0,51)}rr(-13,-74,26,25,7,'#a6aebb',ed);
-  for(const q of[-5,5])if(s.zz)ln([[s.f*3+q-3,-61],[s.f*3+q+3,-61]],2.4,'#23262d');else el(s.f*(s.look===2?5:3)+q,s.look===1?-57:s.look===2?-63:-61,2.6,3.2,'#23262d');
+  for(const q of[-5,5])el(s.f*(s.look===2?5:3)+q,s.look===1?-57:s.look===2?-63:-61,2.6,3.2,'#23262d');
   x.fillStyle='#6f9a4c';x.strokeStyle='#33461f';x.lineWidth=1.8;x.beginPath();x.roundRect(-16,-79-h,32,9,[7,7,4,4]);x.fill();x.stroke();for(const q of[-12,-2,9])el(q,-70-h,3.4,3,'#6f9a4c');if(s.i===0){for(let k=0;k<5;k++)el(7+Math.cos(k*1.257)*3.6,-82-h+Math.sin(k*1.257)*3.6,2.8,2.8,'#fff');el(7,-82-h,2,2,'#ffd34d')}
   x.restore();if(h>2)ln([[s.f*12,-44],[s.f*20,-60],[s.f*13,-74-h*.8]],6,ed);x.restore()}
 // a piece that can go has a faint gold rim, so it is told from plain floor; the one they stand on a strong one (the lead, 12-23)

@@ -18,3 +18,4 @@ STANDING STILL, by a hand that thinks 0.3 s and knows the way (stand.cjs; his fe
 CHECKED by scripts (check.txt). The rule against the old page's, which was held against both.py: 290 rides, none differs. Hands that try anything, 60 a hall: all home.
  They found one dead end, mended: in hall 4 with all three down, the stair took everybody up to a floor with no way back. Now that door is shut then.
  Played through by touch events at 390x844, 844x390 and 320x640. NOT CHECKED: a person's thumb, a child, a real phone.
+After DIRECT-54 played it (4:38 PM): hall 1's three are awake and look at the door he comes in by. Hall 4: the piece he comes in on goes only after he has stepped off it or hopped, so he may look as long as he likes (looked at for 10 s: nothing goes).
