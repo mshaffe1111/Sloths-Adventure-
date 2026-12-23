@@ -5,14 +5,14 @@
  *
  *   1 THE DOOR          straight over him, far too high; one slow look at it. The first puddle
  *   2 SCOOP             a wall he must dig (a petal), a mound (a spoon), a raft and two barrels lying about
- *   3 THE WRECK         dug at the bow (the cross crab), planks that creak over the bilge, dug again at the stern
- *   4 THE FLATS         puddles to leap, no two neighbours alike; the table with one chair, on a hill; the root wall he digs
- *   5 LOOK UP           a boat over his head, flags nobody could reach; the ribs of a great wreck, over a hill and down
+ *   3 THE WRECK         dug at the bow (the cross crab), up five planks that give and over the keel, dug again at the stern
+ *   4 THE FLATS         puddles to leap, and between them dry leaps on a deck and a lump of hull; the hill where the one chair will stand; the root wall he digs
+ *   5 LOOK UP           a boat over his head, flags nobody could reach; the ribs of a great wreck, over a hill and down; the second long puddle
  *   6 TWO WALLS         a high one or a low one, a long tunnel. Dig one, or both
  *   7 THE LAST WALL     two more puddles, the canoe, and the sea behind it: it comes because he let it in
  *   8 HOME              over the top, the other way: flag rocks to leap, his own holes, under a rib, over the hill, under a rib
- *   9 THE CRUX          the gray wakes behind him: down through the stern, over the keel (or through the cabins), down through the first hole he
- *                       ever dug, two barrels, the long leap to the nest
+ *   9 THE CRUX          the gray wakes behind him: down through the stern, over the keel, a flag, down through the first hole he ever dug,
+ *                       two barrels, the leap to the nest
  *  10 THE DOOR
  *
  * Going home he goes LEFT, so the flags are in the order he meets them (flagsMet). From the water the door cannot be reached by a leap: only by the
@@ -50,7 +50,7 @@ export const PLANKS_64: ReadonlyArray<readonly [number, number, number]> = [[279
 /** the ribs of the great wreck, hanging over two valleys with a hill between: going home he dives under the far one, over the hill, under the near one */
 export const RIBS_64 = { near: [9811, 10061], far: [11031, 11281] } as const;
 /** where the gray wakes, and where its front begins: out of his picture behind the crux's flag */
-export const CRUX_64 = { flag: 3960, at: 5060 } as const;
+export const CRUX_64 = { flag: 3960, at: 5060, /** one more past the keel, before the last dive (the lead, 12-23); too far from the wreck to be reached dry */ last: 1790 } as const;
 /** the narrow roots standing in the two long puddles: from, to, over the water */
 export const ROOTS_64: ReadonlyArray<readonly [number, number, number]> = [[6580, 6672, 14], [6822, 6914, 28], [11626, 11718, 14], [11868, 11960, 43]];
 /** Easy: a puddle is this much narrower (px) */
@@ -68,14 +68,14 @@ export function build64(s: Setting): DirectLayout {
     return { x0, x1, y: y(hi), thin: hi - lo, ...o };
   };
   /** a deck to stand on with the sea in: boards on two posts of the wreck, down to the ground, dry and wet (never on a liana: leaves are what he climbs) */
-  const board = (x0: number, x1: number): Floor => ({ x0, x1, y: y(763), thin: 40 });
+  const deck = (x0: number, x1: number, up: number): Floor => ({ x0, x1, y: y(up), thin: 40 }), board = (x0: number, x1: number) => deck(x0, x1, 763);
   const wall = (w: { x0: number; x1: number; floor: number }) => over(w.x0, w.x1, w.floor + HOLE, TOP);
   const f = (x: number, up: number) => ({ x, floor: y(up) });
   // ── the ground, end to end: [to, up], and a puddle is [to, 'puddle']
   type Run = readonly [number, number | 'puddle'];
   const RUN: Run[] = [
-    [360, DOOR_64.up], [860, 550], [965, 'puddle'], [1700, 430], [2090, 340], [2710, 250], [KEEL_64.x0, 'puddle'], [3690, 250], [4255, 220], [4405, 'puddle'], [4600, 297], [4745, 222], [4895, 'puddle'], [5040, 299],
-    [5180, 370], [5640, 430], [5850, 320], [6000, 'puddle'], [6135, 200], [6285, 'puddle'], [6360, 277], [6430, 200], [7064, 'puddle'], [7185, 288], [7260, 200], [7776, 305], [8026, 370], [8256, 400], [8406, 260], [8726, 250], [9076, 160], [9246, 240], [9626, 170], [9726, 250], [10146, 170], [10256, 260], [10366, 350], [10476, 440], [10616, 530], [10726, 440], [10836, 350], [10946, 260], [11366, 170], [11476, 200], [12110, 'puddle'], [12150, 305], [12205, 215], [13226, 170], [13326, 260], [13516, 190], [13666, 'puddle'],
+    [360, DOOR_64.up], [860, 550], [965, 'puddle'], [1700, 430], [2090, 340], [2710, 250], [KEEL_64.x0, 'puddle'], [3690, 250], [4255, 220], [4405, 'puddle'], [4600, 297], [4745, 222], [4960, 175], [5040, 299],
+    [5180, 370], [5640, 430], [5850, 320], [6000, 'puddle'], [6135, 200], [6300, 150], [6360, 277], [6430, 200], [7064, 'puddle'], [7185, 288], [7260, 200], [7776, 305], [8026, 370], [8256, 400], [8406, 260], [8726, 250], [9076, 160], [9246, 240], [9626, 170], [9726, 250], [10146, 170], [10256, 260], [10366, 350], [10476, 440], [10616, 530], [10726, 440], [10836, 350], [10946, 260], [11366, 170], [11476, 200], [12110, 'puddle'], [12150, 305], [12205, 215], [13226, 170], [13326, 260], [13516, 190], [13666, 'puddle'],
     [13886, 267], [14156, 170], [14306, 'puddle'], [14506, 247], [15426, 170], [Y64.width, 780],
   ];
   const floors: Floor[] = [], water: NonNullable<Beat['water']> = [];
@@ -101,16 +101,16 @@ export function build64(s: Setting): DirectLayout {
     [3215, 800], [3215, 560], [3215, 420], [560, 815], [690, 840],
   ];
   // ── and the petals he walks by on the way out, on the dry floor: [x, up]
-  const OUT: Array<[number, number]> = [[1270, 430], [1650, 430], [2340, 250], [3200, 250], [3440, 250], [3730, 220], [4210, 220], [4450, 297], [4940, 299], [5220, 430], [5410, 430], [5700, 320], [6040, 200], [7710, 305], [7950, 370], [8190, 400], [8440, 250], [8680, 250], [9000, 160], [9280, 170], [9520, 170], [9760, 170], [10000, 170], [10290, 350], [10650, 440], [10890, 260], [11130, 170], [12210, 170], [12820, 170], [13060, 170], [13380, 190], [14350, 247], [14590, 170], [14870, 170]];
+  const OUT: Array<[number, number]> = [[1270, 430], [1650, 430], [2340, 250], [3200, 250], [3440, 250], [3730, 220], [4210, 220], [4450, 297], [5000, 299], [5220, 430], [5410, 430], [5700, 320], [6060, 200], [7710, 305], [7950, 370], [8190, 400], [8440, 250], [8680, 250], [9000, 160], [9280, 170], [9520, 170], [9760, 170], [10000, 170], [10290, 350], [10650, 440], [10890, 260], [11130, 170], [12210, 170], [12820, 170], [13060, 170], [13380, 190], [14350, 247], [14590, 170], [14870, 170]];
   const outFlags = [f(1740, 340), f(KEEL_64.x0 + 120, KEEL_64.top), f(4120, 220), f(5550, 430), f(7130, 288), f(7356, 305), f(9166, 240), f(10421, 440), f(11421, 200), f(13286, 260)];
-  const homeFlags = [f(14026, 763), f(12676, 780), f(10546, 763), f(8906, 770), f(7285, 763), f(5930, 763), f(CRUX_64.flag, 763)];
+  const homeFlags = [f(14026, 763), f(12676, 780), f(10546, 763), f(8906, 770), f(7285, 763), f(5930, 763), f(CRUX_64.flag, 763), f(CRUX_64.last, 763)];
   const beats: Beat[] = [
     {
       name: '1 the whole level, out and home', x0: 0, x1: Y64.width, floors: [
         ...floors, over(360, 480, 940, DOOR_64.up), over(480, 670, 860, 950), over(360, 720, 675, 765),
         wall(WALLS_64.first),
         over(2150, 2260, 380, 470), over(2150, 2470, 440, 580), over(2150, 2200, 580, 700), over(2470, 2570, 440, 770), over(2375, 2470, 580, 680), over(KEEL_64.x0 - 2, KEEL_64.x1, 100, KEEL_64.top), step, ...(easy ? [over(PLANKS_64[0][0] - 10, KEEL_64.x0, 100, PLANKS_64[0][2])] : []), wall(WALLS_64.stern), ...PLANKS_64.slice(easy ? 1 : 0).map(([x0, x1, up]) => plank(x0, x1, up)),
-        board(3890, 4030), board(5860, 6000), board(7210, 7360), wall(WALLS_64.root), over(8726, 9526, 440, 590), over(8826, 8986, 590, 770), over(RIBS_64.near[0], RIBS_64.near[1], 340, TOP), over(RIBS_64.far[0], RIBS_64.far[1], 300, TOP), board(10476, 10616),
+        board(1730, 1850), board(3890, 4030), deck(4815, 4890, 295), over(6172, 6264, 150, 262), board(5860, 6000), board(7210, 7360), wall(WALLS_64.root), over(8726, 9526, 440, 590), over(8826, 8986, 590, 770), over(RIBS_64.near[0], RIBS_64.near[1], 340, TOP), over(RIBS_64.far[0], RIBS_64.far[1], 300, TOP), board(10476, 10616),
         board(13956, 14096), over(12206, 12326, 262, 352), over(12326, 12926, 300, 430), over(12566, 12786, 560, 780), over(15246, 15426, 330, 780),
       ],
       flags: [...outFlags, ...homeFlags], water, petals: OUT.map(([x, up]) => ({ ...f(x, up), n: 1 })),

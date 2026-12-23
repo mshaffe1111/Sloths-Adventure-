@@ -94,14 +94,16 @@ test('the puddles: never wider than one the route tool calls fair, and Easy narr
     assert.ok(q.gap <= 150 || (q.gap <= 165 && q.rise <= 50), `the leap at x ${q.x}: ${q.gap} px and ${q.rise} up`);
     assert.ok(e[i].gap < q.gap && e[i].rise <= q.rise, `Easy at x ${q.x}: ${e[i].gap} px and ${e[i].rise} up, Normal ${q.gap} and ${q.rise}`);
   });
-  assert.ok(n.filter((q) => q.gap >= 145 && q.rise >= 70 && q.rise <= 82).length >= 7, 'the seven that ask one jump or two');
+  assert.ok(n.filter((q) => q.gap >= 145 && q.rise >= 70 && q.rise <= 82).length === 5, 'the five that ask one jump or two (seven till the lead, 12-23: the second and the third only said the first again)');
   for (const s of SETTINGS) {
     const flags = all(s, 'flags').map((f) => f.x), turn = flags.findIndex((x, i) => i > 0 && x > 13500 && up(all(s, 'flags')[i].floor) > Y64.mark); // (the keel's own flag stands high too, on the way out)
     assert.equal(L(s).flagsMet, true);
     assert.deepEqual(flags.slice(0, turn), [...flags.slice(0, turn)].sort((a, b) => a - b), `${s}: out, to the right`);
     assert.deepEqual(flags.slice(turn), [...flags.slice(turn)].sort((a, b) => b - a), `${s}: home, to the left`);
     for (const f of all(s, 'flags').slice(turn)) assert.ok(up(f.floor) > Y64.mark, `${s}: a flag for the way home stands out of the water`);
-    assert.equal(flags[flags.length - 1], CRUX_64.flag);
+    assert.deepEqual(flags.slice(-2), [CRUX_64.flag, CRUX_64.last]);
+    // (the last one is past the keel, 2,000 px from the door at the most, and out of reach from the wreck while it is dry: his longest leap is about 260)
+    assert.ok(CRUX_64.last < KEEL_64.x0 && CRUX_64.last - DOOR_64.x < 2000 && 2150 - 1850 >= 290);
   }
 });
 
