@@ -6838,7 +6838,7 @@ export class GameEngine {
     this.ropeGrace = Math.max(0, this.ropeGrace - dt);
     if (this.ropeGrace > 0) inp.jumpPressed = false;
     const dir = ((inp.right ? 1 : 0) - (inp.left ? 1 : 0)) as -1 | 0 | 1;
-    const q = clawStep(root, this.claw, { dir, down: inp.down, jump: inp.jumpPressed, lean: inp.jumpPressed ? ((inp.jumpLean || dir) as -1 | 0 | 1) : 0 }, dt);
+    const q = clawStep(root, this.claw, { dir, down: inp.down, jump: inp.jumpPressed, lean: inp.jumpPressed ? ((inp.jumpLean || dir) as -1 | 0 | 1) : 0 }, dt, (x) => !this.platforms.some((b) => b.id !== root.id && !b.broken && b.type === 'solid' && x + 19 > b.x && x - 19 < b.x + b.width && b.y < root.y && b.y + b.height > root.y - 60));
     inp.jumpPressed = false;
     if (dir !== 0) p.facing = dir as -1 | 1;
     p.walkCycle += Math.abs(q.vx) * dt * 0.08;

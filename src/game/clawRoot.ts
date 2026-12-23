@@ -124,8 +124,8 @@ export function clawCatch(r: ClawRoot, from: { x: number; y: number }, to: { x: 
   return { root: r.id, mode: 'under', to: 1, u: 1, end: to.x > (r.x0 + r.x1) / 2 ? 1 : -1, x: to.x, fresh: !pad.down };
 }
 
-/** one frame of holding on. Changes `s`; says where his feet are, and whether he left it */
-export function clawStep(r: ClawRoot, s: ClawState, pad: ClawPad, dt: number): ClawPlace {
+/** one frame of holding on. Changes `s`; says where his feet are, and whether he left it. `room`: can he stand on top at x (nothing stands there)? */
+export function clawStep(r: ClawRoot, s: ClawState, pad: ClawPad, dt: number, room: (x: number) => boolean = () => true): ClawPlace {
   if (!pad.down) s.fresh = true;
   const place = (event: ClawEvent, vx = 0, hop: -1 | 0 | 1 = 0): ClawPlace => ({ ...clawPlace(r, s.mode, s.u, s.x, s.end), vx, event, hop });
   if (s.mode !== 'under') {
@@ -143,9 +143,9 @@ export function clawStep(r: ClawRoot, s: ClawState, pad: ClawPad, dt: number): C
   }
   if (pad.jump) {
     if (pad.lean !== 0 || !r.roll) return place('hop', 0, pad.lean);
-    Object.assign(s, { mode: 'roll', to: -1, u: 1 });
-    // (back on top at the same x: caught out past an end, onto the end)
-    s.x = Math.max(r.x0, Math.min(r.x1, s.x));
+    // (back on top at the same x: caught out past an end, onto the end. Where something stands on it he stays as he is)
+    const x = Math.max(r.x0, Math.min(r.x1, s.x));
+    if (room(x)) Object.assign(s, { mode: 'roll', to: -1, u: 1, x });
     return place(null);
   }
   if (pad.down && s.fresh) return place('drop');
@@ -158,7 +158,7 @@ export function clawStep(r: ClawRoot, s: ClawState, pad: ClawPad, dt: number): C
     const end: -1 | 1 = s.x <= r.x0 ? -1 : 1;
     s.x = end < 0 ? r.x0 : r.x1;
     // (past a round end: up its side and on; any other end he holds on at)
-    if (pad.dir === end && roundsAt(r, end)) Object.assign(s, { mode: 'round', to: -1, u: 1, end });
+    if (pad.dir === end && roundsAt(r, end) && room(s.x)) Object.assign(s, { mode: 'round', to: -1, u: 1, end });
   }
   return place(null, (s.x - was) / dt);
 }
