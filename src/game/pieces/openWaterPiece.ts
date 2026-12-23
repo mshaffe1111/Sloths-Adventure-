@@ -44,6 +44,10 @@ interface Fish { row: number; kind: number; hx: number; hy: number; x: number; y
 /** a lit stretch of gray water at its top (patches) */
 interface Patch { a: number; b: number }
 
+/** what hangs over a water (px): it begins to be drawn up at the first depth and is gone at the second; `edge`: how far from the water's end it hangs whole again; `seen`: how much of the water shows before it counts */
+export const HANG_LIFT = { depth: [120, 200], edge: 220, seen: 80 } as const;
+const part = (v: number, of: number): number => Math.max(0, Math.min(1, v / of));
+
 /** where a piece holds a light: its middle, how far open; `later`: the same, s from now (unset: as it is now) */
 export interface Driven { x?: number; k?: number; later?: (s: number) => { x?: number; k?: number } }
 export class OpenWaterPiece implements StagePiece {
@@ -321,6 +325,16 @@ export class OpenWaterPiece implements StagePiece {
     let y = Infinity;
     for (const p of this.platforms) if (p.height >= 90 && x >= p.x && x <= p.x + p.width && p.y < y) y = p.y;
     return y;
+  }
+  /** how far what hangs into the view's top at x is drawn up out of it, 0..1: nothing hangs over deep open water (life.ts setHangLift; ENG-LIGHT).
+   *  It goes with the place and the water's height alone, so a tide coming in draws it up slowly; `half`: how far it reaches to its sides, `foot`: the view's bottom (world y) */
+  hangLift(x: number, half: number, foot: number): number {
+    let up = 0;
+    for (const r of this.rows) {
+      const deep = part(r.bed - r.y - HANG_LIFT.depth[0], HANG_LIFT.depth[1] - HANG_LIFT.depth[0]);
+      if (deep > 0) up = Math.max(up, deep * part(foot - r.y, HANG_LIFT.seen) * (1 - part(Math.max(r.x0 - x, x - r.x1) - half, HANG_LIFT.edge)));
+    }
+    return up;
   }
   /** he is on his feet in clear water too shallow to swim */
   wading(p: Pick<PlayerState, 'x' | 'y' | 'grounded'>): CalmPool | undefined {
