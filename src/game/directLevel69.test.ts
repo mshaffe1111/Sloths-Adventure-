@@ -123,6 +123,9 @@ test('the crux: five heavy leaves, swim, run across, hang still, keep beside the
     const pods = all(s, 'water').filter((w) => w.lights?.some((l) => l.id === 'pod'));
     assert.deepEqual(pods.map((w) => [w.lights!.length, w.x1 - w.x0 >= 700, w.lights![0].to! > w.lights![0].x]), [[1, true, true]]);
     assert.deepEqual(L(s).beats.filter((b) => b.fireflies?.lanterns?.length).map((b) => [b.name, b.fireflies!.lanterns!.map((l) => l.light)]), [['8 the crux', ['pod']]]);
+    // (and he comes out of it again on the far bank: left there, he was not by the great leaf, and "I'm helping." was never said)
+    assert.ok(C.fireflies!.guides!.some((g) => g.x0 >= pods[0].x1 && g.stops[g.stops.length - 1].x < r[4].vine.x + 60), `${s}: Flicker stays in his pod`);
+    assert.equal(all(s, 'theV')[0].known, true);
     assert.deepEqual(L(s).beats.filter((b) => b.theV?.length).map((b) => b.name), ['8 the crux']);
     // (he waits past the light, on Pokey's way; and there is no way over the top of the tree's root but its last bit)
     const tree = C.clawRoots![0], V = all(s, 'theV')[0];

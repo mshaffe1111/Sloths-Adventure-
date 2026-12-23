@@ -178,7 +178,8 @@ export function build69(s: Setting): { layout: DirectLayout; marks: Marks69 } {
     x += 560; shut(0); const [r] = ground([150, 24]); leaf('part', c[1] + 38, 158, c[1] + 76, r[0] + 20, 'heavy', { last: r[0] - 60, shuts: 2.8 });
     open(); const w0 = x, l0 = w0 + 60, l1 = w0 + gap(760) - 80;
     shut(760, { lights: [{ x: l0, r: 120, to: l1, secs: Math.round((l1 - l0) / 9.8) / 10, wait: 1, id: 'pod', from: 'none' as const }] });
-    b.fireflies = { lanterns: [{ x: l0, y: Y(96), light: 'pod', stand: [r[0] + 20, r[1]] }] }; }
+    // (and out of it again on the far bank, to the vine and home on his shoulder: left in his pod he was not there for the great leaf, and said nothing)
+    b.fireflies = { lanterns: [{ x: l0, y: Y(96), light: 'pod', stand: [r[0] + 20, r[1]] }], guides: [{ x0: x + 20, stops: [{ x: x + 250, y: Y(230) }] }] }; }
   { const [a, c] = ground([130, 66], [170, 116], [56, 66]); flag(a[0] + 60, 66, 40); petal(c[0] + 85, 116); open();
     // FLY: nothing down there but water, and something in it that comes up under his way. Rings; he hangs, and nothing shuts, and he goes when it has gone down
     const v = x - 28, v5 = v + gap(438); leaf('fly', v, 206, x, x + 200, 'heavy', { last: x + 40, shuts: 2.6 }); b.rings!.push({ at: v + 280, up: 'piranha', from: 400 }); leaf('last', v5, 126, v5 - 40, v5 + 600, 'light'); petal(v + 110, 150, 60); swim(v5 + 120, v5 + 400, 4, 80); x = v5 + 420; root(0, 160, 16, true); const [hx, hz] = root(160, 120, 70); petal((hx + hz) / 2, 70); shut(112); marks.crux.x1 = x; }
@@ -188,7 +189,7 @@ export function build69(s: Setting): { layout: DirectLayout; marks: Marks69 } {
   beat('9 everybody');
   { const [a, c] = ground([120, 84], [180, 66]); petal(a[0] + 60, 84); petal(c[0] + 90, 66); open(); const p0 = x; root(84, 214, 22, true);
     leaf('great', p0 + 346, 106, p0 - 60, p0 + 930, 'stuck', { last: p0 + 150, pull: ['firefly', 'heron', 'turtle', 'calf', 'manatee'] });
-    b.says!.push({ x: p0 + 346, text: LINES_69.help, story: 'Flicker', on: 'roof:stuck', passX: p0 + 900 });
+    b.says!.push({ x: p0 + 340, text: LINES_69.help, story: 'Flicker', on: 'roof:stuck', passX: p0 + 900 });
     x = p0 + 850; shut(0); }
   { const [a] = ground([420, 66]); flag(a[0] + 100, 66); petal(a[0] + 40, 66); b.jackfruit = [{ x: a[0] + 214, floor: Y(66), way: 'down' }]; b.says!.push({ x: a[0] + 214, text: LINES_69.fruit, story: 'Pokey', on: 'jackfruit:down', passX: a[0] + 1000 }); }
 
