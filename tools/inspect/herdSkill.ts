@@ -71,7 +71,10 @@ function herdStep(b: Bot, w: NeighboursPiece, h: HerdRun, d: number): Step {
     return still(p, here.x, 24);
   }
   if (last) return h.h.row.breath !== undefined ? still(p, here.x, 24) : h.s < h.by - 24 ? atLip(p, here, d) : null;
-  return nextStep(p, here, l[cur + 1], d, b);
+  const next = l[cur + 1], after = l[cur + 2], s = nextStep(p, here, next, d, b);
+  // (she is small, or the one past her is not up: he sees that, and hops at HER, no further; the route has a herd as one long floor. DIRECT-63's find)
+  if (!s && next.phase === 'up' && (next.w < 120 || (after && after.phase !== 'up'))) return hopTo(b, p, here.x + (d * here.w) / 2, d, { x: next.x, near: 14 });
+  return s;
 }
 interface Floor { x: number; w: number }
 /** all of it that is a floor: a caiman that never yawns, its shut nose too */

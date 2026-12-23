@@ -233,7 +233,7 @@ export class HerdRun {
   /** the line strolls with him, and gets there a little quicker once he is on its last back; it stops at its mark by itself */
   private stroll(dt: number, stands: boolean, his: boolean): void {
     const l = this.lines[this.line], rem = this.by - this.s, last = this.cur === l.b.length - 1;
-    const want = !his || rem <= 0 ? 0 : Math.min(!stands ? HERD.leap : last ? Math.max(HERD.stroll, Math.min(HERD.brisk, rem / HERD.last)) : HERD.stroll, rem * 3 + 6);
+    const want = !his || rem <= 0 ? 0 : Math.min(!stands || (!last && this.cur >= 0 && shiverOf(l.b[this.cur], this.easy) > 0) ? HERD.leap : last ? Math.max(HERD.stroll, Math.min(HERD.brisk, rem / HERD.last)) : HERD.stroll, rem * 3 + 6);
     this.v += Math.max(-HERD.acc * dt, Math.min(HERD.acc * dt, want - this.v));
     this.v = Math.max(0, Math.min(this.v, rem / dt));
     this.s += this.v * dt;
@@ -318,8 +318,15 @@ export class NeighboursPiece implements StagePiece {
 
   /** where the one called `id` is now, and whether he stands on her: for a piece that has business with her (nobody pokes her while she carries him) */
   where(id: string): { x: number; carries: boolean } | null { const q = this.named(id); return q ? { x: q.b.x, carries: q.b.on } : null; }
-  /** the middle of the water between the last two backs of herd `k` as they stroll, while both are up; else null: for a piece that comes up there */
-  gapAt(k = 0): number | null { const l = this.herds[k]?.lines, b = l?.[l.length - 1].b, a = b?.[b.length - 2], z = b?.[b.length - 1]; return a && z && a.phase === 'up' && z.phase === 'up' && this.herds[k].line === l.length - 1 ? (a.x + a.w / 2 + z.x - z.w / 2) / 2 : null; }
+  /** the water between the last two backs of herd `k` as they stroll, while both are up and the first does not warn him yet (her last second is his to hop
+   *  in, with nothing rising there); else null: for a piece that comes up there */
+  gapAt(k = 0): number | null {
+    const l = this.herds[k]?.lines, b = l?.[l.length - 1].b, a = b?.[b.length - 2], z = b?.[b.length - 1];
+    if (!a || !z || a.phase !== 'up' || z.phase !== 'up' || shiverOf(a, this.easy) > 0 || this.herds[k].line !== l.length - 1) return null;
+    // (never so near his back that it has him where he stands with his toes over its end: the gap is narrower on Easy)
+    const lip = a.x + a.w / 2, g = z.x - z.w / 2 - lip;
+    return lip + Math.max(g / 2, Math.min(g - 20, 48));
+  }
 
   // ───────────── running
   step(dt: number, host: PieceHost): void {

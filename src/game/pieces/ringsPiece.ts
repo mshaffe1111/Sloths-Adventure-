@@ -8,7 +8,7 @@ import { sound } from '../audio.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import type { OpenWaterRow } from '../openWater.ts';
 import { drawAfter, drawRiser, drawWarning, warmRings } from '../ringsArt.ts';
-import { GONE, grayAt, highOf, HIM, placesOf, RINGS, RINGS_HELP, RINGS_SEEN, RISERS, ringsAt, ringsHit, ringsTimes, rootOf, SEE, type RingsPhase, type RingsRow, type RingsTimes } from '../ringsUp.ts';
+import { follows, GONE, grayAt, highOf, HIM, placesOf, RINGS, RINGS_HELP, RINGS_SEEN, RISERS, ringsAt, ringsHit, ringsTimes, rootOf, SEE, type RingsPhase, type RingsRow, type RingsTimes } from '../ringsUp.ts';
 
 /** how far off a warning is his to read, and no card's to cover (px) */
 const READS = 560;
@@ -37,7 +37,7 @@ export class RingsPiece implements StagePiece {
     this.mine = this.rows.map((row) => {
       const t = ringsTimes(row, easy), half = RISERS[row.up].half;
       const at = (x: number): RingsNow => { const w = grayAt(this.water, x, half); return { row, x, y: w?.y ?? 0, since: -1, phase: 'quiet', u: 0, top: 0, room: w ? Math.max(26, Math.min(x - w.x0, w.x1 - x) - 2) : 60, t, held: false, raw: -1 }; };
-      const all = row.at === 'him' ? [{ ...at(row.x0!), x: NaN }] : placesOf(row).map(at);
+      const all = follows(row) ? [{ ...at(row.x0!), x: NaN }] : placesOf(row).map(at);
       this.now.push(...all);
       return all;
     });
@@ -50,6 +50,7 @@ export class RingsPiece implements StagePiece {
     this.rows.forEach((row, i) => {
       const all = this.mine[i];
       if (row.at === 'him') { this.follow(row, i, all[0], dt, host); return; }
+      if (row.at === 'herd') { this.along(row, i, all[0], dt, host); return; }
       let near = Infinity;
       for (const q of all) near = Math.min(near, Math.abs(q.x - p.x));
       if (Number.isNaN(this.clock[i])) { if (near < (row.from ?? SEE)) this.clock[i] = -RINGS.first; else return; }
@@ -76,6 +77,18 @@ export class RingsPiece implements StagePiece {
     q.room = 60;
     this.clock[i] = 0;
     this.set(q, 0, host);
+  }
+  /** the one in a herd's gap: it goes along between the last two backs while both hold; a back going down calls off rings that have begun */
+  private along(row: RingsRow, i: number, q: RingsNow, dt: number, host: PieceHost) {
+    const x = host.herdGap?.(row.herd ?? 0) ?? null, w = x === null ? undefined : grayAt(this.water, x, RISERS[row.up].half);
+    const here = x !== null && !!w && x > row.x0! && x < row.x1!, up = q.since >= q.t.rings;
+    if (here) { q.x = x; q.y = w.y; q.room = 60; }
+    if (Number.isNaN(this.clock[i])) { if (here && Math.abs(x - host.player.x) < (row.from ?? SEE)) this.clock[i] = -RINGS.first; return; }
+    // (what is out of the water already goes back into it where it is)
+    if (!here && !up) { this.clock[i] = NaN; this.set(q, -1, host); return; }
+    const c = (this.clock[i] += dt);
+    if (c >= q.t.every) this.clock[i] = 0;
+    this.set(q, c < 0 ? -1 : c % q.t.every, host);
   }
   private set(q: RingsNow, since: number, host: PieceHost) {
     // (a light on the water there, or he is being warned there already (PieceHost.waterHushed): this turn of it is called off, all of it, and the next
@@ -114,7 +127,7 @@ export class RingsPiece implements StagePiece {
   helpFor(x: number): { k: string; text: string; past: number } | null {
     for (let i = 0; i < this.rows.length; i++) {
       const row = this.rows[i], at = placesOf(row), wide = RISERS[row.up].half + HIM.half + HELP;
-      if (row.at === 'him' ? x > row.x0! && x < row.x1! : at.some((q) => Math.abs(q - x) < wide)) return { k: `rings:${i}`, text: RINGS_HELP, past: row.at === 'him' ? row.x1! + 1 : Math.max(...at) + wide };
+      if (follows(row) ? x > row.x0! && x < row.x1! : at.some((q) => Math.abs(q - x) < wide)) return { k: `rings:${i}`, text: RINGS_HELP, past: follows(row) ? row.x1! + 1 : Math.max(...at) + wide };
     }
     return null;
   }

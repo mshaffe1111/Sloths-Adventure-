@@ -88,7 +88,8 @@ import { renderScenery, stripsFoot, renderOverlay, takeVignette, takeVignetteUnd
 import { stageMade } from './creatureAnim.ts';
 import { revealSet, setBackdropStage } from './paintedBackdrops.ts';
 import { stageBackdropStem } from './stageBackdrops.ts'; // (ENG-W6A)
-import { setSkyHour } from './skyHours.ts'; // (ENG-W6A)
+import type { NeighboursPiece } from './pieces/neighboursPiece.ts'; // (ENG-W6HERD)
+import { setSkyHour, skyHour } from './skyHours.ts'; // (ENG-W6A)
 import { lightBackdrop, MOOD_LOOK } from './w5LightLook.ts'; // (ENG-LIGHT)
 import { lightByOf, lightStem } from './w5LightRow.ts';
 import { deepTone, drawGapMist, dropFloor, gapLight } from './w5GapMist.ts';
@@ -525,7 +526,7 @@ function drawFxParticle(ctx: CanvasRenderingContext2D, pt: Particle) {
       return;
     case 'splash':
       if (pt.color === 'mud' && drawMudSplash(ctx, pt.x, pt.y, pt.size * (0.7 + 0.45 * u), pt.size * (0.75 + 0.35 * Math.sin(Math.PI * Math.min(1, u * 1.3))) * 0.75, Math.min(1, (1 - u) * 2.2))) return;
-      drawFx(ctx, 'splash', pt.x, pt.y, pt.size * (0.7 + 0.45 * u), { ay: 1, h: pt.size * (0.75 + 0.35 * Math.sin(Math.PI * Math.min(1, u * 1.3))) * 0.75, alpha: Math.min(1, (1 - u) * 2.2), cut: true });
+      drawFx(ctx, 'splash', pt.x, pt.y, pt.size * (0.7 + 0.45 * u), { ay: 1, h: pt.size * (0.75 + 0.35 * Math.sin(Math.PI * Math.min(1, u * 1.3))) * 0.75, alpha: Math.min(1, (1 - u) * 2.2), cut: true, recolor: skyHour()?.clear[1] }); // (in the hour's water, skyHours.ts)
       return;
     case 'feather':
       drawFx(ctx, 'feather', pt.x, pt.y, pt.size * 4.5, { rot: seed * 6 + Math.sin(u * 8 + seed * 5) * 0.8, alpha: fade, flipX: seed > 0.5, cut: true });
@@ -1024,6 +1025,8 @@ export class GameEngine {
     waterLit: (x) => !!e.openW?.litAt(x), // (ENG-W6LEAF)
     colourAt: (x, y) => e.stroke?.colourAt(x, y) ?? 1, // (ENG-W6STROKE)
     // [ENG-W6HERD]
+    neighbourAt: (id) => (e.pieces.find((q) => q.kind === 'neighbours') as NeighboursPiece | undefined)?.where(id) ?? null,
+    herdGap: (k) => (e.pieces.find((q) => q.kind === 'neighbours') as NeighboursPiece | undefined)?.gapAt(k) ?? null,
     toss: (up, vx) => {
       e.player.vy = -up;
       if (vx !== undefined) e.player.vx = vx;

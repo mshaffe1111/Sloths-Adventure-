@@ -167,6 +167,10 @@ export interface PieceHost {
   travel?(row: import('./lookAlong.ts').TravelRow): void;
   // [/ENG-W6TIDE]
   // [ENG-W6HERD: pieces/neighboursPiece.ts]
+  /** where the neighbour of this name is now, and whether he stands on her; null: none of that name */
+  neighbourAt?(id: string): { x: number; carries: boolean } | null;
+  /** the middle of the water between the last two backs of herd `k` as they stroll, while both hold; else null */
+  herdGap?(k: number): number | null;
   /** he is thrown up at `up` px/s, and across at `vx` (unset: as he goes): a launch, never cut short as a tapped jump is */
   toss?(up: number, vx?: number): void;
   // [/ENG-W6HERD]

@@ -195,7 +195,10 @@ export class TheVPiece implements StagePiece {
       if (Math.abs(q.x - q.fruit[meal].x) < THERE + 4) { q.mode = 'eat'; q.t = 0; q.v = 0; host.moment?.(V_MOMENTS.eats); }
       return;
     }
-    if (r.prods && !q.prodded && p.x > r.prods.from) { q.mode = 'prod'; q.t = 0; q.since = -1; return; }
+    // (a neighbour goes where she goes; nobody pokes her while she carries Pokey)
+    const her = r.prods ? host.neighbourAt?.(r.prods.name) ?? null : null;
+    if (her) this.prodAt(r.prods!.name, her.x);
+    if (r.prods && !q.prodded && p.x > r.prods.from && !her?.carries) { q.mode = 'prod'; q.t = 0; q.since = -1; return; }
     const to = standFor(r, p.x, q.x), wait = !off && !q.second && q.rest > V.runIn ? this.behind(q, to, host) : NaN;
     this.walk(q, Number.isNaN(wait) ? to : wait, off || !Number.isNaN(wait) ? V.speed : V.hurry, dt, host);
     // (waiting there he turns to face him, so he is ready to go)
@@ -254,9 +257,11 @@ export class TheVPiece implements StagePiece {
   private done(q: VNow, rest: number) { q.mode = 'stroll'; q.t = 0; q.rest = rest; q.since = -1; q.phase = 'quiet'; q.top = 0; }
   /** he prods somebody, twice, politely; nothing comes of it, and he goes */
   private prod(q: VNow, dt: number, host: PieceHost) {
+    const her = host.neighbourAt?.(q.row.prods!.name) ?? null;
+    if (her) this.prodAt(q.row.prods!.name, her.x);
     if (q.since < 0) {
       this.walk(q, q.prodX, V.speed, dt, host);
-      if (Math.abs(q.x - q.prodX) < THERE + 4) { q.since = 0; q.at = 'prod'; q.high = V.prodHigh; q.px = q.x; }
+      if (Math.abs(q.x - q.prodX) < THERE + 4 && !her?.carries) { q.since = 0; q.at = 'prod'; q.high = V.prodHigh; q.px = q.x; }
       return;
     }
     q.since += dt;
