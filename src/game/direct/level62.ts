@@ -72,13 +72,14 @@ export function build62(s: Setting, from = 1, to = 10): { layout: DirectLayout; 
     b.water!.push({ kind: 'gray', x0: q.x0, x1, y: WATER, bed: BED, roots: q.roots });
     b.theV!.push({ x0: q.x0, x1, reach: REACH, ...q.v });
   };
-  /** THE CLAW'S ROOTS (clawRoot.ts): `g` px on, its top `up` over the water; `under`: the stretches (from its start) where stumps stand on it, so
-   *  his way is beneath; `knob`: he goes round its far end. A petal hangs by his paws in the middle of each stretch beneath */
-  const claw = (g: number, w: number, up: number, under: ReadonlyArray<readonly [number, number]> = [], knob = false, name?: string): readonly [number, number] => {
+  /** THE CLAW'S ROOTS (clawRoot.ts): `g` px on, its top `up` over the water. What holds it (nothing floats): `from`, the end it arches down at, or
+   *  `trunk`, the living tree it grows from, from here to here on it, solid; `stumps` stand on it. At a trunk or a stump his way is beneath. `knob`: he
+   *  goes round its far end */
+  const claw = (g: number, w: number, up: number, o: { from?: 'left' | 'right'; trunk?: readonly [number, number]; stumps?: ReadonlyArray<readonly [number, number]>; knob?: true; name?: string }): readonly [number, number] => {
     const x0 = x + g, at = [x0, x0 + w] as const;
-    (b.clawRoots ??= []).push({ x0, x1: at[1], y: Y(up), roll: true, catch: true, ...(knob ? { round: 'right' as const } : {}), ...(under.length ? { stumps: under.map(([p, q]) => ({ x0: x0 + p, x1: x0 + q, up: STUMP })) } : {}) });
+    (b.clawRoots ??= []).push({ x0, x1: at[1], y: Y(up), roll: true, catch: true, ...(o.from ? { from: o.from } : {}), ...(o.trunk ? { trunk: { x0: x0 + o.trunk[0], x1: x0 + o.trunk[1] } } : {}), ...(o.knob ? { round: 'right' as const } : {}), ...(o.stumps ? { stumps: o.stumps.map(([p, q]) => ({ x0: x0 + p, x1: x0 + q, up: STUMP })) } : {}) });
     x = at[1]; b.x1 = x;
-    if (name) marks.roots[name] = at;
+    if (o.name) marks.roots[o.name] = at;
     return at;
   };
   const on = (n: number): boolean => n >= from && n <= to;
@@ -90,9 +91,9 @@ export function build62(s: Setting, from = 1, to = 10): { layout: DirectLayout; 
     beat('1 over, under, up');
     const a = bank(480, 66); petal(a[0] + 330, 66);
     const x0 = x;
-    const one = claw(60, 680, 134, [[240, 320], [470, 640]], false, 'one'); petal(one[0] + 110, 134); petal(one[0] + 395, 134);
+    const one = claw(60, 680, 134, { from: 'left', stumps: [[240, 320]], trunk: [470, 640], name: 'one' }); petal(one[0] + 110, 134); petal(one[0] + 395, 134);
     b.says!.push({ x: a[1] - 170, text: LINES_62.under, teach: true, warn: true, passX: one[0] + 330 }, { x: one[0] + 180, text: LINES_62.up, teach: true, passX: one[0] + 470 });
-    const two = claw(60, 700, 160, [[170, 654]], true, 'two'); petal(two[0] + 80, 160);
+    const two = claw(60, 700, 160, { trunk: [170, 350], stumps: [[430, 510], [580, 654]], knob: true, name: 'two' }); petal(two[0] + 80, 160);
     b.says!.push({ x: two[0] + 200, text: LINES_62.round, teach: true, passX: two[1] + 10 });
     x += 80;
     b.water!.push({ kind: 'clear', x0, x1: x, y: WATER, bed: BED, petals: [[x0 + 260, WATER + 60], [x0 + 420, WATER + 120], [x0 + 580, WATER + 150], [x0 + 900, WATER + 90], [x0 + 1060, WATER + 150], [x0 + 1220, WATER + 110]] });
@@ -140,7 +141,7 @@ export function build62(s: Setting, from = 1, to = 10): { layout: DirectLayout; 
     for (const dx of [120, 230, 340, 450]) petal(low[0] + dx, WET);
     root(82, 260, WET); petal(x - 130, WET); root(82, 230, 30); root(82, 130, DRY);
     // (the high road, laid over the low one)
-    const keep = x; x = over; claw(0, 1110, SHORT, [[150, 270], [550, 850]], false, 'high'); petal(over + 400, SHORT); petal(over + 960, SHORT); x = keep;
+    const keep = x; x = over; claw(0, 1110, SHORT, { from: 'right', stumps: [[150, 270], [770, 850]], trunk: [550, 730], name: 'high' }); petal(over + 400, SHORT); petal(over + 960, SHORT); x = keep;
     gray!.v = { fruit: [{ x: marks.fruit[0], up: 62 }], eat: 6 };
     shut(82, 66);
   }
@@ -151,8 +152,8 @@ export function build62(s: Setting, from = 1, to = 10): { layout: DirectLayout; 
     beat('6 an inch short');
     const f = bank(160, 66); flag(f[0] + 80, 66); bank(140, 100);
     open(); root(72, 100, DRY);
-    claw(40, 380, CLEAR, [[110, 380]], false, 'first');
-    claw(100, 640, SHORT, [[0, 190], [310, 594]], true, 'inch');
+    claw(40, 380, CLEAR, { trunk: [110, 290], stumps: [[316, 380]], name: 'first' });
+    claw(100, 640, SHORT, { trunk: [0, 190], stumps: [[310, 400], [500, 594]], knob: true, name: 'inch' });
     root(60, 150, 24); shut(82, 66);
   }
 
@@ -160,9 +161,9 @@ export function build62(s: Setting, from = 1, to = 10): { layout: DirectLayout; 
     beat('7 over, round, under');
     const f = bank(280, 90); flag(f[0] + 190, 90); petal(f[0] + 60, 90);
     open();
-    const over = claw(70, 350, SHORT, [], false, 'over'); petal(over[0] + 70, SHORT); petal(over[0] + 200, SHORT);
-    claw(90, 520, SHORT, [[120, 474]], true, 'round');
-    const x0 = x + 80, under = claw(80, 780, SHORT, [[120, 734]], true, 'under');
+    const over = claw(70, 350, SHORT, { from: 'left', name: 'over' }); petal(over[0] + 70, SHORT); petal(over[0] + 200, SHORT);
+    claw(90, 520, SHORT, { trunk: [120, 300], stumps: [[384, 474]], knob: true, name: 'round' });
+    const x0 = x + 80, under = claw(80, 780, SHORT, { trunk: [120, 330], stumps: [[430, 520], [640, 734]], knob: true, name: 'under' });
     // (under it the hungry road, the brave way: wet roots one step ahead of the rings, to a heart in a ring of petals on the mud)
     marks.fruit.push(x0 + 60);
     gray!.roots.push({ x0: x0 + 110, x1: x0 + 420, up: WET }, { x0: x0 + 510, x1: x0 + 800, up: WET });
@@ -180,7 +181,7 @@ export function build62(s: Setting, from = 1, to = 10): { layout: DirectLayout; 
     open(); const c0 = x;
     const a = root(82, 220, 20); petal(a[0] + 110, 20); root(96, 210, 26);
     const m = root(88, 240, 20); root(82, 100, DRY);
-    claw(50, 590, SHORT, [[120, 544]], true, 'cross');
+    claw(50, 590, SHORT, { trunk: [120, 310], stumps: [[420, 544]], knob: true, name: 'cross' });
     const z = root(70, 230, 24); petal(z[1] - 30, 24);
     gray!.v = { cross: [c0, x], mud: [{ x0: m[1] - 80, x1: m[1] }] };
     shut(88, 66);
@@ -191,9 +192,9 @@ export function build62(s: Setting, from = 1, to = 10): { layout: DirectLayout; 
     beat('9 the crux');
     const f = bank(300, 90); flag(f[0] + 100, 90); petal(f[0] + 220, 90);
     open(); marks.crux = x;
-    claw(90, 690, SHORT, [[240, 644]], true, 'crux1');
+    claw(90, 690, SHORT, { from: 'left', trunk: [240, 440], stumps: [[540, 644]], knob: true, name: 'crux1' });
     marks.fruit.push(x + 42);
-    claw(84, 800, SHORT + 8, [[210, 754]], true, 'crux2');
+    claw(84, 800, SHORT + 8, { trunk: [210, 420], stumps: [[520, 600], [674, 754]], knob: true, name: 'crux2' });
     const z = root(60, 260, WET); petal(z[0] + 130, WET);
     gray!.v = { fruit: [{ x: marks.fruit.at(-1)!, up: SHORT + 42 }, ...(easy ? [{ x: f[1] + 45, up: 116 }] : [])], eat: 7 };
     shut(80, 66);
