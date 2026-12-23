@@ -1,0 +1,26 @@
+draw check: 6-83 at q0, upright and sideways, 4 spots each
+[port 15:38:05] 6-83 port 49s 4 spots, 31 counted frames, 53 sites 
+[land 15:38:05] 6-83 land 48s 4 spots, 32 counted frames, 55 sites 
+
+✓ 6-83 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 4.32 (limit 7.5)
+    drawImageCalls 52.00 (limit 400)
+    fillStrokeCalls 9.00 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 0.00 (limit 32)
+✓ 6-83 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 3.76 (limit 7.5)
+    drawImageCalls 58.00 (limit 400)
+    fillStrokeCalls 9.00 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 0.00 (limit 32)
+
+played 2 of 2 asked (scenario x orientation)
+
+PASS (88 s; raw results in /tmp/drawcheck-rKYopv)

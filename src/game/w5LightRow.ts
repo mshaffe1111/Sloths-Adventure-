@@ -10,7 +10,7 @@
  */
 
 /** the moods that are built (a row naming any other is refused) */
-export type LightMood = 'gold' | 'dusk' | 'lamps' | 'hall' | 'clearing' | 'late' | 'evening' | 'moon' | 'candles';
+export type LightMood = 'gold' | 'dusk' | 'lamps' | 'hall' | 'evening' | 'moon' | 'candles';
 
 export interface LightStop {
   x: number;
@@ -37,11 +37,11 @@ export const LIGHT = {
 } as const;
 
 /**
- * a mood's painted backdrop (paintedBackdrops.ts strip set), the ONE place it is named. `hall` (5-6, the tea hour) stands in the lamps' own
- * trees under a honey sky (tools/art/w5/tea.py), `candles` (5-9, the last light) in its own deep violet (tools/art/w5/candles.py); both stood in one twilight, and looked one level
+ * a mood's painted backdrop (paintedBackdrops.ts strip set), the ONE place it is named. `hall` and `candles` are STAND-INS until their own
+ * strips are painted (reference/art/w5-light/STRIPS-HALL-CANDLES.md: 'w5hall', 'w5candles'): the new set's name goes here and nothing else
  */
 export const LIGHT_STEM: Record<LightMood, string> = {
-  gold: 'w5', dusk: 'w5dusk1', lamps: 'w5dusk2', evening: 'w5twi2', moon: 'w5night', hall: 'w5tea', clearing: 'w5tea', late: 'w5tea', candles: 'w5candles',
+  gold: 'w5', dusk: 'w5dusk1', lamps: 'w5dusk2', evening: 'w5twi2', moon: 'w5night', hall: 'w5twi2', candles: 'w5twi2',
 };
 
 /**
@@ -52,13 +52,6 @@ export const LIGHT_STEM: Record<LightMood, string> = {
  * Behind them are the same hills painted twice, under an open sky (w5high1, w5high2: tools/art/w5/highfar.py, paintedBackdrops.ts TREES_OF).
  */
 export type LightBy = 'height';
-/** THE TEA HOUR'S THREE STRETCHES (the lead, 12-23, 5-6): `hall` the forest, `clearing` the same hour with its trees away (the open sky and the hills), `late` the
- *  forest again with dusk down. The forest ENDS at the clearing's stop and begins again at the next, each between two of its trees, by the place he is at (scenery.ts):
- *  thinned out all at once, the trees stood round him as ghosts (the lead and READ-2: a near tree is there or not there, never half). The clearings of a row, [from, to] */
-const CLEAR: Partial<Record<LightMood, 1>> = { clearing: 1 };
-export const clearings = (row: readonly LightStop[]): Array<[number, number]> => row.flatMap((q, i) => (CLEAR[q.mood] ? [[i ? q.x : -Infinity, row[i + 1]?.x ?? Infinity] as [number, number]] : []));
-/** a row whose moods all stand in ONE forest: one light comes over the other where he walks, as by height, and no tree passes for the next forest to begin */
-export const oneForest = (row: readonly LightStop[], by?: LightBy): boolean => !!by || (row.length > 1 && row.every((q) => LIGHT_STEM[q.mood] === LIGHT_STEM[row[0].mood]));
 export const RISE = {
   over: 1200, min: 700, settle: 300,
   /** at a stop its painting is wholly in, and the one before it is let go there and then. Falling back under it by this share of its passage
