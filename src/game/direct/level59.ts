@@ -68,7 +68,7 @@ function oneFloor(beats: Beat[]): void {
 }
 
 /** `only`: just these rooms, one after the other, between a plain foot and a plain top (how a room is played on its own) */
-export function build59(s: Setting, only?: readonly string[]): Built59 {
+export function build59(s: Setting, only?: readonly string[], joined = true): Built59 {
   const beats: Beat[] = [], rooms: Array<{ name: string; x0: number; x1: number }> = [];
   const W = WELL, way: Built59['way'] = [];
   /** the room before has laid this one's near floor */
@@ -203,7 +203,8 @@ export function build59(s: Setting, only?: readonly string[]): Built59 {
   by([6270, 3309], [6110, 3309]);
   way.push({ x: 6110, y: y(3479), rope: true });
   by([6190, 3479], [W.exit, 3479]);
-  oneFloor(beats);
+  // (`joined` false: every room's floors its own, as the rooms lay them: w5ReachPieces.test.ts plants the rooms' lesson on that)
+  if (joined) oneFloor(beats);
   // (Easy: a heart at every flag, on the far side of any petal there: the lead, 12-22)
   if (s === 'easy') for (const b of beats) if (b.flags) b.hearts = b.flags.map((q) => ({ x: q.x + ([46, -46, 70, -70, 100].find((k) => beats.every((o) => !(o.petals ?? []).some((r) => Math.abs(r.x - q.x - k) < 60 && Math.abs(r.floor - q.floor) < 60)) && beats.some((o) => (o.floors ?? []).some((f) => Math.abs(f.y - q.floor) < 1 && q.x + k > f.x0 + 20 && q.x + k < f.x1 - 20))) ?? 46), floor: q.floor }));
   return { layout: { width: W.width, height: W.height, spawn: { x: W.spawn, floor: W.foot }, exit: { x: W.exit, floor: y(3479) }, light: [{ x: 0, mood: 'candles' }], beats }, rooms, way };
