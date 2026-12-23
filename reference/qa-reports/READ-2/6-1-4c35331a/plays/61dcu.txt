@@ -1,0 +1,23 @@
+{"stage":"6-1","bot":"child","setting":"normal","orient":"upright","wall":363,"end":"shrine","g":237.6,"x":27914,"exitX":27950,"lost":[],"hits":0,"rescues":0,"taps":22,"cardTaps":6,"pageErrors":0,"consoleErrors":0,"err":"","plats":[119,119],"endText":"STAGE CLEARED! Stage 6-1 · The Root Maze Normal NEW MEDALS Slow and steady! The sloth way, and it works. TIME 3:58 SCORE 4,550 BEST New! PETALS 36/86 HITS TAKEN"}
+  SAID STORY (Next): The roots of the Deep Mangrove stood up out of the water in a maze, and the sun only got in where they let it.
+  SAID STORY (Next): The water between them lay flat and gray. Rivers are kind when the Heartbloom is open. This one wasn't.
+  SAID STORY (Next): Water that flat has something under it.
+  SAID STORY (Next): Out of the gray, a spear rose, slowly. It turned to look at them. Then it sank again.
+  SAID STORY (Next): Did the water just look at us?
+  SAID STORY (Next): Somebody's holding it.
+  SAID STORY (Next): That's worse, that's so much worse, I'm fine, I've backed up about nine feet, I'm going to stay over here and be fine from a distance!
+  SAID STORY (Next): "Pokey, the Reaver eats lunch at noon. Do NOT meet him at noon." That's all it says. There's no second line. There's a stain.
+  SAID STORY (Next): What time is it?
+  SAID STORY (Next): Noon. It's noon. I can see the sun, right there, straight down through the roots. Pokey, it is directly overhead.
+  SAID 5.4s x340: DotThat's a lunch bell. Why is that a lunch bell.Tap here when you've read it. I'll wait!
+  SAID 30.6s x2498: DotRings first. Then otter. Rings first. I'm learning.
+  SAID 38.3s x3325: DotCan't see the bottom? Somebody's in it.
+  SAID 72.5s x7498: DotSlide down to dive. Let go to float.Skip tips
+  SAID 81.8s x9295: PokeyOh. I'm good at this.
+  SAID 115.3s x13985: DotHe's embarrassed. Don't look at him.
+  SAID 125.3s x14569: DotWatch for rings. Then go.
+  SAID 127.3s x14851: Dot+1Watch for rings. Then go.
+  SAID 128.9s x14923: DotWatch for rings. Then go.
+  SAID 130.6s x15335: DotUp, up, before the mangrove gets ideas.
+  SAID 169.2s x19926: DotI could see the bottom. I can't see the bottom. Out! Out!
+  SAID 229.6s x27647: DotStill nine feet. They're just closer feet now.

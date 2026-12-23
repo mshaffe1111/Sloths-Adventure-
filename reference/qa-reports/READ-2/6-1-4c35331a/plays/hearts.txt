@@ -1,0 +1,7 @@
+6-1 child normal 1: shrine 249.5s lost [] harms 0 softFalls 0 [] rescues 0
+6-1 child normal 2: shrine 240.8s lost [1@x11718,102s 1@x21865,200s] harms 0 softFalls 2 [12243,22248] rescues 0
+6-1 child normal 3: shrine 241.1s lost [1@x14249,118s 1@x14249,121s 1@x15349,129s 1@x24249,218s] harms 0 softFalls 4 [14688,14755,15740,24600] rescues 0
+6-1 kid normal 1: shrine 141.6s lost [1@x21186,110s] harms 0 softFalls 1 [21337] rescues 0
+6-1 kid normal 2: shrine 139.2s lost [1@x15349,80s] harms 0 softFalls 1 [15733] rescues 0
+6-1 kid normal 3: shrine 137.1s lost [1@x14829,74s 1@x24313,122s] harms 1 softFalls 1 [15188] rescues 0
+6-1 child easy 1: shrine 180.2s lost [] harms 0 softFalls 1 [4907] rescues 0
