@@ -1017,6 +1017,8 @@ export class GameEngine {
     get steer(): -1 | 0 | 1 { return e.inputGrace > 0 ? 0 : e.input.state.left ? -1 : e.input.state.right ? 1 : 0; },
     travel: (row) => e.startTravel(row),
     // [/ENG-W6TIDE]
+    driveLight: (id, to) => e.openW?.drive(id, to), // (ENG-W6LEAF)
+    waterLit: (x) => !!e.openW?.litAt(x), // (ENG-W6LEAF)
     kitLights: () => e.kit?.lights() ?? [],
     wantOut: (id) => !!e.wants?.output(id),
     addRope: (r) => {
@@ -1617,7 +1619,7 @@ export class GameEngine {
     // (a false liana is a snake, drawn by its piece (vineSnakePiece.ts): never drawn as a liana)
     this.plainVines = this.vines.filter((v) => !v.kit && !isFalseLiana(v));
     // (a soldiers' hanging line is drawn by its piece, pieces/linePiece.ts: never as a liana)
-    this.drawnVines = this.vines.filter((v) => !isFalseLiana(v) && !v.line);
+    this.drawnVines = this.vines.filter((v) => !isFalseLiana(v) && !v.line && !v.roof);
     this.feel = this.currentStage.feelRoom ? new FeelRoom(this.currentStage.feelRoom, this.vines, !!this.currentStage.pods?.length) : null;
     this.clusters = (this.currentStage.clusters ?? []).map((c) => ({ ...c }));
     this.clustersFreed = 0;
@@ -1693,7 +1695,7 @@ export class GameEngine {
     if (this.paintKit) {
       const painted = paintedPlatforms(this.platforms);
       this.paintedPlats = this.platforms.filter((pl) => !painted.has(pl.id) && !pl.chase && !pl.crown && !pl.art);
-      this.swingVines = this.vines.filter((v) => v.vineType !== 'tree_climb' && !isFalseLiana(v) && !v.line);
+      this.swingVines = this.vines.filter((v) => v.vineType !== 'tree_climb' && !isFalseLiana(v) && !v.line && !v.roof);
       this.protoScene = { brokeAt: new Map(), movedAt: new Map(), pillars: !!this.proto?.w4?.pillarTrunks, ...(this.currentStage.gorge?.faces.length ? { faces: this.currentStage.gorge.faces } : {}) };
       protoArtReady(); // start loading the props
     }
@@ -2704,7 +2706,7 @@ export class GameEngine {
         if (zoneLineWaits(z, this.proto?.hints ?? [], p.x, chimed)) continue;
         // (a dark Dot's carried light runs through never says the "stand still" line: the lamp is its light; dotTips zoneLineHushed)
         // (nor in a bead room's dark: the glow-bead he carries is its light, ENG-BEADLINE)
-        if (zoneLineHushed(z, this.currentStage.lamp, this.beadRoomBoxes())) continue;
+        if (zoneLineHushed(z, this.currentStage.lamp, this.beadRoomBoxes()) || (z.kind === 'dark' && this.pieces.some((q) => q.ownDark))) continue; // (ownDark: ENG-W6LEAF)
         // (ENG-CARDLIFE job 4: ONE card per gust: a lane whose card was the kit's tip about it says no zone line, once the zone line's thing
         //  is already taught on this save (the lead's ruling (B), 12-19 7:55 PM: a first-time teach is never dropped, it teaches how to read
         //  the beat); the next lane of its kind still may)
@@ -3203,7 +3205,7 @@ export class GameEngine {
           if (this.input.state.left) p.facing = -1;
           // the self-swing (physics.ts TIMED): the vine swings itself at a steady height and rhythm; holding a direction only turns
           // him to face the way he will let go, up and down climb, and the only choice is when. A glint shows the sweet spot for letting go.
-          const climb = this.input.state.up ? -1 : this.input.state.down ? 1 : 0;
+          const climb = nearSwingVine.roof?.holds ? 0 : this.input.state.up ? -1 : this.input.state.down ? 1 : 0; // (ENG-W6LEAF: a tug is no climb)
           const hold0 = sw.len;
           const r = swingStep(sw, nearSwingVine, dt, p.facing, climb);
           const sweet = inSweetSpot(sw, p.facing);
@@ -3222,7 +3224,7 @@ export class GameEngine {
           }
           // the glow and its glints say "let go now": the sweet spot, or over a log river only when a let-go now comes down on a log or
           // the bank ahead (letGoCue.ts, R-165.289: 2-4's "Let go when it's under you"); display only, the press is played as above
-          const cue = this.letGoNow(nearSwingVine, sw, p.facing, sweet, sw.len !== hold0);
+          const cue = !nearSwingVine.roof && this.letGoNow(nearSwingVine, sw, p.facing, sweet, sw.len !== hold0); // (ENG-W6LEAF: a vine that hangs still has no moment to show)
           // (it eases in; over a river it goes out the frame the moment passes, never fading over the water: World 1's still fades)
           this.sweetGlow = !cue && this.cueOverRiver ? 0 : this.sweetGlow + ((cue ? 1 : 0) - this.sweetGlow) * Math.min(1, dt * 14);
           this.sweetGlint -= dt;
@@ -3240,8 +3242,11 @@ export class GameEngine {
           nearSwingVine.swingAngle = sw.angle;
         }
 
+        // (ENG-W6LEAF: while its leaf opens, and in the pull together, roofLeaf.ts, the vine keeps him and a flick is a tug; one it kept lets go when it is open)
+        if (nearSwingVine.roof?.go) { nearSwingVine.roof.go = false; this.input.state.jumpPressed = true; }
+        if (nearSwingVine.roof?.holds) { if (this.input.state.jumpPressed) nearSwingVine.roof.tugs++; this.input.state.jumpPressed = false; }
         // (ENG-W5E: a silk line lets go by itself, straight down, and a flick on it only lets go: w5Pads.ts SILK)
-        if (nearSwingVine.slip && this.w5?.web?.letsGo(nearSwingVine, this.input.state.jumpPressed)) {
+        else if (nearSwingVine.slip && this.w5?.web?.letsGo(nearSwingVine, this.input.state.jumpPressed)) {
           Object.assign(p, { isVineSwinging: false, vx: 0, vy: 60, jumpsLeft: 0 });
           this.input.state.jumpPressed = false;
           this.vineCooldownTimer = 0.5;
@@ -8980,7 +8985,7 @@ export class GameEngine {
         collectibles: this.collectibles,
         // (World 5's silk lines are taught by its own tip, in silk words, with the let-go said while he swings: w5Lines.ts w5.silk. The
         // vine lesson's "Flick up into the vine to grab it" came at 5-4's first silk line, QA v198)
-        vines: this.w5 ? (this.lessonVines ??= this.vines.filter((v) => !v.silk)) : this.vines,
+        vines: this.w5 ? (this.lessonVines ??= this.vines.filter((v) => !v.silk)) : this.currentStage.roofLeaves ? (this.lessonVines ??= this.vines.filter((v) => !v.roof)) : this.vines, // (ENG-W6LEAF: a vine that hangs still is not taught as a swing: its level's own words are)
         // (ENG-SWIM: clear water is no gap to hop: the lesson of the gap is not taught at it)
         platforms: this.openW?.asFloors(this.currentStage) ?? this.platforms,
         checkpoints: st.checkpoints ?? [],

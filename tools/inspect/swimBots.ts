@@ -22,6 +22,8 @@ import { CLAW_SKILL } from './clawSkill.ts';
 import { TIDE_TOYS } from '../../src/game/direct/tideHarness.ts'; // [ENG-W6TIDE]
 import { MILL_TOYS } from '../../src/game/direct/millHarness.ts'; // [ENG-W6TIDE]
 import { TIDE_SKILL } from './tideSkill.ts'; // [ENG-W6TIDE]
+import { ROOF_TOYS } from '../../src/game/direct/roofLeafHarness.ts'; // (ENG-W6LEAF)
+import { ROOF_SKILL } from './roofLeafSkill.ts'; // (ENG-W6LEAF: `--noroof`)
 
 const arg = (k: string) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : undefined; };
 const [a, b] = (arg('--seeds') ?? '1-12').split('-').map(Number);
@@ -34,8 +36,9 @@ if (process.argv.includes('--nov')) V_SKILL.on = false;
 if (process.argv.includes('--noclaw')) CLAW_SKILL.on = false; // (the control for the marked roots, clawSkill.ts)
 if (process.argv.includes('--notide')) TIDE_SKILL.on = false; // [ENG-W6TIDE]
 if (arg('--order')) TIDE_SKILL.order = arg('--order')!.split(','); // [ENG-W6TIDE] (the wheels, in this order)
+if (process.argv.includes('--noroof')) ROOF_SKILL.on = false; // (ENG-W6LEAF)
 let lines = 0, passes = 0, clean = 0, backs = 0;
-for (const [id, lay] of [...SWIM_TOYS, ...RINGS_TOYS, ...LIGHT_TOYS, ...V_TOYS, ...TIDE_TOYS, ...MILL_TOYS, [CLAW_ROOT_TOY, clawRootToyLayout] as const, [CLAW_CLIMB_TOY, clawClimbLayout] as const]) {
+for (const [id, lay] of [...SWIM_TOYS, ...RINGS_TOYS, ...LIGHT_TOYS, ...ROOF_TOYS, ...V_TOYS, ...TIDE_TOYS, ...MILL_TOYS, [CLAW_ROOT_TOY, clawRootToyLayout] as const, [CLAW_CLIMB_TOY, clawClimbLayout] as const]) {
   if (only && !only.includes(id)) continue;
   DIRECT_LEVELS[id] = { id, layouts: [{ normal: lay('normal'), easy: lay('easy') }] };
   const sum: Record<string, { runs: number; pass: number; clean: number; times: number[] }> = {};

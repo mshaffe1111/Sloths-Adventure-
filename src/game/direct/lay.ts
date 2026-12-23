@@ -110,6 +110,7 @@ import { deedFaults } from '../teachLines.ts'; // (ENG-W6MUD)
 import { alongFaults, type LookAlongRow } from '../lookAlong.ts'; // [ENG-W6TIDE]
 import { BUCKET, bucketCount, bucketFaults, bucketY, WHEEL, wheelFaults, type BucketLaid, type BucketRow, type WheelLaid, type WheelRow } from '../wheels.ts'; // [ENG-W6TIDE]
 import { deckAt, FLOATS, rowOf, tideFaults, tideMomentNames, topMark, wheelTurned, type TideLaid, type TideRow } from '../tide.ts'; // [ENG-W6TIDE]
+import { lastOf, lightOf, roofFaults, roofMomentNames, vineOf, type InDark, type RoofLeaf, type RoofLeafRow } from '../roofLeaf.ts'; // (ENG-W6LEAF)
 // (ENG-W5D: the feast at bug size)
 import { W5_TEACH } from '../w5Kit.ts'; // (ENG-W5D: DirectLayout.known)
 import { CREAM, feastEmpty, feastFaults, layFeast, newFeastRow, type FeastBeat } from '../w5Feast.ts';
@@ -327,6 +328,7 @@ const MOMENT_NAMERS: ReadonlyArray<(beats: readonly Beat[]) => readonly string[]
   (beats) => (beats.some((b) => b.theV?.length) ? Object.values(V_MOMENTS) : []), // the V: seen, short of him, eating, the burp (theV.ts, ENG-W6A)
   mudMoments, jackMoments, bellMoments, // mud dug through, what it held taken; the jackfruit gone, and come down (softMud.ts, jackfruit.ts, ENG-W6MUD)
   (beats) => [...tideMomentNames(beats.flatMap((b) => b.tides ?? [])), ...beats.flatMap((b) => (b.wheels ?? []).map((w) => wheelTurned(w.id)))], // a water sets off, and rests: 'tide:<id>:0', 'tide:<id>:0:rest' (tide.ts, ENG-W6TIDE)
+  roofMomentNames, // a roof leaf open, shut, stuck, the whole roof open (roofLeaf.ts, ENG-W6LEAF)
 ];
 
 export interface Say { x: number; text: string; /** a water line (ENG-SWIM) or a Claw line (ENG-W6CLAW): it goes once he has done this, and is never said if he did it before (StageHint.does) */ does?: 'swim' | 'dive' | 'leap' | ClawMove; /** a stage's own teach line */ teach?: true; /** the thing it teaches (StageHint.thing: a dotTips.ts FIRST_OF thing, 'chimes'): said once per save on Tips, whichever line comes first */ thing?: string; /** a lesson he needs to pass: a must on every help setting (protoStage.ts StageHint.warn) */ warn?: true; /** a story line, by its speaker ('Butler': the card points at the butler nearest on the screen; none there, it is not said: speaker.ts) */ story?: SayWho; /** only while his feet are in this band of height */ band?: readonly [number, number]; /** and only while he is WEST of this x too (StageHint.beforeX): a line met going west on a loop waits for him there, never fires at a start east of it. Never under `x` */ beforeX?: number; /** a line about one place (a wide gap): it goes, up or waiting, once he stands on the ground EAST of this x (StageHint.passX). Past `x`, and never short of `beforeX` */ passX?: number; /** it waits for this MOMENT too (engine.ts moments; StageHint.on): one this level's rows publish (wantPlay.ts wantMomentNames: `want:<id>:calm`, `want:<id>:collar` ...; the other pieces': MOMENT_NAMERS), its `x` a floor. Checked: a name no row here publishes is an error */ on?: string; /** A HINT AFTER A WHILE (waitLine.ts): said once he has been this many seconds in its place, x to beforeX (added up, however he moves there) ... */ after?: number; /** ... and never once this moment has come (a name as `on`'s) */ unless?: string; /** the wants (ids) this line is ABOUT (GuideLine.about): it is done, up or waiting, when one is calmed. Only when the level says so; checked against this level's want ids */ about?: readonly string[] }
@@ -479,6 +481,10 @@ export interface Beat extends Omit<FeastBeat, 'cloths'>, Omit<RudeBeat, 'cloths'
   /** ONE SLOW LOOK ALONG IT (lookAlong.ts, ENG-W6TIDE): as he stands at this flag the picture travels a stretch once and comes back; a tap or a step ends it.
    *  Checked (alongFaults): a flag or the start there, its speed, and never over 2.6 s there and back */
   lookAlong?: LookAlongRow[];
+  /** THE ROOF LEAF (roofLeaf.ts, ENG-W6LEAF): a vine that folds a leaf in the roof open; its noon clears the gray under it. And WHO SITS IN THE DARK, seen when
+   *  a light falls there. Checked (roofFaults): gray under it, his feet clear of water and floor, a vine he can take, a way out before a heavy one is shut */
+  roofLeaves?: RoofLeafRow[];
+  inDark?: InDark[];
   /** a story find (finds.ts id): hidden by a fern unless it is a note or the snail, by its own kind (as every generated stage lays it) */
   finds?: Array<Spot & { id: string }>;
   /** the giants that walk this beat (gait.ts): move while one walks, be still when it stops */
@@ -1075,6 +1081,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   const theV: VRow[] = []; // (ENG-W6A)
   const digs: Dig[] = [], dotRows: DotRow[] = [], jacks: JackRow[] = [], bells: BellRow[] = []; // (ENG-W6MUD)
   const tides: TideLaid[] = [], wheels: WheelLaid[] = [], buckets: BucketLaid[] = [], lookAlong: LookAlongRow[] = [], thorns: ThornRow[] = []; // [ENG-W6TIDE]
+  const roofs: RoofLeaf[] = [], inDark: InDark[] = []; // (ENG-W6LEAF)
   const slideRockRows: Array<{ x: number; drop?: number; beat: string }> = [];
   let edgeExit: import('../pieces/edgeExitPiece.ts').EdgeExit | undefined;
   const looks: import('../pieces/lookDownPiece.ts').LookRow[] = [];
@@ -1450,6 +1457,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
       platforms.push(digPlatform(r, pid++));
       if (r.holds === 'petal') pick({ type: 'flower', botanicalVariant: 'hibiscus', x: (r.x0 + r.x1) / 2, y: r.kind === 'plug' ? (r.top + r.floor) / 2 : r.floor - 46 });
     }
+    inDark.push(...(b.inDark ?? [])); // (ENG-W6LEAF)
     for (const w of b.water ?? []) {
       water.push({ ...w }); // (its own copy: a tide takes a puddle away, and the next start finds it as it was written; ENG-W6TIDE)
       for (const q of w.roots ?? []) platforms.push({ id: pid++, x: q.x0, y: w.y - q.up, width: q.x1 - q.x0, height: q.up + ROOT_UNDER, type: 'solid', style: 'log', art: 'stilt' } as Platform);
@@ -1724,6 +1732,14 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     ]),
     ...searchFerns.map((q) => ({ what: 'a fern', x0: q.x, x1: q.x, y: q.y })), { what: 'the door', x0: L.exit.x, x1: L.exit.x, y: L.exit.floor },
   ])]; if (bad.length) throw new Error(`direct level ${config.id}: ${bad.join('; ')}`); }
+  // (ENG-W6LEAF: each roof leaf's vine, and its light on the gray row under it, before the water is checked)
+  for (const r of L.beats.flatMap((b) => b.roofLeaves ?? [])) {
+    const i = water.findIndex((w) => w.kind === 'gray' && r.light.x > w.x0 && r.light.x < w.x1), id = vines.reduce((m, v) => Math.max(m, v.id), 0) + 1;
+    const q: RoofLeaf = { ...r, vineId: id, lightId: `roof:${roofs.length}`, last: lastOf(r, water[i]), waterY: water[i]?.y ?? r.vine.foot };
+    vines.push(vineOf(r, id));
+    roofs.push(q);
+    if (i >= 0) water[i] = { ...water[i], lights: [...(water[i].lights ?? []), lightOf(q)] };
+  }
   // (ENG-SWIM: the builder's check on the open water, once every floor and root in it is laid)
   for (const t of tides) t.water = water.push(rowOf(t)) - 1; // [ENG-W6TIDE] (after every other water: a puddle in its own stretch is found first while it is out)
   if (water.length) {
@@ -1769,6 +1785,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     if (bad.length) throw new Error(`direct level ${config.id}: ${bad.join('; ')}`);
   }
   // [/ENG-W6MUD]
+  if (roofs.length || inDark.length) { const bad = roofFaults(roofs, inDark, water, platforms, setting === 'easy'); if (bad.length) throw new Error(`direct level ${config.id}: ${bad.join('; ')}`); } // (ENG-W6LEAF)
   // (the patience spots: their pads, bridges and hidden ledges laid as platforms, then checked against the floors; patienceFaults)
   const patience = patienceRows.length ? layPatience(config.id, patienceRows, platforms, () => pid++, L, config.worldIndex, L.beats.flatMap((b) => (b.finds ?? []).map((f) => f.id))) : [];
   // (a spray is World 4's warm air: the engine's and the level check's, ONE list, as 4-7 lays it)
@@ -1902,6 +1919,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     ...(clawRoots.length ? { clawRoots } : {}), ...(stiltRoots.length ? { stiltRoots } : {}), // (ENG-W6CLAW)
     ...(digs.length ? { softMud: digs } : {}), ...(dotRows.length ? { dotPlaces: dotRows } : {}), ...(jacks.length ? { jackfruit: jacks } : {}), ...(bells.length ? { bells } : {}), // (ENG-W6MUD)
     ...(tides.length ? { tides } : {}), ...(wheels.length ? { wheels } : {}), ...(buckets.length ? { buckets } : {}), ...(lookAlong.length ? { lookAlong } : {}), ...(thorns.length ? { thorns } : {}), // [ENG-W6TIDE]
+    ...(roofs.length ? { roofLeaves: roofs } : {}), ...(inDark.length ? { inDark } : {}), // (ENG-W6LEAF)
     ...(dare ? { dare, ...(dare.steams.length ? { updrafts: [...updrafts, ...dives.map(wakeDraft), ...dare.steams.map(steamDraft)] } : {}) } : {}), // [ENG-W5F]
     ...(fallPrice ? { fallPrice } : {}),
     ...(helpAt !== undefined ? { helpAt } : {}),
