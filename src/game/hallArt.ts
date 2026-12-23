@@ -40,14 +40,16 @@ function piece(c: Ctx, r: HallLaid, s: HallRun, q: Piece) {
   const rides = !!s.ride?.ps.includes(q), kind = rides ? s.ride!.kind : would(r, s.pieces, q).kind, stands = kind === 'up' || kind === 'stuck', x = left(q.c), y = q.g * FH + q.y;
   const shake = s.ride?.q === q && s.ride.ph === 'up' && s.ride.t < HALL.up.shove ? Math.sin(s.t * 80) * 1.3 : q.t > 0.05 ? Math.sin(s.t * 70) * 1.6 : 0;
   c.save(); c.translate(x + shake, y);
-  if (!stands) for (let k = 0; k < 4; k++) if (q.up[k] > 0.5) box(c, PW - 80 + k * 19, -30 * q.up[k] + 4, 16, 34 * q.up[k] + 12, 8, LIGHT, INK);
+  // (it stirs: one finger lifts, whatever it would do)
+  const up = q.up.map((u, k) => Math.max(stands ? 0 : u, k === 1 ? q.stir : 0));
+  for (let k = 0; k < 4; k++) if (up[k] > (stands ? 0.02 : 0.5)) box(c, PW - 80 + k * 19, -30 * up[k] + 4, 16, 34 * up[k] + 12, 8, LIGHT, INK);
   box(c, 1, 0, PW - 2, TH, 15, STONE[q.c % 3], INK);
   if (q.id % 3 === 0) for (let k = 0; k < 3; k++) line(c, [[18 + k * 15, 14], [18 + k * 15, 37]], 3, INK);
   else if (q.id % 3 === 1) { dot(c, PW / 2 - 20, 23, 15, 12, 'rgba(28,32,40,.28)'); line(c, [[PW / 2 - 34, 23], [PW / 2 - 6, 23]], 3, INK); }
   else { c.strokeStyle = INK; c.lineWidth = 3; c.strokeRect(PW / 2 - 46, 12, 34, 22); dot(c, PW / 2 - 29, 23, 5, 5, INK); }
   c.fillStyle = TOP; c.fillRect(10, 0, PW - 20, 5);
   if (kind !== 'stuck') { c.globalAlpha = q.n ? 0.95 : 0.55 + 0.1 * Math.sin(s.t * 2.2 + q.id); c.strokeStyle = GOLD; c.lineWidth = q.n ? 4 : 3; c.beginPath(); c.roundRect(1, 0, PW - 2, TH, 15); c.stroke(); c.globalAlpha = 1; }
-  if (!stands) for (let k = 0; k < 4; k++) if (q.up[k] <= 0.5) box(c, PW - 80 + k * 19, 14 - q.up[k] * 8, 16, 34 * (1 - q.up[k]) + 14, 8, LIGHT, INK);
+  if (!stands) for (let k = 0; k < 4; k++) if (up[k] <= 0.5) box(c, PW - 80 + k * 19, 14 - up[k] * 8, 16, 34 * (1 - up[k]) + 14, 8, LIGHT, INK);
   c.restore();
   for (const d of [-1, 1] as const) {
     const hx = d > 0 ? x + PW - 2 : x + 2;

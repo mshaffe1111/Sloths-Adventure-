@@ -51,7 +51,7 @@ export class HallPiece implements StagePiece {
     const way = hisWay(r, s, x), stands = p.grounded && way !== null && Math.abs(p.y - r.y - way) < 8, hops = this.stood && !p.grounded && p.vy < -100;
     this.stood = stands;
     const on = s.ride?.q ?? null, was = on ? on.g * HALL.floor + on.y : 0, rode = !!s.ride;
-    for (const what of stepHall(r, s, dt, { x, stands, moves: Math.abs(p.vx) > 20, hops })) this.heard(what, k, host);
+    for (const what of stepHall(r, s, dt, { x, stands, moves: Math.abs(p.vx) > 20, hops, easy: host.easy })) this.heard(what, k, host);
     // the pieces to where they are now, and him with the one he rides, on his feet or in a hop
     s.pieces.forEach((q, i) => { this.plats[k][i].y = r.y + q.g * HALL.floor + q.y; });
     if (on) p.y += on.g * HALL.floor + on.y - was;

@@ -10,7 +10,7 @@ import { readFileSync } from 'node:fs';
 import { GameEngine } from './engine.ts';
 import { chairToy } from './direct/chairsToy.ts';
 import { HALL3, HALL3_TOY, hall3ToyLayout, HALL6, HALL6_TOY, hall6ToyLayout, PLACE } from './direct/hallHarness.ts';
-import { HALL, colAt, hallFaults, hisPiece, hisWay, left, wayAt, wide, would, type HallRow, type HallRun, type Piece } from './hall.ts';
+import { HALL, colAt, hallFaults, hisPiece, hisWay, left, walkRun, wayAt, wayOut, wide, would, type HallRow, type HallRun, type Piece } from './hall.ts';
 import type { HallPiece } from './pieces/hallPiece.ts';
 import type { RealPlay } from './realPlay.ts';
 
@@ -19,7 +19,8 @@ const ROWS: Record<string, HallRow> = {
   6: HALL6,
   8: { floors: 4, cols: [[0, 2], [1, 3], [0, 2]], solid: [[1, 2]], hands: ['L1', 'L2', 'L3', 'R1', 'R3'], in: [1, 0], out: [1, 3] },
 };
-const piece = (id: number, c: number, g: number): Piece => ({ id, c, g, y: 0, n: 0, t: 0, armed: true, hold: null, glow: 9, reach: 0, grab: [0, 0], up: [0, 0, 0, 0], legs: [0, 0, 0, 0] });
+ROWS[7] = { floors: 4, cols: [[1], [2], [1]], solid: [[0, 0], [1, 0], [0, 3], [1, 3], [2, 2]], in: [-1, 1], out: [-1, 0] };
+const piece = (id: number, c: number, g: number): Piece => ({ id, c, g, y: 0, n: 0, t: 0, armed: true, hold: null, glow: 9, reach: 0, grab: [0, 0], up: [0, 0, 0, 0], legs: [0, 0, 0, 0], stir: 0 });
 
 test("the rule is the gray page's, for every piece in every place halls 3, 6 and 8 can be in: which way, who goes along, and every hand", () => {
   const book = JSON.parse(readFileSync(new URL('./hall.book.json', import.meta.url), 'utf8')) as Record<string, Array<[string, number, number, string, string, string]>>;
@@ -32,6 +33,19 @@ test("the rule is the gray page's, for every piece in every place halls 3, 6 and
   assert.equal(n, 722);
 });
 
+test("the next piece is DIRECT-54's, from every place in his table: which one, up or down, how many rides are left, and that he can walk to it", () => {
+  const book = JSON.parse(readFileSync(new URL('./hall.next.json', import.meta.url), 'utf8')) as Record<string, Record<string, [string, number, string, number] | null>>;
+  let n = 0;
+  for (const [k, list] of Object.entries(book)) for (const [key, want] of Object.entries(list)) {
+    const [, places, g, at] = /^(.*) floor (\d) at (\d)$/.exec(key)!, r = ROWS[k], ps = places.split('|').flatMap((a, c) => a.split(',').filter(Boolean).map((f) => piece(0, c, Number(f))));
+    const o = wayOut(r, ps, Number(g), Number(at) * (HALL.piece + HALL.ledge) + HALL.ledge / 2)!, q = ps.find((u) => u.c === o.next && u.g === Number(g));
+    assert.deepEqual(q ? ['ABC'[q.c], q.g, would(r, ps, q).kind, o.rides] : null, want, `hall ${k}, ${key}`);
+    if (q) { const [a, b] = walkRun(r, ps, q.g, Number(at) * (HALL.piece + HALL.ledge) + HALL.ledge / 2); assert.ok(q.c >= a && q.c < b, `hall ${k}, ${key}: he can't walk to it`); }
+    n++;
+  }
+  assert.equal(n, 61);
+});
+
 interface Toy { sim: RealPlay; h: HallPiece; r: HallRow; s: () => HallRun; x: () => number; y: () => number }
 const TOYS = { 3: [HALL3_TOY, hall3ToyLayout, HALL3], 6: [HALL6_TOY, hall6ToyLayout, HALL6] } as const;
 function toy(setting: 'normal' | 'easy' = 'normal', hall: 3 | 6 = 3): Toy {
@@ -39,43 +53,17 @@ function toy(setting: 'normal' | 'easy' = 'normal', hall: 3 | 6 = 3): Toy {
   return { sim, h, r, s: () => h.runs[0], x: () => sim.p.x - PLACE.x, y: () => sim.p.y - PLACE.y };
 }
 const isOut = (t: Toy) => (t.sim.e as unknown as { exitTotemReached: boolean }).exitTotemReached;
-/** the columns he can walk between on floor g from x: [first, last + 1] of a run with no hole in it (0 and cols.length: he can walk out at that side) */
-function run(r: HallRow, ps: readonly Piece[], g: number, x: number): [number, number] {
-  const has = (k: number) => r.solid.some((q) => q[0] === k && q[1] === g) || ps.some((q) => q.c === k && q.g === g), ledge = Math.max(0, Math.min(r.cols.length, Math.round((x - HALL.ledge / 2) / (HALL.piece + HALL.ledge))));
-  const k = colAt(r, x), from = k >= 0 && has(k) ? k : ledge;
-  let a = from, b = from;
-  while (a > 0 && has(a - 1)) a--;
-  while (b < r.cols.length && has(b)) b++;
-  return [a, b];
-}
-/** which piece to go on next (its column), 'out' when the way out is open; null: no way at all */
-function next(r: HallRow, ps0: readonly Piece[], g0: number, x0: number): number | 'out' | null {
-  const seen = new Set<string>(), todo: Array<{ ps: Piece[]; g: number; x: number; first: number | null }> = [{ ps: ps0.map((q) => ({ ...q })), g: g0, x: x0, first: null }];
-  while (todo.length) {
-    const { ps, g, x, first } = todo.shift()!, [a, b] = run(r, ps, g, x), key = `${ps.map((q) => `${q.c}${q.g}`).sort()} ${g} ${a}`;
-    if (seen.has(key)) continue;
-    seen.add(key);
-    if (g === r.out[1] && (r.out[0] < 0 ? a === 0 : b === r.cols.length)) return first ?? 'out';
-    for (const q of ps) if (q.g === g && q.c >= a && q.c < b) {
-      const w = would(r, ps, q);
-      if (w.kind !== 'down' && w.kind !== 'up') continue;
-      const by = w.kind === 'down' ? 1 : -1;
-      todo.push({ ps: ps.map((o) => (w.ps.includes(o) ? { ...o, g: o.g + by } : { ...o })), g: g + by, x: left(q.c) + 95, first: first ?? q.c });
-    }
-  }
-  return null;
-}
 /** a hand that knows: on to the next piece with the three behind him, stand, hop if it lies still; then out */
 function good(t: Toy): Record<string, boolean> {
   const s = t.s(), x = t.x(), p = t.sim.p;
   if (!p.grounded) return { jump: true };
   if (s.ride) return {};
-  const go = (to: number) => ({ right: x < to - 4, left: x > to + 4 }), k = next(t.r, s.pieces, s.g, x), [a, b] = run(t.r, s.pieces, s.g, x);
+  const go = (to: number) => ({ right: x < to - 4, left: x > to + 4 }), out = wayOut(t.r, s.pieces, s.g, x), k = out?.next ?? null, [a, b] = walkRun(t.r, s.pieces, s.g, x);
   // (over a hole from them: back to them, through it if need be)
-  const them = s.three[0].x, [c, d] = run(t.r, s.pieces, s.g, them);
+  const them = s.three[0].x, [c, d] = walkRun(t.r, s.pieces, s.g, them);
   if (c !== a || d !== b) return go(them);
-  if (k === 'out') return t.r.out[0] < 0 ? { left: true } : { right: true };
-  assert.ok(k !== null, 'no way out from here');
+  assert.ok(out, 'no way out from here');
+  if (k === null) return t.r.out[0] < 0 ? { left: true } : { right: true };
   const on = hisPiece(t.r, s, x);
   const to = left(k) + 95 + (them < left(k) + 95 ? 12 : -12);
   if (on?.c === k && Math.abs(x - to) <= 8 && Math.abs(p.vx) < 20) return s.three.every((q) => colAt(t.r, q.x) === k && !q.goes) && (!on.armed || s.first === k) ? { press: true, jump: true } : {};
@@ -110,9 +98,9 @@ function watch(t: Toy, note: string) {
     const way = hisWay(r, s, t.x());
     const falls = way === null || (!s.ride && (t.y() > way + 24 || (!p.grounded && t.y() > way && wayAt(r, s, t.x()) === null)));
     gone = falls ? gone + 1 : 0;
-    // (through a hole: back beside them in a moment. The most a hop over one and the fall last: 1.6 s)
-    assert.ok(gone < 48, `${at}: he is off their floor for ${(gone / 30).toFixed(1)} s, at ${t.x().toFixed(0)}, ${t.y().toFixed(0)}`);
-    const all = s.three.map((q) => String(run(r, s.pieces, s.g, q.x)));
+    // (through a hole: back beside them in a moment. The most two hops over one and the fall last: under 2.5 s)
+    assert.ok(gone < 75, `${at}: he is off their floor for ${(gone / 30).toFixed(1)} s, at ${t.x().toFixed(0)}, ${t.y().toFixed(0)}`);
+    const all = s.three.map((q) => String(walkRun(r, s.pieces, s.g, q.x)));
     assert.ok(new Set(all).size === 1, `${at}: a hole parts the three, ${all}`);
     if (falls) { hx = t.x(); return; }
     if (p.grounded) assert.ok(Math.abs(t.y() - way) < 8, `${at}: he stands at ${t.y().toFixed(0)}, their floor is at ${way.toFixed(0)}, x ${t.x().toFixed(0)}`);
@@ -241,7 +229,7 @@ for (const hall of [3, 6] as const) test(`hall ${hall}, ${PLAYS} hands that try 
     else {
       // he stands still: within five seconds they are at his heels, or at the edge of a hole looking at him, or they ride with him
       for (let i = 0; i < 150 || (t.s().ride && i < 400); i++) { t.sim.frame({}); see(); }
-      const s = t.s(), hole = String(run(t.r, s.pieces, s.g, t.x())) !== String(run(t.r, s.pieces, s.g, s.three[0].x));
+      const s = t.s(), hole = String(walkRun(t.r, s.pieces, s.g, t.x())) !== String(walkRun(t.r, s.pieces, s.g, s.three[0].x));
       // (with his toes over a hole's edge: they keep 20 px further back from it)
       const near = wayAt(t.r, s, t.x()) === null ? 136 : 116;
       for (const q of s.three) assert.ok(hole || Math.abs(q.x - t.x()) < near, `hand ${k}: a sentry is left at ${q.x.toFixed(0)}, he stands at ${t.x().toFixed(0)}`);
@@ -279,6 +267,29 @@ for (const setting of ['normal', 'easy'] as const) test(`hall 6, ${setting}: the
   console.log(`  ${setting}: rides ${t.s().rides.map((q) => `${'ABC'[q.c]} ${q.kind}`)}, out at ${t.sim.t.toFixed(1)} s, longest standing ${Math.max(...stood).toFixed(1)} s, petals ${t.h.caught}`);
   assert.ok(Math.max(...stood) < 4);
   assert.equal(t.h.caught, 3);
+});
+
+for (const setting of ['normal', 'easy'] as const) test(`the right one stirs, ${setting}: only after ${HALL.stirs[setting === 'easy' ? 'easy' : 'after']} wrong ride(s) in the same place, only the next piece, only while he is not on it`, () => {
+  const t = toy(setting, 6), see = watch(t, 'stirs'), need = HALL.stirs[setting === 'easy' ? 'easy' : 'after'];
+  const until = (f: () => boolean, pad: () => Record<string, boolean>, cap = 25) => { const from = t.sim.t; while (!f()) { t.sim.frame(pad()); see(); assert.ok(t.sim.t - from < cap, `${t.sim.t}`); } };
+  const still = () => !t.s().ride && t.sim.p.grounded;
+  // down with A, hand in hand with B; and up again with A by a hop, which is the wrong one from there
+  for (let k = 1; k <= need; k++) {
+    until(() => t.s().rides.length === 2 * k - 1, () => good(t));
+    assert.equal(t.s().stirs, null, `before the ${k}. wrong one`);
+    for (let i = 0; i < 40; i++) { t.sim.frame({}); see(); }
+    t.sim.frame({ press: true, jump: true });
+    until(() => t.s().rides.length === 2 * k, () => ({}));
+  }
+  assert.deepEqual([...new Set(t.s().rides.map((q) => `${q.c}${q.kind}`))], ['0down', '0up']);
+  // down once more: now B, beside him, lifts a finger; not A, on which he stands
+  until(() => t.s().rides.length === 2 * need + 1, () => good(t));
+  let most = 0, times = 0, was = 0;
+  for (let i = 0; i < 240; i++) { t.sim.frame({}); see(); const q = t.s().pieces, b = q.find((u) => u.c === 1)!.stir; most = Math.max(most, b); if (b > 0.5 && was <= 0.5) times++; was = b; assert.ok(q.every((u) => u.c === 1 || u.stir < 0.01)); }
+  assert.equal(t.s().stirs, 1); assert.ok(most > 0.9 && times >= 3 && times <= 4, `${most}, ${times}`);
+  // on it, it counts him with its fingers instead; and once it has gone nothing stirs
+  until(() => !!t.s().ride, () => good(t)); assert.equal(t.s().stirs, null);
+  until(still, () => ({})); t.sim.frame({}); assert.equal(t.s().stirs, null);
 });
 
 test('a hall written wrong says so', () => {
