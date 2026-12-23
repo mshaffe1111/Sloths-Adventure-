@@ -1,5 +1,28 @@
-# 7-1's two hardest beats, in gray (ENG-STEPFOOT, 12-23)
+# 7-1's nine beats, in gray (ENG-STEPFOOT, 12-23)
 
+**DO NOT MERGE THE BRANCH t-eng-stepfoot WHOLE.** Its tree is World 7's toy; the merges on it only make World 6's commits reachable, and a whole merge would drop 47 of World 6's files (DIRECT-58 found it). Take single commits by hash. For World 7, in this order, on t-eng-w7face's 7e569b327: `53b14502d`, `4a13f8db8`, `1c17d3c0c` (719fd1186 is in it already).
+
+## Beats 1 to 7 (1c17d3c0c), added in the evening
+Pictures: `beat-1.jpg` (start, on the toe, the eye, the yawn, open, going in) and `beats-2-to-7.jpg`. On the toy page: *From the first door*; out of the seventh he goes straight on into the eighth. Dev build: `window.__play('7-88')`. Rows and every x: `src/game/direct/openDoorHarness.ts` (SEVEN).
+
+| Beat | What it does now | Child's hand, Normal: least time to spare at the gate, of 40 plays |
+|---|---|---|
+| 1 | The toe gives 5 px, nothing happens for a breath (2.0 s, Easy 2.5), one eye, a second later the yawn, 0.9 s. It stays open. The view holds him, the petal and the whole face from the start, so treading on the toe moves nothing | no gate |
+| 2 | Face on a block, three pillars, gate 300 on | 3.9 s |
+| 3, 4 | One tile over a step of 40; then four in a row over a shaft that leads back up | no gate |
+| 5 | Gate 700 on, one hop | 2.7 s |
+| 6 | Near gate, then the far one | 1.8 s, 1.3 s |
+| 7 | He must cross the tile, or it stays shut; it opens for good | no hurry |
+
+All three hands, both settings, 40 plays each: 240 of 240 to the end, nobody hurt, 36 to 41 s for the seven. **They know the way and look for nothing**, so a real child has less to spare than the table says.
+
+**Changed from the plan, for DIRECT-62:** he starts BETWEEN the petal and the toe, or he would have picked the petal up on his way in and nothing would call him back. If he runs farther than 520 px from the door while it says nothing, its eye waits till he is near again: else nobody sees it upright.
+
+**Found by flying it:** a stone over a gate that is wider than the gate lets him up behind its edge and through (gate 2 and both of beat 6). The lay refuses such a stone now. On Easy the engine's landing help also nudged him on to a shut gate's hidden top; it now asks for room there first, as the lip's hoist always did. That second one is a line in `engine.ts`, so it touches every level. After both: 0 of 27,120 tries pass a gate of the seven unasked. Beat 8's gate, as published this afternoon, was never open to it: 0 of 9,744.
+
+**Rough or missing:** the toe looks like a plate more than a toe; the far face of beat 5 is not there; only one line of words, and only on the toy page. No person has played it.
+
+## Beats 8 and 9
 DIRECT-62's plan (`reference/design/v2/w7-1-plan.md`, t-direct-62), laid as a toy: beat 8, the gate nobody reaches, and beat 9, the hard room. No paint, no words but one line.
 
 **Play it:** `python3 tools/testlink/build.py --toy cracks`, then open `tools/testlink/dist-toy-cracks/index.html` through any small web server. Top left: the setting, *The hard room* to start at its flag, the sound, and *Plays*, where each play is written down in lines.
