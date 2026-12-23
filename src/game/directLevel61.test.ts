@@ -21,7 +21,7 @@ import { setDifficulty } from './difficulty.ts';
 import { RealPlay } from './realPlay.ts';
 import { PORTRAIT_VIEW_W } from './cameraFollow.ts';
 import { DOUBLE_RISE } from './physics.ts';
-import { highOf, HIM, RINGS_SEEN, ringsTimes, RISERS, SEE } from './ringsUp.ts';
+import { highOf, HIM, ringsTimes, RISERS, SEE } from './ringsUp.ts';
 import { SITTER_SEEN } from './basketRow.ts';
 import { GRAY_UNDER, MUD, mudStart, mudStep } from './openWater.ts';
 
@@ -47,7 +47,7 @@ test('its row, journal and clue as the lead gave them; the words verbatim, each 
   }
   for (const s of SETTINGS) {
     assert.deepEqual(all(s, 'says').map((q) => [q.text, q.story ?? null, q.on ?? q.does ?? null]), [
-      [WORDS.bell, 'Dot', null], [WORDS.rings, 'Dot', RINGS_SEEN], [WORDS.gray, null, null], [WORDS.swim, null, 'swim'], [WORDS.dive, null, 'dive'], [WORDS.good, 'Pokey', null], [WORDS.leap, null, 'leap'], [WORDS.sat, 'Dot', SITTER_SEEN], [WORDS.mud, 'Dot', null], [WORDS.feet, 'Dot', null]]);
+      [WORDS.bell, 'Dot', null], [WORDS.gray, null, null], [WORDS.rings, 'Dot', null], [WORDS.swim, null, 'swim'], [WORDS.dive, null, 'dive'], [WORDS.good, 'Pokey', null], [WORDS.leap, null, 'leap'], [WORDS.sat, 'Dot', SITTER_SEEN], [WORDS.mud, 'Dot', null], [WORDS.feet, 'Dot', null]]);
     assert.equal(JSON.stringify(generateStage(cfg(), s)), JSON.stringify(layDirect(cfg(), L(s), s)), `${s}: the loader changed what the file placed`);
   }
 });
