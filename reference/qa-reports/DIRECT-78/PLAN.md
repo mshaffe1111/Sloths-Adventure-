@@ -1,3 +1,5 @@
+**OUT since 3:21 PM, 12-23: Matt picked Castlevania III. The plan now is `PLAN-TWO-WAYS.md`. This page stays only for the ring, in case it is wanted elsewhere.**
+
 # 7-8 "THE UPPER TEMPLE": the plan (DIRECT-54, Wed 12-23). ANSWERED by the lead, 2:30 PM; paper until Matt picks World 7
 
 **Ruled at 2:30 PM:** the storey below swings its floor under him, on both settings, and he SEES it swing: the temple catches him. A miss is one storey, never two. Sideways a quarter wider: yes for the toy, decided on the picture. The lit door must read on the lowest phone too, so **the floor's patch lights up first, and brighter than the door**: it is what is always in view. The cost of storeys at different angles is measured before any art (ENG-W7DIG). Whether there is a second tower at all is Matt's pick.
