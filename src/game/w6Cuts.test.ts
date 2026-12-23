@@ -6,6 +6,9 @@ import { barkOf, marksOf, W6_MARKS, W6_TRUNK } from './w6TrunkArt.ts';
 import { sandClear, UNDER_FROM, WATER_FRAMES } from './openWaterArt.ts';
 import { bedsOf, fitBeds } from './pieces/openWaterPiece.ts';
 import { drawMurk, murkBehind, murkShut } from './tideArt.ts';
+import { bankOpen, groundBanks } from './protoArt.ts';
+import { setSkyHour } from './skyHours.ts';
+import type { Platform } from './types.ts';
 
 test('the trunk\'s bark: an odd number of lengths at any height, so the last meets the foot as it is painted, and none pulled past recognising', () => {
   const one = W6_TRUNK.foot - W6_TRUNK.cap;
@@ -85,4 +88,19 @@ test('gray under the clear part of a water: behind the ground it runs on in unde
     for (const x of [r.x0 - 40, 1300, r.x1 + 40]) assert.ok(low(behind, x) > bed, 'and behind, it goes down past it');
     assert.ok(murkShut(clear) < bed - 24, 'no sand is drawn there');
   } finally { g.document = was; }
+});
+
+test('a step with something hanging clear over its end has an open end there, its own painted one (6-4: its band ran on past it and stopped on a cut, half a stump with it); hanging down to it, closed; and in a level with no hour of its own as it was', () => {
+  const at = (hang: number) => {
+    const b = [[150, 1345, 55, 355], [205, 1390, 1021, 310], [206, 1208, 120, hang]].map(([x, y, width, height], id) => ({ id, x, y, width, height, type: 'solid', style: 'log' })) as never as Platform[], banks = groundBanks(b);
+    return bankOpen(banks.find((p) => p.y === 1345)!, banks)!.open.right;
+  };
+  try {
+    setSkyHour('w6copper');
+    assert.equal(at(90), true, 'clear over it');
+    assert.equal(at(136), false, 'down to a hand over it');
+    assert.equal(at(400), false, 'past it, a wall beside it');
+    setSkyHour(null);
+    assert.equal(at(90), false, 'the worlds with no hour');
+  } finally { setSkyHour(null); }
 });
