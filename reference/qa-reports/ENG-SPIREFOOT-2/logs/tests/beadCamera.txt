@@ -1,0 +1,23 @@
+TAP version 13
+# Subtest: P7 normal: for every throw the bots make on the bead hall, the landed bead, the ledge it lit and Pokey are in view, upright and sideways
+ok 1 - P7 normal: for every throw the bots make on the bead hall, the landed bead, the ledge it lit and Pokey are in view, upright and sideways
+  ---
+  duration_ms: 8523.346526
+  type: 'test'
+  ...
+# Subtest: P7 easy: for every throw the bots make on the bead hall, the landed bead, the ledge it lit and Pokey are in view, upright and sideways
+ok 2 - P7 easy: for every throw the bots make on the bead hall, the landed bead, the ledge it lit and Pokey are in view, upright and sideways
+  ---
+  duration_ms: 6212.226081
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 18079.490573
+EXIT 0

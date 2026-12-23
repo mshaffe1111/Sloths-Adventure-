@@ -14,7 +14,7 @@ import {
   touchesCake, trayAt, W5_TEACH, onScreen, SPIDER5, SEAMSTRESS, type ButlerState, type CocoonState,
   type GateState, type SoftSpan, type SoftState, type ViewBox, type W5Extras, WOBBLE,
 } from './w5Kit.ts';
-import { propPiece, CARVING_HIGH, cocoonStop, FIREFLY, fireflyAt, HOP_PROP, newTrolley, SHY, SOFT_SINK, stepShy, onRest, seatOpen, seatOut, stepTrolley, STUMP, stumpPetalAt, stumpSpot, TROLLEY, trolleyHomeX, trolleySeat, type HopPropKind, type SwayBloom, type Trolley, type TrolleyState } from './w5Kit.ts';
+import { propPiece, CARVING_HIGH, cocoonStop, FIREFLY, fireflyAt, HOP_PROP, newTrolley, SHY, SOFT_SINK, stepShy, seatOpen, seatOut, stepTrolley, STUMP, stumpPetalAt, stumpSpot, TROLLEY, trolleyHomeX, trolleySeat, type HopPropKind, type SwayBloom, type Trolley, type TrolleyState } from './w5Kit.ts';
 import { butlerFaces, cupRock, pourerFace, propSpan, type HopProp, type ShyState } from './w5Kit.ts'; // ENG-W5T
 import type { GuideW5 } from './dotGuideView.ts'; // ENG-W5T
 import { drawFigure, warmFigure } from './figuresLook.ts'; // ENG-W5T
@@ -30,7 +30,6 @@ import { FLICKER_CLIPS } from './flickerClips.ts';
 import { FLICKER_ANIM_FPS, FLICKER_ANIM_H, FLICKER_SEQ } from './flickerAnimData.ts';
 import { full, isStill, newPatience, onSpot, stepPatience, type PatienceSpot, type PatienceState } from './patience.ts';
 import { heroFeet, heroMid } from './heroPoint.ts';
-import { W5_POUCH } from './w5Lines.ts';
 import { readMs } from './dotGuide.ts';
 import {
   carvingBox, drawBlossom, drawButler, drawCake, drawCard, drawCarving, drawChair, drawCocoon, drawDoily, drawFern, drawFlyingTray, drawOrchid,
@@ -51,7 +50,7 @@ import type { Collectible, Enemy, Platform, PlayerState as Player, Vine } from '
 import { FONT_UI } from './fonts.ts';
 // (ENG-W5E: the musical web)
 import { W5Pads, type PadsHost } from './w5Pads.ts';
-import { drawPadsBack, drawPadsFront } from './w5PadsLook.ts';
+import { bankVeils, drawPadsAir, drawPadsBack, drawPadsFront, type Veil } from './w5PadsLook.ts';
 import type { LessonPlace } from './dotGuide.ts';
 // (ENG-W5D: the feast at bug size)
 import { FeastPlay } from './w5Feast.ts';
@@ -380,6 +379,12 @@ export class W5Play {
   }
 
   // ── ENG-LIGHT ──
+  /** the light the backdrop shows now (scenery.ts lightSeen, each frame drawn; null: none of its pictures are in, or nothing is drawn) */
+  lightSeen: ReturnType<typeof lightMix> | null = null;
+  /** the light all that is drawn in its colours takes: the backdrop's own, never ahead of it */
+  get lightDrawn(): ReturnType<typeof lightMix> | null {
+    return this.lightView && (this.lightSeen ?? this.lightView);
+  }
   /** the light shown now (the two moods, how far between, and which stops' backdrops to hold); null on a stage with no light row */
   get lightView(): (ReturnType<typeof lightMix> & { s: number; pair: number; two: boolean; rise?: boolean }) | null {
     const row = this.w5.light;
@@ -593,7 +598,6 @@ export class W5Play {
       this.pendingTip = null;
       h.tip(pt.key, pt.text, pt.seconds);
     }
-    this.stepRest(h, dt);
     this.enemies = h.enemies;
     this.player = p;
     // back at a flag (or placed there): a fresh start, no silk carried over
@@ -821,9 +825,6 @@ export class W5Play {
 
     // the humming threads: a touch makes it hum, and the spiders that hear it turn and come
     const alarms = new Set<number>();
-    // (while 5-5's pouch scene plays, the garden holds its breath: no spider rouses and a hum calls none, so the scene is never read
-    // over a fight. QA, v198: he took two or three hits reading it as he went on)
-    const hush = this.restPlaying(h.t);
     (w5.threads ?? []).forEach((th, i) => {
       if (ahead(th.x0, th.y, 520)) h.tip(said(W5_TEACH.thread), W5_TEACH.thread, 3.8, undefined, { x0: Math.min(th.x0, th.x1), x1: Math.max(th.x0, th.x1), y: th.y });
       if (h.t - this.threadAt[i] < THREAD.cool || !threadTouched(th, p.x, p.y, !!p.ducking)) return;
@@ -831,7 +832,7 @@ export class W5Play {
       h.sfx('hum');
       h.float('HMMMM...', (th.x0 + th.x1) / 2, th.y - 50, '#fff7d6');
       let heard = false;
-      for (const s of hush ? [] : w5.spiders ?? []) {
+      for (const s of w5.spiders ?? []) {
         const e = h.enemies.find((q) => q.id === s.id);
         if (!e || e.defeated || !humReaches(th, e.x, e.y)) continue;
         alarms.add(s.id);
@@ -851,8 +852,6 @@ export class W5Play {
       const dy = p.y - (e.y + 12);
       // (its line well before it can see him and crouch: QA, 2026-10-26, the tip came on the frame of the first bite)
       if (!g.dozing && over(e.x, e.y, SPIDER_SEE)) h.tip(said(W5_TEACH.spider), W5_TEACH.spider, 3.6, undefined, spot(e.x, e.y));
-      // (the scene's hush: a spider still calm stays so, held where it stands, harmless)
-      if (hush && g.phase === 'calm') continue;
       const v = h.view;
       const seen = !v || onScreen(v, e.x, e.y, e.width, e.height, SPIDER5.edge);
       const shown = !v || onScreen(v, e.x, e.y, e.width, e.height);
@@ -1032,8 +1031,7 @@ export class W5Play {
     });
     this.drawShy(ctx, vis);
     // (ENG-W5E: its lace turns rose with the gold light, where white would be lost on the cream sky)
-    const lv = this.web ? this.lightView : null;
-    if (this.web) drawPadsBack(ctx, this.web, t, view, lv ? (lv.a === 'gold' ? 1 - lv.k : 0) + (lv.b === 'gold' ? lv.k : 0) : 0);
+    if (this.web) drawPadsBack(ctx, this.web, t, view, this.goldNow());
     // (ENG-LIGHT: the lamps, lanterns and candles themselves; their light is laid over the world in drawLight)
     for (const q of w5.lights ?? []) if (vis(q.x, 100)) drawW5(ctx, LIGHT_KIND[q.kind].piece, q.x, q.y + 2, w5Width(LIGHT_KIND[q.kind].piece, LIGHT_KIND[q.kind].h));
     // (the hop props and the soft beds, painted at their own size (w5-props2.webp); a soft piece sunk SOFT_SINK into the ground line)
@@ -1192,7 +1190,7 @@ export class W5Play {
   drawDrift(ctx: CanvasRenderingContext2D, t: number, view: { x0: number; x1: number; y0: number; y1: number }) {
     if (this.feast) drawFeastFar(ctx, this.feast, view); // (ENG-W5D)
     // (ENG-LIGHT: in the moonlight they come down slow as snow, hardly turning)
-    const lit = this.lightView, snow = lit ? lightSnow(lit) : 0;
+    const lit = this.lightDrawn, snow = lit ? lightSnow(lit) : 0;
     if (snow > 0.02) {
       const vw = view.x1 - view.x0, vh = view.y1 - view.y0, wrap = (v: number, n: number) => ((v % n) + n) % n;
       ctx.save();
@@ -1246,17 +1244,40 @@ export class W5Play {
     void t;
   }
 
+  /** how much of the gold light there is now (0 .. 1) */
+  private goldNow(): number {
+    const lv = this.lightDrawn;
+    return lv ? (lv.a === 'gold' ? 1 - lv.k : 0) + (lv.b === 'gold' ? lv.k : 0) : 0;
+  }
+  /** the light a trunk at x stands in (w5LightLook.ts barkAt): a colour laid on its bark, none in the gold */
+  barkAt(x: number): string | null {
+    return barkAt(this.w5.light, x);
+  }
+  /** where the webs' leaves hang (world x): the mist lies lower under them (w5GapMist.ts LOW) */
+  get webSpans(): Array<{ x0: number; x1: number }> {
+    return (this.spans ??= (this.web?.groups ?? []).map((g) => { const xs = g.pads.map((q) => q.x); return { x0: Math.min(...xs), x1: Math.max(...xs) }; }));
+  }
+  private spans: Array<{ x0: number; x1: number }> | null = null;
+  /** (ENG-W5E) the haze behind a web's leaves (world space, after the backdrop, before the mist and the ground) */
+  drawAir(ctx: CanvasRenderingContext2D, view: { x0: number; x1: number; y1: number }, platforms: readonly Platform[], foot: number) {
+    if (this.web) drawPadsAir(ctx, this.web, view, this.goldNow(), (this.veils ??= bankVeils(this.web, platforms, foot)));
+  }
+  private veils: Veil[] | null = null;
+
   /** (ENG-LIGHT) a light row's sun or moon in the sky (screen space, after the backdrop, before the world) */
   drawSky(ctx: CanvasRenderingContext2D, vw: number, vh: number, t: number) {
-    const row = this.lightView;
+    const row = this.lightDrawn;
     if (row) drawLightBehind(ctx, vw, vh, row, t);
   }
 
+  /** whether the stage stands in one light all through, World 5's older way (w5Look.ts drawW5Light) */
+  get oldLight(): boolean { return !this.lightView && !!this.w5.mood; }
+
   /** the light of the stage (screen space, after the world is drawn) */
   drawLight(ctx: CanvasRenderingContext2D, vw: number, vh: number, t: number, cam?: { x: number; y: number }, under: { pic: HTMLCanvasElement; key: string } | null = null) {
-    const row = this.lightView;
+    const row = this.lightDrawn;
     if (row) drawLightRow(ctx, vw, vh, row, t, this.w5.lights, cam, under);
-    else if (this.w5.mood) drawW5Light(ctx, vw, vh, this.w5.mood, t);
+    else if (this.w5.mood) drawW5Light(ctx, vw, vh, this.w5.mood, t, under);
     // (the firefly's one pass, in the view's own space at its left edge: his painted glow clip, small; no touch, no cost)
     const u = this.fireflyAt < 0 ? 1 : (t - this.fireflyAt) / FIREFLY.life;
     if (u >= 0 && u < 1) {
@@ -1343,69 +1364,27 @@ export class W5Play {
     const room = this.rooms?.crowd ? undefined : this.rooms?.row.rooms[this.rooms.at];
     if (room) out.push({ x0: room.out.x - 60, y0: room.out.floor - 152, x1: room.out.x + 92, y1: room.out.floor + 6 });
     // ── /ENG-W5H ──
-    // (and every cocoon not yet open, and, while the pouch scene plays, Pokey himself: a scene line covered him up to his head and hid a
-    // cocoon, so she walked past it, QA v198 sideways)
+    // (and every cocoon not yet open)
     (this.w5.cocoons ?? []).forEach((c, i) => {
       if (this.cocoons[i]?.freed || c.x + 40 < view.x0 || c.x - 40 > view.x1) return;
       out.push({ x0: c.x - 36, y0: c.y - COCOON.mid - 48, x1: c.x + 36, y1: c.y + 8 });
     });
-    const p = this.player;
-    if (p && this.restPlaying(this.clock)) out.push({ x0: p.x - 34, y0: p.y - 78, x1: p.x + 34, y1: p.y + 4 });
     // (and the Seamstress with the "!" over her: her tell is the warning, never under the bubble)
     for (const sm of this.w5.seamstresses ?? []) {
       if (sm.x + 80 > view.x0 && sm.x - 80 < view.x1) out.push({ x0: sm.x - 80, y0: sm.y - seamTop('tell') - 70, x1: sm.x + 80, y1: sm.y });
     }
   }
 
-  // ───────────────────────────── 5-5: the rest branch and its scene, the freed creatures ─────────────────────────────
+  // ───────────────────────────── the silk lines' first line, the freed creatures ─────────────────────────────
 
-  /** the pouch scene's place in its lines: the next to say, when, and when the last one has been read */
-  private scene: { i: number; next: number; end: number } | null = null;
-
-  /**
-   * The rest branch (5-5): when he comes to it, the pouch scene plays (w5Lines.ts W5_POUCH), one line at a time, each after the one
-   * before has had its reading time (the guide queues them in order if something comes between). While the scene plays, standing on the
-   * branch is resting, not sitting: the stillness does not count there (Pokey stood, because the note said so). Off the branch, it does.
-   * It plays only on the calm stretch, the branch and the quiet garden after it up to its flag (RestBranch.calm): walked on past that,
-   * it waits, and the line up is taken down. It used to play on over the soft pits and the spiders after it (QA v198, sideways).
-   */
-  private stepRest(h: W5Host, dt: number) {
-    const rest = this.w5.rest;
-    if (!rest) return;
+  /** the silk lines in the stage (Vines with `silk`) */
+  private silks: Vine[] = [];
+  /** a silk line's first-time line, as it comes into view (it swings like a vine: the liana system) */
+  private stepSilks(h: W5Host) {
     const p = h.player;
-    const sc = (this.scene ??= { i: -1, next: 0, end: 0 });
-    const was = this.inCalm;
-    this.inCalm = p.x >= rest.x0 + 30 && p.x <= (rest.calm ?? Infinity);
-    if (sc.i < 0 && this.inCalm) {
-      sc.i = 0;
-      sc.next = h.t;
+    for (const v of this.silks) {
+      if (v.x > p.x - 40 && v.x - p.x < SEE && Math.abs((v.topY + v.bottomY) / 2 - p.y) < 400) h.tip(said(W5_TEACH.silk), W5_TEACH.silk, 3.6, undefined, spot(v.x, v.bottomY));
     }
-    if (sc.i >= 0 && !this.inCalm) {
-      // (paused: its clock waits for him, and the line he walked off with is not read over the pits)
-      sc.next += dt;
-      sc.end += dt;
-      if (was) {
-        // (every line of it already sent goes, up or waiting in Dot's queue: none of it is read over the pits)
-        for (let k = 0; k < sc.i && k < W5_POUCH.length; k++) h.passTip?.(W5_POUCH[k].text);
-      }
-      return;
-    }
-    while (sc.i >= 0 && sc.i < W5_POUCH.length && h.t >= sc.next) {
-      const l = W5_POUCH[sc.i];
-      h.tip(`scene:${l.id}`, l.text, readMs(l.text) / 1000);
-      sc.i++;
-      const wait = readMs(l.text) / 1000 + SCENE_BREATH;
-      sc.next = h.t + (W5_POUCH[sc.i]?.after ?? wait);
-      sc.end = h.t + wait;
-    }
-  }
-  /** he is on the rest branch's calm stretch (where the pouch scene plays) */
-  private inCalm = false;
-
-  /** the pouch scene is playing: started, not yet over (its last line still being read), and he is on its calm stretch */
-  restPlaying(t: number): boolean {
-    const sc = this.scene;
-    return !!sc && this.inCalm && sc.i >= 0 && (sc.i < W5_POUCH.length || t < sc.end);
   }
 
   /** a creature just freed from a cocoon: a painted butterfly that flutters up and away (2.4 s) */
@@ -1425,8 +1404,6 @@ export class W5Play {
   }
 }
 
-/** a breath between one line of a scene and the next (a little over dotGuide.ts GUIDE.breathMs) */
-const SCENE_BREATH = 0.8;
 /** a lesson's thing in one place (W5Host.tip `at`) */
 const spot = (x: number, y: number): LessonPlace => ({ x0: x, x1: x, y });
 

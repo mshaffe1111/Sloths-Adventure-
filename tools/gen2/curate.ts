@@ -161,13 +161,7 @@ export interface CurateResult {
 
 /** World 5's silk keeps him moving (eraRoll.ts silkLight, repeated: it is not exported) */
 function silkLight(st: Stage): ((d: Dead) => number) | undefined {
-  const rest = st.proto?.w5?.rest;
-  if (!st.proto?.w5) return undefined;
-  return (d) => {
-    const lo = Math.min(d.x0, d.x1), hi = Math.max(d.x0, d.x1);
-    const inRest = rest ? Math.max(0, Math.min(hi, rest.x1) - Math.max(lo, rest.x0)) / Math.max(1, hi - lo) : 0;
-    return 0.5 * (1 - inRest) + inRest;
-  };
+  return st.proto?.w5 ? () => 0.5 : undefined;
 }
 
 export function measureSide(st: Gen2Stage, type: string, setting: Setting) {
@@ -455,19 +449,17 @@ export function curateStage(stage: CurateStage, opt: CurateOptions): CurateResul
 
 // ───────────────────────────── stages and kits ─────────────────────────────
 
-/** the toy world's own stages, as its curated rolls were rolled on them (toySeeds.ts). They were read off the game's World 5 until its levels were laid by
- *  hand one by one (12-22: 5-7 became a climb, and the toy's sections no longer fitted) */
-const toyStage = (n: number, name: string, objectiveType: LevelConfig['objectiveType'], targetCount: number, timeLimit: number, levelWidth: number): LevelConfig => ({
-  worldIndex: 5, miniIndex: n, id: `5-${n}`, name, objectiveType, targetCount, timeLimit, levelWidth, levelHeight: 900, description: '', unlocked: true, completed: false, stars: 0, highScore: 0, bestTime: 0,
-});
-const TOY_STAGES: Readonly<Record<string, LevelConfig>> = {
-  'toy-3': toyStage(3, 'Closing Orchids', 'harvest', 42, 0, 20600),
-  'toy-4': toyStage(4, 'Silk Bridges', 'vine_runner', 1, 355, 21200),
-  'toy-7': toyStage(7, "Don't Touch the Silk", 'stealth', 1, 370, 22100),
-};
-
 /**
- * A stage key to build: `toy-N` is the toy world (src/game/gen2/toyWorld.ts) with its own config (TOY_STAGES), or stage 5-N's when it has none; `W-S` is the real stage with its
+ * The toy world's own goal, clock and width: World 5's as they stood when its seeds were curated (toySeeds.ts, 2026-10-29). It took them
+ * from the shipped 5-N, so the toy's layouts moved the day 5-3 became a hand-made level (0.10.19): a shipped level never moves the fixture.
+ */
+const TOY_CONFIG: Readonly<Record<string, Pick<LevelConfig, 'objectiveType' | 'targetCount' | 'timeLimit' | 'levelWidth'>>> = {
+  '3': { objectiveType: 'harvest', targetCount: 42, timeLimit: 0, levelWidth: 20600 },
+  '4': { objectiveType: 'vine_runner', targetCount: 1, timeLimit: 355, levelWidth: 21200 },
+  '7': { objectiveType: 'stealth', targetCount: 1, timeLimit: 370, levelWidth: 22100 },
+};
+/**
+ * A stage key to build: `toy-N` is the toy world (src/game/gen2/toyWorld.ts) at stage 5-N with its own goal, clock and width (TOY_CONFIG); `W-S` is the real stage with its
  * world's kit, found among src/game/gen2/worlds/w<W>*.ts's exports (the first WorldKit of that world that does not call the stage
  * hand-built: an exported kit, or an exported `...Kit(stage)` function called with the stage's number, World 5's `w5Kit`;
  * `--kit file.ts:exportName` picks one).
@@ -477,11 +469,11 @@ export async function resolveStage(key: string, kitOverride?: string): Promise<C
   const levels = new Map(generateAllLevels().map((c) => [c.id, c]));
   const toy = /^toy-(\d+)$/.exec(key);
   const id = toy ? `5-${toy[1]}` : key;
-  const config = TOY_STAGES[key] ?? levels.get(id);
+  const config = levels.get(id);
   if (!config) throw new Error(`curate: no stage ${id}`);
   if (toy) {
     const { kit } = await import('../../src/game/gen2/toyWorld.ts');
-    return { key, config: { ...config, unlocked: true }, kit, kitName: 'toyWorld.ts:kit' };
+    return { key, config: { ...config, ...TOY_CONFIG[toy[1]], unlocked: true }, kit, kitName: 'toyWorld.ts:kit' };
   }
   // (a stage the game lists is curated on its entry, the same kit on each difficulty and the same finish: gen2/game.ts)
   if (!kitOverride) {

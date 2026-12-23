@@ -46,7 +46,7 @@ import { STAGE_PANELS } from '../storyStage.ts';
 import { ROCK, rockFits, type RockDrop } from '../rockfall.ts';
 import { gateFaults, layGate, layMonkeys, layVeils, notchFaults, veilFaults, type FruitRow, type GateRow, type MonkeyRow, type VeilRow } from './cliffKeep.ts';
 import type { Gate } from '../pieces/gatePiece.ts';
-import { FALL_PRICES, WORLD_FALL, type FallPrice, type FallPrices } from '../fallPrice.ts'; // ENG-W5T
+import { FALL_PRICES, WORLD_FALL, WORLD_HELP_AT, type FallPrice, type FallPrices } from '../fallPrice.ts'; // ENG-W5T
 import { speakerFault, type SayWho } from '../speaker.ts'; // ENG-W5T
 import { waitFault } from '../waitLine.ts'; // ENG-W5T
 import { FIGURE_H, figureFaults, type Figure, type FigureRow } from '../figures.ts'; // ENG-W5T
@@ -144,7 +144,7 @@ const RAIL_HEAD = { width: 134, height: 134, hp: 1 } as const;
 export type RailKind = 'oldThorn';
 export type Animal = keyof typeof BODY;
 
-export interface Floor { x0: number; x1: number; y: number; style?: 'log' | 'moss_stone' | 'branch' | 'fungus_shelf'; /** a thin shelf this deep (px), not a block down to the bed */ thin?: number; /** a CRUMBLING shelf (the engine's 'fragile': it breaks under him and grows back) */ crumble?: true; /** a crumbling shelf holds this long once he lands on it (seconds; absent: the engine's 1.1). Laid as Platform.hold (the hold only: never Platform.crumbleAfter, World 7's ruin tile). Checked: only on a crumbling shelf, more than 0, and on Easy never under 1.1 (Easy never harder) */ crumbleAfter?: number; /** a DARK LEDGE's faint glints along its lip (glint.ts, ENG-37A; 3-7): seen from afar in the dark, gone in a light */ glints?: true;
+export interface Floor { x0: number; x1: number; y: number; style?: 'log' | 'moss_stone' | 'branch' | 'fungus_shelf'; /** a thin shelf this deep (px), not a block down to the bed */ thin?: number; /** (World 5) it hangs by silk from over the screen (Platform.hung): drawn only */ hung?: true; /** (World 5) drawn as two old mossy stumps standing on the bough under it (Platform.art 'stumps') */ stumps?: true; /** (World 5) low between two banks, and plainly a floor: no pit's shade on it (Platform.lit) */ lit?: true; /** a CRUMBLING shelf (the engine's 'fragile': it breaks under him and grows back) */ crumble?: true; /** a crumbling shelf holds this long once he lands on it (seconds; absent: the engine's 1.1). Laid as Platform.hold (the hold only: never Platform.crumbleAfter, World 7's ruin tile). Checked: only on a crumbling shelf, more than 0, and on Easy never under 1.1 (Easy never harder) */ crumbleAfter?: number; /** a DARK LEDGE's faint glints along its lip (glint.ts, ENG-37A; 3-7): seen from afar in the dark, gone in a light */ glints?: true;
   /** SOFT ground (World 5's rule, w5Kit.ts SOFT: a cushion, a moss bed): his eyes droop on it; stopped on it, he sits until he wiggles free */ soft?: true }
 /** a root under the roof: its two ends, the floor it hangs over and how far over it (the rope he hangs and creeps under) */
 /** (each end is set under a giant glow-cap, CAP, unless `bare`) */
@@ -737,6 +737,9 @@ export interface DirectLayout {
    *  ledge he left (Easy: nothing lost); 'rest': one heart and back at his last rest; 'life': a life. Unset: the world's own (World 5 'heart',
    *  Worlds 1 to 4 'life'). A beat's own `fall` wins over its stretch */
   fall?: FallPrice;
+  /** put-backs at one piece before Dot says the move it asks (helpRung.ts; both settings). Unset: the world's own (fallPrice.ts WORLD_HELP_AT: World 5, 2),
+   *  else 3 */
+  helpAt?: number;
   beats: Beat[];
   /** the words the stage's count is said in (the counter and the end card: "Grandma's things"); unset: the world's own (stagePlan.ts) */
   count?: { one: string; many: string };
@@ -1051,7 +1054,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
         if (!(f.crumbleAfter > 0)) throw new Error(`${at}: crumbleAfter ${f.crumbleAfter} is not a time`);
         if (setting === 'easy' && f.crumbleAfter < CRUMBLE_HOLD) throw new Error(`${at}: crumbleAfter ${f.crumbleAfter} s on Easy is under the engine's ${CRUMBLE_HOLD} s (Easy is never harder)`);
       }
-      platforms.push({ id: pid++, x: f.x0, y: f.y, width: f.x1 - f.x0, height: f.thin ?? Math.max(L.height - f.y, GROUND_MIN), type: f.crumble ? 'fragile' : 'solid', style: f.style ?? 'log', ...(f.crumble && f.crumbleAfter !== undefined ? { hold: f.crumbleAfter } : {}), ...(f.soft ? { soft: true } : {}) } as Platform);
+      platforms.push({ id: pid++, x: f.x0, y: f.y, width: f.x1 - f.x0, height: f.thin ?? Math.max(L.height - f.y, GROUND_MIN), type: f.crumble ? 'fragile' : 'solid', style: f.style ?? 'log', ...(f.hung ? { hung: true } : {}), ...(f.stumps ? { art: 'stumps' } : {}), ...(f.lit ? { lit: true } : {}), ...(f.crumble && f.crumbleAfter !== undefined ? { hold: f.crumbleAfter } : {}), ...(f.soft ? { soft: true } : {}) } as Platform);
       floorPlats.push(platforms[platforms.length - 1]);
       if (f.glints) glints.ledges.push({ x0: f.x0, x1: f.x1, y: f.y });
     }
@@ -1706,6 +1709,8 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   // (ENG-W5T: what a fall costs, the level's or its world's, and a beat's own; none said and none of the world's: the stage carries nothing)
   for (const [f, what] of [[L.fall, 'the level'] as const, ...L.beats.map((b) => [b.fall, `beat '${b.name}'`] as const)]) if (f !== undefined && !FALL_PRICES.includes(f)) throw new Error(`direct level ${config.id}: ${what}: a fall costs ${FALL_PRICES.join(', ')}, not '${f}'`);
   const fallAll = L.fall ?? WORLD_FALL[config.worldIndex], fallAt = L.beats.filter((b) => b.fall !== undefined).map((b) => ({ x0: b.x0, x1: b.x1, price: b.fall! }));
+  const helpAt = L.helpAt ?? WORLD_HELP_AT[config.worldIndex];
+  if (helpAt !== undefined && !(Number.isInteger(helpAt) && helpAt >= 1)) throw new Error(`direct level ${config.id}: helpAt ${helpAt}: a whole number of put-backs, 1 or more`);
   const fallPrice: FallPrices | null = fallAll !== undefined || fallAt.length ? { all: fallAll ?? 'life', ...(fallAt.length ? { at: fallAt } : {}) } : null;
   return {
     // (a goal the design sets (LevelConfig.countSet) is asked on Easy as the game asks it, round(goal x 0.6) (goals.ts heldEasyGoal,
@@ -1726,6 +1731,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     ...(letDowns.length ? { letDowns: letDowns.map(({ bi, ...d }) => ({ ...d, after: flagBeat.filter((f) => f.bi > bi).map((f) => ({ x: f.x, y: f.y })) })) } : {}),
     ...(dare ? { dare, ...(dare.steams.length ? { updrafts: [...updrafts, ...dives.map(wakeDraft), ...dare.steams.map(steamDraft)] } : {}) } : {}), // [ENG-W5F]
     ...(fallPrice ? { fallPrice } : {}),
+    ...(helpAt !== undefined ? { helpAt } : {}),
     direct: true, ...(config.worldIndex === 5 ? { lessonsInTime: true } : {}), proto,
   } as GeneratedStage;
 }

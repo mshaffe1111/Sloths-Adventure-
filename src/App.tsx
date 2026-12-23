@@ -994,8 +994,8 @@ export default function App() {
               storyAfterClear.current = true;
               setScreen('world_story');
             } else if (midSceneAfter(lvl, { dotStageId: DOT_STAGE_ID, newStages: newStagesOn() }) && WORLD_MID[lvl.worldIndex] && !hasSeenMidStory(lvl.worldIndex)) {
-              // (in World 4 the halfway scene waits for Dot's own flight after 4-5: she arrives with the note and nine scratches; World 5's
-              // plays inside 5-5, at the rest branch: midScene.ts)
+              // (in World 4 the halfway scene waits for Dot's own flight after 4-5: she arrives with the note and nine
+              // scratches: midScene.ts)
               // halfway through a world, Dot catches up with a note from Meeca
               setScreen('world_mid');
             } else if (straightOnTo(lvl, generateAllLevels())) {

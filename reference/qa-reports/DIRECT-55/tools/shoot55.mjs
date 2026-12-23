@@ -90,7 +90,7 @@ const SCENES = {
       ['7e-b-rattle', async (n) => { await h.stand(19185, 1200, 4500); await pot(8, 'rattle', 0.8); await h.step(150); await h.shot(n); }],
       ['7e-c-ride', async (n) => air(n, 19448, 1200, 500, false, () => pot(8, 'high', 0.3))],
       ['7e-d-top', async (n) => air(n, 19525, 1040, 300)],
-      ['7e-e-bough', async (n) => go(n, 19625, 1166, 400, 100)],
+      ['7e-e-bough', async (n) => go(n, 19640, 1166, 300, 100)],
       ['7e-f-leap', async (n) => air(n, 20175, 1090, 300)],
       ['7e-g-home', async (n) => go(n, 20565, 1312, 0, 1200)],
       ['8a-tune', async (n) => go(n, 20890, 1312, 0, 2600)],

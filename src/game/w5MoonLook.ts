@@ -5,6 +5,7 @@
  *
  * Each picture is made ONCE (tone, crop, a foot that fades), then drawn with one drawImage a frame. The light is soft glow only.
  */
+import { stampSoft } from './softStamp.ts';
 import { drawFx } from './bossFx.ts';
 import { FLICKER_CLIPS } from './flickerClips.ts';
 import { FLICKER_ANIM_FPS, FLICKER_ANIM_H, FLICKER_SEQ } from './flickerAnimData.ts';
@@ -241,7 +242,14 @@ function put(ctx: Ctx, n: MoonArt, x: number, y: number, alpha = 1, kx = 1, ky =
   ctx.globalAlpha = was * Math.min(1, alpha);
   // (`foot`: nothing of it is drawn under this height: it stands on the ground there)
   const top = y - a.ay * ky, k = foot === undefined ? 1 : Math.max(0, Math.min(1, (foot - top) / (a.h * ky)));
-  if (k > 0) ctx.drawImage(cv, 0, 0, cv.width, cv.height * k, x - a.ax * kx, top, a.w * kx, a.h * ky * k);
+  if (k > 0) {
+    // (plain smoothing: a soft light stretched wide looks the same, and so does a picture drawn near its own size; the high-quality filter over
+    //  these was a tenth of 5-8's frame. A picture drawn at under half its bake keeps it, or its lines would crawl as it sways)
+    const plain = n === 'light' || n === 'warm' || kx >= 0.7, quality = ctx.imageSmoothingQuality;
+    if (plain) ctx.imageSmoothingQuality = 'low';
+    ctx.drawImage(cv, 0, 0, cv.width, cv.height * k, x - a.ax * kx, top, a.w * kx, a.h * ky * k);
+    if (plain) ctx.imageSmoothingQuality = quality;
+  }
   ctx.globalAlpha = was;
 }
 
@@ -286,6 +294,18 @@ function warmPosts(ctx: Ctx, run: W5Moon, light: readonly LightStop[] | undefine
 }
 const springy = (u: number) => (u >= 1 ? 1 : 1 - Math.pow(1 - u, 3) * Math.cos(u * 5.2));
 
+/** the soft light over (x, y), as `put` draws it, kept at the screen's own pixels and stamped (softStamp.ts): for one that holds its size, however it
+ *  moves or brightens. `name`: one picture is kept for each (a wide one is some megabytes, so the flowers' pools share a few, handed on along the way) */
+const POOLS = 3;
+function shine(ctx: Ctx, name: string, x: number, y: number, alpha: number, kx: number, ky = kx): void {
+  const cv = alpha > 0.01 ? art('light') : null;
+  if (!cv) return;
+  const a = MOON_ART.light, was = ctx.globalAlpha, w = a.w * kx, h = a.h * ky;
+  ctx.globalAlpha = was * Math.min(1, alpha);
+  stampSoft(ctx, `moon ${name}`, 'light', cv, x - w / 2, y - h / 2, w, h);
+  ctx.globalAlpha = was;
+}
+
 /** behind him: the light, the flowers, the steps */
 export function drawMoonBack(ctx: Ctx, run: W5Moon, t: number, view: View, light?: readonly LightStop[]): void {
   warmPosts(ctx, run, light);
@@ -296,12 +316,12 @@ export function drawMoonBack(ctx: Ctx, run: W5Moon, t: number, view: View, light
     const mid = (m.pool.x0 + m.pool.x1) / 2, w = m.pool.x1 - m.pool.x0;
     const ys = m.steps.map((q) => q.y), low = Math.max(...ys);
     // (its light on the valley: one wide soft pool over its steps, breathing with it, and the bloom's own glow)
-    if (lit > 0.02 && vis(mid, w)) put(ctx, 'light', mid, low - 90, lit * 0.62, (w + 160) / 256, 470 / 256);
+    if (lit > 0.02 && vis(mid, w)) shine(ctx, `pool ${i % POOLS}`, mid, low - 90, lit * 0.62, (w + 160) / 256, 470 / 256);
     if (vis(m.x, 160 * (m.size ?? 1))) {
       if (m.dark) put(ctx, 'dark', m.x, m.y + 3);
       else {
         const sway = Math.sin(t * 1.1 + m.x) * 0.012, big = m.size ?? 1;
-        if (lit > 0.02) put(ctx, 'light', m.x, m.y - 128 * big, lit * 0.9, 1.25 * big);
+        if (lit > 0.02) shine(ctx, `bloom ${big}`, m.x, m.y - 128 * big, lit * 0.9, 1.25 * big);
         ctx.save();
         ctx.translate(m.x, m.y + 3);
         ctx.rotate(sway);
@@ -347,7 +367,8 @@ export function drawMoonBack(ctx: Ctx, run: W5Moon, t: number, view: View, light
         const glow = Math.max(0, Math.min(1, since / 0.35));
         // (as it reaches a step it flares a moment, then settles)
         const flare = b.phase === 'coming' && since > 0 ? Math.max(0, 1 - since / 0.6) : 0;
-        put(ctx, 'light', q.x, y + 2 - 10 * flare, Math.min(1, (0.8 + 0.6 * flare) * glow), (0.72 + 0.5 * flare) * kx, 0.4 + 0.5 * flare);
+        if (flare > 0) put(ctx, 'light', q.x, y + 2 - 10 * flare, Math.min(1, (0.8 + 0.6 * flare) * glow), (0.72 + 0.5 * flare) * kx, 0.4 + 0.5 * flare);
+        else shine(ctx, `step ${q.w}`, q.x, y + 2, 0.8 * glow, 0.72 * kx, 0.4);
         if (flare > 0.05) drawFx(ctx, `spark${Math.floor(t * 12 + k) % 6}` as 'spark0', q.x, y - 16 - 26 * (1 - flare), 34, { alpha: flare });
         put(ctx, 'petal', q.x + shiver, y, a, kx * grow, 0.55 + 0.45 * grow);
       }
@@ -362,7 +383,8 @@ function drawGreat(ctx: Ctx, run: W5Moon, m: Moon, i: number, t: number, view: V
   if (m.waited?.worn !== undefined) put(ctx, 'worn', m.waited.worn, m.y);
   if (m.waited?.strand !== undefined) put(ctx, 'strand', m.waited.strand, m.y);
   if (m.x > view.x0 - 420 && m.x < view.x1 + 420) {
-    put(ctx, 'light', m.x, m.y - 250, 0.9, 2.7 + 0.12 * breath, 2.6);
+    // (it widens as it breathes, by steps too small to see: each is kept a dozen frames)
+    shine(ctx, 'great', m.x, m.y - 250, 0.9, 2.7 + 0.12 * (Math.round(breath * 8) / 8), 2.6);
     ctx.save();
     ctx.translate(m.x, m.y + 5);
     ctx.rotate(Math.sin(t * 0.8) * 0.008);
@@ -374,8 +396,8 @@ function drawGreat(ctx: Ctx, run: W5Moon, m: Moon, i: number, t: number, view: V
   if (go > 30) {
     const back = 250, x = f.front - dir * back;
     const y = nearestY(m, f.front) - 46;
-    put(ctx, 'light', x, y, 0.55 + 0.1 * breath, 2.5, 1.35);
-    put(ctx, 'light', x - dir * 120, y + 20, 0.34, 1.9, 0.9);
+    shine(ctx, 'with him', x, y, 0.55 + 0.1 * breath, 2.5, 1.35);
+    shine(ctx, 'behind him', x - dir * 120, y + 20, 0.34, 1.9, 0.9);
   }
   // (while he looks, the very first step is all but seen in the dark, and no second: the lead, 12-22)
   if (f.opened.every((o) => o < 0)) {
@@ -418,17 +440,24 @@ export function drawMoonFront(ctx: Ctx, run: W5Moon, t: number, view: View, him:
       const near = Math.max(0, Math.min(1, 1 - (Math.abs(him.x - m.x) - 1500) / 300)), end = dir > 0 ? view.x1 : view.x0;
       const cv = left * near > 0.01 && (end - edge) * dir > 0 && him.x * dir > (m.x - dir * 900) * dir ? art('night') : null;
       if (cv) {
-        const h = view.y1 - view.y0, was = ctx.globalAlpha, soft = Math.min(330, vw * 0.42), x1 = edge + dir * soft;
+        // (its two parts meet on a whole pixel of the screen: no line down the dark)
+        const M = ctx.getTransform?.(), whole = (x: number) => (M && M.a > 0 ? (Math.round(x * M.a + M.e) - M.e) / M.a : x);
+        const h = view.y1 - view.y0, was = ctx.globalAlpha, soft = Math.min(330, vw * 0.42), x0 = whole(edge), x1 = x0 + (dir * Math.round(soft * (M?.a || 1))) / (M?.a || 1);
         ctx.globalAlpha = was * left * near;
-        if (dir > 0) {
-          ctx.drawImage(cv, edge, view.y0, soft, h);
-          if (end > x1) ctx.drawImage(cv, cv.width - 2, 0, 2, cv.height, x1, view.y0, end - x1, h);
-        } else {
+        if (dir > 0) stampSoft(ctx, 'moon night', 'night', cv, x0, view.y0, x1 - x0, h);
+        else {
+          const quality = ctx.imageSmoothingQuality;
+          ctx.imageSmoothingQuality = 'low';
           ctx.save();
           ctx.scale(-1, 1);
-          ctx.drawImage(cv, -edge, view.y0, soft, h);
-          if (end < x1) ctx.drawImage(cv, cv.width - 2, 0, 2, cv.height, -x1, view.y0, x1 - end, h);
+          ctx.drawImage(cv, -x0, view.y0, x0 - x1, h);
           ctx.restore();
+          ctx.imageSmoothingQuality = quality;
+        }
+        if ((end - x1) * dir > 0) {
+          // (the dark where it is whole: one colour, the picture's last)
+          ctx.fillStyle = 'rgba(14, 14, 38, 0.838)';
+          ctx.fillRect(Math.min(x1, end), view.y0, Math.abs(end - x1), h);
         }
         ctx.globalAlpha = was;
       }

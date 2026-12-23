@@ -585,6 +585,8 @@ interface DecorJob {
   size: number;
   k: number;
   s0: number;
+  /** the last frame it was asked for (frameNo) */
+  asked: number;
 }
 const decorPics = new Map<string, DecorPic>();
 const decorQueue = new Map<string, DecorJob>();
@@ -594,10 +596,22 @@ let decorBytes = 0;
 /** a plant is only painted in idle time that has this long left (ms): painting one takes about that on a slow phone */
 const IDLE_BAKE_MS = 8;
 /**
- * The last frame's gap (ms), from when the first plant of each frame is drawn, and its recent average: the half-second fallback only paints
- * after a frame no worse than 1.5 times the average (not on a stall). A phone always slower than 30 fps still gets its pictures, one paint
- * of a few ms every half second, each one taking about as much off every frame after it.
+ * The longest a waiting plant waits on a phone with no idle time (ms): one is painted about every third frame. It was half a second, and
+ * at a walk that never caught up: a stage's pictures are made under its card at the scale the camera has there, the camera then eases to
+ * another, and 5-2 stroked its ten webs and ten cocoons live, 700 strokes and fills a frame, for as long as he walked (ENG-STEPFOOT,
+ * 12-22). A painting takes about what drawing the plant once does.
  */
+const LATE_BAKE_MS = 100;
+/** how many steps of scale off a plant's picture may be to stand in for the one still to be painted */
+const STAND_IN = 3;
+/** a waiting plant not asked for in this many frames has left the view: let go, and asked for again when it is met */
+const DECOR_GONE = 3;
+/**
+ * The last frame's gap (ms), from when the first plant of each frame is drawn, and its recent average: the fallback only paints after a
+ * frame no worse than 1.5 times the average (not on a stall). A phone always slower than 30 fps still gets its pictures, one paint of a
+ * few ms every LATE_BAKE_MS, each one taking about as much off every frame after it.
+ */
+let frameNo = 0;
 let frameAt = 0;
 let frameGap = 0;
 let frameAvg = 0;
@@ -621,13 +635,15 @@ function stampDecor(ctx: CanvasRenderingContext2D, world: number, look: Look, na
       if (frameGap < 1000) frameAvg = frameAvg ? frameAvg * 0.9 + frameGap * 0.1 : frameGap;
     }
     frameAt = now;
+    frameNo++;
   }
   // (painted at the screen's scale rounded up to a step of 1/16 of a doubling, about 4%: the camera eases its zoom at a stage's start,
   // and one picture per step, stamped up to 4% smaller, stands for every scale in the step)
   const step = Math.ceil(Math.log2(k) * 16);
   const kb = 2 ** (step / 16);
   const s0 = r.state();
-  const key = world + '|' + lid + '|' + name + '|' + s0 + '|' + size + '|' + step;
+  const plant = world + '|' + lid + '|' + name + '|' + s0 + '|' + size + '|';
+  const key = plant + step;
   let pic = decorPics.get(key);
   if (pic?.cv && canvasLost(pic.cv, 'decor plant')) {
     // (its picture was taken back by the phone: drawn as paths again, and painted again in idle time)
@@ -635,11 +651,16 @@ function stampDecor(ctx: CanvasRenderingContext2D, world: number, look: Look, na
     pic = undefined;
   }
   if (!pic) {
-    if (!decorQueue.has(key)) {
-      decorQueue.set(key, { key, def, look, px, py, size, k: kb, s0 });
+    const job = decorQueue.get(key);
+    if (job) job.asked = frameNo;
+    else {
+      decorQueue.set(key, { key, def, look, px, py, size, k: kb, s0, asked: frameNo });
       askIdle();
     }
-    return false;
+    // (until its own is painted, the picture of the nearest step stands in, stretched by an eighth at most: the camera eases through two or
+    // three steps at a stage's start, and every plant in the view went back to paths at each)
+    for (let d = 1; d <= STAND_IN && !pic?.cv; d++) pic = decorPics.get(plant + (step - d)) ?? decorPics.get(plant + (step + d));
+    if (!pic?.cv || canvasLost(pic.cv, 'decor plant')) return false;
   }
   if (!pic.cv) return false;
   r.seek(pic.end);
@@ -656,9 +677,13 @@ function stampDecor(ctx: CanvasRenderingContext2D, world: number, look: Look, na
   return true;
 }
 
-/** paint queued plants until `more()` says stop */
-function runDecorQueue(more: () => boolean) {
+/** paint queued plants until `more()` says stop; in play (`seen`) only those still in the view */
+function runDecorQueue(more: () => boolean, seen = false) {
   for (const job of decorQueue.values()) {
+    if (seen && frameNo - job.asked > DECOR_GONE) {
+      decorQueue.delete(job.key);
+      continue;
+    }
     if (!more()) return;
     decorQueue.delete(job.key);
     const dice = rng(0);
@@ -692,7 +717,7 @@ export function releaseDecorPics() {
 
 /**
  * The queue painted in the browser's idle time after a frame, only where that idle time covers a painting. A phone too busy to have any
- * paints one plant (a few ms) between frames every half second instead, and only after a frame no slower than usual (not a stall).
+ * paints one plant (a few ms) between frames every LATE_BAKE_MS instead, and only after a frame no slower than usual (not a stall).
  */
 function askIdle() {
   if (idleAsked) return;
@@ -709,10 +734,10 @@ function askIdle() {
         return true;
       }
       return !d.didTimeout && d.timeRemaining() >= IDLE_BAKE_MS;
-    });
+    }, true);
     if (decorQueue.size) askIdle();
   };
-  if (w?.requestIdleCallback) w.requestIdleCallback(go, { timeout: 500 });
+  if (w?.requestIdleCallback) w.requestIdleCallback(go, { timeout: LATE_BAKE_MS });
   else setTimeout(() => go({ timeRemaining: () => 0, didTimeout: true }), 100);
 }
 

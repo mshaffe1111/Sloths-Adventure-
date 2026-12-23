@@ -1,0 +1,7 @@
+{"bot":"kid","s":"easy","seed":1,"ok":true,"end":"shrine","time":210.2,"rescues":0,"lives":0,"lost":1,"falls":[],"tries":[1,1,1,1,2,1,1,1,1,1,1,1,1],"secs":[8.4,3.1,13.8,12.6,8.5,5.4,17.3,2.6,8.6,7.3,21.7,27.6,32.8],"why":["5:pour"]}
+{"bot":"kid","s":"easy","seed":2,"ok":true,"end":"shrine","time":195.7,"rescues":0,"lives":0,"lost":0,"falls":[],"tries":[1,1,1,1,2,1,1,1,1,1,1,1,1],"secs":[8.4,3,13.9,12.6,5.2,5.4,17,2.5,7.9,7.3,21.1,18,32.4],"why":[]}
+{"bot":"kid","s":"easy","seed":3,"ok":true,"end":"shrine","time":198.8,"rescues":0,"lives":0,"lost":0,"falls":[],"tries":[1,1,1,1,1,1,1,1,1,1,2,1,2],"secs":[8.4,3,13.7,12.7,2.4,5.4,17,2.6,8.9,7.3,16.7,27.7,32.7],"why":[]}
+{"bot":"adult","s":"easy","seed":1,"ok":true,"end":"shrine","time":133.1,"rescues":0,"lives":0,"lost":0,"falls":[],"tries":[1,1,1,1,1,1,1,1,1,1,1,1,2],"secs":[8.4,3.2,13.5,13.4,2.2,5.4,5.3,2.3,8.3,7.3,10.4,6.6,9.8],"why":[]}
+{"bot":"adult","s":"easy","seed":2,"ok":true,"end":"shrine","time":136.2,"rescues":0,"lives":0,"lost":0,"falls":[],"tries":[1,1,1,1,2,1,1,1,1,1,2,1,1],"secs":[8.4,3,13.5,12.7,5.2,5.4,6.2,2.2,8.1,7.3,10.2,6.6,9.4],"why":[]}
+{"bot":"adult","s":"easy","seed":3,"ok":true,"end":"shrine","time":137.5,"rescues":0,"lives":0,"lost":0,"falls":[],"tries":[1,1,1,1,1,1,1,1,1,1,2,1,2],"secs":[8.4,3.2,13.3,13.2,2.1,5.4,6.3,2.4,6.8,17.2,6,7,9.6],"why":[]}
+COUNTS runs 6 bad 0

@@ -1,0 +1,26 @@
+{"stage":"4-9","bot":"kid","setting":"easy","orient":"sideways","wall":193,"end":"shrine","g":181.3,"x":36005,"exitX":36040,"lost":[],"hits":0,"rescues":0,"taps":11,"cardTaps":11,"pageErrors":0,"consoleErrors":0,"err":"","plats":[88,88],"endText":"STAGE CLEARED! Stage 4-9 · Nothing Climbs My Cliffs Easy NEW MEDALS Not a scratch! TIME 3:01 SCORE 10,000 BEST New! PETALS 59/61 FOES 0 HITS 0 Meeca's trail: Ta"}
+  SAID 2.7s x969: DotWalk on. Her spire turns as you go!Tap here when you've read it. I'll wait!
+  SAID 5.4s x1720: Dot+1Walk on. Her spire turns as you go!Tap here when you've read it. I'll wait!
+  SAID 8s x2133: Dot+2Walk on. Her spire turns as you go!Tap here when you've read it. I'll wait!
+  SAID 8.5s x2280: Dot+1Walk on. Her spire turns as you go!Tap here when you've read it. I'll wait!
+  SAID 9.6s x2443: DotA fern! Stand still beside it, and it grows.Skip tips
+  SAID 11.8s x2443: Dot+1A fern! Stand still beside it, and it grows.Skip tips
+  SAID 16.5s x2443: DotFlick up to hop up or over.
+  SAID 17.6s x2470: Dot+1Flick up to hop up or over.
+  SAID 19.2s x2893: DotFlick up to hop up or over.
+  SAID 23.3s x3933: DotSlide your thumb down to climb down.
+  SAID 36.6s x6358: DotFlick up into the trunk to grab it.
+  SAID 39.3s x6814: DotSlide your thumb up to climb.
+  SAID 52.6s x9601: DotCracked ledges fall. Keep moving!
+  SAID 64.3s x12425: DotA door! Slide your thumb up to go through.
+  SAID 68.7s x13570: Dot+1A door! Slide your thumb up to go through.
+  SAID 72.6s x14340: DotFlick up by the post to grab on.
+  SAID 83.3s x15680: DotSlide your thumb to creep along.
+  SAID 96.4s x17638: Dot+1Slide your thumb to creep along.
+  SAID 104s x18556: DotA flag! Fall, and you start again here.
+  SAID 109.6s x19999: Dot+1A flag! Fall, and you start again here.
+  SAID 111.7s x20305: DotGusts blow on a beat. Watch the leaves.
+  SAID 112.4s x20498: Dot+1Gusts blow on a beat. Watch the leaves.
+  SAID 118.2s x22113: DotChimes! Wind's coming.
+  SAID 133.4s x26070: DotJump, jump, then hold the leaf.
+  SAID 178s x35518: DotReach the shrine to finish the stage.
