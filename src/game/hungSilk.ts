@@ -28,11 +28,29 @@ export function silkTips(ctx: CanvasRenderingContext2D, xs: readonly number[], e
   });
   ctx.globalAlpha = was;
 }
+/** a thread's two strokes: its shade, and the pale line on it */
+const SILK = [['rgba(58, 44, 84, 0.42)', 3.6], ['rgba(250, 246, 255, 0.8)', 1.9]] as const;
+/** the threads alone, down to `y` at each x in `xs`, for a thing with its own ties (the butlers' limbs, w5RudeLook.ts); `mid`: that thing's middle */
+export function drawSilkThreads(ctx: CanvasRenderingContext2D, xs: readonly number[], y: number, up: number, mid: number): void {
+  if (!xs.length) return;
+  const end = silkEnd(mid, y, up);
+  ctx.save();
+  ctx.lineCap = 'round';
+  for (const [col, lw] of SILK) {
+    ctx.strokeStyle = col;
+    ctx.lineWidth = lw;
+    ctx.beginPath();
+    for (const x of xs) { ctx.moveTo(x, silkWhole(end)); ctx.lineTo(x, y); }
+    ctx.stroke();
+    silkTips(ctx, xs, end);
+  }
+  ctx.restore();
+}
 export function drawHungSilk(ctx: CanvasRenderingContext2D, p: { x: number; y: number; width: number; height: number }, up: number) {
   const end = silkEnd(p.x + p.width / 2, p.y, up);
   ctx.save();
   ctx.lineCap = 'round';
-  for (const [col, lw] of [['rgba(58, 44, 84, 0.42)', 3.6], ['rgba(250, 246, 255, 0.8)', 1.9]] as const) {
+  for (const [col, lw] of SILK) {
     ctx.strokeStyle = col;
     ctx.lineWidth = lw;
     ctx.beginPath();
