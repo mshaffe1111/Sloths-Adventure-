@@ -27,6 +27,7 @@ Never by chance: the same ones wake every time, on every try. Never by color alo
 **What he does with the two seconds:** he reads the next pair of feet from where he stands. So the next one is always in view: sleepers 150 to 200 px apart, two or three in every upright picture.
 
 ## The hall, beat by beat (one floor, noon, a window high up every 400 px)
+*(12-23, 6:20 PM: DIRECT-63 tried it against the built hall and changed the order, rightly: **the cracks (row 4) come BEFORE the pair and the greeting (row 3)**, because one who comes along never hops. The greeting is at about 0:21, still inside 30 s; the narrator's line stays at the flag after it. `w7-5-plan-2.md`, t-direct-63, is the plan that counts.)*
 | | Clock | What | Open or shared |
 |---|---|---|---|
 | 1 | 0:00 | Up out of the hole, out of the arms of 7-4's doorkeeper, into light. Nobody. "I'm the loudest thing in these ruins. That has never happened before." *(built)* His own steps, very loud | shared |
