@@ -22,7 +22,7 @@ import { getScratch } from './scratch.ts';
 import { composeClusters } from './placement.ts';
 import { warmFloraArt, sceneryFlowers, paintShrub } from './paintedScenery.ts';
 import { isRich } from './rainforest.ts';
-import { drawHigh, dropHigh, highCover, highOf, highReady, type Climb } from './highBackdrop.ts';
+import { drawHigh, dropHigh, highCover, highOf, highTop, highReady, type Climb } from './highBackdrop.ts';
 import { backdropStage, canopyFor, paintedFor, peekPainted, onPaintedReady, hasPainted, keepOnly, onSetGone, setFailed, setIn, fetchSets, setNamed, showNamed, FADE_IN_MS, type PaintedSet } from './paintedBackdrops.ts';
 import { w5Mood, type W5Mood } from './w5Backdrop.ts';
 import { passPart, risePart, seamAt, type LightMood } from './w5LightRow.ts';
@@ -2266,7 +2266,7 @@ export function setBankCuts(cuts: ReadonlyArray<readonly [number, number]> | nul
 /** (and the far painting's own meadow, no bank before it now, lay under the boughs like a field to step down on, and ended in a straight line: two banks of haze in
  *  the hour's colours, w5GapMist.ts hazeBank, one behind the great trees and one before their feet, which stood on a level line there. `at`: the row of the strip's height
  *  where each hides all behind it; `w`, `h`: its picture's, in heights of that strip; how much of his walk it goes by with; px a second it drifts) */
-const HAZE = { far: { at: 0.7, par: 0.09, drift: 3 }, mid: { at: 0.8, par: 0.25, drift: 5 }, w: 1.7, h: 0.9 } as const;
+const HAZE = { far: { at: 0.7, par: 0.09, drift: 3 }, mid: { at: 0.8, par: 0.25, drift: 5 }, w: 1.7, h: 0.9, /** how far under the first row of the forest's tops (highBackdrop.ts) it hides them, a share of the view's height */ tops: 0.12 } as const;
 let haze: HazeBank | null = null;
 /** the row of the view from which that bank hides all behind it */
 const hazeFrom = (of: 'far' | 'mid', vh: number, ps: number, yOff: number): number => { const pl = stripTop(of, vh, ps, yOff); return pl.top + pl.dh * HAZE[of].at; };
@@ -2849,6 +2849,9 @@ export function renderScenery(ctx: CanvasRenderingContext2D, world: number, camX
     // (up a climb: how far each strip has sunk under him, once the tops of the forest are in to stand in its place)
     const high = lt && climb && highReady() ? highOf(climb, camY, vw, vh, ps) : null;
     const banked = (of: 'far' | 'mid') => layHaze(ctx, of, hazeFrom(of, vh, ps, of === 'far' ? yo * 0.3 + (high?.far ?? 0) : yo * 0.8), ps, camX, vw, vh, 1 - (high?.k ?? 0), time);
+    // (up over the forest its tops lay bare under the boughs, a level band like a floor: a bank of the same haze stands among them, only their crowns out of it.
+    //  Not where the great trees stand on in them: there they are the forest's own)
+    const topped = () => { if (high && !high.trees) layHaze(ctx, 'mid', highTop(high, vh) + HAZE.tops * vh, ps, camX, vw, vh, high.k, time); };
     const lightStrip = (q: PaintedSet, part: 'far' | 'mid' | 'near', alpha: number) => {
       if (high && part !== 'far' && stripMode !== 'plan' && !(part === 'mid' && high.trees)) alpha *= 1 - high.k;
       const im = q[part];
@@ -2932,7 +2935,7 @@ export function renderScenery(ctx: CanvasRenderingContext2D, world: number, camX
           ctx.fillStyle = one ? gB : gA;
           ctx.fillRect(0, 0, vw, vh);
         }
-        if (high && high.k > 0) { const m = lightSeen(); if (m) drawHigh(ctx, high, camX, vw, vh, ps, devScale(ctx), { ...m, k: risePart('far', m.k) }, backdropStop); }
+        if (high && high.k > 0) { const m = lightSeen(); if (m) drawHigh(ctx, high, camX, vw, vh, ps, devScale(ctx), { ...m, k: risePart('far', m.k) }, backdropStop); topped(); }
         mistDrift(ctx, look, vw, vh, time);
         lanePool(ctx, look, world, vw, vh, true);
         return;
@@ -2982,7 +2985,7 @@ export function renderScenery(ctx: CanvasRenderingContext2D, world: number, camX
         ctx.fillStyle = one === ltA ? gA : gB;
         ctx.fillRect(0, 0, vw, vh);
       }
-      if (high && high.k > 0) { const m = lightSeen(); if (m) drawHigh(ctx, high, camX, vw, vh, ps, devScale(ctx), { ...m, k: far }, backdropStop); }
+      if (high && high.k > 0) { const m = lightSeen(); if (m) drawHigh(ctx, high, camX, vw, vh, ps, devScale(ctx), { ...m, k: far }, backdropStop); topped(); }
       mistDrift(ctx, look, vw, vh, time);
       lanePool(ctx, look, world, vw, vh, true);
       return;

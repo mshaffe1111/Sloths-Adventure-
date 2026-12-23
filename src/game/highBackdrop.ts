@@ -91,6 +91,8 @@ export function dropHigh(): void {
 /** where a row stands: its top and its height in the view, for a picture `h0` px tall */
 export const rowAt = (r: Row, q: High, vh: number, ps: number, h0: number): { top: number; h: number } => ({ top: vh * (HIGH[r].at[0] + (HIGH[r].at[1] - HIGH[r].at[0]) * q.u), h: h0 * HIGH[r].size * ps });
 
+/** the view row where the far row of tops begins */
+export const highTop = (q: High, vh: number): number => vh * (HIGH.back.at[0] + (HIGH.back.at[1] - HIGH.back.at[0]) * q.u);
 /** from which view row a row of tops hides all that is behind it, once it is wholly in (its first row with no clear px, measured on the picture); Infinity till then */
 const FULL: Record<Row, number> = { back: 108, front: 224 };
 export const highCover = (r: Row, q: High, vh: number, ps: number): number => (q.k < 1 || !pics[r] ? Infinity : rowAt(r, q, vh, ps, FULL[r]).top + FULL[r] * HIGH[r].size * ps + 1);
