@@ -91,27 +91,32 @@ export function dropHigh(): void {
 /** where a row stands: its top and its height in the view, for a picture `h0` px tall */
 export const rowAt = (r: Row, q: High, vh: number, ps: number, h0: number): { top: number; h: number } => ({ top: vh * (HIGH[r].at[0] + (HIGH[r].at[1] - HIGH[r].at[0]) * q.u), h: h0 * HIGH[r].size * ps });
 
+/** from which view row a row of tops hides all that is behind it, once it is wholly in (its first row with no clear px, measured on the picture); Infinity till then */
+const FULL: Record<Row, number> = { back: 108, front: 224 };
+export const highCover = (r: Row, q: High, vh: number, ps: number): number => (q.k < 1 || !pics[r] ? Infinity : rowAt(r, q, vh, ps, FULL[r]).top + FULL[r] * HIGH[r].size * ps + 1);
 /** the tops of the forest under him, over the far strip and the trees he has left; `k` px of the device a view px */
-export function drawHigh(ctx: CanvasRenderingContext2D, q: High, camX: number, vw: number, vh: number, ps: number, dpr: number, light: { a: LightMood; b: LightMood; k: number }): void {
+export function drawHigh(ctx: CanvasRenderingContext2D, q: High, camX: number, vw: number, vh: number, ps: number, dpr: number, light: { a: LightMood; b: LightMood; k: number }, stop = Infinity): void {
   const quality = ctx.imageSmoothingQuality;
   ctx.imageSmoothingQuality = 'low';
   const snap = (v: number) => Math.round(v * dpr) / dpr;
   for (const r of ['back', 'front'] as const) {
+    // (nothing of the far row where the near one hides it, nor of either under the backdrop's stop)
+    const end = Math.min(vh, stop + 2, r === 'back' ? highCover('front', q, vh, ps) : Infinity);
     const R = HIGH[r], im = pics[r]!, w = Math.round(im.naturalWidth * R.size * ps * dpr), at = rowAt(r, q, vh, ps, im.naturalHeight), h = Math.round(at.h * dpr), top = snap(at.top);
     for (const [mood, a] of [[light.a, 1], [light.b, light.a === light.b ? 0 : light.k]] as const) {
       const f = a > 0.004 ? fit(r, mood, w, h) : null;
       if (!f) continue;
       ctx.globalAlpha = q.k * a;
       let x = snap(-((((camX * R.par) % (w / dpr)) + w / dpr) % (w / dpr)));
-      const rows = Math.min(h, Math.ceil((vh - top) * dpr));
+      const rows = Math.min(h, Math.ceil((end - top) * dpr));
       for (; rows > 0 && x < vw; x += w / dpr) {
         const cols = Math.min(w, Math.ceil((vw - x) * dpr));
         ctx.drawImage(f.cv, 0, 0, cols, rows, x, top, cols / dpr, rows / dpr);
       }
       // (on down to the foot of the view in its last row's own colour: the far row's is the haze between the two)
-      if (top + h / dpr < vh) {
+      if (top + h / dpr < end) {
         ctx.fillStyle = f.foot;
-        ctx.fillRect(0, top + h / dpr, vw, vh - top - h / dpr);
+        ctx.fillRect(0, top + h / dpr, vw, end - top - h / dpr);
       }
     }
   }

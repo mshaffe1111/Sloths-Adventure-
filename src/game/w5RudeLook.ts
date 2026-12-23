@@ -364,7 +364,7 @@ function sheetFor(w: number, h: number): { cv: HTMLCanvasElement; c: CanvasRende
   return { cv, c };
 }
 /** a coloured cloth's wash (pale: the cloths stay the brightest big thing in the picture) */
-export const CLOTH_TINT: Record<ClothTint, string> = { rose: 'rgba(244, 150, 172, 0.3)', honey: 'rgba(250, 206, 120, 0.3)' };
+export const CLOTH_TINT: Record<ClothTint, string> = { rose: 'rgba(244, 150, 190, 0.3)', honey: 'rgba(250, 206, 120, 0.3)' };
 /** the picture of a table `w` long, made once (w5RudeWood.ts; STAND-INS still: clothMid, clothEndL, clothEndR, bareMid, bareEndL, bareEndR): its cloth, or the
  *  bare table */
 export function tablePic(w: number, cloth: boolean, tint?: ClothTint): HTMLCanvasElement | null {
