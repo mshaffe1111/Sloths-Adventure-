@@ -192,8 +192,8 @@ function lay63(s: Setting): { layout: DirectLayout; marks: Marks63 } {
   heron(86, HIGH.heron, 310, HIGH.ledge, { flag: 110, heart: 220 });
   bank(180, 104, { p: [90] });
   water('gray');
-  backs({ who: 'caiman', g: 78, yawns: 'on' }, { who: 'turtle', g: 44, hold: 2.6 }, { who: 'calf', g: 74, by: 80 });
-  root(92, 140, 70);
+  backs({ who: 'caiman', g: 78, yawns: 'on' }, { who: 'turtle', g: 44, hold: 2.6 }, { who: 'calf', g: 60, by: 64 });
+  root(76, 150, 70);
   backs({ who: 'caiman', g: 66, face: 'left', yawns: 'near' }, { who: 'turtle', g: 110, hold: 2.3 }, { who: 'turtle', g: 98, hold: 2.3 });
   x += E(88); shore();
   bank(230, 62, { flag: 90, heart: 170 }); bank(190, 116, { p: [100] });
@@ -217,8 +217,8 @@ function lay63(s: Setting): { layout: DirectLayout; marks: Marks63 } {
   beat('7 the water trembles');
   bank(150, 62);
   water('gray');
-  // (a back leads him to her: from a bank he opens his leaf over her head and comes down short of the ledge, the bots 12-23)
-  backs({ who: 'turtle', g: 72, hold: 2.4 });
+  // (two backs lead him to her: from a nearer bank he floats over her head and comes down short of the ledge, the bots 12-23)
+  backs({ who: 'calf', g: 68, by: 64 }, { who: 'turtle', g: 84, hold: 2.6 });
   heron(84, HIGH.heron, 380, HIGH.ledge, { p: [120, 250] });
   water('gray'); b.petals.push(petal(x + E(118) / 2, HIGH.ledge, 84)); x += E(118); shore();
   const runAt = x + 10;
