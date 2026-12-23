@@ -6,7 +6,7 @@
 import { drawLeafPiece } from './leafSprites.ts';
 import { drawW5Part, w5Sheet } from './w5Art.ts';
 import { leg, OAK, stroke, wood } from './w5ChairsWood.ts';
-import { CLOTH } from './w5Rude.ts';
+import { CLOTH, TUG } from './w5Rude.ts';
 
 type G = CanvasRenderingContext2D;
 const spin = (x: number) => { const v = Math.sin(x * 12.9898 + 4.1) * 43758.5453; return v - Math.floor(v); };
@@ -120,6 +120,61 @@ export function paintCloth(g: G, w: number): void {
     }
   });
   laceTop(g, w, -6, 40);
+}
+
+// ───────────────────────────── the chest of drawers ─────────────────────────────
+//
+// Seen from its corner, facing left: its narrow front (three drawers, each with its knob) on the left, its panelled side on the right. DIRECT-56, the lead, 12-23:
+// World 10's packing crate stood in for both, and nothing about it said that something slides out.
+
+/** a front's edges at x: it falls away a little toward its near corner */
+const FRONT = { x0: -48, x1: -4, skew: 5 } as const;
+const slant = (x: number, y: number) => y + ((FRONT.x1 - x) / (FRONT.x1 - FRONT.x0)) * FRONT.skew;
+const knobAt = (g: G, x: number, y: number, r = 4.2) => {
+  g.beginPath(); g.arc(x, y + 1.4, r + 0.6, 0, Math.PI * 2); g.fillStyle = 'rgba(40, 16, 14, 0.55)'; g.fill();
+  g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fillStyle = '#e8bd62'; g.fill(); g.strokeStyle = LINE; g.lineWidth = 1.5; g.stroke();
+  g.beginPath(); g.arc(x - r * 0.3, y - r * 0.35, r * 0.34, 0, Math.PI * 2); g.fillStyle = 'rgba(255, 250, 226, 0.95)'; g.fill();
+};
+/** its three drawers' rows, from the top: the middle one is the one that comes out, level with its step */
+const rows = (): Array<readonly [number, number]> => { const a = -TUG.up - 4, b = a + TUG.h + 8; return [[-132, a - 5], [a, b], [b + 5, -17]]; };
+/** the chest, its middle at x 0 and its foot at y 0. `open`: its middle drawer is out, and there is a dark hole where it was */
+export function paintChest(g: G, open: boolean): void {
+  const { x0, x1 } = FRONT, top = -138, foot = -11;
+  for (const x of [x0 + 7, x1 + 3, 40]) { g.save(); g.translate(0, x < 0 && x < x1 ? FRONT.skew : 0); leg(g, x, 15, 12); g.restore(); }
+  // (its side: a frame and a sunk panel)
+  const box = (a: number, b: number, c: number, d: number) => () => { g.moveTo(a, c); g.lineTo(b, c); g.lineTo(b, d); g.lineTo(a, d); g.closePath(); };
+  beam(g, box(x1, 44, top, foot), [x1, top, 44 - x1, foot - top], '#a85f30', 2);
+  beam(g, box(x1 + 9, 36, top + 12, foot - 11), [x1 + 9, top + 12, 27 - x1, foot - top - 23], '#8a4826', 1.4);
+  // (its front, lighter: it looks toward the way on)
+  const face = (a: number, b: number, c: number, d: number) => () => { g.moveTo(a, slant(a, c)); g.lineTo(b, slant(b, c)); g.lineTo(b, slant(b, d)); g.lineTo(a, slant(a, d)); g.closePath(); };
+  beam(g, face(x0, x1, top, foot), [x0, top, x1 - x0, foot - top + FRONT.skew], '#a85f30', 2);
+  rows().forEach(([c, d], i) => {
+    const out = open && i === 1;
+    if (out) { g.beginPath(); face(x0 + 4, x1 - 4, c, d)(); g.fillStyle = '#24120f'; g.fill(); g.strokeStyle = LINE; g.lineWidth = 1.6; g.stroke(); return; }
+    beam(g, face(x0 + 4, x1 - 4, c, d), [x0 + 4, c, x1 - x0 - 8, d - c + FRONT.skew], '#e8954c', 1.6);
+    stroke(g, 'rgba(255, 236, 196, 0.7)', 1.3, () => { g.moveTo(x0 + 7, slant(x0 + 7, c + 2.6)); g.lineTo(x1 - 7, slant(x1 - 7, c + 2.6)); });
+    const m = (x0 + x1) / 2;
+    knobAt(g, m, slant(m, (c + d) / 2) - 0.5);
+  });
+  // (its top, a thick board that stands out all round)
+  const lid = () => { g.moveTo(x0 - 5, top + 1); g.lineTo(x1, top - 7); g.lineTo(47, top - 7); g.quadraticCurveTo(50, top - 2, 47, top + 3); g.lineTo(x1, top + 3); g.lineTo(x0 - 5, top + 9); g.quadraticCurveTo(x0 - 8, top + 5, x0 - 5, top + 1); g.closePath(); };
+  beam(g, lid, [x0 - 8, top - 8, 60 - x0, 18], '#d8803c', 2);
+  stroke(g, 'rgba(255, 236, 196, 0.85)', 1.6, () => { g.moveTo(x0 - 3, top + 3); g.lineTo(x1, top - 4.6); g.lineTo(45, top - 4.6); });
+}
+/** a drawer out, TUG.w by TUG.h, its front on the left: a box with a dovetailed side, its front board taller, and a corner of a napkin over the rim */
+export function paintDrawer(g: G): void {
+  const w = TUG.w / 2, h = TUG.h;
+  beam(g, () => { g.moveTo(-w + 6, -h); g.lineTo(w, -h); g.lineTo(w, -1); g.lineTo(-w + 6, -1); g.closePath(); }, [-w + 6, -h, 2 * w - 6, h], '#c98a52', 1.8);
+  g.fillStyle = 'rgba(36, 18, 15, 0.72)'; g.fillRect(-w + 9, -h + 3.4, 2 * w - 10, 2.6);
+  stroke(g, 'rgba(255, 236, 196, 0.9)', 2, () => { g.moveTo(-w + 8, -h + 1.4); g.lineTo(w - 1, -h + 1.4); });
+  for (const y of [-h + 9, -h + 15, -h + 21]) stroke(g, 'rgba(60, 24, 14, 0.6)', 1.1, () => { g.moveTo(-w + 9, y); g.lineTo(-w + 14, y - 1.4); g.lineTo(-w + 14, y + 2.6); g.lineTo(-w + 9, y + 1.4); });
+  // (the napkin)
+  g.beginPath(); g.moveTo(-6, -h + 1); g.lineTo(19, -h + 1);
+  for (const [x, y, x1, y1] of [[20, -h + 7, 15, -h + 9], [15, -h + 14, 9, -h + 13], [7, -h + 18, 3, -h + 12], [-3, -h + 12, -3, -h + 7], [-8, -h + 6, -6, -h + 1]] as const) g.quadraticCurveTo(x, y, x1, y1);
+  g.closePath(); g.fillStyle = '#f6eef4'; g.fill(); g.strokeStyle = INK; g.lineWidth = 1.2; g.stroke();
+  stroke(g, 'rgba(150, 128, 170, 0.55)', 1.1, () => { g.moveTo(3, -h + 3); g.lineTo(4, -h + 9); g.moveTo(10, -h + 3); g.lineTo(10, -h + 10); });
+  beam(g, () => { g.moveTo(-w - 2, -h - 3); g.lineTo(-w + 7, -h - 5); g.lineTo(-w + 7, 1); g.lineTo(-w - 2, 3); g.closePath(); }, [-w - 2, -h - 5, 9, h + 8], '#e8954c', 1.8);
+  knobAt(g, -w - 4, -h / 2, 4);
 }
 
 // ───────────────────────────── the butler's limb ─────────────────────────────

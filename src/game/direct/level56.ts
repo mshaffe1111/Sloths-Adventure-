@@ -183,7 +183,7 @@ export function build56(s: Setting): { layout: DirectLayout; marks: Marks56 } {
     cloths: [cloth(at(TABLE.in), at(TABLE.in + w), y, id)], tugs: [{ kind: 'cloth', cloth: id, id: tug }], ...more,
     petals: [petal(at(190), y), petal(at(TABLE.in + w * 0.3), y, 120), petal(at(TABLE.in + w * 0.7), y, 150), petal(at(TABLE.in + w + 80), y, 235)],
   }));
-  table('6 the cloth whipped off', 1105, 280, 'china', 'whip', { flags: [f(c.x + 90, 1105)], says: [{ x: c.x + 60, text: LINES_56.pull, story: 'Dot', on: rudeMoment('whip') }] });
+  table('6 the cloth whipped off', 1105, 280, 'china', 'whip', { flags: [f(c.x + 90, 1105)], says: [{ x: c.x + 60, text: LINES_56.pull, story: 'Dot', on: rudeMoment('whip'), passX: c.x + TABLE.in + 280 + TABLE.out }] }); // (`passX`: up on the ledge it is over; the trolley's lesson cuts it, and it came back in the middle of the ride)
   /** a ledge over the water's bank, broad (a step narrower than 220 px is painted as a sawn trunk), and the drop to it: the bank lies close over the
    *  water, so no bare backdrop shows over a deep gap */
   const toWater = (name: string, y: number) => road(name, 230, y);
@@ -265,7 +265,7 @@ export function build56(s: Setting): { layout: DirectLayout; marks: Marks56 } {
   // (what the first did not ask: a butler for the way there and one for the flower, by turns: over the open, out to it, and back between their pours)
   flower('7c the second flower', easy ? [240, 480] : [240, 640], 'flower2', [], HOT, 1.95, true);
   // 8 THE CRUX: its flag at the door; two tables, two butlers out of step, and the drawer to pull between their pours
-  road('8 the door of the long room', 230, Y56.bank - NEED.flower, (at, y) => ({ flags: [f(at(110), y)] }));
+  road('8 the door of the long room', 230, Y56.bank - NEED.flower, (at, y) => ({ flags: [f(at(170), y)] }));
   road('8 over the top', IN + 410 + 150, Y56.low, (at, y) => (m.crux = [at(0), at(1877)], {
     cloths: [cloth(at(IN), at(IN + 410), y, 'long')], butlers2: [pour(at(IN + 60), at(IN + 440), y, { stands: 'left', ...HOT })],
     petals: [petal(at(170), y), petal(at(IN + 130), y, TOP), petal(at(IN + 270), y, TOP), petal(at(IN + 480), y, 210)], hearts: [{ x: at(IN + 200), floor: y - 72 }],

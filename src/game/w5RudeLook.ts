@@ -9,14 +9,13 @@ import { trackAtlas } from './atlasLoader.ts';
 import { drawW5, drawW5Box, steamPuff, w5ArtReady, w5Height } from './w5Art.ts';
 import { drawButlerPose, type ButlerPose } from './w5Creatures.ts';
 import { SOLDIER_CLIPS } from './soldierClips.ts';
-import { DRESS_FRAMES } from './dressAtlasData.ts';
-import { DRESS_URL } from './dressArt.ts';
 import { W4_FALLS_URL } from './w4FallsArt.ts';
 import { FONT_READ } from './fonts.ts';
 import { CLOTH, THIRST, TUG } from './w5Rude.ts';
 import { drawLeafPiece } from './leafSprites.ts';
 import { lianaStrand, protoArtReady } from './protoArt.ts';
-import { LIMB, limbVines, paintCloth, paintLegs, paintLimb, paintTable } from './w5RudeWood.ts';
+import { LIMB, limbVines, paintChest, paintCloth, paintDrawer, paintLegs, paintLimb, paintTable } from './w5RudeWood.ts';
+import { canvasLost } from './canvasLost.ts';
 import { railSag, TROLLEY, type Trolley, type TrolleyState } from './w5Kit.ts';
 
 /** every frame the pieces ask for (the art lane's list) */
@@ -29,7 +28,7 @@ export type RudeFrame =
 export const RUDE_FRAMES: Partial<Record<RudeFrame, { x: number; y: number; w: number; h: number; drawW: number; drawH: number }>> = {};
 export const RUDE_URL: string | null = null;
 
-export interface RudeDraw { hot?: boolean; flip?: boolean; rot?: number; alpha?: number; t?: number; h?: number; scale?: number }
+export interface RudeDraw { hot?: boolean; /** a chest whose drawer is out */ open?: boolean; flip?: boolean; rot?: number; alpha?: number; t?: number; h?: number; scale?: number }
 
 /** one sheet loaded on its first ask */
 function sheet(url: string) {
@@ -44,7 +43,6 @@ function sheet(url: string) {
   };
 }
 const painted = RUDE_URL ? sheet(RUDE_URL) : null;
-const chestArt = sheet(DRESS_URL);
 const falls = sheet(W4_FALLS_URL);
 const ribbon = sheet(new URL('../assets/items/ribbon.webp', import.meta.url).href);
 const scroll = sheet(new URL('../assets/items/scroll.webp', import.meta.url).href);
@@ -211,8 +209,8 @@ const STAND_IN: Record<RudeFrame, (ctx: CanvasRenderingContext2D, o: RudeDraw) =
     steamPuff(c, 0, -10, o.hot ? 0.85 : 0.45, o.t ?? 0, o.hot ? 0.75 : 0.5, 0);
     return !!pic;
   },
-  chest: (c) => part(c, chestArt(), DRESS_FRAMES.w10Crate, TUG.chestW, TUG.chestH),
-  drawerOut: (c) => part(c, chestArt(), DRESS_FRAMES.w10Crate, TUG.w, TUG.h),
+  chest: (c, o) => woodPic(c, o.open ? 'open' : 'shut'),
+  drawerOut: (c) => woodPic(c, 'drawer'),
   ribbon: (c, o) => {
     const im = ribbonCut();
     if (!im) return false;
@@ -335,13 +333,12 @@ export function drawRude(ctx: CanvasRenderingContext2D, n: RudeFrame, x: number,
   return ok;
 }
 /** start the sheets a stage's rude pieces need (its start), so none pops in */
-export function warmRude(need: { tea?: boolean; guard?: boolean; chestArt?: boolean; note?: boolean; ribbon?: boolean }): void {
+export function warmRude(need: { tea?: boolean; guard?: boolean; note?: boolean; ribbon?: boolean }): void {
   w5ArtReady();
   painted?.();
   // (nine sleepers or one, all they show of the soldiers' sheet, 45 MB and its copy 34, is one frame: creatureAnim.ts only)
   if (need.guard) SOLDIER_CLIPS.only([SLEEP_FRAME]);
   if (need.tea) falls();
-  if (need.chestArt) chestArt();
   if (need.note) scroll();
   if (need.ribbon) ribbon();
 }
@@ -372,6 +369,22 @@ export function tablePic(w: number, cloth: boolean): HTMLCanvasElement | null {
   if (cloth) paintCloth(q.c, w);
   else paintTable(q.c, w);
   return q.cv;
+}
+/** the chest of drawers and its drawer, each made once (w5RudeWood.ts), the bottom middle at (0, 0) */
+const chests = new Map<string, HTMLCanvasElement>();
+function woodPic(ctx: CanvasRenderingContext2D, kind: 'shut' | 'open' | 'drawer'): boolean {
+  const w = kind === 'drawer' ? TUG.w + 24 : TUG.chestW + 24, h = kind === 'drawer' ? TUG.h + 16 : TUG.chestH + 12, foot = 6;
+  let cv = chests.get(kind);
+  if (!cv || canvasLost(cv, 'chest')) {
+    const q = sheetFor(w, h);
+    if (!q) return false;
+    q.c.translate(w / 2, h - foot);
+    if (kind === 'drawer') paintDrawer(q.c);
+    else paintChest(q.c, kind === 'open');
+    chests.set(kind, (cv = q.cv));
+  }
+  ctx.drawImage(cv, -w / 2, foot - h, w, h);
+  return true;
 }
 /** UNDER THE TABLE, `w` long, made once: the shade there and the legs, down to the grass; behind Pokey and behind the cloth, so the dark under it is a place
  *  to go and he is never behind a leg */

@@ -83,7 +83,7 @@ export class RudePlay {
     for (const q of platforms) this.plats.set(q.id, q);
     (w.noteChairs ?? []).forEach((c, i) => { if (c.note !== undefined) this.noteOf.set(c.note, i); });
     this.place();
-    warmRude({ tea: !!w.pourers?.length, guard: !!w.sleepers?.length, chestArt: !!w.tugs?.some((g) => g.kind === 'drawer'), note: !!w.noteChairs?.length, ribbon: !!w.tugs?.length });
+    warmRude({ tea: !!w.pourers?.length, guard: !!w.sleepers?.length, note: !!w.noteChairs?.length, ribbon: !!w.tugs?.length });
     if (w.pourers?.length || w.cuppers?.length) warmW5Butler();
   }
 
@@ -429,7 +429,8 @@ export class RudePlay {
     if (g.kind === 'cloth') return { x: g.x, y: g.y - CLOTH.up + 14 };
     const side = g.side ?? -1, d = drawerSpan(g);
     const u = this.pullOf(s);
-    return { x: g.x + (side * TUG.chestW) / 2 + side * (d.x1 - d.x0) * u, y: g.y - (g.up ?? TUG.up) + TUG.h / 2 };
+    // (shut, tied to the knob in the middle of its front; out, to the drawer's own end)
+    return { x: g.x + (side * TUG.chestW) / 2 - side * 22 * (1 - u) + side * (d.x1 - d.x0) * u, y: g.y - (g.up ?? TUG.up) + TUG.h / 2 };
   }
   /** how far out a drawer is drawn (0 shut .. 1): it jumps out as she yanks */
   private pullOf(s: TugState): number {
@@ -485,7 +486,7 @@ export class RudePlay {
       const s = this.tugs[i], u = this.pullOf(s), d = drawerSpan(g), side = g.side ?? -1;
       const y = g.y - (g.up ?? TUG.up) + TUG.h;
       if (u > 0) drawRude(ctx, 'drawerOut', (d.x0 + d.x1) / 2 - side * (d.x1 - d.x0) * (1 - u), y, { flip: side > 0 });
-      drawRude(ctx, 'chest', g.x, g.y, { flip: side > 0 });
+      drawRude(ctx, 'chest', g.x, g.y, { flip: side > 0, open: u > 0 });
     });
     (w.cloths ?? []).forEach((c, i) => {
       if (c.x1 < view.x0 - 40 || c.x0 > view.x1 + 40) return;

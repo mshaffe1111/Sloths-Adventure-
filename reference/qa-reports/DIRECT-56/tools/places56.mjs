@@ -47,6 +47,8 @@ const SCENES = {
     const letGo = async () => { await h.page.keyboard.up('ArrowRight'); await h.page.keyboard.up('ArrowDown'); };
     const only = process.env.ONLY?.split(',');
     const shots = [
+      ['00-drawer', (n) => go(n, M.drawers[0].x - 90, 0, 400)],
+      ['00-drawer-out', async (n) => { await until(() => window.__engine().w5.rude.view.tugs[0].phase === 'out', null, 16000); await h.step(400); await h.shot(n); }],
       ['01-knoll', (n) => go(n, cl('two').x0 - 260, 0, 700)],
       ['02-bridge', (n) => go(n, cl('pair').x0 - 100, 0, 700, true)],
       ['02-bridge-mid', (n) => go(n, cl('pair').x1 + 160, 0, 500, true)],
