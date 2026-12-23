@@ -1,12 +1,12 @@
 # World 6's art: what we own, the nine skies, the paint list and its price (ART-W6, Wed 12-23)
 
-**In short.** The nine skies cost nothing and are done. The list is short: 60 pictures in three runs, in the order of worth. **Nothing is spent. Every run is Matt's own tap.**
+**In short.** The nine skies cost nothing and are done. The list is short: 61 pictures in three runs, in the order of worth. **Nothing is spent. Every run is Matt's own tap.**
 
 | | Buys | Price | With one repair run |
 |---|---|---|---|
-| **The least** | Run 1: World 6 looks finished. No stand-in is left in a place a player looks at | **$2.39 to $3.67** | up to $5.27 |
-| **The middle** | Runs 1 and 2: the in-between faces, the kind turtle, Dot's three feathers, the mill, the painted river bed | **$4.07 to $6.19** | up to $7.79 |
-| **All of it** | Runs 1, 2 and 3: the giant asleep under 6-9, the painted water, breakfast, two more otters | **$4.83 to $7.79** | up to $9.39 |
+| **The least** | Run 1: World 6 looks finished. No stand-in is left in a place a player looks at | **$2.44 to $3.67** | up to $5.27 |
+| **The middle** | Runs 1 and 2: the in-between faces, the kind turtle, Dot's three feathers, the mill, the painted river bed | **$4.12 to $6.19** | up to $7.79 |
+| **All of it** | Runs 1, 2 and 3: the giant asleep under 6-9, the painted water, breakfast, two more otters | **$4.88 to $7.79** | up to $9.39 |
 
 The high figure is each run's whole time limit, which is what we have charged since 12-17. **Count on the repair run ($1.60 at most):** nearly every past job needed one.
 My advice: run 1, then look at the levels, then decide run 2 from what still bothers us.
@@ -46,7 +46,7 @@ clearness at each level's own places. I shot one place, on a toy level.
 Sizes come from the engine lanes' own stand-ins (herd, basket, leaf, lights, mud, tide, stroke, claw), read from their branches this morning. A painted piece drops in by its name.
 Edits start from a picture picked in the same run, or from one we own, so an animal stays the same animal.
 
-### Run 1: the least: 33 pictures, 86 tries
+### Run 1: the least: 34 pictures, 89 tries
 | Picture | Kind | Size in the game, px | First level | Does he stand on it? | Tries |
 |---|---|---|---|---|---|
 | manatee | new | 336x176 | 6-3 | yes: 156 px of flat back, 26 over the water | 4 |
@@ -69,6 +69,7 @@ Edits start from a picture picked in the same run, or from one we own, so an ani
 | table | new | 300x150 | 6-4 | no: behind him | 3 |
 | pipe | new | 400x90, repeats | 6-7 | no: he runs along beside it | 3 |
 | pod | new | 72x92 | 6-6 | no | 3 |
+| rootbars | new | 32x270 | 6-6 | no: a firefly fits through, he does not | 3 |
 | jackfruit | new | 60x78 | 6-2 | no | 2 |
 | lunch | new | lunch 52x46, spoon 22x64 | 6-1, 6-4 | no | 3 |
 | farstilts | new | 264x400, far away | 6-1 | no: a far view | 3 |
@@ -138,12 +139,14 @@ about 33 s; edits 62 s on 12-21, about 70 s on 11-14. So 22 to 30 s a new pictur
 
 | Run | Pictures | Tries: new, edits | Minutes | Limit | Price |
 |---|---|---|---|---|---|
-| 1 | 33 | 63, 23 | 52 to 73 | 80 | $2.39 to $3.67 |
+| 1 | 34 | 66, 23 | 53 to 75 | 80 | $2.44 to $3.67 |
 | 2 | 18 | 18, 24 | 37 to 52 | 55 | $1.68 to $2.52 |
 | 3 | 9 | 13, 6 | 17 to 28 | 35 | $0.77 to $1.60 |
 
 **Left at Hugging Face:** the log stands at about $52.66 on 12-19. World 5's two runs of 12-21 are not in it (about $4.35 by their reports), so about $48. That is worked out, not
 read from the bill. World 5's painting day, if it is still to come, takes up to $8.94 of it.
+
+**6-6's root bars** were tried as a cut from our own roots, twice. One cut was as pale as the way on; the other read as a pole to climb. So they are painted.
 
 ## 5. The style page
 `sheets/style.jpg`: our own pictures, the colours, six rules. Lay every new take beside it before it is picked.

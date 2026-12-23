@@ -2,8 +2,8 @@
  "items": [
   {
    "name": "manatee",
-   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, clean dark brown outline, soft rounded shading, one soft light from the upper left, muted mossy mangrove swamp colours, one big old gentle manatee floating level in exact side profile, facing RIGHT, a long heavy round grey body like a smooth rock, a broad almost flat back with thin patchy green moss growing along the middle of it, small kind dark eye, soft whiskery muzzle, one paddle flipper, one round paddle tail at the left, wrinkled soft skin, calm and kind, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain bright magenta pink background",
-   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, sloth, monkey, sky, clouds, cropped, cut off, gradient background, scenery behind, floor, cast shadow, three-quarter view, perspective, top view, walrus, tusks, seal, hippo, whale, ears, teeth, smile with teeth, back legs, sad",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, clean dark brown outline, soft rounded shading, one soft light from the upper left, muted mossy mangrove swamp colours, one big old gentle manatee floating level in exact side profile, facing RIGHT, a long heavy round grey body like a smooth rock, a very broad back that is straight and level as a table along the whole middle half of its length, with a thin low even mat of patchy green moss lying flat on that level part, small kind dark eye, soft whiskery muzzle, one paddle flipper, one round paddle tail at the left, wrinkled soft skin, calm and kind, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain bright magenta pink background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, sloth, monkey, sky, clouds, cropped, cut off, gradient background, scenery behind, floor, cast shadow, three-quarter view, perspective, top view, walrus, tusks, seal, hippo, whale, ears, teeth, smile with teeth, back legs, sad, humped back, arched back, round back, tall moss, grass",
    "w": 1344,
    "h": 768,
    "seeds": [
@@ -239,6 +239,18 @@
    "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, sloth, monkey, sky, clouds, cropped, cut off, gradient background, scenery behind, floor, cast shadow, three-quarter view, perspective, top view, light, glow, seeds, insect, face, flower, candle, fire",
    "w": 832,
    "h": 1024,
+   "seeds": [
+    11,
+    23,
+    37
+   ]
+  },
+  {
+   "name": "rootbars",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, clean dark brown outline, soft rounded shading, one soft light from the upper left, muted mossy mangrove swamp colours, three thin upright mangrove roots standing close side by side in a row like the bars of a gate, tall and straight and smooth, dark brown bark, clear narrow gaps between them from top to bottom, bound together by one twisted root across the top and one across the bottom, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain bright magenta pink background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, sloth, monkey, sky, clouds, cropped, cut off, gradient background, scenery behind, floor, cast shadow, three-quarter view, perspective, top view, ladder, rungs, knobs, steps, leaves, metal, fence, wall, vine, door, cut wood",
+   "w": 512,
+   "h": 1536,
    "seeds": [
     11,
     23,
