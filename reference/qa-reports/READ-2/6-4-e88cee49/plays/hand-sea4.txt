@@ -1,0 +1,38 @@
+at the wall {"x":15130,"f":1438,"g":3.4,"hp":5,"l":3,"card":"Pokey Run through petals to pick them up."}
+sea in {"x":15352,"f":1438,"g":5.8,"hp":5,"l":3,"card":"Pokey +1 I think I let the sea in."}
+PLAN ArrowLeft 4
+ card 0.0 x 15352 Pokey +1 I think I let the sea in.
+   0.0 15352 1438 hp 5
+   2.9 14521 1202 hp 5
+PLAN - 5
+ card 5.2 x 13955 
+ card 5.5 x 13926 Pokey Run through petals to pick them up.
+   5.6 13920 915 hp 5
+ card 6.3 x 13894 
+   8.5 13854 914 hp 5
+PLAN @5900,1000 0.6
+PLAN ArrowLeft 2.5
+ card 10.6 x 5580 Pokey Flick up to hop up or over.
+ card 11.4 x 5368 Pokey +1 Flick up to hop up or over.
+   11.8 5237 936 hp 5
+ card 12.2 x 5134 Pokey +1 It's awake. Swim!
+PLAN - 24
+   14.6 4879 914 hp 5
+ card 16.2 x 4850 Pokey Flick up to hop up or over.
+   17.4 4829 914 hp 5
+ HEART 19.5 {"x":5535,"f":845,"g":25.3,"hp":4,"l":3,"card":"Pokey Flick up to hop up or over."}
+   20.3 5535 845 hp 4
+   23.2 5535 845 hp 4
+   26.2 5535 845 hp 4
+   29.2 5535 845 hp 4
+ card 30.1 x 5535 
+   32.1 5535 845 hp 4
+   35.1 5535 845 hp 4
+PLAN ArrowLeft 3
+ HEART 37.1 {"x":5535,"f":845,"g":42.9,"hp":3,"l":3,"card":""}
+   37.9 5370 887 hp 3
+PLAN - 8
+   40.7 4785 914 hp 3
+   43.5 4758 914 hp 3
+ HEART 45.4 {"x":5535,"f":845,"g":51.2,"hp":2,"l":3,"card":""}
+   46.4 5535 845 hp 2

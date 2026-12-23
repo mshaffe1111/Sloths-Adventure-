@@ -1,0 +1,8 @@
+{"stage":"6-4","bot":"child","setting":"normal","orient":"upright","wall":252,"end":"shrine","g":199.9,"x":330,"exitX":290,"lost":[],"hits":0,"rescues":0,"taps":4,"cardTaps":4,"pageErrors":0,"consoleErrors":0,"err":"","plats":[114,114],"endText":"STAGE CLEARED! Stage 6-4 · Low Tide Normal NEW MEDALS Not a scratch! Pokey got through without a single bump. TIME 3:20 SCORE 4,800 BEST New! PETALS 36/79 HITS "}
+  SAID 3.2s x888: DotYou dig. I'll sit on this door. It's a very important door.Tap here when you've read it. I'll wait!
+  SAID 7.1s x992: DotThat's mud, not a wall. Dig!
+  SAID 20.9s x2234: PokeySorry! Was this your wall?
+  SAID 128.3s x15280: PokeyI think I let the sea in.
+  SAID 166.5s x5356: PokeyIt's awake. Swim!
+  SAID 191.4s x640: DotLet's stay till it's dark.
+  SAID 198s x409: PokeyShe's waiting.

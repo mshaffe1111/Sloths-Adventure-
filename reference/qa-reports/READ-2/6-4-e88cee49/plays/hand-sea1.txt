@@ -1,0 +1,21 @@
+at the wall {"x":15130,"f":1438,"g":3.6,"hp":5,"l":3,"card":"Pokey Run through petals to pick them up."}
+sea in {"x":15330,"f":1438,"g":6,"hp":5,"l":3,"card":"Pokey +1 I think I let the sea in."}
+PLAN - 9
+ card 0.0 x 15335 Pokey +1 I think I let the sea in.
+   0.0 15335 1438 hp 5
+   2.8 15386 1330 hp 5
+ card 5.2 x 15398 
+ card 5.5 x 15398 Pokey Run through petals to pick them up.
+   5.6 15398 1330 hp 5
+   8.5 15398 1330 hp 5
+PLAN ArrowRight 7
+   11.2 15366 1330 hp 5
+   14.0 15366 1330 hp 5
+PLAN - 6
+   16.7 15398 1330 hp 5
+   19.5 15398 1330 hp 5
+ card 20.8 x 15398 
+PLAN ArrowLeft 7
+   22.2 15376 1330 hp 5
+   25.0 14557 1125 hp 5
+   27.9 13694 914 hp 5

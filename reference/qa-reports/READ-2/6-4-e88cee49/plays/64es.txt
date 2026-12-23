@@ -1,0 +1,10 @@
+{"stage":"6-4","bot":"child","setting":"easy","orient":"sideways","wall":222,"end":"shrine","g":172.1,"x":322,"exitX":290,"lost":[],"hits":0,"rescues":0,"taps":4,"cardTaps":4,"pageErrors":0,"consoleErrors":0,"err":"","plats":[114,114],"endText":"×3 Pokey She's waiting."}
+  SAID 3.4s x845: DotYou dig. I'll sit on this door. It's a very important door.Tap here when you've read it. I'll wait!
+  SAID 4.8s x994: DotThat's mud, not a wall. Dig!
+  SAID 5.5s x1189: Dot+1That's mud, not a wall. Dig!
+  SAID 6.3s x1427: DotThat's mud, not a wall. Dig!
+  SAID 16.3s x2218: PokeySorry! Was this your wall?
+  SAID 108.7s x15310: PokeyI think I let the sea in.
+  SAID 147.1s x5375: PokeyIt's awake. Swim!
+  SAID 168.1s x701: DotLet's stay till it's dark.
+  SAID 171.5s x392: Dot+1Let's stay till it's dark.
