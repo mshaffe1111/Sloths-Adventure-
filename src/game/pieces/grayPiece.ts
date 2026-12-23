@@ -12,7 +12,7 @@ const GRAY = { back: '#d9d9de', upright: '#cdcdd3', stone: '#74747c', edge: '#55
 class GrayPiece implements StagePiece {
   readonly kind = 'gray';
   readonly layers: readonly PieceLayer[] = ['world'];
-  constructor(private readonly out: { x: number; y: number }, private readonly petals: readonly Collectible[] = []) {}
+  constructor(private readonly out: { x: number; y: number }, private readonly flags: ReadonlyArray<{ x: number; y: number; reached?: boolean }>, private readonly petals: readonly Collectible[] = []) {}
   step() {}
   draw(ctx: CanvasRenderingContext2D, _layer: PieceLayer, host: PieceHost) {
     const v = host.view, w = v.w / v.zoom + 80, h = v.h / v.zoom + 80, x0 = v.x - 40, y0 = v.y - 40;
@@ -31,6 +31,21 @@ class GrayPiece implements StagePiece {
     }
     // (ENG-W6LIGHTS: the petals, over this flat ground: painted under it nobody ever saw them. Those a piece hangs and drops itself (`arc`) it draws itself)
     for (const q of this.petals) if (!q.collected && q.x > x0 && q.x < x0 + w && q.y > y0 && q.y < y0 + h) drawLoosePetal(ctx, q.x, q.y, host.t * 0.6 + q.id);
+    // a flag: a pole and a pennant, whole once he has it
+    for (const f of this.flags) {
+      if (f.x > x0 + w || f.x < x0) continue;
+      ctx.fillStyle = GRAY.edge;
+      ctx.fillRect(f.x - 3, f.y - 104, 6, 104);
+      ctx.beginPath();
+      ctx.moveTo(f.x + 3, f.y - 104);
+      ctx.lineTo(f.x + 48, f.y - 88);
+      ctx.lineTo(f.x + 3, f.y - 72);
+      ctx.closePath();
+      if (f.reached) { ctx.fillStyle = '#fffbe8'; ctx.fill(); }
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = GRAY.edge;
+      ctx.stroke();
+    }
     // the way out: a plain arch
     const e = this.out;
     ctx.fillStyle = GRAY.edge;
@@ -43,6 +58,6 @@ class GrayPiece implements StagePiece {
 export const GRAY_PIECE: PieceKind = {
   id: 'gray',
   start(stage) {
-    return stage.gray ? new GrayPiece({ x: stage.exitTotemX, y: stage.exitTotemY }, stage.collectibles.filter((q) => q.type === 'flower' && !q.arc)) : null;
+    return stage.gray ? new GrayPiece({ x: stage.exitTotemX, y: stage.exitTotemY }, stage.checkpoints ?? [], stage.collectibles.filter((q) => q.type === 'flower' && !q.arc)) : null;
   },
 };

@@ -11,7 +11,7 @@ import { DIG_TOY, digHallLayout } from '../../src/game/direct/digHarness.ts';
 import type { DigGame } from '../../src/game/pictures/dig.ts';
 import type { PicturePiece } from '../../src/game/pieces/picturePiece.ts';
 import type { DugHallPiece } from '../../src/game/pieces/dugHallPiece.ts';
-import { BAY, leftOf, nodeKey, SILL, type DugNode } from '../../src/game/dugHall.ts';
+import { BAY, leftOf, nodeKey, rockAt, SILL, thinAt, topOf, type DugNode } from '../../src/game/dugHall.ts';
 import { digHand, type Kind } from '../difficulty/digHand.ts';
 import { playStep, roadTo, whereNow } from './dugPlay.ts';
 
@@ -31,7 +31,7 @@ for (const [kind, way] of [['dig', 'short'], ['dig-second', 'short'], ['dig-deep
   if (H.opened) say('its road had to be opened');
   const by = stand.get(`${kind} ${way}`) ?? stand.set(`${kind} ${way}`, new Map()).get(`${kind} ${way}`)!;
   for (let c = 0; c < 9; c++) if (h.rows[1][c] === '#' && !H.thin.has(c)) by.set(c, (by.get(c) ?? 0) + 1);
-  for (const c of H.thin.keys()) { const k = `${kind} ${way}`; bays.set(k, (bays.get(k) ?? 0) + 1); by.set(-c, (by.get(-c) ?? 0) + 1); }
+  for (const c of H.thin.keys()) if (c < 9) { const k = `${kind} ${way}`; bays.set(k, (bays.get(k) ?? 0) + 1); by.set(-c, (by.get(-c) ?? 0) + 1); }
   r.safe = true; r.useRealInput();
   let f = 0;
   const go = (goal: (q: DugNode) => boolean, where: string): boolean => {
@@ -55,18 +55,19 @@ for (const [kind, way] of [['dig', 'short'], ['dig-second', 'short'], ['dig-deep
   const row = h.falls!.door.r, out = (q: DugNode) => q.c === 9 && q.r === row, sill = (q: DugNode) => q.c === SILL && q.r === 0;
   if (!go(out, 'the way out') || !go(sill, 'the carving')) continue;
   let bad = false;
-  for (const [c, q] of H.thin) {
+  for (const [k0, q] of H.thin) {
     if (q.gone) continue;
-    Object.assign(r.p, { x: leftOf(h, c) + BAY.w / 2, y: h.y - 3, vx: 0, vy: 0, grounded: false, hanging: false, climbing: false }); (r.e as unknown as { dugHold: unknown }).dugHold = null;
+    const { c, r: row } = thinAt(h, k0), y0 = topOf(h, row);
+    Object.assign(r.p, { x: leftOf(h, c) + BAY.w / 2, y: y0 - 3, vx: 0, vy: 0, grounded: false, hanging: false, climbing: false }); (r.e as unknown as { dugHold: unknown }).dugHold = null;
     for (let k = 0; k < 110; k++) r.frame({});
-    if (!q.gone) { say(`thin bay ${c} never went`); bad = true; break; }
+    if (!q.gone) { say(`thin square ${c}, ${row} never went`); bad = true; break; }
     T.thin++;
-    if (r.p.y < h.y + 20) { say(`thin bay ${c} went and he stands on the air (${Math.round(r.p.y)})`); bad = true; break; }
-    if (!go(sill, `the carving, thin bay ${c} gone`)) { bad = true; break; }
+    if (r.p.y < y0 + 20) { say(`thin square ${c}, ${row} went and he stands on the air (${Math.round(r.p.y)})`); bad = true; break; }
+    if (!go(sill, `the carving, thin square ${c}, ${row} gone`)) { bad = true; break; }
   }
   if (bad || !go(out, 'the way out, the thin floor gone')) continue;
   const thin = [...H.thin.keys()]; H.respawn();
-  if (thin.some((c) => h.rows[1][c] !== '#' || H.thin.get(c)!.gone)) { say('put back, a thin bay is not whole'); continue; }
+  if (thin.some((k) => { const q = thinAt(h, k); return !rockAt(h, q.c, q.r) || H.thin.get(k)!.gone; })) { say('put back, a thin bay is not whole'); continue; }
   for (let k = 0; k < 400 && !(r.e as unknown as { exitOn: boolean }).exitOn; k++) { const q = whereNow(h, r); r.frame(q && q.s === 'C' ? { down: k % 6 < 3 } : { right: true }); }
   if (!(r.e as unknown as { exitOn: boolean }).exitOn) say('not out by the door');
   T.secs += f / 30; T.longest = Math.max(T.longest, f / 30);

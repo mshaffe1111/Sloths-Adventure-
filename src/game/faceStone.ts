@@ -14,6 +14,10 @@
  * Trodden on without being asked for, an ANSWERING stone hears him too: its eyes open, look back at the stone he should ask, and shut
  * (FACE.peek s). It does not move.
  *
+ * A GATE may answer instead (`answer.gate`, 7-1): a slab that hangs in the way, its face on its foot. Asked, it opens a breath later, quickly; it stands open GATE.rest
+ * s, sags GATE.sags s with its eyes drooping, and drops shut. It never comes down on him: it waits. And a WEIGHT on the asking stone (a fallen tile, crackTile.ts) is a
+ * foot that never leaves: it hears it, it opens, and it does not shut.
+ *
  * The answering stone is a pillar: its body comes up out of the ground with it, so nobody is ever under it, and it never sinks onto
  * someone who is in the way of it (puzzlePlay.ts liftOver, asked by the piece).
  */
@@ -60,6 +64,12 @@ export const FACE = {
   groove: 58,
 } as const;
 
+/**
+ * A GATE'S TIMES, from the lead's and DIRECT-62's clock for 7-1: open `opens` s after the breath ends; he fits under it `rest` + `sags` s more (3.4, Easy 4.3). `fits`:
+ * it sags down to this much room (px), his drawn height and a hair, then drops shut in `drops` s. `shows`: this much of it, its eyes, stays in sight when it is open. `near`: he is at it (px)
+ */
+export const GATE = { opens: 0.4, rest: { normal: 2.5, easy: 3.4 }, sags: 0.9, fits: 94, drops: 0.22, shows: 26, w: 36, near: 96 } as const;
+
 /** ONE ROW: this face, that answer. `x` is a stone's middle, `floor` the ground's y it is set in */
 export interface FaceRow {
   /** the stone he asks by treading on. `up`: its top stands this far over the floor (0, or unset: flush with it) */
@@ -72,7 +82,7 @@ export interface FaceRow {
   /** how fast it rises and sinks (px/s), where he has to step from one moving stone to another (FACE.speed) */
   speed?: number;
   /** the stone that answers, when it is not the one he trod on */
-  answer?: { x: number; floor: number; w?: number };
+  answer?: { x: number; floor: number; w?: number; /** a gate this tall (px), hanging down to the floor from what is over it */ gate?: number };
   /** a face with a name, and a face that SLEEPS till the one named here (laid before it) hears him: asleep it asks nothing; it wakes on the
    *  frame that one hears, and sleeps again once that one's stone is up */
   id?: string;
@@ -90,6 +100,8 @@ export interface FaceLaid {
   baseY: number;
   rise: number;
   speed?: number;
+  /** a gate, this tall, open this long (s) before it sags */
+  gate?: { h: number; rest: number };
   /** it sleeps till this row (its index in the stage's faces) hears him */
   after?: number;
   /** the groove the light runs along, from the asking stone to the answering one; empty when they are one stone (the light runs round
@@ -133,9 +145,9 @@ export type FaceEvent = 'heard' | 'blink' | 'move' | 'top' | 'back' | 'shut' | '
 
 /**
  * one fixed step. `on`: he stands on the asking stone now. `held`: someone is where the stone would come down (it waits). `breathS`:
- * the breath's length now (breathNow)
+ * the breath's length now (breathNow); `weight`: a fallen tile lies on the asking stone
  */
-export function stepFace(l: Pick<FaceLaid, 'rise' | 'speed'>, r: FaceRun, dt: number, on: boolean, held: boolean, breathS: number, onStone = false): FaceEvent {
+export function stepFace(l: Pick<FaceLaid, 'rise' | 'speed' | 'gate'>, r: FaceRun, dt: number, on: boolean, held: boolean, breathS: number, onStone = false, weight = false): FaceEvent {
   const trod = on && !r.on, trodStone = onStone && !r.onStone;
   r.on = on;
   r.onStone = onStone;
@@ -147,16 +159,18 @@ export function stepFace(l: Pick<FaceLaid, 'rise' | 'speed'>, r: FaceRun, dt: nu
   if (r.phase === 'shut') {
     r.slept = r.asleep ? r.slept + dt : 0;
     if (r.asleep) { if (trod) r.twitch = FACE.start; else if (trodStone) { r.peek = FACE.peek; ev = 'peek'; } }
-    else if (trod) { r.breath = breathS; r.peek = 0; go('breath', 'heard'); }
+    else if (trod || weight) { r.breath = breathS; r.peek = 0; go('breath', 'heard'); }
     else if (trodStone) { r.peek = FACE.peek; ev = 'peek'; }
     return ev;
   }
   r.t += dt;
   const eps = dt * 0.01;
   if (r.phase === 'breath') { if (r.t >= r.breath - eps) go('move', 'move'); }
-  else if (r.phase === 'move') { r.up = Math.min(l.rise, r.up + (l.speed ?? FACE.speed) * dt); if (r.up >= l.rise) go('rest', 'top'); }
-  else if (r.phase === 'rest') { if (r.t >= FACE.rest - eps) go('back', 'back'); }
-  else if (!held) { r.up = Math.max(0, r.up - (l.speed ?? FACE.speed) * dt); if (r.up <= 0) { go('shut', 'shut'); r.blink = 0; } }
+  else if (r.phase === 'move') { r.up = Math.min(l.rise, r.up + (l.gate ? l.rise / GATE.opens : l.speed ?? FACE.speed) * dt); if (r.up >= l.rise) go('rest', 'top'); }
+  else if (r.phase === 'rest') { if (weight) r.t = 0; else if (r.t >= (l.gate?.rest ?? FACE.rest) - eps) go('back', 'back'); }
+  // (a gate the weight comes on to as it sags goes up again: it is a foot, and it is on it now)
+  else if (l.gate && weight) go('move', 'move');
+  else if (!held) { r.up = Math.max(0, r.up - (l.gate ? (r.up > GATE.fits ? (l.rise - GATE.fits) / GATE.sags : GATE.fits / GATE.drops) : l.speed ?? FACE.speed) * dt); if (r.up <= 0) { go('shut', 'shut'); r.blink = 0; } }
   // (asked again while it is busy: it heard him, one blink, and nothing starts over)
   if (trod && ev === null) { r.blink = FACE.blink; ev = 'blink'; }
   return ev;
@@ -198,19 +212,28 @@ export function faceFaults(f: FaceRow, floors: ReadonlyArray<{ x0: number; x1: n
     const aw = a.w ?? FACE.w;
     if (!ground(a.x, a.floor, aw / 2)) out.push(`${at}: no floor laid at y ${a.floor} under the whole of its answer at x ${a.x}`);
     const near = Math.abs(a.x - f.x) - aw / 2;
-    if (near < w / 2) out.push(`${at}: its answer at x ${a.x} stands in it`);
-    if (near + aw > FACE.ahead) out.push(`${at}: the far edge of its answer is ${Math.round(near + aw)} px from where he asks, out of an upright view (${FACE.ahead})`);
+    if (near < w / 2 && a.gate === undefined) out.push(`${at}: its answer at x ${a.x} stands in it`);
+    if (a.gate !== undefined) { if (!(f.rise >= GATE.fits + 6 && f.rise <= a.gate)) out.push(`${at}: its gate, ${a.gate} px tall, rises ${f.rise}: he fits under ${GATE.fits}, and it goes no higher than itself`); }
+    else if (near + aw > FACE.ahead) out.push(`${at}: the far edge of its answer is ${Math.round(near + aw)} px from where he asks, out of an upright view (${FACE.ahead})`);
   } else if (f.up) out.push(`${at}: a stone that lifts him itself lies flush with the floor`);
   return out;
 }
 
 /** a row's platforms (pushed by the lay, drawn by the face's own art) and the row as the stage holds it */
-export function layFace<P>(f: FaceRow, put: (p: { x: number; y: number; width: number; height: number; type: 'solid'; art: 'kit'; rises: true }) => P & { id: number }, after?: number): FaceLaid {
+export function layFace<P>(f: FaceRow, put: (p: { x: number; y: number; width: number; height: number; type: 'solid'; art: 'kit'; rises?: true }) => P & { id: number }, after?: number, easy = false): FaceLaid {
   const w = f.w ?? FACE.w, up = f.up ?? 0;
   const stone = (x: number, y: number, width: number, height: number = FACE.h) => put({ x: x - width / 2, y, width, height, type: 'solid', art: 'kit', rises: true }).id;
   const ask = stone(f.x, f.floor - up, w, up ? FACE.shelf : FACE.h);
   const a = f.answer;
   if (!a) return { ask, stone: ask, baseY: f.floor, rise: f.rise, ...(f.speed ? { speed: f.speed } : {}), groove: [], ...(after !== undefined ? { after } : {}) };
+  if (a.gate !== undefined) {
+    const gw = a.w ?? GATE.w, foot = f.floor + FACE.groove;
+    const gate = put({ x: a.x - gw / 2, y: a.floor - a.gate, width: gw, height: a.gate, type: 'solid', art: 'kit' }).id;
+    return {
+      ask, stone: gate, baseY: a.floor - a.gate, rise: f.rise, gate: { h: a.gate, rest: GATE.rest[easy ? 'easy' : 'normal'] }, ...(after !== undefined ? { after } : {}),
+      groove: (f.groove ?? (Math.abs(a.floor - f.floor) < 1 ? [{ x: f.x + ((a.x > f.x ? 1 : -1) * w) / 2, y: foot }, { x: a.x, y: foot }, { x: a.x, y: a.floor }] : [])).map((q) => ({ ...q })),
+    };
+  }
   const dir = a.x > f.x ? 1 : -1, y = Math.max(f.floor, a.floor) + FACE.groove;
   return {
     ask, stone: stone(a.x, a.floor, a.w ?? FACE.w), baseY: a.floor, rise: f.rise, ...(f.speed ? { speed: f.speed } : {}), ...(after !== undefined ? { after } : {}),

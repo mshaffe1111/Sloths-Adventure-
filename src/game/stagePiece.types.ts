@@ -178,6 +178,12 @@ export interface PieceHost {
   neighbourAt?(id: string): { x: number; carries: boolean } | null;
   /** the middle of the water between the last two backs of herd `k` as they stroll, while both hold; else null */
   herdGap?(k: number): number | null;
+  /** set down here with nothing lost, the view on him at once: for a moment when nothing of the stage is seen (pieces/dugHallPiece.ts) */
+  setDown?(x: number, y: number, facing: 1 | -1): void;
+  /** has this been shown him before, since the game was opened? From now on, yes */
+  shownBefore?(what: string): boolean;
+  /** how many times he has swung a fist or a foot on this stage run (pieces/copyHandPiece.ts) */
+  readonly swings?: number;
   /** he is thrown up at `up` px/s, and across at `vx` (unset: as he goes): a launch, never cut short as a tapped jump is */
   toss?(up: number, vx?: number): void;
   // [/ENG-W6HERD]
@@ -221,6 +227,8 @@ export interface StagePiece {
   readonly layers: readonly PieceLayer[];
   /** one fixed step (dt s) */
   step(dt: number, host: PieceHost): void;
+  /** it has him on his back: his thumb does nothing for this step, and what he holds is his again after (pieces/copyHandPiece.ts) */
+  readonly limp?: boolean;
   /** draw on one of its layers (ctx is in world px for 'back', 'world' and 'front', screen px for 'screen') */
   draw?(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost): void;
   /** he has respawned at a flag: put back what his run changed (a required piece is whole again, STAGE-RULES) */
@@ -288,6 +296,8 @@ export interface StagePiece {
 export interface PieceKind {
   readonly id: string;
   start(stage: GeneratedStage, host: PieceHost): StagePiece | null;
+  /** after the first, one more for each further thing of its kind that lives by itself (ENG-W7DIG: 7-6's three halls) */
+  more?(stage: GeneratedStage, host: PieceHost): readonly StagePiece[];
   /** the stage's platforms whose rock under them this kind paints itself, its own floor (the rest nook under its roof): each is marked
    *  `lipOnly` as the pieces start, so a shelf painter draws only its lip over the piece's painting, never a slab pasted on it */
   paintsUnder?(stage: GeneratedStage): readonly Platform[];
