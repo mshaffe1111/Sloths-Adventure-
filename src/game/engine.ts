@@ -4420,7 +4420,8 @@ export class GameEngine {
       exitItem.isLocked = !isExitUnlocked;
       // (its call waits till he stands on its own floor: a hop there keeps it, a climb up to it does not start it)
       if (this.doorStand.of !== exitItem) this.doorStand = { of: exitItem, floor: doorFloor(this.platforms, exitItem.x, exitItem.y) };
-      if (p.grounded) exitItem.here = onDoorFloor(this.doorStand.floor, p.x, p.y);
+      // (nor before he has sat at his own table, World 5's last room: it waits till he is free to walk)
+      if (p.grounded) exitItem.here = onDoorFloor(this.doorStand.floor, p.x, p.y) && (this.w5?.rooms?.free ?? true);
       // a sealed door shows how many are still missing
       exitItem.missing = isQuotaType ? Math.max(0, this.currentStage.config.targetCount - currentProgress) : undefined;
     }

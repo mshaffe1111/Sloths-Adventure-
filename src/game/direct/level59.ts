@@ -9,7 +9,7 @@
 import type { Beat, DirectLayout, DirectLevel, Floor, Say, Setting } from './lay.ts';
 import { ROOM } from '../w5Rooms.ts';
 import { DOT_LINES } from '../dotLinesData.ts';
-import { HOLLOW, NAME_CARD, POST_59, ROOMS_59, type At } from './level59Rooms.ts';
+import { NAME_CARD, POST_59, ROOMS_59, type At } from './level59Rooms.ts';
 
 type Pt = { x: number; y: number };
 /** everything past the turn stands this much higher than WELL writes it (px): there his road back must be past any jump from his road out */
@@ -186,16 +186,17 @@ export function build59(s: Setting, only?: readonly string[], joined = true): Bu
   // (the hard one, late: two flowers, right before the last room)
   at('view2');
   // THE STAIRS, BROKEN AGAIN (the lead, 12-23: real jumps on the ways between the last rooms, for the two minutes; moving, never waiting): the opening's own gaps, a hollow
-  // under each with its step at the far side, four of them, and then a climb. Up there, a breath and a flag right before the last three rooms
+  // under each with its step at the far side, three of them, and then a climb. Up there, a breath and a flag right before the last three rooms
   const hollow = (x0: number, up: number): Floor[] => [g(x0, x0 + 50, up - 170), g(x0 + 50, x0 + gap, up - 85)];
   beats.push({
     name: 'the stairs, broken again', x0: 5530, x1: 7060,
-    floors: [t(5530, 5640, 2607), g(5530, 5640, 2381 - HOLLOW), ...hollow(5640, 2607), g(5750, 5910, 2652), ...hollow(5910, 2652), g(6020, 6180, 2700), ...hollow(6180, 2655), g(6290, 6450, 2655), ...hollow(6450, 2607), g(6560, 6900, 2607),
+    // (its first floor long enough for a run-up: on 110 px he stepped back for one through room 8's door)
+    floors: [g(5530, 5860, 2607), ...hollow(5860, 2607), g(5970, 6130, 2655), ...hollow(6130, 2655), g(6240, 6440, 2700), ...hollow(6440, 2607), g(6550, 6900, 2607),
       t(6650, 6820, 2827), t(6820 + gap, 7060, 2827)],
-    climbs: [{ x: 6730, top: y(2827), bottom: y(2607), holds: true }], flags: [flag(5590, 2607), flag(6610, 2607), flag(6990, 2827)],
-    petals: petal([5695, 2715], [5965, 2760], [6235, 2765], [6505, 2715], [6875, 2900]), lights: [candle(5614, 2607), candle(6100, 2700), candle(6795, 2827), candle(7036, 2827)],
+    climbs: [{ x: 6730, top: y(2827), bottom: y(2607), holds: true }], flags: [flag(5600, 2607), flag(6640, 2607), flag(6990, 2827)],
+    petals: petal([5915, 2715], [6185, 2765], [6495, 2765], [6875, 2900]), lights: [candle(5800, 2607), candle(6340, 2700), candle(6795, 2827), candle(7036, 2827)],
   });
-  by([5615, 2607], [5830, 2652], [6100, 2700], [6370, 2655], [6620, 2607], [6730, 2607]);
+  by([5840, 2607], [6050, 2655], [6340, 2700], [6640, 2607], [6730, 2607]);
   way.push({ x: 6730, y: y(2827), rope: true });
   by([6800, 2827], [6990, 2827]);
   at('last');

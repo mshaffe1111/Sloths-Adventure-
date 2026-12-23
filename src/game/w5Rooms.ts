@@ -261,6 +261,8 @@ export class W5Rooms {
   crowd: { room: number; t: number; rate: number; made: Try; others: Try[]; secs: number; /** where in the try that made it he begins (s) */ from: number; home: { x: number; y: number; facing: 1 | -1 } } | null = null;
   /** he takes his own chair: how long since (s), where from, and whether the picture of his tries comes next */
   rest: { t: number; x: number; y: number; next: boolean; said: boolean } | null = null;
+  /** when he sat down in it (game time; Infinity: not yet) */
+  satAt = Infinity;
   /** he sits in it */
   get seated(): boolean {
     return !!this.rest && this.rest.t >= CROWD.hop;
@@ -311,6 +313,10 @@ export class W5Rooms {
   /** the crowd is on: his thumb is not his (engine.ts w5Controls) */
   get playing(): boolean {
     return !!this.crowd || !!this.rest;
+  }
+  /** he is free to go on to the door: he has sat in his own chair and seen what there was to see (a level with no such chair: always) */
+  get free(): boolean {
+    return !this.row.crowd || (this.crowdDone && !this.playing);
   }
   /** the pace the room's pieces run at (1, or the crowd's own) */
   get rate(): number {
@@ -505,6 +511,7 @@ export class W5Rooms {
     Object.assign(p, { x: c.seat, y: c.floor, vx: 0, vy: 0, grounded: true, ducking: true, facing: 1 });
     if (!s.said) {
       s.said = true;
+      this.satAt = h.t;
       h.sfx('pop');
       if (c.sits) h.say(c.sits, 'Pokey');
     }
