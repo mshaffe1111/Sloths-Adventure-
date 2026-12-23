@@ -15,6 +15,7 @@ Five new hand-made stages. They take the place of the old 5-5 to 5-9, which are 
 - **5-9, Table for One.** Fourteen rooms up the parlour stairs, each one screen with one rule. A miss puts him back at that room's door at once and costs nothing. At the end, whoever missed sees his
   lost tries together.
 - **A drop in 5-5 to 5-9 goes down into banks of mist**, so only a bough looks like something to stand on.
+- **4-9: petals lead out over the two glides that began at a bare wall**, two over each. They are four of the ring's own petals, moved; nothing else on the tower changed.
 - **No level opens on an empty sky.** On a slow phone the title card waits, 4 seconds at most, until the first view's trees are there.
 - **5-4: the evening woods no longer flash up in the afternoon.** The change of light in World 5 no longer holds the picture still for a fifth of a second and more (below).
 - **What's New, 0.10.21, "All the way up to her parlour"** (the lead's words): "World 5 goes on: five new stages, all the way up to her parlour." / "5-5: I can pick the golden orchid, but then my
@@ -56,8 +57,8 @@ Five new hand-made stages. They take the place of the old 5-5 to 5-9, which are 
 - **5-9: no test notices a room that makes him stand and wait.** The time test asks only that the model never says longer than a real play. A second row comes after this release. (CHECKED, REL-52)
 - [FILL: every red of the full run, by name. On the candidate so far: w5ReachPieces' note (cured), labelSafe case 3 (5-9's door; the test must learn
   the new rule, DIRECT-59 has it), artUse case 1 (waits for Matt)]
-- [FILL, only once ENG-W5JOIN sends the cure's hash; until then it is NOT cured] **Found before the release, never on the live game:** 5-7's sky stayed at dusk nearly to the top and then jumped to night, and
-  5-6's last evening light never came. Cured, with a check that climbs the level and reads the light.
+- **Found before the release and cured, never on the live game** (REL-51 `9f86d4d5d599c0e2d044917be98cbfb2e19a0c34`, joined in `750a77914`; the lead and READ-2 looked and said yes): 5-7's sky stayed at dusk nearly to the top and then jumped to night, and
+  5-6's last evening light never came. A check now climbs the level and reads the light.
 
 **Frame times** against 4-3, middle and p95; our bar is 1.2. A software renderer, not a phone: read the ratios, not the ms. [FILL: REL-51 reads all five, and 5-4, on the head that ships]
 
@@ -78,10 +79,10 @@ These are not of the head that ships. 5-6 is DIRECT-56's (`ae8cb86ff`), the othe
 
 ## Merged into this branch
 The last hash of each lane, from ENG-W5JOIN:
-- 5-5 `b6da92d047f61b5117d856ead8bac82b72ebd252`, 5-6 `8191fab4f8c743aabd36db88079da65c8d0d0c8c`, 5-7 `6c4083996c392ea55dd25b2ecb15a7535d5feda5`, 5-8 `75b5c4ec7f776019842975060a47e5de828ae64f`, 5-9
+- 5-5 `b6da92d047f61b5117d856ead8bac82b72ebd252`, 5-6 `8191fab4f8c743aabd36db88079da65c8d0d0c8c`, 5-7 `de8d3d15dcad33f24ccd14d75473ffc749d85484`, 5-8 `75b5c4ec7f776019842975060a47e5de828ae64f`, 5-9
   `e6cc731069e06736c75c3342dcc08ab132d6a496` [FILL: one more to come, a test];
 - ENG-LIGHT `eafc49b6a559af479f72bc2b28a8b9b3f1c7e542`, ENG-W5T `7f9b497266403b27997020f4523e87c6c02c0895`, ENG-W5D `67bbc3753489907653f79740e324241f15573916`, REL-51
-  `6f791d1d93a495fe4b133f5e144fb5d4ff0c11c6` [FILL: and its cure of the stuck light]; ENG-BOTS2 and ENG-STEPFOOT as ENG-W5JOIN's report names them.
+  `9f86d4d5d599c0e2d044917be98cbfb2e19a0c34`; ENG-BOTS2 and ENG-STEPFOOT as ENG-W5JOIN's report names them.
 
 ## The checks
 | Check | On | By | Result |
