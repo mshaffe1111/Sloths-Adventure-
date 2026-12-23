@@ -201,6 +201,8 @@ function lay65(s: Setting): { layout: DirectLayout; marks: Marks65 } {
   beat('9 she stays', R + 930, z + 2230, {
     floors: [ground(R + 930, z, 120, true, true), ...r9.slice(0, 2).map((q) => pier(...q)), ground(r9[2][0], r9[2][1], r9[2][2], true)], flags: [at(z - 95, 120)], water: [gray(z, r9[2][0])],
     dot: [{ x0: z - 160, x1: z + 2220, first: last }],
+    // (halfway from her to the door one small thing to do, and no danger: an otter fast asleep, a petal on his nose. The lead, 12-23, 2:52 PM)
+    naps: [{ x: z + 1250, floor: up(100), petal: true }],
     petals: [petal(R + 1130, 120)],
   });
   // (between: at his ear while they are out of the basket. Never on a basket's stretch: there she sits in it with him, and a second Dot in the air spoils the joke)
