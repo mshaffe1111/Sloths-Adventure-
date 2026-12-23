@@ -1,0 +1,7 @@
+live 4-9 sideways {"frames":3689,"W":36540,"H":2800,"tall":false,"canvas":[1688,780]}
+new 4-9 sideways {"frames":3689,"W":36540,"H":2800,"tall":false,"canvas":[1688,780]}
+new43 4-3 sideways {"frames":2106,"W":21000,"H":2000,"tall":false,"canvas":[1688,780]}
+sideways live 4-9 x1: middle 13.6 p95 22.2 worst 89.5 ms (3689 frames, every one drawn at 1688x780@q0) | over 33.4: 21 | over 50: 5 | over 85: 1 at x20146,y1590 89.5 | to live: 1.000x middle, 1.000x p95
+sideways new 4-9 x1: middle 15.6 p95 24.4 worst 109.5 ms (3689 frames, every one drawn at 1688x780@q0) | over 33.4: 41 | over 50: 7 | over 85: 2 at x2239,y2400 109.5; x20184,y1590 94.7 | to live: 1.147x middle, 1.099x p95
+sideways new43 4-3 x1: middle 21.8 p95 33.7 worst 74.8 ms (2106 frames, every one drawn at 1688x780@q0) | over 33.4: 112 | over 50: 6 | over 85: 0 | to live: 1.603x middle, 1.518x p95
+EXIT 0

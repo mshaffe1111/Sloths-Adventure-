@@ -1,0 +1,102 @@
+HEAD 4f2bc17107e68a3a81bffe6f2932220d0468a828
+$ node tools/perf/floorsee.mjs 4-9,5-1,5-2,5-3,5-4 --setting normal,easy --shape upright,sideways --jobs 4 --out /tmp/claude-0/s/814435744300/scratchpad/q7/floorsee
+RED 4-9 sideways normal x 1740 to 1804, y 2130, moss_stone solid #7 with 0.00, under its top: spireArt.ts drawLedges 77%
+RED 4-9 sideways normal x 3380 to 3444, y 2130, moss_stone solid #8 with 0.00, under its top: spireArt.ts drawLedges 100%
+RED 4-9 sideways normal x 4700 to 4764, y 2130, moss_stone solid #9 with 0.00, under its top: spireArt.ts drawLedges 100%
+RED 4-9 sideways normal x 6440 to 6504, y 1860, moss_stone solid #18 with 0.00, under its top: spireArt.ts drawLedges 77%
+RED 4-9 sideways normal x 8010 to 8074, y 1860, moss_stone solid #19 with 0.00, under its top: spireArt.ts drawLedges 85%
+RED 4-9 sideways normal x 9570 to 9634, y 1860, moss_stone solid #20 with 0.00, under its top: spireArt.ts drawLedges 100%
+RED 4-9 sideways normal x 14030 to 14094, y 1590, moss_stone solid #44 with 0.00, under its top: spireArt.ts drawLedges 77%
+RED 4-9 sideways normal x 15320 to 15384, y 1590, moss_stone solid #45 with 0.00, under its top: spireArt.ts drawLedges 100%
+RED 4-9 sideways normal x 16720 to 16784, y 1590, moss_stone solid #46 with 0.00, under its top: spireArt.ts drawLedges 100%
+RED 4-9 sideways normal x 20060 to 20124, y 1320, moss_stone solid #57 with 0.00, under its top: spireArt.ts drawLedges 77%
+RED 4-9 sideways normal x 21850 to 21914, y 1320, moss_stone solid #58 with 0.00, under its top: spireArt.ts drawLedges 100%
+RED 4-9 sideways normal x 23480 to 23544, y 1320, moss_stone solid #59 with 0.00, under its top: spireArt.ts drawLedges 100%
+RED 4-9 sideways normal x 26090 to 26154, y 1050, moss_stone solid #71 with 0.00, under its top: spireArt.ts drawLedges 77%
+RED 4-9 sideways normal x 27010 to 27074, y 1050, moss_stone solid #72 with 0.00, under its top: spireArt.ts drawLedges 100%
+RED 4-9 sideways normal x 28510 to 28574, y 1050, moss_stone solid #73 with 0.00, under its top: spireArt.ts drawLedges 100%
+RED 4-9 sideways normal x 32120 to 32184, y 780, moss_stone solid #81 with 0.00, under its top: spireArt.ts drawLedges 77%
+RED 4-9 sideways normal x 35570 to 35854, y 510, moss_stone solid #85 with 0.00, under its top: spireArt.ts shearStamp 87%
+RED 4-9 sideways normal x 35854 to 36138, y 510, moss_stone solid #85 with 0.00, under its top: spireArt.ts shearStamp 100%
+4-9 sideways normal 298 stretches of 88 solids, 7 shut and not judged, 57 s
+RED 4-9 sideways easy x 1740 to 1804, y 2130, moss_stone solid #7 with 0.00, under its top: spireArt.ts drawLedges 77%
+RED 4-9 sideways easy x 3380 to 3444, y 2130, moss_stone solid #8 with 0.00, under its top: spireArt.ts drawLedges 100%
+RED 4-9 sideways easy x 4700 to 4764, y 2130, moss_stone solid #9 with 0.00, under its top: spireArt.ts drawLedges 100%
+RED 4-9 sideways easy x 6440 to 6504, y 1860, moss_stone solid #18 with 0.00, under its top: spireArt.ts drawLedges 77%
+RED 4-9 sideways easy x 7990 to 8054, y 1860, moss_stone solid #19 with 0.00, under its top: spireArt.ts drawLedges 100%
+RED 4-9 sideways easy x 9550 to 9614, y 1860, moss_stone solid #20 with 0.00, under its top: spireArt.ts drawLedges 100%
+RED 4-9 sideways easy x 14030 to 14094, y 1590, moss_stone solid #44 with 0.00, under its top: spireArt.ts drawLedges 77%
+RED 4-9 sideways easy x 15320 to 15384, y 1590, moss_stone solid #45 with 0.00, under its top: spireArt.ts drawLedges 100%
+RED 4-9 sideways easy x 16720 to 16784, y 1590, moss_stone solid #46 with 0.00, under its top: spireArt.ts drawLedges 100%
+RED 4-9 sideways easy x 20060 to 20124, y 1320, moss_stone solid #57 with 0.00, under its top: spireArt.ts drawLedges 77%
+RED 4-9 sideways easy x 21850 to 21914, y 1320, moss_stone solid #58 with 0.00, under its top: spireArt.ts drawLedges 100%
+RED 4-9 sideways easy x 23480 to 23544, y 1320, moss_stone solid #59 with 0.00, under its top: spireArt.ts drawLedges 100%
+RED 4-9 sideways easy x 26090 to 26154, y 1050, moss_stone solid #71 with 0.00, under its top: spireArt.ts drawLedges 77%
+RED 4-9 sideways easy x 27010 to 27074, y 1050, moss_stone solid #72 with 0.00, under its top: spireArt.ts drawLedges 100%
+RED 4-9 sideways easy x 28510 to 28574, y 1050, moss_stone solid #73 with 0.00, under its top: spireArt.ts drawLedges 100%
+RED 4-9 sideways easy x 32120 to 32184, y 780, moss_stone solid #81 with 0.00, under its top: spireArt.ts drawLedges 77%
+RED 4-9 sideways easy x 35570 to 35854, y 510, moss_stone solid #85 with 0.00, under its top: spireArt.ts shearStamp 87%
+RED 4-9 sideways easy x 35854 to 36138, y 510, moss_stone solid #85 with 0.00, under its top: spireArt.ts shearStamp 100%
+4-9 sideways easy 298 stretches of 88 solids, 7 shut and not judged, 58 s
+RED 4-9 upright easy x 1740 to 1804, y 2130, moss_stone solid #7 with 0.00, under its top: spireArt.ts drawLedges 76%
+RED 4-9 upright easy x 3380 to 3444, y 2130, moss_stone solid #8 with 0.00, under its top: spireArt.ts drawLedges 100%
+RED 4-9 upright easy x 4700 to 4764, y 2130, moss_stone solid #9 with 0.00, under its top: spireArt.ts drawLedges 100%
+RED 4-9 upright easy x 6440 to 6504, y 1860, moss_stone solid #18 with 0.00, under its top: spireArt.ts drawLedges 76%
+RED 4-9 upright easy x 7990 to 8054, y 1860, moss_stone solid #19 with 0.00, under its top: spireArt.ts drawLedges 100%
+RED 4-9 upright easy x 9550 to 9614, y 1860, moss_stone solid #20 with 0.00, under its top: spireArt.ts drawLedges 100%
+RED 4-9 upright easy x 14030 to 14094, y 1590, moss_stone solid #44 with 0.00, under its top: spireArt.ts drawLedges 76%
+RED 4-9 upright easy x 15320 to 15384, y 1590, moss_stone solid #45 with 0.00, under its top: spireArt.ts drawLedges 100%
+RED 4-9 upright easy x 16720 to 16784, y 1590, moss_stone solid #46 with 0.00, under its top: spireArt.ts drawLedges 100%
+RED 4-9 upright easy x 20060 to 20124, y 1320, moss_stone solid #57 with 0.00, under its top: spireArt.ts drawLedges 76%
+RED 4-9 upright easy x 21850 to 21914, y 1320, moss_stone solid #58 with 0.00, under its top: spireArt.ts drawLedges 100%
+RED 4-9 upright easy x 23480 to 23544, y 1320, moss_stone solid #59 with 0.00, under its top: spireArt.ts drawLedges 100%
+RED 4-9 upright easy x 26090 to 26154, y 1050, moss_stone solid #71 with 0.00, under its top: spireArt.ts drawLedges 76%
+RED 4-9 upright easy x 27010 to 27074, y 1050, moss_stone solid #72 with 0.00, under its top: spireArt.ts drawLedges 100%
+RED 4-9 upright easy x 28510 to 28574, y 1050, moss_stone solid #73 with 0.00, under its top: spireArt.ts drawLedges 100%
+RED 4-9 upright easy x 32120 to 32184, y 780, moss_stone solid #81 with 0.00, under its top: spireArt.ts drawLedges 76%
+RED 4-9 upright easy x 35570 to 35854, y 510, moss_stone solid #85 with 0.00, under its top: spireArt.ts shearStamp 88%
+RED 4-9 upright easy x 35854 to 36138, y 510, moss_stone solid #85 with 0.00, under its top: spireArt.ts shearStamp 100%
+4-9 upright easy 298 stretches of 88 solids, 7 shut and not judged, 64 s
+RED 4-9 upright normal x 1740 to 1804, y 2130, moss_stone solid #7 with 0.00, under its top: spireArt.ts drawLedges 76%
+RED 4-9 upright normal x 3380 to 3444, y 2130, moss_stone solid #8 with 0.00, under its top: spireArt.ts drawLedges 100%
+RED 4-9 upright normal x 4700 to 4764, y 2130, moss_stone solid #9 with 0.00, under its top: spireArt.ts drawLedges 100%
+RED 4-9 upright normal x 6440 to 6504, y 1860, moss_stone solid #18 with 0.00, under its top: spireArt.ts drawLedges 76%
+RED 4-9 upright normal x 8010 to 8074, y 1860, moss_stone solid #19 with 0.00, under its top: spireArt.ts drawLedges 88%
+RED 4-9 upright normal x 9570 to 9634, y 1860, moss_stone solid #20 with 0.00, under its top: spireArt.ts drawLedges 100%
+RED 4-9 upright normal x 14030 to 14094, y 1590, moss_stone solid #44 with 0.00, under its top: spireArt.ts drawLedges 76%
+RED 4-9 upright normal x 15320 to 15384, y 1590, moss_stone solid #45 with 0.00, under its top: spireArt.ts drawLedges 100%
+RED 4-9 upright normal x 16720 to 16784, y 1590, moss_stone solid #46 with 0.00, under its top: spireArt.ts drawLedges 100%
+RED 4-9 upright normal x 20060 to 20124, y 1320, moss_stone solid #57 with 0.00, under its top: spireArt.ts drawLedges 76%
+RED 4-9 upright normal x 21850 to 21914, y 1320, moss_stone solid #58 with 0.00, under its top: spireArt.ts drawLedges 100%
+RED 4-9 upright normal x 23480 to 23544, y 1320, moss_stone solid #59 with 0.00, under its top: spireArt.ts drawLedges 100%
+RED 4-9 upright normal x 26090 to 26154, y 1050, moss_stone solid #71 with 0.00, under its top: spireArt.ts drawLedges 76%
+RED 4-9 upright normal x 27010 to 27074, y 1050, moss_stone solid #72 with 0.00, under its top: spireArt.ts drawLedges 100%
+RED 4-9 upright normal x 28510 to 28574, y 1050, moss_stone solid #73 with 0.00, under its top: spireArt.ts drawLedges 100%
+RED 4-9 upright normal x 32120 to 32184, y 780, moss_stone solid #81 with 0.00, under its top: spireArt.ts drawLedges 76%
+RED 4-9 upright normal x 35570 to 35854, y 510, moss_stone solid #85 with 0.00, under its top: spireArt.ts shearStamp 88%
+RED 4-9 upright normal x 35854 to 36138, y 510, moss_stone solid #85 with 0.00, under its top: spireArt.ts shearStamp 100%
+4-9 upright normal 298 stretches of 88 solids, 7 shut and not judged, 64 s
+LOOK 5-1 upright normal x 30400 to 30544, y 1055, moss_stone fragile #141 with 0.57, under its top: protoArt.ts drawBranchArt 100%
+5-1 upright normal 184 stretches of 143 solids, 0 shut and not judged, 91 s
+LOOK 5-1 upright easy x 30391 to 30551, y 1055, moss_stone fragile #140 with 0.57, under its top: protoArt.ts drawBranchArt 100%
+5-1 upright easy 182 stretches of 142 solids, 0 shut and not judged, 97 s
+5-1 sideways normal 184 stretches of 143 solids, 0 shut and not judged, 146 s
+5-1 sideways easy 184 stretches of 142 solids, 0 shut and not judged, 152 s
+5-2 upright normal 210 stretches of 168 solids, 18 shut and not judged, 69 s
+5-2 upright easy 208 stretches of 160 solids, 18 shut and not judged, 78 s
+5-3 upright normal 181 stretches of 154 solids, 0 shut and not judged, 34 s
+5-3 upright easy 249 stretches of 216 solids, 0 shut and not judged, 33 s
+5-3 sideways normal 181 stretches of 154 solids, 0 shut and not judged, 33 s
+5-3 sideways easy 249 stretches of 216 solids, 0 shut and not judged, 36 s
+5-2 sideways normal 210 stretches of 168 solids, 18 shut and not judged, 98 s
+LOOK 5-2 sideways easy x 13855 to 14107, y 1190, moss_stone solid #96 with 0.57, under its top: protoArt.ts drawGroundChunks 100%
+LOOK 5-2 sideways easy x 14107 to 14359, y 1190, moss_stone solid #96 with 0.58, under its top: protoArt.ts drawGroundChunks 100%
+5-2 sideways easy 208 stretches of 160 solids, 18 shut and not judged, 120 s
+5-4 upright normal 115 stretches of 97 solids, 43 shut and not judged, 74 s
+5-4 sideways normal 115 stretches of 97 solids, 43 shut and not judged, 71 s
+LOOK 5-4 upright easy x 14255 to 14499, y 632, moss_stone solid #91 with 0.56, under its top: protoArt.ts drawGroundChunks 100%
+LOOK 5-4 upright easy x 14945 to 15241, y 862, moss_stone solid #98 with 0.53, under its top: protoArt.ts drawGroundChunks 100%
+5-4 upright easy 143 stretches of 114 solids, 43 shut and not judged, 93 s
+5-4 sideways easy 143 stretches of 114 solids, 43 shut and not judged, 94 s
+RED: 72
+EXIT 1
