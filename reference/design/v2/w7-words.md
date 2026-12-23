@@ -20,7 +20,7 @@ For DIRECT-52 (7-2, 7-4, 7-6), DIRECT-54 (7-3, 7-7, 7-8, 7-9), DIRECT-63 (7-5), 
 | **7-2** | the card | goal ★ | Climb the old wall. Don't get comfortable. | card | NEW |
 | | at the foot, before the first ledge | narrator | Flowers grow between the stones. He tells them to take their time. | 7.5 | SHORT. It is his last quiet minute |
 | | first flag; the stone he left comes out again above him | Pokey ★ | That's the one I just stood on. | 5 | NEW |
-| | he has stood on the nose, and it ran | Pokey | Bless you. | 4 | NEW. The water says the rest |
+| | he has stood on the nose, and it ran; he is out in daylight | Pokey | Bless you. | 4 | ruled 4:39 PM: about the sneeze. About the water nobody says a word |
 | | he steps off the bird | the stone | THE | lit | |
 | **7-3** | the card | goal | Give everybody back their chair. | card | NEW |
 | | he sets the first chair on its feet | narrator | One of the ten chairs is knocked over. He sets it right. | 7.5 | SHORT |
@@ -30,8 +30,7 @@ For DIRECT-52 (7-2, 7-4, 7-6), DIRECT-54 (7-3, 7-7, 7-8, 7-9), DIRECT-63 (7-5), 
 | | the plain chair at the top | the stone | STEP. | lit | |
 | **7-4** | the card | goal | Climb up through the temple. Nobody here will tell you the way. | card | BUILT |
 | | the sign over the hall | sign | THE WAY UP | stays | |
-| | under the sign | narrator | Every statue faces the temple, waiting for someone to finish a sentence. | 7.5 | SHORT |
-| | the hall, then the floor | Pokey | No Dot. Just me, then. · Uh oh. This floor... | own | BUILT |
+| | the hall, 9 s, then the floor | Pokey | No Dot. Just me, then. · Uh oh. This floor... | own | BUILT. The slide stays whole, its lines too (ruled 4:39 PM) |
 | | the slide | Pokey | *its eight lines, down to* Light! There is an end! | own | BUILT. **The light is an eye** |
 | | he has landed on it, and it opens the other | Pokey | Sorry. I didn't see you there. | 4.5 | NEW |
 | | the first lean has come true one floor down | Pokey ★ | **Lean now, for the next floor.** | 4.5 | NEW. **③** |
@@ -40,6 +39,7 @@ For DIRECT-52 (7-2, 7-4, 7-6), DIRECT-54 (7-3, 7-7, 7-8, 7-9), DIRECT-63 (7-5), 
 | | on the way on | the stone | THE | lit | |
 | **7-5** | the card | goal | Find out who is awake. | card | ruled |
 | | his own steps, very loud | Pokey | I'm the loudest thing in these ruins. That has never happened before. | 7.5 | BUILT |
+| | the flag after the gap, nothing asked of him; all of them stand looking toward the far door | narrator | Every statue faces the temple, waiting for someone to finish a sentence. | 7.5 | SHORT, moved here from 7-4's hall. FLOOR is the next word he meets |
 | | the first one has woken and lifted his moss | Pokey | Good afternoon. Don't get up. | 4 | NEW. He is standing |
 | | he has knocked on three dusty ones, can't find it | Pokey | No dust on his feet. This one walks. | 5.5 | NEW |
 | | the wall behind the door | the stone | FLOOR | lit | |
@@ -99,7 +99,7 @@ I read it from the top as somebody would beside a child, and stopped wherever th
 
 ## What I noticed while reading
 1. **"Excuse me" may be said once in this world:** in the halfway scene. I had it at 7-2's nose too, and it took the later one's laugh. Hence "Bless you."
-2. **7-4 is the wordiest,** because the slide has eight lines of its own. They are Matt's level and stay. So the ride after it has three, and none in the last climb but his own "Out!"
+2. **7-4 is the wordiest,** because the slide has eight lines of its own. They are Matt's level and stay whole. So the statues' line went to 7-5, and the ride after the slide has three, all in its first part, where nothing has to be hopped yet (DIRECT-52), and none in the last climb but his own "Out!"
 3. **7-8 has one line.** It is the level for his hands, and the one before the hall. Leave it alone.
 4. **Two places must stay silent whatever a player says:** the arms in 7-7 and the top of 7-8.
 5. **The journal keeps up,** but three of its lines tell the old levels: 7-3 ("Searched the courtyard for relics"), 7-7 ("wrapped with care for somebody's family") and 7-9 ("Fought through the Golem's hall"). 7-9 is ruled already. *(Drafts)* 7-3: "Put ten chairs back in order. Didn't sit in a single one." 7-7: "Pushed a stone home. It laughed at me the whole way."

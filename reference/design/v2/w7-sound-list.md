@@ -1,5 +1,7 @@
 # The sounds of World 7: what we have, what we can cut, what must be made (SCOUT-W7, Wed 12-23)
 
+**RULED by the lead, 12-23, 4:39 PM: YES to all five.** (1) The clunk over "it heard me": ENG-STEPFOOT, who has the faces, after 6-2's trunks. (2) Stone, never rope. (3) The bed 8 dB down indoors; the breath stops as the door into 7-9 goes in, and comes back with his eyes. (4) The slow breath at the rests only. (5) The search: `w7-sound-search.md`. **A take played slower or lower: one number, ENG-W6LIGHTS, after 7-3.**
+
 **Nobody has heard any of this together. I measured, I can't hear.** The idea is `w7-sounds.md` and stands: the breath is the world's second voice. This page is the list. Nothing was made or bought.
 **HAVE** = in the game today, by name (`src/assets/sfxrec/takes.mp3`, 278 takes of 75 effects; `src/audio/`), or already built on t-eng-w7face (marked ⚙). **CUT** = from a take we have, or from a recording the game's tool already uses, free of rights. **MAKE** = neither will do.
 **"A phone loses 4 dB"** = how much quieter a small speaker makes it, by my sum: 12 dB an octave below 400 Hz. Under 4 is good, over 10 is as good as gone.
