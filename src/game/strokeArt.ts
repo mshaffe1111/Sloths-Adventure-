@@ -8,7 +8,6 @@
  */
 import { trackAtlas } from './atlasLoader.ts';
 import { drawSwingLianaArt } from './protoArt.ts';
-import { layHour, skyHour } from './skyHours.ts'; // (ENG-W6A)
 import { STROKE, type InkClimb, type InkRoot, type StrokeLine } from './stroke.ts';
 
 type Ctx = CanvasRenderingContext2D;
@@ -131,9 +130,7 @@ function makePair(name: InkFrame, w: number): Pair | null {
     a.globalCompositeOperation = 'source-over';
   }
   if (!inkOf(paint, b)) return null;
-  // (its wood in the stage's hour, as all wood there: skyHours.ts)
-  const hour = skyHour();
-  if (hour) layHour(a, hour.wood, 0, 0, paint.width, paint.height);
+  // (in its own paint, not the stage's hour, skyHours.ts: the green moss coming in on the paper is the picture; the hour took it to brown)
   const p = { ink, paint, w, h: f.h * k, top: f.top * k };
   pairs.set(key, p);
   return p;
@@ -218,7 +215,8 @@ const TILE = 40, MIX = 10;
 /** a picture over the world box (x, y, w, h), ink where there is no colour yet, painted where there is: in one piece where it is all the one, else in
  *  squares, each run of alike ones together */
 export function stampInked(ctx: Ctx, pic: HTMLCanvasElement, x: number, y: number, w: number, h: number, k: Colour, from = y, to = y + h): void {
-  const was = ctx.globalAlpha, nx = Math.max(1, Math.ceil(w / TILE)), ny = Math.max(1, Math.ceil(h / TILE)), tw = w / nx, th = h / ny, q = (i: number, j: number) => Math.round(k(x + (i + 0.5) * tw, y + (j + 0.5) * th) * MIX);
+  // (the tests' page has no real canvas: it answers every question with itself, headlessDom.ts)
+  const was = typeof ctx.globalAlpha === 'number' ? ctx.globalAlpha : 1, nx = Math.max(1, Math.ceil(w / TILE)), ny = Math.max(1, Math.ceil(h / TILE)), tw = w / nx, th = h / ny, q = (i: number, j: number) => Math.round(k(x + (i + 0.5) * tw, y + (j + 0.5) * th) * MIX);
   const first = q(0, Math.max(0, Math.floor((from - y) / th)));
   let one = true;
   const j0 = Math.max(0, Math.floor((from - y) / th)), j1 = Math.min(ny, Math.ceil((to - y) / th)), up = from - y, low = to - y;

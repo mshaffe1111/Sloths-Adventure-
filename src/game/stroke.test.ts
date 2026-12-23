@@ -209,7 +209,7 @@ test('any piece asks one question and is drawn in ink or in colour, and stands i
   assert.equal(q.colourAt(600, 3940), 1, 'where he has been a while');
   assert.equal(q.colourAt(600, 3000), 0);
   const rim = [...Array(12)].map((_, i) => q.colourAt(600, 3940 - 30 * i));
-  assert.ok(rim.every((v, i) => !i || v <= rim[i - 1]) && rim.some((v) => v > 0.05 && v < 0.95), `soft at its rim: ${rim.map((v) => v.toFixed(2))}`);
+  assert.ok(rim.every((v, i) => !i || v <= rim[i - 1]) && rim.filter((v) => v > 0.05 && v < 0.95).length >= 3, `soft at its rim: ${rim.map((v) => v.toFixed(2))}`);
   pic.width = 100; pic.height = 60;
   const asked: number[] = [], ctx = new Proxy({}, { get: (_t, k) => (k === 'drawImage' ? (...a: unknown[]) => void asked.push(a.length) : k === 'globalAlpha' ? 1 : () => {}), set: () => true }) as unknown as CanvasRenderingContext2D;
   assert.equal(q.inked(ctx, pic, 500, 3900, 200, 60), true);
@@ -217,6 +217,10 @@ test('any piece asks one question and is drawn in ink or in colour, and stands i
   asked.length = 0;
   q.inked(ctx, pic, 700, 3500, 400, 400);
   assert.ok(asked.length > 2 && asked.length < 60, `across the rim: ${asked.length}`);
+  // (only a strip of it: a stilt going under the water)
+  asked.length = 0;
+  q.inked(ctx, pic, 700, 3500, 400, 400, 3500, 3540);
+  assert.ok(asked.length >= 1 && asked.length <= 12, `one row of it: ${asked.length}`);
   assert.equal((q as unknown as { seen: Map<string, unknown> }).seen.size, 2);
   q.exit(h);
   let n = 0;
