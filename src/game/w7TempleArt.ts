@@ -11,7 +11,7 @@
  * Pictures only: nothing here is solid. Every draw returns false (or does nothing) until both sheets have loaded.
  */
 import { trackAtlas } from './atlasLoader.ts';
-import { drawSoil } from './groundPaint.ts';
+import { drawSoil, type DepthAt } from './groundPaint.ts';
 import type { Platform } from './types.ts';
 
 export const W7_TEMPLE_URLS = [new URL('../assets/w7/temple-run.webp', import.meta.url).href, new URL('../assets/w7/vine-anchors.webp', import.meta.url).href] as const;
@@ -127,6 +127,8 @@ const WRAP_W = 26;
 export function drawW7TempleWall(
   ctx: CanvasRenderingContext2D, p: Platform, bottom: number, view?: { x0: number; x1: number; y0?: number }, foot?: number, viewBottom = bottom, runTop = p.y,
   wrap: { left?: boolean; right?: boolean } = {},
+  /** the darkening with depth of the bank's own soil (drawSoil's viewBottom, viewTop, depthAt): the soil that comes back over the wall is that same soil, and shaded by any other measure it stood on it as a lighter box */
+  soil: { bottom: number; top?: number; depthAt?: DepthAt } = { bottom: viewBottom, top: view?.y0 },
 ): boolean {
   if (!w7TempleReady()) return false;
   const img = imgs[0]!;
@@ -164,15 +166,24 @@ export function drawW7TempleWall(
     ctx.lineTo(edge, end + 24);
     ctx.closePath();
     ctx.clip();
-    drawSoil(ctx, 7, Math.min(edge, edge + d * (WRAP_W + 16)), Math.max(edge, edge + d * (WRAP_W + 16)), p.y - 4, end + 24, viewBottom, view?.y0);
+    drawSoil(ctx, 7, Math.min(edge, edge + d * (WRAP_W + 16)), Math.max(edge, edge + d * (WRAP_W + 16)), p.y - 4, end + 24, soil.bottom, soil.top, true, soil.depthAt);
     ctx.restore();
     ctx.save();
     ctx.strokeStyle = 'rgba(22, 18, 12, 0.85)';
     ctx.lineWidth = 2.5;
     ctx.lineJoin = 'round';
+    // (over the wall's last FOOT_FADE px it thins away with the wall: to its end at full strength it stopped as a stub in the earth)
+    const fades = end < bottom ? end - FOOT_FADE : Infinity, whole = pts.filter((q) => q[1] <= fades), A = ctx.globalAlpha;
     ctx.beginPath();
-    pts.forEach((q, i) => (i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1])));
+    whole.forEach((q, i) => (i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1])));
     ctx.stroke();
+    for (let i = Math.max(1, whole.length); i < pts.length && pts[i][1] < end; i++) {
+      ctx.globalAlpha = A * Math.max(0, 1 - (pts[i][1] - fades) / FOOT_FADE);
+      ctx.beginPath();
+      ctx.moveTo(pts[i - 1][0], pts[i - 1][1]);
+      ctx.lineTo(pts[i][0], pts[i][1]);
+      ctx.stroke();
+    }
     ctx.restore();
   }
   // (the soil comes back over the wall's last FOOT_FADE px, in steps of rising strength)
@@ -186,7 +197,7 @@ export function drawW7TempleWall(
       ctx.beginPath();
       ctx.rect(x0, a, x1 - x0, i === N - 1 ? h + 6 : h + 0.5);
       ctx.clip();
-      drawSoil(ctx, 7, x0, x1, a, a + h + 7, viewBottom, view?.y0);
+      drawSoil(ctx, 7, x0, x1, a, a + h + 7, soil.bottom, soil.top, true, soil.depthAt);
       ctx.restore();
     }
   }

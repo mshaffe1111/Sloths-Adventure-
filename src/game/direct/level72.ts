@@ -182,9 +182,9 @@ export function layout72(s: Setting, from: Start72 = 'foot'): DirectLayout {
       },
       {
         name: 'outside', x0: P.out, x1: P.inB,
-        floors: [slab(P.out, P.inB, yA + G.garden), slab(P.inB - 300, P.inB + G.landing[1] - T.face, yA - G.row, 20), slab(P.inB - 104, P.inB, yA, 22), ...P.sills.map((q) => slab(q.x0, q.x1, q.y, 26))],
-        // (a pillar with a brown vine round it, under a ledge of its own: he climbs up through that)
-        climbs: [{ x: P.inB - 52, top: yA + 4, bottom: yA + G.garden - 30 }],
+        floors: [slab(P.out, P.inB, yA + G.garden), slab(P.inB - 300, P.inB + G.landing[1] - T.face, yA - G.row, 20), ...P.sills.map((q) => slab(q.x0, q.x1, q.y, 26))],
+        // (at the wall's own corner: World 7 draws it as brown vines hanging down the old wall's face, protoArt.ts, and no pale pillar behind them)
+        climbs: [{ x: P.inB, top: yA, bottom: yA + G.garden - 4 }],
         // (the garden's own way: two asleep in the grass, who fly on ahead of him and wait at the top of the vine)
         // one asleep on each sill; afterwards they sit in a row over the second wall's door and look down at him
         birds: [

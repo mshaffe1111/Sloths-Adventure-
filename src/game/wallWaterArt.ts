@@ -143,6 +143,33 @@ function channel(w: WallWaterRow): HTMLCanvasElement | null {
     if (film) for (let y = 0; y < SH; y += TH) g.drawImage(film, E, y, wide, TH);
   });
 }
+/** THE OLD WALL'S OWN END, against the open air: its last courses broken back, each its own way, with the painted ink along the break: a strip cut by a ruler stood in the sky.
+ *  `x` its outer side, `d` 1: the stone goes on to the right of it. Repeats top to bottom with the wall */
+const END = 64;
+/** whether this side of a row reaches past the channel's own stone far enough to have an end of its own */
+const ends = (reach: number): boolean => reach > WALL_WATER.edge + END;
+function wallEnd(x: number, d: 1 | -1): HTMLCanvasElement | null {
+  const at = Math.round(d > 0 ? x : x - END), turn = ((at % (SW * 4)) + SW * 4) % (SW * 4), key = `end${turn}:${d}`, had = baked.get(key);
+  if (had) return had;
+  const from = Math.floor(turn / SW) * SW, a = waterPic('strip', stripAt(from)), b = waterPic('strip', stripAt(from + SW));
+  if (!a || !b) return null;
+  return make(key, END, SH, (g) => {
+    g.drawImage(a, from - turn, 0); g.drawImage(b, from + SW - turn, 0);
+    // (from its top down: how far each course is broken back, its face a little out of true, its corners knocked off; the last meets the first)
+    const line: Array<[number, number]> = [];
+    for (let y = 0, k = 0; y < SH; k++) {
+      const h = SH - y < 84 ? SH - y : 44 + 40 * hash(k * 3.1 + turn), back = 5 + (k % 2 ? 24 : 0) + 18 * hash(k * 7.3 + turn + d), lean = 5 * (hash(k * 1.9 + turn) - 0.5);
+      line.push([back + 5, y + 1], [back, y + 7], [back + lean, y + h * 0.55], [back + lean + 1, y + h - 8], [back + lean + 6, y + h - 1]);
+      y += h;
+    }
+    const px = (q: readonly [number, number]): [number, number] => [d > 0 ? q[0] : END - q[0], q[1]], out = d > 0 ? -4 : END + 4, first = px(line[0]), last = px(line[line.length - 1]);
+    const path = () => { g.beginPath(); g.moveTo(first[0], -4); for (const q of line) g.lineTo(...px(q)); g.lineTo(last[0], SH + 4); };
+    g.globalCompositeOperation = 'destination-out'; g.fillStyle = '#000'; path(); g.lineTo(out, SH + 4); g.lineTo(out, -4); g.closePath(); g.fill();
+    // (its ink lies on the stone alone; inside it the broken side is in shade)
+    g.globalCompositeOperation = 'source-atop'; g.lineJoin = 'round'; path();
+    g.strokeStyle = 'rgba(8, 14, 13, 0.3)'; g.lineWidth = 15; g.stroke(); g.strokeStyle = '#14201c'; g.lineWidth = 5; g.stroke();
+  });
+}
 /** THE SHADE UNDER A LEDGE this wide: darkest at its foot and gone below; it frays out sideways, never a straight edge, and two threads of water cross it */
 const SHADE = { h: 124, fray: 14 } as const;
 function shade(wide: number): HTMLCanvasElement | null {
@@ -168,7 +195,7 @@ const ALL = ['water0', 'water1', 'water2', 'film0', 'splash00', 'splash10', 'mis
 export function warmWallWater(rows: readonly WallWaterRow[], ledges: ReadonlyArray<readonly Platform[]> = []): void {
   if (!ALL.every((k) => baked.has(k)) && (!sheets.falls || !sheets.walls)) return;
   for (const k of ALL) waterPic(k.slice(0, -1) as Parameters<typeof waterPic>[0], Number(k.slice(-1)));
-  rows.forEach((w, i) => { channel(w); for (const q of ledges[i] ?? []) { const { a, b } = broken(w, q); shade(b - a); } });
+  rows.forEach((w, i) => { channel(w); if (ends(w.stone?.[0] ?? 0)) wallEnd(w.x0 - w.stone![0], 1); if (ends(w.stone?.[1] ?? 0)) wallEnd(w.x1 + w.stone![1], -1); for (const q of ledges[i] ?? []) { const { a, b } = broken(w, q); shade(b - a); } });
   delete sheets.falls; delete sheets.walls;
 }
 let tended = 0;
@@ -201,11 +228,13 @@ export function drawOldWall(ctx: G, w: WallWaterRow, v: Seen): void {
   // (the channel's own worn stone, no further than the row's stone reaches: unset, its lit edge alone)
   const l = Math.min(E, L || 40), r = Math.min(E, R || 40), wide = w.x1 - w.x0;
   for (let y = y0 - (((y0 % SH) + SH) % SH); y < y1; y += SH) { const a = Math.max(y, y0), b = Math.min(y + SH, y1); ctx.drawImage(c, E - l, a - y, wide + l + r, b - a, w.x0 - l, a, wide + l + r, b - a); }
-  for (let x = w.x1 + E; x < w.x1 + R; x += SW) strip(ctx, stripAt(x), x, Math.min(SW, w.x1 + R - x), 0, y0, y1, v);
-  for (let x = w.x0 - E - SW; x + SW > w.x0 - L; x -= SW) { const off = Math.max(0, w.x0 - L - x); strip(ctx, stripAt(x), x + off, SW - off, off, y0, y1, v); }
+  const far = w.x1 + R - (ends(R) ? END : 0), near = w.x0 - L + (ends(L) ? END : 0);
+  for (let x = w.x1 + E; x < far; x += SW) strip(ctx, waterPic('strip', stripAt(x)), x, Math.min(SW, far - x), 0, y0, y1, v);
+  for (let x = w.x0 - E - SW; x + SW > near; x -= SW) { const off = Math.max(0, near - x); strip(ctx, waterPic('strip', stripAt(x)), x + off, SW - off, off, y0, y1, v); }
+  if (ends(R)) strip(ctx, wallEnd(w.x1 + R, -1), far, END, 0, y0, y1, v);
+  if (ends(L)) strip(ctx, wallEnd(w.x0 - L, 1), w.x0 - L, END, 0, y0, y1, v);
 }
-function strip(ctx: G, i: number, x: number, wide: number, sx: number, y0: number, y1: number, v: Seen) {
-  const p = waterPic('strip', i);
+function strip(ctx: G, p: HTMLCanvasElement | null, x: number, wide: number, sx: number, y0: number, y1: number, v: Seen) {
   if (!p || x > v.x1 || x + wide < v.x0) return;
   for (let y = y0 - (((y0 % SH) + SH) % SH); y < y1; y += SH) { const a = Math.max(y, y0), b = Math.min(y + SH, y1); ctx.drawImage(p, sx, a - y, wide, b - a, x, a, wide, b - a); }
 }

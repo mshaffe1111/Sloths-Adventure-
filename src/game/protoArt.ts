@@ -1503,7 +1503,7 @@ export function drawBankArt(
   // (a World 7 high ledge is faced with the old temple's carved wall to its own edge, w7TempleArt.ts; the painted end then wraps its
   // soil round the wall's corner, over the stone, where the soil's outline slopes back in: inside that outline the corner showed the
   // backdrop through, the lead's QA 2026-10-29)
-  if (w === 7 && view && high !== undefined && !drawW7TempleWall(ctx, p, bottom, view, high.foot, viewBottom, high.runTop, high)) {
+  if (w === 7 && view && high !== undefined && !drawW7TempleWall(ctx, p, bottom, view, high.foot, viewBottom, high.runTop, high, { bottom: sy + DEPTH_BELOW * depthView, top: sy - DEPTH_ABOVE * depthView, depthAt: groundDepth ?? undefined })) {
     ctx.save();
     ctx.beginPath();
     ctx.rect(p.x, p.y, p.width, bottom - p.y);
