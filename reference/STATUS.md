@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8. Wed 12-23, 11:50 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8. Wed 12-23, 12:15 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time comes from `date`.
 The lead's branch: `claude/practical-hopper-ddpvwh` (the only one this session may push). Helpers read RULES.md, cards and methods from `ccr-30301e37-pzupmq`.
@@ -17,12 +17,12 @@ Everything before 11 AM today, with every hash and ruling: `reference/archive/st
 ## WAITING FOR MATT
 1. **"yes, take the eight unused props out"**, typed in the chat "ENG-W5JOIN: one base for World 5's levels" (asked 10:49; needed ~12:45; artUse is red without it).
 2. After that: his tap for World 6's painting run 1 (44 pictures, $3.02 to $4.35, 95 min limit; READY at t-art-w6 09a424e79 (never b540a9d4a), ART-W6 makes the call in its own chat when he is at the screen; the manatee alone first, he sees her before the rest). `reference/art/w6/PLAN.md` on t-art-w6. Nothing spent.
-3. World 7's three-games page: https://claude.ai/artifact/PoJadqHYGSj5thsfNpe3np; picks go to `reference/design/v2/w7-choice/matt-picks.txt`, then three pitchers.
+3. **World 7, OLD games, his picks:** https://claude.ai/artifact/PoJadqHYGSj5thsfNpe3np (updated 12:11: every level on a game of 1978 to 1990, Frogger 7-3 from above, Dig Dug 7-6 a cut through the earth; from `w7-old.md` fd38671da on t-w7-scout, ACCEPTED). Picks go to `reference/design/v2/w7-choice/matt-picks.txt`, then three pitchers. His play of the talking stones.
 4. Later: "yes, you can push to t-eng-linkpack" in REL-52's chat; any objection to World 6's skies; should late World 5 falls cost a life.
 
 ## RELEASE B = 0.10.21: 5-5 to 5-9, and 4-9's two blind glides
 - **One base with all five levels: t-eng-w5join 0b0f84985a21929472643e2af97f562a0aecb320** (before J9). CHECKED: the lead played all five on it, kid, Normal, both shapes, every door reached: 5-5 182 s, 5-6 196 s (3 hearts), 5-7 160 s, 5-8 247 s, 5-9 189 s (`scratchpad/pj12`). Newer tip 648eeb3999 has ENG-W5T 7f9b49726 and 5-6 ae8cb86ff.
-- **CLOCK:** ENG-W5JOIN 8d5a191f1: the lead played 5-5 (3:10) and 5-6 (2:59, 3:16) to the door, both shapes: ACCEPTED on the join. 2-8: the tape tool cannot follow puzzle rooms (same on live main, ENG-W5T 12:04), no fault of the release; ENG-W5T teaches the tool. AFTER B: list the levels whose rooms no test player solves. ENG-LIGHT last cut 12:15; 5-7 12:15; 5-9 final 12:20; J9 ~12:45; full set home ~1:40; the lead plays J9; pictures to Matt; then ask about a release.
+- **CLOCK (12:15):** newest join 1a956c44b (ENG-LIGHT eafc49b6a in it). 5-5, 5-6 ACCEPTED on the join, both shapes, played by the lead; 5-5's five mist places are mist, passed by eye. J9 waits for 5-7's final (asked for by 12:25) and roomSec 1.69 to 1.6 (measured by ENG-W5JOIN, second reading REL-52 12:28; the test does not move). 5-9 code 93a2cdec8, 72/72 over 2:00. No cut without the lead; decide 12:30. Then full set home ~1:40, the lead plays 5-7, 5-8, 5-9, 2-8 both shapes, pictures to Matt, his "push".
 - **The full set on J9:** ENG-W5JOIN, REL-52 (share 1), ENG-W5T (share 3), REL-51 (share 4); READ-1 castBots on 5-7; DIRECT-56 w3Tower alone; drawcheck, clipcheck, kbdcheck DIRECT-58; bots 1 to 12 both settings; ENG-W5D floors and heldcheck by hand. REL-51 drawcheck 5-1 to 5-9 and 4-3 PASS on 6f791d1d9.
 | Level | In the base | Still to come |
 |---|---|---|
@@ -35,24 +35,25 @@ Everything before 11 AM today, with every hash and ruling: `reference/archive/st
 - YES for B: net paws and moonflower glow 308f8e593 (fallback 98e3edcb3); REL-51 6f791d1d93a495fe4b133f5e144fb5d4ff0c11c6 (bare sky and wrong forest on a slow phone); 5-6 8191fab4f8c743aabd36db88079da65c8d0d0c8c; REL-52's What's New (12:20).
 - REDS KNOWN on the join (114 of 409 files run at 11:20): wayside 1 and 5 (ruled), flowerReach 5 (5-7), fallEnds 1 (5-9; 5-7's side), artUse 1 (Matt). w3Tower slow, verdict owed. READ-1 takes castBots on 5-7 in place of ENG-W6LEAF.
 - Live levels stay TO THE PIXEL but for the list in the archive page.
-- AFTER B: ENG-BOTS2 843da4573 (hearts by the engine, 3-watch-once), the hand learns pours, creep and to swim; heldcheck 49e3056a5, chasePiece 288, threadPiece 288, lampPiece 66, heroMidRead widened; REL-52's route change (RULED: the list rule and the calibration keep the line they were proven on, by name; no live layout moves); levelcost's false count of a planned step down; swing vines tied to nothing (one before/after to the lead); 5-4 x 13,230 and 15,749.
+- AFTER B: ENG-BOTS2 843da4573 (hearts by the engine, 3-watch-once), the hand learns pours, creep and to swim; heldcheck 49e3056a5, chasePiece 288, threadPiece 288, lampPiece 66, heroMidRead widened; REL-52's route change (RULED: the list rule and the calibration keep the line they were proven on, by name; no live layout moves); levelcost's false count of a planned step down; swing vines tied to nothing (one before/after to the lead); 5-4 x 13,230 and 15,749. ALSO: list the levels whose puzzle rooms no test player solves; 5-9's graph goes through a wall past room 13; hand-made levels' difficulty meter to the "true" route line with a table old/new (REL-52 a9ba1ee53, not pushed); 5-9's slow frames (REL-51).
 
-## WORLD 6 (plan `design/v2/w6-plan.md`; base t-eng-w6a: 9f2441b66bf PROVEN by its builder; head c820d7ff4c73c1318aaf536b41879977bdeebec2 joins claw, mud, tide, its lock running). Next for ENG-W6A: square tree tops upright in the skies (the lead's find), light on earth/sand/water (DIRECT-64's copper), smudge behind him, the brushstroke, herd and lights, help ladder
+## WORLD 6 (plan `design/v2/w6-plan.md`; **base t-eng-w6a e87fa94c04f40c2f85ada26368993eebd209ba3b**, the nine HOURS ACCEPTED by eye; third push ~1:00 takes claw b4bda618b, stroke fe8f0cc0c, tide 760c905a2, basket 4d5d42992, lights 2d0c89400, deep camera 7f14b73d8, and mends: the roof hole gets a crown and the hour's light, its leaves the hour, cartoon fish out, splash the water's colour)
 | Level | Who | Where it is |
 |---|---|---|
-| 6-1 | DIRECT-61 | sent back 11:28 (costs nothing, no maze, start box); the breaking floor of planks 6b849c3a35ecc727003c9c77e3de7297052c070f ACCEPTED (its lock running); the lead plays again 12:45 |
+| 6-1 | DIRECT-61 | 67d706c93 PLAYED by the lead, both shapes, door 140.5 s: THE BREAKING FLOOR ACCEPTED; open: crux harder by two otters in turns (child 2 to 3), blue fish out, World 6's base in; then played once more |
 | 6-2 | DIRECT-62 | 821b28534: the "excuse me" ending ACCEPTED (8 of 8 read it), old landing ACCEPTED; mud bank to be drawn like mud, one hop before the jackfruit; then one head on 5a02e1901 and the lead plays it |
 | 6-3 | DIRECT-63 | all nine beats ACCEPTED; takes the hung boards (`hung: 'board'`, 6b849c3a3); child 0 to 1, aim 4: stampede by decisions on the herd's new backs |
 | 6-4 | DIRECT-64 | real level plays out and home 10 of 10 (2:10 to 3:22), 26 places opened by the lead; far too easy (0.1 tries): long puddles, nearer gray, a fish in the last two; black slab under the door, floating stumps, cut sand edges sent back; needs the join |
 | 6-6 | DIRECT-58 | 9c5874bb2: beat 4 (pods) and pod 3 on the root ACCEPTED; beats 1 to 3 sent back (flat walk); READ-1 says if beat 4 is understood; soft flag light ENG-LIGHT after B; beats 5, 6 on |
 | 6-8 | DIRECT-68 | laid from foot to crux, first screen and crux look ACCEPTED; 72 s and 1 try: far too short and easy: two ways on a storey, the ink shows the dead one, 1:15; a square grid at the paper edge (ENG-W6STROKE) |
-| 6-5 | DIRECT-65 | plan GO 11:52 (0566c5b78): crux and beat 9 first, stills 1:15; World 7 must teach the harpy; goal "Keep up with Dot." |
-| 6-9 | DIRECT-69 (session_01FhBbYKoVhBZEm1dN6K35jS) | made 11:09, not started (limit on running sessions): ONE message when a place is free, never a second session |
+| 6-5 | DIRECT-65 | c708b329d: crux look and beat 9 ACCEPTED; harder leaps, spear in two more hops, a two-otter moment; stills beats 1 to 7 at 1:30 |
+| 6-9 | DIRECT-55 (5-5 is done; DIRECT-69 never got a machine, archived) | brief briefs-1223/direct-69.txt; on t-direct-55 from base e87fa94c0; plan (a) and the crux drawn, 1:00 |
 | 6-7 | DIRECT-56 | plan GO 11:58 (three thorn-crawl rooms, pipes to read, feathers meant); arms and times 1:30 on t-direct-56; needs a channel in the air and a tank raft (ENG-W6TIDE 1:15); w3Tower first |
 Pieces ACCEPTED by eye (each still owes lock, bots, faults): the V; claw FROZEN 86f9e3bbf0e5f2358e6f47012dc3052e316134b8; tide and long look c6c66f598; herd 735f77ed6 (birds, trembling water, far herd, yawns); basket 1f796e3ed (all); fireflies 5aedf475f;
 leaf 8a6381ee015ee5edaee8f9f73585ae6fa1684986 (393 of 420 test files NOT run); basket proven b4668aab2; brushstroke with ink and sun 8326ed51112c3d24c782fc48607b791e8cf245cb (never c31655fd1); tide 12e25dd5e; mud 5ea10d014. Mud: move yes, look by ART-W6; teaching cards by the deed (ENG-W6MUD, `unless`/`does`). **ENG-W6A's ONE JOIN, first of all:** tide 62730b9ee and mud ac59ce5cc, claw 71059be16, lights 2f6f841fb, leaf 8a6381ee0, then herd, basket, stroke as their locks go green; first push 12:20. Then "He said excuse me", blue-gray puddles in 6-4, smudge, smear in 6-3. The hand must learn to count a fall into gray (ENG-BOTS2, after 5-9).
 
-## WORLD 7
+## WORLDS 7 TO 10: "every old game is the inside of somebody's head" (last-half.md d936ed152 on t-w6-scout, ACCEPTED; short page for Matt from last-half-matt.md 1:00)
+ENG-W7FACE: one FRAME and rules as data, digging toy 2:00, crossing from above second. ENG-W6LEAF: each thumb one of his hands (10-4), 2:15. SCOUT-W7: the two carvings square by square, upright, 1:15. No Tetris (their ruling and mine).
 **Talking stones, Matt's private page: https://claude.ai/artifact/EVe2qdFcRSPheVegQnZAvg** (slug 6d467321-b91e-471d-af87-47075b201add, 59139d166; played by the lead to the way out, both shapes). After he has played, ask one at a time: 1. The first time a face opened its eyes and nothing moved yet, what did you think was happening? 2. By the last stones, what were you doing while they made up their minds? 3. Was the wait too short, too long, or about right, and would you want to do another one? His plays (number at the top left, Plays, Copy) go to ENG-W7FACE.
 
 ## NUMBERS WORTH KEEPING
