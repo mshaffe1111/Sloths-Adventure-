@@ -1,0 +1,201 @@
+3-2 normal: 47 things, 0 to look at (live: listed only), 14 float and may
+3-2 easy: 47 things, 0 to look at (live: listed only), 14 float and may
+3-3 normal: 20 things, 0 to look at (live: listed only), 0 float and may
+3-3 easy: 20 things, 0 to look at (live: listed only), 0 float and may
+3-4 normal: 51 things, 0 to look at (live: listed only), 17 float and may
+3-4 easy: 49 things, 0 to look at (live: listed only), 15 float and may
+3-5 normal: 28 things, 0 to look at (live: listed only), 0 float and may
+3-5 easy: 28 things, 0 to look at (live: listed only), 0 float and may
+3-6 normal: 104 things, 0 to look at (live: listed only), 15 float and may
+3-6 easy: 105 things, 0 to look at (live: listed only), 6 float and may
+3-7 normal: 55 things, 0 to look at (live: listed only), 21 float and may
+3-7 easy: 55 things, 0 to look at (live: listed only), 21 float and may
+3-8 normal: 59 things, 0 to look at (live: listed only), 0 float and may
+3-8 easy: 59 things, 0 to look at (live: listed only), 0 float and may
+3-9 normal: 32 things, 1 to look at (live: listed only), 0 float and may
+  look a bough at x 14600, y 860: nothing holds it
+3-9 easy: 32 things, 1 to look at (live: listed only), 0 float and may
+  look a bough at x 14600, y 860: nothing holds it
+4-1 normal: 100 things, 0 to look at (live: listed only), 1 float and may
+4-1 easy: 104 things, 0 to look at (live: listed only), 1 float and may
+4-2 normal: 91 things, 0 to look at (live: listed only), 20 float and may
+4-2 easy: 91 things, 0 to look at (live: listed only), 20 float and may
+4-3 normal: 53 things, 9 to look at (live: listed only), 0 float and may
+  look a bough at x 12530, y 560: nothing holds it
+  look a bough at x 8780, y 820: nothing holds it
+  look a bough at x 9080, y 820: nothing holds it
+  look a bough at x 9380, y 770: nothing holds it
+  look a bough at x 9680, y 770: nothing holds it
+  look a bough at x 9980, y 820: nothing holds it
+  look a bough at x 16780, y 820: nothing holds it
+  look a bough at x 17080, y 820: nothing holds it
+  look a bough at x 17380, y 820: nothing holds it
+4-3 easy: 56 things, 9 to look at (live: listed only), 0 float and may
+  look a bough at x 12530, y 560: nothing holds it
+  look a bough at x 8780, y 820: nothing holds it
+  look a bough at x 9080, y 820: nothing holds it
+  look a bough at x 9380, y 770: nothing holds it
+  look a bough at x 9680, y 770: nothing holds it
+  look a bough at x 9980, y 820: nothing holds it
+  look a bough at x 16780, y 820: nothing holds it
+  look a bough at x 17080, y 820: nothing holds it
+  look a bough at x 17380, y 820: nothing holds it
+4-4 normal: 25 things, 0 to look at (live: listed only), 0 float and may
+4-4 easy: 25 things, 0 to look at (live: listed only), 0 float and may
+4-5 normal: 31 things, 0 to look at (live: listed only), 0 float and may
+4-5 easy: 31 things, 0 to look at (live: listed only), 0 float and may
+4-6 normal: 53 things, 0 to look at (live: listed only), 5 float and may
+4-6 easy: 53 things, 0 to look at (live: listed only), 5 float and may
+4-7 normal: 69 things, 10 to look at (live: listed only), 3 float and may
+  look a flag at x 2050, y 1120: no floor under its foot
+  look a flag at x 4450, y 1558: no floor under its foot
+  look a flag at x 6550, y 1968: no floor under its foot
+  look a flag at x 13800, y 3395: no floor under its foot
+  look a flag at x 17900, y 4225: no floor under its foot
+  look a flag at x 26250, y 6169: no floor under its foot
+  look a flag at x 30300, y 6926: no floor under its foot
+  look a flag at x 37200, y 3958: no floor under its foot
+  look a flag at x 38300, y 4189: no floor under its foot
+  look a flag at x 47600, y 5323: no floor under its foot
+4-7 easy: 69 things, 10 to look at (live: listed only), 3 float and may
+  look a flag at x 2050, y 1120: no floor under its foot
+  look a flag at x 4450, y 1558: no floor under its foot
+  look a flag at x 6550, y 1968: no floor under its foot
+  look a flag at x 13800, y 3395: no floor under its foot
+  look a flag at x 17900, y 4225: no floor under its foot
+  look a flag at x 26250, y 6169: no floor under its foot
+  look a flag at x 30300, y 6926: no floor under its foot
+  look a flag at x 37200, y 3958: no floor under its foot
+  look a flag at x 38300, y 4189: no floor under its foot
+  look a flag at x 47600, y 5323: no floor under its foot
+4-8 normal: 43 things, 0 to look at (live: listed only), 0 float and may
+4-8 easy: 43 things, 0 to look at (live: listed only), 0 float and may
+4-9 normal: 134 things, 0 to look at (live: listed only), 15 float and may
+4-9 easy: 134 things, 0 to look at (live: listed only), 15 float and may
+5-1 normal: 219 things, 0 to look at (live: listed only), 35 float and may
+5-1 easy: 217 things, 0 to look at (live: listed only), 35 float and may
+5-2 normal: 261 things, 0 to look at (live: listed only), 13 float and may
+5-2 easy: 252 things, 0 to look at (live: listed only), 8 float and may
+5-3 normal: 204 things, 9 to look at (live: listed only), 0 float and may
+  look a bough at x 2240, y 998: nothing holds it
+  look a bough at x 2544, y 998: nothing holds it
+  look a bough at x 11077, y 642: nothing holds it
+  look a bough at x 11447, y 636: nothing holds it
+  look a bough at x 11657, y 618: nothing holds it
+  look a bough at x 11857, y 632: nothing holds it
+  look a bough at x 12027, y 632: nothing holds it
+  look a bough at x 14576, y 846: nothing holds it
+  look a bough at x 14918, y 846: nothing holds it
+5-3 easy: 269 things, 9 to look at (live: listed only), 0 float and may
+  look a bough at x 2240, y 998: nothing holds it
+  look a bough at x 2544, y 998: nothing holds it
+  look a bough at x 11077, y 642: nothing holds it
+  look a bough at x 11447, y 636: nothing holds it
+  look a bough at x 11657, y 618: nothing holds it
+  look a bough at x 11857, y 632: nothing holds it
+  look a bough at x 12027, y 632: nothing holds it
+  look a bough at x 14576, y 846: nothing holds it
+  look a bough at x 14918, y 846: nothing holds it
+5-4 normal: 127 things, 0 to look at (live: listed only), 0 float and may
+5-4 easy: 156 things, 0 to look at (live: listed only), 0 float and may
+5-5 normal: 104 things, 0 RED, 19 float and may
+  floats, allowed: a log or ledge at x 2740, y 2320
+  floats, allowed: a log or ledge at x 4530, y 2214
+  floats, allowed: a log or ledge at x 5075, y 2040
+  floats, allowed: a log or ledge at x 6080, y 2146
+  floats, allowed: a log or ledge at x 6930, y 2292
+  floats, allowed: a log or ledge at x 9085, y 2366
+  floats, allowed: a log or ledge at x 10299, y 2236
+  floats, allowed: a log or ledge at x 11595, y 2010
+  floats, allowed: a log or ledge at x 12815, y 2156
+  floats, allowed: a log or ledge at x 12925, y 2156
+  floats, allowed: a log or ledge at x 13429, y 2156
+  floats, allowed: a log or ledge at x 15783, y 1310
+  floats, allowed: a log or ledge at x 15783, y 1120
+  floats, allowed: a log or ledge at x 17483, y 908
+  floats, allowed: a log or ledge at x 18298, y 1054
+  floats, allowed: a log or ledge at x 19053, y 1200
+  floats, allowed: a log or ledge at x 19620, y 1166
+  floats, allowed: a log or ledge at x 20558, y 1312
+  floats, allowed: a log or ledge at x 21438, y 1196
+5-5 easy: 104 things, 0 RED, 19 float and may
+  floats, allowed: a log or ledge at x 2740, y 2320
+  floats, allowed: a log or ledge at x 4530, y 2214
+  floats, allowed: a log or ledge at x 5075, y 2040
+  floats, allowed: a log or ledge at x 6080, y 2146
+  floats, allowed: a log or ledge at x 6730, y 2292
+  floats, allowed: a log or ledge at x 9085, y 2366
+  floats, allowed: a log or ledge at x 10299, y 2236
+  floats, allowed: a log or ledge at x 11595, y 2010
+  floats, allowed: a log or ledge at x 12615, y 2156
+  floats, allowed: a log or ledge at x 12925, y 2156
+  floats, allowed: a log or ledge at x 13429, y 2156
+  floats, allowed: a log or ledge at x 15783, y 1310
+  floats, allowed: a log or ledge at x 15783, y 1120
+  floats, allowed: a log or ledge at x 17483, y 908
+  floats, allowed: a log or ledge at x 18098, y 1054
+  floats, allowed: a log or ledge at x 18853, y 1200
+  floats, allowed: a log or ledge at x 19643, y 1166
+  floats, allowed: a log or ledge at x 20358, y 1312
+  floats, allowed: a log or ledge at x 21438, y 1196
+5-6 normal: 125 things, 0 RED, 13 float and may
+  floats, allowed: a log or ledge at x 1480, y 1010
+  floats, allowed: a log or ledge at x 1830, y 985
+  floats, allowed: a log or ledge at x 2160, y 1010
+  floats, allowed: a log or ledge at x 4222, y 800
+  floats, allowed: a log or ledge at x 4557, y 800
+  floats, allowed: a log or ledge at x 5112, y 800
+  floats, allowed: a log or ledge at x 10679, y 1090
+  floats, allowed: a log or ledge at x 11049, y 1070
+  floats, allowed: a log or ledge at x 11329, y 1080
+  floats, allowed: a log or ledge at x 11544, y 1110
+  floats, allowed: a log or ledge at x 16759, y 1085
+  floats, allowed: a log or ledge at x 17069, y 1065
+  floats, allowed: a log or ledge at x 17339, y 1095
+5-6 easy: 125 things, 0 RED, 13 float and may
+  floats, allowed: a log or ledge at x 1480, y 1010
+  floats, allowed: a log or ledge at x 1830, y 985
+  floats, allowed: a log or ledge at x 2160, y 1010
+  floats, allowed: a log or ledge at x 4222, y 800
+  floats, allowed: a log or ledge at x 4557, y 800
+  floats, allowed: a log or ledge at x 5112, y 800
+  floats, allowed: a log or ledge at x 10569, y 1090
+  floats, allowed: a log or ledge at x 10864, y 1070
+  floats, allowed: a log or ledge at x 11134, y 1080
+  floats, allowed: a log or ledge at x 11364, y 1110
+  floats, allowed: a log or ledge at x 16419, y 1085
+  floats, allowed: a log or ledge at x 16704, y 1065
+  floats, allowed: a log or ledge at x 16979, y 1095
+5-7 normal: 344 things, 0 RED, 0 float and may
+5-7 easy: 340 things, 0 RED, 0 float and may
+5-8 normal: 233 things, 0 RED, 0 float and may
+5-8 easy: 249 things, 0 RED, 0 float and may
+5-9 normal: 142 things, 0 RED, 13 float and may
+  floats, allowed: a log or ledge at x 3340, y 3706
+  floats, allowed: a log or ledge at x 2538, y 3706
+  floats, allowed: an island of earth at x 900, y 2910
+  floats, allowed: a log or ledge at x 1500, y 3140
+  floats, allowed: a log or ledge at x 2200, y 2805
+  floats, allowed: an island of earth at x 2572, y 2579
+  floats, allowed: an island of earth at x 2815, y 2659
+  floats, allowed: a log or ledge at x 4020, y 2449
+  floats, allowed: a log or ledge at x 6064, y 1745
+  floats, allowed: a log or ledge at x 5700, y 1549
+  floats, allowed: a log or ledge at x 6064, y 1429
+  floats, allowed: a log or ledge at x 6674, y 1229
+  floats, allowed: an island of earth at x 5750, y 679
+5-9 easy: 144 things, 0 RED, 13 float and may
+  floats, allowed: a log or ledge at x 3340, y 3756
+  floats, allowed: a log or ledge at x 2538, y 3756
+  floats, allowed: an island of earth at x 900, y 2960
+  floats, allowed: a log or ledge at x 1500, y 3190
+  floats, allowed: a log or ledge at x 2200, y 2855
+  floats, allowed: an island of earth at x 2572, y 2629
+  floats, allowed: an island of earth at x 2910, y 2709
+  floats, allowed: a log or ledge at x 4016, y 2473
+  floats, allowed: a log or ledge at x 6064, y 1861
+  floats, allowed: a log or ledge at x 5700, y 1665
+  floats, allowed: a log or ledge at x 6064, y 1545
+  floats, allowed: a log or ledge at x 6674, y 1345
+  floats, allowed: an island of earth at x 5750, y 845
+PASS
