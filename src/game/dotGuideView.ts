@@ -107,6 +107,8 @@ export interface GuideView {
   hurtBy?: import('./wayside.ts').HurtThing | null;
   /** what the stage lays that a line after a fall may name */
   things?: readonly import('./wayside.ts').LaidThing[];
+  /** the find it hides in a Hush Fern, by its id (wayside.ts fernFind); undefined: none, and nobody says one is there */
+  fern?: string;
   /** the most hearts he can hold (the heart's lesson only while hp is below it) */
   maxHp: number;
   lives: number;

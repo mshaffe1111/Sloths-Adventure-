@@ -21,7 +21,6 @@
  *   - each line shows once ever (per stage), so a replay is quiet
  */
 
-import { findForStage } from './finds.ts';
 import { ctestEnabled } from './playRecorder.ts';
 
 /** where a stage's line is due: at the start, halfway, near the exit, or `on` a moment of play its data names (StageWay.on) */
@@ -364,20 +363,19 @@ export function dotPresent(world: number, mini: number): boolean {
 }
 
 /**
- * does this stage hide a find in a Hush Fern (a keepsake in stage 5 (3 in World 4), a book in stage 8, Dot's lost pocket in stage 6 of
- * Worlds 4-9, the Notch in 1-4)? A note hangs in Meeca's bell and the snail is out in the open: neither is in a fern.
+ * the find this stage hides in a Hush Fern, by its id; undefined: it hides none. Read off what the level LAYS (a find laid `hidden` is one he
+ * crouches for beside a fern, types.ts), never off a list of stages: so nobody can say a plant is odd where no fern stands (the lead, 12-23: 6-6's
+ * feather lies in plain sight, and Pokey sent the player to look for a plant that was not there)
  */
-export function hidesFern(world: number, mini: number): boolean {
-  const f = findForStage(world, mini);
-  return !!f && f.kind !== 'note' && f.kind !== 'snail';
+export function fernFind(laid: ReadonlyArray<{ type: string; findId?: string; hidden?: boolean }>): string | undefined {
+  return laid.find((c) => c.type === 'find' && c.hidden)?.findId;
 }
 
 /**
- * The hint at the very start of a stage that hides a fern: it does not say where, or what to do, only that one plant is not like the
- * others. Whoever is with Pokey says it (Dot, or Pokey's own thought when Dot is away).
+ * The hint at the very start of a stage that hides a fern (WayProbe.fernOpen, off fernFind): it does not say where, or what to do, only that one
+ * plant is not like the others. Whoever is with Pokey says it (Dot, or Pokey's own thought when Dot is away).
  */
-export function fernLine(world: number, mini: number): WayLine | undefined {
-  if (!hidesFern(world, mini)) return undefined;
+export function fernLine(world: number, mini: number): WayLine {
   return dotPresent(world, mini)
     ? { who: 'Dot', text: 'One of these plants looks different from the rest. I wonder what it means.' }
     : { who: 'Pokey', text: 'One of the plants here looks different from the rest. I wonder what it means.' };
@@ -452,7 +450,7 @@ export function dueLine(p: WayProbe): { flag: WayFlag; line: WayLine & { more?: 
   // the fern's hint comes first, at the very start, and only while the fern is still waiting to be found
   if (p.fernOpen && !p.shownF && p.playedMs >= START_AFTER_MS) {
     const line = fernLine(p.world, p.mini);
-    if (line && !hers(p, line)) return { flag: 'F', line };
+    if (!hers(p, line)) return { flag: 'F', line };
   }
   if (!p.offFeet && p.hurtAgoMs !== undefined && p.hurtAgoMs >= HURT_DELAY_MS && p.hurtAgoMs <= HURT_WINDOW_MS && (p.lastHurtMs ?? Infinity) >= HURT_APART_MS) {
     const said: Partial<Record<WayFlag, boolean>> = { H: p.shownH, I: p.shownI, J: p.shownJ, K: p.shownK, M: p.shownM, N: p.shownN, P: p.shownP };

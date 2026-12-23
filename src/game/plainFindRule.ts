@@ -6,6 +6,7 @@
  *   from the light he gets to it and back with time to spare in the gray's own grace, and dry wood stands close by
  *   he sees it from dry wood before he has to choose, on both screens
  *   it is as far from the start and the exit as every find (START_EXIT)
+ * It takes every light as lit, and a moving one as wherever it goes: that the light is there when he comes is for the level's own test to play (ENG-W6LIGHTS's read; directLevel66.test.ts).
  * Pure; read by finds.test.ts on both settings. No stage id, world number or x of its own.
  */
 import { waysOut, type OpenWaterRow } from './openWater.ts';

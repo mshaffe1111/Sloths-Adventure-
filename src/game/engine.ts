@@ -297,7 +297,7 @@ import { perfEnabled, perfLog, perfNote } from './perfLog.ts';
 import { dotHelp, seenSkills } from './dotGuideHelp.ts';
 import type { GuideView } from './dotGuideView.ts';
 import type { LessonPlace, LineMoment } from './dotGuide.ts';
-import { laidThings, type HurtThing, type LaidThing } from './wayside.ts';
+import { fernFind, laidThings, type HurtThing, type LaidThing } from './wayside.ts';
 import { aheadZone, type AheadProbe } from './dotGuidePerch.ts';
 import { FONT_UI } from './fonts.ts';
 import { withHurtFlash, withWash } from './hurtFlash.ts';
@@ -1648,6 +1648,7 @@ export class GameEngine {
     this.moments.length = 0;
     this.momentAt.clear();
     this.lineThings = laidThings(this.proto?.w5);
+    this.lineFern = fernFind(this.currentStage.collectibles);
     this.startCast();
     // (every world, the generated stages too, Gemini G4: not Meeca's stage, the boss arenas or Dot's flight)
     this.stepHelp = !!this.w5 || (!this.proto?.meeca && !this.currentStage.arena && !this.currentStage.dot);
@@ -7151,6 +7152,8 @@ export class GameEngine {
   private hurtBy: HurtThing | null = null;
   /** what this stage lays that a line after a fall may name (wayside.ts laidThings) */
   private lineThings: readonly LaidThing[] = [];
+  /** the find it hides in a Hush Fern (wayside.ts fernFind) */
+  private lineFern: string | undefined;
   private damagePlayer(amount: number, fromX?: number, hold = false, by: HurtThing | null = null) {
     const p = this.player;
     if (this.isGameOver || p.invincibleTimer > 0 || this.stompGrace > 0) return;
@@ -9317,6 +9320,7 @@ export class GameEngine {
     out.hp = p.hp;
     out.hurtBy = this.hurtBy;
     out.things = this.lineThings;
+    out.fern = this.lineFern;
     out.maxHp = p.maxHp;
     out.lives = this.lives;
     out.flags = 0;
