@@ -201,7 +201,7 @@ export function build59(s: Setting, only?: readonly string[], joined = true): Bu
     floors: [t(5900, 6310, 3309), t(5720, 5870, 3309 - 140), t(6030, 6200, 3479), t(6200 + gap, W.width, 3479)], climbs: [{ x: 6110, top: y(3479), bottom: y(3309), holds: true }], flags: [flag(6240, 3309)],
     // (every try at once over the room that took him the most, then the last table, set for one, and the door's own two lines)
     crowd: { x: 6335, floor: y(3479), say: LINES_59.crowd }, tables: [{ x: 6420, floor: y(3479), card: NAME_CARD }],
-    says: [say(6345, 3479, LINES_59.dust, 'Pokey'), say(6600, 3479, LINES_59.door, 'Pokey'), say(6680, 3479, LINES_59.doorOn, 'Pokey')], lights: [candle(6175, 3479), candle(6500, 3479), candle(6960, 3479)],
+    says: [say(6490, 3479, LINES_59.dust, 'Pokey'), say(6600, 3479, LINES_59.door, 'Pokey'), say(6680, 3479, LINES_59.doorOn, 'Pokey')], lights: [candle(6175, 3479), candle(6500, 3479), candle(6960, 3479)],
     // (and one more chair, behind his own table, that would so like to come along: walked by, it only bows; who stops with his back to it is asked to sit)
     petals: petal([6255, 3550], [6710, 3479]),
     chairs: [{ x0: 6525, x1: 6645, floor: y(3479), at: [6585], id: 'one-more' }],

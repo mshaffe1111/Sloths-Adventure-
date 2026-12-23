@@ -61,6 +61,8 @@ export const CROWD = {
   before: 0.5, go: 30,
   /** never faster than this many times as it was: past it (a long try that made it) only its last part runs, or he would flicker about */
   pace: 2.2,
+  /** nor slower than this */
+  slow: 0.6,
   /** the most Pokeys drawn beside him */
   most: 14,
   /** a tap ends it once it has run this long (s) */
@@ -478,8 +480,10 @@ export class W5Rooms {
     const alone = this.misses === 0;
     // (the try that made it, whole from where he first goes, in as long as that takes; a very long one its last part)
     const p = h.player, r = this.row.rooms[i], long = made.secs - setsOff(made);
-    const secs = Math.min(CROWD.long, Math.max(alone ? CROWD.alone : CROWD.secs, long / CROWD.pace));
-    const rate = Math.min(CROWD.pace, Math.max(0.6, long / secs)), from = Math.max(0, made.secs - rate * secs);
+    // (a short one no longer than it and the lost ones take at the slowest: he stood at the far door for two seconds after)
+    const most = Math.max(long, ...others.map((q) => q.secs)) / CROWD.slow;
+    const secs = Math.min(CROWD.long, Math.max(Math.min(most, alone ? CROWD.alone : CROWD.secs), long / CROWD.pace));
+    const rate = Math.min(CROWD.pace, Math.max(CROWD.slow, long / secs)), from = Math.max(0, made.secs - rate * secs);
     this.crowd = { room: i, t: 0, rate, made, others, secs, from, home: { x: p.x, y: p.y, facing: p.facing < 0 ? -1 : 1 }, alone };
     this.restart(i, h);
     if (from > 0) h.on?.(boxOf(r), from);

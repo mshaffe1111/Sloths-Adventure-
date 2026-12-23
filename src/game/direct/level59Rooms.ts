@@ -185,7 +185,7 @@ const MID = 232;
  *  would not do: it stands 30 over its place, so the climb is lower than it is checked for; higher up, the leaves' own hop was gone. Easy: a firm ledge half
  *  way, so the leap is two hops, and he watches the light from right beside the step or goes on to the door without it) */
 const answered: MakeRoom = (a, s) => {
-  const e = easy(s), px = e ? 112 : 128, up = e ? 258 : 195, w = e ? 92 : 72, door = e ? 280 : 361;
+  const e = easy(s), px = e ? 131 : 128, up = e ? 258 : 195, w = e ? 70 : 72, door = e ? 280 : 361;
   return {
     name: '13 and the leap', rise: door, way: [[138, 50], [226, 100], [314, 150], [405, 200], ...(e ? [[224, MID] as const] : [[240, up + 60] as const]), [px, up]], top: door + 97, low: 2, door: 45, left: true,
     beat: {
