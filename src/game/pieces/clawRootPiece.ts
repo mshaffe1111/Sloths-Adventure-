@@ -266,8 +266,8 @@ function upright(r: ClawRoot, q: Upright, y0: number, y1: number, kind: 'stump' 
     if (flare) { c.lineTo(A.at(-1)![0], y1 + deep + 4); c.lineTo(B.at(-1)![0], y1 + deep + 4); }
     B.filter((p) => p[1] > top).reverse().forEach((p) => c.lineTo(...p)); c.lineTo(B[0][0], top); c.closePath();
     const from = x0 - L, all = w + L + R, at01 = (x: number) => Math.min(1, Math.max(0, (x - from) / all)), g = c.createLinearGradient(from, 0, from + all, 0);
-    for (const [k, col] of [[from, TREE.body], [x0 - 1, TREE.body], [x0 + w * 0.24, TREE.lit], [x0 + w * 0.52, TREE.body], [x0 + w * 0.82, TREE.shade], [x1 + 1, TREE.belly], [x1 + R * 0.4, TREE.shade], [x1 + R, TREE.body]] as const) g.addColorStop(at01(k), col);
-    c.save(); c.clip(); c.fillStyle = g; c.fillRect(from, y0 - 12, all, y1 - y0 + deep + 30);
+    for (const [k, col] of [[from, TREE.body], [x0 - 1, TREE.body], [x0 + w * 0.24, TREE.lit], [x0 + w * 0.52, TREE.body], [x0 + w * 0.82, TREE.shade], [x1 + 1, TREE.belly], [x1 + R * 0.4, TREE.shade], [x1 + R, TREE.body]] as const) if (R > 2 || k <= x1 + 1) g.addColorStop(at01(k), col);
+    c.save(); c.clip(); c.fillStyle = g; c.fillRect(from - 12, y0 - 12, all + 24, y1 - y0 + deep + 30); // (as far out as it leans: short of that, a slit of sky stood inside its outline)
     // (light along the top of each spreading foot)
     if (flare) for (const [u, col, wd] of [[-0.93, TREE.lit, 8], [0.93, TREE.lit, 5]] as const) { const p = line(u).slice(-19), k = c.createLinearGradient(0, p[0][1], 0, p.at(-1)![1]); k.addColorStop(0, `${col}00`); k.addColorStop(0.75, col); c.beginPath(); p.forEach((z) => c.lineTo(...z)); c.strokeStyle = k; c.globalAlpha = 0.8; c.lineWidth = wd; c.stroke(); c.globalAlpha = 1; }
     for (let i = 1, k = Math.max(4, Math.round(w / 13)); i < k; i++) { c.beginPath(); line((i / k) * 2 - 1, i, at(r, i * 7 + n), 1).forEach((p) => c.lineTo(...p)); c.strokeStyle = i % 3 ? 'rgba(25,20,17,0.6)' : 'rgba(120,113,100,0.3)'; c.lineWidth = i % 3 ? 1.8 : 1.3; c.stroke(); }
