@@ -38,6 +38,8 @@ So Pokey always fetches his friend after him. Neither gets to the top alone.
 **To be seen before anybody moves:** outside warm sunset, inside dark, on every storey. And when he is asked, his eyes go to the wall at once, his feet a breath later.
 **First flown** (ENG-W6MUD, c16539393, one hand by script): foot to top in 38 s, no hop missed, still without wind and dark.
 
+**All of it stands** (0a40f96f3, 5:55 PM): 192 scripted plays, all up; sure 35 s, child about 73; nobody's thumb. **Decided 5:57 PM: the cracked tile leaves the ledge and becomes the SILL with the knocking spot in storey 2** (it went in every play before it meant anything): knock, and be off; the breath is spent on the ledge, with a petal. The wind stays gentle, 45 px/s. The window shuts at once, a pole for the parapets, his floor 240 px/s.
+
 ## Words
 At the foot, the only line, 5 s, while he may already walk: **"You take that side. I'll race you."** After it nobody speaks.
 On the page, before the start: **"Knock on the worn spot. Step on a face. He is always one breath late."** Afterwards: **"You're both up."** and the time.
