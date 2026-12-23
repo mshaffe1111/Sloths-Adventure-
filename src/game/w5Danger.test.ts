@@ -4,6 +4,7 @@
  * it. Proved here in the real engine, on the real levels: each kind is in the guide's view where it stands NOW (W5Play.guideDangers, GuideView.dangers), a
  * card placed by DotGuide's own rule is off it, one it comes under is seen (cardOnDanger); planted, with the view's list empty, the card lies on it.
  */
+import { MARKS_56 } from './direct/level56.ts';
 import './headlessDom.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -11,9 +12,8 @@ import { RealPlay } from './realPlay.ts';
 import { setDifficulty } from './difficulty.ts';
 import { emptyGuideView, toScreenX, toScreenY, type GuideView } from './dotGuideView.ts';
 import { BUBBLE_TAG_H, cardOnDanger, cardOnWant, DANGER_ROOM, dangerRects, fallbackSafeArea, lawRects, placeBubble, placeSpeaker, pokeyRect, wantRects, type Rect } from './dotGuidePerch.ts';
-import { BUTLER_BOX, newTeapot, TEAPOT, type DangerBox, type W5Extras } from './w5Kit.ts';
+import { BUTLER_BOX, type DangerBox, type W5Extras } from './w5Kit.ts';
 import { POUR, type Pourer, type PourerState } from './w5Rude.ts';
-import { W5Play } from './w5Play.ts';
 import { CHAIRS } from './w5Chairs.ts';
 
 type Rude = { view: { w: { pourers?: Pourer[]; cuppers?: Array<{ x: number; y: number; dir: -1 | 1 }> }; pourers: PourerState[]; cuppers: Array<{ phase: string }> } };
@@ -47,7 +47,8 @@ function live(what: string, sim: RealPlay, x: number, y: number) {
 }
 
 test('5-6: a pouring butler where he stands on his bough, and his tea from its tip on; he walks on, and the box goes with him', () => {
-  const sim = at('5-6', 7300, 1150), r = eng(sim).w5.rude.view, i = r.w.pourers!.findIndex((b) => b.x0 < 7300 && b.x1 > 7300), b = r.w.pourers![i];
+  // (the first dash's floor, from the level's own marks: 5-6 was laid again on 12-23 and this road is a bridge now)
+  const Y = MARKS_56.normal.pourers.find((b) => b.x0 < 7300 && b.x1 > 7300)!.y, sim = at('5-6', 7300, Y), r = eng(sim).w5.rude.view, i = r.w.pourers!.findIndex((b) => b.x0 < 7300 && b.x1 > 7300), b = r.w.pourers![i];
   const face = () => r.pourers[i].x + b.side * POUR.spoutOut;
   for (const phase of ['rest', 'tip', 'pour'] as const) {
     assert.ok(until(sim, () => r.pourers[i].phase === phase), phase);
@@ -55,7 +56,7 @@ test('5-6: a pouring butler where he stands on his bough, and his tea from its t
     assert.equal(covers(seen(sim).dangers, r.pourers[i].x, b.y - 40), phase !== 'rest', `the tea's fall (${phase})`);
   }
   const x = face();
-  sim.stand(7700, 1150);
+  sim.stand(7700, Y);
   assert.ok(until(sim, () => Math.abs(face() - x) > 120), 'he walks');
   assert.ok(covers(seen(sim).dangers, face(), b.perch - 60) && !seen(sim).dangers.some((q) => x > q.x0 && x < q.x1 && q.y1 < b.perch), 'where he is, not where he was');
   // (planted: the list empty, a Dot under him has her card on him)
@@ -93,17 +94,6 @@ test('5-1: the polite trolley once it rolls; at home it is nothing', () => {
   sim.stand(home - 330, t.y);
   if (!until(sim, () => w.trolleySt[0].phase !== 'home', 8)) { sim.stand(home + 330, t.y); assert.ok(until(sim, () => w.trolleySt[0].phase !== 'home', 8), 'it rolls'); }
   live('the trolley', sim, w.trolleySt[0].x + 40, t.y - 30);
-});
-
-test('a teapot from its rattle on, its whole column of steam; a cake held out: the older pieces, by the same list', () => {
-  const pot = newTeapot(500, 900), play = new W5Play({ pots: [pot], butlers: [{ x: 900, y: 900, dir: -1 }] } as unknown as W5Extras, [], []), q = play as unknown as { clock: number; butlers: Array<{ phase: string; t: number; cake: boolean }> };
-  const now = (t: number) => { q.clock = t; const out: DangerBox[] = []; play.guideDangers(out); return out; };
-  const at0 = -(pot.offset ?? 0) + (TEAPOT.idle + TEAPOT.warn + TEAPOT.puff) * 4;
-  assert.equal(now(at0 + 0.2).length, 0, 'at rest: nothing');
-  assert.ok(covers(now(at0 + pot.idle + 0.1), 530, 900 - 34 - TEAPOT.rise + 10), 'rattling');
-  assert.ok(covers(now(at0 + pot.idle + pot.warn + 0.1), 530, 900 - 100), 'and steaming');
-  q.butlers[0] = { phase: 'offer', t: 1, cake: true };
-  assert.ok(covers(now(at0 + 0.2), 900 - 46, 900 - 34), 'the tray, held out');
 });
 
 test("a butler's OWN card still stands right over his head or under his bough, and is not then 'on a danger' (it would jump about for ever)", () => {

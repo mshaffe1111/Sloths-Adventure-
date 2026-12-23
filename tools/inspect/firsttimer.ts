@@ -8959,7 +8959,7 @@ export class FirstTimerRun {
     const there = (q: (typeof steps)[number], at: number): boolean => {
       if (q.dark) return q.k < (q.dark as { lit: number }).lit;
       if (stays(q)) return true;
-      for (let u = at - MOON_HOP.before; u <= at + MOON_HOP.after; u += 0.1) if (!stepThere(q.st, q.m.phase, run.clock(q.m) + Math.max(0, u) + (eye?.err(flower(q.m)) ?? 0), s)) return false;
+      for (let u = at - MOON_HOP.before; u <= at + MOON_HOP.after; u += 0.1) if (!stepThere(q.st, q.m.phase, run.clock(q.m) + Math.max(0, u) + (eye?.err(flower(q.m)) ?? 0), q.m.turn ?? s)) return false;
       return true;
     };
     if (!p.grounded) {
@@ -9014,7 +9014,7 @@ export class FirstTimerRun {
     if ((lip - p.x) * way > 420) return null;
     const run0 = Math.max(0, (lip - p.x) * way) / 285;
     // (a moment that carries him at a quick hop and at a slow one: his own varies)
-    const ready = chain.every((q, k) => [MOON_HOP.quick, MOON_HOP.beat].every((beat) => there(q, run0 + (leapTo ? Math.abs(q.st.x - lip) / 285 : 0.55) + k * beat))) && (!eye || chain.map((q) => !!q.dark || stays(q) || eye.watched('moon', flower(q.m), breathOf(s))).every(Boolean)); // (every flower before him watched at once: one after another, he stood a whole breath for each. ENG-BOTS2)
+    const ready = chain.every((q, k) => [MOON_HOP.quick, MOON_HOP.beat].every((beat) => there(q, run0 + (leapTo ? Math.abs(q.st.x - lip) / 285 : 0.55) + k * beat))) && (!eye || chain.map((q) => !!q.dark || stays(q) || eye.watched('moon', flower(q.m), breathOf(q.m.turn ?? s))).every(Boolean)); // (every flower before him watched at once: one after another, he stood a whole breath for each. ENG-BOTS2)
     const onTimed = !!mine && !stays(mine);
     if (!ready && !onTimed) {
       // (he waits a step back from the lip: still on bark, to and fro on a petal)
@@ -9024,7 +9024,7 @@ export class FirstTimerRun {
       const spot = `${here.id}`;
       if (this.flowerWait?.spot !== spot || this.t - this.flowerWait.last > 3) this.flowerWait = { spot, from: this.t, last: this.t, till: 0 };
       this.flowerWait.last = this.t;
-      this.flowerWait.till = this.flowerWait.from + 2.2 * breathOf(s);
+      this.flowerWait.till = this.flowerWait.from + 2.2 * Math.max(...chain.map((q) => breathOf(q.m.turn ?? s)), 0);
       if (this.byFlower()) this.stillSpot = { until: this.t + DT };
       const at = here.width > 200 ? lip - way * 60 : here.x + here.width / 2;
       if (!here.soft) return toward(at, 14);
@@ -9227,6 +9227,9 @@ export class FirstTimerRun {
     if (left > 300 || !this.leapOver(q, lip)) return null;
     // (a few steps back, as far as the ledge and a room's side let him)
     const run = Math.min(LEAP.run, here.width - 44);
+    // (one he meant at another lip and never made, the bough gone from under him first, is forgotten: kept, he steered this one for the old far side,
+    //  turned back in the air and fell. DIRECT-55's find and cure, 5-5's last dare)
+    if (this.leap && this.leap.q !== q) this.leap = null;
     this.leap ??= { q, dir, at: -1, second: 0, two: false, back: left < run * 0.6 && p.vx * dir < 200, since: this.t };
     const me = this.leap;
     // (something stands behind him, a parked trolley: he goes from where he is)

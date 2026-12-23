@@ -14,6 +14,7 @@
  * Then each is drawn once (a few pixels, 1:1, as atlasLoader.ts warmSheets does), and one more frame is drawn so the creatures on screen
  * bake their clips at the size they are really drawn (creatureAnim.ts).
  */
+import { cutW3Ferns } from './w3Art.ts';
 import { pendingSheets, unwarmedSheets, warmSheets, whenSheetsReady } from './atlasLoader.ts';
 import { drawPaintedCardBoss } from './bossArt.ts';
 import { stampSceneryFits, warmScenery } from './scenery.ts';
@@ -24,12 +25,13 @@ import { settleSheetBakes, warmSheetMips } from './sheetBake.ts';
 import { warmFxCuts } from './bossFx.ts';
 import { releaseDecorPics, settleDecorBakes } from './envKit.ts';
 import { loadPlain, plainUrls, warmPlain } from './plainSheets.ts';
+import { letAsidesGo } from './stripAside.ts';
 import { lightByOf, lightPlace, lightStem, newLight, type LightStop } from './w5LightRow.ts';
 import { barkAt } from './w5LightLook.ts';
 import { warmBoughMoss } from './w5NightWood.ts';
 import { warmCarving } from './w5Look.ts';
 import type { Carving } from './w5Kit.ts';
-import { backdropReady, setsReady, revealSet, stageUsesCanopy } from './paintedBackdrops.ts';
+import { backdropReady, backdropStem, firstViewStands, setsReady, revealSet, stageUsesCanopy } from './paintedBackdrops.ts';
 import { perfNote } from './perfLog.ts';
 import { warmGroundKinds } from './terrain.ts';
 import { warmEnds } from './protoArt.ts';
@@ -48,10 +50,12 @@ export interface ReadyEngine {
 }
 
 /**
- * how long after a stage is picked its sheets may hold the title card (ms): the card opens by itself at 8 s (ScreenVeil.tsx), and a
+ * how long after a stage is picked its sheets may hold the title card (ms): the card opens by itself only at VEIL_LIMIT_MS (ScreenVeil.tsx), and a
  * first visit on a slow connection is the only time this is reached (the offline cache has every sheet after that)
  */
 export const READY_MS = 6500;
+/** the most the card waits past that for the files of the first view's painted forest (ms); a phone with no line at all opens on the drawn layers */
+export const FOREST_MS = 4000;
 
 const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, Math.max(0, ms)));
 /** `n` animation frames (or `ms`, whichever first: a hidden tab gets none) */
@@ -116,6 +120,8 @@ export async function readyBuiltStage(
   frame();
   letAnimalsGo(cfg, keys);
   await waitAll(urls);
+  // (the time is up on a slow phone: the first view's forest stands all the same, or is waited for while its files are still coming)
+  if (!live()) await firstViewStands(light?.[0] ?? backdropStem(cfg.worldIndex, cfg.id), FOREST_MS);
   // each creature's clips baked (a clip sheet bakes as it arrives: this is a last check, for one still on its way), then shrunk to the
   // size the last stage's draws showed it needs: in play a bake only ever grows (creatureAnim.ts)
   const foes = keys.filter((k) => k.startsWith('foe:')).map((k) => k.slice(4));
@@ -129,6 +135,8 @@ export async function readyBuiltStage(
   fitScenery(cfg.worldIndex, engine);
   // (each fit stamped once on the game's canvas: its upload now, not on the frame it is first drawn, a quality step's included)
   const fitMB = ctx ? Math.round(stampSceneryFits(ctx) / 1e5) / 10 : 0;
+  // (every strip is cut at every size it will be drawn at: the copies they were cut from go, stripAside.ts)
+  letAsidesGo();
   // (the checkpoint flags and the pit water, and World 6-10's dirty water, baked at this view's scale and stamped once: stageArt.ts,
   // badWaterArt.ts; each skips a sheet not in yet)
   const k = engine.viewNow().k;
@@ -137,6 +145,8 @@ export async function readyBuiltStage(
   for (const c of w5?.carvings ?? []) warmCarving(ctx, c, barkAt(w5!.light, lightPlace(w5!, c.x, c.trunk?.ground ?? c.y)));
   if (w5?.light) warmBoughMoss(stage.platforms as readonly Platform[], w5.light);
   if (keys.includes('bad-water')) warmBadWater(k, ctx);
+  // (the ferns he hides in, cut from their sheet: a sheet drawn once in a level is unpacked again when he gets there: w3Art.ts, REL-51)
+  if (stage.proto?.bushes?.some((b) => b.kind === 'grotto')) cutW3Ferns();
   // (the particles' pieces, each cut from the effects sheet into its own canvas and handed to the graphics now: every stage draws dust and
   // sparks, and drawn from the whole sheet they cost every frame there was one: bossFx.ts warmFxCuts, ENG-SPIRE2 job 1)
   const fx = warmFxCuts(ctx);
@@ -236,7 +246,7 @@ function askBoss(world: number) {
 
 /** draw each loaded sheet once that has not been yet, until just after `deadline`; how many */
 function warm(ctx: CanvasRenderingContext2D, plains: readonly string[], deadline: number): number {
-  // (a second past the waiting's own deadline: the title card opens by itself at 8 s)
+  // (a second past the waiting's own deadline: so a slow phone's start is not held for long)
   const until = deadline + 1000;
   let n = 0;
   for (const u of unwarmedSheets()) {

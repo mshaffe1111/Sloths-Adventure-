@@ -265,6 +265,53 @@ With ENG-W5D; the test is not to be loosened.
 - On d314d640e: tsc; greatTree, lightHold, levelHolds, w5LightOnce, w5Rude 59 of 59; drawcheck of 5-9 and 5-49: 5-9 sideways still 36.75, 5-49 12.7 (it swings with the particles in the air).
 - NOT RUN on J6.1: the lock, the toys, the rest of drawcheck, the bots on the levels, the page, World 5's other tests, the whole suite.
 
+## J8: `2aefee46341bb50ef3b40d19e34e78059fab1ea7`, and the day's work on it (12-23)
+**What is in it, on J7.1:** release 0.10.20's candidate, ENG-W5D's b89e3d260, DIRECT-57's eb2dc1b1f. After it on the same branch: live main ba83039a1, ENG-W5D's dc61d885f, and the four jobs below.
+
+**What each clash settled**
+- w5LightLook.ts: the wash is the release's, the sky is ENG-LIGHT's soft stamp; both draw.
+- an unlit flag's gold rim is the release's; DIRECT-59's own warm light under it went, one rim and not two.
+
+**The four jobs**
+1. heroMidRead 5 and 7: each on the list with one line on why its read is right (the lead's yes).
+2. The time model knows rooms (stageTime.ts TIME.roomSec 2.9): 5-9 is 129 s typical, 105 fast. The 2.9 is one level's number until a second level has rooms.
+3. realPlay 8 knows a gate: a wall that the way through opens is no wall that shuts him in; two planted faults still fail.
+4. The pieces no level lays, code and tests together: `a99f7d30b29ca7de56c6ea9523196f172c429527`, one commit by itself. The list: OLD-PIECES.md section 6.
+
+**The suite on 2aefee463** (stopped at 917 of 1,099 files, when the head it judged was no longer the one to judge): red only heroMidRead (cured, job 1), w5ReachPieces 8 (below) and the old pieces' cases (gone, job 4).
+**w5ReachPieces 8, open:** its planted fault bites on no level today, so the test cannot prove itself. ENG-W5D's; the lead: find the place where the rule still decides, never a softer assertion.
+
+### Joined on the way to J9 (each with its lock against the join before it: 3,264 builds, all 102 stages, 16 layouts, both settings)
+| tip | what came in | lock |
+|---|---|---|
+| a99f7d30b | the pieces no level lays, out | nothing moved |
+| 0aaf516d3 | Dot's thirteen lines out; ENG-W5D 33b6c0d81 (floorsee's shut floors, a limb with no backdrop, a narrow top holds him: 5-2's settee) | nothing moved |
+| 2ea22faa8 | ENG-BOTS2's old-leap line (the 200 recorded runs: as recorded); DIRECT-57's 5-7 dfc130951; verdicts asks 6-7 | only 5-7 |
+| c0f8c3eef | ENG-BOTS2's view of Dot's flights | nothing moved |
+| 6fbfa2140 | DIRECT-58's 5-8 5e2931f05 (clash in w5Play drawDrift: the moon's posts in, the old petals and spiders stay out) | only 5-8 |
+| 59bb735ce | DIRECT-58's 4-9 petals 84b487c76 | only 4-9, its petals |
+| 848a662a7 | DIRECT-58's 2f2e03e4e (5-8's light by the door), hand 1.1, the butlers' swings on silk aef955759 ddcdf57c0; five test files ask the played stages, 8-4 in them | nothing moved |
+| 8eed7c84d | ENG-STEPFOOT's cart camera ad5a78e43 | nothing moved |
+| 7d6e430a4, fe6c05859 | REL-51's strips f4dd3a127 and c6ec58682 | nothing moved |
+| 07239fcd2 | DIRECT-58's 8c578a044: four moonflower pools kept (the lead's yes) | nothing moved |
+| 77d355947 | DIRECT-58's d7c878a23: a leaf's thread stops at the first bough over it | only 5-7 |
+| 57b6ae384, 967e46e5e | DIRECT-58's table cards 0cd7967c8; ENG-W5T's cards 2e21d3815 | nothing moved |
+| 0e0e000c6 | DIRECT-58's 5-8 084647761 | only 5-8 Easy |
+| 7517b6fe0 | ENG-LIGHT's a2e1a2f98 (his soft light stands on World 5; the gold rim stays elsewhere); ENG-W5T's moonflower 8380ef675; ENG-W5D's test db7a6000f; the test link's data tables in packs | only the mist and light rows of 5-5, 5-8, 5-9 |
+| a7121fee4 | DIRECT-55's 5-5 c9cf80369 | only 5-5 |
+| 0b0f84985 | DIRECT-57's 5-7 84b0f6a83 (clash in engine.ts drawAir: ENG-LIGHT's condition and 5-7's height, both); DIRECT-58's 5-8 75b5c4ec7; DIRECT-56's 5-6 f84703d85; DIRECT-59's 5-9 e9d030ace (clash in level59.ts: 5-9's hearts, ENG-LIGHT's crown and mist) | only 5-6, 5-7, 5-9 |
+| 8e4ff59f4 | ENG-W5T's 7f9b49726: his paws hold every net (4-5's too), the great moonflower's glow | nothing moved |
+| 8d5a191f1 | DIRECT-56's final 5-6 8191fab4f; DIRECT-55's last 5-5 b6da92d04; REL-51's 6f791d1d9 (no level opens on an empty sky); ENG-LIGHT's last 9f67f7f8e (the haze in banks) | only 5-5, 5-6 |
+| 1a956c44b | ENG-LIGHT's last eafc49b6a: haze among the treetops at 5-5's dusk end | (drawing only: in the next row's lock) |
+| be148ce58 | DIRECT-59's 5-9 93a2cdec8 | only 5-9 |
+| J9-candidate | TIME.roomSec 2.9 to 1.6, measured again on 5-9's new rooms by its written method (the lead's yes; REL-52's twelve seeds: smallest 1.69); DIRECT-57's last 5-7 6c4083996; DIRECT-59's last c8078d32a (report only) | see "J9-candidate" below |
+
+w3Tower.test.ts gave no verdict in 55 minutes in a trial share: slow, not stuck. Live main's own CI ran the same cases green on 12-23 in 34.5 minutes (run 51320866558, job "test (5)"). share.sh now gives a file started early what is left of the two hours.
+It was then run alone on 0b0f84985: 13 of 13 green, 37.5 minutes.
+envW2.test.ts did not end once (12-23, all its cases passed, cut off at 280 s on a full machine); nine runs since ended green in 15 to 20 s. Seen once.
+
+What slipped, and the cure: 5-5's c9cf80369 turned wayside.test 1 and 5 red, and 5-7's and 5-9's first hashes turned fallEnds 1 and flowerReach 5 red, each after I had pushed the join. I had run only the levels' own tests by name; and tools/team/touched.ts lists direct imports only, so a test that goes over every level is not on it when a level changes. Since 8d5a191f1 each join runs, before the push: the short touched files, the short files that read a whole folder, and the 94 short files that go over every level.
+
 ## J7.1: `1e98c9f6942d09bb6448e080625ad0e476ec8283`
 **What is in it, on J7:** 5-5 0ea1d80d5, 5-6 507304ec2, 5-7 3f1e67360, 5-8 8b650b261, 5-9 8eefa1f70; ENG-W5D's df3418c8e (no card over a live danger) and 46afd8456 (the door's words); ENG-LIGHT's
 36a81ecbe; REL-51's c3918fa2f with e3d276853 (the change of light, one strip at a time); ENG-LAIRDRAW's f6bf2c2d0; and this lane's medals, 2-8's flags, the 25 test files and the cures below.

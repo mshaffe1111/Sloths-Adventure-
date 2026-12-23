@@ -30,8 +30,9 @@ function gitCommit(): string {
 // script that names it (most of them into index.js, which reached 14.6 MB of the artifact's 16 MB a file). Here, test link only, each
 // such literal becomes an import of 'x.webp?url' (the same url, or the same data: url once inlined), so the picture is a module of its
 // own and goes in the art packs below with every other one. (Template-literal names already go through import.meta.glob ?url.)
-/** pictures under this many KB are inlined (test link only) */
-export const INLINE_KB = 96;
+/** pictures under this many KB are inlined (test link only; 100, not 96, since 12-23: ENG-LIGHT's six backdrops left 39 files free where 40 must be, so the
+ *  fourteen or so between the two go into the packs) */
+export const INLINE_KB = 100;
 /** an art pack's most bytes: the artifact takes 16 MB a file, and LINK-ROOM's goal keeps every file under 13 MB (build.py MAX_FILE_MB) */
 export const ART_PACK = 11_000_000;
 export const NEW_URL_ART = /new URL\(\s*(['"])([^'"`$\n]+?\.(?:webp|png))\1\s*,\s*import\.meta\.url\s*\)/g;
@@ -73,8 +74,10 @@ export default defineConfig({
     emptyOutDir: true,
     // (fonts stay files: index.html preloads them by path, and an inlined one left its preload pointing at nothing)
     assetsInlineLimit: (file: string, content: Buffer) => !/\.woff2?$/.test(file) && content.length < INLINE_KB * 1024,
+    // (and the data tables, the .json and the *Data.ts frame lists, in packs of their own: index.js had come to 6.03 MB on code and tables alone, and
+    // build.test.ts holds it under 6; 5.2 MB now, 12-23)
     // (a picture module is `export default "<url>"`, its id the file with any ?url query; the packs load with index.js, as the inlined
     // pictures did inside it)
-    rollupOptions: { output: { codeSplitting: { groups: [{ name: 'artpack', test: /\.(webp|png)(\?|$)/, maxSize: ART_PACK }] } } },
+    rollupOptions: { output: { codeSplitting: { groups: [{ name: 'artpack', test: /\.(webp|png)(\?|$)/, maxSize: ART_PACK }, { name: 'datapack', test: /[\\/]src[\\/].*(\.json|Data\.ts)(\?|$)/, maxSize: ART_PACK }] } } },
   },
 });

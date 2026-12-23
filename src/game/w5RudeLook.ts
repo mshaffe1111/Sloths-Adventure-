@@ -9,14 +9,14 @@ import { trackAtlas } from './atlasLoader.ts';
 import { drawW5, drawW5Box, steamPuff, w5ArtReady, w5Height } from './w5Art.ts';
 import { drawButlerPose, type ButlerPose } from './w5Creatures.ts';
 import { SOLDIER_CLIPS } from './soldierClips.ts';
-import { DRESS_FRAMES } from './dressAtlasData.ts';
-import { DRESS_URL } from './dressArt.ts';
 import { W4_FALLS_URL } from './w4FallsArt.ts';
 import { FONT_READ } from './fonts.ts';
-import { CLOTH, THIRST, TUG } from './w5Rude.ts';
+import { CLOTH, THIRST, TUG, type ClothTint } from './w5Rude.ts';
 import { drawLeafPiece } from './leafSprites.ts';
-import { lianaStrand, protoArtReady } from './protoArt.ts';
-import { LIMB, limbVines, paintCloth, paintLegs, paintLimb, paintTable } from './w5RudeWood.ts';
+import { drawSilkThreads } from './hungSilk.ts';
+import { protoArtReady } from './protoArt.ts';
+import { LIMB, limbTies, paintBow, paintChest, paintCloth, paintDrawer, paintLegs, paintLimb, paintTable } from './w5RudeWood.ts';
+import { canvasLost } from './canvasLost.ts';
 import { railSag, TROLLEY, type Trolley, type TrolleyState } from './w5Kit.ts';
 
 /** every frame the pieces ask for (the art lane's list) */
@@ -29,7 +29,7 @@ export type RudeFrame =
 export const RUDE_FRAMES: Partial<Record<RudeFrame, { x: number; y: number; w: number; h: number; drawW: number; drawH: number }>> = {};
 export const RUDE_URL: string | null = null;
 
-export interface RudeDraw { hot?: boolean; flip?: boolean; rot?: number; alpha?: number; t?: number; h?: number; scale?: number }
+export interface RudeDraw { hot?: boolean; /** a chest whose drawer is out */ open?: boolean; flip?: boolean; rot?: number; alpha?: number; t?: number; h?: number; scale?: number }
 
 /** one sheet loaded on its first ask */
 function sheet(url: string) {
@@ -44,12 +44,10 @@ function sheet(url: string) {
   };
 }
 const painted = RUDE_URL ? sheet(RUDE_URL) : null;
-const chestArt = sheet(DRESS_URL);
 const falls = sheet(W4_FALLS_URL);
-const ribbon = sheet(new URL('../assets/items/ribbon.webp', import.meta.url).href);
 const scroll = sheet(new URL('../assets/items/scroll.webp', import.meta.url).href);
 
-/** a painted item off its card: the card's own colour, wherever it touches the picture's edge, taken away once (the ribbon and the scroll are painted on
+/** a painted item off its card: the card's own colour, wherever it touches the picture's edge, taken away once (the scroll is painted on
  *  parchment cards for the satchel) */
 function offCard(get: () => HTMLImageElement | null) {
   let cv: HTMLCanvasElement | null = null;
@@ -81,7 +79,7 @@ function offCard(get: () => HTMLImageElement | null) {
     return (cv = c);
   };
 }
-const ribbonCut = offCard(ribbon), scrollCut = offCard(scroll);
+const scrollCut = offCard(scroll);
 
 type Rect = { x: number; y: number; w: number; h: number };
 /** a rect of a sheet, its bottom middle at 0,0, w x h */
@@ -211,14 +209,11 @@ const STAND_IN: Record<RudeFrame, (ctx: CanvasRenderingContext2D, o: RudeDraw) =
     steamPuff(c, 0, -10, o.hot ? 0.85 : 0.45, o.t ?? 0, o.hot ? 0.75 : 0.5, 0);
     return !!pic;
   },
-  chest: (c) => part(c, chestArt(), DRESS_FRAMES.w10Crate, TUG.chestW, TUG.chestH),
-  drawerOut: (c) => part(c, chestArt(), DRESS_FRAMES.w10Crate, TUG.w, TUG.h),
+  chest: (c, o) => woodPic(c, o.open ? 'open' : 'shut'),
+  drawerOut: (c) => woodPic(c, 'drawer'),
   ribbon: (c, o) => {
-    const im = ribbonCut();
-    if (!im) return false;
-    c.rotate(Math.sin((o.t ?? 0) * 2.4) * 0.08);
-    c.drawImage(im, -26, -20, 52, 44);
-    return true;
+    c.rotate(Math.sin((o.t ?? 0) * 2.4) * 0.06);
+    return woodPic(c, 'bow');
   },
   tagPot: (c) => drawW5(c, 'doilyStool', 0, 2, 78) && drawW5(c, 'teapot2', 0, -34, 56),
   sleeperIn: (c) => sleeper(c, 1),
@@ -335,15 +330,13 @@ export function drawRude(ctx: CanvasRenderingContext2D, n: RudeFrame, x: number,
   return ok;
 }
 /** start the sheets a stage's rude pieces need (its start), so none pops in */
-export function warmRude(need: { tea?: boolean; guard?: boolean; chestArt?: boolean; note?: boolean; ribbon?: boolean }): void {
+export function warmRude(need: { tea?: boolean; guard?: boolean; note?: boolean }): void {
   w5ArtReady();
   painted?.();
   // (nine sleepers or one, all they show of the soldiers' sheet, 45 MB and its copy 34, is one frame: creatureAnim.ts only)
   if (need.guard) SOLDIER_CLIPS.only([SLEEP_FRAME]);
   if (need.tea) falls();
-  if (need.chestArt) chestArt();
   if (need.note) scroll();
-  if (need.ribbon) ribbon();
 }
 
 // ───────────────────────────── the table and its cloth ─────────────────────────────
@@ -363,15 +356,59 @@ function sheetFor(w: number, h: number): { cv: HTMLCanvasElement; c: CanvasRende
   c.scale(RES, RES);
   return { cv, c };
 }
+/** a coloured cloth's wash (pale: the cloths stay the brightest big thing in the picture) */
+export const CLOTH_TINT: Record<ClothTint, string> = { rose: 'rgba(244, 150, 190, 0.3)', honey: 'rgba(250, 206, 120, 0.3)' };
 /** the picture of a table `w` long, made once (w5RudeWood.ts; STAND-INS still: clothMid, clothEndL, clothEndR, bareMid, bareEndL, bareEndR): its cloth, or the
  *  bare table */
-export function tablePic(w: number, cloth: boolean): HTMLCanvasElement | null {
+export function tablePic(w: number, cloth: boolean, tint?: ClothTint): HTMLCanvasElement | null {
   const q = sheetFor(w, CLOTH.up + TOP);
   if (!q) return null;
   q.c.translate(0, TOP);
   if (cloth) paintCloth(q.c, w);
   else paintTable(q.c, w);
+  if (cloth && tint) {
+    // (its own colour over the painted folds and lace, which show through; never past its edge)
+    q.c.globalCompositeOperation = 'source-atop';
+    q.c.fillStyle = CLOTH_TINT[tint];
+    q.c.fillRect(0, -TOP, w, CLOTH.up + TOP);
+    q.c.globalCompositeOperation = 'source-over';
+  }
   return q.cv;
+}
+/** the chest of drawers and its drawer, each made once (w5RudeWood.ts), the bottom middle at (0, 0) */
+const chests = new Map<string, HTMLCanvasElement>();
+function woodPic(ctx: CanvasRenderingContext2D, kind: 'shut' | 'open' | 'drawer' | 'bow'): boolean {
+  const [w, h, foot] = kind === 'bow' ? [68, 62, 35] : kind === 'drawer' ? [TUG.w + 24, TUG.h + 16, 6] : [TUG.chestW + 24, TUG.chestH + 12, 6];
+  let cv = chests.get(kind);
+  if (!cv || canvasLost(cv, 'chest')) {
+    const q = sheetFor(w, h);
+    if (!q) return false;
+    q.c.translate(w / 2, h - foot);
+    if (kind === 'bow') paintBow(q.c);
+    else if (kind === 'drawer') paintDrawer(q.c);
+    else paintChest(q.c, kind === 'open');
+    chests.set(kind, (cv = q.cv));
+  }
+  ctx.drawImage(cv, -w / 2, foot - h, w, h);
+  return true;
+}
+/** the bow's tail, down from it to the knob it is tied to */
+export function drawBowTail(ctx: CanvasRenderingContext2D, x0: number, y0: number, x1: number, y1: number): void {
+  const path = () => { ctx.beginPath(); ctx.moveTo(x0, y0); ctx.bezierCurveTo(x0 + (x1 - x0) * 0.1, y0 + (y1 - y0) * 0.4, x1 + (x1 - x0) * 0.35, y0 + (y1 - y0) * 0.6, x1, y1); };
+  ctx.lineCap = 'round';
+  path(); ctx.strokeStyle = '#5b2a45'; ctx.lineWidth = 8.5; ctx.stroke();
+  path(); ctx.strokeStyle = '#ffd3e1'; ctx.lineWidth = 5; ctx.stroke();
+}
+/** a few sparks round the bow till Dot has it, one after another */
+export function drawBowSparks(ctx: CanvasRenderingContext2D, x: number, y: number, t: number): void {
+  ctx.fillStyle = '#fff6d8';
+  for (const [i, [dx, dy]] of ([[-33, -16], [30, -24], [35, 9]] as const).entries()) {
+    const u = (t * 0.55 + i / 3) % 1, r = 8.5 * Math.sin(Math.PI * Math.min(1, u * 1.8));
+    if (r < 0.6 || u * 1.8 > 1) continue;
+    ctx.beginPath();
+    for (let k = 0; k < 8; k++) { const a = (k * Math.PI) / 4, q = k % 2 ? r * 0.26 : r; ctx.lineTo(x + dx + Math.cos(a) * q, y + dy + Math.sin(a) * q); }
+    ctx.closePath(); ctx.fill();
+  }
 }
 /** UNDER THE TABLE, `w` long, made once: the shade there and the legs, down to the grass; behind Pokey and behind the cloth, so the dark under it is a place
  *  to go and he is never behind a leg */
@@ -401,22 +438,10 @@ export function limbPic(w: number): HTMLCanvasElement | null {
   const q = sheetFor(w, LIMB.h);
   return q && paintLimb(q.c, w) ? q.cv : null;
 }
-/** one length of the vine it hangs on, made once: the painted liana, thin, in leaf */
-const VINE = { w: 44, h: 260 } as const;
-let vinePic: HTMLCanvasElement | null = null;
-function vine(): HTMLCanvasElement | null {
-  if (vinePic) return vinePic;
-  const q = protoArtReady() ? sheetFor(VINE.w, VINE.h) : null;
-  if (!q) return null;
-  lianaStrand(q.c, VINE.w / 2, 0, VINE.h, 0.42);
-  let ok = true;
-  for (const [key, dx, y, w, rot] of [['green_A01_3', -8, 34, 17, 0.8], ['green_A02_3', 8, 78, 16, -0.7], ['green_A09_0', -7, 132, 15, 0.5], ['green_A01_3', 8, 171, 17, -0.9], ['green_A02_3', -8, 226, 16, 0.6]] as const) ok = drawLeafPiece(q.c, key, VINE.w / 2 + dx, y, w, 0, { rot }) && ok;
-  return ok ? (vinePic = q.cv) : null;
-}
-/** the limb from x0 with his feet at y, hung on its vines, up past the view's top `y0` */
+/** the limb from x0 with his feet at y, hung on silk (hungSilk.ts), up past the view's top `y0`. It hung on leafy lianas, and a leafy rope means "climb me"
+ *  (the lead, 12-23, from a cold read of 5-9: they ran down past his floor, and he could not) */
 export function drawLimb(ctx: CanvasRenderingContext2D, pic: HTMLCanvasElement, x0: number, y: number, w: number, y0: number, view: { x0: number; x1: number }): void {
-  const v = vine();
-  if (v) for (const at of limbVines(w)) if (x0 + at > view.x0 - VINE.w && x0 + at < view.x1 + VINE.w) for (let b = y + 4, i = 0; b > y0 - 20; b -= VINE.h - 1, i++) ctx.drawImage(v, x0 + at - VINE.w / 2, b - VINE.h, VINE.w, VINE.h);
+  drawSilkThreads(ctx, limbTies(w).map((at) => x0 + at).filter((x) => x > view.x0 - 10 && x < view.x1 + 10), y + 4, y0 - 20);
   ctx.drawImage(pic, x0, y - LIMB.top, w, LIMB.h);
 }
 /** A TROLLEY'S RAIL: two silk threads from bank to bank under its wheels (the painted dewy thread), dipping where it is and shivering as it rolls over them */

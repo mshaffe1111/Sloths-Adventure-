@@ -1,5 +1,88 @@
 # DIRECT-57: 5-7 "Just for a Minute"
 
+**State, 12-23, 7:54 AM ET: the version to take is `dfc130951a70c51ab435f8d54a7076a4e268d67d`, on J8.** The newest section is this one; the night's is under it.
+
+## What is left, worst first
+1. **By the bots Normal is still too easy:** median tries lost, kid 0 to 1, adult 0 to 0.5 (the lead wants 5 and 2). They almost never miss a leap. By the human hand the last crossing now costs something (below).
+2. **At the crux (storey 10's narrow bough) a few plays are helped past on Normal:** 2 of 40 kid plays and 1 of 40 adult plays. He overshoots, and the way round takes about 12 s. Inside the lead's bar.
+3. **Frame time upright:** 1.20x of 4-3 by REL-51 (REPORTED), before the second high bough was added. Not measured on this version.
+4. **From the last flag the singing leaves are not in view.** Upright he sees the first high bough and its petal; sideways both high boughs. The leaves come into view from the second bough.
+5. **Not run:** the whole suite, the lock, clipcheck, Easy's seeds 27 to 40.
+
+## What changed this morning
+| The lead's point | Done |
+|---|---|
+| 1. the vine at the last take-off | 80 px back from the edge; it had caught an ordinary hand's jump about half the time |
+| 2. the last crossing | two high leaps (128 px across, 92 up), two singing leaves, the door on its own limb. A miss drops him on the bough below, no heart; back at the edge in 3 to 6 s |
+| 3a. the high leap met first | storey 6, with a bough close under it |
+| 3b. the trolley on storey 10 | **not possible:** it needs 110 px of clear air over its tray, and the crux's boughs hang there. Instead the long road on storey 9 is broken once, 100 px, with a bough and a step under it. The trolley on storey 9 is gone |
+| 4. upright, foothold by foothold | every hold in view: 191 of 193 ways on Normal, 196 of 198 on Easy; the other four skip a nearer bough that is in view (`logs/footholds-*.json`) |
+| 5. the adult's 17 s place | gone: he had stood waiting for the trolley. Worst now 10.3 s over seeds 1 to 40 |
+
+| By DIRECT-58's hand, version 1, 300 crossings, misses in 100 (rough) | sure | ordinary | child |
+|---|---|---|---|
+| the last crossing, Normal | 2 | 29 | 49 |
+| storey 6's high leap, Normal | 0 | 4 | 12 |
+| the last crossing on Easy, from the first high bough (its net is not measured) | | | 3 |
+
+No single leap costs an ordinary hand more than about 17 in 100 at any height or width tried (`git log`: the sweep); two in a row add up.
+
+| Checked on `dfc130951` | Result |
+|---|---|
+| adult Normal and kid Easy, built page, both shapes | door reached, 0 hearts, 0 drift, all four |
+| bots: Normal seeds 1 to 40, Easy 1 to 26 (`logs/bots-1223-stair.txt`) | all home; every one of the lead's bars passes on both settings |
+| drawcheck on 5-7; types; generality; knowncheck | PASS both shapes; clean; PASS; PASS |
+| 159 tests in 15 files (level, limbs, World 5, finds, lights, pads, hand) | green |
+| reach tests for 5-7 | 2 of 2 |
+
+Stills: `look/stair/`.
+
+# The night of 12-22
+
+**State, 12-23, 1:21 AM ET: stopped for the night at a clean point.** 5-7 is one great tree now, all eleven storeys; the lead accepted the look at `ee1fd22d4`. The version to take is `eb2dc1b1fef39239895dedb1c43a79aff0d2a6f4` (J7 and ENG-LIGHT's height inside). J7.1 has `3f1e67360`, which is red on Easy's reach test; `eb2dc1b1f` cures that. Everything under "Before the tree" is older.
+
+## What is left, worst first
+1. **The vine at the last leaps is a trap for a real hand.** It ends right at the take-off edge of the top bough (x 2114), so a flick up to jump catches the vine and throws him back. My human hand (300 crossings each): an ordinary hand falls **52%**, a child **68%**, a sure hand 0%. The bots never showed it.
+   With the vine 80 px back from the edge, an ordinary hand falls **0%** and a child about **15%**. But the vine had also been helping the bots over that leap: without it, on seeds 1-12, one kid play did not get home and three plays were put past a spot. So the change is NOT in the level. It is `top-vine.patch`, ready to apply, with a wider first landing and a lamp at the vine's foot.
+2. **Normal is too easy.** Median tries lost: kid 1, adult 0; the lead wants 3 to 5, and 1 to 2. An ordinary hand loses nothing on either row of singing leaves (0 of 300 and 1 of 300; a child 1% and 2%).
+   **Proposal, one place: the three last leaps under the moon.** Apply the patch first, then make the middle bough something that moves: one singing leaf that opens and shuts, on the crux's own beat. Aim: an ordinary hand falls 35 to 50% of crossings (about one try), a child about 70% (two to three). The rest bough under it and its vine bring him back. These are aims, not measurements.
+3. **The grown-up stays over 15 s at one place in 3 of 12 Normal plays** (worst 17 s, x 2351, storey 9's end).
+4. **Frame time upright is 1.25x 4-3's middle frame; the bar is 1.2x.** Sideways 0.84x. Measured on a shortened road (1,000 frames, before the last two commits): the full walk did not finish in 9 minutes.
+5. **The far trees behind the start are flat black** (stills `normal-side-00111`, `normal-up-00113`). They are painted so in `w5twi1-far.webp`: a fifth of that picture is near black. Not this level's: the light row or the picture.
+6. **Not run:** seeds 13 to 40, the lock, clipcheck, the build check. The whole suite ran out of time after 1,728 passes; its one failure, `animalsGo.test.ts` b, is the same on J7 without this level.
+7. **Not checked place by place:** that upright, from every resting place, the next foothold is in view.
+
+## The tree (12-22 night)
+| What | Where |
+|---|---|
+| the limbs: bark laid along a line, thick at the root, thin at the tip, moss where he walks | `src/game/limbArt.ts` |
+| the rows and their check: a limb grows from trunk, limb or ground; moss always has a floor; a limb floor always has a limb | `src/game/limbLine.ts`, `limbLine.test.ts` |
+| the paint, 27 KB, cut from the great tree's own bark and the painted log's moss (no new paint, no Hugging Face) | `src/assets/w5tree/w5-limbkit.webp`, `tools/art/w5/limbkit.py` |
+| how the tree grows: one rule makes every storey's limbs from its floors | `level57.ts` (`grow`, `twigs`, `steps`, `hangs`) |
+| Easy's 8.4 s run gone: the trolley again on storey 9; storey 5's first road shorter; a lamp at every turn | `level57.ts` |
+
+| Checked on `eb2dc1b1f` | Result |
+|---|---|
+| adult Normal and kid Easy on the built page, both shapes | door reached, 0 hearts, 0 drift, all four |
+| level tests and limb tests; types; level check; reach tests for 5-7 | 15 of 15; clean; true on both settings; 2 of 2 |
+| bots, seeds 1-12, all tiers (`logs/bots-1223.txt`, ENG-WATCH3's counter) | all home, nobody put past; crux at 82%, 1.8 s after its flag; Easy passes every bar |
+
+| Checked a few commits earlier | Result |
+|---|---|
+| drawcheck on 5-7 (`3f1e67360`) | PASS, both shapes |
+| memory held by the limbs, at 12 places | at most 25.6 MB; 63 MB if every one were held |
+| what the limbs add to a frame, standing still | about 3 to 17 ms in the headless renderer; it was 13 to 102 before they were smoothed 'low' |
+
+Stills: `look/before/`, `look/storey2/` (the first storey, before and after), `look/after/` (whole plays at `9c97e74e4`, before the plainer twigs; and `whole-tree-map.jpg`, a drawing aid).
+
+## Learned
+- Floors as loose logs can never look like a tree. Grow the thing first, by one rule, and let the check refuse a floor with nothing under it.
+- One storey shown and accepted before the other ten: the other ten then took about 40 minutes.
+- Bots do not find a vine that catches a hand at an edge. Proposed rule: no climb's top within 60 px of a take-off edge. A scan of 5-7 shows this is the only one on the way across a leap; storey 8's high road has one 24 px from its end.
+- A drawing cost is measured with the piece on and off at a standstill. That found the smoothing in minutes; the walk alone did not.
+
+# Before the tree
+
 **State, 12-22, 6:03 PM ET: paused at the lead's word, at a safe point.** This commit is IN WORK, not for a release: 5-7 on J6.1 (`d314d640e`) with the crux moved into the last third. The version accepted for J6.1 is `a6a60c8f63f16fc12b48096461544df7413732ee`.
 
 ## The crux in the last third (the lead, 5:40 PM)

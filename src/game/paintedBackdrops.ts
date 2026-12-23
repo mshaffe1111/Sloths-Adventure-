@@ -29,8 +29,14 @@ try {
   FILES = {};
 }
 
-import { FAR_ONLY, stageBackdropStem } from './stageBackdrops.ts';
+/** (TEST: the strips' files, which only the bundler knows) */
+export function setStripFiles(f: Record<string, string>): void {
+  FILES = f;
+}
+
+import { FAR_ONLY, openingStem } from './stageBackdrops.ts';
 import { readyStrip } from './stripInk.ts';
+import { hasAside, unpackAside } from './stripAside.ts';
 
 export interface PaintedSet {
   far: HTMLImageElement;
@@ -55,13 +61,13 @@ const now = (): number => (typeof performance !== 'undefined' ? performance.now(
 type Part = keyof PaintedSet;
 const PARTS: Part[] = ['far', 'mid', 'near', 'sky', 'midup'];
 
-/** (ENG-LIGHT) a climb's sets (w5LightRow.ts RISE) have their own far country and sky, and stand in these sets' trees at its foot */
-export const TREES_OF: Partial<Record<string, string>> = { w5high1: 'w5twi1', w5high2: 'w5night' };
+/** (ENG-LIGHT) sets with a far country and a sky of their own, and the trees and near strip of these: a climb's (w5LightRow.ts RISE), and 5-6's tea hour */
+export const TREES_OF: Partial<Record<string, string>> = { w5high1: 'w5twi1', w5high2: 'w5night', w5tea: 'w5dusk2' };
 
 function urlFor(stem: string, part: Part): string | null {
   const own = FILES[`../assets/backdrops/${stem}-${part}.webp`];
+  if (!own && part !== 'far' && part !== 'sky' && TREES_OF[stem]) return FILES[`../assets/backdrops/${TREES_OF[stem]}-${part}.webp`] ?? null;
   if (own || part === 'sky' || part === 'midup') return own ?? null; // (the sky goes with its own far strip, the trunks' tops with their middle one: never borrowed)
-  if (part !== 'far' && TREES_OF[stem]) return FILES[`../assets/backdrops/${TREES_OF[stem]}-${part}.webp`] ?? null;
   // a far-only set (Worlds 1-4 and 6-10 through the day, stageBackdrops.ts) uses its own middle and near strips where it has them
   // (<stem>-mid / -near: hf-backdrops 2026-10-31, painted in that set's light) and borrows its world's for any it has not
   if (part !== 'far' && FAR_ONLY.includes(stem)) return FILES[`../assets/backdrops/w${worldOf(stem)}-${part}.webp`] ?? null;
@@ -70,7 +76,7 @@ function urlFor(stem: string, part: Part): string | null {
 
 /** the strip set a stage plays in: its world's own (w<N>), or the stage's own light (World 5's moods, Worlds 1-4 through the day) */
 export function backdropStem(world: number, stageId: string | null): string {
-  const own = stageId ? stageBackdropStem(stageId) : null;
+  const own = stageId ? openingStem(stageId) : null;
   return own && worldOf(own) === world && urlFor(own, 'far') && urlFor(own, 'mid') ? own : `w${world}`;
 }
 
@@ -138,18 +144,34 @@ export function onPaintedReady(fn: (world: number) => void): () => void {
 /** each strip's file name, by its picture (stripInkData.ts's rows go by it) */
 const nameOf = new WeakMap<HTMLImageElement, string>();
 let names: Map<string, string> | null = null;
+const urlOf = new WeakMap<HTMLImageElement, string>();
 function named(im: HTMLImageElement, url: string): HTMLImageElement {
+  urlOf.set(im, url);
   names ??= new Map(Object.entries(FILES).map(([f, u]) => [u, f.slice(f.lastIndexOf('/') + 1, -5)]));
   nameOf.set(im, names.get(url) ?? '');
   return im;
 }
+/** a strip's file in, and its picture unpacked off the main thread (stripAside.ts); where that cannot be, decoded as a picture, as before */
+async function comes(im: HTMLImageElement): Promise<void> {
+  const url = urlOf.get(im);
+  if (url && typeof createImageBitmap === 'function') {
+    if (!im.complete) await new Promise<void>((res, rej) => { im.addEventListener('load', () => res(), { once: true }); im.addEventListener('error', rej, { once: true }); });
+    await unpackAside(im, url);
+    if (hasAside(im)) return;
+  }
+  await (im.decode ? im.decode() : new Promise<void>((res, rej) => { im.onload = () => res(); im.onerror = rej; }));
+}
 /** the wait between two strips made ready (ms): over one screen frame at 60 Hz, so a frame of play always comes between */
 const STRIP_TURN_MS = 17;
-/** decoded strips made ready one at a time, a frame of play between each (stripInk.ts readyStrip): never a set in one block */
+/** strips made ready one at a time, a frame of play between each that is to be unpacked here (stripInk.ts readyStrip): never a set in one block.
+ *  One unpacked aside needs only its first painted row */
 async function readyInTurn(imgs: readonly HTMLImageElement[]): Promise<void> {
-  for (let i = 0; i < imgs.length; i++) {
-    if (i) await new Promise<void>((r) => { setTimeout(r, STRIP_TURN_MS); });
-    readyStrip(imgs[i], nameOf.get(imgs[i]) ?? '');
+  let first = true;
+  for (const im of imgs) {
+    const aside = hasAside(im);
+    if (!aside && !first) await new Promise<void>((r) => { setTimeout(r, STRIP_TURN_MS); });
+    readyStrip(im, nameOf.get(im) ?? '', aside);
+    if (!aside) first = false;
   }
 }
 
@@ -179,23 +201,49 @@ function loadSet(stem: string) {
   fetched.delete(stem);
   // (the trunks' tops are waited for with the rest, so an upright play never opens without them; not coming, they leave the set its strips)
   let topless = false;
-  const comes = (im: HTMLImageElement): Promise<void> => (im.decode ? im.decode() : new Promise<void>((res, rej) => { im.onload = () => res(); im.onerror = rej; }));
+  const stand = () => {
+    if (coming.get(stem)?.stand !== stand) return; // (it stands already: standNow)
+    coming.delete(stem);
+    const at = (p: Part) => imgs[parts.indexOf(p)] ?? null;
+    ready.set(stem, { far: at('far')!, mid: at('mid')!, near: at('near'), sky: at('sky'), midup: topless ? null : at('midup'), at: now() });
+    listeners.forEach((fn) => fn(world));
+    trim(stem);
+  };
+  coming.set(stem, { imgs, stand });
   Promise.all(imgs.map((im, i) => (parts[i] === 'midup' ? comes(im).catch(() => { topless = true; }) : comes(im))))
     .then(() => readyInTurn(topless ? imgs.filter((_, i) => parts[i] !== 'midup') : imgs))
-    .then(() => {
-      const at = (p: Part) => imgs[parts.indexOf(p)] ?? null;
-      ready.set(stem, { far: at('far')!, mid: at('mid')!, near: at('near'), sky: at('sky'), midup: topless ? null : at('midup'), at: now() });
-      listeners.forEach((fn) => fn(world));
-      trim(stem);
-    })
+    .then(stand)
     .catch(() => {
       // a strip that will not load leaves the drawn layers in place for good
       failed.add(stem);
     })
     .finally(() => {
       loading.delete(stem);
+      coming.delete(stem);
       settle(stem);
     });
+}
+/** the sets on their way: their pictures, and what makes them stand */
+const coming = new Map<string, { imgs: readonly HTMLImageElement[]; stand: () => void }>();
+/**
+ * This set stands from now on if its files are all in hand, unpacked or not: what is not is unpacked by the first draw that needs it, as every strip was before
+ * stripAside.ts. For the end of the start card's wait: the forest a moment dearer, never an empty sky. False: a file is still on its way.
+ */
+export function standNow(stem: string): boolean {
+  const c = coming.get(stem);
+  if (c?.imgs.every((im) => im.complete && im.naturalWidth > 0)) c.stand();
+  return ready.has(stem);
+}
+/** the first view's set stands (or never will), waited for up to `ms` more; false: its files did not come */
+export async function firstViewStands(stem: string, ms: number): Promise<boolean> {
+  if (typeof Image === 'undefined') return true;
+  const until = now() + ms;
+  loadSet(stem);
+  while (!standNow(stem) && !setFailed(stem)) {
+    if (now() >= until) return false;
+    await new Promise<void>((r) => { setTimeout(r, 50); });
+  }
+  return true;
 }
 
 /**
@@ -375,14 +423,14 @@ function loadCanopy(world: number, stem = stemFor(Math.abs(world))): Promise<voi
   if (!mu || !nu || canopyFailed.has(world) || typeof Image === 'undefined') return Promise.resolve();
   const going = canopyLoading.get(world);
   if (going) return going;
-  const mid = new Image();
-  const near = new Image();
+  const mid = named(new Image(), mu);
+  const near = named(new Image(), nu);
   mid.decoding = 'async';
   near.decoding = 'async';
   mid.src = mu;
   near.src = nu;
-  const p = Promise.all([mid, near].map((im) => (im.decode ? im.decode() : new Promise<void>((res, rej) => { im.onload = () => res(); im.onerror = rej; }))))
-    .then(() => readyInTurn([named(mid, mu), named(near, nu)]))
+  const p = Promise.all([mid, near].map(comes))
+    .then(() => readyInTurn([mid, near]))
     .then(() => {
       if ([...ready.keys()].some((q) => worldOf(q) === Math.abs(world) && (world < 0 || ownMid(q)))) canopyReady.set(world, { mid, near, at: now() });
     })
@@ -417,7 +465,7 @@ export function revealSet(parts: { far: string; mid: string; near: string }): Pa
     im.src = u!;
     return named(im, u!);
   });
-  Promise.all(imgs.map((im) => (im.decode ? im.decode() : new Promise<void>((res, rej) => { im.onload = () => res(); im.onerror = rej; }))))
+  Promise.all(imgs.map(comes))
     .then(() => readyInTurn(imgs))
     .then(() => {
       reveals.set(key, { far: imgs[0], mid: imgs[1], near: imgs[2], sky: imgs[3] ?? null, at: typeof performance !== 'undefined' ? performance.now() : 0 });

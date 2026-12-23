@@ -86,7 +86,7 @@ export function build58(s: Setting): { layout: DirectLayout; marks: Marks58 } {
    *  other step (the good line) */
   const run = (kinds: string, ys: number[], apart = APART): MoonStepRow[] => {
     const st = [...kinds].map((k, i) => step(x + OFF + W / 2 + i * apart, ys[i], k));
-    ys.forEach((y, i) => petal(x + OFF + W / 2 + i * apart + (i % 2 ? apart / 2 : 0), y, i % 2 ? 128 : i === 0 && kinds[0] !== 'b' ? 112 : 78));
+    ys.forEach((y, i) => petal(x + OFF + W / 2 + i * apart + (i % 2 ? apart / 2 : 0), y, i % 2 ? 128 : i === 0 && kinds[0] !== 'b' ? (kinds.startsWith('lb') ? 128 : 112) : 78));
     x += OFF + kinds.length * apart;
     b.x1 = x;
     return st;
@@ -110,8 +110,8 @@ export function build58(s: Setting): { layout: DirectLayout; marks: Marks58 } {
     flower(near, y0, st.slice(0, 2), { ...o, pool: { x0: near - 80, x1: st[1].x + 85 } });
     // (Easy: a low road under it all, the flowers standing on it, and steps up out of it: a miss is a walk, never a fall)
     const low = Math.max(y0, farY) + 110, up = Math.ceil((low - farY) / 82) - 1;
-    if (easy) { // (the wide step under the last post is all of it under it: no post stands half over a step's edge)
-      const cuts = [near + ISLE / 2, x - 180, x - 135, x - 38, x].filter((_, i) => i !== 1 || up > 2).filter((_, i, a) => up > 1 || i !== a.length - 3);
+    if (easy) { // (the wide step under the last post is all of it under it: no post stands half over a step's edge; and none of them narrower than he is, 44)
+      const cuts = [near + ISLE / 2, x - 180, x - 135, x - 46, x].filter((_, i) => i !== 1 || up > 2).filter((_, i, a) => up > 1 || i !== a.length - 3);
       cuts.slice(1).forEach((x1, i) => floor(cuts[i], x1, Math.round(low - (i * (low - farY)) / (up + 1)))); }
     for (let k = 2; k < st.length - 1; k++) {
       const foot = st[k].x + apart / 2 - (easy ? 20 : 0), y = easy ? low : ys[k] + 150;
@@ -259,21 +259,23 @@ export function build58(s: Setting): { layout: DirectLayout; marks: Marks58 } {
 
   // 7 THE FULL ASK
   beat('7 the full ask');
-  /** flowers one after another, each on the bark before its steps, each lit as he comes to it */
-  const wave = (groups: Array<[kinds: string, ys: number[], isle?: number]>, y0: number, apart = APART) => {
+  /** flowers one after another, each on the bark before its steps, each lit as he comes to it. `rest`: that bank is this much wider, with a flag on it */
+  const wave = (groups: Array<[kinds: string, ys: number[], isle?: number, rest?: number]>, y0: number, apart = APART) => {
     const x0 = x;
     let on = y0;
-    for (const [kinds, ys, isle] of groups) {
+    for (const [kinds, ys, isle, rest = 0] of groups) {
       const f = x - ISLE / 2, y = on, from = x;
       const st = run(kinds, ys, apart);
       flower(f, y, st, { phase: paced(from - x0), pool: { x0: f - 80, x1: x } });
-      if (isle !== undefined) { bank(ISLE, isle); on = isle; }
+      if (isle !== undefined) { bank(ISLE + rest, isle); if (rest) flag(x - ISLE - rest / 2, isle); on = isle; }
     }
     b.x1 = x;
   };
   road(340, 1120, 220); petal(x - 200, 1120);
-  wave([['bllb', [1095, 1048, 1060, 1010], 1008], ['llb', [1015, 965, 940], 944], ['llb', [952, 900, 878]]], 1120);
-  road(200, 878, 60); petal(x - 60, 878); road(240, 890); petal(x - 60, 890); heart(x - 130, 890);
+  // (a flag on the first bank between: thirteen hops with none was the longest way back in the level, and a late thumb, read with
+  //  tools/difficulty/hand.ts, went back over it three or four times; and the middle step of the third flower is whole, the lead, 12-23)
+  wave([['bllb', [1095, 1048, 1060, 1010], 1008, 110], ['llb', [1015, 965, 940], 944], ['lbb', [952, 900, 878]]], 1120);
+  road(160, 878, 60); petal(x - 60, 878); road(170, 890); petal(x - 60, 890); heart(x - 130, 890);
   {
     const lip = x;
     // (the round starts as he comes to the lip, not 3 s before it: the first leaf opens in front of him)
@@ -321,7 +323,7 @@ export function build58(s: Setting): { layout: DirectLayout; marks: Marks58 } {
   const petals = beats.flatMap((q) => q.petals ?? []) as Row[];
   if (easy) for (const q of beats) q.hearts = [...q.hearts!, ...(q.flags ?? []).map((f) => ({ x: f.x + ([60, -60, 95, -95].find((d) => !petals.some((p) => Math.abs(p.x - f.x - d) < 60 && Math.abs(p.floor - f.floor) < 130)) ?? 60), floor: f.floor }))];
   for (const q of beats) for (const k of ['petals', 'flags', 'moons', 'says', 'hearts'] as const) if (!q[k]!.length) delete q[k];
-  return { layout: { width: x, height: HEIGHT, spawn: { x: 160, floor: Y(620) }, exit: { x: door, floor: Y(doorY) }, light: [{ x: 0, mood: 'moon' }], beats,
+  return { layout: { width: x, height: HEIGHT, spawn: { x: 160, floor: Y(620) }, exit: { x: door, floor: Y(doorY) }, light: [{ x: 0, mood: 'moon' }], boughMist: true, beats,
     // (he learned the soft ground in 5-1: Dot does not say it again between the two halves of her cousin's nest; the lead, 12-22)
     known: ['soft'] } as DirectLayout, marks };
 }
