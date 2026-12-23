@@ -5,7 +5,7 @@ Stills: `road-upright.jpg`, `road-sideways.jpg` (1x, 6-1's sky, World 6's own st
 that was my script, put right in `road-walls.jpg`.
 
 ## Counted
-- **The leap past the mast: he COULD skip it.** One leap and the second jump in the air put him on the door's ledge at 970 (234 of 2592 tries). My "290 px from three quick leaps" was wrong: the engine stops a leap at 910 px/s.
+- **The leap past the mast: he COULD skip it.** One leap and the second jump in the air put him on the door's ledge at 970 (372 of 2592 tries). My "290 px from three quick leaps" was wrong: the engine stops a leap at 910 px/s.
   Now the door stands at 1075, the nest at 930, the start's floor at 550: **0 of 2592 tries reach it** from the water, and 0 of 90 from the barrel or the log.
 - **The last leap was unfair** as drawn (4 of 45 ways of pressing). With the barrels nearer, a gap of 160: 18 of 45; from the log 36 of 45; nest to door 19 of 45. The shared hand reads these three when the level is laid.
 - **The sea comes in 5.0 s.**
