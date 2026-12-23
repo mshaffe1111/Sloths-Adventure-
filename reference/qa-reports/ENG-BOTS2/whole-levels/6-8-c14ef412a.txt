@@ -1,0 +1,87 @@
+6-8 at c14ef412a9a29416f732a0ac0432f614e3019a0e (foot to door, the ending in), Normal, layout 1, written 3:12 PM ET.
+ONE WHO KNOWS IT, tries a run, sure / ordinary / child: 0.4 / 1.8 / 3.0 (hearts 0.1 / 0.4 / 1.1, the rest strolls). = the two lettings go 0.2 / 1.3 / 1.8, all strolls now: beat 6's longer hold catches everybody (it was 70 and 86 of 200 hearts) + the lianas 0.1 / 0.3 / 0.6 + glides and rounds 0 / 0.1 / 0.4 + leaps 0 / 0 / 0.2. Beat 10's four leaps: 0 / 0 / 0.
+THE THIRD LETTING GO is not on this hash: the crux's root still has its curl.
+THE LAST SCREEN, bots put past or to and fro at x 445 to 1,050 and x 290 to 400: THE BOTS. Traced. (a) From x 1,458 on the last holds their route points at the swim home, which passes 130 px over those same holds, so they turn back before the last branch (x 1,600 to 1,880, y 675). The branch is one hop of 130 px, 55 up: the hand 0 misses. (b) On the last step but one (x 320 to 522) they press RIGHT themselves as they come down on the last step. DIRECT-68's own test THE END, thumb left and hops, goes from the last branch to the top step with all hearts, both settings: run by me, passes.
+low on f1: he fell a long way with no gray to take him in the tool; read it as a fall.
+
+6-8 crossing by crossing: misses in 100 (fell / came down lower; "got nowhere" left out); sure | ordinary | child; then where a child misses
+x 1270-1100 y 4570 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 1060-784 y 3750 (2)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 640-985 y 2540 (2)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 1580-1990 y 2424 (3)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 1870-1745 y 2100 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 2060-2150 y 1630 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 1250-1120 y 1220 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 400-1420 y 838 (4)    0 (0/0) |   1 (1/0) |  14 (14/0)   x400>685:42
+x 1290-1990 y 2540 (5)  n/a |   0 (0/0, lost 91) |   0 (0/0, lost 58)   x1408>1530:170 x1290>1408:5
+x 685-1650 y 820 (4)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+(x 1,290 to 1,990, the three cracked branches: the hand gets nowhere, 91 and 58 lost: not read; the pale root over them is.)
+
+drop c53:c57   sure      misses  10 in 100 (fell 0, low 19); 4.5 s {"low, steered late on f32":19}
+drop c53:c57   ordinary  misses  39 in 100 (fell 0, low 78); 4.6 s {"low, steered late on f32":78}
+drop c53:c57   child     misses  47 in 100 (fell 0, low 94); 4.8 s {"low, steered late on f32":94}
+drop c59:c61   sure      misses  10 in 100 (fell 0, low 19); 3.3 s {"low, steered late on f35":19}
+drop c59:c61   ordinary  misses  39 in 100 (fell 0, low 78); 3.4 s {"low, steered late on f35":78}
+drop c59:c61   child     misses  47 in 100 (fell 0, low 94); 3.5 s {"low, steered late on f35":94}
+round c57:v14   sure      misses   0 in 100 (fell 0, low 0); 2.8 s {}
+round c57:v14   ordinary  misses   0 in 100 (fell 0, low 0); 3.0 s {}
+round c57:v14   child     misses   7 in 100 (fell 13, low 0); 3.6 s {"fell":13}
+round c61:c63   sure      misses   1 in 100 (fell 0, low 2); 4.5 s {"low, leaf shut early on f31":2}
+round c61:c63   ordinary  misses   4 in 100 (fell 0, low 7); 4.6 s {"low, leaf shut early on f31":7}
+round c61:c63   child     misses   9 in 100 (fell 0, low 17); 4.8 s {"low on f6":9,"low, leaf shut early on f31":8}
+round c63:f36   sure      misses   0 in 100 (fell 0, low 0); 3.4 s {}
+round c63:f36   ordinary  misses   0 in 100 (fell 0, low 0); 3.6 s {}
+round c63:f36   child     misses   0 in 100 (fell 0, low 0); 3.8 s {}
+round c64:v16   sure      misses   0 in 100 (fell 0, low 0); 3.6 s {}
+round c64:v16   ordinary  misses   0 in 100 (fell 0, low 0); 3.8 s {}
+round c64:v16   child     misses   4 in 100 (fell 7, low 0); 4.3 s {"fell":7}
+round c67:f40   sure      misses  99 in 100 (fell 0, low 197); 5.5 s {"low on f45":197}
+round c67:f40   ordinary  misses  83 in 100 (fell 0, low 165); 5.4 s {"low, leaf shut early on f64":1,"low on f45":164}
+round c67:f40   child     misses  50 in 100 (fell 0, low 99); 5.1 s {"low, leaf shut early on f64":1,"low on f45":98}
+glide f34:c59   sure      misses   2 in 100 (fell 0, low 4); 2.8 s {"low, leaf shut early on f58":4}
+glide f34:c59   ordinary  misses   5 in 100 (fell 2, low 8); 2.7 s {"low, leaf shut early on f58":8,"fell, leaf shut early":2}
+glide f34:c59   child     misses  12 in 100 (fell 3, low 20); 2.6 s {"low, leaf shut early on f58":7,"low on f35":13,"fell, leaf shut early":3}
+glide f41:c67   sure      misses   0 in 100 (fell 0, low 0); 1.0 s {}
+glide f41:c67   ordinary  misses   0 in 100 (fell 0, low 0); 1.0 s {}
+glide f41:c67   child     misses   0 in 100 (fell 0, low 0); 1.0 s {}
+swing v10:f19   sure      misses   2 in 100 (fell 1, low 2); 1.8 s {"fell, let go blind":1,"low, let go blind on f18":2}
+swing v10:f19   ordinary  misses   3 in 100 (fell 4, low 2); 2.1 s {"fell, let go blind":1,"fell, thumb let go":3,"low, let go blind on f18":2}
+swing v10:f19   child     misses   6 in 100 (fell 11, low 1); 2.2 s {"fell, let go blind":6,"fell, thumb let go":5,"low, let go blind on f18":1}
+swing v11:v12   sure      misses   2 in 100 (fell 0, low 4); 2.1 s {"low, let go blind on f1":1,"low on f1":3}
+swing v11:v12   ordinary  misses   6 in 100 (fell 0, low 11); 2.4 s {"low on f1":3,"low, let go blind on f14":6,"low, let go blind on f1":2}
+swing v11:v12   child     misses  12 in 100 (fell 4, low 19); 2.8 s {"fell, thumb let go":4,"low on f1":14,"low, let go blind on f1":4,"low, let go blind on f14":1}
+swing v12:v13   sure      misses   2 in 100 (fell 4, low 0); 2.2 s {"fell, let go blind":1,"fell":3}
+swing v12:v13   ordinary  misses   6 in 100 (fell 6, low 5); 2.5 s {"fell":3,"low, let go blind on f1":5,"fell, let go blind":3}
+swing v12:v13   child     misses  12 in 100 (fell 22, low 1); 2.8 s {"fell, thumb let go":3,"fell":14,"fell, let go blind":5,"low, let go blind on f1":1}
+swing v13:f21   sure      misses   1 in 100 (fell 1, low 0); 2.2 s {"fell, let go blind":1}
+swing v13:f21   ordinary  misses   4 in 100 (fell 8, low 0); 2.4 s {"fell":1,"fell, let go blind":7}
+swing v13:f21   child     misses   6 in 100 (fell 12, low 0); 2.6 s {"fell":9,"fell, let go blind":3}
+swing v14:f33   sure      misses   1 in 100 (fell 2, low 0); 1.9 s {"fell, let go blind":1,"fell, thumb let go":1}
+swing v14:f33   ordinary  misses   4 in 100 (fell 7, low 0); 2.1 s {"fell, thumb let go":1,"fell, let go blind":6}
+swing v14:f33   child     misses   5 in 100 (fell 9, low 0); 2.3 s {"fell, thumb let go":6,"fell, let go blind":3}
+swing v15:c64   sure      misses   3 in 100 (fell 0, low 5); 3.0 s {"low, let go blind on c65":1,"low on f66":2,"low, thumb let go on f66":2}
+swing v15:c64   ordinary  misses  10 in 100 (fell 0, low 19); 3.3 s {"low, thumb let go on v14":6,"low on f65":1,"low, let go blind on c65":7,"low, thumb let go on f66":4,"low, let go blind on f66":1}
+swing v15:c64   child     misses  16 in 100 (fell 0, low 32); 3.4 s {"low, thumb let go on f66":6,"low, thumb let go on v14":8,"low on f65":9,"low, let go blind on f66":3,"low, let go blind on c65":3,"low, thumb let go on f65":3}
+swing v16:f41+c67 sure      misses   2 in 100 (fell 4, low 0); 2.1 s {"fell, let go blind":1,"fell":3}
+swing v16:f41+c67 ordinary  misses   4 in 100 (fell 8, low 0); 2.3 s {"fell":3,"fell, let go blind":5}
+swing v16:f41+c67 child     misses   8 in 100 (fell 16, low 0); 2.8 s {"fell":11,"fell, let go blind":5}
+swing v16:f41+c67:120 sure      misses   0 in 100 (fell 0, low 0); 2.2 s {}
+swing v16:f41+c67:120 ordinary  misses   4 in 100 (fell 7, low 0); 2.6 s {"fell, let go blind":7}
+swing v16:f41+c67:120 child     misses   1 in 100 (fell 1, low 0); 2.6 s {"fell, let go blind":1}
+
+68n-own {'expert': 12, 'adult': 12, 'kid': 12, 'child': 12} tries {'expert': 2.0, 'adult': 1.67, 'kid': 3.83, 'child': 3.08} warnings {'expert': 0.0, 'adult': 0.0, 'kid': 0.0, 'child': 0.0} put past {'expert': 5, 'adult': 12, 'kid': 12, 'child': 7}
+   (500, 'PUT PAST: the bot could not do it') [0.08, 0.5, 0.67, 0.17]
+   (500, 'a storey lost, climbed again (jumped)') [0.0, 0.0, 0.0, 0.08]
+   (500, 'a storey lost, climbed again (let go)') [0.08, 0.0, 0.0, 0.0]
+   (500, 'soft fall, set back') [0.0, 0.0, 0.0, 0.08]
+   (1000, 'PUT PAST: the bot could not do it') [0.33, 0.5, 0.25, 0.42]
+   (1000, 'a storey lost, climbed again (jumped)') [0.42, 0.0, 0.67, 0.42]
+   (1000, 'a storey lost, climbed again (let go)') [0.08, 0.0, 0.0, 0.08]
+   (1000, 'soft fall, set back') [0.58, 0.0, 0.67, 0.17]
+   (1500, 'PUT PAST: the bot could not do it') [0.0, 0.0, 0.08, 0.0]
+   (1500, 'a storey lost, climbed again (jumped)') [0.0, 0.0, 0.0, 0.25]
+   (1500, 'a storey lost, climbed again (let go)') [0.17, 0.17, 0.5, 0.33]
+   (1500, 'soft fall, set back') [0.0, 0.25, 0.08, 0.0]
+   (2000, 'soft fall, set back') [0.17, 0.0, 0.0, 0.83]
+   (2500, 'soft fall, set back') [0.08, 0.25, 0.67, 0.25]
+   (2500, 'soft fall, set back, PUT PAST: the bot c') [0.0, 0.0, 0.25, 0.0]

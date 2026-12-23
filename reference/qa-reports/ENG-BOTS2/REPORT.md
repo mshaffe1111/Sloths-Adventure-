@@ -1,4 +1,4 @@
-# ENG-BOTS2, 12-23: WORLD 6 IN ONE LOOK, Normal, tries one run costs a player who KNOWS the level (last change 3:03 PM ET)
+# ENG-BOTS2, 12-23: WORLD 6 IN ONE LOOK, Normal, tries one run costs a player who KNOWS the level (last change 3:12 PM ET)
 
 What it costs him to learn a new rule the first time comes on top; no tool here knows that. sure / ordinary / child. Tables: `whole-levels/`. READ AS ROUGH: every habit of the hand is a guess.
 
@@ -11,7 +11,7 @@ What it costs him to learn a new rule the first time comes on top; no tool here 
 | 6-5 | 4c37d7bdb | 0.3 / 0.7 / 2.4 | 0 / 0.2 / 1.6 | 2 to 3, 5 to 6 | the crux's roots: 0 / 13 / 53 |
 | 6-6 | c3f6eced6 | 0.3 / 1.1 / 2.1 (0.2 / 0.5 / 2.4 more for one who dives at once under a moving light) | nearly all | 1.5, 3.5 | the circle that goes with him: 0.2 / 0.6 / 1.4 tries |
 | 6-7 | | not laid whole | | | |
-| 6-8 | 5453f48d5 | 0.3 / 1.8 / 2.9 | 0.1 / 0.9 / 1.6 | 2, 5 | letting go of the blunt roots: 10 / 39 / 47 |
+| 6-8 | c14ef412a | 0.4 / 1.8 / 3.0 | 0.1 / 0.4 / 1.1 | 2, 5 | letting go of the blunt roots, twice: 10 / 39 / 47, strolls |
 | 6-9 | d0cdcbbdd | 0.1 / 0.1 / 1.3 (0.3 / 0.3 / 1.1 more for one who does not look) | all | under 4 (child) | two dark hops, x 16,353 and 21,626: 0 / 1 to 2 / 30 |
 
 THE TOOLS, all but the first CANDIDATES on this branch only:
