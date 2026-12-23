@@ -61,7 +61,7 @@ Upright he sees about 460 x 990 px: the drop he is in, seven rows, but one bay a
 **Still at risk:** all three go picture, wait, hole. A keeps the wait whole once; in halls 2 and 3 it should be 2 s of falling and no more. If the grey blocks of halls 1 and 2 still feel alike, drop hall 1's depth to four rows before anything else.
 
 ## The four faults of the cold read
-- **Floors behind scenery:** nothing stands in front of a bay or a tile; sleepers, hand and pillar are behind the floor line; dust is gone in 1 s.
+- **Floors behind scenery:** nothing stands in front of a bay or a tile; sleepers and hand are behind the floor line; dust is gone in 1 s.
 - **A safe thing that bites:** a crack is always painted before he treads, and hall 1's top row has shown it. What held in hall 1 is cracked in hall 2: that is the one place to watch, so the first cracked floor there has one row under it and no harm.
 - **Cut off square:** every bay is a 320 x 140 box, and in the stills his tunnels end in straight edges. They need broken edges, painted. Without them this level looks like a box of drawers.
 - **10 s of nothing:** the longest climb is 9.7 s. Niche, petals and C cut it.
@@ -78,7 +78,7 @@ Upright he sees about 460 x 990 px: the drop he is in, seven rows, but one bay a
 | A tap calls a sleeper | S |
 | A level's test player that plays a picture, then the hall (both hands exist, not joined) | M |
 | The depth, 2,800 px down in one level: 4-9 goes up; ask whether anything minds down | to ask |
-| ART: great hand, broken edges, cracked floor, niche sleepers, pillar, the backdrop without its face | the lead's |
+| ART: great hand, broken edges, the crust of earth (never like tiles), the cracked roof, niche sleepers, the backdrop without its face | the lead's |
 
 ## Ruled by the lead, 12-23, 2:21 PM
 A: yes, the fall happens in the carving first, and the last loose piece still goes down in Pokey's own picture. B: yes, hall 2 is ridden; its first cracked floor has one row under it. C: yes, the last floor; then changed from a brow to a hand. No new words.
