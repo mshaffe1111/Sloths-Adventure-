@@ -1,6 +1,0 @@
-# drawcheck on 11395e2b5, alone, 7:18 to 7:26 PM ET
-
-played 22 of 22 asked (scenario x orientation)
-
-PASS (517 s; raw results in /tmp/drawcheck-p5gWPr)
-EXIT 0

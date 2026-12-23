@@ -4,11 +4,11 @@
  *   'rest'   Normal: one heart, and he is back at his last rest (his flag, a golden post, the start). Easy: back there, nothing lost.
  *   'life'   what every hand-made level had before this: a life, and back at his flag (Easy: a fall on land is soft, water a life).
  * A level names one for all its drops (DirectLayout.fall) or for one beat's (Beat.fall); a level that names none has its world's (WORLD_FALL),
- * and a world with none keeps 'life', untouched, but for its gray water (openWater.ts GRAY_PRICE). A drop is a fall off the world's bottom or into its deadly water. engine.ts pricedFall.
+ * and a world with none keeps 'life', untouched. A drop is a fall off the world's bottom or into its deadly water. engine.ts pricedFall.
  *
  * THE LEDGE HE LEFT (LedgeMemory) is the last ground he stood on that is still there as it was laid: never a piece (a trolley's tray, a
  * chair, a leaf: anything laid as one, art 'kit', unless it is the level's ground: Platform.ground, the
- * feast's cloths), never a water's bed (openWater.ts: he waded there, it is no root), never a crumbling, moving or broken one. If that ground has moved or gone since, the
+ * feast's cloths), never a crumbling, moving or broken one. If that ground has moved or gone since, the
  * one before it.
  */
 import type { Enemy, Platform } from './types.ts';
@@ -26,8 +26,7 @@ export const WORLD_FALL: Readonly<Record<number, FallPrice>> = { 5: 'heart' };
  * falls cost: where each takes a heart of his five the third is late, he is on two (the lead, 12-22; DIRECT-53's thumb that never jumps twice).
  * Only her words: the later rungs keep their counts. Unset: the ladder's own 3. A hand-made level may say its own (DirectLayout.helpAt)
  */
-export const HEART_HELP_AT = 2;
-export const WORLD_HELP_AT: Readonly<Record<number, number>> = { 5: HEART_HELP_AT };
+export const WORLD_HELP_AT: Readonly<Record<number, number>> = { 5: 2 };
 
 export const fallPriceAt = (f: FallPrices | undefined, x: number): FallPrice => f?.at?.find((q) => x >= q.x0 && x < q.x1)?.price ?? f?.all ?? 'life';
 
@@ -51,11 +50,11 @@ export class LedgeMemory {
 
   /** ground he may be put back on: solid, wide enough, laid as a floor and not as a piece, and nothing that moves, sinks or gives way */
   private ground(q: Platform): boolean {
-    return q.type === 'solid' && !q.broken && q.width >= LEDGE_MIN && (q.art !== 'kit' || !!q.ground) && !q.push && !q.chase && !q.ride && !q.wheel && !q.lift && !q.drift && !q.pad && !q.lily && (!q.bed || !!q.tide) && /* [ENG-W6TIDE] */ q.crumbleAfter === undefined && q.pit !== 'hurt';
+    return q.type === 'solid' && !q.broken && q.width >= LEDGE_MIN && (q.art !== 'kit' || !!q.ground) && !q.push && !q.chase && !q.ride && !q.wheel && !q.lift && !q.drift && !q.pad && !q.lily && q.crumbleAfter === undefined && q.pit !== 'hurt';
   }
   private still(q: Platform | undefined): boolean {
     const l = q && this.laid.get(q.id);
-    return !!q && !!l && !q.broken && q.tide !== 'under' && /* [ENG-W6TIDE] */ q.x === l.x && q.y === l.y && q.width === l.w;
+    return !!q && !!l && !q.broken && q.x === l.x && q.y === l.y && q.width === l.w;
   }
 
   /** he stands on this one (his x) */
@@ -72,19 +71,11 @@ export class LedgeMemory {
     this.last = [];
   }
 
-  /** where he is set down (feet), having fallen at `fellX`; null: he has stood on no ground since the last forget(). `safe`: what had him reaches some ground too (a
-   *  spear out of the gray, theV.ts): the last place he stood on that it does not reach, a ledge further back if it must be; none he remembers: null, his flag */
-  back(platforms: readonly Platform[], enemies: ReadonlyArray<Pick<Enemy, 'x' | 'y' | 'defeated'>>, fellX: number, safe?: (x: number, feet: number) => boolean): { x: number; y: number } | null {
+  /** where he is set down (feet), having fallen at `fellX`; null: he has stood on no ground since the last forget() */
+  back(platforms: readonly Platform[], enemies: ReadonlyArray<Pick<Enemy, 'x' | 'y' | 'defeated'>>, fellX: number): { x: number; y: number } | null {
     while (this.last.length && !this.still(platforms.find((q) => q.id === this.last[this.last.length - 1].id))) this.last.pop();
-    for (let k = this.last.length - 1; safe && k >= 0; k--) {
-      const at = this.still(platforms.find((q) => q.id === this.last[k].id)) ? this.placeOn(this.last[k], platforms, enemies, fellX, safe) : null;
-      if (at) return at;
-    }
-    const l = safe ? undefined : this.last[this.last.length - 1];
-    return l ? this.placeOn(l, platforms, enemies, fellX) : null;
-  }
-  /** a place on that ledge with room for him and nobody by it; with `safe`, one that is, or null */
-  private placeOn(l: Ledge, platforms: readonly Platform[], enemies: ReadonlyArray<Pick<Enemy, 'x' | 'y' | 'defeated'>>, fellX: number, safe?: (x: number, feet: number) => boolean): { x: number; y: number } | null {
+    const l = this.last[this.last.length - 1];
+    if (!l) return null;
     const x0 = l.x + IN, x1 = l.x + l.w - IN, in_ = Math.min(BACK, l.w / 2);
     const want = Math.max(x0, Math.min(x1, fellX >= l.at ? Math.min(l.at, l.x + l.w - in_) : Math.max(l.at, l.x + in_)));
     // (away from the edge he left by first, then the other way)
@@ -94,10 +85,10 @@ export class LedgeMemory {
     const clear = (x: number) => !enemies.some((e) => !e.defeated && Math.abs(e.x - x) < FOE && e.y > l.y - 160 && e.y < l.y + 20);
     let room: number | null = null;
     for (let d = 0; d <= l.w; d += 20) for (const x of d ? [want + inward * d, want - inward * d] : [want]) {
-      if (x < x0 || x > x1 || !roomy(x) || (safe && !safe(x, l.y))) continue;
+      if (x < x0 || x > x1 || !roomy(x)) continue;
       if (clear(x)) return { x, y: l.y };
       room ??= x;
     }
-    return safe && room === null ? null : { x: room ?? want, y: l.y };
+    return { x: room ?? want, y: l.y };
   }
 }

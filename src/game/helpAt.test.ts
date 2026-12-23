@@ -58,14 +58,11 @@ for (const s of ['normal', 'easy'] as const) test(`${s}: the second jump is said
   assert.equal(saidAtFall(s, RUNGS.move), RUNGS.move);
 });
 
-/** gray water in the level as it is written (its one hurt is a heart: direct/lay.ts) */
-const grays = (id: string, s: 'normal' | 'easy') => DIRECT_LEVELS[id].layouts[0][s].beats.some((b) => b.water?.some((w) => w.kind === 'gray'));
-
-test('only the hand-made levels where a fall or the gray water takes a heart carry it, and they say 2; every other stage nothing', () => {
+test('only the hand-made levels of the world whose falls take a heart carry it: 5-1 says 2, every other stage nothing', () => {
   for (const s of ['normal', 'easy'] as const) {
     setDifficulty(s);
     const got = generateAllLevels().filter((c) => generateStage(c, s).helpAt !== undefined).map((c) => [c.id, generateStage(c, s).helpAt]);
-    assert.deepEqual(got, generateAllLevels().filter((c) => DIRECT_LEVELS[c.id] && (/^5-\d+$/.test(c.id) || grays(c.id, s))).map((c) => [c.id, 2]), s);
+    assert.deepEqual(got, Object.keys(DIRECT_LEVELS).filter((id) => /^5-\d+$/.test(id)).map((id) => [id, 2]), s);
   }
   setDifficulty('normal');
 });
