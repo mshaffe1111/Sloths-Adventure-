@@ -39,7 +39,7 @@ export class ClimbStonesPiece implements StagePiece {
     this.runs = rows.map((c) => c.stones.map(newStoneRun));
     this.shaft = rows.map((c) => { const ys = c.stones.flatMap((s) => s.places.map((p) => p.y)); return { top: Math.min(...ys), foot: Math.max(...ys), rise: Math.max(...c.stones.flatMap((s) => s.places.map((p, i) => (i ? s.places[i - 1].y - p.y : 0)))) }; });
     this.forks = rows.map((c) => { const f: Array<{ stone: number; place: number; tries: number }> = []; for (const s of c.stones) if (s.rival && !f.some((q) => q.stone === s.rival!.stone && q.place === s.rival!.place)) f.push({ ...s.rival, tries: 0 }); return f; });
-    warmStones(Math.max(...rows.map((c) => c.stones.length)), rows.some((c) => c.stones.some((s) => s.home)));
+    warmStones();
   }
   private find(host: PieceHost) {
     if (this.plats.length && this.plats.every((q) => q.every((p) => host.platforms.includes(p)))) return;
