@@ -255,3 +255,10 @@ Floors, both shapes, both settings: 5-6 and 5-7 on J9 852382d716: 0 RED (floorse
 A limb and a plank bridge left unpainted are now RED when planted (--plant <x>,none), a wall before them too.
 
 **Learned.** Plant the fault on every NEW kind of floor before believing a pass on it: the plant found number 4, no level did. And a long run says how far it has come, or it is not known to be running.
+
+### 5:33 PM ET: a sixth fault, and everything read again
+6. The tool copied each picture with a rougher smoothing than the game's; at a wide view it did not know its own copy, and a plain raft on 6-5 was RED. It could as well have hidden a thing lying over a floor. Cured in 73cb4caed620a09714df3f513361507cc6aaccff.
+
+Read with it, both shapes, both settings, all 0 RED: J9 852382d716, all five levels (J9-all-five-second.txt); 6-1 at 63ba8f8233, 6-5 at 94b24b6a4e, 6-6 at e7cfd4dcd2. 6-3 at 7e077f4e94 and 6-4 were read before it; their second reading runs as this is written.
+heldcheck found one real fault: a forgotten plank in the air on 6-6 (x 3,160), now a hump of ground. The herons of 6-3 carry him about 10 px over the beak (6-3-heron-in-play.jpg): with DIRECT-63.
+6-6 wants one more reading when ENG-LIGHT's glow is in it; 6-4 when its last hash comes.
