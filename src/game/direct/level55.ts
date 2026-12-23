@@ -189,20 +189,22 @@ export function build55(s: Setting): DirectLayout {
   beat('5c the liana', 11600 + D, 12180 + D, {
     floors: [bark(11600 + D, 11900 + D, Y.bank)], flags: [at(F.bank, Y.bank)], lianas: [{ x: X.lianas[0], top: Y.bank - 430, bottom: Y.bank - 20 }], petals: [petal(11690 + D, Y.bank), petal(12110 + D, Y.lamps, 130)],
   });
-  // 5d THE LAMPS: the level's one story rest, a breath. One long bough at the height a good swing comes down to, the rest is on the
-  //   bank before the liana, where he always stands; the stump's secret by the lip, so its line comes as he lands and he can stand by it
+  // 5d THE LAMPS: a breath. One long bough at the height a good swing comes down to, the rest is on the bank before the liana, where he
+  //   always stands. Nothing on it but Dot's line for the leap at its end, said as he lands (the stump stood here, and its own card came
+  //   first: hers was said when he was already in the air)
   const dusk = 12180 + D;
   beat('5d the lamps', dusk, 12235, {
     // (Dot, once, before the first leap that lands level with him: the lead's words, 12-23)
-    says: [{ x: 11860, text: LINES_55.top, story: 'Dot' }],
+    says: [{ x: 11640, band: [Y.lamps - 6, Y.lamps + 6], text: LINES_55.top, story: 'Dot' }],
     // (and she flies it: upright a whole leap is wider than the view, and the view opens as far as she goes)
     shows: [{ x: 12120, floor: Y.lamps, to: { x: 12710, floor: Y.swing } }],
-    floors: [bough(dusk, 12235, Y.lamps)], stumps: [{ x: 12135, floor: Y.lamps, id: 'lamps' }],
+    floors: [bough(dusk, 12235, Y.lamps)],
     petals: [petal(11775, Y.lamps, 70), petal(11955, Y.lamps, 60)],
   });
 
-  // 5e THE FULL LEAP again, off the lamps, landing level with him (no drop forgives a second jump that comes late), lip and landing in one upright view: the bough he lands on crumbles, solid wood right behind it. On Easy it holds
+  // 5e THE FULL LEAP again, off the lamps, landing level with him (no drop forgives a second jump that comes late), lip and landing in one upright view: the bough he lands on crumbles, solid wood right behind it, the stump's secret there and a flag. On Easy it holds
   beat('5e the full leap', 12235, 13035, {
+    stumps: [{ x: 12895, floor: Y.swing, id: 'lamps' }],
     floors: [{ ...bough(12675 - more(200), 12825, Y.swing), ...(easy ? {} : { crumble: true as const }) }, bough(12825, 13035, Y.swing)], flags: [at(12983, Y.swing)], petals: [...leapLine(12235, Y.lamps, 440, 0)],
   });
 
