@@ -48,7 +48,7 @@ await Promise.all([{ id: 'upright', viewport: { width: 390, height: 844 } }, { i
     const frames = Math.max(1, Math.round((q.s ?? 0) * 30));
     for (let done = 0; done < frames; ) {
       const k = q.every ? Math.min(q.every, frames - done) : frames;
-      const met = await page.evaluate(([q, k, first]) => {
+      const met = await page.evaluate(async ([q, k, first]) => {
         const e = window.__engine(), i = e.input, p = e.player;
         e.isPaused = true;
         if (first && q.set) { p.x = q.set.x; p.y = q.set.y; p.vx = p.vy = 0; p.grounded = false; e.camera.x = Math.max(0, p.x - 200); }
@@ -62,6 +62,9 @@ await Promise.all([{ id: 'upright', viewport: { width: 390, height: 844 } }, { i
           if (f === 3) i.releaseTouchUp();
           e.update(1 / 30);
           hit = !!met && met(e, p, piece);
+          // (Dot's cards keep play time, but count 0.1 s of it at the most for each frame the page draws (DotGuide.tsx): stepped by the second, a card
+          //  stood in the stills long after he had done its thing. So the page draws after every second step; ENG-W6MUD)
+          if (f % 2) { e.render(); await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); }
         }
         e.render();
         return hit;

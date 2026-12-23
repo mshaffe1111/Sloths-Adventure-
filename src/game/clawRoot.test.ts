@@ -47,9 +47,9 @@ test('near a round end, down takes him under by that end; steering back he creep
   assert.equal(p.at(-1)!.event, null);
   assert.ok(p.at(-1)!.x < R.x1 - 60);
 });
-test('an end that is not round: he holds on there', () => {
-  const p = play(R, under(1010), 60, () => pad({ dir: -1 }));
-  assert.deepEqual([p.at(-1)!.event, p.at(-1)!.x], [null, R.x0]);
+test('an end that is not round: he holds on there, his hands on wood, not at its very tip', () => {
+  const p = play(R, under(1060), 60, () => pad({ dir: -1 }));
+  assert.deepEqual([p.at(-1)!.event, p.at(-1)!.x], [null, R.x0 + CLAW.tip]);
 });
 test('falling or gliding past the underside or the end he takes hold, at any speed of fall', () => {
   const hands = 540 + HAND_REACH;
