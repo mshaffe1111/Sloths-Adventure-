@@ -53,10 +53,10 @@ NOT RUN: the whole suite, paintcheck, drawcheck, clipcheck.
 
 ## Toy numbers (the lead's yes, 12-23)
 
-**A whole level that is not in the registry yet is 7-5N, N being the level** (7-2 is 7-52, 7-6 is 7-56).
+**A whole level that is not in the registry yet is 7-5N, N being the level** (7-2 is 7-52, 7-6 is 7-56; 7-10 is 7-50).
 
 7-61 to 7-69 the halls (3, 6, 7, 8 are in as 7-63, 7-66, 7-67, 7-68). 7-70 the lean, 7-71 shove and catch, 7-72 the lean with edges.
-7-73 fist vine, 7-74 green water, 7-75 the stone sentries, 7-77 the stone with a letter. 7-80 faces, 7-81 the dig, 7-82 to 7-84 the hall he dug, 7-85 wall of chairs,
+7-73 fist vine, 7-74 green water, 7-75 the stone sentries, 7-76 the Golem's first ring, 7-77 the stone with a letter. 7-80 faces, 7-81 the dig, 7-82 to 7-84 the hall he dug, 7-85 wall of chairs,
 7-86 cracked tile, 7-87 the minute before the Golem, 7-88, 7-89 and 7-91 climbing stones, 7-90 noses, 7-92 the third, 7-93 ceiling,
 7-94 the head, 7-95 whoever wakes comes along, 7-96 two ways, 7-97 the small stone bird. A new toy: ask REL-52 for a number first.
 
