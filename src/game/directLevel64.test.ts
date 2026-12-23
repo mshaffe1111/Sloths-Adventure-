@@ -13,12 +13,14 @@ import { STAGE_LINES } from './pokeyJournal.ts';
 import { STAGE_CLUES } from '../components/stageClue.ts';
 import { DOT_LINES } from './dotLinesData.ts';
 import { layDirect, type Beat, type DirectLayout, type Setting } from './direct/lay.ts';
-import { CRUX_64, DOOR_64, LEVEL_64, LINE_IDS_64, LINES_64, WALLS_64, Y64 } from './direct/level64.ts';
+import { CRUX_64, DOOR_64, KEEL_64, LEVEL_64, LINE_IDS_64, LINES_64, PLANKS_64, WALLS_64, Y64 } from './direct/level64.ts';
 import { DOT_WAKES } from './dotPlace.ts';
-import { mudDigging, mudOpen } from './softMud.ts';
-import { tideMoves, tideRests } from './tide.ts';
+import { mudDigging, mudDug, mudOpen } from './softMud.ts';
+import { stageAt, tideMoves, tideRests } from './tide.ts';
 import { setDifficulty } from './difficulty.ts';
 import { RealPlay } from './realPlay.ts';
+import { waysideApplies } from './wayside.ts';
+import { swimPaths } from '../../tools/inspect/tideWay.ts';
 
 const SETTINGS: Setting[] = ['normal', 'easy'];
 const cfg = () => ({ ...generateAllLevels().find((l) => l.id === '6-4')!, unlocked: true });
@@ -134,4 +136,32 @@ test('the door is out of reach from the water: no leap, from any depth, with a s
     assert.ok(!(S.p.grounded && up(S.p.y) > DOOR_64.up - 10), `from x ${x}, ${deep} px deep, the second jump at ${second}`);
   }
   assert.ok(tries >= 80 && best > Y64.mark + 120, `he did leap (${Math.round(best)} at the best)`);
+});
+
+test('the crux cannot be gone round (the lead, 12-23): the keel stands down to the bed, no swim leads past it; out, five planks climb it and none can be skipped', () => {
+  for (const s of SETTINGS) {
+    const st = layDirect(cfg(), L(s), s), wet = stageAt(mudDug(st as never) as never, () => true) as typeof st, sea = wet.openWater!.find((w) => w.x0 === Y64.x0)!;
+    const at = (x: number, u: number) => ({ x, y: Y64.bed - u });
+    const [past, back] = swimPaths(sea, wet.platforms, at(3400, 500), [at(2400, 340), at(3600, 320)]);
+    assert.equal(past, null, `${s}: a swim leads past the keel`);
+    assert.ok(back, `${s}: (and the control: from the same place one leads out by the stern)`);
+    // (over the sea it stands higher than the step he leaps from, across a gap; the leap is one the route tool calls fair)
+    const step = all(s, 'floors').find((f) => f.x0 > KEEL_64.x1 && f.x1 < WALLS_64.stern.x0 && up(f.y) > Y64.mark)!;
+    assert.ok(step.x0 - KEEL_64.x1 >= 100 && step.x0 - KEEL_64.x1 <= 150 && KEEL_64.top - up(step.y) <= 130, `${s}: the leap to the keel`);
+  }
+  const ups = [250, ...PLANKS_64.map((q) => q[2]), KEEL_64.top];
+  ups.slice(1).forEach((u, i) => assert.ok(u - ups[i] <= 130, `step ${i + 1} is ${u - ups[i]} px`));
+  // (two jumps rise 218 at the most: the plank after next is out of reach but the one straight over him, on his own side)
+  assert.ok(KEEL_64.top - PLANKS_64[PLANKS_64.length - 2][2] > 218, 'the last plank can be skipped');
+  assert.equal(all('normal', 'floors').filter((f) => f.crumble).length, 5);
+});
+
+test('a piranha in the last two puddles and nowhere before; nobody speaks when he is hurt; a heart by every flag on Easy', () => {
+  for (const s of SETTINGS) {
+    const water = all(s, 'water').map((w) => [w.x0, w.x1]).slice(-2), rings = all(s, 'rings');
+    assert.deepEqual(rings.map((r) => r.up), ['piranha', 'piranha']);
+    rings.forEach((r, i) => assert.ok((r.at as number) > water[i][0] + 40 && (r.at as number) < water[i][1] - 40, `${s}: ${r.at} is in its puddle`));
+  }
+  assert.equal(waysideApplies(cfg()), false);
+  for (const f of all('easy', 'flags')) assert.ok(all('easy', 'hearts').some((h) => Math.abs(h.x - f.x) <= 60 && h.floor === f.floor), `no heart by the flag at x ${f.x}`);
 });
