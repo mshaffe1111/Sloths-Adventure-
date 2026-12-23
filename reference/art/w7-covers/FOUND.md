@@ -1,0 +1,26 @@
+# World 7's holy figures: what was found, what is covered (ART-W6)
+
+Seven new strips in `strips/`, same names as `src/assets/backdrops/`: copy them over. Made by `cover.py` (what is covered: `strips.py`) from the game's own World 7 paint, $0. Same size, first and last 8 columns untouched (both asserted), the largest 226 KB. After the copy: `node tools/perf/stripink.mjs` must be run again (the ink table is made from the strips). NOT run by me: drawcheck, stripink, the tests.
+
+Sheets: `before-after-upright.jpg`, `before-after-sideways.jpg` (real stages in the game, phone size), `before-after-paint.jpg` (the paint, enlarged).
+
+## Covered (10)
+| Strip | Stages | What was there | What stands there now |
+|---|---|---|---|
+| w7-near | 7-4, 7-6 | the fallen Buddha head | two fallen carved blocks |
+| w7-far | 7-4, 7-6 | the great smiling face in the roots | a plain stone slab in the roots (the Golem's sleeping face can go here later) |
+| w7-mid | 7-4, 7-6 | a crouched figure in the shrine's arch; an angry guardian's face over the door | masonry, both |
+| w7dawn-far | 7-1, 7-3 | the great crowned face | its frame, walled up |
+| w7dawn-mid | 7-1, 7-3 | a robed standing Buddha | the ruined wall runs on |
+| w7dusk-mid | 7-7, 7-9 | a man's great head on a plinth; a long-eared face over the window | two blocks on the plinth; masonry |
+| w7court-mid | 7-2, 7-5, 7-8 | a kneeling figure; a great open hand | a broken pillar; a boulder |
+
+## Seen, NOT covered: yours to call
+1. `src/assets/w7slide/obstacles.webp`: a full Buddha head. `src/assets/w7slide/chamber.webp`: a Buddha-like bust, a bearded god's mask in a niche, a carved face and small shrines. **The game never draws either**, but `w7SlideArt.ts:27` takes the whole folder by a pattern, so both files may go out inside the app. Not checked in a build. Best: delete the two files, and the others in that folder nothing draws.
+2. `src/assets/props/dressnew-w7.webp`: a small stone man's head on a foot (no known holy figure), a little shrine with candles, a stone lantern of the Japanese garden kind, bells. I did not check where they are placed.
+3. The temples themselves in w7-far, w7dawn-far (and its sky), w7court-far: towers in the Khmer (Angkor) style. Buildings, no figures.
+4. Carved patterns that could be read as figures by someone looking for them: the door panels in w7court-far, the pediment swirls in w7-far and w7dawn-mid, a mask-like panel at the left of w7-near, two very dark columns in w7dusk-far, the round ends of the fallen columns in w7dusk-near.
+
+## Looked at, nothing found
+Worlds 8, 9 and 10: all four layers of every set (one World 8 sky has a crescent moon: a moon, no sign). World 7's four skies (towers only), its kit, gates, ground, story plate and temple walls (sloth faces only). The Golem's lair has the Golem's own face.
+Not looked at: Worlds 1 to 6.
