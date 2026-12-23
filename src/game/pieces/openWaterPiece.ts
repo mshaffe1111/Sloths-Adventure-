@@ -10,7 +10,7 @@ import { sound } from '../audio.ts';
 import { drawOpenSwim, swimAtlasReady } from '../heroSwim.ts';
 import { drawHeroSloth } from '../vectorArt.ts';
 import { GRAY_UNDER, graySwum, MUD, mudStart, mudStep, OPEN_FEEL, poolOf, swimView, type OpenWaterRow } from '../openWater.ts';
-import { drawBankToes, drawClearBed, drawClearBody, drawSand, drawClearFront, drawGray, drawGrayBody, drawGrayEdge, drawGrayOver, drawMud, drawPatchTop, snapWater, stamp, warmOpenWater, type Bed } from '../openWaterArt.ts';
+import { drawBankToes, drawClearBed, drawClearBody, drawSand, drawClearFront, drawGray, drawCones, drawDeep, drawGrayBody, drawMud, drawPatchTop, snapWater, warmDeep, stamp, warmOpenWater, type Bed, type LampOn } from '../openWaterArt.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import { bankOpen, groundBanks, protoArtReady } from '../protoArt.ts';
 import { depthAt, SWIM, type CalmPool } from '../swim.ts';
@@ -29,12 +29,12 @@ const TRAIL = 72, RINGS = 28, DROPS = 64;
 
 interface Fish { row: number; kind: number; hx: number; hy: number; x: number; y: number; dir: 1 | -1; join: number; rot: number; out: boolean; ph: number }
 
-/** a lit patch of gray water, as a view of its own (patches) */
-interface Patch { a: number; b: number; x0: number; x1: number; y0: number; y1: number; softL: boolean; softR: boolean }
+/** a lit stretch of gray water at its top (patches) */
+interface Patch { a: number; b: number }
 
 export class OpenWaterPiece implements StagePiece {
   readonly kind = 'openWater';
-  readonly layers: readonly PieceLayer[] = ['under', 'world', 'front'];
+  readonly layers: readonly PieceLayer[] = ['under', 'back', 'world', 'front'];
   readonly rows: readonly OpenWaterRow[];
   private readonly pools: Array<CalmPool | null>;
   private readonly beds: Bed[][];
@@ -68,7 +68,7 @@ export class OpenWaterPiece implements StagePiece {
     this.rows = stage.openWater!;
     this.swims = this.rows.map((r) => swimsGray(r, this.rows));
     this.lit = this.rows.map((r) => (r.lights ?? []).map((l) => lightNow(l, 0, this.easy)));
-    if (this.swims.some(Boolean)) { warmLight(); warmRings([]); }
+    if (this.swims.some(Boolean)) { warmLight(); warmRings([]); this.rows.forEach((r, i) => { if (this.swims[i]) warmDeep(r.bed - r.y); }); }
     this.pools = this.rows.map((r, i) => (r.kind === 'clear' || this.swims[i] ? poolOf(r) : null));
     this.platforms = stage.platforms;
     this.beds = this.rows.map((r) => (r.kind === 'clear' || swimsGray(r, stage.openWater!) ? bedsOf(r, stage.platforms) : []));
@@ -414,16 +414,18 @@ export class OpenWaterPiece implements StagePiece {
         if (r.kind === 'gray') {
           if (!this.swims[i]) drawGrayBody(ctx, r, v, r.x0, r.x1);
           else {
-            // (behind the banks' faces at each end, where no light reaches it; the rest over its bed's ground, next layer; and each lit patch's water)
-            const lit = this.patches(i, v), n = lit.length;
-            if (!n || lit[0].softL) drawGrayBody(ctx, r, v, r.x0, r.x0 + 1);
-            if (!n || lit[n - 1].softR) drawGrayBody(ctx, r, v, r.x1 - 1, r.x1);
-            for (const s of lit) drawClearBody(ctx, r, s);
+            // (behind the banks' faces at each end: the gray, and what of a light's water reaches in there; the rest over its bed, next layer)
+            // (never where clear water meets it: that end is the clear water's own)
+            const on = this.lamps(i, v);
+            if (!this.joins(r, r.x0)) { drawGrayBody(ctx, r, v, r.x0, r.x0 + 1); drawCones(ctx, r, on, v, r.x0 - 70, r.x0); }
+            if (!this.joins(r, r.x1)) { drawGrayBody(ctx, r, v, r.x1 - 1, r.x1); drawCones(ctx, r, on, v, r.x1, r.x1 + 70); }
           }
         }
+      } else if (layer === 'back') {
+        // (over the ground's earth and under the petals in it)
+        if (this.swims[i]) this.drawPatches(ctx, i, v, t);
       } else if (layer === 'world') {
         if (r.kind === 'clear') drawClearBed(ctx, r, this.beds[i], t, v);
-        else if (this.swims[i]) this.drawPatches(ctx, i, v, t);
         if (r.dress) drawStiltDecor(ctx, r.dress, v);
         const shy = Number.isNaN(this.shakeX) ? -1 : this.roots[i].findIndex((q) => this.shakeX >= q.x && this.shakeX <= q.x + q.w);
         if (shy < 0) { if (this.roots[i].length) drawStiltLedges(ctx, this.roots[i], v); }
@@ -469,89 +471,64 @@ export class OpenWaterPiece implements StagePiece {
     ctx.globalAlpha = g;
   }
 
-  /**
-   * row i's lit patches, left to right, none overlapping: lit from `a` to `b`, drawn from x0 to x1 in view with a soft edge at an end that has gray past
-   * it. One that reaches the bank runs on in under its face; clear water meeting this gray is lit up to where they meet, and so has its soft edge here
-   */
-  private patches(i: number, v: { x0: number; x1: number; y0: number; y1: number }): readonly Patch[] {
+  /** clear water meets row r at its end x */
+  private joins(r: OpenWaterRow, x: number): boolean { return this.rows.some((q) => q !== r && q.kind === 'clear' && (Math.abs(q.x0 - x) < 1 || Math.abs(q.x1 - x) < 1)); }
+  /** row i's lights in view as they are drawn, left to right: as wide at the top as he is safe under, no wider */
+  private lamps(i: number, v: { x0: number; x1: number }): readonly LampOn[] {
+    const r = this.rows[i], out = this.on;
+    let n = 0;
+    for (const q of this.lit[i]) {
+      const w = q.r + LIGHT.kind;
+      if (q.r < 6 || q.x + w < v.x0 - 80 || q.x - w > v.x1 + 80) continue;
+      const l = (out[n++] ??= { x: 0, r: 0 });
+      l.x = q.x; l.r = w;
+    }
+    out.length = n;
+    return out.sort((p, q) => p.x - q.x);
+  }
+  private readonly on: LampOn[] = [];
+  /** row i's lit stretches at the water's top, left to right, none overlapping */
+  private patches(i: number): readonly Patch[] {
     const r = this.rows[i], out = this.spans;
     let n = 0;
-    const add = (a: number, b: number) => { const s = (out[n] ??= { a: 0, b: 0, x0: 0, x1: 0, y0: 0, y1: 0, softL: true, softR: true }); s.a = Math.max(r.x0, a); s.b = Math.min(r.x1, b); if (s.b >= s.a) n++; };
-    for (const q of this.rows) if (q.kind === 'clear') { if (Math.abs(q.x1 - r.x0) < 1) add(r.x0, r.x0); if (Math.abs(q.x0 - r.x1) < 1) add(r.x1, r.x1); }
-    for (const q of this.lit[i]) if (q.r >= 6) add(q.x - q.r, q.x + q.r);
+    const add = (a: number, b: number) => { const s = (out[n] ??= { a: 0, b: 0 }); s.a = Math.max(r.x0, a); s.b = Math.min(r.x1, b); if (s.b >= s.a) n++; };
+    if (this.joins(r, r.x0)) add(r.x0, r.x0 + LIGHT.soft);
+    if (this.joins(r, r.x1)) add(r.x1 - LIGHT.soft, r.x1);
+    for (const q of this.lit[i]) if (q.r >= 6) add(q.x - q.r - LIGHT.kind, q.x + q.r + LIGHT.kind);
     out.length = n;
     out.sort((p, q) => p.a - q.a);
-    for (let k = out.length - 1; k > 0; k--) if (out[k].a <= out[k - 1].b + LIGHT.soft * 2) { out[k - 1].b = Math.max(out[k - 1].b, out[k].b); out.splice(k, 1); }
-    for (const s of out) {
-      s.softL = s.a - LIGHT.soft > r.x0;
-      s.softR = s.b + LIGHT.soft < r.x1;
-      const clear = (x: number) => this.rows.some((q) => q.kind === 'clear' && (Math.abs(q.x0 - x) < 1 || Math.abs(q.x1 - x) < 1));
-      s.x0 = Math.max(v.x0, s.softL ? s.a - LIGHT.soft : clear(r.x0) ? r.x0 : -Infinity);
-      s.x1 = Math.min(v.x1, s.softR ? s.b + LIGHT.soft : clear(r.x1) ? r.x1 : Infinity);
-      s.y0 = v.y0; s.y1 = v.y1;
-    }
+    for (let k = out.length - 1; k > 0; k--) if (out[k].a <= out[k - 1].b) { out[k - 1].b = Math.max(out[k - 1].b, out[k].b); out.splice(k, 1); }
     return out;
   }
   private readonly spans: Patch[] = [];
-  /** row i's beds as one patch shows them: cut to it, their ends kept only where the patch runs to the bank (`core`: to where it is wholly lit) */
-  private patchBeds(i: number, s: Patch, core: boolean): readonly Bed[] {
-    const out = this.cut, x0 = core && s.softL ? s.a : s.x0, x1 = core && s.softR ? s.b : s.x1;
-    let n = 0;
-    for (const b of this.beds[i]) {
-      if (b.x1 <= x0 || b.x0 >= x1) continue;
-      const q = (out[n++] ??= { x0: 0, x1: 0, y: 0, w0: 0, w1: 0 }), l = b.x0 >= x0, r = b.x1 <= x1;
-      q.x0 = l ? b.x0 : x0; q.x1 = r ? b.x1 : x1; q.y = b.y;
-      q.w0 = Math.max(b.w0, x0); q.w1 = Math.min(b.w1, x1);
-      q.endL = l ? b.endL : undefined; q.endR = r ? b.endR : undefined;
-      q.lowL = l ? b.lowL : undefined; q.lowR = r ? b.lowR : undefined;
-    }
-    out.length = n;
-    return out;
-  }
-  private readonly cut: Bed[] = [];
-  /** over the ground, behind him: the gray over its bed between the lit patches, the weed in them, what each light comes from and its shaft */
+  /** over the ground, behind him: the bed under its murk, the gray, the lights' water in it, and what each light comes from */
   private drawPatches(ctx: CanvasRenderingContext2D, i: number, v: { x0: number; x1: number; y0: number; y1: number }, t: number) {
-    const r = this.rows[i];
-    let x = r.x0;
-    for (const s of this.patches(i, v)) {
-      if (s.softL) drawGrayOver(ctx, r, v, x, s.a - LIGHT.soft);
-      if (s.x1 > s.x0) drawClearBed(ctx, r, this.patchBeds(i, s, true), t, s);
-      x = s.softR ? s.b + LIGHT.soft : r.x1;
-    }
-    drawGrayOver(ctx, r, v, x, r.x1);
-    // (where a bank leans back over the dark, the ground of the bed runs in under it: the gray thins out over it there, never a cut edge)
-    const lit = this.patches(i, v), n = lit.length, near = (d: number) => Math.max(0, Math.min(1, d / 40)), joins = (e: number) => this.rows.some((q) => q !== r && (Math.abs(q.x0 - e) < 1 || Math.abs(q.x1 - e) < 1));
-    const upL = n ? near(lit[0].a - LIGHT.soft - r.x0) : 1, upR = n ? near(r.x1 - lit[n - 1].b - LIGHT.soft) : 1;
-    if (upL > 0 && !joins(r.x0)) drawGrayEdge(ctx, r, r.x0 - UNDER_FACE, 1, UNDER_FACE, v, r.bed - r.y - 34, upL);
-    if (upR > 0 && !joins(r.x1)) drawGrayEdge(ctx, r, r.x1 + UNDER_FACE, -1, UNDER_FACE, v, r.bed - r.y - 34, upR);
+    const r = this.rows[i], on = this.lamps(i, v);
+    drawDeep(ctx, r, this.beds[i], on, t, v, { l: !this.joins(r, r.x0), r: !this.joins(r, r.x1) });
+    drawCones(ctx, r, on, v, r.x0, r.x1);
     r.lights?.forEach((l, k) => {
       const q = this.lit[i][k], from = l.from ?? (l.to !== undefined ? 'firefly' : 'leaf');
       if (q.x + l.r * 1.4 < v.x0 || q.x - l.r * 1.4 > v.x1) return;
       drawLight(ctx, from, q.x, r.y, q.r, q.k, l.up ?? (from === 'firefly' ? LIGHT.flyUp : LIGHT.leafUp), t);
-      // (small fish keep to the light)
+      // (small fish keep to the light, nearer its middle the deeper they are)
       if (q.r > 60) for (let n = 0; n < 3; n++) {
-        const w = t * (0.5 + n * 0.13) + n * 2.1 + k, fx = q.x + Math.sin(w) * (q.r - 44), fy = r.y + Math.min(r.bed - r.y - 40, 80 + n * 46) + Math.sin(w * 1.7) * 10;
+        const w = t * (0.5 + n * 0.13) + n * 2.1 + k, fx = q.x + Math.sin(w) * (q.r * (0.72 - 0.14 * n)), fy = r.y + Math.min(r.bed - r.y - 60, 70 + n * 44) + Math.sin(w * 1.7) * 10;
         if (fx > r.x0 + 20 && fx < r.x1 - 20) stamp(ctx, 'fish', n * 2 + (Math.floor(t * 6 + n) & 1), fx, fy, 1, Math.cos(w) > 0 ? 1 : -1);
       }
     });
   }
-  /** over him: the lit patches' water and sand, the gray coming in over their edges; out in the dark he shows through it, faintly, the rings round him */
+  /** over him: the lit water's scalloped top; out in the dark he shows through the gray, faintly, the rings round him */
   private drawPatchFronts(ctx: CanvasRenderingContext2D, i: number, v: { x0: number; x1: number; y0: number; y1: number }, t: number, p: PlayerState) {
     const r = this.rows[i], here = p.x >= r.x0 && p.x < r.x1, g = ctx.globalAlpha;
     let dark0 = r.x0, dark1 = r.x1;
-    for (const s of this.patches(i, v)) {
-      if (s.b < p.x) dark0 = Math.max(dark0, s.b + LIGHT.soft); else if (s.a > p.x) dark1 = Math.min(dark1, s.a - LIGHT.soft); else dark0 = dark1 = p.x;
-      if (s.x1 <= s.x0) continue;
-      const beds = this.patchBeds(i, s, false);
-      drawClearFront(ctx, r, beds, t, s, false);
-      drawSand(ctx, r, beds, t, s);
-      drawBankToes(ctx, beds, s);
-      if (s.softR) drawGrayEdge(ctx, r, s.b, 1, LIGHT.soft, v);
-      if (s.softL) drawGrayEdge(ctx, r, s.a, -1, LIGHT.soft, v);
-      drawPatchTop(ctx, r, s.softL ? s.a : Math.max(r.x0, s.x0), s.softR ? s.b : Math.min(r.x1, s.x1), s.softL, s.softR, LIGHT.soft, t, v);
+    for (const s of this.patches(i)) {
+      if (s.b < p.x) dark0 = Math.max(dark0, s.b); else if (s.a > p.x) dark1 = Math.min(dark1, s.a); else dark0 = dark1 = p.x;
+      // (thinning out inside its width, never past it: he is safe as far as the scallops go)
+      const softL = s.a > r.x0 + 1, softR = s.b < r.x1 - 1, w = Math.min(LIGHT.soft, (s.b - s.a) / ((softL ? 1 : 0) + (softR ? 1 : 0) || 1));
+      drawPatchTop(ctx, r, softL ? s.a + w : s.a, softR ? s.b - w : s.b, softL, softR, w, t, v);
     }
     if (!here || p.y <= r.y + 2) return;
-    if (dark1 > dark0) { ctx.globalAlpha = g * (p.swim ? 0.5 : 1); drawGray(ctx, r, v, Math.max(dark0, p.x - 110), Math.min(dark1, p.x + 110)); ctx.globalAlpha = g; }
+    if (dark1 > dark0) { ctx.globalAlpha = g * (p.swim ? 0.5 : 1); drawGray(ctx, r, v, Math.max(dark0, p.x - 110), Math.min(dark1, p.x + 110), r.bed - r.y - 100); ctx.globalAlpha = g; }
     if (this.darkT > 0) drawWarning(ctx, p.x, r.y, Math.min(1, this.darkT / this.grace), this.darkT, 62);
   }
 

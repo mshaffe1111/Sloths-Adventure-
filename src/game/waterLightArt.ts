@@ -1,7 +1,7 @@
 /**
- * waterLightArt — LIGHT CLEARS GRAY WATER drawn (waterLight.ts, ENG-W6A): a clear patch inside gray, its edge soft, under what the light comes from.
- * Every picture is a NAMED STAND-IN (LIGHT_FRAMES), baked once and stamped; the soft edge is the gray's own picture in thin slices, each a little
- * stronger, laid over the clear water's end (openWaterArt.ts drawGrayEdge), so no frame makes a gradient, a filter or a clip (PERFORMANCE-RULES §2).
+ * waterLightArt — LIGHT CLEARS GRAY WATER drawn (waterLight.ts, ENG-W6A): a clear patch inside gray, in the light's own shape, under what the light comes from.
+ * Every picture is a NAMED STAND-IN (LIGHT_FRAMES), baked once and stamped. The lit water itself, in the light's shape, and the bed that lies still under
+ * its murk: openWaterArt.ts drawDeep, drawCones. No frame makes a gradient, a filter or a clip (PERFORMANCE-RULES §2).
  * Told apart by SHAPE first: lit water has a scalloped top, sand and fish at the bottom of it, and a shaft standing on it; the gray has a ruler's line.
  */
 

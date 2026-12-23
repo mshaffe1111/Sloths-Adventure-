@@ -39,7 +39,7 @@ export const LIGHT = {
   down: 0.5,
   easyR: 1.2,
   easySecs: 1.25,
-  /** its soft edge, outside `r` (px); and how far into it still counts as lit, a kindness */
+  /** how wide its scalloped top thins out over at each side (px); and how far past `r` still counts as lit, a kindness (and it is drawn that far) */
   soft: 54,
   kind: 14,
   wait: 1.6,

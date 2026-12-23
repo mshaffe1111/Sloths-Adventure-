@@ -248,7 +248,7 @@ test('it draws with no gradient, filter or clip in a frame, and few pictures; ev
         r.frame({});
         const host = { player: r.p, t, easy: false, view: { x: x - 220, y: TOP - 420, w: 390, h: 844, zoom: 0.886 } } as unknown as PieceHost;
         images = 0;
-        for (const layer of ['under', 'world', 'front'] as PieceLayer[]) w.draw(ctx, layer, host);
+        for (const layer of ['under', 'back', 'world', 'front'] as PieceLayer[]) w.draw(ctx, layer, host);
         assert.ok(images > 0 && images < 190, `${images} pictures a frame at x ${Math.round(x)}`);
       }
     });
