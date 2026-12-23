@@ -213,7 +213,7 @@ export const WAYSIDE: Record<number, WorldWay> = {
   // 1 The Root Maze · 2 Flat Water · 3 Root to Root · 4 Low Tide · 5 The Spear · 6 Before Noon · 7 Through the Roots · 8 Stilt Climb · 9 Blackwater
   6: {
     stages: {
-      2: dot('start', 'I\'m not afraid of black water. I\'m afraid of what lives in it and has opinions.'),
+      2: dot('start', 'The gray doesn\'t scare me. What lives in it has opinions.'),
       3: dot('half', 'From up here the water looks like a mirror. It looks back, mostly.'),
       5: dot('start', 'I\'m saving a joke for the halfway. A real one. Don\'t let me forget it.'),
       // (Flicker lights the roots from here on: STORY-REVIEW-2026-10-27.md item 6, word for word)
@@ -404,7 +404,7 @@ export const HURT_WINDOW_MS = 9000;
 export const HURT_APART_MS = 60000;
 export const HURT_SHOW_MS = 3700;
 /** how long a story card may wait its turn, and stand (Dot's guide: GuideLine.waitMs, capMs, brief) */
-export const wayCard = (f: WayFlag): { waitMs: number; capMs?: number; brief?: true } => (isHurtFlag(f) ? { waitMs: 9000, capMs: HURT_SHOW_MS, brief: true } : { waitMs: 60000 });
+export const wayCard = (f: WayFlag): { waitMs: number; capMs?: number; brief?: true; stands?: true } => (isHurtFlag(f) ? { waitMs: 9000, capMs: HURT_SHOW_MS, brief: true, stands: true } : { waitMs: 60000 });
 
 export interface WayProbe {
   /** Dot is away here by the level's own word (dotAway.ts): a line of hers waits, it is not said */
@@ -417,6 +417,8 @@ export interface WayProbe {
   playedMs: number;
   /** a fall happened this many ms ago (undefined = none waiting) */
   hurtAgoMs?: number;
+  /** he is not on his feet: the line about it waits till he stands, as long as it is still news (HURT_WINDOW_MS) (ENG-W6LEAF) */
+  offFeet?: boolean;
   /** the hearts it took (unset: not told, one) */
   lost?: number;
   /** what took them, where a line names it */
@@ -449,7 +451,7 @@ export function dueLine(p: WayProbe): { flag: WayFlag; line: WayLine & { more?: 
     const line = fernLine(p.world, p.mini);
     if (line && !hers(p, line)) return { flag: 'F', line };
   }
-  if (p.hurtAgoMs !== undefined && p.hurtAgoMs >= HURT_DELAY_MS && p.hurtAgoMs <= HURT_WINDOW_MS && (p.lastHurtMs ?? Infinity) >= HURT_APART_MS) {
+  if (!p.offFeet && p.hurtAgoMs !== undefined && p.hurtAgoMs >= HURT_DELAY_MS && p.hurtAgoMs <= HURT_WINDOW_MS && (p.lastHurtMs ?? Infinity) >= HURT_APART_MS) {
     const said: Partial<Record<WayFlag, boolean>> = { H: p.shownH, I: p.shownI, J: p.shownJ, K: p.shownK, M: p.shownM, N: p.shownN, P: p.shownP };
     const may = hurtLines(p.world, p.mini, p.things).filter((h) => !hers(p, h) && !said[h.flag] && (!h.oneHeart || (p.lost ?? 1) === 1) && (!h.by || h.by === p.by));
     const h = may.find((q) => q.by) ?? may[0];

@@ -9,7 +9,7 @@ import type { VeilLight } from '../lightField.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import type { Vine } from '../types.ts';
 import { MANGROVE_DARK } from '../mangroveDark.ts';
-import { drawCanopy, drawDeep, drawEarth, drawNoon, drawRoof, drawRoofVine, drawShade, drawStays, drawTail, drawTie, drawWarmth, stampLean, stampRoof, stampWho, warmRoof } from '../roofLeafArt.ts';
+import { drawCanopy, drawDeep, drawEarth, drawMoss, drawNoon, drawRoof, drawRoofVine, drawShade, drawStays, drawTail, drawTie, drawWarmth, stampLean, stampRoof, stampWho, warmRoof } from '../roofLeafArt.ts';
 import { goesAt, HAUL_ROOM, holds, holdsFor, jerk, leafBack, leafLight, leafNew, leafStep, PULL, pullAt, ROOF, ROOF_MOMENTS, sunk, tug, type InDark, type LeafNow, type RoofLeaf, type Who } from '../roofLeaf.ts';
 import { LIGHT } from '../waterLight.ts';
 import { BELL_RANG } from '../lunchBell.ts';
@@ -18,6 +18,8 @@ import { BELL_RANG } from '../lunchBell.ts';
 const SEES = 700, COMES = 0.6;
 /** a line laid on the moment it sticks is up and read in this long (s) */
 const SAID = 5.2;
+/** a light this near the picture is still told to the dark (px) */
+const VEIL_BY = 200;
 /** how far up the roof draws at noon (px) */
 const LIFT = 520;
 /** no vine further than this is one he goes to from here (px; the hand: over 540 nobody has it, tools/difficulty/leafHand.ts --sweep) */
@@ -51,6 +53,8 @@ export class RoofLeafPiece implements StagePiece {
   private shown = false;
   /** the ground noon falls on, floors side by side at one height as one; `left`, `right`: an end that is a bank's, no more ground beside it */
   private readonly grounds: Array<{ a: number; b: number; y: number; foot: number; left: boolean; right: boolean }> = [];
+  /** the roots he may stand on in gray water: in the dark each has a light of its own, so the next place to stand is always seen */
+  private readonly roots: ReadonlyArray<{ x0: number; x1: number; y: number }>;
   /** the water each one's light falls on */
   private readonly pools: ReadonlyArray<{ x0: number; x1: number; y: number; bed: number } | undefined>;
   private readonly wood: number[];
@@ -69,6 +73,7 @@ export class RoofLeafPiece implements StagePiece {
     this.easy = host.easy;
     this.now = this.leaves.map(leafNew);
     this.vines = this.leaves.map((r) => stage.vines.find((v) => v.id === r.vineId)!);
+    this.roots = (stage.openWater ?? []).filter((w) => w.kind === 'gray' && (stage.zones ?? []).some((z) => z.kind === 'dark' && w.x1 > z.x0 && w.x0 < z.x1)).flatMap((w) => (w.roots ?? []).map((q) => ({ x0: q.x0, x1: q.x1, y: w.y - q.up })));
     this.pools = this.leaves.map((r) => stage.openWater?.find((w) => r.light.x > w.x0 && r.light.x < w.x1));
     for (const p of stage.platforms.filter((q) => q.type === 'solid' && q.height > 60).sort((a, b) => a.x - b.x)) {
       const g = this.grounds.find((q) => Math.abs(q.b - p.x) < 3 && Math.abs(q.y - p.y) < 2);
@@ -197,15 +202,19 @@ export class RoofLeafPiece implements StagePiece {
   }
 
   /** the shafts cut the dark, and each vine keeps a little light of its own: the way on is always the lightest thing he sees. Never darker than `inside` */
-  veil(_host: PieceHost, out: VeilLight[]): number {
+  veil(host: PieceHost, out: VeilLight[]): number {
+    // (only the lights in the picture or near it: the dark lets six fireflies fly in each, seen or not; with every leaf of a long level open they were 288 pictures a frame)
+    const v = host.view, near = (x: number, r: number) => x + r > v.x - VEIL_BY && x - r < v.x + v.w + VEIL_BY;
     this.leaves.forEach((r, i) => {
-      const s = this.now[i], q = leafLight(r, s.k, this.at), v = this.vines[i], R = r.light.r * q.k;
-      out.push({ x: r.vine.x, y: v.bottomY - 70, r: 64, ry: 130, a: 0.6, still: true });
+      if (!near(Math.min(r.vine.x, r.light.x), 330) && !near(Math.max(r.vine.x, r.light.x), 330)) return;
+      const s = this.now[i], q = leafLight(r, s.k, this.at), R = r.light.r * q.k;
+      out.push({ x: r.vine.x, y: this.vines[i].bottomY - 70, r: 64, ry: 130, a: 0.6, still: true });
       if (q.k < 0.03) return;
       const h = r.waterY - r.vine.top;
       out.push({ x: r.light.x, y: r.vine.top + 20, r: 210, ry: 150, a: 0.9 * q.k, still: true });
       out.push({ x: (r.light.x + q.x) / 2, y: r.vine.top + h * 0.5, r: 90 + R * 0.75, ry: h * 0.55, a: 0.85 * q.k, still: true });
     });
+    for (const q of this.roots) if (near((q.x0 + q.x1) / 2, (q.x1 - q.x0) / 2)) out.push({ x: (q.x0 + q.x1) / 2, y: q.y - 4, r: (q.x1 - q.x0) / 2 + 26, ry: 34, a: 0.5, still: true });
     return MANGROVE_DARK.inside * (1 - 0.94 * this.noon);
   }
   /** Dot's card keeps off the vine he hangs on or is about to take, and off the light on the water under it */
@@ -268,6 +277,8 @@ export class RoofLeafPiece implements StagePiece {
       if (this.warm > 0.01) this.leaves.forEach((r, i) => { const w = this.pools[i]; if (r.kind === 'shut' && w && seen((w.x0 + w.x1) / 2, (w.x1 - w.x0) / 2, w.y, w.bed)) drawDeep(ctx, w.x0, w.x1, w.y + 2, w.bed, this.warm); });
       return;
     }
+    // (over the dark: the moss on each root; less of it where light falls, none at noon)
+    for (const q of this.roots) if (seen((q.x0 + q.x1) / 2, (q.x1 - q.x0) / 2 + 10, q.y - 30, q.y + 20)) drawMoss(ctx, q.x0 - v.x, q.x1 - v.x, q.y - v.y, (this.isLit((q.x0 + q.x1) / 2, host) ? 0.35 : 0.8) * (1 - this.warm));
     // (over the dark: their eyes, slow and sleepy, never a scare; and Flicker's own glow)
     this.sits.forEach((q, i) => {
       if (this.lit[i] >= 1 || !seen(q.x, 40, q.y - 120, q.y)) return;

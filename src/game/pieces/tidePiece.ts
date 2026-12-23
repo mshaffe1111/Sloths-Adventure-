@@ -8,7 +8,7 @@ import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece
 import { sound } from '../audio.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import type { OpenWaterPiece } from './openWaterPiece.ts';
-import { drawDeepWater, drawFloat, drawGush, drawMast, drawMurk, drawUnderBanks, drawWetFloor, warmTide } from '../tideArt.ts';
+import { drawDeepWater, drawFloat, drawGush, drawMast, drawMurk, murkBehind, murkShut, drawUnderBanks, drawWetFloor, warmTide } from '../tideArt.ts';
 import { drawClearBehind, warmOpenWater, type Bed } from '../openWaterArt.ts';
 import type { OpenWaterRow } from '../openWater.ts';
 import { depthAt, SWIM, SWIM_BODY, type CalmPool } from '../swim.ts';
@@ -275,8 +275,12 @@ export class TidePiece implements StagePiece {
     }
   }
 
+  /** some of it is gray still, under its clear part */
+  private murky(q: TideNow): boolean { return q.clear < q.row.bed && q.y < DRY && q.water.kind === 'clear'; }
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     for (const q of this.tides) this.wet(q);
+    // (no sand is seen through the murk: that piece draws its beds only down to where it shuts)
+    for (const q of this.tides) if (this.open) { if (this.murky(q)) this.open.shut.set(q.row.water, murkShut(q.clear)); else this.open.shut.delete(q.row.water); }
     const h = host.view, v = { x0: h.x - 8, y0: h.y - 8, x1: h.x + h.w / h.zoom + 8, y1: h.y + h.h / h.zoom + 8 };
     for (const q of this.tides) {
       const r = q.row;
@@ -286,6 +290,7 @@ export class TidePiece implements StagePiece {
         drawDeepWater(ctx, row, r.bed, v);
         if (row.kind === 'clear' && q.y < DRY) drawClearBehind(ctx, row, this.open?.stands[r.water] ?? [], host.t, v);
         if (row.kind === 'clear' && q.y < DRY) drawUnderBanks(ctx, row, this.open?.front(r.water), host.t, v);
+        if (this.murky(q)) murkBehind(ctx, r, q.clear, r.bed, host.t, v);
         // (behind the bank it comes out of)
         const m = q.move, g = m && r.moves[m.k].gush;
         if (g && m.to < m.from) drawGush(ctx, g, Math.min(q.y, this.landsOn(q, g)), host.t, Math.min(1, m.at / 0.3) * Math.min(1, (m.secs - m.at) / 0.4) * Math.max(0, Math.min(1, (q.y - g.y + 20) / 40)), v);
@@ -299,7 +304,7 @@ export class TidePiece implements StagePiece {
       } else if (layer === 'front') {
         // (its sand while it is out: the same floors the water has its own sand on, fitted to the banks' faces by that piece)
         if (q.y >= DRY) drawWetFloor(ctx, r, q.sand ?? q.all, host.t, v);
-        if (q.clear < r.bed && q.y < DRY && row.kind === 'clear') drawMurk(ctx, r, q.clear, r.bed, host.t, v);
+        if (this.murky(q)) drawMurk(ctx, r, q.clear, r.bed, host.t, v);
       }
     }
   }

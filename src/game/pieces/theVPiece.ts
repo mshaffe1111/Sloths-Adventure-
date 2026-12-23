@@ -9,7 +9,7 @@ import type { OpenWaterRow } from '../openWater.ts';
 import { drawRopeTuck } from '../heroRope.ts';
 import { drawAfter, drawRiser, drawWarning, warmRings } from '../ringsArt.ts';
 import { GONE, HIM, RINGS, RINGS_HELP, RISERS, ringsAt, ringsHit, SEE, type RingsPhase, type RingsTimes } from '../ringsUp.ts';
-import { barkOf, BUMP, givenAt, hangOf, inMud, pokeTimes, standFor, TOES, V, V_HELP, V_MOMENTS, type VRow } from '../theV.ts';
+import { barkOf, BUMP, givenAt, hangOf, inMud, MUD_OFF, pokeTimes, standFor, TOES, V, V_HELP, V_MOMENTS, type VRow } from '../theV.ts';
 import { drawBark, drawBelly, drawBurp, drawFruit, drawGiven, drawLurk, drawMeal, drawMudBank, drawPeep, drawWake, WAKE_LONG, warmV } from '../theVArt.ts';
 
 export type VMode = 'away' | 'stroll' | 'poke' | 'hurry' | 'eat' | 'burp' | 'prod' | 'give' | 'gone';
@@ -74,6 +74,10 @@ export class TheVPiece implements StagePiece {
   /** the poke that had him last, till it has been asked about: whose, and did he hang there */
   private had: { q: VNow; hung: boolean } | null = null;
 
+  /** HAD, AND PUT BACK: he leaves Pokey alone from there on till Pokey has moved. A child who has laid the phone down comes back on the same low root, and
+   *  lost every heart there without a thumb on it (READ-2, 6-2; the lead: standing still at any put-back place costs nothing). Where he was put back; NaN: he has moved */
+  private spared = NaN;
+
   constructor(stage: GeneratedStage, private readonly easy: boolean) {
     this.t = pokeTimes(easy);
     this.nights = (stage.zones ?? []).filter((z) => z.kind === 'dark');
@@ -100,6 +104,7 @@ export class TheVPiece implements StagePiece {
     this.px = p.x; this.py = p.y;
     // (under a marked root the claw counts it; going round one he is as good as creeping)
     this.still = !hangs(p) || p.clawTurn !== undefined ? 0 : p.clawStill ?? (Math.abs(p.vx) < 5 ? this.still + dt : 0);
+    if (Math.abs(p.x - this.spared) > V.moved || (!p.grounded && p.vy < 0)) this.spared = NaN;
     let under = false, here = Infinity;
     // (there is one of him: in the stretch Pokey is nearest to, and in no other till he has gone from there)
     for (const q of this.now) here = Math.min(here, this.off(q));
@@ -233,9 +238,9 @@ export class TheVPiece implements StagePiece {
     this.walk(q, Number.isNaN(wait) ? to : wait, off || !Number.isNaN(wait) ? V.speed : V.hurry, dt, host);
     // (waiting there he turns to face him, so he is ready to go)
     if (!Number.isNaN(wait) && Math.abs(q.v) < 5 && Math.abs(q.x - wait) < THERE + 2) q.dir = to > q.x ? 1 : -1;
-    q.rest -= dt;
+    q.rest = Number.isNaN(this.spared) ? q.rest - dt : Math.max(q.rest, V.first);
     // (he has walked along with him, and now they have both stopped: Pokey may notice that, before the first poke of all)
-    if (!this.noticed && !off) {
+    if (!this.noticed && !off && !r.known) {
       if (Math.abs(p.vx) > 40 && Math.abs(q.v) > 40) q.along += dt;
       this.quiet = Math.abs(p.vx) < 5 && (p.grounded || hangs(p)) ? this.quiet + dt : 0;
       if (q.along >= V.along && this.quiet >= V.both) {
@@ -339,7 +344,7 @@ export class TheVPiece implements StagePiece {
     for (const q of this.now) {
       if (q.top < 14 || q.at === 'prod' || q.at === 'give') continue;
       const had = hangs(p) ? Math.abs(p.x - q.px) < RISERS.spear.half + HIM.half && this.toes(q) < q.top : ringsHit('spear', q.px, q.w.y, q.top, p.x, p.y);
-      if (had && !(p.swim && this.lit(q.px, host))) { this.had = { q, hung: hangs(p) }; return { amount: 1, fromX: q.px, toRoot: true }; }
+      if (had && !(p.swim && this.lit(q.px, host))) { this.had = { q, hung: hangs(p) }; return { amount: 1, fromX: q.px, toRoot: true, safe: (x, feet) => this.safe(x, feet) }; }
     }
     return null;
   }
@@ -352,7 +357,11 @@ export class TheVPiece implements StagePiece {
     return { k: `v:${q.row.x0}`, text: hung ? V_HELP : RINGS_HELP, past: q.row.x1 + 1 };
   }
   /** put back or at his flag: he comes strolling up again, and what was eaten hangs there again */
-  respawn() { for (const q of this.now) this.reset(q); this.still = 0; this.tuck = 0; }
+  respawn(host: PieceHost) { for (const q of this.now) this.reset(q); this.still = 0; this.tuck = 0; this.spared = host.player.x; }
+  /** ground no spear of his reaches: off his water, dry bark, or what stands over the mud */
+  private safe(x: number, feet: number): boolean {
+    return this.now.every(({ row, w }) => x < row.x0 - MUD_OFF || x > row.x1 + MUD_OFF || feet > w.y || barkOf(row, w.y - feet) === 'dry' || inMud(row, x));
+  }
 
   guideWants(out: Array<{ x0: number; y0: number; x1: number; y1: number }>) {
     for (const q of this.now) {
