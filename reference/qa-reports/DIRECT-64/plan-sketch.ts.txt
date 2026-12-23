@@ -24,15 +24,15 @@ const GROUND0: Floor[] = [
 ];
 const STEPS0: Floor[] = [{ x0: 2440, x1: 2530, y: y(250), thin: 22, crumble: true }, { x0: 2530, x1: 2620, y: y(250), thin: 22, crumble: true }, { x0: 8190, x1: 8290, y: y(260), thin: 26 }, { x0: 8350, x1: 8450, y: y(345), thin: 26 }];
 const DIGS0 = [
-  { id: 'first', kind: 'wall', x0: 1460, x1: 1560, top: y(560), floor: y(430), holds: 'petal' }, { id: 'spoon', kind: 'mound', x0: 1860, x1: 1960, top: y(430), floor: y(340), holds: 'spoon' },
+  { id: 'first', kind: 'wall', x0: 1460, x1: 1560, top: y(560), floor: y(430), holds: 'petal' }, { id: 'spoon', kind: 'mound', x0: 1790, x1: 1890, top: y(430), floor: y(340), holds: 'spoon' },
   { id: 'crab', kind: 'wall', x0: 2160, x1: 2250, top: y(380), floor: y(250), holds: 'crab' }, { id: 'stern', kind: 'wall', x0: 2915, x1: 3015, top: y(380), floor: y(250) },
   
   { id: 'low', kind: 'wall', x0: 8560, x1: 8660, top: y(300), floor: y(170) }, { id: 'high', kind: 'wall', x0: 8800, x1: 8900, top: y(560), floor: y(430), holds: 'petal' },
   { id: 'sea', kind: 'wall', x0: 10830, x1: 10930, top: y(330), floor: y(170) },
 ] as const;
-const FLOATS0 = [{ kind: 'barrel', x: 1060, w: 90, on: y(430) }, { kind: 'barrel', x: 1235, w: 90, on: y(430) }, { kind: 'raft', x: 1715, w: 110, on: y(340) }, { kind: 'canoe', x: 10250, w: 170, on: y(170) }] as const;
+const FLOATS0 = [{ kind: 'barrel', x: 1060, w: 90, on: y(430) }, { kind: 'barrel', x: 1235, w: 90, on: y(430) }, { kind: 'raft', x: 1975, w: 110, on: y(340) }, { kind: 'canoe', x: 10250, w: 170, on: y(170) }] as const;
 export const NEST = { x0: 760, x1: 900, up: 930 };
-const OUT0: Array<[number, number]> = [[2010, 340], [3560, 290], [4990, 430], [6350, 290], [8000, 250], [9500, 260]];
+const OUT0: Array<[number, number]> = [[1740, 340], [3560, 290], [4990, 430], [6350, 290], [8000, 250], [9500, 260]];
 export const HOME_FLAGS: Array<[number, number]> = [[12100, 770], [10750, 780], [8980, 770], [6725, 770], [5370, 770], [3400, 770]];
 /** the good line home, x and up */
 const HOME0: Array<[number, number]> = [[10700, 700], [10300, 650], [9800, 700], [9300, 600], [9050, 500], [8850, 490], [8650, 510], [8300, 680], [7900, 780], [7500, 670], [7150, 670], [6700, 720], [6200, 620], [5800, 740], [5525, 830], [5100, 640], [4840, 610], [4600, 640], [4100, 700], [3650, 740], [3400, 830], [3250, 600], [3080, 330], [2960, 310], [2860, 420], [2700, 680], [2480, 870], [2250, 700], [1900, 640], [1650, 500], [1510, 490], [1400, 600], [1275, 830], [1105, 850], [830, 990], [560, 1115]];

@@ -20,9 +20,10 @@ Stills: `road-evening.jpg` first (ten places, both shapes), then `road-upright.j
   roof, where the keel shuts the way. The wreck now has a high bow (700) there: my row's fault, cured in the row.
 - **The quickest whole run still adds up to about 2:05**, and that is a sum, not a run. The first real run decides if the way home needs one thing more.
 
-## A TRAP, for the engine
-**A child who holds left and slides down at a wall never gets through the hole.** Held toward a wall he is taken UP it, whatever else the thumb does (`swim.ts`, `openStep`: `up`, meant for getting out onto a bank). Tried at all three walls, 6 s each: 0 of 3.
-Letting go of left first, then left at the bottom: 3 of 3, in 4.1 to 4.9 s. It should lift him only at a side he can climb out over (70 px or less over the water). `dive-at-the-wall.ts.txt`.
+## The trap at the walls: CURED
+A child who held left and slid down at a wall was carried up it and never got through his hole: 0 of 3 walls. World 6's base 393b8e977 cures it (`swim.ts`: at a wall too high to climb out over, down wins). With that file in my copy, left and
+down held: **3 of 3, in 2.1 to 2.9 s**. The first hole needed one change of mine too: the raft floated 75 px from the wall and caught him. It now floats at 1975, the spoon's mound at 1790, the flag at 1740. Then 17 of 17 bot runs out (adult and
+expert seeds 1 to 3, kid 1 to 4), home 54 s. (`dive-at-the-wall.ts.txt`)
 
 ## Ready to lay with the level (nothing of this is in the game's files yet)
 | What | Where | Words |
