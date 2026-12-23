@@ -38,12 +38,18 @@ Five new hand-made stages. They take the place of the old 5-5 to 5-9, which are 
 - The old 5-5 to 5-9 and the pieces no level lays are deleted with their tests.
 
 ## Known, and left for later
-- **5-7 upright: one stop near its top**, at x 2,399, y 890: 167 ms and 117 ms, once, as the evening's trees are cut for the first time (REL-51, real clock, `6f791d1d9`). The level's last change touched
-  wood near there. [FILL: REL-51 times it again on the head that ships]
-- **Single stops, the worst time between two pictures on each level** (the same reading): 5-4 100 ms, 5-5 67 upright and 100 sideways, 5-6 67 and 83, 5-7 167 and 100, 5-8 83 and 100, 5-9 83 and 83.
-  Most of what is left is the ground's own squares.
-- **5-4's memory** is over our own rule of about 300 MB of decoded pictures a stage, as on 0.10.20 (404 MB there by its count, 395 by the same count since; 334 MB of it can be unpacked at once, REL-51). [FILL: REL-51 reads it on the head that
-  ships]
+- **5-5 is a little rougher than before.** Held upright, 5-5 draws about a quarter slower than 4-3 for the few seconds in which the gold turns to dusk; the level as a whole is level with 4-3. It is first after
+  this release. (The lead's words, from REL-51's readings on `d9f4d8650`)
+- **The longest single stop on each level**, the most time between two pictures, new level against the live one (REL-51, `d9f4d8650`):
+
+  | | upright, new / live | sideways, new / live |
+  |---|---|---|
+  | 5-5 | 133 / 117 ms | 117 / 83 ms |
+  | 5-6 | 117 / 100 | 100 / 100 |
+  | 5-7 | 100 / 67 | 83 / 83 |
+  | 5-8, 5-9, 4-3 | [FILL: REL-51] | [FILL: REL-51] |
+
+- **5-4's memory**, upright: 396 MB of decoded pictures at the most, the live game 412. Our own rule is 300. (REL-51, `d9f4d8650`)
 - **How hard the five are.** In our test plays with a child's thumb, 5-6 cost the most hearts (2 to 4 on Normal), the other four 0 or 1; no lives were lost. (READ-2, the page's own touch input, `852382d71`, three
   plays a level.)
 - **5-9, room 6: the pot tips fast for a small child.** Left for after this release. (REPORTED by the lead)
