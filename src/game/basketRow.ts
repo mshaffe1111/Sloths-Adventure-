@@ -30,6 +30,9 @@ export const LOOK = {
 export const STILL = STILLNESS.normal.speed;
 /** the basket: its share of a run, how near its middle he steps in (px), the deepest ledge it bumps down, its half width and height */
 export const BASKET = { speed: 0.46, in: 17, bump: 130, half: 46, tall: 80, clear: 46 } as const;
+/** the otter's word as he catches him (LunchRow.caughtSay, s): the catch holds till it has been up long enough to count as read and this much more, and never
+ *  longer than `most`; not read by then (another card was up), it goes, and is his to say at the next catch, `tries` in all */
+export const SAID = { more: 0.6, most: 2.6, tries: 2 } as const;
 /** the queue: the pull of the line (s), the quiet after it at the least (s); a raft's width (px); the fewest rafts */
 export const QUEUE = { pull: 0.6, rest: { normal: 0.5, easy: 0.6 }, least: 120, most: 200, rafts: 4, /** he is this near the front (px): it is in the picture with him */ near: 330, half: RISERS.spear.half + 30 } as const;
 /** the sitter (s): the leap, on the stump, the flop */

@@ -6491,6 +6491,7 @@ export class GameEngine {
   private takeShown() {
     for (const text of takeGuideShown()) {
       this.w5?.feast?.heard(text); // (ENG-W5D: a sniff's line is said once it has been read)
+      this.basket?.heard(text); // (ENG-W6BASKET: and an otter's)
       // (which of Dot's lines was really shown, for the testers' "did Dot's tips help?": recorderLabels.ts)
       if (recorder.on) recorder.event('dot', dotLogId(text, this.currentStage.config.id));
       const i = this.stuckSent.findIndex((s) => s.text === text);
