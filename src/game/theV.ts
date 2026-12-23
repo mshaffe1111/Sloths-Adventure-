@@ -61,8 +61,8 @@ export interface VRow {
   reach: number;
   /** thick mud under the water: he cannot get in there */
   mud?: ReadonlyArray<{ x0: number; x1: number }>;
-  /** a fruit hanging over the gray, its middle `up` px over the water: a punch or a kick knocks it in */
-  fruit?: ReadonlyArray<{ x: number; up: number }>;
+  /** a fruit hanging over the gray, its middle `up` px over the water: a punch or a kick knocks it in; `bump`: so does his body as he flies into it, in the arc of a jump */
+  fruit?: ReadonlyArray<{ x: number; up: number; bump?: true }>;
   /** how long one keeps him busy (s, Normal). Unset: V.eat */
   eat?: number;
   /** he is cross from here to here: two in a row */
@@ -100,6 +100,8 @@ export function hangOf(reach: number, up: number, sag: number = ROPE_SAG): 'clea
   return up - TOES.down <= reach - 4 && up - sag - TOES.up >= reach + 8 ? 'still' : 'never';
 }
 
+/** a fruit his body knocks in: how near its middle his body comes (px a side, and over his feet from here to here); how high over the ledge he leaps from, and how far out, it may hang */
+export const BUMP = { side: 34, low: -14, top: 104, high: 200, far: 260 } as const;
 /** what is wrong with a stage's rows, in words (direct/lay.ts throws them); [] when they are right. Judged on the setting it is laid for */
 export function vFaults(rows: readonly VRow[], water: readonly OpenWaterRow[], platforms: readonly Platform[], ropes: readonly Rope[], rings: readonly RingsRow[], easy: boolean, claws: readonly ClawRoot[] = []): string[] {
   const bad: string[] = [];
@@ -146,6 +148,8 @@ export function vFaults(rows: readonly VRow[], water: readonly OpenWaterRow[], p
       if (tops.some((p) => f.x > p.x - 16 && f.x < p.x + p.width + 16 && w.y - p.y < f.up)) bad.push(`${name}: ${at} would land on a root, not in the water`);
       // (from a root's top, or hanging: his fist is 40 px over his feet, his feet HANG_DROP under his hands)
       const near = (x0: number, x1: number, feet: number) => Math.abs(feet + 40 - f.up) < 45 && f.x > x0 - 85 && f.x < x1 + 85;
+      // (or, `bump`, in the arc of a leap from a ledge near it: over his feet there, no higher than his head at the top of it)
+      if (f.bump && platforms.some((p) => p.type === 'solid' && !p.bed && f.up > w.y - p.y + 10 && f.up < w.y - p.y + BUMP.high && f.x > p.x - BUMP.far && f.x < p.x + p.width + BUMP.far)) continue;
       if (!platforms.some((p) => p.type === 'solid' && !p.bed && near(p.x, p.x + p.width, w.y - p.y)) && !claws.some((q) => near(q.x0, q.x1, w.y - q.y - q.thick - HANG_DROP)) && !ropes.some((q) => near(q.x0, q.x1, w.y - q.y - HANG_DROP))) bad.push(`${name}: ${at} hangs ${f.up} px over the water: no root near it to knock it down from`);
     }
     if (r.gives) {

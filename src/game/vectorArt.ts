@@ -15,6 +15,7 @@ import { rng, tone } from './artKit.ts';
 import { drawAura, drawGateAura } from './readable.ts';
 import { drawPickupArt, drawThornGateArt } from './stageArt.ts';
 import { drawHushFern, drawKeepersBell, drawSearchHint, drawSnail } from './findArt.ts';
+import { drawPlainFind } from './plainFindArt.ts'; // (ENG-W6LIGHTS)
 import { drawThingFern } from './w3Art.ts';
 import { leaf } from './rainforest.ts';
 import { drawGiantBat } from './bossBat.ts';
@@ -1088,6 +1089,7 @@ export function drawCollectible(
       // they stand on the ground: no bobbing
       ctx.translate(0, -bobY);
       if (item.findId?.endsWith('_snail')) drawSnail(ctx, item, time);
+      else if (item.plain) drawPlainFind(ctx, item, time); // (ENG-W6LIGHTS)
       else if (item.hidden) drawHushFern(ctx, item, time);
       else drawKeepersBell(ctx, item, time);
       break;

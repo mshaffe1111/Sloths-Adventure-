@@ -15,7 +15,7 @@ import { DIRECT_LEVELS } from './direct/registry.ts';
 import { layDirect, type DirectLayout } from './direct/lay.ts';
 import { threadFixtureConfig, threadFixtureFor, threadFixtureLevel } from './threadFixtureStage.ts';
 import { HERD_TOY, herdRow, herdToyLayout, NEIGHBOURS_TOY, neighboursRow, neighboursToyLayout } from './direct/herdHarness.ts';
-import { ARCH_UP, archSpare, BREATH, breathAt, BREATHES, COMING, onto as onto_, HERD, HERD_NEAR, HERD_OVER, HERD_RUNS, HERON, herdPlan, HOLD, newBack, NO_JUMP, shiverOf, TWO_BACKS, WAIT_MOST, warnOf, WHO, YAWN, YAWNED, type HerdRow, type NeighbourRow, type Who } from './neighbours.ts';
+import { ARCH_UP, archSpare, BREATH, breathAt, BREATHES, COMING, onto as onto_, HERD, HERD_NEAR, HERD_OVER, HERD_RUNS, HERON, herdPlan, HOLD, leftOf, newBack, NO_JUMP, shiverOf, TWO_BACKS, WAIT_MOST, warnOf, WHO, YAWN, YAWNED, type HerdRow, type NeighbourRow, type Who } from './neighbours.ts';
 import { drawArch, drawBreath, drawNeighbour, neighbourWaterline, type NeighbourLook } from './neighboursArt.ts';
 import { NEIGHBOUR_FRAMES } from './neighboursAtlasData.ts';
 import type { HerdRun, Neighbour, NeighboursPiece } from './pieces/neighboursPiece.ts';
@@ -170,7 +170,7 @@ const herdOf = (r: RealPlay, k = 1): HerdRun => piece(r).herds[k];
 /** he hops from back to back: `rest` s on each; at the arch up, and down when one waits (or `drop` on whoever comes by); on her back he waits for the breath */
 const ringsBy = (r: RealPlay): ReadonlyArray<{ x: number; phase: string }> => ((r.e as unknown as { pieces: Array<{ kind: string; now?: ReadonlyArray<{ x: number; phase: string }> }> }).pieces.find((q) => q.kind === 'rings')?.now ?? []);
 function pilot(r: RealPlay, h: HerdRun, rest: number, o: { drop?: 'first' } = {}): () => Pad {
-  let stood = 0, press = 0;
+  let stood = 0, press = 0, over = false;
   return () => {
     const p = r.p, n = h.now(), l = h.lines[h.line].b, last = h.started && h.cur === l.length - 1, jump = (pad: Pad): Pad => { press = 8; stood = 0; return { ...pad, press: true, jump: true }; };
     if (h.over) return {};
@@ -187,14 +187,19 @@ function pilot(r: RealPlay, h: HerdRun, rest: number, o: { drop?: 'first' } = {}
       if (n.here && !n.here.on) return { right: true };
       if (last && h.h.plan.arches[h.line]) return p.x > h.h.plan.arches[h.line].x0 + 20 && stood > 0.2 ? jump({}) : {};
       if (last && (h.h.row.breath !== undefined || h.s < h.by - 4)) return {};
+      over = false;
+      // (a tired one, too far gone for him: over her; and off anybody who warns him, at once)
+      if (n.next && n.next === h.tiring && n.past?.phase === 'up' && (n.next.phase !== 'up' || leftOf(n.next) < 1.1)) { if (p.x < lip - 24) return { right: true }; over = true; return jump({ right: true }); }
+      if (n.here && shiverOf(n.here, h.easy) > 0.1) stood = Math.max(stood, rest);
       // (a person sees that nobody is there yet)
       if (n.next && n.next.phase !== 'up') return p.x > lip - 44 ? {} : { right: true };
       // (nor does he hop into what the rings foretell)
       if (n.next && ringsBy(r).some((q) => q.phase !== 'quiet' && q.x > lip - 10 && q.x < n.next!.x)) return p.x > lip - 44 ? {} : { right: true };
       return stood < rest ? {} : p.x > lip - 24 ? jump({ right: true }) : { right: true };
     }
-    const tx = n.next ? n.next.x : h.h.plan.x1 + 60;
-    return { jump: press > 0, right: p.x < tx - 10 };
+    if (over && p.vy > -60 && p.jumpsLeft > 0 && !p.isDoubleJumping) return { right: true, press: true, jump: true };
+    const tx = over && n.past ? n.past.x : n.next ? n.next.x : h.h.plan.x1 + 60;
+    return { jump: press > 0 || (over && p.vy < 0), right: p.x < tx - 10 };
   };
 }
 const gapOf = (a: { x: number; w: number }, b: { x: number; w: number }) => b.x - a.x - (a.w + b.w) / 2;
@@ -462,6 +467,36 @@ test('the otter past the calf: he may wait at her very lip and it never has him,
   });
 });
 
+test('a tired one is a choice: quick, on her and off, or two jumps over her; dawdle and she is gone, and the leap still takes him over', () => {
+  each(HERD_TOY, (s) => {
+    const easy = s === 'easy', T = herdRow(s);
+    // (on the big back: how long is she up, with nobody on her)
+    const r = fresh(HERD_TOY), h = herdOf(r), [, c, past] = h.lines[0].b;
+    put(r, T.h0 - 100, 766); run(r, 20, pilot(r, h, 0.1), () => h.cur === 0);
+    const gone = run(r, 5, {}, () => c.phase !== 'up');
+    if (easy) { assert.ok(Number.isNaN(gone), 'Easy: nobody is tired'); return; }
+    assert.ok(Math.abs(gone - 2.4) < 0.12, `she had ${gone.toFixed(2)} s`);
+    // quick: at once onto her, and at once off
+    const q = fresh(HERD_TOY), g = herdOf(q);
+    put(q, T.h0 - 100, 766); run(q, 20, pilot(q, g, 0.35), () => g.cur === 2);
+    assert.ok(g.cur === 2 && q.p.hp === q.p.maxHp && q.p.grounded, 'on her and off');
+    // over: he waits till she has gone, then two jumps from the lip
+    const o = fresh(HERD_TOY), k = herdOf(o), [m0, c0, p0] = k.lines[0].b;
+    put(o, T.h0 - 100, 766); run(o, 20, pilot(o, k, 0.1), () => k.cur === 0);
+    run(o, 5, {}, () => c0.phase === 'under');
+    assert.ok(m0.phase === 'up' && p0.phase === 'up', 'the one under him and the one past her hold');
+    let jumps = 0;
+    run(o, 4, () => {
+      const at = o.p, lip = m0.x + m0.w / 2;
+      if (at.grounded && !jumps) { if (at.x < lip - 22) return { right: true }; jumps = 1; return { right: true, press: true, jump: true }; }
+      if (jumps === 1 && !at.grounded && at.vy > -60) { jumps = 2; return { right: true, press: true, jump: true }; }
+      return { right: at.x < p0.x - 10, jump: at.vy < 0 };
+    }, () => p0.on);
+    assert.ok(p0.on && o.p.hp === o.p.maxHp, `over the water she left: at ${Math.round(o.p.x)}, the next at ${Math.round(p0.x)}`);
+    assert.ok(past.w > 0);
+  });
+});
+
 test('the calf of a herd holds him a little shorter than the rest, and warns as long; other pieces may ask where she is', () => {
   each(HERD_TOY, (s) => {
     const easy = s === 'easy', r = fresh(HERD_TOY), h = herdOf(r), all = h.lines.flatMap((l) => l.b);
@@ -546,6 +581,10 @@ test('the rows: every bad row throws, in words; the toys are right on both setti
     [/line 2: the calf, back 2, is late, and it goes by under the arch: not there/, (h) => (h.lines = [h.lines[0], { backs: ['manatee', { who: 'calf', late: 1 }], by: 300 }])],
     [/line 2: the manatee, back 1, comes up under him as he hangs: no gap of its own/, (h) => (h.lines = [h.lines[0], { backs: [{ who: 'manatee', gap: 100 }, 'calf'], by: 300 }])],
     [/line 1: the manatee, back 2, is up 1\.7 s after he steps on the one before, and that holds him 2\.4 s: up 1 s or more before it goes/, (h) => (h.lines = [{ backs: [{ who: 'turtle', hold: 2.4 }, { who: 'manatee', late: 1 }], by: 200 }])],
+    [/line 1: the calf, back 2, is tired and has 0\.8 s left: 1\.6 to 3/, (h) => (h.lines = [{ backs: ['manatee', { who: 'calf', tired: 0.8 }, 'manatee'], by: 200 }])],
+    [/line 1: the calf, back 1, is tired, and he has not stood on one before her to see it: not there/, (h) => (h.lines = [{ backs: [{ who: 'calf', tired: 2 }, 'manatee'], by: 200 }])],
+    [/line 1: the calf, back 2, is tired, and nobody rested is up past her: he has no choice/, (h) => (h.lines = [{ backs: ['manatee', { who: 'calf', tired: 2 }, { who: 'manatee', late: 1 }], by: 200 }])],
+    [/line 1: the manatee, back 2, is tired, and it is 324 px over her to the next: two jumps take him 240/, (h) => (h.lines = [{ backs: ['turtle', { who: 'manatee', tired: 2 }, 'turtle'], by: 200 }])],
     [/its calf holds him 5 s: 2\.4 or more, and no longer than the rest \(4 s\)/, (h) => (h.calf = 5)],
     [/says how long its calf holds him, and has no calf/, (h) => { h.lines = [{ backs: ['manatee', 'turtle'], by: 200 }]; h.calf = 3; }],
     [/strolls 100 px after its arch: 240 or more/, (h) => (h.lines = [h.lines[0], { backs: ['manatee', 'calf'], by: 100 }])],

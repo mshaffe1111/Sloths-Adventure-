@@ -37,6 +37,8 @@ export interface NeighbourLook {
   gray: boolean;
   /** only its head is up, to look */
   peek: boolean;
+  /** a tired one ahead of him: low in the water, nodding slowly, nobody on her yet */
+  tired?: boolean;
   /** drawn this much bigger than life (they have come close) */
   big: number;
   /** her great breath: in, out, and how far through (0..1) */
@@ -61,9 +63,9 @@ const yawnOf = (b: Back): 0 | 1 | 2 => { const u = b.yawn / YAWN.lasts; return !
 const shut = (b: Back, L: NeighbourLook, t: number): boolean => L.shiver > 0 || b.phase === 'sink' || (t * 0.9 + b.rest * 1.7 + b.w * 0.37 + b.x * 0.0001) % 4.3 < 0.16;
 
 export function drawNeighbour(ctx: CanvasRenderingContext2D, b: Back, L: NeighbourLook, t: number): void {
-  const ph = b.w * 0.7 + b.rest, breath = Math.sin(t * 1.5 + ph), y = b.y - b.up + (L.shiver > 0 && !L.peek ? Math.sin(t * 47) * 1.1 : 0), cut = L.gray ? b.y + 1.5 : NaN;
+  const ph = b.w * 0.7 + b.rest, breath = Math.sin(t * 1.5 + ph), y = b.y - b.up + (L.tired ? 6 + 3 * Math.sin(t * 2.4) : L.shiver > 0 && !L.peek ? Math.sin(t * 47) * 1.1 : 0), cut = L.gray ? b.y + 1.5 : NaN;
   // (the shiver: quick, small, side to side; and a stroll's slow roll)
-  const x = b.x + (L.shiver > 0 ? Math.sin(t * 58) * (1.8 + 2 * L.shiver) : 0), sy = 1 + 0.018 * breath, yawn = yawnOf(b);
+  const x = b.x + (L.shiver > 0 && !L.tired ? Math.sin(t * 58) * (1.8 + 2 * L.shiver) : 0), sy = 1 + 0.018 * breath, yawn = yawnOf(b);
   // (only its head is up: they have come to look)
   if (L.peek) { if (b.who !== 'heron' && b.who !== 'caiman') put(ctx, `${b.who}-peek${yawn === 2 ? '-wide' : ''}`, b.x, b.y - b.up * L.big + 1.6 * breath, b.face, b.y + 1.5, L.big, L.big); return; }
   if (b.who === 'heron') { heron(ctx, b, L, t, cut, yawn > 0); return; }

@@ -40,6 +40,7 @@ import type { LostPlace } from '../lostWatch.ts';
 import { railEnds, railFaults, railY } from '../predators/rail.ts';
 import { HUSH, hushFaults, lanternPost, type Border, type Lantern, type LeafStrip } from '../hush.ts';
 import { FIND_BY_ID } from '../finds.ts';
+import { PLAIN_FINDS } from '../plainFindArt.ts'; // (ENG-W6LIGHTS)
 import { lampFaults } from '../lampCheck.ts';
 import { panelFaults, type PanelSpot } from '../stagePanel.ts';
 import { STAGE_PANELS } from '../storyStage.ts';
@@ -514,8 +515,9 @@ export interface Beat extends Omit<FeastBeat, 'cloths'>, Omit<RudeBeat, 'cloths'
    *  bank's lip and the arches are worked out: herdPlan(row, easy). Checked with the neighbours */
   herds?: HerdRow[];
   // [/ENG-W6HERD]
-  /** a story find (finds.ts id): hidden by a fern unless it is a note or the snail, by its own kind (as every generated stage lays it) */
-  finds?: Array<Spot & { id: string }>;
+  /** a story find (finds.ts id): hidden by a fern unless it is a note or the snail, by its own kind (as every generated stage lays it).
+   *  `plain` (ENG-W6LIGHTS): it lies in plain sight as itself, `floor` its foot, taken at a touch: for a place where he cannot crouch, the water above all */
+  finds?: Array<Spot & { id: string; plain?: true }>;
   /** the giants that walk this beat (gait.ts): move while one walks, be still when it stops */
   giants?: Giant[];
   /** glowworm threads (thread.ts: a row's `climb` makes it a climb he takes like any vine) and the fuses that light them */
@@ -1159,7 +1161,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   if (L.stroke) {
     const bad = strokeFaults(L.stroke, { width: L.width, height: L.height, exit: L.exit, spawn: L.spawn });
     if (bad.length) throw new Error(`direct level ${config.id}: stroke: ${bad.join('; ')}`);
-    for (const q of L.stroke.roots ?? []) platforms.push({ id: pid++, x: q.x0, y: q.y, width: q.x1 - q.x0, height: 26, type: q.creak ? 'fragile' : 'solid', style: 'log', art: 'stilt', ...(q.creak ? { hold: q.creak } : {}) } as Platform);
+    for (const q of L.stroke.roots ?? []) platforms.push({ id: pid++, x: q.x0, y: q.y, width: q.x1 - q.x0, height: 26, type: q.creak ? 'fragile' : 'solid', style: 'log', art: 'stilt', ...(q.creak ? { hold: q.creak } : {}), ...(q.look === 'heron' ? { ownCrumbs: true, flies: true } : {}) } as Platform);
     for (const q of L.stroke.lianas ?? []) vines.push({ id: vines.length + 1, x: q.x, topY: q.top, bottomY: q.bottom, swaySpeed: 1.1, swayPhase: (q.x * 0.013) % 6.28, vineType: 'swing_liana', isSwingingVine: true } as Vine);
     for (const c of L.stroke.climbs ?? []) vines.push({ id: vines.length + 1, x: c.x, topY: c.top, bottomY: c.bottom, swaySpeed: 0, swayPhase: 0, vineType: 'tree_climb', rope: true } as Vine);
   }
@@ -1478,7 +1480,8 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     //  rule as stageGenerator.ts addFinds; REL-0109, 3-5's keepsake)
     for (const f of b.finds ?? []) {
       const kind = FIND_BY_ID[f.id]?.kind;
-      pick({ type: 'find', findId: f.id, hidden: kind !== undefined && kind !== 'note' && kind !== 'snail', x: f.x, y: f.floor - 26 });
+      if (f.plain && !PLAIN_FINDS[f.id]) throw new Error(`direct level ${config.id}: beat '${b.name}': the find '${f.id}' lies in plain sight and has no picture of its own (plainFindArt.ts PLAIN_FINDS: ${Object.keys(PLAIN_FINDS).join(', ')})`); // (ENG-W6LIGHTS)
+      pick({ type: 'find', findId: f.id, hidden: !f.plain && kind !== undefined && kind !== 'note' && kind !== 'snail', ...(f.plain ? { plain: true as const } : {}), x: f.x, y: f.floor - 26 });
     }
     for (const s of b.says ?? []) {
       if (s.beforeX !== undefined && !(s.beforeX >= s.x)) throw new Error(`direct level ${config.id}: line '${s.text}' in beat '${b.name}': its beforeX ${s.beforeX} is under its x ${s.x} (it could never be said)`);
@@ -1796,7 +1799,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   // (a tall stump is a tree: its wood goes on up into the first storey over it, or as high as a trunk's; every floor is laid by now)
   for (const r of clawRoots) for (const q of r.stumps ?? []) {
     const wood = platforms.find((p) => p.art === 'claw' && p.x === q.x0 && p.y === r.y - q.up && p.y + p.height === r.y + r.thick)!;
-    q.up = treeUp(r, q, platforms); wood.y = r.y - q.up; wood.height = q.up + r.thick;
+    Object.assign(q, treeUp(r, q, platforms)); wood.y = r.y - q.up; wood.height = q.up + r.thick;
   }
   // (every water is in its place by now, the tides last: a tide at its lowest, and before the puddles in its own stretch)
   const roots0 = [...tides.map((t) => ({ ...water[t.water], y: lowMark(t), tide: t.water })), ...water.filter((_, i) => !tides.some((t) => t.water === i))];

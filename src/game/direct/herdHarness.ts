@@ -91,7 +91,7 @@ export const herdRow = (setting: Setting, even = false) => {
   // the arch, learned over clear water: one carries him to it, another comes for him
   const learn: HerdRow = { x: l0, lines: [{ backs: ['manatee'], by: 330 }, { backs: ['manatee', 'turtle'], by: 240 }], calm: true }, lp = herdPlan(learn, easy);
   const h0 = lp.x1 + 520;
-  const herd: HerdRow = { x: h0, lines: even ? [{ backs: ['manatee', 'manatee', 'turtle', 'manatee'], by: 260 }, { backs: ['manatee', 'calf', 'manatee'], by: 300 }] : [{ backs: ['manatee', 'manatee', { who: 'turtle', hold: 2.8 }, { who: 'manatee', late: 1 }], by: 260 }, { backs: ['manatee', { who: 'calf', gap: 130 }, 'manatee'], by: 300 }], breath: 312, calf: 3, goodbye: ['manatee', 'turtle', 'manatee', 'turtle', 'manatee', 'calf'] };
+  const herd: HerdRow = { x: h0, lines: even ? [{ backs: ['manatee', 'manatee', 'turtle', 'manatee'], by: 260 }, { backs: ['manatee', 'calf', 'manatee'], by: 300 }] : [{ backs: ['manatee', { who: 'calf', tired: 2.4, gap: 66 }, { who: 'turtle', hold: 2.8, gap: 66 }, { who: 'manatee', late: 1 }], by: 260 }, { backs: ['manatee', { who: 'calf', gap: 130 }, 'manatee'], by: 300 }], breath: 312, calf: 3, goodbye: ['manatee', 'turtle', 'manatee', 'turtle', 'manatee', 'calf'] };
   const plan = herdPlan(herd, easy);
   return { a0, a1, ride, l0, learn, lp, h0, herd, plan, width: plan.x1 + 1700 };
 };

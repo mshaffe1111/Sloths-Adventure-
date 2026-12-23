@@ -27,7 +27,13 @@ The stretch lies in one gray water. There is one of him, and no `rings` rows on 
 
 - The numbers move with `reach`: a high root is `reach + 14` or more, a marked root's underside is `reach + 78` to `reach + 90`, or `reach + 100` and more. In a row, `y` is its TOP: 38 px higher. The check says so in words when one is wrong.
 - A fruit may hang where he knocks it in from under a marked root: 90 px over the water for a root at 138.
+- A fruit with `bump: true` also falls when Pokey's body flies into it, no fist needed: hang it over the water in the arc of a leap, up to 200 px over the ledge he leaps from
+  and up to 260 px out. Unset: only a punch or a kick knocks it in.
 - `gives.x` is on dry ground within 60 px of his stretch's end; `floor` is that ground's y.
+- `gives.ahead` (px, unset 900): this far short of the place he leaves whatever he is doing and goes to wait there, so for that stretch no spear comes up. On a level whose
+  last hanging part is shorter than that, set it: 6-2 uses 170.
+- `prods.name` is a neighbour's id: he prods her where she is, and never while she carries Pokey.
+- At the third put-back on his water, Pokey hears Dot: "Hang still. He's an inch short." The level writes nothing for it.
 - A wet root is 90 px wide or more, so there is room for a step aside, or has 60 px of mud under it.
 - On a root the spear comes up where it rang: step aside. Under a root the rings walk along with him: stop.
 - He pokes about every 3 to 4 s. A run leaves him behind; he comes up again.

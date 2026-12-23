@@ -9,11 +9,11 @@ import type { OpenWaterRow } from '../openWater.ts';
 import { drawRopeTuck } from '../heroRope.ts';
 import { drawAfter, drawRiser, drawWarning, warmRings } from '../ringsArt.ts';
 import { GONE, HIM, RINGS, RINGS_HELP, RISERS, ringsAt, ringsHit, SEE, type RingsPhase, type RingsTimes } from '../ringsUp.ts';
-import { barkOf, hangOf, inMud, pokeTimes, standFor, TOES, V, V_HELP, V_MOMENTS, type VRow } from '../theV.ts';
+import { barkOf, BUMP, hangOf, inMud, pokeTimes, standFor, TOES, V, V_HELP, V_MOMENTS, type VRow } from '../theV.ts';
 import { drawBark, drawBelly, drawBurp, drawFruit, drawGiven, drawLurk, drawMeal, drawMudBank, drawPeep, drawWake, WAKE_LONG, warmV } from '../theVArt.ts';
 
 export type VMode = 'away' | 'stroll' | 'poke' | 'hurry' | 'eat' | 'burp' | 'prod' | 'give' | 'gone';
-export interface VFruit { x: number; y: number; vy: number; state: 'hang' | 'fall' | 'in' | 'eaten'; at: number }
+export interface VFruit { x: number; y: number; vy: number; state: 'hang' | 'fall' | 'in' | 'eaten'; at: number; /** his body knocks it in too */ bump: boolean }
 /** him now, on one row: where, how fast, which way he faces, what he is doing and for how long (s) */
 export interface VNow {
   row: VRow; w: OpenWaterRow; x: number; v: number; dir: 1 | -1; mode: VMode; t: number;
@@ -42,6 +42,8 @@ const NEAR = { open: 6, root: 30 } as const;
 /** the light (px outside the water that counts as lit): his wake ends this far short of it (30 px clear of where its edge has thinned out to the eye), he stops this far short, and moves off when one comes this near. And
  *  a night's edge: his eyes come out over this much of it */
 const LIT = { wake: 64, stop: 22, flee: 16, dusk: 120 } as const;
+/** at night: he starts to sink this far from a low root's wood, and is under it this far from it (px) */
+const DIVE = { from: 48, to: 24 } as const;
 /** how near he comes to a thing he goes to (px) */
 const THERE = 8;
 
@@ -88,7 +90,7 @@ export class TheVPiece implements StagePiece {
   }
   private reset(q: VNow) {
     Object.assign(q, { x: (q.row.x0 + q.row.x1) / 2, v: 0, dir: 1, mode: 'away', t: 0, rest: V.first, turning: 0, there: 0, px: NaN, since: -1, phase: 'quiet', u: 0, top: 0, high: q.row.reach, at: 'root', second: false, meal: -1, near: NEAR.open, tail: 1, side: -1, along: 0, prodded: 0, prodX: q.row.prods?.x ?? NaN } satisfies Partial<VNow>);
-    q.fruit = (q.row.fruit ?? []).map((f) => ({ x: f.x, y: q.w.y - f.up, vy: 0, state: 'hang', at: 0 }));
+    q.fruit = (q.row.fruit ?? []).map((f) => ({ x: f.x, y: q.w.y - f.up, vy: 0, state: 'hang', at: 0, bump: !!f.bump }));
   }
   /** where somebody he prods is now, by its name (VRow.prods), for a piece that moves it */
   prodAt(name: string, x: number) { for (const q of this.now) if (q.row.prods?.name === name) q.prodX = Math.max(q.row.x0 + 12, Math.min(q.row.x1 - 12, x)); }
@@ -116,9 +118,9 @@ export class TheVPiece implements StagePiece {
   /** how far Pokey is from a stretch (px, 0: over it) */
   private off(q: VNow): number { return Math.max(0, q.row.x0 - this.px, this.px - q.row.x1); }
   private fruits(q: VNow, dt: number, host: PieceHost) {
-    const p = host.player, hit = (p.punching && (p.attackU ?? 1) < 0.6) || p.kicking;
+    const p = host.player, hit = (p.punching && (p.attackU ?? 1) < 0.6) || p.kicking, flying = !p.grounded && !hangs(p) && !p.climbing;
     for (const f of q.fruit) {
-      if (f.state === 'hang' && hit && Math.hypot(p.x + p.facing * 40 - f.x, p.y - 40 - f.y) < 70) { f.state = 'fall'; f.vy = -60; sound.playHitImpact(false); }
+      if (f.state === 'hang' && hit && Math.hypot(p.x + p.facing * 40 - f.x, p.y - 40 - f.y) < 70 || (f.state === 'hang' && f.bump && flying && Math.abs(p.x - f.x) < BUMP.side && p.y - f.y > BUMP.low && p.y - f.y < BUMP.top)) { f.state = 'fall'; f.vy = -60; sound.playHitImpact(false); }
       else if (f.state === 'fall') {
         f.vy += 1400 * dt;
         f.y += f.vy * dt;
@@ -138,6 +140,12 @@ export class TheVPiece implements StagePiece {
     while (d < WAKE_LONG + LIT.wake && !this.lit(q.x - q.dir * d, host)) d += 4;
     const land = this.nightAt(q.x, q.w.y) > 0 ? (q.dir > 0 ? q.x - q.w.x0 : q.w.x1 - q.x) : WAKE_LONG;
     return Math.max(0, Math.min(d >= WAKE_LONG + LIT.wake ? WAKE_LONG : d - 4 - LIT.wake, land)) / WAKE_LONG;
+  }
+  /** how far he is under a low root's wood (0..1): at night he sinks as he comes to it, and passes below */
+  private under(x: number): number {
+    let n = 0;
+    for (const b of this.bark) if (b.is === 'wet') n = Math.max(n, Math.min(1, (DIVE.from - Math.max(b.x0 - x, x - b.x1)) / (DIVE.from - DIVE.to)));
+    return Math.max(0, n);
   }
   /** is it night at (x, y): 0 by day, 1 well inside a dark place */
   private nightAt(x: number, y: number): number {
@@ -380,7 +388,7 @@ export class TheVPiece implements StagePiece {
       // (over the dark, in view px: his eyes, where he goes and where he rests; not while he eats, burps or pokes: then he is seen by that)
       if (this.nights.length) for (const q of this.now) {
         if (q.there <= 0 || q.x < x0 || q.x > x1 || q.mode === 'eat' || q.mode === 'burp' || q.since >= 0) continue;
-        drawPeep(ctx, q.x - v.x, q.w.y + q.near - v.y, q.dir, q.there * this.nightAt(q.x, q.w.y), t);
+        drawPeep(ctx, q.x - v.x, q.w.y - v.y, q.dir, q.there * this.nightAt(q.x, q.w.y), this.under(q.x), t);
       }
       return;
     }
@@ -388,7 +396,7 @@ export class TheVPiece implements StagePiece {
       if (q.there <= 0 || q.x < x0 || q.x > x1) continue;
       if (q.mode === 'eat') drawMeal(ctx, q.x, q.w.y, q.t, t);
       else if (q.mode === 'burp') drawBurp(ctx, q.x, q.w.y, q.t / V.burp);
-      else if (q.phase === 'quiet' || q.at === 'mud') drawWake(ctx, q.x, q.w.y + q.near, q.v, q.dir, q.there, t, q.tail);
+      else if (q.phase === 'quiet' || q.at === 'mud') { const n = this.nights.length ? this.nightAt(q.x, q.w.y) : 0; drawWake(ctx, q.x, q.w.y + q.near * (1 - n), q.v, q.dir, q.there * (1 - n * this.under(q.x)), t, q.tail, 1 - n); }
       if (q.since < 0) continue;
       const rings = q.at === 'prod' ? V.prodRings : this.t.rings;
       if (q.at === 'give') {

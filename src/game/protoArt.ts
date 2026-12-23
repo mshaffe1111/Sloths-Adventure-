@@ -624,9 +624,30 @@ function frameOf(n: Name): { img: HTMLImageElement; f: ProtoFrame } {
   if (own && ready.has(kitWorld)) return { img: imgs.get(kitWorld)!, f: own };
   return { img: imgs.get(1)!, f: PROTO_FRAMES[n] };
 }
+/** a kit piece as this stage shows it: on one that stands in an hour of its own (skyHours.ts, ENG-W6A), cut once from its sheet and gone the hour's way; else frameOf.
+ *  Raw while a square of ground is painted: the hour is laid over the whole square after (paintTile) */
+const dressed = new Map<string, HTMLCanvasElement>();
+let dressedIn = '', painting = false;
+function pieceOf(n: Name): { img: CanvasImageSource; f: { x: number; y: number; w: number; h: number } } {
+  const at = frameOf(n), hour = skyHour();
+  if (!hour || painting || typeof document === 'undefined' || !(at.img?.naturalWidth > 0)) return at;
+  if (dressedIn !== skyHourKey()) { dressedIn = skyHourKey(); dressed.clear(); }
+  const key = `${kitWorld}:${n}`, f = { x: 0, y: 0, w: Math.ceil(at.f.w), h: Math.ceil(at.f.h) };
+  let c = dressed.get(key);
+  if (!c) {
+    c = document.createElement('canvas');
+    c.width = f.w; c.height = f.h;
+    const g = c.getContext('2d');
+    if (!g) return at;
+    g.drawImage(at.img, at.f.x, at.f.y, at.f.w, at.f.h, 0, 0, at.f.w, at.f.h);
+    layHour(g, hour.wood, 0, 0, f.w, f.h);
+    dressed.set(key, c);
+  }
+  return { img: c, f };
+}
 /** draw frame `n` so it fills the box (x, y, w, h) */
 function blit(ctx: CanvasRenderingContext2D, n: Name, x: number, y: number, w: number, h: number) {
-  const { img, f } = frameOf(n);
+  const { img, f } = pieceOf(n);
   ctx.drawImage(img, f.x, f.y, f.w, f.h, x, y, w, h);
 }
 /** frame `n` at width w, keeping its shape, with its bottom at y and centred on cx */
@@ -650,7 +671,7 @@ export function setClimbFeet(f: readonly DressFoot[]) {
  *  until the kit has loaded */
 export function drawKitColumn(ctx: CanvasRenderingContext2D, n: Name, cx: number, top: number, foot: number, w: number): boolean {
   if (!protoArtReady() || foot <= top) return false;
-  const { img, f } = frameOf(n);
+  const { img, f } = pieceOf(n);
   const h = (w * f.h) / f.w;
   for (let y = foot - h; ; y -= h - 2) {
     if (y <= top) {
@@ -1132,10 +1153,11 @@ export function drawPerchArt(ctx: CanvasRenderingContext2D, trunkX: number, perc
   //  the trunk drawn, rung for rung on a see-through climb)
   const tf = frameOf('trunk').f, th = (84 * tf.h) / tf.w;
   const phase = footY === undefined ? 0 : ((((footY + 10 - th - dy) / k) % ((th - 6) / k)) + (th - 6) / k) % ((th - 6) / k);
-  const baked = canBake ? perchBody(img, f, k, foot.y, (trunkX - dx) / k, footY === undefined ? f.h : (footY - dy) / k, phase, foot.meets === 'front') : null;
+  const shown = pieceOf('perch');
+  const baked = canBake ? perchBody(shown.img, shown.f, k, foot.y, (trunkX - dx) / k, footY === undefined ? f.h : (footY - dy) / k, phase, foot.meets === 'front') : null;
   if (baked) ctx.drawImage(baked, dx, dy, f.w * k, f.h * k);
   // (no 2D context to bake in, or the sheets still decoding: the frame whole this frame, as before rule c)
-  else ctx.drawImage(img, f.x, f.y, f.w, f.h, dx, dy, f.w * k, f.h * k);
+  else ctx.drawImage(shown.img, shown.f.x, shown.f.y, shown.f.w, shown.f.h, dx, dy, f.w * k, f.h * k);
   return true;
 }
 
@@ -1143,9 +1165,9 @@ export function drawPerchArt(ctx: CanvasRenderingContext2D, trunkX: number, perc
  *  row meets the climb in front, the lead's pick 12-03) from just under its
  *  walk line (`wy`) down, its pieces at the trunk loop's own places (`phase`: the first piece's top, frame px, mod one piece's step),
  *  and faded out to nothing by `end` (frame px: its bottom in open air, or the floor where the floor meets it) */
-function perchBody(img: HTMLImageElement, f: ProtoFrame, k: number, wy: number, tx: number, end: number, phase: number, front: boolean): HTMLCanvasElement | null {
+function perchBody(img: CanvasImageSource, f: { x: number; y: number; w: number; h: number }, k: number, wy: number, tx: number, end: number, phase: number, front: boolean): HTMLCanvasElement | null {
   const stop = Math.max(wy + 4, Math.min(f.h, end));
-  const key = `${kitWorld}:${f.x}:${f.y}:${k.toFixed(3)}:${Math.round(tx)}:${Math.round(stop)}:${Math.round(phase)}:${front ? 'f' : 'b'}`;
+  const key = `${kitWorld}:${skyHourKey()}:${f.x}:${f.y}:${k.toFixed(3)}:${Math.round(tx)}:${Math.round(stop)}:${Math.round(phase)}:${front ? 'f' : 'b'}`;
   return cachedBake(perchBakes, key, () => {
     const cv = document.createElement('canvas');
     cv.width = f.w;
@@ -2161,14 +2183,8 @@ function easedLine(tops: readonly Platform[]): (x: number) => number {
   return at;
 }
 
-/**
- * The ground: the pits' shade and every bank of earth (its soil cut to its outline, its lip and its ends) that `view` takes in.
- * Nothing in it moves, so the frame draws it from groundChunks; this paints it.
- */
-function drawGround(ctx: CanvasRenderingContext2D, platforms: Platform[], banks: Platform[], view: { x0: number; x1: number; y0?: number; y1?: number }) {
-  const vis = (p: Platform) => p.x + p.width > view.x0 - 80 && p.x < view.x1 + 80;
-  // (a leg the lay stacks under another: the upper leg's earth ends at a ceiling over it, groundStack.ts. None where no leg is stacked)
-  const cs = groundCeilings(platforms, banks);
+/** the openings of a stage's ground that are shaded as pits (`vis`: only the pieces it says) */
+export function pitsOf(banks: readonly Platform[], cs: ReturnType<typeof groundCeilings>, vis: (p: Platform) => boolean = () => true): Map<string, { x0: number; x1: number; top: number; pieces: Platform[] }> {
   // the pits: a piece with a bank 60 or more higher on either side, close by. Their inside is shaded (pitShade) once the pieces in them
   // are drawn and before the banks either side, so a gap reads as a gap and not as more of the same lit soil
   const tall = banks.filter((q) => q.height >= 90 && !q.soil);
@@ -2182,8 +2198,8 @@ function drawGround(ctx: CanvasRenderingContext2D, platforms: Platform[], banks:
     // (a piece of a stacked lower leg is no pit's floor between two banks of the leg over it)
     const near = cs.length && underCeiling(p, cs) ? tall.filter((q) => !ceilingsOver(q, cs).length) : tall;
     // (nor a floor a wall of earth hangs in the air over: 5-9's rooms stand over one another, and a floor 600 px up shaded a straight-sided box of the
-    //  sky under it, 12-22. World 5 alone for now: the others' towers are unread)
-    const walls = kitWorld === 5 ? near.filter((q) => q.y + q.height >= p.y - 40) : near;
+    //  sky under it, 12-22; 6-4's pillar over the sea's bed did it too, 12-23. World 5 and the stages in an hour of their own: the others' towers are unread)
+    const walls = kitWorld === 5 || skyHour() ? near.filter((q) => q.y + q.height >= p.y - 40) : near;
     const L = walls.filter((q) => q.y <= p.y - 60 && q.x + q.width <= p.x + p.width + 2 && q.x + q.width >= p.x - 300).sort((a, b) => b.x + b.width - (a.x + a.width))[0];
     const R = walls.filter((q) => q.y <= p.y - 60 && q.x >= p.x - 2 && q.x <= p.x + p.width + 300).sort((a, b) => a.x - b.x)[0];
     if (!L || !R) continue;
@@ -2196,7 +2212,18 @@ function drawGround(ctx: CanvasRenderingContext2D, platforms: Platform[], banks:
   }
   // (a low pier standing in an open drop is no pit's floor: the shade, laid from lip to lip down to the pier's top, hung over the open air
   // beside it as a grey band with a dead level foot, 5-4 x 6900; the drop's own mist is its depth, w5GapMist.ts)
-  if (GAPS_MENDED.has(kitWorld)) for (const [k, o] of pits) if (openBeside(o) || o.pieces.some((q) => q.lit)) pits.delete(k);
+  if (GAPS_MENDED.has(kitWorld) || skyHour()) for (const [k, o] of pits) if (openBeside(o) || o.pieces.some((q) => q.lit)) pits.delete(k);
+  return pits;
+}
+/**
+ * The ground: the pits' shade and every bank of earth (its soil cut to its outline, its lip and its ends) that `view` takes in.
+ * Nothing in it moves, so the frame draws it from groundChunks; this paints it.
+ */
+function drawGround(ctx: CanvasRenderingContext2D, platforms: Platform[], banks: Platform[], view: { x0: number; x1: number; y0?: number; y1?: number }) {
+  const vis = (p: Platform) => p.x + p.width > view.x0 - 80 && p.x < view.x1 + 80;
+  // (a leg the lay stacks under another: the upper leg's earth ends at a ceiling over it, groundStack.ts. None where no leg is stacked)
+  const cs = groundCeilings(platforms, banks);
+  const pits = pitsOf(banks, cs, vis);
   const shaded = new Set<string>();
   const shadeUpTo = (y: number) => {
     // (a pit the stage's drawn water fills is water, not a dark hollow: its shade stood over the creek as a see-through box with straight
@@ -2897,6 +2924,7 @@ function paintTile(platforms: Platform[], banks: Platform[], cx: number, cy: num
   g.setTransform(scale, 0, 0, scale, -(x - CHUNK_PAD) * scale, -(y - CHUNK_PAD) * scale);
   // (the soil's darkening follows the ground line only here, painted once into the square: drawn live, a frame whose squares are not
   // all painted yet keeps one gradient a bank, PERFORMANCE-RULES §8's per-frame limit)
+  painting = true;
   if (groundLook === 'bough') {
     drawBoughGround(g, banks, boughJoins, { x0: x - CHUNK_PAD - 300, x1: x + CHUNK + CHUNK_PAD + 300 }, true);
   } else {
@@ -2906,6 +2934,7 @@ function paintTile(platforms: Platform[], banks: Platform[], cx: number, cy: num
     groundDepth = null;
     setPaintBox(null);
   }
+  painting = false;
   // (the stage's hour, on the paint alone: skyHours.ts. The box above is the paint's own, so the hour goes on past the ink reader)
   const hour = skyHour();
   if (hour) layGroundHour(g0, hour, banks, { x0: x - CHUNK_PAD - 1, y0: y - CHUNK_PAD - 1, x1: x + CHUNK + CHUNK_PAD + 1, y1: y + CHUNK + CHUNK_PAD + 1 });
