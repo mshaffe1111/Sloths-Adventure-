@@ -1,0 +1,51 @@
+# World 5's old pieces, and the tests that judge old levels (for the lead; NOTHING IS DELETED YET)
+
+Made 12-22 on J7. CHECKED = asked of the code on e186bb7f5; my VIEW = what I would do, yours to decide.
+
+## 0. FIRST, A FAULT FOR THE PLAYER IN RELEASE B (CHECKED in the code; badges.ts:372 to 386, w5Play.ts:926)
+- **Cake Dodger (bronze, silver, gold) and Orchid Catcher (bronze, silver, gold) can no longer be won.** They count old cakes left uneaten or trays punched away, and petals caught in closing
+  orchids. No stage lays any. Counts players already have are kept, but never grow. Live 0.10.20 still has the old 5-5 to 5-9, so it is release B that breaks them.
+- **The medal for beating the Queen without eating a cake (badges.ts:425) is given to everybody** who has not eaten one on an old build: nothing can be eaten now.
+- Silk Shaker is sound: wiggling free of 5-1's rug and beds counts.
+YOUR CALL, before B ships: count the new things instead (5-3's treats walked past, a butler refused on 5-6 and 5-9, petals from the shy orchids and 5-5's posts), or take the medals out and say so. A
+medal somebody has won stays theirs either way.
+Not looked at: Dot's, the journal's and the lessons' words about spiders, cakes and trays (w5Lines.ts, lessons.ts, journal.ts, roster.ts), which nothing may ever show now.
+
+## 1. What no stage lays (CHECKED: 5-1 to 5-10 and 5-M, Normal and Easy, layouts 1 to 3, every list of `proto.w5` and every enemy)
+World 5's nine levels lay no enemy at all. These fourteen lists of `W5Extras` (w5Kit.ts) are empty everywhere:
+
+| piece (`proto.w5.`) | its rules and drawing | still used elsewhere? | view |
+|---|---|---|---|
+| soft chairs `chairs` | w5Kit.ts, w5Play.ts, w5Look.ts | no: the polite chairs are `followers` (w5Chairs.ts) | delete |
+| cakes `cakes`, the cake record | w5Kit.ts, w5Play.ts, w5Look.ts | the save keeps "any cake eaten" and the Queen's line reads it (w5Kit.test 3): ask the story before the record goes | delete the piece; the record is your call |
+| tray butlers `butlers` | w5Kit.ts, w5Play.ts | no: 5-6's and 5-9's are `rude.pourers` and `cuppers`. The butler's PICTURES are shared | delete the piece, keep the pictures |
+| teapots that puff `pots` | w5Kit.ts, w5Play.ts | no: 5-5's steam is w5Dare.ts, tag pots are `rude.tagPots` | delete |
+| low threads `threads`, `sheets`, the silk line | w5Kit.ts, w5Play.ts | no: 5-4's web is `web`. Silk DRAWING is shared (hungSilk.ts) | delete the piece, keep the drawing |
+| closing orchids `orchids` | w5Kit.ts, w5Play.ts, realReach.ts | no: `shy` orchids and 5-5's posts are others | delete |
+| sway blooms `sways`, `decor`, `petals`, `mood` | w5Play.ts, w5Look.ts | `mood` is still read as a fallback for a level with no light row: none is left in World 5 but 5-M and 5-10, look there first | delete the first three |
+| cocoons `cocoons` | w5Play.ts, levelCheck.ts, realReach.ts | no | delete |
+| jumping spiders `spiders` | w5Kit.ts, w5Play.ts | **THE QUEEN CALLS SPIDERS on 5-10** (bossDefs.ts:1271, 1313; engine.ts spawnMinion). They are the engine's spider, not this list's | keep the sheet and the engine's spider; delete the list's crouch-and-rush only if 5-10 does not use it (NOT CHECKED) |
+| the Seamstress who throws `seamstresses` | w5Kit.ts, w5Play.ts, w5Creatures.ts | 5-4's Seamstress sits and knits: a picture, `figures` (figures.ts, w5Creatures.ts) | delete the throwing, keep the figure |
+
+And the generator that laid them: gen2/worlds/w5.ts, w5Sections.ts, w5Arena.ts (2,077 lines). The game builds no stage from them; only tests and the garden toy (tools/inspect/gardenToy.ts) do, and
+stageSheets.ts reads one list, W5_ROOM_STAGES. VIEW: delete, after the tests of the generator's OWN rules below have moved.
+
+## 2. The tests of those pieces
+| test file | cases on an old piece | view |
+|---|---|---|
+| w5Play | all 6: soft chair, cake, thread and sleeping spiders, tray (2), closing orchid | delete with the pieces |
+| w5Kit | 1, 2, 4 to 8, 10 to 12 (chair, cake, Butler, pot, thread, spiders, orchids, cocoons, silk lines and Meeca's letters) | delete with the pieces; KEEP 9 (onScreen), 13 (the lines' words), 3 (the cake record) as you rule above |
+| w5SpiderView | all 5 | delete with the crouch-and-rush, or ask it of 5-10 if the Queen's spiders have it |
+| w5QA5 | 1, 2 (spiders); 4 (the silk line) | 1 and 2 as w5SpiderView; 4: rewrite onto 5-4's lianas (the let-go after the grab is the vine system's). KEEP 3, 5 |
+| w5QA6 | 3, 4, 5 (closing orchid); 11 (the throwing Seamstress) | delete 3 to 5; 11: rewrite onto 5-4's knitting figure. KEEP the other 8, they are thumb, camera and bubble rules |
+| w5Fair | 6, 7 (soft chair's seat); 8, 9 (spider) | 6, 7: rewrite onto 5-1's rug and bed; 8, 9 as w5SpiderView. KEEP 1 to 5 |
+| w5Lips | 2, 3, 4 (the garden toy's soft pits) | rewrite onto 5-4's soft pits. KEEP 1 |
+| w5Order | 4 (cake), 6 (closing orchid) | delete; KEEP the other 5 |
+| w5Teach | 1 (the seat's "Wiggle!") | rewrite onto 5-1's bed |
+| medalStats | 1 (tray and cakes), 2 (soft chair) | 1: goes with your call on Cake Dodger (section 0). 2: rewrite onto 5-1's rug |
+| w5Anims | 2 (the spider's sheet) | KEEP: sheets still in the game |
+| gen2/w5Arena (7), gen2/worlds/w5 (6), gen2/gameReal (2) | World 5's generated garden and its cake and tea rooms | delete with the generator's World 5 files; the general rules in them (a roll passes the check, no quiet stretch, rolls differ) are asked of Worlds 6 to 8 by w6, w7 and w8's own tests (NOT CHECKED case by case) |
+| gen2/hurtFloor (16) | the hurt floor's rule, which every generated world uses | KEEP all: move it from the garden toy onto a generated stage that is played, World 6 to 8 |
+| w5FindHarness.ts, tools/inspect/gardenToy.ts | the toy they stand on | go last, when nothing above needs them; stepToy and dipToy stay |
+
+Red now for want of such a move: w5Play 2, w5Order 4, w5QA5 1 and 4, w5QA6 11, w5Fair 9, w5Lips 4, w5SpiderView 1 to 5.
