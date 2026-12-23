@@ -485,6 +485,8 @@ export interface Sleeper {
 export interface NoteChair extends Sleeper {
   /** the find's collectible (lay.ts) */
   note?: number;
+  /** JUST FOR A MINUTE (5-7, the lead, 12-23): he cannot go by it. Come to its middle, walking or in a hop, he sits down in it till the note is his */
+  stop?: true;
 }
 export const CAMP = {
   /** the chair as wide as drawn, the note over the floor on its seat, the bell over it (px) */
@@ -496,6 +498,9 @@ export const CAMP = {
   fill: 0.8,
   lift: 0.7,
   bring: 0.8,
+  /** a chair that stops him (NoteChair.stop): this near its middle (px); up again this long after the note is his (s) */
+  sit: 14,
+  up: 0.7,
   /** the bell is seen, small, from this far off (px), fading in over the last `fade` */
   far: 4200,
   fade: 500,
@@ -506,12 +511,12 @@ export interface CampState {
   still: number;
 }
 export const newCamp = (): CampState => ({ phase: 'lie', t: 0, still: 0 });
-export function stepCamp(c: NoteChair, s0: CampState, p: { x: number; feet: number; still: boolean }, dt: number): { s: CampState; lifted: boolean; given: boolean } {
+export function stepCamp(c: NoteChair, s0: CampState, p: { x: number; feet: number; still: boolean; /** he has sat down in it (NoteChair.stop) */ sat?: boolean }, dt: number): { s: CampState; lifted: boolean; given: boolean } {
   const s = { ...s0, t: s0.t + dt };
   let lifted = false, given = false;
   if (s.phase === 'lie') {
     s.still = Math.abs(p.x - c.x) < CAMP.reach && Math.abs(p.feet - c.y) < 12 && p.still ? s.still + dt : 0;
-    if (s.still >= CAMP.fill) { s.phase = 'lift'; s.t = 0; lifted = true; }
+    if (s.still >= CAMP.fill || p.sat) { s.phase = 'lift'; s.t = 0; lifted = true; }
   } else if (s.phase === 'lift' && s.t >= CAMP.lift) { s.phase = 'bring'; s.t = 0; }
   else if (s.phase === 'bring' && s.t >= CAMP.bring) { s.phase = 'given'; s.t = 0; given = true; }
   return { s, lifted, given };
