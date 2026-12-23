@@ -191,7 +191,7 @@ test('under a marked root (clawRoot.ts): still, an inch short for as long as he 
   const layout = (up = 138) => (s: Setting): DirectLayout => {
     const T = vRow(s), b = vToyLayout(s), c = b.beats[2];
     // (the toy's rope gives way to a marked root, its underside `up` over the water)
-    b.beats[2] = { ...c, roots: undefined, clawRoots: [{ x0: T.hang[0], x1: T.hang[1], y: 784 - up - 38, roll: true, catch: true, round: 'both' }] };
+    b.beats[2] = { ...c, roots: undefined, clawRoots: [{ x0: T.hang[0], x1: T.hang[1], y: 784 - up - 38, roll: true, catch: true, round: 'both', trunk: { x0: T.hang[1] - 74, x1: T.hang[1] - 4 } }] };
     return b;
   };
   for (const s of BOTH) {

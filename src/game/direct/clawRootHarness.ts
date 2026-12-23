@@ -23,7 +23,7 @@ export const CLAW_ROOT_WORDS = {
 } as const;
 
 /** the roots' tops, a hop up from the banks; the bank he leaps to C from; the water, just under his toes as he hangs; its bed */
-const Y = 640, BANK = Y + 66, HIGH = BANK - 146, TOP = BANK + 68, BED = TOP + 260;
+const Y = 640, BANK = Y + 86, HIGH = BANK - 146, TOP = BANK + 68, BED = TOP + 260;
 /** (C hangs where a leaf opened at the cliff's lip carries his hands: 97 px up, then 39 under the lip 400 px out, measured) */
 /** a stump on a root, taller than any jump of his (px) */
 const STUMP = 300;
@@ -34,8 +34,8 @@ export const clawRun = (x: number, setting: Setting) => {
   const bankA = [x, x + 460] as const, a = { x0: bankA[1] + 16, x1: bankA[1] + 516, y: Y };
   const bankB = [a.x1 + 16, a.x1 + 376] as const, b = { x0: bankB[1] + 16, x1: bankB[1] + 536, y: Y };
   const bankC = [b.x1 + 50, b.x1 + 700] as const, step = bankC[0] + 300, cliff = bankC[1] - 90;
-  const c = { x0: cliff + far, x1: cliff + far + 420, y: Y - 160 }, d = { x0: c.x1 + 50, x1: c.x1 + 510, y: Y };
-  return { bankA, a, bankB, b, bankC, step, cliff, c, d, end: d.x1 + 16, stumpA: [a.x0 + 210, a.x0 + 290] as const, stumpB: [b.x0 + 150, b.x1 - 46] as const, stumpC: [c.x0, c.x1] as const, stumpD: [d.x0, d.x1 - 130] as const };
+  const c = { x0: cliff + far, x1: cliff + far + 420, y: HIGH - 80 }, d = { x0: c.x1 + 50, x1: c.x1 + 510, y: Y };
+  return { bankA, a, bankB, b, bankC, step, cliff, c, d, end: d.x1 + 16, stumpA: [a.x0 + 210, a.x0 + 290] as const, stumpB: [b.x0 + 150, b.x1 - 46] as const, trunkC: { x0: c.x0, x1: c.x0 + 180 }, stumpD: [d.x0, d.x1 - 130] as const };
 };
 export const clawRow = (setting: Setting) => {
   const clear = clawRun(0, setting), gray = clawRun(clear.end, setting);
@@ -51,10 +51,10 @@ export function clawRootToyLayout(setting: Setting): DirectLayout {
     const say = (x: number, text: string, passX: number) => (kind === 'clear' ? { says: [{ x, text, teach: true as const, passX }] } : {});
     const roots = (...q: ClawRootRow[]) => ({ clawRoots: q });
     return [
-      { name: `${kind} A roll under`, x0: r.bankA[0], x1: r.a.x1, ...say(r.bankA[1] - 200, CLAW_ROOT_WORDS.under, r.stumpA[1]), flags: [{ x: r.bankA[0] + 230, floor: BANK }], floors: [ground(...r.bankA), ...bed(r.bankA[1], r.bankB[0])], water: [wet(r.bankA[1], r.bankB[0])], ...roots({ ...r.a, roll: true, stumps: stump(r.stumpA) }) },
-      { name: `${kind} B round the end`, x0: r.bankB[0], x1: r.b.x1, ...say(r.bankB[0] + 40, CLAW_ROOT_WORDS.round, r.b.x1), flags: [{ x: r.bankB[0] + 180, floor: BANK }], floors: [ground(...r.bankB), ...bed(r.bankB[1], r.bankC[0])], water: [wet(r.bankB[1], r.bankC[0])], ...roots({ ...r.b, roll: true, round: 'right' as const, stumps: stump(r.stumpB) }) },
-      { name: `${kind} C the catch`, x0: r.bankC[0], x1: r.c.x1, ...say(r.step - 120, CLAW_ROOT_WORDS.catch, r.c.x0), flags: [{ x: r.bankC[0] + 120, floor: BANK }], floors: [ground(r.bankC[0], r.step - 130), ground(r.step - 130, r.step, (BANK + HIGH) / 2), ground(r.step, r.cliff, HIGH), ground(r.cliff, r.bankC[1]), ...bed(r.bankC[1], r.end)], water: [wet(r.bankC[1], r.end)], ...roots({ ...r.c, catch: true, stumps: stump(r.stumpC) }) },
-      { name: `${kind} D under to under`, x0: r.c.x1, x1: r.end, ...say(r.c.x0 + 60, CLAW_ROOT_WORDS.drop, r.d.x0), ...roots({ ...r.d, roll: true, catch: true, stumps: stump(r.stumpD) }) },
+      { name: `${kind} A roll under`, x0: r.bankA[0], x1: r.a.x1, ...say(r.bankA[1] - 200, CLAW_ROOT_WORDS.under, r.stumpA[1]), flags: [{ x: r.bankA[0] + 230, floor: BANK }], floors: [ground(...r.bankA), ...bed(r.bankA[1], r.bankB[0])], water: [wet(r.bankA[1], r.bankB[0])], ...roots({ ...r.a, roll: true, from: 'left' as const, stumps: stump(r.stumpA) }) },
+      { name: `${kind} B round the end`, x0: r.bankB[0], x1: r.b.x1, ...say(r.bankB[0] + 40, CLAW_ROOT_WORDS.round, r.b.x1), flags: [{ x: r.bankB[0] + 180, floor: BANK }], floors: [ground(...r.bankB), ...bed(r.bankB[1], r.bankC[0])], water: [wet(r.bankB[1], r.bankC[0])], ...roots({ ...r.b, roll: true, round: 'right' as const, from: 'left' as const, stumps: stump(r.stumpB) }) },
+      { name: `${kind} C the catch`, x0: r.bankC[0], x1: r.c.x1, ...say(r.step - 120, CLAW_ROOT_WORDS.catch, r.c.x0), flags: [{ x: r.bankC[0] + 120, floor: BANK }], floors: [ground(r.bankC[0], r.step - 130), ground(r.step - 130, r.step, (BANK + HIGH) / 2), ground(r.step, r.cliff, HIGH), ground(r.cliff, r.bankC[1]), ...bed(r.bankC[1], r.end)], water: [wet(r.bankC[1], r.end)], ...roots({ ...r.c, catch: true, trunk: r.trunkC }) },
+      { name: `${kind} D under to under`, x0: r.c.x1, x1: r.end, ...say(r.c.x0 + 60, CLAW_ROOT_WORDS.drop, r.d.x0), ...roots({ ...r.d, roll: true, catch: true, from: 'right' as const, stumps: stump(r.stumpD) }) },
     ];
   });
   const last = { name: 'the far bank', x0: T.gray.end, x1: T.width, floors: [ground(T.gray.end, T.width)], flags: [{ x: T.gray.end + 160, floor: BANK }] };

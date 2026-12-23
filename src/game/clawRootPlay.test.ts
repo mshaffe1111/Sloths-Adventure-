@@ -61,7 +61,7 @@ test('2. ROUND: under the stumps and up round the end, one thumb held, no stop i
 }));
 /** off the cliff toward C with the leaf held open; ends as he holds on, or falls past */
 const glideToC = (r: RealPlay, T: ReturnType<typeof clawRow>['clear'], steer: Pad): boolean => {
-  r.stand(T.cliff - 90, 560); hold(r, { right: true }, () => r.p.x > T.cliff - 14, 60);
+  r.stand(T.cliff - 90, T.c.y + 80); hold(r, { right: true }, () => r.p.x > T.cliff - 14, 60);
   r.frame({ right: true, jump: true, press: true });
   return hold(r, { right: true, jump: true }, () => hangs(r) || r.p.x > T.c.x0 - 60 || r.p.y > T.c.y + 200, 200) >= 0 && (hangs(r) || (hold(r, steer, () => hangs(r) || r.p.y > T.c.y + 200, 200) >= 0 && hangs(r)));
 };
@@ -111,7 +111,13 @@ test('a flag, a fern, a cloth or the door on a marked root is refused by name, a
   assert.throws(lay({ cloths: [{ x0: at.x, x1: at.x + 40, floor: at.floor }] as never }), /a cloth at x .* stands on it/);
   assert.throws(lay({}, at), /the door at x .* stands on it/);
   assert.throws(lay({ floors: [{ x0: at.x, x1: at.x + 80, y: T.a.y + 38 + 60, thin: 20 }] }), /no room to hang/);
-  assert.throws(lay({ clawRoots: [{ x0: 200, x1: 400, y: 200, roll: true, stumps: [{ x0: 380, x1: 440, up: 100 }] }] }), /its stump at x 380 to 440/);
+  assert.throws(lay({ clawRoots: [{ x0: 200, x1: 400, y: 500, roll: true, from: 'left', stumps: [{ x0: 380, x1: 440, up: 100 }] }] }), /its stump at x 380 to 440/);
+  // (nothing floats: ruling of 10:24 AM, 12-23)
+  const root = (o: object) => lay({ clawRoots: [{ x0: 200, x1: 400, y: 500, roll: true, ...o }] });
+  root({ from: 'left' })(); root({ trunk: { x0: 250, x1: 330 } })();
+  assert.throws(root({}), /held up by nothing/);
+  assert.throws(lay({ clawRoots: [{ x0: 200, x1: 400, y: 100, roll: true, from: 'both' }] }), /arches down at its ends onto nothing/);
+  assert.throws(root({ from: 'left', round: 'left' }), /cannot both arch down and be round/);
 });
 test('is he hanging still: seconds of it, 0 while he creeps, unset on top, going round, and let go', () => each((_s, _k, T, r) => {
   r.stand(T.a.x0 + 80, T.a.y); r.frame({}); assert.equal(r.p.clawStill, undefined);
