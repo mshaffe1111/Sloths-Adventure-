@@ -1,0 +1,75 @@
+6-2 at fb3dcacf5488652dfe4afad11134b7f39592322d (beat 8's three wet roots), Normal, layout 1, written 5:12 PM ET.
+ONE WHO KNOWS IT, tries a run, all hearts, sure / ordinary / child: 0.4 / 0.5 / 1.7. = the V, his rings seen as late as the hand sees them 0.37 / 0.48 / 1.45 (60 plays each) + leaps 0 / 0 / 0.22. Beat 8's three roots, x 14,928 to 16,358: 0.07 / 0 / 0.53 of it.
+ONE WHO TAKES WHERE HE STANDS FOR DRY on those three roots and lets no ring move him (24 plays each): 4.1 / 0.2 / 4.2 there. He does it every time again; nobody learns in it.
+NOT MEASURED: how often a child reads the wrong side as dry. The bots go by the rings, never by the flower.
+
+x 460-600 y 734 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 1320-1460 y 666 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 2110-2240 y 640 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 2780-3388 y 734 (3)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 3548-3664 y 704 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 3994-4126 y 730 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 4326-4494 y 730 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 4724-4856 y 734 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 5166-5298 y 780 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 5498-6180 y 774 (2)    0 (0/0) |   0 (0/0) |  18 (18/0)   x5661>6180:54
+x 6430-6562 y 734 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 8000-8923 y 628 (3)    0 (0/0) |   0 (0/0, lost 5) |   0 (0/0, lost 20)   x8778>8923:61
+x 9238-9378 y 608 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 10008-10350 y 628 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 10580-10700 y 676 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 11000-11140 y 628 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 11810-11940 y 628 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 12670-13050 y 628 (2)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 13330-13462 y 734 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 13632-13778 y 780 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 13938-14076 y 774 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 14266-14633 y 780 (2)    0 (0/0) |   0 (0/0, lost 4) |   0 (0/0, lost 3)   x14453>14633:9
+x 16338-16476 y 776 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 16746-16886 y 710 (1)    0 (0/0) |   0 (0/0, lost 4) |   0 (0/0)   
+x 17456-17582 y 628 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 18822-18952 y 778 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+
+62z-own {'expert': 12, 'adult': 12, 'kid': 12, 'child': 12} tries {'expert': 0.08, 'adult': 0.0, 'kid': 0.0, 'child': 0.25} warnings {'expert': 0.0, 'adult': 0.0, 'kid': 0.0, 'child': 0.0} put past {'expert': 0, 'adult': 0, 'kid': 0, 'child': 0}
+   (12000, 'soft fall, set back') [0.0, 0.0, 0.0, 0.08]
+   (15000, 'soft fall, set back') [0.08, 0.0, 0.0, 0.17]
+62z-eye {'expert': 60, 'adult': 60, 'child': 60} tries {'expert': 0.37, 'adult': 0.48, 'child': 1.45} warnings {'expert': 23.3, 'adult': 20.2, 'child': 35.4} put past {'expert': 0, 'adult': 0, 'child': 0}
+   (4500, 'soft fall, set back') [0.03, 0.0, 0.0]
+   (5000, 'soft fall, set back') [0.0, 0.0, 0.02]
+   (5500, 'soft fall, set back') [0.02, 0.0, 0.0]
+   (6000, 'soft fall, set back') [0.03, 0.0, 0.02]
+   (7500, 'soft fall, set back') [0.0, 0.0, 0.05]
+   (9500, 'soft fall, set back') [0.05, 0.03, 0.02]
+   (10000, 'soft fall, set back') [0.02, 0.05, 0.12]
+   (11500, 'soft fall, set back') [0.05, 0.12, 0.1]
+   (12000, 'soft fall, set back') [0.0, 0.02, 0.05]
+   (12500, 'soft fall, set back') [0.02, 0.08, 0.07]
+   (13500, 'soft fall, set back') [0.0, 0.0, 0.02]
+   (15000, 'soft fall, set back') [0.07, 0.0, 0.22]
+   (15500, 'soft fall, set back') [0.02, 0.0, 0.15]
+   (16000, 'soft fall, set back') [0.0, 0.0, 0.1]
+   (16500, 'soft fall, set back') [0.0, 0.0, 0.07]
+   (17000, 'soft fall, set back') [0.02, 0.07, 0.02]
+   (17500, 'soft fall, set back') [0.0, 0.0, 0.02]
+   (18000, 'soft fall, set back') [0.03, 0.05, 0.22]
+   (18500, 'soft fall, set back') [0.02, 0.07, 0.22]
+62z-dry {'expert': 24, 'adult': 24, 'child': 24} tries {'expert': 4.33, 'adult': 0.71, 'child': 5.04} warnings {'expert': 21.1, 'adult': 18.0, 'child': 29.8} put past {'expert': 3, 'adult': 1, 'child': 1}
+   (7500, 'soft fall, set back') [0.0, 0.0, 0.04]
+   (9500, 'soft fall, set back') [0.08, 0.08, 0.0]
+   (10000, 'soft fall, set back') [0.04, 0.08, 0.12]
+   (11500, 'soft fall, set back') [0.0, 0.12, 0.08]
+   (12000, 'soft fall, set back') [0.0, 0.0, 0.08]
+   (12500, 'soft fall, set back') [0.0, 0.08, 0.04]
+   (15000, 'fall (water)') [0.0, 0.0, 0.04]
+   (15000, 'soft fall, set back') [0.58, 0.0, 0.67]
+   (15500, 'fall (water)') [0.0, 0.0, 0.08]
+   (15500, 'soft fall, set back') [0.29, 0.0, 1.29]
+   (16000, 'fall (water)') [0.67, 0.0, 0.29]
+   (16000, 'fall (water), PUT PAST: the bot could no') [0.04, 0.0, 0.04]
+   (16000, 'soft fall, set back') [2.42, 0.08, 1.75]
+   (16000, 'soft fall, set back, PUT PAST: the bot c') [0.17, 0.08, 0.04]
+   (17000, 'soft fall, set back') [0.04, 0.0, 0.08]
+   (17500, 'soft fall, set back') [0.0, 0.04, 0.0]
+   (18000, 'soft fall, set back') [0.0, 0.08, 0.21]
+   (18500, 'fall (water)') [0.0, 0.0, 0.04]
+   (18500, 'soft fall, set back') [0.0, 0.04, 0.12]
