@@ -213,7 +213,7 @@ export class GolemPiece extends CopyHandPiece {
     const F = this.room.floor, { h, half } = RUNE.wave;
     ctx.save();
     ctx.fillStyle = C.wave;
-    for (const w of this.fight.waves) { ctx.globalAlpha = w.free ? 0.6 : 1; ctx.beginPath(); ctx.moveTo(w.x - half, F); ctx.quadraticCurveTo(w.x + w.d * 4, F - h * 2.1, w.x + half, F); ctx.fill(); }
+    for (const w of this.fight.waves) { const k = 1 - 0.75 * Math.max(0, w.wait) / RUNE.wave.swells; ctx.globalAlpha = w.free ? 0.6 : 1; ctx.beginPath(); ctx.moveTo(w.x - half, F); ctx.quadraticCurveTo(w.x + w.d * 4 * k, F - h * 2.1 * k, w.x + half, F); ctx.fill(); }
     if (this.sweep !== null) { const x = this.sweep, H = RUNE.sweep.h; ctx.globalAlpha = 0.85; ctx.beginPath(); ctx.moveTo(x - 60, F); ctx.quadraticCurveTo(x - 6, F - H * 2.2, x + 34, F - 8); ctx.lineTo(x + 40, F); ctx.fill(); }
     ctx.fillStyle = C.bits;
     for (const b of this.bits) { ctx.globalAlpha = Math.min(1, b.t * 2); ctx.beginPath(); ctx.arc(b.x, b.y, 4.5, 0, 7); ctx.fill(); }

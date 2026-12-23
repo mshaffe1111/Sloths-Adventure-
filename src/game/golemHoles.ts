@@ -4,6 +4,8 @@
  * three places to knock on (Easy two), under every other slab. THROUGH A HOLE HE REACHES THAT COLUMN AND ONE TO EACH SIDE, where the light falls; in the dark he only knocks on the slab from
  * above, politely. A slab that lies on a place covers it: one knock more. The first hole is free and cannot be missed. Pure of drawing and of the engine.
  */
+import { RUNE } from './golemFight.ts';
+
 export const HOLES = {
   n: 5, places: { normal: [0, 2, 4], easy: [0, 4] },
   /** he knocks on a place from no farther than this off its middle; a landing takes in whoever is this near (px) */
@@ -25,6 +27,9 @@ export class GolemHoles {
   /** the first hole is there: hearts can be lost */
   open = false;
   done = false;
+  /** a slab has come down on him once: that one was for nothing, as everything is the first time it comes */
+  private met = false;
+  private last = { x: NaN, n: 0 };
   /** when a fist last came down on each place (s) */
   private fist: number[] = Array(HOLES.n).fill(-Infinity);
   readonly count = { hearts: 0, free: 0, tocks: 0 };
@@ -47,14 +52,20 @@ export class GolemHoles {
       if (q.t > 0) continue;
       this.lying[q.i] = true;
       out.push({ what: 'lies', i: q.i });
-      if (him.down && !him.safe && Math.abs(him.x - this.mid(q.i)) < this.row.w / 2 + 4) this.hurts(this.mid(q.i), q.free, 'slab', out);
+      if (him.down && !him.safe && Math.abs(him.x - this.mid(q.i)) < this.row.w / 2 + 4) { this.hurts(this.mid(q.i), q.free || !this.met, 'slab', out); this.met = true; }
     }
     this.falling = this.falling.filter((q) => q.t > 0);
     return out;
   }
   private lands(q: HoleLanded, out: HoleEvent[]) {
     const i = this.at(q.x), first = !this.open;
-    if (q.hit) this.hurts(q.x, first, 'hand', out);
+    // (hit twice running in one place, the third time he stops short for nothing, as at the first ring)
+    if (q.hit) {
+      this.last = Math.abs(q.x - this.last.x) < RUNE.same ? { x: q.x, n: this.last.n + 1 } : { x: q.x, n: 1 };
+      const spare = !first && this.last.n > RUNE.mercy;
+      if (spare) this.last = { x: NaN, n: 0 };
+      this.hurts(q.x, first || spare, 'hand', out);
+    }
     if (q.k === 'hop') {
       if (!this.whole[i]) return;
       this.whole[i] = false;

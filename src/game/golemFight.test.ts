@@ -7,7 +7,8 @@ import { GolemFight, RUNE, type FightEvent, type Landed } from './golemFight.ts'
 import { RING_ROW, GOLEM_RING_TOY, golemRingLayout } from './direct/golemRingHarness.ts';
 import { chairToy } from './direct/chairsToy.ts';
 import type { GolemPiece } from './pieces/golemPiece.ts';
-import { HANDS, ringPlay } from '../../tools/inspect/golemRing.ts';
+import { GolemHoles, HOLES, type HoleLanded } from './golemHoles.ts';
+import { HANDS, HANDS2, holesPlay, ringPlay } from '../../tools/inspect/golemRing.ts';
 
 const R = RING_ROW, ROW = { side: -1 as const, high: 62, slab: { x0: 566, x1: 714 } }, AT = R.x0 + 34, DT = 1 / 30;
 const punch = (at: number, o: Partial<Landed> = {}): Landed => ({ k: 'punch', x: AT, f: -1, hit: false, did: at - 2, at, ...o });
@@ -95,4 +96,57 @@ test('played: every hand that goes away gets there; no heart before three copies
     if (q.before) assert.ok(q.before.copies >= 3 && q.before.waves >= 1, at);
     if (never === 'knocks' || name === 'knows it') assert.equal(q.hearts, 0, at);
   }
+});
+
+// ── ring two (golemHoles.ts) ──
+const U = R.under, hole = (easy = false) => new GolemHoles(U, easy), AWAY = { x: 0, down: false, safe: false };
+const comes = (H: GolemHoles, q: Partial<HoleLanded> & { k: 'hop' | 'punch'; i: number }, him = AWAY, at = 10) => { const out = H.step(DT, [{ hit: false, down: true, did: at - 2, at, x: H.mid(q.i), ...q }], him); for (let t = 0; t < HOLES.fall + 0.1; t += DT) out.push(...H.step(DT, [], him)); return out.map((e) => e.what); };
+test('ring two: where he hopped the slab goes and lies below; through a hole he reaches that place and one to each side, else he only knocks from above', () => {
+  const H = hole();
+  assert.deepEqual(comes(H, { k: 'punch', i: 2 }), ['tock']);
+  assert.deepEqual(comes(H, { k: 'hop', i: 3, down: false }), ['slab', 'lies']);
+  assert.deepEqual([0, 1, 2, 3, 4].map((i) => H.lit(i)), [false, false, true, true, true]);
+  assert.deepEqual(comes(H, { k: 'punch', i: 2 }, AWAY, 20), ['place']);
+  assert.deepEqual(comes(H, { k: 'punch', i: 4 }, AWAY, 21), ['place']);
+  assert.deepEqual(comes(H, { k: 'hop', i: 0 }, AWAY, 22), ['slab', 'lies'], 'a hop below opens the slab over it');
+  assert.deepEqual(comes(H, { k: 'punch', i: 0 }, AWAY, 25), ['bits'], 'a slab over a place costs one knock');
+  assert.deepEqual(comes(H, { k: 'punch', i: 0 }, AWAY, 28), ['place', 'done']);
+});
+test('ring two: nothing costs a heart the first time it comes: the first hole, the first slab on him; and the third hit running in one place', () => {
+  const H = hole(), hurts = (q: Parameters<typeof comes>[1], him = AWAY, at = 10) => { const was = { ...H.count }; comes(H, q, him, at); return [H.count.hearts - was.hearts, H.count.free - was.free]; };
+  assert.deepEqual(hurts({ k: 'hop', i: 3, down: false, hit: true }), [0, 1], 'the first hop');
+  assert.deepEqual(hurts({ k: 'hop', i: 1 }, { x: H.mid(1), down: true, safe: false }), [0, 1], 'the first slab that comes down on him');
+  assert.deepEqual(hurts({ k: 'hop', i: 0 }, { x: H.mid(0), down: true, safe: false }), [1, 0], 'the next');
+  assert.deepEqual([20, 30, 40, 50].map((at) => hurts({ k: 'punch', i: 2, hit: true }, AWAY, at)), [[1, 0], [1, 0], [0, 1], [1, 0]]);
+});
+test('ring two: from every floor he can have made there is a way out, by hops and knocks alone', () => {
+  for (const easy of [false, true]) for (let holes = 0; holes < 32; holes++) for (let lies = 0; lies < 32; lies++) {
+    if (lies & ~holes) continue;
+    const H = hole(easy);
+    for (let i = 0; i < 5; i++) { H.whole[i] = !(holes >> i & 1); H.lying[i] = !!(lies >> i & 1); }
+    H.open = holes > 0;
+    let at = 10;
+    for (let k = 0; k < 12 && !H.done; k++) { const i = H.places.find((q) => !H.broken[q])!; comes(H, H.lit(i) ? { k: 'punch', i } : { k: 'hop', i: i ? i - 1 : 1 }, AWAY, at += 5); }
+    assert.ok(H.done, `${easy ? 'Easy' : 'Normal'}, holes ${holes.toString(2)}, lying ${lies.toString(2)}`);
+  }
+});
+test('ring two, played: the big wave sets him down by its flag; every hand that goes away gets there; who does nothing is never touched', () => {
+  for (const s of ['normal', 'easy'] as const) for (const name of ['knows it', 'ordinary', 'child', 'does nothing']) for (const seed of [1, 2]) {
+    const never = HANDS2[name].never, q = holesPlay(name, s, seed, never ? 15 : 120), at = `${s}, ${name}, ${seed}: ${q.told}`;
+    assert.equal(q.home, !never, at);
+    if (never || name === 'knows it') assert.equal(q.hearts, 0, at);
+    if (q.before) assert.ok(q.before.copies >= 2, at);
+  }
+});
+test('in the engine: a hole is a hole: he goes down it, walking or falling, and lands below', () => {
+  const r = chairToy(GOLEM_RING_TOY, golemRingLayout, 'normal'), g = (r.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((q) => q.kind === 'copyHand') as GolemPiece, H = g.holes!;
+  g.fight.awake = true; g.fight.part = 'broken';
+  for (let i = 0; i < 130; i++) r.frame({});
+  assert.equal(g.fight.part, 'two');
+  assert.ok(Math.abs(r.p.x - (U.heap.x1 + 22)) < 3, `set down at ${r.p.x}`);
+  H.whole[2] = false; H.open = true; for (const q of r.platforms) if (q.type === 'solid' && q.y === R.floor && Math.abs(q.x - (U.x + 2 * U.w)) < 1) q.broken = true;
+  r.p.x = H.mid(3); r.p.y = R.floor;
+  for (let i = 0; i < 40 && r.p.y < R.floor + 60; i++) r.frame({ left: true });
+  for (let i = 0; i < 40; i++) r.frame({});
+  assert.ok(Math.abs(r.p.y - (R.floor + U.deep)) < 1, `he stands ${(r.p.y - R.floor).toFixed(0)} px down`);
 });
