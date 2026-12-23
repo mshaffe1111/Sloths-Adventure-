@@ -15,6 +15,21 @@ const port = Number(process.env.PORT || 5231), dpr = Number(process.env.DPR || 1
 fs.mkdirSync(out, { recursive: true });
 /** each scene: the toy, where he is set down (a neighbour's index in the toy's rows, `dx` off its middle, or the herd's first bank), what he does, and the shots (s after) */
 const SCENES = [
+  { toy: '6-3', name: '1a-start', at: { row: 0, dx: -640, high: 100 }, s: 2, shots: [0.8] },
+  { toy: '6-3', name: '1b-yawn', at: { row: 0, dx: 0 }, s: 6, shots: [0.8, 2.1, 3.3, 4.6] },
+  { toy: '6-3', name: '2a-turtle', at: { row: 1, dx: 0 }, s: 4, shots: [0.8, 2.9] },
+  { toy: '6-3', name: '2b-bough', at: { row: 4, dx: 40, high: 160 }, s: 2, shots: [0.8] },
+  { toy: '6-3', name: '3a-heron', at: { row: 8, dx: 0 }, s: 4, shots: [0.3, 2.6] },
+  { toy: '6-3', name: '3b-down', at: { row: 8, dx: 560, high: 176 }, s: 2, shots: [0.8] },
+  { toy: '6-3', name: '3c-road', at: { row: 12, dx: 0 }, s: 4, shots: [2.6] },
+  { toy: '6-3', name: '3d-prize', at: { row: 12, dx: 660, high: 502 }, s: 2, shots: [0.8] },
+  { toy: '6-3', name: '4a-asleep', at: { row: 13, dx: 0 }, s: 3, shots: [1, 2.6] },
+  { toy: '6-3', name: '4b-yawns', at: { row: 15, dx: 0 }, s: 3, shots: [2.4] },
+  { toy: '6-3', name: '5a-gray', at: { row: 17, dx: 0 }, s: 3, shots: [1.2] },
+  { toy: '6-3', name: '5b-heron', at: { row: 21, dx: 0 }, s: 4, shots: [2.6] },
+  { toy: '6-3', name: '5c-order', at: { row: 23, dx: 0 }, s: 3, shots: [1] },
+  { toy: '6-3', name: '6a-arches', at: { herd: 0 }, s: 14, pilot: true, shots: [0.6, 3.2, 5.5, 8] },
+  { toy: '6-3', name: '6b-ride', at: { row: 28, dx: 0 }, s: 6, shots: [1, 3.4, 5.4] },
   { toy: '6-3', name: 'a-heron', at: { heron: 3 }, s: 5, shots: [0.3, 1.6, 2.6] },
   { toy: '6-3', name: 'b-look', at: { x: 'look' }, s: 3, shots: [1.6] },
   { toy: '6-3', name: 'c-herd', at: { herd: 1 }, s: 44, pilot: true, shots: ['bank', 'first', 'second', 'third', 'hang', 'pass', 'wait', 'dropped', 'calf', 'last', 'in', 'breath', 'over', 'yawns', 'late'] },

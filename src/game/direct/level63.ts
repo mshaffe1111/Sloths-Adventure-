@@ -8,7 +8,7 @@
  *                       broken high road over her, the best petals at its end
  *   4 FOUR ASLEEP       caimans, a fine road: not the end that yawns
  *   5 ALL FOUR          the same ones over gray, in an order he has to read: a miss costs from here on
- *   6 THE LOW ARCHES    clear again: hang, let her go under, drop on the next. Then one long ride over gray, the V alongside
+ *   6 THE LOW ARCHES    clear again: hang, let her go under, drop on the next. Then one long ride over gray
  *   7 THE WATER TREMBLES  up on a heron to a high root, and down to the lip. He may look as long as he likes
  *   8 THE STAMPEDE      it sets off when HE steps on the first back: three hops, an arch, a drop, the calf, two more
  *   9 FIVE YAWNS        her great breath lifts his leaf to a bank no jump reaches; left to right they yawn, and the calf, late
@@ -52,9 +52,10 @@ const PETAL = 34;
  * The bots, 12-23: four backs at 3.4 s and 96 px cost a child nothing, five at 3 s and 104 px about one try
  */
 export const CRUX = {
-  hold: 3, gap: 104,
-  lines: [{ backs: ['manatee', 'turtle', 'manatee', 'calf', 'manatee'], by: 440 }, { backs: ['turtle', 'calf', 'manatee', 'calf', 'manatee'], by: 440 }],
-} as const satisfies { hold: number; gap: number; lines: HerdRow['lines'] };
+  normal: { hold: 3, gap: 104, lines: [{ backs: ['manatee', 'turtle', 'manatee', 'calf', 'manatee'], by: 440 }, { backs: ['turtle', 'calf', 'manatee', 'calf', 'manatee'], by: 440 }] },
+  // (a stroll: longer on each, nearer together, and one small one fewer in each line)
+  easy: { hold: 4.4, gap: 84, lines: [{ backs: ['manatee', 'turtle', 'manatee', 'manatee'], by: 440 }, { backs: ['manatee', 'calf', 'manatee', 'manatee'], by: 440 }] },
+} as const satisfies Record<Setting, Omit<HerdRow, 'x'>>;
 const TAU = Math.PI * 2;
 
 type Pt = { x: number; floor: number };
@@ -100,8 +101,8 @@ function lay63(s: Setting): { layout: DirectLayout; marks: Marks63 } {
   const root = (g: number, width: number, up: number) => { x += E(g); w.roots = [...w.roots!, { x0: x, x1: x + width, up }]; b.petals.push(petal(x - E(g) / 2, up, 104)); x += width; };
   /** a bough over the water on stilts: nothing stands in the air */
   const bough = (x0: number, x1: number, up: number, more: Partial<Floor> = {}): Span => {
-    b.floors.push({ x0, x1, y: SEA - up, style: 'moss_stone', thin: 24, ...more });
-    if (x1 < x + 900 && x0 >= w.x0) w.dress = [...w.dress!, ...(x1 - x0 > 200 ? [0.1, 0.9] : [0.5]).map((k, i) => ({ n: 'stilt' as const, x: Math.round(x0 + (x1 - x0) * k), b: SEA - up + 14, w: 16, foot: SEA + 26, v: (i % 2) as 0 | 1 }))];
+    b.floors.push({ x0, x1, y: SEA - up, style: up < 200 ? 'moss_stone' : 'branch', thin: 24, ...more });
+    if (up < 200) w.dress = [...w.dress!, ...(x1 - x0 > 200 ? [0.1, 0.9] : [0.5]).map((k, i) => ({ n: 'stilt' as const, x: Math.round(x0 + (x1 - x0) * k), b: SEA - up + 14, w: 16, foot: SEA + 26, v: (i % 2) as 0 | 1 }))];
     return { x0, x1, up };
   };
   /** the neighbours, one after another; a petal at the top of the hop to each */
@@ -138,10 +139,10 @@ function lay63(s: Setting): { layout: DirectLayout; marks: Marks63 } {
   bank(410, 100, { flag: 230, p: [366] });
   bank(250, 62, { p: [120] });
   water('clear');
-  const [first] = backs({ who: 'manatee', g: 70, by: 430, ride: true });
-  say(first.x, LINES_63.rock, { story: 'Pokey', on: YAWNED });
+  const [first] = backs({ who: 'manatee', g: 70, by: 430, ride: true, speed: 80 });
+  say(first.x, LINES_63.rock, { story: 'Pokey', on: YAWNED, passX: x + 300 });
   x += E(76); shore();
-  say(x + 30, LINES_63.yawn, { on: YAWNED });
+  say(x + 30, LINES_63.yawn, { on: YAWNED, passX: x + 760 });
   bank(270, 64, { p: [60, 150] }); bank(210, 112, { p: [100] });
 
   // 2 TURTLES, wet: each holds him a little less, each hop is a little wider
@@ -177,7 +178,7 @@ function lay63(s: Setting): { layout: DirectLayout; marks: Marks63 } {
   // (the road goes on over her ledge: he jumps off her head under it with room to spare, and from the ledge no double jump reaches it: only the road leads on)
   { const L = herons[herons.length - 1].ledge; hi.push(bough(L.x0 - 60, L.x0 + 44, 460), bough(L.x0 + 44 + E(160), L.x0 + 154 + E(160), 472, easy ? {} : { crumble: true }), bough(L.x0 + 154 + E(345), L.x0 + 324 + E(345), 502)); }
   for (const [i, q] of hi.entries()) if (i > 0 && i < hi.length - 1) b.petals.push(petal((q.x0 + q.x1) / 2, q.up));
-  { const q = hi[hi.length - 1], cx = (q.x0 + q.x1) / 2; for (let i = 0; i < 10; i++) b.petals.push(petal(cx + 74 * Math.cos((i * TAU) / 10), q.up, 104 + 70 * Math.sin((i * TAU) / 10))); b.hearts.push({ x: Math.round(cx), floor: SEA - q.up - 70 }); }
+  { const q = hi[hi.length - 1], cx = (q.x0 + q.x1) / 2; for (let i = 0; i < 8; i++) b.petals.push(petal(cx + 62 * Math.cos((i * TAU) / 8), q.up, 90 + 58 * Math.sin((i * TAU) / 8))); b.hearts.push({ x: Math.round(cx), floor: SEA - q.up - 56 }); }
 
   // 4 FOUR ASLEEP: one never stirs, one yawns toward him, one yawns once he is on it, one at its far end as he comes
   beat('4 four asleep');
@@ -211,13 +212,13 @@ function lay63(s: Setting): { layout: DirectLayout; marks: Marks63 } {
   const low = herd({ lines: [{ backs: ['manatee'], by: 330 }, { backs: ['manatee', 'calf'], by: 260 }, { backs: ['manatee'], by: 300 }] });
   shore();
   say(low.plan.lines[0].at[0] - 60, LINES_63.arch, { story: undefined, teach: true, passX: Math.round(low.plan.arches[0].x1), unless: 'on:arch' });
-  for (const c of low.plan.arches) for (const d of [-80, 0, 80]) b.petals.push(petal(c.mid + d, 0, 96));
+  for (const c of low.plan.arches) b.petals.push(petal(c.x1 - 24, 0, 96));
   bank(200, 66, { flag: 80 }); bank(180, 120, { p: [90] }); bank(150, 66);
   water('gray');
-  const [ride] = backs({ who: 'manatee', g: 70, by: 470, ride: true, id: 'manatee' });
-  for (const k of [0.3, 0.42, 0.54, 0.75, 0.87, 0.99]) b.petals.push(petal(ride.x + 470 * k + 20, WHO.manatee.up, 128));
+  const [ride] = backs({ who: 'manatee', g: 70, by: 370, ride: true, speed: 70, id: 'manatee' }); // (slow, so a hop for a petal comes down on her)
+  for (const [k, u] of [[0.28, 96], [0.39, 136], [0.5, 96], [0.74, 96], [0.85, 136], [0.96, 96]]) b.petals.push(petal(ride.x + 370 * k + 40, WHO.manatee.up, u));
   x += E(76); shore();
-  bank(220, 66, { flag: 80, heart: 160 });
+  bank(220, 66, { flag: 80 });
 
   // 7 THE WATER TREMBLES. Up to look, a hop, and down to the lip
   beat('7 the water trembles');
@@ -234,12 +235,13 @@ function lay63(s: Setting): { layout: DirectLayout; marks: Marks63 } {
   // 8 THE STAMPEDE. It sets off when he steps on the first of them
   beat('8 the stampede');
   const lip = x;
-  // (it goes as he steps on the second of them: nothing to read while he hops)
-  beats[6].says!.push({ x: runAt, text: LINES_63.run, story: 'Dot', on: 'herd:near', passX: lip + 200 });
+  // (it goes as his feet touch the first of them: nothing to read while he hops)
+  beats[6].says!.push({ x: runAt, text: LINES_63.run, story: 'Dot', on: 'herd:near', passX: lip + 20 });
   water('gray');
-  const crux = herd({ hold: CRUX.hold, gap: CRUX.gap, lines: CRUX.lines, breath: HIGH.breath, goodbye: ['manatee', 'turtle', 'manatee', 'turtle', 'manatee', 'calf'] });
+  const crux = herd({ ...CRUX[s], breath: HIGH.breath, goodbye: ['manatee', 'turtle', 'manatee', 'turtle', 'manatee', 'calf'] });
   shore();
-  for (const c of crux.plan.arches) for (const d of [-80, 0, 80]) b.petals.push(petal(c.mid + d, 0, 96));
+  // (one petal, at its far end: a row under it drew him down off the root into the foam; the lead, 12-23)
+  for (const c of crux.plan.arches) b.petals.push(petal(c.x1 - 24, 0, 96));
   for (const [d, u] of [[60, 180], [30, 240], [-10, 290]]) b.petals.push(petal(x - crux.plan.gap - d, 0, u));
   say(lip, LINES_63.breath, { story: undefined, warn: true, on: BREATHES, unless: LIFTED });
 
