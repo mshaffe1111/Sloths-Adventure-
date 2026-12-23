@@ -25,7 +25,7 @@ Stands on `w7-5-shared.md` (SCOUT-W7, accepted) and `w7-words.md`. It takes the 
 | 4a | 0:17 | 500 px | Two, 175 px apart, both feet in one upright picture: one dusty, one clean. The clean one opens his eyes. The moss goes up: bald, and a white flower. "Good afternoon. Don't get up." **The laugh, at about 0:21** | who is awake |
 | 4b | 0:22 | 1,450 px, one cracked tile, 90 px, half way; three sleepers, all dusty, all looking toward the far door | The narrator, 7.5 s: "Every statue faces the temple, waiting for someone to finish a sentence." Nobody has to knock here. Whoever does gets a present each time, and has learned "dusty sleeps" three times over. The tile is safe at a run. The line's last 2.4 s stand over the first 700 px of beat 5, where nothing may be asked yet | the way they look |
 | **5** | 0:28 to 1:46 | three rooms, a flag after each | **OPEN: Matt's pick** | |
-| 6 | 1:46 | 700 px to the sill, the last cracked run in it | The three come along behind him, half a second late. At 700 px he is 1.7 s ahead of the first at the sill, inside the 3 s allowed | |
+| 6 | 1:46 | 700 px to the sill, **one** cracked tile in it, 90 px, 300 px before the sill; two petals just past it | The three come along behind him, half a second late, and cross the tile one at a time. He waits 2.8 s for them beyond it, 3.4 if he ran over it; the petals are for that time | |
 | 7 | 1:58 | four steps that **turn back over the hall**, 240 px up in all | They stop at the sill. He climbs, and climbing he looks back the way he came, so all three stand in his picture. As he comes to the top, a breath after the sill: three mosses up, the flower first (ruled) | |
 | 8 | 2:04 | the door at the top, a face | He knocks. A breath. It opens, and the word on the wall behind it lights: FLOOR, the one he spelled with his feet. Then the built halfway scene; the statue that says nothing has thick dust on its feet | |
 
@@ -60,14 +60,15 @@ Beats 1 to 4: 1 / 0, all of it on the cracks. Beat 6: 1 / 0 to 1. Beat 5 carries
 
 **For 7-8 and 7-9** (SCOUT-W7): the one with the white flower is the first he meets awake, in beat 4a. The moss goes up only as a greeting there and as the goodbye in beat 7, nowhere between.
 
-## Held against the built hall (toy 7-95 on World 7's base fa69c7ebd, played by script, no thumb)
+## Held against the built hall (toy 7-95 at 27e77de2b, ONE AT A TIME; played by script on the engine, no thumb)
 | Asked | Answer |
 |---|---|
 | My first plan had three cracked tiles in one run | **Cannot be laid:** the hall's check wants 110 px of sound floor between two. Now 120 |
-| The cracks stood after the greeting | **Wrong order.** He who wakes never hops. If he comes along (Matt's first idea), every tile Pokey runs over is gone before he gets there, and he stands about 2.5 s at each until it is whole. So the cracks come first, with nobody behind Pokey. It holds for all three ideas |
-| Three friends over one tile, Pokey hops it | 110 px: 1.06 s of the 1.1. They made it in the play, with nothing to spare. **90 px: 0.96. No tile over 90 px where three follow** (beat 6) |
-| The greeting, if he waits for all of it | 3.9 s on Normal; **4.4 on Easy, over the 4 s limit.** He is free to go when the moss is up, at 3.3. To be cured on Easy: the moss 0.4 s shorter |
-| In the toy, at the door for two | Whoever ran over the tiles stands 8 s or more at the door, waiting. If Matt picks this idea, that is the first thing to cure |
+| The cracks stood after the greeting | **Wrong order** (SCOUT-W7 agrees). He who wakes never hops: at a tile Pokey ran over he has to wait until it is whole. So the cracks come first, with nobody behind Pokey. It holds for all three ideas |
+| Beat 6: three friends over one tile | 90 px: 2.8 s with the thumb still if he hops it, 3.4 if he runs over it. 110 px: 3.1 and 3.6. Nobody goes down |
+| Beat 6: three friends over two or three tiles | 3.1 to 3.2 s if he stops after each; **4.5 to 8.7 s if he doesn't,** and with three tiles two of them go down. So one tile, no more |
+| The greeting, if he waits for all of it | 3.9 s on Normal; **4.4 on Easy, over the 4 s limit.** The moss 0.4 s sooner there (SCOUT-W7 agrees; the lead to rule) |
+| At the door for two | At most 4.0 s now for whoever runs. The toy's child still stands 5.9 s at a tile, waiting for one who went down |
 
 **To rule when Matt has picked:** what lies under a tile. In the toy it is soft sand: no heart, and a ramp out, because the friends must come back. In beat 3 I want a hole that costs a heart. Then the two must look different at a glance: pale sand close under the one, dark under the other.
 
