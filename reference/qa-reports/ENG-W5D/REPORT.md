@@ -205,3 +205,28 @@ read from the wrong view. Now: two whole runs of 5-2 sideways, both settings, 41
 
 **Read again with the cured tool** (floorsee-1223.txt), 4-9 and 5-1 to 5-4, both settings, both shapes: 0 RED, 6 LOOK (0.47 to 0.58). The lowest, 5-4 upright x 6,777, opened: a drawn bough,
 green on dim flowers; it could stand off better. NOT judged by it: 43 of 5-4's stretches are shut at the start (singing leaves). NOT run: other stages.
+
+## 12-23, the day: what shipped to the joiner, and three checks (9:45 AM ET)
+
+| what | code | proof |
+|---|---|---|
+| "Touch the door!" only on the door's own floor (30 px) | dc61d885f52ddf85a52be85f733d5891cf1b4114 | 324 tests, 4 red known before it; lock, 2 layouts, 102 of 102 the same |
+| A limb floor drawn with no backdrop behind it, in its place's light | 509c91e865ae6751cc8b5f902104e8e65a82332e | 20 of 20; red on the old code |
+| World 5: a flick beside a narrow top lands on it | 33b6c0d81b59fdd70c9d233485aa54cdf8b726cf | 4 of 4, 32 flicks on both settings; lock 102 of 102. NOT run: the whole suite, a bot's play of 5-2 |
+| waysee: can he see where he goes next | f98ac186a965548b822246d6d6d9db124aa1b3ca | 5-5 to 5-9: 0 RED; 4-9: 2 blind glides (x 27,908 and 29,629), given to DIRECT-58 |
+| floorsee --false: a bank painted behind that reads as ground | a5c8d4d2212b4a8ffc1259ac4f80b468e3f3acc5 | red on every place the lead or a stranger fell for that I could find again (false-1223/list.txt); none on 5-8's night mist |
+
+**floorsee did not look where play looks: four causes, all in my tool, all cured in a5c8d4d2.** Every "0 RED" from it before that commit is unproven, on every level.
+1. The place's light follows him as he walks; set down there, he was judged in the level's START light.
+2. What the view is asked to hold is asked in the stage's own step, which stands still here: the first card's zoom stuck, and upright the view never opened to the landing across.
+   Against play itself (12 floors each of 5-4 and 5-5 upright, 5-6 sideways): 5-6 the same; upright 22 of 24 the same, the other two a floor that crumbles and a landing that moves.
+3. He was lifted 4,000 px out of the picture; the drop's mist lies by where he stands. Now he is hidden and left standing.
+4. The mist eases by the game's clock, which stood still. Now it has settled before the picture.
+A piece's own frame is still not asked for (it would mean stepping the piece): a spot where a piece moves the view can still read otherwise.
+
+**5-4's bough at x 6,777: not changed.** Its 0.47 came from cause 2. In play's own view it stands clear of its flowers, facing either way.
+
+**--false, its limits.** RED: an edge on 0.45 of a crossing and 180 px unbroken, with moss, earth or wood under it, from 45 px over his feet to 90 under. A bank a leap higher is LOOK at most (5-6 upright
+is real by eye; 5-1's treetops score the same). A lone short hop is not counted. Its bars were set on 5-5, 5-6, 5-8 and 5-9: a new light or a new backdrop wants an eye on its stills first.
+
+**Learned.** A tool that makes a picture is checked against the game first, spot by spot, before anything it says is passed on. Three times today a stranger's or the lead's eye found what it had passed.
