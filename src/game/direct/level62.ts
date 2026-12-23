@@ -63,7 +63,7 @@ export function build62(s: Setting, from = 1, to = 10): { layout: DirectLayout; 
     // (Easy: its gaps are shorter, so a double jump flies past a short root: none is under 210 there)
     const x0 = x + gap(g), at = [x0, x0 + (easy ? Math.max(w, 210) : w)] as const;
     // (off a claw's root he drops to it: the petal is over where he lands, clear of the knob)
-    if (b.clawRoots?.some((q) => q.x1 === x)) petal(x0 + 70, up, 60); else if (!bare) arc(x, x0, up);
+    if (bare) { /* none here */ } else if (b.clawRoots?.some((q) => q.x1 === x)) petal(x0 + 70, up, 60); else arc(x, x0, up);
     gray!.roots.push({ x0, x1: at[1], up }); x = at[1]; b.x1 = x;
     if (name) marks.roots[name] = at;
     return at;
@@ -128,7 +128,7 @@ export function build62(s: Setting, from = 1, to = 10): { layout: DirectLayout; 
     beat('4 the mud half');
     const f = bank(280, 66); flag(f[0] + 110, 66); petal(f[0] + 210, 66);
     open();
-    const half = root(82, 360, 20, 'half'); petal(half[0] + 290, 20);
+    const half = root(82, 360, 20, 'half'); petal(half[0] + 70, 20); petal(half[0] + 290, 20);
     const bare = root(82, 250, 26, 'bare');
     root(88, 110, DRY);
     // (the third: mud under its last strides only, so he crosses the wet part between two pokes)
@@ -179,7 +179,7 @@ export function build62(s: Setting, from = 1, to = 10): { layout: DirectLayout; 
     for (const [dx, up] of [[-124, 40], [-74, 88], [0, 102], [74, 88], [124, 40]]) petal(x0 + 740 + dx, WET, up);
     gray!.v = { fruit: [{ x: marks.fruit.at(-1)!, up: 90 }], eat: 7, mud: [{ x0: x0 + 620, x1: x0 + 880 }] };
     petal(under[0] + 110, SHORT - 124, 46);
-    x = under[1]; const r = root(80, 160, 66); flag(r[0] + 50, 66); shut(90, 66);
+    x = under[1]; const r = root(80, 160, 66, undefined, true); flag(r[0] + 50, 66); shut(90, 66);
   }
 
   if (on(8)) {
