@@ -17,6 +17,8 @@ export interface WheelRow {
   pipe?: ReadonlyArray<readonly [number, number]>;
   /** where the picture comes to rest: the middle of what changes. Unset: the pipe's end */
   shows?: { x: number; y: number };
+  /** a second place it changed, farther on: the picture goes on there from the first and rests on it for the look's last `hold` s, all inside LOOK.most */
+  then?: { x: number; y: number };
 }
 export interface WheelLaid extends WheelRow { /** its post's floor id: what he pushes against */ post: number }
 
@@ -29,18 +31,18 @@ export const WHEEL = {
   spin: 1.6,
 } as const;
 /** the picture's run (s) along the pipe: at `speed` px/s, between `least` and `far`; on what changed; home. Never over `most` in all (the lead, 12-23) */
-export const LOOK = { speed: 1500, least: 0.7, far: 1.3, hold: 0.7, back: 0.5, most: 2.5 } as const;
+export const LOOK = { speed: 1500, least: 0.7, far: 1.3, hold: 0.7, back: 0.5, most: 2.5, /** with a second place: how long on the first, how long on to it (s), and how far that may be (px) */ stay: 0.2, on: 0.4, on2: 1600 } as const;
 /** how long a wheel's water and its picture take along its pipe (s) */
 export function pipeTime(w: WheelRow): number {
   let len = 0;
   const p = w.pipe ?? [];
   for (let i = 1; i < p.length; i++) len += Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]);
-  return Math.max(LOOK.least, Math.min(LOOK.far, len / LOOK.speed));
+  return w.then ? LOOK.least : Math.max(LOOK.least, Math.min(LOOK.far, len / LOOK.speed));
 }
 /** the look a wheel's turning gives: along its pipe to what it changed (lookAlong.ts); null: it has no pipe */
 export function wheelLook(w: WheelRow): TravelRow | null {
   if (!w.pipe?.length) return null;
-  return { path: [...w.pipe, ...(w.shows ? [[w.shows.x, w.shows.y] as const] : [])], go: pipeTime(w), hold: LOOK.hold, back: LOOK.back, runs: true };
+  return { path: [...w.pipe, ...(w.shows ? [[w.shows.x, w.shows.y] as const] : [])], go: pipeTime(w), hold: LOOK.hold, back: LOOK.back, ...(w.then ? { then: { at: [w.then.x, w.then.y] as const, stay: LOOK.stay, on: LOOK.on } } : {}), runs: true };
 }
 
 /** what is wrong with a stage's wheels, in words (direct/lay.ts throws them); `used`: the wheels a tide or a line waits on */
@@ -57,6 +59,12 @@ export function wheelFaults(rows: readonly WheelLaid[], platforms: readonly Plat
     if (w.pipe && w.pipe.length < 2) bad.push(`${name}: a pipe is two points or more`);
     if (w.pipe && Math.hypot(w.pipe[0][0] - w.x, w.pipe[0][1] - w.floor) > 220) bad.push(`${name}: its pipe starts ${Math.round(Math.hypot(w.pipe[0][0] - w.x, w.pipe[0][1] - w.floor))} px from it: under 220, or nobody sees that it is its own`);
     if (w.shows && !w.pipe) bad.push(`${name} shows a place and has no pipe to follow there`);
+    if (w.then) {
+      const at = w.shows ? [w.shows.x, w.shows.y] : w.pipe?.[w.pipe.length - 1], far = at ? Math.hypot(w.then.x - at[0], w.then.y - at[1]) : 0;
+      if (!at) bad.push(`${name} shows a second place and no first`);
+      else if (far > LOOK.on2) bad.push(`${name}: its second place is ${Math.round(far)} px on from the first: at most ${LOOK.on2}, or nobody sees where the picture went`);
+      if (w.then.x < 0 || w.then.y < 0 || w.then.x > world.width || w.then.y > world.height) bad.push(`${name}: its second place is out of the world`);
+    }
   });
   return bad;
 }

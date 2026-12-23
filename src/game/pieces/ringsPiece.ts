@@ -14,8 +14,10 @@ import { follows, GONE, grayAt, highOf, HIM, placesOf, RINGS, RINGS_HELP, RINGS_
 const READS = 560;
 
 /** one place now: where, the water's top there, how long since its rings began (s; under 0: it has not), what it does */
-export interface RingsNow { row: RingsRow; x: number; y: number; since: number; phase: RingsPhase; u: number; top: number; /** its rings' room, a side (px) */ room: number; t: RingsTimes; /** this turn of it is called off (a light fell there while it rang), and its own clock, called off or not */ held: boolean; raw: number }
+export interface RingsNow { /** [ENG-W6TIDE] its water; and how long it has been looking up at him from under a sea that has covered it (s; NaN: not yet) */ w?: OpenWaterRow; look: number; row: RingsRow; x: number; y: number; since: number; phase: RingsPhase; u: number; top: number; /** its rings' room, a side (px) */ room: number; t: RingsTimes; /** this turn of it is called off (a light fell there while it rang), and its own clock, called off or not */ held: boolean; raw: number }
 
+/** [ENG-W6TIDE] what lives in a puddle the sea has covered: he is this near (px) and it looks up at him, so long, and is so long about going (s) */
+const LOOKS = { near: 260, up: 1.4, off: 0.5 } as const;
 /** a fall this near what comes up (px, past its own side and his) is its doing: he hurried by it, or shied from it */
 const HELP = 60;
 export class RingsPiece implements StagePiece {
@@ -36,7 +38,7 @@ export class RingsPiece implements StagePiece {
     this.clock = this.rows.map(() => NaN);
     this.mine = this.rows.map((row) => {
       const t = ringsTimes(row, easy), half = RISERS[row.up].half;
-      const at = (x: number): RingsNow => { const w = grayAt(this.water, x, half); return { row, x, y: w?.y ?? 0, since: -1, phase: 'quiet', u: 0, top: 0, room: w ? Math.max(26, Math.min(x - w.x0, w.x1 - x) - 2) : 60, t, held: false, raw: -1 }; };
+      const at = (x: number): RingsNow => { const w = grayAt(this.water, x, half); return { w, look: NaN, row, x, y: w?.y ?? 0, since: -1, phase: 'quiet', u: 0, top: 0, room: w ? Math.max(26, Math.min(x - w.x0, w.x1 - x) - 2) : 60, t, held: false, raw: -1 }; };
       const all = follows(row) ? [{ ...at(row.x0!), x: NaN }] : placesOf(row).map(at);
       this.now.push(...all);
       return all;
@@ -44,13 +46,18 @@ export class RingsPiece implements StagePiece {
     warmRings(this.rows.map((r) => r.up));
   }
 
+  /** [ENG-W6TIDE] the sea has come over the water it lives in (tide.ts: that gray is gone): nothing rings, rises or bites there any more */
+  private under(q: RingsNow): boolean { return !!q.w && !(q.x >= q.w.x0 && q.x <= q.w.x1); }
   step(dt: number, host: PieceHost) {
     const p = host.player;
     this.px = p.x; this.py = p.y;
+    // (the last of it: as he comes by over it, it looks up at him once, and is off)
+    for (const q of this.now) if (this.under(q)) { if (!Number.isNaN(q.look)) q.look += dt; else if (Math.abs(q.x - p.x) < LOOKS.near) q.look = 0; }
     this.rows.forEach((row, i) => {
       const all = this.mine[i];
       if (row.at === 'him') { this.follow(row, i, all[0], dt, host); return; }
       if (row.at === 'herd') { this.along(row, i, all[0], dt, host); return; }
+      if (all.some((q) => this.under(q))) { this.clock[i] = NaN; for (const q of all) if (q.since >= 0 || q.top) this.set(q, -1, host); return; } // [ENG-W6TIDE]
       let near = Infinity;
       for (const q of all) near = Math.min(near, Math.abs(q.x - p.x));
       if (Number.isNaN(this.clock[i])) { if (near < (row.from ?? SEE)) this.clock[i] = -RINGS.first; else return; }
@@ -126,6 +133,7 @@ export class RingsPiece implements StagePiece {
   /** what comes up here had him, or he fell in close by it: Dot's help is to watch it (the engine's help ladder asks, helpRung.ts) */
   helpFor(x: number): { k: string; text: string; past: number } | null {
     for (let i = 0; i < this.rows.length; i++) {
+      if (this.mine[i].some((q) => this.under(q))) continue; // [ENG-W6TIDE]
       const row = this.rows[i], at = placesOf(row), wide = RISERS[row.up].half + HIM.half + HELP;
       if (follows(row) ? x > row.x0! && x < row.x1! : at.some((q) => Math.abs(q - x) < wide)) return { k: `rings:${i}`, text: RINGS_HELP, past: follows(row) ? row.x1! + 1 : Math.max(...at) + wide };
     }
@@ -144,6 +152,12 @@ export class RingsPiece implements StagePiece {
   draw(ctx: CanvasRenderingContext2D, _layer: PieceLayer, host: PieceHost) {
     const v = host.view, x0 = v.x - 80, x1 = v.x + v.w / v.zoom + 80, y0 = v.y - 40, y1 = v.y + v.h / v.zoom + 260;
     for (const q of this.now) {
+      if (q.look < LOOKS.up + LOOKS.off && RISERS[q.row.up].half >= 14 && q.x > x0 && q.x < x1) { // [ENG-W6TIDE] (whole, in the hollow it lives in, its nose up; then down and gone)
+        const u = q.look / LOOKS.up, o = Math.max(0, (q.look - LOOKS.up) / LOOKS.off), g = ctx.globalAlpha, tall = RISERS[q.row.up].tall;
+        ctx.globalAlpha = g * Math.min(1, u * 4) * (1 - o);
+        drawRiser(ctx, q.row.up, q.x, q.y + tall - 18 + 26 * (1 - Math.min(1, u * 2)) + 70 * o * o + 3 * Math.sin(q.look * 4), tall, 'rise', 1);
+        ctx.globalAlpha = g;
+      }
       if (q.since < 0 || !(q.x > x0 && q.x < x1) || q.y < y0 || q.y > y1) continue;
       if (q.phase === 'rings') drawWarning(ctx, q.x, q.y, q.u, q.since, q.room);
       else if (q.phase !== 'quiet') drawRiser(ctx, q.row.up, q.x, q.y, q.top, q.phase, q.u);
