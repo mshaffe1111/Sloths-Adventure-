@@ -57,3 +57,19 @@ tip 0.8 s:   ordinary  22 in 100 lose a try or do not get over; sent back 0.22 a
 tip 0.8 s:   child     53 in 100 lose a try or do not get over; sent back 0.85 a go, sat down 0.00; 12.1 s; back at the door: 128
 tip 1.0 s:   ordinary  23 in 100 lose a try or do not get over; sent back 0.23 a go, sat down 0.00; 9.7 s; back at the door: 34
 tip 1.0 s:   child     22 in 100 lose a try or do not get over; sent back 0.22 a go, sat down 0.00; 9.8 s; back at the door: 33
+
+THE BOTS AGAIN, with 3-watch-once.patch (cut again on this base), tries lost a play: expert adult kid child
+('cloth', "sent back to the room's door: pour") [0.33, 0.75, 0.67, 0.75]
+('answer', "sent back to the room's door: fall") [0.67, 0.42, 0.5, 0.92]
+('round', "sent back to the room's door: fall") [0.0, 1.0, 1.0, 0.08]
+('view1', "sent back to the room's door: fall") [0.33, 0.0, 0.42, 0.42]
+('breath', "sent back to the room's door: fall") [0.17, 0.0, 0.33, 0.5]
+('view2', "sent back to the room's door: fall") [0.25, 0.0, 0.17, 0.17]
+('round', "sent back to the room's door: pour") [0.0, 0.0, 0.25, 0.25]
+('same', "sent back to the room's door: fall") [0.17, 0.0, 0.08, 0.17]
+('last', 'a storey lost, climbed again (jumped)') [0.0, 0.0, 0.08, 0.25]
+('view2', 'a storey lost, climbed again (jumped)') [0.17, 0.0, 0.0, 0.08]
+('empty', "sent back to the room's door: sit") [0.17, 0.0, 0.0, 0.0]
+('x 3600,4700', 'a storey lost, climbed again (jumped)') [0.0, 0.08, 0.0, 0.0]
+('same', "sent back to the room's door: sit") [0.08, 0.0, 0.0, 0.0]
+{'expert': 2.33, 'adult': 2.25, 'kid': 3.5, 'child': 3.58}
