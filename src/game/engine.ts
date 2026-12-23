@@ -8081,6 +8081,8 @@ export class GameEngine {
   private readonly guideWants: Box[] = [];
   /** the guide's keep-outs when a shelter joins the wants' (guideView), refilled in place */
   private readonly guideKeep: Box[] = [];
+  /** (GuideView.dangers, filled in place) */
+  private readonly guideDangers: Box[] = [];
   private frameWide = 1;
   /** a mist band's run ahead and him, to frame (w4Play.ts look `ahead`; set by updateCamera's look, read by frameWideStep the next frame) */
   private lookFrame: Box | null = null;
@@ -8970,6 +8972,10 @@ export class GameEngine {
       if (shelter) keep.push(shelter);
       out.wants = keep;
     } else out.wants = wantsOut;
+    // (World 5's butlers, their tea, the chairs that hop: what is live never stands under a card, w5Play.ts guideDangers)
+    this.guideDangers.length = 0;
+    this.w5?.guideDangers(this.guideDangers);
+    out.dangers = this.guideDangers;
     // (a story panel holding play: her tips wait, and a card up steps aside until it closes: DotGuide.tsx; job 15)
     out.storyPanel = !!this.panelHolding || !!this.w5?.quiet; // (ENG-W5H: and while he walks on behind the great flower's light)
     out.hushAll = !!this.w5?.hushAll; // (ENG-W5H: and there every card, up or waiting, is let go)

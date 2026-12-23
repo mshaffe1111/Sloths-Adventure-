@@ -15,7 +15,7 @@ import {
   type GateState, type SoftSpan, type SoftState, type ViewBox, type W5Extras, WOBBLE,
 } from './w5Kit.ts';
 import { propPiece, CARVING_HIGH, cocoonStop, FIREFLY, fireflyAt, HOP_PROP, newTrolley, SHY, SOFT_SINK, stepShy, seatOpen, seatOut, stepTrolley, STUMP, stumpPetalAt, stumpSpot, TROLLEY, trolleyHomeX, trolleySeat, type HopPropKind, type SwayBloom, type Trolley, type TrolleyState } from './w5Kit.ts';
-import { butlerFaces, cupRock, pourerFace, propSpan, type HopProp, type ShyState } from './w5Kit.ts'; // ENG-W5T
+import { butlerBox, butlerFaces, cupRock, pourerFace, propSpan, type DangerBox, type HopProp, type ShyState } from './w5Kit.ts'; // ENG-W5T
 import type { GuideW5 } from './dotGuideView.ts'; // ENG-W5T
 import { drawFigure, warmFigure } from './figuresLook.ts'; // ENG-W5T
 import { WALL_H } from './physics.ts';
@@ -1372,6 +1372,31 @@ export class W5Play {
     // (and the Seamstress with the "!" over her: her tell is the warning, never under the bubble)
     for (const sm of this.w5.seamstresses ?? []) {
       if (sm.x + 80 > view.x0 && sm.x - 80 < view.x1) out.push({ x0: sm.x - 80, y0: sm.y - seamTop('tell') - 70, x1: sm.x + 80, y1: sm.y });
+    }
+  }
+
+  /**
+   * What is LIVE now and may cost him (a heart, a sit, a sleepy spell), boxed for the guide's view (GuideView.dangers): no card is put on one, and
+   * one that comes under a card moves it (dotGuidePerch.ts cardOnWant). keepOuts are marks on the page a card is only placed by: a butler who walked in
+   * under a card already up was hidden as he poured (DIRECT-56, 12-22). World 5's pieces, gone through once:
+   *   in:  the pouring butlers and their tea, a cup held out (w5RudePlay.ts), the chairs that hop (w5ChairsPlay.ts), a trolley rolling or with its seat
+   *        out, a cake held out, a teapot from its rattle on
+   *   not: the spiders (the animals', v.enemies); the Seamstress, cards, carvings and cocoons (they stand still: keepOuts); a trolley on a rail (his own
+   *        ride); the soft beds and seats that never move; the feast, the web, the moonflowers, the posts and the steam that lifts (they cost him nothing)
+   */
+  guideDangers(out: DangerBox[]): void {
+    this.rude?.dangers(out);
+    this.chairs?.dangers(out);
+    (this.w5.trolleys ?? []).forEach((tr, i) => {
+      const s = this.trolleySt[i];
+      if (tr.rail || s.phase === 'home') return;
+      const seat = seatOut(s) ? trolleySeat(tr, s) : null;
+      out.push({ x0: Math.min(s.x, seat?.x0 ?? s.x), x1: Math.max(s.x + TROLLEY.w, seat?.x1 ?? s.x), y0: tr.y - TROLLEY.drawH, y1: tr.y });
+    });
+    (this.w5.butlers ?? []).forEach((b, i) => { if (this.butlers[i].phase === 'offer') out.push(butlerBox(b)); });
+    for (const q of this.w5.pots ?? []) if (potAt(q, this.clock).phase !== 'idle') {
+      const at = spoutOf(q);
+      out.push({ x0: Math.min(q.x - 40, at.x - TEAPOT.half), x1: Math.max(q.x + 40, at.x + TEAPOT.half), y0: at.y - TEAPOT.rise, y1: q.y });
     }
   }
 

@@ -746,6 +746,17 @@ export const butlerFaces = (w5: Pick<W5Extras, 'butlers' | 'rude'>): Array<{ x: 
 /** a pouring butler's face, on his bough beside his spout (at `px`, its x): he walks it as he follows Pokey */
 export const pourerFace = (b: { perch: number; side: -1 | 1 }, px: number): { x: number; y: number } => ({ x: px + b.side * POUR.spoutOut, y: b.perch - BUTLER.face });
 
+/** a box round something live that a speech card may not lie on (world px; W5Play.guideDangers) */
+export interface DangerBox { x0: number; x1: number; y0: number; y1: number }
+/** a butler in his: half his width, his head over his feet, and his shoes left out (px). His own card stands right over his head or right under his
+ *  bough (dotGuidePerch.ts placeSpeaker), and the air kept round the box (WANT_CLEAR) covers his hair and his shoes */
+export const BUTLER_BOX = { half: 40, up: 92, foot: 12 } as const;
+/** one who stands on a floor and holds something out, his hand with it */
+export const butlerBox = (b: { x: number; y: number; dir: -1 | 1 }): DangerBox => {
+  const hand = b.x + b.dir * (BUTLER.trayOut + 18), back = b.x - b.dir * BUTLER_BOX.half;
+  return { x0: Math.min(hand, back), x1: Math.max(hand, back), y0: b.y - BUTLER_BOX.up, y1: b.y - BUTLER_BOX.foot };
+};
+
 export type ButlerPhase = 'idle' | 'offer' | 'knocked' | 'refill';
 export interface ButlerState {
   phase: ButlerPhase;
