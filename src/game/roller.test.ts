@@ -471,13 +471,26 @@ test('nor on the same one again: it laughs, it is not pushed a second time, and 
   run(b.sim, R, () => { if (b.of('little').r.lost > 0) held++; return held > 30; }, 6); assert.equal(b.of('little').r.phase, 'sleep', 'the thumb he never lifted');
 });
 
-test('he asks for it again himself: out by the door he came in, and the whole room is as it was; not in the doorway, not while nothing is out of its place, never once it is done', () => {
-  const { sim, piece, X, at, lean, off, of } = brink(STACK);
-  put(sim, X - 130, F - 160); for (let k = 0; k < 40; k++) sim.frame({}); assert.ok(piece.stones.every((q) => q.r.phase === 'sleep'));
-  off('one', 1); off('two', 1); put(sim, X - 70, F - 160); for (let k = 0; k < 40; k++) sim.frame({}); assert.equal(of('one').r.phase, 'sleep', 'in the doorway, where a vine may hang: not yet');
-  put(sim, X - 130, F - 160); run(sim, {}, () => of('one').r.phase === 'wake' && of('two').r.phase === 'wake', 1); run(sim, {}, () => piece.stones.every((q) => q.r.phase === 'sleep'), 7); assert.deepEqual([at('one'), at('two')], [[360, 160], [200, 160]]);
-  off('one', 1); off('two', 1); lean('little', 1, () => of('little').r.phase === 'in');
-  put(sim, X - 130, F - 160); for (let k = 0; k < 60; k++) sim.frame({}); assert.equal(of('one').r.phase, 'sleep');
+for (const s of ['normal', 'easy'] as const) test(`${s}: he asks for it again himself: out by the door he came in, and he stays out for one breath: the whole room is as it was. Not before that, however often he is carried out; not in the doorway, not while nothing is out of its place, never once it is done`, () => {
+  const breath = s === 'easy' ? 2.5 : 2, { sim, piece, X, at, lean, off, of } = brink(STACK, s), out = () => put(sim, X - 130, F - 160), hold = (x: number, sec: number) => { for (let k = 0; k < Math.round(sec * 30); k++) { sim.p.x = x; sim.frame({}); } }, asleep = () => piece.stones.every((q) => q.r.phase === 'sleep');
+  out(); hold(X - 130, 4); assert.ok(asleep());
+  off('one', 1); off('two', 1); const lay = [at('one'), at('two')];
+  put(sim, X - 70, F - 160); hold(X - 70, 4); assert.ok(asleep(), 'in the doorway, where a vine may hang');
+  // (carried out by a thumb still down, and back at once, or nearly a breath later: three times, and all his work is there)
+  for (const sec of [0.3, breath - 0.2, breath - 0.2]) { out(); hold(X - 130, sec); assert.ok(asleep(), `${sec} s out: too soon`); hold(X - 60, 0.1); }
+  assert.deepEqual([at('one'), at('two')], lay);
+  out(); hold(X - 130, breath + 0.1); assert.ok(of('one').r.phase === 'wake' && of('two').r.phase === 'wake', 'a whole breath: he asks for it'); run(sim, {}, asleep, 7); assert.deepEqual([at('one'), at('two')], [[360, 160], [200, 160]]);
+  // (further than the next room off, it is the same)
+  off('one', 1); put(sim, X + 40, F - 160); hold(X - 150, breath + 0.1); assert.equal(of('one').r.phase, 'wake'); run(sim, {}, asleep, 7);
+  off('one', 1); off('two', 1); lean('little', 1, () => of('little').r.phase === 'in'); out(); hold(X - 130, breath + 1); assert.equal(of('one').r.phase, 'sleep');
+});
+
+for (const s of ['normal', 'easy'] as const) test(`${s}: a thumb still down off a ledge and out of the door, and he turns round: in no room is his work gone`, () => {
+  for (const room of ROOMS_77) {
+    const { sim, X, off, all, piece } = brink(room, s), w = room.way[0], id = room.stones.find((q) => q.mid === w.mid && q.up === w.up)!.id; off(id, w.to); const lay = all();
+    put(sim, X + 20, F); run(sim, { left: true }, () => sim.p.x < X - 125, 3); for (let k = 0; k < 14; k++) sim.frame({ left: true }); run(sim, R, () => sim.p.x > X - 40, 3); for (let k = 0; k < 60; k++) sim.frame({});
+    assert.equal(all(), lay, `room ${room.n}`); assert.ok(!piece.log.some((e) => e.what === 'laugh'));
+  }
 });
 
 test('on a slope it gets away from his hands: he runs down past it and stands behind the hollow, and it sleeps there; not there, and it laughs at once', () => {
