@@ -1,46 +1,49 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8. Rewritten Wed 12-23, 12:38 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8. Rewritten Wed 12-23, 1:28 AM ET, at the stop.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 The lead's branch is `claude/practical-hopper-ddpvwh` (this session can push only there). Helpers read RULES.md, the cards and the methods from
-`ccr-30301e37-pzupmq` (5c0951528). Tuesday in full: `reference/archive/status/2026-12-22-to-1205am.md`. Earlier days in the same folder.
+`ccr-30301e37-pzupmq` (5c0951528). Before this: `reference/archive/status/2026-12-23-to-1238am.md`. Earlier days in the same folder.
 
 ## START HERE
-**MATT'S STOP (10:54 PM 12-22): "Of we don't run out at 2am. Lets stop and i will start it back up tomorrow".** Every helper pushed and stopped by 1:45 AM, the lead by 2:00 AM. NOTHING STARTS until he says so.
+**STOPPED on Matt's word (10:54 PM 12-22): "Of we don't run out at 2am. Lets stop and i will start it back up tomorrow".** NOTHING STARTS until he says so.
 **HIS BAR (5:56 PM, on the live 4-9):** "4-9 is just thrown together. This is just AI alop. Dont know where to climb... dont ever half ass a level like this again". No level goes out until the lead
 has gone through it at phone size, start to finish, both shapes, AND Matt has seen pictures of it. PR only on his word "push".
 
 1. **LIVE**: 0.10.19 (5-1 to 5-4), main 88d80496dd59e30cd42f8ec00318cedcddba80fa, APK v0.10.19-64.
-2. **0.10.20 (the cures of 4-9 and 5-1 to 5-4): candidate 4f2bc17107e68a3a81bffe6f2932220d0468a828** on release-0.10.20 (later commits there touch reference/ only).
-   - Full run https://github.com/mshaffe1111/Sloths-Adventure-/actions/runs/51244576384 SUCCESS, 31 of 31 jobs, 7,549 tests, 0 fail (CHECKED 12:01 AM).
-   - PLAYED by the lead on the candidate itself, recorded plays on the built page, phone size, both shapes, every sheet opened (CHECKED 12:32 AM): 4-9 194.1 s 0 hearts; 5-1 176.1 s 0; 5-2 135.3 s 1;
-     5-3 144.8 s 2; 5-4 207.4 s 2; no life lost, 0 px drift.
-   - The older test player in it gives up in 5-1 near x 2,340 and in 5-4 near x 2,415 (7 of 20 home). J7's `tools/inspect/firsttimer.ts` on the same game: 20 of 20 (CHECKED). The player's fault; it comes in with B.
-   - REL-52's own list, all green so far (REPORTED); LEFT: repeats on the locked packages (it had installed newer ones than CI), 5-3's walk, clipcheck (green in CI). buildcheck cannot run on hand-made levels: said in the PR, with a timer's numbers.
-   - WHEN THOSE ARE IN: tell Matt it is ready. On his "push": PR, not a draft, PR-BODY.md on the release branch. After his merge: the deploy ran, the APK is on Releases.
-   - IN THE PR AS OPEN: 5-4 upright 1.42x of 4-3 (bar 1.2x; same as live); the stop at the change of light in 5-1 (about 250 ms) and 5-2 (167 ms), on live too; 5-4's pictures about 400 MB (rule 300, live 430); floorsee RED on 4-9 at 18 places,
-     the tool's own fault (stills opened); farSky.test.ts lets a gap pass.
-   - FRAME TIMES, REL-51 on the candidate (REPORTED): 5-1 0.79x of live upright, 0.82x sideways; 5-2 0.80x / 0.85x; both 0.94 to 1.08x of 4-3. 4-9 upright 1.19x of 4-3, sideways faster than live. No phone was timed.
-   - A FRAME FIGURE COUNTS ONLY from pairwalk.mjs of e3d276853 (each side in its own browser), with the gaps BETWEEN frames read too. All others of 12-22 are struck.
-3. **RELEASE B (5-5 to 5-9): J7 50bc1c35a302302ac1b4ca1afa02194c9959b901**, on it t-eng-w5join, handed over as J7.1 before 1:30 AM. Looks accepted on stills (CHECKED); NOT YET PLAYED by the lead on one build:
-   | Level | Hash | State | Left |
-   |---|---|---|---|
-   | 5-5 | 0ea1d80d5d6ae2a698f607b4a626287b0eff82f6 | DONE | mist line x 10,700; crux landing out of view upright |
-   | 5-6 | 3b4a189c61b4babd548dc9d70f25ad3944628c07 or later | dry cup reads dry; 0.73x of 4-3; 719 of 720 bots | Dot's line before the first amber tea ("Steaming tea burns! Wait under the table."); look at the cup |
-   | 5-7 | ee1fd22d4079d3af412ed5b471d473f0a9703ea5 | ALL 11 STOREYS A REAL TREE, look ACCEPTED | TOO SLOW 1.95x upright, 1.73x sideways of 4-3; TOO EASY (kid and adult lose 0 tries): one place made harder, likely the last three leaps; black shapes at the start; drawcheck; seeds 13 to 40 |
-   | 5-8 | 18d7640b5b90f622290ac399218ca4a070e6e846 | posts are trees, logs hang on silk (REPORTED); 0.92x sideways, 1.09x upright; drawcheck pass | the lead opens the stills; it changes every World 5 moon step |
-   | 5-9 | 8eefa1f70794f953b000c890ce524b4a2555a84f | way out of room 6, the turn, the climb, the stump ACCEPTED | butlers still on loose logs and legless tables until 5-6's pieces join; opening 3.5 s empty; "Touch the door!" behind the bar in rooms 12 and 13; lock, castBots, pairwalk |
-   Shared: speech cards off live danger df3418c8e and door words 46afd8456 (ENG-W5D); heights and night sky 36a81ecbe (ENG-LIGHT); the change of light c3918fa2f (REL-51: 200 to 300 ms, now about 100).
-   REDS KNOWN: 12 tests of pieces no level lays (go with their code), stageQuality's time test on 5-9 (the model must learn rooms: no exception by name), realPlay.test 8 on 4-8's 300 px pit (number too strict),
-   fallPrice.test on 5-5 (ruled: 5-5 = 'rest' named by hand, every other World 5 level exactly 'heart').
-4. **FIRST NEXT WORK DAY, in this order**: (a) 0.10.20 if not yet out; (b) J7.1's reds; (c) 5-7: frame time (REL-51) and one harder place (DIRECT-57); (d) the lead plays 5-5 to 5-9 and 2-8 (its flags moved; promised to Matt) on one build,
-   both shapes, then pictures to Matt; (e) full proof of B; (f) floorsee cured for 4-9 and put into CI; farSky.test.ts allows a gap only where a table stands; (g) seven old-level test files rewritten, unused pieces deleted;
-   (h) 5-4's picture memory and its upright frame; the test link holds 440 files, the most its tool allows; (i) the finish camera puts the door's orchid behind the progress bar one second after the touch (every world);
-   1-10's lair draws 561 pictures, limit 400: ask live main; 8-4 is dark from its first step (World 8's rebuild).
+2. **0.10.20 (the cures of 4-9 and 5-1 to 5-4) IS READY; Matt was asked for "push" at 12:47 AM 12-23, no answer yet.** Branch release-0.10.20, head 809bdd72d59e953ee3e9c36f55038f3ff2a8405d;
+   candidate 4f2bc17107e68a3a81bffe6f2932220d0468a828 (after it only reference/ changes).
+   - Full run https://github.com/mshaffe1111/Sloths-Adventure-/actions/runs/51244576384 SUCCESS (CHECKED). REL-52's own list green on the locked packages (REPORTED). Played by the lead on the candidate, both shapes (CHECKED):
+     4-9 194.1 s 0 hearts; 5-1 176.1 s 0; 5-2 135.3 s 1; 5-3 144.8 s 2; 5-4 207.4 s 2.
+   - ON HIS "PUSH": PR into main, not a draft, REST; body = `reference/qa-reports/REL-52/PR-BODY.md` on that branch with ONE correction: floorsee reads 0 red on 4-9 with ENG-W5D's cured tool (b89e3d260), both causes the tool's own;
+     5-1 to 5-4 0 red, 6 to look at (lowest 5-4 upright x 6,777, 0.47); 43 of 5-4's stretches shut at the start were not judged. After his merge: the deploy ran, the APK is on Releases.
+   - OPEN IN IT, said in the PR: 5-4 upright 1.42x of 4-3 (bar 1.2x, same as live); the 200 to 300 ms stop at the change of light in 5-1 and 5-2 (on live too; cured in B); 5-4's pictures 404 MB (rule 300).
+3. **RELEASE B (5-5 to 5-9): J7.1 = 1e98c9f6942d09bb6448e080625ad0e476ec8283** on t-eng-w5join (tip bef6aa6e7 adds the report). NOT a release.
+   - PLAYED BY THE LEAD on that one build, recorded plays, both shapes, every sheet opened (CHECKED 1:27 AM; sideways and upright, grown-up, Normal, one play each): 5-5 148.3 s; 5-6 174.8 s; 5-7 143.0 s; 5-8 155.2 s;
+     5-9 132.6 s; all to the door, 0 hearts, 0 lives, 0 px drift. Two pictures of each sent to Matt: `reference/qa-reports/LEAD-J71/five-new-levels.jpg`.
+   - THE LEAD'S EYE: no floating floor, no hole, every way on reads. To better: (a) 5-6 and 5-9 share one grey-violet evening, flowers washed out: tell them apart; (b) 5-6's middle is butler, table, butler, table: check it is
+     not the same beat too often; (c) 5-8's posts are as blue as the trees behind; (d) FIVE PLAYS, NO HEART LOST: against "harder as it goes", read the first-timer numbers level by level before B goes out.
+   | Level | Take this hash | Left |
+   |---|---|---|
+   | 5-5 | 0ea1d80d5d6ae2a698f607b4a626287b0eff82f6 (in J7.1) | mist line x 10,700; crux landing out of view upright; crown row |
+   | 5-6 | 507304ec2bc4b5fdc208ee758643a2e1a72d4cf3 (in J7.1; report tip a6e4a9d15) | drawer reads as a crate; "Sorry! Not sorry. Sorry!" twice; (a) and (b) above |
+   | 5-7 | eb2dc1b1fef39239895dedb1c43a79aff0d2a6f4 (NOT in J7.1, which has 3f1e67360 and is red on Easy's reach test; report tip d207fbafb) | A TRAP: at the first of the last three leaps a flick to jump catches the vine and throws him back (ordinary hand falls 52%). RULED: vine 80 px back (top-vine.patch), then the middle bough a singing leaf, aim 35 to 50% for an ordinary hand, under 20% a child on Easy. 1.25x upright (bar 1.2x), 0.84x sideways. Grown-up over 15 s at one place in 3 of 12. Next foothold in view, upright, not checked. Seeds 13 to 40, lock |
+   | 5-8 | 8b650b26121649c09623e256eef257d4ad867c6d (in J7.1) | posts warmer or a moon edge; "last word" of DIRECT-58 if any |
+   | 5-9 | 8eefa1f70794f953b000c890ce524b4a2555a84f (in J7.1; butlers on vine boughs, tables with legs now) | opening 3.5 s empty; "Touch the door!" behind the bar in rooms 12 and 13; crown and light rows; pairwalk |
+   - REPORTED on J7.1 or a few merges before: lock moves only 5-5 to 5-9, 2-8's flags and what was accepted in 5-1 to 5-4; drawcheck pass on 5-1, 5-5 to 5-9, 2-8; bots 27 of 27 but 5-7 26 of 27.
+   - RED BY NAME: 5-7 Easy reach (cured by eb2dc1b1f); stageQuality time on 5-9 (the model must learn rooms, no exception by name); heroMidRead 5 and 7 (each read needs one line saying why it is safe before the lead lists it);
+     realPlay 8 (4-8's pit, the number); 12 tests of pieces no level lays (go with their code). NOT RUN: whole suite (about 620 of 1,095 files), clipcheck, kbdcheck, paintcheck, frame time.
+   - ENG-LIGHT's session was refused some checks by the permission check (lock, seeds 1 to 12, drawcheck). They must pass on the joined build before B goes out; never handed on as a way round.
+4. **FIRST NEXT WORK DAY, in this order**: (a) 0.10.20 if not yet out; (b) joins into J7.1: 0.10.20's candidate, b89e3d26019dcf6d8eb906ead72dc5fbf6613b41 (floorsee, farSky), 5-7's eb2dc1b1f; (c) 5-7's trap, harder place, frame time
+   (DIRECT-57, REL-51); (d) J7.1's reds; (e) the lead's eye list above; (f) the lead plays 5-5 to 5-9 AND 2-8 (its flags moved; promised to Matt) again on that build, kid and grown-up; pictures to Matt; (g) full proof of B;
+   (h) floorsee on other stages then CI; 5-4's bough x 6,777 and the 43 stretches; (i) ENG-LIGHT: crown rows 5-5 and 5-9, fading-foot test, six catalog rows, 5-7's near-black far trees (w5twi1-far.webp);
+   (j) seven old-level test files rewritten, unused pieces deleted; (k) 5-4's picture memory and upright frame; test link file packing (440 at most, J7.1 reads 438);
+   (l) the finish camera puts the door's orchid behind the progress bar (every world; seen again in 5-7 sideways); 1-10's lair 561 pictures, limit 400: ask live main; 8-4 dark from its first step (World 8's rebuild).
 
-## Lanes (all on Opus 5.6)
-DIRECT-55 session_01FhBbYMTA8EL4Qp4ya7AH7K DONE | DIRECT-56 session_01FhBbYKFw9T7FoCtTwYtyMt | DIRECT-57 session_01FhBbYNQ57hHgAAczi5PGfS | DIRECT-58 session_01FhBbYM5cpzCauXkxtV3aSX |
-DIRECT-59 session_01FhBbYNLyLZzW9642tPiDG8 DONE | ENG-LIGHT session_01FhBbYNWETZhoKvYo8WhYSz | ENG-W5D session_01FhBbYN5E3qL8hAgHtpMXJk | ENG-W5JOIN session_01FhBbYKMaiB9cyUX73xcqaf |
-REL-51 session_01FhBbYP7uJg1vyVtaQQLg1w DONE | REL-52 session_01FhBbYNkzDVWVCfHCwa76yD | resting: ENG-W5E session_01FhBbYNm2hMdC3ukXFvWg9s, ENG-SPIREFOOT session_01FhBbYMSTTVcW5aD5rKzJ3f, ENG-LAIRDRAW session_01FhBbYN2yci2JT6oPfummaC, ENG-STEPFOOT session_01FhBbYNLr9hCrjvymVezNSJ, ART-W5C session_01FhBbYMvA6MKTGtSy2XAWj8.
+## Lanes (all on Opus 5.6; all done and stopped but DIRECT-58 and ENG-W5JOIN, finishing by 1:45 AM)
+DIRECT-55 session_01FhBbYMTA8EL4Qp4ya7AH7K | DIRECT-56 session_01FhBbYKFw9T7FoCtTwYtyMt | DIRECT-57 session_01FhBbYNQ57hHgAAczi5PGfS | DIRECT-58 session_01FhBbYM5cpzCauXkxtV3aSX |
+DIRECT-59 session_01FhBbYNLyLZzW9642tPiDG8 | ENG-LIGHT session_01FhBbYNWETZhoKvYo8WhYSz (code a2fcb26fc) | ENG-W5D session_01FhBbYN5E3qL8hAgHtpMXJk | ENG-W5JOIN session_01FhBbYKMaiB9cyUX73xcqaf |
+REL-51 session_01FhBbYP7uJg1vyVtaQQLg1w | REL-52 session_01FhBbYNkzDVWVCfHCwa76yD | resting: ENG-W5E session_01FhBbYNm2hMdC3ukXFvWg9s, ENG-SPIREFOOT session_01FhBbYMSTTVcW5aD5rKzJ3f, ENG-LAIRDRAW session_01FhBbYN2yci2JT6oPfummaC, ENG-STEPFOOT session_01FhBbYNLr9hCrjvymVezNSJ, ART-W5C session_01FhBbYMvA6MKTGtSy2XAWj8.
+A FRAME FIGURE COUNTS ONLY from pairwalk.mjs of e3d276853 (each side in its own browser), with the gaps BETWEEN frames read too. No phone was timed.
 
 ## Matt's rulings (standing)
 - WORLD 5's WAY (Matt 12-20 8:10 PM, verbatim): "I want to know 3 games that is potentially for each level. Why we're picking those. I will
@@ -71,7 +74,7 @@ REL-51 session_01FhBbYP7uJg1vyVtaQQLg1w DONE | REL-52 session_01FhBbYNkzDVWVCfHC
 - CALLS OF THIS SIZE ARE THE LEAD'S (Matt 12-21 5:48 PM: "Hey, I'll let you decide things like this."): decide, tell him in one line.
 
 ## Waiting on Matt
-- His "push" for 0.10.20 when it is called ready.
+- His "push" for 0.10.20 (asked 12:47 AM 12-23).
 - "ready" for the first painting tap (at most $8.94 for both), his World 6 picks (https://claude.ai/artifact/E3Ha64rC2nVs6M8xRPLJBY), how World 5's difficulty and the swim feel, whether later World 5 falls should cost a life.
 - PARKED: main still carries the pre-12-03 CLAUDE.md, laws hook and lead notes; the current ones ride in with a release, docs only, on his word.
 - Test link EnK5hmtGubQeKhKEdgignb is still 1:53 PM 12-22's build.
