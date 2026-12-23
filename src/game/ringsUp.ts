@@ -17,6 +17,8 @@ export const RISERS = {
   spear: { half: 8, tall: 200, high: 165, pole: true },
   otter: { half: 20, tall: 104, high: 178, pole: false },
   fish: { half: 32, tall: 112, high: 196, pole: false },
+  /** in the fish's place, on its times: dark, long, its mouth open */
+  piranha: { half: 26, tall: 114, high: 196, pole: false },
 } as const;
 export type Riser = keyof typeof RISERS;
 

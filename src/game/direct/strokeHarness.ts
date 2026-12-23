@@ -19,6 +19,8 @@ const W = 2300, RISE = 410, STOREYS = 9, TOP = 700, FOOT = TOP + RISE * (STOREYS
 
 /** a gap a liana carries him over (px), and how far over the floors its end hangs: low, as 5-4's do, so he takes it at a hop's height */
 const SWING = { normal: 270, easy: 240, up: 20, under: 90 } as const;
+/** three paper birds over a floor with no way up from it: a fall there puts him back (strokeBirds.ts) */
+const BIRDS = { n: 3, w: 120, gap: 52, hold: { normal: 1.4, easy: 2 }, under: 200 } as const;
 /** the creaking branch: how long it is (px), and how long it holds (s): a slow child is over it in under two */
 const BRANCH = { w: 260, normal: 2.4, easy: 3.4 } as const;
 export const strokeRoad = (setting: Setting) => {
@@ -30,7 +32,7 @@ export const strokeRoad = (setting: Setting) => {
     // (he climbs at one side; the storey over it begins beside the climb, and the next climb is at the other side)
     const x0 = k === 0 ? 60 : right ? 60 + IN + 84 : 60, x1 = k === 0 ? W - 60 : right ? W - 60 : W - 60 - IN - 84;
     // (the first storey is whole: there is nothing under it)
-    const gaps = k === 0 ? [] : k % 3 === 2 ? [0.36, 0.66] : [0.5], wide = k === 5 ? (setting === 'easy' ? SWING.easy : SWING.normal) : hop, cuts = [x0, ...gaps.flatMap((u) => { const m = Math.round(x0 + (x1 - x0) * u); return [m - wide / 2, m + wide / 2]; }), x1];
+    const gaps = k === 0 ? [] : k % 3 === 2 ? [0.36, 0.66] : [0.5], flock = BIRDS.n * BIRDS.w + (BIRDS.n + 1) * BIRDS.gap, wide = k === 7 ? flock : k === 5 ? (setting === 'easy' ? SWING.easy : SWING.normal) : hop, cuts = [x0, ...gaps.flatMap((u) => { const m = Math.round(x0 + (x1 - x0) * u); return [m - wide / 2, m + wide / 2]; }), x1];
     for (let i = 0; i < cuts.length; i += 2) {
       // (what else he climbs on in 6-8, one of each, to see it in ink: a claw root, a creaking branch, lianas over two gaps)
       if (k === 2 && i === 2) claws.push({ x0: cuts[i], x1: cuts[i + 1], y, roll: true, catch: true, from: 'both' });
@@ -39,6 +41,11 @@ export const strokeRoad = (setting: Setting) => {
     }
     // (a ledge close under each: a miss is a hop back up, not a storey lost; without it a child fell eight times)
     if (k === 5) for (const u of gaps) { const m = Math.round(x0 + (x1 - x0) * u); lianas.push({ x: m, top: y - 400, bottom: y - SWING.up }); roots.push({ x0: m - wide / 2 - 20, x1: m + wide / 2 + 20, y: y + SWING.under, look: 'plank' }); }
+    if (k === 7) {
+      const a = Math.round(x0 + (x1 - x0) * gaps[0]) - flock / 2;
+      for (let i = 0; i < BIRDS.n; i++) { const x = a + BIRDS.gap + i * (BIRDS.w + BIRDS.gap); roots.push({ x0: x, x1: x + BIRDS.w, y: y - 8 * i, look: 'heron', creak: BIRDS.hold[setting] }); }
+      roots.push({ x0: a - 60, x1: a + flock + 60, y: y + BIRDS.under, look: 'shelf' });
+    }
     if (!last) climbs.push({ x: right ? W - 60 - IN - 60 : 60 + IN + 60, top: y - RISE, bottom: y });
     petals.push({ x: Math.round((x0 + x1) / 2) - 500, floor: y, n: 3 });
     if (k && k % 3 === 0) flags.push({ x: right ? x0 + 220 : x1 - 220, floor: y });

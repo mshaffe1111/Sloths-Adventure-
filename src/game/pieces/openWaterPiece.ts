@@ -12,7 +12,7 @@ import { drawHeroSloth } from '../vectorArt.ts';
 import { GRAY_UNDER, graySwum, MUD, mudStart, mudStep, OPEN_FEEL, poolOf, swimView, type OpenWaterRow } from '../openWater.ts';
 import { drawFx } from '../bossFx.ts';
 import { skyHour } from '../skyHours.ts';
-import { drawBankToes, drawClearBed, drawClearBody, drawSand, drawClearFront, drawClearBehind, drawGray, drawCones, drawDeep, drawGrayBody, drawMud, drawMudEnds, drawPatchTop, snapWater, letMirrorGo, warmRow, stamp, warmOpenWater, type Bed, type LampOn, type Stand } from '../openWaterArt.ts';
+import { drawBankToes, drawClearBed, drawClearBody, drawClearEnds, drawSand, drawClearFront, drawClearBehind, drawGray, drawCones, drawDeep, drawGrayBody, drawMud, drawMudEnds, drawPatchTop, snapWater, letMirrorGo, warmRow, stamp, warmOpenWater, type Bed, type LampOn, type Stand } from '../openWaterArt.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import { bankOpen, groundBanks, protoArtReady } from '../protoArt.ts';
 import { depthAt, SWIM, type CalmPool } from '../swim.ts';
@@ -464,7 +464,7 @@ export class OpenWaterPiece implements StagePiece {
       }
       const front = this.front(i), left = r.mud?.from === 'left';
       if (layer === 'under') {
-        if (r.kind === 'clear') { drawClearBody(ctx, r, v); if (!this.late.has(i)) drawClearBehind(ctx, r, this.stands[i], t, v); if (front !== undefined) drawMudEnds(ctx, r, front, left ? 1 : -1, v); }
+        if (r.kind === 'clear') { drawClearBody(ctx, r, v); if (!this.late.has(i)) { drawClearEnds(ctx, r, this.beds[i], t, v, { l: !this.meets(r, r.x0), r: !this.meets(r, r.x1) }); drawClearBehind(ctx, r, this.stands[i], t, v); } if (front !== undefined) drawMudEnds(ctx, r, front, left ? 1 : -1, v); }
         if (r.kind === 'gray') {
           if (!this.swims[i]) drawGrayBody(ctx, r, v, r.x0, r.x1);
           else {
@@ -528,6 +528,8 @@ export class OpenWaterPiece implements StagePiece {
     ctx.globalAlpha = g;
   }
 
+  /** another water, of any kind, meets row r at its end x */
+  private meets(r: OpenWaterRow, x: number): boolean { return this.rows.some((q) => q !== r && (Math.abs(q.x0 - x) < 1 || Math.abs(q.x1 - x) < 1)); }
   /** clear water meets row r at its end x */
   private joins(r: OpenWaterRow, x: number): boolean { return this.rows.some((q) => q !== r && q.kind === 'clear' && (Math.abs(q.x0 - x) < 1 || Math.abs(q.x1 - x) < 1)); }
   /** row i's lights in view as they are drawn, left to right: as wide at the top as he is safe under, no wider */
@@ -708,6 +710,9 @@ export function standsOf(r: OpenWaterRow, platforms: readonly Platform[]): Stand
       if (last) last.x1 = s.x1; else out.push(s);
     }
   }
+  // (the land at the water's end it hangs on)
+  const land = (x: number, s: Stand) => platforms.some((p) => p.type === 'solid' && !p.bed && !p.mud && p.height >= 90 && p.y < s.foot && p.y + p.height >= r.bed - 2 && x >= p.x - 2 && x <= p.x + p.width + 2);
+  for (const s of out) { if (s.x0 <= r.x0 + 2 && land(r.x0, s)) s.l = true; if (s.x1 >= r.x1 - 2 && land(r.x1, s)) s.r = true; }
   // (what stands on the ground to its foot is a bank of the ground, no hung thing)
   return out.filter((s) => !platforms.some((p) => p.height > 80 && !p.mud && p.type === 'solid' && p.y > s.top && p.y <= s.foot + 2 && p.y + p.height >= r.bed - 2 && p.x < s.x1 && p.x + p.width > s.x0));
 }

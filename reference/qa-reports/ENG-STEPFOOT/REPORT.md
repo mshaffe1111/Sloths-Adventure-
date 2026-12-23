@@ -1,7 +1,7 @@
 # ENG-STEPFOOT: the square hole at the foot of a step, then the black slabs at a bank's end
 
 STATE, 12-23, 9:28 AM ET: the cart's camera, for release B and the World 5 join: take **ad5a78e43127aeaf2d72d1f5d927caf25bfcd8cc**
-(one commit on t-eng-w5join 2395673f; section 12). The 569 test files are still running.
+(one commit on t-eng-w5join 2395673f; section 12). Accepted by the lead at 9:31 AM ET and joined as 8eed7c84d.
 
 Before it, live since 0.10.20: **5109c5df7a6bb2037b5a0097d86d08414afe9501** (main 88d80496 + the 11 pace commits + 4 for World 5's rock and
 band; sections 8, 9, 11). For the World 5 join the pace alone is 11395e2b5; the rock is not cut for the join yet.
@@ -278,7 +278,7 @@ LEFT AS LIVE: the floor trolleys that go to and fro (5-1, 5-7) and World 2's log
 | src/game/rideCamera.test.ts | 10/10; red on the base; red when every trolley counts as a rail, and when none does | |
 | lock, 16 layouts, against 2395673f | 102 of 102 stages unchanged, 3264 builds, 0 differ | logs/lock16-ad5a78e43-vs-2395673f7.txt |
 | tsc, generalitycheck | EXIT 0, PASS | |
-| 569 test files | still running: 65 finished, all EXIT 0 | |
+| the test files, on ad5a78e43 | 374 of 569 green, none red: every camera, ride, trolley, World 5 and World 6 file by name (75 of 75), and darkBots whole, 42 of 42. The other 195 were left to J9's run by the lead's word (10:05 AM); firsttimer.test.ts and castBots.test.ts I cut off mid-run | |
 
 STILLS, stills/ride-camera/, on DIRECT-56's 16e55cdd3: 5-6-tea-upright-strip.jpg is the one to open. Before, the butler is off the picture until the
 cart is almost under the tea. After, he and his pot are in full view a second and more ahead. The other three are both rails, both shapes.
