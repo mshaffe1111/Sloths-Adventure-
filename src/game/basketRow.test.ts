@@ -8,7 +8,8 @@ import { RealPlay, withFixtureConfig, type Pad } from './realPlay.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
 import { layDirect, type DirectLayout } from './direct/lay.ts';
 import { threadFixtureConfig, threadFixtureFor, threadFixtureLevel } from './threadFixtureStage.ts';
-import { basketRow, CRUX_TOY, cruxRow, cruxToyLayout, lunchToyLayout, LUNCH_TOY, QUEUE_TOY, queueRow, queueToyLayout } from './direct/basketHarness.ts';
+import { basketRow, CRUX_TOY, cruxRow, cruxToyLayout, lunchToyLayout, LUNCH_TOY, QUEUE_TOY, queueRow, queueToyLayout, TRICKS_TOY, tricksRow, tricksToyLayout } from './direct/basketHarness.ts';
+import { clearRun, darkAt, inLight, lightAt, longestWait } from './basketLight.ts';
 import { PLANK_TOY, plankRow, plankToyLayout } from './direct/plankHarness.ts';
 import { BASKET, BASKET_BROKE, BASKET_CAUGHT, BASKET_IN, BASKET_LOOKED, feetOf, floorUnder, LOOK, lookTimes, NEAR, queueNeeds, shuffleEnd, SITTER_SEEN, spearTimes, type LunchRow } from './basketRow.ts';
 import { BASKET_FRAMES, paintBasket, type BasketFrame } from './basketArt.ts';
@@ -22,7 +23,7 @@ import { castRun } from '../../tools/inspect/castBots.ts';
 import { BASKET_SKILL } from '../../tools/inspect/basketSkill.ts';
 
 type Setting = 'normal' | 'easy';
-const BOTH = ['normal', 'easy'] as const, LAYS = { [LUNCH_TOY]: lunchToyLayout, [QUEUE_TOY]: queueToyLayout, [CRUX_TOY]: cruxToyLayout } as Record<string, (s: Setting) => DirectLayout>;
+const BOTH = ['normal', 'easy'] as const, LAYS = { [LUNCH_TOY]: lunchToyLayout, [QUEUE_TOY]: queueToyLayout, [CRUX_TOY]: cruxToyLayout, [TRICKS_TOY]: tricksToyLayout } as Record<string, (s: Setting) => DirectLayout>;
 function onToy<T>(id: string, fn: () => T): T {
   DIRECT_LEVELS[id] = { id, layouts: [{ normal: LAYS[id]('normal'), easy: LAYS[id]('easy') }] };
   try { return withFixtureConfig(threadFixtureLevel(id), fn); } finally { delete DIRECT_LEVELS[id]; }
@@ -175,6 +176,74 @@ test('she cannot look (`blind`): from an x, from a row, or from a moment on, her
       });
     } finally { delete DIRECT_LEVELS[LUNCH_TOY]; }
   }
+});
+
+test('THE LIGHT THAT SHINES ONE WAY: caught in it, out of a basket; never behind him, never at his feet, never out of its reach; ears first, every time', () => {
+  for (const s of BOTH) {
+    setDifficulty(s);
+    onToy(TRICKS_TOY, () => {
+      const T = tricksRow(s), o = T.a.otters[0], stand = (x: number, secs: number) => { const r = new RealPlay(TRICKS_TOY, 1), k = piece(r); r.safe = false; put(r, x, 766); let lit = 0, hit = false, was = -1; for (let i = 0; i < secs * 30 && !hit; i++) { r.frame(); const n = k.rows[0].lights![0]; if (n.lit && was >= 0 && n.lit !== was) assert.fail('it went over with no moment between'); if (inLight(k.rows[0].row.sweep!, o, n, r.p.x)) lit += 1 / 30; hit ||= !!k.caught; } return { r, k, lit, hit }; };
+      for (const x of [o - 30, o, o + 30, o - T.reach - 6, o + T.reach + 6]) { const q = stand(x, 14); assert.ok(!q.hit && q.lit === 0, `${s}: ${x - o} px from him it is always dark`); }
+      for (const x of [o - T.reach + 10, o - 60, o + 60, o + T.reach - 10]) {
+        const q = stand(x, 14), grace = s === 'easy' ? 0.4 : 0.2;
+        assert.ok(q.hit && q.lit >= grace - 0.04 && q.lit < grace + 0.2, `${s}: ${x - o}: caught after ${q.lit.toFixed(2)} s in it`);
+        const hp = q.r.p.hp; q.r.frame(); assert.ok(s === 'easy' ? q.r.p.hp === q.r.p.maxHp : hp === q.r.p.maxHp - 1 || q.r.p.hp === q.r.p.maxHp - 1);
+        run(q.r, 1.6); assert.ok(!q.k.caught && Math.abs(q.r.p.x - (T.a.x0 - 30)) < 6, 'back before it all, in the dark');
+      }
+      // (the ears are up for a good moment before every going over)
+      const sw = { reach: T.reach, hold: T.hold }; let up = 0, least = 9; for (let c = 0; c < 20; c += 1 / 30) { const n = lightAt(sw, 0, c, s === 'easy'); if (n.ears >= 0) up += 1 / 30; else if (!n.lit && up) { least = Math.min(least, up); up = 0; } }
+      assert.ok(least > (s === 'easy' ? 0.95 : 0.65), `${s}: ears ${least.toFixed(2)} s`);
+    });
+  }
+});
+
+test('the lights: whoever does right gets through one and two of them, and never stands over 3 s (Easy 3.6) in one place; a bad row throws, in words', () => {
+  for (const s of BOTH) {
+    setDifficulty(s);
+    const T = tricksRow(s), e = s === 'easy';
+    assert.ok(longestWait({ reach: T.reach, hold: T.hold }, T.a.otters, e) <= (e ? 3.6 : 3)); assert.ok(longestWait({ reach: T.reach, hold: T.hold, first: [-1, 1], late: [0, 0.5] }, T.b.otters, e) <= (e ? 3.6 : 3));
+    // (played: he stands in the dark till the way to the next dark is clear, whenever he comes)
+    onToy(TRICKS_TOY, () => {
+      for (const [i, w] of [[0, T.a], [1, T.b]] as const) for (const late of [0, 0.7, 1.5, 2.6]) {
+        const r = new RealPlay(TRICKS_TOY, 1), k = piece(r), row = k.rows[i], sw = row.row.sweep!, at = row.row.otters.map((o) => o.x), hp = r.p.hp;
+        r.safe = false; put(r, w.x0 + 10, 766); run(r, 0.3 + late); let wait = 0, most = 0, t = 0;
+        while (r.p.x < w.x1 && t < 30) { const go = !darkAt(sw, at, r.p.x) || clearRun(sw, at, row.clock, r.p.x, 225, e, 0.1); wait = go ? 0 : wait + 1 / 30; most = Math.max(most, wait); r.frame(go ? { right: true } : {}); t += 1 / 30; assert.ok(!k.caught, `${s} ${i} ${late}: caught at ${Math.round(r.p.x)}`); }
+        assert.ok(r.p.x >= w.x1 && r.p.hp === hp && most <= 4, `${s} ${i} ${late}: ${most.toFixed(1)} s in one place`);
+      }
+    });
+  }
+  setDifficulty('normal');
+  const bad = (f: (r: LunchRow) => void, say: RegExp) => { const L = tricksToyLayout('normal'); f(L.beats[1].lunch![0]); assert.throws(() => layDirect(threadFixtureLevel(TRICKS_TOY), L, 'normal'), say); };
+  bad((r) => Object.assign(r.sweep!, { first: [-1, -1], late: [0, 0] }), /there is no way through the lights/); bad((r) => Object.assign(r.sweep!, { hold: 2.4 }), /he may have to stand \d\.\d s in one place for them: 3 at the most/);
+  bad((r) => Object.assign(r.sweep!, { reach: 90 }), /a light 90 px long: 140 to 340/); bad((r) => Object.assign(r.sweep!, { late: [0] }), /`late` has 1 for 2 otters/); bad((r) => Object.assign(r, { x0: 2200 }), /the stretch begins at x 2200/); bad((r) => Object.assign(r, { x1: 2900 }), /the stretch ends at x 2900, inside the last light/);
+});
+
+test('THE RAFT THAT DRIFTS: it goes once he is in its basket and still, never before; caught, fallen in or left on the bank, it is back for him; the otter who looks, looks at him', () => {
+  for (const s of BOTH) {
+    setDifficulty(s);
+    onToy(TRICKS_TOY, () => {
+      const T = tricksRow(s).c, fresh = () => { const r = new RealPlay(TRICKS_TOY, 1), k = piece(r), n = k.rows[2]; r.safe = false; put(r, T.x0 + 70, T.floor - 60); till(r, () => !!k.worn && r.p.grounded); return { r, k, n, f: n.raft!.plat }; }, hp0 = new RealPlay(TRICKS_TOY, 1).p.hp;
+      // (standing on it out of the basket: it lies there)
+      { const r = new RealPlay(TRICKS_TOY, 1), f = piece(r).rows[2].raft!.plat; r.safe = false; put(r, T.x0 + 12, T.floor - 4); run(r, 3); assert.ok(!piece(r).worn && f.x === T.x0, 'no basket on: it waits'); }
+      // (still: over, in time, whole; every look turned to him, by somebody his basket does not hide)
+      { const { r, k, n, f } = fresh(); let t = 0, looks = 0, was = 'free';
+        while (f.x < T.x1 - 141 && t < 9) { r.frame(); t += 1 / 30; if (n.phase === 'look' && was !== 'look') { looks++; const o = T.otters[n.who]; assert.ok((r.p.x - o) * n.side > 0 || Math.abs(r.p.x - o) < 40, `${s}: he looks away from him: otter ${o}, him ${Math.round(r.p.x)}, side ${n.side}`); } was = n.phase; assert.ok(Math.abs(r.p.x - f.x - 70) < 3, 'he stands where he stood'); }
+        assert.ok(t > 4 && t < 6.7 && looks >= 1 && r.p.hp === hp0 && !!k.worn, `${s}: ${t.toFixed(1)} s, ${looks} looks`);
+        till(r, () => r.p.x > T.x1 + 40, { right: true }); assert.ok(r.p.grounded && k.worn, 'off it and onto the bank, in the basket'); run(r, 2); assert.equal(Math.round(f.x), T.x1 - 140, 'it stays there'); }
+      // (moving in a look: caught, and back in the basket on it at the near bank, and it goes again)
+      { const { r, k, n, f } = fresh(); till(r, () => n.phase === 'look'); let d = 1; till(r, () => { d = -d; return !!k.caught; }, { right: true }, 1.2); till(r, () => !k.caught); run(r, 0.1);
+        assert.ok(k.worn === n.raft!.basket && f.x < T.x0 + 12 && Math.abs(r.p.x - f.x - 70) < 4 && r.p.hp === hp0 - (s === 'easy' ? 0 : 1), `${s}: him at ${Math.round(r.p.x)}, the raft at ${Math.round(f.x)}`);
+        till(r, () => f.x > T.x1 - 142, {}, 9); assert.ok(k.worn, 'and over'); }
+      // (out of it half way: the gray, what gray costs, and it is back)
+      { const { r, k, n, f } = fresh(); till(r, () => f.x > T.x0 + 400); r.frame({ press: true, jump: true, right: true }); put(r, f.x + 210, T.floor - 40); till(r, () => r.p.x < T.x0 && r.p.grounded, {}, 4);
+        assert.ok(r.p.x < T.x0 + 8 && r.p.grounded && f.x === T.x0 && !k.worn && n.raft!.basket.x === T.x0 + 70, `${s}: him at ${Math.round(r.p.x)}, the raft at ${Math.round(f.x)}`); }
+      // (it has gone without him: home it comes)
+      { const { r, f } = fresh(); till(r, () => f.x > T.x0 + 300); put(r, T.x0 - 60, T.floor - 4); till(r, () => f.x === T.x0, {}, 5); }
+    });
+  }
+  setDifficulty('normal');
+  const bad = (f: (r: LunchRow, L: DirectLayout) => void, say: RegExp) => { const L = tricksToyLayout('normal'); f(L.beats[2].lunch![0], L); assert.throws(() => layDirect(threadFixtureLevel(TRICKS_TOY), L, 'normal'), say); };
+  bad((r) => { r.drift!.x1 += 200; }, /no gray water under all of its way/); bad((r) => { r.drift!.floor -= 40; }, /its top stands 68 px over the water|no bank level/); bad((r) => { r.x1 += 600; }, /they watch x/); bad((r) => { r.drift!.x1 -= 300; }, /no bank level with it at its far end/);
 });
 
 test('the sleepy one cannot catch him the first time, whatever he does; after that he can', () => {

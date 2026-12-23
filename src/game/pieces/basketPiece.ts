@@ -12,9 +12,11 @@ import { PHYS } from '../physics.ts';
 import { drawAfter, drawRiser, drawWarning, warmRings } from '../ringsArt.ts';
 import { grayAt, ringsAt, RISERS } from '../ringsUp.ts';
 import {
-  BASKET, BASKET_BROKE, BASKET_CAUGHT, BASKET_IN, BASKET_LOOKED, COMES, SAID, feetOf, floorUnder, frontOf, LEAVES, LOOK, lookAt, lookTimes, NEAR, placeOf, pullAt, QUEUE, SIT, sitAt, sitArc,
+  BASKET, BASKET_BROKE, DRIFT, driftMid, BASKET_CAUGHT, BASKET_IN, BASKET_LOOKED, COMES, SAID, feetOf, floorUnder, frontOf, LEAVES, LOOK, lookAt, lookTimes, NEAR, placeOf, pullAt, QUEUE, SIT, sitAt, sitArc,
   SITTER_SEEN, spearTimes, STILL, NAP, type NapRow, type LunchRow, type LookPhase, type LookTimes, type OtterAt, type SitPhase, type SitRow,
 } from '../basketRow.ts';
+import type { Platform } from '../types.ts';
+import { inLight, LIGHT, lightAt, type LightNow } from '../basketLight.ts';
 import { BASKET_FRAMES, LAMP, put, putLantern, putLeaper, putNapper, putOtter, putPost, warmBaskets } from '../basketArt.ts';
 
 /** his speed's share while he is held: nothing to see (at 0 itself the run code would brake him backward) */
@@ -45,6 +47,10 @@ export interface RowNow {
   done: boolean;
   /** the line's pull this round (0..1), and how many rafts it has come up in all */
   pull: number; bites: number;
+  /** a row whose otters light one side each (LunchRow.sweep): each one's light now */
+  lights?: LightNow[];
+  /** the raft that drifts (LunchRow.drift): its floor, its own basket, how fast it goes now (px/s), how long he has sat still on it (s) */
+  raft?: { plat: Platform; basket: BasketNow; v: number; sat: number };
 }
 export interface SitNow { row: SitRow; water: OpenWaterRow; top: number; clock: number; phase: SitPhase; u: number; done: boolean; short: boolean }
 
@@ -88,8 +94,15 @@ export class BasketPiece implements StagePiece {
 
   constructor(stage: GeneratedStage, host: PieceHost) {
     const easy = (this.easy = host.easy), water = stage.openWater ?? [];
-    this.rows = (stage.lunch ?? []).map((row) => ({ row, t: lookTimes(row, easy), clock: NaN, phase: 'free', s: 0, u: 0, since: -1, who: -1, side: 1, mild: false, slept: false, seen: 0, done: false, pull: 0, bites: 0 }));
+    this.rows = (stage.lunch ?? []).map((row) => ({ row, t: lookTimes(row, easy), clock: NaN, phase: 'free', s: 0, u: 0, since: -1, who: -1, side: 1, mild: false, slept: false, seen: 0, done: false, pull: 0, bites: 0, ...(row.sweep ? { lights: row.otters.map((_, i) => lightAt(row.sweep!, i, 0, easy)) } : {}) }));
     this.rows.forEach((r, i) => { for (const p of r.row.at) { const h = placeOf(p, r.row.floor); this.baskets.push({ row: i, home: h, x: h.x, y: h.y, left: false, gone: false, fish: 0, fishT: 9 }); } });
+    this.rows.forEach((r, i) => {
+      const d = r.row.drift;
+      if (!d) return;
+      const h = driftMid(d), basket: BasketNow = { row: i, home: h, x: h.x, y: h.y, left: false, gone: false, fish: 0, fishT: 9 };
+      this.baskets.push(basket);
+      r.raft = { plat: stage.platforms.find((p) => p.art === 'kit' && p.width === DRIFT.w && Math.abs(p.x - d.x0) < 1 && Math.abs(p.y - d.floor) < 1)!, basket, v: 0, sat: 0 };
+    });
     for (const row of stage.sitters ?? []) {
       const w = grayAt(water, row.from, 30)!;
       const top = Math.min(...stage.platforms.filter((p) => p.type === 'solid' && !p.bed && row.stump >= p.x && row.stump <= p.x + p.width && p.y < w.y && p.y > w.y - 160).map((p) => p.y));
@@ -166,9 +179,11 @@ export class BasketPiece implements StagePiece {
       if (p.climbing || p.isVineSwinging || p.hanging || p.swim || p.vy < -60) this.out(host);
       else if (p.grounded) { this.worn.x = p.x; this.worn.y = p.y; }
     } else this.stepIn(host);
+    for (const r of this.rows) if (r.raft) this.stepRaft(r, dt, host);
     this.moved = !p.grounded || Math.abs(p.vx) > STILL ? this.moved + dt : 0;
     if (this.still !== null && (Math.abs(p.x - this.still) > MOVED || p.vy < -60)) this.still = null;
-    if (this.still === null) for (const r of this.rows) this.stepRow(r, dt, host);
+    if (this.still === null) for (const r of this.rows) if (!r.row.sweep) this.stepRow(r, dt, host);
+    for (const r of this.rows) if (r.row.sweep) { this.stepSweep(r, dt, host); if (this.caught) return; }
     for (const { row: { blind, x0 } } of this.rows) if (blind !== undefined && (blind === true ? p.x > x0 - COMES : typeof blind === 'number' ? p.x > blind : !!host.had?.(blind))) this.blind = true;
     this.speaks();
   }
@@ -213,7 +228,8 @@ export class BasketPiece implements StagePiece {
     if (w.breaks !== undefined && this.worn && p.x >= w.breaks && p.grounded) { this.burst(r, host); return; }
     const was = r.phase, now = lookAt(r.clock, r.t);
     r.phase = now.phase; r.s = now.s; r.u = now.u; r.since = now.since;
-    if (r.phase === 'ears' && was !== 'ears') this.turnOf(r, p.x);
+    // (on a raft that goes: by where he will be when the look comes, or it falls behind him)
+    if (r.phase === 'ears' && was !== 'ears') this.turnOf(r, r.raft ? Math.min(w.drift!.x1 - DRIFT.w / 2, p.x + r.raft.v * (r.t.ears + r.t.look / 2)) : p.x);
     if (r.phase === 'look') {
       if (was !== 'look') r.seen = 0;
       const there = p.x >= w.x0 && p.x <= w.x1 && Math.abs(p.y - w.floor) < 320;
@@ -231,6 +247,43 @@ export class BasketPiece implements StagePiece {
       }
     }
     if (w.queue) this.stepQueue(r, was, host);
+  }
+
+  /** the raft: it goes while he sits still in a basket on it, on to the far bank; he left on the near bank, it comes home to him */
+  private stepRaft(r: RowNow, dt: number, host: PieceHost) {
+    const q = r.raft!, d = r.row.drift!, p = host.player, f = q.plat, end = d.x1 - DRIFT.w, aboard = p.grounded && Math.abs(p.y - f.y) < 6 && p.x > f.x - 4 && p.x < f.x + DRIFT.w + 4;
+    const going = f.x > d.x0 + 0.5 && f.x < end - 0.5;
+    q.sat = aboard && this.worn && Math.abs(p.vx) <= STILL ? q.sat + dt : 0;
+    const to = aboard ? (going || (this.worn && q.sat > DRIFT.still) ? end : f.x) : p.grounded && p.x < f.x - 4 && p.x < d.x0 + 20 ? d.x0 : f.x;
+    const left = Math.abs(to - f.x), way = to < f.x ? -1 : 1, most = aboard ? DRIFT.v : DRIFT.v * DRIFT.home;
+    // (it gathers way, and loses it as it comes in)
+    q.v = left < 0.5 ? 0 : Math.max(24, Math.min(most, q.v + (most / DRIFT.ease) * dt, Math.sqrt(2 * (DRIFT.v / DRIFT.ease) * left)));
+    const dx = way * Math.min(left, q.v * dt);
+    if (!dx) return;
+    if (going === false && aboard && way > 0) sound.playSplash(2);
+    f.x += dx;
+    if (aboard && host.standingOnId === f.id) p.x += dx;
+    for (const b of this.baskets) if (b !== this.worn && !b.gone && Math.abs(b.y - f.y) < 4 && b.x > f.x - dx - 4 && b.x < f.x - dx + DRIFT.w + 4) b.x += dx;
+  }
+  /** back at the near bank, its basket on it */
+  private raftHome(r: RowNow) { const q = r.raft!; q.plat.x = r.row.drift!.x0; q.v = q.sat = 0; if (q.basket !== this.worn) { q.basket.x = q.basket.home.x; q.basket.y = q.basket.home.y; q.basket.left = q.basket.gone = false; } }
+
+  /** the lights that shine one way: they go on from the moment he can see the first, whatever he does. Seen in one, moving or out of a basket: caught by him whose light it is */
+  private stepSweep(r: RowNow, dt: number, host: PieceHost) {
+    const p = host.player, w = r.row, s = w.sweep!, near = p.x > w.x0 - LIGHT.comes && p.x < w.x1 + LEAVES && Math.abs(p.y - w.floor) < 320;
+    if (!near) { r.clock = NaN; return; }
+    r.clock = Number.isNaN(r.clock) ? 0 : r.clock + dt;
+    let by = -1;
+    w.otters.forEach((o, i) => {
+      const was = r.lights![i], now = (r.lights![i] = lightAt(s, i, r.clock, this.easy));
+      if (near && Math.abs(o.x - p.x) < 420 && now.ears >= 0 && was.ears < 0) sound.playUiTap();
+      if (inLight(s, o.x, now, p.x) && Math.abs(p.y - w.floor) < 320) by = i;
+    });
+    // (he cannot time what he cannot see: the ones ahead of him whose lights he has to read are in the picture with him)
+    const last = w.otters.reduce((m, o) => (o.x > p.x - LIGHT.feet && o.x - p.x < LIGHT.view ? Math.max(m, o.x) : m), -Infinity);
+    if (last > -Infinity && p.x > w.x0 - 80) host.frame({ x0: p.x - 60, y0: w.floor - 170, x1: last + 60, y1: w.floor + 40 });
+    if (by >= 0 && (!this.worn || this.moved > 0)) r.seen += dt; else r.seen = Math.max(0, r.seen - 2 * dt);
+    if (r.seen > r.t.grace && by >= 0 && p.invincibleTimer <= 0) { r.who = by; r.side = r.lights![by].side; r.seen = 0; this.catch(r, host); }
   }
 
   /** whose turn: of those an upright phone shows him (and his own basket does not hide; if it hides the only one, the next ahead), the next after the last who looked; the sleepy one has the first */
@@ -304,6 +357,8 @@ export class BasketPiece implements StagePiece {
     if (c.say && Number.isNaN(c.read) && this.told.has(c.say)) c.read = c.t;
     if (c.t < (c.say ? Math.max(LOOK.tip, Math.min(SAID.most, Number.isNaN(c.read!) ? SAID.most : c.read! + SAID.more)) : LOOK.tip)) return;
     if (c.say) { host.passTip?.(c.say); c.say = undefined; }
+    // (caught on the raft: it is back at the near bank, and he in the basket on it, to go again)
+    if (c.row.raft) { this.raftHome(c.row); const b = c.row.raft.basket; this.back = { ...b.home, basket: b, row: c.row }; }
     const at = this.back?.row === c.row ? this.back : (this.back = null);
     this.putBack = !!at;
     this.showAt = o;
@@ -344,6 +399,7 @@ export class BasketPiece implements StagePiece {
     const over = this.rows.map((r) => r.done && host.player.x >= r.row.x0);
     for (const [i, r] of this.rows.entries()) if (!over[i]) this.rest(r);
     for (const b of this.baskets) if (!over[b.row]) { b.x = b.home.x; b.y = b.home.y; b.left = b.gone = false; b.fish = 0; }
+    for (const r of this.rows) if (r.raft && !(host.player.x > r.row.drift!.x1 - 10)) this.raftHome(r);
     for (const q of this.sitters) if (!q.done) { q.clock = NaN; q.phase = 'quiet'; q.u = 0; q.short = false; }
     // (his last heart went with the catch: the otter's word goes with it)
     if (this.caught?.say) host.passTip?.(this.caught.say);
@@ -445,13 +501,16 @@ export class BasketPiece implements StagePiece {
   /** the warning now, 0..1: her cheeks and their ears, one clock */
   private puff(): { k: number; look: boolean } {
     if (this.blind) return { k: 0, look: this.rows.some((r) => !Number.isNaN(r.clock) && !r.done && r.phase === 'look') };
-    for (const r of this.rows) if (!Number.isNaN(r.clock) && !r.done) { if (r.phase === 'ears') return { k: Math.min(1, r.s / 0.16), look: false }; if (r.phase === 'look') return { k: 1, look: true }; if (r.since >= 0 && r.since < 0.25) return { k: 1 - r.since / 0.25, look: false }; }
+    // (by a light that shines one way: when it is about to come over onto him)
+    for (const r of this.rows) if (r.lights && !Number.isNaN(r.clock)) for (const [i, n] of r.lights.entries()) if (n.ears >= 0 && Math.abs(this.px - r.row.otters[i].x) < r.row.sweep!.reach && (this.px - r.row.otters[i].x) * n.side < LIGHT.feet) return { k: Math.min(1, n.ears / 0.16), look: false };
+    for (const r of this.rows) if (!r.lights && !Number.isNaN(r.clock) && !r.done) { if (r.phase === 'ears') return { k: Math.min(1, r.s / 0.16), look: false }; if (r.phase === 'look') return { k: 1, look: true }; if (r.since >= 0 && r.since < 0.25) return { k: 1 - r.since / 0.25, look: false }; }
     return { k: 0, look: false };
   }
 
   private drawRow(ctx: CanvasRenderingContext2D, r: RowNow, host: PieceHost, on: (x: number, room?: number) => boolean) {
     const w = r.row, live = !Number.isNaN(r.clock) && !r.done, hot = live && r.phase !== 'free', t = host.t;
     if (w.passer) this.drawPasser(ctx, r, host);
+    if (r.lights) { this.drawSweep(ctx, r, host, on); return; }
     w.otters.forEach((o, i) => {
       if (!on(o.x, 200)) return;
       const y = feetOf(o, w.floor), mine = live && i === r.who, away: 1 | -1 = mine ? (r.side === 1 ? -1 : 1) : this.px < o.x ? 1 : -1;
@@ -477,12 +536,37 @@ export class BasketPiece implements StagePiece {
         putOtter(ctx, 'sleep', o.x, y, away, 1 + 0.03 * Math.sin(t * 2.2));
       } else putOtter(ctx, 'idle', o.x, y, away, 1 + 0.012 * Math.sin(t * 2.6 + i));
     });
+    if (r.raft) {
+      const f = r.raft.plat, bob = Math.sin(t * 1.7) * 0.9;
+      put(ctx, 'raft', 0, f.x + DRIFT.w / 2, f.y + BASKET_FRAMES.raft.h + bob * 0.5, DRIFT.w / BASKET_FRAMES.raft.w);
+      const k = Math.min(1, r.raft.v / DRIFT.v); if (k > 0.05) for (const [x, s] of [[f.x + DRIFT.w + 6, 1], [f.x - 14, 0.7], [f.x - 52, 0.45]] as const) put(ctx, 'foam', 0, x + 3 * Math.sin(t * 7 + x), f.y + 36, s, s, k * s);
+    }
     // (the line in front of them: they look over it)
     if (w.queue) this.drawLine(ctx, r, host.t);
   }
-  private drawBeam(ctx: CanvasRenderingContext2D, x: number, y: number, side: 1 | -1, a: number) {
+  /** each with his lamp held out on the side it lights, the light from it down to the floor, and a bright patch lying there as far as it goes; it swings over by his feet */
+  private drawSweep(ctx: CanvasRenderingContext2D, r: RowNow, host: PieceHost, on: (x: number, room?: number) => boolean) {
+    const w = r.row, reach = w.sweep!.reach, t = host.t;
+    w.otters.forEach((o, i) => {
+      if (!on(o.x, reach)) return;
+      const y = feetOf(o, w.floor), n = r.lights![i], sw = n.over < 1 ? Math.cos(n.over * Math.PI) * n.side : n.side, side: 1 | -1 = sw < 0 ? -1 : 1, lx = o.x + sw * 20;
+      if (this.caught?.row === r && this.caught.who === i) { const u = this.caught.t; putLantern(ctx, true, lx, y, side); putOtter(ctx, 'caught', o.x, y - Math.max(0, 26 * (1 - Math.abs(u * 5 - 1))), side); put(ctx, 'start', 0, o.x, y - 100, 1.1, 1.1, Math.max(0, 1 - u)); return; }
+      // (on the ground: from past his feet to as far as it lies; as it goes over it draws in to him and out again on the other side)
+      const far = reach * Math.abs(sw), a = Math.abs(sw);
+      if (far > LIGHT.feet + 20) { const mid = o.x + side * (LIGHT.feet + far) / 2, wide = (far - LIGHT.feet) / BASKET_FRAMES.patch.w; this.drawBeam(ctx, o.x + side * 28, y - 70, side, a, (far - 28) / BASKET_FRAMES.beam.w, 0.7); put(ctx, 'patch', 0, mid, y + 9, wide, 1, a); }
+      put(ctx, 'glow', 0, lx + side * LAMP.out, y - LAMP.up + 90, 1, 1, 1);
+      putLantern(ctx, true, lx, y, side);
+      if (n.ears >= 0) {
+        const k = Math.min(1, n.ears / 0.14), hop = 9 * Math.sin(Math.min(1, n.ears / 0.28) * Math.PI);
+        put(ctx, 'ears', 0, o.x + side * 6, y - hop - 75, 1, (0.3 + 0.7 * k) * (1 + 0.08 * Math.sin(n.ears * 30)));
+        putOtter(ctx, 'ears', o.x, y - hop, side);
+        put(ctx, 'start', 0, o.x + side * 3, y - hop - 104, 1, 1, Math.max(0, 1 - n.ears));
+      } else putOtter(ctx, 'idle', o.x, y, side, 1 + 0.012 * Math.sin(t * 2.6 + i));
+    });
+  }
+  private drawBeam(ctx: CanvasRenderingContext2D, x: number, y: number, side: 1 | -1, a: number, long = 1, tall = 1) {
     ctx.save(); ctx.translate(x, y - 32);
-    if (side < 0) ctx.scale(-1, 1);
+    ctx.scale(side * long, tall);
     put(ctx, 'beam', 0, 150, 150, 1, 1, a);
     ctx.restore();
   }

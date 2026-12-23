@@ -17,11 +17,13 @@ export const BASKET_FRAMES = {
   foot: { w: 24, h: 12, n: 1, what: 'one of his feet, out from under it as he shuffles' },
   fish: { w: 40, h: 26, n: 2, what: 'one fish lying on the lid, two ways up' },
   raft: { w: 140, h: 40, n: 1, what: 'a raft of tied logs, its deck level, drawn at the queue\'s own width' },
+  foam: { w: 46, h: 12, n: 1, what: 'the water curling white at the end of a raft that goes' },
   post: { w: 136, h: 186, n: 1, what: 'a thick mooring post an otter stands on, its foot down in the water. PAINTED: the game\'s own (w6c)' },
   stick: { w: 40, h: 136, n: 1, what: 'the tall stick a watcher\'s lantern hangs on, with its short arm: it holds the lamp over his head' },
   lantern: { w: 30, h: 60, n: 2, what: 'a watcher\'s own lamp, hung over his shoulder: dim; lit (he is the one who looks next). PAINTED: the game\'s own (dressnew-w6)' },
   glow: { w: 180, h: 180, n: 1, what: 'the lit lantern\'s light' },
   beam: { w: 300, h: 150, n: 1, what: 'the light of an otter\'s look, from his face at its left down to the floor at its right' },
+  patch: { w: 220, h: 20, n: 1, what: 'the light lying on the ground, warm, its two ends clear to see: how far a one-way light goes' },
   ears: { w: 36, h: 18, n: 1, what: 'two small round ears sprung straight up, a little bigger than the otter\'s own' },
   start: { w: 40, h: 34, n: 1, what: 'three short strokes over his head as the ears go up, and as he is caught' },
   blush: { w: 34, h: 16, n: 1, what: 'two red cheeks over the sitter\'s own' },
@@ -189,6 +191,10 @@ const PAINT: Record<Baked, (g: G, w: number, h: number, i: number) => void> = {
     const q = g.createLinearGradient(0, 0, w, 0);
     q.addColorStop(0, 'rgba(255, 238, 170, 0.62)'); q.addColorStop(0.7, 'rgba(255, 232, 160, 0.34)'); q.addColorStop(1, 'rgba(255, 228, 150, 0)');
     g.fillStyle = q; g.beginPath(); g.moveTo(0, 26); g.lineTo(w, 0); g.lineTo(w, h); g.lineTo(0, 40); g.closePath(); g.fill();
+  },
+  foam(g, w, h) { for (const [x, y, rx, ry] of [[12, 7, 10, 3.4], [25, 6, 11, 4.4], [37, 8, 7, 2.8]] as const) oval(g, x, y, rx, ry, 'rgba(240, 250, 250, 0.85)'); oval(g, 24, h - 3, 15, 1.8, 'rgba(150, 176, 182, 0.7)'); void w; },
+  patch(g, w, h) {
+    oval(g, w / 2, h / 2, w / 2 - 1, h / 2 - 1, 'rgba(255, 226, 130, 0.38)'); oval(g, w / 2, h / 2, w / 2 - 7, h / 2 - 4, 'rgba(255, 240, 178, 0.5)');
   },
   ears(g, w, h) {
     // (small and round, as an otter's are)
