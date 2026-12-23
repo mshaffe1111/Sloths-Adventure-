@@ -1,0 +1,39 @@
+diff --git a/src/game/chairWall.ts b/src/game/chairWall.ts
+index 03a34ab..3e038d8 100644
+--- a/src/game/chairWall.ts
++++ b/src/game/chairWall.ts
+@@ -100,6 +100,8 @@ export class ChairWall {
+   /** the last one trodden on, counted the way he goes (-1: none yet), and how long he has stood on plain ground */
+   private at = -1;
+   private rest = 0;
++  /** [try, DIRECT-54] when each chair, counted the way he goes, is due: a breath after he treads the one `ahead` before it */
++  private due: number[] = [];
+   constructor(readonly row: ChairWallRow, readonly easy: boolean) {
+     this.order = row.from.flatMap((q) => (typeof q === 'string' ? Array(CHAIR.cols).fill(null) : [...q]));
+     this.seats = this.order.map(newSeat);
+@@ -135,7 +137,7 @@ export class ChairWall {
+     if (him.seat >= 0) {
+       const s = this.seats[him.seat];
+       this.at = this.seq(him.seat);
+-      if (s.trod < 0 && s.k > CHAIR.solid) { s.trod = 0; if (this.row.mode !== 'stays') s.blink = CHAIR.blink; out.push({ what: 'trod', seat: him.seat }); }
++      if (s.trod < 0 && s.k > CHAIR.solid) { for (let j = 0; j <= this.at + this.ahead; j++) this.due[j] ??= this.t + breath; s.trod = 0; if (this.row.mode !== 'stays') s.blink = CHAIR.blink; out.push({ what: 'trod', seat: him.seat }); }
+     }
+     // on plain ground: a wall that goes is whole again
+     this.rest = him.ground !== null ? this.rest + dt : 0;
+@@ -145,6 +147,7 @@ export class ChairWall {
+       const y = him.ground, on = (i: number) => { const q = this.row.floor - rowsUp(i) * CHAIR.row; return this.row.way === 'down' ? q > y + 8 : q < y - 8; };
+       let first = n; for (let i = 0; i < n; i++) if (on(i)) first = Math.min(first, this.seq(i));
+       this.at = first - 1;
++      if (this.row.mode === 'calls') { this.due = []; for (let j = 0; j < first + this.ahead; j++) this.due[j] = 0; }
+     }
+     for (let i = 0; i < n; i++) {
+       const s = this.seats[i], q = this.seq(i), mode = this.row.mode;
+@@ -154,7 +157,7 @@ export class ChairWall {
+       if (mode === 'calls') {
+         const under = this.at < 0 ? undefined : this.seats[this.row.way === 'down' ? n - 1 - this.at : this.at], half = !under || under.trod < 0 || under.trod >= breath / 2, far = this.at + this.ahead;
+         awake = !s.gone && (s.trod >= 0 || (q > this.at && q <= far + 1));
+-        want = want && (s.trod >= 0 || (q > this.at && (q < far || (q === far && (half || s.k > 0)))));
++        void half; want = want && (s.trod >= 0 || (q > this.at && this.t >= (this.due[q] ?? 1e9)));
+       }
+       if (stepSeat(s, dt, want, awake)) out.push({ what: want ? 'out' : 'in', seat: i });
+     }
