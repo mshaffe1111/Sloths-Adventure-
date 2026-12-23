@@ -135,8 +135,9 @@ function lay63(s: Setting): { layout: DirectLayout; marks: Marks63 } {
 
   // 1 THE ROCK YAWNS. She lies against the bank like any other rock; she sets off with him, and there is nothing to do but stand: that is the joke
   beat('1 the rock yawns');
+  // (behind him as he starts: "Check the start too"; a find lies over 320 px from where he does, finds.test.ts)
   const snail = at(56, 100);
-  bank(410, 100, { flag: 230, p: [366] });
+  bank(640, 100, { flag: 470, p: [596] });
   bank(250, 62, { p: [120] });
   water('clear');
   const [first] = backs({ who: 'manatee', g: 70, by: 430, ride: true, speed: 80 });
@@ -254,7 +255,7 @@ function lay63(s: Setting): { layout: DirectLayout; marks: Marks63 } {
   b.x1 = x;
   const exit = x - 170;
   return {
-    layout: { width: x, height: 2300, spawn: at(170, 100), exit: at(exit, HIGH.bank), beats: beats.map((q) => ({ ...q, finds: q === beats[0] ? [{ ...snail, id: 'w6_snail' }] : undefined })) },
+    layout: { width: x, height: 2300, spawn: at(400, 100), exit: at(exit, HIGH.bank), beats: beats.map((q) => ({ ...q, finds: q === beats[0] ? [{ ...snail, id: 'w6_snail' }] : undefined })) },
     marks: { crux: { flag: at(lipBank.x0 + 80, 68), lip, plan: crux.plan, row: crux.row, bank: over }, herons, arches: low.plan, ride, brave: hi, snail, exit, banks },
   };
 }

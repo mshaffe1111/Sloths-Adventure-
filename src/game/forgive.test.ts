@@ -9,6 +9,7 @@
  *   G8 the validator: an Easy step that needs a full-hold jump fails easyHoldCheck; one a 70% hold climbs passes; Easy softens the
  *      first (a step halfway up in front of it, the rise still there) until it passes. Every Easy stage on rolls 1-3: easyMode.test.ts.
  */
+import { rolledSample } from './rolledSample.ts';
 import test, { after } from 'node:test';
 import assert from 'node:assert/strict';
 import { RealPlay } from './realPlay.ts';
@@ -131,9 +132,10 @@ function face(id: string, h: number): boolean {
   return Math.abs(sim.p.y - (Y - h)) < 1 && sim.p.x > EDGE;
 }
 
-test('G4 a jump into a 90 px face carries over its lip, in World 1 and in a generated world (6-3)', () => {
+test('G4 a jump into a 90 px face carries over its lip, in World 1 and in a generated world', () => {
   assert.ok(face('1-3', 90), 'World 1');
-  assert.ok(face('6-3', 90), 'World 6, generated');
+  const id = rolledSample();
+  assert.ok(face(id, 90), `${id}, generated`);
 });
 
 test('G8 the validator: an Easy step that needs a full-hold jump fails; one a 70% hold climbs passes', () => {

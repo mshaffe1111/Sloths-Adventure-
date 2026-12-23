@@ -10,6 +10,7 @@
  * down the way, so climbing back counted as progress); put past a puzzle room, he walked back into it, or stood on its top and it
  * "started again"; and a rescue put him back on the spot he had just failed. On main 6-3 and 1-4 ran out the clock on every roll.
  */
+import { rolledSample } from './rolledSample.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { FirstTimerRun, firstTimer, freshPhone, FT_ADULT, FT_KID, type FirstTimer } from '../../tools/inspect/firsttimer.ts';
@@ -117,11 +118,11 @@ test('a climb he keeps falling back down: after the third fall from the same spo
   }
 });
 
-test("put past a puzzle room he goes on from there, not back into it: 6-3's seesaw reaches the shrine (the kid, every roll)", () => {
+test("put past a puzzle room he goes on from there, not back into it: a rolled stage with a room reaches the shrine (the kid, every roll)", () => {
   // (the route runs through the room's far wall there: placed at the nearest point, he walked back into the room until the cap)
   for (const seed of [1, 2, 3]) {
-    const r = firstTimer('6-3', seed, FT_KID);
-    assert.equal(r.end, 'shrine', `6-3 seed ${seed}: ${r.end} at ${r.time} s, x ${r.x}`);
+    const id = rolledSample('room'), r = firstTimer(id, seed, FT_KID);
+    assert.equal(r.end, 'shrine', `${id} seed ${seed}: ${r.end} at ${r.time} s, x ${r.x}`);
   }
 });
 

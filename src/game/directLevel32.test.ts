@@ -6,6 +6,7 @@
  * (in src/game so the CI's test list runs it: ciTests.test.ts)
  */
 import './headlessDom.ts';
+import { rolledSample } from './rolledSample.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { generateStage } from './stageGenerator.ts';
@@ -50,7 +51,7 @@ test('a stage that is not in the registry gets exactly the stage it got before (
   //  (DIRECT-43); REL-45. None found is a failure, never a skip)
   const handClimb = generateAllLevels().find((l) => !l.secret && l.objectiveType === 'ascent' && HAND_STAGES[l.id] && !DIRECT_LEVELS[l.id])?.id;
   if (!handClimb) throw new Error('no hand-made climb is left on the old builder to sample');
-  const SAMPLES = ['1-2', handClimb, '6-3'];
+  const SAMPLES = ['1-2', handClimb, rolledSample()];
   for (const id of SAMPLES) assert.equal(DIRECT_LEVELS[id], undefined, `${id} is a direct level: pick another sample`);
   const withIt = SAMPLES.map((id) => SETTINGS.map((s) => whole(id, s)));
   // (the registry emptied: the loader as it was before any direct level)
