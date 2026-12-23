@@ -1,0 +1,9 @@
+6-79 adult normal: 0/6 PASS, 0/6 CLEAN, times 136,136,136,136,136,136 s
+6-79 adult easy: 0/6 PASS, 0/6 CLEAN, times 130,130,130,130,133,130 s
+6-79 child normal: 0/6 PASS, 0/6 CLEAN, times 220,226,230,221,224,232 s
+6-79 child easy: 0/6 PASS, 0/6 CLEAN, times 186,182,176,180,180,174 s
+6-79 expert normal: 0/6 PASS, 0/6 CLEAN, times 154,152,152,161,151,151 s
+6-79 kid normal: 0/6 PASS, 0/6 CLEAN, times 139,147,148,136,139,148 s
+6-79 kid easy: 0/6 PASS, 0/6 CLEAN, times 136,140,140,143,143,140 s
+6-79 middle normal: 0/6 PASS, 0/6 CLEAN, times 155,163,155,161,157,154 s
+6-79 middle easy: 0/6 PASS, 0/6 CLEAN, times 150,148,150,150,155,149 s
