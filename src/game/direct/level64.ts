@@ -138,7 +138,8 @@ export function build64(s: Setting): DirectLayout {
         { x: 2100, text: LINES_64.crab, story: 'Pokey', on: mudOpen('crab') },
         { x: 5260, text: LINES_64.chair, story: 'Pokey', band: [y(560), y(400)], beforeX: 5640 },
         { x: 9560, text: LINES_64.sea, story: 'Pokey', on: tideMoves('sea', 0) },
-        { x: 1600, text: LINES_64.mud, story: 'Pokey', on: tideRests('sea', 0), beforeX: CRUX_64.at },
+        // (gone when he is up on the crux's flag rock: over the band)
+        { x: 1600, text: LINES_64.mud, story: 'Pokey', on: tideRests('sea', 0), beforeX: CRUX_64.at, band: [y(762), y(0)] },
         { x: 0, text: LINES_64.stay, story: 'Dot', on: 'dot:wakes', beforeX: 700 },
         { x: 0, text: LINES_64.she, story: 'Pokey', on: 'dot:wakes', beforeX: DOOR_64.x + 130 },
       ],
