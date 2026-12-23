@@ -1,20 +1,20 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8. Rewritten Wed 12-23, 1:30 AM ET, at the stop.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8. Rewritten Wed 12-23, 6:27 AM ET, day started.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 The lead's branch is `claude/practical-hopper-ddpvwh` (this session can push only there). Helpers read RULES.md, the cards and the methods from
 `ccr-30301e37-pzupmq` (5c0951528). Before this: `reference/archive/status/2026-12-23-to-1238am.md`. Earlier days in the same folder.
 
 ## START HERE
-**STOPPED on Matt's word (10:54 PM 12-22): "Of we don't run out at 2am. Lets stop and i will start it back up tomorrow".** NOTHING STARTS until he says so.
+**STARTED BY MATT 6:18 AM 12-23: "Let's do 0.10.20. And let's start up working at the same rate we were working yesterday."** Ten lanes sent 6:26 AM, all on J7.1; the day's page: `reference/handoffs/briefs-1223/DAY.txt`.
 **HIS BAR (5:56 PM, on the live 4-9):** "4-9 is just thrown together. This is just AI alop. Dont know where to climb... dont ever half ass a level like this again". No level goes out until the lead
 has gone through it at phone size, start to finish, both shapes, AND Matt has seen pictures of it. PR only on his word "push".
 
 1. **LIVE**: 0.10.19 (5-1 to 5-4), main 88d80496dd59e30cd42f8ec00318cedcddba80fa, APK v0.10.19-64.
-2. **0.10.20 (the cures of 4-9 and 5-1 to 5-4) IS READY; Matt was asked for "push" at 12:47 AM 12-23, no answer yet.** Branch release-0.10.20, head 809bdd72d59e953ee3e9c36f55038f3ff2a8405d;
+2. **0.10.20 (the cures of 4-9 and 5-1 to 5-4) = PR #97, opened 6:20 AM on his word, mergeable clean; HE MERGES. Then: deploy ran, live shows 0.10.20, APK on Releases.** Branch release-0.10.20, head 809bdd72d59e953ee3e9c36f55038f3ff2a8405d;
    candidate 4f2bc17107e68a3a81bffe6f2932220d0468a828 (after it only reference/ changes).
    - Full run https://github.com/mshaffe1111/Sloths-Adventure-/actions/runs/51244576384 SUCCESS (CHECKED). REL-52's own list green on the locked packages (REPORTED). Played by the lead on the candidate, both shapes (CHECKED):
      4-9 194.1 s 0 hearts; 5-1 176.1 s 0; 5-2 135.3 s 1; 5-3 144.8 s 2; 5-4 207.4 s 2.
-   - ON HIS "PUSH": PR into main, not a draft, REST; body = `reference/qa-reports/REL-52/PR-BODY.md` on that branch with ONE correction: floorsee reads 0 red on 4-9 with ENG-W5D's cured tool (b89e3d260), both causes the tool's own;
+   - DONE: PR into main, not a draft; body = `reference/qa-reports/REL-52/PR-BODY.md` on that branch with ONE correction: floorsee reads 0 red on 4-9 with ENG-W5D's cured tool (b89e3d260), both causes the tool's own;
      5-1 to 5-4 0 red, 6 to look at (lowest 5-4 upright x 6,777, 0.47); 43 of 5-4's stretches shut at the start were not judged. After his merge: the deploy ran, the APK is on Releases.
    - OPEN IN IT, said in the PR: 5-4 upright 1.42x of 4-3 (bar 1.2x, same as live); the 200 to 300 ms stop at the change of light in 5-1 and 5-2 (on live too; cured in B); 5-4's pictures 404 MB (rule 300).
 3. **RELEASE B (5-5 to 5-9): J7.1 = 1e98c9f6942d09bb6448e080625ad0e476ec8283** on t-eng-w5join (tip cfc077bfe21592d4614011da56f08eb9a18ef581 adds only reports). NOT a release.
@@ -40,7 +40,7 @@ has gone through it at phone size, start to finish, both shapes, AND Matt has se
    (j) seven old-level test files rewritten, unused pieces deleted; (k) 5-4's picture memory and upright frame; test link file packing (440 at most, J7.1 reads 438);
    (l) the finish camera puts the door's orchid behind the progress bar (every world; seen again in 5-7 sideways); 1-10's lair 561 pictures, limit 400: ask live main; 8-4 dark from its first step (World 8's rebuild).
 
-## Lanes (all on Opus 5.6; all pushed and stopped)
+## Lanes (all on Opus 5.6; all running from 6:26 AM 12-23 but the resting ones)
 DIRECT-55 session_01FhBbYMTA8EL4Qp4ya7AH7K | DIRECT-56 session_01FhBbYKFw9T7FoCtTwYtyMt | DIRECT-57 session_01FhBbYNQ57hHgAAczi5PGfS | DIRECT-58 session_01FhBbYM5cpzCauXkxtV3aSX |
 DIRECT-59 session_01FhBbYNLyLZzW9642tPiDG8 | ENG-LIGHT session_01FhBbYNWETZhoKvYo8WhYSz (code a2fcb26fc) | ENG-W5D session_01FhBbYN5E3qL8hAgHtpMXJk | ENG-W5JOIN session_01FhBbYKMaiB9cyUX73xcqaf |
 REL-51 session_01FhBbYP7uJg1vyVtaQQLg1w | REL-52 session_01FhBbYNkzDVWVCfHCwa76yD | resting: ENG-W5E session_01FhBbYNm2hMdC3ukXFvWg9s, ENG-SPIREFOOT session_01FhBbYMSTTVcW5aD5rKzJ3f, ENG-LAIRDRAW session_01FhBbYN2yci2JT6oPfummaC, ENG-STEPFOOT session_01FhBbYNLr9hCrjvymVezNSJ, ART-W5C session_01FhBbYMvA6MKTGtSy2XAWj8.
@@ -54,7 +54,7 @@ A FRAME FIGURE COUNTS ONLY from pairwalk.mjs of e3d276853 (each side in its own 
   level; (5) Matt picks the main one; the lead adds the best of the other two. The 12-19 vote and w5-mix.md are set aside.
 - WORLD LENGTH (Matt 12-19 1:08 PM, his answer to the lead's question): ship 4-5 and 4-6 as they are (about 2.5 min each); the lead's
   own November line "each world plays longer on average than the one before" is RETIRED. Matt's 2-minute floor per stage stands.
-- NORMAL PACE (Matt 12-17 10:38 AM): the all-out "use the week" burn (12-15) is over. The lead runs about five working lanes at a time,
+- PACE NOW (Matt 12-23 6:18 AM): "the same rate we were working yesterday" (about ten lanes). Before it: NORMAL PACE (12-17 10:38 AM): the all-out "use the week" burn (12-15) is over. The lead runs about five working lanes at a time,
   resumes a lane only when it is needed, and lets waiting lanes sit idle (an idle lane costs nothing; a resumed one re-reads its whole context).
 - LANES ARE THE LEAD'S (Matt 12-15 11:37 AM): the lead sets the count (RULES rule 8); every lane looked at every 30 minutes.
 - STORY IN A BOX (Matt 12-15 1:36 PM: "That may be the best innovation we've had in this game in a long time."): every new level tells its
@@ -75,7 +75,7 @@ A FRAME FIGURE COUNTS ONLY from pairwalk.mjs of e3d276853 (each side in its own 
 - CALLS OF THIS SIZE ARE THE LEAD'S (Matt 12-21 5:48 PM: "Hey, I'll let you decide things like this."): decide, tell him in one line.
 
 ## Waiting on Matt
-- His "push" for 0.10.20 (asked 12:47 AM 12-23).
+- His merge of PR #97.
 - "ready" for the first painting tap (at most $8.94 for both), his World 6 picks (https://claude.ai/artifact/E3Ha64rC2nVs6M8xRPLJBY), how World 5's difficulty and the swim feel, whether later World 5 falls should cost a life.
 - PARKED: main still carries the pre-12-03 CLAUDE.md, laws hook and lead notes; the current ones ride in with a release, docs only, on his word.
 - Test link EnK5hmtGubQeKhKEdgignb is still 1:53 PM 12-22's build.
