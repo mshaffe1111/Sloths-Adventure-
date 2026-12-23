@@ -59,12 +59,12 @@ No walk: he rides it.
 **Sideways:** under three floors at the usual size. Before each choice the view draws back once and shows the whole hall: 810 px of world, Pokey 43 px on 844 x 390 and 32 on 782 x 288, by arithmetic. The hall is then 330 px wide in the middle, the hearts stand beside it; the goal sign has to step aside for that second. "Before each choice" means: when a ride has ended and all four stand still.
 
 ## Played on SCOUT-W7's gray page (6a0eed885, 12-23, my script on the arrow keys, 390 x 844 and 844 x 390; not a thumb)
-Right order, seconds from the door till they are out: hall 3 5.7, hall 6 about 20, hall 8 about 24, the same both ways up.
+Right order, seconds from the door till they are out: hall 3 5.7, hall 6 17, hall 8 20, the same both ways up, by a hand that never thinks.
 - **Why B goes up is plain in the picture:** a leg for each who gets on, down to the floor. A piece at rest tells it beforehand: fingers hanging = down, none = up.
 - **Hall 3 played itself:** Pokey stood on the piece already, 3 s of waiting, up, a second's walk. Tried with the way in on plain floor at the left (now in the table): the legs come one by one because HE walked there (`page-played/hall3-from-the-left.jpg`).
-- **Stopping in the middle of a piece did nothing**, for as long as he stood there: the third hat was one px short. Cure above, tried.
+- **Stopping in the middle of a piece did nothing**, for as long as he stood there: the third hat was a few px short. Cure above, tried.
 - **The last picture was missing:** the hands let go as soon as a piece lies (`page-played/hall8-the-end-no-hands.jpg`). A grip that has held STAYS closed until that piece moves again, and on the last ride they all show. That picture is why the level exists.
-- *No hand* with two pieces moving: both let go alike. The one that found nothing should be the one you look at; the other's grip is pulled open last.
+- *No hand* reads well: the lower one holds, the upper one snaps at the air, three heads turn to him, up again.
 - Sideways the drawing back works; Pokey stays readable. While a piece rides, the door is out of the picture, and that does no harm.
 - Hall 7 is not on the page: still open whether it is folded into 8.
 
