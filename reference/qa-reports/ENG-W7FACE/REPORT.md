@@ -62,7 +62,7 @@ A level builder should count from the highest thing he can stand on near a stone
 | The lock | 100 of 100 stages unchanged on 89f666320, 16 layouts, both settings (after it, only the toy's stone 3 speed changed) | lock.txt |
 | 279 test files that touch what I changed | first version: 2,742 pass, 1 fail, and that one is red on the base too (below) | |
 | Types, generality, chunk size | tsc and generality clean on this version; chunkcheck PASS on the first | |
-| Draw limits (drawcheck) | running, alone, on 59139d166 | |
+| Draw limits (drawcheck) | PASS on 59139d166, run alone: 58 of 58 asked. It plays the live stages; the toy is not among them | drawcheck.txt |
 
 - The page's player failed twice while other work was running (Normal 1.0 and 2.0, sideways): its keys came late. Alone, both passed.
 - The hand needed teaching three times (to go back for a missed B, to go straight home to A, to keep trying). It proves the toy can be done, not that
