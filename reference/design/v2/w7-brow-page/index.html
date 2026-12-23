@@ -79,14 +79,17 @@ function drawTips(d,y,v){if(v<=0)return;const a=d<0?0:HALL;for(let i=0;i<4;i++){
 // him whole, sitting: feet on the floor at y = F, the face on top of the chest. Returns the y of the face's top
 function drawWhole(F,o={}){let y=F;const at={};for(const[n,h]of STACK){y-=h-6;at[n]=y}for(const[n]of[...STACK].reverse())if(!o.only||o.only.includes(n))drawPart(n,HALL/2,at[n],0);if(!o.only||o.only.includes('hand'))drawPart('hand',HALL/2,at.belt+6,0,1);return{top:y-FACE.h+8,at}}
 
-// the word he says, over his head, and then all nine along the wall, each a little after the other. y = the face's top; v = seconds since his eyes were open
-function drawWords(y,v){const W=[['MIND','THE','STEP.','THE','FLOOR'],['IS','NOT','VERY','GOOD.']];x.textAlign='left';
-  const big=ez(u(v,0,.5))*(1-ez(u(v,1.5,1.9)));if(big>0)al(big,()=>{x.fillStyle='#fff1b8';x.font='700 54px system-ui,sans-serif';x.textAlign='center';x.fillText('GOOD.',HALL/2,y-150);x.textAlign='left'});
-  if(v>1.7){x.font='700 34px system-ui,sans-serif';let n=0;W.forEach((q,k)=>{const w=q.map(z=>x.measureText(z).width),all=w.reduce((a,b)=>a+b,0)+(q.length-1)*18;let a=HALL/2-all/2;q.forEach((z,i)=>{const on=ez(u(v,1.8+n*.16,2.1+n*.16));n++;al(on,()=>{x.fillStyle='#fff1b8';x.fillText(z,a,y-172+k*44)});a+=w[i]+18})})}}
+// RULED by the lead, 6:11 PM: his eyes, 2.0 s with nothing else, then GOOD., then the other eight in the order Pokey met them; his thumb is free, and they go on if he walks off.
+// GOOD. stands in its own place from the start, the last of the nine, so that the rest fills up before it: good, and then not very good.
+// y = the face's top; v = seconds since his eyes stand open. WORDS.end = when the last one is lit
+const WORDS={good:2,first:3.4,each:.28,end:3.4+8*.28+.3};
+function drawWords(y,v){const W=[['MIND','THE','STEP.','THE','FLOOR'],['IS','NOT','VERY','GOOD.']];if(v<WORDS.good)return;x.save();x.textAlign='left';x.font='700 38px system-ui,sans-serif';x.fillStyle='#fff1b8';let n=0;
+  W.forEach((q,k)=>{const w=q.map(z=>x.measureText(z).width),all=w.reduce((a,b)=>a+b,0)+(q.length-1)*18;let a=HALL/2-all/2;q.forEach((z,i)=>{const last=z==='GOOD.',t0=last?WORDS.good:WORDS.first+n++*WORDS.each,on=ez(u(v,t0,t0+.35));
+    if(on>0){x.shadowColor='#ffd98a';x.shadowBlur=4+26*on*(1-u(v,t0+.35,t0+1.1));al(on,()=>x.fillText(z,a,y-172+k*50));x.shadowBlur=0}a+=w[i]+18})});x.restore()}
 
 // the film: thirty seconds. PLAY is where DIRECT-54's numbers go: which part, from which side (it lifts that end), when its fingertips show
 const PLAY=[['foot',-1,2.0],['knee',1,6.0],['belt',1,10.0],['chest',-1,14.0],['hand',1,18.0]];
-const WARN=2,SHOVE=.45,CROSS=.9,SINK=1.1,STEP=210,Y0=330,F=Y0+5*STEP+FACE.h-8+(64+84+54+150-24),END=22.6,T=30;
+const WARN=2,SHOVE=.45,CROSS=.9,SINK=1.1,STEP=210,Y0=330,F=Y0+5*STEP+FACE.h-8+(64+84+54+150-24),END=22.6,T=32;
 const X0=330;let S;
 function state(t){let y=Y0,tilt=0,side=0,p=X0,parts=[],sm=Math.sin;const own=8; // at the start they stand level
   let pos=X0+44,last=1;const s={y,tilt:0,left:.15,right:.15,parts:[],tips:[],open:0,p:pos,f:1,go:0};
@@ -116,13 +119,13 @@ function drawBrow(t,W,H){S=state(t);const w=drawAt();
   for(const[d,y,v]of S.tips)drawTips(d,y,v);
   drawFace({x:X0,y:S.y,tilt:S.tilt,left:S.left,right:S.right,open:S.open,look:0});
   const on=a=>S.y+(a-X0)*Math.tan(S.tilt);sentries(t,on);pokey({x:S.p,y:on(S.p),f:S.f,go:S.go});
-  if(t>END+2.4)drawWords(S.y,t-END-2.4);
+  drawWords(S.y,t-END-2.2);
   x.restore()}
 const drawAt=()=>0;
 // the three: no hats, moss (ruled). They stand where he was half a second ago, 32 px apart; at the very end the moss goes up and stays up
 function moss(a,b,o={}){const st='#9aa3b0',ed='#3a3f49',h=(o.up||0)*22,w=o.go?Math.sin(T0*9)*6:0;x.save();x.translate(a,b);ln([[-6,-14],[-6+w,-4]],9,ed);ln([[6,-14],[6-w,-4]],9,ed);rr(-14,-50,28,38,6,st,ed);rr(-13,-75,26,26,8,st,ed);for(const q of[-5,6])el((o.f||1)*2+q,-63,2.6,3.2,'#23262d');
   ln([[-(o.f||1)*17,-2],[-(o.f||1)*17,-92]],3,ed);if(h>2)ln([[(o.f||1)*12,-42],[(o.f||1)*22,-62],[(o.f||1)*10,-78-h]],5,ed);el(0,-75-h,15,6,'#6f8f4a','#435a2c');if(o.fl){el(3,-82-h,4,4,'#fff');el(3,-82-h,1.6,1.6,'#ffd34d')}x.restore()}
-function sentries(t,on){const l=state(Math.max(0,t-.5)),d=l.p>330?1:-1;for(let i=2;i>=0;i--){const a=l.p-(l.f)*(34+i*32),up=ez(u(t,END+3.2+i*.12,END+3.7+i*.12));moss(a,on(a),{f:S.f,go:l.go,up,fl:i===0})}}
+function sentries(t,on){const l=state(Math.max(0,t-.5)),d=l.p>330?1:-1;for(let i=2;i>=0;i--){const a=l.p-(l.f)*(34+i*32),up=ez(u(t,END+4.5+i*.12,END+5+i*.12));moss(a,on(a),{f:S.f,go:l.go,up,fl:i===0})}}
 
 const c=document.getElementById('c');window.T=T;window.paint=t=>{const w=innerWidth,h=innerHeight,d=Math.min(2,devicePixelRatio||1);if(c.width!==w*d||c.height!==h*d){c.width=w*d;c.height=h*d}x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);T0=t;drawBrow(t,w,h)};
 if(!location.hash)requestAnimationFrame(function f(m){paint((m/1000)%T);requestAnimationFrame(f)})}</script></body></html>

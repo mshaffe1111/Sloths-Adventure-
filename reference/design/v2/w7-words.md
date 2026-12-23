@@ -62,7 +62,7 @@ For DIRECT-52 (7-2, 7-4, 7-6), DIRECT-54 (7-3, 7-7, 7-8, 7-9), DIRECT-63 (7-5), 
 | | the first ride that went wrong; three faces turn to him | Pokey | I know. I know. | 4 | NEW, once |
 | | he has crossed a piece three times and it won't go | Pokey | It wants all four of us. | 4.5 | NEW, he can't find it |
 | | he has opened his eyes | the stone | GOOD. | lit | |
-| | *and along the wall, all nine* | the stone | **MIND THE STEP. THE FLOOR IS NOT VERY GOOD.** | stays | |
+| | *his eyes, 2.0 s with nothing else; then GOOD., in its own place, the last of the nine; 1.4 s later the other eight light up before it, in the order Pokey met them. His thumb is free, they go on if he walks off (ruled 6:11 PM)* | the stone | **MIND THE STEP. THE FLOOR IS NOT VERY GOOD.** | stays | |
 | *7-10* | *the scene before* | | *"I... heard... you were... coming." and what follows* | | BUILT |
 | **7-10** | the minute that can't hurt; a hand lands on him | Pokey | Oof! | 1 | |
 | | the first ring | tip | **He does what I did. Only later.** | 5 | ruled. **⑥** |

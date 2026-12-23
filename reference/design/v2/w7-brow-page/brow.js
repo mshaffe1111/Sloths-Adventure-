@@ -30,7 +30,10 @@ function drawTips(d,y,v){if(v<=0)return;const a=d<0?0:HALL;for(let i=0;i<4;i++){
 // him whole, sitting: feet on the floor at y = F, the face on top of the chest. Returns the y of the face's top
 function drawWhole(F,o={}){let y=F;const at={};for(const[n,h]of STACK){y-=h-6;at[n]=y}for(const[n]of[...STACK].reverse())if(!o.only||o.only.includes(n))drawPart(n,HALL/2,at[n],0);if(!o.only||o.only.includes('hand'))drawPart('hand',HALL/2,at.belt+6,0,1);return{top:y-FACE.h+8,at}}
 
-// the word he says, over his head, and then all nine along the wall, each a little after the other. y = the face's top; v = seconds since his eyes were open
-function drawWords(y,v){const W=[['MIND','THE','STEP.','THE','FLOOR'],['IS','NOT','VERY','GOOD.']];x.textAlign='left';
-  const big=ez(u(v,0,.5))*(1-ez(u(v,1.5,1.9)));if(big>0)al(big,()=>{x.fillStyle='#fff1b8';x.font='700 54px system-ui,sans-serif';x.textAlign='center';x.fillText('GOOD.',HALL/2,y-150);x.textAlign='left'});
-  if(v>1.7){x.font='700 34px system-ui,sans-serif';let n=0;W.forEach((q,k)=>{const w=q.map(z=>x.measureText(z).width),all=w.reduce((a,b)=>a+b,0)+(q.length-1)*18;let a=HALL/2-all/2;q.forEach((z,i)=>{const on=ez(u(v,1.8+n*.16,2.1+n*.16));n++;al(on,()=>{x.fillStyle='#fff1b8';x.fillText(z,a,y-172+k*44)});a+=w[i]+18})})}}
+// RULED by the lead, 6:11 PM: his eyes, 2.0 s with nothing else, then GOOD., then the other eight in the order Pokey met them; his thumb is free, and they go on if he walks off.
+// GOOD. stands in its own place from the start, the last of the nine, so that the rest fills up before it: good, and then not very good.
+// y = the face's top; v = seconds since his eyes stand open. WORDS.end = when the last one is lit
+const WORDS={good:2,first:3.4,each:.28,end:3.4+8*.28+.3};
+function drawWords(y,v){const W=[['MIND','THE','STEP.','THE','FLOOR'],['IS','NOT','VERY','GOOD.']];if(v<WORDS.good)return;x.save();x.textAlign='left';x.font='700 38px system-ui,sans-serif';x.fillStyle='#fff1b8';let n=0;
+  W.forEach((q,k)=>{const w=q.map(z=>x.measureText(z).width),all=w.reduce((a,b)=>a+b,0)+(q.length-1)*18;let a=HALL/2-all/2;q.forEach((z,i)=>{const last=z==='GOOD.',t0=last?WORDS.good:WORDS.first+n++*WORDS.each,on=ez(u(v,t0,t0+.35));
+    if(on>0){x.shadowColor='#ffd98a';x.shadowBlur=4+26*on*(1-u(v,t0+.35,t0+1.1));al(on,()=>x.fillText(z,a,y-172+k*50));x.shadowBlur=0}a+=w[i]+18})});x.restore()}
