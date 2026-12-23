@@ -126,9 +126,11 @@ await Promise.all([{ id: 'upright', viewport: { width: 390, height: 844 } }, { i
   });
   for (const sc of scenes) {
     await page.evaluate((at) => window.__set(at), sc.at);
-    const want = [...sc.shots]; let k = 0;
+    const want = [...sc.shots]; let k = 0, done = 0;
     for (let f = 0; f < sc.s * 30 && (want.length || clip); f += 2) {
       const r = await page.evaluate(([n, s]) => window.__run(n, s), [2, sc]);
+      // (a clip of the first two herds ends soon after he is across: no idling on the bank)
+      if (clip && (sc.at.herd === 1 || sc.at.herd === 2) && (done || r.now === 'over') && ++done > 20) break;
       const name = clip ? 'c' : typeof want[0] === 'number' ? (r.t >= want[0] ? String(want.shift()) : null) : want.includes(r.now) ? (want.splice(want.indexOf(r.now), 1), r.now) : null;
       // (a moment by name: a little into it)
       if (process.env.TRACE && r.t > (+process.env.FROM || 0) && f % (+process.env.EVERY || 20) === 0) console.log(JSON.stringify(r));
