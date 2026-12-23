@@ -8,13 +8,12 @@ import type { GeneratedStage } from '../stageGenerator.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import type { PlayerState } from '../types.ts';
 import { drawHeroSloth } from '../vectorArt.ts';
-import { LOOK_BACK, lookBackSecs, PaperGrid, PICTURE, STROKE, StrokeLine, type StrokePaint, type StrokeRow } from '../stroke.ts';
-import { Brush, drawBlot, drawInk, drawStorey, deepAt, freeInk, hueAt, INK, inkBytes, inkPieces, PaperSheet, Picture, warmBlots, warmFront, warmInk, type Dab, type InkPiece } from '../strokeArt.ts';
+import { LOOK_BACK, lookBackSecs, PaperGrid, PICTURE, STROKE, StrokeLine, type StrokeRow } from '../stroke.ts';
+import { Brush, drawBlot, drawInk, deepAt, freeInk, hueAt, INK, inkBytes, inkPieces, PaperSheet, Picture, warmBlots, warmInk, type Dab, type InkPiece } from '../strokeArt.ts';
 
-/** for the cost runs alone (direct/strokeHarness.ts). `on`: the same climb with no paper, no line and every root painted; `air`: and the screen's leaves and fireflies left
- *  out, as the paper leaves them; `walked`: this road is behind him
- *  already as the stage starts (his feet), so a check that sets him down anywhere sees the coloured picture */
-export const BARE: { on: boolean; air?: boolean; walked: ReadonlyArray<readonly [number, number]> | null } = { on: false, walked: null };
+/** for a draw check alone (direct/strokeHarness.ts): this road (his feet) is behind him already as the stage starts, so a check that sets him down
+ *  anywhere sees the coloured picture, the dearest there is */
+export const WALKED: { road: ReadonlyArray<readonly [number, number]> | null } = { road: null };
 
 /** he is never drawn smaller than this in the look back (a share of his size) */
 const HIM = 0.5;
@@ -23,27 +22,22 @@ const ease = (u: number) => (u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u));
 export class StrokePiece implements StagePiece {
   readonly kind = 'stroke';
   readonly layers: readonly PieceLayer[] = ['far', 'back', 'world', 'glow'];
-  readonly paint: StrokePaint;
   readonly line = new StrokeLine();
   readonly grid: PaperGrid;
   readonly pieces: InkPiece[];
   private readonly brush: Brush;
-  private readonly sheet: PaperSheet | null;
+  private readonly sheet: PaperSheet;
   /** the whole climb, small: none until he nears the top */
   private picture: Picture | null = null;
   /** dabs still soaking in, and how many there have been */
   readonly dabs: Dab[] = [];
   dabN = 0;
   private lastDab = { x: -1e9, y: -1e9 };
-  /** 'storey': the front of the colour now, and where it is going (world y) */
-  front: number;
-  private frontTo: number;
-  private frontFrom: number;
-  private frontT = 1;
   private px = NaN;
   private py = NaN;
   /** how high he was when he left his footing (the least y since) */
   private high = NaN;
+  private inked = false;
   /** seconds into the look back, NaN: not yet */
   back = NaN;
   private from = { x: 0, y: 0 };
@@ -51,34 +45,27 @@ export class StrokePiece implements StagePiece {
   /** him, small, running up his own line in it */
   private him: PlayerState | null = null;
 
-  constructor(readonly row: StrokeRow, world: { width: number; height: number }, private readonly bare = BARE.on) {
-    this.paint = row.paint ?? 'patch';
+  constructor(readonly row: StrokeRow, world: { width: number; height: number }) {
     this.grid = new PaperGrid(world.width, world.height);
     this.pieces = inkPieces(row.roots ?? [], row.climbs ?? []);
     this.brush = new Brush(this.line, row);
-    this.sheet = this.paint === 'storey' ? null : new PaperSheet(world.width, world.height, row, this.paint === 'band');
-    this.front = this.frontTo = this.frontFrom = row.foot + 40;
+    this.sheet = new PaperSheet(world.width, world.height);
     warmBlots();
-    if (this.paint === 'storey') warmFront();
-    warmInk(this.pieces);
-    if (bare) for (const q of this.pieces) { q.on = true; q.k = 1; }
-    else if (BARE.walked) this.walk(BARE.walked);
+    this.inked = warmInk(this.pieces);
+    if (WALKED.road) this.walk(WALKED.road);
   }
   /** over bare paper hang no leaves, no fireflies and no dark edge: the engine's overlay is left undrawn */
-  get bareAir(): boolean { return !this.bare || !!BARE.air; }
+  readonly bareAir = true;
   /** what it holds in memory (bytes) */
-  memory() { return { line: this.line.bytes, paper: this.sheet?.bytes ?? 0, picture: this.picture?.bytes ?? 0, ink: inkBytes() }; }
+  memory() { return { line: this.line.bytes, paper: this.sheet.bytes, picture: this.picture?.bytes ?? 0, ink: inkBytes() }; }
 
   /** the box of the view (world px) where nothing behind the paper can show, or none */
   hides(v: { x0: number; x1: number; y0: number; y1: number }): { x0: number; x1: number; y0: number; y1: number } | null {
-    if (this.bare) return null;
-    if (this.back > LOOK_BACK.in || this.paint === 'band') return v;
-    if (this.paint === 'storey') return this.front > v.y0 ? { x0: v.x0, x1: v.x1, y0: v.y0, y1: Math.min(v.y1, this.front) } : null;
+    if (this.back > LOOK_BACK.in) return v;
     return this.grid.box(v.x0, v.x1, v.y0, v.y1);
   }
   /** how much colour there is at (x, y), 0 ink .. 1 painted: for another piece's own two pictures */
   colourAt(x: number, y: number): number {
-    if (this.paint === 'storey') return ease((y - this.front) / 120);
     const C = STROKE.cell, i = Math.floor(x / C), j = Math.floor(y / C);
     return i < 0 || j < 0 || i >= this.grid.cols || j >= this.grid.rows ? 0 : this.grid.touched[j * this.grid.cols + i];
   }
@@ -96,7 +83,6 @@ export class StrokePiece implements StagePiece {
     this.line.add(x, y);
     if (Math.hypot(x - this.lastDab.x, y - this.lastDab.y) >= STROKE.dab) this.dab(x, y);
     for (let i = this.dabs.length - 1; i >= 0; i--) if ((this.dabs[i].age += dt) > STROKE.soak + 0.2) this.dabs.splice(i, 1);
-    if (this.paint === 'storey') this.stepFront(dt, p.grounded || p.climbing ? y : Infinity);
     if (!this.picture && y < this.row.foot - (this.row.foot - this.row.top) * PICTURE.from) this.picture = new Picture(this.row);
     // (a root takes its colour over the time a dab soaks)
     for (const q of this.pieces) if (q.on && q.k < 1) q.k = Math.min(1, q.k + dt / STROKE.soak);
@@ -104,30 +90,23 @@ export class StrokePiece implements StagePiece {
   private walk(way: ReadonlyArray<readonly [number, number]>) {
     for (const [x, y] of way) {
       this.line.add(x, y - STROKE.up);
-      if (Math.hypot(x - this.lastDab.x, y - STROKE.up - this.lastDab.y) >= STROKE.dab) { this.dab(x, y - STROKE.up); this.sheet?.press(this.dabs[0], 1, this.dabN); this.dabs.length = 0; }
-      if (this.paint === 'storey') this.stepFront(9, y);
-    }
+      if (Math.hypot(x - this.lastDab.x, y - STROKE.up - this.lastDab.y) >= STROKE.dab) { this.dab(x, y - STROKE.up); this.sheet.press(this.dabs[0], 1, this.dabN); this.dabs.length = 0; }
+      }
     for (const q of this.pieces) if (q.on) q.k = 1;
     this.line.up();
   }
   private dab(x: number, y: number) {
     this.lastDab.x = x; this.lastDab.y = y;
-    const r = this.paint === 'band' ? STROKE.band : STROKE.round;
+    const r = STROKE.round;
     this.dabs.push({ x, y, age: 0 });
     this.dabN++;
     this.grid.touch(x, y, r + 40);
-    if (this.paint !== 'storey') for (const q of this.pieces) if (!q.on && Math.hypot(x - Math.max(q.mx0, Math.min(q.mx1, x)), y - q.my) < r * 0.8) q.on = true;
-  }
-  private stepFront(dt: number, y: number) {
-    const S = STROKE.storey, want = Math.max(this.row.top - 400, this.row.foot - Math.ceil((this.row.foot - y - STROKE.up) / S + 0.35) * S - 60);
-    if (y < Infinity && want < this.frontTo - 1) { this.frontFrom = this.front; this.frontTo = want; this.frontT = 0; }
-    if (this.frontT < 1) { this.frontT = Math.min(1, this.frontT + dt / STROKE.rise); this.front = this.frontFrom + (this.frontTo - this.frontFrom) * ease(this.frontT); }
-    for (const q of this.pieces) if (q.my > this.front + 60) q.on = true;
+    for (const q of this.pieces) if (!q.on && Math.hypot(x - Math.max(q.mx0, Math.min(q.mx1, x)), y - q.my) < r * 0.8) q.on = true;
   }
 
   // ───────────── the door
   exit(host: PieceHost) {
-    if (this.bare || this.back >= 0) return;
+    if (this.back >= 0) return;
     const v = host.view;
     this.back = 0;
     this.him = { ...host.player, vx: 0, vy: 0, grounded: true, climbing: false, facing: 1 };
@@ -141,12 +120,12 @@ export class StrokePiece implements StagePiece {
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     const v = host.view, vw = v.w, vh = v.h;
     if (layer === 'glow') { if (this.back >= 0) this.drawBack(ctx, host); return; }
-    if (this.back > LOOK_BACK.in || (this.bare && layer !== 'back')) return;
+    if (this.back > LOOK_BACK.in) return;
     if (layer === 'far') {
+      if (!this.inked) this.inked = warmInk(this.pieces, 1);
       this.picture?.paint(this.line, this.pieces, 3, false);
-      this.dabs.forEach((d, i) => this.sheet?.press(d, Math.min(1, d.age / STROKE.soak), this.dabN - this.dabs.length + i));
-      if (this.sheet) this.sheet.draw(ctx, v.x, v.y, vw, vh);
-      else drawStorey(ctx, this.front, v.x, v.y, vw, vh);
+      this.dabs.forEach((d, i) => this.sheet.press(d, Math.min(1, d.age / STROKE.soak), this.dabN - this.dabs.length + i));
+      this.sheet.draw(ctx, v.x, v.y, vw, vh);
       return;
     }
     const box = { x0: v.x - 20, x1: v.x + vw + 20, y0: v.y - 20, y1: v.y + vh + 20 };
@@ -216,7 +195,7 @@ export class StrokePiece implements StagePiece {
     drawHeroSloth(ctx, p, host.t + this.back);
     ctx.restore();
   }
-  free() { this.sheet?.free(); this.picture?.free(); freeInk(); }
+  free() { this.sheet.free(); this.picture?.free(); freeInk(); }
 }
 
 let last: StrokePiece | null = null;

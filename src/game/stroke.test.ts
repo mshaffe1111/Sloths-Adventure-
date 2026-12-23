@@ -5,7 +5,7 @@
 import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { LOOK_BACK, lookBackSecs, PaperGrid, PICTURE, STROKE, StrokeLine, strokeFaults, type StrokePaint, type StrokeRow } from './stroke.ts';
+import { LOOK_BACK, lookBackSecs, PaperGrid, PICTURE, STROKE, StrokeLine, strokeFaults, type StrokeRow } from './stroke.ts';
 import { StrokePiece } from './pieces/strokePiece.ts';
 import { inkPieces } from './strokeArt.ts';
 import { strokeRoad, strokeToyLayout, STROKE_TOY } from './direct/strokeHarness.ts';
@@ -24,21 +24,21 @@ test('a good row is laid, and each bad one is refused in words', () => {
   assert.deepEqual(strokeFaults(ROW, WORLD), []);
   const bad: Array<[Partial<StrokeRow>, Partial<typeof WORLD>, RegExp]> = [
     [{ x1: 0 }, {}, /has no size/], [{ x1: 2400 }, {}, /runs out of the world/], [{}, { height: 40000 }, /kept in whole numbers/],
-    [{ paint: 'pixel' as StrokePaint }, {}, /no way of colouring called 'pixel'/], [{ top: 3400 }, { exit: { x: 2060, floor: 3500 } }, /nothing to look back at/],
+    [{ top: 3400 }, { exit: { x: 2060, floor: 3500 } }, /nothing to look back at/],
     [{ x0: 100, x1: 1500 }, { exit: { x: 900, floor: 700 } }, /times as tall as it is wide/], [{ top: 2600 }, { exit: { x: 2060, floor: 2700 } }, /this is for a climb/],
     [{ x0: 300 }, {}, /the start \(200, 3980\) is outside/], [{ top: 800, foot: 4160 }, {}, /the door \(2060, 700\) is outside/], [{}, { exit: { x: 2060, floor: 3990 } }, /no higher than the start/],
     [{ roots: [{ x0: 10, x1: 60, y: 900 }] }, {}, /under 90 px wide/], [{ roots: [{ x0: 10, x1: 400, y: 90 }] }, {}, /ink root .* outside the picture/],
     [{ climbs: [{ x: 90, top: 900, bottom: 960 }] }, {}, /under 120 px tall/], [{ climbs: [{ x: 90, top: 100, bottom: 960 }] }, {}, /ink climb .* outside the picture/],
   ];
   for (const [r, w, say] of bad) assert.match(strokeFaults({ ...ROW, ...r }, { ...WORLD, ...w }).join('; '), say);
-  const cfg = threadFixtureLevel(STROKE_TOY), lay = strokeToyLayout('normal', 'patch');
+  const cfg = threadFixtureLevel(STROKE_TOY), lay = strokeToyLayout('normal');
   assert.throws(() => layDirect(cfg, { ...lay, stroke: { ...lay.stroke!, x1: 9000 } }, 'normal'), /stroke: its picture .* runs out of the world/);
   assert.equal(threadFixtureConfig('stroke'), null, 'the shipped game has no toy');
 });
 
 test('the toy: every ink root is a floor and every ink climb a climb, on both settings; Easy hops are never wider', () => {
   for (const s of ['normal', 'easy'] as const) {
-    const st = layDirect(threadFixtureLevel(STROKE_TOY), strokeToyLayout(s, 'patch'), s), R = strokeRoad(s);
+    const st = layDirect(threadFixtureLevel(STROKE_TOY), strokeToyLayout(s), s), R = strokeRoad(s);
     for (const q of R.roots) assert.ok(st.platforms.some((p) => p.x === q.x0 && p.y === q.y && p.width === q.x1 - q.x0 && p.type === 'solid'), `${q.x0},${q.y}`);
     for (const c of R.climbs) assert.ok(st.vines.some((v) => v.x === c.x && v.topY === c.top && v.vineType === 'tree_climb'), `${c.x}`);
     assert.ok(inkPieces(R.roots, R.climbs).length < 200);
@@ -122,15 +122,14 @@ test('the paper: the box said to be solid never holds a square a dab reached, an
     if (b) assert.ok(free(b.x0 / C, b.x1 / C - 1, b.y0 / C, b.y1 / C - 1));
   }
 });
-test('no forest is left out where a dab let it be seen, in each way of colouring', () => {
-  for (const paint of ['patch', 'storey', 'band'] as const) {
-    const p = hero(200, 3980), q = new StrokePiece({ ...ROW, paint }, WORLD), h = host(p), seen: Array<[number, number]> = [];
-    for (let i = 0; i < 200; i++) { p.x += 9; q.step(DT, h); seen.push([p.x, p.y - STROKE.up]); }
-    const v = { x0: 1500, x1: 2300, y0: 3000, y1: 3952 }, b = q.hides(v);
-    if (paint === 'band') { assert.deepEqual(b, v, 'the wash lies on the paper: there is never a forest'); continue; }
-    assert.ok(b, `${paint}: the paper over him is solid`);
-    for (const [x, y] of seen) assert.ok(x < b.x0 || x > b.x1 || y - STROKE.round + 40 > b.y1 || y < b.y0, `${paint}: hidden at ${x}, ${y}`);
-  }
+test('no forest is left out where a dab let it be seen, and the paper over him is', () => {
+  const p = hero(200, 3980), q = new StrokePiece(ROW, WORLD), h = host(p), seen: Array<[number, number]> = [];
+  for (let i = 0; i < 200; i++) { p.x += 9; q.step(DT, h); seen.push([p.x, p.y - STROKE.up]); }
+  const b = q.hides({ x0: 1500, x1: 2300, y0: 3000, y1: 3952 });
+  assert.ok(b, 'the paper over him is solid');
+  for (const [x, y] of seen) assert.ok(Math.hypot(Math.max(b.x0 - x, 0, x - b.x1), Math.max(b.y0 - y, 0, y - b.y1)) >= STROKE.round + 16, `hidden at ${x}, ${y}`);
+  assert.equal(q.colourAt(1000, 3950), 1);
+  assert.equal(q.colourAt(1000, 3000), 0);
 });
 
 test('it asks nothing of him: he is never moved, hurt or held, on either setting', () => {

@@ -11,7 +11,6 @@ Working example: `src/game/direct/strokeHarness.ts` (6-83). To open it: `#fixtur
 | `x0`, `x1`, `top`, `foot` | the part of the world that is the picture | inside the world; the start and the door in it; the door higher than the start |
 | `roots` | `{ x0, x1, y, look }`: roots he stands on, ink until his line has passed | 90 px wide or more; `look` 'shelf', 'arch' or 'plank' |
 | `climbs` | `{ x, top, bottom }`: roots he climbs, coloured a length at a time as he goes up | 120 px tall or more |
-| `paint` | leave it out: 'patch' | |
 
 ## THE NUMBER: 2,300 px wide, 3,900 to 4,600 px tall
 - At most 2.2 times as tall as it is wide, at least 900 px tall. Past 2.2 it is refused: held sideways, the whole picture is a thread.

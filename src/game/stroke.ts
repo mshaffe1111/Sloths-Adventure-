@@ -7,17 +7,12 @@
  * Drawn by strokeArt.ts, run by pieces/strokePiece.ts, laid by direct/lay.ts (DirectLayout.stroke). No engine, no canvas, no stage.
  */
 
-/** HOW COLOUR COMES IN. 'patch': soft holes in the paper round his line, the forest behind them; 'storey': the paper goes a floor at a time;
- *  'band': the paper stays, and a broad wash of colour lies along his line (no forest is ever drawn) */
-export type StrokePaint = 'patch' | 'storey' | 'band';
-export const STROKE_PAINTS: readonly StrokePaint[] = ['patch', 'storey', 'band'];
-
 /** a root he stands on, ink until his line has passed it: its walkable top at `y` (the pictures: strokeArt.ts INK_FRAMES) */
 export interface InkRoot { x0: number; x1: number; y: number; look?: 'shelf' | 'plank' | 'arch' }
 /** a root he climbs, ink until his line has run up it */
 export interface InkClimb { x: number; top: number; bottom: number }
-/** THE ROW, one a level: the part of the world that is the picture (`x0`..`x1`, `top`..`foot`), how colour comes in, and the roots in it */
-export interface StrokeRow { x0: number; x1: number; top: number; foot: number; paint?: StrokePaint; roots?: InkRoot[]; climbs?: InkClimb[] }
+/** THE ROW, one a level: the part of the world that is the picture (`x0`..`x1`, `top`..`foot`), and the roots in it */
+export interface StrokeRow { x0: number; x1: number; top: number; foot: number; roots?: InkRoot[]; climbs?: InkClimb[] }
 
 export const STROKE = {
   /** his line: it is kept this far over his feet (px) and drawn this wide */
@@ -34,10 +29,6 @@ export const STROKE = {
   blots: 60,
   /** colour comes in this far round the line (px), a dab every so many px, over this long (s) */
   round: 250, dab: 90, soak: 0.7,
-  /** 'band': the wash is this far round the line */
-  band: 130,
-  /** 'storey': how tall a floor of colour is (px), and how long its front takes to rise (s) */
-  storey: 420, rise: 1.1,
   /** paper is reckoned solid or not in squares this big (px) */
   cell: 128,
 } as const;
@@ -59,7 +50,6 @@ export function strokeFaults(r: StrokeRow, world: { width: number; height: numbe
   if (!(w > 0 && h > 0)) return [`its picture (x ${r.x0} to ${r.x1}, y ${r.top} to ${r.foot}) has no size`];
   if (r.x0 < 0 || r.x1 > world.width || r.top < 0 || r.foot > world.height) out.push(`its picture (x ${r.x0} to ${r.x1}, y ${r.top} to ${r.foot}) runs out of the world (${world.width} x ${world.height})`);
   if (Math.max(world.width, world.height) > 32000) out.push(`a world ${world.width} x ${world.height}: his line is kept in whole numbers up to 32,000`);
-  if (r.paint !== undefined && !STROKE_PAINTS.includes(r.paint)) out.push(`no way of colouring called '${r.paint}' (${STROKE_PAINTS.join(', ')})`);
   if (h < PICTURE.least) out.push(`a climb of ${h} px: under ${PICTURE.least} there is nothing to look back at`);
   if (h > w * PICTURE.tallest) out.push(`its picture is ${(h / w).toFixed(1)} times as tall as it is wide, over ${PICTURE.tallest}: on a sideways screen it is a thread. Wind the climb from side to side`);
   if (h < w * PICTURE.shortest) out.push(`its picture is ${(w / h).toFixed(1)} times as wide as it is tall: this is for a climb`);

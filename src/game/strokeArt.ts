@@ -90,9 +90,10 @@ const INK_RGB = [30, 28, 38], PAPER_RGB = [228, 225, 218];
 
 interface Pair { ink: HTMLCanvasElement; paint: HTMLCanvasElement; w: number; h: number; top: number }
 const pairs = new Map<string, Pair>();
+const keyOf = (name: InkFrame, w: number): string => `${name}:${Math.round(w)}`;
 /** a stand-in `w` px wide in the world, in ink and in colour (made once a size, sizes in steps of 40 px) */
-function pairOf(name: InkFrame, w: number): Pair | null {
-  const f = INK_FRAMES[name], key = `${name}:${Math.round(w)}`, had = pairs.get(key);
+function makePair(name: InkFrame, w: number): Pair | null {
+  const f = INK_FRAMES[name], key = keyOf(name, w), had = pairs.get(key);
   if (had) return had;
   if (!load(f.sheet)) return null;
   const k = w / f.w, paint = canvas(w * DENSE, f.h * k * DENSE), ink = canvas(w * DENSE, f.h * k * DENSE);
@@ -112,19 +113,19 @@ export function freeInk(): void {
 export const inkBytes = (): number => [...pairs.values()].reduce((n, p) => n + p.ink.width * p.ink.height * 8, 0);
 
 /** one laid piece of root: what it is, where, and how much colour it has (0 ink, 1 painted). `mid` is where his line has to come near */
-export interface InkPiece { name: InkFrame; x: number; y: number; w: number; h: number; pic: number; k: number; on: boolean; mx0: number; mx1: number; my: number; put?: true }
+export interface InkPiece { name: InkFrame; x: number; y: number; w: number; h: number; pic: number; key: string; k: number; on: boolean; mx0: number; mx1: number; my: number; put?: true }
 /** a row's roots as pieces: a long root is several pictures side by side, a climb one picture a length */
 export function inkPieces(roots: readonly InkRoot[], climbs: readonly InkClimb[]): InkPiece[] {
   const out: InkPiece[] = [];
   for (const c of climbs) {
     const n = Math.max(1, Math.round((c.bottom + 30 - c.top) / CLIMB.len)), h = (c.bottom + 30 - c.top) / n;
-    for (let i = 0; i < n; i++) out.push({ name: 'climb', x: c.x - CLIMB.w / 2, y: c.top + i * h, w: CLIMB.w, h: h + 0.6, pic: CLIMB.w, k: 0, on: false, mx0: c.x, mx1: c.x, my: c.top + (i + 0.5) * h });
+    for (let i = 0; i < n; i++) out.push({ name: 'climb', x: c.x - CLIMB.w / 2, y: c.top + i * h, w: CLIMB.w, h: h + 0.6, pic: CLIMB.w, key: keyOf('climb', CLIMB.w), k: 0, on: false, mx0: c.x, mx1: c.x, my: c.top + (i + 0.5) * h });
   }
   for (const r of roots) {
     const name = r.look ?? 'shelf', f = INK_FRAMES[name], w = r.x1 - r.x0, n = Math.max(1, Math.round(w / 330)), one = w / n, pic = Math.ceil((one * f.over) / 40) * 40;
     for (let i = 0; i < n; i++) {
       const m = r.x0 + (i + 0.5) * one, k = pic / f.w;
-      out.push({ name, x: m - pic / 2, y: r.y - f.top * k, w: pic, h: f.h * k, pic, k: 0, on: false, mx0: r.x0 + i * one, mx1: r.x0 + (i + 1) * one, my: r.y });
+      out.push({ name, x: m - pic / 2, y: r.y - f.top * k, w: pic, h: f.h * k, pic, key: keyOf(name, pic), k: 0, on: false, mx0: r.x0 + i * one, mx1: r.x0 + (i + 1) * one, my: r.y });
     }
   }
   return out;
@@ -136,7 +137,7 @@ export function drawInk(ctx: Ctx, all: readonly InkPiece[], v: View): void {
   ctx.imageSmoothingQuality = 'low';
   for (const p of all) {
     if (p.x > v.x1 || p.x + p.w < v.x0 || p.y > v.y1 || p.y + p.h < v.y0) continue;
-    const pic = pairOf(p.name, p.pic);
+    const pic = pairs.get(p.key);
     if (!pic) continue;
     if (p.k < 1) ctx.drawImage(pic.ink, p.x, p.y, p.w, p.h);
     if (p.k > 0) {
@@ -147,8 +148,12 @@ export function drawInk(ctx: Ctx, all: readonly InkPiece[], v: View): void {
   }
   ctx.imageSmoothingQuality = q;
 }
-/** every size the pieces need, baked before play */
-export function warmInk(all: readonly InkPiece[]): void { if (inkReady()) for (const p of all) pairOf(p.name, p.pic); }
+/** the sizes the pieces need, `n` more of them at the most (each reads its pixels once: before play all of them, in play one a frame). true: all are made */
+export function warmInk(all: readonly InkPiece[], n = Infinity): boolean {
+  if (!inkReady()) return false;
+  for (const p of all) if (!pairs.has(p.key)) { if (n-- <= 0) return false; makePair(p.name, p.pic); }
+  return true;
+}
 
 // ───────────── the paper
 /** a soft brush's print, `r` texels round, its rim uneven as wet paper takes it. `col`: a wash of that colour; none: a hole */
@@ -170,19 +175,15 @@ function print(r: number, seed: number, col?: string): HTMLCanvasElement | null 
 const PRINTS = 4;
 export interface Dab { x: number; y: number; age: number }
 
-/** THE SHEET: one small picture of the paper for the whole climb. 'patch' presses holes in it, 'band' lays washes on it */
+/** THE SHEET: one small picture of the paper for the whole climb, dabs pressed out of it */
 export class PaperSheet {
   readonly cv: HTMLCanvasElement | null;
   private readonly g: Ctx | null;
   private readonly prints: Array<HTMLCanvasElement | null>;
-  private readonly washes: Array<Array<HTMLCanvasElement | null>>;
-  readonly r: number;
-  constructor(w: number, h: number, private readonly row: { top: number; foot: number }, private readonly wash: boolean) {
+  constructor(w: number, h: number) {
     this.cv = canvas(w / SHEET + 1, h / SHEET + 1);
     this.g = this.cv?.getContext('2d') ?? null;
-    this.r = (wash ? STROKE.band : STROKE.round) / SHEET;
-    this.prints = wash ? [] : Array.from({ length: PRINTS }, (_, i) => print(this.r, i * 200));
-    this.washes = wash ? Array.from({ length: 6 }, (_, j) => Array.from({ length: 2 }, (_, i) => print(this.r, i * 200 + j, hueAt(j / 5)))) : [];
+    this.prints = Array.from({ length: PRINTS }, (_, i) => print(STROKE.round / SHEET, i * 200));
     const g = this.g, cv = this.cv;
     if (!g || !cv) return;
     g.fillStyle = INK.paper;
@@ -200,12 +201,11 @@ export class PaperSheet {
   press(d: Dab, u: number, i: number) {
     const g = this.g;
     if (!g) return;
-    const s = 0.45 + 0.55 * u * (2 - u), pic = this.wash ? this.washes[Math.max(0, Math.min(5, Math.round(((this.row.foot - d.y) / (this.row.foot - this.row.top)) * 5)))][i % 2] : this.prints[i % PRINTS];
+    const pic = this.prints[i % PRINTS], w = pic ? pic.width * (0.45 + 0.55 * u * (2 - u)) : 0;
     if (!pic) return;
-    const w = pic.width * s;
-    g.globalCompositeOperation = this.wash ? 'source-over' : 'destination-out';
-    g.globalAlpha = this.wash ? 0.035 : u >= 1 ? 1 : 0.16;
-    if (!this.wash || u < 1) g.drawImage(pic, d.x / SHEET - w / 2, d.y / SHEET - w / 2, w, w);
+    g.globalCompositeOperation = 'destination-out';
+    g.globalAlpha = u >= 1 ? 1 : 0.16;
+    g.drawImage(pic, d.x / SHEET - w / 2, d.y / SHEET - w / 2, w, w);
     g.globalAlpha = 1;
   }
   /** the paper over the view (view px): its texels spread smooth */
@@ -218,30 +218,6 @@ export class PaperSheet {
     ctx.imageSmoothingQuality = q;
   }
   free() { if (this.cv) this.cv.width = this.cv.height = 0; }
-}
-
-/** 'storey': the soft foot of the paper as its front goes up, one strip laid across the view */
-const FRONT = { w: 512, h: 64, tall: 190 } as const;
-let front: HTMLCanvasElement | null = null;
-export function warmFront(): void {
-  if (front) return;
-  front = canvas(FRONT.w, FRONT.h);
-  const g = front?.getContext('2d');
-  if (!g) return;
-  for (let x = 0; x < FRONT.w; x += 2) {
-    const a = (x / FRONT.w) * Math.PI * 2, e = FRONT.h * (0.55 + 0.2 * Math.sin(a * 3) + 0.1 * Math.sin(a * 7 + 1) + 0.06 * Math.sin(a * 17 + 2)), s = g.createLinearGradient(0, 0, 0, e);
-    s.addColorStop(0, `${INK.paper}ff`); s.addColorStop(0.35, `${INK.paper}e0`); s.addColorStop(1, `${INK.paper}00`);
-    g.fillStyle = s;
-    g.fillRect(x, 0, 2, e);
-  }
-}
-/** 'storey': paper from the top of the view down to the front (world `at`), its soft foot under it */
-export function drawStorey(ctx: Ctx, at: number, x: number, y: number, vw: number, vh: number): void {
-  const h = Math.min(vh, at - y);
-  if (h > 0) { ctx.fillStyle = INK.paper; ctx.fillRect(0, 0, vw, h); }
-  if (!front || at - y >= vh || at + FRONT.tall < y) return;
-  const wide = 1024;
-  for (let l = -(((x % wide) + wide) % wide); l < vw; l += wide) ctx.drawImage(front, l, at - y - 0.5, wide + 0.5, FRONT.tall);
 }
 
 // ───────────── the brush
@@ -420,7 +396,7 @@ export class Picture {
     }
     if (!all) return this.at >= line.n;
     for (; n > 0 && this.roots < pieces.length; n--) {
-      const q = pieces[this.roots++], p = pairOf(q.name, q.pic);
+      const q = pieces[this.roots++], p = pairs.get(q.key);
       if (p) g.drawImage(q.on ? p.paint : p.ink, (q.x - this.row.x0) * this.k, (q.y - this.row.top) * this.k, q.w * this.k, q.h * this.k);
     }
     return this.roots >= pieces.length;
