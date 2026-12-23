@@ -114,7 +114,7 @@ difficulty meter's by ten beats whose pieces are gone), and a report.
 | 3, 4 | Nothing sent off the phone, nothing loaded from the web | the store build's check, above. In the diff to live: no new address and no wake line; one new fetch, `stripAside.ts`, of the game's own backdrop strips |
 | 5 | Sound stops in the background | `src/audio` untouched |
 | 6 | Leaving, coming back and rotating keep the place | on the page, `d9f4d8650`, 5-5 to 5-9, each at a flag with three petals taken: turned sideways, turned back, sent to the background, brought back. Same place, flag, lives, score and petals each time; it pauses when it is left; no page error (CHECKED, REL-52) |
-| 7 | No dead ends | the lead's plays, above; over those hashes no level of the five has changed but by 5-7's far limbs and one petal in 5-9 [FILL: or the lead's plays on the head] |
+| 7 | No dead ends | the lead's plays, above; what changed in the five after them: 5-5's haze, 5-7's far limbs, one petal in 5-9, and the light's cure in 5-6 and 5-7 [FILL: or the lead's plays on the head] |
 | 8 | Saves survive | a finished save with every find, medal and memory of live 0.10.20, opened on the store build of `d9f4d8650`: nothing gone, nothing changed; World 5 reads 10 of 11 cleared with its 30 stars; every medal shown is still won (CHECKED, REL-52). The one new count, flowers from the shy orchids, starts at nothing beside the old one. A run cut off at a flag of an old 5-5 to 5-9 starts the new stage at its beginning (read in the code, `startAtFlag`) |
 
 The APK's build inputs (`android/`, `capacitor.config.ts`, `public/`, `scripts/`) are untouched; only package.json's version number moves.
