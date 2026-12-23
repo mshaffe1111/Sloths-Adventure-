@@ -7,7 +7,7 @@ import { notBehind } from './dotGuide.ts';
 import { heroFeet, heroMid } from './heroPoint.ts';
 import { beatAt, chairParts, CHAIRS, DINING, LADDER, ladderDir, LIP, lipCatches, lipEdge, lipToss, newStretch, stepChairs, stumpWatched, type ChairState, type ChairStretch, type Cushion, type DiningPiece, type StretchState } from './w5Chairs.ts';
 import { cushionHung, drawCushion, drawDining, drawFollower, drawSeatFront } from './w5ChairsLook.ts';
-import { popLanding, W5_TEACH, type SoftPhase, type SoftSpan } from './w5Kit.ts';
+import { popLanding, W5_TEACH, type DangerBox, type SoftPhase, type SoftSpan } from './w5Kit.ts';
 import type { Platform, PlayerState } from './types.ts';
 import { onHisLevel } from './w5Sight.ts';
 
@@ -286,6 +286,13 @@ export class ChairsPlay {
     (this.rows.followers ?? []).forEach((row, s) => {
       const xs = row.lip ? [row.at[0], lipEdge(row).x + (lipEdge(row).d * CHAIRS.w) / 2] : [];
       for (const c of this.st[s].chairs) if (c.x + 46 > view.x0 && c.x - 46 < view.x1) out.push({ x0: Math.min(c.x, ...xs) - 46, y0: row.y - 116, x1: Math.max(c.x, ...xs) + 46, y1: row.y + 4 });
+    });
+  }
+
+  /** the chairs that may hop now (W5Play.guideDangers): out on the road, not still ones, nor one at its ladder's place for good */
+  dangers(out: DangerBox[]) {
+    (this.rows.followers ?? []).forEach((row, s) => {
+      if (!row.still) for (const c of this.st[s].chairs) if (c.phase !== 'beside' && !c.latched) out.push({ x0: c.x - 46, y0: row.y - 116, x1: c.x + 46, y1: row.y });
     });
   }
 
