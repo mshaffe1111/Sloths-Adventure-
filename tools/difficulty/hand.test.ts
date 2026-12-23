@@ -4,6 +4,7 @@
  *   - THE TRAP is the top of 5-7 as it stood on 12-22: three leaps along boughs at one height, a vine's top right at the take-off edge. The bots crossed it;
  *     DIRECT-57's own hand fell 52 times in 100 (an ordinary one) and 68 (a child). The same leaps with the vine 80 px back are the cure
  *   - THE FAIR LEAP is one plain hop between two banks
+ *   - NO FLIP: the first version meant two jumps from 101 px up and never at 100, and 5-7's last leap read 58 in 100 missed at one and 0 at the other
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -31,6 +32,15 @@ test('the fair leap, a plain hop of 90 px between two banks: no hand misses it m
   const banks = (gap: number) => world([bough(1, 1000, 1600, Y, 400), bough(2, 1600 + gap, 2400 + gap, Y, 400)]), spots = (gap: number) => [{ x: 1580, y: Y }, { x: 1640 + gap, y: Y }];
   for (const who of Object.keys(HANDS) as Who[]) assert.ok(share(banks(90), spots(90), who) <= 0.05, who);
   assert.equal(share(banks(1400), spots(1400), 'sure'), 1);
+});
+
+test('no flip: up to a ledge 60 to 140 px over him, across 128 px, the misses never move by more than 15 in 100 between two heights 8 px apart; the higher half is no trap', () => {
+  for (const who of ['ordinary', 'child'] as Who[]) {
+    const at = [60, 68, 76, 84, 92, 100, 108, 116, 124, 132, 140].map((h) => misses(cross(world([bough(1, 1000, 1600, 900), bough(2, 1728, 1798, 900 - h)]), [{ x: 1580, y: 900 }, { x: 1763, y: 900 - h }], who, 'normal', 300)) / 300);
+    console.log(`  ${who} ${at.map((q) => Math.round(100 * q)).join(' ')}`);
+    at.slice(1).forEach((q, i) => assert.ok(Math.abs(q - at[i]) <= 0.15, `${who}, ${68 + 8 * i} px: ${at[i]} to ${q}`));
+    assert.ok(Math.max(...at) <= 0.3, `${who}: ${at}`);
+  }
 });
 
 test('the same crossing and seed is the same number every time, a floor under it makes a miss a `low`, and a place with no floor is said so', () => {
