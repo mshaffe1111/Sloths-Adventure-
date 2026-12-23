@@ -17,7 +17,7 @@ import { DIRECT_LEVELS } from './direct/registry.ts';
 import { layDirect, type DirectLayout } from './direct/lay.ts';
 import { threadFixtureConfig, threadFixtureFor, threadFixtureLevel } from './threadFixtureStage.ts';
 import { SOFT_MUD_ROW, SOFT_MUD_TOY, softMudToyLayout } from './direct/softMudHarness.ts';
-import { DIG, mudDug, mudLeft, mudOnWay, mudDigging, mudFound, mudOpen, MOUND_UNDER, WALL_OVER, type DigRow } from './softMud.ts';
+import { DIG, holeLit, LIGHT_IN, mudDug, mudLeft, mudOnWay, mudDigging, mudFound, mudOpen, MOUND_UNDER, WALL_OVER, type DigRow } from './softMud.ts';
 import { validateStage } from './levelCheck.ts';
 import { setDifficulty } from './difficulty.ts';
 import { CRAB, type MudNow, type MudPiece } from './pieces/mudPiece.ts';
@@ -204,6 +204,7 @@ test('a bad row is refused as the level is laid, in words', () => {
     // (its lines: each teaching one says when he has done it, and where; teachLines.ts)
     [/'That's mud.*teaches, and does not say when he has done it: add unless/, (_r, L) => { L.beats[0].says = L.beats[0].says!.map(({ unless: _u, ...s }) => s); }],
     [/'Soft under you.*does not say where its thing ends: add beforeX or passX/, (_r, L) => { L.beats[2].says = L.beats[2].says!.map(({ beforeX: _b, passX: _p, ...s }) => s); }],
+    [/light 'right': 'left' or 'right', and only in a wall's hole/, (r) => { r.find((q) => q.kind === 'plug')!.light = 'right'; }],
     [/waits on 'open:nobody'/, (_r, L) => { L.beats[1].says![0].on = mudOpen('nobody'); }],
   ];
   for (const [re, f] of bad) assert.throws(lay(f), re, String(re));
@@ -244,4 +245,16 @@ test('the toy and its pictures: none of it in the shipped game, both sheets in p
   assert.equal(threadFixtureConfig('softmud'), null);
   assert.equal(threadFixtureFor(SOFT_MUD_TOY), null);
   for (const f of ['mud.webp', 'mud-crab.webp']) assert.ok(existsSync(new URL(`../assets/w6/${f}`, import.meta.url)), f);
+});
+
+test('the light in a dug hole: only once it is dug, wholly under clear water, and only where the row asks for it; it comes in as the water covers it, never at once', () => {
+  const row: DigRow = { id: 'a', kind: 'wall', x0: 100, x1: 200, top: 400, floor: 560, light: 'right' }, sea = (y: number, kind = 'clear', x0 = 0, x1 = 900) => [{ kind, x0, x1, y }];
+  assert.equal(holeLit(row, 1, sea(100)), null, 'a scoop to go');
+  assert.equal(holeLit({ ...row, light: undefined }, 0, sea(100)), null, 'not asked for');
+  assert.equal(holeLit(row, 0, sea(60000)), null, 'dry');
+  assert.equal(holeLit(row, 0, sea(401)), null, 'its roof is still out of the water');
+  assert.equal(holeLit(row, 0, sea(100, 'gray')), null, 'gray lets no light through');
+  assert.equal(holeLit(row, 0, sea(100, 'clear', 150, 900)), null, 'the water covers half of it');
+  assert.ok(holeLit(row, 0, sea(396))!.k < 0.1);
+  assert.deepEqual(holeLit(row, 0, sea(400 - LIGHT_IN)), { k: 1, top: 400 - LIGHT_IN });
 });
