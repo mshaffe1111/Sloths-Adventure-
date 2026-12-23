@@ -201,6 +201,8 @@
    * and are made ready over many frames. (A guard: no reading was seen to move by it)
    */
   let last = null;
+  // (but for a shade nobody sees, of 765: the view comes to rest a hair apart from one look to the next, and 5-8's last sky went to and fro by 6)
+  const SHADE = 8;
   function steady(s) {
     const g = e(), p = g.player, at = g.gameTime;
     frame(s);
@@ -210,7 +212,7 @@
     const now = orig.get.call(g.ctx, 0, 0, g.canvas.width, g.canvas.height).data, was = last;
     p.y = y; g.gameTime = at; last = now;
     if (!was || was.length !== now.length) return false;
-    for (let i = 0; i < now.length; i += 4) if (was[i] !== now[i] || was[i + 1] !== now[i + 1] || was[i + 2] !== now[i + 2]) return false;
+    for (let i = 0; i < now.length; i += 4) if (Math.abs(was[i] - now[i]) + Math.abs(was[i + 1] - now[i + 1]) + Math.abs(was[i + 2] - now[i + 2]) > SHADE) return false;
     return true;
   }
 
@@ -404,7 +406,7 @@
 
   /** the EVENEST patch in the part x0..x1, y0..y1 of the view, WIDE by DEEP px with no foothold (`on`) in it: how much its colour moves over it (`even`, 0..: the spread of
    *  its CELL px squares), and how light it is. A sheet with nothing in it reads as a floor or as water, with no edge to find */
-  function evenest(X0, X1, Y0, Y1, on) {
+  function evenest(X0, X1, Y0, Y1, on, earth = []) {
     const WIDE = 260, DEEP = 90, CELL = 10, g = e(), v = g.camera, k = g.canvas.width / v.viewportWidth, c = CELL * k;
     const x0 = Math.max(X0, v.x), x1 = Math.min(X1, v.x + v.viewportWidth), y0 = Math.max(v.y, Y0), y1 = Math.min(v.y + v.viewportHeight, Y1);
     const n = Math.floor((x1 - x0) / CELL), m = Math.floor((y1 - y0) / CELL), W = WIDE / CELL, H = DEEP / CELL;
@@ -417,8 +419,10 @@
       for (let b = Math.floor(j * c); b < Math.min(h, (j + 1) * c); b += 2) for (let a = Math.floor(i * c); a < Math.min(w, (i + 1) * c); a += 2) { const z = (b * w + a) * 4; M[(j * n + i) * 3] += d[z]; M[(j * n + i) * 3 + 1] += d[z + 1]; M[(j * n + i) * 3 + 2] += d[z + 2]; t++; }
       for (let z = 0; z < 3; z++) M[(j * n + i) * 3 + z] /= t || 1;
     }
+    const safe = Array.from({ length: n }, (_, i) => (earth.some((p) => x0 + (i + 0.5) * CELL >= p.x && x0 + (i + 0.5) * CELL <= p.x + p.width) ? 1 : 0));
     let top = null;
     for (let j = 0; j + H <= m; j++) for (let i = 0; i + W <= n; i++) {
+      if (safe.slice(i, i + W).reduce((a, b) => a + b, 0) > W / 2) continue;
       const A = [0, 0, 0], B = [0, 0, 0];
       let bad = 0;
       for (let b = j; b < j + H; b++) for (let a = i; a < i + W; a++) { const o = b * n + a; bad += held[o]; for (let z = 0; z < 3; z++) { const u = M[o * 3 + z]; A[z] += u; B[z] += u * u; } }
@@ -433,8 +437,10 @@
   /** ...and from every floor he stands on, anywhere under his feet in the picture (5-6's stair, x 9,133: the field lies over a bridged drop, 200 px below him) */
   function lookDown(s) {
     const g = e(), v = g.camera, on = g.platforms.filter((p) => !gone(p)).map((p) => ({ x0: p.x - 6, x1: p.x + p.width + 6, y0: p.y - 14, y1: p.y + p.height + 20 }));
+    // (over real earth, down to the bed, a haze costs him nothing: 5-7's far forest under the great tree, 5-5 x 3,430. A bridge or a bough is no earth)
+    const foot = g.currentStage.config.levelHeight - 2, earth = g.platforms.filter((p) => !gone(p) && p.type === 'solid' && p.y + p.height >= foot);
     // (both ways he may face: the view leads the way he looks, and one way showed a field the other did not)
-    return [1, -1].map((facing) => { downAs(s, facing); const w = bare(() => evenest(v.x, v.x + v.viewportWidth, s.y - 10, v.y + v.viewportHeight, on)); return w && { ...w, facing }; }).filter(Boolean).sort((a, b) => a.even - b.even)[0] ?? null;
+    return [1, -1].map((facing) => { downAs(s, facing); const w = bare(() => evenest(v.x, v.x + v.viewportWidth, s.y - 10, v.y + v.viewportHeight, on, earth)); return w && { ...w, facing }; }).filter(Boolean).sort((a, b) => a.even - b.even)[0] ?? null;
   }
   function downAs(s, facing) { const g = e(); g.player.facing = facing; frame(s); hidden = true; g.gameTime = 100; }
   function stillDown(s, facing) { downAs(s, facing); hidden = false; settle(5); return e().canvas.toDataURL('image/jpeg', 0.88); }
