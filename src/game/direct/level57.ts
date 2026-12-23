@@ -20,6 +20,7 @@
  *   11 THE TOP BOUGH    out over the valley
  */
 import type { Beat, Climb, DirectLayout, DirectLevel, Floor, Say, Setting } from './lay.ts';
+import { edgeAt, LIMB_FIT, type Limb } from '../limbLine.ts';
 import type { NetRow } from './netLay.ts';
 import { DOT_LINES } from '../dotLinesData.ts';
 
@@ -58,6 +59,9 @@ const SAY_BAND = 110;
  *  under him (whole on Easy). It grows back only after 30 s off his screen, so there is always another way: a break he can also jump, or a
  *  second road */
 export type Seg = readonly [number, number, number, 'c'?];
+/** a LIMB as the level writes it: [along the storey, height over its line, how thick]. `root`: its middle line from the wood it grows out of;
+ *  `walk`: what he walks, by its TOP (none: it only holds something up). `foot`: heights are over the storey under it instead */
+export interface Wood { root: Array<readonly [number, number, number]>; walk?: Array<readonly [number, number, number]>; foot?: true }
 /** THE WAYS UP: each measured inward from the ways' outer edge (under 0: outside it) and up from their foot */
 export interface WaysRow { rise: number; /** Easy: nets where Normal has its vines (no letting go to think about, and slower) */ easyNets?: Array<readonly [number, number, number, number?]>; /** the storey's road starts here */ from: number; nets?: Array<readonly [number, number, number, number?]>; vines?: Array<readonly [number, number, number]>; boughs?: Seg[] }
 const NET_OVER = 70;
@@ -95,7 +99,7 @@ export const WAYS: readonly WaysRow[] = [
 /** A BOUGH THAT BENDS: from `a` to `b` (along the storey), its height through the points given, laid as short floors each at most BEND over the
  *  last. A floor under 50 px deep has no side: he walks up onto one 14 px higher at most, and at any more he walks in under it and drops a
  *  storey (engine.ts WALL_H; tried at every height, 12-22). So the road's height changes by bends like this or across a break he can see */
-const BEND = 12;
+const BEND = 4;
 const bend = (...pts: Array<readonly [number, number]>): Seg[] => pts.slice(1).flatMap(([b, h1], i) => {
   const [a, h0] = pts[i], n = Math.max(1, Math.ceil(Math.abs(h1 - h0) / BEND));
   return Array.from({ length: n }, (_, k) => [Math.round(a + ((b - a) * k) / n), Math.round(a + ((b - a) * (k + 1)) / n), Math.round(h0 + ((h1 - h0) * (k + 1)) / n)] as const);
@@ -118,7 +122,7 @@ export function build57(s: Setting): { layout: DirectLayout; marks: Marks57 } {
     say(u: number, h: number, who: 'Dot' | 'Pokey', key: keyof typeof LINE_IDS_57, on?: string): Say;
   }
   /** a storey `len` long: the ways up to it, its `roads` (the way on) and its `high` roads (a second way), and what stands on them */
-  const storey = (name: string, len: number, roads: Seg[], high: Seg[], make: (q: At) => Partial<Beat>) => {
+  const storey = (name: string, len: number, roads: Seg[], high: Seg[], make: (q: At) => Partial<Beat>, wood: Wood[] = []) => {
     const w = WAYS[beats.length - 1], o0 = o, d0 = d, foot0 = foot, line = foot - w.rise;
     const x = (u: number) => o0 + d0 * u, y = (h: number) => line - h;
     const floors = (rows: readonly Seg[], base: number, thin: number, reach = 0): Floor[] => rows.map(([a, b, h, c]) => {
@@ -126,6 +130,12 @@ export function build57(s: Setting): { layout: DirectLayout; marks: Marks57 } {
       const free = (u: number) => (rows.some((r) => r[0] !== a && (r[0] === u || r[1] === u)) ? 0 : reach);
       return { ...span(x(a - free(a)), x(b + free(b))), y: base - h, style: 'moss_stone' as const, thin, ...(c && !easy ? { crumble: true as const } : {}) };
     });
+    // (a floor with a limb along it has no look of its own: limbLine.ts checks that one is drawn there)
+    const limbs: Limb[] = wood.map((g) => ({
+      pts: [...g.root.map(([u, h, t]) => [x(u), (g.foot ? foot0 : line) - h, t] as const), ...(g.walk ?? []).map(([u, h, t]) => [x(u), (g.foot ? foot0 : line) - h + t / 2, t] as const)],
+      ...(g.walk ? { walk: [g.root.length, g.root.length + g.walk.length - 1] as const } : {}),
+    }));
+    const wooden = (p: Floor): Floor => (p.crumble || !limbs.some((l) => [p.x0 + 3, p.x1 - 3].every((u) => { const e = edgeAt(l, u); return e !== null && Math.abs(e - p.y) <= LIMB_FIT; })) ? p : { ...p, limb: true });
     const over = (rows: readonly Seg[], u: number) => { const r = rows.filter((g) => g[0] <= u).sort((g, k) => k[0] - g[0])[0]; if (!r) throw new Error(`5-7 '${name}': nothing at ${u}`); return r[2]; };
     const petal = (u: number, h: number, up: number): Row => ({ x: x(u), floor: y(h) - (up - PETAL), n: 1 });
     const q: At = {
@@ -140,7 +150,8 @@ export function build57(s: Setting): { layout: DirectLayout; marks: Marks57 } {
     const climbs: Climb[] = (slow ? [] : w.vines ?? []).map(([dx, from, to]) => ({ x: x(dx), top: foot0 - to - (to === w.rise ? 30 : 0), bottom: foot0 - from - 6 }));
     beats.push({
       name, x0: 0, x1: T.width, ...b,
-      floors: [...floors(w.boughs ?? [], foot0, BOUGH), ...floors(roads, line, DECK, easy ? EASY_REACH : 0), ...floors(high, line, DECK, easy ? EASY_REACH : 0), ...(b.floors ?? [])],
+      floors: [...[...floors(w.boughs ?? [], foot0, BOUGH), ...floors(roads, line, DECK, easy ? EASY_REACH : 0), ...floors(high, line, DECK, easy ? EASY_REACH : 0)].map(wooden), ...(b.floors ?? [])],
+      ...(limbs.length ? { limbs } : {}),
       nets: [...nets, ...(b.nets ?? [])], climbs: [...climbs, ...(b.climbs ?? [])],
       // (Easy: a heart by every flag, on the near side where no petal floats)
       hearts: easy ? (b.flags ?? []).map((g) => f(g.x + ([60, -60, 100, -100, 140].find((k) => !(b.petals ?? []).some((r) => Math.abs(r.x - g.x - k) < 60 && Math.abs(r.floor - g.floor) < 120)) ?? 140), g.floor)) : (b.hearts ?? []),
@@ -160,18 +171,35 @@ export function build57(s: Setting): { layout: DirectLayout; marks: Marks57 } {
       tagPots: [{ x: q.x(-135), floor: q.y(-130), tag: TAG_57 }],
       petals: [{ x: q.x(-172), floor: q.y(-130) - 40, n: 1 }, { x: q.x(-98), floor: q.y(-130) - 40, n: 1 }, { x: q.x(48), floor: q.y(-190), n: 1 }, { x: q.x(378), floor: q.y(-170), n: 1 }, { x: q.x(48), floor: q.y(-40), n: 1 }, ...q.pet([460], 100), ...q.pet([775], 110), ...q.hi([1205], 110), ...q.hi([1520], 60), ...q.hi([1655], 90), ...q.pet([1825], 90)],
       flags: q.flag(600, 2030),
-    }));
+    }), [{ root: [[1590, -190, 100], [1740, -120, 86]], walk: [[1860, 0, 70], [2530, 0, 22]] }]);
 
   // 2 THE SAG: down the bend to where the first sleeper sat, and up; or straight over him
   storey('2 the sag', 2050,
-    [[0, 290, 0], ...bend([400, -12], [760, -84]), [760, 1080, -96], [1195, 1255, -72], ...bend([1255, -72], [1350, -48]), [1470, 1590, -20], [1675, 2050 + OUT_LEFT, 0]],
+    [[0, 290, 0], ...bend([400, -12], [680, -96]), [680, 1080, -96], [1195, 1255, -72], ...bend([1255, -72], [1350, -48]), [1470, 1590, -20], [1675, 2050 + OUT_LEFT, 0]],
     [[700, 900, 25], [1030, 1375, 35]],
     (q) => ({
       sleepers: [{ x: q.x(990), floor: q.y(-96), face: q.back }],
       says: [q.say(740, -65, 'Dot', 'sleep'), q.say(1090, -65, 'Pokey', 'sleep2'), q.say(1760, 0, 'Pokey', 'bell')],
       petals: [...q.pet([345], 100), ...q.hi([965], 100), ...q.hi([1130], 60), ...q.pet([1410], 110), ...q.pet([1640], 100)],
-      flags: q.flag(200, 1790),
-    }));
+      // (the light stands where the way turns up)
+      lights: [{ kind: 'lantern', x: q.x(1935), floor: q.y(0) }], flags: q.flag(200, 1790),
+    }), [
+      // the outer bough he comes up on, out of the trunk's far side, and what holds the net over its tip
+      { root: [[720, -300, 84], [560, -225, 72], [390, -95, 58]], walk: [[290, 0, 48], [0, 0, 26]] },
+      { root: [[70, -18, 26], [20, 50, 20], [-40, 94, 16], [-112, 84, 10]] },
+      // the sag: one long limb up across the trunk's face and out
+      { root: [[1200, -262, 120]], walk: [[1080, -96, 98], [760, -96, 80], [680, -96, 74], [400, -12, 32]] },
+      // on, each out from under the last
+      { root: [[1080, -190, 84], [1150, -130, 72]], walk: [[1195, -72, 60], [1255, -72, 50], [1350, -48, 28]] },
+      { root: [[1170, -230, 80], [1330, -175, 60], [1430, -80, 48]], walk: [[1470, -20, 42], [1590, -20, 24]] },
+      { root: [[1190, -320, 104], [1400, -262, 88], [1590, -120, 74]], walk: [[1675, 0, 64], [2050, 0, 50], [2480, 0, 20]] },
+      // over the sleeper: two thin boughs out of the trunk
+      { root: [[985, -60, 46]], walk: [[900, 25, 40], [700, 25, 18]] },
+      { root: [[945, -62, 50]], walk: [[1030, 35, 44], [1375, 35, 18]] },
+      // the stair up to it: one bough grown straight up out of the storey under, its side boughs left and right
+      { foot: true, root: [[207, -14, 40], [198, 150, 34], [214, 310, 28], [206, 446, 20]] },
+      ...([[200, 90, 85], [215, 320, 170], [200, 90, 255], [215, 320, 340], [200, 90, 420]] as const).map(([a, b, h]) => ({ foot: true as const, root: [[207, h - 78, 16], [a < b ? 208 : 206, h - 34, 22]] as Wood['root'], walk: [[a, h, 26], [b, h, 13]] as Wood['walk'] })),
+    ]);
 
   // 3 BROKEN IN THREE: Dot's tug: the drawer is the step to the high road; the low one crumbles, and has the stump
   storey('3 broken in three', 2050,

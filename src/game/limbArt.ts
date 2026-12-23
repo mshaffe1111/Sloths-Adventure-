@@ -1,0 +1,192 @@
+/**
+ * limbArt — THE GREAT TREE'S LIMBS (5-7, DIRECT-57 12-22; the lead: "limbs that come OUT of it, thick at the trunk and thin at the tip, in its
+ * own bark, moss on top where he walks"). A row is a limb's middle line from where it grows out to its tip, [x, y, how thick there]; `walk`:
+ * the points of it he walks on (its top edge there is the floor's top: limbLine.ts makes the rows and checks them). Its root sinks into the
+ * trunk it grows from, in the trunk's own dusk; what he walks is forward, mossed and lit.
+ * Paint: w5tree/w5-limbkit.webp (tools/art/w5/limbkit.py: the tree's own quilted bark, the painted log's own moss). Each limb is laid once
+ * along its line into a picture of its own, only when it is near, and let go when it is far: one drawImage a limb a frame.
+ */
+import { canvasLost } from './canvasLost.ts';
+import type { Limb } from './limbLine.ts';
+import { MOOD_LOOK } from './w5LightLook.ts';
+import type { WoodLight } from './w5NightWood.ts';
+
+const URL_KIT = new URL('../assets/w5tree/w5-limbkit.webp', import.meta.url).href;
+/** the kit: the bark's rows, then the moss's; and the row of the moss that lies on the floor line */
+const KIT = { w: 1024, bark: 150, moss: 112, mossTop: 10, /** the moss comes round again after this many of its columns */ mossRound: 576 } as const;
+export const LIMB_LOOK = {
+  /** picture px a world px: a limb he walks, and one that only holds */
+  k: 1.25, kHold: 0.8,
+  /** along the line, one slice of bark this long (px); the outline's width; what every picture keeps clear round its limb */
+  step: 7, ink: 2.6, pad: 10,
+  /** the root goes into the trunk's bark over this much of its line (px) */
+  sink: 90,
+  /** how much of the dusk lies on a root where it starts */
+  dusk: 0.62,
+  /** pictures are made this far (px) before they come into view, and let go this far after */
+  near: 500, far: 1400,
+} as const;
+const INK = '36, 22, 52', DUSK = '58, 38, 92';
+
+let kit: HTMLImageElement | null = null, ready = false;
+export function warmLimbArt(): void {
+  if (kit || typeof Image === 'undefined') return;
+  kit = new Image();
+  kit.decoding = 'async';
+  kit.onload = () => { ready = true; };
+  kit.src = URL_KIT;
+}
+
+interface At { x: number; y: number; w: number; tx: number; ty: number; s: number; /** 0 at the first walked point, 1 on the walk; under 0 before it: how far (px) */ on: number }
+/** the line walked evenly: a smooth curve through the points (Catmull-Rom), the walked part straight from point to point */
+export function limbPath(l: Limb, step: number): At[] {
+  const P = l.pts, raw: Array<{ x: number; y: number; w: number; i: number }> = [], from = l.walk?.[0] ?? P.length;
+  for (let i = 0; i + 1 < P.length; i++) {
+    const a = P[Math.max(0, i - 1)], b = P[i], c = P[i + 1], d = P[Math.min(P.length - 1, i + 2)], n = Math.max(2, Math.ceil(Math.hypot(c[0] - b[0], c[1] - b[1]) / 3)), flat = i >= from;
+    for (let k = i ? 1 : 0; k <= n; k++) {
+      const t = k / n, mix = (q: 0 | 1) => (flat ? b[q] + (c[q] - b[q]) * t : 0.5 * (2 * b[q] + (c[q] - a[q]) * t + (2 * a[q] - 5 * b[q] + 4 * c[q] - d[q]) * t * t + (3 * b[q] - a[q] - 3 * c[q] + d[q]) * t * t * t));
+      raw.push({ x: mix(0), y: mix(1), w: b[2] + (c[2] - b[2]) * t, i: i + t });
+    }
+  }
+  const out: At[] = [];
+  let s = 0, next = 0, walkAt = Infinity;
+  for (let i = 0; i < raw.length; i++) {
+    if (i) s += Math.hypot(raw[i].x - raw[i - 1].x, raw[i].y - raw[i - 1].y);
+    if (raw[i].i >= from && walkAt === Infinity) walkAt = s;
+    if (s < next && i < raw.length - 1) continue;
+    const p = raw[Math.max(0, i - 2)], q = raw[Math.min(raw.length - 1, i + 2)], len = Math.hypot(q.x - p.x, q.y - p.y) || 1;
+    out.push({ x: raw[i].x, y: raw[i].y, w: raw[i].w, tx: (q.x - p.x) / len, ty: (q.y - p.y) / len, s, on: 0 });
+    next = s + step;
+  }
+  for (const q of out) q.on = walkAt === Infinity ? -1e6 : q.s - walkAt;
+  return out;
+}
+
+interface Pic { cv: HTMLCanvasElement; x: number; y: number; w: number; h: number }
+const boxOf = (l: Limb): { x0: number; x1: number; y0: number; y1: number } => {
+  const x = l.pts.map((p) => p[0]), y = l.pts.map((p) => p[1]), m = Math.max(...l.pts.map((p) => p[2])) / 2 + LIMB_LOOK.pad + 14;
+  return { x0: Math.min(...x) - m, x1: Math.max(...x) + m, y0: Math.min(...y) - m, y1: Math.max(...y) + m };
+};
+const scaleOf = (l: Limb) => (l.walk ? LIMB_LOOK.k : LIMB_LOOK.kHold);
+/** what a limb's picture holds in memory (bytes) */
+export const limbBytes = (l: Limb): number => { const b = boxOf(l), k = scaleOf(l); return Math.ceil((b.x1 - b.x0) * k) * Math.ceil((b.y1 - b.y0) * k) * 4; };
+
+function bake(l: Limb, light: WoodLight | null, foot: { y: number; h: number }): Pic | null {
+  if (!kit || typeof document === 'undefined') return null;
+  const b = boxOf(l), k = scaleOf(l), cv = document.createElement('canvas'), A = limbPath(l, LIMB_LOOK.step);
+  cv.width = Math.ceil((b.x1 - b.x0) * k);
+  cv.height = Math.ceil((b.y1 - b.y0) * k);
+  const c = cv.getContext('2d');
+  if (!c) return null;
+  const home = () => c.setTransform(k, 0, 0, k, -b.x0 * k, -b.y0 * k), end = A[A.length - 1], from = l.pts[0], to = l.pts[l.pts.length - 1];
+  // (which side of the line is its top: the light falls on it however the limb runs)
+  const up = to[0] >= from[0] ? 1 : -1;
+  // (uneven, as wood is; never along the edge he walks on)
+  const seed = Math.abs(Math.round(from[0] * 7 + from[1] * 13)) % 997, wob = (s: number, q: number) => Math.sin(s * 0.031 + seed + q) * 0.6 + Math.sin(s * 0.083 + seed * 2 + q * 3) * 0.4;
+  const edge = (q: At, side: 1 | -1) => {
+    const top = side === -1, h = q.w / 2 + (top && q.on >= -4 ? 0 : wob(q.s, side) * Math.min(4, q.w * 0.09));
+    return [q.x - q.ty * h * side * up, q.y + q.tx * h * side * up] as const;
+  };
+  const shape = new Path2D();
+  A.forEach((q, i) => { const e = edge(q, -1); if (i) shape.lineTo(e[0], e[1]); else shape.moveTo(e[0], e[1]); });
+  // (its tip is a round end of wood)
+  const e0 = edge(end, -1), e1 = edge(end, 1), out = end.w * 0.42;
+  shape.bezierCurveTo(e0[0] + end.tx * out, e0[1] + end.ty * out, e1[0] + end.tx * out, e1[1] + end.ty * out, e1[0], e1[1]);
+  for (let i = A.length - 1; i >= 0; i--) { const e = edge(A[i], 1); shape.lineTo(e[0], e[1]); }
+  shape.closePath();
+
+  home();
+  c.save();
+  c.clip(shape);
+  c.imageSmoothingQuality = 'medium';
+  // (a slice reaches on under its neighbours, further where the line bends, its picture with it: no seam, no slit)
+  const S = LIMB_LOOK.step, last = end.s + out;
+  const bent = (i: number) => { const p = A[Math.max(0, i - 1)], n = A[Math.min(A.length - 1, i + 1)]; return Math.abs(Math.asin(Math.max(-1, Math.min(1, p.tx * n.ty - p.ty * n.tx)))); };
+  const lay = (q: At, i: number, round: number, m: number, sy: number, sh: number, dy: number, dh: number) => {
+    const len = S + 4 + q.w * bent(i) * 0.7, sw = len / m, sx = (((q.s + seed - len / 2) / m) % round + round) % round;
+    c.setTransform(k * q.tx, k * q.ty, -k * q.ty * up, k * q.tx * up, (q.x - b.x0) * k, (q.y - b.y0) * k);
+    c.drawImage(kit!, sx, sy, sw, sh, -len / 2, dy, len, dh);
+    // (round past the strip's end: its beginning)
+    if (sx + sw > KIT.w) c.drawImage(kit!, sx - round, sy, sw, sh, -len / 2, dy, len, dh);
+  };
+  [...A, { ...end, x: end.x + end.tx * S, y: end.y + end.ty * S, s: last }].forEach((q, i) => lay(q, i, KIT.w, 1, 0, KIT.bark, -q.w / 2 - 4, q.w + 8));
+  home();
+  // (its root stands in the trunk's own dusk, passing as it comes forward to where he walks; a limb that only holds stays in it)
+  const on = l.walk ? A.find((q) => q.on >= 0) ?? end : null;
+  if (on) {
+    const g = c.createLinearGradient(A[0].x, A[0].y, on.x, on.y);
+    g.addColorStop(0, `rgba(${DUSK}, ${LIMB_LOOK.dusk})`);
+    g.addColorStop(1, `rgba(${DUSK}, 0)`);
+    c.fillStyle = g;
+  } else c.fillStyle = `rgba(${DUSK}, ${LIMB_LOOK.dusk})`;
+  c.fillRect(b.x0, b.y0, b.x1 - b.x0, b.y1 - b.y0);
+  home();
+  const mood = light?.length ? light.reduce((m, q) => (Math.abs(q.at - (from[1] - foot.y) / foot.h) < Math.abs(m.at - (from[1] - foot.y) / foot.h) ? q : m)).mood : null;
+  if (mood && MOOD_LOOK[mood].wood) { c.globalAlpha = l.walk ? 0.5 : 0.9; c.fillStyle = MOOD_LOOK[mood].wood!; c.fillRect(b.x0, b.y0, b.x1 - b.x0, b.y1 - b.y0); c.globalAlpha = 1; }
+  c.restore();
+  home();
+  c.lineJoin = 'round';
+  c.strokeStyle = `rgba(${INK}, ${l.walk ? 0.95 : 0.6})`;
+  c.lineWidth = LIMB_LOOK.ink;
+  c.stroke(shape);
+
+  // THE MOSS, along the edge he walks: the painted log's own, thinning out toward the root and rounded off at the tip
+  if (l.walk) {
+    const W = A.filter((q) => q.on >= -46), rim = mood ? MOOD_LOOK[mood].rim ?? 0 : 0, m = 0.6;
+    const thin = (q: At) => Math.min(1, Math.max(0.12, (q.on + 46) / 60), Math.max(0.2, (last - q.s) / 26));
+    A.forEach((q, i) => {
+      if (q.on < -46) return;
+      const h = Math.min(m, (q.w * 1.25) / KIT.moss) * thin(q);
+      // (from its second row: the bark's last lies right over its first)
+      lay(q, i, KIT.mossRound, m, KIT.bark + 2, KIT.moss - 2, -q.w / 2 - (KIT.mossTop - 2) * h - 0.5, (KIT.moss - 2) * h);
+    });
+    home();
+    if (rim) {
+      c.beginPath();
+      W.forEach((q, i) => { const e = edge(q, -1); if (i) c.lineTo(e[0], e[1] + 0.5); else c.moveTo(e[0], e[1] + 0.5); });
+      c.strokeStyle = `rgba(208, 236, 192, ${rim})`;
+      c.lineWidth = 2;
+      c.lineCap = 'round';
+      c.stroke();
+    }
+  }
+  // (and the root's end goes into the bark it grows from)
+  if (l.sink !== false) {
+    const deep = Math.min(LIMB_LOOK.sink, l.walk ? Math.max(20, -A[0].on - 8) : end.s * 0.3), n = A.find((q) => q.s >= deep) ?? end, g = c.createLinearGradient(A[0].x, A[0].y, n.x, n.y);
+    g.addColorStop(0, 'rgba(0, 0, 0, 1)');
+    g.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    c.globalCompositeOperation = 'destination-out';
+    c.fillStyle = g;
+    // (only round the root: a limb that comes back over its own root keeps its walk)
+    c.beginPath();
+    c.arc(A[0].x, A[0].y, Math.hypot(n.x - A[0].x, n.y - A[0].y) + A[0].w, 0, 7);
+    c.fill();
+  }
+  return { cv, x: b.x0, y: b.y0, w: cv.width / k, h: cv.height / k };
+}
+
+/** a stage's limbs, each picture made as it comes near and let go when it is far */
+export class LimbSet {
+  private readonly pics = new Map<Limb, Pic>();
+  private readonly boxes: ReadonlyArray<{ l: Limb; b: ReturnType<typeof boxOf> }>;
+  constructor(rows: readonly Limb[], private readonly light: WoodLight | null, private readonly foot: { y: number; h: number }) {
+    // (the ones that only hold stand behind the ones he walks)
+    this.boxes = [...rows].sort((a, z) => (a.walk ? 1 : 0) - (z.walk ? 1 : 0)).map((l) => ({ l, b: boxOf(l) }));
+  }
+
+  draw(ctx: CanvasRenderingContext2D, v: { x0: number; x1: number; y0: number; y1: number }) {
+    if (!ready) return;
+    let made = false;
+    for (const { l, b } of this.boxes) {
+      const off = Math.max(b.x0 - v.x1, v.x0 - b.x1, b.y0 - v.y1, v.y0 - b.y1), had = this.pics.get(l);
+      if (off > LIMB_LOOK.far) { if (had) { had.cv.width = 0; this.pics.delete(l); } continue; }
+      if (off > LIMB_LOOK.near) continue;
+      let p = had && !canvasLost(had.cv, 'limb') ? had : null;
+      // (one a frame ahead of the view; in it, at once)
+      if (!p && (off <= 0 || !made)) { made = true; p = bake(l, this.light, this.foot); if (p) this.pics.set(l, p); }
+      if (p && off <= 0) ctx.drawImage(p.cv, p.x, p.y, p.w, p.h);
+    }
+  }
+
+  stop() { for (const p of this.pics.values()) p.cv.width = 0; this.pics.clear(); }
+}
