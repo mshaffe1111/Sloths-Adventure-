@@ -70,6 +70,7 @@ import { TROLLEY_TOY, trolleyToyLayout } from './direct/trolleyHarness.ts';
 import { FALL_TOY, fallToyLayout } from './direct/fallHarness.ts'; // ENG-W5T
 import { FACE_TOY, faceToyLayout } from './direct/faceHarness.ts'; // ENG-W7FACE
 import { CRACK_TOY, crackToyLayout } from './direct/crackHarness.ts';
+import { PALM_TOY, palmToyLayout } from './direct/palmHarness.ts'; // (DIRECT-58)
 import { DIG_TOY, digToyLayout } from './direct/digHarness.ts'; // ENG-W7DIG
 import { GOLEM_TOY, golemToyLayout } from './direct/golemHarness.ts';
 import { VOICE_TOY, voiceToyLayout } from './direct/voiceHarness.ts'; // ENG-W5T
@@ -520,6 +521,8 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   golem: { id: GOLEM_TOY, layout: golemToyLayout, from: '7-1', cfg: { asides: false } },
   faces: { id: FACE_TOY, layout: faceToyLayout, from: '7-1', cfg: { asides: false } },
   // (ENG-STEPFOOT: 7-1's hardest beats: a cracked tile, a gate that answers late)
+  // (DIRECT-58: 7-6's last floor: a finger, his tiles, and the palm that comes a breath late)
+  palm: { id: PALM_TOY, layout: (s) => palmToyLayout(s), from: '7-1', cfg: { asides: false } },
   cracks: { id: CRACK_TOY, layout: (s) => crackToyLayout(s), from: '7-1', cfg: { asides: false, travel: 'up' } },
 };
 /** may this build open this toy: every one in a DEV build, a `qa` one in the test link's build too; none in the shipped game */

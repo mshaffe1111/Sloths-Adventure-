@@ -77,6 +77,8 @@ export interface FaceRow {
   floor: number;
   w?: number;
   up?: number;
+  /** (DIRECT-58, 7-6's last floor, to try) it BENDS AWAY under him this long after his first foot on it (s), and is whole again at a put-back: a finger, no place to wait */
+  bends?: number;
   /** how far the answering stone rises (px) */
   rise: number;
   /** how fast it rises and sinks (px/s), where he has to step from one moving stone to another (FACE.speed) */
@@ -204,7 +206,9 @@ export function faceFaults(f: FaceRow, floors: ReadonlyArray<{ x0: number; x1: n
   const out: string[] = [];
   const at = `the face at x ${f.x}`, w = f.w ?? FACE.w;
   const ground = (x: number, y: number, half: number) => floors.some((q) => Math.abs(q.y - y) < 1 && x - half >= q.x0 - 1 && x + half <= q.x1 + 1);
-  if (!ground(f.x, f.floor, w / 2)) out.push(`${at}: no floor laid at y ${f.floor} under the whole of it`);
+  // (a finger that bends away has nothing under it: a floor's end beside it, to step on to it from)
+  if (f.bends !== undefined) { if (!floors.some((q) => Math.abs(q.y - f.floor) < 1 && (Math.abs(q.x1 - (f.x - w / 2)) <= 2 || Math.abs(q.x0 - (f.x + w / 2)) <= 2))) out.push(`${at}: it bends away, and no floor laid at y ${f.floor} ends beside it`); }
+  else if (!ground(f.x, f.floor, w / 2)) out.push(`${at}: no floor laid at y ${f.floor} under the whole of it`);
   if (f.floor + FACE.h > height) out.push(`${at}: its front (${FACE.h} px) runs out of the world's foot`);
   if (!(f.rise > 0)) out.push(`${at}: its answer rises ${f.rise} px`);
   const a = f.answer;
@@ -223,7 +227,8 @@ export function faceFaults(f: FaceRow, floors: ReadonlyArray<{ x0: number; x1: n
 export function layFace<P>(f: FaceRow, put: (p: { x: number; y: number; width: number; height: number; type: 'solid'; art: 'kit'; rises?: true }) => P & { id: number }, after?: number, easy = false): FaceLaid {
   const w = f.w ?? FACE.w, up = f.up ?? 0;
   const stone = (x: number, y: number, width: number, height: number = FACE.h) => put({ x: x - width / 2, y, width, height, type: 'solid', art: 'kit', rises: true }).id;
-  const ask = stone(f.x, f.floor - up, w, up ? FACE.shelf : FACE.h);
+  const ask = f.bends === undefined ? stone(f.x, f.floor - up, w, up ? FACE.shelf : FACE.h)
+    : put({ x: f.x - w / 2, y: f.floor - up, width: w, height: 20, type: 'fragile', art: 'kit', hold: f.bends, ownCrumbs: true } as unknown as Parameters<typeof put>[0]).id;
   const a = f.answer;
   if (!a) return { ask, stone: ask, baseY: f.floor, rise: f.rise, ...(f.speed ? { speed: f.speed } : {}), groove: [], ...(after !== undefined ? { after } : {}) };
   if (a.gate !== undefined) {

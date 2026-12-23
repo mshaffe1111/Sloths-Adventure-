@@ -116,7 +116,7 @@ export class FacePiece implements StagePiece {
       his.x = host.player.x; his.y = host.player.y - 50;
       drawGroove(ctx, l.groove, look.light);
       if (!l.gate && (r.phase === 'move' || (r.phase === 'back' && r.up < l.rise))) drawDust(ctx, s.x, s.width, l.baseY, r.t);
-      if (a !== s) drawFaceStone(ctx, a.x, a.y, a.width, a.y + FACE.h, look, his);
+      if (a !== s && !a.broken) drawFaceStone(ctx, a.x, a.y, a.width, a.y + (a.type === 'fragile' ? a.height : FACE.h), look, his);
       const peeks = a !== s && r.phase === 'shut' && r.peek > 0;
       if (peeks) { his.x = a.x + a.width / 2; his.y = a.y; }
       if (l.gate) { drawGate(ctx, s.x, l.baseY, s.width, s.y + l.gate.h, stoneLook(r), his, r.phase === 'back' ? r.t : 0); return; }
