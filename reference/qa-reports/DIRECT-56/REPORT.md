@@ -1,8 +1,31 @@
 # DIRECT-56: 5-6 "No Tea, Thank You"
 
-**STATE:** looked at again on the built page, cured, and ACCEPTED by the lead (12-22, every before/after pair opened at full size). Game code: 2460f119b6c0ecaca683f597cb143033a30d7d36, on J7 50bc1c35a.
-**EXACT NEXT STEP:** nothing starts until Matt says so. Then, in the lead's order (12-23): (1) the first drawer, which reads as a crate; (2) "Sorry! Not sorry. Sorry!" showing a second time (`passX` on its row,
-as "I am." has); (3) on the joined build: the bots, the frame time, and the built page start to door; (4) see that ENG-W5D's 46afd8456 ("Touch the door!", in J7.1) holds on 5-6. ENG-W5JOIN has 507304ec2.
+**STATE (12-23):** relaid by the lead's word (6:26 AM: "it is butler, table, butler, table, on one flat line"). In work; the hash for release B goes to ENG-W5JOIN by 11:30 AM ET.
+**EXACT NEXT STEP:** cure what DIRECT-58's cold read finds (9:10); then bots 1-40, the lock, drawcheck, frame time, the built page; then the hash.
+
+## THE DAY OF 12-23: no two places alike (pictures: places/)
+
+| place | was | is |
+|---|---|---|
+| 2 the hill | flat | a green hill in three low steps, the table on its crown, a rose cloth |
+| 3 the bridge | flat | two tables on one great bough over a hollow you see down into; the only long bough for a butler |
+| 4 the ribbon | flat | on a rise past the bridge; Dot whips the cloth off |
+| 6 the terrace | flat | first table low, a step up between two pours, second table up there |
+| 7 the low butler | flat | the smallest table (220 px), the butler hung lowest |
+| 8 the raft | flat | table and flower on a bough hung by silk over open mist, a honey cloth, sky behind |
+| 9 over the top | flat | the ledge is one hop from the cloth's TOP, crossed while its butler pours; a table, two butlers and a chest up there |
+| 10 the trunk | flat | the last two butlers on a fallen, mossed trunk (5-7's painted limb) |
+
+Behind him: the forest at tea; a clearing from the broken boughs on; the forest at dusk from the trunk to the door (ENG-LIGHT). A chest of drawers in the table's wood in place of the crate. Candles on about
+half the tables, lanterns home. "Touch the door!" waits for the door (ENG-W5D, in the merge).
+
+### Found on the way, and cured
+1. **A place where every grown-up lost a try** (12 of 12): the butler stood over the ribbon, where he must stand still 2 s for Dot. The ribbon is safe now; two butlers pour over the way to it.
+2. **Dot's ribbon nobody met**: off the raised bridge everyone leapt onto the next table's cloth, so she never whipped it and "Sorry! Not sorry. Sorry!" was never said (4 page plays of 4). Both ribbon tables now stand past
+   any leap from the floor before them; a new test holds it (red on the old lay). I first blamed the ledge's height, and was wrong.
+3. **A wall he only finds by failing** (the lead's third point): my first climb could be made only from the cloth's top, and most bots stood under it. It is 150 px now, and a child's double jump makes it from the ground too.
+4. **A limb floor was invisible** in a stage with no backdrop: ENG-W5D's cure (509c91e86).
+5. My own slip: 4bc4a00f1 was pushed without waiting for its tests and did not build the level. Put right a minute later in df4fe4289.
 
 ## LOOK AGAIN, the night of 12-22 (the pairs: look-again/pairs/)
 
@@ -92,6 +115,10 @@ child Easy 1, who leaned on the wall past the open flower till time ran out: the
 - A square hole shows at the foot of some steps (ENG-STEPFOOT's).
 
 ## Learned
+- When a place is raised or moved, fly every leap from the floor BEFORE it: what he can now reach is new too.
+- One butler never hits anyone who keeps running (he is late by design). Length alone asks nothing; two of them out of step do.
+- If every player of one kind loses a try at one place, it is a trap, whatever the median says. Trace the moment before tuning anything.
+- Two steps of the same height either side of a hill are painted as one floor through it: give the far side other heights.
 - After a join, read the page's cards in order, not only whether each is there: a card that comes back ("+1", "again") is holding another off.
 - A butler's line needs a butler on the screen when its turn comes: lay it where players stand and wait, and read that place off a play's log.
 - Prove "he cannot get past" from every place he can stand, the tops of things included, not from the floor alone.

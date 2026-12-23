@@ -288,7 +288,7 @@ export function build56(s: Setting): { layout: DirectLayout; marks: Marks56 } {
   const OVER = easy ? 410 : 560;
   road('8 over the top', IN + OVER + 150, Y56.low, (at, y) => (m.crux = [at(0), at(IN + OVER + 150 + (easy ? 1077 : 1277))], {
     cloths: [cloth(at(IN), at(IN + OVER), y, 'long')], butlers2: [pour(at(IN + 170), at(IN + OVER - 10), y, { stands: 'left', up: 215, ...HOT })],
-    petals: [petal(at(170), y), petal(at(IN + 130), y, TOP), petal(at(IN + OVER - 140), y, TOP), petal(at(IN + OVER + 70), y, 210)], hearts: [{ x: at(IN + OVER / 2), floor: y - 72 }],
+    petals: [petal(at(170), y), petal(at(IN + 130), y, TOP), petal(at(IN + OVER - 140), y, TOP), petal(at(IN + OVER + 70), y, 210)], hearts: [{ x: at(IN + OVER / 2 + (easy ? 0 : 62)), floor: y - 72 }],
   }));
   road('8 the long room', (easy ? 880 : 1080) + 197, Y56.low - NEED.over, (at, y) => {
     const s1 = easy ? 280 : 300, e1 = easy ? 580 : 600, d = e1 + (easy ? 300 : 480); // (he pours over the way to the ribbon, never over the ribbon: standing still for Dot takes 2 s, and nobody is told that. Every grown-up lost a try to it, 12-23)
