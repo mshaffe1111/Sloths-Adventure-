@@ -492,7 +492,7 @@ test('the face answers whoever pushes at it, from every side: it opens an eye fo
 test('those under the stone he held stop, draw in under it and look up, and it gets every one of them; none of them touches him in that last moment; a stone he only ran by under stops nobody', () => {
   for (const held of [true, false]) {
     const g = own(['####O####', 'P========', '####=####', '####=####', '#########']), s = g.stones[0];
-    Object.assign(g.him, { x: 4.85, y: 1, way: 'right' }); g.him.safe = 0;
+    Object.assign(g.him, { x: 4.6, y: 1, way: 'right' }); g.him.safe = 0; // (still on his way out from under it)
     g.beasts.push(...([[4.3, 1], [4, 1], [4, 2]] as const).map(([x, y]) => ({ x, y, way: (x > 4 ? 'right' : y > 1 ? 'up' : null) as Way | null, state: 'walk' as const, until: 1e9, fromX: 4, fromY: 1, homeX: 4, homeY: 1, under: -1 })));
     Object.assign(s, { state: 'wobble', t: 0, wait: DIG.let, hold: held ? 1 : 0 });
     const ev = run(g, null, 0.2);
