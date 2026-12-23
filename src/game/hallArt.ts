@@ -118,11 +118,13 @@ export function drawSentry(c: Ctx, q: Sentry, y: number, t: number) {
 }
 
 /** a petal of the hall's own: on the piece it floats over (null: free in the hall), at x, y in the world; got: since it was caught (s) */
-export interface Petal { q: Piece | null; t: number; from: 1 | -1; hangs: boolean; x: number; y: number; got: number }
+export interface Petal { q: Piece | null; /** it lies on the piece, so far from its middle, so high (px); unset: it floats or hangs at a hop's height */ at?: number; up?: number; t: number; from: 1 | -1; hangs: boolean; x: number; y: number; got: number }
 export function drawPetal(c: Ctx, q: Petal) {
+  // (one that lies there pops up)
+  const pop = q.at === undefined ? 1 : Math.min(1, q.t * 6);
   const y = q.got ? q.y - q.got * 60 : q.y;
   c.globalAlpha = q.got ? Math.max(0, 1 - q.got * 2) : 1;
-  for (let i = 0; i < 5; i++) dot(c, q.x + Math.cos(i * 1.257 + q.t) * 7, y + Math.sin(i * 1.257 + q.t) * 7, 5.4, 5.4, '#ff9ec4');
-  dot(c, q.x, y, 4, 4, '#ffe9a0');
+  for (let i = 0; i < 5; i++) dot(c, q.x + Math.cos(i * 1.257 + q.t) * 7 * pop, y + Math.sin(i * 1.257 + q.t) * 7 * pop, 5.4 * pop, 5.4 * pop, '#ff9ec4');
+  dot(c, q.x, y, 4 * pop, 4 * pop, '#ffe9a0');
   c.globalAlpha = 1;
 }

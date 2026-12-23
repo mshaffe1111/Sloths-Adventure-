@@ -8,7 +8,7 @@ import type { Platform } from '../types.ts';
 import { BrowRoom } from './browRoom.ts';
 import { HUD_BAND } from '../cameraFollow.ts';
 import { sound } from '../audio.ts';
-import { atTheDoor, HALL, headroom, hisWay, left, newHall, rideEnds, stepHall, wayAt, wide, type HallEvent, type HallLaid, type HallRun } from '../hall.ts';
+import { atTheDoor, HALL, headroom, hisPiece, hisWay, hopOf, left, placeKey, newHall, rideEnds, stepHall, wayAt, wide, type HallEvent, type HallLaid, type HallRun, type Piece } from '../hall.ts';
 import { drawHall, drawPetal, drawSentry, type Petal } from '../hallArt.ts';
 
 const fresh = (r: HallLaid): HallLaid => ({ ...r, solid: [...r.solid] });
@@ -16,6 +16,10 @@ const fresh = (r: HallLaid): HallLaid => ({ ...r, solid: [...r.solid] });
 const DOOR = { dark: 0.28, still: 0.12, light: 0.35 }, UP = { dark: 0.35, still: 0.1, light: 0.35 };
 /** a petal: this high over the piece (a hop), across it in this long, this far to each side of its middle; caught this near his middle (px, s) */
 export const HALL_PETAL = { up: 134, across: 1.9, side: 62, near: [27, 50], his: 42 } as const;
+/** THUMBS HAVE SOMETHING TO DO (the lead, 6:39 PM: he watched for six seconds in ten). On a ride petals lie on the moving floor, one at a time, at one end and then at the other, so many a ride;
+ *  and while the three are still coming one lies at the far end of the piece he has stepped on (it draws him in, and there is room for them), then one over it, a hop high. So far from the piece's
+ *  middle, so high over it (px). They are gone when the floor is */
+export const TRAIL = { ride: 3, end: 50, up: 44, far: 62, over: 40 } as const;
 /** the view holds the hall whole from here on (px outside its doors), and this much air over its top floor */
 const NEAR = 150, OVER = 150, SIDE = 24, HOP = 190;
 /** through a hole he is let fall this far (px); sideways, at rest this long, the view draws back for this long (s) */
@@ -90,6 +94,7 @@ export class HallPiece implements StagePiece {
     this.through(dt, r, s, x, stands, host);
     if (!rode && s.ride) this.float(r, s, x);
     else if (rode && !s.ride) this.lands(r, s);
+    this.trail(r, s, x, stands);
     this.stepPetals(dt, r, s, host);
     this.look(dt, r, s, host, x);
   }
@@ -102,8 +107,28 @@ export class HallPiece implements StagePiece {
     if (q && r.open) this.petals.push({ ...none, q, hangs: true, x: 0, y: 0 });
     this.stood = this.came = false;
     this.back = this.calm = 0;
+    this.lain = 0; this.had.clear();
     this.off = atDoor && q ? x - left(q.c) - HALL.piece / 2 : 0;
   }
+  /** how many have lain on this ride; the pieces that have had theirs while he waited, by place */
+  private lain = 0;
+  private had = new Set<string>();
+  private trail(r: HallLaid, s: HallRun, x: number, stands: boolean) {
+    const live = this.petals.some((q) => q.at !== undefined && !q.got), put = (q: Piece, at: number, up: number) => this.petals.push({ q, t: 0, from: 1, hangs: true, x: 0, y: 0, got: 0, at, up });
+    if (s.ride) {
+      const R = s.ride, mid = left(R.q.c) + HALL.piece / 2;
+      if (!live && this.lain < TRAIL.ride && (R.ph === 'down' || (R.ph === 'up' && R.t > 0.2) || (R.ph === 'feel' && R.kind === 'down' && R.t < 0.1)) && r.petal?.includes(R.kind as 'down' | 'up')) { this.lain++; put(R.q, x < mid ? TRAIL.end : -TRAIL.end, TRAIL.up); }
+      return;
+    }
+    this.lain = 0;
+    const q = stands ? hisPiece(r, s, x) : null;
+    if (!q || s.first === q.c || !q.armed || live || !r.petal) return;
+    // (on every piece alike, the right one or not; twice, and then no more from this place of the hall)
+    const key = `${placeKey(s.pieces, s.g)}/${q.id}`, side = s.three.reduce((a, z) => a + z.x, 0) / 3 < left(q.c) + HALL.piece / 2 ? 1 : -1;
+    if (q.n < 4 && !this.had.has(key)) { this.had.add(key); put(q, side * TRAIL.far, TRAIL.up); }
+    else if (q.n < 4 && !this.had.has(`${key}+`)) { this.had.add(`${key}+`); put(q, side * TRAIL.over, HALL_PETAL.up - 8); }
+  }
+
   /** the petal over the piece he comes in on hangs over HIM (px from its middle) */
   private off = 0;
 
@@ -240,11 +265,11 @@ export class HallPiece implements StagePiece {
     for (const q of this.petals) {
       if (q.got) { q.got += dt; continue; }
       // (the one for "again!" comes once he has landed: a hop begun on the ride took it along)
-      if (q.q && q.hangs && !q.t && !p.grounded) continue;
+      if (q.q && q.hangs && q.at === undefined && !q.t && !p.grounded) continue;
       q.t += dt;
       if (q.q) {
-      q.x = r.x + left(q.q.c) + HALL.piece / 2 + (q.hangs ? this.off + 12 * Math.sin(q.t * 2) : q.from * P.side * (1 - 2 * Math.min(1, q.t / P.across)));
-      q.y = r.y + q.q.g * HALL.floor + q.q.y - P.up + 4 * Math.sin(q.t * 3);
+      q.x = r.x + left(q.q.c) + HALL.piece / 2 + (q.at !== undefined ? q.at : q.hangs ? this.off + 12 * Math.sin(q.t * 2) : q.from * P.side * (1 - 2 * Math.min(1, q.t / P.across)));
+      q.y = r.y + q.q.g * HALL.floor + q.q.y - (q.up ?? P.up) + 4 * Math.sin(q.t * 3);
       }
       if (Math.abs(q.x - p.x) < P.near[0] && Math.abs(q.y - (p.y - P.his)) < P.near[1]) { q.got = 0.01; this.caught++; sound.playFlowerPickup(this.caught); this.log.push({ t: host.t, hall: this.now, what: 'petal' }); }
     }
@@ -297,7 +322,7 @@ export class HallPiece implements StagePiece {
       ctx.save();
       ctx.translate(r.x, r.y);
       drawHall(ctx, r, s, r.four ? (k === this.now ? atTheDoor(r, s, host.player.x - r.x) : 0) : 4);
-      for (const q of [...s.three].sort((a, b) => a.x - b.x)) drawSentry(ctx, q, wayAt(r, s, q.x) ?? s.g * HALL.floor, s.t);
+      for (const q of [...s.three].sort((a, b) => a.x - b.x)) drawSentry(ctx, q, (wayAt(r, s, q.x) ?? s.g * HALL.floor) - hopOf(q), s.t);
       ctx.restore();
     });
     for (const q of this.petals) if (q.t) drawPetal(ctx, q);

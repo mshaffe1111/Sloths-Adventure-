@@ -117,7 +117,7 @@ export class BrowRoom {
     drawLedge(c, this.ledge);
     drawBrowWalls(c);
     s.three.forEach((q, i) => drawSentry(c, {
-      i, x: q.x, f: s.done || !this.coming ? (his < q.x ? -1 : 1) : 1, wait: 0, goes: q.goes, look: s.back > 0.7 ? 1 : s.back > 0 ? 2 : 0, lookT: 0, round: 0,
+      i, x: q.x, f: s.done || !this.coming ? (his < q.x ? -1 : 1) : 1, wait: 0, goes: q.goes, look: s.back > 0.7 ? 1 : s.back > 0 ? 2 : 0, lookT: 0, round: 0, hop: 9,
       // (the moss goes up a second time, and stays up)
       moss: s.done > END.moss + i * 0.12 ? 0.9 - Math.min(0.45, s.done - END.moss - i * 0.12) : 0,
     }, surface(s, q.x), s.t));

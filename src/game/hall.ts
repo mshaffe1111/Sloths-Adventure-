@@ -14,6 +14,8 @@ export const HALL = {
   piece: 190, ledge: 22, thick: 44, floor: 200,
   /** all four on it for this long and it goes (s) */
   counts: 0.35,
+  /** on a ride the three copy his hop, one after the other: the first so long after him, each so long after the one before, so long and so high (s, s, s, px) */
+  copy: { after: 0.16, each: 0.13, long: 0.42, high: 30 },
   /** he stands near a piece's end and there is no room behind him for all three: after this long those without go round to his other side (the lead, 5:38 PM: nobody should have to guess a pixel) (s) */
   round: 1,
   /** THE RIGHT ONE STIRS (the lead, 5:14 PM): after this many wrong rides from the same place the piece that is next lifts one finger, this long, every so often (s). No word, no arrow */
@@ -84,7 +86,7 @@ export interface Piece {
   /** it stirs: one finger lifts (0..1) */
   stir: number;
 }
-export interface Sentry { i: number; x: number; f: -1 | 1; /** he does not start before (s) */ wait: number; goes: boolean; /** 0 ahead, 1 down over the edge, 2 at Pokey */ look: 0 | 1 | 2; lookT: number; /** he goes round behind Pokey to this side of him (0: no) */ round: -1 | 0 | 1; /** his moss is lifted: how long still (s) */ moss: number }
+export interface Sentry { i: number; x: number; f: -1 | 1; /** he does not start before (s) */ wait: number; goes: boolean; /** 0 ahead, 1 down over the edge, 2 at Pokey */ look: 0 | 1 | 2; lookT: number; /** he goes round behind Pokey to this side of him (0: no) */ round: -1 | 0 | 1; /** his moss is lifted: how long still (s) */ moss: number; /** he copies a hop of Pokey's: since it left the ground (s; below 0: not yet; past HALL.copy.long: over) */ hop: number }
 export type RideKind = 'down' | 'back' | 'up' | 'stuck';
 export interface Would { kind: RideKind; ps: Piece[]; hs: Array<[boolean, boolean]> }
 export interface Ride extends Would { q: Piece; ph: 'down' | 'feel' | 'home' | 'up' | 'stuck'; t: number; v: number; /** what its legs stand on (y) */ base: number }
@@ -188,7 +190,7 @@ export function newHall(r: HallRow, heX: number, atDoor = false): HallRun {
     t: 0, g: r.in[1], ride: null, log: [], rides: [], first, was: false, places: [], wrong: {}, left: 0, short: 0, met: r.guard ? 0 : Infinity, early: 0, stirs: null, stirT: 0,
     pieces: r.cols.flatMap((a, c) => a.map((g): Piece => ({ id: id++, c, g, y: 0, n: 0, t: 0, armed: true, hold: null, glow: 9, reach: 0, grab: [0, 0], up: [0, 0, 0, 0], legs: [0, 0, 0, 0], stir: 0 }))),
     // (at his heels, one behind the other on the side of the door they came in by)
-    three: [0, 1, 2].map((i): Sentry => ({ i, x: g ? g[i] : atDoor ? (d < 0 ? 0 : wide(r)) + d * (26 + i * 34) : heX + d * (58 + i * 34), f: (g ? d : -d) as -1 | 1, wait: 0.1 + i * 0.17, moss: 0, goes: false, look: 0, lookT: 0, round: 0 })),
+    three: [0, 1, 2].map((i): Sentry => ({ i, x: g ? g[i] : atDoor ? (d < 0 ? 0 : wide(r)) + d * (26 + i * 34) : heX + d * (58 + i * 34), f: (g ? d : -d) as -1 | 1, wait: 0.1 + i * 0.17, moss: 0, hop: 9, goes: false, look: 0, lookT: 0, round: 0 })),
   };
 }
 export interface HallIn { x: number; /** his feet are on the floor the hall has them on */ stands: boolean; /** a thumb moves him */ moves: boolean; /** he has just left the ground by a hop */ hops: boolean; easy?: boolean }
@@ -209,7 +211,8 @@ export function stepHall(r: HallRow, s: HallRun, dt: number, i: HallIn): HallEve
   if (!s.places.length) { s.places.push(placeKey(s.pieces, s.g)); s.left = wayOut(r, s.pieces, s.g, i.x)?.rides ?? 99; }
   s.log.push([s.t, i.x]);
   while (s.log.length > 1 && s.log[1][0] <= s.t - HALL.lag) s.log.shift();
-  for (const q of s.three) q.moss = Math.max(0, q.moss - dt);
+  for (const q of s.three) { q.moss = Math.max(0, q.moss - dt); q.hop += dt; }
+  if (i.hops && s.ride) [...s.three].sort((a, b) => Math.abs(a.x - i.x) - Math.abs(b.x - i.x)).forEach((q, k) => { if (q.hop > HALL.copy.long) q.hop = -HALL.copy.after - k * HALL.copy.each; });
   if (s.met < Infinity) guard(r, s, dt, i, out);
   else walkThree(r, s, dt, i, s.log[0][1]);
   if (s.ride) ride(r, s, dt, out);
@@ -268,6 +271,8 @@ function guard(r: HallRow, s: HallRun, dt: number, i: HallIn, out: HallEvent[]) 
   if (s.met > GUARD.go) { s.met = Infinity; s.log = [[s.t, i.x]]; out.push('in line'); }
 }
 export const GUARD = { near: 130, stare: 1.5, late: 0.35, moss: 0.45, lifts: 0.9, go: 1.15 } as const;
+/** how high a sentry's hop has him now (px) */
+export const hopOf = (q: Sentry): number => (q.hop > 0 && q.hop < HALL.copy.long ? 4 * HALL.copy.high * (q.hop / HALL.copy.long) * (1 - q.hop / HALL.copy.long) : 0);
 /** how many of the four are at the way out */
 export const atTheDoor = (r: HallRow, s: HallRun, x: number): number => { const near = (v: number) => (r.out[0] < 0 ? v < 260 : v > wide(r) - 260); return [x, ...(s.met < Infinity ? [] : s.three.map((q) => q.x))].filter(near).length; };
 /** those with no room behind him on the piece he stands on go round to his other side */

@@ -10,7 +10,7 @@ import { readFileSync } from 'node:fs';
 import { GameEngine } from './engine.ts';
 import { chairToy } from './direct/chairsToy.ts';
 import { HALL1, HALL1_TOY, hall1ToyLayout, HALL2, HALL2_TOY, hall2ToyLayout, HALL4, HALL4_TOY, hall4ToyLayout, HALLS_TOY, hallsToyLayout, HALL3, HALL3_TOY, hall3ToyLayout, HALL6, HALL6_TOY, hall6ToyLayout, HALL7, HALL7_TOY, hall7ToyLayout, HALL8, HALL8_TOY, hall8ToyLayout, PLACE } from './direct/hallHarness.ts';
-import { HALL, colAt, hallFaults, hisPiece, hisWay, left, walkRun, wayAt, wayOut, wide, would, type HallLaid, type HallRow, type HallRun, type Piece } from './hall.ts';
+import { HALL, colAt, hallFaults, hisPiece, hisWay, hopOf, left, walkRun, wayAt, wayOut, wide, would, type HallLaid, type HallRow, type HallRun, type Piece } from './hall.ts';
 import type { HallPiece } from './pieces/hallPiece.ts';
 import type { RealPlay } from './realPlay.ts';
 
@@ -116,7 +116,7 @@ function watch(t: Toy, note: string) {
     // (brought in from its very end in a few steps)
     if (s.ride && (s.ride.ph === 'feel' || s.ride.ph === 'home' || s.ride.t > 0.2)) assert.ok(t.x() >= left(s.ride.q.c) + HALL.rim - 0.01 && t.x() <= left(s.ride.q.c) + HALL.piece - HALL.rim + 0.01, `${at}: he is off the piece that rides, at ${t.x().toFixed(0)}`);
     // (the engine's own landing help between two flush floors is up to 21 px in a step; nothing of the hall's moves him then)
-    if (!s.ride && !fresh && t.h.log[t.h.log.length - 1]?.what !== 'missed') assert.ok(Math.abs(t.x() - hx) <= 24, `${at}: he was moved from ${hx.toFixed(0)} to ${t.x().toFixed(0)}`);
+    if (!s.ride && !fresh && !t.h.log.slice(-3).some((q) => q.what === 'missed' && t.sim.t - q.t < 0.1)) assert.ok(Math.abs(t.x() - hx) <= 24, `${at}: he was moved from ${hx.toFixed(0)} to ${t.x().toFixed(0)}`);
     hx = t.x();
   };
 }
@@ -404,6 +404,59 @@ test('hall 1: they stand till he has passed the last of them; then their moss, t
   while (!isOut(t) && t.sim.t < 25) { t.sim.frame({ right: true }); const all = t.s().three.every((q) => q.x > W - 260) && t.s().met === Infinity; if (!all) { assert.ok(t.x() < W, `through at ${t.x().toFixed(0)} without them`); if (t.x() > W - 40) held++; } }
   assert.ok(isOut(t) && held > 20, `${held}`);
   assert.deepEqual(t.h.log.filter((q) => q.what === 'moss' || q.what === 'in line').map((q) => q.what), ['moss', 'in line']);
+});
+
+test('on a ride petals lie on the moving floor, at one end and then at the other: who runs to and fro gets them; they are gone when the floor lies', () => {
+  for (const [hall, ride] of [[3, 0], [6, 0], [6, 1], [8, 2]] as const) {
+    const t = toy('normal', hall), see = watch(t, `hall ${hall}`), ends: number[] = [];
+    let got = 0;
+    while (t.s().rides.length <= ride && t.sim.t < 60) {
+      const on = t.s().rides.length === ride && !!t.s().ride, lies = t.h.petals.find((q) => q.at !== undefined && !q.got), was = t.h.caught;
+      const dx = lies ? lies.x - t.sim.p.x : 0;
+      t.sim.frame(on ? { right: dx > 12, left: dx < -12 } : good(t)); see();
+      if (on && lies && ends[ends.length - 1] !== lies.at) ends.push(lies.at!);
+      if (on && t.h.caught > was) got++;
+    }
+    assert.ok(got >= 2, `hall ${hall}, ride ${ride + 1}: ${got}`);
+    assert.ok(ends.every((v, i) => !i || Math.sign(v) !== Math.sign(ends[i - 1])), `${ends}`);
+    assert.ok(!t.h.petals.some((q) => q.at !== undefined && !q.got), 'one is left lying there');
+  }
+});
+
+test('while the three are coming a petal lies at the far end of his piece, then one hangs over it: twice at the most in one place of the hall, however often he steps on and off', () => {
+  const t = toy('normal', 3), see = watch(t, 'waits');
+  let n = 0;
+  const seen = new Set<unknown>();
+  for (let k = 0; k < 8; k++) {
+    while (t.x() < 262 && !t.s().ride) { t.sim.frame({ right: true }); see(); for (const q of t.h.petals) if (q.at !== undefined && !seen.has(q)) { seen.add(q); n++; assert.ok(q.at > 0, 'at the far end, seen from the three'); } }
+    if (t.s().ride) break;
+    while (t.x() > 150) { t.sim.frame({ left: true }); see(); }
+  }
+  assert.ok(n >= 1 && n <= 2, `${n}`);
+});
+
+test('on a ride the three copy his hop, one after the other; it is only to look at: they stay where they are, and the ride is as it was', () => {
+  const plays = [false, true].map((hops) => {
+    const t = toy('normal', 3), ups: number[][] = [[], [], []];
+    while (!t.s().ride) t.sim.frame(good(t));
+    let k = 0;
+    while (t.s().ride) { t.sim.frame({ press: hops && k === 6, jump: hops && k >= 6 && k < 16 }); k++; t.s().three.forEach((q, i) => ups[i].push(hopOf(q))); }
+    return { k, x: t.s().three.map((q) => q.x), at: ups.map((u) => u.findIndex((v) => v > 1)), most: Math.max(...ups.flat()) };
+  });
+  assert.deepEqual(plays[0].at, [-1, -1, -1]);
+  assert.ok(new Set(plays[1].at).size === 3 && Math.min(...plays[1].at) > 6, `${plays[1].at}`);
+  assert.ok(plays[1].most > 25);
+  assert.equal(plays[0].k, plays[1].k); assert.deepEqual(plays[0].x, plays[1].x);
+});
+
+test('at a door he is held while it is dark: a thumb that pushes on does not move him till it grows light', () => {
+  const t = toy('normal', 0);
+  while (!t.h.log.some((q) => q.what === 'door') && t.sim.t < 30) t.sim.frame({ right: true });
+  let x = t.sim.p.x, hall = t.h.now, held = 0;
+  for (let i = 0; i < 11; i++) { t.sim.frame({ right: true }); if (t.h.now !== hall) { hall = t.h.now; x = t.sim.p.x; } assert.ok(Math.abs(t.sim.p.x - x) < 12, `${i}: moved ${(t.sim.p.x - x).toFixed(0)}`); held++; }
+  assert.equal(t.h.now, 1);
+  for (let i = 0; i < 20; i++) t.sim.frame({ right: true });
+  assert.ok(t.sim.p.x > x + 60 && held === 11);
 });
 
 test('a hall written wrong says so', () => {

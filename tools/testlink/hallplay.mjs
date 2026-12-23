@@ -11,7 +11,7 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 const { chromium } = createRequire(import.meta.url)('playwright');
-const dist = path.join(path.dirname(fileURLToPath(import.meta.url)), 'dist-toy-hall3'), out = process.argv[2], arg = (k) => process.argv.indexOf(k), again = arg('--again') > 0, six = arg('--hall') > 0 ? process.argv[arg('--hall') + 1] : '', wild = arg('--wild') > 0 ? Number(process.argv[arg('--wild') + 1]) : 0;
+const dist = path.join(path.dirname(fileURLToPath(import.meta.url)), 'dist-toy-hall3'), out = process.argv[2], arg = (k) => process.argv.indexOf(k), again = arg('--again') > 0, idle = arg('--still') > 0, six = arg('--hall') > 0 ? process.argv[arg('--hall') + 1] : '', wild = arg('--wild') > 0 ? Number(process.argv[arg('--wild') + 1]) : 0;
 fs.mkdirSync(out, { recursive: true });
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.mp3': 'audio/mpeg', '.webm': 'audio/webm' };
 const srv = http.createServer((q, r) => {
@@ -54,10 +54,25 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].map(async ([n,
     if (six) {
       const next = () => page.evaluate(() => window.__toy.next());
       let k = 0;
+      // (it goes for the petals on the piece, as a child does: runs to one that lies there, hops for one overhead. `--still`: never)
+      let dir = 0;
+      const chase = async (while_, s) => {
+        for (const end = Date.now() + s * 1000; Date.now() < end; await page.waitForTimeout(25)) {
+          const q = await st(); if (!while_(q)) break;
+          const p = idle || q.brow ? null : (await next()).petals?.filter((z) => Math.abs(z.dx) < 150 && z.up > -10 && z.up < 200).sort((z, y) => Math.abs(z.dx) - Math.abs(y.dx))[0];
+          const d = !p || Math.abs(p.dx) < 14 ? 0 : Math.sign(p.dx);
+          if (d !== dir) { if (d) await push(d); else await off(); dir = d; }
+          if (p && !q.air && p.up > 95 && Math.abs(p.dx) < 34 && q.ride) await hop();
+        }
+        if (dir) { await off(); dir = 0; }
+      };
       const ride = async (hops) => {
-        const n1 = (await st()).rides.length;
+        const n1 = (await st()).rides.length, over = (q) => q.rides.length > n1;
         if (hops) { await until((q) => q.three.every((z) => Math.abs(z - q.x) < 110), 8, 'they are with him'); await page.waitForTimeout(450); if (!k) await shot('1-the-first-petal'); await hop(); }
-        await until((q) => q.ride || q.rides.length > n1, 9, `ride ${k + 1}`); await page.waitForTimeout(950); await shot(`2-ride-${k + 1}`); await until((q) => !q.ride && q.rides.length > n1, 9, `ride ${k + 1} ends`); await page.waitForTimeout(250); await shot(`3-after-${k + 1}`); k++;
+        await chase((q) => !q.ride && !over(q), 9); await until((q) => q.ride || over(q), 1, `ride ${k + 1}`);
+        const t1 = Date.now(); let shotIt = false;
+        await chase((q) => { if (!shotIt && Date.now() - t1 > 800) { shotIt = true; void shot(`2-ride-${k + 1}`); } return !over(q); }, 9);
+        await until((q) => !q.ride && over(q), 2, `ride ${k + 1} ends`); await page.waitForTimeout(250); await shot(`3-after-${k + 1}`); k++;
       };
       const at = [];
       for (let w = arg('--wrong') > 0 ? 4 : 0, go = Date.now(); Date.now() - go < 260000 && !(await st()).over; ) {
