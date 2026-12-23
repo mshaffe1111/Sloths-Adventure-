@@ -145,10 +145,10 @@ The rings, the spear and the front raft are at `x1`. Each bite draws the line, a
 - Upright he sees the front only from about two rafts off: show it to him first (`lookAlong`), or the first bites happen out of his sight.
 
 ## The long run: `dash: true` on a `lunch` row
-On Normal a run from where a basket stops to the next one, or to the row's end, may be as long as leaves him 0.4 s: free + ears + grace, less a thumb 0.2 s late, 0.25 s to get
-going, and 274 px a second (`dashSpare`, `dashReach` in basketRow.ts). At `free: 2.2` that is 697 px, against 333 without the word. Easy keeps the plain rule (616 px at its 3.3 s):
+On Normal a run from where a basket stops to the next one, or to the row's end, may be as long as leaves him 0.2 s by this careful sum (0.5 by the clock on 6-5): free + ears + grace, less a thumb 0.2 s late, 0.25 s to get
+going, and 274 px a second (`dashSpare`, `dashReach` in basketRow.ts). At `free: 2.2` that is 752 px, against 333 without the word. Easy keeps the plain rule (616 px at its 3.3 s):
 lay one more basket on the way there, and give `free` on Normal alone.
 - Played by the engine, 680 px with two gaps in it left 0.67 s, where the sum says 0.46: the sum is the careful one.
-- THE VIEW: while he sits within 120 px of the run's start it opens until the next safe place is in it, upright too (680 px fits, Pokey still 42 css px tall), and closes as he goes.
+- THE VIEW: while he sits within 120 px of the run's start it opens until the next safe place is in it, upright too (752 px fits, Pokey still 40 css px tall), and closes as he goes.
 - THE LAST HOP must land SHORT of the next basket: a root's end within 180 px before it and he flies over it, and has to turn round in the open.
 - Not together with a queue or a roll.

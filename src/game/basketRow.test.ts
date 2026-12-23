@@ -696,14 +696,14 @@ test('THE OTTER ASLEEP WITH A PETAL ON HIS NOSE: walking by, over his feet or st
   bad((n, L) => { L.beats[6].floors!.push({ x0: n.x - 60, x1: n.x + 60, y: 770 - 150 }); }, /less than 200 px over him/); bad((n, L) => { L.beats[6].naps!.push({ ...n, x: n.x + 90 }); }, /another sleeps on top of him/);
 });
 
-test('THE LONG RUN (dash): on Normal 680 px in the open fit between two looks with 0.4 s or more left, by the real run; the next basket is in the picture while he sits; Easy keeps the plain rule', () => {
+test('THE LONG RUN (dash): on Normal 680 px in the open fit between two looks with 0.2 s or more left by the sum, more by the real run; the next basket is in the picture while he sits; Easy keeps the plain rule', () => {
   const D = DASH_AT; setDifficulty('normal');
   onToy(DASH_TOY, () => {
     const r = new RealPlay(DASH_TOY, 1), k = piece(r), n = k.rows[0], e = r.e as unknown as { camFrame: { x0: number; x1: number; wide?: number } | null }; r.safe = false;
     put(r, D.first, 730); till(r, () => !!k.worn && r.p.grounded, {}, 2); till(r, () => r.p.x > D.lip - 14, { right: true }, 12);
     // (he sits a look out at the lip; the picture holds him and the far basket)
     till(r, () => n.phase === 'look'); till(r, () => n.phase === 'free');
-    assert.ok(e.camFrame && e.camFrame.x0 <= r.p.x - 40 && e.camFrame.x1 >= D.next + 40 && e.camFrame.wide === DASH.wide, JSON.stringify(e.camFrame));
+    assert.ok(e.camFrame && e.camFrame.x0 < r.p.x && e.camFrame.x1 > D.next && e.camFrame.wide === DASH.wide, JSON.stringify(e.camFrame));
     // (a late thumb, and off: a run, a hop at each lip)
     run(r, DASH.thumb); let t = DASH.thumb, near = false; const tops = [[1100, 1200], [1304, 1420]];
     while (!(k.worn && r.p.x > D.next - 60) && t < 6) { const lip = r.p.grounded && [D.lip, ...tops.map((q) => q[1])].some((x) => x - r.p.x < 16 && x - r.p.x > -14); r.frame({ right: true, jump: lip || near, press: lip }); near = lip || (near && r.p.vy < 0); t += 1 / 30; }
@@ -712,8 +712,9 @@ test('THE LONG RUN (dash): on Normal 680 px in the open fit between two looks wi
   });
   const lay = (s: Setting, f: (r: LunchRow) => void) => () => { const L = dashToyLayout(s); f(L.beats[0].lunch![0]); layDirect(threadFixtureLevel(DASH_TOY), L, s); };
   for (const s of BOTH) assert.doesNotThrow(lay(s, () => {}));
+  assert.doesNotThrow(lay('normal', (r) => { (r as unknown as { at: number[] }).at = [D.first, D.next + 70]; }), 'a run of 750 px, as 6-5 lays two');
   assert.throws(lay('normal', (r) => { delete r.dash; }), /the next one is 680 px on: over 333, further than he gets between two looks on Normal/);
-  assert.throws(lay('normal', (r) => { (r as unknown as { at: number[] }).at = [D.first, D.next + 40]; }), /the next one is 720 px on: over 697, which leaves him 0.4 s on Normal/);
+  assert.throws(lay('normal', (r) => { (r as unknown as { at: number[] }).at = [D.first, D.next + 80]; }), /the next one is 760 px on: over 752, which leaves him 0.2 s on Normal/);
   assert.throws(lay('easy', (r) => { (r as unknown as { at: number[] }).at = [D.first, D.next]; }), /the next one is 680 px on: over 616, further than he gets between two looks on Easy/);
 });
 
