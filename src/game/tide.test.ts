@@ -155,6 +155,14 @@ test('a wall under what hangs on it is broken earth, no ruler line; its hanging 
   }, flats((_t, L) => { L.beats[0].floors!.push({ x0: F.x0, x1: F.x0 + 160, y: F.land, thin: 300 }); L.spawn = { x: 560, floor: F.ground }; }));
 });
 
+test('a high bank\'s left side over a yard far below is torn earth in World 6, as its right side is; elsewhere it keeps its wall', () => {
+  const b = (x: number, y: number, width: number): Platform => ({ id: x, type: 'solid', x, y, width, height: 1200 - y, style: 'moss_stone' }) as Platform;
+  const banks = (): Platform[] => [b(0, 900, 500), b(500, 680, 400), b(900, 900, 500)], how = (hour: string | null) => { setSkyHour(hour); try { const q = banks(); return bankOpen(q[1], q)!; } finally { setSkyHour(null); } };
+  const six = how('w6copper'), other = how(null);
+  assert.deepEqual([six.isWall, six.open.left, six.open.right, six.open.leftStep, six.open.rightStep], [false, true, true, 900, 900]);
+  assert.deepEqual([other.isWall, other.open.left], [true, false]);
+});
+
 test('a hung ledge held only at its top corner is an open end below it, and the sand beside a drop is worn off, never cut', () => {
   // (a ledge over the floor, 90 deep, another touching its end from 60 over it to 10 under its top: 80 px of that end hang free)
   onToy(() => {
