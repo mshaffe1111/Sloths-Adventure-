@@ -3,12 +3,12 @@ export function millToyLayout(setting: Setting): DirectLayout {
   const H = 1500, high = 800, easy = setting === 'easy', r0 = 500, r1 = 1540, L1 = 1080, L3 = 640, dx = -120;
   const q0 = 3380 + dx, q1 = 3800 + dx, w0 = 4160 + dx, w1 = 4860 + dx, cm = 1650, A = 1980, C = 2282, W = 2364, gray = 2444, cb = 2620, F = 1680, c0 = 1740, c1 = 3250;
   const step = (x0: number, x1: number, y: number): Floor => ({ x0, x1, y });
-  const shelf = (x0: number, x1: number, y: number): Floor => ({ x0, x1, y, thin: 30 });
+  const shelf = (x0: number, x1: number, y: number): Floor => ({ x0, x1, y, thin: 30, ...(x1 - x0 >= 60 ? { boards: true as const } : {}) });
   const wall = (x0: number, x1: number, y: number, to: number): Floor => ({ x0, x1, y, thin: to - y });
   const ups = [112, 224, 342, 452, 570, 690], lx = [2520, 2700, 2450, 2650, 2430, 2260], ledges = ups.map((up, i) => ({ ...shelf(lx[i], lx[i] + (easy ? 150 : 124) + (i % 3) * 8, H - up), thin: 24 }));
   const pw = easy ? 116 : 100, posts = [1255, 970, 685], thorny = (x: number, w = 90) => ({ x0: x, x1: x + w, up: 205 });
   return {
-    width: 6900, height: 2880, spawn: { x: 3980 + dx, floor: H }, exit: { x: 6290, floor: L3 },
+    width: 7500, height: 2880, spawn: { x: 3980 + dx, floor: H }, exit: { x: 7300, floor: L3 },
     beats: [
       {
         name: 'R the reeds, along to the left', x0: 0, x1: 1590,
@@ -22,7 +22,7 @@ export function millToyLayout(setting: Setting): DirectLayout {
       {
         name: 'H the high wheel', x0: 1590, x1: 1694,
         floors: [wall(1720, 2110, high, high + 44), step(1590, 1694, H + 90), ...ledges],
-        wheels: [{ id: 'high', x: 1850, floor: high, pipe: [[1850, high + 100], [1980, high + 100], [1980, H + 150], [2200, H + 150]], shows: { x: 2420, y: A - 100 } }],
+        wheels: [{ id: 'high', x: 1850, floor: high, pipe: [[1850, high + 100], [1980, high + 100], [1980, H + 150], [2200, H + 150]], shows: { x: 2420, y: A - 100 }, then: { x: 4015, y: H + 60 } }],
         buckets: [{ id: 'mill', wheel: 'reed', x: 1642, w: 96, bottom: H + 86, top: high - 170, speed: 90, every: 230 }],
       },
       {
@@ -57,14 +57,15 @@ export function millToyLayout(setting: Setting): DirectLayout {
         says: [{ x: 3860 + dx, text: MILL_WORDS.start, story: 'Pokey' }, { x: 3820 + dx, text: MILL_WORDS.dive, teach: true, warn: true, on: 'tide:pool:2:rest', passX: w1 + 20 }],
       },
       {
-        name: 'X the mill awake, along', x0: w1, x1: 6900,
+        name: 'X the mill awake, along', x0: w1, x1: 7500,
         floors: [step(w1, 4974, H), step(4974, 5226, H + 100), /* (the tank lays its own floor and walls) */ shelf(5226, 5400, L1), wall(5400, 5430, L1, L1 + 230), wall(5430, 6130, L1 + 200, L1 + 230), wall(6130, 6160, L1, L1 + 230),
           /* (in the channel: under one, over one, under one) */ wall(5590, 5620, L1 - 260, L1 + 92), wall(5770, 5800, L1 + 90, L1 + 200), wall(5950, 5980, L1 - 260, L1 + 92),
-          step(5226, 6160, H), /* (over the gray: three old boards, each a little higher) */ shelf(6310, 6410, L1 - 40), shelf(6560, 6650, L1 - 80), step(6750, 6900, L1 - 40 + 200), shelf(6480, 6620, L3), shelf(6200, 6480, L3), step(6160, 6750, H + 300)],
+          step(5226, 6160, H), /* (over the gray: a board, a swing, a board, the bucket) */ shelf(6310, 6410, L1 - 40), shelf(6690, 6790, L1 - 80), step(6160, 7050, H + 300), step(7050, 7500, L3)],
+        lianas: [{ x: 6550, top: L1 - 460, bottom: L1 - 110, free: true }],
         flags: [{ x: 4960, floor: H }, { x: 5320, floor: L1 }],
-        water: [{ kind: 'clear', x0: 5430, x1: 6130, y: L1 + 16, bed: L1 + 200 }, { kind: 'gray', x0: 6160, x1: 6750, y: H + 60, bed: H + 300 }],
+        water: [{ kind: 'clear', x0: 5430, x1: 6130, y: L1 + 16, bed: L1 + 200 }, { kind: 'gray', x0: 6160, x1: 7050, y: H + 60, bed: H + 300 }],
         tanks: [{ id: 'lock', wheel: 'high', x0: 5000, x1: 5200, low: H, high: L1, door: -1 }],
-        buckets: [{ id: 'k1', wheel: 'reed', x: 6700, w: 96, bottom: L1 + 100, top: L3 - 170, speed: 90, every: 230 }],
+        buckets: [{ id: 'k1', wheel: 'reed', x: 6985, w: 96, bottom: L1 + 100, top: L3 - 170, speed: 90, every: 230 }],
       },
     ],
   };
