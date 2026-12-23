@@ -622,7 +622,8 @@ export function bedsOf(r: OpenWaterRow, platforms: readonly Platform[]): Bed[] {
   const out: Bed[] = [];
   const w = poolOf(r);
   let at: Bed | null = null;
-  const floors = platforms.filter((p) => p.height > 80);
+  // (soft mud is no bed: dug, it is gone, and its sand would hang in the hole; softMud.ts)
+  const floors = platforms.filter((p) => p.height > 80 && !p.mud);
   for (let x = r.x0; x < r.x1; x += 5) {
     const y = r.y + depthAt(w, Math.min(r.x1 - 5, Math.max(r.x0 + 5, x + 2)), floors);
     if (at && at.y === y) at.x1 = Math.min(r.x1, x + 5);
