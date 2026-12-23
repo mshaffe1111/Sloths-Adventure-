@@ -17,6 +17,7 @@ import { validateStage } from './levelCheck.ts';
 import { pickupCheck } from './petalPass.ts';
 import { setDifficulty } from './difficulty.ts';
 import { DOT_LINES } from './dotLinesData.ts';
+import { RealPlay } from './realPlay.ts';
 
 const SETTINGS: Setting[] = ['normal', 'easy'];
 const cfg = () => ({ ...generateAllLevels().find((l) => l.id === '6-6' && !l.secret)!, unlocked: true });
@@ -97,6 +98,23 @@ test("Dot's feather lies in plain sight in the dark of beat 5, past the light an
     const [, edge] = lightReach(lights(s).find((l) => l.id === 'b')!, s === 'easy');
     assert.ok(f[0].x - edge >= 30 && f[0].x - edge <= 90 && f[0].floor > WATER, `${s}: ${Math.round(f[0].x - edge)} px past the light`);
   }
+});
+
+test('a swimmer who brought Flicker takes the feather under the isle, and is back in the light with no heart lost if he turns at once', () => {
+  for (const s of SETTINGS) played(s, () => {
+    const c = MARKS_66[s].pools.b[0], f = all(s, 'finds')[0];
+    const g = new RealPlay('6-6', 1), find = () => (g.e as unknown as { collectibles?: Array<{ findId?: string; collected?: boolean }> }).collectibles?.find((q) => q.findId === 'w6_pocket') ?? (g as unknown as { collectibles?: Array<{ findId?: string; collected?: boolean }> }).collectibles?.find((q) => q.findId === 'w6_pocket');
+    g.stand(c - 100, 770);
+    for (let i = 0; i < 130; i++) g.frame({});
+    const hp = g.p.hp; let got = false;
+    for (let i = 0; i < 500 && !(got && g.p.x < c + 1180); i++) {
+      g.frame(got ? { left: true } : { ...(g.p.x < f.x - 10 ? { right: true } : {}), ...(g.p.x > c + 560 && g.p.y < f.floor ? { down: true } : {}) });
+      const q = find(); got ||= !q || !!q.collected;
+    }
+    assert.ok(got, `${s}: he swims to it and has it`);
+    assert.ok(g.p.x < c + 1180, `${s}: and is back under the isle`);
+    assert.equal(g.p.hp, hp, `${s}: no heart lost`);
+  });
 });
 
 test('Easy is never harder: no water wider, as many flags, a heart by every flag on dry ground, fewer bunches on the crux', () => {
