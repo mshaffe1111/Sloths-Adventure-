@@ -96,17 +96,36 @@ test('between the hides no crossing twice (the lead, 12-23): low roots and one s
   }
 });
 
-test('ONE BREATH: two otters, both on an upright screen, the shortest time between looks a row may have; a basket on the first root and none on the second: near enough to be gone before the ears', () => {
+test('ONE BREATH and THE LID: a long run out of a basket with half a second to spare on Normal (the lead, 12-23, 3:30 PM); Easy the shorter run and the longest free time; four bare roots, and no basket on any', () => {
   for (const s of SETTINGS) {
-    const w = all(s, 'lunch').find((q) => q.otters.length === 2 && q.otters.every((o) => o.post) && !q.breaks && Math.abs(q.floor - (SEA - 60)) < 1)!;
-    assert.ok(w.otters[1].x - w.otters[0].x < PORTRAIT_VIEW_W * 0.7, 'both in view');
-    if (s === 'normal') assert.equal(w.free, Math.min(...all(s, 'lunch').map((q) => q.free ?? 9)), 'nowhere shorter');
-    const at = w.at.map(xOf);
-    assert.equal(at.length, 2, 'no basket on the second root');
-    assert.ok(at[0] < w.x0 && at[1] > w.x0, 'one before the watch, one in it');
-    assert.ok(w.x1 - at[1] < 420, 'the open is short');
+    const D = all(s, 'lunch').filter((w) => (s === 'easy' ? w.breaks || w.otters.length === 4 : w.dash));
+    assert.equal(D.length, 2, s);
+    if (s === 'normal') for (const w of D) assert.equal(w.free, Math.min(...all(s, 'lunch').map((q) => q.free ?? 9)), 'nowhere shorter');
+    else assert.ok(D.every((w) => !w.dash && w.free === undefined), 'Easy has all the time there is');
+    const [breath, lid] = D, runs = [breath.x1 - 124 - xOf(breath.at[1]), xOf(lid.at[1]) - (xOf(lid.at[0]) + 245)];
+    for (const r of runs) assert.ok(s === 'normal' ? r > 700 && r < 800 : r < 660, `${s}: ${runs.map(Math.round).join(', ')} px`);
+    assert.equal(all(s, 'water').find((g) => g.x0 < breath.x0 && g.x1 > breath.x0)!.roots!.length, 4);
   }
 });
+
+test('played: how late a thumb may set out at the two long runs on Normal: 0.4 s gets there, 0.8 s is caught', () => played('normal', () => {
+  for (const which of [0, 1]) for (const [late, home] of [[0.4, true], [0.8, false]] as const) {
+    const sim = new RealPlay('6-5', 1), p = sim.p, all0 = sim.platforms;
+    sim.safe = false;
+    const w = (sim.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((q) => q.kind === 'basket') as unknown as import('./pieces/basketPiece.ts').BasketPiece;
+    const r = w.rows.filter((q) => q.row.dash)[which], mine = w.baskets.filter((q) => w.rows[q.row] === r), b = mine[which ? 0 : 1], next = which ? mine[1] : undefined;
+    const f = all0.find((q) => q.type === 'solid' && q.y === b.home.y && b.home.x > q.x && b.home.x < q.x + q.width)!, end = next?.home.x ?? r.row.x1;
+    p.x = b.x = f.x + f.width - 25; p.y = b.home.y; p.grounded = true; w.worn = b; w.wornT = 1; r.clock = r.t.first + r.t.ears + r.t.look - 0.02;
+    let res = '';
+    for (let k = 0; k < 200 && !res; k++) {
+      const to = all0.filter((q) => q.type === 'solid' && !q.broken && !q.bed && q.x + q.width > p.x + 8 && q.x < p.x + 300 && q.y > p.y - 190 && q.y < p.y + 200).sort((a, c) => a.x - c.x)[0];
+      const lip = w.worn || !all0.some((q) => q.type === 'solid' && !q.bed && p.x + 22 >= q.x && p.x + 22 <= q.x + q.width && q.y >= p.y - 5 && q.y <= p.y + 60) || all0.some((q) => q.type === 'solid' && q.x > p.x && q.x < p.x + 44 && q.y < p.y - 6 && q.y > p.y - 120);
+      sim.frame(k / 30 < late ? {} : p.grounded ? (lip ? { right: true, jump: true, press: true } : { right: true }) : { right: true, jump: true, press: !!to && p.vy > 0 && p.y > to.y - 12 && p.x < to.x - 4 });
+      if (w.caught) res = 'caught'; else if (p.y > SEA + 2) res = 'gray'; else if ((next && w.worn === next) || p.x > end + 4) res = 'home';
+    }
+    assert.equal(res, home ? 'home' : 'caught', `${which ? 'the lid' : 'one breath'}, ${late} s late`);
+  }
+}));
 
 test('SHE STAYS: every hop of hers shorter than the last, and past the last one no petal, no flag, no card, and the door out of the picture', () => {
   for (const s of SETTINGS) {
