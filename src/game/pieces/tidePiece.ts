@@ -98,6 +98,12 @@ export class TidePiece implements StagePiece {
     q.water.x0 = Math.min(...on.map((b) => b.w0));
     q.water.x1 = Math.max(...on.map((b) => b.w1));
   }
+  /** the floors whose sand lies in the air now: all of them while it is out, and as it moves those it has not reached. Never a puddle's floor while the puddle is there */
+  bareSand(q: TideNow): readonly Bed[] {
+    if (q.y >= DRY || !q.sand) return q.y >= DRY ? q.sand ?? q.all : [];
+    if (!q.move || q.sand.length === q.all.length) return [];
+    return q.all.filter((b) => !q.sand!.includes(b) && !q.puddles.some((u) => u.row.y === u.y && b.y > u.y && b.w0 >= u.x0 - 6 && b.w1 <= u.x1 + 6));
+  }
   /** the open water's row and pool as this tide stands */
   private sync(q: TideNow) {
     const w = q.water, swims = !q.gray && q.y < DRY && Math.min(q.clear, q.row.bed) - q.y >= (q.clear >= q.row.bed ? SWIM.minDepth : TIDE.swims);
@@ -325,7 +331,9 @@ export class TidePiece implements StagePiece {
         for (const m of q.masts) drawMast(ctx, m.row, m.up, host.t, v);
       } else if (layer === 'front') {
         // (its sand while it is out: the same floors the water has its own sand on, fitted to the banks' faces by that piece)
-        if (q.y >= DRY) drawWetFloor(ctx, r, q.sand ?? q.all, host.t, v);
+        // (and while it comes or goes, the floors it stands under keep theirs: `wet` leaves them out of the water's own list until it is over them)
+        const bare = this.bareSand(q);
+        if (bare.length) drawWetFloor(ctx, r, bare, host.t, v);
         if (this.murky(q)) drawMurk(ctx, r, q.clear, r.bed, host.t, v);
       }
     }
