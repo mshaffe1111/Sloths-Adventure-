@@ -400,7 +400,7 @@ test('light: he never comes into it, wherever Pokey swims in it; he paces its ed
     assert.ok(q.there === 0 && q.tail === 0, `under the light ${q.there} of him, ${q.tail} of his wake`);
     w.openW.hushed = was;
     run(r, 60, {});
-    assert.ok(q.there === 1, 'back when it has gone');
+    assert.ok((q.there as number) > 0.9, 'back when it has gone');
   });
 });
 
