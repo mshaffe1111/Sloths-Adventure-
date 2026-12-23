@@ -43,6 +43,8 @@ In one place, 9-10, I propose something else, as the lead asked. Lines marked *(
 
 **Who comes back:** Pell, halfway, and in every stitch of 9-8. The puff of the leaf (8-5). And after 9-10, in the night before the mountain, what Flicker did, which 7-6 hinted at.
 
+**A place kept for full hands (SCOUT-W7, 12-23, if 7-4's slide stays whole):** 9-9. With both hands full he can't climb a rope, so he drops the sock down the hole and picks it up below. It is already the level about carrying things and putting every one back. And it would make 9-9 a place he walks about in, in our own side view, instead of one more picture from above.
+
 ## The thread: who is it for?
 World 7 asks "who sat there?", World 8 "who stays awake?" **World 9 asks "who is it for?"** Everybody in it is making something for somebody who doesn't know:
 1. **9-1:** a basin and a pot of water, FOR VISITORS *(draft)*. A hundred years, and nobody came. **9-4:** his doormat: *"WELCOME, it says, and then, smaller, GO AWAY."*
