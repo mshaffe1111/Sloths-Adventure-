@@ -9,6 +9,7 @@
  *   5 TWO POOLS, ONE FLICKER            four pale roots over the dark without him, or stop, and swim with him
  *   6 LET GO                            bars he cannot pass and Flicker can; round in the dark, high up; one small warm circle under him. Drop
  *   7 THE EDGE OF THE LIGHT             four crossings under bunches that drift, their water with them; the V paces outside. Then quiet ground, nothing to do
+ *     HE GOES FIRST, AS SHE DID        root by root over the darkest water; what he has lit stays lit
  *   8 THE CRUX                          one circle that goes only with him in it, and every bump takes a step off it
  *   9 THE GAP BESIDE HIS HEAD           they settle on him, but for a place the size of a hummingbird
  *
@@ -74,7 +75,7 @@ export function build66(s: Setting, to = 9): { layout: DirectLayout; marks: Mark
   if (on(2)) {
     beat('2 a brush through them', 0.3);
     // (the first is ON his road, chest high: he walks through it as everyone will. Nothing near it, so he sees what he did)
-    const a = bank(490); flag(a[0] + 60); bunch(a[0] + 350, CHEST);
+    const a = bank(490); flag(a[0] + 160); bunch(a[0] + 350, CHEST);
     bank(240, 78);
     // (the second rests where his jump over the dip would meet it: down and under it, or wait and hop short)
     const d = bank(290, -70); bunch(d[0] + 145, LAND - 78 - 108); petal(d[0] + 60, -70); petal(d[0] + 145, -70); petal(d[0] + 230, -70);
@@ -153,7 +154,7 @@ export function build66(s: Setting, to = 9): { layout: DirectLayout; marks: Mark
     beat('7 the edge of the light', 0.4);
     // FOUR CROSSINGS, a bunch drifting to and fro over each, its water with it; the V paces outside and never comes in. He gets in as it comes by and keeps step. Easy: shorter ways
     const f = bank(270); flag(f[0] + 110);
-    const W = easy ? 640 : 780, R = 130, r = easy ? 146 : 176, l: Array<readonly [string, number, number]> = [], roots: Array<readonly [string, number, number]> = [];
+    const W = easy ? 710 : 780, R = 130, r = easy ? 146 : 176, l: Array<readonly [string, number, number]> = [], roots: Array<readonly [string, number, number]> = [];
     const a0 = x, w = 4 * W + 3 * R, way = W - 2 * r + 20, secs = way / 98;
     for (let i = 0; i < 4; i++) { const u = i * (W + R); l.push([`v${i}a`, u + r - 10, r], [`v${i}b`, u + W - r + 10, r]); if (i < 3) roots.push([`v${i}`, u + W, R]); }
     gray('edge', w, l, roots);
@@ -163,18 +164,28 @@ export function build66(s: Setting, to = 9): { layout: DirectLayout; marks: Mark
     b.theV = [{ x0: a0 + 20, x1: a0 + w - 20, reach: 40, mud: roots.map(([, at]) => ({ x0: a0 + at + 20, x1: a0 + at + R - 20 })) }];
     // (nothing to do for a long root's length: he looks to his shoulder. The ground itself is quiet)
     const g = bank(330); flag(g[0] + 90); bank(300, -50);
+
+    // AND THEN HE GOES FIRST, root by root, as she did: he sits down on the next one and waits. What he has lit stays lit. The darkest water of the level
+    b.x1 = x; beat('7 he goes first, as she did', 0.5);
+    const h = bank(280); void h;
+    // (a low root, a high pale one, by turns: under each high one his light opens the water, so a miss there is a swim)
+    const at = [[126, 170, 0], [470, 130, 130], [780, 160, 0], [1110, 150, 152], [1420, 160, 0], [1750, 130, 116]] as const, wide = 2060;
+    const [d] = gray('first', wide, at.flatMap(([u, k, up], i) => (up ? [[`g${i}`, u + k / 2, 262] as const] : [])), at.flatMap(([u, k, up], i) => (up ? [] : [[`g${i}`, u, k] as const])));
+    for (const [u, k, up] of at) if (up) pale(d + u, k, up);
+    b.flags!.push({ x: d + 860, floor: WATER - ROOT });
+    b.fireflies!.guides = [{ x0: d - 140, stops: [...at.map(([u, k, up], i) => ({ x: d + u + k / 2, y: LAND - up - 112, ...(up ? { light: `g${i}` } : {}) })), { x: d + wide + 60, y: LAND - 120 }] }];
   }
 
   if (on(8)) {
     beat('8 the crux', 0.44);
-    // ONE CIRCLE, and it goes only with him in it: over, low, over; a root half way with a flag, where it waits for him; low, over, low (Easy: two fewer). Three bumps are all of it
+    // ONE CIRCLE, and it goes only with him in it: over, low, over; a root half way with a flag, where it waits for him; low, over, low, over (Easy: three fewer). Three bumps are all of it
     const f = bank(330); flag(f[0] + 90);
-    const r = 190, w = 3060, mid = [1450, 1570] as const;
+    const r = 190, w = 3640, mid = [1700, 1820] as const;
     const [a] = gray('wide', w, [['boat', 170, r]], [['half', mid[0], mid[1] - mid[0]]]);
     const q = b.water!.at(-1)!; b.water![b.water!.length - 1] = { ...q, lights: [{ ...q.lights![0], to: a + w - 170, secs: (w - 340) / 98 }] };
     pod(a + 170, 'boat', [a - 130, a - 12], WATER - 66);
-    b.flags!.push({ x: a + 1510, floor: WATER - ROOT });
-    for (const [at, y] of easy ? [[640, HIGH], [980, LOW], [2010, HIGH], [2560, LOW]] : [[620, HIGH], [930, LOW], [1230, HIGH], [1830, LOW], [2150, HIGH], [2560, LOW]]) (b.fireflies!.bunches as unknown[]).push({ x: a + at, y, dims: 'boat' }), marks.bunches.push(a + at);
+    b.flags!.push({ x: a + 1760, floor: WATER - ROOT });
+    for (const [at, y] of easy ? [[640, HIGH], [1080, LOW], [2300, HIGH], [2900, LOW]] : [[620, HIGH], [980, LOW], [1340, HIGH], [2130, LOW], [2480, HIGH], [2800, LOW], [3120, HIGH]]) (b.fireflies!.bunches as unknown[]).push({ x: a + at, y, dims: 'boat' }), marks.bunches.push(a + at);
   }
 
   if (on(9)) {
