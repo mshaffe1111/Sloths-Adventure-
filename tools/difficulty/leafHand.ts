@@ -80,7 +80,7 @@ export function leaps(r: RealPlay, piece: RoofLeafPiece, from: number, who: Who,
           if (p.x > bankX.x1 - 4) { end = wet ? 'swam' : chain ? 'on' : 'stood'; break; }
           if (!chain || p.x < bankX.x0 + 4) { end = chain ? 'back' : wet ? 'swam' : 'stood'; break; }
           // (on a root in the chain: under the next vine, and up)
-          const L = piece.leaves.find((q) => q.vine.x > p.x - 60 && Math.abs(q.vine.x - p.x) < 200);
+          const L = piece.leaves.find((q) => q.vine.x > p.x - 130 && Math.abs(q.vine.x - p.x) < 200);
           press += DT;
           if (L && Math.abs(L.vine.x - p.x) < 40 && press > 0.4 + rnd() * H.late) { pad.press = pad.jump = pad.up = true; press = 0; }
           else if (L) pad[L.vine.x > p.x ? 'right' : 'left'] = Math.abs(L.vine.x - p.x) > 20;

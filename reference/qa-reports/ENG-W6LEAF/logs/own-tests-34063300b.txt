@@ -1,0 +1,76 @@
+TAP version 13
+# Subtest: he hangs, the vine sinks a little and the leaf opens; the gray under it is water to swim in; a light one stays open, back at his flag too
+ok 1 - he hangs, the vine sinks a little and the leaf opens; the gray under it is water to swim in; a light one stays open, back at his flag too
+  ---
+  duration_ms: 283.68685
+  type: 'test'
+  ...
+# Subtest: a heavy leaf never shuts while he hangs; let go, a beat, then slowly, Easy slower; the last of the light lies where it is told; caught again it opens
+ok 2 - a heavy leaf never shuts while he hangs; let go, a beat, then slowly, Easy slower; the last of the light lies where it is told; caught again it opens
+  ---
+  duration_ms: 142.743381
+  type: 'test'
+  ...
+# Subtest: a fall off a heavy leaf's vine is a swim: whoever goes for the way out is never had by the gray, wherever he lets go; one who stays in it is
+ok 3 - a fall off a heavy leaf's vine is a swim: whoever goes for the way out is never had by the gray, wherever he lets go; one who stays in it is
+  ---
+  duration_ms: 197.632441
+  type: 'test'
+  ...
+# Subtest: while the leaf opens its vine keeps him: an early flick does nothing, a late one goes when it is open; open, he goes at once
+ok 4 - while the leaf opens its vine keeps him: an early flick does nothing, a late one goes when it is open; open, he goes at once
+  ---
+  duration_ms: 5.735222
+  type: 'test'
+  ...
+# Subtest: the last leaf sticks half way; he hangs, his flicks are tugs, everybody comes in turn, and the whole roof opens, for good
+ok 5 - the last leaf sticks half way; he hangs, his flicks are tugs, everybody comes in turn, and the whole roof opens, for good
+  ---
+  duration_ms: 36.946313
+  type: 'test'
+  ...
+# Subtest: who sits in the dark is there all along, seen when the light falls on them, and is no floor; the dark thins under an open leaf and is gone at noon
+ok 6 - who sits in the dark is there all along, seen when the light falls on them, and is no floor; the dark thins under an open leaf and is gone at noon
+  ---
+  duration_ms: 24.857981
+  type: 'test'
+  ...
+# Subtest: from one leaf to the next: what the rows credit is what he can do; with the thumb kept up, and never without where only the leaf reaches
+ok 7 - from one leaf to the next: what the rows credit is what he can do; with the thumb kept up, and never without where only the leaf reaches
+  ---
+  duration_ms: 39.235759
+  type: 'test'
+  ...
+# Subtest: hanging, the vine he goes to next is asked into the picture; as he first flies, the lines that led up to it are taken down, and no line further on
+ok 8 - hanging, the vine he goes to next is asked into the picture; as he first flies, the lines that led up to it are taken down, and no line further on
+  ---
+  duration_ms: 5.01236
+  type: 'test'
+  ...
+# Subtest: the rows: every bad one throws, in words; the toys are right on both settings
+ok 9 - the rows: every bad one throws, in words; the toys are right on both settings
+  ---
+  duration_ms: 174.28695
+  type: 'test'
+  ...
+# Subtest: it draws with no gradient, filter or clip in a frame, and few pictures; every picture paints; the live game has none of it
+ok 10 - it draws with no gradient, filter or clip in a frame, and few pictures; every picture paints; the live game has none of it
+  ---
+  duration_ms: 47.150909
+  type: 'test'
+  ...
+# Subtest: the bots reach the door by the leaves, on both settings; with the skill off none does
+ok 11 - the bots reach the door by the leaves, on both settings; with the skill off none does
+  ---
+  duration_ms: 24971.749564
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 27419.073936
