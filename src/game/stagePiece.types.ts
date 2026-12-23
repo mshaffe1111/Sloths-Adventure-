@@ -114,6 +114,9 @@ export interface PieceHost {
   waterHushed?(x: number): boolean;
   /** the root standing in the water at x shivers this step, `k` 0..1: something is under it (pieces/openWaterPiece.ts draws its roots). Unset: none does */
   waterShiver?(x: number, k: number): void;
+  /** how much colour there is at (x, y) on a stage that begins as ink (pieces/strokePiece.ts, ENG-W6STROKE): 0 ink, 1 painted. A piece on such a stage draws its
+   *  ink picture under 1 (strokeArt.ts inkOf makes one from its paint). Unset, or always 1: a stage in colour */
+  colourAt?(x: number, y: number): number;
   /** the puzzle kit's glowing things this step (puzzlePlay.ts lights(): a bead set down, landed or flying, a lit cradle; a carried bead
    *  is dim and gives none): world middle and radius. Unlike lightAt it is the rooms' own state, the same headless. Unset: none */
   kitLights?(): ReadonlyArray<{ x: number; y: number; r: number }>;

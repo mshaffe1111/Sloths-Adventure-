@@ -22,5 +22,5 @@ Working example: `src/game/direct/strokeHarness.ts` (6-83). To open it: `#fixtur
 - Never a painted ground block (`floors`) in it: only `roots` and `climbs` have an ink picture. Under the first storey is paper.
 - Never two rows, and never another piece's own back wall behind it (`backdrops`, `views`, `sky`): the paper lies over them.
 - Another piece in this level (a liana, a round root, a creaking branch, water) shows in its own colours from the start until it asks
-  `colourAt(x, y)` (0 ink, 1 painted) and draws its ink: one call makes that from the paint, `strokeArt.ts inkOf`.
+  `host.colourAt(x, y)` (0 ink, 1 painted) and draws its ink: one call makes that from the paint, `strokeArt.ts inkOf`.
 - Leaves, fireflies and the dark edge of the screen are left out all level long.
