@@ -1,0 +1,12 @@
+RED   it stands and still lies there  <- a mast lies over the puddle, a floor to cross it on; the sea in, it stands and its nest is
+RED   no nest to stand in  <- a mast lies over the puddle, a floor to cross it on; the sea in, it stands and its nest is
+RED   it stands up late  <- a mast lies over the puddle, a floor to cross it on; the sea in, it stands and its nest is
+RED   through the rock passes  <- a bad row is refused, in words
+RED   a float that comes up into it passes  <- a bad row is refused, in words
+RED   one that wakes too late passes  <- a bad row is refused, in words
+RED   half up passes  <- a bad row is refused, in words
+RED   a nest out of reach passes  <- a bad row is refused, in words
+RED   a nest in the water passes  <- a bad row is refused, in words
+RED   a shelf he swims under passes for a way out  <- a bad row is refused, in words
+RED   the check sees it lie while it stands  <- a mast lies over the puddle, a floor to cross it on; the sea in, it stands and its nest is
+11 of 11 planted faults turn the test red

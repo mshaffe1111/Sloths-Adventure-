@@ -1,0 +1,36 @@
+# final 5109c5df7, 12-22, 9:18 to 9:44 PM ET: 5-1 against live main 88d80496 in turn, 3 passes each way; 4-3 on the final build, one pass; the title card on 5-1 ('merge' = the final build)
+BUILD main r1 load 3.60 SPIREPROF 5-1-915x412-x1-q0 card=false frames=683 fps=27.2 work p50=32 p95=38.1 max=88.4 draw p95=37.3 gaps>50=28 worstGap=98.5 quality=0 hero={"x":2393,"y":960,"zoom":0.762962962962963}
+BUILD after r1 load 2.94 SPIREPROF 5-1-915x412-x1-q0 card=false frames=683 fps=27.11 work p50=31.3 p95=43 max=61.9 draw p95=42.3 gaps>50=30 worstGap=74 quality=0 hero={"x":2707,"y":988,"zoom":0.762962962962963}
+BUILD main r1 load 2.67 SPIREPROF 5-1-412x915-x1-q0 card=false frames=692 fps=27.55 work p50=30.5 p95=42.4 max=91.1 draw p95=41.6 gaps>50=31 worstGap=99 quality=0 hero={"x":2393,"y":960,"zoom":0.9363636363636364}
+BUILD after r1 load 2.57 SPIREPROF 5-1-412x915-x1-q0 card=false frames=771 fps=29.61 work p50=28.3 p95=34 max=59.6 draw p95=33.6 gaps>50=8 worstGap=61.9 quality=0 hero={"x":2340,"y":960,"zoom":0.9363636363636364}
+BUILD main r2 load 1.89 SPIREPROF 5-1-915x412-x1-q0 card=false frames=650 fps=25.78 work p50=32.7 p95=48.6 max=80.1 draw p95=48 gaps>50=67 worstGap=89.6 quality=0 hero={"x":2351,"y":960,"zoom":0.762962962962963}
+BUILD after r2 load 2.00 SPIREPROF 5-1-915x412-x1-q0 card=false frames=667 fps=26.5 work p50=30.6 p95=48.5 max=89.2 draw p95=47.4 gaps>50=75 worstGap=96.2 quality=0 hero={"x":2340,"y":960,"zoom":0.762962962962963}
+BUILD main r2 load 2.22 SPIREPROF 5-1-412x915-x1-q0 card=false frames=631 fps=24.95 work p50=31 p95=50 max=102.3 draw p95=49.2 gaps>50=72 worstGap=124.2 quality=0 hero={"x":2780,"y":1220,"zoom":0.9363636363636364}
+BUILD after r2 load 1.88 SPIREPROF 5-1-412x915-x1-q0 card=false frames=737 fps=28.2 work p50=27.7 p95=43.2 max=60.6 draw p95=42.5 gaps>50=22 worstGap=62.6 quality=0 hero={"x":2343,"y":960,"zoom":0.9363636363636364}
+BUILD main r3 load 1.73 SPIREPROF 5-1-915x412-x1-q0 card=false frames=622 fps=24.49 work p50=34.6 p95=47.6 max=94.7 draw p95=46.2 gaps>50=46 worstGap=101.9 quality=0 hero={"x":2744,"y":1093,"zoom":0.762962962962963}
+BUILD after r3 load 1.96 SPIREPROF 5-1-915x412-x1-q0 card=false frames=539 fps=21.17 work p50=41.2 p95=55.2 max=79.6 draw p95=53.9 gaps>50=230 worstGap=87.6 quality=0 hero={"x":2430,"y":960,"zoom":0.762962962962963}
+BUILD main r3 load 1.92 SPIREPROF 5-1-412x915-x1-q0 card=false frames=652 fps=25.89 work p50=29.5 p95=48.7 max=112 draw p95=47.8 gaps>50=64 worstGap=120.5 quality=0 hero={"x":2401,"y":960,"zoom":0.9363636363636364}
+BUILD after r3 load 1.56 SPIREPROF 5-1-412x915-x1-q0 card=false frames=659 fps=26.16 work p50=30.3 p95=45.7 max=88.8 draw p95=44.7 gaps>50=59 worstGap=93.1 quality=0 hero={"x":2716,"y":1010,"zoom":0.9363636363636364}
+BUILD after r1 load 1.57 SPIREPROF 4-3-915x412-x1-q0 card=false frames=671 fps=26.49 work p50=30.5 p95=43.2 max=62.8 draw p95=42.8 gaps>50=35 worstGap=71 quality=0 hero={"x":1781,"y":1800,"zoom":0.762962962962963}
+BUILD after r1 load 1.98 SPIREPROF 4-3-412x915-x1-q0 card=false frames=676 fps=26.77 work p50=30.8 p95=44.4 max=49.9 draw p95=43.8 gaps>50=29 worstGap=65.9 quality=0 hero={"x":1781,"y":1800,"zoom":0.9363636363636364}
+warm-up 5-1 merge card 3409 ms, stage live at 3388 | ready 5-1: 6 keys, 68 sheets drawn once, backdrop fits 57.8 MB, 6 sheets' mipmaps, fx cuts 32 (4934 KB), 0 still loading, 1896 ms
+warm-up 5-1 main card 3597 ms, stage live at 3572 | ready 5-1: 6 keys, 68 sheets drawn once, backdrop fits 57.8 MB, 6 sheets' mipmaps, fx cuts 32 (4934 KB), 0 still loading, 2230 ms
+load 1 5-1 main card 4171 ms, stage live at 4149 | ready 5-1: 6 keys, 68 sheets drawn once, backdrop fits 57.8 MB, 6 sheets' mipmaps, fx cuts 32 (4934 KB), 0 still loading, 1983 ms
+load 1 5-1 merge card 4413 ms, stage live at 4362 | ready 5-1: 6 keys, 68 sheets drawn once, backdrop fits 57.8 MB, 6 sheets' mipmaps, fx cuts 32 (4934 KB), 0 still loading, 2128 ms
+load 2 5-1 merge card 4595 ms, stage live at 4574 | ready 5-1: 6 keys, 68 sheets drawn once, backdrop fits 57.8 MB, 6 sheets' mipmaps, fx cuts 32 (4934 KB), 0 still loading, 2070 ms
+load 2 5-1 main card 3489 ms, stage live at 3478 | ready 5-1: 6 keys, 68 sheets drawn once, backdrop fits 57.8 MB, 6 sheets' mipmaps, fx cuts 32 (4934 KB), 0 still loading, 2147 ms
+# six more loads each
+warm-up 5-1 merge card 3568 ms, stage live at 3545 | ready 5-1: 6 keys, 8 sheets drawn once, backdrop fits 57.8 MB, 6 sheets' mipmaps, fx cuts 32 (4934 KB), 0 still loading, 1126 ms
+warm-up 5-1 main card 3830 ms, stage live at 3810 | ready 5-1: 6 keys, 68 sheets drawn once, backdrop fits 57.8 MB, 6 sheets' mipmaps, fx cuts 32 (4934 KB), 0 still loading, 1942 ms
+load 1 5-1 main card 3836 ms, stage live at 3819 | ready 5-1: 6 keys, 68 sheets drawn once, backdrop fits 57.8 MB, 6 sheets' mipmaps, fx cuts 32 (4934 KB), 0 still loading, 1698 ms
+load 1 5-1 merge card 3478 ms, stage live at 3456 | ready 5-1: 6 keys, 68 sheets drawn once, backdrop fits 57.8 MB, 6 sheets' mipmaps, fx cuts 32 (4934 KB), 0 still loading, 1637 ms
+load 2 5-1 merge card 3676 ms, stage live at 3651 | ready 5-1: 6 keys, 68 sheets drawn once, backdrop fits 57.8 MB, 6 sheets' mipmaps, fx cuts 32 (4934 KB), 0 still loading, 2068 ms
+load 2 5-1 main card 3389 ms, stage live at 3377 | ready 5-1: 6 keys, 68 sheets drawn once, backdrop fits 57.8 MB, 6 sheets' mipmaps, fx cuts 32 (4934 KB), 0 still loading, 1886 ms
+load 3 5-1 main card 3730 ms, stage live at 3708 | ready 5-1: 6 keys, 68 sheets drawn once, backdrop fits 57.8 MB, 6 sheets' mipmaps, fx cuts 32 (4934 KB), 0 still loading, 1995 ms
+load 3 5-1 merge card 3756 ms, stage live at 3739 | ready 5-1: 6 keys, 68 sheets drawn once, backdrop fits 57.8 MB, 6 sheets' mipmaps, fx cuts 32 (4934 KB), 0 still loading, 2131 ms
+load 4 5-1 merge card 4272 ms, stage live at 4248 | ready 5-1: 6 keys, 68 sheets drawn once, backdrop fits 57.8 MB, 6 sheets' mipmaps, fx cuts 32 (4934 KB), 0 still loading, 1904 ms
+load 4 5-1 main card 4100 ms, stage live at 4091 | ready 5-1: 6 keys, 68 sheets drawn once, backdrop fits 57.8 MB, 6 sheets' mipmaps, fx cuts 32 (4934 KB), 0 still loading, 1915 ms
+load 5 5-1 main card 3803 ms, stage live at 3783 | ready 5-1: 6 keys, 68 sheets drawn once, backdrop fits 57.8 MB, 6 sheets' mipmaps, fx cuts 32 (4934 KB), 0 still loading, 2095 ms
+load 5 5-1 merge card 3997 ms, stage live at 3969 | ready 5-1: 6 keys, 68 sheets drawn once, backdrop fits 57.8 MB, 6 sheets' mipmaps, fx cuts 32 (4934 KB), 0 still loading, 1843 ms
+load 6 5-1 merge card 4198 ms, stage live at 4172 | ready 5-1: 6 keys, 68 sheets drawn once, backdrop fits 57.8 MB, 6 sheets' mipmaps, fx cuts 32 (4934 KB), 0 still loading, 2389 ms
+load 6 5-1 main card 3682 ms, stage live at 3660 | ready 5-1: 6 keys, 68 sheets drawn once, backdrop fits 57.8 MB, 6 sheets' mipmaps, fx cuts 32 (4934 KB), 0 still loading, 1730 ms
