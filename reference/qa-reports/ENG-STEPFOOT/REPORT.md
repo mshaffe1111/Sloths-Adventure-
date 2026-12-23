@@ -1,7 +1,7 @@
 # ENG-STEPFOOT: the square hole at the foot of a step, then the black slabs at a bank's end
 
-STATE, 12-22 evening: the pace cure is done (sections 8 and 9). For live main take **5881719cb0a7f4ebf9a8906677d94d52b683d898** (main 88d80496
-plus 11 commits, only mine); for the World 5 join take 11395e2b55359f670850524040b2dddb2cb87625. OPEN: 5-1 upright on main is not proven under 1.2x.
+STATE, 12-22, 9:45 PM ET: for live main take **5109c5df7a6bb2037b5a0097d86d08414afe9501** (main 88d80496 + the 11 pace commits + 5 for World 5's rock and
+band; sections 8, 9, 11). For the World 5 join the pace alone is 11395e2b5; the rock is not cut for the join yet.
 
 Earlier: two hashes on `t-eng-stepfoot`, base main db5991b365c2410e8af774c5fe2ec930d96f5807. Drawing only.
 1. **5eca5adf1be1e3cb27a590ae0b99ba7c8df823b7**: the step feet. FINAL, taken for 0.10.18 and J3.
@@ -233,24 +233,30 @@ and 25880**, 180 to 250 ms each. A 25 s timer pass never gets that far.
 Advice, nothing built: the roots' SHAPE never changes, only its colour. Make the shape once under the title card, tint it at each step.
 The title card stands no longer: 5-1 main 3.5, 3.4 s, merge 3.4, 2.9; 1-1 main 3.5, 3.2 s, merge 2.9, 3.0.
 
-## 11. The rock's softer edge, World 5 (the lead's order of 8:30 PM): SHEET SENT, NOT APPROVED YET
-Candidate 956ac7184a919ecbb4a3734516f09d8a703368b2, two commits on 5881719cb. Do not take it before the lead's yes.
-Sheets, before above after, the real page: stills/rock-edge/sheet-5-1.jpg and sheet-5-2-5-4.jpg.
-- Cause: the end piece was solid rock from its face in to one width, so its inner side copied the face and its foot was cut off. On a low step
-  that rock reached in past the bank's own back, and the higher bank's earth, painted after it, cut it off in one upright line.
-- Cure: a small mask on the piece as it is shaded. The rock goes over into the earth in clods, narrower down to its foot, and on a bank against a
-  higher one it stays inside its own bank. The face, its ink, its roots and the bank's outline are not touched.
-- Time, 5-1 upright, medians of three in turn: before 29.3 / 38.7 ms, after 28.1 / 34.6. One after pass of the three was bad (30.4 / 55.4). The
-  first build of it cost some 5 ms at p95; the masks are now made under the title card, and the last four shaded ends are kept between squares.
-- Still rough: at a low step the lower bank's own brown band under its grass still ends upright against the higher bank, about 20 units tall;
-  a boulder can still lie partly behind the rock's soft side.
-- Not run yet: the full test list, the lock, drawcheck, and the proof that Worlds 1 to 4 and 6 to 10 are the same pixel for pixel.
+## 11. The rock's softer edge and the band under the grass, World 5 (the lead's orders of 8:30 and 9:04 PM)
+**5109c5df7a6bb2037b5a0097d86d08414afe9501**, five commits on 5881719cb, which it replaces. The look of the rock was the lead's yes at 9:04 PM; the
+band's sheet is sent with this. Sheets, before above after, the real page: stills/rock-edge/ (sheet-5-1, sheet-5-2-5-4, sheet-band).
+- The rock was solid from its face in to one width, so its inner side copied the face; on a low step it reached in past the bank's own back and
+  the higher bank's earth cut it off upright. Now a small mask breaks it up into the earth, and on a low step it keeps inside its own bank.
+- The brown band under a low bank's grass was cut off the same way. Now the same painted earth comes back over it by the wall (earthBack).
+- The face, its ink, its roots and every bank's outline are as they were.
+
+| check | result |
+|---|---|
+| other worlds, pixel for pixel, against 5881719cb | 1-1, 2-3, 3-5, 4-3, 6-1, 7-1, 8-1, both ways up: 2,344 squares, 0 differ; 4-9 paints none, so six whole frames: 0 pixels differ. A planted change: caught |
+| the kept ends | groundEndKept.test.ts: green; four planted mix-ups, each red |
+| tests; tsc; generality | 82 of 82 files; clean; PASS |
+| lock against main | 102 stages, 3264 builds, 0 differ |
+| drawcheck 5-1, 5-2, 5-4 | PASS |
+| 5-1 upright, three in turn with main, medians | main 30.5 / 48.7 ms, final 28.3 / 43.2 (0.92x / 0.97x of 4-3) |
+| 5-1 sideways, the same | main 32.7 / 47.6 ms, final 31.3 / 48.5 (1.03x / 1.12x). One final pass was bad: 41.2 / 55.2 |
+| title card on 5-1, six loads each | main 3.77 s, final 3.88 s (middle ones); the spread is 0.7 s |
+
+Still rough: a boulder can lie partly behind the rock's soft side (5-2 x 11170; the lead: it reads as buried).
 
 ## Open jobs, in the lead's order
 1. Done: sections 8 and 9. Left over: 5-1 upright on main, its ordinary frame.
-2. **The rock's softer edge** (the lead's yes, World 5 only, release B): banks of 240 and wider keep a pale band with a visible inner edge and a
-   blunt foot (5-9 room 10). Same rock, same outline, no mud in the gold levels, no frame time. A sheet to the lead FIRST: one wide bank
-   each of 5-1, 5-4, 5-6 and 5-9, both ways up, before and after. The pillars' slow foot is drawEnd's cut and fade (246, 95).
+2. Done: section 11.
 3. **Touching banks of the same height** (5-9 room 10: a 50 wide ledge, x 4120 to 4170, against the landing): the first's rock is painted over in
    one straight line. Either draw them as one bank or have the level check refuse them by name: choose, tell the lead, and count such pairs
    in the 102 stages. DIRECT-59 was asked to lay the two as one floor.
@@ -268,6 +274,7 @@ Dropped: the arch's mossy top (5-7 has a log laid across it now).
 - 8-1's bank end has a lighter blue panel with a straight right side, the same before and after.
 
 ## Learned
+- A thing kept to save time needs a test that it is never shown for another: plant the mix-up and see it go red.
 - A 25 s walk sees a tenth of a long level: move him along all of it once and list every frame that makes a picture.
 - A picture kept to save drawing saves nothing if it is made at the wrong scale or too late: count the strokes on a walk, not on a still page.
 - Time a spot standing still before blaming the drawing for a slow burst: the machine stalls too, and 4-3 beside it shows it.
