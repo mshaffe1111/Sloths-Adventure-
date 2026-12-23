@@ -1,0 +1,44 @@
+6-7's CRUX, the mill awake, x 5,000 to 16,080, at 385789b730fa06d3c1b3ece59dbe637b96939964, Normal, written 5:01 PM ET.
+ONE WHO KNOWS IT, tries a run, hearts, sure / ordinary / child: 0.02 / 0.1 / 0.4. = off the two lianas 0.01 / 0.06 / 0.05 + onto the first liana 0 / 0 / 0.25 + the old planks 0 / 0 / 0.08 + every other leap 0. Late bots (24 plays each): 0 / 0.33 / 0.12.
+THE THORN ROOTS cost nothing: the leaps between them (100 px, 24 up or down) 0 / 0 / 0; catching the last one out of the air 0 / 0 / 0. Letting go under one is a heart every time (the 100 in 100 below): nothing asks for it.
+From liana 1 nearly everybody flies past the board straight onto liana 2, and from 2 past the board onto the first root: that is counted as over.
+THE REST OF THE LEVEL is not read by the hand. The bots lost nothing there; with their own thumb the kid and the grown-up are put past at x 800 (the reeds' wheel), 22 of 24 plays.
+
+x 7235-7460 y 1230 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 8430-8630 y 1180 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 8845-9070 y 1190 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 9285-9510 y 1166 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 9725-9950 y 1190 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 10165-10388 y 1166 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 12872-14297 y 1050 (7)    0 (0/0) |   0 (0/0) |   7 (7/0)   x13077>13277:8 x13277>13477:4 x13677>13877:4 x13877>14077:4
+x 14760-15032 y 960 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 15247-15457 y 936 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+
+swing v1:f99    sure      misses  99 in 100 (fell 0, low 149); 2.0 s {"low on v2":143,"low, let go blind on v2":2,"low, thumb let go on v2":4}
+swing v1:f99    ordinary  misses  99 in 100 (fell 8, low 141); 2.3 s {"low on v2":127,"low, let go blind on v2":3,"low, thumb let go on v2":11,"fell, let go blind":5,"fell":3}
+swing v1:f99    child     misses  95 in 100 (fell 5, low 137); 2.5 s {"low on v2":101,"low, let go blind on v2":5,"low, thumb let go on v2":31,"fell, let go blind":2,"fell":2,"fell, thumb let go":1}
+swing v2:f100   sure      misses  99 in 100 (fell 2, low 147); 3.3 s {"low on f126":143,"low, thumb let go on f126":4,"fell, let go blind":2}
+swing v2:f100   ordinary  misses  98 in 100 (fell 2, low 145); 3.5 s {"low on f126":129,"low, thumb let go on f126":11,"low, let go blind on f126":5,"fell, let go blind":2}
+swing v2:f100   child     misses  93 in 100 (fell 3, low 137); 3.6 s {"low on f126":104,"low, thumb let go on f126":31,"fell, let go blind":3,"low, let go blind on f126":2}
+glide f98:v1    sure      misses   0 in 100 (fell 0, low 0); 0.9 s {}
+glide f98:v1    ordinary  misses   0 in 100 (fell 0, low 0); 0.9 s {}
+glide f98:v1    child     misses  20 in 100 (fell 25, low 5); 1.3 s {"fell":25,"low on f99":5}
+glide f99:v2    sure      misses   0 in 100 (fell 0, low 0); 0.7 s {}
+glide f99:v2    ordinary  misses   1 in 100 (fell 2, low 0); 0.7 s {"fell, leaf shut early":2}
+glide f99:v2    child     misses  13 in 100 (fell 16, low 3); 0.9 s {"low on f100":3,"fell":14,"fell, leaf shut early":2}
+drop c126:c129 sure      misses 100 in 100 (fell 150, low 0); 2.5 s {"fell, steered late":84,"fell, steered at once":66}
+drop c126:c129 ordinary  misses 100 in 100 (fell 150, low 0); 2.6 s {"fell, steered late":84,"fell, steered at once":66}
+drop c126:c129 child     misses 100 in 100 (fell 150, low 0); 2.7 s {"fell, steered late":84,"fell, steered at once":66}
+drop c138:c141 sure      misses 100 in 100 (fell 150, low 0); 3.1 s {"fell, steered late":84,"fell, steered at once":66}
+drop c138:c141 ordinary  misses 100 in 100 (fell 150, low 0); 3.2 s {"fell, steered late":84,"fell, steered at once":66}
+drop c138:c141 child     misses 100 in 100 (fell 150, low 0); 3.3 s {"fell, steered late":84,"fell, steered at once":66}
+glide f122:c138 sure      misses   0 in 100 (fell 0, low 0); 2.2 s {}
+glide f122:c138 ordinary  misses   0 in 100 (fell 0, low 0); 2.1 s {}
+glide f122:c138 child     misses   0 in 100 (fell 0, low 0); 1.6 s {}
+
+67-own {'expert': 12, 'adult': 12, 'kid': 12, 'child': 12} tries {'expert': 0.0, 'adult': 0.92, 'kid': 1.0, 'child': 0.0} warnings {'expert': 0.0, 'adult': 0.0, 'kid': 0.0, 'child': 0.0} put past {'expert': 0, 'adult': 11, 'kid': 11, 'child': 0}
+   (1000, 'PUT PAST: the bot could not do it') [0.0, 0.92, 0.92, 0.0]
+   (15000, 'soft fall, set back') [0.0, 0.0, 0.08, 0.0]
+67-eye {'expert': 24, 'adult': 24, 'child': 24} tries {'expert': 0.0, 'adult': 0.33, 'child': 0.12} warnings {'expert': 0.0, 'adult': 0.0, 'child': 0.0} put past {'expert': 0, 'adult': 0, 'child': 0}
+   (8000, 'soft fall, set back') [0.0, 0.25, 0.04]
+   (15000, 'soft fall, set back') [0.0, 0.08, 0.08]

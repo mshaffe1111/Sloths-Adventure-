@@ -1,4 +1,4 @@
-# ENG-BOTS2, 12-23: WORLD 6 IN ONE LOOK, Normal, tries one run costs a player who KNOWS the level (last change 4:57 PM ET)
+# ENG-BOTS2, 12-23: WORLD 6 IN ONE LOOK, Normal, tries one run costs a player who KNOWS the level (last change 5:01 PM ET)
 
 What it costs him to learn a new rule the first time comes on top; no tool here knows that. sure / ordinary / child. Tables: `whole-levels/`. READ AS ROUGH: every habit of the hand is a guess.
 
@@ -10,7 +10,7 @@ What it costs him to learn a new rule the first time comes on top; no tool here 
 | 6-4 | 244f45765 | 0 / 0.4 / 3.5 (0.3 / 0 / 1.4 more for one who never looks at a piranha's rings) | 0 / 0.4 / 3.1 | 1, 3.5 | the two leaps past a piranha, x 13,421 and 14,136: 0 / 5 / 39 and 0 / 6 / 35 |
 | 6-5 | 686cd5ccf | 0.2 / 1.0 / 5.7 | all | 1, 2 to 3 | two hides, x 13,085 and 16,997: 0 / 0.3 / 2.1 to 2.95 tries each |
 | 6-6 | f5b13bffc | 0.5 / 0.9 / 2.2 (0.5 / 0 / 0.3 more for one who dives at once) | nearly all | 1, 2 to 3 | the circle that goes with him: 0.35 / 0.5 / 1.4 tries |
-| 6-7 | | not laid whole | | | |
+| 6-7 | 385789b73, THE CRUX ONLY | 0.02 / 0.1 / 0.4 | all | 1.5 to 2, 3 to 4: FAR UNDER | the leap to the first liana, x 7,550: 0 / 0 / 20 |
 | 6-8 | 81b141e2d | 0.5 / 2.3 / 3.7 | 0.1 / 0.3 / 0.9 | 0.5, 1.5 to 2, 4 | letting go of a blunt root, three times: 0 to 10 / 35 to 39 / 43 to 47, strolls |
 | 6-9 | bcb5be235 | 0.1 / 0.3 / 2.4 (about 1.2 / 1.7 / 2.0 more for one who does not look) | all | 0.5, 2.9 | its four leaps, each 0 / 2 to 4 / 31 to 34 |
 
