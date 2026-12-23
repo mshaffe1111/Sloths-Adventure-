@@ -24,7 +24,7 @@ The hard hall on a phone held upright, 560 wide, four floors, whole. It shows th
 |---|---|---|---|---|---|
 | 1 | 0:00 | one floor, 1,100 px | is followed | somebody late | (no stone yet) |
 | 2 | 0:16 | 900 px, a face in the floor, a petal shining between its teeth; the sentry five stripes off | knocks; it thinks; it opens; in, petal, out. Waist-deep, he can always hop out | the late floor | looks back: how many stripes are left? |
-| 3 | 0:30 | one lane, 1,000 px. The second one comes from the far end; the way out is behind him | knocks in time, steps back, runs over the hat. Too early: it has shut again, once more | both together | stands still **so that he comes on** |
+| 3 | 0:30 | one lane, 1,250 px, the stone at 420, the second one from 1,180 (715 px or more from the stone, or there is no time for a second knock: ENG-W6BASKET); the way out is behind him | knocks in time, steps back, runs over the hat. Too early: it has shut again, once more | both together | stands still **so that he comes on** |
 | 4 | 0:50 | two floors, 1,300 px; one from each end, one stone, one ladder past it | sinks the one by the ladder, crosses, up before the other is there | which one first | turns and looks at the other one |
 | 5 | 1:12 | two floors, 800 px, a ladder at each end. The first one is below with a corner under his hat; the only stone is upstairs | **is followed, on purpose,** up one side and round. The first piece goes into the frame | the turn: leading, not fleeing | walks away slowly enough to be followed |
 | 6 | 1:40 | **the hard hall.** Three sentries, two stones, three pieces: two under hats, one lying where the third stands | draws the third one off his piece; sinks two hats; keeps clear of the first | all of it at once, in view from the flag | gets himself where the other two are NOT |
@@ -47,7 +47,7 @@ Then the built scene: "Excuse me. Do you know the way up?" The statue says nothi
 | Can the hard hall be won? | Yes, with the three pieces left: 20 s on Normal, 25 on Easy. With all four in it: 26 and 32. (The best way it found; another search moves these a second or two) |
 | By somebody who only runs? | No. Caught in 2 s; and two pieces need a sunk sentry |
 | Can he be stuck? | Not once in 166 moments picked at random (three starting places of the same hall). He could win from 83; in the other 83 he was cornered, about to be walked back. From the flag he can win with every one of the 15 sets of pieces he may already hold |
-| When may he knock? | With the sentry 220 to 500 px from the stone. Easy 220 to 440 |
+| When may he knock? | With the sentry 220 to 500 px from the stone. Easy 220 to 440. In the toy he falls in at the hole's edge, 46 px from its middle, so exactly two stripes always works |
 | What was wrong in my first drawing? | Pieces that only lie about can be grabbed on the run: hence the hats. And beat 4 on one short floor could not be won at all |
 
 ## Held sideways: never caught by somebody he could not see (the lead's worry)
