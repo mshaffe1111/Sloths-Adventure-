@@ -3,7 +3,7 @@
      No pull request is opened from this: only on Matt's word. -->
 # Release 0.10.21: all the way up to her parlour (5-5 to 5-9 rebuilt)
 
-**Candidate:** `[FILL branch]`, frozen at `d9f4d86501a1b1b388415d2a08f3b6daf543b54f`. Its full candidate run: 51411429661, [FILL result]. Built on 0.10.20 (PR #97, main `ba83039a1708e9db2fc63feadcbb327c9171e13c`).
+**Candidate:** `t-eng-w5join`, frozen at `d9f4d86501a1b1b388415d2a08f3b6daf543b54f`. Its full candidate run: 51411429661, [FILL result]. Built on 0.10.20 (PR #97, main `ba83039a1708e9db2fc63feadcbb327c9171e13c`).
 **Merging:** please use **"Create a merge commit"** (the other two buttons would stop the live site from publishing).
 
 ## What a player gets
@@ -52,6 +52,8 @@ Five new hand-made stages. They take the place of the old 5-5 to 5-9, which are 
 - **5-9, helped past once in a while:** 2 of 360 test plays needed a lift (one on Normal in room 4, one on Easy at x 1,629). The other 358 finished alone. (REPORTED, DIRECT-59, `93a2cdec8`)
 - **5-5 upright on Normal: two mist banks lie nearly level** at x 6,660 and x 8,582, just at our own check's bar. (REPORTED, ENG-LIGHT)
 - **5-9: no test notices a room that makes him stand and wait.** The time test asks only that the model never says longer than a real play. A second row comes after this release. (CHECKED, REL-52)
+- **Known and not in this release:** World 7's backdrop has a carved head that looks like a holy figure; it is being painted over for the next release. 5-2's line "You'd be a chair. Forever." comes late; its
+  cure (`a5264ce93`) is for the next one too. (REPORTED by the lead)
 - [FILL: every red of the full run, by name. The one known before it began: artUse case 1, eight pictures in World 5's sheet that no level draws (cakeTier, cocoonHanging, cocoonHangingTorn, cupcake,
   wrappedArmchair2, wrappedChair, wrappedChair2, wrappedCup); it waits for Matt's own yes, and until then CI is red on it.]
 - **Found before the release and cured, never on the live game** (REL-51 `9f86d4d5d599c0e2d044917be98cbfb2e19a0c34`, joined in `750a77914`; the lead and READ-2 looked and said yes): 5-7's sky stayed at dusk nearly to the top and then jumped to night, and
@@ -114,7 +116,7 @@ difficulty meter's by ten beats whose pieces are gone), and a report.
 | 3, 4 | Nothing sent off the phone, nothing loaded from the web | the store build's check, above. In the diff to live: no new address and no wake line; one new fetch, `stripAside.ts`, of the game's own backdrop strips |
 | 5 | Sound stops in the background | `src/audio` untouched |
 | 6 | Leaving, coming back and rotating keep the place | on the page, `d9f4d8650`, 5-5 to 5-9, each at a flag with three petals taken: turned sideways, turned back, sent to the background, brought back. Same place, flag, lives, score and petals each time; it pauses when it is left; no page error (CHECKED, REL-52) |
-| 7 | No dead ends | the lead's plays, above; what changed in the five after them: 5-5's haze, 5-7's far limbs, one petal in 5-9, and the light's cure in 5-6 and 5-7 [FILL: or the lead's plays on the head] |
+| 7 | No dead ends | the lead's plays, above; what changed in the five after them: 5-5's haze, 5-7's far limbs, one petal in 5-9, and the light's cure in 5-6 and 5-7 [FILL: the lead plays all five on `d9f4d8650` now] |
 | 8 | Saves survive | a finished save with every find, medal and memory of live 0.10.20, opened on the store build of `d9f4d8650`: nothing gone, nothing changed; World 5 reads 10 of 11 cleared with its 30 stars; every medal shown is still won (CHECKED, REL-52). The one new count, flowers from the shy orchids, starts at nothing beside the old one. A run cut off at a flag of an old 5-5 to 5-9 starts the new stage at its beginning (read in the code, `startAtFlag`) |
 
 The APK's build inputs (`android/`, `capacitor.config.ts`, `public/`, `scripts/`) are untouched; only package.json's version number moves.
