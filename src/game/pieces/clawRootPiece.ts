@@ -100,7 +100,7 @@ function paint(r: ClawRoot): Pic {
     // (its whole thickness wherever his hands go, CLAW.tip in from a bare end, and to a point past that; swollen a little at each knuckle)
     const thin = (t: number): number => Math.min(left || stands(-1) ? 1 : 0.3 + (0.7 * t * w) / CLAW.tip, right || stands(1) ? 1 : 0.3 + (0.7 * (1 - t) * w) / CLAW.tip, 1);
     const knuckle = (t: number): number => 4 * Math.max(0, Math.sin(t * w * 0.021 + at(r, 3) * 6)) ** 3;
-    const top = (t: number) => bend(r, t) + (1 - thin(t)) * h * 0.16 - knuckle(t) * 0.25, low = (t: number) => h * (0.16 + 0.84 * thin(t)) + bend(r, t) * 1.6 + knuckle(t);
+    const top = (t: number) => bend(r, t) + (1 - thin(t)) * h * 0.16 - knuckle(t) * 0.25, low = (t: number) => h * (0.16 + 0.84 * thin(t)) + bend(r, t) * 1.6 + knuckle(t) + thicker(r, r.x0 + t * w);
     const edge = (f: (t: number) => number, back: boolean) => { for (let i = 0; i <= n; i++) { const t = (back ? n - i : i) / n; c.lineTo(t * w, f(t)); } };
     const outline = () => { c.beginPath(); edge(top, false); c.quadraticCurveTo(w + (right ? 20 : 12), (top(1) + low(1)) / 2, w, low(1)); edge(low, true); c.quadraticCurveTo(left ? -20 : -12, (top(0) + low(0)) / 2, 0, top(0)); c.closePath(); };
     outline();
@@ -223,45 +223,62 @@ function stilts(r: ClawRoot): Pic {
   }, 1.5);
 }
 
-/** upright wood standing on the root, x0 to x1: `kind` a stump with a broken crown `up` high; a trunk's foot; or a length of trunk that follows on itself */
+/** upright wood growing out of the root, x0 to x1: `kind` a stump broken off at y0; a trunk's foot; or a length of trunk that follows on itself */
 const RUN = 340;
-function upright(r: ClawRoot, x0: number, x1: number, y0: number, y1: number, kind: 'stump' | 'foot' | 'run', n: number): Pic {
-  const w = x1 - x0;
-  const flare = kind !== 'run', SPREAD = 92;
-  return sheet(x0 - (flare ? SPREAD + 12 : PAD), y0 - (kind === 'stump' ? PAD : 0), x1 + (flare ? SPREAD + 12 : PAD), y1 + (flare ? r.thick + 8 : 0), (c) => {
-    // (the root comes OUT of the tree: ridges run down off its foot and on along the root, both ways, the far ones first; its bark lies over the joint)
-    if (flare) for (const i of [2, 1, 0]) for (const d of [-1, 1] as const) {
-      const ex = d < 0 ? x0 : x1, far = Math.min(SPREAD - i * 26, d < 0 ? x0 - r.x0 - 4 : r.x1 - x1 - 4), a = at(r, n * 17 + i * 5 + d);
-      if (far < 12) continue;
-      limb(c, curve([ex - d * (10 + i * 0.13 * w), y1 - 96 + i * 16], [ex - d * (4 + i * 0.1 * w), y1 - 34 + i * 10], [ex + d * far * 0.25, y1 + 3 + i * 9], [ex + d * far, y1 + 7 + i * 10 + a * 3]), (u) => (24 - i * 3) * (1 - u) ** 0.75 + 3, false, TREE);
-    }
-    const sides = () => { c.lineTo(x0 + 2, y1 - (flare ? 74 : 0)); if (flare) c.quadraticCurveTo(x0 + 1, y1 - 22, x0 - 20, y1 + 4); };
-    c.beginPath(); c.moveTo(x0 + 2, y0 + (kind === 'stump' ? 14 : 0)); sides();
-    // (its foot ends in lobes over the root's face, never in a straight cut)
-    if (flare) {
-      const m = Math.max(3, Math.round(w / 30)), dx = (w + 40) / m;
-      for (let i = 0; i < m; i++) { const a = x0 - 20 + i * dx; c.quadraticCurveTo(a + dx * 0.5, y1 + 14 + r.thick * 0.55 * (0.5 + 0.5 * at(r, n * 13 + i)), a + dx, y1 + (i === m - 1 ? 4 : 7 + 5 * at(r, n * 11 + i))); }
-      c.quadraticCurveTo(x1 - 1, y1 - 22, x1 - 2, y1 - 74);
-    } else c.lineTo(x1 - 2, y1);
-    c.lineTo(x1 - 2, y0 + (kind === 'stump' ? 14 : 0));
-    if (kind === 'stump') { const m = Math.max(4, Math.round(w / 16)); for (let i = m; i >= 0; i--) c.lineTo(x0 + (i / m) * w, y0 + (i % 2 ? -9 * at(r, n * 31 + i) : 5 + 9 * at(r, n * 31 + i))); }
-    c.closePath();
-    const g = c.createLinearGradient(x0, 0, x1, 0);
-    for (const [k, col] of [[0, TREE.shade], [0.22, TREE.lit], [0.5, TREE.body], [0.8, TREE.shade], [1, TREE.belly]] as const) g.addColorStop(k, col);
-    c.fillStyle = g; c.fill();
-    c.save(); c.clip();
-    for (let i = 1, k = Math.round(w / 14); i < k; i++) {
-      const x = x0 + (i * w) / k, a = at(r, i * 7 + n), spread = (y: number) => (flare && y > y1 - 74 ? ((x - (x0 + x1) / 2) / w) * 40 * ((y - y1 + 74) / 74) ** 2 : 0);
-      c.beginPath(); for (let y = y0 - 10; y <= y1 + (flare ? 30 : 8); y += 10) c.lineTo(x + spread(y) + Math.sin(((y - y0) / RUN) * Math.PI * 2 * (1 + (i % 3)) + a * 6) * 3, y);
-      c.strokeStyle = i % 3 ? 'rgba(25,20,17,0.6)' : 'rgba(120,113,100,0.3)'; c.lineWidth = i % 3 ? 1.8 : 1.3; c.stroke();
-    }
+/** a stump taller than this is a tree to him (his best jump rises 186 px, Easy): it is drawn on up out of the picture, never broken off in the open sky (the lead, 11:36 AM, 12-23) */
+const TREE_TALL = 200;
+interface Upright { x0: number; x1: number; up: number }
+const uprights = (r: ClawRoot): Upright[] => [...(r.trunk ? [{ ...r.trunk, up: Infinity }] : []), ...(r.stumps ?? [])];
+/** how far its foot runs out into the root on side d: about its own width, short of the root's end, and of the next tree's foot */
+const reach = (r: ClawRoot, q: Upright, d: -1 | 1): number => {
+  const edge = d < 0 ? q.x0 : q.x1, next = Math.min(...uprights(r).filter((o) => o.x0 !== q.x0).map((o) => (d < 0 ? edge - o.x1 : o.x0 - edge)).filter((g) => g >= 0), Infinity);
+  return Math.max(0, Math.min(Math.max(64, Math.min(150, (q.x1 - q.x0) * 1.05)), d < 0 ? edge - r.x0 : r.x1 - edge, next * 0.52));
+};
+/** how much thicker the root is there: most under a tree, nothing at its ends (drawn only: his hands sink a little into it) */
+const thicker = (r: ClawRoot, x: number): number => 9 * Math.max(0, ...uprights(r).map((q) => {
+  const out = x < q.x0 ? (q.x0 - x) / (reach(r, q, -1) * 1.4 + 1) : x > q.x1 ? (x - q.x1) / (reach(r, q, 1) * 1.4 + 1) : 0;
+  return out >= 1 ? 0 : (0.5 + 0.5 * Math.cos(out * Math.PI)) * Math.min(1, (x - r.x0) / 60, (r.x1 - x) / 60);
+}));
+function upright(r: ClawRoot, q: Upright, y0: number, y1: number, kind: 'stump' | 'foot' | 'run', n: number): Pic {
+  const { x0, x1 } = q, w = x1 - x0, cx = (x0 + x1) / 2, flare = kind !== 'run', L = flare ? reach(r, q, -1) : 0, R = flare ? reach(r, q, 1) : 0, deep = r.thick;
+  return sheet(x0 - L - PAD, y0 - (kind === 'stump' ? PAD : 0), x1 + R + PAD, y1 + (flare ? deep + 16 : 0), (c) => {
+    // ONE BODY WITH THE ROOT: every line of its bark comes down the tree, turns, and runs on along the root, the outer ones along its top, the inner ones deeper. u: -1 its left side .. 1 its right
+    const wob = (y: number, i: number, a: number) => Math.sin(((y - y0) / RUN) * Math.PI * 2 * (1 + (i % 3)) + a * 6) * 3;
+    const line = (u: number, i = 0, a = 0, k = 0): P[] => {
+      const x = cx + u * (w / 2 - 2), d = u < 0 ? -1 : 1, v = Math.abs(u), out = d < 0 ? L : R, rise = Math.min(34 + out * 0.62, (y1 - y0) * 0.62) * (0.45 + 0.55 * v);
+      const ys = flare ? y1 - rise : y1 + 8, yr = y1 + 1 + (1 - v) * deep * 0.86, pts: P[] = [];
+      for (let y = y0 - 10; y < ys; y += 10) pts.push([x + k * wob(y, i, a), y]);
+      const xs = x + k * wob(ys, i, a);
+      return flare ? [...pts, ...curve([xs, ys], [xs, ys + (yr - ys) * 0.72], [x + d * out * v * 0.24, yr - 1], [x + d * out * (0.25 + 0.75 * v), yr], 18)] : [...pts, [xs, ys]];
+    };
+    const A = line(-1), B = line(1), top = kind === 'stump' ? y0 + 9 : y0 - 10;
+    c.beginPath(); c.moveTo(A[0][0], top); A.filter((p) => p[1] > top).forEach((p) => c.lineTo(...p));
+    if (flare) { c.lineTo(A.at(-1)![0], y1 + deep + 4); c.lineTo(B.at(-1)![0], y1 + deep + 4); }
+    B.filter((p) => p[1] > top).reverse().forEach((p) => c.lineTo(...p)); c.lineTo(B[0][0], top); c.closePath();
+    const from = x0 - L, all = w + L + R, at01 = (x: number) => Math.min(1, Math.max(0, (x - from) / all)), g = c.createLinearGradient(from, 0, from + all, 0);
+    for (const [k, col] of [[from, TREE.body], [x0 - 1, TREE.body], [x0 + w * 0.24, TREE.lit], [x0 + w * 0.52, TREE.body], [x0 + w * 0.82, TREE.shade], [x1 + 1, TREE.belly], [x1 + R * 0.4, TREE.shade], [x1 + R, TREE.body]] as const) g.addColorStop(at01(k), col);
+    c.save(); c.clip(); c.fillStyle = g; c.fillRect(from, y0 - 12, all, y1 - y0 + deep + 30);
+    // (light along the top of each spreading foot)
+    if (flare) for (const [u, col, wd] of [[-0.93, TREE.lit, 8], [0.93, TREE.lit, 5]] as const) { const p = line(u).slice(-19), k = c.createLinearGradient(0, p[0][1], 0, p.at(-1)![1]); k.addColorStop(0, `${col}00`); k.addColorStop(0.75, col); c.beginPath(); p.forEach((z) => c.lineTo(...z)); c.strokeStyle = k; c.globalAlpha = 0.8; c.lineWidth = wd; c.stroke(); c.globalAlpha = 1; }
+    for (let i = 1, k = Math.max(4, Math.round(w / 13)); i < k; i++) { c.beginPath(); line((i / k) * 2 - 1, i, at(r, i * 7 + n), 1).forEach((p) => c.lineTo(...p)); c.strokeStyle = i % 3 ? 'rgba(25,20,17,0.6)' : 'rgba(120,113,100,0.3)'; c.lineWidth = i % 3 ? 1.8 : 1.3; c.stroke(); }
     c.restore();
-    c.strokeStyle = INK; c.lineWidth = 3;
-    if (kind === 'stump') { c.stroke(); return; }
-    // (a trunk has no line across where it runs on)
-    for (const [x, s] of [[x0 + 2, -1], [x1 - 2, 1]] as const) { c.beginPath(); c.moveTo(x, y0 - 4); c.lineTo(x, y1 - (flare ? 74 : -4)); if (flare) c.quadraticCurveTo(x - s, y1 - 22, x + s * 18, y1 + 4); c.stroke(); }
-    // (no hem: a trunk's foot melts into the root it runs out into)
-    if (kind === 'foot') { const f = c.createLinearGradient(0, y1 - 2, 0, y1 + r.thick * 0.62); f.addColorStop(0, 'rgba(0,0,0,0)'); f.addColorStop(1, 'rgba(0,0,0,1)'); c.globalCompositeOperation = 'destination-out'; c.fillStyle = f; c.fillRect(x0 - 10, y1 - 2, w + 20, r.thick + 12); c.globalCompositeOperation = 'source-over'; }
+    // its two sides in ink, thinning out as they go over into the root's own top
+    for (const e of [A, B]) for (let i = 1; i < e.length; i++) { if (e[i - 1][1] < top - 1) continue; const k = flare ? Math.max(0, (i - (e.length - 12)) / 12) : 0; c.beginPath(); c.moveTo(...e[i - 1]); c.lineTo(...e[i]); c.strokeStyle = INK; c.lineCap = 'round'; c.lineWidth = 3 * (1 - 0.6 * k); c.stroke(); }
+    c.lineCap = 'butt';
+    if (flare) {
+      // it melts into the root: out along both feet, and down into its belly
+      c.globalCompositeOperation = 'destination-out';
+      for (const [e, f] of [[x0 - L - PAD, x0 - L * 0.42], [x1 + R + PAD, x1 + R * 0.42]] as const) { const k = c.createLinearGradient(e, 0, f, 0); k.addColorStop(0, 'rgba(0,0,0,1)'); k.addColorStop(0.2, 'rgba(0,0,0,0.95)'); k.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = k; c.fillRect(Math.min(e, f), y0 - PAD, Math.abs(f - e), y1 - y0 + PAD + deep + 20); }
+      const k = c.createLinearGradient(0, y1 + deep * 0.3, 0, y1 + deep * 0.95); k.addColorStop(0, 'rgba(0,0,0,0)'); k.addColorStop(1, 'rgba(0,0,0,1)'); c.fillStyle = k; c.fillRect(x0 - L - PAD, y1 + deep * 0.3, all + PAD * 2, deep + 20);
+      c.globalCompositeOperation = 'source-over';
+    }
+    // a stump's broken top: a rim of bark round pale heartwood, seen a little from above
+    if (kind === 'stump') {
+      const rim = (k: number, dy: number) => { c.beginPath(); for (let i = 0; i <= 28; i++) { const a = (i / 28) * Math.PI * 2; c.lineTo(cx + Math.cos(a) * (w / 2 - 1) * k, y0 + 9 + dy + Math.sin(a) * 9 * k + (Math.sin(a) < 0 ? -3 * at(r, n * 31 + i) : 0)); } c.closePath(); };
+      rim(1, 0); c.fillStyle = TREE.shade; c.fill(); c.strokeStyle = INK; c.lineWidth = 3; c.stroke();
+      rim(0.8, 0.5); c.fillStyle = BARK.worn; c.fill(); c.lineWidth = 1.4; c.stroke();
+      for (const k of [0.55, 0.3]) { rim(k, 0.5); c.strokeStyle = 'rgba(91,65,42,0.7)'; c.lineWidth = 1.3; c.stroke(); }
+    }
   });
 }
 
@@ -282,11 +299,14 @@ class ClawRootPiece implements StagePiece {
       return [
         ...(t && r.stilts?.length ? [{ x0: t.x0 - 110, x1: t.x1 + 110, y0: r.y - 30, y1: Math.max(...r.stilts.map((q) => q.y)) + 12, make: () => stilts(r), pic: null }] : []),
         { x0: r.x0 - 130, x1: r.x1 + 130, y0: r.y - (r.grown?.length ? 120 : 0), y1: low + (r.grown?.length ? 110 : 0), make: () => paint(r), pic: null },
-        ...(t ? [
-          { x0: t.x0, x1: t.x1, y0: -Infinity, y1: foot, run: foot, make: () => upright(r, t.x0, t.x1, foot - RUN, foot, 'run', 5), pic: null },
-          { x0: t.x0 - 104, x1: t.x1 + 104, y0: foot, y1: r.y + r.thick, make: () => upright(r, t.x0, t.x1, foot, r.y, 'foot', 5), pic: null },
-        ] : []),
-        ...(r.stumps ?? []).map((q, n) => ({ x0: q.x0 - 104, x1: q.x1 + 104, y0: r.y - q.up, y1: r.y + r.thick, make: () => upright(r, q.x0, q.x1, r.y - q.up, r.y, 'stump', n), pic: null })),
+        ...uprights(r).flatMap((q, n) => {
+          const L = reach(r, q, -1) + PAD, R = reach(r, q, 1) + PAD;
+          if (q.up <= TREE_TALL) return [{ x0: q.x0 - L, x1: q.x1 + R, y0: r.y - q.up - PAD, y1: r.y + r.thick + 16, make: () => upright(r, q, r.y - q.up, r.y, 'stump', n), pic: null }];
+          return [
+            { x0: q.x0, x1: q.x1, y0: -Infinity, y1: foot, run: foot, make: () => upright(r, q, foot - RUN, foot, 'run', n), pic: null },
+            { x0: q.x0 - L, x1: q.x1 + R, y0: foot, y1: r.y + r.thick + 16, make: () => upright(r, q, foot, r.y, 'foot', n), pic: null },
+          ];
+        }),
       ];
     });
   }
