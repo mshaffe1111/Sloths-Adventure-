@@ -58,6 +58,7 @@ Both ends shut. A bed at each end. Between them, big, **a face in the wall with 
 ## The way up: two friends, four hands
 Both bodies sit, hands on their knees, 300 px apart, both in the upright picture. Each head rolls up its own arm. The round one: click, a sigh. The three-cornered one doesn't fit, turns once more, again, click. A breath. They stand up and look at each other.
 **Then four palms, flat, between them: left friend, right friend, left, right,** each 90 px higher than where the last one stops. He treads on one, a breath later it goes up 175 px, he hops on to the other's. A petal over each, for the breath. *The same rule as all the way down, now it carries him up.* Not one of them lifts him (list C): the bird flies him, 7-6's hand rises once, **here he climbs between two.** The last bit is his own: broken edge, two hops, the root, the sky. THE.
+**ENG-STEPFOOT's numbers, 7 PM, these count (reckoned, flown tonight):** necks 340 apart (so the view draws back to about 500 there); palms in two columns, 58 left and right of the middle, low and up 16 to 176, 266 to 426, 516 to 676, 766 to 926 over the floor they sit on; a palm stays while he stands on it and a breath longer, then comes down. The broken edge 1010 to 1070 up, nothing else of the level's within 420 px. If only one head is home, it pats the empty shoulders beside it.
 He looks back down: they sit side by side, heads leaning together, asleep. (Ruled: no goodbye here, 7-5's three are the first.)
 
 ## Words (ACCEPTED, 6:58 PM). 7-4 is the wordiest level, so three new and three out
