@@ -1,0 +1,50 @@
+draw check: 10-81, 10-83 at q0, upright and sideways, 4 spots each
+[land 19:58:23] 10-81 land 61s 4 spots, 32 counted frames, 52 sites 
+[port 19:58:26] 10-81 port 64s 4 spots, 32 counted frames, 63 sites 
+[land 19:59:21] 10-83 land 58s 4 spots, 32 counted frames, 52 sites 
+[port 19:59:25] 10-83 port 59s 4 spots, 32 counted frames, 63 sites 
+
+✓ 10-81 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 4.52 (limit 7.5)
+    drawImageCalls 207.00 (limit 400)
+    fillStrokeCalls 140.00 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 0.00 (limit 32)
+✓ 10-83 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 4.74 (limit 7.5)
+    drawImageCalls 207.00 (limit 400)
+    fillStrokeCalls 140.00 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 0.00 (limit 32)
+✓ 10-81 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 5.08 (limit 7.5)
+    drawImageCalls 215.00 (limit 400)
+    fillStrokeCalls 6.00 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 1.00 (limit 32)
+  note shrunkOver2_5x 1.00 at spot 0 (x 635) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.25/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+✓ 10-83 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 4.89 (limit 7.5)
+    drawImageCalls 216.00 (limit 400)
+    fillStrokeCalls 6.00 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 1.00 (limit 32)
+  note shrunkOver2_5x 1.00 at spot 0 (x 635) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.25/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+
+played 4 of 4 asked (scenario x orientation)
+
+PASS (156 s; raw results in /tmp/drawcheck-kMcpno)

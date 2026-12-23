@@ -37,7 +37,7 @@ export const lookAt = (wall: HandsWall, w: number, h: number, way: HandsWay = 'r
 
 interface One { up: boolean; time: number; meant: number; got: number; old: number; wrong: number; shakes: number; slides: number; far: number; face: number; body: number; next: number; steps: number }
 export function climb(who: Who, way: HandsWay, w: number, h: number, seed: number, easy: boolean, row = handsRow()): One {
-  const r = rng(seed), T: { late: readonly [number, number]; off: number; goes: number; short: readonly [number, number]; pulls: number; sees: readonly [number, number]; reach: number; slips?: number; one?: true; taps?: true } = THUMBS[who], wall = new HandsWall(row, easy), ways = wallWays(row), g = { ...lookAt(wall, w, h, way) }, thumbs = new HandThumbs(wall, () => g, way);
+  const r = rng(seed), T: { late: readonly [number, number]; off: number; goes: number; short: readonly [number, number]; pulls: number; sees: readonly [number, number]; reach: number; slips?: number; one?: true; taps?: true } = THUMBS[who], wall = new HandsWall(row, easy), ways = wallWays(row, way === 'rest') /* (a thumb on the hold itself does not pull here: it is sent only where it reaches without) */, g = { ...lookAt(wall, w, h, way) }, thumbs = new HandThumbs(wall, () => g, way);
   const norm = () => Math.sqrt(-2 * Math.log(1 - r())) * Math.cos(6.283 * r()), span = ([a, b]: readonly [number, number]) => a + (b) * r();
   const o: One = { up: false, time: 0, meant: 0, got: 0, old: 0, wrong: 0, shakes: 0, slides: 0, far: 0, face: 0, body: 0, next: 0, steps: 0 };
   // (each thumb: on the glass or in the air, and what it does next)

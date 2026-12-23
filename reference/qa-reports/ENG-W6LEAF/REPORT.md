@@ -4,7 +4,27 @@ Branch `t-eng-w6leaf`, base 9f774e55aa83a824fd5dfbc79bdf18728ec86ecf, with ENG-W
 Everything below was CHECKED by me unless it says otherwise; the head it ran on is in the log. For the level builder: `LEVEL-BUILDER.md`, one page.
 Play it: `#fixture=roofleaf` (6-81), `#fixture=pulltogether` (6-82).
 
-## Worst first
+## Since then, 12-23 in the afternoon: for 6-8 and 6-9
+**World 6's head is now 920c0676595e0ea1ebc7e4d545156dbea55ac596** (not this branch's tip, which carries World 10's hands: `HANDS.md`). In it:
+- **A vine is attached.** It goes up through the leaves and out of the picture at every zoom, the leaf's stalk wound round it. A test refuses any bare top.
+- **The leaves cut the light**, thin ones lit through, green, fading below.
+- **All but one** (`kind: 'shut'`), two otters in the dark, the step back at the bell.
+- **Seen on 6-9's own page:** the earth brown and warm at noon; the shut leaf's shade soft and behind its leaves; "I'm helping." readable while they pull (one play: 6.4 s of the 4 it needs);
+  moss with a light on every root in the dark.
+- **An exemption, by the lead's leave:** a dark that roof leaves set is let off levelCheck's rule of a light on every gap, as the fireflies' nights are. 6-9 went from 20 errors (Normal) and 21 (Easy) to none.
+- **Shared, more than World 6:** what is said about a hurt now waits till he stands, in every world. Not in 9 s: not said that time.
+
+| Check | On | Result |
+|---|---|---|
+| Lock, 102 live stages | a953091e9 | 102 unchanged. Not run on 920c06765 by itself; the branch's head, which holds the same, is in `HANDS.md` |
+| My tests | the branch | 18 of 18 |
+| Planted faults | 2509364f5 | 8 of 8 red (`planted-2509364f5.txt`); for the hurt line 2 of 2 |
+| Bots, 6-82, seeds 1-6 | a953091e9 | 54 of 54 reach the door |
+| Drawcheck, 6-82 | just before 63d920977 | 6.05 of 7.5 screens. **Not measured at noon with the earth's light and the moss** |
+
+Open: nobody has played it with a thumb. Two bots on Normal stop at 6-9's x 21669, a hop of 160 px and 54 up (not this piece; SCOUT-W6 has it). DIRECT-58's place on 6-6 is not replayed by me.
+
+## Worst first (the first round, to 11:30 AM)
 - **393 of the 420 test files that import a file I touched were NOT RUN by me.** 27 ran, all green. Stopped on the lead's word: ENG-W6A's join runs the whole suite once with this code in it.
   Every file by name: `logs/tests-8a6381ee0.txt`.
 - **No thumb on glass has played it.** The bots say it can be crossed; the shared hand says how often a guessed thumb misses. Whether it is fun is Matt's to say.
