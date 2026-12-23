@@ -42,7 +42,7 @@ export const DOUBLE = 215;
 /** the hard leap over gray (px, Normal): two jumps, well timed (ENG-BOTS2's reading of 6-4 and 6-5) */
 export const LEAP = { across: 150, up: 77 } as const;
 /** how far over the water a heron's head goes, and the ledge she lifts him to; the great breath and its bank */
-export const HIGH = { heron: 226, ledge: 240, breath: 316, bank: 246, /** the ridge he climbs over, and the root the door stands on behind it */ ridge: 536, door: 68 } as const;
+export const HIGH = { heron: 226, ledge: 240, breath: 316, bank: 246, /** the ridge he climbs over, and the root the door stands on behind it */ ridge: 546, door: 68 } as const;
 /** her own body stands between her head and the bank (px) */
 const BODY = 120;
 /** the bar she stands on, and the one at the foot of a high bank (px): over DOUBLE under any ledge she lifts him to */
@@ -191,9 +191,10 @@ function lay63(s: Setting): { layout: DirectLayout; marks: Marks63 } {
   const a = x, hi = [bough(a + 66, a + 270, 146), bough(a + 270 + E(104), a + 374 + E(104), 250), bough(a + 374 + E(204), a + 478 + E(204), 350)];
   top = 84;
   // (this calf lies still: one that drifted off from a turtle gave a late thumb no moment to hop, ENG-BOTS2's slow children at x 6323, 12-23)
-  backs({ who: 'turtle', g: 90, hold: 2.5 }, { who: 'calf', g: 104 }, { who: 'turtle', g: 104, hold: 2.4 });
+  if (easy) x += 16; // (the high road over it keeps its place over the heron on both settings)
+  backs({ who: 'turtle', g: 104, hold: 2.5 }, { who: 'calf', g: 110 }, { who: 'turtle', g: 110, hold: 2.4 });
   top = 118;
-  heron(82, HIGH.heron, 280, HIGH.ledge, { flag: 90 });
+  heron(100, HIGH.heron, 280, HIGH.ledge, { flag: 90 });
   // (the road goes on over her ledge: he jumps off her head under it with room to spare, and from the ledge no double jump reaches it: only the road leads on)
   { const L = herons[herons.length - 1].ledge; hi.push(bough(L.x0 - 60, L.x0 + 44, 460), bough(L.x0 + 34 + E(160), L.x0 + 174 + E(160), 472, easy ? {} : { hung: undefined, crumble: true, planks: true }), bough(L.x0 + 154 + E(345), L.x0 + 324 + E(345), 502)); }
   b.petals.push(petal((hi[1].x0 + hi[1].x1) / 2, hi[1].up));
@@ -270,7 +271,7 @@ function lay63(s: Setting): { layout: DirectLayout; marks: Marks63 } {
   beat('9 five yawns');
   // (the way to the door turns him back once, over the water, in sight of them: up the step by the wall, back to the hung board (out of any jump from the bank: DOUBLE), and up. Whoever ran straight on was
   //  at the door before the calf had yawned, 12-23)
-  const over = bank(400, HIGH.bank, { flag: 90 }), step = bank(120, 318), back = bough(over.x0 + 196, over.x0 + 340, 464);
+  const over = bank(400, HIGH.bank, { flag: 90 }), step = bank(120, 330), back = bough(over.x0 + 216, over.x0 + 360, 464);
   b.petals.push(petal((back.x1 + step.x0) / 2, back.up, 60), petal((back.x1 + step.x1) / 2 + 20, HIGH.ridge, 50));
   say(over.x0, LINES_63.calf, { on: HERD_YAWNED });
   // (a ridge, down behind it, and the door on the last root of all, over clear water: never on a wall of earth; the lead, 12-23)
