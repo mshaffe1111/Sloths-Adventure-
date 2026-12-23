@@ -22,14 +22,14 @@ Picture: `three-halls.png` (real digs). CHECKED = I ran it today on t-eng-w7face
 - **E. A new end.** The brief ends beside a cheek. Below.
 
 ## The last 20 seconds: THE LAST FLOOR
-Up out of H2 he is on the last piece of the old hall, and it is cracked from end to end: six tiles over his own hole, each gone a breath after he treads, three of them with a petal. The seventh thing is not a tile. **It is his hand, buried, palm up** (ruled by the lead, 12-23; his face is kept for 7-9). He lands in it. **2.0 s:** the tiles go down behind him one by one, and the last petal with them; back for it, or not? Then it closes a little round him. There is no floor left, so the hand lifts him, up through the dust, petals on the way, out into gold light. The voice says IS as it rises. 7-7 begins in that light (it also mends the journey page's fault 10). He is moving, or being moved, to the last second. A hand has no face, and "plain stone never moves": so the fingers must be plain to see before he jumps, or it breaks the law.
+Up out of H2 he is on the last piece of the old hall, and it is cracked from end to end: six tiles over his own hole, each gone 1.1 s after he treads, as every crack in the world, three of them with a petal. The seventh thing is not a tile. **It is his hand, buried, palm up** (ruled by the lead, 12-23; his face is kept for 7-9). He lands in it. **2.0 s:** the tiles go down behind him one by one, and the last petal with them; back for it, or not? Then it closes a little round him. There is no floor left, so the hand lifts him, up through the dust, petals on the way, out into gold light. The voice says IS as it rises. 7-7 begins in that light (it also mends the journey page's fault 10). He is moving, or being moved, to the last second. A hand has no face, and "plain stone never moves": so the fingers must be plain to see before he jumps, or it breaks the law.
 
 ## The beats
 s = quick hand / child. Digs and hall 1 CHECKED (typical), the rest guesses; halls 2 and 3 as they stand today are about 32 with the wait. Tries = lost on Normal, child / grown-up, guesses.
 | # | x | s | tries | What he does | What he does with the two seconds |
 |---|---|---|---|---|---|
-| 1 | 0-900 | 10/14 | 0 | Long sound hall. Leans on the pillar. One cracked tile, then three, cellar 70 under | pillar: a petal lies ahead, he goes for it, it leans back behind him. Tile: he runs on, or rides it |
-| 2 | 900-1800 | 10/16 | 0.5/0 | Five cracked tiles, a gap of 150, cellar 300 with a ramp; or two ledges and over | runs: each is the way to the next |
+| 1 | 0-900 | 6/6 | 0 | **A long, sound, empty hall.** Nothing gives, nothing moves, nobody. His own steps, and under them, if you listen, small snores | he has none to wait for: the quiet after three mosses is the point |
+| 2 | - | - | - | OUT (ruled 12-23, 4:11 PM): five cracked tiles, the fifth level with something that goes under him, before he may dig. What follows moves up by 900 | |
 | 3 | 1800 | 18/50 | 0.3/0 | FLAG. First dig: one stone, two sleepers | holds the stone up; a tap calls the sleeper to him |
 | 4 | 1800-4680 | 25/28 | 0.2/0 | **HALL 1, DOWN.** It falls in the picture, then he goes down it. Petals only where he dug | watches. This once, it is the reward |
 | 5 | 4680-5580 | 14/20 | 1/0.3 | THE CLAW RUN: creep 200 under a clawed roof, drop to stone, a cracked tile under a roof | tile goes: he reaches up, and holds |
@@ -41,7 +41,7 @@ s = quick hand / child. Digs and hall 1 CHECKED (typical), the rest guesses; hal
 | 11 | 9660-12540 | 27/30 | 0.7/0.4 | **HALL 3, SAVE, THEN UP** the rise to H2, hand over hand | runs for the petals, then rides |
 | 12 | 12540-13300 | 20/22 | 0.5/0.2 | **THE LAST FLOOR,** the hand, up and out | back for the last petal |
 
-**In all** 3:08 for a quick hand, 5:00 for a child, before tries. **Tries 6.9 / 2.8** (brief: 6 / 2 to 3). Too long for a child? Beat 2 is the first to go: 7-1 has taught tiles.
+**In all** 2:54 for a quick hand, 4:36 for a child, before tries. **Tries 6.4 / 2.8** (brief: 6 / 2 to 3).
 
 ## Height line (px under the first hall's floor; the same level both ways up)
 ```
@@ -74,7 +74,6 @@ Upright he sees about 460 x 990 px: the drop he is in, seven rows, but one bay a
 | D: he may move in the breath; petals and heart on bays (the hall can hold them), and on the picture's top line | S-M |
 | E: the hand that waits, closes a little and lifts him, and the exit at its top | M |
 | Tiles over his own hole (cracked tiles: HAVE) | S |
-| The pillar that leans back, on the face stone | S |
 | The sleeper in its niche, picture only | S |
 | A tap calls a sleeper | S |
 | A level's test player that plays a picture, then the hall (both hands exist, not joined) | M |
@@ -86,6 +85,9 @@ A: yes, the fall happens in the carving first, and the last loose piece still go
 Played by touch since: `HAND.md`.
 
 **First grey blocks:** beats 3 and 4 with A, then 6 and 7 with B, side by side. If a child can't say the sentence after 3 and 4, or says "again?" at 7, stop there.
+
+## A crack is 1.1 s, a dug floor is 2.0 s, and nobody may mix them up (RULED by the lead, 12-23, 4:11 PM)
+Three levels teach his feet that a crack holds 1.1 s. So every crack in this level holds 1.1: the tiles in beats 5, 8 and 12, the roof he knocks on. **The floors he dug under himself keep their 2.0** (a bay alone takes 1.1 s to cross), **and so they never look like tiles:** a thin crust of earth that sags under him, with light through it. Where this page says "cracked floors" of hall 2, read "crust". The look is the change, not the time.
 
 ## Looking up, once, plainly (asked by the lead, 3:44 PM; for round 2 of the boss). RULED yes by the lead, 3:56 PM; ENG-W6LIGHTS builds the cracked kind
 The boss's hard thought is "the floor I stood on is my roof, and my hop broke it". He should have had it once, in peace. **THE ROOF HE KNOCKS ON** takes the place of the clawed roof in beat 8, right where hall 2 lets everybody out. It is laid, not dug, so everybody gets the same.

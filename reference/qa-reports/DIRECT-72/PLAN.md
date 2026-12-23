@@ -53,6 +53,8 @@ Kept: the small birds; the row of six sills; the great bird; her note, at the fo
 2. **Water out of a nose, green.** Every child will say it aloud. I think it is the best joke in the level, and we need not say a word. Is it all right for Matt? (SCOUT-W7: ask him with the picture, not in words. In words it is a joke about snot; in the picture it is a very big face that is sorry.)
 3. Sideways the shaft is a narrow strip with dark on both sides. More wall, or a look out into the garden? For the art, not for the page.
 
+**The three great faces** (ruled, 4:11 PM): one family of their own, broad, mossy, a cold in the nose. Nobody may take them for the great face asleep in the tree: "THAT'S THE FACE!" belongs to 7-9.
+
 ## Pieces (ENG-W6LEAF has the list and has said none is too big)
 | Piece | First needed | State |
 |---|---|---|

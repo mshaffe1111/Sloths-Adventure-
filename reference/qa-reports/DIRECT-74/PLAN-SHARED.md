@@ -16,7 +16,7 @@ Matt has picked the game, not yet the idea (`w7-ideas.md`, t-w7-scout: Lean for 
 |---|---|---|
 | **The hall** | 6* | The sign: THE WAY UP. Under it a carving, worn: a round cheerful doorkeeper, arms up, somebody very small on his hat, reaching for the sky. **It is the whole level, told before it starts,** and nobody says so. The floor gives way |
 | **His slide** | 113 | Whole, as he made it, with its own lines. One thing added at the very end: the light he slides toward blinks. **It is an eye** |
-| **He lands on it** | 8* | On top of something round. It opens the other eye. He trots because it rolls. He leans; its eyes go there at once; nothing happens; a breath; it goes. FLAG, a heart |
+| **He lands on it** | 8* | On top of something round. FLAG, a heart. It opens the other eye, and shuts it again: **it sleeps until he leans** (ruled). The only rest in three minutes, and as long as he likes. He leans; its eyes go there at once; nothing happens; a breath; it goes, and he has to trot |
 | **Ride 1** | 22 | 8 floors. Lamps. One bar that hangs so that the head goes under it and he doesn't: he hops |
 | **Ride 2** | 22 | what the idea brings. FLAG |
 | **Ride 3, HARD** | 17* | what the idea brings, two things at once: the lean for down there, the hop for here |
@@ -33,7 +33,7 @@ The last floor has no lamps, only daylight from very high up, and in it a stone 
 1. A breath. It stands up, slowly, with him on its hat. (1.5 s without a thumb.)
 2. **He treads on its brow, and a breath later the arms go up.** He uses the breath: brow, ear, on to the hand as it passes. *His* hop, not a lift.
 3. From the hand the last bit is his own: the broken edge of the floor he fell through, two hops, a dead root, the sky. Noon. THE
-4. He looks back down the hole. It is waving. Late.
+4. He looks back down the hole. It sits there with its hands on its knees, and is asleep (ruled: in 7-5 three mosses go up late, and that must be the first).
 So it is not the bird (it flies him) and not the hand in 7-6 (it lifts him): **this one only holds up its arms, and he climbs.** And not the Golem: another stone, another colour, round, cheerful, and it sits down again.
 
 ## What fills it, and what my page says about each
@@ -53,7 +53,10 @@ So it is not the bird (it flies him) and not the hand in 7-6 (it lifts him): **t
 | 5 | A test player that leans a floor ahead | `late/hands.mjs` is the pattern | with 2. S-M |
 Head, lamps, bars, doorkeeper: ART after 2 is green, not before.
 
-## Please rule, or ask Matt
+## Ruled by the lead, 12-23, 4:05 and 4:11 PM
+The head keeps the lean for the next floor, in all three ideas. The flag at 82 s: yes. His slide stays whole, then the ride; Matt is told it makes three and a half minutes and may say cut. So rides 1 to 3 may not repeat, and ride 1 may be 6 floors. The head sleeps until he leans; the doorkeeper is asleep at the end. ENG-W6BASKET builds the first proof.
+
+## What I had asked
 1. **Matt's, one question:** "Your slide is 1 minute 50. With the stone head after it, 7-4 is about three and a half minutes. Which do you want?" **(a) All of it, slide and ride** (what I'd do: it is his, and 7-6 is 3:08 too). (b) The slide's first 50 seconds, statues, planks and gaps, then the head: 2:26. (c) All of the slide and a short ride: 3:05.
 2. The flag at 82 s in the slide: yes or no?
 3. Finding 2 as the rule for the head in all three ideas?

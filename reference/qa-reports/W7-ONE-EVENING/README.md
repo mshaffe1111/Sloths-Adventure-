@@ -49,5 +49,8 @@ Cracked tiles: five of 7-1's ten beats, eight of 7-2's fifteen storeys, a gap in
 ## What does not wear off, and should not be touched
 Eyes opening *there* when he treads *here*: in 7-1, 7-2 and 7-3, always meaning the same, and each time he gets more out of it. The nose: once as a surprise, once as a choice, once as the way through. That his own digging is what falls. And that nobody in all six levels is ever angry with him.
 
-## To rule
+## RULED by the lead, 12-23, 4:11 PM: yes, all four, and number 5
+DIRECT-54 has made 1 better: the wrong chair comes out in its own column, only in the wrong row; three choices a flight; no hurry.
+
+## What I had asked
 **1:** 7-3's last climb remembers and does not hurry (with DIRECT-54). **2:** the joke once, in 7-1; the doorkeeper asleep. **3:** 7-6 without beats 1 and 2; a crack is 1.1 s everywhere, and dug floors look like earth. **4:** the head sleeps until he leans.
