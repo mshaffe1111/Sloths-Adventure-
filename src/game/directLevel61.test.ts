@@ -70,8 +70,8 @@ test('THE FLOOR BREAKS: the ledge he drops from is out of any jump back, the gat
   for (const s of SETTINGS) {
     const M = MARKS_61[s], F = all(s, 'floors'), gray = all(s, 'water').filter((w) => w.kind === 'gray' && w.x0 < M.walk[0]);
     assert.ok(gray.length >= 5, `${s}: gray before the boards`);
-    // (the clear water of the first seconds is knee deep, and far behind him: he never swims before the fall, so his surprise is whole)
-    for (const w of all(s, 'water').filter((w) => w.kind === 'clear' && w.x0 < M.walk[0])) assert.ok(w.bed - w.y <= 60 && F.some((f) => f.x0 <= w.x0 && f.x1 >= w.x1 && f.y === SEA + 40) && w.x1 < M.walk[0] - 3500, `${s}: the clear water at ${w.x0}`);
+    // (the clear water of the first seconds has a sunken limb right across it, knee deep: he wades, and it is far behind him: he never swims before the fall, so his surprise is whole)
+    for (const w of all(s, 'water').filter((w) => w.kind === 'clear' && w.x0 < M.walk[0])) assert.ok(F.some((f) => f.x0 <= w.x0 && f.x1 >= w.x1 && f.y === SEA + 40) && w.x1 < M.walk[0] - 3500, `${s}: the clear water at ${w.x0}`);
     assert.ok(all(s, 'water').reduce((a, w) => (w.x0 < a.x0 ? w : a)).kind === 'clear', `${s}: clear is the first water he meets`);
     assert.ok(F.some((f) => f.x1 === M.walk[0] && SEA - f.y === WALK.ledge), `${s}: the ledge ends where the boards begin`);
     // (his first two seconds in it are his alone: from under the gate at a swim, 300 px a second)
@@ -111,8 +111,9 @@ test('the crux: a flag right before it, six stumps, one otter past the second an
     assert.ok(all(s, 'flags').some((f) => f.x === C.flag && C.roots[0].x0 - f.x < 285 * 2), 'under two seconds from the flag');
     assert.ok(C.flag / L(s).width > 0.66, 'in the last third');
     if (s === 'normal') {
-      const t = ringsTimes(row, false), hop = C.gaps[5] + 60 - (C.roots[3].x1 - 40), stand = (C.roots[3].x0 + C.roots[3].x1) / 2;
-      assert.ok(C.gaps[5] - stand < PORTRAIT_VIEW_W * 0.75, `from 4 he sees the water past 5 (${C.gaps[5] - stand} px)`);
+      const t = ringsTimes(row, false), hop = C.gaps[5] + 60 - (C.roots[3].x1 - 40), stand = C.roots[3].x1 - 14;
+      // (at rest an upright phone shows 0.7 of its width ahead of him: cameraFollow.ts FRAME.back)
+      assert.ok(C.gaps[5] + 20 - stand < PORTRAIT_VIEW_W * 0.7, `from 4 he sees the water past 5 (${C.gaps[5] - stand} px)`);
       assert.ok(t.every - t.up > hop / 285 + 0.6, `from the moment it is gone he has ${(t.every - t.up).toFixed(1)} s for a way of ${(hop / 285).toFixed(1)} s`);
       assert.ok((row.from ?? SEE) > C.gaps[2] - C.flag + 60, 'and both are going round already as he stands at the flag');
     }
@@ -122,7 +123,7 @@ test('the crux: a flag right before it, six stumps, one otter past the second an
 test('nothing hangs in the air: every high bough stands on stilts that reach the earth or the water under it, the boards on none', () => {
   for (const s of SETTINGS) {
     const F = all(s, 'floors'), posts = all(s, 'water').flatMap((w) => w.dress ?? []).filter((d) => d.n === 'stilt');
-    for (const f of F.filter((q) => q.thin === 24)) {
+    for (const f of F.filter((q) => q.thin === 24 && q.y < SEA)) {
       const own = posts.filter((d) => d.x > f.x0 && d.x < f.x1 && Math.abs(d.b - f.y - 14) < 1);
       if (f.crumble) { assert.equal(own.length, 0, `the boards at ${f.x0}`); continue; }
       assert.ok(own.length >= 2, `${s}: the bough at ${f.x0} has ${own.length} stilts`);
@@ -133,7 +134,7 @@ test('nothing hangs in the air: every high bough stands on stilts that reach the
 
 test('Easy is never harder in any number: narrower gaps, wider stumps, no more otters, a heart by every flag; nothing removed that tells the idea', () => {
   const [n, e] = [EASE.normal, EASE.easy];
-  assert.ok(e.g < n.g && e.stump > n.stump && e.crux.g < n.crux.g && e.crux.w > n.crux.w && e.mud < n.mud);
+  assert.ok(e.g < n.g && e.stump > n.stump && e.crux.g.every((g, i) => g < n.crux.g[i]) && e.crux.w > n.crux.w && e.mud < n.mud);
   assert.deepEqual(L('easy').beats.map((b) => b.name), L('normal').beats.map((b) => b.name));
   assert.equal(all('easy', 'rings').length, all('normal', 'rings').length);
   assert.ok(all('easy', 'hearts').length >= all('easy', 'flags').length);

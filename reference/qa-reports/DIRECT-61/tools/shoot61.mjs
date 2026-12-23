@@ -45,6 +45,8 @@ const SCENES = {
       ['4-stairs', async (n) => go(n, b('4') + 200, 40, 100, 1400)], ['4-top', async (n) => go(n, f4 + 100, 712, 100)],
       ['5-boards', async (n) => go(n, W + 60, 485, 200)],
       ['5-fall', async (n) => { await h.stand(W - 60, SEA - 712, 500); await h.key('ArrowRight', 500); await h.shot(n + '0'); await h.key('ArrowRight', 1500); await h.shot(n + '1'); await h.step(300); await h.shot(n + '2'); await h.step(500); await h.shot(n + '3'); await h.step(700); await h.shot(n + '4'); await h.step(1000); await h.shot(n + '5'); }],
+      // (THE DROP, eight pictures half a second apart, from the ledge on, his thumb on the way)
+      ['drop', async (n) => { await h.stand(W - 90, SEA - 712, 700); await h.page.keyboard.down('ArrowRight'); for (let i = 1; i <= 8; i++) { await h.step(500); await h.shot(`${n}-${i}`); if (i === 5) await h.page.keyboard.up('ArrowRight'); } }],
       ['5-pool', async (n) => swim(n, 6950 - 5540 + W, 60)], ['5-arch', async (n) => swim(n, 7300 - 5540 + W, 120)], ['5-deep', async (n) => swim(n, 9000 - 5540 + W, 150)], ['5-root', async (n) => swim(n, 9300 - 5540 + W, 40)],
       ['6a-stair', async (n) => go(n, f6 - 40, 50, 60, 900)], ['6a-mid', async (n) => go(n, beat('6a').floors[2].x0 + 60, 185, 0, 1300)], ['6a-hollow', async (n) => go(n, M.softWall.x - 200, 40, 200)],
       ['6b-sat', async (n) => go(n, M.sat.x0 - 260, 24, 0, 1200)], ['6c-fork', async (n) => go(n, beat('6c').floors[0].x1 - 160, 60, 200, 500)], ['6c-high', async (n) => go(n, beat('6c').floors[2].x0 + 60, 215, 0, 900)],

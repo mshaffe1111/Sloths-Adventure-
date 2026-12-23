@@ -58,10 +58,19 @@ const arch = (x: number, flip = false) => ({ n: 'root-arch' as const, x, b: SEA 
 const bars = (x: number): Floor[] => [-170, 170].map((d) => ({ x0: x + d - 62, x1: x + d + 62, y: SEA + 112 }));
 /** THE STILTS that hold every high bough up, from its underside down to whatever stands under it, earth or water: nothing hangs in the air (the
  *  boards have none, at a glance: that is how they differ) */
-const stilts = (floors: readonly Floor[]) => floors.filter((f) => f.thin === 24 && !f.crumble).flatMap((f) => (f.x1 - f.x0 > 260 ? [0.12, 0.5, 0.88] : [0.24, 0.76]).map((k, i) => {
+const stilts = (floors: readonly Floor[]) => floors.filter((f) => f.thin === 24 && !f.crumble && f.y < SEA).flatMap((f) => (f.x1 - f.x0 > 260 ? [0.12, 0.5, 0.88] : [0.24, 0.76]).map((k, i) => {
   const x = Math.round(f.x0 + (f.x1 - f.x0) * k), under = floors.filter((q) => !q.thin && q.y > f.y + 24 && q.y < SEA && x > q.x0 - 10 && x < q.x1 + 10).map((q) => q.y);
   return { n: 'stilt' as const, x, b: f.y + 14, w: 16, foot: under.length ? Math.min(...under) + 6 : SEA + 26, v: (i % 2) as 0 | 1 };
 }));
+/** THE PLACES, so that every stretch can be named from one still (the lead, 12-23): pictures behind him, nothing in them touches him */
+type Pic = NonNullable<NonNullable<Beat['water']>[number]['dress']>[number];
+/** a braided root as wide as `w`, its feet in the water (or `foot` px over it) */
+const braid = (x: number, w: number, foot = -26, flip = false): Pic => ({ n: 'root-arch', x: Math.round(x), b: up(foot), w, flip });
+const reeds = (x: number, w: number, foot = -8, flip = false): Pic => ({ n: 'cattails', x: Math.round(x), b: up(foot), w, flip });
+const pic = (n: 'mooring-post', x: number, u: number, w: number, flip = false): Pic => ({ n, x: Math.round(x), b: up(u), w, flip });
+/** a post of the old boathouse from `u` over the water down into it, and a rope from one height to another */
+const post = (x: number, u: number, w = 20): Pic => ({ n: 'stilt', x: Math.round(x), b: up(u), w, foot: SEA + 26 });
+const rope = (x: number, top: number, low: number): Pic => ({ n: 'rope', x: Math.round(x), b: up(low), w: 8, top: up(top) });
 /** (THE RHYTHM: a row's first one starts as he comes and he is past before it is up; `turn` brings the later ones up as a thumb that only runs on gets
  *  there, and a second of rings before that tells whoever looks. Laid evenly, a kid who never looked lost no more than one who did: the bots, 12-23) */
 /** `n` roots `w` wide from x on, a gap `g` before each and after the last */
@@ -70,16 +79,23 @@ const row = (x: number, n: number, w: number, g: number, u: number): { roots: Ro
   gaps: Array.from({ length: n + 1 }, (_, i) => Math.round(x + g / 2 + i * (w + g))), end: x + n * (w + g) + g,
 });
 
+/** roots `w` wide with these gaps between them, one before the first and one after the last */
+const uneven = (x: number, w: number, gs: readonly number[], u: number): { roots: Root[]; gaps: number[]; end: number } => {
+  const roots: Root[] = [], gaps: number[] = [];
+  let p = x;
+  gs.forEach((g, i) => { gaps.push(Math.round(p + g / 2)); p += g; if (i < gs.length - 1) { roots.push({ x0: p, x1: p + w, up: u }); p += w; } });
+  return { roots, gaps, end: p };
+};
 /** the numbers the two settings differ in */
 export const EASE = {
-  normal: { g: 132, stump: 106, crux: { w: 94, g: 116 }, mud: 168 },
-  easy: { g: 72, stump: 140, crux: { w: 132, g: 72 }, mud: 120 },
+  normal: { g: 146, stump: 106, crux: { w: 90, g: [100, 110, 146, 150, 124, 108, 152], every: 3 }, mud: 168 },
+  easy: { g: 72, stump: 140, crux: { w: 132, g: [72, 72, 72, 72, 72, 72, 72], every: 3.4 }, mud: 120 },
 } as const;
 /** the boards of the fall: how long and how high they are (485: an upright phone shows about 430 under his feet, so nothing of the clear water); the ledge he drops onto them from,
  *  227 over them: whoever hears them creak and turns back cannot hop up again (a kid did, and stood over the hole: the bots, 12-23); the gate behind them, its top and its foot over the water */
 export const WALK = { long: 740, up: 485, ledge: 712, gate: { w: 300, top: 980, foot: 70 } } as const;
 
-export interface Marks61 { /** the lunch bell rings and the birds stop (ENG-W6MUD) */ bell: number; /** the soft wall of the brave way (ENG-W6MUD): the hollow's far face */ softWall: Pt; /** the stump the otter lands on (ENG-W6BASKET) */ sat: Root; /** the crux: the flag, its stumps and its gaps */ crux: { flag: number; roots: Root[]; gaps: number[]; end: number }; pools: Array<[number, number]>; /** the boards of the fall */ walk: [number, number]; second: [number, number]; exit: number }
+export interface Marks61 { /** the soft wall of the brave way, its middle */ softWall: Pt; /** the stump the otter lands on (ENG-W6BASKET) */ sat: Root; /** the crux: the flag, its stumps and its gaps */ crux: { flag: number; roots: Root[]; gaps: number[]; end: number }; pools: Array<[number, number]>; /** the boards of the fall */ walk: [number, number]; second: [number, number]; exit: number }
 
 function lay61(s: Setting): { layout: DirectLayout; marks: Marks61 } {
   const easy = s === 'easy', E = EASE[s], g = E.g;
@@ -92,16 +108,17 @@ function lay61(s: Setting): { layout: DirectLayout; marks: Marks61 } {
   };
   const dot = (x: number, text: string, more: Partial<Say> = {}): Say => ({ x, text, story: 'Dot', ...more });
 
-  // 1 THE GATE. CLEAR WATER BEFORE ANY GRAY, on the only road: knee deep, fish, light, a petal in it, in and out as he likes (the lead, 12-23: "blue is
+  // 1 THE GATE. CLEAR WATER BEFORE ANY GRAY, on the only road: a sunken limb across it, knee deep, fish and sand far under it, in and out as he likes (the lead, 12-23: "blue is
   //   fine" before "gray is not", without a word). He wades here and never swims: his surprise is kept for the fall. Then up the root steps, and
   //   the high root starts with two gaps over more of it: a miss is a splash
-  const KNEE = SEA + 40, clear = (x0: number, x1: number, fish: number, petals: Array<[number, number]>) => ({ kind: 'clear' as const, x0, x1, y: SEA, bed: SEA + 60, fish, petals });
-  const knee = (x0: number, x1: number): Floor => ({ x0, x1, y: KNEE });
+  const KNEE = SEA + 40, DEEP = SEA + 230, clear = (x0: number, x1: number, fish: number, petals: Array<[number, number]>) => ({ kind: 'clear' as const, x0, x1, y: SEA, bed: DEEP, fish, petals });
+  const knee = (x0: number, x1: number): Floor[] => [{ ...bough(x0, x1, SEA - KNEE) }, { x0, x1, y: DEEP }];
   const high = [bough(1270, 1480, 150), bough(1590, 1790, 150), bough(1900, 2600, 150), bough(2600, 3140, 137)];
   beat('1 the gate', 0, 2100, {
-    floors: [ground(0, 340, 60), knee(340, 830), ground(830, 1090, 60), ground(1090, 1270, 137), knee(1270, 1840), ground(1840, 2100, 60), ...high.slice(0, 3)],
+    floors: [ground(0, 340, 60), ...knee(340, 830), ground(830, 1090, 60), ground(1090, 1270, 137), ...knee(1270, 1840), ground(1840, 2100, 60), ...high.slice(0, 3)],
     water: [clear(340, 830, 4, [[600, SEA + 4]]), clear(1270, 1840, 4, [[1535, SEA + 4], [1680, SEA + 4]])],
-    says: [dot(300, LINES_61.bell)],
+    bell: { x: 240, side: 1, birds: true },
+    says: [dot(300, LINES_61.bell, { passX: 860 })],
     petals: [petal(900, 60), petal(1080, 60, 90), petal(1180, 137), ...hop(1480, 1590, 150, 150), ...hop(1790, 1900, 150, 150), petal(1960, 60)],
   });
   // 2 THE HIGH ROOT, one long safe limb, low enough that a phone held sideways shows the water under it: the first otter comes up right under his feet
@@ -135,6 +152,8 @@ function lay61(s: Setting): { layout: DirectLayout; marks: Marks61 } {
   //   The first two seconds in the water are his alone: no petal and no card before the first curve but the swim's own, which waits on a thumb that does nothing
   const gx = W1, P1 = P0 + 7000, D = P0 - 5440;
   beat('5 the floor breaks', P0, P1, {
+    // (the music sinks away as he steps off the ledge: the creak is all there is to hear; it is back once he swims)
+    quiet: [{ x0: P0 - 40, x1: W1 - 40 }],
     floors: [boards(W0, W1, WALK.up), { ...ground(gx, gx + WALK.gate.w, WALK.gate.top), thin: WALK.gate.top - WALK.gate.foot }, bed(P0, P1), { x0: P0, x1: P0 + 64, y: SEA + 28 }, ...bars(7560 + D), ...bars(10250 + D), ...bars(11760 + D)],
     water: [{
       kind: 'clear', x0: P0, x1: P1, y: SEA, bed: BED, fish: 9, roots: [{ x0: 8420 + D, x1: 8600 + D, up: 18 }],
@@ -159,23 +178,24 @@ function lay61(s: Setting): { layout: DirectLayout; marks: Marks61 } {
   const lows = r6.roots.map((q) => ({ ...q, x0: q.x0 + low6, x1: q.x1 - low6 })), e6 = r6.end, wall6 = e6 + 330;
   beat('6a the big stair', P1, wall6 + 260, {
     floors: [ground(P1, a6, 50), ...r6.roots.map((q, i) => bough(q.x0, q.x1, H6[i])), ground(e6, wall6, 40), ground(wall6, wall6 + 260, 110), bough(e6, wall6 + 10, 186), bough(wall6 + 90, wall6 + 250, 230)],
-    flags: [at(P1 + 262, 50)], hearts: [at(wall6 - 70, 40)], water: [gray(a6, e6, lows)],
+    flags: [at(P1 + 262, 50), at(wall6 + 50, 110)], // THE BRAVE WAY's soft wall, across the low road: whoever keeps on running digs it, three scoops; somebody's lunch is in it
+    digs: [{ id: 'lunch', kind: 'wall', x0: wall6 - 190, x1: wall6 - 100, top: up(162), floor: up(40), holds: 'lunch' }], water: [gray(a6, e6, lows)],
     rings: [{ at: [r6.gaps[1], r6.gaps[3]], turn: 0.9, up: 'otter', high: easy ? 235 : 255 }, { at: [r6.gaps[2], r6.gaps[4]], turn: 0.9, up: 'otter', high: easy ? 235 : 255 }],
-    petals: [...r6.roots.map((q, i) => petal((q.x0 + q.x1) / 2, H6[i])), ...lows.slice(1, 3).map((q) => petal((q.x0 + q.x1) / 2, 22)), petal(e6 + 90, 40), petal(e6 + 150, 186), petal(wall6 + 170, 230)],
+    petals: [...r6.roots.map((q, i) => petal((q.x0 + q.x1) / 2, H6[i])), ...lows.slice(1, 3).map((q) => petal((q.x0 + q.x1) / 2, 22)), petal(e6 + 60, 40), petal(e6 + 150, 186), petal(wall6 + 170, 230)],
   });
   // 6b THE OTTER WHO SAT (ENG-W6BASKET lands it on the third stump; until then an otter comes up beside it like any other)
   const b6 = wall6 + 260, s6 = b6 + 230, q6 = row(s6, 5, E.stump, g + 4, 24);
   beat('6b the otter who sat', b6, q6.end, {
-    floors: [ground(b6, s6, 60)], flags: [at(b6 + 50, 60)], water: [gray(s6, q6.end, q6.roots)], rings: [{ at: [q6.gaps[1], q6.gaps[3]], turn: 0.6, up: 'otter' }, { at: q6.gaps[5], up: 'fish' }],
+    floors: [ground(b6, s6, 60)], water: [gray(s6, q6.end, q6.roots)], rings: [{ at: [q6.gaps[1], q6.gaps[3]], turn: 0.6, up: 'otter' }, { at: q6.gaps[5], up: 'fish' }],
     petals: [0, 2, 4].map((i) => petal(q6.gaps[i], 24, 104)),
   });
   // 6c TWO ROADS: low roots with otters, or up the step and over by the boughs, where a miss falls through to the gray
-  const c6 = q6.end + 280, l6 = row(c6, 5, 100, g + 6, 20), f6 = l6.end, up6 = [bough(c6 + 20, c6 + 150, 145), bough(c6 + 280, c6 + 410, 215), bough(c6 + 550, c6 + 680, 240), bough(c6 + 820, f6 + 160, 205)], g6 = easy ? 72 : 92;
+  const c6 = q6.end + 280, l6 = row(c6, 5, 100, g + 6, 20), f6 = l6.end, up6 = [bough(c6 + 20, c6 + 150, 145), bough(c6 + 280, c6 + 410, 215), bough(c6 + 550, c6 + 680, 240), bough(c6 + 820, f6 + 160, 205), bough(c6 + 180, c6 + 1070, 424)], g6 = easy ? 72 : 92;
   beat('6c two roads', q6.end, f6 + 900, {
     floors: [ground(q6.end, c6, 60), ...up6, ground(f6, f6 + 260, 50), ground(f6 + 260 + g6, f6 + 560, 125), ground(f6 + 560 + g6, f6 + 900, 200), bough(f6 + 300, f6 + 420, 262), bough(f6 + 520, f6 + 660, 300)],
     water: [gray(c6, f6, l6.roots), gray(f6 + 260, f6 + 260 + g6), gray(f6 + 560, f6 + 560 + g6)],
-    rings: [{ at: [l6.gaps[1], l6.gaps[3], l6.gaps[5]], turn: 1.1, up: 'otter' }, { at: f6 + 560 + g6 / 2, up: 'fish' }], flags: [at(q6.end + 140, 60), at(f6 + 790, 200)],
-    petals: [petal(c6 + 85, 145), petal(c6 + (easy ? 350 : 396), 215), petal(c6 + 615, 240), petal(c6 + 940, 205), petal(f6 + 130, 50), petal(f6 + 440, 125), petal(f6 + 360, 262), petal(f6 + 590, 300)],
+    rings: [{ at: [l6.gaps[1], l6.gaps[3], l6.gaps[5]], turn: 1.1, up: 'otter' }, { at: f6 + 560 + g6 / 2, up: 'fish' }], flags: [at(q6.end + 140, 60), at(f6 + 730, 200)],
+    petals: [petal(c6 + 85, 145), petal(c6 + 940, 205), petal(f6 + 440, 125), petal(f6 + 360, 262), petal(f6 + 590, 300)],
   });
   // 7 BOARDS AGAIN, over water he can see to the bottom of: stand still and drop in, or run on along the bough and dive off its end. Then the mud
   const w7 = f6 + 900, e7 = w7 + 2900, m7 = w7 + 1130, b7: [number, number] = [w7 + 100, w7 + 460];
@@ -187,20 +207,21 @@ function lay61(s: Setting): { layout: DirectLayout; marks: Marks61 } {
     says: [dot(m7 + 20, LINES_61.mud, { passX: m7 + 420 })], petals: [petal(b7[1] + 280, 200)],
   });
   // 8 THE CRUX. In by two roads; the flag; six stumps and two otters, turn about: one in the gap past 2, one past 5, and 5 is one of the boards
-  const i8 = row(e7 + 240, 5, 110, g, 22), k8 = i8.end, C = k8 + 330, x8 = row(C, 6, E.crux.w, E.crux.g, 24), five = x8.roots[4];
+  const i8 = row(e7 + 240, 5, 110, g, 22), k8 = i8.end, C = k8 + 330, x8 = uneven(C, E.crux.w, E.crux.g, 24), five = x8.roots[4];
   // (the sixth is broad: whoever waited on 5 till it broke leaps in a fright, twice, and came down past a narrow one: the bots, 12-23)
   const BROAD = 70;
   x8.roots[5].x1 += BROAD; x8.gaps[6] += BROAD; x8.end += BROAD;
   const up8 = [bough(e7 + 270, e7 + 390, 150), bough(e7 + 520, e7 + 640, 205), bough(e7 + 770, e7 + 900, 230), bough(e7 + 1040, k8 + 200, 190)];
   beat('8a the way in', e7, k8, {
     floors: [ground(e7, e7 + 240, 60), ...up8],
-    water: [gray(e7 + 240, k8, i8.roots)], rings: [{ at: [i8.gaps[1], i8.gaps[3], i8.gaps[4]], turn: 1, up: 'fish' }], petals: [petal(e7 + 110, 60), petal(e7 + 330, 150), petal(e7 + (easy ? 580 : 628), 205), petal(e7 + 888, 230), petal(k8 + 60, 190)],
+    water: [gray(e7 + 240, k8, i8.roots)], rings: [{ at: [i8.gaps[1], i8.gaps[3], i8.gaps[4]], turn: 1, up: 'fish' }], petals: [petal(e7 + 110, 60), petal(e7 + 330, 150), petal(e7 + 888, 230), petal(k8 + 60, 190)],
   });
   beat('8b the crux', k8, x8.end, {
-    floors: [ground(k8, C, 60), ...(easy ? [] : [boards(five.x0, five.x1, 24)])], flags: [at(C - 100, 60)], hearts: easy ? [] : [at(k8 + 90, 60)],
+    floors: [ground(k8, C, 60), ...(easy ? [] : [boards(five.x0, five.x1, 24)])], flags: [at(C - 44, 60)], hearts: easy ? [] : [at(k8 + 90, 60)],
     water: [gray(C, x8.end, easy ? x8.roots : x8.roots.filter((q) => q !== five))],
-    rings: [{ at: easy ? x8.gaps[2] : [x8.gaps[2], x8.gaps[5]], up: 'otter', every: 3.2, from: 700 } as RingsRow],
-    shows: [{ ...at(C - 100, 60), to: at((x8.roots[3].x0 + x8.roots[3].x1) / 2, 24) }],
+    rings: [{ at: easy ? x8.gaps[2] : [x8.gaps[2], x8.gaps[5]], up: 'otter', every: E.crux.every, turn: E.crux.every * 0.55, from: 700 } as RingsRow],
+    // (held upright the picture goes along the row once and back: both otters, before he sets off)
+    lookAlong: [{ at: C - 44, floor: up(60), path: [[C + 400, up(120)], [C + 940, up(120)]], speed: 760 }],
     petals: [0, 1, 3, 4, 6].map((i) => petal(x8.gaps[i], 24, 104)),
   });
   // 9 THE LAST STAIR, easy: over two last gaps of gray, a high way and a low one, then up to where all of it lies flat under him
@@ -211,6 +232,15 @@ function lay61(s: Setting): { layout: DirectLayout; marks: Marks61 } {
     water: [gray(z + 260, z + 260 + g9), gray(z + 460 + g9, z + 460 + 2 * g9)], flags: [at(y9 - 100, 225)], says: [dot(end - 440, LINES_61.feet)],
     petals: [petal(z + 130, 60), petal(z + 360 + g9, 140), petal(y9 + 275, 300), petal(y9 + 530, 350), petal(y9 + 795, 330), petal(y9 + 400, 40), petal(y9 + 1060, 420), petal(y9 + 1310, 480), petal(y9 + 990, 225)],
   });
+  // THE PLACES. The gate; THE ROOT MAZE (6a: braided roots crossing over and under him, moss hanging in them); the reeds (6b); the old boathouse (6c: its
+  // posts and roof beam still stand, its ropes hang); the great root he goes under (8a); the bare water of the crux, and nothing in it
+  const put = (name: string, ...pics: Pic[]) => { const w = beats.find((b) => b.name.startsWith(name))!.water![0] as { dress?: readonly Pic[] }; w.dress = [...(w.dress ?? []), ...pics]; };
+  put('1', braid(230, 600, 36), reeds(396, 110, -30), reeds(790, 100, -30, true), reeds(1318, 90, -30), reeds(1790, 100, -30, true));
+  put('2', reeds(2150, 120), reeds(3090, 130, -8, true));
+  put('6a', ...r6.gaps.slice(0, 5).map((x, i) => braid(x + 40, i % 2 ? 640 : 520, -26, i % 2 === 1)));
+  put('6b', ...q6.gaps.flatMap((x, i) => [reeds(x - 34, 118 + (i % 3) * 16, -10, i % 2 === 0), ...(i % 2 ? [reeds(x + 60, 96, -10)] : [])]));
+  put('6c', post(c6 + 200, 420), post(c6 + 480, 420), post(c6 + 760, 420), post(c6 + 1040, 420), rope(c6 + 260, 400, 300), rope(c6 + 700, 400, 270), rope(c6 + 980, 400, 310), pic('mooring-post', c6 - 60, 60, 74), pic('mooring-post', f6 + 60, 50, 74, true));
+  put('8a', braid(e7 + 470, 700), braid(e7 + 930, 760, -26, true));
   // (each beat's stilts on the water nearest it: a water row's dress is drawn wherever it stands)
   const every = beats.flatMap((b) => b.floors ?? []);
   for (const b of beats) {
@@ -219,7 +249,7 @@ function lay61(s: Setting): { layout: DirectLayout; marks: Marks61 } {
   }
   return {
     layout: { width: end, height: 2300, spawn: at(160, 60), exit: at(end - 170, 400), beats },
-    marks: { bell: 240, softWall: at(wall6, 40), sat: q6.roots[2], crux: { flag: C - 100, roots: x8.roots, gaps: x8.gaps, end: x8.end }, pools: [[P0, P1], [w7, e7]], walk: [W0, W1], second: b7, exit: end - 170 },
+    marks: { softWall: at(wall6 - 145, 40), sat: q6.roots[2], crux: { flag: C - 44, roots: x8.roots, gaps: x8.gaps, end: x8.end }, pools: [[P0, P1], [w7, e7]], walk: [W0, W1], second: b7, exit: end - 170 },
   };
 }
 export const build61 = (s: Setting): DirectLayout => lay61(s).layout;
