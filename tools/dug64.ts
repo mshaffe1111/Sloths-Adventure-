@@ -1,0 +1,10 @@
+import '../src/game/headlessDom.ts';
+import { castRun } from './inspect/castBots.ts';
+import { RealPlay } from '../src/game/realPlay.ts';
+import { layDirect } from '../src/game/direct/lay.ts';
+import { build64, Y64 } from '../src/game/direct/level64.ts';
+import { levelConfig } from '../src/game/realPlay.ts';
+import { tideWay } from './inspect/tideWay.ts';
+const w = tideWay(layDirect(levelConfig('6-4'), build64('normal'), 'normal') as any); console.log('planned near the two walls:', w.pts.filter((p) => p.x > 12050 && p.x < 13300).filter((_, i) => i % 9 === 0).map((p) => `${Math.round(p.x)},${Math.round(Y64.bed - p.y)}${p.swim ? 'w' : ''}`).join(' '));
+let sim: any; const f0 = (RealPlay.prototype as any).frame; (RealPlay.prototype as any).frame = function (pad: any) { sim = this; f0.call(this, pad); };
+const r = castRun('adult', 'normal', '6-4', 1, 'touch') as any; console.log(r.end, Math.round(r.time), 'rescues', r.rescues, 'dug', sim.e.moments.filter((m: string) => m.startsWith('open:')).join(' '));
