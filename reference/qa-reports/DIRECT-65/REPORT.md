@@ -1,8 +1,39 @@
 # DIRECT-65: 6-5 "The Spear", two in one basket
 
-**State now: ROUND 2, below. Round 1's state, 12-23, 1:17 PM:** the lead played it to the door on 86d7ca210 and ACCEPTED it as a play. His six points are laid, and his harder crux after them (4c37d7bdb).
-**Next step of round 1, overtaken by round 2:** ENG-W6A's fourth push (2:30 PM): merge it, look at the post stands (seams, square feet) and the light otter in this level, then the long bars ONCE on that head: the whole suite, 40 seeds both settings, lock, drawcheck, frame time against 4-3, the hand.
-**The first line of rafts (the lead, 1:16 PM):** four, not five, and the spear ahead is met there first, kindly. **How hard, settled:** ENG-BOTS2 read 4c37d7bdb as 0.3 / 0.7 / 2.4 tries (sure, ordinary, child); the lead ACCEPTED it, no harder.
+**State now (5:18 PM ET, 12-23): ROUND 3, code 4a125b13c. The lead played a4cb19588 whole and ACCEPTED it at 5:08 PM; READ-2 says yes too.** Since then: his two find lines (19177c16d) and the sitter's crossing (4a125b13c), told to him.
+**Next step:** join ENG-W6A's 6 PM base by the hash they send, the checks marked "again" below, and the last hash to them by 6:30 PM. "She stays" (the picture that holds them both) waits for ENG-W6STROKE's commit and goes in as its own step.
+
+## ROUND 3 (12-23, code 4a125b13c)
+**What changed after round 2:** the lamps stand on pillars; three crossings between the hides, each a different one; two long runs with about half a second to spare on Normal (Easy keeps its time); an otter asleep with a petal on his nose on the last walk; Meeca's rattle in plain sight on the high boards; the joke on the first long bank; the raft's ride shorter; the sitter's root nearer and the boards past him near and low.
+Pictures: `round3-lamps-on-pillars.webp`, `round3-sitter-crossing.webp`.
+
+| Check | Result | On |
+|---|---|---|
+| Lay checks, petals, both settings; tsc | clean | 4a125b13c |
+| The level's 15 tests and the basket's, together | 53 of 53 | 4a125b13c |
+| Pace, both settings, the old tool and the new | whole; 166 s Normal, 163 s Easy, never 4 s with nothing to do | 4a125b13c |
+| Lock, 102 stages, 2 layouts, against 3840d892a | only 6-5 moved | 4a125b13c |
+| drawcheck, upright and sideways | PASS | 4a125b13c |
+| 40 seeds, five bots on Normal, four on Easy | 360 of 360 home, 0 lifts, 0 caught; Normal 149 to 236 s, Easy 148 to 215 s (middle of the grown-up's 152 and 149, the child's 210 and 191) | 4a125b13c |
+| Tests that touch finds, story, badges, words, saves, pace (21 files) | all green | 4a125b13c |
+| All five lines come up, 8 of 8; the joke read whole, 8 of 8 | yes | a4cb19588 |
+| Frame time against 4-3 (bar 1.2) | 1.18 upright, 1.14 sideways | about 49c3e092f, not run since |
+| The long runs by the clock | home up to 0.7 s late, caught from 0.8 | a4cb19588 |
+
+READ BY OTHERS (reported to me): ENG-BOTS2, tries lost, sure / ordinary / child: 0.2 / 0.35 / 2.6, the child on the lead's aim. ENG-W5D: no red floor at 686cd5ccf (the sitter's floors have moved since, x 9,270 to 10,090).
+
+**The sitter's crossing.** On a4cb19588 3 of 360 runs needed a lift, all there: they leapt over him from the first root and fell three times on the far boards. Now none does.
+
+**Longest waits, plainly:** the lunch in the basket 4.4 s (allowed by the lead). On Easy he stands 4.3 s on the raft at x 11,920: it carries him the whole time while the otter wakes and looks, so the pace tool counts it as going on. Easy's one breath 3.6 s. The slow child bot once stood 5.2 s (Easy, x 13,096).
+
+**Tests I changed, each on the lead's ruling:** `finds.test.ts` (a find in plain sight needs its picture, not a fern) and `wayside.test.ts` (the joke may stand in the first quarter). None loosened to get green.
+**Not run by me:** the whole unit suite. It runs once on ENG-W6A's joined head (the lead's ruling).
+
+**Learned in round 3**
+- 40 seeds find what 5 do not: one crossing in a hundred runs lifted a quick hand, and no picture showed it.
+- Two crossings can pass every rule and still feel the same. Write down what the hand does at each before laying it.
+- Time a long run by the clock, a thumb late by 0.1 s at a time, not by the sum.
+- Runs side by side must each write their own file: mine garbled each other and looked like failures.
 
 ## ROUND 2, after READ-2 and the lead's ruling (12-23, 2:49 PM ET, code 4f70d4572). What is below this part is round 1
 
