@@ -43,6 +43,10 @@
 .dg-tag.pokey { border-color: #6b3a07; background: linear-gradient(180deg, #f2a43a, #c8761a); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 2px 0 #4a2804; text-shadow: 0 1px 0 #6b3a07; }
 /* Flicker the firefly: his light on a night-blue tag */
 .dg-tag.flicker { color: #ffe98a; border-color: #1b2552; background: linear-gradient(180deg, #3d4a8c, #232c5e); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25), 0 2px 0 #121a3d; text-shadow: 0 0 6px rgba(255, 220, 90, .7), 0 1px 0 #121a3d; }
+/* the Butler (a voice in the stage, speaker.ts): cream on plum, World 5's own; never Dot's green or Pokey's orange */
+.dg-tag.butler { color: #fff3ea; border-color: #35122f; background: linear-gradient(180deg, #8c4a80, #5f2a57); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), 0 2px 0 #260b22; text-shadow: 0 1px 0 #35122f; }
+/* an otter (World 6): sand on river blue, far from Flicker's night blue and Dot's green */
+.dg-tag.otter { color: #fff6e2; border-color: #0d3a45; background: linear-gradient(180deg, #2f8c98, #1b6270); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), 0 2px 0 #08272f; text-shadow: 0 1px 1px rgba(5, 32, 40, .8); }
 .dg-tail { position: absolute; width: 16px; height: 16px; background: #efdaa9; border: 3px solid #6b4421; border-top: 0; border-left: 0; }
 .dg-tail.b { bottom: -10px; transform: rotate(45deg); }
 .dg-tail.t { top: -10px; transform: rotate(-135deg); }

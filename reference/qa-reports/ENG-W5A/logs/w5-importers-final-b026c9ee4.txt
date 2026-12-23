@@ -1,0 +1,58 @@
+direct importers of w5Kit.ts / w5Play.ts at the final code head b026c9ee4, one process each; then tsc
+=== src/game/clockMove.test.ts
+# pass 5
+# fail 0
+=== src/game/medalStats.test.ts
+# pass 2
+# fail 0
+=== src/game/softRow.test.ts
+# pass 12
+# fail 0
+=== src/game/stumpRow.test.ts
+# pass 11
+# fail 0
+=== src/game/w5Fair.test.ts
+# pass 9
+# fail 0
+=== src/game/w5Kit.test.ts
+# pass 13
+# fail 0
+=== src/game/w5Order.test.ts
+# pass 26
+# fail 0
+=== src/game/w5Play.test.ts
+# pass 6
+# fail 0
+=== src/game/w5QA5.test.ts
+# pass 9
+# fail 0
+=== src/game/w5QA6.test.ts
+# pass 14
+# fail 0
+=== src/game/w5Soft.test.ts
+# pass 11
+# fail 0
+=== src/game/w5SpiderView.test.ts
+# pass 7
+# fail 0
+=== src/game/w5Stage54.test.ts
+# pass 11
+# fail 0
+=== src/game/w5Stage55.test.ts
+# pass 13
+# fail 0
+=== src/game/w5Stages.test.ts
+# pass 13
+# fail 0
+=== src/game/w5Stump.test.ts
+# pass 8
+# fail 0
+=== src/game/w5Sway.test.ts
+# pass 1
+# fail 0
+=== src/game/w5Teach.test.ts
+# pass 2
+# fail 0
+=== tsc
+tsc EXIT 0
+EXIT 0

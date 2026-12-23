@@ -1,0 +1,17 @@
+castBots 4-9, seeds 1-40; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 28/40; under the floor 0; time median 203.6 s (min 190); hits 0 lives 0 (none); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 9: shrine rescued x1  (seeds 15,17,23,39,8,10,32,36,38)
+        fail 2: shrine rescued x2  (seeds 18,26)
+        fail 1: shrine rescued x3  (seeds 22)
+        rescued at: x 5454 (backed out by the climb at x 5120 3 times) 7; x 28491 (backed out by the climb at x 27750 3 times) 3; x 9551 (backed out by the climb at x 8100 3 times) 2; x 9337 (backed out by the climb at x 8100 3 times) 1; x 9330 (backed out by the climb at x 8100 3 times) 1; x 7958 (backed out by the climb at x 6900 3 times) 1; x 6196 (backed out by the climb at x 5120 3 times) 1
+kid    easy   PASS 40/40; under the floor 0; time median 190 s (min 172.7); hits 0 lives 0 (none); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+adult  normal PASS 40/40; under the floor 0; time median 200.2 s (min 190.2); hits 0 lives 0 (none); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+adult  easy   PASS 40/40; under the floor 0; time median 197.1 s (min 187); hits 0 lives 0 (none); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+child  normal PASS 39/40; under the floor 0; time median 411.5 s (min 384.4); hits 0 lives 0 (none); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 1: shrine rescued x1  (seeds 15)
+        rescued at: x 6132 (backed out by the climb at x 5120 8 times) 1
+child  easy   PASS 40/40; under the floor 0; time median 299.7 s (min 272); hits 0 lives 0 (none); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+middle normal PASS 40/40; under the floor 0; time median 224.3 s (min 206.8); hits 0 lives 0 (none); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+middle easy   PASS 40/40; under the floor 0; time median 210.2 s (min 199.5); hits 0 lives 0 (none); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+expert normal PASS 40/40; under the floor 0; time median 200.9 s (min 191.7); hits 0 lives 0 (none); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+EXIT 0

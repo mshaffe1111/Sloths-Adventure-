@@ -1,0 +1,25 @@
+from 500,2400: 190 frames to x 1721; p50 30.3 p95 57; turning 87 (p50 50.5); over 50 ms: 45 at {"500":5,"1000":11,"1250":14,"1500":15}
+   first drawn at x 692 (43.1 ms): 96x96 96x96 96x96
+   first drawn at x 701 (41.9 ms): petal.webp
+   first drawn at x 848 (38.1 ms): 1024x1264
+   first drawn at x 894 (44.4 ms): snail.webp
+   first drawn at x 1419 (60 ms): 732x161 70x92
+   first drawn at x 1437 (60.5 ms): 168x606
+   first drawn at x 1456 (61.9 ms): 78x48
+   first drawn at x 1493 (60.3 ms): 70x752 78x60 128x32
+   first drawn at x 1511 (52.3 ms): 196x60
+   first drawn at x 1530 (53.7 ms): 150x752 180x48
+from 2000,2130: 141 frames to x 3361; p50 44.7 p95 70.8; turning 83 (p50 54.3); over 50 ms: 50 at {"2000":14,"2250":12,"2500":9,"3000":8,"3250":7}
+   first drawn at x 2201 (73.2 ms): 128x128
+from 6700,1860: 145 frames to x 7991; p50 45.8 p95 66.6; turning 76 (p50 58.5); over 50 ms: 64 at {"6500":4,"6750":13,"7000":13,"7250":13,"7500":11,"7750":10}
+   first drawn at x 7215 (70.6 ms): 576x92
+from 11300,1860: 113 frames to x 12975; p50 58.7 p95 76.8; turning 86 (p50 60); over 50 ms: 86 at {"11250":10,"11500":11,"11750":13,"12000":12,"12250":15,"12500":12,"12750":13}
+   first drawn at x 12607 (86.9 ms): door-open.webp
+from 14150,1590: 136 frames to x 15301; p50 43.6 p95 78.4; turning 63 (p50 61); over 50 ms: 52 at {"14000":5,"14250":11,"14500":11,"14750":7,"15000":13,"15250":5}
+   first drawn at x 14177 (92.7 ms): 96x56
+from 18500,1590: 217 frames to x 19007; p50 29.5 p95 61.6; turning 33 (p50 53.1); over 50 ms: 21 at {"18500":13,"18750":8}
+from 22000,1320: 113 frames to x 23461; p50 60.7 p95 74; turning 76 (p50 66.4); over 50 ms: 78 at {"22000":15,"22250":12,"22500":11,"22750":13,"23000":13,"23250":14}
+   first drawn at x 22883 (67 ms): 220x116
+from 30200,1050: 190 frames to x 31070; p50 32.7 p95 66.4; turning 49 (p50 59.9); over 50 ms: 43 at {"30000":3,"30250":12,"30500":13,"30750":10,"31000":5}
+from 32900,780: 175 frames to x 34086; p50 30.3 p95 72.3; turning 62 (p50 67.3); over 50 ms: 62 at {"32750":6,"33000":14,"33250":12,"33500":11,"33750":13,"34000":6}
+ALL 412x915: 1420 frames, 501 over 50 ms (35.3%), 11 of them on a frame that draws a picture for the first time (15 such frames)

@@ -17,6 +17,7 @@
  *   bad-water     Worlds 6-10's dirty water, when the stage has water
  *   bounce        the bounce mushrooms
  *   crumble-tile  the painted crumbling tiles, when it has any
+ *   dry-bough     the dry, cracked bough (dryBough.ts), when it has a bough that breaks in a world that borrows World 1's painted log
  *   crumble       World 7's set (stageSheets.ts), every World 7 stage but the lair
  *   w4-43         4-3's painted buds, the great bud and Meeca's leaf, when the stage holds a bud (budArt.ts)
  *   w4-views      a laid far view's painting (pieces/viewPiece.ts: 4-8's spire), when the stage lays one
@@ -27,6 +28,8 @@
  * 279-730 ms freezes as 'props2', the eagle's, the turtle's and the golden snake's sheets arrived mid-run.
  */
 import { stageAnims, stageExtras, type StageDraws } from './sheetWarm.ts';
+import { SHOWS_BREAK, breaks } from './dryBough.ts';
+import { KIT_FRAMES } from './kitAtlasData.ts';
 import { narrowPosts } from './narrowBank.ts';
 import type { Platform } from './types.ts';
 import { findNooks } from './pieces/nookPiece.ts';
@@ -43,6 +46,7 @@ export interface RevealStrips {
 
 /** the parts of a built stage (stageGenerator.ts GeneratedStage) that say what it draws */
 export interface BuiltStage extends StageDraws {
+  spawnX?: number;
   config: { worldIndex: number; id: string; secret?: string };
   platforms: ReadonlyArray<{ type?: string; crumbleAfter?: number; drift?: { look?: string } }>;
   boss?: unknown;
@@ -109,10 +113,12 @@ export function builtStageKeys(st: BuiltStage): string[] {
   if (st.daisyX !== undefined) out.add('meeca-standard');
   // (a World 5 stage with puzzle rooms shows Meeca in her night poses: meecaArt.ts, 5-9 at 15 s)
   if (w === 5 && st.kit) out.add('meeca-night');
+  if ((st.proto as { w5?: { moons?: unknown[] } } | null | undefined)?.w5?.moons?.length) out.add('meeca-night'); // ENG-W5H (the moonflower's stand-in is in it: w5MoonLook.ts MOON_ART)
   if (st.rivers?.length) out.add('w2-props');
   if (w >= 6 && (st.waterY !== undefined || !!st.rivers?.length)) out.add('bad-water');
   if (st.platforms.some((p) => p.type === 'bouncy')) out.add('bounce');
   if (st.platforms.some((p) => p.crumbleAfter !== undefined)) out.add('crumble-tile');
+  if (SHOWS_BREAK.has(w) && !KIT_FRAMES[w]?.branchCreak && st.platforms.some(breaks)) out.add('dry-bough');
   // (a laid chase draws its sections off the long-branch sheet, which loaded on the first section drawn: flat brown bars for the first
   // frames a chase came on screen, B2 11-14)
   if (st.chase) out.add('props3');

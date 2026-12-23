@@ -75,6 +75,8 @@ export const EDGE = {
  *  mid-air; 0.26, about 11 px, keeps a foot on). The early-stage help adds ASSIST.landSide (Easy: the whole game). gen2 tower.ts reads
  *  it: an end nearer the wall's line than this is no way off (he stands there), one further in is a slot he falls down (offEnd) */
 export const STAND_SIDE = 0.26;
+/** Pokey's body width (px): the engine's player.width */
+export const HERO_WIDTH = 44;
 
 /** the early-stage help, as the numbers it changes: longer to still jump after leaving a ledge, a longer memory for a jump pressed just early, a stronger second jump, and a wider landing */
 export const ASSIST = {
@@ -97,6 +99,13 @@ export interface AirDrive {
   drive: -1 | 0 | 1;
   /** carried by that push rather than by the thumb: held to a gentler speed until the thumb steers */
   lean: boolean;
+  /** the push is onto a narrow top (engine.ts narrowTop): it sets him down over this x and carries him no further */
+  to?: number;
+}
+/** the speed (px/s, as `vx`) of a push that must set him down at `to`: slower the nearer he is, none there or past it */
+export function pushTo(vx: number, x: number, drive: -1 | 0 | 1, to: number): number {
+  const left = (to - x) * drive;
+  return left <= 0.5 ? 0 : drive * Math.min(Math.max(0, vx * drive), left * 9);
 }
 /** the forward push of a second jump is this share of his run speed */
 export const LEAN_SPEED = 0.75;
@@ -299,13 +308,15 @@ export interface FlightOpts {
  * R-165.207: a table is filled whole the first time any of its heights is asked (fillReach): one flight's frames answer every height
  * at once, so a table costs a few dozen flights instead of one full simulation (36 flights for a double jump) per height asked. The
  * height-at-a-time fill cost a phone's first stage builds 100k-680k air frames each (1-1, buildcheck's slow first builds). Every
- * entry equals simulateReach's own answer for that height (reachFill.test.ts, against a frozen copy of the old simulation).
+ * entry equals the one-height flight's own answer for that height (reachFill.test.ts, against a frozen copy of the old simulation).
  */
 const REACH_OFFSET = 4096;
 const REACH_SIZE = REACH_OFFSET * 2 + 1;
 /** a flight is flown at most this many frames (then it has neither landed nor fallen past: no reach) */
 const REACH_FRAMES = 600;
-interface ReachTable { v0: number; vx: number; dbl: boolean; dt: number; glide: boolean; vals: Float64Array; far: Map<number, number> }
+/** `far`: the heights past the table's range that any flight lands on (every other one: -1), filled whole the first time one is asked
+ *  (`farDone`, fillFar) */
+interface ReachTable { v0: number; vx: number; dbl: boolean; dt: number; glide: boolean; vals: Float64Array; far: Map<number, number>; farDone: boolean }
 /** the tables by launch speed, then run speed (number keys), each a short list told apart by its double, tick and glide (ENG-26h,
  *  load speed: one list scanned on every ask was a quarter of a tall tower's build) */
 const reachTables = new Map<number, Map<number, ReachTable[]>>();
@@ -319,7 +330,7 @@ function reachTable(v0: number, vx: number, dbl: boolean, dt: number, glide = fa
     const t = list[i];
     if (t.dbl === dbl && t.dt === dt && t.glide === glide) return t;
   }
-  const t: ReachTable = { v0, vx, dbl, dt, glide, vals: new Float64Array(REACH_SIZE).fill(NaN), far: new Map() };
+  const t: ReachTable = { v0, vx, dbl, dt, glide, vals: new Float64Array(REACH_SIZE).fill(NaN), far: new Map(), farDone: false };
   list.push(t);
   return t;
 }
@@ -334,11 +345,8 @@ function reachAt(t: ReachTable, dy: number): number {
     fillReach(t);
     return t.vals[i];
   }
-  const hit = t.far.get(step);
-  if (hit !== undefined) return hit;
-  const v = simulateReach(step * 2, t.v0, t.vx, t.dbl, t.dt, t.glide);
-  t.far.set(step, v);
-  return v;
+  if (!t.farDone) fillFar(t);
+  return t.far.get(step) ?? -1;
 }
 
 /**
@@ -357,7 +365,7 @@ export const reachFramesFlown = (): number => framesFlown;
 /** the double jump's moments a reach tries (every frame of the first 36 at 30 fps), or none */
 const reachTries = (dbl: boolean, dt: number): number[] => (dbl ? Array.from({ length: 36 }, (_, i) => i * dt * (1 / 30 / dt)) : [-1]);
 
-/** one reach flight between frames: simulateReach and fillReach fly the same frames, in the same order */
+/** one reach flight between frames: fillReach and fillFar fly the frames the one-height flight flew (reachFill.test.ts), in the same order */
 interface ReachFlight { b: AirBody; t: number; doubled: boolean; fallT: number; left: number }
 const reachFlight = (v0: number, vx: number, dbl: boolean): ReachFlight => ({ b: { x: 0, y: 0, vx, vy: -v0 }, t: 0, doubled: !dbl, fallT: 0, left: GLIDE.maxTime });
 
@@ -389,31 +397,12 @@ function reachFrame(f: ReachFlight, dt: number, tD: number, glide: boolean): num
   return prev;
 }
 
-/** one height's reach, flown on its own (heights past the table's range, and maxDropReach) */
-function simulateReach(dy: number, v0: number, vx: number, dbl: boolean, dt: number, glide = false): number {
-  const target = -dy;
-  let best = -1;
-  // the leaf: the same rules as the engine (glide.ts), with Jump held the whole way down
-  for (const tD of reachTries(dbl, dt)) {
-    const f = reachFlight(v0, vx, dbl);
-    for (let i = 0; i < REACH_FRAMES; i++) {
-      const prev = reachFrame(f, dt, tD, glide);
-      if (f.b.vy >= 0 && prev <= target + 14 && f.b.y >= target) {
-        if (f.b.x > best) best = f.b.x;
-        break;
-      }
-      if (f.b.y > target + 400) break;
-    }
-  }
-  return best;
-}
-
 /**
- * Every height of a table in one pass per flight (R-165.207). simulateReach stops a flight for a height at its first frame that lands
+ * Every height of a table in one pass per flight (R-165.207). The one-height flight (reachFill.test.ts oldSimulateReach) stops a flight for a height at its first frame that lands
  * on it (descending, feet crossing it from no more than 14 px over it) or, before that, falls more than 400 px past it; a flight's frames
  * do not depend on the height, so each frame here lands every height in its crossing span that no earlier frame of the flight landed,
  * unless an earlier frame had already fallen 400 px past it. A height's reach is the furthest landing over the flights, -1 for none:
- * simulateReach's answer, entry for entry. A flight stops once it has fallen 400 px past the deepest height in the table.
+ * the one-height flight's answer, entry for entry. A flight stops once it has fallen 400 px past the deepest height in the table.
  */
 function fillReach(t: ReachTable): void {
   const vals = t.vals.fill(-1);
@@ -425,7 +414,7 @@ function fillReach(t: ReachTable): void {
     for (let n = 0; n < REACH_FRAMES; n++) {
       const prev = reachFrame(f, t.dt, tries[k], t.glide);
       if (b.vy >= 0) {
-        // (the entries whose height lies in [prev - 14, y], a step wider each side; each judged by simulateReach's own test)
+        // (the entries whose height lies in [prev - 14, y], a step wider each side; each judged by the one-height flight's own test)
         const lo = Math.max(0, Math.ceil(REACH_OFFSET - b.y / 2) - 1), hi = Math.min(REACH_SIZE - 1, Math.floor(REACH_OFFSET - (prev - 14) / 2) + 1);
         for (let i = lo; i <= hi; i++) {
           if (seen[i] === k + 1) continue;
@@ -442,12 +431,49 @@ function fillReach(t: ReachTable): void {
   }
 }
 
+/**
+ * Every height PAST the table's range (more than 8192 px over or under the take-off), in one pass per flight the same way (ENG-AIRFAST:
+ * these were flown one height at a time, every try of every flight for each 2 px height asked, and the level check's air test asks
+ * thousands of them on a tall stage: 3-1's build spent more time here than in everything else). A flight is flown its whole
+ * REACH_FRAMES; each frame lands every height past the range in its crossing span ([prev - 14, y], judged by the one-height flight's own
+ * test) that no earlier frame of that flight landed, unless an earlier frame had already fallen 400 px past it. A height no flight
+ * lands on is -1 (reachAt), as the one-height flight answered. reachFill.test.ts holds it to that flight, frozen, height for height.
+ */
+function fillFar(t: ReachTable): void {
+  t.farDone = true;
+  const far = t.far;
+  // (the last flight that landed each height: a flight counts only its first landing on a height)
+  const seen = new Map<number, number>();
+  const tries = reachTries(t.dbl, t.dt);
+  for (let k = 0; k < tries.length; k++) {
+    const f = reachFlight(t.v0, t.vx, t.dbl), b = f.b;
+    let lowest = -Infinity;
+    for (let n = 0; n < REACH_FRAMES; n++) {
+      const prev = reachFrame(f, t.dt, tries[k], t.glide);
+      if (b.vy >= 0) {
+        // (the heights, as 2 px steps, whose target lies in [prev - 14, y], a step wider each side; the table's own are fillReach's)
+        const lo = Math.ceil(-b.y / 2) - 1, hi = Math.floor(-(prev - 14) / 2) + 1;
+        for (let step = lo; step <= hi; step++) {
+          if (step >= -REACH_OFFSET && step <= REACH_OFFSET) continue;
+          if (seen.get(step) === k + 1) continue;
+          const target = -(step * 2);
+          if (prev <= target + 14 && b.y >= target) {
+            seen.set(step, k + 1);
+            if (!(lowest > target + 400) && b.x > (far.get(step) ?? -1)) far.set(step, b.x);
+          }
+        }
+      }
+      if (b.y > lowest) lowest = b.y;
+    }
+  }
+}
+
 const dropReachCache = new Map<number, number>();
 
 /**
  * An upper bound on how far any jump, double jump or mushroom bounce can carry the player horizontally when it lands up to `maxDrop`
  * px below the take-off (or anywhere higher). The validator uses it to skip platform pairs that are too far apart to ever join.
- * R-165.207: each drop's reach is read from the reach tables (the same number simulateReach gives for that height: reachFill.test.ts)
+ * R-165.207: each drop's reach is read from the reach tables (the same number the one-height flight gives for that height: reachFill.test.ts)
  * instead of simulated again for every new maxDrop; a table's entries never depend on what was asked before, so asking for it changes
  * no other result.
  */

@@ -8,6 +8,8 @@
  * While the sheet loads nothing is drawn but the soft code glow under each cue, so a warning is never missing for long; the sheet is
  * asked for as a boss stage starts (warmBossFx).
  */
+import { skyHour } from './skyHours.ts'; // (ENG-W6A)
+import { devicePx, frameCopy } from './frameCopy.ts';
 import { trackAtlas } from './atlasLoader.ts';
 import { BOSS_FX } from './bossFxData.ts';
 import { drawSheet } from './sheetBake.ts';
@@ -44,6 +46,9 @@ export interface FxOpts {
   /** the piece re-coloured to this hue, keeping its own light and shade (made once per colour and kept): World 4's pale grey stone
    *  dust from the tan dust strip */
   recolor?: string;
+  /** drawn from its own cut (fxCut: the piece alone in a canvas its own size, made before play by warmFxCuts), not from the whole sheet:
+   *  the particles, drawn every frame (engine.ts drawFxParticle) */
+  cut?: boolean;
 }
 
 /** one piece, `w` wide, with (x, y) at its anchor; false while the sheet loads or if the piece is missing */
@@ -60,11 +65,82 @@ export function drawFx(ctx: CanvasRenderingContext2D, name: FxName, x: number, y
   ctx.translate(x, y);
   if (o.rot) ctx.rotate(o.rot);
   if (o.flipX) ctx.scale(-1, 1);
-  const src = o.recolor ? tintedPiece(name, o.recolor, 'color') : null;
-  if (src) ctx.drawImage(src, 0, 0, f.w, f.h, -w * ax, -h * ay, w, h);
+  const src = o.recolor ? tintedPiece(name, o.recolor, 'color') : o.cut ? fxCut(name) : null;
+  if (src) {
+    // (a puff drawn at a fifth of its piece: from a copy near its size, frameCopy.ts; hot tea put ten and more a frame up from the full one, toy 5-49)
+    const c = frameCopy(src, { x: 0, y: 0, w: f.w, h: f.h }, Math.max(w / f.w, h / f.h) * devicePx(ctx));
+    ctx.drawImage(c.img, c.x, c.y, c.w, c.h, -w * ax, -h * ay, w, h);
+  }
   else drawSheet(ctx, img, f.x, f.y, f.w, f.h, -w * ax, -h * ay, w, h);
   ctx.restore();
   return true;
+}
+
+/**
+ * THE PARTICLES' PIECES, CUT (ENG-SPIRE2 job 1). A dust puff or a spark drawn from the whole 2048 x 2003 sheet makes the graphics take the
+ * whole sheet's texture for a piece 200 px square, every frame there is a particle: on the spire's toy 4-96 (headless, a software
+ * renderer) the particles cost p95 +16% over a frame with none, and drawn each from its own cut the same frames were 8% faster. So each
+ * piece the particles draw is cut once into a canvas its own size (fxCut), and drawn from there; the whole set is made and handed to the
+ * graphics before a stage's first frame (warmFxCuts, from stageReady.ts), never on a frame of play. A fixed set: PARTICLE_PIECES, and
+ * the water's two recolours of the dust frames (PARTICLE_TINTS). Made once for the game's life, kept from stage to stage.
+ */
+export const PARTICLE_PIECES: readonly string[] = [...Array.from({ length: 8 }, (_, i) => `dust${i}`), ...Array.from({ length: 6 }, (_, i) => `spark${i}`), 'splash', 'feather'];
+/** the water particle's recolours of the dust frames (engine.ts drawFxParticle 'water'): a muddy splash and a clear one */
+export const PARTICLE_TINTS = { mud: '#8a6238', clear: '#e0f2fe' } as const;
+const cuts = new Map<string, HTMLCanvasElement>();
+/** a piece alone in a canvas its own size (made once and kept); null while the sheet loads */
+function fxCut(name: FxName): HTMLCanvasElement | null {
+  const hit = cuts.get(name);
+  if (hit) return hit;
+  const f = BOSS_FX[name];
+  if (!f || !ready || !img || typeof document === 'undefined') return null;
+  const c = document.createElement('canvas');
+  c.width = f.w;
+  c.height = f.h;
+  const g = c.getContext('2d');
+  if (!g) return null;
+  g.drawImage(img, f.x, f.y, f.w, f.h, 0, 0, f.w, f.h);
+  cuts.set(name, c);
+  return c;
+}
+
+/**
+ * Every particle piece cut (PARTICLE_PIECES) and every water recolour (the dust frames in each PARTICLE_TINTS colour) made now, and each
+ * drawn once into a corner of `ctx` (the game's canvas under the title card) and the corner cleared: made and handed to the graphics before
+ * play. Skipped while the sheet loads (then play makes each on first use, as before). How many canvases, and their bytes (w x h x 4: every
+ * cut and every recolour this module holds, the bosses' own included).
+ */
+export function warmFxCuts(ctx: CanvasRenderingContext2D | null): { n: number; bytes: number } {
+  load();
+  if (!ready || !img) return { n: 0, bytes: fxCutBytes() };
+  const made: HTMLCanvasElement[] = [];
+  for (const name of PARTICLE_PIECES) {
+    const c = fxCut(name);
+    if (c) made.push(c);
+  }
+  for (const tint of Object.values(PARTICLE_TINTS)) for (let i = 0; i < 8; i++) {
+    const c = tintedPiece(`dust${i}`, tint, 'color');
+    if (c) made.push(c);
+  }
+  // (and the splash of a water that stands in an hour of its own, skyHours.ts)
+  const hour = skyHour(), wet = hour && tintedPiece('splash', hour.clear[1], 'color');
+  if (wet) made.push(wet);
+  if (ctx) {
+    ctx.save();
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    for (const c of made) ctx.drawImage(c, 0, 0, c.width, c.height, 0, 0, 2, 2);
+    ctx.clearRect(0, 0, 2, 2);
+    ctx.restore();
+  }
+  return { n: made.length, bytes: fxCutBytes() };
+}
+
+/** the bytes of every piece cut and recoloured from the sheet so far (w x h x 4 each) */
+export function fxCutBytes(): number {
+  let b = 0;
+  for (const c of cuts.values()) b += c.width * c.height * 4;
+  for (const c of tinted.values()) b += c.width * c.height * 4;
+  return b;
 }
 
 /**

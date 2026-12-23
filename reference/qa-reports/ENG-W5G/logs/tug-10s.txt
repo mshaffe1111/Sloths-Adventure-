@@ -1,0 +1,5 @@
+Dot's tug, the 10 s rule (commit 7eb06befb), on DIRECT-56's 5-6 at 82ca18d95, castRun:
+before: expert Normal seed 2: not passed, 1 rescue, 360 s
+after:  expert Normal seed 1 passed 174 s; seed 2 passed, 0 rescues, 1 life lost, 267 s; seed 3 passed 195 s; adult Normal 1, 2 passed 171, 220 s; kid Normal 1 passed 185 s
+toy 5-52 (w5gtoybar tugs, seeds 1-12, every bot): 108 runs, 0 bad
+planted (his hops not counted): the new play test goes red on both settings: out at 23.1 s on Normal (must be 10 to 11), 11.1 s on Easy (must be under 6)

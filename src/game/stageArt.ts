@@ -10,8 +10,10 @@
  * stage (stageSheets.ts 'stage-art', 'gate:<w>', 'pit-water:<w>'). Every draw returns false until its sheet is in.
  * Code adds only small touches: a soft glow behind what is lit, a pulse, the pennant's flutter and a short bounce when it is reached.
  */
+import { layHour, skyHour, skyHourKey } from './skyHours.ts'; // (ENG-W6A)
 import { trackAtlas } from './atlasLoader.ts';
 import { bakeStep, viewRect, type ViewRect } from './artKit.ts';
+import { cachedLinearGradient } from './gradCache.ts';
 import { GATE_FRAMES, PIT_WATER, STAGE_ART_FRAMES, type ArtFrame, type StageArtName } from './stageArtData.ts';
 
 export const STAGE_ART_URL = new URL('../assets/props/stage-art.webp', import.meta.url).href;
@@ -305,6 +307,37 @@ export function drawNetArt(ctx: CanvasRenderingContext2D, x: number, floor: numb
 // ───────────────────────────── the exit gate ─────────────────────────────
 /** how tall the exit gate stands (world px) */
 export const GATE_H = 250;
+/** how wide a world's open gate is drawn (world px) */
+export function gateWidth(world: number): number {
+  const f = GATE_FRAMES[gateWorld(world)]?.open;
+  return f ? (GATE_H * f.w) / f.h : 0;
+}
+/**
+ * A gate painted standing on a slab of its own: how far down its picture its posts' feet are (sheet px), and the way through, left, top, width and height. The slab, a dark
+ * flat block with sheer sides, is not drawn (the lead, 12-23: "looks pasted on"): the posts stand in the ground, and on a stage in an hour of its own the wood
+ * takes the hour (skyHours.ts), the light in the way through stays as painted
+ */
+const GATE_FOOT: Record<number, { y: number; way: readonly [number, number, number, number] }> = { 6: { y: 541, way: [162, 121, 170, 420] } };
+const gateBodies = new Map<string, HTMLCanvasElement>();
+let gateHour = '';
+function gateBody(img: HTMLImageElement, f: ArtFrame, foot: (typeof GATE_FOOT)[number], shut: boolean): HTMLCanvasElement | null {
+  if (typeof document === 'undefined') return null;
+  if (gateHour !== skyHourKey()) { gateHour = skyHourKey(); gateBodies.clear(); }
+  const key = `${f.x},${f.y},${shut}`, had = gateBodies.get(key);
+  if (had) return had;
+  const c = document.createElement('canvas');
+  c.width = f.w; c.height = foot.y;
+  const g = c.getContext('2d'), hour = skyHour();
+  if (!g) return null;
+  g.drawImage(img, f.x, f.y, f.w, foot.y, 0, 0, f.w, foot.y);
+  if (hour) {
+    layHour(g, hour.wood, 0, 0, f.w, foot.y);
+    const [x, y, w, h] = foot.way;
+    if (!shut) g.drawImage(img, f.x + x, f.y + y, w, h, x, y, w, h);
+  }
+  gateBodies.set(key, c);
+  return c;
+}
 /**
  * A world's exit gate with its foot's middle at (0, ground): shut while the stage's goal is not done, open after, warm light breathing
  * out of the way through.
@@ -313,9 +346,13 @@ export function drawGateArt(ctx: CanvasRenderingContext2D, world: number, ground
   const g = GATE_FRAMES[gateWorld(world)];
   const img = g ? sheetFor(gateUrl(world), true) : null;
   if (!img) return false;
-  const f = locked ? g.shut : g.open;
+  const f = locked ? g.shut : g.open, foot = GATE_FOOT[gateWorld(world)];
   if (!locked) glow(ctx, '255,222,140', 0, ground - GATE_H * 0.42, GATE_H * 0.42, 0.55 + 0.15 * Math.sin(t * 2.2));
-  blitAt(ctx, img, f, 0, ground, GATE_H);
+  if (foot) {
+    const c = gateBody(img, f, foot, locked), k = GATE_H / f.h;
+    // (its posts' feet a little down in the turf)
+    if (c) ctx.drawImage(c, -f.ax * k, ground + 4 - foot.y * k, f.w * k, foot.y * k);
+  } else blitAt(ctx, img, f, 0, ground, GATE_H);
   if (!locked) {
     // (motes drifting up out of the way through)
     ctx.save();
@@ -384,6 +421,11 @@ function pitRow(ctx: CanvasRenderingContext2D, src: CanvasImageSource, f: ArtFra
  * Worlds 1, 3, 4 and 5's painted pit water between x0 and x1, from its surface `waterY` down to `bottom`: the strip drifting slowly, its
  * deep colour under it, and its shine sliding the other way and breathing. False while its sheet loads (or for another world).
  */
+/** (ENG-LIGHT) on a level with a light row the water darkens on down into one deep tone before its painted strip ends: the strip ended in a
+ *  straight line over a flat block of colour. The tone is the light's own dark ('r, g, b', w5GapMist.ts deepTone), so a gap ends the same
+ *  with water in it or none. Null: the water as it is painted. Set as each frame is drawn (engine.ts) */
+let waterTone: string | null = null;
+export const setWaterSinks = (tone: string | null): void => { waterTone = tone; };
 export function drawPitWater(ctx: CanvasRenderingContext2D, world: number, x0: number, x1: number, waterY: number, bottom: number, t: number): boolean {
   const u = pitWaterUrl(world);
   if (!u) return false;
@@ -399,12 +441,19 @@ export function drawPitWater(ctx: CanvasRenderingContext2D, world: number, x0: n
   ctx.beginPath();
   ctx.rect(x0, top - 4, x1 - x0, bottom - top + 4);
   ctx.clip();
-  ctx.fillStyle = w.deep;
+  const tone = waterTone;
+  ctx.fillStyle = tone ? `rgb(${tone})` : w.deep;
   ctx.fillRect(x0, top + th - 2, x1 - x0, Math.max(0, bottom - (top + th - 2)));
   pitRow(ctx, strip, baked ? null : w.strip, t * 9, x0, x1, top, th);
   ctx.globalAlpha = 0.55 + 0.3 * Math.sin(t * 1.7);
   pitRow(ctx, shine, baked ? null : w.shine, -t * 16, x0, x1, top, th);
   ctx.globalAlpha = 1;
+  if (tone) {
+    // (from under the glitter to the strip's end, wholly the deep tone by there: one kept gradient, laid at the water's top)
+    ctx.translate(0, top);
+    ctx.fillStyle = cachedLinearGradient(ctx, 0, th * 0.34, 0, th - 3, [[0, `rgba(${tone}, 0)`], [0.5, `rgba(${tone}, 0.5)`], [1, `rgba(${tone}, 1)`]]);
+    ctx.fillRect(x0, th * 0.34, x1 - x0, th * 0.66);
+  }
   ctx.restore();
   return true;
 }

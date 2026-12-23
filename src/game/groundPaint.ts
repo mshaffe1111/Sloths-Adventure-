@@ -228,14 +228,27 @@ export const DEPTH_STRIP = 16;
  * Paint the world's soil over the box x0..x1 by top..bottom (already clipped by the caller to the bank's shape), with the darkening
  * passes (`shade`, shadeSoil). `viewBottom`: the bottom of the view, where the soil is darkest. Returns false until the sheet has loaded.
  */
+let paintBox: { x0: number; y0: number; x1: number; y1: number } | null = null;
+/**
+ * The square being painted (world units), or null: what lands wholly outside it is not made at all. A square's painter drew every bank
+ * within 380 to its sides, however far under it, each end's rock shaded whole, for a canvas none of it touches: most of 5-1's cost, a level
+ * of 93 banks (ENG-STEPFOOT 12-22). Nothing drawn inside changes: each cull drops whole draws, and never moves one.
+ */
+export function setPaintBox(b: { x0: number; y0: number; x1: number; y1: number } | null): void { paintBox = b; }
+/** whether a box lies wholly outside the square being painted (never, when none is) */
+export function offSquare(x0: number, y0: number, x1: number, y1: number): boolean {
+  return paintBox !== null && (x1 < paintBox.x0 || x0 > paintBox.x1 || y1 < paintBox.y0 || y0 > paintBox.y1);
+}
+
 export function drawSoil(
   ctx: C, w: number, x0: number, x1: number, top: number, bottom: number, viewBottom: number, viewTop?: number, shade = true, depthAt?: DepthAt,
 ): boolean {
   const s = sheet(w);
   if (!s) return false;
-  if (x1 <= x0 || bottom <= top) return true;
+  if (x1 <= x0 || bottom <= top || offSquare(x0, top, x1, bottom)) return true;
   const { img, g } = s;
   for (const cell of soilCells(x0, x1, top, bottom, SOIL_TILE, g.fills.length)) {
+    if (offSquare(cell.x, cell.y, cell.x + SOIL_TILE + 0.6, cell.y + SOIL_TILE + 0.6)) continue;
     const [src, sx, sy, sw, sh] = fillTile(w, cell.v % g.fills.length, img);
     // (a hair over a tile, so no gap shows between two at any zoom)
     ctx.drawImage(src, sx, sy, sw, sh, cell.x, cell.y, SOIL_TILE + 0.6, SOIL_TILE + 0.6);
@@ -273,14 +286,16 @@ export function shadeSoil(ctx: C, w: number, x0: number, x1: number, top: number
   if (!s) return false;
   const { g } = s;
   // the large soft darkening, anchored to the world
-  drawBlobs(ctx, x0, x1, top, bottom);
+  const b = paintBox;
+  if (b) drawBlobs(ctx, Math.max(x0, b.x0), Math.min(x1, b.x1), Math.max(top, b.y0), Math.min(bottom, b.y1));
+  else drawBlobs(ctx, x0, x1, top, bottom);
   // darker with depth, by the view: nothing above where he stands (about the middle of the view), DEPTH_DARK by its bottom, so two
   // banks of different heights side by side are darkened alike and meet with no step
   if (!depthAt) {
     depthBand(ctx, g.deep, x0, x1, top, bottom, viewBottom, viewTop ?? viewBottom - 900);
     return true;
   }
-  for (const r of depthRuns(x0, x1, depthAt)) depthBand(ctx, g.deep, r.x0, r.x1, top, bottom, r.vb, r.vt);
+  for (const r of depthRuns(x0, x1, depthAt)) if (!offSquare(r.x0, top, r.x1, bottom)) depthBand(ctx, g.deep, r.x0, r.x1, top, bottom, r.vb, r.vt);
   return true;
 }
 
@@ -305,6 +320,17 @@ export function lipShadeRows(w: number, y: number): [number, number, number] | n
   const band = LIP_BAND * g.lip.h;
   return [top + LIP_MAT * h, top + (band - BAND_FEATHER) * r, top + (band + 2) * r];
 }
+/** how far under the walking line a bank's soil starts, at most (world units): tucked up behind its lip's solid band */
+export const SOIL_TUCK = 6;
+/**
+ * Where a bank's soil starts, with the walking line at y: SOIL_TUCK under it, or higher where the world's lip starts to fade before that
+ * (lipShadeRows: from there down the lip is see-through and stands on the soil behind it). World 5's lip carries its moss above the line
+ * and starts to fade 2 under it: with its soil at 6, every bank showed the backdrop in a thin line under the moss (ENG-STEPFOOT).
+ */
+export function soilTopAt(w: number, y: number): number {
+  const rows = lipShadeRows(w, y);
+  return rows ? y + Math.max(0, Math.min(SOIL_TUCK, Math.floor(rows[1] - y) - 1)) : y + SOIL_TUCK;
+}
 /**
  * The soil's darkening (shadeSoil: the blobs and the darkening with depth, the same arguments as the soil under it) laid over a lip
  * already drawn along x0..x1 with the walking line at y, on the pixels there ('source-atop'), as much as the lip covers them: from none at
@@ -326,7 +352,7 @@ export function shadeLip(ctx: C, w: number, x0: number, x1: number, y: number, v
     // (whole for the 3 rows before the fade starts: the band's last whole rows take the soil's whole darkening)
     const ya = a + i * step, mid = ya + step / 2, m0 = m - 3 * r;
     const k = mid <= m0 ? (mid - a) / (m0 - a) : mid <= m ? 1 : (e - mid) / (e - m);
-    if (!(k > 0)) continue;
+    if (!(k > 0) || offSquare(x0, ya, x1, ya + step)) continue;
     ctx.save();
     ctx.beginPath();
     ctx.rect(x0, ya, x1 - x0, step);
@@ -383,7 +409,9 @@ export function drawLip(ctx: C, w: number, x0: number, x1: number, y: number, vi
   const h = (LIP_W * f.h) / f.w;
   const a = Math.max(x0, view ? view.x0 - LIP_W : -Infinity), b = Math.min(x1, view ? view.x1 + LIP_W : Infinity);
   const top = y - f.surf * h;
+  if (offSquare(a, top, b, top + h)) return true;
   for (let x = Math.floor(a / LIP_W) * LIP_W; x < b; x += LIP_W) {
+    if (offSquare(x, top, x + LIP_W + 0.6, top + h)) continue;
     const l = ls[((Math.round(x / LIP_W) % ls.length) + ls.length) % ls.length];
     // (clear of the soil row packed above it, each row drawn where the whole frame put it: lipSrc)
     const [sx, sy, sw, sh] = lipSrc(l);
@@ -631,14 +659,26 @@ export function lipSrc(l: { x: number; y: number; w: number; h: number }): [numb
   return [l.x, l.y + LIP_INSET, l.w, l.h - 2 * LIP_INSET];
 }
 
+/** how far under the walking line an end piece's turf goes, the part of it that runs far in; under it the rock keeps close to its face */
+export const END_TURF = 47;
+/** how far in from the bank's end at x its end piece runs (world units) */
+export function endPieceIn(w: number, x: number): number {
+  const g = GROUND_FRAMES[w];
+  if (!g) return 0;
+  const e = endFrame(g, x);
+  return (e.cx * e.w * END_H) / e.h;
+}
+
 /** how far the wobble's centre keeps out from the bank's other side (its swing is at most 19), and the depth it eases out over */
 export const FACE_CLEAR = 28, FACE_EASE = 120;
+/** how far under its walking line a held pillar begins to lean: its painted rock is gone by there (protoArt.ts, 246) */
+const SWAY_FROM = 236;
 
 /**
  * The bank end's shape for a right end at x (the walkable end) with the walking line at y: where the face runs at each height, down to
  * `bottom` (below the painted piece the edge carries on down with a wobble). For a left end, mirrored about x.
  */
-export function endFace(w: number, x: number, y: number, bottom: number, right: boolean, inner?: number): Array<[number, number]> {
+export function endFace(w: number, x: number, y: number, bottom: number, right: boolean, inner?: number, hold?: number): Array<[number, number]> {
   const g = GROUND_FRAMES[w];
   if (!g) return [[x, y], [x, bottom]];
   const e = endFrame(g, x);
@@ -649,9 +689,23 @@ export function endFace(w: number, x: number, y: number, bottom: number, right: 
   const px = (u: number) => x + dir * (u - e.cx) * ew;
   const top = y - e.surf * END_H;
   const pts: Array<[number, number]> = [];
-  for (let i = 0; i < e.face.length; i++) pts.push([px(e.face[i]), top + (END_H * i) / (e.face.length - 1)]);
+  const seed = Math.round(x), rough = hold === undefined ? 1 : 0.4 * Math.min(1, hold / 28);
+  if (hold === undefined) for (let i = 0; i < e.face.length; i++) pts.push([px(e.face[i]), top + (END_H * i) / (e.face.length - 1)]);
+  // (held: a hair behind the rock's own held edge; past where the rock has gone out into the soil a little uneven, never ruled straight)
+  else for (let yy = top; yy <= top + END_H; yy += HELD_STEP) {
+    const low = Math.max(0, Math.min(1, (yy - y - 240) / 30));
+    const back = paintedBack(w, e, yy - y);
+    pts.push([x - dir * ((yy - y < HELD_TOP - 2 * HELD_STEP ? back : heldBack(back, hold)) + 1.2 + low * rough * (3 + 6 * Math.sin(yy / 13 + x))), yy]);
+  }
+  // (a pillar leans a little to and fro on its way down, both its edges alike, so it keeps its width: held close they stood as two ruled lines
+  //  the whole height of the screen, 5-1 upright. From under its rock on, which keeps to the straight face)
+  const sway = (yy: number): number => {
+    if (hold === undefined || inner === undefined) return 0;
+    const t = yy - y - SWAY_FROM, c = (x + inner) / 2, u = Math.max(0, Math.min(1, t / 90));
+    return u * u * (3 - 2 * u) * Math.min(15, Math.abs(x - inner) * 0.2) * (0.65 * Math.sin(t / 38 + c) + 0.35 * Math.sin(t / 16 + c * 1.7));
+  };
   const [lx, ly] = pts[pts.length - 1];
-  const seed = Math.round(x);
+  if (hold !== undefined) for (const q of pts) q[0] += sway(q[1]);
   // (`inner`: the bank's other side. On a bank narrower than the piece's foot comes in (a 60-wide wall), the wobble swung back in past
   // that side, the soil's outline crossed itself, and past the floor's end nothing was painted from about 240 under the wall's foot down:
   // the lead's corner still, ENG-GROUND-e. Its centre keeps FACE_CLEAR out from that side, eased in over FACE_EASE, the wobble kept)
@@ -660,9 +714,53 @@ export function endFace(w: number, x: number, y: number, bottom: number, right: 
     const t = yy - ly;
     const wob = 10 * Math.sin(t / 41 + lookHash(seed, 3) * 6) + 6 * Math.sin(t / 17 + lookHash(seed, 5) * 6) + (lookHash(seed + yy, 9) - 0.5) * 6;
     const u = Math.min(1, t / FACE_EASE), at = lx + (base - lx) * u * u * (3 - 2 * u);
-    pts.push([at + dir * wob, yy]);
+    // (held: the edge keeps where the held face ends, its wobble smaller)
+    pts.push([hold === undefined ? at + dir * wob : lx + dir * wob * rough + sway(yy), yy]);
   }
   return pts;
+}
+/**
+ * How far back from its end a held face stands (a narrow bank's, protoArt.ts pillarHold) where the painted one stands `back`: the same near
+ * the top, never as much as `hold` however far the painted one goes, and never out again where that goes on in.
+ */
+export function heldBack(back: number, hold: number): number {
+  return back <= 0 ? back : hold * (1 - Math.exp(-back / hold));
+}
+/**
+ * Where a world's end piece really has its rock's edge, back from its end, every HELD_STEP from HELD_TOP under the walking line (its roots
+ * left out; measured from its paint). GROUND_FRAMES' `face` runs up to 10 inside it, tucked behind solid rock: laid by that, a held piece's
+ * rock stood past its soil where it goes out into it, a pale flare in the air. A world without a row here is laid by its `face`.
+ */
+const HELD_TOP = 46.35, HELD_STEP = 6.25;
+const HELD_EDGE: Readonly<Record<number, readonly number[]>> = {
+  5: [3.1, 8.9, 14.1, 18.8, 20.8, 20.8, 24, 27.6, 28.7, 28.7, 27.1, 25, 25, 23.4, 21.9, 21.9, 24.5, 28.7, 30.7, 37, 38, 39.1, 41.7, 42.2, 40.6, 38, 36.5, 37.5, 40.1, 38.5, 38.5, 39.9],
+};
+/** how far back from its end the painted face of piece `e` stands, `d` under the walking line */
+function paintedBack(w: number, e: GroundSheet['end'], d: number): number {
+  const fine = HELD_EDGE[w], line = (t: readonly number[], f: number) => { const i = Math.max(0, Math.min(t.length - 1, Math.floor(f))), n = Math.min(t.length - 1, i + 1); return t[i] + (t[n] - t[i]) * Math.max(0, Math.min(1, f - i)); };
+  if (fine && d >= HELD_TOP) return line(fine, (d - HELD_TOP) / HELD_STEP);
+  return (e.cx - line(e.face, ((d + e.surf * END_H) / END_H) * (e.face.length - 1))) * ((e.w * END_H) / e.h);
+}
+/** the room a held piece needs outside its frame, in sheet pixels: its rows are slid out toward its end, the roots on its face with them */
+const HELD_ROOM = 72;
+const heldPics = new Map<string, HTMLCanvasElement>();
+/** an end piece with each row slid out by what holding its face takes (heldBack), so the rock keeps its shape and its ink; kept, a few */
+function heldEnd(pic: CanvasImageSource, own: boolean, w: number, e: GroundSheet['end'], key: string, hold: number): HTMLCanvasElement | null {
+  const got = heldPics.get(key);
+  if (got && !canvasLost(got, 'held bank end')) return got;
+  const cv = document.createElement('canvas'), k = END_H / e.h;
+  cv.width = e.w + HELD_ROOM;
+  cv.height = e.h;
+  const g = cv.getContext('2d');
+  if (!g) return null;
+  for (let r = 0; r < e.h; r++) {
+    // (its turf is not slid: from HELD_TOP down the face stands no nearer its end than the turf's foot, so nothing parts there)
+    const d = (r + 0.5) * k - e.surf * END_H, back = d < HELD_TOP ? 0 : paintedBack(w, e, d);
+    g.drawImage(pic, own ? 0 : e.x, (own ? 0 : e.y) + r, e.w, 1, (back - heldBack(back, hold)) / k, r, e.w, 1);
+  }
+  if (heldPics.size >= 8) heldPics.delete(heldPics.keys().next().value!);
+  heldPics.set(key, cv);
+  return cv;
 }
 
 /**
@@ -676,18 +774,61 @@ export function endFace(w: number, x: number, y: number, bottom: number, right: 
 export const END_SOLID = { rim: 95, feather: 16, foot: 36, erode: 5, smooth: 4 };
 
 /**
+ * Which pixels of a bank end piece are the open air round it, not a crack in its rock (`a`, w x h; `top`: each row's highest alpha; `edge`:
+ * each row's rock face, -1 none): the clear pixels (under a sixteenth of their row's highest: looser, World 9's cracked rock joins the air through a faint seam) joined to the piece's right border, and a clear
+ * patch shut in by a root or a plant most of which lies out past the face; and, beside either, a pixel under half its row's highest (the
+ * paint's soft edge). Filled as cracks, the gaps between the rock and its hanging roots and between the corner's plants stood as black
+ * slabs in every world, 287 to 2,561 sheet pixels of it, up to 66 wide (ENG-STEPFOOT, 12-22). Per pixel: 1 air, 2 its soft edge; 3 a crack
+ * (a clear patch shut in by the rock), 4 its soft edge; 0 the paint.
+ */
+export function openAir(a: ArrayLike<number>, w: number, h: number, top: ArrayLike<number>, edge: ArrayLike<number>): Uint8Array {
+  // (each clear patch walked once, breadth first; `list` is the walk's queue and, from `from` to `n`, the patch itself: no allocation in it)
+  const N = w * h, air = new Uint8Array(N), open = new Uint8Array(N), list = new Int32Array(N);
+  for (let y = 0, i = 0; y < h; y++) { const t = Math.max(1, top[y]); for (let x = 0; x < w; x++, i++) if (a[i] * 16 < t) open[i] = 1; }
+  let n = 0;
+  const add = (i: number) => { if (open[i]) { open[i] = 0; list[n++] = i; } };
+  for (let s = 0; s < N; s++) {
+    if (!open[s]) continue;
+    const from = n;
+    let out = false, rim = false, inside = 0;
+    add(s);
+    for (let k = from; k < n; k++) {
+      const i = list[k], y = (i / w) | 0, x = i - y * w;
+      if (x === w - 1) out = true; else add(i + 1);
+      if (x > 0) add(i - 1);
+      if (y > 0) add(i - w);
+      if (y < h - 1) add(i + w);
+      if (x === 0 || y === 0 || y === h - 1) rim = true;
+      if (x <= edge[y]) inside++;
+    }
+    // (the clear side toward the soil, on the piece's other borders, is neither; a crack is shut in, most of it inside the face)
+    const kind = out ? 1 : rim ? 0 : inside < (n - from) * 0.75 ? 1 : 3;
+    for (let k = from; k < n; k++) air[list[k]] = kind;
+  }
+  for (let i = 0; i < w * h; i++) {
+    if (air[i] || a[i] * 2 >= top[(i / w) | 0]) continue;
+    const x = i % w;
+    const by = (k: number) => (x > 0 && air[i - 1] === k) || (x < w - 1 && air[i + 1] === k) || (i >= w && air[i - w] === k) || (i < N - w && air[i + w] === k);
+    if (by(1)) air[i] = 2;
+    else if (by(3) || by(4)) air[i] = 4;
+  }
+  return air;
+}
+
+/**
  * The bank end piece's alpha made solid over its rock (END_SOLID), from its own alpha (`a`, w x h, row by row): per row, the rock's face
  * is the right edge of its body (alpha over half the row's highest, a run at least 2 * erode + 1 wide, so a hanging root does not set it;
  * its median over 2 * smooth + 1 rows), and every pixel within rim + feather of it, from the row's first painted pixel out, is raised, never
- * lowered (a clear one there is a crack in the rock: endSolid paints it). Pure, so groundEnd.test.ts checks it on a made-up piece.
+ * lowered (a clear one there is a crack in the rock: endSolid paints it), save the open air round the piece (openAir). Pure, so groundEnd.test.ts checks it on a made-up piece.
  */
-export function solidEndAlpha(a: Uint8ClampedArray | number[], w: number, h: number, s = END_SOLID): Uint8ClampedArray {
+export function solidEndAlpha(a: Uint8ClampedArray | number[], w: number, h: number, s = END_SOLID, kinds?: Uint8Array): Uint8ClampedArray {
   const out = new Uint8ClampedArray(a.length);
   for (let i = 0; i < a.length; i++) out[i] = a[i];
-  const raw = new Float64Array(h).fill(-1);
+  const raw = new Float64Array(h).fill(-1), top = new Float64Array(h), face = new Float64Array(h).fill(-1);
   for (let y = 0; y < h; y++) {
     let mx = 0;
     for (let x = 0; x < w; x++) mx = Math.max(mx, a[y * w + x]);
+    top[y] = mx;
     if (mx < 8) continue;
     const t = mx / 2;
     let run = 0;
@@ -701,17 +842,25 @@ export function solidEndAlpha(a: Uint8ClampedArray | number[], w: number, h: num
     const near: number[] = [];
     for (let k = Math.max(0, y - s.smooth); k <= Math.min(h - 1, y + s.smooth); k++) if (raw[k] >= 0) near.push(raw[k]);
     near.sort((p, q) => p - q);
-    const edge = near[near.length >> 1];
-    const foot = Math.max(0, Math.min(1, (h - 1 - y) / s.foot));
+    face[y] = near[near.length >> 1];
+  }
+  const air = openAir(a, w, h, top, face);
+  kinds?.set(air);
+  for (let y = 0; y < h; y++) {
+    if (face[y] < 0) continue;
+    const edge = face[y], foot = Math.max(0, Math.min(1, (h - 1 - y) / s.foot));
     // (a clear pixel is raised only between painted ones in its row, a crack in the rock (World 9's columns): endSolid paints it)
     let first = -1;
     for (let x = 0; x <= Math.min(w - 1, edge); x++) if (a[y * w + x]) { first = x; break; }
     if (first < 0) continue;
     for (let x = first; x <= Math.min(w - 1, edge); x++) {
       const i = y * w + x;
+      if (air[i] === 1 || air[i] === 2) continue;
       const keep = Math.max(0, Math.min(1, 1 - (edge - x - s.rim) / s.feather)) * foot;
       out[i] = Math.max(a[i], Math.round(255 * keep));
     }
+    // (a crack is filled whole, its end past the face line too: cut at the line it stood as a ragged block)
+    for (let i = y * w, end = i + w; i < end; i++) if (air[i] >= 3) out[i] = Math.max(out[i], Math.round(255 * foot));
   }
   return out;
 }
@@ -736,12 +885,13 @@ export function endSolid(img: HTMLImageElement, e: GroundSheet['end'], w: number
     const d = g.getImageData(0, 0, e.w, e.h);
     const al = new Uint8ClampedArray(e.w * e.h);
     for (let i = 0; i < al.length; i++) al[i] = d.data[i * 4 + 3];
-    const solid = solidEndAlpha(al, e.w, e.h);
+    const kinds = new Uint8Array(al.length), solid = solidEndAlpha(al, e.w, e.h, END_SOLID, kinds);
     const px = d.data, W = e.w;
-    // (a crack made solid takes the darker of the paint either side of it in its row)
-    const near = (i: number, step: number, lim: number) => { for (let j = i + step; j !== lim; j += step) if (al[j]) return j; return -1; };
+    // (a crack made solid takes the darker of the paint either side of it in its row: of the paint itself, not of the crack's own faint
+    //  pixels, whose colour is the lossy sheet's noise, red and black)
+    const near = (i: number, step: number, lim: number) => { for (let j = i + step; j !== lim; j += step) if (al[j] && !kinds[j]) return j; return -1; };
     for (let i = 0; i < al.length; i++) {
-      if (!al[i] && solid[i]) {
+      if ((!al[i] || kinds[i] >= 3) && solid[i]) {
         const r0 = i - (i % W), l = near(i, -1, r0 - 1), r = near(i, 1, r0 + W);
         const sum = (j: number) => (j < 0 ? 1e9 : px[j * 4] + px[j * 4 + 1] + px[j * 4 + 2]);
         const j = sum(l) <= sum(r) ? l : r;
@@ -797,7 +947,12 @@ export function endFaded(img: HTMLImageElement, e: GroundSheet['end'], w: number
   return c;
 }
 
-let shaded: HTMLCanvasElement | null = null;
+/** the scratch canvases, one for each frame width (a held piece's is wider: one between them was made again at every turn, 5-1 x 13000) */
+const shades = new Map<number, HTMLCanvasElement[]>();
+/** how many of each: the ends that share a square, or stand on the squares next painted */
+const SHADES = 4;
+/** what each scratch canvas holds: an end lies on two to six squares, painted one after another, and was shaded afresh for each */
+const shadeHolds = new WeakMap<HTMLCanvasElement, { pic: CanvasImageSource; soft: HTMLCanvasElement | null; key: string }>();
 /**
  * `pic` (a piece's copy, its frame's size) darkened as the soil around it is, on its own pixels only, in a scratch canvas reused for every
  * end: the large soft blobs, anchored to the world where the piece stands (`at`; ENG-SOILSEAM: the end's band and rock without them stood
@@ -809,14 +964,25 @@ let shaded: HTMLCanvasElement | null = null;
  */
 function shadeEnd(
   pic: CanvasImageSource, fw: number, fh: number, top: number, deep: GroundSheet['deep'], depth: [number, number],
-  at?: { w: number; x: number; y: number; right: boolean; left: number; ew: number },
+  at?: { w: number; x: number; y: number; right: boolean; left: number; ew: number }, soft?: HTMLCanvasElement | null,
 ): CanvasImageSource {
   try {
-    if (!shaded || canvasLost(shaded, 'bank end shade')) shaded = document.createElement('canvas');
+    const key = `${fh}|${top}|${depth[0]}|${depth[1]}|${deep.join()}|${at ? `${at.w}|${at.x}|${at.y}|${at.right}|${at.left}|${at.ew}|${!!lipShadeRows(at.w, at.y)}|${!!blobField()}` : ''}`, kept = shades.get(fw) ?? [];
+    shades.set(fw, kept);
+    const at0 = kept.findIndex((c) => { const has = shadeHolds.get(c); return !!has && has.pic === pic && has.soft === (soft ?? null) && has.key === key && !canvasLost(c, 'bank end shade'); });
+    // (the one used longest ago is painted over)
+    const shaded = at0 >= 0 ? kept.splice(at0, 1)[0] : kept.length < SHADES ? document.createElement('canvas') : kept.shift()!;
+    kept.push(shaded);
+    if (at0 >= 0) return shaded;
+    shadeHolds.delete(shaded);
     if (shaded.width !== fw || shaded.height !== fh) { shaded.width = fw; shaded.height = fh; }
     const g = shaded.getContext('2d')!;
     g.globalCompositeOperation = 'copy';
     g.drawImage(pic, 0, 0, fw, fh);
+    if (soft) {
+      g.globalCompositeOperation = 'destination-in';
+      g.drawImage(soft, 0, 0, soft.width * SOFT.small, soft.height * SOFT.small);
+    }
     g.globalCompositeOperation = 'source-atop';
     const rows = at && lipShadeRows(at.w, at.y);
     if (at && rows) {
@@ -845,10 +1011,122 @@ function shadeEnd(
     g.fillStyle = gr;
     g.fillRect(0, 0, fw, fh);
     g.globalCompositeOperation = 'source-over';
+    if (at) shadeHolds.set(shaded, { pic, soft: soft ?? null, key });
     return shaded;
   } catch {
     return pic;
   }
+}
+
+/** a soft field of clods, 0 to 1 (two sizes of smoothed squares of dice), in world units */
+function clods(x: number, y: number): number {
+  const die = (i: number, j: number) => { const v = Math.sin(i * 127.1 + j * 311.7) * 43758.5453; return v - Math.floor(v); };
+  const at = (u: number, v: number) => { const i = Math.floor(u), j = Math.floor(v), a = u - i, b = v - j, p = a * a * (3 - 2 * a), q = b * b * (3 - 2 * b); return (die(i, j) * (1 - p) + die(i + 1, j) * p) * (1 - q) + (die(i, j + 1) * (1 - p) + die(i + 1, j + 1) * p) * q; };
+  return 0.62 * at(x / 21, y / 25) + 0.38 * at(x / 8 + 40, y / 9 + 17);
+}
+/**
+ * THE ROCK'S INNER SIDE (the lead, 12-22; asked for by drawEnd's `room`). The end piece is solid from its face in to one width (END_SOLID.rim),
+ * so on a wide bank it stood as a flat panel with a side as straight as its face and a blunt foot, and on a low step, whose rock reaches in
+ * past the bank's own back, the higher bank's earth cut it off in one upright line through whatever boulder lay there. Here it goes over
+ * into the earth in clods: broad under the turf, narrower down to nothing at its foot, never as far in as `room` (the bank's own breadth).
+ * The face, its ink and the roots on it are as they were. Only a small mask is made and kept (its sixth, 24 KB, a few dozen a stage), and
+ * shadeEnd lays it on the copy it shades.
+ */
+const SOFT = { wide: 44, foot: 16, rim: 11, from: 50, shelf: 17, over: 26, end: 250, feather: 12, small: 6, tuft: 107 };
+const softMasks = new Map<string, HTMLCanvasElement>();
+function softMask(e: GroundSheet['end'], key: string, room: number, cut: number, face: (d: number) => number, hold?: number): HTMLCanvasElement | null {
+  const got = softMasks.get(key);
+  if (got && !canvasLost(got, 'soft bank end')) return got;
+  const mask = document.createElement('canvas'), k = END_H / e.h;
+  mask.width = Math.ceil(e.w / SOFT.small);
+  mask.height = Math.ceil(e.h / SOFT.small);
+  const m = mask.getContext('2d');
+  if (!m) return null;
+  const px = m.createImageData(mask.width, mask.height), u = SOFT.small * k, ease = (v: number) => { const a = Math.max(0, Math.min(1, v)); return a * a * (3 - 2 * a); };
+  for (let r = 0; r < mask.height; r++) {
+    const d = (r + 0.5) * u - e.surf * END_H, own0 = face(Math.max(0, d)), back = hold === undefined || d < HELD_TOP ? own0 : heldBack(own0, hold);
+    // (how far down the rock: 0 under the turf, 1 at its foot; a bank with its back to a higher one starts under the turf's fringe: the
+    //  brown shelf there is cut off by that bank too)
+    const t = ease((d - SOFT.from) / (SOFT.end - SOFT.from)), shut = room < Infinity, on = ease((d - (shut ? SOFT.shelf : SOFT.from)) / (shut ? 10 : SOFT.over));
+    const wide = Math.max(SOFT.rim, Math.min(SOFT.wide + (SOFT.foot - SOFT.wide) * t, room - back - SOFT.feather * 1.5));
+    for (let c = 0; c < mask.width; c++) {
+      // (in from the face, in units; the face itself, SOFT.rim of it, is left as painted)
+      const into = e.cx * e.w * k - (c + 0.5) * u - back, q = clods(into, d) - 0.5, n = q * Math.min(1, (wide - SOFT.rim) / 14);
+      const s = ease((wide - into + n * 36) / SOFT.feather + 0.5);
+      // (cut clean at a low step, whose own lip covers the cut outside: inside, it goes over into the earth above the cut)
+      const low = ease((cut - d - 3 + q * 14) / 14), edge = ease((into - SOFT.rim + 5) / 8);
+      // (and past the inner end of the grass tuft, by the wall, the dirt it stands in too: the lip's own grass is under it)
+      const by = shut ? 1 - ease((into + back - SOFT.tuft + q * 6) / 7) * ease((d + 2) / 5) : 1;
+      px.data[(r * mask.width + c) * 4 + 3] = Math.round(255 * (1 - edge * (1 - (1 - on + on * s) * low * by)));
+    }
+  }
+  m.putImageData(px, 0, 0);
+  if (softMasks.size >= 96) softMasks.delete(softMasks.keys().next().value!);
+  softMasks.set(key, mask);
+  return mask;
+}
+
+/** beside a higher bank: how far in the earth comes back over a low bank's brown band, from how far under its line (its grass ends there) down
+ *  past the band, and the pixels a unit of its picture */
+const BACK = { wide: 46, from: 11, to: 65, px: 2, small: 3 };
+/** the last ones made, by where they stand (each about 40 KB): one lies on two to four squares */
+const backs = new Map<string, HTMLCanvasElement>();
+/**
+ * THE BROWN BAND UNDER A LOW BANK'S GRASS, WHERE IT MEETS A HIGHER BANK at x (`dir` 1: this bank lies to the right of the join; its line at y).
+ * The band ran whole to the join, and the higher bank's earth, painted after it, cut it off there in one upright line beside his feet, through
+ * boulder and root (the lead, 12-22). Here the same painted earth comes back over it as it nears the wall, uneven as the rock's inner side is
+ * (softMask's clods), so the two banks' earth is one at the join. The grass over it stays. `room`: how far in it may reach.
+ */
+export function earthBack(ctx: C, w: number, x: number, dir: 1 | -1, y: number, room: number, viewBottom: number, viewTop: number, depthAt?: DepthAt) {
+  const wide = Math.min(BACK.wide, Math.floor(room)), x0 = dir > 0 ? x : x - wide, top = y + BACK.from, tall = BACK.to - BACK.from;
+  if (wide < 12 || offSquare(x0, top, x0 + wide, top + tall)) return;
+  const key = `${w}|${x}|${dir}|${y}|${wide}|${viewBottom}|${viewTop}|${depthAt ? depthAt(x).join() : ''}|${!!blobField()}`;
+  let cv = backs.get(key);
+  if (!cv || canvasLost(cv, 'earth by a wall')) {
+    cv = document.createElement('canvas');
+    cv.width = Math.ceil(wide * BACK.px);
+    cv.height = tall * BACK.px;
+    const mask = document.createElement('canvas'), n = BACK.small;
+    mask.width = Math.ceil(cv.width / n);
+    mask.height = Math.ceil(cv.height / n);
+    const g = cv.getContext('2d'), m = mask.getContext('2d');
+    if (!g || !m) return;
+    // (all of it, whatever square asked for it first)
+    const box = paintBox;
+    paintBox = null;
+    g.setTransform(BACK.px, 0, 0, BACK.px, -x0 * BACK.px, -top * BACK.px);
+    g.imageSmoothingQuality = 'high';
+    drawSoil(g, w, x0, x0 + wide, top, top + tall, viewBottom, viewTop, true, depthAt);
+    paintBox = box;
+    const px = m.createImageData(mask.width, mask.height), ease = (v: number) => { const a = Math.max(0, Math.min(1, v)); return a * a * (3 - 2 * a); };
+    for (let r = 0; r < mask.height; r++) for (let c = 0; c < mask.width; c++) {
+      // (in from the join and down from the grass, in units: whole at the join, none at `wide`)
+      const u = ((c + 0.5) * n) / BACK.px, into = dir > 0 ? u : wide - u, d = ((r + 0.5) * n) / BACK.px, q = clods(into + Math.abs(x % 97), d + 51) - 0.5;
+      px.data[(r * mask.width + c) * 4 + 3] = Math.round(255 * Math.max(ease((wide * 0.55 - into + q * wide * 0.8) / 12 + 0.5) * ease((wide - into - 2) / 8), ease(1.4 - into / 8)) * ease((d - 1 + q * 5) / 6));
+    }
+    m.putImageData(px, 0, 0);
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.globalCompositeOperation = 'destination-in';
+    g.drawImage(mask, 0, 0, mask.width * n, mask.height * n);
+    if (backs.size >= 24) backs.delete(backs.keys().next().value!);
+    backs.set(key, cv);
+  }
+  ctx.drawImage(cv, x0, top, cv.width / BACK.px, cv.height / BACK.px);
+}
+
+/** the mask for one end (`plain`: its piece; `e`: its frame, a held one's wider), its kind to 8 units of room and 4 of cut */
+function softFor(w: number, plain: GroundSheet['end'], e: GroundSheet['end'], room: number, cut: number, hold?: number): HTMLCanvasElement | null {
+  const near = room > 170 ? Infinity : Math.round(room / 8) * 8, low = Math.round(cut / 4) * 4;
+  return softMask(e, `${w}|${e.x},${e.y}|${near}|${hold ?? ''}|${low}`, near, low, (d) => paintedBack(w, plain, d), hold);
+}
+/** a held piece's frame: its room outside it too */
+const heldFrame = (e: GroundSheet['end']): GroundSheet['end'] => ({ ...e, w: e.w + HELD_ROOM, cx: (e.cx * e.w) / (e.w + HELD_ROOM) });
+/** an end's mask made ahead, for a stage getting ready (protoArt.ts warmEnds) */
+export function warmEnd(w: number, x: number, room: number, cut: number, hold?: number) {
+  const s = sheet(w);
+  if (!s) return;
+  const e = endFrame(s.g, x);
+  softFor(w, e, hold === undefined ? e : heldFrame(e), room, cut, hold);
 }
 
 /**
@@ -856,17 +1134,29 @@ function shadeEnd(
  * `fade` px (0: cut clean, a short step); `depth`: the bank's view (the top and bottom shadeSoil darkens its soil by), and the rock is
  * darkened with depth alike (shadeEnd)
  */
-export function drawEnd(ctx: C, w: number, x: number, y: number, right: boolean, cutAt?: number, fade?: number, depth?: [number, number]): boolean {
+export function drawEnd(ctx: C, w: number, x: number, y: number, right: boolean, cutAt?: number, fade?: number, depth?: [number, number], hold?: number, room?: number): boolean {
   const s = sheet(w);
   if (!s) return false;
-  const e = endFrame(s.g, x);
+  let e = endFrame(s.g, x);
   const k = END_H / e.h;
-  const ew = e.w * k;
-  const top = y - e.surf * END_H;
+  let ew = e.w * k;
+  const top = y - e.surf * END_H, plain = e;
+  // (its frame, a held one's room outside it too)
+  const dir = right ? 1 : -1, xi = x - dir * e.cx * ew, xo = x + dir * ((1 - e.cx) * ew + (hold === undefined ? 0 : HELD_ROOM * k));
+  if (offSquare(Math.min(xi, xo), top, Math.max(xi, xo), top + END_H)) return true;
   const faded = cutAt !== undefined ? endFaded(s.img, e, w, cutAt - top, fade) : null;
   if (cutAt !== undefined && !faded) return true;
-  const own = faded ?? endSolid(s.img, e, w);
-  const pic = own && depth ? shadeEnd(own, e.w, e.h, top, s.g.deep, depth, { w, x, y, right, left: -e.cx * ew, ew }) : own;
+  let own = faded ?? endSolid(s.img, e, w);
+  if (hold !== undefined) {
+    const held = heldEnd(own ?? s.img, !!own, w, e, `${w}|${e.x},${e.y}|${hold}|${cutAt === undefined ? '' : Math.round((cutAt - top) / 8)}|${fade ?? ''}`, hold);
+    if (held) {
+      own = held;
+      e = heldFrame(e);
+      ew = e.w * k;
+    }
+  }
+  const soft = room !== undefined && own && depth ? softFor(w, plain, e, room, fade === 0 && cutAt !== undefined ? cutAt - y : Infinity, hold) : null;
+  const pic = own && depth ? shadeEnd(own, e.w, e.h, top, s.g.deep, depth, { w, x, y, right, left: -e.cx * ew, ew }, soft) : own;
   ctx.save();
   ctx.translate(x, 0);
   if (!right) ctx.scale(-1, 1);

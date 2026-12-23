@@ -2,6 +2,7 @@
  * Game-wide rules of the 2026-10-28 groundwork: the goals' shares (goals.ts) and the crumbled platforms' slow, out-of-sight regrowth
  * (regrow.ts). (Worlds 1-4's backdrops through the day: stageBackdrops.test.ts.)
  */
+import './direct/registry.ts'; // (the levels laid by hand: without it the old builders' table has none to hand over)
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { GOAL_SHARE, easyGoalFor, goalCounts, normalGoal, onCrumbling, withGoals } from './goals.ts';
@@ -95,8 +96,10 @@ test('goals: every hand-built stage of Worlds 1-4 with a count lands in Matt\'s 
   //  goal (every want calmed, the door) is judged in directLevel39.test.ts. 2, not 3, since DIRECT-48: 4-8 is the direct level
   //  direct/level48.ts, its plan row 'sprint' ("Her Cliff, Floor by Floor": nobody to free, the shrine at the top), so its old hand build
   //  (the nests) has nothing to judge here; its goal (the shrine alone, nothing to count) is judged in directLevel48.test.ts "the goal",
-  //  with plants. The hand path's counts: 2-8 and 4-9)
-  assert.ok(checked >= 2, `${checked} stages checked`);
+  //  with plants. 1, not 2, since DIRECT-49: 4-9 is the direct level direct/level49.ts, its plan row 'sprint' ("Nothing Climbs My
+  //  Cliffs": her door at the top, no count; the old gauntlet's guards went with the old stage), so its old hand build has nothing to judge
+  //  here; its goal (her door alone) is judged in directLevel49.test.ts. The hand path's counts: 2-8)
+  assert.ok(checked >= 1, `${checked} stages checked`);
 });
 
 // ───────────────────────────── crumbling platforms ─────────────────────────────

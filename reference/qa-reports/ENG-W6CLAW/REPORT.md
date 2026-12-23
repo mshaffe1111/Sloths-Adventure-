@@ -1,0 +1,79 @@
+# ENG-W6CLAW: under a root, back on top, round its end, from one to the next
+
+STATE: FROZEN at 86f9e3bbf0e5f2358e6f47012dc3052e316134b8, moves 1 to 4 (the commits after it are this report and its logs only). The look accepted by
+the lead at 11:03 AM ET, 12-23.
+Base 9dc08cb3: the World 5 join 77d35594 with t-eng-w6a 04b98392 merged in. Published on t-eng-stepfoot (this session pushes nowhere else).
+
+WHAT IT IS: src/game/clawRoot.ts (the rules, pure), engine.ts clawMove (he is `hanging` all the while), clawReach.ts (the level check's flights),
+pieces/clawRootPiece.ts (a code-drawn stand-in), direct/clawRootHarness.ts (toy 6-65), tools/inspect/clawSkill.ts (the bots),
+tools/difficulty/clawHand.ts (the shared hand). A level's page: LEVEL-BUILDER.md.
+
+| bar | result | log |
+|---|---|---|
+| src/game/clawRoot.test.ts, clawRootPlay.test.ts | 23 of 23, both settings, clear and gray | |
+| planted: the arriving thumb drops him | red | |
+| planted: the same root takes him back | red | |
+| planted: the root's top runs on under its tree | red (the Easy bug below) | |
+| planted: Dot's line stays as he hangs | red | |
+| the five bots, plain input and touch | 27 of 27 and 27 of 27 | logs/bots-fake.txt, bots-touch.txt |
+| the bots with the skill off | 0 of 9 | logs/bots-control-noclaw.txt |
+| the shared hand | LEVEL-BUILDER.md, at the top | logs/hand-normal.txt, hand-easy.txt |
+| lock, 16 layouts, against 9dc08cb3 | 86f9e3bb: 102 of 102 stages unchanged, 3264 builds, 0 moved (f43fb267 and d9f7a47c the same) | logs/lock16-*.txt |
+| drawcheck, alone: the toy, 6-5, 1-4, 4-1, 5-5, both shapes | played 10 of 10 asked, PASS (229 s); not the gate's whole list | logs/drawcheck-86f9e3bb.txt |
+| tsc, generalitycheck | clean, PASS | |
+
+STILLS: stills/moves-1-2-*.jpg, moves-3-4-*.jpg, upright and sideways, looked at.
+
+THE MERGE's one conflict (engine.ts, the walls): both lines kept. The narrow top's is covered by w5NarrowTop.test.ts (red without it). The open
+water's changes nothing I could find: 256 set swims and 26,628 random swum frames came out the same without it, so it has no test.
+
+ROUGH
+- His turn is the double jump's tuck, and the tucked toes are ENG-W6A's stand-in: neither is a drawing of its own.
+- The leaf is shut at a catch on a marked root only. On an ordinary rope it still counts as open after the catch, as it is live: changing that changes
+  how live levels play, and the lock compares what is laid, not how it plays, so it could not have shown it safe.
+- The level check flies no second jump to or from an underside, so it may refuse a place a double jump would reach.
+
+FOUND, NOT MINE: `passX` takes a line away only once he stands on the ground past its spot. Any line about something he does while hanging stays up.
+
+LEARNED
+- A floor laid on under something solid is a way into it: the kinder landings of Easy find it. Lay floors only where he can stand.
+- When three different hands miss the same number, the measuring is broken, not the thumb: every second try began still hanging from the last.
+- Wait for a check before the commit it guards: once I published with the bots at 0 of 27.
+- Look for an existing file before writing one: `clawHarness.ts` was World 4's.
+
+## A ROOT IN MID-CLIMB (written 11:39 AM ET, 12-23)
+New: `grows` on a root and `stiltRoots` in a beat (LEVEL-BUILDER.md). 26 of 26 Claw tests (3 new, on the real engine). The five bots on toy 6-66: 108 of 108 plain, 108 of
+108 touch (logs/bots-midclimb-*.txt); skill off, 52 of 108 reached the end and 3 of 108 cleanly. Planted: "any end counts as fastened" turns the refusal test red.
+Stills looked at: mid-climb-glide-*, mid-climb-storeys-*, and stilt-foot-water-and-wall-sideways (a stilt on ground, in clear, in gray, and a root out of a cliff: laid for
+the picture only, on no toy).
+Rough: code-drawn, like the rest of the Claw. A stilt's foot spreads about 80 px each way: near a bank's edge its toes hang over.
+Lock, 16 layouts, b7955e15c against 9dc08cb3: 102 of 102 stages unchanged, 3264 builds, 0 moved (logs/lock16-b7955e15-vs-9dc08cb3.txt).
+Found, not mine: toy 6-63, the kid bot, Easy, seed 7 fails here and on 86f9e3bbf alike (one rescue, at x 4179).
+
+## THE TREE AND ITS ROOT ARE ONE BODY, AND NO SPIKES IN THE SKY (12-23)
+Drawing only: one file, pieces/clawRootPiece.ts. A tree's foot runs out into the root both ways over about its own width, its bark's lines turning into the root's; the root
+is up to 9 px thicker under a tree. The spikes the lead saw in 6-2 were stumps 300 px tall: over 200 px a stump is now drawn as a tree, out of the picture; under it, broken
+off with pale wood on top. Before and after: stills/one-body-before-after-*.jpg (stumps laid for the picture only; no toy has them). moves-1-2-* and moves-3-4-* shot again.
+A tall stump's wood now goes as high as its picture: into the first floor over it, or to the top a trunk has (y -600). Never through a storey.
+
+## THE LEVEL CHECK AND THE BOTS, FOR 6-8 (12-23)
+- A chain of lianas is read on hand-made stages, right and left (levelCheck.ts 3a); a wall across the whole leap shuts it, a lower one is not looked at. lianaChainDirect.test.ts, 8 tests.
+- A second jump to and from an underside (clawReach.ts), held against the engine at 30 places. A bot still never does one to an underside, and tools/inspect/route.ts does not ask it to.
+- Off a swinging liana to a root (lianaRoots; the bots' `swing` in clawSkill.ts). 216 of 216 home on 6-67 and 6-68, 206 cleanly; skill off, 25 of 72.
+- Stilts over a tide stood on its highest mark, so 6-8's ended in the air (DIRECT-68 saw it): now they ask the water where it stands.
+- A tree that goes up into a storey is drawn behind it: stills/tree-into-a-storey-both.jpg (laid for the picture; no toy has it).
+- On the brushstroke every part of the Claw is in ink where he has not been, stilts too: stills/stilt-in-ink-both.jpg (a stilt, a tree and a tide laid on toy 6-83 for the picture only).
+  Its last hand's breadth in gray water too: stills/stilt-foot-in-ink-both.jpg. Rough: a leg in CLEAR water stays in colour on bare paper.
+
+## THE WHOLE ROUND ON 209b79f76 (12-23)
+- Lock, 16 layouts, against 9dc08cb3: 102 of 102 stages unchanged, 3264 builds, 0 moved (logs/lock16-209b79f7-vs-9dc08cb3.txt).
+- Drawcheck, alone: 6-65, 6-66, 6-67, 6-83, 6-5, 1-4, both shapes, 12 of 12, PASS (logs/drawcheck-209b79f7.txt). Not the gate's whole list, and no toy has a stilt in ink.
+- Every toy's bots: 1803 of 1836 home (logs/bots-all-toys-209b79f7.txt). The 33 that failed are on 6-73 (23), 6-74 (8), 6-76 (1) and 6-63 (1, the kid, Easy, seed 7, x 4179), and the same
+  toys give the same lines on e87fa94c0 without this work. The Claw's four: 432 of 432.
+FOUND, NOT MINE: the ink stamp's flat 40 px squares show as hard bands on tall wood (stills/ink-hard-bands-for-stroke-upright.jpg; strokeArt.ts stampInked).
+FOUND, NOT MINE: World 6's thin plank looks sawn along its underside. It is the kit's picture of a whole stump standing on the ground (assets/kits/w6.webp), squashed into a shelf.
+
+## AFTER THAT ROUND (12-23)
+- The bots' let-go from a liana: a press that did not take him off was never made again, and the thumb left on Jump climbed him to the liana's top for 20 s (6-8, adult and kid). Now it is
+  made again after 0.4 s. On 6-8 itself (899f54320, TIDE_SKILL off): 32 of 32 to the door, nobody lifted on: 26 Normal, 6 Easy. No test of its own: my small copy of the row never showed it.
+- A tall stump under another marked root is broken off as high as it was laid: grown into that root it stood where he hangs.

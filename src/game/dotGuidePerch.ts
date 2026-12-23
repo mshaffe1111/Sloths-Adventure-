@@ -6,6 +6,7 @@
  * Pure geometry: world points in, world or screen points out. The screen's safe area comes from the HUD (setGuideSafeArea), with a
  * fallback until the new HUD registers its own: the band under the top HUD, and never the bottom corners (the thumbs).
  */
+import { FLICKER_ROOM, SPEAKER_DOWN, SPEAKER_UP } from './speaker.ts';
 import type { TopicId } from './dotGuide.ts';
 import { grownSteps } from './helpLadder.ts';
 import { toScreenX, toScreenY, type GuideView } from './dotGuideView.ts';
@@ -278,7 +279,7 @@ export function choosePerch(v: GuideView, t: Target, safe: SafeArea): Perch | nu
     if (d < Math.max(PERCH_NEAR.min, Math.min(t.r * z, 50) + 24) || d > maxD) return Infinity;
     // clear of animals and hazards, and of a want's drawn box (the animal her line may be about: she sits by it, never on it, job 8b)
     for (const e of v.enemies) if (!e.defeated && Math.hypot(e.x - x, e.y - y) < 110) return Infinity;
-    for (const b of v.wants) if (x > b.x0 - 30 && x < b.x1 + 30 && y > b.y0 - 30 && y < b.y1 + 40) return Infinity;
+    for (const l of [v.wants, v.dangers]) for (const b of l) if (x > b.x0 - 30 && x < b.x1 + 30 && y > b.y0 - 30 && y < b.y1 + 40) return Infinity;
     for (const h of v.hazards) if (Math.hypot(h.x - x, h.y - y) < 140) return Infinity;
     // closer to the best distance is better; above the target a little better (she looks down at it)
     return Math.abs(d - PERCH_NEAR.best) + (sy < ty ? -25 : 0);
@@ -459,6 +460,41 @@ export function placeBubble(
 }
 
 /**
+ * Where the card of a line said by somebody who STANDS IN THE STAGE goes (speaker.ts: the Butler; `by` his face, world px): over him, else under
+ * his feet, else on his far side from Pokey; never on him or on Pokey, and never past Pokey on the other side: there, sideways, its tail stood
+ * at Pokey's head and it read as Pokey's own thought (ENG-W5T's stills). The rest as placeBubble has it. `hard` and `must` are added to
+ */
+export function placeSpeaker(v: GuideView, by: { x: number; y: number; kind?: string }, w: number, h: number, safe: SafeArea, avoid: readonly Rect[], hard: Rect[], body: Rect, law: readonly Rect[], soft: readonly Rect[], pick: readonly Rect[], must: Rect[]): BubblePlace {
+  const z = v.zoom, r = safe.rect;
+  const x = toScreenX(v, by.x), y = toScreenY(v, by.y), px = toScreenX(v, viewMid(v));
+  const small = by.kind === 'flicker', upR = small ? FLICKER_ROOM : SPEAKER_UP, down = small ? FLICKER_ROOM : SPEAKER_DOWN; // (ENG-W6LIGHTS)
+  hard.push({ x0: x - 30 * z, y0: y - upR * z, x1: x + 30 * z, y1: y + down * z });
+  // (24 px short of Pokey's middle: room for a card centred on a speaker who stands close, its tail clear of its name tab)
+  if (Math.abs(x - px) > 60 * z) must.push(x > px ? { x0: r.x0, y0: r.y0 - BUBBLE_TAG_H, x1: px - 24 * z, y1: r.y1 } : { x0: px + 24 * z, y0: r.y0 - BUBBLE_TAG_H, x1: r.x1, y1: r.y1 });
+  // (measured from his body's middle, with his own half height: placeBubble's gap is made for Dot, who is small)
+  const half = ((upR + down) / 2) * z;
+  const b = placeBubble(x, y + ((down - upR) / 2) * z, w, h, safe, avoid, ['above', 'below', x > px ? 'right' : 'left'], half - 12, hard, half, body, law, soft, pick, must);
+  // (under his feet: centred on him if a spot a little lower is clear, or its tail stands behind its own name tab)
+  if (b.y > y) for (let yy = b.y; yy <= Math.min(b.y + 48, r.y1 - h); yy += 4) {
+    const x0 = Math.max(r.x0, Math.min(r.x1 - w, x - w / 2)), box = { x0, y0: yy - BUBBLE_TAG_H, x1: x0 + w, y1: yy + h };
+    if (![safe.keepOut, safe.never ?? [], avoid, hard, law, soft, pick, must].some((l) => l.some((k) => overlap(box, k) > 0))) return { x: x0, y: yy, tail: 't', at: Math.max(18, Math.min(w - 30, x - x0 - 8)), cost: b.cost };
+  }
+  // (an otter is small, one of several, and Pokey stands close by him: a card far off reads as another's. So it goes under his feet or over his head, slid
+  //  along till it is clear of everything, before it goes far; what a double jump might pass gives way first. ENG-W6LIGHTS)
+  if (by.kind === 'otter' && Math.max(b.x - x, x - b.x - w, b.y - BUBBLE_TAG_H - y, y - b.y - h) > OTTER_FAR) {
+    const all = [safe.keepOut, safe.never ?? [], avoid, hard, law, pick, must], up = y - upR * z - 12 - h, dn = y + down * z + 12 + BUBBLE_TAG_H;
+    for (const lists of [[...all, soft], all]) for (let d = 0; d <= w / 2 - 18; d += 6) for (const [y0, tail] of [[dn, 't'], [up, 'b']] as const) for (const s of [-1, 1]) for (let k = 0; k <= 24; k += 6) {
+      const x0 = Math.max(r.x0, Math.min(r.x1 - w, x - w / 2 + s * d)), yy = y0 + (tail === 't' ? k : -k), box = { x0, y0: yy - BUBBLE_TAG_H, x1: x0 + w, y1: yy + h };
+      if (box.y0 < r.y0 || box.y1 > r.y1 || lists.some((l) => l.some((q) => overlap(box, q) > 0))) continue;
+      return { x: x0, y: yy, tail, at: Math.max(18, Math.min(w - 30, x - x0 - 8)), cost: b.cost };
+    }
+  }
+  return b;
+}
+/** an otter's card this far from his face or nearer reads as his (screen px) */
+const OTTER_FAR = 72;
+
+/**
  * Has Pokey come under a card that is already up (at bx, by, size bw x bh, screen px)? Then it moves to the half of the screen away from
  * him (DotGuide.tsx). His box 4 px out at his sides and feet; over his head, 12 px out: his painted head and ears (R-165.634, the same
  * reach placeBubble keeps clear)
@@ -466,11 +502,18 @@ export function placeBubble(
 /** Has a want's box (wantRects: its animal, the answer she points at) come under a card that is up (at bx, by, size bw x bh, screen px)?
  *  Then it is placed again (DotGuide.tsx), as for Pokey. Job 9a */
 export function cardOnWant(v: GuideView, bx: number, by: number, bw: number, bh: number): boolean {
-  if (!v.wants.length) return false;
-  const c = { x0: bx, y0: by - BUBBLE_TAG_H, x1: bx + bw, y1: by + bh };
-  return wantRects(v, WANT_CARD).some((b) => c.x0 < b.x1 && c.x1 > b.x0 && c.y0 < b.y1 && c.y1 > b.y0);
+  return cardOn(v, v.wants, bx, by, bw, bh);
 }
-const WANT_CARD: Rect[] = [];
+/** ... or has something live (GuideView.dangers: a butler on his walk, his tea, a chair on its hop)? */
+export function cardOnDanger(v: GuideView, bx: number, by: number, bw: number, bh: number): boolean {
+  return cardOn(v, v.dangers, bx, by, bw, bh);
+}
+function cardOn(v: GuideView, boxes: GuideView['wants'], bx: number, by: number, bw: number, bh: number): boolean {
+  if (!boxes.length) return false;
+  CARD_ON.length = 0;
+  return wantBoxes(v, boxes, WANT_CLEAR, CARD_ON).some((b) => bx < b.x1 && bx + bw > b.x0 && by - BUBBLE_TAG_H < b.y1 && by + bh > b.y0);
+}
+const CARD_ON: Rect[] = [];
 
 export function cardOnHim(v: GuideView, bx: number, by: number, bw: number, bh: number): boolean {
   const pr = pokeyRect(v, 4);
@@ -512,6 +555,8 @@ export function dangerRects(v: GuideView, out: Rect[]): Rect[] {
 }
 /** how far (css px) her card keeps off a want's box (wantRects): a hair of air, so its edge never touches the art */
 export const WANT_CLEAR = 8;
+/** ... and, as a card is put down, off the sides of what is live (GuideView.dangers): a butler walks 170 px/s, a chair hops 56 */
+export const DANGER_ROOM = 56;
 /**
  * The want kit on screen (GuideView.wants: wantArt.ts wantKeepOuts): each wanting animal's drawn box, the hanging bat's too (it is no
  * Enemy), and the answer her point ring shows (the hook, the seat). Her card is about them, so it never covers them: they are in the
@@ -520,11 +565,17 @@ export const WANT_CLEAR = 8;
  * the animals alone it still lost to a spot near her (an overlap there cost less than the distance to a clear one)
  */
 export function wantRects(v: GuideView, out: Rect[]): Rect[] {
-  if (out === WANT_SPOT || out === WANT_CARD) out.length = 0;
-  for (const b of v.wants) {
+  const now = out === WANT_SPOT;
+  if (now) out.length = 0;
+  wantBoxes(v, v.wants, WANT_CLEAR, out);
+  // (what is live: for where she hovers, where it is; to put a card, with room beside it to walk in, or it was under it again at once)
+  return wantBoxes(v, v.dangers, now ? WANT_CLEAR : DANGER_ROOM, out);
+}
+function wantBoxes(v: GuideView, boxes: GuideView['wants'], side: number, out: Rect[]): Rect[] {
+  for (const b of boxes) {
     const x0 = toScreenX(v, b.x0), x1 = toScreenX(v, b.x1), y0 = toScreenY(v, b.y0), y1 = toScreenY(v, b.y1);
     if (x1 < -60 || x0 > v.cssW + 60 || y1 < -60 || y0 > v.cssH + 60) continue;
-    out.push({ x0: x0 - WANT_CLEAR, y0: y0 - WANT_CLEAR, x1: x1 + WANT_CLEAR, y1: y1 + WANT_CLEAR });
+    out.push({ x0: x0 - side, y0: y0 - WANT_CLEAR, x1: x1 + side, y1: y1 + WANT_CLEAR });
   }
   return out;
 }

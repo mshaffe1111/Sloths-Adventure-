@@ -9,7 +9,7 @@
 import { studiesEnabled, studyAtlas, studyFrame, studyPick } from './heroStudies.ts';
 import { standardAtlas, stdFrame, stdPick, stdStill, warmStandardAtlas, type StdChoice } from './heroStandard.ts';
 import { STD_STAND_H, type StdFrame } from './heroStandardData.ts';
-import { polishEnabled } from './polish.ts';
+import { polishEnabled, shadowOnTop } from './polish.ts';
 import type { PlayerState } from './types.ts';
 import { HERO_CLIMB, HERO_FRAMES, HERO_RUN, HERO_STAND_H, type HeroFrame } from './heroAtlasData.ts';
 import { drawAuras } from './miloVariants.ts';
@@ -19,6 +19,7 @@ import { makeTintedCanvas, type Coat } from './heroTint.ts';
 import { trackAtlas } from './atlasLoader.ts';
 import { rimFor, rimOn } from './heroRim.ts';
 import { clipPick, heroClipsAreLive, heroClipsLive, pairSway } from './heroClips.ts';
+import type { HeldSheet } from './heldSheet.ts';
 import { drawVineHang } from './heroVine.ts';
 import { drawSwimHero } from './heroSwim.ts';
 import { drawRopeHang } from './heroRope.ts';
@@ -94,15 +95,15 @@ export function warmHeroAtlas() {
 
 // the standard hero's atlas in the reward coat (made once per coat, like the main one)
 const stdTinted: Partial<Record<Coat, HTMLCanvasElement | null>> = {};
-export function stdSheet(img: HTMLImageElement): CanvasImageSource {
+export function stdSheet(img: HeldSheet): CanvasImageSource {
   if (coat === 'none') return img;
   if (stdTinted[coat] === undefined) stdTinted[coat] = makeTintedCanvas(img, coat);
   return stdTinted[coat] ?? img;
 }
 // (a Map, not a WeakMap, so a change of coat can reach every copy; the sheets it is keyed by are the hero's own, kept for good anyway)
-const otherTinted = new Map<HTMLImageElement, Partial<Record<Coat, HTMLCanvasElement | null>>>();
+const otherTinted = new Map<HeldSheet, Partial<Record<Coat, HTMLCanvasElement | null>>>();
 /** any other sheet of the hero's art (the cutscene poses, heroStory.ts) in the reward coat he is wearing, made once per coat */
-export function heroCoatSheet(img: HTMLImageElement): CanvasImageSource {
+export function heroCoatSheet(img: HeldSheet): CanvasImageSource {
   if (coat === 'none') return img;
   let per = otherTinted.get(img);
   if (!per) otherTinted.set(img, (per = {}));
@@ -342,12 +343,9 @@ export function drawHeroSprite(ctx: CanvasRenderingContext2D, p: PlayerState, ti
 
   ctx.save();
   ctx.translate(p.x + (p.grounded ? p.drawDx ?? 0 : 0), p.y);
-  if (!polishEnabled() && p.grounded && !p.climbing && !p.isVineSwinging && !p.hanging) {
+  if (!polishEnabled() && p.grounded && !p.climbing && !p.isVineSwinging && !p.hanging && !p.noShadow) {
     const sc = (1 / p.squashY) * (p.ducking ? 1.3 : 1.05) * HERO_SPRITE_SCALE;
-    ctx.fillStyle = 'rgba(15,23,42,0.36)';
-    ctx.beginPath();
-    ctx.ellipse(0, 0, 22 * sc, 5.5 * sc, 0, 0, Math.PI * 2);
-    ctx.fill();
+    drawFootDisc(ctx, p, 22 * sc);
   }
   if (study && sf && study.mode === 'swing') ctx.rotate(study.tilt ?? 0);
   ctx.scale(p.facing * p.squashX, p.squashY);
@@ -399,19 +397,27 @@ export function drawHeroSprite(ctx: CanvasRenderingContext2D, p: PlayerState, ti
   return true;
 }
 
+/** the flat shadow disc at his feet (drawn about his own point), `w` px either side; on a top narrower than itself it keeps to that top
+ *  (p.shadowRun, World 5), never hanging in the air either side */
+export function drawFootDisc(ctx: CanvasRenderingContext2D, p: Pick<PlayerState, 'x' | 'grounded' | 'drawDx' | 'shadowRun'>, w: number) {
+  const x = p.x + (p.grounded ? p.drawDx ?? 0 : 0), on = p.shadowRun && shadowOnTop(p.shadowRun, x, w);
+  if (on === null) return;
+  ctx.fillStyle = 'rgba(15,23,42,0.36)';
+  ctx.beginPath();
+  ctx.ellipse(on ? on.x - x : 0, 0, on ? on.w : w, (on ? on.w : w) * 0.25, 0, 0, Math.PI * 2);
+  ctx.fill();
+}
+
 /** draws one frame of the standard hero. It turns and squashes the way the main hero does, so every effect (the flip, the hang, the vine) behaves the same */
-function drawStandard(ctx: CanvasRenderingContext2D, p: PlayerState, time: number, ch: StdChoice, img: HTMLImageElement, clipF?: StdFrame, clipK?: number): boolean {
+function drawStandard(ctx: CanvasRenderingContext2D, p: PlayerState, time: number, ch: StdChoice, img: HeldSheet, clipF?: StdFrame, clipK?: number): boolean {
   const f = clipF ?? stdFrame(ch.name);
   if (!f) return false;
   const k = clipK ?? STD_K;
   ctx.save();
   ctx.translate(p.x + (p.grounded ? p.drawDx ?? 0 : 0), p.y);
-  if (!polishEnabled() && p.grounded && !p.climbing && !p.isVineSwinging && !p.hanging) {
+  if (!polishEnabled() && p.grounded && !p.climbing && !p.isVineSwinging && !p.hanging && !p.noShadow) {
     const sc = (1 / p.squashY) * (p.ducking ? 1.3 : 1.05) * HERO_SPRITE_SCALE;
-    ctx.fillStyle = 'rgba(15,23,42,0.36)';
-    ctx.beginPath();
-    ctx.ellipse(0, 0, 22 * sc, 5.5 * sc, 0, 0, Math.PI * 2);
-    ctx.fill();
+    drawFootDisc(ctx, p, 22 * sc);
   }
   // the rope ends at his feet, so a vine swing turns the whole body about them
   if (ch.swing !== undefined) ctx.rotate(ch.swing);

@@ -1,0 +1,29 @@
+# head d9cf32de4 + timers (not committed): per check ms and the air test's parts (flood = airFrom: gather+key+new flood; lands; wall = wallIn; room = roomOn; nf floods asked, nl landings, nw wall asks), 1-1 Easy, fresh process each, 3 reps, box otherwise idle
+== rep 1  19:18:04 up 7 min,  0 user,  load average: 0.12, 0.40, 0.24
+#1 50.0 {"wall":0.7,"lands":3.8,"flood":5.1,"room":0.7,"walkSetup":0.2,"nw":596,"nl":486,"nf":137}
+#2 11.6 {"wall":2.1,"lands":0.4,"flood":2.6,"room":0.3,"walkSetup":0.1,"nw":596,"nl":486,"nf":137}
+#3 18.8 {"wall":0.6,"lands":0.3,"flood":1.9,"room":0.3,"walkSetup":0.2,"nw":596,"nl":486,"nf":137}
+#4 17.0 {"wall":0.7,"lands":0.3,"flood":2.2,"room":0.5,"walkSetup":0.2,"nw":596,"nl":486,"nf":137}
+#5 9.3 {"wall":0.4,"lands":0.3,"flood":1.9,"room":0.3,"walkSetup":0.1,"nw":596,"nl":486,"nf":137}
+#6 7.5 {"wall":0.3,"lands":0.3,"flood":1.1,"room":0.3,"walkSetup":0.2,"nw":596,"nl":486,"nf":137}
+#7 12.4 {"wall":0.3,"lands":3,"flood":2.9,"room":0.3,"walkSetup":0.1,"nw":568,"nl":461,"nf":136}
+#8 14.3 {"wall":0.3,"lands":2,"flood":3.6,"room":0.3,"walkSetup":0.1,"nw":544,"nl":439,"nf":136}
+== rep 2  19:18:05 up 7 min,  0 user,  load average: 0.35, 0.44, 0.25
+#1 52.9 {"wall":0.8,"lands":4.1,"flood":8.8,"room":0.7,"walkSetup":0.2,"nw":596,"nl":486,"nf":137}
+#2 17.7 {"wall":0.6,"lands":0.3,"flood":9.7,"room":0.3,"walkSetup":0.2,"nw":596,"nl":486,"nf":137}
+#3 17.2 {"wall":0.6,"lands":0.3,"flood":1.9,"room":0.3,"walkSetup":0.2,"nw":596,"nl":486,"nf":137}
+#4 9.9 {"wall":0.5,"lands":0.3,"flood":1.7,"room":0.3,"walkSetup":0.1,"nw":596,"nl":486,"nf":137}
+#5 10.2 {"wall":0.4,"lands":0.3,"flood":1.8,"room":0.3,"walkSetup":0.2,"nw":596,"nl":486,"nf":137}
+#6 11.2 {"wall":1.6,"lands":0.3,"flood":1.4,"room":0.3,"walkSetup":0.2,"nw":596,"nl":486,"nf":137}
+#7 15.4 {"wall":0.4,"lands":2.9,"flood":3.2,"room":0.3,"walkSetup":0.1,"nw":568,"nl":461,"nf":136}
+#8 12.7 {"wall":0.3,"lands":2.2,"flood":1.8,"room":0.3,"walkSetup":0.1,"nw":544,"nl":439,"nf":136}
+== rep 3  19:18:07 up 7 min,  0 user,  load average: 0.35, 0.44, 0.25
+#1 48.5 {"wall":0.7,"lands":3.5,"flood":6.5,"room":0.7,"walkSetup":0.2,"nw":596,"nl":486,"nf":137}
+#2 11.1 {"wall":2.3,"lands":0.3,"flood":2.3,"room":0.3,"walkSetup":0.1,"nw":596,"nl":486,"nf":137}
+#3 18.8 {"wall":0.6,"lands":0.3,"flood":3.9,"room":0.3,"walkSetup":0.2,"nw":596,"nl":486,"nf":137}
+#4 10.5 {"wall":0.6,"lands":0.3,"flood":1.7,"room":0.3,"walkSetup":0.1,"nw":596,"nl":486,"nf":137}
+#5 10.1 {"wall":0.6,"lands":0.3,"flood":2.1,"room":0.6,"walkSetup":0.2,"nw":596,"nl":486,"nf":137}
+#6 7.0 {"wall":0.3,"lands":0.2,"flood":1.1,"room":0.2,"walkSetup":0.2,"nw":596,"nl":486,"nf":137}
+#7 17.9 {"wall":0.3,"lands":6.9,"flood":4.4,"room":0.3,"walkSetup":0.1,"nw":568,"nl":461,"nf":136}
+#8 13.1 {"wall":0.2,"lands":1.9,"flood":3.3,"room":0.3,"walkSetup":0.1,"nw":544,"nl":439,"nf":136}
+EXIT 0

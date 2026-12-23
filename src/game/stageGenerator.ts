@@ -24,7 +24,7 @@ import { w1Finish, w1World } from './gen2/worlds/w1.ts';
 import { capFlagSpans, heartBy } from './easyMode.ts';
 import { dipWayOut } from './dipWayOut.ts';
 import type { Difficulty } from './difficulty.ts';
-import { buildW2Stage, W2_STAGES } from './w2Stages.ts';
+import { buildW2Stage, W2_STAGES, dryBanks, W2_FLAG_SPAN, W2_LAST_SPAN } from './w2Stages.ts';
 import { DOT_STAGE_ID, dotGeneratedStage } from './dotFlightStage.ts';
 import { MEECA_STAGE_ID } from './extraStages.ts';
 import { meecaGeneratedStage } from './meecaStage.ts';
@@ -88,6 +88,10 @@ export interface GeneratedStage {
   ledges?: import('./phrase.ts').ListeningLedge[];
   /** a direct level's painted backdrops (backdrop.ts; pieces/backdropPiece.ts): a tall painted scene stood in the world behind everything */
   backdrops?: import('./backdrop.ts').Backdrop[];
+  /** the great tree's limbs (limbLine.ts; pieces/backdropPiece.ts draws them) */
+  limbs?: import('./limbLine.ts').Limb[];
+  /** (ENG-W5C) up in the crown: where the forest floor behind fades to the view from the trees (direct/lay.ts DirectLayout.crown) */
+  crown?: { from: number; over: number };
   /** a direct level's HUM COMPASS point (humPoint.ts; pieces/humPiece.ts): a low hum there, louder as he nears it. Read by nothing else */
   humPoint?: { x: number; y: number; reach?: number };
   /** a direct level's PLACES in the order he meets them, with its words for each (lostWatch.ts; pieces/lostPiece.ts): Dot names the next
@@ -114,7 +118,9 @@ export interface GeneratedStage {
   arena?: { left: number; right: number; floor: number };
   /** mid-level respawn flags (Mario-style). `order`: the order he meets it in, on a stage laid as a LOOP (direct/lay.ts DirectLayout
    *  `flagsMet`: the way runs both ways in x, so a flag counts as further by this, never by x: gen2/tower.ts flagFurther). Unset: by x */
-  checkpoints?: Array<{ x: number; y: number; reached: boolean; order?: number }>;
+  checkpoints?: Array<{ x: number; y: number; reached: boolean; order?: number; /** a golden orchid post, drawn by its own piece (w5Dare.ts) [ENG-W5F] */ post?: true; /** it saves nobody now: its orchid is taken, or it is wilted [ENG-W5F] */ closed?: true }>;
+  /** 5-5's golden orchid posts, teapot steam and hanging baskets (w5Dare.ts; pieces/darePiece.ts) [ENG-W5F] */
+  dare?: import('./w5Dare.ts').DareLaid;
   /** y of the water/pit surface; falling below it costs a life */
   waterY?: number;
   /**
@@ -144,6 +150,8 @@ export interface GeneratedStage {
   notches?: import('./pieces/notchPiece.ts').Notch[];
   /** FAR VIEWS (pieces/viewPiece.ts; laid from beat rows, direct/lay.ts Beat.views): painted far scenery behind the world */
   views?: import('./pieces/viewPiece.ts').View[];
+  /** QUIET PLACES (quietPlace.ts; laid from beat rows, direct/lay.ts Beat.quiet): where the music sinks away and one line plays alone */
+  quiet?: import('./quietPlace.ts').QuietRow[];
   /** WINCH-GATES on the horn clock (pieces/gatePiece.ts; laid from beat rows, direct/lay.ts Beat.winchGates): lifted after the horn */
   winchGates?: import('./pieces/gatePiece.ts').Gate[];
   /** HUNG PLATFORMS under soldiers' lines (pieces/hungPiece.ts draws the hangers; laid from beat rows, direct/lay.ts Beat.hung) */
@@ -157,10 +165,55 @@ export interface GeneratedStage {
   cascades?: import('./pieces/fallsPiece.ts').FallsBox[];
   /** THE MOSS SLIDE's runs (mossSlide.ts; pieces/mossPiece.ts draws them; direct/lay.ts Beat.moss): wet moss he slides down */
   moss?: import('./mossSlide.ts').MossRun[];
+  /** OPEN WATER (openWater.ts; pieces/openWaterPiece.ts runs and draws it; direct/lay.ts Beat.water): clear, to swim in, and gray, a heart and the way back */
+  openWater?: import('./openWater.ts').OpenWaterRow[];
+  /** THE CLAW's marked roots (clawRoot.ts; direct/lay.ts Beat.clawRoots): he rolls under them, hangs, comes back on top, catches them (ENG-W6CLAW) */
+  clawRoots?: import('./clawRoot.ts').ClawRoot[];
+  /** the mangrove's great upright roots, behind him, solid nowhere: what a claw root grows out of in mid-climb (clawRoot.ts layStilts) */
+  stiltRoots?: import('./clawRoot.ts').StiltRoot[];
+  /** RINGS, THEN UP (ringsUp.ts; pieces/ringsPiece.ts runs and draws it; direct/lay.ts Beat.rings): what comes up out of its gray water, where and when */
+  ringsUp?: import('./ringsUp.ts').RingsRow[];
+  /** FIREFLIES AND THE POD-LANTERNS (fireflies.ts; pieces/firefliesPiece.ts; direct/lay.ts Beat.fireflies; ENG-W6LIGHTS) */
+  fireflies?: import('./fireflies.ts').FirefliesLaid[];
+  /** Dot is away for the whole level (direct/lay.ts DirectLayout.dotAway; ENG-W6LIGHTS): the engine says none of its own lines */
+  dotAway?: true;
+  /** TWO IN ONE BASKET, the otters who look, and the one who sits on a stump (basketRow.ts; pieces/basketPiece.ts; ENG-W6BASKET; direct/lay.ts Beat.lunch, Beat.sits) */
+  lunch?: import('./basketRow.ts').LunchRow[];
+  sitters?: import('./basketRow.ts').SitRow[];
+  /** THE V (theV.ts; pieces/theVPiece.ts runs and draws it; direct/lay.ts Beat.theV): who strolls under him in its gray water */
+  theV?: import('./theV.ts').VRow[];
+  // [ENG-W6MUD] soft mud he digs (softMud.ts, pieces/mudPiece.ts; Beat.digs); Dot's place (dotPlace.ts, pieces/dotPlacePiece.ts; Beat.dot); the jackfruit (jackfruit.ts, pieces/jackfruitPiece.ts)
+  softMud?: import('./softMud.ts').Dig[];
+  dotPlaces?: import('./dotPlace.ts').DotRow[];
+  jackfruit?: import('./jackfruit.ts').JackRow[];
+  /** the lunch bell far off, and the birds go quiet (lunchBell.ts, pieces/bellPiece.ts; Beat.bell) */
+  bells?: import('./lunchBell.ts').BellRow[];
+  /** WATER TO A MARK (tide.ts; pieces/tidePiece.ts moves it; direct/lay.ts Beat.tides): which of its open waters rise and sink because he did something, ENG-W6TIDE */
+  tides?: import('./tide.ts').TideLaid[];
+  /** ONE SLOW LOOK ALONG IT (lookAlong.ts; pieces/lookAlongPiece.ts; direct/lay.ts Beat.lookAlong): the picture travels a stretch once as he stands at its flag, ENG-W6TIDE */
+  lookAlong?: import('./lookAlong.ts').LookAlongRow[];
+  /** WHEELS HE TURNS, and the bucket chains they set going (wheels.ts; pieces/turnPiece.ts; direct/lay.ts Beat.wheels, Beat.buckets), ENG-W6TIDE */
+  wheels?: import('./wheels.ts').WheelLaid[];
+  buckets?: import('./wheels.ts').BucketLaid[];
+  /** THORNS on the bottom of a gap (thornBed.ts; pieces/turnPiece.ts; direct/lay.ts Beat.thorns), ENG-W6TIDE */
+  thorns?: import('./thornBed.ts').ThornRow[];
+  /** THE ROOF LEAF and who sits in the dark (roofLeaf.ts, ENG-W6LEAF; pieces/roofLeafPiece.ts runs and draws it; direct/lay.ts Beat.roofLeaves, Beat.inDark) */
+  roofLeaves?: import('./roofLeaf.ts').RoofLeaf[];
+  inDark?: import('./roofLeaf.ts').InDark[];
+  /** HIS CLIMB PAINTS THE PICTURE (stroke.ts; pieces/strokePiece.ts runs and draws it; direct/lay.ts DirectLayout.stroke, ENG-W6STROKE) */
+  stroke?: import('./stroke.ts').StrokeRow;
+  /** THE NEIGHBOURS and THE HERD (neighbours.ts; pieces/neighboursPiece.ts runs them; direct/lay.ts Beat.neighbours, Beat.herds): backs he stands on (ENG-W6HERD) */
+  neighbours?: import('./neighbours.ts').Neighbours;
+  /** where the ground keeps his footprints (footprints.ts, pieces/footprintsPiece.ts; Beat.prints; ENG-W6MUD) */
+  footprints?: import('./footprints.ts').PrintRow[];
   /** ROCKS ACROSS A SLOPE (slideRocks.ts; the moss piece runs them; direct/lay.ts Beat.slideRocks): set off by him, over a moss run */
   slideRocks?: import('./slideRocks.ts').SlideRock[];
   /** THE LAST LIP (pieces/edgeExitPiece.ts; direct/lay.ts Beat.edgeExit): the shrine at a sheer edge, and the played ending off it */
   edgeExit?: import('./pieces/edgeExitPiece.ts').EdgeExit;
+  /** THE GLIDE-IN (direct/lay.ts DirectLayout.arrive, ENG-W5B): entered or restarted from its start, he arrives from the left, high, on
+   *  his leaf in a gentle gust lane, held gliding for him (from (x, y), drifting `vx` px/s) until his first touch or his landing near
+   *  `land` on the floor at `floor`; a respawn at a flag is a normal respawn (engine.ts startArrive) */
+  arrive?: { x: number; y: number; vx: number; land: number; floor: number };
   sprays?: import('./pieces/fallsPiece.ts').FallsBox[];
   /** DOT SHOWS THE WAY OVER (pieces/showPiece.ts; direct/lay.ts Beat.shows): she flies to where he will land and back, once a visit */
   shows?: import('./pieces/showPiece.ts').ShowSpot[];
@@ -173,6 +226,10 @@ export interface GeneratedStage {
   /** `y` (a hollow with a hurt floor, gen2 WorldManifest.hurtFloor): the floor's top, the hurt line; his feet reaching it inside the zone is
    *  the fall (a heart; on a `soft` zone, Easy's, the set-back with the hurt sound and blink and no heart) */
   heartFalls?: Array<{ x0: number; x1: number; soft?: boolean; y?: number }>;
+  /** what a hand-made level's drops cost (fallPrice.ts; direct/lay.ts DirectLayout.fall, Beat.fall): unset, a life as before (ENG-W5T) */
+  fallPrice?: import('./fallPrice.ts').FallPrices;
+  /** a hand-made level: put-backs at one piece before Dot says its move (fallPrice.ts WORLD_HELP_AT; direct/lay.ts DirectLayout.helpAt): unset, helpLadder.ts RUNGS.move */
+  helpAt?: number;
   /** a laid chase (any world; chase.ts ChaseLay, run by pieces/chasePiece.ts): its stretches, each ending at a living fork. The sections
    *  that fall are the platforms marked `chase`. (The hand-built 1-8's collapse is proto.chase, stepped by engine.ts until 1-8's build.) */
   chase?: import('./chase.ts').ChaseLay;
@@ -217,6 +274,10 @@ export interface GeneratedStage {
   deepFall?: number;
   /** Dot's netting flight (dotFlightStage.ts): she flies it, there is no ground, and the engine hands the stage to dotFlightRun.ts */
   dot?: import('./dotFlightStage.ts').DotStage;
+  /** the stage is laid round a turning spire (spire/spire.ts): flat in play, drawn round by the engine (4-9, ENG-49A) */
+  spire?: import('./spire/spire.ts').SpireSpec;
+  /** THE LOOK DOWN spots (pieces/lookDownPiece.ts; direct/lay.ts Beat.looks) */
+  looks?: import('./pieces/lookDownPiece.ts').LookRow[];
   /** one-way ways on that are no jump or climb, for the level check: from a platform to a platform (7-4: the crumble and the slide) */
   links?: Array<{ from: number; to: number }>;
   /** puzzle rooms (puzzleKit.ts, run by puzzlePlay.ts): their pieces and wires, for a hand-built stage or the generator alike */
@@ -229,6 +290,8 @@ export interface GeneratedStage {
   easyToday?: number;
   /** a DIRECT level (direct/lay.ts): hand-made and laid for its setting by its own file, so no later pass softens or moves it (easyMode.ts) */
   direct?: true;
+  /** a lesson whose thing has gone by is not said, and stays untaught (dotGuide.ts GuideLine.place): World 5's hand-laid levels (lay.ts) */
+  lessonsInTime?: true;
   /** THE FERNS (fernPiece.ts, ENG-36F): the search ferns (right, wrong, rude), the hollows and their covers, and the words the stage's
    *  count is said in ("Grandma's things": the counter and the end card) */
   searchFerns?: import('./fernPiece.ts').SearchFern[];
@@ -3036,6 +3099,10 @@ function generateStageOn(config: LevelConfig, difficulty: Difficulty): Generated
     const st = flagsCapped(buildW2Stage(config, layoutVariant ?? 1, W2_STAGES[config.id]));
     addMissingFind(st);
     addDress(st, layoutVariant ?? 1);
+    // (a flag in the middle of each stretch that is still too long, on dry bank: last, so nothing else of the stage moves)
+    capFlagSpans(st as never, W2_FLAG_SPAN, dryBanks(st));
+    const lastStretch = st.exitTotemX - Math.max(...(st.checkpoints ?? []).map((f) => f.x));
+    if (lastStretch > W2_LAST_SPAN) capFlagSpans(st as never, lastStretch - 1, dryBanks(st));
     return st;
   }
   // the new generator's stages (gen2/game.ts: 5-7 and 5-9): one of the curated rolls, then the shared passes below; and the test link's

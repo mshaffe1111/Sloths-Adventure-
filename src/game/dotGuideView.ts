@@ -52,7 +52,8 @@ export interface GuideBush extends GuideThing {
 }
 /** one of World 5's pieces Dot can point at (w5Play.ts guideThings): a cocoon's middle, a closing orchid's cup, or the Seamstress */
 export interface GuideW5 extends GuideThing {
-  kind: 'cocoon' | 'orchid' | 'seamstress';
+  /** ('butler': a butler's FACE, where his own line's card points, speaker.ts; 'flicker', 'otter': him, where he is now) */
+  kind: 'cocoon' | 'orchid' | 'seamstress' | 'butler' | 'flicker' | 'otter';
   /** a cocoon already punched open: nothing to point at */
   done?: boolean;
 }
@@ -100,16 +101,22 @@ export interface GuideView {
   /** still blinking from a hit (not the sun power-up) */
   hurt: boolean;
   hp: number;
+  /** what took his last heart, where a line names it (wayside.ts HurtThing) */
+  hurtBy?: import('./wayside.ts').HurtThing | null;
+  /** what the stage lays that a line after a fall may name */
+  things?: readonly import('./wayside.ts').LaidThing[];
   /** the most hearts he can hold (the heart's lesson only while hp is below it) */
   maxHp: number;
   lives: number;
+  /** the flags he has reached in this run (StruggleWatch: a new one is progress, whichever way the level went to get there) */
+  flags: number;
   /** what the last life was lost to (engine.ts loseLife): water, a pit or a hit; '' before any */
   lostTo: '' | 'water' | 'pit' | 'hurt';
   /** something is close enough to kick (the engine works it out for the touch rules) */
   kickNear: boolean;
   /** ENG-DOTQ: the stage's own lines (proto.hints: each one's place, words, the thing it names, shown yet): a kit line about a thing that one of
    *  them names just ahead of him waits behind it (DotGuide.tsx TickEnv.laidAhead, dotTips.ts laidAhead) */
-  hints: ReadonlyArray<{ x?: number; text: string; thing?: string; teach?: true; story?: string; shown?: boolean; beforeX?: number }>;
+  hints: ReadonlyArray<{ x?: number; text: string; thing?: string; teach?: true; story?: string; shown?: boolean; beforeX?: number; after?: number }>;
   boss: boolean;
   chase: boolean;
   /** the camera is showing something (a puzzle room's far gate, a boss's entrance, a stage's reveal): lines that can wait, wait */
@@ -135,6 +142,10 @@ export interface GuideView {
   fernHelp: { x: number; y: number };
   /** World 5's cocoons and closing orchids (empty elsewhere) */
   w5: readonly GuideW5[];
+  /** on a level made of one-screen rooms: he is at the way out of the one he is in, so no card of it goes up now (w5Rooms.ts atDoor) */
+  roomDoor?: boolean;
+  /** ... and which of its places he is in now, as its lines name it (GuideLine.room) */
+  room?: number;
   /** in a puzzle room, the part of the puzzle that matters now (empty elsewhere) */
   kit: readonly GuideKit[];
   /** the moments of play this stage run has had (engine.ts `moments`, e.g. 'cast:punch'): a story line can wait on one */
@@ -144,11 +155,16 @@ export interface GuideView {
   /** the want kit (world px boxes): every wanting animal's drawn box, a bodyless one too, and the answer Dot points at while her ring
    *  shows (wantArt.ts wantKeepOuts): her card is about them, so it never covers them (dotGuidePerch.ts dangerRects). Empty elsewhere */
   wants: readonly { x0: number; x1: number; y0: number; y1: number }[];
+  /** what is LIVE and may cost him, where it is now (world px boxes; w5Play.ts guideDangers): no card lies on one, one that comes under a card moves it,
+   *  and a card is put with DANGER_ROOM to walk in beside it (dotGuidePerch.ts wantRects). Empty elsewhere */
+  dangers: readonly { x0: number; x1: number; y0: number; y1: number }[];
   /** 3-4's hum: the light he makes, which Dot keeps to (dotLight.ts; filled in place by the engine; `on` false on every other stage) */
   light?: DotLight;
   /** a story panel is holding play (stagePanel.ts, StagePanel.tsx): her tips WAIT while it is up, and a card up when it comes steps aside
    *  and comes back after it closes: never over the story's words (ENG-CAM39 job 15; 4-84's "A f... drifted down out of the mist") */
   storyPanel?: boolean;
+  /** (ENG-W5H) every card goes now, up or waiting, and none comes back: World 5's walk on behind the great flower's light (dotGuide.ts hushAll) */
+  hushAll?: boolean;
   /** a boss's weak spot while it is open (world units; the NOW! marker sits on it): Dot's bubble never covers it */
   weakOn: boolean;
   /** the boss's middle (world x), while one is up */
@@ -193,6 +209,7 @@ export function emptyGuideView(): GuideView {
     hp: 1,
     maxHp: 1,
     lives: 1,
+    flags: 0,
     lostTo: '',
     kickNear: false,
     hints: [],
@@ -211,6 +228,7 @@ export function emptyGuideView(): GuideView {
     fernHelp: { x: NaN, y: NaN },
     kit: NONE,
     wants: NONE,
+    dangers: NONE,
     moments: NONE,
     w5: NONE,
     popups: NONE,
@@ -224,9 +242,16 @@ export function emptyGuideView(): GuideView {
   };
 }
 
+/** the stretch of the world on the screen now (world px) */
+export const viewNow = (v: Pick<GuideView, 'camX' | 'camY' | 'cssW' | 'cssH' | 'zoom'>): { x0: number; x1: number; y0: number; y1: number } => ({ x0: v.camX, x1: v.camX + v.cssW / v.zoom, y0: v.camY, y1: v.camY + v.cssH / v.zoom });
 /** world to screen (css px) */
 export const toScreenX = (v: GuideView, x: number) => (x - v.camX) * v.zoom;
 export const toScreenY = (v: GuideView, y: number) => (y - v.camY) * v.zoom;
+/** this place (world px) is not on the screen */
+export const offScreen = (v: GuideView, at: { x: number; y: number }): boolean => {
+  const x = toScreenX(v, at.x), y = toScreenY(v, at.y);
+  return x < 0 || x > v.cssW || y < 0 || y > v.cssH;
+};
 
 /** Is Dot away from the guide's place by him: flying her own stage (GuideView.flight), or out in the stage itself (World 4's nets and knots,
  *  GuideView.dotOut)? A line begun then is said from the band under the top HUD with no Dot by him (DotGuide.tsx planFor); while she is

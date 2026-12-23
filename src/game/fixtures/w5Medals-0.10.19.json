@@ -1,0 +1,10 @@
+{
+ "from": "0.10.19 (88d80496d): written by that release's own recordStage, award, recordCake and saveBadgeStore",
+ "all": {
+  "sloth_badges": "{\"v\":1,\"earned\":{\"cakes_10\":1766400000000,\"cakes_40\":1766400000000,\"cakes_120\":1766400000000,\"orchids_25\":1766400000000,\"orchids_150\":1766400000000,\"orchids_500\":1766400000000,\"silk_5\":1766400000000,\"silk_40\":1766400000000,\"silk_150\":1766400000000,\"flawless\":1766400000000,\"not_one_crumb\":1766400000000,\"streak_3\":1766400000000,\"unseen_carver\":1766400000000},\"kills\":{},\"seen\":[\"butler\",\"soldier\",\"pell\"],\"counters\":{\"stomps\":0,\"bestCombo\":0,\"glide\":0,\"shimmy\":0,\"flora\":0,\"streak\":3,\"bestStreak\":3,\"playSec\":600,\"swings\":0,\"punches\":0,\"kicks\":0,\"freed\":0,\"cakesAvoided\":130,\"orchidPetals\":520,\"silkShed\":400,\"noHitClears\":0,\"finished\":0,\"finishedNormal\":0,\"falls\":0},\"quiet\":[]}"
+ },
+ "none": {
+  "sloth_w5_cakes": "{\"v\":1,\"eaten\":2,\"stages\":[\"5-2\",\"5-4\"]}",
+  "sloth_badges": "{\"v\":1,\"earned\":{\"flawless\":1766400000000},\"kills\":{},\"seen\":[],\"counters\":{\"stomps\":0,\"bestCombo\":0,\"glide\":0,\"shimmy\":0,\"flora\":0,\"streak\":1,\"bestStreak\":1,\"playSec\":200,\"swings\":0,\"punches\":0,\"kicks\":0,\"freed\":0,\"cakesAvoided\":0,\"orchidPetals\":0,\"silkShed\":0,\"noHitClears\":0,\"finished\":0,\"finishedNormal\":0,\"falls\":0},\"quiet\":[]}"
+ }
+}

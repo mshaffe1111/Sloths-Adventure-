@@ -1,0 +1,28 @@
+draw check: 6-62 at q0, upright and sideways, 4 spots each
+[land 16:17:38] 6-62 land 74s 6 spots, 48 counted frames, 65 sites 
+[port 16:17:41] 6-62 port 74s 6 spots, 47 counted frames, 55 sites 
+
+✓ 6-62 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 4.81 (limit 7.5)
+    drawImageCalls 61.56 (limit 400)
+    fillStrokeCalls 1.00 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 0.00 (limit 32)
+✓ 6-62 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 5.81 (limit 7.5)
+    drawImageCalls 122.38 (limit 400)
+    fillStrokeCalls 31.00 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 3.13 (limit 32)
+  note shrunkOver2_5x 3.13 at spot 4 (x 1200) (reported; fails over 32)
+      src/game/openWaterArt.ts:544 (stamp) 2.19/frame  | if (dir === 1 && rot === 0) { ctx.drawImage(c, x - w / 2, y - h / 2, w, h); return; }
+
+played 2 of 2 asked (scenario x orientation)
+
+PASS (113 s; raw results in /tmp/drawcheck-ltXuj0)

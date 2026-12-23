@@ -46,6 +46,11 @@ import { ROCKS_TOY, rocksToyLayout } from './direct/rocksHarness.ts';
 import { MOSS_SPRAY_TOY, mossSprayToyLayout } from './direct/mossSprayHarness.ts';
 import { EDGE_TOY, edgeToyLayout } from './direct/edgeHarness.ts';
 import { GUST_TOY, gustToyLayout } from './direct/gustHarness.ts';
+import { SPIRE_TOY, spireToyLayout } from './direct/spireHarness.ts';
+import { SPIRE_CATCH_TOY, spireCatchLayout } from './direct/spireCatchHarness.ts';
+import { SPIRE_MOVES_TOY, spireMovesLayout } from './direct/spireMovesHarness.ts';
+import { SPIRE_DOOR_TOY, spireDoorLayout } from './direct/spireDoorHarness.ts';
+import { SPIRE_TOP_TOY, spireTopLayout } from './direct/spireTopHarness.ts';
 import { NET_TOY, netToyLayout } from './direct/netHarness.ts';
 import { NET_KNOT_TOY, netKnotToyLayout } from './direct/netKnotHarness.ts';
 import { NET_CAUGHT_TOY, netCaughtToyLayout } from './direct/netCaughtHarness.ts';
@@ -58,6 +63,25 @@ import { FEATHER_TOY, featherToyLayout } from './direct/featherHarness.ts';
 import { BUD_TOY, budToyLayout } from './direct/budHarness.ts';
 import { SHADE_TOY, shadeToyLayout } from './direct/shadeHarness.ts';
 import { STILL_TOY, stillToyLayout } from './direct/stillHarness.ts';
+import { SOFT_TOY, softToyLayout } from './direct/softHarness.ts';
+import { STUMP_TOY, stumpToyLayout } from './direct/stumpHarness.ts';
+import { PADS_TOY, padsToyLayout, RING_TOY, ringToyLayout, SILK_TOY, silkToyLayout, SWING_TOY, swingToyLayout, WEB_TOY, webToyLayout } from './direct/webHarness.ts'; // (ENG-W5E)
+import { TROLLEY_TOY, trolleyToyLayout } from './direct/trolleyHarness.ts';
+import { FALL_TOY, fallToyLayout } from './direct/fallHarness.ts'; // ENG-W5T
+import { VOICE_TOY, voiceToyLayout } from './direct/voiceHarness.ts'; // ENG-W5T
+import * as CH from './direct/chairsHarness.ts'; // ENG-W5C
+import { RUDE_TOYS } from './direct/rudeHarness.ts'; // ENG-W5G
+import { ARRIVE_TOY, arriveToyLayout } from './direct/arriveHarness.ts';
+import { PROPS_TOY, propsToyLayout } from './direct/propsHarness.ts';
+import { CANDLES_TOY, candlesToyLayout, DUSK_TOY, duskToyLayout, HALL_TOY, hallToyLayout, LAMPS_TOY, lampsToyLayout, MOON_TOY, moonToyLayout } from './direct/lightHarness.ts';
+import { COOKIE_TOY, cookieToyLayout, FEAST_TOY, feastToyLayout, HILL_TOY, hillToyLayout, JELLY_TOY, jellyToyLayout, RUN_TOY, runToyLayout, SNIFF_TOY, sniffToyLayout } from './direct/feastHarness.ts'; // (ENG-W5D)
+import { SHY_TOY, shyToyLayout } from './direct/shyHarness.ts';
+import { POND_TOY, pondToyLayout, POOL_TOY, poolToyLayout, ROWS_TOY, rowsToyLayout } from './direct/rowsHarness.ts';
+import { BASKET_TOY, basketToyLayout, BREATH_TOY, breathToyLayout, DARE_TOY, dareToyLayout, POSTS_TOY, postsToyLayout, STEAM_TOY, steamToyLayout } from './direct/dareHarness.ts'; // [ENG-W5F]
+// ── ENG-W5H ──
+import { MOON_TOY as BREATH_MOON_TOY, moonToyLayout as breathMoonToyLayout, WALKON_TOY, walkOnToyLayout, WAVE_TOY, waveToyLayout } from './direct/moonHarness.ts';
+import { CROWD_TOY, crowdToyLayout, ROOMS_TOY, roomsToyLayout } from './direct/roomsHarness.ts';
+// ── /ENG-W5H ──
 import { NOTE_TOY, noteToyLayout } from './direct/noteHarness.ts';
 import { BACK_TOY, backToyLayout } from './direct/backHarness.ts';
 import { MIST_TOY, mistToyLayout } from './direct/mistHarness.ts';
@@ -75,6 +99,22 @@ import { LIFT_TOY, liftToyLayout, liftToyRooms } from './direct/liftHarness.ts';
 import { FROND_TOY, frondToyLayout, frondToyPatience } from './direct/frondHarness.ts';
 import type { RoomSpec } from './puzzleKit.ts';
 import { SHAFT_TOY, shaftToyLayout } from './direct/shaftHarness.ts';
+import { MUD_TOY, mudToyLayout, SWIM_TOY, SWIM_WORDS, swimToyLayout, TWO_WATERS_TOY, twoWatersToyLayout } from './direct/swimHarness.ts'; // (ENG-SWIM)
+import { RINGS_TOY, ringsToyLayout, RINGS_WORDS } from './direct/ringsHarness.ts'; // (ENG-W6A)
+import { V_TOY, vToyLayout, V_WORDS } from './direct/theVHarness.ts'; // (ENG-W6A)
+import { CLAW_CLIMB_TOY, CLAW_CLIMB_WORDS, clawClimbLayout, CLAW_LIANA_TOYS, CLAW_LIANA_WORDS, clawLianaLayout, CLAW_ROOT_TOY, CLAW_ROOT_WORDS, clawRootToyLayout } from './direct/clawRootHarness.ts'; // (ENG-W6CLAW)
+import { STROKE_TOY, STROKE_WORDS, strokeToyLayout } from './direct/strokeHarness.ts'; // (ENG-W6STROKE)
+import { HERD_TOY, HERD_WORDS, herdToyLayout, NEIGHBOURS_TOY, neighboursToyLayout } from './direct/herdHarness.ts'; // (ENG-W6HERD)
+import { LIGHT_TOY, lightToyLayout, LIGHT_WORDS } from './direct/waterLightHarness.ts'; // (ENG-W6A)
+import { PLANK_TOY, PLANK_WORDS, plankToyLayout } from './direct/plankHarness.ts'; // (ENG-W6BASKET)
+import { LUNCH_TOY, BASKET_WORDS, lunchToyLayout, QUEUE_TOY, queueToyLayout } from './direct/basketHarness.ts'; // (ENG-W6BASKET)
+import { SOFT_MUD_TOY, softMudToyLayout, SOFT_MUD_WORDS } from './direct/softMudHarness.ts'; // (ENG-W6MUD)
+import { DOT_PLACE_TOY, dotPlaceToyLayout, DOT_PLACE_WORDS } from './direct/dotPlaceHarness.ts'; // (ENG-W6MUD)
+import { LEAF_WORDS, PULL_TOY, pullToyLayout, ROOF_TOY, roofToyLayout } from './direct/roofLeafHarness.ts'; // (ENG-W6LEAF)
+import { GLOW_TOY, GLOW_WORDS, glowToyLayout, REST_TOY, restToyLayout } from './direct/firefliesHarness.ts'; // (ENG-W6LIGHTS)
+import { qaBuild } from './playRecorder.ts'; // (ENG-SWIM)
+import { MILL_TOY, MILL_WORDS, millToyLayout } from './direct/millHarness.ts'; // [ENG-W6TIDE]
+import { LOW_TOY, lowToyLayout, MARKS_TOY, marksToyLayout, TIDE_WORDS } from './direct/tideHarness.ts'; // [ENG-W6TIDE]
 
 export const THREAD_FIXTURE_ID = '3-96';
 
@@ -279,7 +319,7 @@ export function threadFixtureLevel(id: string = THREAD_FIXTURE_ID): LevelConfig 
 }
 
 /** World 3's toy rows by the page's `?fixture=` word and by stage id */
-const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; lures?: () => LurePost[]; /** the toy's own kit rooms, laid on its floors (a room no direct row lays: the lift toy's) */ rooms?: (platforms: readonly Platform[]) => RoomSpec[]; /** the toy's own patience spots, after its rows (lay.ts DirectLevel.patience) */ patience?: (platforms: readonly Platform[], firstId: number) => ToyPatience; /** the toy's own World 4 pieces no row lays (the falls toy's falls and thief) */ w4?: (platforms: readonly Platform[], firstId: number, firstCid: number, firstVid: number) => ToyW4; /** the toy's own World 4 extras where no direct row lays them (a capuchin, a curtain of water: w4Play.ts W4Extras), after its rows' and its World 4 pieces' */ w4Extras?: () => Partial<W4Extras>; /** the toy's own goal, where it is not 3-2's; `asides: false` no wayside asides (wayside.ts waysideApplies) */ cfg?: Partial<LevelConfig> & { asides?: false }; /** the stage whose config the toy plays on (its world's look; default 3-2) */ from?: string }> = {
+const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; lures?: () => LurePost[]; /** the toy's own kit rooms, laid on its floors (a room no direct row lays: the lift toy's) */ rooms?: (platforms: readonly Platform[]) => RoomSpec[]; /** the toy's own patience spots, after its rows (lay.ts DirectLevel.patience) */ patience?: (platforms: readonly Platform[], firstId: number) => ToyPatience; /** the toy's own World 4 pieces no row lays (the falls toy's falls and thief) */ w4?: (platforms: readonly Platform[], firstId: number, firstCid: number, firstVid: number) => ToyW4; /** the toy's own World 4 extras where no direct row lays them (a capuchin, a curtain of water: w4Play.ts W4Extras), after its rows' and its World 4 pieces' */ w4Extras?: () => Partial<W4Extras>; /** the toy's own goal, where it is not 3-2's; `asides: false` no wayside asides (wayside.ts waysideApplies) */ cfg?: Partial<LevelConfig> & { asides?: false }; /** the stage whose config the toy plays on (its world's look; default 3-2) */ from?: string ; /** the test link's build opens it too (ENG-SWIM) */ qa?: true }> = {
   thread: { id: THREAD_FIXTURE_ID, layout: threadToyLayout },
   frogs: { id: FROG_FIXTURE_ID, layout: frogToyLayout },
   hum: { id: HUM_FIXTURE_ID, layout: humToyLayout },
@@ -307,6 +347,16 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   step: { id: STEP_TOY, layout: stepToyLayout, from: '4-2', cfg: { asides: false } },
   spray: { id: SPRAY_TOY, layout: sprayToyLayout, from: '4-1', cfg: { asides: false } },
   gust: { id: GUST_TOY, layout: gustToyLayout, from: '4-1', cfg: { asides: false } },
+  // (4-9's turning spire, bare: ENG-49A's first proof)
+  spire: { id: SPIRE_TOY, layout: spireToyLayout, from: '4-1', cfg: { asides: false } },
+  // (4-9's piece 2: a miss lands on the ring below, ENG-49B: spire/ringCatch.ts)
+  spireCatch: { id: SPIRE_CATCH_TOY, layout: (s) => spireCatchLayout(s), from: '4-1', cfg: { asides: false } },
+  // (4-9's piece 7: one World 4 move per ring on the turning wall, ENG-49B: spire/spireCtx.ts draws them round)
+  spireMoves: { id: SPIRE_MOVES_TOY, layout: spireMovesLayout, from: '4-1', cfg: { asides: false } },
+  // (4-9's piece 3: doors through to the far face, and a dead end, ENG-49B: spire/spireDoor.ts)
+  spireDoors: { id: SPIRE_DOOR_TOY, layout: spireDoorLayout, from: '4-1', cfg: { asides: false } },
+  // (4-9's pieces 5 and 6: the look down near the top, her door and the feather, ENG-49B)
+  spireTop: { id: SPIRE_TOP_TOY, layout: spireTopLayout, from: '4-1', cfg: { asides: false } },
   net: { id: NET_TOY, layout: netToyLayout, from: '4-1', cfg: { asides: false } },
   netKnot: { id: NET_KNOT_TOY, layout: netKnotToyLayout, from: '4-1', cfg: { asides: false } },
   netCaught: { id: NET_CAUGHT_TOY, layout: netCaughtToyLayout, from: '4-1', cfg: { asides: false } },
@@ -363,13 +413,104 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   rocks: { id: ROCKS_TOY, layout: rocksToyLayout, from: '4-1', cfg: { asides: false } },
   mossSpray: { id: MOSS_SPRAY_TOY, layout: mossSprayToyLayout, from: '4-1', cfg: { asides: false } },
   edge: { id: EDGE_TOY, layout: edgeToyLayout, from: '4-1', cfg: { asides: false } },
+  // (ENG-SWIM: World 6's open water, on 6-1's config, where 6-1 stands, so Dot is still with him; `qa`: Matt's test-link build opens them too)
+  swim: { id: SWIM_TOY, layout: swimToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...SWIM_WORDS.gift }, qa: true },
+  'clear-gray': { id: TWO_WATERS_TOY, layout: twoWatersToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...SWIM_WORDS.two }, qa: true },
+  rings: { id: RINGS_TOY, layout: ringsToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...RINGS_WORDS.rings }, qa: true }, // (ENG-W6A)
+  'the-v': { id: V_TOY, layout: vToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...V_WORDS.v }, qa: true }, // (ENG-W6A)
+  'claw-root': { id: CLAW_ROOT_TOY, layout: clawRootToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...CLAW_ROOT_WORDS.claw }, qa: true }, // (ENG-W6CLAW)
+  'claw-climb': { id: CLAW_CLIMB_TOY, layout: clawClimbLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...CLAW_CLIMB_WORDS.climb }, qa: true }, // (ENG-W6CLAW)
+  'claw-liana': { id: CLAW_LIANA_TOYS[0], layout: (s) => clawLianaLayout(s, 1), from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...CLAW_LIANA_WORDS.liana }, qa: true }, // (ENG-W6CLAW)
+  'claw-liana-left': { id: CLAW_LIANA_TOYS[1], layout: (s) => clawLianaLayout(s, -1), from: '6-1', cfg: { travel: 'left', asides: false, miniIndex: 1, objectiveType: 'sprint', ...CLAW_LIANA_WORDS.liana }, qa: true }, // (ENG-W6CLAW)
+  waterlight: { id: LIGHT_TOY, layout: lightToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...LIGHT_WORDS.light }, qa: true }, // (ENG-W6A)
+  // [ENG-W6BASKET]
+  lunch: { id: LUNCH_TOY, layout: lunchToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...BASKET_WORDS.basket }, qa: true },
+  queue: { id: QUEUE_TOY, layout: queueToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...BASKET_WORDS.queue }, qa: true },
+  planks: { id: PLANK_TOY, layout: plankToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...PLANK_WORDS }, qa: true },
+  // [/ENG-W6BASKET]
+  softmud: { id: SOFT_MUD_TOY, layout: softMudToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...SOFT_MUD_WORDS.mud }, qa: true }, // (ENG-W6MUD)
+  dotplace: { id: DOT_PLACE_TOY, layout: dotPlaceToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...DOT_PLACE_WORDS.dot }, qa: true }, // (ENG-W6MUD)
+  lowtide: { id: LOW_TOY, layout: lowToyLayout, from: '6-1', cfg: { travel: 'up', asides: false, miniIndex: 1, objectiveType: 'sprint', ...TIDE_WORDS.low }, qa: true }, // [ENG-W6TIDE]
+  marks: { id: MARKS_TOY, layout: marksToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...TIDE_WORDS.marks }, qa: true }, // [ENG-W6TIDE]
+  mill: { id: MILL_TOY, layout: millToyLayout, from: '6-1', cfg: { travel: 'up', asides: false, miniIndex: 1, objectiveType: 'sprint', ...MILL_WORDS.mill }, qa: true }, // [ENG-W6TIDE]
+  roofleaf: { id: ROOF_TOY, layout: roofToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...LEAF_WORDS.leaf }, qa: true }, // (ENG-W6LEAF)
+  pulltogether: { id: PULL_TOY, layout: pullToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...LEAF_WORDS.pull }, qa: true }, // (ENG-W6LEAF)
+  fireflies: { id: GLOW_TOY, layout: glowToyLayout, from: '6-6', cfg: { asides: false, miniIndex: 6, objectiveType: 'sprint', ...GLOW_WORDS.gray }, qa: true }, // (ENG-W6LIGHTS)
+  'fireflies-rest': { id: REST_TOY, layout: restToyLayout, from: '6-6', cfg: { asides: false, miniIndex: 6, objectiveType: 'sprint', ...GLOW_WORDS.rest }, qa: true }, // (ENG-W6LIGHTS)
+  // [ENG-W6HERD]
+  neighbours: { id: NEIGHBOURS_TOY, layout: neighboursToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...HERD_WORDS.neighbours }, qa: true },
+  herd: { id: HERD_TOY, layout: herdToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...HERD_WORDS.herd }, qa: true },
+  // [/ENG-W6HERD]
+  stroke: { id: STROKE_TOY, layout: (s) => strokeToyLayout(s), from: '6-1', cfg: { asides: false, travel: 'up', miniIndex: 1, objectiveType: 'sprint', ...STROKE_WORDS.stroke }, qa: true }, // (ENG-W6STROKE)
+  mud: { id: MUD_TOY, layout: mudToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...SWIM_WORDS.mud }, qa: true },
+  // (World 5's soft ground, ENG-W5A: on 5-1's config, its world's look)
+  soft: { id: SOFT_TOY, layout: softToyLayout, from: '5-1', cfg: { asides: false } },
+  stumps: { id: STUMP_TOY, layout: stumpToyLayout, from: '5-1', cfg: { asides: false } },
+  // (5-1's other pieces, ENG-W5B: on 5-1's config too)
+  trolley: { id: TROLLEY_TOY, layout: trolleyToyLayout, from: '5-1', cfg: { asides: false } },
+  glide: { id: ARRIVE_TOY, layout: arriveToyLayout, from: '5-1', cfg: { asides: false } },
+  props: { id: PROPS_TOY, layout: propsToyLayout, from: '5-1', cfg: { asides: false } },
+  orchids: { id: SHY_TOY, layout: shyToyLayout, from: '5-1', cfg: { asides: false } },
+  rows: { id: ROWS_TOY, layout: rowsToyLayout, from: '5-1', cfg: { asides: false } },
+  pond: { id: POND_TOY, layout: pondToyLayout, from: '5-1', cfg: { asides: false } },
+  pool: { id: POOL_TOY, layout: poolToyLayout, from: '5-1', cfg: { asides: false } },
+  // ── ENG-W5C ── (5-2's pieces: the polite chairs, the dining room, the cushion, bring a chair)
+  chair: { id: CH.CHAIR_TOY, layout: CH.chairToyLayout, from: '5-1', cfg: { asides: false } },
+  chairs: { id: CH.CHAIRS_TOY, layout: CH.chairsToyLayout, from: '5-1', cfg: { asides: false } },
+  dining: { id: CH.DINING_TOY, layout: CH.diningToyLayout, from: '5-1', cfg: { asides: false } },
+  cushion: { id: CH.CUSHION_TOY, layout: CH.cushionToyLayout, from: '5-1', cfg: { asides: false } },
+  ladder: { id: CH.LADDER_TOY, layout: (s) => CH.ladderToyLayout(s), from: '5-1', cfg: { asides: false } },
+  // (5-4's musical web, ENG-W5E: on 5-1's config too)
+  pads: { id: PADS_TOY, layout: padsToyLayout, from: '5-1', cfg: { asides: false } },
+  silkline: { id: SILK_TOY, layout: silkToyLayout, from: '5-1', cfg: { asides: false } },
+  web: { id: WEB_TOY, layout: webToyLayout, from: '5-1', cfg: { asides: false } },
+  swingpad: { id: SWING_TOY, layout: swingToyLayout, from: '5-1', cfg: { asides: false } },
+  ring: { id: RING_TOY, layout: ringToyLayout, from: '5-1', cfg: { asides: false } },
+  // (ENG-LIGHT: the light by his x)
+  dusk: { id: DUSK_TOY, layout: duskToyLayout, from: '5-1', cfg: { asides: false } },
+  // (ENG-W5T: what a fall costs)
+  falls5: { id: FALL_TOY, layout: fallToyLayout, from: '5-1', cfg: { asides: false } },
+  // (5-3's feast at bug size, ENG-W5D: on 5-1's config too)
+  jelly: { id: JELLY_TOY, layout: jellyToyLayout, from: '5-1', cfg: { asides: false } },
+  hill: { id: HILL_TOY, layout: hillToyLayout, from: '5-1', cfg: { asides: false } },
+  cookies: { id: COOKIE_TOY, layout: cookieToyLayout, from: '5-1', cfg: { asides: false } },
+  sniff: { id: SNIFF_TOY, layout: sniffToyLayout, from: '5-1', cfg: { asides: false } },
+  feast: { id: FEAST_TOY, layout: feastToyLayout, from: '5-1', cfg: { asides: false } },
+  // [ENG-W5F] (5-5's pieces, on 5-1's config too)
+  posts: { id: POSTS_TOY, layout: postsToyLayout, from: '5-1', cfg: { asides: false } },
+  steam: { id: STEAM_TOY, layout: steamToyLayout, from: '5-1', cfg: { asides: false } },
+  breath: { id: BREATH_TOY, layout: breathToyLayout, from: '5-1', cfg: { asides: false } },
+  baskets: { id: BASKET_TOY, layout: basketToyLayout, from: '5-1', cfg: { asides: false } },
+  dare: { id: DARE_TOY, layout: dareToyLayout, from: '5-1', cfg: { asides: false } },
+  lamplight: { id: LAMPS_TOY, layout: lampsToyLayout, from: '5-1', cfg: { asides: false } },
+  hall: { id: HALL_TOY, layout: hallToyLayout, from: '5-1', cfg: { asides: false } },
+  moonlight: { id: MOON_TOY, layout: moonToyLayout, from: '5-1', cfg: { asides: false } },
+  candles: { id: CANDLES_TOY, layout: candlesToyLayout, from: '5-1', cfg: { asides: false } },
+  // (ENG-W5G: 5-6's and 5-7's rude pieces, 5-50 to 5-54)
+  ...Object.fromEntries(Object.entries(RUDE_TOYS).map(([k, t]) => [k, { id: t.id, layout: t.layout, from: '5-1', cfg: { asides: false, ...('travel' in t ? { travel: t.travel } : {}) } }])),
+  carry: { id: CH.CARRY_TOY, layout: (s) => CH.carryToyLayout(s), from: '5-1', cfg: { asides: false } },
+  lip: { id: CH.LIP_TOY, layout: (s) => CH.lipToyLayout(s), from: '5-1', cfg: { asides: false } },
+  // ── ENG-W5H ── (5-8's moon steps and 5-9's rooms, on 5-1's config too)
+  moon: { id: BREATH_MOON_TOY, layout: breathMoonToyLayout, from: '5-1', cfg: { asides: false } },
+  wave: { id: WAVE_TOY, layout: waveToyLayout, from: '5-1', cfg: { asides: false } },
+  walkon: { id: WALKON_TOY, layout: walkOnToyLayout, from: '5-1', cfg: { asides: false } },
+  rooms: { id: ROOMS_TOY, layout: (s) => roomsToyLayout(s), from: '5-1', cfg: { asides: false } },
+  crowd: { id: CROWD_TOY, layout: crowdToyLayout, from: '5-1', cfg: { asides: false } },
+  // ── /ENG-W5H ──
+  cookierun: { id: RUN_TOY, layout: (s) => runToyLayout(s), from: '5-1', cfg: { asides: false } },
+  // (ENG-W5T: a line said by the Butler who stands there)
+  voice: { id: VOICE_TOY, layout: voiceToyLayout, from: '5-1', cfg: { asides: false } },
 };
+/** may this build open this toy: every one in a DEV build, a `qa` one in the test link's build too; none in the shipped game */
+const opens = (t: { qa?: true } | undefined): boolean => !!t && (devBuild() || (!!t.qa && qaBuild()));
 const toyOf = (id: string) => Object.values(TOYS).find((t) => t.id === id);
+/** a toy's layout by its id, or null (heldThumb.test.ts plays every one; ENG-W5D) */
+export const toyLayoutOf = (id: string): ((s: Setting) => DirectLayout) | null => toyOf(id)?.layout ?? null;
 
 /** the fixture config when the page asks for it (`?fixture=thread`, `?fixture=frogs`, `?fixture=hum`, `?fixture=grotto`, `?fixture=thorn`, `?fixture=hush`, `?fixture=hunted`, `?fixture=lamp`, `?fixture=loop`), or null (always null in a shipped build) */
-export const threadFixtureConfig = (which: string | null): LevelConfig | null => (devBuild() && which && TOYS[which] ? threadFixtureLevel(TOYS[which].id) : null);
+export const threadFixtureConfig = (which: string | null): LevelConfig | null => (which && opens(TOYS[which]) ? threadFixtureLevel(TOYS[which].id) : null);
 /** the fixture config for one of its ids (window.__play), or null */
-export const threadFixtureFor = (id: string): LevelConfig | null => (devBuild() && toyOf(id) ? threadFixtureLevel(id) : null);
+export const threadFixtureFor = (id: string): LevelConfig | null => (opens(toyOf(id)) ? threadFixtureLevel(id) : null);
 
 /** a toy as the engine's stage on a setting (the tests build it by this; the page through generateStage in a DEV build) */
 export function buildThreadFixtureStage(config: LevelConfig, difficulty: Setting): GeneratedStage {

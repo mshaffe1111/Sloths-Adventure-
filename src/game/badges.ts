@@ -75,10 +75,15 @@ export interface StageStats {
   kicks?: number;
   /** cages, nests and cocoons opened (friends freed) */
   freed?: number;
-  /** World 5: cakes avoided (trays punched away, and cakes left uneaten on a clear), petals caught in open orchids, silk shaken off */
+  /** World 5: what he said no to on a clear (cakes, cups and seats he came by and left alone: w5Tempt.ts), flowers picked from the shy orchids by the road,
+   *  petals from the old closing orchids, silk shaken off; and whether he sniffed a cake or drank a cup on the way */
+  tookTreat?: boolean;
   cakesAvoided?: number;
+  roadOrchids?: number;
   orchidPetals?: number;
   silkShed?: number;
+  /** golden orchids he carries at the end, of the level's posts (w5Dare.ts carriesOrchid is the story's hook); absent where none grow [ENG-W5F] */
+  orchids?: { got: number; of: number };
   /** Dot's netting flight (4-D): her scratches; Meeca's stage (5-M): how many hints she asked Flicker for */
   scratches?: number;
   hints?: number;
@@ -126,6 +131,10 @@ export interface BadgeCounters {
   // ── counted from 2026-10-30 on ──
   /** lives lost, across every stage ever played: the General counts them (storyNotice.ts) */
   falls: number;
+  // ── counted from 2026-12-22 on ──
+  /** flowers picked from the shy orchids by the road (Orchid Catcher). `orchidPetals`, what the old closing orchids gave, is kept and read by no medal: the
+   *  goals are far lower now, and an old count must not buy a medal for nothing new */
+  roadOrchids: number;
 }
 
 export interface BadgeStore {
@@ -141,7 +150,7 @@ export interface BadgeStore {
 export const emptyCounters = (): BadgeCounters => ({
   stomps: 0, bestCombo: 0, glide: 0, shimmy: 0, flora: 0, streak: 0, bestStreak: 0,
   playSec: 0, swings: 0, punches: 0, kicks: 0, freed: 0, cakesAvoided: 0, orchidPetals: 0, silkShed: 0, noHitClears: 0, finished: 0, finishedNormal: 0,
-  falls: 0,
+  falls: 0, roadOrchids: 0,
 });
 export const emptyStore = (): BadgeStore => ({ v: 1, earned: {}, kills: {}, seen: [], counters: emptyCounters(), quiet: [] });
 
@@ -165,6 +174,8 @@ export interface EvalContext {
   stage?: StageStats;
   /** no cake has been eaten in World 5 in this game (w5Kit.ts anyCakeEaten) */
   cakeFree?: boolean;
+  /** the World 5 stages on that record: a cake sniffed or a cup drunk there, and not cleared since without (w5Kit.ts loadCakes) */
+  cakeStages?: readonly string[];
 }
 
 /** which art a medal shows on its tier medallion (src/assets/ui/medals.webp, medalAtlasData.ts) */
@@ -188,6 +199,8 @@ export interface BadgeDef {
   /** progress toward it, in the units it is counted in (`unit`: "min" or "h" for time) */
   progress?: (c: EvalContext) => { have: number; need: number };
   unit?: 'min' | 'h';
+  /** stages that stand in its way, to be cleared again (its page names them) */
+  redo?: (c: EvalContext) => readonly string[];
   /** the platinum medal's three parts */
   parts?: (c: EvalContext) => Array<{ label: string; done: boolean }>;
 }
@@ -241,13 +254,14 @@ type Step = [Tier, number, string];
  */
 function tiered(
   id: string, name: string, emblem: Emblem, icon: string, steps: Step[], have: (c: EvalContext) => number,
-  o: { unit?: 'min' | 'h'; all?: (c: EvalContext) => number } = {},
+  /** `ids`: the numbers its ids were first made with. A medal won is saved under its id, so a goal that moves keeps the old one */
+  o: { unit?: 'min' | 'h'; all?: (c: EvalContext) => number; ids?: readonly number[] } = {},
 ): BadgeDef[] {
   const per = o.unit === 'min' ? 60 : o.unit === 'h' ? 3600 : 1;
-  return steps.map(([tier, need, desc]) => {
+  return steps.map(([tier, need, desc], k) => {
     const want = (c: EvalContext) => (need > 0 ? need : o.all!(c));
     return {
-      id: `${id}_${need > 0 ? need : 'all'}`,
+      id: `${id}_${o.ids?.[k] ?? (need > 0 ? need : 'all')}`,
       name: `${name} ${tier === 'bronze' ? 'I' : tier === 'silver' ? 'II' : 'III'}`,
       desc,
       tier,
@@ -368,19 +382,19 @@ export const BADGES: BadgeDef[] = [
     ['gold', 1500, 'Land 1,500 kicks'],
   ], (c) => c.store.counters.kicks),
   ...tiered('cakes', 'Cake Dodger', 'cake', 'shield', [
-    ['bronze', 10, "Say no to 10 of the Queen's cakes (walk past them, or punch the tray away)"],
-    ['silver', 40, "Say no to 40 of the Queen's cakes"],
-    ['gold', 120, "Say no to 120 of the Queen's cakes"],
+    ['bronze', 10, "Say no to 10 of the Queen's treats (go right by a cake, a cup or a chair and leave it)"],
+    ['silver', 40, "Say no to 40 of the Queen's treats"],
+    ['gold', 120, "Say no to 120 of the Queen's treats"],
   ], (c) => c.store.counters.cakesAvoided),
   ...tiered('orchids', 'Orchid Catcher', 'orchid', 'flower', [
-    ['bronze', 25, 'Catch 25 petals in the orchids before they close'],
-    ['silver', 150, 'Catch 150 petals in the orchids before they close'],
-    ['gold', 500, 'Catch 500 petals in the orchids before they close'],
-  ], (c) => c.store.counters.orchidPetals),
+    ['bronze', 3, 'Pick 3 flowers from the shy orchids by the road'],
+    ['silver', 15, 'Pick 15 flowers from the shy orchids by the road'],
+    ['gold', 40, 'Pick 40 flowers from the shy orchids by the road'],
+  ], (c) => c.store.counters.roadOrchids, { ids: [25, 150, 500] }),
   ...tiered('silk', 'Silk Shaker', 'web', 'ghost', [
-    ['bronze', 5, 'Shake the creeping silk off 5 times'],
-    ['silver', 40, 'Shake the creeping silk off 40 times'],
-    ['gold', 150, 'Shake the creeping silk off 150 times'],
+    ['bronze', 5, 'Wiggle free of the silk 5 times'],
+    ['silver', 40, 'Wiggle free of the silk 40 times'],
+    ['gold', 150, 'Wiggle free of the silk 150 times'],
   ], (c) => c.store.counters.silkShed),
 
   // ── bronze: first feats ──
@@ -420,9 +434,10 @@ export const BADGES: BadgeDef[] = [
   one('untouched_guardian', 'Untouched Guardian', 'gold', 'shield', 'boss', 'Beat a world guardian without taking a hit',
     (c) => won(c) && isGuardianStage(c.stage!.id) && noHit(c.stage!)),
   one('thorn_heart', 'Heart of Thorns', 'gold', 'thornheart', 'thornHeart', 'Free Thornbark and earn the Thorn Heart', (c) => c.thornHeart),
-  // World 5: "Nobody has ever not eaten the cake." Beat the Tarantula Queen without eating one, in the whole world (w5Kit.ts)
-  one('not_one_crumb', 'Not One Crumb', 'gold', 'cake', 'shield', 'Beat the Tarantula Queen without eating a single cake in World 5',
-    (c) => won(c) && c.stage!.id === '5-10' && c.cakeFree === true),
+  // World 5: "Nobody has ever not eaten the cake." Beat the Tarantula Queen with no cake sniffed and no cup drunk in the whole world: a stage he slipped on is
+  // made good by clearing it again without (w5Kit.ts recordCake, forgetCakes)
+  one('not_one_crumb', 'Not One Crumb', 'gold', 'cake', 'shield', 'Beat the Tarantula Queen with no cake sniffed and no cup of tea drunk in all of World 5',
+    (c) => won(c) && c.stage!.id === '5-10' && c.cakeFree === true, { redo: (c) => c.cakeStages ?? [] }),
   one('jungle_hero', 'Jungle Hero', 'gold', 'trophy', 'trophy', 'Defeat General Iron-Claw and finish the game on Normal', finishedNormal),
 
   // ── a medal per world: every stage cleared, and everything Meeca hid there ──
@@ -487,7 +502,7 @@ export function evaluate(c: EvalContext): string[] {
 /** the report's figures that add up over a run (the lifetime counters sum them) */
 type AddedFigure =
   | 'stomps' | 'glideSec' | 'shimmySec' | 'floraCollected' | 'timeSec' | 'swings' | 'punches' | 'kicks' | 'freed' | 'cakesAvoided'
-  | 'orchidPetals' | 'silkShed' | 'livesLost';
+  | 'orchidPetals' | 'roadOrchids' | 'silkShed' | 'livesLost';
 
 /** fold a finished stage into the store (counters, journal) */
 export function recordStage(store: BadgeStore, s: StageStats): BadgeStore {
@@ -532,6 +547,7 @@ export function recordStage(store: BadgeStore, s: StageStats): BadgeStore {
       finished: end ? 1 : c.finished,
       finishedNormal: end && s.difficulty !== 'easy' ? 1 : c.finishedNormal,
       falls: c.falls + more('livesLost'),
+      roadOrchids: c.roadOrchids + more('roadOrchids'),
     },
   };
 }

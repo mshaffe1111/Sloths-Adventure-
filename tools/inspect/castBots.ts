@@ -67,6 +67,8 @@ export function rescuePlaces(rows: readonly CastRun[]): string {
 export interface CastRun {
   bot: string; setting: Setting; stage: string; seed: number; end: FTRun['end']; pass: boolean; time: number; goal: FTRun['goal'];
   rescues: number; turnBacks: number; hits: number; lives: number; hitBy: Record<string, number>; cast: FTRun['cast'] | null; stuck: CastStuck[];
+  /** put back with no life lost: a priced drop's ledge or rest, a soft fall (FTRun.softFallXs: his x at each; absent: none) */
+  putBacks?: number[];
   /** where each rescue put him from (his x as he was put on: FTRun.rescueXs; absent: no rescue) */
   rescueXs?: number[];
   /** why each fired, in rescueXs' order: its stuck note's words, or the loop that ended in it (FTRun.rescueWhat) */
@@ -83,6 +85,8 @@ export interface CastRun {
   friends?: FTRun['friends'];
   /** a tangle kind's catches (FTRun.catches; absent: none) */
   catches?: number;
+  /** where the game dropped a direction he was holding (FTRun.heldLost; `--input touch` or `pad` only; absent: nowhere). Such a run is no pass */
+  heldLost?: FTRun['heldLost'];
   /** his seconds held still waiting out a sleeping roof-rail head (FTRun.railHeld; absent: none) */
   railHeld?: FTRun['railHeld'];
   /** the dark: rims gone over, and the ones not lit 1 s ahead (FTRun.dark; absent on a stage with no lit dark) */
@@ -105,9 +109,11 @@ export function castRun(bot: string, setting: Setting, stage: string, seed: numb
   for (const h of r.harms) hitBy[h.cause] = (hitBy[h.cause] ?? 0) + 1;
   const goalFull = !r.goal || r.goal.got >= r.goal.need;
   return {
-    bot, setting, stage, seed, end: r.end, pass: r.end === 'shrine' && goalFull && r.rescues === 0, time: r.time, goal: r.goal, rescues: r.rescues, turnBacks: r.turnBacks ?? 0,
+    bot, setting, stage, seed, end: r.end, pass: r.end === 'shrine' && goalFull && r.rescues === 0 && !r.heldLost?.length, time: r.time, goal: r.goal, rescues: r.rescues, turnBacks: r.turnBacks ?? 0,
     hits: r.harms.filter((h) => h.kind === 'hit').length, lives: r.harms.filter((h) => h.kind === 'life').length, hitBy, cast: r.cast ?? null,
+    ...(r.softFallXs.length ? { putBacks: r.softFallXs } : {}),
     ...(r.catches ? { catches: r.catches } : {}),
+    ...(r.heldLost?.length ? { heldLost: r.heldLost } : {}),
     ...(r.railHeld ? { railHeld: r.railHeld } : {}),
     stuck: castStuck(r.stuck),
     ...(r.rescues ? { rescueXs: r.rescueXs, rescueWhat: r.rescueWhat } : {}),
@@ -192,6 +198,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.met
       for (const [k, v] of [...ends].sort((a, b) => b[1] - a[1])) console.log(`        fail ${v}: ${k}  (seeds ${R.filter((r) => !r.pass && (r.error ? `error ${r.error.slice(0, 80)}` : `${r.end}${r.goal && r.goal.got < r.goal.need ? ` goal ${r.goal.got}/${r.goal.need}` : ''}${r.rescues ? ` rescued x${r.rescues}` : ''}`) === k).map((r) => r.seed).join(',')})`);
       const places = rescuePlaces(R);
       if (places) console.log(`        rescued at: ${places}`);
+      const held = R.flatMap((r) => (r.heldLost ?? []).map((h) => `seed ${r.seed} x ${h.x} at ${h.t} s, ${h.frames} frames`));
+      if (held.length) console.log(`        A HELD THUMB DROPPED BY THE GAME ${held.length} times: ${held.slice(0, 6).join('; ')}${held.length > 6 ? ' ...' : ''}`);
     }
   }
 }

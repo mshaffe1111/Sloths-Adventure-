@@ -10,7 +10,11 @@
  * lairMonarchObjects.ts.
  */
 import type { LairArena, LairView } from './lairArt.ts';
-import { rand, stamp } from './lairKit.ts';
+import { fillAlong, keptGradient } from './artKit.ts';
+import { rand, stamp, unitLine, vignette } from './lairKit.ts';
+
+/** the cave's kept gradients (PERFORMANCE-RULES §2.3): the dark, the moonlight, the mist and the stalagmites, laid by the view */
+const CAVE = {};
 
 // ───────────────────────────── the dark ─────────────────────────────
 
@@ -87,28 +91,24 @@ export function drawMonarchBack(ctx: CanvasRenderingContext2D, v: LairView, a: L
   const k = night;
   ctx.save();
   const baseY = a.floor - v.y;
-  const g = ctx.createLinearGradient(0, 0, 0, v.vh);
-  g.addColorStop(0, '#04020b');
-  g.addColorStop(0.5, k > 0.5 ? '#0b0620' : '#130a2c');
-  g.addColorStop(1, '#0d1030');
-  ctx.fillStyle = g;
-  ctx.fillRect(0, 0, v.vw, v.vh);
+  ctx.beginPath();
+  ctx.rect(0, 0, v.vw, v.vh);
+  fillAlong(ctx, keptGradient(CAVE, k > 0.5 ? 1 : 0, () => unitLine(ctx, [[0, '#04020b'], [0.5, k > 0.5 ? '#0b0620' : '#130a2c'], [1, '#0d1030']])), 0, 0, 0, v.vh);
 
   // the hole in the roof and its shaft of moonlight, which fails when the lights go out
   const hx = v.vw * 0.64 - (v.x * 0.12) % (v.vw * 1.4);
   const moon = 1 - 0.9 * k;
   if (moon > 0.02) {
-    const sh = ctx.createLinearGradient(0, 0, 0, baseY);
-    sh.addColorStop(0, `rgba(205, 200, 255, ${0.3 * moon})`);
-    sh.addColorStop(1, `rgba(150, 160, 240, 0)`);
-    ctx.fillStyle = sh;
+    // (how much of the moon is left is the draw's alpha, so the light itself is made once)
     ctx.beginPath();
     ctx.moveTo(hx - 70, 0);
     ctx.lineTo(hx + 70, 0);
     ctx.lineTo(hx + 250, baseY);
     ctx.lineTo(hx - 130, baseY);
     ctx.closePath();
-    ctx.fill();
+    ctx.globalAlpha = 0.3 * moon;
+    fillAlong(ctx, keptGradient(CAVE, 2, () => unitLine(ctx, [[0, 'rgba(205, 200, 255, 1)'], [1, 'rgba(150, 160, 240, 0)']])), 0, 0, 0, baseY);
+    ctx.globalAlpha = 1;
     stamp(ctx, '215,210,255', hx, 4, 260, 120, 0.5 * moon);
   }
 
@@ -152,11 +152,11 @@ export function drawMonarchBack(ctx: CanvasRenderingContext2D, v: LairView, a: L
     const fx = ((rand(i + 300) * v.vw * 1.4 - v.x * 0.8) % (v.vw + 100)) - 20;
     stamp(ctx, sporeRgb(k), fx, baseY - 6 - rand(i + 310) * 24, 150, 90, 0.16 + 0.1 * Math.sin(time * 0.9 + i) + 0.12 * k);
   }
-  const mist = ctx.createLinearGradient(0, baseY - 90, 0, baseY + 20);
-  mist.addColorStop(0, 'rgba(120, 130, 220, 0)');
-  mist.addColorStop(1, `rgba(120, 130, 220, ${0.16 - 0.06 * k})`);
-  ctx.fillStyle = mist;
-  ctx.fillRect(0, baseY - 90, v.vw, 110);
+  ctx.beginPath();
+  ctx.rect(0, baseY - 90, v.vw, 110);
+  ctx.globalAlpha = 0.16 - 0.06 * k;
+  fillAlong(ctx, keptGradient(CAVE, 3, () => unitLine(ctx, [[0, 'rgba(120, 130, 220, 0)'], [1, 'rgba(120, 130, 220, 1)']])), 0, baseY - 90, 0, baseY + 20);
+  ctx.globalAlpha = 1;
 
   // the Monarch's own glow, so she reads against the dark roof
   stamp(ctx, k > 0.5 ? '255,90,110' : '167,139,250', bossX - v.x, baseY - 200, 620, 360, 0.1 + 0.08 * k);
@@ -167,11 +167,6 @@ export function drawMonarchBack(ctx: CanvasRenderingContext2D, v: LairView, a: L
 
 /** a stalagmite with a cap of glowing fungus */
 function stalagmite(ctx: CanvasRenderingContext2D, x: number, y: number, h: number, w: number, time: number, k: number, seed: number) {
-  const g = ctx.createLinearGradient(x - w, 0, x + w, 0);
-  g.addColorStop(0, '#120c26');
-  g.addColorStop(0.5, '#4b4670');
-  g.addColorStop(1, '#161034');
-  ctx.fillStyle = g;
   ctx.strokeStyle = '#05030c';
   ctx.lineWidth = 2;
   ctx.beginPath();
@@ -180,7 +175,7 @@ function stalagmite(ctx: CanvasRenderingContext2D, x: number, y: number, h: numb
   ctx.lineTo(x + 3, y - h);
   ctx.quadraticCurveTo(x + w * 0.4, y - h * 0.6, x + w, y);
   ctx.closePath();
-  ctx.fill();
+  fillAlong(ctx, keptGradient(CAVE, 4, () => unitLine(ctx, [[0, '#120c26'], [0.5, '#4b4670'], [1, '#161034']])), x - w, 0, x + w, 0);
   ctx.stroke();
   // banding of the flowstone
   ctx.strokeStyle = 'rgba(190, 180, 255, 0.18)';
@@ -238,15 +233,9 @@ export function drawMonarchFront(ctx: CanvasRenderingContext2D, v: LairView, tim
   const k = night;
   ctx.save();
   // the walls of the cave close in, a little in the moonlight and a great deal in the dark
-  const cx = v.vw / 2;
-  const cy = v.vh * 0.58;
-  const inner = v.vh * (0.62 - 0.3 * k);
-  const outer = Math.max(v.vw, v.vh) * (0.9 - 0.18 * k);
-  const vg = ctx.createRadialGradient(cx, cy, inner, cx, cy, outer);
-  vg.addColorStop(0, 'rgba(2, 0, 10, 0)');
-  vg.addColorStop(1, `rgba(2, 0, 10, ${0.5 + 0.28 * k})`);
-  ctx.fillStyle = vg;
-  ctx.fillRect(0, 0, v.vw, v.vh);
+  // (they close in 64 steps, each step's ring made once and kept)
+  const u = Math.round(k * 64) / 64;
+  vignette(ctx, v.vw, v.vh, 0.58, 0.62 - 0.3 * u, Math.max(v.vw / v.vh, 1) * (0.9 - 0.18 * u), '2,0,10', 0.5 + 0.28 * k, '2,0,10');
 
   // spores drifting up
   for (let i = 0; i < 22; i++) {

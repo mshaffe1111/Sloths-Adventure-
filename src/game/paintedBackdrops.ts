@@ -30,7 +30,8 @@ try {
 }
 
 import { FAR_ONLY, stageBackdropStem } from './stageBackdrops.ts';
-import { measureInk } from './stripInk.ts';
+import { readyStrip } from './stripInk.ts';
+import { hasAside, unpackAside } from './stripAside.ts';
 
 export interface PaintedSet {
   far: HTMLImageElement;
@@ -40,6 +41,8 @@ export interface PaintedSet {
   /** the painted sky above the far strip (<stem>-sky.webp, tools/art/hfbatch/skygpu.py), seen only upright, where the strips are drawn
    * at the size sideways uses and the view runs taller than the far strip (scenery.ts drawStrip) */
   sky: HTMLImageElement | null;
+  /** the middle strip's trunks painted on up over it (<stem>-midup.webp, tools/art/w5/trunksup.py), seen only upright (scenery.ts carryUp) */
+  midup?: HTMLImageElement | null;
   /** when it finished decoding (performance.now()): the scenery fades a set in over FADE_IN_MS from then */
   at: number;
 }
@@ -51,11 +54,15 @@ export const FADE_IN_MS = 280;
 const now = (): number => (typeof performance !== 'undefined' ? performance.now() : Date.now());
 
 type Part = keyof PaintedSet;
-const PARTS: Part[] = ['far', 'mid', 'near', 'sky'];
+const PARTS: Part[] = ['far', 'mid', 'near', 'sky', 'midup'];
+
+/** (ENG-LIGHT) a climb's sets (w5LightRow.ts RISE) have their own far country and sky, and stand in these sets' trees at its foot */
+export const TREES_OF: Partial<Record<string, string>> = { w5high1: 'w5twi1', w5high2: 'w5night' };
 
 function urlFor(stem: string, part: Part): string | null {
   const own = FILES[`../assets/backdrops/${stem}-${part}.webp`];
-  if (own || part === 'sky') return own ?? null; // (the sky goes with its own far strip, never borrowed)
+  if (own || part === 'sky' || part === 'midup') return own ?? null; // (the sky goes with its own far strip, the trunks' tops with their middle one: never borrowed)
+  if (part !== 'far' && TREES_OF[stem]) return FILES[`../assets/backdrops/${TREES_OF[stem]}-${part}.webp`] ?? null;
   // a far-only set (Worlds 1-4 and 6-10 through the day, stageBackdrops.ts) uses its own middle and near strips where it has them
   // (<stem>-mid / -near: hf-backdrops 2026-10-31, painted in that set's light) and borrows its world's for any it has not
   if (part !== 'far' && FAR_ONLY.includes(stem)) return FILES[`../assets/backdrops/w${worldOf(stem)}-${part}.webp`] ?? null;
@@ -88,6 +95,7 @@ export function setBackdropStage(stageId: string | null): void {
   const world = Number(/^(\d+)-/.exec(stageId ?? '')?.[1] ?? 0);
   if (!world) return;
   const stem = backdropStem(world, stageId);
+  onlyStage(stem);
   if (stemFor(world) === stem) return;
   shown.set(world, stem);
   listeners.forEach((fn) => fn(world));
@@ -128,22 +136,71 @@ export function onPaintedReady(fn: (world: number) => void): () => void {
   return () => listeners.delete(fn);
 }
 
+/** each strip's file name, by its picture (stripInkData.ts's rows go by it) */
+const nameOf = new WeakMap<HTMLImageElement, string>();
+let names: Map<string, string> | null = null;
+const urlOf = new WeakMap<HTMLImageElement, string>();
+function named(im: HTMLImageElement, url: string): HTMLImageElement {
+  urlOf.set(im, url);
+  names ??= new Map(Object.entries(FILES).map(([f, u]) => [u, f.slice(f.lastIndexOf('/') + 1, -5)]));
+  nameOf.set(im, names.get(url) ?? '');
+  return im;
+}
+/** a strip's file in, and its picture unpacked off the main thread (stripAside.ts); where that cannot be, decoded as a picture, as before */
+async function comes(im: HTMLImageElement): Promise<void> {
+  const url = urlOf.get(im);
+  if (url && typeof createImageBitmap === 'function') {
+    if (!im.complete) await new Promise<void>((res, rej) => { im.addEventListener('load', () => res(), { once: true }); im.addEventListener('error', rej, { once: true }); });
+    await unpackAside(im, url);
+    if (hasAside(im)) return;
+  }
+  await (im.decode ? im.decode() : new Promise<void>((res, rej) => { im.onload = () => res(); im.onerror = rej; }));
+}
+/** the wait between two strips made ready (ms): over one screen frame at 60 Hz, so a frame of play always comes between */
+const STRIP_TURN_MS = 17;
+/** strips made ready one at a time, a frame of play between each that is to be unpacked here (stripInk.ts readyStrip): never a set in one block.
+ *  One unpacked aside needs only its first painted row */
+async function readyInTurn(imgs: readonly HTMLImageElement[]): Promise<void> {
+  let first = true;
+  for (const im of imgs) {
+    const aside = hasAside(im);
+    if (!aside && !first) await new Promise<void>((r) => { setTimeout(r, STRIP_TURN_MS); });
+    readyStrip(im, nameOf.get(im) ?? '', aside);
+    if (!aside) first = false;
+  }
+}
+
+/** a set's pictures asked for: their files come in, and nothing is decoded until they are drawn or waited on */
+const pictures = (stem: string): HTMLImageElement[] => PARTS.filter((p) => !!urlFor(stem, p)).map((p) => {
+  const im = new Image();
+  im.decoding = 'async';
+  im.src = urlFor(stem, p)!;
+  return named(im, urlFor(stem, p)!);
+});
+/** (ENG-LIGHT) the files of the sets a level will pass to later, in hand before he comes near them (about half a MB a set; decoded only when their
+ *  turn comes, loadSet): asked for only then, on a slow line the evening came after he had walked into it */
+const fetched = new Map<string, HTMLImageElement[]>();
+export function fetchSets(stems: readonly string[]): void {
+  for (const k of [...fetched.keys()]) if (!stems.includes(k)) fetched.delete(k);
+  if (typeof Image === 'undefined') return;
+  for (const s of stems) if (!fetched.has(s) && !ready.has(s) && !loading.has(s) && !failed.has(s) && urlFor(s, 'far')) fetched.set(s, pictures(s));
+}
+/** the sets whose files are in hand and not decoded (for the checks) */
+export const fetchedSets = (): string[] => [...fetched.keys()];
 function loadSet(stem: string) {
   if (ready.has(stem) || loading.has(stem) || failed.has(stem) || typeof Image === 'undefined') return;
   const world = worldOf(stem);
   loading.add(stem);
   const parts = PARTS.filter((p) => !!urlFor(stem, p));
-  const imgs = parts.map((p) => {
-    const im = new Image();
-    im.decoding = 'async';
-    im.src = urlFor(stem, p)!;
-    return im;
-  });
-  Promise.all(imgs.map((im) => (im.decode ? im.decode() : new Promise<void>((res, rej) => { im.onload = () => res(); im.onerror = rej; }))))
+  const imgs = fetched.get(stem) ?? pictures(stem);
+  fetched.delete(stem);
+  // (the trunks' tops are waited for with the rest, so an upright play never opens without them; not coming, they leave the set its strips)
+  let topless = false;
+  Promise.all(imgs.map((im, i) => (parts[i] === 'midup' ? comes(im).catch(() => { topless = true; }) : comes(im))))
+    .then(() => readyInTurn(topless ? imgs.filter((_, i) => parts[i] !== 'midup') : imgs))
     .then(() => {
-      imgs.forEach(measureInk);
       const at = (p: Part) => imgs[parts.indexOf(p)] ?? null;
-      ready.set(stem, { far: at('far')!, mid: at('mid')!, near: at('near'), sky: at('sky'), at: now() });
+      ready.set(stem, { far: at('far')!, mid: at('mid')!, near: at('near'), sky: at('sky'), midup: topless ? null : at('midup'), at: now() });
       listeners.forEach((fn) => fn(world));
       trim(stem);
     })
@@ -207,14 +264,31 @@ export function setsToDrop(order: readonly string[], keep: string, keepWorlds = 
   return drop;
 }
 
+const goneListeners = new Set<(set: PaintedSet) => void>();
+/** told of each set let go, so what was made from it is freed with it (scenery.ts: its fitted copies, about as big again) */
+export function onSetGone(fn: (set: PaintedSet) => void): () => void {
+  goneListeners.add(fn);
+  return () => goneListeners.delete(fn);
+}
+function drop(k: string): void {
+  const set = ready.get(k);
+  if (!set) return;
+  ready.delete(k);
+  const w = worldOf(k);
+  if (ownMid(k) && ![...ready.keys()].some((q) => worldOf(q) === w && ownMid(q))) canopyReady.delete(w);
+  if (![...ready.keys()].some((q) => worldOf(q) === w)) canopyReady.delete(-w);
+  goneListeners.forEach((fn) => fn(set));
+  listeners.forEach((fn) => fn(w));
+}
+/** a stage starts: it draws its own set and no other. The last stage's stayed beside it, with its fits about 100 MB (the menus and the
+ *  stories load theirs again when they are shown, as they do the first time) */
+function onlyStage(stem: string): void {
+  for (const k of [...ready.keys()]) if (k !== stem) drop(k);
+}
+
 /** drop the sets setsToDrop names (the Map keeps the order of use); `keep`, the one just decoded, is never dropped */
 function trim(keep: string) {
-  for (const k of setsToDrop([...ready.keys()], keep)) {
-    ready.delete(k);
-    const w = worldOf(k);
-    if (ownMid(k) && ![...ready.keys()].some((q) => worldOf(q) === w && ownMid(q))) canopyReady.delete(w);
-    listeners.forEach((fn) => fn(w));
-  }
+  for (const k of setsToDrop([...ready.keys()], keep)) drop(k);
 }
 
 /**
@@ -234,6 +308,45 @@ export function paintedFor(world: number, load = true): PaintedSet | null {
   if (load) loadSet(stem);
   return null;
 }
+
+// ---- ENG-LIGHT: a level whose light passes from one set to another by his x (w5LightRow.ts, scenery.ts setLightBackdrop)
+
+/** one set by name, counted as used; null while it decodes (asked for now) or when it will not come (setFailed) */
+export function setNamed(stem: string): PaintedSet | null {
+  const hit = ready.get(stem);
+  if (!hit) {
+    loadSet(stem);
+    return null;
+  }
+  ready.delete(stem);
+  ready.set(stem, hit);
+  return hit;
+}
+export const setFailed = (stem: string): boolean => failed.has(stem) || !urlFor(stem, 'far');
+/** this set is decoded */
+export const setIn = (stem: string): boolean => ready.has(stem);
+/** resolves once these sets are decoded, or have failed */
+export function setsReady(stems: readonly string[]): Promise<void> {
+  if (typeof Image === 'undefined') return Promise.resolve();
+  return Promise.all(stems.map((stem) => {
+    loadSet(stem);
+    return ready.has(stem) || setFailed(stem) ? null : new Promise<void>((res) => settled.set(stem, [...(settled.get(stem) ?? []), res]));
+  })).then(() => {});
+}
+/** this world shows this set from now on; the caller has the strips in hand, so nobody is told to build them again */
+export function showNamed(world: number, stem: string): void {
+  shown.set(world, stem);
+}
+/** let go of every set of this world but these; the sets let go (the caller frees what it made from them) */
+export function keepOnly(world: number, stems: readonly string[]): PaintedSet[] {
+  const out: PaintedSet[] = [];
+  for (const [k, v] of [...ready]) if (worldOf(k) === world && !stems.includes(k)) {
+    ready.delete(k);
+    out.push(v);
+  }
+  return out;
+}
+// ---- end ENG-LIGHT
 
 /** the decoded strips a world shows now, without loading them or counting as a use */
 export const peekPainted = (world: number): PaintedSet | null => ready.get(stemFor(world)) ?? null;
@@ -256,10 +369,13 @@ export interface CanopySet {
 const canopyReady = new Map<number, CanopySet>();
 const canopyLoading = new Map<number, Promise<void>>();
 const canopyFailed = new Set<number>();
-const canopyUrl = (world: number, part: 'mid' | 'near') => FILES[`../assets/backdrops/w${world}c-${part}.webp`] ?? null;
+/** (ENG-W5C: the CROWN strips a stage asks for by its own row (DirectLayout.crown), w<world>crown-*, are kept beside a world's canopy ones under
+ *  its number made negative: a world may have both, and only a stage that asks shows them) */
+const canopyUrl = (key: number, part: 'mid' | 'near') => FILES[`../assets/backdrops/w${key < 0 ? `${-key}crown` : `${key}c`}-${part}.webp`] ?? null;
 
 /** the canopy strips for a world if it has them and they are decoded; otherwise null (and they start loading) */
-export function canopyFor(world: number): CanopySet | null {
+export function canopyFor(world: number, asked = false): CanopySet | null {
+  if (asked) world = -world;
   const hit = canopyReady.get(world);
   if (hit) return hit;
   void loadCanopy(world);
@@ -267,25 +383,24 @@ export function canopyFor(world: number): CanopySet | null {
 }
 
 /** start decoding a world's canopy strips (they go with the world's own middle strip); resolves when they are in, or will not come */
-function loadCanopy(world: number, stem = stemFor(world)): Promise<void> {
+function loadCanopy(world: number, stem = stemFor(Math.abs(world))): Promise<void> {
   if (canopyReady.has(world)) return Promise.resolve();
   // the canopy strips go with the world's own middle strip: none for a world whose strips were dropped, or a set with its own middle
-  if (!ready.has(stem) || !ownMid(stem)) return Promise.resolve();
+  if (!ready.has(stem) || !(world < 0 || ownMid(stem))) return Promise.resolve();
   const mu = canopyUrl(world, 'mid'), nu = canopyUrl(world, 'near');
   if (!mu || !nu || canopyFailed.has(world) || typeof Image === 'undefined') return Promise.resolve();
   const going = canopyLoading.get(world);
   if (going) return going;
-  const mid = new Image();
-  const near = new Image();
+  const mid = named(new Image(), mu);
+  const near = named(new Image(), nu);
   mid.decoding = 'async';
   near.decoding = 'async';
   mid.src = mu;
   near.src = nu;
-  const p = Promise.all([mid, near].map((im) => (im.decode ? im.decode() : new Promise<void>((res, rej) => { im.onload = () => res(); im.onerror = rej; }))))
+  const p = Promise.all([mid, near].map(comes))
+    .then(() => readyInTurn([mid, near]))
     .then(() => {
-      measureInk(mid);
-      measureInk(near);
-      if ([...ready.keys()].some((q) => worldOf(q) === world && ownMid(q))) canopyReady.set(world, { mid, near, at: now() });
+      if ([...ready.keys()].some((q) => worldOf(q) === Math.abs(world) && (world < 0 || ownMid(q)))) canopyReady.set(world, { mid, near, at: now() });
     })
     .catch(() => { canopyFailed.add(world); /* the ground strips stay */ })
     .finally(() => canopyLoading.delete(world));
@@ -316,11 +431,11 @@ export function revealSet(parts: { far: string; mid: string; near: string }): Pa
     const im = new Image();
     im.decoding = 'async';
     im.src = u!;
-    return im;
+    return named(im, u!);
   });
-  Promise.all(imgs.map((im) => (im.decode ? im.decode() : new Promise<void>((res, rej) => { im.onload = () => res(); im.onerror = rej; }))))
+  Promise.all(imgs.map(comes))
+    .then(() => readyInTurn(imgs))
     .then(() => {
-      imgs.forEach(measureInk);
       reveals.set(key, { far: imgs[0], mid: imgs[1], near: imgs[2], sky: imgs[3] ?? null, at: typeof performance !== 'undefined' ? performance.now() : 0 });
     })
     .catch(() => { /* no reveal: the world's own strips stay */ })

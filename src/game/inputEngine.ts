@@ -72,6 +72,11 @@ export class InputEngine {
   public onFocusLost: (() => void) | null = null;
   /** the touch recogniser registers here too: when the game drops every held input (a new stage), it forgets its fingers with it */
   public onCleared: (() => void) | null = null;
+  /** and here: he vaulted off a climb's top whose side `bare` has no ledge (engine.ts vaultDir). A thumb still leaning that way from the
+   *  climb is not a push: only what it moves from here on steers. 0: that is over (he jumped, climbed, was hit ...). ENG-VAULT */
+  public onBareTop: ((bare: -1 | 0 | 1) => void) | null = null;
+  /** counts the pushes left or right (a key, a thumb's run, a stick), so a side let go and pressed again between two frames is a new one */
+  public sidePresses = 0;
   /**
    * counts the player's fresh inputs (a key going down or up, a touch decision, a pad change). The engine reads it to know a press is new:
    * the pause after a respawn ignores only a direction held from before it, never a new touch (testers' first touch after a respawn
@@ -151,9 +156,11 @@ export class InputEngine {
 
     if (key === 'ArrowLeft' || key === 'KeyA') {
       this.state.left = true;
+      this.sidePresses++;
     }
     if (key === 'ArrowRight' || key === 'KeyD') {
       this.state.right = true;
+      this.sidePresses++;
     }
 
     // on a trunk or a liana Up climbs and only Space leaps (Matt's vine rule; it was a jump, so pressing Up again leapt off: CT-2)
@@ -316,6 +323,7 @@ export class InputEngine {
    */
   public triggerTouchMove(direction: 'left' | 'right' | 'none') {
     this.fresh();
+    if (direction !== 'none') this.sidePresses++;
     if (direction === 'left') {
       this.state.left = true;
       this.state.right = false;
@@ -472,6 +480,7 @@ export class InputEngine {
         const prev = this.padPrev;
         if ((Object.keys(now) as (keyof typeof now)[]).some((k) => now[k] !== prev[k])) this.fresh();
         if (now.left || now.right || now.up || now.down || now.jump || now.punch || now.kick || now.mega) this.source = 'pad';
+        if ((now.left && !prev.left) || (now.right && !prev.right)) this.sidePresses++;
         // directions follow the pad both ways: letting go of the stick lets go of the direction
         if (now.left) this.state.left = true;
         else if (prev.left) this.state.left = false;

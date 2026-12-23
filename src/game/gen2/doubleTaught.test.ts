@@ -12,7 +12,7 @@ import { doubleAllowed, validateStage } from '../levelCheck.ts';
 import { generateAllLevels } from '../worldsData.ts';
 import { buildGen2Stage, jumpLinkGap, planBudget } from './pipeline.ts';
 import { w1World } from './worlds/w1.ts';
-import { W5_MANIFEST } from './worlds/w5.ts';
+import { GEN2_STAGES } from './game.ts';
 import { config12, kitLib12 } from '../../../tools/engine/library.ts';
 import type { WorldManifest } from './types.ts';
 
@@ -36,10 +36,10 @@ test("the budget carries the fact only where an EARLIER stage's lesson taught th
 });
 
 test('nothing shipped gains the fact: World 1 ships no lessons row, and a stage the old rule already counts carries nothing new', () => {
-  const M1 = w1World().manifest, M5 = W5_MANIFEST;
+  const M1 = w1World().manifest;
   for (let m = 1; m <= 9; m++) for (const d of ['normal', 'easy'] as const) assert.equal(planBudget(cfgOf(`1-${m}`), M1, d).doubleTaught, undefined, `1-${m} ${d}`);
-  assert.equal(M5.lessons?.double, '5-1', "World 5's row names the double");
-  for (const id of ['5-2', '5-7', '5-9']) assert.equal(planBudget(cfgOf(id), M5, 'normal').doubleTaught, undefined, id);
+  // (a world whose row names the double, on stages the old rule counts by itself: World 5's was one until its kit went, 12-23)
+  for (const id of ['6-2', '6-7', '6-9']) assert.equal(planBudget(cfgOf(id), { ...GEN2_STAGES[id].kit().manifest, lessons: { double: '6-1' } }, 'normal').doubleTaught, undefined, id);
 });
 
 test("the lay's link reach reads it: 1-2 with the fact links what 1-6 links, without it a single jump's", () => {

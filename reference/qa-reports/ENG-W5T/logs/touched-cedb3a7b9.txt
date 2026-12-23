@@ -1,0 +1,17 @@
+sfxGame EXIT 0 # pass 5 # fail 0 
+figures EXIT 0 # pass 4 # fail 0 
+heroMidRead EXIT 0 # pass 7 # fail 0 
+rowsRow EXIT 0 # pass 23 # fail 0 
+speaker EXIT 0 # pass 7 # fail 0 
+propsRow EXIT 0 # pass 20 # fail 0 
+w5Draw EXIT 0 # pass 6 # fail 0 
+w5Joined EXIT 0 # pass 10 # fail 0 
+shyRow EXIT 0 # pass 16 # fail 0 
+fallPrice EXIT 0 # pass 20 # fail 0 
+w5Play EXIT 0 # pass 6 # fail 0 
+w5TrolleySeat EXIT 0 # pass 14 # fail 0 
+waitLine EXIT 0 # pass 6 # fail 0 
+w5Trolley EXIT 0 # pass 22 # fail 0 
+trolleyRow EXIT 0 # pass 29 # fail 0 
+w5QA6 EXIT 0 # pass 14 # fail 0 
+zones EXIT 0 # pass 21 # fail 0 

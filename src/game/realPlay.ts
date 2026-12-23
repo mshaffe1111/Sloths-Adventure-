@@ -131,6 +131,11 @@ export function withFixtureConfig<T>(cfg: LevelConfig, fn: () => T): T {
   fixtures.set(cfg.id, cfg);
   try { return fn(); } finally { fixtures.delete(cfg.id); }
 }
+/** TEST-ONLY: the same for a whole test file (its own process), for a toy its tests name by id over and over (w5FindHarness.ts) */
+export function plantConfig(cfg: LevelConfig): void {
+  if (levels.some((l) => l.id === cfg.id)) throw new Error(`plantConfig: ${cfg.id} is a stage of the game`);
+  fixtures.set(cfg.id, cfg);
+}
 export const levelConfig = (id: string): LevelConfig => {
   // (the extra stages, 4-D and 5-M, are only in the list in a browser: extraStages.ts)
   const c = fixtures.get(id) ?? levels.find((l) => l.id === id) ?? EXTRA_STAGES.map((e) => e.config()).find((l) => l.id === id) ?? (id === KIT_STAGE_ID ? kitStageConfig() : id === FEEL_PAIR_ID ? feelPairConfig() ?? undefined : undefined);
@@ -178,7 +183,9 @@ export class RealPlay {
     // (World 5's spiders crouch only in full view on the screen, w5Kit SPIDER5.edge: there the camera is play, not paint, and runs.
     //  So on a stage with a walking giant: it hears him only while some of it is in his view, and ahead of him it stands for him while
     //  none of it is, gait.ts KEEP_IN)
-    for (const m of COSMETIC) if (!(m === 'updateCamera' && (e.w5 || e.mc || !!e.currentStage?.gaits?.length))) e[m] = noop;
+    // (nor on one with a speaker of a piece's, Flicker: he speaks only on the screen; ENG-W6LIGHTS)
+    const voice = (e as unknown as { pieces?: ReadonlyArray<{ guideThings?: unknown }> }).pieces?.some((q) => q.guideThings);
+    for (const m of COSMETIC) if (!(m === 'updateCamera' && (voice || e.w5 || e.mc || !!e.currentStage?.gaits?.length))) e[m] = noop;
     const guide = e.guide.bind(e);
     e.guide = (text: string, seconds: number, o?: GuideOpts) => {
       this.said.push({ text, x: e.player.x, y: e.player.y, t: e.gameTime, s: seconds, ...(o ? { o } : {}) });
@@ -279,7 +286,7 @@ export class RealPlay {
    */
   shows(line: { text: string; s?: number; o?: GuideOpts }, help: DotHelp): boolean {
     const o = line.o ?? {};
-    const l = engineGuideLine(line.text, this.id, { dot: true, ms: (line.s ?? 3) * 1000, teach: o.teach, lock: o.lock, who: o.who, warn: o.warn, laid: o.laid, pastX: o.pastX, lost: o.lost, thing: o.thing });
+    const l = engineGuideLine(line.text, this.id, { dot: true, ms: (line.s ?? 3) * 1000, teach: o.teach, lock: o.lock, who: o.who, warn: o.warn, laid: o.laid, pastX: o.pastX, lost: o.lost, thing: o.thing, gustLane: o.gustLane });
     return !!l && helpAllows(l, help, new Set(), true);
   }
 

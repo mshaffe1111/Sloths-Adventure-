@@ -1,0 +1,9 @@
+4-5 normal: trials 450 frames 31946; levelCheck ok true; shrine reached true; collected 26; missed 0; traps 0; dieOnly 0; level-check platforms the engine never reaches 0
+4-5 easy: trials 449 frames 31839; levelCheck ok true; shrine reached true; collected 34; missed 0; traps 0; dieOnly 0; level-check platforms the engine never reaches 0
+4-6 normal: trials 394 frames 31728; levelCheck ok true; shrine reached true; collected 29; missed 0; traps 0; dieOnly 0; level-check platforms the engine never reaches 0
+4-6 easy: trials 233 frames 27475; levelCheck ok true; shrine reached true; collected 40; missed 0; traps 0; dieOnly 0; level-check platforms the engine never reaches 0
+4-7 normal: trials 1698 frames 100628; levelCheck ok true; shrine reached true; collected 258; missed 0; traps 0; dieOnly 0; level-check platforms the engine never reaches 0
+4-7 easy: trials 724 frames 54908; levelCheck ok true; shrine reached true; collected 282; missed 0; traps 0; dieOnly 0; level-check platforms the engine never reaches 0
+4-8 normal: trials 429 frames 34419; levelCheck ok true; shrine reached true; collected 29; missed 0; traps 0; dieOnly 0; level-check platforms the engine never reaches 0
+4-8 easy: trials 137 frames 16002; levelCheck ok true; shrine reached true; collected 39; missed 0; traps 0; dieOnly 0; level-check platforms the engine never reaches 0
+EXIT 0

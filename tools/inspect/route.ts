@@ -8,11 +8,15 @@
  * Times are for a brisk player who holds run: Pokey's top run speed (PHYS.maxRun), climbs at the engine's 220 px/s, swings at about
  * 430 px/s, shimmies at ROPE_SPEED, with stageTime.ts's overheads scaled to its quick player.
  */
+import { mudDug } from '../../src/game/softMud.ts'; // (ENG-W6MUD)
 import { NET, netJoins } from '../../src/game/net.ts';
+import { swimView } from '../../src/game/openWater.ts'; // (ENG-SWIM)
+import { clawChains, clawLinks } from '../../src/game/clawReach.ts'; // (ENG-W6CLAW)
+import { neighbourView } from '../../src/game/neighbours.ts'; // (ENG-W6HERD)
 import { validateAsJudged, jumpOK, lianaCaught, lineLinks, type CheckGraph } from '../../src/game/levelCheck.ts';
 import { missionOf, skillHeldAt } from '../../src/game/skills.ts';
 import { lesserArcs } from '../../src/game/gen2/reach.ts';
-import { PHYS, JUMP_RISE, reachJump, reachGlide, reachMin, reachBounce, reachBounceGlide } from '../../src/game/physics.ts';
+import { PHYS, JUMP_RISE, DOUBLE_RISE, reachJump, reachGlide, reachMin, reachBounce, reachBounceGlide } from '../../src/game/physics.ts';
 import { ROPE_SPEED, ropeSpeed } from '../../src/game/rope.ts';
 import { HANG, LEAP } from '../../src/game/gen2/tower.ts';
 import { skillGuaranteedAt } from '../../src/game/skills.ts';
@@ -26,6 +30,7 @@ import { logCatches, lianaDrops, lockedLianas } from '../../src/game/gen2/riverL
 import { difficulty } from '../../src/game/difficulty.ts';
 import { bucketPeriod, turnTime } from '../../src/game/wheel.ts';
 import { stageWheels } from '../../src/game/gen2/wheelLay.ts';
+import { carriedOver, leapable, tallBetween } from './leap.ts'; // (ENG-W5H)
 import type { Stage } from './stages.ts';
 import { towerCorners } from './towerRoute.ts';
 
@@ -35,7 +40,7 @@ export const SWING_PACE = 430;
 /** stageTime's overheads are for its typical player; the quick player does them this much faster */
 export const K = MODEL_TYPICAL.alpha / MODEL_FAST.alpha;
 
-export type MoveKind = 'walk' | 'drop' | 'hop' | 'jump' | 'bounce' | 'timedHop' | 'glide' | 'climb' | 'swing' | 'rope' | 'lift' | 'draft' | 'presumed'
+export type MoveKind = 'walk' | 'drop' | 'hop' | 'jump' | 'bounce' | 'timedHop' | 'glide' | 'climb' | 'swing' | 'rope' | 'lift' | 'draft' | 'presumed' | 'door'
   // (a let-go from a liana onto a log of the river under it, and a jump off a riding log up to a liana: METER-3, R-165.287)
   | 'lianaDrop' | 'logCatch'
   // (a water wheel ridden from its jetty to its street: board a bucket, ride it up, step off: ENG-26b, score.ts wheelChallenges)
@@ -80,7 +85,7 @@ interface Node {
 }
 interface Edge {
   to: string;
-  kind: 'graph' | 'liana' | 'rope' | 'presumed' | 'wheel' | 'net';
+  kind: 'graph' | 'liana' | 'rope' | 'presumed' | 'wheel' | 'net' | 'leap';
 }
 
 const ext = (p: Platform): [number, number] =>
@@ -262,7 +267,9 @@ const FALLS = new WeakMap<Stage, Map<Platform, Lands>>();
  * (tools/difficulty/score.ts); the seed lists' quiet line, the worlds' quiet and diversity tests and the bots keep the route without it
  * until they move onto it together with Worlds 5-7's findings (the lead's 11:30 AM ET ruling, S1; REPORT.md lists the four findings).
  */
-export function findRoute(stage: Stage, targets: Array<{ x: number; y: number }> = [], opts: { steps?: boolean; spurs?: boolean } = {}): Route {
+export function findRoute(stage: Stage, targets: Array<{ x: number; y: number }> = [], opts: { steps?: boolean; spurs?: boolean; /** (ENG-W5H) the full leap is a way on where there is no other, never a guess: leap.ts leapable */ leaps?: boolean } = {}): Route {
+  stage = swimView(neighbourView(stage)); // (ENG-SWIM: over clear water the way lies at its top, openWater.ts; ENG-W6HERD: and over the neighbours' backs)
+  stage = mudDug(stage); // (ENG-W6MUD: soft mud is a way through, softMud.ts)
   let graph: CheckGraph | null = null;
   // (the check as the game judges the stage: 1-1..1-3 on their flown arcs, levelCheck.ts validateAsJudged. validateStage alone read 1-1's
   // 253-256 px double test gaps as past reach, so its Normal route needed a presumed hop on every layout: S1, 11-13)
@@ -297,7 +304,12 @@ export function findRoute(stage: Stage, targets: Array<{ x: number; y: number }>
   // other stage keeps the check's links and the clock its routes were read on (ENG-ROUTE-a's REPORT.md: what would move, measured).
   FALLS.delete(stage);
   const laid = g && (stage as { gen2?: { tower?: { flow?: string } } }).gen2?.tower?.flow === 'down' ? towerCorners(stage as never, { x: stage.spawnX, y: stage.spawnY }) : null;
-  if (g && laid) {
+  // (a stage laid round a TURNING SPIRE (spire/spire.ts, 4-9): its rings stand one over another all the way round, so every ledge has the
+  //  foot's ring, and others, under it. Read as moves, the check's links down took the route straight down where he stood, through the
+  //  ring between (the ring-catch toy 4-97: 'drop 2271 660 -> 2271 1200' through ring 1 at 930; every bot but two paced ring 2 until
+  //  rescued, ENG-49B). So (1) holds there too: a link down is a move only where the fall lands. The corners, (2), are a tower's alone)
+  const spire = !!g && !!(stage as { spire?: unknown }).spire;
+  if (g && (laid || spire)) {
     const falls = new Map<Platform, Lands>();
     FALLS.set(stage, falls);
     for (const [a, list] of edges) {
@@ -395,6 +407,8 @@ export function findRoute(stage: Stage, targets: Array<{ x: number; y: number }>
     if (jetty && street) { addEdge(keyOf(jetty), keyOf(street), 'wheel'); added++; }
   }
   // soldiers' lines over the white (4-4, ENG-44A): two ledges joined by a chain of lines and hanging lines (lineChains) are a rope's
+  // (ENG-W6CLAW: ledges joined by the undersides of marked roots, rolled to, caught, let go of)
+  if (stage.clawRoots?.length) for (const [a, b] of clawChains(clawLinks(stage.clawRoots, plats, skillHeldAt('glide', missionOf(stage.config.id))))) { const A = plats.find((q) => q.id === a), B = plats.find((q) => q.id === b); if (A && B) { addEdge(keyOf(A), keyOf(B), 'rope'); added++; } }
   for (const [a, b] of lineChains(stage, walkable)) { addEdge(keyOf(a), keyOf(b), 'rope'); added++; }
   // shimmy ropes: the two ledges they join (generously: the check asks for an exact fit, and only once every player has the skill)
   for (const r of stage.ropes ?? []) {
@@ -450,14 +464,29 @@ export function findRoute(stage: Stage, targets: Array<{ x: number; y: number }>
     if (presumedAdded) return;
     presumedAdded = true;
     // last resort: a presumed hop between any two ledges close together (a piece the check does not model: a pushed log, a lift)
+    // (on a turning spire never up a whole ring: the rings stand a ring apart all the way round, so a presumed hop of up to 300 px took
+    //  the route from each ring straight up onto the next past its own way up, a vine band, a climb, a frond; 4-75, ENG-49B. There a hop
+    //  is presumed no higher than his double jump rises)
+    const up = (stage as { spire?: unknown }).spire ? DOUBLE_RISE : 300;
     for (const a of walkable) {
       const [ax0, ax1] = ext(a);
       for (const b of walkable) {
         if (a === b) continue;
         const [bx0, bx1] = ext(b);
         const gap = Math.max(0, bx0 - ax1, ax0 - bx1);
-        if (gap <= 420 && a.y - b.y <= 300 && b.y - a.y <= 600) addEdge(keyOf(a), keyOf(b), 'presumed');
+        if (gap <= 420 && a.y - b.y <= up && b.y - a.y <= 600) addEdge(keyOf(a), keyOf(b), 'presumed');
       }
+    }
+  };
+  // (ENG-W5H: before any guess, the full leap: a gap no jump and no second jump crosses, the leaf does, with nothing tall standing in it)
+  let leapsAdded = !opts.leaps;
+  const addLeaps = () => {
+    leapsAdded = true;
+    for (const a of walkable) for (const b of walkable) {
+      const [ax0, ax1] = ext(a), [bx0, bx1] = ext(b), gap = Math.max(bx0 - ax1, ax0 - bx1);
+      if (a === b || gap < 200 || !leapable(gap, a.y - b.y) || jumpOK(a, b, true).ok) continue;
+      const right = bx0 >= ax1, from = { x: right ? ax1 : ax0, y: a.y }, to = { x: right ? bx0 : bx1, y: b.y };
+      if (!carriedOver(stage, from, to) && !tallBetween(plats.filter((c) => c !== a && c !== b), from, to)) addEdge(keyOf(a), keyOf(b), 'leap');
     }
   };
   const segs: Seg[] = [];
@@ -468,6 +497,7 @@ export function findRoute(stage: Stage, targets: Array<{ x: number; y: number }>
   for (let i = 0; i < stops.length; i++) {
     const stop = stops[i];
     let leg = dijkstra(nodes, edges, cur, at, stop.key, stop.x, stage, presumedAdded);
+    if (!leg && !leapsAdded) { addLeaps(); leg = dijkstra(nodes, edges, cur, at, stop.key, stop.x, stage, presumedAdded); }
     // (a corner of the laid way he cannot come to is passed by, never presumed: the way goes on from where he is)
     if (!leg && !stop.laid) {
       addPresumed();
@@ -649,6 +679,14 @@ function move(stage: Stage, a: Node, b: Node, kind: Edge['kind'], at: At): Step 
   let penalty = 0;
   if (a.kind === 'plat' && b.kind === 'plat') {
     const A = a.plat!, B = b.plat!;
+    // (a spire door from A to B, spire/spireDoor.ts: he walks to its mouth and goes through, out of the far mouth on B)
+    const door = ((stage as { spire?: { doors?: Array<{ x: number; y: number; to: number | null }> } }).spire?.doors ?? [])
+      .find((d) => d.to !== null && d.y === A.y && d.y === B.y && d.x >= ext(A)[0] && d.x <= ext(A)[1] && d.to >= ext(B)[0] && d.to <= ext(B)[1]);
+    if (door && kind === 'graph') {
+      walkTo(door.x, A.y);
+      segs.push({ kind: 'door', x0: door.x, y0: A.y, x1: door.to!, y1: B.y, dt: 1.1, plat: B, from: A });
+      return { segs, at: { x: door.to!, y: B.y }, cost: sum(segs) };
+    }
     const [ax0, ax1] = ext(A), [bx0, bx1] = ext(B);
     let tx: number, lx: number;
     if (bx0 >= ax1) { tx = ax1; lx = bx0; }
@@ -663,7 +701,10 @@ function move(stage: Stage, a: Node, b: Node, kind: Edge['kind'], at: At): Step 
     let walkOff = false;
     const down = FALLS.has(stage);
     const zones = kind === 'graph' && B.y > A.y + FALL_MIN && !(bx0 >= ax1) && !(bx1 <= ax0) ? FALLS.get(stage)?.get(A)?.get(B) : undefined;
-    if (zones && ![...zones.L, ...zones.R].some(([z0, z1]) => lx >= z0 - 2 && lx <= z1 + 2)) {
+    // (on a spire every fall onto a ring under the ledge leaves by an end of the ledge, even where the spot straight under him is in the
+    //  fall's zone: there is no dropping through the ledge he stands on. 4-97's route left ring 2 at 2271, mid-ledge, for ring 1 at 930)
+    const spire = !!(stage as { spire?: unknown }).spire;
+    if (zones && (spire || ![...zones.L, ...zones.R].some(([z0, z1]) => lx >= z0 - 2 && lx <= z1 + 2))) {
       let best: { tx: number; lx: number; d: number } | undefined;
       for (const [end, zs] of [[ax0, zones.L], [ax1, zones.R]] as Array<[number, Span[]]>) for (const [z0, z1] of zs) {
         const land = clamp(end, z0, z1), d = Math.abs(at.x - end) + Math.abs(land - end);
@@ -680,6 +721,8 @@ function move(stage: Stage, a: Node, b: Node, kind: Edge['kind'], at: At): Step 
     const byRope = gap > 60 && !!overRope;
     if (kind === 'wheel') k = 'wheel';
     else if (kind === 'presumed') { k = 'presumed'; penalty = 4; }
+    // (ENG-W5H: the full leap, dearer than any stairs round it, so it is the way only where nothing easier is)
+    else if (kind === 'leap') { k = 'glide'; penalty = 20; }
     else if (kind === 'rope' || byRope) k = 'rope';
     else if (A.type === 'bouncy') k = 'bounce';
     else if (A.type === 'drift' || B.type === 'drift' || A.type === 'moving' || B.type === 'moving') k = A.lift || B.lift ? 'lift' : 'timedHop';

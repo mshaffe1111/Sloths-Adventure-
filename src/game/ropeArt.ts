@@ -30,6 +30,8 @@ function load() {
 export function warmRopeKit() {
   load();
 }
+/** the rope kit's image once it has loaded, or null (a piece that hangs something from the painted rope: w5DareLook.ts) [ENG-W5F] */
+export const ropeKitImage = (): HTMLImageElement | null => (ready ? img : null);
 
 /** how thick the painted rope is drawn (world units) */
 export const ROPE_THICK = 9;
@@ -161,6 +163,7 @@ export function drawRopes(
   const W = ctx.canvas.width;
   const H = ctx.canvas.height;
   for (const r of ropes) {
+    if (r.held) continue; // (ENG-W6HERD: a herd's arch is drawn by its own piece, neighboursArt.ts)
     // (a vine's trees stand back from its ends, their crowns over the tie: Rope.look)
     const vine = r.look === 'vine';
     // (a root under a cave roof, look 'root': World 1's painted vine along the sag until World 3's painted root lands (ART-W3), with no

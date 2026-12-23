@@ -1,0 +1,16 @@
+side 2499 | same: max 0 mean 0.000 over8 0.00% over24 0.000% | final: max 10 mean 0.469 over8 0.00% over24 0.000%
+side 6090 | same: max 0 mean 0.000 over8 0.00% over24 0.000% | final: max 14 mean 0.436 over8 0.01% over24 0.000%
+side 9682 | same: max 0 mean 0.000 over8 0.00% over24 0.000% | final: max 13 mean 0.486 over8 0.01% over24 0.000%
+side 13274 | same: max 0 mean 0.000 over8 0.00% over24 0.000% | final: max 13 mean 0.415 over8 0.00% over24 0.000%
+side 16865 | same: max 0 mean 0.000 over8 0.00% over24 0.000% | final: max 12 mean 0.560 over8 0.01% over24 0.000%
+side 20500 | same: max 0 mean 0.000 over8 0.00% over24 0.000% | final: max 12 mean 0.378 over8 0.00% over24 0.000%
+side 24041 | same: max 0 mean 0.000 over8 0.00% over24 0.000% | final: max 13 mean 0.417 over8 0.00% over24 0.000%
+side 27640 | same: max 0 mean 0.000 over8 0.00% over24 0.000% | final: max 16 mean 0.445 over8 0.00% over24 0.000%
+up 2499 | same: max 0 mean 0.000 over8 0.00% over24 0.000% | final: max 8 mean 0.452 over8 0.00% over24 0.000%
+up 6090 | same: max 0 mean 0.000 over8 0.00% over24 0.000% | final: max 10 mean 0.265 over8 0.00% over24 0.000%
+up 9682 | same: max 0 mean 0.000 over8 0.00% over24 0.000% | final: max 10 mean 0.451 over8 0.00% over24 0.000%
+up 13274 | same: max 0 mean 0.000 over8 0.00% over24 0.000% | final: max 8 mean 0.201 over8 0.00% over24 0.000%
+up 16865 | same: max 0 mean 0.000 over8 0.00% over24 0.000% | final: max 7 mean 0.512 over8 0.00% over24 0.000%
+up 20500 | same: max 0 mean 0.000 over8 0.00% over24 0.000% | final: max 8 mean 0.317 over8 0.00% over24 0.000%
+up 24041 | same: max 0 mean 0.000 over8 0.00% over24 0.000% | final: max 8 mean 0.250 over8 0.00% over24 0.000%
+up 27640 | same: max 0 mean 0.000 over8 0.00% over24 0.000% | final: max 7 mean 0.444 over8 0.00% over24 0.000%
