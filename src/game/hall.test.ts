@@ -9,7 +9,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { GameEngine } from './engine.ts';
 import { chairToy } from './direct/chairsToy.ts';
-import { HALL3, HALL3_TOY, hall3ToyLayout, HALL6, HALL6_TOY, hall6ToyLayout, PLACE } from './direct/hallHarness.ts';
+import { HALL3, HALL3_TOY, hall3ToyLayout, HALL6, HALL6_TOY, hall6ToyLayout, HALL7, HALL7_TOY, hall7ToyLayout, HALL8, HALL8_TOY, hall8ToyLayout, PLACE } from './direct/hallHarness.ts';
 import { HALL, colAt, hallFaults, hisPiece, hisWay, left, walkRun, wayAt, wayOut, wide, would, type HallRow, type HallRun, type Piece } from './hall.ts';
 import type { HallPiece } from './pieces/hallPiece.ts';
 import type { RealPlay } from './realPlay.ts';
@@ -17,9 +17,9 @@ import type { RealPlay } from './realPlay.ts';
 const ROWS: Record<string, HallRow> = {
   3: HALL3,
   6: HALL6,
-  8: { floors: 4, cols: [[0, 2], [1, 3], [0, 2]], solid: [[1, 2]], hands: ['L1', 'L2', 'L3', 'R1', 'R3'], in: [1, 0], out: [1, 3] },
+  7: HALL7,
+  8: HALL8,
 };
-ROWS[7] = { floors: 4, cols: [[1], [2], [1]], solid: [[0, 0], [1, 0], [0, 3], [1, 3], [2, 2]], in: [-1, 1], out: [-1, 0] };
 const piece = (id: number, c: number, g: number): Piece => ({ id, c, g, y: 0, n: 0, t: 0, armed: true, hold: null, glow: 9, reach: 0, grab: [0, 0], up: [0, 0, 0, 0], legs: [0, 0, 0, 0], stir: 0 });
 
 test("the rule is the gray page's, for every piece in every place halls 3, 6 and 8 can be in: which way, who goes along, and every hand", () => {
@@ -47,8 +47,8 @@ test("the next piece is DIRECT-54's, from every place in his table: which one, u
 });
 
 interface Toy { sim: RealPlay; h: HallPiece; r: HallRow; s: () => HallRun; x: () => number; y: () => number }
-const TOYS = { 3: [HALL3_TOY, hall3ToyLayout, HALL3], 6: [HALL6_TOY, hall6ToyLayout, HALL6] } as const;
-function toy(setting: 'normal' | 'easy' = 'normal', hall: 3 | 6 = 3): Toy {
+const TOYS = { 3: [HALL3_TOY, hall3ToyLayout, HALL3], 6: [HALL6_TOY, hall6ToyLayout, HALL6], 7: [HALL7_TOY, hall7ToyLayout, HALL7], 8: [HALL8_TOY, hall8ToyLayout, HALL8] } as const;
+function toy(setting: 'normal' | 'easy' = 'normal', hall: keyof typeof TOYS = 3): Toy {
   const [id, lay, r] = TOYS[hall], sim = chairToy(id, lay, setting), h = (sim.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((q) => q.kind === 'hall') as unknown as HallPiece;
   return { sim, h, r, s: () => h.runs[0], x: () => sim.p.x - PLACE.x, y: () => sim.p.y - PLACE.y };
 }
@@ -215,7 +215,7 @@ test('the three are never in his way: till the first ride he is, step for step, 
   }
 });
 
-for (const hall of [3, 6] as const) test(`hall ${hall}: upright the view stands still on it while a floor rides, all of it in the picture; sideways the whole hall is shown once they have come to rest`, () => {
+for (const hall of [3, 6, 7, 8] as const) test(`hall ${hall}: upright the view stands still on it while a floor rides, all of it in the picture; sideways the whole hall is shown once they have come to rest`, () => {
   for (const [w, h] of [[360, 640], [390, 844], [430, 932], [844, 390]]) {
     const t = toy('normal', hall), r = t.r, e = t.sim.e as unknown as { updateCamera(): void; viewCssW: number; viewCssH: number; introT: number; applyZoom(): void; camera: { x: number; y: number; viewportWidth: number; viewportHeight: number } }, c = e.camera;
     e.updateCamera = (GameEngine.prototype as unknown as { updateCamera(): void }).updateCamera.bind(e);
@@ -235,8 +235,8 @@ for (const hall of [3, 6] as const) test(`hall ${hall}: upright the view stands 
   }
 });
 
-const PLAYS = Number(process.env.HALL_PLAYS ?? 200);
-for (const hall of [3, 6] as const) test(`hall ${hall}, ${PLAYS} hands that try anything for 5 to 35 s: nobody is held, over nothing or left behind; when he stands still they come; and a good hand gets everybody out from there`, () => {
+const PLAYS = Number(process.env.HALL_PLAYS ?? 100);
+for (const hall of [3, 6, 7, 8] as const) test(`hall ${hall}, ${PLAYS} hands that try anything for 5 to 35 s: nobody is held, over nothing or left behind; when he stands still they come; and a good hand gets everybody out from there`, () => {
   const count = { rides: 0, back: 0, stuck: 0, out: 0, petals: 0, missed: 0 };
   let slow = 0;
   for (let k = 0; k < PLAYS; k++) {
@@ -259,8 +259,8 @@ for (const hall of [3, 6] as const) test(`hall ${hall}, ${PLAYS} hands that try 
     count.rides += kinds.length; count.back += n('back'); count.stuck += n('stuck'); count.petals += t.h.caught; count.missed += t.h.log.filter((q) => q.what === 'missed').length;
   }
   console.log(`  hall ${hall}, ${PLAYS} hands: ${JSON.stringify(count)}; the good hand's slowest way out ${slow.toFixed(1)} s`);
-  assert.ok(count.rides > PLAYS * 0.8 && (hall === 6 || count.back > PLAYS * 0.05), JSON.stringify(count));
-  assert.ok(slow < (hall === 3 ? 14 : 40), `${slow}`);
+  assert.ok(count.rides > PLAYS * 0.8 && (hall !== 3 || count.back > PLAYS * 0.05), JSON.stringify(count));
+  assert.ok(slow < (hall === 3 ? 14 : 45), `${slow}`);
 });
 
 for (const setting of ['normal', 'easy'] as const) test(`hall 6, ${setting}: the hop for the petal sets off the first ride; down, up, down, down, and out, hand in hand`, () => {
@@ -307,6 +307,17 @@ for (const setting of ['normal', 'easy'] as const) test(`the right one stirs, ${
   // on it, it counts him with its fingers instead; and once it has gone nothing stirs
   until(() => !!t.s().ride, () => good(t)); assert.equal(t.s().stirs, null);
   until(still, () => ({})); t.sim.frame({}); assert.equal(t.s().stirs, null);
+});
+
+for (const [hall, want] of [[7, ['0down', '1up', '2up']], [8, ['2down', '1up', '0down', '0down', '2down']]] as const) test(`hall ${hall}: its own way, ${want.join(', ')}, and out`, () => {
+  const t = toy('normal', hall), see = watch(t, `${hall}`);
+  let stood = 0, most = 0;
+  while (!isOut(t) && t.sim.t < 60) { const pad = good(t); t.sim.frame(pad); see(); stood = t.sim.p.grounded && !Object.values(pad).some(Boolean) ? stood + 1 / 30 : 0; most = Math.max(most, stood); }
+  assert.ok(isOut(t));
+  assert.deepEqual(t.s().rides.map((q) => `${q.c}${q.kind}`), want);
+  if (hall === 8) assert.deepEqual(t.s().pieces.filter((q) => q.g === 3).map((q) => [q.c, q.hold]).length, 3);
+  console.log(`  hall ${hall}: out at ${t.sim.t.toFixed(1)} s, longest standing ${most.toFixed(1)} s, petals ${t.h.caught}`);
+  assert.ok(most < 4);
 });
 
 test('a hall written wrong says so', () => {

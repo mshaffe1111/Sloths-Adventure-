@@ -11,6 +11,7 @@ import { startLoaded } from '../components/screenFlow.ts';
 import { bootDone } from '../game/boot.ts';
 import { DIRECT_LEVELS } from '../game/direct/registry.ts';
 import { HALL_TOYS } from '../game/direct/hallHarness.ts';
+import { HALL, hisPiece, left, wayOut } from '../game/hall.ts';
 import { threadFixtureLevel } from '../game/threadFixtureStage.ts';
 import { TOY_CSS } from './SleepToyApp.tsx';
 import { sound } from '../game/audio.ts';
@@ -22,6 +23,12 @@ interface Inside { player: PlayerState; pieces: Array<{ kind: string }>; gameTim
 const KEY = 'hall-toy-plays';
 const load = (): Kept[] => { try { return JSON.parse(localStorage.getItem(KEY) ?? '[]') as Kept[]; } catch { return []; } };
 const SAY: Record<string, string> = { goes: 'it goes down', legs: 'it stands up on its fingers', holds: 'a hand, and it stays', misses: 'no hand: they look down', looks: 'they look at him', home: 'back up', top: 'up, and it lies there', stuck: "it can't go", petal: 'a petal', missed: 'he fell through and is back beside them' };
+
+/** for the touch player (tools/testlink/hallplay.mjs): the piece that is next (its column; null: out), where its middle is, and whether it lies still till he hops */
+function next(this: { engine(): unknown }) {
+  const e = this.engine() as Inside, h = e.pieces.find((q) => q.kind === 'hall') as unknown as HallPiece, r = h.rows[h.now], s = h.runs[h.now], x = e.player.x - r.x, c = wayOut(r, s.pieces, s.g, x)?.next ?? null, on = hisPiece(r, s, x);
+  return { c, mid: c === null ? 0 : left(c) + HALL.piece / 2, on: on !== null && on.c === c, hop: on !== null && on.c === c && (!on.armed || s.first === c), out: r.out[0] };
+}
 
 /** one play, written down as it goes */
 class Watch {
@@ -97,7 +104,7 @@ export default function App() {
       if (e && h) watch.current.look(e, h, input.touchesDown);
     };
     raf = requestAnimationFrame(look);
-    (window as unknown as { __toy?: unknown }).__toy = { engine: () => engine.current };
+    (window as unknown as { __toy?: unknown }).__toy = { engine: () => engine.current, next };
     return () => { cancelAnimationFrame(raf); engine.current?.stop(); };
   }, [start, input]);
 
@@ -109,8 +116,8 @@ export default function App() {
       <button type="button" className="ft-chip" aria-label="Switch" aria-expanded={open} onClick={() => setOpen(!open)}>•••</button>
       {open && (
         <div className="ft-card ft-pick" role="dialog" aria-label="Switches">
-          <div className="ft-row">
-            {HALL_TOYS.map((q, k) => <button type="button" key={q.id} className={hall === k ? 'wide on' : 'wide'} onClick={() => start(k)}>{q.name}</button>)}
+          <div className="ft-row" style={{ flexWrap: 'wrap', maxWidth: 260 }}>
+            {HALL_TOYS.map((q, k) => <button type="button" key={q.id} className={hall === k ? 'on' : ''} onClick={() => start(k)}>{q.name}</button>)}
           </div>
           <div className="ft-row">
             <button type="button" className="wide" onClick={() => { sound.toggleMute(); setMuted(sound.isMuted); }}>{muted ? 'Sound is off' : 'Sound is on'}</button>

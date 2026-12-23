@@ -1,9 +1,8 @@
 /**
  * A HALL'S PAGE (7-9; toy/HallToyApp.tsx), PLAYED WITH REAL TOUCHES by touch-sized Chromium in real time, both ways up:
- *   node tools/testlink/hallplay.mjs <out dir> [--hall 6 [--wrong]] [--again] [--wild 40]
+ *   node tools/testlink/hallplay.mjs <out dir> [--hall 6|7|8 [--wrong]] [--again] [--wild 40]
  * It serves tools/testlink/dist-toy-hall3. A thumb pushes him in, lifts once he is well on the piece, and all four ride up; a tap for the petal on the way; then the thumb walks him out.
- * `--hall 6`: that hall, by its own way: a hop on the first piece, then the next, then the third and two hops more (`--wrong`: up and down with the first one twice before
- * that, till the right one lifts a finger). `--again`: up there he hops first (the piece goes down with them, finds no hand, comes back up: they look down, then at him). `--wild n`: n seconds of any touches first (pushes both
+ * `--hall 6`: that hall, by the way the page says is next (`--wrong`: up and down with the first piece twice, till the right one lifts a finger). `--again`: up there he hops first (the piece goes down with them, finds no hand, comes back up: they look down, then at him). `--wild n`: n seconds of any touches first (pushes both
  * ways, flicks, taps, two thumbs), then the same hand walks him out from wherever that left him. Exit 1 when he did not get out or an error came.
  */
 import fs from 'node:fs';
@@ -12,7 +11,7 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 const { chromium } = createRequire(import.meta.url)('playwright');
-const dist = path.join(path.dirname(fileURLToPath(import.meta.url)), 'dist-toy-hall3'), out = process.argv[2], arg = (k) => process.argv.indexOf(k), again = arg('--again') > 0, six = arg('--hall') > 0 && process.argv[arg('--hall') + 1] === '6', wild = arg('--wild') > 0 ? Number(process.argv[arg('--wild') + 1]) : 0;
+const dist = path.join(path.dirname(fileURLToPath(import.meta.url)), 'dist-toy-hall3'), out = process.argv[2], arg = (k) => process.argv.indexOf(k), again = arg('--again') > 0, six = arg('--hall') > 0 ? process.argv[arg('--hall') + 1] : '', wild = arg('--wild') > 0 ? Number(process.argv[arg('--wild') + 1]) : 0;
 fs.mkdirSync(out, { recursive: true });
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.mp3': 'audio/mpeg', '.webm': 'audio/webm' };
 const srv = http.createServer((q, r) => {
@@ -37,12 +36,12 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].map(async ([n,
   const hop = async () => { const at = (d) => { const f = { ...R, y: R.y - d }; return held ? [held, f] : [f]; }; await send('touchStart', at(0)); await send('touchMove', at(25)); await send('touchMove', at(50)); await page.waitForTimeout(30); await send('touchEnd', [{ ...R, y: R.y - 50 }]); };
   const st = () => page.evaluate(() => { const e = window.__toy.engine(), h = e.pieces.find((q) => q.kind === 'hall'), s = h.runs[0], r = h.rows[0]; return { t: e.gameTime, x: e.player.x - r.x, y: e.player.y - r.y, air: !e.player.grounded, g: s.g, ride: s.ride?.kind ?? '', ph: s.ride?.ph ?? '', u: s.ride?.t ?? 0, three: s.three.map((q) => Math.round(q.x)), looks: s.three.map((q) => q.look), stir: Math.max(...s.pieces.map((q) => q.stir)), rides: s.rides.map((q) => q.kind), petals: h.caught, over: !!document.querySelector('.ft-again'), zoom: h && e.view?.zoom }; });
   const until = async (f, s, what) => { for (const end = Date.now() + s * 1000; Date.now() < end; await page.waitForTimeout(8)) { const q = await st(); if (f(q)) return q; } throw new Error(`${what}: ${JSON.stringify(await st())}`); };
-  const shot = (k) => page.screenshot({ path: path.join(out, `${n}${six ? '-6' : ''}${again ? '-again' : wild ? '-wild' : ''}-${k}.jpg`), type: 'jpeg', quality: 84 });
+  const shot = (k) => page.screenshot({ path: path.join(out, `${n}${six ? `-${six}` : ''}${again ? '-again' : wild ? '-wild' : ''}-${k}.jpg`), type: 'jpeg', quality: 84 });
   let said = '';
   try {
     await page.goto(url); await page.waitForFunction(() => window.__toy?.engine?.()?.pieces?.length, null, { timeout: 60000 });
     await until((q) => q.t > 1, 30, 'the start'); await shot('0-start');
-    if (six) { await page.locator('.ft-chip').tap(); await page.getByRole('button', { name: 'Hall 6' }).tap(); await until((q) => q.t > 1 && q.t < 3, 20, 'hall 6'); await shot('0-start'); }
+    if (six) { await page.locator('.ft-chip').tap(); await page.getByRole('button', { name: `Hall ${six}`, exact: true }).tap(); await until((q) => q.t > 1 && q.t < 3, 20, 'the hall'); await shot('0-start'); }
     const n0 = (await st()).t;
     for (let k = 0; wild && k < 4000 && (await st()).t - n0 < wild && !(await st()).over; k++) {
       const z = roll();
@@ -53,17 +52,24 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].map(async ([n,
     const wildly = wild ? await st() : null;
     await off();
     if (six) {
-      const walk = async (x) => { const q = await st(), d = q.x < x ? 1 : -1; await push(d); await until((z) => d * (z.x - x) > -14, 14, `to ${x}`); await off(); };
+      const next = () => page.evaluate(() => window.__toy.next());
       let k = 0;
-      for (const [x, hops] of [[118, 1], [335, 0], [550, 0], [0, 1], [0, 1]]) {
+      const ride = async (hops) => {
         const n1 = (await st()).rides.length;
-        if (x) await walk(x);
-        if (hops) { await until((q) => q.three.every((z) => Math.abs(z - q.x) < 110), 8, 'they are with him'); await page.waitForTimeout(500); if (!k) await shot('1-the-first-petal'); await hop(); }
-        await until((q) => q.ride, 9, `ride ${k + 1}`); await page.waitForTimeout(950); await shot(`2-ride-${k + 1}`); await until((q) => !q.ride && q.rides.length > n1, 9, `ride ${k + 1} ends`); await page.waitForTimeout(250); await shot(`3-after-${k + 1}`); k++;
-        for (let j = 0; k === 1 && arg('--wrong') > 0 && j < 4; j++) { const m = (await st()).rides.length; await page.waitForTimeout(700); await hop(); await until((q) => !q.ride && q.rides.length > m, 14, `the wrong one ${j + 1}`); }
-        if (k === 1 && arg('--wrong') > 0) { await until((q) => q.stir > 0.95, 9, 'it stirs'); await shot('4-stirs'); }
+        if (hops) { await until((q) => q.three.every((z) => Math.abs(z - q.x) < 110), 8, 'they are with him'); await page.waitForTimeout(450); if (!k) await shot('1-the-first-petal'); await hop(); }
+        await until((q) => q.ride || q.rides.length > n1, 9, `ride ${k + 1}`); await page.waitForTimeout(950); await shot(`2-ride-${k + 1}`); await until((q) => !q.ride && q.rides.length > n1, 9, `ride ${k + 1} ends`); await page.waitForTimeout(250); await shot(`3-after-${k + 1}`); k++;
+      };
+      for (let w = arg('--wrong') > 0 ? 4 : 0; k < 14; ) {
+        const m = await next(); if (m.c === null) break;
+        // (to its far half, seen from the three; there he stands, and hops if it lies still)
+        const q = await st(), to = m.mid + (q.three[0] < m.mid ? 14 : -14);
+        if (!m.on || Math.abs(q.x - to) > 22) { const d = q.x < to ? 1 : -1; await push(d); await until((z) => d * (z.x - to) > -14, 14, `to ${to}`); await off(); }
+        await page.waitForTimeout(200); await ride((await next()).hop);
+        // (`--wrong`: straight back up and down again with the first one, twice)
+        while (k && w) { await page.waitForTimeout(600); await ride(true); w--; }
+        if (k === 5 && arg('--wrong') > 0) { await until((z) => z.stir > 0.95, 9, 'it stirs'); await shot('4-stirs'); }
       }
-      await push(1); await until((q) => q.over, 14, 'out'); await off();
+      await push((await next()).out); await page.waitForTimeout(300); await shot('5-out'); await until((q) => q.over, 14, 'out'); await off();
     }
     // in, and well on to the piece on the right; the thumb off till they are up
     for (let k = 0; !six && k < 4 && !(await st()).over; k++) {
