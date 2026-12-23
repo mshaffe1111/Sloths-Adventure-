@@ -175,7 +175,7 @@ export function build62(s: Setting, from = 1, to = 10): { layout: DirectLayout; 
     const keep = x; x = over; claw(0, 1150, kind, { from: 'right', stumps: [[550, 630], [760, 840], [970, 1050]], trunk: [180, 430], name: 'high', bare: true }); petal(over + 90, kind); petal(over + 695, kind); petal(over + 905, kind); x = keep;
     gray!.v = { fruit: [{ x: marks.fruit[0], up: FRUIT_ARC, bump: true }], eat: 6, mud: [{ x0: mid[1] - 110, x1: mid[1] }] };
     // (mud half way along the low road: who is had further on comes back to it, and not 1,560 px to the bank: the lead, 12-23)
-    shut(82, 66); dress([{ n: 'lantern-flower', x: mid[1] - 48, b: Y(16), w: 64 }]);
+    shut(82, 66); dress([{ n: 'lantern-flower', x: mid[1] - 44, b: Y(16), w: 42 }]);
   }
 
   if (on(6)) {

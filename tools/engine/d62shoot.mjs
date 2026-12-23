@@ -46,7 +46,7 @@ async function shoot(shape) {
     }
     await page.evaluate(({ x, up, x0 }) => {
       const e = window.__engine(), p = e.player;
-      for (const k of e.pieces) k.respawn?.();
+      for (const k of e.pieces) k.respawn?.({ player: p });
       Object.assign(p, { x: x0 + x, y: 800 - up, vx: 0, vy: 0, grounded: true, climbing: false, hanging: false, facing: 1, invincibleTimer: 0 }); e.lives = 9; e.hearts = 5;
     }, { ...q, x0: marks[q.beat - 1] });
     await step(300);
