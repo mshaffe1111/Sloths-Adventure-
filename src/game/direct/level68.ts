@@ -61,6 +61,8 @@ export const DROP = { normal: 30, easy: 8 } as const;
 const STILT = 36;
 
 /** a paper bird's back (px) */
+/** the brave way's root (px over the foot, before HIGH) */
+export const BRAVE = { x0: 1230, x1: 1490, up: 3450, ledge: 3385 };
 const BIRD_W = 120;
 
 /** how far a glide carries him from one root to the next (px; the claw's builder measured 420 and 380 as the most) */
@@ -169,7 +171,7 @@ export function build68(s: Setting, to = 9): { layout: DirectLayout; marks: Mark
     //  That one has a curl; then the leaf once more)
     const a = LIP + GLIDE[s], c = a + 270 + DROP[s], d = c + 230 + GLIDE[s];
     claw({ x0: a, x1: a + 270, up: 3100, roll: true, catch: true, grows: 'left', stumps: [{ x0: a + 180, x1: a + 262, up: 200 }] }); stilt(a - 12, STILT);
-    claw({ x0: c, x1: c + 230, up: 2960, roll: true, catch: true, round: 'right', grows: 'left', stumps: [{ x0: c + 6, x1: c + 100, up: 150 }] }); stilt(c - 12, STILT);
+    claw({ x0: c, x1: c + 230, up: 2960, roll: true, catch: true, round: 'right', grows: 'left', stumps: [{ x0: c + 6, x1: c + 100, up: 120 }] }); stilt(c - 12, STILT);
     under(a + 175, c + 130, 2830); // (and here)
     claw({ x0: d, x1: d + 190, up: 3040, roll: true, catch: true, round: 'right', grows: 'left' }); stilt(d - 12, STILT);
     petal(a + 60, 3100); petal(c + 160, 2960); petal(c + 230 + 200, 3040, 60);
@@ -184,10 +186,16 @@ export function build68(s: Setting, to = 9): { layout: DirectLayout; marks: Mark
     // (a liana, a glide to a root 700 px from the lip, round it; a liana to climb before he lets go; the branch that holds one breath; the last root, over it)
     root(1490, 1680, 3850, 'plank'); liana(1590, 3824, 3517);
     claw({ x0: 860, x1: 1150, up: 3520, roll: true, catch: true, round: 'left', grows: 'right' }); stilt(1162, STILT);
+    // THE BRAVE WAY, off the shelf's lip and out over open air, under the liana: a pale root with a broken tree on its near end (no landing on it: catch it, as beat 7 taught him), round its
+    // curl, a small ledge with THE ALBUM (he crouches for it: never on a pale root, there down rolls him under), and a leap up onto the crux's own root. It joins the road there, so nobody
+    // walks back; and the ledge is a hold for him who misses that root
+    claw({ x0: BRAVE.x0, x1: BRAVE.x1, up: BRAVE.up, roll: true, catch: true, round: 'left', grows: 'right', stumps: [{ x0: BRAVE.x1 - 80, x1: BRAVE.x1 - 6, up: 150 }] }); stilt(BRAVE.x1 + 12, STILT);
+    root(1030, 1175, BRAVE.ledge, 'shelf'); (b.finds ??= []).push({ x: 1090, floor: Y(BRAVE.ledge), id: 'w6_book' });
+    petal(1668, 3490, 60); petal(1560, 3420, 60); petal(BRAVE.x0 + 60, BRAVE.up);
     const C = CRUX; root(590, 780, C.bough, 'plank'); petal(695, 3650, 0); liana(695, C.bough - 26, 3537);
     roots.push({ x0: C.branch[0], x1: C.branch[1], y: Y(C.branch[2]), look: 'plank', creak: easy ? 2.4 : 1.6 }); marks.roots.push({ x0: C.branch[0], x1: C.branch[1], up: C.branch[2] + lift, beat: beats.length });
     claw({ x0: C.last[0], x1: C.last[1], up: C.last[2], roll: true, catch: true, grows: 'left' }); stilt(C.last[0] - 12, STILT);
-    if (easy) { under(1190, 1700, 3440); under(610, 835, 3482); }
+    if (easy) { under(1510, 1710, 3280); under(610, 835, 3482); }
     // (STAND-IN until the ending lays: a ledge and the door past the last root, where the way goes on)
     if (to === 8) root(0, 92, C.last[2], 'plank');
   }
