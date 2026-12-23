@@ -51,10 +51,11 @@ const PETAL = 34, DECK = 34, BOUGH = 30;
 const OUT = 230;
 /** at the left he started under these ends: they reach out past the ground's edge, so a step off drops him clear of it */
 const OUT_LEFT = 430;
-/** THE LAST CROSSING, along the top bough: the road's end; the high bough he leaps to, 100 px over the road and 128 across (it wants his second jump in good
- *  time: a sure hand always makes it, an ordinary one not every time; on Easy a net hangs there and takes him up); the two leaves that open and
- *  shut, each higher; and the bough the door stands on, too high and too far to be flown to past the leaves (w5Pads.ts SKIP) */
-const TOP = { road: 1350, bough: [1478, 1600], high: 160, leaves: [[1734, 212, 2], [1908, 268, 5]], door: 2040, up: 320 } as const;
+/** THE LAST CROSSING, along the top bough: the road's end; two high boughs, each a leap 128 px across and 92 up (about where a hop just will not
+ *  do: he wants his second jump. By DIRECT-58's hand, version 1, an ordinary hand misses one such leap about 17 times in 100; on Easy a net hangs
+ *  at the first and takes him up); the two leaves that open and shut, each higher; and the bough the door stands on, too high and too far to be
+ *  flown to past the leaves (w5Pads.ts SKIP) */
+const TOP = { road: 1350, bough: [1478, 1580], high: 152, next: [1708, 1812], over: 244, leaves: [[1946, 296, 2], [2120, 352, 5]], door: 2252, up: 404 } as const;
 /** a line's height band: this far either side of its floor (px; his feet's line is 48 under his place, engine.ts) */
 const SAY_BAND = 110;
 
@@ -398,16 +399,16 @@ export function build57(s: Setting): { layout: DirectLayout; marks: Marks57 } {
     (q) => ({ tugs: [{ kind: 'drawer', x: q.x(1030), floor: q.y(0), side: q.on, id: 'again' }], petals: [...q.pet([636], 100), ...q.pet([915], 100), ...q.pet([1330], 100)], lights: [{ kind: 'lamp', x: q.x(1905), floor: q.y(0) }], flags: q.flag(288, 1820) }));
   // 11 THE TOP BOUGH: it lifts out over the valley, and on Normal it is broken three times: leaps on the open leaf, one after the other, straight
   //    after a flag. Under them hangs a bough with a vine straight back up. Easy walks it. She speaks once he is over
-  storey('11 the top bough', 2420, [[96, 560, 0], ...bend([560, 0], [900, 60]), [900, TOP.road, 60], [TOP.bough[0], TOP.bough[1], TOP.high], [TOP.door, 2640, TOP.up]], [[TOP.road - 96, 2560, -190]],
-    (q) => { marks.exit = { x: q.x(2400), y: q.y(TOP.up) }; return {
+  storey('11 the top bough', 2620, [[96, 560, 0], ...bend([560, 0], [900, 60]), [900, TOP.road, 60], [TOP.bough[0], TOP.bough[1], TOP.high], [TOP.next[0], TOP.next[1], TOP.over], [TOP.door, 2840, TOP.up]], [[TOP.road - 96, 2760, -190]],
+    (q) => { marks.exit = { x: q.x(2590), y: q.y(TOP.up) }; return {
       // (the way back up from the bough under it all, well in from the road's end: a vine at the edge caught his jump and threw him back)
       ...(easy ? { nets: [{ ...span(q.x(TOP.road - 60), q.x(TOP.bough[0] - EASY_REACH - 2)), top: q.y(TOP.high + NET_OVER), bottom: q.y(-190) }] } : { climbs: [{ x: q.x(TOP.road - 80), top: q.y(60) - 30, bottom: q.y(-190) - 6 }] }),
-      petals: [{ x: q.x(1424), floor: q.y(TOP.high) - 60, n: 1 }, { x: q.x(TOP.leaves[0][0]), floor: q.y(TOP.leaves[0][1]) - 60, n: 1 }, { x: q.x(TOP.leaves[1][0]), floor: q.y(TOP.leaves[1][1]) - 60, n: 1 }],
+      petals: [{ x: q.x(1424), floor: q.y(TOP.high) - 60, n: 1 }, { x: q.x(1654), floor: q.y(TOP.over) - 60, n: 1 }, { x: q.x(TOP.leaves[0][0]), floor: q.y(TOP.leaves[0][1]) - 60, n: 1 }, { x: q.x(TOP.leaves[1][0]), floor: q.y(TOP.leaves[1][1]) - 60, n: 1 }],
       pads: [{ id: 'crux', at: ([[378, 385, 1], [554, 430, 3], [730, 475, 5]] as const).map(([u, h, n]) => ({ x: q.x(u), y: q.y(h - 850), n })) }, { id: 'moon', at: TOP.leaves.map(([u, h, n]) => ({ x: q.x(u), y: q.y(h), n })) }],
       says: [q.say(TOP.door + 30, TOP.up, 'Dot', 'top')], lights: [{ kind: 'lantern', x: q.x(1050), floor: q.y(60) }, { kind: 'lamp', x: q.x(TOP.road - 28), floor: q.y(-190) }], flags: q.flag(470, 1180) }; },
     undefined, [
       // (the door's limb goes out low, behind the bough under it all, and comes up only past the leaves: rising behind them it looked like a ramp to walk)
-      { root: [[1090, -380, 112], [1420, -352, 96], [1760, -300, 84], [1980, -150, 78], [2042, 40, 72], [2026, 226, 66]], walk: [[TOP.door, TOP.up, 60], [2640, TOP.up, 21]] },
+      { root: [[1090, -380, 112], [1480, -352, 98], [1900, -300, 86], [2160, -140, 78], [2250, 90, 72], [2238, 310, 66]], walk: [[TOP.door, TOP.up, 60], [2840, TOP.up, 21]] },
       ...(easy ? [{ ...hangs(TOP.road - 60, TOP.bough[0] - EASY_REACH - 2, TOP.high), net: [TOP.road - 60, TOP.bough[0] - EASY_REACH - 2, TOP.high + NET_OVER] as const }] : []),
     ]);
 
