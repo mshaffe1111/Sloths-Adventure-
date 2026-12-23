@@ -1,6 +1,6 @@
 # 8-10, the Night-Wing Monarch: how near do you let her come? (for a builder)
 
-SCOUT-W7, Wed 12-23. **Words first, no toy yet. Nothing is built until Matt has said yes.** Lines marked *(draft)* are the lead's. px and tries are aims; CHECKED means my model ran it (`w8-boss/monarch_check.py`), never a hand.
+SCOUT-W7, Wed 12-23. **ACCEPTED by the lead, 1:27 PM,** with Dot's whisper, all nine pages, the tip, and no heart on Easy for being carried. **Nothing is built until Matt has said yes,** and he sees the Reaver first, then the Golem, then her. Round 1 to play: `w8-boss-page/index.html`. Lines marked *(draft)* are the lead's. px and tries are aims; CHECKED means my model ran it (`w8-boss/monarch_check.py`), never a hand.
 
 **THE LAW OF WORLD 8: never frightening while he sleeps. Asleep is the safe place.** This fight is that law with somebody in it.
 
@@ -20,7 +20,7 @@ SCOUT-W7, Wed 12-23. **Words first, no toy yet. Nothing is built until Matt has 
 **Eyes open, he can move, and he can't see her. She comes. Eyes shut, he sees her, and she stops.**
 She was told to stop him, and she does it softly: if she reaches him awake, she picks him up by the scruff and carries him back. **But she has never in her life touched anybody who was asleep.** So when he shuts his eyes she hangs herself up on the nearest bough, quite still, and waits.
 **The clock is the one World 8 is learning already** (`briefs-1223/eng-w8sleep.txt`, DIRECT-59 is building that toy): thumbs off, 0.6 s his eyes are half shut, 2.0 s he is asleep. **At half shut she stops. Asleep, he sees her.** So letting go saves him quickly, and looking takes the whole two seconds.
-When he opens them she needs one breath to let go again: **2.0 s, Easy 2.5.** In that breath he has to be hanging beside her.
+When he opens them she needs one breath to let go again: **2.0 s, Easy 2.5.** In that breath he has to be hanging beside her. **One breath, once:** shutting his eyes again doesn't give it back. (Round 1's sketch let him creep up to her by blinking, with no risk at all, in 28 s, until this went in.) Then she is off, and comes again from the other side.
 
 **A bat and a sloth are the only two in the forest who sleep upside down.** That is the picture the whole fight goes toward: two of them, on one bough, side by side, the wrong way up.
 - **A child says:** "Shut your eyes! SHUT YOUR EYES! ...Now go!"
@@ -44,16 +44,18 @@ CHECKED, one approach at 200 px a second, half shut 0.6 s after the last thumb i
 
 On Easy the second feather is enough (97 or more). **Nobody who lets go at a feather is ever taken, bar one child in a hundred at the third.** What loses is holding on. A frightened thumb grips: that is the test, and it is the one the whole world has been about.
 
+**She is a reader, not a hunter (RULED).** She hums, softly, from the very beginning, and her eyes never glow red.
+
 ## Who may sleep, and who says so
 8-9 taught him that tonight he must not, because Dot is asleep on his head. Then something enormous lands above them, without a sound.
 1. The built opening, with the lead's one changed line: "You took the long way, through the dreams. I hoped you would."
-2. **The landing has woken Dot.** She has slept, for the first time in three days. She looks up, and for once in her life she whispers *(draft)*: **"I'm up. I'm up. Shut your eyes. I've got this one."**
+2. **The landing has woken Dot.** She has slept, for the first time in three days. She looks up, and for once in her life she whispers (RULED): **"I'm up. I'm up. Shut your eyes. I've got this one."**
 3. Every bloom in the wood opens at once. From here to the end he can shut his eyes anywhere.
 
 **That is the answer to the world's question.** Who stays awake? All night it was somebody for him, then he for them. Now they take turns.
 
 ## She was there the whole time
-She has her notes with her: nine pages, one for each level, in order. **Each time he hangs up beside her, she reads him one,** in her own voice, not looking at him. Then she lets the page go, it floats down, and she is off to another bough. **The bar on the screen is the nine pages.** *(All drafts.)*
+She has her notes with her: nine pages, one for each level, in order. **Each time he hangs up beside her, she reads him one,** in her own voice, not looking at him. Then she lets the page go, it floats down, and she is off to another bough. **The bar on the screen is the nine pages.** (RULED, all nine, as they stand.)
 | | |
 |---|---|
 | 8-1 | "First light gone. He walked off the end of a branch. Asleep." |
@@ -67,6 +69,8 @@ She has her notes with her: nine pages, one for each level, in order. **Each tim
 | 8-9 | "Tonight he did not sleep. I had nothing to write." |
 
 The page is his rest: about 3 s, nothing can happen in it. No petal is ever mentioned: that one she asks about afterward, in the built words.
+
+**RUN in the sketch** (`w8-boss-page/game.js`, my model hands, 3 minutes each): let go at the third feather, or the second, and round 1 is won in about half a minute with nothing lost. At the first feather, most never get there. One who never lets go, or runs at her, is taken again and again and never wins. Of five who walk at her blinking to a beat, four never win and one, who blinks every 1.2 s, does, by luck of the rhythm: watch that one in the hand. One who touches nothing is never touched.
 
 ## Three rounds, one choice in each
 **The place:** the Monarch's wood, about 2,200 wide and three boughs high, a perch every 160 px or so along the undersides. Awake he sees the 440 px round him, by Flicker's light. **Asleep, the leaves go out, the view opens, and the whole wood is there in points of light: every bough, himself, and her.**
@@ -98,7 +102,7 @@ The page is his rest: about 3 s, nothing can happen in it. No petal is ever ment
 Two of them on one bough, upside down, Dot upright on the wrong side of his head. The last page is empty. It is getting grey. **She yawns.** She has been awake all night too.
 Then the built scene, word for word, and it is true now: "Hm. I was asked to stop you softly. I am not sure that counts." "You were very soft about it." "Will you tell me how it ends?" She shuts her eyes, and the fireflies come and sit down on her, one at a time.
 The next scene begins "The Monarch was gone, and the fireflies came back one at a time." Not a word has to change.
-**What does change:** the tip. *(Draft)* "She only stops when your eyes are shut."
+**What does change:** the tip. (RULED) "She only stops when your eyes are shut."
 
 ## The old game in it
 **The Boos, from Super Mario Bros. 3 (1988, number 15 on Matt's list of 100).** Look at one and it covers its face and stops. Turn your back, and it comes. CHECKED by one search, summaries only.

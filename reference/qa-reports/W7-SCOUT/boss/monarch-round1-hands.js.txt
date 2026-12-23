@@ -1,0 +1,21 @@
+const {chromium}=require('playwright'),fs=require('fs');const D='/home/user/Sloths-Adventure-/reference/design/v2/w8-boss-page/',S='/tmp/claude-0/s/801783104108/scratchpad/';
+(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:390,height:560}});p.on('pageerror',e=>console.log('ERR',e.message));
+fs.writeFileSync(S+'m.html',fs.readFileSync(S+'shell.html','utf8')+fs.readFileSync(D+'game.js','utf8').replace(/requestAnimationFrame\(loop\);\s*$/,'')+'</script></body></html>');await p.goto('file://'+S+'m.html');
+const run=a=>p.evaluate(({name,feather,react,easy,per=.7})=>{B=easy?2.5:2;reset();spared=0;let rnd=7;const R=()=>(rnd=rnd*16807%2147483647)/2147483647;let mode='wait',w=0,taken=0,runs=0,pg=0,T0=0,lost=0,h=hearts,deaths=0,stuck=0;const g=()=>react*(.7+.6*R());
+ for(let i=0;i<60*180;i++){T0+=1/60;w-=1/60;const n=feathers();
+  if(won>0)return {name,easy,won:Math.round(T0),lost,deaths,looks:runs};
+  if(name==='grips')down=1,dir=0;
+  else if(name==='nothing')down=0,dir=0;
+  else if(name==='runs at her'){down=1;dir=Math.sign(M.x-P.x);if(near()<72)up()}
+  else if(name==='pumps'){down=(T0%(per*2))<per?1:0;dir=down?Math.sign(M.x-P.x):0;if(down&&near()<72)up()}
+  else if(name==='pumps still'){down=(T0%2.2)<.9?1:0;dir=(M.mode==='wake'&&near()<300)?Math.sign(M.x-P.x):0;if(down&&near()<72)up()}
+  else{ if(mode==='wait'){down=1;dir=0;if(M.mode==='fly'&&n>=feather){mode='let';w=g()}else if(M.mode==='wake'&&near()<280){mode='go';w=g()}}
+    else if(mode==='let'&&w<=0){down=0;dir=0;mode='look';runs++}
+    else if(mode==='look'&&asleep()){if(w<=-ASLEEP-.5){mode='go';w=g();down=1}}
+    else if(mode==='go'){down=1;if(w<=0){dir=Math.sign(M.x-P.x);if(near()<72){dir=0;up()}}if(M.mode==='fly'){mode='wait';dir=0}if(P.up)mode='up'}
+    else if(mode==='up'&&!P.up){mode='wait'}}
+  if(P.taken&&!pg){lost++;pg=1;mode='wait'}if(!P.taken)pg=0;const hh=hearts;step(1/60);if(hearts>hh&&hearts===5&&lost)deaths++}
+ return {name,easy,won:'no',pages,lost,deaths,looks:runs}},a);
+for(const pr of[.35,.65,.8,1.2,1.9])console.log(pr,JSON.stringify(await run({name:'pumps',react:.3,per:pr})));for(const n of['grips','nothing','runs at her','pumps','pumps still'])console.log(JSON.stringify(await run({name:n,react:.3})));
+for(const easy of[0,1])for(const f of[1,2,3])for(const [w,r] of[['child',.5],['ordinary',.3],['sure',.2]])console.log(JSON.stringify(await run({name:w+' '+f,feather:f,react:r,easy})));
+await b.close()})();

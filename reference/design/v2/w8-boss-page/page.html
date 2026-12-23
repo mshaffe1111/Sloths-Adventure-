@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How near do you let her come?</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#171a26;color:#f1eee4;font:18px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2{line-height:1.1;margin:0;font-weight:700;text-wrap:balance}h1{font-size:clamp(34px,7vw,52px)}h2{font-size:clamp(25px,4vw,36px)}
+p{margin:14px 0 0;max-width:56ch}
+canvas{display:block;width:100%;height:clamp(300px,72svh,640px);touch-action:none;cursor:pointer;outline-offset:-4px}canvas:focus:not(:focus-visible){outline:none}
+.how{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:12px max(16px,4vw);background:#10121b;font-size:16px}
+button{margin-left:auto;font:700 16px/1 system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:12px;border:2px solid #ffd98a;background:none;color:#ffd98a}
+.in{max-width:980px;margin:0 auto;padding:clamp(26px,5vw,52px) max(16px,4vw)}
+section .in{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(20px,5vw,56px);align-items:center}
+section:nth-of-type(odd){background:#232739}figure{margin:0}img{display:block;width:100%;height:auto;border-radius:16px}
+#ask{background:#efe9da;color:#23262d}#ask .in{display:block}
+@media(max-width:700px){section .in{grid-template-columns:minmax(0,1fr)}img{max-width:300px;margin:0 auto}}
+</style></head><body>
+<canvas id="c" tabindex="0" role="img" aria-label="A small playable picture. A thumb on the glass keeps Pokey's eyes open: drag to walk, flick up to hang from the branch. Lift your thumb and he falls asleep, and then he can see the great bat."></canvas>
+<div class="how"><span><b>Thumb down:</b> eyes open</span><span><b>Drag</b> to walk</span><span><b>Flick up</b> to hang</span><span><b>Let go:</b> eyes shut</span><button id="b" type="button">Easy: off</button></div>
+<div class="in"><h1>How near do you let her come?</h1>
+<p>At the end of World 8 somebody has been awake all night, on the branch above, writing down everything Pokey did. She was told to stop him. She does it very softly.</p>
+<p>With his eyes open he can walk, but he can&rsquo;t see her, and she comes. With his eyes shut he sees her, and she stops, and hangs herself up on the nearest branch. She has never touched anybody who was asleep.</p>
+<p>So let her come. Watch Dot&rsquo;s three feathers. Then let go. When you open his eyes you have one breath to get over there and hang up beside her.</p>
+<p>This is a sketch in gray shapes, not the game&rsquo;s art. Nothing is built, and nothing gets built until you say so.</p></div>
+<section><div class="in"><figure><img alt="Pokey stands in a small light with Dot on his head, three feathers straight up. Behind him in the dark, very faint, a huge bat." src="@one"></figure><div><h2>First: come here</h2>
+<p>Let go too early, and she hangs too far away. Hold on too long, and she picks him up and carries him back.</p>
+<p>When you are scared, your thumb wants to hold on tight. This is the one place where you win by letting go.</p></div></div></section>
+<section><div class="in"><figure><img alt="Pokey walks in his sleep over rows of fireflies, across a black gap, toward the bat, who hangs on the far side and reads." src="@two"></figure><div><h2>Second: walk in his sleep</h2>
+<p>Now she is across a gap, and the only way over is fireflies. They hold still for somebody who is asleep, and for nobody else.</p>
+<p>He walks by himself. All you can do is hop him over the holes. So look first which way he is facing.</p></div></div></section>
+<section><div class="in"><figure><img alt="A dotted ring runs past five branches. The bat flies along it. Pokey already hangs under one of the branches, eyes shut." src="@three"></figure><div><h2>Third: be there first</h2>
+<p>It is getting light, and she is tired. She doesn&rsquo;t stop for him any more. She flies her round, always the same one.</p>
+<p>So he hangs up where she is going to be, and shuts his eyes, and waits. Until now he shut them to stop her. Now he shuts them so that she will come.</p></div></div></section>
+<section><div class="in"><figure><img alt="Gray morning. Pokey and the bat hang side by side, upside down. Her eyes are shut and fireflies sit on her wings. A page floats down." src="@end"></figure><div><h2>Two of them, upside down</h2>
+<p>A bat and a sloth are the only two in the forest who sleep that way up. Each time he hangs beside her, she reads him one page of the night. <i>&ldquo;He landed. I did not hear it. I am a bat.&rdquo;</i></p>
+<p>The last page is empty. She asks him how it ends, just as she does now. Then she shuts her eyes, and the fireflies come and sit down on her.</p></div></div></section>
+<section id="ask"><div class="in"><h2>Two things to ask you</h2>
+<p>Is she too frightening for a little one, or just right? She hums the whole time, and she never touches anyone who is asleep.</p>
+<p>And is it still fun the ninth time you let go, or are six times enough?</p></div></section>
+<script>{
+@game
+const b=document.getElementById('b');b.onclick=()=>{B=B===2?2.5:2;b.textContent='Easy: '+(B===2?'off':'on');reset()};
+}</script></body></html>
