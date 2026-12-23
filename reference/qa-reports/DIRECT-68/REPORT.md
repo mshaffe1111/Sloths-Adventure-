@@ -29,8 +29,8 @@ Bots by touch, seeds 1 to 40, on 0c29afe5f:
 - **Not met for every hand:** "no run under 2:00". The rule's own quick player keeps it; the kid and the adult bot are sometimes quicker than he is.
 - How hard (ENG-BOTS2's counted hand, on 1cd10dd0f): 0.5 / 2.3 / 3.7 tries a run, sure / ordinary / child. The lead's aims: 0.5 / 1.5 to 2 / about 4.
 
-- The clock (`tools/inspect/wayPace.ts`, 4 seeds a setting): on 0c29afe5f's lay: Normal 122 to 165 s, Easy 122 to 133 s; longest with nothing to do 3.8 s.
-- Drawing (`drawcheck`, 6-8 alone, 534d609ef): passes both ways up; 5.4 screens a frame upright and 5.2 sideways, the limit is 7.5. Not known: whether its four spots saw the risen sea.
+- The clock (`tools/inspect/wayPace.ts`, 4 seeds a setting): on 0c29afe5f's lay: Normal 123 to 162 s, Easy 130 to 141 s; longest with nothing to do 3.8 s.
+- Drawing (`drawcheck`, 6-8 alone, 0c29afe5f): passes both ways up (on 534d609ef: 5.4 screens a frame upright, 5.2 sideways, the limit 7.5). Not known: whether its four spots saw the risen sea.
 - Petals: 76 on Normal, never more than six on one screen. The brief's 90 to 130 does not fit with six.
 
 ## Wrong before, and corrected
