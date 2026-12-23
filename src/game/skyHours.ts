@@ -65,7 +65,7 @@ export const SKY_HOURS: Readonly<Record<string, SkyHour>> = {
     sand: ['#dcdfe0', '#c0c6cc', '#98a2ae', '#707a88'],
   },
   w6ink: {
-    earth: [94, 92, 90, 0.44], pale: 0.16, edge: [230, 226, 218, 0.46], wood: [132, 130, 126, 0.42], pool: { col: '#fbf9f4', a: 0.32 },
+    earth: [86, 90, 94, 0.46], pale: 0.18, edge: [230, 226, 218, 0.46], wood: [132, 130, 126, 0.42], pool: { col: '#fbf9f4', a: 0.32 },
     clear: ['#dcf2ec', '#a2e0da', '#62b8b8', '#38868a'], top: [[206, 240, 234, 0.5], [242, 254, 250, 0.8]], gray: ['#807c76', '#6c6863', '#4c4945'],
     sand: ['#e6e2d8', '#cdc8bc', '#a8a398', '#7e7a70'],
   },
@@ -98,7 +98,8 @@ let keep: HTMLCanvasElement | null = null;
 const HUE = 1.35, VEIL = 0.34;
 export function layHour(g: CanvasRenderingContext2D, c: Rgba, x: number, y: number, w: number, h: number, veil = c[3] * VEIL): void {
   const was = g.globalCompositeOperation, cv = g.canvas;
-  if (cv?.width && typeof document !== 'undefined') {
+  // (the tests' page has no real canvas: it answers every question with itself, headlessDom.ts)
+  if (typeof cv?.width === 'number' && cv.width > 0 && typeof document !== 'undefined') {
     keep ??= document.createElement('canvas');
     if (keep.width < cv.width || keep.height < cv.height) { keep.width = Math.max(keep.width, cv.width); keep.height = Math.max(keep.height, cv.height); }
     const k = keep.getContext('2d');
