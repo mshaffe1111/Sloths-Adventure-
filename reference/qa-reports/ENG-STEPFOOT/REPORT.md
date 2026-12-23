@@ -216,6 +216,23 @@ Frames over 85 ms on 5-1 and 5-2, all four runs: 43 on main, 3 on the cut (88 an
 Main's 5-1 is another level than the join's, so the join's 0.79x does not carry over. What its ordinary frame spends is not looked into.
 "Main" here timed no 0.10.19 phone build: both are the dev server on this machine.
 
+## 10. The pace commits with ENG-LIGHT's, timed together (the lead's order of 8:21 PM)
+Time only, on a scratch merge of 5881719cb and 7edb4b9d1 that was never pushed. No lock, no drawcheck, no tests run on it (tsc clean).
+logs/pace-merge-with-light.txt.
+
+| 5-1 upright, medians of three | typical | p95 | frames over 50 ms | over 85 ms |
+|---|---|---|---|---|
+| main | 32.1 ms, 1.12x | 37.0 ms, 1.21x | 26 | 4 |
+| the merge | 31.7 ms, 1.11x PASS | 36.4 ms, 1.19x PASS, barely | 7 | 1 |
+| 4-3 on the merge | 28.6 ms | 30.5 ms | 0 | 0 |
+
+**The merge has a new stop of 233 to 243 ms in every pass**, at x 1141 to 1220, where the first drop comes into view. Not on main (longest 104 ms).
+It is ENG-LIGHT's rootPic (w5GapMist.ts), 182 of the 246 ms: the roots' picture painted pixel by pixel on that frame. It is kept by the light's
+step, twelve between two lights, so it is painted again at each: moved along the whole level, he met **13 such stops, 12 of them between x 23270
+and 25880**, 180 to 250 ms each. A 25 s timer pass never gets that far.
+Advice, nothing built: the roots' SHAPE never changes, only its colour. Make the shape once under the title card, tint it at each step.
+The title card stands no longer: 5-1 main 3.5, 3.4 s, merge 3.4, 2.9; 1-1 main 3.5, 3.2 s, merge 2.9, 3.0.
+
 ## Open jobs, in the lead's order
 1. Done: sections 8 and 9. Left over: 5-1 upright on main, its ordinary frame.
 2. **The rock's softer edge** (the lead's yes, World 5 only, release B): banks of 240 and wider keep a pale band with a visible inner edge and a
@@ -238,6 +255,7 @@ Dropped: the arch's mossy top (5-7 has a log laid across it now).
 - 8-1's bank end has a lighter blue panel with a straight right side, the same before and after.
 
 ## Learned
+- A 25 s walk sees a tenth of a long level: move him along all of it once and list every frame that makes a picture.
 - A picture kept to save drawing saves nothing if it is made at the wrong scale or too late: count the strokes on a walk, not on a still page.
 - Time a spot standing still before blaming the drawing for a slow burst: the machine stalls too, and 4-3 beside it shows it.
 - Before saying a change made something slower, time the old and the new on the same level: two builds can hold two different 5-1s.
