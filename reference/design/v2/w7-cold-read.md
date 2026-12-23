@@ -29,7 +29,8 @@ The same bright idea in the same room: a hall four floors high, ladders, three s
 **A near second: 7-1 and 7-8.** Tread on a face, get to a door before it is gone. They stand seven levels apart, and one goes round a tower. That can pass for "taught, and harder".
 
 **To play: `w7-four-page/index.html`,** gray, about 20 seconds, three pieces. The whole hall fits one upright phone, four floors, at 560 px wide. What it is built to find out: is it fun to WAIT for somebody, and does he see that it takes all four?
-- A piece sinks a little for each one on it, and a stretch of its groove lights. Four, and it shivers and goes, all of them on it.
+- **ACCEPTED by the lead, 2:14 PM, as 7-9's idea** (played by a script of the lead's; whether waiting is fun is Matt's thumb to say). "The three coming along late and in step is the best joke World 7 has."
+- **He answers with his own body (ruled; the lights are gone).** For each one who gets on, a finger comes up from under the edge and stands behind them; at four the hand closes a little and goes down. The foot: four toes. The brow: four furrows go smooth, one by one. He sinks 9.5 px for each, with a little dust. It says he is alive before anybody says so.
 - **They stop one behind the other, so where HE stands decides whether the last one is on.** Arm: anywhere past 400 of 250 to 540. Foot: past it is the shaft, so the last 40 px. Brow: one of them has nodded off on the floor behind, and he has to go back for him.
 - The wait is 1.2 to 1.8 s. That is the breath of World 7 without a clock, and there is a petal overhead to hop for.
 - Whoever gets down without the others is put back beside them.
