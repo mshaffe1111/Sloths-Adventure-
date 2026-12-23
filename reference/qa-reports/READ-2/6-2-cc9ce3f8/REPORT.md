@@ -11,7 +11,7 @@ Three plays on the real page, all to the door, no heart lost: child Normal uprig
 - A child who is looking at Dot, or has put the phone down, loses all five that way. Put him back where the spear cannot come, or give him a longer breath. `1-low-root-hit-again-and-hanging-still.jpg` (panels 1 to 4)
 
 **2. "Hang still and he tucks his feet up" is the rule of the level, and nothing tells it.**
-- Hanging still under a dripping root, the spear stops an inch under his feet: 11 to 12 s at x 9,480, 9,880 and 11,220, no heart lost. Creeping to and fro in the same places, it takes a heart in 2.4 to 11 s (5 of 5 tries that were on a root).
+- Hanging still under a dripping root, the spear stops an inch under his feet: 11 to 12 s at x 9,480, 9,880 and 11,220, no heart lost. Creeping to and fro in the same places, a heart went within 2.4 to 11 s in 5 of 6 tries of 12 to 14 s. In the two I followed frame by frame he was still hanging when it went, so it was the spear and not a fall.
 - That is a lovely rule, and the picture does show it: feet down, feet up. But Dot never says it, and Pokey's "That was close to my good foot" can be read as luck. A child who creeps and is hit will think hanging is just dangerous. One short line, once, at the first dripping root would do it.
 - `2-still-the-spear-stops-short.jpg`, `2-creeping-it-hits.jpg`
 
@@ -19,7 +19,7 @@ Three plays on the real page, all to the door, no heart lost: child Normal uprig
 - Each time he missed the hop from the first root (x about 1,200), swam under the second one, and got the card while swimming, or already on the far bank with the root behind him. Sideways the kid's card also covers him there.
 - So the rolling round the end, the third lesson, was learned by nobody. The gap between the two roots is where it goes wrong. `3-card-too-late-and-others-sideways.jpg` (panels 1, 3), `3-upright.jpg` (panel 1)
 
-**4. The gray does not feel dangerous until x 7,000.** From the fruit on its spring (x 2,300) to the first low root is 30 s for the child, and only the rings and a face go by. x 2,150 to 3,500 is 14 s of plain walking with nothing asked: the only place I was bored.
+**4. A plain walk after the opening.** x 2,150 to 3,500: 13 s for the child (18 to 31 s), over dry ground with nothing asked, just after the fruit on its spring has woken him up. The only place I was bored. The first gray comes at 31 s.
 
 **5. Reeds hang in the water on nothing.** x about 1,500 in the blue (both shapes), and x about 4,120 in the gray: a clump with its own little pool, under the surface, no root and no ground. `3-upright.jpg` (panels 1, 3), `3-card-too-late-and-others-sideways.jpg` (panel 1)
 
