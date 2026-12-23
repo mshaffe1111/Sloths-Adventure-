@@ -7,8 +7,9 @@
  *   seen   any solid: which drawing owns the pixels just under the top, and whether that drawing begins there (else the same picture runs on past
  *          it: a wall in front of it, or nothing drawn at all). The covering drawing is named
  * RED: with under 0.05, or, for a solid a piece draws itself, seen (counting what begins within 62 px over the top) under 0.1. LOOK: under 0.6; not
- * a fault by itself, open its still (--shots 1).
- * NOT judged: solids that are shut when the stage starts (polite chairs, singing leaves), counted as such; how WELL a floor stands off its background.
+ * a fault by itself, open its still (--shots 1). Every RED is read again once he has walked there.
+ * A floor shut when the stage starts (a singing leaf, a moon's step, a drawer) is judged as it opens, he waiting by it, then walking to it; one that opens for
+ * neither (WAIT s, WALK s) is NOT judged, and counted as shut. NOT judged either: how WELL a floor stands off its background.
  *   node tools/perf/floorsee.mjs 5-3,5-4 [--setting normal,easy] [--shape upright,sideways] [--x 2300,2600] [--shots 1] [--out dir] [--jobs 4] [--port 5711] [--plant 14200,wall|none|mist[,y]] (a planted fault at x, on the floor at y: must be RED)
  * Exit 1 on a RED or a run that failed. About 1 to 3.5 minutes a stage and shape, four at a time. The same build reads the
  * same twice: everything is judged at one second of the stage's own time (START), the camera at rest, the pictures of the place all in.
@@ -31,7 +32,10 @@ for (let i = 0; i < 100; i++) { try { if ((await fetch(`http://127.0.0.1:${port}
 const browser = await chromium.launch({ args: ['--disable-accelerated-2d-canvas'] });
 /** the stage's own second everything is judged at */
 const START = 9;
+/** ... and how long he waits by a floor that is shut (s) */
+const WAIT = 14, WALK = 5;
 const VIEW = { upright: { width: 400, height: 880 }, sideways: { width: 880, height: 400 } };
+const verdict = (r) => { const v = r.listed ? r.with : r.seen + r.loose; return v < (r.listed ? 0.05 : 0.1) ? 'RED' : v < 0.6 ? 'LOOK' : 'ok'; };
 async function one(stage, shape, setting) {
   const t0 = Date.now(), ctx = await browser.newContext({ viewport: VIEW[shape], deviceScaleFactor: 1, isMobile: true, hasTouch: true });
   await ctx.route(/script\.google\.com/, (r) => r.abort());
@@ -68,9 +72,50 @@ async function one(stage, shape, setting) {
     if (same < 2) restless++;
     const r = await page.evaluate((q) => window.__floorsee.look(q), s); rows.push({ stage, shape, setting, ...(same < 2 ? { restless: true } : {}), ...r }); if (arg('--shots', '')) { const q = await page.evaluate((z) => window.__floorsee.still(z), s); fs.writeFileSync(path.join(out, `${stage}-${shape}-${setting}-${Math.round(s.x0)}-${s.id}.jpg`), Buffer.from(q.u.split(',')[1], 'base64')); fs.appendFileSync(path.join(out, 'boxes.txt'), `${stage}-${shape}-${setting}-${Math.round(s.x0)}-${s.id} ${q.b.x} ${Math.round(q.b.y + 64 * q.b.k)} ${q.b.w} ${q.b.k}
 `); } }
+  // the shut ones, last: he waits by each until it opens by itself, WAIT s of the stage at the most, and every one near him that has been open for half a
+  // second by then (its picture all in) is judged there and then
+  const left = rows.filter((r) => r.shut), key = (q) => `${q.id} ${q.x0}`;
+  const shot = async (q, name) => { if (arg('--shots', '')) { const z = await page.evaluate((v) => window.__floorsee.still(v), q); fs.writeFileSync(path.join(out, `${stage}-${shape}-${setting}-${Math.round(q.x0)}-${q.id}-${name}.jpg`), Buffer.from(z.u.split(',')[1], 'base64')); } };
+  const been = new Map();
+  /** a tenth of a second of the stage; nothing is drawn but what is judged */
+  const tick = async (s, walk) => {
+    await page.evaluate(() => window.__floorsee.blind(true));
+    await page.clock.runFor(100);
+    const open = await page.evaluate(([q, all, w]) => window.__floorsee.wait(q, all, w), [s, left, walk]);
+    await page.evaluate(() => window.__floorsee.blind(false));
+    const n = new Map(open.map((q) => [key(q), (been.get(key(q)) ?? 0) + 1]));
+    been.clear();
+    for (const [k, v] of n) been.set(k, v);
+    if (n.size && ![...n].some(([k, v]) => k === key(s) && v >= 5) && !walk) return;
+    for (const q of open) if (n.get(key(q)) >= 5) {
+      const k = left.findIndex((r) => key(r) === key(q));
+      Object.assign(left[k], await page.evaluate((z) => window.__floorsee.look(z, true), q), { shut: false, opened: true });
+      left.splice(k, 1);
+      await shot(q, 'open');
+    }
+  };
+  const hold = async (s, go, secs) => { const k = go > 0 ? 'ArrowRight' : 'ArrowLeft', t = await now(); await page.keyboard.down(k); for (const end = t + secs; (await now()) < end && (await s()); ); await page.keyboard.up(k); };
+  while (left.length) {
+    const s = left[0], t = await now();
+    been.clear();
+    while (left[0] === s && (await now()) < t + WAIT) await tick(s, false);
+    // (it does not come to one who stands: he walks to it, as the last flower's light wants, 5-8. Every one that opens on his way is judged)
+    if (left[0] === s) await hold(async () => { await tick(s, true); return left[0] === s; }, await page.evaluate((q) => (q.x0 + q.x1) / 2 - window.__engine().player.x, s), WALK);
+    if (left[0] === s) left.shift(); // (it never opened for him: said as shut)
+  }
+  // a RED is said only once he has WALKED there: some light lies only where he has been (5-8's great flower), and he was set down
+  for (const r of rows) if (!r.shut && !r.bad && !r.opened && verdict(r) === 'RED' && !px) {
+    const go = await page.evaluate((q) => window.__floorsee.back(q), r);
+    if (!go) continue;
+    await page.evaluate(() => window.__floorsee.blind(true));
+    const there = () => page.evaluate(([q, d]) => ((q.x0 + q.x1) / 2 - window.__engine().player.x) * d < 20, [r, go]);
+    await hold(async () => { await page.clock.runFor(100); return !(await there()); }, go, 6);
+    await page.evaluate(() => window.__floorsee.blind(false));
+    if (await there()) { Object.assign(r, await page.evaluate((z) => window.__floorsee.look(z, true), { ...r }), { walked: true, set: r.listed ? r.with : r.seen + r.loose }); await shot(r, 'walked'); }
+  }
   for (const r of rows) {
     if (r.shut) r.verdict = 'shut'; else if (r.bad) r.verdict = 'RED';
-    else { const v = r.listed ? r.with : r.seen + r.loose; r.verdict = v < (r.listed ? 0.05 : 0.1) ? 'RED' : v < 0.6 ? 'LOOK' : 'ok'; }
+    else r.verdict = verdict(r);
     if (r.verdict === 'RED' || r.verdict === 'LOOK') console.log(r.verdict, stage, shape, setting, `x ${Math.round(r.x0)} to ${Math.round(r.x1)}, y ${r.y}, ${r.art ?? r.style ?? r.type} ${r.type} #${r.id}`, r.bad ?? `${r.listed ? `with ${r.with.toFixed(2)}` : `seen ${(r.seen + r.loose).toFixed(2)}`}, under its top: ${r.under[0]}`);
     if (r.verdict === 'RED') reds++;
   }

@@ -72,10 +72,6 @@ function w5Pieces(w5: Any): Array<{ what: string; x0: number; x1: number; y?: nu
   put('chairs that follow', w5.followers, (r) => !r.still);
   put('trap seat', w5.dining, (r) => r.kind === 'seat');
   put('trolley', w5.trolleys);
-  put('butler', w5.butlers);
-  put('spider', w5.spiders);
-  put('thread', w5.threads);
-  put('seamstress', w5.seamstresses);
   put('cookie that breaks', w5.feast?.drops);
   // (5-4's silk line lets him go: by its x, as near as he must be to hold it)
   for (const r of w5.web?.silk ?? []) out.push({ what: 'silk line that lets go', x0: r.x + NEAR.piece - 30, x1: r.x - NEAR.piece + 30, y: ((r.top ?? 0) + (r.bottom ?? 0)) / 2 });
