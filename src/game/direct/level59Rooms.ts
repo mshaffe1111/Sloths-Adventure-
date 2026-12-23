@@ -209,7 +209,8 @@ const answered: MakeRoom = (a, s) => {
       // (the leap, the petal and the two jumps are one move: Dot flies over it to the door ahead of him from the far bark, and a petal waits at the door's lip. No petal on the
       //  flight itself: the pickup check reads the drop from the door back to the bark as a jump he must make, and every place on the leap hangs under that)
       shows: [{ x: a.x(400), floor: a.y(200), to: { x: a.x(40), floor: a.y(door) } }], petals: [{ x: a.x(52), floor: a.y(door), n: 1 }],
-      pads: [{ id: 'mirror', echo: 'last', at: LEAF.right.map((x, i) => ({ x: a.x(x), y: a.y(LEAF.up * (i + 1)) })) }],
+      // (its own row, not an echo: an echo's far leaf opens first, and the one he needs came 3.3 s in, of a round of 9 to 11 s; he stood 12 to 15 s at this door)
+      pads: [{ id: 'mirror', at: leaves(a, LEAF.right, 0, [2, 4, 5]) }],
       moons: [{ x: a.x(432), floor: a.y(200), turn: TURNS.longDark[s], pool: { x0: a.x(0), x1: a.x(px + 60) }, steps: [{ x: a.x(px), y: a.y(up), w, only: 'shade' as const }] }],
     },
   };
