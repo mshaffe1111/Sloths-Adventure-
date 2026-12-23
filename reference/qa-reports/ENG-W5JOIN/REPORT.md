@@ -300,8 +300,13 @@ With ENG-W5D; the test is not to be loosened.
 | 7517b6fe0 | ENG-LIGHT's a2e1a2f98 (his soft light stands on World 5; the gold rim stays elsewhere); ENG-W5T's moonflower 8380ef675; ENG-W5D's test db7a6000f; the test link's data tables in packs | only the mist and light rows of 5-5, 5-8, 5-9 |
 | a7121fee4 | DIRECT-55's 5-5 c9cf80369 | only 5-5 |
 | 0b0f84985 | DIRECT-57's 5-7 84b0f6a83 (clash in engine.ts drawAir: ENG-LIGHT's condition and 5-7's height, both); DIRECT-58's 5-8 75b5c4ec7; DIRECT-56's 5-6 f84703d85; DIRECT-59's 5-9 e9d030ace (clash in level59.ts: 5-9's hearts, ENG-LIGHT's crown and mist) | only 5-6, 5-7, 5-9 |
+| 8e4ff59f4 | ENG-W5T's 7f9b49726: his paws hold every net (4-5's too), the great moonflower's glow | nothing moved |
+| 8d5a191f1 | DIRECT-56's final 5-6 8191fab4f; DIRECT-55's last 5-5 b6da92d04; REL-51's 6f791d1d9 (no level opens on an empty sky); ENG-LIGHT's last 9f67f7f8e (the haze in banks) | only 5-5, 5-6 |
 
 w3Tower.test.ts gave no verdict in 55 minutes in a trial share: slow, not stuck. Live main's own CI ran the same cases green on 12-23 in 34.5 minutes (run 51320866558, job "test (5)"). share.sh now gives a file started early what is left of the two hours.
+It was then run alone on 0b0f84985: 13 of 13 green, 37.5 minutes.
+
+What slipped, and the cure: 5-5's c9cf80369 turned wayside.test 1 and 5 red, and 5-7's and 5-9's first hashes turned fallEnds 1 and flowerReach 5 red, each after I had pushed the join. I had run only the levels' own tests by name; and tools/team/touched.ts lists direct imports only, so a test that goes over every level is not on it when a level changes. Since 8d5a191f1 each join runs, before the push: the short touched files, the short files that read a whole folder, and the 94 short files that go over every level.
 
 ## J7.1: `1e98c9f6942d09bb6448e080625ad0e476ec8283`
 **What is in it, on J7:** 5-5 0ea1d80d5, 5-6 507304ec2, 5-7 3f1e67360, 5-8 8b650b261, 5-9 8eefa1f70; ENG-W5D's df3418c8e (no card over a live danger) and 46afd8456 (the door's words); ENG-LIGHT's
