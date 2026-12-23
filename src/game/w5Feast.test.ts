@@ -8,6 +8,7 @@ import { drawFeastFar, drawFeastGround, farShown } from './w5FeastLook.ts';
 import { CAKE, CLOTHS, standings, TABLE, tables } from './w5FeastTable.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
 import { coatsOf, ICING, JOINS } from './w5FeastIcing.ts';
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { layDirect, type Beat, type DirectLayout } from './direct/lay.ts';
@@ -272,4 +273,11 @@ test("the ground and the far things are drawn enlarged with 'low' smoothing, and
     assert.deepEqual(set, ['low', 'high'], draw.name);
     assert.ok(during.every((v) => v === 'low'), draw.name);
   }
+});
+
+test("a cookie's crumbs are its own: every cookie of a level says so, and the engine throws no earth where one breaks", () => {
+  const st = layDirect(threadFixtureLevel(COOKIE_TOY), cookieToyLayout('normal'), 'normal') as unknown as { platforms: Platform[]; proto: { w5: { feast: FeastRow } } };
+  const ids = st.proto.w5.feast.cookies.map((c) => c.id);
+  assert.ok(ids.length > 0 && ids.every((id) => st.platforms.find((p) => p.id === id)!.ownCrumbs));
+  assert.match(readFileSync(new URL('./engine.ts', import.meta.url), 'utf8'), /if \(!plat\.ownCrumbs\) this\.spawnDebrisBurst\(plat\.x/);
 });

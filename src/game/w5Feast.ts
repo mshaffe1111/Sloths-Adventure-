@@ -372,7 +372,7 @@ export function layFeast(row: FeastRow, b: FeastBeat, h: FeastLayHost): void {
     row.bridges.push({ x0: j.x0, y: j.y, n: j.n, gap, ids, foot: j.y + JELLY.h });
     if (j.petalOver !== undefined) h.petal(j.x0 + j.petalOver * (JELLY.w + gap) + JELLY.w / 2, j.y - PETAL_OVER);
   }
-  const cookie = (x0: number, y: number, o: Partial<Platform> = {}): number => block(x0, y, COOKIE.w, { type: 'fragile', height: COOKIE.thin, ...o });
+  const cookie = (x0: number, y: number, o: Partial<Platform> = {}): number => block(x0, y, COOKIE.w, { type: 'fragile', height: COOKIE.thin, ownCrumbs: true, ...o });
   for (const c of b.cookies ?? []) {
     const n = c.n ?? 1, step = COOKIE.w + (c.apart ?? 60), run = c.drop ? { x0: c.x0, x1: c.x0 + (n - 1) * step + COOKIE.w } : undefined;
     const first = h.way > 0 ? 0 : n - 1;

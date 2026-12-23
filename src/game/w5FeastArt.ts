@@ -9,7 +9,7 @@ import { w5Sheet } from './w5Art.ts';
 import { W5_FRAMES } from './w5PropsData.ts';
 import { bakeCakeShade, bakeCrumbs, bakeFolds, bakeHem, bakePlateShade, bakeRibbon, CLOTHS } from './w5FeastTable.ts';
 import { bakeIcing, bakeIcingEnd, bakeIcingWall, bakeSide, ICING } from './w5FeastIcing.ts';
-import { bakeCookie, bakeCookieCrumb, bakeJelly } from './w5FeastSweets.ts';
+import { bakeChip, bakeCookie, bakeCookieCrumb, bakeJelly } from './w5FeastSweets.ts';
 import { peekPainted, shownStem } from './paintedBackdrops.ts';
 
 /** the world whose sheets these are cut from, and whose sky stands behind them */
@@ -20,7 +20,7 @@ export const DUSK = '#38241d';
 /** every frame by name (the list the lead sent the art lane): its size in game px */
 export const FEAST_FRAMES = {
   cubeA: [60, 60], cubeB: [60, 60], cream: [240, 40], jellyA: [96, 70], jellyB: [96, 70], jellyC: [96, 70], jellyBig: [240, 96],
-  cookie: [130, 40], crumbA: [14, 14], crumbB: [14, 14], crumbC: [14, 14],
+  cookie: [130, 40], crumbA: [14, 14], crumbB: [14, 14], crumbC: [14, 14], chip: [14, 14],
   icingTop: [ICING.w, ICING.h], icingEnd: [64, 108], icingEndLong: [64, 108], icingWall: [64, 108], cakeSide: [26, 240], icingBody: [1024, 480],
   plateL: [66, 67], plateM: [60, 67], plateR: [66, 67], hem: [16, 64], crumbs: [56, 16], clothEnd: [132, 88], beetleA: [120, 78], beetleB: [120, 78], cakeA: [72, 74], cakeB: [72, 74], cakeC: [72, 74],
   ribbonBow: [70, 56], ribbonMid: [40, 128], ribbonTail: [40, 70], clothTop: [560, 88], clothFace: [768, 512], clothFaceB: [768, 512], clothFaceC: [768, 512], plateShade: [96, 32], cakeShade: [110, 64],
@@ -107,7 +107,7 @@ const STAND_IN: Record<FeastFrame, { from: ['w5' | 'kit', Cut]; tile?: [number, 
   jellyA: { from: inKit('mushroom', CAP), bake: (g, img) => bakeJelly(g, 96, 70, img, KIT_CAP, 7), res: 2 }, jellyB: { from: inKit('mushroom', CAP), bake: (g, img) => bakeJelly(g, 96, 70, img, KIT_CAP, 6), res: 2 },
   jellyC: { from: inKit('mushroom', CAP), bake: (g, img) => bakeJelly(g, 96, 70, img, KIT_CAP, 8), res: 2 }, jellyBig: { from: inKit('mushroom', CAP), bake: (g, img) => bakeJelly(g, 240, 96, img, KIT_CAP, 13), res: 1.5 },
   cookie: { from: in5('cakeSponge'), bake: bakeBiscuit, res: 2 },
-  crumbA: { from: in5('cakeSponge'), bake: (g) => bakeCookieCrumb(g, 14, 14, 0), res: 2 }, crumbB: { from: in5('cakeSponge'), bake: (g) => bakeCookieCrumb(g, 14, 14, 1), res: 2 }, crumbC: { from: in5('cakeSponge'), bake: (g) => bakeCookieCrumb(g, 14, 14, 2), res: 2 },
+  crumbA: { from: in5('cakeSponge'), bake: (g) => bakeCookieCrumb(g, 14, 14, 0), res: 2 }, crumbB: { from: in5('cakeSponge'), bake: (g) => bakeCookieCrumb(g, 14, 14, 1), res: 2 }, crumbC: { from: in5('cakeSponge'), bake: (g) => bakeCookieCrumb(g, 14, 14, 2), res: 2 }, chip: { from: in5('cakeSponge'), bake: (g) => bakeChip(g, 14, 14), res: 2 },
   icingTop: { from: in5('cakeSponge'), bake: bakeIcing, res: 1.5 }, icingEnd: { from: in5('cakeSponge'), bake: (g) => bakeIcingEnd(g, false), res: 1.5 },
   icingEndLong: { from: in5('cakeSponge'), bake: (g) => bakeIcingEnd(g, true), res: 1.5 }, icingWall: { from: in5('cakeSponge'), bake: bakeIcingWall, res: 1.5 }, cakeSide: { from: in5('cakeSponge'), bake: (g) => bakeSide(g, 26, 240), res: 1.5 },
   plateL: { from: in5('cakeTier2', at(0, 97, 66, 67)) }, plateM: { from: in5('cakeTier2', at(66, 97, 60, 67)) }, plateR: { from: in5('cakeTier2', at(126, 97, 66, 67)) },

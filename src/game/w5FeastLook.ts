@@ -298,6 +298,11 @@ function drawCookie(ctx: CanvasRenderingContext2D, c: { x: number; y: number }, 
     const u = k.broke, fall = 14 + 0.5 * 1500 * u * u;
     drawHungSilk(ctx, { x: x0, y: y0 + 6 - 900 * u, width: W, height: 8 }, up);
     for (const d of [-1, 1] as const) half(d, d * 26 * u, fall, d * u * 1.6, Math.max(0, 1 - u / 0.9));
+    // (golden crumbs fly up from the break and fall, two chips among them)
+    for (let i = 0; i < 12; i++) {
+      const r = (i * 0.618034) % 1, s = (i * i * 0.754878 + 0.2) % 1, n = i % 6 === 4 ? 'chip' : CRUMBS[i % 3], z = n === 'chip' ? 11 : 7 + 7 * s;
+      drawFeast(ctx, n, x0 + at + (r - 0.5) * (30 + 260 * u) - z / 2, c.y - (150 + 190 * s) * u + 700 * u * u - z / 2, z, z, { alpha: Math.max(0, 1 - Math.max(0, u - 0.4) / 0.5) });
+    }
     return;
   }
   const on = timer !== undefined, u = on ? 1 - timer / hold : 0, shake = on ? Math.sin(t * 52) * (0.6 + 1.8 * u) : 0;

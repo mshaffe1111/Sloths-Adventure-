@@ -8,6 +8,13 @@ interface Cut { x: number; y: number; w: number; h: number }
 const OUT = '#5f3518';
 const spin = (x: number) => { const v = Math.sin(x * 12.9898) * 43758.5453; return v - Math.floor(v); };
 
+/** a dark chip, `r` wide, `flat` of that high */
+function drawChip(g: G, x: number, y: number, r: number, flat: number): void {
+  g.beginPath(); g.ellipse(x, y, r, r * flat, 0.1, 0, 2 * Math.PI); g.fillStyle = '#5a2c1a'; g.fill();
+  g.beginPath(); g.ellipse(x - r * 0.25, y - r * flat * 0.28, r * 0.42, r * flat * 0.28, 0.1, 0, 2 * Math.PI); g.fillStyle = 'rgba(214, 150, 112, 0.85)'; g.fill();
+}
+export const bakeChip = (g: G, w: number, h: number): void => drawChip(g, w / 2, h / 2, w * 0.36, 0.8);
+
 /** a big round biscuit seen from a little above: its pinched rim, its baked side, sugar and dark chips on it (`sponge`: a bare piece of the painted cake) */
 export function bakeCookie(g: G, w: number, h: number, img: HTMLImageElement, sponge: Cut): void {
   const cx = w / 2, cy = 14, rx = w / 2 - 3, ry = 11.5, D = h - cy - ry - 3, N = 22;
@@ -46,9 +53,7 @@ export function bakeCookie(g: G, w: number, h: number, img: HTMLImageElement, sp
     g.beginPath(); g.ellipse(cx + Math.cos(a) * rx * r, cy + Math.sin(a) * ry * r, 1.2, 0.7, a, 0, 2 * Math.PI); g.fill();
   }
   for (const [u, v, r] of [[-0.68, 0.05, 5], [-0.4, -0.5, 4], [-0.3, 0.42, 5.6], [0.02, -0.1, 5], [0.3, 0.5, 4.6], [0.38, -0.42, 5.2], [0.7, 0.12, 5]] as const) {
-    const x = cx + u * rx, y = cy + v * ry;
-    g.beginPath(); g.ellipse(x, y, r, r * 0.5, 0.1, 0, 2 * Math.PI); g.fillStyle = '#5a2c1a'; g.fill();
-    g.beginPath(); g.ellipse(x - r * 0.25, y - r * 0.14, r * 0.42, r * 0.14, 0.1, 0, 2 * Math.PI); g.fillStyle = 'rgba(214, 150, 112, 0.85)'; g.fill();
+    drawChip(g, cx + u * rx, cy + v * ry, r, 0.5);
   }
   g.beginPath(); rim(0, 0, Math.PI); g.strokeStyle = 'rgba(255, 222, 160, 0.7)'; g.lineWidth = 1.6; g.stroke();
   body(); g.strokeStyle = OUT; g.lineWidth = 2.2; g.lineJoin = 'round'; g.stroke();
