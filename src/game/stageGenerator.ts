@@ -188,6 +188,8 @@ export interface GeneratedStage {
   /** WHEELS HE TURNS, and the bucket chains they set going (wheels.ts; pieces/turnPiece.ts; direct/lay.ts Beat.wheels, Beat.buckets), ENG-W6TIDE */
   wheels?: import('./wheels.ts').WheelLaid[];
   buckets?: import('./wheels.ts').BucketLaid[];
+  /** THORNS on the bottom of a gap (thornBed.ts; pieces/turnPiece.ts; direct/lay.ts Beat.thorns), ENG-W6TIDE */
+  thorns?: import('./thornBed.ts').ThornRow[];
   /** ROCKS ACROSS A SLOPE (slideRocks.ts; the moss piece runs them; direct/lay.ts Beat.slideRocks): set off by him, over a moss run */
   slideRocks?: import('./slideRocks.ts').SlideRock[];
   /** THE LAST LIP (pieces/edgeExitPiece.ts; direct/lay.ts Beat.edgeExit): the shrine at a sheer edge, and the played ending off it */
