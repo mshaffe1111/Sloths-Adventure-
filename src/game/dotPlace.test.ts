@@ -135,12 +135,12 @@ test('gone is gone, the guide\'s Dot too; off every row she is the guide\'s as e
   }, DOT_PLACE_TOY, L);
 });
 
-test('over the water: he swims and dives, and she keeps dry above its line; a rock down into it, and she waits at the edge till he is out', () => {
-  for (const s of BOTH) {
+test('over the water: he swims and dives, and she keeps dry above its line; tall rock down into it, and she waits at the edge till he is out; a low root she flies over', () => {
+  for (const s of BOTH) for (const up of [22, 140, 344]) {
     setDifficulty(s);
     onToy(() => {
-      const T = dotPlaceRow(s), top = LAND + 14, r = at(T.pool.x0 - 120), d = dotOf(r), cam = (r.e as unknown as { camera: { x: number; y: number } }).camera, frame = r.frame.bind(r);
-      let swam = 0, deep = 0, waits = 0, over = 0, was = NaN;
+      const T = dotPlaceRow(s, up), top = LAND + 14, tall = up > 200, r = at(T.pool.x0 - 120), d = dotOf(r), cam = (r.e as unknown as { camera: { x: number; y: number } }).camera, frame = r.frame.bind(r);
+      let swam = 0, deep = 0, waits = 0, over = 0, on = 0, was = NaN;
       r.frame = (pad?: Pad) => { cam.x = r.p.x - 200; frame(pad); };
       const look = () => {
         assert.equal(d.mode, 'beside');
@@ -150,18 +150,19 @@ test('over the water: he swims and dives, and she keeps dry above its line; a ro
         swam++;
         if (r.p.y > top + 150) { deep++; if (Math.abs(d.x - r.p.x) < 260) over++; }
         // (he is under the rock: she is outside it, and stays where she is)
-        if (r.p.x > T.rock.x0 && r.p.x < T.rock.x1) { assert.ok(!roofed(d.x, top, r.e.platforms), `${s}: she is in the rock at ${Math.round(d.x - T.rock.x0)}`); if (Math.abs(d.x - was) < 0.5) waits++; }
+        if (tall && r.p.x > T.rock.x0 && r.p.x < T.rock.x1) { assert.ok(!roofed(d.x, top, r.e.platforms), `${s}: she is in the rock at ${Math.round(d.x - T.rock.x0)}`); if (Math.abs(d.x - was) < 0.5) waits++; }
+        if (!tall && d.x > T.rock.x0 + 24 && d.x < T.rock.x1 - 24) { on++; assert.ok(d.y < top - up - 10, `${s}: in the root (${up}), ${Math.round(d.y - top + up)} from its top`); }
         was = d.x;
       };
-      run(r, 60, {}); run(r, 60, { right: true }, look);
+      run(r, 60, {}); run(r, 40, { right: true }, look);
       assert.ok(r.p.swim, 'he swims');
       run(r, 45, { down: true }, look);
       for (let i = 0; i < 400 && r.p.x < T.rock.x1 + 160; i++) run(r, 1, { right: true, down: true }, look);
       assert.ok(r.p.x > T.rock.x1 + 100, `${s}: he is through under the rock (${Math.round(r.p.x - T.rock.x0)})`);
       run(r, 60, {}, look);
-      assert.ok(swam > 100 && deep > 60 && over > deep * 0.5 && waits > 10, `swam ${swam}, deep ${deep}, she over him ${over}, waited ${waits}`);
+      assert.ok(swam > 100 && deep > 60 && over > deep * 0.5 && (tall ? waits > 10 : on > 5), `${up}: swam ${swam}, deep ${deep}, she over him ${over}, waited ${waits}, over the root ${on}`);
       assert.ok(Math.abs(d.x - r.p.x) < 200, `${s}: and she is with him again (${Math.round(d.x - r.p.x)})`);
-    });
+    }, DOT_PLACE_TOY, (q) => dotPlaceToyLayout(q, up));
   }
 });
 

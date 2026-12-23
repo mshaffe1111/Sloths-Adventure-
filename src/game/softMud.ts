@@ -44,10 +44,12 @@ export const DIG_STAND = 50, DIG_APART = 60, PLUG_ROOM = 110, PLUG_DROP = 900;
 
 /** the moment one is open, for a line that waits on it (direct/lay.ts Say.on); and the moment he has taken what it held */
 export const mudOpen = (id: string): string => `open:${id}`;
+/** the moment of its FIRST scoop: a line that says 'dig' is done then */
+export const mudDigging = (id: string): string => `dug:${id}`;
 export const mudFound = (id: string): string => `found:${id}`;
 /** every moment these beats' rows publish */
 export const mudMoments = (beats: ReadonlyArray<{ digs?: readonly DigRow[] }>): string[] =>
-  beats.flatMap((b) => (b.digs ?? []).flatMap((d) => [mudOpen(d.id), ...(d.holds === 'spoon' || d.holds === 'lunch' ? [mudFound(d.id)] : [])]));
+  beats.flatMap((b) => (b.digs ?? []).flatMap((d) => [mudDigging(d.id), mudOpen(d.id), ...(d.holds === 'spoon' || d.holds === 'lunch' ? [mudFound(d.id)] : [])]));
 
 /** the platform a row is laid as: solid while it is shut */
 export const digPlatform = (r: DigRow, id: number): Platform => ({ id, x: r.x0, y: r.top, width: r.x1 - r.x0, height: r.floor - r.top, type: 'solid', art: 'kit', mud: { push: 0 } });

@@ -32,8 +32,9 @@ export interface DotRow {
 /** she has woken: a line may wait on it (Say.on) */
 export const DOT_WAKES = 'dot:wakes';
 export const dotMoments = (beats: ReadonlyArray<{ dot?: readonly DotRow[] }>): string[] => (beats.some((b) => b.dot?.some((d) => d.sleeps)) ? [DOT_WAKES] : []);
-/** how near he wakes her; how far over the water's top she keeps her middle (px); how high her middle is as she lies asleep */
-export const WAKES = 150, OVER_WATER = 40, LIES = 17;
+/** how near he wakes her; how far over the water's top she keeps her middle (px); how high her middle is as she lies asleep;
+ *  rock up to this far over the water's top she flies over, taller she waits at (px) */
+export const WAKES = 150, OVER_WATER = 40, LIES = 17, OVER_ROCK = 150;
 /** her flight: px/s, its least and most (s), its arc (px); how near him counts as there (px across, up and down); her beat before she is off again (s) */
 export const FLY = { v: 430, least: 0.42, most: 0.95, arc: 46, near: 78, feet: 34, beat: 0.16 } as const;
 /** one hop of hers, at the most: what an upright phone shows him of the way ahead, and up and down (px) */
@@ -72,7 +73,10 @@ export function besideHim(px: number, py: number, side: -1 | 1, near: number, vi
   }
   // (last, and over all of it: never in the water, though the picture has gone down with him and she is out of it)
   const top = wet?.(x);
-  if (top !== undefined) y = Math.min(y, top - OVER_WATER);
+  if (top !== undefined) {
+    y = Math.min(y, top - OVER_WATER);
+    for (const p of hard) if (!p.broken && p.type !== 'fragile' && x > p.x - 12 && x < p.x + p.width + 12 && p.y >= top - OVER_ROCK && p.y < top && y > p.y - DOT_HALF.h) y = p.y - DOT_HALF.h - 6;
+  }
   out.x = x; out.y = y;
 }
 
@@ -89,8 +93,14 @@ export function nextFor(spots: readonly DotSpot[], x: number, y: number): number
   return Math.min(best, spots.length - 1);
 }
 
-/** is there hard stuff right over the water's top here: she cannot go along (she waits at its edge) */
-export const roofed = (x: number, top: number, hard: readonly Platform[]): boolean => hard.some((p) => !p.broken && p.type === 'solid' && p.x < x + DOT_HALF.w && p.x + p.width > x - DOT_HALF.w && p.y < top - 8 && p.y + p.height > top - OVER_WATER - DOT_HALF.h);
+/** is there rock over the water's top here, taller than she flies over (OVER_ROCK): she cannot go along (she waits at its edge) */
+export const roofed = (x: number, top: number, hard: readonly Platform[]): boolean => rockTop(x, top, hard) < top - OVER_ROCK;
+/** the top of the rock standing out of the water here (the water's top is `top`); Infinity: none */
+export function rockTop(x: number, top: number, hard: readonly Platform[]): number {
+  let y = Infinity;
+  for (const p of hard) if (!p.broken && p.type === 'solid' && p.x < x + DOT_HALF.w && p.x + p.width > x - DOT_HALF.w && p.y < top - 8 && p.y + p.height > top - OVER_WATER - DOT_HALF.h) y = Math.min(y, p.y);
+  return y;
+}
 
 /** what is wrong with a level's rows for her, in words (direct/lay.ts throws them); [] when they are right. `rings`: where things come up (ringsUp.ts) */
 export function dotFaults(rows: readonly DotRow[], platforms: readonly Platform[], rings: readonly number[], width: number, moments?: ReadonlySet<string>): string[] {

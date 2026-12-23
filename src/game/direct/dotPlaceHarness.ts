@@ -4,7 +4,7 @@
  *
  *   6-91 'dot's place'   nine feet back; at his ear, a springy root with a jackfruit on it; she goes first, root by root over gray, and on the last
  *                        one she does not fly on; then she is gone; and the jackfruit comes down. The lunch bell, far off: near the start, with the
- *                        birds gone quiet, and again after the fruit. Then a pool: she keeps dry over him, and waits at a rock he dives under. And by the
+ *                        birds gone quiet, and again after the fruit. Then a pool: she keeps dry over him, flies over a low root (at tall rock, dotPlace.test.ts, she waits). And by the
  *                        door she sits, asleep; he comes up to her and she wakes
  */
 import type { DirectLayout, Floor, Setting } from './lay.ts';
@@ -21,15 +21,16 @@ export const DOT_PLACE_WORDS = {
   woke: "I wasn't asleep.",
 } as const;
 const LAND = 770, TOP = LAND + 14;
-export const dotPlaceRow = (setting: Setting) => {
+export const dotPlaceRow = (setting: Setting, rockUp = 22) => {
   const g = setting === 'easy' ? 76 : 90, w = 150, x0 = 2300, ups = [22, 54, 30, 62, 26];
   const roots = ups.map((up, i) => ({ x0: x0 + g + i * (w + g), x1: x0 + (i + 1) * (w + g), up }));
   const x1 = roots[roots.length - 1].x1 + g;
   return { g, roots, gray: { x0, x1 }, ear: 1000, jackUp: 1500, first: 2060, spots: [...roots.map((r) => ({ x: r.x0 + w / 2, floor: TOP - r.up })), { x: x1 + 90, floor: LAND }], gone: x1 + 420, jackDown: x1 + 1000,
-    pool: { x0: x1 + 1900, x1: x1 + 3100 }, rock: { x0: x1 + 2420, x1: x1 + 2640, foot: TOP + 60 }, seat: { x: x1 + 3640, floor: LAND - 150 }, width: x1 + 4200 };
+    pool: { x0: x1 + 1900, x1: x1 + 3100 }, rock: { x0: x1 + 2420, x1: x1 + 2640, up: rockUp, foot: TOP + 60 }, seat: { x: x1 + 3640, floor: LAND - 150 }, width: x1 + 4200 };
 };
-export function dotPlaceToyLayout(setting: Setting): DirectLayout {
-  const T = dotPlaceRow(setting), ground = (x0: number, x1: number): Floor => ({ x0, x1, y: LAND });
+/** `rockUp`: how far the root in the pool stands over the water (dotPlace.test.ts lays a tall one, that she waits at) */
+export function dotPlaceToyLayout(setting: Setting, rockUp = 22): DirectLayout {
+  const tall = rockUp > 30, T = dotPlaceRow(setting, rockUp), ground = (x0: number, x1: number): Floor => ({ x0, x1, y: LAND });
   return {
     width: T.width, height: 1400, spawn: { x: 170, floor: LAND }, exit: { x: T.width - 320, floor: LAND },
     beats: [
@@ -54,9 +55,9 @@ export function dotPlaceToyLayout(setting: Setting): DirectLayout {
         jackfruit: [{ x: T.jackDown, floor: LAND, way: 'down' }], bell: { x: T.jackDown - 300, on: JACK_DOWN, after: 1.5 },
       },
       {
-        name: 'E over the water', x0: T.pool.x0 - 360, x1: T.pool.x1 + 60, floors: [{ x0: T.pool.x0, x1: T.pool.x1, y: TOP + 280 }, ground(T.pool.x1, T.width), { x0: T.rock.x0, x1: T.rock.x1, y: LAND - 80, thin: T.rock.foot - LAND + 80 }],
+        name: 'E over the water', x0: T.pool.x0 - 360, x1: T.pool.x1 + 60, floors: [{ x0: T.pool.x0, x1: T.pool.x1, y: TOP + 280 }, ground(T.pool.x1, T.width), ...(tall ? [{ x0: T.rock.x0, x1: T.rock.x1, y: TOP - T.rock.up, thin: T.rock.foot - TOP + T.rock.up }] : [])],
         flags: [{ x: T.pool.x0 - 200, floor: LAND }],
-        water: [{ kind: 'clear', x0: T.pool.x0, x1: T.pool.x1, y: TOP, bed: TOP + 280 }],
+        water: [{ kind: 'clear', x0: T.pool.x0, x1: T.pool.x1, y: TOP, bed: TOP + 280, ...(tall ? {} : { roots: [{ x0: T.rock.x0, x1: T.rock.x1, up: T.rock.up }] }) }],
         dot: [{ x0: T.pool.x0 - 360, x1: T.pool.x1 + 60, near: NEAR.ear }],
       },
       {

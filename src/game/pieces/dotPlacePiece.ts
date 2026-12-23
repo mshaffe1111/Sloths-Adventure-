@@ -9,7 +9,7 @@ import type { DotLight } from '../dotLight.ts';
 import { drawDotFrame, flyFrame, warmDot } from '../dotSprite.ts';
 import { mudOf, type MudPiece } from './mudPiece.ts';
 import type { OpenWaterRow } from '../openWater.ts';
-import { besideHim, DOT_HALF, DOT_WAKES, EDGE, FLY, hitsBox, himBox, IDLE, LIES, NEAR, nextFor, OVER_WATER, roofed, rowAt, SIT, WAKES, type Box, type DotRow } from '../dotPlace.ts';
+import { besideHim, DOT_HALF, DOT_WAKES, EDGE, FLY, hitsBox, himBox, IDLE, LIES, NEAR, nextFor, OVER_WATER, rockTop, roofed, rowAt, SIT, WAKES, type Box, type DotRow } from '../dotPlace.ts';
 
 /** her drawn size (dotSprite.ts scale, as pieces/showPiece.ts); how fast she keeps up beside him (1/s, px/s) */
 export const DOT_K = 0.6;
@@ -175,6 +175,11 @@ export class DotPlacePiece implements StagePiece {
       if (roofed(ahead, top, host.platforms)) {
         if (Math.abs(this.x - p.x) > 420 && !roofed(this.to.x, wide, host.platforms)) { this.x = p.x < this.x ? this.view.x1 + 50 : this.view.x0 - 50; this.y = this.to.y; }
         else { this.to.x = this.x; this.to.y = top - OVER; this.y += (this.to.y - this.y) * (1 - Math.exp(-dt * KEEP)); this.face = p.x >= this.x ? 1 : -1; return; }
+      } else {
+        // (a low root: up first, then over it, and down only past it)
+        const rock = rockTop(ahead, top, host.platforms) - DOT_HALF.h;
+        if (this.y > rock) this.to.x = this.x;
+        this.to.y = Math.min(this.to.y, rock - 6, rockTop(this.x, top, host.platforms) - DOT_HALF.h - 6);
       }
     }
     // (going round him she goes over his head, never across his face)
