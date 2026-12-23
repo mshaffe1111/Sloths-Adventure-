@@ -321,6 +321,7 @@ import { aimBreaths, noteArrivals, type BreathWatch } from './breathAim.ts';
 import type { PodCost } from './podfall.ts';
 import { raceEndLine } from './pacer.ts';
 import { fallPriceAt, LedgeMemory } from './fallPrice.ts'; // ENG-W5T
+import type { GuideW5 } from './dotGuideView.ts'; // ENG-W6LIGHTS
 import { mayBeSaid, type SayWho } from './speaker.ts'; // ENG-W5T
 import { waitDue, waitStep } from './waitLine.ts'; // ENG-W5T
 import { hurryHold, panelDue, panelSide, startHold, stepHold, type PanelHold, type PanelSide } from './stagePanel.ts';
@@ -4167,7 +4168,7 @@ export class GameEngine {
       const feet = this.w5?.rooms ? p.y : p.y + p.height;
       if (this.momentAt.size < this.moments.length) for (const m of this.moments) if (!this.momentAt.has(m)) this.momentAt.set(m, { x: p.x, y: p.y, t: this.gameTime });
       if ((!p.swim || p.swim.open) && !this.arriving) for (const h of this.proto.hints) if (h.after !== undefined && !h.shown) waitStep(h, p.x, feet, dt); // ENG-W5T
-      const due = (p.swim && !p.swim.open) || this.arriving ? [] : this.proto.hints.filter((h) => !(h.shown || p.x < h.x || (h.belowY !== undefined && (p.y < h.belowY || !p.grounded)) || (h.aboveY !== undefined && p.y > h.aboveY) || (h.beforeX !== undefined && p.x > h.beforeX) || (h.band !== undefined && (feet < h.band[0] || feet > h.band[1])) || (h.on !== undefined && !this.moments.includes(h.on)) || !waitDue(h, this.moments) || !mayBeSaid(h, this.w5?.guideThings ?? NO_W5_THINGS, p.x, { x0: this.camera.x, x1: this.camera.x + this.camera.viewportWidth, y0: this.camera.y, y1: this.camera.y + this.camera.viewportHeight })));
+      const due = (p.swim && !p.swim.open) || this.arriving ? [] : this.proto.hints.filter((h) => !(h.shown || p.x < h.x || (h.belowY !== undefined && (p.y < h.belowY || !p.grounded)) || (h.aboveY !== undefined && p.y > h.aboveY) || (h.beforeX !== undefined && p.x > h.beforeX) || (h.band !== undefined && (feet < h.band[0] || feet > h.band[1])) || (h.on !== undefined && !this.moments.includes(h.on)) || !waitDue(h, this.moments) || !mayBeSaid(h, this.speakers(), p.x, { x0: this.camera.x, x1: this.camera.x + this.camera.viewportWidth, y0: this.camera.y, y1: this.camera.y + this.camera.viewportHeight })));
       for (const h of due) {
         h.shown = true;
         // (but never one that waits on a moment: he is past both spots as it comes, and each is about that moment, said in turn. 5-4's end:
@@ -4189,7 +4190,9 @@ export class GameEngine {
         else {
           // (a line whose data names the thing it teaches, StageHint.thing: that thing's teach, said once per save on Tips, ENG-CHIME)
           const o: GuideOpts | undefined = h.warn ? WARN_LINE : h.teach ? TEACH_LINE : undefined;
-          this.guide(said, TIP_SAY_S, h.thing ? { ...o, thing: h.thing } : o);
+          // (ENG-W6LIGHTS: a lesson of Flicker's, or of anybody's while Dot is away, is said by its speaker)
+          const by = h.story && h.story !== 'Dot' && (h.story === 'Flicker' || this.currentStage.dotAway) ? { who: h.story } : undefined;
+          this.guide(said, TIP_SAY_S, h.thing || by ? { ...o, ...(h.thing ? { thing: h.thing } : {}), ...by } : o);
         }
         if (h.unless !== undefined) this.waitSaid.push({ unless: h.unless, text: said });
         if (h.passX !== undefined) this.passTips.push({ x: h.passX, text: said });
@@ -9227,7 +9230,7 @@ export class GameEngine {
     out.hazards = this.hazards;
     out.bushes = this.proto?.bushes ?? out.bushes;
     out.fernHelp = this.fernHelp;
-    out.w5 = this.w5?.guideThings ?? NO_W5_THINGS;
+    out.w5 = this.speakers();
     out.roomDoor = !!this.w5?.rooms?.atDoor(p);
     out.room = this.w5?.rooms?.here;
     // (the want kit's boxes her card keeps clear of: each wanting animal and the answer she points at, wantArt.ts wantKeepOuts)
@@ -12964,6 +12967,19 @@ export class GameEngine {
     this.lockSaid.set(text, bud);
     this.guide(text, 3, LOCK_LINE);
   }
+
+  /** World 5's own things to point at, or the pieces' (ENG-W6LIGHTS: Flicker, an otter) */
+  private speakers(): readonly GuideW5[] {
+    if (this.w5) return this.w5.guideThings;
+    // (one piece's own list as it is; of several, one list filled again, never a new one a frame)
+    let one: readonly GuideW5[] | null = null, all = false;
+    for (const q of this.pieces) if (q.guideThings) { if (one) all = true; one ??= q.guideThings; }
+    if (!all) return one ?? NO_W5_THINGS;
+    this.voices.length = 0;
+    for (const q of this.pieces) if (q.guideThings) this.voices.push(...q.guideThings);
+    return this.voices;
+  }
+  private readonly voices: GuideW5[] = [];
 
   /** a guiding line: kept as the stage hint (one at a time), and handed to the app for Dot to say */
   private guide(text: string, seconds: number, o?: GuideOpts) {

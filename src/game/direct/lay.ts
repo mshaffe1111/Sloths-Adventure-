@@ -102,7 +102,7 @@ import { swimsGray } from '../waterLight.ts'; // (ENG-W6A)
 import { strokeFaults, type StrokeRow } from '../stroke.ts'; // (ENG-W6STROKE)
 import { RINGS_SEEN, ringsFaults, type RingsRow } from '../ringsUp.ts'; // (ENG-W6A)
 import { thornFaults, type ThornRow } from '../thornBed.ts'; // [ENG-W6TIDE]
-import { firefliesFaults, FIREFLIES_MOMENTS, layBars, nightZones, type FirefliesLaid, type FirefliesRow } from '../fireflies.ts'; // (ENG-W6LIGHTS)
+import { firefliesFaults, FIREFLIES_MOMENTS, layBars, nightZone, type NightRow, type FirefliesLaid, type FirefliesRow } from '../fireflies.ts'; // (ENG-W6LIGHTS)
 import { plankFault } from '../plankWalk.ts'; // (the plank walk, ENG-W6BASKET)
 import { BASKET_MOMENTS, basketFaults, layQueues, type LunchRow, type SitRow } from '../basketRow.ts'; // (ENG-W6BASKET)
 import { V_MOMENTS, vFaults, type VRow } from '../theV.ts'; // (ENG-W6A)
@@ -469,6 +469,8 @@ export interface Beat extends Omit<FeastBeat, 'cloths'>, Omit<RudeBeat, 'cloths'
   /** FIREFLIES AND THE POD-LANTERNS (fireflies.ts, ENG-W6LIGHTS): how dark the beat is, bunches that scatter at a touch and come home to a still sloth,
    *  lanterns he calls Flicker into by standing still, Flicker going first, and the place they settle on him. Checked (firefliesFaults) */
   fireflies?: FirefliesRow;
+  /** THE NIGHT over the beat (fireflies.ts, ENG-W6LIGHTS): one row, how dark it is with every firefly at home */
+  nights?: NightRow[];
   /** TWO IN ONE BASKET (basketRow.ts, ENG-W6BASKET): a stretch the otters watch by turns, its open baskets, and its queue for the spear. Checked
    *  (basketFaults): hidden before the first look, somebody he can see, out and into the next one between two looks, one clock for "freeze" and "move" */
   lunch?: LunchRow[];
@@ -1270,6 +1272,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
       } as Zone);
     }
     for (const r of b.leads ?? []) leads.push({ ...r, beat: b.name });
+    for (const _n of b.nights ?? []) zones.push({ kind: 'dark', ...nightZone(b, L.height) }); // (ENG-W6LIGHTS)
     for (const d of b.dark ?? []) {
       zones.push({
         kind: 'dark', x0: d.x0, x1: d.x1, top: d.floor - 320, bottom: d.floor + 260, baseY: d.floor, dir: 1, period: 1, warn: 0, active: 1, force: 0, offset: 0, glow: true,
@@ -1492,7 +1495,10 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     }
     // (ENG-SWIM: open water, and the petals along a swim, laid where the row puts them)
     rings.push(...(b.rings ?? [])); // (ENG-W6A)
-    if (b.fireflies) fireflies.push({ ...b.fireflies, x0: b.x0, x1: b.x1 }); // (ENG-W6LIGHTS)
+    // [ENG-W6LIGHTS]
+    if ((b.nights?.length ?? 0) > 1) throw new Error(`direct level ${config.id}: beat '${b.name}' has ${b.nights!.length} nights: one`);
+    if (b.fireflies || b.nights?.length) fireflies.push({ ...b.fireflies, ...b.nights?.[0], x0: b.x0, x1: b.x1 });
+    // [/ENG-W6LIGHTS]
     lunch.push(...(b.lunch ?? [])); sitters.push(...(b.sits ?? [])); platforms.push(...layQueues(b.lunch ?? [], () => pid++)); // (ENG-W6BASKET: and the rafts he stands on)
     theV.push(...(b.theV ?? [])); // (ENG-W6A)
     // (ENG-W6MUD: each heap of mud a platform, solid till it is dug; a petal in it is laid as any petal)
@@ -1819,7 +1825,6 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   if (fireflies.length) {
     const bad = [...layBars(fireflies, platforms), ...firefliesFaults(fireflies, water, platforms, setting === 'easy')];
     if (bad.length) throw new Error(`direct level ${config.id}: ${bad.join('; ')}`);
-    zones.push(...nightZones(fireflies, L.height));
   }
   // [/ENG-W6LIGHTS]
   if (lunch.length || sitters.length) { // (ENG-W6BASKET)
@@ -1931,7 +1936,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   if (faultsG.length) throw new Error(`direct level ${config.id}: figures: ${faultsG.join('; ')}`);
   if (figures.length) Object.assign(w5Rows, { figures });
   for (const h of hints) {
-    const bad = speakerFault(h, butlerFaces(w5Rows as Parameters<typeof butlerFaces>[0]));
+    const bad = speakerFault(h, butlerFaces(w5Rows as Parameters<typeof butlerFaces>[0]), { flicker: fireflies.length > 0, otter: rings.some((r) => r.up === 'otter') || L.beats.some((b) => !!b.lunch?.length || !!b.sits?.length) });
     if (bad) throw new Error(`direct level ${config.id}: line '${h.text}': ${bad}`);
   }
   const proto = {

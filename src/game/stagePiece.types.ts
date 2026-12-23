@@ -227,6 +227,8 @@ export interface StagePiece {
   veil?(host: PieceHost, out: import('./lightField.ts').VeilLight[]): number | void;
   /** [ENG-W6LIGHTS] the dark veil's own look while this piece is on the stage: its ink, his own light's radius, no loose fireflies of the veil's */
   readonly veilLook?: { ink?: string; heroR?: number; fireflies?: boolean };
+  /** [ENG-W6LIGHTS] who of this piece's may speak, and where he is now (GuideView.w5, speaker.ts): one list, kept up to date in place */
+  readonly guideThings?: readonly import('./dotGuideView.ts').GuideW5[];
   /** [ENG-W6LIGHTS] every piece of the stage has started, before its first picture */
   placed?(host: PieceHost): void;
   /** [ENG-W6LIGHTS] a priced drop at x puts him back here, not on the last ledge he left (Flicker's lantern); null: the ledge, as ever */
