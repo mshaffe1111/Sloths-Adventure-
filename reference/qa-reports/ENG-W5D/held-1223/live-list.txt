@@ -76,26 +76,8 @@
 5-1 easy: 217 things, 0 to look at (live: listed only), 35 float and may
 5-2 normal: 261 things, 0 to look at (live: listed only), 13 float and may
 5-2 easy: 252 things, 0 to look at (live: listed only), 8 float and may
-5-3 normal: 204 things, 9 to look at (live: listed only), 0 float and may
-  look a bough at x 2240, y 998: nothing holds it
-  look a bough at x 2544, y 998: nothing holds it
-  look a bough at x 11077, y 642: nothing holds it
-  look a bough at x 11447, y 636: nothing holds it
-  look a bough at x 11657, y 618: nothing holds it
-  look a bough at x 11857, y 632: nothing holds it
-  look a bough at x 12027, y 632: nothing holds it
-  look a bough at x 14576, y 846: nothing holds it
-  look a bough at x 14918, y 846: nothing holds it
-5-3 easy: 269 things, 9 to look at (live: listed only), 0 float and may
-  look a bough at x 2240, y 998: nothing holds it
-  look a bough at x 2544, y 998: nothing holds it
-  look a bough at x 11077, y 642: nothing holds it
-  look a bough at x 11447, y 636: nothing holds it
-  look a bough at x 11657, y 618: nothing holds it
-  look a bough at x 11857, y 632: nothing holds it
-  look a bough at x 12027, y 632: nothing holds it
-  look a bough at x 14576, y 846: nothing holds it
-  look a bough at x 14918, y 846: nothing holds it
+5-3 normal: 204 things, 0 to look at (live: listed only), 9 float and may
+5-3 easy: 269 things, 0 to look at (live: listed only), 9 float and may
 5-4 normal: 127 things, 0 to look at (live: listed only), 0 float and may
 5-4 easy: 156 things, 0 to look at (live: listed only), 0 float and may
 5-5 normal: 104 things, 0 RED, 19 float and may
