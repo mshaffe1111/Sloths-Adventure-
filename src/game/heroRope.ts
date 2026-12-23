@@ -72,26 +72,3 @@ export function drawRopeHang(ctx: CanvasRenderingContext2D, p: PlayerState, time
   ctx.restore();
   return true;
 }
-/** the sheet's picture with his knees up, and where his legs begin in it (sheet px down) */
-const TUCK = { name: 'f2', legs: 132, short: 0.5 } as const;
-/**
- * Hanging still with his toes TUCKED UP, `k` of the way (0..1; theV.ts TOES.up, ENG-W6A): the sheet's own knees-up picture, its legs drawn shorter as
- * they come up under him, both paws where they were. A STAND-IN for a painted tuck. False until the sheet has loaded.
- */
-export function drawRopeTuck(ctx: CanvasRenderingContext2D, p: PlayerState, time: number, k: number): boolean {
-  load();
-  if (!ready || !img) return false;
-  const f = ROPE_FRAMES[TUCK.name], s = ROPE_K, legs = f.h - TUCK.legs;
-  ctx.save();
-  ctx.translate(p.x, p.y - HANG_DROP + (p.hangDip ?? 0));
-  ctx.scale(p.facing, 1);
-  ctx.rotate(Math.sin(time * 9) * 0.012 * k);
-  ctx.globalAlpha *= heroBlinkAlpha(p, time);
-  ctx.imageSmoothingEnabled = true;
-  ctx.imageSmoothingQuality = 'high';
-  // (the legs first, a hair up under the body's own foot, so no seam shows)
-  drawSheet(ctx, img, f.x, f.y + TUCK.legs - 2, f.w, legs + 2, -f.ax * s, (TUCK.legs - 2 - f.gy) * s, f.w * s, (legs + 2) * s * (1 - (1 - TUCK.short) * k));
-  drawSheet(ctx, img, f.x, f.y, f.w, TUCK.legs, -f.ax * s, -f.gy * s, f.w * s, TUCK.legs * s);
-  ctx.restore();
-  return true;
-}

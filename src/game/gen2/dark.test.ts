@@ -22,7 +22,6 @@ import type { StageSink } from './types.ts';
 import { W6S_EMIT, W6S_PROPS } from './worlds/w6Swing.ts';
 import { generateAllLevels } from '../worldsData.ts';
 import { generateStage, setLayoutVariant } from '../stageGenerator.ts';
-import { rolledSample } from '../rolledSample.ts';
 
 const DRAFT = '3-1';
 /** 3-1's own config, from its LISTED row (STAGE_TABLE '3-1': listed, it travels down from load; KIT-W3a-al, no draft to ready) */
@@ -66,7 +65,7 @@ test("the brick on a real World 3 row, EVERY roll (1-40, both settings): 3-1's d
 }));
 
 test("the lay leaves every other stage as it was: a stage with no glowworm dark (World 1's, World 6's firefly dark) builds with no glowworm counter in its gen2 extras (lockall moved 37 stages' proto.gen2 when glowFlags wrote it everywhere)", () => {
-  for (const id of ['1-1', rolledSample('6-1', '6-3', '6-5', '6-6', '7-5')]) for (const seed of [1, 2]) {
+  for (const id of ['1-1', '6-1']) for (const seed of [1, 2]) {
     setLayoutVariant(seed);
     let st;
     try { st = generateStage({ ...generateAllLevels().find((c) => c.id === id && !c.secret)!, unlocked: true }, 'normal'); } finally { setLayoutVariant(null); }

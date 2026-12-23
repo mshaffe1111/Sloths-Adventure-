@@ -9,7 +9,6 @@ import assert from 'node:assert/strict';
 import '../headlessDom.ts';
 import { buildGen2Stage } from './pipeline.ts';
 import { GEN2_SEEDS } from './seeds.ts';
-import { rolledOf } from '../rolledSample.ts';
 import { resolveStage } from '../../../tools/gen2/curate.ts';
 type Stage = ReturnType<typeof buildGen2Stage>;
 
@@ -32,9 +31,7 @@ function pitFaults(st: Stage): string[] {
 }
 
 test('no shipped gen2 stage has a soft floor under the death line or under a bank\'s foot', async () => {
-  // (those the game still rolls: one laid by hand since is played no more from these seeds, gen2/game.ts, and its floors are asked by the level check)
-  for (const key of rolledOf(Object.keys(GEN2_SEEDS))) {
-    const e = GEN2_SEEDS[key];
+  for (const [key, e] of Object.entries(GEN2_SEEDS)) {
     const stage = await resolveStage(key, e.kit);
     for (const i of [...new Set([0, e.seeds.length - 1])]) {
       for (const difficulty of ['normal', 'easy'] as const) {

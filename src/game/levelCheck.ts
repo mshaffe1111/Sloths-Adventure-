@@ -7,12 +7,6 @@
  * Then it walks the graph from the spawn point and checks the exit, the checkpoints,
  * and the quota items are all reachable.
  */
-import { mudDug } from './softMud.ts'; // (ENG-W6MUD)
-import { tideCheck } from './tideCheck.ts'; // (ENG-W6MUD)
-import { asLaid, isDeck, swimView } from './openWater.ts'; // (ENG-SWIM)
-import { clawLinks, lianaRoots } from './clawReach.ts'; // (ENG-W6CLAW)
-import { neighbourView } from './neighbours.ts'; // (ENG-W6HERD)
-import { driftView } from './basketRow.ts'; // (ENG-W6BASKET)
 import { spireKindFaults } from './spire/spireKinds.ts';
 import { spireDoorFaults } from './spire/spireDoor.ts';
 import { netJoins, netsHeld, netTouches } from './net.ts';
@@ -322,8 +316,6 @@ export function chainLines(A: Vine, B: Vine, dbl = false): number {
   return lines;
 }
 const CHAINS = new Map<string, number>();
-/** a liana in a mirror (its swing half a period on): a leap to the left is flown as the leap to the right it is there (as heldLandings mirrors its platforms) */
-const mirrored = (v: Vine): Vine => ({ ...v, x: -v.x, swingPhase: ((v.swingPhase ?? 0) + 0.5) % 1 });
 
 /**
  * The platforms a flight from one liana can come down on, as flat number arrays sorted by height, so a falling body only looks at
@@ -573,10 +565,6 @@ export interface CheckOptions {
   /** 1-1 only (R-165.61, gen2 checkStage): the flown arcs (gen2/reach.ts linkArcs). A level jump (the landing no more than 20 px up) is
    *  linked when a flown move crosses it, besides the closed form; every other stage passes none and links exactly as before */
   arcs?: JumpArcs;
-  /** the walk begins here, his feet, and not where he comes in (ENG-W6MUD: where a tide found him, tideCheck.ts) */
-  from?: { x: number; y: number };
-  /** what stands on a floor and parts it in this walk: the plug he has not dug yet (ENG-W6MUD, tideCheck.ts) */
-  whole?: readonly KitWall[];
 }
 
 /** the graph a check walked: every piece of ground (a platform, less what a boulder or pouring water covers), the links, what was reached */
@@ -795,12 +783,8 @@ export function validateAsJudged(stage: GeneratedStage, opts: CheckOptions = {})
  * plays: 7-9 layout 2's Easy read as unfinishable). Inside a build the dials are already the stage's (R-165.258), so it changes nothing there.
  */
 export function validateStage(stage: GeneratedStage, opts: CheckOptions = {}): CheckResult {
-  // (a level with a tide is walked as the water lies, and again after each thing that moves it: ENG-W6MUD, tideCheck.ts)
-  if (stage.tides?.length || stage.tanks?.length || (stage.buckets?.length && !opts.from /* (one of its own walks: it keeps its buckets, for the shelves he walks in under) */)) return tideCheck(stage, opts, validateStage);
   // (steps and pads that come and go are a way on, and only those: comesAndGoes.ts, ENG-W5H)
   stage = asIfThere(stage);
-  stage = swimView(neighbourView(driftView(stage))); // (ENG-SWIM: clear water is a floor to him, openWater.ts; ENG-W6HERD: and the backs that carry him, neighbours.ts; ENG-W6BASKET: and the raft that drifts)
-  stage = mudDug(stage); // (ENG-W6MUD: soft mud is a way through, softMud.ts)
   // (a friends' chimney is walked with every friend come: its steps whole, its roots hung; friends.ts friendsFaults makes that so first)
   stage = friendsSolved(stage);
   // (World 4's patience spots: walked with every bud able to lift, its pad a lift; and, once, on the top call, no order of growing them
@@ -899,15 +883,11 @@ function thinSteps(stage: GeneratedStage): WalkUnderSlot[] {
   const P = stage.platforms.filter((p) => !p.broken && (p.type === 'solid' || p.type === 'fragile'));
   const rooms = (stage as { proto?: { w5?: { rooms?: { rooms: readonly RoomRow[] } } } }).proto?.w5?.rooms?.rooms ?? [];
   const r = (v: number) => Math.round(v);
-  // [ENG-W6TIDE] (a bucket of a running chain goes by the ledge, and the next one comes up under him: no shelf he walks in under, wheels.ts)
-  const buckets = new Set((stage.buckets ?? []).flatMap((c) => c.ids));
   for (const a of P) {
     if (a.type === 'solid' && a.height >= WALL_H) continue;
-    if (buckets.has(a.id)) continue;
     for (const b of P) {
       const step = b.y - a.y;
-      // [ENG-W6TIDE] (nor from the top of a water: he swims there, and comes up against the wood or under it, openWater.ts)
-      if (b === a || isDeck(b) || !(step > STEP_WALK && step <= THIN_STEP.hop)) continue;
+      if (b === a || !(step > STEP_WALK && step <= THIN_STEP.hop)) continue;
       for (const dir of [1, -1] as const) {
         const joint = dir > 0 ? a.x : a.x + a.width;
         if (Math.abs((dir > 0 ? b.x + b.width : b.x) - joint) > SLOT.joint) continue;
@@ -976,7 +956,7 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
   const keys = new WeakMap<Platform, string>();
   const layout = () => {
     pouring = falls.filter((w) => fallPours(w, (id) => (byId.has(id) ? boulderX(id) : undefined)));
-    for (const w of [...(opts.walls ?? []), ...(opts.whole ?? [])]) pouring.push({ id: -1, x: w.x, width: w.width, top: w.top, bottom: w.bottom });
+    for (const w of opts.walls ?? []) pouring.push({ id: -1, x: w.x, width: w.width, top: w.top, bottom: w.bottom });
     plats = [];
     for (const p0 of stage.platforms) {
       // (a hollow's hurt floor, gen2 WorldManifest.hurtFloor, is never stood on: he is set back the moment he touches it)
@@ -1362,27 +1342,13 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
     // Only lianas that chain are nodes; every other liana keeps step 3's ledge -> ledge flight alone. Only on a stage gen2 built (as
     // roofedDrop): a stage the old generator built keeps the walk it is locked with (lockall: 1-6, 2-1, 2-3, 2-4, 2-7, 3-1..3-3, 3-5..3-9
     // and 4-4 hang lianas within a chain's reach, and their pickups and flags, laid on the walk's reach, would move)
-    // A HAND-MADE stage's too (DIRECT-68, 6-8's long curve, 12-23), and there to the left as well: its curve goes back the way he came
-    const lianas = gen2Built || stage.direct ? sized.filter((v) => v.vineType === 'swing_liana') : [];
+    const lianas = gen2Built ? sized.filter((v) => v.vineType === 'swing_liana') : [];
     const chained = new Set<Vine>();
     for (const A of lianas) for (const B of lianas) {
-      if (A === B) continue;
-      const [a, b] = stage.direct && B.x < A.x ? [mirrored(A), mirrored(B)] : [A, B];
-      if (!isChain(a, b) || chainLines(a, b, allowDouble) < 6) continue;
-      // (among storeys: a wall from as high as a let-go can rise, 152 px, down to the lower foot shuts the whole leap between them. A lower one is not looked at)
-      const [l, r] = A.x < B.x ? [A, B] : [B, A], high = Math.min(A.bottomY, B.bottomY) - 152, deep = Math.max(A.bottomY, B.bottomY);
-      if (stage.direct && plats.some((p) => p.type === 'solid' && !p.broken && p.x > l.x && p.x + p.width < r.x && p.y <= high && p.y + p.height >= deep)) continue;
+      if (A === B || !isChain(A, B) || chainLines(A, B, allowDouble) < 6) continue;
       link(vid(A), vid(B));
       chained.add(A).add(B);
       usedSwing.add(A.id).add(B.id);
-      swingEdges++;
-    }
-    // (ENG-W6CLAW: and a liana he lets go of for a marked root's underside, 6 frames of its swing or more)
-    if (stage.clawRoots?.length) for (const v of sized) if (v.vineType === 'swing_liana') for (const dir of [1, -1] as const) for (const [c, lines] of lianaRoots(v, dir, stage.clawRoots, plats, allowGlide)) {
-      if (lines < 6) continue;
-      link(vid(v), c);
-      chained.add(v);
-      usedSwing.add(v.id);
       swingEdges++;
     }
     for (const v of chained) {
@@ -1444,9 +1410,6 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
         link(pid(b), pid(a));
       }
     }
-
-    // (ENG-W6CLAW: the marked roots' undersides, clawReach.ts: rolled to, caught, let go of)
-    if (stage.clawRoots?.length) for (const [a, b] of clawLinks(stage.clawRoots, plats, allowGlide, allowDouble)) link(a, b);
 
     // 3b'. the soldiers' lines over the white (4-4; lineLinks, ENG-44A): each line a node, linked by the hops and swings that reach it
     if (ropesCount) {
@@ -1535,8 +1498,7 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
     for (const l of stage.links ?? []) link(`p${l.from}`, `p${l.to}`);
 
     // 4. walk the graph
-    const begins = opts.from ?? { x: stage.spawnX, y: stage.spawnY };
-    const start = plats.find((p) => begins.x >= ext(p)[0] - 4 && begins.x <= ext(p)[1] + 4 && Math.abs(p.y - begins.y) < 6);
+    const start = plats.find((p) => stage.spawnX >= ext(p)[0] - 4 && stage.spawnX <= ext(p)[1] + 4 && Math.abs(p.y - stage.spawnY) < 6);
     if (!start) return false;
     startKey = pid(start);
     seen = new Set<string>([pid(start)]);
@@ -1665,22 +1627,17 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
     // (in a stage that is not a climb the engine stops him at the shrine: nothing beyond it can be picked up. Beyond is the way he travels
     //  at the end: a stage whose last leg runs LEFT (config.travel 'left', gen2 legs) has its shrine at its left end, ENG-27)
     const ahead = cfg.travel === 'left' ? -1 : 1;
-    // (ENG-W6MUD: a stage that goes UP has no wall at its shrine, stageModes.ts `up`: he goes on both sides of it, whatever its goal)
-    const noWall = cfg.travel === 'up';
-    if (cfg.objectiveType !== 'ascent' && !noWall && stage.exitTotemX > 0 && (c.x - stage.exitTotemX) * ahead > PAST_SHRINE) errors.push(`${c.type} #${c.id} lies past the shrine, where he cannot go`);
-    // (ENG-W6MUD: in the open where it is laid, not at the top of the water it is fetched from)
-    const at = asLaid(c);
-    for (const q of stage.platforms) {
-      if (q.broken || q.type === 'drift' || q.type === 'moving' || isDeck(q)) continue;
-      const p = asLaid(q);
-      if (at.x >= p.x && at.x <= p.x + p.width && at.y > p.y + 2 && at.y < p.y + p.height - 2) {
-        errors.push(`${c.type} #${c.id} at (${Math.round(at.x)}, ${Math.round(at.y)}) is inside platform ${p.id}`);
+    if (cfg.objectiveType !== 'ascent' && stage.exitTotemX > 0 && (c.x - stage.exitTotemX) * ahead > PAST_SHRINE) errors.push(`${c.type} #${c.id} lies past the shrine, where he cannot go`);
+    for (const p of stage.platforms) {
+      if (p.broken || p.type === 'drift' || p.type === 'moving') continue;
+      if (c.x >= p.x && c.x <= p.x + p.width && c.y > p.y + 2 && c.y < p.y + p.height - 2) {
+        errors.push(`${c.type} #${c.id} at (${Math.round(c.x)}, ${Math.round(c.y)}) is inside platform ${p.id}`);
         break;
       }
     }
   }
   {
-    const live = stage.collectibles.filter((c) => c.type !== 'exit_totem').map(asLaid).sort((a, b) => a.x - b.x);
+    const live = stage.collectibles.filter((c) => c.type !== 'exit_totem').sort((a, b) => a.x - b.x);
     for (let i = 0; i < live.length; i++) {
       for (let j = i + 1; j < live.length && live[j].x - live[i].x < PICKUP_APART; j++) {
         if (Math.hypot(live[j].x - live[i].x, live[j].y - live[i].y) < PICKUP_APART) {
@@ -1782,7 +1739,7 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
       const wall = plats.filter((p) => p.type === 'solid' && Math.abs(p.x + p.width - z.x0) < 4 || Math.abs(p.x - z.x1) < 4).length;
       if (wall < 2) errors.push(`${at}: no bank at one end of the mudflat`);
     }
-    if (z.kind === 'dark' && !z.night) { // (`night`: ENG-W6LIGHTS)
+    if (z.kind === 'dark') {
       // every gap in the dark must have fireflies close enough to light it; or, inside a bead room (3-8), the room's bead, lying where
       // it can lie (landed on a ledge where beadCheck lands it, or set down on the room's ground), lights the gap's middle (ENG-38C)
       const solids = plats.filter((p) => p.type === 'solid' && p.x < z.x1 && p.x + p.width > z.x0).sort((a, b) => a.x - b.x);

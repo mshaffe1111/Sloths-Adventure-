@@ -7,7 +7,6 @@
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { rolledOf } from '../rolledSample.ts';
 import '../headlessDom.ts';
 import { doubleAllowed, validateStage } from '../levelCheck.ts';
 import { generateAllLevels } from '../worldsData.ts';
@@ -40,9 +39,7 @@ test('nothing shipped gains the fact: World 1 ships no lessons row, and a stage 
   const M1 = w1World().manifest;
   for (let m = 1; m <= 9; m++) for (const d of ['normal', 'easy'] as const) assert.equal(planBudget(cfgOf(`1-${m}`), M1, d).doubleTaught, undefined, `1-${m} ${d}`);
   // (a world whose row names the double, on stages the old rule counts by itself: World 5's was one until its kit went, 12-23)
-  const ids = rolledOf(['6-2', '6-7', '6-9', '8-2', '8-6', '8-9']);
-  assert.ok(ids.length >= 3, 'three rolled stages to ask');
-  for (const id of ids) assert.equal(planBudget(cfgOf(id), { ...GEN2_STAGES[id].kit().manifest, lessons: { double: '6-1' } }, 'normal').doubleTaught, undefined, id);
+  for (const id of ['6-2', '6-7', '6-9']) assert.equal(planBudget(cfgOf(id), { ...GEN2_STAGES[id].kit().manifest, lessons: { double: '6-1' } }, 'normal').doubleTaught, undefined, id);
 });
 
 test("the lay's link reach reads it: 1-2 with the fact links what 1-6 links, without it a single jump's", () => {

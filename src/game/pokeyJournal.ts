@@ -104,7 +104,7 @@ export const STAGE_LINES: Record<string, string> = {
   '5-9': "I was asked to sit eleven times. I counted, so I wouldn't.",
   '5-10': "Fifty years of her webs, and I walked straight through them. I still didn't eat the cake.",
   // World 6 · Deep Mangrove
-  '6-1': 'A maze of roots over the gray. I took every wrong turn there was, and I took them carefully.',
+  '6-1': 'A maze of roots over black water. I took every wrong turn there was, and I took them carefully.',
   '6-2': 'A spear came up out of the water and looked around. I stayed in the reeds and did my best reed.',
   '6-3': 'Swung root to root all morning. Every time I looked down, the water was already looking up.',
   '6-4': 'Crossed the mudflats before the tide came back. Me, racing the sea. The sea was being generous.',
@@ -316,7 +316,7 @@ export const BEATS: Record<number, Partial<Record<number, string>>> = {
   3: { 1: 'The grotto glows. Something is watching. I watched it back.', 5: 'Dot sang to the glowworms. They lit up. So did she.' },
   4: { 1: 'Mist. Falls. Wings above the clouds. Dot is not afraid of heights. She told me so many times.', 5: 'Dot flew the netting on her own. Nine scratches. She showed me every one.' },
   5: { 1: 'Orchids everywhere. Cobwebs too. The Butler offered cake. I said no.', 5: 'The Queen\'s house is quiet. Too quiet. I like quiet, but not this quiet.' },
-  6: { 1: 'The gray. A spear. A very strict lunch.', 5: "No Dot. I keep turning to tell her things." },
+  6: { 1: 'Black water. A spear. A very strict lunch.', 5: "No Dot. I keep turning to tell her things." },
   7: { 1: 'Ten stone chairs in a ring, and an eleventh with a dent in it.', 5: 'Flicker lights the way. He doesn\'t say much. Neither do I.' },
   8: { 1: 'Fireflies. Moonlight. I dreamt of a petal.', 5: "Dot asked what I'd tell a bird who's a day behind. Next branch." },
   9: { 1: 'Lava rivers. A dragon who is bad at visitors. So am I.', 5: 'Hot. Very hot. Meeca was here. The rocks are still warm.' },

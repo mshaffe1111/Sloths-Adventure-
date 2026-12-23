@@ -12,7 +12,6 @@ import { W6_WATER_FRAMES } from './w6PropsData.ts';
 import { waterRoomSpec } from './gen2/worlds/w6Rooms.ts';
 import { stageSheets } from './stageSheets.ts';
 import { generateAllLevels } from './worldsData.ts';
-import { DIRECT_LEVELS } from './direct/registry.ts';
 
 test("the wheels' frames are their sheets' own (w6PropsData's water room; props-made/w6balt.json)", () => {
   const { ['sluice-wheel']: a } = W6_WATER_FRAMES;
@@ -42,6 +41,5 @@ test("6-7's water room: its sluice lever is drawn as one of the two wheels, the 
 
 test("the wheels' sheets load with 6-7, and with no other stage", () => {
   const withWheels = generateAllLevels().filter((c) => !c.secret && stageSheets(c, { hand: true, paint: true }).includes('w6-wheels')).map((c) => c.id);
-  // (its rolled water room asks for them: laid by hand, 6-7 brings its own wheels, wheels.ts)
-  assert.deepEqual(withWheels.filter((id) => !DIRECT_LEVELS[id]), ['6-7'].filter((id) => !DIRECT_LEVELS[id]));
+  assert.deepEqual(withWheels, ['6-7']);
 });

@@ -6,7 +6,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
-import { rolledOf } from './rolledSample.ts';
 import './headlessDom.ts';
 import { buildProtoStage, HAND_STAGES, type StagePlan } from './protoStage.ts';
 import { generateStage, setLayoutVariant } from './stageGenerator.ts';
@@ -124,10 +123,8 @@ test('Worlds 1 and 6: their stages wear dressing sets, two stages in a row never
     setLayoutVariant(1);
     try { return generateStage({ ...cfg(id), unlocked: true }, 'normal') as unknown as { platforms: unknown; proto?: { dress?: Array<{ n: string }> }; dress?: Array<{ n: string }> }; } finally { setLayoutVariant(null); }
   };
-  // (the second pair was World 5's until all its stages were laid by hand, 12-22: those wear no set. Then World 6's: two in a row that are still rolled; once
-  //  none are, that world's stages wear no set either and there is nothing left to ask of it)
-  const w6 = [1, 2, 3, 4, 5, 6].map((n) => [`6-${n}`, `6-${n + 1}`]).find((p) => rolledOf(p).length === 2);
-  for (const ids of [['1-8', '1-9'], ...(w6 ? [w6] : [])]) {
+  // (the second pair was World 5's until all its stages were laid by hand, 12-22: those wear no set, so the next world's first two)
+  for (const ids of [['1-8', '1-9'], ['6-1', '6-2']]) {
     const looks = ids.map((id) => {
       const st = built(id);
       const ds = st.proto?.dress ?? st.dress ?? [];

@@ -236,7 +236,7 @@ const W5_MID = chapter({ name: MID[5], w: 5, m: 'dusk', cue: 'tender', i: 0.3, b
 const W6 = chapter({ name: C6, w: 6, m: 'day', cue: 'dread', i: 0.3, base: { particles: 'sparkles' } }, [
   N('The roots of the Deep Mangrove stood up out of the water in a maze, and the sun only got in where they let it. The water between them lay flat and gray. Rivers are kind when the Heartbloom is open. This one wasn\'t.', 'P:idle@.3', { p: pan(1.05, 0.5, 0.3, 1.3, 0.5, 0.6, 8) }),
   P('Water that flat has something under it.', 'P:worried@.3 D@.62^.4 B6~@.86<'),
-  N('Out of the gray, a spear rose, slowly. It turned to look at them. Then it sank again.', 'P:worried@.3 D@.62^.4 B6~@.88<', { cue: 'dread', i: 0.4, sting: 'darkness' }),
+  N('Out of the black water, a spear rose, slowly. It turned to look at them. Then it sank again.', 'P:worried@.3 D@.62^.4 B6~@.88<', { cue: 'dread', i: 0.4, sting: 'darkness' }),
   D('Did the water just look at us?', '=', { cue: 'comedy', i: 0.35 }),
   P('Somebody\'s holding it.', 'P:worried@.3 D@.62^.4 B6~@.88<'),
   D('That\'s worse, that\'s so much worse, I\'m fine, I\'ve backed up about nine feet, I\'m going to stay over here and be fine from a distance!', 'P:worried@.3 D:flinch@.78^.36 B6~@.88<'),
@@ -454,7 +454,7 @@ export const WORLD_STORIES: Record<number, WorldStory> = {
   3: { teaser: 'Glowworm threads light the way, and something is watching.', panels: W3 },
   4: { teaser: 'Mist, thundering falls, and wings above the clouds.', panels: [...W4_ACT, ...W4] },
   5: { teaser: 'Orchids bloom, and so do cobwebs.', panels: W5 },
-  6: { teaser: 'The gray, a spear, and a very strict lunch.', panels: W6 },
+  6: { teaser: 'Black water, a spear, and a very strict lunch.', panels: W6 },
   7: { teaser: 'Ten stone chairs in a ring, and an eleventh with a dent in it.', panels: W7 },
   8: { teaser: 'Fireflies, moonlight, and a monarch of the night.', panels: W8 },
   9: { teaser: 'Lava rivers, and a dragon who is bad at visitors.', panels: W9 },
