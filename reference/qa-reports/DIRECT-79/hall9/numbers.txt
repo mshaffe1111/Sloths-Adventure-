@@ -3,8 +3,8 @@ Normal ordinary               home 300/300 31 s, lost 1.2 (none 48), at the five
 Normal child                  home 300/300 46 s, lost 3.3 (none 0), at the five 0.4 0.8 0.5 0.9 0.9, thumb off 71 %, longest 3.1
 Normal never looks            home 0/300 
 Normal only follows the tilt  home 300/300 86 s, lost 10.0 (none 0), at the five 2.0 2.0 2.0 2.0 2.0, thumb off 55 %, longest 4.2
-Easy   sure                   home 300/300 25 s, lost 0.0 (none 295), at the five 0.0 0.0 0.0 0.0 0.0, thumb off 75 %, longest 2.5
-Easy   ordinary               home 300/300 29 s, lost 0.6 (none 133), at the five 0.0 0.1 0.1 0.2 0.2, thumb off 74 %, longest 2.7
-Easy   child                  home 300/300 44 s, lost 2.5 (none 0), at the five 0.3 0.5 0.4 0.6 0.8, thumb off 75 %, longest 3.2
+Easy   sure                   home 300/300 25 s, lost 0.0 (none 300), at the five 0.0 0.0 0.0 0.0 0.0, thumb off 77 %, longest 2.3
+Easy   ordinary               home 300/300 26 s, lost 0.1 (none 261), at the five 0.0 0.0 0.0 0.0 0.0, thumb off 75 %, longest 2.7
+Easy   child                  home 300/300 35 s, lost 1.2 (none 33), at the five 0.1 0.3 0.2 0.3 0.3, thumb off 74 %, longest 2.9
 Easy   never looks            home 0/300 
-Easy   only follows the tilt  home 300/300 67 s, lost 7.0 (none 0), at the five 1.0 2.0 2.0 1.0 1.0, thumb off 56 %, longest 5.1
+Easy   only follows the tilt  home 300/300 45 s, lost 5.0 (none 0), at the five 1.0 1.0 1.0 1.0 1.0, thumb off 71 %, longest 5.0

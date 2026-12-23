@@ -3,6 +3,7 @@
 //   drawFace({ x, y, tilt, left, right, open })   the great face; its flat top is the floor they stand on (y = the top's middle). tilt in radians, + = right end down.
 //                                                 left, right 0..1: how deep that side frowns (the heavy side). open 0..1: the eyes, at the very end
 //   drawPart(name, x, y, glow)                    foot, knee, belt, chest, hand: middle of its top. Each lies across the whole of him
+//   drawWords(y, v)                               GOOD., and then the whole sentence on the wall. v = seconds since his eyes stand open
 //   drawTips(side, y, v)                          his fingertips in the wall, a breath before he shoves: v 0..1. side -1 left, 1 right
 const G='#4a5361',GD='#2a2f39',GL='#69e0d2',GOLD='#ffd98a',HALL=660,FACE={w:460,h:236},STACK=[['foot',64],['knee',84],['belt',54],['chest',150]];
 const PARTH={foot:64,knee:84,belt:54,chest:150,hand:58};
@@ -16,13 +17,20 @@ function drawFace(o){const w=FACE.w,h=FACE.h;x.save();x.translate(o.x,o.y);x.rot
   rr(-26,104,52,66,14,'#566071',GD);const m=o.open||0;if(m<.06)rr(-74,192,148,12,8,GD);else{x.strokeStyle=GD;x.lineWidth=13;x.lineCap='round';x.beginPath();x.moveTo(-78,192);x.quadraticCurveTo(0,192+34*m,78,192);x.stroke()}
   // moss, and the rune he has everywhere
   for(const[a,b]of[[-206,2],[-150,1],[176,2]])el(a,b,24,7,'#6f8f4a');x.restore()}
-function drawPart(n,a,b,g=0){x.save();x.translate(a,b);const w=n==='chest'?420:n==='belt'?330:n==='knee'?400:n==='foot'?440:250,h=PARTH[n];
+// the hands come in FOLDED, one closed piece, and only open to his two sides as they drop (g going from 1 to 0): spread 0 folded, 1 at his sides
+function drawPart(n,a,b,g=0,spread=n==='hand'&&g?ez(cl((1-g)*1.25)):0){x.save();x.translate(a,b);const w=n==='chest'?420:n==='belt'?330:n==='knee'?400:n==='foot'?440:250,h=PARTH[n];
   if(n==='foot'){for(const d of[-1,1]){rr(d*122-98,0,196,h,20,G,GD);for(let i=0;i<4;i++)rr(d*122-90+i*46,h-28,42,28,10,'#5a6474',GD)}}
   else if(n==='knee'){for(const d of[-1,1]){rr(d*108-92,0,184,h,40,G,GD);el(d*108,h*.5,38,30,'#5a6474',GD)}}
   else if(n==='belt'){rr(-w/2,0,w,h,14,'#3d4552',GD);rr(-34,-4,68,h+8,10,'#5a6474',GD);ln([[-14,14],[0,h-14],[14,14]],6,GL)}
   else if(n==='chest'){rr(-w/2,0,w,h,46,G,GD);for(const d of[-1,1])el(d*(w/2-10),44,48,48,'#5a6474',GD);x.strokeStyle=GL;x.lineWidth=7;x.beginPath();x.arc(0,74,30,.6,5.7);x.stroke();ln([[0,74],[0,104]],7,GL)}
-  else{for(const d of[-1,1]){rr(d*224-46,0,92,h,18,'#5a6474',GD);for(let i=0;i<4;i++)rr(d*224-44+i*22.5,h-24,20,34,9,'#6a7585',GD)}}
-  if(g)al(g*.8,()=>{x.strokeStyle=GOLD;x.lineWidth=5;x.beginPath();x.moveTo(-w/2+10,3);x.lineTo(w/2-10,3);x.stroke()});x.restore()}
+  else if(spread<.03){for(const d of[-1,1]){rr(d<0?-125:5,4,120,h-4,18,'#5a6474',GD)}for(let i=0;i<6;i++){const o=i%2;rr(-57+i*19,o?-2:4,22,h+2,10,o?'#6a7585':'#758194',GD)}}
+  else{const e=mix(62,224,spread);for(const d of[-1,1]){rr(d*e-46,0,92,h,18,'#5a6474',GD);for(let i=0;i<4;i++)rr(d*e-44+i*22.5,h-24,20,34,9,'#6a7585',GD)}}
+  if(g&&spread<.03)al(g*.8,()=>{x.strokeStyle=GOLD;x.lineWidth=5;x.beginPath();x.moveTo(-w/2+10,3);x.lineTo(w/2-10,3);x.stroke()});x.restore()}
 function drawTips(d,y,v){if(v<=0)return;const a=d<0?0:HALL;for(let i=0;i<4;i++){const o=6+26*v+(i%2)*4;rr(d<0?a-20:a-o,y+i*19,20+o,16,8,'#6a7585',GD);al(.5+.5*Math.sin(T0*9),()=>el(a-d*(o-7),y+i*19+8,4,4,GOLD))}}
 // him whole, sitting: feet on the floor at y = F, the face on top of the chest. Returns the y of the face's top
-function drawWhole(F,o={}){let y=F;const at={};for(const[n,h]of STACK){y-=h-6;at[n]=y}for(const[n]of[...STACK].reverse())if(!o.only||o.only.includes(n))drawPart(n,HALL/2,at[n],0);if(!o.only||o.only.includes('hand'))drawPart('hand',HALL/2,at.belt+6);return{top:y-FACE.h+8,at}}
+function drawWhole(F,o={}){let y=F;const at={};for(const[n,h]of STACK){y-=h-6;at[n]=y}for(const[n]of[...STACK].reverse())if(!o.only||o.only.includes(n))drawPart(n,HALL/2,at[n],0);if(!o.only||o.only.includes('hand'))drawPart('hand',HALL/2,at.belt+6,0,1);return{top:y-FACE.h+8,at}}
+
+// the word he says, over his head, and then all nine along the wall, each a little after the other. y = the face's top; v = seconds since his eyes were open
+function drawWords(y,v){const W=[['MIND','THE','STEP.','THE','FLOOR'],['IS','NOT','VERY','GOOD.']];x.textAlign='left';
+  const big=ez(u(v,0,.5))*(1-ez(u(v,1.5,1.9)));if(big>0)al(big,()=>{x.fillStyle='#fff1b8';x.font='700 54px system-ui,sans-serif';x.textAlign='center';x.fillText('GOOD.',HALL/2,y-150);x.textAlign='left'});
+  if(v>1.7){x.font='700 34px system-ui,sans-serif';let n=0;W.forEach((q,k)=>{const w=q.map(z=>x.measureText(z).width),all=w.reduce((a,b)=>a+b,0)+(q.length-1)*18;let a=HALL/2-all/2;q.forEach((z,i)=>{const on=ez(u(v,1.8+n*.16,2.1+n*.16));n++;al(on,()=>{x.fillStyle='#fff1b8';x.fillText(z,a,y-172+k*44)});a+=w[i]+18})})}}

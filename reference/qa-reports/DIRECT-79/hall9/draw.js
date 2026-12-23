@@ -16,12 +16,12 @@ function draw(){x.setTransform(DPR,0,0,DPR,0,0);T0=s.t;const y=topY(),tilt=ang(s
  const on=a=>y+a*Math.tan(tilt);s.three.forEach((q,i)=>{const o=s.done?ez(u(s.done,3.6+i*.12,4.1+i*.12)):0;moss(X0+q.x,on(q.x),{f:Math.sign(s.x-q.x)||1,go:q.go,fl:!i,up:o,down:s.back>.7?1:0})});
  pokey({x:X0+s.x,y:on(s.x)+s.h,f:s.f||1,go:s.dir&&!s.air,air:s.air});
  if(s.part&&!s.done&&(s.n===0||easy)&&s.part.t<breathOf(s)+4){const a=levelAt(s.n,-PARTS[s.n][1],gripAt(s));petal(X0+a,on(a)-122+Math.sin(s.t*3)*4)}
- if(s.done>2.8)al(ez(u(s.done,2.8,3.3)),()=>{x.fillStyle='#fff1b8';x.font='700 54px system-ui,sans-serif';x.textAlign='center';x.fillText('GOOD.',X0,y-150);x.textAlign='left'});x.restore()}
+ if(s.done>2.6)drawWords(y,s.done-2.6);x.restore()}
 const K={},I={T:new Map(),hop:0};
 addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowUp',' '].includes(e.key)){if(e.target===c)e.preventDefault();if(!e.repeat&&(e.key==='ArrowUp'||e.key===' '))I.hop=1;K[e.key]=1}});addEventListener('keyup',e=>{K[e.key]=0});
 c.addEventListener('pointerdown',e=>{c.setPointerCapture(e.pointerId);I.T.set(e.pointerId,{ox:e.clientX,oy:e.clientY,x:e.clientX,y:e.clientY})});c.addEventListener('pointermove',e=>{const v=I.T.get(e.pointerId);if(!v)return;v.x=e.clientX;v.y=e.clientY;if(v.oy-v.y>34&&!v.h){v.h=1;I.hop=1}});for(const n of['pointerup','pointercancel'])c.addEventListener(n,e=>I.T.delete(e.pointerId));
 function dirNow(){let a=(K.ArrowRight?1:0)-(K.ArrowLeft?1:0);for(const v of I.T.values()){const p=v.x-v.ox;if(Math.abs(p)>12){a=Math.sign(p);if(Math.abs(p)>46)v.ox=v.x-46*a}}return a}
-function tick(dt){const d=s.done?0:dirNow();s.dir=d;if(d)s.f=d;step(s,dt,d,I.hop&&!s.done);I.hop=0;for(const e of s.ev)if(e==='place')fell[s.n-1]=s.t}
+function tick(dt){const d=s.done&&s.done<2.6?0:dirNow();if(s.done)s.x=Math.max(-RB.edge,Math.min(RB.edge,s.x+d*RB.run*dt));s.dir=d;if(d)s.f=d;step(s,dt,d,I.hop&&!s.done);I.hop=0;for(const e of s.ev)if(e==='place')fell[s.n-1]=s.t}
 function again(){s=brow(easy);cam=0;fell=[];gone=null}
 function loop(m){let dt=Math.min(.1,(m-last)/1000||0);last=m;while(dt>0){tick(Math.min(1/60,dt));dt-=1/60}draw();requestAnimationFrame(loop)}
 document.getElementById('b').onclick=()=>{again();c.focus({preventScroll:true})};document.getElementById('e').onclick=e=>{easy=!easy;e.target.textContent='Easy: '+(easy?'on':'off');again();c.focus({preventScroll:true})};size();requestAnimationFrame(loop);
