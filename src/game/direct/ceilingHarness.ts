@@ -1,12 +1,12 @@
 /**
- * CEILINGS THAT STOP HIS HEAD, a gray toy (7-2; ENG-W6LIGHTS; ceilingStone.ts, pieces/ceilingPiece.ts, direct/lay.ts Beat.ceilings): `window.__play('7-86')` or `?fixture=ceiling`, DEV only; in
+ * CEILINGS THAT STOP HIS HEAD, a gray toy (7-2; ENG-W6LIGHTS; ceilingStone.ts, pieces/ceilingPiece.ts, direct/lay.ts Beat.ceilings): `window.__play('7-93')` or `?fixture=ceiling`, DEV only; in
  * no world's list. A toy HARNESS (generalitycheck.ts exempts *Harness.ts): it names its id. DIRECT-52's first two floors and nothing else: he comes in under the wall's left side; over him a
  * face and two plain stones; over that two plain ones and a face; a petal in the far corner of each; and at the top the way out, to the right.
  */
 import type { DirectLayout, Floor, Setting } from './lay.ts';
 import { CEIL } from '../ceilingStone.ts';
 
-export const CEILING_TOY = '7-86';
+export const CEILING_TOY = '7-93';
 export const CEILING_WORDS = { name: 'Knock on the Ceiling', description: 'He hops, and bumps his head.' } as const;
 const F = 1000, X = 560;
 export const CEILING_WALL = { floor: F, x: X, w: 3 * CEIL.w, side: CEIL.w, spawn: 220 } as const;

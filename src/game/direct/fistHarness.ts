@@ -1,5 +1,5 @@
 /**
- * THREE VINES IN THREE STONE FISTS on one toy row (ENG-W6LEAF; fistVine.ts, pieces/fistVinePiece.ts, direct/lay.ts Beat.fists): `window.__play('7-86')` or
+ * THREE VINES IN THREE STONE FISTS on one toy row (ENG-W6LEAF; fistVine.ts, pieces/fistVinePiece.ts, direct/lay.ts Beat.fists): `window.__play('7-73')` or
  * `?fixture=fists`, DEV only; in no world's list. A toy HARNESS (generalitycheck.ts exempts *Harness.ts): it names its id. DIRECT-72/OUTSIDE.md's three,
  * at its own sizes, drawn gray: tread on the toe, hop to the cracked sill (it holds one breath), and the vine comes down there; up, and again.
  *   1  a hop of 110      2  a gap of 150      3  the same, and its fist is slow to wake: it lets go of it all at once
@@ -9,7 +9,7 @@
 import type { DirectLayout, Floor, Setting } from './lay.ts';
 import type { FistVineRow } from '../fistVine.ts';
 
-export const FIST_TOY = '7-86';
+export const FIST_TOY = '7-73';
 const Y = 1240;
 export const FIST_ROW = { height: 1760, floor: Y, spawn: 170, edge: 480, up: 240, hop: 110, gap: 150, crack: 100, side: 50, sill: 130, drop: 210,
   /** the toe's middle this far in from its sill's far edge: the first, and the others (at the middle of a sill of 130 he landed on it off the vine, and it heard him before he meant it) */
