@@ -1,8 +1,8 @@
 # DIRECT-61 REPORT: 6-1 "The Root Maze", the floor breaks
 
-STATE: playable from start to door, both settings. The level is 67d706c93e298ead86f9ebc8bdefd4d0f170b79d on t-direct-61. It holds World 6's join c820d7ff4 (with ba83039a1) and
-ENG-W6BASKET's planks 6b849c3a3.
-EXACT NEXT STEP: the lead's play at 12:45 and his word on the crux (below); ENG-W6A's join of about 12:30; then the long bars once, on one head.
+STATE: accepted by the lead at 4c35331aa (4:02 PM, road and picture; READ-2's yes 4:07 PM). One change since, 63ba8f823381d510cc20877b7a26b0589e22f2a4, see "The short bars": NOT yet seen by the lead or READ-2.
+EXACT NEXT STEP: ENG-W6A's 6 PM base; one merge of it; the short bars again; READ-2 plays it cold. The sections below are in the order they happened: the counts and rough list of the
+morning are history, the last section is how it stands.
 
 ## The level (src/game/direct/level61.ts)
 The floor breaks three times. A SURPRISE: he drops from a ledge onto a plank walk; it sags, he looks at us, all of it goes, and the water is clear. A CHOICE: he sees the clear
@@ -51,7 +51,7 @@ Its row was dropped from game, w6Game, w6Swing and w6SwingRoute; pipeline and wo
 they run again with the suite.
 
 ## Not run, plainly
-The whole suite, the lock, castBots seeds 1 to 40, drawcheck, frame time against 4-3, the lines trace, a play on the built page.
+The whole unit suite on this head (the lead, 3:57 PM: once for all of World 6, on ENG-W6A's joined head), the lines trace, a play on the built page.
 
 ## Learned
 - A long breaking walk needs a drop onto it: a child who hears it creak runs back, and then stands over a hole.
@@ -91,3 +91,19 @@ The whole suite, the lock, castBots seeds 1 to 40, drawcheck, frame time against
   Was the line the reason for the hearts there? The bots, who cannot see a card, lose the same with it and without it (10 falls in 24 kid plays, both ways): so the row was the reason too, and it has two otters now, was four.
 - **The mud pillar** is a mound now: one hop over it, or three scoops through it. The board over it ends before it.
 - Not the level's: the sand cut square at x 21,330 and 21,470 (ENG-STEPFOOT has it), the arch picture's soft purple edge.
+
+## The short bars, on 63ba8f823381d510cc20877b7a26b0589e22f2a4 (4:50 PM)
+- **The bars on 4c35331aa found two real faults of the level, both on Easy, so I changed it after it was accepted:**
+  - 6c's high boards ended over a short ground: a runner cleared the ground and fell in the next gap, three times over. castBots, fake thumb: 12 of 40 kids and 15 of 40 grown-ups lifted on Easy, 1 of 40 grown-ups on Normal. The ground is 360 long now (was 260). Stills `two-roads-end-*.webp`.
+  - Easy's quickest kids came in under two minutes (117.3 s; 12 of 40 by touch). Easy has one stump more in rows 3, 6b and 6c.
+- castBots, seeds 1 to 40, fake and touch, both settings, all five tiers (the expert on Normal alone): **40 of 40 each, 0 lifted**, the quickest 123.4 s (kid, Easy, touch).
+- The lock against ef97eb376, 16 layouts: 101 of 102 stages unchanged, only 6-1 moved. drawcheck 6-1 PASS both shapes. tsc clean. Own test, handMadePace, fallEnds, dotLines 38 of 38. heldcheck and generality PASS.
+- **Frame time: RED, and it is World 6's look, not this level.** Against 4-3 (bar 1.2x), first walk, 1,500 frames upright and 700 sideways, on 4c35331aa: 1.29x upright, 1.37x sideways. Second walk, 700 frames, on 63ba8f823, with World 6's own rolled 6-2 beside it:
+
+| middle ms (95th) | 6-1 | 6-2 | 4-3 |
+|---|---|---|---|
+| upright | 50.3 (87.6) = 1.43x | 55.2 (140.5) = 1.57x | 35.2 (79.1) |
+| sideways | 49.1 (73.1) = 1.33x | 48.2 (102.5) = 1.31x | 36.8 (65.9) |
+
+  What a frame paints upright, in whole screens: the far strips 2.56 in 6-1, 1.37 in 6-2, 1.46 in 4-3; the soil's shading 0.83, 1.19 and 0.34. These are this machine's times, not a phone's.
+- Learned: run castBots with the FAKE thumb as well as touch before calling a level done: the trap showed on the fake one only.
