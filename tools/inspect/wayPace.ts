@@ -24,7 +24,7 @@ export class Doing {
   private way = 0; private moments = 0; private deep = 0; private was = { x: 0, y: 0 };
   step(p: RealPlay['p'], e: Live): boolean {
     const pad = e.input.state, dir = pad.left && !pad.right ? -1 : pad.right && !pad.left ? 1 : 0, wet = !!p.swim?.open, moved = Math.hypot(p.x - this.was.x, p.y - this.was.y);
-    let on = (!wet && (pad.up || pad.down)) || p.punching || p.kicking || p.climbing || !!p.hanging || !!p.isVineSwinging || !!p.dugHold || !!p.sliding || (!wet && !p.grounded);
+    let on = (!wet && (pad.up || pad.down)) || p.punching || p.kicking || p.climbing || !!p.hanging || !!p.isVineSwinging || !!(p as { dugHold?: unknown }).dugHold || !!p.sliding || (!wet && !p.grounded);
     if (dir && dir !== this.way) { on ||= this.way !== 0; this.way = dir; }
     // (in the water his arms go by themselves while the thumb is held: only the thumb's own changes count, down, up and off)
     const deep = !wet ? 0 : pad.down ? 1 : pad.up ? -1 : 0;
