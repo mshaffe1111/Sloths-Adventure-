@@ -308,6 +308,8 @@ export interface GeneratedStage {
   sentries?: import('./sentryMan.ts').SentryRow[];
   /** cracked tiles they are heavy on, a plate for two of them, a door that is a face (heavyHall.ts; direct/lay.ts Beat.heavy, run by pieces/sentryPiece.ts) */
   heavy?: import('./heavyHall.ts').HeavyLaid;
+  /** stones in the floor with a letter in them (slabRow.ts; direct/lay.ts Beat.slabs, run by pieces/slabPiece.ts) */
+  slabs?: import('./slabRow.ts').SlabRow[];
   /** the rolling head he rides (headRoll.ts; direct/lay.ts Beat.heads, run by pieces/headPiece.ts; ENG-W7HEAD) */
   heads?: import('./headRoll.ts').HeadLaid[];
   /** the laid rooms of stones that sleep and roll (roller.ts; direct/lay.ts Beat.rollers, run by pieces/rollerPiece.ts; ENG-W6HERD) */
