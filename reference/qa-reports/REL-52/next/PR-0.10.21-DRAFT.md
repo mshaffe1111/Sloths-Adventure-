@@ -104,6 +104,7 @@ difficulty meter's by ten beats whose pieces are gone), and a report.
 | the test page | `852382d71` | ENG-W5JOIN | 417 files of 480, the largest 9.0 MB of 13; opened in a browser on 5-9, no errors |
 | drawcheck, clipcheck, kbdcheck | `852382d71` | DIRECT-58 | 58 of 58; PASS (83 known); PASS (REPORTED) |
 | paintcheck, 6,514 builds | `852382d71` | ENG-W5JOIN | 0 breaches; it failed only on 173 known entries that are cured, taken off the list in `d9f4d8650` (REPORTED) |
+| what looks like a floor and is none (floorsee, by hand) | `d9f4d8650` | ENG-W5D, 3:34 PM ET | 5-6 and 5-7 read again after a hole in the tool was closed: 0 red. 5-5, 5-8 and 5-9 were searched only for far painting that reads as a floor, not read again in full (REPORTED) |
 | test players, 12 seeds, both settings, all five | `852382d71` | ENG-W5JOIN | 5-5, 5-7, 5-8 108 of 108; 5-6 107 (a child on Normal, x 1,672; by touch nobody needs a lift there); 5-9 107 (room 14, x 9,883: the test player misses a way that is on the screen, ruled by the lead) (REPORTED) |
 | the light of all nine levels, drawn against asked for | `750a77914` | ENG-W5JOIN | the same, all nine upright, 5-5, 5-6, 5-7 and 5-9 sideways (REPORTED) |
 | the store build | `d9f4d8650` | REL-52 | "Store build check passed: dist has no tracking, ads, collector, service worker or outside addresses." (CHECKED) |
