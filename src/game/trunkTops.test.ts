@@ -7,6 +7,7 @@ import './headlessDom.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import { TREES_OF } from './paintedBackdrops.ts';
 import { W5_SEAMS } from './w5SeamData.ts';
 import { layRise, stripTop } from './scenery.ts';
 
@@ -25,7 +26,9 @@ const img = ({ w, h }: { w: number; h: number }) => ({ naturalWidth: w, naturalH
 
 test('a set names the row its painted trunks stand on, and has the picture: one with the other', () => {
   assert.ok(tops.length >= 2);
-  assert.deepEqual(Object.keys(W5_SEAMS).filter((s) => W5_SEAMS[s].mid.rise !== undefined).sort(), tops.sort());
+  // (a set that stands in another's trees, paintedBackdrops.ts TREES_OF, has that one's tops with them: 5-6's)
+  assert.deepEqual([...new Set(Object.keys(W5_SEAMS).filter((s) => W5_SEAMS[s].mid.rise !== undefined).map((s) => TREES_OF[s] ?? s))].sort(), tops.sort());
+  for (const [s, trees] of Object.entries(TREES_OF)) assert.deepEqual(W5_SEAMS[s], W5_SEAMS[trees!], `${s} stands in ${trees}'s trees`);
 });
 
 test('on every phone held upright they reach the top of the view, from their foot up, with no row bare and no picture turned over', () => {
