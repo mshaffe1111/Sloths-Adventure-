@@ -14,6 +14,7 @@
  * Then each is drawn once (a few pixels, 1:1, as atlasLoader.ts warmSheets does), and one more frame is drawn so the creatures on screen
  * bake their clips at the size they are really drawn (creatureAnim.ts).
  */
+import { cutW3Ferns } from './w3Art.ts';
 import { pendingSheets, unwarmedSheets, warmSheets, whenSheetsReady } from './atlasLoader.ts';
 import { drawPaintedCardBoss } from './bossArt.ts';
 import { stampSceneryFits, warmScenery } from './scenery.ts';
@@ -140,6 +141,8 @@ export async function readyBuiltStage(
   for (const c of w5?.carvings ?? []) warmCarving(ctx, c, barkAt(w5!.light, lightPlace(w5!, c.x, c.trunk?.ground ?? c.y)));
   if (w5?.light) warmBoughMoss(stage.platforms as readonly Platform[], w5.light);
   if (keys.includes('bad-water')) warmBadWater(k, ctx);
+  // (the ferns he hides in, cut from their sheet: a sheet drawn once in a level is unpacked again when he gets there: w3Art.ts, REL-51)
+  if (stage.proto?.bushes?.some((b) => b.kind === 'grotto')) cutW3Ferns();
   // (the particles' pieces, each cut from the effects sheet into its own canvas and handed to the graphics now: every stage draws dust and
   // sparks, and drawn from the whole sheet they cost every frame there was one: bossFx.ts warmFxCuts, ENG-SPIRE2 job 1)
   const fx = warmFxCuts(ctx);
