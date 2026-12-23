@@ -20,7 +20,7 @@ def one(p,show=False):
         c+=k
         if k and not on: runs+=1; lst.append((f,txt,st))
         on=k
-        dg+=bool(card and r[11]); wn+=bool(card and r[12])
+        dg+=bool(card and (r[11] or (len(r)>15 and r[15]))); wn+=bool(card and r[12])
         if dot and meet([dot[0]+8,dot[1]+6,dot[2]-8,dot[3]-6],him): dd+=1
     return len(d),cards,c,runs,dd,hops,dg,wn,ft,lst
 if __name__=='__main__':
