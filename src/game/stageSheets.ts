@@ -142,6 +142,7 @@ export const STAGE_DRAWS: Record<string, readonly string[]> = {
   // (5-3 the direct level, direct/level53.ts: no animal that hurts; the feast draws from its own pictures. The old 5-3's spiders are gone)
   // (5-4 the direct level, direct/level54.ts: no animal that hurts; its web draws from World 5's own sheets)
   // (5-5 the direct level, direct/level55.ts: no animal; its pieces draw from World 5's own sheets. The old 5-5's spiders are gone)
+  // (6-1 the direct level, direct/level61.ts: no animal that hurts but what comes up through rings (ringsArt.ts). The old 6-1's frogs are gone)
   '6-8': ['foe:frog', 'foe:tayra'], // Stilt Climb (w6Stages.ts): its animals
   // (5-7 the direct level, direct/level57.ts: no animal; its pieces draw from World 5's own sheets. The old 5-7's spiders are gone)
   // (5-9 the direct level, direct/level59.ts: no animal; its pieces draw from World 5's own sheets)
@@ -278,6 +279,8 @@ export function stageSheets(cfg: Pick<LevelConfig, 'id' | 'worldIndex' | 'object
   if (isGen2Stage(cfg) && cfg.id === '7-3') out.push('chairs');
   // 6-8 Stilt Climb: its rising tide is the painted dirty water, and its ledges and shelves are World 6's pieces (w6StiltArt.ts)
   if (built && cfg.id === '6-8') out.push('bad-water', 'w6-stilt');
+  // (6-1 the direct level, direct/level61.ts: open water he swims in, its roots and the stilts under its boughs)
+  if (built && cfg.id === '6-1') out.push('swim', 'w6-stilt');
   // (a required room's lever drawn in its world's pictures, World 6's sluice wheel: its sheets with the stage, never a pop-in)
   if (isGen2Stage(cfg) && wheelRoom(cfg.id)) out.push('w6-wheels');
   // (a gen2 stage whose sections lay a water wheel, place 'wheel': World 2's painted noria, its buckets and the millrace wall, wheelDraw.ts)

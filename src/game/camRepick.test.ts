@@ -130,7 +130,7 @@ test('the fastest fall, upright and on a climb framing: never further out of the
 
 // The real engine on every vine move the measurer finds from the stage's own vines (no stage data in the engine), three stages of two
 // worlds: the view's jerk (world px a frame, per frame) stays small, and Pokey stays inside the view the whole way.
-for (const [id, seed] of [['1-4', 1], ['1-5', 1], ['6-1', 1]] as const) {
+for (const [id, seed] of [['1-4', 1], ['1-5', 1], ['6-7', 1]] as const) {
   test(`${id}: on every vine move the view starts and stops smoothly and he stays in view`, () => {
     setDifficulty('normal');
     const n = moves(new RealPlay(id, seed)).length;

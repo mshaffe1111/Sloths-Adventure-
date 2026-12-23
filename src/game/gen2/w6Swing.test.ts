@@ -17,7 +17,7 @@ import { W6_SWING_SECTIONS, withW6Swing } from './worlds/w6Swing.ts';
 import { w6Finish, w6Kit } from './worlds/w6.ts';
 
 const SEEDS = Array.from({ length: 20 }, (_, i) => i + 1);
-const STAGES: Array<[string, LevelConfig['objectiveType']]> = [['6-1', 'vine_runner'], ['6-3', 'vine_runner'], ['6-6', 'sprint'], ['6-7', 'vine_runner']];
+const STAGES: Array<[string, LevelConfig['objectiveType']]> = [['6-3', 'vine_runner'], ['6-6', 'sprint'], ['6-7', 'vine_runner']];
 const cache = new Map<string, Gen2Stage>();
 const build = (id: string, a: LevelConfig['objectiveType'], seed: number, difficulty: 'easy' | 'normal') => {
   const k = `${id}:${seed}:${difficulty}`;

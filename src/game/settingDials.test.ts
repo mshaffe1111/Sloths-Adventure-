@@ -160,7 +160,7 @@ test("R-165.258: 8-5 lays its tayra on Easy as on Normal, built as a phone build
   assert.deepEqual(kinds(e), kinds(n), '8-5 Easy keeps every kind Normal lays');
   assert.deepEqual(plan(e), plan(n), "and lays Normal's plan");
 });
-for (const id of ['8-5', '6-1', '7-5', '8-3']) {
+for (const id of ['8-5', '6-3', '7-5', '8-3']) {
   test(`R-165.258: ${id} Easy lays Normal's plan and only Normal's kinds of animal, whatever the caller's dials (layouts 1-2)`, () => {
     const c = cfgOf(id);
     for (const v of [1, 2]) for (const dials of ['easy', 'normal'] as const) {

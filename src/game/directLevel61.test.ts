@@ -1,0 +1,160 @@
+/**
+ * 6-1 "The Root Maze" (direct/level61.ts): the level as laid; the lead's words verbatim, each in one place; THE FLOOR BREAKS three times, in the
+ * order surprise, choice, danger; nobody gets over the walk and nobody sees the clear water before he falls; the crux as the plan tells it;
+ * nothing hangs in the air; Easy never harder; the game's own checks on both settings.
+ */
+import './headlessDom.ts';
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { generateStage } from './stageGenerator.ts';
+import { generateAllLevels } from './worldsData.ts';
+import { stageSpec } from './stagePlan.ts';
+import { STAGE_LINES } from './pokeyJournal.ts';
+import { STAGE_CLUES } from '../components/stageClue.ts';
+import { DOT_LINES } from './dotLinesData.ts';
+import { layDirect, type Beat, type DirectLayout, type Setting } from './direct/lay.ts';
+import { EASE, LEVEL_61, LINE_IDS_61, LINES_61, MARKS_61, SEA, WALK } from './direct/level61.ts';
+import { validateStage } from './levelCheck.ts';
+import { withGoals } from './goals.ts';
+import { pickupCheck } from './petalPass.ts';
+import { setDifficulty } from './difficulty.ts';
+import { RealPlay } from './realPlay.ts';
+import { PORTRAIT_VIEW_W } from './cameraFollow.ts';
+import { DOUBLE_RISE } from './physics.ts';
+import { RINGS_SEEN, ringsTimes, SEE } from './ringsUp.ts';
+
+const SETTINGS: Setting[] = ['normal', 'easy'];
+const cfg = () => ({ ...generateAllLevels().find((l) => l.id === '6-1')!, unlocked: true });
+const L = (s: Setting): DirectLayout => LEVEL_61.layouts[0][s];
+const all = <K extends keyof Beat>(s: Setting, k: K) => L(s).beats.flatMap((b) => (b[k] as unknown[] | undefined) ?? []) as NonNullable<Beat[K]> extends Array<infer T> ? T[] : never;
+const played = <T>(s: Setting, f: () => T): T => { setDifficulty(s); try { return f(); } finally { setDifficulty('normal'); } };
+
+const WORDS = {
+  bell: "That's a lunch bell. Why is that a lunch bell.", gray: "Can't see the bottom? Somebody's in it.", rings: "Rings first. Then otter. Rings first. I'm learning.",
+  swim: 'Hold your thumb the way you want to swim.', dive: 'Slide down to dive. Let go and you float up.', good: "Oh. I'm good at this.", leap: 'Flick up to leap right out!',
+  sat: "He's embarrassed. Don't look at him.", mud: "I could see the bottom. I can't see the bottom. Out! Out!", feet: "Still nine feet. They're just closer feet now.",
+} as const;
+
+test('its row, journal and clue as the lead gave them; the words verbatim, each held in one place, in order; the otter who sat keeps his line until he is there', () => {
+  assert.deepEqual([stageSpec(6, 1)?.type, stageSpec(6, 1)?.name, stageSpec(6, 1)?.desc], ['sprint', 'The Root Maze', "Swim where it's clear. Hop where it's gray."]);
+  assert.equal(STAGE_LINES['6-1'], 'A maze of roots over black water. I took every wrong turn there was, and I took them carefully.');
+  assert.equal(STAGE_CLUES['6-1'].title, 'Flat Water');
+  for (const k of Object.keys(WORDS) as Array<keyof typeof WORDS>) {
+    assert.deepEqual(DOT_LINES.filter((r) => r[1] === '6-1' && r[5] === WORDS[k]).map((r) => r[0]), [LINE_IDS_61[k]], WORDS[k]);
+    assert.equal(LINES_61[k], WORDS[k]);
+  }
+  for (const s of SETTINGS) {
+    assert.deepEqual(all(s, 'says').map((q) => [q.text, q.story ?? null, q.on ?? q.does ?? null]), [
+      [WORDS.bell, 'Dot', null], [WORDS.rings, 'Dot', RINGS_SEEN], [WORDS.gray, null, null], [WORDS.swim, null, 'swim'], [WORDS.dive, null, 'dive'], [WORDS.good, 'Pokey', null], [WORDS.leap, null, 'leap'], [WORDS.mud, 'Dot', null], [WORDS.feet, 'Dot', null]]);
+    assert.equal(JSON.stringify(generateStage(cfg(), s)), JSON.stringify(layDirect(cfg(), L(s), s)), `${s}: the loader changed what the file placed`);
+  }
+});
+
+test('the boards three times: over nothing he can see, over clear water he can see, over gray; and on Easy the last of them holds', () => {
+  for (const s of SETTINGS) {
+    const B = all(s, 'floors').filter((f) => f.crumble), M = MARKS_61[s];
+    assert.equal(B.length, s === 'easy' ? 2 : 3);
+    const wet = (x: number) => all(s, 'water').find((w) => x > w.x0 && x < w.x1)!.kind;
+    assert.deepEqual(B.map((f) => wet((f.x0 + f.x1) / 2)), ['clear', 'clear', 'gray'].slice(0, B.length));
+    assert.deepEqual([B[0].x0, B[0].x1], M.walk);
+    if (s === 'normal') assert.deepEqual([B[2].x0, B[2].x1], [M.crux.roots[4].x0, M.crux.roots[4].x1], 'the fifth stump');
+    assert.ok(B.every((f) => f.crumbleAfter === undefined), 'one time for all of them: he learned it at the first');
+  }
+});
+
+test('THE FLOOR BREAKS: the ledge he drops from is out of any jump back, the gate out of any jump on, and upright nothing of the clear water shows from the boards', () => {
+  assert.ok(WALK.ledge - WALK.up > DOUBLE_RISE + 5, 'no way back up');
+  assert.ok(WALK.gate.top - WALK.ledge > DOUBLE_RISE + 26, 'no way over');
+  // (the view upright: PORTRAIT_VIEW_W wide on 390 x 844, his feet 55% down it: cameraFollow.ts FRAME.feetAt)
+  assert.ok(WALK.up > PORTRAIT_VIEW_W * (844 / 390) * 0.45 + 20, 'the water is under the picture');
+  for (const s of SETTINGS) {
+    const M = MARKS_61[s], F = all(s, 'floors'), gray = all(s, 'water').filter((w) => w.kind === 'gray' && w.x0 < M.walk[0]);
+    assert.ok(gray.length >= 5, `${s}: gray before the boards`);
+    // (the clear water of the first seconds is knee deep, and far behind him: he never swims before the fall, so his surprise is whole)
+    for (const w of all(s, 'water').filter((w) => w.kind === 'clear' && w.x0 < M.walk[0])) assert.ok(w.bed - w.y <= 60 && F.some((f) => f.x0 <= w.x0 && f.x1 >= w.x1 && f.y === SEA + 40) && w.x1 < M.walk[0] - 3500, `${s}: the clear water at ${w.x0}`);
+    assert.ok(all(s, 'water').reduce((a, w) => (w.x0 < a.x0 ? w : a)).kind === 'clear', `${s}: clear is the first water he meets`);
+    assert.ok(F.some((f) => f.x1 === M.walk[0] && SEA - f.y === WALK.ledge), `${s}: the ledge ends where the boards begin`);
+    // (his first two seconds in it are his alone: from under the gate at a swim, 300 px a second)
+    const first = Math.min(...all(s, 'water').find((w) => w.kind === 'clear' && w.x0 === M.walk[0])!.petals!.map((q) => q[0]));
+    assert.ok(first - M.walk[1] > 300, `${s}: the first petal is ${first - M.walk[1]} px past the boards`);
+  }
+});
+
+test('flown: every thumb ends in the clear water, those that run back from the creak too', () => {
+  let seed = 11;
+  const rnd = () => ((seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648);
+  for (const s of SETTINGS) played(s, () => {
+    const [W0] = MARKS_61[s].walk;
+    for (let n = 0; n < 40; n++) {
+      const sim = new RealPlay('6-1', 1), back = n % 3 === 0;
+      sim.safe = false;
+      sim.stand(W0 - 120, SEA - WALK.ledge);
+      let hold = 0, next = 4 + Math.floor(rnd() * 40), wet = false, on = false;
+      for (let i = 0; i < 260 && !wet; i++) {
+        const press = i === next;
+        if (press) { hold = 4 + Math.floor(rnd() * 50); next = i + 6 + Math.floor(rnd() * 50); }
+        on ||= sim.p.grounded && sim.p.x > W0 && sim.p.y > SEA - WALK.up - 2;
+        sim.frame({ right: !(back && on), left: back && on, press, jump: hold-- > 0 });
+        wet = !!sim.p.swim || (sim.p.grounded && sim.p.y > SEA + 10);
+      }
+      assert.ok(wet, `${s}, thumb ${n}: at ${Math.round(sim.p.x)}, ${Math.round(SEA - sim.p.y)} over the water`);
+      assert.equal(sim.p.hp, sim.p.maxHp, 'and it costs him nothing');
+    }
+  });
+});
+
+test('the crux: a flag right before it, six stumps, one otter past the second and one past the fifth, turn about; each read from the stump before it upright; time to hop 5 and be gone', () => {
+  for (const s of SETTINGS) {
+    const C = MARKS_61[s].crux, row = all(s, 'rings').at(-1)!, places = [row.at].flat() as number[];
+    assert.equal(C.roots.length, 6);
+    assert.deepEqual(places, s === 'easy' ? [C.gaps[2]] : [C.gaps[2], C.gaps[5]]);
+    assert.ok(all(s, 'flags').some((f) => f.x === C.flag && C.roots[0].x0 - f.x < 285 * 2), 'under two seconds from the flag');
+    assert.ok(C.flag / L(s).width > 0.66, 'in the last third');
+    if (s === 'normal') {
+      const t = ringsTimes(row, false), hop = C.gaps[5] + 60 - (C.roots[3].x1 - 40), stand = (C.roots[3].x0 + C.roots[3].x1) / 2;
+      assert.ok(C.gaps[5] - stand < PORTRAIT_VIEW_W * 0.75, `from 4 he sees the water past 5 (${C.gaps[5] - stand} px)`);
+      assert.ok(t.every - t.up > hop / 285 + 0.6, `from the moment it is gone he has ${(t.every - t.up).toFixed(1)} s for a way of ${(hop / 285).toFixed(1)} s`);
+      assert.ok(Math.abs(C.gaps[2] - C.roots[1].x1) < SEE, 'and the first starts by the time he stands on 2');
+    }
+  }
+});
+
+test('nothing hangs in the air: every high bough stands on stilts that reach the earth or the water under it, the boards on none', () => {
+  for (const s of SETTINGS) {
+    const F = all(s, 'floors'), posts = all(s, 'water').flatMap((w) => w.dress ?? []).filter((d) => d.n === 'stilt');
+    for (const f of F.filter((q) => q.thin === 24)) {
+      const own = posts.filter((d) => d.x > f.x0 && d.x < f.x1 && Math.abs(d.b - f.y - 14) < 1);
+      if (f.crumble) { assert.equal(own.length, 0, `the boards at ${f.x0}`); continue; }
+      assert.ok(own.length >= 2, `${s}: the bough at ${f.x0} has ${own.length} stilts`);
+      for (const d of own) assert.ok(d.foot! >= SEA || F.some((q) => !q.thin && d.x > q.x0 - 11 && d.x < q.x1 + 11 && Math.abs(q.y + 6 - d.foot!) < 1), `${s}: the stilt at ${d.x} ends at ${SEA - d.foot!}`);
+    }
+  }
+});
+
+test('Easy is never harder in any number: narrower gaps, wider stumps, no more otters, a heart by every flag; nothing removed that tells the idea', () => {
+  const [n, e] = [EASE.normal, EASE.easy];
+  assert.ok(e.g < n.g && e.stump > n.stump && e.crux.g < n.crux.g && e.crux.w > n.crux.w && e.mud < n.mud);
+  assert.deepEqual(L('easy').beats.map((b) => b.name), L('normal').beats.map((b) => b.name));
+  assert.equal(all('easy', 'rings').length, all('normal', 'rings').length);
+  assert.ok(all('easy', 'hearts').length >= all('easy', 'flags').length);
+});
+
+test('flags: about every 1,500 px, none more than 2,300 apart outside the clear pools, on wood or earth', () => {
+  for (const s of SETTINGS) {
+    const flags = all(s, 'flags').map((f) => f.x), pools = MARKS_61[s].pools, xs = [L(s).spawn.x, ...flags, L(s).exit.x];
+    for (let i = 1; i < xs.length; i++) {
+      const swum = pools.reduce((a, [p, q]) => a + Math.max(0, Math.min(q, xs[i]) - Math.max(p, xs[i - 1])), 0);
+      assert.ok(xs[i] - xs[i - 1] - swum <= 2300, `${s}: ${xs[i - 1]} to ${xs[i]}`);
+    }
+  }
+});
+
+test("the game's own checks on both settings: no error, every petal and heart reached", () => {
+  for (const s of SETTINGS) played(s, () => {
+    const st = withGoals(generateStage(cfg(), s));
+    const r = validateStage(st as never) as { errors?: string[] };
+    assert.deepEqual(r.errors ?? [], [], s);
+    const miss = pickupCheck(st as never) as unknown;
+    assert.deepEqual(Array.isArray(miss) ? miss : (miss as { errors?: unknown[] }).errors ?? [], [], `${s}: petals`);
+  });
+});

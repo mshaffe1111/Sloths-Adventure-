@@ -65,7 +65,7 @@ test("the brick on a real World 3 row, EVERY roll (1-40, both settings): 3-1's d
 }));
 
 test("the lay leaves every other stage as it was: a stage with no glowworm dark (World 1's, World 6's firefly dark) builds with no glowworm counter in its gen2 extras (lockall moved 37 stages' proto.gen2 when glowFlags wrote it everywhere)", () => {
-  for (const id of ['1-1', '6-1']) for (const seed of [1, 2]) {
+  for (const id of ['1-1', '6-3']) for (const seed of [1, 2]) {
     setLayoutVariant(seed);
     let st;
     try { st = generateStage({ ...generateAllLevels().find((c) => c.id === id && !c.secret)!, unlocked: true }, 'normal'); } finally { setLayoutVariant(null); }
