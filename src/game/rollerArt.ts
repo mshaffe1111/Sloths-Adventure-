@@ -1,0 +1,98 @@
+/**
+ * rollerArt — the look of the stones that sleep (roller.ts), code-drawn and gray: the toy's look, until their paint. Everything that can be pushed has a
+ * face, fast asleep; plain stone never budges, so a child sees from the door what will move. The body turns as it rolls, its face with it, and when it lies
+ * still the face comes upright again by itself. A shut eye is a line, an open one a round hole with light in it (faceArt.ts). Flat fills, nothing made a frame.
+ */
+import type { RollerLook } from './roller.ts';
+
+const INK = '#26262b', EDGE = '#5b5b63', BODY = '#a6a6ae', TOP = '#c9c9cf', RAISED = '#bcbcc4', LIGHT = '#fffbe8';
+
+function eye(ctx: CanvasRenderingContext2D, x: number, y: number, r: number, open: number, gx: number, gy: number, laugh: number) {
+  ctx.strokeStyle = INK; ctx.lineWidth = Math.max(2.5, r * 0.3); ctx.lineCap = 'round';
+  if (laugh > 0.8 || open <= 0.04) {
+    // (asleep, a line that hangs; laughing, one that lifts)
+    ctx.beginPath(); ctx.moveTo(x - r, y); ctx.quadraticCurveTo(x, y + (laugh > 0.8 ? -r * 1.1 : r * 0.55), x + r, y); ctx.stroke();
+    return;
+  }
+  ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = LIGHT; ctx.beginPath(); ctx.arc(x, y, r * 0.74, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(x + gx * r * 0.36, y + gy * r * 0.36, r * 0.36, 0, Math.PI * 2); ctx.fill();
+  if (open < 0.98) {
+    const h = 2 * r * (1 - open);
+    ctx.fillStyle = RAISED; ctx.fillRect(x - r - 1, y - r - 1, 2 * r + 2, h * 0.75 + 1);
+    ctx.fillStyle = INK; ctx.fillRect(x - r - 1, y - r + h * 0.75 - 2, 2 * r + 2, 2.5);
+  }
+}
+
+/** a square with round corners, its middle at 0,0 */
+function block(ctx: CanvasRenderingContext2D, half: number, corner: number) {
+  ctx.beginPath(); ctx.moveTo(-half + corner, -half);
+  ctx.arcTo(half, -half, half, half, corner); ctx.arcTo(half, half, -half, half, corner); ctx.arcTo(-half, half, -half, -half, corner); ctx.arcTo(-half, -half, half, -half, corner);
+  ctx.closePath();
+}
+
+/** how far a square with round corners (its half, its corner) stands over its own half height, turned by `a`: what it rides up as it tumbles over a corner */
+const rides = (half: number, corner: number, a: number): number => { const q = Math.abs(a % (Math.PI / 2)), k = half - corner; return k * (Math.cos(q) + Math.sin(q)) + corner - half; };
+
+/**
+ * one roller: its box's left side and top, its size; `turn`: how far its body has rolled (radians), `face`: how far its face is off upright; `him`: where its
+ * eye looks; `lit`: the little one, a ball; the others tumble, square with round corners
+ */
+export function drawRoller(ctx: CanvasRenderingContext2D, x: number, y: number, size: number, little: boolean, look: RollerLook, turn: number, face: number, side: 1 | -1, him: { x: number; y: number }) {
+  const half = size / 2, corner = little ? half : size * 0.3, cx = x + half, foot = y + size, up = little ? 0 : rides(half, corner, turn), jig = look.laugh > 0.8 ? -Math.abs(look.rock) * 60 : 0;
+  // (rocking: over its lower edge on the side he leans it to)
+  const px = little ? 0 : Math.sign(look.rock) * (half - corner);
+  ctx.save();
+  ctx.translate(cx + px, foot + jig);
+  ctx.rotate(little ? look.rock * 1.6 : look.rock);
+  ctx.translate(-px, -half - up);
+  ctx.save();
+  ctx.rotate(turn);
+  block(ctx, half, corner); ctx.fillStyle = BODY; ctx.fill();
+  ctx.save(); ctx.clip();
+  // (carved lines that turn with it: how he sees that it rolls)
+  ctx.strokeStyle = EDGE; ctx.lineWidth = 2;
+  for (const q of [-1, 1]) { ctx.beginPath(); ctx.arc(q * half * 1.25, 0, half * 0.62, 0, Math.PI * 2); ctx.stroke(); }
+  ctx.fillStyle = TOP; ctx.fillRect(-half, -half, size, little ? 5 : 6);
+  ctx.restore();
+  block(ctx, half - 1.5, Math.max(1, corner - 1.5)); ctx.strokeStyle = INK; ctx.lineWidth = 3; ctx.stroke();
+  ctx.restore();
+  ctx.rotate(face);
+  const k = size / 80, r = 9.5 * k * (little ? 1.15 : 1), ex = 17 * k, ey = -5 * k, s = look.swell;
+  ctx.fillStyle = RAISED;
+  for (const d of [-1, 1]) { ctx.beginPath(); ctx.ellipse(d * 24 * k, 13 * k, (7 + 2 * s) * k, (5 + 2 * s) * k, 0, 0, Math.PI * 2); ctx.fill(); }
+  // (one eye, the one on his side, opens; it looks at him, then up and away: it thinks)
+  const gx0 = him.x - cx, gy0 = him.y - (y + half), far = Math.max(1, Math.hypot(gx0, gy0)), gx = (gx0 / far) * look.at + side * -0.5 * (1 - look.at), gy = (gy0 / far) * look.at - 0.9 * (1 - look.at);
+  for (const d of [-1, 1] as const) {
+    const open = d === side ? look.near : look.far;
+    ctx.fillStyle = TOP; ctx.fillRect(d * ex - r - 2 * k, ey - r - (6 + 4 * open + 2 * s) * k, 2 * r + 4 * k, 4 * k);
+    eye(ctx, d * ex, ey, r, open, gx, gy, look.laugh);
+  }
+  ctx.fillStyle = INK; ctx.strokeStyle = INK; ctx.lineWidth = 3 * k;
+  if (look.laugh > 0) { ctx.beginPath(); ctx.arc(0, 14 * k, 9 * k, 0, Math.PI); ctx.closePath(); ctx.fill(); }
+  else { ctx.beginPath(); ctx.ellipse(0, 18 * k, (7 - 2.5 * s) * k, (1.4 + 1.8 * s) * k, 0, 0, Math.PI * 2); ctx.fill(); }
+  ctx.restore();
+}
+
+/** puffs behind his feet as they slip, `u` 0..1 through a shove */
+export function drawSlip(ctx: CanvasRenderingContext2D, x: number, floor: number, back: 1 | -1, u: number) {
+  ctx.fillStyle = '#8e8e97';
+  const was = ctx.globalAlpha;
+  for (let i = 0; i < 3; i++) {
+    ctx.globalAlpha = was * (1 - u);
+    ctx.beginPath(); ctx.arc(x + back * (4 + (18 + 12 * i) * u), floor - 4 - (8 + 5 * i) * u, 4 + (4 + i) * u, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.globalAlpha = was;
+}
+
+/** the little one's hollow: a dish carved round, worn smooth; and the wall that goes down */
+export function drawHollow(ctx: CanvasRenderingContext2D, x: number, floor: number, half: number) {
+  ctx.fillStyle = EDGE; ctx.fillRect(x - half - 26, floor, 2 * half + 52, 40);
+  ctx.fillStyle = TOP; ctx.fillRect(x - half - 26, floor, 26, 7); ctx.fillRect(x + half, floor, 26, 7);
+  ctx.fillStyle = '#d9d9de'; ctx.beginPath(); ctx.arc(x, floor + 12 - half, half + 3, 0.05, Math.PI - 0.05); ctx.closePath(); ctx.save(); ctx.clip(); ctx.fillRect(x - half - 4, floor - 1, 2 * half + 8, 16); ctx.restore();
+}
+export function drawGate(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, foot: number) {
+  if (foot - y < 2) return;
+  ctx.fillStyle = EDGE; ctx.fillRect(x, y, w, foot - y);
+  ctx.fillStyle = '#74747c'; ctx.fillRect(x + 3, y + 3, w - 6, foot - y - 3);
+}

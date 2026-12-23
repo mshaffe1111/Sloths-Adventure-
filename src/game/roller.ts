@@ -1,0 +1,211 @@
+/**
+ * roller — A STONE THAT SLEEPS, AND ROLLS WHEN HE LEANS ON IT (ENG-W6HERD's hand, World 7's toy; reference/handoffs/briefs-1223/plan-77.txt). He can push, he
+ * can't pull. It thinks once, one breath, before the first push of a ROW; then it rolls for as long as he keeps his shoulder to it. He lets go, it settles, and
+ * the next push is a new row. A level lays a room of them in one row (direct/lay.ts Beat.rollers). Pure: no canvas, no engine. Run by pieces/rollerPiece.ts,
+ * drawn by rollerArt.ts.
+ *
+ *   sleep   its eyes are lines
+ *   think   his shoulder is to it: it rocks under him, further with every shove, and one eye opens and looks at him. Leave it (LEAN.slack s) and it settles back
+ *   roll    it goes, and goes on while he leans. Off a ledge it falls, and does not wake
+ *   no      something stands in its way: it says so at once, it never thinks first and then does nothing
+ *   in      it lies where it was wanted (its hole, or the hollow): for good
+ *   wake, laugh, home   put where he can't get it out again, it wakes, laughs, and trundles back to where the room began. Never a dead end
+ */
+import { breathNow } from './faceStone.ts';
+
+export const LEAN = {
+  /** his shoulder may come off it this long and the row goes on (s): a slipping thumb is no new row, or every slip costs a breath */
+  slack: 0.5,
+  /** rolling: how fast (px/s), how quickly it gets there and how quickly it stops when he lets go (px/s²) */
+  speed: 175, up: 420, stop: 620,
+  gravity: 1700,
+  /** shaking its head (s) */
+  no: 0.45,
+  /** waking, laughing (s); how fast it trundles home (px/s) */
+  wake: 0.5, laugh: 1.3, home: 300,
+  /** the hop it takes over him, if he stands in its way (px) */
+  over: 130,
+  /** rocked right over (0.21 radians) it gives him 9 px */
+  gives: 42,
+  /** he needs this much room beside a stone to put his shoulder to it (px) */
+  room: 46,
+  /** after it falls it rolls on to its bed in this long (s) */
+  bed: 0.4,
+  /** the hollow is this deep (px); the way out opens this long after (s) */
+  hollow: 12, opens: 0.5,
+} as const;
+
+/** the breaths the toy tries, on Normal and on Easy (s): the world's own, a shorter one, a yawn */
+export const LEAN_TRY = { normal: [2, 1.2, 0.6], easy: [2.5, 1.5, 0.8] } as const;
+let tried: { normal: number; easy: number } | null = null;
+/** the breath of a row: the world's one breath (faceStone.ts), unless the toy tries another */
+export const leanBreath = (easy: boolean): number => (tried ? (easy ? tried.easy : tried.normal) : breathNow(easy));
+export function tryLean(i: number | null): void { tried = i === null ? null : { normal: LEAN_TRY.normal[i], easy: LEAN_TRY.easy[i] }; }
+
+/** one stone: its left side's x, the floor it lies on, how wide and high it is (over 50: lower is no wall to him). `little`: the one he brings home */
+export interface RollerStone { id: string; x: number; floor: number; size: number; little?: true; /** its bed further on: once it has fallen on to this floor it lies here, and this is its home from then */ bed?: { x: number; floor: number } }
+export interface RollerRow {
+  /** the way home lies: 1 right, -1 left */
+  way: 1 | -1;
+  stones: RollerStone[];
+  /** holes in the floor, and whose they are: that one fills it and is a floor; another lies in it and has to be let out */
+  holes: ReadonlyArray<{ x0: number; x1: number; top: number; foot: number; of: string }>;
+  /** the hollow the little one belongs in (its middle), and the wall that goes down when it lies there */
+  hollow: { x: number; of: string };
+  gate?: { x: number; w: number; floor: number; h: number };
+}
+export interface RollerLaid extends RollerRow { ids: Record<string, number>; gateId?: number }
+
+export type RollerPhase = 'sleep' | 'think' | 'roll' | 'no' | 'fall' | 'bed' | 'in' | 'wake' | 'laugh' | 'home';
+export interface RollerRun {
+  phase: RollerPhase; t: number;
+  /** left side and top (px), speed along and down */
+  x: number; y: number; v: number; vy: number;
+  dir: 1 | -1;
+  /** seconds his shoulder has been off it */
+  slack: number;
+  /** the breath this row takes (s), and how much of it he has leaned */
+  breath: number;
+  /** how far it has rolled (px, + right): what turns it */
+  rolled: number;
+  home: { x: number; floor: number };
+  /** where a move of its own set out from */
+  from: { x: number; y: number };
+  /** he stands between it and its bed: it hops right over him on the way */
+  over: boolean;
+}
+export type RollerEvent = 'lean' | 'go' | 'let' | 'settle' | 'no' | 'drop' | 'land' | 'in' | 'wake' | 'laugh' | 'home' | null;
+
+export const newRollerRun = (s: RollerStone): RollerRun => ({ phase: 'sleep', t: 0, x: s.x, y: s.floor - s.size, v: 0, vy: 0, dir: 1, slack: 0, breath: 0, rolled: 0, home: { x: s.x, floor: s.floor }, from: { x: s.x, y: 0 }, over: false });
+/** is it there to lean on, stand on and bump into */
+export const solidNow = (r: RollerRun): boolean => r.phase !== 'home';
+
+/** what stands round a stone: the floors under it and the walls beside it (the other stones among them) */
+export interface Around {
+  /** the top of what lies under x, from y down (Infinity: nothing) */
+  under(x: number, y: number): number;
+  /** the nearest wall's side, from the stone's own side at x, this way, for a body between top and foot */
+  wall(x: number, dir: 1 | -1, top: number, foot: number, stones: boolean): number;
+}
+
+/** can it be of any use where it lies: is there room for him behind it, on the side he must lean from, and nothing asleep right in front of it */
+export function stuck(row: RollerRow, s: RollerStone, r: RollerRun, a: Around): boolean {
+  const top = r.y, foot = r.y + s.size, back = row.way > 0 ? r.x : r.x + s.size, front = row.way > 0 ? r.x + s.size : r.x;
+  if (row.holes.some((h) => h.of !== s.id && r.x + s.size / 2 > h.x0 && r.x + s.size / 2 < h.x1 && foot > h.top + 4)) return true;
+  if (Math.abs(back - a.wall(back, -row.way as 1 | -1, top, foot, true)) < LEAN.room) return true;
+  // (another roller right in front of it: neither can be leaned on from this side any more)
+  const plain = a.wall(front, row.way, top, foot, false), any = a.wall(front, row.way, top, foot, true);
+  return Math.abs(any - front) < LEAN.room && Math.abs(any - plain) > 1;
+}
+
+/** one fixed step. `push`: the way his shoulder is to it now, 0 not at all. `clear`: nobody stands where it would lie down again at home; `his`: his x */
+export function stepRoller(row: RollerRow, s: RollerStone, r: RollerRun, dt: number, push: -1 | 0 | 1, breath: number, a: Around, clear: boolean, his = NaN): RollerEvent {
+  let ev: RollerEvent = null;
+  const go = (phase: RollerPhase, e: RollerEvent = null) => { r.phase = phase; r.t = 0; if (e) ev = e; };
+  const side = (d: 1 | -1) => (d > 0 ? r.x + s.size : r.x), space = (d: 1 | -1) => (a.wall(side(d), d, r.y, r.y + s.size, true) - side(d)) * d;
+  /** it lies still now: is it of any use here */
+  const rest = (e: RollerEvent) => { r.v = 0; if (stuck(row, s, r, a)) go('wake', 'wake'); else go('sleep', e); };
+  r.slack = push === r.dir ? 0 : r.slack + dt;
+  // (the breath is the time his shoulder is to it: while his thumb slips it waits for him, and never goes by itself)
+  if (r.phase !== 'think' || r.slack === 0) r.t += dt;
+  if (r.phase === 'sleep') {
+    if (!push) return null;
+    r.dir = push; r.slack = 0;
+    if (space(push) < 1) go('no', 'no');
+    else { r.breath = breath; go('think', 'lean'); }
+  } else if (r.phase === 'no') {
+    // (it has said no: it says it again only to a new shove)
+    if (r.t >= LEAN.no && r.slack > 0.1) go('sleep');
+  } else if (r.phase === 'think') {
+    if (r.slack > LEAN.slack || push === -r.dir) go('sleep', 'let');
+    else if (r.t >= r.breath - dt * 0.01) { r.v = 0; go('roll', 'go'); }
+  } else if (r.phase === 'roll') {
+    r.v = push === r.dir ? Math.min(LEAN.speed, r.v + LEAN.up * dt) : Math.max(0, r.v - LEAN.stop * dt);
+    const d = Math.min(r.v * dt, Math.max(0, space(r.dir))), hollow = row.hollow.of === s.id ? row.hollow.x - s.size / 2 : NaN, was = r.x;
+    r.x += d * r.dir; r.rolled += d * r.dir;
+    if ((was - hollow) * (r.x - hollow) <= 0) { r.x = hollow; r.v = 0; go('in', 'in'); return ev; }
+    const mid = r.x + s.size / 2, foot = r.y + s.size;
+    if (a.under(mid, foot - 4) > foot + 1) { r.vy = 0; go('fall', 'drop'); return ev; }
+    if (space(r.dir) < 0.5) rest('no');
+    else if (r.v <= 0 && r.slack > LEAN.slack) rest('settle');
+  } else if (r.phase === 'fall') {
+    r.vy += LEAN.gravity * dt;
+    const mid = r.x + s.size / 2, hole = row.holes.find((h) => mid > h.x0 && mid < h.x1);
+    // (over a hole it drops in straight, its sides clear of the hole's; off a ledge it sails on)
+    if (hole) r.x += (Math.max(hole.x0 + 1, Math.min(hole.x1 - 1 - s.size, r.x)) - r.x) * Math.min(1, dt * 18);
+    else { const d = Math.max(60, r.v) * dt * r.dir; r.x += d; r.rolled += d; }
+    const floor = a.under(r.x + s.size / 2, r.y + s.size - 4);
+    r.y += r.vy * dt;
+    if (r.y + s.size < floor) return ev;
+    r.y = floor - s.size; r.vy = 0;
+    if (hole && hole.of === s.id) { r.x = (hole.x0 + hole.x1 - s.size) / 2; r.v = 0; go('in', 'in'); }
+    else if (hole) { r.v = 0; go('wake', 'wake'); }
+    else if (s.bed && Math.abs(s.bed.floor - floor) < 1) { r.home = { ...s.bed }; r.from = { x: r.x, y: r.y }; go('bed', 'land'); }
+    else { go('roll', 'land'); r.slack = LEAN.slack; }
+  } else if (r.phase === 'bed') {
+    const u = Math.min(1, r.t / LEAN.bed), x = r.from.x + (r.home.x - r.from.x) * (1 - (1 - u) ** 2);
+    r.rolled += x - r.x; r.x = x;
+    if (u >= 1) { r.v = 0; go('sleep', 'settle'); }
+  } else if (r.phase === 'wake') {
+    if (r.t >= LEAN.wake) go('laugh', 'laugh');
+  } else if (r.phase === 'laugh') {
+    if (r.t >= LEAN.laugh) { r.from = { x: r.x, y: r.y }; r.over = (his - r.x - s.size / 2) * (his - r.home.x - s.size / 2) < 0 || !clear; go('home', 'home'); }
+  } else if (r.phase === 'home') {
+    const y1 = r.home.floor - s.size, far = Math.abs(r.home.x - r.from.x), T = Math.max(0.5, far / LEAN.home), u = Math.min(1, r.t / T), x = r.from.x + (r.home.x - r.from.x) * u;
+    // (up out of the hole in one hop, then along the floor)
+    const lift = Math.min(1, u * 4), hop = r.over ? LEAN.over * Math.sin(u * Math.PI) : r.from.y > y1 + 2 ? 34 * Math.sin(lift * Math.PI) : 0;
+    r.rolled += x - r.x; r.x = x; r.y = r.from.y + (y1 - r.from.y) * lift - hop;
+    if (u >= 1) { r.y = y1; if (clear) go('sleep', 'settle'); }
+  }
+  return ev;
+}
+
+/** how it looks now: each eye's lid (0 a line .. 1 a round hole: the near one, on his side, and the far one), where it looks (at him 1, up and away 0),
+ *  how far it rocks (radians, + the way he leans), how hard it laughs (0..1), and its breath in (0..1) */
+export interface RollerLook { near: number; far: number; at: number; rock: number; laugh: number; swell: number }
+const ease = (u: number): number => { const v = Math.max(0, Math.min(1, u)); return v * v * (3 - 2 * v); };
+export function rollerLook(r: RollerRun): RollerLook {
+  const o: RollerLook = { near: 0, far: 0, at: 1, rock: 0, laugh: 0, swell: 0.5 - 0.5 * Math.cos(r.t * 1.6) };
+  if (r.phase === 'think') {
+    const u = Math.min(1, r.t / r.breath);
+    // (each shove rocks it a little further over, and it comes back a little less: he feels it start to give. The last one takes it)
+    const shove = Math.max(1, Math.round(r.breath / 0.55)), k = u * shove, w = Math.sin((k % 1) * Math.PI);
+    o.rock = r.dir * (0.03 * u + (0.05 + 0.13 * u) * w);
+    // one eye opens and looks at him; it thinks; it thinks better of it
+    o.near = u < 0.72 ? ease(r.t / 0.12) : 1 - ease((u - 0.72) / 0.2);
+    o.at = u < 0.5 ? 1 : 1 - ease((u - 0.5) / 0.12);
+    o.swell = ease(u);
+  } else if (r.phase === 'no') { const u = Math.min(1, r.t / LEAN.no); o.near = o.far = u < 1 ? 0.55 : 0; o.rock = 0.09 * Math.sin(u * Math.PI * 4) * (1 - u); }
+  else if (r.phase === 'wake') { o.near = o.far = ease(r.t / 0.15); o.swell = 1; }
+  else if (r.phase === 'laugh') { o.laugh = 1; o.rock = 0.12 * Math.sin(r.t * 22); }
+  else if (r.phase === 'home') { o.laugh = 0.7; o.near = o.far = 1; }
+  return o;
+}
+
+/** how far it gives under his shoulder as it rocks (px, + right): he goes forward with it, and it shoves him back. In his hands, not only in the picture */
+export const givesNow = (r: RollerRun): number => (r.phase === 'think' ? rollerLook(r).rock * LEAN.gives : 0);
+
+/** what is wrong with a room, in words (none: it may be laid) */
+export function rollerFaults(row: RollerRow, floors: ReadonlyArray<{ x0: number; x1: number; y: number }>): string[] {
+  const out: string[] = [], seen = new Set<string>();
+  const on = (x0: number, x1: number, y: number) => floors.some((f) => Math.abs(f.y - y) < 1 && x0 >= f.x0 - 1 && x1 <= f.x1 + 1);
+  for (const s of row.stones) {
+    const at = `the roller '${s.id}' at x ${s.x}`;
+    if (seen.has(s.id)) out.push(`${at}: two have that name`);
+    seen.add(s.id);
+    if (!(s.size >= 50)) out.push(`${at}: ${s.size} px: under 50 it is no wall to him, he walks through it`);
+    if (!on(s.x, s.x + s.size, s.floor)) out.push(`${at}: no floor laid at y ${s.floor} under the whole of it`);
+    if (s.bed && !on(s.bed.x, s.bed.x + s.size, s.bed.floor)) out.push(`${at}: no floor under its bed at x ${s.bed.x}`);
+    // (its home has room for him behind it, or it wakes and goes home for ever)
+    const h = s.bed ?? s, back = row.way > 0 ? h.x : h.x + s.size;
+    for (const f of floors) { const wall = row.way > 0 ? f.x1 : f.x0; if (f.y < h.floor - 40 && f.y > h.floor - 400 && (back - wall) * row.way >= 0 && (back - wall) * row.way < LEAN.room) out.push(`${at}: no room for him behind it at home (${(back - wall) * row.way} px, he needs ${LEAN.room})`); }
+  }
+  for (const h of row.holes) {
+    const s = row.stones.find((q) => q.id === h.of);
+    if (!s) { out.push(`the hole at x ${h.x0}: no roller '${h.of}'`); continue; }
+    if (h.x1 - h.x0 - s.size < 2 || h.x1 - h.x0 - s.size > 10) out.push(`the hole at x ${h.x0}: ${h.x1 - h.x0} px wide for '${s.id}' (${s.size} px): 2 to 10 more than it`);
+    if (Math.abs(h.foot - h.top - s.size) > 1) out.push(`the hole at x ${h.x0}: ${h.foot - h.top} px deep, '${s.id}' in it would not lie level (${s.size})`);
+  }
+  if (!row.stones.some((s) => s.id === row.hollow.of && s.little)) out.push(`the hollow at x ${row.hollow.x}: '${row.hollow.of}' is not a little one of this room`);
+  return out;
+}

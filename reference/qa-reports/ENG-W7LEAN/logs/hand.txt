@@ -1,0 +1,19 @@
+normal 2.0 s  sure     to the end 40 of 40; 22 s; rows 3.5; let go too soon 0.0; shoulder to a still stone 7.1 s, to a rolling one 6.9 s; laughed at 20; inside a stone 0 frames
+normal 2.0 s  ordinary to the end 40 of 40; 23 s; rows 3.6; let go too soon 0.0; shoulder to a still stone 7.3 s, to a rolling one 6.9 s; laughed at 20; inside a stone 0 frames
+normal 2.0 s  child    to the end 40 of 40; 24 s; rows 3.7; let go too soon 0.0; shoulder to a still stone 7.5 s, to a rolling one 6.9 s; laughed at 20; inside a stone 0 frames
+normal 1.2 s  sure     to the end 40 of 40; 19 s; rows 3.5; let go too soon 0.0; shoulder to a still stone 4.4 s, to a rolling one 6.9 s; laughed at 20; inside a stone 0 frames
+normal 1.2 s  ordinary to the end 40 of 40; 20 s; rows 3.6; let go too soon 0.0; shoulder to a still stone 4.4 s, to a rolling one 6.9 s; laughed at 20; inside a stone 0 frames
+normal 1.2 s  child    to the end 40 of 40; 21 s; rows 3.6; let go too soon 0.0; shoulder to a still stone 4.4 s, to a rolling one 6.9 s; laughed at 20; inside a stone 0 frames
+normal 0.6 s  sure     to the end 40 of 40; 17 s; rows 3.5; let go too soon 0.0; shoulder to a still stone 2.2 s, to a rolling one 6.9 s; laughed at 20; inside a stone 0 frames
+normal 0.6 s  ordinary to the end 40 of 40; 18 s; rows 3.5; let go too soon 0.0; shoulder to a still stone 2.2 s, to a rolling one 6.9 s; laughed at 20; inside a stone 0 frames
+normal 0.6 s  child    to the end 40 of 40; 18 s; rows 3.6; let go too soon 0.1; shoulder to a still stone 2.3 s, to a rolling one 6.9 s; laughed at 20; inside a stone 0 frames
+easy   2.5 s  sure     to the end 40 of 40; 24 s; rows 3.5; let go too soon 0.0; shoulder to a still stone 8.9 s, to a rolling one 6.9 s; laughed at 20; inside a stone 0 frames
+easy   2.5 s  ordinary to the end 40 of 40; 25 s; rows 3.6; let go too soon 0.0; shoulder to a still stone 9.0 s, to a rolling one 6.9 s; laughed at 20; inside a stone 0 frames
+easy   2.5 s  child    to the end 40 of 40; 26 s; rows 3.7; let go too soon 0.0; shoulder to a still stone 9.3 s, to a rolling one 6.9 s; laughed at 20; inside a stone 0 frames
+easy   1.5 s  sure     to the end 40 of 40; 20 s; rows 3.5; let go too soon 0.0; shoulder to a still stone 5.4 s, to a rolling one 6.9 s; laughed at 20; inside a stone 0 frames
+easy   1.5 s  ordinary to the end 40 of 40; 21 s; rows 3.6; let go too soon 0.0; shoulder to a still stone 5.5 s, to a rolling one 6.9 s; laughed at 20; inside a stone 0 frames
+easy   1.5 s  child    to the end 40 of 40; 22 s; rows 3.6; let go too soon 0.0; shoulder to a still stone 5.5 s, to a rolling one 6.9 s; laughed at 20; inside a stone 0 frames
+easy   0.8 s  sure     to the end 40 of 40; 18 s; rows 3.5; let go too soon 0.0; shoulder to a still stone 2.9 s, to a rolling one 6.9 s; laughed at 20; inside a stone 0 frames
+easy   0.8 s  ordinary to the end 40 of 40; 18 s; rows 3.5; let go too soon 0.0; shoulder to a still stone 2.9 s, to a rolling one 6.9 s; laughed at 20; inside a stone 0 frames
+easy   0.8 s  child    to the end 40 of 40; 19 s; rows 3.6; let go too soon 0.0; shoulder to a still stone 3.0 s, to a rolling one 6.9 s; laughed at 20; inside a stone 0 frames
+leanHand: 720 plays, 0 not to the end

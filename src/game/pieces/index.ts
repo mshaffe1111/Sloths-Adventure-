@@ -76,6 +76,7 @@ import { TURN_PIECE } from './turnPiece.ts'; // [ENG-W6TIDE]
 import { LOOK_ALONG_PIECE } from './lookAlongPiece.ts'; // [ENG-W6TIDE]
 import { LOOK_DOWN_PIECE } from './lookDownPiece.ts';
 import { FACE_PIECE } from './facePiece.ts';
+import { ROLLER_PIECE } from './rollerPiece.ts'; // (ENG-W6HERD)
 import { GRAY_PIECE } from './grayPiece.ts';
 import { PICTURE_PIECE } from './picturePiece.ts';
 
@@ -89,6 +90,7 @@ PIECE_KINDS.push(BOARDS_PIECE, LOOK_ALONG_PIECE, TURN_PIECE, TANK_PIECE, TIDE_PI
 PIECE_KINDS.push(FOOTPRINTS_PIECE, MUD_PIECE, DOT_PLACE_PIECE, JACKFRUIT_PIECE, BELL_PIECE); // (ENG-W6MUD: Dot after what he digs and what is a danger this step)
 PIECE_KINDS.unshift(GRAY_PIECE); // (a gray toy's backdrop lies under every other piece: ENG-W7FACE)
 PIECE_KINDS.push(FACE_PIECE, PICTURE_PIECE); // (World 7: ENG-W7FACE)
+PIECE_KINDS.push(ROLLER_PIECE); // (ENG-W6HERD)
 
 /** the stage's pieces: each kind its data lays, in the registry's order */
 export function startPieces(stage: GeneratedStage, host: PieceHost): StagePiece[] {

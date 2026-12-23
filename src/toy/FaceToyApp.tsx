@@ -143,7 +143,8 @@ export default function App() {
   );
 }
 
-const CSS = `
+/** (the lean toy's page wears it too: LeanToyApp.tsx) */
+export const CSS = `
 .ft { position: fixed; inset: 0; overflow: hidden; background: #d9d9de; user-select: none; -webkit-user-select: none; font: 600 15px/1.3 'Outfit', sans-serif; color: #26262b; }
 .ft-canvas { width: 100%; height: 100%; display: block; touch-action: none; }
 .ft button { font: inherit; color: inherit; min-height: 44px; min-width: 44px; border: 2px solid #8e8e97; border-radius: 10px; background: #f1f1f4; padding: 0 10px; }
