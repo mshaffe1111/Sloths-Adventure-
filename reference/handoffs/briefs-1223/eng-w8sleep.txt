@@ -20,11 +20,13 @@ WHAT HE SEES
 THE DREAM HERE IS A STAND-IN. Black, five lights across the dark. NOTHING MOVES until a finger comes down; then the lights join up one after another in about 2 s, and he wakes where he was, with the lights
   as a bridge he can walk on. That is all. No picture frame, no Snake: that is another piece.
 
-THREE BLOOMS, left to right, plain floor, a miss is a soft drop and a step back up. No leaf in this toy. px are my sums: fly them.
-  1. THE GAP. Bloom 60 px from the edge, gap 380. His farthest double jump by the numbers is about 300 (285 a second for about 1.05 s), so it must be needed: sweep it on both settings, off every step he can stand on.
+THREE BLOOMS, left to right, plain floor, a miss is a soft drop and a step back up. HE HAS THE LEAF (changed 12-23, 12:31 PM: he owns it by World 8). px are my sums: fly them.
+  WHY HE MUST SLEEP: the lights are fireflies, and they only sit still for somebody asleep. Awake, they hang loose over the gap and part round him when he jumps at them. w8-deeper.md, "Why he has to be asleep".
+  1. THE GAP. Bloom 60 px from the edge, gap 900, far side level with the near one, never lower. (It said 380: wrong twice. The leaf carries him about 640, and the double jump alone may do 410, because physics.ts says its own
+     reach numbers come out short.) It must be needed: sweep it with the leaf, on both settings, off every step he can stand on. The five lights become five boughs, 150 wide with 25 between.
      The far side is out of view upright, so put one pale light on it that is not.
-  2. THE SAME AGAIN, another gap, 200 px after the bridge. This one measures whether he KNOWS now.
-  3. UP. A wall of 400 px and a bloom at its foot; the lights become a stair. Something is walking to and fro on the floor beside it, harmless: does he still dare to let go?
+  2. THE SAME AGAIN, another gap of 900, 200 px after the bridge. This one measures whether he KNOWS now.
+  3. UP. A wall of 400 px and a bloom at its foot; the lights become a stair. (The leaf only goes out and down, so this one was always sound.) Something is walking to and fro on the floor beside it, harmless: does he still dare to let go?
 
 THE CHILD WHO NEVER LETS GO. Clock from when he is READY with a finger resting. "Resting" is a finger that has not moved him for a second; a finger that moves him starts it again.
   at once   a soft ring under each finger, lifting away and fading, over and over. It never covers him or the bloom.

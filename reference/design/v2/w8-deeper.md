@@ -100,6 +100,40 @@ once he has let go, he can't.
 
 ---
 
+## Why he has to be asleep, when he has a leaf
+*(The hole DIRECT-59 found, 12-23: by World 8 the leaf carries him over 600 px, and I had counted on a double jump of 300.)*
+
+**The answer: the way across is fireflies, and they only sit still for somebody asleep.**
+- **What a child sees, awake.** Out over the drop, a loose cloud of small lights. He jumps at them, and they part round him and close up again behind him. Down he goes, on his leaf, softly, to the ledge below.
+- **Asleep.** They come in, one at a time. They settle in rows, shoulder to shoulder, and the rows are boughs. They hold him. Behind his last foot each one gets up and goes.
+- **A child says:** "They think he's a branch!"
+- **Dot, once, when the way is shut** (draft): "They won't sit for anybody who's awake. I've tried. I talked to them for an hour."
+- **It is already in the story.** World 8 opens with "the fireflies came out to meet him": Flicker, one of their own. They have never come out for Pokey. In 8-4 he carries them in a jar. This is the time they come by themselves.
+
+**Nothing is taken from him.** The leaf works wherever he is awake, and it isn't enough, because of plain size:
+| | He can do, awake | So the way that needs sleep is |
+|---|---|---|
+| Across, to a ledge as high | about 640 with the leaf | **900 px,** and the far ledge never lower than the near one |
+| Across, to a ledge 100 lower | about 850 | not used |
+| Up | under 200. **The leaf only ever goes out and down** | **400 px or more** |
+
+*My sums from `physics.ts` (`reachGlide` 543, 753 when it is 100 lower), with up to 98 added because the file itself says these come out short. Fly them, with the leaf, on both settings.*
+**Asleep, he has no leaf:** it is pulled round him like a blanket. A thumb hops him, and that is all. The moment he wakes it is in his hand.
+
+| Level | How it holds |
+|---|---|
+| 8-1 | He sleepwalks along the rows, and the holes to hop are the holes between them. **When Dot's voice wakes him, the fireflies startle too:** the bough under him flickers for a second and goes, and out comes the leaf, down to the branch below. The leaf saves him; it doesn't replace the walk |
+| 8-2 | The tail he drew is the row they settle in. 900 px, and it goes out behind him, as written |
+| 8-3 | One firefly walk, the same piece |
+| 8-7 | It is **up,** so the leaf was never the way. Bare trunk, and the only shelf is the one he moves in the dream. The puff he learns in 8-5 does lift him, so make each bare stretch 600 until that puff has been measured |
+| 8-5, 8-6 | No blooms and no firefly boughs. The leaf is the whole level. Not touched |
+| 8-9 | Blooms, but nothing to cross: there they are only a temptation |
+
+**Why not "too tired to hold it up".** It is a true thing about him, but it takes away something he earned, in 8-1, and hands it back in 8-5 for no reason a child could say. This way he is as able as he ever was, and the night asks for something else.
+**What proves it wrong:** a child who tries the leaf at the gap three times and thinks he is doing it badly. Then the lights must part sooner and further. **If the gap is so wide that the far side can't be seen upright** (it can't: 440 px show), one pale light over there never moves.
+
+---
+
 ## What falling asleep looks like, on a phone held up
 *(Sketch: `last-half-sketches/8-falling-asleep.png`, four pictures in a row.)*
 
@@ -122,7 +156,7 @@ once he has let go, he can't.
 2. **After 5 s with a thumb resting still:** his eyes go anyway, but only half way, and open again. So it can be seen that something wants to happen.
 3. **After 9 s:** Dot (draft): "Shh. Hands off. Let him sleep." In 8-1 only, once.
 4. **After 14 s with the thumb still:** he falls asleep all the same. A resting thumb counts as letting go. The level goes on.
-5. **The child who never stands still at all** runs past the bloom to a gap nobody can cross awake. Dot explains the way that is shut, as the stage rules ask, and it leads back to the bloom.
+5. **The child who never stands still at all** runs past the bloom to a gap nobody can cross awake (the fireflies part round him). Dot explains the way that is shut, as the stage rules ask, and it leads back to the bloom.
 - **A setting, "Rest a thumb to sleep"**, makes number 4 happen at two seconds, for anyone who can't or won't lift both.
 - **What proves it wrong:** if most children in the toy reach step 3, the bloom isn't saying it, and it must be redrawn before anything is painted.
 
