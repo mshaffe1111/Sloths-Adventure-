@@ -302,9 +302,13 @@ With ENG-W5D; the test is not to be loosened.
 | 0b0f84985 | DIRECT-57's 5-7 84b0f6a83 (clash in engine.ts drawAir: ENG-LIGHT's condition and 5-7's height, both); DIRECT-58's 5-8 75b5c4ec7; DIRECT-56's 5-6 f84703d85; DIRECT-59's 5-9 e9d030ace (clash in level59.ts: 5-9's hearts, ENG-LIGHT's crown and mist) | only 5-6, 5-7, 5-9 |
 | 8e4ff59f4 | ENG-W5T's 7f9b49726: his paws hold every net (4-5's too), the great moonflower's glow | nothing moved |
 | 8d5a191f1 | DIRECT-56's final 5-6 8191fab4f; DIRECT-55's last 5-5 b6da92d04; REL-51's 6f791d1d9 (no level opens on an empty sky); ENG-LIGHT's last 9f67f7f8e (the haze in banks) | only 5-5, 5-6 |
+| 1a956c44b | ENG-LIGHT's last eafc49b6a: haze among the treetops at 5-5's dusk end | (drawing only: in the next row's lock) |
+| be148ce58 | DIRECT-59's 5-9 93a2cdec8 | only 5-9 |
+| J9-candidate | TIME.roomSec 2.9 to 1.6, measured again on 5-9's new rooms by its written method (the lead's yes; REL-52's twelve seeds: smallest 1.69); DIRECT-57's last 5-7 6c4083996; DIRECT-59's last c8078d32a (report only) | see "J9-candidate" below |
 
 w3Tower.test.ts gave no verdict in 55 minutes in a trial share: slow, not stuck. Live main's own CI ran the same cases green on 12-23 in 34.5 minutes (run 51320866558, job "test (5)"). share.sh now gives a file started early what is left of the two hours.
 It was then run alone on 0b0f84985: 13 of 13 green, 37.5 minutes.
+envW2.test.ts did not end once (12-23, all its cases passed, cut off at 280 s on a full machine); nine runs since ended green in 15 to 20 s. Seen once.
 
 What slipped, and the cure: 5-5's c9cf80369 turned wayside.test 1 and 5 red, and 5-7's and 5-9's first hashes turned fallEnds 1 and flowerReach 5 red, each after I had pushed the join. I had run only the levels' own tests by name; and tools/team/touched.ts lists direct imports only, so a test that goes over every level is not on it when a level changes. Since 8d5a191f1 each join runs, before the push: the short touched files, the short files that read a whole folder, and the 94 short files that go over every level.
 
