@@ -91,7 +91,7 @@ test('a hung board always holds him, gives a little in the picture and comes to 
   assert.ok(Math.abs(down.at(-1)! - BOARD.stay) < 0.5 && Math.abs(dipAt(9) - BOARD.stay) < 1e-9);
   const ups = (change?: (l: DirectLayout) => DirectLayout) => { let u: readonly number[] = []; drop(at, 1, (_r, _e, _p, w) => { u = w.boards[0].ups; }, change); return u; };
   assert.deepEqual([...ups()], [-Infinity, -Infinity]);
-  assert.deepEqual([...ups((l) => ({ ...l, beats: l.beats.map((b, i) => (i ? { ...b, floors: [...b.floors!, { x0: T.far + 400, x1: T.far + 500, y: T.sea - 900, thin: 60 }] } : b)) }))], [T.sea - 844, -Infinity], 'the left one ends at the floor over it');
+  assert.deepEqual([...ups((l) => ({ ...l, beats: l.beats.map((b, i) => (i ? { ...b, floors: [...b.floors!, { x0: T.far + 400, x1: T.far + 500, y: T.sea - 900, thin: 48 }] } : b)) }))], [T.sea - 856, -Infinity], 'the left one ends at the floor over it');
 });
 test('the builder is told in words what is wrong with a row', () => {
   const ok = { x0: 0, x1: 740, thin: 24, crumble: true, planks: true } as const;

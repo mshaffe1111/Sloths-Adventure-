@@ -116,8 +116,8 @@ function lay63(s: Setting): { layout: DirectLayout; marks: Marks63 } {
   const shore = () => { w.x1 = x; if (w.kind === 'clear') b.floors.push({ x0: w.x0, x1: w.x1, y: BED }); b.water.push(w); };
   /** a root he can stand on, its legs in the water */
   const root = (g: number, width: number, up: number) => { x += E(g); w.roots = [...w.roots!, { x0: x, x1: x + width, up }]; b.petals.push(petal(x - E(g) / 2, up, 104)); x += width; };
-  /** the leap that worked in 6-4 and 6-5: a stout old root, LEAP.across from where he stands and LEAP.up over it; its foot is on the bed */
-  const pier = (up: number) => { const from = x; x += E(LEAP.across); b.floors.push({ x0: x, x1: x + 130, y: SEA - up, style: 'moss_stone', thin: 24 }, { x0: x + 14, x1: x + 116, y: SEA - up + 24 }); b.petals.push(petal((from + x) / 2 + 10, up, 70)); x += 130; };
+  /** the leap that worked in 6-4 and 6-5: an old root on long legs, LEAP.across from where he stands and LEAP.up over it (over gray a root may stand 190 px tall: openWater.ts) */
+  const pier = (up: number) => { const from = x; x += E(LEAP.across); w.roots = [...w.roots!, { x0: x, x1: x + 130, up }]; b.petals.push(petal((from + x) / 2 + 10, up, 70)); x += 130; };
   /** a short old board on two lianas that run up out of the picture: a hung thing may be in the air, a stump may not (the lead, 12-23) */
   const bough = (x0: number, x1: number, up: number, more: Partial<Floor> = {}): Span => { b.floors.push({ x0, x1, y: SEA - up, style: 'moss_stone', thin: 24, hung: 'board', ...more }); return { x0, x1, up }; };
   /** the neighbours, one after another; a petal at the top of the hop to each */

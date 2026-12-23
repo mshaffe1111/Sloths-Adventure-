@@ -1,91 +1,70 @@
-# ENG-W6A: World 6's shared water
+# ENG-W6A: World 6's base, its hours and its joins
 
-Branch `t-eng-w6a`, base 2aefee46341bb50ef3b40d19e34e78059fab1ea7. **Code head: 04b98392941d6fff53b78882af209c56d79bb786.** Everything below was CHECKED by me. The head it ran
-on is in the log's name, in `logs/`. Between e7125abd8 and the code head only drawing changed (`openWaterArt.ts`, `waterLightArt.ts`, one line of `openWaterPiece.ts`'s draw). For the level builder: `LEVEL-BUILDER.md`, one page.
+Branch `t-eng-w6a`. The water itself (the swim, gray, rings, light on gray): `REPORT-WATER.md`. The V: `REPORT-V.md`. For a level builder: `LEVEL-BUILDER.md`, `LEVEL-BUILDER-V.md`.
+All of it below is CHECKED by me unless it says REPORTED (a lane's own word).
 
 ## Worst first
-- **STILL RUNNING: the test files that import a file I touched.** 3 of 531 in so far, all green.
-- **The new light reads a little dearer than the old box at its worst: 5.94 of 7.5 screens against 5.80.** The water's own share is about level (0.66 against 0.68 in one run);
-  pictures drawn fell from 278 to 199 of 400.
-- **No thumb on glass has played any of this.** The bots say it can be crossed and is fair. Whether it is fun is Matt's to say: `#fixture=clear-gray`, `rings`, `waterlight`.
-- **Held sideways the leaf in the roof is mostly above the picture.** The shaft and the water tell it. A lower leaf would stand in front of the trees he reads.
-- **"Dark he must not cross: 700 px"** in the builder's page is worked out from his speeds, not flown.
-- **No test holds the light's shape or the bed under it.** They are judged by eye, from the stills. The tests hold the rule, the widths at the surface and the drawing rules.
-- **After a put-back, a card moving off his feet is shown by a test, not by a still**: no card was up in the runs I shot.
-- **The plain-hop losses are the game's own.** These bots miss about 9 in 100 hops of 76 to 86 px over any drop, wet or dry. Gray now matches that. It is not lower.
-- I read the lead's 7:23 and 7:50 messages only at 8:17. The lead's points are in, later than they should have been.
-- Commit cf08a586c was pushed with one test red (my own new card test). 597d0d914, minutes later, is green.
+- **The test link has no room for World 6 yet**: 460 files where 440 is the most (GitHub, on 6-5's branch). The lead has ruled: INLINE_KB 96 to 128, measured, as its own commit after the push.
+- **Straight cuts are left in the earth**: three in 6-4 (`cut-ends-6-4.webp`) and one in 6-5 at x 8,720. ENG-W6TIDE has them.
+- **A flat dark band stands between the painted lake and the gray's line** when Pokey is 200 px or more over the gray, held sideways (DIRECT-65). Mine, not begun.
+- **KNOWN: `artUse.test.ts` is red on every World 6 branch.** Eight World 5 pictures nothing draws any more, from ENG-W5JOIN's a99f7d30b in the base under us. It waits for Matt's word; not mine to touch.
+- **6-7 does not merge** (World 5 lines in `engine.ts` and `stripInkData.ts`). It comes as new files on this base.
+- **The whole test list has not finished on one hash.** 522 files ran on 032a6915d (only artUse red). GitHub runs all of it on this push.
+- **Frame time was read on a machine with no graphics chip.** It can say "no dearer than before", not how a phone feels.
+- **In a level's own ground squares, two or three are still painted in play** (REL-51 has that for all worlds, after release B). The water itself now paints none.
 
-## What it is
-| Job | What | Where |
+## The pushes
+| Push | Hash | Lock against the base before World 6 | Bots | Drawcheck |
+|---|---|---|---|---|
+| first join | c820d7ff4 | 3264 of 3264, 102 of 102 | 270 of 270 on 10 toys | |
+| second | 5a02e1901 | 3264 of 3264, 102 of 102 | 232 of 234 on 13 toys; the two on 6-73, cured in the third | |
+| third | 9c329d67d | 3264 of 3264, 102 of 102 (run on 769a23259; only drawing files since) | 392 of 396 on every toy; the four on 6-74 | PASS, 6-1 to 6-9, 6-64, 6-70, 6-81, both shapes; worst 5.98 of 7.5 screens, 217 of 400 pictures |
+| fourth | 5b19a9b7d | 3264 of 3264, 102 of 102 | 414 of 414 on every toy, 6-74's wheels among them (run on 2f1d328cc) | PASS, 28 of 28: 6-1 to 6-9, 6-64, 6-70, 6-81, 6-83, 6-90, both shapes (run on 573d1adc6) |
+
+**Between those hashes and 5b19a9b7d**: tall roots over gray, the line at the door, the boards' picture names, ENG-W6MUD's rolled lists and tide check (f07b9eb03), ENG-W6CLAW's thin posts (6fa22e17c).
+The bots and the draw check did not run again on them.
+Fourth push's tests: 39 files of 39 green on 2f1d328cc; on 5b19a9b7d 50 files, and all of the list on GitHub (this commit). Logs: `logs/push4-*`.
+Third push's tests: 29 files of 29 green on 9c329d67d. Logs: `logs/push3-*`.
+
+## What I built since the V
+| What | Where | Looked at |
 |---|---|---|
-| 1 | The swim joined, through its own merge a04039f1c. One field for "goes past here", `passX`; the swim's `gone` is gone | `direct/lay.ts`, `engine.ts` |
-| 1 | A fault of the join: World 5's full-leap bot skill never ended in water, so 6-62 fell from 108/108 to 73/108. Bots only, not the game | `tools/inspect/firsttimer.ts` leapPad |
-| 2 | Gray costs what World 5's drops cost, by World 5's own rule | `openWater.ts` GRAY_PRICE, `engine.ts` pricedFall |
-| 2 | Gray has him 36 px under its top, not 20; banks 14 px or more over it | `openWater.ts` GRAY_UNDER, GRAY_LOW |
-| 3 | Rings, then up | `ringsUp.ts`, `ringsArt.ts`, `pieces/ringsPiece.ts`, `tools/inspect/ringsSkill.ts` |
-| 3 | No card over a warning, nor over his feet and the next gap | `pieces/index.ts` piecesGuideDangers, into World 5's GuideView.dangers |
-| 4 | No card on the water a light falls on, while he waits on the bank | `pieces/openWaterPiece.ts` guideWants |
-| 4 | The bed and earth always there, dim under murk; the lit water in the light's shape; clear and gray meet softly | `openWaterArt.ts` drawDeep, drawCones |
-| 4 | The sand meets each bank's foot with no hair and no step, clear water too | `openWaterArt.ts` drawSand |
-| 4 | Light clears gray; gray may touch clear | `waterLight.ts`, `waterLightArt.ts`, `pieces/openWaterPiece.ts`, `tools/inspect/lightSkill.ts` |
+| Nine skies, and THE HOUR on everything in front of them: earth, wood, both waters, sand, leaves, splash, door, the light behind Pokey. All baked, nothing in a frame | `skyHours.ts`, one table | `skies-*`, `hours-upright.webp`, `hours-earth-sideways.webp` |
+| A bank alone in water never gets thinner than half its own top (it ended in a string of earth) | `protoArt.ts` pillarHold | `banks-noon-and-dusk.webp` |
+| No pit's shade across the open sky (6-4's brown smear) | `protoArt.ts` pitsOf | in 6-4 |
+| The hole in the roof is a hole IN a dark crown, the hour's own light in it | `waterLightArt.ts` | `hole-in-the-crown.webp` |
+| Fish are dim shapes; the splash stands behind Pokey, never over the face | `openWaterArt.ts`, `openWaterPiece.ts` | `splash-and-fish.webp` |
+| Clear pools meet their banks with no line | `openWaterArt.ts` drawClearEnds | `pool-edge.webp` |
+| The door stands in the ground: the slab in its painted picture is cut away | `stageArt.ts` GATE_FOOT | `door-noon-and-night.webp` |
+| Every picture of the water is made under the title card. REL-51 found the first gray cost a slow phone a quarter of a second as Pokey came to it | `openWaterPiece.ts` settle | a test counts them: none in play |
+| Rings along a herd's gap; the V prods a neighbour where she is | `ringsPiece.ts`, `theVPiece.ts` | ENG-W6HERD looked, REPORTED |
+| The piranha | `ringsArt.ts`, `tools/art/w6/rings_piranha.py` | `piranha-in-6-4.webp` |
+| A fruit that falls when Pokey flies into it (`bump`) | `theV.ts` | test only |
+| The V's head: an otter's, flat and wide | `theVArt.ts` | `v-head.webp` |
 
-## Why 6-61 was unfair (job 2)
-1. **The water was quicker than the game's promise.** From a bank 14 px up it had him 0.165 s after the lip. Easy allows a late jump up to 0.167 s.
-2. **The lesson began at its hardest:** 100 to 112 px, level, from the first gap. Now 66 px and a step down (running straight on lands past it), then 82, then a level 92.
-3. **Part of it was the test.** The bots ran on an input that makes short hops a phone's touch cannot make.
+| Caught from below: `claw-below`, for a level's thought | `clawRoot.ts`, `engine.ts` | test only |
+| Over plain gray a root may stand up to 190 px high | `openWater.ts` ROOT_TALL | `tall-roots-6-3.webp`, laid in a scratch copy of 6-3 |
+| The line at the door is over the door or beside it, never on it or on Pokey; World 6's is "Out of the gray." | `engine.ts` drawPopups | `line-at-the-door.webp` |
 
-| 6-61, 108 runs | lives lost | put back | reach the door |
-|---|---|---|---|
-| before (ENG-SWIM's log, repeated on the join: 68 of 108 clean) | 79 | | 108 |
-| now, the same old input (3a8d578fc) | 0 | 24 | 108 |
-| now, the phone's touch | 0 | 11 | 108 |
-
-**The lead's question: does the late-jump fix change any live stage's play? No.** It lives in the open-water piece, and no live stage lays open water. 48 live stages have ordinary
-deadly water, whose code is untouched: 2-1 2-2 2-4 2-5 2-7 2-8 2-9 3-2 3-3 3-4 3-5 3-6 3-7 3-8 3-9 4-2 4-3 4-4 4-6 4-7 4-8 5-1 5-2 5-6 6-1 6-2 6-3 6-6 6-7 6-8 7-1 7-3 7-5 7-6 7-7
-7-9 9-1 9-3 9-4 9-5 9-6 9-8 9-9 10-1 10-3 10-6 10-7 10-9. I checked it by play too: one child-bot run on
-each of the 48, base against mine. **All 48 are the same, frame for frame** (`play-48-stages-*.txt`). 38 or 39 ran on 597d0d914, the rest on e7125abd8.
-
-## The proof
-| Check | Result | Log |
+## What the full GitHub run on 6-5's branch said (51397074410, ten red jobs)
+| Whose | What | Now |
 |---|---|---|
-| tsc; generality | clean; PASS, 24 literals, 24 known | |
-| Lock against the base | **3264 of 3264 builds the same, 102/102 stages unchanged** | `lock-e7125abd8.txt` |
-| Test files that import a file I touched | STILL RUNNING | `tests-e7125abd8.txt` |
-| My tests | openWater 16, waterLight 9, ringsUp 8, ringsCard 4, openWaterThumb 3: 40 of 40 pass on the code head | `water-tests-04b983929.txt` |
-| Planted faults | job 2: 7 of 7 red. Job 3: 6 of 6. Job 4: 13 planted, all red in the end; two were green at first (below). The card on the light's water: 1 of 1 red | `job*-planted.txt` |
-| Drawcheck, 6-60 to 6-64, both shapes | 10 of 10 pass on the code head. Him afloat in the light: worst 5.94 of 7.5 screens, 199 of 400 pictures, no gradient, filter or clip a frame | `drawcheck-*-04b983929.txt` |
-| Bots, seeds 1-12, both settings, phone's touch | **540 of 540 reach the door.** Never put back: 6-60 108 of 108, 6-61 97, 6-62 108, 6-63 60, 6-64 102 | `bots-*-e7125abd8.txt` |
-| Bots with the skill off | 6-63: 91 put-backs against 28 on the same 27 runs. 6-64: 0 of 18 reach the door | `job3-bots-no-skill.txt` |
+| the base's | greencheck: four World 6 backdrops; helpAt.test: gray levels; zones.test; the test link's room | the first two cured; zones cured earlier; the room is open |
+| ENG-W6CLAW's | draw check on 6-5: 46 shrunk pictures, 32 allowed | REPORTED cured by the new stilts, 4 at worst |
+| 6-5's own | one line of 15 words; the last flag too far from the door | DIRECT-65 has both |
+| World 5's | artUse; coveragecheck; paintcheck, three parts | artUse KNOWN; the lead says the rest is cured on release B's line |
 
-**What the planted faults found.** A leap out of the dark had him on the very frame he left the water, because his feet are still under as he takes off. And a leap with a second jump
-out of the light landed him as if he had fallen in from the dry, with no second. My first tests passed over both. Both are cured, and each has a plant that turns red.
+## What the hours cost
+`tools/inspect/hourTime.mjs`: toy 6-64 from end to end, 76 views, upright. The same view drawn a second time: middle 27.8 ms with no hour, 21.8 at night, 23.4 at noon. The machine's own
+noise is larger than the difference (one earlier run said the opposite, 29.8 against 41.8). So: **no cost I can measure**, which is what baking should give. A lit gray takes 4.6 ms where it took
+7.3, by plain smoothing on soft pictures.
 
-## Stand-ins, for one painting order (Pokey stands 89 px)
-| Picture | Size drawn, px | Now |
-|---|---|---|
-| Spear | 30 wide, 165 out of the water | code-drawn |
-| Big cross-eyed fish: up, looking at him, down | 104 by 112 | code-drawn |
-| Otter: rising, startled with his basket, diving | 65 by 101, 84 by 78, 98 by 85 | cut from Matt's own runner sheet, a light rim added |
-| Warning rings; the water's hump; the splash; a drop | 22 to 130 wide; 96 by 26; 96 by 44; 9 by 13 | code-drawn |
-| Great roof leaf; the hole in the roof | 230 by 78; 290 by 130 | code-drawn |
-| Firefly with its glow; the shaft of light | 84 by 84; as wide as its light | code-drawn |
-| Lit water, sand, weed, small fish | ENG-SWIM's stand-ins | `reference/qa-reports/ENG-SWIM/PAINTER.md` |
-
-All words in the three toys are stand-ins too: `SWIM_WORDS`, `RINGS_WORDS`, `LIGHT_WORDS`.
-
-## Stills (I looked at each)
-`job2-gray-*`: before the new rings. `job3-rings-*`, `job4-light-*`: the final look. `job4-firefly`: the final shape, shot at e7125abd8, before the last drawing cuts.
-
-## Found, not mine
-- `stageQuality.test.ts` red, 5-9 "typical 70 s": the lead says it is World 5's own, known on J8. I did not run it on the base.
-- Matt's link a04039f1c has the join's bot fault in its tools. His game does not.
+## Stand-ins still in it, each at its size against Pokey (89 px)
+Every picture in `openWaterArt.ts`, `waterLightArt.ts`, `ringsArt.ts` and `theVArt.ts` is code-drawn and named there: the water's surface, weed, fish 36 px, the crown 600 px wide, the spear
+200 px, the round fish 112 px, the V 104 px. Cut from sheets the game ships: the otter, 104 px, and the piranha, 114 px. Nothing was spent.
 
 ## Learned
-- Shoot the same moment twice. Dot's card lay on the light's water in one run and not in the one before.
-- Measure the cost before calling a redraw done: mine first read 6.30.
-- Plant a fault in every rule, and when one stays green, look at what the test really does. Two of mine never leapt.
-- `RealPlay` holds him unhurt unless `safe = false`. A test of anything that hurts passes for nothing without it.
-
-## Hours
-6:53 AM to (still running) ET. The session tool shows me no cost.
+- **Shoot a merge with a fresh page server.** Edited while it runs, vite hands the page two copies of a module: three times I judged a picture whose hour was not on.
+- **Look at the level, not the toy.** The banks, the smear, the pool's edge and the door were each found in a builder's level in minutes. My toys had none of them.
+- **World 5 had already cured two of these for itself** (`pillarHold`, the pits). Before curing: ask which world has it.
+- **A list where nothing ran is not a pass.** `swimBots.ts` said "0/0 PASS" for toys it does not know; it now says so and fails.

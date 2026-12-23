@@ -20,8 +20,8 @@ import type { Vine } from './types.ts';
 import { FALSE_LIANA, onVine, slitherClear, SNAKE, snakeBeatFaults, snakeNow, snakeTouches, type VineSnake } from './vineSnake.ts';
 import { rolledSample } from './rolledSample.ts';
 
-/** a stage still rolled, whose first liana swings: once 6-3 */
-const ROLLED = rolledSample('liana');
+/** a rolled stage with lianas and no snake of its own */
+const ROLLED = rolledSample('6-3', '8-3', '8-5');
 
 const LEN = 410;
 const at = (sn: VineSnake, phase: 'off' | 'warn' | 'on', u = 0) => snakeNow(sn, LEN, { phase, u });

@@ -10,7 +10,6 @@
  * down the way, so climbing back counted as progress); put past a puzzle room, he walked back into it, or stood on its top and it
  * "started again"; and a rescue put him back on the spot he had just failed. On main 6-3 and 1-4 ran out the clock on every roll.
  */
-import { rolledSample } from './rolledSample.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { FirstTimerRun, firstTimer, freshPhone, FT_ADULT, FT_KID, type FirstTimer } from '../../tools/inspect/firsttimer.ts';
@@ -21,6 +20,7 @@ import { withFixtureConfig } from './realPlay.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { LIFT_TOY, liftToyLayout, liftToyRooms } from './direct/liftHarness.ts';
+import { rolledSample } from './rolledSample.ts';
 
 const Y = 580;
 const ground = (id: number, x: number, width: number): Platform => ({ id, x, y: Y, width, height: 90, type: 'solid' }) as Platform;
@@ -118,10 +118,11 @@ test('a climb he keeps falling back down: after the third fall from the same spo
   }
 });
 
-test("put past a puzzle room he goes on from there, not back into it: a rolled stage with a room reaches the shrine (the kid, every roll)", () => {
+test("put past a puzzle room he goes on from there, not back into it: a rolled stage with a room (6-3's seesaw, or 8-3's) reaches the shrine (the kid, every roll)", () => {
+  const id = rolledSample('6-3', '8-3', '8-5');
   // (the route runs through the room's far wall there: placed at the nearest point, he walked back into the room until the cap)
   for (const seed of [1, 2, 3]) {
-    const id = rolledSample('room'), r = firstTimer(id, seed, FT_KID);
+    const r = firstTimer(id, seed, FT_KID);
     assert.equal(r.end, 'shrine', `${id} seed ${seed}: ${r.end} at ${r.time} s, x ${r.x}`);
   }
 });

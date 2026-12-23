@@ -7,8 +7,10 @@
  * Drawn by strokeArt.ts, run by pieces/strokePiece.ts, laid by direct/lay.ts (DirectLayout.stroke). No engine, no canvas, no stage.
  */
 
+import { birdFaults } from './strokeBirds.ts';
+
 /** a root he stands on, ink until his line has passed it: its walkable top at `y` (the pictures: strokeArt.ts INK_FRAMES) */
-export interface InkRoot { x0: number; x1: number; y: number; look?: 'shelf' | 'plank' | 'arch'; /** a CREAKING BRANCH: it holds him this long once he is on it (s), then breaks; whole again when he comes back to life */ creak?: number }
+export interface InkRoot { x0: number; x1: number; y: number; look?: 'shelf' | 'plank' | 'arch' | /** a paper bird that gets up and flies (strokeBirds.ts): it needs its `creak` */ 'heron'; /** a CREAKING BRANCH: it holds him this long once he is on it (s), then breaks; whole again when he comes back to life */ creak?: number }
 /** a root he climbs, ink until his line has run up it */
 export interface InkClimb { x: number; top: number; bottom: number }
 /** a liana that swings by itself (one on the stage's bar is laid as ever, Beat.lianas: any liana of the level is drawn in ink) */
@@ -44,7 +46,7 @@ export const STROKE = {
  * draws back first (`back`) and the whole climb stands there as the line goes up it; on a sideways one it is a long scroll that rolls up with the
  * line, near enough to read, and only then draws back to the whole of it
  */
-export const LOOK_BACK = { in: 0.35, back: 1.3, line: 4.4, rest: 1.4, /** sideways: the scroll is this share of the view wide as it rolls */ wide: 0.6, /** his line is this many times as wide in it */ fat: 2.4 } as const;
+export const LOOK_BACK = { in: 0.35, back: 0.9, line: 4.6, rest: 1.6, /** the picture whole, he signs it over so long */ sign: 0.7, /** sideways: the scroll is this share of the view wide as it rolls */ wide: 0.74, /** his line is this many times as wide in it */ fat: 2.4 } as const;
 export const lookBackSecs = LOOK_BACK.in + LOOK_BACK.back + LOOK_BACK.line + LOOK_BACK.rest;
 
 /** the picture may be this many times as tall as it is wide: past it Pokey's line is a thread down the middle of a sideways screen */
@@ -65,7 +67,8 @@ export function strokeFaults(r: StrokeRow, world: { width: number; height: numbe
     if (!(q.x1 - q.x0 >= 90)) out.push(`the ink root at x ${q.x0}..${q.x1} is under 90 px wide`);
     if (q.x0 < r.x0 || q.x1 > r.x1 || q.y < r.top || q.y > r.foot) out.push(`the ink root at x ${q.x0}..${q.x1}, y ${q.y} is outside the picture`);
   }
-  for (const q of r.roots ?? []) if (q.creak !== undefined && !(q.creak >= 0.8)) out.push(`the creaking branch at x ${q.x0}..${q.x1} holds ${q.creak} s, under 0.8`);
+  for (const q of r.roots ?? []) if (q.look === 'heron') out.push(...birdFaults(q));
+  for (const q of r.roots ?? []) if (q.look !== 'heron' && q.creak !== undefined && !(q.creak >= 0.8)) out.push(`the creaking branch at x ${q.x0}..${q.x1} holds ${q.creak} s, under 0.8`);
   for (const l of r.lianas ?? []) if (!(l.bottom - l.top >= 160) || l.x < r.x0 || l.x > r.x1 || l.top < r.top || l.bottom > r.foot) out.push(`the ink liana at x ${l.x}: 160 px long or more, inside the picture`);
   if (r.sun && (!(r.sun.r >= 80) || r.sun.x - r.sun.r < r.x0 || r.sun.x + r.sun.r > r.x1 || r.sun.y - r.sun.r < r.top || r.sun.y + r.sun.r > r.foot)) out.push(`its sun (${r.sun.x}, ${r.sun.y}, ${r.sun.r} px round): 80 or more, all of it inside the picture`);
   for (const c of r.climbs ?? []) {

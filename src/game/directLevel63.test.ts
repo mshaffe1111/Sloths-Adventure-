@@ -147,7 +147,7 @@ test('the stampede: two lines and an arch, a mud bank with a flag, then a third 
 });
 
 test('the hard leap over gray: three of them, LEAP across and up, a flag close before the first and the second pair', () => {
-  const piers = all('normal', 'floors').filter((q) => q.x1 - q.x0 === 130 && SEA - q.y > 100 && q.x0 < MARKS_63.normal.arches.x1), ups = piers.map((q) => SEA - q.y);
+  const piers = all('normal', 'water').flatMap((q) => (q.kind === 'gray' ? q.roots ?? [] : [])).filter((q) => q.up > 100), ups = piers.map((q) => q.up);
   assert.deepEqual(ups, [WHO.manatee.up + LEAP.up, WHO.manatee.up + LEAP.up, WHO.manatee.up + 2 * LEAP.up]);
   const backs = all('normal', 'neighbours').filter((q) => q.who === 'manatee').map((q) => q.x + WHO.manatee.w / 2);
   for (const q of piers.slice(0, 2)) assert.ok(backs.some((x) => Math.abs(q.x0 - x - LEAP.across) <= 1), `the pier at x ${q.x0} is ${LEAP.across} px off a manatee`);
