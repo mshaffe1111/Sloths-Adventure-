@@ -1,0 +1,28 @@
+diff --git a/src/game/pieces/backdropPiece.ts b/src/game/pieces/backdropPiece.ts
+index a019cee2a9..66ede69c4d 100644
+--- a/src/game/pieces/backdropPiece.ts
++++ b/src/game/pieces/backdropPiece.ts
+@@ -61,14 +61,16 @@ class BackdropPiece implements StagePiece {
+ export const BACKDROP_PIECE: PieceKind = {
+   id: 'backdrop',
+   start(stage: GeneratedStage) {
+-    if (!stage.backdrops?.length) return null;
+-    if (stage.backdrops.some((b) => b.kind === 'grotto')) humArtReady(['grotto']);
+-    if (stage.backdrops.some((b) => b.kind === 'rootKnot')) warmRootArt();
+-    if (stage.backdrops.some((b) => b.kind === 'shaft')) warmBeadRoomArt();
+-    for (const b of stage.backdrops) if (b.kind === 'greatTree' || b.kind === 'treeArch') warmTreeArt(b.kind, woodLight((stage as { proto?: { w5?: LightRows } }).proto?.w5, b)); // ENG-W5C, in the level's light (ENG-LIGHT)
+-    const tree = stage.backdrops.find((b) => b.kind === 'greatTree');
++    // (a limb may lie in a stage with no backdrop: 5-6's fallen trunk)
++    const rows = stage.backdrops ?? [];
++    if (!rows.length && !stage.limbs?.length) return null;
++    if (rows.some((b) => b.kind === 'grotto')) humArtReady(['grotto']);
++    if (rows.some((b) => b.kind === 'rootKnot')) warmRootArt();
++    if (rows.some((b) => b.kind === 'shaft')) warmBeadRoomArt();
++    for (const b of rows) if (b.kind === 'greatTree' || b.kind === 'treeArch') warmTreeArt(b.kind, woodLight((stage as { proto?: { w5?: LightRows } }).proto?.w5, b)); // ENG-W5C, in the level's light (ENG-LIGHT)
++    const tree = rows.find((b) => b.kind === 'greatTree');
+     if (stage.limbs?.length) warmLimbArt();
+     const box = tree && backdropBox(tree);
+-    return new BackdropPiece(stage.backdrops, stage.limbs?.length ? new LimbSet(stage.limbs, tree ? woodLight((stage as { proto?: { w5?: LightRows } }).proto?.w5, tree) : null, box ? { y: box.y, h: box.h } : { y: 0, h: 1 }) : null);
++    return new BackdropPiece(rows, stage.limbs?.length ? new LimbSet(stage.limbs, tree ? woodLight((stage as { proto?: { w5?: LightRows } }).proto?.w5, tree) : null, box ? { y: box.y, h: box.h } : { y: 0, h: 1 }) : null);
+   },
+ };

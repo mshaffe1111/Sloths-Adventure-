@@ -29,6 +29,7 @@ import type { Beat, DirectLayout, DirectLevel, Floor, Setting } from './lay.ts';
 import type { HopPropKind } from '../w5Kit.ts';
 import { RUDE_LINES, rudeMoment } from '../w5Rude.ts';
 import { DOT_LINES } from '../dotLinesData.ts';
+import type { Limb } from '../limbLine.ts';
 
 /** the level's lines by their dotLinesData id (the lead's words, 12-22: a change is a text edit in that one row) */
 export const LINE_IDS_56 = {
@@ -153,29 +154,29 @@ export function build56(s: Setting): { layout: DirectLayout; marks: Marks56 } {
   // 5a THE POURING BUTLER, over the second cloth: after the ribbon and the cup, and his lesson is the level's own line, laid just before the piece's own tip would come (700 px off), which Dot's two tips in 30 s would swallow
   road('5a down to the butler', 300, 945, (at, y) => ({ says: [{ x: at(easy ? 205 : 95), text: RUDE_LINES.pour, story: 'Dot' }], flags: [f(at(90), y)], petals: [petal(at(190), y)] }));
   // (THE KNOLL: this one stands up on a mound of its own, the road low on both sides of it)
-  road('5a the butler over the cloth', 1260, Y56.low - KNOLL, (at, y) => {
-    const x0 = at(370), x1 = at(890);
+  road('5a the butler over the cloth', 1040, Y56.low - KNOLL, (at, y) => {
+    const x0 = at(272), x1 = at(792);
     m.pin = { x: x1 - 40, y };
     return {
-      floors: [ground(at(0), at(230), Y56.low), ground(at(230), at(1030), y), ground(at(1030), at(1260), Y56.low)],
+      floors: [ground(at(0), at(140), Y56.low), ground(at(140), at(930), y), ground(at(930), at(1040), Y56.low)],
       cloths: [cloth(x0, x1, y, 'two')], butlers2: [pour(x0 + (easy ? 350 : 240), x1 - 50, y)], finds: [{ id: 'w5_pocket', x: m.pin.x, floor: y }],
-      petals: [petal(at(110), Y56.low), petal(at(500), y, TOP), petal(at(660), y, TOP), petal(at(970), y), petal(at(1140), Y56.low)],
+      petals: [petal(at(75), Y56.low), petal(at(400), y, TOP), petal(at(560), y, TOP), petal(at(870), y), petal(at(985), Y56.low)],
     };
   });
   // 5b THE FIRST DASH: two tables well apart and a butler over both; under one he is safe, between them he is not (caught, he only sits: the lesson)
-  road('5b before the dash', 230, 1060, (at, y) => ({ flags: [f(at(110), y)] }));
+  road('5b before the dash', 220, 1060, (at, y) => ({ flags: [f(at(110), y)] }));
   // (of two butlers side by side the first stands left of his pour and the second right of his, so they never stand over each other)
   /** two tables and the dash between them (`gap` px in the open), a butler over it all; IN px of road first, so nobody leaps off the step onto a poured table */
   const IN = 320;
-  const dash = (name: string, a: number, gap: number, z: number, ids: [string, string], more: Partial<Beat> = {}, tea: { hot?: true } = {}, two?: number, on?: 'bridge') => road(name, IN + a + gap + z + 130, on ? 1000 : Y56.low, (at, y) => {
+  const dash = (name: string, a: number, gap: number, z: number, ids: [string, string], more: Partial<Beat> = {}, tea: { hot?: true } = {}, two?: number, on?: 'bridge', IN = 320) => road(name, IN + a + gap + z + 130, on ? 1000 : Y56.low, (at, y) => {
     const e0 = IN + a, s1 = e0 + gap, e1 = s1 + z;
-    const W = IN + a + gap + z + 130;
-    return { ...(on ? { floors: [bough(at(0), at(W), y), ground(at(0), at(W), y + 172)] } : {}), cloths: [cloth(at(IN), at(e0), y, ids[0]), cloth(at(s1), at(e1), y, ids[1])], butlers2: two === undefined ? [pour(at(IN + 60), at(e1 - 60), y, tea)] : [pour(at(IN + 60), at(e0 + gap / 2 - 30), y, { stands: 'left', ...tea }), pour(at(e0 + gap / 2 + 30), at(e1 - 60), y, { stands: 'right', start: two, ...tea })], petals: [petal(at(170), y), petal(at(IN + a * 0.35), y, TOP), petal(at(IN + a * 0.7), y, TOP), petal(at(e0 + gap / 2), y), petal(at(s1 + z / 2), y, TOP), petal(at(e1 + 80), y)], ...more };
+    const W = IN + a + gap + z + 130, BANK = 90;
+    return { ...(on ? { floors: [ground(at(0), at(BANK), y), bough(at(BANK), at(W - BANK), y), ground(at(W - BANK), at(W), y), ground(at(BANK), at(W - BANK), y + 172)] } : {}), cloths: [cloth(at(IN), at(e0), y, ids[0]), cloth(at(s1), at(e1), y, ids[1])], butlers2: two === undefined ? [pour(at(IN + 60), at(e1 - 60), y, tea)] : [pour(at(IN + 60), at(e0 + gap / 2 - 30), y, { stands: 'left', ...tea }), pour(at(e0 + gap / 2 + 30), at(e1 - 60), y, { stands: 'right', start: two, ...tea })], petals: [petal(at(170), y), petal(at(IN + a * 0.35), y, TOP), petal(at(IN + a * 0.7), y, TOP), petal(at(e0 + gap / 2), y), petal(at(s1 + z / 2), y, TOP), petal(at(e1 + 80), y)], ...more };
   });
   // (under the first cloth, where he waits a pour out: "It smells lovely.")
   // (the butler who pours offers it, over the table Pokey waits under, and Pokey answers him. Not at the cup butler, where his lesson and the pour's follow each other, nor over
   //  the first cloth: he is off and running as the pour's lesson ends, and no butler is on the screen to say it)
-  dash('5b the first dash', easy ? 380 : 420, easy ? 300 : 360, 360, ['pair', 'pair2'], { says: [{ x: c.x + IN - 70, text: LINES_56.tea, story: 'Butler' }, { x: c.x + IN + 240, text: LINES_56.teaPokey, story: 'Pokey' }], }, {}, undefined, 'bridge');
+  dash('5b the first dash', easy ? 380 : 420, easy ? 300 : 360, 360, ['pair', 'pair2'], { says: [{ x: c.x + 225 - 70, text: LINES_56.tea, story: 'Butler' }, { x: c.x + 225 + 240, text: LINES_56.teaPokey, story: 'Pokey' }] }, {}, undefined, 'bridge', 225);
   // 6 THE CLOTH WHIPPED OFF; and from here a miss costs
   /** a table whose cloth Dot whips off, the step up to the ledge past it; room before it to come down from the last step and stand still by the ribbon */
   const table = (name: string, y: number, w: number, id: string, tug: string, more: Partial<Beat> = {}) => road(name, TABLE.in + w + TABLE.out, y, (at) => ({
@@ -263,33 +264,36 @@ export function build56(s: Setting): { layout: DirectLayout; marks: Marks56 } {
   // (the first flower's tea is not hot: that beat is the lesson, and caught he only sits; from here it costs)
   // (what the first did not ask: a butler for the way there and one for the flower, by turns: over the open, out to it, and back between their pours)
   flower('7c the second flower', easy ? [240, 480] : [240, 640], 'flower2', [], HOT, 1.95, true);
-  const D8 = +(process.env.D8 ?? 150);
   // 8 THE CRUX: its flag at the door; two tables, two butlers out of step, and the drawer to pull between their pours
   road('8 the door of the long room', 230, Y56.bank - NEED.flower, (at, y) => ({ flags: [f(at(110), y)] }));
-  road('8 over the top', IN + 410 + D8, Y56.low, (at, y) => ({
+  road('8 over the top', IN + 410 + 150, Y56.low, (at, y) => (m.crux = [at(0), at(1877)], {
     cloths: [cloth(at(IN), at(IN + 410), y, 'long')], butlers2: [pour(at(IN + 60), at(IN + 440), y, { stands: 'left', ...HOT })],
     petals: [petal(at(170), y), petal(at(IN + 130), y, TOP), petal(at(IN + 270), y, TOP), petal(at(IN + 480), y, 210)], hearts: [{ x: at(IN + 200), floor: y - 72 }],
   }));
-  road('8 the long room', (easy ? 900 : 820) + 197, Y56.low - NEED.table, (at, y) => {
-    const s1 = 300, e1 = easy ? 680 : 680, d = e1 + (easy ? 220 : 140);
-    m.crux = [at(0), at(1000)];
+  road('8 the long room', (easy ? 880 : 820) + 197, Y56.low - NEED.table, (at, y) => {
+    const s1 = easy ? 280 : 300, e1 = easy ? 660 : 680, d = e1 + (easy ? 220 : 140);
     m.drawers.push({ x: at(d), y });
     return {
-      cloths: [cloth(at(s1), at(e1), y, 'long2')], butlers2: [pour(at(s1 - 150), at(d + 70), y, { stands: 'right', start: CRUX_START, ...HOT })],
+      cloths: [cloth(at(s1), at(e1), y, 'long2')], butlers2: [pour(at(s1 - 150), at(easy ? d - 10 : d + 70), y, { stands: 'right', start: CRUX_START, ...HOT })],
       tugs: [{ kind: 'drawer', x: at(d), floor: y, id: 'drawer2' }],
       petals: [petal(at(120), y), petal(at(s1 + 120), y, TOP), petal(at(e1 - 120), y, TOP), petal(at(d + 80), y, 130)],
     };
   });
-  road('8b a step down', 250, Y56.low - NEED.table - NEED.tug, () => ({}));
+  road('8b a step down', 220, Y56.low - NEED.table - NEED.tug, () => ({}));
+  const TRUNK = { y: 1080, bed: 1172, w: 100 } as const;
   // 8b THE HARDEST PLACE: the last two butlers before the door, out of step, two tables and a long way between them; its flag on the ledge before it
-  road('8b down to the last two', 250, Y56.low - NEED.tug, (at, y) => ({ flags: [f(at(130), y)] }));
+  road('8b down to the last two', 220, Y56.low - NEED.tug, (at, y) => ({ flags: [f(at(60), y)] }));
   {
-    const a = 300, g = easy ? 320 : 480, z = 340, e0 = IN + a, s1 = e0 + g, e1 = s1 + z, mid = e0 + g / 2;
-    road('8b the last two butlers', e1 + 200, Y56.low, (at, y) => {
-      const floors: Floor[] = [{ x0: at(0), x1: at(e1 + 200), y, style: 'log' }];
+    // (his road onto it is short: he reads the first butler from the ledge before)
+    const IN = 250, a = 300, g = easy ? 320 : 480, z = 340, e0 = IN + a, s1 = e0 + g, e1 = s1 + z, mid = e0 + g / 2;
+    // (THE FALLEN TRUNK: a great limb of 5-7's kind (limbLine.ts), lying on the ground from end to end)
+    road('8b the last two butlers', e1 + 200, TRUNK.y, (at, y) => {
+      const x0 = at(90), x1 = at(e1 + 180), axis = (w: number) => y + w / 2;
+      const floors: Floor[] = [{ x0, x1, y, thin: 24, limb: true }, ground(at(0), at(e1 + 200), TRUNK.bed)];
+      const limbs: Limb[] = [{ sink: false, pts: [[x0 - 26, TRUNK.bed, 60], [x0, axis(TRUNK.w), TRUNK.w], [x0 + 500, axis(TRUNK.w), TRUNK.w], [x1 - 260, axis(TRUNK.w - 8), TRUNK.w - 8], [x1, axis(TRUNK.w - 20), TRUNK.w - 20]], walk: [1, 4] }];
       m.end = [at(0), at(e1 + 200)];
       return {
-        floors,
+        floors, limbs,
         cloths: [cloth(at(IN), at(e0), y, 'end'), cloth(at(s1), at(e1), y, 'end2')],
         butlers2: [pour(at(IN + 40), at(mid - 30), y, { stands: 'left', ...HOT }), pour(at(mid + 30), at(e1 + 60), y, { stands: 'right', start: END_START, ...HOT })],
         petals: [petal(at(170), y), petal(at(IN + 90), y, TOP), petal(at(e0 - 90), y, TOP), petal(at(mid), y), petal(at(s1 + z / 2), y, TOP), petal(at(e1 + 130), y)],

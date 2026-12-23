@@ -48,18 +48,19 @@ const SCENES = {
     const only = process.env.ONLY?.split(',');
     const shots = [
       ['01-knoll', (n) => go(n, cl('two').x0 - 260, 0, 700)],
-      ['02-bridge', (n) => go(n, cl('pair').x0 - 130, 0, 700)],
-      ['02-bridge-mid', (n) => go(n, cl('pair').x1 + 160, 0, 500)],
+      ['02-bridge', (n) => go(n, cl('pair').x0 - 100, 0, 700, true)],
+      ['02-bridge-mid', (n) => go(n, cl('pair').x1 + 160, 0, 500, true)],
       ['03-terrace', (n) => go(n, cl('peek').x1 + 60, 0, 500)],
       ['03-terrace-up', (n) => go(n, cl('peek2').x0 - 90, 0, 500)],
       ['04-low-butler', (n) => go(n, cl('flowercloth').x1 + 60, 0, 500)],
-      ['05-raft', (n) => go(n, cl('flower2cloth').x0 - 110, 0, 600)],
-      ['05-raft-flower', (n) => go(n, cl('flower2cloth').x1 + 70, 0, 400)],
+      ['05-raft', (n) => go(n, cl('flower2cloth').x0 - 110, 0, 600, true)],
+      ['05-raft-flower', (n) => go(n, cl('flower2cloth').x1 + 70, 0, 400, true)],
       ['06-over-the-top', (n) => go(n, cl('long').x0 - 110, 0, 600)],
       ['06-on-top', async (n) => { await h.stand(cl('long').x1 - 60, cl('long').y - 72, 0); await h.step(300); await h.shot(n); }],
       ['07-up-there', (n) => go(n, cl('long2').x0 - 110, 0, 500)],
-      ['08-log', (n) => go(n, cl('end').x0 - 110, 0, 600)],
-      ['08-log-mid', (n) => go(n, cl('end').x1 + 120, 0, 300)],
+      ['08-log', (n) => go(n, cl('end').x0 - 110, 0, 600, true)],
+      ['08-log-mid', (n) => go(n, cl('end').x1 + 120, 0, 300, true)],
+      ['08-log-end', (n) => go(n, cl('end').x0 - 280, 0, 300)],
     ];
     for (const [n, f] of shots) if (!only || only.some((o) => n.startsWith(o))) await f(n);
   },
