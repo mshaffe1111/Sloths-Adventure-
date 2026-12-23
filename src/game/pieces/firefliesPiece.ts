@@ -9,7 +9,7 @@ import type { VeilLight } from '../lightField.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import { calm, isStill, newStill, stepStill, type StillSetting } from '../stillness.ts';
 import { LIGHT } from '../waterLight.ts';
-import { BACK_MOST, ballOf, brushes, BUG, bumped, type Bunch, FLOAT, GAP_FILLED, homeAt, LANTERN, lightNamed, nightNow, NIGHT, SETTLE, standOf, type FirefliesLaid, type Guide, type Lantern } from '../fireflies.ts';
+import { BACK_MOST, ballOf, brushes, BUG, bumped, type Bunch, FLOAT, FIREFLIES_MOMENTS, homeAt, LANTERN, lightNamed, nightNow, NIGHT, SETTLE, standOf, type FirefliesLaid, type Guide, type Lantern } from '../fireflies.ts';
 import { drawFlicker, stampBug, warmFireflies } from '../firefliesArt.ts';
 
 export interface BunchNow {
@@ -57,6 +57,8 @@ export class FirefliesPiece implements StagePiece {
   private readonly calmSet: StillSetting;
   private readonly held = newStill();
   /** the veil's own gray, and his own light in it (engine.ts fillVeil): smaller when Flicker is not with him */
+  /** its night says no line of the engine's own (engine.ts: "So dark. Follow the fireflies.") */
+  readonly ownDark?: true;
   readonly veilLook?: { ink: string; heroR: number; fireflies: false };
   private night = false;
   /** how dark it is now, eased */
@@ -107,7 +109,8 @@ export class FirefliesPiece implements StagePiece {
     });
     this.guides = this.rows.flatMap((r) => r.guides ?? []);
     this.litStops = this.guides.map(() => 0);
-    if (this.rows.some((r) => r.night !== undefined)) this.veilLook = { ink: 'rgb(24, 29, 42)', heroR: 190, fireflies: false };
+    if (this.rows.some((r) => r.night !== undefined)) this.ownDark = true;
+    if (this.ownDark) this.veilLook = { ink: 'rgb(24, 29, 42)', heroR: 190, fireflies: false };
     this.dark = nightNow(this.rows[0]?.night ?? 0, 0, easy);
     this.fx = stage.spawnX;
     this.fy = stage.spawnY - 60;
@@ -165,7 +168,7 @@ export class FirefliesPiece implements StagePiece {
           if (b.u[i] < 1) all = false;
           else if (had < 1 && Math.abs(b.x - p.x) < 500) sound.playPot(i);
         }
-        if (all) { b.home = true; b.since = -1; b.armed = !on; }
+        if (all) { if (still) host.moment?.(FIREFLIES_MOMENTS.home); b.home = true; b.since = -1; b.armed = !on; }
       }
       let n = 0;
       for (let i = 0; i < BUG.n; i++) if (b.u[i] >= 1) n++;
@@ -225,7 +228,7 @@ export class FirefliesPiece implements StagePiece {
     }
     if (this.mode === 'fly' || this.mode === 'sit') {
       const l = this.lanterns[this.seat];
-      if (this.mode === 'fly') { if (this.fly(dt, l.x, l.y + 4)) { this.mode = 'sit'; if (this.ember !== this.seat) sound.playWindChime(); this.ember = this.seat; } }
+      if (this.mode === 'fly') { if (this.fly(dt, l.x, l.y + 4)) { this.mode = 'sit'; if (this.ember !== this.seat) { sound.playWindChime(); host.moment?.(FIREFLIES_MOMENTS.called); } this.ember = this.seat; } }
       else { this.fx = l.x; this.fy = l.y + 4; this.face = p.x >= this.fx ? 1 : -1; }
       this.startGuide(p);
       if (this.mode === 'sit' && dry && this.emptyBy(p, LANTERN.come) >= 0) this.mode = 'come';
@@ -341,7 +344,7 @@ export class FirefliesPiece implements StagePiece {
     if (this.mode !== 'gap') return;
     if (!on) { this.mode = 'strap'; return; }
     const g = this.gap(p), was = this.flyT < this.flyFor;
-    if (this.fly(dt, g.x, g.y)) { this.face = -p.facing; if (was) { host.moment?.(GAP_FILLED); sound.playWindChime(); } }
+    if (this.fly(dt, g.x, g.y)) { this.face = -p.facing; if (was) { host.moment?.(FIREFLIES_MOMENTS.gap); sound.playWindChime(); } }
   }
   /** the gap beside his head: behind it, where nobody else sits */
   private gap(p: { x: number; y: number; facing: number }): { x: number; y: number } { return { x: p.x - p.facing * 30, y: p.y - 72 }; }

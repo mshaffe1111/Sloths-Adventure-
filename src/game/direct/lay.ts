@@ -99,7 +99,7 @@ import { LIGHT_KIND, lightFaults, lightMoment, lightSourceFaults, type LightBy, 
 import { GRAY_PRICE, ROOT_UNDER, WATER_SHAKE, waterFaults, type OpenWaterRow } from '../openWater.ts'; // (ENG-SWIM)
 import { swimsGray } from '../waterLight.ts'; // (ENG-W6A)
 import { RINGS_SEEN, ringsFaults, type RingsRow } from '../ringsUp.ts'; // (ENG-W6A)
-import { firefliesFaults, GAP_FILLED, layBars, nightZones, type FirefliesLaid, type FirefliesRow } from '../fireflies.ts'; // (ENG-W6LIGHTS)
+import { firefliesFaults, FIREFLIES_MOMENTS, layBars, nightZones, type FirefliesLaid, type FirefliesRow } from '../fireflies.ts'; // (ENG-W6LIGHTS)
 import { V_MOMENTS, vFaults, type VRow } from '../theV.ts'; // (ENG-W6A)
 // (ENG-W5D: the feast at bug size)
 import { W5_TEACH } from '../w5Kit.ts'; // (ENG-W5D: DirectLayout.known)
@@ -314,7 +314,7 @@ const MOMENT_NAMERS: ReadonlyArray<(beats: readonly Beat[]) => readonly string[]
   (beats) => (beats.some((b) => b.posts?.length) ? Object.values(DARE_MOMENTS) : []), // the golden orchid posts (w5Dare.ts, ENG-W5F)
   moonMomentNames, // the breathing valley: 'moon:light-gone' (w5Moon.ts, ENG-W5H)
   (beats) => (beats.some((b) => b.water?.some((w) => w.kind === 'clear')) ? [WATER_SHAKE] : []), // he shakes himself dry (openWater.ts, ENG-SWIM)
-  (beats) => (beats.some((b) => b.fireflies?.settle) ? [GAP_FILLED] : []), // Flicker sits in the gap beside his head (fireflies.ts, ENG-W6LIGHTS)
+  (beats) => (beats.some((b) => b.fireflies) ? Object.values(FIREFLIES_MOMENTS) : []), // they are home, Flicker is in the pod, he sits in the gap (fireflies.ts, ENG-W6LIGHTS)
   (beats) => (beats.some((b) => b.rings?.length) ? [RINGS_SEEN] : []), // one has come up and gone back in his sight (ringsUp.ts, ENG-W6A)
   (beats) => (beats.some((b) => b.theV?.length) ? Object.values(V_MOMENTS) : []), // the V: seen, short of him, eating, the burp (theV.ts, ENG-W6A)
 ];

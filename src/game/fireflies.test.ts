@@ -16,7 +16,7 @@ import { DIRECT_LEVELS } from './direct/registry.ts';
 import { layDirect, type DirectLayout } from './direct/lay.ts';
 import { threadFixtureConfig, threadFixtureFor, threadFixtureLevel } from './threadFixtureStage.ts';
 import { GLOW_ROW, GLOW_TOY, GLOW_TOYS, glowToyLayout, REST_ROW, REST_TOY, restToyLayout } from './direct/firefliesHarness.ts';
-import { BUG, bumped, homeAt, nightNow, SETTLE, waitFor, type Bunch, type FirefliesRow } from './fireflies.ts';
+import { BUG, bumped, FIREFLIES_MOMENTS, homeAt, nightNow, SETTLE, waitFor, type Bunch, type FirefliesRow } from './fireflies.ts';
 import { BUG_FRAMES, paintBug, type BugFrame } from './firefliesArt.ts';
 import { setDifficulty } from './difficulty.ts';
 import { validateStage } from './levelCheck.ts';
@@ -173,6 +173,22 @@ test('the gap: still, they settle all over him but for the gap, and Flicker sits
     assert.ok(mode(w) === 'gap' && Math.hypot(w.fx - r.p.x, w.fy - (r.p.y - 72)) < 40, `${s}: then he comes`);
     run(r, 0.6, { right: true });
     assert.ok(mode(w) === 'strap' && w.settled < 0.1, `${s}: he walks on, they lift`);
+  });
+});
+
+test('no words of the engine\'s own in its night; and what he has done is told, for a line that waits on it', () => {
+  each(GLOW_TOY, (s) => {
+    const r = start(GLOW_TOY, GLOW_ROW.dry[0] - 200), said: string[] = [], c = (r.e as unknown as { callbacks: { onGuide?: (t: string, n: number, gone?: boolean) => void } }).callbacks, was = c.onGuide;
+    c.onGuide = (t, n, gone) => { if (!gone) said.push(t); was?.(t, n, gone); };
+    const told = () => (r.e as unknown as { moments: string[] }).moments;
+    run(r, 0.9, { right: true });
+    assert.ok(!told().includes(FIREFLIES_MOMENTS.home), `${s}: scattered, not done yet`);
+    run(r, 2.6);
+    assert.ok(told().includes(FIREFLIES_MOMENTS.home) && !told().includes(FIREFLIES_MOMENTS.called), `${s}: they are home`);
+    put(r, GLOW_ROW.one.pod - 60);
+    run(r, 2.5);
+    assert.ok(told().includes(FIREFLIES_MOMENTS.called), `${s}: he is in the pod`);
+    assert.deepEqual(said, [], `${s}: not a word`);
   });
 });
 

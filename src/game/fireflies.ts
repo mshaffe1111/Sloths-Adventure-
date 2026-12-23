@@ -95,8 +95,9 @@ export const BACK_MOST = 900;
 export const NIGHT = { most: 0.55, step: 0.2, top: 0.78, easy: 0.8, round: 760 } as const;
 /** settled on him: how many, over how long (s); the gap is this wide (px) and Flicker is in it this long after */
 export const SETTLE = { n: 24, over: 1.5, gap: 44, then: 0.35 } as const;
-/** the moment Flicker sits down in the gap, for a line that waits on it (direct/lay.ts Say.on) */
-export const GAP_FILLED = 'fireflies:gap';
+/** what a line may wait on (direct/lay.ts Say.on, unless): a scattered bunch is home because he stood still; Flicker has sat down in a pod he was called
+ *  to; Flicker sits in the gap */
+export const FIREFLIES_MOMENTS = { home: 'fireflies:home', called: 'fireflies:called', gap: 'fireflies:gap' } as const;
 
 /** him as a bunch feels him: a box, upright or stretched out in the water (world px) */
 export function hisBox(p: { x: number; y: number; swim?: unknown }): { x0: number; x1: number; y0: number; y1: number } {
