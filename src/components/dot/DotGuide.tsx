@@ -11,7 +11,7 @@ import { DotSay } from '../../game/dotSay.ts';
 import { PUZZLE_STEPS, laidAhead, laidSoon } from '../../game/dotTips.ts';
 import { dotLine, dotText, engineGuideLine, passedKeys, swapLine } from '../../game/dotLines.ts';
 import { countedText, FADE_K, GUIDE, GuideQueue, hushAll, isUrgent, repeatHoldPx, wholeHoldPx, noteSaid, roomMaySay, readMs, storyWaits, wordCount, type GuideLine, type LessonPlace, type LineMoment, type MoveId, type Showing, type TickEnv, type TopicId } from '../../game/dotGuide.ts';
-import { MoveWatch, StruggleWatch, inDanger, type DeathCause, type StruggleHelp } from '../../game/dotGuideWatch.ts';
+import { MoveWatch, StruggleWatch, inDanger, needsEyes, type DeathCause, type StruggleHelp } from '../../game/dotGuideWatch.ts';
 import { SKIP_ARM_MS, SKIP_DONE, SKIP_DONE_MS, dotHelp, helpAllows, markMoveDone, markSkillSeen, markSkipOffered, markTapLearned, movesDone, offersSkip, seenSkills, skipTapCounts, skipTips, tapLearned, type DotHelp } from '../../game/dotGuideHelp.ts';
 import { recorder } from '../../game/playRecorder.ts';
 import { cardTrail } from '../../game/dotCardHit.ts';
@@ -1207,14 +1207,15 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
       }
       run.wasInRoom = inRoom;
       // (a reveal begins with a story aside up: it steps out of the way, and comes back after)
+      // (one he has read and left, Showing.away, does not)
       if (v.reveal && !run.wasReveal && run.queue.cur?.line.kind === 'story') {
-        const l = run.queue.cur.line;
+        const { line: l, away } = run.queue.cur;
         run.queue.clear((q) => q.key === l.key, run.clock, true);
-        run.queue.push(l, run.clock);
+        if (!away) run.queue.push(l, run.clock);
       }
       run.wasReveal = v.reveal;
       run.engineNow = latest.current.engine;
-      run.lastEnv = { danger, hold: cardUp, roomDoor: run.view.roomDoor, room: run.view.room, moveCount: run.countMove, swinging: run.view.swinging, offFeet: !v.onFeet, gone: run.gone, stale: run.stale, late: run.late, nearGoal: run.nearGoal, behind: run.behind, away: run.away, voiceless: run.voiceless, offView: run.offView, hush: v.reveal ? run.hushReveal : inRoom ? run.hushRoom : undefined, px: run.view.px,
+      run.lastEnv = { danger, hold: cardUp, roomDoor: run.view.roomDoor, room: run.view.room, moveCount: run.countMove, swinging: run.view.swinging, offFeet: !v.onFeet, gone: run.gone, stale: run.stale, late: run.late, nearGoal: run.nearGoal, behind: run.behind, away: run.away, voiceless: run.voiceless, offView: run.offView, hush: v.reveal ? run.hushReveal : inRoom ? run.hushRoom : undefined, px: run.view.px, py: run.view.py, eyes: needsEyes(run.view),
         // (ENG-DOTQ: a kit line about a thing a line the level lays names just ahead waits behind it, dotTips laidAhead)
         laidAhead: (l) => !!l.mech && laidAhead(l.mech, v.hints, v.px, v.travel === 'right' ? 1 : v.travel === 'left' ? -1 : 0),
         // (and a repeat does not start with the level's own line due within her flight and the blink floor's walk ahead, the lead 12:52 and
@@ -1239,6 +1240,13 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
         const id = lessonOfLine(l);
         if (id && !lessonsSeen().has(id)) latest.current.engine()?.lessonUntaught(id);
       }
+      const takeDown = (gone: Showing) => {
+        run.show = null;
+        run.endedAt = run.clock;
+        // (its bubble fades out over 0.3 s, a move tip's too, rather than vanishing: DOT-17; a new line replaces it at once)
+        run.fadeUntil = now + BUBBLE_FADE_MS;
+        window.setTimeout(() => setShow((s) => (s && s.n === gone.n ? null : s)), BUBBLE_FADE_MS);
+      };
       for (const ev of run.queue.drain()) {
         if (ev.type === 'start') {
           noteSaid(ev.show.line);
@@ -1260,16 +1268,11 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
           }
           // what follows it: the next step of a lesson once this one is done, a second half once read
           if (l.next && (ev.why === 'done' || read)) run.say(l.next);
-          if (run.show === ev.show) {
-            run.show = null;
-            run.endedAt = run.clock;
-            // (its bubble fades out over 0.3 s, a move tip's too, rather than vanishing: DOT-17; a new line replaces it at once)
-            const n = ev.show.n;
-            run.fadeUntil = now + BUBBLE_FADE_MS;
-            window.setTimeout(() => setShow((s) => (s && s.n === n ? null : s)), BUBBLE_FADE_MS);
-          }
+          if (run.show === ev.show) takeDown(ev.show);
         }
       }
+      // (a story card read and left: off the screen, its place in the queue kept, Showing.away)
+      if (run.show?.away) takeDown(run.show);
       const cur = run.show;
       // a story line counts as heard (and is not said again on a replay) once it has been up 1.5 s
       if (cur && cur.line.source === 'story' && !run.storyMarked && run.clock - cur.startedAt >= 1500) {

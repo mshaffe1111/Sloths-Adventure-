@@ -14,9 +14,9 @@ import { FADE_K, GuideQueue, isUrgent, readMs, repeatHoldPx, wholeHoldPx, type G
 import { engineGuideLine, passedKeys } from '../../src/game/dotLines.ts';
 import { goalNear, goalTooNear, lessonDotLine, lessonOfLine, lessonSaidBy, lessonStale, lessonsSeen, type LessonId } from '../../src/game/lessons.ts';
 import { DotSay } from '../../src/game/dotSay.ts';
-import { dotHelp, movesDone, seenSkills } from '../../src/game/dotGuideHelp.ts';
+import { dotHelp, movesDone, seenSkills, tapLearned } from '../../src/game/dotGuideHelp.ts';
 import { emptyGuideView, offScreen, viewNow } from '../../src/game/dotGuideView.ts';
-import { inDanger, MoveWatch } from '../../src/game/dotGuideWatch.ts';
+import { inDanger, MoveWatch, needsEyes } from '../../src/game/dotGuideWatch.ts';
 import { findTarget } from '../../src/game/dotGuidePerch.ts';
 import { laidAhead, laidSoon } from '../../src/game/dotTips.ts';
 import { thingBehind } from '../../src/game/dotBehind.ts';
@@ -33,7 +33,10 @@ const FLIGHT_MS = 700;
 
 export interface SaidRow { text: string; at: string; /** s the engine said it (null: never), it came up, it went */ sent: number | null; up: number | null; off: number | null; /** why it was never up */ why: string; x?: number;
   /** how long the player had it to read (s): Dot landed and the card painted, every showing together; and how long its words take (dotGuide.ts readMs) */ seen: number; takes: number }
-export interface SaidRun { id: string; bot: string; setting: string; shape: string; save: string; seed: number; end: string; rows: SaidRow[]; ways: SaidRow[] }
+/** a card as it was up: when (s), how long to read (s; its words take `takes`), why it went, whether it carried the tap's words, and how long it stood read
+ *  over a climb, a leap or the door (`over`, s) */
+export interface SaidCard { key: string; kind: string; text: string; up: number; seen: number; takes: number; why: string; tap: boolean; over: number }
+export interface SaidRun { id: string; bot: string; setting: string; shape: string; save: string; seed: number; end: string; rows: SaidRow[]; ways: SaidRow[]; /** every card that was up, tips too, in order */ cards: SaidCard[] }
 
 /** the lessons a save that has been through Worlds 1 to 4 has had (tools of DIRECT-56, pagebot56.mjs SAVE=played) */
 const PLAYED = ['foe', 'nostomp', 'eagle', 'tough', 'gap', 'climb', 'climbdown', 'swing', 'rope', 'bounce', 'crumble', 'moving', 'water', 'fruit', 'heart', 'cage', 'idol', 'power', 'checkpoint', 'shrine'];
@@ -43,6 +46,7 @@ type Eng = any; // eslint-disable-line @typescript-eslint/no-explicit-any
 
 export function linesSaid(id: string, bot: keyof typeof CAST_BOTS, setting: 'normal' | 'easy', o: { upright?: boolean; played?: boolean; seed?: number; cap?: number } = {}): SaidRun {
   const [world, mini] = id.split('-').map(Number), seed = o.seed ?? 1;
+  let cards: Array<SaidCard & { n: number }> = [];
   const rows = new Map<string, SaidRow>(), ways = new Map<string, SaidRow>(), byKey = new Map<string, SaidRow>();
   let q!: GuideQueue, dot!: DotSay, eng: Eng = null, clock = 0, ratio = 0, t = 0;
   const v = emptyGuideView(), moves = new MoveWatch(), shownWay = new Set<WayFlag>();
@@ -57,9 +61,9 @@ export function linesSaid(id: string, bot: keyof typeof CAST_BOTS, setting: 'nor
   const G = GameEngine.prototype as unknown as { update(dt: number): void }, U = G.update;
   const hook = (e: Eng) => {
     // (an engine the bot only looks at comes before the one it plays: the last one counts)
-    eng = e; rows.clear(); ways.clear(); byKey.clear(); watch.clear(); shownWay.clear(); clock = 0; t = 0; ratio = 0;
+    eng = e; cards = []; rows.clear(); ways.clear(); byKey.clear(); watch.clear(); shownWay.clear(); clock = 0; t = 0; ratio = 0;
     q = new GuideQueue(true);
-    q.fadeK = FADE_K; q.readDone = true; q.seesScreen = true;
+    q.fadeK = FADE_K; q.readDone = true; q.seesScreen = true; q.tapHint = !tapLearned();
     dot = new DotSay(q, dotHelp(), seenSkills(), movesDone(), true);
     for (const h of e.proto.hints as Array<Record<string, any>>) if (!rows.has(h.text)) rows.set(h.text, { text: h.text, at: `x ${Math.round(h.x)}${h.on ? ` on ${h.on}` : ''}${h.thing ? ` thing ${h.thing}` : ''}`, sent: null, up: null, off: null, seen: 0, takes: 0, why: 'the engine never said it' }); // eslint-disable-line @typescript-eslint/no-explicit-any
   };
@@ -111,7 +115,7 @@ export function linesSaid(id: string, bot: keyof typeof CAST_BOTS, setting: 'nor
   } finally {
     G.update = U;
   }
-  return { id, bot, setting, shape: o.upright ? 'upright' : 'sideways', save: o.played ? 'played' : 'new', seed, end, rows: [...rows.values()], ways: [...ways.values()] };
+  return { id, bot, setting, shape: o.upright ? 'upright' : 'sideways', save: o.played ? 'played' : 'new', seed, end, rows: [...rows.values()], ways: [...ways.values()], cards: cards.map(({ n: _, ...c }) => c) };
 
   /** one frame of the page's guide, after the engine's */
   function frame(sim: object) {
@@ -132,18 +136,26 @@ export function linesSaid(id: string, bot: keyof typeof CAST_BOTS, setting: 'nor
           say({ key: `story:${due.flag}`, text: due.line.text, kind: 'story', who: due.line.who, source: 'story', ...wayCard(due.flag) } as GuideLine, row);
         }
       }
-      if (v.reveal && !wasReveal && q.cur?.line.kind === 'story') { const l = q.cur.line; q.clear((k) => k.key === l.key, clock, true); q.push(l, clock); }
+      if (v.reveal && !wasReveal && q.cur?.line.kind === 'story') { const { line: l, away } = q.cur; q.clear((k) => k.key === l.key, clock, true); if (!away) q.push(l, clock); }
       wasReveal = v.reveal;
-      q.tick(clock, { ...env, danger: !v.flight && (inDanger(v) || v.boss || v.chase || airMs > 300), hold: t < 1.5, swinging: v.swinging, px: v.px, hush: v.reveal ? (l: GuideLine) => !isUrgent(l) : undefined,
+      q.tick(clock, { ...env, danger: !v.flight && (inDanger(v) || v.boss || v.chase || airMs > 300), hold: t < 1.5, swinging: v.swinging, px: v.px, py: v.py, eyes: needsEyes(v), hush: v.reveal ? (l: GuideLine) => !isUrgent(l) : undefined,
         laidAhead: (l: GuideLine) => !!l.mech && laidAhead(l.mech, v.hints, v.px, dirOf()), laidSoon: () => laidSoon(v.hints, v.px, dirOf(), repeatHoldPx(v.vx)), laidWhole: () => laidSoon(v.hints, v.px, dirOf(), wholeHoldPx(v.vx)) } as TickEnv);
       // (she lands beside the thing about a second after her line starts, and the card is up from then: DotGuide.tsx, GuideQueue.onScreen)
       if (q.cur && !q.cur.onScreen && clock - q.cur.startedAt >= FLIGHT_MS) q.onScreen(clock);
-      const upNow = q.cur?.onScreen ? byKey.get(q.cur.line.key) : undefined;
+      const upNow = q.cur?.onScreen && !q.cur.away ? byKey.get(q.cur.line.key) : undefined;
       if (upNow) { upNow.seen += 1 / 30; upNow.takes = readMs(q.cur!.line.text) / 1000; }
+      if (q.cur?.onScreen && !q.cur.away) {
+        const s = q.cur, takes = readMs(s.line.text) / 1000;
+        let c = cards[cards.length - 1];
+        if (c?.n !== s.n) cards.push((c = { n: s.n, key: s.line.key, kind: s.line.kind, text: s.line.text, up: t, seen: 0, takes, why: 'up at the end', tap: !!s.hint, over: 0 }));
+        c.seen += 1 / 30;
+        if (c.seen > takes + 0.1 && (needsEyes(v) || goalNear(v))) c.over += 1 / 30;
+      }
       dot.keep(clock);
       for (const l of q.takeDropped()) { if (l.place?.key) eng.tipUntaught(l.place.key); const k = lessonOfLine(l); if (k && !lessonsSeen().has(k)) eng.lessonUntaught(k); }
       for (const ev of q.drain()) {
-        const row = byKey.get(ev.show.line.key);
+        const row = byKey.get(ev.show.line.key), gone = ev.type === 'end' ? cards.find((k) => k.n === ev.show.n) : undefined;
+        if (gone && ev.type === 'end') gone.why = ev.why;
         if (ev.type === 'start') { if (row && row.up === null) { row.up = t; row.why = ''; } }
         else { if (row && row.off === null) row.off = t; const l = ev.show.line; if (l.next && (ev.why === 'done' || ev.why === 'read' || ev.why === 'tapped')) say(l.next); }
       }
