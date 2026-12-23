@@ -182,11 +182,16 @@ export function sitArc(row: SitRow, water: number, top: number, phase: 'leap' | 
   return { x: row.from + (row.stump - row.from) * v, y: water + 60 + (top - water - 60) * v - high * 4 * v * (1 - v) };
 }
 
+/** two floors this near (px each side of him) are one */
+const CRACK = 3;
 /** the floor a basket stands or shuffles on at x: a top within `down` px under y (and none over it) */
 export function floorUnder(platforms: readonly Platform[], x: number, y: number, down: number): Platform | undefined {
   let best: Platform | undefined;
   for (const p of platforms) if (!p.broken && !p.bed && p.type !== 'bouncy' && x >= p.x && x <= p.x + p.width && p.y >= y - 5 && p.y <= y + down && (!best || p.y < best.y)) best = p;
-  return best;
+  if (best) return best;
+  // (a crack between two floors at one height is no drop: a raft come to rest, two beats' floors that do not quite meet. DIRECT-65: he was held at one)
+  const at = (p: Platform) => !p.broken && !p.bed && p.type !== 'bouncy' && p.y >= y - 5 && p.y <= y + down, L = platforms.find((p) => at(p) && x > p.x + p.width && x - p.x - p.width <= CRACK), R = L && platforms.find((p) => at(p) && x < p.x && p.x - x <= CRACK && Math.abs(p.y - L.y) < 7);
+  return R && (L!.y < R.y ? L : R);
 }
 /** the rafts of each queue, as the one floor he stands on: it never moves (the line's pictures do, and carry him), never a ledge he is put back on (art 'kit') */
 export const RAFT_DEEP = 40;
