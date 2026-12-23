@@ -33,7 +33,7 @@ sideways), then 12 without pictures (kid and child, Normal and Easy, three seeds
 - The leaves come three times (storeys 9, 10, top), and he stands 8 to 14 s at each: 9 to 17% of a play in all. Far less than 5-9.
 - "Warm steam! Open your leaf and ride it.": all four page plays climbed the vine or the net beside it. A choice, not a fault.
 - The far trunks behind the first storey end against the sky. Enlarged, they fade out; they are not cut.
-  (Later, 11:20 AM: behind storey 2 they ARE cut straight; storeys/STOREYS.md.)
+  (Later, 11:18 AM: behind storey 2 they ARE cut straight; storeys/STOREYS.md.)
 - A landing lamp stands in front of him where the leaves end (x 1475). Small.
 - The level opened clean each time: I saw no bare sky here.
 
