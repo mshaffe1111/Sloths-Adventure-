@@ -105,13 +105,24 @@ What it does, all from the level's own rows, no row changed:
 - **The far feast** stands whole on one far table, near its painted size, everywhere; small things are laid between the row's own. `farTable`'s `floor` and `h` no longer change the picture.
 - **The ribbon** is rose satin (it was two squares of silk that did not meet).
 
-Polish check: `pics-table/walk-up.jpg` and `walk-side.jpg` (the whole of 5-3, a still every 850 px, about 3 s, Normal), `before-after-up.jpg`, `before-after-side.jpg`. Easy was looked at in 8 places; there the slope's cake was cut short above its cloth: fixed.
+- **The cookies** are biscuits hung on two silk threads (`w5FeastSweets.ts`, `hungSilk.ts`): a crack runs down where he stands, it snaps along that crack, and golden crumbs and two chips fly up (`Platform.ownCrumbs`: the engine throws no earth there). Size, place and timing as before. No plate under them: left hanging it would look like a floor (the lead agreed).
+- **The jellies** are turned out of a fluted mould, their edges lighter and seen through; the squash on landing is the one they had. **The cakes' insides** have crumb, soft patches, and sides that turn out of the light.
 
-Checks: tsc clean; w5Feast, farSky, w5Draw, feastPlay, directLevel53, art tests 71/71; generality PASS; floorsee (t-eng-w5f's) PASS on all of 5-3, both settings and shapes, no LOOK. Before the Easy slope fix, a change to one shape's outline: drawcheck PASS on 5-3, 5-68, 5-69 (and 5-65 to 5-67, 5-96 one round earlier); frame against 4-3, two rounds: upright 0.90, sideways 0.95. NOT run: the whole test suite, the shipping build, clipcheck.
+Polish check, all in `pics-table/`: `pieces-up.jpg`, `pieces-side.jpg` (the cookie whole, cracking, breaking, whole again; both jellies at rest and pressed; two tall cakes), `walk-up.jpg`, `walk-side.jpg` (the whole of 5-3 on Normal, a still every 850 px, about 3 s), `before-after-up.jpg`, `before-after-side.jpg`. Easy was looked at in 8 places; there the slope's cake was cut short above its cloth: fixed. The walk and before/after sheets are from e002553b7, before the golden crumbs.
 
-Still stand-ins, worth a painting: the cloths' folds, the cake's inside, the icing, the satin ribbon (all code-drawn); the jelly (a mushroom's cap), the cookie (a doily stool).
+### The join must
+1. **Look at the pit just past the tall cake** (x about 25950 to 26700; walk-side row 8, third; pieces-up "tall cake 2"): its dark stands as a flat slab from the far table's lace down, with hardly any mist. ENG-LIGHT's new mist may cure it; nothing was built for it here.
+2. **Have `protoArt.ts` import `drawHungSilk` from `hungSilk.ts`** and drop its own copy (ENG-W5E's, on t-eng-w5e; copied here word for word).
+3. Take from this branch onto main 88d80496d: `git checkout <hash> -- src/game/farSky.test.ts src/game/hungSilk.ts src/game/w5Draw.test.ts src/game/w5Feast.test.ts src/game/w5Feast.ts src/game/w5FeastArt.ts src/game/w5FeastIcing.ts src/game/w5FeastLook.ts src/game/w5FeastSweets.ts src/game/w5FeastTable.ts src/game/engine.ts src/game/types.ts` (engine.ts one line, types.ts one field: merge those two if others touched them).
 
-Learned: judge Easy's own ground too, its stairs meet a slope where Normal has none; a repeat that does not add up to its tile's height shows as a hairline.
+### Checks
+On 382bafe3b: tsc clean; feast, sky, draw, feastPlay and directLevel53 tests 55/55; generality, build and chunkcheck PASS; clipcheck PASS; frame against 4-3 over 40 places, one round: upright 0.94, sideways 0.92.
+On e002553b7, before the crumbs: drawcheck PASS on 5-3, 5-65 to 5-69 and 5-96; floorsee (t-eng-w5f's) PASS on all of 5-3, both settings and shapes.
+STILL RUNNING as this is written: paintcheck, and the whole suite (started on e002553b7; 2,328 passed, 0 failed so far).
+
+Still stand-ins, worth a painting: the jelly, the cookie, the cloths' folds, the cake's inside, the icing, the satin ribbon.
+
+Learned: judge Easy's own ground too, its stairs meet a slope where Normal has none; a repeat that does not add up to its tile's height shows as a hairline; a still of each piece in each state goes with the first push, not on request.
 
 ## OWED
 1. **Paint**, dropped in by name in `w5FeastArt.ts` (FEAST_ATLAS): cubeA/B, cream, jellyA/B/C, jellyBig 240x96, cookie + cookieCrack1/2, crumbA/B/C, icingTop, beetleA/B, ribbonBow/Mid/Tail,
