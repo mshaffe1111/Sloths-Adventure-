@@ -1,6 +1,6 @@
 # DIRECT-62: 6-2 "Flat Water", the report
 
-**State (12:25 PM ET, Wed 12-23):** laid, in the game, given to the lead to play. Code head e2c3a5d0939d440932887c33f8a7a9bc9873aa63 on World 6's base 5a02e1901.
+**State (12:22 PM ET, Wed 12-23):** laid, in the game, given to the lead to play. Code head e2c3a5d0939d440932887c33f8a7a9bc9873aa63 on World 6's base 5a02e1901.
 **Exact next step:** read the lock and the unit suite when they end (both started 12:18 PM on that head); then what the lead finds as he plays; then the list under "Owed".
 
 ## What it is
@@ -28,7 +28,7 @@ bank until 6-7 ships.
 | the level's test | 6 of 6 | |
 | tsc | clean | |
 | drawcheck, 6-2 alone, both shapes | PASS | logs/drawcheck-e2c3a5d09.txt |
-| lines | 5 of the 6 story lines after the jackfruit's heard whole in 6 to 8 of 8 plays, "He said excuse me" in 8 | logs/lines-e2c3a5d09.txt |
+| lines | heard whole: just walking, the inch, he's counting and excuse me in 8 of 8 plays; the jackfruit's and black water in 6 of 8 | logs/lines-e2c3a5d09.txt |
 | lock | EARLIER HEAD: 52266913f against c820d7ff4, 3,200 builds, only 6-2 moved. On this head: running | logs/lock-52266913f.txt |
 | generality, registry, what holds this up | EARLIER HEAD 52266913f: PASS, 0 RED of 128 things a setting | |
 | unit suite | running | |
@@ -55,3 +55,6 @@ Open: the mud's shape. artUse is red on eight World 5 pictures (the lead: not th
 - Play the whole level through the lines tool the hour it is laid: it found the ending nobody ever heard.
 - What a bot loses here is time under a hungry spear, not the number of trees: measure by beat before moving anything.
 - A stills tool that jumps him about shows cards where no player sees them. Check by walking there.
+
+## Hours and cost
+From 10:26 AM; laid whole and played end to end by 10:54 AM; the head to play at 12:18 PM. About $25.60 so far (get_session, 12:22 PM).
