@@ -12,7 +12,7 @@ Picture: `three-halls.png` (real digs). CHECKED = I ran it today on t-eng-w7face
 4. **4.9 s of standing still** from the end of each dig until the hall is open. Three times that is 15 s.
 5. **The fall runs off the screen.** Seen on the real page (`?fixture=dug-falls`, both ways up, `fall-today-upright.jpg`): the picture grows past the edge, the view travels off through the boxes without him, comes back, and the floor beside him looks as if nothing had happened. A screen holds 1.4 bays upright, 3.6 sideways, of 9. The one picture is the thing he can't see.
 6. **The brief's x are short:** nine bays are 2,880 px; it gives the halls 2,700, 2,600 and 2,500. Mine are below.
-7. **World 7's upright backdrop has a huge stone face in it, and it never answers.** That breaks "a face answers", and it spoils the face at our end. The lead's, for the whole world.
+7. **World 7's upright backdrop has a huge stone face in it, and it never answers.** That breaks "a face answers". (The lead has settled it: it is the Golem's own, asleep till 7-9, so 7-6 ends on his hand.)
 
 ## What I would do better than the brief
 - **A. The picture IS the pulled-back view.** Don't pull the camera out. The carving already shows the whole hall at 378 px. So let it fall IN THE CARVING first, his lines cracking, square after square dropping out, with the hall's own shake and noise; then the picture opens over him and he stands beside the hole. He sees all of it, on both shapes.
@@ -22,7 +22,7 @@ Picture: `three-halls.png` (real digs). CHECKED = I ran it today on t-eng-w7face
 - **E. A new end.** The brief ends beside a cheek. Below.
 
 ## The last 20 seconds: THE LAST FLOOR
-Up out of H2 he is on the last piece of the old hall, and it is cracked from end to end: six tiles over his own hole, each gone a breath after he treads, three of them with a petal. The seventh thing is not a tile. It is a brow. He lands on it. **2.0 s:** the tiles go down behind him one by one, and the last petal with them; back for it, or not? Then the eyes open. There is no floor left, so the great face lifts him itself, up through the dust, petals on the way, out into gold light. The voice says IS as it rises. 7-7 begins in that light (it also mends the journey page's fault 10). He is moving, or being moved, to the last second.
+Up out of H2 he is on the last piece of the old hall, and it is cracked from end to end: six tiles over his own hole, each gone a breath after he treads, three of them with a petal. The seventh thing is not a tile. **It is his hand, buried, palm up** (ruled by the lead, 12-23; his face is kept for 7-9). He lands in it. **2.0 s:** the tiles go down behind him one by one, and the last petal with them; back for it, or not? Then it closes a little round him. There is no floor left, so the hand lifts him, up through the dust, petals on the way, out into gold light. The voice says IS as it rises. 7-7 begins in that light (it also mends the journey page's fault 10). He is moving, or being moved, to the last second. A hand has no face, and "plain stone never moves": so the fingers must be plain to see before he jumps, or it breaks the law.
 
 ## The beats
 s = quick hand / child. Digs and hall 1 CHECKED (typical), the rest guesses; halls 2 and 3 as they stand today are about 32 with the wait. Tries = lost on Normal, child / grown-up, guesses.
@@ -39,15 +39,15 @@ s = quick hand / child. Digs and hall 1 CHECKED (typical), the rest guesses; hal
 | 9 | 9360-9660 | 5/6 | - | Rest, 5 s: the shaft of light, Flicker's line. FLAG | - |
 | 10 | 9660 | 8/30 | 1/0.7 | **THE CRUX.** The deep dig, the lock. The top line shows what stands on the hall | under the lock: aside, and it takes who followed |
 | 11 | 9660-12540 | 27/30 | 0.7/0.4 | **HALL 3, SAVE, THEN UP** the rise to H2, hand over hand | runs for the petals, then rides |
-| 12 | 12540-13300 | 20/22 | 0.5/0.2 | **THE LAST FLOOR,** the brow, up and out | back for the last petal |
+| 12 | 12540-13300 | 20/22 | 0.5/0.2 | **THE LAST FLOOR,** the hand, up and out | back for the last petal |
 
 **In all** 3:08 for a quick hand, 5:00 for a child, before tries. **Tries 6.9 / 2.8** (brief: 6 / 2 to 3). Too long for a child? Beat 2 is the first to go: 7-1 has taught tiles.
 
 ## Height line (px under the first hall's floor; the same level both ways up)
 ```
 x      0     1800   2100        4680    5580   6200         8460     9360  9660        12000   12540   13300
-down   0 ... 0      \ 140..840  840 ... 840    \ 980..1820  1820 ... 1820  \ ..2800    2800 /  2100    2100, then UP 700 on the face
-       hall  sill    by hand    run     sill    riding      all at once    goes with him  climbs       tiles, brow
+down   0 ... 0      \ 140..840  840 ... 840    \ 980..1820  1820 ... 1820  \ ..2800    2800 /  2100    2100, then UP 700 on the hand
+       hall  sill    by hand    run     sill    riding      all at once    goes with him  climbs       tiles, hand
 ```
 Upright he sees about 460 x 990 px: the drop he is in, seven rows, but one bay and a half across. Sideways 1,170 x 540: the next three bays, under four rows. So upright a petal must hang at each corner where the road turns, and sideways one at the foot of each shaft. (The upright figure is the join test's zoom; sideways, the brief's.)
 
@@ -61,7 +61,7 @@ Upright he sees about 460 x 990 px: the drop he is in, seven rows, but one bay a
 **Still at risk:** all three go picture, wait, hole. A keeps the wait whole once; in halls 2 and 3 it should be 2 s of falling and no more. If the grey blocks of halls 1 and 2 still feel alike, drop hall 1's depth to four rows before anything else.
 
 ## The four faults of the cold read
-- **Floors behind scenery:** nothing stands in front of a bay or a tile; sleepers, face and pillar are behind the floor line; dust is gone in 1 s.
+- **Floors behind scenery:** nothing stands in front of a bay or a tile; sleepers, hand and pillar are behind the floor line; dust is gone in 1 s.
 - **A safe thing that bites:** a crack is always painted before he treads, and hall 1's top row has shown it. What held in hall 1 is cracked in hall 2: that is the one place to watch, so the first cracked floor there has one row under it and no harm.
 - **Cut off square:** every bay is a 320 x 140 box, and in the stills his tunnels end in straight edges. They need broken edges, painted. Without them this level looks like a box of drawers.
 - **10 s of nothing:** the longest climb is 9.7 s. Niche, petals and C cut it.
@@ -72,18 +72,17 @@ Upright he sees about 460 x 990 px: the drop he is in, seven rows, but one bay a
 | A: the fall inside the picture, then it opens; the still time down from 4.9 s | M |
 | B: cracked floors on every row, a switch a hall; the road check run with them gone | M |
 | D: he may move in the breath; petals and heart on bays (the hall can hold them), and on the picture's top line | S-M |
-| E: the brow that answers and lifts him, and the exit at its top | M |
+| E: the hand that waits, closes a little and lifts him, and the exit at its top | M |
 | Tiles over his own hole (cracked tiles: HAVE) | S |
 | The pillar that leans back, on the face stone | S |
 | The sleeper in its niche, picture only | S |
 | A tap calls a sleeper | S |
 | A level's test player that plays a picture, then the hall (both hands exist, not joined) | M |
 | The depth, 2,800 px down in one level: 4-9 goes up; ask whether anything minds down | to ask |
-| ART: great face, broken edges, cracked floor, niche sleepers, pillar, the backdrop without its face | the lead's |
+| ART: great hand, broken edges, cracked floor, niche sleepers, pillar, the backdrop without its face | the lead's |
 
-## Three things for the lead to rule
-1. A: may the fall happen in the picture first? Everything hangs on that one look.
-2. B: cracks on every row in hall 2? Without it, one bay falls.
-3. The last floor in place of the walk to the cheek? No new words in it.
+## Ruled by the lead, 12-23, 2:21 PM
+A: yes, the fall happens in the carving first, and the last loose piece still goes down in Pokey's own picture. B: yes, hall 2 is ridden; its first cracked floor has one row under it. C: yes, the last floor; then changed from a brow to a hand. No new words.
+Played by touch since: `HAND.md`.
 
 **First grey blocks:** beats 3 and 4 with A, then 6 and 7 with B, side by side. If a child can't say the sentence after 3 and 4, or says "again?" at 7, stop there.
