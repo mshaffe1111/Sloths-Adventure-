@@ -1,0 +1,12 @@
+FAILED 5-6 sideways normal page.evaluate: TypeError: window.__play is not a function
+    at eval (eval at evaluate (:311:30), <anonymous>:1:34)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous>
+5-6 upright easy 9 gaps that kill, 0 RED
+5-6 upright normal 9 gaps that kill, 0 RED
+5-6 sideways easy 9 gaps that kill, 0 RED
+5-7 upright normal 1 gaps that kill, 0 RED
+5-7 upright easy 0 gaps that kill, 0 RED
+5-7 sideways normal 1 gaps that kill, 0 RED
+5-7 sideways easy 0 gaps that kill, 0 RED
+RED: 1
