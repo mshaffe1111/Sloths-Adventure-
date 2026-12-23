@@ -8,12 +8,12 @@ import { drawHallDoor, drawPlate, drawTile } from '../hallArt.ts';
 import type { Platform } from '../types.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import { sound } from '../audio.ts';
-import { drawGift, drawSentryMan, warmSentries } from '../sentryArt.ts';
-import { SENTRY, Sentries, type SentryEvent, type SentryRow } from '../sentryMan.ts';
+import { drawGift, drawSentryMan, drawWindow, warmSentries } from '../sentryArt.ts';
+import { SENTRY, Sentries, type Man, type SentryEvent, type SentryRow } from '../sentryMan.ts';
 
 export class SentryPiece implements StagePiece {
   readonly kind = 'sentry';
-  readonly layers: readonly PieceLayer[] = ['world', 'front'];
+  readonly layers: readonly PieceLayer[] = ['world', 'front', 'screen'];
   men: Sentries;
   readonly log: Array<{ t: number; what: SentryEvent['what'] | HeavyWhat | 'knock' | 'goodbye' | 'got'; who: number }> = [];
   private hit = false; private looks = 0; private bye = false; private tock = 0;
@@ -80,8 +80,20 @@ export class SentryPiece implements StagePiece {
   }
   respawn() { const was = this.men; this.men = new Sentries(this.rows, this.easy); this.enter(); was.men.forEach((m, i) => { if (m.gift?.got) { const n = this.men.men[i]; n.given = true; } }); this.looks = 0; }
 
+  /** who of those who come along is out of the picture, and on which side: a small round window at that edge shows him there, in the sand up to his chin while he is down in it */
+  behind(v: PieceHost['view']): Array<{ m: Man; side: -1 | 1 }> {
+    const a = v.x - 8, b = v.x + v.w / v.zoom + 8;
+    return this.men.men.filter((m) => m.row.comes && (m.phase === 'awake' || !!m.pit) && !m.stands && (m.x < a || m.x > b)).map((m) => ({ m, side: m.x < a ? -1 : 1 }));
+  }
+  private drawLeft(ctx: CanvasRenderingContext2D, host: PieceHost) {
+    const v = host.view, seen = { [-1]: 0, [1]: 0 };
+    for (const { m, side } of this.behind(v)) {
+      const y = Math.max(150, Math.min(v.h - 120, (this.hall!.row.plate.floor - v.y) * v.zoom - 44 - 62 * seen[side]++)), x = side < 0 ? 40 : v.w - 40; drawWindow(ctx, m, x, y, side, host.t);
+    }
+  }
   /** (as he opens his eyes and lifts his moss he is drawn over Pokey: that is the second to see him in) */
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
+    if (layer === 'screen') { if (this.hall && !this.hall.through) this.drawLeft(ctx, host); return; }
     const v = host.view, a = v.x - 80, b = v.x + v.w / v.zoom + 80, h = this.hall;
     if (h && layer === 'world') {
       if (h.row.door < b && h.row.door + 240 > a) drawHallDoor(ctx, h);

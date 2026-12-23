@@ -70,6 +70,14 @@ test('A KNOCK A STEP TOO FAR OFF: he stirs, and sleeps on; from further he does 
   });
 });
 
+test('WHO IS LEFT BEHIND is not forgotten: out of the picture he shows in a small window at that edge, never one who is in it, nor one who stands on the plate', () => {
+  onAlong('normal', () => {
+    const q = goer(), m = q.k.men.men[ONE], view = (x: number) => ({ x, y: 300, w: 390, h: 844, zoom: 0.89 }) as Parameters<typeof q.k.behind>[0]; q.wait(() => q.r.p.grounded, 1); assert.equal(q.k.behind(view(900)).length, 0, 'asleep he is nobody\'s friend yet'); q.knock(ONE);
+    assert.deepEqual([view(300), view(900), view(20)].map((v) => q.k.behind(v).map((b) => b.side)), [[], [-1], [1]]); assert.equal(q.k.behind(view(900))[0].m, m);
+    q.knock(TWO); q.to(1950); q.wait(() => q.k.hall!.count === 2, 9); assert.equal(q.k.behind(view(100)).length, 0);
+  });
+});
+
 test('EVERYBODY GETS OUT, and nobody is hurt: the sure hand, who runs over every tile, who runs past the third and touches nothing, and twelve children', () => {
   for (const s of BOTH) {
     const L = [along('sure', s), along('runs', s), along('past', s), ...Array.from({ length: 12 }, (_, i) => along('child', s, i + 1))]; for (const [i, q] of L.entries()) assert.ok(q.out && q.hurt === 0 && q.t < 90, `${s} ${i}: ${q.out} in ${q.t.toFixed(0)} s, hurt ${q.hurt}`);

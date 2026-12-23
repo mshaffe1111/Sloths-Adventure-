@@ -76,6 +76,17 @@ export function drawSentryMan(g: G, m: Man, t: number): void {
   if (stir > 0.05) { g.globalAlpha = Math.min(1, stir * 1.6); g.lineWidth = 3; g.lineJoin = 'round'; g.strokeStyle = '#26262b'; for (const [zx, zy, k] of [[20, -86, 1], [31, -100, 0.7]] as const) { const x = m.x + m.face * -zx - 5, y = m.y + zy - 8 * (1 - m.stir / 0.45); g.beginPath(); g.moveTo(x, y); g.lineTo(x + 11 * k, y); g.lineTo(x, y + 11 * k); g.lineTo(x + 11 * k, y + 11 * k); g.stroke(); } g.globalAlpha = 1; }
   if (m.dust) { g.save(); g.translate(m.x, m.y); dust(g, m.dust); if (m.phase === 'shivers') { g.fillStyle = '#d9cfb8'; for (let i = 0; i < 9; i++) { const u = (m.t * 1.7 + i * 0.13) % 1; g.globalAlpha = 1 - u; g.fillRect(-20 + ((i * 17) % 41), -70 + 68 * u, 3, 3); } } g.restore(); }
 }
+/** a friend out of the picture: a round window at the edge of the screen, its point toward him (screen px) */
+export function drawWindow(g: G, m: Man, x: number, y: number, side: -1 | 1, t: number): void {
+  const r = 27, k = 0.72;
+  g.save(); g.translate(x, y);
+  g.fillStyle = '#26262b'; g.beginPath(); g.moveTo(side * (r + 10), 0); g.lineTo(side * (r - 5), -11); g.lineTo(side * (r - 5), 11); g.closePath(); g.fill(); g.beginPath(); g.arc(0, 0, r, 0, 7); g.fill();
+  g.beginPath(); g.arc(0, 0, r - 3, 0, 7); g.fillStyle = '#fffbe8'; g.fill(); g.clip();
+  const low = m.pit ? 13 + 2 * Math.sin(t * 9) : 0; g.scale(k, k);
+  drawSentryMan(g, { ...m, x: -13, y: 56 + low, face: 1, dust: 0, gift: null }, t);
+  if (m.pit) { g.fillStyle = '#d6c79f'; g.fillRect(-60, 14, 120, 60); g.fillStyle = '#c2b186'; for (let i = 0; i < 5; i++) g.fillRect(-30 + i * 14, 22 + (i % 2) * 7, 7, 3); }
+  g.restore();
+}
 /** a present out of his arm: a small parcel, a knot of vine round it */
 export function drawGift(g: G, q: Gift): void {
   if (q.got) return;
