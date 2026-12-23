@@ -26,6 +26,8 @@
  * Pure logic: times are passed in, outputs go to a sink. The unit tests drive it with scripted fingers.
  */
 
+import type { ThumbReader } from './thumbs.ts';
+
 export interface GestureSink {
   move(dir: 'left' | 'right' | 'none'): void;
   duck(on: boolean): void;
@@ -289,6 +291,8 @@ export interface GestureEnv {
    * flick up and over still lets go, as off a trunk
    */
   onNet?(): boolean;
+  /** who owns the thumbs now (thumbs.ts), or null: while somebody does, every finger is its and nothing here is said */
+  thumbs?(): ThumbReader | null;
   /**
    * he stands inside a bush or fern that hides him from a watcher (1-7's eagle, 3-2's eyes, 4-5's Sovereign). There a slide down hides
    * him even while the thumb is still running: QA's thumb ran into the bush and slid down without lifting, and only a lift and a fresh
@@ -481,8 +485,14 @@ export class TouchGestures {
     return undefined;
   }
 
+  /** THE THUMBS OWNED (thumbs.ts): the owner, and the fingers that are its. One of its fingers still down once it has let go is nobody's */
+  private readonly owned = new Set<number>();
+  private owner(): ThumbReader | null { return this.env?.thumbs?.() ?? null; }
+
   down(id: number, x: number, y: number, t: number) {
     this.now = t;
+    const o = this.owner();
+    if (o) { this.owned.add(id); o.down(id, x, y, t); return; }
     if (this.fingers.has(id)) return;
     const f: Finger = { id, role: 'pending', x0: x, y0: y, x, y, t0: t, ax: x, ay: y, consumed: false, jumped: false, ducked: false, hist: [{ t, y, x }], trail: [{ t, x, y }], tapT0: t, pk: y, tr: y, early: false, megaDone: false, lowY: y, lowX: x, riseT0: NaN, sx: 0, airDown: this.canAir(), trX: x };
     // at a side edge: nothing until it moves (CT-16)
@@ -537,6 +547,13 @@ export class TouchGestures {
 
   move(id: number, x: number, y: number, t: number) {
     this.now = t;
+    const o = this.owner();
+    if (o) {
+      if (!this.owned.has(id)) { this.owned.add(id); this.fingers.delete(id); this.restate(); o.down(id, x, y, t); }
+      o.move(id, x, y, t);
+      return;
+    }
+    if (this.owned.has(id)) return;
     const f = this.fingers.get(id);
     if (!f) return;
     if (f.edgeWait) {
@@ -605,6 +622,7 @@ export class TouchGestures {
 
   up(id: number, x: number, y: number, t: number) {
     this.now = t;
+    if (this.owned.delete(id)) { this.owner()?.up(id, t); return; }
     const f = this.fingers.get(id);
     if (!f) return;
     if (f.flickClimb) {
@@ -772,6 +790,7 @@ export class TouchGestures {
 
   /** a finger that was cancelled (not lifted): let go of what it held, and judge nothing */
   cancelFinger(id: number, t: number) {
+    if (this.owned.delete(id)) { this.owner()?.up(id, t); return; }
     const f = this.fingers.get(id);
     if (!f) return;
     if (f.flickClimb) this.flickClimbUntil = t + TUNING.vineFlickClimbMs;
@@ -799,7 +818,7 @@ export class TouchGestures {
    * gripping palm or a lift that never came cannot hold the steering until every finger is up (CT-16)
    */
   keepOnly(ids: number[], t: number) {
-    for (const id of [...this.fingers.keys()]) if (!ids.includes(id)) this.cancelFinger(id, t);
+    for (const id of [...this.fingers.keys(), ...this.owned]) if (!ids.includes(id)) this.cancelFinger(id, t);
   }
 
   /**
@@ -823,6 +842,8 @@ export class TouchGestures {
   }
 
   cancelAll() {
+    for (const id of this.owned) this.owner()?.up(id, this.now);
+    this.owned.clear();
     this.flickClimbUntil = NaN;
     this.setClimb(0);
     for (const f of this.fingers.values()) {
