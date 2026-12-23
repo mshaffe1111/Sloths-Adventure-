@@ -408,6 +408,21 @@ test('a back of a line with a way of its own: one dives early, the next comes up
   });
 });
 
+test('a hop is as wide as it looks: while he is in the air the line all but stops, and it strolls on with him', () => {
+  each(HERD_TOY, (s) => {
+    const T = herdRow(s), r = fresh(HERD_TOY), h = herdOf(r);
+    put(r, T.h0 - 100, 766);
+    const go = pilot(r, h, 0.6);
+    let at = NaN, air = 0, hops = 0;
+    run(r, 60, go, () => {
+      if (h.passing || h.over || r.p.hanging || h.air >= 0) { at = NaN; return h.over; }
+      if (r.p.grounded || !h.started) { if (air > 0.35 && at === at) { hops++; assert.ok(h.s - at < 20, `${s}: it swam on ${Math.round(h.s - at)} px under his hop`); } at = h.started ? h.s : NaN; air = 0; } else air += 1 / 30;
+      return false;
+    });
+    assert.ok(h.over && hops >= 3, `${s}: ${hops} hops`);
+  });
+});
+
 test('the calf of a herd holds him a little shorter than the rest, and warns as long; other pieces may ask where she is', () => {
   each(HERD_TOY, (s) => {
     const easy = s === 'easy', r = fresh(HERD_TOY), h = herdOf(r), all = h.lines.flatMap((l) => l.b);
