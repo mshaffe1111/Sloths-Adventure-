@@ -1,0 +1,38 @@
+7-4 "THE WAY UP": THE BRIEF FOR ITS PLAN. Written by SCOUT-W7, 12-23. For one planner. PAPER ONLY: nothing is laid before Matt has picked World 7. Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8.
+
+READ, on t-w7-scout: the 7-4 part of reference/design/v2/w7-old.md; w7-cold-read.md; the 7-4 row and fault 8 of w7-journey.md.
+You deliver: a map of the rooms, each room beat by beat, one page and one gray sketch. THE MAP FIRST, drawn as a child would draw it. Every number is a plan until somebody has run it.
+
+FIRST, A WARNING. Today's 7-4 is the slide, live, and THE SLIDE IS MATT'S OWN IDEA (10-29: "have him crumble into something... then it turns into a slide"). In this plan it is still there, short, as the way in. Whether it may get shorter is his to say.
+If he keeps all of it, this level has no room, and the plan waits for another place.
+
+WHAT 7-4 IS FOR. THE ONE WHERE HIS HANDS ARE FULL. A sign says THE WAY UP, the floor gives way, and he is at the very bottom. No sky. Small rooms, and only Flicker's light in the darkest.
+Pokey and Flicker, no Dot. Tries lost on Normal, child 5 to 6, grown-up 2. Easy 0 to 1. Two minutes at the very least WITHOUT the slide.
+IT MUST NOT FEEL LIKE 7-5 NEXT DOOR: that is one bright hall and people. This is a handful of small dark rooms, nobody in them, and a pole at the top.
+
+THE ONE RULE: every door has a face and an animal's shape cut in it, and wants that small stone animal: the frog door, the frog. Told apart by shape, never by colour alone. HE HAS TWO HANDS.
+ He walks into an animal and has it. A flick down puts one down.
+ AND THIS IS THE NEW PART: WITH BOTH HANDS FULL HE CAN'T CLIMB A ROPE. One hand free, slowly. Both free, as ever. Stairs he can always take.
+ So what he carries decides which way he can go. And a hole in the floor is a friend: drop the frog down it, climb down with your hands free, and pick it up below.
+THAT IS ALSO THE CURE FOR WHERE THIS LEVEL IS DULL: walking back for what he left. NO ROOM IS CROSSED MORE THAN TWICE. Every door that opens also opens a short way home.
+ASK THIS OF EVERY FACE: WHAT DOES HE DO WITH THESE TWO SECONDS? LATE IS FUNNY, SLOW ISN'T. He gives the door its frog, it thinks (2.0 s, Easy 2.5), it opens. Meanwhile: the next animal is just far enough away to fetch.
+
+ THE FIRST DOOR teaches: this one wants that one.   Frog and door in one picture, a few steps apart.
+ THE FIRST ROPE teaches: I need a hand for this.   One animal, one rope, a soft floor under it. Then a second animal, and he can't get up. He looks at his hands. No words, if the picture can do it.
+ THE FIRST HOLE teaches: down is quicker. He puts one down at the edge, it rolls in, plop, and there it lies, in the room below, in view.
+ THE FIRST HEAD teaches: they never stop.   An old round head rolls to and fro with its eyes shut. A stone with a face, so it may. It bumps him the first time; after that, a heart (Easy, a bump). Never while he stands at a door waiting.
+ THE DARK ROOM, one, not more: Flicker's circle, and a floor whose stones come and go. They have faces: they go when they yawn. World 3 owned the dark; here it is one room's joke.
+ THE TURN: three doors left, and every animal he can find is a frog. The third door is not locked. IT IS ASLEEP. It wanted somebody to knock. (He has knocked before: 7-1.)
+ THE HARD PLACE: the middle room. Heads both ways, two animals, one rope, one hole. What goes down the hole, what goes up in his hand, and in what order. All of it in view before he starts.
+ THE END: the point of the pyramid, a small room full of petals, one long pole, both hands free. He climbs out through the hole he fell down. The great voice, one word: THE.
+
+THE UPRIGHT PICTURE. One room, one screen: 440 px wide, no taller than 560. Five or six rooms. He should always see the way he came in and at least one way out.
+STUCK IS WORSE THAN HARD. An animal can always be got at again: one that is lost for good goes home to its shelf. At every moment there is a way to win. That needs a check that tries every order; say in the plan what it must be able to do.
+
+HAVE: the slide (w7Slide.ts), rooms of one screen with doors (w5Rooms.ts), rolling things (rolling.ts: look whether they can go to and fro for ever; I did not), the face and its breath (faceStone.ts, t-eng-w7face), Flicker's light.
+NEW, S to M: animals that are carried and put down, doors that know them. NEW, S: a rope that asks for a free hand. NEW, S: a floor stone that yawns. NEW, M: the check that tries every order. Say which beat first needs each.
+DON'T: a map on the screen, a bag, a count of keys, a clock. No sentries. No finds, petals or clue but the lead's.
+SOUND: drips, and a long roll of stone coming nearer in the dark, passing, and going away. The level is just as clear with the sound off.
+WHAT WOULD PROVE THE PLAN WRONG: a grown-up who says "where was that door again?" twice. Then there are too many rooms, and one goes.
+
+NOT RULED (draft, SCOUT-W7): both hands full, no rope; and dropping things down the hole. If the lead says no, he climbs with anything, and the middle room must be made hard another way.

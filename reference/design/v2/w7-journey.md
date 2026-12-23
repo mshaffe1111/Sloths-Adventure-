@@ -77,6 +77,13 @@ Nothing here is wrong in the big line. The faults are where my new levels meet w
 | 15 | **7-6** | Dot's ribbon speaks in Dot's voice the moment it is found, and she is gone (SCOUT-W6's fault 10, the same cure) | Finds open without her words until 8-1 |
 | 16 | **7-10** | Its tip still says to punch the rune on his chest | "He does what I did. Only later." *(draft)* |
 
+## For the engine line, when the old levels go (not before)
+| Where | What goes or changes |
+|---|---|
+| `stagePlan.ts`, 7-5's goal | "Clear the guards out of the halls." goes with the old level (ruled 12-23, 2:18 PM). *(Draft for the new one:* "Find all four pieces of the stone."*)* |
+| `storyWorlds.ts`, W7 and W7_MID | dusk becomes dawn and noon (fault 1) |
+| `pokeyJournal.ts`, 7-4 | the slide's line stays true only if the slide stays |
+
 ## Does each ending hand over to the next beginning?
 | | Ends with | Begins with | |
 |---|---|---|---|

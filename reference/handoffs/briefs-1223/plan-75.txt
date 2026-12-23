@@ -22,7 +22,12 @@ THE UPRIGHT PICTURE. The 7-9 toy says it fits: a hall 560 px wide, four floors 2
 IF THEY CATCH HIM: nobody is hurt. They take him politely by the elbows and walk him back to the flag. A heart; Easy, none. What he has gathered stays gathered.
 STUCK IS WORSE THAN HARD. Holes close by themselves, everybody is lifted out, and at every moment there must be a way to win from where he stands. That needs a bot that thinks; say in the plan what it must be able to do.
 
-A PROPOSAL FOR THE LEAD, not ruled (draft): the four things are the pieces of one stone tablet: THEIR ORDERS. Put together it is a picture, no words: a guest, a hat being lifted, a ladder. They were never chasing him. They have been trying to show him the way up. He sees it as the ladder comes down. Then the built scene: "Excuse me. Do you know the way up?" The statue says nothing. And it is why they fall in behind him in 7-9.
+RULED by the lead, 2:18 PM: THE FOUR THINGS HE GATHERS ARE THE PIECES OF ONE STONE TABLET, THEIR ORDERS. Put together it is a picture, no words: a guest, a hat being lifted, a ladder. THEY WERE NEVER CHASING HIM. THEY HAVE BEEN TRYING TO SHOW HIM THE WAY UP. That is the turn of the whole world, and why they come along in 7-9.
+ 1. The picture is seen whole only when the fourth piece is in. Three pieces must not give it away: plan which bit of the picture each piece carries. The ladder comes last.
+ 2. Nobody says aloud what it means. Not Pokey, not Flicker, no card.
+ 3. From the very first chase on, one of them lifts his hat for a moment before he runs. A child who looks could have known. Say in the plan which one, and that he does it every time.
+ Then the ladder comes down, and right after it the built scene: "Excuse me. Do you know the way up?" The statue says nothing.
+ The two orders of things fit together: every piece they carry or stand by is one they were bringing him.
 
 HAVE: the sentry painted (sentrySprite.ts), the face and its breath (faceStone.ts, t-eng-w7face), one-screen halls (w5Rooms.ts, says w7-old.md; look before you count on it).
 NEW, S to M: a floor that opens late and heals. NEW, M: sentries who find their way by ladders. NEW, S and art: one of them waist-deep, hat up. NEW, M: the bot. Say which beat first needs each.
