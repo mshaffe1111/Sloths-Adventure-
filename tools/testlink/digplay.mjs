@@ -77,7 +77,7 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].map(async ([na
     else if (kind.startsWith('cross')) {
       // (nearest chair first: he looks at the square in front, and flicks when nothing is on it and no shadow is)
       const seen = new Set(), late = [];
-      for (const end = Date.now() + 100000; Date.now() < end;) {
+      for (const end = Date.now() + 150000; Date.now() < end;) {
         const { g, phase } = await S();
         if (phase === null && !g?.done && (await S()).stone === 'up') { await slide(-50, 0, 6); await until((q) => q.x < 375, 3); await lift(); await page.waitForTimeout(200); if ((await S()).x < 345) { await slide(50, 0, 6); await until((q) => q.x > 350, 3); await lift(); } await until((q) => q.phase === 'play', 8); console.log(`${name}: put out by the third chip, and in again a step later`); continue; }
         if (!g || g.done || phase !== 'play') { if (phase === 'out' || phase === 'in') { await page.waitForTimeout(50); continue; } break; }
