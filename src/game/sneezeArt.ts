@@ -10,6 +10,7 @@ type G = CanvasRenderingContext2D;
 export const NOSE_FRAMES = {
   face: { w: 374, h: 274, what: 'the great face, no eyes, no nose: cheeks, chin, a mouth a little open' },
   nose: { w: 156, h: 172, what: 'the nose from its bridge down; its top edge is the ledge he stands on' },
+  ledge: { w: 176, h: 44, what: 'the nose\'s top edge as the edge of a ledge: bright stone, moss hanging over it, a shadow under it' },
   brow: { w: 90, h: 22, what: 'one brow' },
   shut: { w: 76, h: 30, what: 'one eye shut: a line' }, tight: { w: 76, h: 40, what: 'one eye screwed up: an arrow, its point to the nose' }, half: { w: 76, h: 64, what: 'one eye half open' }, wide: { w: 76, h: 64, what: 'one eye wide open, no pupil' },
   pupil: { w: 26, h: 26, what: 'one pupil' }, nostril: { w: 40, h: 28, what: 'one nostril' },
@@ -45,6 +46,14 @@ const PAINT: Record<NoseFrame, (g: G) => void> = {
     g.fillStyle = NOSEC; g.fill(); g.strokeStyle = INK; g.lineWidth = 3.5; g.stroke();
     // (where he stands: the broad flat of it, the lightest thing in the face)
     g.fillStyle = TOP; g.beginPath(); g.roundRect(8, 127, 140, 9, 4); g.fill(); g.strokeStyle = INK; g.lineWidth = 2; g.stroke();
+  },
+  ledge(g) {
+    // (its shadow on the nose, then the moss, then the bright stone he stands on, a little wider than the nose: he looks for edges to stand on, and the nose's was a line in a face)
+    g.fillStyle = 'rgba(38, 38, 43, 0.38)'; g.beginPath(); g.roundRect(14, 14, 148, 14, 6); g.fill();
+    g.beginPath(); g.moveTo(4, 6); g.lineTo(172, 6);
+    for (let i = 10; i >= 0; i--) { const x = 4 + i * 15.3, d = 11 + ((i * 5) % 7) * 1.1; g.quadraticCurveTo(x + 15, d + 4, x + 7.6, d + 5); g.quadraticCurveTo(x + 1, d + 4, x, 11); }
+    g.closePath(); g.fillStyle = '#7d9a4e'; g.fill(); g.strokeStyle = INK; g.lineWidth = 2.2; g.stroke();
+    g.beginPath(); g.roundRect(2, 2, 172, 9, 4.5); g.fillStyle = '#f3f0d9'; g.fill(); g.stroke();
   },
   brow(g) { g.fillStyle = EDGE; g.beginPath(); g.roundRect(2, 4, 86, 13, 6); g.fill(); g.strokeStyle = INK; g.lineWidth = 2.5; g.stroke(); },
   shut(g) { g.strokeStyle = INK; g.lineWidth = 6; g.beginPath(); g.moveTo(8, 9); g.quadraticCurveTo(38, 27, 68, 9); g.stroke(); },
@@ -89,6 +98,7 @@ export function drawNose(ctx: G, l: NoseRow, r: NoseRun, him: { x: number; y: nu
   put(ctx, 'moss', l.x - 96 * k, l.y - NOSE.face.top + 26, k, 1); ctx.save(); ctx.translate(l.x + 104 * k, l.y - NOSE.face.top + 22); ctx.scale(-1, 1); put(ctx, 'moss', 0, 0, 0.92 * k, 0.72); ctx.restore();
   const w = (l.w ?? NOSE.w) / NOSE.w, p = nosePic('nose'), wide = 1 + 0.05 * look.swell;
   if (p) ctx.drawImage(p, x - 78 * w * wide, l.y - 127, 156 * w * wide, 172);
+  put(ctx, 'ledge', x, l.y - 2 + NOSE_FRAMES.ledge.h / 2, w * wide, 1);
   // (it hangs from one nostril, is sniffed up a little with every breath of its sleep, and goes with the sneeze)
   drip(ctx, l, r, x);
   for (const s of [-1, 1]) put(ctx, 'nostril', x + s * 34 * w, l.y + 24, 0.72 + 0.42 * look.swell, 0.7 + 0.5 * look.swell);

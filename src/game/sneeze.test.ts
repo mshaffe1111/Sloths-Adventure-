@@ -8,7 +8,7 @@ import { layDirect } from './direct/lay.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { NOSE, newNoseRun, noseFaults, noseLook, stepNose, type NoseRow } from './sneeze.ts';
 import { setBreath } from './faceStone.ts';
-import type { SneezePiece } from './pieces/sneezePiece.ts';
+import { SneezePiece } from './pieces/sneezePiece.ts';
 import type { Setting } from './direct/lay.ts';
 
 const S = ['normal', 'easy'] as const, HOLD = { normal: 2, easy: 2.5 } as const, P = sneezePlaces();
@@ -101,4 +101,11 @@ test('what is wrong with a row is said in words, and the lay refuses it', () => 
   assert.match(bad({ y: P.floors[0] - 20 }), /lies within 40 px/);
   assert.match(bad({ x: T.left + 60 }), /rock at y/);
   assert.throws(() => layDirect(threadFixtureLevel(SNEEZE_TOY), { ...L, beats: [{ ...L.beats[0], noses: [{ ...P.noses[0], rise: 100 }] }] }, 'normal'), /three noses/);
+});
+
+test('the petals on a face are drawn over it again, each on its own face: the engine paints them before it, and it hid the one that says a nose is ground (the lead, 12-23)', () => {
+  const at = (x: number, y: number, more = {}) => ({ id: x * 7 + y, type: 'flower', x, y, collected: false, bobPhase: 0, ...more }) as never;
+  const rows = [{ x: 1000, y: 800, rise: 420, id: 1 }, { x: 1500, y: 800, rise: 420, id: 2, small: 0.72 }] as never;
+  const on = at(960, 780), high = at(1000, 640), piece = new SneezePiece(rows, [on, high, at(1000, 560), at(1200, 780), at(1500, 780), at(1640, 780), at(1000, 700, { arc: true }), at(1000, 710, { type: 'heart' })]);
+  assert.deepEqual(piece.petals.map((q) => q.map((c) => [c.x, c.y])), [[[960, 780], [1000, 640]], [[1500, 780]]]);
 });
