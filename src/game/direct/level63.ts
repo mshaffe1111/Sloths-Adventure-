@@ -271,7 +271,7 @@ function lay63(s: Setting): { layout: DirectLayout; marks: Marks63 } {
   beat('9 five yawns');
   // (the way to the door turns him back once, over the water, in sight of them: up the step by the wall, back to the hung board (out of any jump from the bank: DOUBLE), and up. Whoever ran straight on was
   //  at the door before the calf had yawned, 12-23)
-  const over = bank(400, HIGH.bank, { flag: 90 }), step = bank(90, 330), back = bough(over.x0 + 130, over.x0 + 360, 464);
+  const over = bank(400, HIGH.bank, { flag: 90 }), step = bank(90, 330), back = bough(over.x0 + 60, over.x0 + 360, 464);
   b.petals.push(petal((back.x1 + step.x0) / 2, back.up, 60), petal((back.x1 + step.x1) / 2 + 20, HIGH.ridge, 50));
   say(over.x0, LINES_63.calf, { on: HERD_YAWNED, passX: step.x1 + 120 }); // (gone by the ridge: never over the door)
   // (a ridge, down behind it, and the door on the last root of all, over clear water: never on a wall of earth; the lead, 12-23)

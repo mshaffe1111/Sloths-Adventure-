@@ -1,4 +1,4 @@
-# 7-5 Stone Sentries: the plan (DIRECT-63, Wed 12-23). No level yet
+# 7-5 Stone Sentries: the plan (DIRECT-63, Wed 12-23). ACCEPTED by the lead 2:46 PM. No level yet
 
 **A child says:** "He's in the floor! Quick, over his hat!"
 **The idea:** a stone with a face opens two seconds after he knocks. So he asks where somebody is GOING to be. And they only come because he is there: **he is the bait.**
@@ -50,6 +50,16 @@ Then the built scene: "Excuse me. Do you know the way up?" The statue says nothi
 | When may he knock? | With the sentry 220 to 500 px from the stone. Easy 220 to 440 |
 | What was wrong in my first drawing? | Pieces that only lie about can be grabbed on the run: hence the hats. And beat 4 on one short floor could not be won at all |
 
+## Held sideways: never caught by somebody he could not see (the lead's worry)
+4,000 careless plays of the hard hall in the model (`sideways.mjs`): he goes, waits and knocks at random and never looks. How long had the one who caught him been in the picture?
+
+| | Under 0.5 s | Under 1 s | Under 1.5 s |
+|---|---|---|---|
+| the view holds him in the middle | 0 | 6 | **2,624** |
+| **the view leans the way he climbs** (400 px that way, 60 behind) | 0 | 24 | **42** |
+
+Nobody comes from out of the picture without a moment's sight, but 1.5 s is not enough to turn round on a ladder, and seven in ten catches happen on one: he climbs into him. **So: on a ladder the view leans ahead,** and a hat shows at the edge of the picture, on his side, for anyone outside it. Easy gives the same picture (2,634, then 54).
+
 ## What is missing
 S under an hour, M two to three hours: guesses.
 | Piece | Have | Size | First needed |
@@ -64,7 +74,7 @@ S under an hour, M two to three hours: guesses.
 
 **Order:** beat 3 in gray, then beat 6 in gray upright. If those two are not fun, nothing else matters. **Goes with the old level:** the goal "Clear the guards out of the halls."
 
-## Changed from the brief, for the lead to rule
+## Changed from the brief: RULED yes, all four (the lead, 2:46 PM). Fewer than 7 tries lost by a child: the fourth piece goes back
 1. **The first piece is won in beat 5, three are left for the hard hall,** not four. Recommended: he learns "it is under the hat" where it is calm. The price: the hard hall is about a quarter shorter (20 s against 26). If children lose fewer than 7 tries, put the fourth back; it can be won that way too.
 2. **The two seconds need no counting,** because of the stripes. It ties 7-5 to noon for good.
 3. **At the end the first one stands free,** hat off, at the ladder; the brief has all three in the floor. He is the one who was asking all along. With two stones only two can be sunk anyway.
