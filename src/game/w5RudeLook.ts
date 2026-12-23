@@ -14,6 +14,9 @@ import { DRESS_URL } from './dressArt.ts';
 import { W4_FALLS_URL } from './w4FallsArt.ts';
 import { FONT_READ } from './fonts.ts';
 import { CLOTH, THIRST, TUG } from './w5Rude.ts';
+import { drawLeafPiece } from './leafSprites.ts';
+import { lianaStrand, protoArtReady } from './protoArt.ts';
+import { LIMB, limbVines, paintCloth, paintLegs, paintLimb, paintTable } from './w5RudeWood.ts';
 import { railSag, TROLLEY, type Trolley, type TrolleyState } from './w5Kit.ts';
 
 /** every frame the pieces ask for (the art lane's list) */
@@ -110,6 +113,19 @@ const cupInHand = (out: number) => (ctx: CanvasRenderingContext2D, o: RudeDraw):
 export const TEA_COLORS = { safe: '#e9dc9c', hot: '#ff9a14', safeBead: '#ece2a8', safeEdge: '#a59a58', hotBead: '#f5a01c', hotEdge: '#9a5a08' } as const;
 /** the tea: how far toward him it leaves the spout (px), over how much of its fall it straightens, and its width at the spout and at the floor */
 export const TEA = { bend: 18, over: 80, w0: 15, w1: 7 } as const;
+/** the earth in the flower's painted cup (50 px wide, its foot at 0, 2), over the tea painted there: dry and cracked, or wet (a small code-drawn touch) */
+function cupEarth(c: CanvasRenderingContext2D, wet: boolean): void {
+  c.save();
+  c.beginPath();
+  c.ellipse(-0.6, -23.2, 15, 3.4, 0, 0, Math.PI * 2);
+  c.fillStyle = wet ? '#5a3d2c' : '#b99b77';
+  c.fill();
+  c.lineWidth = 1;
+  c.strokeStyle = wet ? '#3a2619' : '#7d6046';
+  c.stroke();
+  if (!wet) { c.beginPath(); c.moveTo(-12, -23.6); c.lineTo(-7, -22.4); c.lineTo(-4, -24.6); c.moveTo(-7, -22.4); c.lineTo(-6, -20.6); c.moveTo(4, -24.8); c.lineTo(7, -22.6); c.lineTo(12, -23.4); c.moveTo(7, -22.6); c.lineTo(6, -20.8); c.stroke(); }
+  c.restore();
+}
 /** STAND-INS: each from art already in the game, named; the bottom middle at (0, 0), facing left */
 const STAND_IN: Record<RudeFrame, (ctx: CanvasRenderingContext2D, o: RudeDraw) => boolean> = {
   clothHeap: (c) => drawW5Box(c, 'silkLump', -36, -24, 72, 26),
@@ -139,15 +155,29 @@ const STAND_IN: Record<RudeFrame, (ctx: CanvasRenderingContext2D, o: RudeDraw) =
       c.lineJoin = 'round';
       for (const [lw, col] of [[32, 'rgba(255, 190, 60, 0.09)'], [25, 'rgba(255, 196, 66, 0.13)'], [19, 'rgba(255, 206, 80, 0.2)'], [14, 'rgba(255, 220, 110, 0.55)']] as const) { c.lineWidth = lw; c.strokeStyle = col; c.stroke(); }
     }
+    // (its shape first, both sides one smooth line, filled with its own colour; the painted run is laid inside it, so no slice's edge or seam shows)
+    const half = (d: number) => (TEA.w0 + (TEA.w1 - TEA.w0) * Math.sqrt(Math.min(1, d / 190))) / 2 - 1;
+    c.save();
+    c.beginPath();
+    c.moveTo(at(0) - half(0), -h);
+    for (let d = 6; d < h; d += 6) c.lineTo(at(d) - half(d), -h + d);
+    c.lineTo(at(h) - half(h), 0);
+    c.lineTo(at(h) + half(h), 0);
+    for (let d = h - (h % 6 || 6); d >= 0; d -= 6) c.lineTo(at(d) + half(d), -h + d);
+    c.closePath();
+    c.fillStyle = o.hot ? '#f0951c' : '#d3c582';
+    c.fill();
+    c.clip();
+    c.globalAlpha *= 0.8;
     for (let d = 0; d < h; d += step) {
-      const k = Math.min(step, h - d), w = TEA.w0 + (TEA.w1 - TEA.w0) * Math.sqrt(Math.min(1, d / 190));
-      const v = (((d - run) % tile) + tile) % tile;
+      const k = Math.min(step, h - d), v = (((d - run) % tile) + tile) % tile, w = half(0) * 2 + 4;
       // (each slice slanted along the curve, so it runs smooth)
       c.save();
       c.transform(1, 0, (at(d + k) - at(d)) / k, 1, at(d), -h + d);
-      c.drawImage(pic, 0, (v / tile) * (pic.height - (step * pic.height) / tile), pic.width, (k * pic.height) / tile, -w / 2, 0, w, k + 0.6);
+      c.drawImage(pic, 0, (v / tile) * (pic.height - (step * pic.height) / tile), pic.width, (k * pic.height) / tile, -w / 2, 0, w, k + 0.2);
       c.restore();
     }
+    c.restore();
     // (hot: steam all along it; else a wisp)
     if (o.hot) for (let d = 26; d < h; d += 62) steamPuff(c, (d / 62) % 2 < 1 ? 13 : -9, -h + d, 0.75, (o.t ?? 0) + d * 0.013, 0.62, 0.3);
     else steamPuff(c, 6, -h * 0.55, 0.4, o.t ?? 0, 0.6, 0);
@@ -179,14 +209,28 @@ const STAND_IN: Record<RudeFrame, (ctx: CanvasRenderingContext2D, o: RudeDraw) =
     return true;
   },
   bell: (c) => drawW5(c, 'bell', 0, 0, 46),
+  // (thirsty: planted in a teacup of dry cracked earth, its stem hangs right over and its bud nods by the floor. A pour wets the earth and stands it up
+  //  taller; `h` how many it has had)
   wilted: (c, o) => {
-    const h = 58;
-    drawW5(c, 'orchidClosed', 10, -14, h * 0.62, { rot: 0.85 - (o.h ?? 0) * 0.2 });
-    return drawW5(c, 'teacup', 0, 2, 46);
+    const up = Math.min(1, (o.h ?? 0) / Math.max(1, THIRST.need[0] - 1)), top = 76 - 22 * up, lean = 44 - 34 * up, tip = 56 - 8 * up;
+    const ok = drawW5(c, 'teacup', 0, 2, 50);
+    cupEarth(c, up > 0);
+    const stem = () => { c.beginPath(); c.moveTo(-1, -22); if (up === 1) { c.quadraticCurveTo(-7, -36, lean * 1.1, -tip); return; } c.bezierCurveTo(-9, -22 - top * 0.55, lean * 0.2, -top - 8 * (1 - up), lean * 0.72, -top + 3); c.quadraticCurveTo(lean * 1.08, -top + 7, lean * 1.1, -tip); };
+    c.save();
+    c.lineCap = 'round';
+    stem(); c.strokeStyle = '#1f1a14'; c.lineWidth = 8; c.stroke();
+    stem(); c.strokeStyle = up > 0 ? '#84a052' : '#9a9a5c'; c.lineWidth = 5; c.stroke();
+    c.restore();
+    // (the bud's own stalk is painted a little left of its middle: its foot is set on the stem's end)
+    const w = 36 + 9 * up, rot = 2.85 - 2.55 * up, off = -0.133 * w;
+    drawW5(c, 'orchidClosed', lean * 1.1 - off * Math.cos(rot), -tip - off * Math.sin(rot), w, { rot });
+    return ok;
   },
   bloomUp: (c) => {
-    drawW5(c, 'orchidPink', 0, -14, THIRST.w + 8);
-    return drawW5(c, 'teacup', 0, 2, 46);
+    drawW5(c, 'orchidPink', 0, -16, THIRST.w + 24);
+    const ok = drawW5(c, 'teacup', 0, 2, 50);
+    cupEarth(c, true);
+    return ok;
   },
   cup: (c) => drawW5(c, 'teacup2', 0, 0, 34),
 };
@@ -236,6 +280,16 @@ function teaPic(n: 'fall' | 'splash', hot = false): HTMLCanvasElement | null {
   c.fillRect(0, 0, cv.width, cv.height);
   c.globalCompositeOperation = 'destination-in';
   c.drawImage(im, f.x, f.y, f.w, f.h, 0, 0, cv.width, cv.height);
+  // (the splash is cut out of a wider one: its sides and foot fade away, so no straight edge is left)
+  if (n === 'splash') {
+    c.translate(cv.width / 2, cv.height * 0.44);
+    c.scale(cv.width / 2, cv.height * 0.42);
+    const g = c.createRadialGradient(0, 0, 0.55, 0, 0, 1);
+    g.addColorStop(0, 'rgba(0, 0, 0, 1)');
+    g.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    c.fillStyle = g;
+    c.fillRect(-1, -1.1, 2, 2.4);
+  }
   teaPics.set(key, cv);
   return cv;
 }
@@ -276,64 +330,72 @@ export function warmRude(need: { tea?: boolean; guard?: boolean; chestArt?: bool
 const RES = 2;
 /** room over the table's top in the picture (px) */
 const TOP = 8;
-/** the picture of a table `w` long, made once: its cloth's front (`cloth`), or the bare table */
-export function tablePic(w: number, cloth: boolean): HTMLCanvasElement | null {
+/** a canvas `w` x `h` game px at RES, its brush scaled */
+function sheetFor(w: number, h: number): { cv: HTMLCanvasElement; c: CanvasRenderingContext2D } | null {
   if (typeof document === 'undefined' || !w5ArtReady()) return null;
   const cv = document.createElement('canvas');
   cv.width = Math.ceil(w * RES);
-  cv.height = Math.ceil((CLOTH.up + TOP) * RES);
+  cv.height = Math.ceil(h * RES);
   const c = cv.getContext('2d');
   if (!c) return null;
   c.scale(RES, RES);
-  // STAND-IN (clothMid, clothEndL, clothEndR): the painted long lace tablecloth, stretched to the table, its cloth lined so the lace reads as cloth
-  if (cloth) {
-    const h = CLOTH.up - CLOTH.hem + 6;
-    c.save();
-    c.beginPath();
-    c.moveTo(6, TOP + 8);
-    c.lineTo(w - 6, TOP + 8);
-    c.lineTo(w - 14, TOP + h - 16);
-    c.lineTo(14, TOP + h - 16);
-    c.closePath();
-    c.fillStyle = '#e9dcea';
-    c.fill();
-    c.restore();
-    drawW5Box(c, 'doilyLong', 0, TOP - 4, w, h + 4);
-    return cv;
-  }
-  // STAND-IN (bareMid, bareEndL, bareEndR): Meeca's painted trunk laid on its side for the top, short trunks for the legs
-  const legs = Math.max(2, Math.round(w / 190) + 1);
-  for (let i = 0; i < legs; i++) drawW5(c, 'trunkShort', 34 + (i * (w - 68)) / (legs - 1), TOP + CLOTH.up, 32);
-  const seg = Math.max(1, Math.round(w / 150)), sw = w / seg;
-  for (let i = 0; i < seg; i++) {
-    c.save();
-    c.translate(i * sw, TOP + 26);
-    c.rotate(-Math.PI / 2);
-    drawW5Box(c, 'trunkB', 0, 0, 27, sw + 2);
-    c.restore();
-  }
-  return cv;
+  return { cv, c };
 }
-/** the butler's bough, `w` long, made once: STAND-IN (boughMid, boughEndL, boughEndR), Meeca's painted trunks laid end to end. Its top is `BOUGH.top` down
- *  the picture */
-export const BOUGH = { h: 34, top: 4 } as const;
-export function boughPic(w: number): HTMLCanvasElement | null {
-  if (typeof document === 'undefined' || !w5ArtReady()) return null;
-  const cv = document.createElement('canvas');
-  cv.width = Math.ceil(w * RES);
-  cv.height = BOUGH.h * RES;
-  const c = cv.getContext('2d');
-  if (!c) return null;
-  c.scale(RES, RES);
-  const seg = Math.max(1, Math.round(w / 190)), sw = w / seg;
-  for (let i = 0; i < seg; i++) {
-    c.save();
-    c.translate(i * sw, BOUGH.h);
-    c.rotate(-Math.PI / 2);
-    drawW5Box(c, i % 2 ? 'trunkB' : 'trunkA', 0, -2, BOUGH.h, sw + 6);
-    c.restore();
-  }
-  return cv;
+/** the picture of a table `w` long, made once (w5RudeWood.ts; STAND-INS still: clothMid, clothEndL, clothEndR, bareMid, bareEndL, bareEndR): its cloth, or the
+ *  bare table */
+export function tablePic(w: number, cloth: boolean): HTMLCanvasElement | null {
+  const q = sheetFor(w, CLOTH.up + TOP);
+  if (!q) return null;
+  q.c.translate(0, TOP);
+  if (cloth) paintCloth(q.c, w);
+  else paintTable(q.c, w);
+  return q.cv;
+}
+/** UNDER THE TABLE, `w` long, made once: the shade there and the legs, down to the grass; behind Pokey and behind the cloth, so the dark under it is a place
+ *  to go and he is never behind a leg */
+export function underPic(w: number): HTMLCanvasElement | null {
+  const q = sheetFor(w, CLOTH.up + TOP);
+  if (!q) return null;
+  const c = q.c, floor = CLOTH.up, g = c.createLinearGradient(0, 4, 0, floor);
+  c.translate(0, TOP);
+  g.addColorStop(0, 'rgba(34, 18, 40, 0.8)');
+  g.addColorStop(0.8, 'rgba(44, 24, 48, 0.66)');
+  g.addColorStop(1, 'rgba(44, 24, 48, 0.26)');
+  c.fillStyle = g;
+  c.beginPath();
+  c.moveTo(22, 4);
+  c.lineTo(w - 22, 4);
+  c.lineTo(w - 26, floor - 6);
+  c.quadraticCurveTo(w - 30, floor, w - 44, floor);
+  c.lineTo(44, floor);
+  c.quadraticCurveTo(30, floor, 26, floor - 6);
+  c.closePath();
+  c.fill();
+  paintLegs(c, w);
+  return q.cv;
+}
+/** the butler's limb, `w` long, made once (STAND-IN: boughMid, boughEndL, boughEndR). His feet are LIMB.top down it */
+export function limbPic(w: number): HTMLCanvasElement | null {
+  const q = sheetFor(w, LIMB.h);
+  return q && paintLimb(q.c, w) ? q.cv : null;
+}
+/** one length of the vine it hangs on, made once: the painted liana, thin, in leaf */
+const VINE = { w: 44, h: 260 } as const;
+let vinePic: HTMLCanvasElement | null = null;
+function vine(): HTMLCanvasElement | null {
+  if (vinePic) return vinePic;
+  const q = protoArtReady() ? sheetFor(VINE.w, VINE.h) : null;
+  if (!q) return null;
+  lianaStrand(q.c, VINE.w / 2, 0, VINE.h, 0.42);
+  let ok = true;
+  for (const [key, dx, y, w, rot] of [['green_A01_3', -8, 34, 17, 0.8], ['green_A02_3', 8, 78, 16, -0.7], ['green_A09_0', -7, 132, 15, 0.5], ['green_A01_3', 8, 171, 17, -0.9], ['green_A02_3', -8, 226, 16, 0.6]] as const) ok = drawLeafPiece(q.c, key, VINE.w / 2 + dx, y, w, 0, { rot }) && ok;
+  return ok ? (vinePic = q.cv) : null;
+}
+/** the limb from x0 with his feet at y, hung on its vines, up past the view's top `y0` */
+export function drawLimb(ctx: CanvasRenderingContext2D, pic: HTMLCanvasElement, x0: number, y: number, w: number, y0: number, view: { x0: number; x1: number }): void {
+  const v = vine();
+  if (v) for (const at of limbVines(w)) if (x0 + at > view.x0 - VINE.w && x0 + at < view.x1 + VINE.w) for (let b = y + 4, i = 0; b > y0 - 20; b -= VINE.h - 1, i++) ctx.drawImage(v, x0 + at - VINE.w / 2, b - VINE.h, VINE.w, VINE.h);
+  ctx.drawImage(pic, x0, y - LIMB.top, w, LIMB.h);
 }
 /** A TROLLEY'S RAIL: two silk threads from bank to bank under its wheels (the painted dewy thread), dipping where it is and shivering as it rolls over them */
 export function drawRail(ctx: CanvasRenderingContext2D, tr: Trolley, st: TrolleyState, t: number): void {
@@ -399,58 +461,68 @@ export function drawLeafRun(ctx: CanvasRenderingContext2D, x: number, y: number,
   }
   ctx.restore();
 }
-/** a silk thread hung straight up from (x, y), `h` long */
-export function drawHang(ctx: CanvasRenderingContext2D, x: number, y: number, h: number): void {
-  ctx.save();
-  ctx.translate(x, y);
-  ctx.rotate(-Math.PI / 2);
-  drawW5Box(ctx, 'silkThread', 0, -4, h, 9);
-  ctx.restore();
-}
+/** how far the cloth leans at the most as it sways (px across for each px down) */
+const SWAY = 0.045;
 /** the bump's half width (px), how far the top swells over him and the hem lifts (px; under 0 it hangs lower, so only his paws and
  *  his tail peep out: the lead's note, 12-22), and how high the cups on it hop (px): big enough to laugh at on an
  *  upright phone (the lead's note, 12-22) */
-export const BUMP = { half: 64, lift: -5, up: 24, strip: 2.5, hop: 13 } as const;
+export const BUMP = { half: 64, lift: -5, up: 24, strip: 2.5, hop: 13, /** how much of the cloth is taken away over his middle (0..1) */ thin: 0.62 } as const;
 /** how much it swells at x with him at `bump` (0..1), rolling a little as he goes */
 const swell = (x: number, bump: number, t: number): number => {
   // (a round back, not a tent: level over his middle, then down to the flat cloth)
   const v = Math.max(0, Math.min(1, (1 - Math.abs(x - bump) / BUMP.half) / 0.8));
   return v * v * (3 - 2 * v) * (0.9 + 0.1 * Math.sin(t * 9));
 };
+/** where he is under it: that stretch of the cloth is put together here, then laid on as one piece (one canvas, kept) */
+let overHim: { cv: HTMLCanvasElement; c: CanvasRenderingContext2D } | null = null;
 /**
- * the cloth's front from its picture, its left at x0 on the floor y. `bump`: he is under it at that x: the drape swells over him and its hem lifts,
- * so his paws show; drawn in strips only there. One picture otherwise
+ * the cloth's front from its picture, its left at x0 on the floor y. `bump`: he is under it at that x: the drape swells over him and its hem hangs lower, and
+ * it is thin over him, so his shape shows through and he and what falls on him are never lost. One picture otherwise
  */
 export function drawCloth(ctx: CanvasRenderingContext2D, pic: HTMLCanvasElement, x0: number, y: number, w: number, bump: number | null, t: number): void {
   const top = y - CLOTH.up - TOP, h = CLOTH.up + TOP;
-  if (bump === null) {
+  // (it hangs from the table's edge and sways there, its hem most)
+  const sway = SWAY * Math.sin(t * 1.3 + x0 * 0.01), hang = y - CLOTH.up + 6;
+  ctx.save();
+  ctx.transform(1, 0, sway, 1, -sway * hang, 0);
+  if (bump !== null) overHim ??= sheetFor(2 * BUMP.half, h + BUMP.up + 12);
+  if (bump === null || !overHim) {
     ctx.drawImage(pic, x0, top, w, h);
+    ctx.restore();
     return;
   }
-  const a = Math.max(x0, bump - BUMP.half), b = Math.min(x0 + w, bump + BUMP.half);
-  // (`k0`, `k1`: how swollen at its two sides; each strip is slanted between them, so the edge runs smooth)
-  const slice = (p: number, q: number, k0: number, k1 = k0) => {
-    if (q - p < 0.5) return;
+  // (cut on the picture's own pixels, so its three pieces meet without a line)
+  const snap = (x: number) => x0 + Math.round((x - x0) * RES) / RES, a = snap(Math.max(x0, bump - BUMP.half)), b = snap(Math.min(x0 + w, bump + BUMP.half));
+  for (const [p, q] of [[x0, a], [b, x0 + w]]) if (q - p > 0.2) { const sx = Math.round((p - x0) * RES); ctx.drawImage(pic, sx, 0, Math.min(pic.width - sx, Math.round((q - p) * RES)), pic.height, p, top, q - p, h); }
+  const { cv, c } = overHim, up = BUMP.up + 2;
+  c.save();
+  c.setTransform(1, 0, 0, 1, 0, 0);
+  c.clearRect(0, 0, cv.width, cv.height);
+  c.setTransform(RES, 0, 0, RES, -a * RES, (up - top) * RES);
+  // (swollen: its top up, its hem lower; each strip slanted between its two sides, so the edge runs smooth)
+  for (let p = a; p < b - 0.01; p += BUMP.strip) {
+    const q = Math.min(b, p + BUMP.strip), k0 = swell(p, bump, t), k1 = swell(q, bump, t), k = (k0 + k1) / 2, lean = (BUMP.up * 0.7 + BUMP.lift * 0.3) * (k0 - k1) / (q - p);
     const sx = (p - x0) * RES, sw = Math.min(pic.width - sx, (q - p) * RES);
-    // (swollen: its top up, its hem lifted)
-    const k = (k0 + k1) / 2, lean = (BUMP.up * 0.7 + BUMP.lift * 0.3) * (k0 - k1) / (q - p); // (nearer the top's slope than the lace's)
-    if (lean) { ctx.save(); ctx.transform(1, lean, 0, 1, 0, -lean * ((p + q) / 2)); }
-    ctx.drawImage(pic, sx, 0, sw, pic.height, p, top - BUMP.up * k, q - p + 0.4, h + (BUMP.up - BUMP.lift) * k);
-    if (lean) ctx.restore();
-  };
-  slice(x0, a, 0);
-  for (let p = a; p < b; p += BUMP.strip) {
-    const q = Math.min(b, p + BUMP.strip), k0 = swell(p, bump, t), k1 = swell(q, bump, t);
-    slice(p, q, k0, k1);
+    if (sw <= 0) break;
+    c.save();
+    c.transform(1, lean, 0, 1, 0, -lean * ((p + q) / 2));
+    c.drawImage(pic, sx, 0, sw, pic.height, p, top - BUMP.up * k, q - p + 0.4, h + (BUMP.up - BUMP.lift) * k);
+    c.restore();
   }
-  slice(b, x0 + w, 0);
-  // (its soft shade, so the swell reads round)
-  const g = ctx.createRadialGradient(bump - 8, y - CLOTH.up * 0.55, 6, bump, y - CLOTH.up * 0.45, BUMP.half);
-  g.addColorStop(0, 'rgba(255, 255, 255, 0.28)');
-  g.addColorStop(0.6, 'rgba(120, 92, 130, 0.16)');
-  g.addColorStop(1, 'rgba(120, 92, 130, 0)');
-  ctx.fillStyle = g;
-  ctx.fillRect(a, y - CLOTH.up, b - a, CLOTH.up - CLOTH.hem - Math.max(0, BUMP.lift));
+  // (thin over him, from under the lace down: his shape shows through)
+  c.globalCompositeOperation = 'destination-out';
+  c.translate(bump, y - 20);
+  c.scale(1, 0.72);
+  const thin = c.createRadialGradient(0, 0, 14, 0, 0, 50);
+  thin.addColorStop(0, `rgba(0, 0, 0, ${BUMP.thin})`);
+  thin.addColorStop(0.62, `rgba(0, 0, 0, ${BUMP.thin * 0.8})`);
+  thin.addColorStop(1, 'rgba(0, 0, 0, 0)');
+  c.fillStyle = thin;
+  c.fillRect(-52, -46, 104, 90);
+  c.restore();
+  const cw = Math.round((b - a) * RES);
+  ctx.drawImage(cv, 0, 0, cw, cv.height, a, top - up, b - a, cv.height / RES);
+  ctx.restore();
 }
 /** the tip of his tail behind the hem, wagging a little as he creeps: always out, so where he is and which way he goes is never lost (a small code-drawn touch,
  *  in his own browns) */
