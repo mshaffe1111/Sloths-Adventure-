@@ -1,6 +1,6 @@
 /**
  * Stills of THE LEAN TOY (ENG-W6HERD; direct/leanHarness.ts) on the real page at phone size, upright 390x844 and sideways 844x390, 2x:
- *   node tools/engine/leanshoot.mjs <out dir> <scene: breath|room|catch|brink> [port] [easy]
+ *   node tools/engine/leanshoot.mjs <out dir> <scene: breath|room|catch|brink|heavy> [port] [easy]
  * (faceshoot.mjs's harness.) Each shot's line: his place and every stone's state.
  */
 import { spawn } from 'node:child_process';
@@ -18,7 +18,7 @@ const port = Number(portArg || 5591);
 const setting = which === 'easy' ? 'easy' : 'normal';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 fs.mkdirSync(outDir, { recursive: true });
-const toyId = { catch: '7-71', brink: '7-72' }[toyName] ?? '7-70';
+const toyId = { catch: '7-71', brink: '7-72', heavy: '7-57' }[toyName] ?? '7-70';
 
 const vite = spawn('npx', ['vite', '--port', String(port), '--host', '127.0.0.1', '--strictPort'], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'], detached: true });
 let vout = '';
@@ -42,6 +42,19 @@ const till = async (h, i, phase, t = 0, cap = 9000) => {
   throw new Error(`stone ${i} never ${phase}`);
 };
 const SCENES = {
+  /** 7-7 whole (DIRECT-62; direct/heavyHarness.ts): room 1 by keys as a child goes at it (up the vine, on the way he walks, off the wrong edge, its laugh); each door; the rest and the step up */
+  async heavy(h) {
+    const st = state(h), kb = h.page.keyboard, doors = await h.read(() => window.__engine().pieces.find((q) => q.kind === 'roller').rows.map((q) => q.edges.bounds));
+    const until = async (f, a, cap = 9000) => { for (let k = 0; k < cap / 34; k++) { if (await h.read(f, a)) return true; await h.step(34); } return false; };
+    await h.shot('0-door-1', st);
+    await kb.down('ArrowRight'); await until((x) => window.__engine().player.x > x, doors[0][0] + 128); await kb.up('ArrowRight');
+    await kb.down('ArrowUp'); await until(() => window.__engine().player.y < 764 || window.__engine().player.grounded && window.__engine().player.y < 800, 0); await kb.up('ArrowUp');
+    await kb.down('ArrowRight'); await kb.down('Space'); await h.step(100); await kb.up('Space'); await until(() => window.__engine().pieces.find((q) => q.kind === 'roller').stones[0].r.phase === 'think', 0); await h.shot('1-he-leans', st);
+    await till(h, 0, 'fall', 0, 12000); await kb.up('ArrowRight'); await till(h, 0, 'laugh', 0.4); await h.shot('1-the-laugh', st); await till(h, 0, 'sleep'); await h.shot('1-home-again', st);
+    for (let k = 1; k < doors.length; k++) { const up = k === doors.length - 1 ? 160 : 0; await h.stand(doors[k][0] - 44, 1000 - up, 1200); await h.shot(`${k + 1}-door`, st); await h.key('ArrowRight', 260); await h.step(1500); await h.shot(`${k + 1}-one-step-in`, st); }
+    await h.stand(doors[4][1] + 120, 1000, 300); await kb.down('ArrowRight'); await until((x) => window.__engine().player.x > x, doors[4][1] + 380); await kb.up('ArrowRight'); await h.step(600); await h.shot('8-the-rest', st);
+    await h.stand(doors[5][1] + 90, 1000, 900); await h.shot('9-the-step-up', st);
+  },
   /** the breath of one row, a picture every eighth of it, and the roll */
   async breath(h) {
     const st = state(h);
