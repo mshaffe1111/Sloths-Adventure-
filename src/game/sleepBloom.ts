@@ -53,6 +53,10 @@ export const SLEEP = {
   blink: 0.9,
   /** the bloom calls (opens and shuts once) from this many falls on, over this long (s) */
   calls: 3, call: 1.1,
+  /** down in the gap a row is for this long (s), and a few of its lights go back toward the bloom, slowly: this many, this fast while he stands
+   *  and while he comes along (px/s), never further ahead of him than `lead` while he stands and `ahead` while
+   *  he walks (px, so an upright view holds them), and they stop at its rim */
+  down: 3, guides: 3, drift: 100, along: 400, lead: 72, ahead: 150,
 } as const;
 
 /** one place the lights become: its middle and its top (world px) */
@@ -102,7 +106,7 @@ export interface Glass {
 }
 export interface SleepIn { near: boolean; vx: number; grounded: boolean; glass: Glass }
 export type SleepPhase = 'awake' | 'asleep' | 'joining' | 'done';
-export type SleepEvent = 'near' | 'open' | 'touched' | 'eyes' | 'bow' | 'line' | 'asleep' | 'start' | 'light' | 'awake' | 'call';
+export type SleepEvent = 'near' | 'open' | 'touched' | 'eyes' | 'bow' | 'line' | 'asleep' | 'start' | 'light' | 'awake' | 'call' | 'guide';
 
 export interface SleepRun {
   phase: SleepPhase;
@@ -147,6 +151,8 @@ export function answerOrder(at: ReadonlyArray<{ x: number; y: number }>, finger?
   const k = finger ? at.reduce((b, q, i) => (Math.hypot(q.x - finger.x, q.y - finger.y) < Math.hypot(at[b].x - finger.x, at[b].y - finger.y) ? i : b), 0) : 0;
   return at.map((_, i) => i).sort((a, b) => Math.abs(a - k) - Math.abs(b - k) || a - b);
 }
+/** he is down in the gap a row is for: under its floor, between its stem and its light */
+export const inGap = (l: BloomRow, x: number, y: number): boolean => !!l.light && y > l.floor + 40 && (x - l.x) * (x - l.light.x) < 0;
 /** where on the ladder a resting finger is (s), under 0 before it rests */
 export const ladderAt = (r: SleepRun): number => r.rest - SLEEP.rests;
 const toward = (v: number, to: number, d: number): number => (v < to ? Math.min(to, v + d) : Math.max(to, v - d));

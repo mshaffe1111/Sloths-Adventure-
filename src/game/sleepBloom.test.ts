@@ -356,3 +356,35 @@ test('three hands and one that never lets go reach the way out, at the shortest 
     assert.ok(q.done, `${s} ${b} ${who} ${seed}: at ${q.at}`);
   }
 });
+
+for (const slept of [false, true]) test(`down in a gap for 3 s (${slept ? 'its lights are his bridge already' : 'he has not slept'}): three lights go back ahead of him, slowly, in an upright view, and stop at the bloom's rim`, () => {
+  const t = toy(), rim = { x: T.one, y: T.floor - 124 };
+  if (slept) { by(t); t.lay(0); until(t, () => t.r.phase === 'asleep', 3); t.lay(1); until(t, () => t.r.phase === 'done' && t.r.dark === 0, 5); }
+  t.lay(1); t.stand(T.edge1 + T.gap - 40, T.floor + T.drop);
+  t.go(2.8, { right: true });
+  const guides = () => t.piece.guides;
+  assert.equal(guides(), null, 'not before');
+  until(t, () => guides() !== null, 0.4, { right: true });
+  assert.equal(guides()?.at.length, 3);
+  let fastest = 0, was = guides()!.at.map((q) => ({ ...q }));
+  for (let i = 0; i < 120; i++) { t.sim.frame({ right: true }); guides()!.at.forEach((q, j) => { fastest = Math.max(fastest, Math.hypot(q.x - was[j].x, q.y - was[j].y) / DT); }); was = guides()!.at.map((q) => ({ ...q })); }
+  assert.ok(fastest <= SLEEP.drift + 1, `slow: ${fastest.toFixed(0)} px/s`);
+  for (const q of guides()!.at) assert.ok(q.x < t.sim.p.x - 25 && q.x > t.sim.p.x - 125 && Math.abs(q.y - t.sim.p.y) < 200, `they wait on the bloom's side of him, in view: ${Math.round(q.x - t.sim.p.x)}, ${Math.round(q.y - t.sim.p.y)}`);
+  let lost = -999;
+  until(t, () => t.sim.p.x < T.edge1 + T.gap - 340, 4, { left: true });
+  until(t, () => { lost = Math.max(lost, ...guides()!.at.map((q) => q.x - t.sim.p.x)); return t.sim.p.x < T.edge1 + 200; }, 6, { left: true });
+  assert.ok(lost < -10, `they keep ahead of him as he comes: ${lost.toFixed(0)}`);
+  // (he goes on past the bloom: they stay by it)
+  t.stand(T.one - 300);
+  if (slept) { t.go(1); assert.equal(guides(), null, 'he has his bridge: they are done'); return; }
+  t.go(6);
+  for (const q of guides()!.at) assert.ok(Math.hypot(q.x - rim.x, q.y - rim.y) < 60, `at the rim: ${Math.round(q.x)}, ${Math.round(q.y)}`);
+  t.lay(0); until(t, () => t.r.phase === 'asleep', 3); t.go(1.5);
+  assert.equal(guides(), null);
+});
+
+test('no lights go back with one who is out again before 3 s, or on the floor above', () => {
+  const t = toy();
+  t.lay(1); t.stand(T.edge1 + 60, T.floor + T.step[1]); t.go(2.5); t.stand(T.one - 300); t.go(5);
+  assert.equal(t.piece.guides, null);
+});

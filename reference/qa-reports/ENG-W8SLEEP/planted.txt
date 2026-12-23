@@ -63,3 +63,8 @@ Planted one at a time in a side copy at 4b74261ba5; each line: the fault, then w
 == the bow with the words
 ✖ the child who never lets go: his eyes once at 5 s, the words once at 9 s at the first bloom only, asleep at 14 s all the same
 ℹ fail 1
+== the lights go back at once: # fail 3
+== they rush: # fail 1
+== they go home without him: # fail 2
+== they trail behind him: # fail 2
+== they never stop at the rim: # fail 1

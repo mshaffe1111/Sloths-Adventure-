@@ -33,6 +33,8 @@ export class SleepWatch {
   began: number | null = null;
   ended: number | null = null;
   falls = 0;
+  /** by row: times its lights went back with him (he may never have stood by the bloom) */
+  readonly shown: Record<number, number> = {};
   private seen = 0;
   private was = 0;
   private count = 0;
@@ -40,7 +42,9 @@ export class SleepWatch {
   step(piece: Pick<SleepPiece, 'log' | 'runs'>, g: Pick<Glass, 'fingers'>, t: number, moving: boolean) {
     if (this.began === null && moving) this.began = t;
     for (; this.seen < piece.log.length; this.seen++) {
-      const e = piece.log[this.seen], b = this.plays.find((q) => q.row === e.row);
+      const e = piece.log[this.seen];
+      if (e.what === 'guide') { this.shown[e.row] = (this.shown[e.row] ?? 0) + 1; continue; }
+      const b = this.plays.find((q) => q.row === e.row);
       if (e.what === 'near') {
         if (b) b.visits++;
         else this.plays.push({ row: e.row, ready: e.t, off: null, fingers: g.fingers, lifts: [], back: [], ladder: 0, line: false, asleep: null, by: null, black: null, awake: null, visits: 1 });
@@ -74,6 +78,7 @@ export class SleepWatch {
         + (b.asleep === null ? 'did not sleep' : `asleep after ${s(b.asleep - b.ready)}${b.by === 'rest' ? ' BY THE RESTING THUMB' : ''}, ${b.black === null ? 'still in the black' : `${s(b.black)} in the black`}`)),
       ...(this.plays.length > 1 && this.plays[0].asleep !== null && this.plays[1].asleep !== null
         ? [`bloom 2 took ${Math.round((100 * (this.plays[1].asleep - this.plays[1].ready)) / (this.plays[0].asleep - this.plays[0].ready))} in 100 of bloom 1's time (under 50 is what we hope for)`] : []),
+      ...Object.entries(this.shown).map(([row, n]) => `down in gap ${Number(row) + 1} for 3 s or more, and the lights showed him back: ${n}x`),
       this.ended === null ? 'not finished' : `${(this.ended - t0).toFixed(1).padStart(5)} s  at the way out`,
     ];
   }

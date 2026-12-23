@@ -3,12 +3,12 @@
  * glass, steps each bloom, holds him while he sleeps, lays the places he wakes to, and draws it: the bloom, the dark coming in, the lights,
  * and a ring that lifts away under a finger that rests. `log` is what happened and when (game time), for the tests and the toy's play log.
  * It names no stage. The places are FIREFLIES: awake they hang loose over the way and part round him; for a sleeper they settle in rows, and a row
- * holds him. The dream is a STAND-IN: black, and those lights, that join up.
+ * holds him. Down in the gap a while, a few of them go back toward the bloom, ahead of him, and stop at its rim. The dream is a STAND-IN: black, and those lights, that join up.
  */
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import type { Platform } from '../types.ts';
 import { sound } from '../audio.ts';
-import { answerOrder, BOUGH, bowAt, breathAt, callsHim, fellPast, holds, ladderAt, newSleep, SLEEP, sleepTime, stepSleep, type BloomLaid, type Glass, type SleepEvent, type SleepRun } from '../sleepBloom.ts';
+import { answerOrder, BOUGH, bowAt, breathAt, callsHim, fellPast, holds, inGap, ladderAt, newSleep, SLEEP, sleepTime, stepSleep, type BloomLaid, type Glass, type SleepEvent, type SleepRun } from '../sleepBloom.ts';
 
 const NONE: Glass & { spots: ReadonlyArray<{ x: number; y: number }> } = { fingers: 0, begun: 0, held: false, moves: 0, breaks: 0, away: false, spots: [] };
 /** the look (world px): the stem's height, a petal's length, the glow; the ring under a finger: its size, how far it lifts and how long one takes */
@@ -36,6 +36,9 @@ export class SleepPiece implements StagePiece {
   /** the order the lights answer in, and breaths heard since he slept */
   order: number[] = [];
   private breaths = 0;
+  /** the lights that go back with him: of which row's which place, and where they are now */
+  guides: { row: number; k: number; at: Array<{ x: number; y: number }>; fade: number } | null = null;
+  private downFor = 0;
   private since = 0;
 
   constructor(readonly rows: readonly BloomLaid[], host: PieceHost) {
@@ -73,10 +76,34 @@ export class SleepPiece implements StagePiece {
       }
     });
     if (!mine && p.idleBy) { p.idleBy = undefined; p.sleepy = undefined; }
+    this.guide(dt, host);
     // (he ran past one that has not slept yet, and fell)
     const past = this.rows.findIndex((l, i) => this.runs[i].phase === 'awake' && p.y > l.floor + FELL && Math.abs(p.x - l.x) < 520);
     if (past >= 0 && this.under === null) { this.under = past; fellPast(this.runs[past]); }
     if (past < 0 && p.grounded) this.under = null;
+  }
+
+  /** a while at the bottom: three of the loose lights drift back toward the bloom, slowly, waiting for him a little way ahead; at its rim they stop */
+  private guide(dt: number, host: PieceHost) {
+    const p = host.player, row = this.rows.findIndex((l) => inGap(l, p.x, p.y));
+    this.downFor = row >= 0 && (p.grounded || this.downFor > 0) ? this.downFor + dt : 0;
+    if (row >= 0 && this.downFor >= SLEEP.down && this.guides?.row !== row) {
+      const w = this.rows[row].wakes, k = w.reduce((b, q, i) => (Math.abs(q.x - p.x) < Math.abs(w[b].x - p.x) ? i : b), 0);
+      this.guides = { row, k, fade: 0, at: Array.from({ length: SLEEP.guides }, (_, j) => { const [dx, dy] = loose(k, j, host.t); return { x: w[k].x + dx, y: w[k].y + dy }; }) };
+      this.log.push({ t: host.t, row, what: 'guide', ladder: 0 });
+    }
+    const g = this.guides;
+    if (!g) return;
+    const l = this.rows[g.row], r = this.runs[g.row], d = l.x < l.light!.x ? -1 : 1, rim = l.floor - LOOK.stem - 12;
+    // (their work is done once he is up and has slept, or sleeps)
+    if (r.phase !== 'awake' && !(r.phase === 'done' && (inGap(l, p.x, p.y) || this.downFor > 0))) { g.fade += dt * 1.5; if (g.fade >= 1) { this.guides = null; return; } }
+    const comes = p.vx * d > 60, ahead = p.x + d * (comes ? SLEEP.ahead : SLEEP.lead), x = d < 0 ? Math.max(l.x, ahead) : Math.min(l.x, ahead), home = Math.abs(x - l.x) < 1;
+    g.at.forEach((q, j) => {
+      const a = host.t * 0.9 + j * 2.1, far = Math.max(0, Math.min(1, (Math.abs(q.x - l.x) - 80) / 420));
+      const gx = x + (home ? Math.cos(a) * 34 : (j - 1) * 27 + 6 * Math.sin(a)), gy = rim + far * (Math.max(p.y, l.floor) - 105 - rim) + (home ? Math.sin(a) * 26 : 14 * Math.sin(a * 1.3) + (j - 1) * 12);
+      const dx = gx - q.x, dy = gy - q.y, s = Math.hypot(dx, dy), go = Math.min(s * (comes ? 5 : 1.6), comes ? SLEEP.along : SLEEP.drift) * dt;
+      if (s > 0.01) { q.x += (dx / s) * Math.min(s, go); q.y += (dy / s) * Math.min(s, go); }
+    });
   }
 
   /** the view opens to hold him, the places and the pale light */
@@ -106,6 +133,8 @@ export class SleepPiece implements StagePiece {
     // (what he has woken to stays: only a sleep under way is ended)
     this.runs.forEach((r, i) => { if (r.phase !== 'done') this.runs[i] = { ...newSleep(g), falls: r.falls, said: r.said, bowed: r.bowed }; });
     this.yawnAt = null;
+    this.guides = null;
+    this.downFor = 0;
   }
 
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
@@ -121,6 +150,7 @@ export class SleepPiece implements StagePiece {
       if (l.walker && l.walker.x1 > x0 && l.walker.x0 < x1) this.walker(ctx, l.walker, l.floor, host.t);
       if (r.phase === 'awake') l.wakes.forEach((w, k) => { if (w.x > x0 && w.x < x1) this.flies(ctx, w.x, w.y, k, host); });
       if (r.phase === 'done' && r.t >= SLEEP.spread) for (const w of l.wakes) if (w.x > x0 && w.x < x1) this.bough(ctx, w.x, w.y, w.w ?? BOUGH.w);
+      if (this.guides?.row === i) this.guides.at.forEach((q, j) => this.fly(ctx, q.x, q.y, 1.35, (0.8 + 0.2 * Math.sin(host.t * 2.3 + j * 2.1)) * (1 - this.guides!.fade)));
       if (l.x > x0 && l.x < x1) this.bloom(ctx, l, r, this.lean[i], host.t, l.line ? bowAt(r) : null);
     });
   }
@@ -146,16 +176,22 @@ export class SleepPiece implements StagePiece {
   private flies(ctx: CanvasRenderingContext2D, x: number, y: number, k: number, host: PieceHost) {
     const p = host.player, px = p.x, py = p.y - 45;
     for (let j = 0; j < FLIES.n; j++) {
+      // (three of these have gone with him)
+      if (this.guides && this.rows[this.guides.row].wakes[this.guides.k].x === x && this.guides.k === k && j < SLEEP.guides) continue;
       const [dx, dy] = loose(k, j, host.t);
       let fx = x + dx, fy = y + dy;
       const ox = fx - px, oy = fy - py, d = Math.hypot(ox, oy) || 1;
       if (d < FLIES.part) { const m = FLIES.part * (0.55 + 0.45 * (d / FLIES.part)) / d; fx = px + ox * m; fy = py + oy * m; }
       const a = 0.7 + 0.3 * Math.sin(host.t * 2.3 + k * 1.3 + j * 2.1);
-      ctx.fillStyle = `rgba(${LOOK.gold}, ${0.16 * a})`;
-      ctx.beginPath(); ctx.arc(fx, fy, 12, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = `rgba(255, 246, 200, ${a})`;
-      ctx.beginPath(); ctx.arc(fx, fy, 3.4, 0, Math.PI * 2); ctx.fill();
+      this.fly(ctx, fx, fy, 1, a);
     }
+  }
+
+  private fly(ctx: CanvasRenderingContext2D, x: number, y: number, s: number, a: number) {
+    ctx.fillStyle = `rgba(${LOOK.gold}, ${0.16 * a})`;
+    ctx.beginPath(); ctx.arc(x, y, 12 * s, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = `rgba(255, 246, 200, ${a})`;
+    ctx.beginPath(); ctx.arc(x, y, 3.4 * s, 0, Math.PI * 2); ctx.fill();
   }
 
   /** something round on short legs, up and down its floor, looking where it goes */
