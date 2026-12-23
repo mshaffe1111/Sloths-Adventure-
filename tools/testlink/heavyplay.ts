@@ -70,25 +70,30 @@ const go = async (x: number, up: number, last = x) => {
     if (step.how === 'vine') {
       const v = step.vine!; if (step.to.up > a.up) { await steer(v, 7); await thumb('up'); await until((z) => z.up >= step.to.up - 4, 8, 'up the vine'); await thumb(step.to.x > v ? 'right' : 'left'); if ((await see()).climb) await hop(); }
       await until(land, 3, 'off the vine').catch(() => undefined); await thumb(null); await steer(step.to.x, 22, 2);
-    } else if (step.how === 'hop') {
-      if (Math.abs(step.to.x - a.x) > 80) { await thumb(d); await until((z) => (z.x - a.x) * (d === 'right' ? 1 : -1) > 18, 2, 'a run up').catch(() => undefined); } else { await steer(a.x, 14); await thumb(d); }
-      await hop(); for (const end = Date.now() + 1800; Date.now() < end; ) { q = await see(); if (land(q) && Math.abs(q.x - step.to.x) < 40) break; await thumb(Math.abs(q.x + q.vx * 0.05 - step.to.x) < 12 ? null : step.to.x > q.x ? 'right' : 'left'); await nap(8); } await thumb(null);
-    } else { await thumb(d); await until((z) => (z.g && Math.abs(z.up - step.to.up) < 8 && Math.abs(z.x - step.to.x) < 24) || z.climb, 3, `${step.how} to ${step.to.x},${step.to.up}`).catch(() => undefined); await thumb(null); }
+    } else {
+      // (a hop: over two places with a run up, up one from where he stands; a walk and a drop: only steered)
+      if (step.how === 'hop') { if (Math.abs(step.to.x - a.x) > 80) { await thumb(d); await until((z) => (z.x - a.x) * (d === 'right' ? 1 : -1) > 10, 2, 'a run up').catch(() => undefined); } else { await steer(a.x, 14); await thumb(d); } await hop(); }
+      for (const end = Date.now() + 2200; Date.now() < end; ) { q = await see(); if (q.climb || (land(q) && Math.abs(q.x - step.to.x) < 34)) break; await thumb(Math.abs(q.x + q.vx * 0.09 - step.to.x) < 14 ? null : step.to.x > q.x ? 'right' : 'left'); await nap(4); }
+      await thumb(null);
+    }
   }
   throw new Error(`he never got to ${x},${up}`);
 };
 /** one push: round to its other side, and lean till it goes over an edge or is home. `bad`: a wrong one, this many places at the most */
 const push = async (little: boolean, mid: number, up: number, to: number, name: string, bad = 0) => {
-  const q0 = await see(), i = q0.stones.findIndex((z) => z.little === little && Math.abs(z.mid - mid) < 6 && Math.abs(z.up - up) < 6), s = q0.stones[i]; if (!s) throw new Error(`no ${little ? 'little' : 'big'} one at ${mid},${up}`);
+  // (the nearest of its kind on that floor: a slip of the thumb may have left it a place further on, and it goes back to where the last lean began)
+  const q0 = await see(), s = q0.stones.filter((z) => z.little === little && Math.abs(z.up - up) < 6).sort((x, y) => Math.abs(x.mid - mid) - Math.abs(y.mid - mid))[0]; if (!s) throw new Error(`no ${little ? 'little' : 'big'} one at ${mid},${up}`);
+  const i = q0.stones.indexOf(s), far = Math.abs(s.mid - mid); mid = s.mid; let lay = mid;
   await go(mid - to * 80, up, mid - to * (s.size / 2 + 30));
   const t0 = (await see()).t; await thumb(to > 0 ? 'right' : 'left');
   await until((z) => ['roll', 'tip', 'fall', 'bed', 'in'].includes(z.stones[i].phase), 6, 'it will not go'); const t1 = (await see()).t;
-  await until((z) => ['tip', 'fall', 'in', 'bed'].includes(z.stones[i].phase) || (bad && Math.abs(z.stones[i].mid - mid) > bad * 80 - 28), 9, 'it does not get there'); await thumb(null);
+  await until((z) => { const w = z.stones[i]; if (w.phase === 'sleep' || w.phase === 'think') lay = w.mid; return ['tip', 'fall', 'in'].includes(w.phase) || !!(bad && Math.abs(w.mid - mid) > bad * 80 - far - 28); }, 14, 'it does not get there'); await thumb(null);
   if (!bad) { await shot(`room-${name}-${little ? 'little' : 'big'}`); await until(quiet, 9, 'it does not lie still'); return; }
   const n = q0.laughs, still = await until((z) => ['sleep', 'laugh', 'wake'].includes(z.stones[i].phase), 6, 'it does not come to rest'), l = await until((z) => z.laughs > n, 9, 'it does not laugh'); await nap(350); await shot(`room-${name}-the-laugh`);
   await until((z) => z.stones[i].phase === 'home', 6, 'it does not go home'); await nap(250); await shot(`room-${name}-on-its-way-home`); const e = await until(quiet, 9, 'it does not get home');
   say(`room ${name}, one wrong push: his lean till it rolled ${(t1 - t0).toFixed(1)} s, it lay still ${(l.t - still.t).toFixed(1)} s, then the laugh and the way home ${(e.t - l.t).toFixed(1)} s; from the lean to where it lay before: ${(e.t - t0).toFixed(1)} s; it is back at ${e.stones[i].mid},${e.stones[i].up}`);
-  if (Math.abs(e.stones[i].mid - mid) > 3 || Math.abs(e.stones[i].up - up) > 3) throw new Error('it is not where it lay before');
+  if (lay !== mid) say(`   (his thumb slipped: that was two leans, the second from ${lay})`);
+  if (Math.abs(e.stones[i].mid - lay) > 3 || Math.abs(e.stones[i].up - up) > 3) throw new Error('it is not where it lay before');
 };
 let fault = '';
 try {
