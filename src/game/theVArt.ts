@@ -3,7 +3,7 @@
  * up with the spear, bubbles, bones, the bark he can reach. Every picture is a
  * NAMED STAND-IN (V_FRAMES), baked once and stamped: no gradient, filter, clip or path made in a frame (PERFORMANCE-RULES §2).
  * Read by SHAPE and MOTION: the wake is an arrowhead that points where he goes and closes up when he stops, never round as the warning's rings are;
- * wet bark has clumps of barnacles that drip, dry bark has tufts of grass; the mud is a brown bank that stands out of the water.
+ * a root to hang from has barnacles and drips under it where he can reach, straw where he cannot; high bark has tufts of dry grass; the mud is a brown bank that stands out of the water.
  */
 type G = CanvasRenderingContext2D;
 export const V_FRAMES = {
@@ -16,8 +16,7 @@ export const V_FRAMES = {
   pop: { w: 96, h: 70, n: 1, what: 'the bubble gone: short strokes all round where it was' },
   fruit: { w: 46, h: 58, n: 1, what: 'a ripe jackfruit, lumpy, yellow and green, on a short stalk' },
   stalk: { w: 40, h: 90, n: 1, what: 'the foot of the vine it hangs from, two leaves on it; the vine goes on up out of the picture' },
-  wet: { w: 104, h: 54, n: 2, what: 'a clump of barnacles on wet, shining bark under his reach, a drip off it' },
-  wetUnder: { w: 104, h: 46, n: 2, what: 'the underside of a root he can reach: a dark wet shine, barnacles hanging from it mouth down, two long drips' },
+  wetUnder: { w: 104, h: 46, n: 3, what: 'the underside of a root he can reach: a dark wet shine, bone-gray barnacles hanging from it mouth down, big and small in uneven clumps, its drips the brightest of it' },
   dryUnder: { w: 46, h: 40, n: 2, what: 'the underside of a root clear of him: a wisp of dry straw-coloured moss hanging' },
   dry: { w: 40, h: 22, n: 2, what: 'a tuft of dry straw-coloured grass on bark over his reach' },
   mud: { w: 160, h: 132, n: 1, what: 'a bank of thick mud under the roots, standing a little out of the water, dull and wet on top, going down into the gray; repeats across' },
@@ -47,8 +46,8 @@ export function paintV(name: VFrame, i: number, g: G): void { PAINT[name](g, V_F
 const barnacle = (g: G, x: number, y: number, r: number) => {
   // (a small volcano: a wide foot, ribs, a dark mouth)
   g.beginPath(); g.moveTo(x - r, y); g.bezierCurveTo(x - r * 0.9, y - r * 0.5, x - r * 0.62, y - r * 1.25, x - r * 0.42, y - r * 1.3); g.lineTo(x + r * 0.42, y - r * 1.3); g.bezierCurveTo(x + r * 0.62, y - r * 1.25, x + r * 0.9, y - r * 0.5, x + r, y); g.quadraticCurveTo(x, y + r * 0.34, x - r, y); g.closePath();
-  g.fillStyle = '#e4e6da'; g.fill(); g.strokeStyle = INK; g.lineWidth = 1.8; g.lineJoin = 'round'; g.stroke();
-  g.strokeStyle = 'rgba(96, 108, 106, 0.75)'; g.lineWidth = 1.1; g.beginPath(); for (const d of [-0.5, 0, 0.5]) { g.moveTo(x + d * r * 1.3, y); g.lineTo(x + d * r * 0.7, y - r * 1.05); } g.stroke();
+  g.fillStyle = '#a7a798'; g.fill(); g.strokeStyle = INK; g.lineWidth = 1.8; g.lineJoin = 'round'; g.stroke();
+  g.strokeStyle = 'rgba(58, 66, 64, 0.7)'; g.lineWidth = 1.1; g.beginPath(); for (const d of [-0.5, 0, 0.5]) { g.moveTo(x + d * r * 1.3, y); g.lineTo(x + d * r * 0.7, y - r * 1.05); } g.stroke();
   g.fillStyle = '#2f3b40'; g.beginPath(); g.ellipse(x, y - r * 1.28, r * 0.42, r * 0.2, 0, 0, 7); g.fill();
 };
 const mudTop = (x: number, w: number) => 9 + 3.5 * Math.sin((x / w) * Math.PI * 2) + 2 * Math.sin((x / w) * Math.PI * 6 + 1);
@@ -138,20 +137,19 @@ const PAINT: Record<VFrame, (g: G, w: number, h: number, i: number) => void> = {
     for (const [c, lw] of [[INK, 6.5], ['#5f7a3c', 3]] as const) { g.strokeStyle = c; g.lineWidth = lw; g.beginPath(); g.moveTo(m, -4); g.lineTo(m, h * 0.3); g.quadraticCurveTo(m + 5, h * 0.65, m, h); g.stroke(); }
     for (const d of [-1, 1]) { g.save(); g.translate(m, h - 12); g.scale(d, 1); g.rotate(0.35); g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(9, -10, 19, -1); g.quadraticCurveTo(9, 7, 0, 0); g.fillStyle = '#4f7d3f'; g.fill(); g.strokeStyle = INK; g.lineWidth = 2; g.stroke(); g.restore(); }
   },
-  wet(g, _w, _h, i) {
-    g.fillStyle = 'rgba(14, 24, 30, 0.34)'; g.beginPath(); g.ellipse(52, 28, 46, 12, 0, 0, 7); g.fill();
-    g.strokeStyle = 'rgba(214, 232, 236, 0.85)'; g.lineWidth = 2.8; g.lineCap = 'round'; g.beginPath(); g.moveTo(i ? 14 : 62, 17); g.quadraticCurveTo(i ? 25 : 74, 13, i ? 36 : 86, 17); g.stroke();
-    for (const [x, y, r] of i ? [[34, 36, 10.5], [74, 34, 9], [55, 38, 14]] : [[76, 36, 10.5], [28, 34, 9], [49, 38, 14]]) barnacle(g, x, y, r);
-    const x = i ? 55 : 49;
-    g.beginPath(); g.moveTo(x, 41); g.quadraticCurveTo(x + 5.4, 48.5, x, 52.6); g.quadraticCurveTo(x - 5.4, 48.5, x, 41); g.fillStyle = PALE; g.fill(); g.strokeStyle = INK; g.lineWidth = 1.6; g.stroke();
-  },
   wetUnder(g, w, _h, i) {
     g.fillStyle = 'rgba(12, 22, 28, 0.55)'; g.beginPath(); g.ellipse(w / 2, 3, 50, 9, 0, 0, 7); g.fill();
-    g.strokeStyle = 'rgba(214, 232, 236, 0.9)'; g.lineWidth = 2.4; g.lineCap = 'round'; g.beginPath(); g.moveTo(18, 5); g.quadraticCurveTo(w / 2, 10, w - 20, 5); g.stroke();
+    g.strokeStyle = 'rgba(196, 214, 218, 0.5)'; g.lineWidth = 2; g.lineCap = 'round'; g.beginPath(); g.moveTo(36, 2.5); g.quadraticCurveTo(w / 2, 5, w - 40, 2.5); g.stroke();
+    // (big ones and small, crowded to one side, no two clumps alike: even rows of three looked like teeth)
+    const [clump, drips] = [
+      [[[22, -2, 5.5], [58, -3, 6], [34, -4, 11.5], [47, -3, 7]], [[35, 22, 1], [72, 9, 0.8]]],
+      [[[70, -3, 6], [83, -2, 5]], [[24, 9, 0.9], [71, 14, 0.7]]],
+      [[[40, -2, 5], [88, -2, 5.5], [64, -4, 12], [78, -3, 8], [51, -3, 6.5]], [[64, 23, 1], [30, 9, 0.7]]],
+    ][i];
     g.save(); g.scale(1, -1);
-    for (const [x, y, r] of i ? [[30, -4, 9.5], [76, -4, 10.5], [54, -4, 13]] : [[28, -4, 10.5], [74, -4, 9], [49, -4, 13]]) barnacle(g, x, y, r);
+    for (const [x, y, r] of clump) barnacle(g, x, y, r * 1.12);
     g.restore();
-    for (const [x, y, k] of i ? [[54, 24, 1], [78, 19, 0.7]] : [[49, 24, 1], [27, 19, 0.7]]) { g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + 5 * k, y + 12 * k, x, y + 17 * k); g.quadraticCurveTo(x - 5 * k, y + 12 * k, x, y); g.fillStyle = PALE; g.fill(); g.strokeStyle = INK; g.lineWidth = 1.6; g.stroke(); }
+    for (const [x, y, k] of drips) { g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + 5 * k, y + 12 * k, x, y + 17 * k); g.quadraticCurveTo(x - 5 * k, y + 12 * k, x, y); g.fillStyle = PALE; g.fill(); g.strokeStyle = INK; g.lineWidth = 1.6; g.stroke(); }
   },
   dryUnder(g, w, _h, i) {
     g.lineCap = 'round';
@@ -198,23 +196,21 @@ const strip = (ctx: G, name: VFrame, a: number, b: number, from: number, y: numb
   for (let x = from + Math.floor((a - from) / f.w) * f.w; x < b; x += f.w) { const l = Math.max(a, x), q = Math.min(b, x + f.w); if (q > l) ctx.drawImage(c, (l - x) * DENSITY, 0, (q - l) * DENSITY, c.height, l, y, q - l, f.h); }
 };
 
-/** what the bark of a root says, from its end x0 to its end x1, its top at y (only what lies from a to b is drawn): clumps of barnacles down its face
- *  where his spear can reach, tufts of dry grass on it where it cannot */
-export function drawBark(ctx: G, is: 'wet' | 'dry', a: number, b: number, x0: number, x1: number, y: number): void {
-  const w = x1 - x0, wet = is === 'wet', inset = wet ? 54 : 24, room = w - 2 * inset, n = wet ? Math.max(1, Math.round(room / 158) + (room > 60 ? 1 : 0)) : Math.max(2, Math.round(room / 74) + 1);
+/** dry bark, over his reach, from the root's end x0 to its end x1, its top at y (only what lies from a to b is drawn): tufts of dry grass on it */
+export function drawBark(ctx: G, a: number, b: number, x0: number, x1: number, y: number): void {
+  const inset = 24, room = x1 - x0 - 2 * inset, n = Math.max(2, Math.round(room / 74) + 1);
   for (let k = 0; k < n; k++) {
-    const x = x0 + inset + (n > 1 ? (room * k) / (n - 1) : room / 2) + (k > 0 && k < n - 1 ? ((k * 37) % 23) - 11 : 0);
-    if (x < a - 50 || x > b + 50) continue;
-    if (wet) put(ctx, 'wet', x, y + 46 + ((k * 5) % 4), 1, 1, 1, k & 1);
-    else put(ctx, 'dry', x, y + 5, k & 1 ? -1 : 1, 0.9 + ((k * 3) % 4) * 0.08, 1, k % 3 === 1 ? 1 : 0);
+    const x = x0 + inset + (room * k) / (n - 1) + (k > 0 && k < n - 1 ? ((k * 37) % 23) - 11 : 0);
+    if (x > a - 50 && x < b + 50) put(ctx, 'dry', x, y + 5, k & 1 ? -1 : 1, 0.9 + ((k * 3) % 4) * 0.08, 1, k % 3 === 1 ? 1 : 0);
   }
 }
-/** the same of a marked root's underside, at y */
+/** what the underside of a root he can hang from says, at y: barnacles that drip where his spear reaches him there, dry straw where it is clear of him */
 export function drawBelly(ctx: G, is: 'wet' | 'dry', a: number, b: number, x0: number, x1: number, y: number): void {
-  const wet = is === 'wet', f = V_FRAMES[wet ? 'wetUnder' : 'dryUnder'], inset = wet ? 58 : 36, room = x1 - x0 - 2 * inset, n = Math.max(1, Math.round(room / (wet ? 150 : 96)) + 1);
+  const wet = is === 'wet', f = V_FRAMES[wet ? 'wetUnder' : 'dryUnder'], inset = wet ? 84 : 36, room = x1 - x0 - 2 * inset, n = Math.max(1, Math.round(room / (wet ? 128 : 96)) + 1);
   for (let k = 0; k < n; k++) {
-    const x = x0 + inset + (n > 1 ? (room * k) / (n - 1) : room / 2) + (k > 0 && k < n - 1 ? ((k * 37) % 23) - 11 : 0);
-    if (x > a - 60 && x < b + 60) put(ctx, wet ? 'wetUnder' : 'dryUnder', x, y - 2 + f.h, 1, 1, 1, k & 1);
+    // (wet: uneven gaps between the clumps, a third of a step either way)
+    const x = x0 + inset + (n > 1 ? (room * k) / (n - 1) : room / 2) + (k > 0 && k < n - 1 ? (wet ? [34, -30, 12][k % 3] : ((k * 37) % 23) - 11) : 0);
+    if (x > a - 60 && x < b + 60) put(ctx, wet ? 'wetUnder' : 'dryUnder', x, y - 2 + f.h, wet && k % 4 === 2 ? -1 : 1, 1, 1, wet ? [2, 1, 0][k % 3] : k & 1);
   }
 }
 /** the fruit on the point of his spear, held out: the point's top `top` px over the water at y */
