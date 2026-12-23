@@ -157,7 +157,7 @@ export const STAGE_PLAN: Record<number, StageSpec[]> = {
     S('sprint', 'Low Tide', 'Cross the mudflats while the tide is out.'),
     S('purge', 'The Spear', 'Chase the hunters out of the mangrove.'),
     S('sprint', 'Lights in the Roots', 'The roots go dark. Let the firefly light the way.'),
-    S('vine_runner', 'Through the Roots', 'Raise the water, lower the water, and find what Dot left you.'),
+    S('vine_runner', 'The Old Mill', 'Raise the water, lower the water, and find what Dot left you.'),
     S('ascent', 'Stilt Climb', 'Climb the stilt roots up out of the swamp.'),
     S('gauntlet', 'Blackwater', 'Fight through the blackwater and reach the shrine.'),
   ],
