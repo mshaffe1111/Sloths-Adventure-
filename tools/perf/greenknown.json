@@ -1,10 +1,6 @@
 {
  "note": "greencheck.mjs: pictures whose flat bright green is real paint (each looked at by eye, ART-W5C 2026-12-22), with the most 4x4 blocks allowed; `owed`: a leftover known and not cleared, with why",
  "pictures": {
-  "src/assets/backdrops/w6roof-far.webp": {"blocks": 5270, "paint": "the light through the leaves (looked at by eye, ENG-W6A 2026-12-23)"},
-  "src/assets/backdrops/w6noon-mid.webp": {"blocks": 1641, "paint": "crowns in the sun and green water (ENG-W6A 2026-12-23)"},
-  "src/assets/backdrops/w6noon-far.webp": {"blocks": 1412, "paint": "the far bushes in the sun (ENG-W6A 2026-12-23)"},
-  "src/assets/backdrops/w6roof-sky.webp": {"blocks": 26, "paint": "the light through the leaves (ENG-W6A 2026-12-23)"},
   "src/assets/backdrops/w1kapok-far.webp": {"blocks": 1383, "paint": "hazy jungle and leaves"},
   "src/assets/backdrops/w7dusk-far.webp": {"blocks": 557, "paint": "the green dusk sky"},
   "public/pwa-512x512.png": {"blocks": 175, "paint": "the leaves behind Pokey"},

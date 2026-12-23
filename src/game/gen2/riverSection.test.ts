@@ -141,7 +141,7 @@ test("World 6's own kit (6-2, its sections, its finish-free roll) lays a river s
   for (const s of ['normal', 'easy'] as const) {
     let st: Gen2Stage | undefined;
     for (let seed = 1; seed <= 60 && !st; seed++) {
-      const b = buildGen2Stage({ config: { ...cfg62, objectiveType: 'stealth', travel: undefined, unlocked: true }, kit: k, seed, difficulty: s });
+      const b = buildGen2Stage({ config: { ...cfg62, unlocked: true }, kit: k, seed, difficulty: s });
       if (b.rivers?.some((r) => r.speed > 0)) st = b;
     }
     assert.ok(st, `${s}: a roll of 1-60 lays the river`);

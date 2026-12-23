@@ -9,8 +9,6 @@ import assert from 'node:assert/strict';
 import '../headlessDom.ts';
 import { buildGen2Stage, checkStage } from './pipeline.ts';
 import { GEN2_SEEDS, type Gen2StageSeeds } from './seeds.ts';
-import { GEN2_STAGES } from './game.ts';
-import { rolledOf } from '../rolledSample.ts';
 import { resolveStage } from '../../../tools/gen2/curate.ts';
 import { TOY_SEEDS } from '../../../tools/gen2/toySeeds.ts';
 
@@ -40,10 +38,7 @@ async function guard(table: Record<string, Gen2StageSeeds>, what: string) {
 }
 
 test('every shipped gen2 seed still builds and passes levelCheck, on the layout that was curated', async () => {
-  // (shipped: of a stage the game still rolls. One laid by hand since plays none of its seeds, gen2/game.ts, whatever its row in the table still says)
-  const shipped = Object.fromEntries(rolledOf(Object.keys(GEN2_SEEDS)).map((id) => [id, GEN2_SEEDS[id]]));
-  assert.deepEqual(Object.keys(shipped).sort(), Object.keys(GEN2_STAGES).sort(), 'every stage the game rolls has its seeds');
-  await guard(shipped, 'GEN2_SEEDS');
+  await guard(GEN2_SEEDS, 'GEN2_SEEDS');
 });
 
 test("the toy world's curated seeds (the tool's proof) still build and pass levelCheck", async () => {

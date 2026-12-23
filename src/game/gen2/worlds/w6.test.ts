@@ -5,8 +5,6 @@
  * animals out of the opening seconds, teaches each thing before it can hurt (the watching water, the tide, the shut shrine, each new
  * animal), lays both halves of a pair or neither, costs a life in water (warned first on Easy) and lands soft in mud, and hands its
  * props to the engine; the rolls differ (the inspector's action 3-grams, 0.35+ apart).
- * Of these stages, only those the game still ROLLS are asked (gen2/game.ts): one laid by hand is held by its own directLevel test and by the shared tests
- * named in handMade.test.ts. When none is rolled any more the sections below ship nowhere: they go, and this file with them.
  */
 import '../../headlessDom.ts';
 import test from 'node:test';
@@ -34,11 +32,10 @@ import {
   type W6Extras,
 } from './w6.ts';
 import { W6_GROUND_SECTIONS, W6_MUD_GAPS, W6_THEME } from './w6Ground.ts';
-import { rolledOf } from '../../rolledSample.ts';
 
 const LEVELS = generateAllLevels();
 const cfgOf = (id: string) => LEVELS.find((c) => c.id === id)!;
-const STAGES = rolledOf(['6-2', '6-4', '6-5', '6-9']);
+const STAGES = ['6-2', '6-4', '6-5', '6-9'] as const;
 const SEEDS = Array.from({ length: 20 }, (_, i) => i + 1);
 const cache = new Map<string, Gen2Stage>();
 const build = (id: string, seed: number, difficulty: Difficulty) => {
@@ -63,8 +60,7 @@ test('the manifest: ids unique, every socket asks for something the world has, e
   const creatures = new Set(W6_CREATURES.flatMap((c) => [c.id, ...(c.tags ?? [])]));
   const themes = new Set<string>(Object.values(W6_THEME));
   const taughtBy = new Set(W6_GROUND_SECTIONS.flatMap((s) => (s.teaches ? [s.teaches] : [])));
-  // (a stage of 6-5's kind, whatever 6-5 itself is by now)
-  const budget = planBudget({ ...cfgOf('6-5'), objectiveType: 'purge', travel: undefined }, W6_MANIFEST, 'normal');
+  const budget = planBudget(cfgOf('6-5'), W6_MANIFEST, 'normal');
   for (const s of W6_GROUND_SECTIONS) {
     const L = layLocal(s, budget, rngFor(3));
     const keys = new Set(L.pieces.map((p) => p.key));
@@ -95,7 +91,7 @@ test('the manifest: ids unique, every socket asks for something the world has, e
   }
 });
 
-test('6-2, 6-4, 6-5 and 6-9, those still rolled, on 20 rolls, Normal and Easy: every roll passes the check and is long enough', () => {
+test('6-2, 6-4, 6-5 and 6-9 on 20 rolls, Normal and Easy: every roll passes the check and is long enough', () => {
   each((id, seed, difficulty) => {
     const st = build(id, seed, difficulty);
     const b = st.gen2.budget;
@@ -125,7 +121,7 @@ test('Easy is the same stage as Normal under kinder rules: the same sections, ne
     assert.ok(easy <= normal * 0.8, `${id}: Easy ${easy} animals over the rolls, Normal ${normal}`);
   }
   // the purge and the gauntlet lay their goal + 2 (Easy: easyMode's 60% + 2) before the shrine
-  for (const id of rolledOf(['6-5', '6-9'])) {
+  for (const id of ['6-5', '6-9']) {
     for (const seed of SEEDS) {
       for (const d of ['normal', 'easy'] as const) {
         const st = build(id, seed, d);
@@ -234,12 +230,10 @@ test('the creeks cost a life (warned first on Easy), every other fall lands soft
   // (the water stages have creeks: a few a roll in a knee-root theme, many in the pools)
   for (const [id, k] of creeks) assert.ok(k >= SEEDS.length * 2 * 3, `${id}: ${k} creeks over the rolls`);
   // calling w6Finish again changes nothing
-  for (const id of STAGES.slice(0, 1)) {
-    const st = build(id, 1, 'normal');
-    const before = JSON.stringify(st.proto.hints);
-    w6Finish(st);
-    assert.equal(JSON.stringify(st.proto.hints), before);
-  }
+  const st = build('6-5', 1, 'normal');
+  const before = JSON.stringify(st.proto.hints);
+  w6Finish(st);
+  assert.equal(JSON.stringify(st.proto.hints), before);
 });
 
 test('the inspector on 20 rolls: no quiet stretch over 4 s, under a fifth quiet, 2:00+ for its quick player, and the rolls differ (0.35+)', () => {
@@ -268,7 +262,7 @@ test('the inspector on 20 rolls: no quiet stretch over 4 s, under a fifth quiet,
 });
 
 test('the kit for the other stages: 6-1, 6-3, 6-6 and 6-7 build from the ground sections alone (the swing sections join them later)', () => {
-  for (const id of rolledOf(['6-1', '6-3', '6-6', '6-7'])) {
+  for (const id of ['6-1', '6-3', '6-6', '6-7']) {
     const config = cfgOf(id);
     const st = w6Finish(buildGen2Stage({ config, kit: w6Kit(config.miniIndex), seed: 1, difficulty: 'normal' }));
     assert.equal(st.gen2.sections[0].template, 'w6-landing', id);

@@ -3,7 +3,6 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { generateAllLevels } from './worldsData.ts';
 import { generateStage, setLayoutVariant } from './stageGenerator.ts';
-import { DIRECT_LEVELS } from './direct/registry.ts';
 
 /**
  * A "defeat enough" stage (purge or gauntlet) must hold its quota of enemies on the way to the exit. These layouts once put eagles
@@ -16,8 +15,7 @@ const KNOWN: Array<[string, number]> = [
 
 test('layouts that once left the quota out of reach now hold every enemy before the exit', () => {
   const levels = generateAllLevels();
-  // (a stage laid by hand has no such layouts: its fight's goal is asked by handMade.test.ts)
-  for (const [id, v] of KNOWN.filter(([q]) => !DIRECT_LEVELS[q])) {
+  for (const [id, v] of KNOWN) {
     const l = levels.find((x) => x.id === id)!;
     setLayoutVariant(v);
     const st = generateStage(l);

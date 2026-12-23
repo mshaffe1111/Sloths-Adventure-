@@ -36,8 +36,8 @@ test('no direct level asks for an animal it never lays, and none it lays is miss
 
 test('a level in the registry is a built one whatever other list knows it: its own world\'s props, and no animal of the old generator\'s', () => {
   const id = Object.keys(DIRECT_LEVELS).find((q) => levelConfig(q).worldIndex === 5)!, spare = `5-${[5, 6, 7, 8, 9].find((n) => !DIRECT_LEVELS[`5-${n}`] && !HAND_STAGES[`5-${n}`]) ?? 0}`;
-  // (once every level of World 5 is in the registry, one of them that no other list holds shows it by itself; of World 5, for a later world has no props sheet of its own: DIRECT-64)
-  const at = spare === '5-0' ? Object.keys(DIRECT_LEVELS).find((q) => levelConfig(q).worldIndex === 5 && !HAND_STAGES[q]) ?? id : spare, had = DIRECT_LEVELS[at];
+  // (once every level of World 5 is in the registry, one of them that no other list holds shows it by itself)
+  const at = spare === '5-0' ? Object.keys(DIRECT_LEVELS).find((q) => !HAND_STAGES[q]) ?? id : spare, had = DIRECT_LEVELS[at];
   DIRECT_LEVELS[at] ??= { ...DIRECT_LEVELS[id], id: at };
   try {
     const keys = stageSheets(levelConfig(at), on);
