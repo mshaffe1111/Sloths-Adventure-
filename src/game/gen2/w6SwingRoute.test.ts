@@ -14,7 +14,7 @@ import { w6Finish, w6Kit } from './worlds/w6.ts';
 import { pickRoute } from '../../../tools/inspect/eraRoll.ts';
 
 const SEEDS = Array.from({ length: 20 }, (_, i) => i + 1);
-const STAGES: Array<[string, LevelConfig['objectiveType']]> = [['6-3', 'vine_runner'], ['6-6', 'sprint'], ['6-7', 'vine_runner']];
+const STAGES: Array<[string, LevelConfig['objectiveType']]> = [['6-1', 'vine_runner'], ['6-3', 'vine_runner'], ['6-6', 'sprint'], ['6-7', 'vine_runner']];
 
 for (const [id, a] of STAGES) {
   test(`${id}: the quick route swings on every liana, every roll, Normal and Easy (no walking under one through its pit)`, () => {

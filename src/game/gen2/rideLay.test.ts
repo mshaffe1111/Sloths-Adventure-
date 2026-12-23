@@ -132,7 +132,7 @@ const withRides = (k: WorldKit, note?: Parameters<typeof rideEmitters>[1]): Worl
 const levels = generateAllLevels();
 const lv = (id: string) => ({ ...levels.find((l) => l.id === id)!, unlocked: true });
 
-for (const [name, kit, config] of [['the toy world', toyKit, cfg('5-7', 'stealth')], ["World 6's kit (6-2)", w6Kit(2), lv('6-2')], ["World 8's kit (8-2)", w8Kit(2), lv('8-2')]] as const) {
+for (const [name, kit, config] of [['the toy world', toyKit, cfg('5-7', 'stealth')], ["World 6's kit (6-2)", w6Kit(2), { ...lv('6-2'), objectiveType: 'stealth' as const, travel: undefined }], ["World 8's kit (8-2)", w8Kit(2), lv('8-2')]] as const) {
   test(`laid through the real pipeline, ${name} (6 seeds, both settings): the rides stand on their beat between two banks, the stage carries the beat, and every one is fair`, () => {
     let rides = 0;
     for (const d of ['normal', 'easy'] as const) for (let seed = 1; seed <= 6; seed++) {
