@@ -1,7 +1,7 @@
 # DIRECT-56: 5-6 "No Tea, Thank You"
 
 **STATE (12-23, 11:25 AM ET):** code c328157ac86249d019f222cbdd0e34a76884a00c, sent to ENG-W5JOIN for release B (its fallback: ae8cb86ffa4b11f7c34ad2c2293fbb4dd11bef04).
-**EXACT NEXT STEP:** ENG-LIGHT's own colour for the mist in 5-6's three stretches is the join's to take; the plain-input bots and the built page start to door on the joined build.
+**ACCEPTED for release B (the lead, 11:27 AM).** In the join at 8d5a191f1518d7e0690f3db93519b825a2514ec3. **EXACT NEXT STEP:** none on 5-6; 6-7's plan is in w67/PLAN.md.
 
 ## THE DAY OF 12-23: no two places alike (pictures: places/)
 
@@ -46,7 +46,7 @@ By hand 1.1 (ENG-BOTS2, d8f81803a, REPORTED): sure 0, ordinary 0.2, child 1.3 tr
 
 ### Left, worst first
 1. The level is easier than the aim, above. A decision for after release B.
-2. The plain-input bots were last run on 565ccf4d4 (358 of 360; two child runs rescued at x 1672 and x 9059, walls of 168 and 172 px; by touch nobody is).
+2. Two of 360 plain-input plays need a lift (child, Normal, seeds 10 and 14: x 1672 and x 9059, walls of 168 and 172 px). Ruled: leave them. By touch nobody does.
 3. "He pours wherever you are, Pokey." asks for a tap on a save that has not read it.
 
 ### Checks today
@@ -59,7 +59,8 @@ By hand 1.1 (ENG-BOTS2, d8f81803a, REPORTED): sure 0, ordinary 0.2, child 1.3 tr
 | drawcheck 5-6, both shapes | c328157ac | PASS |
 | frame time against 4-3 (bar 1.2; REL-51's pairwalk) | ae8cb86ff | middle 0.76 upright, 0.87 sideways; p95 0.80, 0.88 |
 | page plays, all 13 lines in order | c3bd6846c two, c328157ac one | PASS |
-| built page start to door | e7360e132 (before the cold reads) | kid seed 1, both shapes: door, 191 s, 2 hearts lost. The adult's tape stopped at the pin's card, which waits for a tap the tape has not: not a fault of the level |
+| castBots 1-40, plain input, both settings | 8191fab4f | 358 of 360 unaided |
+| built page start to door, both shapes | 8191fab4f | four plays, four doors: adult seed 2, 216.9 s, no heart lost; kid seed 1, 191.7 s, 2 hearts lost |
 | artUse | 0aaf516d3 | red, eight props nobody lays: the join's, known |
 | whole unit suite | not run | the join's |
 
