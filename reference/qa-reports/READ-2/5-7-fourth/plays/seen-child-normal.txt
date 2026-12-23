@@ -1,0 +1,2 @@
+child normal 1: shrine 244.9s note given hearts [] falls 0 [] rescues 0  | still x901,y1910 10.3s; x1033,y1175 7.5s | reach 1:2173 2:1942 3:1948 4:1503 5:2631 6:2614 7:2355 8:2434 9:2025 10:1660 11:1564
+child normal 2: shrine 261.2s note given hearts [] falls 0 [] rescues 0  | still x1688,y5580 5.8s; x2424,y4009 7.2s; x899,y1910 8.4s; x1032,y1175 7.5s; x2532,y395 8.6s | reach 1:2172 2:1834 3:1948 4:2082 5:2629 6:2614 7:2362 8:2507 9:2025 10:1661 11:1563
