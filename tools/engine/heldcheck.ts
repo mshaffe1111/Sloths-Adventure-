@@ -15,6 +15,8 @@ const args = process.argv.slice(2), every = args.includes('--all'), asked = args
 const num = (id: string) => { const [w, n] = id.split('-').map(Number); return w * 100 + n; };
 /** the first level that is held to it */
 const FROM = num('5-5');
+const drafts = asked.filter((id) => !DIRECT_LEVELS[id]);
+if (drafts.length) { console.log(`${drafts.join(', ')}: not in src/game/direct/registry.ts here, so the game would still build the old generated stage: nothing read. Add it there first`); process.exit(2); }
 let bad = 0;
 for (const id of asked.length ? asked : Object.keys(DIRECT_LEVELS).sort((a, b) => num(a) - num(b))) for (const setting of ['normal', 'easy'] as const) {
   setDifficulty(setting);
