@@ -8,6 +8,7 @@
  *                 C a gap only a glide crosses, the root's top walled: catch it from the air
  *                 D from under C's root let go and catch the next one's underside, lower and further on; past its tree, roll up
  *   6-66 'claw climb'   roots high in a climb, each grown out of a stilt beside it, storeys over and under them: glide, catch, round the end, glide on
+ *   6-67, 6-68 'claw liana'   off a swinging liana, the leaf held, to a root 500 px on (6-8's crux, DIRECT-68); to the right, and to the left
  */
 import type { DirectLayout, Floor, Setting } from './lay.ts';
 import type { ClawMove, ClawRootRow } from '../clawRoot.ts';
@@ -83,6 +84,28 @@ export function clawClimbLayout(setting: Setting): DirectLayout {
         stiltRoots: [{ x: T.stiltA, top: T.over.y + 20, w: 72 }, { x: T.stiltB, w: 62 }], clawRoots: [root(T.a), root(T.b)],
       },
       { name: 'the far cliff', x0: T.far, x1: T.width, floors: [{ x0: T.far, x1: T.width, y: T.farY }], flags: [{ x: T.far + 200, floor: T.farY }] },
+    ],
+  };
+}
+
+export const CLAW_LIANA_TOYS = ['6-67', '6-68'] as const;
+export const CLAW_LIANA_WORDS = { liana: { name: 'Claw Liana', description: 'Swing, let go, glide, catch.' } } as const;
+/** 6-8's own sizes: a liana 307 px long, the root's near end 500 px on from it, its top level with the liana's foot. `X` turns it round for the way to the left */
+export const clawLianaRow = (dir: 1 | -1) => {
+  const W = 2500, X = (x: number) => (dir > 0 ? x : W - x), y = 780, liana = 790, near = liana + 500, end = near + 290;
+  return { W, X, y, lip: X(600), liana: X(liana), top: y - 324, foot: y - 17, near: X(near), end: X(end), rootY: y - 14, farY: y + 46, water: 1500 };
+};
+export function clawLianaLayout(_setting: Setting, dir: 1 | -1 = 1, bare = false): DirectLayout {
+  const T = clawLianaRow(dir), span = (a: number, b: number) => ({ x0: Math.min(T.X(a), T.X(b)), x1: Math.max(T.X(a), T.X(b)) }), far = 790 + 500 + 290 + 60, toward = dir > 0 ? 'left' as const : 'right' as const, away = dir > 0 ? 'right' as const : 'left' as const;
+  return {
+    width: T.W, height: 2100, spawn: { x: T.X(150), floor: T.y }, exit: { x: T.X(2150), floor: T.farY }, tempo: { beats: 4, bar: 2.85, easyStretch: 3.3 / 2.85, lock: 0 },
+    beats: [
+      { name: 'the near cliff', ...span(0, 600), floors: [{ ...span(0, 600), y: T.y }], flags: [{ x: T.X(380), floor: T.y }] },
+      {
+        name: 'the liana and the root', ...span(600, far), water: [{ kind: 'gray', ...span(600, far), y: T.water, bed: T.water + 260 }], lianas: [{ x: T.liana, top: T.top, bottom: T.foot }],
+        ...(bare ? {} : { stiltRoots: [{ x: T.X(790 + 500 - 22), w: 66 }], clawRoots: [{ ...span(1290, 1580), y: T.rootY, roll: true, catch: true, round: away, grows: toward }] }),
+      },
+      { name: 'the far cliff', ...span(far, T.W), floors: [{ ...span(far, T.W), y: T.farY }], flags: [{ x: T.X(far + 160), floor: T.farY }] },
     ],
   };
 }

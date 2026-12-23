@@ -17,7 +17,7 @@ import { V_TOYS } from '../../src/game/direct/theVHarness.ts';
 import { LIGHT_SKILL } from './lightSkill.ts';
 import { LIGHT_TOYS } from '../../src/game/direct/waterLightHarness.ts';
 import { RINGS_TOYS } from '../../src/game/direct/ringsHarness.ts'; // (ENG-W6A)
-import { CLAW_CLIMB_TOY, clawClimbLayout, CLAW_ROOT_TOY, clawRootToyLayout } from '../../src/game/direct/clawRootHarness.ts'; // (ENG-W6CLAW)
+import { CLAW_CLIMB_TOY, clawClimbLayout, CLAW_LIANA_TOYS, clawLianaLayout, CLAW_ROOT_TOY, clawRootToyLayout } from '../../src/game/direct/clawRootHarness.ts'; // (ENG-W6CLAW)
 import { CLAW_SKILL } from './clawSkill.ts';
 import { TIDE_TOYS } from '../../src/game/direct/tideHarness.ts'; // [ENG-W6TIDE]
 import { TIDE_SKILL } from './tideSkill.ts'; // [ENG-W6TIDE]
@@ -32,7 +32,7 @@ if (process.argv.includes('--nolight')) LIGHT_SKILL.on = false;
 if (process.argv.includes('--nov')) V_SKILL.on = false;
 if (process.argv.includes('--noclaw')) CLAW_SKILL.on = false; // (the control for the marked roots, clawSkill.ts)
 let lines = 0, passes = 0, clean = 0, backs = 0;
-for (const [id, lay] of [...SWIM_TOYS, ...RINGS_TOYS, ...LIGHT_TOYS, ...V_TOYS, ...TIDE_TOYS, [CLAW_ROOT_TOY, clawRootToyLayout] as const, [CLAW_CLIMB_TOY, clawClimbLayout] as const]) {
+for (const [id, lay] of [...SWIM_TOYS, ...RINGS_TOYS, ...LIGHT_TOYS, ...V_TOYS, ...TIDE_TOYS, [CLAW_ROOT_TOY, clawRootToyLayout] as const, [CLAW_CLIMB_TOY, clawClimbLayout] as const, ...CLAW_LIANA_TOYS.map((id, i) => [id, (s: 'normal' | 'easy') => clawLianaLayout(s, i ? -1 : 1)] as const)]) {
 if (process.argv.includes('--notide')) TIDE_SKILL.on = false; // [ENG-W6TIDE]
 if (arg('--order')) TIDE_SKILL.order = arg('--order')!.split(','); // [ENG-W6TIDE] (the wheels, in this order)
   if (only && !only.includes(id)) continue;
