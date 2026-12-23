@@ -197,7 +197,7 @@ const out = await page.evaluate(async (src) => {
   const FAR = '#8da3a4', RIM = 'rgba(222,233,229,0.9)', NOSE = '#b3c4c2', SOFT = 'rgba(62,82,86,0.75)';
   const farOff = (w, h, back, head) => (g) => {
     const hump = new Path2D(); hump.moveTo(3, h); hump.bezierCurveTo(w * 0.06, h - back * 1.32, w * 0.5, h - back * 1.32, w * 0.68, h); hump.closePath();
-    g.fillStyle = FAR; g.fill(hump); g.save(); g.clip(hump); g.strokeStyle = RIM; g.lineWidth = 5; g.stroke(hump); g.restore();
+    g.fillStyle = FAR; g.fill(hump); g.save(); g.clip(hump); g.strokeStyle = RIM; g.lineWidth = 5; g.beginPath(); g.moveTo(3, h); g.bezierCurveTo(w * 0.06, h - back * 1.32, w * 0.5, h - back * 1.32, w * 0.68, h); g.stroke(); g.restore();
     if (!head) return;
     const [x, y, r] = head;
     g.fillStyle = FAR; g.beginPath(); g.ellipse(x - r * 0.2, y, r * 1.05, r, 0.15, 0, TAU); g.fill(); g.fillRect(x - r * 1.1, y, r * 1.9, h - y);
@@ -205,9 +205,11 @@ const out = await page.evaluate(async (src) => {
     g.fillStyle = NOSE; g.beginPath(); g.ellipse(x + r * 0.62, y + r * 0.28, r * 0.66, r * 0.5, 0.15, 0, TAU); g.fill();
     g.fillStyle = SOFT; for (const [dx, dy, q] of [[0.05, -0.18, 1.9], [0.8, 0.05, 1.1], [1.02, 0.12, 1.1]]) { g.beginPath(); g.arc(x + r * dx, y + r * dy, q, 0, TAU); g.fill(); }
   };
-  add('far-manatee', 118, 42, 56, 41, farOff(118, 42, 26, [92, 24, 16]), 'far off in the mist, pale, no dark line: a long back, a head and its nose');
-  add('far-turtle', 84, 40, 42, 39, (g) => { farOff(96, 40, 30, null)(g); g.fillStyle = 'rgba(126,152,132,0.75)'; g.beginPath(); g.ellipse(32, 19, 21, 7, 0, Math.PI, TAU); g.fill(); g.fillStyle = FAR; g.beginPath(); g.moveTo(50, 40); g.quadraticCurveTo(58, 24, 68, 20); g.lineTo(76, 32); g.quadraticCurveTo(68, 36, 68, 40); g.closePath(); g.fill(); g.beginPath(); g.ellipse(72, 25, 10, 8, -0.1, 0, TAU); g.fill(); g.strokeStyle = RIM; g.lineWidth = 2; g.beginPath(); g.ellipse(72, 25, 9, 7, -0.1, Math.PI + 0.4, TAU - 0.4); g.stroke(); g.fillStyle = SOFT; g.beginPath(); g.arc(75, 23, 1.6, 0, TAU); g.fill(); }, 'far off in the mist: a turtle, its high shell and small head');
-  add('far-calf', 74, 32, 36, 31, farOff(74, 32, 16, [54, 18, 12]), 'far off in the mist: a calf, mostly head');
+  /** its foot melts into the water */
+  const melt = (h, f) => (g) => { f(g); g.save(); g.globalCompositeOperation = 'destination-out'; const m = g.createLinearGradient(0, h - 11, 0, h - 1); m.addColorStop(0, 'rgba(0,0,0,0)'); m.addColorStop(1, 'rgba(0,0,0,1)'); g.fillStyle = m; g.fillRect(0, h - 11, 130, 12); g.restore(); };
+  add('far-manatee', 118, 42, 56, 41, melt(42, farOff(118, 42, 26, [92, 24, 16])), 'far off in the mist, pale, no dark line: a long back, a head and its nose');
+  add('far-turtle', 84, 40, 42, 39, melt(40, (g) => { farOff(96, 40, 30, null)(g); g.fillStyle = 'rgba(126,152,132,0.75)'; g.beginPath(); g.ellipse(32, 19, 21, 7, 0, Math.PI, TAU); g.fill(); g.fillStyle = FAR; g.beginPath(); g.moveTo(50, 40); g.quadraticCurveTo(58, 24, 68, 20); g.lineTo(76, 32); g.quadraticCurveTo(68, 36, 68, 40); g.closePath(); g.fill(); g.beginPath(); g.ellipse(72, 25, 10, 8, -0.1, 0, TAU); g.fill(); g.strokeStyle = RIM; g.lineWidth = 2; g.beginPath(); g.ellipse(72, 25, 9, 7, -0.1, Math.PI + 0.4, TAU - 0.4); g.stroke(); g.fillStyle = SOFT; g.beginPath(); g.arc(75, 23, 1.6, 0, TAU); g.fill(); }), 'far off in the mist: a turtle, its high shell and small head');
+  add('far-calf', 74, 32, 36, 31, melt(32, farOff(74, 32, 16, [54, 18, 12])), 'far off in the mist: a calf, mostly head');
   add('mist', 100, 24, 50, 23, (g) => { const f = g.createLinearGradient(0, 0, 0, 24); f.addColorStop(0, 'rgba(150,170,172,0)'); f.addColorStop(0.35, 'rgba(142,164,166,0.5)'); f.addColorStop(1, 'rgba(112,130,134,0.85)'); g.fillStyle = f; g.fillRect(0, 0, 102, 24); const e = g.createLinearGradient(0, 0, 78, 0); e.addColorStop(0, 'rgba(0,0,0,1)'); e.addColorStop(0.5, 'rgba(0,0,0,0.45)'); e.addColorStop(1, 'rgba(0,0,0,0)'); g.globalCompositeOperation = 'destination-out'; g.fillStyle = e; g.fillRect(0, 0, 78, 24); g.globalCompositeOperation = 'source-over'; }, 'its left end melting away (80 px), then the mist along the far edge of the water, drawn as wide as the view: the far herd stands in it');
   add('puff', 30, 26, 15, 13, (g) => { g.lineCap = 'round'; for (const [c, l] of [['rgba(35,43,46,0.45)', 5], ['#f1f6f3', 2.8]]) { g.strokeStyle = c; g.lineWidth = l; g.beginPath(); g.moveTo(9, 23); g.quadraticCurveTo(5, 12, 13, 5); g.moveTo(20, 21); g.quadraticCurveTo(17, 13, 23, 8); g.stroke(); } }, 'her breath: two short curls of air going up');
   add('arch', 420, 250, 210, 30, (g) => {

@@ -167,7 +167,7 @@ export function layBars(rows: readonly FirefliesLaid[], platforms: Platform[]): 
 }
 
 /** what is wrong with a stage's fireflies, in words (direct/lay.ts throws them); [] when they are right. Judged on the setting it is laid for */
-export function firefliesFaults(rows: readonly FirefliesLaid[], water: readonly OpenWaterRow[], platforms: readonly Platform[], easy: boolean): string[] {
+export function firefliesFaults(rows: readonly FirefliesLaid[], water: readonly OpenWaterRow[], platforms: readonly Platform[], easy: boolean, others: readonly string[] = []): string[] {
   const bad: string[] = [], lanterns = rows.flatMap((r) => r.lanterns ?? []), bunches = rows.flatMap((r) => r.bunches ?? []);
   const outs = (w: OpenWaterRow) => platforms.filter((p) => p.type === 'solid' && !p.broken && !p.bed && p.x < w.x1 + 30 && p.x + p.width > w.x0 - 30 && p.y < w.y && p.y >= w.y - 70);
   const dry = (x: number, y: number) => platforms.some((p) => p.type === 'solid' && !p.broken && !p.bed && p.width >= 60 && x >= p.x + 10 && x <= p.x + p.width - 10 && p.y >= y - LANTERN.reach && p.y <= y + LANTERN.reach && !water.some((w) => p.y > w.y && x > w.x0 && x < w.x1));
@@ -253,6 +253,6 @@ export function firefliesFaults(rows: readonly FirefliesLaid[], water: readonly 
   // a bunch where he stands to call: he would scatter it as he comes
   for (const b of bunches) for (const l of lanterns) if (Math.hypot(b.x - l.x, b.y - l.y) < (b.r ?? BUG.r) + 50) bad.push(`the fireflies at x ${b.x} are on the lantern at x ${l.x}`);
   // a named light nobody holds stands open for ever: a slip
-  for (const w of water) for (const l of w.lights ?? []) if (rows.length && l.id !== undefined && !owned.has(l.id)) bad.push(`the light '${l.id}' at x ${l.x} is nobody's: no bunch, lantern or stop names it`);
+  for (const w of water) for (const l of w.lights ?? []) if (rows.length && l.id !== undefined && !owned.has(l.id) && !others.includes(l.id)) bad.push(`the light '${l.id}' at x ${l.x} is nobody's: no bunch, lantern or stop names it`);
   return bad;
 }

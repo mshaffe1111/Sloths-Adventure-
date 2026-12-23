@@ -13,8 +13,8 @@ import { W6_GROUND_SECTIONS } from './w6Ground.ts';
 import { W6_ROOM_SECTIONS, W6R_STAGE } from './w6Rooms.ts';
 import { W6_SWING_SECTIONS, withW6Swing } from './w6Swing.ts';
 
-/** the stages of World 6 the game builds with gen2 (6-6 Lights in the Roots is the direct level direct/level66.ts since 12-23; 6-8 Stilt Climb is hand-built later; 6-10 is the guardian's lair) */
-export const W6_GAME_STAGES = ['6-1', '6-2', '6-3', '6-4', '6-5', '6-7', '6-9'] as const;
+/** the stages of World 6 the game builds with gen2 (6-8 Stilt Climb is hand-built later; 6-10 is the guardian's lair) */
+export const W6_GAME_STAGES = ['6-1', '6-2', '6-3', '6-4', '6-5', '6-6', '6-7', '6-9'] as const;
 
 /** each stage's puzzle room, on every roll (the room comes once, where the plan puts it: DESIGN.md "Required sections") */
 export const W6_REQUIRED: NonNullable<WorldManifest['required']> = Object.fromEntries(

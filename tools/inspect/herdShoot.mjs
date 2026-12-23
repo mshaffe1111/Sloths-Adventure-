@@ -29,6 +29,7 @@ const SCENES = [
   { toy: '6-76', name: 'lift', at: { row: 0, dx: 10, under: true }, s: 5.5, shots: [0.6, 1.1, 1.5, 2.2] },
   { toy: '6-76', name: 'ride', at: { row: 0, dx: 0 }, s: 3, shots: [2.4] },
   { toy: '6-76', name: 'near', at: { herd: 1, dx: -470 }, s: 5, walk: true, shots: [0.6, 1.35, 1.7, 2.2, 4.4] },
+  { toy: '6-76', name: 'tired', at: { herd: 1, back: 0 }, s: 4, shots: [0.5, 1.2, 2, 2.6] },
   { toy: '6-76', name: 'herd', at: { herd: 1 }, s: 36, pilot: true, shots: ['bank', 'first', 'second', 'third', 'hang', 'pass', 'wait', 'dropped', 'calf', 'last', 'in', 'breath', 'over', 'yawns', 'late'] },
 ];
 const up = async () => { try { return (await fetch(`http://127.0.0.1:${port}/`)).ok; } catch { return false; } };
@@ -89,7 +90,8 @@ await Promise.all([{ id: 'upright', viewport: { width: 390, height: 844 } }, { i
             const here = q.here, lip = here ? here.x + here.w / 2 : h.h.row.x, last = h.started && h.cur === l.length - 1;
             if (last && h.line === 0) { pad = p.x > h.h.plan.arches[0].x0 + 30 && window.__w > 0.6 ? { flick: true } : {}; if (pad.flick) window.__w = 0; }
             else if (last && h.h.row.breath) pad = {};
-            else if (window.__w > (h.started ? 1 : 1.6) && !(last && h.s < h.by - 4)) { pad = p.x > lip - 26 ? { flick: true, right: true } : { right: true }; if (pad.flick) window.__w = 0; }
+            // (a tired one ahead or under him: he does not dawdle)
+            else if (window.__w > (!h.started ? 1.6 : h.tiring && (h.tiring === q.next || h.tiring === q.here) ? 0.35 : 1) && !(last && h.s < h.by - 4)) { pad = p.x > lip - 26 ? { flick: true, right: true } : { right: true }; if (pad.flick) window.__w = 0; }
           } else { const tx = q.next ? q.next.x : h.h.plan.x1 + 70; pad = { right: p.x < tx - 12 }; }
         }
         window.__air = !p.grounded;

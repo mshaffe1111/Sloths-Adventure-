@@ -19,6 +19,7 @@ import { GLOW_ROW, GLOW_TOY, GLOW_TOYS, glowToyLayout, REST_ROW, REST_TOY, restT
 import { BUG, bumped, FIREFLIES_MOMENTS, homeAt, nightNow, SETTLE, waitFor, type Bunch, type FirefliesRow, RUSH } from './fireflies.ts';
 import { BUG_FRAMES, paintBug, type BugFrame } from './firefliesArt.ts';
 import { setDifficulty } from './difficulty.ts';
+import { ROOF_TOY, roofToyLayout } from './direct/roofLeafHarness.ts';
 import { engineGuideLine } from './dotLines.ts';
 import { validateStage } from './levelCheck.ts';
 import type { FirefliesPiece } from './pieces/firefliesPiece.ts';
@@ -227,8 +228,9 @@ test('Dot is away: none of the engine\'s own lines, only the level\'s by their s
 
 test('Flicker speaks: his story line, his lesson and his warning, in his own name, with him on the screen; nobody else\'s name on them', () => {
   const lines = [{ x: 380, text: 'a story' }, { x: 900, text: 'a lesson', teach: true as const }, { x: 1300, text: 'a warning', warn: true as const }, { x: 2900, text: 'over there' }];
-  const own = (away: boolean, row = true) => (s: Setting): DirectLayout => { const L = glowToyLayout(s); if (away) L.dotAway = true; L.beats[0].says = lines.map((l) => ({ ...l, story: 'Flicker' as const })); if (!row) for (const b of L.beats) { delete b.fireflies; delete b.nights; b.water = b.water?.map((w) => ({ ...w, lights: w.lights?.map(({ id: _i, ...l }) => l) })); } return L; };
-  for (const away of [true, false]) onToy(GLOW_TOY, () => {
+  const own = (away: boolean, row = true, soft = false) => (s: Setting): DirectLayout => { const L = glowToyLayout(s); if (away) L.dotAway = true; if (soft) L.beats[0].floors!.push({ x0: 160, x1: 260, y: 620, thin: 18, style: 'branch', soft: true }); L.beats[0].says = lines.map((l) => ({ ...l, story: 'Flicker' as const })); if (!row) for (const b of L.beats) { delete b.fireflies; delete b.nights; b.water = b.water?.map((w) => ({ ...w, lights: w.lights?.map(({ id: _i, ...l }) => l) })); } return L; };
+  // (on a level with a soft floor or creaking wood World 5's kit runs too, with a list of its own: 6-8, where he was mute; DIRECT-68)
+  for (const [away, soft] of [[true, false], [false, false], [true, true]] as const) onToy(GLOW_TOY, () => {
     setDifficulty('normal');
     const r = start(GLOW_TOY, 300), w = bugs(r), said: Array<[string, string | undefined]> = [], c = (r.e as unknown as { callbacks: { onGuide?: (t: string, n: number, gone?: boolean, o?: { who?: string; teach?: true; warn?: true; laid?: true }) => void } }).callbacks, cam = (r.e as unknown as { camera: { x: number; viewportWidth: number } }).camera;
     c.onGuide = (t, _n, gone, o) => {
@@ -244,7 +246,7 @@ test('Flicker speaks: his story line, his lesson and his warning, in his own nam
     assert.deepEqual(said, lines.slice(0, 3).map((l) => [l.text, 'Flicker']), `Dot ${away ? 'away' : 'there'} (x ${Math.round(r.p.x)})`);
     // (his face, for the card)
     assert.deepEqual(w.guideThings, [{ kind: 'flicker', x: w.fx, y: w.fy }]);
-  }, own(away));
+  }, own(away, true, soft));
   assert.throws(() => layDirect(threadFixtureLevel(GLOW_TOY), own(true, false)('normal'), 'normal'), /it is Flicker's, and he is not on this level/);
   // (an empty row is enough: he rides on the strap)
   const bare = own(true, false)('normal');
@@ -312,6 +314,15 @@ test('never a step: the platforms are the same with every light on and off; the 
   assert.equal(threadFixtureFor(GLOW_TOY), null);
 });
 
+test('a roof leaf\'s own light on the gray is nobody\'s mistake: a level may have both (6-9); one that no piece holds is still refused', () => {
+  setDifficulty('normal');
+  const L = roofToyLayout('normal');
+  L.beats[0].fireflies = {};
+  assert.ok(layDirect(threadFixtureLevel(ROOF_TOY), L, 'normal').openWater!.some((w) => w.lights?.some((l) => l.id?.startsWith('roof:'))));
+  const M = glowToyLayout('normal');
+  M.beats[1].water![0] = { ...M.beats[1].water![0], lights: [...M.beats[1].water![0].lights!, { id: 'left over', x: GLOW_ROW.one.light, r: GLOW_ROW.one.r, from: 'none' }] };
+  assert.throws(() => layDirect(threadFixtureLevel(GLOW_TOY), M, 'normal'), /the light 'left over' at x \d+ is nobody's/);
+});
 test('every bad row throws, in words', () => {
   const lay = (id: string, change: (L: DirectLayout) => void, s: Setting = 'normal') => { const L = LAYS[id](s); change(L); return () => layDirect(threadFixtureLevel(id), L, s); };
   const f = (L: DirectLayout, i: number) => L.beats[i].fireflies as { -readonly [K in keyof FirefliesRow]: FirefliesRow[K] } & { bunches: Bunch[]; lanterns: Array<{ x: number; y: number; light?: string; stand?: [number, number] }> };
