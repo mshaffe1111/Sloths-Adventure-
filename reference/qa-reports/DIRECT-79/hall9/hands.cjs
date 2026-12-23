@@ -1,5 +1,5 @@
 // hands that judge: they see the part come, guess how far to go (wrong by `off`), look at the tilt `late` s behind, and correct
-const R=require('./rule.js');const {B,PARTS,brow,step,levelAt,breathOf,gripAt,levelOf}=R;for(const a of process.argv.slice(2)){const[k,v]=a.split('=');if(k==='w'){v.split(',').forEach((q,i)=>PARTS[i][2]=+q);continue}B[k]=k==='wide'?v.split(',').map(Number):isNaN(v)?v:+v};
+const R=require('./rule.cjs');const {B,PARTS,brow,step,levelAt,breathOf,gripAt,levelOf}=R;for(const a of process.argv.slice(2)){const[k,v]=a.split('=');if(k==='w'){v.split(',').forEach((q,i)=>PARTS[i][2]=+q);continue}B[k]=k==='wide'?v.split(',').map(Number):isNaN(v)?v:+v};
 const _=0,HANDS={sure:{off:18,late:.2,lead:.9},ordinary:{off:45,late:.35,lead:.5},child:{off:75,late:.55,lead:.2},'never looks':{off:0,late:9,lead:0,dead:1},'only follows the tilt':{off:0,late:.35,lead:0,tilt:1}};
 function play(name,seed,easy){const h=HANDS[name];let r=seed*7919+13;const rnd=()=>(r=(Math.imul(r,1664525)+1013904223)>>>0)/4294967296,g=()=>(rnd()+rnd()+rnd()+rnd()-2)*1.73;
  const s=brow(easy),dt=1/60;let n=-1,aim=0,err=0,saw=[],idle=0,run=0,long=0,skill=1,lost=0;const per=[0,0,0,0,0];

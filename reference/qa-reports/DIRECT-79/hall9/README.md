@@ -13,7 +13,7 @@
 | where it lifts | 215 from the middle, sliding in to 65 while the face sinks its 100 (48 a second) |
 | level is | 40, 38, 36, 34, 32 px to each side of the right spot; Easy a quarter more |
 | over | at a tilt of 1 = 240 px of weight times distance, for 0.45 s; it leans with a lag of 0.8 s and AT ONCE, never a breath late |
-| kinder | each one lost at the same place makes it 0.6 slower to tip, up to four times; Easy starts 1.15 slower and helps one ahead |
+| kinder | each one lost at the same place makes it take 60 % more to tip, up to four times; Easy starts at 15 % more and helps one ahead |
 | the petal | hangs over the right spot: at the foot; on Easy at every part |
 
 **The hands** (`node hands.cjs`, 300 runs each; made-up hands, COUNTED, not people):
@@ -32,4 +32,4 @@
 **Tried and dropped.** The three always on the side they happen to stand on: a child loses more, and nobody can see why. The three outside him: an ordinary hand lost 3.1. A hand that hangs on the end and pulls it down, so that he runs away from it: SCOUT-W7's lift is one look, one answer.
 **Below the order's 1.5:** 1.2 for an ordinary hand, because at 1.5 the child's went past four. `B.tips` 240 to 220 gives 1.6 and 4.3 (with slightly other weights).
 **Not settled:** whether a real thumb finds it fun; his size (about 45 px upright); the words, which are SCOUT-W7's.
-Films and face: t-w7-scout af4694d67. `python3 build.py` makes `index.html`.
+Films and face: t-w7-scout af4694d67. `python3 build.py` makes `index.html`; the rule alone is `rule.cjs`.
