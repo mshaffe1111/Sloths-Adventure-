@@ -55,6 +55,9 @@ import { NOOK_PIECE } from './nookPiece.ts';
 import { OPEN_WATER_PIECE } from './openWaterPiece.ts'; // (ENG-SWIM)
 import { RINGS_PIECE } from './ringsPiece.ts'; // (ENG-W6A)
 import { DARE_PIECE } from './darePiece.ts'; // [ENG-W5F]
+import { MUD_PIECE } from './mudPiece.ts'; // (ENG-W6MUD)
+import { DOT_PLACE_PIECE } from './dotPlacePiece.ts'; // (ENG-W6MUD)
+import { JACKFRUIT_PIECE } from './jackfruitPiece.ts'; // (ENG-W6MUD)
 import { LOOK_DOWN_PIECE } from './lookDownPiece.ts';
 
 /** every kind of runtime piece, in the order they step and draw. (The walking giant stands before everything that moves on its beat:
@@ -62,6 +65,7 @@ import { LOOK_DOWN_PIECE } from './lookDownPiece.ts';
  *  the thread, which marks each score shown that step; the backdrops, the river door and the glints only draw; Dot's lamp after them: it
  *  reads where he ended the step; the hum and the lost watch last, reading where he ended it too: they only hear and speak) */
 export const PIECE_KINDS: PieceKind[] = [RIDE_PIECE, PAD_PIECE, VINE_SNAKE_PIECE, RUNNER_LIANA_PIECE, CHASE_PIECE, ROLLING_PIECE, WHEEL_PIECE, PACER_PIECE, POST_PIECE, COLUMN_DRESS_PIECE, GAIT_PIECE, BEAT_SCRIPT_PIECE, THREAD_PIECE, LET_DOWN_PIECE, FROG_LINE_PIECE, EYES_PIECE, PARADE_PIECE, FRIENDS_PIECE, LEDGE_PIECE, BACKDROP_PIECE, GORGE_PIECE, FALLS_PIECE, MOSS_PIECE, EDGE_EXIT_PIECE, FEATHER_PIECE, DIVE_PIECE, NOOK_PIECE, RIVER_DOOR_PIECE, GLINT_PIECE, LAMP_PIECE, CLAW_PIECE, SHOW_PIECE, HORN_PIECE, WINCH_PIECE, NOTCH_PIECE, VIEW_PIECE, GATE_PIECE, HUNG_PIECE, LINE_PIECE, HUM_PIECE, LOST_PIECE, OPEN_WATER_PIECE, RINGS_PIECE, LOOK_DOWN_PIECE, DARE_PIECE];
+PIECE_KINDS.push(MUD_PIECE, DOT_PLACE_PIECE, JACKFRUIT_PIECE); // (ENG-W6MUD: Dot after what he digs and what is a danger this step)
 
 /** the stage's pieces: each kind its data lays, in the registry's order */
 export function startPieces(stage: GeneratedStage, host: PieceHost): StagePiece[] {
@@ -91,6 +95,12 @@ export function piecesHurt(pieces: readonly StagePiece[], host: PieceHost): Piec
 /** is (x, y) in rising air any piece blows now (StagePiece.lifts: 4-6's wake); false on a stage whose pieces blow none */
 export function piecesLift(pieces: readonly StagePiece[], x: number, y: number): boolean {
   for (const piece of pieces) if (piece.lifts?.(x, y)) return true;
+  return false;
+}
+
+/** is the thing of this name open (StagePiece.isOpen): the first piece that has one of that name says; nobody: false (ENG-W6MUD) */
+export function piecesOpen(pieces: readonly StagePiece[], id: string): boolean {
+  for (const piece of pieces) { const o = piece.isOpen?.(id); if (o !== undefined) return o; }
   return false;
 }
 

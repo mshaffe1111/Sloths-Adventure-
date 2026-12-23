@@ -169,6 +169,10 @@ export interface GeneratedStage {
   openWater?: import('./openWater.ts').OpenWaterRow[];
   /** RINGS, THEN UP (ringsUp.ts; pieces/ringsPiece.ts runs and draws it; direct/lay.ts Beat.rings): what comes up out of its gray water, where and when */
   ringsUp?: import('./ringsUp.ts').RingsRow[];
+  // [ENG-W6MUD] soft mud he digs (softMud.ts, pieces/mudPiece.ts; Beat.digs); Dot's place (dotPlace.ts, pieces/dotPlacePiece.ts; Beat.dot); the jackfruit (jackfruit.ts, pieces/jackfruitPiece.ts)
+  softMud?: import('./softMud.ts').Dig[];
+  dotPlaces?: import('./dotPlace.ts').DotRow[];
+  jackfruit?: import('./jackfruit.ts').JackRow[];
   /** ROCKS ACROSS A SLOPE (slideRocks.ts; the moss piece runs them; direct/lay.ts Beat.slideRocks): set off by him, over a moss run */
   slideRocks?: import('./slideRocks.ts').SlideRock[];
   /** THE LAST LIP (pieces/edgeExitPiece.ts; direct/lay.ts Beat.edgeExit): the shrine at a sheer edge, and the played ending off it */
