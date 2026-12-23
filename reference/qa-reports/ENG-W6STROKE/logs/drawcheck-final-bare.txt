@@ -1,0 +1,2 @@
+draw check: 6-83 at q0, upright and sideways, 4 spots each
+[land 16:12:01] 6-83 land 49s 4 spots, 32 counted frames, 53 sites 
