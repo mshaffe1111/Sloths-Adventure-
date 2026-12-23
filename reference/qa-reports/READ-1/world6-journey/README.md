@@ -1,6 +1,6 @@
 # World 6 as one journey (READ-1, 12-23, 6:55 PM ET)
 
-Child, upright, Normal. One play each on the page, all to the door, old lessons still new at 6-1 to 6-3's first cards as a child's phone would have them.
+Child, upright, Normal. One play each on the page, all to the door, with the lessons of earlier worlds already learned.
 6-1 29a32c2b2, 6-2 80c5ec506, 6-3 b9025cfc4, 6-4 76808c2f3, 6-5 bf6bd6090, 6-6 3f7cf1c13, 6-7 from the join 1625f809a, 6-8 4fbffa7bd, 6-9 d33ec843d.
 6-7 and 6-8 were read last, after 6-9 had begun. Not looked at: Easy, sideways, the side finds, the story scenes between levels.
 
