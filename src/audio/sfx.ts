@@ -309,6 +309,19 @@ export const SFX: Record<string, Fx> = {
     noise(core, { t: t + 0.02, type: 'bandpass', f0: f * 2, q: 6, peak: 0.03 + 0.008 * i, dec: 0.16, attack: 0.03, dst: d });
   },
 
+  /** a night bloom opens, the moment both thumbs are off (pieces/sleepPiece.ts): one soft high note, with its fifth just behind it */
+  bloomOpen(core) {
+    const t = core.ctx.currentTime, d = out(core, 0.7);
+    tone(core, { t, f0: 659, dec: 0.9, attack: 0.02, peak: 0.16, dst: d });
+    tone(core, { t: t + 0.05, f0: 988, dec: 0.8, attack: 0.03, peak: 0.07, dst: d });
+  },
+  /** one light of the dream joins the last (`arg` 0..): the scale, soft */
+  bloomLight(core, _k, arg = 0) {
+    const t = core.ctx.currentTime, d = out(core, 0.7), f = 440 * 2 ** ([0, 2, 4, 7, 9, 12, 14, 16][Math.max(0, Math.min(7, arg))] / 12);
+    tone(core, { t, f0: f, dec: 0.55, attack: 0.015, peak: 0.14, dst: d });
+    tone(core, { t, f0: f * 2, dec: 0.3, attack: 0.015, peak: 0.04, dst: d });
+  },
+
   /** a stone with a face hears him (pieces/facePiece.ts): one low note from inside the stone, at once, with a knock of grit on its front */
   stoneHears(core) {
     const t = core.ctx.currentTime, d = out(core, 0.8);

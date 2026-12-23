@@ -1,0 +1,258 @@
+/**
+ * pieces/sleepPiece — NIGHT BLOOMS on the piece hook (sleepBloom.ts has the rule and its state; direct/lay.ts Beat.nightBlooms lays them): reads the
+ * glass, steps each bloom, holds him while he sleeps, lays the places he wakes to, and draws it: the bloom, the dark coming in, the lights,
+ * and a ring that lifts away under a finger that rests. `log` is what happened and when (game time), for the tests and the toy's play log.
+ * It names no stage. The places are FIREFLIES: awake they hang loose over the way and part round him; for a sleeper they settle in rows, and a row
+ * holds him. The dream is a STAND-IN: black, and those lights, that join up.
+ */
+import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
+import type { Platform } from '../types.ts';
+import { sound } from '../audio.ts';
+import { BOUGH, callsHim, fellPast, ladderAt, newSleep, SLEEP, sleepTime, stepSleep, type BloomLaid, type Glass, type SleepEvent, type SleepRun } from '../sleepBloom.ts';
+
+const NONE: Glass & { spots: ReadonlyArray<{ x: number; y: number }> } = { fingers: 0, begun: 0, held: false, moves: 0, breaks: 0, away: false, spots: [] };
+/** the look (world px): the stem's height, a petal's length, the glow; the ring under a finger: its size, how far it lifts and how long one takes */
+const LOOK = { stem: 112, petal: 30, glow: 150, ring: 34, lift: 74, every: 1.3, night: '5, 6, 12', gold: '255, 226, 130', pale: '236, 236, 255' } as const;
+/** the part of the painted yawn he plays (its frames: the mouth opening to the arms coming down), over what is left of the count */
+const YAWN = { from: 14, to: 46 } as const;
+/** the fireflies of one place: how many, how far they hang loose from it (px), and how near him they part (px) */
+const FLIES = { n: 5, wide: 78, high: 74, part: 150 } as const;
+/** firefly j of place k at t, loose: a slow wander of its own */
+const loose = (k: number, j: number, t: number): [number, number] => {
+  const a = k * 2.4 + j * 1.7;
+  return [((j + 0.5) / FLIES.n - 0.5) * 2 * FLIES.wide + 22 * Math.sin(t * 0.7 + a), -FLIES.high * (0.15 + 0.85 * ((j * 0.38 + k * 0.23) % 1)) + 14 * Math.sin(t * 1.1 + a * 1.9)];
+};
+/** he has fallen past a bloom this far under its floor (px) */
+const FELL = 90;
+
+export class SleepPiece implements StagePiece {
+  readonly kind = 'sleep';
+  readonly layers: readonly PieceLayer[] = ['world', 'screen'];
+  runs: SleepRun[];
+  readonly log: Array<{ t: number; row: number; what: SleepEvent; ladder: number }> = [];
+  private lean: number[];
+  private under: number | null = null;
+  private yawnAt: number | null = null;
+
+  constructor(readonly rows: readonly BloomLaid[], host: PieceHost) {
+    const g = host.glass?.();
+    this.runs = rows.map(() => newSleep(g));
+    this.lean = rows.map(() => 0);
+  }
+
+  /** the bloom he is by, or the one that has him */
+  private get at(): number {
+    const has = this.runs.findIndex((r) => r.phase === 'asleep' || r.phase === 'joining');
+    return has >= 0 ? has : this.runs.findIndex((r) => r.ready);
+  }
+  holdsHim(): boolean {
+    return this.runs.some((r) => r.phase === 'asleep' || r.phase === 'joining');
+  }
+
+  step(dt: number, host: PieceHost) {
+    const p = host.player, glass = host.glass?.() ?? NONE, seconds = sleepTime(host.easy);
+    let mine = false;
+    this.rows.forEach((l, i) => {
+      const r = this.runs[i], near = Math.abs(p.x - l.x) <= SLEEP.near && Math.abs(p.y - l.floor) < 8;
+      const was = r.ready;
+      for (const what of stepSleep(r, dt, { near, vx: p.vx, grounded: p.grounded, glass }, seconds, l.boughs.length, !!l.line)) this.on(i, what, host);
+      if (r.ready && !was && callsHim(r)) this.on(i, 'call', host);
+      this.lean[i] += ((r.phase === 'awake' && near ? Math.max(-1, Math.min(1, (p.x - l.x) / 40)) : 0) - this.lean[i]) * Math.min(1, dt * 6);
+      const busy = r.phase === 'asleep' || r.phase === 'joining';
+      if (r.ready || busy || (r.phase === 'done' && r.dark > 0)) {
+        mine = true;
+        // (his idle rotation is held off here, or he waves in the middle of falling asleep)
+        p.idleBy = { clip: this.yawnAt !== null && r.phase === 'awake' && r.count > 0 ? 'idle-yawn' : null, at: this.yawnAt ?? 0, ...YAWN, fps: Math.min(40, (YAWN.to - YAWN.from) / Math.max(0.1, seconds - SLEEP.yawn)) };
+        p.sleepy = r.eyes && p.idleBy.clip === null ? { droop: 2, seat: null } : undefined;
+        this.hold(l, host);
+      }
+    });
+    if (!mine && p.idleBy) { p.idleBy = undefined; p.sleepy = undefined; }
+    // (he ran past one that has not slept yet, and fell)
+    const past = this.rows.findIndex((l, i) => this.runs[i].phase === 'awake' && p.y > l.floor + FELL && Math.abs(p.x - l.x) < 520);
+    if (past >= 0 && this.under === null) { this.under = past; fellPast(this.runs[past]); }
+    if (past < 0 && p.grounded) this.under = null;
+  }
+
+  /** the view opens to hold him, the places and the pale light */
+  private hold(l: BloomLaid, host: PieceHost) {
+    const p = host.player, xs = [p.x, l.x, ...l.wakes.map((w) => w.x), ...(l.light ? [l.light.x] : [])], ys = [p.y - 90, p.y, ...l.wakes.map((w) => w.y - 60), ...(l.light ? [l.light.y] : [])];
+    host.frame({ x0: Math.min(...xs) - 30, x1: Math.max(...xs) + 20, y0: Math.min(...ys), y1: Math.max(...ys) + 20 });
+  }
+
+  private on(i: number, what: SleepEvent, host: PieceHost) {
+    const r = this.runs[i], l = this.rows[i];
+    this.log.push({ t: host.t, row: i, what, ladder: Math.max(0, ladderAt(r)) });
+    if (what === 'open') { this.yawnAt = null; sound.playBloomOpen(); }
+    else if (what === 'touched') this.yawnAt = null;
+    else if (what === 'eyes' && r.count > 0) this.yawnAt = host.t + (SLEEP.yawn - SLEEP.eyes);
+    else if (what === 'line') host.say?.(l.line!);
+    else if (what === 'asleep') { this.yawnAt = null; host.player.vx = 0; }
+    else if (what === 'light') sound.playBloomLight(r.lit - 1);
+    else if (what === 'awake') for (const id of l.boughs) this.plat(host, id).broken = false;
+  }
+  private plat(host: PieceHost, id: number): Platform {
+    return host.platforms.find((q) => q.id === id)!;
+  }
+
+  respawn(host: PieceHost) {
+    const g = host.glass?.();
+    // (what he has woken to stays: only a sleep under way is ended)
+    this.runs.forEach((r, i) => { if (r.phase !== 'done') this.runs[i] = { ...newSleep(g), falls: r.falls, said: r.said }; });
+    this.yawnAt = null;
+  }
+
+  draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
+    if (layer === 'screen') return this.drawScreen(ctx, host);
+    const x0 = host.view.x - 200, x1 = host.view.x + host.view.w + 400;
+    this.rows.forEach((l, i) => {
+      const r = this.runs[i];
+      if (l.light) {
+        // (out of view past the side while he is by its bloom: it stands at the view's edge, or nobody upright knows there is a far side)
+        const edge = host.view.x + host.view.w - 16, past = r.ready && l.light.x > edge && l.light.x - host.player.x < 1400;
+        if (past || (l.light.x > x0 && l.light.x < x1)) this.lamp(ctx, past ? edge : l.light.x, l.light.y, past ? l.light.y : l.floor);
+      }
+      if (l.walker && l.walker.x1 > x0 && l.walker.x0 < x1) this.walker(ctx, l.walker, l.floor, host.t);
+      if (r.phase === 'awake') l.wakes.forEach((w, k) => { if (w.x > x0 && w.x < x1) this.flies(ctx, w.x, w.y, k, host); });
+      if (r.phase === 'done') for (const w of l.wakes) if (w.x > x0 && w.x < x1) this.bough(ctx, w.x, w.y, w.w ?? BOUGH.w);
+      if (l.x > x0 && l.x < x1) this.bloom(ctx, l, r, this.lean[i], host.t);
+    });
+  }
+
+  private glow(ctx: CanvasRenderingContext2D, x: number, y: number, r: number, rgb: string, a: number) {
+    const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, `rgba(${rgb}, ${a})`);
+    g.addColorStop(1, `rgba(${rgb}, 0)`);
+    ctx.fillStyle = g;
+    ctx.fillRect(x - r, y - r, r * 2, r * 2);
+  }
+
+  /** the pale light on the far side, on a post */
+  private lamp(ctx: CanvasRenderingContext2D, x: number, y: number, floor: number) {
+    ctx.fillStyle = '#6d6d78';
+    if (floor - y < 200 && floor > y) ctx.fillRect(x - 2, y, 4, floor - y);
+    this.glow(ctx, x, y, 70, LOOK.pale, 0.55);
+    ctx.fillStyle = '#f4f4ff';
+    ctx.beginPath(); ctx.arc(x, y, 7, 0, Math.PI * 2); ctx.fill();
+  }
+
+  /** the loose lights of one place, out of his way wherever he is */
+  private flies(ctx: CanvasRenderingContext2D, x: number, y: number, k: number, host: PieceHost) {
+    const p = host.player, px = p.x, py = p.y - 45;
+    for (let j = 0; j < FLIES.n; j++) {
+      const [dx, dy] = loose(k, j, host.t);
+      let fx = x + dx, fy = y + dy;
+      const ox = fx - px, oy = fy - py, d = Math.hypot(ox, oy) || 1;
+      if (d < FLIES.part) { const m = FLIES.part * (0.55 + 0.45 * (d / FLIES.part)) / d; fx = px + ox * m; fy = py + oy * m; }
+      const a = 0.7 + 0.3 * Math.sin(host.t * 2.3 + k * 1.3 + j * 2.1);
+      ctx.fillStyle = `rgba(${LOOK.gold}, ${0.16 * a})`;
+      ctx.beginPath(); ctx.arc(fx, fy, 12, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = `rgba(255, 246, 200, ${a})`;
+      ctx.beginPath(); ctx.arc(fx, fy, 3.4, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+
+  /** something round on short legs, up and down its floor, looking where it goes */
+  private walker(ctx: CanvasRenderingContext2D, w: { x0: number; x1: number }, floor: number, t: number) {
+    const span = w.x1 - w.x0, u = (t * 55) % (2 * span), dir = u < span ? 1 : -1, x = w.x0 + (dir > 0 ? u : 2 * span - u), bob = Math.abs(Math.sin(t * 6)) * 3;
+    ctx.save();
+    ctx.translate(x, floor);
+    ctx.scale(dir, 1);
+    ctx.fillStyle = '#4b4b56';
+    for (let k = 0; k < 3; k++) ctx.fillRect(-20 + k * 16 + Math.sin(t * 12 + k * 2) * 4, -12, 6, 12);
+    ctx.fillStyle = '#8f8f9c'; ctx.strokeStyle = '#4b4b56'; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.ellipse(0, -26 - bob, 32, 20, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(20, -30 - bob, 6, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#23232b'; ctx.beginPath(); ctx.arc(22, -30 - bob, 3, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  }
+
+  /** shut, a bud on a stem that leans to him; open, white petals and their light */
+  private bloom(ctx: CanvasRenderingContext2D, l: BloomLaid, r: SleepRun, lean: number, t: number) {
+    const open = r.phase === 'awake' ? r.open : 1, hx = l.x + lean * 24, hy = l.floor - LOOK.stem + Math.abs(lean) * 8;
+    if (open > 0) this.glow(ctx, hx, hy - 8, LOOK.glow, LOOK.pale, 0.6 * open);
+    ctx.save();
+    ctx.lineCap = 'round';
+    ctx.strokeStyle = '#7d8f86'; ctx.lineWidth = 6;
+    ctx.beginPath(); ctx.moveTo(l.x, l.floor); ctx.quadraticCurveTo(l.x, l.floor - LOOK.stem * 0.6, hx, hy); ctx.stroke();
+    ctx.translate(hx, hy);
+    ctx.rotate(lean * 0.45);
+    const n = 7, spread = 0.16 + 1.15 * open, len = LOOK.petal * (0.9 + 0.35 * open);
+    for (const back of [true, false]) for (let k = 0; k < n; k++) {
+      if ((k % 2 === 0) !== back) continue;
+      ctx.save();
+      ctx.rotate(((k - (n - 1) / 2) / ((n - 1) / 2)) * spread + (open >= 1 ? Math.sin(t * 1.6 + k) * 0.03 : 0));
+      ctx.fillStyle = back ? '#c9cbe0' : open > 0.5 ? '#ffffff' : '#aab0c4';
+      ctx.strokeStyle = '#565a70'; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.ellipse(0, -len / 2, 8 + 3 * open, len / 2 + 3, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.restore();
+    }
+    if (open > 0.5) { ctx.fillStyle = `rgb(${LOOK.gold})`; ctx.beginPath(); ctx.arc(0, -4, 6, 0, Math.PI * 2); ctx.fill(); }
+    ctx.restore();
+  }
+
+  /** a place he woke to: fireflies shoulder to shoulder in a row, floor under his feet */
+  private bough(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, k = 1, a = 1) {
+    ctx.fillStyle = `rgba(${LOOK.gold}, ${0.2 * a})`;
+    ctx.beginPath(); ctx.roundRect(x - w / 2 - 8 * k, y - 8 * k, w + 16 * k, 30 * k, 15 * k); ctx.fill();
+    ctx.fillStyle = `rgba(214, 170, 84, ${a})`;
+    ctx.beginPath(); ctx.roundRect(x - w / 2, y, w, 14 * k, 7 * k); ctx.fill();
+    ctx.fillStyle = `rgba(255, 248, 210, ${a})`;
+    const n = Math.max(3, Math.round(w / k / 17));
+    for (let j = 0; j < n; j++) { ctx.beginPath(); ctx.arc(x - w / 2 + (w * (j + 0.5)) / n, y + 7 * k, 5.4 * k, 0, Math.PI * 2); ctx.fill(); }
+  }
+
+  /** over everything: the dark from the far edges in toward him, the lights in it, and the rings under resting fingers */
+  private drawScreen(ctx: CanvasRenderingContext2D, host: PieceHost) {
+    const v = host.view, p = host.player;
+    this.runs.forEach((r, i) => {
+      if (r.dark <= 0) return;
+      const l = this.rows[i], w = v.w, h = v.h, sx = p.x - v.x, sy = p.y - v.y - 45, far = Math.hypot(w, h);
+      const d = r.dark, inner = far * 0.52 * (1 - d) ** 1.3, outer = inner + 60 + far * 0.4 * (1 - d), asleep = r.phase !== 'awake';
+      if (asleep) { ctx.fillStyle = `rgba(${LOOK.night}, ${r.phase === 'done' ? d : 1})`; ctx.fillRect(0, 0, w, h); }
+      else {
+        const g = ctx.createRadialGradient(sx, sy, inner, sx, sy, outer);
+        g.addColorStop(0, `rgba(${LOOK.night}, ${Math.max(0, (d - 0.75) * 2.4)})`);
+        g.addColorStop(1, `rgba(${LOOK.night}, ${Math.min(1, 0.35 + d * 1.1)})`);
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+      }
+      if (!asleep) return;
+      // (a dream can hold what the view can't: the lights stand together where they fit, and go out to their places as he wakes)
+      const xs = l.wakes.map((b) => b.x), mid = (Math.min(...xs) + Math.max(...xs)) / 2, wide = Math.max(...xs) - Math.min(...xs) + 190;
+      const u = r.phase === 'done' ? 1 - d : 0, e = u * u * (3 - 2 * u), fit = Math.min(1, (w - 40) / wide), k = fit + (1 - fit) * e;
+      const cx = (fit < 1 ? w / 2 : mid - v.x) * (1 - e) + (mid - v.x) * e, a = r.phase === 'done' ? d : 1;
+      l.wakes.forEach((b, n) => {
+        const x = cx + (b.x - mid) * k, y = b.y - v.y;
+        if (n < r.lit) { this.glow(ctx, x, y + 6, 70, LOOK.gold, 0.45 * a); this.bough(ctx, x, y, (b.w ?? BOUGH.w) * k, k, a); return; }
+        this.glow(ctx, x, y + 6, 34, LOOK.gold, (0.4 + 0.1 * Math.sin(host.t * 1.7 + n)) * a);
+        ctx.fillStyle = `rgba(255, 244, 190, ${a})`;
+        ctx.beginPath(); ctx.arc(x, y + 6, 5, 0, Math.PI * 2); ctx.fill();
+      });
+    });
+    this.rings(ctx, host);
+  }
+
+  private rings(ctx: CanvasRenderingContext2D, host: PieceHost) {
+    const i = this.at, r = this.runs[i];
+    if (!r || r.phase !== 'awake' || ladderAt(r) < 0 || r.count > 0) return;
+    const v = host.view, p = host.player, l = this.rows[i], u = (ladderAt(r) % LOOK.every) / LOOK.every;
+    for (const s of host.glass?.().spots ?? []) {
+      const y = s.y - LOOK.lift * u * u;
+      // (never over him or the bloom)
+      if ([[p.x - v.x, p.y - v.y - 45], [l.x - v.x, l.floor - v.y - 110]].some(([x, q]) => Math.hypot(s.x - x, y - q) < 78)) continue;
+      ctx.save();
+      ctx.globalAlpha = 0.85 * (1 - u) * Math.min(1, u * 8);
+      ctx.strokeStyle = `rgb(${LOOK.pale})`; ctx.lineWidth = 4; ctx.setLineDash([9, 7]);
+      ctx.beginPath(); ctx.arc(s.x, y, LOOK.ring * (1 + 0.25 * u), 0, Math.PI * 2); ctx.stroke();
+      ctx.restore();
+    }
+  }
+}
+
+export const SLEEP_PIECE: PieceKind = {
+  id: 'sleep',
+  start(stage, host) {
+    return stage.nightBlooms?.length ? new SleepPiece(stage.nightBlooms, host) : null;
+  },
+};

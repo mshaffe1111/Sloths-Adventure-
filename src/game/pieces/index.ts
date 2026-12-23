@@ -55,6 +55,7 @@ import { NOOK_PIECE } from './nookPiece.ts';
 import { DARE_PIECE } from './darePiece.ts'; // [ENG-W5F]
 import { LOOK_DOWN_PIECE } from './lookDownPiece.ts';
 import { FACE_PIECE } from './facePiece.ts';
+import { SLEEP_PIECE } from './sleepPiece.ts';
 import { GRAY_PIECE } from './grayPiece.ts';
 import { PICTURE_PIECE } from './picturePiece.ts';
 
@@ -62,7 +63,7 @@ import { PICTURE_PIECE } from './picturePiece.ts';
  *  the thread and the frog line read this step's footfall, and a beat script on another name steps beside it. The ledges' glow comes after
  *  the thread, which marks each score shown that step; the backdrops, the river door and the glints only draw; Dot's lamp after them: it
  *  reads where he ended the step; the hum and the lost watch last, reading where he ended it too: they only hear and speak) */
-export const PIECE_KINDS: PieceKind[] = [RIDE_PIECE, PAD_PIECE, VINE_SNAKE_PIECE, RUNNER_LIANA_PIECE, CHASE_PIECE, ROLLING_PIECE, WHEEL_PIECE, PACER_PIECE, POST_PIECE, COLUMN_DRESS_PIECE, GAIT_PIECE, BEAT_SCRIPT_PIECE, THREAD_PIECE, LET_DOWN_PIECE, FROG_LINE_PIECE, EYES_PIECE, PARADE_PIECE, FRIENDS_PIECE, LEDGE_PIECE, BACKDROP_PIECE, GORGE_PIECE, FALLS_PIECE, MOSS_PIECE, EDGE_EXIT_PIECE, FEATHER_PIECE, DIVE_PIECE, NOOK_PIECE, RIVER_DOOR_PIECE, GLINT_PIECE, LAMP_PIECE, CLAW_PIECE, SHOW_PIECE, HORN_PIECE, WINCH_PIECE, NOTCH_PIECE, VIEW_PIECE, GATE_PIECE, HUNG_PIECE, LINE_PIECE, HUM_PIECE, LOST_PIECE, LOOK_DOWN_PIECE, DARE_PIECE, GRAY_PIECE, FACE_PIECE, PICTURE_PIECE];
+export const PIECE_KINDS: PieceKind[] = [RIDE_PIECE, PAD_PIECE, VINE_SNAKE_PIECE, RUNNER_LIANA_PIECE, CHASE_PIECE, ROLLING_PIECE, WHEEL_PIECE, PACER_PIECE, POST_PIECE, COLUMN_DRESS_PIECE, GAIT_PIECE, BEAT_SCRIPT_PIECE, THREAD_PIECE, LET_DOWN_PIECE, FROG_LINE_PIECE, EYES_PIECE, PARADE_PIECE, FRIENDS_PIECE, LEDGE_PIECE, BACKDROP_PIECE, GORGE_PIECE, FALLS_PIECE, MOSS_PIECE, EDGE_EXIT_PIECE, FEATHER_PIECE, DIVE_PIECE, NOOK_PIECE, RIVER_DOOR_PIECE, GLINT_PIECE, LAMP_PIECE, CLAW_PIECE, SHOW_PIECE, HORN_PIECE, WINCH_PIECE, NOTCH_PIECE, VIEW_PIECE, GATE_PIECE, HUNG_PIECE, LINE_PIECE, HUM_PIECE, LOST_PIECE, LOOK_DOWN_PIECE, DARE_PIECE, GRAY_PIECE, FACE_PIECE, PICTURE_PIECE, SLEEP_PIECE];
 
 /** the stage's pieces: each kind its data lays, in the registry's order */
 export function startPieces(stage: GeneratedStage, host: PieceHost): StagePiece[] {
@@ -148,6 +149,12 @@ export function carryPieces(pieces: readonly StagePiece[], host: PieceHost): boo
 /** a piece draws him this frame in its own pose (StagePiece.drawHero): true when one did */
 export function piecesDrawHero(pieces: readonly StagePiece[], ctx: CanvasRenderingContext2D, host: PieceHost): boolean {
   for (const piece of pieces) if (piece.drawHero?.(ctx, host)) return true;
+  return false;
+}
+
+/** some piece holds him where he is (StagePiece.holdsHim) */
+export function piecesHoldHim(pieces: readonly StagePiece[]): boolean {
+  for (const piece of pieces) if (piece.holdsHim?.()) return true;
   return false;
 }
 

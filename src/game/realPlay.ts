@@ -89,6 +89,12 @@ class FakeInput {
   thumbs: unknown = null;
   onNet = false;
   takeThumbs(r: unknown) { if (r !== this.thumbs) { this.clearAll(); this.thumbs = r; } }
+  /** as InputEngine's fingers: a pad has none (nothing held is off), a test may put them on (sleepBloom.ts) */
+  touchesDown = 0;
+  touchesBegun = 0;
+  touchSpots: ReadonlyArray<{ x: number; y: number }> = [];
+  breaks = 0;
+  away = false;
   pictureWay() { const s = this.state; return s.left ? 'left' : s.right ? 'right' : s.up ? 'up' : s.down ? 'down' : null; }
   /** as InputEngine.dropPresses: the engine drops a press latched while it held the world (a respawn, a resume, an entrance's end) */
   dropPresses() {

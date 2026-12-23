@@ -300,6 +300,9 @@ class SoundEngine {
   playLogKnock(easy: boolean) { this.c.fx('knock', easy ? 1 : 0); }
   /** a teapot's lid tapping and its whistle rising before it pours (`step` 0..7: pieces/darePiece.ts) [ENG-W5F] */
   playPot(step: number) { this.c.fx('kettle', step); }
+  /** a night bloom opens; one light of the dream joins the last (pieces/sleepPiece.ts) */
+  playBloomOpen() { this.c.fx('bloomOpen'); }
+  playBloomLight(k: number) { this.c.fx('bloomLight', k); }
   /** a stone with a face hears him: one low stone note (pieces/facePiece.ts) */
   playStoneHears() { this.c.fx('stoneHears'); }
   /** a war horn far above (World 4: the General's, no words; pieces/hornPiece.ts) */

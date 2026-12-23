@@ -154,12 +154,31 @@ export class InputEngine {
     document.addEventListener('visibilitychange', this.handleVisibilityChange);
     // (fingers on the glass, counted before any other handler sees the touch: a blur while one is down is not a lost touch, handleBlur)
     for (const t of TOUCH_EVENTS) window.addEventListener(t, this.countTouches, { capture: true, passive: true });
+    window.addEventListener('focus', this.handleFocus);
+    window.addEventListener('resize', this.handleTurn);
   }
 
   /** how many fingers are on the glass (the browser's own count, from every touch event) */
   public touchesDown = 0;
+  /** touches begun since the app started: a tap between two frames is seen by it */
+  public touchesBegun = 0;
+  /** where the fingers are (css px on the page), as of the last touch that began or ended */
+  public touchSpots: ReadonlyArray<{ x: number; y: number }> = [];
+  /** times whoever plays was taken away from the glass (the page hidden or blurred, the game paused: engine.ts, the phone turned), and still is.
+   *  A rule that reads "no finger" as a choice reads these too: nobody let go of anything then (sleepBloom.ts) */
+  public breaks = 0;
+  public away = false;
+  private tall = typeof window !== 'undefined' && window.innerHeight >= window.innerWidth;
+  private handleFocus = () => { this.away = false; };
+  private handleTurn = () => {
+    const tall = window.innerHeight >= window.innerWidth;
+    if (tall !== this.tall) this.breaks++;
+    this.tall = tall;
+  };
   private countTouches = (e: TouchEvent) => {
     this.touchesDown = e.touches?.length ?? 0;
+    if (e.type === 'touchstart') { this.touchesBegun++; this.away = false; }
+    this.touchSpots = Array.from(e.touches ?? [], (q) => ({ x: q.clientX, y: q.clientY }));
   };
 
   private handleKeyDown = (e: KeyboardEvent) => {
@@ -257,6 +276,8 @@ export class InputEngine {
       this.onBlurKept?.();
       return;
     }
+    this.breaks++;
+    this.away = true;
     this.clearAll();
     this.onFocusLost?.();
   };
@@ -264,6 +285,8 @@ export class InputEngine {
   public onBlurKept: (() => void) | null = null;
 
   private handleVisibilityChange = () => {
+    this.breaks++;
+    this.away = document.hidden;
     if (document.hidden) {
       this.clearAll();
       this.onFocusLost?.();
@@ -625,5 +648,7 @@ export class InputEngine {
     window.removeEventListener('blur', this.handleBlur);
     document.removeEventListener('visibilitychange', this.handleVisibilityChange);
     for (const t of TOUCH_EVENTS) window.removeEventListener(t, this.countTouches, { capture: true });
+    window.removeEventListener('focus', this.handleFocus);
+    window.removeEventListener('resize', this.handleTurn);
   }
 }

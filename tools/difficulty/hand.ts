@@ -66,7 +66,7 @@ function floorsAt(sim: RealPlay, s: Spot): Platform[] {
   // (a step that is a petal by light and bark by shade is two platforms at one place: he uses whichever is there)
   return c.filter((q) => Math.abs(q.x + q.width / 2 - best.x - best.width / 2) < 4 && Math.abs(q.width - best.width) < 8 && Math.abs(q.y - best.y) < 40);
 }
-type W5Flower = { phase: number; dark?: true; follow?: true; steps: ReadonlyArray<{ petal?: number; bark?: number }> };
+type W5Flower = { phase: number; turn?: { light: number; shade: number; over: number }; dark?: true; follow?: true; steps: ReadonlyArray<{ petal?: number; bark?: number }> };
 type W5 = { moon?: { moons: ReadonlyArray<W5Flower>; clock(m: W5Flower): number }; web?: { groups: ReadonlyArray<{ pads: ReadonlyArray<{ plat: number }> }>; at(i: number, k: number): { phase: string } } };
 const w5Of = (sim: RealPlay): W5 | undefined => (sim.e as unknown as { w5?: W5 }).w5;
 /** is one of a hold's platforms going away as he looks at it: a moon petal whose light goes out, a step of the shade as the light comes, a leaf that folds */

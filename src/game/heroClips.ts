@@ -383,6 +383,15 @@ export function clipPick(p: PlayerState, time: number, ev: ClipCalm): ClipFrame 
     stillSince = time;
     return null;
   }
+  if (p.idleBy) {
+    playing = null;
+    stillSince = time;
+    const { clip, at, from = 0, to, fps } = p.idleBy;
+    if (!clip || !hasClip(clip)) return null;
+    // (before its moment he stands as he is)
+    if (time < at) return null;
+    return frameOf(clip, Math.min(to ?? HERO_CLIPS[clip].n - 1, from + Math.floor((time - at) * (fps ?? HERO_CLIPS[clip].fps))));
+  }
   if (stillSince < 0) stillSince = time;
   // just hit and standing still: he rubs his sore head (once per hit)
   if (ev.hurtUntil > 0 && ev.hurtUntil !== ouchFor && time - ev.hurtUntil < OUCH_WITHIN && hasClip('hurt') && playing?.name !== 'hurt') {

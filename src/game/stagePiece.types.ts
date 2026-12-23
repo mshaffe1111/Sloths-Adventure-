@@ -133,6 +133,8 @@ export interface PieceHost {
   /** open a carved picture (pictures/pictureRun.ts): the stage holds still while it plays. `wall`: its place in the world now, which it
    *  grows out of and goes back into. Unset on a host with no engine (a test's) */
   openPicture?(run: import('./pictures/pictureRun.ts').PictureRun, wall: () => { x: number; y: number; w: number; h: number }): void;
+  /** what is on the glass (inputEngine.ts; sleepBloom.ts Glass) and where, in the 'screen' layer's px. Unset on a host with no input (a test's) */
+  glass?(): import('./sleepBloom.ts').Glass & { spots: ReadonlyArray<{ x: number; y: number }> };
   /** the view: its left and top in world px and its size in screen px, and the zoom (a 'screen' piece maps world to screen by it) */
   readonly view: { readonly x: number; readonly y: number; readonly w: number; readonly h: number; readonly zoom: number };
 }
@@ -200,6 +202,8 @@ export interface StagePiece {
    * draws him wins
    */
   drawHero?(ctx: CanvasRenderingContext2D, host: PieceHost): boolean;
+  /** he is held where he is this step: no thumb of his moves him (the engine takes what is held for the frame, and gives it back) */
+  holdsHim?(): boolean;
   /** what this piece adds to the stage's report as it ends (badges.ts StageStats), or nothing */
   stats?(): Partial<StageStats> | undefined;
 }

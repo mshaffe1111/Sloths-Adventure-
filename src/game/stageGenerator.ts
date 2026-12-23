@@ -218,8 +218,10 @@ export interface GeneratedStage {
   faces?: import('./faceStone.ts').FaceLaid[];
   /** the laid carved walls he can go into (pieces/picturePiece.ts; direct/lay.ts Beat.pictures) */
   pictures?: import('./pieces/picturePiece.ts').PictureLaid[];
+  /** the laid night blooms (sleepBloom.ts; direct/lay.ts Beat.nightBlooms, run by pieces/sleepPiece.ts) */
+  nightBlooms?: import('./sleepBloom.ts').BloomLaid[];
   /** a gray toy: drawn flat, with no paint (pieces/grayPiece.ts) */
-  gray?: true;
+  gray?: true | 'night';
   /** the laid amber eye pairs (eyes.ts; scenery far back, run by pieces/eyesPiece.ts) */
   eyes?: import('./eyes.ts').EyePair[];
   /** the laid frog lines (frogLine.ts; scenery that hops on a walker's footfalls, run by pieces/frogLinePiece.ts) and the scripted

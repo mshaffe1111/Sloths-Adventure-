@@ -5,19 +5,22 @@
  */
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 
-const GRAY = { back: '#d9d9de', upright: '#cdcdd3', stone: '#74747c', edge: '#55555c', top: '#8e8e97', every: 240 } as const;
+const DAY = { back: '#d9d9de', upright: '#cdcdd3', stone: '#74747c', edge: '#55555c', top: '#8e8e97' };
+/** (a night toy: dark enough that a light is a light) */
+const NIGHT: typeof DAY = { back: '#34343c', upright: '#3b3b44', stone: '#5c5c66', edge: '#46464e', top: '#7c7c88' };
+const EVERY = 240;
 
 class GrayPiece implements StagePiece {
   readonly kind = 'gray';
   readonly layers: readonly PieceLayer[] = ['world'];
-  constructor(private readonly out: { x: number; y: number }) {}
+  constructor(private readonly out: { x: number; y: number }, private readonly look: typeof DAY) {}
   step() {}
   draw(ctx: CanvasRenderingContext2D, _layer: PieceLayer, host: PieceHost) {
-    const v = host.view, w = v.w / v.zoom + 80, h = v.h / v.zoom + 80, x0 = v.x - 40, y0 = v.y - 40;
+    const GRAY = this.look, v = host.view, w = v.w / v.zoom + 80, h = v.h / v.zoom + 80, x0 = v.x - 40, y0 = v.y - 40;
     ctx.fillStyle = GRAY.back;
     ctx.fillRect(x0, y0, w, h);
     ctx.fillStyle = GRAY.upright;
-    for (let x = Math.floor(x0 / GRAY.every) * GRAY.every; x < x0 + w; x += GRAY.every) ctx.fillRect(x, y0, 60, h);
+    for (let x = Math.floor(x0 / EVERY) * EVERY; x < x0 + w; x += EVERY) ctx.fillRect(x, y0, 60, h);
     for (const q of host.platforms) {
       if (q.broken || q.art === 'kit' || q.x > x0 + w || q.x + q.width < x0 || q.y > y0 + h) continue;
       ctx.fillStyle = GRAY.stone;
@@ -39,6 +42,6 @@ class GrayPiece implements StagePiece {
 export const GRAY_PIECE: PieceKind = {
   id: 'gray',
   start(stage) {
-    return stage.gray ? new GrayPiece({ x: stage.exitTotemX, y: stage.exitTotemY }) : null;
+    return stage.gray ? new GrayPiece({ x: stage.exitTotemX, y: stage.exitTotemY }, stage.gray === 'night' ? NIGHT : DAY) : null;
   },
 };

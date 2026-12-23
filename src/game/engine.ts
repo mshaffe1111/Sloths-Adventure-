@@ -175,7 +175,7 @@ import { HUSH, edgeGlow, lastLantern, leafStep, newLeaves, pastBorder, stepHush 
 import { drawBorder, drawCurtain, drawEdgeGlow, drawHush, drawLantern, drawLeaves, drawNoiseRing, drawTangle, warmHushArt } from './hushArt.ts';
 import type { PictureRun } from './pictures/pictureRun.ts';
 import { FourWay } from './thumbs.ts';
-import { carryPieces, piecesDrawHero, drawPieces, exitPieces, piecesGuideWants, piecesHold, piecesHurt, piecesLift, piecesLight, piecesStats, piecesVeil, respawnPieces, skipPieces, startPieces, stepPieces } from './pieces/index.ts';
+import { carryPieces, piecesHoldHim, piecesDrawHero, drawPieces, exitPieces, piecesGuideWants, piecesHold, piecesHurt, piecesLift, piecesLight, piecesStats, piecesVeil, respawnPieces, skipPieces, startPieces, stepPieces } from './pieces/index.ts';
 import { heroLight, lightAt as veilLightAt, type VeilLight, type VeilShade } from './lightField.ts';
 import { isFalseLiana } from './vineSnake.ts';
 import type { PieceHost, StagePiece } from './stagePiece.types.ts';
@@ -1018,6 +1018,11 @@ export class GameEngine {
     openPicture: (run, wall) => {
       e.picture = { run, wall, thumb: new FourWay() };
       e.player.vx = 0;
+    },
+    glass: () => {
+      const i = e.input, s = i.state, z = e.zoom || 1;
+      return { fingers: i.touchesDown, begun: i.touchesBegun, held: s.left || s.right || s.up || s.down || s.jumpHeld || s.punchPressed || s.kickPressed, moves: i.moves, breaks: i.breaks, away: i.away,
+        spots: i.touchSpots.map((q) => ({ x: (q.x - e.viewCssX) / z, y: (q.y - e.viewCssY) / z })) };
     },
     lightAt: (x, y) => e.lightAt(x, y),
     kitLights: () => e.kit?.lights() ?? [],
@@ -1982,6 +1987,7 @@ export class GameEngine {
       this.pauseHeld = air ? { jump: this.gameTime - this.heldJumpAt < HELD_RECENT, dir: this.gameTime - this.heldDirAt < HELD_RECENT ? this.heldDir : 0 } : null;
     }
     this.isPaused = true;
+    this.input.breaks++;
     // (a shake under way stops here: it is drawn from the wall clock and only dies away in play, so it shook the still behind the menu)
     this.camera.trauma = 0;
     if (this.helpAsking) this.outerPause = true;
@@ -2001,6 +2007,7 @@ export class GameEngine {
     // (Normal's help offer is up: the stage stays still until it is answered, whatever else let go of the pause)
     if (this.helpAsking) return;
     this.isPaused = false;
+    if (was) this.input.breaks++;
     // (a press made while the menu held the world is not played now)
     if (was) this.dropPresses();
     if (this.startSoundDue) {
@@ -2503,8 +2510,10 @@ export class GameEngine {
     if (this.arriving) this.stepArrive();
     if (!this.arriving) this.lessonTick();
     // the puzzle kit reads the intents again (puzzlePlay.ts control): a tap by a piece uses it, and carrying, the jump and kick throw
-    if (this.kit || this.w5) {
+    const asleep = this.pieces.length > 0 && piecesHoldHim(this.pieces);
+    if (this.kit || this.w5 || asleep) {
       const held = this.heldMask();
+      if (asleep) this.stillThumbs();
       if (this.kit) this.kitControls();
       if (this.w5) this.w5Controls();
       this.takeThumb(held); // (given back as the frame ends: giveBackThumb)
@@ -12453,6 +12462,17 @@ export class GameEngine {
    * World 5's soft seats (w5Play.ts, w5Kit.ts SOFT): the wiggle is read from his thumb first; while a seat holds him (sinking in, held,
    * popping off) his steering, jumping and attacks are not his, as in the puzzle kit's trap chair (kitControls)
    */
+  /** a piece holds him (StagePiece.holdsHim): nothing his thumbs do reaches him this step */
+  private stillThumbs() {
+    const inp = this.input.state;
+    Object.assign(inp, { left: false, right: false, up: false, down: false, jumpPressed: false, jumpHeld: false, punchPressed: false, kickPressed: false, megaPunchPressed: false });
+    this.jumpBufferTimer = 0;
+    this.upIntent = 0;
+    this.climbAssist = 0;
+    this.atkQueue = null;
+    this.player.vx = 0;
+  }
+
   private w5Controls() {
     const inp = this.input.state;
     this.w5Steer = inp.left && !inp.right ? -1 : inp.right && !inp.left ? 1 : 0;
