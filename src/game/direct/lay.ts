@@ -1276,7 +1276,9 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
       const ids: Record<string, number> = {}, g = q.gate;
       for (const s of q.stones) platforms.push({ id: (ids[s.id] = pid++), x: s.x, y: s.floor - s.size, width: s.size, height: s.size, type: 'solid', art: 'kit', lean: { push: 0 } } as Platform);
       if (g) platforms.push({ id: pid++, x: g.x, y: g.floor - g.h, width: g.w, height: g.h, type: 'solid', art: 'kit' } as Platform);
-      rollers.push({ ...q, ids, ...(g ? { gateId: pid - 1 } : {}) });
+      const gateId = pid - 1, slab = (w: { x: number; y: number; width: number; height: number }) => { platforms.push({ id: pid++, ...w, type: 'solid', art: 'kit' } as Platform); return pid - 1; };
+      const opens = q.catch?.hollows.map((h) => ({ ...(h.gate ? { gate: slab({ x: h.gate.x, y: h.gate.floor - h.gate.h, width: h.gate.w, height: h.gate.h }) } : {}), ...(h.lid ? { lid: slab({ x: h.lid.x, y: h.lid.y, width: h.lid.w, height: 18 }) } : {}) }));
+      rollers.push({ ...q, ids, ...(g ? { gateId } : {}), ...(opens ? { opens } : {}) });
     }
     for (const q of b.pictures ?? []) pictures.push(layPicture(q, (p) => { const pl = { id: pid++, ...p } as Platform; platforms.push(pl); return pl; }));
     if (b.friends) {

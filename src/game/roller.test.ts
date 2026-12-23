@@ -3,10 +3,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import './headlessDom.ts';
 import { DT, type Pad, type RealPlay } from './realPlay.ts';
-import { LEAN_ROW as T, leanToyLayout } from './direct/leanHarness.ts';
-import { LEAN, givesNow, leanBreath, leanFace, newRollerRun, rollerFaults, rollerLook, type RollerRow } from './roller.ts';
+import { CATCH_ROW as C, catchToyLayout, LEAN_ROW as T, leanToyLayout } from './direct/leanHarness.ts';
+import { CATCH, LEAN, givesNow, leanBreath, leanFace, newRollerRun, rollerFaults, rollerLook, type RollerRow } from './roller.ts';
 import { breathNow } from './faceStone.ts';
-import { leanSim, playLean } from '../../tools/difficulty/leanHand.ts';
+import { leanSim, playCatch, playLean } from '../../tools/difficulty/leanHand.ts';
 import { sayLean } from './leanWatch.ts';
 
 const R: Pad = { right: true };
@@ -162,4 +162,113 @@ test('the play written down says how long his shoulder was to a still stone', ()
   run(sim, R, () => r.phase === 'roll' && r.t > 1);
   const w = sayLean(piece, null);
   assert.equal(w.rows, 1); assert.ok(Math.abs(w.still - 2) < 0.1, `${w.still}`); assert.ok(Math.abs(w.rolling - 1) < 3 * DT + 0.05, `${w.rolling}`);
+});
+
+// ── SHOVE AND CATCH ──
+/** the little one asleep at x on the room's floor, the big one in its gap, he where asked */
+function caughtRoom(x: number, his: number, s: 'normal' | 'easy' = 'normal') {
+  const t = leanSim(s, true), [little, big] = t.piece.stones, F = T.floor;
+  Object.assign(big.r, { x: T.gap.x0 + 2, y: F, phase: 'in' }); Object.assign(little.r, { x, y: F - 52, home: { x, floor: F } });
+  put(t.sim, his, F); t.sim.frame({});
+  return { ...t, r: little.r, plat: little.plat! };
+}
+
+for (const s of ['normal', 'easy'] as const) test(`shove and catch, ${s}: one shove and he may go: a whole breath, every time, then it rolls by itself`, () => {
+  const { sim, r } = caughtRoom(1265, 1240, s), breath = breathNow(s === 'easy');
+  for (const n of [1, 2]) {
+    run(sim, R, () => r.phase === 'think', 2);
+    const t0 = sim.t, x = r.x;
+    run(sim, { left: true }, () => r.phase === 'roll', 4);
+    assert.ok(Math.abs(sim.t - t0 - breath) < 0.1, `shove ${n}: ${(sim.t - t0).toFixed(2)} s`);
+    assert.equal(r.x, x);
+    run(sim, {}, () => r.x > x + 60, 3);
+    assert.ok(r.v <= CATCH.speed[s]);
+    put(sim, r.x + 52 + 60, T.floor); run(sim, {}, () => r.phase === 'sleep', 2);
+    put(sim, r.x - 22, T.floor);
+  }
+});
+
+test('caught, it lies against him: pressing into it to hop back over does not send it off the wrong way; a long shove back does', () => {
+  const { sim, piece, r } = caughtRoom(1265, 1240);
+  run(sim, R, () => r.phase === 'think', 2); put(sim, 1500, T.floor); run(sim, {}, () => r.phase === 'sleep', 9);
+  const t = run(sim, { left: true }, () => r.phase === 'think', 3);
+  assert.ok(t > 0.7 && t < 1, `${t.toFixed(2)} s`); assert.equal(r.dir, -1);
+  assert.equal(piece.log.filter((e) => e.what === 'lean').length, 2);
+});
+
+test('brushing past it does not set it off', () => {
+  const { sim, r } = caughtRoom(1265, 1200);
+  run(sim, R, () => !!sim.p.pushing, 2);
+  run(sim, R, () => r.hold > CATCH.shove * 0.6, 1);
+  for (let k = 0; k < 40; k++) sim.frame({});
+  assert.equal(r.phase, 'sleep');
+});
+
+test('he stands in its way anywhere: it stops at his feet, never moves him, and sleeps on; he hops, it rolls on under him; he stands on it, it takes him along', () => {
+  for (const at of [1420, 1700, 1815, 1845]) {
+    const { sim, piece, r, plat } = caughtRoom(1265, 1240);
+    run(sim, R, () => r.phase === 'think', 2);
+    put(sim, at, T.floor); run(sim, {}, () => r.phase === 'sleep', 9);
+    assert.equal(sim.p.x, at, 'it never moved him'); assert.ok(Math.abs(at - 19 - plat.x - 52) < 1, `at his feet (${(at - 19 - plat.x - 52).toFixed(1)})`);
+    assert.equal(piece.log.at(-1)!.what, 'caught');
+  }
+  const { sim, r } = caughtRoom(1265, 1240);
+  run(sim, R, () => r.phase === 'roll', 4);
+  put(sim, r.x + 52 + 90, T.floor); const x = sim.p.x;
+  run(sim, {}, () => x - 19 - r.x - 52 < 16, 3);
+  sim.frame({ press: true, jump: true });
+  run(sim, { jump: true }, () => sim.p.grounded || r.x > x, 3);
+  assert.equal(r.phase, 'roll', 'it rolled on under him');
+  put(sim, r.x + 26, r.y); run(sim, {}, () => sim.p.grounded, 1); sim.frame({}); const on = sim.p.x - r.x;
+  for (let k = 0; k < 15; k++) sim.frame({});
+  assert.ok(r.phase === 'roll' && Math.abs(sim.p.x - r.x - on) < 3, `he rides it (${(sim.p.x - r.x - on).toFixed(1)})`);
+});
+
+test('too late: into the hole, it laughs, and is back in under 5 s where it lay before that shove; a row lost, no more', () => {
+  const { sim, piece, r } = caughtRoom(1612, 1590);
+  r.home.x = T.little.bed; // (its bed is far behind it: that is not where it goes)
+  run(sim, R, () => r.phase === 'think', 2);
+  run(sim, {}, () => r.phase === 'wake', 9); assert.ok(r.y > T.floor - 10, 'in the hole');
+  const t = run(sim, {}, () => r.phase === 'sleep', 6);
+  assert.ok(t < 5, `${t.toFixed(1)} s`); assert.equal(Math.round(r.x), 1612); assert.equal(piece.log.filter((e) => e.what === 'laugh').length, 1);
+});
+
+test('a hollow does not hold it, he does; it sleeps in one and, a breath later, the wall sinks and the lid is over the hole; never over his head', () => {
+  const { sim, piece, r } = caughtRoom(1265, 1240), way = piece.ways[0], lid = sim.platforms.find((q) => q.id === way.lidId)!, wall = sim.platforms.find((q) => q.id === way.wallId)!;
+  run(sim, R, () => r.phase === 'think', 2); put(sim, C.worn[0] + 60, T.floor);
+  run(sim, {}, () => r.phase === 'sleep', 9);
+  assert.equal(way.k, 0);
+  put(sim, (C.hole.x0 + C.hole.x1) / 2, T.floor + C.hole.deep);
+  for (let k = 0; k < 120; k++) sim.frame({});
+  assert.equal(way.k, 0, 'he is down in the hole: it waits');
+  put(sim, C.worn[0] + 60, T.floor);
+  run(sim, {}, () => way.k >= 1, 5);
+  assert.ok(!!wall.broken); assert.equal(lid.x, C.hole.x0);
+  put(sim, r.x - 22, T.floor);
+  run(sim, R, () => r.phase === 'think', 2);
+  run(sim, {}, () => r.x > C.hole.x1, 6); assert.equal(r.y, T.floor - 52, 'it rolls over the lid');
+});
+
+test('nobody at the last hollow: it rolls over it to the wall, laughs, and is back a row; caught there, the way out opens', () => {
+  const { sim, piece, r } = caughtRoom(1980, 1960);
+  run(sim, R, () => r.phase === 'think', 2); run(sim, {}, () => r.phase === 'wake', 9);
+  run(sim, {}, () => r.phase === 'sleep', 6); assert.equal(Math.round(r.x), 1980);
+  put(sim, 1960, T.floor); run(sim, R, () => r.phase === 'think', 2); put(sim, C.worn[1] + 58, T.floor);
+  run(sim, {}, () => piece.ways[1].k >= 1, 12);
+});
+
+test('fifty plays of the catch, on time and too late, reach the way out, never through a stone', () => {
+  for (const s of ['normal', 'easy'] as const) for (const who of ['sure', 'child'] as const) for (let k = 1; k <= 13; k++) {
+    const q = playCatch(s, who, k, k % 2 === 1);
+    assert.ok(q.done, `${s} ${who} ${k}: ${q.say.lines.join(' / ')}`); assert.equal(q.inStone, 0); if (k % 2 === 1) assert.ok(q.say.laughs >= 1);
+  }
+});
+
+test('a catch room laid wrong is refused, in words', () => {
+  const beat = catchToyLayout('normal').beats[0], good = beat.rollers![0], c = good.catch!, says = (row: RollerRow, want: RegExp) => assert.match(rollerFaults(row, beat.floors!).join('; '), want);
+  assert.deepEqual(rollerFaults(good, beat.floors!), []);
+  says({ ...good, catch: { ...c, hollows: [{ ...c.hollows[0], x: 1810 }, c.hollows[1]] } }, /behind it for him to stand/);
+  says({ ...good, catch: { ...c, of: 'big' } }, /not a little one/);
+  says({ ...good, hollow: { x: 2110, of: 'little' } }, /leaned or caught, not both/);
+  says({ ...good, catch: undefined }, /no hollow/);
 });

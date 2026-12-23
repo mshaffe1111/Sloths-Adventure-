@@ -10,3 +10,13 @@ RED   it settles back into him | not ok 8 - he lets go before it goes: it settle
 RED   it waits for ever for him to leave its bed | not ok 13 - the first mistake, both ways round: against the big one, and into the gap: it wakes, laughs, and i; not ok 14 - the big one pushed back where he can
 RED   he does not lean | not ok 2 - normal, a breath of 2 s: it answers on the next frame, goes one breath later, and rolls on for as l; not ok 3 - normal, a breath of 1.2 s: it answers
 RED   both eyes open | not ok 17 - the look: asleep both eyes are lines; one eye, the one on his side, opens; by the time it goes bot
+-- shove and catch
+RED   a press back shoves it the wrong way | not ok 18 - caught, it lies against him: pressing into it to hop back over does not send it off the wrong way;
+RED   it does not stop at his feet | not ok 20 - he stands in its way anywhere: it stops at his feet, never moves him, and sleeps on; he hops, it r; not ok 24 - fifty plays of the catch, on time an
+RED   against a wall it just lies there | not ok 23 - nobody at the last hollow: it rolls over it to the wall, laughs, and is back a row; caught there, 
+RED   the lid slides over his head | not ok 22 - a hollow does not hold it, he does; it sleeps in one and, a breath later, the wall sinks and the l
+RED   it rolls out from under him | not ok 20 - he stands in its way anywhere: it stops at his feet, never moves him, and sleeps on; he hops, it r
+RED   hopping, he stops it | not ok 20 - he stands in its way anywhere: it stops at his feet, never moves him, and sleeps on; he hops, it r
+RED   a yawn in the catch | not ok 16 - shove and catch, normal: one shove and he may go: a whole breath, every time, then it rolls by its; not ok 17 - shove and catch, easy: one shove and
+(the next one stayed green at first: the test had its bed where it lay. Test mended, planted again:)
+RED   back to its bed, not a row | not ok 21 - too late: into the hole, it laughs, and is back in under 5 s where it lay before that shove; a row

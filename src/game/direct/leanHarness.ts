@@ -22,6 +22,35 @@ export const LEAN_ROW = {
   gap: { x0: 1526, x1: 1610 }, hollow: 2110, gate: { x: 2200, w: 26, h: 290 }, exit: 2390,
 } as const;
 
+/**
+ * SHOVE AND CATCH (SCOUT-W7's second way; the lead wants to feel both): `7-86`, `?fixture=catch`. The same stones in the same room. One shove, one breath, and the
+ * little one rolls by itself; he hops over it, runs ahead and stands in its way. The big one first: one shove, into the gap, no catch. Then two worn places: in
+ * the first, a hole and a shut wall behind it, he sleeps and both close and open; the second is the end.
+ */
+export const CATCH_TOY = '7-86';
+export const CATCH_ROW = { spawn: 760, little: 960, worn: [1760, 2110], hole: { x0: 1860, x1: 1916, deep: 52 }, wall: { x: 1960, w: 26, h: 290 } } as const;
+export function catchToyLayout(s: Setting): DirectLayout {
+  const T = LEAN_ROW, C = CATCH_ROW, L = leanToyLayout(s), beat = L.beats[0], row = beat.rollers![0], [little, big] = row.stones;
+  const plain = beat.floors!.slice(0, 3);
+  return {
+    ...L, spawn: { x: C.spawn, floor: F - T.ledge },
+    beats: [{
+      ...beat, name: 'he shoves, and catches',
+      floors: [...plain, { x0: T.gap.x1, x1: C.hole.x0, y: F, style: 'moss_stone' }, { x0: C.hole.x0, x1: C.hole.x1, y: F + C.hole.deep, style: 'moss_stone' }, { x0: C.hole.x1, x1: T.width, y: F, style: 'moss_stone' }],
+      rollers: [{
+        way: 1, stones: [{ ...little, x: C.little }, big], holes: [...row.holes, { x0: C.hole.x0, x1: C.hole.x1, top: F, foot: F + C.hole.deep }],
+        catch: {
+          of: 'little',
+          hollows: [
+            { x: C.worn[0], floor: F, gate: { ...C.wall, floor: F }, lid: { x: C.hole.x1 + 2, to: C.hole.x0, w: C.hole.x1 - C.hole.x0, y: F } },
+            { x: C.worn[1], floor: F, gate: { x: T.gate.x, w: T.gate.w, h: T.gate.h, floor: F } },
+          ],
+        },
+      }],
+    }],
+  };
+}
+
 export function leanToyLayout(_s: Setting): DirectLayout {
   const T = LEAN_ROW, up = F - T.ledge;
   return {

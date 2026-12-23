@@ -1,6 +1,6 @@
 /**
  * Stills of THE LEAN TOY (ENG-W6HERD; direct/leanHarness.ts) on the real page at phone size, upright 390x844 and sideways 844x390, 2x:
- *   node tools/engine/leanshoot.mjs <out dir> <scene: breath|room> [port] [easy]
+ *   node tools/engine/leanshoot.mjs <out dir> <scene: breath|room|catch> [port] [easy]
  * (faceshoot.mjs's harness.) Each shot's line: his place and every stone's state.
  */
 import { spawn } from 'node:child_process';
@@ -18,7 +18,7 @@ const port = Number(portArg || 5591);
 const setting = which === 'easy' ? 'easy' : 'normal';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 fs.mkdirSync(outDir, { recursive: true });
-const toyId = '7-85';
+const toyId = toyName === 'catch' ? '7-86' : '7-85';
 
 const vite = spawn('npx', ['vite', '--port', String(port), '--host', '127.0.0.1', '--strictPort'], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'], detached: true });
 let vout = '';
@@ -71,6 +71,25 @@ const SCENES = {
     await h.stand(1220, 1000, 300);
     await right(0, 'roll', 1.75); await h.shot('b9-over-its-back', st);
     await right(0, 'in', 0.3); await kb.up('ArrowRight'); await h.step(900); await h.shot('b10-home', st);
+  },
+  /** shove and catch (toy 7-86) */
+  async catch(h) {
+    const st = state(h), kb = h.page.keyboard, hold = async (k, ms) => { await kb.down(k); await h.step(ms); await kb.up(k); };
+    const shove = async (i) => { await kb.down('ArrowRight'); await till(h, i, 'think'); await kb.up('ArrowRight'); };
+    await h.stand(920, 940, 300); await shove(0); await h.step(400); await h.shot('c1-one-shove', st);
+    await till(h, 0, 'roll', 0.8); await h.shot('c2-rolls-by-itself', st);
+    await till(h, 0, 'bed', 0.2); await till(h, 0, 'sleep', 0.2);
+    await h.stand(1355, 1000, 300); await shove(1); await till(h, 1, 'roll', 0.7); await h.shot('c3-the-big-one-by-itself', st);
+    await till(h, 1, 'in', 0.4);
+    await h.stand(1225, 1000, 300); await shove(0); await kb.down('ArrowRight'); await kb.down('ArrowUp'); await h.step(230); await h.shot('c4-over-it', st);
+    await kb.up('ArrowUp'); await h.step(900); await h.shot('c5-ahead-of-it', st); await kb.up('ArrowRight');
+    await h.stand(1815, 1000, 100); await till(h, 0, 'roll', 2.2); await h.shot('c6-here-it-comes', st);
+    await till(h, 0, 'sleep', 0.3); await h.shot('c7-caught', st);
+    await h.step(2500); await h.shot('c8-the-wall-and-the-lid', st);
+    await h.step(900); await h.stand(1720, 1000, 200); await shove(0); await till(h, 0, 'roll', 1.2); await h.shot('c9-over-the-lid', st);
+    // back at the start of the room: too late
+    await h.read(() => { const f = window.__engine().pieces.find((q) => q.kind === 'roller'), r = f.stones[0].r; for (const w of f.ways) { w.k = 0; w.t = 0; const p = window.__engine().platforms.find((q) => q.id === w.wallId); if (p && w.wall) { p.broken = false; p.y = w.wall.floor - w.wall.h; p.height = w.wall.h; } const l = window.__engine().platforms.find((q) => q.id === w.lidId); if (l) l.x = w.lid.x; } Object.assign(r, { x: 1700, y: 948, phase: 'sleep', v: 0 }); });
+    await h.stand(1660, 1000, 300); await shove(0); await till(h, 0, 'laugh', 0.4); await h.shot('c10-too-late', st);
   },
 };
 

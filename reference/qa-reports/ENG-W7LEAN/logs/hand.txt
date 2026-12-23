@@ -1,7 +1,13 @@
-normal sure     to the end 60 of 60; 25 s; rows 3.6; let go too soon 0.0; leaning through breaths 5.9 s, rolling 10.9 s, 1 to 1.8; laughed at 30; inside a stone 0 frames
-normal ordinary to the end 60 of 60; 26 s; rows 3.7; let go too soon 0.0; leaning through breaths 6.0 s, rolling 10.9 s, 1 to 1.8; laughed at 30; inside a stone 0 frames
-normal child    to the end 60 of 60; 27 s; rows 3.8; let go too soon 0.0; leaning through breaths 6.2 s, rolling 10.9 s, 1 to 1.8; laughed at 30; inside a stone 0 frames
-easy   sure     to the end 60 of 60; 27 s; rows 3.6; let go too soon 0.0; leaning through breaths 7.3 s, rolling 10.9 s, 1 to 1.5; laughed at 30; inside a stone 0 frames
-easy   ordinary to the end 60 of 60; 27 s; rows 3.7; let go too soon 0.0; leaning through breaths 7.5 s, rolling 10.9 s, 1 to 1.4; laughed at 30; inside a stone 0 frames
-easy   child    to the end 60 of 60; 29 s; rows 3.8; let go too soon 0.0; leaning through breaths 7.7 s, rolling 10.9 s, 1 to 1.4; laughed at 30; inside a stone 0 frames
-leanHand: 360 plays, 0 not to the end
+normal sure     to the end 40 of 40; 25 s; rows 3.5; let go too soon 0.0; leaning through breaths 5.8 s, rolling 10.9 s, 1 to 1.9; laughed at 20; inside a stone 0 frames
+normal ordinary to the end 40 of 40; 26 s; rows 3.7; let go too soon 0.0; leaning through breaths 6.0 s, rolling 10.9 s, 1 to 1.8; laughed at 20; inside a stone 0 frames
+normal child    to the end 40 of 40; 27 s; rows 3.8; let go too soon 0.0; leaning through breaths 6.2 s, rolling 10.9 s, 1 to 1.8; laughed at 20; inside a stone 0 frames
+easy   sure     to the end 40 of 40; 26 s; rows 3.5; let go too soon 0.0; leaning through breaths 7.3 s, rolling 10.9 s, 1 to 1.5; laughed at 20; inside a stone 0 frames
+easy   ordinary to the end 40 of 40; 27 s; rows 3.7; let go too soon 0.0; leaning through breaths 7.5 s, rolling 10.9 s, 1 to 1.4; laughed at 20; inside a stone 0 frames
+easy   child    to the end 40 of 40; 28 s; rows 3.8; let go too soon 0.0; leaning through breaths 7.7 s, rolling 10.9 s, 1 to 1.4; laughed at 20; inside a stone 0 frames
+CATCH normal sure     to the end 40 of 40; 35 s; shoves 4.5; stood waiting for it 2.3 s a catch (0.4 to 2.4); laughed at 20; inside a stone 0 frames
+CATCH normal ordinary to the end 40 of 40; 35 s; shoves 4.5; stood waiting for it 2.3 s a catch (2.1 to 2.4); laughed at 20; inside a stone 0 frames
+CATCH normal child    to the end 40 of 40; 36 s; shoves 4.5; stood waiting for it 2.3 s a catch (1.7 to 2.4); laughed at 20; inside a stone 0 frames
+CATCH easy   sure     to the end 40 of 40; 39 s; shoves 4.5; stood waiting for it 2.8 s a catch (2.7 to 2.9); laughed at 20; inside a stone 0 frames
+CATCH easy   ordinary to the end 40 of 40; 40 s; shoves 4.5; stood waiting for it 2.8 s a catch (2.7 to 2.9); laughed at 20; inside a stone 0 frames
+CATCH easy   child    to the end 40 of 40; 40 s; shoves 4.5; stood waiting for it 2.8 s a catch (2.7 to 2.9); laughed at 20; inside a stone 0 frames
+leanHand: 480 plays, 0 not to the end

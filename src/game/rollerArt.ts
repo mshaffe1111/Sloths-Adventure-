@@ -97,6 +97,15 @@ export function drawHollow(ctx: CanvasRenderingContext2D, x: number, floor: numb
   ctx.fillStyle = TOP; ctx.fillRect(x - half - 26, floor, 26, 7); ctx.fillRect(x + half, floor, 26, 7);
   ctx.fillStyle = '#d9d9de'; ctx.beginPath(); ctx.arc(x, floor + 12 - half, half + 3, 0.05, Math.PI - 0.05); ctx.closePath(); ctx.save(); ctx.clip(); ctx.fillRect(x - half - 4, floor - 1, 2 * half + 8, 16); ctx.restore();
 }
+/** shove and catch: a worn place in a flat floor, lighter, too shallow to hold anything */
+export function drawWorn(ctx: CanvasRenderingContext2D, x: number, floor: number, w: number) {
+  ctx.fillStyle = '#d3d3d8'; ctx.beginPath(); ctx.moveTo(x - w / 2, floor); ctx.quadraticCurveTo(x, floor + 22, x + w / 2, floor); ctx.fill();
+  ctx.fillStyle = '#b4b4bc'; ctx.beginPath(); ctx.moveTo(x - w / 2 + 8, floor); ctx.quadraticCurveTo(x, floor + 10, x + w / 2 - 8, floor); ctx.fill();
+}
+/** the slab that slides over a hole */
+export function drawLid(ctx: CanvasRenderingContext2D, x: number, y: number, w: number) {
+  ctx.fillStyle = EDGE; ctx.fillRect(x, y, w, 18); ctx.fillStyle = TOP; ctx.fillRect(x, y, w, 7);
+}
 export function drawGate(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, foot: number) {
   if (foot - y < 2) return;
   ctx.fillStyle = EDGE; ctx.fillRect(x, y, w, foot - y);
