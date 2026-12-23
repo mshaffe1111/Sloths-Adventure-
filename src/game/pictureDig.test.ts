@@ -283,9 +283,9 @@ test('on the engine: he stands at the wall and is in it, the stage holds still, 
   assert.equal(first.squares.length, dug);
   assert.ok(!W.walls[0].done && W.walls[0].stone === 'up');
   sim.wait(2);
-  assert.equal(W.run, null, 'and it does not take him again till he has gone away from it');
-  until(() => sim.p.x < T.wall - 170, () => ({ left: true }));
-  until(() => sim.p.x > T.wall - 20, () => ({ right: true }));
+  assert.equal(W.run, null, 'and it does not take him again while he stands there');
+  const stood = sim.p.x;
+  until(() => sim.p.x < stood - WALL.away - 5, () => ({ left: true }));
   until(() => !!W.run);
   const g = dugIn(W);
   assert.equal(g, first, 'the same picture, as he left it');

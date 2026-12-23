@@ -1,58 +1,68 @@
-# ENG-W7DIG: one carved picture that plays, and digging is its first rule (12-23)
+# ENG-W7DIG: carved pictures that play: the three digs and the crossing (12-23)
 
-Branch t-eng-w7face, base 967e46e5. **No person has played it yet.** CHECKED = I ran it or looked at it.
+Branch t-eng-w7face, base 967e46e5. The lead has played the first two digs and put them on Matt's private page. **Matt has not played yet, and nobody
+has played the crossing.** CHECKED = I ran it or looked at it.
 
 **Play it:** `python3 tools/testlink/build.py --toy dig`, then serve `tools/testlink/dist-toy-dig/` (74 files, 20 MB). Built only, not put anywhere.
 Walk to the big carving, stand still, and he is in. Thumb anywhere. The "•••" chip holds the pictures, stone or fireflies, sound, and the plays written down.
 
 ## Worst first
-1. **Whether it is fun is unknown.** The lead has played the first picture twice; nobody else has. Practice hands finish every play (CHECKED, 900 of 900
-   on the beasts' ending). They say whether it can be done, not whether anybody wants to.
-2. **The second picture is still my own, and rougher.** Both beasts go under a stone in 228 of 450 plays there and he is caught 2 to 3 times a play.
-   SCOUT-W7 has a better one ready (two sleepers in one room), which should replace it.
-3. **A finger that plays by a plain script** on the real page did worse than the practice hands: over its last four plays 4 of 8 beasts went under a
-   stone and he was caught 2 to 6 times a play. After the first stone it runs into the second beast. A child may too.
-4. **The hearts and the picture have not been seen together** sideways, where they should sit beside it. This page has none.
-5. **Not in:** a sleeper nobody can pass, a tap as a tickle, level bots that can play a picture, anything for World 8's list.
+1. **Whether any of it is fun is unknown.** Practice hands say it can be done, not that anybody wants to.
+2. **The crossing's third chip costs nothing yet.** It puts him out of the wall and his chairs stay filled. The heart it should cost is not taken: no
+   carving takes a heart, and this page has none to show.
+3. **On the first dig my scripted finger does badly:** one beast under a stone, then caught three times, and kindness takes the other. The practice
+   hands do far better. Watch where Matt goes after the first stone.
+4. **On the second dig most practice hands go round the pair** and never settle them (ordinary and child settle two or more in 25 and 21 of 150). Allowed.
+5. **The hearts and the picture have not been seen together** sideways, where they should sit beside it.
+6. **Under the picture, upright, is a dark empty half of the screen.** Fine for the toy; the lead wants the temple's own floor and wall there.
+7. **Not in:** the crossing over water, the polite one, a tap as a tickle, level bots that can play a picture, anything for World 8's list.
 
-## The lead's four notes after playing (12:35 PM)
-| Note | Now |
-|---|---|
-| He holds the stone up; it falls soon | Both paws up under it, knees bent, he and the stone shake more the longer he stands. It falls 0.5 s after he steps out. A beast 2 to 3.5 squares off as he steps is under it; nearer, it is past the stone and after him. A stone he only runs under keeps its 1.2 s |
-| A held thumb threw him out | Only a push that begins at the edge takes him out. Tested with the thumb held left through a rub-out for 20 s |
-| Drawn again into their arms | The beasts go back to their rooms as he is rubbed out and yawn once more. Standing at the edge for 20 s he is touched at most twice more, where it was five |
-| The player sends them home | First picture, both under a stone, of 150 plays each: sure 150, ordinary 129, child 96. That is 375 of 450 (aim: over half). Typical play 22, 31 and 43 s (aim 25 to 40) |
+## The crossing (7-3, first carving), SCOUT-W7's page square by square
+He carries one small animal at a time under four rows of giants' feet into five chairs. Feet go by whole squares; the shadow falls 0.5 s before
+the foot (Easy 0.75, everybody a quarter slower). One slide of the thumb is one square; held, he goes on after a rest. Third chip: out of the wall.
 
-What made the last one work was not only the stone: beasts he had led out kept diving through the earth. Now a beast goes through the earth only
-when no tunnel leads from it to him.
+| Practice hands, 200 plays | sure | ordinary | child | child, Easy |
+|---|---|---|---|---|
+| typical play | 26 s | 30 s | 46 s | 39 s |
+| chips a play | 0.0 | 0.4 | 2.1 | 0.3 |
+| put out by the third chip, a play | 0 | 0.02 | 0.41 | 0.01 |
 
-**The sleeping face** sits in the wall right of the right-hand room. It can't be dug. When the last beast has gone it opens its eyes and smiles.
-Also mine: the picture never ends while he is rubbed out, so being caught is never how it is won.
+The scout's model said 25, 32 and 42 s and 0, 0.3 and 1.4 chips. Left to right costs no more than nearest first. By a finger on the real page: all five,
+both ways up, 0 to 2 chips in six of seven plays; in the seventh the third chip put him out with four chairs filled, as it should.
+**It hands back the chairs in the order he filled them** (`squares`, the same list the digs hand back). ENG-W6MUD has the shape.
+**Mine, not the scout's:** a foot that is standing there only blocks him. It is a chip only when it comes down on him.
 
-## Which ending: the beasts (ruled by the lead)
-The seeds alone take 7 to 11 s and the stones never matter. They stay as something greedy.
+## The three digs, all SCOUT-W7's
+| Practice hands, 150 plays | sure | ordinary | child |
+|---|---|---|---|
+| first: both beasts under a stone | 150 | 147 | 94 |
+| first: typical play | 17 s | 23 s | 38 s |
+| second: typical play | 12 s | 20 s | 27 s |
+
+- A beast always takes the shortest road he has dug. Before, it could not turn back on itself: that was the lead's "second beast" walking away.
+- Second: held about a second, the stone takes both of the pair at any thumb speed; let go at once, neither. A finger on the page settles all three.
+- Third, the lock: the scout's short, neat and greedy roads all work. Its yawn is 1.5 s, not the page's 1. No hand has been written for it.
+- A stone he comes up to from below falls 0.5 s after he steps out; one he only runs across under, 1.2 s.
+- Caught, the beasts go home and yawn. Only a new push from the edge leaves. A picture is never won while he is rubbed out.
 
 ## The thumb
-CHECKED with a real touch on the built page, never lifted at a corner: about 0.14 s from the start of the bend till he goes that way, slowest 0.20 s,
-the finger's own travel in it. It answers. Whether it feels good only a hand can say. 24 px is a way (the scout's guess, the lead's word).
+CHECKED with a real touch on the built page: a corner without lifting takes about 0.14 s from the start of the bend till he goes that way, slowest 0.27 s
+on a busy machine. A flick in the crossing takes about 0.2 s from the finger down to the hop. It answers. Whether it feels good only a hand can say.
 
-## The rulings before that
-| Ruling | Now |
-|---|---|
-| one 9 by 9 board, turning restarts nothing | CHECKED on the page, turned mid-dig both ways. He may leave and come back to it as he left it |
-| rule and material are data | a level's row names both; stone and fireflies are in |
-| one result shape for every picture | `squares`: those he dug and the rooms he opened, in order, each once |
-| three rub-outs, one beast stays away; a way out always there | in, tested. Left alone, a beast goes home after 75 s (the last after 35), so it always ends |
-| one switch by which a mode owns both thumbs | `InputEngine.takeThumbs(reader)` (src/game/thumbs.ts). With no owner the touch layer is as it was |
+## The frame
+One 9 by 9 board both ways up; turned mid-dig on the page, nothing restarts. He may leave and come back to a picture as he left it, and one step away is
+enough for the wall to take him again. A level's row names the rule and the material. Two rules are in (dig, cross), five pictures.
+One switch by which a mode owns both thumbs: `InputEngine.takeThumbs(reader)` (src/game/thumbs.ts). With no owner the touch layer is as it was.
 
 ## Checks
-- `pictureDig.test.ts` 19 pass. Planted faults: 27, of which 3 stayed green at first; the three holes are closed and those now go red.
-- The lock: 100 of 100 stages unchanged (on 8a95b4269; since then only files under src/game/pictures, the hall's carving size and tests changed).
-- The 64 touch and input test files: 637 pass, 0 fail (on 31411435f; the thumb has not changed since). tsc and generalitycheck clean.
-- The page by a finger, first picture, both ways up, both materials: done, no page errors.
-- Still running as this is written: the 256 wider related files, the game build, the drawing check.
+- `pictureDig.test.ts` 22 pass, `pictureCross.test.ts` 8 pass. Planted faults: 45. Five stayed green at first; those holes are closed and all 45 go red.
+- The lock: 100 of 100 stages unchanged (on 8a95b4269; since then only the pictures' own files, their wall piece, the toy and tests changed).
+- The 64 touch and input test files: 637 pass, 0 fail (on 31411435f; the touch files have not changed since).
+- 256 wider related files: 2,416 pass, 1 fail (on 86ff92f05): LINK-ROOM, red before I started. tsc and generalitycheck clean.
+- The game build and its size check pass (2d175afcf). The drawing check is running as this is written.
 
 ## Time
-11:56 AM to 12:50 PM ET so far. Cost is not something I can see from here.
+11:56 AM to 1:15 PM ET. Cost is not something I can see from here.
 
-Pictures: `first-stone-upright.jpg`, `first-fireflies-upright.jpg` (in, holding it, the face awake), `first-stone-sideways.jpg`.
+Pictures: `first-stone-upright.jpg`, `first-fireflies-upright.jpg`, `first-stone-sideways.jpg`, `second-upright.jpg`, `second-sideways.jpg`,
+`crossing-upright.jpg`, `crossing-sideways.jpg`.

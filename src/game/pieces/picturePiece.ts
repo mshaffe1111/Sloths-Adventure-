@@ -12,8 +12,8 @@ import type { PictureGame } from '../pictures/picture.ts';
 import { sound } from '../audio.ts';
 
 export const WALL = {
-  /** standing within this far of its middle (px), this still (px/s), this long (s) puts his paw on it; he must have been this far off since */
-  near: 90, still: 12, paw: 0.5, away: 150,
+  /** standing within this far of its middle (px), this still (px/s), this long (s) puts his paw on it; come out, he must have gone this far from where he stood first */
+  near: 90, still: 12, paw: 0.5, away: 40,
   /** the picture on the wall: its longer side (px), and its middle over the floor */
   long: 216, up: 128,
   /** the real stone: its size (px), its wobble (s) and its fall (px/s²) */
@@ -28,7 +28,7 @@ export function layPicture(r: PictureRow, put: (p: { x: number; y: number; width
   return { ...r, plat: put({ x: r.stone.x - s / 2, y: r.stone.floor - r.stone.up - s, width: s, height: s, type: 'solid', art: 'kit' }).id };
 }
 
-interface Wall { row: PictureLaid; game: PictureGame; done: boolean; paw: number; armed: boolean; stone: 'up' | 'wobble' | 'fall' | 'down'; t: number; vy: number }
+interface Wall { row: PictureLaid; game: PictureGame; done: boolean; paw: number; /** where he stood as he went in, until he has moved from there */ stood: number | null; stone: 'up' | 'wobble' | 'fall' | 'down'; t: number; vy: number }
 
 export class PicturePiece implements StagePiece {
   readonly kind = 'picture';
@@ -39,7 +39,7 @@ export class PicturePiece implements StagePiece {
   readonly runs: Array<{ wall: number; run: PictureRun }> = [];
 
   constructor(rows: readonly PictureLaid[]) {
-    this.walls = rows.map((row) => ({ row, game: PICTURE_KINDS[row.kind].make(row.seed ?? 1), done: false, paw: 0, armed: true, stone: 'up', t: 0, vy: 0 }));
+    this.walls = rows.map((row) => ({ row, game: PICTURE_KINDS[row.kind].make(row.seed ?? 1), done: false, paw: 0, stood: null, stone: 'up', t: 0, vy: 0 }));
   }
 
   /** the picture's place on its wall (world px) */
@@ -52,11 +52,11 @@ export class PicturePiece implements StagePiece {
     const p = host.player;
     this.walls.forEach((w, i) => {
       const off = Math.abs(p.x - w.row.x), at = !w.done && p.grounded && Math.abs(p.y - w.row.floor) < 4 && off < WALL.near && Math.abs(p.vx) < WALL.still;
-      if (off > WALL.away) w.armed = true;
-      w.paw = at && w.armed ? w.paw + dt : 0;
+      if (w.stood !== null && Math.abs(p.x - w.stood) > WALL.away) w.stood = null;
+      w.paw = at && w.stood === null ? w.paw + dt : 0;
       if (w.paw >= WALL.paw && host.openPicture) {
         w.paw = 0;
-        w.armed = false;
+        w.stood = p.x;
         const run = new PictureRun(w.game, MATERIALS[w.row.material ?? 'stone'], () => {
           if ((w.done = w.game.done)) { w.stone = 'wobble'; w.t = 0; sound.playRockWarn(); }
           this.run = null;

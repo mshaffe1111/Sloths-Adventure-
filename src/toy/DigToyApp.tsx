@@ -17,8 +17,9 @@ import type { PicturePiece } from '../game/pieces/picturePiece.ts';
 import type { PictureRun } from '../game/pictures/pictureRun.ts';
 import type { MaterialId } from '../game/pictures/materials.ts';
 import type { DigGame } from '../game/pictures/dig.ts';
+import { CrossGame } from '../game/pictures/cross.ts';
 
-const PICS = [['dig', 'Dig 1: two sleepers'], ['dig-second', 'Dig 2: two in one room'], ['dig-deep', 'Dig 3: the lock']] as const;
+const PICS = [['dig', 'Dig 1: two sleepers'], ['dig-second', 'Dig 2: two in one room'], ['dig-deep', 'Dig 3: the lock'], ['cross', 'Crossing: five chairs'], ['cross-easy', 'Crossing, Easy']] as const;
 const LOOKS = [['stone', 'Stone'], ['fireflies', 'Fireflies']] as const;
 interface Kept { when: string; end: string; sound: boolean; lines: string[] }
 interface Inside { pieces: Array<{ kind: string }>; gameTime: number }
@@ -26,7 +27,12 @@ const KEY = 'dig-toy-plays';
 const load = (): Kept[] => { try { return JSON.parse(localStorage.getItem(KEY) ?? '[]') as Kept[]; } catch { return []; } };
 const text = (k: Kept, i: number) => `PLAY ${i + 1}, ${k.when}, ${k.end}, sound ${k.sound ? 'on' : 'off'}\n${k.lines.join('\n')}`;
 
-const dug = (r: PictureRun) => (r.game as unknown as { game: DigGame }).game;
+/** what he has done in it so far, in words, and how often he was caught */
+const tally = (r: PictureRun): { hurt: number; say: string } => {
+  const g = (r.game as unknown as { game: DigGame | CrossGame }).game;
+  if (g instanceof CrossGame) return { hurt: g.hurt, say: `chairs filled ${g.squares.map((q) => q.x / 2 + 1).join(' ') || 'none'}, ${g.hops} hops` };
+  return { hurt: g.rubs, say: `${g.sent} sent off by a stone, ${g.seeds.length ? `${g.seeds.filter((q) => q.got).length} of ${g.seeds.length} seeds, ` : ''}dug ${g.squares.length} squares` };
+};
 /** one time in the picture, written down as it goes: what happened and when */
 class Watch {
   lines: string[] = [];
@@ -34,18 +40,18 @@ class Watch {
   private seen = 0;
   private rubs = 0;
   look(run: PictureRun | null) {
-    if (run && run !== this.run) { this.run = run; this.seen = 0; this.lines.push('went in'); this.rubs = dug(run).rubs; }
+    if (run && run !== this.run) { this.run = run; this.seen = 0; this.lines.push('went in'); this.rubs = tally(run).hurt; }
     const r = this.run;
     if (!r) return;
     const at = `${r.played.toFixed(1).padStart(6)} s  `;
     for (; this.seen < r.log.length; this.seen++) {
       const { t, what } = r.log[this.seen];
-      const say = { seed: 'a seed', fall: 'a stone falls', one: 'A BEAST SENT OFF', two: 'TWO BEASTS AT ONCE', rub: 'rubbed out', away: 'a beast stays away (kindness)', wake: 'a sleeper wakes', carve: 'a new stone', done: 'DONE' }[what];
+      const say = { seed: 'a seed', fall: 'a stone falls', one: 'A BEAST SENT OFF', two: 'TWO BEASTS AT ONCE', rub: 'rubbed out', away: 'a beast stays away (kindness)', wake: 'a sleeper wakes', chip: 'a foot came down on him', 'put-out': 'PUT OUT BY THE THIRD', seat: 'A CHAIR FILLED', carve: 'a new stone', done: 'DONE' }[what];
       if (say) this.lines.push(`${t.toFixed(1).padStart(6)} s  ${say}`);
     }
     if (!run) {
-      const k = dug(r);
-      this.lines.push(`${at}came out ${r.game.done ? 'with it done' : 'BEFORE IT WAS DONE'}: ${k.sent} sent off by a stone, ${k.seeds.length ? `${k.seeds.filter((q) => q.got).length} of ${k.seeds.length} seeds, ` : ''}rubbed out ${k.rubs - this.rubs}, dug ${k.squares.length} squares`);
+      const k = tally(r);
+      this.lines.push(`${at}came out ${r.game.done ? 'with it done' : 'BEFORE IT WAS DONE'}: ${k.say}, caught ${k.hurt - this.rubs}x`);
       this.run = null;
     }
   }
