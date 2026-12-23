@@ -1,0 +1,13 @@
+diff --git a/tools/difficulty/levelcost.ts b/tools/difficulty/levelcost.ts
+index d48c64dce4..c235b6fba1 100644
+--- a/tools/difficulty/levelcost.ts
++++ b/tools/difficulty/levelcost.ts
+@@ -308,6 +308,8 @@ for (const setting of ['normal', 'easy']) {
+     const worst = Math.max(0, ...R.map((r) => Math.max(0, ...spots([r]).map((q) => q.n))));
+     console.log(`   ${b.padEnd(6)} ${String(m).padStart(4)} (${Math.min(...n)}-${Math.max(...n)})${verdict}${storeys(R)}; got there ${R.filter((r) => r.end === 'shrine').length}/${R.length}, put past a spot in ${R.filter((r) => r.rescues).length}${all ? `; where: ${top.map((q) => `${q.room !== undefined ? `room ${q.room}, ` : ''}x ${q.x0}-${q.x1} ${Math.round((100 * q.n) / all)}% (${q.why})`).join('; ')}` : ''}${worst > 5 ? `  <- ${worst} tries at one spot in one play (5 at most)` : ''}${all >= R.length && top[0].n > all / 2 ? '  <- one spot takes more than half' : ''}`);
+   }
++  // (ENG-BOTS2, 12-23: a step down the way itself makes, with a way up past its flag, reads as a storey lost in nearly every play: 5-7 x 1852. To be mended after release B; till then it is named)
++  for (const q of spots(S)) if (q.why.startsWith('a storey lost, climbed again (stepped off)') && q.n >= S.length / 2) console.log(`   !! NOT TRUE TRIES, most likely: ${q.n} at x ${q.x0}-${q.x1}, y ${Math.round(q.y)} in ${S.length} plays are steps down that the way itself makes. Leave them out of the tries above, and of the crux`);
+   // 3. the crux
+   const K = S.filter((r) => r.bot === 'kid' || r.bot === 'adult'), Q = (K.some((r) => r.lost.length) ? K : S), sp = spots(Q)[0];
+   if (!sp) console.log('3. THE CRUX: none. Nobody loses a try anywhere.');
