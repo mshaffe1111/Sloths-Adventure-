@@ -127,8 +127,9 @@ import { drawSpireFalls, drawSpireSpray } from './spire/spireFalls.ts';
 import { doorAt, doorFrame, type DoorRun } from './spire/spireDoor.ts';
 import { ringAt, ringFallWhole } from './spire/ringFall.ts';
 import { drawDoorMouth } from './spire/spireDoorArt.ts';
-import { deepEnough, kitPools, poolAt, startsSwim, SWIM, SWIM_CAM, SWIM_FIRST_LINE, SWIM_LINES, swimStep, underOf, type CalmPool, type SwimState } from './swim.ts';
+import { deepEnough, kitPools, poolAt, startsSwim, SWIM, SWIM_BODY, SWIM_CAM, SWIM_FIRST_LINE, SWIM_LINES, swimStep, underOf, type CalmPool, type SwimState } from './swim.ts';
 import { DEEP, deepLead, deepView } from './deepDive.ts'; // (ENG-W6MUD)
+import { swimPush } from './softMud.ts'; // (ENG-W6MUD)
 import { drawCalmRing, drawCalmWaterBack, drawCalmWaterFront, drawCalmWaterOver, drawCalmWaterPlain } from './calmWaterArt.ts';
 import { swimHeadY } from './heroSwim.ts';
 import { WADE, WATER_SHAKE } from './openWater.ts'; // (ENG-SWIM)
@@ -1036,7 +1037,7 @@ export class GameEngine {
       e.launched = true;
     },
     // [/ENG-W6HERD]
-    inked: (ctx, pic, x, y, w, h, a, b) => e.stroke?.inked(ctx, pic, x, y, w, h, a, b) ?? false,
+    inked: (ctx, pic, x, y, w, h) => e.stroke?.inked(ctx, pic, x, y, w, h) ?? false,
     kitLights: () => e.kit?.lights() ?? [],
     wantOut: (id) => !!e.wants?.output(id),
     addRope: (r) => {
@@ -3552,7 +3553,9 @@ export class GameEngine {
           if (plat.broken || plat.type !== 'solid' || plat.height < WALL_H) continue;
           // (not when he stands on it or above its top, nor when he is wholly under it: a boulder up on a shelf, World 4, is no wall to him
           // on the ground under the shelf, and he cannot push it from below)
-          if (!blockBeside(p.y, p.height, plat)) continue;
+          // (shut mud under a roof is shut all the way up through that roof: rock lets him up from below, and he went over the mud inside it. ENG-W6MUD)
+          const shut = plat.mud?.over !== undefined && p.y > plat.mud.over && p.y - p.height < plat.y + plat.height;
+          if (!shut && !blockBeside(p.y, p.height, plat)) continue;
           if (p.x + half <= plat.x || p.x - half >= plat.x + plat.width) continue;
           const fromLeft = prevX + half <= plat.x + 2;
           const fromRight = prevX - half >= plat.x + plat.width - 2;
@@ -3564,13 +3567,13 @@ export class GameEngine {
           //  against that floor (p.vx less the carry it gave him as he left: a floor that moves on under a still sloth is not him going),
           //  and a thumb pressed back toward it still takes the lip: he slid a pixel off its end, turning back)
           const rel = this.leftFloorId === plat.id ? p.vx - this.leftFloorVx : 0;
-          const lipL = this.stepHelp && !fromLeft && !fromRight && p.x + half - plat.x <= LIP_IN && p.x < plat.x + plat.width / 2 && !(rel < 0 && thumb !== 1);
-          const lipR = this.stepHelp && !fromLeft && !fromRight && plat.x + plat.width - (p.x - half) <= LIP_IN && p.x >= plat.x + plat.width / 2 && !(rel > 0 && thumb !== -1);
+          const lipL = !shut && this.stepHelp && !fromLeft && !fromRight && p.x + half - plat.x <= LIP_IN && p.x < plat.x + plat.width / 2 && !(rel < 0 && thumb !== 1);
+          const lipR = !shut && this.stepHelp && !fromLeft && !fromRight && plat.x + plat.width - (p.x - half) <= LIP_IN && p.x >= plat.x + plat.width / 2 && !(rel > 0 && thumb !== -1);
           if (!fromLeft && !fromRight && !lipL && !lipR) continue;
           // (only a lip with room above it to stand: a gate's door has its wall standing on it, and hoisted onto the door's top she was
           // pushed back off by the wall, dropped and hoisted again, frame after frame, held in the air beside the Butler's arch in 5-M's
           // tea room till she slid into the floor: Matt, 2026-10-31. Such a lip is part of one wall)
-          if (p.y <= plat.y + this.forgive.mantle && p.vy >= -120 && lipHasRoom(this.platforms, plat, fromLeft || lipL ? -1 : 1, p.height)) {
+          if (!shut && p.y <= plat.y + this.forgive.mantle && p.vy >= -120 && lipHasRoom(this.platforms, plat, fromLeft || lipL ? -1 : 1, p.height)) {
             // caught the lip of the ledge: hoist up onto it
             p.y = plat.y;
             p.vy = 0;
@@ -9489,6 +9492,13 @@ export class GameEngine {
     const steer = this.inputGrace > 0 ? 0 : inp.left ? -1 : inp.right ? 1 : 0;
     const from = { x: p.x, y: p.y };
     const r = swimStep(p, this.swimSt, w, { steer, down: inp.down, jump: inp.jumpPressed }, dt, this.platforms);
+    // (soft mud digs under water too: he holds his height at it, never slides up its face as up a bank; softMud.ts, ENG-W6MUD)
+    if (r.kind === 'swim' && w.feel) for (const plat of this.platforms) if (plat.mud && !plat.broken) {
+      const push = swimPush(p, this.swimSt.nose ?? SWIM.half, steer, inp.down, SWIM_BODY, plat, !!plat.mud.plug);
+      if (push === 0) continue;
+      plat.mud.push = push; plat.mud.wet = true;
+      if (push !== 2) { p.y = from.y; p.vy = 0; }
+    }
     p.grounded = false;
     p.ducking = false;
     p.isDoubleJumping = false;
@@ -9599,7 +9609,7 @@ export class GameEngine {
 
   /** ENG-SWIM: the splash in open water: the painted crown, and clear drops thrown up (`k` 1 to 3: a bigger one) */
   private openSplash(x: number, y: number, k: number) {
-    this.emit({ x, y: y + 6, vx: 0, vy: 0, color: '', size: 76 + 26 * k, life: 0.55, maxLife: 0.55, type: 'splash' });
+    this.openW?.crown(x, y, this.gameTime, 76 + 26 * k);
     this.openW?.burst(x, y, this.gameTime, 6 + 5 * k, 230 + 70 * k);
   }
 
@@ -9988,6 +9998,8 @@ export class GameEngine {
   /**
    * Main Render Pass
    */
+  /** the stage's pieces make what they draw from (stageReady.ts, under the title card) */
+  settlePieces() { for (const q of this.pieces) q.settle?.(); }
   public render() {
     const ctx = this.ctx;
     const dpr = this.renderDpr();

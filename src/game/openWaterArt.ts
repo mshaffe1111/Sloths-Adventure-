@@ -3,12 +3,12 @@
  * frame of the same name: baked once at its drawn size and stamped, no gradient, filter or path made in a frame (PERFORMANCE-RULES §2).
  *
  * The two waters are told apart by SHAPE first, colour second:
- *   clear   a scalloped, moving top; see-through; sand in dunes, weed, small fish, a net of light sliding over the bottom
+ *   clear   a scalloped, moving top; see-through; sand in dunes, weed, the dim shapes of small fish, a net of light sliding over the bottom
  *   gray    a ruler-straight top that never moves; solid; nothing in it but the trees upside down
  * One lookup (`pic`) hands out every picture, so a painted frame drops in by name.
  */
 import { css, layHour, skyHour, skyHourKey, thin } from './skyHours.ts';
-import { trackAtlas } from './atlasLoader.ts';
+import { keepSmall, trackAtlas } from './atlasLoader.ts';
 import type { OpenWaterRow } from './openWater.ts';
 
 /** the stand-ins, by the painted frame's name: size in game px (Pokey stands 89), how many pictures, what it is */
@@ -22,7 +22,7 @@ export const WATER_FRAMES = {
   sandUnder: { w: 64, h: 74, n: 1, what: 'the sand thinning out to the right where it runs in under a bank\'s face (mirrored for the left)' },
   lightWeb: { w: 256, h: 46, n: 1, what: 'the net of light lying on the sand, soft, gone at its top and foot; repeats across, two copies slide over each other' },
   weed: { w: 46, h: 84, n: 3, what: 'water weed, three plants, each swayed by code from its foot' },
-  fish: { w: 36, h: 20, n: 6, what: 'small fish facing right: three kinds, two tail beats each' },
+  fish: { w: 36, h: 20, n: 6, what: 'small fish facing right, dim shapes in the deep colour: three builds, two tail beats each' },
   ring: { w: 128, h: 30, n: 1, what: 'a ripple ring lying on the water' },
   drop: { w: 10, h: 14, n: 1, what: 'one drop of water, thrown or shaken off' },
   bubble: { w: 12, h: 12, n: 1, what: 'one bubble' },
@@ -398,39 +398,19 @@ const PAINT: Record<WaterFrame, (g: CanvasRenderingContext2D, w: number, h: numb
     }
   },
   fish(g, w, h, i) {
-    const [body, belly, fin] = [['#ff9d4d', '#ffe0a8', '#e8703a'], ['#ffd84a', '#fff4bd', '#e0a51f'], ['#5cc8f2', '#dbf6ff', '#2c8fc4']][Math.floor(i / 2)];
-    const beat = i % 2 ? 3.2 : -3.2, y = h / 2;
-    g.fillStyle = fin;
+    // (a dim shape in the water's own deep colour, the hour's: no line round it, no eye. Three builds, two tail beats each)
+    const k = [1, 0.84, 1.12][Math.floor(i / 2)], beat = i % 2 ? 2.6 : -2.6, y = h / 2;
+    g.translate(w / 2, y);
+    g.scale(k, k * [1, 0.86, 0.94][Math.floor(i / 2)]);
+    g.translate(-w / 2, -y);
+    g.fillStyle = thin((skyHour()?.clear ?? CLEAR)[3], 0.46);
     g.beginPath();
-    g.moveTo(11, y);
-    g.quadraticCurveTo(5, y - 5 + beat, 1, y - 7 + beat);
-    g.quadraticCurveTo(4, y + beat, 1, y + 7 + beat);
-    g.quadraticCurveTo(6, y + 4, 11, y);
-    g.fill();
-    g.beginPath();
-    g.moveTo(15, y - 5);
-    g.quadraticCurveTo(20, y - 11, 26, y - 5);
-    g.fill();
-    g.fillStyle = body;
-    g.beginPath();
-    g.ellipse(21, y, 12.5, 6.8, 0, 0, 7);
-    g.fill();
-    g.fillStyle = belly;
-    g.beginPath();
-    g.ellipse(21, y + 2.6, 10, 3.6, 0, 0, 7);
-    g.fill();
-    g.strokeStyle = 'rgba(60, 38, 30, 0.75)';
-    g.lineWidth = 1.2;
-    g.beginPath();
-    g.ellipse(21, y, 12.5, 6.8, 0, 0, 7);
-    g.stroke();
-    g.fillStyle = '#fff';
-    g.beginPath();
-    g.arc(28, y - 1.5, 2.7, 0, 7);
-    g.fill();
-    g.fillStyle = '#2a1c18';
-    g.beginPath();
-    g.arc(28.7, y - 1.5, 1.5, 0, 7);
+    g.moveTo(33, y + 0.6);
+    g.bezierCurveTo(28, y - 6, 20, y - 7, 11, y - 1.2);
+    g.quadraticCurveTo(6, y - 5 + beat, 2, y - 6 + beat);
+    g.quadraticCurveTo(5, y + beat, 2, y + 6 + beat);
+    g.quadraticCurveTo(7, y + 4 + beat * 0.6, 11, y + 1.4);
+    g.bezierCurveTo(20, y + 6, 28, y + 6, 33, y + 0.6);
     g.fill();
   },
   ring(g, w, h) {
@@ -443,8 +423,10 @@ const PAINT: Record<WaterFrame, (g: CanvasRenderingContext2D, w: number, h: numb
     }
   },
   drop(g, w, h) {
-    g.fillStyle = '#c9f0f2';
-    g.strokeStyle = 'rgba(52, 118, 128, 0.85)';
+    // (a drop of this water, in its hour: skyHours.ts)
+    const c = skyHour()?.clear;
+    g.fillStyle = c ? c[0] : '#c9f0f2';
+    g.strokeStyle = c ? thin(c[3], 0.8) : 'rgba(52, 118, 128, 0.85)';
     g.lineWidth = 1.2;
     g.beginPath();
     g.moveTo(w / 2, 1);
@@ -585,13 +567,13 @@ export function drawClearBody(ctx: CanvasRenderingContext2D, r: OpenWaterRow, v:
 /** the sand's picture starts this far over the bed it lies on (px) */
 const SAND_UP = 19;
 /** a bed's stretch: a floor's top under the water */
-export interface Bed { /** a low bank over it at that side: its top */ lowL?: number; lowR?: number; x0: number; x1: number; y: number; /** its stretch of open water, bank to bank (its sand runs on in under the faces) */ w0: number; w1: number; /** how the bed's sand ends there: at an 'open' edge, or running in 'under' a bank's face that leans back; unset, flush */ endL?: 'open' | 'under'; endR?: 'open' | 'under' }
+export interface Bed { /** a low bank over it at that side: its top */ lowL?: number; lowR?: number; x0: number; x1: number; y: number; /** its stretch of open water, bank to bank (its sand runs on in under the faces) */ w0: number; w1: number; /** how the bed's sand ends there: at an 'open' edge, or running in 'under' a bank's face that leans back; unset, flush */ endL?: 'open' | 'under'; endR?: 'open' | 'under'; /** a floor under something that hangs in the water: and where its water's tint takes up: at that thing's own top, for its painted wood is narrower than its floor (ENG-W6TIDE) */ top?: number; /** the sand on both sides runs on through under it already: only its water is its own */ bare?: true }
 /** behind him, over the ground: the weed on each bed */
 export function drawClearBed(ctx: CanvasRenderingContext2D, r: OpenWaterRow, beds: readonly Bed[], time: number, v: WaterView) {
   for (const b of beds) {
     const a = Math.max(v.x0, b.x0), q = Math.min(v.x1, b.x1);
     if (q <= a || b.y - 20 > v.y1) continue;
-    const deep = b.y - r.y > 90;
+    const deep = b.y - (b.top ?? r.y) > 90;
     if (deep) for (let k = Math.floor(a / 190); k * 190 < q + 60; k++) {
       const x = k * 190 + ((k * 73) % 90), i = Math.abs(k) % 3;
       if (x < b.w0 + 30 || x > b.w1 - 30) continue;
@@ -611,7 +593,7 @@ const WEB = 0.5;
 export function drawSand(ctx: CanvasRenderingContext2D, r: OpenWaterRow, beds: readonly Bed[], time: number, v: WaterView, lamps?: readonly LampOn[]) {
   for (const b of beds) {
     const a = Math.max(v.x0, b.x0), q = Math.min(v.x1, b.x1);
-    if (q <= a || b.y - 20 > v.y1) continue;
+    if (q <= a || b.y - 20 > v.y1 || b.bare) continue;
     const S = WATER_FRAMES.sand.h, y = b.y - SAND_UP, slab = b.endL === 'open' || b.endR === 'open';
     const kind = (k?: 'open' | 'under') => (k === 'open' ? 'sandEnd' : 'sandUnder') as 'sandEnd' | 'sandUnder';
     // (a bar too narrow for a dune between its ends is the two ends alone, each half of it)
@@ -674,7 +656,8 @@ export function drawClearFront(ctx: CanvasRenderingContext2D, r: OpenWaterRow, b
   ctx.fillStyle = 'rgba(58, 150, 150, 0.2)';
   for (const q of beds) {
     const l = Math.max(a, q.w0), e = Math.min(b, q.w1);
-    if (e > l) ctx.fillRect(l, r.y + 4, e - l, Math.min(v.y1, q.y + 8) - r.y - 4);
+    const top = Math.max(q.top ?? 0, r.y + 4);
+    if (e > l) ctx.fillRect(l, top, e - l, Math.min(v.y1, q.y + 8) - top);
   }
   const bob = Math.sin(time * 1.1) * 1.4;
   tile(ctx, 'clearTop', a, b, r.y - 9 + bob, WATER_FRAMES.clearTop.h, Math.sin(time * 0.45) * 22 + time * 6);
@@ -800,6 +783,23 @@ function deepPic(kind: DeepPic, depth: number, from = 0, dir: 1 | -1 = 1): HTMLC
 }
 /** bake what a lit gray of this depth is drawn with, as the stage starts */
 export function warmDeep(depth: number): void { for (const k of Object.keys(DEEP_W) as DeepPic[]) if (k !== 'bodyIn') deepPic(k, depth); }
+/** where the gray's own picture stands at a, for the one that comes in out of nothing there (drawDeep) */
+const bodyFrom = (a: number) => ((a % DEEP_W.body) + DEEP_W.body) % DEEP_W.body;
+/** a lit gray's pictures of this row, all of them, the ones where clear water meets it too (`soil`: drawDeep's) */
+export function warmRow(r: OpenWaterRow, soil: { l: boolean; r: boolean }): void {
+  const depth = r.bed - r.y;
+  warmDeep(depth);
+  if (!soil.l) deepPic('bodyIn', depth, bodyFrom(r.x0), 1);
+  if (!soil.r) deepPic('bodyIn', depth, bodyFrom(r.x1 - DEEP_W.bodyIn), -1);
+}
+/** every picture is baked, the gray's with its trees in: the strip they came from goes (11 MB unpacked). A gray baked after this asks for it again */
+export function letMirrorGo(): void {
+  const small = baked.get('grayBody0');
+  if (!mirrorOk || !mirrorImg || !small) return;
+  keepSmall(MIRROR.url, mirrorImg, small);
+  mirrorImg = null;
+  mirrorOk = false;
+}
 /** a light on the water now, for the drawing: its middle, and half its lit width at the top */
 export interface LampOn { x: number; r: number }
 /** under and round the lights (`soil`: which ends lie at a bank; at the others clear water meets it and the gray comes in softly): the bed's own water, weed and sand lying still, the murk over them parted under each light, the gray over all of it */
@@ -839,7 +839,7 @@ export function drawDeep(ctx: CanvasRenderingContext2D, r: OpenWaterRow, beds: r
   const w = DEEP_W.bodyIn;
   for (const [on, x, dir] of [[!soil.l, r.x0, 1], [!soil.r, r.x1, -1]] as const) {
     if (!on || x < v.x0 - w || x > v.x1 + w) continue;
-    const a = dir > 0 ? x : x - w, murkIn = deepPic('murkIn', depth), bodyIn = deepPic('bodyIn', depth, ((a % DEEP_W.body) + DEEP_W.body) % DEEP_W.body, dir), p = snap(a), wide = snap(a + w) - p;
+    const a = dir > 0 ? x : x - w, murkIn = deepPic('murkIn', depth), bodyIn = deepPic('bodyIn', depth, bodyFrom(a), dir), p = snap(a), wide = snap(a + w) - p;
     if (murkIn) { ctx.save(); ctx.translate(dir > 0 ? p : p + wide, top); ctx.scale(dir, 1); ctx.drawImage(murkIn, 0, 0, wide, high); ctx.restore(); }
     if (bodyIn) ctx.drawImage(bodyIn, p, r.y, wide, bodyIn.height / DENSITY);
   }

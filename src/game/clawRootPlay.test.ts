@@ -8,11 +8,11 @@ import { layDirect, type DirectLayout } from './direct/lay.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { validateStage } from './levelCheck.ts';
 import { setDifficulty } from './difficulty.ts';
-import { CLAW_CLIMB_TOY, CLAW_ROOT_TOY, CLAW_ROOT_WORDS, clawClimbLayout, clawClimbRow, clawRow, clawRootToyLayout } from './direct/clawRootHarness.ts';
+import { CLAW_CLIMB_TOY, CLAW_LIANA_TOYS, clawLianaLayout, clawLianaRow, CLAW_ROOT_TOY, CLAW_ROOT_WORDS, clawClimbLayout, clawClimbRow, clawRow, clawRootToyLayout } from './direct/clawRootHarness.ts';
 import { CLAW, clawSpan } from './clawRoot.ts';
 import { HANG_DROP } from './rope.ts';
-import { clawLinks } from './clawReach.ts';
-import { PHYS } from './physics.ts';
+import { clawLinks, lianaRoots } from './clawReach.ts';
+import { TIMED, vineAngle, vineOmega } from './physics.ts';
 
 function onToy<T>(fn: () => T): T {
   DIRECT_LEVELS[CLAW_ROOT_TOY] = { id: CLAW_ROOT_TOY, layouts: [{ normal: clawRootToyLayout('normal'), easy: clawRootToyLayout('easy') }] };
@@ -234,4 +234,39 @@ test('a tall stump is a tree: solid as high as it is drawn, to the first storey 
     assert.equal(st.clawRoots!.at(-1)!.stumps![0].up, 60 - top, 'the picture is told');
   }
   assert.equal(row.stumps[0].up, 300, 'the row he wrote is left alone');
+});
+test('over a tide a stilt, a trunk\'s legs and an arching end go down to the water at its LOWEST, never to where its highest mark is', () => {
+  const T = clawClimbRow('normal'), L = clawClimbLayout('normal'), low = 1500, high = 900;
+  const tide = { id: 'gray', x0: T.lip, x1: T.far, bed: T.water + 260, from: low, gray: true as const, follows: { gap: 300, top: high }, moves: [] };
+  const st = layDirect(threadFixtureLevel(CLAW_CLIMB_TOY), { ...L, beats: L.beats.map((b) => (b.water ? { ...b, water: undefined, tides: [tide], floors: [{ ...T.over, thin: 34 }, { x0: T.lip, x1: T.far, y: T.water + 260 }], clawRoots: [...b.clawRoots!, { x0: 1560, x1: 1700, y: 1240, roll: true as const, from: 'left' as const, trunk: { x0: 1600, x1: 1680 } }] } : b)) }, 'normal');
+  const at = st.tides![0].water;
+  assert.equal(st.openWater![at].y, high, 'the stage lays it at its highest');
+  for (const s of st.stiltRoots!) assert.deepEqual([s.water!.y, s.water!.tide], [low, at]);
+  const r = st.clawRoots!.at(-1)!;
+  assert.deepEqual(r.feet!.map((q) => q.y), [low]); assert.ok(r.stilts!.every((q) => q.water!.y === low && q.water!.tide === at));
+});
+test('off a swinging liana to a root 500 px on, the leaf held, to the right and to the left: the engine does it, the level check credits it, and without the root or its catch the way is shut', () => {
+  CLAW_LIANA_TOYS.forEach((id, i) => {
+    const dir = i ? -1 : 1 as const, cfg = threadFixtureLevel(id);
+    DIRECT_LEVELS[id] = { id, layouts: [{ normal: clawLianaLayout('normal', dir), easy: clawLianaLayout('easy', dir) }] };
+    try {
+      withFixtureConfig(cfg, () => {
+        for (const s of ['normal', 'easy'] as const) {
+          setDifficulty(s);
+          const q = new RealPlay(id, 1), v = q.vines[0], st = q.stage, root = st.clawRoots![0], T = clawLianaRow(dir);
+          assert.deepEqual(validateStage(st).errors, []);
+          for (const without of [layDirect(cfg, clawLianaLayout(s, dir, true), s), { ...st, clawRoots: [{ ...root, catch: undefined }] }]) assert.ok(validateStage(without).errors.some((e) => /not reachable/.test(e)), `${id} ${s}`);
+          let made = 0;
+          for (let k = 0; k < Math.round(TIMED.period * 30); k++) {
+            const r = new RealPlay(id, 1), t = k / 30, on: Pad = dir > 0 ? { right: true } : { left: true }; r.vineClock = t;
+            r.swing(v, { angle: vineAngle(v, t), omega: vineOmega(v, t), len: (v.bottomY - v.topY) * 0.95, t }); r.frame({ ...on, jump: true, press: true });
+            for (let n = 0; n < 150 && !hangs(r) && !r.p.grounded && r.p.y < T.water; n++) r.frame({ ...on, jump: true });
+            if (hangs(r)) made++;
+          }
+          const lines = lianaRoots(v, dir, st.clawRoots!, st.platforms, true).get(`c${root.id}`) ?? 0;
+          assert.ok(lines >= 6 && lines <= made, `${id} ${s}: the check says ${lines} frames of a swing, the engine ${made}`);
+        }
+      });
+    } finally { delete DIRECT_LEVELS[id]; }
+  });
 });

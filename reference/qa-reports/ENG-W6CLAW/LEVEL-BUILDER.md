@@ -42,6 +42,11 @@ Read your own place: `npx tsx tools/difficulty/clawHand.ts` (it plays the toy's 
 - GLIDE TO IT: the root's top 80 px above the lip he leaves; 400 px Normal, 370 Easy (the toy's; 420 and 380 are the most I measured). Out of a glide he takes its near
   end, creeps, goes round the far end on one thumb and stands on top, ready for the next glide.
 
+- OFF A LIANA: a root with `catch` whose near end is 500 px on from the liana, its top level with the liana's foot (6-8's crux; toys 6-67 to the right, 6-68 to the left).
+  He lets go at the far end of the swing and keeps his way and the leaf held. A press works for about a second of every swing. The level check and the bots know it.
+- OVER A TIDE a stilt and a trunk's legs go down to the water wherever it stands. An end that arches down (`from`) is laid to the tide's LOWEST mark: within 420 px, or refused.
+- The level check flies the second jump to and from an underside, and a chain of lianas on a hand-made stage, both ways.
+
 ## Room
 - Hanging, his feet are 124 px under the root's top. No floor closer than 130 px under its top.
 - The toy: banks 86 px under the root's top (one plain hop up), clear water 154 px under it (his toes stay dry).

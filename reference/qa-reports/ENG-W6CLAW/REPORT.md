@@ -55,3 +55,12 @@ Drawing only: one file, pieces/clawRootPiece.ts. A tree's foot runs out into the
 is up to 9 px thicker under a tree. The spikes the lead saw in 6-2 were stumps 300 px tall: over 200 px a stump is now drawn as a tree, out of the picture; under it, broken
 off with pale wood on top. Before and after: stills/one-body-before-after-*.jpg (stumps laid for the picture only; no toy has them). moves-1-2-* and moves-3-4-* shot again.
 A tall stump's wood now goes as high as its picture: into the first floor over it, or to the top a trunk has (y -600). Never through a storey.
+
+## THE LEVEL CHECK AND THE BOTS, FOR 6-8 (12-23)
+- A chain of lianas is read on hand-made stages, right and left (levelCheck.ts 3a); a wall across the whole leap shuts it, a lower one is not looked at. lianaChainDirect.test.ts, 8 tests.
+- A second jump to and from an underside (clawReach.ts), held against the engine at 30 places. A bot still never does one to an underside, and tools/inspect/route.ts does not ask it to.
+- Off a swinging liana to a root (lianaRoots; the bots' `swing` in clawSkill.ts). 216 of 216 home on 6-67 and 6-68, 206 cleanly; skill off, 25 of 72.
+- Stilts over a tide stood on its highest mark, so 6-8's ended in the air (DIRECT-68 saw it): now they ask the water where it stands.
+- A tree that goes up into a storey is drawn behind it: stills/tree-into-a-storey-both.jpg (laid for the picture; no toy has it).
+- On the brushstroke every part of the Claw is in ink where he has not been, stilts too: stills/stilt-in-ink-both.jpg (a stilt, a tree and a tide laid on toy 6-83 for the picture only).
+  Rough: the last hand's breadth of a stilt in gray water, and a leg in clear water, stay in colour.
