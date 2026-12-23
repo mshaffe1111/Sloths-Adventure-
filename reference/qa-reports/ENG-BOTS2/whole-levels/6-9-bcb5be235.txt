@@ -1,0 +1,24 @@
+6-9 at bcb5be2357bddc9d41f677cdc7338a5a910a0c7c (four leaps of 160 across and 76 up), Normal, layout 1, written 4:49 PM ET.
+ONE WHO KNOWS IT, tries a run, all hearts, sure / ordinary / child: 0.1 / 0.3 / 2.4. = leaps 0 / 0.11 / 1.88 + vine to vine 0 / 0 / 0.14, the backs 0.05 / 0.05 / 0.2, the spears seen and the pod 0 to 0.1 (these three as read at a8eedc6fa: 6-9-a8eedc6fa.txt; the pieces are the same) + the tree 0 / 0.04 / 0.04.
+ONE WHO DOES NOT LOOK: 1.2 / 1.7 / 2.0 more, as read there; the first leap stands behind a spear.
+
+x 720-1520 y 950 (2)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 2820-3440 y 1076 (3)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 4823-6128 y 1076 (7)    0 (0/0) |   3 (3/0) |  31 (31/0)   x5333>5618:93
+x 9932-10934 y 1076 (5)    0 (0/0) |   3 (3/0) |  34 (34/0)   x9932>10222:101
+x 11000-12853 y 1034 (7)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 17014-17839 y 928 (4)    0 (0/0) |   2 (2/0) |  32 (32/0)   x17199>17529:95
+x 20163-20333 y 1034 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 21134-21461 y 928 (2)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 24328-25542 y 1076 (6)    0 (0/0) |   4 (4/0) |  31 (31/0)   x24545>24830:94
+
+69s-eye {'expert': 24, 'adult': 24, 'child': 24} tries {'expert': 0.71, 'adult': 0.25, 'child': 0.67} caught {'expert': 0.0, 'adult': 0.0, 'child': 0.0} warnings {'expert': 9.8, 'adult': 9.2, 'child': 9.7} put past {'expert': 0, 'adult': 0, 'child': 0}
+   (5000, 'soft fall, set back') [0.0, 0.0, 0.04]
+   (5500, 'soft fall, set back') [0.21, 0.08, 0.08]
+   (10000, 'soft fall, set back') [0.33, 0.04, 0.04]
+   (12000, 'soft fall, set back') [0.0, 0.0, 0.04]
+   (20000, 'soft fall, set back') [0.0, 0.0, 0.04]
+   (21000, 'soft fall, set back') [0.0, 0.04, 0.04]
+   (22500, 'soft fall, set back') [0.0, 0.04, 0.04]
+   (24500, 'soft fall, set back') [0.0, 0.0, 0.21]
+   (25000, 'soft fall, set back') [0.17, 0.04, 0.12]

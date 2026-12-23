@@ -1,4 +1,4 @@
-# ENG-BOTS2, 12-23: WORLD 6 IN ONE LOOK, Normal, tries one run costs a player who KNOWS the level (last change 4:44 PM ET)
+# ENG-BOTS2, 12-23: WORLD 6 IN ONE LOOK, Normal, tries one run costs a player who KNOWS the level (last change 4:49 PM ET)
 
 What it costs him to learn a new rule the first time comes on top; no tool here knows that. sure / ordinary / child. Tables: `whole-levels/`. READ AS ROUGH: every habit of the hand is a guess.
 
@@ -12,7 +12,7 @@ What it costs him to learn a new rule the first time comes on top; no tool here 
 | 6-6 | c3f6eced6 | 0.3 / 1.1 / 2.1 (0.2 / 0.5 / 2.4 more for one who dives at once under a moving light) | nearly all | 1.5, 3.5 | the circle that goes with him: 0.2 / 0.6 / 1.4 tries |
 | 6-7 | | not laid whole | | | |
 | 6-8 | 81b141e2d | 0.5 / 2.3 / 3.7 | 0.1 / 0.3 / 0.9 | 0.5, 1.5 to 2, 4 | letting go of a blunt root, three times: 0 to 10 / 35 to 39 / 43 to 47, strolls |
-| 6-9 | a8eedc6fa on f2adf497c | 0.1 / 0.2 / 1.35 (about 1.2 / 1.7 / 2.0 more for one who does not look) | all | under 1, 3 to 3.5 | two dark hops, x 16,335 and 23,484: 0 / 1 to 2 / 25 to 30 |
+| 6-9 | bcb5be235 | 0.1 / 0.3 / 2.4 (about 1.2 / 1.7 / 2.0 more for one who does not look) | all | 0.5, 2.9 | its four leaps, each 0 / 2 to 4 / 31 to 34 |
 
 THE TOOLS, all but the first CANDIDATES on this branch only:
 - `hand-1.2/`: the shared hand, leaps; a fall into gray water is a fall. World 6's builders have it.
