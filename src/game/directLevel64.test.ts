@@ -85,7 +85,7 @@ test('the puddles: never wider than one the route tool calls fair, and Easy narr
     const floors = all(s, 'floors').filter((f) => f.thin === undefined), left = floors.find((f) => f.x1 === w.x0)!, right = floors.find((f) => f.x0 === w.x1)!;
     const tops = [{ x0: left.x0, x1: left.x1, y: left.y }, ...(w.roots ?? []).map((r) => ({ x0: r.x0, x1: r.x1, y: w.y - r.up })), { x0: right.x0, x1: right.x1, y: right.y }];
     return tops.slice(1).map((t, i) => ({ x: tops[i].x1, gap: t.x0 - tops[i].x1, rise: tops[i].y - t.y }));
-  }).filter((q) => q.x !== 2440); // (the bilge is crossed on its planks)
+  }).filter((q) => q.x !== 2560); // (the bilge is crossed on its planks)
   const n = leaps('normal'), e = leaps('easy');
   assert.equal(n.length, e.length);
   n.forEach((q, i) => {
@@ -115,7 +115,7 @@ test('the door is out of reach from the water: no leap, from any depth, with a s
   const S = new RealPlay('6-4', 1), e = S.e as unknown as { moments: string[] };
   S.useRealInput();
   e.moments.push(mudOpen('sea'));
-  S.stand(13900, Y64.bed - 267);
+  S.stand(14300, Y64.bed - 267);
   for (let i = 0; i < 210; i++) S.frame({});
   const top = Y64.bed - Y64.mark;
   let best = 0, tries = 0;
