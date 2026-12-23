@@ -94,7 +94,7 @@ def orchids(rgb, a, reach):
         m = cv2.drawContours(np.zeros_like(m), cs, -1, 1, -1)
         # (no scrap of bark hanging off it, and only a flower with its heart showing: a bud is none)
         m = cv2.morphologyEx(m, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (31, 31)))
-        if (heart & (m > 0)).sum() < 500 or np.median((f.max(-1) - f.min(-1))[m > 0]) > 62:  # (nor the little pink sprays: theirs are)
+        if (heart & (m > 0)).sum() < 500 or np.median((f[..., 0] - f[..., 1])[m > 0]) > 35:  # (nor the little pink sprays)
             continue
         m = cv2.dilate(m, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9)))
         soft = np.minimum(cv2.GaussianBlur(m.astype(float), (0, 0), 1.2), a / 255.0)

@@ -22,6 +22,33 @@ CLEAN = 0.30     # of the old sky, only its rows over this share are clean of th
 # repeat), and its billows as shares of that: middle, half width, and height in px. Faded away alone, its side stood in the sky as a corner of a block
 CLOUDS = {'w5dusk1': [dict(x0=2219, x1=3240, tops=[(0.17, 0.17, 105), (0.47, 0.27, 175), (0.80, 0.20, 125)])]}
 
+# its sides are sheer in the strip's own first rows too: a few billows laid over them, in the sky and the strip alike (middle x, y under the strip's
+# top, half width, half height, and the columns its colour is taken from), the hindmost first
+BILLOWS = {'w5dusk1': [(556, -16, 122, 100, (470, 570)), (606, 84, 106, 100, (500, 590)), (2280, -10, 122, 84, (2300, 2400)), (2240, 66, 100, 74, (2290, 2380))]}
+
+
+def billows(name, sky, far, top):
+    """the billows, painted over the join: the sky's solid rows and the strip's"""
+    h = far.shape[0]
+    whole = np.concatenate([sky[:top], far], axis=0)
+    ys, xs = np.mgrid[0:whole.shape[0], 0:whole.shape[1]].astype(float)
+    for x, y, rx, ry, (c0, c1) in BILLOWS.get(name, []):
+        cy = y + top
+        d = 1 - np.hypot((xs - x) / rx, (ys - cy) / ry)
+        k = np.clip(d * min(rx, ry) / 2.2 + 0.5, 0, 1)
+        a, b = int(cy - ry - 4), int(cy + ry + 5)
+        tone = whole[a:b, c0:c1].mean(axis=1)
+        tone = np.stack([np.convolve(np.pad(tone[:, c], 60, mode='edge'), np.ones(121) / 121, mode='valid') for c in range(3)], 1)
+        # (lit along its crown, as the strip's own billows are, and gone into the cloud at its foot)
+        lit = np.clip(1 - (ys[a:b] - (cy - ry)) / (1.5 * ry), 0, 1)[..., None]
+        paint = tone[:, None] * (1 - 0.35 * lit) + np.array([255.0, 190, 168]) * 0.35 * lit
+        foot = np.clip((cy + ry * 0.95 - ys[a:b]) / (ry * 0.75), 0, 1)
+        # (and toward the cloud's middle it melts into it: no ring)
+        out_ = np.clip(((xs[a:b] - x) * (1 if (c0 + c1) / 2 < x + 1 else -1) / rx + 1.0) / 1.0, 0, 1)
+        m = (k[a:b] * foot * foot * (3 - 2 * foot) * out_ * out_ * (3 - 2 * out_))[..., None]
+        whole[a:b] = paint * m + whole[a:b] * (1 - m)
+    return whole[:top], whole[top:]
+
 
 def blur_x_wrapped(a, r):
     """a gaussian blur that meets itself at the picture's sides (the strip repeats)"""
@@ -95,6 +122,10 @@ def join(name):
     m = np.clip(up / REACH, 0, 1)
     m = (m * m * (3 - 2 * m))[:, None, None]
     rgb = soft * (1 - m) + clean * m
+    if name in BILLOWS:
+        rgb[:top], far = billows(name, rgb, far, top)
+        rgb[top:] = far[:h - top]
+        Image.fromarray(np.clip(far, 0, 255).round().astype('uint8')).save(f'{D}{name}-far.webp', quality=92, method=6)
     out = np.dstack([np.clip(rgb, 0, 255), sky[:, :, 3]]).round().astype('uint8')
     # (all solid but the last rows, which fade over the strip as before)
     Image.fromarray(out, 'RGBA').save(f'{D}{name}-sky.webp', quality=92, method=6)
