@@ -2158,8 +2158,11 @@ function sinkInDark(c: CanvasRenderingContext2D, cv: HTMLCanvasElement, bw: numb
   g.imageSmoothingQuality = 'high';
   g.drawImage(cv, 0, cv.height - n, bw, n, 0, 0, 1, 1);
   g.drawImage(t, 0, 0, 1, 1, 0, 0, 96, 32);
-  g.fillStyle = 'rgba(8, 5, 12, 0.72)';
+  const hour = skyHour();
+  g.fillStyle = hour ? hour.gray[2] : 'rgba(8, 5, 12, 0.72)';
+  g.globalAlpha = hour ? 0.8 : 1;
   g.fillRect(0, 0, 96, 32);
+  g.globalAlpha = 1;
   g.globalCompositeOperation = 'destination-in';
   g.drawImage(deepMask, 0, 0);
   c.globalCompositeOperation = 'source-atop';
@@ -2705,7 +2708,10 @@ export function renderScenery(ctx: CanvasRenderingContext2D, world: number, camX
         stripUp = of ? upOf(of, setNamed(of)!) : null;
         drawStrip(ctx, set.mid, 'mid', 0.2, camX, vw, vh, ps, yo * 0.8);
         stripUp = null;
+        // (in an hour of its own the near strip goes down into the hour's dark water: high up, its last rows stood under it as a smeared bar, skyHours.ts)
+        stripDeep = !!skyHour();
         if (set.near) drawStrip(ctx, set.near, 'near', 0.42, camX, vw, vh, grown(world, 'near', ps), yo);
+        stripDeep = false;
         ctx.globalAlpha = 1;
       }
       if (cano && k > 0.01 && rk < 0.99) {
