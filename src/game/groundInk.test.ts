@@ -4,11 +4,15 @@
  * thirds of it clear: 6 of its 15 squares held no paint at all. Each square now keeps the box its paint reaches (inkBox.ts: from the
  * calls, no readback) and is not stamped where its paint reached nothing; one with paint that is mostly air is stamped in its parts
  * (inkCells.ts, ENG-W6LEAF: 6-7's channels stamped a screen of squares, 0.2 of it paint), the same px of it at the same px of the world.
+ * THE OLD RULE, and why it is out (the lead, 12-23): a square with any paint was stamped whole, because one cut to its box came out up to 6 of 255 different inside
+ * the soil on a graphics chip. That was a cut wherever the paint ended, inside a pixel. These are cut on whole device pixels, and the picture is held by a number
+ * instead: no colour of any pixel more than APART (9) of 255 from the whole square's, headlessStamps.ts; a planted bad cut is red.
  *   npx tsx --test src/game/groundInk.test.ts
  */
 import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { APART, mostApart, planted, type Grid } from './headlessStamps.ts';
 import { inkContext } from './inkBox.ts';
 import { isCleanCopy } from './groundPaint.ts';
 import type { Platform } from './types.ts';
@@ -90,7 +94,7 @@ function stubArt() {
   const recs: Rec[] = [];
   const ctx2d = (name: string, cv: object) => {
     let m = { a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 };
-    const stack: Array<typeof m> = [];
+    const stack: Array<typeof m & { mode: unknown }> = [];
     const g: Record<string, unknown> = {
       canvas: cv, globalAlpha: 1, globalCompositeOperation: 'source-over', fillStyle: '', strokeStyle: '', imageSmoothingEnabled: true, imageSmoothingQuality: 'high', lineWidth: 1,
       drawImage: (src: unknown, ...a: number[]) => void recs.push({ into: name, src, a }),
@@ -98,8 +102,9 @@ function stubArt() {
       setTransform: (a: number, b: number, c: number, d: number, e: number, f: number) => void (m = { a, b, c, d, e, f }),
       translate: (x: number, y: number) => void (m = { ...m, e: m.e + m.a * x, f: m.f + m.d * y }),
       scale: (x: number, y: number) => void (m = { ...m, a: m.a * x, d: m.d * y }),
-      save: () => void stack.push({ ...m }),
-      restore: () => void (m = stack.pop() ?? m),
+      // (the painting mode goes back too, as a real canvas does it: left at 'source-atop' the ink map took the next bank for no paint)
+      save: () => void stack.push({ ...m, mode: g.globalCompositeOperation }),
+      restore: () => { const was = stack.pop(); if (was) { const { mode, ...t } = was; m = t; g.globalCompositeOperation = mode; } },
       createLinearGradient: () => ({ addColorStop: () => {} }),
       createRadialGradient: () => ({ addColorStop: () => {} }),
       createPattern: () => ({}),
@@ -154,6 +159,17 @@ test("a ground square its paint never reached is not stamped; one it reached is 
       assert.ok(Math.abs(r.a[0] - (2 + r.a[4] - X) * s) < 1e-6 && Math.abs(r.a[1] - (2 + r.a[5] - Y) * s) < 1e-6 && Math.abs(r.a[2] - r.a[6] * s) < 1e-6 && Math.abs(r.a[3] - r.a[7] * s) < 1e-6, `px for px: ${r.a.join(',')}`);
       assert.ok(r.a[4] + r.a[6] <= X + 256 + 1e-6 && r.a[5] + r.a[7] <= Y + 256 + 1e-6, `inside its square: ${r.a.join(',')}`);
     }
+    // (PICTURE AGAINST PICTURE: the bank drawn from these stamps and from whole squares, still and with the view inside a pixel; and four bad cuts, each seen)
+    const bank = (x: number, y: number) => (x < 10300 && y > 1400 ? 1 : 0), put = recs.filter(square);
+    for (const [e, f] of [[-9984 * 2, -1280 * 2], [-9984 * 2 - 0.37, -1280 * 2 - 0.71]]) {
+      main.setTransform(2, 0, 0, 2, e, f);
+      recs.length = 0;
+      drawProtoScene(main, plats, [], [], 0, view, st);
+      const now = recs.filter(square), t: Grid = { a: 2, e, f, x0: 360, y0: 180, x1: 700, y1: 510 }, most = mostApart(now, t, bank);
+      assert.ok(most <= APART, `cut to its paint the ground is up to ${most.toFixed(1)} of 255 from the whole one (view at ${e}, ${f})`);
+      for (const [name, bad] of Object.entries(planted)) assert.ok(mostApart(bad(now, 2), t, bank, now) > APART, `${name}: not seen (${mostApart(bad(now, 2), t, bank, now).toFixed(1)})`);
+    }
+    assert.ok(put.length > 0);
     stamps.forEach((p, i) => stamps.slice(i + 1).forEach((q) => assert.ok(p.x + p.w <= q.x + 1e-6 || q.x + q.w <= p.x + 1e-6 || p.y + p.h <= q.y + 1e-6 || q.y + q.h <= p.y + 1e-6, `one part over another: ${JSON.stringify([p, q])}`)));
   } finally {
     restore();
