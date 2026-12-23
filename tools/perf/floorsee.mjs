@@ -52,11 +52,11 @@ async function settled(page, s) {
   }
   return same;
 }
-/** --false: in every crossing that kills, a long flat edge that is no foothold (floorsee.page.js gaps, edge). RED: on 0.45 of the crossing and FLAT px of it unbroken, or
- *  on three quarters of a short one. The bars were set by eye on 12-23, on 5-5 1a3873977a, 5-6 2c7cd7ddec, 5-8 6bd22bcf2d and 5-9 c8b769f100: RED on all a stranger or the
- *  lead fell for (5-5's crux x 18,373 and 9,480 between the great roots; 5-6 x 11,290 to 11,570 and 17,290 to 17,750; 5-9 x 2,302; the far painting's meadow on 5-5 at
- *  394ca35032, x 6,560 and 8,400), and never on the night's mist in 5-8, where nothing ran 150 px */
-const FLAT = 180, ground = (l) => (l.force < 50 ? 0 : (l.part >= 0.45 && l.run >= FLAT) || (l.part >= 0.75 && l.run >= 150) ? 2 : l.part >= 0.45 && l.run >= 120 ? 1 : 0);
+/** --false: in every crossing that kills, a long flat edge that is no foothold (floorsee.page.js gaps, edge). RED: on 0.45 of the crossing, FLAT px of it with no wide break.
+ *  The bars were set by eye on 12-23, on 5-5 1a3873977a, 5-6 2c7cd7ddec, 5-8 6bd22bcf2d and 5-9 c8b769f100: RED on all a stranger or the lead fell for (5-5's crux
+ *  x 18,373 and 9,480 between the great roots; 5-6 x 11,290 to 11,570 and 17,290 to 17,750; 5-9 x 2,302; and the far painting's meadow on 5-5 at 394ca35032: x 6,560,
+ *  8,400 under the baskets, 13,126 and 13,645 from the vines), never on ferns in a row (5-5 x 8,965: 0.44) nor on the night's mist in 5-8 (nothing of 80 px) */
+const FLAT = 115, ground = (l) => (l.force < 48 || l.part < 0.4 ? 0 : l.part >= 0.45 && l.run >= FLAT ? 2 : l.run >= 90 ? 1 : 0);
 async function falseOnes(page, stage, shape, setting) {
   const rows = [];
   for (const q of await page.evaluate(() => window.__floorsee.gaps())) {
@@ -72,7 +72,7 @@ async function falseOnes(page, stage, shape, setting) {
     const v = ['ok', 'LOOK', 'RED'][worst.over ? 1 : ground(worst)];
     if (v === 'RED') reds++;
     rows.push({ stage, shape, setting, ...r, worst, verdict: v });
-    if (v !== 'ok') console.log(v, stage, shape, setting, `gap ${Math.round(q.x0)} to ${Math.round(q.x1)}, floors at ${Math.round(q.ya)} and ${Math.round(q.yb)}:`, `${worst.over ? 'a ledge painted over his feet' : 'false ground'} at ${worst.y} on ${worst.part.toFixed(2)} of it, ${worst.run} px unbroken, force ${worst.force.toFixed(0)} (a floor here ${worst.real.toFixed(0)}), seen ${['from its near end', 'over its middle', 'from its far end'][worst.at]}`);
+    if (v !== 'ok') console.log(v, stage, shape, setting, `gap ${Math.round(q.x0)} to ${Math.round(q.x1)}, floors at ${Math.round(q.ya)} and ${Math.round(q.yb)}:`, `${worst.over ? 'a ledge painted over his feet' : 'false ground'} at ${worst.y} on ${worst.part.toFixed(2)} of it, ${worst.run} px unbroken, force ${worst.force.toFixed(0)} (a floor here ${worst.real.toFixed(0)}), seen ${worst.at === 0 ? 'from its near end' : worst.at === 1 ? 'from its far end' : worst.at === 2 ? 'gliding on past the foothold it begins at' : `in the air, ${worst.at} of the way`}`);
     if (arg('--shots', '') ) { const z = await page.evaluate(([v, at]) => window.__floorsee.stillFalse(v, at), [q, worst.at]); fs.writeFileSync(path.join(out, `false-${stage}-${shape}-${setting}-${Math.round(q.x0)}.jpg`), Buffer.from(z.u.split(',')[1], 'base64')); }
   }
   console.log(stage, shape, setting, `${rows.length} gaps that kill, ${rows.filter((r) => r.verdict === 'RED').length} RED`);

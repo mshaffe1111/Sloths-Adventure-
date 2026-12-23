@@ -46,7 +46,8 @@
   function frame(s) {
     const g = e(), p = g.player, x = (s.x0 + s.x1) / 2;
     hidden = false;
-    Object.assign(p, { x, y: s.y, vx: 0, vy: 0, grounded: true, climbing: false, hanging: false });
+    Object.assign(p, { x, y: s.y, vx: 0, vy: 0, grounded: true, climbing: false, hanging: false, isVineSwinging: false });
+    g.nearSwingVine = null;
     // (and what he stands on: the view opens to the landing across from THAT floor)
     g.standingOnId = (s.id !== undefined && g.platforms.find((q) => q.id === s.id && !gone(q)) || g.platforms.find((q) => !gone(q) && Math.abs(q.y - s.y) < 4 && x >= q.x - 14 && x <= q.x + q.width + 14))?.id ?? -1;
     g.camera.x = g.camera.targetX = Math.max(0, x - g.camera.viewportWidth * 0.36);
@@ -331,6 +332,8 @@
       q.X0 = q.x0; q.X1 = q.x1;
       for (let z = q; z && z.aw <= NARROW && q.x0 - q.X0 < FAR;) { z = out.find((w) => w.b === z.a); if (z) q.X0 = z.x0; }
       for (let z = q; z && z.bw <= NARROW && q.X1 - q.x1 < FAR;) { z = out.find((w) => w.a === z.b); if (z) q.X1 = z.x1; }
+      const was = q.aw <= NARROW && out.find((w) => w.b === q.a);
+      if (was) q.from = { x: was.x0, y: was.ya };
       q.X0 = Math.max(q.X0, q.x0 - FAR); q.X1 = Math.min(q.X1, q.x1 + FAR);
       q.on = on.filter((p) => p.x1 > q.X0 && p.x0 < q.X1 && p.y1 > Math.min(q.ya, q.yb) - 170 && p.y0 < Math.max(q.ya, q.yb) + 90);
     }
@@ -367,7 +370,7 @@
         // (an edge that is not there once the mist is lifted is the mist's own)
         let t = F ? Math.min(change(S, r), change(F, r)) : change(S, r);
         for (let q = 0; q < 3; q++) U[o * 3 + q] = (S[q][r + n + m] - S[q][r + n]) / m;
-        if (f) { const z = ((r + n + (m >> 1)) * w + c * STEP + 1) * 4; if (Math.abs(f[z] - d[z]) + Math.abs(f[z + 1] - d[z + 1]) + Math.abs(f[z + 2] - d[z + 2]) > MISTED) t = 0; }
+        if (F) { let v = 0; for (let q = 0; q < 3; q++) v += Math.abs(U[o * 3 + q] - (F[q][r + n + m] - F[q][r + n]) / m); if (v > MISTED) t = 0; }
         // (moss, earth and wood are never bluer than they are green, in any light a level has; what is far off is, and so is mist: 5-5's hills upright, 5-8's night)
         if (like && U[o * 3 + 2] - U[o * 3 + 1] > BLUER) t = 0;
         D[o] = t;
@@ -389,10 +392,10 @@
       for (let q = 1; q < rows; q++) if (best[(cols - 1) * rows + q] > best[(cols - 1) * rows + r]) r = q;
       const total = best[(cols - 1) * rows + r];
       if (top && total <= top.total) continue;
-      // (`run`: the longest stretch of it with no break over BREAK px: a bank runs on, a row of flowers does not)
+      // (`run`: how much of it there is in the longest stretch with no break over BREAK px: a bank runs on, a row of flowers does not)
       const there = [], ys = [], mean = [0, 0, 0];
       let run = 0, a = 0, off = 0;
-      for (let c = cols - 1; c >= 0; c--) { const o = c * rows + r; if (held[c]); else if (worth(o)) { there.push(D[o]); ys.push((r + n + cy0) / k + v.y); for (let q = 0; q < 3; q++) mean[q] += U[o * 3 + q]; a += off + 1; off = 0; run = Math.max(run, a); } else if (++off * STEP > BREAK * k) { a = 0; off = 0; } else if (!a) off = 0; r += from[o]; }
+      for (let c = cols - 1; c >= 0; c--) { const o = c * rows + r; if (held[c]); else if (worth(o)) { there.push(D[o]); ys.push((r + n + cy0) / k + v.y); for (let q = 0; q < 3; q++) mean[q] += U[o * 3 + q]; a++; off = 0; run = Math.max(run, a); } else if (++off * STEP > BREAK * k) { a = 0; off = 0; } else if (!a) off = 0; r += from[o]; }
       there.sort((p, q) => p - q);
       top = { total, part: there.length / free, force: there.length ? there[there.length >> 1] : 0, y: ys.length ? Math.round(ys.reduce((p, q) => p + q, 0) / ys.length) : 0, run: Math.round((run * STEP) / k), under: M, mean: mean.map((q) => Math.round(q / Math.max(1, there.length))) };
     }
@@ -401,25 +404,47 @@
 
   /** the pickups and the words laid by: nothing in the gap but what is painted there */
   function bare(draw) { const g = e(), keep = [g.collectibles, g.floatingTexts]; g.collectibles = []; g.floatingTexts = []; try { settle(4); return draw(); } finally { [g.collectibles, g.floatingTexts] = keep; } }
-  /** the view he crosses gap `q` by: from its near end (0), over its middle (1), from its far end (2) */
+  /** the view he crosses gap `q` by: standing at its near end (0), at its far end, turned back (1), and between them on his way through the air, so far over; or
+   *  (PAST) in the air still, past the narrow foothold it begins at, from the one before */
+  const PAST = 2;
   function over(q, at) {
-    const g = e(), p = g.player, s = at === 0 ? { x0: q.x0 - 20, x1: q.x0 - 8, y: q.ya } : at === 2 ? { x0: q.x1 + 8, x1: q.x1 + 20, y: q.yb } : { x0: (q.x0 + q.x1) / 2 - 6, x1: (q.x0 + q.x1) / 2 + 6, y: Math.min(q.ya, q.yb) };
-    p.facing = at === 2 ? -1 : 1;
-    frame(s);
-    // (over the middle he is in the air, off the floor he left)
-    if (at === 1) { p.grounded = false; if (g.stoodAt !== undefined) g.stoodAt = q.ya; lies(); }
-    hidden = true; g.gameTime = 100;
+    const g = e(), p = g.player;
+    p.facing = at === 1 ? -1 : 1;
+    if (at === PAST) { frame({ x0: q.from.x - 20, x1: q.from.x - 8, y: q.from.y }); g.gameTime = 100; fly({ ...q, x0: q.from.x, ya: q.from.y }, 0.8); hidden = true; return; }
+    if (at === 1) frame({ x0: q.x1 + 8, x1: q.x1 + 20, y: q.yb });
+    else frame({ x0: q.x0 - 20, x1: q.x0 - 8, y: q.ya });
+    g.gameTime = 100;
+    if (at > 0 && at < 1) fly(q, at);
+    hidden = true;
+  }
+  /** off the near end and through the air, `at` of the way, and a moment there, as on a vine or a leaf: the view rises with him and what lies low under a standing hero is
+   *  open to him now (5-5's meadow under the baskets and the vines, the lead's play, 12-23: nothing seen from either end showed it) */
+  function fly(q, at) {
+    const RUN = 285, UP = 150, HOLD = 45, GRIP = 150, g = e(), p = g.player, wide = q.x1 - q.x0 + 28, n = Math.max(6, Math.round((wide * at) / RUN * 30));
+    Object.assign(g, { camLand: null, camLandRest: false, camStill: 0 });
+    p.grounded = false;
+    // (on a vine that hangs there he holds on, and the view goes up to his hands, GRIP px over its end)
+    const vine = at < 0.5 ? g.vines.find((z) => z.x > q.x0 && z.x < q.x1 && z.bottomY > Math.min(q.ya, q.yb) - 260 && z.bottomY < Math.max(q.ya, q.yb) + 200) : null;
+    for (let k = 1; k <= n + HOLD; k++) {
+      const u = at * Math.min(1, k / n);
+      Object.assign(p, { x: q.x0 - 14 + wide * u, y: q.ya + (q.yb - q.ya) * u - UP * Math.sin(Math.PI * u), vx: k <= n ? RUN : 0, vy: 0, grounded: false });
+      if (vine && k > n) { Object.assign(p, { x: vine.x, y: vine.bottomY - GRIP, isVineSwinging: true, swingAngle: 0, swingAngularVelocity: 0, swingLength: vine.bottomY - GRIP - vine.topY }); g.nearSwingVine = vine; }
+      g.camFrame = g.w5?.web?.frame(p) ?? null;
+      g.updateCamera(1 / 30);
+      g.gameTime += 1 / 30;
+      if (k % 4 === 0) g.render();
+    }
   }
   function lookFalse(q) {
     const g = e(), out = [];
-    for (const at of [0, 1, 2]) {
+    for (const at of [0, 0.3, 0.65, 1, ...(q.from ? [PAST] : [])]) {
       over(q, at);
       out.push(bare(() => {
         // (what a real floor's top is here, and what is under it: the two he goes between)
         const A = edge(q.x0 - Math.min(q.aw, 260) + 8, q.x0 - 8, q.ya - 12, q.ya + 12), B = edge(q.x1 + 8, q.x1 + Math.min(q.bw, 260) - 8, q.yb - 12, q.yb + 12);
-        const f = edge(q.X0 + 16, q.X1 - 16, Math.min(q.ya, q.yb) - 45, Math.max(q.ya, q.yb) + 90, true, [A?.under, B?.under].filter(Boolean), q.on);
+        const f = edge(q.X0 + 16, q.X1 - 16, Math.min(q.ya, q.yb) - 75, Math.max(q.ya, q.yb) + 90, true, [A?.under, B?.under].filter(Boolean), q.on);
         // (and higher, as far as he leaps: a ledge he might try for, 5-6 upright, or only a far tree's flat crown, 5-1: a person's eye says which)
-        const hi = edge(q.X0 + 16, q.X1 - 16, Math.min(q.ya, q.yb) - 170, Math.min(q.ya, q.yb) - 45, true, [A?.under, B?.under].filter(Boolean), q.on);
+        const hi = edge(q.X0 + 16, q.X1 - 16, Math.min(q.ya, q.yb) - 170, Math.min(q.ya, q.yb) - 75, true, [A?.under, B?.under].filter(Boolean), q.on);
         return { at, false: f, high: hi, a: A?.under, b: B?.under, real: Math.max(A?.force ?? 0, B?.force ?? 0) };
       }));
     }
