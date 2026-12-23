@@ -1,8 +1,8 @@
 # 7-1 The Open Door: the plan (DIRECT-62, Wed 12-23). ACCEPTED on paper by the lead, 3:16 PM. No level yet: Matt has not picked World 7
 
 **A child says:** "It heard me! It's just slow!" And at the hard place: "Don't go over it. Step on it and come BACK!"
-**The idea:** ask, then go. And a cracked tile does one of two things, and his feet decide which: he goes ON over it, and it was a road; he steps on it and BACK, and it is a weight.
-Stands on `plan-71.txt`, `w7-cold-read.md`, the face-stone toy (t-eng-w7face). **I ran the hard room, the waits and the leaps as small models** (`w7-1-model/`): they say what CAN be won, not what is fun. All other
+**The idea:** ask, then go. And a cracked tile does one of two things, and his feet decide which: he goes ON from it, and it was a road; he steps on it and BACK, and it is a weight.
+Stands on `plan-71.txt`, `w7-cold-read.md`, the face-stone toy (t-eng-w7face). **I ran the hard room and the waits as small models** (`w7-1-model/`): they say what CAN be won, not what is fun. All other
 times are my sums for a quick grown-up on Normal. Nothing is flown. (draft): the lead's words.
 
 ## The one picture (`w7-1-picture.png`)
@@ -37,23 +37,23 @@ If he only stands on the doorstep, it opens just the same. Trodden on again, it 
 **2:34 for a quick grown-up,** about 3:30 for a child. The quickest bot must stay over 2:00: if not, beats 4 and 8 grow, never a wait.
 **Tries lost, a guess:** child 4 (beat 6 one, 8 one, 9 two), grown-up 1. **No heart can be lost in 7-1:** a miss is a shut gate or a walk round. **Easy:** 0 to 1; there even the wrong order in beat 6 gets a sure hand through.
 
-## The hard place
-One room, 620 wide, two roads and a cellar. Four loose tiles, three gaps, two faces, all in view from the flag.
-- **T1, ON.** Nothing lies under it. **T2, BACK:** face A lies under it, and gate A is on this side. **Up the liana, through A. T4, BACK:** straight over face B. **T3, ON,** and gate B stands open.
-- **T2, ON,** is the tile too many: he is with the petals, on the wrong side of the hole. **T3 before T4:** he stands before a shut gate.
-- Either way he hops down, and the cellar's steps bring him to the flag. There every tile is whole again.
+## The hard place (second drawing, after ENG-STEPFOOT flew the first)
+One room, 620 wide, 630 tall, all in view from the flag. Four loose tiles, two rises, two faces, two gates. Every number: the head of `w7-1-model/room.mjs`.
+- **T1, ON:** a loose ledge half way up a rise of 250; up from it to the middle road. **T2, BACK:** it lies right up against gate A, over face A. Then over the hole and through. **T4, BACK:** against the wall, over face B. **Back, and T3, ON:** half way up again, to the upper road, and
+  gate B stands open.
+- **Who waits on T2 for the gate goes down with it.** T3 before T4: he stands before a shut gate. T1 or T3 and BACK: nothing left to climb on.
+- Below, the only way leads round to the flag. There every tile is whole again.
 
 | Asked of the model | Answer |
 |---|---|
-| Can it be won? | Yes, in one way (going up and down the liana for nothing not counted) |
+| Can it be won? | Yes, in exactly one way: ON, BACK, BACK, ON |
 | By somebody who always goes on? Who always steps back? | No, and no |
-| By a coin at every choice? | 3 times in 1,000 |
-| Can he be stuck? | No: 30 states, he can win from all 30 |
-| By asking a face with his own foot and running? | No. A sure hand is 1.9 s late at gate A, 4.1 at B; Easy 0.5 and 2.7 |
-| What was wrong in my first drawing? | T4 fell through T2's hole and never reached face B; and the gaps could be hopped back over, so nothing was ever spent |
+| By a coin at every choice? | Once in 1,000 |
+| Can he be stuck? | No: 25 states, he can win from all 25 |
+| By asking a face with his own foot and running round? | No. A sure hand is 2.3 s late at gate A, 4.4 at B; Easy 0.9 and 3.0 |
 
-**The leaf would have broken it.** With a double jump and his leaf he crosses 587 px of open air. Under a beam 110 px over the floor it is 105, and about 170 with the late jump and the climb in. **So every gap that needs its tile is 180 wide and has a low beam over it.** That margin is
-10 px: the first thing to fly in gray.
+**HEIGHT holds him, no gap does. FLOWN by ENG-STEPFOOT, 2,436 tries a case:** he gets up 194 px at most, Easy 214, leaf and all. My first drawing had gaps of 180 under low beams, and he crossed them in 782 of those tries: he sinks below the floor's line, takes the second hop there and climbs in.
+Up to 400 px that way. No block in the game is hard from below, so a beam held nobody. **My sums said 170 and were wrong.** Now every rise that needs its tile is 250; a fallen tile is 20 high, which leaves 16 on Easy.
 
 ## The last 20 seconds
 **2:14** gate B. A short stair, and quiet. **2:18** far inside, something enormous says one word. Dust comes down. It is cut over the door, and it lights: **MIND.** **2:24** a window. Far below, small, a ring of stone chairs, and one lies on its back. He looks as long as he likes; no card, no
@@ -66,18 +66,18 @@ S under an hour, M two to three hours: guesses.
 | **A gate that opens a breath late and sags shut.** He fits under it from 2.4 to 5.8 s after he asks (Easy 2.9 to 7.2) | the face and its light (`faceStone.ts`); a gate (`puzzleKit.ts`) | **S** | beat 2 |
 | The first door: a toe that feels him, one eye, a yawn; the view holds him and the eye | the engine's framing look (`viewPiece.ts` uses it) | **S to M** | beat 1 |
 | **A tile that lands on what is under it, stays, and holds a face down;** all whole again at the flag | crumbling tiles; every set-back makes them whole | **S to M** | beat 7 |
-| The room whole: 620 wide upright, 640 tall sideways | 4-7's wide view has just those sizes; whether it can hold a room is not tried | **S** | beat 9 |
+| The room whole: 620 wide upright, 630 tall, sideways too | 4-7's wide view has just those sizes; whether it can hold a room is not tried | **S** | beat 9 |
 | The far face and the chairs, each seen from one spot | `viewPiece.ts`, as in 4-8 | **S** | beats 5, 10 |
 | **Bots that ask a face, wait, and step back off a tile** | the toy's own hand only | **M** | beat 2 |
-| **Art** (the lead's) | the door and its toe, **the same carving as the Golem's;** the gates' faces; a cracked tile and a plain one no child mixes up; the beam; the tree | | beats 1, 3 |
+| **Art** (the lead's) | the door and its toe, **the same carving as the Golem's;** the gates' faces; a cracked tile and a plain one no child mixes up; the tree | | beats 1, 3 |
 
 **Order:** beat 9 in gray first, with beat 8 before it as its lesson. If stepping BACK is not fun there, nothing else matters. Then beat 1. Then the row.
 
 ## Changed from the brief: RULED yes, all four (the lead, 3:16 PM)
-**Two laws with it:** a cracked floor is whole again on every put-back; and from every state he can win (`w7-1-model/room.mjs`), which the level keeps as a test. ENG-STEPFOOT builds beats 8 and 9 in gray.
+**Two laws with it:** a cracked floor is whole again on every put-back; and from every state he can win (`w7-1-model/room.mjs`), which the level keeps as a test. ENG-STEPFOOT builds beats 8 and 9 in gray. (Beat 9 was drawn again after that ruling, 3:45 PM: the same idea, rises for gaps.)
 1. **A crack holds 1.1 s, not a breath of 2.0.** It is how long a crumbling floor holds today unless its level says otherwise, and with 2.0 a tile, its fall and the gate make 4.9 s; with 1.1 it is 4.0, and he is moving for most of it. The price: "late" has two lengths. The voice's kind is slow; a crack is only tired.
 2. **The first door does not open its eyes at once,** as every other face does. It is asleep. One eye, after the breath.
 3. **In beat 6 he chooses the order;** the brief had only the greed. The petal is still behind the near gate.
 4. **"A road or a weight, never both" becomes ON or BACK.** The same law, but in his feet.
 
-**What proves it wrong:** in the gray toy, a child who goes ON over T2 for the third time. Then stepping back was never learned, and beat 8 must teach it twice. And the brief's own: one who stands on every face until its gate is open.
+**What proves it wrong:** in the gray toy, a child who waits on T2 for the third time and goes down with it. Then stepping back was never learned, and beat 8 must teach it twice. And the brief's own: one who stands on every face until its gate is open.
