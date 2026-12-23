@@ -338,7 +338,7 @@ export function build56(s: Setting): { layout: DirectLayout; marks: Marks56 } {
   road('9 the door', 800, 820, (at, y) => { m.exit = { x: at(270), y }; return { petals: [petal(at(100), y)] }; });
 
   m.flags = beats.flatMap((b) => b.flags ?? []).map((q) => ({ x: q.x, y: q.floor })).sort((a, b) => a.x - b.x);
-  return { layout: { width: c.x, height: Y56.height, spawn: f(240, 905), exit: f(m.exit.x, m.exit.y), waterY: Y56.water, light: [{ x: 0, mood: 'hall' }, { x: clearing, mood: 'clearing' }, { x: late, mood: 'late' }], beats }, marks: m };
+  return { layout: { width: c.x, height: Y56.height, spawn: f(240, 905), exit: f(m.exit.x, m.exit.y), waterY: Y56.water, light: [{ x: 0, mood: 'hall' }, { x: clearing, mood: 'clearing' }, { x: late, mood: 'late' }], /* (no painted bank behind a drop: it ran on like ground behind the boughs) */ boughMist: true, beats }, marks: m };
 }
 const N = build56('normal'), E = build56('easy');
 export const MARKS_56: Record<Setting, Marks56> = { normal: N.marks, easy: E.marks };
