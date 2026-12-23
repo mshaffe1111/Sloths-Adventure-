@@ -382,7 +382,7 @@ export class TheVPiece implements StagePiece {
     return !!hangs(p) && this.tuck > 0.02 && drawRopeTuck(ctx, p, host.t, this.tuck);
   }
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
-    const v = host.view, x0 = v.x - 90, x1 = v.x + v.w / v.zoom + 90, t = host.t;
+    const v = host.view, x0 = v.x - 90, x1 = v.x + v.w + 90, t = host.t;
     if (layer === 'world') {
       // (a mud bank stands before the legs of the roots over it: behind them it was a stain in the water; READ-2, DIRECT-62)
       for (const q of this.now) for (const m of q.row.mud ?? []) if (m.x1 > x0 && m.x0 < x1) drawMudBank(ctx, m.x0, m.x1, q.w.y);

@@ -282,7 +282,7 @@ export class TidePiece implements StagePiece {
     for (const q of this.tides) this.wet(q);
     // (no sand is seen through the murk: that piece draws its beds only down to where it shuts)
     for (const q of this.tides) if (this.open) { if (this.murky(q)) this.open.shut.set(q.row.water, murkShut(q.clear)); else this.open.shut.delete(q.row.water); }
-    const h = host.view, v = { x0: h.x - 8, y0: h.y - 8, x1: h.x + h.w / h.zoom + 8, y1: h.y + h.h / h.zoom + 8 };
+    const h = host.view, v = { x0: h.x - 8, y0: h.y - 8, x1: h.x + h.w + 8, y1: h.y + h.h + 8 };
     for (const q of this.tides) {
       const r = q.row;
       if (r.x1 + 80 < v.x0 || r.x0 - 80 > v.x1 || r.bed + 80 < v.y0) continue;

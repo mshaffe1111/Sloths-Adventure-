@@ -522,7 +522,7 @@ export class OpenWaterPiece implements StagePiece {
   private view(host: PieceHost) {
     const v = this.v, q = host.view;
     v.x0 = q.x - 8; v.y0 = q.y - 8;
-    v.x1 = q.x + q.w / q.zoom + 8; v.y1 = q.y + q.h / q.zoom + 8;
+    v.x1 = q.x + q.w + 8; v.y1 = q.y + q.h + 8;
     return v;
   }
   /** a water's beds, less those the murk in it has shut over: none of their sand or weed is seen */

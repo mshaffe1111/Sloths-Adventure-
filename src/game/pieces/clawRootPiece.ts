@@ -377,7 +377,7 @@ class ClawRootPiece implements StagePiece {
     one.width = 0;
   }
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
-    const v = host.view, x0 = v.x - 60, x1 = v.x + v.w / v.zoom + 60, y0 = v.y - 60, y1 = v.y + v.h / v.zoom + 60;
+    const v = host.view, x0 = v.x - 60, x1 = v.x + v.w + 60, y0 = v.y - 60, y1 = v.y + v.h + 60;
     if (!this.made) this.makeAll(host);
     if (layer === 'back') {
       for (const q of this.stilts) this.drawStilt(ctx, host, q, x0, x1, y0, y1);

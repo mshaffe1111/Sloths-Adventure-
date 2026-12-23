@@ -54,7 +54,7 @@ export class RingsPiece implements StagePiece {
     // (the jolt it gives him is no jump of his)
     if (Math.abs(p.x - this.spared) > MOVED || (!p.grounded && p.vy < 0 && p.invincibleTimer <= 0)) this.spared = NaN;
     // (the last of it: as he comes by over it, it looks up at him once, and is off)
-    for (const q of this.now) if (this.under(q)) { if (!Number.isNaN(q.look)) q.look += dt; else if (Math.abs(q.x - p.x) < LOOKS.near && q.y + LOOKS.seen < host.view.y + host.view.h / host.view.zoom) q.look = 0; }
+    for (const q of this.now) if (this.under(q)) { if (!Number.isNaN(q.look)) q.look += dt; else if (Math.abs(q.x - p.x) < LOOKS.near && q.y + LOOKS.seen < host.view.y + host.view.h) q.look = 0; }
     this.rows.forEach((row, i) => {
       const all = this.mine[i];
       if (row.at === 'him') { this.follow(row, i, all[0], dt, host); return; }
@@ -157,7 +157,7 @@ export class RingsPiece implements StagePiece {
   private py = 0;
 
   draw(ctx: CanvasRenderingContext2D, _layer: PieceLayer, host: PieceHost) {
-    const v = host.view, x0 = v.x - 80, x1 = v.x + v.w / v.zoom + 80, y0 = v.y - 40, y1 = v.y + v.h / v.zoom + 260;
+    const v = host.view, x0 = v.x - 80, x1 = v.x + v.w + 80, y0 = v.y - 40, y1 = v.y + v.h + 260;
     for (const q of this.now) {
       if (q.look < LOOKS.up + LOOKS.off && RISERS[q.row.up].half >= 14 && q.x > x0 && q.x < x1) { // [ENG-W6TIDE] (whole, in the hollow it lives in, its nose up; then down and gone)
         const u = q.look / LOOKS.up, o = Math.max(0, (q.look - LOOKS.up) / LOOKS.off), g = ctx.globalAlpha, tall = RISERS[q.row.up].tall;
