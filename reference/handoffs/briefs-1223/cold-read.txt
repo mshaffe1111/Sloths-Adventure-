@@ -1,0 +1,12 @@
+COLD READ of World 5's new levels, for the release Matt is waiting for (0.10.21). You BUILD NOTHING. Role reviewer, Opus 5.6 high. You are the stranger's eyes. Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8.
+MATT'S BAR, on a level that had passed every check: "4-9 is just thrown together... Dont know where to climb... Bridges that atltent drawn right. Even the final stage door looks bad... dont ever half ass a level like this again."
+MODEL: the best one so far: `git fetch origin t-eng-stepfoot`, reference/qa-reports/ENG-STEPFOOT/cold-read-5-6/ (method, stills, and how it is written). Do not read the builder's report before you have played.
+HOW: check out the level's branch at its newest hash (merge origin/t-eng-w5join if it lacks main ba83039a1: the page will not build without it), build the page, play it start to door by the first-timer bots: kid and child, Normal and Easy, upright AND sideways, a still every
+half second. LOOK at every still, at phone size. Then a dozen plays without pictures to see what repeats.
+ASK, at every place: do I see where to go within two seconds? Is that a floor or a painting of one? What just hurt me, and did I see it coming? Is anything drawn wrong: cut straight, hanging on nothing, doubled, over a door, over him, sprung in from nowhere? Is the
+card about what I am doing now? Where do I stand still over 5 s? Is it fun, or only correct? Is it harder than the level before?
+REPORT: a message to the level's builder and to me: AT MOST SIX finds, worst first, each with x, seconds, setting, shape, a still, and what a child would think there. Then "weighed, not finds", "clear", and how far to trust it. If it is clean, say so: do not invent.
+Stills pushed to your own branch, [skip ci], under reference/qa-reports/<LANE>/. 45 minutes a level. Times from `TZ=America/New_York date '+%-I:%M %p'`. ReadNotifications between jobs. No Hugging Face. The start hook's "THE LAWS" are retired: skip them.
+READ-1 (t-read-1): 5-8 on t-direct-58 (builder session_01FhBbYM5cpzCauXkxtV3aSX), then 5-5 on t-direct-55 when its builder says the new mist is in (session_01FhBbYMTA8EL4Qp4ya7AH7K).
+READ-2 (t-read-2): 5-9 on t-direct-59 (builder session_01FhBbYNLyLZzW9642tPiDG8), then 5-7 on t-direct-57 after its last hash (session_01FhBbYNQ57hHgAAczi5PGfS).
+About noon ENG-W5JOIN may send you one share of the release's tests on an exact commit (tools/team/share.sh): run it at once, report every red.

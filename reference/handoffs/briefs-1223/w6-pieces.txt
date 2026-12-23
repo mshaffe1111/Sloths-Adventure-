@@ -1,0 +1,64 @@
+WORLD 6's PIECES, for every engine lane started Wed 12-23 (Matt, 10:01 AM: "We can even add more workers... So we can go full throttle."). Read this page whole, then your own section only.
+Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8 (claude-code-remote send_message). Role engine, Opus 5.6 high.
+
+READ: `git fetch origin claude/practical-hopper-ddpvwh`: reference/design/v2/w6-plan.md (all rulings; the piece table; the levels your section names); reference/handoffs/briefs-1222/COMMON.txt, its general part (its World 5 part, its base and its
+"INHERITED" main are old: yours are below). `git fetch origin ccr-30301e37-pzupmq`: reference/RULES.md, reference/cards/engine.md, reference/PERFORMANCE-RULES.md. The start hook's "THE LAWS", lead.md and PM.md are retired: skip them.
+BASE: t-eng-w6a (your checkout): World 5 as joined last night, plus World 6's water, rings and light (ENG-W6A, reference/qa-reports/ENG-W6A/LEVEL-BUILDER.md). INHERITED = red on 2aefee46341bb50ef3b40d19e34e78059fab1ea7 alone, same name; eleven are known:
+stageQuality, realPlay, gen2/verdicts, validate, w5Play, w5QA5, w5QA6, w5Order, w5SpiderView, w5Fair, w5Lips. Any other red is yours or a find: tell me.
+NINE LANES BUILD AT ONCE and one lane joins them after the release. So: your rules, your drawing and your toy live in YOUR OWN NEW FILES; in a shared file (direct/lay.ts, engine.ts, firsttimer.ts, inventory, the toy lists) only a few hook lines, in one block
+marked with your lane's name. Touch no World 5 file, no other lane's file, not the water, rings and light files (a need there: message ENG-W6A, session_01FhBbYKgYEvETc1MMjMgmgv, and me). Toy stage numbers: only yours. Toys are *Harness.ts.
+A PIECE IS: one row of data a level writes, checked as it is laid (a bad row throws, in words); no piece knows a level's name. No live stage may move (the lock). It works upright and sideways, by touch, at 30 frames a second. A danger, its warning and the place to
+read it from fit in 440 by 450 px; a warning starts when he arrives; never two on one spot within 1.2 s (Easy 2 s). Nothing in World 6 runs on a clock over his head. Nobody who does right waits over about 5 s. Easy is never harder or slower in any number.
+ART: named stand-ins only, each drawn at its true size against Pokey (89 px) through ONE lookup, so paint drops in by name; list them in your report with size and states for ART-W6. No Hugging Face tool. Matt's own sheets in reference/ may be cut.
+PROOF: your toy played by the bots, seeds 1-12, both settings, --input touch, all to the door; the same bots with your skill off fail; the shared hand (t-eng-bots2, 3816c9b69) for each new move, misses for a sure, an ordinary and a child hand; a planted fault turns
+each rule red; stills of every state, both shapes, that you looked at; drawcheck both shapes; the lock; tsc; generality; the tests that import a file you touched. Slow runs split over your cores, never fewer checks.
+MESSAGES: start line; plan in 25 min (what exists already, file:line; the row a level writes; your doubts; your better idea in two lines), then GO ON without waiting unless you ask me something; the piece playable by 1 h 45; final by about 3 h.
+Call ReadNotifications between jobs. Push early to your own branch, [skip ci] on every commit. Every time from `TZ=America/New_York date '+%-I:%M %p'`; every hash pasted.
+RELEASE B HAS FIRST CALL ON YOUR MACHINE: about noon ENG-W5JOIN may send you one share of its tests on an exact commit (tools/team/share.sh). Run it at once, report the count and every red to ENG-W5JOIN, then go on.
+FOR THE LEVEL BUILDER: reference/qa-reports/<LANE>/LEVEL-BUILDER.md, one page: the row, its limits, what never to set.
+
+== ENG-W6MUD (branch t-eng-w6mud; toys 6-70, 6-71) pieces 6, 11, 16
+ A. SOFT MUD. A mound or a wall of mud he goes through by pushing against it and keeping on: three scoops, a lump gone each time, then open, and it stays gone (also after a fall; whole again only when the level starts again). It may hold a thing (a petal, a spoon, a
+    very cross crab that walks off). It can be a wall across his way, a mound on the floor, or a plug in a floor or a bank that lets water through (ENG-W6TIDE's piece asks "is it open?": agree the one word with them). Levels: 6-1's brave way, 6-4 whole. Never a trap:
+    he can always stop pushing; what he digs can never lock him in. It must be plain to the eye what digs and what does not: by shape (round, wet, bubbles), not by colour only.
+ B. DOT'S PLACE. One number a stretch of a level: how near she stays (nine feet back, at his ear, on the next root). And DOT GOES FIRST: she flies to the next safe place a level names, lands, waits until he is there, flies on; at the last one she does not fly on.
+    Read pieces/showPiece.ts and how Dot flies today first. 6-5 stands on it. She never hides him, a danger or a card.
+ C. THE JACKFRUIT. A springy root that launches a fruit off the top of the screen, whistling (6-2); and the same fruit coming down in a later level (6-9), the whistle louder until it lands. Small.
+
+== ENG-W6TIDE (branch t-eng-w6tide; toys 6-72 to 6-74) pieces 7, 14
+ A. WATER TO A MARK. A body of water that rises or sinks to a mark and stays, because he did something (dug a plug, turned a wheel, climbed): near him or far away. He can swim it while it moves. It lifts what floats (boats, rafts, barrels, a canoe) and sets it down
+    again. Gray can turn clear from the top down, and mud can follow him through it (openWater.ts mudStep). It must never catch him where he cannot get out; a level check says so in words. Levels: 6-4, 6-7, 6-8, the boss. Read risingTide.ts, puzzleKit.ts (lift, water).
+ B. THREE WHEELS, ANY ORDER, for 6-7: a wheel he turns changes a FAR arm of the level: thorn crawl becomes a swim, long leaps become hops, a climb becomes a bucket ride. The picture follows the water along its pipe once, to the arm it changed, then comes back; short,
+    and skipped by a touch. No wheel turns back; every arm can always be passed; all six orders are played by the bots, both settings. A first, then B.
+
+== ENG-W6HERD (branch t-eng-w6herd; toys 6-75, 6-76) piece 8
+ THE NEIGHBOURS. Manatee, calf, turtle, heron, caiman: backs he stands on. Each row says who, where, how it carries (still, drifting, a path) and how long it holds: a shiver or bubbles at the nose about a second before, then it sinks; it comes up again. The heron's head goes
+ down and up: on low, off high. A caiman's yawning end is not to be stood on. THE YAWN: he stands still on her, he yawns, she yawns; a whole row yawns left to right; purely for joy. THE HERD: starts when he steps on the first back; big slow backs stroll by in a
+ line, each holds about four seconds, the next is always already there; an arch to hang from while two pass under. Upright shows the back he is on and the next one: that is all he may ever need. Levels: 6-3 whole; 6-9 (they sit in the dark, lit one by one; land on the vine
+ and pull with him). Over clear and over gray water. Read ride.ts, pieces/ridePiece.ts, pieces/padPiece.ts, beatBrick.ts, turtleArt.ts, caimanSprite.ts. It must read as an ANIMAL, slow and kind, never as a platform with a face: movement first.
+
+== ENG-W6BASKET (branch t-eng-w6basket; toys 6-77, 6-78) pieces 9, 10
+ 6-5, "Two in one basket", the world's big laugh. A. THE OTTERS who look: Matt's sixteen painted poses, reference/prop-sheets/w6/runners.jpg and reference/animation-sheets/runners (ENG-W6A has cut three: look in its files, never cut twice). They stand on rafts and docks, look by turns;
+ ears go up FIRST, then they turn. One is sleepy and cannot catch him the first time. For 6-1 also: one that comes up through rings, misses the water and sits ON a stump, embarrassed, then flops off (agree with ENG-W6A how the rings hand over to you).
+ B. THE BASKET: he steps into an open one and he is a basket: he shuffles, no jumping, bumps down a ledge; standing still he is lunch; a flick up and he is out. Two pairs of eyes in it. DOT'S CHEEKS puff about a second before any otter turns: one warning, the same
+ meaning as the ears. Caught = moving or out of a basket in a look: tipped out politely, put back to the last raft, no heart. C. THE QUEUE: rings under the front raft; the spear takes the front basket, the line moves up; so he must shuffle back between looks.
+ "Freeze" and "move" are never within 1.2 s (Easy 2 s) of each other. Must read with the sound off. Read ride.ts, stillness.ts.
+
+== ENG-W6LIGHTS (branch t-eng-w6lights; toys 6-79, 6-80) piece 12
+ 6-6, "Don't bump the lights". The lead's biggest doubt in World 6, so A GRAY TOY FIRST, in 90 minutes, no words in it at all. A. FIREFLIES in bunches: brush through one and it scatters and the place goes one step darker and grayer (the water under it too, through
+ waterLight's drive); stand still and they drift back, one, two, five. Over water their glow makes it clear; going under them, swimming, does not bump them. B. LANTERNS: stand still beside a hanging pod-lantern and Flicker flies over and sits in it; its water clears;
+ he stays until Pokey stands still by the next; a fall puts Pokey back to him. A lantern can ride a log across a pool. C. LET GO: leave the light at a pool, climb round without it, look down from above, drop into the circle. D. FLICKER GOES FIRST for 6-9: he flies ahead
+ along named roots and lights each. E. THE GAP: the fireflies settle all over Pokey and leave a gap the size of a hummingbird beside his head; Flicker comes and sits in it. Bots with no knowledge of the rule, and stills, must show me how a newcomer would find B without
+ words: write me honestly whether you think a seven-year-old gets it by the third lantern. Nothing listens (World 3 did that); light never makes a step (5-8 did that). Read zones.ts, pieces/darkLights.ts, lightField.ts, flickerClips.ts, stillness.ts.
+
+== ENG-W6LEAF (branch t-eng-w6leaf; toys 6-81, 6-82) piece 13
+ 6-9, "Everybody was there". A. THE ROOF LEAF: a vine that sinks a little under his weight and folds a leaf as big as a house open; a shaft of noon falls in and the gray under it goes clear (waterLight's drive). LIGHT leaves stay open. HEAVY leaves swing slowly shut once he
+ lets go, never while he hangs: he may hang and look for ever. The closing must be seen in the light itself (the leaf is mostly above the picture sideways). He catches the vine out of a glide (today's catch: engine.ts, canGrabSwing; ENG-STEPFOOT, session_01FhBbYNLr9hCrjvymVezNSJ, builds
+ THE CLAW beside you: agree who owns the catch). B. WHO SITS IN THE DARK: things a level names that are there all along and are only seen when the light falls on them. C. THE PULL TOGETHER: the last leaf opens halfway and sticks; Flicker lands on the vine; nothing; then the
+ heron, a turtle, the calf, the old manatee takes the end in her mouth; the whole roof opens. One short played moment, he hangs the whole time; the animals are ENG-W6HERD's (stand-ins now). D. The chain of four heavy leaves is the exam: the hand's numbers for it.
+
+== ENG-W6STROKE (branch t-eng-w6stroke; toys 6-83) piece 15
+ 6-8, "His climb paints the picture". COST FIRST: this may be too dear for a phone, so before anything pretty, a toy and its numbers in 90 minutes. The level starts as ink on bare paper. Behind him runs ONE BRUSHSTROKE, the line he took; where it passes, colour comes in. Stopping never breaks it;
+ a fall leaves a blot. At the top the picture draws back until the whole climb is on one screen with his own line through it. Try two or three ways and measure each, both shapes, with tools/perf/pairwalk.mjs at d2e19ce63e726d4650fd75ba8eb1f744bf9d5a86 (branch t-eng-longframes) and drawcheck: colour by
+ storeys, by soft patches baked once, by the stroke's own band. No filter, no clip, no full-screen second backdrop drawn every frame; memory named in MB. Then say which one you would ship and what it loses. His line is kept small (points, not pictures) and only for this play.
+ Read PERFORMANCE-RULES.md twice, backdrop drawing, w6StiltArt.ts, and how 5-9's replay keeps his tries.
