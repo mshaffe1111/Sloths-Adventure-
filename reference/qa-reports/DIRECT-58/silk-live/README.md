@@ -12,7 +12,7 @@ Asked by the lead: every hung piece in 5-1 to 5-4 and 4-9, both shapes, live mai
   match exactly.
 - Every hung piece was drawn in at least one still on each setting: 5-2 3 cushions (the fourth, x 5,915, stands on the ground), 5-3 17 cookies, 5-4 16 boughs and 43 leaves.
   5-1 and 4-9 draw no silk at all: looked at beside every flag, Normal.
-- Why: only a stage with rooms sets a ceiling for the threads (`w5Play.ts` setSilkCeiling), and of the levels laid today only 5-9 has rooms.
+- Why: only a stage with rooms sets a ceiling for the threads (`w5Play.ts` setSilkCeiling), and of the World 5 levels only 5-9 has rooms.
 
 `silkab.mjs` is the tool; it needs a scratch copy of the build with a switch in `hungSilk.ts` (`__mode`), never committed.
 
