@@ -1,7 +1,9 @@
 # ENG-W6MUD: soft mud, Dot's place, the jackfruit, and what grew out of them (World 6)
 
-**State:** every piece is built, tested and looked at, on `t-eng-w6mud`; ENG-W6A joins it to World 6. One check still runs: the wide test files, second round.
-**Next step:** read the wide run (`logs/wide.txt`); ART-W6's pictures go in by name; then the joined tree's look at Dot asleep in 6-4.
+**State (3:20 PM):** the first half (mud, Dot, jackfruit, light) is in World 6's base. The second half, below, is done and handed over; one small thing is in work: bubbles on the gray (DIRECT-63's wish).
+**Next step:** the bubbles; read the wide run (`logs/wide.txt`); ART-W6's pictures go in by name.
+**The second half, newest first:** one gray clay for all of World 6's mud (`mud-one-look.jpg`) · World 7's breath (`src/audio/stoneBreath.ts`, in the face-stone toy; nobody has heard it yet) · the court's wall for 7-3 (`COURT-WALL.md`; its last rule went into ENG-W6LIGHTS's chairs as a patch, `handover/`) · the pace test: a hand-made level asks no less than a rolled one (`handMadePace.test.ts`, `tools/inspect/wayPace.ts`) · the tide walked twice (`src/game/tideCheck.ts`) and the rolled lists (`ROLLED-TO-HAND.md`).
+**The branch:** t-eng-w6mud holds World 7 from dc8f7f8af on. World 6 takes single commits from it, never a merge.
 **For a level builder:** `LEVEL-BUILDER.md`, beside this file. Toys: 6-90 (`#fixture=softmud`), 6-91 (`#fixture=dotplace`).
 
 ## What is built, and where
@@ -60,6 +62,19 @@ All in one lookup, `mudPic` in `mudArt.ts` (MUD_FRAMES), but the jackfruit (JACK
 - A plug beside a root marked for the claw is not refused yet: one line in `clawRootFaults`, once a level has both.
 - Painted pictures (ART-W6).
 
+## The second half, counted
+| Check | Result | On |
+|---|---|---|
+| The tide walked twice: 6-4, the low water toy, the mill (three wheels in any order) | whole; nine planted faults red | 641ef47da |
+| What it found in 6-4 | a petal in the keel, a heart in the earth, two pairs on one spot, a petal touching a heart, a slot nobody can walk into: all cured by DIRECT-64 | 2b50ee3d2 |
+| Lock, 102 stages | unchanged against World 6's base bae887914 | 641ef47da |
+| levels, easyMode, stageQuality, fallEnds, flowerReach, openWater, walkUnderSlot | green | f07b9eb03 |
+| All nine of World 6 faked as hand-made: 68 files | 8 red. Six cured (e47c1d06f); w6Stages is the old 6-8's and goes with it; zones was my trial's own fault. gen2/dark runs over 15 minutes and was cut off both ways: its one changed test is green alone | e47c1d06f |
+| The pace test on the hand-made levels, seed 1 | 6-2 whole; 6-1, 6-3, 6-4, 6-5, 6-8 each missed something and each builder was told where. Cured by their own runs so far: 6-1, 6-4 (REPORTED) | 2:16 to 3:05 PM |
+| The court's wall | all 120 orders; 3,240 climbs by three hands, every one up | a0cb357cd |
+| The next but one, in ENG-W6LIGHTS's chairs | their tests 11 of 11; 24 rows of 120 climbs, no fall; the last climb without looking 12.2 s, 8.7 before | on 8a22561d9 |
+| World 7's breath in the game's own mix | the bed -28 to -37 dB, footsteps -17 to -25, the breath in -40 to -21, out from -22 | e2a757786 |
+
 ## Found, not mine
 - Water's tint stops at the top of a hanging rock: a straight-edged strip under it. ENG-W6TIDE has it.
 - The route tool planned the way home through mud he had left shut. DIRECT-64's patch is with ENG-W6TIDE.
@@ -73,6 +88,11 @@ All in one lookup, `mudPic` in `mudArt.ts` (MUD_FRAMES), but the jackfruit (JACK
 - A commit that does not wait for its tests will one day go out red. Mine did twice today, both times on a new test that was itself wrong. Now one script checks, then commits.
 - A wide search-and-replace changed four files that were not mine. I saw it before any commit and put them back. Replace by file, never by folder.
 - Look at a piece in the level it is for. The deep-water camera, the strip under the rock and the missed spoon showed only there.
+
+- **A test that only a rolled level is asked is a test that will vanish.** When a level is laid by hand, ask first who asks it now what the rolls were asked. Two answers were weaker; the played test that put them back found something in five levels of six the same hour.
+- **Fake the future once.** Making all nine levels hand-made in a throwaway tree showed eight more tests that would have gone red one by one over two days.
+- **Two lanes built 7-3's wall in the same hour.** Neither of us knew. Ask the lead who else holds the piece before the first line.
+- **Never shoot stills from the tree you are typing in:** every save reloads the page. A copy of `src` and `tools` beside it costs a second.
 
 ## Hours
 Start 10:04 AM, this page 12:49 PM. Work for this lane alone; no Hugging Face job, no money spent.

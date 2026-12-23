@@ -109,6 +109,44 @@ test('the way out: pushed at a bank from the bed, thumb slipped down, he comes u
   });
 });
 
+test('gray at his ankles, on a shelf too high for it to have him: it costs nothing, and says no: bubbles, rings, a tug now and then; in clear water there, or once he is off it, none of it; and Dot\'s card keeps off its front', () => {
+  for (const setting of ['normal', 'easy'] as const) {
+    setDifficulty(setting);
+    onToy(MUD_TOY, () => {
+      type Drop = { at: number; up: boolean; x: number };
+      const r = new RealPlay(MUD_TOY, 1), e = r.e as unknown as { openW: OpenWaterPiece; lives: number }, w = e.openW, i = w.rows.findIndex((q) => q.mud), row = w.rows[i], x = row.x0 + 420;
+      r.e.platforms = [...r.platforms, { id: 99002, x: x - 200, y: row.y + 26, width: 400, height: 24, type: 'solid' } as Platform];
+      const go = (gray: boolean, pad: Pad) => {
+        r.stand(x - (pad.right ? 150 : 0), row.y + 26);
+        w.mudAt[i] = gray ? x + 600 : NaN;
+        const from = r.p.x, hp = r.p.hp, lives = e.lives;
+        // (his bubbles from here on: what the last one left in the list is no new one)
+        const list = () => (w as unknown as { drops: Drop[] }).drops, before = new Set(list().map((d) => `${d.at}:${d.x}`)), seen = new Set<string>();
+        let least = Infinity, most = 0;
+        for (let k = 0; k < 90; k++) {
+          r.frame(pad);
+          for (const d of list()) if (d.up && !before.has(`${d.at}:${d.x}`)) seen.add(`${d.at}:${d.x}`);
+          if (k > 20) { least = Math.min(least, Math.abs(r.p.vx)); most = Math.max(most, Math.abs(r.p.vx)); }
+          if (pad.right && r.p.x > x + 150) break;
+        }
+        assert.ok(r.p.hp === hp && e.lives === lives, `${setting}: it cost nothing`);
+        return { bubbles: seen.size, least, most, went: r.p.x - from };
+      };
+      const still = go(true, {}), clear = go(false, {});
+      assert.ok(still.bubbles >= 8, `${setting}: ${still.bubbles} bubbles in 3 s`);
+      assert.equal(clear.bubbles, 0, `${setting}: none in clear water`);
+      const tugged = go(true, { right: true });
+      assert.ok(tugged.went > 200, `${setting}: he gets off it, ${Math.round(tugged.went)} px`);
+      const free = go(false, { right: true });
+      assert.ok(tugged.least < tugged.most * 0.6 && free.least > free.most * 0.8, `${setting}: held by the ankle once on the way (${Math.round(tugged.least)} of ${Math.round(tugged.most)}), never in clear water (${Math.round(free.least)} of ${Math.round(free.most)})`);
+      // (the front: a box over it while he can see it, none while it is far)
+      const box = (front: number) => { w.mudAt[i] = front; const out: Array<{ x0: number; x1: number }> = []; w.guideWants(out as never); return out.some((q) => q.x0 < front && q.x1 > front && q.x1 - q.x0 === 380); };
+      assert.ok(box(r.p.x + 400) && !box(r.p.x + 1200));
+    });
+  }
+  setDifficulty('normal');
+});
+
 test('a wall with no way out over it: a thumb held down goes down, to the hole in it; with no thumb down he comes up it as at any bank', () => {
   const w = poolOf({ kind: 'clear', x0: 0, x1: 1200, y: 500, bed: 900 });
   // (it stands 300 px out of the water; a hole under it, 90 px over the bed)

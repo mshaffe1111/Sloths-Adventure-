@@ -105,6 +105,51 @@ print(json.dumps({'n': build.count_files(d), 'mb': build.largest_mb(d), 'bad': b
   assert.equal(idx.length, 1);
   assert.ok(fs.statSync(path.join(out, 'assets', idx[0])).size < 6e6, 'index.js is code, not pictures');
   assert.ok(fs.readdirSync(path.join(out, 'assets')).some((f) => f.startsWith('artpack-')), 'the art packs are built');
+  // (the code has packs of its own, REL-51, 12-23: each held to the same 6 MB as index.js, and no two files need each other: a loop changes the order the game's code runs in)
+  const js = fs.readdirSync(path.join(out, 'assets')).filter((f) => f.endsWith('.js')), code = js.filter((f) => f.startsWith('codepack-'));
+  assert.deepEqual(code.map((f) => f.slice(0, 10)).sort(), ['codepack-a', 'codepack-b']);
+  for (const f of code) assert.ok(fs.statSync(path.join(out, 'assets', f)).size < 6e6, `${f} is under 6 MB`);
+  assert.deepEqual(loops(new Map(js.map((f) => [f, importsOf(fs.readFileSync(path.join(out, 'assets', f), 'utf8'))]))), []);
+});
+
+/** the files a built script needs before it runs (a late import("...") is not one) */
+const importsOf = (text: string): string[] => [...new Set([...text.matchAll(/(?:^|[;}\s])(?:import|export)\s*(?:[^"'()]*?\bfrom\s*)?["']\.\/([^"']+\.js)["']/g)].map((m) => m[1]))];
+/** every loop among files that need each other */
+function loops(graph: Map<string, string[]>): string[] {
+  const state = new Map<string, 1 | 2>(), out: string[] = [];
+  const visit = (f: string, trail: string[]): void => {
+    if (state.get(f) === 2) return;
+    if (state.get(f) === 1) { out.push([...trail.slice(trail.indexOf(f)), f].join(' > ')); return; }
+    state.set(f, 1);
+    for (const d of graph.get(f) ?? []) visit(d, [...trail, f]);
+    state.set(f, 2);
+  };
+  for (const f of graph.keys()) visit(f, []);
+  return out;
+}
+
+test('the loop reader sees two files that need each other, and lets a late import() be (REL-51, 12-23: the first split had the tables and the code in a ring)', () => {
+  assert.deepEqual(importsOf('import{a as b}from"./x-1.js";import"./y-2.js";var q=()=>import("./late-3.js");export*from"./z-4.js";'), ['x-1.js', 'y-2.js', 'z-4.js']);
+  assert.deepEqual(loops(new Map([['a.js', ['b.js']], ['b.js', ['c.js']], ['c.js', []]])), []);
+  assert.deepEqual(loops(new Map([['a.js', ['b.js']], ['b.js', ['c.js', 'a.js']], ['c.js', []]])), ['a.js > b.js > a.js']);
+});
+
+test('which file a module goes in: pictures, plain tables, then the code by its layer; a table that calls the game\'s code goes with the code', async () => {
+  const { packOf, plainTable } = await import('./vite.testlink.config.ts');
+  const src = (f: string) => path.resolve(HERE, '../../src', f), g: Record<string, string[]> = {
+    [src('game/aData.ts')]: [src('assets/a.webp') + '?url', src('game/b.json')], [src('game/b.json')]: [], [src('game/cData.ts')]: [src('game/terrain.ts')],
+    [src('game/dData.ts')]: [src('game/cData.ts')], [src('game/eData.ts')]: [src('game/fData.ts')], [src('game/fData.ts')]: [src('game/eData.ts')],
+  };
+  const info = (id: string) => ({ importedIds: g[id] ?? [], importers: [] });
+  assert.equal(packOf(src('assets/a.webp') + '?url', info), 'artpack');
+  assert.equal(packOf(src('game/aData.ts'), info), 'datapack');
+  assert.equal(packOf(src('game/b.json'), info), 'datapack');
+  assert.equal(plainTable(src('game/cData.ts'), info), false, 'it calls the game\'s code');
+  assert.equal(plainTable(src('game/dData.ts'), info), false, 'so does a table it stands on');
+  assert.equal(plainTable(src('game/eData.ts'), info), true, 'two tables that name each other stay together');
+  assert.equal(packOf(src('game/terrain.ts'), info), 'codepack-a');
+  assert.equal(packOf(src('game/stageGenerator.ts'), info), 'codepack-b');
+  assert.equal(packOf(src('game/engine.ts'), info), null, 'the top of the game stays in the main script');
 });
 
 test('R-165.252: the map is against the last PUBLISHED build, not a pre-build that was never published (D72)', () => {
