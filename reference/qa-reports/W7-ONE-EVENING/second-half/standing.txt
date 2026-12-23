@@ -1,0 +1,15 @@
+base 
+  hall 3 | 7.7 s,stands 5.7 (74%), longest 5.4,moss up 2,B^ ,home
+  hall 6 | 18.9 s,stands 15.9 (84%), longest 4.8,moss up 2,A B^ C C C ,home
+  hall 8 | 21.7 s,stands 17.6 (81%), longest 4.8,moss up 2,C B^ A A C ,home
+  walks through hall 8, floor 1, right to left | nothing goes
+B 
+  hall 3 | 6.3 s,stands 4.3 (68%), longest 4.0,moss up 2,B^ ,home
+  hall 6 | 15.9 s,stands 12.9 (81%), longest 3.5,moss up 2,A B^ C C C ,home
+  hall 8 | 19.2 s,stands 15.0 (78%), longest 3.5,moss up 2,C B^ A A C ,home
+  walks through hall 8, floor 1, right to left | nothing goes
+P 
+  hall 3 | 6.3 s,stands 3.0 (48%), longest 2.2,moss up 2,B^ ,home
+  hall 6 | 15.9 s,stands 9.1 (57%), longest 2.2,moss up 2,A B^ C C C ,home
+  hall 8 | 19.2 s,stands 10.6 (55%), longest 2.2,moss up 2,C B^ A A C ,home
+  walks through hall 8, floor 1, right to left | nothing goes
