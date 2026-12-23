@@ -1,0 +1,19 @@
+draw check: 7-85, 7-81 at q0, upright and sideways, 4 spots each
+[land 19:39:26] 7-85 land 43s 4 spots, 32 counted frames, 112 sites 
+[port 19:39:27] 7-85 port 44s 4 spots, 32 counted frames, 112 sites 
+[land 19:40:13] 7-81 land 48s 4 spots, 32 counted frames, 88 sites 
+[port 19:40:17] 7-81 port 50s 4 spots, 32 counted frames, 97 sites 
+
+✓ 7-85 port
+✓ 7-81 port
+✓ 7-85 land
+  note shrunkOver2_5x 3.25 at spot 0 (x 1180) (reported; fails over 32)
+      src/game/sheetBake.ts:126 (drawSheet) 2.97/frame  | ctx.drawImage(b.cv, sx * r + ex, sy * r + ey, bw - 2 * ex, bh - 2 * ey, dx + ex * kx, dy +
+✓ 7-81 land
+  note shrunkOver2_5x 4.25 at spot 0 (x 800) (reported; fails over 32)
+      src/game/sheetBake.ts:126 (drawSheet) 2.97/frame  | ctx.drawImage(b.cv, sx * r + ex, sy * r + ey, bw - 2 * ex, bh - 2 * ey, dx + ex * kx, dy +
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.25/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+
+played 4 of 4 asked (scenario x orientation)
+
+PASS (130 s; raw results in /tmp/drawcheck-1BB4hF)
