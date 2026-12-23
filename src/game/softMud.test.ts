@@ -306,7 +306,72 @@ test('nobody jumps into a shut wall, or over it inside its rock (DIRECT-64 found
         }
         tries++;
       }
+      // carried at it through the air, hard (a wind, a dash), at every height up to its rock's top
+      for (const m of walls) for (const vx of [600, 1200, 1800]) for (const dir of [1, -1] as const) for (let up = 20; up < 440; up += 30) {
+        const q = m.row, face = dir > 0 ? q.x0 : q.x1;
+        Object.assign(m, { left: 3, u: 0, thing: null }); Object.assign(m.plat, { x: q.x0, y: q.top, width: q.x1 - q.x0, height: q.floor - q.top, broken: false });
+        r.p.x = face - dir * 150; r.p.y = q.floor - up; r.p.vy = 0; r.p.grounded = false;
+        for (let k = 0; k < 8 && m.left === 3; k++) { r.p.vx = dir * vx; r.frame({ right: dir > 0, left: dir < 0 }); if (r.p.y > (m.plat.mud!.over ?? 0)) assert.ok((r.p.x - face) * dir < 1, `${s} '${q.id}': carried in at ${vx}, ${up} up`); }
+      }
       assert.ok(tries === 1152 && high > 500, `${tries} tries, ${high} frames of them over the mud's top`);
     });
+  }
+});
+
+/** a sea floor 330 px under clear water, a rock hanging in it, and a wall of mud in the way under that rock; a plug in a shelf further on */
+const SEA = { top: 784, bed: 1114, wall: { x0: 1500, x1: 1600, top: 954 }, rock: [1420, 1680] } as const;
+const seaToy = (more: Partial<DigRow> = {}) => (): DirectLayout => ({
+  width: 3000, height: 1600, spawn: { x: 200, floor: 770 }, exit: { x: 2800, floor: 770 },
+  beats: [{
+    name: 'the sea', x0: 0, x1: 3000, floors: [{ x0: 0, x1: 500, y: 770 }, { x0: 500, x1: 2500, y: SEA.bed }, { x0: 2500, x1: 3000, y: 770 }, { x0: SEA.rock[0], x1: SEA.rock[1], y: 640, thin: SEA.wall.top - 640 }],
+    water: [{ kind: 'clear', x0: 500, x1: 2500, y: SEA.top, bed: SEA.bed }],
+    digs: [{ id: 'sea', kind: 'wall', ...SEA.wall, floor: SEA.bed, ...more }],
+  }],
+});
+const swimTo = (r: RealPlay, x: number, y: number) => { r.p.x = x; r.p.y = y; r.p.vx = r.p.vy = 0; r.p.grounded = false; for (let i = 0; i < 6; i++) r.frame({ down: true }); };
+
+test('shut mud is a wall to a swimmer and to whatever carries him; under water he digs it as on land, three scoops; one that stays holds, and says so', () => {
+  for (const s of BOTH) {
+    setDifficulty(s);
+    onToy(() => {
+      const r = new RealPlay(SOFT_MUD_TOY, 1); r.safe = false;
+      const m = mud(r, 'sea');
+      // swum at from both sides, at every height, thumb up, along or down, a flick or none: never past it (a leap over the whole rock is his) while it is shut
+      for (const dir of [1, -1] as const) for (const y of [960, 1000, 1040, 1080, 1110]) for (const pad of [{}, { down: true }, { press: true, jump: true }]) {
+        Object.assign(m, { left: 3, u: 0 });
+        const face = dir > 0 ? SEA.wall.x0 : SEA.wall.x1;
+        swimTo(r, face - dir * 120, y);
+        for (let k = 0; k < 90 && m.left === 3; k++) {
+          m.u = 0; // (never let him through a scoop: the wall alone)
+          r.frame({ right: dir > 0, left: dir < 0, ...pad });
+          assert.ok(r.p.y <= 641 || (r.p.x - face) * dir < 1, `${s}: swum ${Math.round((r.p.x - face) * dir)} px in, from y ${y}`);
+        }
+      }
+      // carried at it hard, in the air and in the water (a current, a dash)
+      for (const vx of [600, 1200, 1800]) for (const dir of [1, -1] as const) for (const y of [1000, 1090]) {
+        Object.assign(m, { left: 3, u: 0 });
+        const face = dir > 0 ? SEA.wall.x0 : SEA.wall.x1;
+        swimTo(r, face - dir * 160, y);
+        for (let k = 0; k < 12; k++) { m.u = 0; r.p.vx = dir * vx; r.frame({ right: dir > 0, left: dir < 0 }); assert.ok(r.p.y <= 641 || (r.p.x - face) * dir < 1, `${s}: carried in at ${vx}`); }
+      }
+      // and dug: he holds his height at it, three scoops, open, and he is through
+      Object.assign(m, { left: 3, u: 0 });
+      swimTo(r, SEA.wall.x0 - 90, 1060);
+      let n = 0, t0 = -1;
+      while (m.left > 0 && n++ < 200) { r.frame({ right: true }); if (m.push && t0 < 0) t0 = n; if (t0 >= 0) assert.ok(r.p.y > 1000 && r.p.y < 1112, `held at ${Math.round(r.p.y)}`); }
+      const secs = (n - t0) / 30, each = s === 'easy' ? DIG.easy : DIG.each;
+      assert.ok(m.left === 0 && m.plat.broken && secs < each * 3 + 1.1, `${s}: ${secs.toFixed(1)} s`);
+      assert.ok(eng(r).moments.includes(mudOpen('sea')) && eng(r).moments.includes(mudDigging('sea')), 'the same moments');
+      for (let i = 0; i < 90 && r.p.x < SEA.wall.x1 + 60; i++) r.frame({ right: true, down: true });
+      assert.ok(r.p.x > SEA.wall.x1 + 40, 'through');
+    }, seaToy());
+    onToy(() => {
+      const r = new RealPlay(SOFT_MUD_TOY, 1); r.safe = false;
+      const m = mud(r, 'sea');
+      swimTo(r, SEA.wall.x0 - 90, 1060);
+      let most = 0, bubbles = 0;
+      for (let i = 0; i < 300; i++) { r.frame({ right: true }); most = Math.max(most, m.push ? m.u : 0); bubbles += (r.e as unknown as { pieces: Array<{ kind: string; drops?: Array<{ up: boolean }> }> }).pieces.find((q) => q.kind === 'mud')!.drops!.some((d) => d.up) ? 1 : 0; }
+      assert.ok(m.left === 3 && !m.plat.broken && most > 0.6 && bubbles > 100, `ten seconds: ${m.left} lumps, it gave ${most.toFixed(2)}, ${bubbles}`);
+    }, seaToy({ stays: true }));
   }
 });
