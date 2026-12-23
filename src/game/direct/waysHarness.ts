@@ -41,8 +41,8 @@ export const WAYS_ROW: WaysRow = {
   dark: { x0: x(340), x1: x(640), y0: y(1300), y1: y(480) },
 };
 
-/** the wind a third stronger on Normal (the lead, 6:01 PM) */
-export const waysRow = (s: Setting): WaysRow => (s === 'easy' ? WAYS_ROW : { ...WAYS_ROW, winds: WAYS_ROW.winds!.map((w) => ({ ...w, speed: 60 })) });
+/** the row a setting plays (the lead, 12-23). Easy: the sill at the second spot is plain stone, so that whoever lands there and thinks first may; Normal: it is the cracked tile, and the wind blows a third stronger */
+export const waysRow = (s: Setting): WaysRow => (s === 'easy' ? { ...WAYS_ROW, cracks: [] } : { ...WAYS_ROW, winds: WAYS_ROW.winds!.map((w) => ({ ...w, speed: 60 })) });
 
 export function waysToyLayout(s: Setting): DirectLayout {
   const style = 'moss_stone' as const, box = (a: number, b: number, top: number, thin?: number): Floor => ({ x0: x(a), x1: x(b), y: top, style, ...(thin ? { thin } : {}) });
@@ -59,7 +59,7 @@ export function waysToyLayout(s: Setting): DirectLayout {
         // (a pole up the outer side, and one at the end of the top ledge: two hops with the thumb held carried him clean over a ledge and off it)
         wall(-14, 0, 216, 720), wall(86, 100, 936, 1200),
         // outside: the first ledge (over the gap from it the tile with the second spot), the second ledge, the last one
-        ledge(0, 150, 240), ledge(0, 150, 480), ledge(100, 225, 960),
+        ledge(0, 150, 240), ledge(0, 150, 480), ledge(100, 225, 960), ...(s === 'easy' ? [ledge(212, 300, 240)] : []),
         // inside, round his lift: floors at 240 and 480; then Pokey's landings and the sill with the last spot
         ledge(340, 460, 240), ledge(560, 640, 240), ledge(340, 460, 480), ledge(560, 640, 480), ledge(500, 640, 720), ledge(340, 390, 720), ledge(480, 640, 960),
       ],

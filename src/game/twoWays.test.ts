@@ -121,10 +121,13 @@ test('the spot over the tile: a knock from it counts though the tile goes; it is
 });
 
 test('he is up at most 2.7 s after a tread, both settings; off the face in the wind only when it was held for the whole breath', () => {
+  let seen = 0;
   for (const easy of [false, true]) {
     const p = play(ROW, easy);
     p.tread(0); p.run(5, { x: x(100), y: y(0) });
     const up = p.at('there', 'in1') - p.at('tread', 'one');
+    // (what he sees and what happens end together: the face's eyes are open as his floor goes)
+    { const l = play(ROW, easy); l.tread(0); while (l.s.doing === 'waits') { l.run(DT, { x: x(100), y: y(0) }); if (l.s.doing === 'waits') seen = l.s.treads[0].eyes; } assert.ok(seen > 0.9 && seen <= 1, `${seen}`); }
     assert.ok(up > breathNow(false) && up < WAYS.up + 0.1, `${easy ? 'Easy' : 'Normal'}: ${up.toFixed(2)} s`);
     assert.equal(floorGoes(ROW, 1, easy), breathNow(easy));
   }
@@ -147,6 +150,20 @@ test('the wind: a third stronger on Normal; it bends him as soon as he is in it,
     assert.equal(w.bent, 0);
   });
   for (const easy of [false, true]) onTower(easy, () => assert.equal(pieceOf(new RealPlay(WAYS_TOY, 1)).rows[0].winds![0].speed, easy ? e : n, 'the stage has its own setting\'s wind'));
+});
+
+test('on Easy the sill at the second spot is plain stone: he may stand there as long as he likes and then knock; on Normal it is the tile, and goes', () => {
+  for (const easy of [false, true]) onTower(easy, () => {
+    const sim = new RealPlay(WAYS_TOY, 1), w = pieceOf(sim);
+    sim.frame({});
+    Object.assign(w.runs[0], { at: 'in1', x: x(510), y: y(240) }); w.runs[0].liftY[0] = y(240); w.runs[0].treads[0].done = true;
+    sim.stand(x(262), y(240)); for (let k = 0; k < 150; k++) sim.frame({});
+    assert.equal(Math.abs(sim.p.y - y(240)) < 3, easy, `${easy ? 'Easy' : 'Normal'}: he is at h ${Math.round(TOWER.foot - sim.p.y)} after 5 s`);
+    if (!easy) return;
+    for (let k = 0; k < 15; k++) sim.frame({ right: true });
+    for (let k = 0; k < 90; k++) sim.frame({});
+    assert.ok(stoneHolds(w.runs[0], 1), 'he knocked from it, and the stone is out');
+  });
 });
 
 test('both up: only the two of them side by side, for a breath', () => {
