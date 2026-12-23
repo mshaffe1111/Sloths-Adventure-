@@ -6,8 +6,8 @@
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import type { Platform } from '../types.ts';
 import { sound } from '../audio.ts';
-import { FACE, GATE, breathNow, faceLook, stoneLook, newFaceRun, stepFace, drowse, type FaceEvent, type FaceLaid, type FaceRun } from '../faceStone.ts';
-import { drawDust, drawFaceStone, drawGate, drawGroove, drawOwnGroove } from '../faceArt.ts';
+import { FACE, GATE, breathNow, faceLook, stoneLook, shineHead, newFaceRun, stepFace, drowse, type FaceEvent, type FaceLaid, type FaceRun } from '../faceStone.ts';
+import { drawDust, drawFaceStone, drawGate, drawGroove, drawOwnGroove, drawShine } from '../faceArt.ts';
 import { liftOver } from '../puzzlePlay.ts';
 
 /** half his body, as the walls hold him (engine.ts): a stone coming up beside him moves him aside, never through him */
@@ -114,6 +114,8 @@ export class FacePiece implements StagePiece {
       if (!a || !s || Math.max(a.x + a.width, s.x + s.width) < x0 || Math.min(a.x, s.x) > x1) return;
       const look = faceLook(r), his = this.his;
       his.x = host.player.x; his.y = host.player.y - 50;
+      const lit = shineHead(l, r);
+      if (lit !== null) drawShine(ctx, s.x, s.width, lit, s.y);
       drawGroove(ctx, l.groove, look.light);
       if (!l.gate && (r.phase === 'move' || (r.phase === 'back' && r.up < l.rise))) drawDust(ctx, s.x, s.width, l.baseY, r.t);
       if (a !== s && !a.broken) drawFaceStone(ctx, a.x, a.y, a.width, a.y + (a.type === 'fragile' ? a.height : FACE.h), look, his);

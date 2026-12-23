@@ -79,6 +79,8 @@ export interface FaceRow {
   up?: number;
   /** (DIRECT-58, 7-6's last floor, to try) it BENDS AWAY under him this long after his first foot on it (s), and is whole again at a put-back: a finger, no place to wait */
   bends?: number;
+  /** (the same, to try) its answer SHINES ahead of itself: a light climbs from y `from` to y `to` over the answer's width while the stone's top climbs to y `out` */
+  shines?: { from: number; to: number; out: number };
   /** how far the answering stone rises (px) */
   rise: number;
   /** how fast it rises and sinks (px/s), where he has to step from one moving stone to another (FACE.speed) */
@@ -104,6 +106,8 @@ export interface FaceLaid {
   speed?: number;
   /** a gate, this tall, open this long (s) before it sags */
   gate?: { h: number; rest: number };
+  /** the light ahead of it (FaceRow.shines) */
+  shines?: { from: number; to: number; out: number };
   /** it sleeps till this row (its index in the stage's faces) hears him */
   after?: number;
   /** the groove the light runs along, from the asking stone to the answering one; empty when they are one stone (the light runs round
@@ -178,6 +182,14 @@ export function stepFace(l: Pick<FaceLaid, 'rise' | 'speed' | 'gate'>, r: FaceRu
   return ev;
 }
 
+/** where the head of the light ahead of a rising stone is (y), or null: none (not on its way, or its top is past it) */
+export function shineHead(l: Pick<FaceLaid, 'baseY' | 'shines'>, r: Pick<FaceRun, 'phase' | 'up'>): number | null {
+  const s = l.shines;
+  if (!s || r.phase !== 'move') return null;
+  const y = s.from + (s.to - s.from) * Math.min(1, r.up / (l.baseY - s.out));
+  return l.baseY - r.up > y ? y : null;
+}
+
 /** how a face looks now: its lids (0 shut, a line; 1 a round hole), how far brow and cheeks swell (0..1), how hard it strains (0..1),
  *  how much it starts at hearing him (0..1), and how far the light has run along the groove (0..1) */
 export interface FaceLook { open: number; swell: number; strain: number; start: number; light: number }
@@ -241,7 +253,7 @@ export function layFace<P>(f: FaceRow, put: (p: { x: number; y: number; width: n
   }
   const dir = a.x > f.x ? 1 : -1, y = Math.max(f.floor, a.floor) + FACE.groove;
   return {
-    ask, stone: stone(a.x, a.floor, a.w ?? FACE.w), baseY: a.floor, rise: f.rise, ...(f.speed ? { speed: f.speed } : {}), ...(after !== undefined ? { after } : {}),
+    ask, stone: stone(a.x, a.floor, a.w ?? FACE.w), baseY: a.floor, rise: f.rise, ...(f.speed ? { speed: f.speed } : {}), ...(f.shines ? { shines: { ...f.shines } } : {}), ...(after !== undefined ? { after } : {}),
     groove: f.groove ? f.groove.map((q) => ({ ...q })) : [{ x: f.x + (dir * w) / 2, y }, { x: a.x - (dir * (a.w ?? FACE.w)) / 2, y }],
   };
 }
