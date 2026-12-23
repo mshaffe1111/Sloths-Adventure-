@@ -1,6 +1,6 @@
 # DIRECT-56: 5-6 "No Tea, Thank You"
 
-**STATE:** looked at again on the built page, cured, and ACCEPTED by the lead (12-22, every before/after pair opened at full size). Game code: 914fb71305e47504a539d73c4c86148108b5d0ac, on J7 50bc1c35a.
+**STATE:** looked at again on the built page, cured, and ACCEPTED by the lead (12-22, every before/after pair opened at full size). Game code: 2460f119b6c0ecaca683f597cb143033a30d7d36, on J7 50bc1c35a.
 **EXACT NEXT STEP:** none in this lane; ENG-W5JOIN takes that hash, and the whole unit suite runs once on the join.
 
 ## LOOK AGAIN, the night of 12-22 (the pairs: look-again/pairs/)
@@ -13,27 +13,35 @@
 4. **The flower did not say "thirsty", and three waits were dull.** It droops from a cup of dry earth; two pours on every setting, each lifting it, the second opening it. An adult spends 7 to 10 s there (was 11 to 14).
 5. **The second flower asked the same as the first.** Now two butlers with hot tea, by turns.
 6. The tea is one smooth stream with a soft splash, and falls on into the mist where nothing is under it. Lanterns lead down the steps to the door.
-7. My own fault on the way: the limb used the title's leaf, and artUse's falling-leaves test went red. Another leaf; the test is untouched.
+7. **Two of the level's lines were never seen** (page plays, 4 of 4): J6's rule puts a thing's first lesson before every other card, so the cup butler's lesson cut "I am.", which came back and held the next two off.
+   My own still of 11:35 PM showed the start of it and I read past it. "I am." no longer comes back; "Tea, sir? It is always warm." is said by the butler who pours, over the second table, where every player stands
+   and waits, and "It smells lovely." answers him.
+8. **The first tea that burns is taught before it can** (the lead's words): "Steaming tea burns! Wait under the table.", by the flag before 6e, both settings. The level test goes red if an amber pour ever stands before it.
+9. The thirsty flower's cup: pale cracked earth, then full and shining. It had looked like a cup full of tea.
+10. My own fault on the way: the limb used the title's leaf, and artUse's falling-leaves test went red. Another leaf; the test is untouched.
 
 ### Left, worst first
 1. **The first drawer reads as a small crate** with its ribbon loose. A stand-in picture; not cured.
 2. **"Touch the door!" stands at the screen's edge before the door is in view**, upright. The engine's line on every stage (sanctuaryDoor.ts:98): named to ENG-W5D, as the lead said.
 3. **A speech card can cover a butler's head or his tea.** ENG-W5D's (df3418c8e on his branch, not in this hash; REPORTED).
-4. On a save that has read nothing, "I am." carries the "Tap here when you've read it" line under it, which blunts the joke.
-5. Child Normal seed 10 (fake input) is put past at the first dip: the one miss of 720.
+4. "Sorry! Not sorry. Sorry!" shows twice: the trolley's lesson cuts it, and it comes back during the ride. Harmless, and the same field that cured "I am." would end it; seen after the last proof, so not touched.
+5. On a save that has read nothing, "I am." carries the "Tap here when you've read it" line under it, which blunts the joke.
+6. The bots, the frame time and the built page start to door were run before the line changes and the new cup (no place, petal, pour or floor has changed since).
+7. Child Normal seed 10 (fake input) is put past at the first dip: the one miss of 720.
 
 ### Checks tonight
 | check | on | result |
 |---|---|---|
 | built page, start to door, upright and sideways | adult seed 2 on 0e9ee0738; kid seed 1 on 0c2350c40 | door reached in all four; adult 212.5 s, 2 hearts lost; kid 206.6 s, 3 hearts lost |
-| tsc, art tests, level, rude pieces (62), w5Rude (39) | 914fb7130 | PASS |
-| generality, registry --stage 5-6, petals | 2dca07d41 | PASS (only two leaf names changed since) |
+| tsc, generality, registry --stage 5-6; level, rude pieces, own rows, dot lines, wayside, artUse (123) | 2460f119b | PASS |
+| art/ tests; wording tests (172) | 914fb7130; 6aa77900d | PASS |
+| petals | 2dca07d41 | PASS (no petal changed since) |
 | castBots 1-40, fake and touch, both settings | 2dca07d41 | 719 of 720 unaided (712 before), none under 2:00 (quickest 170.4 s) |
 | tries lost by touch, seeds 1-12 | 2dca07d41 | Normal: kid 4 (3 to 7), adult 1.5 (0 to 3). Easy: 0 and 0. Crux at 86% |
 | frame time against 4-3, tools/perf/pairwalk.mjs (bar 1.2) | 0e9ee0738 | middle frame 0.73 upright, 0.73 sideways; p95 0.58 and 0.74. PASS |
 | stageQuality | 2dca07d41 | **2 red of 25, the same two on plain J7:** 5-9's length, and the flower-row sample (125, needs over 150: hand-made levels are left out of it) |
-| lock against J7 | 914fb7130 | still running at 11:55 PM ET |
-| lines on the page, a save that knows the moves, four plays | 914fb7130 | still running at 11:55 PM ET |
+| lock against J7, 3,264 builds | 914fb7130 | only 5-6 moved. PASS (not run again: only lines and two drawings changed since) |
+| lines on the page, a save that knows the moves, four plays | 2460f119b with ENG-W5D's df3418c8e merged in | all 13 lines and the steam line shown whole and in order in all four. The tool prints LATE on one, "He pours wherever you are": it is a hint timed to come after 8 s in place, and it comes while he stands at the flower |
 | drawcheck, the whole unit suite | not run tonight | the join |
 
 Everything below is the afternoon's report, on df8ff231, as it was accepted for release B.
@@ -83,6 +91,8 @@ child Easy 1, who leaned on the wall past the open flower till time ran out: the
 - A square hole shows at the foot of some steps (ENG-STEPFOOT's).
 
 ## Learned
+- After a join, read the page's cards in order, not only whether each is there: a card that comes back ("+1", "again") is holding another off.
+- A butler's line needs a butler on the screen when its turn comes: lay it where players stand and wait, and read that place off a play's log.
 - Prove "he cannot get past" from every place he can stand, the tops of things included, not from the floor alone.
 - Before using a leaf or a picture in a new drawing, grep the tests for its name: one may be counting on nobody else drawing it.
 - A gap just past a single jump (165 px and 20 up) looks like one and is not: every adult fell once. Make it plainly a double (180 or more).
