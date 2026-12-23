@@ -12,7 +12,8 @@ import { drawHeroSloth } from '../vectorArt.ts';
 import { GRAY_ANKLE, GRAY_HOLD, GRAY_UNDER, graySwum, MUD, mudStart, mudStep, OPEN_FEEL, poolOf, swimView, type OpenWaterRow } from '../openWater.ts';
 import { drawFx } from '../bossFx.ts';
 import { skyHour } from '../skyHours.ts';
-import { drawBankToes, drawClearBed, drawClearBody, drawClearEnds, drawSand, drawClearFront, drawClearBehind, drawGray, drawCones, drawDeep, drawGrayBody, drawMud, drawMudEnds, drawPatchTop, snapWater, letMirrorGo, warmRow, stamp, warmOpenWater, type Bed, type LampOn, type Stand } from '../openWaterArt.ts';
+import { UNDER_BANK as WATER_UNDER, WATER_FRAMES, drawBankToes, drawClearBed, drawClearBody, drawClearEnds, drawSand, drawClearFront, drawClearBehind, drawGray, drawCones, drawDeep, drawGrayBody, drawMud, drawMudEnds, drawPatchTop, snapWater, letMirrorGo, warmRow, stamp, warmOpenWater, type Bed, type LampOn, type Stand } from '../openWaterArt.ts';
+import type { WaterCover } from '../protoArt.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import { bankOpen, groundBanks, protoArtReady } from '../protoArt.ts';
 import { depthAt, SWIM, type CalmPool } from '../swim.ts';
@@ -528,6 +529,14 @@ export class OpenWaterPiece implements StagePiece {
     let at: OpenWaterRow | undefined;
     for (const q of this.rows) if (x > q.x0 && x < q.x1 && q.y < y && !(at && at.y <= q.y)) at = q;
     return at;
+  }
+  /** every water whose body is one solid picture from bank to bank: clear, or gray with no light in it. (2 px under its top: that row is only half its own) */
+  covers(host: PieceHost, out: WaterCover[]) {
+    const v = this.view(host);
+    this.rows.forEach((r, i) => {
+      if (this.swims[i] || r.x1 < v.x0 || r.x0 > v.x1 || r.y > v.y1) return;
+      out.push({ x0: r.x0 - WATER_UNDER, x1: r.x1 + WATER_UNDER, top: r.y + 2, foot: r.kind === 'gray' ? Infinity : r.y + Math.min(r.bed + 20 - r.y, WATER_FRAMES.clearBody.h) });
+    });
   }
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     this.drawRows(ctx, layer, host);

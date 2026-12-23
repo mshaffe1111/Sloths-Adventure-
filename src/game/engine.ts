@@ -91,6 +91,7 @@ import { revealSet, setBackdropStage } from './paintedBackdrops.ts';
 import { stageBackdropStem } from './stageBackdrops.ts'; // (ENG-W6A)
 import type { NeighboursPiece } from './pieces/neighboursPiece.ts'; // (ENG-W6HERD)
 import { setSkyHour, skyHour } from './skyHours.ts'; // (ENG-W6A)
+import type { WaterCover } from './protoArt.ts';
 import { drawDarkTops } from './darkTops.ts'; // (ENG-LIGHT)
 import { lightBackdrop, MOOD_LOOK } from './w5LightLook.ts'; // (ENG-LIGHT)
 import { lightByOf, lightStem } from './w5LightRow.ts';
@@ -9495,6 +9496,13 @@ export class GameEngine {
   /** ENG-SWIM: the view's y of the ground or the water at a view x (scenery.ts setWeatherFloor; made once, never a closure a frame) */
   private readonly openAirTop = (x: number): number => (this.nightPiece ? -Infinity : this.openW ? this.openW.airTop(this.camera.x + x) - this.camera.y : Infinity);
   /** ENG-W6LIGHTS: the stage's fireflies are its own (pieces/firefliesPiece.ts): none of the weather's float about among them */
+  /** what the pieces paint over the backdrop, whole and solid (StagePiece.covers), this frame */
+  private solidWater(): WaterCover[] {
+    this.waterCovers.length = 0;
+    for (const q of this.pieces) q.covers?.(this.pieceHost, this.waterCovers);
+    return this.waterCovers;
+  }
+  private readonly waterCovers: WaterCover[] = [];
   private readonly litAt = (x: number, y: number): number => this.lightAt(x, y);
   private get nightPiece(): boolean { return this.pieces.some((q) => q.veilLook?.fireflies === false); }
   /** ENG-SWIM: the stage's open water (openWater.ts, its running piece), or none */
@@ -10108,7 +10116,7 @@ export class GameEngine {
       //  snap given as slack (the world moves against the view by under a device pixel). Not while the view shakes: the ground's squares
       //  are drawn for the view unshaken (drawGroundChunks), so a shaken frame shows the backdrop in a strip at its edge, 4-5 x 11210)
       const still = shakeX === 0 && shakeY === 0;
-      setBackdropStop(still && this.paintKit && protoArtReady() ? groundCoverTop(this.platforms, this.camera.x - 2, this.camera.x + vw + 2) - this.camera.y + 1 : Infinity);
+      setBackdropStop(still && this.paintKit && protoArtReady() ? groundCoverTop(this.platforms, this.camera.x - 2, this.camera.x + vw + 2, this.solidWater(), this.camera.y + vh + 2) - this.camera.y + 1 : Infinity);
       // (ENG-LIGHT: the backdrops the light is between, by his x)
       const lit = this.w5?.lightView;
       if (lit) {

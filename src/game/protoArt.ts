@@ -2422,10 +2422,29 @@ function coverBuild(platforms: readonly Platform[]) {
   }
   coverSpan = Float64Array.from(rows);
 }
-export function groundCoverTop(platforms: readonly Platform[], x0: number, x1: number): number {
+/** (ENG-LIGHT) SOLID WATER covers as soil does: a water's painted body is drawn over the backdrop from its top to `foot`, solid (openWaterPiece.ts covers). Between two banks
+ *  their soil and its water together hide all of it: a third of an upright view in World 6, drawn in full and then covered. World px, live: a tide moves its top */
+export interface WaterCover { x0: number; x1: number; top: number; foot: number }
+/** how far down the view, x0..x1, soil and water together hide everything: soil spans in threes (x0, x1, top), `n` of them; Infinity: somewhere they do not */
+export function coverLow(soil: ArrayLike<number>, n: number, gone: (i: number) => boolean, water: readonly WaterCover[], x0: number, x1: number, y1: number): number {
+  const at = (x: number): number => {
+    let best = Infinity, top = Infinity;
+    for (let i = 0; i < n; i++) if (!gone(i) && soil[i * 3] <= x && soil[i * 3 + 1] > x && soil[i * 3 + 2] < best) best = soil[i * 3 + 2];
+    // (water whose picture ends over the view's foot counts only where soil lies under it by then)
+    for (const w of water) if (w.x0 <= x && w.x1 > x && w.top < top && (w.foot >= y1 || w.foot >= best)) top = w.top;
+    return Math.min(best, top);
+  };
+  // (it changes only where a span starts or ends)
+  let low = at(x0);
+  for (let i = 0; i < n * 3 && low < Infinity; i++) if (i % 3 < 2 && soil[i] >= x0 && soil[i] < x1) low = Math.max(low, at(soil[i]));
+  for (const w of water) if (low < Infinity) for (const x of [w.x0, w.x1]) if (x >= x0 && x < x1) low = Math.max(low, at(x));
+  return low;
+}
+export function groundCoverTop(platforms: readonly Platform[], x0: number, x1: number, water: readonly WaterCover[] = [], y1 = Infinity): number {
   if (!protoArtReady() || !warmGround(kitWorld)) return Infinity;
   if (platforms !== coverFor || platforms.length !== coverLen) coverBuild(platforms);
   const n = coverBanks.length, S = coverSpan;
+  if (water.length) return coverLow(S, n, (i) => !!coverBanks[i].broken, water, x0, x1, y1);
   // (the cover at x: the highest top of a counted bank over x; the row is the lowest of those across [x0, x1]. It changes only where a
   //  span starts or ends, so it is read at x0 and at each span's ends inside [x0, x1])
   let worst = -Infinity;
