@@ -272,6 +272,27 @@ test('a jump at his own deep edge is a jump whenever it comes: just before the e
   }
 });
 
+test('he leapt at the far wall, so he grips it, thumb or no thumb; a thumb the other way, or down, takes that back; a jump off the floor, or a drop, grips nothing by itself', () => {
+  for (const setting of ['normal', 'easy'] as const) for (const [then, grips] of [['nothing', true], ['right', true], ['left', false], ['down', false]] as const) {
+    const { sim, W, H } = set(setting), g = (W.run!.game as unknown as { game: DigGame }).game, hold = () => (sim.e as unknown as { dugHold: { d: number; turn?: unknown } | null }).dugHold, far = DUG_ROW.x0 + 4 * BAY.w;
+    g.squares.splice(0, g.squares.length, ...[1, 2, 3, 4, 5, 6].map((y) => ({ x: 3, y })), ...[4, 5, 6, 7].map((x) => ({ x, y: 6 })));
+    for (let i = 0; i < 300 && H.mode !== 'open'; i++) sim.frame({});
+    sim.useRealInput(); sim.frame({});
+    for (let i = 0; i < 90 && (!hold() || hold()!.turn); i++) sim.frame({ right: true });
+    for (let i = 0; i < 12; i++) sim.frame({}); // (he hangs)
+    sim.frame({ press: true, jump: true });
+    // (the other thumbs: one touch, just before he is there)
+    let got = false, said = false;
+    for (let i = 0; i < 60 && !got && !sim.p.grounded; i++) { const by: boolean = then === 'right' || (then !== 'nothing' && !said && far - sim.p.x < 70); said ||= by; sim.frame(by ? { [then]: true } : {}); got = hold()?.d === 1 && Math.abs(sim.p.x - far) < 60; }
+    assert.equal(got, grips, `${setting}, then ${then}: x ${Math.round(sim.p.x - far)}, y ${Math.round(sim.p.y - DUG_ROW.y)}`);
+    if (then === 'nothing') { for (let i = 0; i < 60; i++) sim.frame({}); assert.ok(hold(), 'and hangs there'); }
+  }
+  // (from the floor, no thumb after: he flies past it as ever)
+  const { sim, H } = set('normal');
+  for (let i = 0; i < 300 && H.mode !== 'open'; i++) sim.frame({});
+  assert.equal((sim.e as unknown as { dugLeap: number }).dugLeap, 0);
+});
+
 test('he rides it down: a floor with his own tunnel over it and under it is cracked, goes a breath after his tread, sets him down on the next row whole, and is there again when he is put back; the deep one has none', () => {
   let rides = 0;
   for (const [kind, seed] of [['dig', 1], ['dig', 4], ['dig-second', 1], ['dig-second', 2]] as const) {
