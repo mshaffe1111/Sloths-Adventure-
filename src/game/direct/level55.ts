@@ -254,10 +254,11 @@ export function build55(s: Setting): DirectLayout {
     steam: [{ x: X.two, floor: Y.islet + 168, top: Y.mid - 168, ...breathes(easy, CRUX, 3.8) }], petals: ride(X.two, Y.mid - 168),
   });
   // 7d TWO FULL LEAPS IN A ROW, and between them a BREAKING BOUGH that will not hold long enough to stand and think (the lead, 12-23): 240 px of it, a run
-  //   of 0.9 s from its near end, and it holds 1.4: whoever lands and goes is always off it in time, whoever stops half a second too long goes down
-  //   with it. (It was 390 px and 1.1 s for an hour: a run of 1.3 s from its near end, so whoever landed there fell whatever he did.) The first leap
+  //   of 0.9 s from its near end, and it holds 1.9: whoever lands, looks and goes is always off it in time, whoever stops a second goes down with it (it was
+  //   1.4: upright the far wood comes into view 0.4 s after he lands, and there was no time to look. READ-2, 12-23). Dot's flight starts from its middle, so
+  //   it starts wherever on it he lands. (It was 390 px and 1.1 s for an hour: a run of 1.3 s from its near end, so whoever landed there fell whatever he did.) The first leap
   //   lands level with him, the second 40 lower; each lip and its landing in one upright view. Easy: the boughs reach out to him, and hold
-  const LEAP = 440, W = 240, HOLD = 1.4, edge = m + 210, mid = edge + LEAP, far2 = mid + W + LEAP, drop = Y.mid + 40;
+  const LEAP = 440, W = 240, HOLD = 1.9, edge = m + 210, mid = edge + LEAP, far2 = mid + W + LEAP, drop = Y.mid + 40;
   // 7e THE LAST DARE (the lead's yes, 12-22 2:43 PM): a fourth golden post right after the crux. Kept, he rests here; picked, his rest is back before
   //   the crux, and this orchid has no bare post left to go to: he carries it out of the level. Dot shows him the way without a word. Then two
   //   flights in a row again, with a twist: what catches him between them is a pot's breath. Off its top he is down on a breaking bough (as long as
@@ -269,7 +270,7 @@ export function build55(s: Setting): DirectLayout {
   const G = 150, HOME = 436, last = z + G + HOME;
   beat('7d the two leaps', edge, E, {
     // (Dot flies each leap ahead of him, no word: upright a whole leap is wider than the view, and it opens as far as she goes)
-    shows: [{ x: edge - 24, floor: Y.mid, to: { x: mid + 60, floor: Y.mid } }, { x: mid + 80, floor: Y.mid, to: { x: far2 + 40, floor: drop } }],
+    shows: [{ x: edge - 24, floor: Y.mid, to: { x: mid + 60, floor: Y.mid } }, { x: mid + 120, floor: Y.mid, to: { x: far2 + 40, floor: drop } }],
     floors: [{ ...bough(mid - more(250), mid + W, Y.mid), ...(easy ? {} : { crumble: true as const, crumbleAfter: HOLD }) }, bough(far2 - more(250), E, drop)], posts: [at(P, drop)],
     petals: [...leapLine(edge, Y.mid, LEAP, 0), ...leapLine(mid + W, Y.mid, LEAP, 40)],
   });
