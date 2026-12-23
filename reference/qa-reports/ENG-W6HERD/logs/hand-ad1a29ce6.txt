@@ -1,0 +1,48 @@
+the herd: manatee, calf, manatee, bank, normal: sure     about  0 in 100 miss (0 of 300); 5.7 s each
+the herd: manatee, calf, manatee, bank, normal: ordinary about  0 in 100 miss (0 of 300); 5.9 s each
+the herd: manatee, calf, manatee, bank, normal: child    about  4 in 100 miss (11 of 300: 11 fall); where: leap 4 11; 6.0 s each
+the herd: manatee, calf, manatee, bank, easy: sure     about  0 in 100 miss (0 of 300); 5.7 s each
+the herd: manatee, calf, manatee, bank, easy: ordinary about  0 in 100 miss (0 of 300); 5.9 s each
+the herd: manatee, calf, manatee, bank, easy: child    about  1 in 100 miss (4 of 300: 4 fall); where: leap 4 4; 5.9 s each
+a calf that drifts, normal: sure     about  0 in 100 miss (0 of 300); 3.2 s each
+a calf that drifts, normal: ordinary about  0 in 100 miss (1 of 300: 1 fall); where: leap 1 1; 3.3 s each
+a calf that drifts, normal: child    about  4 in 100 miss (13 of 300: 13 fall); where: leap 1 8, leap 2 5; 3.1 s each
+a calf that drifts, easy: sure     about  0 in 100 miss (0 of 300); 3.1 s each
+a calf that drifts, easy: ordinary about  0 in 100 miss (0 of 300); 3.0 s each
+a calf that drifts, easy: child    about  0 in 100 miss (0 of 300); 3.0 s each
+the gray of the toy: turtle, caiman, manatee, heron, normal: sure     about  0 in 100 miss (0 of 300); 4.6 s each
+the gray of the toy: turtle, caiman, manatee, heron, normal: ordinary about  0 in 100 miss (0 of 300); 4.9 s each
+the gray of the toy: turtle, caiman, manatee, heron, normal: child    about  0 in 100 miss (0 of 300); 5.2 s each
+the gray of the toy: turtle, caiman, manatee, heron, easy: sure     about  0 in 100 miss (0 of 300); 4.2 s each
+the gray of the toy: turtle, caiman, manatee, heron, easy: ordinary about  0 in 100 miss (0 of 300); 4.6 s each
+the gray of the toy: turtle, caiman, manatee, heron, easy: child    about  0 in 100 miss (0 of 300); 5.1 s each
+a turtle that holds 3 s, normal: sure     about  0 in 100 miss (0 of 300); 1.8 s each
+a turtle that holds 3 s, normal: ordinary about  0 in 100 miss (0 of 300); 2.1 s each
+a turtle that holds 3 s, normal: child    about  0 in 100 miss (0 of 300); 2.4 s each
+a turtle that holds 3 s, easy: sure     about  0 in 100 miss (0 of 300); 1.8 s each
+a turtle that holds 3 s, easy: ordinary about  0 in 100 miss (0 of 300); 2.1 s each
+a turtle that holds 3 s, easy: child    about  0 in 100 miss (0 of 300); 2.5 s each
+a caiman yawning toward him, normal: sure     about  0 in 100 miss (0 of 300); 3.6 s each
+a caiman yawning toward him, normal: ordinary about  0 in 100 miss (0 of 300); 3.7 s each
+a caiman yawning toward him, normal: child    about  0 in 100 miss (0 of 300); 3.8 s each
+a caiman yawning toward him, easy: sure     about  0 in 100 miss (0 of 300); 3.3 s each
+a caiman yawning toward him, easy: ordinary about  0 in 100 miss (0 of 300); 3.5 s each
+a caiman yawning toward him, easy: child    about  0 in 100 miss (0 of 300); 3.6 s each
+the herd: manatee, manatee, turtle, manatee, bank, normal: sure     about  0 in 100 miss (0 of 300); 6.6 s each
+the herd: manatee, manatee, turtle, manatee, bank, normal: ordinary about  0 in 100 miss (0 of 300); 6.4 s each
+the herd: manatee, manatee, turtle, manatee, bank, normal: child    about  0 in 100 miss (0 of 300); 6.6 s each
+the herd: manatee, manatee, turtle, manatee, bank, easy: sure     about  0 in 100 miss (0 of 300); 6.2 s each
+the herd: manatee, manatee, turtle, manatee, bank, easy: ordinary about  0 in 100 miss (0 of 300); 6.0 s each
+the herd: manatee, manatee, turtle, manatee, bank, easy: child    about  0 in 100 miss (0 of 300); 6.4 s each
+a caiman yawning the way on, normal: sure     about  0 in 100 miss (0 of 300); 2.7 s each
+a caiman yawning the way on, normal: ordinary about  0 in 100 miss (0 of 300); 2.8 s each
+a caiman yawning the way on, normal: child    about  0 in 100 miss (0 of 300); 2.8 s each
+a caiman yawning the way on, easy: sure     about  0 in 100 miss (0 of 300); 2.4 s each
+a caiman yawning the way on, easy: ordinary about  0 in 100 miss (0 of 300); 2.6 s each
+a caiman yawning the way on, easy: child    about  0 in 100 miss (0 of 300); 2.7 s each
+wide: 104 px apart, 3 s each, the calf 2.4, normal: sure     about  0 in 100 miss (0 of 300); 6.8 s each
+wide: 104 px apart, 3 s each, the calf 2.4, normal: ordinary about  0 in 100 miss (0 of 300); 7.1 s each
+wide: 104 px apart, 3 s each, the calf 2.4, normal: child    about  1 in 100 miss (3 of 300: 3 fall); where: leap 4 3; 6.9 s each
+wide: 104 px apart, 3 s each, the calf 2.4, easy: sure     about  0 in 100 miss (0 of 300); 6.8 s each
+wide: 104 px apart, 3 s each, the calf 2.4, easy: ordinary about  0 in 100 miss (0 of 300); 6.6 s each
+wide: 104 px apart, 3 s each, the calf 2.4, easy: child    about  0 in 100 miss (1 of 300: 1 fall); where: leap 4 1; 6.5 s each
