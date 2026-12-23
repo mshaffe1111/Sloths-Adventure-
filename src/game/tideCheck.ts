@@ -8,6 +8,7 @@
  *               One place where he does not, and the level is red, whatever way there was before the water came
  *   the rest    a flag or a pickup is right when one of the walks comes to it; anything else wrong in any of them is wrong
  *
+ * A chain of buckets a wheel has set going is a way up from then on, and never down.
  * A raft that rises in a tank (tank.ts) is walked the same way: it waits for a wheel, and is a lift from then on.
  * The two walks are as sharp as the check is (levelCheck.ts); what he meets in the water, its gray and its rooms are tideFaults' (tide.ts)
  */
@@ -17,7 +18,9 @@ import { DECK, isDeck, swimView, type OpenWaterRow } from './openWater.ts';
 import { climbedName, isOpen, stageAt, swimRooms, wheelTurned, whenDone, type TideWhen } from './tide.ts';
 import type { CheckGraph, CheckOptions, CheckResult } from './levelCheck.ts';
 import type { GeneratedStage } from './stageGenerator.ts';
+import { SWIM } from './swim.ts';
 import type { Platform } from './types.ts';
+import { BUCKET, type BucketLaid } from './wheels.ts';
 
 type Spot = { x: number; y: number; /** what floor it is, where he stands on one that moves */ on?: number };
 interface Walk { res: CheckResult; g: CheckGraph | null; key: (p: Platform) => string }
@@ -25,6 +28,8 @@ interface Walk { res: CheckResult; g: CheckGraph | null; key: (p: Platform) => s
 const MISSED = /( is out of reach| is not on a reachable platform| never comes onto|^exit platform \S+ is not reachable|^no platform under the exit totem)$/;
 /** the same pickup in two walks: water moves where the check asks for it */
 const plain = (e: string) => e.replace(/ at \(-?\d+, -?\d+\)/, '');
+/** a floor this near a bucket is one he steps off onto (px; wheels.ts bucketFaults asks for one) */
+const STEP_OFF = 90;
 /** the walks a level may take: every order of what he does. Past it nobody has proven the level */
 export const TIDE_WALKS = 64;
 const FEET = 6, /** from a plug's face, his body before it and a little */ NEAR = 40;
@@ -39,6 +44,8 @@ export function tideCheck(stage: GeneratedStage, opts: CheckOptions, check: (st:
     for (const [name, one] of ('wheels' in w ? w.wheels.map((id) => [wheelTurned(id), { wheel: id }] as const) : [['open' in w ? isOpen(w.open) : 'wheel' in w ? wheelTurned(w.wheel) : climbedName(t.id, k), w] as const])) waits.set(name, one);
   });
 
+  // (and so do the buckets it sets going, wheels.ts)
+  for (const c of stage.buckets ?? []) waits.set(wheelTurned(c.wheel), { wheel: c.wheel });
   // (a raft in a tank that waits for a wheel, tank.ts: a way up from then on)
   for (const t of stage.tanks ?? []) if (t.wheel !== undefined) waits.set(wheelTurned(t.wheel), { wheel: t.wheel });
 
@@ -48,13 +55,30 @@ export function tideCheck(stage: GeneratedStage, opts: CheckOptions, check: (st:
     const st = stageAt(stage, (n) => had.has(n)), rafts = new Map((stage.tanks ?? []).filter((t) => t.wheel === undefined || had.has(wheelTurned(t.wheel))).map((t) => [t.raft, t]));
     // (a raft that rises is a lift: one floor at its foot and at its rim)
     const lift = (p: Platform): Platform => { const t = rafts.get(p.id); return t ? { ...p, lift: { top: t.high, bottom: t.low } as Platform['lift'] } : p; };
-    return { ...st, tides: undefined, tanks: undefined, softMud: undefined, platforms: st.platforms.flatMap((p) => (!p.mud ? [lift(p)] : whole.has(p.id) ? [{ ...p, mud: undefined }] : [])) };
+    const run = ridden(st, (stage.buckets ?? []).filter((c) => had.has(wheelTurned(c.wheel))));
+    return { ...st, tides: undefined, tanks: undefined, softMud: undefined, ...run, platforms: run.platforms.flatMap((p) => (!p.mud ? [lift(p)] : whole.has(p.id) ? [{ ...p, mud: undefined }] : [])) };
+  };
+  /** the level with these bucket chains running (wheels.ts): a bucket has no place of its own any more. He steps in where they come out below, or off any floor beside them, and rides UP, never
+   *  down, to every floor beside them he has the time to step off onto */
+  const ridden = (st: GeneratedStage, run: readonly BucketLaid[]): Pick<GeneratedStage, 'platforms' | 'links' | 'buckets'> => {
+    if (!run.length) return { platforms: st.platforms, links: st.links, buckets: st.buckets };
+    const gone = new Set(run.flatMap((c) => c.ids)), platforms = st.platforms.filter((p) => !gone.has(p.id)), links = [...(st.links ?? [])], mine = new Map<string, number[]>();
+    let id = Math.max(0, ...st.platforms.map((p) => p.id)) + 1;
+    for (const c of run) {
+      const w = c.w ?? BUCKET.w, x = c.x - w / 2, last = c.top + (c.speed ?? BUCKET.speed) * BUCKET.off, one = st.platforms.find((p) => p.id === c.ids[0])!;
+      const beside = platforms.filter((p) => p.type === 'solid' && !p.broken && Math.max(p.x - x - w, x - p.x - p.width) > -1 && Math.max(p.x - x - w, x - p.x - p.width) <= STEP_OFF && p.y >= last && p.y <= c.bottom);
+      const at = [...new Set([c.bottom, ...beside.map((p) => p.y)])].sort((a, b) => b - a).map((y) => ({ ...one, id: id++, x, width: w, y, lift: { top: y, bottom: y } as Platform['lift'] }));
+      at.forEach((p, i) => { platforms.push(p); if (i) links.push({ from: at[i - 1].id, to: p.id }); });
+      mine.set(c.id, at.map((p) => p.id));
+    }
+    return { platforms, links, buckets: st.buckets?.map((c) => (mine.has(c.id) ? { ...c, ids: mine.get(c.id)! } : c)) };
   };
   /** where he starts on the level as it now stands: on that floor; in clear water over it, at the tops of the water he can swim up to; null: nowhere */
   const startAt = (st: GeneratedStage, at: Spot): { x: number; y: number } | null => {
     const seen = swimView(neighbourView(asIfThere(st))), w = (st.openWater ?? []).find((r) => r.kind === 'clear' && at.x > r.x0 && at.x < r.x1 && at.y > r.y + DECK && at.y <= r.bed + FEET);
     const own = at.on === undefined ? undefined : seen.platforms.find((p) => p.id === at.on && !p.broken);
-    const floor = own ?? (w ? undefined : seen.platforms.find((p) => !p.broken && at.x >= p.x - 4 && at.x <= p.x + p.width + 4 && Math.abs(p.y - at.y) < FEET));
+    // (in water too shallow to swim in he stands on its floor: a wheel's ledge a hand under a full cellar)
+    const floor = own ?? (w && at.y - w.y >= SWIM.minDepth ? undefined : seen.platforms.find((p) => !p.broken && at.x >= p.x - 4 && at.x <= p.x + p.width + 4 && Math.abs(p.y - at.y) < FEET));
     if (floor) return { x: Math.min(Math.max(at.x, floor.x), floor.x + floor.width), y: floor.y };
     if (!w) return null;
     const tops = topsFrom(st, w, at), decks = seen.platforms.filter((p) => isDeck(p) && Math.abs(p.y - w.y - DECK) < 1).map((p) => ({ p, x: tops.filter((x) => x >= p.x && x <= p.x + p.width).sort((a, b) => Math.abs(a - at.x) - Math.abs(b - at.x))[0] })).filter((d) => d.x !== undefined);

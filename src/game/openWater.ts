@@ -69,7 +69,7 @@ export interface OpenWaterRow {
   petals?: ReadonlyArray<readonly [number, number]>;
   /** ROOTS HE CAN STAND ON in it (World 6's painted root shelf, its stilts going down into the water): climbed out onto by swimming into them,
    *  or swum under; `up` px over the water (at most SWIM.climbOut; over plain gray, where nobody swims, ROOT_TALL) */
-  roots?: ReadonlyArray<{ x0: number; x1: number; up: number }>;
+  roots?: ReadonlyArray<{ x0: number; x1: number; up: number; /** THE TIDE HAS BEGUN TO GO: its wood is still wet this far over the water (px), with a pale line where the water stood. A picture */ wet?: number }>;
   /** pictures standing in it, behind him: World 6's root arches, cattails, posts (w6StiltArt.ts StiltDecor); nothing in them touches him */
   dress?: readonly StiltDecor[];
   /** gray only: LIGHT THAT FALLS ON IT (waterLight.ts, ENG-W6A): there it is clear, and safe to swim. Then it needs a bed and ways out as clear water does */
@@ -81,6 +81,8 @@ export interface OpenWaterRow {
 /** a clear water as the pool he swims in */
 export const poolOf = (r: OpenWaterRow): CalmPool => ({ x0: r.x0, x1: r.x1, surfaceY: r.y, bottomY: r.bed, feel: OPEN_FEEL });
 
+/** a wet mark: over the waves, and under a root's own thickness */
+export const WET_MARK = { least: 14, under: 24 } as const;
 /** a root's wood goes this far under the water (px): solid, from its top down; the rest of it, its stilts, is a picture */
 export const ROOT_UNDER = 30;
 /** how high over plain gray a root may stand on its long legs (px; the narrow root's picture reaches 229 under its top at its narrowest) */
@@ -99,6 +101,7 @@ export function waysOut(r: OpenWaterRow, platforms: readonly Platform[]): Platfo
 /** what is wrong with a stage's water, in words (direct/lay.ts throws them); [] when it is right */
 export function waterFaults(rows: readonly OpenWaterRow[], platforms: readonly Platform[], world: { width: number; height: number }, easy = false): string[] {
   const bad: string[] = [];
+  for (const r of rows) for (const q of r.roots ?? []) if (q.wet !== undefined && !(q.wet >= WET_MARK.least && q.wet <= q.up - WET_MARK.under)) bad.push(`the root at x ${q.x0}: wet ${q.wet} px over the water: ${WET_MARK.least} to ${q.up - WET_MARK.under}, over the waves and under where he stands`);
   const solid = platforms.filter((p) => p.type === 'solid');
   rows.forEach((r, i) => {
     const name = `${r.kind} water at x ${r.x0}-${r.x1}`;
