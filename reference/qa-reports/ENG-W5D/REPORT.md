@@ -178,3 +178,10 @@ on its own branch (6d43ba5577). Pokey climbing into a card (5-7): it is off him 
 drawcheck and clipcheck (nothing drawn changed), frame time.
 
 Stills: pics-cards/. Also tonight: 5-6's table and limb (pics-56/), taken by the lead; DIRECT-56 has put them in, with green_A09_0 for green_A03_0 in the limb's leaves (artUse.test.ts).
+
+## 12-23: "Touch the door!" only with the door in the picture (12:11 AM ET; code: 46afd845649ffb628e0e547d3e2456d1e452fefa, on df3418c8e)
+
+safeLabelX slides a label back inside the screen, so with the door out of the picture its words stood at the edge alone. Now both places that draw them (sanctuaryDoor.ts, every world's
+gate; w5Look.ts, World 5's shrine) ask halfOnScreen first: at least half of the painted door's area. Counted on the real page, words drawn or not, Pokey walked up to the exits of 5-6 and
+9-2: upright they were up with 0 of the door in view, now first at 0.54 (none at 0.33); sideways as before. (1-2's exit drew no words in either build in this run: it shows nothing here.)
+Test: labelSafe.test.ts, red with the door file as it was. lockall.ts, 3 layouts, both settings: 102 of 102 stages unchanged. generality, tsc PASS. Stills: pics-door/.
