@@ -55,7 +55,7 @@ export interface ReadyEngine {
  */
 export const READY_MS = 6500;
 /** the most the card waits past that for the files of the first view's painted forest (ms); a phone with no line at all opens on the drawn layers */
-export const FOREST_MS = 9000;
+export const FOREST_MS = 4000;
 
 const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, Math.max(0, ms)));
 /** `n` animation frames (or `ms`, whichever first: a hidden tab gets none) */
