@@ -360,7 +360,7 @@ export function build57(s: Setting): { layout: DirectLayout; marks: Marks57 } {
     [[640, 740, 60], [840, 930, 105], [1010, 1170, 145], [1170, 1560, -148]],
     (q) => ({
       sleepers: [{ x: q.x(1090), floor: q.y(145), face: q.on }],
-      petals: [...q.hi([790], 110), { x: q.x(1274), floor: q.y(42) - 60, n: 1 }, { x: q.x(1504), floor: q.y(134) - 60, n: 1 }],
+      petals: [...q.pet([608], 90), { x: q.x(1274), floor: q.y(42) - 60, n: 1 }, { x: q.x(1504), floor: q.y(134) - 60, n: 1 }],
       lights: [{ kind: 'lamp', x: q.x(2520), floor: q.y(0) }], flags: q.flag(420, 1130, 1850),
     }));
 
