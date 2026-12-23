@@ -1,17 +1,14 @@
 import '../src/game/headlessDom.ts';
 import { RealPlay, withFixtureConfig } from '../src/game/realPlay.ts';
-import { DIRECT_LEVELS } from '../src/game/direct/registry.ts';
-import { threadFixtureLevel } from '../src/game/threadFixtureStage.ts';
-import { plan64, BED, PLAN64 } from '../src/game/direct/plan64Harness.ts';
+const BED = 1560;
 const [part, parts] = (process.argv[2] ?? '0/1').split('/').map(Number);
-DIRECT_LEVELS[PLAN64] = { id: PLAN64, layouts: [{ normal: plan64('normal'), easy: plan64('easy') }] } as any;
-withFixtureConfig(threadFixtureLevel(PLAN64), () => {
-  const S = new RealPlay(PLAN64, 1), e = S as any; S.useRealInput();
+(() => {
+  const S = new RealPlay('6-4', 1), e = S as any; S.useRealInput();
   e.e.moments.push('open:sea'); S.stand(12000, BED - 170); for (let i = 0; i < 30 * 7; i++) S.frame({});
   const top = e.e.currentStage.openWater.find((w: any) => w.x1 - w.x0 > 5000).y;
   if (!part) console.log('water top up', BED - top);
   const t0 = Date.now(); let n = 0, best = 0; const hit: Record<string, number> = {}, ex: string[] = [];
-  const xs = Array.from({ length: 24 }, (_, i) => 520 + i * 14).filter((_, i) => i % parts === part);
+  const xs = Array.from({ length: 24 }, (_, i) => 520 + i * 17 + 20).filter((_, i) => i % parts === part);
   if (process.argv[3] !== 'wood') for (const x of xs) for (const leaps of [1, 2, 3]) for (const deep of [0, 160]) for (const second of [0, 0.12, 0.22, 0.32, 0.42, 0.52]) for (const steerAt of [0, 0.3, 0.55]) {
     if (Date.now() - t0 > 50000) break;
     S.fly(x, top + 40 + deep, 0, 0, 1); let k = 0, air = -1, second2 = false, hi = 0, ok = false; n++;
@@ -23,17 +20,17 @@ withFixtureConfig(threadFixtureLevel(PLAN64), () => {
       S.frame({ ...(steer ? { left: true } : {}), ...(press ? { press: true, jump: true } : { jump: !wet && k > 0 }) } as any);
       if (was && !S.p.swim) { k++; air = 0; }
       hi = Math.max(hi, BED - S.p.y);
-      if (S.p.grounded) { ok = BED - S.p.y > 1065; break; }
+      if (S.p.grounded) { ok = BED - S.p.y > 1020; break; }
       if (k >= leaps && S.p.swim) break;
     }
     best = Math.max(best, hi);
     if (ok) { const key = `${leaps} leap${deep ? ' deep' : ''}${second ? ' + second jump' : ''}`; hit[key] = (hit[key] ?? 0) + 1; if (ex.length < 3) ex.push(`x ${x}, ${key} at ${second}, steer at ${steerAt}`); }
   }
   // from the wood: the barrel to the nest, the log to the nest, the nest to the door, and the barrel or log straight to the door
-  if (part === 1) for (const [name, x0, u0, want] of [['near barrel to nest', 1080, 774, 930], ['far barrel to near barrel', 1255, 774, 774], ['log to nest', 640, 765, 930], ['nest to door', 790, 930, 1075], ['barrel to door', 1080, 774, 1075], ['log to door', 640, 765, 1075]] as const) {
-    let ok2 = 0, m = 0; for (const second of [0, 0.15, 0.25, 0.35, 0.45]) for (const dx of [0, 20, 40]) for (const hold of [0, 0.1, 0.2]) { m++; const dir = name === 'log to nest' ? 1 : -1; S.stand(x0 + dx * (dir < 0 ? 1 : 1), BED - u0); let air = 0, two = false, up = false;
+  if (part === 1) for (const [name, x0, u0, want] of [['near barrel to crossbar', 990, 774, 860], ['landing to nest', 640, 765, 860], ['crossbar to nest', 780, 860, 950], ['nest to door', 575, 950, 1030], ['barrel to door', 1010, 774, 1030], ['landing to door', 610, 765, 1030]] as const) {
+    let ok2 = 0, m = 0; for (const second of [0, 0.15, 0.25, 0.35, 0.45]) for (const dx of [0, 20, 40]) for (const hold of [0, 0.1, 0.2]) { m++; const dir = name === 'landing to nest' ? 1 : -1; S.stand(x0 + dx * (dir < 0 ? 1 : 1), BED - u0); let air = 0, two = false, up = false;
       for (let f = 0; f < 75; f++) { let press = false; if (f === 2) press = true; if (f > 2) air++; if (second && !two && air >= second * 30) { press = true; two = true; } S.frame({ ...(air >= hold * 30 ? (dir < 0 ? { left: true } : { right: true }) : {}), ...(press ? { press: true } : {}), jump: f >= 2 } as any); if (f > 8 && S.p.grounded) { up = Math.abs(BED - S.p.y - want) < 12 && Math.abs(S.p.x - x0 - dx) > 60; break; } if (S.p.swim) break; }
       if (up) ok2++; }
     console.log(`  ${name}: ${ok2} of ${m} ways of pressing get there`); }
-  console.log(`part ${part}: ${n} tries, highest his feet got ${Math.round(best)} (door ledge 1075, water 740); on the ledge:`, JSON.stringify(hit), ex);
-});
+  console.log(`part ${part}: ${n} tries, highest his feet got ${Math.round(best)} (door ledge 1030, water 740); on the ledge:`, JSON.stringify(hit), ex);
+})();

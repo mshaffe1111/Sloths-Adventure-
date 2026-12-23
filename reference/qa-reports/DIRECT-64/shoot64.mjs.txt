@@ -1,0 +1,23 @@
+import path from 'node:path'; import { createRequire } from 'node:module';
+const { chromium } = createRequire(import.meta.url)('playwright');
+const out = process.argv[2], only = process.argv[3]?.split(','), BED = 1560;
+const dry = [['01-start', 470, 550], ['02-firstwall', 1405, 430], ['03-wreck', 2120, 250], ['04-planks', 2400, 250], ['05-puddle', 3660, 290], ['06-table', 4780, 430], ['07-root', 7540, 290], ['08-boat', 8900, 160], ['09-ribs', 9860, 170], ['10-hill', 10600, 530], ['11-twowalls', 12230, 170], ['12-lastwall', 15280, 170]];
+const wet = [['14-sea', 15200, 700], ['15-crest', 13060, 560], ['16-farrib', 11500, 520], ['17-overhill', 10800, 690], ['18-root', 7950, 520], ['19-table', 4980, 620], ['20-crux', 3540, 700], ['21-stern', 3220, 420], ['22-keel', 2700, 690], ['23-first', 1780, 520], ['24-barrels', 1340, 700], ['25-mast', 1030, 774]];
+const b = await chromium.launch();
+await Promise.all([['up', 390, 844], ['side', 844, 390]].map(async ([id, width, height]) => {
+  const ctx = await b.newContext({ viewport: { width, height }, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
+  await ctx.route(/script\.google\.com/, (r) => r.abort());
+  const page = await ctx.newPage(); page.on('pageerror', (e) => console.log(id, 'pageerror', e.message.slice(0, 200)));
+  await page.goto('http://127.0.0.1:5265/?lessons=off&layout=0', { timeout: 40000 });
+  await page.waitForFunction(() => typeof window.__play === 'function', null, { timeout: 40000 }); await page.waitForTimeout(800);
+  await page.evaluate(() => window.__play('6-4', 1)); await page.waitForFunction(() => typeof window.__engine === 'function' && window.__engine()?.currentStage?.config?.id === '6-4', null, { timeout: 25000 }); await page.waitForTimeout(2600);
+  const shot = async (n) => { const c = page.getByText('Tap here').first(); if (await c.count().catch(() => 0)) await c.click({ timeout: 600 }).catch(() => {}); await page.screenshot({ path: path.join(out, `${n}-${id}.png`) }); };
+  if (!only) await shot('00-look');
+  const put = (x, up, sw) => page.evaluate(([x, y, sw]) => { const e = window.__engine(), p = e.player; Object.assign(p, { x, y, vx: 0, vy: 0, grounded: !sw, swim: undefined, facing: sw ? -1 : 1, invincibleTimer: 0 }); }, [x, BED - up, sw]);
+  for (const [n, x, up] of dry) { if (only && !only.includes(n)) continue; await put(x, up, false); await page.waitForTimeout(n === '01-start' ? 3500 : 900); await shot(n); }
+  await page.evaluate(() => { const e = window.__engine(); for (const q of e.pieces.find((q) => q.kind === 'mud').now) if (q.row.id !== 'low') { q.left = 0; q.plat.broken = true; } e.moments.push('open:sea'); });
+  await page.waitForTimeout(2300); if (!only) await shot('13-rising'); await page.waitForTimeout(3600);
+  for (const [n, x, up] of wet) { if (only && !only.includes(n)) continue; await put(x, up, !(n === '25-mast')); await page.waitForTimeout(100); await page.keyboard.down('ArrowLeft'); await page.waitForTimeout(n === '25-mast' ? 40 : 380); await page.keyboard.up('ArrowLeft'); await page.waitForTimeout(420); await shot(n); }
+  await ctx.close();
+}));
+await b.close();
