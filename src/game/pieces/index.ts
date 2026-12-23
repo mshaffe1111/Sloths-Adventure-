@@ -94,6 +94,7 @@ import { NIGHT_TREE_PIECE } from './nightTreePiece.ts'; // (ENG-W6LIGHTS)
 import { CHAIR_WALL_PIECE } from './chairWallPiece.ts'; // (ENG-W6LIGHTS)
 import { SENTRY_PIECE } from './sentryPiece.ts'; // (ENG-W7SENTRY)
 import { HEAD_PIECE } from './headPiece.ts'; // (ENG-W7HEAD)
+import { ROLLER_PIECE } from './rollerPiece.ts'; // (ENG-W6HERD)
 import { GRAY_PIECE } from './grayPiece.ts';
 import { HALL_PIECE } from './hallPiece.ts';
 import { PICTURE_PIECE } from './picturePiece.ts';
@@ -111,6 +112,7 @@ PIECE_KINDS.push(HALL_PIECE); // (DIRECT-59: 7-9's halls, over the gray)
 PIECE_KINDS.push(FACE_PIECE, CRACK_PIECE, WHOLE_PIECE, PICTURE_PIECE, CHAIR_WALL_PIECE, COPY_HAND_PIECE, CEILING_PIECE, BEAM_PIECE, NIGHT_TREE_PIECE, SENTRY_PIECE, HEAD_PIECE); // (World 7: ENG-W7FACE, ENG-W7SENTRY, ENG-W7HEAD)
 PIECE_KINDS.push(FIST_VINE_PIECE, SNEEZE_PIECE, CLIMB_STONES_PIECE, MISS_FALL_PIECE); // (ENG-W6LEAF: World 7's)
 PIECE_KINDS.unshift(WALL_WATER_PIECE); // (ENG-W6LEAF: an old wall lies under every other piece)
+PIECE_KINDS.push(ROLLER_PIECE); // (ENG-W6HERD)
 
 /** the stage's pieces: each kind its data lays, in the registry's order */
 export function startPieces(stage: GeneratedStage, host: PieceHost): StagePiece[] {
