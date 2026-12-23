@@ -79,11 +79,12 @@ function hopPad(b: Bot): Pad | null {
   const p = b.sim.p, P = b.prog.pts, was = HOPS.get(b);
   if (was && !p.grounded) {
     if (b.t - was.at > 1.8 || (p.y > was.y0 + 90 && !was.off)) { HOPS.delete(b); return null; }
-    const dx = was.x - p.x, side: Pad = Math.abs(dx) > 14 ? on(dx) : {};
+    // (his thumb off the side as he will coast to the place; and over it he lets go of the jump, or the leaf holds him up and he drifts off its far end: 6-8's door)
+    const dx = was.x - p.x, coast = dx - p.vx * 0.1, side: Pad = Math.abs(dx) > 14 && coast * dx > 0 ? on(dx) : {};
     // (down off an end: clear of it and of what sticks out under it, never drifting back in)
     if (was.off) { const out = -dx * was.way!; return out < -2 ? on(was.way!) : out > 60 ? on(-was.way!) : {}; }
     if (was.two && !was.second && p.vy > -90) { was.second = true; return { ...side, press: true, jump: true }; }
-    return { ...side, jump: true };
+    return { ...side, ...(p.vy < 0 || Math.abs(dx) > 40 ? { jump: true } : {}) };
   }
   if (was && b.t - was.at > 0.12) HOPS.delete(b);
   if (!p.grounded) return null;
