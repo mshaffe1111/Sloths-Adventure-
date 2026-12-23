@@ -1,10 +1,10 @@
-# ENG-BOTS2, 12-23: WORLD 6 IN ONE LOOK, Normal, tries one run costs a player who KNOWS the level (written 2:04 PM ET)
+# ENG-BOTS2, 12-23: WORLD 6 IN ONE LOOK, Normal, tries one run costs a player who KNOWS the level (6-1 added 2:15 PM ET)
 
 What it costs him to learn a new rule the first time comes on top; no tool here knows that. sure / ordinary / child. Tables: `whole-levels/`. READ AS ROUGH: every habit of the hand is a guess.
 
 | level | hash | tries a run | hearts among them | aim (ordinary, child) | its hardest place, misses in 100 |
 |---|---|---|---|---|---|
-| 6-1 | | not read yet | | | |
+| 6-1 | 34b059447 | 0.6 / 0.5 / 1.5 (child 2.2 by the high boughs) | nearly all | 1, 3: UNDER | the crux's otters, x 24,336 and 24,513: 0.4 / 0.1 / 0.4 tries |
 | 6-2 | 5857beed1 | 0.4 / 0.5 / 1.3 | all | child 2 to 3 | the last stretch, x 17,000 on: 0.1 / 0.1 / 0.4 tries |
 | 6-3 | 9257647ad | 0.5 / 0.7 / 2.4 | 0.5 / 0.65 / 2.0 | 1 to 1.5, 3.5 | beat 5's three leaps, each 0 / 6 / 35 |
 | 6-4 | 205014d4c | 0.1 / 0.5 / 4.9 | nearly all | 2, 5 | the two long puddles: 0 / 23 / 65 |

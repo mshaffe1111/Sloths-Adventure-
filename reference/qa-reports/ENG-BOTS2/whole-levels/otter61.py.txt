@@ -1,0 +1,15 @@
+import json,collections
+S='/tmp/claude-0/s/827842345022/scratchpad/lc/'
+G=[2350,2635,4229,4485,4741,5113,5401,5689,12417,12723,13029,13335,14869,15389,15909,16592,17096,17600,18282,22163,22675,22931,24105,24336,24513]
+for f in ('61c-own','61c-eye'):
+  R=[json.loads(l) for l in open(S+f+'.json') if l.strip()]
+  for b in ('expert','adult','kid','child'):
+    P=[p for p in R if p['bot']==b]
+    if not P: continue
+    n=len(P); at=collections.Counter(); rest=0
+    for p in P:
+      for q in p['lost']:
+        g=min(G,key=lambda g:abs(g-q['x']))
+        if abs(g-q['x'])<=36: at[g]+=1
+        else: rest+=1
+    cr=sum(v for k,v in at.items() if k>23900); print(f,b,n,'at a ring',round(sum(at.values())/n,2),'of these the crux',round(cr/n,2),'elsewhere',round(rest/n,2),{k:round(v/n,2) for k,v in sorted(at.items())})

@@ -1,0 +1,81 @@
+6-1 at 34b0594476c0c86e8e6956f3ccff5a4fd726a735 (the mud in a pool of its own), Normal, layout 1, read 2:15 PM ET. Leaps: hand 1.2, 200/200/300 goes. Otters: the bots with the hand's lateness on every ring (hand-eye/, a CANDIDATE), 40 plays each; 'own': the bots' own eye, 12 each.
+WHOLE, by the low roads (sure / ordinary / child): leaps 0 / 0.25 / 0.6 + falls at an otter's ring 0.6 / 0.2 / 0.9 = 0.6 / 0.5 / 1.5. A child who takes 6a's high boughs (x 12,088 to 13,880) loses 0.7 more, half hearts, half strolls. All else hearts. The otters' part is a little high for the child: a leap missed at a ring is in both.
+x 12,018 has TWO ROADS one over the other, read apart: the first of its rows is the boughs, the second the stumps (the boughs taken out of the way, or he lands on them).
+NOT READ: the climb x 5,868, the swims, the hang x 26,970, the first plank walk as a surprise. The mud: the late bots lost nothing in it, 120 plays; who dawdles there is not read.
+6-1 crossing by crossing: misses in 100 (fell / came down lower; "got nowhere" left out); sure | ordinary | child; then where a child misses
+x 1070-1620 y 1540 (2)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 1770-1930 y 1450 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 2540-2740 y 1450 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 3580-4460 y 1500 (3)    0 (0/0) |  11 (11/0) |  19 (19/0)   x3580>3984:58
+x 4834-5768 y 1400 (3)    0 (0/0) |  10 (10/0) |  12 (12/0)   x5545>5768:30 x5257>5545:7
+x 6318-6368 y 888 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 6358-6370 y 1115 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 14284-16014 y 1490 (6)    0 (0/0) |   0 (0/0) |   5 (5/0)   x15779>16014:16
+x 17816-18358 y 1395 (3)    0 (0/0) |   1 (0/1) |   5 (1/4)   x17816>18036:15
+x 19346-19686 y 1488 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 20958-21624 y 1630 (4)    0 (0/0) |   0 (0/0) |   8 (8/0)   x21356>21624:22 x21048>21356:1
+x 21814-22664 y 1540 (4)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 23250-23290 y 1460 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 23570-25130 y 1540 (6)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 25340-25470 y 1540 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 25620-25750 y 1460 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 27620-27840 y 1310 (2)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 12018-13880 y 1550 (6)    0 (0/0) |   0 (0/0) |  40 (22/18)   x12322>12723:66 x13478>13880:55
+x 12018-13744 y 1550 (6)    0 (0/0, lost 16) |   0 (0/0, lost 4) |   0 (0/0, lost 2)   x13488>13744:7
+x 16244-17222 y 1540 (4)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 16244-17114 y 1540 (4)    0 (0/0) |   2 (2/0) |   1 (1/0)   x16349>16609:4
+ordinary hardest leaps: ['x 3580,1500 > 3984,1450: 11', 'x 5545,1387 > 5768,1299: 6', 'x 5257,1475 > 5545,1387: 5', 'x 13488,1578 > 13744,1560: 4', 'x 16349,1455 > 16609,1385: 2', 'x 17816,1395 > 18036,1338: 1']
+child hardest leaps: ['x 13478,1450 > 13880,1414: 24', 'x 12322,1392 > 12723,1299: 22', 'x 3580,1500 > 3984,1450: 19', 'x 5545,1387 > 5768,1299: 10', 'x 21356,1578 > 21624,1540: 7', 'x 15779,1576 > 16014,1540: 5', 'x 17816,1395 > 18036,1338: 5', 'x 13488,1578 > 13744,1560: 2']
+
+61c-own {'expert': 12, 'adult': 12, 'kid': 12, 'child': 12} tries {'expert': 0.67, 'adult': 0.17, 'kid': 0.92, 'child': 1.5} warnings {'expert': 0.0, 'adult': 0.0, 'kid': 0.0, 'child': 0.0} put past {'expert': 0, 'adult': 0, 'kid': 0, 'child': 0}
+   (2500, 'soft fall, set back') [0.08, 0.0, 0.0, 0.0]
+   (4500, 'soft fall, set back') [0.0, 0.0, 0.0, 0.08]
+   (5000, 'soft fall, set back') [0.0, 0.0, 0.0, 0.08]
+   (13500, 'soft fall, set back') [0.0, 0.0, 0.08, 0.0]
+   (15000, 'soft fall, set back') [0.17, 0.0, 0.17, 0.33]
+   (15500, 'soft fall, set back') [0.0, 0.0, 0.25, 0.0]
+   (16000, 'soft fall, set back') [0.0, 0.0, 0.0, 0.17]
+   (17000, 'soft fall, set back') [0.0, 0.0, 0.08, 0.08]
+   (17500, 'soft fall, set back') [0.0, 0.0, 0.0, 0.08]
+   (21000, 'soft fall, set back') [0.0, 0.0, 0.0, 0.08]
+   (22000, 'soft fall, set back') [0.0, 0.0, 0.0, 0.08]
+   (22500, 'soft fall, set back') [0.0, 0.0, 0.08, 0.08]
+   (24000, 'soft fall, set back') [0.0, 0.0, 0.0, 0.08]
+   (24500, 'other') [0.0, 0.0, 0.08, 0.0]
+   (24500, 'soft fall, set back') [0.42, 0.17, 0.17, 0.25]
+   (25000, 'soft fall, set back') [0.0, 0.0, 0.0, 0.08]
+61c-eye {'expert': 40, 'adult': 40, 'child': 40} tries {'expert': 1.0, 'adult': 0.23, 'child': 1.52} warnings {'expert': 20.4, 'adult': 20.9, 'child': 24.4} put past {'expert': 0, 'adult': 0, 'child': 0}
+   (2500, 'soft fall, set back') [0.03, 0.05, 0.0]
+   (4000, 'soft fall, set back') [0.05, 0.0, 0.0]
+   (4500, 'soft fall, set back') [0.0, 0.0, 0.03]
+   (5000, 'soft fall, set back') [0.03, 0.0, 0.03]
+   (5500, 'soft fall, set back') [0.07, 0.03, 0.07]
+   (12500, 'soft fall, set back') [0.0, 0.0, 0.03]
+   (13000, 'soft fall, set back') [0.03, 0.0, 0.0]
+   (13500, 'soft fall, set back') [0.05, 0.0, 0.07]
+   (15000, 'soft fall, set back') [0.05, 0.03, 0.3]
+   (15500, 'soft fall, set back') [0.1, 0.0, 0.17]
+   (16000, 'soft fall, set back') [0.0, 0.0, 0.2]
+   (17500, 'soft fall, set back') [0.0, 0.0, 0.12]
+   (18000, 'soft fall, set back') [0.03, 0.0, 0.03]
+   (22000, 'soft fall, set back') [0.03, 0.0, 0.0]
+   (22500, 'soft fall, set back') [0.0, 0.0, 0.05]
+   (24000, 'soft fall, set back') [0.0, 0.0, 0.03]
+   (24500, 'other') [0.0, 0.0, 0.05]
+   (24500, 'soft fall, set back') [0.4, 0.12, 0.33]
+   (25000, 'soft fall, set back') [0.03, 0.0, 0.03]
+   (25500, 'soft fall, set back') [0.12, 0.0, 0.0]
+
+falls within 36 px of a ring's place (tries a run):
+61c-own expert 12 at a ring 0.67 of these the crux 0.42 elsewhere 0.0 {2635: 0.08, 14869: 0.17, 24336: 0.33, 24513: 0.08}
+61c-own adult 12 at a ring 0.17 of these the crux 0.17 elsewhere 0.0 {24336: 0.08, 24513: 0.08}
+61c-own kid 12 at a ring 0.5 of these the crux 0.25 elsewhere 0.42 {13335: 0.08, 15389: 0.08, 17096: 0.08, 24336: 0.17, 24513: 0.08}
+61c-own child 12 at a ring 0.67 of these the crux 0.33 elsewhere 0.83 {4741: 0.17, 14869: 0.08, 22675: 0.08, 24105: 0.08, 24336: 0.17, 24513: 0.08}
+61c-eye expert 40 at a ring 0.62 of these the crux 0.4 elsewhere 0.38 {2635: 0.03, 5113: 0.03, 5401: 0.05, 5689: 0.03, 13029: 0.03, 13335: 0.03, 15389: 0.05, 24336: 0.33, 24513: 0.07}
+61c-eye adult 40 at a ring 0.2 of these the crux 0.12 elsewhere 0.03 {2635: 0.05, 5401: 0.03, 24336: 0.12}
+61c-eye child 40 at a ring 0.93 of these the crux 0.4 elsewhere 0.6 {4741: 0.05, 5401: 0.07, 12723: 0.03, 13335: 0.07, 14869: 0.07, 15389: 0.07, 15909: 0.1, 17600: 0.05, 24105: 0.03, 24336: 0.25, 24513: 0.12}
+
+AT c7be8fe19, he never sees a ring (16 plays each; the otters' places were the same up to x 18,282, the crux 118 px further left):
+61-blind expert 16 at a ring 3.38 of these the crux 0.88 elsewhere 0.5 {2635: 0.62, 5401: 0.5, 5689: 0.12, 12417: 0.06, 12723: 0.31, 13029: 0.25, 13335: 0.19, 14869: 0.06, 15389: 0.12, 15909: 0.25, 23987: 0.06, 24218: 0.5, 24395: 0.31}
+61-blind adult 16 at a ring 2.56 of these the crux 0.88 elsewhere 0.0 {2635: 1.0, 5401: 0.62, 14869: 0.06, 24218: 0.38, 24395: 0.5}
+61-blind child 16 at a ring 3.44 of these the crux 1.31 elsewhere 0.94 {2635: 0.19, 4741: 0.06, 5401: 0.38, 5689: 0.12, 12723: 0.12, 13029: 0.19, 13335: 0.25, 14869: 0.12, 15389: 0.38, 15909: 0.25, 17096: 0.06, 23987: 0.19, 24218: 0.56, 24395: 0.56}
