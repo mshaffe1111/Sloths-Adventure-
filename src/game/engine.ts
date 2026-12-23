@@ -2623,7 +2623,8 @@ export class GameEngine {
     //  framed, the view widening for it as a piece's frame does, eased, capped at GIANT_FRAME.max; ENG-CAM39 job 17, cameraFollow.ts
     //  REST_LAND, restFrame. Sideways the view already holds it)
     // (never while a frame says where its foot stands: the web's own frame shows the way on, and the low bough under it pulled the view down)
-    if (this.camLandRest && this.camLand && !this.camFrame?.foot && this.viewCssH > this.viewCssW && this.player.grounded) {
+    // (nor while a frame has its own wide view, a long run's: the place he runs to is in it already, and this one's room behind him pushed that out)
+    if (this.camLandRest && this.camLand && !this.camFrame?.foot && !this.camFrame?.wide && this.viewCssH > this.viewCssW && this.player.grounded) {
       const rb = restFrame(this.player.x, this.player.y, this.player.facing, this.camLand);
       const cf = this.camFrame as Box | null;
       this.camFrame = cf ? { ...cf, x0: Math.min(cf.x0, rb.x0), x1: Math.max(cf.x1, rb.x1), y0: Math.min(cf.y0, rb.y0), y1: Math.max(cf.y1, rb.y1) } : rb;

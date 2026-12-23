@@ -108,7 +108,7 @@ export const STAGE_LINES: Record<string, string> = {
   '6-2': 'Somebody in the water was hungrier than me. I gave him my fruit. He said excuse me.',
   '6-3': 'Went across on backs all afternoon. One of them yawned, so I yawned, and then nobody got anywhere for a while. Best day.',
   '6-4': 'Dug a hole. Dug another. Let the whole sea in and swam home through my own holes. I would like that noted.',
-  '6-5': "Chased the Reaver's hunters out of the mangrove. They had spears. I had manners, and claws.",
+  '6-5': "We hid in the otters' lunch, Dot and me. Her cheeks puffed. She nearly laughed us both out of it.",
   '6-6': 'Dark in the roots, and no Dot. I stood still, and a firefly came and lit the water. I thanked him twice.',
   '6-7': 'Raised the water, lowered it, and found a note Dot left me by accident. On purpose. She is terrible at accidents.',
   '6-8': "The tide came in under me the whole climb, fast and dirty. I didn't look down. I didn't have time.",

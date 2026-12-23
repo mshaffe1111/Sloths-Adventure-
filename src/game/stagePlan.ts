@@ -163,7 +163,8 @@ export const STAGE_PLAN: Record<number, StageSpec[]> = {
     S('sprint', 'Root to Root', 'Everyone here is a stepping stone. Say thank you.'),
     // (6-4 is a direct level (direct/level64.ts): out along the sea floor, home over the top; its door stands over the start, so the road leads up. When he is hurt nobody speaks: the lead, 12-23)
     { ...S('sprint', 'Low Tide', 'The door is up there. The sea is out.'), travel: 'up', asides: false },
-    S('purge', 'The Spear', 'Chase the hunters out of the mangrove.'),
+    // (6-5 is a direct level (direct/level65.ts): two in one basket; the shrine alone opens its exit)
+    S('sprint', 'The Spear', 'Keep up with Dot.'),
     S('sprint', 'Lights in the Roots', 'The roots go dark. Flicker doesn\'t.'),
     { ...S('vine_runner', 'The Old Mill', 'Raise the water, lower the water, and find what Dot left you.'), end: 'wake the old mill' },
     S('ascent', 'Stilt Climb', 'Climb the stilt roots up out of the swamp.'),

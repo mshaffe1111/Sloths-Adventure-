@@ -239,7 +239,6 @@ export const WAYSIDE: Record<number, WorldWay> = {
   // 1 The Root Maze · 2 Flat Water · 3 Root to Root · 4 Low Tide · 5 The Spear · 6 Lights in the Roots · 7 The Old Mill · 8 Stilt Climb · 9 Blackwater
   6: {
     stages: {
-      5: dot('start', 'I\'m saving a joke for the halfway. A real one. Don\'t let me forget it.'),
       // (Flicker lights the roots from here on: STORY-REVIEW-2026-10-27.md item 6, word for word)
       // (6-6 is hand-made, direct/level66.ts: he says it as he sits down in the first pod he is called to; the lead, 12-23)
       6: flickerOn('fireflies:called', 'Don\'t look at me. Look where I\'m lighting.'),
