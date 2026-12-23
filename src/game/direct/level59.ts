@@ -191,7 +191,7 @@ export function build59(s: Setting, only?: readonly string[], joined = true): Bu
   beats.push({
     name: 'the stairs, broken again', x0: 5530, x1: 7060,
     // (its first floor long enough for a run-up: on 110 px he stepped back for one through room 8's door)
-    floors: [g(5530, 5860, 2607), ...hollow(5860, 2607), g(5970, 6130, 2655), ...hollow(6130, 2655), g(6240, 6440, 2700), ...hollow(6440, 2607), g(6550, 6900, 2607),
+    floors: [g(5530, 5860, 2607), ...hollow(5860, 2607), g(5970, 6130, 2655), ...hollow(6130, 2655), g(6240, 6440, 2700), ...hollow(6440, 2607), g(6550, 7000, 2607),
       t(6650, 6820, 2827), t(6820 + gap, 7060, 2827)],
     climbs: [{ x: 6730, top: y(2827), bottom: y(2607), holds: true }], flags: [flag(5600, 2607), flag(6640, 2607), flag(6990, 2827)],
     petals: petal([5915, 2715], [6185, 2765], [6495, 2765], [6875, 2900]), lights: [candle(5800, 2607), candle(6340, 2700), candle(6795, 2827), candle(7036, 2827)],
@@ -215,11 +215,12 @@ export function build59(s: Setting, only?: readonly string[], joined = true): Bu
   way.push({ x: 7470, y: y(3699), rope: true });
   by([7540, 3699], [7690, 3699], [7800, 3699]);
   // HIS ROUND'S BOUGH, THREE IN A ROW (room 10 taught it): each breaks under him, so he goes on; a fall is the road under them, and up again by its step at the far
-  // side (Easy: they hold). Then the last climb of all, over any jump, and a breath before the last room
+  // side (Easy: they hold). Then the last climb of all, over any jump, and a breath before the last room: a hill of earth, so the gap at the climb's top has a floor and the
+  // road an end (over open air he fell the height of the level: the look again of 12-23)
   const bough = (x0: number, up: number): Floor => ({ ...t(x0, x0 + 96, up), ...(s === 'easy' ? {} : { crumble: true as const }) });
   beats.push({
     name: 'three boughs, and up', x0: 7830, x1: 9190,
-    floors: [bough(7940, 3749), bough(8146, 3799), bough(8352, 3849), t(7890, 8530, 3655), t(8455, 8530, 3765), t(8558, 8870, 3899), t(8650, 8820, 4119), t(8820 + gap, 9190, 4119)],
+    floors: [bough(7940, 3749), bough(8146, 3799), bough(8352, 3849), t(7830, 8558, 3685), t(8455, 8558, 3785), t(8558, 8820 + gap, 3899, 260), t(8650, 8820, 4119), t(8820 + gap, 9190, 4119, 480)],
     climbs: [{ x: 8730, top: y(4119), bottom: y(3899), holds: true }], flags: [flag(8610, 3899), flag(9070, 4119)],
     petals: petal([7988, 3749], [8194, 3799], [8400, 3849], [8875, 4190]), lights: [candle(8795, 4119), candle(9142, 4119)],
   });

@@ -122,3 +122,27 @@ test('Easy is never harder: no gap wider, no door higher; and every petal is kep
   assert.ok(leap('easy') < leap('normal'));
   for (const s of SETTINGS) assert.deepEqual(pickupCheck(withGoals(generateStage(cfg(), s))), [], s);
 });
+
+/** the deepest he may drop outside a room before a floor has him (px): under one upright screen; the look again of 12-23: off the climb before the last room he fell
+ *  the height of the level, five seconds of mist and a heart */
+const DROP = 800;
+test('nobody falls far: off the end of any floor outside the rooms, a run\'s jump out or straight down, there is a floor within a screen, or a room, whose miss is its door', () => {
+  for (const s of SETTINGS) {
+    const floors = all(s, 'floors'), rooms = all(s, 'rooms'), W = L(s).width, out: string[] = [];
+    const inRoom = (x: number, y: number) => rooms.some((r) => x >= r.x0 && x < r.x1 && y > r.top - 90 && y <= r.bottom + ROOM.clear);
+    const wall = (q: { thin?: number }) => q.thin === undefined || q.thin >= 100;
+    // (from a floor in a room he is still in the room: its sides hold him; and on a cliff's top he never stands)
+    for (const f of floors) if (!inRoom((f.x0 + f.x1) / 2, f.y) && !((f.thin ?? 0) > 300)) for (const dir of [-1, 1]) for (let d = 20; d <= 220; d += 10) {
+      const x = dir > 0 ? f.x1 + d : f.x0 - d;
+      if (x < 20 || x > W - 20) continue;
+      // (a wall that stands up beside him stops him)
+      if (floors.some((q) => q !== f && wall(q) && q.y < f.y - 5 && q.y + (q.thin ?? Infinity) > f.y - 10 && q.x0 < x + 1 && q.x1 > x - 1)) break;
+      const under = Math.min(...floors.filter((q) => q.x0 - 12 <= x && q.x1 + 12 >= x && q.y >= f.y - 110).map((q) => q.y));
+      if (under - f.y <= DROP) continue;
+      let y = f.y - 100, met = false;
+      for (; y < Math.min(under, f.y + DROP) && !met; y += 20) met = inRoom(x, y);
+      if (!met) { out.push(`${Math.round(x)} off the floor at ${f.x0}..${f.x1}, ${f.y}: ${Math.round(under - f.y)} px`); break; }
+    }
+    assert.deepEqual(out, [], `${s}: ${out.length}`);
+  }
+});
