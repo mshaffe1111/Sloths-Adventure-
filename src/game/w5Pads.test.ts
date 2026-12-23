@@ -334,14 +334,25 @@ test('HIS NEXT LEAF is always onward: from the bark the first, on a leaf the one
   assert.ok(old.out.length > 100, `the old rule: ${old.out.length} faults`);
 });
 
-test('THE BANK UNDER A WEB IS FAR BELOW: on Normal every web of the leaf song over an open drop has its veil, none over a floor; on Easy, a soft bed under every one, none at all; planted (its beds taken away): RED', () => {
-  const at = (s: 'normal' | 'easy', change?: (p: Platform[]) => Platform[]) => {
+test('THE BANK UNDER A WEB IS FAR BELOW, on both settings: every web of the leaf song has its shade, from side to side of what lies under it, beginning under its lowest leaf and over any real floor there, so the floor is drawn on it and is the bright one; planted (a floor lifted over where it begins): RED', () => {
+  const faults = (s: 'normal' | 'easy', lift = 0): string[] => {
     const L = LEVEL_54.layouts[0][s], st = layDirect(threadFixtureLevel(PADS_TOY), L, s) as unknown as { platforms: Platform[]; proto: { w5: { web: W5Web } } };
-    const web = { groups: st.proto.w5.web.groups ?? [] };
-    return { ids: bankVeils(web, change ? change(st.platforms) : st.platforms, L.height).map((v) => web.groups[v.i].id), all: web.groups.map((g) => g.id) };
+    const groups = st.proto.w5.web.groups ?? [], rows = bankVeils({ groups }, st.platforms, L.height), out: string[] = [];
+    let floors = 0;
+    groups.forEach((g, i) => {
+      const v = rows.find((q) => q.i === i), xs = g.pads.map((p) => p.x), low = Math.max(...g.pads.map((p) => p.y));
+      if (!v) return void out.push(`${g.id}: no shade`);
+      if (v.x0 > Math.min(...xs) - PADS.w || v.x1 < Math.max(...xs) + PADS.w) out.push(`${g.id}: it stops short of its leaves`);
+      if (v.y < low) out.push(`${g.id}: it lies over a leaf`);
+      const beds = st.platforms.filter((q) => q.soft && q.x < Math.max(...xs) && q.x + q.width > Math.min(...xs) && q.y > low);
+      if (beds.length) floors++;
+      for (const q of beds) if (q.y - lift < v.y + 40) out.push(`${g.id}: its floor at ${q.y} lies over the shade's edge`);
+    });
+    if (floors < (s === 'easy' ? groups.length : 2)) out.push(`${floors} webs over a floor`);
+    if (!rows.some((v) => !v.always) || rows.filter((v) => v.always).length < 6) out.push('of webs one over the other only the lowest is always shaded');
+    return out;
   };
-  const n = at('normal'), e = at('easy');
-  assert.deepEqual(n.ids, n.all.filter((id) => id !== 'three' && id !== 'four'), 'Normal: all but the two over moss');
-  assert.deepEqual(e.ids, [], 'Easy: a real floor under every web, and it is the bright one');
-  assert.ok(at('easy', (p) => p.filter((q) => !q.soft)).ids.length > 5, 'planted');
+  assert.deepEqual(faults('normal'), []);
+  assert.deepEqual(faults('easy'), []);
+  assert.ok(faults('easy', 200).length > 5, 'planted');
 });

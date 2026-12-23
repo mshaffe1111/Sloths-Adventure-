@@ -185,19 +185,20 @@ function hazePic(of: 'gold' | 'dusk'): HTMLCanvasElement | null {
 
 /**
  * THE GARDEN'S BANK UNDER A WEB IS FAR BELOW (the lead, 12-22): the painted strip's mossy bank stands lit just under the leaves, and read as a
- * floor where a fall costs a heart. Over an OPEN DROP a dusky mist lies across its edge and the shade under it goes down with it; the flowers over
- * it and, faint, the roots under it stay. Where a real floor lies under the web (Easy's soft beds) there is no drop and no veil: the floor is
- * the bright one. Its ends run `past` the drop's sides and fade over `fade` px (over a high web nothing hides them). It begins `under` px beneath the web's lowest leaf (the strip goes with the view, so it is each web's own, not the pit's)
+ * floor where a fall costs a heart. A dusky mist lies across its edge and the shade under it goes down with it; the flowers over
+ * it and, faint, the roots under it stay. Where a real floor lies under the web (Easy's
+ * soft beds, the first webs' moss) it is drawn over the shade, and stands out as the bright one. Its ends run `past` the drop's sides and fade over `fade` px (over a high web nothing hides them). It begins `under` px beneath the web's lowest leaf (the strip goes with the view, so it is each web's own, not the pit's)
  */
 export const BANK_VEIL = { under: 0, w: 480, h: 240, wisp: 34, edge: 0.88, deep: 0.66, past: 120, fade: 170 } as const;
-export interface Veil { i: number; x0: number; x1: number; y: number; /** the drop's lowest web: its veil is always there; one over it, only while he is at it */ always: boolean }
-/** the webs' veils on a stage: one for each web over an open drop, none where a floor lies under it */
+export interface Veil { i: number; x0: number; x1: number; y: number; /** no other web hangs under it: its veil is always there; one over it, only while he is at it */ always: boolean }
+/** the webs' veils on a stage, one for each: across the open drop under it, or, over a real floor, from lip to lip behind that floor (drawn over it) */
 export function bankVeils(web: Pick<W5Pads, 'groups'>, platforms: readonly Platform[], foot: number): Veil[] {
   const drops = openDrops(platforms, foot);
-  return web.groups.flatMap((g, i) => {
-    const xs = g.pads.map((p) => p.x), a = Math.min(...xs), b = Math.max(...xs), d = drops.find((q) => q.x0 < (a + b) / 2 && q.x1 > (a + b) / 2), y = Math.max(...g.pads.map((p) => p.y)) + BANK_VEIL.under;
-    return d ? [{ i, x0: d.x0 - BANK_VEIL.past, x1: d.x1 + BANK_VEIL.past, y, always: y > Math.max(d.yl, d.yr) - 40 }] : [];
+  const rows = web.groups.map((g, i) => {
+    const xs = g.pads.map((p) => p.x), mid = (Math.min(...xs) + Math.max(...xs)) / 2, d = drops.find((q) => q.x0 < mid && q.x1 > mid) ?? { x0: Math.min(g.from.x, g.to.x), x1: Math.max(g.from.x, g.to.x) };
+    return { i, x0: Math.min(d.x0, ...xs) - BANK_VEIL.past, x1: Math.max(d.x1, ...xs) + BANK_VEIL.past, y: Math.max(...g.pads.map((p) => p.y)) + BANK_VEIL.under };
   });
+  return rows.map((v) => ({ ...v, always: !rows.some((q) => q !== v && q.y > v.y && q.x0 < v.x1 - 300 && q.x1 > v.x0 + 300) }));
 }
 const veils = new Map<string, HTMLCanvasElement>();
 /** one repeat of it; `l`, `r`: fading in from its left, out to its right */

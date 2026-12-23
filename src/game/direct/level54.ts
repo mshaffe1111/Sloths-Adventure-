@@ -64,7 +64,7 @@ const f = (x: number, floor: number) => ({ x, floor });
 const ground = (x0: number, x1: number, y: number): Floor => ({ x0, x1, y, style: 'moss_stone' });
 const bough = (x0: number, x1: number, y: number): Floor => ({ x0, x1, y, style: 'moss_stone', thin: 24, hung: true });
 /** a moss bed (it runs on under its steps and posts: a body coming down beside a step's side sank between two floors that only met, 5-73) */
-const moss = (x0: number, x1: number, y: number): Floor => ({ x0, x1, y, style: 'moss_stone', soft: true });
+const moss = (x0: number, x1: number, y: number): Floor => ({ x0, x1, y, style: 'moss_stone', soft: true, lit: true });
 /** one petal at walking height, or `up` px over the floor */
 const petal = (x: number, floor: number, up: number = PETAL): Row => ({ x, floor: floor - (up - PETAL), n: 1 });
 /** petals over a hop: up, over, down */
