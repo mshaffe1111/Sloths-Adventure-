@@ -568,13 +568,13 @@ export function drawClearBody(ctx: CanvasRenderingContext2D, r: OpenWaterRow, v:
 /** the sand's picture starts this far over the bed it lies on (px) */
 const SAND_UP = 19;
 /** a bed's stretch: a floor's top under the water */
-export interface Bed { /** a low bank over it at that side: its top */ lowL?: number; lowR?: number; x0: number; x1: number; y: number; /** its stretch of open water, bank to bank (its sand runs on in under the faces) */ w0: number; w1: number; /** how the bed's sand ends there: at an 'open' edge, or running in 'under' a bank's face that leans back; unset, flush */ endL?: 'open' | 'under'; endR?: 'open' | 'under' }
+export interface Bed { /** a low bank over it at that side: its top */ lowL?: number; lowR?: number; x0: number; x1: number; y: number; /** its stretch of open water, bank to bank (its sand runs on in under the faces) */ w0: number; w1: number; /** how the bed's sand ends there: at an 'open' edge, or running in 'under' a bank's face that leans back; unset, flush */ endL?: 'open' | 'under'; endR?: 'open' | 'under'; /** a floor under something that hangs in the water: and where its water's tint takes up: at that thing's own top, for its painted wood is narrower than its floor (ENG-W6TIDE) */ top?: number; /** the sand on both sides runs on through under it already: only its water is its own */ bare?: true }
 /** behind him, over the ground: the weed on each bed */
 export function drawClearBed(ctx: CanvasRenderingContext2D, r: OpenWaterRow, beds: readonly Bed[], time: number, v: WaterView) {
   for (const b of beds) {
     const a = Math.max(v.x0, b.x0), q = Math.min(v.x1, b.x1);
     if (q <= a || b.y - 20 > v.y1) continue;
-    const deep = b.y - r.y > 90;
+    const deep = b.y - (b.top ?? r.y) > 90;
     if (deep) for (let k = Math.floor(a / 190); k * 190 < q + 60; k++) {
       const x = k * 190 + ((k * 73) % 90), i = Math.abs(k) % 3;
       if (x < b.w0 + 30 || x > b.w1 - 30) continue;
@@ -594,7 +594,7 @@ const WEB = 0.5;
 export function drawSand(ctx: CanvasRenderingContext2D, r: OpenWaterRow, beds: readonly Bed[], time: number, v: WaterView, lamps?: readonly LampOn[]) {
   for (const b of beds) {
     const a = Math.max(v.x0, b.x0), q = Math.min(v.x1, b.x1);
-    if (q <= a || b.y - 20 > v.y1) continue;
+    if (q <= a || b.y - 20 > v.y1 || b.bare) continue;
     const S = WATER_FRAMES.sand.h, y = b.y - SAND_UP, slab = b.endL === 'open' || b.endR === 'open';
     const kind = (k?: 'open' | 'under') => (k === 'open' ? 'sandEnd' : 'sandUnder') as 'sandEnd' | 'sandUnder';
     // (a bar too narrow for a dune between its ends is the two ends alone, each half of it)
@@ -657,7 +657,8 @@ export function drawClearFront(ctx: CanvasRenderingContext2D, r: OpenWaterRow, b
   ctx.fillStyle = 'rgba(58, 150, 150, 0.2)';
   for (const q of beds) {
     const l = Math.max(a, q.w0), e = Math.min(b, q.w1);
-    if (e > l) ctx.fillRect(l, r.y + 4, e - l, Math.min(v.y1, q.y + 8) - r.y - 4);
+    const top = Math.max(q.top ?? 0, r.y + 4);
+    if (e > l) ctx.fillRect(l, top, e - l, Math.min(v.y1, q.y + 8) - top);
   }
   const bob = Math.sin(time * 1.1) * 1.4;
   tile(ctx, 'clearTop', a, b, r.y - 9 + bob, WATER_FRAMES.clearTop.h, Math.sin(time * 0.45) * 22 + time * 6);

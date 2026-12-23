@@ -14,7 +14,7 @@ import { mudDug, mudLeft, mudOnWay } from '../../src/game/softMud.ts';
 import { BUCKET, WHEEL } from '../../src/game/wheels.ts';
 import { walker } from './tideWalk.ts';
 
-export interface TidePt { x: number; y: number; rope?: true; swim?: true; /** he hops here (tideWalk.ts) */ hop?: { x: number; y: number; two?: true }; /** up in a bucket of this chain */ ride?: string }
+export interface TidePt { x: number; y: number; rope?: true; swim?: true; /** he hops here (tideWalk.ts) */ hop?: { x: number; y: number; two?: true; off?: true }; /** up in a bucket of this chain */ ride?: string }
 export interface TideStop { name: string; x: number; y: number; /** the wheel he pushes there, by its id */ wheel?: string; /** the mud he digs there, by its id: where it lies */ dig?: { id: string; x: number } }
 export interface TideWay { pts: TidePt[]; /** which points he must stand at: the wheels and the mud that moves a water, in order */ pins: number[]; stops: TideStop[]; bad: string[] }
 

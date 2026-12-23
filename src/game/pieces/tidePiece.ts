@@ -27,6 +27,7 @@ export interface TideNow {
   /** clear from its top down to here, and where that is going */
   clear: number;
   clearTo: number;
+  clears: number;
   /** the highest he has stood, hung or climbed over it (a tide that follows him) */
   best: number;
   floats: Platform[];
@@ -62,7 +63,7 @@ export class TidePiece implements StagePiece {
     this.platforms = stage.platforms;
     this.tides = stage.tides!.map((row) => {
       const s = markAfter(row, 0);
-      return { row, water: stage.openWater![row.water], y: s.y, done: 0, move: null, gray: s.gray, clear: s.clear, clearTo: s.clear, best: Infinity, masts: (row.masts ?? []).map((m, k) => ({ row: m, up: -1, lying: stage.platforms.find((p) => p.id === row.mastIds![k][0])!, nest: stage.platforms.find((p) => p.id === row.mastIds![k][1])! })), puddles: stage.openWater!.filter((w, i) => i !== row.water && isPuddle(w, row)).map((w) => ({ row: w, x0: w.x0, x1: w.x1, y: w.y })), beds: stage.platforms.filter((p) => p.tide && p.x < row.x1 && p.x + p.width > row.x0), floats: row.floatIds.map((id) => stage.platforms.find((p) => p.id === id)!), pool: null, sand: null, all: [] };
+      return { row, water: stage.openWater![row.water], y: s.y, done: 0, move: null, gray: s.gray, clear: s.clear, clearTo: s.clear, clears: TIDE.clears, best: Infinity, masts: (row.masts ?? []).map((m, k) => ({ row: m, up: -1, lying: stage.platforms.find((p) => p.id === row.mastIds![k][0])!, nest: stage.platforms.find((p) => p.id === row.mastIds![k][1])! })), puddles: stage.openWater!.filter((w, i) => i !== row.water && isPuddle(w, row)).map((w) => ({ row: w, x0: w.x0, x1: w.x1, y: w.y })), beds: stage.platforms.filter((p) => p.tide && p.x < row.x1 && p.x + p.width > row.x0), floats: row.floatIds.map((id) => stage.platforms.find((p) => p.id === id)!), pool: null, sand: null, all: [] };
     });
     warmOpenWater(this.tides.some((q) => q.row.gray || q.row.moves.some((m) => m.mud)));
     warmTide(this.tides.flatMap((q) => [...(q.row.floats ?? []).map((f) => f.kind), ...(q.masts.length ? ['mast'] : [])]));
@@ -145,6 +146,8 @@ export class TidePiece implements StagePiece {
       if (q.gray) q.clear = q.y;
       q.gray = false;
       q.clearTo = to.clear;
+      // (a deep one goes clear faster: nothing of it lasts longer than TIDE.longest)
+      q.clears = Math.max(TIDE.clears, (q.clearTo - q.clear) / (TIDE.longest - 0.5));
       sound.playSplash(1);
     }
     if (m.mud && !q.move) q.water.mud = m.mud;
@@ -176,7 +179,7 @@ export class TidePiece implements StagePiece {
       const to = Math.max(f.top, low, q.best + gap);
       if (to < q.y) q.y = Math.max(to, q.y - TIDE.follow * Math.min(1, (q.y - to) / 60 + 0.12) * dt);
     }
-    if (q.clear < q.clearTo) q.clear = Math.min(q.clearTo, q.clear + (q.clear < q.y + TIDE.swims ? TIDE.clearsFirst : TIDE.clears) * dt);
+    if (q.clear < q.clearTo) q.clear = Math.min(q.clearTo, q.clear + (q.clear < q.y + TIDE.swims ? TIDE.clearsFirst : q.clears) * dt);
     if (busy && !q.move && q.clear >= q.clearTo) this.rests(q, host);
     if (q.y !== was || busy) {
       this.bear(q, q.y - was, host);

@@ -579,7 +579,8 @@ const LOW_WALL = 120;
 /** the top of the bank whose `side` stands at x, or nothing's: far up */
 const bankTop = (banks: readonly Platform[], x: number, side: 'left' | 'right'): number => banks.find((q) => Math.abs((side === 'left' ? q.x : q.x + q.width) - x) < 6)?.y ?? -Infinity;
 /** the beds' ends against the painted ground: worn off at a shelf's open edge, run on in under a face that leans back, flush to a straight one */
-function fitBeds(r: OpenWaterRow, beds: Bed[], platforms: readonly Platform[]): void {
+function fitBeds(r: OpenWaterRow, all: Bed[], platforms: readonly Platform[]): void {
+  const beds = all.filter((b) => b.top === undefined);
   const banks = groundBanks(platforms);
   // (the bank whose side stands at x over this bed: does its face lean back?)
   const leans = (x: number, side: 'left' | 'right', y: number) => {
@@ -595,9 +596,13 @@ function fitBeds(r: OpenWaterRow, beds: Bed[], platforms: readonly Platform[]): 
     // (its foot stands over the water's and the sand's end there)
     if (!l && upL > 0 && upL <= LOW_WALL) b.lowL = b.y - upL;
     if (!q && upR > 0 && upR <= LOW_WALL) b.lowR = b.y - upR;
+    // (the same floor goes on under what hangs there, with sand of its own: the two meet flush, or their feet lay twice over one another)
+    if (all.some((k) => k.top !== undefined && !k.bare && k.w1 === b.w0 && k.y === b.y)) { b.endL = undefined; b.x0 = b.w0; }
+    const onR = all.some((k) => k.top !== undefined && !k.bare && k.w0 === b.w1 && k.y === b.y);
     // (between two feet of the same bed, a post narrower than two such ends: one bed runs on through under it)
     if (l && l.y < b.y && l.w1 - l.w0 < UNDER_FACE * 2 && beds[i - 2]?.y === b.y) { b.endL = undefined; b.x0 = b.w0; }
-    if (q && q.y > b.y) b.endR = 'open';
+    if (onR) b.x1 = b.w1;
+    else if (q && q.y > b.y) b.endR = 'open';
     else if (q && q.w1 - q.w0 < UNDER_FACE * 2 && beds[i + 2]?.y === b.y) b.x1 = q.w1;
     else if (upR > LOW_WALL && leans(b.w1, 'left', b.y)) { b.endR = 'under'; b.x1 = b.w1 + UNDER_FACE; }
   });
@@ -625,7 +630,21 @@ export function bedsOf(r: OpenWaterRow, platforms: readonly Platform[]): Bed[] {
     else out.push((at = { x0: x, x1: Math.min(r.x1, x + 5), y, w0: 0, w1: 0 }));
   }
   for (const b of out) { b.w0 = b.x0; b.w1 = b.x1; }
-  return out;
+  // (what hangs in the water has a floor under it too: its own water, and its sand where the hanging thing is wide. It had none: a strip with a hard edge; ENG-W6TIDE)
+  const low: Bed[] = [];
+  for (const b of out) {
+    const m = (b.x0 + b.x1) / 2, p = floors.find((q) => q.type === 'solid' && !q.broken && Math.abs(q.y - b.y) < 1 && m >= q.x - 4 && m <= q.x + q.width + 4), top = p ? p.y + p.height : Infinity;
+    if (top >= r.bed) continue;
+    let last: Bed | null = null;
+    for (let x = b.x0; x < b.x1; x += 5) {
+      const y = r.y + depthAt({ ...w, surfaceY: top - 0.5 }, x + 2, floors) + (top - 0.5 - r.y);
+      if (last && last.y === y) last.x1 = last.w1 = Math.min(b.x1, x + 5);
+      else low.push((last = { x0: x, x1: Math.min(b.x1, x + 5), y, w0: x, w1: Math.min(b.x1, x + 5), top: b.y + 8 }));
+    }
+  }
+  // (fitBeds runs the sand of two sides that lie level through under a narrow one by itself)
+  for (const b of low) if (b.x1 - b.x0 < UNDER_FACE * 2 && out.some((q) => q.x1 === b.x0 && q.y === b.y) && out.some((q) => q.x0 === b.x1 && q.y === b.y)) b.bare = true;
+  return [...out, ...low];
 }
 
 export const OPEN_WATER_PIECE: PieceKind = { id: 'openWater', start: (stage, host) => (stage.openWater?.length ? new OpenWaterPiece(stage, host.easy) : null) };
