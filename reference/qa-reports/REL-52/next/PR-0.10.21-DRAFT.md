@@ -1,0 +1,87 @@
+<!-- DRAFT (REL-52, 12-23), written against the J9 candidate b3ffceed29c9c09981a25990b4f984b90b637ae2. Every [FILL] waits for the head that ships; a line taken from a lane's report is
+     REPORTED until it is read again on that head. No pull request is opened from this: only on Matt's word. -->
+# Release 0.10.21: all the way up to her parlour (5-5 to 5-9 rebuilt)
+
+**Candidate:** `[FILL branch]`, frozen at `[FILL hash]`. Its full candidate run: [FILL run, result]. Built on 0.10.20 (PR #97, main `ba83039a1708e9db2fc63feadcbb327c9171e13c`).
+**Merging:** please use **"Create a merge commit"** (the other two buttons would stop the live site from publishing).
+
+## What a player gets
+Five hand-made stages take the place of World 5's old 5-5 to 5-9.
+- **5-5, The Golden Dare.** He can pick the golden orchid, but then that resting place is gone. What he took he can plant at a sleeping stump further on, where it is worth more. Teapots lift
+  his open leaf, baskets hang over the drops, and near the end come two long leaps with a breaking bough between them.
+- **5-6, No Tea, Thank You.** He creeps under long tablecloths while polite butlers pour, always a beat late. Dot pulls the ribbons and does the rude bits. Ten places, no two alike.
+- **5-7, Just for a Minute.** One great tree, climbed storey by storey, with a choice of ways up. Everyone in it sat down for just a minute.
+- **5-8, Where She Stopped.** Moonflowers breathe, and his steps are there only in their light, or only in their dark. Near the end the light goes over in a wave, and he walks with it.
+- **5-9, Table for One.** Fourteen rooms up the parlour stairs, each one screen with one rule. A miss puts him back at that room's door at once and costs nothing. At the end, whoever missed sees his
+  lost tries together.
+- **A drop in 5-5 to 5-9 goes down into banks of mist**, so only a bough looks like something to stand on.
+- **No level opens on an empty sky.** On a slow phone the title card waits, 4 seconds at most, until the first view's trees are there.
+- **5-4: the evening woods no longer flash up in the afternoon.** The change of light in World 5 no longer holds the picture still for a fifth of a second and more (below).
+- **What's New, 0.10.21, "All the way up to her parlour"** (the lead's words): "World 5 goes on: five new stages, all the way up to her parlour." / "5-5: I can pick the golden orchid, but then my
+  resting place is gone. Do I dare?" / "5-6: I creep under the tablecloths. Dot does the rude bits." / "5-7: a whole tree of hiding places. Everyone in it sat down for just a minute." / "5-8: the
+  moonflowers breathe. I walk when they do, and I don't stop to stare." / "5-9: tiny rooms up the stairs, one rule in each. If I miss, I start that room again." / "On a slow phone, a level now
+  waits for its trees. It never opens on an empty sky." / "5-4: the evening woods don't flash up in the afternoon any more."
+
+## What else changes
+- **Other levels' layouts** against live 0.10.20: [FILL the lock on the head that ships, 3,264 builds]. By the joins' own locks so far (REPORTED, ENG-W5JOIN): 2-8 (its flags, Easy's hearts), 4-9 (its
+  petals), 5-1 to 5-4 (where Dot's help comes; 5-2's collectibles). Nothing else moved.
+- **World 5's medals count what is laid now**: treats left alone, and flowers from the shy orchids on a new counter. Medals already won are kept; a test opens a 0.10.19 save. [FILL: checked on the head]
+- World 5's climbs are drawn without the borrowed perch behind them; his paws hold every net (4-5's too); an unlit flag in World 5 has the soft light again, the gold rim stays elsewhere.
+- The boss lairs' drawings were gone over (ENG-LAIRDRAW). [FILL: one line from that lane on what a player sees]
+- The old 5-5 to 5-9 and the pieces no level lays are deleted with their tests.
+
+## Known, and left for later
+- **5-7 upright: one stop near its top.** [FILL: the reading, place and length, from its lane]
+- **5-4's memory** is over our own rule of about 300 MB of decoded pictures a stage, as on 0.10.20 (at most 404 MB there, upright). [FILL: read on this head]
+- **5-6 and 5-8 are easier than the lead asked**, by the test players and the shared hand (5-6 Normal: a kid loses 1.4 tries, a grown-up 1.0). The shared hand's habits are guesses: how hard the five are, only
+  people can say.
+- **5-9, helped past once in a while:** 2 of 360 test plays needed a lift (one on Normal in room 4, one on Easy at x 1,629). The other 358 finished alone. (REPORTED, DIRECT-59, `93a2cdec8`)
+- **5-5 upright on Normal: two mist banks lie nearly level** at x 6,660 and x 8,582, just at our own check's bar. (REPORTED, ENG-LIGHT)
+- **5-9: no test notices a room that makes him stand and wait.** The time test asks only that the model never says longer than a real play. A second row comes after this release. (CHECKED, REL-52)
+- [FILL: every red of the full run, by name; w5ReachPieces 8 if it is still open]
+
+**Frame times** against 4-3, middle and p95; our bar is 1.2. One walk each, on a software renderer, not a phone; each lane's own reading on its own commit. [FILL: read all five again on the head that ships]
+
+| | upright | sideways | read by, on |
+|---|---|---|---|
+| 5-5 | 1.04, 1.11 | 0.95, 1.06 | ENG-LIGHT, before its last small change to the haze |
+| 5-6 | 0.91, 0.82 | 1.03, 0.98 | the same |
+| 5-7 | [FILL] | [FILL] | last reading 1.20 upright (REL-51), before two leaps were added |
+| 5-8 | 1.09, 1.03 to 1.16 | 0.92, 0.86 | DIRECT-58, `2531065b`, before the new posts |
+| 5-9 | 1.00, 1.10 | 0.93, 1.10 | ENG-LIGHT, one run on its own commit; [FILL: with room 14 in it] |
+
+**The change of light**, longest time between two pictures, real clock, one page (REL-51, `c3918fa2f`): 5-1 upright 200 to 300 ms, now 100 to 117; 5-1 sideways 267, now 100 (one run); 5-2 upright
+200 to 267, now 100 to 117.
+
+## Merged into this branch
+[FILL from ENG-W5JOIN's table: the last hash of each lane.] Last hashes so far: 5-5 `b6da92d047f61b5117d856ead8bac82b72ebd252`, 5-6 `8191fab4f8c743aabd36db88079da65c8d0d0c8c`, 5-7
+`6c4083996c392ea55dd25b2ecb15a7535d5feda5`, 5-8 `75b5c4ec7f776019842975060a47e5de828ae64f`, 5-9 `c8078d32ade24ba1dbcaa2bba9af8634f8f45183` (code `93a2cdec8`), the light
+`eafc49b6a559af479f72bc2b28a8b9b3f1c7e542`.
+
+## The checks
+| Check | On | By | Result |
+|---|---|---|---|
+| the whole test suite and every gate, CI | the head that ships | CI | [FILL] |
+| the dry run of the suite in four shares | `b3ffceed2` | four sessions | [FILL; proves nothing for the head that ships] |
+| the layout lock against live 0.10.20, 3,264 builds | [FILL] | | [FILL] |
+| test players, 40 seeds, both settings: 5-6 | `c3bd6846c` | DIRECT-56 | 360 of 360 alone (REPORTED) |
+| the same: 5-7 | | DIRECT-57 | [FILL on `6c4083996`] |
+| the same: 5-8 | `8b650b26` | DIRECT-58 | 360 of 360 alone (REPORTED) |
+| the same: 5-9 | `93a2cdec8` | DIRECT-59 | 358 of 360 alone, none under two minutes (REPORTED) |
+| test players, 12 seeds: 5-5 | its last | DIRECT-55 | 108 of 108, two lives lost, quickest 2:11 (REPORTED) |
+| start to door on the built page, both ways up, all five | [FILL] | the lead | [FILL] |
+| the time model on 5-9's rooms | `93a2cdec8` | REL-52 | 1.6 s a room; twelve plays, quickest 140.9 s, the model 139.6 (CHECKED) |
+| the store build, the test page (how many files), clipcheck, drawcheck | [FILL] | | [FILL] |
+
+## Play Store §6
+| # | Item | Proof |
+|---|---|---|
+| 1 | Nothing tappable or readable under the insets | [FILL clipcheck]. Five files of `src/components` changed (Dot's cards, the story player, the satchel, the veil, the stage's clue) |
+| 2 | Back does something sensible on a new screen | no new screen [FILL: read on the head] |
+| 3, 4 | Nothing sent off the phone, nothing loaded from the web | [FILL the store build's check]. In the diff to `b3ffceed2`: no new address and no wake line; one new fetch, `stripAside.ts`, of the game's own backdrop strips [FILL: read on the head] |
+| 5 | Sound stops in the background | `src/audio` untouched |
+| 6 | Leaving, coming back and rotating keep the place | [FILL] |
+| 7 | No dead ends | [FILL: the lead's plays] |
+| 8 | Saves survive | [FILL]: World 5's cake record keeps its stages now, and orchid flowers have a counter of their own; a 0.10.19 save is a test's fixture |
+
+The APK's build inputs (`android/`, `capacitor.config.ts`, `public/`, `scripts/`) are untouched up to `b3ffceed2`; only package.json's version number moves.
