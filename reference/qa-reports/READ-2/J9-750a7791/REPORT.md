@@ -5,7 +5,7 @@
 | find on b3ffceed | now |
 |---|---|
 | 5-7's evening never came | comes from about y 4,400, night over the last climb, both shapes |
-| 5-6's late dusk never came | comes in from about x 20,500 and holds to the door, both shapes |
+| 5-6's late dusk never came | half in at x 21,104, whole by x 22,834, and holds to the door, both shapes |
 | sawn limbs behind 5-7's storeys | leaves lie over every cut end |
 
 ## What was run
