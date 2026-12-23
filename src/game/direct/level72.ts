@@ -9,11 +9,13 @@
  *   THE SECOND WALL storeys 7 to 15, harder by looking and never by finer thumbs: the sides changed, stones that cross the water, the noses on 11 and 14; on 14 the stone has to be asked first
  *   THE TOP         the great bird
  *
- * NOT REGISTERED YET (registry.ts): played as the toy 7-97 till the birds, the price of a fall and the great bird are in.
+ * NOT REGISTERED YET (registry.ts): played as the toy 7-92 (`?fixture=climb`, `window.__play('7-92')`; as a page `build.py --toy climb`) till the birds, the price of a fall and the great bird are in.
  */
 import type { Beat, DirectLayout, DirectLevel, Floor, Setting } from './lay.ts';
 import type { ClimbRow, StonePlace } from '../climbStones.ts';
 
+/** its toy, till it is registered */
+export const WALL_TOY_72 = '7-92';
 export const WORDS_72 = { goal: "Climb the old wall. Don't get comfortable.", bless: 'Bless you.' } as const;
 /** a wall's parts (px): the shaft; the wall behind it; the plank at the end of a stair, the foothold half way up each rise, a doorway; how thick a floor and a beam are; the sleepy stone's time in the wall (s) */
 export const WALL_72 = { shaft: 420, wall: 26, plank: 72, peg: 44, door: 132, floor: 20, beam: 16, sleepy: 0.8, face: 140, petal: 48 } as const;
@@ -109,12 +111,17 @@ export function places72(s: Setting, second: readonly Storey[] = SECOND_WALL) {
   return { base, path: base + G.under, A, yA, out, sills, inB, B, top: B.ys[B.ys.length - 1], width: B.x1 + 620, height: base + G.under + G.below };
 }
 
-export function layout72(s: Setting, second: readonly Storey[] = SECOND_WALL): DirectLayout {
+/** where a play may start (the toy's page): the foot, before the first nose, the garden, the foot of the second wall, the crux, the last storey */
+export const STARTS_72 = ['foot', 'nose', 'garden', 'second', 'crux', 'last'] as const;
+export type Start72 = (typeof STARTS_72)[number];
+export function layout72(s: Setting, from: Start72 = 'foot', second: readonly Storey[] = SECOND_WALL): DirectLayout {
   const G = GROUND_72, T = WALL_72, P = places72(s, second), { A, B, yA, base, path, top } = P, first = layWall(FIRST_WALL, A, 0), last = layWall(second, B, A.places.length % 3), mouth = A.stair - T.face;
   const water = (W: WallAt, top: number, foot: number, stone: number) => ({ x0: W.x0 + 182, x1: W.x0 + 238, top, bottom: foot, foot: 'pool' as const, stone: [182 + T.wall + stone, 182] as [number, number] });
-  const crux = second.length - 2;
+  const crux = second.length - 2, starts: Record<Start72, { x: number; floor: number }> = {
+    foot: { x: 120, floor: path }, nose: { x: A.x0 + 60, floor: A.ys[FIRST_WALL.length - 1] }, garden: { x: A.x1 + 60, floor: yA }, second: { x: P.inB + 60, floor: yA }, crux: { x: B.x0 + 60, floor: B.ys[crux] }, last: { x: B.x0 + 60, floor: B.ys[crux + 1] },
+  };
   return {
-    width: P.width, height: P.height, spawn: { x: 120, floor: path }, exit: { x: B.x1 + 320, floor: top }, fall: 'heart', flagsMet: true,
+    width: P.width, height: P.height, spawn: starts[from], exit: { x: B.x1 + 320, floor: top }, fall: 'heart', flagsMet: true,
     beats: [
       {
         name: 'the foot', x0: 0, x1: mouth,
