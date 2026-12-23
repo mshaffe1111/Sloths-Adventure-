@@ -86,7 +86,7 @@ test('stages teach in order: first a harmless zone on open ground, then gaps, th
 /** a built-directly level's zone rows (direct/lay.ts Beat): the row, and the kind of zone lay.ts lays from it. A level declares the kinds
  *  its own beats lay, nothing else (ENG-CAM39 job 11c, 12-14: the reader counted only `dark`, so 3-9's spore puffs, beat 4's own data,
  *  read as undeclared). The test under this one holds this list to lay.ts itself, so a new zone row cannot be missed here */
-const DIRECT_ZONE_ROWS: Readonly<Record<string, string>> = { gusts: 'wind', spores: 'spore', dark: 'dark', nights: 'dark' };
+const DIRECT_ZONE_ROWS: Readonly<Record<string, string>> = { gusts: 'wind', spores: 'spore', dark: 'dark' };
 /** a built-directly level's beat rows that lay its world's own thing as a PIECE, not a zone (the lead's ruling 12-21, REL-49): a spray
  *  lift is World 4's warm air, its wind (direct/lay.ts:1136 "a spray is World 4's warm air": the engine's and the level check's updrafts,
  *  as 4-7 lays it). The row, and the world's kind it stands for. A level declares these kinds too; the pieces it laid are counted from

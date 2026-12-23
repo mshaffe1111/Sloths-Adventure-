@@ -1,7 +1,0 @@
-not ok 40 - route: down onto ground right under his own, he walks off an open end, never through it, and never through a trunk at the end
-  error: 'down at x 150: through the branch or past the trunk, not off its open left end'
-not ok 41 - route: a jump down past ground in between lands on that ground first
-  error: 'the middle ledge is on the way: walk 150,280->600,280 | jump 600,280->700,580 | walk 700,580->2200,580'
-not ok 42 - route: a fall deeper than a fall zone allows, inside the zone, is a respawn, never the way down
-  error: 'down at x 700, inside the fall zone'
-not ok 43 - beats: rotten wood that goes before a run gets across it is a hop; rotten wood that holds a run is walked

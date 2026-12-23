@@ -441,7 +441,7 @@ export class RudePlay {
     let q = this.pics.get(key) ?? null;
     if (!q) {
       const c = this.w.cloths![i];
-      q = tablePic(c.x1 - c.x0, cloth);
+      q = tablePic(c.x1 - c.x0, cloth, c.tint);
       if (q) this.pics.set(key, q);
     }
     return q;
