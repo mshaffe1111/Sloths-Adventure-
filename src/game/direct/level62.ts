@@ -98,14 +98,15 @@ export function build62(s: Setting, from = 1, to = 10): { layout: DirectLayout; 
   if (from > 1) { beat('0 the near bank'); bank(420, 66); }
 
   if (on(1)) {
+    // (the first card goes once he has rolled under, so the second is up while he needs it)
     // THE CLAW'S THREE MOVES, over clear water: a miss is a swim, and a row of petals down there is a road of its own
     beat('1 over, under, up');
     const a = bank(480, 66); petal(a[0] + 330, 66);
     const x0 = x;
     const one = claw(60, 680, 134, { from: 'left', stumps: [[240, 320]], trunk: [470, 640], name: 'one' }); petal(one[0] + 110, 134);
-    b.says!.push({ x: a[1] - 170, text: LINES_62.under, teach: true, warn: true, does: 'claw-under', passX: one[0] + 330 }, { x: one[0] + 180, text: LINES_62.up, teach: true, does: 'claw-up', passX: one[1] + 240 });
+    b.says!.push({ x: a[1] - 170, text: LINES_62.under, teach: true, warn: true, does: 'claw-under', passX: one[0] + 330 }, { x: one[0] + 180, text: LINES_62.up, teach: true, passX: one[1] + 240 });
     const two = claw(60, 700, 160, { trunk: [170, 350], stumps: [[430, 510], [580, 654]], knob: true, name: 'two' }); petal(two[0] + 80, 160);
-    b.says!.push({ x: two[0] + 200, text: LINES_62.round, teach: true, does: 'claw-round', passX: two[1] + 10 });
+    b.says!.push({ x: two[0] + 200, text: LINES_62.round, teach: true, passX: two[1] + 10 });
     x += 80;
     b.water!.push({ kind: 'clear', x0, x1: x, y: WATER, bed: BED, fish: 9, dress: [{ n: 'root-arch', x: x0 + 640, b: BED + 6, w: 430 }, { n: 'cattails', x: x0 + 1180, b: WATER + 74, w: 90 }], petals: [[x0 + 420, WATER + 120], [x0 + 900, WATER + 90]] });
     b.floors!.push({ x0, x1: x, y: BED });
