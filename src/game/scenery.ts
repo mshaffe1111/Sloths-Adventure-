@@ -27,7 +27,7 @@ import { backdropStage, canopyFor, paintedFor, peekPainted, onPaintedReady, hasP
 import { w5Mood, type W5Mood } from './w5Backdrop.ts';
 import { passPart, risePart, seamAt, type LightMood } from './w5LightRow.ts';
 import { W5_SEAMS } from './w5SeamData.ts';
-import { HAZE_BANK, type HazeBank } from './w5GapMist.ts';
+import { bankHides, HAZE_BANK, type HazeBank } from './w5GapMist.ts';
 import { lessMotion } from './w5LightLook.ts';
 import { paintBiomeMid } from './biomes.ts';
 import { hasKit, paintNearPlant, paintFrontClump, paintFrontHang } from './envKit.ts';
@@ -2274,16 +2274,21 @@ const HAZE = { far: { at: 0.7, par: 0.09, drift: 3 }, mid: { at: 0.8, par: 0.25,
 let haze: HazeBank | null = null;
 /** the row of the view from which that bank hides all behind it */
 const hazeFrom = (of: 'far' | 'mid', vh: number, ps: number, yOff: number): number => { const pl = stripTop(of, vh, ps, yOff); return pl.top + pl.dh * HAZE[of].at; };
-function layHaze(ctx: CanvasRenderingContext2D, of: 'far' | 'mid', from: number, ps: number, camX: number, vw: number, vh: number, a: number, time: number): void {
+function layHaze(ctx: CanvasRenderingContext2D, of: 'far' | 'mid', from: number, ps: number, camX: number, vw: number, vh: number, a: number, time: number, until = Infinity): void {
   if (!haze || a <= 0.004 || canvasLost(haze.cv, 'haze bank')) return;
   const { par, drift } = HAZE[of], dh = stripTop(of, vh, ps).dh, w = dh * HAZE.w, h = dh * HAZE.h, y0 = from - h * HAZE_BANK.full, end = Math.min(vh, backdropStop + 2), was = ctx.globalAlpha, q = ctx.imageSmoothingQuality;
-  if (y0 >= end) return;
+  if (y0 >= Math.min(end, until)) return;
+  // (`until`: nothing of it from there down, for the bank before it hides that. Clipped at a whole device pixel, the picture itself laid as ever: with fewer of its rows
+  //  asked for, the browser rounded one row high above the cut otherwise, 2 of 255)
+  const cut = until < end, k = cut ? devScale(ctx) : 1;
+  if (cut) { ctx.save(); ctx.beginPath(); ctx.rect(0, 0, vw, Math.ceil(until * k) / k); ctx.clip(); }
   ctx.globalAlpha = a;
   ctx.imageSmoothingQuality = 'low';
   const rows = Math.min(1, (end - y0) / h) * haze.cv.height, slip = camX * par + (lessMotion() ? 0 : time * drift) + (of === 'mid' ? w * 0.37 : 0);
   // (a hair over its neighbour, never a line between two)
   for (let x = -(((slip % w) + w) % w); x < vw; x += w) ctx.drawImage(haze.cv, 0, 0, haze.cv.width, rows, x, y0, w + 0.5, (rows / haze.cv.height) * h);
   if (y0 + h < end) { ctx.fillStyle = haze.foot; ctx.fillRect(0, y0 + h - 0.5, vw, end - y0 - h + 0.5); }
+  if (cut) { ctx.restore(); return; }
   ctx.globalAlpha = was;
   ctx.imageSmoothingQuality = q;
 }
@@ -2859,7 +2864,11 @@ export function renderScenery(ctx: CanvasRenderingContext2D, world: number, camX
     const gradeOf = (g?: string) => g ?? rgba(look.grade[0], look.grade[1]);
     // (up a climb: how far each strip has sunk under him, once the tops of the forest are in to stand in its place)
     const high = lt && climb && highReady() ? highOf(climb, camY, vw, vh, ps) : null;
-    const banked = (of: 'far' | 'mid') => layHaze(ctx, of, hazeFrom(of, vh, ps, of === 'far' ? yo * 0.3 + (high?.far ?? 0) : yo * 0.8), ps, camX, vw, vh, 1 - (high?.k ?? 0), time);
+    // (the far one only down to where the near one, laid after it, hides it whole: the two painted one over the other to the foot of the screen were the dearest
+    //  drawing of 5-5 upright, 4.6 ms of 28. Up a climb the near one thins out, and nothing is cut)
+    const nearFrom = () => hazeFrom('mid', vh, ps, yo * 0.8);
+    const banked = (of: 'far' | 'mid') => layHaze(ctx, of, of === 'far' ? hazeFrom('far', vh, ps, yo * 0.3 + (high?.far ?? 0)) : nearFrom(), ps, camX, vw, vh, 1 - (high?.k ?? 0), time,
+      of === 'far' && !(high && high.k > 0) ? bankHides(nearFrom(), stripTop('mid', vh, ps).dh * HAZE.h) : Infinity);
     // (up over the forest its tops lay bare under the boughs, a level band like a floor: a bank of the same haze stands among them, only their crowns out of it.
     //  Not where the great trees stand on in them: there they are the forest's own)
     const toppedAt = high && !high.trees && haze ? highTop(high, vh) + HAZE.tops * vh : Infinity;

@@ -5,7 +5,8 @@ import './headlessDom.ts';
 import { test } from 'node:test';
 import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
-import { wayLies, BOUGHS, boughWays, deepTone, drawGapMist, dropFloor, dropSpans, bankShape, HAZE_BANK, GAP_MIST, gapLight, LOW, mistAt, mistDark, mistEdge, mistLine, openDrops } from './w5GapMist.ts';
+import fs from 'node:fs';
+import { wayLies, BOUGHS, boughWays, deepTone, drawGapMist, dropFloor, dropSpans, bankHides, bankShape, HAZE_BANK, GAP_MIST, gapLight, LOW, mistAt, mistDark, mistEdge, mistLine, openDrops } from './w5GapMist.ts';
 import { MOOD_LOOK } from './w5LightLook.ts';
 import { layDirect } from './direct/lay.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
@@ -254,4 +255,19 @@ test('the haze by the great trees lies in uneven banks that go down into the dar
   const row = Array.from({ length: q.w }, (_, x) => q.d[at(x, Math.round(q.h * 0.4))]);
   assert.ok(Math.max(...row) - Math.min(...row) > 0.12, 'with banks in it');
   for (let y = 0; y < q.h; y++) assert.ok(Math.abs(q.a[at(0, y)] - q.a[at(q.w - 1, y)]) < 30 && Math.abs(q.d[at(0, y)] - q.d[at(q.w - 1, y)]) < 0.04, `its two ends meet at row ${y}`);
+});
+
+test('the far bank ends only where the near one hides it whole, however large it is drawn: no part of it that is cut could have been seen', () => {
+  const q = bankShape(), N = HAZE_BANK.h;
+  for (const h of [300, 706.4, 1519, 3040]) {
+    // (the near bank as scenery.ts layHaze puts it: whole in the row `from`)
+    const from = 900, y0 = from - h * HAZE_BANK.full, cut = bankHides(from, h);
+    // (a picture drawn larger: a row of the view mixes the two rows of the picture its middle lies between)
+    const near = (y: number, x: number) => { const r = ((y + 0.5 - y0) / h) * N - 0.5, i = Math.floor(r), at = (j: number) => q.a[Math.min(N - 1, Math.max(0, j)) * q.w + x]; return at(i) + (at(i + 1) - at(i)) * (r - i); };
+    // (and the far one, cut there, has half a row of its own above the cut that no longer mixes with the next: that must be hidden too)
+    for (let y = Math.floor(cut - h / N / 2) - 1; y < y0 + h; y++) for (let x = 0; x < q.w; x++) assert.ok(near(y, x) > 254.9, `h ${h}, row ${y} (cut at ${cut.toFixed(1)}), column ${x}: ${near(y, x).toFixed(1)} of 255`);
+    assert.ok(cut - from < h * 0.035, 'and it is cut soon after');
+  }
+  const src = fs.readFileSync(new URL('./scenery.ts', import.meta.url), 'utf8');
+  assert.match(src, /of === 'far' && !\(high && high\.k > 0\) \? bankHides\(nearFrom\(\), stripTop\('mid', vh, ps\)\.dh \* HAZE\.h\) : Infinity/, 'nothing is cut where the near bank thins out, up a climb');
 });

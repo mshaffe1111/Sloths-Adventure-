@@ -296,6 +296,9 @@ function pic(a: LightMood, b: LightMood, k: number, of: 'mist' | 'low' | 'roots'
 export const HAZE_BANK = { w: 128, h: 80, full: 0.26, deep: 0.62 } as const;
 export interface HazeBank { cv: HTMLCanvasElement; /** its last row's one colour, on down from there */ foot: string }
 let hazeShape: Shape | null = null;
+/** the row of the view from which a bank `h` px high, whole in the row `from`, hides all that is behind it: its first wholly solid row and one more of its picture's, for a
+ *  picture drawn larger mixes each row with the next */
+export const bankHides = (from: number, h: number): number => from + 1 + (2 * h) / HAZE_BANK.h;
 export function bankShape(): Shape {
   if (hazeShape) return hazeShape;
   const { w, h, full, deep } = HAZE_BANK, q = (hazeShape = shapeOf(w, h)), soft = (u: number) => { const c = Math.min(1, Math.max(0, u)); return c * c * (3 - 2 * c); };
