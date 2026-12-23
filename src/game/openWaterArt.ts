@@ -7,6 +7,7 @@
  *   gray    a ruler-straight top that never moves; solid; nothing in it but the trees upside down
  * One lookup (`pic`) hands out every picture, so a painted frame drops in by name.
  */
+import { css, layHour, skyHour, skyHourKey, thin } from './skyHours.ts';
 import { trackAtlas } from './atlasLoader.ts';
 import type { OpenWaterRow } from './openWater.ts';
 
@@ -35,8 +36,17 @@ export type WaterFrame = keyof typeof WATER_FRAMES;
 /** the baked pictures' px per world px */
 const DENSITY = 2;
 const baked = new Map<string, HTMLCanvasElement>();
+/** the hour the pictures kept here were made in (skyHours.ts): another stage's hour makes them again */
+let madeIn = '';
+function sameHour(): void {
+  if (madeIn === skyHourKey()) return;
+  madeIn = skyHourKey();
+  baked.clear();
+  deepPics.clear();
+}
 
 function pic(name: WaterFrame, i = 0): HTMLCanvasElement | null {
+  sameHour();
   const key = `${name}${i}`;
   const had = baked.get(key);
   if (had) return had;
@@ -59,13 +69,13 @@ export function warmOpenWater(gray: boolean): void {
   for (const n of Object.keys(WATER_FRAMES) as WaterFrame[]) if (gray || !GRAY_ONLY.has(n)) for (let i = 0; i < WATER_FRAMES[n].n; i++) pic(n, i);
 }
 
+/** the sand's colours, top to foot: by day, or the hour's (skyHours.ts) */
+const SAND = ['#fbeec2', '#eed79c', '#d3b67c', '#a98d5f'] as const;
+const sandNow = (): readonly string[] => skyHour()?.sand ?? SAND;
 /** the sand slab's own light, top to foot */
 const slabPaint = (g: CanvasRenderingContext2D, h: number) => {
-  const s = g.createLinearGradient(0, 6, 0, h);
-  s.addColorStop(0, '#fbeec2');
-  s.addColorStop(0.35, '#eed79c');
-  s.addColorStop(0.62, '#d3b67c');
-  s.addColorStop(1, '#a98d5f');
+  const s = g.createLinearGradient(0, 6, 0, h), c = sandNow();
+  [0, 0.35, 0.62, 1].forEach((u, k) => s.addColorStop(u, c[k]));
   return s;
 };
 /** a small repeatable random */
@@ -75,14 +85,17 @@ const wrapX = (g: CanvasRenderingContext2D, w: number, draw: () => void) => {
   for (const d of [-w, 0, w]) { g.save(); g.translate(d, 0); draw(); g.restore(); }
 };
 
+/** the gray's colours, top to bottom, and what lies thinly over all of it: by day, or the hour's (skyHours.ts) */
+const GRAY = ['#929c9c', '#7b8587', '#4f5a5f'] as const, GRAY_VEIL = '#869092';
+const grayNow = (): { c: readonly string[]; veil: string } => { const h = skyHour(); return h ? { c: h.gray, veil: h.gray[1] } : { c: GRAY, veil: GRAY_VEIL }; };
 /** the gray body's last line, for what is filled on down under it */
-const GRAY_FOOT = '#5a6569';
+export const grayFoot = (): readonly [number, number, number] => { const { c, veil } = grayNow(), at = (s: string, k: number) => parseInt(s.slice(k, k + 2), 16); return [1, 3, 5].map((k) => Math.round(at(c[2], k) * 0.8 + at(veil, k) * 0.2)) as unknown as [number, number, number]; };
+/** what a clear water deeper than its picture has under that picture */
+export const clearFoot = (): string => skyHour()?.clear[3] ?? CLEAR[3];
 /** the gray's own colour, top to bottom: pale where the sky lies in it, darker down */
 export function grayWash(g: CanvasRenderingContext2D, w: number, h: number) {
-  const s = g.createLinearGradient(0, 0, 0, h);
-  s.addColorStop(0, '#929c9c');
-  s.addColorStop(0.45, '#7b8587');
-  s.addColorStop(1, '#4f5a5f');
+  const s = g.createLinearGradient(0, 0, 0, h), { c } = grayNow();
+  [0, 0.45, 1].forEach((u, k) => s.addColorStop(u, c[k]));
   g.fillStyle = s;
   g.fillRect(0, 0, w, h);
 }
@@ -111,13 +124,12 @@ function mirror(): HTMLImageElement | null {
 /** the bed's sand: how far down its picture its top lies at x (it repeats every picture); its ends' own top lies level at SAND_LEVEL */
 const dune = (x: number) => { const u = x / WATER_FRAMES.sand.w; return 14 + 5 * Math.sin(u * Math.PI * 4) + 3 * Math.sin(u * Math.PI * 10 + 2); };
 const SAND_LEVEL = 17;
+/** clear water's colours, top to foot, by day */
+const CLEAR = ['#b4ead6', '#83cfc0', '#4a9f9d', '#2a7078'] as const;
 const PAINT: Record<WaterFrame, (g: CanvasRenderingContext2D, w: number, h: number, i: number, c: HTMLCanvasElement) => void> = {
   clearBody(g, w, h) {
-    const sky = g.createLinearGradient(0, 0, 0, h);
-    sky.addColorStop(0, '#b4ead6');
-    sky.addColorStop(0.1, '#83cfc0');
-    sky.addColorStop(0.45, '#4a9f9d');
-    sky.addColorStop(1, '#2a7078');
+    const sky = g.createLinearGradient(0, 0, 0, h), c = skyHour()?.clear ?? CLEAR;
+    [0, 0.1, 0.45, 1].forEach((u, k) => sky.addColorStop(u, c[k]));
     g.fillStyle = sky;
     g.fillRect(0, 0, w, h);
     // far roots, softer the further off
@@ -165,17 +177,19 @@ const PAINT: Record<WaterFrame, (g: CanvasRenderingContext2D, w: number, h: numb
       for (let x = w; x >= 0; x -= 2) g.lineTo(x, top(x) + dy + th * (1 + 0.5 * Math.sin((x / w) * Math.PI * 8 + 1.2)));
       g.fill();
     };
-    band(0, 15, 'rgba(172, 240, 226, 0.5)');
-    band(0, 7, 'rgba(214, 252, 240, 0.75)');
+    const lit = skyHour()?.top;
+    band(0, 15, lit ? css(lit[0]) : 'rgba(172, 240, 226, 0.5)');
+    band(0, 7, lit ? css(lit[1]) : 'rgba(214, 252, 240, 0.75)');
     band(0, 2.4, 'rgba(255, 255, 255, 0.95)');
   },
   sand(g, w, h) {
     const top = dune;
     const s = g.createLinearGradient(0, 6, 0, h);
-    s.addColorStop(0, '#fbeec2');
-    s.addColorStop(0.35, '#eed79c');
-    s.addColorStop(0.75, 'rgba(206, 176, 118, 0.85)');
-    s.addColorStop(1, 'rgba(170, 140, 96, 0)');
+    const c = sandNow(), hour = skyHour();
+    s.addColorStop(0, c[0]);
+    s.addColorStop(0.35, c[1]);
+    s.addColorStop(0.75, hour ? thin(c[2], 0.85) : 'rgba(206, 176, 118, 0.85)');
+    s.addColorStop(1, hour ? thin(c[3], 0) : 'rgba(170, 140, 96, 0)');
     g.fillStyle = s;
     g.beginPath();
     g.moveTo(0, h);
@@ -326,6 +340,8 @@ const PAINT: Record<WaterFrame, (g: CanvasRenderingContext2D, w: number, h: numb
       g.quadraticCurveTo(x + lean * 0.5, y - up, Math.min(w - 3, x + lean), y + drop);
       g.stroke();
     }
+    const hour = skyHour();
+    if (hour) layHour(g, hour.earth, 0, 0, w, h);
   },
   sandUnder(g, w, h) {
     const c = pic('sand');
@@ -463,13 +479,14 @@ const PAINT: Record<WaterFrame, (g: CanvasRenderingContext2D, w: number, h: numb
     if (m) {
       const f = MIRROR, th = (w * (f.line - f.top)) / m.naturalWidth;
       g.save();
-      g.globalAlpha = 0.62;
+      // (in an hour of its own they are only a shade in it: the strip they come from is daylight's)
+      g.globalAlpha = skyHour() ? 0.3 : 0.62;
       g.translate(0, th);
       g.scale(1, -1);
       g.drawImage(m, 0, f.top, m.naturalWidth, f.line - f.top, 0, 0, w, th);
       g.restore();
     }
-    g.fillStyle = 'rgba(134, 144, 146, 0.2)';
+    g.fillStyle = thin(grayNow().veil, 0.2);
     g.fillRect(0, 0, w, h);
     g.fillStyle = '#dde3e2';
     g.fillRect(0, 0, w, 2.5);
@@ -672,7 +689,7 @@ export function drawGrayBody(ctx: CanvasRenderingContext2D, r: OpenWaterRow, v: 
   const x0 = Math.max(v.x0, a <= r.x0 ? r.x0 - UNDER_BANK : a), x1 = Math.min(v.x1, b >= r.x1 ? r.x1 + UNDER_BANK : b), H = WATER_FRAMES.grayBody.h;
   tile(ctx, 'grayBody', x0, x1, r.y, H);
   if (r.kind === 'gray' && x1 > x0 && v.y1 > r.y + H) {
-    ctx.fillStyle = GRAY_FOOT;
+    ctx.fillStyle = `rgb(${grayFoot().join(', ')})`;
     ctx.fillRect(x0, r.y + H - 1, x1 - x0, v.y1 - r.y - H + 1);
   }
 }
@@ -711,6 +728,7 @@ const coneAt = (u: number) => 1 - (1 - CONE.foot) * Math.pow(Math.max(0, Math.mi
 const murkAt = (y: number) => (y < MURK.up - 22 ? 1 : y < MURK.up ? 1 - (1 - MURK.on) * ease((y - MURK.up + 22) / 22) : MURK.on * (1 - ease((y - MURK.up) / MURK.down)));
 /** (`from`, `dir`: 'bodyIn' only: where in the gray's own picture it starts, and which side the clear water is, so the trees run on unbroken) */
 function deepPic(kind: DeepPic, depth: number, from = 0, dir: 1 | -1 = 1): HTMLCanvasElement | null {
+  sameHour();
   const key = `${kind}${depth}${kind === 'bodyIn' ? `:${from}:${dir}` : ''}`, had = deepPics.get(key);
   if (had) return had;
   if (typeof document === 'undefined') return null;
@@ -753,7 +771,7 @@ function deepPic(kind: DeepPic, depth: number, from = 0, dir: 1 | -1 = 1): HTMLC
     // (the gray's own colours at that depth, plain: it is stretched and parted, so nothing is drawn in it)
     g.translate(0, MURK.up - depth);
     grayWash(g, W, WATER_FRAMES.grayBody.h);
-    g.fillStyle = 'rgba(134, 144, 146, 0.2)';
+    g.fillStyle = thin(grayNow().veil, 0.2);
     g.fillRect(0, 0, W, WATER_FRAMES.grayBody.h);
     g.translate(0, depth - MURK.up);
     if (kind === 'murk') keep((_x, y) => murkAt(y));

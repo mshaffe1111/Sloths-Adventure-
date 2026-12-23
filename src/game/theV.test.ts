@@ -19,7 +19,8 @@ import { DIRECT_LEVELS } from './direct/registry.ts';
 import { layDirect, type DirectLayout } from './direct/lay.ts';
 import { threadFixtureConfig, threadFixtureFor, threadFixtureLevel } from './threadFixtureStage.ts';
 import { V_AT, V_TOY, vRow, vToyLayout } from './direct/theVHarness.ts';
-import { hangOf, inMud, MUD_OFF, pokeTimes, standFor, TOES, V, V_MOMENTS, type VRow } from './theV.ts';
+import { hangOf, inMud, MUD_OFF, pokeTimes, standFor, TOES, V, V_HELP, V_MOMENTS, type VRow } from './theV.ts';
+import { RINGS_HELP } from './ringsUp.ts';
 import { paintV, V_FRAMES, type VFrame } from './theVArt.ts';
 import { ROPE_FRAMES } from './heroRopeData.ts';
 import { ROPE_K } from './heroRope.ts';
@@ -337,6 +338,51 @@ test('he gives the last fruit back: on the bank, once, slowly, beside his ear, w
   }
 });
 
+test('he is there to give it: from a good way short of the bank he leaves his fruit and goes to wait; up in a second, the line while it is held out', () => {
+  for (const s of BOTH) {
+    setDifficulty(s);
+    // (no light in his way, and the row's own distance)
+    const layout = (q: Setting): DirectLayout => { const L = vToyLayout(q), T = vRow(q), b = L.beats[L.beats.length - 1]; b.water = b.water!.map((w) => ({ ...w, lights: undefined })); b.theV = [{ ...b.theV![0], fruit: undefined, gives: { x: T.e[1] + 34, floor: 770 } }]; return L; };
+    onToy(() => {
+      const T = vRow(s), r = at(T.e[0] - 60, 765), q = piece(r).now[4];
+      run(r, 30, {});
+      Object.assign(q, { mode: 'eat', t: 0, meal: -1, there: 1, x: T.e[0] + 40 });
+      put(r, T.e[1] - 500, 700);
+      // (carried along at a run, over his water)
+      let pokes = 0;
+      for (let i = 0; i < 135; i++) { put(r, Math.min(T.e[1] - 40, T.e[1] - 500 + i * 4), 700); r.frame({}); if (q.since >= 0) pokes++; }
+      assert.ok(Math.abs(q.x - (T.e[1] - 14)) < 24 && pokes === 0, `${s}: he waits at ${Math.round(q.x)}, the bank at ${T.e[1]}`);
+      put(r, T.e[1] + 34, 765);
+      const n = until(r, 90, {}, () => moments(r).includes(V_MOMENTS.gives));
+      assert.ok(n >= 0 && n / 30 < 1.5 && q.phase === 'hang', `${s}: the line after ${n / 30} s, the fruit held out`);
+    }, layout);
+  }
+});
+
+test("had by the spear a few times, Dot's help is about him: hang still, or watch for rings; never a jump's; both settings the same", () => {
+  for (const s of BOTH) {
+    setDifficulty(s);
+    onToy(() => {
+      const T = vRow(s);
+      // (creeping on through the rings, again and again; then stood on a low root, again and again)
+      for (const [how, want] of [['hung', V_HELP], ['stood', RINGS_HELP]] as const) {
+        const said: string[] = [], first = how === 'hung' ? hung(T.hang[0] + 70).r : at(T.road2[0] + 100, LOW);
+        const cb = (first.e as unknown as { callbacks: { onGuide?: (t: string, ms: number, down?: boolean) => void } }).callbacks, was = cb.onGuide;
+        cb.onGuide = (t, ms, down) => { if (!down) said.push(t); was?.(t, ms, down); };
+        const q = piece(first).now[how === 'hung' ? 2 : 1];
+        for (let n = 0; n < 4; n++) {
+          if (how === 'hung') { put(first, T.hang[0] + 70, 740); until(first, 20, { up: true, jump: true, press: true }, () => !!first.p.hanging); } else put(first, T.road2[0] + 100, LOW);
+          until(first, 400, {}, () => q.phase === 'rings');
+          until(first, 120, how === 'hung' ? { right: true } : {}, () => first.p.invincibleTimer > 0);
+          run(first, 40, {});
+        }
+        assert.ok(said.includes(want), `${s}, ${how}: she says '${want}', not ${JSON.stringify(said)}`);
+        assert.ok(!said.some((t) => /[Jj]ump|flick/.test(t)), `${s}, ${how}: nothing about a jump`);
+      }
+    });
+  }
+});
+
 test('light: he never comes into it, wherever Pokey swims in it; he paces its edge', () => {
   setDifficulty('normal');
   onToy(() => {
@@ -347,6 +393,14 @@ test('light: he never comes into it, wherever Pokey swims in it; he paces its ed
     run(r, 300, {}, () => { assert.ok(q.x < a || q.x > b, `at ${q.x}`); near = Math.min(near, Math.abs(q.x - a), Math.abs(q.x - b)); });
     assert.ok(near < 40 && q.since < 0 && moments(r).includes(V_MOMENTS.lit), `${Math.round(near)} px from its edge`);
     assert.ok(r.p.swim, 'and he swims there');
+    // (a light that comes over him with nowhere to go, at a bank: he is gone under, no wake in it; and there again when it has passed)
+    const w = r.e as unknown as { openW: { hushed(x: number): boolean } }, was = w.openW.hushed.bind(w.openW);
+    w.openW.hushed = () => true;
+    run(r, 20, {});
+    assert.ok(q.there === 0 && q.tail === 0, `under the light ${q.there} of him, ${q.tail} of his wake`);
+    w.openW.hushed = was;
+    run(r, 60, {});
+    assert.ok((q.there as number) > 0.9, 'back when it has gone');
   });
 });
 

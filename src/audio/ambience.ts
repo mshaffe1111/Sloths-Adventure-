@@ -50,16 +50,52 @@ interface Running {
   src: AudioBufferSourceNode | null;
   nextAt: number;
   last: number;
+  /** after a hush: when the next calls come (s of the audio clock), in order */
+  placed?: number[];
 }
+
+/** a hush: out over (s), how much is left of the place, away for (s), back over (s), and its first calls, s after it starts to come back */
+export const HUSH = { out: 0.9, left: 0.03, away: 4, back: 4, calls: [0.5, 2.1, 3.2] } as const;
 
 export class Ambience {
   private cur: Running | null = null;
   private readonly core: AudioCore;
   /** a slow phone: the one-shots are skipped (the bed alone still plays) */
   lite = false;
+  /** everything of the place plays through this: open, but for a hush (ENG-W6MUD) */
+  private readonly gate: GainNode;
+  private hushed = false;
 
   constructor(core: AudioCore) {
     this.core = core;
+    this.gate = core.ctx.createGain();
+    this.gate.connect(core.amb);
+  }
+
+  /**
+   * THE BIRDS GO QUIET (game/lunchBell.ts, ENG-W6MUD): the place's own sounds go out within a second, stay away `away` s, and come back one by one:
+   * a call, another, one more, each nearer whole, and the bed under them last
+   */
+  hush(away: number = HUSH.away) {
+    const g = this.gate.gain, t = this.core.ctx.currentTime, back = t + HUSH.out + away;
+    g.cancelScheduledValues(t);
+    g.setValueAtTime(g.value, t);
+    g.linearRampToValueAtTime(HUSH.left, t + HUSH.out);
+    g.setValueAtTime(HUSH.left, back);
+    g.linearRampToValueAtTime(1, back + HUSH.back);
+    this.hushed = true;
+    // (one by one: the next calls are placed by hand, then they come as ever)
+    if (this.cur) { this.cur.nextAt = back + HUSH.calls[0]; this.cur.placed = HUSH.calls.slice(1).map((s) => back + s); }
+  }
+  /** a hush is over now: a pause, a put-back, another level */
+  wake() {
+    if (!this.hushed) return;
+    this.hushed = false;
+    const g = this.gate.gain, t = this.core.ctx.currentTime;
+    g.cancelScheduledValues(t);
+    g.setValueAtTime(g.value, t);
+    g.linearRampToValueAtTime(1, t + 0.4);
+    if (this.cur) { this.cur.placed = undefined; this.cur.nextAt = Math.min(this.cur.nextAt, t + 1.5); }
   }
 
   get type(): AmbientType | null {
@@ -74,7 +110,8 @@ export class Ambience {
     const world = AMB_WORLD[type];
     const mix = c.createGain();
     mix.gain.value = 0;
-    mix.connect(this.core.amb);
+    this.wake();
+    mix.connect(this.gate);
     const run: Running = { type, mix, src: null, nextAt: now + rnd(1, 3), last: -1 };
     this.cur = run;
     // (the loader is imported here, not at the top: only the browser can resolve its files, and the tests import this module)
@@ -126,7 +163,7 @@ export class Ambience {
         node.connect(r.mix);
         src.start(t);
       }
-      r.nextAt += rnd(shot.gap[0], shot.gap[1]);
+      r.nextAt = r.placed?.length ? r.placed.shift()! : r.nextAt + rnd(shot.gap[0], shot.gap[1]);
     }
   }
 

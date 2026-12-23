@@ -8,6 +8,7 @@
  */
 import { trackAtlas } from './atlasLoader.ts';
 import { drawSwingLianaArt } from './protoArt.ts';
+import { layHour, skyHour } from './skyHours.ts'; // (ENG-W6A)
 import { STROKE, type InkClimb, type InkRoot, type StrokeLine } from './stroke.ts';
 
 type Ctx = CanvasRenderingContext2D;
@@ -130,6 +131,9 @@ function makePair(name: InkFrame, w: number): Pair | null {
     a.globalCompositeOperation = 'source-over';
   }
   if (!inkOf(paint, b)) return null;
+  // (its wood in the stage's hour, as all wood there: skyHours.ts)
+  const hour = skyHour();
+  if (hour) layHour(a, hour.wood, 0, 0, paint.width, paint.height);
   const p = { ink, paint, w, h: f.h * k, top: f.top * k };
   pairs.set(key, p);
   return p;
@@ -213,18 +217,19 @@ export function inkTwin(pic: HTMLCanvasElement): HTMLCanvasElement {
 const TILE = 40, MIX = 10;
 /** a picture over the world box (x, y, w, h), ink where there is no colour yet, painted where there is: in one piece where it is all the one, else in
  *  squares, each run of alike ones together */
-export function stampInked(ctx: Ctx, pic: HTMLCanvasElement, x: number, y: number, w: number, h: number, k: Colour): void {
-  const nx = Math.max(1, Math.ceil(w / TILE)), ny = Math.max(1, Math.ceil(h / TILE)), tw = w / nx, th = h / ny, q = (i: number, j: number) => Math.round(k(x + (i + 0.5) * tw, y + (j + 0.5) * th) * MIX);
-  const first = q(0, 0);
+export function stampInked(ctx: Ctx, pic: HTMLCanvasElement, x: number, y: number, w: number, h: number, k: Colour, from = y, to = y + h): void {
+  const was = ctx.globalAlpha, nx = Math.max(1, Math.ceil(w / TILE)), ny = Math.max(1, Math.ceil(h / TILE)), tw = w / nx, th = h / ny, q = (i: number, j: number) => Math.round(k(x + (i + 0.5) * tw, y + (j + 0.5) * th) * MIX);
+  const first = q(0, Math.max(0, Math.floor((from - y) / th)));
   let one = true;
-  for (let j = 0; j < ny && one; j++) for (let i = 0; i < nx && one; i++) one = q(i, j) === first;
+  const j0 = Math.max(0, Math.floor((from - y) / th)), j1 = Math.min(ny, Math.ceil((to - y) / th)), up = from - y, low = to - y;
+  for (let j = j0; j < j1 && one; j++) for (let i = 0; i < nx && one; i++) one = q(i, j) === first;
   const lay = (a: number, b: number, c: number, d: number, m: number) => {
-    const X = a * tw, Y = c * th, W = Math.min(w - X, (b - a) * tw + 0.4), H = Math.min(h - Y, (d - c) * th + 0.4), put = (p: HTMLCanvasElement) => { const sx = p.width / w, sy = p.height / h; ctx.drawImage(p, X * sx, Y * sy, W * sx, H * sy, x + X, y + Y, W, H); };
+    const X = a * tw, Y = Math.max(up, c * th), W = Math.min(w - X, (b - a) * tw + 0.4), H = Math.min(low - Y, d * th - Y + 0.4), put = (p: HTMLCanvasElement) => { const sx = p.width / w, sy = p.height / h; ctx.drawImage(p, X * sx, Y * sy, W * sx, H * sy, x + X, y + Y, W, H); };
     if (m < MIX) put(inkTwin(pic));
-    if (m > 0) { ctx.globalAlpha = m / MIX; put(pic); ctx.globalAlpha = 1; }
+    if (m > 0) { ctx.globalAlpha = (was * m) / MIX; put(pic); ctx.globalAlpha = was; }
   };
-  if (one) { lay(0, nx, 0, ny, first); return; }
-  for (let j = 0; j < ny; j++) for (let i = 0; i < nx;) { const m = q(i, j); let e = i + 1; while (e < nx && q(e, j) === m) e++; lay(i, e, j, j + 1, m); i = e; }
+  if (one) { lay(0, nx, j0, j1, first); return; }
+  for (let j = j0; j < j1; j++) for (let i = 0; i < nx;) { const m = q(i, j); let e = i + 1; while (e < nx && q(e, j) === m) e++; lay(i, e, j, j + 1, m); i = e; }
 }
 
 // ───────────── lianas

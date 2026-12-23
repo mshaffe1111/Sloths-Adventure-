@@ -81,10 +81,10 @@ export class StrokePiece implements StagePiece {
   /** how much colour there is at (x, y), 0 ink .. 1 painted: for another piece's own two pictures */
   readonly colourAt = (x: number, y: number): number => this.grid.colour(x, y);
   /** another piece's picture, in ink or painted; kept (where it is, not its pixels) for the look back */
-  inked(ctx: CanvasRenderingContext2D, pic: HTMLCanvasElement, x: number, y: number, w: number, h: number): boolean {
+  inked(ctx: CanvasRenderingContext2D, pic: HTMLCanvasElement, x: number, y: number, w: number, h: number, from?: number, to?: number): boolean {
     const key = `${x}:${y}:${w}`;
     if (!this.seen.has(key)) this.seen.set(key, { pic, x, y, w, h });
-    stampInked(ctx, pic, x, y, w, h, this.colourAt);
+    stampInked(ctx, pic, x, y, w, h, this.colourAt, from, to);
     return true;
   }
 

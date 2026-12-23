@@ -378,8 +378,12 @@ export interface Platform {
   /** a MOONFLOWER step (3-4, ENG-MOON; moon.ts): solid only while the moon zone's beam has it open (it opens BLOOM s after the band
    *  reaches it, droops after the band leaves, then closes: the engine reads it as broken, and he falls through) */
   moonflower?: true;
+  /** SOFT MUD he digs through (softMud.ts, ENG-W6MUD): the way he pushes into its side this step (the engine's wall loop; 0: nobody). Never a place a fall sets him back on */
+  mud?: { push: -1 | 0 | 1 };
   /** the bed of a clear water (openWater.ts, ENG-SWIM): sand lies on it, so nothing that grows on land grows on it (draw only) */
   bed?: true;
+  /** [ENG-W6TIDE] a floor a tide comes over (tide.ts): ground like any while the water is out, and no place to put him back on while it is under */
+  tide?: 'out' | 'under';
   /** drawn as bare bark: the branch picture without its bromeliad and moss (draw only) */
   bare?: boolean;
   /** a painted piece draws the rock under this shelf itself (its own floor: the rest nook under its roof): the shelf painter draws its
@@ -461,8 +465,11 @@ export interface Platform {
   ownLook?: boolean;
   /** (World 5) a floor low between two banks that is there to be landed on: no pit's shade is laid on it (protoArt.ts drawGround) */
   lit?: boolean;
-  /** (World 5) a thin bough that hangs by silk threads from over the screen (protoArt.ts): drawn only */
-  hung?: boolean;
+  /** (World 5) a thin bough that hangs by silk threads from over the screen (protoArt.ts): drawn only; 'board' (World 6): old boards
+   *  on two lianas from over the screen (pieces/plankPiece.ts draws it, and it gives a little, in the picture only) */
+  hung?: boolean | 'board';
+  /** THE FLOOR THAT BREAKS: old planks on two ropes (plankWalk.ts; pieces/plankPiece.ts draws and sounds it): a 'fragile' floor in every rule (draw only) */
+  planks?: true;
   /** the art director's cut World 1 piece it is drawn as (w1CutArt.ts W1_CUT; gen2 World 1's w1Finish picks it) */
   cut?: string;
 }
@@ -556,6 +563,9 @@ export interface Vine {
   /** (ENG-W5E) a silk line that LETS GO (w5Pads.ts SILK): it holds him a moment, stretches and drops him, and never throws him; never one of
    *  the stage's own vines, so no reach check credits it. `thin`: how near it is to letting go (0..1), drawn */
   slip?: { thin: number };
+  /** (ENG-W6LEAF) a ROOF LEAF's vine (roofLeaf.ts): it hangs still, sinks under him, and its piece draws it. `holds`: it keeps him (its leaf is still opening, or
+   *  the pull together is on): a flick is a tug, never a let-go; `tugs`: those since the piece last looked; `go`: he lets go now, a flick it has kept */
+  roof?: { holds: boolean; tugs: number; go?: boolean };
   /**
    * a puzzle piece's climb (puzzleKit.ts: a sapling, a silk line, a vine ladder): the kit draws it and says what climbing it does, and
    * the level check leaves it out (a room's own check puts it in when it is there: puzzleCheck.ts)
@@ -611,6 +621,10 @@ export interface Rope {
    *  post picture's mist puff) sinks under that grass line and is clipped there (lineArt.ts drawTautLine); a post over the white keeps it */
   stand0?: number;
   stand1?: number;
+  /** (ENG-W6HERD) there is no ledge under its ends: he holds on there, as on a soldiers' line; only a jump or Down lets go (a herd's arch, neighbours.ts) */
+  held?: true;
+  /** (ENG-W6HERD) not to be caught now: he has let go of it onto the back that waited, and is on his way (pieces/neighboursPiece.ts) */
+  shut?: boolean;
 }
 
 export interface Collectible {

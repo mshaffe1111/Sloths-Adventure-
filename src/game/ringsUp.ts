@@ -60,6 +60,8 @@ export interface RingsRow {
 }
 
 export interface RingsTimes { rings: number; every: number; turn: number; up: number }
+/** Dot's help when what comes up here has sent him back a few times, or its gray water has (StagePiece.helpFor) */
+export const RINGS_HELP = 'Watch for rings. Then go.';
 export const placesOf = (r: RingsRow): readonly number[] => (r.at === 'him' ? [] : typeof r.at === 'number' ? [r.at] : r.at);
 export const highOf = (r: RingsRow): number => r.high ?? RISERS[r.up].high;
 /** a row's times on this setting: `up` from the last ring to back under */
