@@ -164,7 +164,8 @@ async function one(stage, shape, setting) {
 `); } }
   // the shut ones, last: he waits by each until it opens by itself, WAIT s of the stage at the most, and every one near him that has been open for half a
   // second by then (its picture all in) is judged there and then
-  const left = rows.filter((r) => r.shut), key = (q) => `${q.id} ${q.was ?? q.x0}`;
+  // (and one that opens and folds by itself, caught faint on its way at the one moment all are judged at: 5-8's petals, 12-23. Never seen all in, its RED stands)
+  const left = rows.filter((r) => r.shut || (r.turns && !r.bad && verdict(r) === 'RED')), key = (q) => `${q.id} ${q.was ?? q.x0}`;
   const shot = async (q, name) => { if (arg('--shots', '')) { const z = await page.evaluate((v) => window.__floorsee.still(v), q); fs.writeFileSync(path.join(out, `${stage}-${shape}-${setting}-${Math.round(q.x0)}-${q.id}-${name}.jpg`), Buffer.from(z.u.split(',')[1], 'base64')); } };
   const been = new Map();
   /** a tenth of a second of the stage; nothing is drawn but what is judged */
