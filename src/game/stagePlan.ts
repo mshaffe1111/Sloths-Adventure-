@@ -29,6 +29,8 @@ export interface StageSpec {
   count?: number;
   /** which way the route leads when it is not the mission's usual way (a climb goes up, the rest right): 4-7 goes down the cliff */
   travel?: import('./stageKit.types.ts').Travel;
+  /** false: nobody says a wayside line there, on the way or when he is hurt (wayside.ts waysideApplies; the lead, 12-23, for 6-4) */
+  asides?: false;
   /** the stage's own pictures for what it gathers (pickupSprites.ts names, src/assets/pickups): `find` its golden find, `petal` Meeca's
    *  petals; unset, the world's usual. Data, read by the draw through stageLooks: no draw line names a stage */
   looks?: { find?: string; petal?: string };
@@ -159,7 +161,8 @@ export const STAGE_PLAN: Record<number, StageSpec[]> = {
     S('sprint', 'Flat Water', 'Feed him, or hang on.'),
     // (6-3 is a direct level (direct/level63.ts): the neighbours' backs and the slow stampede; the shrine alone opens its exit)
     S('sprint', 'Root to Root', 'Everyone here is a stepping stone. Say thank you.'),
-    S('sprint', 'Low Tide', 'Cross the mudflats while the tide is out.'),
+    // (6-4 is a direct level (direct/level64.ts): out along the sea floor, home over the top; its door stands over the start, so the road leads up. When he is hurt nobody speaks: the lead, 12-23)
+    { ...S('sprint', 'Low Tide', 'The door is up there. The sea is out.'), travel: 'up', asides: false },
     S('purge', 'The Spear', 'Chase the hunters out of the mangrove.'),
     S('sprint', 'Lights in the Roots', 'The roots go dark. Let the firefly light the way.'),
     { ...S('vine_runner', 'The Old Mill', 'Raise the water, lower the water, and find what Dot left you.'), end: 'wake the old mill' },
