@@ -545,7 +545,9 @@ export class W5Rooms {
       this.restart(c.room, h);
       h.place(c.home.x, c.home.y, { cut: true, facing: c.home.facing });
       this.at = this.roomAt(c.home.x, c.home.y);
-      // (and he is back in his chair)
+      // (and he is back in his chair; her line goes with the picture)
+      this.gone = this.here;
+      this.here = -++this.halls;
       this.rest = { t: CROWD.hop, x: c.home.x, y: c.home.y, next: false, said: true };
       return;
     }
