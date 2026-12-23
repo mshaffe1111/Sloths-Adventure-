@@ -7,7 +7,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { LOOK_BACK, lookBackSecs, PaperGrid, STROKE, StrokeLine, strokeFaults, wideAt, type StrokeRow } from './stroke.ts';
 import { StrokePiece } from './pieces/strokePiece.ts';
-import { inkPieces } from './strokeArt.ts';
+import { inkPieces, type Inked } from './strokeArt.ts';
 import { strokeRoad, strokeToyLayout, STROKE_TOY } from './direct/strokeHarness.ts';
 import { layDirect } from './direct/lay.ts';
 import { threadFixtureConfig, threadFixtureLevel } from './threadFixtureStage.ts';
@@ -35,6 +35,29 @@ test('a good row is laid, and each bad one is refused in words', () => {
   const cfg = threadFixtureLevel(STROKE_TOY), lay = strokeToyLayout('normal');
   assert.throws(() => layDirect(cfg, { ...lay, stroke: { ...lay.stroke!, x1: 9000 } }, 'normal'), /stroke: its picture .* runs out of the world/);
   assert.equal(threadFixtureConfig('stroke'), null, 'the shipped game has no toy');
+});
+
+test('the bed of the water it stands in is never drawn as ground: a floor at or under the picture\'s foot', () => {
+  const st = layDirect(threadFixtureLevel(STROKE_TOY), strokeToyLayout('normal'), 'normal'), foot = st.stroke!.foot, bed = st.platforms.filter((p) => p.y >= foot);
+  assert.ok(bed.length >= 1);
+  for (const p of st.platforms) assert.equal(p.art === 'hidden', p.y >= foot, `${p.x},${p.y}`);
+});
+
+test('its pictures are made however late their sheets come: none at the start, all of them the frame after they are in', () => {
+  const g = globalThis as Record<string, unknown>, was = g.Image, wasDoc = g.document, asked: Array<{ onload?: () => void }> = [];
+  const ctx: unknown = new Proxy(function () {}, { get: (_t, k) => (k === 'getImageData' ? () => ({ data: new Uint8ClampedArray(4) }) : ctx), apply: () => ctx, set: () => true });
+  g.Image = class { onload?: () => void; constructor() { asked.push(this); } };
+  g.document = { ...(wasDoc as object), createElement: () => ({ getContext: () => ctx, style: {}, width: 0, height: 0 }) };
+  try {
+    const R = strokeRoad('normal'), p = new StrokePiece({ ...ROW, roots: R.roots, climbs: R.climbs }, WORLD), all = p as unknown as { baked: boolean };
+    const host = { view: { x: 0, y: 3500, w: 800, h: 500, zoom: 1 }, t: 0, player: hero(200, 3980) } as unknown as PieceHost;
+    p.draw(ctx as CanvasRenderingContext2D, 'far', host);
+    assert.ok(asked.length >= 2, 'its sheets are asked for as the stage is built');
+    assert.equal(all.baked, false);
+    for (const im of asked) im.onload?.();
+    p.draw(ctx as CanvasRenderingContext2D, 'far', host);
+    assert.equal(all.baked, true);
+  } finally { g.Image = was; g.document = wasDoc; }
 });
 
 test('the toy: every ink root is a floor and every ink climb a climb, on both settings; Easy hops are never wider', () => {
@@ -186,15 +209,33 @@ test('any piece asks one question and is drawn in ink or in colour, and stands i
   assert.equal(q.colourAt(600, 3940), 1, 'where he has been a while');
   assert.equal(q.colourAt(600, 3000), 0);
   const rim = [...Array(12)].map((_, i) => q.colourAt(600, 3940 - 30 * i));
-  assert.ok(rim.every((v, i) => !i || v <= rim[i - 1]) && rim.some((v) => v > 0.05 && v < 0.95), `soft at its rim: ${rim.map((v) => v.toFixed(2))}`);
+  assert.ok(rim.every((v, i) => !i || v <= rim[i - 1]) && rim.filter((v) => v > 0.05 && v < 0.95).length >= 3, `soft at its rim: ${rim.map((v) => v.toFixed(2))}`);
   pic.width = 100; pic.height = 60;
   const asked: number[] = [], ctx = new Proxy({}, { get: (_t, k) => (k === 'drawImage' ? (...a: unknown[]) => void asked.push(a.length) : k === 'globalAlpha' ? 1 : () => {}), set: () => true }) as unknown as CanvasRenderingContext2D;
   assert.equal(q.inked(ctx, pic, 500, 3900, 200, 60), true);
   assert.equal(asked.length, 1, 'all painted: one picture');
   asked.length = 0;
   q.inked(ctx, pic, 700, 3500, 400, 400);
-  assert.ok(asked.length > 2 && asked.length < 60, `across the rim: ${asked.length}`);
-  assert.equal((q as unknown as { seen: Map<string, unknown> }).seen.size, 2);
+  assert.equal(asked.length, 1, 'half and half: still one picture');
+  const others = (q as unknown as { others: Inked }).others, half = [...others.all.values()];
+  assert.deepEqual(half.map((z) => !!z.mix), [false, true], 'only the one at the rim is kept half inked');
+  // (two in the view are shown anew together, never one alone: they would meet in a line)
+  const two = () => { q.step(DT, h); q.inked(ctx, pic, 700, 3500, 400, 400); q.inked(ctx, pic, 1100, 3500, 400, 400); };
+  two();
+  const [a, b] = [half[1], [...others.all.values()][2]];
+  p.x = 1000; p.y = 3900;
+  let turns = 0, both = 0;
+  for (let i = 0; i < 60; i++) { const was = [a.sum, b.sum]; two(); const now = [a.sum !== was[0], b.sum !== was[1]]; if (now[0] || now[1]) turns++; if (now[0] && now[1]) both++; p.x += 4; }
+  assert.ok(turns >= 3 && both >= turns / 2, `${both} of ${turns} looks changed both`);
+  const last = [a.sum, b.sum];
+  for (let i = 0; i < 60; i++) two();
+  const still = [a.sum, b.sum];
+  for (let i = 0; i < 30; i++) two();
+  assert.deepEqual([a.sum, b.sum], still, `he stands: nothing is made (${last})`);
+  for (let i = 0; i < 40; i++) q.step(DT, h);
+  others.step(DT, true);
+  assert.ok(!a.mix && !b.mix, 'long out of the view: let go');
+  assert.equal(others.all.size, 3);
   q.exit(h);
   let n = 0;
   while (q.back === 0 && n < 50) { q.step(DT, h); n++; }
