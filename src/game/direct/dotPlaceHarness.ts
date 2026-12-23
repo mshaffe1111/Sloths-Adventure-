@@ -2,7 +2,7 @@
  * DOT'S PLACE AND THE JACKFRUIT on a toy row (ENG-W6MUD; dotPlace.ts, jackfruit.ts): `?fixture=dotplace` (or after a #), in a DEV build and in Matt's
  * test-link build; the shipped game has none of it. A toy HARNESS (generalitycheck.ts exempts *Harness.ts): it names its ids. On 6-1's own look.
  *
- *   6-71 'dot's place'   nine feet back; at his ear, a springy root with a jackfruit on it; she goes first, root by root over gray, and on the last
+ *   6-91 'dot's place'   nine feet back; at his ear, a springy root with a jackfruit on it; she goes first, root by root over gray, and on the last
  *                        one she does not fly on; then she is gone; and the jackfruit comes down. The lunch bell, far off: near the start, with the
  *                        birds gone quiet, and again after the fruit
  */
@@ -10,7 +10,7 @@ import type { DirectLayout, Floor, Setting } from './lay.ts';
 import { NEAR } from '../dotPlace.ts';
 import { JACK_DOWN, JACK_UP } from '../jackfruit.ts';
 
-export const DOT_PLACE_TOY = '6-71';
+export const DOT_PLACE_TOY = '6-91';
 /** STAND-INS (the words are the lead's) */
 export const DOT_PLACE_WORDS = {
   dot: { name: 'Nine Feet', description: 'Jump to Dot.' },

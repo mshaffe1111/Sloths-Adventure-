@@ -95,6 +95,8 @@ export class DotPlacePiece implements StagePiece {
     else if (Number.isNaN(this.there)) this.there = host.t;
     if (reached >= 0 && reached < spots.length - 1 && host.t - this.there >= FLY.beat) { this.goTo(reached + 1, host); return; }
     if (reached > this.at) { this.goTo(reached, host); return; }
+    // (he came down past her, on none of her places: she is not left behind)
+    if (reached < 0 && p.grounded && !p.climbing) { const n = nextFor(spots, p.x, p.y); if (n > this.at) { this.goTo(n, host); return; } }
     this.x = s.x;
     this.y = s.floor - SIT;
     const idle = Math.max(this.hisAt, this.satAt);

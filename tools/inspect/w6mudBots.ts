@@ -1,7 +1,7 @@
 /**
- * THE BOTS ON SOFT MUD AND DOT'S PLACE (ENG-W6MUD: 6-70, 6-71; direct/softMudHarness.ts, dotPlaceHarness.ts): swimBots.ts's runner on this lane's
+ * THE BOTS ON SOFT MUD AND DOT'S PLACE (ENG-W6MUD: 6-90, 6-91; direct/softMudHarness.ts, dotPlaceHarness.ts): swimBots.ts's runner on this lane's
  * toys. A run PASSES when it reaches the shrine with no rescue. `--nomud`: the control, the skill for mud turned off (mudSkill.ts).
- *   npx tsx tools/inspect/w6mudBots.ts [--nomud] [--seeds 1-12] [--toy 6-70] [--bots kid,adult,child,middle,expert] [--input touch|fake|pad] [--quiet]
+ *   npx tsx tools/inspect/w6mudBots.ts [--nomud] [--seeds 1-12] [--toy 6-90] [--bots kid,adult,child,middle,expert] [--input touch|fake|pad] [--quiet]
  */
 import '../../src/game/headlessDom.ts';
 import { castRun, CAST_BOTS, type CastInput } from './castBots.ts';

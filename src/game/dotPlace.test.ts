@@ -1,11 +1,11 @@
 /**
  * DOT'S PLACE (dotPlace.ts, pieces/dotPlacePiece.ts) and THE JACKFRUIT (jackfruit.ts, pieces/jackfruitPiece.ts); ENG-W6MUD, on the real engine and
- * their toy (6-71):
+ * their toy (6-91):
  *   how near      nine feet is nine feet, and his ear his ear, as he walks, hops and turns; whole in the picture; never on him
  *   she goes first  she lands, waits as long as he takes, flies on when he is there, and not from the last one; put back, he finds her at the next one
  *   gone          no Dot at all, the guide's neither; off every row she is the guide's as ever
  *   off danger    never on what may hurt him, or its warning
- *   a lump        a scoop of mud comes at her and she ducks it (6-70)
+ *   a lump        a scoop of mud comes at her and she ducks it (6-90)
  *   the jackfruit once up as he steps on its root; down only as he comes, whistling first, never on him; no heart in it
  *   the rows      dotFaults and jackFaults throw on each bad row, in words
  */
@@ -97,6 +97,9 @@ test('she goes first: lands, waits as long as he takes, flies on when he is ther
       run(q, 60, {});
       put(q, all[3].x, all[3].floor - 2); run(q, 45, {});
       assert.equal(e.at, 4);
+      // he comes down on the far bank, short of her last place and past all the others: she comes on
+      put(q, T.gray.x1 + 4); run(q, 45, {});
+      assert.equal(e.at, all.length - 1, 'not left behind on a root');
       // put back to the flag: she is at the next place on from there
       eng(q).respawnAtCheckpoint('hurt');
       run(q, 120, {});

@@ -2,7 +2,7 @@
  * SOFT MUD on a toy row (ENG-W6MUD; softMud.ts): `?fixture=softmud` (or after a #), in a DEV build and in Matt's test-link build; the shipped game has
  * none of it. A toy HARNESS (generalitycheck.ts exempts *Harness.ts): it names its ids. On 6-1's own look.
  *
- *   6-70 'soft mud'   a wall of it under a rock, a petal showing in it: push, and keep on; a mound, somebody cross in it; a plug in the floor: stand
+ *   6-90 'soft mud'   a wall of it under a rock, a petal showing in it: push, and keep on; a mound, somebody cross in it; a plug in the floor: stand
  *                     on it and hold down; a wall with a packed lunch; and past a flag a wall with a spoon, then gray to hop: a miss, and the hole
  *                     he dug is still there
  */
@@ -10,7 +10,7 @@ import type { DirectLayout, Floor, Setting } from './lay.ts';
 import { NEAR } from '../dotPlace.ts';
 import { mudFound, mudOpen } from '../softMud.ts';
 
-export const SOFT_MUD_TOY = '6-70';
+export const SOFT_MUD_TOY = '6-90';
 /** STAND-INS (the words are the lead's) */
 export const SOFT_MUD_WORDS = {
   mud: { name: 'Soft Mud', description: 'Round and wet? Push!' },

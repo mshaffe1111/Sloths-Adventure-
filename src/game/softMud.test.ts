@@ -1,5 +1,5 @@
 /**
- * SOFT MUD (softMud.ts, pieces/mudPiece.ts; ENG-W6MUD), on the real engine and its toy (6-70):
+ * SOFT MUD (softMud.ts, pieces/mudPiece.ts; ENG-W6MUD), on the real engine and its toy (6-90):
  *   the dig        pushed and kept at, three lumps, one a scoop, then open; from either side; quicker on Easy
  *   his to stop    he lets go: nothing more goes, nothing comes back, and he can walk away; he who never pushes does not pass
  *   the plug       walked over, stood on: nothing; held down on: open, and he is down below unhurt

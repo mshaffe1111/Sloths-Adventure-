@@ -127,7 +127,8 @@ export class MudPiece implements StagePiece {
     const holds = m.row.holds;
     if (!holds || holds === 'petal') return;
     const mid = (m.row.x0 + m.row.x1) / 2;
-    m.thing = { x: mid, y: push === 2 ? m.row.floor : m.row.floor - 30, vy: holds === 'crab' ? -210 : -HOP.v, face: holds === 'crab' ? (-m.way as -1 | 1) : 1, sink: 0, taken: NaN };
+    // (the crab on the far side of it, where he sees it: in the middle it stood behind him)
+    m.thing = { x: holds === 'crab' && push !== 2 ? (push === 1 ? m.row.x1 : m.row.x0) + push * 24 : mid, y: push === 2 ? m.row.floor : m.row.floor - 30, vy: holds === 'crab' ? -210 : -HOP.v, face: holds === 'crab' ? (-m.way as -1 | 1) : 1, sink: 0, taken: NaN };
   }
 
   private stepThing(m: MudNow, dt: number, host: PieceHost): void {
