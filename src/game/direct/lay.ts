@@ -125,6 +125,7 @@ import { BUCKET, bucketCount, bucketFaults, bucketY, WHEEL, wheelFaults, type Bu
 import { deckAt, FLOATS, lowMark, mastFloors, rowOf, tideFaults, tideMomentNames, topMark, wheelTurned, type TideLaid, type TideRow } from '../tide.ts'; // [ENG-W6TIDE]
 import { wallWays, type StageHands } from '../hands.ts'; // (ENG-W6LEAF)
 import { wallWaterFaults, type WallWaterRow } from '../wallWater.ts'; // (ENG-W6LEAF)
+import { NOSE, noseFaults, type NoseLaid, type NoseRow } from '../sneeze.ts'; // (ENG-W6LEAF)
 import { STONE, climbFaults, ledgeAt, type ClimbLaid, type ClimbRow } from '../climbStones.ts'; // (ENG-W6LEAF)
 import { fistFaults, type FistVineLaid, type FistVineRow } from '../fistVine.ts'; // (ENG-W6LEAF)
 import { lastOf, lightOf, roofFaults, roofMomentNames, vineOf, type InDark, type RoofLeaf, type RoofLeafRow } from '../roofLeaf.ts'; // (ENG-W6LEAF)
@@ -771,6 +772,8 @@ export interface Beat extends Omit<FeastBeat, 'cloths'>, Omit<RudeBeat, 'cloths'
   wallWater?: WallWaterRow[];
   /** (ENG-W6LEAF) THE STONES THAT CLIMB WITH HIM (climbStones.ts): one row a shaft: its walls, and its stones, each a list of places. Checked: climbFaults */
   climbStones?: ClimbRow[];
+  /** (ENG-W6LEAF) THE NOSE THAT SNEEZES (sneeze.ts): a great face in the wall whose nose is a ledge; a breath after he treads on it he goes up. Checked: noseFaults */
+  noses?: NoseRow[];
   /** (ENG-W6LIGHTS) WALLS OF CHAIRS, and CHAIRS ALONE (chairWall.ts): a wall comes out in the order he filled its carving in (`from`: the PictureRow.id, laid before it).
    *  The floor at its foot, a sill between flights and the ledge at its top are the beat's own rows. Checked: chairWallFaults, loneChairFaults */
   chairWalls?: ChairWallRow[];
@@ -1147,7 +1150,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   const patienceRows: Array<PatienceRow & { beat: string }> = [];
   const claw: ClawRow = { stretches: [], tugs: [] };
   const horns: number[] = [];
-  const fists: FistVineLaid[] = [], wallWater: WallWaterRow[] = [], climbStones: ClimbLaid[] = []; // (ENG-W6LEAF)
+  const fists: FistVineLaid[] = [], wallWater: WallWaterRow[] = [], climbStones: ClimbLaid[] = [], noses: NoseLaid[] = []; // (ENG-W6LEAF)
   const gorge: GorgeRow = { faces: [], lips: [], mists: [] };
   const cascades: FallsBox[] = [], sprays: FallsBox[] = [], shows: ShowSpot[] = [], feathers: FeatherRow[] = [], dives: DiveRow[] = [];
   const moss: MossRun[] = [];
@@ -1284,6 +1287,14 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
       fists.push({ ...f, vineId });
     }
     for (const w of b.wallWater ?? []) { const bad = wallWaterFaults(w, L); if (bad.length) throw new Error(`direct level ${config.id}: beat '${b.name}': ${bad.join('; ')}`); wallWater.push({ ...w }); } // (ENG-W6LEAF)
+    for (const n of b.noses ?? []) { // (ENG-W6LEAF)
+      // (a stone that climbs may be what catches him: its places count as thin floors)
+      const stones = L.beats.flatMap((q) => (q.climbStones ?? []).flatMap((c) => c.stones.flatMap((t) => t.places.map((p) => { const at = ledgeAt(t, p); return { x0: at.x, x1: at.x + at.w, y: p.y, thin: STONE.thin }; }))));
+      const bad = noseFaults(n, [...L.beats.flatMap((q) => q.floors ?? []), ...stones], L), w = n.w ?? NOSE.w;
+      if (bad.length) throw new Error(`direct level ${config.id}: beat '${b.name}': ${bad.join('; ')}`);
+      platforms.push({ id: pid++, x: n.x - w / 2, y: n.y, width: w, height: NOSE.thin, type: 'solid', art: 'kit' } as Platform);
+      noses.push({ ...n, id: pid - 1 });
+    }
     // (ENG-W6LEAF: a stone that climbs is one thin platform, at its first place)
     for (const c of b.climbStones ?? []) {
       const bad = climbFaults(c, L.beats.flatMap((q) => q.floors ?? []), L);
@@ -2112,7 +2123,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     ...(clawRoots.length ? { clawRoots } : {}), ...(stiltRoots.length ? { stiltRoots } : {}), // (ENG-W6CLAW)
     ...(digs.length ? { softMud: digs } : {}), ...(dotRows.length ? { dotPlaces: dotRows } : {}), ...(jacks.length ? { jackfruit: jacks } : {}), ...(bells.length ? { bells } : {}), ...(prints.length ? { footprints: prints } : {}), // (ENG-W6MUD)
     ...(tides.length ? { tides } : {}), ...(wheels.length ? { wheels } : {}), ...(buckets.length ? { buckets } : {}), ...(tanks.length ? { tanks } : {}), ...(lookAlong.length ? { lookAlong } : {}), ...(thorns.length ? { thorns } : {}), // [ENG-W6TIDE]
-    ...(fists.length ? { fists } : {}), ...(wallWater.length ? { wallWater } : {}), ...(climbStones.length ? { climbStones } : {}), // (ENG-W6LEAF)
+    ...(fists.length ? { fists } : {}), ...(wallWater.length ? { wallWater } : {}), ...(climbStones.length ? { climbStones } : {}), ...(noses.length ? { noses } : {}), // (ENG-W6LEAF)
     ...(L.beats.some((b) => b.hands) ? { hands: L.beats.find((b) => b.hands)!.hands } : {}), ...(roofs.length ? { roofLeaves: roofs } : {}), ...(inDark.length ? { inDark } : {}), // (ENG-W6LEAF)
     ...(L.stroke ? { stroke: L.stroke } : {}), // (ENG-W6STROKE)
     ...(neighbours ? { neighbours } : {}), // (ENG-W6HERD)

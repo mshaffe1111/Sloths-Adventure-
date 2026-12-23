@@ -8,6 +8,7 @@
  * ONE RULE FOR ALL THE REST (`own`): a stone he does not stand on waits at its own first place over his head, the lowest of its places over his feet.
  *   he has fallen, and it is further up than that      it comes back at once
  *   he is past it, on whichever side, untrodden        it has heard him, takes its breath, and comes
+ *   he stands on a nose (sneeze.ts)                    one that is anywhere in this storey stays where it is; one that has left it comes back
  * It goes by height, never by a storey, so nothing he does can leave him without a way. Any ground that is no stone counts as ground: a floor, a plain ledge.
  *
  *   rest    out, its eyes shut
@@ -24,6 +25,9 @@ export const STONE = {
   slide: 0.16, gone: 0.25, back: 0.35,
   /** a sleepy one yawns for this share of its time in the wall */
   yawn: 0.8,
+  /** WHEN ONE HE HOPPED OFF COMES OUT: 'quick', STONE.gone after it went in (the lead, 12-23 4:12 PM: whoever keeps moving flows); 'late', its breath counted
+   *  out from his tread first (DIRECT-52, 4:18 PM: a face answers late; the hands then wait 0.3 to 0.5 s for one). One word, till the lead has ruled */
+  comes: 'quick' as 'quick' | 'late',
   /** out this far (a share) it can be stood on */
   solid: 0.3,
   /** it shivers this long before it goes (s) */
@@ -34,7 +38,8 @@ export const STONE = {
 
 /** one place: the ledge's middle and its top */
 export interface StonePlace { x: number; y: number }
-export interface Stone { places: readonly StonePlace[]; w?: number; /** SLEEPY: it is this long in the wall instead of STONE.gone (s), and yawns first */ sleepy?: number }
+export interface Stone { places: readonly StonePlace[]; w?: number; /** SLEEPY: it is this long in the wall instead of STONE.gone (s), and yawns first */ sleepy?: number;
+  /** under his feet its breath begins at his tread even where its next place is out of his view: for a throw so high that no view holds both */ unseen?: true }
 /** ONE SHAFT: its two walls, and its stones, each with its own look by where it stands in the list */
 export interface ClimbRow { x0: number; x1: number; stones: readonly Stone[] }
 export interface ClimbLaid extends ClimbRow { ids: number[] }
@@ -53,16 +58,17 @@ export function own(places: readonly StonePlace[], y: number, at: number): numbe
 
 /** what the step is told: his feet's height, and the last ground he stood on; he stands on this stone; on ground that is no stone; on another of them; its
  *  next place is in his view; the breath's length now (s) */
-export interface StoneNow { y: number; on: boolean; ground: boolean; other: boolean; seen: boolean; breath: number }
-export function stepStone(l: Pick<Stone, 'places' | 'sleepy'>, r: StoneRun, dt: number, now: StoneNow): StoneEvent {
+export interface StoneNow { y: number; on: boolean; ground: boolean; other: boolean; seen: boolean; breath: number;
+  /** he stands on a nose: the top of its storey (y). A stone no higher than that is left alone (unset: he does not) */ storey?: number }
+export function stepStone(l: Pick<Stone, 'places' | 'sleepy' | 'unseen'>, r: StoneRun, dt: number, now: StoneNow): StoneEvent {
   const P = l.places, eps = dt * 0.01, trod = now.on && !r.on, gap = l.sleepy ?? STONE.gone;
   const send = (to: number, wait: number): StoneEvent => { r.phase = 'in'; r.t = 0; r.to = to; r.wait = Math.max(STONE.slide, wait); return 'in'; };
   const hears = (his: boolean): StoneEvent => { r.phase = 'breath'; r.t = 0; r.hold = now.breath; r.trod = his; r.to = his ? Math.min(r.at + 1, P.length - 1) : own(P, now.y, r.at); return 'heard'; };
-  const left = r.on && !now.on;
+  const left = r.on && !now.on, stays = now.storey !== undefined && P[r.phase === 'in' ? r.to : r.at].y > now.storey;
   r.on = now.on;
   if (r.phase === 'rest') {
     if (trod) return hears(true);
-    if (now.ground) { const n = own(P, now.y, r.at); if (n !== r.at) return P[r.at].y < P[n].y ? send(n, STONE.back) : hears(false); }
+    if (now.ground) { const n = stays ? r.at : own(P, now.y, r.at); if (n !== r.at) return P[r.at].y < P[n].y ? send(n, STONE.back) : hears(false); }
     // (hopped past, from one stone to another: it has heard him too, if there is anywhere up there for it to go)
     else if (now.other && P[r.at].y > now.y + STONE.over && own(P, now.y, r.at) !== r.at) return hears(false);
     return null;
@@ -71,15 +77,15 @@ export function stepStone(l: Pick<Stone, 'places' | 'sleepy'>, r: StoneRun, dt: 
     // (hopped on after all, while it was coming after him: now it is his)
     if (trod && !r.trod) { r.trod = true; r.to = Math.min(r.at + 1, P.length - 1); }
     // (the moment he hops off, it goes; and it goes to him if he has come down under it meanwhile)
-    if (left && r.trod) return send(r.to, gap);
+    if (left && r.trod) return send(r.to, STONE.comes === 'late' ? r.hold - r.t + gap : gap);
     // (he has come back down under one that was coming after him: it is where he needs it, and shuts its eyes again)
-    if (!r.trod && (r.to = own(P, now.y, r.at)) === r.at) { r.phase = 'rest'; r.t = 0; return null; }
-    if (r.t > 0 || !r.trod || now.seen) r.t += dt;
+    if (!r.trod && !stays && (r.to = own(P, now.y, r.at)) === r.at) { r.phase = 'rest'; r.t = 0; return null; }
+    if (r.t > 0 || !r.trod || now.seen || l.unseen) r.t += dt;
     return r.t >= r.hold - eps ? send(r.to, gap) : null;
   }
   r.t += dt;
   if (r.phase === 'in') {
-    if (now.ground) { const n = own(P, now.y, r.to); if (n !== r.to && P[r.to].y < P[n].y) r.to = n; }
+    if (now.ground && !stays) { const n = own(P, now.y, r.to); if (n !== r.to && P[r.to].y < P[n].y) r.to = n; }
     if (r.t >= r.wait - eps) { r.at = r.to; r.phase = 'out'; r.t = 0; return 'out'; }
   } else if (r.t >= STONE.slide - eps) { r.phase = 'rest'; r.t = 0; r.on = false; r.trod = false; }
   return null;

@@ -361,6 +361,8 @@ export interface Platform {
    *  (LET IT BREAK's big jelly, w5Feast.ts dropFaults: the level check climbs by it); `swellV` one only a well-timed hop gets (a jelly's
    *  swell: it may take a pickup, never the way on) */
   throwV?: number;
+  /** (ENG-W6LEAF) the level check's alone (climbView.ts): it throws him this far up (px), with no second jump on the way */
+  throwUp?: number;
   swellV?: number;
   /** World 7 ruin tiles: seconds the tile holds once stepped on (instead of the usual 1.1) */
   crumbleAfter?: number;

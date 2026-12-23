@@ -80,12 +80,11 @@ function wander(g: G, w: number, h: number) {
 /** where the light is broken (a share of the tile) and how tall each break is (px) */
 const BREAKS = [[0.14, 46], [0.45, 74], [0.8, 58]] as const;
 /** the picture of this name (null: its sheets are not in yet) */
-export function waterPic(name: 'water' | 'film' | 'splash0' | 'splash1' | 'mist' | 'shade' | 'drop' | 'thread' | 'strip', i = 0): HTMLCanvasElement | null {
+export function waterPic(name: 'water' | 'film' | 'splash0' | 'splash1' | 'mist' | 'drop' | 'thread' | 'strip', i = 0): HTMLCanvasElement | null {
   const had = baked.get(name + i);
   if (had) return had;
   const F = sheets.falls, W = sheets.walls;
   if (name === 'strip') return W ? make(name + i, SW, SH, (g) => { g.drawImage(W, STRIPS[i], 0, SW, SH, 0, 0, SW, SH); g.globalCompositeOperation = 'source-atop'; g.fillStyle = `rgba(14, 24, 22, ${BACK})`; g.fillRect(0, 0, SW, SH); }) : null;
-  if (name === 'shade') return make(name + i, 32, 110, (g) => { const s = g.createLinearGradient(0, 0, 0, 110); s.addColorStop(0, 'rgba(8, 22, 18, 0.95)'); s.addColorStop(0.35, 'rgba(8, 22, 18, 0.72)'); s.addColorStop(1, 'rgba(8, 22, 18, 0)'); g.fillStyle = s; g.fillRect(0, 0, 32, 110); });
   if (name === 'drop') return make(name + i, 12, 16, (g) => { g.beginPath(); g.moveTo(6, 1); g.quadraticCurveTo(12, 9, 6, 15); g.quadraticCurveTo(0, 9, 6, 1); g.fillStyle = '#bfeeb0'; g.fill(); g.strokeStyle = '#1d4a38'; g.lineWidth = 1.4; g.stroke(); });
   if (!F) return null;
   const cut = (f: { x: number; y: number; w: number; h: number }, w: number, h: number, solid: number, fade: boolean, inset = 0) => make(name + i, w, h, (g) => { g.drawImage(F, f.x + f.w * inset, f.y, f.w * (1 - 2 * inset), f.h, 0, 0, w, h); greened(g, w, h, solid, fade); });
@@ -144,22 +143,42 @@ function channel(w: WallWaterRow): HTMLCanvasElement | null {
     if (film) for (let y = 0; y < SH; y += TH) g.drawImage(film, E, y, wide, TH);
   });
 }
-const ALL = ['water0', 'water1', 'water2', 'film0', 'splash00', 'splash10', 'mist0', 'shade0', 'drop0', 'thread0', 'strip0', 'strip1', 'strip2', 'strip3'] as const;
+/** THE SHADE UNDER A LEDGE this wide: darkest at its foot and gone below; it frays out sideways, never a straight edge, and two threads of water cross it */
+const SHADE = { h: 124, fray: 14 } as const;
+function shade(wide: number): HTMLCanvasElement | null {
+  const n = Math.round(wide), W = n + 2 * SHADE.fray, H = SHADE.h;
+  return make(`shade${n}`, W, H, (g) => {
+    const d = g.createImageData(W, H), p = d.data, smooth = (u: number) => { const v = Math.max(0, Math.min(1, u)); return v * v * (3 - 2 * v); };
+    for (let y = 0; y < H; y++) {
+      // (each side's edge wanders in and out by itself, further in the lower it is)
+      const l = SHADE.fray + 7 * Math.sin(y * 0.11 + n) + 4 * Math.sin(y * 0.29) + y * 0.09, r = W - SHADE.fray - 7 * Math.sin(y * 0.13 + 2) - 4 * Math.sin(y * 0.23 + n) - y * 0.09;
+      const t1 = W * 0.31 + 5 * Math.sin(y * 0.07 + n), t2 = W * 0.68 + 6 * Math.sin(y * 0.06 + 3);
+      for (let x = 0; x < W; x++) {
+        const side = smooth((x - l + 9) / 18) * smooth((r + 9 - x) / 18), thread = 1 - 0.62 * Math.max(0, 1 - Math.abs(x - t1) / 3.2) * smooth(y / 16) - 0.5 * Math.max(0, 1 - Math.abs(x - t2) / 2.4) * smooth(y / 26);
+        // (no longer everywhere the same either: it hangs lower in some places)
+        const low = H * (0.72 + 0.2 * Math.sin(x * 0.09 + n) + 0.08 * Math.sin(x * 0.27)), o = (y * W + x) * 4;
+        p[o] = 8; p[o + 1] = 22; p[o + 2] = 18; p[o + 3] = 235 * side * thread * (1 - smooth(y / Math.max(30, Math.min(H, low))) ** 0.8);
+      }
+    }
+    g.putImageData(d, 0, 0);
+  });
+}
+const ALL = ['water0', 'water1', 'water2', 'film0', 'splash00', 'splash10', 'mist0', 'drop0', 'thread0', 'strip0', 'strip1', 'strip2', 'strip3'] as const;
 /** bake all a stage's water needs (its sheets are in), then let both sheets go */
-export function warmWallWater(rows: readonly WallWaterRow[]): void {
+export function warmWallWater(rows: readonly WallWaterRow[], ledges: ReadonlyArray<readonly Platform[]> = []): void {
   if (!ALL.every((k) => baked.has(k)) && (!sheets.falls || !sheets.walls)) return;
   for (const k of ALL) waterPic(k.slice(0, -1) as Parameters<typeof waterPic>[0], Number(k.slice(-1)));
-  for (const w of rows) channel(w);
+  rows.forEach((w, i) => { channel(w); for (const q of ledges[i] ?? []) { const { a, b } = broken(w, q); shade(b - a); } });
   delete sheets.falls; delete sheets.walls;
 }
 let tended = 0;
 /** ONE baked picture looked at a frame, in turn: one the phone has taken back (canvasLost.ts) is let go, and made again from its sheets */
-export function tendWallWater(rows: readonly WallWaterRow[]): void {
+export function tendWallWater(rows: readonly WallWaterRow[], ledges: ReadonlyArray<readonly Platform[]>): void {
   if (!baked.size) return;
   const keys = tended % 30 === 0 || !tendKeys.length ? (tendKeys = [...baked.keys()]) : tendKeys, key = keys[tended++ % keys.length], c = baked.get(key);
   if (!c || !canvasLost(c, `wall water ${key}`)) return;
   baked.delete(key); tendKeys = []; asked = null;
-  void wallWaterLoad().then(() => warmWallWater(rows));
+  void wallWaterLoad().then(() => warmWallWater(rows, ledges));
 }
 let tendKeys: string[] = [];
 /** (TEST) the baked pictures by name */
@@ -199,9 +218,9 @@ export function drawWallWater(ctx: G, w: WallWaterRow, ledges: readonly Platform
   down(ctx, p, w.x0 + (wide - body) / 2, body, TH * k * 1.5, t * WALL_WATER.speed + w.x0, y0, y1);
   for (const q of ledges) {
     if (q.broken || q.y > v.y1 + 40 || q.y + q.height + 180 < v.y0) continue;
-    const { a, b } = broken(w, q), foot = q.y + q.height, sh = waterPic('shade'), th = waterPic('thread');
+    const { a, b } = broken(w, q), foot = q.y + q.height, sh = shade(b - a), th = waterPic('thread');
     if (b - a < WALL_WATER.into) continue;
-    if (sh) ctx.drawImage(sh, a, foot, b - a, Math.min(110, w.bottom - foot));
+    if (sh) { const h = Math.min(SHADE.h, w.bottom - foot); ctx.drawImage(sh, 0, 0, sh.width, h, a - SHADE.fray, foot, b - a + 2 * SHADE.fray, h); }
     // (what runs off the ledge's own ends, where they stand in the water)
     if (th) for (const [x, on] of [[a - 9, q.x > w.x0 + 4], [b - 9, q.x + q.width < w.x1 - 4]] as const) if (on) ctx.drawImage(th, x, q.y + 6, 18, Math.min(w.bottom - q.y - 6, q.height + 48 + 9 * Math.sin(t * 5.3 + x)));
   }

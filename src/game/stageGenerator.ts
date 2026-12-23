@@ -211,6 +211,8 @@ export interface GeneratedStage {
   wallWater?: import('./wallWater.ts').WallWaterRow[];
   /** the stones that climb with him, a row a shaft (climbStones.ts, ENG-W6LEAF; pieces/climbStonesPiece.ts) */
   climbStones?: import('./climbStones.ts').ClimbLaid[];
+  /** the noses that sneeze (sneeze.ts, ENG-W6LEAF; pieces/sneezePiece.ts) */
+  noses?: import('./sneeze.ts').NoseLaid[];
   inDark?: import('./roofLeaf.ts').InDark[];
   /** HIS CLIMB PAINTS THE PICTURE (stroke.ts; pieces/strokePiece.ts runs and draws it; direct/lay.ts DirectLayout.stroke, ENG-W6STROKE) */
   stroke?: import('./stroke.ts').StrokeRow;

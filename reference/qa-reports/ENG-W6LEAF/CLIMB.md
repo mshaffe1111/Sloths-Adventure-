@@ -11,4 +11,4 @@ CHECKED: 12 tests on the real engine with the real camera, one of which stands h
 Practice hands, 40 plays each (`climb/hand.txt`): a child's late thumbs that KNOW the rule reach the top every time, no fall. They are guesses at thumbs. Nobody has played it.
 
 **What I would think about, DIRECT-52:** since a stone goes the moment he hops off, it is there again before he needs it: the hands never waited for one (longest wait 0.00 s; on your page 36 waits a climb). So whoever keeps moving never feels the breath; only one who stands still does. If the wait is meant to be felt, the time in the wall is the number to raise.
-NOT done: the drawing cost, the nose. The level check does not know these places yet: a level that needs a stone on its way up will be told it cannot be climbed.
+The nose: NOSE.md. The level check knows their places, and the cost is counted there too. When one he hopped off comes out is one word, `STONE.comes`: "quick" (the lead, 4:12 PM) or "late" (DIRECT-52, 4:18 PM), till the lead has ruled.

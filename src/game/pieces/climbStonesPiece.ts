@@ -30,13 +30,17 @@ export class ClimbStonesPiece implements StagePiece {
   /** the last ground he stood on: where his feet are, as the stones take it while he is in the air */
   private feet = NaN;
 
-  constructor(readonly rows: readonly ClimbLaid[]) {
+  /** each shaft's whole floors, from wall to wall (their tops), and the noses of the stage (sneeze.ts): on one of those a stone of this storey is left alone */
+  private floors: number[][] = [];
+
+  constructor(readonly rows: readonly ClimbLaid[], private readonly noses: ReadonlySet<number> = new Set()) {
     this.runs = rows.map((c) => c.stones.map(newStoneRun));
     this.shaft = rows.map((c) => { const ys = c.stones.flatMap((s) => s.places.map((p) => p.y)); return { top: Math.min(...ys), foot: Math.max(...ys), rise: Math.max(...c.stones.flatMap((s) => s.places.map((p, i) => (i ? s.places[i - 1].y - p.y : 0)))) }; });
     warmStones(Math.max(...rows.map((c) => c.stones.length)));
   }
   private find(host: PieceHost) {
     if (this.plats.length && this.plats.every((q) => q.every((p) => host.platforms.includes(p)))) return;
+    this.floors = this.rows.map((c) => host.platforms.filter((q) => q.x <= c.x0 + 4 && q.x + q.width >= c.x1 - 4).map((q) => q.y));
     this.plats = this.rows.map((c) => c.ids.map((id) => host.platforms.find((q) => q.id === id)!));
   }
   /** the eyes at this place are on his screen now, clear of the bar at its top */
@@ -56,10 +60,11 @@ export class ClimbStonesPiece implements StagePiece {
       BOX.x0 = c.x0 + INSET; BOX.x1 = c.x1 - INSET; BOX.y0 = p.y - Math.max(170, Math.min(S.rise, RISE)) - 24; BOX.y1 = p.y + 24;
       host.frame(BOX); host.focus(BOX);
       const mine = p.grounded ? this.plats[k].findIndex((q) => q && q.id === host.standingOnId) : -1;
+      const storey = p.grounded && this.noses.has(host.standingOnId) ? this.floors[k].reduce((a, y) => (y < p.y - 8 && y > a ? y : a), -Infinity) : undefined;
       c.stones.forEach((s, i) => {
         const r = this.runs[k][i], to = r.phase === 'breath' ? r.to : Math.min(r.at + 1, s.places.length - 1), seen = to === r.at || this.sees(s.places[to], host);
         if (r.phase === 'breath' && r.trod && r.t === 0 && !seen) this.waited += dt;
-        const ev = stepStone(s, r, dt, { y: this.feet, on: mine === i, ground: p.grounded && mine < 0, other: mine >= 0 && mine !== i, seen, breath: breathNow(host.easy) });
+        const ev = stepStone(s, r, dt, { y: this.feet, on: mine === i, ground: p.grounded && mine < 0, other: mine >= 0 && mine !== i, seen, breath: breathNow(host.easy), storey });
         this.place(k, i);
         if (!ev) return;
         this.log.push({ t: host.t, row: k, stone: i, what: ev, at: r.at });
@@ -89,4 +94,4 @@ export class ClimbStonesPiece implements StagePiece {
     });
   }
 }
-export const CLIMB_STONES_PIECE: PieceKind = { id: 'climbStones', start: (stage) => (stage.climbStones?.length ? new ClimbStonesPiece(stage.climbStones) : null) };
+export const CLIMB_STONES_PIECE: PieceKind = { id: 'climbStones', start: (stage) => (stage.climbStones?.length ? new ClimbStonesPiece(stage.climbStones, new Set((stage.noses ?? []).map((n) => n.id))) : null) };

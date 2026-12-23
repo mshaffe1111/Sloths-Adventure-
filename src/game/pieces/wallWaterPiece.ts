@@ -18,13 +18,13 @@ class WallWaterPiece implements StagePiece {
   private readonly seen = { x0: 0, x1: 0, y0: 0, y1: 0 };
   constructor(readonly rows: readonly WallWaterRow[], floors: readonly Platform[]) {
     this.ledges = rows.map((w) => across(w, floors));
-    void wallWaterLoad().then(() => warmWallWater(rows));
+    void wallWaterLoad().then(() => warmWallWater(rows, this.ledges));
   }
-  settle() { warmWallWater(this.rows); }
+  settle() { warmWallWater(this.rows, this.ledges); }
   step() {}
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     const h = host.view, v = this.seen;
-    if (layer === 'under') tendWallWater(this.rows);
+    if (layer === 'under') tendWallWater(this.rows, this.ledges);
     v.x0 = h.x; v.x1 = h.x + h.w; v.y0 = h.y; v.y1 = h.y + h.h;
     this.rows.forEach((w, i) => {
       const [l, r] = w.stone ?? [40, 40];
