@@ -51,6 +51,16 @@ test('planted: with a foot under the window (as it stood for an hour on 12-23) t
   try { assert.ok(dryIn().inside > 0); } finally { DIRECT_LEVELS['6-7'] = had; }
 });
 
+test('out of the dry cellar again: from the ledge by the wheel a board, and from the board up through the bank, a plain hop each; straight up is past his best leap, so nobody tries it and goes out by the window', () => {
+  for (const s of SETTINGS) {
+    const at = stage(s).platforms.filter((p) => p.type === 'solid' && p.x >= CELLAR.x0 - 2 && p.x + p.width <= CELLAR.sill[0] + 2 && p.height < 50);
+    const board = at.find((p) => p.y < CELLAR.ledge && p.y > LAND), deck = at.find((p) => p.y === LAND);
+    assert.ok(board && deck, `${s}: a board over the ledge, and a bank he can come up through`);
+    assert.ok(CELLAR.ledge - board.y <= 98 && board.y - LAND <= 98, `${s}: ${CELLAR.ledge - board.y} and ${board.y - LAND} up`);
+    assert.ok(CELLAR.ledge - LAND > DOUBLE_RISE);
+  }
+});
+
 test('the gray: whichever wheels are turned, there is no floor to stand on over his ankles in it', () => {
   const wheels = ['first', ...WHEELS_67];
   for (const s of SETTINGS) for (let m = 0; m < 1 << wheels.length; m++) {

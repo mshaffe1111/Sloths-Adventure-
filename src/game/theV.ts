@@ -67,6 +67,9 @@ export interface VRow {
   fruit?: ReadonlyArray<{ x: number; up: number; bump?: true }>;
   /** how long one keeps him busy (s, Normal). Unset: V.eat */
   eat?: number;
+  /** Pokey has met him on a level before: he comes to his first poke after V.first, and never waits to be noticed first (V.notice, V.after: a short crossing was over
+   *  before it, 6-9). His rings are as ever */
+  known?: true;
   /** he is cross from here to here: two in a row */
   cross?: readonly [number, number];
   /** somebody else he prods, once Pokey is past `from`: twice (or `times`), and he gives up and goes. A piece that moves says where (TheVPiece.prodAt) */

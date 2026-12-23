@@ -28,9 +28,9 @@ test('nothing a player can read says "black water": it is the gray', () => {
 
 /** a line of World 6's that says mud speaks of what he digs through */
 const DIGS = /\b(dig|digs|dug|push|wall|soft|round|scoop|stuck)\b/i;
-const muddy = (rows: ReadonlyArray<readonly [string, string, ...unknown[]]>) => rows.filter((r) => /^6-/.test(r[1]) || /^(say|way|find)\.6\b/.test(r[0])).filter((r) => r.some((t) => typeof t === 'string' && /\bmud\b/i.test(t) && !DIGS.test(t))).map((r) => r[0]);
+const muddy = (rows: ReadonlyArray<readonly [string, string, ...unknown[]]>) => rows.filter((r) => /^6-/.test(r[1]) || /^(say|way|find)\.6\b/.test(r[0])).filter((r) => r.slice(1).some((t) => typeof t === 'string' && /\bmud\b/i.test(t) && !DIGS.test(t))).map((r) => r[0]);
 
 test('no line of World 6 calls its water mud: mud is what he digs', () => {
   assert.deepEqual(muddy(DOT_LINES as never), []);
-  assert.deepEqual(muddy([['say.6-1.a', '6-1', 'The mud has opinions.'], ['say.6-1.b', '6-1', "That's mud, not a wall. Dig!"], ['say.7-1.a', '7-1', 'Mud again.']]), ['say.6-1.a']);
+  assert.deepEqual(muddy([['say.6-1.a', '6-1', 'The mud has opinions.'], ['say.6-1.mud', '6-1', 'Out! Out!'], ['say.6-1.b', '6-1', "That's mud, not a wall. Dig!"], ['say.7-1.a', '7-1', 'Mud again.']]), ['say.6-1.a']);
 });
