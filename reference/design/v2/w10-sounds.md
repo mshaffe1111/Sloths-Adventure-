@@ -1,5 +1,7 @@
 # What World 10 sounds like when nobody speaks (SCOUT-W7, Wed 12-23)
 
+**RULED by the lead, 2:03 PM, all three: YES.** The taps, never a voice, and none in 10-7. Down is quiet, up is loud, tried on ENG-W6LEAF's wall. The steps that stop at the flash. The thunder that comes when it likes goes on the engine's list for World 10, not today.
+
 **A page to read. Nobody has heard any of it, and nothing is built from it.** For the lead, not for Matt. ◇ = the line moves if he picks another game there.
 
 ## The one idea: SOMEBODY IS COUNTING THE SECONDS

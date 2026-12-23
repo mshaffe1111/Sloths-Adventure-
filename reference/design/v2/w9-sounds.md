@@ -1,5 +1,7 @@
 # What World 9 sounds like when nobody speaks (SCOUT-W7, Wed 12-23)
 
+**RULED by the lead, 2:03 PM, both: YES.** Stand still, and he stops. The pot singing is the last sound of the world.
+
 **A page to read. Nobody has heard any of it, and nothing is built from it.** For the lead, not for Matt. ◇ = the line moves if he picks another game there.
 
 ## The one idea: STAND STILL, AND HE STOPS

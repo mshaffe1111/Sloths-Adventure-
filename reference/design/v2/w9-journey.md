@@ -3,6 +3,8 @@
 <!-- the last half's spine: the same words on top of all four journeys -->
 > **THE ONE THING THAT MAY NOT BE CUT (ruled by the lead, 12-23).** Four worlds ask four questions: **Who sat there? Who stays awake? Who is it for? Who is counting?** Every answer is one old sloth, the General. **The game never says so aloud.** A level may go, a game may change; whatever carries its world's question stays.
 >
+> **THE SECOND SPINE (ruled by the lead, 12-23, 2:03 PM): each time you take it for the place, and each time it is a person.** One sound a world, and nobody ever points at it. **7:** the stones' breath, and it is the Golem (`w7-sounds.md`). **8:** shut your eyes and somebody hums, and it is the Monarch (`w8-sounds.md`). **9:** the mountain mutters, and stops when Pokey stands still, and it is the Drake (`w9-sounds.md`). **10:** taps from the flash to the thunder, and it is the General (`w10-sounds.md`). Four, and no fifth.
+>
 > **Matt's four favorites, and where they are** (◇ = Matt has not picked yet)
 >
 > | His favorite | In the last half | Already in Worlds 1 to 6 |
