@@ -43,7 +43,7 @@ test("the registry: 6-3 is its hand-made file on both settings, the same stage o
     assert.equal(withGoals(st).config.targetCount, 1, s);
   }
   assert.deepEqual([stageSpec(6, 3)?.type, stageSpec(6, 3)?.name, stageSpec(6, 3)?.desc], ['sprint', 'Root to Root', 'Everyone here is a stepping stone. Say thank you.']);
-  assert.equal(STAGE_LINES['6-3'], 'Crossed on backs all afternoon. One of them yawned, so I yawned, and then nobody got anywhere for a while. Best day.');
+  assert.equal(STAGE_LINES['6-3'], 'Went across on backs all afternoon. One of them yawned, so I yawned, and then nobody got anywhere for a while. Best day.');
   assert.equal(DOT_HINTS.w6_snail, "Root to Root, he's taking his time. Check the start too.");
 });
 

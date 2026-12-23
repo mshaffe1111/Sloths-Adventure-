@@ -106,7 +106,7 @@ export const STAGE_LINES: Record<string, string> = {
   // World 6 · Deep Mangrove
   '6-1': 'A maze of roots over black water. I took every wrong turn there was, and I took them carefully.',
   '6-2': 'A spear came up out of the water and looked around. I stayed in the reeds and did my best reed.',
-  '6-3': 'Crossed on backs all afternoon. One of them yawned, so I yawned, and then nobody got anywhere for a while. Best day.',
+  '6-3': 'Went across on backs all afternoon. One of them yawned, so I yawned, and then nobody got anywhere for a while. Best day.',
   '6-4': 'Crossed the mudflats before the tide came back. Me, racing the sea. The sea was being generous.',
   '6-5': "Chased the Reaver's hunters out of the mangrove. They had spears. I had manners, and claws.",
   '6-6': 'Dark in the roots, and no Dot. Then a firefly lit the next step for me. I thanked him twice.',
