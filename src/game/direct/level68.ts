@@ -89,7 +89,7 @@ export function build68(s: Setting, to = 9): { layout: DirectLayout; marks: Mark
   /** a creaking branch: cracked to the eye, it holds one breath */
   const creak = (x0: number, x1: number, up: number, secs = easy ? 1.6 : 1.1) => { roots.push({ x0, x1, y: Y(up), look: 'plank', creak: secs }); marks.roots.push({ x0, x1, up: up + lift, beat: beats.length }); };
   /** a white heron, still as paper: the creaking branch's rule, a breath and it is gone */
-  const bird = (x0: number, up: number) => creak(x0, x0 + BIRD_W, up, easy ? 1.7 : 1.2);
+  const bird = (x0: number, up: number) => { roots.push({ x0, x1: x0 + BIRD_W, y: Y(up), look: 'heron', creak: easy ? 2 : 1.4 }); marks.roots.push({ x0, x1: x0 + BIRD_W, up: up + lift, beat: beats.length }); };
   /** the great upright root one grows out of */
   const stilt = (x: number, w: number) => { (b.stiltRoots ??= []).push({ x, w }); };
   /** a floor under a hop or a liana, where the price is not yet real, or on Easy */
@@ -112,10 +112,12 @@ export function build68(s: Setting, to = 9): { layout: DirectLayout; marks: Mark
   // (the trunk, from side to side; each ledge runs on past the climb over it, so a leap off a climb the wrong way lands on wood)
   root(1030 + ASIDE, 1440, 750); flag(1180, 750);
   climb(1270, 750, 1140);
-  root(760, 1270 - ASIDE, 1140); say(1150, 1140, LINES_68.heron); flag(1120, 1140);
-  // (PAPER BIRDS go here, four hops up in place of this climb, once a bird can come back: ENG-W6STROKE. Gone for good over a floor, they strand him)
-  climb(1030, 1140, 1520);
-  root(1030 + ASIDE, 1300, 1520);
+  // PAPER BIRDS, still as paper; each gets up and away a breath after he stands on it. The first two have a floor under them that catches him; the third (beat 5) is over
+  // the gray, now that he knows. Who misses is put back, and the bird sits there again
+  root(1040, 1270 - ASIDE, 1140); flag(1120, 1140); say(0, 1140, LINES_68.heron, { on: 'heron:up', band: undefined });
+  bird(866, 1146); petal(926, 1146, 90); under(790, 1060, 920);
+  root(620, 814, 1140); climb(716, 1140, 1520);
+  root(716 + ASIDE, 960, 1520); bird(1012, 1526); petal(1072, 1526, 90); under(950, 1194, 1436); root(1184, 1300, 1520);
 
   beat('4 lianas');
   // (the first: a floor under it, and a plain hop back up. It hangs from the storey over it, as every one does)
@@ -207,8 +209,7 @@ export function build68(s: Setting, to = 9): { layout: DirectLayout; marks: Mark
     say(1540, CARRY.high + 8, LINES_68.sleep); say(1400, 4190, LINES_68.she, { story: 'Pokey' });
   }
 
-  marks.way.push([560, 0], [830, 14], [1100, 28], [1350, 14], [1560, 0], [1560, 310], [1460, 320], [1190, 400], [1090, 350], [1030, 350], [1030, 740], [1130, 750], [1270, 750], [1270, 1130], [1170, 1140], [1030, 1140], [1030, 1510],
-    [1130, 1520], [1300, 1520], [1390, 1600], [1460, 1590], [1560, 1620], [1660, 1568], [1770, 1568], [1770, 1890], [1670, 1900], [1400, 1900], [1265, 1960], [1115, 2020], [965, 2000], [810, 2070],
+  marks.way.push([560, 0], [830, 14], [1100, 28], [1350, 14], [1560, 0], [1560, 310], [1460, 320], [1190, 400], [1090, 350], [1030, 350], [1030, 740], [1130, 750], [1270, 750], [1270, 1130], [1170, 1140], [1040, 1140], [930, 1200], [866, 1146], [800, 1200], [716, 1140], [716, 1510], [800, 1520], [960, 1520], [1020, 1580], [1132, 1526], [1184, 1580], [1220, 1520], [1300, 1520], [1390, 1600], [1460, 1590], [1560, 1620], [1660, 1568], [1770, 1568], [1770, 1890], [1670, 1900], [1400, 1900], [1265, 1960], [1115, 2020], [965, 2000], [810, 2070],
     [650, 2040], [500, 2100], [400, 2030], [265, 2030], [265, 2340], [360, 2350], [660, 2350], [700, 2410], [790, 2366], [900, 2410], [980, 2350], [1290, 2350], [1350, 2420], [1450, 2342], [1580, 2342], [1630, 2400], [1600, 2466], [1700, 2500], [1825, 2352], [1890, 2420], [1970, 2350], [2144, 2350], [2144, 2790], [2040, 2790], [1860, 2810], [1700, 2836], [1640, 2712], [1450, 2712], [1380, 2712], [1010, 2712], [960, 2572], [760, 2572], [730, 2630], [750, 2696], [640, 2750], [545, 2710], [440, 2770], [330, 2740], [214, 2740], [214, 3240], [320, 3240], [550, 3240], [680, 3330], [940, 3196], [1220, 3196], [1290, 3056], [1470, 3056], [1530, 3120], [1490, 3180], [1620, 3270], [1880, 3136], [2070, 3136], [2130, 3200], [2160, 3260], [2220, 3260], [2220, 3720],
     [2040, 3720], [1755, 3720], [1590, 3760], [1420, 3800], [1140, 3616], [880, 3616], [840, 3680], [870, 3740], [740, 3790], [600, 3900], [480, 3845], [330, 3845], [240, 3928], [330, 3900], [560, 4010], [850, 4120], [1150, 4190], [1520, 4210], [1600, 4218], [1776, 4218], [1776, 4410], [1640, 4410], [1400, 4410],
     [1360, 4490], [1300, 4460], [1060, 4460], [1000, 4510], [930, 4430], [680, 4430]);
