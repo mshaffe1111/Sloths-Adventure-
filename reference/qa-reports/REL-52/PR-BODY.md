@@ -1,6 +1,6 @@
 # Release 0.10.20: her tower, and the orchids, done properly (4-9 rebuilt; 5-1 to 5-4 repaired)
 
-**Candidate:** `release-0.10.20`, NOT FROZEN YET: the frozen head and its full candidate run go here. Built on 0.10.19 (PR #96, main `88d80496dd59e30cd42f8ec00318cedcddba80fa`).
+**Candidate:** `release-0.10.20`, frozen at `4f2bc17107e68a3a81bffe6f2932220d0468a828`. Its full candidate run: 51244576384, **completed success**. What the branch holds after that commit is this text, the report and its logs, all under `reference/`. Built on 0.10.19 (PR #96, main `88d80496dd59e30cd42f8ec00318cedcddba80fa`).
 **Merging:** please use **"Create a merge commit"** (the other two buttons would stop the live site from publishing).
 
 ## What a player gets
@@ -47,14 +47,31 @@ Frame times are a software renderer's, with no phone behind them: read one side 
   the version and the words, the walk tool.
 
 ## The checks
-To be filled from the candidate's run.
+| Check | Counts | Result |
+|---|---|---|
+| CI candidate 51244576384 on `4f2bc1710` | 31 of 31 jobs (11:11 PM to 12:00 AM ET): test shards 1305 / 1265 / 1315 / 1303 / 1186 / 1175 = **7,549**, "# fail 0" each, 1 todo (R-165.312, as always). By name against 0.10.19's run 51176614275: **+63 / -10**; eight of the ten rewritten in their own files for the new pictures, two gone with 5-3's old hung far things. Gates: chunkcheck, knowncheck, generalitycheck, coveragecheck, roadmapcheck, timecheck, greencheck, clipcheck "PASS (83 known)", kbdcheck, drawcheck, paintcheck 0-2, slotcheck, rolled 1-10, every seed list | **completed success** |
+| the layout lock against 0.10.19, 3,264 builds, on `81731f7e2` | "99 of 102 stages unchanged": 4-9, 5-4, and 5-3 for its cookies' drawing mark | as ruled |
+| 461 test files that use a changed file, each alone, on `b55860112` | 459 green, 0 red, 2 past an 8-minute limit: gen2/game then 12 of 12 alone (709 s), gen2/darkBots 42 of 42 on CI (1,853 s) | green |
+| 55 test files of 4-9, World 5, the flag and the light, on the candidate | 55 green | EXIT 0 |
+| an unlit flag's glow, every world | 11 of 11; red on World 5 without the cure | EXIT 0 |
+| floorsee (by hand) | 5-1 to 5-4: 0 red; 4-9: 18 places, below | ruled |
 
 floorsee, a new tool not yet in CI, is RED on 4-9 at 18 places: 17 pillar tops that share a line with the ledge they carry, and her own ledge, whose cause is likely
 but not proven; the lead has looked at both kinds and played the level. Its cure is owed before it goes into CI. On 5-1 to 5-4, Easy and Normal, both shapes: 0 red, six
 places to look at (0.53 to 0.58 of the top changes); the lowest upright and the lowest sideways were opened, and he stands on plainly drawn ground in both.
 
 ## Play Store §6
-To be filled on the frozen head.
+| # | Item | Proof |
+|---|---|---|
+| 1 | Nothing tappable or readable under the insets | clipcheck (CI): every menu and pop-up, both shapes; no menu or screen changed |
+| 2 | Back does something sensible on a new screen | no new screen: `src/components` and `App.tsx` are untouched |
+| 3, 4 | Nothing sent off the phone, nothing loaded from the web | no new address, fetch or wake line in the diff |
+| 5 | Sound stops in the background | no sound or music line changed |
+| 6 | Leaving, coming back and rotating keep the place | nothing a save holds was changed |
+| 7 | No dead ends | the lead's own plays to the door, both shapes, 0 lives lost (REPORTED): 4-9 on this code, 5-1 and 5-3 on `81731f7e2`, 5-2 on `6102c321d`; 5-4's play to be named here |
+| 8 | Saves survive | no save field added, changed or removed |
+
+The APK's build inputs (`android/`, `capacitor.config.ts`, `public/`, `scripts/`) are untouched; only package.json's version number moves.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
