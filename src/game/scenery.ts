@@ -2837,7 +2837,7 @@ export function renderScenery(ctx: CanvasRenderingContext2D, world: number, camX
     // (up a climb: how far each strip has sunk under him, once the tops of the forest are in to stand in its place)
     const high = lt && climb && highReady() ? highOf(climb, camY, vw, vh, ps) : null;
     const lightStrip = (q: PaintedSet, part: 'far' | 'mid' | 'near', alpha: number) => {
-      if (high && part !== 'far' && stripMode !== 'plan') alpha *= 1 - high.k;
+      if (high && part !== 'far' && stripMode !== 'plan' && !(part === 'mid' && high.trees)) alpha *= 1 - high.k;
       if (part === 'mid' && stripMode !== 'plan') alpha *= 1 - clearOf(lt!.pair.moodA, lt!.pair.moodB, lt!.k);
       const im = q[part];
       if (!im || alpha <= 0.004) return;
@@ -2853,7 +2853,11 @@ export function renderScenery(ctx: CanvasRenderingContext2D, world: number, camX
       }
       else if (part === 'mid') {
         stripUp = upOf(q === ltA ? lt!.pair.a : lt!.pair.b, q);
+        // (nor of the trees where the tops of the forest hide them)
+        const stop = backdropStop;
+        if (high?.trees) backdropStop = Math.min(stop, highCover('back', high, vh, ps));
         drawStrip(ctx, im, 'mid', 0.2, camX, vw, vh, ps, yo * 0.8);
+        backdropStop = stop;
         stripUp = null;
       } else {
         stripDeep = true;

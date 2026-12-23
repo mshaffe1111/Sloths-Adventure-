@@ -709,7 +709,7 @@ export interface DirectLayout {
   lightBy?: LightBy;
   /** UP IN THE CROWN (ENG-W5C; 5-7): from `from` px over the spawn's floor the forest floor behind fades to the view from up in the trees over
    *  the next `over` px (the world's crown strips, paintedBackdrops.ts w<world>crown-mid/near). Unset: as the stage's type has it */
-  crown?: { from: number; over: number };
+  crown?: { from: number; over: number; /** the great trees do not thin out up there: they stand on out of the forest's tops, to the door */ trees?: boolean };
   /** (ENG-LIGHT) no painted ground over this level's drops: the mossy bank behind ends at each lip, and the mist lies at the tops of the boughs that hang over them, not
    *  down at the earth. Else the bank runs on at the height he stands at, like ground (scenery.ts setBankCuts, w5GapMist.ts BOUGHS) */
   boughMist?: true;
