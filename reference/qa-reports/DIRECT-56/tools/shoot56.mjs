@@ -100,6 +100,7 @@ const SCENES = {
       ['09-his-name', (n) => go(n, M.pot.x - 110, 0, 900)],
       ['09-last-butler', (n) => go(n, M.cups[2].x - 130, 0, 500)],
       ['09-he-bows', async (n) => { await until(() => window.__engine().w5.rude.view.cuppers[2].phase === 'bow'); await h.step(500); await h.shot(n); }],
+      ['09-home', (n) => go(n, M.exit.x - 700, 0, 300)],
       ['09-exit', (n) => go(n, M.exit.x - 170, 0, 300)],
     ];
     for (const [n, f] of shots) if (!only || only.some((o) => n.startsWith(o))) await f(n);

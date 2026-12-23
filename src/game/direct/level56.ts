@@ -274,8 +274,8 @@ export function build56(s: Setting): { layout: DirectLayout; marks: Marks56 } {
   road('9 the table with his name', 760, Y56.low - NEED.tug - NEED.table, (at, y) => { m.pot = { x: at(200), y }; return { tagPots: [{ x: at(200), floor: y, tag: TAG_56 }], says: [{ x: at(40), text: LINES_56.tag, story: 'Pokey' }], cloths: [cloth(at(300), at(620), y, 'his')], petals: [petal(at(100), y), petal(at(360), y, TOP), petal(at(460), y, TOP + 30), petal(at(560), y, TOP), petal(at(700), y)] }; });
   road('9 the last butler', 700, 685, (at, y) => ({ flags: [f(at(120), y)], butlers2: [cup(at(530), y, 'bow', { bow: true })], says: [{ x: at(310), text: LINES_56.no, story: 'Pokey' }, { x: at(600), text: LINES_56.noDot, story: 'Dot' }], petals: [petal(at(240), y), petal(at(400), y), petal(at(640), y)] }));
   // (three broad steps down to the door, 1,240 px past him: her last line has room to be read)
-  road('9 home', 420, 730, (at, y) => ({ petals: [petal(at(140), y), petal(at(290), y)] }));
-  road('9 home, a step down', 380, 775, (at, y) => ({ petals: [petal(at(120), y), petal(at(260), y)] }));
+  road('9 home', 420, 730, (at, y) => ({ lights: [{ kind: 'lantern', x: at(215), floor: y }], petals: [petal(at(140), y), petal(at(290), y)] })); // (lanterns down to the door: the end of a way, LOOK-AGAIN)
+  road('9 home, a step down', 380, 775, (at, y) => ({ lights: [{ kind: 'lantern', x: at(190), floor: y }], petals: [petal(at(120), y), petal(at(260), y)] }));
   road('9 the door', 800, 820, (at, y) => { m.exit = { x: at(270), y }; return { petals: [petal(at(100), y)] }; });
 
   m.flags = beats.flatMap((b) => b.flags ?? []).map((q) => ({ x: q.x, y: q.floor })).sort((a, b) => a.x - b.x);
