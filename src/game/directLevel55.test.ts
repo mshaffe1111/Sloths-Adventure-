@@ -225,14 +225,13 @@ test('the bare tree has its foot in the ground, and the door stands on the groun
   }
 });
 
-test('Easy is never harder: the same posts, pots, notes and flags; every floor at least as long; a heart by every flag', () => {
+test('Easy is never harder: the same posts, pots, notes and flags; every floor at least as long; a heart past every resting place', () => {
   for (const k of ['posts', 'flags', 'lianas', 'climbs', 'says'] as const) assert.deepEqual(all('easy', k), all('normal', k), k);
   const len = (s: Setting) => all(s, 'floors').map((f) => f.x1 - f.x0), n = len('normal');
   len('easy').forEach((e, i) => assert.ok(e >= n[i], `floor ${i}: ${e} against ${n[i]}`));
-  // (and none of its stretches between two plain flags, nor the one from the start, goes without a heart. The lead, 12-22)
-  const hearts = all('easy', 'hearts').map((q) => q.x), flags = all('easy', 'flags').map((q) => q.x), stops = [0, ...flags];
-  for (const x of flags) assert.ok(hearts.some((h) => Math.abs(h - x) <= 60), `the flag at ${x}`);
-  stops.slice(1).forEach((x, i) => assert.ok(hearts.some((h) => h >= stops[i] && h < x), `from ${stops[i]} to ${x}`));
+  // (every resting place, and so every stretch from one to the next: the lead, 12-22)
+  const hearts = all('easy', 'hearts').map((q) => q.x), rests = [...all('easy', 'flags'), ...all('easy', 'posts')].map((q) => q.x).sort((a, b) => a - b);
+  rests.forEach((x, i) => assert.ok(hearts.some((h) => h > x && h < (rests[i + 1] ?? Infinity) && h - x <= 130), `a heart past ${x}`));
   assert.equal(all('normal', 'hearts').length, 0);
   assert.ok(BASKET.wEasy > BASKET.w);
 });

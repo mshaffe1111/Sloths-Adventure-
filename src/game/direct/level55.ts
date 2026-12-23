@@ -87,7 +87,6 @@ export const X = {
   lookLip: 15423, lip: 16323,
 } as const;
 
-const HEARTS_EASY = [at(1700, Y.first), at(9230, Y.third)];
 export function build55(s: Setting): DirectLayout {
   const easy = s === 'easy';
   /** more bark on Easy (px) */
@@ -95,8 +94,8 @@ export function build55(s: Setting): DirectLayout {
   const beats: Beat[] = [];
   const beat = (name: string, x0: number, x1: number, r: Partial<Beat>) => {
     const petals = r.petals ?? [];
-    // (Easy: a heart at each plain flag, and one in each long stretch between two of them: HEARTS_EASY. The lead, 12-22)
-    const hearts = easy ? [...HEARTS_EASY.filter((h) => h.x >= x0 && h.x < x1), ...(r.flags ?? []).map((q) => at(q.x + (petals.some((p) => Math.abs(p.x - q.x - 60) < 50) ? -60 : 60), q.floor))] : [];
+    // (Easy: a heart just past every resting place, plain flag or orchid, so no stretch from one to the next goes without one. The lead, 12-22)
+    const hearts = easy ? [...(r.flags ?? []), ...(r.posts ?? [])].map((q) => at(q.x + (petals.some((p) => Math.abs(p.x - q.x - 60) < 50) ? 120 : 60), q.floor)) : [];
     beats.push({ name, x0, x1, ...r, ...(hearts.length ? { hearts } : {}) });
   };
   const F = X.flags;
