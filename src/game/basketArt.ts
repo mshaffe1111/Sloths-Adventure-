@@ -31,6 +31,7 @@ export const BASKET_FRAMES = {
   blush: { w: 34, h: 16, n: 1, what: 'two red cheeks over the sitter\'s own' },
   sweat: { w: 11, h: 16, n: 1, what: 'one drop of sweat' },
   rub: { w: 26, h: 16, n: 1, what: 'a sleeping otter\'s forearm, its paw at the left, with which he rubs his nose' },
+  snore: { w: 24, h: 24, n: 1, what: 'the bubble at a sleeper\'s nose at its fullest, a light in it' },
   otter: { w: 128, h: 128, n: 6, what: 'an otter: on watch, looking away; ears up; his head turned round to look; falling over backwards at what he found; asleep on his back; embarrassed, sitting. Matt\'s own sheet' },
 } as const;
 export type BasketFrame = keyof typeof BASKET_FRAMES;
@@ -213,12 +214,13 @@ const PAINT: Record<Baked, (g: G, w: number, h: number, i: number) => void> = {
   },
   blush(g, w, h) { for (const d of [-1, 1]) { oval(g, w / 2 + d * 5.8, h / 2, 4.4, 3.4, 'rgba(255, 84, 92, 0.8)'); } },
   rub(g, w, h) {
-    const m = h / 2, FUR = '#46323a';
-    g.lineCap = 'round'; for (const [c, l] of [['#22161a', 8.6], [FUR, 6.2]] as const) { g.strokeStyle = c; g.lineWidth = l; g.beginPath(); g.moveTo(w - 6, m + 1); g.quadraticCurveTo(w - 13, m + 1.6, 8, m); g.stroke(); }
-    oval(g, 7.4, m, 5.4, 4.8, '#544047', 1.2, '#22161a');
-    g.strokeStyle = 'rgba(150, 122, 124, 0.55)'; g.lineWidth = 1.2; g.beginPath(); g.moveTo(w - 8, m - 1.6); g.quadraticCurveTo(w - 13, m - 1, 12, m - 2.2); g.stroke();
-    g.strokeStyle = '#22161a'; g.lineWidth = 0.9; for (const d of [-1.7, 1.2]) { g.beginPath(); g.moveTo(2.6, m + d); g.lineTo(5.4, m + d * 0.8); g.stroke(); }
+    const m = h / 2, FUR = '#7b594e';
+    g.lineCap = 'round'; for (const [c, l] of [['#2c1c1a', 8.6], [FUR, 6.2]] as const) { g.strokeStyle = c; g.lineWidth = l; g.beginPath(); g.moveTo(w - 6, m + 1); g.quadraticCurveTo(w - 13, m + 1.6, 8, m); g.stroke(); }
+    oval(g, 7.4, m, 5.4, 4.8, '#8d695b', 1.2, '#2c1c1a');
+    g.strokeStyle = 'rgba(226, 184, 150, 0.6)'; g.lineWidth = 1.2; g.beginPath(); g.moveTo(w - 8, m - 1.6); g.quadraticCurveTo(w - 13, m - 1, 12, m - 2.2); g.stroke();
+    g.strokeStyle = '#2c1c1a'; g.lineWidth = 0.9; for (const d of [-1.7, 1.2]) { g.beginPath(); g.moveTo(2.6, m + d); g.lineTo(5.4, m + d * 0.8); g.stroke(); }
   },
+  snore(g, w, h) { oval(g, w / 2, h / 2, w / 2 - 1.5, h / 2 - 1.5, 'rgba(206, 236, 250, 0.5)', 1.8, 'rgba(244, 252, 255, 0.95)'); oval(g, w * 0.36, h * 0.33, 3.4, 2.4, 'rgba(255, 255, 255, 0.95)'); },
   sweat(g, w, h) { g.beginPath(); g.moveTo(w / 2, 1.5); g.bezierCurveTo(w / 2 + 1, h * 0.4, w - 1.5, h * 0.5, w - 1.5, h * 0.68); g.arc(w / 2, h * 0.68, w / 2 - 1.5, 0, Math.PI); g.bezierCurveTo(1.5, h * 0.5, w / 2 - 1, h * 0.4, w / 2, 1.5); g.fillStyle = '#d6f1fb'; g.fill(); g.lineWidth = 1.6; g.strokeStyle = INK; g.stroke(); },
   start(g, w, h) {
     g.lineCap = 'round';
@@ -241,12 +243,14 @@ export function put(ctx: G, name: Baked, i: number, x: number, y: number, sx = 1
  * soft rim on that side alone, and his face, where his beam begins. Baked as his sheet comes in and stamped in its place: no draw more.
  */
 const LIT = { ears: 0, look: 2 } as const;
+/** and the one who sleeps on dry ground, in the evening's light, from over his head and before him: a soft warm rim along the top of him (its place on the baked sheet) */
+const DUSK = 4;
 /** in his picture's px: the lamp (33 px out from his middle, LAMP.up over his feet), how far its light goes, his face in each pose */
 export const LIT_LAMP = { out: 64, y: 62, reach: 190, warm: [255, 206, 128], face: { ears: [140, 134], look: [52, 146] }, faceReach: 58 } as const;
 let litCv: HTMLCanvasElement | null = null;
 /** the picture's px (CELL square, rgba) lit in place, the lamp on its right (1) or its left (-1) */
-export function lightOtter(d: Uint8ClampedArray, pose: keyof typeof LIT, side: 1 | -1): void {
-  const L = LIT_LAMP, lx = CELL / 2 + side * L.out, [fx, fy] = L.face[pose], was = Uint8ClampedArray.from(d);
+export function lightOtter(d: Uint8ClampedArray, pose: keyof typeof LIT | 'sleep', side: 1 | -1): void {
+  const L = pose === 'sleep' ? { ...LIT_LAMP, y: 84, reach: 230 } : LIT_LAMP, lx = CELL / 2 + side * L.out, [fx, fy] = pose === 'sleep' ? [52, 180] : LIT_LAMP.face[pose], was = Uint8ClampedArray.from(d);
   const solid = (x: number, y: number) => (x < 0 || y < 0 || x >= CELL || y >= CELL ? 0 : was[(y * CELL + x) * 4 + 3] / 255);
   for (let y = 0; y < CELL; y++) for (let x = 0; x < CELL; x++) {
     const i = (y * CELL + x) * 4;
@@ -265,7 +269,7 @@ function litSheet(): HTMLCanvasElement | null {
   if (litCv && !canvasLost(litCv, 'lit otter')) return litCv;
   if (!s || typeof document === 'undefined') return null;
   const c = document.createElement('canvas');
-  c.width = CELL * 4;
+  c.width = CELL * 5;
   c.height = CELL;
   // (worked out on a canvas of its own: one that is read back is kept off the graphics chip, and the one stamped each frame must not be)
   const one = document.createElement('canvas');
@@ -281,13 +285,17 @@ function litSheet(): HTMLCanvasElement | null {
     k.putImageData(im, 0, 0);
     g.drawImage(one, (LIT[pose] + (side > 0 ? 1 : 0)) * CELL, 0);
   }
+  k.clearRect(0, 0, CELL, CELL);
+  k.drawImage(s, OTTER.sleep * CELL, 0, CELL, CELL, 0, 0, CELL, CELL);
+  const im = k.getImageData(0, 0, CELL, CELL);
+  if (im) { lightOtter(im.data, 'sleep', -1); k.putImageData(im, 0, 0); g.drawImage(one, DUSK * CELL, 0); }
   one.width = one.height = 0;
   return (litCv = c);
 }
 /** an otter on his feet at (x, y), looking `face` (1 right) as his picture is drawn; `lamp`: his lantern is lit, on this side of him */
 export function putOtter(ctx: G, pose: OtterPose, x: number, y: number, face: 1 | -1, sy = 1, lamp: 1 | -1 | 0 = 0): void {
-  const lit = lamp && (pose === 'ears' || pose === 'look') ? litSheet() : null;
-  const s = lit ?? otters(), at = lit ? LIT[pose as keyof typeof LIT] + (lamp * face > 0 ? 1 : 0) : OTTER[pose], w = CELL * OTTER_K, h = w * sy;
+  const lit = lamp && (pose === 'ears' || pose === 'look' || pose === 'sleep') ? litSheet() : null;
+  const s = lit ?? otters(), at = !lit ? OTTER[pose] : pose === 'sleep' ? DUSK : LIT[pose as keyof typeof LIT] + (lamp * face > 0 ? 1 : 0), w = CELL * OTTER_K, h = w * sy;
   if (!s) { // (only until his sheet is here: a plain dark shape, so the one who looks is never unseen)
     ctx.fillStyle = '#4a3632'; ctx.fillRect(x - 14, y - 84 * sy, 28, 84 * sy);
     return;
@@ -315,15 +323,26 @@ export function putNapper(ctx: G, x: number, y: number, face: 1 | -1, t: number,
   if (u > 0.45 && u < 0.97) { const k = (u - 0.45) / 0.52, r = 2 + 7 * k; ctx.fillStyle = 'rgba(214, 244, 248, 0.45)'; ctx.strokeStyle = 'rgba(255, 255, 255, 0.9)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(-42 - r * 0.4, 9 - r, r, 0, 7); ctx.fill(); ctx.stroke(); }
   ctx.restore();
 }
-/** asleep on dry ground, his middle at x: the watcher's own picture, breathing. `rub` (0 to 1, or -1): he rubs his nose with a paw, and sleeps on */
-export function putSleeper(ctx: G, x: number, y: number, face: 1 | -1, t: number, breath: number, rub: number): void {
-  const wag = rub < 0 ? 0 : Math.sin(rub * Math.PI) * Math.sin(rub * 34);
-  putOtter(ctx, 'sleep', x + wag * 0.8, y, face === 1 ? -1 : 1, 1 + 0.03 * Math.sin((t / breath) * 2 * Math.PI));
-  if (rub < 0) return;
-  const c = pic('rub'), f = BASKET_FRAMES.rub, up = Math.min(1, rub * 7, (1 - rub) * 7);
-  if (!c) return;
-  // (from his shoulder to his nose and back)
-  ctx.save(); ctx.translate(x + face * 24, y - 32); if (face > 0) ctx.scale(-1, 1); ctx.rotate(-0.5 + 1.35 * up + 0.3 * wag); ctx.drawImage(c, -f.w + 4, -f.h / 2, f.w, f.h); ctx.restore();
+/** asleep on dry ground, his middle at x: the watcher's own picture in the evening's light, breathing, and he SNORES: a bubble at his nose swells as he breathes out and is
+ *  gone at the end of it (`t`: his clock; `up`: how full it is, 0 to 1). `eye` (0 to 1, or -1): one eye opens, looks to `at` (-1 to 1), and shuts. `rub` (the same): he
+ *  rubs his nose with a paw, and sleeps on */
+export function putSleeper(ctx: G, x: number, y: number, face: 1 | -1, t: number, breath: number, up: number, eye: number, at: number, rub: number): void {
+  const wag = rub < 0 ? 0 : Math.sin(rub * Math.PI) * Math.sin(rub * 34), sy = 1 + 0.03 * Math.sin((t / breath) * 2 * Math.PI);
+  putOtter(ctx, 'sleep', x + wag * 0.8, y, face === 1 ? -1 : 1, sy, -1);
+  if (eye >= 0) {
+    // (the lid up, quick; a look; and down, slow)
+    const k = Math.min(1, eye * 9, (1 - eye) * 3.2), ex = x + face * 45, ey = y - 41.5 * sy;
+    if (k > 0.05) { oval(ctx, ex, ey, 5.4, 5.4 * k, '#fff6df', 1.5); oval(ctx, ex + 2.1 * at, ey - 0.6 * k, 2.5, 2.5 * k, INK); }
+    return;
+  }
+  if (rub >= 0) {
+    const c = pic('rub'), f = BASKET_FRAMES.rub, r = Math.min(1, rub * 7, (1 - rub) * 7);
+    if (!c) return;
+    // (from his shoulder to his nose and back)
+    ctx.save(); ctx.translate(x + face * 24, y - 32); if (face > 0) ctx.scale(-1, 1); ctx.rotate(-0.5 + 1.35 * r + 0.3 * wag); ctx.drawImage(c, -f.w + 4, -f.h / 2, f.w, f.h); ctx.restore();
+    return;
+  }
+  if (up > 0.04) { const k = 0.18 + 0.82 * up, w = BASKET_FRAMES.snore.w; put(ctx, 'snore', 0, x + face * (34 - (w / 2) * k), y - 45 * sy + (w / 2) * k * 0.35, k, k, Math.min(1, up * 4)); }
 }
 /** a mooring post, its top (where his feet are) at (x, y), drawn `down` px of it: the rest is under the rafts and the water */
 export function putPost(ctx: G, x: number, y: number, down: number): void {

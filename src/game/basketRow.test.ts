@@ -11,7 +11,7 @@ import { threadFixtureConfig, threadFixtureFor, threadFixtureLevel } from './thr
 import { basketRow, CRUX_TOY, cruxRow, cruxToyLayout, lunchToyLayout, LUNCH_TOY, QUEUE_TOY, queueRow, queueToyLayout, TRICKS_TOY, tricksRow, tricksToyLayout } from './direct/basketHarness.ts';
 import { clearRun, darkAt, inLight, lightAt, litSpans, longestWait } from './basketLight.ts';
 import { PLANK_TOY, plankRow, plankToyLayout } from './direct/plankHarness.ts';
-import { BASKET, BASKET_BROKE, BASKET_CAUGHT, BASKET_GIFT, BASKET_ROLLED, BASKET_IN, BASKET_LOOKED, feetOf, floorUnder, LOOK, lookTimes, NAP_PETAL, NEAR, queueNeeds, shuffleEnd, SITTER_SEEN, spearTimes, type LunchRow, type NapRow } from './basketRow.ts';
+import { BASKET, BASKET_BROKE, BASKET_CAUGHT, BASKET_GIFT, BASKET_ROLLED, BASKET_IN, BASKET_LOOKED, feetOf, floorUnder, LOOK, lookTimes, NAP, NAP_PETAL, breathUp, NEAR, queueNeeds, shuffleEnd, SITTER_SEEN, spearTimes, type LunchRow, type NapRow } from './basketRow.ts';
 import { BASKET_FRAMES, paintBasket, type BasketFrame } from './basketArt.ts';
 import { APART } from './ringsUp.ts';
 import { PHYS } from './physics.ts';
@@ -686,6 +686,8 @@ test('THE OTTER ASLEEP WITH A PETAL ON HIS NOSE: walking by, over his feet or st
       q.r.frame({ press: true, jump: true, right: dir > 0, left: dir < 0 }); let t = 0; while (!q.c.collected && t++ < 45) q.r.frame({ jump: t < 8, right: dir > 0, left: dir < 0 });
       assert.ok(q.c.collected && t < 36, `${s} from ${from - nose}: ${(t / 30).toFixed(2)} s`); run(q.r, 3); assert.ok(q.got() === 1 && q.had() === 1 && q.r.p.hp === hp && q.n.off > 2);
     }
+    // (what is drawn: he snores, a bubble no fuller than his breath is out; the petal gone, one eye, then the paw, never two at once; and he snores on)
+    { const [e0, e1] = NAP.eye, [r0, r1] = NAP.rub; assert.ok(e0 + e1 <= r0 && r0 + r1 < 5 && Math.max(...[0, 0.5, 1, 1.4].map(breathUp)) < 0.01 && breathUp(2.32) > 0.95); }
     // (a hop well away from him: nothing)
     { const q = fresh(nose - 130); q.r.frame({ press: true, jump: true }); run(q.r, 1.2); assert.ok(q.c.held && !q.had()); }
   });
