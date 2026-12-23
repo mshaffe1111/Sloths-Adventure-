@@ -32,7 +32,7 @@ export function roofBotStep(bot: unknown): { pad: Pad; wait?: true } | null {
     const r = leaves[i], s = now[i], dir = r.light.x >= r.vine.x ? 1 : -1;
     if (m.on !== i) { m.on = i; m.n++; m.flew = 0; m.at = NaN; m.look = NaN; }
     if (r.kind === 'stuck' && !s.done) return { pad: Math.floor(b.t * 30) % 27 === 0 ? { press: true, jump: true, ...side(dir) } : {}, wait: true };
-    if (s.k < 0.98) return { pad: {}, wait: true };
+    if (s.k < 0.98 && r.kind !== 'shut') return { pad: {}, wait: true };
     // (he looks: his own reaction, and a little more or less each time)
     if (Number.isNaN(m.look)) m.look = b.t + b.who.stopReact * (0.7 + 0.6 * ((m.n * 0.618) % 1));
     if (b.t < m.look) return { pad: {}, wait: true };
@@ -49,6 +49,7 @@ export function roofBotStep(bot: unknown): { pad: Pad; wait?: true } | null {
   if (!here) return null;
   const water = (b.sim.stage as { openWater?: Array<{ x0: number; x1: number }> }).openWater ?? [], row = (x: number) => water.find((w) => x > w.x0 && x < w.x1);
   for (let i = 0; i < leaves.length; i++) {
+    if (leaves[i].kind === 'shut') continue; // (it opens for nobody)
     const r = leaves[i], s = now[i], dir = r.light.x >= r.vine.x ? 1 : -1, d = (r.vine.x - p.x) * dir;
     // (one within a few steps, its foot a jump over him)
     const past = Math.max(here.x - r.vine.x, r.vine.x - here.x - here.width);
@@ -69,7 +70,7 @@ export function roofBotStep(bot: unknown): { pad: Pad; wait?: true } | null {
 /** down on a low bank by gray that no light falls on, its vine out of reach over him: back up to the floor he takes it from, a jump a step, as he came */
 function backUp(b: Bot, piece: RoofLeafPiece, here: Platform, m: Mind): { pad: Pad } | null {
   const p = b.sim.p;
-  const i = piece.leaves.findIndex((r) => Math.abs(r.vine.x - p.x) < 260 && r.vine.foot < here.y - 130 && piece.now[piece.leaves.indexOf(r)].k < 1);
+  const i = piece.leaves.findIndex((r) => r.kind !== 'shut' && Math.abs(r.vine.x - p.x) < 260 && r.vine.foot < here.y - 130 && piece.now[piece.leaves.indexOf(r)].k < 1);
   if (i < 0 || !(b.sim.stage as { openWater?: Array<{ x0: number; x1: number }> }).openWater?.some((w) => Math.abs(here.x + here.width - w.x0) < 6 || Math.abs(here.x - w.x1) < 6 || Math.abs(here.x + here.width + 74 - w.x0) < 6)) return null;
   const L = piece.leaves[i], up = b.sim.platforms.filter((q) => q.type === 'solid' && !q.broken && q.y - L.vine.foot > 20 && q.y - L.vine.foot <= 130 && Math.abs(Math.max(q.x - L.vine.x, L.vine.x - q.x - q.width)) < 260)[0];
   if (!up || up === here) return null;

@@ -193,7 +193,7 @@ export function swimView<S extends { openWater?: OpenWaterRow[]; platforms: Plat
       if (lit && !dry && depthAt(w, x, stage.platforms) >= SWIM.minDepth) from ??= x; else end(x);
     }
     end(r.x1);
-    for (const p of stage.platforms) if (p.bed && p.y - r.y >= SWIM.minDepth && p.x < r.x1 && p.x + p.width > r.x0) beds.add(p);
+    for (const p of stage.platforms) if (p.bed && p.y <= r.bed + 1 /* (what stands under its bed is somebody's floor: a channel in the air; ENG-W6TIDE) */ && p.y - r.y >= SWIM.minDepth && p.x < r.x1 && p.x + p.width > r.x0) beds.add(p);
   }
   const under = (c: { x: number; y: number }) => clear.find((r) => c.x > r.x0 && c.x < r.x1 && c.y > r.y - 20 && c.y < r.bed);
   // (a root he swims under is a wall to a walker on that floor: over it, never under)

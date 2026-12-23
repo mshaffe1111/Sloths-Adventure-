@@ -2899,10 +2899,17 @@ export function renderScenery(ctx: CanvasRenderingContext2D, world: number, camX
 }
 
 /** the screen-edge darkening: clear out to `inner` x the view's height from its middle, `a` strong at `outer` x its width (a ramp between) */
-const VIG = { inner: 0.55, outer: 0.78, a: 0.3 } as const;
+const VIG = { inner: 0.55, outer: 0.78, a: 0.3, tall: [0.38, 0.62] } as const;
+/** its two rings (px of the view). On a tall view the two cross (the inner goes by the height, the outer by the width) and the shade is inside out: whole over the middle, where
+ *  he stands, and none in the corners, so upright a stage was a third duller than sideways (World 6's honey hour: the lead, 12-23). In a stage with an hour of its own
+ *  (skyHours.ts) a tall view has `tall`, shares of its height: clear in the middle, its top and foot a little dark. (Every other stage as it is, till the lead says) */
+const vigRings = (vw: number, vh: number): [number, number] => {
+  const r0 = vh * VIG.inner, r1 = vw * VIG.outer;
+  return r0 >= r1 && skyHour() ? [vh * VIG.tall[0], vh * VIG.tall[1]] : [r0, r1];
+};
 /** how strong the vignette is at (x, y) of a vw x vh view, 0..VIG.a: the painted picture's own ramp, as a number */
 export function vignetteAlpha(x: number, y: number, vw: number, vh: number): number {
-  const r = Math.hypot(x - vw / 2, y - vh / 2), r0 = vh * VIG.inner, r1 = vw * VIG.outer;
+  const r = Math.hypot(x - vw / 2, y - vh / 2), [r0, r1] = vigRings(vw, vh);
   const t = r1 === r0 ? (r >= r0 ? 1 : 0) : (r - r0) / (r1 - r0);
   return VIG.a * Math.min(1, Math.max(0, t));
 }
@@ -2916,7 +2923,7 @@ const liftable = (w: Weather): boolean => w === 'spores' || w === 'fireflies';
  * bright mote's core cannot be lifted (added light stops at white), so it came out a third dimmer; such a view keeps its vignette where it
  * was. On a wide view the motes in the middle are not lifted at all, and one at the very edge by a sixth at most.
  */
-export const edgeVignette = (vw: number, vh: number): boolean => vh * VIG.inner < vw * VIG.outer && vignetteAlpha(0, 0, vw, vh) <= 0.2;
+export const edgeVignette = (vw: number, vh: number): boolean => vigRings(vw, vh)[0] < vigRings(vw, vh)[1] && vignetteAlpha(0, 0, vw, vh) <= 0.2;
 /**
  * An added-light mote of strength `a` at (x, y), on a frame whose vignette lies over it: the strength to draw it at so it is as bright
  * as when it was drawn over the vignette, a / (1 - vignette there). Over 1 it is drawn twice, 1 and the rest (added light sums).
@@ -2931,7 +2938,7 @@ const vigView = newStillView();
 function vignettePic(col: string, viewW: number, viewH: number): HTMLCanvasElement | null {
   // (in shares of the view: kept while the camera opens wider or comes back, stillView.ts)
   const { vw, vh } = stillView(vigView, viewW, viewH);
-  const key = `${col}|${Math.round(vw)}x${Math.round(vh)}`;
+  const [r0, r1] = vigRings(vw, vh), key = `${col}|${Math.round(vw)}x${Math.round(vh)}${r0 === vh * VIG.inner ? '' : ' tall'}`;
   const bw = Math.max(16, Math.round(vw / 8));
   const bh = Math.max(16, Math.round(vh / 8));
   if (!vigPic) vigPic = document.createElement('canvas');
@@ -2943,7 +2950,7 @@ function vignettePic(col: string, viewW: number, viewH: number): HTMLCanvasEleme
     g.clearRect(0, 0, bw, bh);
     // the same gradient as before, in the small canvas's own units
     const k = bw / vw;
-    const vg = g.createRadialGradient(bw / 2, bh / 2, vh * VIG.inner * k, bw / 2, bh / 2, vw * VIG.outer * k);
+    const vg = g.createRadialGradient(bw / 2, bh / 2, r0 * k, bw / 2, bh / 2, r1 * k);
     vg.addColorStop(0, 'rgba(0,0,0,0)');
     vg.addColorStop(1, rgba(col, VIG.a));
     g.fillStyle = vg;

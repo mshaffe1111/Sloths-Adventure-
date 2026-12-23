@@ -1,12 +1,12 @@
 # Fireflies, pod-lanterns and Flicker, for the level builder (ENG-W6LIGHTS)
 
-One rule for the child: **stand still and the light comes to you.** One row on a beat, `fireflies: { ... }`. Every bad row throws as the level is laid and says
+One rule for the child: **stand still and the light comes to you.** One row on a beat, `fireflies: { ... }`, and the dark over it, `nights: [{ night: 0.42 }]`. Every bad row throws as the level is laid and says
 what is wrong. Working examples: `src/game/direct/firefliesHarness.ts`, toys 6-79 (`#fixture=fireflies`) and 6-80 (`#fixture=fireflies-rest`).
 The water's lights are ENG-W6A's (`reference/qa-reports/ENG-W6A/LEVEL-BUILDER.md`): give each one an `id` and `from: 'none'`, and name that `id` here. Every light with an `id` must have an owner here.
 
 | Field | What | Limits |
 |---|---|---|
-| `night` | how dark the beat is with every firefly at home | 0 to 0.55; the toys use 0.3 to 0.5. Leave it out and I lay no dark (6-9 uses its own `dark` row) |
+| `nights` (its own row on the beat, one) | how dark it is with every firefly at home | 0 to 0.55; the toys use 0.3 to 0.5. None: no dark of mine (6-9 uses its own `dark` row) |
 | `bunches` | `{ x, y, light?, dims? }`, `y` the middle of the ball | see below |
 | `lanterns` | `{ x, y, light?, stand? }`, `y` the middle of the pod | see below |
 | `guides` | `{ x0, stops: [{ x, y, light? }] }`: past `x0` Flicker goes first | first stop 400 px on or nearer, then 440 at the most |
@@ -21,7 +21,7 @@ The water's lights are ENG-W6A's (`reference/qa-reports/ENG-W6A/LEVEL-BUILDER.md
 - `dims`: the light of a floating lantern on whose way it hangs. Each scattered one takes a quarter off the circle; the third takes all of it.
 
 ## Lanterns
-- He stands still 0.45 s in `stand` and Flicker flies in. Unset, `stand` is 110 px either side. **Let it run to the lip**, where everyone stops anyway.
+- He stands still 0.45 s in `stand` and Flicker flies in. Unset, `stand` is 110 px either side. **Let it run to the lip**, where everyone stops anyway: with a place that ended short of it, a child's hand ran past in 36 of 100.
 - The pod hangs 130 px or less back from its lip, and 400 or less from anywhere in `stand`. Two `stand`s never overlap.
 - Its light must reach 20 px past the lip he goes in from. Over dry land hang the pod 140 px up, so it clears his head; over water 96.
 - When Pokey is within 640 px of the next empty pod, Flicker comes along to lean at it. The pool he left stays clear until he is called.
@@ -32,6 +32,8 @@ The water's lights are ENG-W6A's (`reference/qa-reports/ENG-W6A/LEVEL-BUILDER.md
 ## Lines
 - Moments to wait on, or to end a card with: `'fireflies:home'` (they came home because he stood still), `'fireflies:called'` (Flicker is in a pod), `'fireflies:gap'` (he sits in the gap).
 - **`dotAway: true`** on the level: Dot never flies in and the engine says none of its own lines. Only yours are said, each with its speaker (`story`); one without, or by Dot, throws. The locked exit still speaks.
+- **Flicker speaks:** `story: 'Flicker'` on any line, a lesson (`teach`) or a warning (`warn`) too. His card points at him, so it waits until he is on the screen, and is given up 600 px past its `x`: after a pod, let it wait on `'fireflies:called'`. A level where he only rides along (6-8) lays `fireflies: {}` on one beat: he sits on the strap.
+- **An Otter speaks:** `story: 'Otter'`, a story line only. It is said while his piece shows him on the screen; that piece has to list his face (`guideThings`).
 
 ## Never
 - Never a pool that can be crossed without its lantern when the lantern matters: 700 px or more of gray, or a root less than you think.
@@ -42,3 +44,13 @@ The water's lights are ENG-W6A's (`reference/qa-reports/ENG-W6A/LEVEL-BUILDER.md
 ## Bots
 `npx tsx tools/inspect/firefliesBots.ts --toy 6-79 --seeds 1-12` (touch is the default). `--nostill` turns the skill off: they must fail. `--stops` counts which lanterns they light by accident.
 `npx tsx tools/inspect/firefliesHand.ts` is the hand for stopping, dropping, diving and the pod boat; it reads the toys only.
+
+## A find in the water
+
+`finds: [{ id: 'w6_pocket', x, floor, plain: true }]`: it lies in plain sight as the thing it is, a soft light round it, `floor` its foot, and a swimmer takes it at a touch. Without `plain` it hides under a fern
+and wants a crouch, which nobody can do in the water. Only a find with a picture of its own may lie so (plainFindArt.ts PLAIN_FINDS: today Dot's feather); another throws and says so.
+
+## Wait for me (nothing to lay)
+
+He who swims on ahead of a floating lantern, out of its circle, and is put back three times in a row is shown what to do, by picture alone: Flicker's light goes out while he is ahead and still going, and he
+shines, sparks round him, when Pokey waits or falls back beside him. It ends the first time he keeps in the circle 3 s. The boat goes as ever. Numbers: fireflies.ts RUSH.

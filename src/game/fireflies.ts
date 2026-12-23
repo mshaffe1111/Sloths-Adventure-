@@ -44,9 +44,6 @@ export interface Guide {
   stops: ReadonlyArray<{ x: number; y: number; light?: string }>;
 }
 export interface FirefliesRow {
-  /** how dark the beat is with every firefly at home (0..NIGHT.most; Easy NIGHT.easy of it). Each scattered bunch adds NIGHT.step. Unset: no dark of its
-   *  own (the beat's `dark` row says it, and another piece how deep; its lights are cut in that) */
-  night?: number;
   bunches?: readonly Bunch[];
   lanterns?: readonly Lantern[];
   guides?: readonly Guide[];
@@ -56,8 +53,14 @@ export interface FirefliesRow {
   /** the dry stretch where they settle on him */
   settle?: { x0: number; x1: number };
 }
+/** WAIT FOR ME: he who swims on out of a floating lantern's circle, ahead of it, this many times and is put back each time, is shown what to do: Flicker sits still in it and
+ *  goes dark for as long as Pokey is ahead of him and still going, and shines, sparks round him, when he waits or falls back beside him. It ends the first time he keeps in the circle `keeps` s. No card, and nothing else changes */
+export const RUSH = { times: 3, keeps: 3, fast: 40, ahead: 0.12, over: 0.3, dim: 0.75 } as const;
+/** A NIGHT over a beat (direct/lay.ts Beat.nights): how dark it is with every firefly at home (0..NIGHT.most; Easy NIGHT.easy of it); each scattered bunch
+ *  adds NIGHT.step. A beat with none has no dark of its own (its `dark` row says it, and another piece how deep; the lights are cut in that) */
+export interface NightRow { night: number }
 /** a beat's row as the stage carries it (`barsAt`: its bars as they stand, set by layBars) */
-export interface FirefliesLaid extends FirefliesRow { x0: number; x1: number; barsAt?: Array<{ x: number; w: number; top: number; foot: number }> }
+export interface FirefliesLaid extends FirefliesRow { night?: number; x0: number; x1: number; barsAt?: Array<{ x: number; w: number; top: number; foot: number }> }
 
 export const BUG = {
   /** a bunch: half its size (Easy: this share of it), how many */
@@ -139,9 +142,9 @@ export function lightNamed(water: readonly OpenWaterRow[], id: string): { l: Wat
   for (const w of water) for (const l of w.lights ?? []) if (l.id === id) return { l, w };
   return null;
 }
-/** each beat's dark, for the veil (zones.ts 'dark'): its box is the beat's, the whole height of the world */
-export const nightZones = (rows: readonly FirefliesLaid[], height: number): Zone[] =>
-  rows.filter((r) => r.night !== undefined).map((r) => ({ kind: 'dark', x0: r.x0, x1: r.x1, top: -400, bottom: height + 400, baseY: height, dir: 1, period: 1, warn: 0, active: 1, force: 0, offset: 0, glow: true, night: true, lights: [] }));
+/** a night's dark, for the veil (zones.ts 'dark'): its box is the beat's, the whole height of the world */
+export const nightZone = (b: { x0: number; x1: number }, height: number): Omit<Zone, 'kind'> =>
+  ({ x0: b.x0, x1: b.x1, top: -400, bottom: height + 400, baseY: height, dir: 1, period: 1, warn: 0, active: 1, force: 0, offset: 0, glow: true, night: true, lights: [] });
 
 /** he cannot jump a wall this high (px): over his two jumps */
 const BARS_LEAST = 230;
@@ -164,7 +167,7 @@ export function layBars(rows: readonly FirefliesLaid[], platforms: Platform[]): 
 }
 
 /** what is wrong with a stage's fireflies, in words (direct/lay.ts throws them); [] when they are right. Judged on the setting it is laid for */
-export function firefliesFaults(rows: readonly FirefliesLaid[], water: readonly OpenWaterRow[], platforms: readonly Platform[], easy: boolean): string[] {
+export function firefliesFaults(rows: readonly FirefliesLaid[], water: readonly OpenWaterRow[], platforms: readonly Platform[], easy: boolean, others: readonly string[] = []): string[] {
   const bad: string[] = [], lanterns = rows.flatMap((r) => r.lanterns ?? []), bunches = rows.flatMap((r) => r.bunches ?? []);
   const outs = (w: OpenWaterRow) => platforms.filter((p) => p.type === 'solid' && !p.broken && !p.bed && p.x < w.x1 + 30 && p.x + p.width > w.x0 - 30 && p.y < w.y && p.y >= w.y - 70);
   const dry = (x: number, y: number) => platforms.some((p) => p.type === 'solid' && !p.broken && !p.bed && p.width >= 60 && x >= p.x + 10 && x <= p.x + p.width - 10 && p.y >= y - LANTERN.reach && p.y <= y + LANTERN.reach && !water.some((w) => p.y > w.y && x > w.x0 && x < w.x1));
@@ -250,6 +253,6 @@ export function firefliesFaults(rows: readonly FirefliesLaid[], water: readonly 
   // a bunch where he stands to call: he would scatter it as he comes
   for (const b of bunches) for (const l of lanterns) if (Math.hypot(b.x - l.x, b.y - l.y) < (b.r ?? BUG.r) + 50) bad.push(`the fireflies at x ${b.x} are on the lantern at x ${l.x}`);
   // a named light nobody holds stands open for ever: a slip
-  for (const w of water) for (const l of w.lights ?? []) if (rows.length && l.id !== undefined && !owned.has(l.id)) bad.push(`the light '${l.id}' at x ${l.x} is nobody's: no bunch, lantern or stop names it`);
+  for (const w of water) for (const l of w.lights ?? []) if (rows.length && l.id !== undefined && !owned.has(l.id) && !others.includes(l.id)) bad.push(`the light '${l.id}' at x ${l.x} is nobody's: no bunch, lantern or stop names it`);
   return bad;
 }

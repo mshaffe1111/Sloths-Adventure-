@@ -85,7 +85,7 @@ import { basketBotStep } from './basketSkill.ts'; // (ENG-W6BASKET)
 import { clawBotStep } from './clawSkill.ts'; // (ENG-W6CLAW)
 import { mudBotStep } from './mudSkill.ts'; // (ENG-W6MUD)
 import { tideBotStep, TIDE_SKILL } from './tideSkill.ts'; // [ENG-W6TIDE]
-import { tideDeck, tideWay } from './tideWay.ts'; // [ENG-W6TIDE]
+import { tideDeck, tideStops, tideWay } from './tideWay.ts'; // [ENG-W6TIDE]
 import { firefliesBotStep, notIn } from './firefliesSkill.ts'; // (ENG-W6LIGHTS)
 import { herdBotStep } from './herdSkill.ts'; // (ENG-W6HERD)
 import type { OpenWaterPiece } from '../../src/game/pieces/openWaterPiece.ts'; // (ENG-SWIM)
@@ -2839,7 +2839,7 @@ export class FirstTimerRun {
         return true;
       };
     }
-    const tideW = !opts.route && TIDE_SKILL.on && ((this.sim.stage as Stage).tides?.length || (this.sim.stage as Stage).wheels?.length) ? tideWay(this.sim.stage as never, TIDE_SKILL.order) : null; // [ENG-W6TIDE]
+    const tideW = !opts.route && TIDE_SKILL.on && tideStops(this.sim.stage as never).length /* (a tide with nothing to do changes no way: the bots keep their own) */ ? tideWay(this.sim.stage as never, TIDE_SKILL.order, { spurs: PAD_SKILL.outBack, ...(this.leapsHere() ? { leaps: true } : {}) }) : null; // [ENG-W6TIDE]
     const laid = opts.route ?? tideW?.pts /* [ENG-W6TIDE] */ ?? laidWay(this.id, who.setting); // (a level that marks its own way: laidWays.ts, ENG-BOTS2)
     let pts = laid;
     const st = this.sim.stage as Stage;
@@ -2879,7 +2879,7 @@ export class FirstTimerRun {
       this.leapsOf(route.traced === 'failed' || tower ? [] : route.segs); // ENG-W5H
       if (route.traced !== 'failed' && this.direct > 0) this.routeRatio = +(route.segs.reduce((a, g) => a + Math.hypot(g.x1 - g.x0, g.y1 - g.y0), 0) / this.direct).toFixed(2);
     }
-    if (laid) this.leapsOf(this.laidLeaps(laid)); // ENG-BOTS2
+    if (laid) this.leapsOf(tideW?.segs ?? this.laidLeaps(laid)); // ENG-BOTS2 [ENG-W6TIDE: and the leaps on the legs the route-finder laid]
     this.prog = new Progress(pts);
     if (tideW) this.prog.pins.push(...tideW.pins); // [ENG-W6TIDE] (each wheel is a place he must stand at)
     // (each spur's dead-end stone on his way is a pin: he stands at it before the way back counts, OUT-AND-BACK)
