@@ -111,7 +111,7 @@ Narrow banks open both sides on the real layouts, Normal: 5-1 20, 5-2 10, 5-3 0,
 STILLS: stills/w5-narrow-pillars-*.jpg, w5-5-1-x13160-pillars-and-mist-after.jpg. Rough: up close a pillar is two mirror images.
 A hung narrow bank's foot (5-9 x 1720) had two horns; round now, on the branch for J6.1 (2f246664).
 
-## 7. The ground's pacing (J6.1): candidate, NOT final
+## 7. The ground's pacing (J6.1): 7c8c8ed3, replaced by section 8
 **7c8c8ed312c71acc2b0e4fa4b016d35ef2f39629**, cut on t-eng-w5join aa880f998: one square a frame at a run instead of three, sooner only as the
 view closes in; squares ahead of him first; painted on while the zoom eases (older fault: 4-3 and 6-1 upright drew every new column of a
 roll live); the slid rock shaded on a canvas of its own size (5-1's painting frames 50 to 53 ms, now 45 to 48; 11 pictures, no pixel differs).
@@ -135,11 +135,41 @@ found yet.
 A false alarm of mine: at 3:15 PM I told the lead the pillars had doubled 5-1's painting time. I had compared two different 5-1s (29 banks
 and 93). On the same banks the pillars cost some 10%.
 
+## 8. The pace sideways: 5-1 and 5-2 beside 4-3 (the lead's order of 5:40 PM)
+**2e6ee8d43c00548555cc25415eaf398addce9419**, cut on d271f7b46 (the join). It replaces 7c8c8ed3: take this one, not that.
+
+Three causes, each found by timing the frame draw by draw:
+1. **Painting one ground square made every bank near it, at any height, and each bank end whole.** 5-1 has 93 banks, so a new square cost
+   48 to 50 ms here; it costs about 10 now. Only what lands in the square is made (groundPaint.ts offSquare). 227 squares compared, 0 differ.
+2. **5-2's webs, cocoons and bromeliads were drawn stroke by stroke on every frame, some 700 strokes and fills.** They have had pictures of
+   themselves since October, but the pictures are made at one scale under the title card, the camera then eases to another, and a busy phone
+   repainted two a second, oldest first, most of them already behind him. Now ten a second, only what is in view, and the picture on hand
+   stands in meanwhile (envKit.ts). This is every world's ground plants, not only World 5's.
+3. **World 5's older light (5-2, 5-3, 5-4) was three full-screen layers over the vignette and three beams.** Now two pictures in the gold, one
+   at dusk, the vignette and the beams in them (w5Look.ts w5LightTwo).
+
+**The bar: 1.2x of 4-3, strict flushed timer, one build, medians of three passes.** I ran two sets; both are here (logs/pace-3x2-2e6ee8d43.txt).
+
+| | set one: typical | set one: p95 | set two: typical | set two: p95 |
+|---|---|---|---|---|
+| 5-1 upright | 0.84x PASS | 0.96x PASS | 0.76x PASS | 0.67x PASS |
+| 5-1 sideways | 0.89x PASS | 0.88x PASS | 0.91x PASS | 0.83x PASS |
+| 5-2 upright | 1.11x PASS | **1.31x RED** | 0.99x PASS | 0.91x PASS |
+| 5-2 sideways | 1.13x PASS | 1.06x PASS | 1.09x PASS | 0.92x PASS |
+
+Set one was red at 5-2 upright's p95 (46.0 ms to 35.1), so I ran set two; I did not drop set one. The slow frames of set one came in bursts, on
+4-3 too (its own p95 went from 35.0 to 42.7 between passes), and the places they fell on cost 28 to 31 ms when timed standing still. That points
+to the machine, but p95 here moves by a fifth from pass to pass, so read it as "about level with 4-3", not as 0.91.
+
+**What looks different** (stills/light/, before, after and the difference six times over):
+- the gold's three sunbeams in 5-2 and 5-3 have softer edges, up to 19 of 255 along the edge; they move in half-second steps of half a unit;
+- the light itself differs by at most 5 of 255, 0.5 to 0.9 on average (5-2, 5-3, 5-4);
+- ground plants in every world come from their pictures sooner, so a web's threads are a hair softer than drawn live; in a stage's first
+  seconds, while the camera eases, they may be stretched by up to an eighth.
+The mossy or stone block in the stills changes at every load, on the old build too: not this change.
+
 ## Open jobs, in the lead's order
-1. **5-1 sideways on a run is worse than before** (above), so 7c8c8ed3 is NOT final and nobody should take it. Find what the worst frame is: log
-   which square it paints and what else runs in it (a World 5 square full of narrow banks, the slid rock made the first time, a zoom come
-   to rest). `node tools/perf/ringproof.mjs <port> <out.json> sideways 5-1 4`, before (aa880f998) and after in turn, three times each. The bar:
-   typical and worst no worse than before, by the median of three. Then the hash to ENG-W5JOIN and the lead.
+1. Done: section 8.
 2. **The rock's softer edge** (the lead's yes, World 5 only, release B): banks of 240 and wider keep a pale band with a visible inner edge and a
    blunt foot (5-9 room 10). Same rock, same outline, no mud in the gold levels, no frame time. A sheet to the lead FIRST: one wide bank
    each of 5-1, 5-4, 5-6 and 5-9, both ways up, before and after. The pillars' slow foot is drawEnd's cut and fade (246, 95).
@@ -160,6 +190,8 @@ Dropped: the arch's mossy top (5-7 has a log laid across it now).
 - 8-1's bank end has a lighter blue panel with a straight right side, the same before and after.
 
 ## Learned
+- A picture kept to save drawing saves nothing if it is made at the wrong scale or too late: count the strokes on a walk, not on a still page.
+- Time a spot standing still before blaming the drawing for a slow burst: the machine stalls too, and 4-3 beside it shows it.
 - Before saying a change made something slower, time the old and the new on the same level: two builds can hold two different 5-1s.
 - A scan by a level's number reads the old generated stage until its laid level is joined: 5-6 to 5-9 counted wrong once; lay the level itself.
 - Taking away one fault can uncover another it hid (the mist's edge behind the frayed rock): look at the place again after the cure.
