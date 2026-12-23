@@ -1,7 +1,7 @@
 From e554fd7e2b1f6343685dedc242a470838c042197 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 23 Dec 2026 11:38:43 +0000
-Subject: [PATCH 1/2] The test page packed: 438 files to 371, 109 free of its
+Subject: [PATCH 1/4] The test page packed: 438 files to 371, 109 free of its
  480. The seed lists are one file, the phone shell's plugins one, the borrowed
  libraries one (index.js had outgrown its 6 MB), pictures under 112 KB go in
  the packs; the game's build and the store build are byte for byte the same
@@ -118,7 +118,7 @@ index 85139cc0f..915eeed3f 100644
 From e43091e2e47a37ace5b7cbdf62c5c67a79ced9c9 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 23 Dec 2026 11:46:20 +0000
-Subject: [PATCH 2/2] LINK-PACK: the report, tapeTrack's blind spot as an
+Subject: [PATCH 2/4] LINK-PACK: the report, tapeTrack's blind spot as an
  engine item, and What's New 0.10.21 as a draft [skip ci]
 
 Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
@@ -175,6 +175,65 @@ index 000000000..5a962c1a8
 +    "5-9: tiny rooms up the stairs, one rule in each. If I miss, I start that room again."
 +  ]
 +}
+-- 
+2.43.0
+
+
+From 6a6f901a81884f72cec533ee271ed06cfb9d50ca Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 15:47:18 +0000
+Subject: [PATCH 3/4] What's New 0.10.21, draft: the 5-5 line the lead accepted
+ [skip ci]
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01FhBbYNkzDVWVCfHCwa76yD
+---
+ reference/qa-reports/LINKPACK/whatsnew-0.10.21-draft.json | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/reference/qa-reports/LINKPACK/whatsnew-0.10.21-draft.json b/reference/qa-reports/LINKPACK/whatsnew-0.10.21-draft.json
+index 5a962c1a8..d4d942f21 100644
+--- a/reference/qa-reports/LINKPACK/whatsnew-0.10.21-draft.json
++++ b/reference/qa-reports/LINKPACK/whatsnew-0.10.21-draft.json
+@@ -4,7 +4,7 @@
+   "title": "All the way up to her parlour",
+   "items": [
+     "World 5 goes on: five new stages, all the way up to her parlour.",
+-    "5-5: golden orchids! If I pick one, that resting place is gone. Do I dare?",
++    "5-5: I pick a golden orchid, a stump wakes up, and my resting place is gone. Do I dare?",
+     "5-6: I creep under the tablecloths. Dot does the rude bits.",
+     "5-7: a whole tree of hiding places. Everyone in it sat down for just a minute.",
+     "5-8: the moonflowers breathe. I walk when they do, and I don't stop to stare.",
+-- 
+2.43.0
+
+
+From 60f06dfd75cd068cfeeb2ea1395a3e173c180b40 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 16:37:18 +0000
+Subject: [PATCH 4/4] What's New 0.10.21: the lead's two last lines, eight in
+ all [skip ci]
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01FhBbYNkzDVWVCfHCwa76yD
+---
+ reference/qa-reports/LINKPACK/whatsnew-0.10.21-draft.json | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/reference/qa-reports/LINKPACK/whatsnew-0.10.21-draft.json b/reference/qa-reports/LINKPACK/whatsnew-0.10.21-draft.json
+index d4d942f21..bc000cccd 100644
+--- a/reference/qa-reports/LINKPACK/whatsnew-0.10.21-draft.json
++++ b/reference/qa-reports/LINKPACK/whatsnew-0.10.21-draft.json
+@@ -8,6 +8,8 @@
+     "5-6: I creep under the tablecloths. Dot does the rude bits.",
+     "5-7: a whole tree of hiding places. Everyone in it sat down for just a minute.",
+     "5-8: the moonflowers breathe. I walk when they do, and I don't stop to stare.",
+-    "5-9: tiny rooms up the stairs, one rule in each. If I miss, I start that room again."
++    "5-9: tiny rooms up the stairs, one rule in each. If I miss, I start that room again.",
++    "On a slow phone, a level now waits for its trees. It never opens on an empty sky.",
++    "5-4: the evening woods don't flash up in the afternoon any more."
+   ]
+ }
 -- 
 2.43.0
 

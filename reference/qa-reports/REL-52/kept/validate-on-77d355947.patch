@@ -1,7 +1,7 @@
 From c2ddb7c16c4d714e8efb612318f1349cc08c4602 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 23 Dec 2026 15:19:30 +0000
-Subject: [PATCH 1/5] The route takes only the ways the game allows, on every
+Subject: [PATCH 1/7] The route takes only the ways the game allows, on every
  stage: no dropping through the ledge he stands on, no landing under a ledge
  in between, and that ledge is the way; a slide is no fall; rotten wood that
  goes before a run is a hop. validate.test.ts 42 of 43 [skip ci]
@@ -117,7 +117,7 @@ index e060e886d..76ecec228 100644
 From c753329351f4819b7aeb99770b90a94edb6fb304 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 23 Dec 2026 15:28:55 +0000
-Subject: [PATCH 2/5] The fall model is asked only where wood lies in the way;
+Subject: [PATCH 2/7] The fall model is asked only where wood lies in the way;
  a plain step down stays a step, a landing keeps his footing's width [skip ci]
 
 Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
@@ -182,7 +182,7 @@ index 76ecec228..4f5200e4a 100644
 From f77e26ce3a2683db00d7a294311c59d7036bc0d5 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 23 Dec 2026 15:30:34 +0000
-Subject: [PATCH 3/5] validate.test.ts 42 of 42 and run by CI: case 42 is
+Subject: [PATCH 3/7] validate.test.ts 42 of 42 and run by CI: case 42 is
  retired (the lead's ruling, 12-23)
 
 It asked that a fall inside a stage's `fallZones` is never the way down. No stage and no game code sets or reads that field: it belonged to the World 1
@@ -343,7 +343,7 @@ index e4af937ab..3b7875dec 100644
 From bd22810bbb7487130926abfbaec379e9a7b1442b Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 23 Dec 2026 15:35:24 +0000
-Subject: [PATCH 4/5] The padding reader reads every kind of stage: a rolled
+Subject: [PATCH 4/7] The padding reader reads every kind of stage: a rolled
  one's closing ketsu and goal, a hand-made one's last number; what it cannot
  read it says. It knew the old mixer's word alone and judged nothing since.
  Three planted tests [skip ci]
@@ -527,7 +527,7 @@ index 56d656741..4dcdaf6a4 100644
 From 0f20aea9055ec1b59ff49fd354a7274d32c91e64 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 23 Dec 2026 15:42:36 +0000
-Subject: [PATCH 5/5] The fall clock stays with towers and spires: where he
+Subject: [PATCH 5/7] The fall clock stays with towers and spires: where he
  lands is truth on every stage, the clock is the meter's own [skip ci]
 
 Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
@@ -590,6 +590,571 @@ index 4f5200e4a..2a1f35852 100644
      segs.push({ kind: 'climb', x0: at.x, y0: at.y, x1: lx, y1: B.y, dt: climb / CLIMB + TIME.climbOverhead * K + Math.abs(lx - v.x) / RUN + fall, plat: B });
      return { segs, at: { x: lx, y: B.y }, cost: sum(segs) };
    }
+-- 
+2.43.0
+
+
+From 23b21cb9be18beb54961c126a549cd36539a54a1 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 15:46:42 +0000
+Subject: [PATCH 6/7] The route's report, with its open points [skip ci]
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01FhBbYNkzDVWVCfHCwa76yD
+---
+ reference/qa-reports/ROUTE-42/REPORT.md | 22 ++++++++++++++++++++++
+ 1 file changed, 22 insertions(+)
+ create mode 100644 reference/qa-reports/ROUTE-42/REPORT.md
+
+diff --git a/reference/qa-reports/ROUTE-42/REPORT.md b/reference/qa-reports/ROUTE-42/REPORT.md
+new file mode 100644
+index 000000000..53797d2aa
+--- /dev/null
++++ b/reference/qa-reports/ROUTE-42/REPORT.md
+@@ -0,0 +1,22 @@
++# The route takes only the ways the game allows (validate.test.ts, 12-23). For the release AFTER 0.10.21
++
++**STATE:** on 77d355947, local; kept as a patch on release-0.10.20 (reference/qa-reports/REL-52/kept). NOT ready to join: see Open.
++
++## What was wrong
++validate.test.ts's cases 40 to 43 came to main on 11-05 (9b6c244bc) without the code they test (abd5a588b). 40, 41, 43: the tool was behind, cured. 42: it asked about a stage field the
++game never had (`fallZones`); retired by the lead's ruling of 12-23. The file is 45 of 45 with the padding reader's three, and the rolled job runs it.
++
++## What moves, against 77d355947: 102 stages, both settings, 4 layouts, 816 builds
++No route lost (8 failed before and after, 4-D). The line changes on 47 stages, by more than 2 s on 4: 8-4 (to +11.6 s), 5-2, 2-7, 5-1.
++Flown in the engine: 8-4 Normal, every plain jump lands on the ledge the new line names; 5-2, steps walked down instead of flown over. 2-7, 5-1 not flown yet.
++
++## Known limit
++On small stones a held jump clears, it reads the slow, careful child (8-4 Easy, stones 84 px wide): a bold one is quicker.
++
++## Open, before it joins
++1. **The inspector must compare the same line before and after (the lead, 12-23; no limit is raised).** eraRoll.ts pickRoute traces two ways, the quick one and the one along the petals,
++   and reports the busier by half a beat a minute. Small corrections tip that choice: on 1-1, 1-2 and 1-6 the way along the petals is reported now, the quick one before, though the
++   quick way itself is the same to the second on 1-1 and 1-6. So world1.test.ts's first case reads 1-1 and 1-2 0.90 alike (limit 0.80; 0.68 before). To do: every reading says on
++   which way it was read, and quick is compared with quick, petals with petals.
++2. tierBots, castBots, the meter's tests, seedlist --check on the 18 lists: not run. The lead decides each calibration number by what moved, stage by stage.
++3. Tracing takes longer: 81 ms a route before, 267 after, read on a busy machine; to be read again alone.
+-- 
+2.43.0
+
+
+From a9ba1ee530bfe470f510884143b41d3277521c49 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 17:06:37 +0000
+Subject: [PATCH 7/7] Two lines, by name: the seed lists, the calibration and
+ the meter keep the line they were proven on, hand-made levels are read on the
+ true one (the lead's ruling, 12-23). No layout and no calibration run moves
+ [skip ci]
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01FhBbYNkzDVWVCfHCwa76yD
+---
+ reference/qa-reports/ROUTE-42/REPORT.md   | 29 ++++++++++++++++-------
+ reference/qa-reports/ROUTE-42/same.ts.txt | 25 +++++++++++++++++++
+ tools/difficulty/score.ts                 |  5 ++--
+ tools/engine/listRules.ts                 |  3 ++-
+ tools/engine/storyShown.ts                |  4 ++--
+ tools/engine/teachFirstScan.ts            |  4 ++--
+ tools/inspect/beats.ts                    |  2 +-
+ tools/inspect/dotPace.ts                  |  4 ++--
+ tools/inspect/eraRoll.ts                  | 17 ++++++-------
+ tools/inspect/firsttimer.ts               |  6 ++---
+ tools/inspect/inspect.ts                  |  4 ++--
+ tools/inspect/route.ts                    | 29 ++++++++++++++++++-----
+ tools/validate/core.ts                    | 13 ++++++----
+ tools/validate/validate.test.ts           | 18 +++++++++++++-
+ tools/validate/world1.ts                  |  2 +-
+ 15 files changed, 121 insertions(+), 44 deletions(-)
+ create mode 100644 reference/qa-reports/ROUTE-42/same.ts.txt
+
+diff --git a/reference/qa-reports/ROUTE-42/REPORT.md b/reference/qa-reports/ROUTE-42/REPORT.md
+index 53797d2aa..75d08bc71 100644
+--- a/reference/qa-reports/ROUTE-42/REPORT.md
++++ b/reference/qa-reports/ROUTE-42/REPORT.md
+@@ -1,6 +1,6 @@
+ # The route takes only the ways the game allows (validate.test.ts, 12-23). For the release AFTER 0.10.21
+ 
+-**STATE:** on 77d355947, local; kept as a patch on release-0.10.20 (reference/qa-reports/REL-52/kept). NOT ready to join: see Open.
++**STATE:** on 77d355947, local; kept as a patch on release-0.10.20 (reference/qa-reports/REL-52/kept). For the release after B.
+ 
+ ## What was wrong
+ validate.test.ts's cases 40 to 43 came to main on 11-05 (9b6c244bc) without the code they test (abd5a588b). 40, 41, 43: the tool was behind, cured. 42: it asked about a stage field the
+@@ -10,13 +10,26 @@ game never had (`fallZones`); retired by the lead's ruling of 12-23. The file is
+ No route lost (8 failed before and after, 4-D). The line changes on 47 stages, by more than 2 s on 4: 8-4 (to +11.6 s), 5-2, 2-7, 5-1.
+ Flown in the engine: 8-4 Normal, every plain jump lands on the ledge the new line names; 5-2, steps walked down instead of flown over. 2-7, 5-1 not flown yet.
+ 
++## Two lines, by name (the lead's ruling, 12-23 11:35 AM ET)
++As first written the change read every stage on the truer line. That moved 117 of the 200 calibration runs (tierBots) and would have thrown live layouts off
++their lists (libstage: "1-6 seed 1 is listed but not clean on both here"; 1-1 seed 5088 laid other beats), with no level changed. So a route now carries its `line` (route.ts `Line`):
++- `true`: down only the ways the game allows; rotten wood that goes before a run is a hop. A fixture and a HAND-MADE level (`stage.direct`) are read on it: validator, inspector, test players.
++- `proven`: the line of before 12-23, move for move. The seed lists' quiet line (listRules.ts) and the difficulty meter (score.ts) name it; a ROLLED level is read on it (`lineOf`).
++
++Proof that nothing proven moves: `same.ts.txt` (kept beside this report) read all 102 stages, both settings, 4 layouts for a rolled one (699 builds, plain and with the meter's `steps`) with the old
++route.ts and beats.ts and with the new ones on `proven`: every move, every second and every beat the same on all 699. The layout lock (lockall.ts, 16 layouts,
++102 stages, recorded on 77d355947, checked here): 102 of 102 unchanged.
++Tests: tierBots 9 of 9 (all 200 calibration runs replay as committed), seedlist 16 of 16, libstage 5 of 5, validate 46 of 46 (one new: the two lines, by name). tsc clean.
++
+ ## Known limit
+ On small stones a held jump clears, it reads the slow, careful child (8-4 Easy, stones 84 px wide): a bold one is quicker.
+ 
+-## Open, before it joins
+-1. **The inspector must compare the same line before and after (the lead, 12-23; no limit is raised).** eraRoll.ts pickRoute traces two ways, the quick one and the one along the petals,
+-   and reports the busier by half a beat a minute. Small corrections tip that choice: on 1-1, 1-2 and 1-6 the way along the petals is reported now, the quick one before, though the
+-   quick way itself is the same to the second on 1-1 and 1-6. So world1.test.ts's first case reads 1-1 and 1-2 0.90 alike (limit 0.80; 0.68 before). To do: every reading says on
+-   which way it was read, and quick is compared with quick, petals with petals.
+-2. tierBots, castBots, the meter's tests, seedlist --check on the 18 lists: not run. The lead decides each calibration number by what moved, stage by stage.
+-3. Tracing takes longer: 81 ms a route before, 267 after, read on a busy machine; to be read again alone.
++## Open
++1. **The two ways of the inspector (the lead, 12-23; no limit is raised).** eraRoll.ts pickRoute traces the quick way and the one along the petals and reports the busier by half a beat a
++   minute, so a small correction can tip the choice and a stage is then compared on another way than before. Now every reading carries its way (`way`) and its line, and the validator's page prints both.
++   Rolled levels are on the proven line, so nothing tips there. Not done: "alike" still weighs a stage read along its petals against one read on the quick way.
++2. **The difficulty meter reads hand-made levels on the proven line too**, so that no number moves. On the true line its route would be longer on 5-1 (+3.8 s Normal, +4.3 Easy), 5-2 (+4.5, +5.8), 5-3
++   (+1.5, +0.9), 5-4 (+0.6, +1.4) and 5-5 (+0.9 both); no other hand-made level moves over half a second. Moving the meter there is the lead's call.
++3. **Rolled levels keep a line that can pass through a ledge** (8-4 is the worst: 11.6 s). That is the price of the ruling, written here so nobody takes 8-4's reading for the truth.
++4. 2-7 needs no flight any more (rolled, unmoved). 5-1 not flown yet.
++5. Tracing takes longer on the true line: 81 ms a route before, 267 after, read on a busy machine; to be read again alone.
+diff --git a/reference/qa-reports/ROUTE-42/same.ts.txt b/reference/qa-reports/ROUTE-42/same.ts.txt
+new file mode 100644
+index 000000000..091edb1a1
+--- /dev/null
++++ b/reference/qa-reports/ROUTE-42/same.ts.txt
+@@ -0,0 +1,25 @@
++// same.ts: the old line against the new two. To run: copy to tools/inspect/zz_same.ts, with 77d355947's route.ts and beats.ts beside it as zz_old_route.ts and zz_old_beats.ts
++// (its import of route.ts pointed at zz_old_route.ts); npx tsx tools/inspect/zz_same.ts <layouts> <worlds, comma>; one line of JSON per build
++import '../../src/game/headlessDom.ts';
++import { generateAllLevels } from '../../src/game/worldsData.ts';
++import { generateStage, setLayoutVariant } from '../../src/game/stageGenerator.ts';
++import { easyStage } from '../../src/game/easyMode.ts';
++import { withGoals } from '../../src/game/goals.ts';
++import { findRoute, lineOf } from './route.ts';
++import { findBeats, sampleRoute } from './beats.ts';
++import { findRoute as oldRoute } from './zz_old_route.ts';
++import { findBeats as oldBeats } from './zz_old_beats.ts';
++const N = +process.argv[2], only = process.argv[3].split(',');
++const say = (st: any, r: any, fb: any) => { const line = r.segs.map((g: any) => `${g.kind} ${g.x0.toFixed(1)},${g.y0.toFixed(1)}>${g.x1.toFixed(1)},${g.y1.toFixed(1)} ${g.dt.toFixed(3)}`).join('|'); const b = r.traced === 'failed' ? null : fb(st, r, sampleRoute(r)); return { s: r.traced + line + (b ? `#${b.total.toFixed(3)}#` + b.beats.map((q: any) => `${q.letter}${q.what}${q.x.toFixed(0)}x${q.count}`).join(';') : ''), sec: b?.total ?? 0 }; };
++for (const c of generateAllLevels().filter((q) => only.includes(q.id.split('-')[0]))) for (const s of ['normal', 'easy']) for (let v = 1; v <= N; v++) {
++  let o: any;
++  try {
++    setLayoutVariant(v); const st: any = s === 'easy' ? easyStage(withGoals(generateStage({ ...c, unlocked: true } as never, 'easy') as never) as never) : withGoals(generateStage({ ...c, unlocked: true } as never, 'normal') as never); setLayoutVariant(null);
++    o = { kind: lineOf(st) };
++    for (const steps of [false, true]) {
++      const a = say(st, oldRoute(st, [], { steps }), oldBeats), p = say(st, findRoute(st, [], { steps, line: 'proven' }), findBeats), t = say(st, findRoute(st, [], { steps }), findBeats);
++      o[steps ? 'steps' : 'plain'] = { proven: a.s === p.s, true: a.s === t.s, d: +(t.sec - a.sec).toFixed(2) };
++    }
++  } catch (e) { setLayoutVariant(null); o = { err: String((e as Error).message).slice(0, 120) }; }
++  console.log(JSON.stringify({ k: `${c.id} ${s} ${v}`, ...o }));
++}
+diff --git a/tools/difficulty/score.ts b/tools/difficulty/score.ts
+index 1e8ee09dd..8950594d1 100644
+--- a/tools/difficulty/score.ts
++++ b/tools/difficulty/score.ts
+@@ -1203,8 +1203,9 @@ export function scoreStage(id: string, setting: Setting, seed: number, seen: Map
+   const targets = type === 'purge' || type === 'gauntlet'
+     ? st.enemies.filter((m: any) => m.type !== 'eagle').map((m: any) => ({ x: m.x, y: m.y }))
+     : [];
+-  // (the meter's route steps onto humps, down stairs and into shallow dips: route.ts `steps`, S1)
+-  const route = findRoute(st, targets, { steps: true });
++  // (the meter's route steps onto humps, down stairs and into shallow dips: route.ts `steps`, S1. And on the line its numbers were proven on, by
++  // name: route.ts Line)
++  const route = findRoute(st, targets, { steps: true, line: 'proven' });
+   // (every move on the route has a channel, or the stage is refused: MOVE_CHANNEL. A known one keeps its old price, nothing)
+   for (const sg of route.segs) if (!MOVE_CHANNEL[sg.kind]) unpriced(`move:${sg.kind}`, `${id} x ${Math.round(sg.x0)}`, 0);
+   const samples = sampleRoute(route);
+diff --git a/tools/engine/listRules.ts b/tools/engine/listRules.ts
+index 2bbbc1113..203291b39 100644
+--- a/tools/engine/listRules.ts
++++ b/tools/engine/listRules.ts
+@@ -28,7 +28,8 @@ export function quietOf(cfg: LevelConfig, st: Gen2Stage, finish?: RollFinish): {
+   // its own replay on a purge stage, easyGoal/normalGoal/easyToday: seedlist 1-3 --check, P13 11-12. A finish writes onto it too, so it
+   // gets a deep copy and the search keeps its own build)
+   const played = finish ? finish(structuredClone(st), 'normal') : st;
+-  const R = pickRoute(cfg.objectiveType, withGoals({ ...played } as never) as never);
++  // (on the line the lists were proven on, by name: route.ts Line)
++  const R = pickRoute(cfg.objectiveType, withGoals({ ...played } as never) as never, 'proven');
+   const dn = deadTime(R.used.br.beats, R.used.br.total, NORMAL_GAP, R.used.samples);
+   const gx = goal ? goal.x0 : Infinity;
+   let worst = 0, x = 0;
+diff --git a/tools/engine/storyShown.ts b/tools/engine/storyShown.ts
+index 21d23d38b..0f02987fa 100644
+--- a/tools/engine/storyShown.ts
++++ b/tools/engine/storyShown.ts
+@@ -27,7 +27,7 @@ async function shown(id: string, setting: 'normal' | 'easy', help: 'teach' | 're
+   const { setDifficulty } = await import('../../src/game/difficulty.ts');
+   const { provenSeeds } = await import('../../src/game/gen2/seedList.ts');
+   const { stageList } = await import('../inspect/stages.ts');
+-  const { findRoute } = await import('../inspect/route.ts');
++  const { findRoute, lineOf } = await import('../inspect/route.ts');
+   const { sampleRoute } = await import('../inspect/beats.ts');
+   try { localStorage.clear(); } catch { /* none */ }
+   const w = globalThis as unknown as { window?: { innerWidth?: number; innerHeight?: number } };
+@@ -38,7 +38,7 @@ async function shown(id: string, setting: 'normal' | 'easy', help: 'teach' | 're
+     const seed = provenSeeds(id)[0] ?? 1;
+     const entry = stageList([Number(id.split('-')[0])], seed).stages.find((s) => s.id === id);
+     if (!entry) throw new Error(`no stage ${id}`);
+-    const samples = sampleRoute(findRoute(entry.build(setting === 'easy')));
++    const st = entry.build(setting === 'easy'), samples = sampleRoute(findRoute(st, [], { line: lineOf(st) }));
+     const sim = new RealPlay(id, seed);
+     const e = sim.e as unknown as Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
+     sim.safe = false;
+diff --git a/tools/engine/teachFirstScan.ts b/tools/engine/teachFirstScan.ts
+index b3cd10f39..568e9ce48 100644
+--- a/tools/engine/teachFirstScan.ts
++++ b/tools/engine/teachFirstScan.ts
+@@ -104,7 +104,7 @@ export async function walkSaid(id: string, seed: number, setting: 'normal' | 'ea
+   const { laidAsks } = await import('../../src/game/gen2/pipeline.ts');
+   const { LISTED } = await import('../../src/game/gen2/listed.ts');
+   const { stageList } = await import('../inspect/stages.ts');
+-  const { findRoute } = await import('../inspect/route.ts');
++  const { findRoute, lineOf } = await import('../inspect/route.ts');
+   const { sampleRoute } = await import('../inspect/beats.ts');
+   try {
+     localStorage.clear();
+@@ -115,7 +115,7 @@ export async function walkSaid(id: string, seed: number, setting: 'normal' | 'ea
+   const help = dotHelp();
+   const entry = stageList([Number(id.split('-')[0])], seed).stages.find((q: { id: string }) => q.id === id);
+   if (!entry) throw new Error(`walkSaid: no stage ${id}`);
+-  const samples = sampleRoute(findRoute(entry.build(false)));
++  const st = entry.build(false), samples = sampleRoute(findRoute(st, [], { line: lineOf(st) }));
+   const win = globalThis as unknown as { window?: { innerWidth: number; innerHeight: number } };
+   if (win.window) Object.assign(win.window, { innerWidth: 844, innerHeight: 390 });
+   const sim = new RealPlay(id, seed);
+diff --git a/tools/inspect/beats.ts b/tools/inspect/beats.ts
+index a33eb299c..7d861c2a3 100644
+--- a/tools/inspect/beats.ts
++++ b/tools/inspect/beats.ts
+@@ -157,7 +157,7 @@ export function findBeats(stage: Stage, route: Route, samples: Sample[]): BeatRe
+     // (walked onto rotten wood that goes before a run gets across it (its creak under its width at a run): no one walks it, it is a hop over it
+     // (1-2's bough leg read as 20 s of walking, the lead's ruling of 11-04, abd5a588b; its half here was left behind when the mixer came onto main))
+     const before = route.segs[si - 1], rot = s.plat;
+-    if (s.kind === 'walk' && before?.kind === 'walk' && before.plat !== rot && before.plat?.type !== 'fragile' && rot?.type === 'fragile' && rot.creak !== undefined && rot.creak < rot.width / RUN && rot !== lastRot) {
++    if (route.line !== 'proven' && s.kind === 'walk' && before?.kind === 'walk' && before.plat !== rot && before.plat?.type !== 'fragile' && rot?.type === 'fragile' && rot.creak !== undefined && rot.creak < rot.width / RUN && rot !== lastRot) {
+       raw.push({ ...at, letter: 'h', what: 'small hop over rotten wood', fam: 'move:hop' });
+       lastRot = rot;
+     }
+diff --git a/tools/inspect/dotPace.ts b/tools/inspect/dotPace.ts
+index 9062f7979..d0cf9b229 100644
+--- a/tools/inspect/dotPace.ts
++++ b/tools/inspect/dotPace.ts
+@@ -19,7 +19,7 @@ import { lessonDotLine, type LessonId } from '../../src/game/lessons.ts';
+ import { markMoveDone, markSkillSeen, movesDone, seenSkills, type DotHelp } from '../../src/game/dotGuideHelp.ts';
+ import { DotSay } from '../../src/game/dotSay.ts';
+ import { stageList } from './stages.ts';
+-import { findRoute, type Seg } from './route.ts';
++import { findRoute, lineOf, type Seg } from './route.ts';
+ import { sampleRoute } from './beats.ts';
+ import { phonePointer } from '../../src/game/phonePointer.ts';
+ 
+@@ -57,7 +57,7 @@ export function pace(id: string, seed: number, help: DotHelp): Paced {
+   const world = Number(id.split('-')[0]);
+   const entry = stageList([world], seed).stages.find((s) => s.id === id);
+   if (!entry) throw new Error(`no stage ${id}`);
+-  const route = findRoute(entry.build(false));
++  const st = entry.build(false), route = findRoute(st, [], { line: lineOf(st) });
+   const samples = sampleRoute(route);
+   // (a phone held sideways: the lessons wait for their thing to be on screen)
+   const win = globalThis as unknown as { window?: { innerWidth: number; innerHeight: number } };
+diff --git a/tools/inspect/eraRoll.ts b/tools/inspect/eraRoll.ts
+index 763eb65a5..f04c6e96b 100644
+--- a/tools/inspect/eraRoll.ts
++++ b/tools/inspect/eraRoll.ts
+@@ -26,7 +26,7 @@ import { along, stretchLen, type GaitDef } from '../../src/game/gait.ts';
+ import { STAGE_SECONDS, EXPERT_SECONDS, G as GROUND } from '../../src/game/protoStage.ts';
+ import type { LevelConfig } from '../../src/game/types.ts';
+ import type { Stage } from './stages.ts';
+-import { findRoute, isLiana, type Route } from './route.ts';
++import { findRoute, isLiana, lineOf, type Line, type Route } from './route.ts';
+ import { findBeats, sampleRoute, type Beat, type Letter } from './beats.ts';
+ import { actionTokens, deadTime, profile, tokenString, NORMAL_GAP, type Dead } from './analyze.ts';
+ import { LOOK, lookWindows, type LookWin } from './lookalike.ts';
+@@ -185,8 +185,8 @@ function railHeads(st: Stage): RailHead[] {
+ /** the stage's dry-leaf strips (hush.ts; direct/lay.ts) */
+ const leafStrips = (st: Stage): LeafStrip[] => (st as { hush?: { leaves: LeafStrip[] } }).hush?.leaves ?? [];
+ 
+-function variantRoute(st: Stage, targets: Array<{ x: number; y: number }>) {
+-  const route = findRoute(st, targets);
++function variantRoute(st: Stage, targets: Array<{ x: number; y: number }>, line: Line) {
++  const route = findRoute(st, targets, { line });
+   const samples = sampleRoute(route);
+   const br = findBeats(st, route, samples);
+   const beats = br.beats.reduce((s, b) => s + b.count, 0);
+@@ -226,14 +226,15 @@ function variantRoute(st: Stage, targets: Array<{ x: number; y: number }>) {
+   return { route, samples, br, time, perMin: (beats / Math.max(1, time)) * 60 };
+ }
+ 
+-export function pickRoute(type: string, st: Stage) {
++/** the two ways through a stage and the one reported, on `line` (route.ts Line): a hand-made level's true one, a rolled level's proven one, unless the caller names it */
++export function pickRoute(type: string, st: Stage, line: Line = lineOf(st)) {
+   const goal = goalTargets(type, st);
+-  const quick = variantRoute(st, goal);
++  const quick = variantRoute(st, goal, line);
+   const pick = st.collectibles.filter((c) => c.type === 'flower' || c.type === 'leaf');
+   const all = [...goal, ...pick].sort((a, b) => a.x - b.x);
+-  const pickups = type === 'harvest' || type === 'ascent' || !pick.length ? quick : variantRoute(st, all);
++  const pickups = type === 'harvest' || type === 'ascent' || !pick.length ? quick : variantRoute(st, all, line);
+   const usePick = pickups !== quick && type !== 'ascent' && pickups.time <= quick.time * 1.5 && pickups.perMin > quick.perMin + 0.5 && pickups.route.traced !== 'failed';
+-  return { quick, used: usePick ? pickups : quick };
++  return { quick, used: usePick ? pickups : quick, /** which of the two ways `used` is: compare quick with quick, petals with petals */ way: (usePick ? 'petals' : 'quick') as 'petals' | 'quick' };
+ }
+ 
+ export function silkLight(st: Stage): ((d: Dead) => number) | undefined {
+@@ -393,7 +394,7 @@ export function guardRoll(cfg: LevelConfig, variant: number): { quick: number; f
+   // (every rule on, the walk-under slot rule included: ENG-QUICK's `slots: false` hold came off with ENG-FALL, which fixed the slots
+   //  where they are laid; ENG-TOOLS 12-12)
+   const check = checkRoll(st);
+-  const quick = variantRoute(st, goalTargets(cfg.objectiveType, st)).time;
++  const quick = variantRoute(st, goalTargets(cfg.objectiveType, st), lineOf(st)).time;
+   return { quick, floor: RULES.minSeconds - (isClimb(cfg, st) ? RULES.climbShort : 0), ok: check.ok, errors: check.errors };
+ }
+ 
+diff --git a/tools/inspect/firsttimer.ts b/tools/inspect/firsttimer.ts
+index ee0d65797..4bd9dec6d 100644
+--- a/tools/inspect/firsttimer.ts
++++ b/tools/inspect/firsttimer.ts
+@@ -102,7 +102,7 @@ import { landingNoise } from '../../src/game/heroNoise.ts';
+ import { NOISE } from '../../src/game/noise.ts';
+ import { FERN } from '../../src/game/fernPiece.ts';
+ import { DOOR, type SpireDoor } from '../../src/game/spire/spireDoor.ts';
+-import { findRoute } from './route.ts';
++import { findRoute, lineOf } from './route.ts';
+ import { markUp } from './markClimb.ts';
+ import { FigPush, type FieldView } from './figPush.ts';
+ /** s the figs' work keeps the no-progress clock off with nothing moving (no fig freed, no gate opened, no step further on): the bot's
+@@ -2834,7 +2834,7 @@ export class FirstTimerRun {
+     const tree = pts ? null : treeOf(this);
+     if (tree) pts = treeRoutePts((this.treeRead = tree), this.sim.platforms, this.sim.p) ?? undefined;
+     if (!pts) {
+-      let route = findRoute(asIfThere(st), [], { spurs: PAD_SKILL.outBack, ...(this.leapsHere() ? { leaps: true } : {}) }); // (asIfThere: steps and pads that come and go are a way on, ENG-W5H)
++      let route = findRoute(asIfThere(st), [], { line: lineOf(st), spurs: PAD_SKILL.outBack, ...(this.leapsHere() ? { leaps: true } : {}) }); // (asIfThere: steps and pads that come and go are a way on, ENG-W5H)
+       // (the engine's own copy of a stage with puzzle rooms or Dot's pulley is changed as it loads, and the check cannot follow it: the
+       // route is then traced on the stage as built, the same roll and setting, as the inspector traces it, round 5 2026-10-29)
+       // (a tower the inspector cannot trace: the stage's own laid route, each turn's climb where its vine stands (towerRoute.ts), before
+@@ -2853,7 +2853,7 @@ export class FirstTimerRun {
+       const legsLaid = (st as { gen2?: { tower?: { flow?: string } } }).gen2?.tower?.flow === 'legs';
+       const tower = takesTowerRoute(st, this.sim.p, route.traced) || legsLaid || down ? towerRoutePts(st, this.sim.p) : null;
+       this.onTower = !!tower;
+-      if (route.traced === 'failed' && !tower) route = findRoute(asIfThere(buildRoll(levelConfig(this.id), this.seed, this.who.setting === 'easy')), [], { spurs: PAD_SKILL.outBack, ...(this.leapsHere() ? { leaps: true } : {}) });
++      if (route.traced === 'failed' && !tower) route = findRoute(asIfThere(buildRoll(levelConfig(this.id), this.seed, this.who.setting === 'easy')), [], { line: lineOf(st), spurs: PAD_SKILL.outBack, ...(this.leapsHere() ? { leaps: true } : {}) });
+       pts = tower ?? (route.traced === 'failed' ? [] : sampleRoute(route).map((s) => ({ x: s.x, y: s.y, ...(s.seg.kind === 'rope' ? { rope: true } : {}), ...(s.seg.kind === 'door' ? { door: true } : {}) })));
+       // (no route the inspector can trace: the straight line from the spawn to the shrine gives him a way to head, and the run is marked)
+       if (!pts.length && st.exitTotemX) {
+diff --git a/tools/inspect/inspect.ts b/tools/inspect/inspect.ts
+index ca3fdd09a..745c641ec 100644
+--- a/tools/inspect/inspect.ts
++++ b/tools/inspect/inspect.ts
+@@ -16,7 +16,7 @@ import { fileURLToPath } from 'node:url';
+ import { modelStage, MODEL_TYPICAL, MODEL_FAST } from '../../src/game/stageTime.ts';
+ import { countWord } from '../../src/game/stagePlan.ts';
+ import { stageList, type Stage, type StageEntry } from './stages.ts';
+-import { findRoute } from './route.ts';
++import { findRoute, lineOf } from './route.ts';
+ import { findBeats, sampleRoute, WEIGHT, type Beat } from './beats.ts';
+ import {
+   actionTokens, closestWindows, cosine, deadTime, density, profile, repeats, restCheck, tokenString, windows,
+@@ -119,7 +119,7 @@ export interface RouteSummary { time: number; beats: number; perMin: number; dea
+ 
+ /** the route, its points and its beats */
+ function variant(st: Stage, targets: Array<{ x: number; y: number }>) {
+-  const route = findRoute(st, targets);
++  const route = findRoute(st, targets, { line: lineOf(st) });
+   const samples = sampleRoute(route);
+   const br = findBeats(st, route, samples);
+   const beats = br.beats.reduce((s, b) => s + b.count, 0);
+diff --git a/tools/inspect/route.ts b/tools/inspect/route.ts
+index 2a1f35852..56b0e6a01 100644
+--- a/tools/inspect/route.ts
++++ b/tools/inspect/route.ts
+@@ -60,8 +60,20 @@ export interface Seg {
+   note?: string;
+ }
+ 
++/**
++ * the line a route is read on. 'true': down only the ways the game allows (never through the ledge he stands on, never past one in between that
++ * catches him; rotten wood that goes before a run is a hop, beats.ts). 'proven': the line of before 12-23, by name, for what was proven on it: the
++ * seed lists' quiet line, the test players' calibration and the difficulty meter (the lead's ruling, 12-23 11:35 AM ET, as `steps` before it): a truer
++ * line there would throw live layouts off their lists (1-6 seed 1) and move 117 of the 200 calibration runs, with no level changed
++ */
++export type Line = 'true' | 'proven';
++/** a real stage's line: a hand-made level is read on the true one, a rolled level on the one its list was proven on */
++export const lineOf = (stage: Stage): Line => ((stage as { direct?: true }).direct ? 'true' : 'proven');
++
+ export interface Route {
+   segs: Seg[];
++  /** the line it was read on (a route laid by hand in a test: the true one) */
++  line?: Line;
+   /** the shrine was reached on links the level check itself allows */
+   traced: 'check' | 'extended' | 'presumed' | 'failed';
+   presumedHops: number;
+@@ -261,13 +273,15 @@ const FALLS = new WeakMap<Stage, Map<Platform, Lands>>();
+ /** the stages whose falls are priced at his fall cap (fallSec): a way DOWN and a spire. Every other stage keeps the clock its routes were read on
+  *  (ENG-ROUTE-a, 12-04): where he lands is a matter of truth on every stage, the clock is the meter's own and moves only when the meter does */
+ const FALL_CLOCK = new WeakSet<Stage>();
++/** the stages the route is being traced on on the true line (findRoute fills it; move reads it) */
++const TRUE_LINE = new WeakSet<Stage>();
+ 
+ /**
+  * `steps`: the route steps onto a hump, down a stair and into a shallow dip instead of jumping over them (stepBetween). The meter asks for it
+  * (tools/difficulty/score.ts); the seed lists' quiet line, the worlds' quiet and diversity tests and the bots keep the route without it
+  * until they move onto it together with Worlds 5-7's findings (the lead's 11:30 AM ET ruling, S1; REPORT.md lists the four findings).
+  */
+-export function findRoute(stage: Stage, targets: Array<{ x: number; y: number }> = [], opts: { steps?: boolean; spurs?: boolean; /** (ENG-W5H) the full leap is a way on where there is no other, never a guess: leap.ts leapable */ leaps?: boolean } = {}): Route {
++export function findRoute(stage: Stage, targets: Array<{ x: number; y: number }> = [], opts: { steps?: boolean; spurs?: boolean; /** (ENG-W5H) the full leap is a way on where there is no other, never a guess: leap.ts leapable */ leaps?: boolean; line?: Line } = {}): Route {
+   let graph: CheckGraph | null = null;
+   // (the check as the game judges the stage: 1-1..1-3 on their flown arcs, levelCheck.ts validateAsJudged. validateStage alone read 1-1's
+   // 253-256 px double test gaps as past reach, so its Normal route needed a presumed hop on every layout: S1, 11-13)
+@@ -302,6 +316,8 @@ export function findRoute(stage: Stage, targets: Array<{ x: number; y: number }>
+   // other stage keeps the check's links and the clock its routes were read on (ENG-ROUTE-a's REPORT.md: what would move, measured).
+   FALLS.delete(stage);
+   FALL_CLOCK.delete(stage);
++  const line = opts.line ?? 'true', truly = line === 'true';
++  if (truly) TRUE_LINE.add(stage); else TRUE_LINE.delete(stage);
+   const laid = g && (stage as { gen2?: { tower?: { flow?: string } } }).gen2?.tower?.flow === 'down' ? towerCorners(stage as never, { x: stage.spawnX, y: stage.spawnY }) : null;
+   // (a stage laid round a TURNING SPIRE (spire/spire.ts, 4-9): its rings stand one over another all the way round, so every ledge has the
+   //  foot's ring, and others, under it. Read as moves, the check's links down took the route straight down where he stood, through the
+@@ -312,10 +328,11 @@ export function findRoute(stage: Stage, targets: Array<{ x: number; y: number }>
+   //  most of the way between is kept as it is. Swept as falls, 4-7 and 5-3 had no way on at all)
+   const runs = (stage.moss ?? []).map(mossPath);
+   const slid = (A: Platform, B: Platform) => {
++    if (!truly) return false;
+     const x0 = Math.min(A.x + A.width, B.x + B.width), x1 = Math.max(A.x, B.x);
+     return x1 > x0 && runs.reduce((t, m) => t + Math.max(0, Math.min(m.x1, x1) - Math.max(m.x0, x0)), 0) > (x1 - x0) / 2;
+   };
+-  if (g) {
++  if (g && (truly || laid || spire)) {
+     const falls = new Map<Platform, Lands>();
+     FALLS.set(stage, falls);
+     if (laid || spire) FALL_CLOCK.add(stage);
+@@ -441,7 +458,7 @@ export function findRoute(stage: Stage, targets: Array<{ x: number; y: number }>
+     ?? nearestPlat(plats, stage.spawnX, stage.spawnY);
+   const exit = plats.find((p) => stage.exitTotemX >= ext(p)[0] - 2 && stage.exitTotemX <= ext(p)[1] + 2 && Math.abs(p.y - stage.exitTotemY) < 6)
+     ?? nearestPlat(plats, stage.exitTotemX, stage.exitTotemY);
+-  if (!start || !exit) return { segs: [], traced: 'failed', presumedHops: 0, addedLinks: added, stops: 0, skippedStops: 0 };
++  if (!start || !exit) return { segs: [], line, traced: 'failed', presumedHops: 0, addedLinks: added, stops: 0, skippedStops: 0 };
+   const s = keyOf(start);
+   const e = keyOf(exit);
+ 
+@@ -524,10 +541,10 @@ export function findRoute(stage: Stage, targets: Array<{ x: number; y: number }>
+     cur = stop.key;
+     at = leg.end;
+   }
+-  if (cur !== e) return { segs: [], traced: 'failed', presumedHops: 0, addedLinks: added, stops: stops.length - 1, skippedStops };
++  if (cur !== e) return { segs: [], line, traced: 'failed', presumedHops: 0, addedLinks: added, stops: stops.length - 1, skippedStops };
+   creepRoots(stage, segs);
+   const traced: Route['traced'] = usedPresumed ? 'presumed' : segs.some((x) => x.note === 'added') ? 'extended' : 'check';
+-  return { segs, traced, presumedHops: segs.filter((x) => x.kind === 'presumed').length, addedLinks: added, stops: stops.length - 1, skippedStops };
++  return { segs, line, traced, presumedHops: segs.filter((x) => x.kind === 'presumed').length, addedLinks: added, stops: stops.length - 1, skippedStops };
+ }
+ 
+ /** px into a roof root's span from its near end where he jumps up for it, and the furthest in he still takes it: half its length (the
+@@ -728,7 +745,7 @@ function move(stage: Stage, a: Node, b: Node, kind: Edge['kind'], at: At): Step
+       if (best) { tx = best.tx; lx = best.lx; walkOff = Math.abs(lx - tx) <= HANG.fall + 1; }
+     }
+     // (and onto wood past this ledge's end: he comes down where the fall can land on it, not under a ledge in between that would catch him)
+-    const past = kind === 'graph' && B.y > A.y + FALL_MIN && (bx0 >= ax1 || bx1 <= ax0) ? FALLS.get(stage)?.get(A)?.get(B) : undefined;
++    const past = TRUE_LINE.has(stage) && kind === 'graph' && B.y > A.y + FALL_MIN && (bx0 >= ax1 || bx1 <= ax0) ? FALLS.get(stage)?.get(A)?.get(B) : undefined;
+     const side = past && (bx0 >= ax1 ? past.R : past.L);
+     // (a ledge that begins where this one ends is a step down, not a jump: it stays the drop or the walk it was)
+     const step = Math.abs(lx - tx) <= 10;
+diff --git a/tools/validate/core.ts b/tools/validate/core.ts
+index 76af7123a..7574c8776 100644
+--- a/tools/validate/core.ts
++++ b/tools/validate/core.ts
+@@ -13,7 +13,7 @@
+ import '../../src/game/headlessDom.ts';
+ import { RealPlay } from '../../src/game/realPlay.ts';
+ import { setDifficulty } from '../../src/game/difficulty.ts';
+-import { type Route } from '../inspect/route.ts';
++import { lineOf, type Line, type Route } from '../inspect/route.ts';
+ import { pickRoute } from '../inspect/eraRoll.ts';
+ import { reachJump, TAKEOFF_SLACK } from '../../src/game/physics.ts';
+ import { type Beat, type Sample } from '../inspect/beats.ts';
+@@ -83,6 +83,8 @@ export interface Built {
+   beats: Beat[];
+   total: number;
+   steps: Step[];
++  /** which of the inspector's two ways the route is: the quick one or the one along the petals (eraRoll.ts pickRoute) */
++  way: 'quick' | 'petals';
+ }
+ 
+ /** the stage as the engine builds it on entry (D19), its quick route and its moves */
+@@ -90,16 +92,17 @@ export function build(id: string, layout: number, setting: Setting): Built & { q
+   setDifficulty(setting);
+   const sim = new RealPlay(id, layout);
+   const stage = sim.stage as Stage;
+-  return fromStage(id, layout, setting, sim, stage);
++  return fromStage(id, layout, setting, sim, stage, lineOf(stage));
+ }
+ 
+ /**
+  * the route, beats and moves of a stage already built (a bare fixture world goes through here too). The route is the inspector's own
+  * choice (eraRoll.ts pickRoute): through the goal's pickups, animals or cages where the stage has a goal, so the moves are what a player
+  * who meets the goal does. `quick`: the plain quick route to the shrine, kept to show what holding right alone asks.
++ * `line`: a built stage names its own (route.ts lineOf); a fixture is read on the true one.
+  */
+-export function fromStage(id: string, layout: number, setting: Setting, sim: RealPlay, stage: Stage): Built & { quick: Step[] } {
+-  const pick = pickRoute(stage.config.objectiveType, stage);
++export function fromStage(id: string, layout: number, setting: Setting, sim: RealPlay, stage: Stage, line: Line = 'true'): Built & { quick: Step[] } {
++  const pick = pickRoute(stage.config.objectiveType, stage, line);
+   const { route, samples, br } = pick.used;
+   // (a jump the level check can't confirm, by what the stage data shows at it: a mushroom at the take-off is a bounce (M); a gap or a rise
+   // only the second jump covers is a double jump (U: 1-1 teaches it, and the check doesn't allow it there); Q only for what is truly
+@@ -137,7 +140,7 @@ export function fromStage(id: string, layout: number, setting: Setting, sim: Rea
+     }
+     return steps.sort((a, b) => a.t - b.t);
+   };
+-  return { id, layout, setting, sim, stage, route, samples, beats: br.beats, total: br.total, steps: toSteps(br.beats), quick: toSteps(pick.quick.br.beats) };
++  return { id, layout, setting, sim, stage, route, samples, beats: br.beats, total: br.total, steps: toSteps(br.beats), way: pick.way, quick: toSteps(pick.quick.br.beats) };
+ }
+ 
+ /** the move string (small hops left out: they are walking with a bump in it, research §7's letters are the moves that count) */
+diff --git a/tools/validate/validate.test.ts b/tools/validate/validate.test.ts
+index 2404b420a..3c80afd7d 100644
+--- a/tools/validate/validate.test.ts
++++ b/tools/validate/validate.test.ts
+@@ -13,7 +13,7 @@ import { cosine, deadWalks, fromStage, grams, moveOf, moveString, pacing, paceFl
+ import { branchOutrunWith, cameraOn, chaseOutrunWith, eagleOutrunWith, towardShrine } from './play.ts';
+ import { hazardsScore, newScore, newThatCounts } from './score.ts';
+ import { artKey, lookAlike, lookOf } from './look.ts';
+-import { findRoute } from '../inspect/route.ts';
++import { findRoute, lineOf } from '../inspect/route.ts';
+ import { gatedFlags, judgeAgainst, keyOf, measure, truerBeside } from './funcheck.ts';
+ import { movesAlike } from './evaluate.ts';
+ import { fallBites, FALL_BITE_PX, finishBeats, padding, pairsMet, waitAt, WAIT_MIN } from './mechanics.ts';
+@@ -563,6 +563,22 @@ test('beats: rotten wood that goes before a run gets across it is a hop; rotten
+   assert.equal(rot(1.0), 0, 'one that holds 1 s is walked');
+ });
+ 
++test('two lines, by name: the proven one keeps the drop through his own ledge and walks the rotten wood, and only a hand-made level is read on the true one by itself', () => {
++  // (the lead's ruling, 12-23: the seed lists' quiet line, the calibration and the meter stand on the proven line; no live layout moves)
++  const r = bare([floor(0, 2400, 1), branch(100, 1400, 380, 2), { ...floor(1400, 1490, 3, 0), height: 420, style: 'moss_stone' }], 2200);
++  onTop(r, 380);
++  const down = (line?: 'true' | 'proven') => findRoute(r.stage as Stage, [], line ? { line } : {}).segs.filter((g) => g.y1 > g.y0 + 40).map((g) => g.x0);
++  assert.ok(down('proven').some((x) => x > 110), 'the proven line still goes down through the branch or past the trunk');
++  assert.deepEqual(down('true'), down(), 'unnamed, a fixture is read on the true one');
++  assert.ok(down('true').every((x) => x <= 110), 'and after the proven line was read, the true one is the true one again');
++  const w = bare([floor(100, 600, 1), { ...floor(600, 760, 2), height: 24, type: 'fragile', style: 'branch', creak: 0.25 } as Platform, floor(760, 2200, 3)], 2000);
++  const hops = (line?: 'proven') => fromStage('fixture', 1, 'normal', w, w.stage as Stage, line).steps.filter((s) => /rotten wood/.test(s.what)).length;
++  assert.deepEqual([hops(), hops('proven')], [1, 0]);
++  const st = r.stage as Stage;
++  assert.equal(lineOf(st), 'proven', 'a rolled level');
++  assert.equal(lineOf({ ...st, direct: true } as Stage), 'true', 'a hand-made one');
++});
++
+ // ---- padding: the finish is read on every kind of stage (the lead, 12-23: the reader knew the old mixer's word alone and judged nothing since) ----
+ const ended = (beats: Array<[number, number, string]>, pieces: Array<{ k: string; x0: number; x1: number }> = [], more: Record<string, unknown> = {}) => {
+   const r = bare([floor(0, 1000, 1), floor(1060, 2000, 2), floor(2060, 3000, 3), floor(3060, 4000, 4)], 3900);
+diff --git a/tools/validate/world1.ts b/tools/validate/world1.ts
+index 4dcdaf6a4..98beb8496 100644
+--- a/tools/validate/world1.ts
++++ b/tools/validate/world1.ts
+@@ -270,7 +270,7 @@ ${o?.clumsy && !o.clumsy.runs.some(played) ? `<div class="card flag"><b>The clum
+ <p class="mut">A measuring stick, not a fun rating: ten families of checks at 10 points each. Each family's rule is listed under "How it is scored".</p>
+ <table>${fam}</table></div>
+ <h2>What it asks, in order</h2>
+-<div class="card"><div>${moveSpan(ev.str)}</div><p class="mut">${ev.str.length} moves in ${ev.total} s on the goal route (the shortest way to the shrine, skipping the goal: ${ev.quick.length} moves). Letters: ${Object.entries(MOVE_NAMES).filter(([k]) => ev.str.includes(k)).map(([k, v]) => `<b>${k}</b> ${esc(v)}`).join(', ')}.</p>
++<div class="card"><div>${moveSpan(ev.str)}</div><p class="mut">${ev.str.length} moves in ${ev.total} s on the goal route (read on ${ev.built.way === 'petals' ? 'the way along the petals' : 'the quick way'}, the ${ev.built.route.line} line; the shortest way to the shrine, skipping the goal: ${ev.quick.length} moves). Letters: ${Object.entries(MOVE_NAMES).filter(([k]) => ev.str.includes(k)).map(([k, v]) => `<b>${k}</b> ${esc(v)}`).join(', ')}.</p>
+ <div>${stripSpan(ev.strip)}</div><p class="mut">Pacing, one letter per 5 s: I intro, F flow, P puzzle, T tight, R rest.</p></div>
+ <h2>Flags (${flags.length})</h2>
+ ${flags.map((f, k) => `<div class="flag"><b>${esc(f.rule)}</b>: ${esc(f.what)}${f.x !== undefined ? ` <span class="mut">at x ${f.x}</span>` : ''}<div class="src">${esc(f.source)}</div>${f.x !== undefined ? `<div class="shots"><img loading="lazy" alt="upright at x ${f.x}" src="stills/${id}-f${k}-upright.jpg" onerror="this.remove()"><img loading="lazy" alt="sideways at x ${f.x}" src="stills/${id}-f${k}-sideways.jpg" onerror="this.remove()"></div>` : ''}</div>`).join('') || '<p>none</p>'}
 -- 
 2.43.0
 
