@@ -22,7 +22,7 @@ Pictures, taken by a thumb that played the built page: `played-upright.jpg`, `pl
 | after 15 to 60 s of nonsense, a sure hand goes on | up, 24 of 24 | up, 24 of 24 | | | |
 
 Falls and tiles are a climb's average. All 240 get up.
-On the built page, by real touch, Normal and Easy, both ways up: up all four times, 48 to 49 s.
+On the built page, by real touch, Normal and Easy, both ways up: up in all six plays, 45 to 53 s (the last two, on Normal, after the bend was redrawn).
 
 ## Changed after SCOUT-W7's and the lead's words (6 PM)
 - **The cracked tile is where he knocks on storey 2,** and the first ledge is plain. It is 88 px wide, wider than asked and toward the gap, so that a child has room to land. A knock counts even if the tile goes at once. It is whole again after 2.5 s.
