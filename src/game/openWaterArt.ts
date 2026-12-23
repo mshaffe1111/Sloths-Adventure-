@@ -490,8 +490,10 @@ const PAINT: Record<WaterFrame, (g: CanvasRenderingContext2D, w: number, h: numb
     if (m) {
       const f = MIRROR, th = (w * (f.line - f.top)) / m.naturalWidth;
       g.save();
-      // (in an hour of its own they are only a shade in it: the strip they come from is daylight's)
-      g.globalAlpha = skyHour() ? 0.3 : 0.62;
+      // (in an hour of its own they lend it their light and shade and none of their colour: the strip they come from is daylight's, and its browns
+      //  over the night's gray made it nearly black earth)
+      g.globalAlpha = skyHour() ? 0.42 : 0.62;
+      if (skyHour()) g.globalCompositeOperation = 'luminosity';
       g.translate(0, th);
       g.scale(1, -1);
       g.drawImage(m, 0, f.top, m.naturalWidth, f.line - f.top, 0, 0, w, th);
