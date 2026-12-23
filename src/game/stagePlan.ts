@@ -36,6 +36,8 @@ export interface StageSpec {
    *  petals"): 'petals' counts Meeca's petals as a harvest does (goals.ts goalCountsPetals: the share, the sealed exit, the counter).
    *  Unset, the mission's own goal. Data: no engine line names a stage */
   gathers?: 'petals';
+  /** what he is here to do where nothing is counted, for the goal card ("This stage: wake the old mill"). Unset, the words of its kind (goalInfo.ts DIST) */
+  end?: string;
 }
 
 const S = (type: StageSpec['type'], name: string, desc?: string, goal?: number): StageSpec => ({ type, name, desc, goal });
@@ -151,13 +153,13 @@ export const STAGE_PLAN: Record<number, StageSpec[]> = {
     S('sprint', 'Table for One', "Five courses. Don't touch any of them."),
   ],
   6: [
-    S('vine_runner', 'The Root Maze', 'Swing root to root over the black water.'),
+    S('vine_runner', 'The Root Maze', 'Root to root over the gray.'),
     S('stealth', 'Flat Water', 'Water that flat has something under it. Stay hidden.'),
     S('vine_runner', 'Root to Root', 'Keep swinging. The water is watching.'),
     S('sprint', 'Low Tide', 'Cross the mudflats while the tide is out.'),
     S('purge', 'The Spear', 'Chase the hunters out of the mangrove.'),
     S('sprint', 'Lights in the Roots', 'The roots go dark. Let the firefly light the way.'),
-    S('vine_runner', 'Through the Roots', 'Raise the water, lower the water, and find what Dot left you.'),
+    { ...S('vine_runner', 'Through the Roots', 'Raise the water, lower the water, and find what Dot left you.'), end: 'wake the old mill' },
     S('ascent', 'Stilt Climb', 'Climb the stilt roots up out of the swamp.'),
     S('gauntlet', 'Blackwater', 'Fight through the blackwater and reach the shrine.'),
   ],

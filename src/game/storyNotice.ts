@@ -1,6 +1,6 @@
 /**
  * The world notices what you did (2026-10-29 story report, "Playing it like an RPG"): a line that is only said when the player found
- * something (`ifFound`), and the General counting the player's real falls (`withFalls`, only once there is one). Nothing branches: the
+ * something (`ifFound`), and the General counting the player's real falls (every heart, life and put-back, badges.ts `falls`; `withFalls`, only once there is one). Nothing branches: the
  * story is the same, it just notices.
  */
 import type { StoryPanel } from './story.ts';

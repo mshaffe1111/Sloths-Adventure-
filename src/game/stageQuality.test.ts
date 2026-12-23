@@ -5,6 +5,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import os from 'node:os';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { generateAllLevels } from './worldsData.ts';
 import { buildStage, builtOnGen2, generateStage, setBuildRepeatForTest, setLayoutVariant } from './stageGenerator.ts';
 import type { GeneratedStage } from './stageGenerator.ts';
@@ -91,9 +93,27 @@ function oldStage(l: (typeof levels)[number], variant: number | null): Generated
 
 // ---- time ----------------------------------------------------------------------------------------------------------------------------
 
+/**
+ * the model walks from the start to the door. A direct level whose plan goes UP without being a climb goes out and comes home, its door over its start (6-4, DIRECT-64's find): the
+ * model reads a few steps of it. No level leaves the test for that: such a one is PLAYED, by the typical bot and by the quick one, and held to the same seconds
+ */
+const outAndHome = (l: (typeof levels)[number]): boolean => !!DIRECT_LEVELS[l.id] && l.travel === 'up' && l.objectiveType !== 'ascent';
+/** in a process of its own: the bots bring a page with them (headlessDom.ts), and with a page the level list hands this file other stages */
+function playedSeconds(id: string, bot: 'middle' | 'expert'): number {
+  const r = spawnSync(process.execPath, ['--import', 'tsx', fileURLToPath(new URL('../../tools/inspect/castBots.ts', import.meta.url)), '--stage', id, '--bots', bot, '--setting', 'normal', '--seeds', '1', '--input', 'touch', '--json'], { encoding: 'utf8', maxBuffer: 1 << 26 });
+  const row = r.stdout.split('\n').find((l) => l.startsWith('{')), q = row ? (JSON.parse(row) as { end: string; rescues: number; time: number }) : undefined;
+  return q?.end === 'shrine' && !q.rescues ? q.time : NaN;
+}
+
 test('every ordinary stage takes the typical player at least 125 s and the quick player at least 95 s (all 100 stages, several layouts)', () => {
   const bad: string[] = [];
   for (const l of levels) {
+    if (outAndHome(l)) {
+      const t = playedSeconds(l.id, 'middle'), f = playedSeconds(l.id, 'expert');
+      if (!(t >= FLOOR_TYPICAL)) bad.push(`${l.id} played: typical ${t.toFixed(0)} s`);
+      if (!(f >= FLOOR_FAST)) bad.push(`${l.id} played: fast ${f.toFixed(0)} s`);
+      continue;
+    }
     for (const v of VARIANTS) {
       const s = stage(l, v);
       const t = modelStage(s, MODEL_TYPICAL).total;
@@ -166,7 +186,7 @@ function playedWorlds(): Array<Array<Timed & { id: string }>> {
     const all = generateAllLevels().filter((l) => l.objectiveType !== 'boss_lair' && !l.secret);
     return Array.from({ length: 10 }, (_, i) => all.filter((l) => l.worldIndex === i + 1).map((l) => {
       const st = stage(l, null);
-      return builtOnGen2(l) ? { id: l.id, gen2: true, t: gen2Model(st, MODEL_TYPICAL) } : { id: l.id, gen2: false, t: modelPlayed(st, MODEL_TYPICAL) };
+      return builtOnGen2(l) ? { id: l.id, gen2: true, t: gen2Model(st, MODEL_TYPICAL) } : { id: l.id, gen2: false, t: outAndHome(l) ? playedSeconds(l.id, 'middle') : modelPlayed(st, MODEL_TYPICAL) };
     }));
   }));
 }
