@@ -7,6 +7,7 @@ import './headlessDom.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { GameEngine } from './engine.ts';
 import { chairToy } from './direct/chairsToy.ts';
 import { HALL3, HALL3_TOY, hall3ToyLayout, PLACE } from './direct/hallHarness.ts';
 import { HALL, colAt, hallFaults, left, wayAt, wide, would, type HallRow, type HallRun, type Piece } from './hall.ts';
@@ -146,6 +147,25 @@ test('the three are never in his way: till the first ride he is, step for step, 
       if (a.s().ride) break;
       assert.deepEqual([a.sim.p.x, a.sim.p.y, a.sim.p.vx, a.sim.p.vy], [b.sim.p.x, b.sim.p.y, b.sim.p.vx, b.sim.p.vy], `hand ${k}, ${a.sim.t.toFixed(2)} s`);
     }
+  }
+});
+
+test('upright the view stands still on the hall while a floor rides, all of it in the picture; sideways the whole hall is shown once they have come to rest', () => {
+  for (const [w, h] of [[360, 640], [390, 844], [430, 932], [844, 390]]) {
+    const t = toy(), e = t.sim.e as unknown as { updateCamera(): void; viewCssW: number; viewCssH: number; introT: number; applyZoom(): void; camera: { x: number; y: number; viewportWidth: number; viewportHeight: number } }, c = e.camera;
+    e.updateCamera = (GameEngine.prototype as unknown as { updateCamera(): void }).updateCamera.bind(e);
+    e.viewCssW = w; e.viewCssH = h; e.introT = 99; e.applyZoom();
+    const ys: number[] = [], up = h > w;
+    let whole = 0;
+    while (t.s().g === 1 && t.sim.t < 15) {
+      t.sim.frame(good(t));
+      if (t.s().ride && t.s().ride!.t > 0.3) ys.push(c.y);
+      const sees = c.x <= PLACE.x && c.x + c.viewportWidth >= PLACE.x + wide(HALL3) && c.y <= PLACE.y - 90 && c.y + c.viewportHeight >= PLACE.y + 2 * HALL.floor + HALL.thick;
+      if (sees) whole++;
+      if (up && t.s().ride && t.s().ride!.t > 0.3) assert.ok(sees, `${w} by ${h}, ${t.sim.t.toFixed(1)} s: the hall is cut: x ${c.x.toFixed(0)}, y ${c.y.toFixed(0)}, ${c.viewportWidth.toFixed(0)} by ${c.viewportHeight.toFixed(0)}`);
+    }
+    assert.ok(ys.length > 20 && whole > 15, `${w} by ${h}: ${ys.length}, ${whole}`);
+    if (up) assert.ok(Math.max(...ys) - Math.min(...ys) < 3, `${w} by ${h}: the view went ${(Math.max(...ys) - Math.min(...ys)).toFixed(0)} px with the floor`);
   }
 });
 

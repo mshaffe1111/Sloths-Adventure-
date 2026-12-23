@@ -72,7 +72,7 @@ export class HallPiece implements StagePiece {
     if (s.ride) this.calm = 0;
     if (near && still && this.calm < CALM && (this.calm += dt) >= CALM) this.back = LOOK;
     if (near && !this.came) { this.came = true; this.back = LOOK + 0.7; }
-    if (near && (this.back > 0 || host.view.h > host.view.w)) host.frame({ x0: Math.min(r.x - 50, p.x - 60), x1: Math.max(r.x + wide(r) + 50, p.x + 60), y0: r.y - OVER, y1: r.y + (r.floors - 1) * HALL.floor + HALL.thick + 16, foot: 0.7, still: true });
+    if (near && (this.back > 0 || host.view.h > host.view.w)) host.frame({ x0: Math.min(r.x - 50, p.x - 60), x1: Math.max(r.x + wide(r) + 50, p.x + 60), y0: r.y - OVER, y1: r.y + (r.floors - 1) * HALL.floor + HALL.thick + 16, foot: host.view.h > 1.95 * host.view.w ? 0.7 : 0.76, still: true });
   }
 
   /** a piece goes with him at its very end: he is brought in from there, never at once */

@@ -62,8 +62,8 @@ export function drawHall(c: Ctx, r: HallLaid, s: HallRun) {
   const W = wide(r), y1 = (r.floors - 1) * FH + TH;
   // (behind its floors, which are drawn before it: between them only)
   c.fillStyle = '#15171d';
-  for (let f = 0; f < r.floors; f++) { const top = f ? (f - 1) * FH + TH : -OVER; c.fillRect(0, top, W, f * FH - top); }
-  for (let k = 0; k < r.cols.length; k++) for (let f = 0; f < r.floors; f++) if (!r.solid.some((q) => q[0] === k && q[1] === f)) c.fillRect(left(k), f * FH, PW, TH);
+  for (let f = 0; f < r.floors; f++) { const top = f ? (f - 1) * FH + HALL.deep : -OVER; c.fillRect(0, top, W, f * FH - top); }
+  for (let k = 0; k < r.cols.length; k++) for (let f = 0; f < r.floors; f++) if (!r.solid.some((q) => q[0] === k && q[1] === f)) c.fillRect(left(k), f * FH, PW, HALL.deep);
   c.fillStyle = '#1d2129';
   for (let y = -OVER + 14, i = 0; y < y1 - 30; y += 100, i++) for (let x = i % 2 ? 40 : 0; x < W - 20; x += 80) { const h = 40, f = Math.floor((y - TH + FH) / FH), top = f > 0 ? (f - 1) * FH + TH : -OVER; if (y >= top && y + h <= f * FH) c.fillRect(x + 6, y, Math.min(62, W - x - 12), h); }
   c.fillStyle = '#50505a';
