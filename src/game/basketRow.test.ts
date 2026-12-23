@@ -675,7 +675,7 @@ test('the rows: each bad one throws, in words', () => {
 });
 
 test('the toys: checked as any stage; in no shipped game; every stand-in paints, at its size', () => {
-  for (const id of [LUNCH_TOY, QUEUE_TOY, CRUX_TOY]) for (const s of BOTH) { const v = validateStage(layDirect(threadFixtureLevel(id), LAYS[id](s), s)); assert.deepEqual(v.errors ?? [], [], `${id} ${s}`); }
+  for (const id of [LUNCH_TOY, QUEUE_TOY, CRUX_TOY, TRICKS_TOY]) for (const s of BOTH) { const v = validateStage(layDirect(threadFixtureLevel(id), LAYS[id](s), s)); assert.deepEqual(v.errors ?? [], [], `${id} ${s}`); }
   const env = process.env.NODE_ENV;
   try { process.env.NODE_ENV = 'production'; assert.equal(threadFixtureConfig('lunch'), null); assert.equal(threadFixtureFor(QUEUE_TOY), null); } finally { process.env.NODE_ENV = env; }
   const calls: string[] = [], g = new Proxy({}, { get: (_, k) => (k === 'createRadialGradient' || k === 'createLinearGradient' ? () => ({ addColorStop() {} }) : (...a: unknown[]) => { calls.push(`${String(k)}${a.length}`); }), set: () => true }) as unknown as CanvasRenderingContext2D;

@@ -43,8 +43,8 @@ export const NEAR = 200;
 /** he comes this near a row and its clock starts; this far off it waits for him again (px) */
 export const COMES = 60, LEAVES = 320;
 /** the moments a line may wait on (direct/lay.ts Say.on) */
-export const BASKET_IN = 'basket:in', BASKET_LOOKED = 'basket:looked', BASKET_CAUGHT = 'basket:caught', BASKET_BROKE = 'basket:broke', SITTER_SEEN = 'basket:sat';
-export const BASKET_MOMENTS: readonly string[] = [BASKET_IN, BASKET_LOOKED, BASKET_CAUGHT, BASKET_BROKE, SITTER_SEEN];
+export const BASKET_IN = 'basket:in', BASKET_LOOKED = 'basket:looked', BASKET_CAUGHT = 'basket:caught', BASKET_BROKE = 'basket:broke', SITTER_SEEN = 'basket:sat', BASKET_ROLLED = 'basket:rolled', BASKET_GIFT = 'basket:gift';
+export const BASKET_MOMENTS: readonly string[] = [BASKET_IN, BASKET_LOOKED, BASKET_CAUGHT, BASKET_BROKE, SITTER_SEEN, BASKET_ROLLED, BASKET_GIFT];
 
 /** a place on the row's floor, or on a floor of its own */
 export type Place = number | readonly [x: number, floor: number];
@@ -71,6 +71,11 @@ export interface DriftRow { /** its left edge where it lies first */ x0: number;
  *  the longest it may take (s) */
 export const DRIFT = { w: 140, v: 150, ease: 0.6, still: 0.35, home: 1.8, most: 6.6 } as const;
 export const driftMid = (d: DriftRow): { x: number; y: number } => ({ x: d.x0 + DRIFT.w / 2, y: d.floor });
+export interface RollRow { /** the lip it goes over */ from: number; /** where it comes to a stop */ to: number; /** whose nose that is under: his place in the row's otters */ otter: number }
+/** the roll: how fast it is off, gathers, goes at the most, and is held up at the end (px/s, px/s²); round once in so many px; a moment dizzy before the ears (s) */
+export const ROLL = { v0: 90, gain: 260, most: 340, brake: 620, round: 265, dizzy: 0.45, down: [100, 420], step: 70, long: [420, 1200], nose: [90, 190] } as const;
+/** somebody's lunch: he walks over (px/s), stands this far off (px), lifts the lid and lets it in, and looks round to see that nobody saw (s); no farther than this (px) */
+export const GIFT = { walk: 190, off: 66, lid: 0.7, round: 1, far: 360 } as const;
 export interface LunchRow {
   /** the stretch the otters watch, and its floor */
   x0: number;
@@ -92,6 +97,10 @@ export interface LunchRow {
   /** THE RAFT THAT DRIFTS: it lies against the near bank with a basket on it (its own: not in `at`), goes once he is in it and still, passes the otters, and lies against the
    *  far bank. The stretch they watch may be a part of the way */
   drift?: DriftRow;
+  /** THE ROLL: over the lip with both of them in it, down the steps, to a stop under an otter's nose, who looks straight at it. His thumb does nothing on the way */
+  roll?: RollRow;
+  /** INTO THE BASKET: this one of the otters (his place in the row), his look sat out, comes over, lifts the lid, hides his lunch in it, looks round, and goes: a heart, once a play */
+  gift?: number;
   /** THE LIGHT THAT SHINES ONE WAY (basketLight.ts): these do not look by turns; each has a lamp that lights one side of him, then the other. No basket needed: `at` may be [] */
   sweep?: SweepRow;
   /** SHE CANNOT LOOK: Dot has her wings over her eyes, and her cheeks tell nothing any more: only the otters do. For the whole level, from this row on (true), once
@@ -183,6 +192,12 @@ export function floorUnder(platforms: readonly Platform[], x: number, y: number,
 export const RAFT_DEEP = 40;
 const raftOf = (id: number, x: number, y: number, width: number): Platform => ({ id, x, y, width, height: RAFT_DEEP, type: 'solid', style: 'log', art: 'kit' }) as Platform;
 export const layQueues = (rows: readonly LunchRow[], id: () => number): Platform[] => rows.flatMap((r) => [...(r.queue ? [raftOf(id(), r.queue.x0, r.queue.floor, r.queue.x1 - r.queue.x0)] : []), ...(r.drift ? [raftOf(id(), r.drift.x0, r.drift.floor, DRIFT.w)] : [])]);
+/** the raft that drifts as the floor he can count on: the whole of its way (levelCheck.ts, tools/inspect/route.ts, as neighbours.ts neighbourView). The stage itself, untouched, where none is laid */
+export function driftView<S extends { lunch?: LunchRow[]; platforms: Platform[] }>(stage: S): S {
+  const ways = (stage.lunch ?? []).flatMap((r) => (r.drift ? [r.drift] : []));
+  if (!ways.length) return stage;
+  return { ...stage, platforms: stage.platforms.map((p) => { const d = p.art === 'kit' && p.width === DRIFT.w ? ways.find((q) => Math.abs(q.x0 - p.x) < 1 && Math.abs(q.floor - p.y) < 1) : undefined; return d ? { ...p, width: d.x1 - d.x0 } : p; }) };
+}
 /** how far a basket put down at (x, y) shuffles, going `dir`, before a drop too deep or a step up stops it */
 export function shuffleEnd(platforms: readonly Platform[], x: number, y: number, dir: 1 | -1, limit: number): { x: number; y: number } {
   let at = x, feet = y;
@@ -249,6 +264,19 @@ export function basketFaults(rows: readonly LunchRow[], sits: readonly SitRow[],
     for (const b of at) if (!stands(b.x, b.y, 34)) bad.push(`${name}: the basket at x ${b.x} has no floor under all of it at y ${b.y}`);
     // (he can be hidden before the first look: a basket just before the stretch, never one he finds already watched)
     if (!(at[0].x < r.x0 && at[0].x > r.x0 - 300)) bad.push(`${name}: its first basket stands before the stretch and within 300 px of it, not at x ${at[0].x}`);
+    if (r.gift !== undefined && !r.otters[r.gift]) bad.push(`${name}: otter ${r.gift} hides his lunch, and there are ${r.otters.length}`);
+    else if (r.gift !== undefined && r.otters[r.gift].post !== undefined) bad.push(`${name}: the one who hides his lunch stands on a post: he cannot come over`);
+    if (r.roll) {
+      const { from, to, otter } = r.roll, roll = `${name}: the roll from x ${from} to ${to}`, top = (x: number) => floorUnder(platforms, x, r.floor - 260, 700)?.y ?? NaN, o = r.otters[otter];
+      if (!(to - from >= ROLL.long[0] && to - from <= ROLL.long[1])) bad.push(`${roll}: ${to - from} px long: ${ROLL.long[0]} to ${ROLL.long[1]}`);
+      let y = top(from - 20);
+      const y0 = y;
+      for (let x = from - 10; x <= to + 60; x += 10) { const n = top(x); if (!(n >= y - 1 && n <= y + ROLL.step)) { bad.push(`${roll}: at x ${x} the ground ${Number.isNaN(n) ? 'stops' : `goes ${n < y ? `up ${Math.round(y - n)}` : `down ${Math.round(n - y)}`} px`}: level, or a step down of ${ROLL.step} at the most, all the way and 60 px past the stop`); break; } y = n; }
+      if (!(y - y0 >= ROLL.down[0] && y - y0 <= ROLL.down[1])) bad.push(`${roll}: ${Math.round(y - y0)} px down in all: ${ROLL.down[0]} to ${ROLL.down[1]}`);
+      if (!at.some((b) => b.x < from - 40 && b.x > from - 300)) bad.push(`${roll}: no basket within 300 px before the lip`);
+      if (!o || !(o.x - to >= ROLL.nose[0] && o.x - to <= ROLL.nose[1])) bad.push(`${roll}: its otter stands ${o ? `${o.x - to} px past the stop` : 'nowhere'}: ${ROLL.nose[0]} to ${ROLL.nose[1]}`);
+      if (!(from >= r.x0 - 60 && to <= r.x1)) bad.push(`${roll} is not in the stretch they watch`);
+    }
     // (from where a basket stops, out and into the next one between two looks: a run, and half a second to see it is time)
     const reach = Math.round((t.free - 0.9) * PHYS.maxRun * 0.9);
     for (let x = at[0].x, y = at[0].y, k = 0; k < 40; k++) {
