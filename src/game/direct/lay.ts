@@ -1784,6 +1784,8 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   for (const [f, what] of [[L.fall, 'the level'] as const, ...L.beats.map((b) => [b.fall, `beat '${b.name}'`] as const)]) if (f !== undefined && !FALL_PRICES.includes(f)) throw new Error(`direct level ${config.id}: ${what}: a fall costs ${FALL_PRICES.join(', ')}, not '${f}'`);
   const fallAll = L.fall ?? WORLD_FALL[config.worldIndex], fallAt = L.beats.filter((b) => b.fall !== undefined).map((b) => ({ x0: b.x0, x1: b.x1, price: b.fall! }));
   // (ENG-W6A: gray water, and a clear one that can turn, has a price of its own where nobody names one: openWater.ts GRAY_PRICE. A beat's own is found first)
+  // (ENG-W6STROKE: a floor under the picture's own foot is the bed of the water it stands in: there it is paper and ink water, never the forest's ground)
+  if (L.stroke) for (const p of platforms) if (!p.art && p.y >= L.stroke.foot) p.art = 'hidden';
   const grays = fallAll === undefined ? water.filter((w) => w.kind === 'gray' || w.mud) : [];
   for (const w of grays) fallAt.push({ x0: w.x0, x1: w.x1, price: GRAY_PRICE });
   const helpAt = L.helpAt ?? WORLD_HELP_AT[config.worldIndex] ?? (grays.length ? HEART_HELP_AT : undefined);

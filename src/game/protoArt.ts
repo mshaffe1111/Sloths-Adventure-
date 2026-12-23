@@ -692,7 +692,7 @@ const SWING_LIANA_FROM_W1 = new Set([2, 9]);
  * A painted liana that ends in a LOOP hangs with a LOOSE END instead (the lead, 12-23: no rope or liana in a children's game ends in a loop; ENG-W6STROKE):
  * its picture down to where the loop begins (`cut`, a share of its height), its last stretch drawn in to a point. By world; the others are the lead's to say
  */
-const LOOSE_END: Record<number, { cut: number; taper: number }> = { 6: { cut: 0.68, taper: 0.3 } };
+const LOOSE_END: Record<number, { cut: number; taper: number }> = { 6: { cut: 0.6, taper: 0.34 } };
 const loose = new Map<number, { img: HTMLCanvasElement; f: { x: number; y: number; w: number; h: number } }>();
 /** the liana `f` of `img` with its loose end, made once a world; null where there is no canvas to make it on */
 function looseEnd(w: number, img: CanvasImageSource, f: { x: number; y: number; w: number; h: number }, ax: number) {

@@ -11,7 +11,7 @@ import { drawSwingLianaArt } from './protoArt.ts';
 import { STROKE, type InkClimb, type InkRoot, type StrokeLine } from './stroke.ts';
 
 type Ctx = CanvasRenderingContext2D;
-export const INK = { paper: '#e4e1da', blotch: ['#d9d5cc', '#eeece6'], ink: '#24222b' } as const;
+export const INK = { paper: '#e4e1da', blotch: ['#d9d5cc', '#eeece6'], ink: '#24222b', water: 'rgba(46, 48, 62, 0.13)' } as const;
 type Hues = ReadonlyArray<readonly [number, number, number]>;
 /** THE HOUR's colours from the foot of the climb to its top, and HIS LINE's: always the light that comes next, so it stands out from its own wash */
 const DAWN: Hues = [[104, 62, 196], [186, 58, 170], [236, 74, 106], [250, 126, 58], [255, 190, 48]];
@@ -43,15 +43,16 @@ const SHEETS = {
 } as const;
 /** each stand-in by name: its sheet and frame, where its walkable top is (px down the frame), how much wider than its root it is drawn; `fade`: the share of it
  *  that runs out into the paper at its head and at its foot (nothing in ink ends in a straight cut) */
+interface InkFrameRow { sheet: keyof typeof SHEETS; x: number; y: number; w: number; h: number; top: number; over: number; fade: readonly [number, number]; what: string; /** upside down, or that and then the right way up (twice as long) */ turn?: 'over' | 'pair' }
 export const INK_FRAMES = {
   shelf: { sheet: 'set', x: 0, y: 0, w: 600, h: 200, top: 12.2, over: 1.12, fade: [0, 0.42], what: 'a mossy root shelf, its own roots running on below' },
   plank: { sheet: 'set', x: 0, y: 770, w: 600, h: 200, top: 51.3, over: 1.0, fade: [0, 0.34], what: 'a wedged branch' },
   arch: { sheet: 'd', x: 0, y: 0, w: 469, h: 305, top: 8, over: 1.06, fade: [0, 0.3], what: 'a root arch' },
   creak: { sheet: 'set', x: 0, y: 770, w: 600, h: 200, top: 51.3, over: 1.0, fade: [0, 0.34], what: 'the creaking branch: the wedged branch, cracked through' },
-  climb: { sheet: 'set', x: 54, y: 631, w: 62, h: 120, top: 0, over: 1, fade: [0, 0], what: 'a climbing root, laid again and again' },
+  climb: { sheet: 'set', x: 54, y: 631, w: 62, h: 120, top: 0, over: 1, fade: [0, 0], turn: 'pair', what: 'a climbing root, turned over and then as it is: each end meets the next one' },
   climbHead: { sheet: 'set', x: 54, y: 631, w: 62, h: 120, top: 0, over: 1, fade: [0.45, 0], what: 'its top end' },
-  climbFoot: { sheet: 'set', x: 54, y: 631, w: 62, h: 120, top: 0, over: 1, fade: [0, 0.6], what: 'its foot' },
-} as const;
+  climbFoot: { sheet: 'set', x: 54, y: 631, w: 62, h: 120, top: 0, over: 1, fade: [0, 0.6], turn: 'over', what: 'its foot' },
+} as const satisfies Record<string, InkFrameRow>;
 export type InkFrame = keyof typeof INK_FRAMES;
 /** a climbing root's width, and one laid length of it (px) */
 export const CLIMB = { w: 44, len: 85 } as const;
@@ -98,14 +99,16 @@ const pairs = new Map<string, Pair>();
 const keyOf = (name: InkFrame, w: number): string => `${name}:${Math.round(w)}`;
 /** a stand-in `w` px wide in the world, in ink and in colour (made once a size, sizes in steps of 40 px) */
 function makePair(name: InkFrame, w: number): Pair | null {
-  const f = INK_FRAMES[name], key = keyOf(name, w), had = pairs.get(key);
+  const f: InkFrameRow = INK_FRAMES[name], long = f.turn === 'pair' ? 2 : 1, key = keyOf(name, w), had = pairs.get(key);
   if (had) return had;
   if (!load(f.sheet)) return null;
-  const k = w / f.w, paint = canvas(w * DENSE, f.h * k * DENSE), ink = canvas(w * DENSE, f.h * k * DENSE);
+  const k = w / f.w, paint = canvas(w * DENSE, f.h * k * DENSE * long), ink = canvas(w * DENSE, f.h * k * DENSE * long);
   const a = paint?.getContext('2d'), b = ink?.getContext('2d');
   if (!paint || !ink || !a || !b) return null;
   a.imageSmoothingQuality = 'high';
-  a.drawImage(imgs[f.sheet]!, f.x, f.y, f.w, f.h, 0, 0, paint.width, paint.height);
+  const one = paint.height / long, put = (y: number) => a.drawImage(imgs[f.sheet]!, f.x, f.y, f.w, f.h, 0, y, paint.width, one);
+  if (f.turn) { a.save(); a.scale(1, -1); put(-one); a.restore(); }
+  if (f.turn !== 'over') put(paint.height - one);
   // (its head and its foot run out into the paper)
   f.fade.forEach((u, i) => {
     if (!u) return;
@@ -144,10 +147,12 @@ export interface InkPiece { name: InkFrame; x: number; y: number; w: number; h: 
 export function inkPieces(roots: readonly InkRoot[], climbs: readonly InkClimb[]): InkPiece[] {
   const out: InkPiece[] = [];
   for (const c of climbs) {
-    const n = Math.max(1, Math.round((c.bottom + 30 - c.top) / CLIMB.len)), h = (c.bottom + 30 - c.top) / n;
-    for (let i = 0; i < n; i++) {
-      const name = i === 0 ? 'climbHead' : i === n - 1 ? 'climbFoot' : 'climb';
-      out.push({ name, x: c.x - CLIMB.w / 2, y: c.top + i * h, w: CLIMB.w, h: h + 0.6, pic: CLIMB.w, key: keyOf(name, CLIMB.w), k: 0, on: false, mx0: c.x, mx1: c.x, my: c.top + (i + 0.5) * h });
+    // (its head, pairs of lengths, its foot: every join is one end laid against itself, so none shows)
+    const all = c.bottom + 30 - c.top, m = Math.max(0, Math.round((all / CLIMB.len - 2) / 2)), h = all / (2 + 2 * m);
+    for (let i = 0, y = c.top; i < m + 2; i++) {
+      const name = i === 0 ? 'climbHead' : i === m + 1 ? 'climbFoot' : 'climb', H = name === 'climb' ? 2 * h : h;
+      out.push({ name, x: c.x - CLIMB.w / 2, y, w: CLIMB.w, h: H + 0.6, pic: CLIMB.w, key: keyOf(name, CLIMB.w), k: 0, on: false, mx0: c.x, mx1: c.x, my: y + H / 2 });
+      y += H;
     }
   }
   for (const r of roots) {
@@ -224,7 +229,7 @@ export function stampInked(ctx: Ctx, pic: HTMLCanvasElement, x: number, y: numbe
 
 // ───────────── lianas
 /** one hanging liana of the world's own, baked once in ink and in colour: its leafy head, a middle that is laid again and again, its end */
-const LIANA = { w: 210, up: 56, len: 420, head: 150, mid: 90, foot: 130 } as const;
+const LIANA = { w: 210, up: 56, len: 420, head: 150, foot: 130 } as const;
 let liana: { ink: HTMLCanvasElement; paint: HTMLCanvasElement } | null = null;
 export function warmLiana(): boolean {
   if (liana) return true;
@@ -244,15 +249,18 @@ export function drawInkLiana(ctx: Ctx, x: number, top: number, len: number, ang:
   ctx.translate(x, top);
   ctx.rotate(-ang);
   // (from `a` to `b` of the baked one, laid at `at` down this one)
-  const lay = (a: number, b: number, at: number, h: number) => {
-    const m = Math.round(k(x + sin * (at + h / 2), top + cos * (at + h / 2)) * MIX) / MIX, put = (p: HTMLCanvasElement) => ctx.drawImage(p, 0, (L.up + a) * DENSE, p.width, (b - a) * DENSE, -L.w / 2, at, L.w, h + 0.5);
+  const lay = (a: number, b: number, at: number, h: number, over = false) => {
+    const m = Math.round(k(x + sin * (at + h / 2), top + cos * (at + h / 2)) * MIX) / MIX, put = (p: HTMLCanvasElement) => ctx.drawImage(p, 0, (L.up + a) * DENSE, p.width, (b - a) * DENSE, -L.w / 2, over ? -at - h - 0.5 : at, L.w, h + 0.5);
+    if (over) ctx.scale(1, -1);
     if (m < 1) put(liana!.ink);
     if (m > 0) { ctx.globalAlpha = m; put(liana!.paint); ctx.globalAlpha = 1; }
+    if (over) ctx.scale(1, -1);
   };
-  const head = Math.min(L.head, len * 0.5), foot = Math.min(L.foot, len * 0.4), n = Math.max(1, Math.round((len - head - foot) / L.mid)), h = (len - head - foot) / n;
+  // (its middle an odd number of times over, every second one upside down: each join is one end laid against itself, so none shows)
+  const mid = L.len - L.head - L.foot, head = Math.min(L.head, len * 0.4), foot = Math.min(L.foot, len * 0.35), rest = len - head - foot, n = 2 * Math.max(0, Math.round((rest / mid - 1) / 2)) + 1, h = rest / n;
   lay(-L.up, 0, -L.up, L.up);
-  lay(0, head, 0, head);
-  for (let i = 0; i < n; i++) lay(L.head, L.head + L.mid, head + i * h, h);
+  lay(0, L.head, 0, head);
+  for (let i = 0; i < n; i++) lay(L.head, L.head + mid, head + i * h, h, i % 2 === 1);
   lay(L.len - L.foot, L.len + 8, len - foot, foot + 8);
   ctx.restore();
 }
@@ -342,15 +350,16 @@ export class PaperSheet {
     g.drawImage(wash, 0, y0, 1, rh, x0, y0, rw, rh);
     g.drawImage(paper, x0, y0, rw, rh, x0, y0, rw, rh);
   }
-  /** THE WATER in ink: thin paper over it but for the holes (world px), and a brushed line along its top where there is no colour yet */
-  water(ctx: Ctx, r: { x0: number; x1: number; y: number }, v: View, time: number, k: Colour) {
+  /** THE WATER in ink: paper over it but for the holes (world px), a thin gray wash, and a brushed line along its top where there is no colour yet.
+   *  Straight and still, as gray water is everywhere (openWaterArt.ts): only the brush is heavier here and lighter there */
+  water(ctx: Ctx, r: { x0: number; x1: number; y: number }, v: View, k: Colour) {
     const cv = this.paper, x0 = Math.max(r.x0, v.x0, 0), x1 = Math.min(r.x1, v.x1), y0 = Math.max(r.y, v.y0, 0), y1 = Math.min(v.y1, (cv?.height ?? 0) * SHEET);
     if (!cv || x1 <= x0 || y1 <= y0) return;
     const q = ctx.imageSmoothingQuality;
     ctx.imageSmoothingQuality = 'low';
-    ctx.globalAlpha = 0.74;
     ctx.drawImage(cv, x0 / SHEET, y0 / SHEET, (x1 - x0) / SHEET, (y1 - y0) / SHEET, x0, y0, x1 - x0, y1 - y0);
-    ctx.globalAlpha = 1;
+    ctx.fillStyle = INK.water;
+    ctx.fillRect(x0, y0, x1 - x0, y1 - y0);
     ctx.imageSmoothingQuality = q;
     if (r.y < v.y0 - 30) return;
     ctx.strokeStyle = INK.ink;
@@ -359,7 +368,7 @@ export class PaperSheet {
       ctx.lineWidth = w;
       ctx.beginPath();
       for (let x = Math.floor(x0 / 24) * 24, on = false; x < x1; x += 24) {
-        const want = k(x, r.y) < 0.5 && rnd((Math.floor(x / 72) + dy * 7)) >= gap, y = r.y + dy + Math.sin(x * 0.021 + time * 1.1 + dy) * 3.2 + Math.sin(x * 0.055 - time * 0.8) * 1.6;
+        const want = k(x, r.y) < 0.5 && rnd((Math.floor(x / 72) + dy * 7)) >= gap, y = r.y + dy + wander(x * 0.013 + dy) * 1.1;
         if (want && on) ctx.lineTo(x, y); else if (want) ctx.moveTo(x, y);
         on = want;
       }

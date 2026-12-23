@@ -59,6 +59,6 @@ export function strokeToyLayout(setting: Setting): DirectLayout {
   return {
     width: W, height: FOOT + 260, spawn: { x: 200, floor: FOOT }, exit: { x: W - 240, floor: TOP },
     stroke: { x0: 0, x1: W, top: TOP - 420, foot: FOOT + 180, roots: R.roots, climbs: R.climbs, lianas: R.lianas },
-    beats: [{ name: 'the climb', x0: 0, x1: W, flags: R.flags, petals: R.petals, clawRoots: R.claws, floors: [{ x0: 0, x1: 44, y: FOOT + 40 }, { x0: W - 44, x1: W, y: FOOT + 40 }], water: [{ kind: 'gray', x0: 44, x1: W - 44, y: FOOT + 64, bed: FOOT + 210 }], says: [{ x: 420, text: STROKE_WORDS.first, story: 'Pokey', band: [FOOT - 200, FOOT + 20] }] }],
+    beats: [{ name: 'the climb', x0: 0, x1: W, flags: R.flags, petals: R.petals, clawRoots: R.claws, floors: [{ x0: 0, x1: 44, y: FOOT + 40 }, { x0: W - 44, x1: W, y: FOOT + 40 }, { x0: 0, x1: W, y: FOOT + 210 }], water: [{ kind: 'gray', x0: 44, x1: W - 44, y: FOOT + 64, bed: FOOT + 210 }], says: [{ x: 420, text: STROKE_WORDS.first, story: 'Pokey', band: [FOOT - 200, FOOT + 20] }] }],
   };
 }

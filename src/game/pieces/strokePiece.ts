@@ -157,13 +157,14 @@ export class StrokePiece implements StagePiece {
     }
     if (this.back > LOOK_BACK.in) return;
     if (layer === 'far') {
-      if (!this.inked) this.baked = warmInk(this.pieces, 1);
+      // (all of them under the card, before he has taken a step; one a frame after that)
+      if (!this.baked) this.baked = warmInk(this.pieces, this.line.n < 3 ? Infinity : 1);
       this.dabs.forEach((d, i) => this.sheet.press(d, Math.min(1, d.age / STROKE.soak), this.dabN - this.dabs.length + i));
       this.sheet.draw(ctx, v.x, v.y, vw, vh);
       return;
     }
     const box = { x0: v.x - 20, x1: v.x + vw + 20, y0: v.y - 20, y1: v.y + vh + 20 };
-    if (layer === 'under') { for (const r of this.water) this.sheet.water(ctx, r, box, host.t, this.colourAt); return; }
+    if (layer === 'under') { for (const r of this.water) this.sheet.water(ctx, r, box, this.colourAt); return; }
     if (layer === 'back') {
       drawInk(ctx, this.pieces, box, host.t);
       if (!this.lianas.length || !(this.hung ||= warmLiana())) return;
