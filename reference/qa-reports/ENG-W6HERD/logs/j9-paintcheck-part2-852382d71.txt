@@ -1,0 +1,68 @@
+paintcheck: stages per part 0/3: 34, 1/3: 34, 2/3: 34; this run part 2/3
+1-3 1-6 1-9 2-2 2-5 2-8 3-1 3-4 3-7 3-10 4-3 4-D 4-8 5-M 5-3 5-6 5-9 6-2 6-5 6-8 7-1 7-4 7-7 7-10 8-3 8-6 8-9 9-2 9-5 9-8 10-1 10-4 10-7 10-10 
+paintcheck: 2100 builds of 34 stages (part 2/3) (listed stages on every listed seed, the rest on layouts 1-16), both settings
+FIXED, still listed (take it off paintcheck.known.json): 5-9|moss_stone|h51|ground
+FIXED, still listed (take it off paintcheck.known.json): 5-9|moss_stone|h51|pillar
+FIXED, still listed (take it off paintcheck.known.json): 5-9|moss_stone|h52|ground
+FIXED, still listed (take it off paintcheck.known.json): 5-9|moss_stone|h52|pillar
+FIXED, still listed (take it off paintcheck.known.json): 5-9|moss_stone|h53|ground
+FIXED, still listed (take it off paintcheck.known.json): 5-9|moss_stone|h53|pillar
+FIXED, still listed (take it off paintcheck.known.json): 5-9|moss_stone|h54|ground
+FIXED, still listed (take it off paintcheck.known.json): 5-9|moss_stone|h54|pillar
+FIXED, still listed (take it off paintcheck.known.json): 5-9|moss_stone|h55|ground
+FIXED, still listed (take it off paintcheck.known.json): 5-9|moss_stone|h55|pillar
+FIXED, still listed (take it off paintcheck.known.json): 5-9|moss_stone|h56|ground
+FIXED, still listed (take it off paintcheck.known.json): 5-9|moss_stone|h56|pillar
+FIXED, still listed (take it off paintcheck.known.json): 5-9|moss_stone|h57|ground
+FIXED, still listed (take it off paintcheck.known.json): 5-9|moss_stone|h57|pillar
+FIXED, still listed (take it off paintcheck.known.json): 5-9|moss_stone|h58|ground
+FIXED, still listed (take it off paintcheck.known.json): 5-9|moss_stone|h58|pillar
+FIXED, still listed (take it off paintcheck.known.json): 5-9|moss_stone|h59|ground
+FIXED, still listed (take it off paintcheck.known.json): 5-9|moss_stone|h59|pillar
+FIXED, still listed (take it off paintcheck.known.json): 5-9|moss_stone|h60|ground
+FIXED, still listed (take it off paintcheck.known.json): 5-9|moss_stone|h60|pillar
+FIXED, still listed (take it off paintcheck.known.json): 5-9|moss_stone|h61|ground
+FIXED, still listed (take it off paintcheck.known.json): 5-9|moss_stone|h61|pillar
+FIXED, still listed (take it off paintcheck.known.json): 5-9|moss_stone|h62|ground
+FIXED, still listed (take it off paintcheck.known.json): 5-9|moss_stone|h62|pillar
+FIXED, still listed (take it off paintcheck.known.json): 5-9|moss_stone|h63|ground
+FIXED, still listed (take it off paintcheck.known.json): 5-9|moss_stone|h64|pillar
+FIXED, still listed (take it off paintcheck.known.json): 5-9|moss_stone|h65|ground
+FIXED, still listed (take it off paintcheck.known.json): 5-9|moss_stone|h66|ground
+FIXED, still listed (take it off paintcheck.known.json): 5-9|moss_stone|h66|pillar
+FIXED, still listed (take it off paintcheck.known.json): 5-9|moss_stone|h67|ground
+FIXED, still listed (take it off paintcheck.known.json): 5-9|moss_stone|h67|pillar
+FIXED, still listed (take it off paintcheck.known.json): 5-9|moss_stone|h68|ground
+FIXED, still listed (take it off paintcheck.known.json): 5-9|moss_stone|h68|pillar
+FIXED, still listed (take it off paintcheck.known.json): 5-9|moss_stone|h69|ground
+FIXED, still listed (take it off paintcheck.known.json): 5-9|moss_stone|h69|pillar
+FIXED, still listed (take it off paintcheck.known.json): 5-9|moss_stone|h70|ground
+FIXED, still listed (take it off paintcheck.known.json): 5-9|moss_stone|h70|pillar
+FIXED, still listed (take it off paintcheck.known.json): 5-9|moss_stone|h71|ground
+FIXED, still listed (take it off paintcheck.known.json): 5-9|moss_stone|h71|pillar
+FIXED, still listed (take it off paintcheck.known.json): 5-9|moss_stone|h72|ground
+FIXED, still listed (take it off paintcheck.known.json): 5-9|moss_stone|h73|ground
+FIXED, still listed (take it off paintcheck.known.json): 5-9|moss_stone|h73|pillar
+FIXED, still listed (take it off paintcheck.known.json): 5-9|moss_stone|h74|ground
+FIXED, still listed (take it off paintcheck.known.json): 5-9|moss_stone|h74|pillar
+FIXED, still listed (take it off paintcheck.known.json): 5-9|moss_stone|h75|ground
+FIXED, still listed (take it off paintcheck.known.json): 5-9|moss_stone|h76|ground
+FIXED, still listed (take it off paintcheck.known.json): 5-9|moss_stone|h76|pillar
+FIXED, still listed (take it off paintcheck.known.json): 5-9|moss_stone|h77|ground
+FIXED, still listed (take it off paintcheck.known.json): 5-9|moss_stone|h78|ground
+FIXED, still listed (take it off paintcheck.known.json): 5-9|moss_stone|h78|pillar
+FIXED, still listed (take it off paintcheck.known.json): 5-9|moss_stone|h79|pillar
+FIXED, still listed (take it off paintcheck.known.json): 5-9|moss_stone|h80|ground
+FIXED, still listed (take it off paintcheck.known.json): 5-9|moss_stone|h83|ground
+FIXED, still listed (take it off paintcheck.known.json): 5-9|moss_stone|h83|pillar
+FIXED, still listed (take it off paintcheck.known.json): 5-9|moss_stone|h84|ground
+FIXED, still listed (take it off paintcheck.known.json): 5-9|moss_stone|h84|pillar
+FIXED, still listed (take it off paintcheck.known.json): 5-9|moss_stone|h85|ground
+FIXED, still listed (take it off paintcheck.known.json): 5-9|moss_stone|h86|ground
+FIXED, still listed (take it off paintcheck.known.json): 5-9|moss_stone|h88|ground
+paintcheck: FAIL, 0 new breach lines, 59 fixed ids still listed
+
+real	11m31.546s
+user	12m13.483s
+sys	0m7.472s
+EXIT 1
