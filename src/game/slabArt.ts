@@ -25,6 +25,7 @@ function make(im: HTMLImageElement | null): HTMLCanvasElement | null {
   }
   // a shade under the course, and round the edge: it is one stone, and it is set in
   const v = g.createLinearGradient(0, 16, 0, 30); v.addColorStop(0, 'rgba(20, 16, 10, 0.45)'); v.addColorStop(1, 'rgba(20, 16, 10, 0)'); g.fillStyle = v; g.fillRect(0, 16, W, 14);
+  const low = g.createLinearGradient(0, 20, 0, H); low.addColorStop(0, 'rgba(34, 29, 20, 0.06)'); low.addColorStop(1, 'rgba(34, 29, 20, 0.36)'); g.fillStyle = low; g.fillRect(0, 17, W, H);
   for (const [x0, x1] of [[0, 12], [W, W - 12]] as const) { const h = g.createLinearGradient(x0, 0, x1, 0); h.addColorStop(0, 'rgba(20, 16, 10, 0.4)'); h.addColorStop(1, 'rgba(20, 16, 10, 0)'); g.fillStyle = h; g.fillRect(Math.min(x0, x1), 0, 12, H); }
   g.restore(); g.lineWidth = 2; g.strokeStyle = INK; g.stroke();
   // the narrow sill the dust comes to lie on
