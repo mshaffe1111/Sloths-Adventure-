@@ -361,11 +361,12 @@ test('whose line it is (story Otter): nobody before the first ears; then the one
   onToy(LUNCH_TOY, () => {
     const T = basketRow('normal'), r = worn(LUNCH_TOY, T.b.basket), k = piece(r), n = k.rows[1], saw = new Set<number>();
     assert.equal(k.guideThings.length, 0);
-    run(r, 14, {}, () => {
+    const see = () => {
       if (n.who < 0) return void assert.equal(k.guideThings.length, 0);
       const o = n.row.otters[n.who], [f] = k.guideThings; saw.add(n.who);
       assert.ok(k.guideThings.length === 1 && f.kind === 'otter' && f.x === o.x && f.y < feetOf(o, o.floor ?? n.row.floor) - 40);
-    });
+    };
+    for (let i = 0; i < 540; i++) { r.frame(n.phase === 'free' ? { right: true } : {}); see(); }
     assert.ok(saw.size > 1, 'by turns');
     put(r, T.b.x1 + 700, T.c.low); run(r, 0.5);
     assert.equal(k.guideThings.length, 0, 'far on, nobody of theirs speaks');
