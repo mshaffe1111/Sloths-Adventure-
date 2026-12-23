@@ -682,13 +682,6 @@ export const UNDER_BED = 44;
 /** how far that body goes on past the water's ends and under its bed: in a channel of planks no further than into the wood (trough.ts) */
 export const bodyPast = (r: Pick<OpenWaterRow, 'trough'>): number => (r.trough ? 14 : UNDER_BANK);
 export const bodyUnder = (r: Pick<OpenWaterRow, 'trough'>): number => (r.trough ? 14 : UNDER_BED);
-/** behind the ground: a lit gray's own dark on under its bed, down to the soil's whole part (the backdrop showed there through the sand's worn foot) */
-export function drawBedFoot(ctx: CanvasRenderingContext2D, r: OpenWaterRow, v: WaterView) {
-  const a = Math.max(v.x0, r.x0), b = Math.min(v.x1, r.x1);
-  if (b <= a || r.bed - 6 > v.y1) return;
-  ctx.fillStyle = `rgb(${grayFoot().join(', ')})`;
-  ctx.fillRect(a, r.bed - 6, b - a, bodyUnder(r) + 6);
-}
 /** behind the ground: a clear water's body */
 export function drawClearBody(ctx: CanvasRenderingContext2D, r: OpenWaterRow, v: WaterView) {
   tile(ctx, 'clearBody', Math.max(v.x0, r.x0 - bodyPast(r)), Math.min(v.x1, r.x1 + bodyPast(r)), r.y, r.bed + bodyUnder(r) - r.y);
@@ -887,6 +880,19 @@ export function drawClearEnds(ctx: CanvasRenderingContext2D, r: OpenWaterRow, be
   }
 }
 
+/** behind the ground: where one floor of a water stands over the next, its bank's face leans back under its lip, and the veil over him, laid floor by floor, ends at the lip: the water
+ *  under it stood there darker, a box with ruled sides (6-4 with the sea in, over the dry puddles; READ-2). The same veil on in under the lip */
+export function drawClearSteps(ctx: CanvasRenderingContext2D, r: OpenWaterRow, beds: readonly Bed[], v: WaterView) {
+  ctx.fillStyle = veilNow();
+  const m = ctx.getTransform?.(), k = m?.a || 0, px = (x: number) => (k ? (Math.round(x * k + m.e) - m.e) / k : x);
+  for (let i = 0; i + 1 < beds.length; i++) {
+    const p = beds[i], q = beds[i + 1];
+    if (Math.abs(p.w1 - q.w0) > 1 || Math.abs(p.y - q.y) < 40 || p.top !== undefined || q.top !== undefined) continue;
+    const at = p.w1, high = Math.max(Math.min(p.y, q.y) + 8, r.y + 4, v.y0), low = Math.min(Math.max(p.y, q.y) + 8, v.y1), a = Math.max(v.x0, p.y < q.y ? Math.max(at - UNDER_BANK, p.w0) : at), b = Math.min(v.x1, p.y < q.y ? at : Math.min(at + UNDER_BANK, q.w1));
+    if (px(b) > px(a) && low > high) ctx.fillRect(px(a), high, px(b) - px(a), low - high);
+  }
+}
+
 /** over everything in it: gray water, or the gray part of a muddied one, from a to b */
 export function drawGray(ctx: CanvasRenderingContext2D, r: OpenWaterRow, v: WaterView, x0 = r.x0, x1 = r.x1, h = r.bed + 20 - r.y) {
   tile(ctx, 'grayBody', Math.max(v.x0, r.x0, x0), Math.min(v.x1, r.x1, x1), r.y, h);
@@ -1026,6 +1032,13 @@ export function letMirrorGo(): void {
 }
 /** a light on the water now, for the drawing: its middle, and half its lit width at the top */
 export interface LampOn { x: number; r: number }
+/** behind the ground, along a lit gray's bed: its last colour, from just over the bed to where the ground's own soil is whole */
+export function drawUnderDeep(ctx: CanvasRenderingContext2D, r: OpenWaterRow, v: WaterView, a: number, b: number) {
+  const x0 = Math.max(v.x0, a), x1 = Math.min(v.x1, b), y0 = Math.max(v.y0, r.bed - 6), y1 = Math.min(v.y1, r.bed + UNDER_BED + 2);
+  if (x1 <= x0 || y1 <= y0) return;
+  ctx.fillStyle = `rgb(${grayFoot().join(', ')})`;
+  ctx.fillRect(x0, y0, x1 - x0, y1 - y0);
+}
 /** under and round the lights (`soil`: which ends lie at a bank; at the others clear water meets it and the gray comes in softly): the bed's own water, weed and sand lying still, the murk over them parted under each light, the gray over all of it */
 export function drawDeep(ctx: CanvasRenderingContext2D, r: OpenWaterRow, beds: readonly Bed[], lamps: readonly LampOn[], time: number, v: WaterView, soil: { l: boolean; r: boolean }) {
   const depth = r.bed - r.y, x0 = snap(Math.max(v.x0, r.x0)), x1 = snap(Math.min(v.x1, r.x1)), top = r.bed - MURK.up, high = MURK.up + MURK.down;

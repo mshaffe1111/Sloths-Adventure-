@@ -10,9 +10,10 @@ import { sound } from '../audio.ts';
 import { drawOpenSwim, swimAtlasReady } from '../heroSwim.ts';
 import { drawHeroSloth } from '../vectorArt.ts';
 import { GRAY_ANKLE, GRAY_HOLD, GRAY_UNDER, graySwum, MUD, mudStart, mudStep, OPEN_FEEL, poolOf, swimView, type OpenWaterRow } from '../openWater.ts';
+import { MOVED } from '../ringsUp.ts';
 import { drawFx } from '../bossFx.ts';
 import { skyHour } from '../skyHours.ts';
-import { bodyPast, bodyUnder, drawBedFoot, drawBankToes, drawClearBed, drawClearBody, drawClearEnds, drawSand, sandPast, drawClearFront, drawClearBehind, drawGray, drawCones, drawDeep, drawGrayBody, drawMud, drawMudEnds, drawMudLaps, warmMudLap, drawPatchTop, snapWater, letMirrorGo, warmRow, warmTails, stamp, warmOpenWater, WATER_FRAMES, type Bed, type LampOn, type Stand } from '../openWaterArt.ts';
+import { UNDER_BED, bodyPast, bodyUnder, drawUnderDeep, drawBankToes, drawClearBed, drawClearBody, drawClearEnds, drawClearSteps, drawSand, sandPast, drawClearFront, drawClearBehind, drawGray, drawCones, drawDeep, drawGrayBody, drawMud, drawMudEnds, drawMudLaps, warmMudLap, drawPatchTop, snapWater, letMirrorGo, warmRow, warmTails, stamp, warmOpenWater, WATER_FRAMES, type Bed, type LampOn, type Stand } from '../openWaterArt.ts';
 import type { WaterCover } from '../protoArt.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import { bankOpen, groundBanks, protoArtReady } from '../protoArt.ts';
@@ -341,6 +342,8 @@ export class OpenWaterPiece implements StagePiece {
     const w = p.grounded ? this.pool(p.x) : undefined;
     return w && p.y > w.surfaceY + 4 && p.y < w.surfaceY + SWIM.minDepth ? w : undefined;
   }
+  /** where he was put back, till he moves from there */
+  private spared = NaN;
   front(i: number): number | undefined {
     return Number.isNaN(this.mudAt[i]) ? undefined : this.mudAt[i];
   }
@@ -390,8 +393,11 @@ export class OpenWaterPiece implements StagePiece {
     } else this.tn = 0;
     this.swum = open && Math.abs(p.vx) > SCHOOL.from ? this.swum + dt : wet ? this.swum : 0;
     // the mud starts as he passes its point
+    // (put back, he may stand there as long as he likes: it does not come till he has moved. It came on under a deck he waited on and filled the picture, and his next leap cost him
+    //  another heart: 6-4, READ-2. As the V and what comes up through rings do, ringsUp.ts MOVED)
+    if (!Number.isNaN(this.spared) && (Math.abs(p.x - this.spared) > MOVED || !!p.swim || (!p.grounded && p.vy < 0 && p.invincibleTimer <= 0))) this.spared = NaN;
     this.rows.forEach((r, i) => {
-      if (!r.mud) return;
+      if (!r.mud || !Number.isNaN(this.spared)) return;
       if (!Number.isNaN(this.mudAt[i])) { this.mudAt[i] = mudStep(r, this.mudAt[i], p.x, dt, host.easy); return; }
       if (p.x <= r.x0 || p.x >= r.x1) return;
       if (r.mud.from === 'left' ? p.x < r.mud.at : p.x > r.mud.at) return;
@@ -516,8 +522,9 @@ export class OpenWaterPiece implements StagePiece {
   }
 
   /** the mud is gone and the fish are home: the water he met */
-  respawn() {
+  respawn(host?: PieceHost) {
     this.mudAt.fill(NaN);
+    this.spared = host ? host.player.x : NaN;
     this.school();
     this.lightT = this.darkT = this.ankleT = 0;
     this.wet = false;
@@ -562,10 +569,9 @@ export class OpenWaterPiece implements StagePiece {
     const v = this.view(host);
     this.rows.forEach((r, i) => {
       if (r.x1 < v.x0 || r.x0 > v.x1 || r.y > v.y1 || r.bed + 60 < v.y0) return; // (one whose bed is over the view is not drawn: drawRows)
-      // (gray with a light in it: solid too, lit or not, by the gray's own picture or the light's water; on under its bed by the strip laid there, drawRows. Where clear water
-      //  meets it, only as far as it goes itself)
-      if (this.swims[i]) { out.push({ x0: r.x0 - (this.joins(r, r.x0) ? 0 : bodyPast(r)), x1: r.x1 + (this.joins(r, r.x1) ? 0 : bodyPast(r)), top: r.y + 2, foot: r.bed + bodyUnder(r) }); return; }
-      out.push({ x0: r.x0 - bodyPast(r), x1: r.x1 + bodyPast(r), top: r.y + 2, foot: r.kind === 'gray' ? Infinity : r.y + Math.min(r.bed + bodyUnder(r) - r.y, WATER_FRAMES.clearBody.h) });
+      // (a gray that lights open is solid too, gray, lit water and murk together, from end to end of it; in under its banks the plain gray goes on, but never where clear water meets it)
+      if (this.swims[i]) out.push({ x0: r.x0 - (this.joins(r, r.x0) ? 0 : bodyPast(r)), x1: r.x1 + (this.joins(r, r.x1) ? 0 : bodyPast(r)), top: r.y + 2, foot: r.bed + UNDER_BED });
+      else out.push({ x0: r.x0 - bodyPast(r), x1: r.x1 + bodyPast(r), top: r.y + 2, foot: r.kind === 'gray' ? Infinity : r.y + Math.min(r.bed + bodyUnder(r) - r.y, WATER_FRAMES.clearBody.h) });
     });
   }
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
@@ -586,14 +592,15 @@ export class OpenWaterPiece implements StagePiece {
       }
       const front = this.front(i), left = r.mud?.from === 'left';
       if (layer === 'under') {
-        if (r.kind === 'clear') { drawClearBody(ctx, r, v); if (!this.late.has(i)) { if (!r.trough) drawClearEnds(ctx, r, this.beds[i], t, v, { l: !this.meets(r, r.x0), r: !this.meets(r, r.x1) }); drawClearBehind(ctx, r, this.stands[i], t, v); } if (front !== undefined) drawMudEnds(ctx, r, front, left ? 1 : -1, v); }
+        if (r.kind === 'clear') { drawClearBody(ctx, r, v); if (!this.late.has(i)) { if (!r.trough) drawClearEnds(ctx, r, this.beds[i], t, v, { l: !this.meets(r, r.x0), r: !this.meets(r, r.x1) }); drawClearBehind(ctx, r, this.stands[i], t, v); if (!r.trough) drawClearSteps(ctx, r, this.beds[i], v); } if (front !== undefined) drawMudEnds(ctx, r, front, left ? 1 : -1, v); }
         if (r.kind === 'gray') {
           if (!this.swims[i]) drawGrayBody(ctx, r, v, r.x0, r.x1);
           else {
             // (behind the banks' faces at each end: the gray, and what of a light's water reaches in there; the rest over its bed, next layer)
             // (never where clear water meets it: that end is the clear water's own)
             const on = this.lamps(i, v);
-            drawBedFoot(ctx, r, v);
+            // (and behind the ground's first blades, down to where its soil is whole: nothing of the backdrop is under this water either, covers)
+            drawUnderDeep(ctx, r, v, r.x0 - (this.joins(r, r.x0) ? 0 : bodyPast(r)), r.x1 + (this.joins(r, r.x1) ? 0 : bodyPast(r)));
             if (!this.joins(r, r.x0)) { drawGrayBody(ctx, r, v, r.x0, r.x0 + 1); drawCones(ctx, r, on, v, r.x0 - 70, r.x0); }
             if (!this.joins(r, r.x1)) { drawGrayBody(ctx, r, v, r.x1 - 1, r.x1); drawCones(ctx, r, on, v, r.x1, r.x1 + 70); }
           }
