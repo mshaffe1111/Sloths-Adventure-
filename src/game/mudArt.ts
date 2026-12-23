@@ -2,14 +2,14 @@
  * mudArt — SOFT MUD drawn (softMud.ts, ENG-W6MUD). Every picture is a NAMED STAND-IN for the painted frame of the same name (MUD_FRAMES), found
  * through one lookup (`mudPic`): the lumps and the puddle are cut from Matt's own mud painting (tools/art/w6mud), the crab from his crab's clips;
  * the spoon and the lunch are drawn here till they are painted. A body of mud is baked once, and again at each scoop (three times in its life);
- * a frame only stamps. Told by shape, never by colour alone: one soft slumped body, lobes all round it, wet, a wide foot, bubbles that swell and pop.
+ * a frame only stamps. Told by shape, never by colour alone: wet clay that has slumped, no straight side, hung from the rock, runs down it, bubbles that swell and pop.
  */
 import { trackAtlas } from './atlasLoader.ts';
 import type { DigHolds, DigRow } from './softMud.ts';
 
 /** the stand-ins by the painted frame's name: size in game px (Pokey stands 89), how many pictures, what it is */
 export const MUD_FRAMES = {
-  lump: { w: 72, h: 72, n: 5, what: 'one round wet lump of mud, five of them: a dark line round it, a wet lick on its shoulder, a short tail behind it as it flies' },
+  lump: { w: 72, h: 72, n: 5, what: 'a ragged wet clod of mud, five of them, no two alike: torn edges, a wet glint, dark underneath. Thrown one of about 30 px with small ones round it' },
   puddle: { w: 240, h: 72, n: 1, what: 'what is left on the floor when it has been dug: a flat wet puddle of it (Matt\'s own)' },
   bubble: { w: 26, h: 26, n: 1, what: 'a mud bubble swelling before it pops' },
   crab: { w: 88, h: 75, n: 11, what: 'a very cross crab: 7 of its walk, 4 snapping at him (Matt\'s own)' },
@@ -65,7 +65,7 @@ export function warmMud(holds: Iterable<DigHolds | undefined>): void {
   for (const h of holds) if (h === 'crab') sheet('crab'); else if (h === 'spoon' || h === 'lunch') mudPic(h);
 }
 
-const INK = '#2e2119', CLAY = '#8b7059', WET = '#faf2e4';
+const INK = '#2e2119', CLAY = '#6f543f', WET = '#faf2e4';
 const PAINT: Record<'bubble' | 'spoon' | 'lunch', (g: G, w: number, h: number) => void> = {
   bubble(g, w, h) {
     g.beginPath(); g.arc(w / 2, h / 2, w / 2 - 2, 0, 7); g.fillStyle = CLAY; g.fill(); g.strokeStyle = INK; g.lineWidth = 2.2; g.stroke();
@@ -111,72 +111,117 @@ export function stampLump(ctx: G, i: number, x: number, y: number, k: number, tu
   ctx.restore();
 }
 
-/** how far a body stands out past its hard box: over its sides, over its top, and a plug's drips under it (px) */
-export const BULGE = { side: 30, top: 16, drip: 16 } as const;
-/** a hollow in it round a petal: its size (px) */
-const HOLLOW = 25;
-/** a body of mud as it is now (its box), baked: `canvas` covers the row, its bulge and its foot; false until the sheet is in */
-export function bakeBody(canvas: HTMLCanvasElement, row: DigRow, box: { x: number; y: number; width: number; height: number }): boolean {
+/** how far a body is drawn past its hard box: to its sides, over it (up onto the rock it hangs from), under a plug (px) */
+export const BULGE = { side: 50, top: 48, drip: 40 } as const;
+/** a hollow in it round a petal: its size (px); his paws' height over the floor */
+const HOLLOW = 23, PAWS = 48;
+type Pt = [number, number];
+/** a smooth line through the points, on from where the pen is */
+function through(g: G, p: readonly Pt[]): void {
+  for (let i = 0; i < p.length - 1; i++) { const a = p[i], b = p[i + 1]; g.quadraticCurveTo(a[0], a[1], (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); }
+  const e = p[p.length - 1]; g.lineTo(e[0], e[1]);
+}
+/**
+ * a body of mud as it is now (its box), baked: `canvas` covers the row and its BULGE; false until the sheet is in. WET CLAY, not a wall: no straight side.
+ * A wall hangs on the rock over it (`hung`) and slumps down from it to a wide foot, long wet runs on it; where he dug there is a bite at his paws' height and
+ * the rest sags over it. A plug clings to both sides of its shaft and sags in the middle. A mound is a heap with fallen shoulders
+ */
+export function bakeBody(canvas: HTMLCanvasElement, row: DigRow, box: { x: number; y: number; width: number; height: number }, hung = false): boolean {
   const g = canvas.getContext('2d'), paint = mudPic('puddle');
   if (!g || !paint) return false;
-  const W = row.x1 - row.x0 + 2 * BULGE.side, H = row.floor - row.top + BULGE.top + BULGE.drip, plug = row.kind === 'plug', lid = row.kind === 'wall';
+  const W = row.x1 - row.x0 + 2 * BULGE.side, H = row.floor - row.top + BULGE.top + BULGE.drip, plug = row.kind === 'plug';
   if (canvas.width !== Math.ceil(W * DENSITY)) { canvas.width = Math.ceil(W * DENSITY); canvas.height = Math.ceil(H * DENSITY); }
   g.setTransform(1, 0, 0, 1, 0, 0);
   g.globalCompositeOperation = 'source-over';
   g.clearRect(0, 0, canvas.width, canvas.height);
   g.setTransform(DENSITY, 0, 0, DENSITY, (BULGE.side - row.x0) * DENSITY, (BULGE.top - row.top) * DENSITY);
-  const x0 = box.x, x1 = box.x + box.width, y0 = box.y, y1 = box.y + box.height, rnd = (k: number) => ((Math.sin(k * 12.9898 + row.x0 * 0.37) * 43758.5453) % 1 + 1) % 1;
-  // its edge: round lobes down each open side and over an open top; and it has slumped: a wide low foot along the floor
-  const lobes: Array<[number, number, number]> = [];
-  const n = Math.max(2, Math.round(box.height / 27));
-  if (!plug) for (const d of [0, 1]) for (let i = 0; i < n; i++) { const r = 17 + 7 * rnd(i * 3 + d); lobes.push([d ? x1 - r + 7 : x0 + r - 7, y0 + (lid ? 6 : 16) + ((box.height - (lid ? 14 : 24)) * i) / (n - 1), r]); }
-  if (!lid) { const m = Math.max(2, Math.round(box.width / 25)); for (let i = 0; i < m; i++) { const r = 15 + 6 * rnd(i * 5 + 2); lobes.push([x0 + (plug ? 10 : 18) + ((box.width - (plug ? 20 : 36)) * i) / (m - 1), y0 + r - 6 - (plug ? 4 : 8 * Math.sin((Math.PI * i) / (m - 1))), r]); } }
-  // (a plug hangs through its hole in three fat drips)
-  if (plug) for (let i = 0; i < 4; i++) { const r = 13 + 6 * rnd(i + 21); lobes.push([x0 + 14 + ((box.width - 28) * i) / 3, y1 - r + 3 + 9 * rnd(i + 23), r]); }
-  const shape = (grow: number) => {
-    g.beginPath();
-    g.rect(x0 + (plug ? 0 : 6) - grow, y0 + (lid ? -4 : 12), box.width - (plug ? 0 : 12) + 2 * grow, box.height - (lid ? -4 : 12) + grow);
-    for (const [x, y, r] of lobes) { g.moveTo(x + r + grow, y); g.arc(x, y, r + grow, 0, 7); }
-    if (!plug) { const m = (x0 + x1) / 2, w = box.width / 2 + 25; g.moveTo(m - w - grow, y1 + 6); g.bezierCurveTo(m - w - grow, y1 - 10 - grow, m - w + 16, y1 - 13 - grow, m - w + 32, y1 - 28); g.lineTo(m + w - 32, y1 - 28); g.bezierCurveTo(m + w - 16, y1 - 13 - grow, m + w + grow, y1 - 10 - grow, m + w + grow, y1 + 6); g.closePath(); }
-  };
-  g.save();
-  g.beginPath(); g.rect(row.x0 - BULGE.side, lid ? row.top : row.top - BULGE.top, W, row.floor + (plug ? BULGE.drip : 0) - (lid ? row.top : row.top - BULGE.top)); g.clip();
-  g.fillStyle = INK; shape(2.6); g.fill();
-  g.fillStyle = '#7d6552'; shape(0); g.fill();
-  g.restore();
-  // Matt's mud paint over it, and its light: from the top left, dark toward the foot and the far side
-  g.globalCompositeOperation = 'source-atop';
-  g.save(); shape(0); g.clip();
-  for (let y = y0 - 20, k = 0; y < y1; y += 84, k++) for (let x = x0 - 26, i = 0; x < x1 + 26; x += 84, i++) {
-    // (every other one turned over, so its edge meets its own: no seam)
-    g.save(); g.translate(x + 42, y + 42); g.scale(i % 2 ? -1 : 1, k % 2 ? -1 : 1); g.globalAlpha = 0.85; g.drawImage(paint.img, 1202, 2, 140, 140, -42.3, -42.3, 84.6, 84.6); g.restore();
-  }
-  g.globalAlpha = 1;
-  const light = g.createLinearGradient(x0 - 10, y0, x1 + 10, y0 + Math.max(60, box.height * 0.8));
-  light.addColorStop(0, 'rgba(255, 236, 206, 0.16)'); light.addColorStop(0.45, 'rgba(60, 40, 26, 0)'); light.addColorStop(1, 'rgba(40, 26, 18, 0.46)');
-  g.fillStyle = light; g.fillRect(x0 - 40, y0 - 30, box.width + 80, box.height + 40);
-  // soft folds, lump under lump: a dark crease below each, a wet lick on its shoulder; never a ring round one (ringed, they were stones)
-  const d = 40, ny = Math.max(1, Math.round(box.height / 34));
-  g.lineCap = 'round';
-  for (let j = 0; j < ny; j++) {
-    const nx = Math.max(1, Math.round(box.width / 38));
-    for (let i = 0; i <= nx; i++) {
-      const k = j * 7 + i, r = d * (0.42 + 0.14 * rnd(k + 9)), x = x0 + ((i + (j % 2 ? 0.5 : 0)) * box.width) / nx + 6 * (rnd(k) - 0.5), y = y0 + 14 + ((j + 0.25) * (box.height - 16)) / ny + 7 * (rnd(k + 4) - 0.5);
-      g.strokeStyle = 'rgba(48, 32, 22, 0.42)'; g.lineWidth = 3.6; g.beginPath(); g.arc(x, y, r, 0.35, 2.3 + 0.5 * rnd(k + 1)); g.stroke();
-      g.strokeStyle = 'rgba(232, 214, 190, 0.2)'; g.lineWidth = 7; g.beginPath(); g.arc(x, y, r * 0.72, 3.5, 4.9); g.stroke();
-      if (rnd(k + 6) > 0.35) { g.strokeStyle = 'rgba(250, 242, 228, 0.86)'; g.lineWidth = 2.8; g.beginPath(); g.arc(x, y, r * 0.76, 3.7, 4.25 + 0.4 * rnd(k + 8)); g.stroke(); }
+  const x0 = box.x, x1 = box.x + box.width, y0 = box.y, y1 = box.y + box.height, w = box.width, m = (x0 + x1) / 2;
+  const rnd = (k: number) => ((Math.sin(k * 12.9898 + row.x0 * 0.37) * 43758.5453) % 1 + 1) % 1, dug = [box.x > row.x0 + 1, x1 < row.x1 - 1] as const;
+  // its outline, once round from the top left
+  const left: Pt[] = [], right: Pt[] = [], over: Pt[] = [], under: Pt[] = [];
+  if (plug) {
+    // (it was up to the brim: what he has dug has left a smear on both sides of the shaft)
+    const lip = row.top - 5;
+    over.push([row.x0 - 7, lip - 1], [row.x0 + 4, lip], [row.x0 + 9 + 3 * rnd(1), (lip + y0) / 2], [row.x0 + 22, y0 + 1], [m - w * 0.16, y0 + 5], [m + w * 0.18, y0 + 4], [row.x1 - 22, y0 + 1], [row.x1 - 9 - 3 * rnd(2), (lip + y0) / 2], [row.x1 - 4, lip], [row.x1 + 7, lip - 1]);
+    // (clinging further down each side, thin there; and the middle has sagged, with a drip)
+    under.push([row.x1 + 1, y1 + 27], [row.x1 - 9, y1 + 13], [row.x1 - 24, y1 - 2], [m + w * 0.22, y1 + 6], [m + 13, y1 + 14], [m + 7, y1 + 33], [m + 1, y1 + 35], [m - 5, y1 + 18], [m - w * 0.24, y1 + 8], [row.x0 + 24, y1 - 3], [row.x0 + 9, y1 + 15], [row.x0 - 1, y1 + 31]);
+  } else if (row.kind === 'mound') {
+    const h = box.height, L = dug[0] ? 0.55 : 1, R = dug[1] ? 0.55 : 1;
+    over.push([x0 - 36 * L, y1 + 3], [x0 - 18 * L, y1 - 7], [x0 - 9, y1 - h * 0.3], [x0 - 4, y1 - h * 0.56], [x0 + w * 0.09, y1 - h * 0.86], [x0 + w * 0.24, y0 - 1], [m - w * 0.12, y0 + 1], [m + w * 0.02, y0 - 11], [x0 + w * 0.7, y0 - 5], [x1 - w * 0.13, y1 - h * 0.82], [x1 - 1, y1 - h * 0.6], [x1 + 7, y1 - h * 0.28], [x1 + 18 * R, y1 - 8], [x1 + 38 * R, y1 + 3]);
+    // (bitten where his paws were)
+    if (dug[0]) over.splice(2, 2, [x0 + 8, y1 - 22], [x0 + 16, y1 - 40], [x0 - 6, y1 - h * 0.74]);
+    if (dug[1]) over.splice(-4, 2, [x1 + 6, y1 - h * 0.74], [x1 - 16, y1 - 40], [x1 - 8, y1 - 22]);
+  } else {
+    const top = hung ? row.top - 34 : row.top + 4, bite = Math.min(26, w * 0.42), N = 30;
+    for (const side of [0, 1] as const) for (let i = 0; i <= N; i++) {
+      const v = i / N, y = top + (y1 + 3 - top) * v, a = (y1 - PAWS - y) / 25, ph = side * 2.1 + rnd(5) * 6;
+      // (wide where it holds the rock, drawn in under that, a sag, and a foot run out over the floor)
+      const belly = (n: number, at: number) => { const u = (((v * n + at) % 1) + 1) % 1; return u < 0.78 ? (u / 0.78) ** 1.6 : ((1 - u) / 0.22) ** 1.3; };
+      let o = (hung ? 24 * Math.exp(-v * 9) : -20 * Math.exp(-v * 9)) - 6 + (side ? 15 : 12) * belly(side ? 2.3 : 2.9, side ? 0.35 : 0.1 + 0.3 * rnd(6)) + 36 * Math.max(0, (v - 0.7) / 0.3) ** 1.9 * (side ? 1.12 : 0.9) + 2.2 * Math.sin(v * 13 + ph);
+      if (dug[side]) o += -bite * Math.exp(-a * a) + 15 * Math.exp(-(((y1 - 112 - y) / 27) ** 2)) - 9 * Math.max(0, (v - 0.8) / 0.2);
+      (side ? right : left).push([side ? x1 + o : x0 - o, y]);
     }
+    const [a, b] = [left[0], right[0]], n = 6;
+    // (its top is torn, up over the rock's foot; standing free, a low round back)
+    for (let i = 1; i < n; i++) over.push([a[0] + ((b[0] - a[0]) * i) / n, a[1] - (hung ? 3 + 10 * rnd(i + 11) : 15 * Math.sin((Math.PI * i) / n) + 3 * rnd(i))]);
   }
-  // two or three holes somebody breathes through
-  for (let i = 0; i < 3; i++) { const x = x0 + box.width * (0.24 + 0.52 * rnd(i + 31)), y = y0 + 24 + (box.height - 44) * rnd(i + 41); if (box.height < 60 && i) break; g.fillStyle = 'rgba(232, 214, 190, 0.5)'; g.beginPath(); g.ellipse(x, y + 1.6, 6.4, 4.4, 0, 0, 7); g.fill(); g.fillStyle = '#2f2119'; g.beginPath(); g.ellipse(x, y, 5.4, 3.6, 0, 0, 7); g.fill(); }
+  const outline = () => {
+    g.beginPath();
+    if (plug) { g.moveTo(over[0][0], over[0][1]); through(g, over); g.lineTo(under[0][0], under[0][1]); through(g, under); }
+    else if (row.kind === 'mound') { g.moveTo(over[0][0], over[0][1]); through(g, over); }
+    else { const up = [...left].reverse(); g.moveTo(up[0][0], up[0][1]); through(g, up); through(g, over); through(g, right); }
+    g.closePath();
+  };
+  g.lineJoin = 'round'; g.lineCap = 'round';
+  outline(); g.strokeStyle = INK; g.lineWidth = 5; g.stroke();
+  g.fillStyle = '#5b4230'; g.fill();
+  g.save(); outline(); g.clip();
+  // Matt's own mud paint, laid once, large and soft
+  g.globalAlpha = 0.55; g.drawImage(paint.img, 1210, 10, 124, 124, row.x0 - BULGE.side, row.top - BULGE.top, W, H); g.globalAlpha = 1;
+  // it has come down in layers, one over another, each with a thick lip that droops in fingers; a wet glint on the fat of some
+  const y00 = plug ? row.top : hung ? row.top - 34 : y0, tall = y1 - y00, L = plug ? 1 : Math.max(2, Math.round(tall / 46)), xa = x0 - 46, xb = x1 + 46;
+  for (let k = L - 1; k >= 0; k--) {
+    const base = y00 + (tall * (k + 0.62)) / (L + 0.35), n = Math.max(3, Math.round((xb - xa) / 27)), lip: Pt[] = [], tips: Array<[number, number, number]> = [];
+    for (let i = 0; i <= n; i++) {
+      const x = xa + ((xb - xa) * (i + 0.36 * (rnd(k * 17 + i) - 0.5))) / n, q = rnd(k * 31 + i * 7 + 3), long = q > 0.66 ? 20 + 22 * q : 5 + 9 * q, r = 5 + 3.5 * rnd(k * 13 + i);
+      const y = base + 7 * Math.sin(i * 1.3 + k * 2) ;
+      lip.push([x - r - 4, y], [x - r, y + long * 0.55], [x - r * 0.7, y + long], [x + r * 0.7, y + long], [x + r, y + long * 0.5], [x + r + 4, y - 1]);
+      tips.push([x, y + long, r]);
+    }
+    const layer = (dy: number) => { g.beginPath(); g.moveTo(xa, y00 - 30); g.lineTo(xa, lip[0][1] + dy); through(g, lip.map(([x, y]) => [x, y + dy] as Pt)); g.lineTo(xb, y00 - 30); g.closePath(); };
+    g.fillStyle = 'rgba(16, 9, 6, 0.34)'; layer(6); g.fill();
+    g.fillStyle = 'rgba(16, 9, 6, 0.30)'; layer(2.5); g.fill();
+    // (each layer a little lighter than the one under it)
+    g.fillStyle = `rgb(${96 - 9 * k}, ${70 - 7 * k}, ${51 - 6 * k})`; layer(0); g.fill();
+    g.save(); layer(0); g.clip();
+    g.globalAlpha = 0.4; g.drawImage(paint.img, 1210, 10, 124, 124, xa, base - 90, xb - xa, 150); g.globalAlpha = 1;
+    g.strokeStyle = 'rgba(214, 178, 138, 0.34)'; g.lineWidth = 5; layer(-1); g.stroke();
+    g.restore();
+    tips.forEach(([x, y, r], i) => { if (rnd(k * 23 + i) < 0.42) return; g.strokeStyle = 'rgba(255, 247, 232, 0.86)'; g.lineWidth = 2; g.beginPath(); g.moveTo(x - r * 0.45, y - 11); g.quadraticCurveTo(x - r * 0.6, y - 5, x - r * 0.2, y - 2.6); g.stroke(); });
+  }
+  // darker toward the foot, and on the side away from the light
+  const shade = (a: [number, number, number, number], stops: Array<[number, string]>) => { const q = g.createLinearGradient(...a); for (const [u, c] of stops) q.addColorStop(u, c); g.fillStyle = q; g.fillRect(row.x0 - BULGE.side, row.top - BULGE.top, W, H); };
+  shade([0, plug ? row.top : y0 - 30, 0, y1 + (plug ? 30 : 4)], [[0, 'rgba(255, 226, 186, 0.10)'], [0.45, 'rgba(24, 15, 10, 0.04)'], [1, 'rgba(20, 12, 8, 0.60)']]);
+  shade([x0 - 16, 0, x1 + 18, 0], [[0, 'rgba(255, 226, 186, 0.12)'], [0.4, 'rgba(24, 15, 10, 0)'], [1, 'rgba(18, 11, 7, 0.42)']]);
+  // where his paws were: the hollow in its own shadow, his claws' three marks in it
+  if (!plug) for (const side of [0, 1] as const) if (dug[side]) {
+    const d = side ? -1 : 1, x = (side ? x1 : x0) + d * 6, y = y1 - (row.kind === 'mound' ? 36 : PAWS);
+    const q = g.createRadialGradient(x, y, 4, x, y, 38); q.addColorStop(0, 'rgba(16, 9, 6, 0.62)'); q.addColorStop(1, 'rgba(16, 9, 6, 0)'); g.fillStyle = q; g.fillRect(x - 40, y - 40, 80, 80);
+    g.strokeStyle = 'rgba(214, 180, 142, 0.45)'; g.lineWidth = 2.2; for (const k of [-1, 0, 1]) { g.beginPath(); g.moveTo(x + d * 6, y + k * 9 - 4); g.quadraticCurveTo(x + d * 17, y + k * 9 - 1, x + d * 24, y + k * 9 + 5); g.stroke(); }
+  }
+  // the wet shine along its edge: under the outline, on the light's side whole, on the far side only here and there
+  outline(); g.strokeStyle = 'rgba(255, 240, 216, 0.34)'; g.lineWidth = 9; g.setLineDash([64, 20, 30, 44]); g.stroke();
+  outline(); g.strokeStyle = 'rgba(255, 250, 240, 0.72)'; g.lineWidth = 6.4; g.setLineDash([26, 70, 14, 96]); g.lineDashOffset = 18; g.stroke(); g.setLineDash([]); g.lineDashOffset = 0;
+  outline(); g.strokeStyle = INK; g.lineWidth = 3; g.stroke();
   g.restore();
   // a petal in it shows through a hollow
   if (row.holds === 'petal') {
     const x = (row.x0 + row.x1) / 2, y = plug ? (row.top + row.floor) / 2 : row.floor - 46;
-    if (x > x0 + 4 && x < x1 - 4) {
-      g.strokeStyle = '#2f2119'; g.lineWidth = 5; g.beginPath(); g.ellipse(x, y, HOLLOW, HOLLOW * 0.94, 0, 0, 7); g.stroke();
-      g.globalCompositeOperation = 'destination-out'; g.beginPath(); g.ellipse(x, y, HOLLOW - 1, HOLLOW * 0.94 - 1, 0, 0, 7); g.fill();
-      g.globalCompositeOperation = 'destination-over'; g.fillStyle = '#33251c'; g.beginPath(); g.ellipse(x, y, HOLLOW, HOLLOW * 0.94, 0, 0, 7); g.globalAlpha = 0.45; g.fill(); g.globalAlpha = 1;
+    if (x > x0 + 14 && x < x1 - 14) {
+      const hole = (r: number) => { g.beginPath(); g.ellipse(x, y, r * 1.04, r, 0.3, 0, 7); };
+      g.strokeStyle = 'rgba(226, 196, 160, 0.5)'; g.lineWidth = 2.4; hole(HOLLOW + 3); g.stroke();
+      g.globalCompositeOperation = 'destination-out'; hole(HOLLOW); g.fill();
+      g.globalCompositeOperation = 'destination-over'; g.fillStyle = '#1f1510'; g.globalAlpha = 0.5; hole(HOLLOW + 1); g.fill(); g.globalAlpha = 1;
     }
   }
   g.globalCompositeOperation = 'source-over';

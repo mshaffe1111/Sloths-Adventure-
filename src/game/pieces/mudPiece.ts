@@ -43,6 +43,8 @@ export class MudPiece implements StagePiece {
   private readonly body: Array<HTMLCanvasElement | null>;
   /** the body's picture is of this many lumps, dug from there; '' : none yet */
   private readonly drawn: string[];
+  /** a wall with rock over it: it hangs there */
+  private readonly hung: boolean[];
   readonly lumps: Lump[] = Array.from({ length: LUMPS }, () => ({ x: 0, y: 0, vx: 0, vy: 0, k: 0, i: 0, floor: 0, at: -99, down: -99 }));
   private readonly drops = Array.from({ length: DROPS }, () => ({ x: 0, y: 0, vx: 0, vy: 0, at: -99 }));
   private on = -1;
@@ -64,6 +66,7 @@ export class MudPiece implements StagePiece {
     });
     this.body = rows.map(() => (typeof document === 'undefined' ? null : document.createElement('canvas')));
     this.drawn = rows.map(() => '');
+    this.hung = rows.map((r) => r.kind === 'wall' && platforms.some((p) => p.type === 'solid' && !p.mud && p.x <= r.x0 + 1 && p.x + p.width >= r.x1 - 1 && p.y < r.top && Math.abs(p.y + p.height - r.top) <= 4));
     warmMud(rows.map((r) => r.holds));
   }
 
@@ -109,7 +112,7 @@ export class MudPiece implements StagePiece {
     m.way = push === 2 ? p.facing : push;
     // the lump: back over his shoulder, to the floor behind him
     const l = this.lumps[this.ln++ % LUMPS], back = -m.way;
-    Object.assign(l, { x: fx, y: fy, vx: back * (118 + 26 * (this.ln % 2)), vy: -400, k: 0.62 + 0.08 * (this.ln % 3), i: this.ln % 5, floor: push === 2 ? m.row.top : p.y, at: host.t, down: -99 });
+    Object.assign(l, { x: fx, y: fy, vx: back * (118 + 26 * (this.ln % 2)), vy: -400, k: 0.42 + 0.05 * (this.ln % 3), i: this.ln % 5, floor: push === 2 ? m.row.top : p.y, at: host.t, down: -99 });
     // (the second one of a heap goes at Dot, if she is behind him and near enough; she ducks. The others fall short of her, or, with her at his
     //  ear, go high over her: none goes through her)
     const dx = this.dot.x - fx, dy = this.dot.y - 12 - fy, T = 0.56;
@@ -156,9 +159,14 @@ export class MudPiece implements StagePiece {
     const v = host.view, x0 = v.x - 60, x1 = v.x + v.w / v.zoom + 60, y0 = v.y - 60, y1 = v.y + v.h / v.zoom + 60, t = host.t;
     if (layer === 'front') {
       // (what flies goes past in front of him)
-      for (const l of this.lumps) if (l.at >= 0 && l.down < 0) stampLump(ctx, l.i, l.x, l.y, l.k, Math.atan2(l.vy, l.vx) + Math.PI, Math.min(0.42, Math.hypot(l.vx, l.vy) / 1300));
+      for (const l of this.lumps) if (l.at >= 0 && l.down < 0) {
+        const turn = (l.vx < 0 ? -1 : 1) * (t - l.at) * 7;
+        stampLump(ctx, l.i, l.x, l.y, l.k, turn, 0.1);
+        // (it comes away in pieces: small ones round it, falling behind)
+        for (let q = 0; q < 4; q++) { const s2 = t - l.at; stampLump(ctx, (l.i + q + 1) % 5, l.x - l.vx * s2 * (0.12 + 0.1 * q) + 5 * (q - 1.5), l.y + (q % 2 ? 1 : -1) * (5 + 26 * s2) + 34 * s2 * s2 * q, 0.1 + 0.05 * ((q * 2 + l.i) % 3), turn * 1.6 + q, 0); }
+      }
       ctx.fillStyle = '#5f4835';
-      for (const d of this.drops) if (t - d.at < 0.7) { ctx.beginPath(); ctx.arc(d.x, d.y, 3.4 - 3 * (t - d.at), 0, 7); ctx.fill(); }
+      for (const d of this.drops) if (t - d.at < 0.7) { ctx.beginPath(); ctx.arc(d.x, d.y, 2.6 - 2 * (t - d.at), 0, 7); ctx.fill(); }
       return;
     }
     this.now.forEach((m, i) => {
@@ -181,7 +189,7 @@ export class MudPiece implements StagePiece {
     const c = this.body[i], r = m.row, pl = m.plat;
     if (!c) return;
     const key = `${pl.x},${pl.y},${pl.width}`;
-    if (this.drawn[i] !== key) { if (!bakeBody(c, r, pl)) return; this.drawn[i] = key; }
+    if (this.drawn[i] !== key) { if (!bakeBody(c, r, pl, this.hung[i])) return; this.drawn[i] = key; }
     // it gives under his push: squeezed from his side, and shivering
     const k = m.push ? Math.min(1, m.u) : 0, w = r.x1 - r.x0 + 2 * BULGE.side, h = r.floor - r.top + BULGE.top + BULGE.drip, shake = k ? Math.sin(t * 42) * 1.1 : 0;
     const sx = m.push === 2 ? 0 : k * 9, sy = m.push === 2 ? k * 7 : 0;

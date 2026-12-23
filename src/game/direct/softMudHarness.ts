@@ -15,7 +15,7 @@ export const SOFT_MUD_TOY = '6-90';
 export const SOFT_MUD_WORDS = {
   mud: { name: 'Soft Mud', description: 'Round and wet? Push!' },
   push: 'Round and wet. Push it, and keep pushing!',
-  down: 'Soft floor. Stand on it and hold down!',
+  down: 'Soft under you. Hold down and dig!',
   crab: 'Somebody was in there.',
   lunch: 'Somebody hid their lunch!',
 } as const;

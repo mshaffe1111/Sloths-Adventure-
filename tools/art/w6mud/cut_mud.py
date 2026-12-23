@@ -1,6 +1,6 @@
 """Soft mud's pictures (ENG-W6MUD), all from Matt's own puddle (reference/prop-sheets/w6/kit.jpg, row 2 cell 3): the puddle itself, and
-round wet lumps with his mud's paint on them, and a tile of the paint for a body of it. A little warmer than he painted it: gray, it read as stones. STAND-INS for the painted frames of the same names (mudArt.ts MUD_FRAMES).
-  python3 tools/art/w6mud/cut_mud.py   ->  src/assets/w6/mud.webp: 5 lumps (cells of 144, each with a short tail to its right), the puddle (cell 480 x 144), the paint (cell 144)"""
+ragged wet clods with his mud's paint on them, and a tile of the paint for a body of it. Browner than he painted it: gray, it read as stone. STAND-INS for the painted frames of the same names (mudArt.ts MUD_FRAMES).
+  python3 tools/art/w6mud/cut_mud.py   ->  src/assets/w6/mud.webp: 5 clods (cells of 144), the puddle (cell 480 x 144), the paint (cell 144)"""
 import math, random
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
 import numpy as np
@@ -12,7 +12,7 @@ alpha = np.clip((70 - pink) / 50, 0, 1)
 # (the sheet's pink out of the edge: the outline is dark)
 k = np.clip(pink, 0, None)[..., None] * np.array([1, 0, 1])
 rgb = np.clip(a - k, 0, 255)
-WARM = np.array([1.0, 0.80, 0.64])
+WARM = np.array([0.74, 0.55, 0.41])
 rgb = np.clip(rgb * WARM, 0, 255)
 cut = Image.fromarray(np.dstack([rgb, alpha * 255]).astype('uint8'), 'RGBA')
 box = cut.getchannel('A').point(lambda v: 255 if v > 90 else 0).getbbox()
@@ -24,38 +24,30 @@ W, H = cut.size
 paint = cut.crop((int(W * 0.30), int(H * 0.05), int(W * 0.62), int(H * 0.62))).convert('RGB')
 rnd = random.Random(6)
 SS = 3
+# ragged wet clods, no two alike: torn edges, a wet glint or two, dark underneath
 for i in range(5):
     n = CELL * SS
-    c = n / 2
-    R = n * 0.45
-    ph = [rnd.uniform(0, 6.28) for _ in range(3)]
-    TAIL = lambda t: 0.30 * max(0.0, math.cos(t)) ** 7
-    rad = lambda t: 0.80 * R * (1 + TAIL(t) + 0.035 * math.sin(2 * t + ph[0]) + 0.05 * math.sin(3 * t + ph[1]) + 0.012 * math.sin(5 * t + ph[2]))
-    pts = [(c + rad(t) * math.cos(t), c + 0.94 * rad(t) * math.sin(t)) for t in [j / 90 * 2 * math.pi for j in range(90)]]
+    c, R = n / 2, n * 0.40
+    m = 26
+    rad = [R * (1 + rnd.uniform(-0.30, 0.13) + 0.10 * math.sin(2 * k / m * 2 * math.pi + i)) for k in range(m)]
+    pts = []
+    for k in range(m * 6):
+        u = k / 6; a, b = int(u) % m, (int(u) + 1) % m; f = u - int(u); f = f * f * (3 - 2 * f)
+        r = rad[a] * (1 - f) + rad[b] * f; t = u / m * 2 * math.pi
+        pts.append((c + r * math.cos(t), c + 0.82 * r * math.sin(t)))
     mask = Image.new('L', (n, n), 0)
     ImageDraw.Draw(mask).polygon(pts, fill=255)
-    tex = paint.resize((int(n * 1.5), int(n * 1.5)), Image.LANCZOS).filter(ImageFilter.GaussianBlur(2)).rotate(rnd.choice([0, 180]) + rnd.uniform(-14, 14))
-    ox, oy = rnd.randint(int(n * .12), int(n * .36)), rnd.randint(int(n * .12), int(n * .36))
-    t = np.asarray(tex.crop((ox, oy, ox + n, oy + n))).astype(float)
+    tex = np.asarray(paint.resize((int(n * 1.4), int(n * 1.4)), Image.LANCZOS).crop((40, 40, 40 + n, 40 + n))).astype(float)
     y, x = np.mgrid[0:n, 0:n]
-    nx, ny = (x - c) / R, (y - c) / (R * .94)
-    d = np.sqrt(nx ** 2 + ny ** 2)
-    light = np.clip(0.98 - 0.34 * (ny * 0.85 + nx * 0.35) - 0.20 * np.clip(d - 0.55, 0, 1) * 2, 0.42, 1.28)
-    mean = t.mean(axis=(0, 1))
-    t = (mean + (t - mean) * 0.75) * light[..., None]
-    ball = Image.fromarray(np.clip(t, 0, 255).astype('uint8'))
+    tex = tex * np.clip(1.12 - 0.62 * (y - c) / R, 0.45, 1.5)[..., None]
     pic = Image.new('RGBA', (n, n))
-    pic.paste(ball, (0, 0), mask)
-    dr = ImageDraw.Draw(pic)
-    # wet: a long bright lick along the top left, a dot after it; a soft light under the belly
+    pic.paste(Image.fromarray(np.clip(tex, 0, 255).astype('uint8')), (0, 0), mask)
     wet = Image.new('RGBA', (n, n)); w = ImageDraw.Draw(wet)
-    q = R * 0.56
-    a0 = 196 + rnd.uniform(-8, 14)
-    w.arc((c - q, c - q * .92, c + q, c + q * .92), a0, a0 + 50, fill=(236, 224, 208, 200), width=int(n * 0.05))
-    w.ellipse((c + q * math.cos(math.radians(a0 + 80)) - n * .02, c + q * .92 * math.sin(math.radians(a0 + 80)) - n * .017, c + q * math.cos(math.radians(a0 + 80)) + n * .02, c + q * .92 * math.sin(math.radians(a0 + 80)) + n * .017), fill=(236, 224, 208, 190))
-    w.arc((c - R * .66, c - R * .62, c + R * .66, c + R * .62), 40, 100, fill=(214, 216, 208, 90), width=int(n * 0.022))
-    pic.alpha_composite(wet.filter(ImageFilter.GaussianBlur(5)))
-    dr.line(pts + pts[:2], fill=(46, 33, 25, 255), width=int(n * 0.030), joint='curve')
+    for _ in range(3):
+        a = rnd.uniform(3.5, 5.6); q = R * rnd.uniform(0.35, 0.66); wx, wy = c + q * math.cos(a), c + .8 * q * math.sin(a); L = n * rnd.uniform(.03, .08)
+        w.line((wx - L, wy + L * .35, wx + L, wy - L * .2), fill=(232, 222, 204, 205), width=int(n * .024))
+    pic.alpha_composite(wet.filter(ImageFilter.GaussianBlur(4)))
+    ImageDraw.Draw(pic).line(pts + pts[:2], fill=(35, 25, 19, 255), width=int(n * 0.034), joint='curve')
     out.alpha_composite(pic.resize((CELL, CELL), Image.LANCZOS), (i * CELL, 0))
 s = min(472 / W, 138 / H)
 p = cut.resize((round(W * s), round(H * s)), Image.LANCZOS)
