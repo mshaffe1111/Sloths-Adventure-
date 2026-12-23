@@ -98,6 +98,7 @@ import { skillGuaranteedAt } from '../skills.ts';
 import { LIGHT_KIND, lightFaults, lightMoment, lightSourceFaults, type LightBy, type LightKind, type LightMoment, type LightStop } from '../w5LightRow.ts'; // (ENG-LIGHT)
 import { GRAY_PRICE, ROOT_UNDER, WATER_SHAKE, waterFaults, type OpenWaterRow } from '../openWater.ts'; // (ENG-SWIM)
 import { swimsGray } from '../waterLight.ts'; // (ENG-W6A)
+import { strokeFaults, type StrokeRow } from '../stroke.ts'; // (ENG-W6STROKE)
 import { RINGS_SEEN, ringsFaults, type RingsRow } from '../ringsUp.ts'; // (ENG-W6A)
 // (ENG-W5D: the feast at bug size)
 import { W5_TEACH } from '../w5Kit.ts'; // (ENG-W5D: DirectLayout.known)
@@ -755,6 +756,9 @@ export interface DirectLayout {
   /** put-backs at one piece before Dot says the move it asks (helpRung.ts; both settings). Unset: the world's own (fallPrice.ts WORLD_HELP_AT: World 5, 2),
    *  else 3 */
   helpAt?: number;
+  /** HIS CLIMB PAINTS THE PICTURE (stroke.ts, ENG-W6STROKE; 6-8): ink on bare paper, colour where his line has passed, the whole climb on one screen at
+   *  the door. Checked by strokeFaults */
+  stroke?: StrokeRow;
   beats: Beat[];
   /** the words the stage's count is said in (the counter and the end card: "Grandma's things"); unset: the world's own (stagePlan.ts) */
   count?: { one: string; many: string };
@@ -1063,6 +1067,14 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   // ── /ENG-W5H ──
   const pick = (c: Omit<Collectible, 'id' | 'collected' | 'bobPhase'>) => collectibles.push({ ...c, id: cid, collected: false, bobPhase: (cid++ * 2.48) % 6.28 } as Collectible);
   const floorPlats: Platform[] = [];
+  // ── ENG-W6STROKE ── (6-8's picture: its ink roots are floors and climbs like any, painted by their own piece)
+  if (L.stroke) {
+    const bad = strokeFaults(L.stroke, { width: L.width, height: L.height, exit: L.exit, spawn: L.spawn });
+    if (bad.length) throw new Error(`direct level ${config.id}: stroke: ${bad.join('; ')}`);
+    for (const q of L.stroke.roots ?? []) platforms.push({ id: pid++, x: q.x0, y: q.y, width: q.x1 - q.x0, height: 26, type: 'solid', style: 'log', art: 'stilt' } as Platform);
+    for (const c of L.stroke.climbs ?? []) vines.push({ id: vines.length + 1, x: c.x, topY: c.top, bottomY: c.bottom, swaySpeed: 0, swayPhase: 0, vineType: 'tree_climb', rope: true } as Vine);
+  }
+  // ── /ENG-W6STROKE ──
   for (const [bi, b] of L.beats.entries()) {
     for (const f of b.floors ?? []) {
       if (f.crumbleAfter !== undefined) {
@@ -1769,6 +1781,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     ...(letDowns.length ? { letDowns: letDowns.map(({ bi, ...d }) => ({ ...d, after: flagBeat.filter((f) => f.bi > bi).map((f) => ({ x: f.x, y: f.y })) })) } : {}),
     ...(water.length ? { openWater: water } : {}), // (ENG-SWIM)
     ...(rings.length ? { ringsUp: rings } : {}), // (ENG-W6A)
+    ...(L.stroke ? { stroke: L.stroke } : {}), // (ENG-W6STROKE)
     ...(dare ? { dare, ...(dare.steams.length ? { updrafts: [...updrafts, ...dives.map(wakeDraft), ...dare.steams.map(steamDraft)] } : {}) } : {}), // [ENG-W5F]
     ...(fallPrice ? { fallPrice } : {}),
     ...(helpAt !== undefined ? { helpAt } : {}),

@@ -101,6 +101,7 @@ import type { RoomSpec } from './puzzleKit.ts';
 import { SHAFT_TOY, shaftToyLayout } from './direct/shaftHarness.ts';
 import { MUD_TOY, mudToyLayout, SWIM_TOY, SWIM_WORDS, swimToyLayout, TWO_WATERS_TOY, twoWatersToyLayout } from './direct/swimHarness.ts'; // (ENG-SWIM)
 import { RINGS_TOY, ringsToyLayout, RINGS_WORDS } from './direct/ringsHarness.ts'; // (ENG-W6A)
+import { STROKE_TOY, STROKE_WORDS, strokeToyLayout } from './direct/strokeHarness.ts'; // (ENG-W6STROKE)
 import { LIGHT_TOY, lightToyLayout, LIGHT_WORDS } from './direct/waterLightHarness.ts'; // (ENG-W6A)
 import { qaBuild } from './playRecorder.ts'; // (ENG-SWIM)
 
@@ -406,6 +407,7 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   'clear-gray': { id: TWO_WATERS_TOY, layout: twoWatersToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...SWIM_WORDS.two }, qa: true },
   rings: { id: RINGS_TOY, layout: ringsToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...RINGS_WORDS.rings }, qa: true }, // (ENG-W6A)
   waterlight: { id: LIGHT_TOY, layout: lightToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...LIGHT_WORDS.light }, qa: true }, // (ENG-W6A)
+  stroke: { id: STROKE_TOY, layout: (s) => strokeToyLayout(s), from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...STROKE_WORDS.stroke }, qa: true }, // (ENG-W6STROKE)
   mud: { id: MUD_TOY, layout: mudToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...SWIM_WORDS.mud }, qa: true },
   // (World 5's soft ground, ENG-W5A: on 5-1's config, its world's look)
   soft: { id: SOFT_TOY, layout: softToyLayout, from: '5-1', cfg: { asides: false } },

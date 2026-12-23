@@ -1,0 +1,42 @@
+/**
+ * HIS CLIMB PAINTS THE PICTURE on a toy climb (ENG-W6STROKE; stroke.ts): `?fixture=stroke` (or after a #), in a DEV build and in Matt's test-link build;
+ * the shipped game has none of it. A toy HARNESS (generalitycheck.ts exempts *Harness.ts): it names its ids. On 6-1's own look, w6dawn.
+ *
+ *   6-83 'stroke'  nine storeys of ink roots wound from side to side, a gap or two to hop on each, a root to climb at its end. A miss is a drop to
+ *                  the storey under it: a blot, and the line goes on. `?paint=storey|band|none` (or VITE_STROKE_PAINT, a dev server's own, for pairwalk) opens it another way (the cost runs: none is the same
+ *                  climb with no paper at all).
+ */
+import type { DirectLayout, Setting } from './lay.ts';
+import { BARE } from '../pieces/strokePiece.ts';
+import type { InkClimb, InkRoot, StrokePaint } from '../stroke.ts';
+
+export const STROKE_TOY = '6-83';
+/** STAND-INS (the words are the lead's) */
+export const STROKE_WORDS = { stroke: { name: 'Ink', description: 'Climb. The colour comes with you.' }, first: 'It was all paper before you came.' } as const;
+const W = 2300, RISE = 410, STOREYS = 9, TOP = 700, FOOT = TOP + RISE * (STOREYS - 1), IN = 60;
+
+export const strokeRoad = (setting: Setting) => {
+  const roots: InkRoot[] = [], climbs: InkClimb[] = [], petals: Array<{ x: number; floor: number; n: number }> = [], flags: Array<{ x: number; floor: number }> = [];
+  const hop = setting === 'easy' ? 90 : 120, looks = ['shelf', 'arch', 'shelf', 'plank'] as const;
+  for (let k = 0; k < STOREYS; k++) {
+    const y = FOOT - k * RISE, right = k % 2 === 0, last = k === STOREYS - 1;
+    // (he climbs at one side; the storey over it begins beside the climb, and the next climb is at the other side)
+    const x0 = k === 0 ? 60 : right ? 60 + IN + 84 : 60, x1 = k === 0 ? W - 60 : right ? W - 60 : W - 60 - IN - 84;
+    // (the first storey is whole: there is nothing under it)
+    const gaps = k === 0 ? [] : k % 3 === 2 ? [0.36, 0.66] : [0.5], cuts = [x0, ...gaps.flatMap((u) => { const m = Math.round(x0 + (x1 - x0) * u); return [m - hop / 2, m + hop / 2]; }), x1];
+    for (let i = 0; i < cuts.length; i += 2) roots.push({ x0: cuts[i], x1: cuts[i + 1], y, look: looks[(k + i) % 4] });
+    if (!last) climbs.push({ x: right ? W - 60 - IN - 60 : 60 + IN + 60, top: y - RISE, bottom: y });
+    petals.push({ x: Math.round((x0 + x1) / 2) - 500, floor: y, n: 3 });
+    if (k && k % 3 === 0) flags.push({ x: right ? x0 + 220 : x1 - 220, floor: y });
+  }
+  return { roots, climbs, petals, flags };
+};
+export function strokeToyLayout(setting: Setting, paint?: StrokePaint | 'none'): DirectLayout {
+  const R = strokeRoad(setting), asked = typeof location !== 'undefined' ? /[?&#]paint=(\w+)/.exec(location.href)?.[1] ?? (import.meta.env?.VITE_STROKE_PAINT as string | undefined) : undefined, by = paint ?? (asked as StrokePaint | 'none' | undefined) ?? 'patch';
+  BARE.on = by === 'none';
+  return {
+    width: W, height: FOOT + 260, spawn: { x: 200, floor: FOOT }, exit: { x: W - 240, floor: TOP },
+    stroke: { x0: 0, x1: W, top: TOP - 420, foot: FOOT + 180, paint: by === 'none' ? 'patch' : by, roots: R.roots, climbs: R.climbs },
+    beats: [{ name: 'the climb', x0: 0, x1: W, flags: R.flags, petals: R.petals, says: [{ x: 420, text: STROKE_WORDS.first, story: 'Pokey', band: [FOOT - 200, FOOT + 20] }] }],
+  };
+}
