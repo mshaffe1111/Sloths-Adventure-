@@ -11,7 +11,7 @@ Square head with a flat cap of moss, a spear in one hand, a rune on his belly, a
 - **RULED: he has no hat. He lifts his MOSS, politely, and is bald under it.** A breath late, like everything.
 - **Asleep:** eyes shut, rune dark. The clip has shut eyes already, he blinks in it.
 - **The spear:** it points up, always. He leans on it asleep, and its foot goes *tock* when he walks. With that foot he knocks. It is never lowered at anybody, so the painted attack is not used. **He looks cross, and he is polite: that is the joke, and nobody explains it.**
-- **RULED:** 190 px/s, a breath late. *(Made clear 12-23, 5:13 PM: the breath of 2.0 s is for the moments, his answer to a knock, his first step after waking, the moss at the sill. Walking along he follows where Pokey was 0.5 s ago, as in the gray halls of 7-9. Built: ENG-W7SENTRY on t-eng-w6basket.)* He never speaks, never hurts. Those who wake stay in this hall. Three of them are THE three (7-9); if he picks "Pass it on", more wake for a moment, knock, and nod off again.
+- **RULED:** 190 px/s, a breath late. *(Made clear 12-23, about 5 PM: the breath of 2.0 s is for the moments, his answer to a knock, his first step after waking, the moss at the sill. Walking along he follows where Pokey was 0.5 s ago, as in the gray halls of 7-9. Built: ENG-W7SENTRY on t-eng-w6basket.)* He never speaks, never hurts. Those who wake stay in this hall. Three of them are THE three (7-9); if he picks "Pass it on", more wake for a moment, knock, and nod off again.
 - **The one from 7-8 and first in line in 7-9** *(proposal; it was a chip in the hat)*: a small white flower grows in his moss. When he lifts it, he looks after the flower first.
 
 ## Reading, and it grows the same way in all three ideas
