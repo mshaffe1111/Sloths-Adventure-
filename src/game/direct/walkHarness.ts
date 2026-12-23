@@ -60,7 +60,7 @@ export function firstToyLayout(_s: Setting): DirectLayout {
       {
         name: '2 as he always has', x0: K.far1, x1: K.two - 200,
         floors: [solid(K.far1, K.edge2, F), { x0: 1840, x1: 2000, y: F - 90, thin: 26, style: 'moss_stone' }, { x0: 2090, x1: 2250, y: F - 170, thin: 26, style: 'moss_stone' }],
-        petals: [{ x: 1700, floor: F, n: 1 }, { x: 1920, floor: F - 90, n: 1 }, { x: 2170, floor: F - 170, n: 1 }],
+        // (no petals: they would give the toy's door a count, and it is not what it asks)
       },
       {
         name: '3 he lets go himself', x0: K.two - 200, x1: K.width, floors: [...under(K.edge2, K.far2), solid(K.far2, K.width, F)],

@@ -9,25 +9,25 @@ Stands on `w8-journey.md` as ruled, `w8-deeper.md` 8-1 and the falling-asleep to
 **The same branch, twice.** Eyes open: violet sky, half a sun, an empty gap. Eyes shut: moonlight, the bloom wide open, and a sloth walking off the end of the branch, fast asleep, on lights. Both skies are painted (`w8sunset`, `w8night`). They change places while the picture is black.
 
 ## The first 20 seconds: the bloom, without a word
-**The first time, it happens to him.** Nobody has a thumb on the glass when a level opens. So he starts beside a bloom, and it answers at once.
+**The first time, it happens to him.** Nobody has a thumb on the glass when a level opens. So the level opens with him hanging on a flower by both hands, out over the drop.
 
 | Clock | What is seen |
 |---|---|
-| 0:00 | The sunset. He stands at the end of a branch, a big shut bloom leaning over him. Both thumbs are off: **it opens** |
-| 0:02 | He yawns; the dark comes in from the edges; the lights breathe |
-| 0:03 | His eyes stay shut and the world comes back, blue. The lights settle into a road |
-| 0:06 | He gets up and walks off the branch. One note of the lullaby under each step |
-| 0:13 | The far branch. He stops, and his eyes open. **It is sunset again, and the road is gone.** A few lights drift away. Behind him, the gap he crossed |
-| 0:14 | His thumbs are the child's again |
+| 0:00 | The sunset. He hangs from the stem of a big shut flower that bends out over the drop. Nothing else happens: this is to be seen |
+| 0:02 | The flower opens over his hands. Lights come in from the gap and close up under his feet; the dark comes in from the edges |
+| 0:04 | His hands open. The world comes back, blue. The lights settle into a road |
+| 0:08 | He gets up and walks off the branch. One note of the lullaby under each step |
+| 0:15 | The far branch. He stops, and his eyes open. **It is sunset again, and the road is gone.** A few lights drift away. Behind him, the gap he crossed |
+| 0:16 | His thumbs are the child's again |
 
-**A child who grabs at once** runs past, drops softly to the branch below, and three lights lead him back to the bloom (built today).
+**A child who grabs at once** cannot run past: he only hangs further out, and the flower bends. The moment the thumb goes, he goes over. One who flicks drops softly to the branch below, and three lights lead him back.
 
 ## The row of beats
 | | Clock | Where he is | What he does | New, or changed | Longest time nothing changes |
 |---|---|---|---|---|---|
 | 1 | 0:00 | first branch, gap 900 | nothing. It happens | the bloom, the road | 2 s |
-| 2 | 0:14 | boughs, a liana, a drop of 500 for his leaf, 3,800 px | plays as he always has; petals | he is as able as ever. The sun a finger lower | 5 s |
-| 3 | 0:40 | gap 1,400, one pale light far off | **lets go himself.** Three holes in the road, 50, 60, 70 px: a thumb hops him 150 px, so he has 1.0 to 0.8 s to do it in. The last light before a hole blinks. At the first he marks time until a thumb comes | "Oh, the flower." Dot, only if he has jumped at the gap (draft): "They won't sit for anybody who's awake. I've tried." Flicker is sitting on his strap | 4 s |
+| 2 | 0:16 | boughs, a liana, a drop of 500 for his leaf, 3,800 px | plays as he always has; petals | he is as able as ever. The sun a finger lower | 5 s |
+| 3 | 0:40 | gap 1,400, one pale light far off | **lets go himself.** He runs out onto the second flower and hangs over the drop **for as long as his thumb is on the glass. The thumb is his grip.** To go on, the child must let go of it over nothing. Three holes in the road, 50, 60, 70 px: a thumb hops him 150 px, so he has 1.0 to 0.8 s to do it in. The last light before a hole blinks. At the first he marks time until a thumb comes | "Oh, the flower." Dot, only if he has jumped at the gap (draft): "They won't sit for anybody who's awake. I've tried." Flicker is sitting on his strap | 4 s |
 | 4 | 1:08 | up a trunk, 160 px, two boughs | climbs; from the top the tall tree is seen for the first time | the first stars | 4 s |
 | 5 | 1:24 | gap 850. Dot comes and goes: out to the next branch, gone 17 s, back, to tell him about it | lets go. Half way over, she is back: "Pokey? Pokey, I found a..." (draft). **He wakes.** The lights startle, flicker a second and go; out comes the leaf, down to the branch below, a liana up. Then he lets go **as she leaves**: he needs 13 s | **the turn: when to let go.** The one who wakes him is the one who missed him. **She never says she is sorry.** The next time he sleeps she is there, quite still, wings folded | 5 s |
 | 6 | 1:56 | up to the foot of the tall tree's crown | climbs, 260 px, the sun a red line | all of beat 7 in view before he lets go | 5 s |
@@ -56,11 +56,11 @@ Sizes are my time: S under an hour, M two to three hours.
 | **Dot's round, and waking him** | she flies out and back by the clock; near him asleep she wakes him; the lights flicker 1 s and go | the leaf; the bloom works again at once | **S to M** |
 | A level that ends where he stands | | **built;** card, petals, record and next level seen | done |
 | The road sings | | **built,** not heard by me | done |
-| **The first sleep, given** | he starts beside the bloom with nobody's thumb down; a child who grabs at once | the bloom answers a level's first moment already; not tried at a start | **S** |
+| The first sleep, and the flower at the brink | | **built** on the toy, gray and in paint | done |
 | The bots | hop holes asleep; let go when Dot leaves | their rule is written (`qa-reports/ENG-W8WALK/bots-rule.md`) | **S to M** |
-| **Art** (the lead's) | **Pokey walking asleep,** arms a little out, about 16 frames; the bloom shut, half and open; a row of fireflies that reads as a floor | gray ones now. Boughs, trunks, lianas are painted | the walk is the one that matters |
+| **Art** (the lead's) | **Pokey hanging on the flower:** one hand opening, then the other, eyes shutting (today his painted vine pictures stand in, and they fit); **Pokey walking asleep,** arms a little out, about 16 frames; the bloom shut, half and open; a row of fireflies that reads as a floor | gray ones now. Boughs, trunks, lianas are painted | the walk is the one that matters |
 
-**Order:** beat 1 and beat 3 on the toy, because they can prove the plan wrong; then Dot's round; then the level. When it is laid, its row in `stageBackdrops.ts` changes from `w8dawn` to `w8sunset`.
+**Order:** Dot's round; then the level. When it is laid, its row in `stageBackdrops.ts` changes from `w8dawn` to `w8sunset`.
 
 ## The faults found today, and how this level avoids them
 - **Floors behind big scenery:** the tall tree stands behind the road on every storey, and nothing is painted in front of a road.
@@ -74,7 +74,7 @@ Sizes are my time: S under an hour, M two to three hours.
 3. **The crux is 15 s round one tree,** not 20 s in a line: a line that long is never in view upright.
 4. **8-8 also ends with him shutting his eyes.** Here he opens them. I like the pair; SCOUT-W7 should say if it is one too many.
 
-**What proves it wrong:** in the gray toy, a child stands awake at beat 3's gap for more than 15 s. Then the first sleep was a film, and the first bloom must wait for his thumbs after all.
+**What proves it wrong:** in the toy, a child hangs on the second flower for more than 15 s without lifting the thumb. Then the picture does not say "let go", and Dot must.
 
 ## What the toy taught (12-23)
 - **Falling asleep and getting up cost 5.6 s before his first step:** 2.0 until his eyes shut, 1.3 black, 2.3 while the lights settle. My sums had 4. So gap 1 is 900 and not 1,200,
@@ -84,3 +84,9 @@ Sizes are my time: S under an hour, M two to three hours.
 - **A hole is seen by the light before it,** which blinks. What is missing is not seen in a row of lights.
 - **After a miss the bloom stands lit, near:** he never looks for it longer than 5 s.
 - **Two skies are about 98 MB of cut strips upright,** one is 49. The level must not bring a third painting (no reveal, no other light).
+- **Letting go needs something to let go OF.** At a bloom he only stood beside, a child lifted his thumb to stop, and sleep happened to him. Now he holds a flower's stem over the
+  drop and the thumb is his grip: the choice is on the glass and in the picture. Every flower at a brink in 8-1 works so. (The lead's question, 3:14 PM: "a CHOICE he makes with
+  his thumb, seen as brave".)
+- **The start card's opening takes the first second.** The first flower waits 2.5 s, or nobody has seen the evening before it goes.
+- **A hole he has missed waits for him the next time,** on Normal too: a miss at the third hole costs 20 s of road.
+- **Petals in a level give its door a count.** 8-1 has no door, so its petals must be told to count without one.

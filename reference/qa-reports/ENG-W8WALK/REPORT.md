@@ -1,12 +1,12 @@
 # ENG-W8WALK: the sleepwalk, the end without a door, and the two skies (12-23)
 
-Built by DIRECT-59 on t-direct-59, game code at 996b0e2b3b2be95fdd0542ff65f4168b11603f4d. No level yet: a toy row, gray (`?fixture=walk`, and a page of
+Built by DIRECT-59 on t-direct-59, game code of the walk, the end and the skies at 996b0e2b3b2be95fdd0542ff65f4168b11603f4d, of beats 1 and 3 at 3378c0510eebf40741577d16c1c9b54dbd151fc5 (after it only the toy's petals went). No level yet: a toy row, gray (`?fixture=walk`, and a page of
 its own) and in World 8's paint (`?fixture=skies`). The lead has played the page and accepted the walk and the end. CHECKED = I ran it or looked at it.
 
 **Play it:** `python3 tools/testlink/build.py --toy walk`, serve `tools/testlink/dist-toy-walk/`. In paint: the dev server, `/?fixture=skies`.
 
 ## Worst first
-1. **No child has played it.** Whether one sees that a thumb hops him is open. My late hands miss 0.47 times a play on Normal (child), 0 on Easy; their
+1. **No child has played it.** Whether one sees that a thumb hops him is open. My late hands miss 0.41 times a play on Normal (child), at most twice, 0 on Easy; their
    habits are guesses.
 2. **The level bots cannot walk the road.** Their rule is written: `bots-rule.md`.
 3. **The slow phone is a slowed-down container,** a quarter of its speed, not a phone. It is good for comparing one frame with its neighbours, not for
@@ -41,6 +41,26 @@ holds before and after.
 | The bots' rule in ten lines | `bots-rule.md` |
 | Sideways the whole tree as he wakes | CHECKED, and upright too |
 
+## Beats 1 and 3: the first sleep, and the first letting go (3:15 to 3:40 PM)
+Pictures: `beat1-upright.jpg`, `beat3-upright.jpg`, `beats-sideways.jpg`. Play it: `build.py --toy first`, or `/?fixture=firstsky` in paint.
+
+**The lead asked:** the first time he lets go himself must be a choice he makes with his thumb, seen as brave.
+**What was wrong:** at a bloom he only stands beside, a child lifts his thumb to STOP, and sleep happens to him.
+**What it is now:** the flower stands at the brink. He runs out, catches its stem and hangs over the drop for as long as a thumb is on the glass; push on and it bends further. Lift the thumb, and the
+flower opens, lights close up under his feet, his hands open. A thumb back within 2 s and he has it again. The level opens with the same picture and nobody's thumb down.
+
+| Found by looking at the whole game | Cured |
+|---|---|
+| the start card was still opening as he fell asleep: nobody had seen the evening | the first flower waits 2.5 s |
+| "Flick up to hop up or over." came up at a gap that no jump crosses: wrong advice | that lesson is not taught at such a gap |
+| after a miss he looked away from the lights that lead him back | he looks back the way he has to go |
+| a miss at the third hole meant the same 20 s again | a hole he has missed waits for him the next time. **This changes the road round the tree too** |
+
+CHECKED: 11 of 11 tests, 17 of 17 planted faults red (`first-sleep.txt`; the first round caught 15: one planted fault showed a rule that did harm, it is out), the built page by real touches to the door
+both ways up, untouched at the start (over the first gap at 15 s) and with a thumb on it from the first second (18 s).
+**Not known:** whether a child lifts the thumb. That is the question to watch when somebody plays it.
+**Still rough:** his hands do not open finger by finger, his vine pictures stand in; the flower and the lights are my drawing.
+
 ## The engine lines for ENG-W6A to read, one commit each
 | Commit | What |
 |---|---|
@@ -48,6 +68,8 @@ holds before and after.
 | 78c0f854a33d25732e0d0204f080516b11a0e316 | a piece's line may be Pokey's |
 | 3a7379ea89637a61df221404416a727b49d08075 | a framed box may say where its foot stands upright |
 | 093a612fca677950d5e77d831c7de8ac97fe8b47 | the two skies (engine, scenery, backdrops, the card's wait) |
+| 54c825e1f56201a20873bd4adaf274235677111a | the gap lesson is not taught where a gap is crossed asleep |
+| in c72f0e0afc4b150b48d7d7d3363b289010062448 | he may be drawn holding something upright of a piece's own (`PlayerState.grips`, one line in heroSprite.ts). Cut out at the join |
 | in c163e23f772e92a35b1308e889b21994d26f6fdc | a piece may place him, and says he dreams. Not yet a commit of its own: I cut it out at the join |
 
 ## Checks
@@ -55,11 +77,11 @@ holds before and after.
 |---|---|
 | Own tests | 64 of 64: the walk 16, the skies 5, the bloom 43 |
 | Planted faults | 33 of 33 red (18 on the walk, `planted.txt`; 15 on the skies and the end, `planted-skies.txt`) |
-| The lock against 9c81fa891c | 816 of 816 builds, 102 of 102 stages unchanged, on 996b0e2b3b |
-| Hands | 600 of 600 plays to the top (`hand.txt`), run before the skies; the walk itself has not changed since |
+| The lock against 9c81fa891c | 816 of 816 builds, 102 of 102 stages unchanged, on 996b0e2b3b and again on 3378c0510e |
+| Hands | 600 of 600 plays to the top (`hand.txt`), run again with the missed hole that waits: the longest child's play 54 s, it was 69 |
 | The built page by real touches | to the end both ways up, Normal, one miss at the third hole, no page error; on 996b0e2b3b |
 | tsc, generality | PASS |
-| The whole test set | running as this is written; the result goes to the lead |
+| The whole test set | on 996b0e2b3b, still running as this is written (over 1,700 green). One red so far, `artUse.test.ts`: eight World 5 pieces nobody draws. It is as red on 9c81fa891c, before my work |
 | NOT RUN | drawcheck, paintcheck, clipcheck: no live level changed. They belong to the join |
 
 ## Learned
