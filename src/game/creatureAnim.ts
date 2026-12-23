@@ -109,7 +109,8 @@ export function packFrames(frames: Record<string, AnimFrame>, names: Iterable<st
   return { w: Math.ceil(w / 8) * 8, h: Math.ceil(h / 8) * 8, at };
 }
 
-export function makeCreatureAnim(url: string, frames: Record<string, AnimFrame>, seqs: Record<string, readonly string[]>, up: number): CreatureAnim {
+/** `key`: its name, for a sheet whose file is not a <name>-anim: without one the stages do not know of it, and it stays until the world changes */
+export function makeCreatureAnim(url: string, frames: Record<string, AnimFrame>, seqs: Record<string, readonly string[]>, up: number, key?: string): CreatureAnim {
   /** what the clips are drawn and baked from: the sheet, or the small picture of the frames kept (`pack`: where each is in it) */
   let img: Sheet | null = null;
   let pack: Map<string, { x: number; y: number }> | null = null;
@@ -277,7 +278,7 @@ export function makeCreatureAnim(url: string, frames: Record<string, AnimFrame>,
       return true;
     },
   };
-  const name = /([a-z0-9]+)-anim[^/]*$/.exec(url.split('?')[0])?.[1];
+  const name = key ?? /([a-z0-9]+)-anim[^/]*$/.exec(url.split('?')[0])?.[1];
   if (name) {
     ALL.set(name, anim);
     URLS.set(name, url);

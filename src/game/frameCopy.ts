@@ -18,8 +18,8 @@ const COPIES = new WeakMap<object, Map<string, HTMLCanvasElement>>();
 /** how many device px one world px covers here */
 export function devicePx(ctx: CanvasRenderingContext2D): number {
   if (typeof ctx.getTransform !== 'function') return 1;
-  const m = ctx.getTransform();
-  return Math.hypot(m.a, m.b) || 1;
+  const m = ctx.getTransform() as DOMMatrix | undefined; // (a recording canvas may answer nothing)
+  return (m && Math.hypot(m.a, m.b)) || 1;
 }
 
 /** the frame `f` of `img` to draw from, where one of its px covers `n` device px: a copy near that size, or the frame itself */

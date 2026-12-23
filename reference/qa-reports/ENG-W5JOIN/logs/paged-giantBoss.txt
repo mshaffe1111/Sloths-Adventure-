@@ -1,0 +1,329 @@
+TAP version 13
+# Subtest: the weak point is open only in the opening after a move, or while stunned
+ok 1 - the weak point is open only in the opening after a move, or while stunned
+  ---
+  duration_ms: 0.932145
+  type: 'test'
+  ...
+# Subtest: the weak point sits on the head side and follows the way the boss faces
+ok 2 - the weak point sits on the head side and follows the way the boss faces
+  ---
+  duration_ms: 0.174799
+  type: 'test'
+  ...
+# Subtest: the Drake is a giant whose head can be reached with a double jump from the floor
+ok 3 - the Drake is a giant whose head can be reached with a double jump from the floor
+  ---
+  duration_ms: 0.080338
+  type: 'test'
+  ...
+# Subtest: the Drake bar: one segment per hit, two hit points a hit, and it fits its arena
+ok 4 - the Drake bar: one segment per hit, two hit points a hit, and it fits its arena
+  ---
+  duration_ms: 274.637975
+  type: 'test'
+  ...
+# Subtest: every ledge of the Drake lair can be reached from the floor or from a ledge before it
+ok 5 - every ledge of the Drake lair can be reached from the floor or from a ledge before it
+  ---
+  duration_ms: 0.283345
+  type: 'test'
+  ...
+# Subtest: the lair floods at 35%: two warned lava strips that grow from the fences
+ok 6 - the lair floods at 35%: two warned lava strips that grow from the fences
+  ---
+  duration_ms: 0.755774
+  type: 'test'
+  ...
+# Subtest: a lava strip waits for its warning, then grows from the fence and stays
+ok 7 - a lava strip waits for its warning, then grows from the fence and stays
+  ---
+  duration_ms: 7.203007
+  type: 'test'
+  ...
+# Subtest: the entrance goes dark, opens eyes, reveals, roars once, then names the boss
+ok 8 - the entrance goes dark, opens eyes, reveals, roars once, then names the boss
+  ---
+  duration_ms: 0.36546
+  type: 'test'
+  ...
+# Subtest: a tea entrance (the Queen) is lit by the pour: she is shown and the dark lifts by half, the roar and the name as usual
+ok 9 - a tea entrance (the Queen) is lit by the pour: she is shown and the dark lifts by half, the roar and the name as usual
+  ---
+  duration_ms: 17.07395
+  type: 'test'
+  ...
+# Subtest: a boss name card fits the view, side margins kept: long names go on two lines upright, nothing runs edge to edge
+ok 10 - a boss name card fits the view, side margins kept: long names go on two lines upright, nothing runs edge to edge
+  ---
+  duration_ms: 0.891609
+  type: 'test'
+  ...
+# Subtest: the first meeting is long, a retry is short
+ok 11 - the first meeting is long, a retry is short
+  ---
+  duration_ms: 0.106943
+  type: 'test'
+  ...
+# Subtest: Venom Fang is the gentlest boss: one move to learn, six hits, two an opening
+ok 12 - Venom Fang is the gentlest boss: one move to learn, six hits, two an opening
+  ---
+  duration_ms: 109.409045
+  type: 'test'
+  ...
+# Subtest: his lunge sweeps the whole floor: standing anywhere on it is hit
+ok 13 - his lunge sweeps the whole floor: standing anywhere on it is hit
+  ---
+  duration_ms: 123.398725
+  type: 'test'
+  ...
+# Subtest: every way off the floor clears the lunge: the stump, the liana, the vine up the wall
+ok 14 - every way off the floor clears the lunge: the stump, the liana, the vine up the wall
+  ---
+  duration_ms: 1.596987
+  type: 'test'
+  ...
+# Subtest: the punch target is his dazed head on the floor, open only after the lunge
+ok 15 - the punch target is his dazed head on the floor, open only after the lunge
+  ---
+  duration_ms: 25.226559
+  type: 'test'
+  ...
+# Subtest: each phase adds one World 1 move: little snakes, then the stump cracks; a heart each time
+ok 16 - each phase adds one World 1 move: little snakes, then the stump cracks; a heart each time
+  ---
+  duration_ms: 0.283061
+  type: 'test'
+  ...
+# Subtest: every giant boss has its own layout
+ok 17 - every giant boss has its own layout
+  ---
+  duration_ms: 0.165764
+  type: 'test'
+  ...
+# Subtest: a lair that owns its scene is never drawn on top of the world backdrop
+ok 18 - a lair that owns its scene is never drawn on top of the world backdrop
+  ---
+  duration_ms: 0.094271
+  type: 'test'
+  ...
+# Subtest: Crocus Rex is a giant with a twelve-hit bar, a low weak point and his own lair
+ok 19 - Crocus Rex is a giant with a twelve-hit bar, a low weak point and his own lair
+  ---
+  duration_ms: 73.821098
+  type: 'test'
+  ...
+# Subtest: every ledge of the Mire can be reached, from the floor or from one before it, and one of them moves
+ok 20 - every ledge of the Mire can be reached, from the floor or from one before it, and one of them moves
+  ---
+  duration_ms: 0.346798
+  type: 'test'
+  ...
+# Subtest: the river floods at 35%: two warned strips with the flood look
+ok 21 - the river floods at 35%: two warned strips with the flood look
+  ---
+  duration_ms: 26.65691
+  type: 'test'
+  ...
+# Subtest: every giant lair owns its scene
+ok 22 - every giant lair owns its scene
+  ---
+  duration_ms: 0.139591
+  type: 'test'
+  ...
+# Subtest: the Shadow Prowler is a giant with a fourteen-hit bar, his own lair and room to run
+ok 23 - the Shadow Prowler is a giant with a fourteen-hit bar, his own lair and room to run
+  ---
+  duration_ms: 41.165102
+  type: 'test'
+  ...
+# Subtest: the Prowler is weak in a different place after each move, and every one can be reached
+ok 24 - the Prowler is weak in a different place after each move, and every one can be reached
+  ---
+  duration_ms: 0.428625
+  type: 'test'
+  ...
+# Subtest: the Prowler lair: every ledge can be reached, from the floor or one before it, and there is a rope
+ok 25 - the Prowler lair: every ledge can be reached, from the floor or one before it, and there is a rope
+  ---
+  duration_ms: 0.175057
+  type: 'test'
+  ...
+# Subtest: the moon pools sit inside the arena and are wide enough to stand in
+ok 26 - the moon pools sit inside the arena and are wide enough to stand in
+  ---
+  duration_ms: 0.09632
+  type: 'test'
+  ...
+# Subtest: a shadow step that comes out in a moon pool is caught and stunned; one in the dark is not
+ok 27 - a shadow step that comes out in a moon pool is caught and stunned; one in the dark is not
+  ---
+  duration_ms: 0.234354
+  type: 'test'
+  ...
+# Subtest: the glowcaps go dark at 35%, and only then
+ok 28 - the glowcaps go dark at 35%, and only then
+  ---
+  duration_ms: 0.11921
+  type: 'test'
+  ...
+# Subtest: the Sky Sovereign is a giant with a sixteen-hit bar, her own lair and room to fly
+ok 29 - the Sky Sovereign is a giant with a sixteen-hit bar, her own lair and room to fly
+  ---
+  duration_ms: 76.994
+  type: 'test'
+  ...
+# Subtest: the Sovereign is weak somewhere different after each move, and each spot can be reached
+ok 30 - the Sovereign is weak somewhere different after each move, and each spot can be reached
+  ---
+  duration_ms: 0.366308
+  type: 'test'
+  ...
+# Subtest: the Aerie: every ledge and rock top can be reached, there is a rope, and the storm breaks at the last phase only
+ok 31 - the Aerie: every ledge and rock top can be reached, there is a rope, and the storm breaks at the last phase only
+  ---
+  duration_ms: 0.342994
+  type: 'test'
+  ...
+# Subtest: the Tarantula Queen is a giant with an eighteen-hit bar, her own lair and room to move
+ok 32 - the Tarantula Queen is a giant with an eighteen-hit bar, her own lair and room to move
+  ---
+  duration_ms: 1.810513
+  type: 'test'
+  ...
+# Subtest: the Queen is weak somewhere different after each move, and every spot can be reached
+ok 33 - the Queen is weak somewhere different after each move, and every spot can be reached
+  ---
+  duration_ms: 0.312071
+  type: 'test'
+  ...
+# Subtest: the Silk Hollow: every ledge can be reached, there is a rope, and the brood hatches at the last phase only
+ok 34 - the Silk Hollow: every ledge can be reached, there is a rope, and the brood hatches at the last phase only
+  ---
+  duration_ms: 0.225991
+  type: 'test'
+  ...
+# Subtest: the Queen only starts her phase-gated moves when she has the health for them
+ok 35 - the Queen only starts her phase-gated moves when she has the health for them
+  ---
+  duration_ms: 0.09159
+  type: 'test'
+  ...
+# Subtest: the Marsh Reaver is a giant with a twenty-hit bar, his own lair and room to move
+ok 36 - the Marsh Reaver is a giant with a twenty-hit bar, his own lair and room to move
+  ---
+  duration_ms: 52.811765
+  type: 'test'
+  ...
+# Subtest: the Reaver is weak somewhere different after each move, and every spot can be reached
+ok 37 - the Reaver is weak somewhere different after each move, and every spot can be reached
+  ---
+  duration_ms: 0.248841
+  type: 'test'
+  ...
+# Subtest: the Blackwater Roost: every ledge can be reached, there is a rope, and the raiders come at the last phase only
+ok 38 - the Blackwater Roost: every ledge can be reached, there is a rope, and the raiders come at the last phase only
+  ---
+  duration_ms: 0.273055
+  type: 'test'
+  ...
+# Subtest: the Reaver sweeps low, swipes high and only uses the phase-gated moves when he has the health for them
+ok 39 - the Reaver sweeps low, swipes high and only uses the phase-gated moves when he has the health for them
+  ---
+  duration_ms: 0.234989
+  type: 'test'
+  ...
+# Subtest: the Stone Idol Golem is a giant with a twenty-two-hit bar, his own lair and room to move
+ok 40 - the Stone Idol Golem is a giant with a twenty-two-hit bar, his own lair and room to move
+  ---
+  duration_ms: 2.025679
+  type: 'test'
+  ...
+# Subtest: the Golem is weak somewhere different after each move, and every spot can be reached
+ok 41 - the Golem is weak somewhere different after each move, and every spot can be reached
+  ---
+  duration_ms: 0.345465
+  type: 'test'
+  ...
+# Subtest: the Idol Sanctum: every ledge can be reached, there is a vine, and the ceiling cracks only at the last phase
+ok 42 - the Idol Sanctum: every ledge can be reached, there is a vine, and the ceiling cracks only at the last phase
+  ---
+  duration_ms: 0.283936
+  type: 'test'
+  ...
+# Subtest: the Golem hammers ahead of himself, spins low and only uses the phase-gated moves when he has the health for them
+ok 43 - the Golem hammers ahead of himself, spins low and only uses the phase-gated moves when he has the health for them
+  ---
+  duration_ms: 0.752258
+  type: 'test'
+  ...
+# Subtest: the Night-Wing Monarch is a giant with a twenty-three-hit bar, her own lair and room to move
+ok 44 - the Night-Wing Monarch is a giant with a twenty-three-hit bar, her own lair and room to move
+  ---
+  duration_ms: 19.272684
+  type: 'test'
+  ...
+# Subtest: the Monarch is weak somewhere different after each move, and every spot can be reached
+ok 45 - the Monarch is weak somewhere different after each move, and every spot can be reached
+  ---
+  duration_ms: 0.37487
+  type: 'test'
+  ...
+# Subtest: the Karst Roost: every ledge can be reached, there is a root rope, and the roost sheds four bats at the last phase only
+ok 46 - the Karst Roost: every ledge can be reached, there is a root rope, and the roost sheds four bats at the last phase only
+  ---
+  duration_ms: 0.263796
+  type: 'test'
+  ...
+# Subtest: the Monarch gates her moves by phase, and the wing buffet grounds her
+ok 47 - the Monarch gates her moves by phase, and the wing buffet grounds her
+  ---
+  duration_ms: 0.239973
+  type: 'test'
+  ...
+# Subtest: the echo rings alternate low and high, and the bat flock is three low bats then three high
+ok 48 - the echo rings alternate low and high, and the bat flock is three low bats then three high
+  ---
+  duration_ms: 0.407865
+  type: 'test'
+  ...
+# Subtest: General Iron-Claw is a giant with a twenty-six-hit bar, his own lair and room to move
+ok 49 - General Iron-Claw is a giant with a twenty-six-hit bar, his own lair and room to move
+  ---
+  duration_ms: 10.440896
+  type: 'test'
+  ...
+# Subtest: the General is weak somewhere different after each move, and every spot can be reached
+ok 50 - the General is weak somewhere different after each move, and every spot can be reached
+  ---
+  duration_ms: 2.833493
+  type: 'test'
+  ...
+# Subtest: the War Camp: every ledge can be reached, there is a chain, and the palisade burns at the last phase only
+ok 51 - the War Camp: every ledge can be reached, there is a chain, and the palisade burns at the last phase only
+  ---
+  duration_ms: 0.417408
+  type: 'test'
+  ...
+# Subtest: the General gates his moves by phase, and the quake stride and the claw combo have their beats
+ok 52 - the General gates his moves by phase, and the quake stride and the claw combo have their beats
+  ---
+  duration_ms: 0.322333
+  type: 'test'
+  ...
+# Subtest: the warlord slam: a column at the mark and four more either side of it, and a shock each way
+ok 53 - the warlord slam: a column at the mark and four more either side of it, and a shock each way
+  ---
+  duration_ms: 0.2595
+  type: 'test'
+  ...
+1..53
+# tests 53
+# suites 0
+# pass 53
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3702.306213
+EXIT 0 (4 s)

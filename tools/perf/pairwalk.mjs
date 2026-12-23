@@ -1,5 +1,5 @@
 /**
- * THE PAIR WALK (REL-52, 12-22): what a frame costs, several builds and stages in one browser, stepped by hand IN TURNS (blocks of 12 frames,
+ * THE PAIR WALK (REL-52, 12-22): what a frame costs, several builds and stages side by side, stepped by hand IN TURNS (blocks of 12 frames,
  * the order turned each block), so the machine's drift falls on all of them alike.
  *   node tools/perf/pairwalk.mjs <out.json> <upright|sideways> <throttle> <max frames> <name=port:stage> ...
  * REL-52's own runs, a dev server for each build (5302 live main, 5301 the candidate), nothing else on the machine but the other way up:
@@ -9,6 +9,9 @@
  * stage taller than it is wide is walked ledge to ledge, upward.) On a turning tower he moves along the ledges, so it turns nearly all the time.
  * A FRAME: the engine's own update and render, closed by a 1 px readback so the drawing it queued is paid for inside it. Quality is held at 0 on
  * every side before every frame, the drawn size is kept with every frame, and sides drawn at different sizes are REFUSED (exit 3).
+ * EACH SIDE HAS ITS OWN BROWSER (REL-51, 12-22). In one browser the sides share one store of unpacked pictures (512 MB in all): three games
+ * overfilled it, Chrome dropped sheets and unpacked them again in the frame that drew them, and 5-1 showed 100 to 206 ms frames at the same
+ * places every walk (Flicker's sheet at x 24,526) that no walk with one page open has. A phone plays one page.
  * A software renderer: read one side against another, never the ms alone. Compare a stage twice with itself to tell its own slow frames (the
  * same place both times) from the machine's.
  */
@@ -16,8 +19,9 @@ import fs from 'node:fs';
 import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const [out, how, thr, max, ...who] = process.argv.slice(2), BLOCK = 12, sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const b = await chromium.launch();
+const browsers = [];
 const pages = await Promise.all(who.map(async (w) => {
+  const b = await chromium.launch(); browsers.push(b);
   const [name, at] = w.split('='), [port, id] = at.split(':');
   const ctx = await b.newContext({ viewport: how === 'upright' ? { width: 390, height: 844 } : { width: 844, height: 390 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
   await ctx.route(/script\.google\.com/, (r) => r.abort());
@@ -63,4 +67,4 @@ if (new Set(sizes.flat()).size !== 1) { console.log(`${how} REFUSED: drawn at di
 const S = pages.map((q) => { const m = q.r.map((x) => x[0]); return { name: q.name, id: q.id, n: m.length, p50: at(m, 0.5), p95: at(m, 0.95), max: Math.max(...m), over33: m.filter((v) => v > 33.4).length, over50: m.filter((v) => v > 50).length, over85: q.r.map((x, i) => [i, ...x]).filter((x) => x[1] > 85) }; });
 for (const s of S) console.log(`${how} ${s.name} ${s.id} x${thr}: middle ${s.p50} p95 ${s.p95} worst ${s.max} ms (${s.n} frames, every one drawn at ${sizes[0].join(' ')}) | over 33.4: ${s.over33} | over 50: ${s.over50} | over 85: ${s.over85.length}${s.over85.length ? ' at ' + s.over85.slice(0, 8).map((x) => `x${x[3]},y${x[4]} ${x[1]}`).join('; ') : ''} | to ${S[0].name}: ${(s.p50 / S[0].p50).toFixed(3)}x middle, ${(s.p95 / S[0].p95).toFixed(3)}x p95`);
 fs.writeFileSync(out, JSON.stringify(pages.map((q) => ({ name: q.name, id: q.id, how, thr, info: q.info, r: q.r }))));
-await b.close();
+for (const b of browsers) await b.close();

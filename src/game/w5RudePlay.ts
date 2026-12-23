@@ -5,6 +5,7 @@
  * Everything a row remembers is its one state (newX), on its own clock, so restartRoom puts any row back to a fresh start in one call and lets
  * go of him: out from under a cloth, awake.
  */
+import { BUTLER_BOX, butlerBox, type DangerBox } from './w5Kit.ts';
 import type { Collectible, InputState, Platform, PlayerState as Player } from './types.ts';
 import type { W5Host } from './w5Play.ts';
 import { isStill } from './patience.ts';
@@ -366,6 +367,18 @@ export class RudePlay {
       const q = boughSpan(b);
       if (q.x1 > view.x0 && q.x0 < view.x1) out.push({ x0: q.x0, y0: b.perch - 112, x1: q.x1, y1: b.y + 6 });
     }
+  }
+
+  /** what is live now and must be seen (W5Play.guideDangers): each pouring butler where he stands on his bough, what he pours from its tip to where it
+   *  falls, and a cup held out */
+  dangers(out: DangerBox[]): void {
+    (this.w.pourers ?? []).forEach((b, i) => {
+      const s = this.pourers[i], far = s.x + b.side * (POUR.spoutOut + BUTLER_BOX.half);
+      out.push({ x0: Math.min(s.x, far), x1: Math.max(s.x, far), y0: b.perch - BUTLER_BOX.up, y1: b.perch - BUTLER_BOX.foot });
+      // (over a rail he pours at one place, whoever comes: that stays clear from the start, so no card has to move as he tips)
+      if (b.rail || s.phase === 'tip' || s.phase === 'pour') out.push({ x0: s.x - POUR.half - 6, x1: s.x + POUR.half + 6, y0: b.perch - POUR.spoutUp, y1: b.rail ? this.underPour(b, s.x, this.player) : b.y });
+    });
+    (this.w.cuppers ?? []).forEach((b, i) => { if (this.cuppers[i].phase === 'offer') out.push(butlerBox(b)); });
   }
 
   // ───────────────────────────── drawing ─────────────────────────────

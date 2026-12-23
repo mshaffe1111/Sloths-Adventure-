@@ -76,16 +76,34 @@ test("the design's order: the rim's chair, the first breath over solid ground, t
     const M = MARKS_58[s], B = M.beats;
     assert.deepEqual(Object.keys(B), ['1', '2', '3', '4', '5', '6', '7', '8', '9']);
     assert.ok(all(s, 'chairs').length === 1 && all(s, 'chairs')[0].x1 < 700, `${s}: one chair, at the rim`);
-    assert.deepEqual([2, 3, 4, 5, 7].map((n) => breathing(s).filter((m) => inBeat(s, n)(m.steps[0].x)).length), [1, 2, 3, 2, 6], `${s}: the flowers a beat`);
+    assert.deepEqual([2, 3, 4, 5, 7].map((n) => breathing(s).filter((m) => inBeat(s, n)(m.steps[0].x)).length), [1, 2, 3, 6, 9], `${s}: the flowers a beat`);
     assert.deepEqual(all(s, 'moons').filter((m) => m.dark).map((m) => inBeat(s, 6)(m.x)), [true]);
     assert.deepEqual(all(s, 'moons').filter((m) => m.follow).map((m) => [m.x, m.steps.length]), [[M.flower, 18]]);
     assert.deepEqual(all(s, 'carvings').map((c) => [c.x, c.warn]), [[M.carving, 'look']]);
-    assert.deepEqual(all(s, 'pads').map((p) => p.at.length), [4, 5]);
+    assert.deepEqual(all(s, 'pads').map((p) => p.at.length), [5]);
     // (the lowest ground he must stand on is the dark flower's)
     const low = Math.max(...all(s, 'floors').filter((q) => !q.thin && inBeat(s, 6)(q.x0)).map((q) => q.y));
     assert.equal(all(s, 'moons').find((m) => m.dark)!.floor, low);
     const st = generateStage(cfg(), s) as unknown as { enemies: unknown[]; zones?: unknown[] };
     assert.ok(!st.enemies.length && !(st.zones ?? []).length, `${s}: nothing on it hurts but a fall`);
+  }
+});
+
+/** "the hardest place of 5-8, asked for by Matt's order of 12-22 that levels get harder; the lead, 12-22": the least share of a breath he may set off in */
+const HARDEST = 0.2;
+test("THE WAVE: the hardest place, late, a flag at its foot and one on its far bank: six steps on Normal there in the light alone with no rest between, each flower opening after the last; he may set off in a fifth of a breath or more, and in no more than a third; Easy may stop on every other step", () => {
+  for (const s of SETTINGS) {
+    const M = MARKS_58[s], rows = breathing(s).filter((m) => m.onward), st = rows.flatMap((m) => m.steps.map((q) => ({ q, phase: m.phase ?? 0 })));
+    assert.equal(st.map((o) => (o.q.only ?? 'both')[0]).join(''), s === 'normal' ? 'llllll' : 'lblblb', s);
+    assert.ok(M.crux / L(s).exit.x > 0.7, `${s}: ${(M.crux / L(s).exit.x * 100).toFixed(0)}% through`);
+    const flags = all(s, 'flags').map((f) => f.x), foot = Math.max(...flags.filter((x) => x < M.crux)), far = Math.min(...flags.filter((x) => x > M.crux));
+    assert.ok(M.crux - foot < 300 && far - st[st.length - 1].q.x < 440, `${s}: flags at ${foot} and ${far}`);
+    // (each opens after the one before it: the next one opening is his cue)
+    const opens = rows.map((m) => { for (let t = 0; t < breathOf(s); t += 0.01) if (!breathAt(t - 0.01, m.phase ?? 0, s).petal && breathAt(t, m.phase ?? 0, s).petal) return t; return NaN; });
+    for (let i = 1; i < opens.length; i++) { const d = (opens[i] - opens[i - 1] + breathOf(s)) % breathOf(s); assert.ok(d > 1 && d < 1.6, `${s}: flower ${i + 1} opens ${d.toFixed(2)} s after the one before it`); }
+    if (s === 'easy') continue;
+    const laid = layMoons(rows, [], ((i) => () => i++)(1), s), share = crossShare(laid.flatMap((m) => m.steps.map((q) => ({ st: q, phase: m.phase }))), s);
+    assert.ok(share >= HARDEST && share <= 1 / 3, `${(share * 100).toFixed(0)}% of a breath`);
   }
 });
 

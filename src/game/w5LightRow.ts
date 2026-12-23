@@ -49,6 +49,7 @@ export const LIGHT_STEM: Record<LightMood, string> = {
  * stop's `x` is how far he has CLIMBED over the spawn's floor (px), and everything else of the row is the same. Climbing, no tree passes
  * him where one forest could end and the next begin, so all its moods stand in ONE forest: the twilight set and the night set are the same
  * trees painted twice (w5night is graded from w5twi1), and one passes into the other with no ghost of a second tree. Only the moods here.
+ * Behind them are the same hills painted twice, under an open sky (w5high1, w5high2: tools/art/w5/highfar.py, paintedBackdrops.ts TREES_OF).
  */
 export type LightBy = 'height';
 export const RISE = {
@@ -60,7 +61,7 @@ export const RISE = {
   ahead: 300,
   /** seconds in the air before his height counts again (longer than any leap) */
   aloft: 1.2,
-  stems: { dusk: 'w5twi1', evening: 'w5twi1', moon: 'w5night' } as Partial<Record<LightMood, string>>,
+  stems: { dusk: 'w5high1', evening: 'w5high1', moon: 'w5high2' } as Partial<Record<LightMood, string>>,
 } as const;
 /** the painted set a mood stands in on such a level, or any other */
 export const lightStem = (mood: LightMood, by?: LightBy): string => (by ? RISE.stems[mood] ?? LIGHT_STEM[mood] : LIGHT_STEM[mood]);

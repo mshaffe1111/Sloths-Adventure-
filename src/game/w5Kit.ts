@@ -707,7 +707,19 @@ export function recordCake(stageId: string, store: CakeStore = cakeStore()): Cak
   return next;
 }
 
-export const anyCakeEaten = (store: CakeStore = cakeStore()): boolean => loadCakes(store).eaten > 0;
+/** a stage of World 5 cleared with nothing sniffed or sipped: it is off the record again (the count of all he ever ate stays) */
+export function forgetCakes(stageId: string, store: CakeStore = cakeStore()): void {
+  const r = loadCakes(store);
+  if (!r.stages.includes(stageId)) return;
+  try {
+    store?.setItem(CAKE_KEY, JSON.stringify({ ...r, stages: r.stages.filter((s) => s !== stageId) }));
+  } catch {
+    /* storage blocked: the record stays as it was */
+  }
+}
+
+/** is a stage of World 5 still on the record: a treat taken on it, and not yet cleared since without one */
+export const anyCakeEaten = (store: CakeStore = cakeStore()): boolean => loadCakes(store).stages.length > 0;
 
 /** the Queen's line about the cake (storyBosses.ts, World 5's guardian): true only if no cake was eaten in all of World 5 */
 export function queenCakeLine(eaten: boolean): string {
@@ -745,6 +757,17 @@ export const butlerFaces = (w5: Pick<W5Extras, 'butlers' | 'rude'>): Array<{ x: 
 ];
 /** a pouring butler's face, on his bough beside his spout (at `px`, its x): he walks it as he follows Pokey */
 export const pourerFace = (b: { perch: number; side: -1 | 1 }, px: number): { x: number; y: number } => ({ x: px + b.side * POUR.spoutOut, y: b.perch - BUTLER.face });
+
+/** a box round something live that a speech card may not lie on (world px; W5Play.guideDangers) */
+export interface DangerBox { x0: number; x1: number; y0: number; y1: number }
+/** a butler in his: half his width, his head over his feet, and his shoes left out (px). His own card stands right over his head or right under his
+ *  bough (dotGuidePerch.ts placeSpeaker), and the air kept round the box (WANT_CLEAR) covers his hair and his shoes */
+export const BUTLER_BOX = { half: 40, up: 92, foot: 12 } as const;
+/** one who stands on a floor and holds something out, his hand with it */
+export const butlerBox = (b: { x: number; y: number; dir: -1 | 1 }): DangerBox => {
+  const hand = b.x + b.dir * (BUTLER.trayOut + 18), back = b.x - b.dir * BUTLER_BOX.half;
+  return { x0: Math.min(hand, back), x1: Math.max(hand, back), y0: b.y - BUTLER_BOX.up, y1: b.y - BUTLER_BOX.foot };
+};
 
 export type ButlerPhase = 'idle' | 'offer' | 'knocked' | 'refill';
 export interface ButlerState {
