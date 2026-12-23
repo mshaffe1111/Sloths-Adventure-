@@ -7,9 +7,18 @@ Then 12 plays without pictures (child 5, kid 4, adult 3). "f" is the frame (30 a
 - **Bored:** the first line of rafts (f3981 to f4701, x 10,230 to 10,960): twenty-four seconds for 730 px of creep, stop, creep, stop. The crux (f5511 to f6321, x 13,280 to 14,430) is the same picture again, the same otters on the same posts, for 27 seconds more.
 - **ONE CHANGE:** make the first line three rafts, not five. Keep in it the one thing that is new there, the spear taking the front basket; in my stills of that line I saw its rings and never the spear. Then the crux is the first LONG line, not the second.
 
-## Every play loses a heart at one spot
-**12 of 12 Normal plays, at x 12,481, y 1,530 to 1,630** (Easy: 0 of 2). For the adult and the kid it is the only heart in the level. Traced on one adult play: he leaps out of the second basket of "one breath", LANDS SAFELY on the second root (x 12,515), finds no basket there, turns round and walks back off its left edge into the gray, all in 0.4 s.
-The level means that empty root as a surprise ("out in the open, over it and gone"). So it is either the bots' own rule, run back to a basket, or what a frightened child does too. I cannot tell which from here. Until it is known, take one heart off every count of 6-5. A little more root on the left, or the next basket in sight from there, would forgive the turn.
+## Every play loses a heart at one spot, and it is the bots, not the level
+**12 of 12 Normal plays (seeds 1 to 4, child, kid, adult), at x 12,481, y 1,530 to 1,630.** He leaps out of the second basket of "one breath", LANDS SAFELY on the second root (x 12,519), turns and runs back off its left edge into the gray.
+Nothing pushes him: no otter has caught him, the look is "free". It is the bots' rule in `tools/inspect/basketSkill.ts` (the line that begins `if (near && !near.left`): with no basket on, go to the nearest one, up to 200 px BEHIND him too. The basket he has just left counts as "left" only until he is a little way off; then it is wanted again, 156 px back across the gap.
+Control, in my scratch copy only (200 changed to 60, nothing kept): that heart is gone in all 12.
+
+| Normal, seeds 1 to 4 | hearts lost, as it is | hearts lost, control |
+|---|---|---|
+| child | 2, 3, 2, 2 | 1, 1, 1, 0 |
+| kid | 1, 1, 1, 1 | 0, 1, 1, 0 |
+| adult | 1, 1, 1, 1 | 0, 0, 0, 0 |
+
+So the level needs no change there, and its counts are about one heart too hard until the rule is mended. The mend is the basket engine line's to choose; mine was only a test.
 
 ## Do two of them feel the same?
 No: the basket is this level's own. The four hops between (rings in the gap, stilts over gray) are 6-1's, but short, and a rest from the basket.
