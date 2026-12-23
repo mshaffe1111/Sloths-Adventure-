@@ -17,7 +17,7 @@ import { recorder } from '../../game/playRecorder.ts';
 import { cardTrail } from '../../game/dotCardHit.ts';
 import { helpGuideLine, helpLadderOn, helpLineOnScreen, isHelpLine, pushHelpLine } from '../../game/helpLadder.ts';
 import { dotAwayFromGuide, emptyGuideView, offScreen, toScreenX, toScreenY, viewNow, type GuidePlatform, type GuideView, type GuideW5 } from '../../game/dotGuideView.ts';
-import { SPEAKER_KIND, SPEAKER_TAB, speakerOn, type SayWho } from '../../game/speaker.ts';
+import { helpVoice, SPEAKER_KIND, SPEAKER_TAB, speakerOn, type SayWho } from '../../game/speaker.ts';
 import { viewMid } from '../../game/heroPoint.ts';
 import { hiddenFindX, thingBehind } from '../../game/dotBehind.ts';
 import {
@@ -434,7 +434,8 @@ export class GuideRun {
   }
 
   sayHelp(h: StruggleHelp, topic: TopicId | undefined): void {
-    this.say({ key: h.key, text: h.text, kind: 'struggle', who: this.dot ? 'Dot' : 'Pokey', topic: topic ?? (h.kind === 'kicks' ? 'controls' : undefined), source: 'struggle' });
+    const v = helpVoice(h.text, this.dot, !!speakerOn('Flicker', this.view.w5, this.view.px, viewNow(this.view)));
+    this.say({ key: h.key, text: v.text, kind: 'struggle', who: v.who, topic: topic ?? (h.kind === 'kicks' ? 'controls' : undefined), source: 'struggle' });
   }
 
   /**
