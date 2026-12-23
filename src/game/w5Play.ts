@@ -957,13 +957,14 @@ export class W5Play {
    * one that comes under a card moves it (dotGuidePerch.ts cardOnWant). keepOuts are marks on the page a card is only placed by: a butler who walked in
    * under a card already up was hidden as he poured (DIRECT-56, 12-22). World 5's pieces, gone through once:
    *   in:  the pouring butlers and their tea, a cup held out (w5RudePlay.ts), the chairs that hop (w5ChairsPlay.ts), a trolley rolling or with its seat
-   *        out
+   *        out; a moonflower's head and its steps, near him: they cost him nothing, but its opening is what he goes by (w5Moon.ts guideLive)
    *   not: the animals (v.enemies); cards and carvings (they stand still: keepOuts); a trolley on a rail (his own
-   *        ride); the soft beds and seats that never move; the feast, the web, the moonflowers, the posts and the steam that lifts (they cost him nothing)
+   *        ride); the soft beds and seats that never move; the feast, the web, the posts and the steam that lifts (they cost him nothing)
    */
-  guideDangers(out: DangerBox[]): void {
+  guideDangers(out: DangerBox[], him: { x: number; y: number }): void {
     this.rude?.dangers(out);
     this.chairs?.dangers(out);
+    this.moon?.guideLive(him, out);
     (this.w5.trolleys ?? []).forEach((tr, i) => {
       const s = this.trolleySt[i];
       if (tr.rail || s.phase === 'home') return;

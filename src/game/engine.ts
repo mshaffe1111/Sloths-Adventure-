@@ -9022,6 +9022,7 @@ export class GameEngine {
     out.fernHelp = this.fernHelp;
     out.w5 = this.w5?.guideThings ?? NO_W5_THINGS;
     out.roomDoor = !!this.w5?.rooms?.atDoor(p);
+    out.door = this.exitTotemReached ? this.currentStage.exitTotemX : undefined;
     out.room = this.w5?.rooms?.here;
     // (the want kit's boxes her card keeps clear of: each wanting animal and the answer she points at, wantArt.ts wantKeepOuts)
     const wantsOut = this.wants ? wantKeepOuts(this.wants, this.gameTime, this.guideWants) : NO_W5_THINGS;
@@ -9041,7 +9042,7 @@ export class GameEngine {
     } else out.wants = wantsOut;
     // (World 5's butlers, their tea, the chairs that hop: what is live never stands under a card, w5Play.ts guideDangers)
     this.guideDangers.length = 0;
-    this.w5?.guideDangers(this.guideDangers);
+    this.w5?.guideDangers(this.guideDangers, p);
     out.dangers = this.guideDangers;
     // (a story panel holding play: her tips wait, and a card up steps aside until it closes: DotGuide.tsx; job 15)
     out.storyPanel = !!this.panelHolding || !!this.w5?.quiet; // (ENG-W5H: and while he walks on behind the great flower's light)
