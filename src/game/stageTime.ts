@@ -68,6 +68,7 @@ export const TIME = {
    * player's speed as climbs are: the look from its door, and its own clock (a tune's leaves opening in turn, a flower breathing, a pour to let by).
    * MEASURED, never more than the bots take: the grown-up's quickest run of 5-9 (castBots, Normal, seeds 1-4: 129.6, 130.1, 136.9, 163.3 s) less the 91.3 s of
    * its route's steps, over its 13 rooms = 2.94, taken down to 2.9
+   * ONE level's number: 5-9 is the only level of rooms. The next one is measured too, and the smaller of the two stands here
    */
   roomSec: 2.9,
   /** the tree climb moves the hero this many px per second (engine.ts) */
