@@ -81,6 +81,7 @@ import { CATCH_TOY, catchToyLayout, LEAN_TOY, leanToyLayout } from './direct/lea
 import { BRINK_TOY, brinkToyLayout } from './direct/brinkHarness.ts'; // ENG-W6HERD
 import { DIG_TOY, digToyLayout } from './direct/digHarness.ts'; // ENG-W7DIG
 import { GOLEM_TOY, golemToyLayout } from './direct/golemHarness.ts';
+import { GOLEM_RING_TOY, golemRingLayout } from './direct/golemRingHarness.ts'; // (DIRECT-65)
 import { SENTRY_TOY, sentryToyLayout } from './direct/sentryHarness.ts'; // ENG-W7SENTRY
 import { HEAD_TOY, headToyLayout } from './direct/headHarness.ts'; // ENG-W7HEAD
 import { ALONG_TOY, alongToyLayout } from './direct/alongHarness.ts'; // ENG-W7SENTRY
@@ -544,6 +545,7 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   fists: { id: FIST_TOY, layout: (s) => fistToyLayout(s), from: '7-1', cfg: { asides: false } }, // (ENG-W6LEAF)
   // (ENG-W7DIG: the giant whose hand does what he did)
   golem: { id: GOLEM_TOY, layout: golemToyLayout, from: '7-1', cfg: { asides: false } },
+  golemring: { id: GOLEM_RING_TOY, layout: golemRingLayout, from: '7-1', cfg: { asides: false } }, // (DIRECT-65: the minute, and ring one)
   head: { id: HEAD_TOY, layout: headToyLayout, from: '7-1', cfg: { asides: false } },
   sentry: { id: SENTRY_TOY, layout: sentryToyLayout, from: '7-1', cfg: { asides: false } },
   along: { id: ALONG_TOY, layout: alongToyLayout, from: '7-1', cfg: { asides: false } },

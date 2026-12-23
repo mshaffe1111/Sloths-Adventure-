@@ -1,0 +1,93 @@
+/**
+ * golemFight — HE FINISHES WHAT I BEGAN (7-10, the Golem; reference/design/v2/w7-10-minutes.md; DIRECT-65): the rune in the wall that only the giant can break, on top of the hand that does
+ * what Pokey did a breath later (copyHand.ts). First a game that hurts nobody; then ring one: knock on it, and be gone. Pure of drawing and of the engine (pieces/golemPiece.ts does both).
+ *   THE GAME: nothing can be lost. The rune wakes when two things he did have come back, whatever they were; the first knock on it that comes back cracks it, and the game is over.
+ *   RING ONE: each knock that comes back sends a wave along the floor, away from the rune. The first of all only rolls him over (the lead, 12-23, 6:20 PM: nothing new costs a heart the first
+ *   time). The next one goes by under the slab, and takes the slab with it; so the one after has to be hopped, and that hop comes back too. The last knock of the ring sends none.
+ */
+export const RUNE = {
+  /** it wakes when so many of his deeds have come back */
+  wakes: 2,
+  /** the knocks it takes, after the one that ended the game */
+  knocks: { normal: 3, easy: 2 },
+  /** he knocks on it from no farther than this off its wall, facing it (px) */
+  reach: 74,
+  /** the wave: how high, how wide to each side, how fast (px, px/s) */
+  wave: { h: 22, half: 18, v: { normal: 230, easy: 190 } },
+  /** hit twice running in one place, the third time he stops short for nothing */
+  mercy: 2, same: 60,
+  /** the ring falls so long (s) */
+  falls: 1.1,
+} as const;
+export interface FightRow { /** the wall the rune is in: -1 the left one, 1 the right one */ side: -1 | 1; /** its middle over the floor (px) */ high: number; /** the slab, of the beat's own floors: its two ends */ slab: { x0: number; x1: number } }
+export type FightPart = 'game' | 'one' | 'broken';
+export interface Wave { x: number; d: 1 | -1; v: number; /** it only rolls him over */ free: boolean; /** it takes the slab as it goes by */ takes: boolean; had: boolean }
+export type FightEvent = { what: 'wakes' | 'crack' | 'slab' | 'over' | 'mercy' } | { what: 'hurt'; x: number; free: boolean; by: 'hand' | 'wave' };
+export interface Landed { k: 'hop' | 'punch'; x: number; f: 1 | -1; hit: boolean; /** when he did it, and when it came back (s) */ did: number; at: number }
+
+export class GolemFight {
+  part: FightPart = 'game';
+  awake = false;
+  cracks = 0;
+  /** since the ring broke (s) */
+  over = 0;
+  slab: 'whole' | 'cracked' | 'gone' = 'whole';
+  waves: Wave[] = [];
+  /** hearts can be lost from now: the first wave has gone by */
+  hearts = false;
+  private copied = 0;
+  private last = { x: NaN, n: 0 };
+  /** when a fist last came down on the rune (s) */
+  private fist = -Infinity;
+  readonly count = { hearts: 0, free: 0, knocks: 0 };
+  readonly wall: number;
+  constructor(readonly row: FightRow, readonly room: { x0: number; x1: number }, readonly easy: boolean) { this.wall = row.side < 0 ? room.x0 : room.x1; }
+  get need() { return RUNE.knocks[this.easy ? 'easy' : 'normal']; }
+  /** is a knock at x, facing f, one on the rune */
+  onRune(x: number, f: 1 | -1) { return f === this.row.side && Math.abs(x - this.wall) <= RUNE.reach; }
+
+  /** one step: what of the hand has just landed, and where Pokey is (`feet`: over the floor, px; `safe`: nothing can touch him now) */
+  step(dt: number, landed: readonly Landed[], him: { x: number; feet: number; safe: boolean }): FightEvent[] {
+    const out: FightEvent[] = [];
+    if (this.part === 'broken') { this.over += dt; return out; }
+    for (const q of landed) this.lands(q, out);
+    const { h, half } = RUNE.wave, S = this.row.slab;
+    for (const w of this.waves) {
+      w.x += w.d * w.v * dt;
+      if (!w.had && !him.safe && him.feet < h && Math.abs(him.x - w.x) < half + 6) { w.had = true; this.hurts(him.x, w.free, 'wave', out); }
+      if (w.takes && this.slab === 'cracked' && (w.d > 0 ? w.x > S.x1 + half : w.x < S.x0 - half)) { this.slab = 'gone'; out.push({ what: 'slab' }); }
+    }
+    const was = this.waves.length;
+    this.waves = this.waves.filter((w) => w.x > this.room.x0 - half && w.x < this.room.x1 + half);
+    if (this.part === 'one' && was && !this.waves.length) this.hearts = true;
+    return out;
+  }
+  private lands(q: Landed, out: FightEvent[]) {
+    this.copied++;
+    // (ONE KNOCK AT A TIME: one he made while another was still on its way does not count, or the first fist throws him clear and the second, right behind it, does the work)
+    const rune = q.k === 'punch' && this.onRune(q.x, q.f), late = q.did < this.fist;
+    if (rune) this.fist = q.at;
+    const asleep = !this.awake;
+    if (asleep && this.copied >= RUNE.wakes) { this.awake = true; out.push({ what: 'wakes' }); }
+    if (q.hit) { // (something soft in the way: he stops short, and the knock does not count)
+      if (!this.hearts) { this.count.free++; return; }
+      this.last = Math.abs(q.x - this.last.x) < RUNE.same ? { x: q.x, n: this.last.n + 1 } : { x: q.x, n: 1 };
+      const free = this.last.n > RUNE.mercy;
+      if (free) { this.last = { x: NaN, n: 0 }; out.push({ what: 'mercy' }); }
+      this.hurts(q.x, free, 'hand', out);
+      return;
+    }
+    if (asleep || !rune || late) return;
+    this.last = { x: NaN, n: 0 };
+    this.count.knocks++;
+    if (this.part === 'game') this.part = 'one';
+    else if (++this.cracks >= this.need) { this.part = 'broken'; this.waves = []; out.push({ what: 'over' }); return; }
+    out.push({ what: 'crack' });
+    const first = this.count.knocks === 1 || this.cracks === 0;
+    if (!first && !this.easy && this.slab === 'whole') this.slab = 'cracked';
+    this.waves.push({ x: this.wall - this.row.side * 40, d: this.row.side < 0 ? 1 : -1, v: RUNE.wave.v[this.easy ? 'easy' : 'normal'], free: first, takes: !first, had: false });
+  }
+  private hurts(x: number, free: boolean, by: 'hand' | 'wave', out: FightEvent[]) { if (free) this.count.free++; else this.count.hearts++; out.push({ what: 'hurt', x, free, by }); }
+  /** back at the flag: the ring from its beginning, the slab whole; what was a game stays over */
+  again() { this.waves = []; this.last = { x: NaN, n: 0 }; if (this.part === 'one') { this.cracks = 0; this.slab = 'whole'; this.hearts = true; } }
+}
