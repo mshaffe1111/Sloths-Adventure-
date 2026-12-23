@@ -1,7 +1,7 @@
 From c2ddb7c16c4d714e8efb612318f1349cc08c4602 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 23 Dec 2026 15:19:30 +0000
-Subject: [PATCH 1/9] The route takes only the ways the game allows, on every
+Subject: [PATCH 01/10] The route takes only the ways the game allows, on every
  stage: no dropping through the ledge he stands on, no landing under a ledge
  in between, and that ledge is the way; a slide is no fall; rotten wood that
  goes before a run is a hop. validate.test.ts 42 of 43 [skip ci]
@@ -117,8 +117,9 @@ index e060e886d..76ecec228 100644
 From c753329351f4819b7aeb99770b90a94edb6fb304 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 23 Dec 2026 15:28:55 +0000
-Subject: [PATCH 2/9] The fall model is asked only where wood lies in the way;
- a plain step down stays a step, a landing keeps his footing's width [skip ci]
+Subject: [PATCH 02/10] The fall model is asked only where wood lies in the
+ way; a plain step down stays a step, a landing keeps his footing's width
+ [skip ci]
 
 Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01FhBbYNkzDVWVCfHCwa76yD
@@ -182,7 +183,7 @@ index 76ecec228..4f5200e4a 100644
 From f77e26ce3a2683db00d7a294311c59d7036bc0d5 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 23 Dec 2026 15:30:34 +0000
-Subject: [PATCH 3/9] validate.test.ts 42 of 42 and run by CI: case 42 is
+Subject: [PATCH 03/10] validate.test.ts 42 of 42 and run by CI: case 42 is
  retired (the lead's ruling, 12-23)
 
 It asked that a fall inside a stage's `fallZones` is never the way down. No stage and no game code sets or reads that field: it belonged to the World 1
@@ -343,7 +344,7 @@ index e4af937ab..3b7875dec 100644
 From bd22810bbb7487130926abfbaec379e9a7b1442b Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 23 Dec 2026 15:35:24 +0000
-Subject: [PATCH 4/9] The padding reader reads every kind of stage: a rolled
+Subject: [PATCH 04/10] The padding reader reads every kind of stage: a rolled
  one's closing ketsu and goal, a hand-made one's last number; what it cannot
  read it says. It knew the old mixer's word alone and judged nothing since.
  Three planted tests [skip ci]
@@ -527,7 +528,7 @@ index 56d656741..4dcdaf6a4 100644
 From 0f20aea9055ec1b59ff49fd354a7274d32c91e64 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 23 Dec 2026 15:42:36 +0000
-Subject: [PATCH 5/9] The fall clock stays with towers and spires: where he
+Subject: [PATCH 05/10] The fall clock stays with towers and spires: where he
  lands is truth on every stage, the clock is the meter's own [skip ci]
 
 Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
@@ -597,7 +598,7 @@ index 4f5200e4a..2a1f35852 100644
 From 23b21cb9be18beb54961c126a549cd36539a54a1 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 23 Dec 2026 15:46:42 +0000
-Subject: [PATCH 6/9] The route's report, with its open points [skip ci]
+Subject: [PATCH 06/10] The route's report, with its open points [skip ci]
 
 Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01FhBbYNkzDVWVCfHCwa76yD
@@ -641,7 +642,7 @@ index 000000000..53797d2aa
 From a9ba1ee530bfe470f510884143b41d3277521c49 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 23 Dec 2026 17:06:37 +0000
-Subject: [PATCH 7/9] Two lines, by name: the seed lists, the calibration and
+Subject: [PATCH 07/10] Two lines, by name: the seed lists, the calibration and
  the meter keep the line they were proven on, hand-made levels are read on the
  true one (the lead's ruling, 12-23). No layout and no calibration run moves
  [skip ci]
@@ -1162,7 +1163,7 @@ index 4dcdaf6a4..98beb8496 100644
 From 19bc2fc412b0ec3422c22887d35e52c322772247 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 23 Dec 2026 17:07:57 +0000
-Subject: [PATCH 8/9] The route's report: 5-1 flown, both settings [skip ci]
+Subject: [PATCH 08/10] The route's report: 5-1 flown, both settings [skip ci]
 
 Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01FhBbYNkzDVWVCfHCwa76yD
@@ -1199,8 +1200,8 @@ index 75d08bc71..7ac075e56 100644
 From 1b4882706ccf4f46764d4638e6797d58f99921b9 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 23 Dec 2026 17:22:58 +0000
-Subject: [PATCH 9/9] The route's report: world1's cases, and how far the other
- files are [skip ci]
+Subject: [PATCH 09/10] The route's report: world1's cases, and how far the
+ other files are [skip ci]
 
 Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01FhBbYNkzDVWVCfHCwa76yD
@@ -1221,6 +1222,50 @@ index 7ac075e56..c9c1a1d71 100644
  
  ## Known limit
  On small stones a held jump clears, it reads the slow, careful child (8-4 Easy, stones 84 px wide): a bold one is quicker.
+-- 
+2.43.0
+
+
+From 0c72bcb051d38db4eb3d3adfdae476da0f5937f7 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 18:24:03 +0000
+Subject: [PATCH 10/10] teachFirstScan.ts: one name was declared twice since
+ a9ba1ee53, cured; the report says what tsc does not read [skip ci]
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01FhBbYNkzDVWVCfHCwa76yD
+---
+ reference/qa-reports/ROUTE-42/REPORT.md | 3 ++-
+ tools/engine/teachFirstScan.ts          | 2 +-
+ 2 files changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/reference/qa-reports/ROUTE-42/REPORT.md b/reference/qa-reports/ROUTE-42/REPORT.md
+index c9c1a1d71..b70052556 100644
+--- a/reference/qa-reports/ROUTE-42/REPORT.md
++++ b/reference/qa-reports/ROUTE-42/REPORT.md
+@@ -23,7 +23,8 @@ route.ts and beats.ts and with the new ones on `proven`: every move, every secon
+ 102 stages, recorded on 77d355947, checked here): 102 of 102 unchanged.
+ Tests: tierBots 9 of 9 (all 200 calibration runs replay as committed), seedlist 16 of 16, libstage 5 of 5, validate 46 of 46 (one new: the two lines, by name). tsc clean.
+ world1.test.ts (not in CI, on the known list): case 1 is green again and 4 stays green with the padding reader; 2, 3, 5 and 6 are red as they were on 77d355947.
+-Of the other 184 files that stand on the route 40 are run, world1 the only red; the rest after 0.10.21's share.
++Of the other 184 files that stand on the route 70 are run, world1 the only red left; the rest after 0.10.21's share. teachFirstScan.test.ts was red by my own slip (one name declared twice in
++teachFirstScan.ts), cured, 7 of 7. "tsc clean" above had not seen it: tsconfig.json leaves tools/ out, so tsc reads only the tools that src/ imports. Every changed file is now also put through esbuild.
+ 
+ ## Known limit
+ On small stones a held jump clears, it reads the slow, careful child (8-4 Easy, stones 84 px wide): a bold one is quicker.
+diff --git a/tools/engine/teachFirstScan.ts b/tools/engine/teachFirstScan.ts
+index 568e9ce48..e830b9e3f 100644
+--- a/tools/engine/teachFirstScan.ts
++++ b/tools/engine/teachFirstScan.ts
+@@ -115,7 +115,7 @@ export async function walkSaid(id: string, seed: number, setting: 'normal' | 'ea
+   const help = dotHelp();
+   const entry = stageList([Number(id.split('-')[0])], seed).stages.find((q: { id: string }) => q.id === id);
+   if (!entry) throw new Error(`walkSaid: no stage ${id}`);
+-  const st = entry.build(false), samples = sampleRoute(findRoute(st, [], { line: lineOf(st) }));
++  const built = entry.build(false), samples = sampleRoute(findRoute(built, [], { line: lineOf(built) }));
+   const win = globalThis as unknown as { window?: { innerWidth: number; innerHeight: number } };
+   if (win.window) Object.assign(win.window, { innerWidth: 844, innerHeight: 390 });
+   const sim = new RealPlay(id, seed);
 -- 
 2.43.0
 
