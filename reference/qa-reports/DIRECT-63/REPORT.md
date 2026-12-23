@@ -1,27 +1,35 @@
 # DIRECT-63: 6-3 "Root to Root", the slow stampede
 
-**State, Wed 12-23, 12:14 PM:** all nine beats laid and playable, start to door. On World 6's base 5a02e1901 (its own lock and bots were still running when it was announced).
-**Next step:** the lead's word on how hard; then the shared hand where it can read, drawcheck, castBots 1 to 40, the lock, the unit suite, on one final head.
+**State, Wed 12-23, 1:08 PM:** all nine beats, the lead's mends and DIRECT-57's two changes are in, on World 6's third push. The lead plays it next.
+**Next step:** the lead's word; then the full proof once, on the final head: castBots 1 to 40, the unit suite, the lock, drawcheck, frame time.
 
-## Counted on this branch, no repairs
-- **Bots**, whole level, 21 runs: all to the door, none lifted on (`logs/bots-whole-level.txt`). Fastest 151 s.
+## Counted at a450b01cca77cfeba3334a0df96fffe6a46f0be5
+- **Bots**, whole level, 25 runs: all to the door, none lifted on, fastest 124 s (`logs/bots-a450b01cc.txt`).
 
 | | Runs | Seconds | Tries lost |
 |---|---|---|---|
-| child ("kid"), Normal | 4 | 151 to 156 | 1 0 0 1 |
-| slow child ("child"), Normal | 3 | 209 to 251 | 4 2 1 |
-| grown-up, Normal | 4 | 155 to 159 | 0 0 0 0 |
-| middle, Normal | 3 | 170 to 178 | 1 0 1 |
-| expert, Normal | 3 | 166 to 218 | 1 0 7 |
-| child, Easy | 4 | 154 to 158 | 0 0 2 1 |
+| child ("kid"), Normal | 8 | 124 to 129 | 1 0 1 1 0 0 0 0 |
+| slow child ("child"), Normal | 4 | 151 to 180 | 0 0 0 0 |
+| grown-up, Normal | 7 | 126 to 131 | 1 0 0 0 0 0 0 |
+| child, Easy | 6 | 124 to 126 | 1 0 0 0 0 0 |
 
-- **6-3's own test:** 9 of 9. It flies 66 double jumps at each heron's ledge and the breath's bank, both settings: none lands. The level check: 0 problems, both settings.
-- **Lines** (`logs/lines-said.txt`, 8 plays): all nine come up; three of them not in every play (turtle, heron, calf). His yawn line and Dot's are up 1.5 to 3.3 s, less than their reading time: he steps off her.
-- **The shared hand** on the stampede (`logs/hand-stampede.txt`): a child misses about 1 and 3 in 100 on the old two lines, about 2 and 12 on the lead's decisions.
+- **The hand 1.2, whole level** (`logs/hand12-whole-level.txt`): no misses on any plain hop. Its misses are all at the herons, because it does not wait for her lift.
+- **The hand 1.2, the stampede's two lines** (laid bare; 200 crossings, on 55689bae6, the same lines): line 1 child 7 in 100, grown-up 5, all at the leap to the late calf; line 2 none. **The otter:** a player who does not read the rings is hit 41 in 100 (child) and 95 (grown-up).
+- **6-3's own test:** 10 of 10, with pickupCheck in it. The level check: 0 problems, both settings.
 
-## Known, by number
-1. Started from beat 7's flag, the grown-up bot, seed 4, falls four times at x 18660 to 18930 and is lifted on twice: it double-jumps over the turtle to where the late manatee is not up yet. The bots' map draws the herd as one floor. In the whole-level run the same seed does not.
-2. Expert, seed 3: 7 tries lost, 4 of them at x 18967 to 19014.
+## The lead's changes
+1. The ride over gray is out. Gray water first moves under him in the stampede.
+2. The two middle otters and the dry roots are out; a manatee to stop on in each group.
+3. The tired calf is third in line 2; the otter rings before he lands on the fourth.
+4. The door stands on the last root, over clear water, past a hung board and a ridge.
+5. A late back lies only past a manatee.
+Films: `stampede-upright.mp4`, `stampede-sideways.mp4`. Stills: `mends/`.
+
+## Merged, each as its builder announced it
+ENG-W6HERD 32ecfacc5, def51dc02, 735f77ed6, 561b2135e, b72fa2e57, 72a4458c4, 47791d3ac, 7f38daaff; ENG-W6A's bases 5a02e1901 and 9c329d67d; the basket 6b849c3a3.
+
+## A cause I got wrong
+I told the lead and ENG-W6HERD that the late back made the bots fall at x 18660 to 18930. It did not: the bots saw the herd as one long floor. ENG-W6HERD mended it.
 
 ## Tests that named 6-3
 Five sampled 6-3 as a rolled stage and now ask `rolledSample.ts` for one by what they need (forgive, directLevel32, firstTimerBot, snakeCam, vineSnake), two lists dropped 6-3 (gen2/game, gen2/w6Game). All green when last run; the old maker's long test ran before the last two merges.
