@@ -8,7 +8,6 @@
  * While the sheet loads nothing is drawn but the soft code glow under each cue, so a warning is never missing for long; the sheet is
  * asked for as a boss stage starts (warmBossFx).
  */
-import { skyHour } from './skyHours.ts'; // (ENG-W6A)
 import { devicePx, frameCopy } from './frameCopy.ts';
 import { trackAtlas } from './atlasLoader.ts';
 import { BOSS_FX } from './bossFxData.ts';
@@ -122,9 +121,6 @@ export function warmFxCuts(ctx: CanvasRenderingContext2D | null): { n: number; b
     const c = tintedPiece(`dust${i}`, tint, 'color');
     if (c) made.push(c);
   }
-  // (and the splash of a water that stands in an hour of its own, skyHours.ts)
-  const hour = skyHour(), wet = hour && tintedPiece('splash', hour.clear[1], 'color');
-  if (wet) made.push(wet);
   if (ctx) {
     ctx.save();
     ctx.setTransform(1, 0, 0, 1, 0, 0);
