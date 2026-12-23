@@ -240,7 +240,7 @@ export class TheVPiece implements StagePiece {
     if (!Number.isNaN(wait) && Math.abs(q.v) < 5 && Math.abs(q.x - wait) < THERE + 2) q.dir = to > q.x ? 1 : -1;
     q.rest = Number.isNaN(this.spared) ? q.rest - dt : Math.max(q.rest, V.first);
     // (he has walked along with him, and now they have both stopped: Pokey may notice that, before the first poke of all)
-    if (!this.noticed && !off) {
+    if (!this.noticed && !off && !r.known) {
       if (Math.abs(p.vx) > 40 && Math.abs(q.v) > 40) q.along += dt;
       this.quiet = Math.abs(p.vx) < 5 && (p.grounded || hangs(p)) ? this.quiet + dt : 0;
       if (q.along >= V.along && this.quiet >= V.both) {

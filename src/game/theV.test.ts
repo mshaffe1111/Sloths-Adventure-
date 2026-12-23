@@ -298,6 +298,19 @@ test('cross: two in a row with 1.2 s between them, then a rest; never on Easy', 
   }
 });
 
+test('one Pokey has met on a level before (known) comes to his first poke sooner; his rings are as long as ever', () => {
+  for (const s of BOTH) {
+    setDifficulty(s);
+    const first = (known: boolean) => onToy(() => {
+      const T = vRow(s), r = at(T.road[0] + 280, LOW), q = piece(r).now[1], n = until(r, 400, {}, () => q.since >= 0);
+      return { at: n / 30, rings: until(r, 200, {}, () => q.phase === 'rise') / 30 };
+    }, (k) => { const L = vToyLayout(k); if (known) for (const b of L.beats) b.theV = b.theV?.map((v) => ({ ...v, known: true as const })); return L; });
+    const was = first(false), now = first(true);
+    assert.ok(was.at >= V.notice && now.at < was.at - 1.5 && now.at >= V.first, `${s}: ${was.at.toFixed(1)} s, known ${now.at.toFixed(1)} s`);
+    assert.ok(Math.abs(was.rings - now.rings) < 0.05, `${s}: rings ${was.rings} and ${now.rings}`);
+  }
+});
+
 test('he stopped when Pokey stopped: noticed once, before his first poke, with time for a line; never when Pokey only stood there', () => {
   setDifficulty('normal');
   onToy(() => {

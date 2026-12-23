@@ -19,6 +19,9 @@
 | 6-8 | `stageClue.ts` | your own 6-8 line, the hash's 6-9 line |
 | 6-9 | `stageClue.ts` | the hash's side, the lead's words |
 
+## One new word
+`theV: [{ …, known: true }]`: Pokey has met the V on a level before, so the first poke comes sooner. Its rings are as long as ever.
+
 ## What Pokey meets that is new
 - **Standing still at any put-back place costs nothing, however long.** Had by the V's spear, Pokey comes back on the last ground it does not reach. After any put-back the V does nothing until Pokey has gone
   24 px or jumped, and what rings under him leaves that spot alone.
