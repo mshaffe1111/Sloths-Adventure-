@@ -5,6 +5,8 @@
  *   p  plain: it never moves
  *   F  a face, asleep. Knocked on from below by his head, or trodden on from above, it hears him and opens a breath later (faceStone.ts breathNow): up it swings like a lid, and it stays open
  *   o  a hole that is there already
+ *   c  cracked (7-6's roof he knocks on; the boss's round 2): knocked on or trodden on, the crack runs, and 1.1 s later the whole stone comes down flat, what lay on it with it, and lies there as a
+ *      step. It hurts nobody: under it he is pushed aside, on it he rides it down
  *
  * A hole is 120 wide in a stone of 140: its rims stay. Beside a rim his body is held as by any wall; a rim he only grazes going up lets him by, moved over; and his feet
  * just under the top, his paws have the edge (pawsOn). Pure rules: run by pieces/ceilingPiece.ts, laid by direct/lay.ts Beat.ceilings. No stage, no x of its own.
@@ -34,25 +36,35 @@ export const CEIL = {
   swing: 0.3,
   /** a bump shakes it, and a plain one answers with a thud (s) */
   shake: 0.25,
+  /** a cracked one: knock to fall (s); how it falls (px/s a second, px/s); how wide it is as it falls, and lying (px): it loses its corners as it
+   *  lands, or he, up on it with his head between its neighbours, could not step off it. He is up on it in steps of this (px) */
+  crack: 1.1, g: 1500, down: 700, falls: 112, lies: 70, up: 12,
 } as const;
-export type CeilingKind = 'p' | 'F' | 'o';
-/** one floor of such stones: its left end, its top (what he stands on), its stones left to right, one letter each ('Fpp') */
-export interface CeilingRow { x: number; y: number; stones: string }
+export type CeilingKind = 'p' | 'F' | 'o' | 'c';
+/** the hole it leaves: a cracked one goes whole, rims and all */
+export const holeOf = (k: CeilingKind): number => (k === 'c' ? CEIL.w : CEIL.hole);
+/** one floor of such stones: its left end, its top (what he stands on), its stones left to right, one letter each ('Fpp'); `petals`: on top of which stones (from 0) one lies */
+export interface CeilingRow { x: number; y: number; stones: string; petals?: readonly number[] }
 export const kindsOf = (r: Pick<CeilingRow, 'stones'>): CeilingKind[] => [...r.stones] as CeilingKind[];
 export const stoneLeft = (r: Pick<CeilingRow, 'x'>, i: number): number => r.x + i * CEIL.w;
 
 export type CeilingPhase = 'shut' | 'breath' | 'swing' | 'open';
-export interface CeilingStone { kind: CeilingKind; phase: CeilingPhase; /** in this phase (s) */ t: number; /** since a bump (s), or -1 */ bump: number; /** a blink: asked again while it breathes (s) */ blink: number }
+export interface CeilingStone { kind: CeilingKind; phase: CeilingPhase; /** in this phase (s) */ t: number; /** since a bump (s), or -1 */ bump: number; /** a blink: asked again while it breathes (s) */ blink: number; /** a cracked one coming down: its top, how fast, the floor it goes to, and whether it lies there */ fall?: { y: number; v: number; to: number; lies: boolean } }
 export const newStone = (kind: CeilingKind): CeilingStone => ({ kind, phase: kind === 'o' ? 'open' : 'shut', t: 0, bump: -1, blink: 0 });
 /** is there stone in the middle of it (its rims always are) */
 export const isShut = (s: CeilingStone): boolean => s.phase === 'shut' || s.phase === 'breath';
-export type CeilingEvent = 'bump' | 'heard' | 'blink' | 'open' | null;
+export type CeilingEvent = 'bump' | 'heard' | 'blink' | 'open' | 'cracks' | 'falls' | 'lies' | null;
 /** one step: `asked`: his head has just knocked on it, or he has just trodden on it. What happened */
 export function stepStone(s: CeilingStone, dt: number, asked: 'knock' | 'tread' | null, breath: number): CeilingEvent {
   s.t += dt;
   s.blink = Math.max(0, s.blink - dt);
   if (s.bump >= 0 && (s.bump += dt) > CEIL.shake) s.bump = -1;
   if (asked === 'knock' && isShut(s)) s.bump = 0;
+  if (s.kind === 'c') {
+    if (s.phase === 'breath' && s.t >= CEIL.crack - dt * 0.01) { s.phase = 'open'; s.t = 0; return 'falls'; }
+    if (asked && s.phase === 'shut') { s.phase = 'breath'; s.t = 0; return 'cracks'; }
+    return null;
+  }
   if (s.phase === 'breath' && s.t >= breath - dt * 0.01) { s.phase = 'swing'; s.t = 0; return 'open'; }
   if (s.phase === 'swing' && s.t >= CEIL.swing) { s.phase = 'open'; s.t = 0; }
   if (!asked) return null;
@@ -67,7 +79,7 @@ export interface Slab { x0: number; x1: number; of: number }
 /** the row's stone now: shut ones whole, open ones their rims, joined where they touch */
 export function slabsOf(r: CeilingRow, stones: readonly CeilingStone[]): Slab[] {
   const out: Slab[] = [], rim = (CEIL.w - CEIL.hole) / 2;
-  stones.forEach((s, i) => { const x = stoneLeft(r, i); if (isShut(s)) out.push({ x0: x, x1: x + CEIL.w, of: i }); else out.push({ x0: x, x1: x + rim, of: i }, { x0: x + CEIL.w - rim, x1: x + CEIL.w, of: i }); });
+  stones.forEach((s, i) => { const x = stoneLeft(r, i); if (isShut(s)) out.push({ x0: x, x1: x + CEIL.w, of: i }); else if (s.kind !== 'c') out.push({ x0: x, x1: x + rim, of: i }, { x0: x + CEIL.w - rim, x1: x + CEIL.w, of: i }); });
   return out;
 }
 export interface Him { x: number; y: number; vx: number; vy: number }
@@ -113,21 +125,42 @@ export function pawsOn(r: CeilingRow, stones: readonly CeilingStone[], p: Him, w
     return { x, y: r.y, vx: 0, vy: 0 };
   }
   const i = Math.floor((p.x - r.x) / CEIL.w), s = stones[i], mid = stoneLeft(r, i) + CEIL.w / 2;
-  if (!s || isShut(s) || Math.abs(p.x - mid) >= CEIL.hole / 2) return null;
+  if (!s || isShut(s) || Math.abs(p.x - mid) >= holeOf(s.kind) / 2) return null;
   if (now.low && was.y > r.y + 0.5 && p.y <= r.y && p.vy < -CEIL.spent) return { ...p, vy: -CEIL.spent };
   if ((p.y <= r.y && !paws.hung) || p.y > r.y + CEIL.lip || p.vy < -CEIL.lipV) return null;
   const w = now.steer || (Math.abs(p.vx) > CEIL.drift ? Math.sign(p.vx) : 0), j = i + w, floor = w !== 0 && (j < 0 ? now.ends[0] : j >= stones.length ? now.ends[1] : isShut(stones[j]));
-  if (floor && (p.x - mid) * w > -CEIL.past) { paws.to = mid + w * (CEIL.hole / 2 + CEIL.rim); return pawsOn(r, stones, p, was, paws, dt, now); }
+  if (floor && (p.x - mid) * w > -CEIL.past) { paws.to = mid + w * (holeOf(s.kind) / 2 + CEIL.rim); return pawsOn(r, stones, p, was, paws, dt, now); }
   if (paws.hung >= CEIL.hang) return null;
   paws.hung += dt;
   // (held against his own weight, a step of it: falling, a thumb still down would open his leaf in the hole)
   return { x: p.x, y: was.y + Math.max(-6, Math.min(3, r.y + CEIL.hangs - was.y)), vx: p.vx, vy: -CEIL.weigh * dt };
 }
 
+/** how wide it is now */
+export const fallWide = (s: CeilingStone): number => (s.fall?.lies ? CEIL.lies : CEIL.falls);
+/** a cracked stone on its way: one step of its fall, no lower than `least` (his head under it holds it while he is pushed out). True as it comes to lie */
+export function stepFall(s: CeilingStone, dt: number, least = Infinity): boolean {
+  const f = s.fall;
+  if (!f || f.lies) return false;
+  f.v = Math.min(CEIL.down, f.v + CEIL.g * dt);
+  const y = Math.min(f.y + f.v * dt, f.to - CEIL.thick, Math.max(f.y, least));
+  if (y <= f.y + 0.01 && least < f.to - CEIL.thick) f.v = 0;
+  f.y = y;
+  if (f.y < f.to - CEIL.thick - 0.01) return false;
+  f.lies = true; s.t = 0;
+  return true;
+}
+
 /** what is wrong with a row, in words (direct/lay.ts throws them). `floors`: the level's own; `rows`: all of the level's ceilings */
 export function ceilingFaults(r: CeilingRow, floors: ReadonlyArray<{ x0: number; x1: number; y: number; thin?: number }>, rows: readonly CeilingRow[]): string[] {
   const bad: string[] = [], at = `the ceiling at x ${r.x}, y ${r.y}`, w = r.stones.length * CEIL.w;
-  if (!r.stones || /[^pFo]/.test(r.stones)) { bad.push(`${at}: stones '${r.stones}': one letter each, p plain, F a face, o a hole`); return bad; }
+  if (!r.stones || /[^pFoc]/.test(r.stones)) { bad.push(`${at}: stones '${r.stones}': one letter each, p plain, F a face, o a hole, c cracked`); return bad; }
+  if (r.petals?.some((i) => r.stones[i] === undefined || r.stones[i] === 'o')) bad.push(`${at}: a petal on stone ${r.petals.find((i) => r.stones[i] === undefined || r.stones[i] === 'o')! + 1}: there is no stone`);
+  // (cracked ones may stand side by side, and all come down: beside them something must hold, or there is no floor to come up on)
+  for (const m of r.stones.matchAll(/[cFo]*c[cFo]*/g)) {
+    const a = stoneLeft(r, m.index), b = stoneLeft(r, m.index + m[0].length), holds = (x: number) => floors.some((q) => Math.abs(q.y - r.y) < 6 && x > q.x0 && x < q.x1) || rows.some((q) => q !== r && q.y === r.y && x > q.x && x < q.x + q.stones.length * CEIL.w && q.stones[Math.floor((x - q.x) / CEIL.w)] === 'p');
+    if (m.index === 0 && m.index + m[0].length === r.stones.length && !holds(a - 12) && !holds(b + 12)) bad.push(`${at}: every stone can come down and no floor beside them: nothing to come up on`);
+  }
   // (DIRECT-52's rule: both open, he would stand on the sliver between them, and his paws would have no side to take him to)
   const two = r.stones.search(/[Fo][Fo]/);
   if (two >= 0) bad.push(`${at}: stones ${two + 1} and ${two + 2} both open: a plain one between them, or there is no floor to come up on`);

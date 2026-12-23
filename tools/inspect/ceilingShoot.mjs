@@ -1,6 +1,6 @@
 /**
  * CEILINGS THAT STOP HIS HEAD, PLAYED ON THE REAL PAGE one step at a time, both ways up (ENG-W6LIGHTS): TOY=ceiling npx vite -c tools/testlink/vite.testlink.config.ts --port 5213, then
- *   node tools/inspect/ceilingShoot.mjs <out dir> [two|six] [easy]      PORT=5213 DPR=1|2
+ *   node tools/inspect/ceilingShoot.mjs <out dir> [two|six|crack] [easy]      PORT=5213 DPR=1|2
  * Plain: he hops and bumps. The face: he knocks, runs for the petal while it draws its breath, comes back and is up. Stills of each moment; a page error, or not getting to the top, fails it.
  */
 import fs from 'node:fs';
@@ -21,7 +21,7 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].map(async ([na
     const up = () => page.waitForFunction(() => window.__toy?.engine?.()?.player?.grounded, null, { timeout: 180000 });
     await up();
     if (easy) { await page.tap('.ft-chip'); await page.getByText('Normal').tap(); await up(); }
-    if (what !== 'two') { await page.tap('.ft-chip'); await page.locator('.ft-pick > button').nth(1).tap(); await up(); }
+    if (what !== 'two') { await page.tap('.ft-chip'); await page.locator('.ft-pick > button').nth(['two', 'six', 'crack'].indexOf(what)).tap(); await up(); }
     await page.waitForTimeout(400);
     const rows = await page.evaluate(() => {
       const e = window.__toy.engine(), i = e.input, p = e.player, c = e.pieces.find((q) => q.kind === 'ceiling');
@@ -33,6 +33,15 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].map(async ([na
     });
     const T = rows[0].x, mid = (i) => T + i * 140 + 70;
     await shot('comes-in');
+    if (what === 'crack') {
+      // (the roof he knocks on: he hops at the petal, stands there while it cracks, is pushed out from under it, takes the petal, and goes up by the hole)
+      const go = async (k, say, q = {}) => { await page.evaluate(([k, q]) => { for (let f = 0; f < k; f++) window.__s.step(q); }, [k, q]); await shot(say); }, until = async (w) => { const ok = await page.evaluate((w) => { const s = window.__s; for (let f = 0; f < 120; f++) { if (s.c.log.at(-1)?.what === w) return true; s.step(); } return false; }, w); if (!ok) throw new Error(`never ${w}`); };
+      await page.evaluate((x) => window.__s.walk(x), mid(0)); await shot('the-petal-over-him');
+      await page.evaluate(() => window.__s.step({ press: true, jump: true })); await go(2, 'knock'); await go(18, 'it-cracks'); await until('falls'); await go(3, 'falls-1'); await go(3, 'falls-2'); await until('lies'); await go(3, 'lies'); await go(20, 'it-lies-there');
+      await page.evaluate((x) => { const s = window.__s; for (let f = 0; f < 90 && Math.abs(s.p.x - x) > 8; f++) s.step(s.p.x < x ? { right: true } : { left: true }); for (let f = 0; f < 5; f++) s.step(); }, mid(0)); await shot('up-on-it');
+      const ok = await page.evaluate((y) => { const s = window.__s; for (let f = 0; f < 60; f++) { s.step({ press: f === 0 || f === 9, jump: true, right: f > 9 }); if (s.p.grounded && s.p.y < y + 3) return true; } return false; }, rows[0].y); await shot(ok ? 'up' : 'NOT-UP'); if (!ok) throw new Error('not up through it');
+      console.log(`${name}: a cracked one${easy ? ' easy' : ''}: down, and up through it, ${n} stills`); if (errors.length) { bad++; console.log(name, errors); } await ctx.close(); return;
+    }
     await page.evaluate((x) => window.__s.walk(x), mid(1)); await shot('under-a-plain-one');
     const hop = async (say, most = 9) => { let top = false; for (let f = 0; f < most; f++) { top = await page.evaluate((f) => { const s = window.__s, was = s.c.log.length; s.step({ press: f === 0, jump: true }); return s.c.log.length > was; }, f); if (top) break; } await shot(say); return top; };
     if (!(await hop('bump'))) throw new Error('no bump');

@@ -13,6 +13,7 @@ A row is one floor: `x` its left end, `y` its top (what he stands on), `stones` 
 | `p` | plain: it never moves |
 | `F` | a face, asleep. His head knocks on it from below, or he treads on it from above: its eyes open at once, it draws one breath (2.0 s, Easy 2.5; a light runs round it), and up it swings. It stays open, over a lost life too. Asked again while it breathes it blinks, and does not start over |
 | `o` | a hole that is there already |
+| `c` | cracked: light in the crack, right through it. His head on it (or his feet, from above): a thud, the crack runs, dust; **1.1 s later the whole stone comes down flat**, with the petal that lay on it, and lies there as a step 30 high. Both settings alike. It stays down, over a lost life too |
 
 A hole is 120 wide in its stone of 140; the rims stay.
 
@@ -40,6 +41,19 @@ A floor under every stone; 135 or 210 between them (100 to 150 or 210 and more);
 - **The sides of a wall are yours,** and an ordinary floor or block does not stop his head: where he can stand under the wall's side, put a stone there too (the toy does).
 - A face over the hole he came by is asked by accident as he comes up.
 
-Lines may wait on `ceiling:bump`, `ceiling:knock`, `ceiling:open`. Not in it: the cork, the beetles, the high floors' step, any paint. **Still wanted: a drawing of him holding an edge.** For the half second he hangs he is drawn as in a hop (`two-upright.jpg`, `floor-1-hangs`).
+## The cracked one (7-6's roof he knocks on; the boss's round 2)
+```
+ceilings: [{ x: 560, y: F - 135, stones: 'ccp', petals: [0] }],
+```
+- `petals`: on top of which stones (from 0) one lies. He sees it over the crack; through the stone he cannot have it.
+- **It hurts nobody.** Under it he is pushed out to the side he is on, or to the other if a wall is there; his head holds the stone while he slides. Tried standing, walking both ways and hopping, from 12 places under each of two stones, both settings: never in the stone, never moved more than 26 px in a step, no heart lost.
+- **It never shuts him in.** Walking at it he is up on it; from anywhere on it he walks off, either way. (That is why it loses its corners as it lands: as wide as it fell, his head stood between its neighbours and he could not step off.)
+- The hole is the whole 140, no rims. Up through it as through any: from the step, or from beside it, both sides.
+- Trodden on from above it goes too, and he rides it down. So one he comes up beside is **no place to rest**: put a `p` there if he should stand and look.
+- Cracked ones may lie side by side. If every stone of a row can come down and no floor meets its ends, it is refused in words: nothing to come up on.
+- From a high storey (210) the step is 30 of it, and the hole stays out of reach.
+Stills: `crack-sideways.jpg`, `crack-upright.jpg`. On the toy page: "A cracked one".
+
+Lines may wait on `ceiling:bump`, `ceiling:knock`, `ceiling:open`; cracked: `ceiling:cracks`, `ceiling:falls`, `ceiling:lies`. Not in it: the cork, the beetles, the high floors' step, any paint. **Still wanted: a drawing of him holding an edge.** For the half second he hangs he is drawn as in a hop (`two-upright.jpg`, `floor-1-hangs`).
 
 A face trodden open from above stays open, as the lead asked; on DIRECT-52's page it shuts again after 1.5 s. One line to change if 7-2 wants that.

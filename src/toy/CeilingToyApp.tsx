@@ -1,5 +1,5 @@
 /** CEILINGS THAT STOP HIS HEAD as one page (7-2; ENG-W6LIGHTS): python3 tools/testlink/build.py --toy ceiling (direct/ceilingHarness.ts) */
-import { CEILING_TOY, ceilingLayout } from '../game/direct/ceilingHarness.ts';
+import { CEILING_TOY, ceilingLayout, crackedLayout } from '../game/direct/ceilingHarness.ts';
 import type { CeilingPiece } from '../game/pieces/ceilingPiece.ts';
 import { ToyPage, type Toy } from './ToyPage.tsx';
 
@@ -7,8 +7,8 @@ import { ToyPage, type Toy } from './ToyPage.tsx';
 const WALLS: Readonly<Record<string, readonly string[]>> = { two: ['Fpp', 'ppF'], six: ['Fpp', 'ppF', 'pFp', 'Fpp', 'ppF', 'pFp'] };
 const TOY: Toy = {
   id: CEILING_TOY,
-  ways: [['two', 'Two floors'], ['six', 'Six floors']],
-  lay: (way) => ceilingLayout(WALLS[way]),
+  ways: [['two', 'Two floors'], ['six', 'Six floors'], ['crack', 'A cracked one']],
+  lay: (way) => (way === 'crack' ? crackedLayout() : ceilingLayout(WALLS[way])),
   line: 'The way is up.',
   gone: (pieces) => !!(pieces.find((q) => q.kind === 'ceiling') as unknown as CeilingPiece | undefined)?.log.length,
 };

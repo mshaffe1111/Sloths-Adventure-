@@ -19,7 +19,7 @@ export function petalAt(rows: readonly string[], i: number): number {
   return face - a > b - face ? X0 + a * CEIL.w + 50 : X0 + (b + 1) * CEIL.w - 50;
 }
 /** any wall of such floors: its rows from the lowest, `storey` px each */
-export function ceilingLayout(rows: readonly string[] = ['Fpp', 'ppF'], storeys: readonly number[] = rows.map(() => CEIL.storey)): DirectLayout {
+export function ceilingLayout(rows: readonly string[] = ['Fpp', 'ppF'], storeys: readonly number[] = rows.map(() => CEIL.storey), on: ReadonlyArray<readonly number[]> = []): DirectLayout {
   const S = CEILING_WALL, w = rows[0].length * CEIL.w, right = S.x + w, ys: number[] = [];
   rows.reduce<number>((y, _, i) => { ys.push(y - storeys[i]); return ys[i]; }, F);
   const top = ys[ys.length - 1], width = right + 700, slab = (x0: number, x1: number, y: number, thin?: number): Floor => ({ x0, x1, y, style: 'moss_stone', ...(thin ? { thin } : {}) });
@@ -29,9 +29,12 @@ export function ceilingLayout(rows: readonly string[] = ['Fpp', 'ppF'], storeys:
       name: 'a wall of floors', x0: 0, x1: width, flags: [{ x: 420, floor: S.floor }],
       // (its left side stands on one more stone, over his head: he walks in under it, and it stops him as the others do. Its right side goes up to the last floor and on: the way out)
       floors: [slab(0, right, S.floor), slab(right, width, top, S.floor + 400 - top), slab(S.x - S.side, S.x, top - 260, ys[0] - top + 260)],
-      ceilings: [{ x: S.x - S.side, y: ys[0], stones: 'p' }, ...rows.map((stones, i) => ({ x: S.x, y: ys[i], stones }))],
-petals: rows.map((stones, i) => ({ x: petalAt(rows, i), floor: i ? ys[i - 1] : S.floor, n: 1 })),
+      ceilings: [{ x: S.x - S.side, y: ys[0], stones: 'p' }, ...rows.map((stones, i) => ({ x: S.x, y: ys[i], stones, ...(on[i]?.length ? { petals: on[i] } : {}) }))],
+      // (one to run for while a face draws its breath; a cracked one has its own on it)
+      petals: rows.flatMap((stones, i) => (stones.includes('F') ? [{ x: petalAt(rows, i), floor: i ? ys[i - 1] : S.floor, n: 1 }] : [])),
     }],
   };
 }
+/** 7-6's roof he knocks on (DIRECT-52): cracked stones, a petal on the first, and one that holds beside them */
+export const crackedLayout = (): DirectLayout => ceilingLayout(['ccp'], [CEIL.storey], [[0]]);
 export const ceilingToyLayout = (_s: Setting): DirectLayout => ceilingLayout();

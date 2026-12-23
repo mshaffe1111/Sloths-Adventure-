@@ -3,7 +3,7 @@
  * through: great square stones, dark, and he sees their UNDERSIDE, a deep slab going back over his head. A face lies across it asleep, looking down; open, the stone stands up at the back of its
  * hole like a lid, and its face looks out at him from there.
  */
-import { CEIL, isShut, stoneLeft, type CeilingRow, type CeilingStone } from './ceilingStone.ts';
+import { CEIL, fallWide, isShut, stoneLeft, type CeilingRow, type CeilingStone } from './ceilingStone.ts';
 
 const G = { top: '#8d8d96', front: '#5e5e68', front2: '#666670', under: '#44444d', under2: '#4a4a54', joint: '#2c2c33', edge: '#26262b', light: '#fffbe8', face: '#b9b9c2', faceEdge: '#8b8b95', dark: '#1d1d22' } as const;
 /** how far down behind his head the underside is seen (px) */
@@ -40,7 +40,7 @@ export function drawCeiling(ctx: CanvasRenderingContext2D, r: CeilingRow, stones
     if (shut) {
       ctx.fillStyle = i % 2 ? G.front2 : G.front; ctx.fillRect(x, y, CEIL.w, T);
       under(x, x + CEIL.w, i % 2 ? G.under2 : G.under);
-    } else {
+    } else if (s.kind === 'c') return; else {
       for (const a of [x, x + CEIL.w - rim]) { ctx.fillStyle = G.front; ctx.fillRect(a, y, rim, T); under(a, a + rim, G.under); }
     }
     ctx.fillStyle = G.top;
@@ -52,11 +52,30 @@ export function drawCeiling(ctx: CanvasRenderingContext2D, r: CeilingRow, stones
       face(ctx, x + CEIL.w / 2, y + 6 + (T + DEEP - 6) / 2, 112, T + DEEP - 7, s.blink > 0 ? 0 : s.phase === 'breath' ? 1 : 0, u * u * (3 - 2 * u), gx, gy);
       // (a light runs round its stone and meets as the breath ends)
       if (u > 0) { ctx.strokeStyle = G.light; ctx.lineWidth = 4; ctx.beginPath(); for (const d of [-1, 1]) { const m = x + CEIL.w / 2, w = CEIL.w / 2 - 6, side = Math.min(1, u * 2), foot = Math.max(0, u * 2 - 1); ctx.moveTo(m + d * w, y + 10); ctx.lineTo(m + d * w, y + 10 + (T + DEEP - 16) * side); if (foot) ctx.lineTo(m + d * w * (1 - foot), y + T + DEEP - 6); } ctx.stroke(); }
+    } else if (s.kind === 'c') {
+      // (cracked: light in the crack, right through it, and out to its corners as it runs; it trembles, and dust comes down)
+      const u = s.phase === 'breath' ? Math.min(1, s.t / CEIL.crack) : 0, m = x + CEIL.w / 2, q = u ? Math.sin(s.t * 70) * 1.6 : 0;
+      crack(ctx, m + q, y, u, T + DEEP);
+      if (u) { ctx.fillStyle = G.face; for (let k = 0; k < 9; k++) { const v = (s.t * (1.6 + (k % 3) * 0.4) + k * 0.31) % 1, X = x + 14 + ((k * 47) % 112); ctx.globalAlpha = 1 - v; ctx.fillRect(X, y + T + DEEP + v * 64, 3 + (k % 3), 3 + (k % 3)); } ctx.globalAlpha = 1; }
     } else {
-      // (plain: rough, cracked, nobody)
+      // (plain: rough, nobody)
       ctx.strokeStyle = G.joint; ctx.lineWidth = 2; ctx.beginPath(); const c = x + 34 + ((i * 53) % 60); ctx.moveTo(c, y + 8); ctx.lineTo(c + 9, y + 20); ctx.lineTo(c + 2, y + T); ctx.lineTo(c + 7, y + T + 9); ctx.moveTo(c + 48, y + 14); ctx.lineTo(c + 40, y + T); ctx.stroke();
     }
   });
+}
+/** a crack through a stone, `deep` from its top: `u` how far it has run */
+function crack(ctx: CanvasRenderingContext2D, m: number, y: number, u: number, deep: number) {
+  const run = (w: number, f: string) => { ctx.strokeStyle = f; ctx.lineWidth = w; ctx.lineCap = ctx.lineJoin = 'round'; ctx.beginPath(); ctx.moveTo(m - 8, y + 2); ctx.lineTo(m + 5, y + deep * 0.3); ctx.lineTo(m - 7, y + deep * 0.58); ctx.lineTo(m + 3, y + deep - 2); for (const d of [-1, 1]) { const a = 22 + 40 * u; ctx.moveTo(m - 1, y + deep * 0.44); ctx.lineTo(m + d * a * 0.5, y + deep * (0.44 - d * 0.14)); ctx.lineTo(m + d * a, y + deep * (0.46 + d * 0.1)); } ctx.stroke(); };
+  run(7 + 2 * u, G.joint); run(2.4 + 2 * u, u ? G.light : G.face);
+}
+/** a cracked stone on its way down, and lying: flat, its corners gone, the bits of them about it */
+export function drawFallen(ctx: CanvasRenderingContext2D, x: number, s: CeilingStone) {
+  const f = s.fall!, m = x + CEIL.w / 2, w = fallWide(s) / 2, T = CEIL.thick, y = f.y;
+  ctx.fillStyle = G.front2; ctx.beginPath(); ctx.moveTo(m - w, y); ctx.lineTo(m + w, y); ctx.lineTo(m + w + 6, y + T * 0.55); ctx.lineTo(m + w - 2, y + T); ctx.lineTo(m - w + 4, y + T); ctx.lineTo(m - w - 6, y + T * 0.5); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = G.top; ctx.fillRect(m - w, y, w * 2, 6); crack(ctx, m, y, 0.3, T);
+  if (f.lies) { ctx.fillStyle = G.front; for (const [a, h, b] of [[-w - 30, 13, 17], [-w - 14, 19, 15], [-w - 4, 8, 7], [w - 2, 17, 15], [w + 13, 11, 16]]) { ctx.beginPath(); ctx.moveTo(m + a, y + T); ctx.lineTo(m + a + 3, y + T - h); ctx.lineTo(m + a + b, y + T - h + 4); ctx.lineTo(m + a + b + 2, y + T); ctx.fill(); }
+    // (the dust it threw up)
+    const u = s.t / 0.5; if (u < 1) { ctx.globalAlpha = 0.6 * (1 - u); ctx.fillStyle = G.face; for (const d of [-1, 1]) for (const k of [0, 1, 2]) { ctx.beginPath(); ctx.arc(m + d * (w + 10 + u * 46 + k * 9), y + T - 6 - k * 7 * u, 7 + 9 * u - k * 2, 0, TAU); ctx.fill(); } ctx.globalAlpha = 1; } }
 }
 /** opened: the stone stands up at the back of its hole, its face to us, awake, and stays */
 export function drawLid(ctx: CanvasRenderingContext2D, x: number, y: number, s: CeilingStone, him: { x: number; y: number }) {

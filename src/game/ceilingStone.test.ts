@@ -6,7 +6,7 @@ import { DT, type RealPlay } from './realPlay.ts';
 import { chairToy } from './direct/chairsToy.ts';
 import { layDirect } from './direct/lay.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
-import { CEILING_TOY, CEILING_WALL as W, ceilingLayout, petalAt } from './direct/ceilingHarness.ts';
+import { CEILING_TOY, CEILING_WALL as W, ceilingLayout, crackedLayout, petalAt } from './direct/ceilingHarness.ts';
 import { CEIL, ceilingFaults, newPaws, newStone, pawsOn, type CeilingKind, type CeilingRow } from './ceilingStone.ts';
 import type { CeilingPiece } from './pieces/ceilingPiece.ts';
 import { breathNow } from './faceStone.ts';
@@ -99,6 +99,57 @@ test('in a hole he is held by its sides, never set down elsewhere: every way he 
       for (let i = 0; i < 40; i++) { r.frame({ press: i === 0 || i === k, jump: true, right: dir > 0 && i > 2, left: dir < 0 && i > 2 }); assert.ok(Math.abs(r.p.x - was.x) < 24 && Math.abs(r.p.y - was.y) < 40, `${set} ${off} ${dir} ${k}, step ${i}: from ${was.x}, ${was.y} to ${r.p.x}, ${r.p.y}`); was = { x: r.p.x, y: r.p.y }; }
     } }
 });
+const cracked = (set: 'normal' | 'easy', rows?: string[], on?: number[][]) => { const r = chairToy(CEILING_TOY, () => (rows ? ceilingLayout(rows, undefined, on) : crackedLayout()), set), C = (r.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'ceiling') as unknown as CeilingPiece; return { r, C, row: C.rows[1] }; };
+test('a cracked one: he knocks, 1.1 s later it comes down whole with its petal and lies there, a step 30 high; the petal is his then, and not through the stone; both settings alike', () => {
+  for (const set of ['normal', 'easy'] as const) {
+    const { r, C, row } = cracked(set), it = row.petals[0].it, s = row.stones[0];
+    r.stand(mid(0), F); wait(r, 8); const n = r.e.player.flowers ?? 0; r.frame({ press: true, jump: true }); wait(r, 12);
+    assert.equal(s.phase, 'breath'); assert.ok(!row.petals[0].taken && it.collected, 'through the stone he cannot have it');
+    for (let f = 0; f < 60 && !s.fall; f++) r.frame({ right: r.p.x < mid(1) });
+    for (let f = 0; f < 60 && !s.fall!.lies; f++) r.frame({ right: r.p.x < mid(1) });
+    const at = (w: string) => C.log.find((e) => e.what === w)!.t;
+    assert.ok(Math.abs(at('falls') - at('cracks') - 1.1) < 0.05, `${at('falls') - at('cracks')}`); assert.ok(at('lies') - at('falls') < 0.6);
+    assert.equal(s.fall!.y, F - 30); assert.ok(row.rims[0].every((q) => q.broken) && !row.mids[0].broken);
+    assert.ok(!it.collected && Math.abs(it.y - (F - 30 - 22)) < 1, 'the petal lies on it');
+    for (let f = 0; f < 60 && !row.petals[0].taken; f++) r.frame({ left: true });
+    assert.ok(row.petals[0].taken && it.collected, 'and it is his'); void n;
+    // (it is a step: he is up on it by walking, and down again at the other side)
+    let on = false; for (let f = 0; f < 60 && r.p.x > mid(0) - 90; f++) { const y = r.p.y; r.frame({ left: true }); on ||= r.p.grounded && r.p.y === F - 30; assert.ok(Math.abs(r.p.y - y) < 32); }
+    assert.ok(on, 'up on it'); wait(r, 20); assert.equal(r.p.y, F);
+  }
+});
+test('it hurts nobody: wherever he is under it, still, walking or hopping, a wall beside him or none, he is pushed out from under it, no faster than he can see, and never in the stone', () => {
+  for (const set of ['normal', 'easy'] as const) for (const i of [0, 1]) for (let off = -66; off <= 66; off += 12) for (const how of ['still', 'left', 'right', 'hops'] as const) {
+    const { r, row } = cracked(set, ['ccp']), s = row.stones[i], hp = r.p.hp; r.safe = false;
+    r.stand(mid(i) + off, F); wait(r, 6); r.frame({ press: true, jump: true }); wait(r, 12); assert.equal(s.phase, 'breath');
+    for (let f = 0; f < 60 && !s.fall; f++) { r.frame({ left: how === 'left' && r.p.x > mid(i) - 8, right: how === 'right' && r.p.x < mid(i) + 8, press: how === 'hops' && f % 14 === 0, jump: how === 'hops' }); }
+    let x = r.p.x, y = r.p.y;
+    for (let f = 0; f < 40; f++) {
+      r.frame({ left: how === 'left', right: how === 'right', press: how === 'hops' && f % 14 === 0, jump: how === 'hops' });
+      const q = s.fall!, inside = Math.abs(r.p.x - mid(i)) < CEIL.falls / 2 + CEIL.half - 6 && r.p.y > q.y + 4 && r.p.y - CEIL.tall < q.y + CEIL.thick - 4;
+      assert.ok(Math.abs(r.p.x - x) < 26, `${set} ${i} ${off} ${how}: ${Math.round(Math.abs(r.p.x - x))} px in a step`);
+      assert.ok(!inside || q.lies, `${set} ${i} ${off} ${how}: in the stone as it falls: x ${Math.round(r.p.x - mid(i))}, feet ${Math.round(r.p.y - q.y)} under its top`);
+      x = r.p.x; y = r.p.y;
+    }
+    void y; assert.ok(s.fall!.lies && r.p.y <= F + 0.5 && r.p.x > 20, 'it is down, and he is on the floor or on it'); assert.equal(r.p.hp, hp);
+  }
+});
+test('beside a wall it pushes him the other way; trodden on from above he rides it down; what it leaves is his way up; put back, it still lies there', () => {
+  for (const set of ['normal', 'easy'] as const) {
+    // (the last stone, against the right side: he stands between it and the wall)
+    { const { r, row } = cracked(set, ['ppc', 'ppp']); r.stand(mid(2) + 40, F); wait(r, 6); r.frame({ press: true, jump: true }); wait(r, 70); assert.ok(row.stones[2].fall?.lies); assert.ok(r.p.grounded && r.p.x < mid(2) - 40, `${r.p.x - mid(2)}`); }
+    { const { r, row, C } = cracked(set, ['pcp', 'ppp']); r.stand(mid(1), F - 135); wait(r, 2); assert.equal(row.stones[1].phase, 'breath'); let least = 1; for (let f = 0; f < 60 && !row.stones[1].fall?.lies; f++) { r.frame({}); if (row.stones[1].fall) least = Math.min(least, r.p.grounded && Math.abs(r.p.y - row.stones[1].fall.y) < 1.5 ? 1 : 0); } assert.equal(least, 1, 'on it all the way'); wait(r, 5); assert.equal(r.p.y, F - 30); assert.ok(C.log.some((e) => e.what === 'lies')); }
+    // (never shut in: from anywhere on it he walks off it, either way, his head between its neighbours and all)
+    { const { r, row } = cracked(set, ['pcp', 'ppp']); r.stand(mid(1) + 30, F); wait(r, 4); r.frame({ press: true, jump: true }); wait(r, 80); for (let off = -44; off <= 44; off += 8) for (const dir of [1, -1]) { r.stand(mid(1) + off, F - 30); wait(r, 6); for (let f = 0; f < 45; f++) r.frame({ right: dir > 0, left: dir < 0 }); assert.ok(r.p.y === F && (r.p.x - mid(1)) * dir > 60, `${set}: from ${off} going ${dir} he is at ${Math.round(r.p.x - mid(1))}, ${r.p.y - F}`); } assert.ok(row.stones[1].fall?.lies); }
+    for (const from of [-90, -60, -30, 0, 30, 60, 90]) for (const dir of [1, -1]) {
+      const { r, row } = cracked(set, ['pcp', 'ppp']); r.stand(mid(1) + 90, F); wait(r, 4); r.stand(mid(1) + 30, F); wait(r, 4); r.frame({ press: true, jump: true }); wait(r, 80); assert.ok(row.stones[1].fall?.lies);
+      r.stand(mid(1) + from, Math.abs(from) < 38 ? F - 30 : F); wait(r, 6);
+      if (Math.abs(from) > 38) for (let f = 0; f < 30 && Math.abs(r.p.x - mid(1)) > 12; f++) r.frame(from < 0 ? { right: true } : { left: true });
+      wait(r, 6); assert.ok(hops(r, 8, dir, 9).up || r.p.y === F - 135, `${set} from ${from} to ${dir}: ${r.p.y - F}`);
+      const e = r.e as unknown as { loseLife?: (why: string) => void }; r.safe = false; delete e.loseLife; e.loseLife!('hurt'); wait(r, 90); assert.ok(row.stones[1].fall?.lies && row.mids[1].y === F - 30);
+    }
+  }
+});
 test('the toy: its petals lie on stone, never over a hole he came by; a ceiling that cannot be is refused in words', () => {
   assert.equal(petalAt(['Fpp', 'ppF'], 0), W.x + 2 * CEIL.w + 90);
   assert.equal(petalAt(['Fpp', 'ppF'], 1), W.x + CEIL.w + 50);
@@ -109,6 +160,10 @@ test('the toy: its petals lie on stone, never over a hole he came by; a ceiling 
   assert.match(bad({ stones: 'Fxp' }), /one letter each/);
   for (const [two, n] of [['FFp', 1], ['pFo', 2], ['oFp', 1]] as const) assert.match(bad({ stones: two }), new RegExp(`stones ${n} and ${n + 1} both open: a plain one between them`));
   assert.equal(bad({ stones: 'FpF' }), '');
+  assert.equal(bad({ stones: 'ccp', petals: [0] }), '');
+  assert.match(bad({ stones: 'ccc' }), /every stone can come down and no floor beside them/);
+  assert.equal(bad({ stones: 'ccc' }, [...floors, { x0: 920, x1: 1200, y: 865 }]), '');
+  assert.match(bad({ stones: 'oop', petals: [0] }), /a petal on stone 1: there is no stone/);
   assert.match(bad({ y: 900 }), /his head is at the stone before he hops/);
   assert.match(bad({ y: 830 }), /neither in his reach nor out of it/);
   assert.match(bad({ x: 1800 }), /nothing under stone 2/);
