@@ -170,7 +170,8 @@ test('BOARDS ARE SAFE, ALWAYS: no otter comes up as high as a board it comes up 
 test('THE BLUE TURNS: a pool of its own, roots from its first yard; whoever runs in meets the gray 3 s or more after it set out, whoever dawdles later; and where they meet it is knee deep', () => {
   for (const s of SETTINGS) {
     const w = all(s, 'water').find((q) => q.mud)!, says = all(s, 'says').find((q) => q.text === LINES_61.mud)!, knee = all(s, 'floors').find((f) => f.x0 === w.x0 && f.y === SEA + 30)!;
-    assert.ok(says.x <= w.x0 && says.x > w.x0 - 150, 'Dot speaks as he goes in');
+    // (she speaks once he is in, 2.5 s or more before a runner is where it can cost anything)
+    assert.ok(says.x >= w.x0 && (knee.x1 - says.x) / 285 >= 2.5, `${s}: ${((knee.x1 - says.x) / 285).toFixed(1)} s`);
     const walk = (v: number) => { let x = w.x0, front = mudStart(w), t = 0; while (x < front - MUD.edge && t < 60) { x += v / 30; front = mudStep(w, front, x, 1 / 30, s === 'easy'); t += 1 / 30; } return { x, t }; };
     for (const v of [285, 200, 120, 60]) { const m = walk(v); assert.ok(m.t >= (s === 'easy' ? 2.6 : 3), `${s}, ${v} px/s: ${m.t.toFixed(1)} s`); assert.ok(m.x + MUD.edge * 0.5 < knee.x1, `${s}, ${v} px/s: met at ${Math.round(m.x - w.x0)}, knee deep to ${knee.x1 - w.x0}`); }
     assert.ok(knee.y - SEA < GRAY_UNDER, 'he stands in it and it does not have him');

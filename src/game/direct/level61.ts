@@ -229,7 +229,8 @@ function lay61(s: Setting): { layout: DirectLayout; marks: Marks61 } {
   beat('7b the blue turns', m7, e7, {
     floors: [ground(m7, M0, 60), bed(M0, e7), bough(M0, knee7, -30)], flags: [at(m7 + 60, 60)],
     water: [{ kind: 'clear', x0: M0, x1: e7, y: SEA, bed: BED, fish: 3, mud: { from: 'right', at: e7 - 260 }, roots: mud7.roots, petals: mud7.gaps.slice(1, n7).map((x): [number, number] => [x, SEA - 126]) }],
-    says: [dot(M0 - 40, LINES_61.mud, { passX: M0 + 700 })],
+    // (she speaks as the brown comes into an upright picture, not over blue water; DIRECT-63 read it as somebody new)
+    says: [dot(M0 + 70, LINES_61.mud, { passX: M0 + 800 })],
   });
   // 8 THE CRUX. In by two roads; the flag; six stumps and two otters, turn about: one in the gap past 2, one past 5, and 5 is one of the boards
   const i8 = row(e7 + 240, 5, 110, g, 22), k8 = i8.end, C = k8 + 330, x8 = uneven(C, E.crux.w, E.crux.g, E.crux.up), five = x8.roots[4];
