@@ -3,6 +3,8 @@
  *   the dug hole   he digs, the sea comes in: nothing of the mud stays, no sand hangs over open water
  *   the puddle     gray while the sea is out, gone once it is in, there again for the next start
  *   the mud        that starts in the middle of a long water comes from there, not from the far end
+ *   no moves       a tide that has nothing to do changes no way: the bots go theirs, step for step
+ *   the mast       lies, a floor; stands as the water comes, its nest a floor
  *   the rows       tideFaults throws on each bad one, in words
  */
 import './headlessDom.ts';
@@ -13,13 +15,15 @@ import { DIRECT_LEVELS } from './direct/registry.ts';
 import { layDirect, type DirectLayout, type Floor } from './direct/lay.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { LOW_TOY } from './direct/tideHarness.ts';
-import { MUD_BEHIND, stageAt, tideRests, type TideRow } from './tide.ts';
+import { MAST, mastUp, MUD_BEHIND, stageAt, tideFaults, tideRests, type MastRow, type TideLaid, type TideRow } from './tide.ts';
 import { TidePiece, type TideNow } from './pieces/tidePiece.ts';
 import type { OpenWaterPiece } from './pieces/openWaterPiece.ts';
 import type { Bed } from './openWaterArt.ts';
 import type { OpenWaterRow } from './openWater.ts';
 import { mudOpen } from './softMud.ts';
 import { setDifficulty } from './difficulty.ts';
+import { castRun } from '../../tools/inspect/castBots.ts';
+import { TIDE_SKILL } from '../../tools/inspect/tideSkill.ts';
 
 type Setting = 'normal' | 'easy';
 const run = (r: RealPlay, n: number, pad: Pad, each?: () => void) => { for (let i = 0; i < n; i++) { r.frame(pad); each?.(); } };
@@ -83,7 +87,7 @@ test('he digs, the sea comes in: nothing of the mud stays in the hole, and no sa
     assert.equal(tide(r).y, F.mark);
     sandLies(r, 'the sea in');
     for (const [a, b] of [F.road, F.sea]) for (let x = a + 5; x < b; x += 10) {
-      const bed = (water(r).beds[tide(r).row.water] as Bed[]).find((q) => x >= q.w0 && x < q.w1)!;
+      const bed = (water(r).beds[tide(r).row.water] as Bed[]).find((q) => q.y > F.mark + 200 && x >= q.w0 && x < q.w1)!;
       assert.equal(bed.y, F.ground, `the hole at x ${x} is open down to its floor`);
       assert.ok(!r.stage.platforms.some((p) => !p.broken && p.type === 'solid' && x > p.x && x < p.x + p.width && p.y > 970 && p.y < F.ground), `nothing stands in the hole at x ${x}`);
     }
@@ -93,6 +97,16 @@ test('he digs, the sea comes in: nothing of the mud stays in the hole, and no sa
     run(r, 90, { left: true, down: true });
     assert.ok(r.p.x < F.road[0] - 20, `through his own hole: x ${Math.round(r.p.x)}`);
   }, flats((t) => { delete (t.moves[0] as { mud?: unknown }).mud; }));
+});
+
+test('under a rock that hangs in it the water goes on: a floor of its own there, and its tint with no gap', () => {
+  onToy(() => {
+    const r = new RealPlay(LOW_TOY, 1), beds = water(r).beds[tide(r).row.water] as Bed[], rock = [1700, 1900];
+    for (let x = rock[0] + 5; x < rock[1]; x += 10) assert.ok(beds.some((b) => x >= b.w0 && x < b.w1 && b.y === F.ground && b.top === 700 + 8), `water under the rock at x ${x}`);
+    assert.ok(beds.filter((b) => b.top !== undefined).every((b) => b.y > b.top! && b.w0 >= rock[0] - 6 && b.w1 <= rock[1] + 6 && !b.bare), 'and only there: wide enough for sand of its own');
+    run(r, 2, {});
+    sandLies(r, 'the sea out');
+  }, flats((_t, L) => { L.beats[0].floors!.push({ x0: 1700, x1: 1900, y: 700, thin: 150 }); }));
 });
 
 test('a gray puddle in the sea\'s stretch: it has him while the sea is out, is gone once it is in, and lies there again at the next start', () => {
@@ -151,6 +165,93 @@ test('mud that starts in the middle of a long water comes from there', () => {
   });
 });
 
+test('a tide with no moves leaves the bots their own way: the same run, step for step, with the skill for it and without', () => {
+  const still = (_s: Setting): DirectLayout => ({
+    width: 2400, height: 1300, spawn: { x: 150, floor: 600 }, exit: { x: 2250, floor: 380 },
+    beats: [{
+      name: 'a bridge over it, and a climb', x0: 0, x1: 2400, floors: [{ x0: 0, x1: 900, y: 600 }, { x0: 900, x1: 1200, y: 1100 }, { x0: 900, x1: 1200, y: 600, thin: 60 }, { x0: 1200, x1: 1700, y: 600 }, { x0: 1700, x1: 2400, y: 380 }],
+      climbs: [{ x: 1665, top: 250, bottom: 580 }], // (a vine: a way the tide's own planner does not know)
+      tides: [{ id: 'low', x0: 900, x1: 1200, bed: 1100, from: 1000, gray: true, follows: { gap: 300, top: 900 }, moves: [] }],
+    }],
+  });
+  onToy(() => {
+    try {
+      for (const bot of ['adult', 'child']) {
+        const [a, b] = [true, false].map((on) => { TIDE_SKILL.on = on; return castRun(bot, 'normal', LOW_TOY, 1, 'touch', false, true); });
+        assert.ok(a.pass, `${bot} reaches the door: ${JSON.stringify(a).slice(0, 700)}`);
+        assert.equal(JSON.stringify(a), JSON.stringify(b), `${bot}: the same run`);
+      }
+    } finally { TIDE_SKILL.on = true; }
+  }, still);
+});
+
+test('gray that has followed him up and then moves: the move is measured from where the climb left it, in the check and in the running', () => {
+  const tall = (to: number) => (_s: Setting): DirectLayout => ({
+    width: 1400, height: 3000, spawn: { x: 250, floor: 2600 }, exit: { x: 1250, floor: 500 },
+    beats: [{
+      name: 'the climb', x0: 0, x1: 1400,
+      floors: [{ x0: 0, x1: 200, y: 500 }, { x0: 200, x1: 300, y: 2600 }, { x0: 300, x1: 1000, y: 2900 }, { x0: 1000, x1: 1400, y: 500 }, ...Array.from({ length: 24 }, (_, i) => ({ x0: i % 2 ? 560 : 300, x1: i % 2 ? 780 : 520, y: 2600 - 84 * (i + 1), thin: 30 }))],
+      flags: [{ x: 670, floor: 2600 - 84 * 24 }],
+      tides: [{ id: 'sky', x0: 200, x1: 1000, bed: 2900, from: 2760, gray: true, follows: { gap: 300, top: 900 }, moves: [{ when: { above: 700, x0: 300, x1: 780 }, to, clear: 'bed', back: { x: 1100, floor: 500 } }] }],
+    }],
+  });
+  onToy(() => {
+    assert.doesNotThrow(() => layDirect(threadFixtureLevel(LOW_TOY), tall(516)('normal'), 'normal'), '384 px from where it is, 2244 from where it began');
+    const r = new RealPlay(LOW_TOY, 1);
+    r.safe = false;
+    run(r, 2, {});
+    const q = tide(r, 'sky');
+    q.y = 900; // (as the climb left it)
+    put(r, 670, 2600 - 84 * 24 - 2);
+    let n = 0;
+    while (!moments(r).includes(tideRests('sky', 0)) && n++ < 400) r.frame({});
+    assert.equal(q.y, 516);
+    assert.ok(n / 30 < 5.5, `it is there in ${(n / 30).toFixed(1)} s`);
+  }, tall(516));
+});
+
+/** a mast by the puddle, the sea out: it lies over it, from 860 to the left end of the stretch between the two rocks */
+const MASTED: MastRow = { x: 1180, floor: F.ground, long: 480, lies: -1, w: 110 }, LOW_MARK = 720;
+const mast = (m: Partial<MastRow> = {}): Tweak => (t, L) => {
+  t.masts = [{ ...MASTED, ...m }];
+  t.moves = [{ ...t.moves[0], to: LOW_MARK, mud: undefined }];
+  t.floats = [];
+  // (a stair at its left end to get out by at that mark, a shelf beside the nest)
+  L.beats[0].floors!.push({ x0: 1270, x1: 1370, y: LOW_MARK - 20, thin: 60 }, { x0: F.x0, x1: F.x0 + 90, y: LOW_MARK - 16, thin: 60 });
+};
+
+test('a mast lies over the puddle, a floor to cross it on; the sea in, it stands and its nest is a floor; at the next start it lies again', () => {
+  onToy(() => {
+    const r = new RealPlay(LOW_TOY, 1), q = () => tide(r).masts[0], hp = () => r.p.hp;
+    r.safe = false;
+    r.p.swim = undefined;
+    put(r, 1150, F.ground - MAST.thick - 2);
+    const h = hp();
+    run(r, 90, { left: true });
+    assert.ok(r.p.x < F.puddle[0] - 20 && hp() === h, `over the puddle on it, dry: x ${Math.round(r.p.x)}, ${h} to ${hp()}`);
+    assert.ok(!q().lying.broken && q().nest.broken, 'lying: no nest to stand on');
+    dig(r, F.road[0], 'road');
+    dig(r, F.sea[0], 'sea');
+    let half = 0;
+    for (let n = 0; n < 240 && !moments(r).includes(tideRests('sea', 0)); n++) { r.frame({}); if (q().up > 0 && q().up < 1) { half++; assert.ok(q().lying.broken && q().nest.broken, 'on its way up it is no floor'); } }
+    assert.ok(half > 5, 'it takes its time');
+    assert.ok(q().up === 1 && q().lying.broken && !q().nest.broken, 'it stands');
+    r.p.swim = undefined;
+    put(r, MASTED.x, F.ground - MASTED.long - 6);
+    run(r, 20, {});
+    assert.ok(r.p.grounded && Math.abs(r.p.y - (F.ground - MASTED.long)) < 2, `he stands in the nest: y ${Math.round(r.p.y)}`);
+    r.p.swim = undefined;
+    put(r, 1320, LOW_MARK - 24);
+    for (let n = 0; n < 60 && !(r.p.grounded && r.p.y < F.ground - MASTED.long + 2); n++) r.frame({ left: true, jump: true, press: n === 8 });
+    assert.ok(r.p.grounded && Math.abs(r.p.y - (F.ground - MASTED.long)) < 2, `a hop from the shelf beside it: x ${Math.round(r.p.x)}, y ${Math.round(r.p.y)}`);
+    const again = new RealPlay(LOW_TOY, 1), m = tide(again).masts[0];
+    run(again, 2, {});
+    assert.ok(m.up === 0 && !m.lying.broken && m.nest.broken, 'the next start: it lies');
+  }, flats(mast()));
+  assert.deepEqual([LOW_MARK, F.ground - MAST.from, F.ground - MAST.from - MAST.swing].map((y) => mastUp(MASTED, y)), [1, 0, 1]);
+  assert.equal(mastUp(MASTED, 100000), 0);
+});
+
 test('a bad row is refused, in words', () => {
   const gray = (x0: number, x1: number, y: number): OpenWaterRow => ({ kind: 'gray', x0, x1, y, bed: F.bed });
   const cases: Array<[string, Tweak, RegExp]> = [
@@ -161,10 +262,37 @@ test('a bad row is refused, in words', () => {
     ['mud from nowhere', (t) => { (t.moves[0].mud as { start: number }).start = 1300 + MUD_BEHIND - 40; }, /its mud starts 520 px behind its point/],
     ['mud from outside', (t) => { (t.moves[0].mud as { start: number }).start = 2700; }, /its mud starts at x 2700, which is not in it/],
   ];
+  const masts: Array<[string, Partial<MastRow>, RegExp]> = [
+    ['too short', { long: 150 }, /the mast at x 1180 is 150 px long: 160 to 520/],
+    ['no foot', { x: 1000 }, /the mast at x 1000 has no floor under its foot/],
+    ['through the rock', { x: 1500, long: 420 }, /stands up through what is at x 1500/],
+    ['a nest out of reach', { long: 515 }, /its nest stands 135 px over the mark 720, over 130, and nothing beside it is a hop away/],
+    ['a nest in the water', { long: 390 }, /its nest stands 10 px over the mark 720/],
+    ['a nest too narrow', { w: 80 }, /its nest is 80 px wide/],
+    ['out of its water', { x: 700 }, /the mast at x 700 leaves its water/],
+  ];
+  for (const [what, m, says] of masts) cases.push([what, mast(m), says]);
+  cases.push(['a shelf he swims under', (t, L) => { mast()(t, L); for (const f of L.beats[0].floors!) if (f.thin === 60) f.thin = 30; }, /under 16 he swims under it/]);
+  cases.push(['lights on it', (t) => { (t as unknown as { lights: unknown }).lights = []; }, /has `lights`: a gray that moves/]);
+  cases.push(['half up', (t, L) => { mast()(t, L); (t.moves[0] as { to: number }).to = F.ground - 90; }, /stands half up at the mark 1010/]);
+  // (a barrel in the puddle, under it: 42 px clear of it dry. It wakes in time, or it is refused)
+  const barrel = (wakes?: number): Tweak => (t, L) => { mast(wakes === undefined ? {} : { wakes })(t, L); t.floats = [{ kind: 'barrel', x: 940, w: 80, on: F.bed }]; };
+  cases.push(['a float under it, on the same floor', (t, L) => { mast()(t, L); t.floats = [{ kind: 'raft', x: 740, w: 140, on: F.ground }]; }, /lies over the raft at x 740, which comes up into it/]);
+  cases.push(['a float that comes up into it', barrel(), /lies over the barrel at x 940, which comes up into it as the water stands at 11\d\d/]);
+  cases.push(['one that wakes too late', barrel(900), /wakes at 900, later than of itself \(1076\)/]);
   onToy(() => {
     for (const s of ['normal', 'easy'] as const) {
+      assert.doesNotThrow(() => layDirect(threadFixtureLevel(LOW_TOY), flats(mast())(s), s), `the row with a mast, ${s}`);
+      assert.doesNotThrow(() => layDirect(threadFixtureLevel(LOW_TOY), flats(barrel(1180))(s), s), `a barrel under it, and it wakes in time, ${s}`);
       assert.doesNotThrow(() => layDirect(threadFixtureLevel(LOW_TOY), flats()(s), s), `the row itself, ${s}`);
       for (const [what, tweak, says] of cases) assert.throws(() => layDirect(threadFixtureLevel(LOW_TOY), flats(tweak)(s), s), says, `${what}, ${s}`);
     }
   });
+});
+
+test('a tide with a light on its own water is refused: its baked pictures would be made again every frame it moves', () => {
+  const row: TideLaid = { id: 'sea', x0: 0, x1: 900, bed: 1200, from: 1000, moves: [], follows: { gap: 120, top: 900 }, water: 0, floatIds: [] };
+  const say = (lights?: unknown) => tideFaults([row], [], [], [], false, [{ kind: 'gray', x0: 0, x1: 900, y: 900, bed: 1200, ...(lights ? { lights } : {}) } as never]).filter((q) => /has lights on its own water/.test(q)).length;
+  assert.equal(say([{ x: 300, r: 120 }]), 1);
+  assert.equal(say(), 0);
 });

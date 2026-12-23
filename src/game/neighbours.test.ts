@@ -168,6 +168,7 @@ test('one that comes up under a swimmer takes him up on her back; a swimmer clim
 // ───────────── the herd
 const herdOf = (r: RealPlay, k = 1): HerdRun => piece(r).herds[k];
 /** he hops from back to back: `rest` s on each; at the arch up, and down when one waits (or `drop` on whoever comes by); on her back he waits for the breath */
+const ringsBy = (r: RealPlay): ReadonlyArray<{ x: number; phase: string }> => ((r.e as unknown as { pieces: Array<{ kind: string; now?: ReadonlyArray<{ x: number; phase: string }> }> }).pieces.find((q) => q.kind === 'rings')?.now ?? []);
 function pilot(r: RealPlay, h: HerdRun, rest: number, o: { drop?: 'first' } = {}): () => Pad {
   let stood = 0, press = 0;
   return () => {
@@ -188,6 +189,8 @@ function pilot(r: RealPlay, h: HerdRun, rest: number, o: { drop?: 'first' } = {}
       if (last && (h.h.row.breath !== undefined || h.s < h.by - 4)) return {};
       // (a person sees that nobody is there yet)
       if (n.next && n.next.phase !== 'up') return p.x > lip - 44 ? {} : { right: true };
+      // (nor does he hop into what the rings foretell)
+      if (n.next && ringsBy(r).some((q) => q.phase !== 'quiet' && q.x > lip - 10 && q.x < n.next!.x)) return p.x > lip - 44 ? {} : { right: true };
       return stood < rest ? {} : p.x > lip - 24 ? jump({ right: true }) : { right: true };
     }
     const tx = n.next ? n.next.x : h.h.plan.x1 + 60;
@@ -408,6 +411,21 @@ test('a back of a line with a way of its own: one dives early, the next comes up
   });
 });
 
+test('over clear water nothing sets him back: he swims out onto the bank he came from, and the herd is there as he first met it', () => {
+  each(HERD_TOY, (s) => {
+    const T = herdRow(s), r = fresh(HERD_TOY), h = piece(r).herds[0], first = h.lines[0].b[0];
+    put(r, T.l0 - 100, 766);
+    run(r, 40, pilot(r, h, 0.5), () => h.started && h.s > 120);
+    assert.ok(h.started && h.s > 120, 'well on his way');
+    // (off her, and out again on the near bank)
+    put(r, T.l0 - 120, 766); run(r, 0.3);
+    const ready = run(r, WAIT_MOST, {}, () => !h.started && h.s === 0 && h.cur === -1 && first.phase === 'up' && Math.abs(first.x - T.lp.lines[0].at[0]) < 0.5);
+    assert.ok(ready >= 0 && ready < 3, `${s}: there again after ${ready.toFixed(1)} s`);
+    run(r, 60, pilot(r, h, 0.5), () => h.over);
+    assert.ok(h.over, `${s}: and over, the second time`);
+  });
+});
+
 test('a hop is as wide as it looks: while he is in the air the line all but stops, and it strolls on with him', () => {
   each(HERD_TOY, (s) => {
     const T = herdRow(s), r = fresh(HERD_TOY), h = herdOf(r);
@@ -420,6 +438,27 @@ test('a hop is as wide as it looks: while he is in the air the line all but stop
       return false;
     });
     assert.ok(h.over && hops >= 3, `${s}: ${hops} hops`);
+  });
+});
+
+test('the otter past the calf: he may wait at her very lip and it never has him, and in her last second nothing new rises: the gap is his', () => {
+  each(HERD_TOY, (s) => {
+    const T = herdRow(s), r = fresh(HERD_TOY), h = herdOf(r);
+    put(r, T.h0 - 100, 766);
+    run(r, 60, pilot(r, h, 0.3), () => h.line === 1 && !h.passing && h.cur === 1);
+    const [, c, m] = h.lines[1].b;
+    assert.equal(c.who, 'calf');
+    let rang = 0, up = 0, late = 0;
+    run(r, 6, () => ({ right: r.p.grounded && c.x + c.w / 2 - r.p.x > 6 }), () => {
+      if (c.phase !== 'up') return true;
+      for (const q of ringsBy(r)) { if (q.phase === 'rings') { rang++; if (shiverOf(c, s === 'easy') > 0.05) late++; } else if (q.phase !== 'quiet') up++; }
+      return false;
+    });
+    // (Easy's beat is longer: this once her last second calls it off before it is up)
+    assert.ok(rang > 5 && (up > 0 || s === 'easy'), `${s}: it rang ${rang} and was up ${up}`);
+    assert.equal(late, 0, `${s}: rings in her last second`);
+    assert.equal(r.p.hp, r.p.maxHp, `${s}: it had him where he stood`);
+    assert.ok(m.x > c.x);
   });
 });
 

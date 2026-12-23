@@ -21,7 +21,8 @@ import { threadFixtureConfig, threadFixtureFor, threadFixtureLevel } from './thr
 import { V_AT, V_TOY, vRow, vToyLayout } from './direct/theVHarness.ts';
 import { hangOf, inMud, MUD_OFF, pokeTimes, standFor, TOES, V, V_HELP, V_MOMENTS, type VRow } from './theV.ts';
 import { RINGS_HELP } from './ringsUp.ts';
-import { paintV, V_FRAMES, type VFrame } from './theVArt.ts';
+import { paintV, V_FRAMES, WAKE_LONG, type VFrame } from './theVArt.ts';
+import type { PieceHost } from './stagePiece.types.ts';
 import { ROPE_FRAMES } from './heroRopeData.ts';
 import { ROPE_K } from './heroRope.ts';
 import { validateStage } from './levelCheck.ts';
@@ -419,6 +420,22 @@ test('he prods somebody else, twice, and gives up and goes; a piece may move the
   }, layout);
 });
 
+test('a neighbour of that name: he prods her where she is, and never while she carries Pokey', () => {
+  setDifficulty('normal');
+  const layout = (s: Setting): DirectLayout => { const L = vToyLayout(s), T = vRow(s), b = L.beats[0]; b.theV = [{ ...b.theV![0], mud: undefined, prods: { name: 'mum', x: T.dry[0] + 100, from: T.dry[0] + 60 } }]; return L; };
+  onToy(() => {
+    const T = vRow('normal'), r = at(T.dry[0] + 120, DRY), w = piece(r), q = w.now[0], her = { x: T.dry[0] + 200, carries: true };
+    const host = (r.e as unknown as { pieceHost: { neighbourAt(id: string): typeof her | null } }).pieceHost;
+    assert.equal(host.neighbourAt('mum'), null, 'none of that name on this row');
+    host.neighbourAt = (id) => (assert.equal(id, 'mum'), her);
+    run(r, 200, {}, () => { assert.ok(q.mode !== 'prod', 'she carries him: he keeps his spear to himself'); });
+    her.carries = false;
+    let n = 0, was = 'quiet';
+    until(r, 700, {}, () => { her.x += 0.3; if (q.phase === 'rise' && was !== 'rise') { n++; assert.ok(Math.abs(q.px - her.x) < 40, `at ${Math.round(q.px)}, she is at ${Math.round(her.x)}`); } was = q.phase; return q.mode === 'gone'; });
+    assert.equal(n, V.prods);
+  }, layout);
+});
+
 test('the rows: every bad row throws, in words; the toy is right on both settings', () => {
   type Q = { L: DirectLayout; r: { -readonly [K in keyof VRow]: VRow[K] }; rows: VRow[] };
   const base = (): Q => {
@@ -463,4 +480,35 @@ test('every picture paints, no frame makes a gradient, a filter or a clip, and t
   for (const n of Object.keys(V_FRAMES) as VFrame[]) for (let i = 0; i < V_FRAMES[n].n; i++) assert.doesNotThrow(() => paintV(n, i, g as CanvasRenderingContext2D), n);
   assert.equal(threadFixtureConfig('the-v'), null);
   assert.equal(threadFixtureFor(V_TOY), null);
+});
+
+test('his wake ends clear of the light, whichever way he whips round; by night his eyes show where he rests, by day never', () => {
+  setDifficulty('normal');
+  onToy(() => {
+    const T = vRow('normal'), r = at(T.eOn[1] - 40, LOW), q = piece(r).now[4], w = r.e as unknown as { openW: { hushed(x: number): boolean } };
+    run(r, 60, {});
+    // (a light that goes to and fro past him, as fast as one may, with room for him at both its sides)
+    let f = 0, seen = 0, whips = 0, was = q.dir, tail = q.tail;
+    const mid = (T.e[0] + T.e[1]) / 2, half = (T.e[1] - T.e[0]) / 2 - 90, light = () => mid + Math.sin((f / 30) * (140 / half)) * half;
+    w.openW.hushed = (x) => Math.abs(x - light()) < 60;
+    run(r, 900, {}, () => {
+      if (q.dir !== was && Math.abs(q.v) > 60) { whips++; assert.ok(q.tail < 0.15, `frame ${f}: a wake ${q.tail} long at once`); }
+      was = q.dir; tail = q.tail;
+      if (q.there > 0 && tail > 0.08 && Math.abs(q.v) > 5) { seen++; for (let d = 0; d <= tail * WAKE_LONG + 30; d += 3) assert.ok(!w.openW.hushed(q.x - q.dir * d), `frame ${f}: lit ${d} px behind him, his wake ${Math.round(tail * WAKE_LONG)} px`); }
+      f++;
+    });
+    assert.ok(seen > 60 && whips > 0, `his wake was there to see ${seen} frames, ${whips} whips round`);
+    // his eyes: on the layer over the dark, at night alone
+    const v = piece(r) as unknown as { nights: Array<{ x0: number; x1: number; top: number; bottom: number }>; nightAt(x: number, y: number): number; draw: TheVPiece['draw'] };
+    const drawn = (x: number, since = -1) => { let n = 0; const ctx = new Proxy({}, { get: (_t, k) => (k === 'drawImage' ? () => { n++; } : k === 'globalAlpha' ? 1 : () => {}), set: () => true }) as unknown as CanvasRenderingContext2D; Object.assign(q, { x, there: 1, since, mode: 'stroll' }); v.draw(ctx, 'glow', (r.e as unknown as { pieceHost: PieceHost }).pieceHost); return n; };
+    const open = T.light, under = (T.eOn[0] + T.eOn[1]) / 2;
+    r.e.camera.x = open - 200;
+    assert.equal(drawn(open) + drawn(under), 0, 'by day nothing');
+    v.nights = [{ x0: T.e[0] - 400, x1: T.e[1] + 400, top: -400, bottom: 4000 }];
+    assert.equal(v.nightAt(q.x, q.w.y), 1);
+    assert.equal(drawn(open), 2, 'by night his head, and the ring it makes on the water');
+    r.e.camera.x = under - 200;
+    assert.equal(drawn(under), 1, 'under a root his eyes alone');
+    assert.equal(drawn(under, 0.2), 0, 'and not while he pokes: he is seen by that');
+  });
 });

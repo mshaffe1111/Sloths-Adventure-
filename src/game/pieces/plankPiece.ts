@@ -13,7 +13,8 @@ import type { GeneratedStage } from '../stageGenerator.ts';
 import type { OpenWaterRow } from '../openWater.ts';
 import type { Platform } from '../types.ts';
 import { drawAfter } from '../ringsArt.ts';
-import { BOARD, dipAt, fallenAt, holdOf, letGo, loadAt, odd, plankAt, plankCount, PLANKS, sagAt, type PlankPose } from '../plankWalk.ts';
+import { putPost, warmBaskets } from '../basketArt.ts';
+import { BOARD, dipAt, fallenAt, holdOf, letGo, loadAt, odd, plankAt, plankCount, planksOf, PLANKS, sagAt, type PlankPose } from '../plankWalk.ts';
 
 const DENSITY = 2;
 const sheet = (url: string) => {
@@ -72,8 +73,8 @@ export interface WalkNow {
   below: number; wet: boolean;
   /** the planks whose splash has been made */
   splashed: Set<number>;
-  /** what its two ends are tied to: the earth or the bough beside it, or (nothing there) a liana, up to `up` (y; -Infinity: out of sight) */
-  ends: ReadonlyArray<{ x: number; earth: boolean; up: number }>;
+  /** what its two ends are tied to: the earth or the bough beside it; with nothing there an old post in the water, or, high up, a liana up to `up` (y; -Infinity: out of sight) */
+  ends: ReadonlyArray<{ x: number; by: 'earth' | 'post' | 'liana'; up: number }>;
 }
 interface HungNow { p: Platform; /** s since he landed, under 0: nobody on it; how far down, how far it leans */ s: number; down: number; lean: number; ups: readonly [number, number] }
 /** the underside of the lowest floor over (x, y): where a liana ends; none: it runs on */
@@ -91,10 +92,10 @@ export class PlankPiece implements StagePiece {
     this.boards = hung.map((p) => ({ p, s: -1, down: 0, lean: 0, ups: [overIt(all, p.x + 20, p.y), overIt(all, p.x + p.width - 20, p.y)] as const }));
     this.water = stage.openWater ?? [];
     this.walks = walks.map((p) => {
-      const mid = p.x + p.width / 2, w = this.water.find((q) => mid > q.x0 && mid < q.x1 && q.y > p.y), floor = floorUnder(stage.platforms.filter((q) => q !== p), mid, p.y + 20, 3000)?.y ?? p.y + 900, wet = !!w && w.y <= floor;
-      return { p, s: -1, broke: -1, at: mid, load: 0, below: (wet ? w!.y : floor) - p.y, wet, splashed: new Set<number>(), ends: [[p.x, -1], [p.x + p.width, 1]].map(([x, out]) => (tied(p, x, out * 50) ? { x: x + out * 62, earth: true, up: 0 } : { x: x - out * 20, earth: false, up: overIt(all, x - out * 20, p.y) })) };
+      const mid = p.x + p.width / 2, w = this.water.find((q) => mid > q.x0 && mid < q.x1 && q.y > p.y), floor = floorUnder(stage.platforms.filter((q) => q !== p), mid, p.y + 20, 3000)?.y ?? p.y + 900, wet = !!w && w.y <= floor, below = (wet ? w!.y : floor) - p.y;
+      return { p, s: -1, broke: -1, at: mid, load: 0, below, wet, splashed: new Set<number>(), ends: ([[p.x, -1], [p.x + p.width, 1]] as const).map(([x, out]) => (tied(p, x, out * 50) ? { x: x + out * 62, by: 'earth' as const, up: 0 } : below <= PLANKS.post ? { x: x + out * 9, by: 'post' as const, up: 0 } : { x: x - out * 20, by: 'liana' as const, up: overIt(all, x - out * 20, p.y) })) };
     });
-    boards(); looks(); for (const k of Object.keys(SIZE) as Pic[]) pic(k);
+    boards(); looks(); warmBaskets(); for (const k of Object.keys(SIZE) as Pic[]) pic(k);
   }
 
   step(dt: number, host: PieceHost) {
@@ -132,7 +133,7 @@ export class PlankPiece implements StagePiece {
   /** each plank's splash as it goes in: the water's own ring and drops, and three of them heard */
   private splashes(w: WalkNow, hold: number, host: PieceHost) {
     if (!w.wet) return;
-    for (let i = 0; i < plankCount(w.p.width); i++) {
+    for (let i = 0; i < planksOf(w.p.width); i++) {
       if (w.splashed.has(i)) continue;
       const q = fallenAt(w.p, i, w.broke, w.at, hold, w.below, true);
       if (q.down < 0) continue;
@@ -180,18 +181,18 @@ export class PlankPiece implements StagePiece {
     for (const w of this.walks) {
       const p = w.p;
       if (p.x + p.width < x0 || p.x > x1) continue;
-      const n = plankCount(p.width), hold = holdOf(p), gone = p.broken && w.broke >= 0;
+      const n = planksOf(p.width), hold = holdOf(p), gone = p.broken && w.broke >= 0;
       const poses: Array<PlankPose & { down: number; loose: boolean }> = [];
       for (let i = 0; i < n; i++) {
         if (gone) poses.push({ ...fallenAt(p, i, w.broke, w.at, hold, w.below, w.wet), loose: w.broke > letGo(p, i, w.at) });
         else poses.push({ ...plankAt(p, i, w.s, w.at, w.load), down: -1, loose: false });
       }
-      for (const e of w.ends) if (!e.earth) this.liana(ctx, e.x, p.y + 4, Math.max(e.up, v.y - 20));
+      for (const e of w.ends) if (e.by === 'liana') this.liana(ctx, e.x, p.y + 4, Math.max(e.up, v.y - 20)); else if (e.by === 'post') this.post(ctx, e.x, p.y, w.below);
       if (gone) this.ends(ctx, w); else this.rope(ctx, w, poses, 1);
       poses.forEach((q, i) => { if (q.a > 0.01 && q.x > x0 && q.x < x1) this.plank(ctx, p, i, q, p.width / n); });
       if (!gone) this.rope(ctx, w, poses, 21);
       const peg = pic('peg');
-      if (peg) for (const e of w.ends) if (e.earth) ctx.drawImage(peg, e.x - 15, p.y - 15, 30, 30);
+      if (peg) for (const e of w.ends) if (e.by === 'earth') ctx.drawImage(peg, e.x - 15, p.y - 15, 30, 30);
       if (w.s >= PLANKS.creak2) this.dust(ctx, w, n, gone ? hold + w.broke : w.s);
       // (where each went in, one ring opening)
       if (gone && w.wet) for (const q of poses) if (q.down >= 0 && q.down < 0.7 && q.x > x0 && q.x < x1) drawAfter(ctx, q.x, p.y + w.below, q.down / 0.7, 46);
@@ -210,6 +211,11 @@ export class PlankPiece implements StagePiece {
     else { ctx.fillStyle = '#6f4636'; ctx.fillRect(-w / 2, y, w, h); }
     if (lash) for (const d of [-1, 1]) ctx.drawImage(lash, d * (w / 2 - 11) - 5, y - 3, 10, 36);
     ctx.restore();
+  }
+  /** an old post in the water (the game's own painted mooring post, slim), the ropes made fast round its head */
+  private post(ctx: CanvasRenderingContext2D, x: number, y: number, below: number) {
+    const k = 0.5;
+    ctx.save(); ctx.translate(x, y - 14); ctx.scale(k, k); putPost(ctx, 0, 0, (below + 14 + 24) / k); ctx.restore();
   }
   /** a liana from (x, y) up to `up`: its picture laid end to end, never a loop in it */
   private liana(ctx: CanvasRenderingContext2D, x: number, y: number, up: number) {
@@ -240,9 +246,9 @@ export class PlankPiece implements StagePiece {
     const p = w.p, [a, b] = w.ends, lead = dy > 9 ? 8 : -6;
     ctx.lineCap = ctx.lineJoin = 'round';
     ctx.beginPath();
-    ctx.moveTo(a.x, p.y + (a.earth ? lead : dy));
+    ctx.moveTo(a.x, p.y + (a.by === 'liana' ? dy : lead));
     for (const q of poses) ctx.lineTo(q.x, p.y + q.y + dy);
-    ctx.lineTo(b.x, p.y + (b.earth ? lead : dy));
+    ctx.lineTo(b.x, p.y + (b.by === 'liana' ? dy : lead));
     ctx.strokeStyle = '#2b201c'; ctx.lineWidth = 5.4; ctx.stroke();
     ctx.strokeStyle = '#b89f76'; ctx.lineWidth = 3; ctx.stroke();
   }

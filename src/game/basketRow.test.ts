@@ -9,13 +9,14 @@ import { DIRECT_LEVELS } from './direct/registry.ts';
 import { layDirect, type DirectLayout } from './direct/lay.ts';
 import { threadFixtureConfig, threadFixtureFor, threadFixtureLevel } from './threadFixtureStage.ts';
 import { basketRow, lunchToyLayout, LUNCH_TOY, QUEUE_TOY, queueRow, queueToyLayout } from './direct/basketHarness.ts';
-import { BASKET, BASKET_BROKE, BASKET_CAUGHT, BASKET_IN, BASKET_LOOKED, feetOf, LOOK, lookTimes, NEAR, queueNeeds, SITTER_SEEN, spearTimes, type LunchRow } from './basketRow.ts';
+import { BASKET, BASKET_BROKE, BASKET_CAUGHT, BASKET_IN, BASKET_LOOKED, feetOf, floorUnder, LOOK, lookTimes, NEAR, queueNeeds, shuffleEnd, SITTER_SEEN, spearTimes, type LunchRow } from './basketRow.ts';
 import { BASKET_FRAMES, paintBasket, type BasketFrame } from './basketArt.ts';
 import { APART } from './ringsUp.ts';
 import { PHYS } from './physics.ts';
 import { setDifficulty } from './difficulty.ts';
 import { validateStage } from './levelCheck.ts';
 import type { BasketPiece } from './pieces/basketPiece.ts';
+import type { PieceHost } from './stagePiece.types.ts';
 import { castRun } from '../../tools/inspect/castBots.ts';
 import { BASKET_SKILL } from '../../tools/inspect/basketSkill.ts';
 
@@ -312,6 +313,47 @@ test('past the line his basket comes to bits: he is out, nobody looks again, and
     run(r, 8);
     assert.ok(!w.caught && w.rows[0].phase === 'free');
   });
+});
+
+test('NOBODY COMES BACK WHERE HE CANNOT WIN: anywhere inside a watched stretch he has a basket on, no look starts until he has moved, and he plays on from there', () => {
+  for (const s of BOTH) for (const id of [LUNCH_TOY, QUEUE_TOY]) {
+    setDifficulty(s);
+    onToy(id, () => {
+      const rows = piece(new RealPlay(id, 1)).rows.map((q) => q.row);
+      for (const [i, w] of rows.entries()) for (let x = w.x0; x < (w.breaks ?? w.x1) - 20; x += 97) {
+        const at = floorUnder(layDirect(threadFixtureLevel(id), LAYS[id](s), s).platforms, x, w.floor - 60, 200);
+        if (!at || w.queue && x < w.queue.x1) continue;
+        const r = new RealPlay(id, 1), k = piece(r), n = k.rows[i], hp = r.p.hp;
+        r.safe = false;
+        // (as any set-back does it: he is moved, then every piece is told)
+        put(r, x, at.y); r.p.grounded = true; k.respawn((r.e as unknown as { pieceHost: PieceHost }).pieceHost);
+        assert.ok(k.worn, `${id} ${s} x ${x}: a basket on`);
+        run(r, 12);
+        assert.ok(k.worn && !k.caught && Number.isNaN(n.clock) && r.p.hp === hp, `${id} ${s} x ${x}: he may stand there as long as he likes`);
+        const from = r.p.x; let caught = false;
+        run(r, 14, {}, () => { r.frame(n.phase === 'free' ? { right: true } : {}); caught ||= !!k.caught; });
+        assert.ok(!caught && (r.p.x > from + 60 || n.done || r.p.x >= shuffleEnd(r.platforms, r.p.x, r.p.y, 1, w.x1).x - 12), `${id} ${s} x ${x}: and shuffles on, or is at the lip he hops from (${Math.round(r.p.x - from)} px)`);
+      }
+    });
+  }
+});
+
+test('a lid that has broken stays broken for him who falls in just past it (gray puts him back inside the stretch); from before the row it is whole again', () => {
+  for (const s of BOTH) {
+    setDifficulty(s);
+    onToy(QUEUE_TOY, () => {
+      const T = queueRow(s), r = worn(QUEUE_TOY, T.basket), k = piece(r), n = k.rows[0], host = (r.e as unknown as { pieceHost: PieceHost }).pieceHost;
+      till(r, () => r.p.x > T.q.x0 - 40, { right: true });
+      put(r, T.breaks - 60, T.q.floor - 6);
+      till(r, () => n.done, { right: true });
+      put(r, T.breaks + 40, T.q.floor); r.p.grounded = true; k.respawn(host);
+      assert.ok(n.done && !k.worn && k.baskets.filter((b) => b.row === 0 && b.gone).length === 1, s);
+      run(r, 1, { left: true }); run(r, 12);
+      assert.ok(!k.caught && n.phase === 'free', `${s}: nobody looks at him again`);
+      put(r, T.basket - 300, 764); r.p.grounded = true; k.respawn(host);
+      assert.ok(!n.done && k.baskets.every((b) => !b.gone && b.x === b.home.x), `${s}: back before it, all there to be played`);
+    });
+  }
 });
 
 test('the otter who sits: rings first, up and onto the stump, once; he hurts nobody, and goes at once if somebody lands beside him', () => {
