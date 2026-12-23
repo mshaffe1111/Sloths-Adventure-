@@ -1,0 +1,13 @@
+{"stage":"6-2","bot":"child","setting":"normal","orient":"upright","wall":228,"end":"shrine","g":190,"x":19697,"exitX":19728,"lost":[],"hits":0,"rescues":0,"taps":5,"cardTaps":5,"pageErrors":0,"consoleErrors":0,"err":"","plats":[101,101],"endText":"STAGE CLEARED! Stage 6-2 · Flat Water Normal NEW MEDALS Not a scratch! Pokey got through without a single bump. TIME 3:10 SCORE 12,900 BEST New! PETALS 64/90 HI"}
+  SAID 4.4s x370: DotHold down on a pale root. Roll under!
+  SAID 8.8s x798: DotFlick up. Back on top.Tap here when you've read it. I'll wait!
+  SAID 13.8s x1528: DotKeep going. All the way around the end.Skip tips
+  SAID 20.4s x2551: DotWas that ours? It didn't come down.
+  SAID 51.1s x5854: DotHe's just walking. Under us. In step with us.
+  SAID 55.3s x6356: DotHe's hungry. Knock it in.
+  SAID 56s x6356: Dot+1He's hungry. Knock it in.
+  SAID 56.9s x6469: DotHe's hungry. Knock it in.
+  SAID 82.5s x8942: PokeyThat was close to my good foot.
+  SAID 98.3s x10435: DotNot afraid of black water. Just what lives in it, with opinions.
+  SAID 127.6s x13149: DotHe ate the last one. He wants another.
+  SAID 178.1s x18621: DotHe said excuse me. Why is that worse?
