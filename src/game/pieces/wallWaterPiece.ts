@@ -6,13 +6,15 @@
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import type { Platform } from '../types.ts';
 import { across, type WallWaterRow } from '../wallWater.ts';
-import { drawOldWall, drawWallSplash, drawWallWater, wallWaterLoad, warmWallWater } from '../wallWaterArt.ts';
+import { drawOldWall, drawWallSplash, drawWallWater, tendWallWater, wallWaterBaked, wallWaterLoad, warmWallWater } from '../wallWaterArt.ts';
 
 class WallWaterPiece implements StagePiece {
   readonly kind = 'wallWater';
   readonly layers: readonly PieceLayer[] = ['under', 'world'];
   /** the ledges across each, found once (which floors there are never changes; that one has gone is read as it is drawn) */
   private readonly ledges: Platform[][];
+  /** (a test's: the pictures it stamps, by name) */
+  readonly baked = wallWaterBaked();
   private readonly seen = { x0: 0, x1: 0, y0: 0, y1: 0 };
   constructor(readonly rows: readonly WallWaterRow[], floors: readonly Platform[]) {
     this.ledges = rows.map((w) => across(w, floors));
@@ -22,6 +24,7 @@ class WallWaterPiece implements StagePiece {
   step() {}
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     const h = host.view, v = this.seen;
+    if (layer === 'under') tendWallWater(this.rows);
     v.x0 = h.x; v.x1 = h.x + h.w / h.zoom; v.y0 = h.y; v.y1 = h.y + h.h / h.zoom;
     this.rows.forEach((w, i) => {
       const [l, r] = w.stone ?? [40, 40];

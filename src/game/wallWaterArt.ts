@@ -9,6 +9,7 @@
  */
 import { FALL_FRAMES } from './w4FallsData.ts';
 import { WALL_WATER, broken, type WallWaterRow } from './wallWater.ts';
+import { canvasLost } from './canvasLost.ts';
 import type { Platform } from './types.ts';
 
 const URLS = { falls: new URL('../assets/w4/falls.webp', import.meta.url).href, walls: new URL('../assets/w7/temple-walls.webp', import.meta.url).href } as const;
@@ -60,6 +61,24 @@ function greened(g: G, w: number, h: number, solid: number, fade: boolean) {
   }
   g.putImageData(d, 0, 0);
 }
+/** its strands made to wander a little from side to side, and the straight light down its middle broken in three places, each at its own height across it: one straight
+ *  still stripe read as a beam of light on a small picture (the lead). Whole turns down the tile, so it still repeats */
+function wander(g: G, w: number, h: number) {
+  const d = g.getImageData(0, 0, w, h), from = new Uint8ClampedArray(d.data), p = d.data, turn = (Math.PI * 2) / h;
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const by = 5 * Math.sin(y * turn * 2 + x * 0.024) + 3 * Math.sin(y * turn * 5 + 1 - x * 0.041);
+      const o = (y * w + x) * 4, sx = Math.max(0, Math.min(w - 1, Math.round(x + by))), q = (y * w + sx) * 4;
+      let dim = 0;
+      for (const [at, tall] of BREAKS) { const c = at * h + 26 * Math.sin(x * 0.21) + 14 * Math.sin(x * 0.47 + 2), off = Math.abs(((((y - c) % h) + h * 1.5) % h) - h / 2) / tall; if (off < 1) dim = Math.max(dim, Math.min(1, (1 - off) * 2.6)); }
+      const mid = Math.max(0, 1 - Math.abs(sx / w - 0.5) / 0.26), k = 1 - 0.52 * dim * Math.min(1, mid * 3);
+      p[o] = from[q] * k; p[o + 1] = from[q + 1] * (1 - (1 - k) * 0.72); p[o + 2] = from[q + 2] * (1 - (1 - k) * 0.8); p[o + 3] = from[q + 3];
+    }
+  }
+  g.putImageData(d, 0, 0);
+}
+/** where the light is broken (a share of the tile) and how tall each break is (px) */
+const BREAKS = [[0.14, 46], [0.45, 74], [0.8, 58]] as const;
 /** the picture of this name (null: its sheets are not in yet) */
 export function waterPic(name: 'water' | 'film' | 'splash0' | 'splash1' | 'mist' | 'shade' | 'drop' | 'thread' | 'run' | 'strip', i = 0): HTMLCanvasElement | null {
   const had = baked.get(name + i);
@@ -70,9 +89,18 @@ export function waterPic(name: 'water' | 'film' | 'splash0' | 'splash1' | 'mist'
   if (name === 'drop') return make(name + i, 12, 16, (g) => { g.beginPath(); g.moveTo(6, 1); g.quadraticCurveTo(12, 9, 6, 15); g.quadraticCurveTo(0, 9, 6, 1); g.fillStyle = '#bfeeb0'; g.fill(); g.strokeStyle = '#1d4a38'; g.lineWidth = 1.4; g.stroke(); });
   if (!F) return null;
   const cut = (f: { x: number; y: number; w: number; h: number }, w: number, h: number, solid: number, fade: boolean, inset = 0) => make(name + i, w, h, (g) => { g.drawImage(F, f.x + f.w * inset, f.y, f.w * (1 - 2 * inset), f.h, 0, 0, w, h); greened(g, w, h, solid, fade); });
-  if (name === 'water') { const f = FALL_FRAMES[i ? 'fallMedium' : 'fallNarrow']; return cut(f, f.w, TH, 0.94, false); }
+  if (name === 'water') {
+    const f = FALL_FRAMES[(['fallNarrow', 'fallMedium', 'fallWide'] as const)[i]];
+    return make(name + i, f.w, TH, (g) => { g.drawImage(F, f.x, f.y, f.w, f.h, 0, 0, f.w, TH); greened(g, f.w, TH, 0.94, false); wander(g, f.w, TH); });
+  }
   if (name === 'film') return cut(FALL_FRAMES.fallWide, 240, TH, 0.3, true, 0.2);
-  if (name === 'thread') return cut({ ...FALL_FRAMES.fallNarrow, x: FALL_FRAMES.fallNarrow.x + 70, w: 26 }, 20, TH, 0.9, true);
+  // (a dribble off a ledge's end: the ragged side of the narrow fall, thinning away to nothing)
+  if (name === 'thread') return make(name + i, 40, 150, (g) => {
+    const f = FALL_FRAMES.fallNarrow, s = g.createLinearGradient(0, 0, 0, 150);
+    g.drawImage(F, f.x + 100, f.y + 190, 62, 230, 0, 0, 40, 150); greened(g, 40, 150, 0.95, true);
+    s.addColorStop(0, '#000'); s.addColorStop(0.35, '#000'); s.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    g.globalCompositeOperation = 'destination-in'; g.fillStyle = s; g.fillRect(0, 0, 40, 150);
+  });
   if (name === 'run') return cut({ ...FALL_FRAMES.fallNarrow, x: FALL_FRAMES.fallNarrow.x + 106, w: 62 }, 62, TH, 0.8, false);
   if (name === 'mist') return cut(FALL_FRAMES.mist1, 242, 95, 0.5, false);
   return cut(FALL_FRAMES[name === 'splash0' ? 'splash1' : 'splash2'], 254, 92, 0.92, true);
@@ -117,15 +145,26 @@ function channel(w: WallWaterRow): HTMLCanvasElement | null {
     if (film) for (let y = 0; y < SH; y += TH) g.drawImage(film, E, y, wide, TH);
   });
 }
+const ALL = ['water0', 'water1', 'water2', 'film0', 'splash00', 'splash10', 'mist0', 'shade0', 'drop0', 'thread0', 'run0', 'strip0', 'strip1', 'strip2', 'strip3'] as const;
 /** bake all a stage's water needs (its sheets are in), then let both sheets go */
 export function warmWallWater(rows: readonly WallWaterRow[]): void {
-  if (!wallWaterReady() && (!sheets.falls || !sheets.walls)) return;
-  for (const n of ['water', 'film', 'splash0', 'splash1', 'mist', 'shade', 'drop', 'thread', 'run'] as const) waterPic(n);
-  waterPic('water', 1);
-  for (let i = 0; i < 4; i++) waterPic('strip', i);
+  if (!ALL.every((k) => baked.has(k)) && (!sheets.falls || !sheets.walls)) return;
+  for (const k of ALL) waterPic(k.slice(0, -1) as Parameters<typeof waterPic>[0], Number(k.slice(-1)));
   for (const w of rows) channel(w);
   delete sheets.falls; delete sheets.walls;
 }
+let tended = 0;
+/** ONE baked picture looked at a frame, in turn: one the phone has taken back (canvasLost.ts) is let go, and made again from its sheets */
+export function tendWallWater(rows: readonly WallWaterRow[]): void {
+  if (!baked.size) return;
+  const keys = tended % 30 === 0 || !tendKeys.length ? (tendKeys = [...baked.keys()]) : tendKeys, key = keys[tended++ % keys.length], c = baked.get(key);
+  if (!c || !canvasLost(c, `wall water ${key}`)) return;
+  baked.delete(key); tendKeys = []; asked = null;
+  void wallWaterLoad().then(() => warmWallWater(rows));
+}
+let tendKeys: string[] = [];
+/** (TEST) the baked pictures by name */
+export const wallWaterBaked = (): ReadonlyMap<string, HTMLCanvasElement> => baked;
 export const wallWaterReady = (): boolean => baked.has('water0') && baked.has('strip0');
 
 /** a picture repeated down x..x+w from `y0` to `y1`, its rows counted from `from` (so it runs): only what is in the view */
@@ -154,10 +193,10 @@ function strip(ctx: G, i: number, x: number, wide: number, sx: number, y0: numbe
 }
 /** the water, and where the ledges break it */
 export function drawWallWater(ctx: G, w: WallWaterRow, ledges: readonly Platform[], t: number, v: Seen): void {
-  const wide = w.x1 - w.x0, p = waterPic('water', wide > 120 ? 1 : 0), s2 = waterPic('run'), y0 = Math.max(w.top, v.y0), y1 = Math.min(w.bottom, v.y1);
+  const wide = w.x1 - w.x0, p = waterPic('water', wide > 200 ? 2 : wide > 120 ? 1 : 0), s2 = waterPic('run'), y0 = Math.max(w.top, v.y0), y1 = Math.min(w.bottom, v.y1);
   if (!p || !s2 || y1 <= y0) return;
   // (one body, narrower than its channel, and one thin run of its own beside it)
-  const body = wide * 0.86, x = w.x0 + (wide - body) * 0.35, k = body / p.width, own = wide * 0.24;
+  const body = wide * 0.86, x = w.x0 + (wide - body) * 0.35, k = body / p.width, own = Math.min(44, wide * 0.24);
   down(ctx, s2, w.x1 - own, own, TH * 0.62, t * WALL_WATER.run, y0, y1);
   down(ctx, p, x, body, TH * k * 1.5, t * WALL_WATER.speed + w.x0, y0, y1);
   for (const q of ledges) {
@@ -166,7 +205,7 @@ export function drawWallWater(ctx: G, w: WallWaterRow, ledges: readonly Platform
     if (b - a < WALL_WATER.into) continue;
     if (sh) ctx.drawImage(sh, a, foot, b - a, Math.min(110, w.bottom - foot));
     // (what runs off the ledge's own ends, where they stand in the water)
-    if (th) for (const [x, on] of [[a - 1, q.x > w.x0 + 4], [b - 9, q.x + q.width < w.x1 - 4]] as const) if (on) down(ctx, th, x, 10, TH * 0.6, t * 240 + x, q.y + 6, Math.min(foot + 130, w.bottom));
+    if (th) for (const [x, on] of [[a - 9, q.x > w.x0 + 4], [b - 9, q.x + q.width < w.x1 - 4]] as const) if (on) ctx.drawImage(th, x, q.y + 6, 18, Math.min(w.bottom - q.y - 6, q.height + 48 + 9 * Math.sin(t * 5.3 + x)));
   }
 }
 /** the splash on every ledge that breaks it, and at its foot: over the ledge's top, behind him */

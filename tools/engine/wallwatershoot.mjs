@@ -32,6 +32,12 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].map(async ([na
   await at(820, 4); await shot('4-second');
   await at(1010, 5); await shot('5-on-cracked'); await step(1100); await page.evaluate(([x, y]) => Object.assign(window.__engine().player, { x, y, vx: 0, vy: 0, grounded: true }), [820, F - 130 * 4]); await step(900); await shot('6-it-has-gone');
   await at(560, 8); await shot('7-high');
+  await at(1600, 2); await shot('8-great'); await at(1500, 4); await shot('9-great-high');
+  // (the phone takes every baked picture back: they are made again, and the still is as before)
+  const names = await page.evaluate(() => { const b = window.__engine().pieces.find((q) => q.kind === 'wallWater').baked; for (const c of b.values()) { c.getContext('2d').clearRect(0, 0, c.width, c.height); c.dispatchEvent(new Event('contextlost')); } return b.size; });
+  await step(34); await page.screenshot({ path: path.join(out, `10-taken-${name}.png`) });
+  for (let k = 0; k < 12; k++) { await step(400); await sleep(250); }
+  await shot('11-made-again'); console.log(name, names, 'pictures taken,', await page.evaluate(() => window.__engine().pieces.find((q) => q.kind === 'wallWater').baked.size), 'there now');
   await ctx.close();
 }));
 await browser.close();

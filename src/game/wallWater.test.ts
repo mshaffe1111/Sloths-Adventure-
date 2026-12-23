@@ -18,12 +18,13 @@ test('a ledge breaks the water where it stands in it, and only there; a deep flo
   assert.deepEqual(broken(W, whole), { a: 400, b: 500 });
 });
 
-test('it is quieter than World 4\'s falls, and narrow', () => { assert.ok(WALL_WATER.speed < 150 && WALL_WATER.run < 200 && WALL_WATER.max < 200); });
+test('it is quieter than World 4\'s falls', () => { assert.ok(WALL_WATER.speed < 150 && WALL_WATER.run < 200 ); });
 
 test('what is wrong with a row is said in words, and the lay refuses it', () => {
   const world = { width: 1000, height: 1200 }, bad = (c: Partial<WallWaterRow>) => wallWaterFaults({ ...W, ...c }, world).join('; ');
   assert.equal(bad({}), '');
   assert.equal(bad({ x1: 460 }), '', 'DIRECT-72 asks for 60');
+  assert.equal(bad({ x1: 700 }), '', 'and the great one, three times as wide');
   assert.match(bad({ x1: 800 }), /400 px wide/);
   assert.match(bad({ bottom: 200 }), /tall and narrow/);
   assert.match(bad({ bottom: 1300 }), /outside the world/);
@@ -40,5 +41,5 @@ test('it is look only: he runs and hops through it exactly as with no water ther
     return at;
   };
   for (const s of ['normal', 'easy'] as const) assert.deepEqual(run(s, true), run(s, false));
-  assert.equal(buildThreadFixtureStage(threadFixtureLevel(WALL_WATER_TOY), 'normal').wallWater!.length, 2);
+  assert.equal(buildThreadFixtureStage(threadFixtureLevel(WALL_WATER_TOY), 'normal').wallWater!.length, 3);
 });
