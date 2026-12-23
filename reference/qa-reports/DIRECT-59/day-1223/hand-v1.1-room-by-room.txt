@@ -1,0 +1,17 @@
+normal r3 {'sure': '0% -> 0.00', 'ordinary': '0% -> 0.00', 'child': '4% -> 0.04'} 
+normal r4 {'sure': '1% -> 0.01', 'ordinary': '22% -> 0.28', 'child': '23% -> 0.30'} 
+normal r7 {'sure': '4% -> 0.05', 'ordinary': '10% -> 0.12', 'child': '46% -> 0.86'} 
+normal r10 {'sure': '0% -> 0.00', 'ordinary': '3% -> 0.03', 'child': '25% -> 0.33'} 
+normal r8 {'sure': '1% -> 0.01', 'ordinary': '2% -> 0.02', 'child': '40% -> 0.67'} 
+normal r12 {'sure': '3% -> 0.03', 'ordinary': '19% -> 0.23', 'child': '50% -> 0.99'} 
+normal r13 tune {'sure': '1% -> 0.01', 'ordinary': '5% -> 0.05', 'child': '15% -> 0.17'} 
+normal r13 leap {'sure': '12% -> 0.14', 'ordinary': '30% -> 0.42', 'child': '44% -> 0.80'} 
+easy r3 {'sure': '0% -> 0.00', 'ordinary': '0% -> 0.00', 'child': '1% -> 0.01'} 
+easy r4 {'sure': '0% -> 0.00', 'ordinary': '0% -> 0.00', 'child': '10% -> 0.11'} 
+easy r7 {'sure': '1% -> 0.01', 'ordinary': '4% -> 0.04', 'child': '28% -> 0.40'} 
+easy r10 {'sure': '0% -> 0.00', 'ordinary': '0% -> 0.00', 'child': '0% -> 0.00'} 
+easy r8 {'sure': '0% -> 0.00', 'ordinary': '2% -> 0.02', 'child': '5% -> 0.05'} 
+easy r12 {'sure': '0% -> 0.00', 'ordinary': '1% -> 0.01', 'child': '4% -> 0.05'} 
+easy r13 tune {'sure': '1% -> 0.01', 'ordinary': '4% -> 0.04', 'child': '10% -> 0.11'} 
+easy r13 leap {'sure': '0% -> 0.00', 'ordinary': '0% -> 0.00', 'child': '0% -> 0.00'} 
+{'normal sure': 0.25, 'normal ordinary': 1.15, 'normal child': 4.15, 'easy sure': 0.03, 'easy ordinary': 0.11, 'easy child': 0.72}

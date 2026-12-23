@@ -95,7 +95,7 @@ test('his way never goes through the ground of a floor over it, nor past the wal
 });
 
 /** a moment that makes it in each room, in the middle of its window on both settings (tools/engine/d59fly.ts; logs/fly-all-rooms.txt) */
-const GOOD: Record<string, number> = { cloth: 3.3, round: 0.8, answer: 0.8, view1: 4.3, last: 4.3, answered: 4.3 };
+const GOOD: Record<string, number> = { cloth: 3.3, round: 0.8, answer: 0.8, view1: 4.3, last: 4.3, answered: 0.8 };
 test('each timed room can be done by hand from a good moment, and none of 4, 7 and 10 without its piece (Normal: nor 13)', () => {
   for (const s of SETTINGS) played(s, () => {
     for (const [room, wait] of Object.entries(GOOD)) {
@@ -105,6 +105,12 @@ test('each timed room can be done by hand from a good moment, and none of 4, 7 a
       for (const [name, plan] of Object.entries(P.skips)) if (name !== 'by the long leap') for (const w of [0.3, 2.3, 4.3, 6.3]) assert.notEqual(fly59(s, room, plan, w, 0, 0.3), 'MADE', `${s} ${room}: ${name}, setting off at ${w}`);
     }
   });
+});
+
+test('Easy: a heart at every flag, and none on a door: a door stands on the line between two rooms, its arch 45 px each way', () => {
+  const rooms = all('easy', 'rooms'), hearts = all('easy', 'hearts') as Array<{ x: number; floor: number }>, flags = all('easy', 'flags') as Array<{ x: number; floor: number }>;
+  for (const f of flags) assert.ok(hearts.some((h) => Math.abs(h.x - f.x) <= 140 && Math.abs(h.floor - f.floor) < 90), `no heart by the flag at ${f.x}`);
+  for (const h of hearts) for (const r of rooms) for (const d of [r.x0, r.x1]) assert.ok(Math.abs(h.x - d) >= 60 || h.floor > r.bottom + 100 || h.floor < r.top - 100, `the heart at ${h.x} hangs on the door at ${d}`);
 });
 
 test('Easy is never harder: no gap wider, no door higher; and every petal is kept by the petal rules', () => {

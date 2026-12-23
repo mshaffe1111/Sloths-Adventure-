@@ -171,6 +171,11 @@ export class DarePiece implements StagePiece {
     });
   }
 
+  /** has the post at (x, floor) given its orchid and its rest: a miss in the rooms that share its door goes back to the first (only asks; `rest` spends a bud) */
+  spent(x: number, floor: number): boolean {
+    return this.posts[this.laid.posts.findIndex((p) => p.x === x && Math.abs(p.y - floor) < 1)]?.phase === 'bare';
+  }
+
   /** is the post at (x, floor) still a rest for a miss in the rooms that share its door (w5Rooms.ts SharedDoorRow)? A bud is, this once */
   rest(x: number, floor: number, h: PieceHost): boolean {
     const i = this.laid.posts.findIndex((p) => p.x === x && Math.abs(p.y - floor) < 1), s = this.posts[i];

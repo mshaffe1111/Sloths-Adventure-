@@ -229,7 +229,8 @@ export const MOON_ART = {
   /** the same over a drop: it never ends in mid-air (ENG-W5JOIN's note, 12-22), it goes down past the screen's bottom, into the pit's dark */
   barkDeep: { w: 104, h: 1100, ax: 52, ay: 14, ready: () => w5ArtReady(), make: (c, w, h, bark) => { trunkLong(c, w, h); inLight(c, w, h, bark, 0.5); intoDark(c, w, h, 130, 560); } },
   /** the same where another room lies under the drop: a whole stump with its own foot, hung on two threads (post) */
-  barkHung: { w: 124, h: 190, ax: 60, ay: 14, ready: () => w5ArtReady(), make: (c, w, h, bark) => { drawW5(c, 'trunkB', w / 2, h, w); inLight(c, w, h, bark, 0.5); } },
+  // (a low stump: a tall one's foot stuck out under the screen's top in the room below it, sawn off in the air: the cold read of 5-9, 12-23)
+  barkHung: { w: 124, h: 104, ax: 60, ay: 14, ready: () => w5ArtReady(), make: (c, w, h, bark) => lowStump(c, w, h, bark) },
   barkLit: { w: 104, h: 120, ax: 52, ay: 14, ready: () => w5ArtReady(), make: (c, w, h, bark) => { trunkTop(c, w, h); inLight(c, w, h, bark, 0.3); tone(c, w, h, 'rgba(190, 206, 255, 0.12)'); footFade(c, w, h, h * 0.22); } },
   /** where she stood: World 5's own soil showing through the moss, trodden pale, its edge soft (from the ground's painted sheet) */
   worn: { w: 210, h: 34, ax: 105, ay: 13, ready: () => warmGround(5) && !!groundSheetImage(5), make: (c, w, h) => {
@@ -364,7 +365,7 @@ function post(ctx: Ctx, run: W5Moon, q: MoonStep, a: number, kx: number, bark: s
     if (n !== 'barkHung' || a <= 0.01) return;
     ctx.save();
     ctx.globalAlpha *= Math.min(1, a);
-    drawHungSilk(ctx, { x: q.x - 41, y: q.y + 44, width: 82, height: 20 }, q.y - 1400);
+    drawHungSilk(ctx, { x: q.x - 41, y: q.y + 26, width: 82, height: 20 }, q.y - 1400);
     ctx.restore();
     return;
   }
@@ -373,6 +374,23 @@ function post(ctx: Ctx, run: W5Moon, q: MoonStep, a: number, kx: number, bark: s
   ctx.globalAlpha = was * Math.min(1, a);
   ctx.drawImage(cv, q.x - (POST.pic / 2) * kx, q.y - MOON_ART.bark.ay, POST.pic * kx, cv.height / 2);
   ctx.globalAlpha = was;
+}
+/** the hung stump: low, in half as much of the night as the trunks behind it, with a pale edge all round: in the dark it is the one place to go (made once) */
+function lowStump(c: Ctx, w: number, h: number, bark: string | null): void {
+  const m = c.getTransform(), own = (): [HTMLCanvasElement, Ctx] => { const cv = document.createElement('canvas'); cv.width = Math.ceil(w * m.a); cv.height = Math.ceil(h * m.d); const k = cv.getContext('2d')!; k.setTransform(m); return [cv, k]; };
+  const stump = (k: Ctx): void => { k.save(); k.scale(1, 0.49); drawW5(k, 'trunkB', w / 2, (h - 3) / 0.49, w - 8); k.restore(); };
+  const [body, b] = own(), [edge, e] = own();
+  stump(b);
+  inLight(b, w, h, bark, 0.25);
+  stump(e);
+  e.globalCompositeOperation = 'source-in';
+  e.fillStyle = '#f3e6ff';
+  e.fillRect(0, 0, w, h);
+  c.save();
+  c.globalAlpha = 0.5;
+  for (let i = 0; i < 8; i++) c.drawImage(edge, 2 * Math.cos((i * Math.PI) / 4), 2 * Math.sin((i * Math.PI) / 4), w, h);
+  c.restore();
+  c.drawImage(body, 0, 0, w, h);
 }
 const hungOrDeep = (run: W5Moon): MoonArt => (run.stacked ? 'barkHung' : 'barkDeep');
 /** every post made in its light, and drawn once (its upload too), with the first frame drawn once the bark is in: that one is under the loading card
