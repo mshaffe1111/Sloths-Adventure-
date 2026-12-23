@@ -12,11 +12,11 @@ import type { DirectLayout, Floor, Setting } from './lay.ts';
 
 export const SLEEP_TOY = '1-97';
 const F = 1000;
-export const SLEEP_ROW = { width: 4440, height: 1500, spawn: 260, floor: F, gap: 900, drop: 245, step: [75, 125], one: 840, edge1: 900, two: 2000, edge2: 2060, three: 3560, wall: 3660, up: 400, exit: 4100, walk: [3140, 3480], line: 'Shh. Hands off. Let him sleep.' } as const;
+export const SLEEP_ROW = { width: 4440, height: 1500, spawn: 260, floor: F, gap: 900, drop: 245, step: [75, 82], one: 840, edge1: 900, two: 2000, edge2: 2060, three: 3560, wall: 3660, up: 400, exit: 4100, walk: [3140, 3480], line: 'Shh. Hands off. Let him sleep.' } as const;
 const T = SLEEP_ROW;
 const solid = (x0: number, x1: number, y: number): Floor => ({ x0, x1, y, style: 'moss_stone' });
-/** a gap from x: its floor under it, and one step at the near side, the way back up */
-const hollow = (x: number): Floor[] => [solid(x, x + T.step[0], F + T.step[1]), solid(x + T.step[0], x + T.gap, F + T.drop)];
+/** a gap from x: its floor under it, and two steps at the near side, the way back up, a plain jump each */
+const hollow = (x: number): Floor[] => [solid(x, x + T.step[0], F + T.step[1]), solid(x + T.step[0], x + 2 * T.step[0], F + 2 * T.step[1]), solid(x + 2 * T.step[0], x + T.gap, F + T.drop)];
 /** five boughs, 150 wide with 25 between */
 const bridge = (x: number) => [0, 1, 2, 3, 4].map((k) => ({ x: x + 100 + 175 * k, y: F, w: 150 }));
 

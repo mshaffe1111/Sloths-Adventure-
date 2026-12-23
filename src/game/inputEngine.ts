@@ -178,6 +178,8 @@ export class InputEngine {
   private countTouches = (e: TouchEvent) => {
     this.touchesDown = e.touches?.length ?? 0;
     if (e.type === 'touchstart') { this.touchesBegun++; this.away = false; }
+    // (a touch the phone took away, for a call or a gesture of its own, is not a thumb he lifted)
+    if (e.type === 'touchcancel') this.breaks++;
     this.touchSpots = Array.from(e.touches ?? [], (q) => ({ x: q.clientX, y: q.clientY }));
   };
 
