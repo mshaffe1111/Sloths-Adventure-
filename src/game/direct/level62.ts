@@ -14,7 +14,7 @@
  *  10 EXCUSE ME             the bank, and the last fruit handed back
  *
  * Heights are written as px OVER THE WATER (`up`), the V's own measure (theV.ts). The V, the claw and the water are frozen pieces; a bad row throws.
- * Easy: the same roots, heights and order; shorter gaps, the pieces' own Easy, more mud and fruit, a heart by every flag.
+ * Easy: the same roots and order, two of them a hand higher; shorter gaps, the pieces' own Easy, more mud and fruit, a heart by every flag.
  */
 import type { Beat, DirectLayout, DirectLevel, Setting } from './lay.ts';
 import { V_MOMENTS } from '../theV.ts';
@@ -84,6 +84,8 @@ export function build62(s: Setting, from = 1, to = 10): { layout: DirectLayout; 
     if (o.name) marks.roots[o.name] = at;
     return at;
   };
+  /** a root that is an inch short on Normal and out of his reach on Easy: there only the heart, the long one and the crux ask him to be still */
+  const kind = easy ? CLEAR : SHORT;
   const on = (n: number): boolean => n >= from && n <= to;
 
   if (from > 1) { beat('0 the near bank'); bank(420, 66); }
@@ -156,7 +158,7 @@ export function build62(s: Setting, from = 1, to = 10): { layout: DirectLayout; 
     open(); root(72, 100, DRY);
     const one = claw(40, 390, CLEAR, { trunk: [110, 290], name: 'first' });
     b.says!.push({ x: one[0], text: LINES_62.inch, story: 'Pokey', on: V_MOMENTS.short });
-    claw(90, 700, SHORT, { trunk: [130, 310], stumps: [[420, 500], [590, 654]], knob: true, name: 'inch' });
+    claw(90, 560, SHORT, { trunk: [130, 310], stumps: [[420, 514]], knob: true, name: 'inch' });
     root(60, 150, 24); shut(82, 66);
   }
 
@@ -165,41 +167,43 @@ export function build62(s: Setting, from = 1, to = 10): { layout: DirectLayout; 
     const f = bank(280, 90); flag(f[0] + 190, 90); petal(f[0] + 60, 90);
     open();
     const over = claw(70, 350, SHORT, { from: 'left', name: 'over' }); petal(over[0] + 70, SHORT); petal(over[0] + 200, SHORT);
-    claw(90, 520, SHORT, { trunk: [120, 300], stumps: [[384, 474]], knob: true, name: 'round' });
-    const x0 = x + 80, under = claw(80, 780, SHORT, { trunk: [120, 330], stumps: [[430, 520], [640, 734]], knob: true, name: 'under' });
+    claw(90, 600, kind, { trunk: [120, 330], stumps: [[366, 446], [482, 554]], knob: true, name: 'round' });
+    const x0 = x + 80, under = claw(80, 900, SHORT, { trunk: [120, 330], stumps: [[366, 446], [570, 650], [760, 854]], knob: true, name: 'under' });
+    // (two gaps between the trees to come up in: go on beneath, or up and wait him out? And the knob is no place to be when it rings)
     // (under it the hungry road, the brave way: wet roots one step ahead of the rings, to a heart in a ring of petals on the mud)
     marks.fruit.push(x0 + 60);
-    gray!.roots.push({ x0: x0 + 110, x1: x0 + 420, up: WET }, { x0: x0 + 510, x1: x0 + 800, up: WET });
-    b.hearts!.push({ x: x0 + 655, floor: Y(WET) });
-    for (let i = 0; i < 12; i++) { const a = (i * Math.PI) / 6; petal(x0 + 655 + 84 * Math.cos(a), WET, 58 + 50 * Math.sin(a)); }
-    gray!.v = { fruit: [{ x: marks.fruit.at(-1)!, up: 90 }], eat: 7, mud: [{ x0: x0 + 540, x1: x0 + 800 }] };
+    gray!.roots.push({ x0: x0 + 110, x1: x0 + 420, up: WET }, { x0: x0 + 510, x1: x0 + 880, up: WET });
+    b.hearts!.push({ x: x0 + 740, floor: Y(WET) });
+    for (let i = 0; i < 12; i++) { const a = (i * Math.PI) / 6; petal(x0 + 740 + 84 * Math.cos(a), WET, 58 + 50 * Math.sin(a)); }
+    gray!.v = { fruit: [{ x: marks.fruit.at(-1)!, up: 90 }], eat: 7, mud: [{ x0: x0 + 620, x1: x0 + 880 }] };
     x = under[1]; root(80, 130, 66); shut(90, 66);
   }
 
   if (on(8)) {
-    // CROSS: two in a row, so one step aside is not enough. Then two in a row beneath a root: still, still, go
+    // CROSS: two in a row, so one step aside is not enough. Then beneath a root in short stretches, a gap between them to come up in; twice in a row there too, at the first tree only
     beat('8 he is cross');
     const f = bank(330, 66); flag(f[0] + 60, 66); petal(f[0] + 240, 66);
     b.says!.push({ x: f[0] + 80, text: LINES_62.cross, story: 'Dot', passX: f[1] + 120 });
     open(); const c0 = x;
     const a = root(82, 220, 20); petal(a[0] + 110, 20); root(96, 210, 26);
     const m = root(88, 240, 20); root(82, 100, DRY);
-    claw(50, 590, SHORT, { trunk: [120, 310], stumps: [[420, 544]], knob: true, name: 'cross' });
+    const c = claw(50, 760, kind, { trunk: [120, 270], stumps: [[390, 470], [590, 714]], knob: true, name: 'cross' });
     const z = root(70, 230, 24); petal(z[1] - 30, 24);
-    gray!.v = { cross: [c0, x], mud: [{ x0: m[1] - 80, x1: m[1] }] };
+    gray!.v = { cross: [c0, c[0] + 200], mud: [{ x0: m[1] - 80, x1: m[1] }] };
     shut(88, 66);
   }
 
   if (on(9)) {
     // THE CRUX: one long root. Over; beneath to the knob; a short top with the fruit by it; beneath again, longer; round; one wet root
     beat('9 the crux');
-    const f = bank(300, 90); flag(f[0] + 100, 90); petal(f[0] + 220, 90);
+    const f = bank(320, 90); flag(f[0] + 250, 90); petal(f[0] + 120, 90);
     open(); marks.crux = x;
-    claw(90, 690, SHORT, { from: 'left', trunk: [240, 440], stumps: [[540, 644]], knob: true, name: 'crux1' });
+    claw(90, 620, SHORT, { from: 'left', trunk: [180, 360], stumps: [[460, 574]], knob: true, name: 'crux1' });
     marks.fruit.push(x + 42);
-    claw(84, 800, SHORT + 8, { trunk: [210, 420], stumps: [[520, 600], [674, 754]], knob: true, name: 'crux2' });
+    const two = claw(84, 960, SHORT + 8, { trunk: [210, 420], stumps: [[456, 580], [700, 780], [816, 914]], knob: true, name: 'crux2' });
     const z = root(60, 260, WET); petal(z[0] + 130, WET);
-    gray!.v = { fruit: [{ x: marks.fruit.at(-1)!, up: SHORT + 42 }, ...(easy ? [{ x: f[1] + 45, up: 116 }] : [])], eat: 7 };
+    // (hungry, he is cross beneath the second half: two in a row. Fed in time, he is not there at all: that is what the fruit is worth)
+    gray!.v = { cross: [two[0] + 210, two[1]], fruit: [{ x: marks.fruit.at(-1)!, up: SHORT + 42 }, ...(easy ? [{ x: f[1] + 45, up: 116 }] : [])], eat: 7 }; // (Easy: a second fruit, by the flag's own lip)
     shut(80, 66);
   }
 

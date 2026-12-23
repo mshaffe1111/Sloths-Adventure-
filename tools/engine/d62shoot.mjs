@@ -3,7 +3,7 @@
  *   node tools/engine/d62shoot.mjs <out dir> <upright|sideways|both> <scenes.json> [port] [easy]
  * A scene: { name, beat, x, up, hang?, until?, wait?, keys?, ms? }: beat `beat` alone (level62.ts build62), him stood at `x` px past its start, `up` px over the
  * water (`hang`: rolled under the claw's root there), then `keys` held `ms`; the still is taken when the V is as `until` says ('rings', 'hang', 'eat', 'burp',
- * 'near'), at most 12 s on, or after `wait` ms. (d59shoot.mjs's harness; the clock is held, so a still is of that moment.)
+ * 'near'), at most 12 s on, or after `wait` ms. SKY=<folder> [SKYNAME=w6white]: that sky's strips stand in for 6-1's (until the engine wires them). (d59shoot.mjs's harness; the clock is held, so a still is of that moment.)
  */
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
@@ -27,6 +27,7 @@ let shots = 0;
 async function shoot(shape) {
   const ctx = await browser.newContext({ viewport: shape === 'upright' ? { width: 390, height: 844 } : { width: 844, height: 390 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
   await ctx.route(/script\.google\.com/, (r) => r.abort());
+  if (process.env.SKY) await ctx.route(/backdrops\/w6dawn-(far|mid|near|sky)\.webp(?!.*import)/, (r) => { const m = /w6dawn-(\w+)\.webp/.exec(r.request().url()); return r.fulfill({ path: path.join(process.env.SKY, `${process.env.SKYNAME ?? 'w6white'}-${m[1]}.webp`), contentType: 'image/webp' }); });
   if (easy) await ctx.addInitScript(() => { try { localStorage.setItem('sloth_difficulty', 'easy'); } catch { /* */ } });
   const page = await ctx.newPage();
   page.on('pageerror', (e) => errors.push(e.message.slice(0, 300)));
