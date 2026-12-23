@@ -53,14 +53,17 @@ each other before 9-10.**
 - **Turns:** the lava moves. Pour across the stream and it goes the other way, for as long as those steps last. It lights a lamp he needs. It also takes away the bank he came by.
 - **Crux:** two streams and five steps. Three hold the first stream back, and two are what he has left to cross on. Then he must take one out of the dam, and be quick to know which.
 - **Why five and not a pot that runs dry:** he can never be stuck, there is nothing to count but steps, and he never stands about waiting for a refill.
-- **Easy:** seven.
+- **Easy:** seven. *(Ruled by the lead, 12-23: five, and seven on Easy.)*
+- **The leaf, again.** It carries him about 640 (`w8-deeper.md`), so in the open a gap of three steps is nothing, and with the leaf he would never need a sixth. **So the lava runs through low tunnels:** the roof is just over his head, there is no room to jump or to open a leaf, and the only way across is to walk on what he pours. Out in the open, where he can fly, the pot is for going up.
 
 ### 9-4 The Drake's Doorstep: keep it going (THE BREATH)
 - **A child says:** "Hit it back! And don't win!"
 - **Rule:** a wall too high to climb. A glowing coal comes over. Get under it and tap, and it goes back. A moment later, here it comes again. Every one back and forth lights a notch in a stone door.
 - **Grows:** high and slow; to his left, then his right, so he has to move; then the top of the wall is broken and it takes odd bounces.
-- **Turns:** he will miss, or he will belt it as hard as he can, and it won't come back. **Dark. Nothing. The notches start to fade. Then a small cough, and the coal comes over the wall again, very slowly, straight to him.** Nobody says anything. It is
+- **Turns:** he will miss, or he will belt it as hard as he can, and it won't come back. **The glow over the wall sinks, and turns away. Two short puffs of smoke. Nothing. Then a small cough, and the coal comes over the wall again, very slowly, straight to him.** Nobody says anything. It is
   the kindest thing that happens in the world, and it is done by the monster.
+- **He is sulking; it isn't broken.** The notches never fade: going out is what a broken thing does. What changes is him: the glow behind the wall breathes the whole time, and while he sulks it breathes low down in the far corner. Four seconds, no more. **Test this first, gray:** stop there and ask a child "what's he doing?"
+  It is right if the answer has a *he* in it ("he's cross", "he's sad"). It is wrong if it is "it's stuck".
 - **Crux:** a second coal joins in. Two in the air, ten in a row.
 - **Ends:** the door is hot, and opens. He looks at the wall. He hits the last one over, softly, and goes.
 - **Never here:** a face, a voice, a claw, a score for the other side. Dot (built): "When he says 'Visitor,' don't answer."
@@ -97,7 +100,7 @@ each other before 9-10.**
 - **Grows:** a small cloth and a lazy needle; a bigger one with a knot in it he must sew round; then two needles.
 - **Turns:** some pieces fill in wrong: green where it should be red, upside down, one in completely the wrong place. Pell's five bad stitches out of six. Nothing is lost by it. It is just him.
 - **Crux:** three quarters of the big cloth, and what is left is a thin strip with the needle in it. Greed is one big loop; sense is three small ones.
-- **Ends:** it is **Dot.** Small, green, three tail feathers, very carefully done, with the beak on the wrong way. She looks at it for a while. Dot (draft): "Is that supposed to be me?" Then she is quiet, and has them take it along. It is his way of saying sorry about the seam.
+- **Ends:** it is **Dot.** Small, green, three tail feathers, very carefully done, with the beak on the wrong way. She looks at it for a while. **Nobody says a word** (the lead: no line may make it plain that this matters before the end). It goes into the satchel. Where it comes out again: `w10-deeper.md`.
 - **Outside:** the cloth is a bridge, slung over the last river. It holds.
 
 ### 9-9 The Drake's Hoard: put it back (PICTURE)
@@ -109,7 +112,7 @@ each other before 9-10.**
 - **Something under a cloth** that nobody should look at. If he does, it is large and knitted and lumpy, and he puts the cloth back very quickly. (After the ending: "It is a tea cosy.")
 - **No cup anywhere in the heap.** Pokey's own journal for this level says so ("not one teacup. I think that's what he's missing"), and it is what 9-10 is about.
 - **Ends:** it is all exactly as untidy as it was. He puts the last thing down in the dust where it had been. From behind the next door, somebody very big clears his throat, and drops his notes.
-- **A secret, like the old one.** That game hid its maker's name behind one gray dot, and people say it was the first secret of its kind to be famous. Ours: one crumb you can pick up, one wall it lets you through, one small room with a name on the wall. Whose is the lead's to say.
+- **A secret, like the old one.** That game hid its maker's name behind one gray dot, and people say it was the first secret of its kind to be famous. Ours: one crumb you can pick up, one wall it lets you through, one small room with a name on the wall. **The name is Matt's to say, later. Leave the wall blank.**
 
 ---
 
@@ -143,11 +146,20 @@ The 9 by 9 board is enough for all three. In Adventure each room is one board.
 | 4 | Heat on his face, and the sneeze | S-M, art | 9-1 |
 | 5 | Smoke rings that carry and catch | M | 9-2, boss |
 | 6 | Four ledges, gourds that slide and come back, hunters who drink | M | 9-6 |
-| 7 | The breath of the mountain, in and out | S-M on the vents we HAVE. Two changes: nothing pulls down yet, and today the lift is "a gift, never a must" (`zones.ts` ventLift), so the level check has to learn to count on it | 9-7 |
+| 7 | The breath of the mountain, in and out: World 4's warm air, given a clock (the paragraph below) | S-M | 9-7 |
 | 8 | The frame's three rules above | M each | 9-5, 9-8, 9-9 |
 
-**The first toy: the five steps.** An orange floor, a gap of three and a gap of eight, no words. *It is wrong if* he pours all five in one place and waits; or if he watches the melting one with worry and not with a laugh. *It is right when* he
+**The first toy: the five steps.** An orange floor under a low roof, a gap of three and a gap of eight, no words. *(Brief: `reference/handoffs/briefs-1223/eng-w9steps.txt`.)* *It is wrong if* he pours all five in one place and waits; or if he watches the melting one with worry and not with a laugh. *It is right when* he
 starts pouring in front of his own feet without stopping. **The second: the coal over the wall.** *It is wrong if* he tries to win. *It is right when* he misses, waits, gets it back, and says "oh!"
+
+## 9-7: what the level check would have to learn (for whoever builds it)
+**First, a correction:** I said the check never counts on a vent. That is true of World 9's geysers (`zones.ts` ventLift, "a gift, never a must"), but **World 4's warm air is already a must**, so most of this exists. *Read in the code, not run.*
+
+`stage.updrafts` is a list of upright boxes (x0, x1, top, bottom). In one, an open leaf is lifted to the top (`w4.inUpdraft`, `glideStep` lift, `glideLift`, at most 240 px a second), and `levelCheck.ts` 3c already links ledge to box to ledge: in by `reachGlide` from any ledge over its foot, out by a drift
+from its top onto a lower ledge. `realReach.ts` flies it. So 9-7 should be laid as **updrafts with a clock, not as geysers.** The check then has to learn four things. **(1) Time.** A box gets a period, an offset and an out-breath (`clock.ts` cycle3, as zones have). The link in and out stands only if one out-breath, on
+each setting, is longer than the climb from the lowest he may enter to the top (height over 240) plus the moment he needs to get in. **(2) The pull.** On the in-breath the box presses him down, so a glide through it counts only if it fits inside one out-breath; otherwise that gap is judged by the double jump, as if he had no
+leaf. **(3) From one breath to the next.** Today a box links only to ledges, never to another box or to something to hang from. The long cleft needs both: box to box where the two out-breaths overlap by at least his flight between them, and box to liana, where he can wait as long as he likes. **(4) The held breath**
+(a loud landing) is only ever a delay, so the check asks one thing: wherever a loose slab can be landed on, he has somewhere to stand until the breath comes back. The bots need the clock as well, to wait for the out. World 9's geysers stay exactly as they are.
 
 ## Where I would push back on myself
 - **The five steps are new today.** `last-half.md` said a step stays for good; that let a child pave the whole level. I have changed it there. Matt's page never mentioned the pot.
