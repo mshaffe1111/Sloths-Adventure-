@@ -143,19 +143,36 @@ test('up there he hops: down with them, no hand, back up; they look down, then a
   assert.deepEqual(looks.slice(0, 4), ['000', '111', '222', '000']);
 });
 
-test('it goes with him anywhere on the piece where the three find room behind him; nearer the edge they wait, and one step in is enough', () => {
-  const goes: number[] = [], not: number[] = [];
-  for (let to = 240; to <= 432; to += 6) {
-    const t = toy();
-    while (t.x() < to && t.sim.t < 5) t.sim.frame({ right: true });
-    const at = t.x();
-    while (t.sim.t < 11 && !t.s().ride) t.sim.frame({});
-    (t.s().ride ? goes : not).push(Math.round(at - left(1)));
-    if (!t.s().ride) { while (t.x() < left(1) + 95) t.sim.frame({ right: true }); for (let i = 0; i < 90 && !t.s().ride; i++) t.sim.frame({}); assert.ok(t.s().ride, `a step in from ${at.toFixed(0)}`); }
+test('wherever he stops on the piece, it goes: where there is no room behind him, those without go round behind him to his other side', () => {
+  const waits: string[] = [];
+  let round = 0, longest = 0;
+  for (const setting of ['normal', 'easy'] as const) for (let to = 226; to <= 432; to += 5) {
+    const t = toy(setting), see = watch(t, `stops at ${to}`);
+    while (t.x() < to && t.sim.t < 5) { t.sim.frame({ right: true }); see(); }
+    while (Math.abs(t.sim.p.vx) > 1) { t.sim.frame({}); see(); }
+    const at = t.x(), from = t.sim.t, side = () => t.s().three.filter((q) => q.x > t.x()).length;
+    while (t.sim.t < from + 10 && !t.s().ride) { t.sim.frame({}); see(); }
+    assert.ok(t.s().ride, `${setting}: he stands ${(at - left(1)).toFixed(0)} px in, the three at ${t.s().three.map((q) => q.x.toFixed(0))}`);
+    if (side()) round++;
+    longest = Math.max(longest, t.sim.t - from);
+    if (to % 25 === 1) waits.push(`${(at - left(1)).toFixed(0)} px in: ${(t.sim.t - from).toFixed(1)} s, ${side()} round`);
   }
-  assert.ok(Math.min(...goes) <= 84 && Math.max(...goes) >= 176, `goes ${goes}`);
-  console.log(`  goes from ${Math.min(...goes)} to ${Math.max(...goes)} px in, of ${HALL.piece}; waits at ${not}`);
-  assert.ok(!not.length || Math.max(...not) < Math.min(...goes), `not ${not}`);
+  console.log(`  ${waits.join('; ')}`);
+  assert.ok(round > 10, `${round}`);
+  assert.ok(longest < 5, `${longest}`);
+});
+
+test('he walks on while one goes round: they fall in behind him as ever', () => {
+  for (const after of [0.1, 0.3, 0.6]) for (const dir of ['left', 'right']) {
+    const t = toy(), see = watch(t, `${after} ${dir}`);
+    while (t.x() < 262) { t.sim.frame({ right: true }); see(); }
+    while (!t.s().three.some((q) => q.round) && t.sim.t < 12) { t.sim.frame({}); see(); }
+    for (let i = 0; i < after * 30; i++) { t.sim.frame({}); see(); }
+    assert.ok(!t.s().ride, 'not yet');
+    for (let i = 0; i < 20; i++) { t.sim.frame({ [dir]: true }); see(); }
+    for (let i = 0; i < 200 && !t.s().ride; i++) { t.sim.frame({}); see(); }
+    assert.ok(t.s().ride || t.s().three.every((q) => Math.abs(q.x - t.x()) < 116));
+  }
 });
 
 test('under a floor he hits his head, he is not in it', () => {

@@ -14,6 +14,8 @@ export const HALL = {
   piece: 190, ledge: 22, thick: 44, floor: 200,
   /** all four on it for this long and it goes (s) */
   counts: 0.35,
+  /** he stands near a piece's end and there is no room behind him for all three: after this long those without go round to his other side (the lead, 5:38 PM: nobody should have to guess a pixel) (s) */
+  round: 1,
   /** THE RIGHT ONE STIRS (the lead, 5:14 PM): after this many wrong rides from the same place the piece that is next lifts one finger, this long, every so often (s). No word, no arrow */
   stirs: { after: 2, easy: 1, up: 0.9, every: 2.4 },
   /** the three: how fast (px/s), how far behind (s), shoulder to shoulder, and shoved up when one lacks a little (px) */
@@ -64,11 +66,11 @@ export interface Piece {
   /** it stirs: one finger lifts (0..1) */
   stir: number;
 }
-export interface Sentry { i: number; x: number; f: -1 | 1; /** he does not start before (s) */ wait: number; goes: boolean; /** 0 ahead, 1 down over the edge, 2 at Pokey */ look: 0 | 1 | 2; lookT: number }
+export interface Sentry { i: number; x: number; f: -1 | 1; /** he does not start before (s) */ wait: number; goes: boolean; /** 0 ahead, 1 down over the edge, 2 at Pokey */ look: 0 | 1 | 2; lookT: number; /** he goes round behind Pokey to this side of him (0: no) */ round: -1 | 0 | 1 }
 export type RideKind = 'down' | 'back' | 'up' | 'stuck';
 export interface Would { kind: RideKind; ps: Piece[]; hs: Array<[boolean, boolean]> }
 export interface Ride extends Would { q: Piece; ph: 'down' | 'feel' | 'home' | 'up' | 'stuck'; t: number; v: number; /** what its legs stand on (y) */ base: number }
-export interface HallRun { t: number; /** the floor they are on */ g: number; pieces: Piece[]; three: Sentry[]; ride: Ride | null; /** where he was */ log: Array<[number, number]>; rides: Array<{ c: number; kind: RideKind }>; /** the column of the piece he comes in over, while it waits for him; and he has been on it */ first: number | null; was: boolean; /** the places he was in, ride by ride, and how often he chose wrong in each */ places: string[]; wrong: Record<string, number>; /** rides left to the door from here */ left: number; /** the column of the piece that stirs, and since when (s) */ stirs: number | null; stirT: number }
+export interface HallRun { t: number; /** the floor they are on */ g: number; pieces: Piece[]; three: Sentry[]; ride: Ride | null; /** where he was */ log: Array<[number, number]>; rides: Array<{ c: number; kind: RideKind }>; /** the column of the piece he comes in over, while it waits for him; and he has been on it */ first: number | null; was: boolean; /** the places he was in, ride by ride, and how often he chose wrong in each */ places: string[]; wrong: Record<string, number>; /** rides left to the door from here */ left: number; /** how long somebody has had no room (s) */ short: number; /** the column of the piece that stirs, and since when (s) */ stirs: number | null; stirT: number }
 
 export const wide = (r: HallRow): number => r.cols.length * (PW + LW) + LW;
 export const left = (k: number): number => LW + k * (PW + LW);
@@ -158,10 +160,10 @@ export function newHall(r: HallRow, heX: number): HallRun {
   // (coming in never counts as the four standing on it: the lead, 4:46 PM. The piece inside the door he comes in by goes only once he has stepped off it again, or hopped)
   const c = d < 0 ? 0 : r.cols.length - 1, first = r.cols[c].includes(r.in[1]) ? c : null;
   return {
-    t: 0, g: r.in[1], ride: null, log: [], rides: [], first, was: false, places: [], wrong: {}, left: 0, stirs: null, stirT: 0,
+    t: 0, g: r.in[1], ride: null, log: [], rides: [], first, was: false, places: [], wrong: {}, left: 0, short: 0, stirs: null, stirT: 0,
     pieces: r.cols.flatMap((a, c) => a.map((g): Piece => ({ id: id++, c, g, y: 0, n: 0, t: 0, armed: true, hold: null, glow: 9, reach: 0, grab: [0, 0], up: [0, 0, 0, 0], legs: [0, 0, 0, 0], stir: 0 }))),
     // (at his heels, one behind the other on the side of the door they came in by)
-    three: [0, 1, 2].map((i): Sentry => ({ i, x: heX + d * (58 + i * 34), f: -d as -1 | 1, wait: 0.1 + i * 0.17, goes: false, look: 0, lookT: 0 })),
+    three: [0, 1, 2].map((i): Sentry => ({ i, x: heX + d * (58 + i * 34), f: -d as -1 | 1, wait: 0.1 + i * 0.17, goes: false, look: 0, lookT: 0, round: 0 })),
   };
 }
 export interface HallIn { x: number; /** his feet are on the floor the hall has them on */ stands: boolean; /** a thumb moves him */ moves: boolean; /** he has just left the ground by a hop */ hops: boolean; easy?: boolean }
@@ -197,7 +199,7 @@ export function stepHall(r: HallRow, s: HallRun, dt: number, i: HallIn): HallEve
       q.legs[k] += ((stands && (k < n || busy) ? 1 : 0) - q.legs[k]) * Math.min(1, dt * (stands ? 9 : 4.5));
     }
     // (one that can't go waits till he stands, or it would hold him up as he walks over it)
-    if (!s.ride && n === 4 && q.armed && q.c !== s.first && i.stands && (still || w !== 'stuck')) {
+    if (!s.ride && n === 4 && q.armed && q.c !== s.first && !s.three.some((z) => z.round) && i.stands && (still || w !== 'stuck')) {
       q.t += dt;
       if (q.t > HALL.counts) {
         const k = would(r, s.pieces, q);
@@ -224,6 +226,24 @@ function stir(r: HallRow, s: HallRun, dt: number, i: HallIn) {
 /** the ends he is kept between while a piece rides (x), or null */
 export const rideEnds = (s: HallRun): [number, number] | null => (s.ride ? [left(s.ride.q.c) + HALL.rim, left(s.ride.q.c) + PW - HALL.rim] : null);
 
+/** those with no room behind him on the piece he stands on go round to his other side */
+function goRound(r: HallRow, s: HallRun, dt: number, i: HallIn) {
+  const pk = !i.moves && i.stands && !s.ride ? hisPiece(r, s, i.x) : null, off = pk ? s.three.filter((q) => colAt(r, q.x) !== pk.c) : [];
+  if (!pk || !off.length) { s.short = 0; if (!pk) for (const q of s.three) q.round = 0; }
+  else if (off.some((q) => q.wait > 0 || q.round) || s.three.some((q) => Math.abs(q.x - i.x) > 4 * HALL.gap)) s.short = 0;
+  else if ((s.short += dt) > HALL.round) for (const q of off) q.round = q.x < i.x ? 1 : -1;
+  if (!pk) return;
+  // (beside where he will stand once it goes: it brings him in from its very end)
+  const his = Math.max(left(pk.c) + HALL.rim, Math.min(left(pk.c) + PW - HALL.rim, i.x));
+  for (const side of [-1, 1] as const) {
+    const go = s.three.filter((q) => q.round === side).sort((a, b) => side * (b.x - a.x)), there = s.three.filter((q) => !q.round && side * (q.x - i.x) > 0).length, [a, b] = theirEnds(pk.c);
+    go.forEach((q, k) => {
+      const to = Math.max(a, Math.min(b, his + side * HALL.gap * (there + k + 1)));
+      q.f = side; q.goes = true; q.x = near(q.x, to, HALL.march * dt);
+      if (q.x === to) { q.round = 0; q.goes = false; q.f = -side as -1 | 1; }
+    });
+  }
+}
 const theirEnds = (c: number): [number, number] => [left(c) + HALL.theirs, left(c) + PW - HALL.theirs];
 /** they go to where he was and stop one behind the other; never over an edge, never a hop, and nobody waits for them but the piece */
 function walkThree(r: HallRow, s: HallRun, dt: number, i: HallIn, seen: number) {
@@ -235,8 +255,9 @@ function walkThree(r: HallRow, s: HallRun, dt: number, i: HallIn, seen: number) 
     // (one at the very end of a piece that goes steps in)
     if (s.ride) { const [a, b] = theirEnds(s.ride.q.c), to = Math.max(a, Math.min(b, q.x)); if (to !== q.x) { q.x = near(q.x, to, HALL.march * dt); q.goes = true; } }
   }
+  goRound(r, s, dt, i);
   for (const side of [-1, 1] as const) {
-    const line = s.three.filter((q) => !(q.wait > 0) && (q.x < seen ? -1 : 1) === side).sort((a, b) => side * (a.x - b.x));
+    const line = s.three.filter((q) => !(q.wait > 0) && !q.round && (q.x < seen ? -1 : 1) === side).sort((a, b) => side * (a.x - b.x));
     // (he stands on a piece and the last one lacks a little: they shove up)
     const pk = i.moves || s.ride ? null : hisPiece(r, s, i.x), room = pk ? (side < 0 ? i.x - left(pk.c) : left(pk.c) + PW - i.x) - 13 : 0, gap = pk && room >= HALL.tight * 3 && room < HALL.gap * 3 ? room / 3 : HALL.gap;
     let edge = seen;
