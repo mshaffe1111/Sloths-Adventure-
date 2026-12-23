@@ -165,7 +165,7 @@ export function build62(s: Setting, from = 1, to = 10): { layout: DirectLayout; 
     for (const dx of [130, 330]) petal(low[0] + dx, WET);
     root(82, 260, WET); petal(x - 130, WET); root(96, 220, 26, undefined, true); petal(x - 110, 26); root(82, 230, 30, undefined, true); petal(x - 115, 30); root(82, 130, DRY, undefined, true);
     // (the high road, laid over the low one; it begins well past the first hop, so he comes down on the low one and sees who is eating)
-    const keep = x; x = over; claw(0, 1150, kind, { from: 'right', stumps: [[550, 630], [790, 880]], trunk: [200, 430], name: 'high', bare: true }); petal(over + 90, kind); petal(over + 710, kind); petal(over + 1000, kind); x = keep;
+    const keep = x; x = over; claw(0, 1150, kind, { from: 'right', stumps: [[550, 630], [760, 840], [970, 1050]], trunk: [180, 430], name: 'high', bare: true }); petal(over + 90, kind); petal(over + 695, kind); petal(over + 905, kind); x = keep;
     gray!.v = { fruit: [{ x: marks.fruit[0], up: FRUIT_ARC, bump: true }], eat: 6 };
     shut(82, 66);
   }
@@ -178,7 +178,7 @@ export function build62(s: Setting, from = 1, to = 10): { layout: DirectLayout; 
     open(); root(72, 100, DRY);
     const one = claw(40, 390, CLEAR, { trunk: [110, 290], name: 'first', bare: true });
     b.says!.push({ x: one[0], text: LINES_62.inch, story: 'Pokey', on: V_MOMENTS.short, passX: one[1] + 700 });
-    claw(90, 560, SHORT, { trunk: [130, 310], stumps: [[420, 514]], knob: true, name: 'inch', bare: true });
+    claw(90, 680, SHORT, { trunk: [130, 330], stumps: [[540, 634]], knob: true, name: 'inch', bare: true });
     root(60, 150, 24); shut(82, 66);
   }
 
@@ -214,7 +214,7 @@ export function build62(s: Setting, from = 1, to = 10): { layout: DirectLayout; 
     // (a short one, a single tree on it, and he is cross all the way under it: here the rings always come while he hangs)
     const c = claw(50, 420, kind, { trunk: [90, 340], knob: true, name: 'cross' });
     petal(c[0] + 50, kind);
-    const z = root(70, 230, 24); petal(z[1] - 30, 24);
+    const z = root(70, 230, 24); petal(z[1] - 30, 24); root(96, 250, 26);
     gray!.v = { cross: [c0, c[1]], mud: [{ x0: m[1] - 80, x1: m[1] }] };
     // (a landing stage stood here once: posts two by two, one broken board still slung between a pair. Steep and thin, so nobody takes it for a step)
     shut(88, 66);
