@@ -68,7 +68,7 @@ export type Seg = readonly [number, number, number, 'c'?];
  *  `walk`: what he walks, by its TOP (none: it only holds something up). `foot`: heights are over the storey under it instead */
 export interface Wood { root: Array<readonly [number, number, number]>; walk?: Array<readonly [number, number, number]>; foot?: true; /** a net hangs from it, its two sides */ net?: readonly [number, number, number?]; /** it stands on the ground */ sink?: false; /** in front of the other limbs */ front?: true; /** it holds a dead bough */ twig?: true; /** two limbs out of one place, each way */ join?: true; /** how many of `walk`'s last points are only its thinning tip */ tip?: number }
 /** THE WAYS UP: each measured inward from the ways' outer edge (under 0: outside it) and up from their foot */
-export interface WaysRow { rise: number; /** Easy: nets where Normal has its vines (no letting go to think about, and slower) */ easyNets?: Array<readonly [number, number, number, number?]>; /** the storey's road starts here */ from: number; /** the boughs grown straight up out of the storey under (or the ground), that the small ones are side boughs of: where each stands, how high it goes (up into the road, unless it says) from how high, and how far over its foot stands */ posts?: ReadonlyArray<readonly [number, number?, number?, number?]>; nets?: Array<readonly [number, number, number, number?]>; vines?: Array<readonly [number, number, number]>; boughs?: Seg[] }
+export interface WaysRow { rise: number; /** Easy: nets where Normal has its vines (no letting go to think about, and slower) */ easyNets?: Array<readonly [number, number, number, number?]>; /** the storey's road starts here */ from: number; /** the boughs grown straight up out of the storey under (or the ground), that the small ones are side boughs of: where each stands, how high it goes (up into the road, unless it says) from how high, and how far over its foot stands */ posts?: ReadonlyArray<readonly [number, number?, number?, number?]>; nets?: Array<readonly [number, number, number, number?]>; vines?: Array<readonly [number, number, number]>; boughs?: Seg[]; /** Easy: these in place of the boughs at the same height (longer: they catch a leap that falls short) */ easyBoughs?: Seg[] }
 const NET_OVER = 70;
 /** Easy: a bough's free end goes this far on into the break (px) */
 const EASY_REACH = 20;
@@ -97,7 +97,8 @@ export const WAYS: readonly WaysRow[] = [
   { rise: 390, from: 60, posts: [[152, undefined, 40]], vines: [[240, 60, 390]], boughs: [[60, 140, 140], [165, 212, 222, 'c'], [70, 150, 304]] },
   // 11 THE CRUX, up by the trunk: everything the tree has done, one after another, two perches to stand on. Small boughs that crumble; three
   //    singing leaves, the only way across; and small boughs again. Beside each stair, for who has broken it or dares, higher leaps that hold
-  { rise: 850, from: 96, posts: [[215, 316], [352, 234]],
+  //    (Easy: the bough past the leaves reaches back to him, so nobody leaps the 180 px over it and drops)
+  { rise: 850, from: 96, posts: [[215, 316], [352, 234]], easyBoughs: [[1000, 1110, 588]],
     boughs: [[60, 120, 85, 'c'], [245, 300, 170, 'c'], [60, 120, 255, 'c'], [370, 440, 130], [330, 400, 262], [180, 300, 345],
       [804, 930, 505], [1055, 1110, 588, 'c'], [1040, 1100, 465], [1230, 1290, 600], [1045, 1100, 685, 'c'], [1125, 1180, 738], [1010, 1065, 848, 'c'], [865, 945, 770]] },
 ];
@@ -194,7 +195,7 @@ export function build57(s: Setting): { layout: DirectLayout; marks: Marks57 } {
   }
   /** a storey `len` long: the ways up to it, its `roads` (the way on) and its `high` roads (a second way), and what stands on them */
   const storey = (name: string, len: number, roads: Seg[], high: Seg[], make: (q: At) => Partial<Beat>, wood: (t: readonly [number, number]) => Wood[] = () => [], more: Wood[] = [], low = 340) => {
-    const w = WAYS[beats.length - 1], o0 = o, d0 = d, foot0 = foot, line = foot - w.rise;
+    const row = WAYS[beats.length - 1], w = easy && row.easyBoughs ? { ...row, boughs: (row.boughs ?? []).map((q) => row.easyBoughs!.find((e) => e[2] === q[2]) ?? q) } : row, o0 = o, d0 = d, foot0 = foot, line = foot - w.rise;
     const x = (u: number) => o0 + d0 * u, y = (h: number) => line - h;
     const floors = (rows: readonly Seg[], base: number, thin: number, reach = 0): Floor[] => rows.map(([a, b, h, c]) => {
       // (Easy: every bough reaches further into its breaks, and none crumbles)
