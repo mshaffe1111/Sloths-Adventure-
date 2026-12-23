@@ -61,3 +61,10 @@ digging was done by a script, everything after it by thumb. Digs 2 and 3 not pla
 5. Small: he is let in from x 938; twice I stopped by myself at 934 and 937, his arm over the frame, and nothing happened. The corner answers now, once he is right down at the wall's foot.
 
 **Not tried again, still open from the first time:** the face pushed from beside it, the late lift, the mercy, the stone's shrug.
+
+# Fourth time (Wed 12-23, 3:46 PM): 56f3b3ed1, YES for Matt's page
+
+By touch on a stepped clock, both ways up. Dig 1 dug by thumb from the left edge; digs 2 and 3 dug by a script, then the fall, the hold and the leap by thumb. No heart lost anywhere. I did not walk to the way out again; ENG-W7DIG's finger script did.
+**Mended:** a jump 7 or 3 px before the edge goes across, both ways up; 20 px past it too, sideways (upright that one try failed in my digging, not counted). A natural slanted flick from the hold goes across. Thumb simply held: he turns, hangs half a second and drops, and it feels
+like the thumb's doing. Straight up on the wall climbs, as on every vine; a jump needs a slant.
+**For afterwards:** (1) dig 3 upright: after the leap he grips the far wall only if the thumb is pushed toward it again; with a flick alone he meets the wall at 2481 and falls past it. The way he leapt should count as his thumb until he touches something. (2) A flick of only 45 px up (38 degrees) from a thumb already down still climbs him on top.

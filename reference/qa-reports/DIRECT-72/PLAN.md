@@ -37,7 +37,7 @@ The heart is SCOUT-W7's first idea, "the same stones, over and over"; the turn i
 - **Two sides, two prices:** the first-time child falls more on the short way in the first half and more on the cracks in the second. On Easy he falls 0.9 times in all.
 - **Still thumb:** all but the gaping child stay under 4 s; that one stands because he gapes (that is how I made him).
 - **For a grown-up it is too easy as it stands:** 0 falls, where SCOUT-W7 hopes for 3. My hands never mistake one stone for another, people will; so I would let Matt climb it before anybody makes it harder. If needed: narrower stones from storey 12.
-- **The page found four faults that sums had not:** 0.5 s in the wall made him wait 34 times (now a half-beat); a stone he hopped past stayed behind and shut the way for good; after a missed sneeze the three were out of reach; ledges lay on top of stones in three storeys (`water/clash.mjs` checks that now).
+- **The page found four faults that sums had not:** with 0.5 s in the wall a quick hand waited 0.65 s at every other stone (now 0.45, an ordinary one 0.3: a half-beat); a stone he hopped past stayed behind and shut the way for good; after a missed sneeze the three were out of reach; ledges lay on top of stones in three storeys (`water/clash.mjs` checks that now).
 
 **In all:** foot 16*, wall 69, outside 16* (9.5 of it counted on the engine for the old plan), bird 18*: **1:59 for the quickest hand, 2:08 for an ordinary one.** * = a sum. **Thin again.** I call it 2:00 only when it is counted on the engine; if it falls short, one more storey after 9, there is room for it.
 
