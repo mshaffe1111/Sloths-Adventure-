@@ -27,10 +27,10 @@ A "try" here is a ride that brought them nowhere. Quick hand; child / grown-up; 
 |---|---|---|---|---|
 | **1 Three hats** | 12 | 0 | He walks past three sentries. A moment later three hats go up and they fall in behind him, late and in step. Floor to run up and down on (the laugh) | that IS the joke |
 | **2 An arm, then a foot** | 26 | 1/0 | The arm: walls both sides, four fingers, down it goes, and a hand comes out of the wall and takes it. The foot: its far end is open, so he has to stand near the edge. Beyond it a hole one hop wide with a petal: he can, they can't. **Three hats go up at the edge, and nobody moves.** That is how he learns the line can be cut | hop for a petal; go nearer the edge |
-| **3 The push, alone** | 10 | 0 | The door is one floor UP, and there is one piece, with plain floor under it. On they get, and he pushes himself up, with everybody on his knee. Nothing else in the hall | his arm is shaking; it's the effort |
+| **3 The push, alone** | 10 | 0 | He comes in on plain floor. The door he wants is right above the one he came in by. There is one piece, at the far end, with floor under it. **He steps on: one leg grows. A hat arrives: another. With the fourth he stands up.** Then back over his own way, one floor higher | his arm is shaking; it's the effort |
 | **4 Hold hands** | 29 | 2/1 | SCOUT-W7's room. Three in a row, one hand on the far wall: the far one first | a petal over each piece |
 | **5 The sleeper** | 16 | 1/0 | One has nodded off standing. Three toes are up, one hangs. He goes back for him. Once in the level, never again. FLAG | he is the one who walks |
-| **6 The push meets the hands** (THE TURN) | 24 | 1/0.5 | A goes down and holds on to B. The way on is B, and B has floor under it: they all go UP, and up there is C, which was over a hole before. Then C, three floors in one go, each landing a deep note lower: the best three seconds in the hall | the hand is feeling its way down, and he sees it |
+| **6 The push meets the hands** (THE TURN) | 24 | 1/0.5 | A goes down and holds on to B. The way on is B, and B has floor under it: they all go UP, and up there is C, which was over a hole before. Then C, three floors, **a hop for each: "again!"**, each landing a deep note lower (2.5 s a floor on the page). He beats the time | the hand is feeling its way down, and he sees it |
 | **7 Both walls** | 22 | 1/0.5 | SCOUT-W7's second room: the ends in either order, the middle last, two hands at once. FLAG | |
 | **8 The whole of him** | 34 | 3/1 | Six pieces, four floors, five rides: C, B up, A, A, C. **It begins like hall 6, the other way round, and then the old answer runs out:** a third A would push him back up; it is C they need now. **With the last ride he lies there hand in hand from wall to wall.** Nobody says anything | he is looking for the next one |
 | **9 The brow** | 14 | 0 | see below | the furrows go smooth, one by one |
@@ -48,7 +48,7 @@ Easy: the same halls; the right piece's hand is already open and waves a little.
 ## The hard hall, in numbers (CHECKED)
 - 30 places the hall can be in, **none of them a dead end**. Pressing at random: 23 rides, the middle of 200 runs. The five-floor hall it replaces wanted 80. That is the price of the lost floor, and I think it is worth paying: this one is smaller, and it asks the push and the hands in one go.
 - Two places where he can choose wrongly, each costing that ride and one back, and one where a wrong piece simply comes up again.
-- **Room to stand:** the four want 3 x 32 px behind him, shoulder to shoulder (the toy has 44). On a piece 190 wide that leaves him 70 px to stand in; with 44 it would be 34, too fine for a thumb.
+- **Room to stand:** the four want 3 x 32 px behind him, shoulder to shoulder (the toy has 44). On a piece 190 wide that leaves him the far half to stand in (played: 76 to 94 px, 0.3 s of walking), and exactly the middle is NOT enough. **So the three shove up when he stands still** (32 down to 22 px): then the middle works, and 0.4 s (`page-played/squeeze.jpg`).
 
 ## The last 20 seconds
 Hall 8's last ride: hand in hand, wall to wall. Out by the door, one floor on, and the biggest piece of all lies across the whole hall. "THAT'S THE FACE! From the TREE!" Everybody on: four furrows go smooth. It goes down, past his own hands and feet, which slide in behind it from both sides, foot, knee, belt, chest, hand, each a note lower, and there he sits, whole. It opens its eyes. GOOD. The sentence lights along the wall. There is a crack in the floor. Three hats go up, and stay up there.
@@ -57,6 +57,16 @@ No walk: he rides it.
 ## What each phone sees
 **Upright:** a hall whole, with Pokey 51 px (79 as a rule, 62 in the toy).
 **Sideways:** under three floors at the usual size. Before each choice the view draws back once and shows the whole hall: 810 px of world, Pokey 43 px on 844 x 390 and 32 on 782 x 288, by arithmetic. The hall is then 330 px wide in the middle, the hearts stand beside it; the goal sign has to step aside for that second. "Before each choice" means: when a ride has ended and all four stand still.
+
+## Played on SCOUT-W7's gray page (6a0eed885, 12-23, my script on the arrow keys, 390 x 844 and 844 x 390; not a thumb)
+Right order, seconds from the door till they are out: hall 3 5.7, hall 6 about 20, hall 8 about 24, the same both ways up.
+- **Why B goes up is plain in the picture:** a leg for each who gets on, down to the floor. A piece at rest tells it beforehand: fingers hanging = down, none = up.
+- **Hall 3 played itself:** Pokey stood on the piece already, 3 s of waiting, up, a second's walk. Tried with the way in on plain floor at the left (now in the table): the legs come one by one because HE walked there (`page-played/hall3-from-the-left.jpg`).
+- **Stopping in the middle of a piece did nothing**, for as long as he stood there: the third hat was one px short. Cure above, tried.
+- **The last picture was missing:** the hands let go as soon as a piece lies (`page-played/hall8-the-end-no-hands.jpg`). A grip that has held STAYS closed until that piece moves again, and on the last ride they all show. That picture is why the level exists.
+- *No hand* with two pieces moving: both let go alike. The one that found nothing should be the one you look at; the other's grip is pulled open last.
+- Sideways the drawing back works; Pokey stays readable. While a piece rides, the door is out of the picture, and that does no harm.
+- Hall 7 is not on the page: still open whether it is folded into 8.
 
 ## The engine
 | | Piece | Size |
