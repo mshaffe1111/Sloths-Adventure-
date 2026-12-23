@@ -1,4 +1,4 @@
-{"rate_per_hour": 2.75, "gen_s": [22, 30], "edit_s": [60, 72], "load_min": [4, 12], "sheets_min": 2,
- "1": ["--name", "paint-w6-1", "--image", "ostris/aitoolkit:latest", "--flavor", "rtx-pro-6000", "--timeout", "95m", "--forward-hf-token"],
- "2": ["--name", "paint-w6-2", "--image", "ostris/aitoolkit:latest", "--flavor", "rtx-pro-6000", "--timeout", "55m", "--forward-hf-token"],
- "3": ["--name", "paint-w6-3", "--image", "ostris/aitoolkit:latest", "--flavor", "rtx-pro-6000", "--timeout", "35m", "--forward-hf-token"]}
+{"rate_per_hour": 2.75, "gen_s": [22, 30], "edit_s": [60, 72], "walk_s": [95, 130], "walks": 4, "load_min": [4, 12], "sheets_min": 2,
+ "1": ["--name", "paint-w6w7", "--image", "ostris/aitoolkit:latest", "--flavor", "rtx-pro-6000", "--timeout", "150m", "--forward-hf-token"],
+ "2": ["--name", "paint-w6-nicer", "--image", "ostris/aitoolkit:latest", "--flavor", "rtx-pro-6000", "--timeout", "80m", "--forward-hf-token"],
+ "8": ["--name", "paint-w8", "--image", "ostris/aitoolkit:latest", "--flavor", "rtx-pro-6000", "--timeout", "60m", "--forward-hf-token"]}

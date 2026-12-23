@@ -1,7 +1,8 @@
 """Contact sheets as they come (ART-W6): python sheets.py <spec.json>. Watches out/; the first picture alone, then three at a time; each sheet once, as sheet-<k>.jpg
 and .b64 (under 70 KB, so it comes back in one cat). Ends when out/ALL is there and every whole group has its sheet."""
 import json, os, subprocess, sys, time
-I = json.load(open(sys.argv[1]))['items']; herd = lambda i: i['name'].startswith(('manatee', 'calf'))  # (they wait for her yes: never on a sheet with the rest)
+X = json.load(open(sys.argv[1])); I = X['items']; W = [X.get('gate'), *X.get('wait', [])]
+herd = lambda i: i['name'] in W or i.get('src', '')[14:-4] in W  # (they wait for his yes: never on a sheet with the rest)
 O = [i for i in I[1:] if not herd(i)]; B = [i for i in I[1:] if herd(i)]; G = [I[:1]] + [O[i:i + 3] for i in range(0, len(O), 3)] + [B[i:i + 3] for i in range(0, len(B), 3)]; done = set()
 there = lambda it: sum(os.path.exists(f"out/{it['name']}-s{s}.png") for s in it['seeds'])
 while True:

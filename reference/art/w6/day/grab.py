@@ -9,7 +9,7 @@ with tarfile.open(TAG + '.tar', 'w') as tf:
         im = Image.open(f'out/{n}.png').convert('RGB'); a = np.asarray(im).astype(np.float32)
         bg = np.median(np.concatenate([a[0], a[-1], a[:, 0], a[:, -1]]), axis=0)
         # who has several states keeps the whole canvas, so the states stay lined up; what fills its frame has nothing to crop
-        if not n.startswith(('manatee', 'mudwall', 'mudbite', 'mudmound', 'moundbite', 'calf', 'caiman', 'heron', 'turtle', 'dot', 'cheeks', 'fish', 'otter', 'deepo', 'ribs', 'clearbody', 'graybody', 'pipe', 'sand')):
+        if not n.startswith(('manatee', 'mudwall', 'mudbite', 'mudmound', 'moundbite', 'calf', 'caiman', 'heron', 'turtle', 'dot', 'cheeks', 'fish', 'otter', 'deepo', 'ribs', 'clearbody', 'graybody', 'pipe', 'sand', 'door', 'head', 'sentry', 'ledge', 'wallwater', 'golem', 'pokey', 'plank', 'sleep', 'hold', 'bloom', 'firebed')):
             ys, xs = np.nonzero(np.sqrt(((a - bg) ** 2).sum(2)) > 40)
             im = im.crop((max(0, xs.min() - 24), max(0, ys.min() - 24), min(im.width, xs.max() + 25), min(im.height, ys.max() + 25)))
         im.thumbnail((1400, 1400), Image.LANCZOS)

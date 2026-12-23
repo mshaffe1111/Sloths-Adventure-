@@ -1,0 +1,146 @@
+{
+ "gate": "sleepkey",
+ "wait": [],
+ "items": [
+  {
+   "name": "sleepkey",
+   "src": "file:refs/pokey-walk.png",
+   "prompt": "The same cartoon sloth as in the picture, exactly: the same fur, brown satchel and strap, bandaged forearms, colours, outline, size and place, on the same flat plain grey background. Change only this: he is walking in his sleep: his eyes are softly SHUT, a small happy sleeping smile, his head tipped a little back, and both his arms are stretched out in front of him to the right at the height of his chest, a little bent, the paws hanging down loosely; his legs, feet, body, satchel and strap stay exactly as they are, in the middle of a soft step",
+   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, open eyes, zombie, scary, hands up, backpack, running, standing still",
+   "lora": 0.6,
+   "w": 704,
+   "h": 1024,
+   "margin": 0.1,
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "seeds": [
+    11,
+    23,
+    37,
+    51
+   ]
+  },
+  {
+   "name": "holdtwo",
+   "src": "file:refs/pokey-hang.png",
+   "prompt": "The same cartoon sloth as in the picture, exactly: the same fur, brown satchel and strap, bandaged forearms, colours, outline, size and place, hanging by his two paws, on the same flat plain grey background. Change only this: he is getting sleepy: his eyes are half shut under heavy eyelids, a small soft smile; both paws still hold on",
+   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, rope, vine, flower, backpack, wide open eyes",
+   "lora": 0.6,
+   "w": 1024,
+   "h": 1152,
+   "margin": 0.1,
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "name": "holdone",
+   "src": "file:refs/pokey-hang.png",
+   "prompt": "The same cartoon sloth as in the picture, exactly: the same fur, brown satchel and strap, bandaged forearms, colours, outline, size and place, on the same flat plain grey background. Change only this: he is falling asleep: his eyes are almost shut, and ONE paw has let go: that arm hangs down loosely at his side; he hangs by the other paw alone, which stays exactly where it is",
+   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, rope, vine, flower, backpack, both paws up, wide open eyes, three arms",
+   "lora": 0.6,
+   "w": 1024,
+   "h": 1152,
+   "margin": 0.1,
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "seeds": [
+    11,
+    23,
+    37
+   ]
+  },
+  {
+   "name": "holdnone",
+   "src": "file:refs/pokey-hang.png",
+   "prompt": "The same cartoon sloth as in the picture, exactly: the same fur, brown satchel and strap, bandaged forearms, colours, outline and size, on the same flat plain grey background. Change only this: he is fast asleep and both paws have just let go: his eyes are shut, a small happy smile, both arms float loosely in front of him, half open, his legs hang down, he sinks softly like a feather",
+   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, rope, vine, flower, backpack, open eyes, scared, falling fast",
+   "lora": 0.6,
+   "w": 1024,
+   "h": 1152,
+   "margin": 0.1,
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "seeds": [
+    11,
+    23,
+    37
+   ]
+  },
+  {
+   "name": "bloom",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, clean dark brown outline, soft rounded shading, one soft light from the upper left, deep blue moonlit rainforest night colours, one big white night flower wide OPEN at the end of one slender pale green stem that bends over like a street lamp, about nine long pointed white petals, a warm yellow middle, softly shining from inside, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain bright magenta pink background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, sloth, monkey, sky, clouds, cropped, cut off, gradient background, scenery behind, floor, cast shadow, three-quarter view, perspective, top view, leaves, pot, many flowers, sky, moon, lamp, bulb, butterfly",
+   "w": 1024,
+   "h": 1152,
+   "seeds": [
+    11,
+    23,
+    37
+   ]
+  },
+  {
+   "name": "bloomhalf",
+   "src": "file:out/pick-bloom.png",
+   "prompt": "The same white flower and stem as in the picture, exactly: the same stem, bend, place, colours and outline, on the same flat plain background. Change only this: the flower is only HALF open: its petals stand up close together like a cup, only a little yellow shows",
+   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, wide open flower, two flowers",
+   "w": 1024,
+   "h": 1152,
+   "margin": 0,
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "name": "bloomshut",
+   "src": "file:out/pick-bloom.png",
+   "prompt": "The same white flower and stem as in the picture, exactly: the same stem, bend, place, colours and outline, on the same flat plain background. Change only this: the flower is SHUT: one long slim closed white bud with greenish tips, no yellow, hardly any light",
+   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, open flower, petals spread, two flowers",
+   "w": 1024,
+   "h": 1152,
+   "margin": 0,
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "name": "firebed",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, clean dark brown outline, soft rounded shading, one soft light from the upper left, deep blue moonlit rainforest night colours, a long level bed of very many fireflies sitting close together side by side like a soft glowing plank, running the whole width of the picture, tiny round golden bodies with little folded wings, their warm lights melting into one thick even band with a clear flat top edge, seen flat from the side, nothing above it or below it but a flat plain very dark navy blue background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, sloth, monkey, sky, clouds, cropped, cut off, gradient background, scenery behind, floor, cast shadow, three-quarter view, perspective, top view, flying far apart, gaps, stars, city lights, string of bulbs, water, leaves, faces",
+   "w": 1536,
+   "h": 512,
+   "seeds": [
+    11,
+    23,
+    37
+   ]
+  }
+ ]
+}

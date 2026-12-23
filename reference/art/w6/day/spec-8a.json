@@ -1,0 +1,86 @@
+{
+ "gate": "sleepkey",
+ "wait": [],
+ "items": [
+  {
+   "name": "sleepkey",
+   "src": "file:refs/pokey-walk.png",
+   "prompt": "The same cartoon sloth as in the picture, exactly: the same fur, brown satchel and strap, bandaged forearms, colours, outline, size and place, on the same flat plain grey background. Change only this: he is walking in his sleep: his eyes are softly SHUT, a small happy sleeping smile, his head tipped a little back, and both his arms are stretched out in front of him to the right at the height of his chest, a little bent, the paws hanging down loosely; his legs, feet, body, satchel and strap stay exactly as they are, in the middle of a soft step",
+   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, open eyes, zombie, scary, hands up, backpack, running, standing still",
+   "lora": 0.6,
+   "w": 704,
+   "h": 1024,
+   "margin": 0.1,
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "seeds": [
+    11,
+    23,
+    37,
+    51
+   ]
+  },
+  {
+   "name": "holdtwo",
+   "src": "file:refs/pokey-hang.png",
+   "prompt": "The same cartoon sloth as in the picture, exactly: the same fur, brown satchel and strap, bandaged forearms, colours, outline, size and place, hanging by his two paws, on the same flat plain grey background. Change only this: he is getting sleepy: his eyes are half shut under heavy eyelids, a small soft smile; both paws still hold on",
+   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, rope, vine, flower, backpack, wide open eyes",
+   "lora": 0.6,
+   "w": 1024,
+   "h": 1152,
+   "margin": 0.1,
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "name": "holdone",
+   "src": "file:refs/pokey-hang.png",
+   "prompt": "The same cartoon sloth as in the picture, exactly: the same fur, brown satchel and strap, bandaged forearms, colours, outline, size and place, on the same flat plain grey background. Change only this: he is falling asleep: his eyes are almost shut, and ONE paw has let go: that arm hangs down loosely at his side; he hangs by the other paw alone, which stays exactly where it is",
+   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, rope, vine, flower, backpack, both paws up, wide open eyes, three arms",
+   "lora": 0.6,
+   "w": 1024,
+   "h": 1152,
+   "margin": 0.1,
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "seeds": [
+    11,
+    23,
+    37
+   ]
+  },
+  {
+   "name": "holdnone",
+   "src": "file:refs/pokey-hang.png",
+   "prompt": "The same cartoon sloth as in the picture, exactly: the same fur, brown satchel and strap, bandaged forearms, colours, outline and size, on the same flat plain grey background. Change only this: he is fast asleep and both paws have just let go: his eyes are shut, a small happy smile, both arms float loosely in front of him, half open, his legs hang down, he sinks softly like a feather",
+   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, rope, vine, flower, backpack, open eyes, scared, falling fast",
+   "lora": 0.6,
+   "w": 1024,
+   "h": 1152,
+   "margin": 0.1,
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "seeds": [
+    11,
+    23,
+    37
+   ]
+  }
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "gate": "sleepkey",
+ "wait": [],
+ "items": [
+  {
+   "name": "bloom",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, clean dark brown outline, soft rounded shading, one soft light from the upper left, deep blue moonlit rainforest night colours, one big white night flower wide OPEN at the end of one slender pale green stem that bends over like a street lamp, about nine long pointed white petals, a warm yellow middle, softly shining from inside, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain bright magenta pink background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, sloth, monkey, sky, clouds, cropped, cut off, gradient background, scenery behind, floor, cast shadow, three-quarter view, perspective, top view, leaves, pot, many flowers, sky, moon, lamp, bulb, butterfly",
+   "w": 1024,
+   "h": 1152,
+   "seeds": [
+    11,
+    23,
+    37
+   ]
+  },
+  {
+   "name": "bloomhalf",
+   "src": "file:out/pick-bloom.png",
+   "prompt": "The same white flower and stem as in the picture, exactly: the same stem, bend, place, colours and outline, on the same flat plain background. Change only this: the flower is only HALF open: its petals stand up close together like a cup, only a little yellow shows",
+   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, wide open flower, two flowers",
+   "w": 1024,
+   "h": 1152,
+   "margin": 0,
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "name": "bloomshut",
+   "src": "file:out/pick-bloom.png",
+   "prompt": "The same white flower and stem as in the picture, exactly: the same stem, bend, place, colours and outline, on the same flat plain background. Change only this: the flower is SHUT: one long slim closed white bud with greenish tips, no yellow, hardly any light",
+   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, open flower, petals spread, two flowers",
+   "w": 1024,
+   "h": 1152,
+   "margin": 0,
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "name": "firebed",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, clean dark brown outline, soft rounded shading, one soft light from the upper left, deep blue moonlit rainforest night colours, a long level bed of very many fireflies sitting close together side by side like a soft glowing plank, running the whole width of the picture, tiny round golden bodies with little folded wings, their warm lights melting into one thick even band with a clear flat top edge, seen flat from the side, nothing above it or below it but a flat plain very dark navy blue background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, sloth, monkey, sky, clouds, cropped, cut off, gradient background, scenery behind, floor, cast shadow, three-quarter view, perspective, top view, flying far apart, gaps, stars, city lights, string of bulbs, water, leaves, faces",
+   "w": 1536,
+   "h": 512,
+   "seeds": [
+    11,
+    23,
+    37
+   ]
+  }
+ ]
+}

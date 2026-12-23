@@ -1,11 +1,20 @@
 #!/bin/sh
-# World 6's painting run 1, 2 or 3 (ART-W6). In /sbx/home/w after fetch.sh:  nohup sh run.sh <1|2|3> > run.log 2>&1 &
-# gens first, the manatee before all; then the edits. What Matt says while it paints is obeyed before the next try (turns.py): her line in picks.txt is his
-# yes, `touch stop` ends the painting, extra.json paints her again with other words. sheets.py makes a contact sheet as soon as a group of takes is whole.
+# A painting run (ART-W6): 1 = everything Worlds 6 and 7 need, 2 = World 6 nicer, 8 = World 8. In /sbx/home/w after fetch.sh:  nohup sh run.sh <1|2|8> > run.log 2>&1 &
+# Run 1: new pictures first, the manatee before all; then the edits. Run 8: Pokey walking asleep before all, then the flower and the lights, then his walk.
+# What Matt says while it paints is obeyed before the next try (turns.py): the first picture's line in picks.txt is his yes, `touch stop` ends the painting,
+# extra.json paints it again with other words. sheets.py makes a contact sheet as soon as a group of takes is whole.
 R=$1; T0=$(date +%s); mkdir -p out
 python sheets.py spec-$R.json & W=$!
-python gen789.py spec-$R.json out gen || echo GEN_FAILED
-echo GEN_DONE $((($(date +%s) - T0) / 60)) min
-[ -e stop ] || python gen789.py spec-$R.json out edit || echo EDIT_FAILED
+if [ "$R" = 8 ]; then
+  python gen789.py spec-8a.json out edit || echo EDIT_FAILED
+  [ -e stop ] || python gen789.py spec-8b.json out gen || echo GEN_FAILED
+  [ -e stop ] || python gen789.py spec-8b.json out edit || echo EDIT_FAILED
+  # (11-21: a bare -U diffusers broke the image; only ftfy, and the hub held under 2)
+  [ -e stop ] || { pip install -q --break-system-packages ftfy 'huggingface-hub>=1.5.0,<2.0'; python walk8.py || echo WALK_FAILED; }
+else
+  python gen789.py spec-$R.json out gen || echo GEN_FAILED
+  echo GEN_DONE $((($(date +%s) - T0) / 60)) min
+  [ -e stop ] || python gen789.py spec-$R.json out edit || echo EDIT_FAILED
+fi
 touch out/ALL; wait $W
 echo RUN_DONE $((($(date +%s) - T0) / 60)) min
