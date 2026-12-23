@@ -80,6 +80,10 @@ export class BasketPiece implements StagePiece {
   private broke: { x: number; y: number; t: number } | null = null;
   private popped: { x: number; y: number; n: number; t: number } | null = null;
   private moved = 0;
+  /** she has her wings over her eyes from here on (LunchRow.blind) */
+  blind = false;
+  /** a catch not yet paid for: Normal, a heart; Easy, the put-back alone (the lead, 12-23) */
+  private due = false;
   private readonly easy: boolean;
 
   constructor(stage: GeneratedStage, host: PieceHost) {
@@ -165,6 +169,7 @@ export class BasketPiece implements StagePiece {
     this.moved = !p.grounded || Math.abs(p.vx) > STILL ? this.moved + dt : 0;
     if (this.still !== null && (Math.abs(p.x - this.still) > MOVED || p.vy < -60)) this.still = null;
     if (this.still === null) for (const r of this.rows) this.stepRow(r, dt, host);
+    for (const { row: { blind, x0 } } of this.rows) if (blind !== undefined && (blind === true ? p.x > x0 - COMES : typeof blind === 'number' ? p.x > blind : !!host.had?.(blind))) this.blind = true;
     this.speaks();
   }
 
@@ -262,6 +267,7 @@ export class BasketPiece implements StagePiece {
 
   hurts(host: PieceHost): PieceHurt | null {
     const p = host.player;
+    if (this.due) { this.due = false; return { amount: 1, fromX: this.caught?.x ?? p.x, hold: true }; }
     if (p.invincibleTimer > 0 || this.caught) return null;
     for (const r of this.rows) {
       const q = r.row.queue;
@@ -281,6 +287,7 @@ export class BasketPiece implements StagePiece {
     if (b) { b.x = p.x; b.y = p.y; if (b.fish) this.popped = { x: p.x, y: p.y, n: b.fish, t: 0 }; b.fish = 0; }
     this.worn = null;
     p.vx = 0;
+    this.due = !this.easy;
     host.moment?.(BASKET_CAUGHT);
     this.speaks();
     const say = r.row.caughtSay;
@@ -296,15 +303,15 @@ export class BasketPiece implements StagePiece {
     // (his word is said while he stands there, and goes with the put-back: it is no line for an empty basket)
     if (c.say && Number.isNaN(c.read) && this.told.has(c.say)) c.read = c.t;
     if (c.t < (c.say ? Math.max(LOOK.tip, Math.min(SAID.most, Number.isNaN(c.read!) ? SAID.most : c.read! + SAID.more)) : LOOK.tip)) return;
-    if (c.say) host.passTip?.(c.say);
+    if (c.say) { host.passTip?.(c.say); c.say = undefined; }
     const at = this.back?.row === c.row ? this.back : (this.back = null);
     this.putBack = !!at;
     this.showAt = o;
-    if (at) host.setBack(at.x, at.y);
+    if (at) host.setBack(at.x, at.y, !this.easy);
     else {
       // (never got into one here: a little way back out of the stretch)
       const x = c.row.row.x0 - 30;
-      host.setBack(x, floorUnder(host.platforms, x, p.y - 160, 400)?.y ?? p.y);
+      host.setBack(x, floorUnder(host.platforms, x, p.y - 160, 400)?.y ?? p.y, !this.easy);
     }
     // (a set-back with nothing lost puts no piece back by itself: engine.ts softFall)
     this.respawn(host);
@@ -338,7 +345,9 @@ export class BasketPiece implements StagePiece {
     for (const [i, r] of this.rows.entries()) if (!over[i]) this.rest(r);
     for (const b of this.baskets) if (!over[b.row]) { b.x = b.home.x; b.y = b.home.y; b.left = b.gone = false; b.fish = 0; }
     for (const q of this.sitters) if (!q.done) { q.clock = NaN; q.phase = 'quiet'; q.u = 0; q.short = false; }
-    this.caught = null; this.worn = null; this.broke = null; this.moved = 0;
+    // (his last heart went with the catch: the otter's word goes with it)
+    if (this.caught?.say) host.passTip?.(this.caught.say);
+    this.caught = null; this.due = false; this.worn = null; this.broke = null; this.moved = 0;
     this.spearWas = 'quiet';
     // (caught: they put the lid back on him)
     if (at) { at.basket.x = at.x; at.basket.y = at.y; this.worn = at.basket; this.wornT = 0; } else {
@@ -435,6 +444,7 @@ export class BasketPiece implements StagePiece {
 
   /** the warning now, 0..1: her cheeks and their ears, one clock */
   private puff(): { k: number; look: boolean } {
+    if (this.blind) return { k: 0, look: this.rows.some((r) => !Number.isNaN(r.clock) && !r.done && r.phase === 'look') };
     for (const r of this.rows) if (!Number.isNaN(r.clock) && !r.done) { if (r.phase === 'ears') return { k: Math.min(1, r.s / 0.16), look: false }; if (r.phase === 'look') return { k: 1, look: true }; if (r.since >= 0 && r.since < 0.25) return { k: 1 - r.since / 0.25, look: false }; }
     return { k: 0, look: false };
   }
@@ -522,13 +532,15 @@ export class BasketPiece implements StagePiece {
     if (going) for (const d of [-1, 1]) put(ctx, 'foot', 0, p.x + d * 15 + step * d * 5, p.y + 3 - (d * step > 0 ? 3 : 0));
     ctx.save(); ctx.translate(p.x + shiver, y); ctx.rotate(tilt); ctx.scale(squash, 2 - squash);
     // (his eyes to the left, her face to the right. The warning: her head comes up over the rim and her cheeks swell out of it, and the lid goes up on her side)
-    const her = -69 + down * (1 - 0.8 * k) - 17 * k;
-    put(ctx, 'gap', 0, 0, -46, 0.94, Math.max(0.35, (52 - down + 3 * k) / 46));
+    // (her eyes covered: her head up in the gap all the time, for there is nothing it warns of any more)
+    const up = this.blind ? 0.5 * (1 - this.duck) : k, her = -69 + down * (1 - 0.8 * up) - 17 * up;
+    put(ctx, 'gap', 0, 0, -46, 0.94, Math.max(0.35, (52 - down + 3 * up) / 46));
     put(ctx, 'pokey', this.duck > 0.5 ? 2 : going ? 1 : 0, -23, -49 + down * 0.8, 1);
     drawDotFrame(ctx, 'surprise', 24 + 3 * k, her, 0.7 + 0.06 * k, -1);
     if (puffed) put(ctx, 'cheeks', 0, 27, her + 9 + 17 * swell, swell);
+    if (this.blind) put(ctx, 'wings', 0, 20, her + 7 + (look ? 0.9 * Math.sin(t * 40) : 0.5 * Math.sin(t * 3)), 0.8);
     put(ctx, 'basket', 1, 0, 0);
-    ctx.translate(0, -102 + down * (1.6 - 0.9 * k) - 14 * k - (1 - drop) * 46); ctx.rotate(-0.2 * k + (going ? step * 0.04 : 0));
+    ctx.translate(0, -102 + down * (1.6 - 0.9 * up) - 14 * up - (1 - drop) * 46); ctx.rotate(-0.2 * up + (going ? step * 0.04 : 0));
     put(ctx, 'lid', 2, 0, 14);
     for (let i = 0; i < b.fish; i++) { const f = i === b.fish - 1 ? Math.max(0, 1 - b.fishT / 0.3) : 0; put(ctx, 'fish', i % 2, (i === 1 ? 14 : i === 2 ? -3 : -13), -6 - (i === 2 ? 11 : 0) - f * 90, 1, 1, 1 - f * 0.6); }
     ctx.restore();

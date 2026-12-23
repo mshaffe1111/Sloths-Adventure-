@@ -87,7 +87,7 @@ export interface PieceHost {
    * set him down at (x, feet y) with nothing lost, as a soft fall does (a short safe time, the view cut to him, every crumbled platform
    * whole): a giant's stamp knocks him back to its last firm print (gait.ts). Never a heart
    */
-  setBack(x: number, y: number): void;
+  setBack(x: number, y: number, /** a heart went for this one already: one fall, not two (engine.ts fellFree) */ paid?: boolean): void;
   /** a piece that puts him back by its own hand, not by `setBack`, says so: one more fall for the General's count (engine.ts fellFree) */
   fell?(): void;
   /** from now a lost heart or life puts him back here, when it is further on than the place he would have come back to (a firm print) */

@@ -983,7 +983,7 @@ export class GameEngine {
     show: () => {
       e.revealUntil = Math.max(e.revealUntil, e.gameTime + SHOW_HOLD_S);
     },
-    setBack: (x, y) => e.lanternSetBack(x, y),
+    setBack: (x, y, paid) => { if (paid) e.heartsThen = -1; e.lanternSetBack(x, y); },
     fell: () => e.fellFree(),
     respawnAt: (x, y) => {
       if (flagFurther(e.currentStage, e.mode, { x, y }, e.checkpoint)) e.checkpoint = { x, y };

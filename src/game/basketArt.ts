@@ -13,6 +13,7 @@ export const BASKET_FRAMES = {
   gap: { w: 100, h: 62, n: 1, what: 'the dark between the lid and the rim, behind their heads' },
   pokey: { w: 54, h: 46, n: 3, what: 'Pokey\'s head up out of it, seen from the front: looking at you; peering to the right as he goes; eyes squeezed shut' },
   cheeks: { w: 62, h: 34, n: 1, what: 'Dot\'s two cheeks blown right up, one each side of her shut beak, growing out of her own face (her atlas\'s "surprise", 46 wide) as her head comes 16 px up over the rim: the warning. As wide as his head, her eyes over them, and never over his' },
+  wings: { w: 52, h: 34, n: 1, what: 'Dot\'s two wings up over her eyes, their tips crossed on her brow: she cannot look' },
   foot: { w: 24, h: 12, n: 1, what: 'one of his feet, out from under it as he shuffles' },
   fish: { w: 40, h: 26, n: 2, what: 'one fish lying on the lid, two ways up' },
   raft: { w: 140, h: 40, n: 1, what: 'a raft of tied logs, its deck level, drawn at the queue\'s own width' },
@@ -145,6 +146,17 @@ const PAINT: Record<Baked, (g: G, w: number, h: number, i: number) => void> = {
     }
     // her beak, shut tight, pointing at us
     g.beginPath(); g.moveTo(m - 4.2, y - 6); g.quadraticCurveTo(m, y - 10, m + 4.2, y - 6); g.lineTo(m, y + 7); g.closePath(); g.fillStyle = '#4c4146'; g.fill(); g.lineWidth = 1.6; g.strokeStyle = INK; g.stroke();
+  },
+  wings(g, w, h) {
+    // (each comes up from her side and lies over one eye, its long feathers fanned to her brow)
+    for (const d of [-1, 1]) {
+      g.save(); g.translate(w / 2 + d * 21, h - 3); g.scale(d, 1);
+      g.beginPath(); g.moveTo(3, 1); g.quadraticCurveTo(6, -16, -5, -27); g.quadraticCurveTo(-13, -32, -23, -27); g.quadraticCurveTo(-27, -21, -22, -13); g.quadraticCurveTo(-13, -1, 3, 1); g.closePath();
+      g.fillStyle = '#2f9c84'; g.fill(); g.lineWidth = 1.8; g.strokeStyle = '#17443f'; g.stroke();
+      g.beginPath(); g.moveTo(2, -2); g.quadraticCurveTo(3, -15, -6, -24); g.quadraticCurveTo(-8, -12, 2, -2); g.closePath(); g.fillStyle = '#5cc79f'; g.fill();
+      g.lineWidth = 1.5; g.strokeStyle = '#235f86'; for (const [x, y] of [[-23, -22], [-21, -15], [-16, -8]]) { g.beginPath(); g.moveTo(-1, -5); g.quadraticCurveTo(x * 0.5, y * 0.75 - 3, x, y); g.stroke(); }
+      g.restore();
+    }
   },
   foot(g, w, h) { oval(g, w / 2, h / 2, w / 2 - 1.5, h / 2 - 1.5, '#8a5a34', 2); },
   fish(g, w, h, i) {

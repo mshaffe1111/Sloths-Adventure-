@@ -33,6 +33,11 @@ what is wrong. Examples that work: `src/game/direct/basketHarness.ts`. To open t
 - Upright, the view holds the front raft with him while he is within 330 px of it. Nothing else may ask for the view there.
 - It takes the middle 76 px of the front raft. Seven rafts take about 27 s (Easy 23).
 
+## Caught: what it costs, and when she cannot look
+- **A catch costs one heart on Normal, only the put-back on Easy** (the lead, 12-23). Everywhere, no switch. His last heart is a life, as any last heart. It is one fall for the General's count either way.
+- **`blind: true | <x> | '<moment>'`** on any one `lunch` row: Dot has her wings over her eyes, and her cheeks tell nothing any more, in the basket or out of it. From that row on, once he is past that x, or once
+  that moment has come (`basket:in`, `looked`, `caught`, `broke`, `sat`). For good, through every put-back. The otter's ears, turn and look stay, so from there on he must be able to SEE the otter.
+
 ## The one who sits: `sits: [{ from, stump }]`
 - Rings at `from` in gray, and he lands on the stump at x `stump`, 50 to 230 px off. Once; `every: 6` for again and again. He hurts nobody, and goes at once if Pokey lands
   beside him.

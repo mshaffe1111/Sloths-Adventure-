@@ -122,7 +122,7 @@ test('still in the basket he is never caught; the fish pile up on the lid, three
   }
 });
 
-test('caught: moving in a look, or out of a basket in one: tipped out, no heart, and back in his basket a little way off, that otter in the picture', () => {
+test('caught: moving in a look, or out of a basket in one: tipped out, a heart on Normal and none on Easy (the lead, 12-23), one fall either way, and back in his basket a little way off, that otter in the picture', () => {
   for (const s of BOTH) for (const how of ['moving', 'out'] as const) {
     setDifficulty(s);
     onToy(LUNCH_TOY, () => {
@@ -135,12 +135,45 @@ test('caught: moving in a look, or out of a basket in one: tipped out, no heart,
       assert.ok(eng(r).moments.includes(BASKET_CAUGHT));
       till(r, () => !w.caught, {}, 1.5);
       run(r, 0.3);
-      assert.ok(r.p.hp === hp && eng(r).lives === lives, `${s} ${how}: nothing lost`);
+      assert.ok(r.p.hp === hp - (s === 'easy' ? 0 : 1) && eng(r).lives === lives, `${s} ${how}: ${hp - r.p.hp} hearts`);
+      assert.equal((r.e as unknown as { buildStats(w: boolean, s: number): { falls: number } }).buildStats(false, 0).falls, 1, 'one fall');
       assert.ok(w.worn && r.p.grounded, `${s} ${how}: they put him back in it`);
       assert.ok(r.p.x <= at + 1 && Math.abs(r.p.x - o.x) + 120 <= 640 && at - r.p.x < 520, `${s} ${how}: back at ${Math.round(r.p.x)} from ${Math.round(at)}, the otter at ${o.x}`);
       till(r, () => !Number.isNaN(row.clock), { right: true });
       assert.ok(till(r, () => row.phase === 'ears') > 1, 'and a breath before the next one');
     });
+  }
+});
+
+test('caught with his last heart: a life, as any last heart, and he is back at his flag with nobody holding him', () => {
+  setDifficulty('normal');
+  onToy(LUNCH_TOY, () => {
+    const { r, w, row } = watched('normal'), e = r.e as unknown as { loseLife?: unknown; isRunning: boolean; down: unknown; lives: number; buildStats(w: boolean, s: number): { falls: number; livesLost: number } };
+    delete e.loseLife; e.isRunning = true; r.p.hp = 1; const lives = e.lives;
+    till(r, () => row.phase === 'look', { right: true }); till(r, () => !!w.caught, { right: true }, 1.2); run(r, 4);
+    const q = e.buildStats(false, 0);
+    assert.ok(e.lives === lives - 1 && !e.down && !w.caught && r.p.hp === r.p.maxHp && q.falls === 1 && q.livesLost === 1, `${e.lives} of ${lives}, ${q.falls} falls`);
+  });
+});
+
+test('she cannot look (`blind`): from an x, from a row, or from a moment on, her cheeks tell nothing, for good; the otters do as they did', () => {
+  setDifficulty('normal');
+  const T = basketRow('normal'), puff = (w: BasketPiece) => (w as unknown as { puff(): { k: number } }).puff().k;
+  for (const [blind, name] of [[undefined, 'never'], [T.b.x0 + 40, 'an x'], [BASKET_CAUGHT, 'a moment']] as const) {
+    DIRECT_LEVELS[LUNCH_TOY] = { id: LUNCH_TOY, layouts: [{ normal: lunchToyLayout('normal'), easy: lunchToyLayout('easy') }] };
+    for (const b of DIRECT_LEVELS[LUNCH_TOY].layouts[0].normal.beats) for (const q of b.lunch ?? []) { delete (q as { blind?: unknown }).blind; if (q.x0 === T.b.x0 && blind !== undefined) (q as { blind?: unknown }).blind = blind; }
+    try {
+      withFixtureConfig(threadFixtureLevel(LUNCH_TOY), () => {
+        const r = new RealPlay(LUNCH_TOY, 1), w = piece(r), row = w.rows[1]; r.safe = false;
+        put(r, T.b.basket, 760); till(r, () => !!w.worn); till(r, () => !Number.isNaN(row.clock) && r.p.x > T.b.x0, { right: true });
+        till(r, () => row.phase === 'ears'); run(r, 0.4); assert.ok(puff(w) === 1 && !w.blind, `${name}: her cheeks, as ever`);
+        till(r, () => row.phase === 'free'); if (name === 'an x') till(r, () => r.p.x > T.b.x0 + 44, { right: true });
+        if (name === 'a moment') { till(r, () => !!w.caught, { right: true }, 12); till(r, () => !w.caught); run(r, 0.3, { right: true }); }
+        till(r, () => row.phase === 'ears', {}, 12); run(r, 0.4);
+        assert.equal(w.blind, name !== 'never', name); assert.equal(puff(w), name === 'never' ? 1 : 0, name); assert.ok(row.phase === 'ears' && row.who >= 0, 'his ears are up all the same');
+        if (name !== 'never') { w.respawn(eng(r) as never); put(r, 520, 765); run(r, 1); assert.ok(w.blind, 'for good'); }
+      });
+    } finally { delete DIRECT_LEVELS[LUNCH_TOY]; }
   }
 });
 
@@ -562,6 +595,7 @@ test('the rows: each bad one throws, in words', () => {
     [QUEUE_TOY, /no stump there to sit on/, (L) => set(L.beats[0].sits![0], { stump: Q.roots[1].x1 + 20 })],
     [QUEUE_TOY, /no gray water there to come up through/, (L) => set(L.beats[0].sits![0], { from: 300 })],
     [QUEUE_TOY, /he leaps \d+ px: 50 to 230/, (L) => set(L.beats[0].sits![0], { stump: Q.roots[1].x1 - 34 })],
+    [LUNCH_TOY, /Dot covers her eyes at 'nonsense', which nothing says/, (_L, r) => set(r, { blind: 'nonsense' })],
     [QUEUE_TOY, /he starts 100 px off: 230 to 1200/, (L) => set(L.beats[0].sits![0], { near: 100 })],
     [QUEUE_TOY, /he sits 20 s: 1.5 to 8/, (L) => set(L.beats[0].sits![0], { stay: 20 })],
     [QUEUE_TOY, /or there is no time to cross/, (L) => set(L.beats[0].sits![0], { every: 3 })],
