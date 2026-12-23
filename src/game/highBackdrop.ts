@@ -85,13 +85,16 @@ export function dropHigh(): void {
   fits.clear();
 }
 
+/** where a row stands: its top and its height in the view, for a picture `h0` px tall */
+export const rowAt = (r: Row, q: High, vh: number, ps: number, h0: number): { top: number; h: number } => ({ top: vh * (HIGH[r].at[0] + (HIGH[r].at[1] - HIGH[r].at[0]) * q.u), h: h0 * HIGH[r].size * ps });
+
 /** the tops of the forest under him, over the far strip and the trees he has left; `k` px of the device a view px */
 export function drawHigh(ctx: CanvasRenderingContext2D, q: High, camX: number, vw: number, vh: number, ps: number, dpr: number, light: { a: LightMood; b: LightMood; k: number }): void {
   const quality = ctx.imageSmoothingQuality;
   ctx.imageSmoothingQuality = 'low';
   const snap = (v: number) => Math.round(v * dpr) / dpr;
   for (const r of ['back', 'front'] as const) {
-    const R = HIGH[r], im = pics[r]!, w = Math.round(im.naturalWidth * R.size * ps * dpr), h = Math.round(im.naturalHeight * R.size * ps * dpr), top = snap(vh * (R.at[0] + (R.at[1] - R.at[0]) * q.u));
+    const R = HIGH[r], im = pics[r]!, w = Math.round(im.naturalWidth * R.size * ps * dpr), at = rowAt(r, q, vh, ps, im.naturalHeight), h = Math.round(at.h * dpr), top = snap(at.top);
     for (const [mood, a] of [[light.a, 1], [light.b, light.a === light.b ? 0 : light.k]] as const) {
       const f = a > 0.004 ? fit(r, mood, w, h) : null;
       if (!f) continue;
