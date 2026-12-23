@@ -25,6 +25,8 @@ const AHEAD = 290;
 const HIDES = 74, STEPS = 60;
 /** the engine's input state, as far as this reads and writes it */
 export interface BasketInput { left: boolean; right: boolean; up: boolean; down: boolean; jumpPressed: boolean; jumpHeld: boolean; punchPressed: boolean; kickPressed: boolean; megaPunchPressed: boolean }
+/** come back, he has moved once he is this far from there (px), or has jumped */
+const MOVED = 10;
 export interface BasketNow { row: number; home: { x: number; y: number }; x: number; y: number; /** just got out of: not to be stepped into till he is clear of it */ left: boolean; gone: boolean; /** fish on its lid, and how long the last has been falling onto it */ fish: number; fishT: number }
 export interface RowNow {
   row: LunchRow; t: LookTimes;
@@ -59,6 +61,8 @@ export class BasketPiece implements StagePiece {
   caught: { t: number; row: RowNow; who: number; x: number; y: number; was: BasketNow | null } | null = null;
   /** where he is put back, on this stretch: where he came onto it, or last got into a basket, sat through a look or got out, and in which one */
   back: { x: number; y: number; basket: BasketNow; row: RowNow } | null = null;
+  /** where he came back, until he has moved from it */
+  private still: number | null = null;
   private putBack = false;
   /** after a put-back: how long the view still holds the otter who caught him (s) */
   private showT = 0;
@@ -148,7 +152,8 @@ export class BasketPiece implements StagePiece {
       else if (p.grounded) { this.worn.x = p.x; this.worn.y = p.y; }
     } else this.stepIn(host);
     this.moved = !p.grounded || Math.abs(p.vx) > STILL ? this.moved + dt : 0;
-    for (const r of this.rows) this.stepRow(r, dt, host);
+    if (this.still !== null && (Math.abs(p.x - this.still) > MOVED || p.vy < -60)) this.still = null;
+    if (this.still === null) for (const r of this.rows) this.stepRow(r, dt, host);
   }
 
   private stepIn(host: PieceHost) {
@@ -293,13 +298,23 @@ export class BasketPiece implements StagePiece {
 
   respawn(host: PieceHost) {
     const at = this.putBack ? this.back : null;
-    for (const r of this.rows) this.rest(r);
-    for (const b of this.baskets) { b.x = b.home.x; b.y = b.home.y; b.left = b.gone = false; b.fish = 0; }
+    // NOBODY COMES BACK WHERE HE CANNOT WIN (the lead, 12-23; DIRECT-65 found it: gray set him back inside a stretch whose lid had broken, with no
+    // basket, and everybody looked again). A lid that has broken stays broken for him who comes back past the row's start; back before it the row is whole
+    const over = this.rows.map((r) => r.done && host.player.x >= r.row.x0);
+    for (const [i, r] of this.rows.entries()) if (!over[i]) this.rest(r);
+    for (const b of this.baskets) if (!over[b.row]) { b.x = b.home.x; b.y = b.home.y; b.left = b.gone = false; b.fish = 0; }
     for (const q of this.sitters) if (!q.done) { q.clock = NaN; q.phase = 'quiet'; q.u = 0; q.short = false; }
     this.caught = null; this.worn = null; this.broke = null; this.moved = 0;
     this.spearWas = 'quiet';
     // (caught: they put the lid back on him)
-    if (at) { at.basket.x = at.x; at.basket.y = at.y; this.worn = at.basket; this.wornT = 0; } else { this.back = null; this.showT = 0; }
+    if (at) { at.basket.x = at.x; at.basket.y = at.y; this.worn = at.basket; this.wornT = 0; } else {
+      this.back = null; this.showT = 0;
+      // (inside a stretch they still look at: he has a basket on, the last one he had come to)
+      const p = host.player, i = this.rows.findIndex((r) => !r.done && p.x >= r.row.x0 && p.x <= r.row.x1 && Math.abs(p.y - r.row.floor) < 320), own = this.baskets.filter((b) => b.row === i).sort((a, b) => a.home.x - b.home.x), b = own.filter((q) => q.home.x <= p.x + BASKET.in).pop() ?? own[0];
+      if (b) { b.x = p.x; b.y = p.y; this.worn = this.last = b; this.wornT = 0; this.back = { x: p.x, y: p.y, basket: b, row: this.rows[i] }; }
+    }
+    // (and no look, nor any clock of theirs, starts until he has moved)
+    this.still = host.player.x;
     // (a sleepy one is sleepy again for him on Easy)
     if (host.easy) for (const r of this.rows) r.slept = false;
   }
