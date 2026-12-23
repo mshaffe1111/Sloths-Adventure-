@@ -9215,6 +9215,7 @@ export class GameEngine {
     out.vy = p.vy;
     out.facing = p.facing;
     out.grounded = p.grounded || !!p.swim?.open; // (ENG-SWIM: at ease in open water, as on his feet: a line may start)
+    out.onFeet = p.grounded && !p.swim && !p.climbing && !p.hanging && !p.isVineSwinging; // (ENG-W6LEAF)
     out.climbing = p.climbing;
     out.swinging = !!p.isVineSwinging;
     out.hanging = !!p.hanging;

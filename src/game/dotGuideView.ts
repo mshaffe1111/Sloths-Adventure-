@@ -90,6 +90,8 @@ export interface GuideView {
   vy: number;
   facing: 1 | -1;
   grounded: boolean;
+  /** he STANDS: on a floor, not in water, not in the air, not hanging or climbing (`grounded` counts the open water as well) (ENG-W6LEAF) */
+  onFeet: boolean;
   climbing: boolean;
   swinging: boolean;
   hanging: boolean;
@@ -197,6 +199,7 @@ export function emptyGuideView(): GuideView {
     vy: 0,
     facing: 1,
     grounded: true,
+    onFeet: true,
     climbing: false,
     swinging: false,
     hanging: false,
