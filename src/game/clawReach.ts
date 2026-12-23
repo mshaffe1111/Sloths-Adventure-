@@ -7,7 +7,7 @@
  * A wall stops him there and he falls on down it, and a roof over his head ends the flight: never credit what he cannot do. A second jump is not flown (said so, not hidden).
  * No stage id, world number, seed or x of its own.
  */
-import { clawCatch, type ClawRoot } from './clawRoot.ts';
+import { clawCatch, clawSpan, type ClawRoot } from './clawRoot.ts';
 import { glideBrake, glideStep, newGlide } from './glide.ts';
 import { LINE_HOP } from './lineReach.ts';
 import { PHYS, airStep } from './physics.ts';
@@ -56,7 +56,7 @@ export function clawLinks(roots: readonly ClawRoot[], plats: readonly Ledge[], l
       add(`p${r.id}`, me);
       for (let x = r.x0; x <= r.x1; x += 10) if (clawRoom(r, x, plats)) { add(me, `p${r.id}`); break; }
     }
-    for (const x of [r.x0, (r.x0 + r.x1) / 2, r.x1]) for (const dir of [-1, 0, 1] as const) {
+    for (const x of [clawSpan(r)[0], (r.x0 + r.x1) / 2, clawSpan(r)[1]]) for (const dir of [-1, 0, 1] as const) {
       for (const hold of [0, ...holds]) add(me, clawFlight({ x, y: hang, vx: 0, vy: 60 }, { dir, hold, leaf }, roots, plats, floor, r.id));
       if (dir) add(me, clawFlight({ x, y: hang, vx: dir * LINE_HOP.vx, vy: -PHYS.jumpV * LINE_HOP.up }, { dir, hold: 0.2, leaf }, roots, plats, floor, r.id));
     }
