@@ -14,7 +14,7 @@ test('it lays on both settings: three digs, each with its own hall, each hall un
     const r = chairToy(LEVEL_76, level76Layout, s), halls = (r.e as unknown as { pieces: Array<{ kind: string }> }).pieces.filter((q) => q.kind === 'dugHall') as unknown as DugHallPiece[], M = MARKS_76[s];
     assert.deepEqual(halls.map((q) => [q.hall.x0, q.hall.y]), M.halls.map((q) => [q.x0, q.y]));
     M.halls.forEach((h, k) => { assert.ok(h.out > h.y); if (k) assert.equal(h.y, M.halls[k - 1].out); });
-    const flags = r.e.currentStage.checkpoints!.map((q) => q.x);
+    const flags = (r.e as unknown as { currentStage: { checkpoints: Array<{ x: number }> } }).currentStage.checkpoints.map((q) => q.x);
     for (const h of M.halls) assert.ok(flags.some((x) => x > h.x0 - 140 && x < h.x0), `a flag before the hall at ${h.x0}`);
     assert.ok(flags.some((x) => x > M.halls[2].x0 + 9 * BAY.w && x < M.palm.a), 'and one before the last floor');
   }

@@ -54,7 +54,7 @@ export function level76Layout(s: Setting): DirectLayout {
   };
 
   beat('1 the empty hall', T.hall, { floors: [rock(0, T.hall, y)] });
-  dig('2 the first dig, hall 1, down', 'dig', 0);
+  dig('2 the first dig, hall 1, down', 'dig-short', 0);
   dig('3 the second dig, hall 2, through', 'dig-second', 1);
 
   { const O = T.once, a = x + O.a, b = a + O.n * O.tile, end = b + O.b; drops.push([a, b]);
