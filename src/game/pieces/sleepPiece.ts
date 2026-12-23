@@ -69,8 +69,6 @@ export class SleepPiece implements StagePiece {
   private since = 0;
   /** he hangs on this row's stem (BloomRow.grip): since when, and how far out it is bent (0..1, a thumb that pushes on bends it further) */
   gripped: { row: number; t: number; bend: number } | null = null;
-  /** the stem he has let go of awake: not caught again until he has been away from it */
-  private left = -1;
   private need = 2;
 
   constructor(readonly rows: readonly BloomLaid[], host: PieceHost) {
@@ -146,7 +144,6 @@ export class SleepPiece implements StagePiece {
   /** a stem at the brink: he catches it as he runs at the drop */
   private catchStem(dt: number, host: PieceHost) {
     const p = host.player;
-    if (this.left >= 0 && Math.abs(p.x - this.rows[this.left].x) > GRIP.again) this.left = -1;
     if (this.gripped) {
       const g = this.gripped, on = (host.glass?.().fingers ?? 0) > 0;
       g.t += dt;
@@ -157,7 +154,7 @@ export class SleepPiece implements StagePiece {
     }
     const i = this.rows.findIndex((l, k) => {
       const d = this.dropSide(l);
-      return l.grip && k !== this.left && this.runs[k].phase === 'awake' && p.grounded && Math.abs(p.y - l.floor) < 8 && p.vx * d > 20 && (p.x - l.x) * d > -GRIP.before && (p.x - l.x) * d < GRIP.past;
+      return l.grip && this.runs[k].phase === 'awake' && p.grounded && Math.abs(p.y - l.floor) < 8 && p.vx * d > 20 && (p.x - l.x) * d > -GRIP.before && (p.x - l.x) * d < GRIP.past;
     });
     if (i >= 0) { this.gripped = { row: i, t: 0, bend: 1 }; sound.playVineGrab(); }
   }
@@ -177,8 +174,8 @@ export class SleepPiece implements StagePiece {
     const p = host.player, l = this.rows[g.row], d = this.dropSide(l);
     // (his hands are open, in the black: the lights have him, where their road begins)
     if (this.runs[g.row].phase !== 'awake') { const q = l.road ? onRoad(l.road, 0) : { x: l.x, y: l.floor }; Object.assign(p, { x: q.x, y: q.y, vx: 0, vy: 0, facing: d, drawDx: 0, grounded: true }); return true; }
-    if (p.vy < -100) { this.gripped = null; this.left = g.row; p.grips = undefined; p.vx = d * Math.max(120, Math.abs(p.vx)); return false; }
-    if (p.vx * d < -30) { this.gripped = null; this.left = g.row; p.grips = undefined; Object.assign(p, { x: l.x - d * 14, y: l.floor, vy: 0, grounded: true }); return true; }
+    if (p.vy < -100) { this.gripped = null; p.grips = undefined; p.vx = d * Math.max(120, Math.abs(p.vx)); return false; }
+    if (p.vx * d < -30) { this.gripped = null; p.grips = undefined; Object.assign(p, { x: l.x - d * 14, y: l.floor, vy: 0, grounded: true }); return true; }
     const h = this.stemHead(l, host.t);
     Object.assign(p, { x: h.x + Math.sin(h.a) * 102, y: h.y + Math.cos(h.a) * 102 + h.slip * h.slip * GRIP.drop, vx: 0, vy: 0, facing: d, drawDx: 0, grounded: true, grips: h.a });
     return true;
@@ -308,7 +305,6 @@ export class SleepPiece implements StagePiece {
     this.missed = this.rows.map(() => null);
     this.blink = 0;
     this.gripped = null;
-    this.left = -1;
     host.player.grips = undefined;
     this.yawnAt = null;
     this.guides = null;

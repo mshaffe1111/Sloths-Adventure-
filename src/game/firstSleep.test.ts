@@ -34,6 +34,9 @@ test('no tip may come in over it, from the first moment to the far side', () => 
   const t = toy(); let open = 0;
   t.until(() => t.sim.p.x > K.far1 && t.piece.runs[0].phase === 'awake', 18, () => { if (t.sim.t > 0.1 && t.e.revealUntil < t.sim.t - 2 * DT) open++; return {}; });
   assert.equal(open, 0);
+  // (nor while he hangs there under a thumb, however long)
+  const u = toy(); u.hang(); for (let i = 0; i < 6; i++) u.sim.frame({ right: true });
+  for (let i = 0; i < 90; i++) { u.sim.frame({ right: true }); assert.ok(u.e.revealUntil >= u.sim.t - 2 * DT, `a tip may come at ${i}`); }
 });
 
 test('a child who pushes on at once only hangs further out; the moment the thumb goes, he goes over', () => {
@@ -89,9 +92,12 @@ test('nobody is put to sleep there who has not taken hold: stopping beside it, o
   for (let i = 0; i < 300; i++) { t.sim.frame({}); assert.ok(t.piece.runs[1].phase === 'awake' && t.piece.runs[1].count === 0); }
 });
 
-test('off it again: a push back sets him on the ledge, a flick throws him off over the drop, and it does not snatch him back', () => {
+test('off it again: a push back sets him on the ledge, a flick throws him off over the drop, and he can take hold again', () => {
   const t = toy(); t.hang(); t.sim.frame({ left: true }); t.until(() => !t.piece.gripped, 1, () => ({ left: true }));
   assert.ok(t.sim.p.x < K.edge2 && t.sim.p.grounded && t.sim.p.grips === undefined);
+  // (a step back and on again: he has it again, and does not walk off the edge past it)
+  for (let i = 0; i < 4; i++) t.sim.frame({ left: true });
+  t.until(() => !!t.piece.gripped, 2, () => ({ right: true })); for (let i = 0; i < 30; i++) t.sim.frame({ right: true }); assert.ok(t.piece.gripped && Math.abs(t.sim.p.y - 1000) < 24);
   const u = toy(); u.hang(); u.sim.frame({ jump: true, press: true }); u.until(() => !u.piece.gripped, 1, () => ({ jump: true, right: true }));
   assert.ok(u.sim.p.vy < -100 && u.sim.p.grips === undefined); u.until(() => u.sim.p.y > 1200 && u.sim.p.grounded, 6, () => ({ right: true }));
   for (let i = 0; i < 6; i++) u.sim.frame({}); assert.equal(u.said.length, 1);

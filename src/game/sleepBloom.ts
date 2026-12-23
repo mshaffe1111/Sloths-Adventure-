@@ -34,9 +34,9 @@ export const trySleep = (s: Setting, seconds: number): void => { time[s] = secon
 export const restToSleep = (): boolean => restCounts;
 export const setRestToSleep = (on: boolean): void => { restCounts = on; };
 
-/** hanging on a bloom's stem: he catches it this far before and past it (px); how far out it bends and how low its head hangs (px), further under a thumb that pushes on; it can be
- *  caught again once he has been this far from it (px); let go, he slips this much in the last `slip` s before he sleeps, and this many lights come together under his feet */
-export const GRIP = { before: 26, past: 16, out: 56, more: 8, head: 104, again: 60, slip: 0.7, drop: 16, lights: 7 } as const;
+/** hanging on a bloom's stem: he catches it this far before and past it (px); how far out it bends and how low its head hangs (px), further under a thumb that pushes on; let
+ *  go, he slips this much in the last `slip` s before he sleeps, and this many lights come together under his feet */
+export const GRIP = { before: 26, past: 16, out: 56, more: 8, head: 104, slip: 0.7, drop: 16, lights: 7 } as const;
 export const SLEEP = {
   /** he is by a bloom this near its stem (px) */
   near: 110,
