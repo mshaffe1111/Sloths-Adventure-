@@ -119,7 +119,7 @@ test('the thunder: a flash, a count, the boom. One hand, and he is shaken down t
   { const w = flashed(); const left = w.boom - w.flash; const says = run(w, left + HANDS.roll + 0.2); assert.ok(says.includes('boom') && says.includes('held') && !says.includes('shaken')); assert.equal(w.shakes, 0); }
   { const w = flashed(); w.lift(0); const says = run(w, w.boom - w.flash + 0.4); assert.ok(says.includes('shaken')); assert.equal(w.state, 'falls'); assert.ok(run(w, 1).includes('ledge')); assert.equal(w.ledge, w.row.foot, 'he had not been up on the ledge yet'); run(w, 1); assert.equal(at(w, 1), 1, 'the thumb that stayed down has hold again'); }
   // (his thumb a moment after the boom: he is still in time)
-  { const w = flashed(); w.lift(0); run(w, w.boom - w.flash - 0.02); w.press(0, 0, 0); const says = run(w, HANDS.roll + 0.2); assert.ok(says.includes('held') && !says.includes('shaken'), says.join(' ')); }
+  { const w = flashed(); w.lift(0); run(w, w.boom - w.flash + 0.1); assert.ok(w.rolls); w.press(0, 0, 0); const says = run(w, HANDS.roll + 0.2); assert.ok(says.includes('held') && !says.includes('shaken'), says.join(' ')); }
   // (it rolls: a hand let go before it is over is let go too soon)
   { const w = flashed(); run(w, w.boom - w.flash + 0.3); assert.ok(w.rolls); w.lift(0); assert.ok(run(w, 0.3).includes('shaken')); }
   assert.ok(Math.abs(flashed(true).boom - after * HANDS.easy) < 1e-9);
