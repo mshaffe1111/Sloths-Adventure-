@@ -39,7 +39,11 @@ def split(t):
     return far, np.dstack([t[:n], np.repeat(a[:, None], t.shape[1], 1)])
 
 def save(a, p, q=86):
-    im = Image.fromarray((np.clip(a, 0, 1) * 255 + .5).astype('uint8')); im.save(p, quality=q, method=5)
+    im = Image.fromarray((np.clip(a, 0, 1) * 255 + .5).astype('uint8'))
+    while True:  # (under 250 KB a strip: hf-backdrops.md)
+        im.save(p, quality=q, method=5, alpha_quality=100 if q == 86 else 80)
+        if os.path.getsize(p) < 250000 or q < 60: return
+        q -= 4
 
 def disc(t, x, y, r, col, glow=0, gcol=None, k=1, core=None):
     h, w = t.shape[:2]; yy, xx = np.mgrid[0:h, 0:w]; dx = np.abs(xx - x); dx = np.minimum(dx, w - dx); d = np.hypot(dx, yy - y)
@@ -49,8 +53,8 @@ def disc(t, x, y, r, col, glow=0, gcol=None, k=1, core=None):
 
 def unspeck(t):
     """small bright specks (painted fireflies) taken out: what an opening removes, removed"""
-    Y = Image.fromarray((lum(t) * 255).astype('uint8')); o = Y.filter(ImageFilter.MinFilter(21)).filter(ImageFilter.MaxFilter(21))
-    d = blur(smooth((np.asarray(Y, float) - np.asarray(o, float)) / 255, .05, .11), 3); return t * (1 - d[..., None]) + wrapblur(np.asarray(o, float) / 255, 5)[..., None] * d[..., None]
+    Y = Image.fromarray((lum(t) * 255).astype('uint8')); o = Y.filter(ImageFilter.MinFilter(17)).filter(ImageFilter.MaxFilter(17))
+    d = blur(smooth((np.asarray(Y, float) - np.asarray(o, float)) / 255, .10, .20) * smooth(lum(t), .30, .42), 2.5); return t * (1 - d[..., None]) + wrapblur(np.asarray(o, float) / 255, 5)[..., None] * d[..., None]
 
 def far_look(t, L):
     """t: the tall picture. L: horizon (row share), sky (lo, hi brightness that is sky), skyc (stops top..horizon), land/water ramps, mist"""
@@ -105,6 +109,12 @@ def lanterns(a, spots):
         b[..., :3] = b[..., :3] * (1 - k) + lc * k; b[..., 3:] = np.maximum(b[..., 3:], k)
     return a
 
+def mend(a):
+    """w6moon-mid's crown is cut straight up and down where the strip repeats (its left end, about rows 560 to 645): the cut is taken back to a leafy slope with a line on it"""
+    a = a.copy(); h, w = a.shape[:2]; x = np.arange(w)[None]; y = np.arange(h)[:, None]
+    edge = 652 - 1.55 * x + 9 * np.sin(x / 5.5) + 4 * np.sin(x / 2.3); z = (x < 52) & (y > 572) & (y < 655); al = a[..., 3].copy()
+    a[..., 3] = np.where(z, al * np.clip((y - edge) / 1.6, 0, 1), al); line = z & (y - edge > 0) & (y - edge < 4.5) & (al > .5); a[line, :3] = hx('#070b14'); return a
+
 def wrecks(a, spots):
     """our own painted canoe (props-made/w6c) as a wreck stuck in the flats, behind what the strip already has: (x of its middle, y of its foot, width, tilt, mirrored)"""
     f = __import__('json').load(open('src/assets/w6to10/props-made/w6c.json')); f = (f.get('frames') or f)['canoe']
@@ -118,6 +128,7 @@ def wrecks(a, spots):
 def strip_look(src, flip, stops, keep, haze=None, hang=None, wreck=None):
     a = load(BD + src.split('@')[0] + '.webp')
     if '@' in src: a = np.asarray(Image.fromarray((a * 255).astype('uint8')).resize((2113, H), Image.LANCZOS), float) / 255  # (a near strip's low roots, as a middle one: open country)
+    if src.startswith('w6moon-mid'): a = mend(a)
     a = a[:, ::-1] if flip else a
     if wreck: a = wrecks(a, wreck)
     Y = lum(a); lo, hi = np.percentile(Y[a[..., 3] > .9][::97], [2, 98]); v = np.clip((Y - lo) / (hi - lo), 0, 1)

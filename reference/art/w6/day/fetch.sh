@@ -1,0 +1,10 @@
+#!/bin/sh
+# ART-W6: fetch a painting run from raw GitHub at commit $1. In the sandbox, in /sbx/home/w.
+set -e
+G=https://raw.githubusercontent.com/mshaffe1111/Sloths-Adventure-/$1/reference/art/w6/day
+mkdir -p refs out
+for f in gen789.py peek.py grab.py sheets.py run.sh spec-1.json spec-2.json spec-3.json; do curl -fsSO $G/$f; done
+for f in dot-perch caiman-calm turtle otter-watch otter-sit; do curl -fsS -o refs/$f.png $G/refs/$f.png; done
+# run 2 starts from run 1's picks: pushed to refs/ as pick-<name>.png first
+for f in pick-manatee pick-calf pick-heron; do curl -fsS -o refs/$f.png $G/refs/$f.png || rm -f refs/$f.png; done
+ls -la refs

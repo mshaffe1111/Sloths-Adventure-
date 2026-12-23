@@ -1,0 +1,125 @@
+{
+ "items": [
+  {
+   "name": "deepone",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, clean dark brown outline, soft rounded shading, one soft light from the upper left, muted mossy mangrove swamp colours, one gigantic old river otter lying flat asleep on the bottom like a sunken ship, in exact side profile facing RIGHT, dark grey-brown fur, long whiskers, a long heavy tail, one huge paw on a long spear, half lost in shadow, more funny than frightening, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain pale mint green background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, sloth, monkey, sky, clouds, cropped, cut off, gradient background, scenery behind, floor, cast shadow, three-quarter view, perspective, top view, water, bubbles, armour, crown, teeth, standing, small",
+   "w": 1536,
+   "h": 640,
+   "seeds": [
+    11,
+    23,
+    37
+   ]
+  },
+  {
+   "name": "deepoeye",
+   "src": "file:out/pick-deepone.png",
+   "prompt": "The same animal as in the picture, exactly: the same body, size, place, colours, outline and moss, on the same flat plain background. Change only this: one eye has just opened, round and yellow",
+   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, ",
+   "w": 1536,
+   "h": 640,
+   "margin": 0,
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "name": "clearbody",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, clean dark brown outline, soft rounded shading, one soft light from the upper left, muted mossy mangrove swamp colours, clear sunlit river water seen from the side under the surface, filling the whole picture edge to edge: pale turquoise light at the top going to blue-green at the bottom, soft slanting beams of sun, far mangrove roots as pale shapes",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, sloth, monkey, sky, clouds, cropped, cut off, gradient background, scenery behind, floor, cast shadow, three-quarter view, perspective, top view, fish, surface, waves, sand, plants in front, dark, people",
+   "w": 1536,
+   "h": 1136,
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "name": "graybody",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, clean dark brown outline, soft rounded shading, one soft light from the upper left, muted mossy mangrove swamp colours, solid flat opaque grey swamp water filling the whole picture edge to edge, dull as slate, the dim upside-down reflection of bare trees in it, nothing else",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, sloth, monkey, sky, clouds, cropped, cut off, gradient background, scenery behind, floor, cast shadow, three-quarter view, perspective, top view, fish, clear water, blue, green, bubbles, waves, sun, light beams",
+   "w": 1536,
+   "h": 912,
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "name": "boat",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, clean dark brown outline, soft rounded shading, one soft light from the upper left, muted mossy mangrove swamp colours, one curled dry seed shell floating like a tiny boat, a high curled tip at each end, cream and brown, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain bright magenta pink background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, sloth, monkey, sky, clouds, cropped, cut off, gradient background, scenery behind, floor, cast shadow, three-quarter view, perspective, top view, water, sail, animal, nut inside",
+   "w": 1024,
+   "h": 512,
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "name": "rootsprung",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, clean dark brown outline, soft rounded shading, one soft light from the upper left, muted mossy mangrove swamp colours, one short springy green-brown root bent over low like a bow, thick at the left where it curls into nothing, thin and curled up at its right tip, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain bright magenta pink background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, sloth, monkey, sky, clouds, cropped, cut off, gradient background, scenery behind, floor, cast shadow, three-quarter view, perspective, top view, leaves, snake, water, ground",
+   "w": 1152,
+   "h": 512,
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "name": "breakfast",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, clean dark brown outline, soft rounded shading, one soft light from the upper left, muted mossy mangrove swamp colours, a tiny breakfast for one laid on a big green leaf: two berries, a small round bread, an acorn cup of tea, and an empty place beside it, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain pale mint green background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, sloth, monkey, sky, clouds, cropped, cut off, gradient background, scenery behind, floor, cast shadow, three-quarter view, perspective, top view, animal, table, plate, human food, people",
+   "w": 1152,
+   "h": 640,
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "name": "otterlook",
+   "src": "file:refs/otter-watch.png",
+   "prompt": "The same painted otter as in the picture, exactly: the same fur, basket of fish, spear, body and size, on the same flat plain background. Change only this: he has turned his head round to look back over his shoulder toward the left, suspicious, one eyebrow up",
+   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, ",
+   "w": 896,
+   "h": 896,
+   "margin": 0.1,
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "name": "otterblush",
+   "src": "file:refs/otter-sit.png",
+   "prompt": "The same painted otter as in the picture, exactly: the same fur, basket of fish and size, on the same flat plain background. Change only this: he sits very still with his paws in his lap, terribly embarrassed, his cheeks pink, his eyes looking away",
+   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, stick, stars",
+   "w": 896,
+   "h": 896,
+   "margin": 0.1,
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "seeds": [
+    11,
+    23
+   ]
+  }
+ ]
+}

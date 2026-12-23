@@ -1,0 +1,285 @@
+{
+ "items": [
+  {
+   "name": "manateehalf",
+   "src": "file:refs/pick-manatee.png",
+   "prompt": "The same animal as in the picture, exactly: the same body, size, place, colours, outline and moss, on the same flat plain background. Change only this: a yawn beginning: her mouth a little open, her eye half shut",
+   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, teeth",
+   "w": 1344,
+   "h": 768,
+   "margin": 0,
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "name": "manateein",
+   "src": "file:refs/pick-manatee.png",
+   "prompt": "The same animal as in the picture, exactly: the same body, size, place, colours, outline and moss, on the same flat plain background. Change only this: she has taken a very deep breath: both her cheeks blown up round and full, her lips shut tight, her eye open",
+   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, teeth, open mouth",
+   "w": 1344,
+   "h": 768,
+   "margin": 0,
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "name": "manateeout",
+   "src": "file:refs/pick-manatee.png",
+   "prompt": "The same animal as in the picture, exactly: the same body, size, place, colours, outline and moss, on the same flat plain background. Change only this: she blows out one great breath straight up: her muzzle lifted to the sky, her lips a small round O, her eye shut",
+   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, teeth, water, spray",
+   "w": 1344,
+   "h": 768,
+   "margin": 0,
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "name": "calfhalf",
+   "src": "file:refs/pick-calf.png",
+   "prompt": "The same animal as in the picture, exactly: the same body, size, place, colours, outline and moss, on the same flat plain background. Change only this: a yawn beginning: its mouth a little open, its eye half shut",
+   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, teeth",
+   "w": 1152,
+   "h": 704,
+   "margin": 0,
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "name": "calfup",
+   "src": "file:refs/pick-calf.png",
+   "prompt": "The same animal as in the picture, exactly: the same body, size, place, colours, outline and moss, on the same flat plain background. Change only this: it looks up, its head and muzzle lifted toward the sky, its eye shining",
+   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, teeth, open mouth",
+   "w": 1152,
+   "h": 704,
+   "margin": 0,
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "name": "turtlekind",
+   "src": "file:refs/turtle.png",
+   "prompt": "The same animal as in the picture, exactly: the same body, size, place, colours, outline and moss, on the same flat plain background. Change only this: it is asleep and content: its eye softly shut, its brow smooth and not cross, its mouth a small gentle smile, the top of its shell a little flatter",
+   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, angry, frown, teeth, open eye",
+   "w": 1024,
+   "h": 768,
+   "margin": 0.1,
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "name": "turtlewide",
+   "src": "file:refs/turtle.png",
+   "prompt": "The same animal as in the picture, exactly: the same body, size, place, colours, outline and moss, on the same flat plain background. Change only this: a huge slow YAWN: its neck stretched up and forward, its mouth wide open and pink inside, its eye shut, its brow smooth and not cross",
+   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, angry, frown, teeth, open eye",
+   "w": 1024,
+   "h": 768,
+   "margin": 0.1,
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "name": "caimanhalf",
+   "src": "file:refs/caiman-calm.png",
+   "prompt": "The same animal as in the picture, exactly: the same body, size, place, colours, outline and moss, on the same flat plain background. Change only this: a yawn beginning: its mouth a third open, its eye still shut; body, legs and tail do not move",
+   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, angry, open eye",
+   "w": 1344,
+   "h": 768,
+   "margin": 0.1,
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "name": "heronwide",
+   "src": "file:refs/pick-heron.png",
+   "prompt": "The same animal as in the picture, exactly: the same body, size, place, colours, outline and moss, on the same flat plain background. Change only this: a YAWN: its long bill wide open, its eye shut; the crown stays level",
+   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, flying, water",
+   "w": 832,
+   "h": 1216,
+   "margin": 0,
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "name": "dotthree",
+   "src": "file:refs/dot-perch.png",
+   "prompt": "The same painted hummingbird as in the picture, exactly: the same feathers, colours, outline, pose and size, on the same flat plain grey background. Change only this: her tail has only THREE thin feathers left, with gaps between them; everything else stays",
+   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, full tail, open beak",
+   "w": 896,
+   "h": 896,
+   "margin": 0.1,
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "seeds": [
+    11,
+    23,
+    37
+   ]
+  },
+  {
+   "name": "dotasleep",
+   "src": "file:refs/dot-perch.png",
+   "prompt": "The same painted hummingbird as in the picture, exactly: the same feathers, colours, outline and size, on the same flat plain grey background. Change only this: she is fast asleep where she sits: her head sunk into her fluffed-up breast, her eye shut, and her tail has only THREE thin feathers left",
+   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, full tail, open eye, open beak",
+   "w": 896,
+   "h": 896,
+   "margin": 0.1,
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "seeds": [
+    11,
+    23,
+    37
+   ]
+  },
+  {
+   "name": "mill",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, clean dark brown outline, soft rounded shading, one soft light from the upper left, muted mossy mangrove swamp colours, the front of a small old water mill grown into giant mangrove roots, dark wet timber and grey stone wound round with roots, one big round empty axle hole in the middle of the wall, a little shuttered window, a mossy roof, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain bright magenta pink background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, sloth, monkey, sky, clouds, cropped, cut off, gradient background, scenery behind, floor, cast shadow, three-quarter view, perspective, top view, wheel, water, people, windmill, sails, light, smoke, village",
+   "w": 1344,
+   "h": 896,
+   "seeds": [
+    11,
+    23,
+    37
+   ]
+  },
+  {
+   "name": "arch",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, clean dark brown outline, soft rounded shading, one soft light from the upper left, muted mossy mangrove swamp colours, one long low arching mangrove root like a bridge, very pale cream wood, smooth and claw-worn along its under side, both feet curling and tapering off to thin tips, nothing cut, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain bright magenta pink background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, sloth, monkey, sky, clouds, cropped, cut off, gradient background, scenery behind, floor, cast shadow, three-quarter view, perspective, top view, green, moss, leaves, water, trunk, cut wood, rings",
+   "w": 1344,
+   "h": 704,
+   "seeds": [
+    11,
+    23,
+    37
+   ]
+  },
+  {
+   "name": "rootclimb",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, clean dark brown outline, soft rounded shading, one soft light from the upper left, muted mossy mangrove swamp colours, one upright climbing root, slender, pale brown bark with little knobs to hold, clear dark outline, light top edges, a curled tip at the top and a curling tapering foot at the bottom, nothing cut, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain bright magenta pink background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, sloth, monkey, sky, clouds, cropped, cut off, gradient background, scenery behind, floor, cast shadow, three-quarter view, perspective, top view, leaves, tree, crown, cut wood, rings, ground",
+   "w": 512,
+   "h": 1536,
+   "seeds": [
+    11,
+    23,
+    37
+   ]
+  },
+  {
+   "name": "inkarch",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, clean dark brown outline, soft rounded shading, one soft light from the upper left, muted mossy mangrove swamp colours, one mangrove root arch with a flat level top like a small table, open underneath, clear dark outlines, light top, its root feet curling and tapering off to thin tips, nothing cut, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain bright magenta pink background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, sloth, monkey, sky, clouds, cropped, cut off, gradient background, scenery behind, floor, cast shadow, three-quarter view, perspective, top view, leaves, tree, crown, cut wood, rings, ground, water",
+   "w": 1152,
+   "h": 832,
+   "seeds": [
+    11,
+    23,
+    37
+   ]
+  },
+  {
+   "name": "weed",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, clean dark brown outline, soft rounded shading, one soft light from the upper left, muted mossy mangrove swamp colours, three separate underwater plants in a row, far apart from one another: a tall ribbon weed, a feathery fan weed, a short curly one, fresh green, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain bright magenta pink background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, sloth, monkey, sky, clouds, cropped, cut off, gradient background, scenery behind, floor, cast shadow, three-quarter view, perspective, top view, pot, fish, flowers, sand, coral",
+   "w": 1344,
+   "h": 768,
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "name": "smallfish",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, clean dark brown outline, soft rounded shading, one soft light from the upper left, muted mossy mangrove swamp colours, three separate small friendly river fish in a row, far apart from one another, all facing RIGHT: a slim blue one, a round orange striped one, a little silver one, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain bright magenta pink background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, sloth, monkey, sky, clouds, cropped, cut off, gradient background, scenery behind, floor, cast shadow, three-quarter view, perspective, top view, water, plants, teeth, angry, bubbles",
+   "w": 1344,
+   "h": 640,
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "name": "sand",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, clean dark brown outline, soft rounded shading, one soft light from the upper left, muted mossy mangrove swamp colours, a long level strip of pale golden river sand across the whole width of the picture seen from the side, soft low ripples on top, a few pebbles and one small shell, seen flat from the side, nothing above it or below it but a flat plain bright magenta pink background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, sloth, monkey, sky, clouds, cropped, cut off, gradient background, scenery behind, floor, cast shadow, three-quarter view, perspective, top view, sea, water, beach, sky, plants, crab, starfish",
+   "w": 1536,
+   "h": 512,
+   "seeds": [
+    11,
+    23
+   ]
+  }
+ ]
+}
