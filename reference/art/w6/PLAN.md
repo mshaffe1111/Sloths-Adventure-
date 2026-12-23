@@ -1,12 +1,12 @@
 # World 6's art: what we own, the nine skies, the paint list and its price (ART-W6, Wed 12-23)
 
-**In short.** The nine skies cost nothing and are done. The list is short: 61 pictures in three runs, in the order of worth. **Nothing is spent. Every run is Matt's own tap.**
+**In short.** The nine skies cost nothing and are done. The list is short: 64 pictures in three runs, in the order of worth. **Nothing is spent. Every run is Matt's own tap.**
 
 | | Buys | Price | With one repair run |
 |---|---|---|---|
-| **The least** | Run 1: World 6 looks finished. No stand-in is left in a place a player looks at | **$2.44 to $3.67** | up to $5.27 |
-| **The middle** | Runs 1 and 2: the in-between faces, the kind turtle, Dot's three feathers, the mill, the painted river bed | **$4.12 to $6.19** | up to $7.79 |
-| **All of it** | Runs 1, 2 and 3: the giant asleep under 6-9, the painted water, breakfast, two more otters | **$4.88 to $7.79** | up to $9.39 |
+| **The least** | Run 1: World 6 looks finished. No stand-in is left in a place a player looks at | **$2.71 to $4.12** | up to $5.72 |
+| **The middle** | Runs 1 and 2: the in-between faces, the kind turtle, Dot's three feathers, the mill, the painted river bed | **$4.38 to $6.65** | up to $8.25 |
+| **All of it** | Runs 1, 2 and 3: the giant asleep under 6-9, the painted water, breakfast, two more otters | **$5.12 to $8.25** | up to $9.85 |
 
 The high figure is each run's whole time limit, which is what we have charged since 12-17. **Count on the repair run ($1.60 at most):** nearly every past job needed one.
 My advice: run 1, then look at the levels, then decide run 2 from what still bothers us.
@@ -46,15 +46,16 @@ clearness at each level's own places. I shot one place, on a toy level.
 Sizes come from the engine lanes' own stand-ins (herd, basket, leaf, lights, mud, tide, stroke, claw), read from their branches this morning. A painted piece drops in by its name.
 Edits start from a picture picked in the same run, or from one we own, so an animal stays the same animal.
 
-### Run 1: the least: 34 pictures, 89 tries
+### Run 1: the least: 38 pictures, 98 tries
 | Picture | Kind | Size in the game, px | First level | Does he stand on it? | Tries |
 |---|---|---|---|---|---|
 | manatee | new | 336x176 | 6-3 | yes: 156 px of flat back, 26 over the water | 4 |
 | calf | new | 221x113 | 6-3 | yes: 100 px, 20 over the water | 3 |
 | heron | new | 104x200 body, head 86x40 | 6-3 | yes: his crown is the floor | 3 |
-| mudwall | new | 120x180, 60 to 180 wide | 6-1, 6-4 | he digs through it | 3 |
-| mudplug | new | 76 to 200 wide, 90 deep | 6-4 | yes, and he digs down through it | 3 |
-| mudclods | new | clods 40 to 70, smear 240x40 | 6-1, 6-4 | no | 2 |
+| mudwall | new | 170x185 round a 100x150 box | 6-1, 6-4 | he digs through it | 3 |
+| mudmound | new | 196x98 round a 120x86 box | 6-1, 6-4 | he digs through it | 3 |
+| mudplug | new | 120x70 box, 25 more down both sides, 35 of belly | 6-4 | yes, on its top edge; it sinks as he digs | 3 |
+| mudclods | new | clods 30, and 8 to 16; smear 240x40 | 6-1, 6-4 | no | 2 |
 | bigleaf | new | 460x176 | 6-9 | no: he hangs from its vine | 3 |
 | bighole | new | 520x190 | 6-9 | no | 3 |
 | shutroof | new | 520x120 | 6-9 | no | 3 |
@@ -70,6 +71,7 @@ Edits start from a picture picked in the same run, or from one we own, so an ani
 | pipe | new | 400x90, repeats | 6-7 | no: he runs along beside it | 3 |
 | pod | new | 72x92 | 6-6 | no | 3 |
 | rootbars | new | 32x270 | 6-6 | no: a firefly fits through, he does not | 3 |
+| rootsprung | new | 132x40 | 6-2 | yes: it throws the fruit | 2 |
 | jackfruit | new | 60x78 | 6-2 | no | 2 |
 | lunch | new | lunch 52x46, spoon 22x64 | 6-1, 6-4 | no | 3 |
 | farstilts | new | 264x400, far away | 6-1 | no: a far view | 3 |
@@ -77,8 +79,10 @@ Edits start from a picture picked in the same run, or from one we own, so an ani
 | manateeblink | edit | 336x176 | 6-3 | yes | 2 |
 | manateevine | edit | 250x160 of her | 6-9 | no | 2 |
 | manateechew | edit | 336x176 | 6-3 | yes | 2 |
-| mudbite1 | edit | 120x180 | 6-1, 6-4 | he digs through it | 2 |
-| mudbite2 | edit | 120x180 | 6-1, 6-4 | he digs through it | 2 |
+| mudbite1 | edit | 170x185 | 6-1, 6-4 | he digs through it | 2 |
+| mudbite2 | edit | 170x185 | 6-1, 6-4 | he digs through it | 2 |
+| moundbite1 | edit | 196x98 | 6-1, 6-4 | he digs through it | 2 |
+| moundbite2 | edit | 196x98 | 6-1, 6-4 | he digs through it | 2 |
 | calfwide | edit | 221x113 | 6-3 | yes | 2 |
 | calfblink | edit | 221x113 | 6-3 | yes | 2 |
 | caimanwide | edit | 262x96 | 6-3 | yes: not on the open jaw | 2 |
@@ -106,7 +110,7 @@ Edits start from a picture picked in the same run, or from one we own, so an ani
 | smallfish | new | 36x20 each | 6-1 | no | 2 |
 | sand | new | 512x74, repeats | 6-1 | he may stand on it | 2 |
 
-### Run 3: all of it: 9 pictures, 19 tries
+### Run 3: all of it: 8 pictures, 17 tries
 | Picture | Kind | Size in the game, px | First level | Does he stand on it? | Tries |
 |---|---|---|---|---|---|
 | deepone | new | 900x260, dim | 6-9 | no | 3 |
@@ -114,7 +118,6 @@ Edits start from a picture picked in the same run, or from one we own, so an ani
 | clearbody | new | 512x380, repeats | 6-1 | no | 2 |
 | graybody | new | 640x380, repeats | 6-1 | no | 2 |
 | boat | new | 104x34 | 6-6 | no | 2 |
-| rootsprung | new | 132x40 | 6-2 | yes: it throws the fruit | 2 |
 | breakfast | new | 150x70 | 6-8 | no | 2 |
 | otterlook | edit | 105 tall | 6-5 | yes, on rafts | 2 |
 | otterblush | edit | 80 tall | 6-1 | yes, on a stump | 2 |
@@ -128,7 +131,7 @@ Folder `day/`: `mkspec.py` (every prompt), `spec-1, -2, -3.json`, `run.sh`, `she
 - **In it:** `mkdir -p /sbx/home/w && cd /sbx/home/w && curl -fsSO https://raw.githubusercontent.com/mshaffe1111/Sloths-Adventure-/<commit>/reference/art/w6/day/fetch.sh && sh fetch.sh <commit>`,
   then `nohup sh run.sh 1 > run.log 2>&1 &`.
 - **Matt sees the first picture:** sheet 0 is the manatee alone, four tries, some minutes after the machine has loaded. If she is wrong, stop there: everything in 6-3 hangs on her.
-- **While it paints:** each sheet comes as soon as its three pictures are whole (`cat sheet-<k>.jpg.b64`). Write the picks for manatee, calf, fish and mudwall in `picks.txt` before
+- **While it paints:** each sheet comes as soon as its three pictures are whole (`cat sheet-<k>.jpg.b64`). Write the picks for manatee, calf, fish, mudwall and mudmound in `picks.txt` before
   the edits begin; with no line it takes try 23.
 - **Bring back:** `python grab.py <tag> <take> ...`, then cat its parts and check the md5. Fetch as they land, never at the end: twice a run was lost that way.
 - **Run 2 needs run 1's picks** pushed first as `day/refs/pick-manatee.png`, `pick-calf.png`, `pick-heron.png`.
@@ -139,9 +142,9 @@ about 33 s; edits 62 s on 12-21, about 70 s on 11-14. So 22 to 30 s a new pictur
 
 | Run | Pictures | Tries: new, edits | Minutes | Limit | Price |
 |---|---|---|---|---|---|
-| 1 | 34 | 66, 23 | 53 to 75 | 80 | $2.44 to $3.67 |
+| 1 | 38 | 71, 27 | 59 to 82 | 90 | $2.71 to $4.12 |
 | 2 | 18 | 18, 24 | 37 to 52 | 55 | $1.68 to $2.52 |
-| 3 | 9 | 13, 6 | 17 to 28 | 35 | $0.77 to $1.60 |
+| 3 | 8 | 11, 6 | 16 to 27 | 35 | $0.73 to $1.60 |
 
 **Left at Hugging Face:** the log stands at about $52.66 on 12-19. World 5's two runs of 12-21 are not in it (about $4.35 by their reports), so about $48. That is worked out, not
 read from the bill. World 5's painting day, if it is still to come, takes up to $8.94 of it.
@@ -158,7 +161,7 @@ read from the bill. World 5's painting day, if it is still to come, takes up to 
 4. **The manatee must be kind and also flat enough to stand on.** That is the hardest single picture. Hence four tries and first place.
 5. **Two things in one picture** (lunch and spoon; clods; three weeds; three fish) sometimes run together. They are cheap to paint again alone.
 6. **The wreck, its ribs and the mast** are sized by me from 6-4's plan. No engine lane has asked for them yet. Ask 6-4's builder before the tap.
-7. **Mud:** if ENG-W6MUD's code version is accepted, take the five mud pictures out: about 8 minutes, $0.37.
+7. **Mud** has eight of run 1's pictures, sized by ENG-W6MUD. Its bites must stay on the whole wall's canvas: check that before the pick.
 8. **Upright, plum and night are darker than I like,** and copper is mostly plain sky above the wreck. The level's own walls should help.
 9. **6-8's gold and 6-5's lanterns** were seen at one place only.
 

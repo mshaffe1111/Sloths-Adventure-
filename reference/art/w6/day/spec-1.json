@@ -39,10 +39,22 @@
   },
   {
    "name": "mudwall",
-   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, clean dark brown outline, soft rounded shading, one soft light from the upper left, muted mossy mangrove swamp colours, one tall slumped wall of dark wet river mud, narrow at the top where it still clings and hangs, bulging and sagging wide at the bottom, heavy soft folds sliding down over one another like melting chocolate, dark grey-brown, glistening wet highlights, slow drips along its edges, rounded and heavy everywhere, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain bright magenta pink background",
-   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, sloth, monkey, sky, clouds, cropped, cut off, gradient background, scenery behind, floor, cast shadow, three-quarter view, perspective, top view, rock, stone, bricks, holes, sponge, cork, bread, wood, roots, plants, face, animal, chocolate, dessert, dry, cracked",
-   "w": 832,
-   "h": 1216,
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, clean dark brown outline, soft rounded shading, one soft light from the upper left, muted mossy mangrove swamp colours, one tall slumped wall of dark wet river mud: at the top a thick torn clinging edge where it hangs on, a straight heavy body, bulging and sagging outward at the foot on both sides, heavy soft folds sliding down over one another, dark grey-brown, glistening wet highlights, a few slow drips, rounded and heavy everywhere, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain bright magenta pink background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, sloth, monkey, sky, clouds, cropped, cut off, gradient background, scenery behind, floor, cast shadow, three-quarter view, perspective, top view, rock, stone, bricks, holes, sponge, cork, bread, wood, roots, plants, face, animal, dessert, dry, cracked",
+   "w": 960,
+   "h": 1056,
+   "seeds": [
+    11,
+    23,
+    37
+   ]
+  },
+  {
+   "name": "mudmound",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, clean dark brown outline, soft rounded shading, one soft light from the upper left, muted mossy mangrove swamp colours, one low broad heap of dark wet river mud, about twice as wide as it is high, with fallen rounded shoulders and a foot spreading out on both sides, heavy soft folds, dark grey-brown, glistening wet highlights, rounded everywhere, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain bright magenta pink background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, sloth, monkey, sky, clouds, cropped, cut off, gradient background, scenery behind, floor, cast shadow, three-quarter view, perspective, top view, rock, stone, bricks, holes, sponge, cork, bread, wood, roots, plants, face, animal, dessert, dry, cracked",
+   "w": 1280,
+   "h": 704,
    "seeds": [
     11,
     23,
@@ -51,8 +63,8 @@
   },
   {
    "name": "mudplug",
-   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, clean dark brown outline, soft rounded shading, one soft light from the upper left, muted mossy mangrove swamp colours, one wide sagging plug of dark wet river mud as if stuck across the top of a shaft: a softly dented glistening upper side, a heavy belly drooping low in the middle, long slow drips hanging from it, dark grey-brown, wet highlights, rounded everywhere, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain bright magenta pink background",
-   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, sloth, monkey, sky, clouds, cropped, cut off, gradient background, scenery behind, floor, cast shadow, three-quarter view, perspective, top view, rock, stone, holes, sponge, cork, bread, wood, roots, plants, face, animal, dessert, dry, cracked",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, clean dark brown outline, soft rounded shading, one soft light from the upper left, muted mossy mangrove swamp colours, one wide plug of dark wet river mud stuck across the top of a shaft: its upper side almost level with only the faintest dent, clinging and running down a little at both ends with soft round corners, a heavy belly sagging low in the middle, a few short drips hanging from it, dark grey-brown, wet highlights, rounded everywhere, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain bright magenta pink background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, sloth, monkey, sky, clouds, cropped, cut off, gradient background, scenery behind, floor, cast shadow, three-quarter view, perspective, top view, horns, points, spikes, bowl, rock, stone, bricks, holes, sponge, cork, bread, wood, roots, plants, face, animal, dessert, dry, cracked",
    "w": 1152,
    "h": 768,
    "seeds": [
@@ -63,8 +75,8 @@
   },
   {
    "name": "mudclods",
-   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, clean dark brown outline, soft rounded shading, one soft light from the upper left, muted mossy mangrove swamp colours, six separate things far apart from one another in two rows: five ragged flying clods of dark wet river mud, each a different torn shape with a short wet tail and a bright wet highlight, and below them one long flat smear of the same wet mud lying on the ground, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain bright magenta pink background",
-   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, sloth, monkey, sky, clouds, cropped, cut off, gradient background, scenery behind, floor, cast shadow, three-quarter view, perspective, top view, rock, stone, holes, sponge, bread, potato, leaves, face, animal, dessert, dry",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, clean dark brown outline, soft rounded shading, one soft light from the upper left, muted mossy mangrove swamp colours, six separate things far apart from one another in two rows: five ragged clods of dark wet river mud, each a different torn chunky shape, ragged all round, with a bright wet highlight, and below them one long flat smear of the same wet mud lying on the ground, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain bright magenta pink background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, sloth, monkey, sky, clouds, cropped, cut off, gradient background, scenery behind, floor, cast shadow, three-quarter view, perspective, top view, tails, comets, splashes, drops, rock, stone, holes, sponge, bread, potato, leaves, face, animal, dessert, dry",
    "w": 1344,
    "h": 896,
    "seeds": [
@@ -133,9 +145,9 @@
   },
   {
    "name": "cheeks",
-   "src": "file:refs/dot-perch.png",
-   "prompt": "The same painted hummingbird as in the picture, exactly: the same feathers, colours, outline, pose and size, on the same flat plain grey background. Change only this: she is holding her breath so as not to laugh: both her cheeks are blown up huge and round like two pink-green balloons, far wider than her head, her long thin beak shut tight between them, her eye wide open and bright",
-   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, open beak, teeth, human mouth",
+   "src": "file:refs/dot-face.png",
+   "prompt": "The same painted hummingbird as in the picture, exactly: the same face from the front, feathers, colours, outline, place and size, on the same flat plain grey background. Change only this: she is holding her breath so as not to laugh: her beak is tightly SHUT, small and pointed, in the middle, and one round cheek is blown up on each side of it like two soft plump balloons in the magenta and green of her own feathers, bulging low and to the front; both her eyes stay wide open, round and clearly visible ABOVE the cheeks, looking straight at you",
+   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, open beak, open mouth, tongue, teeth, human mouth, sunglasses, berries, balls, hidden eyes, closed eyes, bubble gum",
    "w": 896,
    "h": 896,
    "margin": 0.1,
@@ -258,6 +270,17 @@
    ]
   },
   {
+   "name": "rootsprung",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, clean dark brown outline, soft rounded shading, one soft light from the upper left, muted mossy mangrove swamp colours, one short springy green-brown root bent over low like a bow, thick at the left where it curls into nothing, thin and curled up like a spoon at its free right tip, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain bright magenta pink background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, sloth, monkey, sky, clouds, cropped, cut off, gradient background, scenery behind, floor, cast shadow, three-quarter view, perspective, top view, leaves, snake, water, ground",
+   "w": 1152,
+   "h": 512,
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
    "name": "jackfruit",
    "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, clean dark brown outline, soft rounded shading, one soft light from the upper left, muted mossy mangrove swamp colours, one big heavy ripe jackfruit, an oval lumpy yellow-green fruit covered in small blunt bumps, a short thick stalk on top, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain bright magenta pink background",
    "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, sloth, monkey, sky, clouds, cropped, cut off, gradient background, scenery behind, floor, cast shadow, three-quarter view, perspective, top view, cut open, pieces, leaves, tree, pineapple, face, spikes",
@@ -367,10 +390,10 @@
   {
    "name": "mudbite1",
    "src": "file:out/pick-mudwall.png",
-   "prompt": "The same wall of wet mud as in the picture, exactly: the same colours, outline, light and place, on the same flat plain background. Change only this: one big deep round scoop has been dug out of its left side at the middle, about a third of its width gone, the torn edge ragged and wet",
+   "prompt": "The same wall of wet mud as in the picture, exactly: the same colours, outline, light and place, on the same flat plain background. Change only this: one big deep round scoop has been dug out of its left side in the lower half, at a small animal's paw height, about a third of its width gone, the torn edge ragged and wet",
    "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, hole through the middle, cave, dry",
-   "w": 832,
-   "h": 1216,
+   "w": 960,
+   "h": 1056,
    "margin": 0,
    "pad": [
     200,
@@ -385,10 +408,46 @@
   {
    "name": "mudbite2",
    "src": "file:out/pick-mudwall.png",
-   "prompt": "The same wall of wet mud as in the picture, exactly: the same colours, outline, light and place, on the same flat plain background. Change only this: two thirds of its width have been dug away from the left side, only a thin ragged wet pillar is left standing at the right, its top still hanging over, about to give way",
+   "prompt": "The same wall of wet mud as in the picture, exactly: the same colours, outline, light and place, on the same flat plain background. Change only this: two thirds of its width have been dug away from the left side, only a thin sagging wet rest is left standing at the right, its top still hanging over, about to give way",
    "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, cave, dry, whole wall",
-   "w": 832,
-   "h": 1216,
+   "w": 960,
+   "h": 1056,
+   "margin": 0,
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "name": "moundbite1",
+   "src": "file:out/pick-mudmound.png",
+   "prompt": "The same heap of wet mud as in the picture, exactly: the same colours, outline, light and place, on the same flat plain background. Change only this: one big deep round scoop has been dug out of its left side, about a third of its width gone, the torn edge ragged and wet",
+   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, cave, dry",
+   "w": 1280,
+   "h": 704,
+   "margin": 0,
+   "pad": [
+    200,
+    200,
+    200
+   ],
+   "seeds": [
+    11,
+    23
+   ]
+  },
+  {
+   "name": "moundbite2",
+   "src": "file:out/pick-mudmound.png",
+   "prompt": "The same heap of wet mud as in the picture, exactly: the same colours, outline, light and place, on the same flat plain background. Change only this: two thirds of its width have been dug away from the left side, only a small sagging wet rest is left at the right",
+   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, cave, dry, whole heap",
+   "w": 1280,
+   "h": 704,
    "margin": 0,
    "pad": [
     200,

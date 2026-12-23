@@ -64,17 +64,6 @@
    ]
   },
   {
-   "name": "rootsprung",
-   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, clean dark brown outline, soft rounded shading, one soft light from the upper left, muted mossy mangrove swamp colours, one short springy green-brown root bent over low like a bow, thick at the left where it curls into nothing, thin and curled up at its right tip, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain bright magenta pink background",
-   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, sloth, monkey, sky, clouds, cropped, cut off, gradient background, scenery behind, floor, cast shadow, three-quarter view, perspective, top view, leaves, snake, water, ground",
-   "w": 1152,
-   "h": 512,
-   "seeds": [
-    11,
-    23
-   ]
-  },
-  {
    "name": "breakfast",
    "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, clean dark brown outline, soft rounded shading, one soft light from the upper left, muted mossy mangrove swamp colours, a tiny breakfast for one laid on a big green leaf: two berries, a small round bread, an acorn cup of tea, and an empty place beside it, seen flat from the side, the whole thing inside the picture with empty space all round it, isolated on a flat plain pale mint green background",
    "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, sloth, monkey, sky, clouds, cropped, cut off, gradient background, scenery behind, floor, cast shadow, three-quarter view, perspective, top view, animal, table, plate, human food, people",
