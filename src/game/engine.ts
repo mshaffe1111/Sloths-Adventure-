@@ -293,6 +293,7 @@ import { drawBossFighter, drawHazards } from './bossArt.ts';
 import { drawAura, drawFlagAura } from './readable.ts';
 import { bounceAuraBox } from './bounceArt.ts';
 import { FrameGovernor, startQuality, noteStepDown, noteStepUp } from './frameGovernor.ts';
+import { newFrame } from './remake.ts';
 import { gpuProfOn, profBegin, profEnd, profMark } from './gpuProf.ts';
 import { perfEnabled, perfLog, perfNote } from './perfLog.ts';
 import { dotHelp, seenSkills } from './dotGuideHelp.ts';
@@ -10060,6 +10061,7 @@ export class GameEngine {
   /** the stage's pieces make what they draw from (stageReady.ts, under the title card) */
   settlePieces() { for (const q of this.pieces) q.settle?.(); if (this.currentStage.searchFerns?.length) settleFerns(); }
   public render() {
+    newFrame(); // (one remake a frame: remake.ts)
     const ctx = this.ctx;
     const dpr = this.renderDpr();
     const world = WORLDS_DATA[this.currentStage.config.worldIndex - 1] || WORLDS_DATA[0];
