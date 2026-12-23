@@ -22,6 +22,8 @@ All three hands, both settings, 40 plays each: 240 of 240 to the end, nobody hur
 
 **Rough or missing:** the far face of beat 5 is not there; only one line of words, and only on the toy page. No person has played it.
 
+**Checked.** On 4a13f8db8 (the commit with the engine line): the 485 test files that play the engine, 4,336 tests, 4,326 green, 1 todo, 9 red; the same nine are red on 53b14502d, the commit before (tools/validate/validate.test.ts 4, world1.test.ts 5). On 1c17d3c0c: lock 102 of 102, moved 0; drawcheck 8 of 8 (7-81, 7-85, 1-4, 4-3); the built page played by touch input in real time from the first door to beat 8, upright and sideways. On b7e2e91b0: tsc, generality, 53 gate, tile and door tests. NOT RUN: drawcheck on the seven beats themselves, a real phone, the tests that do not play the engine.
+
 ## Beats 8 and 9
 DIRECT-62's plan (`reference/design/v2/w7-1-plan.md`, t-direct-62), laid as a toy: beat 8, the gate nobody reaches, and beat 9, the hard room. No paint, no words but one line.
 
