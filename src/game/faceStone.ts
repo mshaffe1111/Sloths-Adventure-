@@ -218,8 +218,8 @@ export function faceFaults(f: FaceRow, floors: ReadonlyArray<{ x0: number; x1: n
   const out: string[] = [];
   const at = `the face at x ${f.x}`, w = f.w ?? FACE.w;
   const ground = (x: number, y: number, half: number) => floors.some((q) => Math.abs(q.y - y) < 1 && x - half >= q.x0 - 1 && x + half <= q.x1 + 1);
-  // (a finger that bends away has nothing under it: a floor's end beside it, to step on to it from)
-  if (f.bends !== undefined) { if (!floors.some((q) => Math.abs(q.y - f.floor) < 1 && (Math.abs(q.x1 - (f.x - w / 2)) <= 2 || Math.abs(q.x0 - (f.x + w / 2)) <= 2))) out.push(`${at}: it bends away, and no floor laid at y ${f.floor} ends beside it`); }
+  // (a finger that bends away has nothing under it, and no ground within a double jump beside it: he would step on, step back, and wait there in safety)
+  if (f.bends !== undefined) { for (const q of floors) if (q.y > f.floor - 190 && q.y < f.floor + 190 && q.x1 > f.x - w / 2 - 300 && q.x0 < f.x + w / 2 + 300) out.push(`${at}: it bends away, and he can step back from it on to the floor at x ${q.x0}..${q.x1}, y ${q.y}`); }
   else if (!ground(f.x, f.floor, w / 2)) out.push(`${at}: no floor laid at y ${f.floor} under the whole of it`);
   if (f.floor + FACE.h > height) out.push(`${at}: its front (${FACE.h} px) runs out of the world's foot`);
   if (!(f.rise > 0)) out.push(`${at}: its answer rises ${f.rise} px`);

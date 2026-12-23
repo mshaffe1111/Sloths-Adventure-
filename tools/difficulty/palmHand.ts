@@ -23,7 +23,7 @@ export function playPalm(setting: Setting, way: Way, who: Who, seed: number, dia
   const face = of('face') as unknown as FacePiece, crack = of('crack') as unknown as CrackPiece, late = HANDS[who].late, T = PALM_ROW, lines: string[] = [];
   let r = seed * 7919 + 13; const rnd = () => (r = (Math.imul(r, 1664525) + 1013904223) >>> 0) / 4294967296;
   const p = sim.p, palm = sim.platforms.find((q) => q.id === face.rows[0].stone)!, tiles = crack.rows.map((c) => sim.platforms.find((q) => q.id === c.tile)!), b = T.bank + dials.finger, end = b + dials.tiles * dials.tile;
-  sim.stand(T.bank - 90, T.floor);
+  sim.stand(T.bank - 90, T.floor - T.sill);
   const hp0 = p.hp; let trod = NaN, air = 0, off = 0, over = 0, at = -1, since = 0, go = 0, press = 0, jumps = 0, flick = 0;
   // when he means to leave a tile: the ones he has to spend, less a margin he feels for, and his lateness on top
   const leave = () => CRACK.hold * 0.62 + rnd() * late;
@@ -37,7 +37,7 @@ export function playPalm(setting: Setting, way: Way, who: Who, seed: number, dia
       if (i >= 0 && i !== at) { at = i; since = sim.t; go = leave(); over = rnd() * late * 0.5 * 285; }
       // (he means to stop on its middle, and his thumb comes up late: he slides on, on to the next one if it is that late)
       const last = dials.tiles - 1, far = (n: number) => Math.min(end - 24, b + (n + 0.5) * dials.tile + over - 14);
-      if (Number.isNaN(trod)) pad.right = true;
+      if (Number.isNaN(trod)) pad.right = p.x < T.bank + (dials.finger - T.wall) / 2;
       else if (way === 'stay') { if (p.x < T.bank + dials.finger / 2) pad.right = true; }
       else if (way === 'still') { if (p.x < b + 40) pad.right = true; }
       else if (way === 'spend' || way === 'both') {
@@ -54,7 +54,7 @@ export function playPalm(setting: Setting, way: Way, who: Who, seed: number, dia
     sim.frame(pad);
     if (trace && k % 4 === 0) lines.push(`${(Number.isNaN(trod) ? -1 : sim.t - trod).toFixed(2)} x ${Math.round(p.x)} y ${Math.round(p.y)} hp ${p.hp} on ${on === palm.id ? 'palm' : i >= 0 ? `tile ${i + 1}` : on} face ${face.runs[0].phase} palm ${Math.round(palm.y)}`);
     // (a miss: he is back on the bank)
-    if (!Number.isNaN(trod) && !off && sim.t - trod > 0.5 && p.x < T.bank + 5) return { out: false, t: sim.t - trod, air, hp: p.hp - hp0, seconds: sim.t - trod, ...(trace ? { trace: lines } : {}) };
+    if (!Number.isNaN(trod) && !off && sim.t - trod > 0.5 && p.x < T.bank + 5 && p.y < T.floor) return { out: false, t: sim.t - trod, air, hp: p.hp - hp0, seconds: sim.t - trod, ...(trace ? { trace: lines } : {}) };
   }
   return { out: false, t: NaN, air, hp: p.hp - hp0, seconds: 14, ...(trace ? { trace: lines } : {}) };
 }

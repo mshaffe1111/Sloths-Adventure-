@@ -17,17 +17,16 @@ test('the finger bends away under him, so nobody waits on it; the tiles and the 
   for (const s of BOTH) {
     const sim = chairToy(PALM_TOY, (q) => palmToyLayout(q), s), T = PALM_ROW, face = (sim.e.pieces as unknown as FacePiece[]).find((q) => q.kind === 'face')!, l = face.rows[0];
     const ask = sim.platforms.find((q) => q.id === l.ask)!, palm = sim.platforms.find((q) => q.id === l.stone)!, tiles = sim.platforms.filter((q) => q.type === 'fragile' && q.id !== l.ask), hp = sim.p.hp;
-    sim.stand(T.bank - 90, T.floor);
+    sim.stand(T.bank - 90, T.floor - T.sill);
     for (let k = 0; k < 120; k++) sim.frame({});
     assert.deepEqual([face.runs[0].phase, ask.broken ?? false, tiles.some((q) => q.broken)], ['shut', false, false], 'nothing runs without him');
-    while (sim.e.standingOnId !== l.ask) sim.frame({ right: true });
+    while (sim.e.standingOnId !== l.ask) sim.frame({ right: sim.p.x < T.bank + 40 });
     const t = sim.t;
-    while (sim.e.standingOnId === l.ask && sim.p.x < T.bank + 30) sim.frame({ right: true });
     while (!ask.broken) sim.frame({});
     assert.ok(Math.abs(sim.t - t - PALM[s].bends) < 0.08, `it went after ${(sim.t - t).toFixed(2)} s`);
-    // he falls, and is back on the bank with everything whole: a heart gone, on Easy none
+    // he falls, and is back on the sill with everything whole: a heart gone, on Easy none
     for (let k = 0; k < 60 && !(sim.p.grounded && sim.p.x < T.bank); k++) sim.frame({});
-    assert.ok(sim.p.x < T.bank && sim.p.y === T.floor, 'back on the bank');
+    assert.ok(sim.p.x < T.bank && sim.p.y === T.floor - T.sill, 'back on the sill');
     assert.deepEqual([face.runs[0].phase, ask.broken ?? false, tiles.some((q) => q.broken), palm.y, sim.p.hp], ['shut', false, false, l.baseY, hp - (s === 'normal' ? 1 : 0)]);
   }
 });
@@ -58,8 +57,19 @@ test('the light under him tells him when: it stands at his feet as the palm come
   }
 });
 
-test('a finger that bends away is refused where no floor ends beside it', () => {
-  const f = palmToyLayout('normal').beats[0].faces![0], x = PALM_ROW.bank, F = PALM_ROW.floor, bed = { x0: 0, x1: 2000, y: f.answer!.floor };
-  assert.deepEqual(faceFaults(f, [{ x0: 0, x1: x, y: F }, bed], 9000), []);
-  assert.match(faceFaults(f, [{ x0: 0, x1: x - 40, y: F }, bed], 9000).join(), /bends away/);
+test('there is no way to step on the finger, step back and wait in safety: he drops to it down a shaft, and a finger with ground beside it is refused', () => {
+  const f = palmToyLayout('normal').beats[0].faces![0], x = PALM_ROW.bank, F = PALM_ROW.floor, S = F - PALM_ROW.sill, bed = { x0: 0, x1: 2000, y: f.answer!.floor };
+  assert.deepEqual(faceFaults(f, [{ x0: 0, x1: x, y: S }, bed], 9000), []);
+  assert.match(faceFaults(f, [{ x0: 0, x1: x, y: F }, bed], 9000).join(), /step back/);
+  // (and played: from the finger he jumps for all he is worth and never gets back up to the sill)
+  for (const s of BOTH) for (const turn of [0, 4, 9]) {
+    const sim = chairToy(PALM_TOY, (q) => palmToyLayout(q), s), ask = (sim.e.pieces as unknown as FacePiece[]).find((q) => q.kind === 'face')!.rows[0].ask, T = PALM_ROW;
+    sim.stand(T.bank - 60, S);
+    for (let k = 0; k < 90 && sim.e.standingOnId !== ask; k++) sim.frame({ right: sim.p.x < T.bank + 40 });
+    assert.equal(sim.e.standingOnId, ask, 'the shaft takes him to the finger');
+    for (let k = 0; k < turn; k++) sim.frame({});
+    let up = 0;
+    for (let k = 0, hp = sim.p.hp; k < 45 && sim.p.hp === hp && sim.p.x > T.bank; k++) { sim.frame({ left: true, jump: true, press: k === 0 || k === 11 }); up = Math.max(up, F - sim.p.y); }
+    assert.ok(up < T.sill - 30, `he got ${up.toFixed(0)} px up`);
+  }
 });
