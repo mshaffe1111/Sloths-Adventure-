@@ -332,6 +332,8 @@ export function movePick(p: PlayerState, time = 0): ClipFrame | null {
   return frameOf(sheet, moveIndex(HERO_CLIPS[sheet].n, u));
 }
 
+/** something great is going on before him, and he only stands there because he is held: he does not yawn at it (dugHallPiece.ts, as the hall falls) */
+export function stayAwake(time: number): void { stillSince = time; }
 /** (ENG-W6HERD) he yawns now, if he stands still: the neighbours yawn after him (pieces/neighboursPiece.ts). Anything he does stops it, as any clip */
 export function askYawn(time: number): void { if (hasClip('idle-yawn')) { playing = { name: 'idle-yawn', at: time }; stillSince = time; asked = true; } }
 let asked = false;

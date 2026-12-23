@@ -309,6 +309,49 @@ export const SFX: Record<string, Fx> = {
     noise(core, { t: t + 0.02, type: 'bandpass', f0: f * 2, q: 6, peak: 0.03 + 0.008 * i, dec: 0.16, attack: 0.03, dst: d });
   },
 
+  /** a stone with a face hears him (pieces/facePiece.ts): one low note from inside the stone, at once, with a knock of grit on its front */
+  stoneHears(core) {
+    const t = core.ctx.currentTime, d = out(core, 0.8);
+    tone(core, { t, f0: 110, f1: 104, dec: 0.75, attack: 0.012, peak: 0.34, dst: d });
+    tone(core, { t, f0: 220, f1: 209, dec: 0.45, attack: 0.012, peak: 0.13, dst: d });
+    tone(core, { t, f0: 331, dec: 0.22, peak: 0.05, dst: d });
+    noise(core, { t, type: 'bandpass', f0: 420, f1: 260, q: 2, peak: 0.12, dec: 0.09, dst: d, pink: true });
+  },
+  /**
+   * [ENG-W6LIGHTS] a very old stone sighs (7-3: the chair that was not the right one, as it goes in under him). A sigh, not a groan: breath first, then a tired low "uhh" on it that sinks and gives up,
+   * and the air goes on a little after the voice. Everything falls: the pitch, the mouth (the formants from "uh" to a closed "oh"), the loudness. 1.6 s, its weight at 400 to 1,100 Hz, where a phone has a voice.
+   */
+  stoneSigh(core) {
+    const c = core.ctx, t = c.currentTime, d = out(core, 0.9), k = jit(0.05), end = t + 1.6;
+    // the breath
+    for (const [f0, f1, q, peak] of [[980, 430, 0.9, 0.5], [2100, 1100, 1.1, 0.14]] as const) {
+      const src = core.noiseSource(t, 1.7, true), f = c.createBiquadFilter(), g = c.createGain();
+      f.type = 'bandpass'; f.Q.value = q;
+      f.frequency.setValueAtTime(f0 * 0.8 * k, t); f.frequency.linearRampToValueAtTime(f0 * k, t + 0.16); f.frequency.exponentialRampToValueAtTime(f1 * k, end);
+      g.gain.setValueAtTime(FLOOR, t); g.gain.linearRampToValueAtTime(peak, t + 0.16); g.gain.setTargetAtTime(peak * 0.42, t + 0.2, 0.22); g.gain.setTargetAtTime(FLOOR, t + 0.95, 0.2);
+      src.connect(f); f.connect(g); g.connect(d);
+    }
+    // the voice on it: a throat, and a mouth that closes
+    const os = c.createOscillator(), v = c.createGain(), a = t + 0.09;
+    os.type = 'sawtooth';
+    os.frequency.setValueAtTime(112 * k, a); os.frequency.linearRampToValueAtTime(124 * k, a + 0.14); os.frequency.exponentialRampToValueAtTime(70 * k, a + 1.15);
+    v.gain.setValueAtTime(FLOOR, a); v.gain.linearRampToValueAtTime(0.3, a + 0.15); v.gain.setTargetAtTime(0.12, a + 0.25, 0.25); v.gain.setTargetAtTime(FLOOR, a + 0.75, 0.13);
+    os.connect(v);
+    for (const [f0, f1, q, peak] of [[560, 400, 5, 1], [1040, 760, 7, 0.55], [2150, 1950, 9, 0.12]] as const) {
+      const f = c.createBiquadFilter(), g = c.createGain();
+      f.type = 'bandpass'; f.Q.value = q; g.gain.value = peak;
+      f.frequency.setValueAtTime(f0, a); f.frequency.exponentialRampToValueAtTime(f1, a + 1.1);
+      v.connect(f); f.connect(g); g.connect(d);
+    }
+    os.start(a); os.stop(end);
+  },
+  /** [ENG-W6HERD] a small stone lies down for good (pieces/rollerPiece.ts): one long breath out through its nose, falling, `arg` tenths of a second */
+  stoneSighs(core, _k, arg = 19) {
+    const t = core.ctx.currentTime, d = out(core, 0.8), secs = arg / 10;
+    noise(core, { t, type: 'bandpass', f0: 1150, f1: 360, q: 1.1, peak: 0.13, attack: secs * 0.16, dec: secs * 0.84, dst: d, pink: true });
+    tone(core, { t, f0: 262, f1: 147, sweep: secs, attack: secs * 0.14, dec: secs * 0.8, peak: 0.085, dst: d });
+    tone(core, { t: t + secs * 0.94, f0: 98, dec: 0.4, attack: 0.02, peak: 0.2, dst: d });
+  },
   /** [ENG-W6MUD] a jackfruit whistling through the air (pieces/jackfruitPiece.ts). `arg` 0: off it goes, up and away, fainter; else it comes down for
    *  this many tenths of a second, lower and louder all the way to the ground */
   fruitWhistle(core, _k, arg = 0) {

@@ -85,6 +85,11 @@ class FakeInput {
   moves = 0;
   /** the pad of the frame before (what a fresh input is told from) */
   last = { dir: 0, down: false, up: false, hold: false, touchHold: false };
+  /** as InputEngine's owned thumbs and a carved picture's way (takeThumbs, pictureWay): the way held is the way */
+  thumbs: unknown = null;
+  onNet = false;
+  takeThumbs(r: unknown) { if (r !== this.thumbs) { this.clearAll(); this.thumbs = r; } }
+  pictureWay() { const s = this.state; return s.left ? 'left' : s.right ? 'right' : s.up ? 'up' : s.down ? 'down' : null; }
   /** as InputEngine.dropPresses: the engine drops a press latched while it held the world (a respawn, a resume, an entrance's end) */
   dropPresses() {
     this.state.jumpPressed = false;
