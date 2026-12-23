@@ -2,7 +2,7 @@
 
 **In one line: a different level, and a good one. The waiting is no longer dull and being caught matters. One place out on the posts takes two hearts for one mistake; cure that and it has my yes.**
 
-Three whole plays on the real page, all to the door: child Normal upright (222 s, no heart), kid Normal sideways (155 s, one), child Easy sideways (186 s, none). Seven more without pictures. Then a child who will not wait, set down at eleven places.
+Three whole plays on the real page, all to the door: child Normal upright (222 s, no heart), kid Normal sideways (155 s, one), child Easy sideways (186 s, none). Seven more without pictures. Then a child who will not wait, set down at ten places: caught at four on the ground and at both rows of posts; at the other four he ran on into the water before anybody looked.
 
 ## Finds, worst first
 
@@ -30,7 +30,7 @@ Three whole plays on the real page, all to the door: child Normal upright (222 s
 - What broke it: the wrong basket and the wall, the tumble down the slope, the otter who hides his lunch in your basket, the ride on the raft with the lamp over it. The tumble and the lunch are the best new things in World 6.
 - **"I can't look. You look." is the right turn at the right place.** Her cheeks taught me, and then they are gone, and I have to watch the lamp myself.
 
-**Is there a place where a child would not see why he was caught?** On the ground, no. Of eleven places, the catches at x 4,556, 7,663, 10,912 and 15,846 read at once: lamp lit, her cheeks, the otter jumps, the basket tips. He is put back about 300 px, keeps still, and loses no more. Only out on the posts (find 1) is it muddled: the second heart comes with no reason to be seen.
+**Is there a place where a child would not see why he was caught?** On the ground, no. The four catches there, at x 4,556, 7,663, 10,912 and 15,846 all read at once: lamp lit, her cheeks, the otter jumps, the basket tips. He is put back about 300 px, keeps still, and loses no more. Only out on the posts (find 1) is it muddled: the second heart comes with no reason to be seen.
 
 ## The lead's question: does he see where he can get to before he goes?
 Second run yes, sideways clearly, upright just. First run: the far bank yes, safety no (find 2).
@@ -55,7 +55,7 @@ Second run yes, sideways clearly, upright just. First run: the far bank yes, saf
 | kid, Normal | 1 | 1 | 1 | 1 |
 | child, Easy | 0 | not run | not run | 0 |
 
-No bot was ever caught: all four hearts are falls into the gray. The bots wait and children do not, so this table says too little. The child who will not wait was caught at every hide I tried.
+No bot was ever caught: all four hearts are falls into the gray. The bots wait and children do not, so this table says too little. The child who will not wait paid at every place I set him down, by a catch or by the water.
 
 ## How far to trust it
 - Find 1 and the catches were made by script, setting him down in place. Being caught again on a post was seen twice, caught-then-falls twice.
