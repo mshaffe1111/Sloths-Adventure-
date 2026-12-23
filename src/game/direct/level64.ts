@@ -153,9 +153,9 @@ export function build64(s: Setting): DirectLayout {
         petals: HOME.map(([x, up]) => [x, y(up)] as const),
       }],
       says: [
-        { x: DOOR_64.spawn, text: LINES_64.door, story: 'Dot', beforeX: 840, passX: 970 },
+        { x: 0, text: LINES_64.door, story: 'Dot', teach: true, on: 'dug:first' },
         { x: 980, text: LINES_64.dig, teach: true, warn: true, unless: 'dug:first', beforeX: 1460, passX: 1600 },
-        { x: 2100, text: LINES_64.crab, story: 'Pokey', on: mudOpen('crab') },
+        { x: 2480, text: LINES_64.crab, story: 'Pokey', teach: true, beforeX: 3400 },
         // (OWED with ART-W6's painted chair and table, x 5360 on the hill; until they stand there nobody speaks of them (the lead, 12-23). Then: chair: 'say.6-4.chair'
         //  in LINE_IDS_64, { x: 5260, text: LINES_64.chair, story: 'Pokey', band: [y(560), y(430)], beforeX: 5640 } here, and on the spoon's dig
         //  lies: { x: 5360, floor: y(510), top: 90 })
