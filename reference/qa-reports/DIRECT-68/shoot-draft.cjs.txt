@@ -1,0 +1,5 @@
+const { chromium } = require('playwright');
+(async () => { const out = process.argv[2], names = process.argv[3].split(','); const b = await chromium.launch();
+ await Promise.all(names.flatMap((n) => [false, true].map(async (wide) => { const p = await b.newPage({ viewport: wide ? { width: 844, height: 390 } : { width: 390, height: 844 }, deviceScaleFactor: 2 });
+  p.on('pageerror', (e) => console.log('ERR', n, e.message)); await p.goto('http://localhost:5199/pics.html'); await p.waitForFunction('window.show'); console.log(n, wide, JSON.stringify(await p.evaluate(([n, w]) => window.show(n, w), [n, wide])));
+  await p.screenshot({ path: `${out}/${n}-${wide ? 'side' : 'up'}.png` }); }))); await b.close(); })();
