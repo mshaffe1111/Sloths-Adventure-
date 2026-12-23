@@ -35,12 +35,12 @@ export const LINES_59 = Object.fromEntries(Object.entries(LINE_IDS_59).map(([k, 
  *  landing, back left over his own head, up the vine, out through a ceiling, on right to the last rooms, and turns once more: the last table stands over them */
 export const WELL = {
   /** what each such room's door meets (its height over the foot, as the stretch after it is written) */
-  next: { seating: 325, answer: 1160, round: 2121, same: 2381, answered: 3309, breath: 3840 } as Partial<Record<string, number>>,
+  next: { seating: 325, answer: 1160, round: 2121, same: 2381, answered: 3529, breath: 4480 } as Partial<Record<string, number>>,
   /** the golden orchid post before the last three rooms: its x, and its height over the foot */
   post: [4520, 2161],
   /** (the foot far enough down that the last table has a whole screen of sky over it: the view stops at the world's top) */
-  foot: 5136, height: 5436, width: 7890, spawn: 160, exit: 7650,
-  seating: [1000, 105], cakes: [1440, 325], tune: [2200, 640], answer: [2200, 960], cloth: [1760, 1160], thirsty: [1760, 1500], view1: [2200, 1835], empty: [3290, 2121], round: [3730, 2121], same: [4650, 2161], view2: [5090, 2381], last: [5700, 2607], answered: [6310, 2959], breath: [6640, 3479],
+  foot: 5776, height: 6076, width: 10440, spawn: 160, exit: 10200,
+  seating: [1000, 105], cakes: [1440, 325], tune: [2200, 640], answer: [2200, 960], cloth: [1760, 1160], thirsty: [1760, 1500], view1: [2200, 1835], empty: [3290, 2121], round: [3730, 2121], same: [4650, 2161], view2: [5090, 2381], last: [7060, 2827], answered: [7670, 3179], breath: [9190, 4119],
 } as const;
 type RoomId = Exclude<keyof typeof WELL, 'next' | 'post' | 'foot' | 'height' | 'width' | 'spawn' | 'exit'>;
 
@@ -185,38 +185,60 @@ export function build59(s: Setting, only?: readonly string[], joined = true): Bu
   at('same');
   // (the hard one, late: two flowers, right before the last room)
   at('view2');
-  // (a breath and a flag, right before the last two rooms)
-  beats.push({ name: 'before the last two', x0: 5530, x1: 5700, floors: [t(5530, 5640, 2607), g(5530, 5640, 2381 - HOLLOW)], flags: [flag(5590, 2607)], petals: petal([5680, 2607]), lights: [candle(5655, 2607)] });
-  by([5615, 2607]);
+  // THE STAIRS, BROKEN AGAIN (the lead, 12-23: real jumps on the ways between the last rooms, for the two minutes; moving, never waiting): the opening's own gaps, a hollow
+  // under each with its step at the far side, four of them, and then a climb. Up there, a breath and a flag right before the last three rooms
+  const hollow = (x0: number, up: number): Floor[] => [g(x0, x0 + 50, up - 170), g(x0 + 50, x0 + gap, up - 85)];
+  beats.push({
+    name: 'the stairs, broken again', x0: 5530, x1: 7060,
+    floors: [t(5530, 5640, 2607), g(5530, 5640, 2381 - HOLLOW), ...hollow(5640, 2607), g(5750, 5910, 2652), ...hollow(5910, 2652), g(6020, 6180, 2700), ...hollow(6180, 2655), g(6290, 6450, 2655), ...hollow(6450, 2607), g(6560, 6900, 2607),
+      t(6650, 6820, 2827), t(6820 + gap, 7060, 2827)],
+    climbs: [{ x: 6730, top: y(2827), bottom: y(2607), holds: true }], flags: [flag(5590, 2607), flag(6610, 2607), flag(6990, 2827)],
+    petals: petal([5695, 2715], [5965, 2760], [6235, 2765], [6505, 2715], [6875, 2900]), lights: [candle(5614, 2607), candle(6100, 2700), candle(6795, 2827), candle(7036, 2827)],
+  });
+  by([5615, 2607], [5830, 2652], [6100, 2700], [6370, 2655], [6620, 2607], [6730, 2607]);
+  way.push({ x: 6730, y: y(2827), rope: true });
+  by([6800, 2827], [6990, 2827]);
   at('last');
-  // (a breath, and the last one)
-  beats.push({ name: 'the last landing', x0: 6140, x1: 6310, floors: [t(6140, 6310, 2959)], flags: [flag(6200, 2959)], petals: petal([6304, 2959]), lights: [candle(6262, 2959)] });
-  by([6225, 2959]);
+  // (a breath, and the next one)
+  beats.push({ name: 'the last landing', x0: 7500, x1: 7670, floors: [t(7500, 7670, 3179)], flags: [flag(7560, 3179)], petals: petal([7664, 3179]), lights: [candle(7622, 3179)] });
+  by([7585, 3179]);
   at('answered');
-  // (he comes out leftward, up a climb, and over a gap to the landing before the last room, the one he came from 170 px under it: a miss is the climb again.
+  // (he comes out leftward, up a climb, and over a gap to the next stretch, the one he came from 170 px under it: a miss is the climb again.
   // (nothing stops him at the left end: a wall there hung in the air. The floor runs on 210 past the climb, and who runs off it lands on a shelf 140 under)
   beats.push({
-    name: 'the last climb', x0: 5720, x1: 6640,
-    floors: [t(5900, 6310, 3309), t(5720, 5870, 3309 - 140), t(6030, 6200, 3479), t(6200 + gap, 6640, 3479)], climbs: [{ x: 6110, top: y(3479), bottom: y(3309), holds: true }], flags: [flag(6240, 3309), flag(6520, 3479)],
-    lights: [candle(6175, 3479), candle(6592, 3479)], petals: petal([6255, 3550], [6440, 3479]),
+    name: 'the last climb', x0: 7080, x1: 7830,
+    floors: [t(7260, 7670, 3529), t(7080, 7230, 3529 - 140), t(7390, 7560, 3699), t(7560 + gap, 7830, 3699)], climbs: [{ x: 7470, top: y(3699), bottom: y(3529), holds: true }], flags: [flag(7600, 3529)],
+    lights: [candle(7535, 3699)], petals: petal([7615, 3770]),
   });
-  by([6270, 3309], [6110, 3309]);
-  way.push({ x: 6110, y: y(3479), rope: true });
-  by([6180, 3479], [6330, 3479], [6520, 3479]);
+  by([7630, 3529], [7470, 3529]);
+  way.push({ x: 7470, y: y(3699), rope: true });
+  by([7540, 3699], [7690, 3699], [7800, 3699]);
+  // HIS ROUND'S BOUGH, THREE IN A ROW (room 10 taught it): each breaks under him, so he goes on; a fall is the road under them, and up again by its step at the far
+  // side (Easy: they hold). Then the last climb of all, over any jump, and a breath before the last room
+  const bough = (x0: number, up: number): Floor => ({ ...t(x0, x0 + 96, up), ...(s === 'easy' ? {} : { crumble: true as const }) });
+  beats.push({
+    name: 'three boughs, and up', x0: 7830, x1: 9190,
+    floors: [bough(7940, 3749), bough(8146, 3799), bough(8352, 3849), t(7890, 8530, 3655), t(8455, 8530, 3765), t(8558, 8870, 3899), t(8650, 8820, 4119), t(8820 + gap, 9190, 4119)],
+    climbs: [{ x: 8730, top: y(4119), bottom: y(3899), holds: true }], flags: [flag(8610, 3899), flag(9070, 4119)],
+    petals: petal([7988, 3749], [8194, 3799], [8400, 3849], [8875, 4190]), lights: [candle(8795, 4119), candle(9142, 4119)],
+  });
+  by([7988, 3749], [8194, 3799], [8400, 3849], [8620, 3899], [8730, 3899]);
+  way.push({ x: 8730, y: y(4119), rope: true });
+  by([8800, 4119], [8950, 4119], [9070, 4119]);
   at('breath');
   // (the last table, up out of the last room. The shrine stands past everything he must reach: the level's end stops him 35 px past it, at every height)
-  const T = 7080;
+  const T = 9630;
   beats.push({
-    name: 'the last table', x0: T, x1: W.width, floors: [t(T, W.width, 3840)],
+    name: 'the last table', x0: T, x1: W.width, floors: [t(T, W.width, 4480)],
     // (HIS OWN CHAIR beside the last table, set for one: he sits down in it, and only then, if he missed at all, every try at once over the room that took him the most;
     //  then the door's own two lines)
-    crowd: { x: T + 25, floor: y(3840), seat: T + 100, sits: LINES_59.dust, say: LINES_59.crowd }, tables: [{ x: T + 204, floor: y(3840), card: NAME_CARD }],
-    says: [say(T + 380, 3840, LINES_59.door, 'Pokey'), say(T + 460, 3840, LINES_59.doorOn, 'Pokey')], lights: [candle(T + 290, 3840), candle(T + 740, 3840)],
+    crowd: { x: T + 25, floor: y(4480), seat: T + 100, sits: LINES_59.dust, say: LINES_59.crowd }, tables: [{ x: T + 204, floor: y(4480), card: NAME_CARD }],
+    says: [say(T + 380, 4480, LINES_59.door, 'Pokey'), say(T + 460, 4480, LINES_59.doorOn, 'Pokey')], lights: [candle(T + 290, 4480), candle(T + 740, 4480)],
     // (and one more chair, behind his own table, that would so like to come along: walked by, it only bows; who stops with his back to it is asked to sit)
-    petals: petal([T + 490, 3840]),
-    chairs: [{ x0: T + 305, x1: T + 425, floor: y(3840), at: [T + 365], id: 'one-more' }],
+    petals: petal([T + 490, 4480]),
+    chairs: [{ x0: T + 305, x1: T + 425, floor: y(4480), at: [T + 365], id: 'one-more' }],
   });
-  by([T + 20, 3840], [W.exit, 3840]);
+  by([T + 20, 4480], [W.exit, 4480]);
   // (`joined` false: every room's floors its own, as the rooms lay them: w5ReachPieces.test.ts plants the rooms' lesson on that)
   if (joined) oneFloor(beats);
   // (Easy: a heart at every flag, 12-22: the golden post is a flag too, one heart between the two. On the flag's clear side: never on a door, whose arch stands on
@@ -232,6 +254,6 @@ export function build59(s: Setting, only?: readonly string[], joined = true): Bu
       return dx === undefined ? { x: q.x + (door < q.x ? 14 : -14), floor: q.floor - 78 } : { x: q.x + dx, floor: q.floor };
     });
   }
-  return { layout: { width: W.width, height: W.height, spawn: { x: W.spawn, floor: W.foot }, exit: { x: W.exit, floor: y(3840) }, light: [{ x: 0, mood: 'candles' }], crown: { from: 1250, over: 300, trees: true }, boughMist: true, beats }, rooms, way };
+  return { layout: { width: W.width, height: W.height, spawn: { x: W.spawn, floor: W.foot }, exit: { x: W.exit, floor: y(4480) }, light: [{ x: 0, mood: 'candles' }], crown: { from: 1250, over: 300, trees: true }, boughMist: true, beats }, rooms, way };
 }
 export const LEVEL_59: DirectLevel = { id: '5-9', layouts: [{ normal: build59('normal').layout, easy: build59('easy').layout }] };

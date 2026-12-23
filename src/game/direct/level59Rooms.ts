@@ -31,7 +31,7 @@ export const TURNS: Record<'dark' | 'light' | 'longDark' | 'longLight' | 'both',
   dark: { normal: { light: 1.6, shade: 2.0, over: 1.1 }, easy: { light: 1.4, shade: 2.6, over: 1.4 } },
   light: { normal: { light: 2.6, shade: 1.0, over: 1.1 }, easy: { light: 3.0, shade: 1.0, over: 1.4 } },
   // (12's and 13's: the long leap and the hop off it are one move there, so the step stays longer still)
-  longDark: { normal: { light: 0.7, shade: 2.4, over: 1.4 }, easy: { light: 1.2, shade: 3.0, over: 1.4 } },
+  longDark: { normal: { light: 0.6, shade: 3.0, over: 1.3 }, easy: { light: 1.2, shade: 3.0, over: 1.4 } },
   longLight: { normal: { light: 2.5, shade: 0.6, over: 1.4 }, easy: { light: 3.2, shade: 0.8, over: 1.4 } },
   both: { normal: { light: 2.2, shade: 1.2, over: 1.2 }, easy: { light: 1.4, shade: 2.6, over: 1.4 } },
 };
@@ -201,7 +201,7 @@ const MID = 232;
  *  would not do: it stands 30 over its place, so the climb is lower than it is checked for; higher up, the leaves' own hop was gone. Easy: a firm ledge half
  *  way, so the leap is two hops, and he watches the light from right beside the step or goes on to the door without it) */
 const answered: MakeRoom = (a, s) => {
-  const e = easy(s), px = e ? 131 : 128, up = e ? 258 : 195, w = e ? 70 : 84, door = e ? 280 : 361;
+  const e = easy(s), px = e ? 131 : 136, up = e ? 258 : 208, w = e ? 70 : 84, door = e ? 280 : 361;
   return {
     name: '13 and the leap', rise: door, way: [[138, 50], [226, 100], [314, 150], [405, 200], ...(e ? [[224, MID] as const] : [[240, up + 60] as const]), [px, up]], top: door + 97, low: 2, door: 45, left: true,
     beat: {
@@ -222,7 +222,7 @@ const answered: MakeRoom = (a, s) => {
  * never carries him that high). (Easy: the steps are there in either light, a ledge half way back, and a lower door)
  */
 export const BREATH = {
-  normal: { step: 40, at: 222, far: 161, petal: { x: 116, up: 238, w: 84 }, perch: 44, perchUp: 218, lip: 338 },
+  normal: { step: 42, at: 226, far: 161, petal: { x: 116, up: 248, w: 84 }, perch: 40, perchUp: 226, lip: 344 },
   easy: { step: 30, at: 200, far: 110, mid: 145, perch: 150, perchUp: 242, lip: 356 },
 } as const;
 const breath: MakeRoom = (a, s) => {
@@ -232,7 +232,7 @@ const breath: MakeRoom = (a, s) => {
     beat: {
       floors: [shelf(a, 0, 90, 0), shelf(a, 376, 446, B.far), shelf(a, 0, B.perch, B.perchUp), shelf(a, B.lip, 440, door), ...(e ? [shelf(a, 238, 314, BREATH.easy.mid)] : [])],
       moons: [{ x: a.x(20), floor: a.y(B.perchUp), turn: TURNS.both[s], pool: { x0: a.x(60), x1: a.x(300) }, steps: [
-        { x: a.x(B.at), y: a.y(B.step), w: e ? 74 : 80, only: 'shade' as const }, ...(e ? [] : [{ x: a.x(P.x), y: a.y(P.up), w: P.w, only: 'light' as const }])] }],
+        { x: a.x(B.at), y: a.y(B.step), w: e ? 74 : 84, only: 'shade' as const }, ...(e ? [] : [{ x: a.x(P.x), y: a.y(P.up), w: P.w, only: 'light' as const }])] }],
       // (his card on the ledge half way, and for once no room beside it for a chair)
       tagPots: [{ x: a.x(411), floor: a.y(B.far), tag: NAME_CARD }],
     },

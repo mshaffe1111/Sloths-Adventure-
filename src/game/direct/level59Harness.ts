@@ -21,7 +21,7 @@ export const PLANS_59: Record<string, (s: Setting) => { right: Plan; skips: Reco
   round: (s) => ({ right: { from: [26, 0], legs: [{ off: 244, to: 326, up: s === 'easy' ? 88 : 62 }, { off: 346, to: 412, up: door(s, 'round') - 6, two: true }] }, skips: { 'straight for the door': { from: [26, 0], legs: [{ off: 246, to: 412, up: door(s, 'round') - 6, two: true }] } } }),
   last: (s) => ({ right: { from: [40, 232], legs: s === 'easy' ? [{ off: 76, to: 236, up: 284, two: true }, { off: 260, to: 410, up: 346, two: true }] : [{ off: 76, to: 236, up: 272 }, { off: 258, to: 410, up: 346 }] }, skips: { 'by the long leap': { from: [40, 232], legs: [{ off: 76, to: 410, up: 346, two: true }] }, 'from the door in': { from: [22, 0], legs: [{ off: 80, to: 410, up: 346, two: true }] } } }),
   view2: (s) => ({ right: { from: [30, 0], legs: s === 'easy' ? [{ off: 88, to: 148, up: 50 }, { off: 170, to: 238, up: 124 }, { off: 262, to: 328, up: 176 }, { off: 350, to: 410, up: 220 }] : [{ off: 88, to: 184, up: 30 }, { off: 206, to: 290, up: 64 }, { off: 312, to: 412, up: 220, two: true }] }, skips: { 'straight for the door': { from: [30, 0], legs: [{ off: 88, to: 412, up: 220, two: true }] } } }),
-  answered: (s) => { const e = s === 'easy', px = e ? 131 : 128, up = e ? 258 : 195; return { right: { from: [420, 200], legs: e ? [{ off: 378, to: 224, up: 226, two: true }, { off: 200, to: px, up: up - 20 }, { off: px - 22, to: 30, up: 274 }] : [{ off: 378, to: px, up: up - 20, two: true }, { off: px - 22, to: 30, up: 355, two: true }] }, skips: { 'over the petal to the door': { from: [420, 200], legs: [{ off: 378, to: 30, up: up + 54, two: true }] }, 'from the door in': { from: [30, 0], legs: [{ off: 60, to: 30, up: up + 54, two: true }] } } }; },
+  answered: (s) => { const e = s === 'easy', px = e ? 131 : 136, up = e ? 258 : 208; return { right: { from: [420, 200], legs: e ? [{ off: 378, to: 224, up: 226, two: true }, { off: 200, to: px, up: up - 20 }, { off: px - 22, to: 30, up: 274 }] : [{ off: 378, to: px, up: up - 20, two: true }, { off: px - 22, to: 30, up: 355, two: true }] }, skips: { 'over the petal to the door': { from: [420, 200], legs: [{ off: 378, to: 30, up: up + 54, two: true }] }, 'from the door in': { from: [30, 0], legs: [{ off: 60, to: 30, up: up + 54, two: true }] } } }; },
   // (one breath: over the low step in its dark, a stand on the far ledge till the light is up, the leap back left to its petal, and at once the leap right)
   breath: (s) => {
     const e = s === 'easy', B = BREATH[s], P = BREATH.normal.petal, up = door(s, 'breath') - 6, turn = 384;
@@ -31,9 +31,9 @@ export const PLANS_59: Record<string, (s: Setting) => { right: Plan; skips: Reco
       right: { from: [20, 0], legs: [...out, ...back, { off: e ? 138 : P.x + 26, to: 404, up, two: true, stay: 0.1 }] },
       skips: {
         'straight for the far ledge': { from: [20, 0], legs: [{ off: 84, to: 404, up: B.far - 6, two: true }] },
-        'from the low step up to the perch': { from: [20, 0], legs: [out[0], { off: 176, to: 26, up: B.perchUp - 6, two: true }] },
+        'from the low step up to the perch': { from: [20, 0], legs: [out[0], { off: B.at - 46, to: 26, up: B.perchUp - 6, two: true }] },
         'from the low step for the door': { from: [20, 0], legs: [out[0], { off: B.at + 24, to: 404, up, two: true }] },
-        ...(e ? { 'from the ledge half way for the door': { from: [276, BREATH.easy.mid], legs: [{ off: 296, to: 404, up, two: true as const }] } } : { 'by the long leap off the perch': { from: [404, B.far], legs: [{ off: 384, to: 22, up: B.perchUp - 6, two: true as const }, { off: 36, to: 404, up, two: true as const }] } }),
+        ...(e ? { 'from the ledge half way for the door': { from: [276, BREATH.easy.mid], legs: [{ off: 296, to: 404, up, two: true as const }] } } : { 'by the long leap off the perch': { from: [16, B.perchUp], legs: [{ off: B.perch - 4, to: 404, up, two: true as const }] } }),
       },
     };
   },
