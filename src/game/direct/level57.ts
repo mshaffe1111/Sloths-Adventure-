@@ -91,7 +91,8 @@ export const WAYS: readonly WaysRow[] = [
   { rise: 500, from: 0, posts: [[215], [-107, 455]], boughs: [[110, 200, 85, 'c'], [230, 310, 170, 'c'], [110, 200, 255, 'c'], [230, 310, 340, 'c'], [110, 200, 420, 'c'], [-215, -115, 85], [-100, -10, 170], [-215, -115, 255], [-100, -10, 340], [-215, -115, 422]] },
   // 9 THE SECOND POT, out of the camp: it breathes; or a stair that crumbles, with higher leaps beside it (this high: no jump off the camp's
   //   high boughs reaches its road)
-  { rise: 560, from: 265, posts: [[372, undefined, -225], [478, 462, -318]], boughs: [[280, 360, 85], [385, 465, 170, 'c'], [280, 360, 255, 'c'], [385, 465, 340, 'c'], [280, 360, 420, 'c'], [490, 570, 215], [490, 570, 345], [385, 465, 474]] },
+  //   (the middle of its first bough is over the one he comes up from: a short hop lands where he stood, never down in the hollow)
+  { rise: 560, from: 265, posts: [[372, undefined, -225], [478, 462, -318]], boughs: [[180, 300, 85], [370, 465, 170, 'c'], [280, 360, 255, 'c'], [385, 465, 340, 'c'], [280, 360, 420, 'c'], [490, 570, 215], [490, 570, 345], [385, 465, 474]] },
   // 10 the same choice, narrower
   { rise: 390, from: 60, posts: [[152, undefined, 40]], vines: [[240, 60, 390]], boughs: [[60, 140, 140], [165, 212, 222, 'c'], [70, 150, 304]] },
   // 11 THE CRUX, up by the trunk: everything the tree has done, one after another, two perches to stand on. Small boughs that crumble; three
@@ -380,7 +381,7 @@ export function build57(s: Setting): { layout: DirectLayout; marks: Marks57 } {
         tugs: [{ kind: 'drawer', x: q.x(710), floor: q.y(0), side: q.on, refuse: true, id: 'no' }],
         nets: [{ ...span(q.x(910), q.x(1102)), top: q.y(70), bottom: q.y(-206) }],
         climbs: [{ x: q.x(230), top: q.y(300), bottom: q.y(-12) }],
-        steam: [{ x: q.x(2500), floor: q.y(0), top: q.y(780), breath: { rest: easy ? 3 : 1.6 } }],
+        steam: [{ x: q.x(2545), floor: q.y(0), top: q.y(780), breath: { rest: easy ? 3 : 1.6 } }],
         // the trunk itself, hollow at its foot (it lays its own solid): everyone goes on through the arch where the empty chair stands
         backdrops: [{ kind: 'treeArch', x: q.x(1380), floor: q.y(-230) }],
         lights: [{ kind: 'lamp', x: q.x(2466), floor: q.y(0) }],
@@ -400,7 +401,7 @@ export function build57(s: Setting): { layout: DirectLayout; marks: Marks57 } {
 
   // 9 THE LEAVES: three of 5-4's singing leaves, the only way over the break. He watches, then goes; a miss lands on the bough hung right
   //   under them, and the small boughs of the way up bring him back (and a bough laid over the top of the camp's hollow trunk)
-  storey('9 the leaves', 2270, [[247, 382, 0], [900, 1150, 160], [1150, 1230, 160, 'c'], ...bend([1230, 160], [1396, 60]), [1396, 1510, 60], [1610, 2270 + OUT, 60]], [[530, 1148, -290], [1118, 1322, -35], [1440, 1494, -10], [1392, 1710, -106]],
+  storey('9 the leaves', 2270, [[247, 382, 0], [900, 1150, 160], [1150, 1230, 160, 'c'], ...bend([1230, 160], [1396, 60]), [1396, 1472, 60], [1572, 2270 + OUT, 60]], [[530, 1148, -290], [1118, 1322, -35], [1440, 1494, -10], [1392, 1710, -106]],
     // (the long road after the leaves is broken once, before the place a miss at the crux lands: a bough hangs under the break, and a step back up)
     (q) => ({ pads: [{ id: 'nine', at: ([[458, 42, 0], [634, 92, 2], [810, 142, 4]] as const).map(([u, h, n]) => ({ x: q.x(u), y: q.y(h), n })) }], petals: [...q.pet([1010], 60)], lights: [{ kind: 'lamp', x: q.x(2170), floor: q.y(60) }], flags: q.flag(310, 2100) }));
   // 10 THE CRUX, and no words: small boughs, every other one crumbling, straight after a flag; storey 9's road lies right under all of it, by the way up. Then the
