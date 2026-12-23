@@ -229,7 +229,7 @@ export function stampInked(ctx: Ctx, pic: HTMLCanvasElement, x: number, y: numbe
 
 // ───────────── lianas
 /** one hanging liana of the world's own, baked once in ink and in colour: its leafy head, a middle that is laid again and again, its end */
-const LIANA = { w: 210, up: 56, len: 420, head: 150, foot: 130 } as const;
+const LIANA = { w: 210, up: 56, len: 308, head: 61.6, /** two half turns of its strands: it repeats whole */ mid: 61.6, foot: 61.6 } as const;
 let liana: { ink: HTMLCanvasElement; paint: HTMLCanvasElement } | null = null;
 export function warmLiana(): boolean {
   if (liana) return true;
@@ -249,18 +249,15 @@ export function drawInkLiana(ctx: Ctx, x: number, top: number, len: number, ang:
   ctx.translate(x, top);
   ctx.rotate(-ang);
   // (from `a` to `b` of the baked one, laid at `at` down this one)
-  const lay = (a: number, b: number, at: number, h: number, over = false) => {
-    const m = Math.round(k(x + sin * (at + h / 2), top + cos * (at + h / 2)) * MIX) / MIX, put = (p: HTMLCanvasElement) => ctx.drawImage(p, 0, (L.up + a) * DENSE, p.width, (b - a) * DENSE, -L.w / 2, over ? -at - h - 0.5 : at, L.w, h + 0.5);
-    if (over) ctx.scale(1, -1);
+  const lay = (a: number, b: number, at: number, h: number) => {
+    const m = Math.round(k(x + sin * (at + h / 2), top + cos * (at + h / 2)) * MIX) / MIX, put = (p: HTMLCanvasElement) => ctx.drawImage(p, 0, (L.up + a) * DENSE, p.width, (b - a) * DENSE, -L.w / 2, at, L.w, h + 0.5);
     if (m < 1) put(liana!.ink);
     if (m > 0) { ctx.globalAlpha = m; put(liana!.paint); ctx.globalAlpha = 1; }
-    if (over) ctx.scale(1, -1);
   };
-  // (its middle an odd number of times over, every second one upside down: each join is one end laid against itself, so none shows)
-  const mid = L.len - L.head - L.foot, head = Math.min(L.head, len * 0.4), foot = Math.min(L.foot, len * 0.35), rest = len - head - foot, n = 2 * Math.max(0, Math.round((rest / mid - 1) / 2)) + 1, h = rest / n;
+  const head = Math.min(L.head, len * 0.4), foot = Math.min(L.foot, len * 0.35), n = Math.max(1, Math.round((len - head - foot) / L.mid)), h = (len - head - foot) / n;
   lay(-L.up, 0, -L.up, L.up);
   lay(0, L.head, 0, head);
-  for (let i = 0; i < n; i++) lay(L.head, L.head + mid, head + i * h, h, i % 2 === 1);
+  for (let i = 0; i < n; i++) lay(L.head, L.head + L.mid, head + i * h, h);
   lay(L.len - L.foot, L.len + 8, len - foot, foot + 8);
   ctx.restore();
 }
