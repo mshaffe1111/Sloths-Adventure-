@@ -15,7 +15,7 @@ export const SENTRY = {
   /** he sees somebody this far off (px), and has him this near (px each side) */
   sees: 760, has: 34,
   /** the floor: how far off its middle a knock is heard (px), how fast it drops and comes up (px/s), how far (px: he is in it to the waist), how long it stays open (s) */
-  knock: 95, speed: 170, deep: 46, open: 2.5,
+  knock: 140, speed: 170, deep: 46, open: 2.5,
   /** a sentry goes in with his middle this near the hole's (px: he is over the edge); it holds him so long, heals this slowly, and he gets his breath back (s) */
   over: 46, hold: { normal: 6, easy: 8 }, heals: 70, rest: 1.5,
   /** caught: by the elbows this long, and back to the flag (s) */
