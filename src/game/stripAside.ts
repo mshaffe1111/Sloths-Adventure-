@@ -99,6 +99,14 @@ export function makeHalf(img: object, w: number, h: number): boolean {
   return true;
 }
 
+/**
+ * Of a set whose every fit is cut, the pictures whose copies may go: not those the OTHER light held has still to cut from. By height two lights are one set of
+ * pictures in two grades (5-7's dusk and evening): the finished dusk let go, each frame, the copies the evening had just been sent, the evening sent for them
+ * again, and the light stood at dusk nearly to the top (ENG-W5JOIN, READ-2, 12-23). `other`: the other light's pictures while it is not all cut, else none.
+ */
+export function spentCopies<T extends object>(mine: ReadonlyArray<T | null | undefined>, other: ReadonlyArray<T | null | undefined> | null): T[] {
+  return mine.filter((im): im is T => !!im && !other?.includes(im));
+}
 /** every copy let go: a stage's fits are all cut (stageReady.ts) */
 export function letAsidesGo(): void {
   for (const img of [...asides.keys()]) letAsideGo(img);
