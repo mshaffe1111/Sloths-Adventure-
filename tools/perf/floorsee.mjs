@@ -128,6 +128,25 @@ async function falseOnes(page, stage, shape, setting) {
   fs.writeFileSync(path.join(out, `false-${stage}-${shape}-${setting}.json`), rows.map((r) => JSON.stringify(r)).join('\n') + '\n');
 }
 const verdict = (r) => { const v = r.listed ? r.with : r.seen + r.loose; return v < (r.listed ? 0.05 : 0.1) ? 'RED' : v < 0.6 ? 'LOOK' : 'ok'; };
+/** --ledges: LISTED for a person's eye, never RED: no bar has been set by one yet. The strongest line at each height once, from the floor it shows strongest from */
+async function ledges(page, stage, shape, setting) {
+  const all = [], real = [];
+  for (const s of (await page.evaluate(() => window.__floorsee.list())).filter((z) => !z.shut && !z.no)) {
+    if (only && !only.split(',').some((x) => s.x0 <= Number(x) && s.x1 >= Number(x))) continue;
+    await settled(page, s);
+    const r = await page.evaluate((q) => window.__floorsee.ledges(q), s);
+    if (r.real) real.push(r.real);
+    for (const l of r.out) all.push({ ...l, real: r.real, from: s });
+  }
+  real.sort((a, b) => a - b);
+  const seen = [];
+  for (const l of all.sort((a, b) => b.force - a.force)) if (!seen.some((q) => Math.abs(q.x - l.x) < 160 && Math.abs(q.y - l.y) < 14)) seen.push(l);
+  for (const [n, l] of seen.slice(0, 12).entries()) {
+    console.log('LEDGE', stage, shape, setting, `x ${l.x}, y ${l.y}: ${l.run} px unbroken, force ${l.force} (the floor he looks from ${l.real}), from x ${Math.round((l.from.x0 + l.from.x1) / 2)}, y ${Math.round(l.from.y)}`);
+    if (arg('--shots', '')) { const u = await page.evaluate((q) => window.__floorsee.stillHere(q), l.from); fs.writeFileSync(path.join(out, `ledge-${stage}-${shape}-${setting}-${n}-${l.x}-${l.y}.jpg`), Buffer.from(u.split(',')[1], 'base64')); }
+  }
+  console.log(stage, shape, setting, `${seen.length} painted lines within a leap; the real floors' own tops: ${real[0]} at the least, ${real[real.length >> 1]} in the middle`);
+}
 async function one(stage, shape, setting) {
   const t0 = Date.now(), ctx = await browser.newContext({ viewport: VIEW[shape], deviceScaleFactor: 1, isMobile: true, hasTouch: true });
   await ctx.route(/script\.google\.com/, (r) => r.abort());
@@ -152,6 +171,7 @@ async function one(stage, shape, setting) {
   if (Math.abs(at - START) > 0.02) console.log('LATE', stage, shape, setting, `judged at ${at.toFixed(2)} s of the stage, not ${START}`);
   await page.evaluate(async () => { window.__restFrame = (await import('/src/game/cameraFollow.ts')).restFrame; window.__StillTiles = (await import('/src/game/stillTiles.ts')).StillTiles; });
   await page.addScriptTag({ path: path.join(here, 'floorsee.page.js') });
+  if (process.argv.includes('--ledges')) { await ledges(page, stage, shape, setting); await ctx.close(); return; }
   if (process.argv.includes('--false')) { await falseOnes(page, stage, shape, setting); await ctx.close(); return; }
   const every = await page.evaluate(() => window.__floorsee.list()), not = (k) => every.filter((s) => s.no === k).length;
   let list = every.filter((s) => !s.no);
