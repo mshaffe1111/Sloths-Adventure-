@@ -553,6 +553,7 @@ src/game/gen2/worlds/w3Teach31.test.ts	11.03
 src/game/gen2/worlds/w3Teach32.test.ts	0.04
 src/game/gen2/worlds/w3ThornGaps31.test.ts	4.75
 src/game/gen2/worlds/w3Thorns.test.ts	2.74
+src/game/gen2/worlds/w3Tower.test.ts	45
 src/game/gen2/worlds/w6.test.ts	0.19
 src/game/gen2/worlds/w7.test.ts	0.52
 src/game/gen2/worlds/w8.test.ts	0.26
