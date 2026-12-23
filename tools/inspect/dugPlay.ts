@@ -44,15 +44,15 @@ export function playStep(h: DugHall, r: RealPlay, to: DugNode, most = 240, each?
   }
   return { ok: false, frames: most, why: `still at ${at ? nodeKey(at) : '?'}, not at ${nodeKey(to)}` };
 }
-/** the shortest way over the map from one side to a goal (letting go is a way, last) */
-export function roadTo(h: DugHall, from: DugNode, goal: (q: DugNode) => boolean): Array<{ to: DugNode; drop: boolean }> | null {
+/** the shortest way over the map from one side to a goal (letting go is a way, last; `drops` false: hand over hand all the way) */
+export function roadTo(h: DugHall, from: DugNode, goal: (q: DugNode) => boolean, drops = true): Array<{ to: DugNode; drop: boolean }> | null {
   const seen = new Map<string, { from: string; to: DugNode; drop: boolean } | null>([[nodeKey(from), null]]), todo = [from];
   while (todo.length) {
     const q = todo.shift()!;
     if (goal(q)) { const out: Array<{ to: DugNode; drop: boolean }> = []; for (let s = seen.get(nodeKey(q)); s; s = seen.get(s.from)) out.unshift({ to: s.to, drop: s.drop }); return out; }
     const d = dropFrom(h, q);
     for (const n of alongFrom(h, q)) if (!seen.has(nodeKey(n))) { seen.set(nodeKey(n), { from: nodeKey(q), to: n, drop: false }); todo.push(n); }
-    if (d && !seen.has(nodeKey(d))) { seen.set(nodeKey(d), { from: nodeKey(q), to: d, drop: true }); todo.push(d); }
+    if (drops && d && !seen.has(nodeKey(d))) { seen.set(nodeKey(d), { from: nodeKey(q), to: d, drop: true }); todo.push(d); }
   }
   return null;
 }
