@@ -58,6 +58,33 @@ the screen moves by 1.3 by itself. It also ends a stop of about 170 ms at a step
 
 At rest nothing changed: the backdrop on a clean canvas, 5-3 and 5-4 upright, six places, 0 px differ from the join; 5-1 and 5-2 at most 3 of 255, as one start of one build from another.
 
+## 3b. My own fault, found by READ-2 on the candidate: 5-7 stood at dusk nearly to the top, 5-6 never came to its late light
+
+In `b3ffceed2` (my `6f791d1d9` in it). Cured in `9f86d4d5d599c0e2d044917be98cbfb2e19a0c34`, before release B was cut. Nobody playing the live game had it.
+
+- **Why did the sky stand still?** The next light's strips were never cut to size.
+- **Why not?** They waited for their unpacked copies, and those never came to stay.
+- **Why not?** The light already finished let go of its copies every frame, and two lights can be the SAME pictures in two grades (5-7's dusk and evening; 5-6's hall, clearing and late).
+- **Why was that written?** "This set is finished, so its copies may go" was asked of one set by itself. The copies belong to the picture, and two sets can hold one picture.
+- **Why did my checks not see it?** I walked levels by x and stood at single places; at 5-7 I never climbed from the floor to the top, and I read a 167 ms stop near the top as the evening's strips
+  having nothing to stand on yet, without asking why they had nothing after four thousand px of climbing. The number was the fault showing itself.
+
+**The cure.** Copies go after both lights are planned, and never a picture the other one has still to cut from (`stripAside.ts` spentCopies). A light on its way sends for all its strips together.
+
+**The countermeasure.** A unit test for one set in two grades, and `tools/perf/risecheck.mjs`: a climb on the real clock, the light asked beside the light shown. ENG-W5JOIN's
+`sky57/lights.cjs` does the same by x. Proposed to the lead: one of the two becomes a gate for every level with a row of lights.
+
+| CHECKED, 5-7 climbed on the real clock | the longest at the wrong light | lights shown |
+|---|---|---|
+| `b3ffceed2`, upright | 89.2 s | dusk |
+| the cure, upright | 0.0 s (at most 7% of a passage off) | dusk, evening, moon |
+| the cure, sideways | 0.0 s (at most 8%) | dusk, evening, moon |
+| the cure, upright, processor slowed 4 times | 0.0 s (at most 7%) | dusk, evening, moon |
+
+lights.cjs: 5-4, 5-5, 5-6, 5-7, 5-8, 5-9, both shapes, PASS (5-5 and 5-6 on the cure before the join was merged in). drawcheck 5-4 to 5-9, both shapes, PASS. stepcheck 5-4, both shapes, PASS.
+opencheck slowed 4 times, upright, 5-6, 5-7, 5-9: PASS. REPORTED: ENG-LIGHT read the code and walked 5-6 and 5-7; READ-2 has 5-1, 5-2, 5-4 to 5-7 green in both shapes.
+5-7 at six heights: `light57/upright.webp`, `light57/sideways.webp`.
+
 ## 4. Single stops, on the real clock (one page, the whole level at his running pace; 6f791d1d9)
 
 The worst gap between two screen frames, and how many of 80 ms or more:
