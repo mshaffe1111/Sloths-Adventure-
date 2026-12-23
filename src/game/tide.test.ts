@@ -28,6 +28,7 @@ import { setSkyHour } from './skyHours.ts';
 import type { Platform } from './types.ts';
 import { swimView, type OpenWaterRow } from './openWater.ts';
 import { mudOpen } from './softMud.ts';
+import { validateStage } from './levelCheck.ts';
 import { setDifficulty } from './difficulty.ts';
 import { castRun } from '../../tools/inspect/castBots.ts';
 import { TIDE_SKILL } from '../../tools/inspect/tideSkill.ts';
@@ -154,6 +155,20 @@ test('a wall under what hangs on it is broken earth, no ruler line; its hanging 
   }, flats((_t, L) => { L.beats[0].floors!.push({ x0: F.x0, x1: F.x0 + 160, y: F.land, thin: 300 }); L.spawn = { x: 560, floor: F.ground }; }));
 });
 
+test('a hung ledge held only at its top corner is an open end below it, and the sand beside a drop is worn off, never cut', () => {
+  // (a ledge over the floor, 90 deep, another touching its end from 60 over it to 10 under its top: 80 px of that end hang free)
+  onToy(() => {
+    const r = new RealPlay(LOW_TOY, 1), all = (r.e as unknown as { platforms: Platform[] }).platforms.map((p) => ({ ...p }));
+    setSkyHour('w6copper');
+    try {
+      const banks = groundBanks(all), low = banks.find((p) => p.x === 1300 && p.y === 760)!, o = bankOpen(low, banks)!.open;
+      assert.ok(!o.left && o.underside, 'it is joined there, and it hangs');
+      const line = soilOutline(6, low, o, 2400).pts.filter((q) => q[0] < 1300 + 60 && q[1] > 760 + 30 && q[1] < 760 + 80).map((q) => q[0]);
+      assert.ok(line.length > 6 && Math.min(...line) > 1301 && Math.max(...line) > 1316, `leaning back under what holds it: ${line.map(Math.round).join(' ')}`);
+    } finally { setSkyHour(null); }
+  }, flats((_t, L) => { L.beats[0].floors!.push({ x0: 1300, x1: 1480, y: 760, thin: 90 }, { x0: 1150, x1: 1300, y: 700, thin: 70 + 20 }); }));
+});
+
 test('a gray puddle in the sea\'s stretch: it has him while the sea is out, is gone once it is in, and lies there again at the next start', () => {
   onToy(() => {
     const r = new RealPlay(LOW_TOY, 1), mid = (F.puddle[0] + F.puddle[1]) / 2;
@@ -245,6 +260,21 @@ test('the level check and the bots see the same: a puddle is water that costs, t
     assert.equal(grays([mudOpen('sea')]), 0);
     assert.ok(!stageAt(stage, () => false).platforms.some((p) => p.y === F.bed), 'its floor is nowhere to stand');
   });
+});
+
+test('the level check reads each state from where the one before left him: a start far under the risen water shuts nothing off', () => {
+  // (he climbs from a low start; at the top the gray comes up under him and goes clear, and only then can he swim to the far bank)
+  const tall = (o: Partial<TideRow['moves'][0]> = {}) => (_s: Setting): DirectLayout => ({
+    width: 2600, height: 2200, spawn: { x: 200, floor: 1750 }, exit: { x: 2400, floor: 900 },
+    beats: [{
+      name: 'up, then over', x0: 0, x1: 2600,
+      floors: [{ x0: 0, x1: 600, y: 1750 }, { x0: 600, x1: 2200, y: 1960 }, { x0: 2200, x1: 2600, y: 900 }, ...Array.from({ length: 10 }, (_, k) => ({ x0: k % 2 ? 420 : 180, x1: k % 2 ? 600 : 360, y: 1750 - 85 * (k + 1), thin: 30 }))],
+      tides: [{ id: 'gray', x0: 0, x1: 2200, bed: 1960, from: 1860, gray: true, moves: [{ when: { above: 900, x0: 0, x1: 700 }, to: 940, clear: 'bed', back: { x: 510, floor: 900 }, ...o }] }],
+    }],
+  });
+  onToy(() => { const v = validateStage(new RealPlay(LOW_TOY, 1).stage); assert.ok(!v.errors.some((e) => /exit|totem|reach|door/i.test(e)), v.errors.join(' | ')); }, tall());
+  // (and it still sees a far bank he cannot get to: the water stays under the climb)
+  onToy(() => { const v = validateStage(new RealPlay(LOW_TOY, 1).stage); assert.ok(v.errors.some((e) => /exit|totem|reach|door/i.test(e)), 'shut off, and said'); }, tall({ to: 1500 }));
 });
 
 test('mud that starts in the middle of a long water comes from there', () => {

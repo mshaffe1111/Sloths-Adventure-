@@ -165,7 +165,9 @@ export function tideBotStep(bot: unknown): { pad: Pad; wait?: true } | null {
   if (p.grounded && lift) return { pad: lift, wait: Object.keys(lift).length ? undefined : true };
   if (!p.grounded) { const air = p.swim ? null : hopPad(b); return air ? { pad: air } : null; }
   // (out of the water, on what he climbed onto: the swim is behind him, and his way goes on from here)
-  const c = b.prog.cur, P = b.prog.pts, out = P[c]?.swim ? P.findIndex((q, i) => i > c && i < c + 8 && !q.swim && Math.abs(q.y - p.y) < 6 && Math.abs(q.x - p.x) < 60) : -1;
+  // (or he came out onto its floor further along than his way does: on that floor, all of the swim before it is done)
+  const c = b.prog.cur, P = b.prog.pts, here = b.sim.platforms.find((q) => q.id === b.e.standingOnId), last = b.prog.pins[g.pin] ?? P.length;
+  const out = P[c]?.swim ? P.findIndex((q, i) => i > c && i <= last && !q.swim && Math.abs(q.y - p.y) < 6 && ((i < c + 8 && Math.abs(q.x - p.x) < 60) || (i < c + 40 && !!here && q.x >= here.x && q.x <= here.x + here.width))) : -1;
   if (out > 0) b.prog.cur = out;
   // (a bucket: on as one comes level, still while it takes him up, off beside the ledge)
   const ride = ridePad(b, turn);
