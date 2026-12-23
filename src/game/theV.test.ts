@@ -19,7 +19,7 @@ import { DIRECT_LEVELS } from './direct/registry.ts';
 import { layDirect, type DirectLayout } from './direct/lay.ts';
 import { threadFixtureConfig, threadFixtureFor, threadFixtureLevel } from './threadFixtureStage.ts';
 import { V_AT, V_TOY, vRow, vToyLayout } from './direct/theVHarness.ts';
-import { hangOf, inMud, MUD_OFF, standFor, TOES, V, V_MOMENTS, type VRow } from './theV.ts';
+import { hangOf, inMud, MUD_OFF, pokeTimes, standFor, TOES, V, V_MOMENTS, type VRow } from './theV.ts';
 import { paintV, V_FRAMES, type VFrame } from './theVArt.ts';
 import { ROPE_FRAMES } from './heroRopeData.ts';
 import { ROPE_K } from './heroRope.ts';
@@ -211,11 +211,13 @@ test('under a marked root (clawRoot.ts): still, an inch short for as long as he 
       const c = at(mid, 784 - 138 - 38 - 2);
       assert.ok(until(c, 60, {}, () => c.p.grounded) >= 0);
       const q = piece(c).now[2];
-      until(c, 400, {}, () => q.phase === 'rings' && q.u > 0.72);
-      assert.ok(until(c, 40, { down: true }, () => c.p.invincibleTimer > 0) >= 0, `${s}: going round it as the spear comes, it has him`);
+      until(c, 400, {}, () => q.phase === 'rings' && q.since > pokeTimes(s === 'easy').rings - 0.3);
+      let turn = 1;
+      assert.ok(until(c, 40, { down: true }, () => { if (c.p.invincibleTimer <= 0) turn = c.p.clawTurn ?? 1; return c.p.invincibleTimer > 0; }) >= 0, `${s}: going round it as the spear comes, it has him`);
+      assert.ok(turn < 0.95, `${s}: while he goes round, not after (${turn.toFixed(2)})`);
     }, layout());
     // (a fruit he can knock in only from under it)
-    const fed = (up: number) => { const L = layout()(s), T = vRow(s), v = L.beats[2].theV![0]; L.beats[2].theV = [{ ...v, fruit: [{ x: T.hang[0] + 120, up }] }]; return () => layDirect(threadFixtureLevel(V_TOY), L, s); };
+    const fed = (up: number) => { const L = layout()(s), T = vRow(s), v = L.beats[2].theV![0]; L.beats[2].theV = [{ ...v, fruit: [{ x: (T.hang[0] + T.hang[1]) / 2, up }] }]; return () => layDirect(threadFixtureLevel(V_TOY), L, s); };
     assert.doesNotThrow(fed(90));
     assert.throws(fed(150), /hangs 150 px over the water: no root near it to knock it down from/);
     assert.throws(() => layDirect(threadFixtureLevel(V_TOY), layout(126)(s), s), /under the marked root at x \d+ his hands are 126 px over the water: 130 to 142 .* or 152 and more/);
@@ -253,6 +255,8 @@ test('feed him: he goes and eats as long as the row says, burps, and only then p
       run(r, 6, {});
       run(r, 3, { left: true });
       assert.equal(q.fruit[0].state, 'hang');
+      // (as one he has met before: the wait before the first poke of all would hide the rest after the burp)
+      (piece(r) as unknown as { noticed: boolean }).noticed = true;
       r.frame({ punch: true });
       assert.ok(until(r, 40, {}, () => q.fruit[0].state === 'in') >= 0, `${s}: knocked in`);
       assert.ok(until(r, 120, {}, () => q.mode === 'eat') >= 0, `${s}: he goes to it`);
@@ -302,7 +306,7 @@ test('he stopped when Pokey stopped: noticed once, before his first poke, with t
     const each = () => { n++; if (first < 0 && q.since >= 0) first = n; if (noticed < 0 && moments(r).includes(V_MOMENTS.stops)) noticed = n; };
     run(r, 34, { right: true }, each);
     run(r, 240, {}, each);
-    assert.ok(noticed > 0 && first > noticed && (first - noticed) / 30 >= V.after - 0.1, `noticed at ${noticed / 30} s, his first rings at ${first / 30} s`);
+    assert.ok(noticed > 0 && first > noticed && (first - noticed) / 30 >= 1.5, `noticed at ${noticed / 30} s, his first rings at ${first / 30} s`);
     const s = at(T.road2[0] + 100, LOW);
     run(s, 200, {});
     assert.ok(piece(s).now[1].since >= 0 || piece(s).now[1].t < 6, 'he pokes all the same');
