@@ -25,5 +25,5 @@ lookAlong: [{ at: 2620, floor: 640, path: [[3060, 580], [3470, 700]] }],
 - Once for each flag. Never as he is put back there. Never if all the points are in his picture already.
 - At most 2.6 s, there and back (the lead: it never keeps his hands from him for long): the last point about 900 px from the flag. Longer throws: put the
   flag nearer, or show less. He sees half a picture past the last point.
-- **Put the points where the wood is, not where the water is:** a phone held upright shows about 490 px across, so what stands over 245 px to the side of the line is not seen.
+- **Put the points where the wood is, not where the water is:** a phone held upright shows 440 px across, so what stands over 220 px to the side of the line is not seen.
 - **Never set:** a look at a flag where something could already be on its way to him that he should watch; a look where the way on is one screen away.
