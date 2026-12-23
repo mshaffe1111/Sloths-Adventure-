@@ -16,11 +16,14 @@ Sheets: `before-after-upright.jpg`, `before-after-sideways.jpg` (real stages in 
 | w7court-mid | 7-2, 7-5, 7-8 | a kneeling figure; a great open hand | a broken pillar; a boulder |
 
 ## Seen, NOT covered: yours to call
-1. `src/assets/w7slide/obstacles.webp`: a full Buddha head. `src/assets/w7slide/chamber.webp`: a Buddha-like bust, a bearded god's mask in a niche, a carved face and small shrines. **The game never draws either**, but `w7SlideArt.ts:27` takes the whole folder by a pattern, so both files may go out inside the app. Not checked in a build. Best: delete the two files, and the others in that folder nothing draws.
-2. `src/assets/props/dressnew-w7.webp`: a small stone man's head on a foot (no known holy figure), a little shrine with candles, a stone lantern of the Japanese garden kind, bells. I did not check where they are placed.
-3. The temples themselves in w7-far, w7dawn-far (and its sky), w7court-far: towers in the Khmer (Angkor) style. Buildings, no figures.
+1. `src/assets/w7slide/obstacles.webp`: a full Buddha head. `src/assets/w7slide/chamber.webp`: a Buddha-like bust, a bearded god's mask in a niche, a carved face and small shrines. **The game never draws either:** `w7SlideArt.ts` lines 29 to 34 load only flume-cave, flume-props, flume-pokey, chute-wall-roots, chute-ceiling and chute-end-light, and the statue he dodges there is the sloth. But line 27 takes the whole folder by a pattern, so both files may go out inside the app (not checked in a build). Lead: delete them. They are also named in `manifest.json` and `src/game/art/inventory/w7.json`.
+2. `src/assets/props/dressnew-w7.webp`: a small stone man's head (`w7IdolHead`) and a little shrine with candles (`w7Altar`). Lead: out, in `dressNewData.ts` and `dressNewLooks.ts`. The garden lantern (`w7StoneLantern`) stays.
+3. (Lead: they stay.) The temples themselves in w7-far, w7dawn-far (and its sky), w7court-far: towers in the Khmer (Angkor) style. Buildings, no figures.
 4. Carved patterns that could be read as figures by someone looking for them: the door panels in w7court-far, the pediment swirls in w7-far and w7dawn-mid, a mask-like panel at the left of w7-near, two very dark columns in w7dusk-far, the round ends of the fallen columns in w7dusk-near.
+
+## Worlds 1 to 6 (looked at only, nothing changed)
+All four layers of every backdrop set in the folder, 32 skies and 101 other strips. **One thing:** `w6dawn-mid`, the hut on the roots: the post beside it with its crossbar reads as a cross (`w6dawn-post.jpg`; in the strip x 1530 to 1620, y 455 to 700). Most likely painted as a boat post, and small. Take off the crossbar, or hang a net on it: minutes, by code. My re-crowned World 6 strip still has it.
+Not looked at: the props, gates and story pictures of Worlds 1 to 6.
 
 ## Looked at, nothing found
 Worlds 8, 9 and 10: all four layers of every set (one World 8 sky has a crescent moon: a moon, no sign). World 7's four skies (towers only), its kit, gates, ground, story plate and temple walls (sloth faces only). The Golem's lair has the Golem's own face.
-Not looked at: Worlds 1 to 6.

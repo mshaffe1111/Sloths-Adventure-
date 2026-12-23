@@ -9,8 +9,15 @@ BD = os.environ.get('BD', 'src/assets/backdrops/'); SS = 3
 
 def hx(s): return tuple(int(s[i:i + 2], 16) for i in (1, 3, 5))
 def mask(size, poly, soft=0):
-    m = Image.new('L', (size[0] * 2, size[1] * 2)); ImageDraw.Draw(m).polygon([(x * 2, y * 2) for x, y in poly], fill=255); m = m.resize(size, Image.LANCZOS)
-    return m.filter(ImageFilter.GaussianBlur(soft)) if soft else m
+    """a polygon with smooth edges (drawn at 4 times and shrunk)"""
+    xs, ys = [q[0] for q in poly], [q[1] for q in poly]; x0, y0, x1, y1 = int(min(xs)) - 2, int(min(ys)) - 2, int(max(xs)) + 3, int(max(ys)) + 3
+    s = Image.new('L', ((x1 - x0) * 4, (y1 - y0) * 4)); ImageDraw.Draw(s).polygon([((x - x0) * 4, (y - y0) * 4) for x, y in poly], fill=255); m = Image.new('L', size); m.paste(s.resize((x1 - x0, y1 - y0), Image.LANCZOS), (x0, y0)); return m.filter(ImageFilter.GaussianBlur(soft)) if soft else m
+def pen(im, pts, ink, w):
+    """an ink line with smooth edges, round at its ends"""
+    xs, ys = [q[0] for q in pts], [q[1] for q in pts]; x0, y0, x1, y1 = int(min(xs) - w) - 2, int(min(ys) - w) - 2, int(max(xs) + w) + 3, int(max(ys) + w) + 3
+    c = Image.new('RGBA', ((x1 - x0) * 4, (y1 - y0) * 4), hx(ink) + (0,)); d = ImageDraw.Draw(c); L = [((x - x0) * 4, (y - y0) * 4) for x, y in pts]; d.line(L, fill=hx(ink) + (255,), width=round(w * 4), joint='curve')
+    for x, y in (L[0], L[-1]): r = w * 2; d.ellipse((x - r, y - r, x + r, y + r), fill=hx(ink) + (255,))
+    l = Image.new('RGBA', im.size); l.paste(c.resize((x1 - x0, y1 - y0), Image.LANCZOS), (x0, y0)); im.alpha_composite(l); return im
 def wob(p, q, rnd, amp, n=None):
     """a hand-drawn line from p to q"""
     L = math.dist(p, q); n = n or max(2, int(L / 22)); nx, ny = -(q[1] - p[1]) / max(L, 1), (q[0] - p[0]) / max(L, 1); o = []

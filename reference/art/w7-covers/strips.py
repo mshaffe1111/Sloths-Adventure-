@@ -4,21 +4,22 @@ def dawnfar(im):
     src = im.copy(); ox = 200
     keep = [(ox + 508, 246), (ox + 512, 165), (ox + 545, 112), (ox + 620, 100), (ox + 690, 112), (ox + 738, 165), (ox + 752, 250), (ox + 782, 300), (ox + 792, 420), (ox + 797, 600), (ox + 803, 736), (ox + 538, 736), (ox + 522, 590), (ox + 512, 420)]
     stones(im, [(ox + 490, 90), (ox + 800, 90), (ox + 815, 745), (ox + 515, 745)], 6, ('#272b37', '#363843', '#282c38', '#333540'), seed=5, lw=5, inner=3.4, across=(1, 3), edge=False, keep=keep, moss=('#26352f', '#3a4f3f', [(2, .75, 18), (5, .25, 20)]))
-    d = ImageDraw.Draw(im); d.line(keep + keep[:1], fill=(9, 9, 14, 255), width=6, joint='curve')
+    pen(im, keep + keep[:1], '#09090e', 5.6)
     lay(im, piece(src, (ox + 780, 0, ox + 840, 150), dark=(45, 120), scale=2.6, bright=.32), ox + 560, 96, keep)
     return im
 def far(im):
     """w7-far: the great smiling face held in the tree's roots. The dawn set's own plain slab stands there now, in this strip's gray, gripped by roots"""
     src = im.copy(); ox = 330; d = dawnfar(Image.open(BD + 'w7dawn-far.webp').convert('RGBA'))
-    P = [(440, 130), (470, 95), (540, 66), (640, 60), (700, 83), (747, 118), (774, 212), (793, 258), (801, 390), (802, 600), (802, 734), (838, 744), (840, 812), (780, 822), (585, 826), (540, 800), (480, 740), (446, 650), (430, 540), (414, 360), (414, 250)]
+    P = [(440, 130), (470, 95), (540, 66), (640, 60), (700, 83), (747, 118), (774, 212), (793, 258), (801, 390), (802, 600), (802, 734), (806, 744), (807, 818), (780, 822), (585, 826), (540, 800), (480, 740), (446, 650), (430, 540), (414, 360), (414, 250)]
     s = piece(d, (600, 50, 1050, 885), poly=[(x + 200 - 600, y - 50) for x, y in P]); a = np.asarray(s, float); Y = a[..., :3] @ [.3, .59, .11]
     at = [4, 24, 44, 60, 100, 200]; C = ['#0a0d0d', '#262d2d', '#3c4545', '#4b5555', '#5b6665', '#6a7674']; g = np.stack([np.interp(Y, at, [hx(q)[c] for q in C]) for c in range(3)], -1)
     s = Image.fromarray(np.dstack([g, a[..., 3]]).astype('uint8')); s = s.resize((360, 640), Image.LANCZOS)
     q = lambda *a: [(ox + x, y) for x, y in a]
     # two more roots under its right side, so it is held up; the tree as it was painted stands in front of them
-    roots(im, [(q((612, 540), (604, 640), (586, 740), (606, 860)), (54, 58, 60, 66), '#1f2523'), (q((556, 540), (552, 640), (540, 740), (524, 850)), (60, 62, 58, 50), '#232927')], seed=4, lw=4.5)
-    lay(im, piece(src, (ox + 100, 596, ox + 700, 960), poly=[(0, 0), (411, 0), (420, 60), (428, 150), (470, 185), (520, 215), (545, 250), (560, 310), (600, 300), (600, 364), (0, 364)]), ox + 100, 596)
+    roots(im, [(q((604, 606), (600, 660), (588, 740), (606, 860)), (50, 54, 60, 66), '#1f2523'), (q((556, 540), (552, 640), (540, 740), (524, 850)), (60, 62, 58, 50), '#232927')], seed=4, lw=4.5)
+    lay(im, piece(src, (ox + 100, 596, ox + 700, 960), poly=[(0, 0), (411, 0), (420, 60), (428, 182), (446, 200), (470, 212), (520, 226), (545, 247), (560, 310), (600, 300), (600, 364), (0, 364)]), ox + 100, 596)
     lay(im, s, ox + 306, 44)
+    pen(im, [(961, 574), (962, 604), (961, 634)], '#0a0d0d', 4)
     lay(im, piece(src, (ox + 200, 440, ox + 360, 600), poly=[(0, 0), (112, 0), (126, 60), (150, 72), (138, 100), (118, 118), (128, 160), (0, 160)]), ox + 200, 440)  # (the palm in front of it)
     return im
 def near(im):
@@ -38,17 +39,18 @@ def ring(cx, cy, rx, ry, n=28): return [(cx + rx * math.cos(2 * math.pi * i / n)
 def mid(im):
     """w7-mid: a crouched figure in the small shrine's arch, an angry guardian's face over the temple door"""
     src = im.copy()
-    K = [(190, 972), (188, 930), (202, 895), (228, 874), (258, 868), (290, 874), (318, 896), (334, 930), (338, 972)]
-    stones(im, [(180, 862), (346, 862), (346, 980), (180, 980)], 3, tones(src, (190, 872, 338, 970)), seed=7, ink='#0b100f', lw=3, inner=2.2, across=(2, 3), edge=False, keep=K); ImageDraw.Draw(im).line(K + K[:1], fill=(11, 16, 15, 255), width=4, joint='curve')
-    C = ring(748, 672, 52, 53)
-    stones(im, [(690, 612), (806, 612), (806, 732), (690, 732)], 3, tones(src, (700, 624, 796, 722)), seed=5, ink='#0b100f', lw=2.4, inner=2, across=(2, 3), edge=False, keep=C, cracks=.4); ImageDraw.Draw(im).line(C + C[:2], fill=(16, 24, 22, 255), width=3, joint='curve')
+    K = [(183, 944), (187, 931), (201, 913), (211, 896), (215, 885), (226, 871), (241, 862), (262, 857.5), (284, 861), (303, 875), (315, 897), (330, 912), (342, 929), (350, 944)]
+    stones(im, [(176, 852), (356, 852), (356, 946), (176, 946)], 4, tones(src, (190, 872, 338, 940)), seed=7, ink='#0b100f', lw=3, inner=1.7, across=(2, 4), edge=False, keep=K); pen(im, spl(K), '#0b1211', 2)
+    A = [(687, 716), (690, 692), (699, 667), (711, 650), (727, 636), (746, 630.5), (766, 633), (784, 645), (796, 662), (805, 689), (811, 712), (813, 732)]
+    stones(im, [(680, 626), (818, 626), (818, 736), (680, 719)], 5, tones(src, (704, 640, 800, 715)), seed=5, ink='#0b100f', lw=2.4, inner=1.5, across=(2, 4), edge=False, keep=A, cracks=.3); pen(im, spl(A), '#101a18', 1.8); pen(im, [(684, 715.6), (750, 724), (816, 733)], '#0b1211', 2)
     return im
+def spl(P): return [tuple(q) for q in spline(P, 90)]
 def calm(p, k=.35):
     """the odd tints of the set a piece came from, drawn in to its new strip's one tint"""
     import cv2
     a = np.asarray(p); L = cv2.cvtColor(a[..., :3].astype(np.float32) / 255, cv2.COLOR_RGB2LAB); m = a[..., 3] > 200; c = L[m].mean(0)[1:]; L[..., 1:] = c + (L[..., 1:] - c) * k; return Image.fromarray(np.dstack([np.clip(cv2.cvtColor(L, cv2.COLOR_LAB2RGB), 0, 1) * 255, a[..., 3]]).astype('uint8'))
 def edge(im, pts, ink, lw=4, seed=4):
-    rnd = np.random.RandomState(seed); L = sum([wob(a, b, rnd, 1.6, max(2, int(math.dist(a, b) / 14))) for a, b in zip(pts, pts[1:])], []); ImageDraw.Draw(im).line(L, fill=hx(ink) + (255,), width=lw, joint='curve'); return im
+    rnd = np.random.RandomState(seed); L = sum([wob(a, b, rnd, 1.6, max(2, int(math.dist(a, b) / 14))) for a, b in zip(pts, pts[1:])], []); return pen(im, L, ink, lw * .8)
 def dawnmid(im):
     """w7dawn-mid: the robed holy statue at its left. The ruined wall beside it runs on there, its own paint mirrored, the stub broken lower"""
     src = im.copy(); im = rub(im, [(36, 1000), (38, 930), (44, 860), (60, 835), (92, 832), (122, 848), (128, 905), (136, 990), (142, 1024), (142, 1040), (36, 1040)], 1)
@@ -71,12 +73,14 @@ def duskmid(im):
     g = lambda x, y: (x0 + x * w / 356, y0 + (y - 1160) * h / 298)
     edge(im, [g(2, 1178), g(2, 1310), g(3, 1456)], '#0e1311', 3); edge(im, [g(2, 1456), g(330, 1456)], '#0e1311', 3)
     K = [(790, 674), (785, 630), (800, 588), (830, 560), (868, 548), (905, 560), (932, 592), (941, 640), (938, 674)]
-    stones(im, [(778, 540), (948, 540), (948, 682), (778, 682)], 3, tones(src, (790, 560, 938, 670)), seed=2, ink='#0a0d0e', lw=3, inner=2.4, across=(2, 3), edge=False, keep=K); ImageDraw.Draw(im).line(K + K[:1], fill=(10, 13, 14, 255), width=4, joint='curve'); return im
+    stones(im, [(778, 540), (948, 540), (948, 682), (778, 682)], 3, tones(src, (790, 560, 938, 670)), seed=2, ink='#0a0d0e', lw=3, inner=2.4, across=(2, 3), edge=False, keep=K); pen(im, spl(K) + K[:1], '#0a0d0e', 2.8); return im
 def courtmid(im):
     """w7court-mid: a kneeling figure and a great open hand on their plinths: a boulder of the dawn set and one of the dusk set, in this strip's light"""
     src = im.copy(); dm = Image.open(BD + 'w7dawn-mid.webp').convert('RGBA'); du = Image.open(BD + 'w7dusk-mid.webp').convert('RGBA')
-    P = [(1537, 975), (1532, 960), (1545, 915), (1534, 902), (1548, 868), (1566, 855), (1597, 845), (1612, 862), (1628, 885), (1683, 914), (1668, 942), (1655, 976)]
-    s = like(piece(du, (1528, 842, 1690, 977), poly=[(x - 1528, y - 842) for x, y in P]), src, (1480, 1080, 1600, 1160)); s = s.resize((168, 118), Image.LANCZOS); lay(im, s, 1456, 1046); edge(im, [(1462, 1162), (1588, 1163)], '#3a3a2e', 3)
+    lay(im, piece(src, (1594, 1062, 1628, 1096), flip=True), 1560, 1062)  # (the ledge behind it, where the fingers were)
+    P = [(1552, 976), (1545, 948), (1545, 915), (1534, 902), (1548, 868), (1566, 855), (1597, 845), (1612, 862), (1628, 885), (1683, 914), (1668, 942), (1655, 976)]
+    s = like(piece(du, (1528, 842, 1690, 977), poly=[(x - 1528, y - 842) for x, y in P]), src, (1480, 1080, 1600, 1160)); w, h = 180, 134; lay(im, s.resize((w, h), Image.LANCZOS), 1449, 1029); g = lambda x, y: (1449 + (x - 1528) * w / 162, 1029 + (y - 842) * h / 135)
+    edge(im, [g(x, y) for x, y in P], '#3a3a2e', 2.6); pen(im, [(1470, 1162), (1540, 1162.6), (1592, 1162)], '#3a3a2e', 2)
     P = [(1367, 962), (1385, 968), (1404, 972), (1420, 962), (1447, 950), (1448, 1060), (1456, 1072), (1456, 1096), (1364, 1096), (1364, 1072), (1370, 1060)]
     q = calm(like(piece(du, (1360, 946, 1460, 1098), poly=[(x - 1360, y - 946) for x, y in P]), src, (850, 1000, 940, 1150))); k = 1.3; lay(im, q.resize((130, 198), Image.LANCZOS), 822, 966)
     return edge(im, [(822 + (x - 1360) * k, 966 + (y - 946) * k) for x, y in P[:5]], '#3a3a2e', 3)
