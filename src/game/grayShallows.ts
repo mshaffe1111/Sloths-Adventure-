@@ -13,7 +13,7 @@ import { skyHourKey, thin } from './skyHours.ts';
 import type { GeneratedStage } from './stageGenerator.ts';
 
 /** `apart`: one place each so many px of open gray; `swell`: how long one grows, `gone`: its pop, `beat`: from one at a place to the next there (s); `shy`: this far from any rings (px) */
-export const GRAY_BUBBLE = { w: 34, h: 20, apart: 64, swell: 1.5, gone: 0.3, beat: 2.3, shy: 260 } as const;
+export const GRAY_BUBBLE = { w: 34, h: 20, apart: 64, swell: 2, gone: 0.3, beat: 2.6, shy: 260 } as const;
 
 /** a place one comes up at, again and again: over the floor at `floor`, in water `row` */
 export interface BubblePlace { x: number; row: number; floor: number }
@@ -55,11 +55,11 @@ export function bubbleAt(s: number): { size: number; pop: number } | null {
   const q = GRAY_BUBBLE;
   if (s < 0 || s >= q.swell + q.gone) return null;
   if (s >= q.swell) return { size: 1, pop: (s - q.swell) / q.gone };
-  // (it pushes up slowly, stands a moment and trembles)
+  // (it pushes up slowly, stands a while, and trembles before it goes)
   const u = s / q.swell;
-  return { size: u < 0.8 ? Math.sin((u / 0.8) * (Math.PI / 2)) : 1 + 0.03 * Math.sin(s * 46), pop: 0 };
+  return { size: u < 0.45 ? Math.sin((u / 0.45) * (Math.PI / 2)) : 1 + (u > 0.8 ? 0.03 * Math.sin(s * 46) : 0), pop: 0 };
 }
-/** when the one at a place came up last (s ago): each place at its own moment, so some are always there */
+/** when the one at a place came up last (s ago): each place at its own moment, so that of any two neighbours one always stands */
 export const sinceAt = (k: number, t: number): number => { const b = GRAY_BUBBLE.beat; return (((t + k * b * 0.618) % b) + b) % b; };
 
 const DENSITY = 2.5;

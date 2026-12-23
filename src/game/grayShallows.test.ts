@@ -34,10 +34,14 @@ test('none where rings warn, and none in a level with a herd: there bubbles mean
   assert.equal(bubblePlaces(water(gray, [limb], { neighbours: { rows: [], herds: [] } })).length, 0);
 });
 
-test('at every moment one is up in view of whoever stands before the water; each grows slowly, then pops, and is gone', () => {
+test('at every moment one stands in every gap, big enough to see, in view of whoever stands before the water; each grows slowly, then pops, and is gone', () => {
   const at = bubblePlaces(water(gray, [limb]));
-  // (an upright phone sees about 390 px: any stretch of it that wide over the limb)
-  for (let x = 0; x + 390 <= 800; x += 50) for (let t = 0; t < 12; t += 0.05) assert.ok(at.some((q, k) => q.x >= x && q.x <= x + 390 && bubbleAt(sinceAt(k, t)) !== null), `${x} at ${t.toFixed(2)} s`);
+  const stands = (k: number, t: number) => { const b = bubbleAt(sinceAt(k, t)); return !!b && !b.pop && b.size > 0.4; };
+  // (in every gap wide enough for two, one of them; and in any stretch as wide as an upright phone sees)
+  for (let t = 0; t < 30; t += 0.03) {
+    for (const [a, c] of [[0, 200], [340, 480], [620, 760]]) assert.ok(at.some((q, k) => q.x > a && q.x < c && stands(k, t)), `the gap at ${a}, ${t.toFixed(2)} s`);
+    for (let x = 0; x + 390 <= 760; x += 50) assert.ok(at.some((q, k) => q.x >= x && q.x <= x + 390 && stands(k, t)), `${x} at ${t.toFixed(2)} s`);
+  }
   assert.ok(bubbleAt(0.1)!.size < 0.2 && bubbleAt(GRAY_BUBBLE.swell - 0.1)!.size > 0.9);
   assert.ok(bubbleAt(GRAY_BUBBLE.swell + 0.1)!.pop > 0);
   assert.equal(bubbleAt(GRAY_BUBBLE.swell + GRAY_BUBBLE.gone), null);
