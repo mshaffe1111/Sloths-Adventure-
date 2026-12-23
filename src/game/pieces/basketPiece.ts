@@ -27,6 +27,8 @@ const HIDES = 74, STEPS = 60;
 export interface BasketInput { left: boolean; right: boolean; up: boolean; down: boolean; jumpPressed: boolean; jumpHeld: boolean; punchPressed: boolean; kickPressed: boolean; megaPunchPressed: boolean }
 /** come back, he has moved once he is this far from there (px), or has jumped */
 const MOVED = 10;
+/** an otter's face over his feet (px) */
+const FACE = 70;
 export interface BasketNow { row: number; home: { x: number; y: number }; x: number; y: number; /** just got out of: not to be stepped into till he is clear of it */ left: boolean; gone: boolean; /** fish on its lid, and how long the last has been falling onto it */ fish: number; fishT: number }
 export interface RowNow {
   row: LunchRow; t: LookTimes;
@@ -61,6 +63,9 @@ export class BasketPiece implements StagePiece {
   caught: { t: number; row: RowNow; who: number; x: number; y: number; was: BasketNow | null } | null = null;
   /** where he is put back, on this stretch: where he came onto it, or last got into a basket, sat through a look or got out, and in which one */
   back: { x: number; y: number; basket: BasketNow; row: RowNow } | null = null;
+  /** what the guide may point at (stagePiece.types.ts guideThings): the otter who speaks, or nobody */
+  readonly guideThings: Array<{ kind: 'otter'; x: number; y: number }> = [];
+  private readonly face = { kind: 'otter' as const, x: 0, y: 0 };
   /** where he came back, until he has moved from it */
   private still: number | null = null;
   private putBack = false;
@@ -154,8 +159,21 @@ export class BasketPiece implements StagePiece {
     this.moved = !p.grounded || Math.abs(p.vx) > STILL ? this.moved + dt : 0;
     if (this.still !== null && (Math.abs(p.x - this.still) > MOVED || p.vy < -60)) this.still = null;
     if (this.still === null) for (const r of this.rows) this.stepRow(r, dt, host);
+    this.speaks();
   }
 
+  /** the face of the otter who speaks (`story: 'Otter'`, speaker.ts): whose ears are up; his look over it is still he, till the next one's turn; the one on the
+   *  stump while he sits there. One at the most */
+  private speaks() {
+    this.guideThings.length = 0;
+    let at: { x: number; y: number } | null = null;
+    for (const r of this.rows) {
+      const o = r.row.otters[r.who];
+      if (o && this.px > r.row.x0 - COMES && this.px < r.row.x1 + LEAVES && (!at || r.phase !== 'free')) at = { x: o.x, y: feetOf(o, o.floor ?? r.row.floor) - FACE };
+    }
+    for (const q of this.sitters) if (q.phase === 'sit') at = { x: q.row.stump, y: q.top - FACE };
+    if (at) { this.face.x = at.x; this.face.y = at.y; this.guideThings.push(this.face); }
+  }
   private stepIn(host: PieceHost) {
     const p = host.player;
     if (p.climbing || p.isVineSwinging || p.hanging || p.swim) return;

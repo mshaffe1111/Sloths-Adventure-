@@ -356,6 +356,27 @@ test('a lid that has broken stays broken for him who falls in just past it (gray
   }
 });
 
+test('whose line it is (story Otter): nobody before the first ears; then the one whose ears are up, and he still after his look; one face, on him; the sitter on his stump', () => {
+  setDifficulty('normal');
+  onToy(LUNCH_TOY, () => {
+    const T = basketRow('normal'), r = worn(LUNCH_TOY, T.b.basket), k = piece(r), n = k.rows[1], saw = new Set<number>();
+    assert.equal(k.guideThings.length, 0);
+    run(r, 14, {}, () => {
+      if (n.who < 0) return void assert.equal(k.guideThings.length, 0);
+      const o = n.row.otters[n.who], [f] = k.guideThings; saw.add(n.who);
+      assert.ok(k.guideThings.length === 1 && f.kind === 'otter' && f.x === o.x && f.y < feetOf(o, o.floor ?? n.row.floor) - 40);
+    });
+    assert.ok(saw.size > 1, 'by turns');
+    put(r, T.b.x1 + 700, T.c.low); run(r, 0.5);
+    assert.equal(k.guideThings.length, 0, 'far on, nobody of theirs speaks');
+  });
+  onToy(QUEUE_TOY, () => {
+    const T = queueRow('normal'), r = new RealPlay(QUEUE_TOY, 1), k = piece(r); r.safe = false; put(r, T.roots[0].x1 - 60, 770);
+    let sat = 0; run(r, 8, {}, () => { const on = k.sitters[0].phase === 'sit'; assert.equal(k.guideThings.length, on ? 1 : 0); if (on) sat++; });
+    assert.ok(sat > 10);
+  });
+});
+
 test('the otter who sits: rings first, up and onto the stump, once; he hurts nobody, and goes at once if somebody lands beside him', () => {
   for (const s of BOTH) {
     setDifficulty(s);
