@@ -1,0 +1,12 @@
+mash Normal 1 lost 38s hp 26 hurt 15 {"hammerSmash":4,"fistSlam":5,"rockfall":4,"eyeBeam":2} open 8 {"hammerSmash":4,"fistSlam":3,"rockfall":2,"eyeBeam":1} lives 0
+mash Normal 2 lost 46s hp 15 hurt 15 {"hammerSmash":4,"fistSlam":5,"rockfall":2,"eyeBeam":4} open 11 {"hammerSmash":4,"fistSlam":4,"rockfall":1,"eyeBeam":3} lives 0
+mash Normal 3 lost 44s hp 16 hurt 15 {"fistSlam":2,"rockfall":5,"hammerSmash":1,"hammerSpin":5,"eyeBeam":2} open 11 {"fistSlam":2,"rockfall":4,"hammerSmash":2,"hammerSpin":3,"eyeBeam":1} lives 0
+mash Easy 1 lost 38s hp 13 hurt 15 {"hammerSmash":5,"fistSlam":4,"eyeBeam":4,"rockfall":2} open 8 {"hammerSmash":3,"fistSlam":2,"eyeBeam":2,"rockfall":2} lives 0
+mash Easy 2 lost 37s hp 12 hurt 15 {"hammerSmash":1,"fistSlam":4,"rockfall":2,"hazard:drop":1,"eyeBeam":5,"hammerSpin":2} open 8 {"hammerSmash":1,"fistSlam":2,"rockfall":2,"eyeBeam":3,"hammerSpin":1} lives 0
+mash Easy 3 lost 38s hp 15 hurt 15 {"fistSlam":3,"rockfall":4,"hammerSmash":5,"eyeBeam":2,"hammerSpin":1} open 8 {"fistSlam":2,"rockfall":2,"hammerSmash":3,"eyeBeam":1,"hammerSpin":1} lives 0
+read Normal 1 lost 180s hp 20 hurt 16 {"hammerSmash":10,"eyeBeam":6} open 46 {"rockfall":25,"hammerSmash":10,"fistSlam":4,"eyeBeam":6,"hammerSpin":2} lives 0
+read Normal 2 lost 129s hp 20 hurt 16 {"hammerSmash":7,"eyeBeam":6,"hammerSpin":1,"fistSlam":2} open 32 {"rockfall":13,"fistSlam":5,"hammerSmash":7,"eyeBeam":6,"hammerSpin":2} lives 0
+read Normal 3 lost 156s hp 21 hurt 16 {"hammerSmash":6,"fistSlam":2,"rockfall":1,"eyeBeam":7} open 40 {"rockfall":22,"hammerSmash":6,"fistSlam":5,"eyeBeam":7,"hammerSpin":1} lives 0
+read Easy 1 lost 166s hp 20 hurt 16 {"hammerSmash":10,"eyeBeam":5,"hammerSpin":1} open 39 {"rockfall":20,"hammerSmash":10,"fistSlam":3,"eyeBeam":5,"hammerSpin":2} lives 0
+read Easy 2 lost 152s hp 9 hurt 16 {"hammerSmash":5,"eyeBeam":5,"hammerSpin":2,"crystalRift":2,"quake":2} open 37 {"rockfall":16,"fistSlam":2,"hammerSmash":5,"hammerSpin":6,"eyeBeam":5,"crystalRift":2,"quake":2} lives 0
+read Easy 3 lost 111s hp 9 hurt 16 {"hammerSmash":5,"fistSlam":2,"eyeBeam":6,"hammerSpin":2,"crystalRift":1} open 25 {"rockfall":8,"hammerSmash":5,"fistSlam":3,"eyeBeam":6,"hammerSpin":3,"crystalRift":1} lives 0

@@ -227,7 +227,8 @@ CHECKED (`python3 dig_check.py 1500`), random digs of 10 to 70 squares, from nea
 | floors, walls, round their corners | 363 of 1,500 |
 | **and under roofs: the rule** | **0 of 1,500** |
 
-**So the roof is the piece to build.** Without the creep under a roof he dug, one dig in four traps him. World 6's claw (roll under, go round, creep) is the nearest thing we have: ask ENG-STEPFOOT whether it can hold
+**So the roof is the piece to build.** Without the creep under a roof he dug, one dig in four traps him; with the sill (rule 6) it is 646 of 1,500, because the outer wall is no longer a ladder home. With roofs it is 0 either way.
+Nearly all of them are "can't get back to the carving", not "can't get to the door" (359 and 4 of the 363). BUILT and CHECKED on the real engine by ENG-W6LIGHTS, toy 7-82: 2,400 digs, none stuck (reported to me, not seen). World 6's claw (roll under, go round, creep) is the nearest thing we have: ask ENG-STEPFOOT whether it can hold
 a side it is given instead of a marked root. The model counts no jumps, so it is harder on him than the game. Two planted faults go red: a cave he can only walk in, and a dig in two pieces.
 
 **What greed costs: I had it wrong, and the model caught it.** `w7-old.md` said a greedy digger gets a hard run and a neat one a stroll. He doesn't. He can hold whatever he dug, so his own
