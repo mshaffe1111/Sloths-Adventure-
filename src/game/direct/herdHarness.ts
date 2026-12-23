@@ -10,7 +10,7 @@
  */
 import type { DirectLayout, Floor, Setting } from './lay.ts';
 import type { OpenWaterRow } from '../openWater.ts';
-import { BREATHES, HERD_YAWNED, herdPlan, LIFTED, WHO, YAWNED, type HerdRow, type NeighbourRow } from '../neighbours.ts';
+import { BREATHES, HERD_NEAR, HERD_YAWNED, herdPlan, LIFTED, onto, WHO, YAWNED, type HerdRow, type NeighbourRow } from '../neighbours.ts';
 
 export const NEIGHBOURS_TOY = '6-75', HERD_TOY = '6-76';
 /** STAND-INS (the words are the lead's) */
@@ -63,17 +63,17 @@ export function neighboursToyLayout(setting: Setting): DirectLayout {
       {
         name: 'A the manatee and the turtles', x0: 0, x1: T.b0, floors: [ground(0, 760), ground(760, T.a.x1, BED), ground(T.a.x1, T.b0)], flags: [{ x: 400, floor: LAND }],
         water: [clear(760, T.a.x1)], neighbours: T.a.rows,
-        says: [{ x: 520, text: HERD_WORDS.first, teach: true, passX: T.a.rows[0].x + 20 }, { x: 600, text: HERD_WORDS.yawned, story: 'Dot', on: YAWNED, passX: T.a.x1 + 200 }, { x: T.a.rows[0].x, text: HERD_WORDS.turtle, teach: true, passX: T.a.x1 }],
+        says: [{ x: 520, text: HERD_WORDS.first, teach: true, unless: onto('manatee'), passX: T.a.rows[0].x + 20 }, { x: 600, text: HERD_WORDS.yawned, story: 'Dot', on: YAWNED, passX: T.a.x1 + 200 }, { x: T.a.rows[0].x, text: HERD_WORDS.turtle, teach: true, unless: onto('turtle'), passX: T.a.x1 }],
       },
       {
         name: 'B the heron', x0: T.b0, x1: T.c0, floors: [ground(T.b0, T.b0), ground(T.b0, T.bx, BED), ground(T.bx, T.step), ground(T.step, T.ledge, T.high), ground(T.ledge, T.c0)].filter((f) => f.x1 > f.x0), flags: [{ x: T.b0 - 200, floor: LAND }],
         water: [clear(T.b0, T.bx)], neighbours: T.b.rows,
-        says: [{ x: T.b0 - 230, text: HERD_WORDS.heron, teach: true, passX: T.step }],
+        says: [{ x: T.b0 - 230, text: HERD_WORDS.heron, teach: true, unless: onto('heron'), passX: T.step }],
       },
       {
         name: 'C the caimans', x0: T.c0, x1: T.d0, floors: [ground(T.c0, T.c.x1, BED), ground(T.c.x1, T.d0)], flags: [{ x: T.c0 - 240, floor: LAND }],
         water: [clear(T.c0, T.c.x1)], neighbours: T.c.rows,
-        says: [{ x: T.c0 - 200, text: HERD_WORDS.caiman, teach: true, passX: T.c.x1 }],
+        says: [{ x: T.c0 - 200, text: HERD_WORDS.caiman, teach: true, unless: onto('caiman'), passX: T.c.x1 }],
       },
       {
         name: 'D all four, over gray', x0: T.d0, x1: T.width, floors: [ground(T.end, T.end + 380, T.high), ground(T.end + 380, T.width)], flags: [{ x: T.d0 - 220, floor: LAND }],
@@ -102,17 +102,17 @@ export function herdToyLayout(setting: Setting): DirectLayout {
       {
         name: 'A the ride', x0: 0, x1: T.a1, floors: [ground(0, T.a0), ground(T.a0, T.a1, BED)], flags: [{ x: 400, floor: LAND }],
         water: [clear(T.a0, T.a1)], neighbours: [T.ride],
-        says: [{ x: 520, text: HERD_WORDS.ride, teach: true, passX: T.a1 }],
+        says: [{ x: 520, text: HERD_WORDS.ride, teach: true, unless: onto('ride'), passX: T.a1 }],
       },
       {
         name: 'B the arch', x0: T.a1, x1: T.h0 - 260, floors: [ground(T.a1, T.l0), ground(T.l0, T.lp.x1, BED), ground(T.lp.x1, T.h0)], flags: [{ x: T.a1 + 180, floor: LAND }],
         water: [clear(T.l0, T.lp.x1)], herds: [T.learn],
-        says: [{ x: T.l0 - 160, text: HERD_WORDS.arch, teach: true, passX: T.lp.arches[0].x1 }],
+        says: [{ x: T.l0 - 160, text: HERD_WORDS.arch, teach: true, unless: onto('arch'), passX: T.lp.arches[0].x1 }],
       },
       {
         name: 'C the herd', x0: T.h0 - 260, x1: T.width, floors: [ground(T.plan.x1, T.plan.x1 + 620, HIGH), ground(T.plan.x1 + 620, T.width)], flags: [{ x: T.h0 - 220, floor: LAND }],
         water: [{ kind: 'gray', x0: T.h0, x1: T.plan.x1, y: TOP, bed: BED }], herds: [T.herd],
-        says: [{ x: T.h0 - 200, text: HERD_WORDS.run, teach: true, warn: true, passX: T.h0 + 200 }, { x: T.h0, text: HERD_WORDS.breath, warn: true, on: BREATHES, unless: LIFTED }, { x: T.h0, text: HERD_WORDS.over, story: 'Dot', on: HERD_YAWNED }],
+        says: [{ x: T.h0 - 400, text: HERD_WORDS.run, warn: true, on: HERD_NEAR, passX: T.h0 + 200 }, { x: T.h0, text: HERD_WORDS.breath, warn: true, on: BREATHES, unless: LIFTED }, { x: T.h0, text: HERD_WORDS.over, story: 'Dot', on: HERD_YAWNED }],
       },
     ],
   };

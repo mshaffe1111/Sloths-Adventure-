@@ -15,7 +15,7 @@ import { DIRECT_LEVELS } from './direct/registry.ts';
 import { layDirect, type DirectLayout } from './direct/lay.ts';
 import { threadFixtureConfig, threadFixtureFor, threadFixtureLevel } from './threadFixtureStage.ts';
 import { HERD_TOY, herdRow, herdToyLayout, NEIGHBOURS_TOY, neighboursRow, neighboursToyLayout } from './direct/herdHarness.ts';
-import { ARCH_UP, archSpare, BREATH, breathAt, BREATHES, HERD, HERD_OVER, HERD_RUNS, HERON, herdPlan, HOLD, newBack, shiverOf, TWO_BACKS, WAIT_MOST, warnOf, WHO, YAWN, YAWNED, type HerdRow, type NeighbourRow, type Who } from './neighbours.ts';
+import { ARCH_UP, archSpare, BREATH, breathAt, BREATHES, COMING, onto as onto_, HERD, HERD_NEAR, HERD_OVER, HERD_RUNS, HERON, herdPlan, HOLD, newBack, shiverOf, TWO_BACKS, WAIT_MOST, warnOf, WHO, YAWN, YAWNED, type HerdRow, type NeighbourRow, type Who } from './neighbours.ts';
 import { drawArch, drawBreath, drawNeighbour, neighbourWaterline, type NeighbourLook } from './neighboursArt.ts';
 import { NEIGHBOUR_FRAMES } from './neighboursAtlasData.ts';
 import type { HerdRun, Neighbour, NeighboursPiece } from './pieces/neighboursPiece.ts';
@@ -339,8 +339,26 @@ test('the yawn: he stands still, he yawns, and it goes along them left to right,
     let c = 0;
     run(r, 10, {}, () => { c++; h.bye.forEach((b, i) => { if (Number.isNaN(at[i]) && b.yawn >= 0) at[i] = c; }); });
     const calf = h.bye.findIndex((b) => b.who === 'calf'), five = at.filter((_, i) => i !== calf);
-    assert.ok(five.length === 5 && five.every((t, i) => !i || t > five[i - 1]) && at[calf] > five[4] + YAWN.lasts * 30, `five, left to right, and the calf: ${at.join(', ')}`);
+    assert.ok(five.length === 5 && five.every((t, i) => !i || t > five[i - 1]), `five, left to right: ${at.join(', ')}`);
+    // (the lead, 12-23: the first a second after he lands, all five inside about five; then a beat of nothing, and the calf)
+    assert.ok(five[0] >= 27 && five[0] <= 36 && five[4] + YAWN.lasts * 30 <= 150 && at[calf] - five[4] > 2.5 * (five[4] - five[3]) && at[calf] + YAWN.lasts * 30 <= 186, `when: ${at.map((t) => (t / 30).toFixed(1)).join(', ')} s`);
   });
+});
+
+test('they are heard before he steps on: the water trembles and the birds go up as he nears the bank; the far herd strolls when his does and stands when he hangs', () => {
+  each(HERD_TOY, (s) => {
+    const T = herdRow(s), r = fresh(HERD_TOY), h = herdOf(r);
+    put(r, T.h0 - COMING.near - 60, 766); run(r, 0.5);
+    assert.ok(Number.isNaN(h.coming) && Number.isNaN(h.birds) && !moments(r).includes(HERD_NEAR), 'not from afar');
+    run(r, 2, { right: true }, () => h.coming >= 0);
+    assert.ok(moments(r).includes(HERD_NEAR) && !h.started && h.birds >= 0 && r.p.x < T.h0 - 200, `${s}: near, and nobody ridden yet`);
+    let strolled = 0, hung = 0;
+    const go = pilot(r, h, 0.3);
+    let was = h.roam;
+    run(r, 60, go, () => { const d = h.roam - was; was = h.roam; if (h.passing) { hung++; assert.equal(d, 0, 'he hangs: they stand'); } else if (h.v > 20 && h.started) { strolled++; assert.ok(d > 0); } return h.over; });
+    assert.ok(strolled > 100 && hung > 20 && moments(r).includes(onto_('manatee')) && moments(r).includes(onto_('arch')) && moments(r).includes(onto_('calf')), 'what he has done is told, for the teaching lines');
+  });
+  each(NEIGHBOURS_TOY, () => { const r = fresh(NEIGHBOURS_TOY); assert.ok(!moments(r).includes(onto_('turtle'))); onto(r, of(r, 'turtle')); assert.ok(moments(r).includes(onto_('turtle')) && !moments(r).includes(onto_('heron'))); });
 });
 
 test('another piece may call one: it swims there, does what it is told, and goes back to its own row', () => {

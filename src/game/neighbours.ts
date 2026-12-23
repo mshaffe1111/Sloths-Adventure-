@@ -57,7 +57,12 @@ export const NEAR = 640, GONE = 1200;
  * the herd: the gap between two backs (Normal, Easy), how long each holds him, how fast the line strolls and gets there once he is on its last
  * back; how many are up ahead of him; how long after he has left one it goes under; how far off the ones that go by under an arch come up, how fast
  */
-export const HERD = { gap: 84, easyGap: 66, hold: 4, stroll: 55, brisk: 200, last: 2.2, acc: 260, ahead: 2, left: 0.8, from: 480, pass: 240, arch: 130, leave: 1.6, gapLeast: 50, gapMost: 104 } as const;
+export const HERD = { gap: 84, easyGap: 66, hold: 4, stroll: 55, brisk: 200, last: 2.2, acc: 260, ahead: 2, left: 0.8, from: 480, pass: 240, arch: 130, gapLeast: 50, gapMost: 104 } as const;
+/**
+ * he comes this near the bank (px) and they are heard: the water trembles, a beat every `beat` s (the first `thuds` of them shake the view), birds go up,
+ * and far behind the line he rides there are more of them, `far` small pale backs, that stroll as it strolls (`deep`: how much of his way they go by)
+ */
+export const COMING = { near: 360, gone: 760, beat: 0.8, thuds: 4, birds: 8, fly: 2.6, far: 10, deep: 0.4, roam: 0.7 } as const;
 /** the water's top to the root he hangs from (px): a hop off a back puts his hands on it, and whoever goes by under him never touches his feet */
 export const ARCH_UP = WHO.manatee.up + ROPE_RISE;
 /** him on one back and the next one with him fit an upright phone: this wide (px) */
@@ -71,8 +76,11 @@ export const WAIT_MOST = 5;
 
 /** standing still this long he yawns (s), then the first of them, then each next to its right, then, late, the calf; how long one is; how far off (px) */
 export const YAWN = { still: 1.5, first: 0.9, next: 0.45, late: 0.9, lasts: 1.7, far: 560, again: 7 } as const;
-/** the moments a line may wait on (direct/lay.ts Say.on): the row has yawned; she begins the great breath, and it has lifted him; the herd sets off; he is over it; and they have all yawned at him */
-export const YAWNED = 'neighbours:yawned', BREATHES = 'neighbours:breathes', LIFTED = 'neighbours:lifted', HERD_RUNS = 'herd:runs', HERD_OVER = 'herd:over', HERD_YAWNED = 'herd:yawned';
+/** the moments a line may wait on (direct/lay.ts Say.on): the row has yawned; she begins the great breath, and it has lifted him; he comes near the herd's bank and the water trembles; the herd sets off; he is over it; and they have all yawned at him */
+export const YAWNED = 'neighbours:yawned', BREATHES = 'neighbours:breathes', LIFTED = 'neighbours:lifted', HERD_NEAR = 'herd:near', HERD_RUNS = 'herd:runs', HERD_OVER = 'herd:over', HERD_YAWNED = 'herd:yawned';
+
+/** he stands on one (its kind), is carried by a ride, hangs from an arch: a teaching line's `unless`, so it goes as he does it */
+export const onto = (who: Who | 'ride' | 'arch'): string => `on:${who}`;
 
 export interface NeighbourRow {
   who: Who;
@@ -115,7 +123,7 @@ export interface Goodbye {
   /** how much bigger than life they are drawn: they have come close */
   big?: number;
 }
-export const BYE = { big: 1.5, apart: 84, bank: 74, least: 0.8, most: 2.2 } as const;
+export const BYE = { big: 1.5, apart: 76, bank: 58, first: 1, late: 1.3, least: 0.8, most: 2.2 } as const;
 /** a row's goodbye, all of it said; null: nobody comes */
 export function goodbyeOf(h: HerdRow, x1: number): Required<Goodbye> | null {
   if (!h.goodbye) return null;
@@ -402,7 +410,16 @@ export function neighbourView<S extends { neighbours?: Neighbours; platforms: Pl
 // ───────────── laying them (direct/lay.ts)
 interface Rows { neighbours?: readonly NeighbourRow[]; herds?: readonly HerdRow[] }
 /** the moments a level's lines may wait on, where it lays any of them */
-export const neighbourMoments = (beats: readonly Rows[]): string[] => [...(beats.some((b) => b.neighbours?.length) ? [YAWNED] : []), ...(beats.some((b) => b.neighbours?.some((r) => r.breath !== undefined) || b.herds?.some((h) => h.breath !== undefined)) ? [BREATHES, LIFTED] : []), ...(beats.some((b) => b.herds?.length) ? [HERD_RUNS, HERD_OVER] : []), ...(beats.some((b) => b.herds?.some((h) => h.goodbye)) ? [HERD_YAWNED] : [])];
+export const neighbourMoments = (beats: readonly Rows[]): string[] => {
+  const rows = beats.flatMap((b) => b.neighbours ?? []), herds = beats.flatMap((b) => b.herds ?? []), out: string[] = [];
+  if (rows.length) out.push(YAWNED);
+  if ([...rows, ...herds].some((r) => r.breath !== undefined)) out.push(BREATHES, LIFTED);
+  if (herds.length) out.push(HERD_NEAR, HERD_RUNS, HERD_OVER);
+  if (herds.some((h) => h.goodbye)) out.push(HERD_YAWNED);
+  if (rows.some((r) => r.ride)) out.push(onto('ride'));
+  if (herds.some((h) => h.lines.length > 1)) out.push(onto('arch'));
+  return [...out, ...[...new Set([...rows.map((r) => r.who), ...herds.flatMap((h) => h.lines.flatMap((l) => l.backs))])].map(onto)];
+};
 /**
  * every row's backs as floors of their own (a piece's, art 'kit': never the ground he is put back on, fallPrice.ts), and each arch as a root to hang
  * from; null where a level lays none. A bad row throws, in words

@@ -7,7 +7,7 @@
  */
 import { trackAtlas } from './atlasLoader.ts';
 import { NEIGHBOUR_FRAMES, type NeighbourFrame } from './neighboursAtlasData.ts';
-import { BREATH, YAWN, type Back, type BreathPhase, type Who } from './neighbours.ts';
+import { BREATH, COMING, YAWN, type Back, type BreathPhase, type Who } from './neighbours.ts';
 
 export const NEIGHBOURS_URL = new URL('../assets/w6/neighbours.webp', import.meta.url).href;
 let img: HTMLImageElement | null = null, ok = false;
@@ -61,9 +61,9 @@ const yawnOf = (b: Back): 0 | 1 | 2 => { const u = b.yawn / YAWN.lasts; return !
 const shut = (b: Back, L: NeighbourLook, t: number): boolean => L.shiver > 0 || b.phase === 'sink' || (t * 0.9 + b.rest * 1.7 + b.w * 0.37 + b.x * 0.0001) % 4.3 < 0.16;
 
 export function drawNeighbour(ctx: CanvasRenderingContext2D, b: Back, L: NeighbourLook, t: number): void {
-  const ph = b.w * 0.7 + b.rest, breath = Math.sin(t * 1.5 + ph), y = b.y - b.up, cut = L.gray ? b.y + 1.5 : NaN;
+  const ph = b.w * 0.7 + b.rest, breath = Math.sin(t * 1.5 + ph), y = b.y - b.up + (L.shiver > 0 && !L.peek ? Math.sin(t * 47) * 1.1 : 0), cut = L.gray ? b.y + 1.5 : NaN;
   // (the shiver: quick, small, side to side; and a stroll's slow roll)
-  const x = b.x + (L.shiver > 0 ? Math.sin(t * 58) * (0.8 + 1.8 * L.shiver) : 0), sy = 1 + 0.018 * breath, yawn = yawnOf(b);
+  const x = b.x + (L.shiver > 0 ? Math.sin(t * 58) * (1.8 + 2 * L.shiver) : 0), sy = 1 + 0.018 * breath, yawn = yawnOf(b);
   // (only its head is up: they have come to look)
   if (L.peek) { if (b.who !== 'heron' && b.who !== 'caiman') put(ctx, `${b.who}-peek${yawn === 2 ? '-wide' : ''}`, b.x, b.y - b.up * L.big + 1.6 * breath, b.face, b.y + 1.5, L.big, L.big); return; }
   if (b.who === 'heron') { heron(ctx, b, L, t, cut, yawn > 0); return; }
@@ -97,6 +97,53 @@ export function drawBreath(ctx: CanvasRenderingContext2D, b: Back, high: number,
       const z = 0.6 + 0.9 * q;
       put(ctx, 'puff', at + (s - 0.5) * (b.w / 2 + BREATH.front + BREATH.back) * wide + Math.sin(t * 5 + k) * 4, b.y - 26 - up, 1, NaN, z, z);
     }
+  }
+  ctx.globalAlpha = g;
+}
+
+/** the far edge of the water stands this high over its near line (px), over the backs he rides: a thin mist lies along it, and the far herd goes by in it */
+const FAR_UP = 32, MIST_END = 80;
+/** the far herd: small, pale, no line round them, half in the mist; they go by slower than he does (COMING.deep), and never look like a step */
+export function drawFar(ctx: CanvasRenderingContext2D, x0: number, x1: number, y: number, view0: number, view1: number, roam: number, there: number, t: number): void {
+  const g = ctx.globalAlpha, mid = (view0 + view1) / 2, im = sheet(), m = NEIGHBOUR_FRAMES.mist, a = Math.max(x0, view0), b = Math.min(x1, view1);
+  if (!im || b <= a) return;
+  ctx.globalAlpha = g * there;
+  for (let i = 0; i < COMING.far; i++) {
+    const at = x0 + 60 + ((i + 0.34 * ((i * 7) % 3)) * (x1 - x0)) / COMING.far + roam, x = mid + (at - mid) * COMING.deep;
+    if (x < a + 42 || x > b - 42) continue;
+    put(ctx, i % 5 === 3 ? 'far-calf' : i % 3 === 1 ? 'far-turtle' : 'far-manatee', x, y - FAR_UP + 4 + 1.2 * Math.sin(t * 1.1 + i * 2), 1, NaN);
+  }
+  // (its two ends melt away; between them one stretched stamp)
+  const k = m.w / m.gw, l = a > x0 ? a : x0 + MIST_END, r = b < x1 ? b : x1 - MIST_END, top = y - FAR_UP - 12, h = FAR_UP + 13;
+  if (l > a) ctx.drawImage(im, m.x, m.y, MIST_END * k, m.h, x0, top, MIST_END, h);
+  if (r > l) ctx.drawImage(im, m.x + (MIST_END + 2) * k, m.y, 12 * k, m.h, l, top, r - l, h);
+  if (r < b) { ctx.save(); ctx.scale(-1, 1); ctx.drawImage(im, m.x, m.y, MIST_END * k, m.h, -x1, top, MIST_END, h); ctx.restore(); }
+  ctx.globalAlpha = g;
+}
+/** the water trembles: on every beat small rings jump all over it at once, and are gone; quieter once they run. Never one alone, and never where a head
+ *  comes up: one ring by itself, wide and staying, is somebody else's (ringsUp.ts) */
+export function drawTremble(ctx: CanvasRenderingContext2D, x0: number, x1: number, y: number, t: number, quiet: boolean): void {
+  const u = (t % COMING.beat) / COMING.beat, a = Math.min(1, t * 3) * (quiet ? 0.35 : 1) * Math.min(1, (1 - u) * 1.6), g = ctx.globalAlpha;
+  if (a <= 0) return;
+  for (let k = Math.ceil(x0 / 25); k * 25 < x1 - 20; k++) {
+    // (nearer to him they are lower on the glass, and bigger)
+    const j = ((k * 37) % 23) - 11, near = ((k * 29) % 11) / 10, x = k * 25 + j;
+    if (x < x0 + 22 + 60 * near) continue;
+    ctx.globalAlpha = g * a * (0.95 - 0.45 * near);
+    const z = (0.45 + 0.55 * u) * (0.8 + 0.7 * near);
+    put(ctx, 'tremble', x, y + 5 + 118 * near - 3 * Math.sin(u * Math.PI), 1, NaN, z, z);
+  }
+  ctx.globalAlpha = g;
+}
+/** white birds that sat along the water go up, all at once, over his head and away */
+export function drawBirds(ctx: CanvasRenderingContext2D, x: number, y: number, t: number): void {
+  const g = ctx.globalAlpha;
+  for (let k = 0; k < COMING.birds; k++) {
+    const s = t - ((k * 5) % 8) * 0.07;
+    if (s < 0) continue;
+    const far = 0.75 + 0.1 * ((k * 3) % 5), px = x + 50 + ((k * 61) % 300) - s * (110 + 14 * ((k * 5) % 7)), py = y - 34 - ((k * 23) % 50) - s * (150 + 60 * s) * far;
+    ctx.globalAlpha = g * Math.min(1, s * 8) * Math.min(1, (COMING.fly - t) * 2);
+    put(ctx, (t * 7 + k * 0.4) % 1 < 0.5 ? 'bird-up' : 'bird-down', px, py, -1, NaN, far, far);
   }
   ctx.globalAlpha = g;
 }
@@ -149,9 +196,9 @@ export function neighbourWaterline(ctx: CanvasRenderingContext2D, b: Back, L: Ne
     const nose = b.x + f * (w + (b.who === 'caiman' ? 58 : b.who === 'turtle' ? 8 : b.who === 'calf' ? 34 : 52));
     for (let k = 0; k < 6; k++) {
       const u = (t * 1.7 + k * 0.173) % 1;
-      ctx.globalAlpha = g * Math.min(1, (1 - u) * 1.8) * Math.min(1, 0.6 + L.shiver);
-      const s = (0.8 + 0.36 * ((k * 7) % 4)) * (0.6 + 0.6 * u), x = nose + ((k * 13) % 40) - 20 + Math.sin(u * 7 + k) * 3;
-      put(ctx, 'bubble', x, b.y - 6 - 46 * u, 1, NaN, s, s);
+      ctx.globalAlpha = g * Math.min(1, (1 - u) * 2.6);
+      const s = (0.9 + 0.3 * ((k * 7) % 4)) * (0.6 + 0.6 * u), x = nose + f * 8 + ((k * 13) % 44) - 22 + Math.sin(u * 7 + k) * 3;
+      put(ctx, 'bubble', x, b.y - 6 - 62 * u, 1, NaN, s, s);
     }
   }
   ctx.globalAlpha = g;
