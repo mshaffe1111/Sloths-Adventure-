@@ -195,6 +195,8 @@ export function build55(s: Setting): DirectLayout {
   beat('5d the lamps', dusk, 12235, {
     // (Dot, once, before the first leap that lands level with him: the lead's words, 12-23)
     says: [{ x: 11860, text: LINES_55.top, story: 'Dot' }],
+    // (and she flies it: upright a whole leap is wider than the view, and the view opens as far as she goes)
+    shows: [{ x: 12120, floor: Y.lamps, to: { x: 12710, floor: Y.swing } }],
     floors: [bough(dusk, 12235, Y.lamps)], stumps: [{ x: 12135, floor: Y.lamps, id: 'lamps' }],
     petals: [petal(11775, Y.lamps, 70), petal(11955, Y.lamps, 60)],
   });
@@ -251,14 +253,14 @@ export function build55(s: Setting): DirectLayout {
   const P = X.gold[3], E = P + 75, xc = E + 250, S = drop - 200, last0 = xc + (easy ? 135 : 112), last1 = xc + (easy ? 470 : 445);
   const k = xc + 445 + LAST, q = k + 420, z = q + 460;
   beat('7d the two leaps', edge, E, {
-    // (Dot flies from the lip to the first bough and back, no word: upright a whole leap is wider than the view, and she says where it lands)
-    shows: [{ x: edge - 24, floor: Y.mid, to: { x: mid + 60, floor: Y.mid } }],
+    // (Dot flies each leap ahead of him, no word: upright a whole leap is wider than the view, and it opens as far as she goes)
+    shows: [{ x: edge - 24, floor: Y.mid, to: { x: mid + 60, floor: Y.mid } }, { x: mid + 80, floor: Y.mid, to: { x: far2 + 40, floor: drop } }],
     floors: [{ ...bough(mid - more(250), mid + W, Y.mid), ...(easy ? {} : { crumble: true as const, crumbleAfter: HOLD }) }, bough(far2 - more(250), E, drop)], posts: [at(P, drop)],
     petals: [...leapLine(edge, Y.mid, LEAP, 0), ...leapLine(mid + W, Y.mid, LEAP, 40)],
   });
   beat('7e the last dare', E, k, {
     floors: [bark(xc - 145 - wide, xc + 145 + wide, drop + 170), easy ? bough(last0, last1, S + 166) : { ...breaking(last0, last1, S + 166), crumbleAfter: 1.9 }],
-    steam: [{ x: xc, floor: drop + 170, top: S, breath: { rest: REST, offset: 1 } }], shows: [{ x: P, floor: drop, to: { x: last0 + 40, floor: S + 166 } }],
+    steam: [{ x: xc, floor: drop + 170, top: S, breath: { rest: REST, offset: 1 } }], shows: [{ x: P, floor: drop, to: { x: last0 + 40, floor: S + 166 } }, { x: last0 + 190, floor: S + 166, to: { x: k + 40, floor: Y.top } }],
     petals: [petal(xc, S + 100, 0), petal(last0 + 130, S + 166), ...leapLine(last1, S + 166, LAST, 0)],
   });
 

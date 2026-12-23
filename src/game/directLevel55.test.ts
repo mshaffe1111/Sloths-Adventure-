@@ -135,7 +135,7 @@ test('the last dare: Dot shows the breaking bough from the post without a word; 
   const post = X.gold[3];
   for (const s of SETTINGS) {
     const b = L(s).beats.find((q) => q.name.startsWith('7e'))!, bough = b.floors!.at(-1)!, far = L(s).beats.find((q) => q.name.startsWith('8a'))!, home = far.floors![0];
-    assert.deepEqual(b.shows!.map((q) => [q.x, q.to.x > bough.x0 && q.to.x < bough.x1, q.to.floor]), [[post, true, bough.y]], s);
+    assert.deepEqual(b.shows!.slice(0, 1).map((q) => [q.x, q.to.x > bough.x0 && q.to.x < bough.x1, q.to.floor]), [[post, true, bough.y]], s);
     assert.ok(!L(s).beats.flatMap((q) => q.says ?? []).some((q) => q.x > X.wilted[1] && q.x < home.x0), `${s}: nobody speaks between the crux and the far side`);
     assert.equal(!!bough.crumble, s === 'normal');
     played(s, () => {
@@ -282,4 +282,17 @@ test("each full leap's three petals lie on the leap itself: both jumps and the w
       assert.deepEqual(left.map((c) => `${Math.round(c.x)}@${Math.round(c.y)}`), [], `the leap off ${lip} (y ${from.y})`);
     }
   });
+});
+
+test('the four full leaps of the lamps, the crux and the last dare: Dot flies each one ahead of him, from where he runs up to the wood he lands on, so upright its landing comes into view', () => {
+  for (const s of SETTINGS) {
+    const floors = all(s, 'floors').filter((f) => f.thin), shows = all(s, 'shows');
+    const leaps = shows.filter((q) => q.x !== all(s, 'posts')[5].x);
+    assert.equal(leaps.length, 4, s);
+    for (const q of leaps) {
+      const from = floors.find((f) => f.y === q.floor && q.x >= f.x0 && q.x <= f.x1)!, to = floors.find((f) => f.y === q.to.floor && q.to.x >= f.x0 && q.to.x <= f.x1)!;
+      assert.ok(from && to && from !== to, `${s}: ${q.x} is no flight from wood to wood`);
+      assert.ok(to.x0 - from.x1 <= (s === 'easy' ? 260 : 440) && from.x1 - q.x <= 200, `${s}: from ${q.x} over ${to.x0 - from.x1}`);
+    }
+  }
 });
