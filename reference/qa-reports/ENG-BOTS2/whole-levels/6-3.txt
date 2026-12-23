@@ -1,0 +1,11 @@
+6-3 at e4ab7ec3e9a16faffb3b923af11ee4a981130b3b, Normal, layout 1. The bots with the hand's lateness on every hop between backs (0.2 s to see that he may go, 0 to 0.15 / 0.35 / 0.6 s more; one time in 40 / 20 / 12 he dreams on for 1.5 s) and on every ring (hand-eye/ with herd-hook.patch, a CANDIDATE), 40 plays each; 'own': the bots' own eye, 12 each. Leaps: DIRECT-63's own reading by hand 1.2 (REPORTED, logs/hand12-whole-level.txt and REPORT.md).
+63-own {'expert': 12, 'adult': 12, 'kid': 12, 'child': 12} tries {'expert': 0.08, 'adult': 0.17, 'kid': 0.25, 'child': 0.17} warnings {'expert': 0.0, 'adult': 0.0, 'kid': 0.0, 'child': 0.0} put past {'expert': 0, 'adult': 0, 'kid': 0, 'child': 0}
+   (15000, 'soft fall, set back') [0.0, 0.0, 0.17, 0.0]
+   (16500, 'soft fall, set back') [0.08, 0.0, 0.0, 0.0]
+   (17000, 'soft fall, set back') [0.0, 0.17, 0.08, 0.08]
+   (19000, 'soft fall, set back') [0.0, 0.0, 0.0, 0.08]
+63-eye {'expert': 40, 'adult': 40, 'child': 40} tries {'expert': 0.07, 'adult': 0.07, 'child': 0.25} warnings {'expert': 41.2, 'adult': 37.8, 'child': 51.7} put past {'expert': 0, 'adult': 0, 'child': 2}
+   (6500, 'PUT PAST: the bot could not do it') [0.0, 0.0, 0.05]
+   (11500, 'soft fall, set back') [0.03, 0.0, 0.2]
+   (17000, 'soft fall, set back') [0.03, 0.07, 0.0]
+   (18500, 'soft fall, set back') [0.03, 0.0, 0.0]

@@ -1,0 +1,41 @@
+diff --git a/tools/inspect/herdSkill.ts b/tools/inspect/herdSkill.ts
+index 230819cd26..47d5f75090 100644
+--- a/tools/inspect/herdSkill.ts
++++ b/tools/inspect/herdSkill.ts
+@@ -8,6 +8,7 @@
+  *   breath  he stands still while she breathes in; lifted, he holds his leaf open, and steers over the bank once he is above it
+  */
+ import { breathAt, faceOf, HERD, leftOf, shiverOf, WHO, type Back } from '../../src/game/neighbours.ts';
++import { seenAfter } from './handEye.ts';
+ import type { HerdRun, Neighbour, NeighboursPiece } from '../../src/game/pieces/neighboursPiece.ts';
+ import type { Pad } from '../../src/game/realPlay.ts';
+ import type { Platform, PlayerState } from '../../src/game/types.ts';
+@@ -98,9 +99,19 @@ function nextStep(p: PlayerState, here: Back, next: Back, d: number, b: Bot, flo
+  * ON AND OFF THE HERON, his own hops: its head is no stone to the bots' eye (it is low, and then it is as high as the bank past it), so they leapt over it
+  * at the bank. From the lip, one jump at the head, and he steers to come down on it; and from up there, over to the ledge
+  */
++const asked = new WeakMap<object, { id: number; t: number; n: number }>(), DREAMS = 1.5;
+ const flying = new WeakMap<object, { x: number; near: number; t: number; from: number; two?: true }>();
+ function hopTo(bot: object, p: PlayerState, lip: number, d: number, to: { x: number; near: number; two?: true }): Step {
+   if ((lip - p.x) * d > 20) return { pad: on(d) };
++  // (THE HAND'S EYE, ENG-BOTS2: he sees that he may go, and goes as late as the hand does; one time in HANDS.early he dreams on for DREAMS s)
++  if (process.env.HAND_EYE) {
++    const id = (bot as Bot).e.standingOnId, k = asked.get(bot) ?? { id: -1, t: 0, n: 0 };
++    if (k.id !== id) { k.id = id; k.t = 0; k.n++; }
++    asked.set(bot, k);
++    const w = Math.min(DREAMS, seenAfter(bot, `h ${k.n}`, k.t, 0));
++    k.t += 1 / 30;
++    if (k.t < w) return { pad: {}, wait: true };
++  }
+   flying.set(bot, { ...to, t: 0, from: (bot as Bot).e.standingOnId });
+   return { pad: { ...on(d), press: true, jump: true } };
+ }
+@@ -132,7 +143,7 @@ export function herdBotStep(bot: unknown): Step {
+   for (const q of w.rows) if (q.row.breath !== undefined) { const s = breathStep(p, q.b, q.row.breath, q.air, b.e.easy, b.sim.platforms); if (s) return s; }
+   if (!p.grounded) return null;
+   // (what is under his feet, the very step he lands: the piece knows it a step later)
+-  const here = w.rows.find((q) => q.b.on || q.plat.id === b.e.standingOnId || q.head?.id === b.e.standingOnId), seen = Math.min(SEES, b.who.stopReact);
++  const here = w.rows.find((q) => q.b.on || q.plat.id === b.e.standingOnId || q.head?.id === b.e.standingOnId), seen = Math.min(SEES, b.who.stopReact); // (a mouth opening under him: it only slides him back)
+   if (here) {
+     // up on the heron, till it can go no higher
+     if (here.row.who === 'heron') {
