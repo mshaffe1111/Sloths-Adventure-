@@ -1,0 +1,21 @@
+5-6 kid easy seed 1: shrine 182s x26444 rescues 0 [] 
+   last scene: no; 
+   again 0.0s softFalls 0 stops 16/0 lives 0 hits 0 tries 52
+   harms: 
+   still>5s: x20001 y1000 134s for 6.2s | x21602 y1080 147s for 7.5s
+   stuck: 
+   s per 1000px: 0:4 1:4 2:5 3:8 4:6 5:5 6:6 7:6 8:7 9:9 10:7 11:5 12:5 13:4 14:16 15:10 16:4 17:4 18:14 19:4 20:11 21:12 22:7 23:5 24:4 25:7 26:2
+5-6 kid easy seed 2: shrine 212.7s x26451 rescues 0 [] 
+   last scene: no; 
+   again 0.0s softFalls 0 stops 2/0 lives 0 hits 0 tries 37
+   harms: 
+   still>5s: x12938 y1050 91s for 5.9s | x18069 y1110 141s for 7.6s
+   stuck: 
+   s per 1000px: 0:5 1:4 2:7 3:8 4:6 5:6 6:9 7:10 8:7 9:9 10:6 11:5 12:15 13:6 14:16 15:10 16:5 17:6 18:13 19:9 20:7 21:12 22:8 23:7 24:7 25:7 26:2
+5-6 kid easy seed 3: shrine 177.3s x26448 rescues 0 [] 
+   last scene: no; 
+   again 0.0s softFalls 0 stops 16/0 lives 0 hits 0 tries 53
+   harms: 
+   still>5s: x19996 y1000 129s for 6.0s | x21600 y1080 142s for 8.0s
+   stuck: 
+   s per 1000px: 0:4 1:4 2:5 3:8 4:6 5:5 6:5 7:6 8:7 9:8 10:7 11:5 12:5 13:4 14:12 15:10 16:5 17:4 18:14 19:4 20:10 21:13 22:7 23:5 24:4 25:7 26:2

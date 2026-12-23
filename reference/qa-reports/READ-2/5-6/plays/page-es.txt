@@ -1,0 +1,30 @@
+{"stage":"5-6","bot":"kid","setting":"easy","orient":"sideways","wall":245,"end":"shrine","g":186.2,"x":26443,"exitX":26482,"lost":[],"hits":0,"rescues":0,"taps":8,"cardTaps":8,"pageErrors":0,"consoleErrors":0,"err":"","plats":[119,119],"endText":"STAGE CLEARED! Stage 5-6 · No Tea, Thank You Easy NEW MEDALS Not a scratch! TIME 3:06 SCORE 14,900 BEST New! PETALS 68/115 FOES 0 HITS 0 Meeca's trail: A Tag Wi"}
+  SAID 3.7s x661: Pokey+1Be rude. I'm not very good at that.
+  SAID 5.9s x1209: Pokey+2Be rude. I'm not very good at that.
+  SAID 8s x1788: Pokey+1Be rude. I'm not very good at that.
+  SAID 10s x2187: DotOne of these plants isn't like the others. Hmm.Tap here when you've read it. I'll wait!
+  SAID 11s x2454: DotSlide down and creep under the cloth.
+  SAID 11.7s x2628: Dot+1Slide down and creep under the cloth.
+  SAID 14s x3076: DotStand by the ribbon. I'll do it.
+  SAID 14.6s x3242: Dot+1Stand by the ribbon. I'll do it.
+  SAID 19.4s x3705: DotSlide down and creep under the cloth.
+  SAID 21.7s x4157: Dot+1Slide down and creep under the cloth.
+  SAID 23.8s x4669: DotStand still. He'll take the hint.Skip tips
+  SAID 28.1s x5410: DotHe pours, then he rests. Go then.
+  SAID 31.2s x5936: DotSoft makes you sleepy, Pokey. Don't stop on it.
+  SAID 32s x6156: Dot+1Soft makes you sleepy, Pokey. Don't stop on it.
+  SAID 32.4s x6276: DotSoft makes you sleepy, Pokey. Don't stop on it.
+  SAID 35.9s x6797: ButlerTea, sir? It is always warm.
+  SAID 39.4s x7429: Butler+1Tea, sir? It is always warm.
+  SAID 41.2s x7717: PokeyIt smells lovely.
+  SAID 46.8s x8476: DotSorry! Not sorry. Sorry!
+  SAID 50.5s x9189: DotIt waits for you! Hop on and ride across.
+  SAID 67s x11518: DotEXCUSE ME! He's BUSY!
+  SAID 70.1s x12031: DotSteaming tea burns! Wait under the table.
+  SAID 87.9s x14034: PokeyThat one looks thirsty.
+  SAID 90.9s x14347: Pokey+1That one looks thirsty.
+  SAID 92.3s x14539: DotHe pours wherever you are, Pokey.
+  SAID 100.3s x14835: DotDuck! Your leaf will keep you dry.
+  SAID 172.4s x23898: PokeyIt has my name on it.
+  SAID 177.6s x25033: PokeyNo tea. Thank you.
+  SAID 182.4s x25492: DotThat was the rudest thing you've ever said.
