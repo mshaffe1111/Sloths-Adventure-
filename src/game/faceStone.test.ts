@@ -4,8 +4,12 @@ import './headlessDom.ts';
 import { RealPlay, DT, type Pad } from './realPlay.ts';
 import { chairToy } from './direct/chairsToy.ts';
 import { threadFixtureLevel, buildThreadFixtureStage } from './threadFixtureStage.ts';
-import { FACE_ROW, FACE_TOY, faceToyLayout } from './direct/faceHarness.ts';
-import { BREATH_TRY, FACE, breathNow, faceLook, setBreath } from './faceStone.ts';
+import { FACE_ROW, FACE_TOY, THREE, faceToyLayout } from './direct/faceHarness.ts';
+import { layDirect } from './direct/lay.ts';
+import { play } from '../../tools/difficulty/faceHand.ts';
+import { BREATH_TRY, FACE, breathNow, faceFaults, faceLook, setBreath, stoneLook } from './faceStone.ts';
+import { PORTRAIT_VIEW_W } from './cameraFollow.ts';
+import { FaceWatch } from './faceWatch.ts';
 import type { FacePiece } from './pieces/facePiece.ts';
 import type { Setting } from './direct/lay.ts';
 
@@ -95,4 +99,128 @@ test('a stone coming up beside him moves him aside: he is never in it', () => {
 
 test('the toy lays on both settings', () => {
   for (const s of ['normal', 'easy'] as const) assert.equal(buildThreadFixtureStage(threadFixtureLevel(FACE_TOY), s).faces?.length, 4);
+});
+
+const F = FACE_ROW.floor;
+const by = (sim: RealPlay, id: number) => sim.platforms.find((q) => q.id === id)!;
+
+test('stone 2: both stones open their eyes on the same frame; watched from the face, it goes without him, comes back and shuts', () => {
+  for (const [s, b] of ALL) {
+    const { sim, piece } = toy(s, b), r = piece.runs[1], l = piece.rows[1];
+    sim.stand(FACE_ROW.two - 100, F);
+    run(sim, { right: true }, () => sim.e.standingOnId === l.ask);
+    assert.deepEqual([faceLook(r).open, stoneLook(r).open], [0, 0]);
+    sim.frame({});
+    assert.deepEqual([faceLook(r).open, stoneLook(r).open], [1, 1], `${s} ${b}`);
+    run(sim, {}, () => r.phase === 'rest');
+    assert.equal(by(sim, l.stone).y, F - FACE_ROW.rise);
+    assert.equal(sim.p.y, F, 'without him');
+    run(sim, {}, () => r.phase === 'shut');
+    assert.equal(by(sim, l.stone).y, F);
+  }
+});
+
+test('an answering stone trodden on without asking looks back at its asker for under a second, and does not move', () => {
+  const { sim, piece } = toy('normal', 1), r = piece.runs[1], l = piece.rows[1];
+  sim.stand(FACE_ROW.two + FACE_ROW.lift - 85, F);
+  run(sim, { right: true }, () => r.peek > 0);
+  assert.equal(stoneLook(r).open, 1);
+  assert.equal(faceLook(r).open, 0, 'the asker sleeps on');
+  const t0 = sim.t;
+  run(sim, {}, () => r.peek === 0);
+  assert.ok(sim.t - t0 < 1);
+  sim.wait(4);
+  assert.equal(by(sim, l.stone).y, F);
+  assert.equal(r.phase, 'shut');
+});
+
+test('face B is a choice: he may run on past it, and hopped on to it hears him', () => {
+  const { sim, piece } = toy('normal', 1.5), b = FACE_ROW.three + FACE_ROW.b;
+  sim.stand(b - 90, F);
+  run(sim, { right: true }, () => sim.p.x > b + 80);
+  assert.equal(piece.runs[3].phase, 'shut');
+  assert.equal(sim.p.y, F);
+  // (and back on to it with one hop)
+  sim.stand(b - 100, F);
+  sim.frame({ right: true, press: true, jump: true });
+  run(sim, { jump: true, right: true }, () => sim.p.x > b - 20);
+  run(sim, {}, () => piece.runs[3].phase === 'breath', 2);
+  assert.equal(sim.p.y, F - FACE_ROW.up);
+});
+
+test('nobody is under a stone: put in its way as it comes down it waits, and goes on when he has gone', () => {
+  const { sim, piece } = toy('normal', 1), r = piece.runs[1], l = piece.rows[1], x = FACE_ROW.two + FACE_ROW.lift;
+  sim.stand(FACE_ROW.two, F);
+  run(sim, {}, () => r.phase === 'back' && r.up < 200);
+  sim.stand(x, F);
+  sim.wait(3);
+  assert.ok(r.up > 100, `it came down on him: ${Math.round(r.up)} px up`);
+  sim.stand(FACE_ROW.two - 200, F);
+  run(sim, {}, () => r.phase === 'shut');
+  assert.equal(by(sim, l.stone).y, F);
+});
+
+test('a stone that is up is a pillar down to the ground: he does not walk under it', () => {
+  const { sim, piece } = toy('normal', 1), x = FACE_ROW.two + FACE_ROW.lift;
+  sim.stand(FACE_ROW.two, F);
+  run(sim, {}, () => piece.runs[1].phase === 'rest');
+  sim.stand(x - 82, F);
+  for (let i = 0; i < 30; i++) sim.frame({ right: true });
+  assert.ok(sim.p.x <= x - 60 - 18, `at ${Math.round(sim.p.x)}, the pillar from ${x - 60}`);
+});
+
+test('behind the wall he is not stuck: up the step and back over, at both settings', () => {
+  for (const s of ['normal', 'easy'] as const) {
+    const { sim } = toy(s, s === 'easy' ? 2 : 1.5);
+    sim.stand(THREE.b, F);
+    sim.wait(1);
+    sim.frame({ right: true, press: true, jump: true });
+    for (let i = 0; i < 60 && !(sim.p.grounded && sim.p.y < F - 100); i++) sim.frame({ right: true, jump: true, press: i === 9 });
+    assert.equal(Math.round(F - sim.p.y), FACE_ROW.back.h, 'on the step');
+    run(sim, { left: true }, () => sim.p.x < THREE.far + 14, 2);
+    sim.frame({ left: true, press: true, jump: true });
+    for (let i = 0; i < 70 && sim.p.x > THREE.wall - 25; i++) sim.frame({ left: true, jump: true, press: i === 9 });
+    assert.ok(sim.p.x < THREE.wall, `${s}: over the wall (x ${Math.round(sim.p.x)})`);
+  }
+});
+
+test('an answer out of an upright view from the ask is not laid, nor one with no ground under it', () => {
+  const floors = [{ x0: 0, x1: 2000, y: F }], at = (x: number) => faceFaults({ x: 400, floor: F, rise: 200, answer: { x, floor: F } }, floors, 1400);
+  assert.deepEqual(at(400 + FACE_ROW.lift), []);
+  assert.deepEqual(at(400 + FACE.ahead + 60), []);
+  assert.match(at(400 + FACE.ahead + 90).join(), /out of an upright view/);
+  assert.match(at(1990).join(), /no floor laid/);
+  const far = faceToyLayout('normal');
+  far.beats[1].faces![0].answer!.x += 160;
+  assert.throws(() => layDirect(threadFixtureLevel(FACE_TOY), far, 'normal'), /out of an upright view/);
+  assert.ok(FACE.ahead < PORTRAIT_VIEW_W * 0.7);
+});
+
+for (const [s, b] of ALL) test(`the toy is played to its end, ${s}, a breath of ${b} s, by a sure, an ordinary and a child's hand; he is never in a stone`, () => {
+  for (const who of ['sure', 'ordinary', 'child'] as const) for (let seed = 1; seed <= 6; seed++) {
+    const q = play(s, b, who, seed);
+    assert.ok(q.done, `${who} ${seed}: ${q.watch.say().join(' / ')}`);
+    assert.deepEqual(q.where, [], `${who} ${seed}`);
+    // (A's lift first, then B's: he has time to look, and does not wait long)
+    if (q.gap !== null) assert.ok(q.gap > 0.3 && q.gap < 2, `${who} ${seed}: B's stone came level ${q.gap.toFixed(2)} s after he was up`);
+    const asks = q.watch.asks;
+    assert.ok(asks.length >= 4 && asks.every((a) => a.breath === b));
+    assert.ok(asks.filter((a) => a.row > 0).every((a) => a.stayed === null || a.stayed < 3));
+  }
+});
+
+test('the play log says when he asked again, turned back and stood where he asked', () => {
+  const { sim, piece } = toy('normal', 2), w = new FaceWatch();
+  const go = (pad: Pad, n: number) => { for (let i = 0; i < n; i++) { sim.frame(pad); w.step(piece, sim.p, sim.e.standingOnId as number, sim.platforms, sim.t); } };
+  sim.stand(FACE_ROW.two - 90, F);
+  go({ right: true }, 8);
+  go({}, 36);
+  go({ press: true, jump: true }, 1);
+  go({}, 5);
+  go({ left: true }, 30);
+  go({}, 90);
+  const a = w.asks[0];
+  assert.equal(w.asks.length, 1);
+  assert.deepEqual([a.row, a.half, a.back, a.rode, a.there], [1, true, true, false, null]);
+  assert.match(w.say().join(), /STILL THERE AT HALF THE BREATH.*TURNED BACK; it went without him/);
 });
