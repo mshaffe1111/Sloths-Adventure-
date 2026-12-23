@@ -65,7 +65,7 @@ function lay65(s: Setting): { layout: DirectLayout; marks: Marks65 } {
   const pier = bough;
   const gray = (x0: number, x1: number, roots: readonly Root[] = []) => ({ kind: 'gray' as const, x0: x0 + e, x1: x1 - e, y: SEA, bed: BED, ...(roots.length ? { roots: roots.map(([a, b, u]) => ({ x0: a - e, x1: b + e, up: u })) } : {}) });
   const beat = (name: string, x0: number, x1: number, r: Partial<Beat>) => {
-    const hearts = [...(r.hearts ?? []), ...(easy ? (r.flags ?? []).map((q) => ({ x: q.x + (q.x === 5660 ? -52 : 58), floor: q.floor })) : [])];
+    const hearts = [...(r.hearts ?? []), ...(easy ? (r.flags ?? []).map((q) => ({ x: q.x + (name.startsWith('9 she') ? -58 : 58), floor: q.floor })) : [])];
     beats.push({ name, x0, x1, ...r, ...(hearts.length ? { hearts } : {}) });
   };
 
@@ -150,13 +150,13 @@ function lay65(s: Setting): { layout: DirectLayout; marks: Marks65 } {
   leaps('7b on', x, x + 760, [[110, 230, 50]], [[360, 470, 110], [590, 690, 150]], [[70, 160, 170], [368, 462, 252]], [295, 530], {}, 210);
   // HIDE 7, INTO THE BASKET: one otter, close, alone. He looks long, comes over, lifts the lid, puts his fruit in, and looks round to see that nobody saw where he hid it
   x += 760;
-  beat('8 into the basket', x, x + 880, {
-    floors: [ground(x, x + 880, 100, true, true)], flags: [at(x + 70, 100)],
-    lunch: [{ x0: x + 330, x1: x + 690, floor: up(100), at: [x + 240], otters: [{ x: x + 620 }, { x: x + 330 }], gift: 0 }],
+  beat('8 into the basket', x, x + 1000, {
+    floors: [ground(x, x + 1000, 100, true, true)], flags: [at(x + 70, 100)],
+    lunch: [{ x0: x + 530, x1: x + 780, floor: up(100), at: [x + 330], otters: [{ x: x + 720 }], gift: 0 }],
     // (the wooden rattle behind its fern, past him, on good earth)
-    finds: [{ ...at(x + 790, 100), id: 'w6_keepsake' }], petals: [petal(x + 188, 100), petal(x + 470, 100)],
+    finds: [{ ...at(x + 910, 100), id: 'w6_keepsake' }], petals: [petal(x + 215, 100), petal(x + 460, 100)],
   });
-  x += 880;
+  x += 1000;
   leaps('8b over', x, x + 720, [[100, 210, 40], [550, 650, 44]], [[320, 440, 104]], [[180, 262, 158], [500, 580, 214]], [265, 500], {}, 200);
   // HIDE 8, THE RAFT: it drifts while they sit. Still IS how he travels
   x += 720;
@@ -206,11 +206,11 @@ function lay65(s: Setting): { layout: DirectLayout; marks: Marks65 } {
     petals: [petal(E + 640, 28), ...arc(E + 770, E + 890, 28, 28), petal(R + 180, 40), petal(R + 465, 117), petal(R + 605, 194, 84), petal(R + 745, 194)],
   });
   // 9 SHE STAYS. No card, no petal, no flag past the first hop
-  const z = R + 1350, r9: Root[] = [[z + 130, z + 250, 210], [z + 350, z + 460, 230], [z + 545, z + 665, 200], [z + 750, z + 2180, 214]];
-  const last = [at(z - 40, 240), ...r9.map(([a, b, u], i) => at(i === 3 ? a + 28 : (a + b) / 2, u))];
-  beat('9 she stays', R + 930, z + 2180, {
-    floors: [ground(R + 930, z, 240, true, true), ...r9.slice(0, 3).map((q) => pier(...q)), ground(r9[3][0], r9[3][1], r9[3][2], true)], flags: [at(R + 1240, 240)], water: [gray(z, r9[3][0])],
-    dot: [{ x0: z - 160, x1: z + 2170, first: last }],
+  const z = R + 1350, r9: Root[] = [[z + 130, z + 265, 210], [z + 355, z + 450, 230], [z + 512, z + 2230, 214]];
+  const last = [at(z - 60, 240), at(z + 200, 210), at(z + 430, 230), at(z + 630, 214)];
+  beat('9 she stays', R + 930, z + 2230, {
+    floors: [ground(R + 930, z, 240, true, true), ...r9.slice(0, 2).map((q) => pier(...q)), ground(r9[2][0], r9[2][1], r9[2][2], true)], flags: [at(z - 95, 240)], water: [gray(z, r9[2][0])],
+    dot: [{ x0: z - 160, x1: z + 2220, first: last }],
     petals: [petal(R + 1130, 240)],
   });
   // (between: at his ear while they are out of the basket. Never on a basket's stretch: there she sits in it with him, and a second Dot in the air spoils the joke)
@@ -234,9 +234,9 @@ function lay65(s: Setting): { layout: DirectLayout; marks: Marks65 } {
   // (the door is a walk past her, out of the picture held either way: the last root is hers)
   // (caught, the otter who caught him says it: once a play, whichever stretch that is)
   for (const w of beats.flatMap((b) => b.lunch ?? [])) (w as { caughtSay?: string }).caughtSay = LINES_65.off;
-  const exit = z + 1850;
+  const exit = z + 1900;
   return {
-    layout: { width: z + 2180, height: HEIGHT, deeds: true, spawn: at(170, 60), exit: at(exit, 214), beats },
+    layout: { width: z + 2230, height: HEIGHT, deeds: true, spawn: at(170, 60), exit: at(exit, 214), beats },
     marks: { roots: r1, wall: { x: wall, floor: 50, crate, top: WALL }, crux: { flag, x0: q2.x0, x1: q2.x1, breaks, end: R - 100 }, last, lunch: beats.flatMap((b) => b.lunch ?? []).map((w) => [w.x0, w.x1]), hops, exit },
   };
 }
