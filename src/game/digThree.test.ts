@@ -53,12 +53,13 @@ test('put back in the second hall he stands on its own sill, and it is as he dug
   const { r, halls } = open(), hand = pictureHand(r, 'ordinary', 1, { through: true });
   for (let f = 0; f < 200 * 30 && halls[1].mode !== 'open'; f++) r.frame(hand.pad() ?? { right: true });
   for (let f = 0; f < 60; f++) r.frame({});
-  const H = halls[1], rows = [...H.hall.rows], first = [...halls[0].hall.rows], k = [...H.thin.keys()][0];
+  const H = halls[1], asDug = (q: DugHallPiece) => [...(q as unknown as { his: { rows: readonly string[] } }).his.rows], k = [...H.thin.keys()][0];
   if (k !== undefined) { H.thin.get(k)!.gone = true; }
   (r.e as unknown as { respawnAtCheckpoint(why: string, life?: boolean): void }).respawnAtCheckpoint('hurt', false);
   for (let f = 0; f < 90; f++) r.frame({});
   assert.ok(Math.abs(r.p.y - H.hall.y) < 4 && r.p.x > H.hall.x0 - 200 && r.p.x < leftOf(H.hall, 1), `he stands at ${r.p.x.toFixed(0)}, ${r.p.y.toFixed(0)}; the hall is at ${H.hall.x0}, ${H.hall.y}`);
-  assert.deepEqual([H.mode, [...H.hall.rows], [...halls[0].hall.rows]], ['open', rows, first]);
+  // (and the first hall too: a crust that went under him there is back)
+  assert.deepEqual([H.mode, [...H.hall.rows], [...halls[0].hall.rows]], ['open', asDug(H), asDug(halls[0])]);
   assert.ok([...H.thin.values()].every((q) => !q.gone && q.t < 0));
 });
 
@@ -75,7 +76,7 @@ test('a hall he is far from rests; one that falls does not', () => {
 });
 
 test('one hall of three plays as it does alone: the same thumb, the same place, frame by frame, till he is out of it', () => {
-  const a = open('normal', 1, (s) => digHallLayout(s, 'dig', 1)), b = open(), A = pictureHand(a.r, 'ordinary', 1, { through: true }), B = pictureHand(b.r, 'ordinary', 1, { through: true });
+  const a = open('normal', 1, (s) => digHallLayout(s, 'dig-short', 1)), b = open(), A = pictureHand(a.r, 'ordinary', 1, { through: true }), B = pictureHand(b.r, 'ordinary', 1, { through: true });
   let n = 0;
   for (; n < 200 * 30 && !A.halls.length; n++) { a.r.frame(A.pad() ?? { right: true }); b.r.frame(B.pad() ?? { right: true }); assert.deepEqual([a.r.p.x, a.r.p.y], [b.r.p.x, b.r.p.y], `frame ${n}`); }
   assert.ok(A.halls.length === 1 && n > 600);
