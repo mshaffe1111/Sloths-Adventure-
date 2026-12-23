@@ -33,20 +33,24 @@ const WALKS = [shaftWalk(0), shaftWalk(1)] as const;
 const LONG = WALKS.map((w) => w.reduce((n, q) => n + q[1], 0));
 const HEAD = STILT.end - STILT.top;
 
+/** a thin post is cut at half the paint's size: near what it is drawn at, never shrunk far on the way to the screen */
+type Cut = 1 | 0.5;
+export const stiltCut = (k: number): Cut => (k < 0.4 ? 0.5 : 1);
 const bakes = new Map<string, HTMLCanvasElement>();
 let bakedIn = '';
-const canvas = (w: number, h: number, paint: (g: CanvasRenderingContext2D) => void): HTMLCanvasElement | null => {
+const canvas = (w: number, h: number, q: Cut, paint: (g: CanvasRenderingContext2D) => void): HTMLCanvasElement | null => {
   if (typeof document === 'undefined') return null;
   const cv = document.createElement('canvas');
-  cv.width = Math.max(1, Math.ceil(w)); cv.height = Math.max(1, Math.ceil(h));
+  cv.width = Math.max(1, Math.ceil(w * q)); cv.height = Math.max(1, Math.ceil(h * q));
   const g = cv.getContext('2d');
   if (!g) return null;
+  g.scale(q, q);
   paint(g);
   return cv;
 };
-const inHour = (g: CanvasRenderingContext2D, w: number, h: number) => { const hour = skyHour(); if (hour) layHour(g, hour.wood, 0, 0, w, h); };
+const inHour = (g: CanvasRenderingContext2D) => { const hour = skyHour(); if (!hour) return; g.save(); g.setTransform(1, 0, 0, 1, 0, 0); layHour(g, hour.wood, 0, 0, g.canvas.width, g.canvas.height); g.restore(); };
 /** the head: as painted, its rope ended */
-const head = (img: HTMLImageElement, v: V) => cachedBake(bakes, `head${v}`, () => canvas(STILT.wide, HEAD, (g) => {
+const head = (img: HTMLImageElement, v: V, q: Cut) => cachedBake(bakes, `head${v}:${q}`, () => canvas(STILT.wide, HEAD, q, (g) => {
   g.drawImage(img, STILT.at[v], STILT.top, STILT.wide, HEAD, 0, 0, STILT.wide, HEAD);
   const y = STILT.rope - STILT.top;
   g.clearRect(STILT.shaft[1] + 2, y, STILT.wide, HEAD - y);
@@ -61,11 +65,11 @@ const head = (img: HTMLImageElement, v: V) => cachedBake(bakes, `head${v}`, () =
     g.strokeStyle = col; g.lineWidth = w;
     g.beginPath(); g.moveTo(x - 8 + u * dx, y + u + 1.5); g.lineTo(x + 8 + u * dx, y + u - 1.5); g.stroke();
   }
-  inHour(g, STILT.wide, HEAD);
+  inHour(g);
 }));
 const SW = STILT.shaft[1] - STILT.shaft[0];
 /** a long stretch of shaft */
-const shaft = (img: HTMLImageElement, v: V) => cachedBake(bakes, `shaft${v}`, () => canvas(SW, LONG[v], (g) => {
+const shaft = (img: HTMLImageElement, v: V, q: Cut) => cachedBake(bakes, `shaft${v}:${q}`, () => canvas(SW, LONG[v], q, (g) => {
   let y = 0;
   for (const [row, n, up] of WALKS[v]) {
     g.save();
@@ -74,55 +78,61 @@ const shaft = (img: HTMLImageElement, v: V) => cachedBake(bakes, `shaft${v}`, ()
     g.restore();
     y += n;
   }
-  inHour(g, SW, LONG[v]);
+  inHour(g);
 }));
 /** the post from `a` to `b` sheet px down from its top, laid with (0, 0) at its middle and its top; `k` a sheet px */
-function stretch(g: CanvasRenderingContext2D, img: HTMLImageElement, v: V, a: number, b: number, k: number) {
-  const h = head(img, v), s = shaft(img, v);
+function stretch(g: CanvasRenderingContext2D, img: HTMLImageElement, v: V, a: number, b: number, k: number, q: Cut) {
+  const h = head(img, v, q), s = shaft(img, v, q);
   if (!h || !s) return;
-  if (a < HEAD) { const n = Math.min(b, HEAD) - a; if (n > 0) g.drawImage(h, 0, a, STILT.wide, n, -STILT.mid * k, a * k, STILT.wide * k, n * k); }
+  if (a < HEAD) { const n = Math.min(b, HEAD) - a; if (n > 0) g.drawImage(h, 0, a * q, STILT.wide * q, n * q, -STILT.mid * k, a * k, STILT.wide * k, n * k); }
   for (let y = Math.max(a, HEAD); y < b - 0.01;) {
     const at = (y - HEAD) % LONG[v], n = Math.min(LONG[v] - at, b - y);
-    g.drawImage(s, 0, at, SW, n, (STILT.shaft[0] - STILT.mid) * k, y * k, SW * k, n * k);
+    g.drawImage(s, 0, at * q, SW * q, n * q, (STILT.shaft[0] - STILT.mid) * k, y * k, SW * k, n * k);
     y += n;
   }
 }
 /** the water it stands in: its top, how deep the post is seen in it (gray or clear), and whether that top moves */
 export interface StiltWater { y: number; deep: number; gray: boolean; moves: boolean }
-export interface Stilt { x: number; /** the underside of the planks it is lashed to */ top: number; foot: number; w: number; v: V; flip?: boolean }
+export interface Stilt { x: number; /** the underside of the planks it is lashed to */ top: number; /** where it ends: on the ground, or in the water it stands in */ foot: number; w: number; v: V; flip?: boolean }
 /** the share of itself a foot still is, `u` of the way down what is seen of it */
 export const footPlain = (gray: boolean, u: number): number => (gray ? FOOT.plain * (1 - u) * (1 - u * 0.35) : FOOT.clear);
-const footBake = (img: HTMLImageElement, v: V, from: number, n: number, water: StiltWater) => cachedBake(bakes, `foot${v}:${from}:${n}:${water.gray}`, () => canvas(STILT.wide, n, (g) => {
-  g.save(); g.translate(STILT.mid, -from); stretch(g, img, v, from, from + n, 1); g.restore();
+const footBake = (img: HTMLImageElement, v: V, from: number, n: number, u0: number, u1: number, gray: boolean, q: Cut) => cachedBake(bakes, `foot${v}:${from}:${n}:${gray}:${u0.toFixed(2)}:${u1.toFixed(2)}:${q}`, () => canvas(STILT.wide, n, q, (g) => {
+  g.save(); g.translate(STILT.mid, -from); stretch(g, img, v, from, from + n, 1, q); g.restore();
   g.globalCompositeOperation = 'destination-in';
   const f = g.createLinearGradient(0, 0, 0, n);
-  for (const u of [0, 0.25, 0.5, 0.75, 1]) f.addColorStop(u, `rgba(0,0,0,${footPlain(water.gray, u)})`);
+  for (const u of [0, 0.25, 0.5, 0.75, 1]) f.addColorStop(u, `rgba(0,0,0,${footPlain(gray, u0 + (u1 - u0) * u)})`);
   g.fillStyle = f; g.fillRect(0, 0, STILT.wide, n);
 }));
 /** the gray's top broken round it: the near side of a ring, and a fainter one outside it */
-const collar = () => cachedBake(bakes, 'collar', () => canvas(200, 48, (g) => {
+const collar = (q: Cut) => cachedBake(bakes, `collar${q}`, () => canvas(200, 48, q, (g) => {
   g.lineCap = 'round';
   for (const [rx, ry, a, w] of [[46, 11, 0.95, 5], [82, 20, 0.45, 3.4]]) {
     g.strokeStyle = `rgba(236,241,242,${a})`; g.lineWidth = w;
     g.beginPath(); g.ellipse(100, 12, rx, ry, 0, Math.PI * 0.04, Math.PI * 0.96); g.stroke();
   }
 }));
+/** the stretch of a post seen under water, from where to where (world y), or none. The water may stand over the very planks it is lashed to: then all of it is under */
+export function underWater(p: Stilt, water: StiltWater): [number, number] | null {
+  const from = Math.max(water.y, p.top), to = Math.min(p.foot, water.y + water.deep);
+  return to > from + 1 ? [from, to] : null;
+}
 const BANDS = 6;
 export function drawStilt(ctx: CanvasRenderingContext2D, img: HTMLImageElement, p: Stilt, view: { x0: number; x1: number; y0: number; y1: number }, water?: StiltWater): void {
   if (bakedIn !== skyHourKey()) { bakedIn = skyHourKey(); bakes.clear(); }
-  const k = p.w / STILT.w, wet = water && p.foot > water.y ? water : undefined, dry = wet ? wet.y : p.foot;
-  if (p.x + STILT.wide * k < view.x0 || p.x - STILT.wide * k > view.x1 || p.top > view.y1 || dry + (wet?.deep ?? 0) < view.y0) return;
+  const k = p.w / STILT.w, q = stiltCut(k), wet = water && p.foot > water.y ? water : undefined, dry = wet ? wet.y : p.foot;
+  const [in0, low] = (wet && underWater(p, wet)) ?? [dry, dry];
+  if (p.x + STILT.wide * k < view.x0 || p.x - STILT.wide * k > view.x1 || p.top > view.y1 || low < view.y0) return;
   ctx.save();
   ctx.translate(p.x, p.top);
   if (p.flip) ctx.scale(-1, 1);
   const a = Math.max(0, (view.y0 - 20 - p.top) / k), b = Math.min((dry - p.top) / k, (view.y1 + 20 - p.top) / k);
-  if (b > a) stretch(ctx, img, p.v, a, b, k);
-  if (wet && dry < view.y1 + 4 && dry > p.top) {
-    const from = Math.round((dry - p.top) / k), n = Math.round(wet.deep / k), was = ctx.globalAlpha;
-    if (wet.moves) for (let i = 0; i < BANDS; i++) { ctx.globalAlpha = was * footPlain(wet.gray, (i + 0.5) / BANDS); stretch(ctx, img, p.v, from + (n * i) / BANDS, from + (n * (i + 1)) / BANDS, k); }
-    else { const f = footBake(img, p.v, from, n, wet); if (f) ctx.drawImage(f, -STILT.mid * k, dry - p.top, STILT.wide * k, n * k); }
+  if (b > a) stretch(ctx, img, p.v, a, b, k, q);
+  if (wet && in0 < view.y1 + 4 && low > in0) {
+    const from = Math.round((in0 - p.top) / k), n = Math.round((low - in0) / k), was = ctx.globalAlpha, u = (y: number) => (y - wet.y) / wet.deep, u0 = u(in0), u1 = u(low);
+    if (wet.moves) for (let i = 0; i < BANDS; i++) { ctx.globalAlpha = was * footPlain(wet.gray, u0 + ((u1 - u0) * (i + 0.5)) / BANDS); stretch(ctx, img, p.v, from + (n * i) / BANDS, from + (n * (i + 1)) / BANDS, k, q); }
+    else { const f = footBake(img, p.v, from, n, u0, u1, wet.gray, q); if (f) ctx.drawImage(f, -STILT.mid * k, in0 - p.top, STILT.wide * k, n * k); }
     ctx.globalAlpha = was;
-    const c = wet.gray ? collar() : null;
+    const c = wet.gray && dry > p.top ? collar(q) : null;
     if (c) ctx.drawImage(c, -100 * k, dry - p.top - 12 * k, 200 * k, 48 * k);
   }
   ctx.restore();

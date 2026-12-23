@@ -172,6 +172,8 @@ export function waterFaults(rows: readonly OpenWaterRow[], platforms: readonly P
   return bad;
 }
 
+/** what the view moved, as the stage lays it: a petal deep in the water, a root it walls to its bed (ENG-W6MUD) */
+export const asLaid = <T extends object>(q: T): T => (q as { laid?: T }).laid ?? q;
 /**
  * a stage as the level check and the route read it (levelCheck.ts validateStage, tools/inspect/route.ts): clear water deep enough to swim is a
  * FLOOR lying at its top, for he goes anywhere in it, climbs out of it onto any bank or root, and leaps from it; its bed is no floor, and a
@@ -180,6 +182,8 @@ export function waterFaults(rows: readonly OpenWaterRow[], platforms: readonly P
  */
 export const DECK = 29;
 const DECK_ID = 900000;
+/** a floor of the view alone, the top of a clear water */
+export const isDeck = (p: { id: number }): boolean => p.id >= DECK_ID;
 export function swimView<S extends { openWater?: OpenWaterRow[]; platforms: Platform[]; collectibles: Array<{ x: number; y: number }> }>(stage: S): S {
   const rows = stage.openWater ?? [], clear = rows.filter((r) => r.kind === 'clear' || swimsGray(r, rows));
   if (!clear.length) return stage;
@@ -202,14 +206,14 @@ export function swimView<S extends { openWater?: OpenWaterRow[]; platforms: Plat
   const under = (c: { x: number; y: number }) => clear.find((r) => c.x > r.x0 && c.x < r.x1 && c.y > r.y - 20 && c.y < r.bed);
   // (a root he swims under is a wall to a walker on that floor: over it, never under)
   const rootIn = (p: Platform) => (p.type !== 'solid' ? undefined : clear.find((r) => p.y <= r.y && p.y + p.height > r.y && p.y + p.height < r.bed && p.x < r.x1 && p.x + p.width > r.x0));
-  const plats = stage.platforms.filter((p) => !beds.has(p)).map((p) => { const r = rootIn(p); return r ? { ...p, height: r.bed - p.y } : p; });
+  const plats = stage.platforms.filter((p) => !beds.has(p)).map((p) => { const r = rootIn(p); return r ? { ...p, height: r.bed - p.y, laid: p } : p; });
   return {
     ...stage, platforms: [...plats, ...decks],
     collectibles: stage.collectibles.map((c) => {
       const r = under(c);
       if (!r) return c;
       const root = stage.platforms.find((p) => rootIn(p) && c.x > p.x - 20 && c.x < p.x + p.width + 20);
-      return { ...c, x: root ? (c.x < root.x + root.width / 2 ? root.x - 30 - (c.x - root.x) : root.x + root.width + 30 + (root.x + root.width - c.x)) : c.x, y: r.y - 10 };
+      return { ...c, x: root ? (c.x < root.x + root.width / 2 ? root.x - 30 - (c.x - root.x) : root.x + root.width + 30 + (root.x + root.width - c.x)) : c.x, y: r.y - 10, laid: c };
     }),
   };
 }
