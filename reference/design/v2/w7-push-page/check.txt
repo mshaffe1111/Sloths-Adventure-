@@ -1,12 +1,12 @@
 1 rule() against both.py: 27 rides, 0 differ
-2 hall 3, looks 0.3 s first: rides B^ | wait+ride B 3.0+2.0 | HOME in 6 s, wrong 0, falls 0
+2 hall 3, looks 0.3 s first: rides B^ | wait+ride B 3.1+2.0 | HOME in 8 s, wrong 0, falls 0
 2 hall 6, looks 0.3 s first: rides A B^ C C C | wait+ride A 3.0+1.6, B 1.3+2.0, C 1.2+1.6, C 1.0+1.6, C 1.0+1.6 | HOME in 19 s, wrong 0, falls 0
 2 hall 8, looks 0.3 s first: rides C B^ A A C | wait+ride C 3.0+1.6, B 1.3+2.0, A 1.2+1.6, A 1.0+2.0, C 1.6+1.6 | HOME in 22 s, wrong 0, falls 0
-2 hall 3, looks 1.2 s first: rides B^ | wait+ride B 3.0+2.0 | HOME in 7 s, wrong 0, falls 0
+2 hall 3, looks 1.2 s first: rides B^ | wait+ride B 2.2+2.0 | HOME in 9 s, wrong 0, falls 0
 2 hall 6, looks 1.2 s first: rides A B^ C C C | wait+ride A 3.0+1.6, B 1.3+2.0, C 1.2+1.6, C 1.0+1.6, C 1.0+1.6 | HOME in 23 s, wrong 0, falls 0
 2 hall 8, looks 1.2 s first: rides C B^ A A C | wait+ride C 3.0+1.6, B 1.3+2.0, A 1.2+1.6, A 1.0+2.0, C 1.6+1.6 | HOME in 26 s, wrong 0, falls 0
-3 hall 3, tries anything, 60 hands: home 60, the middle one 27 s, falls 1.5 each, a sentry over nothing 0 times
-3 hall 6, tries anything, 60 hands: home 60, the middle one 137 s, falls 13.1 each, a sentry over nothing 0 times
-3 hall 8, tries anything, 60 hands: home 60, the middle one 195 s, falls 12.3 each, a sentry over nothing 0 times
+3 hall 3, tries anything, 60 hands: home 60, the middle one 42 s, falls 0.0 each, a sentry over nothing 0 times
+3 hall 6, tries anything, 60 hands: home 60, the middle one 137 s, falls 13.2 each, a sentry over nothing 0 times
+3 hall 8, tries anything, 60 hands: home 60, the middle one 184 s, falls 12.2 each, a sentry over nothing 0 times
 4 no hand: hop 1.0, seen that it closes on air 2.9, back up 0.8, in all 4.7 s
 4 the wrong way up, and down again (hall 6, A twice): A A^ A : 6.3 s

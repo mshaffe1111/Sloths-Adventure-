@@ -6,7 +6,7 @@
 // It goes again only when somebody has stepped off, or when Pokey hops. rule() is models/both.py, line for line; check.cjs holds the two against each other.
 const c=document.getElementById('c'),x=c.getContext('2d'),FH=200,PW=190,LW=22,TH=44,RUN=285,AIR=340,HOP=640,MARCH=190,GAP=32,LAG=.5,SINK=8;
 const HALLS=[
- {H:3,cols:[[],[1]],solid:[[0,0],[0,2],[1,2]],hd:[],in:[1,1],out:[-1,0]},
+ {H:3,cols:[[],[1]],solid:[[0,0],[0,1],[0,2],[1,2]],hd:[],in:[-1,1],out:[-1,0]},
  {H:4,cols:[[0],[1],[0]],solid:[[1,2],[1,3],[0,2]],hd:['R1','R2','R3'],in:[-1,0],out:[1,3]},
  {H:4,cols:[[0,2],[1,3],[0,2]],solid:[[1,2]],hd:['L1','L2','L3','R1','R3'],in:[1,0],out:[1,3]}];
 let hall=0,L,N,WD,W,H,S=1,SW=1,DPR=1,t=0,last=0,P,G,Q,g,R=null,log,dust=[],won=0,cx=0,cy=0,back=0,calm=0,stat;
@@ -50,8 +50,9 @@ function step(dt){t+=dt;for(const d of dust){d.t-=dt;d.x+=d.vx*dt;d.vy+=160*dt;d
   log.push([t,P.x]);while(log.length>1&&log[1][0]<=t-LAG)log.shift();const seen=log[0][1];
   for(const s of G){s.hat-=dt;if(s.wait>0)s.wait-=dt;s.off*=Math.exp(-dt*13);s.go=0;if(!R)s.look=0}
   // they see where he WAS and stop one behind the other, shoulder to shoulder; they never hop
-  if(!P.fall)for(const side of[-1,1]){const l=G.filter(s=>!(s.wait>0)&&(s.x<seen?-1:1)===side).sort((a,b)=>side*(a.x-b.x));let edge=seen;
-    for(const s of l){const m=edge+side*GAP-s.x;if(Math.abs(m)>4&&Math.sign(m)===-side){let n=s.x-side*Math.min(MARCH*dt,Math.abs(m));if(R)n=Math.max(x0(R.q.c)+12,Math.min(x0(R.q.c)+PW-12,n));s.f=-side;const w=way(n-side*10),h=way(s.x);
+  if(!P.fall)for(const side of[-1,1]){const l=G.filter(s=>!(s.wait>0)&&(s.x<seen?-1:1)===side).sort((a,b)=>side*(a.x-b.x));// he stands still on a piece and the last one lacks a little: they shove up, from 32 to 22 px (DIRECT-54, squeeze.py)
+    let edge=seen;const pk=I.dx||R?null:pieceAt(P.x),room=pk?(side<0?P.x-x0(pk.c):x0(pk.c)+PW-P.x)-13:0,gp=pk&&room>=66&&room<96?room/3:GAP;
+    for(const s of l){const m=edge+side*gp-s.x;if(Math.abs(m)>(gp<GAP?1:4)&&Math.sign(m)===-side){let n=s.x-side*Math.min(MARCH*dt,Math.abs(m));if(R)n=Math.max(x0(R.q.c)+12,Math.min(x0(R.q.c)+PW-12,n));s.f=-side;const w=way(n-side*10),h=way(s.x);
         if(w!==null&&Math.abs(n-s.x)>.01){const a=way(n)??h;if(h!==null&&!R&&Math.abs(a-h)>3)s.off+=h-a;s.x=n;s.go=1}}edge=side<0?Math.min(edge,s.x):Math.max(edge,s.x)}}
   if(R)ride(dt);
   let still=!R&&!P.fall&&!P.air&&!I.dx&&G.every(s=>!s.go&&!(s.wait>0));
@@ -80,11 +81,15 @@ function sentry(s){const st='#939ba8',ed='#3a3f49',w=s.go?Math.sin(t*9+s.x)*7:0,
 const rule0=q=>R&&R.ps.includes(q)||rule(q).kind!=='stuck';
 const COL=['#6b7484','#7b8596','#737d8e'],E='#343943',F='#8f99a9';
 function legs(q){const y=q.g*FH+q.y+q.sag,b=q.base??under(q);for(let k=0;k<4;k++){const u=q.d[k];if(u<.02)continue;const X0=x0(q.c)+34+k*40,l=(b-y-TH+6)*u,Y=y+TH-8;x.fillStyle='#565f6e';x.strokeStyle=E;x.lineWidth=2;x.beginPath();x.roundRect(X0-8,Y,16,l+2,7);x.fill();x.stroke();for(let m=1;m<l/66;m++)ln([[X0-5,Y+m*66],[X0+5,Y+m*66]],2,E);if(u>.9)rr(X0-12,b-9,24,10,5,F,E)}}
+// a grip that has held stays closed until that piece, or what it holds on to, moves again. So at the end he lies there hand in hand, wall to wall
+const grips=(q,d)=>{if(!q.hold||!q.hold[d<0?0:1])return 0;const k=q.c+d;if(k<0||k>=N)return 1;const u=at(k,q.g);return u&&!(R&&R.ps.includes(u))?1:0};
+// he lies on floor f from wall to wall, every hand held: how long already (else -1). Then the fingers go gold, and a ring runs along him once, from left to right
+function whole(f){const a=[];for(let k=0;k<N;k++){const q=at(k,f);if(!q||R&&R.ps.includes(q))return -1;a.push(q)}for(let k=0;k<=N;k++)if(!(k>0&&grips(a[k-1],1)||k<N&&grips(a[k],-1)))return -1;return Math.min(...a.map(q=>q.glow))}
 function piece(q){const w=PW,can=rule0(q),sh=R&&R.q===q&&R.ph==='up'&&R.t<.75?Math.sin(t*80)*1.3:q.t>.05?Math.sin(t*70)*1.6:0,y=q.g*FH+q.y+q.sag,busy=R&&R.ps.includes(q);x.save();x.translate(x0(q.c)+sh,y);
   if(!q.down)for(let k=0;k<4;k++){const u=q.f[k];if(u>.5)rr(w-80+k*19,-30*u+4,16,34*u+12,8,F,E)}
   rr(1,0,w-2,TH,15,COL[q.c],E);const i=q.id%3;if(i===0)for(let k=0;k<3;k++)ln([[18+k*15,14],[18+k*15,37]],3,E);else if(i===1){el(w/2-20,23,15,12,'rgba(28,32,40,.28)');ln([[w/2-34,23],[w/2-6,23]],3,E)}else{x.strokeStyle=E;x.lineWidth=3;x.strokeRect(w/2-46,12,34,22);el(w/2-29,23,5,5,E)}
   x.fillStyle='#a9b1bd';x.fillRect(10,0,w-20,5);if(can){x.globalAlpha=q.n?.95:.55+.1*Math.sin(t*2.2+q.id);x.strokeStyle='#ffd98a';x.lineWidth=q.n?4:3;x.beginPath();x.roundRect(1,0,w-2,TH,15);x.stroke();x.globalAlpha=1}if(!q.down)for(let k=0;k<4;k++){const u=q.f[k];if(u<=.5)rr(w-80+k*19,14-u*8,16,34*(1-u)+14,8,F,E)}x.restore();
-  for(const d of[-1,1]){const j=d<0?0:1,X0=d>0?x0(q.c)+w-2:x0(q.c)+2;if(busy&&q.reach[j]>.02)palm(X0+sh,y+22,d,q.reach[j]*.62,q.grab[j]);else if(!busy&&q.hold&&q.hold[j]&&q.glow<1.1){const u=q.glow;palm(X0,y+22,d,.5*Math.min(1,(1.1-u)*4),1)}}
+  for(const d of[-1,1]){const j=d<0?0:1,X0=d>0?x0(q.c)+w-2:x0(q.c)+2;if(busy&&q.reach[j]>.02)palm(X0+sh,y+22,d,q.reach[j]*.62,q.grab[j]);else if(!busy&&grips(q,d)){const m=whole(q.g),u=m-.3*(q.c+(d>0?1:0))-.2;palm(X0,q.g*FH+22+q.y+q.sag,d,.34,1,m>=0?'#ffe2a6':'#8f99a9');if(m>=0&&u>0&&u<1){x.globalAlpha=1-u;x.strokeStyle='#ffd98a';x.lineWidth=4;x.beginPath();x.arc(X0+d*9,y+22,14+u*34,0,7);x.stroke();x.globalAlpha=1}}}
   if(q.glow<.5&&q.hold){x.globalAlpha=1-q.glow*2;x.strokeStyle='#ffd98a';x.lineWidth=5;x.beginPath();for(const d of[-1,1])if(q.hold[d<0?0:1]){const a=x0(q.c)+(d>0?w+11:-11);x.moveTo(a+20+q.glow*70,q.g*FH+22);x.arc(a,q.g*FH+22,20+q.glow*70,0,7)}x.stroke();x.globalAlpha=1}}
 function draw(){x.setTransform(DPR,0,0,DPR,0,0);const px=P.x,hh=(L.H-1)*FH,near=W>H?Math.max(SW,Math.min(H/420,1)):SW,far=near<=SW*1.02||back>0||won,ts=far?SW:near,k=ts<S?.12:.05;S+=(ts-S)*k;
   const vh=H/S,top=-140,bot=hh+TH+16,ty=far||vh>=bot-top?(top+bot)/2:Math.max(top+vh/2,Math.min(bot-vh/2,(R?R.q.g*FH+R.q.y:g*FH)-20+(R&&R.kind!=='up'?40:0))),tx=W/S>=WD+98?WD/2:Math.max(W/S/2-45,Math.min(WD+45-W/S/2,px));cx+=(tx-cx)*.12;cy+=(ty-cy)*.12;
