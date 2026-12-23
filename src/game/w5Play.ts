@@ -50,7 +50,7 @@ import type { Collectible, Enemy, Platform, PlayerState as Player, Vine } from '
 import { FONT_UI } from './fonts.ts';
 // (ENG-W5E: the musical web)
 import { W5Pads, type PadsHost } from './w5Pads.ts';
-import { drawPadsAir, drawPadsBack, drawPadsFront } from './w5PadsLook.ts';
+import { bankVeils, drawPadsAir, drawPadsBack, drawPadsFront, type Veil } from './w5PadsLook.ts';
 import type { LessonPlace } from './dotGuide.ts';
 // (ENG-W5D: the feast at bug size)
 import { FeastPlay } from './w5Feast.ts';
@@ -1252,9 +1252,10 @@ export class W5Play {
   }
   private spans: Array<{ x0: number; x1: number }> | null = null;
   /** (ENG-W5E) the haze behind a web's leaves (world space, after the backdrop, before the mist and the ground) */
-  drawAir(ctx: CanvasRenderingContext2D, view: { x0: number; x1: number }) {
-    if (this.web) drawPadsAir(ctx, this.web, view, this.goldNow());
+  drawAir(ctx: CanvasRenderingContext2D, view: { x0: number; x1: number; y1: number }, platforms: readonly Platform[], foot: number) {
+    if (this.web) drawPadsAir(ctx, this.web, view, this.goldNow(), (this.veils ??= bankVeils(this.web, platforms, foot)));
   }
+  private veils: Veil[] | null = null;
 
   /** (ENG-LIGHT) a light row's sun or moon in the sky (screen space, after the backdrop, before the world) */
   drawSky(ctx: CanvasRenderingContext2D, vw: number, vh: number, t: number) {

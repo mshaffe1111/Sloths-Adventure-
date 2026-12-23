@@ -14,6 +14,7 @@ import { PORTRAIT_VIEW_W } from './cameraFollow.ts';
 import { GIANT_FRAME } from './bossCamera.ts';
 import { setTimedSwing, TIMED } from './physics.ts';
 import { TUNE_KEY } from './humTune.ts';
+import { bankVeils } from './w5PadsLook.ts';
 import { LEVEL_54 } from './direct/level54.ts';
 import type { Platform } from './types.ts';
 
@@ -331,4 +332,16 @@ test('HIS NEXT LEAF is always onward: from the bark the first, on a leaf the one
   assert.deepEqual(now.out.slice(0, 8), []);
   const old = faults((w, i) => (w.st[i].trod >= w.groups[i].pads.length - 1 ? -1 : w.st[i].trod + 1));
   assert.ok(old.out.length > 100, `the old rule: ${old.out.length} faults`);
+});
+
+test('THE BANK UNDER A WEB IS FAR BELOW: on Normal every web of the leaf song over an open drop has its veil, none over a floor; on Easy, a soft bed under every one, none at all; planted (its beds taken away): RED', () => {
+  const at = (s: 'normal' | 'easy', change?: (p: Platform[]) => Platform[]) => {
+    const L = LEVEL_54.layouts[0][s], st = layDirect(threadFixtureLevel(PADS_TOY), L, s) as unknown as { platforms: Platform[]; proto: { w5: { web: W5Web } } };
+    const web = { groups: st.proto.w5.web.groups ?? [] };
+    return { ids: bankVeils(web, change ? change(st.platforms) : st.platforms, L.height).map((v) => web.groups[v.i].id), all: web.groups.map((g) => g.id) };
+  };
+  const n = at('normal'), e = at('easy');
+  assert.deepEqual(n.ids, n.all.filter((id) => id !== 'three' && id !== 'four'), 'Normal: all but the two over moss');
+  assert.deepEqual(e.ids, [], 'Easy: a real floor under every web, and it is the bright one');
+  assert.ok(at('easy', (p) => p.filter((q) => !q.soft)).ids.length > 5, 'planted');
 });

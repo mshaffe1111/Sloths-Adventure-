@@ -9,6 +9,9 @@ import { drawW5, type W5Piece } from './w5Art.ts';
 import { drawLeafPiece } from './leafSprites.ts';
 import { drawHangingSpider } from './w5Creatures.ts';
 import { drawFx } from './bossFx.ts';
+import { MOOD_LOOK } from './w5LightLook.ts';
+import { openDrops } from './w5GapMist.ts';
+import type { Platform } from './types.ts';
 import { BELL, BOW, bowDepth, PADS, type W5Pads } from './w5Pads.ts';
 
 /** a frame of the sheet: its size as drawn (px), where its stand line is under its top (`top`, a leaf's), and its stand-in. A `leaf` is laid turned
@@ -180,8 +183,76 @@ function hazePic(of: 'gold' | 'dusk'): HTMLCanvasElement | null {
   return cv;
 }
 
+/**
+ * THE GARDEN'S BANK UNDER A WEB IS FAR BELOW (the lead, 12-22): the painted strip's mossy bank stands lit just under the leaves, and read as a
+ * floor where a fall costs a heart. Over an OPEN DROP a dusky mist lies across its edge and the shade under it goes down with it; the flowers over
+ * it and, faint, the roots under it stay. Where a real floor lies under the web (Easy's soft beds) there is no drop and no veil: the floor is
+ * the bright one. Its ends run `past` the drop's sides and fade over `fade` px (over a high web nothing hides them). It begins `under` px beneath the web's lowest leaf (the strip goes with the view, so it is each web's own, not the pit's)
+ */
+export const BANK_VEIL = { under: 0, w: 480, h: 240, wisp: 34, edge: 0.88, deep: 0.66, past: 120, fade: 170 } as const;
+export interface Veil { i: number; x0: number; x1: number; y: number; /** the drop's lowest web: its veil is always there; one over it, only while he is at it */ always: boolean }
+/** the webs' veils on a stage: one for each web over an open drop, none where a floor lies under it */
+export function bankVeils(web: Pick<W5Pads, 'groups'>, platforms: readonly Platform[], foot: number): Veil[] {
+  const drops = openDrops(platforms, foot);
+  return web.groups.flatMap((g, i) => {
+    const xs = g.pads.map((p) => p.x), a = Math.min(...xs), b = Math.max(...xs), d = drops.find((q) => q.x0 < (a + b) / 2 && q.x1 > (a + b) / 2), y = Math.max(...g.pads.map((p) => p.y)) + BANK_VEIL.under;
+    return d ? [{ i, x0: d.x0 - BANK_VEIL.past, x1: d.x1 + BANK_VEIL.past, y, always: y > Math.max(d.yl, d.yr) - 40 }] : [];
+  });
+}
+const veils = new Map<string, HTMLCanvasElement>();
+/** one repeat of it; `l`, `r`: fading in from its left, out to its right */
+function veilPic(of: 'gold' | 'dusk', l: boolean, r: boolean): HTMLCanvasElement | null {
+  const key = `${of}${l ? 'l' : ''}${r ? 'r' : ''}`, hit = veils.get(key);
+  if (hit?.width) return hit;
+  if (typeof document === 'undefined') return null;
+  const cv = document.createElement('canvas'), W = 160, H = 80;
+  cv.width = W;
+  cv.height = H;
+  const c = cv.getContext('2d');
+  if (!c) return null;
+  const px = c.createImageData(W, H), { mist, deep } = MOOD_LOOK[of], ease = (v: number) => { const u = Math.min(1, Math.max(0, v)); return u * u * (3 - 2 * u); };
+  for (let x = 0; x < W; x++) {
+    const w = (x / W) * Math.PI * 2;
+    for (let y = 0; y < H; y++) {
+      const d = (y / (H - 1)) * BANK_VEIL.h, i = (y * W + x) * 4, wisp = BANK_VEIL.wisp * (0.5 + 0.24 * Math.sin(w * 2 + d / 50) + 0.16 * Math.sin(w * 5 + 1.7 - d / 70) + 0.1 * Math.sin(w * 9 + 0.6)), e = d - wisp;
+      // (over the moss's edge the mist, already dusky; from there down the drop's own dark, the roots faint in it)
+      const s = 0.34 + 0.66 * ease((e - 6) / 96), a = ease(e / 42) * (BANK_VEIL.edge + (BANK_VEIL.deep - BANK_VEIL.edge) * ease((e - 60) / 90));
+      for (let j = 0; j < 3; j++) px.data[i + j] = Math.round(mist[j] + (deep[j] - mist[j]) * s);
+      const u = (x + 0.5) / W * BANK_VEIL.w, end = (l ? ease(u / BANK_VEIL.fade) : 1) * (r ? ease((BANK_VEIL.w - u) / BANK_VEIL.fade) : 1);
+      px.data[i + 3] = Math.round(255 * a * end);
+    }
+  }
+  c.putImageData(px, 0, 0);
+  veils.set(key, cv);
+  return cv;
+}
+function drawVeils(ctx: CanvasRenderingContext2D, web: W5Pads, rows: readonly Veil[], view: { x0: number; x1: number; y1: number }, gold: number) {
+  const V = BANK_VEIL;
+  for (const v of rows) {
+    const near = v.always ? 1 : web.focus[v.i] ?? 0;
+    if (near < 0.02 || v.x1 <= view.x0 || v.x0 >= view.x1 || v.y >= view.y1) continue;
+    // (whole repeats, each a little wider or narrower, so its two ends are its own)
+    const n = Math.max(1, Math.round((v.x1 - v.x0) / V.w)), w = (v.x1 - v.x0) / n, h = Math.min(V.h, view.y1 - v.y);
+    for (const of of ['gold', 'dusk'] as const) {
+      const k = near * (of === 'gold' ? gold : 1 - gold);
+      if (k <= 0.01) continue;
+      ctx.save();
+      ctx.globalAlpha *= k;
+      ctx.imageSmoothingQuality = 'low';
+      for (let q = 0; q < n; q++) {
+        const x = v.x0 + q * w, pic = x + w <= view.x0 || x >= view.x1 ? null : veilPic(of, q === 0, q === n - 1);
+        if (!pic) continue;
+        ctx.drawImage(pic, 0, 0, pic.width, (h / V.h) * pic.height, x, v.y, w, h);
+        if (view.y1 > v.y + V.h) ctx.drawImage(pic, 0, pic.height - 1, pic.width, 1, x, v.y + V.h - 0.5, w, view.y1 - v.y - V.h + 0.5);
+      }
+      ctx.restore();
+    }
+  }
+}
+
 /** that haze (world space, over the backdrop and under the ground and the mist: what he stands on stays as sharp as the leaves) */
-export function drawPadsAir(ctx: CanvasRenderingContext2D, web: W5Pads, view: { x0: number; x1: number }, gold = 0) {
+export function drawPadsAir(ctx: CanvasRenderingContext2D, web: W5Pads, view: { x0: number; x1: number; y1: number }, gold = 0, rows: readonly Veil[] = []) {
+  drawVeils(ctx, web, rows, view, gold);
   for (const [i, g] of web.groups.entries()) {
     const near = web.focus[i] ?? 0;
     if (near < 0.02) continue;
