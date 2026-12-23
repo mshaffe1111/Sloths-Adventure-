@@ -109,9 +109,10 @@ export function build62(s: Setting, from = 1, to = 10): { layout: DirectLayout; 
     const x0 = x;
     // (past its tree it runs on bare, 170 px: room to come up and hop on. With 40 px there every one of 17 plays dropped off its tip into the pool and never met the
     //  next root's end: READ-2's reading)
-    const one = claw(60, 770, 134, { from: 'left', stumps: [[240, 320]], trunk: [430, 600], name: 'one' }); petal(one[0] + 110, 134);
+    // (90 px of open water before each of the two: over the middle of it he is out of reach of either root, so a fall there is a swim)
+    const one = claw(90, 770, 134, { from: 'left', stumps: [[240, 320]], trunk: [430, 600], name: 'one' }); petal(one[0] + 110, 134);
     b.says!.push({ x: a[1] - 170, text: LINES_62.under, teach: true, warn: true, does: 'claw-under', passX: one[0] + 330 }, { x: one[0] + 180, text: LINES_62.up, teach: true, does: 'claw-up', passX: one[1] + 240 });
-    const two = claw(60, 700, 160, { trunk: [170, 350], stumps: [[430, 510], [580, 654]], knob: true, name: 'two' }); petal(two[0] + 80, 160);
+    const two = claw(90, 700, 160, { trunk: [170, 350], stumps: [[430, 510], [580, 654]], knob: true, name: 'two' }); petal(two[0] + 80, 160);
     b.says!.push({ x: two[0] + 10, text: LINES_62.round, teach: true, does: 'claw-round', band: [WATER - 420, WATER - 4], passX: two[1] + 10 });
     x += 80;
     b.water!.push({ kind: 'clear', x0, x1: x, y: WATER, bed: BED, fish: 9, dress: [{ n: 'root-arch', x: x0 + 640, b: BED + 6, w: 340 }], petals: [[x0 + 420, WATER + 120], [x0 + 900, WATER + 90]] });
