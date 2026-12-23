@@ -38,7 +38,7 @@ const SCENES = [
   { toy: '6-3', name: 'd-door', at: { x: 'door' }, s: 2, shots: [0.8] },
   { toy: '6-3', name: 'a-heron', at: { heron: 3 }, s: 5, shots: [0.3, 1.6, 2.6] },
   { toy: '6-3', name: 'b-look', at: { x: 'look' }, s: 3, shots: [1.6] },
-  { toy: '6-3', name: 'c-herd', at: { herd: 1 }, s: 44, pilot: true, shots: ['bank', 'first', 'second', 'third', 'hang', 'pass', 'wait', 'dropped', 'calf', 'last', 'in', 'breath', 'over', 'yawns', 'late'] },
+  { toy: '6-3', name: 'c-herd', at: { herd: 1 }, s: 44, pilot: true, shots: ['bank', 'first', 'second', 'third', 'hang', 'pass', 'wait', 'dropped', 'tired', 'calf', 'otter-rings', 'otter', 'last', 'in', 'breath', 'over', 'yawns', 'late'] },
 ];
 const up = async () => { try { return (await fetch(`http://127.0.0.1:${port}/`)).ok; } catch { return false; } };
 let vite = null;
@@ -92,7 +92,7 @@ await Promise.all([{ id: 'upright', viewport: { width: 390, height: 844 } }, { i
         if (sc.hopAt && window.__t > sc.hopAt && window.__t < sc.hopAt + 0.06) pad = { flick: true, right: true };
         else if (sc.hopAt && window.__t > sc.hopAt && !p.grounded) pad = { right: p.x < w.rows[sc.at.row].head.x + 34 };
         if (sc.pilot) {
-          const h = w.herds[sc.at.herd], q = h.now(), l = h.lines[h.line].b;
+          const h = w.herds[sc.at.herd], q = h.now(), l = h.lines[h.line].b, rs = e.pieces.find((z) => z.kind === 'rings')?.now ?? [], ot = rs[rs.length - 1];
           if (h.over) pad = {};
           else if (h.air >= 0 && !p.grounded) pad = { hold: true, right: p.y < h.h.y - 215 && p.x < h.h.plan.x1 + 40, left: p.x > h.h.plan.x1 + 90 };
           else if (p.hanging) pad = h.passing && l[0].phase === 'up' && Math.abs(l[0].x - p.x) < 40 && Math.abs(l[0].v) < 12 && (window.__w += 1 / 30) > 1 ? { down: true } : {};
@@ -102,7 +102,8 @@ await Promise.all([{ id: 'upright', viewport: { width: 390, height: 844 } }, { i
             const here = q.here, lip = here ? here.x + here.w / 2 : h.h.row.x, last = h.started && h.cur === l.length - 1;
             if (last && h.line === 0) { pad = p.x > h.h.plan.arches[0].x0 + 30 && window.__w > 0.6 ? { flick: true } : {}; if (pad.flick) window.__w = 0; }
             else if (last && h.h.row.breath) pad = {};
-            else if (window.__w > (h.started ? 1 : 1.6) && !(last && h.s < h.by - 4)) { pad = p.x > lip - 26 ? { flick: true, right: true } : { right: true }; if (pad.flick) window.__w = 0; }
+            else if (h.line === 1 && h.cur === l.length - 2 && ot && ot.phase !== 'quiet') pad = {};
+            else if (window.__w > (!h.started ? 1.6 : h.line === 1 && (h.cur === 1 || h.cur === 2) ? 0.3 : 1) && !(last && h.s < h.by - 4)) { pad = p.x > lip - 26 ? { flick: true, right: true } : { right: true }; if (pad.flick) window.__w = 0; }
           } else { const tx = q.next ? q.next.x : h.h.plan.x1 + 70; pad = { right: p.x < tx - 12 }; }
         }
         window.__air = !p.grounded;
@@ -114,7 +115,7 @@ await Promise.all([{ id: 'upright', viewport: { width: 390, height: 844 } }, { i
       }
       e.render();
       const h = w.herds[1] ?? null, l = h?.lines[h.line].b;
-      const now = !h ? null : h.over ? (h.overT < 1 ? 'over' : h.bye.filter((b) => b.yawn >= 0 && b.yawn < 2).length >= 2 ? 'yawns' : h.bye[h.bye.length - 1].yawn > 0.6 && h.bye[h.bye.length - 1].yawn < 1.5 ? 'late' : null) : h.passing ? (l[0].v < 12 && l[0].phase === 'up' ? 'wait' : l.slice(1).some((b) => Math.abs(b.x - p.x) < 40) ? 'pass' : 'hang') : !h.started ? 'bank' : h.air > 2.9 && !p.grounded ? 'breath' : !p.grounded ? null : h.line === 0 ? ['first', 'second', 'third', 'fourth'][h.cur] : (h.air >= 1.7 ? 'in' : ['dropped', 'calf', 'last'][h.cur]);
+      const now = !h ? null : h.over ? (h.overT < 1 ? 'over' : h.bye.filter((b) => b.yawn >= 0 && b.yawn < 2).length >= 2 ? 'yawns' : h.bye[h.bye.length - 1].yawn > 0.6 && h.bye[h.bye.length - 1].yawn < 1.5 ? 'late' : null) : h.passing ? (l[0].v < 12 && l[0].phase === 'up' ? 'wait' : l.slice(1).some((b) => Math.abs(b.x - p.x) < 40) ? 'pass' : 'hang') : !h.started ? 'bank' : h.air > 2.9 && !p.grounded ? 'breath' : !p.grounded ? null : h.line === 0 ? ['first', 'second', 'third', 'fourth'][h.cur] : (h.air >= 1.7 ? 'in' : h.cur === 3 ? (['rings', 'hang'].includes(e.pieces.find((z) => z.kind === 'rings')?.now.at(-1)?.phase) ? 'otter' + (e.pieces.find((z) => z.kind === 'rings').now.at(-1).phase === 'hang' ? '' : '-rings') : null) : ['dropped', 'tired', 'calf', null, 'last'][h.cur]);
       return { t: +window.__t.toFixed(2), now, x: Math.round(p.x), y: Math.round(p.y), vy: Math.round(p.vy), g: p.grounded, hang: !!p.hanging, line: h?.line, cur: h?.cur, by: h ? Math.round(h.by - h.s) : 0, air: h?.air, l0: l?.map((b) => `${Math.round(b.x)}${b.phase[0]}`).join(' ') };
     };
   });
