@@ -112,6 +112,17 @@ test('under a rock that hangs in it the water goes on: a floor of its own there,
   }, flats((_t, L) => { L.beats[0].floors!.push({ x0: 1700, x1: 1900, y: 700, thin: 150 }); }));
 });
 
+test('under several things that hang on one another the floor still has its sand, from side to side', () => {
+  // (a deck, a post on its top, a post under it, and one against its side: a wreck's bow)
+  const stack = [{ x0: 1700, x1: 2000, y: 700, thin: 140 }, { x0: 1700, x1: 1750, y: 580, thin: 120 }, { x0: 1700, x1: 1810, y: 810, thin: 90 }, { x0: 1905, x1: 2000, y: 600, thin: 100 }, { x0: 2000, x1: 2100, y: 510, thin: 330 }];
+  onToy(() => {
+    const r = new RealPlay(LOW_TOY, 1), beds = water(r).beds[tide(r).row.water] as Bed[];
+    run(r, 2, {});
+    for (let x = 1690; x < 2110; x += 5) assert.ok(beds.some((b) => b.y === F.ground && !b.bare && x >= b.x0 - 5 && x < b.x1 + 5), `sand on the floor at x ${x}`);
+    sandLies(r, 'the sea out');
+  }, flats((_t, L) => { L.beats[0].floors!.push(...stack); }));
+});
+
 test('a gray puddle in the sea\'s stretch: it has him while the sea is out, is gone once it is in, and lies there again at the next start', () => {
   onToy(() => {
     const r = new RealPlay(LOW_TOY, 1), mid = (F.puddle[0] + F.puddle[1]) / 2;

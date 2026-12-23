@@ -9,7 +9,7 @@ import { DRY, FLOATS, MAST, mastTurn } from './tide.ts';
 import { TANK, type TankRow } from './tank.ts';
 import type { OpenWaterRow } from './openWater.ts';
 import { skyHour, skyHourKey, thin } from './skyHours.ts';
-import { clearFoot, drawClearBody, drawClearFront, drawMud, drawSand, grayFoot, WATER_FRAMES, type Bed, type WaterView } from './openWaterArt.ts';
+import { clearFoot, drawBankToes, drawClearBody, drawClearFront, drawMud, drawSand, grayFoot, WATER_FRAMES, type Bed, type WaterView } from './openWaterArt.ts';
 
 /** the floats' pictures: where on the sheet, how far down the picture its deck lies (a share of its height), how much wider than its floor it is drawn */
 export const FLOAT_URL = new URL('../assets/w6/tide-floats.webp', import.meta.url).href;
@@ -125,6 +125,7 @@ export function drawUnderBanks(ctx: G, r: OpenWaterRow, front: number | undefine
 /** the water is out: its sand lies there wet, a puddle here and there (the same sand as under water, so nothing changes under his feet as it comes) */
 export function drawWetFloor(ctx: G, r: { x0: number; x1: number; bed: number }, beds: readonly Bed[], time: number, v: WaterView): void {
   drawSand(ctx, { kind: 'clear', x0: r.x0, x1: r.x1, y: r.bed - 40, bed: r.bed }, beds, time, v, []);
+  drawBankToes(ctx, beds, v);
   const c = pic('puddle'), f = TIDE_FRAMES.puddle;
   if (!c) return;
   for (const b of beds) for (let k = Math.ceil(Math.max(v.x0 - 170, b.w0 + 110) / 430); k * 430 < Math.min(v.x1 + 170, b.w1 - 110); k++) {
