@@ -1,26 +1,27 @@
-# 6-4, out and back as one gray road: the first look (12-23, after the lead's GO)
+# 6-4, out and back as one gray road: second look (12-23, 11:17 AM, after the lead's seven notes)
 
-Everything here ran on a throwaway copy with the mud and tide branches joined (never pushed), the tide's check reading mud as dug, dry dips for puddles. Not the level yet: no word, light, mast or puddle of its own.
-Stills: `road-upright.jpg`, `road-sideways.jpg` (1x, 6-1's sky, World 6's own stand-in wood); `road-walls.jpg` (the walls again, a stone look tried). In the two road sheets the mud still stands in the wet pictures:
-that was my script, put right in `road-walls.jpg`.
+All of it runs on a throwaway copy with the mud and tide branches joined (never pushed). Not the level yet: no word, mast, table, footprint or puddle. Patched there only, `stand-ins.diff.txt`: the tide's check reads mud as dug, no sand on mud,
+the light in the holes. ART-W6's copper sky is laid over the old strips; the water's and the sand's colours are my tint.
+Stills: `road-evening.jpg` first (ten places, both shapes), then `road-upright.jpg`, `road-sideways.jpg` (all). The grey stumps are the nest, the doorstep and the log; the barrels are real. The row as it now lies: `plan-row.jpg`, `plan-sketch.ts.txt`.
+
+## The lead's notes
+1. **The tall walls**: the wide root body, 240 to 250 px. They read as shut. No painting asked for beyond the stern.
+2. **His hole**: the slab of sand is gone with one word changed (`openWaterPiece.ts`, `bedsOf`: it lays sand on every solid top over 80 px, soft mud too). The cause I first gave ENG-W6TIDE was wrong; put right with them.
+3. **Over the table**: the floor there now stands at 430, on a hill. He swims about 200 px over it, 260 at the surface. Upright it is in the picture; sideways only from the lower line, so the petals must take him down.
+4. **Light through each hole**: in, as a stand-in: one glow in the hole and a shaft leaning up to where he comes from. Sideways the third and the stern's hole lie under the picture, and the shaft is what tells him.
+5. **The same evening**: yes, see the stills.
+6. **The start**: the slow look shows the door in both shapes, nothing under the bar.
+7. **One more thing to do on the way home**: a third root wall at 7510 to 7760, dug on the way out (it takes the flats' mound's place, still eight digs), dived through on the way home.
 
 ## Counted
-- **The leap past the mast: he COULD skip it.** One leap and the second jump in the air put him on the door's ledge at 970 (372 of 2592 tries). My "290 px from three quick leaps" was wrong: the engine stops a leap at 910 px/s.
-  Now the door stands at 1075, the nest at 930, the start's floor at 550: **0 of 2592 tries reach it** from the water, and 0 of 90 from the barrel or the log.
-- **The last leap was unfair** as drawn (4 of 45 ways of pressing). With the barrels nearer, a gap of 160: 18 of 45; from the log 36 of 45; nest to door 19 of 45. The shared hand reads these three when the level is laid.
-- **The sea comes in 5.0 s.**
-- **Home, steered by a script:** 54 to 55 s from the last wall to under the door, 5 s of it standing on the canoe (my script's fault). So about 50 s, plus the mast and the door. Dawdling 0.3 s at each place: 57 s. Over the keel and through the
-  wreck's cabins take the same time: two roads there, both his.
-- **The longest stretch with nothing but swimming on: 7.4 s**, then 5.2 and 4.3.
-- **The mud never came nearer than 8191 px.** Need 3 is real.
-- The quickest whole run, added up: about 2:05. Tight. If a real run is under 2:00 I lengthen the flats.
+- **The door past the mast:** 0 of 2592 leaps reach it, on the row with the wide walls.
+- **Home by a script:** 53 s to the foot of the door (57.6 less 5 on the canoe, my script's fault). The third wall added about 3 s. Longest stretch with nothing to do: 5.2 s (it was 7.4).
+- **Out by bots:** 12 of 14 runs all the way, 62 to 73 s, the slow child 91 to 98. **Two stop at the creaking planks, x 2401** (expert, Normal, seed 2; child, Easy, seed 2). Cause not found yet. OPEN, mine.
+- **The quickest whole run still adds up to about 2:05**, and that is a sum, not a run. The first real run decides if the way home needs one thing more.
 
-## What looks wrong
-1. **His own hole looks shut.** The sand the tide lays on every floor stays in the water where the dug mud's top was: a slab floating in the hole. The tide's.
-2. **The two tall walls he dives under draw as thin twisted strings**, 130 px wide and 550 to 730 tall, whichever look I give them. Nobody would read a wall, so nobody would dive. Needs a painted stern and a painted rock, or a wider body.
-3. **Upright, over the table, he sees blank blue** with one petal in it. The footprints are needed there most.
-4. **Sideways, the door and the nest are behind the HUD** or off the top. The slow look at the start must run sideways too, and the nest must not stand under the bar.
-5. The rocks and the boat hang, as known.
+## A TRAP, for the engine
+**A child who holds left and slides down at a wall never gets through the hole.** Held toward a wall he is taken UP it, whatever else the thumb does (`swim.ts`, `openStep`: `up`, meant for getting out onto a bank). Tried at all three walls, 6 s each: 0 of 3.
+Letting go of left first, then left at the bottom: 3 of 3, in 4.1 to 4.9 s. It should lift him only at a side he can climb out over (70 px or less over the water). `dive-at-the-wall.ts.txt`.
 
 ## Ready to lay with the level (nothing of this is in the game's files yet)
 | What | Where | Words |
