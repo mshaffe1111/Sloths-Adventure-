@@ -27,6 +27,12 @@ For an engineer: a piece that puts Pokey back by its own hand, not by `host.setB
 - A roof leaf's noon shaft fades out on the ground; the dark under a roof is a night to the level check (6-9).
 
 ## In the level check and the bots
+- The level check knows bucket chains, and that 30 px of water is no swim (6-7's row: 96 complaints before, none after).
+- `fallEnds.test.ts` takes water he can swim in as an end: clear, or gray while a light is on it (6-9).
 - A walk-under slot is no longer named under the top of a water, or under a running bucket (6-7).
 - Out of the water onto any part of a floor of his way, a bot's swim is behind him (6-8).
 - A bot hops a dark gap in lit gray that no light ever reaches (6-9).
+
+## Known, not cured
+- `artUse.test.ts`: eight World 5 pictures. Not yours.
+- The flat dark band over low gray, held sideways (6-5). ENG-LIGHT has the cure and is making it cheaper; it comes as the first commit after this.
