@@ -32,10 +32,17 @@
   /** its picture is not its block's own but a piece's, and stays when the block is taken away (plankPiece.ts, a water's sand): asked whose drawing begins there */
   const byPiece = (p) => !!(p.planks || p.hung === 'board' || p.bed);
 
+  /** THE STONES THAT CLIMB WITH HIM (climbStones.ts, 7-2): a stone is judged at every place it comes out at, not only where it starts */
+  const climb = () => e().pieces?.find((q) => q.kind === 'climbStones');
+  const putStone = ([k, i, j]) => { const c = climb(), r = c.runs[k][i]; Object.assign(r, { phase: 'rest', t: 0, at: j, to: j, trod: false, on: false }); c.place(k, i); };
+
   function list() {
-    const g = e(), all = g.platforms, out = [];
+    const g = e(), all = g.platforms, out = [], C = climb(), stones = new Set((C?.rows ?? []).flatMap((c) => c.ids));
+    if (C && !C.plats.length) C.find({ platforms: all });
     const own = new Set([...(g.paintedPlats ?? []), ...(g.drawPlats ?? [])].map((p) => p.id));
+    for (const [k, c] of (C?.rows ?? []).entries()) c.stones.forEach((s, i) => s.places.forEach((q, j) => { const p = all.find((z) => z.id === c.ids[i]); out.push({ i: all.indexOf(p), id: p.id, x0: q.x - p.width / 2, x1: q.x + p.width / 2, y: q.y, px: q.x - p.width / 2, w: p.width, h: p.height, type: p.type, art: `stone ${j}`, soft: false, listed: false, shut: false, turns: false, stone: [k, i, j] }); }));
     all.forEach((p, i) => {
+      if (stones.has(p.id)) return;
       const xs = [];
       for (let x = p.x + 4; x <= p.x + p.width - 4; x += 8) xs.push([x, open(all, p, x)]);
       // (runs he can stand on, each cut into stretches)
@@ -57,6 +64,7 @@
   function frame(s) {
     const g = e(), p = g.player, x = (s.x0 + s.x1) / 2;
     hidden = false;
+    if (s.stone) putStone(s.stone);
     Object.assign(p, { x, y: s.y, vx: 0, vy: 0, grounded: true, climbing: false, hanging: false, isVineSwinging: false });
     g.nearSwingVine = null;
     // (and what he stands on: the view opens to the landing across from THAT floor)
@@ -520,5 +528,23 @@
   }
   function stillFalse(q, at) { over(q, at); settle(5); const g = e(); return { u: g.canvas.toDataURL('image/jpeg', 0.88), b: boxOf({ x0: q.x0, x1: q.x1, y: Math.min(q.ya, q.yb) }) }; }
 
-  window.__floorsee = { lookDown, stillDown, held, gaps, lookFalse, stillFalse, list, plant, blind, back, steady, wait, look, frame, still(s) { const p = e().player; frame(s); settle(5); const u = e().canvas.toDataURL('image/jpeg', 0.85); void p; return { u, b: boxOf(s), W: e().canvas.width, H: e().canvas.height }; } };
+  /**
+   * --ledges: where he CLIMBS (7-2, the lead, 12-23): from this floor, a painted line within his leap (to LEAP px at his side, to HIGH over his feet) that looks like something to
+   * land on and is nothing: RUN px of it unbroken, the like of a real floor under it. `real`: how strongly the floor he stands on shows its own top
+   */
+  function ledges(s) {
+    const LEAP = 300, HIGH = 200, WIDE = 200, g = e(), x = (s.x0 + s.x1) / 2, on = g.platforms.filter((p) => !gone(p)).map((p) => ({ x0: p.x - 6, x1: p.x + p.width + 6, y0: p.y - 14, y1: p.y + Math.max(p.height + 20, 75) })); // (a floor 20 deep is painted 55 deep, its underside a line of its own)
+    frame(s); hidden = true; g.gameTime = 100;
+    return bare(() => {
+      const A = edge(Math.max(s.px, x - 100), Math.min(s.px + s.w, x + 100), s.y - 12, s.y + 12), out = [];
+      for (let x0 = x - LEAP; x0 < x + LEAP; x0 += WIDE / 2) for (let y = s.y - HIGH; y < s.y - 20; y += 45) {
+        const near = on.filter((p) => p.x1 > x0 && p.x0 < x0 + WIDE && p.y1 > y - 8 && p.y0 < y + 61), l = edge(x0, x0 + WIDE, y, y + 45, false, A?.under ? [A.under] : null, near);
+        if (l && l.run >= 90 && l.part >= 0.45) out.push({ x: Math.round(x0 + WIDE / 2), y: l.y, run: l.run, force: Math.round(l.force) });
+      }
+      return { real: Math.round(A?.force ?? 0), out: out.sort((p, q) => q.force - p.force) };
+    });
+  }
+  function stillHere(s) { frame(s); settle(5); return e().canvas.toDataURL('image/jpeg', 0.88); }
+
+  window.__floorsee = { ledges, stillHere, lookDown, stillDown, held, gaps, lookFalse, stillFalse, list, plant, blind, back, steady, wait, look, frame, still(s) { const p = e().player; frame(s); settle(5); const u = e().canvas.toDataURL('image/jpeg', 0.85); void p; return { u, b: boxOf(s), W: e().canvas.width, H: e().canvas.height }; } };
 })();
