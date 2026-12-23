@@ -39,8 +39,8 @@ For DIRECT-52 (7-2, 7-4, 7-6), DIRECT-54 (7-3, 7-7, 7-8, 7-9), DIRECT-63 (7-5), 
 | | on the way on | the stone | THE | lit | |
 | **7-5** | the card | goal | Find out who is awake. | card | ruled |
 | | his own steps, very loud | Pokey | I'm the loudest thing in these ruins. That has never happened before. | 7.5 | BUILT |
-| | the flag after the gap, nothing asked of him; all of them stand looking toward the far door | narrator | Every statue faces the temple, waiting for someone to finish a sentence. | 7.5 | SHORT, moved here from 7-4's hall. FLOOR is the next word he meets |
 | | the first one has woken and lifted his moss | Pokey | Good afternoon. Don't get up. | 4 | NEW. He is standing |
+| | the flag after the gap, nothing asked of him; all of them stand looking toward the far door | narrator | Every statue faces the temple, waiting for someone to finish a sentence. | 7.5 | SHORT, moved here from 7-4's hall. FLOOR is the next word he meets |
 | | he has knocked on three dusty ones, can't find it | Pokey | No dust on his feet. This one walks. | 5.5 | NEW |
 | | the wall behind the door | the stone | FLOOR | lit | |
 | *halfway* | *the chapter, whole* | | *"Excuse me. Do you know the way up?" … **"Thanks for not interrupting."*** | | BUILT. **④** |
