@@ -1,10 +1,11 @@
 # ENG-W7DIG: carved pictures that play: the three digs and the two crossings (12-23)
 
-Branch t-eng-w7face, base 967e46e5. The lead has played the first two digs and put them on Matt's private page. They have played the first
-crossing too, and their three notes are in. **Matt has not played yet.** CHECKED = I ran it or looked at it.
+Branch t-eng-w7face, base 967e46e5, and since 88f121346 World 6's base too (t-eng-w6lights 76bcbeefd merged in). The lead has played the first two digs
+and both crossings and accepted them; Matt has the first two digs and the first crossing on private pages. **What Matt thinks is not known yet.** CHECKED = I ran it or looked at it.
 
 **Play it:** `python3 tools/testlink/build.py --toy dig`, then serve `tools/testlink/dist-toy-dig/` (74 files, 20 MB). Built only, not put anywhere.
-A page that opens on the crossing, for Matt: `--toy dig --first cross`, in `dist-toy-dig-cross/` (the water is not on that one).
+A page that opens on the crossing, for Matt: `--toy dig --first cross`, in `dist-toy-dig-cross/`: the feet, then straight on to
+the water. Matt's is built at 7062a1498.
 Walk to the big carving, stand still, and he is in. Thumb anywhere. The "•••" chip holds the pictures, stone or fireflies, sound, and the plays written down.
 
 ## Worst first
@@ -12,10 +13,19 @@ Walk to the big carving, stand still, and he is in. Thumb anywhere. The "••�
 2. **On the first dig my scripted finger does badly:** one beast under a stone, then caught three times, and kindness takes the other. The practice
    hands do far better. Watch where Matt goes after the first stone.
 3. **On the second dig most practice hands go round the pair** and never settle them (ordinary and child settle two or more in 25 and 21 of 150). Allowed.
-4. **The hearts and the picture have not been seen together** sideways, where they should sit beside it.
-5. **Under the picture, upright, is a dark empty half of the screen.** Fine for the toy; the lead wants the temple's own floor and wall there.
-6. **Nobody has played the water crossing or the third dig.**
-7. **Not in:** a tap as a tickle, the giants looking away while he sits in the eleventh chair, level bots that can play a picture, anything for World 8's list.
+4. **The picture growing on to the hall runs off the screen**, upright most of all: he sees a corner lie down, not the whole. The brief asks for the view to be
+   pulled back for those two seconds; the engine can't yet.
+5. **After the fall, standing still, he sees almost nothing changed**, sideways nothing: the first shaft is off the screen.
+6. **The hearts and the picture have not been seen together** sideways, where they should sit beside it.
+7. **Not in:** the petals and the heart on dig 3's hall and on its picture's top line, a tap as a tickle, the giants looking away while he sits in the eleventh
+   chair, level bots that can play a picture, anything for World 8's list. **Nobody has played dig 3 or the fall.**
+
+## He digs, and it falls (7-6; joined with ENG-W6LIGHTS's hall, 2:00 PM)
+The carving hangs over the sill of the hall. Done, it does not go back into its wall: it holds a moment and grows till every square lies on its bay, and the hall
+falls where he dug. The picture hands its squares to every piece on the stage (`PieceHost.handOut`, `StagePiece.takeSquares`); the court's wall can take the same.
+CHECKED on the engine (`src/game/digFalls.test.ts`), all three digs played by a hand, Normal and Easy: every square he hollowed is air, every other rock; it falls
+without a step from him; a road out of every dig tried; out by thumb at all three doors; not one frame without his picture; left unfinished, the hall stands.
+By a finger on the page: all three dug, and down into the hall, both ways up. It walks and drops; the claw by real touch is ENG-W6LIGHTS's to look over.
 
 ## The crossing (7-3, first carving), SCOUT-W7's page square by square
 He carries one small animal at a time under four rows of giants' feet into five chairs. Feet go by whole squares; the shadow falls 0.5 s before
@@ -85,21 +95,23 @@ CHECKED with a real touch on the built page: a corner without lifting takes abou
 on a busy machine. It answers. Whether it feels good only a hand can say.
 
 ## The frame
-One 9 by 9 board both ways up; turned mid-dig on the page, nothing restarts. He may leave and come back to a picture as he left it, and one step away is
+One 9 by 9 board both ways up; turned mid-dig on the page, nothing restarts. The hall he stands in lies round it, dimmed; upright he stands whole under it. He may leave and come back to a picture as he left it, and one step away is
 enough for the wall to take him again. A level's row names the rule and the material. Two rules are in (dig, cross), five pictures and Easy's two.
 One switch by which a mode owns both thumbs: `InputEngine.takeThumbs(reader)` (src/game/thumbs.ts). With no owner the touch layer is as it was.
 
 ## Checks
-- `pictureDig.test.ts` 22 pass, `pictureCross.test.ts` 14 pass. Planted faults: 61. Five stayed green at first: four were holes in my tests, now closed,
-  and one a line that did nothing, now gone. All go red.
+- `pictureDig.test.ts` 23 pass, `pictureCross.test.ts` 14, `digFalls.test.ts` 4, and ENG-W6LIGHTS's `dugHall.test.ts` with them. Planted faults: 61 in the pictures. Five stayed
+  green at first: four were holes in my tests, now closed, and one a line that did nothing, now gone. Seven more in the join: all red at once.
+- **On the merged branch** the lock, the drawing check and the game build have not been run; every game test is running as this is written.
+Before the merge:
 - The lock: 100 of 100 stages unchanged (on 8a95b4269; since then only the pictures' own files, their wall piece, src/game/thumbs.ts, the toy and tests changed).
 - The drawing check: PASS (on a65561712, before the crossings; no level has a carving, so it does not measure one).
-- The wider files, on 86ff92f05: 2,416 pass, 1 fail (LINK-ROOM, red before I started). All 321 related files are running again on 39fbf3fbb as this is written.
+- The wider files, on 86ff92f05: 2,416 pass, 1 fail (LINK-ROOM, red before I started). 
 - tsc and generalitycheck clean. The game build and its size check passed on 2d175afcf.
 
 ## Time
-11:56 AM to 1:42 PM ET. Cost is not something I can see from here.
+11:56 AM to 2:02 PM ET. Cost is not something I can see from here.
 
 Pictures: `first-stone-upright.jpg`, `first-fireflies-upright.jpg`, `first-stone-sideways.jpg`, `second-upright.jpg`, `second-sideways.jpg`,
 `crossing-upright.jpg`, `crossing-sideways.jpg`, `water-upright.jpg`, `water-sideways.jpg`, `third-upright.jpg`,
-`third-sideways.jpg`.
+`third-sideways.jpg`, `hall-round-it.jpg`, `it-falls-upright.jpg`, `it-falls-sideways.jpg`.
