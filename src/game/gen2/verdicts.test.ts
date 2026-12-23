@@ -241,7 +241,8 @@ test('the verdict path holds no closed-form figure: reach.ts and verdicts.ts nam
 // its fills are the same with and without the walkedSpan.ts branch (reference/qa-reports/INT-10c/mainpins.txt, pin71.mts). Back to main's
 // pins exactly on link #5 (INT-11 11-15): with placement main's lay again (INT-10d) both stages build as main builds them, all four hashes)
 const MAIN: Record<string, [string, string]> = {
-  // (6-7 stands where 5-7 did: 5-7 is laid by hand since 12-22 and no roll builds it. Its hashes are live main's, ba83039a1, taken there)
+  // (6-7 stands where 5-7 did, the lead's yes, 12-23: the case asks that a ROLLED stage builds as on live main, and 5-7 is laid by hand since 12-22, so no
+  //  roll builds it. 6-7's hashes were taken on main ba83039a1 itself. When World 6 goes hand-made this needs the next stage still rolled, the same way)
   '6-7 normal': ['2df6d2e52614d6b7', '210fb896599c6be0'], '6-7 easy': ['ee8a798ae1f88bba', 'bb8a2d8e60434f01'],
   '7-1 normal': ['f8a654ca25181450', '47c0b9f0e96ceb9e'], '7-1 easy': ['ddbb0b767ba92e8b', '0b61ef8ebb835d41'],
 };
