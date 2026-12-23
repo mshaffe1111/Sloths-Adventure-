@@ -10,30 +10,49 @@ Walk to the big carving, stand still, and he is in. Thumb anywhere. The "••�
 
 ## Worst first
 1. **Whether any of it is fun is unknown.** Practice hands say it can be done, not that anybody wants to.
-2. **On the first dig my scripted finger does badly:** one beast under a stone, then caught three times, and kindness takes the other. The practice
-   hands do far better. Watch where Matt goes after the first stone.
-3. **On the second dig most practice hands go round the pair** and never settle them (ordinary and child settle two or more in 25 and 21 of 150). Allowed.
-4. **Upright, the whole hall is a band across the phone** (97% of the width, a sixth of the height, all below it plain stone in this toy): that is
-   as big as all of it can be on a screen that narrow. Sideways it fills the screen.
-5. **While the view is out he and his carving are small**, and sideways the "•••" chip sits over the carving's corner. The chip is the toy's, not the game's.
-6. **The hearts and the picture have not been seen together** sideways, where they should sit beside it.
-7. **Not in:** the petals and the heart on dig 3's hall and on its picture's top line, a tap as a tickle, the giants looking away while he sits in the eleventh
-   chair, level bots that can play a picture, anything for World 8's list. **Nobody has played dig 3 or the fall.**
+2. **Sideways his first step into a deep shaft is still half blind:** he sees nearly four rows down, a shaft can be seven, and more than three rows costs
+   a heart on Normal. Upright he sees all seven. Later edges sideways: about two rows.
+3. **Nobody has played this version by a real finger.** The tests play it on the engine; DIRECT-52 played the version before by touch, and its list is in.
+4. **"A lot goes" is mostly what he can ride down, not what drops by itself:** a typical first dig by a practice hand opens 2 of 9 bays, and leaves 6 cracked bays and
+   3 cracked floors between his tunnels (none between tunnels in 3 of 60; in 12 of 60 for the child's hand).
+5. **Sideways he is small** while the view is drawn back for that first look. In the zoom the petals on the top line stretch wide for a fifth of a second.
+6. **Dig 2 no longer catches a careful player much** (ordinary hand 0.03 times a play): those under a held stone let him be now. A child's hand 1.2 times.
+7. **The hearts and the picture have not been seen together** sideways, where they should sit beside it.
+8. **Not in:** a tap as a tickle, the giants looking away while he sits in the eleventh chair, level bots that can play a picture, anything for World 8's list.
 
 ## He digs, and it falls (7-6; joined with ENG-W6LIGHTS's hall, 2:00 PM)
-The carving hangs over the sill of the hall. Done, it does not go back into its wall. **The view draws back** as the picture goes down on the hall, all of
-it on the screen from the first moment until the last shaft has fallen, both ways up, 4.3 s: down in a second, there white for most of another, then it
-settles into the stone and the shafts fall one after another from the first he dug, each leaving the white shape he dug. Only then in to him (0.8 s); a
-press brings it home sooner. A den he never opened is not on it: the hall has rock there. Sheets, a still each third of a second, from the page:
-`fall-dig-upright.jpg`, `fall-dig-sideways.jpg`, the same for `dig-second` and `dig-deep`.
-The picture hands its squares to every piece on the stage (`PieceHost.handOut`, `StagePiece.takeSquares`); the court's wall can take the same.
-CHECKED for the view, both ways up: never a corner off the screen and never a frame without it until the last shaft is down; it starts where the picture stood,
-lies square on bay, lets go within half a px of where the stage is framed, and leaves the canvas as it found it. Ten faults planted in it: nine red at once, the
-tenth (it went home before the last shaft was down) found nothing watching; now it does. My first test of it gave the piece a screen the engine never gives,
-so it was green while the view was drawn a fifth too small; the test now hands over what the engine does.
+The carving hangs over the sill of the hall. Done, it stays up. **It falls in the carving** (the lead's choice at 2:21 PM, DIRECT-52's idea; my pulled-back view is gone):
+at the size he dug it, all dark round it, his lines crack, shaft after shaft drops out in his order and leaves his white shape, and the way out lights yellow. He is rubbed
+out by the face and drawn again on the top line beside his first shaft; the view goes in there, the little shaft grows till it is the big one, square on bay, and
+the picture opens on him. The last of that shaft still goes down beside him.
+- **From his last square to his thumb:** 3.0 s the first time since the game was opened, 2.0 s after; Easy 4.5 and 3.0. No thumb makes it shorter.
+- He stands 100 px from that edge, on a bay that never cracks. A thumb that came down while it fell stops him at the edge; pressed anew, or a jump, he goes over.
+- The hole is dark and darker going down; his landing is in view (see 2 above); the slabs carry their piece of his tunnel.
+- **Floors between two of his tunnels crack too** and he rides them down a row, for nothing: on in digs 1 and 2, off in 3 (`falls.cracks`). In 600 digs no mix of them gone lost him his road.
+- **Dig 3's hall has its petals and heart**, and the picture's top line shows them: hollowed under, a petal shivers over the hole and goes down with the rest, once.
+
+Sheets, a still each fifth of a second from 0.4 s after his last square, from the page: `fall-dig-upright.jpg`, `fall-dig-sideways.jpg`, the same for `dig-second` and `dig-deep`.
+The picture hands its squares to every piece on the stage (`PieceHost.handOut`, `StagePiece.takeSquares`).
 CHECKED on the engine (`src/game/digFalls.test.ts`), all three digs played by a hand, Normal and Easy: every square he hollowed is air, every other rock; it falls
-without a step from him; a road out of every dig tried; out by thumb at all three doors; not one frame without his picture; left unfinished, the hall stands.
-By a finger on the page: all three dug, and down into the hall, both ways up. It walks and drops; the claw by real touch is ENG-W6LIGHTS's to look over.
+without a step from him; a road out of every dig tried; out by thumb at all three doors; not one frame without his picture; left unfinished, the hall stands. ENG-W6LIGHTS's walker (`tools/inspect/dugCarved.ts`) does each hall by the phone's own touch, there and back and out
+with every cracked floor gone.
+
+## What DIRECT-52 met by touch, and what was done
+| Met | Now |
+|---|---|
+| Dig 1's face does not answer | pushed at, from any side, it opens an eye at whoever is still up (`answers.jpg`) |
+| Caught in the last tenth, with three under the stone | those under a stone he held stop, draw in under it and look up; they can't touch him |
+| Walks off his own edge after the fall | see above |
+| Let go late, he slides on from under the stone | a lift up to 0.4 of a square late takes him back under it; a flick aside still takes him out |
+| Mercy takes the first on the list | the one that caught him stays away |
+| Not let in at the carving's left edge | the whole frame lets him in |
+| Down on a stone: no answer | it shrugs, with a sound |
+
+| Practice hands, 150 plays, before / after | ordinary: caught, typical | child: caught, typical |
+|---|---|---|
+| Dig 1 | 0.29 / 0.09, 20 / 18 s | 1.43 / 0.80, 34 / 24 s |
+| Dig 2 | 1.36 / 0.03, 17 / 13 s | 2.05 / 1.20, 26 / 19 s |
+| Dig 3, the short way | 0.10 / 0, 8 / 8 s | 0.84 / 0.05, 11 / 9 s |
 
 ## The crossing (7-3, first carving), SCOUT-W7's page square by square
 He carries one small animal at a time under four rows of giants' feet into five chairs. Feet go by whole squares; the shadow falls 0.5 s before
@@ -108,9 +127,14 @@ enough for the wall to take him again. A level's row names the rule and the mate
 One switch by which a mode owns both thumbs: `InputEngine.takeThumbs(reader)` (src/game/thumbs.ts). With no owner the touch layer is as it was.
 
 ## Checks
-- `pictureDig.test.ts` 23 pass, `pictureCross.test.ts` 14, `digFalls.test.ts` 4, and ENG-W6LIGHTS's `dugHall.test.ts` with them. Planted faults: 61 in the pictures. Five stayed
-  green at first: four were holes in my tests, now closed, and one a line that did nothing, now gone. Seven more in the join: all red at once.
-- **On the merged branch** the lock, the drawing check and the game build have not been run; every game test is running as this is written.
+- `pictureDig.test.ts` 27 pass, `pictureCross.test.ts` 14, `digFalls.test.ts` 12, ENG-W6LIGHTS's `dugHall.test.ts` 10 and `chairWall.test.ts` 10.
+- Planted faults: 61 in the pictures and 7 in the join, before; since then 32 in the fall, the cracks and DIRECT-52's list. Five were green because my tests had holes, closed
+  and seen red; two change nothing anybody could see.
+- **The lock: 100 of 100 stages unchanged**, on 86afd5cc8 with World 6's base in (against 967e46e5's); since then only the pictures' own files and the hall's piece changed.
+- **The game build and its size check pass** on 86afd5cc8. tsc and generalitycheck clean. `dugCarved.ts`, 90 halls dug and walked: 0 red.
+- The drawing check has NOT been run since the merge.
+- The wide tests (1,186 files) are running on f272bbfcc as this is written. An earlier run, on f76bfaaf9, before this fall: over 3,200 passed, 1 failed, stopped before its end when the code moved on.
+  The one, artUse (World 5 pictures nobody draws), is red on World 6's own base too, and waits for Matt.
 Before the merge:
 - The lock: 100 of 100 stages unchanged (on 8a95b4269; since then only the pictures' own files, their wall piece, src/game/thumbs.ts, the toy and tests changed).
 - The drawing check: PASS (on a65561712, before the crossings; no level has a carving, so it does not measure one).
@@ -118,8 +142,8 @@ Before the merge:
 - tsc and generalitycheck clean. The game build and its size check passed on 2d175afcf.
 
 ## Time
-11:56 AM to 2:02 PM ET. Cost is not something I can see from here.
+11:56 AM to 3:05 PM ET. Cost is not something I can see from here.
 
 Pictures: `first-stone-upright.jpg`, `first-fireflies-upright.jpg`, `first-stone-sideways.jpg`, `second-upright.jpg`, `second-sideways.jpg`,
 `crossing-upright.jpg`, `crossing-sideways.jpg`, `water-upright.jpg`, `water-sideways.jpg`, `third-upright.jpg`,
-`third-sideways.jpg`, `hall-round-it.jpg`, the six `fall-*.jpg`.
+`third-sideways.jpg`, `hall-round-it.jpg`, the six `fall-*.jpg`, `answers.jpg`.
