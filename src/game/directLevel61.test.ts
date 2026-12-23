@@ -114,7 +114,7 @@ test('the crux: a flag right before it, six stumps, one otter past the second an
       const t = ringsTimes(row, false), hop = C.gaps[5] + 60 - (C.roots[3].x1 - 40), stand = (C.roots[3].x0 + C.roots[3].x1) / 2;
       assert.ok(C.gaps[5] - stand < PORTRAIT_VIEW_W * 0.75, `from 4 he sees the water past 5 (${C.gaps[5] - stand} px)`);
       assert.ok(t.every - t.up > hop / 285 + 0.6, `from the moment it is gone he has ${(t.every - t.up).toFixed(1)} s for a way of ${(hop / 285).toFixed(1)} s`);
-      assert.ok(Math.abs(C.gaps[2] - C.roots[1].x1) < SEE, 'and the first starts by the time he stands on 2');
+      assert.ok((row.from ?? SEE) > C.gaps[2] - C.flag + 60, 'and both are going round already as he stands at the flag');
     }
   }
 });

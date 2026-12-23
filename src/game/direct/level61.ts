@@ -199,7 +199,7 @@ function lay61(s: Setting): { layout: DirectLayout; marks: Marks61 } {
   beat('8b the crux', k8, x8.end, {
     floors: [ground(k8, C, 60), ...(easy ? [] : [boards(five.x0, five.x1, 24)])], flags: [at(C - 100, 60)], hearts: easy ? [] : [at(k8 + 90, 60)],
     water: [gray(C, x8.end, easy ? x8.roots : x8.roots.filter((q) => q !== five))],
-    rings: [{ at: easy ? x8.gaps[2] : [x8.gaps[2], x8.gaps[5]], up: 'otter', every: 3.2 } as RingsRow],
+    rings: [{ at: easy ? x8.gaps[2] : [x8.gaps[2], x8.gaps[5]], up: 'otter', every: 3.2, from: 700 } as RingsRow],
     shows: [{ ...at(C - 100, 60), to: at((x8.roots[3].x0 + x8.roots[3].x1) / 2, 24) }],
     petals: [0, 1, 3, 4, 6].map((i) => petal(x8.gaps[i], 24, 104)),
   });
