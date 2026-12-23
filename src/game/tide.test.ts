@@ -19,7 +19,7 @@ import { MAST, mastUp, MUD_BEHIND, stageAt, tideRests, type MastRow, type TideRo
 import { TidePiece, type TideNow } from './pieces/tidePiece.ts';
 import type { OpenWaterPiece } from './pieces/openWaterPiece.ts';
 import type { Bed } from './openWaterArt.ts';
-import type { OpenWaterRow } from './openWater.ts';
+import { swimView, type OpenWaterRow } from './openWater.ts';
 import { mudOpen } from './softMud.ts';
 import { setDifficulty } from './difficulty.ts';
 import { castRun } from '../../tools/inspect/castBots.ts';
@@ -208,6 +208,34 @@ test('gray that has followed him up and then moves: the move is measured from wh
     assert.equal(q.y, 516);
     assert.ok(n / 30 < 5.5, `it is there in ${(n / 30).toFixed(1)} s`);
   }, tall(516));
+});
+
+test('a channel in the air: its bed is the floor it stands on; what lies below is a floor like any other', () => {
+  const air = (_s: Setting): DirectLayout => ({
+    width: 2000, height: 1300, spawn: { x: 100, floor: 1000 }, exit: { x: 1850, floor: 1000 },
+    beats: [{
+      name: 'under it', x0: 0, x1: 2000,
+      floors: [{ x0: 0, x1: 2000, y: 1000 }, { x0: 600, x1: 1200, y: 640, thin: 60 }, { x0: 540, x1: 600, y: 540, thin: 160 }, { x0: 1200, x1: 1260, y: 540, thin: 160 }],
+      water: [{ kind: 'clear', x0: 600, x1: 1200, y: 556, bed: 640, fish: 0 }],
+    }],
+  });
+  onToy(() => {
+    const r = new RealPlay(LOW_TOY, 1), floor = r.stage.platforms.find((p) => p.y === 1000)!;
+    r.safe = false;
+    assert.ok(!floor.bed, 'the landing under it is no bed');
+    assert.ok(r.stage.platforms.find((p) => p.y === 640)!.bed, 'its own floor is');
+    assert.ok(swimView(r.stage).platforms.some((p) => p.y === 1000), 'the landing is on the map');
+    // (nor is it when it is the bed of another water, lower down)
+    assert.ok(swimView({ ...r.stage, platforms: r.stage.platforms.map((p) => (p.y === 1000 ? { ...p, bed: true } : p)) }).platforms.some((p) => p.y === 1000), 'another water\'s bed is not this one\'s');
+    put(r, 640, 998);
+    run(r, 60, { right: true });
+    assert.ok(r.p.grounded && !r.p.swim && Math.abs(r.p.y - 1000) < 2 && r.p.x > 900, `he walks under it, dry: x ${Math.round(r.p.x)}, y ${Math.round(r.p.y)}`);
+    put(r, 900, 590);
+    run(r, 20, {});
+    assert.ok(r.p.swim, 'and swims in it');
+    const bot = castRun('adult', 'normal', LOW_TOY, 1, 'touch', false, true);
+    assert.ok(bot.pass, `the bots walk on under it: ${JSON.stringify(bot).slice(0, 300)}`);
+  }, air);
 });
 
 /** a mast by the puddle, the sea out: it lies over it, from 860 to the left end of the stretch between the two rocks */

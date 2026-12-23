@@ -90,7 +90,7 @@ export function swimPaths(r: OpenWaterRow, platforms: readonly Platform[], a: { 
 }
 type At = { x: number; y: number };
 /** the water he is in at a point, on the stage as it stands: under its top, deep enough to swim */
-const waterAt = (view: GeneratedStage, p: At): OpenWaterRow | undefined => (view.openWater ?? []).find((r) => r.kind === 'clear' && p.x >= r.x0 && p.x < r.x1 && p.y > r.y + SWIM.minDepth - 4);
+const waterAt = (view: GeneratedStage, p: At): OpenWaterRow | undefined => (view.openWater ?? []).find((r) => r.kind === 'clear' && p.x >= r.x0 && p.x < r.x1 && p.y > r.y + SWIM.minDepth - 4 && p.y <= r.bed + 6);
 const long = (pts: readonly TidePt[]): number => pts.reduce((a, q, i) => a + (i ? Math.hypot(q.x - pts[i - 1].x, q.y - pts[i - 1].y) : 0), 0);
 
 /** the ways on foot on the stage as it stands: clear water a floor at its top (openWater.ts swimView), the buckets that run a ride */
@@ -164,7 +164,7 @@ export function tideLeg(view: GeneratedStage, a: At, b: At, /** the mud he has d
 const cache = new Map<string, TideWay>();
 /** the whole way, and every leg that has none, in words */
 export function tideWay(stage: GeneratedStage, order?: readonly string[]): TideWay {
-  const key = JSON.stringify([stage.config.id, stage.tides, stage.wheels, stage.buckets, stage.spawnX, stage.exitTotemX, stage.platforms.length, order]);
+  const key = JSON.stringify([stage.config.id, stage.tides, stage.wheels, stage.buckets, stage.spawnX, stage.exitTotemX, stage.platforms.map((p) => [p.x, p.y, p.width]), order]);
   const had = cache.get(key);
   if (had) return had;
   const stops = tideStops(stage, order), done = new Set<string>(), dug = new Set<string>(), out: TideWay = { pts: [], pins: [], stops, bad: [] };

@@ -94,7 +94,11 @@ function hopPad(b: Bot): Pad | null {
   if (!at) {
     // (come down short, on something between: his way goes on lower, just past its end: off it)
     const here = b.sim.platforms.find((q) => q.id === b.e.standingOnId), low = here && P.slice(Math.max(from, b.prog.cur - 1), to).find((q) => !q.swim && !q.ride && q.y > p.y + 30 && Math.abs(q.x - p.x) < 90);
-    return low && (low.x < here!.x || low.x > here!.x + here!.width) ? on(low.x - p.x) : null;
+    if (!low || (low.x >= here!.x && low.x <= here!.x + here!.width)) return null;
+    // (and on down clear of that end, or he steers back onto it in the air, over and over)
+    const way = low.x < here!.x ? -1 : 1;
+    HOPS.set(b, { x: way < 0 ? here!.x - 28 : here!.x + here!.width + 28, y: low.y, off: true, at: b.t, y0: p.y, way });
+    return on(way);
   }
   const h = at.hop!, way = Math.sign(h.x - at.x), off = at.x - p.x;
   if (h.off) { HOPS.set(b, { ...h, at: b.t, y0: p.y, way }); return on(h.x - p.x); }
