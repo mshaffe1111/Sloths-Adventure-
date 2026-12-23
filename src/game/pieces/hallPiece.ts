@@ -6,21 +6,21 @@
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import type { Platform } from '../types.ts';
 import { sound } from '../audio.ts';
-import { HALL, left, newHall, rideEnds, stepHall, wayAt, wide, type HallEvent, type HallLaid, type HallRun } from '../hall.ts';
+import { HALL, headroom, hisWay, left, newHall, rideEnds, stepHall, wayAt, wide, type HallEvent, type HallLaid, type HallRun } from '../hall.ts';
 import { drawHall, drawPetal, drawSentry, type Petal } from '../hallArt.ts';
 
 /** a petal: this high over the piece (a hop), across it in this long, this far to each side of its middle; caught this near his middle (px, s) */
 export const HALL_PETAL = { up: 134, across: 1.9, side: 62, near: [27, 50], his: 42 } as const;
 /** the view holds the hall whole from here on (px outside its doors), and this much air over its top floor */
-const NEAR = 150, OVER = 150;
-/** sideways: at rest this long, the view draws back for this long (s) */
-const CALM = 0.15, LOOK = 1.9;
+const NEAR = 150, OVER = 150, SIDE = 30;
+/** through a hole he is let fall this far (px); sideways, at rest this long, the view draws back for this long (s) */
+const FELL = 130, CALM = 0.15, LOOK = 1.9;
 
 export class HallPiece implements StagePiece {
   readonly kind = 'hall';
   readonly layers: readonly PieceLayer[] = ['world'];
   readonly runs: HallRun[];
-  readonly log: Array<{ t: number; hall: number; what: HallEvent | 'petal' }> = [];
+  readonly log: Array<{ t: number; hall: number; what: HallEvent | 'petal' | 'missed' }> = [];
   petals: Petal[] = [];
   caught = 0;
   /** the hall he is in */
@@ -46,22 +46,42 @@ export class HallPiece implements StagePiece {
   step(dt: number, host: PieceHost) {
     this.find(host);
     const p = host.player, k = this.now, r = this.rows[k], x = p.x - r.x;
-    if (this.fresh) { this.fresh = false; this.runs[k] = newHall(r, x); }
+    if (this.fresh) { this.fresh = false; this.enter(k, x); }
     const s = this.runs[k];
-    const way = s.ride ? s.ride.q.g * HALL.floor + s.ride.q.y : wayAt(r, s, x), stands = p.grounded && way !== null && Math.abs(p.y - r.y - way) < 8, hops = this.stood && !p.grounded && p.vy < -100;
+    const way = hisWay(r, s, x), stands = p.grounded && way !== null && Math.abs(p.y - r.y - way) < 8, hops = this.stood && !p.grounded && p.vy < -100;
     this.stood = stands;
     const on = s.ride?.q ?? null, was = on ? on.g * HALL.floor + on.y : 0, rode = !!s.ride;
     for (const what of stepHall(r, s, dt, { x, stands, moves: Math.abs(p.vx) > 20, hops })) this.heard(what, k, host);
     // the pieces to where they are now, and him with the one he rides, on his feet or in a hop
     s.pieces.forEach((q, i) => { this.plats[k][i].y = r.y + q.g * HALL.floor + q.y; });
     if (on) p.y += on.g * HALL.floor + on.y - was;
-    // (a floor over them: he never climbs on to it without the three. Easy's second jump reached its lip)
-    else if (s.g > 0 && p.vy < 0 && p.y - r.y < s.g * HALL.floor - HALL.hop) p.vy = 0;
+    else if (p.vy < 0) {
+      // (a floor over them: his head stops at it, and he never climbs on to it without the three. Easy's second jump reached its lip)
+      const top = r.y + s.g * HALL.floor - headroom(r, s, x);
+      if (p.y < top) { p.vy = 0; if (top - p.y < 14) p.y = top; }
+    }
     if (s.ride) this.bring(dt, r, s, host);
+    else this.missed(r, s, host);
     if (!rode && s.ride) this.float(r, s, x);
     else if (rode && !s.ride) this.lands(r, s);
     this.stepPetals(dt, r, s, host);
     this.look(dt, r, s, host, x);
+  }
+
+  private enter(k: number, x: number) {
+    const r = this.rows[k], s = (this.runs[k] = newHall(r, x)), q = s.pieces.find((o) => o.c === s.first && o.g === s.g);
+    this.petals = q && r.open ? [{ q, t: 0, from: 1, hangs: true, x: 0, y: 0, got: 0 }] : [];
+  }
+
+  /** he has dropped through a hole in their floor: nothing lost, he is back beside the nearest of the three */
+  private missed(r: HallLaid, s: HallRun, host: PieceHost) {
+    const p = host.player, down = p.y - r.y - s.g * HALL.floor;
+    if (!s.three.length || !(down > FELL || (p.grounded && down > 24))) return;
+    const by = s.three.reduce((a, b) => (Math.abs(b.x - (p.x - r.x)) < Math.abs(a.x - (p.x - r.x)) ? b : a));
+    host.setBack(r.x + by.x, r.y + s.g * HALL.floor);
+    s.log = [[s.t, by.x]];
+    this.stood = false;
+    this.log.push({ t: host.t, hall: this.now, what: 'missed' });
   }
 
   /** the hall whole: upright always; sideways, where that makes him small, for a look each time everybody has come to rest (SCOUT-W7's page) */
@@ -72,7 +92,7 @@ export class HallPiece implements StagePiece {
     if (s.ride) this.calm = 0;
     if (near && still && this.calm < CALM && (this.calm += dt) >= CALM) this.back = LOOK;
     if (near && !this.came) { this.came = true; this.back = LOOK + 0.7; }
-    if (near && (this.back > 0 || host.view.h > host.view.w)) host.frame({ x0: Math.min(r.x - 50, p.x - 60), x1: Math.max(r.x + wide(r) + 50, p.x + 60), y0: r.y - OVER, y1: r.y + (r.floors - 1) * HALL.floor + HALL.thick + 16, foot: host.view.h > 1.95 * host.view.w ? 0.7 : 0.76, still: true });
+    if (near && (this.back > 0 || host.view.h > host.view.w)) host.frame({ x0: Math.min(r.x - SIDE, p.x - 60), x1: Math.max(r.x + wide(r) + SIDE, p.x + 60), y0: r.y - OVER, y1: r.y + (r.floors - 1) * HALL.floor + HALL.thick + 16, foot: host.view.h > 1.95 * host.view.w ? 0.7 : r.floors > 3 ? 0.82 : 0.76, still: true });
   }
 
   /** a piece goes with him at its very end: he is brought in from there, never at once */
@@ -129,9 +149,8 @@ export class HallPiece implements StagePiece {
   respawn(host: PieceHost) {
     this.find(host);
     const k = this.now, r = this.rows[k];
-    this.runs[k] = newHall(r, host.player.x - r.x);
+    this.enter(k, host.player.x - r.x);
     this.runs[k].pieces.forEach((q, i) => { this.plats[k][i].y = r.y + q.g * HALL.floor; });
-    this.petals = [];
     this.stood = this.came = false;
     this.back = this.calm = 0;
   }

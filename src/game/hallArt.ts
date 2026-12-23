@@ -68,6 +68,8 @@ export function drawHall(c: Ctx, r: HallLaid, s: HallRun) {
   for (let y = -OVER + 14, i = 0; y < y1 - 30; y += 100, i++) for (let x = i % 2 ? 40 : 0; x < W - 20; x += 80) { const h = 40, f = Math.floor((y - TH + FH) / FH), top = f > 0 ? (f - 1) * FH + TH : -OVER; if (y >= top && y + h <= f * FH) c.fillRect(x + 6, y, Math.min(62, W - x - 12), h); }
   c.fillStyle = '#50505a';
   for (const [a, b, e, f] of r.walls) c.fillRect(a, b, e - a, f - b);
+  // (the way out is lit, at the hall's own wall: upright the passage behind it is off the picture)
+  { const [d, f] = r.out, x = d < 0 ? -44 : W + 4; box(c, x - 6, f * FH - 124, 52, 124, 24, '#3a3f4a'); c.fillStyle = '#ffd577'; c.beginPath(); c.roundRect(x, f * FH - 116, 40, 116, [20, 20, 0, 0]); c.fill(); }
   for (const q of s.pieces) legs(c, r, s, q);
   for (const h of r.hands ?? []) {
     const d = h[0] === 'L' ? -1 : 1, f = Number(h[1]), k = d < 0 ? 0 : r.cols.length - 1, q = s.pieces.find((o) => o.c === k && o.g === f);

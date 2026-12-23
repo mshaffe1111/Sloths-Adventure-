@@ -24,8 +24,9 @@ export const HALL = {
   rim: 40, theirs: 12,
   /** pushed up against the wall he stands on the ledge, a foot from the piece: he counts as on it this far off its end; as it goes he is brought in this fast (px, px/s) */
   reach: 10, brought: 240,
-  /** the floors' own depth in the engine (physics.ts WALL_H: solid from below too), and no hop of his takes him this far up while a floor is over him (px) */
-  deep: 50, hop: 158,
+  /** the floors' depth in the engine (physics.ts WALL_H: a wall from the side); his height: his head stops at a floor over him; and under a hole he goes no higher than this, a hand short
+   *  of its lip (px) */
+  deep: 50, tall: 84, hop: 158,
 } as const;
 const { piece: PW, ledge: LW, floor: FH } = HALL;
 
@@ -63,7 +64,7 @@ export interface Sentry { i: number; x: number; f: -1 | 1; /** he does not start
 export type RideKind = 'down' | 'back' | 'up' | 'stuck';
 export interface Would { kind: RideKind; ps: Piece[]; hs: Array<[boolean, boolean]> }
 export interface Ride extends Would { q: Piece; ph: 'down' | 'feel' | 'home' | 'up' | 'stuck'; t: number; v: number; /** what its legs stand on (y) */ base: number }
-export interface HallRun { t: number; /** the floor they are on */ g: number; pieces: Piece[]; three: Sentry[]; ride: Ride | null; /** where he was */ log: Array<[number, number]>; rides: Array<{ c: number; kind: RideKind }>; /** the column he came in on a piece of, while that piece waits for him */ first: number | null }
+export interface HallRun { t: number; /** the floor they are on */ g: number; pieces: Piece[]; three: Sentry[]; ride: Ride | null; /** where he was */ log: Array<[number, number]>; rides: Array<{ c: number; kind: RideKind }>; /** the column of the piece he comes in over, while it waits for him; and he has been on it */ first: number | null; was: boolean }
 
 export const wide = (r: HallRow): number => r.cols.length * (PW + LW) + LW;
 export const left = (k: number): number => LW + k * (PW + LW);
@@ -80,6 +81,15 @@ export function wayAt(r: HallRow, s: HallRun, x: number): number | null {
   if (k < 0) return s.g * FH;
   const q = at(s.pieces, k, s.g);
   return q ? q.g * FH + q.y : isSolid(r, k, s.g) ? s.g * FH : null;
+}
+
+/** the floor under HIS feet at x: a foot past an edge still stands (11 px, as the engine has it) */
+export const hisWay = (r: HallRow, s: HallRun, x: number): number | null => (s.ride ? s.ride.q.g * FH + s.ride.q.y : wayAt(r, s, x) ?? wayAt(r, s, x - 11) ?? wayAt(r, s, x + 11));
+/** how high he can be over their floor at x (px): under a floor his head stops at it */
+export function headroom(r: HallRow, s: HallRun, x: number): number {
+  if (s.g === 0) return Infinity;
+  const over = (v: number) => { const k = colAt(r, v); return k < 0 || isSolid(r, k, s.g - 1) || !!at(s.pieces, k, s.g - 1); };
+  return over(x - 15) || over(x + 15) ? FH - HALL.thick - HALL.tall : HALL.hop;
 }
 
 /** THE RULE: what a piece would do now, which pieces move with it, and which hands each would find */
@@ -115,10 +125,10 @@ export function footOf(r: HallRow, ps: readonly Piece[], q: Piece): number {
 export function newHall(r: HallRow, heX: number): HallRun {
   let id = 0;
   const d = r.in[0];
-  // (coming in never counts as the four standing on it: the lead, 4:46 PM)
-  const first = colAt(r, heX);
+  // (coming in never counts as the four standing on it: the lead, 4:46 PM. The piece inside the door he comes in by goes only once he has stepped off it again, or hopped)
+  const c = d < 0 ? 0 : r.cols.length - 1, first = r.cols[c].includes(r.in[1]) ? c : null;
   return {
-    t: 0, g: r.in[1], ride: null, log: [], rides: [], first: first < 0 ? null : first,
+    t: 0, g: r.in[1], ride: null, log: [], rides: [], first, was: false,
     pieces: r.cols.flatMap((a, c) => a.map((g): Piece => ({ id: id++, c, g, y: 0, n: 0, t: 0, armed: true, hold: null, glow: 9, reach: 0, grab: [0, 0], up: [0, 0, 0, 0], legs: [0, 0, 0, 0] }))),
     // (at his heels, one behind the other on the side of the door they came in by)
     three: [0, 1, 2].map((i): Sentry => ({ i, x: heX + d * (58 + i * 34), f: -d as -1 | 1, wait: 0.1 + i * 0.17, goes: false, look: 0, lookT: 0 })),
@@ -134,7 +144,10 @@ export function stepHall(r: HallRow, s: HallRun, dt: number, i: HallIn): HallEve
   s.t += dt;
   const his = hisPiece(r, s, i.x);
   if (i.hops && his && !s.ride) his.armed = true;
-  if (i.hops || (i.stands && his?.c !== s.first)) s.first = null;
+  if (s.first !== null) {
+    const on = his?.c === s.first;
+    if ((on && i.hops) || (s.was && !on && i.stands)) s.first = null; else if (on && i.stands) s.was = true;
+  }
   // (they see where he WAS)
   s.log.push([s.t, i.x]);
   while (s.log.length > 1 && s.log[1][0] <= s.t - HALL.lag) s.log.shift();

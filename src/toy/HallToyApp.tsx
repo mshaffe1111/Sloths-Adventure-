@@ -1,6 +1,6 @@
 /**
  * THE GOLEM'S HALLS AS ONE PAGE (7-9), gray: a hall (direct/hallHarness.ts) and nothing else: no menu, no HUD, no Dot, no save, and not a word on the screen: what to do is told
- * by the hall alone. In place of App.tsx in the toy's own build only (python3 tools/testlink/build.py --toy hall3). The switch, top left, holds the sound, a fresh start and the plays
+ * by the hall alone. In place of App.tsx in the toy's own build only (python3 tools/testlink/build.py --toy hall3). The switch, top left, holds which hall, the sound and the plays
  * written down: what each piece did and when, the hops, and how long his thumb was off while he stood.
  */
 import React from 'react';
@@ -17,15 +17,16 @@ import { sound } from '../game/audio.ts';
 import type { HallPiece } from '../game/pieces/hallPiece.ts';
 import type { PlayerState } from '../game/types.ts';
 
-interface Kept { when: string; lines: string[] }
+interface Kept { when: string; hall: string; lines: string[] }
 interface Inside { player: PlayerState; pieces: Array<{ kind: string }>; gameTime: number }
 const KEY = 'hall-toy-plays';
 const load = (): Kept[] => { try { return JSON.parse(localStorage.getItem(KEY) ?? '[]') as Kept[]; } catch { return []; } };
-const SAY: Record<string, string> = { goes: 'it goes down', legs: 'it stands up on its fingers', holds: 'a hand, and it stays', misses: 'no hand: they look down', looks: 'they look at him', home: 'back up', top: 'up, and it lies there', stuck: "it can't go", petal: 'a petal' };
+const SAY: Record<string, string> = { goes: 'it goes down', legs: 'it stands up on its fingers', holds: 'a hand, and it stays', misses: 'no hand: they look down', looks: 'they look at him', home: 'back up', top: 'up, and it lies there', stuck: "it can't go", petal: 'a petal', missed: 'he fell through and is back beside them' };
 
 /** one play, written down as it goes */
 class Watch {
   lines: string[] = [];
+  constructor(readonly name = '') {}
   off = 0; longest = 0; run = 0; hops = 0;
   private seen = 0;
   private last = 0;
@@ -47,6 +48,8 @@ export default function App() {
   const [input] = React.useState(() => new InputEngine());
   const engine = React.useRef<GameEngine | null>(null);
   const watch = React.useRef(new Watch());
+  const [hall, setHall] = React.useState(0);
+  const now = React.useRef(0);
   const [open, setOpen] = React.useState(false);
   const [done, setDone] = React.useState(false);
   const [log, setLog] = React.useState(false);
@@ -56,7 +59,7 @@ export default function App() {
   const keep = React.useCallback(() => {
     const w = watch.current;
     if (!w.lines.length) return;
-    const k: Kept = { when: new Date().toLocaleString(), lines: w.lines };
+    const k: Kept = { when: new Date().toLocaleString(), hall: w.name, lines: w.lines };
     watch.current = new Watch();
     setPlays((was) => {
       const next = [...was, k].slice(-60);
@@ -65,14 +68,15 @@ export default function App() {
     });
   }, []);
 
-  const start = React.useCallback(() => {
+  const start = React.useCallback((k: number = now.current) => {
     if (!canvas.current) return;
     keep();
     engine.current?.stop();
     setOpen(false); setDone(false); setLog(false);
-    const { id, lay } = HALL_TOYS[0];
+    now.current = k; setHall(k);
+    const { id, lay, name } = HALL_TOYS[k];
     DIRECT_LEVELS[id] ??= { id, layouts: [{ normal: lay('normal'), easy: lay('easy') }] };
-    watch.current = new Watch();
+    watch.current = new Watch(name);
     input.clearAll();
     const none = () => {};
     const e = new GameEngine(canvas.current, { ...threadFixtureLevel(id), unlocked: true }, input, {
@@ -97,7 +101,7 @@ export default function App() {
     return () => { cancelAnimationFrame(raf); engine.current?.stop(); };
   }, [start, input]);
 
-  const all = plays.map((k, i) => `PLAY ${i + 1}, ${k.when}\n${k.lines.join('\n')}`).join('\n\n');
+  const all = plays.map((k, i) => `PLAY ${i + 1}, ${k.hall}, ${k.when}\n${k.lines.join('\n')}`).join('\n\n');
   return (
     <div className="ft">
       <canvas ref={canvas} className="ft-canvas" />
@@ -106,7 +110,7 @@ export default function App() {
       {open && (
         <div className="ft-card ft-pick" role="dialog" aria-label="Switches">
           <div className="ft-row">
-            <button type="button" className="wide" onClick={() => start()}>Start again</button>
+            {HALL_TOYS.map((q, k) => <button type="button" key={q.id} className={hall === k ? 'wide on' : 'wide'} onClick={() => start(k)}>{q.name}</button>)}
           </div>
           <div className="ft-row">
             <button type="button" className="wide" onClick={() => { sound.toggleMute(); setMuted(sound.isMuted); }}>{muted ? 'Sound is off' : 'Sound is on'}</button>
