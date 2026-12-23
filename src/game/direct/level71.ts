@@ -3,14 +3,20 @@
  * openDoorHarness.ts and crackHarness.ts and only moved here). Ask, then go. And a cracked tile does one of two things, and his feet decide which: he goes ON from it, and it was
  * a road; he steps on it and BACK, and it is a weight. Nothing here costs a heart.
  *
- *   1 to 7   along the floor: the first door, a wait, a crack, the shaft, along the light, which one first, by accident
- *   J        THE LONG RUN. A face, and its gate so far on that the light has gone out under his feet before he is there: on, or back and ask again? The one place where an ordinary
- *            hand has to judge
+ *   1 to 4   along the floor: the first door, a wait, a crack, the shaft
+ *   4b       A WIDER SHAFT, its tiles apart and rising: the third law with a jump in it
+ *   5 to 7   along the light, which one first, by accident
+ *   W        THE WALL. Six steps of 112 up it, four of them cracked and one plain, half way: he goes up, and what he stood on goes down. Then he drops off its far side
+ *   J        on to a face he had not seen: he has asked, and a run lies before him. On, or back and ask again? The one place where an ordinary hand has to judge
  *   8        the gate nobody reaches: seven ledges up; a weight, on purpose
+ *   R        THE LOOSE ROAD. Five cracked tiles over a gully and one plain one: he runs, and jumps, and does not stop
+ *   Q        THE ONE HE LEAVES OPEN BEHIND HIM (the lead's). A face across his road, and its gate up on the quiet end, over his head, where he cannot get to. A loose tile hangs
+ *            over the face, out of his way. Who goes up and lets it down on it finds that gate open when he comes back over. Who did not, stands before it on one more cracked
+ *            tile, over the same face: BACK, once more, and it opens
  *   K        ONE TILE RIGHT AGAINST A GATE. Who waits on it for the gate goes down with it, and comes up again where it is whole; who steps BACK has the gate. The hard room's one
  *            trick, by itself, before the room asks for it
  *   9        the hard place: ON, BACK, BACK, ON
- *   10       a short stair, quiet; the voice; a window; the door. Back to the left, over all he has climbed
+ *   10       two steps down, quiet; Q's gate; the voice; a window; the door. Back to the left, over all he has climbed
  */
 import type { Beat, DirectLayout, Floor, Setting } from './lay.ts';
 import type { FaceRow } from '../faceStone.ts';
@@ -18,10 +24,19 @@ import { openDoorLayout, SEVEN } from './openDoorHarness.ts';
 import { crackToyLayout, EIGHT, NINE } from './crackHarness.ts';
 
 /** px. The ground's y; the top road's (beat 8's seventh ledge, K, the hard room's floor); where J, 8, K and the hard room begin */
-const G = EIGHT.floor, TOP = G - 7 * EIGHT.step, JX = SEVEN.width, EX = JX + 1800, KX = EX + 1400, RX = KX + 900;
-export const Y71 = { ground: G, top: TOP, height: G + 420, j: JX, eight: EX, k: KX, room: RX, width: RX + NINE.under.wall + 200, /** the quiet end's floor and its door */ last: TOP - NINE.high - 120, door: EX + 940 } as const;
+const G = EIGHT.floor, TOP = G - 7 * EIGHT.step, /** 4b comes in here, and moves 5 to 7 on */ CUT = 2760, IN = 900, WX = SEVEN.width + IN, JX = WX + 860, EX = JX + 1900, FX = EX + 1400, KX = FX + 2140, RX = KX + 900, /** Q's face, and all that hangs on it */ QX = KX - 260;
+export const Y71 = { ground: G, top: TOP, height: G + 420, cut: CUT, in: IN, wall: WX, j: JX, eight: EX, loose: FX, k: KX, room: RX, width: RX + NINE.under.wall + 200, keep: QX, /** the quiet end's floor and its door */ last: TOP - 430, door: QX - 560 } as const;
+/** 4b: px from its start; each tile and the plain one: [from, to, up] */
+export const WIDE_71 = { home: 60, thin: 130, tiles: [[130, 240, 0], [330, 440, 40], [630, 740, 80], [740, 850, 80]], plain: [440, 530, 40], deep: 180, ledge: 95, end: 850 } as const;
+/** W: px from its start; the way up: right, left, left, right, right, and on to the wall. The third is plain */
+export const WALL_71 = { home: 400, step: 112, up: [[480, 600], [300, 420], [120, 240], [300, 420], [480, 600]], plain: 2, wall: [660, 860] } as const;
 /** J: px from its start */
-export const LONG_71 = { flag: 60, face: 220, hops: [620, 1200], tiles: [820, 940, 1060], step: 40, gate: 1500, tall: 200 } as const;
+export const LONG_71 = { flag: 60, face: 260, hops: [660, 1240], tiles: [860, 980, 1100], step: 40, gate: 1540, tall: 200 } as const;
+/** R: px from its start; each tile and each plain one: [from, to] */
+export const LOOSE_71 = { flag: 60, road: 400, tiles: [[400, 520], [620, 730], [920, 1030], [1130, 1240], [1240, 1350]], plain: [820, 920], on: 1440, ledge: [530, 610], deep: 180, up: 85 } as const;
+/** Q: px from its face's middle. The step, the shelf and the loose tile on it, up from the road; the gate, up on the quiet end, and the cracked tile before it. From the shelf up
+ *  to the quiet end it is 230: nobody gets up there by it (194, Easy 214), he has to come round by the hard room */
+export const KEEP_71 = { step: [-330, -230, 100], shelf: [-225, -110, 200], tile: [-110, -10], line: -118, gate: -14, tall: 200, last: [10, 110] } as const;
 /** K: px from its start; the tile lies right up against the gate, as T2 does in the hard room */
 export const BACK_71 = { home: 160, tile: [400, 520], deep: 180, ledge: 95, gate: 533, w: 26, tall: 200 } as const;
 
@@ -43,24 +58,50 @@ function moved(b: Beat, dx: number, dy: number): Beat {
   };
 }
 
-export function build71(s: Setting): DirectLayout {
-  const low = openDoorLayout(s).beats.map((b) => moved(b, 0, G - SEVEN.floor)), [b8, b9] = crackToyLayout(s).beats;
-  const L = LONG_71, K = BACK_71, roof = TOP - NINE.high + 60;
-  // 8: its road goes on to K, not to the room; the stone over its gate ends under the quiet end's floor; and its ground ends at a wall
+/** where the toy page lets him begin (toy/RoadToyApp.tsx): the start, the top of the wall, before 8, before K, at the hard room's flag, and out of the hard room */
+export const STARTS_71 = {
+  foot: { x: SEVEN.spawn, floor: G }, J: { x: WX + 760, floor: G - 6 * WALL_71.step }, eight: { x: EX + 60, floor: G }, K: { x: KX + BACK_71.home, floor: TOP }, room: { x: RX + 100, floor: TOP }, last: { x: RX - 40, floor: TOP - NINE.high },
+} as const;
+export type Start71 = keyof typeof STARTS_71;
+
+export function build71(s: Setting, from: Start71 = 'foot'): DirectLayout {
+  const dy = G - SEVEN.floor, seven = openDoorLayout(s).beats.map((b) => moved(b, b.x0 >= CUT ? IN : 0, dy)), [b8, b9] = crackToyLayout(s).beats;
+  const V = WIDE_71, C = WALL_71, L = LONG_71, Z = LOOSE_71, Q = KEEP_71, K = BACK_71, /** the underside of the quiet end's floor */ roof = Y71.last + 60;
+  // (beat 4's ground ran on under 5 to 7: it is cut where 4b comes in)
+  seven[3].floors = seven[3].floors!.map((f) => (f.x1 === SEVEN.seven.crack[0] ? { ...f, x1: CUT } : f));
+  seven[4].floors = [...seven[4].floors!, stone(CUT + V.end, IN + SEVEN.seven.crack[0], G)];
+  // 8: its road goes on to R, not to the room; and its ground ends at a wall
   const eight = moved(b8, EX, 0);
-  eight.floors = eight.floors!.map((f) => (f.y === TOP && f.x0 === EX + EIGHT.way.x0 ? { ...f, x1: KX } : f.thin === 400 ? { ...f, y: roof, thin: TOP - EIGHT.tall - roof } : f.y === G ? { ...f, x1: Y71.width } : f));
+  eight.floors = eight.floors!.map((f) => (f.y === TOP && f.x0 === EX + EIGHT.way.x0 ? { ...f, x1: FX } : f.y === G ? { ...f, x1: Y71.width } : f));
   eight.floors.push(stone(EX + EIGHT.way.x1 + 60, EX + EIGHT.way.x1 + 90, TOP + 24, G - TOP - 24));
   const nine = moved(b9, RX - NINE.x, 0);
   const longFace: FaceRow = { x: JX + L.face, floor: G, rise: L.tall - 26, answer: { x: JX + L.gate, floor: G, gate: L.tall }, groove: [{ x: JX + L.face + 60, y: G + 100 }, { x: JX + L.gate, y: G + 100 }, { x: JX + L.gate, y: G + 4 }] };
   const [t0, t1] = [KX + K.tile[0], KX + K.tile[1]], home = { x: KX + K.home, y: TOP };
-  const step = (k: number): Floor => stone(RX - 300 - 120 * (k + 1), RX - 300 - 120 * k, TOP - NINE.high - 40 * (k + 1), 40 * (k + 1));
-  const quiet: Floor[] = [stone(EX + 800, RX, TOP - NINE.high, 60), step(0), step(1), stone(EX + 800, RX - 540, Y71.last, 120), stone(EX + 760, EX + 800, Y71.last - 260, 260 + 120 + 60)];
+  const q0 = QX - 700, /** (over the road: laid with Q, whose gate stands on it) */ over: Floor[] = [
+    stone(QX + Q.last[1], RX - 340, Y71.last, 60), stone(q0, QX + Q.last[0], Y71.last, 60), stone(q0 - 40, q0, Y71.last - 260, 320),
+    stone(QX + Q.gate - 18, QX + Q.gate + 18, Y71.last - Q.tall - 300, 300),
+  ], quiet: Floor[] = [
+    stone(RX - 240, RX, TOP - NINE.high, roof - TOP + NINE.high), stone(RX - 340, RX - 240, TOP - NINE.high + 35, roof - TOP + NINE.high - 35),
+  ];
   return {
-    width: Y71.width, height: Y71.height, spawn: { x: SEVEN.spawn, floor: G }, exit: { x: Y71.door, floor: Y71.last }, gray: true, flagsMet: true,
+    width: Y71.width, height: Y71.height, spawn: { ...STARTS_71[from] }, exit: { x: Y71.door, floor: Y71.last }, gray: true, flagsMet: true,
     beats: [
-      ...low,
+      ...seven.slice(0, 4),
       {
-        name: 'J the long run', x0: JX, x1: EX, flags: [{ x: JX + L.flag, floor: G }],
+        name: '4b a wider shaft', x0: CUT, x1: CUT + IN, flags: [{ x: CUT + V.home, floor: G }],
+        floors: [
+          stone(CUT, CUT + V.thin, G, 24), stone(CUT, CUT + V.end, G + V.deep), stone(CUT, CUT + 90, G + V.deep - V.ledge, 24), stone(CUT + V.plain[0], CUT + V.plain[1], G - V.plain[2], 24),
+        ],
+        cracks: V.tiles.map(([a, b, up]) => ({ x0: CUT + a, x1: CUT + b, y: G - up, lands: G + V.deep, home: { x: CUT + V.home, y: G } })),
+      },
+      ...seven.slice(4),
+      {
+        name: 'W the wall', x0: WX, x1: JX, flags: [{ x: WX + 60, floor: G }],
+        floors: [stone(WX, JX, G), stone(WX + C.up[C.plain][0], WX + C.up[C.plain][1], G - C.step * (C.plain + 1), 24), stone(WX + C.wall[0], WX + C.wall[1], G - C.step * 6, C.step * 6)],
+        cracks: C.up.flatMap(([a, b], k) => (k === C.plain ? [] : [{ x0: WX + a, x1: WX + b, y: G - C.step * (k + 1), lands: G, home: { x: WX + C.home, y: G } }])),
+      },
+      {
+        name: 'J down on to it, and run', x0: JX, x1: EX, flags: [{ x: JX + L.flag, floor: G }],
         floors: [
           stone(JX, JX + L.tiles[0], G), stone(JX + L.tiles[0], JX + L.tiles[2], G + L.step), stone(JX + L.tiles[2], EX, G), ...L.hops.map((x) => stone(JX + x - 20, JX + x + 20, G - 56, 56)),
           stone(JX + L.gate - 18, JX + L.gate + 18, G - L.tall - 420, 420),
@@ -68,6 +109,21 @@ export function build71(s: Setting): DirectLayout {
         cracks: [0, 1].map((k) => ({ x0: JX + L.tiles[k], x1: JX + L.tiles[k + 1], y: G, lands: G + L.step, home: { x: JX + L.face, y: G } })), faces: [longFace],
       },
       eight,
+      {
+        name: 'R the loose road', x0: FX, x1: KX, flags: [{ x: FX + Z.flag, floor: TOP }],
+        floors: [
+          // (the gully leads back to the left, up a ledge and on to the road before the first tile)
+          stone(FX, FX + Z.road, TOP, Z.deep + 40), stone(FX + Z.road, FX + Z.on, TOP + Z.deep, 40), stone(FX + Z.ledge[0], FX + Z.ledge[1], TOP + Z.up, 24),
+          stone(FX + Z.plain[0], FX + Z.plain[1], TOP, 24), stone(FX + Z.on, KX - 24, TOP, Z.deep + 40), stone(KX - 24, KX, TOP, 24),
+        ],
+        cracks: Z.tiles.map(([a, b]) => ({ x0: FX + a, x1: FX + b, y: TOP, lands: TOP + Z.deep, home: { x: FX + Z.flag, y: TOP } })),
+      },
+      {
+        name: 'Q the one he leaves open', x0: QX - 340, x1: QX + 236, whole: { x0: QX - 340, x1: QX + 270, y0: TOP - 610, y1: TOP + 30 },
+        floors: [stone(QX + Q.step[0], QX + Q.step[1], TOP - Q.step[2], 24), stone(QX + Q.shelf[0], QX + Q.shelf[1], TOP - Q.shelf[2], 24), ...over],
+        faces: [{ x: QX, floor: TOP, rise: Q.tall - 26, answer: { x: QX + Q.gate, floor: Y71.last, w: 36, gate: Q.tall }, groove: [{ x: QX - 60, y: TOP + 58 }, { x: QX + Q.line, y: TOP + 58 }, { x: QX + Q.line, y: Y71.last + 40 }, { x: QX + Q.gate, y: Y71.last + 40 }, { x: QX + Q.gate, y: Y71.last + 4 }] }],
+        cracks: [{ x0: QX + Q.tile[0], x1: QX + Q.tile[1], y: TOP - Q.shelf[2], lands: TOP }, { x0: QX + Q.last[0], x1: QX + Q.last[1], y: Y71.last, lands: TOP }],
+      },
       {
         name: 'K step back', x0: KX - 20, x1: RX, flags: [{ x: home.x, floor: TOP }],
         floors: [
@@ -79,7 +135,7 @@ export function build71(s: Setting): DirectLayout {
         cracks: [{ x0: t0, x1: t1, y: TOP, lands: TOP + K.deep, home }],
       },
       nine,
-      { name: '10 the quiet end', x0: EX + 760, x1: RX, floors: quiet },
+      { name: '10 the quiet end', x0: q0 - 40, x1: RX, floors: quiet },
     ],
   };
 }
