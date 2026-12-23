@@ -1,5 +1,5 @@
 /**
- * STONE SENTRIES, beats 3 and 6 of DIRECT-63's plan as a gray toy (ENG-W7SENTRY; sentryWalk.ts, pieces/sentryPiece.ts, direct/lay.ts Beat.sentries): `window.__play('7-85')`
+ * STONE SENTRIES, beats 3 and 6 of DIRECT-63's plan as a gray toy (ENG-W7SENTRY; sentryWalk.ts, pieces/sentryPiece.ts, direct/lay.ts Beat.sentries): `window.__play('7-88')`
  * or `?fixture=sentry`, DEV only; in no world's list. A toy HARNESS (generalitycheck.ts exempts *Harness.ts): it names its id. Three in a row, light in stripes 110 px apart:
  *   1  THE LANE   1,000 px, a face in the floor, one of them at the far end, the way on behind him. A knock as he arrives may win: it is the lesson
  *   2  LET HIM COME  the same, the stone near the door he comes in by: knock too early and it has shut again; the way back to the flag is short
@@ -8,7 +8,7 @@
 import type { DirectLayout, Floor, Setting } from './lay.ts';
 import { SENTRY, type SentryRow } from '../sentryWalk.ts';
 
-export const SENTRY_TOY = '7-85';
+export const SENTRY_TOY = '7-88';
 const F = 1300, STEP = SENTRY.high + SENTRY.slab, H0 = 2640, up = (n: number) => F - n * STEP;
 export const LANE = { x0: 300, x1: 1300, floor: F, face: 720, sentry: 1200, spawn: 350, exit: 1262, width: 3600, height: 1700 } as const;
 export const LANE2 = { x0: 1420, x1: 2520, floor: F, face: 1640, sentry: 2410, spawn: 1470 } as const;

@@ -1,4 +1,4 @@
-/** STONE SENTRIES (sentryWalk.ts, pieces/sentryPiece.ts; ENG-W7SENTRY), on the real engine and its toy (7-85). */
+/** STONE SENTRIES (sentryWalk.ts, pieces/sentryPiece.ts; ENG-W7SENTRY), on the real engine and its toy (7-88). */
 import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';

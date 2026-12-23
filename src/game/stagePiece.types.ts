@@ -223,6 +223,8 @@ export interface StagePiece {
   readonly kind: string;
   /** the layers it draws on; it is asked to draw only on these */
   readonly layers: readonly PieceLayer[];
+  /** (ENG-W7HEAD) he may duck now with one thumb while the other steers (as in cover, or in open water) */
+  ducks?(): boolean;
   /** one fixed step (dt s) */
   step(dt: number, host: PieceHost): void;
   /** draw on one of its layers (ctx is in world px for 'back', 'world' and 'front', screen px for 'screen') */

@@ -61,7 +61,7 @@ const artImports: Plugin = {
 const TOY = process.env.TOY ?? '';
 /** the one of a toy's pictures its page opens on (build.py --first), or '' for its own first */
 const TOY_FIRST = process.env.TOY_FIRST ?? '';
-const TOY_APP: Record<string, string> = { faces: 'src/toy/FaceToyApp.tsx', dig: 'src/toy/DigToyApp.tsx', sentry: 'src/toy/SentryToyApp.tsx' };
+const TOY_APP: Record<string, string> = { faces: 'src/toy/FaceToyApp.tsx', dig: 'src/toy/DigToyApp.tsx', sentry: 'src/toy/SentryToyApp.tsx', head: 'src/toy/HeadToyApp.tsx' };
 if (TOY && !TOY_APP[TOY]) throw new Error(`no toy '${TOY}' (${Object.keys(TOY_APP).join(', ')})`);
 if (TOY_FIRST && !(TOY && readFileSync(TOY_APP[TOY], 'utf8').includes(`['${TOY_FIRST}', '`))) throw new Error(`toy '${TOY}' has no picture '${TOY_FIRST}' to open on`);
 const TOY_KEEPS = /\/src\/assets\/(hero|sfx|sfxrec|fonts)\/|\/title\/slab\.webp$/;
