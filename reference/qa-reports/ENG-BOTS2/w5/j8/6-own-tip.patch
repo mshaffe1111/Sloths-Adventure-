@@ -1,0 +1,144 @@
+diff --git a/src/game/w5Rude.test.ts b/src/game/w5Rude.test.ts
+index cb093c0c27..cb9b15fd4b 100644
+--- a/src/game/w5Rude.test.ts
++++ b/src/game/w5Rude.test.ts
+@@ -166,6 +166,21 @@ test('the note lifts to one who stands by the chair, is given once; the bell is
+   assert.equal(bellSeen({ x: 0, y: 0 }, { x: CAMP.far + 10, y: 0, hw: 260, hh: 560 }), null);
+ });
+ 
++// (the lead, 12-23: 5-9's thirsty flower asks two pours in a row of him, and a burn starts it again: that butler tips longer)
++test('a tip of his own: on Normal he tips as long as his row says and the rest of his count is as ever; on Easy, and without it, nothing changes', () => {
++  const tips = (own: number | undefined, easy: boolean) => {
++    const b = { x0: 800, x1: 1200, y: 900, perch: 700, side: 1 as const, ...(own !== undefined ? { tip: own } : {}) }, secs: Record<string, number> = {};
++    let s = newPourer(b);
++    for (let i = 0; i < 30 * 12; i++) { secs[s.phase] = Math.max(secs[s.phase] ?? 0, s.t); s = stepPourer(b, s, { x: 1000, feet: 900, grounded: true, easy }, 1 / 30).s; }
++    return secs;
++  };
++  const near = (a: number, b: number) => assert.ok(Math.abs(a - b) < 0.05, `${a} for ${b}`);
++  const plain = tips(undefined, false), own = tips(0.8, false);
++  near(plain.tip, POUR.tip[0] - 1 / 30); near(own.tip, 0.8 - 1 / 30);
++  for (const k of ['rest', 'lift', 'pour']) assert.equal(own[k], plain[k], k);
++  assert.deepEqual(tips(1, true), tips(undefined, true), 'Easy keeps its own');
++});
++
+ // ───────────── the maker refuses a bad placement ─────────────
+ const S = 'moss_stone' as const;
+ const base = (beat: Partial<DirectLayout['beats'][number]>, floors = [{ x0: 0, x1: 4000, y: 900, style: S }]): DirectLayout => ({
+@@ -177,6 +192,7 @@ const road = { x0: 0, x1: 4000, y: 900, style: S };
+ const GOOD: Array<[string, DirectLayout]> = [
+   ['a cloth', base({ cloths: [{ x0: 800, x1: 1100, floor: 900 }] })],
+   ['a pouring butler over a cloth', base({ cloths: [{ x0: 800, x1: 1200, floor: 900 }], butlers2: [{ kind: 'pour', x0: 850, x1: 1150, floor: 900, perch: 700 }] })],
++  ['a butler with a tip of his own', base({ butlers2: [{ kind: 'pour', x0: 850, x1: 1150, floor: 900, perch: 700, tip: 0.8 }] })],
+   ['a flower in his range', base({ butlers2: [{ kind: 'pour', x0: 850, x1: 1300, floor: 900, perch: 700 }], thirsty: [{ x: 1250, floor: 900 }] })],
+   ['a cup, a drawer, a tagged pot', base({ butlers2: [{ kind: 'cup', x: 1000, floor: 900 }], tugs: [{ kind: 'drawer', x: 1500, floor: 900 }], tagPots: [{ x: 2000, floor: 900, tag: 'Mr. Pokey' }] })],
+   ['the camp', base({ sleepers: [{ x: 1000, floor: 900 }, { x: 1300, floor: 900, note: 'w5_note' }] })],
+@@ -195,6 +211,8 @@ const BAD: Array<[string, DirectLayout, RegExp]> = [
+   ['a floor where his bough is', base({ butlers2: [{ kind: 'pour', x0: 850, x1: 1150, floor: 900, perch: 700 }] }, [road, deck(780, 1260, 700)]), /no floor there/],
+   ['a flag where he pours', base({ butlers2: [{ kind: 'pour', x0: 850, x1: 1150, floor: 900, perch: 700 }], flags: [{ x: 1000, floor: 900 }] }), /where he pours/],
+   ['a narrow range', base({ butlers2: [{ kind: 'pour', x0: 850, x1: 900, floor: 900, perch: 700 }] }), /could not be late/],
++  ['a tip of his own no longer than the others have', base({ butlers2: [{ kind: 'pour', x0: 850, x1: 1150, floor: 900, perch: 700, tip: 0.6 }] }), /his own tip is 0.6 s/],
++  ['a tip so long he seems to have stopped', base({ butlers2: [{ kind: 'pour', x0: 850, x1: 1150, floor: 900, perch: 700, tip: 2 }] }), /his own tip is 2 s/],
+   ['a flower nobody waters', base({ thirsty: [{ x: 1000, floor: 900 }] }), /nobody could water it/],
+   ['a drawer too high for a hop', base({ tugs: [{ kind: 'drawer', x: 1500, floor: 900, up: 130 }] }), /one plain hop/],
+   ['a drawer with no room past it', base({ tugs: [{ kind: 'drawer', x: 1500, floor: 900 }] }, [{ x0: 0, x1: 1640, y: 900, style: S }, { x0: 1700, x1: 4000, y: 900, style: S }]), /no floor/],
+diff --git a/src/game/w5Rude.ts b/src/game/w5Rude.ts
+index 5157f3ff98..9cbf6bd137 100644
+--- a/src/game/w5Rude.ts
++++ b/src/game/w5Rude.ts
+@@ -117,6 +117,9 @@ export interface Pourer {
+   start?: number;
+   /** HOT TEA (the lead's yes, 12-22): caught, it costs him a heart on Normal and he goes on; on Easy he only sits. Under a table's cloth it is never a heart */
+   hot?: true;
++  /** HIS OWN TIP on Normal (s), longer than POUR.tip: a room that asks more of him gives him longer to read it (the lead, 12-23: 5-9's thirsty flower, two pours in a row and
++   *  a burn starts it again). Easy keeps its own */
++  tip?: number;
+   /** OVER A TROLLEY'S RAIL (the lead's yes, 12-22): he pours on his own beat (RAIL_POUR) at one place (x0 is x1), at the ride going by under him; only one ducked
+    *  low on the tray is missed. `fall`: how far down the tea goes when nothing is under it (y) */
+   rail?: { fall: number };
+@@ -133,6 +136,8 @@ export const POUR = {
+   rest: [1.7, 2.2],
+   lift: [0.7, 0.8],
+   tip: [0.6, 0.8],
++  /** the longest tip a row may ask for: past this he seems to have stopped */
++  tipMost: 1.2,
+   pour: [0.9, 0.8],
+   /** he aims where Pokey was this long ago (s): with the tip, about 100 px behind a creeper as it falls, still on an upright phone's screen */
+   late: 0.4,
+@@ -191,7 +196,8 @@ export interface PourInput {
+ }
+ /** the ends of his bough (x): his walk, where he stands on it, and a little past */
+ export const boughSpan = (b: Pourer): { x0: number; x1: number } => ({ x0: b.x0 - POUR.bough - (b.side < 0 ? POUR.spoutOut + 18 : 0), x1: b.x1 + POUR.bough + (b.side > 0 ? POUR.spoutOut + 18 : 0) });
+-export const pourSecs = (phase: PourPhase, easy: boolean, rail = false): number => (rail ? RAIL_POUR : POUR)[phase][easy ? 1 : 0];
++/** `tip`: his row's own (Pourer.tip) */
++export const pourSecs = (phase: PourPhase, easy: boolean, rail = false, tip?: number): number => (phase === 'tip' && !easy && !rail && tip !== undefined ? tip : (rail ? RAIL_POUR : POUR)[phase][easy ? 1 : 0]);
+ /** his whole count (s) */
+ export const pourCycle = (easy: boolean, rail = false): number => (['rest', 'lift', 'tip', 'pour'] as const).reduce((n, q) => n + pourSecs(q, easy, rail), 0);
+ /** `start` seconds into his count: which part, and how far in */
+@@ -234,7 +240,7 @@ export function stepPourer(b: Pourer, s0: PourerState, p: PourInput, dt: number)
+   const from = s.trail[0][1], want = Math.max(b.x0, Math.min(b.x1, s.aim ?? (up ? p.x : pourAim(b, from))));
+   const going = Math.sign(p.x - from) * +(Math.abs(p.x - from) > 6);
+   const ready = up || s.aim !== null ? Math.abs(s.x - want) < 14 : going ? (p.x - s.x) * going > POUR.behind || p.x < b.x0 - POUR.half - POUR.body || p.x > b.x1 + POUR.half + POUR.body : Math.abs(s.x - want) < 14;
+-  if (s.t >= pourSecs(s.phase, p.easy) && (s.phase !== 'lift' || ready)) {
++  if (s.t >= pourSecs(s.phase, p.easy, false, b.tip) && (s.phase !== 'lift' || ready)) {
+     s.t = 0;
+     s.phase = NEXT[s.phase];
+     poured = s.phase === 'pour';
+diff --git a/src/game/w5RudeLay.ts b/src/game/w5RudeLay.ts
+index 7bbc9f5b4a..3edc288b74 100644
+--- a/src/game/w5RudeLay.ts
++++ b/src/game/w5RudeLay.ts
+@@ -18,7 +18,7 @@ export interface RudeBeat {
+   cloths?: Array<{ x0: number; x1: number; floor: number; id?: string; low?: true; /** a rose or a pale honey cloth (unset: white) */ tint?: ClothTint; /** (Cloth.told) the level says its lesson itself */ told?: true }>;
+   /** THE BUTLERS: one who POURS (his spout keeps between x0 and x1; `perch` is the y of his bough, which the piece draws: lay no floor there; `stands`: his side of the spout, by default ahead of Pokey, the other where his range ends at a ledge), and one who offers a CUP in the
+    *  path (`bow`: the last one, who bows). */
+-  butlers2?: Array<{ kind: 'pour'; x0: number; x1: number; floor: number; perch: number; stands?: 'left' | 'right'; start?: number; /** HOT TEA: caught, a heart on Normal */ hot?: true; /** he never pours on one who stands against the end of a table on his way (Pourer.ends) */ beside?: true; id?: string } | { /** A BUTLER OVER A TROLLEY'S RAIL: he pours on his own beat at `x`; ducked on the tray he is missed */ kind: 'railpour'; x: number; floor: number; perch: number; start?: number; hot?: true; id?: string } | { kind: 'cup'; x: number; floor: number; dir?: 'left' | 'right'; bow?: true; id?: string }>;
++  butlers2?: Array<{ kind: 'pour'; x0: number; x1: number; floor: number; perch: number; stands?: 'left' | 'right'; start?: number; /** HOT TEA: caught, a heart on Normal */ hot?: true; /** he never pours on one who stands against the end of a table on his way (Pourer.ends) */ beside?: true; /** his own tip on Normal (s), longer than the butlers' (Pourer.tip) */ tip?: number; id?: string } | { /** A BUTLER OVER A TROLLEY'S RAIL: he pours on his own beat at `x`; ducked on the tray he is missed */ kind: 'railpour'; x: number; floor: number; perch: number; start?: number; hot?: true; id?: string } | { kind: 'cup'; x: number; floor: number; dir?: 'left' | 'right'; bow?: true; id?: string }>;
+   /** A THIRSTY FLOWER inside a pouring butler's range: his pours water it, and it stands up as a bounce bloom */
+   thirsty?: Array<{ x: number; floor: number; id?: string }>;
+   /** DOT'S TUG: a ribbon on a chest's drawer (`x` its chest's middle; out on `side`, by default the side away from the spawn: toward the way on), or on a cloth's corner (`cloth` its id, `at` which end).
+@@ -60,7 +60,7 @@ export function layRude(beats: ReadonlyArray<RudeBeat & { name: string }>, ctx:
+     }
+     for (const r of b.butlers2 ?? []) {
+       if (r.kind === 'pour' && r.beside) beside.add(pourers.length);
+-      if (r.kind === 'pour') pourers.push({ x0: r.x0, x1: r.x1, y: r.floor, perch: r.perch, side: r.stands ? (r.stands === 'left' ? -1 : 1) : ctx.spawn.x <= r.x0 ? 1 : -1, ...(r.start !== undefined ? { start: r.start } : {}), ...(r.hot ? { hot: true } : {}), ...(r.id ? { id: r.id } : {}) });
++      if (r.kind === 'pour') pourers.push({ x0: r.x0, x1: r.x1, y: r.floor, perch: r.perch, side: r.stands ? (r.stands === 'left' ? -1 : 1) : ctx.spawn.x <= r.x0 ? 1 : -1, ...(r.start !== undefined ? { start: r.start } : {}), ...(r.hot ? { hot: true } : {}), ...(r.tip !== undefined ? { tip: r.tip } : {}), ...(r.id ? { id: r.id } : {}) });
+       else if (r.kind === 'railpour') pourers.push({ x0: r.x, x1: r.x, y: r.floor, perch: r.perch, side: ctx.spawn.x <= r.x ? 1 : -1, rail: { fall: ctx.waterY !== undefined && ctx.waterY > r.floor ? ctx.waterY : r.floor + 300 }, ...(r.start !== undefined ? { start: r.start } : {}), ...(r.hot ? { hot: true } : {}), ...(r.id ? { id: r.id } : {}) });
+       else cuppers.push({ x: r.x, y: r.floor, dir: r.dir ? (r.dir === 'left' ? -1 : 1) : ctx.spawn.x <= r.x ? -1 : 1, ...(r.bow ? { bow: true } : {}), ...(r.id ? { id: r.id } : {}) });
+     }
+@@ -174,6 +174,7 @@ export function rudeFaults(rows: RudeRows & { low?: Set<number>; way?: -1 | 1 },
+       continue;
+     }
+     const at = `the pouring butler at ${b.x0}..${b.x1}`;
++    if (b.tip !== undefined && !(b.tip > POUR.tip[0] && b.tip <= POUR.tipMost)) out.push(`${at}: his own tip is ${b.tip} s: over ${POUR.tip[0]} and at most ${POUR.tipMost}`);
+     if (b.x1 - b.x0 < POUR.min) out.push(`${at}: his range is ${b.x1 - b.x0} px, shorter than ${POUR.min} (he could not be late)`);
+     // (the side Pokey comes from: room to wait; the far side: room to stand clear, a ledge may stand there)
+     const [l, m] = (rows.way ?? 1) > 0 ? [POUR.bark, POUR.clear] : [POUR.clear, POUR.bark];
+diff --git a/tools/inspect/rudeBot.ts b/tools/inspect/rudeBot.ts
+index 08da15fde0..59afcd11da 100644
+--- a/tools/inspect/rudeBot.ts
++++ b/tools/inspect/rudeBot.ts
+@@ -204,8 +204,8 @@ function ride(b: Bot): Pad | null {
+ /** s since his pour last ended (minus: till this one ends); far off in the rest of his count */
+ const sinceRest = (s: PourerState, easy: boolean): number => (s.phase === 'rest' ? s.t : s.phase === 'pour' ? s.t - pourSecs('pour', easy) : -99);
+ /** s till he pours next (0 while he pours), by a count `err` s off the true one: the whole round is off, so a clear moment never goes missing */
+-function tillPour(s: PourerState, easy: boolean, err: number): number {
+-  const K = ['rest', 'lift', 'tip', 'pour'] as const, len = K.map((k) => pourSecs(k, easy)), round = len.reduce((a, b) => a + b, 0), tip = round - len[3];
++function tillPour(s: PourerState, easy: boolean, err: number, own?: number): number {
++  const K = ['rest', 'lift', 'tip', 'pour'] as const, len = K.map((k) => pourSecs(k, easy, false, own)), round = len.reduce((a, b) => a + b, 0), tip = round - len[3];
+   const at = (((len.slice(0, K.indexOf(s.phase)).reduce((a, b) => a + b, 0) + s.t + err) % round) + round) % round;
+   return Math.max(0, tip - at);
+ }
+@@ -311,11 +311,11 @@ export function rudeBotStep(bot: unknown): Pad | null {
+     const s = v.pourers[i];
+     if (eye) {
+       // (he has seen it poured once; then he goes as the pour ends on his own count of it)
+-      const spout = `pour ${q.x0}`, easy = !!(b.e as { easy?: boolean }).easy, round = (['rest', 'lift', 'tip', 'pour'] as const).reduce((n, k) => n + pourSecs(k, easy), 0);
++      const spout = `pour ${q.x0}`, easy = !!(b.e as { easy?: boolean }).easy, round = (['rest', 'lift', 'tip', 'pour'] as const).reduce((n, k) => n + pourSecs(k, easy, false, q.tip), 0);
+       if (d > 0 && d < 40 && !eye.going(spout, 1)) {
+         const pair = (w.pourers ?? []).map((o, k) => ({ o, s: v.pourers[k] })).filter(({ o }) => o.x0 === q.x0 && o.x1 === q.x1 && on(o.y));
+         const ended = sinceRest(s, easy) + eye.err(spout);
+-        const now = pair.length > 1 ? pair.every((o) => tillPour(o.s, easy, eye.err(spout)) >= PAIR.clear) : ended >= 0 && ended < 0.5;
++        const now = pair.length > 1 ? pair.every((o) => tillPour(o.s, easy, eye.err(spout), o.o.tip) >= PAIR.clear) : ended >= 0 && ended < 0.5;
+         // (by a pair he waits right at the end of their reach: every step of the clear time counts)
+         if (pair.length > 1 && d > 10) return go(way);
+         if (!eye.watched('pour', spout, round, s.phase === 'pour') || !now) return {};

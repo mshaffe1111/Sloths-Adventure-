@@ -1,4 +1,4 @@
-5-9 at c8078d32ade24ba1dbcaa2bba9af8634f8f45183, Normal, layout 1. Leaps: hand 1.2 (hand-1.2/), 200/200/300 goes. Butlers: handRoad.ts, a CANDIDATE, 200 goes a hand. Bots: levelcost with 3-watch-once.patch, 12 plays each.
+5-9 at c8078d32ade24ba1dbcaa2bba9af8634f8f45183, Normal, layout 1. Leaps: hand 1.2 (hand-1.2/), 200/200/300 goes. Butlers: handRoad.ts, a CANDIDATE, 200 goes a hand. Bots: levelcost as the branch has it (the patch 3-watch-once.patch did NOT go on: the bots still watch a whole round), 12 plays each. The crux it names, room 10 at 51%, is NOT TRUE: 24 of its 26 tries are one bot habit, one jump first from the bough at x 4,020, in 24 plays of 24; by hand 0 / 3 / 25 misses in 100.
 crossing | misses in 100: sure ordinary child (fell/low, nowhere) | tries
 the opening stairs | 0 (0/0) / 0 (0/0) / 0 (0/0) | 0.00 0.00 0.00 | child at {}
 r2 cakes | 0 (0/0) / 0 (0/0) / 0 (0/0) | 0.00 0.00 0.00 | child at {}
