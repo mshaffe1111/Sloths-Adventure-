@@ -1,0 +1,20 @@
+{"stage":"6-1","bot":"child","setting":"normal","orient":"upright","wall":334,"end":"shrine","g":255.2,"x":28987,"exitX":29022,"lost":[],"hits":1,"rescues":0,"taps":21,"cardTaps":5,"pageErrors":0,"consoleErrors":0,"err":"","plats":[120,120],"endText":"STAGE CLEARED! Stage 6-1 · The Root Maze Normal NEW MEDALS Combo king! A chain of 5 hits. Pokey surprised himself. TIME 4:15 SCORE 5,650 BEST New! PETALS 42/99 "}
+  SAID STORY (Next): The roots of the Deep Mangrove stood up out of the water in a maze, and the sun only got in where they let it.
+  SAID STORY (Next): The water between them lay flat and gray. Rivers are kind when the Heartbloom is open. This one wasn't.
+  SAID STORY (Next): Water that flat has something under it.
+  SAID STORY (Next): Out of the black water, a spear rose, slowly. It turned to look at them. Then it sank again.
+  SAID STORY (Next): Did the water just look at us?
+  SAID STORY (Next): Somebody's holding it.
+  SAID STORY (Next): That's worse, that's so much worse, I'm fine, I've backed up about nine feet, I'm going to stay over here and be fine from a distance!
+  SAID STORY (Next): "Pokey, the Reaver eats lunch at noon. Do NOT meet him at noon." That's all it says. There's no second line. There's a stain.
+  SAID STORY (Next): What time is it?
+  SAID STORY (Next): Noon. It's noon. I can see the sun, right there, straight down through the roots. Pokey, it is directly overhead.
+  SAID 4.7s x319: DotThat's a lunch bell. Why is that a lunch bell.Tap here when you've read it. I'll wait!
+  SAID 27.1s x2428: DotRings first. Then otter. Rings first. I'm learning.
+  SAID 37.4s x3341: DotCan't see the bottom? Somebody's in it.
+  SAID 75s x8892: PokeyOh. I'm good at this.
+  SAID 139.5s x16970: DotHe's embarrassed. Don't look at him.
+  SAID 142.8s x17239: Dot+1He's embarrassed. Don't look at him.
+  SAID 144.8s x17383: DotUp, up, before the mangrove gets ideas.
+  SAID 179.5s x21360: DotI could see the bottom. I can't see the bottom. Out! Out!
+  SAID 252s x28794: DotStill nine feet. They're just closer feet now.
