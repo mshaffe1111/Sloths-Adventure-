@@ -484,8 +484,8 @@ export class OpenWaterPiece implements StagePiece {
     // (where a bank leans back over the dark, the ground of the bed runs in under it: the gray thins out over it there, never a cut edge)
     const lit = this.patches(i, v), n = lit.length, near = (d: number) => Math.max(0, Math.min(1, d / 40)), joins = (e: number) => this.rows.some((q) => q !== r && (Math.abs(q.x0 - e) < 1 || Math.abs(q.x1 - e) < 1));
     const upL = n ? near(lit[0].a - LIGHT.soft - r.x0) : 1, upR = n ? near(r.x1 - lit[n - 1].b - LIGHT.soft) : 1;
-    if (upL > 0 && !joins(r.x0)) drawGrayEdge(ctx, r, r.x0 - UNDER_FACE, 1, UNDER_FACE, v, r.bed - r.y - 12, upL);
-    if (upR > 0 && !joins(r.x1)) drawGrayEdge(ctx, r, r.x1 + UNDER_FACE, -1, UNDER_FACE, v, r.bed - r.y - 12, upR);
+    if (upL > 0 && !joins(r.x0)) drawGrayEdge(ctx, r, r.x0 - UNDER_FACE, 1, UNDER_FACE, v, r.bed - r.y - 34, upL);
+    if (upR > 0 && !joins(r.x1)) drawGrayEdge(ctx, r, r.x1 + UNDER_FACE, -1, UNDER_FACE, v, r.bed - r.y - 34, upR);
     r.lights?.forEach((l, k) => {
       const q = this.lit[i][k], from = l.from ?? (l.to !== undefined ? 'firefly' : 'leaf');
       if (q.x + l.r * 1.4 < v.x0 || q.x - l.r * 1.4 > v.x1) return;
