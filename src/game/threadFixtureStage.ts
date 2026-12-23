@@ -72,6 +72,7 @@ import { FALL_TOY, fallToyLayout } from './direct/fallHarness.ts'; // ENG-W5T
 import { FACE_TOY, faceToyLayout } from './direct/faceHarness.ts'; // ENG-W7FACE
 import { CLIMB_FOURTEEN, CLIMB_THREE, CLIMB_TOY, fourteenLayout, climbToyLayout } from './direct/climbStonesHarness.ts'; // (ENG-W6LEAF)
 import { layout72, WALL_TOY_72, WORDS_72 } from './direct/level72.ts'; // (DIRECT-52)
+import { BIRD_TOY, birdToyLayout } from './direct/stoneBirdHarness.ts'; // (ENG-W6LEAF)
 import { SNEEZE_TOY, sneezeToyLayout } from './direct/sneezeHarness.ts'; // (ENG-W6LEAF)
 import { WALL_WATER_TOY, wallWaterLayout } from './direct/wallWaterHarness.ts'; // (ENG-W6LEAF)
 import { FIST_TOY, fistToyLayout } from './direct/fistHarness.ts'; // (ENG-W6LEAF)
@@ -526,6 +527,7 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   // (ENG-W7DIG: the carved wall he goes into and digs)
   dig: { id: DIG_TOY, layout: (s) => digToyLayout(s), from: '7-1', cfg: { asides: false } },
   'climb-stones': { id: CLIMB_TOY, layout: (s) => climbToyLayout(s), from: '7-2', cfg: { asides: false } }, // (ENG-W6LEAF)
+  'stone-birds': { id: BIRD_TOY, layout: birdToyLayout, from: '7-2', cfg: { asides: false } }, // (ENG-W6LEAF)
   'climb-fourteen': { id: CLIMB_FOURTEEN, layout: fourteenLayout, from: '7-2', cfg: { asides: false } }, // (ENG-W6LEAF)
   // (the whole of 7-2, till it takes its own number in the registry; DIRECT-52)
   climb: { id: WALL_TOY_72, layout: (s) => layout72(s), from: '7-2', cfg: { asides: false, description: WORDS_72.goal } },
