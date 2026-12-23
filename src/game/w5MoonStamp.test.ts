@@ -82,7 +82,11 @@ test("the great flower's light breathes in steps: made again a few times a secon
   for (let i = 0; i < FRAMES; i++) drawMoonBack(s.ctx, s.run, i / 30, view());
   const great = kept(s.screen).filter((c) => c.height > 900)[0];
   assert.ok(great, 'it is kept');
-  assert.ok(great.drew.length >= 8 && great.drew.length <= 40, `made ${great.drew.length} times in ${FRAMES} frames`);
+  // (since REL-51, 12-23, a light that only changes size is stamped from the one kept: it is the size on the SCREEN that must breathe, in steps, there and back)
+  const wide = s.screen.drew.filter((d) => d.to[3] > 900).map((d) => Math.round(d.to[2])), steps = wide.filter((w, i) => i > 0 && w !== wide[i - 1]).length;
+  assert.equal(wide.length, FRAMES, 'laid once every frame');
+  assert.ok(steps >= 8 && steps <= 40 && new Set(wide).size >= 8, `${steps} steps, ${new Set(wide).size} sizes, in ${FRAMES} frames`);
+  assert.ok(great.drew.length <= 40, `made ${great.drew.length} times in ${FRAMES} frames`);
   assert.ok(stretched(s.screen).filter((d) => d.to[3] > 900).length <= 40, 'and hardly ever stretched');
 });
 
