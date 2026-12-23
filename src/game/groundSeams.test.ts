@@ -715,9 +715,12 @@ test('squares of another size are painted anew one a frame, aside, and take thei
     for (let f = 0; f < 40; f++) frame();
     assert.equal(inView(2.2), 0);
     // (a zoom that never stands: no square is made for a size of the moment)
-    const n = seen.size;
-    for (let f = 0; f < 40; f++) { k += f % 2 ? 0.004 : -0.003; frame(); }
-    assert.equal(seen.size, n, 'none while it moves');
+    for (let f = 0; f < 40; f++) {
+      const was = new Map(groundSquaresInk().map((q) => [q.k, q.s]));
+      k += f % 2 ? 0.004 : -0.003;
+      frame();
+      assert.deepEqual(groundSquaresInk().filter((q) => was.has(q.k) && was.get(q.k) !== q.s).map((q) => q.k), [], `frame ${f}: painted anew while the zoom moves`);
+    }
   } finally {
     noFrames();
     restore();
