@@ -4578,9 +4578,11 @@ export class GameEngine {
           // (a tap still down from the run in does not end the wait for the level's closing lines: only a new one, ENG-DQ)
           this.linesTap = this.exitTapDown();
           this.spawnSparkBurst(this.currentStage.exitTotemX, p.y - 30, '#34d399');
-          this.addFloatingText(SHRINE_LINE[this.currentStage.config.worldIndex] ?? 'Onward.', p.x, p.y - 60, '#34d399');
-          // (beside the door, never over it or over him in it: drawPopups)
-          { const ft = this.floatingTexts[this.floatingTexts.length - 1], half = gateWidth(this.currentStage.config.worldIndex) / 2 + 8; if (ft) ft.off = { x0: this.currentStage.exitTotemX - half, x1: this.currentStage.exitTotemX + half, top: p.y - GATE_H }; }
+          if (!this.currentStage.shrineQuiet) {
+            this.addFloatingText(SHRINE_LINE[this.currentStage.config.worldIndex] ?? 'Onward.', p.x, p.y - 60, '#34d399');
+            // (beside the door, never over it or over him in it: drawPopups)
+            { const ft = this.floatingTexts[this.floatingTexts.length - 1], half = gateWidth(this.currentStage.config.worldIndex) / 2 + 8; if (ft) ft.off = { x0: this.currentStage.exitTotemX - half, x1: this.currentStage.exitTotemX + half, top: p.y - GATE_H }; }
+          }
         } else {
           // Push player back gently from sealed barrier and show clear reminder
           p.x = this.currentStage.exitTotemX - 35;
@@ -10744,7 +10746,7 @@ export class GameEngine {
       const { lights, dark } = this.veilDraw;
       drawDarkness(ctx, this.camera.viewportWidth, this.camera.viewportHeight, this.darkShow, { x: this.player.x - cx0, y: this.player.y - 30 - cy0 }, lights!, this.gameTime, veilVignette ? { ...dark, under: veilVignette } : dark);
       // (in an hour of its own: where it glows he can stand, darkTops.ts, ENG-LIGHT)
-      if (skyHour()) drawDarkTops(ctx, this.platforms, { x: cx0, y: cy0, w: this.camera.viewportWidth, h: this.camera.viewportHeight }, this.litAt, this.darkShow, this.nightPiece);
+      if (skyHour()) drawDarkTops(ctx, this.platforms, { x: cx0, y: cy0, w: this.camera.viewportWidth, h: this.camera.viewportHeight }, this.litAt, this.darkShow, this.nightPiece, this.openW?.rows);
       if (this.lanternRun) {
         this.lanternRun.drawOver(ctx, cx0, cy0, this.gameTime);
         // (the jar gauge under the lives, in screen px)

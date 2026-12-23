@@ -180,7 +180,7 @@ export interface PieceHost {
   /** he is thrown up at `up` px/s, and across at `vx` (unset: as he goes): a launch, never cut short as a tapped jump is */
   toss?(up: number, vx?: number): void;
   // [/ENG-W6HERD]
-  /** the view: its left and top in world px and its size in screen px, and the zoom (a 'screen' piece maps world to screen by it) */
+  /** the view: its left and top AND ITS SIZE in world px (never divide it by the zoom again), and the zoom (a 'screen' piece maps world to screen by it) */
   readonly view: { readonly x: number; readonly y: number; readonly w: number; readonly h: number; readonly zoom: number };
 }
 

@@ -204,9 +204,14 @@ function paint(r: ClawRoot): Pic {
 const TREE = { ...BARK, lit: '#5d574d', body: '#464139', shade: '#35312b', belly: '#221f1b' };
 /** a step dimmer: the stilt roots, back behind him */
 const DIM = { ...BARK, lit: '#4d4941', body: '#38342f', shade: '#2b2824', belly: '#1d1a18' };
+/** gray water has taken a root this far under its top (px) */
+const GONE = 26;
 /** the trunk's stilt roots, one picture: arched out of its foot and down to the ground or the bed, dimmer still under clear water, gone under gray */
 function stilts(r: ClawRoot): Pic {
-  const t = r.trunk!, S = r.stilts ?? [], top = r.y - 30, low = Math.max(...S.map((q) => q.y)) + 12, w = t.x1 - t.x0;
+  const t = r.trunk!, S = r.stilts ?? [], top = r.y - 30, sunk = S.find((q) => q.water && q.water.tide === undefined && !q.water.clear)?.water, w = t.x1 - t.x0;
+  // (still gray water takes them a hand under its top: nothing of the picture is kept below that. It went down to the bed, 400 px of air on every frame: 2.6 of the 6.5 ms these
+  //  trees took of 6-2's 20, DIRECT-62)
+  const low = Math.min(Math.max(...S.map((q) => q.y)) + 12, sunk ? sunk.y + GONE + 1 : Infinity);
   return sheet(t.x0 - 110, top, t.x1 + 110, low, (c) => {
     // (the outer two last: they stand a little nearer)
     for (const q of [...S].sort((a, b) => Math.abs(a.u - 0.5) - Math.abs(b.u - 0.5))) {
@@ -222,7 +227,7 @@ function stilts(r: ClawRoot): Pic {
       const wide = 110 + w / 2, x = (t.x0 + t.x1) / 2, y = q.water.y;
       c.save(); c.globalCompositeOperation = 'destination-out';
       if (q.water.clear) { c.fillStyle = 'rgba(0,0,0,0.5)'; c.fillRect(x - wide, y + 3, wide * 2, low - y); }
-      else { const g = c.createLinearGradient(0, y, 0, y + 26); g.addColorStop(0, 'rgba(0,0,0,0.3)'); g.addColorStop(1, 'rgba(0,0,0,1)'); c.fillStyle = g; c.fillRect(x - wide, y, wide * 2, low - y); }
+      else { const g = c.createLinearGradient(0, y, 0, y + GONE); g.addColorStop(0, 'rgba(0,0,0,0.3)'); g.addColorStop(1, 'rgba(0,0,0,1)'); c.fillStyle = g; c.fillRect(x - wide, y, wide * 2, low - y + 8); }
       c.restore();
       break;
     }
@@ -244,15 +249,16 @@ const thicker = (r: ClawRoot, x: number): number => 9 * Math.max(0, ...uprights(
   return out >= 1 ? 0 : (0.5 + 0.5 * Math.cos(out * Math.PI)) * Math.min(1, (x - r.x0) / 60, (r.x1 - x) / 60);
 }));
 function upright(r: ClawRoot, q: Upright, y0: number, y1: number, kind: 'stump' | 'foot' | 'run', n: number): Pic {
-  const { x0, x1 } = q, w = x1 - x0, cx = (x0 + x1) / 2, flare = kind !== 'run', L = flare ? reach(r, q, -1) : 0, R = flare ? reach(r, q, 1) : 0, deep = r.thick;
-  return sheet(x0 - L - PAD, y0 - (kind === 'stump' ? PAD : 0), x1 + R + PAD, y1 + (flare ? deep + 16 : 0), (c) => {
+  const { x0, x1 } = q, w = x1 - x0, cx = (x0 + x1) / 2, flare = kind !== 'run', pad = flare ? PAD : 10, L = flare ? reach(r, q, -1) : 0, R = flare ? reach(r, q, 1) : 0, deep = r.thick;
+  // (a length of trunk is as wide as its wood and its ink, no air beside it)
+  return sheet(x0 - L - pad, y0 - (kind === 'stump' ? PAD : 0), x1 + R + pad, y1 + (flare ? deep + 16 : 0), (c) => {
     // ONE BODY WITH THE ROOT: every line of its bark comes down the tree, turns, and runs on along the root, the outer ones along its top, the inner ones deeper. u: -1 its left side .. 1 its right
     const wob = (y: number, i: number, a: number) => Math.sin(((y - y0) / RUN) * Math.PI * 2 * (1 + (i % 3)) + a * 6) * 3;
     const line = (u: number, i = 0, a = 0, k = 0): P[] => {
-      const x = cx + u * (w / 2 - 2), d = u < 0 ? -1 : 1, v = Math.abs(u), out = d < 0 ? L : R, rise = Math.min(34 + out * 0.62, (y1 - y0) * 0.62) * (0.45 + 0.55 * v);
+      const x = cx + u * (w / 2 - 2), sway = (y: number) => (w < 110 ? 0 : 3.2 * Math.sin(((y - y0) / RUN) * Math.PI * 2) + u * 2.4 * Math.sin(((y - y0) / RUN) * Math.PI * 4)), d = u < 0 ? -1 : 1, v = Math.abs(u), out = d < 0 ? L : R, rise = Math.min(34 + out * 0.62, (y1 - y0) * 0.62) * (0.45 + 0.55 * v);
       const ys = flare ? y1 - rise : y1 + 8, yr = y1 + 1 + (1 - v) * deep * 0.86, pts: P[] = [];
-      for (let y = y0 - 10; y < ys; y += 10) pts.push([x + k * wob(y, i, a), y]);
-      const xs = x + k * wob(ys, i, a);
+      for (let y = y0 - 10; y < ys; y += 10) pts.push([x + sway(y) + k * wob(y, i, a), y]);
+      const xs = x + sway(ys) + k * wob(ys, i, a);
       return flare ? [...pts, ...curve([xs, ys], [xs, ys + (yr - ys) * 0.72], [x + d * out * v * 0.24, yr - 1], [x + d * out * (0.25 + 0.75 * v), yr], 18)] : [...pts, [xs, ys]];
     };
     const A = line(-1), B = line(1), top = kind === 'stump' ? y0 + 9 : y0 - 10;
@@ -260,8 +266,8 @@ function upright(r: ClawRoot, q: Upright, y0: number, y1: number, kind: 'stump' 
     if (flare) { c.lineTo(A.at(-1)![0], y1 + deep + 4); c.lineTo(B.at(-1)![0], y1 + deep + 4); }
     B.filter((p) => p[1] > top).reverse().forEach((p) => c.lineTo(...p)); c.lineTo(B[0][0], top); c.closePath();
     const from = x0 - L, all = w + L + R, at01 = (x: number) => Math.min(1, Math.max(0, (x - from) / all)), g = c.createLinearGradient(from, 0, from + all, 0);
-    for (const [k, col] of [[from, TREE.body], [x0 - 1, TREE.body], [x0 + w * 0.24, TREE.lit], [x0 + w * 0.52, TREE.body], [x0 + w * 0.82, TREE.shade], [x1 + 1, TREE.belly], [x1 + R * 0.4, TREE.shade], [x1 + R, TREE.body]] as const) g.addColorStop(at01(k), col);
-    c.save(); c.clip(); c.fillStyle = g; c.fillRect(from, y0 - 12, all, y1 - y0 + deep + 30);
+    for (const [k, col] of [[from, TREE.body], [x0 - 1, TREE.body], [x0 + w * 0.24, TREE.lit], [x0 + w * 0.52, TREE.body], [x0 + w * 0.82, TREE.shade], [x1 + 1, TREE.belly], ...(R > 2 ? [[x1 + R * 0.4, TREE.shade], [x1 + R, TREE.body]] as const : [])] as const) g.addColorStop(at01(k), col);
+    c.save(); c.clip(); c.fillStyle = g; c.fillRect(from - 12, y0 - 12, all + 24, y1 - y0 + deep + 30); // (as far out as it leans: short of that, a slit of sky stood inside its outline)
     // (light along the top of each spreading foot)
     if (flare) for (const [u, col, wd] of [[-0.93, TREE.lit, 8], [0.93, TREE.lit, 5]] as const) { const p = line(u).slice(-19), k = c.createLinearGradient(0, p[0][1], 0, p.at(-1)![1]); k.addColorStop(0, `${col}00`); k.addColorStop(0.75, col); c.beginPath(); p.forEach((z) => c.lineTo(...z)); c.strokeStyle = k; c.globalAlpha = 0.8; c.lineWidth = wd; c.stroke(); c.globalAlpha = 1; }
     for (let i = 1, k = Math.max(4, Math.round(w / 13)); i < k; i++) { c.beginPath(); line((i / k) * 2 - 1, i, at(r, i * 7 + n), 1).forEach((p) => c.lineTo(...p)); c.strokeStyle = i % 3 ? 'rgba(25,20,17,0.6)' : 'rgba(120,113,100,0.3)'; c.lineWidth = i % 3 ? 1.8 : 1.3; c.stroke(); }
@@ -302,6 +308,71 @@ function stamp(ctx: CanvasRenderingContext2D, host: PieceHost | null, cv: HTMLCa
   }
   const k = cv.height / h;
   ctx.drawImage(cv, 0, (from - y) * k, cv.width, (to - from) * k, x, from, w, to - from);
+}
+
+/** WHAT GROWS ON A GREAT TRUNK (READ-2 on 6-2: "bare pipes"): a hollow, a broken bough, a cushion of moss, a knot, one every 200 to 300 px up it, never low enough to look like a way
+ *  up (his best jump is 194; nothing under DRESS.from). The same tree always wears the same ones; drawn once each, over the bark that follows on itself */
+const DRESS = { from: 262, step: 196, more: 96, top: 1900 } as const;
+type Grown = 'hollow' | 'bough' | 'moss' | 'knot' | 'toe';
+const GROWS: readonly Grown[] = ['bough', 'hollow', 'moss', 'bough', 'knot', 'moss', 'hollow'];
+const MOSS = ['#4c5434', '#66703f', '#87905a'] as const;
+const HALF: Readonly<Record<Grown, readonly [number, number, number]>> = { hollow: [44, 62, 66], bough: [120, 104, 66], moss: [46, 52, 60], knot: [32, 34, 34], toe: [44, 84, 92] };
+/** a cushion of moss along these points: lobes, dark under, light on top */
+function moss(c: CanvasRenderingContext2D, pts: readonly P[], size: number, seed: number) {
+  for (const [k, [dy, z]] of ([[3, 1.12], [0, 1], [-3, 0.68]] as const).entries()) {
+    c.fillStyle = MOSS[k];
+    for (const [i, [x, y]] of pts.entries()) { const w = size * z * (0.72 + 0.4 * Math.abs(Math.sin(i * 2.3 + seed * 9))); c.beginPath(); c.ellipse(x, y + dy, w, w * 0.72, 0, 0, Math.PI * 2); c.fill(); }
+  }
+}
+function grownOn(r: ClawRoot, q: Upright, kind: Grown, y: number, n: number): Pic {
+  const side: -1 | 1 = kind === 'toe' ? (q.x1 > r.x1 - TIP ? 1 : -1) : at(r, n * 5 + 40) < 0.5 ? -1 : 1, w = q.x1 - q.x0, edge = side < 0 ? q.x0 : q.x1, u = at(r, n * 5 + 41);
+  const x = kind === 'bough' || kind === 'toe' ? edge : kind === 'moss' ? edge - side * 9 : (q.x0 + q.x1) / 2 + (u - 0.5) * Math.max(0, w - 110), [hx, up, down] = HALF[kind];
+  return sheet(x - (kind === 'bough' && side > 0 ? 40 : hx), y - up, x + (kind === 'bough' && side < 0 ? 40 : hx), y + down, (c) => {
+    const ring = (rx: number, ry: number, k: number, dx = 0, dy = 0) => { c.beginPath(); for (let i = 0; i <= 30; i++) { const a = (i / 30) * Math.PI * 2; c.lineTo(x + dx + Math.cos(a) * rx * (1 + k * Math.sin(a * 3 + n)), y + dy + Math.sin(a) * ry * (1 + k * Math.cos(a * 2 + n * 2))); } c.closePath(); };
+    if (kind === 'hollow' || kind === 'knot') {
+      const big = kind === 'hollow', rx = big ? 21 + 5 * u : 11 + 4 * u, ry = big ? 35 + 9 * u : 14 + 4 * u;
+      // the bark parts and goes round it, a lip swollen by the years
+      for (const d of [-1, 1]) for (const [k, v] of [[1.8, 0.62], [1.5, 0.8]] as const) { c.beginPath(); for (let i = -8; i <= 8; i++) { const a = (i / 8) * v * Math.PI * 0.5; c.lineTo(x + d * Math.cos(a) * rx * k, y + Math.sin(a) * ry * (k + 0.25)); } c.strokeStyle = '#2a2420'; c.lineWidth = 1.6; c.stroke(); }
+      ring(rx * 1.28, ry * 1.2, 0.04); c.fillStyle = TREE.shade; c.fill(); c.strokeStyle = INK; c.lineWidth = 2.2; c.stroke();
+      c.save(); c.clip(); ring(rx * 1.24, ry * 1.18, 0.04, -3.5, -4); c.strokeStyle = TREE.lit; c.lineWidth = 6; c.stroke(); c.restore();
+      if (big) {
+        ring(rx, ry, 0.06); const g = c.createLinearGradient(0, y - ry, 0, y + ry); g.addColorStop(0, '#0f0c0b'); g.addColorStop(0.7, '#1b1613'); g.addColorStop(1, '#2f2822'); c.fillStyle = g; c.fill(); c.strokeStyle = INK; c.lineWidth = 2; c.stroke();
+        moss(c, Array.from({ length: 6 }, (_, i): P => [x - rx * 1.05 + (i / 5) * rx * 2.1, y + ry * 1.12 - Math.abs(i / 5 - 0.5) * 9]), 9, u);
+      } else for (const k of [0.8, 0.45]) { ring(rx * k, ry * k, 0.08); c.fillStyle = k > 0.6 ? TREE.body : TREE.belly; c.fill(); c.strokeStyle = 'rgba(25,20,17,0.8)'; c.lineWidth = 1.5; c.stroke(); }
+    } else if (kind === 'toe') {
+      // a tree at the very tip of its root: a toe of it curls over the end and hangs, a thinner one by it. It was cut off square there
+      const h = r.thick, out = x + side * 9, grows = (from: number, wide: number, tip: number) => (t: number) => (t < 0.42 ? from + (wide - from) * Math.sin((t / 0.42) * Math.PI * 0.5) : wide - (wide - tip) * ((t - 0.42) / 0.58) ** 0.8);
+      limb(c, curve([x - side * 12, y - 58], [x + side * 0, y - 34], [out + side * 5, y - 2], [x + side * 5, y + h + 30], 20), grows(1, 11, 3), true, TREE);
+      limb(c, curve([x - side * 15, y - 76], [x - side * 7, y - 44], [out + side * 4, y - 12], [out - side * 9, y + h + 6], 22), grows(1, 25, 5), true, TREE);
+      moss(c, [0, 1, 2].map((i): P => [x + side * (1 + i * 4), y - 24 + i * 7]), 6, u);
+    } else if (kind === 'moss') {
+      const pts = Array.from({ length: 9 }, (_, i): P => [x + side * 5 * Math.sin((i / 8) * Math.PI) - side * 4 * Math.sin(i * 1.9 + u * 6), y - 36 + i * 9.5]);
+      moss(c, pts, 12, u);
+      // a few threads hang from it
+      c.lineCap = 'round';
+      for (let i = 0; i < 4; i++) { const px = x + side * (i * 5 - 8), l = 14 + 9 * at(r, n * 9 + i + 60); c.beginPath(); c.moveTo(px, y + 40); c.quadraticCurveTo(px + side * 2, y + 40 + l * 0.5, px - side, y + 40 + l); c.strokeStyle = MOSS[i % 2]; c.lineWidth = 2; c.stroke(); }
+    } else {
+      // a bough that broke off long ago: up and away from behind the trunk, its end pale
+      const long = 62 + 34 * u, end: P = [x + side * long, y - 30 - 34 * u], line = curve([x - side * 26, y + 26], [x - side * 4, y + 16], [x + side * long * 0.45, y - 2], end, 16);
+      limb(c, line, (t) => 36 - 19 * Math.min(1, t * 1.25), true, TREE);
+      const k = line[9], twig = curve(k, [k[0] + side * 9, k[1] - 14], [k[0] + side * 10, k[1] - 26], [k[0] + side * (20 + 8 * u), k[1] - 40], 8);
+      limb(c, twig, (t) => 8 - 5 * t, false, TREE);
+      const a = Math.atan2(end[1] - line[14][1], end[0] - line[14][0]);
+      c.save(); c.translate(...end); c.rotate(a); c.beginPath(); c.moveTo(0, -8.5); for (const [dx, dy] of [[6, -5], [2, -1], [9, 1], [3, 4], [5, 8]] as const) c.lineTo(dx, dy); c.lineTo(0, 8.5); c.closePath(); c.fillStyle = BARK.worn; c.fill(); c.strokeStyle = INK; c.lineWidth = 2; c.stroke(); c.restore();
+      moss(c, line.slice(3, 9).map(([px, py]): P => [px, py - 15]), 7.5, u);
+    }
+  }, SHARP, 'mark');
+}
+/** a tree this near its root's end (px) stands on the tip of it */
+const TIP = 20;
+/** does its tree stand on this root's bare tip: no arch, no knob, no wood it grows out of there */
+const onTip = (r: ClawRoot, q: Pick<Upright, 'x0' | 'x1'>): boolean => ([[-1, q.x0 - r.x0], [1, r.x1 - q.x1]] as const).some(([e, gap]) => gap < TIP && !roundsAt(r, e) && !(r.feet ?? []).some((f) => f.end === e) && !(r.grown ?? []).some((g) => g.end === e));
+/** what grows on this tree, from low to high: its kind and where (y) */
+export function dressOf(r: ClawRoot, q: Pick<Upright, 'x0' | 'x1' | 'up'>): Array<{ kind: Grown; y: number }> {
+  const out: Array<{ kind: Grown; y: number }> = [], first = Math.floor(at(r, q.x0 * 0.01 + 30) * GROWS.length);
+  if (q.x1 - q.x0 < 110) return out;
+  for (let n = 0, up: number = DRESS.from; up < Math.min(q.up - 90, DRESS.top); n++, up += DRESS.step + DRESS.more * at(r, n + 50)) out.push({ kind: GROWS[(first + n) % GROWS.length], y: r.y - up });
+  return out;
 }
 
 /** a stilt on bare paper (ENG-W6STROKE): whole this far over and under a root it holds, then gone over `fade` (px) */
@@ -353,8 +424,11 @@ class ClawRootPiece implements StagePiece {
           const L = reach(r, q, -1) + PAD, R = reach(r, q, 1) + PAD;
           if (q.up <= TREE_TALL || q.broken) return [{ x0: q.x0 - L, x1: q.x1 + R, y0: r.y - q.up - PAD, y1: r.y + r.thick + 16, make: () => upright(r, q, r.y - q.up, r.y, 'stump', n), pic: null }];
           return [
+            ...dressOf(r, q).filter((g) => g.kind === 'bough').map((g, k) => ({ x0: q.x0 - HALF.bough[0], x1: q.x1 + HALF.bough[0], y0: g.y - HALF.bough[1], y1: g.y + HALF.bough[2], behind: r.y - q.up > TREE_TOP, make: () => grownOn(r, q, g.kind, g.y, n * 20 + 10 + k), pic: null })),
             { x0: q.x0, x1: q.x1, y0: r.y - q.up > TREE_TOP ? r.y - q.up - 12 : -Infinity, y1: foot, run: foot, behind: r.y - q.up > TREE_TOP, make: () => upright(r, q, foot - RUN, foot, 'run', n), pic: null },
             { x0: q.x0 - L, x1: q.x1 + R, y0: foot, y1: r.y + r.thick + 16, make: () => upright(r, q, foot, r.y, 'foot', n), pic: null },
+            ...(onTip(r, q) ? [{ x0: q.x0 - 44, x1: q.x1 + 44, y0: r.y - 84, y1: r.y + 92, make: () => grownOn(r, q, 'toe', r.y, n * 20 + 19), pic: null }] : []),
+            ...dressOf(r, q).filter((g) => g.kind !== 'bough').map((g, k) => ({ x0: q.x0 - HALF[g.kind][0], x1: q.x1 + HALF[g.kind][0], y0: g.y - HALF[g.kind][1], y1: g.y + HALF[g.kind][2], behind: r.y - q.up > TREE_TOP, make: () => grownOn(r, q, g.kind, g.y, n * 20 + k), pic: null })),
           ];
         }),
       ];
@@ -377,8 +451,11 @@ class ClawRootPiece implements StagePiece {
     one.width = 0;
   }
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
-    const v = host.view, x0 = v.x - 60, x1 = v.x + v.w / v.zoom + 60, y0 = v.y - 60, y1 = v.y + v.h / v.zoom + 60;
+    const v = host.view, x0 = v.x - 60, x1 = v.x + v.w + 60, y0 = v.y - 60, y1 = v.y + v.h + 60;
     if (!this.made) this.makeAll(host);
+    // (pictures near the size they are drawn at: plain smoothing looks the same, at two thirds of the time; as openWaterPiece.ts drawPatches)
+    const fine = ctx.imageSmoothingQuality;
+    ctx.imageSmoothingQuality = 'low';
     if (layer === 'back') {
       for (const q of this.stilts) this.drawStilt(ctx, host, q, x0, x1, y0, y1);
       for (const q of this.held) {
@@ -397,6 +474,7 @@ class ClawRootPiece implements StagePiece {
       if (q.run === undefined) stamp(ctx, this.paper ? host : null, cv, x, y, w, h);
       else for (let b = q.run; b > Math.max(y0, q.y0); b -= RUN) if (b - RUN < y1) stamp(ctx, this.paper ? host : null, cv, x, b - RUN, w, h, q.y0);
     }
+    ctx.imageSmoothingQuality = fine;
   }
   private readonly fades = new WeakMap<Pic, { cv: HTMLCanvasElement; key: number; ink?: boolean }>();
   /** a picture standing in water, as the water stands NOW: whole over its top; under it paler and down to the foot in clear water, and lost a hand under the top in gray */

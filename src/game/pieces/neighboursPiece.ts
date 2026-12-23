@@ -501,7 +501,7 @@ export class NeighboursPiece implements StagePiece {
   // ───────────── drawing
   private readonly lookOf: NeighbourLook = { shiver: 0, gape: 0, lift: 0, high: 0, spat: 9, pose: null, gray: true, peek: false, air: 'still', airU: 0, big: 1 };
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost): void {
-    const v = host.view, x0 = v.x - 200, x1 = v.x + v.w / v.zoom + 200, L = this.lookOf;
+    const v = host.view, x0 = v.x - 200, x1 = v.x + v.w + 200, L = this.lookOf;
     if (layer === 'back') {
       for (const h of this.herds) for (const a of h.h.plan.arches) if (a.x1 > x0 && a.x0 < x1) drawArch(ctx, a.mid, h.h.y - ARCH_UP, h.h.y);
       for (const h of this.herds) if (h.coming >= 0 && h.h.row.x < x1 && h.h.plan.x1 > x0) {

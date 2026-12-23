@@ -10,6 +10,7 @@
  * The stage lays them (w6Stages.ts) and the engine draws them with the ledges (a ledge painted here is art 'stilt': the engine's own
  * platform look leaves it alone). Nothing is drawn until its sheet has loaded.
  */
+import { filterFor } from './plainDraw.ts';
 import { layHour, skyHour, skyHourKey } from './skyHours.ts'; // (ENG-W6A)
 import { trackAtlas } from './atlasLoader.ts';
 import { cachedBake } from './columnDress.ts';
@@ -217,6 +218,7 @@ function blit(ctx: CanvasRenderingContext2D, s: Sheet, f: Frame, x: number, y: n
   // (`of`: the whole piece this is a part of, so a shaft cut to a new length is no new picture)
   const own = inHour(s, img, of), ox = own ? of.x : 0, oy = own ? of.y : 0;
   ctx.save();
+  ctx.imageSmoothingQuality = filterFor(f.w * cut, w);
   ctx.translate(x + w / 2, y);
   if (flip) ctx.scale(-1, 1);
   ctx.drawImage(own ?? img, f.x - ox, f.y - oy, f.w * cut, f.h, -w / 2, 0, w, h);

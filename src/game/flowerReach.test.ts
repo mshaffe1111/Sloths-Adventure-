@@ -12,9 +12,11 @@ import { MOSS_PICK, mossPath, mossY } from './mossSlide.ts';
 import { MOSS_ROW, mossToyRun } from './direct/mossHarness.ts';
 import type { GeneratedStage } from './stageGenerator.ts';
 import { mudDug } from './softMud.ts';
-import { stageAt, swimRooms } from './tide.ts';
-import { swimView, type OpenWaterRow } from './openWater.ts';
-import { lightReach } from './waterLight.ts';
+import { stageAt } from './tide.ts';
+import { lit, swimsTo } from './swimsTo.ts';
+import { swimView } from './openWater.ts';
+import { neighbourView } from './neighbours.ts';
+import { driftView } from './basketRow.ts';
 
 const plat = (id: number, x: number, y: number, width: number, height = 26): Platform => ({ id, x, y, width, height, type: 'solid' });
 const flower = (id: number, x: number, y: number): Collectible => ({ id, type: 'flower', x, y, collected: false, bobPhase: 0 });
@@ -82,25 +84,17 @@ test('a petal over a moss run he comes onto is his; one out of his reach above i
  * swum like clear water, there and no wider (SCOUT-W6, 6-9; asked at Normal's narrower light on both settings).
  */
 function outOfReach(st: GeneratedStage, glide: boolean): Collectible[] {
-  // (as the level check walks it: clear water is a floor at its top, and its bed none, openWater.ts swimView)
-  const world = (q: GeneratedStage) => ({ platforms: swimView(q).platforms, vines: q.vines, ropes: q.ropes, claws: q.clawRoots, waterY: q.waterY, glide, moss: q.moss });
+  // (as the level check walks it, by the same three views: clear water is a floor at its top, and its bed none, openWater.ts swimView; the animals' backs that carry him are
+  //  floors, neighbours.ts; so is the raft that drifts, basketRow.ts)
+  const seen = (q: GeneratedStage) => swimView(neighbourView(driftView(q)));
+  const world = (q: GeneratedStage) => ({ platforms: seen(q).platforms, vines: q.vines, ropes: seen(q).ropes, claws: q.clawRoots, waterY: q.waterY, glide, moss: q.moss });
   const met = mudDug(st), out = stageAt(met, () => false);
   // (under gray nothing is his, however near its bed: it puts him back before he is down)
-  const lit = (w: OpenWaterRow, x: number) => !!w.lights?.some((l) => { const [a, b] = lightReach(l, false); return x >= a && x <= b; });
   const gray = (q: GeneratedStage, c: Collectible) => !!q.openWater?.some((w) => w.kind === 'gray' && !lit(w, c.x) && c.x > w.x0 && c.x < w.x1 && c.y > w.y + 14 && c.y < w.bed);
   const off = (q: GeneratedStage, list: Collectible[]) => { const b = new Set(badPickups(world(q), list)); return list.filter((c) => b.has(c) || gray(q, c)); };
   let bad = off(out, met.collectibles.filter((c) => c.type === 'flower' || c.type === 'fruit' || c.type === 'leaf'));
   if (!bad.length || !met.openWater?.some((w) => w.kind === 'clear' || w.lights?.length || met.tides?.length)) return bad;
-  const inn = stageAt(met, () => true), waters = (inn.openWater ?? []).filter((w) => w.kind === 'clear' || w.lights?.length).map((w) => {
-    const g = swimRooms(w, w.y, w.bed, inn.platforms), open = new Set<number>();
-    for (let c = 0; c < g.cols; c++) for (const k of [0, 1, 2]) if (k < g.rows && g.room[c * g.rows + k] > 0) open.add(g.room[c * g.rows + k]);
-    return { w, g, open };
-  });
-  const swum = (x: number, y: number) => waters.some(({ w, g, open }) => {
-    if (x < w.x0 || x > w.x1 || y < w.y - 40 || y > w.bed || (w.kind === 'gray' && !lit(w, x))) return false;
-    for (let c = 0; c < g.cols; c++) for (let k = 0; k < g.rows; k++) { const [a, b] = g.at(c, k); if (Math.abs(a - x) < 34 && Math.hypot(a - x, b - y) < 34 && open.has(g.room[c * g.rows + k])) return true; }
-    return false;
-  });
+  const inn = stageAt(met, () => true), swum = swimsTo(inn);
   bad = bad.filter((c) => !swum(c.x, c.y));
   // (and what stands on the way home, over the sea or out of it, with the tide in)
   return met.tides?.length ? off(inn, bad) : bad;
@@ -143,13 +137,31 @@ test('a petal he passes hanging under a marked root is his, from end to end of i
   assert.equal(red(800, 598 + 140), true, 'under his feet');
 });
 
+test('a petal in the arc of a hop off an animal\'s back is his; with the animal gone, or far over it, it is not (6-3, ENG-W6A\'s find)', () => {
+  const P = (id: number, x0: number, x1: number, y: number): Platform => ({ id, x: x0, y, width: x1 - x0, height: 300, type: 'solid' });
+  // (two banks 1,200 px apart over gray, and she lies in the middle)
+  const gray = { kind: 'gray' as const, x0: 500, x1: 1700, y: 784, bed: 1100 }, her = { rows: [{ row: { who: 'manatee', x: 1100 }, y: 784, back: 99 }], herds: [] };
+  const red = (y: number, neighbours?: object) => outOfReach({ platforms: [P(1, 0, 500, 760), P(2, 1700, 2200, 760)], vines: [], collectibles: [flower(1, 1100, y)], openWater: [gray], ...(neighbours ? { neighbours } : {}) } as unknown as GeneratedStage, false).length > 0;
+  assert.equal(red(660, her), false, 'over her back');
+  assert.equal(red(660), true, 'she is not there');
+  assert.equal(red(330, her), true, 'far over her');
+});
+
 test('a petal planted in the earth of every level with mud or a tide goes red, and only that one', () => {
   for (const l of generateAllLevels()) {
     const st = generateStage(l);
     if (!st.softMud?.length && !st.tides?.length) continue;
     const deep = st.platforms.filter((p) => p.type === 'solid' && !p.mud && p.height > 260 && p.width > 200).sort((a, b) => b.width - a.width)[0];
-    const planted = flower(99001, deep.x + deep.width / 2, deep.y + 170);
-    assert.deepEqual(outOfReach({ ...st, collectibles: [...st.collectibles, planted] }, true).map((c) => c.id), [99001], l.id);
+    if (deep) assert.deepEqual(outOfReach({ ...st, collectibles: [...st.collectibles, flower(99001, deep.x + deep.width / 2, deep.y + 170)] }, true).map((c) => c.id), [99001], l.id);
+    // (and in a rock grown round one of its own petals, one he can get as the level is laid: the only way where a level has no earth so thick, 6-8's boughs; asked of every level.
+    //  What else the rock has buried goes red with it, nothing outside it does.
+    //  A level that lays no petal, 6-7, is given one over the floor he starts on)
+    const own = st.collectibles.filter((c) => c.type === 'flower'), at = own[own.length >> 1] ?? flower(99003, st.spawnX, st.spawnY - 40), all = own.length ? st.collectibles : [...st.collectibles, at];
+    const rock = { ...plat(99002, at.x - 200, at.y - 170, 400, 400) }, inRock = (c: Collectible) => c.x > rock.x && c.x < rock.x + rock.width && c.y > rock.y && c.y < rock.y + rock.height;
+    assert.deepEqual(outOfReach({ ...st, collectibles: all }, true), [], `${l.id}: as it is laid`);
+    const red = outOfReach({ ...st, collectibles: all, platforms: [...st.platforms, rock] }, true);
+    assert.ok(red.some((c) => c.id === at.id), `${l.id}: the petal at ${Math.round(at.x)},${Math.round(at.y)} in the middle of a rock counts as his`);
+    assert.deepEqual(red.filter((c) => !inRock(c)).map((c) => c.id), [], `${l.id}: nothing outside the rock`);
   }
 });
 

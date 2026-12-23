@@ -7,6 +7,7 @@
  *   gray    a ruler-straight top that never moves; solid; nothing in it but the trees upside down
  * One lookup (`pic`) hands out every picture, so a painted frame drops in by name.
  */
+import { filterFor } from './plainDraw.ts';
 import { css, layHour, skyHour, skyHourKey, thin } from './skyHours.ts';
 import { keepSmall, trackAtlas } from './atlasLoader.ts';
 import { mudStart, type OpenWaterRow } from './openWater.ts';
@@ -648,13 +649,15 @@ function tile(ctx: CanvasRenderingContext2D, name: WaterFrame, a: number, b: num
   const c = pic(name);
   // (`from`: only from this far down the picture)
   if (!c || b <= a || h <= from) return;
-  const W = WATER_FRAMES[name].w, H = Math.min(h, WATER_FRAMES[name].h);
+  const W = WATER_FRAMES[name].w, H = Math.min(h, WATER_FRAMES[name].h), q0 = ctx.imageSmoothingQuality;
   if (H <= from) return;
+  ctx.imageSmoothingQuality = filterFor(DENSITY, 1);
   for (let x = Math.floor((a - shift) / W) * W + shift; x < b; x += W) {
     // (cut to a..b by the source box: no clip)
     const l = Math.max(a, x), q = Math.min(b, x + W);
     if (q - l > 0.01) ctx.drawImage(c, (l - x) * DENSITY, from * DENSITY, (q - l) * DENSITY, (H - from) * DENSITY, l, y + from, q - l, H - from);
   }
+  ctx.imageSmoothingQuality = q0;
 }
 
 /** one picture, its middle at (x, y), `s` times its size, turned by `rot`, facing `dir` */
@@ -676,9 +679,12 @@ export const UNDER_BANK = 70;
 
 /** the water behind the ground goes on this far under its bed: past where the ground's own soil is whole (protoArt.ts COVER.top), so no strip between the two is open */
 export const UNDER_BED = 44;
+/** how far that body goes on past the water's ends and under its bed: in a channel of planks no further than into the wood (trough.ts) */
+export const bodyPast = (r: Pick<OpenWaterRow, 'trough'>): number => (r.trough ? 14 : UNDER_BANK);
+export const bodyUnder = (r: Pick<OpenWaterRow, 'trough'>): number => (r.trough ? 14 : UNDER_BED);
 /** behind the ground: a clear water's body */
 export function drawClearBody(ctx: CanvasRenderingContext2D, r: OpenWaterRow, v: WaterView) {
-  tile(ctx, 'clearBody', Math.max(v.x0, r.x0 - UNDER_BANK), Math.min(v.x1, r.x1 + UNDER_BANK), r.y, r.bed + UNDER_BED - r.y);
+  tile(ctx, 'clearBody', Math.max(v.x0, r.x0 - bodyPast(r)), Math.min(v.x1, r.x1 + bodyPast(r)), r.y, r.bed + bodyUnder(r) - r.y);
 }
 
 /** the sand's picture starts this far over the bed it lies on (px) */
