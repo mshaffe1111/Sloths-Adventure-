@@ -4,6 +4,7 @@
  * gradient, filter, clip or path made in a frame (PERFORMANCE-RULES §2). The lit water and its shaft are waterLightArt.ts's and openWaterArt.ts's.
  * The vine is the lightest thing in the picture: pale bark worn by claws. Its leaf hinges on the side AWAY from his way on, so open it never hides it.
  */
+import { filterFor } from './plainDraw.ts';
 import type { Who } from './roofLeaf.ts';
 import { putOtter, warmBaskets } from './basketArt.ts'; // (ENG-W6BASKET's otters, as they stand)
 import { layHour, skyHour, skyHourKey, thin } from './skyHours.ts'; // (ENG-W6A)
@@ -269,6 +270,8 @@ export function stampLean(ctx: G, name: RoofFrame, i: number, x: number, y: numb
 export function drawCanopy(ctx: G, a: number, b: number, y: number, up: number): void {
   const c = pic('canopy'), f = ROOF_FRAMES.canopy;
   if (!c || b <= a) return;
+  const q0 = ctx.imageSmoothingQuality;
+  ctx.imageSmoothingQuality = filterFor(c.width, f.w);
   const d = c.width / f.w, top = y + 34 - f.h, from = Math.max(top, up), sy = (from - top) * d;
   if (from < y + 34) for (let k = Math.floor(a / f.w); k * f.w < b; k++) {
     const x0 = Math.max(a, k * f.w), x1 = Math.min(b, (k + 1) * f.w);
@@ -276,6 +279,7 @@ export function drawCanopy(ctx: G, a: number, b: number, y: number, up: number):
   }
   const dark = up < top ? pic('dark') : null;
   if (dark) ctx.drawImage(dark, a, up, b - a, top - up + 1);
+  ctx.imageSmoothingQuality = q0;
 }
 /** the vine's end pulled tight, from his hold's foot to the mouth that has it */
 export function drawTail(ctx: G, x: number, y: number, tx: number, ty: number): void {
@@ -288,10 +292,11 @@ export function drawTail(ctx: G, x: number, y: number, tx: number, ty: number): 
 const HINGE = 74;
 /** the roof over one light: the gap and its leaf. `x` the light's middle, `y` the roof, `vx` the vine's line, `k` how far open (over 1 as a tug jerks it), `gone`: how much of the whole roof is */
 export function drawRoof(ctx: G, x: number, y: number, vx: number, k: number, t: number, gone = 0): void {
-  const hole = pic('bigHole'), shut = pic('shutRoof'), big = pic('bigLeaf'), fh = ROOF_FRAMES.bigHole, fs = ROOF_FRAMES.shutRoof, fb = ROOF_FRAMES.bigLeaf, g = ctx.globalAlpha;
+  const hole = pic('bigHole'), shut = pic('shutRoof'), big = pic('bigLeaf'), fh = ROOF_FRAMES.bigHole, fs = ROOF_FRAMES.shutRoof, fb = ROOF_FRAMES.bigLeaf, g = ctx.globalAlpha, q0 = ctx.imageSmoothingQuality;
+  ctx.imageSmoothingQuality = filterFor(3, 2); // (these big ones are baked at 1.5)
   if (hole && k > 0.02 && gone < 1) { ctx.globalAlpha = g * Math.min(1, k * 2.4) * (1 - gone); ctx.drawImage(hole, x - fh.w / 2, y - HOLE_Y, fh.w, fh.h); ctx.globalAlpha = g; }
   if (shut && k < 0.4) { ctx.globalAlpha = g * (1 - k / 0.4); ctx.drawImage(shut, x - fs.w / 2, y - fs.h / 2, fs.w, fs.h); ctx.globalAlpha = g; }
-  if (!big) return;
+  if (!big) { ctx.imageSmoothingQuality = q0; return; }
   // (hinged on the side behind him, over the vine's far side; it folds as it goes down, so open it hangs short and never before the way on)
   const dir = x >= vx ? 1 : -1, fold = 1 - 0.52 * Math.min(1, k);
   ctx.save();
@@ -300,6 +305,7 @@ export function drawRoof(ctx: G, x: number, y: number, vx: number, k: number, t:
   ctx.rotate(k * 1.42 + Math.sin(t * 1.1 + x) * 0.02 * (0.3 + k));
   ctx.drawImage(big, 0, -fb.h / 2, fb.w * fold, fb.h);
   ctx.restore();
+  ctx.imageSmoothingQuality = q0;
 }
 /** the whole roof open: beams of noon down through all of it, about `x`, from `y` to the water; `k` how far it has come */
 export function drawNoon(ctx: G, x: number, y: number, foot: number, k: number, x0: number, x1: number): void {

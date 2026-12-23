@@ -7,6 +7,7 @@
  *
  * Order is the registry's order, every step and every layer, so two pieces never race.
  */
+import { noteScale } from '../plainDraw.ts';
 import { PARADE_PIECE } from './paradePiece.ts';
 import { FRIENDS_PIECE } from './friendsPiece.ts';
 import type { DotLight } from '../dotLight.ts';
@@ -118,6 +119,7 @@ export function piecesLift(pieces: readonly StagePiece[], x: number, y: number):
 
 /** draw every piece that draws on this layer (a piece is never asked to draw on a layer it does not name) */
 export function drawPieces(pieces: readonly StagePiece[], ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost): void {
+  noteScale(ctx);
   for (const piece of pieces) if (piece.draw && piece.layers.includes(layer)) piece.draw(ctx, layer, host);
 }
 

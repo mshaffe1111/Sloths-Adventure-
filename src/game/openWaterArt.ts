@@ -7,6 +7,7 @@
  *   gray    a ruler-straight top that never moves; solid; nothing in it but the trees upside down
  * One lookup (`pic`) hands out every picture, so a painted frame drops in by name.
  */
+import { filterFor } from './plainDraw.ts';
 import { css, layHour, skyHour, skyHourKey, thin } from './skyHours.ts';
 import { keepSmall, trackAtlas } from './atlasLoader.ts';
 import { mudStart, type OpenWaterRow } from './openWater.ts';
@@ -622,13 +623,15 @@ function tile(ctx: CanvasRenderingContext2D, name: WaterFrame, a: number, b: num
   const c = pic(name);
   // (`from`: only from this far down the picture)
   if (!c || b <= a || h <= from) return;
-  const W = WATER_FRAMES[name].w, H = Math.min(h, WATER_FRAMES[name].h);
+  const W = WATER_FRAMES[name].w, H = Math.min(h, WATER_FRAMES[name].h), q0 = ctx.imageSmoothingQuality;
   if (H <= from) return;
+  ctx.imageSmoothingQuality = filterFor(DENSITY, 1);
   for (let x = Math.floor((a - shift) / W) * W + shift; x < b; x += W) {
     // (cut to a..b by the source box: no clip)
     const l = Math.max(a, x), q = Math.min(b, x + W);
     if (q - l > 0.01) ctx.drawImage(c, (l - x) * DENSITY, from * DENSITY, (q - l) * DENSITY, (H - from) * DENSITY, l, y + from, q - l, H - from);
   }
+  ctx.imageSmoothingQuality = q0;
 }
 
 /** one picture, its middle at (x, y), `s` times its size, turned by `rot`, facing `dir` */
