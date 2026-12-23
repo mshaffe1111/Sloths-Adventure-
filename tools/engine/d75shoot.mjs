@@ -19,28 +19,42 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].map(async ([id
   await page.addInitScript((d) => { try { localStorage.setItem('sloth_difficulty', d); } catch { /* none */ } }, setting);
   await page.goto(`http://127.0.0.1:${port}/?lessons=off&layout=1`, { timeout: 200000 });
   await page.waitForFunction(() => typeof window.__play === 'function', null, { timeout: 200000 });
-  let ok = false; for (let i = 0; i < 40 && !ok; i++) { await page.evaluate(() => window.__play?.('7-55', 1)).catch(() => {}); ok = await page.waitForFunction(() => window.__engine?.()?.currentStage?.config?.id === '7-55', null, { timeout: 5000 }).then(() => true, () => false); }
+  // (a cold server reloads the page once: asked again then)
+  let ok = false;
+  for (let n = 0; n < 6 && !ok; n++) {
+    await page.waitForFunction(() => typeof window.__play === 'function', null, { timeout: 200000 }).catch(() => {}); await page.waitForTimeout(2500);
+    await page.evaluate(() => window.__play('7-55', 1)).catch(() => {});
+    ok = await page.waitForFunction(() => typeof window.__engine === 'function' && window.__engine()?.currentStage?.config?.id === '7-55', null, { timeout: 40000 }).then(() => true, (e) => { console.log(id, 'again:', String(e.message).slice(0, 90)); return false; });
+  }
   if (!ok) { console.log(id, 'NOT BUILT'); return; }
   await page.waitForTimeout(1500);
-  await page.evaluate(() => {
-    const e = window.__engine(), i = e.input, p = e.player, k = e.pieces.find((q) => q.kind === 'sentry'); e.isPaused = true; window.__done = new Set(); window.__up = 0;
-    // a block ahead: a floor's side, over his feet and near
-    const block = () => e.currentStage.platforms.some((q) => !q.broken && q.y < p.y - 20 && q.y > p.y - 70 && q.x - p.x < 46 && q.x - p.x > 0);
-    window.__go = (n, knocks) => { for (let f = 0; f < n; f++) {
-      const m = k.men.men.find((q, j) => knocks.includes(j) && !window.__done.has(j) && p.x > q.x - 44 && p.x < q.x + 10 && p.grounded), j = k.men.men.indexOf(m), wait = [...window.__done].some((d) => !k.men.men[d].given && !(k.men.men[d].moss > 0.95) && !window.__free?.has(d));
-      if (m) { window.__done.add(j); i.triggerTouchMove('right'); e.update(1 / 30); i.triggerPunch?.() ?? i.triggerTouchPunch?.(); }
-      const go = !m && !wait; i.triggerTouchMove(go ? 'right' : 'none');
-      if (go && p.grounded && block()) { i.triggerTouchUp(0); window.__up = 4; } else if (window.__up > 0 && --window.__up === 0) i.releaseTouchUp();
-      for (const d of window.__done) if (k.men.men[d].given || k.men.men[d].moss > 0.95) (window.__free ??= new Set()).add(d);
-      e.update(1 / 30);
-    } e.render(); return { x: Math.round(p.x), wait, men: k.men.men.map((q) => q.phase) }; };
-    let wait = false;
-  });
-  const keys = await page.evaluate(() => Object.getOwnPropertyNames(Object.getPrototypeOf(window.__engine().input)).filter((q) => /unch|trigger/i.test(q)).join(' ')); if (id === 'upright') console.log(keys);
-  const want = [['1-slab', 640], ['2-sleeper', 2350], ['2-present', 'gift'], ['3-cracks', 2960], ['4-look-there', 3560], ['4-middle', 4400], ['5-pair', 5560], ['5-moss', 'moss'], ['5-on', 5950]];
-  for (let f = 0, n = 0; f < 1400 && n < want.length; f += 2) {
-    const r = await page.evaluate(() => { const q = window.__go(2, [0, 5]); const k = window.__engine().pieces.find((z) => z.kind === 'sentry').men.men; return { ...q, gift: !!k[0].given, moss: k[5].moss > 0.95 }; });
-    const w = want[n][1]; if (typeof w === 'number' ? r.x >= w : r[w]) { if (w === 'gift') await page.evaluate(() => window.__go(4, [0, 5])); await page.waitForTimeout(500); await page.screenshot({ path: path.join(out, `${id}-${want[n][0]}.png`) }); n++; }
+  const far = await page.evaluate(async (set) => {
+    const { pilot } = await import('/tools/engine/d75pilot.mjs'), { MARKS_75 } = await import('/src/game/direct/hall75Harness.ts');
+    const e = window.__engine(), i = e.input, p = e.player, k = e.pieces.find((q) => q.kind === 'sentry'), go = pilot(MARKS_75[set], {}); e.isPaused = true; let held = 0;
+    window.__marks = MARKS_75[set];
+    window.__go = (n) => {
+      let w;
+      for (let f = 0; f < n; f++) {
+        w = { x: p.x, y: p.y, vy: p.vy, g: p.grounded, heavy: !!k.halls?.length || !!k.hall, doors: k.halls ?? (k.hall ? [k.hall] : []), men: k.men.men.map((m) => ({ x: m.x, id: m.row.id, dust: m.row.dust, comes: !!m.row.comes, phase: m.phase, moss: m.moss, given: m.given })) };
+        const pad = go(w); i.triggerTouchMove(pad.right ? 'right' : pad.left ? 'left' : 'none');
+        if (pad.press) { i.releaseTouchUp(); i.triggerTouchUp(0); held = 1; } else if (held && !pad.jump) { i.releaseTouchUp(); held = 0; }
+        if (pad.punch) i.triggerTouchPunch();
+        e.update(1 / 30);
+      }
+      e.render(); return { x: Math.round(p.x), up: Math.round(1000 - p.y), hp: p.hp, men: w.men.map((m) => m.phase), moss: w.men.some((m) => m.moss > 0.9), gift: w.men[0].given };
+    };
+    return MARKS_75[set].exit.x;
+  }, setting);
+  const marks = await page.evaluate(() => { const M = window.__marks; return { holes: M.holes, doors: M.doors.map((d) => d.door), beats: M.beats.map((b) => b.x0), sill: M.sill }; });
+  const want = [['1-slabs', 700], ['2-present', 'gift'], ['3-cracks', 2960], ['4-look-there', 3640], ['5-pair', 5570], ['5-moss', 'moss'], ['6-tile', 6120], ['6-door', marks.doors[0] - 60], ['7-three', marks.beats[6] + 330], ['7-hole', marks.holes[0][0] + 230], ['7-over', marks.holes[0][1] + 60], ['7-door', marks.doors[1] - 60], ['8-five', marks.beats[7] + 420],
+    ['8-hole', marks.holes[1][0] + 480], ['9-hole', marks.holes[2][0] + 480], ['9-hole-end', marks.holes[2][0] + 1200], ['9-tile', marks.holes[2][1] + 340], ['9-door', marks.doors[2] - 60], ['10-sill', marks.sill - 30], ['10-over', 'over'], ['10-end', far - 60]].filter((q) => !process.env.WHAT || process.env.WHAT.split(',').some((z) => q[0].startsWith(z)));
+  let t = 0, still = 0, most = 0, was = 0; const film = !!process.env.CLIP; let k = 0;
+  for (let n = 0; t < 400 && (n < want.length || film); t += 2 / 30) {
+    const r = await page.evaluate(() => window.__go(2)); still = Math.abs(r.x - was) < 2 ? still + 2 / 30 : 0; most = Math.max(most, still); was = r.x;
+    if (film) { await page.screenshot({ path: path.join(out, `${id}-${String(k++).padStart(5, '0')}.jpg`), type: 'jpeg', quality: 75 }); if (r.x > far - 70) break; continue; }
+    const w = want[n][1]; if (w === 'over' ? r.up > 262 && r.x < marks.sill - 60 : typeof w === 'number' ? r.x >= w : r[w]) { await page.waitForTimeout(400); await page.screenshot({ path: path.join(out, `${id}-${String(n).padStart(2, '0')}-${want[n][0]}.png`) }); n++; }
+    if (r.x > far - 40) break;
   }
+  console.log(id, setting, `${was > far - 90 ? 'OUT' : 'at x ' + was} after ${t.toFixed(1)} s, thumb still at most ${most.toFixed(1)} s`);
 }));
 await browser.close(); if (vite) { try { process.kill(-vite.pid); } catch { /* gone */ } }
