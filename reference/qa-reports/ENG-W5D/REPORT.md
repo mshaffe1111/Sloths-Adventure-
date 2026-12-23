@@ -113,16 +113,20 @@ Polish check, all in `pics-table/`: `pieces-up.jpg`, `pieces-side.jpg` (the cook
 ### The join must
 1. **Look at the pit just past the tall cake** (x about 25950 to 26700; walk-side row 8, third; pieces-up "tall cake 2"): its dark stands as a flat slab from the far table's lace down, with hardly any mist. ENG-LIGHT's new mist may cure it; nothing was built for it here.
 2. **Have `protoArt.ts` import `drawHungSilk` from `hungSilk.ts`** and drop its own copy (ENG-W5E's, on t-eng-w5e; copied here word for word).
-3. Take from this branch onto main 88d80496d: `git checkout <hash> -- src/game/farSky.test.ts src/game/hungSilk.ts src/game/w5Draw.test.ts src/game/w5Feast.test.ts src/game/w5Feast.ts src/game/w5FeastArt.ts src/game/w5FeastIcing.ts src/game/w5FeastLook.ts src/game/w5FeastSweets.ts src/game/w5FeastTable.ts src/game/engine.ts src/game/types.ts` (engine.ts one line, types.ts one field: merge those two if others touched them).
+3. Take from this branch onto main 88d80496d: `git checkout 49bf048dd -- src/game/farSky.test.ts src/game/hungSilk.ts src/game/w5Draw.test.ts src/game/w5Feast.test.ts src/game/w5Feast.ts src/game/w5FeastArt.ts src/game/w5FeastIcing.ts src/game/w5FeastLook.ts src/game/w5FeastSweets.ts src/game/w5FeastTable.ts src/game/engine.ts src/game/types.ts` (engine.ts one line, types.ts one field: merge those two if others touched them).
 
 ### Checks
 On 382bafe3b: tsc clean; feast, sky, draw, feastPlay and directLevel53 tests 55/55; generality, build and chunkcheck PASS; clipcheck PASS; frame against 4-3 over 40 places, one round: upright 0.94, sideways 0.92.
 On e002553b7, before the crumbs: drawcheck PASS on 5-3, 5-65 to 5-69 and 5-96; floorsee (t-eng-w5f's) PASS on all of 5-3, both settings and shapes.
-STILL RUNNING as this is written: paintcheck, and the whole suite (started on e002553b7; 2,328 passed, 0 failed so far).
+paintcheck PASS on 382bafe3b.
+STILL RUNNING as this is written: the whole suite. It began on e002553b7, before the crumbs change (3 lines of play code); no second whole run, the join runs the full set on one hash.
 
 Still stand-ins, worth a painting: the jelly, the cookie, the cloths' folds, the cake's inside, the icing, the satin ribbon.
 
 Learned: judge Easy's own ground too, its stairs meet a slope where Normal has none; a repeat that does not add up to its tile's height shows as a hairline; a still of each piece in each state goes with the first push, not on request.
+
+## 5-2's dining room (12-22 evening; WAITING FOR THE LEAD'S YES, not part of 5-3's take)
+Carved chairs, seats on rails with front legs, turned table legs, a round bounce cushion, the polite armchairs' back in carved wood: `w5ChairsWood.ts`, baked over World 5's own painted trunk; the frame names in `w5ChairsLook.ts` are as they were. No size, top or box changed. Sheets, before above after: `pics-dining/dining-side.jpg`, `pics-dining/dining-up.jpg`.
 
 ## OWED
 1. **Paint**, dropped in by name in `w5FeastArt.ts` (FEAST_ATLAS): cubeA/B, cream, jellyA/B/C, jellyBig 240x96, cookie + cookieCrack1/2, crumbA/B/C, icingTop, beetleA/B, ribbonBow/Mid/Tail,
