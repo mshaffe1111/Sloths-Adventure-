@@ -122,7 +122,7 @@ const startDrift = Math.max(Math.abs(ready.x - tape.track[0].x), Math.abs(ready.
 console.log(`page ready at game ${ready.t.toFixed(2)} s: Pokey (${ready.x.toFixed(1)}, ${ready.y.toFixed(1)}), headless start (${tape.track[0].x}, ${tape.track[0].y}), drift ${startDrift.toFixed(1)} px`);
 
 // the tape, given to the engine's own update steps
-await page.evaluate(({ tape, track, every, max, startT, cards }) => {
+await page.evaluate(({ tape, track, put, every, max, startT, cards }) => {
   const e = window.__tapeEngine;
   const inp = e.input;
   const T = (window.__tape = { started: false, f: 0, last: { dir: 0, climb: 0, jump: false }, track: [], drift: null, done: false, heart0: e.statHeartsLost ?? 0, life0: e.statLivesLost ?? 0, t0: e.gameTime, pauses: 0 });
@@ -140,6 +140,8 @@ await page.evaluate(({ tape, track, every, max, startT, cards }) => {
       T.life0 = e.statLivesLost ?? 0;
     }
     const p = e.player;
+    // (put past a puzzle room, as the player who made the tape was: botTape.ts `put`)
+    for (const q of put) if (q.f === T.f) { Object.assign(p, { x: q.x, y: q.y, vx: 0, vy: 0, grounded: true }); e.checkpoint = { x: q.x, y: q.y }; T.put = (T.put ?? 0) + 1; }
     const h = at.get(T.f);
     if (T.f % every === 0 || h) {
       const pt = { f: T.f, x: r1(p.x), y: r1(p.y) };
@@ -168,7 +170,7 @@ await page.evaluate(({ tape, track, every, max, startT, cards }) => {
     }
     if (e.exitTotemReached) { T.done = true; T.track.push({ f: T.f, x: r1(e.player.x), y: r1(e.player.y), door: true }); }
   };
-}, { tape: tape.tape, track: tape.track, every: 30, max: DRIFT_MAX, startT: tape.startT, cards: !!process.env.CARDS });
+}, { tape: tape.tape, track: tape.track, put: tape.put ?? [], every: 30, max: DRIFT_MAX, startT: tape.startT, cards: !!process.env.CARDS });
 
 const state = () => page.evaluate(() => {
   const T = window.__tape, e = window.__tapeEngine;
@@ -180,6 +182,8 @@ let s = await state();
 let nextStill = 0, stuck = 0, lastF = -1;
 const wall = Date.now();
 while (!s.done && !s.drift) {
+  // (a tape whose player did not get in, at a sealed door say, ends with it)
+  if (!tape.reached && s.f >= tape.frames) break;
   if (s.f >= nextStill) { await shoot(`f${String(s.f).padStart(5, '0')}.jpg`); nextStill = (Math.floor(s.f / STILL_EVERY) + 1) * STILL_EVERY; }
   // (near the end, a frame at a time, so the last still is the door's own frame)
   const left = tape.frames - s.f;
@@ -200,12 +204,12 @@ const T = await page.evaluate(() => window.__tape);
 const result = {
   stage, setting, layout, seed: tape.seed, orient, viewport, reached: !!s.done, frames: s.f, headlessFrames: tape.frames, gameSeconds: Math.round(s.secs * 10) / 10,
   heartsLost: s.hearts, livesLost: s.lives, maxDrift: Math.max(0, ...T.track.filter((q) => q.d !== undefined).map((q) => q.d)),
-  drift: s.drift, hang: !s.done && !s.drift ? `stopped at frame ${s.f} of ${tape.frames} (${stuck > 40 ? 'no frames for 40 steps' : 'past the tape'}), paused ${s.paused}, running ${s.running}` : null,
+  drift: s.drift, sealed: !s.done && !s.drift && !tape.reached && s.f >= tape.frames, put: tape.put ?? [], hang: !s.done && !s.drift && (tape.reached || s.f < tape.frames) ? `stopped at frame ${s.f} of ${tape.frames} (${stuck > 40 ? 'no frames for 40 steps' : 'past the tape'}), paused ${s.paused}, running ${s.running}` : null,
   startDrift: Math.round(startDrift * 10) / 10, pageErrors: errors, stills, wallSeconds: Math.round((Date.now() - wall) / 1000), track: T.track,
 };
 if (T.cards) fs.writeFileSync(path.join(out, 'cards.json'), JSON.stringify(T.cards));
 fs.writeFileSync(path.join(out, 'result.json'), JSON.stringify(result, null, 1));
-console.log(`${stage} ${setting} layout ${layout} (seed ${tape.seed}) ${orient}: ${result.reached ? 'DOOR REACHED' : 'NOT reached'} frame ${s.f}/${tape.frames}, ${result.gameSeconds} game s, hearts lost ${s.hearts}, lives lost ${s.lives}, max drift ${result.maxDrift} px${s.drift ? `, DRIFT ${s.drift.d} px at frame ${s.drift.f}: page (${s.drift.page.x}, ${s.drift.page.y}) headless (${s.drift.headless.x}, ${s.drift.headless.y})` : ''}${result.hang ? `, HANG: ${result.hang}` : ''}${errors.length ? `, ${errors.length} page errors` : ''}`);
+console.log(`${stage} ${setting} layout ${layout} (seed ${tape.seed}) ${orient}: ${tape.put?.length ? `PUT PAST ${tape.put.length} puzzle rooms, not played; ` : ''}${result.reached ? 'DOOR REACHED' : 'NOT reached'} frame ${s.f}/${tape.frames}, ${result.gameSeconds} game s, hearts lost ${s.hearts}, lives lost ${s.lives}, max drift ${result.maxDrift} px${s.drift ? `, DRIFT ${s.drift.d} px at frame ${s.drift.f}: page (${s.drift.page.x}, ${s.drift.page.y}) headless (${s.drift.headless.x}, ${s.drift.headless.y})` : ''}${result.sealed ? ', the tape ends here: its player did not get in either' : ''}${result.hang ? `, HANG: ${result.hang}` : ''}${errors.length ? `, ${errors.length} page errors` : ''}`);
 if (s.drift) {
   console.log('  frame   page x,y            headless x,y');
   const H = new Map(tape.track.map((q) => [q.f, q]));
