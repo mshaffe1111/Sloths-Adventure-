@@ -1886,7 +1886,7 @@ function drawStrip(ctx: CanvasRenderingContext2D, img: Layer, part: keyof typeof
   const top = snapDev(pl.top, k);
   if (stripMode === 'plan' && !(img instanceof HTMLImageElement)) return;
   if (stripMode !== 'raw' && img instanceof HTMLImageElement) {
-    drawFitted(ctx, img, part, par, camX, vw, vh, s, Math.max(s, fitS), top, dh, pitch, k, above && top > 0 ? above : null);
+    drawFitted(ctx, img, part, par, camX, vw, vh, s, Math.max(s, fitS), top, dh, pitch, k, above && (top > 0 || climb) ? above : null); // (up a climb its sky comes into view sideways too: one fit for all of it)
     return;
   }
   // the sky, when the strip leaves room above it (upright): its rows at the strip's own scale
