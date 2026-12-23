@@ -237,6 +237,10 @@ export interface StagePiece {
   readonly kind: string;
   /** the layers it draws on; it is asked to draw only on these */
   readonly layers: readonly PieceLayer[];
+  /** (ENG-W7HEAD) he may duck now with one thumb while the other steers (as in cover, or in open water) */
+  ducks?(): boolean;
+  /** (ENG-W7SENTRY) a short moment of this piece's: his thumb does nothing while it lasts, and he stands (they hold the door for him, and he looks back) */
+  stops?(): boolean;
   /** one fixed step (dt s) */
   step(dt: number, host: PieceHost): void;
   /** it has him on his back: his thumb does nothing for this step, and what he holds is his again after (pieces/copyHandPiece.ts) */
