@@ -1,0 +1,178 @@
+diff --git a/src/game/timingEye.test.ts b/src/game/timingEye.test.ts
+index 3f7c9867a2..db90ce192e 100644
+--- a/src/game/timingEye.test.ts
++++ b/src/game/timingEye.test.ts
+@@ -1,7 +1,7 @@
+ /**
+  * A HUMAN EYE ON TIMED PIECES (ENG-BOTS2, 12-22; tools/inspect/timingEye.ts). A step in the real engine that is there for only 0.36 s of every
+  * round, shorter than twice the kid's spread (0.2 s): counted exactly, the hop onto it lands every time; with a person's eye it costs the
+- * kid some tries, the child more, the expert next to nothing. He watches it round first, as his tier does, and a miss halves his error.
++ * kid some tries, the child more, the expert next to nothing. He watches till it has come once, as his tier does, and a miss halves his error.
+  */
+ import './headlessDom.ts';
+ import { test } from 'node:test';
+@@ -37,7 +37,7 @@ function tries(tier: string, seed: number, exact = false): { missed: number; wat
+         sim.stand(990, Y);
+       }
+       if (air || !p.grounded) { sim.frame({ right: p.x < 1112, jump: true }); continue; }
+-      const ready = exact || eye.watched('step', 'step 3', ROUND);
++      const ready = exact || eye.watched('step', 'step 3', ROUND, c < SHOWN);
+       if (ready && watched < 0) watched = t;
+       const land = (t + (exact ? 0 : eye.err('step 3')) + FLY) % ROUND;
+       if (ready && Math.abs(land - SHOWN / 2) <= DT / 2 + 1e-6) { eye.went('step 3'); air = true; sim.frame({ right: true, press: true, jump: true }); sim.frame({ right: true, jump: true }); } else sim.frame({});
+@@ -93,18 +93,23 @@ test('every run gets over it in the end, and few need more than three tries: a m
+   assert.ok(Math.abs(size(2, 'b') - 0.2) < 0.02, 'another piece: as before');
+ });
+ 
+-test('he watches one round first: the kid and the child at every new piece, the middle and the adult at the first of a kind, the expert never', () => {
+-  const waits = (tier: string) => {
++test('he watches till it has come once, then goes: the kid and the child at every new piece, the middle and the adult at the first of a kind, the expert never', () => {
++  // (a piece that goes round in 3 s and is there for the last one of them. `from`: where in its round he comes up to it, s)
++  const waits = (tier: string, from: number, comes = true) => {
+     const e = new TimingEye(tier, 1), out: number[] = [];
+     let t = 0;
+     for (const piece of ['a', 'b']) {
+       const t0 = t;
+-      for (;;) { e.frame(t, { x: 0, y: 0, grounded: true }, 0); if (e.watched('pot', piece, 3)) break; t += DT; }
+-      out.push(Math.round(t - t0));
++      for (;;) { e.frame(t, { x: 0, y: 0, grounded: true }, 0); if (e.watched('pot', piece, 3, comes && (from + t - t0) % 3 >= 2 - 1e-6)) break; t += DT; }
++      out.push(+(t - t0).toFixed(1));
+     }
+     return out;
+   };
+-  assert.deepEqual(['child', 'kid', 'middle', 'adult', 'expert'].map(waits), [[3, 3], [3, 3], [3, 0], [3, 0], [0, 0]]);
++  const tiers = ['child', 'kid', 'middle', 'adult', 'expert'];
++  assert.deepEqual(tiers.map((q) => waits(q, 0)), [[2, 2], [2, 2], [2, 0], [2, 0], [0, 0]], 'just gone: till it comes, never the round through');
++  assert.deepEqual(tiers.map((q) => waits(q, 1.5)), [[0.5, 0.5], [0.5, 0.5], [0.5, 0], [0.5, 0], [0, 0]], 'soon to come');
++  assert.deepEqual(tiers.map((q) => waits(q, 2.2)), [[0, 0], [0, 0], [0, 0], [0, 0], [0, 0]], 'there already');
++  assert.deepEqual(waits('child', 0, false), [3, 3], 'one that never shows itself: a round, and no longer');
+ });
+ 
+ test('a miss is the piece he set off for, soon after: a harm, a put-back, a fall under where he meant to land; never a landing, nor a harm long after', () => {
+diff --git a/tools/inspect/dareBot.ts b/tools/inspect/dareBot.ts
+index b77cabab94..f79502b813 100644
+--- a/tools/inspect/dareBot.ts
++++ b/tools/inspect/dareBot.ts
+@@ -90,7 +90,7 @@ function steam(d: DarePiece, sim: RealPlay, m: Mem, go: (x: number) => Pad, eye:
+     return s.top < p.y - 60 && (foot || (near >= -4 && near < BOT.past && Math.abs(lip - p.x) < BOT.wait + 160 && s.floor > p.y));
+   });
+   if (i < 0) { m.ready = -1; return null; }
+-  // (A HUMAN EYE, timingEye.ts, ENG-BOTS2: World 5's own levels. A pot that breathes he watches round once, then goes on his own count of it)
++  // (A HUMAN EYE, timingEye.ts, ENG-BOTS2: World 5's own levels. A pot that breathes he watches till it has poured once, then goes on his own count of it)
+   const s = d.laid.steams[i], count = s.breath ? eye : null, pot = `pot ${s.x}`;
+   const a = count ? steamAt(s, d.steams[i].t + count.err(pot)) : at(i), foot = Math.abs(p.y - s.floor) < 4;
+   // (time to ride from here to its low top, and to get in)
+@@ -98,7 +98,7 @@ function steam(d: DarePiece, sim: RealPlay, m: Mem, go: (x: number) => Pad, eye:
+   const on = (a.phase === 'steady' || a.phase === 'pour') && left > need && a.top < p.y - 40;
+   if (!on) m.ready = -1;
+   else if (m.ready < 0) m.ready = sim.t + (s.breath && !count ? m.late : 0);
+-  const free = (!count || count.watched('pot', pot, steamPeriod(s))) && on && sim.t >= m.ready;
++  const free = (!count || count.watched('pot', pot, steamPeriod(s), at(i).phase === 'pour')) && on && sim.t >= m.ready;
+   if (foot) {
+     if (Math.abs(s.x - p.x) > 60) return { pad: go(s.x - p.x), wait: true };
+     if (!free) return { pad: {}, wait: true };
+diff --git a/tools/inspect/firsttimer.ts b/tools/inspect/firsttimer.ts
+index ee0d65797a..0b7b251899 100644
+--- a/tools/inspect/firsttimer.ts
++++ b/tools/inspect/firsttimer.ts
+@@ -8954,7 +8954,7 @@ export class FirstTimerRun {
+     const toward = (x: number, near: number): Pad => (x - p.x > near ? { right: true } : p.x - x > near ? { left: true } : {});
+     const s = run.setting;
+     const stays = (q: { st: MoonStep; dark: unknown }) => !q.dark && q.st.petal !== undefined && q.st.bark !== undefined;
+-    // (A HUMAN EYE, timingEye.ts, ENG-BOTS2: World 5's own levels. He watches a flower breathe once round, then goes on his own count of it)
++    // (A HUMAN EYE, timingEye.ts, ENG-BOTS2: World 5's own levels. He watches a flower till its step has been there once, then goes on his own count of it)
+     const eye = eyeOf(this), flower = (m: Moon) => `moon ${m.x}`;
+     const there = (q: (typeof steps)[number], at: number): boolean => {
+       if (q.dark) return q.k < (q.dark as { lit: number }).lit;
+@@ -9013,8 +9013,11 @@ export class FirstTimerRun {
+     if (!mine && !chain.length) { this.moonRun = null; return null; }
+     if ((lip - p.x) * way > 420) return null;
+     const run0 = Math.max(0, (lip - p.x) * way) / 285;
++    // (every flower before him watched at once: one after another, he stood a whole breath for each. And from the moment he is here, ready or not: a petal
++    //  that was up as he came has come. ENG-BOTS2)
++    const seen = !eye || chain.map((q) => !!q.dark || stays(q) || eye.watched('moon', flower(q.m), breathOf(s), stepThere(q.st, q.m.phase, run.clock(q.m), s))).every(Boolean);
+     // (a moment that carries him at a quick hop and at a slow one: his own varies)
+-    const ready = chain.every((q, k) => [MOON_HOP.quick, MOON_HOP.beat].every((beat) => there(q, run0 + (leapTo ? Math.abs(q.st.x - lip) / 285 : 0.55) + k * beat))) && (!eye || chain.map((q) => !!q.dark || stays(q) || eye.watched('moon', flower(q.m), breathOf(s))).every(Boolean)); // (every flower before him watched at once: one after another, he stood a whole breath for each. ENG-BOTS2)
++    const ready = chain.every((q, k) => [MOON_HOP.quick, MOON_HOP.beat].every((beat) => there(q, run0 + (leapTo ? Math.abs(q.st.x - lip) / 285 : 0.55) + k * beat))) && seen;
+     const onTimed = !!mine && !stays(mine);
+     if (!ready && !onTimed) {
+       // (he waits a step back from the lip: still on bark, to and fro on a petal)
+diff --git a/tools/inspect/padBot.ts b/tools/inspect/padBot.ts
+index d59db25f8a..f2a56977ab 100644
+--- a/tools/inspect/padBot.ts
++++ b/tools/inspect/padBot.ts
+@@ -81,7 +81,7 @@ export function padBotStep(ft: PadBotHost, late?: number): { pad: Pad; wait: boo
+     if (i < 0) return null;
+     const g = web.groups[i], since = m.seen.get(`${i}:0`);
+     const off = !!eye?.going(web5(i), 1);
+-    if (!off && (since === undefined || t - since < onCue || (eye && !eye.watched('web', web5(i), web.timesOf(i).round)))) return { pad: g.dir > 0 ? { right: true } : { left: true }, wait: true };
++    if (!off && (since === undefined || t - since < onCue || (eye && !eye.watched('web', web5(i), web.timesOf(i).round, web.at(i, 0).phase === 'open')))) return { pad: g.dir > 0 ? { right: true } : { left: true }, wait: true };
+     if (!off) eye?.went(web5(i), g.pads[0].y);
+     m.hop = { g: i, k: 0, x: g.pads[0].x, y: g.pads[0].y, up: 0, t0: t };
+     return null;
+@@ -134,7 +134,7 @@ export function padBotStep(ft: PadBotHost, late?: number): { pad: Pad; wait: boo
+       if (late !== undefined) { if (!s.on || s.t < T.fold[0] - 1.5 * DT || s.t > T.fold[0]) return { pad: {}, wait: true }; }
+       else {
+         // (an odd seed watches the tune once through first)
+-        if (eye ? !g.ring && !eye.watched('web', web5(i), T.round) : ft.seed % 2 && !g.ring && !m.rounds.has(i)) { if (s.on && s.t > Math.max(...T.open)) m.rounds.set(i, t); return { pad: {}, wait: true }; }
++        if (eye ? !g.ring && !eye.watched('web', web5(i), T.round, web.at(i, 0).phase === 'open') : ft.seed % 2 && !g.ring && !m.rounds.has(i)) { if (s.on && s.t > Math.max(...T.open)) m.rounds.set(i, t); return { pad: {}, wait: true }; }
+         if (since === undefined || t - since < (eye ? onCue : react + 0.15 * (ft.seed % 5) / 4)) return { pad: {}, wait: true };
+       }
+     } else {
+diff --git a/tools/inspect/rudeBot.ts b/tools/inspect/rudeBot.ts
+index 077c11a056..08da15fde0 100644
+--- a/tools/inspect/rudeBot.ts
++++ b/tools/inspect/rudeBot.ts
+@@ -310,7 +310,7 @@ export function rudeBotStep(bot: unknown): Pad | null {
+     const d = dist(near) - POUR.half - POUR.body - HALF;
+     const s = v.pourers[i];
+     if (eye) {
+-      // (he has watched the count round; then he goes as the pour ends on his own count of it)
++      // (he has seen it poured once; then he goes as the pour ends on his own count of it)
+       const spout = `pour ${q.x0}`, easy = !!(b.e as { easy?: boolean }).easy, round = (['rest', 'lift', 'tip', 'pour'] as const).reduce((n, k) => n + pourSecs(k, easy), 0);
+       if (d > 0 && d < 40 && !eye.going(spout, 1)) {
+         const pair = (w.pourers ?? []).map((o, k) => ({ o, s: v.pourers[k] })).filter(({ o }) => o.x0 === q.x0 && o.x1 === q.x1 && on(o.y));
+@@ -318,7 +318,7 @@ export function rudeBotStep(bot: unknown): Pad | null {
+         const now = pair.length > 1 ? pair.every((o) => tillPour(o.s, easy, eye.err(spout)) >= PAIR.clear) : ended >= 0 && ended < 0.5;
+         // (by a pair he waits right at the end of their reach: every step of the clear time counts)
+         if (pair.length > 1 && d > 10) return go(way);
+-        if (!eye.watched('pour', spout, round) || !now) return {};
++        if (!eye.watched('pour', spout, round, s.phase === 'pour') || !now) return {};
+         eye.went(spout);
+       }
+       // (past a pair he has no time to stop at the table and look: up onto it out of his run)
+diff --git a/tools/inspect/timingEye.ts b/tools/inspect/timingEye.ts
+index 85780a5a5b..25168c71ff 100644
+--- a/tools/inspect/timingEye.ts
++++ b/tools/inspect/timingEye.ts
+@@ -1,8 +1,10 @@
+ /**
+  * A HUMAN EYE ON TIMED PIECES (ENG-BOTS2, 12-22; the lead, for Matt's "factor in difficulty as we go"). The bots read a timed piece's true
+  * clock, so they never misjudged one and "0 tries lost" said nothing about how hard it is. With the eye a bot does what a person does: he
+- * watches the piece go round once, then sets off on his own count, a little early or a little late; and after a miss there he is twice as good.
+- *   - WATCHES ONE CYCLE: the kid and the child at every new piece; the middle and the adult only at the first of each kind; the expert never.
++ * watches till the piece has come once, then sets off on his own count, a little early or a little late; and after a miss there he is twice as good.
++ *   - WATCHES TILL IT HAS COME ONCE: the kid and the child at every new piece; the middle and the adult only at the first of each kind; the expert never.
++ *     There as he comes up to it, it has come: he goes if there is time left. (He stood one whole round through: a child 19 s before 5-5's first
++ *     teapot, where a person sees the steam and goes. The lead's ruling, 12-23)
+  *   - HIS ERROR, drawn for each set-off from the run's seed and this file's own dice (no other draw of the bot's moves): normal, by tier
+  *     (SPREAD, one standard deviation), cut at 2.5. Plus is early: he takes the piece to be that much further on than it is.
+  *   - LEARNS: a miss within MISS_S of setting off (a life, a heart, a put-back, a fall under where he meant to land) halves his error at that piece.
+@@ -55,13 +57,14 @@ export class TimingEye {
+     }
+     return l.err;
+   }
+-  /** he stands by the piece, which goes round every `cycle` s: has he watched it round, as his tier does? */
+-  watched(kind: string, piece: string, cycle: number): boolean {
++  /** he stands by the piece: has he seen it come, as his tier waits to? `there`: it is there now, as it is DRAWN (a leaf open, the steam up, the
++   *  pour falling), never by his own count. `cycle`: how often it goes round (s): longer than that he never watches */
++  watched(kind: string, piece: string, cycle: number, there: boolean): boolean {
+     const l = this.at(piece);
+     if (l.watched) return true;
+     const how = WATCH[this.tier] ?? 'never';
+     if (l.since < 0) l.since = this.now;
+-    l.watched = how === 'never' || (how === 'kind' && this.kinds.has(kind)) || this.now - l.since >= cycle;
++    l.watched = how === 'never' || (how === 'kind' && this.kinds.has(kind)) || there || this.now - l.since >= cycle;
+     if (l.watched) this.kinds.add(kind);
+     return l.watched;
+   }
