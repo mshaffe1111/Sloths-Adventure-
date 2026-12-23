@@ -58,6 +58,12 @@ export function basketBotStep(bot: unknown): { pad: Pad; wait?: true } | null {
     if (go) return { pad: right };
     return feet !== undefined && p.x < feet - 10 ? { pad: right } : { pad: {}, wait: true };
   }
+  if (row.raft) {
+    const d = row.row.drift!, f = row.raft.plat;
+    // (into the basket on it; still till it lies at the far bank; and then as in any basket)
+    if (!piece.worn && f.x < d.x0 + 1 && p.x < d.x0 + 200) return { pad: p.x < row.raft.basket.x ? right : left };
+    if (piece.worn && f.x < d.x1 - f.width - 1 && p.x < f.x + f.width) return { pad: {}, wait: true };
+  }
   const mine = piece.baskets.filter((q) => piece.rows[q.row] === row && !q.gone);
   const first = mine.reduce((m, q) => (q.home.x < m.home.x ? q : m), mine[0]);
   if (!first) return null;

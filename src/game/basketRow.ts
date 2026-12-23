@@ -66,6 +66,11 @@ export const frontOf = (q: QueueRow): { x: number; way: 1 | -1 } => (q.eats === 
 /** the floor over a line that is eaten at its far end: its top this far over the rafts (px), clear of a basket under it, begun this many rafts short of the front;
  *  and its far end: clear of the spear by this much, and no further than this from the bank past the line (a child's one jump from standing) */
 export const OVERLINE = { top: [130, 175], under: 104, short: 1.5, clear: 14, leap: 170 } as const;
+export interface DriftRow { /** its left edge where it lies first */ x0: number; /** its right edge where it ends */ x1: number; /** its top */ floor: number }
+/** the raft that drifts: its width (px), its way (px/s), how soon it has that way on it, how long he sits still before it goes (s), home again for him who is left on the bank (times its way);
+ *  the longest it may take (s) */
+export const DRIFT = { w: 140, v: 150, ease: 0.6, still: 0.35, home: 1.8, most: 6.6 } as const;
+export const driftMid = (d: DriftRow): { x: number; y: number } => ({ x: d.x0 + DRIFT.w / 2, y: d.floor });
 export interface LunchRow {
   /** the stretch the otters watch, and its floor */
   x0: number;
@@ -84,6 +89,9 @@ export interface LunchRow {
   passer?: readonly [from: number, to: number];
   /** the otter who catches him says this, the first time he is caught anywhere on the level with this line, once a play (the same words on each row: said once) */
   caughtSay?: string;
+  /** THE RAFT THAT DRIFTS: it lies against the near bank with a basket on it (its own: not in `at`), goes once he is in it and still, passes the otters, and lies against the
+   *  far bank. The stretch they watch may be a part of the way */
+  drift?: DriftRow;
   /** THE LIGHT THAT SHINES ONE WAY (basketLight.ts): these do not look by turns; each has a lamp that lights one side of him, then the other. No basket needed: `at` may be [] */
   sweep?: SweepRow;
   /** SHE CANNOT LOOK: Dot has her wings over her eyes, and her cheeks tell nothing any more: only the otters do. For the whole level, from this row on (true), once
@@ -173,7 +181,8 @@ export function floorUnder(platforms: readonly Platform[], x: number, y: number,
 }
 /** the rafts of each queue, as the one floor he stands on: it never moves (the line's pictures do, and carry him), never a ledge he is put back on (art 'kit') */
 export const RAFT_DEEP = 40;
-export const layQueues = (rows: readonly LunchRow[], id: () => number): Platform[] => rows.flatMap((r) => (r.queue ? [{ id: id(), x: r.queue.x0, y: r.queue.floor, width: r.queue.x1 - r.queue.x0, height: RAFT_DEEP, type: 'solid', style: 'log', art: 'kit' } as Platform] : []));
+const raftOf = (id: number, x: number, y: number, width: number): Platform => ({ id, x, y, width, height: RAFT_DEEP, type: 'solid', style: 'log', art: 'kit' }) as Platform;
+export const layQueues = (rows: readonly LunchRow[], id: () => number): Platform[] => rows.flatMap((r) => [...(r.queue ? [raftOf(id(), r.queue.x0, r.queue.floor, r.queue.x1 - r.queue.x0)] : []), ...(r.drift ? [raftOf(id(), r.drift.x0, r.drift.floor, DRIFT.w)] : [])]);
 /** how far a basket put down at (x, y) shuffles, going `dir`, before a drop too deep or a step up stops it */
 export function shuffleEnd(platforms: readonly Platform[], x: number, y: number, dir: 1 | -1, limit: number): { x: number; y: number } {
   let at = x, feet = y;
@@ -222,6 +231,19 @@ export function basketFaults(rows: readonly LunchRow[], sits: readonly SitRow[],
     if (r.otters.filter((o) => o.sleepy).length > 1) bad.push(`${name}: one sleepy otter, not more`);
     // (his is the first look: where a sloth who has just come is, a shuffle into the stretch, he must be on the screen)
     for (const o of r.otters) if (o.sleepy && !(o.x >= r.x0 && o.x <= r.x0 + NEAR + 40)) bad.push(`${name}: the sleepy one, at x ${o.x}, has the first look: within ${NEAR + 40} px of the stretch's start, or it is over before he sees him`);
+    if (r.drift) {
+      const d = r.drift, raft = `${name}: the raft at x ${d.x0}-${d.x1}`, w = grayAt(water, (d.x0 + d.x1) / 2, 40), secs = (d.x1 - d.x0 - DRIFT.w) / DRIFT.v + DRIFT.ease;
+      const bank = (x: number) => platforms.some((p) => p.type === 'solid' && !p.broken && !p.bed && x > p.x && x < p.x + p.width && Math.abs(p.y - d.floor) < 7 && p.width !== DRIFT.w);
+      if (r.queue || r.breaks !== undefined || r.passer) bad.push(`${raft}: and a queue, a lid that breaks or another basket: one thing at a time`);
+      if (!w || w.x0 > d.x0 + 1 || w.x1 < d.x1 - 1) bad.push(`${raft}: no gray water under all of its way`);
+      else if (!(w.y - d.floor >= 14 && w.y - d.floor <= 40)) bad.push(`${raft}: its top stands ${w.y - d.floor} px over the water: 14 to 40`);
+      if (!bank(d.x0 - 12) || !bank(d.x1 + 12)) bad.push(`${raft}: no bank level with it at ${bank(d.x0 - 12) ? 'its far end' : 'its near end'}`);
+      if (!(secs >= 3 && secs <= DRIFT.most)) bad.push(`${raft}: ${secs.toFixed(1)} s across: 3 to ${DRIFT.most}`);
+      if (platforms.some((p) => p.type === 'solid' && !p.broken && !p.bed && p.art !== 'kit' && p.x < d.x1 - 2 && p.x + p.width > d.x0 + 2 && p.y < d.floor + RAFT_DEEP && p.y + p.height > d.floor - BASKET.tall - 30)) bad.push(`${raft}: something stands in its way`);
+      if (!(r.x0 >= d.x0 - 12 && r.x0 < d.x1 - DRIFT.w && r.x1 > d.x0 + DRIFT.w && r.x1 <= d.x1 + 300)) bad.push(`${raft}: they watch x ${r.x0}-${r.x1}: from x ${d.x0 - 12} on, to x ${d.x1 + 300} at the most`);
+      for (const p of r.at) if (!stands(placeOf(p, r.floor).x, placeOf(p, r.floor).y, 34)) bad.push(`${name}: the basket at x ${placeOf(p, r.floor).x} has no floor under all of it`);
+      return;
+    }
     const at = r.at.map((p) => placeOf(p, r.floor)).sort((a, b) => a.x - b.x);
     if (!at.length) { bad.push(`${name}: no basket`); return; }
     for (const b of at) if (!stands(b.x, b.y, 34)) bad.push(`${name}: the basket at x ${b.x} has no floor under all of it at y ${b.y}`);

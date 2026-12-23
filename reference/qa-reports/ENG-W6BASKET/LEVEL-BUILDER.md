@@ -45,6 +45,16 @@ what is wrong. Examples that work: `src/game/direct/basketHarness.ts`. To open t
 - His ears go up 0.7 s before the light goes over (Easy 1 s). Dot's cheeks swell if it is about to come over onto Pokey. The view holds him and the otters ahead of him, up to 640 px.
 - 72 of 72 bot plays clean.
 
+## The raft that drifts: `drift: { x0, x1, floor }` on a `lunch` row (toy 6-86, its third part)
+- `x0` its left edge at the near bank, `x1` its right edge at the far bank: 530 to 1,040 px apart (3 to 6.6 s; 950 px is 6 s). It is 140 px wide, and I lay it: no floor in the water. Banks level with it, within 6 px.
+  Gray water under all of its way, its top 14 to 40 px over the water.
+- Its basket is mine and stands on it. `at: []`, or baskets further on, past the far bank.
+- **The row's own `x0`-`x1` is where the otters watch, and may be a part of the way**: from `drift.x0 - 12` to `drift.x1 + 300`. As in any row, every x of it within 200 px of an otter: with two otters 310 px apart, from 200 px
+  before the first to 200 px past the second. Otters on posts (`post: 62`).
+- It goes once he is in the basket and still for a third of a second. Moving in a look is caught as anywhere: back on it at the near bank, and it goes again. Out of it into the gray costs what gray costs, and it is back.
+  Left on the bank, it comes home to him.
+- 54 of 54 bot plays of all three parts clean.
+
 ## The one who sits: `sits: [{ from, stump }]`
 - Rings at `from` in gray, and he lands on the stump at x `stump`, 50 to 230 px off. Once; `every: 6` for again and again. He hurts nobody, and goes at once if Pokey lands
   beside him.

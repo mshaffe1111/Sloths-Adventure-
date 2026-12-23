@@ -218,6 +218,34 @@ test('the lights: whoever does right gets through one and two of them, and never
   bad((r) => Object.assign(r.sweep!, { reach: 90 }), /a light 90 px long: 140 to 340/); bad((r) => Object.assign(r.sweep!, { late: [0] }), /`late` has 1 for 2 otters/); bad((r) => Object.assign(r, { x0: 2200 }), /the stretch begins at x 2200/); bad((r) => Object.assign(r, { x1: 2900 }), /the stretch ends at x 2900, inside the last light/);
 });
 
+test('THE RAFT THAT DRIFTS: it goes once he is in its basket and still, never before; caught, fallen in or left on the bank, it is back for him; the otter who looks, looks at him', () => {
+  for (const s of BOTH) {
+    setDifficulty(s);
+    onToy(TRICKS_TOY, () => {
+      const T = tricksRow(s).c, fresh = () => { const r = new RealPlay(TRICKS_TOY, 1), k = piece(r), n = k.rows[2]; r.safe = false; put(r, T.x0 + 70, T.floor - 60); till(r, () => !!k.worn && r.p.grounded); return { r, k, n, f: n.raft!.plat }; }, hp0 = new RealPlay(TRICKS_TOY, 1).p.hp;
+      // (standing on it out of the basket: it lies there)
+      { const r = new RealPlay(TRICKS_TOY, 1), f = piece(r).rows[2].raft!.plat; r.safe = false; put(r, T.x0 + 12, T.floor - 4); run(r, 3); assert.ok(!piece(r).worn && f.x === T.x0, 'no basket on: it waits'); }
+      // (still: over, in time, whole; every look turned to him, by somebody his basket does not hide)
+      { const { r, k, n, f } = fresh(); let t = 0, looks = 0, was = 'free';
+        while (f.x < T.x1 - 141 && t < 9) { r.frame(); t += 1 / 30; if (n.phase === 'look' && was !== 'look') { looks++; const o = T.otters[n.who]; assert.ok((r.p.x - o) * n.side > 0 || Math.abs(r.p.x - o) < 40, `${s}: he looks away from him: otter ${o}, him ${Math.round(r.p.x)}, side ${n.side}`); } was = n.phase; assert.ok(Math.abs(r.p.x - f.x - 70) < 3, 'he stands where he stood'); }
+        assert.ok(t > 4 && t < 6.7 && looks >= 1 && r.p.hp === hp0 && !!k.worn, `${s}: ${t.toFixed(1)} s, ${looks} looks`);
+        till(r, () => r.p.x > T.x1 + 40, { right: true }); assert.ok(r.p.grounded && k.worn, 'off it and onto the bank, in the basket'); run(r, 2); assert.equal(Math.round(f.x), T.x1 - 140, 'it stays there'); }
+      // (moving in a look: caught, and back in the basket on it at the near bank, and it goes again)
+      { const { r, k, n, f } = fresh(); till(r, () => n.phase === 'look'); let d = 1; till(r, () => { d = -d; return !!k.caught; }, { right: true }, 1.2); till(r, () => !k.caught); run(r, 0.1);
+        assert.ok(k.worn === n.raft!.basket && f.x < T.x0 + 12 && Math.abs(r.p.x - f.x - 70) < 4 && r.p.hp === hp0 - (s === 'easy' ? 0 : 1), `${s}: him at ${Math.round(r.p.x)}, the raft at ${Math.round(f.x)}`);
+        till(r, () => f.x > T.x1 - 142, {}, 9); assert.ok(k.worn, 'and over'); }
+      // (out of it half way: the gray, what gray costs, and it is back)
+      { const { r, k, n, f } = fresh(); till(r, () => f.x > T.x0 + 400); r.frame({ press: true, jump: true, right: true }); put(r, f.x + 210, T.floor - 40); till(r, () => r.p.x < T.x0 && r.p.grounded, {}, 4);
+        assert.ok(r.p.x < T.x0 + 8 && r.p.grounded && f.x === T.x0 && !k.worn && n.raft!.basket.x === T.x0 + 70, `${s}: him at ${Math.round(r.p.x)}, the raft at ${Math.round(f.x)}`); }
+      // (it has gone without him: home it comes)
+      { const { r, f } = fresh(); till(r, () => f.x > T.x0 + 300); put(r, T.x0 - 60, T.floor - 4); till(r, () => f.x === T.x0, {}, 5); }
+    });
+  }
+  setDifficulty('normal');
+  const bad = (f: (r: LunchRow, L: DirectLayout) => void, say: RegExp) => { const L = tricksToyLayout('normal'); f(L.beats[2].lunch![0], L); assert.throws(() => layDirect(threadFixtureLevel(TRICKS_TOY), L, 'normal'), say); };
+  bad((r) => { r.drift!.x1 += 200; }, /no gray water under all of its way/); bad((r) => { r.drift!.floor -= 40; }, /its top stands 68 px over the water|no bank level/); bad((r) => { r.x1 += 600; }, /they watch x/); bad((r) => { r.drift!.x1 -= 300; }, /no bank level with it at its far end/);
+});
+
 test('the sleepy one cannot catch him the first time, whatever he does; after that he can', () => {
   for (const s of BOTH) {
     setDifficulty(s);

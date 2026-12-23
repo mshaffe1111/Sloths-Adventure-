@@ -12,9 +12,10 @@ import { PHYS } from '../physics.ts';
 import { drawAfter, drawRiser, drawWarning, warmRings } from '../ringsArt.ts';
 import { grayAt, ringsAt, RISERS } from '../ringsUp.ts';
 import {
-  BASKET, BASKET_BROKE, BASKET_CAUGHT, BASKET_IN, BASKET_LOOKED, COMES, SAID, feetOf, floorUnder, frontOf, LEAVES, LOOK, lookAt, lookTimes, NEAR, placeOf, pullAt, QUEUE, SIT, sitAt, sitArc,
+  BASKET, BASKET_BROKE, DRIFT, driftMid, BASKET_CAUGHT, BASKET_IN, BASKET_LOOKED, COMES, SAID, feetOf, floorUnder, frontOf, LEAVES, LOOK, lookAt, lookTimes, NEAR, placeOf, pullAt, QUEUE, SIT, sitAt, sitArc,
   SITTER_SEEN, spearTimes, STILL, NAP, type NapRow, type LunchRow, type LookPhase, type LookTimes, type OtterAt, type SitPhase, type SitRow,
 } from '../basketRow.ts';
+import type { Platform } from '../types.ts';
 import { inLight, LIGHT, lightAt, type LightNow } from '../basketLight.ts';
 import { BASKET_FRAMES, LAMP, put, putLantern, putLeaper, putNapper, putOtter, putPost, warmBaskets } from '../basketArt.ts';
 
@@ -48,6 +49,8 @@ export interface RowNow {
   pull: number; bites: number;
   /** a row whose otters light one side each (LunchRow.sweep): each one's light now */
   lights?: LightNow[];
+  /** the raft that drifts (LunchRow.drift): its floor, its own basket, how fast it goes now (px/s), how long he has sat still on it (s) */
+  raft?: { plat: Platform; basket: BasketNow; v: number; sat: number };
 }
 export interface SitNow { row: SitRow; water: OpenWaterRow; top: number; clock: number; phase: SitPhase; u: number; done: boolean; short: boolean }
 
@@ -93,6 +96,13 @@ export class BasketPiece implements StagePiece {
     const easy = (this.easy = host.easy), water = stage.openWater ?? [];
     this.rows = (stage.lunch ?? []).map((row) => ({ row, t: lookTimes(row, easy), clock: NaN, phase: 'free', s: 0, u: 0, since: -1, who: -1, side: 1, mild: false, slept: false, seen: 0, done: false, pull: 0, bites: 0, ...(row.sweep ? { lights: row.otters.map((_, i) => lightAt(row.sweep!, i, 0, easy)) } : {}) }));
     this.rows.forEach((r, i) => { for (const p of r.row.at) { const h = placeOf(p, r.row.floor); this.baskets.push({ row: i, home: h, x: h.x, y: h.y, left: false, gone: false, fish: 0, fishT: 9 }); } });
+    this.rows.forEach((r, i) => {
+      const d = r.row.drift;
+      if (!d) return;
+      const h = driftMid(d), basket: BasketNow = { row: i, home: h, x: h.x, y: h.y, left: false, gone: false, fish: 0, fishT: 9 };
+      this.baskets.push(basket);
+      r.raft = { plat: stage.platforms.find((p) => p.art === 'kit' && p.width === DRIFT.w && Math.abs(p.x - d.x0) < 1 && Math.abs(p.y - d.floor) < 1)!, basket, v: 0, sat: 0 };
+    });
     for (const row of stage.sitters ?? []) {
       const w = grayAt(water, row.from, 30)!;
       const top = Math.min(...stage.platforms.filter((p) => p.type === 'solid' && !p.bed && row.stump >= p.x && row.stump <= p.x + p.width && p.y < w.y && p.y > w.y - 160).map((p) => p.y));
@@ -169,6 +179,7 @@ export class BasketPiece implements StagePiece {
       if (p.climbing || p.isVineSwinging || p.hanging || p.swim || p.vy < -60) this.out(host);
       else if (p.grounded) { this.worn.x = p.x; this.worn.y = p.y; }
     } else this.stepIn(host);
+    for (const r of this.rows) if (r.raft) this.stepRaft(r, dt, host);
     this.moved = !p.grounded || Math.abs(p.vx) > STILL ? this.moved + dt : 0;
     if (this.still !== null && (Math.abs(p.x - this.still) > MOVED || p.vy < -60)) this.still = null;
     if (this.still === null) for (const r of this.rows) if (!r.row.sweep) this.stepRow(r, dt, host);
@@ -217,7 +228,8 @@ export class BasketPiece implements StagePiece {
     if (w.breaks !== undefined && this.worn && p.x >= w.breaks && p.grounded) { this.burst(r, host); return; }
     const was = r.phase, now = lookAt(r.clock, r.t);
     r.phase = now.phase; r.s = now.s; r.u = now.u; r.since = now.since;
-    if (r.phase === 'ears' && was !== 'ears') this.turnOf(r, p.x);
+    // (on a raft that goes: by where he will be when the look comes, or it falls behind him)
+    if (r.phase === 'ears' && was !== 'ears') this.turnOf(r, r.raft ? Math.min(w.drift!.x1 - DRIFT.w / 2, p.x + r.raft.v * (r.t.ears + r.t.look / 2)) : p.x);
     if (r.phase === 'look') {
       if (was !== 'look') r.seen = 0;
       const there = p.x >= w.x0 && p.x <= w.x1 && Math.abs(p.y - w.floor) < 320;
@@ -236,6 +248,25 @@ export class BasketPiece implements StagePiece {
     }
     if (w.queue) this.stepQueue(r, was, host);
   }
+
+  /** the raft: it goes while he sits still in a basket on it, on to the far bank; he left on the near bank, it comes home to him */
+  private stepRaft(r: RowNow, dt: number, host: PieceHost) {
+    const q = r.raft!, d = r.row.drift!, p = host.player, f = q.plat, end = d.x1 - DRIFT.w, aboard = p.grounded && Math.abs(p.y - f.y) < 6 && p.x > f.x - 4 && p.x < f.x + DRIFT.w + 4;
+    const going = f.x > d.x0 + 0.5 && f.x < end - 0.5;
+    q.sat = aboard && this.worn && Math.abs(p.vx) <= STILL ? q.sat + dt : 0;
+    const to = aboard ? (going || (this.worn && q.sat > DRIFT.still) ? end : f.x) : p.grounded && p.x < f.x - 4 && p.x < d.x0 + 20 ? d.x0 : f.x;
+    const left = Math.abs(to - f.x), way = to < f.x ? -1 : 1, most = aboard ? DRIFT.v : DRIFT.v * DRIFT.home;
+    // (it gathers way, and loses it as it comes in)
+    q.v = left < 0.5 ? 0 : Math.max(24, Math.min(most, q.v + (most / DRIFT.ease) * dt, Math.sqrt(2 * (DRIFT.v / DRIFT.ease) * left)));
+    const dx = way * Math.min(left, q.v * dt);
+    if (!dx) return;
+    if (going === false && aboard && way > 0) sound.playSplash(2);
+    f.x += dx;
+    if (aboard && host.standingOnId === f.id) p.x += dx;
+    for (const b of this.baskets) if (b !== this.worn && !b.gone && Math.abs(b.y - f.y) < 4 && b.x > f.x - dx - 4 && b.x < f.x - dx + DRIFT.w + 4) b.x += dx;
+  }
+  /** back at the near bank, its basket on it */
+  private raftHome(r: RowNow) { const q = r.raft!; q.plat.x = r.row.drift!.x0; q.v = q.sat = 0; if (q.basket !== this.worn) { q.basket.x = q.basket.home.x; q.basket.y = q.basket.home.y; q.basket.left = q.basket.gone = false; } }
 
   /** the lights that shine one way: they go on from the moment he can see the first, whatever he does. Seen in one, moving or out of a basket: caught by him whose light it is */
   private stepSweep(r: RowNow, dt: number, host: PieceHost) {
@@ -326,6 +357,8 @@ export class BasketPiece implements StagePiece {
     if (c.say && Number.isNaN(c.read) && this.told.has(c.say)) c.read = c.t;
     if (c.t < (c.say ? Math.max(LOOK.tip, Math.min(SAID.most, Number.isNaN(c.read!) ? SAID.most : c.read! + SAID.more)) : LOOK.tip)) return;
     if (c.say) { host.passTip?.(c.say); c.say = undefined; }
+    // (caught on the raft: it is back at the near bank, and he in the basket on it, to go again)
+    if (c.row.raft) { this.raftHome(c.row); const b = c.row.raft.basket; this.back = { ...b.home, basket: b, row: c.row }; }
     const at = this.back?.row === c.row ? this.back : (this.back = null);
     this.putBack = !!at;
     this.showAt = o;
@@ -366,6 +399,7 @@ export class BasketPiece implements StagePiece {
     const over = this.rows.map((r) => r.done && host.player.x >= r.row.x0);
     for (const [i, r] of this.rows.entries()) if (!over[i]) this.rest(r);
     for (const b of this.baskets) if (!over[b.row]) { b.x = b.home.x; b.y = b.home.y; b.left = b.gone = false; b.fish = 0; }
+    for (const r of this.rows) if (r.raft && !(host.player.x > r.row.drift!.x1 - 10)) this.raftHome(r);
     for (const q of this.sitters) if (!q.done) { q.clock = NaN; q.phase = 'quiet'; q.u = 0; q.short = false; }
     // (his last heart went with the catch: the otter's word goes with it)
     if (this.caught?.say) host.passTip?.(this.caught.say);
@@ -502,6 +536,11 @@ export class BasketPiece implements StagePiece {
         putOtter(ctx, 'sleep', o.x, y, away, 1 + 0.03 * Math.sin(t * 2.2));
       } else putOtter(ctx, 'idle', o.x, y, away, 1 + 0.012 * Math.sin(t * 2.6 + i));
     });
+    if (r.raft) {
+      const f = r.raft.plat, bob = Math.sin(t * 1.7) * 0.9;
+      put(ctx, 'raft', 0, f.x + DRIFT.w / 2, f.y + BASKET_FRAMES.raft.h + bob * 0.5, DRIFT.w / BASKET_FRAMES.raft.w);
+      const k = Math.min(1, r.raft.v / DRIFT.v); if (k > 0.05) for (const [x, s] of [[f.x + DRIFT.w + 6, 1], [f.x - 14, 0.7], [f.x - 52, 0.45]] as const) put(ctx, 'foam', 0, x + 3 * Math.sin(t * 7 + x), f.y + 36, s, s, k * s);
+    }
     // (the line in front of them: they look over it)
     if (w.queue) this.drawLine(ctx, r, host.t);
   }

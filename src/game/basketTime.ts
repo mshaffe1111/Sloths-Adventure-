@@ -6,7 +6,7 @@
  * A FLOOR: getting in, waiting at a lip for the end of a look, the line pulled back under him, being caught and every other wait are left out, and the
  * leap from one basket to the next is counted at a walk. So it can only come in under a real run. Pure; no stage id, world number, seed or x.
  */
-import { BASKET, lookTimes, type LunchRow } from './basketRow.ts';
+import { BASKET, DRIFT, lookTimes, type LunchRow } from './basketRow.ts';
 import { PHYS } from './physics.ts';
 
 /** out of one basket, over, and into the next: this much of the stretch he is not in one (px) */
@@ -15,6 +15,7 @@ const OVER = 320;
 export function basketSeconds(rows: readonly LunchRow[] | undefined, walk: number, quick = false, easy = false): number {
   let sum = 0;
   for (const r of rows ?? []) {
+    if (r.drift) { sum += Math.max(0, (r.drift.x1 - r.drift.x0 - DRIFT.w) / DRIFT.v - (r.drift.x1 - r.drift.x0) / walk); continue; } // (it carries him, whatever they do)
     if (r.sweep) continue; // (he runs it: a light may be on the other side as he comes)
     // (a line that is drawn on toward its far end carries him: that much of it he does not shuffle)
     const t = lookTimes(r, easy), far = r.queue?.eats ? r.queue : null, speed = PHYS.maxRun * BASKET.speed, lift = far ? ((far.x1 - far.x0) * far.pitch) / ((t.free + (quick ? t.ears : 0)) * speed + far.pitch) : 0;

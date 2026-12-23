@@ -100,10 +100,11 @@ export function cruxToyLayout(setting: Setting): DirectLayout {
     }],
   };
 }
-/** 6-86 'tricks': not the same hide again. A: one light that shines one way; B: two of them that cross and part */
+/** 6-86 'tricks': not the same hide again. A: one light that shines one way; B: two of them that cross and part; C: the raft that drifts */
 export const tricksRow = (_setting: Setting) => {
   const a = { x0: 760, x1: 1420, otters: [1100] as const }, b = { x0: 2080, x1: 3080, otters: [2420, 2770] as const };
-  return { a, b, reach: 260, hold: 1.5, width: b.x1 + 900 };
+  const x0 = b.x1 + 760, c = { x0, x1: x0 + 960, otters: [x0 + 330, x0 + 640] as const, floor: LAND };
+  return { a, b, c, reach: 260, hold: 1.5, width: c.x1 + 900 };
 };
 export function tricksToyLayout(setting: Setting): DirectLayout {
   const T = tricksRow(setting);
@@ -111,7 +112,12 @@ export function tricksToyLayout(setting: Setting): DirectLayout {
     width: T.width, height: 1400, spawn: { x: 170, floor: LAND }, exit: { x: T.width - 340, floor: LAND },
     beats: [
       { name: 'A one light', x0: 0, x1: 1700, floors: [{ x0: 0, x1: 1700, y: LAND }], flags: [{ x: 420, floor: LAND }], lunch: [{ x0: T.a.x0, x1: T.a.x1, floor: LAND, otters: T.a.otters.map((x) => ({ x })), at: [], sweep: { reach: T.reach, hold: T.hold } }] },
-      { name: 'B two lights', x0: 1700, x1: T.width, floors: [{ x0: 1700, x1: T.width, y: LAND }], flags: [{ x: 1800, floor: LAND }], lunch: [{ x0: T.b.x0, x1: T.b.x1, floor: LAND, otters: T.b.otters.map((x) => ({ x })), at: [], sweep: { reach: T.reach, hold: T.hold, first: [-1, 1], late: [0, 0.5] } }] },
+      { name: 'B two lights', x0: 1700, x1: T.b.x1 + 260, floors: [{ x0: 1700, x1: T.b.x1 + 260, y: LAND }], flags: [{ x: 1800, floor: LAND }], lunch: [{ x0: T.b.x0, x1: T.b.x1, floor: LAND, otters: T.b.otters.map((x) => ({ x })), at: [], sweep: { reach: T.reach, hold: T.hold, first: [-1, 1], late: [0, 0.5] } }] },
+      {
+        name: 'C the raft', x0: T.b.x1 + 260, x1: T.width, floors: [{ x0: T.b.x1 + 260, x1: T.c.x0, y: LAND }, { x0: T.c.x1, x1: T.width, y: LAND }], flags: [{ x: T.b.x1 + 400, floor: LAND }],
+        water: [{ kind: 'gray', x0: T.c.x0, x1: T.c.x1, y: LAND + 28, bed: BED }],
+        lunch: [{ x0: T.c.x0 + 130, x1: T.c.otters[1] + 200, floor: LAND, at: [], otters: T.c.otters.map((x) => ({ x, post: 62 })), drift: { x0: T.c.x0, x1: T.c.x1, floor: LAND } }],
+      },
     ],
   };
 }
