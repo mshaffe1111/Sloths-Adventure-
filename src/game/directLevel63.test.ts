@@ -19,6 +19,7 @@ import { CRUX, DOUBLE, HIGH, LEVEL_63, LINE_IDS_63, LINES_63, MARKS_63, SEA } fr
 import { HERD, HOP, WHO } from './neighbours.ts';
 import type { NeighboursPiece } from './pieces/neighboursPiece.ts';
 import { validateAsJudged } from './levelCheck.ts';
+import { pickupCheck } from './petalPass.ts';
 import { withGoals } from './goals.ts';
 import { setDifficulty } from './difficulty.ts';
 import { RealPlay } from './realPlay.ts';
@@ -145,6 +146,10 @@ test('flags: never more than 2300 px apart but across the stampede, where there 
 
 test("the game's own check passes on both settings, all of it reached", () => {
   for (const s of SETTINGS) assert.deepEqual(validateAsJudged(generateStage(cfg(), s)).errors, [], s);
+});
+
+test('its petals keep every petal rule on both settings: none on a jump\'s arc, in a clump or a solid row, six on a screen at most', () => {
+  for (const s of SETTINGS) assert.deepEqual(pickupCheck(generateStage(cfg(), s)), [], s);
 });
 
 test('a first-timer plays it from the start to the shrine, both settings, never lifted on, never under 2:00', () => {
