@@ -1,0 +1,71 @@
+5-6 56-newest E way e 3707,1105>3757,888 2 | 0 0 10 | fell/low/lost 0 30 0 {'leap 2': 30} 
+5-6 56-newest N way n 3707,1105>3757,888 2 | 0 0 18 | fell/low/lost 0 55 0 {'leap 2': 55} 
+5-6 56-newest E way e 8786,888>9258,1110 3 | 0 1 6 | fell/low/lost 0 18 0 {'leap 1': 18} 
+5-6 56-newest E way e 8786,888>9258,1110 4 | 0 2 6 | fell/low/lost 0 18 0 {'leap 1': 18} 
+5-6 56-newest N way n 8926,888>9398,1110 4 | 0 8 13 | fell/low/lost 0 40 0 {'leap 1': 40} 
+5-6 56-newest E way e 9483,1110>11418,1110 5 | 100 100 100 | fell/low/lost 0 0 300 {'leap 2': 300} 
+5-6 56-newest N way n 10618,1110>11638,1110 4 | 0 0 18 | fell/low/lost 53 0 0 {'leap 2': 53} 
+5-6 56-newest N way n 16743,1110>17803,1110 3 | 0 7 37 | fell/low/lost 110 0 0 {'leap 2': 110} 
+5-6 56-newest E way e 23030,1008>23212,908 1 | 0 3 7 | fell/low/lost 0 20 0 {'leap 1': 20} 
+5-6 56-newest N way n 24400,1008>24582,908 1 | 0 5 12 | fell/low/lost 0 37 0 {'leap 1': 37} 
+5-7 57-newest N way n 1610,3890>2120,3920 3 | 0 0 0 | fell/low/lost 0 0 0 {} 
+5-7 57-newest E way e 1500,2700>810,2470 4 | 0 1 1 | fell/low/lost 0 3 0 {'leap 3': 1, 'leap 4': 2} 
+5-7 57-newest N way n 1500,2700>790,2470 4 | 0 21 30 | fell/low/lost 0 90 0 {'leap 3': 49, 'leap 4': 41} 
+5-7 57-newest E way e 820,2470>995,2300 2 | 11 25 19 | fell/low/lost 0 56 0 {'leap 1': 49, 'leap 2': 7} 
+5-7 57-newest N way n 800,2470>995,2300 2 | 49 41 23 | fell/low/lost 0 68 0 {'leap 1': 57, 'leap 2': 11} 
+5-7 57-newest E way e 1700,1750>2190,1850 8 | 0 0 0 | fell/low/lost 0 0 0 {} 
+5-7 57-newest N way n 1700,1750>2210,1850 9 | 0 3 1 | fell/low/lost 0 4 0 {'leap 2': 4} 
+5-7 57-newest E way e 2420,1540>1875,1520 3 | 0 0 0 | fell/low/lost 0 0 0 {} 
+5-7 57-newest E way e 1050,1175>1842,835 5 | 0 9 27 | fell/low/lost 0 80 0 {'leap 5': 78, 'leap 2': 2} 
+5-7 join-59bb735ce E way e 1455,5490>1860,5370 3 | 0 0 0 | fell/low/lost 0 0 0 {} 
+5-7 join-59bb735ce N way n 1435,5490>2575,5305 6 | 0 0 27 | fell/low/lost 0 81 0 {'leap 5': 74, 'leap 2': 6, 'leap 6': 1} 
+5-7 join-59bb735ce E way e 2020,5370>2575,5305 3 | 0 0 13 | fell/low/lost 0 40 0 {'leap 2': 37, 'leap 3': 3} 
+5-7 join-59bb735ce E way e 2540,5305>2286,5103 2 | 0 0 4 | fell/low/lost 0 12 0 {'leap 2': 12} 
+5-7 join-59bb735ce N way n 2540,5305>1990,5055 8 | 0 0 13 | fell/low/lost 0 38 0 {'leap 2': 38} 
+5-7 join-59bb735ce N way n 2440,4750>2575,4740 1 | 0 0 19 | fell/low/lost 0 0 56 {'leap 1': 56} 
+5-7 join-59bb735ce E way e 1945,4525>1970,4750 2 | 97 53 35 | fell/low/lost 0 0 105 {'leap 2': 105} 
+5-7 join-59bb735ce N way n 1925,4525>1990,4750 1 | 0 0 0 | fell/low/lost 0 0 0 {} 
+5-7 join-59bb735ce E way e 2420,4475>1870,4196 3 | 0 12 11 | fell/low/lost 0 33 0 {'leap 1': 33} 
+5-7 join-59bb735ce N way n 2420,4475>1850,4196 4 | 0 0 16 | fell/low/lost 0 47 0 {'leap 2': 36, 'leap 4': 5, 'leap 3': 6} 
+5-7 join-59bb735ce E way e 1000,3215>1255,3010 2 | 0 0 9 | fell/low/lost 0 28 0 {'leap 1': 13, 'leap 2': 15} 
+5-7 join-59bb735ce N way n 1000,3215>1275,3010 2 | 0 1 20 | fell/low/lost 0 59 0 {'leap 1': 32, 'leap 2': 27} 
+5-7 join-59bb735ce N way n 1580,3128>1470,3010 1 | 0 0 13 | fell/low/lost 0 39 0 {'leap 1': 39} 
+5-7 join-59bb735ce E way e 1500,3010>1930,2942 3 | 0 0 0 | fell/low/lost 0 0 0 {} 
+5-7 join-59bb735ce E way e 2990,2715>2900,2630 1 | 0 0 0 | fell/low/lost 0 0 0 {} 
+5-7 join-59bb735ce N way n 2920,2630>2960,2482 1 | 10 11 13 | fell/low/lost 0 2 37 {'leap 1': 39} 
+5-7 join-59bb735ce E way e 975,1996>942,1910 1 | 0 0 0 | fell/low/lost 0 0 0 {} 
+5-7 join-59bb735ce E way e 952,1910>1480,1750 4 | 0 0 5 | fell/low/lost 0 16 0 {'leap 3': 10, 'leap 2': 6} 
+5-7 join-59bb735ce N way n 932,1910>1500,1750 4 | 0 0 10 | fell/low/lost 0 30 0 {'leap 2': 16, 'leap 3': 14} 
+5-7 join-59bb735ce E way e 1700,1750>2190,1850 8 | 0 0 0 | fell/low/lost 0 0 0 {} 
+5-7 join-59bb735ce E way e 2420,1540>1875,1520 3 | 0 0 0 | fell/low/lost 0 0 0 {} 
+5-7 join-59bb735ce N way n 2260,1520>1690,1750 1 | 100 100 78 | fell/low/lost 0 0 234 {'leap 1': 234} 
+5-7 join-59bb735ce E way e 1160,1390>1040,1175 2 | 0 0 5 | fell/low/lost 0 15 0 {'leap 2': 13, 'leap 1': 2} 
+5-7 join-59bb735ce N way n 1160,1390>1040,1175 2 | 0 0 14 | fell/low/lost 0 41 0 {'leap 2': 28, 'leap 1': 13} 
+5-7 join-59bb735ce E way e 1050,1175>2034,860 6 | 45 41 45 | fell/low/lost 0 80 56 {'leap 6': 56, 'leap 5': 76, 'leap 3': 1, 'leap 2': 3} 
+5-7 join-59bb735ce N way n 1050,1175>1922,782 6 | 37 39 58 | fell/low/lost 15 158 0 {'leap 5': 128, 'leap 3': 13, 'leap 2': 15, 'leap 6': 15, 'leap 4': 2} 
+5-7 join-59bb735ce N way n 1915,782>2090,610 1 | 0 0 0 | fell/low/lost 0 0 0 {} 
+5-7 join-59bb735ce N way n 2100,610>3052,266 5 | 1 29 49 | fell/low/lost 0 146 0 {'leap 3': 11, 'leap 4': 13, 'leap 1': 75, 'leap 2': 41, 'leap 5': 6} 
+5-7 join-59bb735ce E way e 2350,518>3032,266 4 | 0 1 2 | fell/low/lost 0 6 0 {'leap 3': 5, 'leap 4': 1} 
+5-8 join-59bb735ce E way e 5370,1280>6344,1220 6 | 0 2 9 | fell/low/lost 26 0 0 {'leap 4': 7, 'leap 3': 3, 'leap 5': 9, 'leap 2': 7} 
+5-8 join-59bb735ce N way n 5370,1280>6344,1220 6 | 10 8 35 | fell/low/lost 106 0 0 {'leap 5': 11, 'leap 4': 69, 'leap 3': 22, 'leap 2': 4} 
+5-8 join-59bb735ce E way e 6794,1290>7928,1410 7 | 2 5 6 | fell/low/lost 19 0 0 {'leap 4': 12, 'leap 1': 7} 
+5-8 join-59bb735ce N way n 6794,1290>7928,1410 7 | 6 13 37 | fell/low/lost 111 0 0 {'leap 5': 54, 'leap 3': 17, 'leap 6': 6, 'leap 1': 5, 'leap 2': 29} 
+5-8 join-59bb735ce E way e 8198,1410>8938,1440 5 | 0 0 0 | fell/low/lost 0 0 0 {} 
+5-8 join-59bb735ce N way n 8198,1410>8938,1440 5 | 5 11 30 | fell/low/lost 2 88 0 {'leap 3': 73, 'leap 2': 12, 'leap 4': 5} 
+5-8 join-59bb735ce E way e 9268,1440>10098,1480 5 | 0 0 1 | fell/low/lost 0 2 0 {'leap 2': 2} 
+5-8 join-59bb735ce N way n 9268,1440>10098,1480 5 | 7 13 43 | fell/low/lost 1 129 0 {'leap 3': 86, 'leap 2': 32, 'leap 4': 12} 
+5-8 join-59bb735ce E way e 10618,1550>11422,1500 5 | 1 3 19 | fell/low/lost 0 57 0 {'leap 3': 42, 'leap 4': 10, 'leap 2': 5} 
+5-8 join-59bb735ce N way n 10618,1550>11910,1460 6 | 7 13 49 | fell/low/lost 13 135 0 {'leap 2': 18, 'leap 3': 89, 'leap 6': 33, 'leap 4': 8} 
+5-8 join-59bb735ce E way e 11598,1500>11910,1460 1 | 0 0 10 | fell/low/lost 0 31 0 {'leap 1': 31} 
+5-8 join-59bb735ce E way e 12200,1460>13140,1335 7 | 1 1 13 | fell/low/lost 2 38 0 {'leap 3': 12, 'leap 4': 26, 'leap 7': 2} 
+5-8 join-59bb735ce N way n 12200,1460>13140,1335 5 | 9 14 21 | fell/low/lost 63 0 0 {'leap 2': 28, 'leap 3': 22, 'leap 4': 9, 'leap 1': 4} 
+5-8 join-59bb735ce E way e 13650,1335>14624,1384 6 | 0 1 35 | fell/low/lost 0 105 0 {'leap 4': 59, 'leap 2': 37, 'leap 1': 4, 'leap 3': 5} 
+5-8 join-59bb735ce N way n 13650,1335>14724,1384 6 | 6 11 58 | fell/low/lost 86 87 0 {'leap 4': 56, 'leap 3': 54, 'leap 2': 54, 'leap 1': 9} 
+5-8 join-59bb735ce E way e 17933,1520>18737,1408 5 | 1 5 22 | fell/low/lost 66 0 0 {'leap 3': 43, 'leap 2': 14, 'leap 4': 9} 
+5-8 join-59bb735ce N way n 17933,1520>18737,1408 5 | 6 13 40 | fell/low/lost 119 0 0 {'leap 2': 29, 'leap 3': 75, 'leap 4': 15} 
+5-8 join-59bb735ce E way e 18887,1408>21109,1204 15 | 0 3 16 | fell/low/lost 47 0 0 {'leap 3': 6, 'leap 6': 7, 'leap 11': 7, 'leap 2': 19, 'leap 1': 3, 'leap 13': 5} 
+5-8 join-59bb735ce N way n 18887,1408>21109,1204 15 | 7 9 49 | fell/low/lost 146 0 0 {'leap 2': 61, 'leap 11': 28, 'leap 6': 26, 'leap 3': 12, 'leap 12': 2, 'leap 13': 9, 'leap 1': 7, 'leap 14': 1} 
+5-8 join-59bb735ce E way e 21319,1204>22463,1010 7 | 1 1 17 | fell/low/lost 0 51 0 {'leap 2': 23, 'leap 4': 10, 'leap 6': 12, 'leap 1': 6} 
+5-8 join-59bb735ce N way n 21319,1204>22583,1010 7 | 5 10 73 | fell/low/lost 68 150 0 {'leap 4': 47, 'leap 3': 44, 'leap 6': 31, 'leap 2': 45, 'leap 1': 11, 'leap 5': 40} 
+5-8 join-59bb735ce E way e 22783,1010>23507,908 5 | 1 2 5 | fell/low/lost 14 0 0 {'leap 2': 9, 'leap 1': 5} 
+5-8 join-59bb735ce N way n 22783,1010>23507,908 4 | 6 9 18 | fell/low/lost 53 0 0 {'leap 3': 28, 'leap 1': 4, 'leap 2': 21} 

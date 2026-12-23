@@ -1,0 +1,13 @@
+// jobs file [{stage,setting,spots,who,n,...}], worker i of k; one json line out for each
+import { cross, misses, type Spot, type Who } from './hand.ts';
+import fs from 'node:fs';
+import { RealPlay } from '../../src/game/realPlay.ts';
+import { setDifficulty } from '../../src/game/difficulty.ts';
+const [jobs, out, k] = [process.argv[2], process.argv[3], process.argv[4]];
+const list = JSON.parse(fs.readFileSync(jobs, 'utf8')).filter((j: any) => j.wt === k);
+for (const j of list) {
+  const lock = `${out}.${j.id}.lock`; try { fs.writeFileSync(lock, '', { flag: 'wx' }); } catch { continue; }
+  setDifficulty(j.setting); let r: any;
+  try { const q = cross(new RealPlay(j.stage, 1), j.spots as Spot[], j.who as Who, j.setting, j.n); r = { m: 100 * misses(q) / j.n, ...q }; } catch (e) { r = { err: (e as Error).message }; }
+  fs.appendFileSync(out, JSON.stringify({ ...j, r }) + '\n');
+}
