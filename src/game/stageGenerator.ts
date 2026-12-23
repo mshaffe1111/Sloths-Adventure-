@@ -171,6 +171,8 @@ export interface GeneratedStage {
   clawRoots?: import('./clawRoot.ts').ClawRoot[];
   /** RINGS, THEN UP (ringsUp.ts; pieces/ringsPiece.ts runs and draws it; direct/lay.ts Beat.rings): what comes up out of its gray water, where and when */
   ringsUp?: import('./ringsUp.ts').RingsRow[];
+  /** FIREFLIES AND THE POD-LANTERNS (fireflies.ts; pieces/firefliesPiece.ts; direct/lay.ts Beat.fireflies; ENG-W6LIGHTS) */
+  fireflies?: import('./fireflies.ts').FirefliesLaid[];
   /** THE V (theV.ts; pieces/theVPiece.ts runs and draws it; direct/lay.ts Beat.theV): who strolls under him in its gray water */
   theV?: import('./theV.ts').VRow[];
   // [ENG-W6MUD] soft mud he digs (softMud.ts, pieces/mudPiece.ts; Beat.digs); Dot's place (dotPlace.ts, pieces/dotPlacePiece.ts; Beat.dot); the jackfruit (jackfruit.ts, pieces/jackfruitPiece.ts)

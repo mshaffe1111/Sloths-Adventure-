@@ -100,6 +100,7 @@ import { CLAW_THICK, clawFeet, clawRootFaults, clawStilts, clawTops, type ClawMo
 import { GRAY_PRICE, ROOT_UNDER, WATER_SHAKE, waterFaults, type OpenWaterRow } from '../openWater.ts'; // (ENG-SWIM)
 import { swimsGray } from '../waterLight.ts'; // (ENG-W6A)
 import { RINGS_SEEN, ringsFaults, type RingsRow } from '../ringsUp.ts'; // (ENG-W6A)
+import { firefliesFaults, GAP_FILLED, nightZones, type FirefliesLaid, type FirefliesRow } from '../fireflies.ts'; // (ENG-W6LIGHTS)
 import { V_MOMENTS, vFaults, type VRow } from '../theV.ts'; // (ENG-W6A)
 import { digPlatform, mudFaults, mudMoments, type Dig, type DigRow } from '../softMud.ts'; // (ENG-W6MUD)
 import { dotFaults, type DotRow } from '../dotPlace.ts'; // (ENG-W6MUD)
@@ -322,6 +323,7 @@ const MOMENT_NAMERS: ReadonlyArray<(beats: readonly Beat[]) => readonly string[]
   (beats) => (beats.some((b) => b.posts?.length) ? Object.values(DARE_MOMENTS) : []), // the golden orchid posts (w5Dare.ts, ENG-W5F)
   moonMomentNames, // the breathing valley: 'moon:light-gone' (w5Moon.ts, ENG-W5H)
   (beats) => (beats.some((b) => b.water?.some((w) => w.kind === 'clear')) ? [WATER_SHAKE] : []), // he shakes himself dry (openWater.ts, ENG-SWIM)
+  (beats) => (beats.some((b) => b.fireflies?.settle) ? [GAP_FILLED] : []), // Flicker sits in the gap beside his head (fireflies.ts, ENG-W6LIGHTS)
   (beats) => (beats.some((b) => b.rings?.length) ? [RINGS_SEEN] : []), // one has come up and gone back in his sight (ringsUp.ts, ENG-W6A)
   (beats) => (beats.some((b) => b.theV?.length) ? Object.values(V_MOMENTS) : []), // the V: seen, short of him, eating, the burp (theV.ts, ENG-W6A)
   mudMoments, jackMoments, bellMoments, // mud dug through, what it held taken; the jackfruit gone, and come down (softMud.ts, jackfruit.ts, ENG-W6MUD)
@@ -451,6 +453,9 @@ export interface Beat extends Omit<FeastBeat, 'cloths'>, Omit<RudeBeat, 'cloths'
   /** RINGS, THEN UP (ringsUp.ts, ENG-W6A): on gray water, rings for about a second, then a spear, an otter or a fish straight up at that place. Checked
    *  (ringsFaults): gray under it, time to cross, a dry place to read it from on an upright phone, never two warnings on one spot */
   rings?: RingsRow[];
+  /** FIREFLIES AND THE POD-LANTERNS (fireflies.ts, ENG-W6LIGHTS): how dark the beat is, bunches that scatter at a touch and come home to a still sloth,
+   *  lanterns he calls Flicker into by standing still, Flicker going first, and the place they settle on him. Checked (firefliesFaults) */
+  fireflies?: FirefliesRow;
   /** THE V (theV.ts, ENG-W6A): somebody strolling along under him in a stretch of gray, poking a spear up; fruit to feed him, mud he cannot get into.
    *  Checked (vFaults): bark wet or dry, room to step aside, a hang that is an inch out of reach or clear of it, never two warnings on one water */
   theV?: VRow[];
@@ -1067,6 +1072,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   const water: OpenWaterRow[] = []; // (ENG-SWIM)
   const clawRoots: ClawRoot[] = []; // (ENG-W6CLAW)
   const rings: RingsRow[] = []; // (ENG-W6A)
+  const fireflies: FirefliesLaid[] = []; // (ENG-W6LIGHTS)
   const theV: VRow[] = []; // (ENG-W6A)
   const digs: Dig[] = [], dotRows: DotRow[] = [], jacks: JackRow[] = [], bells: BellRow[] = []; // (ENG-W6MUD)
   const tides: TideLaid[] = [], wheels: WheelLaid[] = [], buckets: BucketLaid[] = [], lookAlong: LookAlongRow[] = []; // [ENG-W6TIDE]
@@ -1437,6 +1443,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     }
     // (ENG-SWIM: open water, and the petals along a swim, laid where the row puts them)
     rings.push(...(b.rings ?? [])); // (ENG-W6A)
+    if (b.fireflies) fireflies.push({ ...b.fireflies, x0: b.x0, x1: b.x1 }); // (ENG-W6LIGHTS)
     theV.push(...(b.theV ?? [])); // (ENG-W6A)
     // (ENG-W6MUD: each heap of mud a platform, solid till it is dug; a petal in it is laid as any petal)
     dotRows.push(...(b.dot ?? [])); jacks.push(...(b.jackfruit ?? [])); if (b.bell) bells.push(b.bell);
@@ -1741,6 +1748,13 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     const bad = ringsFaults(rings, water, platforms, setting === 'easy');
     if (bad.length) throw new Error(`direct level ${config.id}: ${bad.join('; ')}`);
   }
+  // [ENG-W6LIGHTS: the fireflies' own check, and their dark]
+  if (fireflies.length) {
+    const bad = firefliesFaults(fireflies, water, platforms, setting === 'easy');
+    if (bad.length) throw new Error(`direct level ${config.id}: ${bad.join('; ')}`);
+    zones.push(...nightZones(fireflies, L.height));
+  }
+  // [/ENG-W6LIGHTS]
   if (theV.length) {
     const bad = vFaults(theV, water, platforms, ropes, rings, setting === 'easy', clawRoots);
     if (bad.length) throw new Error(`direct level ${config.id}: ${bad.join('; ')}`);
@@ -1884,6 +1898,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     ...(letDowns.length ? { letDowns: letDowns.map(({ bi, ...d }) => ({ ...d, after: flagBeat.filter((f) => f.bi > bi).map((f) => ({ x: f.x, y: f.y })) })) } : {}),
     ...(water.length ? { openWater: water } : {}), // (ENG-SWIM)
     ...(rings.length ? { ringsUp: rings } : {}), // (ENG-W6A)
+    ...(fireflies.length ? { fireflies } : {}), // (ENG-W6LIGHTS)
     ...(theV.length ? { theV } : {}), // (ENG-W6A)
     ...(clawRoots.length ? { clawRoots } : {}), // (ENG-W6CLAW)
     ...(digs.length ? { softMud: digs } : {}), ...(dotRows.length ? { dotPlaces: dotRows } : {}), ...(jacks.length ? { jackfruit: jacks } : {}), ...(bells.length ? { bells } : {}), // (ENG-W6MUD)

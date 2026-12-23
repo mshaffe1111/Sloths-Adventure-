@@ -114,6 +114,8 @@ export interface PieceHost {
   waterHushed?(x: number): boolean;
   /** the root standing in the water at x shivers this step, `k` 0..1: something is under it (pieces/openWaterPiece.ts draws its roots). Unset: none does */
   waterShiver?(x: number, k: number): void;
+  /** [ENG-W6LIGHTS] the light of this name on the gray water goes here / is this far open from now (openWaterPiece.ts drive); null: by its own row. Unset: no water */
+  driveLight?(id: string, to: { x?: number; k?: number; later?: (s: number) => { x: number; k: number } } | null): void;
   /** the puzzle kit's glowing things this step (puzzlePlay.ts lights(): a bead set down, landed or flying, a lit cradle; a carried bead
    *  is dim and gives none): world middle and radius. Unlike lightAt it is the rooms' own state, the same headless. Unset: none */
   kitLights?(): ReadonlyArray<{ x: number; y: number; r: number }>;
@@ -201,6 +203,12 @@ export interface StagePiece {
   /** the lights this piece cuts in the dark veil this frame (world px, pushed onto `out`): Dot's lamp (pieces/lampPiece.ts). Returns the
    *  veil's strongest strength it allows while it lights (the grotto's faint glow: 1 - LAMP.ambient), or nothing */
   veil?(host: PieceHost, out: import('./lightField.ts').VeilLight[]): number | void;
+  /** [ENG-W6LIGHTS] the dark veil's own look while this piece is on the stage: its ink, his own light's radius, no loose fireflies of the veil's */
+  readonly veilLook?: { ink?: string; heroR?: number; fireflies?: boolean };
+  /** [ENG-W6LIGHTS] every piece of the stage has started, before its first picture */
+  placed?(host: PieceHost): void;
+  /** [ENG-W6LIGHTS] a priced drop at x puts him back here, not on the last ledge he left (Flicker's lantern); null: the ledge, as ever */
+  fallBack?(x: number): { x: number; y: number } | null;
   /** the boxes (world px) of what this piece shows that the stage is ABOUT right now (4-2's feather while it drifts): pushed onto `out`,
    *  they join Dot's `must` set (GuideView.wants, dotGuidePerch.ts placeBubble), so her card never covers them (ENG-CAM39 job 15) */
   guideWants?(out: Array<{ x0: number; y0: number; x1: number; y1: number }>): void;
