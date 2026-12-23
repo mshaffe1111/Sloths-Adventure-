@@ -37,7 +37,7 @@ const SCENES = {
     const go = async (name, x, up, walk = 300, wait = 0) => { await h.stand(x, SEA - up, 500); if (walk) await h.key('ArrowRight', walk); if (wait) await h.step(wait); await h.shot(name); };
     const swim = async (name, x, deep, walk = 500) => { await h.read(([x, y]) => { const e = window.__engine(); Object.assign(e.player, { x, y, vx: 200, vy: 0, grounded: false, climbing: false, hanging: false, facing: 1 }); e.lives = 9; }, [x, SEA + deep]); await h.key('ArrowRight', walk); await h.shot(name); };
     const only = process.env.ONLY?.split(',');
-    const b = (n) => beat(n).x0, f3 = beat('3').flags[0].x, W = M.walk[0], f4 = beat('4').flags[0].x, f6 = beat('6a').flags[0].x, f7 = beat('6c').flags[0].x, w7 = M.pools[1][0];
+    const b = (n) => beat(n).x0, f3 = beat('3').flags[0].x, W = M.walk[0], f4 = beat('4').flags.at(-1).x, f6 = beat('6a').flags[0].x, w7 = M.pools[1][0];
     const shots = [
       ['1-gate', async (n) => go(n, 160, 60, 900)], ['1-pool', async (n) => go(n, 420, -40, 300)], ['1-hollow', async (n) => go(n, 1560, -40, 200)],
       ['2-otter', async (n) => { await h.stand(2110, SEA - 150, 300); await h.key('ArrowRight', 800); await h.step(700); await h.shot(n); }], ['2-second', async (n) => go(n, 2740, 137, 100, 1500)],
@@ -46,7 +46,7 @@ const SCENES = {
       ['5-boards', async (n) => go(n, W + 60, 485, 200)],
       ['5-fall', async (n) => { await h.stand(W - 60, SEA - 712, 500); await h.key('ArrowRight', 500); await h.shot(n + '0'); await h.key('ArrowRight', 1500); await h.shot(n + '1'); await h.step(300); await h.shot(n + '2'); await h.step(500); await h.shot(n + '3'); await h.step(700); await h.shot(n + '4'); await h.step(1000); await h.shot(n + '5'); }],
       ['5-pool', async (n) => swim(n, 6950 - 5540 + W, 60)], ['5-arch', async (n) => swim(n, 7300 - 5540 + W, 120)], ['5-deep', async (n) => swim(n, 9000 - 5540 + W, 150)], ['5-root', async (n) => swim(n, 9300 - 5540 + W, 40)],
-      ['6a-stair', async (n) => go(n, f6 + 120, 50, 200, 900)], ['6a-mid', async (n) => go(n, beat('6a').floors[2].x0 + 60, 185, 0, 1300)], ['6a-hollow', async (n) => go(n, M.softWall.x - 200, 40, 200)],
+      ['6a-stair', async (n) => go(n, f6 - 40, 50, 60, 900)], ['6a-mid', async (n) => go(n, beat('6a').floors[2].x0 + 60, 185, 0, 1300)], ['6a-hollow', async (n) => go(n, M.softWall.x - 200, 40, 200)],
       ['6b-sat', async (n) => go(n, M.sat.x0 - 260, 24, 0, 1200)], ['6c-fork', async (n) => go(n, beat('6c').floors[0].x1 - 160, 60, 200, 500)], ['6c-high', async (n) => go(n, beat('6c').floors[2].x0 + 60, 215, 0, 900)],
       ['7-boards', async (n) => go(n, w7 - 60, 200, 600)], ['7-end', async (n) => go(n, w7 + 600, 200, 200)], ['7-mud', async (n) => { await swim(n, w7 + 850, 50, 400); await h.step(2500); await h.shot(n + '2'); }],
       ['8a-in', async (n) => go(n, b('8a') + 60, 60, 300, 600)], ['8b-flag', async (n) => { await go(n, M.crux.flag - 60, 60, 200, 1300); await h.step(1700); await h.shot(n + '2'); }], ['8b-four', async (n) => go(n, M.crux.roots[3].x0 + 50, 24, 0, 1500)],

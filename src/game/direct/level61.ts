@@ -108,7 +108,7 @@ function lay61(s: Setting): { layout: DirectLayout; marks: Marks61 } {
   beat('2 the high root', 2100, 3140, {
     floors: [high[3]], water: [gray(2100, 3140)],
     rings: [{ at: 2350, up: 'otter', high: 112 }, { at: 2880, up: 'otter', high: 100 }],
-    says: [dot(2930, LINES_61.rings, { on: RINGS_SEEN })], flags: [at(2160, 150)],
+    says: [dot(2930, LINES_61.rings, { on: RINGS_SEEN, passX: 3900 })], flags: [at(2160, 150)],
     petals: [petal(2330, 150), petal(2670, 137), petal(3060, 137)],
   });
   // 3 THREE STUMPS. The first gray is narrow and a step down. Low: the stumps, rings in one gap at a time. High: wider leaps over the same gray, out of any otter's reach
@@ -142,7 +142,7 @@ function lay61(s: Setting): { layout: DirectLayout; marks: Marks61 } {
       petals: [
         ...curve(6920 + D, 4, 115, (u) => 14 + 130 * Math.sin((u * Math.PI) / 2)), ...curve(7490 + D, 2, 140, (u) => 90 + 90 * Math.sin(u * Math.PI)),
         ...curve(7880 + D, 3, 130, (u) => 10 - 150 * Math.sin(u * Math.PI)), ...curve(8420 + D, 2, 170, (u) => 120 + 30 * Math.sin(u * Math.PI)),
-        ...curve(8800 + D, 6, 122, (u) => 30 + 220 * Math.sin(u * Math.PI)), ...curve(10165 + D, 3, 85, (u) => 60 + 90 * Math.sin(u * Math.PI)),
+        ...curve(8800 + D, 5, 152, (u) => 30 + 220 * Math.sin(u * Math.PI)), ...curve(10165 + D, 3, 85, (u) => 60 + 90 * Math.sin(u * Math.PI)),
         ...curve(10580 + D, 3, 130, (u) => 10 - 150 * Math.sin(u * Math.PI)), ...curve(11080 + D, 3, 130, (u) => 10 - 150 * Math.sin(u * Math.PI)),
         ...curve(11675 + D, 3, 85, (u) => 80 + 90 * Math.sin(u * Math.PI)), ...curve(12060 + D, 3, 110, (u) => 10 - 130 * Math.sin(u * Math.PI)),
       ],
@@ -161,7 +161,7 @@ function lay61(s: Setting): { layout: DirectLayout; marks: Marks61 } {
     floors: [ground(P1, a6, 50), ...r6.roots.map((q, i) => bough(q.x0, q.x1, H6[i])), ground(e6, wall6, 40), ground(wall6, wall6 + 260, 110), bough(e6, wall6 + 10, 186), bough(wall6 + 90, wall6 + 250, 230)],
     flags: [at(P1 + 262, 50)], hearts: [at(wall6 - 70, 40)], water: [gray(a6, e6, lows)],
     rings: [{ at: [r6.gaps[1], r6.gaps[3]], turn: 0.9, up: 'otter', high: easy ? 235 : 255 }, { at: [r6.gaps[2], r6.gaps[4]], turn: 0.9, up: 'otter', high: easy ? 235 : 255 }],
-    petals: [...r6.roots.map((q, i) => petal((q.x0 + q.x1) / 2, H6[i])), ...lows.map((q) => petal((q.x0 + q.x1) / 2, 22)), petal(e6 + 90, 40), petal(e6 + 150, 186), petal(wall6 + 130, 110), petal(wall6 + 50, 230, 60), petal(wall6 + 170, 230)],
+    petals: [...r6.roots.map((q, i) => petal((q.x0 + q.x1) / 2, H6[i])), ...lows.slice(1, 3).map((q) => petal((q.x0 + q.x1) / 2, 22)), petal(e6 + 90, 40), petal(e6 + 150, 186), petal(wall6 + 170, 230)],
   });
   // 6b THE OTTER WHO SAT (ENG-W6BASKET lands it on the third stump; until then an otter comes up beside it like any other)
   const b6 = wall6 + 260, s6 = b6 + 230, q6 = row(s6, 5, E.stump, g + 4, 24);
@@ -179,11 +179,11 @@ function lay61(s: Setting): { layout: DirectLayout; marks: Marks61 } {
   });
   // 7 BOARDS AGAIN, over water he can see to the bottom of: stand still and drop in, or run on along the bough and dive off its end. Then the mud
   const w7 = f6 + 900, e7 = w7 + 2900, m7 = w7 + 1130, b7: [number, number] = [w7 + 100, w7 + 460];
-  const roots7: Root[] = [{ x0: w7, x1: w7 + 90, up: 20 }, ...[w7 + 310, w7 + 620, w7 + 940].map((x) => ({ x0: x, x1: x + 140, up: 22 })), ...Array.from({ length: 6 }, (_, k) => { const x = e7 - (6 - k) * (140 + E.mud); return { x0: x, x1: x + 140, up: 22 }; })];
+  const roots7: Root[] = [{ x0: w7, x1: w7 + 90, up: 20 }, ...(easy ? [330, 690, 1060] : [330, 690]).map((q) => w7 + q).map((x) => ({ x0: x, x1: x + 140, up: 22 })), ...Array.from({ length: 6 }, (_, k) => { const x = e7 - (6 - k) * (140 + E.mud); return { x0: x, x1: x + 140, up: 22 }; })];
   const up7 = [bough(w7, b7[0], 200), boards(b7[0], b7[1], 200), bough(b7[1], b7[1] + 330, 200)];
   beat('7 boards again, then the mud', w7, e7, {
     floors: [...up7, bed(w7, e7)],
-    water: [{ kind: 'clear', x0: w7, x1: e7, y: SEA, bed: BED, fish: 6, mud: { from: 'right', at: m7 }, roots: roots7, petals: [...curve(w7 + 210, 2, 90, () => 60), ...curve(w7 + 480, 2, 90, () => 90), ...roots7.slice(5).map((q): [number, number] => [q.x0 - E.mud / 2, SEA - 126])] }],
+    water: [{ kind: 'clear', x0: w7, x1: e7, y: SEA, bed: BED, fish: 6, mud: { from: 'right', at: m7 }, roots: roots7, petals: [...curve(w7 + 210, 2, 90, () => 60), ...curve(w7 + 480, 2, 90, () => 90), ...roots7.slice(4).map((q): [number, number] => [q.x0 - E.mud / 2, SEA - 126])] }],
     says: [dot(m7 + 20, LINES_61.mud, { passX: m7 + 420 })], petals: [petal(b7[1] + 280, 200)],
   });
   // 8 THE CRUX. In by two roads; the flag; six stumps and two otters, turn about: one in the gap past 2, one past 5, and 5 is one of the boards
