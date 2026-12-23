@@ -73,4 +73,4 @@ The whole suite, the lock, castBots seeds 1 to 40, drawcheck, frame time against
 - **The early hard place**: one 150 px gap in the high root (Easy 96), an otter up through it. Whoever runs without reading loses a try there; the bots that read do not.
 - **The world ends 290 px under the water's top** (was 700): upright the gray is about a third of the picture. The pools are 250 deep (were 330). Still `ends-sooner-upright.webp`.
 - 6b's stumps 110 wide (were 106): one kid in 28 had been lifted there.
-- "Hold your thumb where you want to swim." is in. The dive line is 10 words (a move tip may have 8): OPEN, the lead's.
+- "Hold your thumb where you want to swim." is in. So is "Slide down to dive. Let go to float." (both were over the 8 words of a move tip).

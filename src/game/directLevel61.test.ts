@@ -32,7 +32,7 @@ const played = <T>(s: Setting, f: () => T): T => { setDifficulty(s); try { retur
 
 const WORDS = {
   bell: "That's a lunch bell. Why is that a lunch bell.", gray: "Can't see the bottom? Somebody's in it.", rings: "Rings first. Then otter. Rings first. I'm learning.",
-  swim: 'Hold your thumb where you want to swim.', dive: 'Slide down to dive. Let go and you float up.', good: "Oh. I'm good at this.", leap: 'Flick up to leap right out!',
+  swim: 'Hold your thumb where you want to swim.', dive: 'Slide down to dive. Let go to float.', good: "Oh. I'm good at this.", leap: 'Flick up to leap right out!',
   sat: "He's embarrassed. Don't look at him.", mud: "I could see the bottom. I can't see the bottom. Out! Out!", feet: "Still nine feet. They're just closer feet now.",
 } as const;
 
