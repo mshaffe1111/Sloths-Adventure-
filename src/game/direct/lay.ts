@@ -108,7 +108,7 @@ import { bellFaults, bellMoments, type BellRow } from '../lunchBell.ts'; // (ENG
 import { deedFaults } from '../teachLines.ts'; // (ENG-W6MUD)
 import { alongFaults, type LookAlongRow } from '../lookAlong.ts'; // [ENG-W6TIDE]
 import { BUCKET, bucketCount, bucketFaults, bucketY, WHEEL, wheelFaults, type BucketLaid, type BucketRow, type WheelLaid, type WheelRow } from '../wheels.ts'; // [ENG-W6TIDE]
-import { deckAt, FLOATS, rowOf, tideFaults, tideMomentNames, topMark, wheelTurned, type TideLaid, type TideRow } from '../tide.ts'; // [ENG-W6TIDE]
+import { deckAt, FLOATS, lowMark, rowOf, tideFaults, tideMomentNames, topMark, wheelTurned, type TideLaid, type TideRow } from '../tide.ts'; // [ENG-W6TIDE]
 // (ENG-W5D: the feast at bug size)
 import { W5_TEACH } from '../w5Kit.ts'; // (ENG-W5D: DirectLayout.known)
 import { CREAM, feastEmpty, feastFaults, layFeast, newFeastRow, type FeastBeat } from '../w5Feast.ts';
@@ -1717,8 +1717,9 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     const wood = platforms.find((p) => p.art === 'claw' && p.x === q.x0 && p.y === r.y - q.up && p.y + p.height === r.y + r.thick)!;
     q.up = treeUp(r, q, platforms); wood.y = r.y - q.up; wood.height = q.up + r.thick;
   }
-  const stiltRoots = layStilts(stiltRows, platforms, water, L.height);
-  for (const r of clawRoots) { if (r.grows) r.grown = clawGrown(r, stiltRoots, platforms); r.feet = clawFeet(r, platforms, water); if (r.trunk) r.stilts = clawStilts(r, platforms, water); }
+  const roots0 = water.flatMap((w, i) => { const t = tides.find((q) => q.water === i); return t ? [{ ...w, y: lowMark(t), tide: i }] : [w]; });
+  const stiltRoots = layStilts(stiltRows, platforms, roots0, L.height);
+  for (const r of clawRoots) { if (r.grows) r.grown = clawGrown(r, stiltRoots, platforms); r.feet = clawFeet(r, platforms, roots0); if (r.trunk) r.stilts = clawStilts(r, platforms, roots0); }
   { const bad = [...stiltFaults(stiltRoots), ...clawRootFaults(clawRoots, platforms, [
     ...L.beats.flatMap((b) => [
       ...(b.flags ?? []).map((q) => ({ what: 'a flag', x0: q.x, x1: q.x, y: q.floor })), ...(b.ferns ?? []).map((q) => ({ what: 'a fern', x0: q.x, x1: q.x, y: q.floor })),

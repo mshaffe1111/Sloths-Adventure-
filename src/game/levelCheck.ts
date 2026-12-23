@@ -9,7 +9,7 @@
  */
 import { mudDug } from './softMud.ts'; // (ENG-W6MUD)
 import { swimView } from './openWater.ts'; // (ENG-SWIM)
-import { clawLinks } from './clawReach.ts'; // (ENG-W6CLAW)
+import { clawLinks, lianaRoots } from './clawReach.ts'; // (ENG-W6CLAW)
 import { spireKindFaults } from './spire/spireKinds.ts';
 import { spireDoorFaults } from './spire/spireDoor.ts';
 import { netJoins, netsHeld, netTouches } from './net.ts';
@@ -1362,6 +1362,14 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
       link(vid(A), vid(B));
       chained.add(A).add(B);
       usedSwing.add(A.id).add(B.id);
+      swingEdges++;
+    }
+    // (ENG-W6CLAW: and a liana he lets go of for a marked root's underside, 6 frames of its swing or more)
+    if (stage.clawRoots?.length) for (const v of sized) if (v.vineType === 'swing_liana') for (const dir of [1, -1] as const) for (const [c, lines] of lianaRoots(v, dir, stage.clawRoots, plats, allowGlide)) {
+      if (lines < 6) continue;
+      link(vid(v), c);
+      chained.add(v);
+      usedSwing.add(v.id);
       swingEdges++;
     }
     for (const v of chained) {
