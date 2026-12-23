@@ -3,8 +3,8 @@
 // THE MINUTE: nothing can hurt. The ring in the wall WAKES when two things he did have come back (the lead, 6:20 PM). Then he knocks on it and steps away, a breath later the hand finishes it: it cracks, and the game is over.
 // That knock is not one of the three, and its wave only rolls him over. ROUND 1, DIRECT-65's order, so that each knock asks something new: 1. the slab saves him, and the wave takes it along. 2. he has to hop, and the hop
 // comes back. 3. the ring falls, no wave. Easy: two knocks, a slower wave. The hand's hop sends no small waves. Hit twice in the same place, the third time costs nothing.
-// The numbers are the engine's (DIRECT-65, toy 7-76); there the room is turned round, the ring on the left.
-const G1={breath:2,breathEasy:2.5,run:285,hop:640,up:1900,dn:2500,lo:20,hi:372,slab:[30,170,34],ring:318,near:46,beside:74,wave:{h:22,v:230,vEasy:190,from:350},hearts:5,safe:1.4,tum:.7,knocks:3,knocksEasy:2};
+// The numbers are the engine's (DIRECT-65, toy 7-76, 7b381c2af): the slab is 28 high, because there a fall of 30 or more counts as a hop. The shell turns the picture round, the ring on the left, as in the engine.
+const G1={breath:2,breathEasy:2.5,run:285,hop:640,up:1900,dn:2500,lo:20,hi:372,slab:[30,170,28],ring:318,near:46,beside:74,wave:{h:22,v:230,vEasy:190,from:350},hearts:5,safe:1.4,tum:.7,knocks:3,knocksEasy:2};
 const RULE1=(()=>{
   const breathOf=s=>s.easy?G1.breathEasy:G1.breath,need=s=>s.easy?G1.knocksEasy:G1.knocks;
   const make=easy=>({easy,t:0,x:196,y:0,vy:0,air:false,f:1,go:0,punch:0,tum:0,kick:0,safe:0,play:true,crack:0,slab:true,hearts:G1.hearts,lost:0,rolls:0,copied:0,awake:false,where:[],again:0,todo:[],waves:[],log:[{t:0,x:196,f:1}],ev:[],woke:false,won:0});

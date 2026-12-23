@@ -5,6 +5,3 @@ Easy   sure      done 300/300 minute over at 9.5 all 19.6 s hearts lost 0.00 rol
 Easy   ordinary  done 300/300 minute over at 9.9 all 20.0 s hearts lost 0.00 rolled over 1.34 from the start again 0.00
 Easy   child     done 300/300 minute over at 9.9 all 20.0 s hearts lost 0.00 rolled over 1.27 from the start again 0.00
 1000 that try anything, 60 s: hurt in the minute 0 ; a deed that came back early or late 0 ; done 0
-does nothing: rolled 0 lost 0 game over false
-stands at the ring and punches: done false game over false rolled 29
-only walks: rolled 0 lost 0
