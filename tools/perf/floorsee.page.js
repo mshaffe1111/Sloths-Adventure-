@@ -432,10 +432,12 @@
   const sheet = (q) => evenest(q.X0, q.X1, Math.min(q.ya, q.yb) - 30, Math.max(q.ya, q.yb) + 150, q.on);
   /** ...and from every floor he stands on, anywhere under his feet in the picture (5-6's stair, x 9,133: the field lies over a bridged drop, 200 px below him) */
   function lookDown(s) {
-    const g = e(), v = g.camera;
-    frame(s); hidden = true; g.gameTime = 100;
-    return bare(() => evenest(v.x, v.x + v.viewportWidth, s.y - 10, v.y + v.viewportHeight, g.platforms.filter((p) => !gone(p)).map((p) => ({ x0: p.x - 6, x1: p.x + p.width + 6, y0: p.y - 14, y1: p.y + p.height + 20 }))));
+    const g = e(), v = g.camera, on = g.platforms.filter((p) => !gone(p)).map((p) => ({ x0: p.x - 6, x1: p.x + p.width + 6, y0: p.y - 14, y1: p.y + p.height + 20 }));
+    // (both ways he may face: the view leads the way he looks, and one way showed a field the other did not)
+    return [1, -1].map((facing) => { downAs(s, facing); const w = bare(() => evenest(v.x, v.x + v.viewportWidth, s.y - 10, v.y + v.viewportHeight, on)); return w && { ...w, facing }; }).filter(Boolean).sort((a, b) => a.even - b.even)[0] ?? null;
   }
+  function downAs(s, facing) { const g = e(); g.player.facing = facing; frame(s); hidden = true; g.gameTime = 100; }
+  function stillDown(s, facing) { downAs(s, facing); hidden = false; settle(5); return e().canvas.toDataURL('image/jpeg', 0.88); }
 
   /** the pickups and the words laid by: nothing in the gap but what is painted there */
   function bare(draw) { const g = e(), keep = [g.collectibles, g.floatingTexts]; g.collectibles = []; g.floatingTexts = []; try { settle(4); return draw(); } finally { [g.collectibles, g.floatingTexts] = keep; } }
@@ -488,5 +490,5 @@
   }
   function stillFalse(q, at) { over(q, at); settle(5); const g = e(); return { u: g.canvas.toDataURL('image/jpeg', 0.88), b: boxOf({ x0: q.x0, x1: q.x1, y: Math.min(q.ya, q.yb) }) }; }
 
-  window.__floorsee = { lookDown, held, gaps, lookFalse, stillFalse, list, plant, blind, back, steady, wait, look, frame, still(s) { const p = e().player; frame(s); settle(5); const u = e().canvas.toDataURL('image/jpeg', 0.85); void p; return { u, b: boxOf(s), W: e().canvas.width, H: e().canvas.height }; } };
+  window.__floorsee = { lookDown, stillDown, held, gaps, lookFalse, stillFalse, list, plant, blind, back, steady, wait, look, frame, still(s) { const p = e().player; frame(s); settle(5); const u = e().canvas.toDataURL('image/jpeg', 0.85); void p; return { u, b: boxOf(s), W: e().canvas.width, H: e().canvas.height }; } };
 })();
