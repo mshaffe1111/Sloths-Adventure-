@@ -21,7 +21,7 @@ Pictures: `round3-lamps-on-pillars.webp`, `round3-sitter-crossing.webp`, `round3
 | Both long runs, both settings, after one and two put-backs | home every time | the last head |
 | The long runs by the clock, first try | home 0.4 s late, caught 0.8 s late | the last head |
 | Tests that touch finds, story, badges, words, saves (23 files) | green | 4a125b13c |
-| All five lines come up, 8 of 8; the joke read whole, 8 of 8 | yes | a4cb19588 |
+| All five lines come up, 8 of 8; the joke, "Hop over!" and "I can't look" read whole, 8 of 8 | yes. "He thinks we are lunch." is up only 1.5 s: longer is proposed to the lead. "Be STILL!" goes once he is still | the last head |
 
 `gen2/dark.test.ts` ran out of my own 15 minutes, neither green nor red. It plays rolled levels only, never 6-5.
 
