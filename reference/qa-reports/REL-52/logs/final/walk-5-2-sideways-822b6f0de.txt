@@ -1,8 +1,0 @@
-# 11:12:07 PM load 5.07 7.69 7.86
-live 5-2 sideways {"frames":2476,"W":24899,"H":1600,"tall":false,"canvas":[1688,780]}
-new 5-2 sideways {"frames":2476,"W":24899,"H":1600,"tall":false,"canvas":[1688,780]}
-new43 4-3 sideways {"frames":2106,"W":21000,"H":2000,"tall":false,"canvas":[1688,780]}
-sideways live 5-2 x1: middle 25.1 p95 44 worst 132.7 ms (2476 frames, every one drawn at 1688x780@q0) | over 33.4: 364 | over 50: 77 | over 85: 3 at x4679,y1040 101.2; x4935,y1040 132.7; x17551,y1040 85.5 | to live: 1.000x middle, 1.000x p95
-sideways new 5-2 x1: middle 21.8 p95 34.9 worst 97.4 ms (2476 frames, every one drawn at 1688x780@q0) | over 33.4: 164 | over 50: 10 | over 85: 1 at x1753,y1150 97.4 | to live: 0.869x middle, 0.793x p95
-sideways new43 4-3 x1: middle 22.3 p95 34 worst 91.9 ms (2106 frames, every one drawn at 1688x780@q0) | over 33.4: 116 | over 50: 14 | over 85: 3 at x1720,y1500 89.7; x13738,y820 91.9; x19732,y820 86.9 | to live: 0.888x middle, 0.773x p95
-EXIT 0

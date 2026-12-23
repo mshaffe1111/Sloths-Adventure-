@@ -26,7 +26,7 @@
 - **In every world** the ground just off the screen is painted a little at a time as he runs, and a stage's first earth is painted under its title card.
 
 ## Known, and left for later
-**Frame times**, live 0.10.19 > this candidate, whole walks at his run, full picture size, each game in its own browser, taken in turns (REL-51's readings, `e3d276853`'s pairwalk; one walk
+**Frame times**, live 0.10.19 > this candidate, whole walks at his run, full picture size, each game in its own browser, taken in turns (REL-51's readings, 5-3 this lane's, both with `e3d276853`'s pairwalk; one walk
 each). A software renderer, not a phone; 4-3 read four times moved by a tenth either way, so a tenth is the machine. Our bar is 1.2 times 4-3's middle frame. (The first figures were
 read with all the games in one shared browser, which made long frames of its own; they were thrown away and replaced by these.)
 
@@ -36,7 +36,8 @@ read with all the games in one shared browser, which made long frames of its own
 | 5-1 sideways | 28.8 > 23.6 | 52.6 > 36.6 | 19.2% > 7.5% | 5.4% > 0.4% | 31 > 0 | 0.98 / 1.03 |
 | 5-2 upright | 23.6 > 18.9 | 43.7 > 31.7 | 12.5% > 3.2% | 3.4% > 0.1% | 5 > 0 | 1.02 / 0.98 |
 | 5-2 sideways | 25.6 > 21.8 | 42.7 > 34.2 | 12.7% > 5.6% | 3.0% > 0.4% | 4 > 0 | 0.94 / 0.99 |
-| 5-3 | to come | | | | | |
+| 5-3 upright | 24.5 > 21.6 | 38.7 > 34.0 | 18.4% > 5.6% | 0.6% > 0.3% | 0 > 0 | 1.00 / 0.89 |
+| 5-3 sideways | 27.4 > 24.1 | 42.2 > 36.7 | 28.1% > 10.7% | 1.3% > 0.5% | 0 > 0 | 0.95 / 0.88 |
 | 5-4 upright | 27.7 > 28.2 | 53.7 > 42.5 | 23.6% > 21.7% | 6.3% > 1.7% | 20 > 2 | **1.42** / 1.15 |
 | 5-4 sideways | 28.5 > 26.3 | 48.3 > 39.6 | 20.1% > 14.5% | 4.5% > 1.1% | 13 > 0 | 1.05 / 1.01 |
 | 4-9 upright | 16.8 > 24.9 | 28.5 > 38.8 | 1.5% > 11.9% | 0.0% > 0.7% | 0 > 0 | 1.19 / 1.01 |
@@ -46,6 +47,7 @@ read with all the games in one shared browser, which made long frames of its own
 - **4-9 is slower than 0.10.19's**, 1.48 times upright and 1.16 sideways: the tower has far more on it. Upright it stands just under the bar.
 - **4-9's far cloud:** nothing is drawn under its solid part any more; 12 of 241 million pixels differ, by 1 of 255, inside the cloud: no difference a person can see. (REPORTED by ENG-SPIREFOOT, accepted by the lead.)
 - **On 5-1 and 5-4 the older test player in this release gives up at two spots; the newer one, run on the same version, finishes 20 of 20.** (The lead, on `4f2bc1710`, Normal, a kid and an adult, seeds 1 to 5: the older one 4 of 10 and 3 of 10 home, stopping at x 2,340 and x 2,415, the two spots 0.10.19's PR named. The newer one comes with the next release.)
+- **The test page stands at 440 files, the most its tool allows:** one more picture file and it will not build. Packing comes before the next levels.
 - **What 5-4 holds in memory**, at full quality, upright: canvases at most 217 MB (0.10.19: 189), decoded pictures at most 404 MB (0.10.19: 431), both together at most 621 MB (619).
   Our own rule asks for under about 300 MB of decoded pictures a stage: over it on 0.10.19 and here. The count takes every picture the page still holds, so it is a ceiling.
 
@@ -62,10 +64,14 @@ read with all the games in one shared browser, which made long frames of its own
 | Check | Counts | Result |
 |---|---|---|
 | CI candidate 51244576384 on `4f2bc1710` | 31 of 31 jobs (11:11 PM to 12:00 AM ET): test shards 1305 / 1265 / 1315 / 1303 / 1186 / 1175 = **7,549**, "# fail 0" each, 1 todo (R-165.312, as always). By name against 0.10.19's run 51176614275: **+63 / -10**; eight of the ten rewritten in their own files for the new pictures, two gone with 5-3's old hung far things. Gates: chunkcheck, knowncheck, generalitycheck, coveragecheck, roadmapcheck, timecheck, greencheck, clipcheck "PASS (83 known)", kbdcheck, drawcheck, paintcheck 0-2, slotcheck, rolled 1-10, every seed list | **completed success** |
-| the layout lock against 0.10.19, 3,264 builds, on `81731f7e2` | "99 of 102 stages unchanged": 4-9, 5-4, and 5-3 for its cookies' drawing mark | as ruled |
+| the layout lock against 0.10.19, 3,264 builds, on the candidate | "99/102 unchanged": 4-9, 5-4, and 5-3 for its cookies' drawing mark | as ruled |
 | 461 test files that use a changed file, each alone, on `b55860112` | 459 green, 0 red, 2 past an 8-minute limit: gen2/game then 12 of 12 alone (709 s), gen2/darkBots 42 of 42 on CI (1,853 s) | green |
 | 55 test files of 4-9, World 5, the flag and the light, on the candidate | 55 green | EXIT 0 |
 | an unlit flag's glow, every world | 11 of 11; red on World 5 without the cure | EXIT 0 |
+| drawcheck 5-1, 5-2, 5-3, 5-4, 4-9, 4-3, 1-1, upright and sideways | PASS each | EXIT 0 |
+| buildcheck | 1-1: p95 126 ms Normal, 93 Easy, budget 150. **Not run on 4-9 and 5-1 to 5-4**: it builds from a proven seed list and hand-made levels have none. A small timer asked the same of them (30 builds a setting, CPU x4): p95 4 to 22 ms, the slowest build 56 ms | PASS |
+| store build, with the lock file's packages | "Store build check passed: dist has no tracking, ads, collector, service worker or outside addresses." | EXIT 0 |
+| test page, with the lock file's packages (built, not published) | 440 files, the most its tool allows | EXIT 0 |
 | floorsee (by hand) | 5-1 to 5-4: 0 red; 4-9: 18 places, below | ruled |
 
 floorsee, a new tool not yet in CI, is RED on 4-9 at 18 places: 17 pillar tops that share a line with the ledge they carry, and her own ledge, whose cause is likely
@@ -77,7 +83,7 @@ places to look at (0.53 to 0.58 of the top changes); the lowest upright and the 
 |---|---|---|
 | 1 | Nothing tappable or readable under the insets | clipcheck (CI): every menu and pop-up, both shapes; no menu or screen changed |
 | 2 | Back does something sensible on a new screen | no new screen: `src/components` and `App.tsx` are untouched |
-| 3, 4 | Nothing sent off the phone, nothing loaded from the web | no new address, fetch or wake line in the diff |
+| 3, 4 | Nothing sent off the phone, nothing loaded from the web | the store build's check; no new address, fetch or wake line in the diff |
 | 5 | Sound stops in the background | no sound or music line changed |
 | 6 | Leaving, coming back and rotating keep the place | nothing a save holds was changed |
 | 7 | No dead ends | the lead took each level start to finish on the built page of `4f2bc1710` at phone size, both ways up, with a recorded play, and opened every sheet of pictures (REPORTED): every door reached, 0 lives lost. 4-9 194.1 s, 0 hearts; 5-1 176.1 s, 0; 5-2 135.3 s, 1; 5-3 144.8 s, 2; 5-4 207.4 s, 2 |

@@ -1,8 +1,0 @@
-# 11:12:07 PM load 5.07 7.69 7.86
-live 5-2 upright {"frames":2476,"W":24899,"H":1600,"tall":false,"canvas":[780,1688]}
-new 5-2 upright {"frames":2476,"W":24899,"H":1600,"tall":false,"canvas":[780,1688]}
-new43 4-3 upright {"frames":2106,"W":21000,"H":2000,"tall":false,"canvas":[780,1688]}
-upright live 5-2 x1: middle 22.3 p95 42.7 worst 107.3 ms (2476 frames, every one drawn at 780x1688@q0) | over 33.4: 273 | over 50: 78 | over 85: 6 at x2152,y1105 107.3; x4565,y1040 88; x5078,y1040 106.2; x6351,y980 91.9; x15015,y970 96.2; x22225,y866 101.3 | to live: 1.000x middle, 1.000x p95
-upright new 5-2 x1: middle 18.8 p95 31.9 worst 88.1 ms (2476 frames, every one drawn at 780x1688@q0) | over 33.4: 93 | over 50: 6 | over 85: 1 at x2152,y1105 88.1 | to live: 0.843x middle, 0.747x p95
-upright new43 4-3 x1: middle 17.5 p95 31 worst 107.1 ms (2106 frames, every one drawn at 780x1688@q0) | over 33.4: 58 | over 50: 10 | over 85: 5 at x770,y1500 91.2; x780,y1500 89.6; x2119,y1500 95.6; x13757,y820 88.1; x19200,y820 107.1 | to live: 0.785x middle, 0.726x p95
-EXIT 0
