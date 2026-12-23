@@ -13,7 +13,11 @@ Branch `t-eng-w6tide`. **STATE (Wed 12-23, 2:45 PM ET): built, in World 6's base
 5. **6-74 is short of seeds 11 (one run of nine) and 12;** the six orders of its wheels were run on seed 1 only (24 of 24 clean).
 6. **The hand reads Normal only**, not Easy. It does not read the raft in the tank, the vine, or a slow swimmer in front of the gray.
 7. **6-8:** the bots reach the door, with one rescue each in the climb itself (x 738, x 994), in their own route-finder's stretch.
-8. `look-along-*.webp` are old pictures: the look is now 2.6 s, they show the first length.
+8. **6-7, from DIRECT-56 (2:44 PM), all six orders come home there; read by me, not worked on.** Their quick cures: `DIRECT-56/w67/scratch-tools.patch` at 250b24514.
+   Picture: in a wheel's look a flat gray block with a hard side under the part of the pool that is clear (still 11); sand on a bank's steps still cut square (01, 03, 14, 16), though I cured that on 6-74.
+   Bots: a leg with a dive and a free swing is laid through a wall (`tideWay.ts`); `swimPad` sleeps in a channel in the air; `hopPad` repeats a hop between two level floors 22 px apart;
+   `wadePad` walks against a turned wheel's post.
+9. `look-along-*.webp` are old pictures: the look is now 2.6 s, they show the first length.
 
 ## What it is
 | Part | Where |
