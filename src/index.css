@@ -1661,12 +1661,12 @@
 .st-platbtn { width: 100%; text-align: left; font: inherit; color: inherit; cursor: pointer; }
 .st-big { display: grid; place-items: center; padding: 6px 0 2px; animation: st-pop .45s cubic-bezier(.2, 1.4, .4, 1) both; }
 @keyframes st-pop { from { transform: scale(.4) rotate(-12deg); opacity: 0; } to { transform: none; opacity: 1; } }
-.st-tier { display: inline-block; margin-top: 4px; padding: 3px 12px; border-radius: 999px; font: 800 12px var(--font-ui); letter-spacing: .08em; text-transform: uppercase; color: #fff8e0; background: #8a5a14; }
+.st-tier { align-self: center; display: inline-block; margin-top: 4px; padding: 3px 12px; border-radius: 999px; font: 800 12px var(--font-ui); letter-spacing: .08em; text-transform: uppercase; color: #fff8e0; background: #8a5a14; }
 .st-tier-bronze { background: #9a5a2a; } .st-tier-silver { background: #6f7f8c; } .st-tier-gold { background: #b07d10; } .st-tier-platinum { background: #3f8f84; }
 .st-desc { margin: 4px 6px 8px; font-family: var(--font-read); font-size: 16.5px; line-height: 1.4; color: #3a2510; }
 .st-pg { width: auto; margin: 0 10px 8px; }
 .st-pg span { color: #7a5a34; }
-.st-state { display: inline-flex; align-items: center; gap: 6px; font: 700 14px var(--font-ui); color: #7a5a34; }
+.st-state { align-self: center; display: inline-flex; align-items: center; gap: 6px; font: 700 14px var(--font-ui); color: #7a5a34; }
 .st-state.got { color: #2f7a3a; }
 /* creature cards: tap for the story */
 .tr-card.sc-tap { cursor: pointer; }
