@@ -48,6 +48,7 @@ Ten chairs and the eleventh. The ten friends. The breath, 2.0. The right one sti
 | ENG-W6LIGHTS | the hop from that chair to the top one, flown for all five columns (120 orders) | I fly it myself before I choose the gap |
 | ENG-W6LIGHTS | their bot with a carving in its run (7:30) | no count, only a script |
 | REL-52 | the base, and which water costs a heart in World 7 | |
+| nobody named | the giants' shins going by behind the terrace (SCOUT-W7 lists them as missing, small) | beat 4 is only a look over the water |
 | later, small | a lone chair stays in once its animal has gone home | nobody can walk back to see it |
 
 ## For you
