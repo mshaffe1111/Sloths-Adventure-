@@ -55,7 +55,7 @@ export function lunchToyLayout(setting: Setting): DirectLayout {
 }
 
 export const queueRow = (setting: Setting) => {
-  const g = setting === 'easy' ? 78 : 88, s0 = 740, w = 150, roots = Array.from({ length: 3 }, (_, i) => ({ x0: s0 + g + i * (w + g), x1: s0 + (i + 1) * (w + g), up: 34 })), s1 = s0 + 3 * (w + g) + g;
+  const g = setting === 'easy' ? 60 : 66, s0 = 740, w = 150, roots = Array.from({ length: 3 }, (_, i) => ({ x0: s0 + g + i * (w + g), x1: s0 + (i + 1) * (w + g), up: 34 })), s1 = s0 + 3 * (w + g) + g;
   const dock = s1 + 640, pitch = 140, n = 7, q = { x0: dock, x1: dock + n * pitch, pitch, floor: LAND + 22 };
   return { g, s0, s1, roots, sit: { from: s0 + g + w + g / 2, stump: (roots[1].x0 + roots[1].x1) / 2 + 14 }, dock, q, basket: dock - 120, x0: dock - 10, x1: q.x1 + 420, breaks: q.x1 + 230, width: q.x1 + 1300 };
 };
