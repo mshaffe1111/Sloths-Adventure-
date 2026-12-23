@@ -1,7 +1,7 @@
 # ENG-W6MUD: soft mud, Dot's place, the jackfruit, and what grew out of them (World 6)
 
-**State (4:10 PM):** the first half (mud, Dot, jackfruit, light) is in World 6's base. The second half, below, is done; its last five commits (7c91b5370, 80aa15aeb, c14df0c22, af6a181c9, 533797803) are with ENG-W6A for the 6 PM base.
-**Next step:** read the wide run's last 52 files (`logs/wide.txt`); ART-W6's pictures go in by name.
+**State (5:09 PM):** the first half (mud, Dot, jackfruit, light) is in World 6's base; so is the second half up to 3a457d389 (ENG-W6A: f674a7d5d). 57e97c2b3 (6-7 in fallEnds and flowerReach) is with ENG-W6A for the join of all nine.
+**Next step:** nothing in work. ART-W6's pictures go in by name; Matt's ear on World 7's breath.
 **The second half, newest first:** how waiting counts in the pace test · the bubbles over a floor that is none (`gray-shallows-6-1.jpg`) · the V's mud bank (`mud-bank-6-2.jpg`) · one gray clay for all of World 6's mud (`mud-one-look.jpg`) · World 7's breath (`src/audio/stoneBreath.ts`, in the face-stone toy; nobody has heard it yet) · the court's wall for 7-3 (`COURT-WALL.md`; its last rule went into ENG-W6LIGHTS's chairs as a patch, `handover/`) · the pace test: a hand-made level asks no less than a rolled one (`handMadePace.test.ts`, `tools/inspect/wayPace.ts`) · the tide walked twice (`src/game/tideCheck.ts`) and the rolled lists (`ROLLED-TO-HAND.md`).
 **The branch:** t-eng-w6mud holds World 7 from dc8f7f8af on. World 6 takes single commits from it, never a merge.
 **For a level builder:** `LEVEL-BUILDER.md`, beside this file. Toys: 6-90 (`#fixture=softmud`), 6-91 (`#fixture=dotplace`).
@@ -77,6 +77,10 @@ All in one lookup, `mudPic` in `mudArt.ts` (MUD_FRAMES), but the jackfruit (JACK
 | Gray with a floor close under it (6-1's turning pool): slow bubbles in every gap over it, before he steps in (picture: gray-shallows-6-1.jpg) | 4 tests; seen on the page in both shapes. Of the hand-made 6-1 to 6-5 and 6-8, only that pool has them. His ankles are ENG-W6A's (3e7f62785) | af6a181c9 |
 | The V's mud bank (picture: mud-bank-6-2.jpg) | one solid gray heap before the roots' legs; its test is red on the old paint; seen upright at all four places in 6-2, sideways at two | 7c91b5370 |
 | The pace tool's waiting, as the lead ruled (3:57 PM): he stands still while something on the clock shows itself in his picture, 4 s at the most between two deeds. Asked of every piece by what it tells Dot (guideDangers). It cannot see a piece that tells Dot nothing: a back about to sink, a tide or a wheel on its way, creaking boards, a light about to go | Six levels read both ways on the same runs (logs/pace-six-levels.txt): only 6-1 Normal changed colour, 25% idle to 17%. 6-5 is red before and after: its bot is lifted out once | 533797803 |
+| fallEnds on a level whose gray follows him (6-8), whose gray a tide owns from the start (6-7), and past a root he catches | whole on 6-1 to 6-5, 6-7, 6-8, 6-9, both settings, each planted fault caught; six older levels green | 57e97c2b3 |
+| flowerReach where no earth is thick enough, over the animals' backs, and with no petal at all | every level with mud or a tide goes red with a petal in a rock; all levels green but two petals of 6-3 on each setting, too close under a bough: Matt's rule of 10-23, DIRECT-63's to move | 57e97c2b3 |
+| stageQuality on a level that comes home (6-4) | played by the bots, 160 and 151 s, not read by the model as 7 s; 25 of 25 | 3a457d389 |
+| The wide run, 883 test files (logs/wide.txt) | 878 green. w5Tempt was red and is cured; validate and world1 have the same nine reds on main, known by name in the workflows; libstage and registrycheck were cut off at 25 minutes, no result | three trees, named there |
 | "Nothing past the shrine", for a level that comes home (6-4, DIRECT-64's find) | asked against the engine's own walls; green with 6-4 laid by hand | c14df0c22 |
 
 ## Found, not mine
@@ -101,6 +105,8 @@ All in one lookup, `mudPic` in `mudArt.ts` (MUD_FRAMES), but the jackfruit (JACK
 - 7c91b5370 was pushed before its tests had run: I gave my own script a pattern that matched no test. They ran after it, 185 green, before anybody had the hash.
 - **Look in World 6's base before a wish that came from a level.** ENG-W6A had built half of the bubbles for DIRECT-61 while I built the same half.
 - A long run in the background has a time limit. Mine was cut off at two hours and I had said it was running. Look at the run before you say so.
+- A test that imports the bots brings a page with it, and with a page the level list builds other stages: stageQuality went 8 red. Play the level in a process of its own.
+- **The cure for a crash on one level must itself be run on every level.** My new plant in flowerReach crashed on 6-7, which has no petals, just as the old one had on 6-8, which has no earth.
 
 ## Hours
 Start 10:04 AM, this page 12:49 PM. Work for this lane alone; no Hugging Face job, no money spent.

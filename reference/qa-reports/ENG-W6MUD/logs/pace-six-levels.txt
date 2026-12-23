@@ -28,3 +28,8 @@ head 63 0e97a1bed0
 head 64 1529479764
 head 65 d96a13ba62
 head 68 2fb790a697
+6-7 normal s1 OLD | shrine 121 s | idle 13.4 s = 11% | longest 3.1@10470 3@5152 2.8@4154 2.4@11495 | whole
+6-7 normal s1 NEW | shrine 121 s | idle 13.4 s = 11% | longest 3.1@10470 3@5152 2.8@4154 2.4@11495 | whole
+6-7 easy s1 OLD | shrine 129 s | idle 6.6 s = 5% | longest 3.4@5152 3.2@10495 2.5@12175 2.3@1318 | whole
+6-7 easy s1 NEW | shrine 129 s | idle 6.6 s = 5% | longest 3.4@5152 3.2@10495 2.5@12175 2.3@1318 | whole
+head 67 385789b73
