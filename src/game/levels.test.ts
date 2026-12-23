@@ -1,6 +1,9 @@
+import './headlessDom.ts'; // (a page: the stages asked are the ones played, 4-D and 5-M among them)
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { generateAllLevels } from './worldsData.ts';
+import { DOT_STAGE_ID, MEECA_STAGE_ID } from './extraStages.ts';
+import { LANTERN_STAGE_ID } from './w8Lantern.ts';
 import { buildStage, generateStage, setLayoutVariant } from './stageGenerator.ts';
 import { validateAsJudged, validateStage } from './levelCheck.ts';
 import { LEVEL_ATTEMPTS } from './levelSeeds.ts';
@@ -11,9 +14,14 @@ import type { GeneratedStage } from './stageGenerator.ts';
 import type { RealPlay } from './realPlay.ts';
 
 const levels = generateAllLevels();
+/** the three held to a bar of their own, on their own rolls, in their own test: Dot's flight has no floor (dotFlightStage.test.ts), Meeca's walk ends at a tree
+ *  (meecaStage.test.ts), and on 8-4's lantern run the light is the jar he carries and a fall puts him back at his last flower, never a flag (lantern.test.ts) */
+const own = (l: { id: string }): boolean => l.id === DOT_STAGE_ID || l.id === MEECA_STAGE_ID || l.id === LANTERN_STAGE_ID;
+const walked = levels.filter((l) => !own(l));
 
 test('every shipped level passes the reachability validator', () => {
-  for (const l of levels) {
+  assert.equal(levels.length - walked.length, 3, 'only those three are asked elsewhere');
+  for (const l of walked) {
     const stage = generateStage(l);
     // (as the game judges it: 1-1 on its flown arcs, levelCheck.ts validateAsJudged; changed, INT-1-1: the re-lay's 253-256 px double test)
     const res = validateAsJudged(stage);
@@ -23,7 +31,7 @@ test('every shipped level passes the reachability validator', () => {
 
 test('the seed table is complete and not stale', () => {
   // (the new generator's stages ship their own curated rolls, gen2/seeds.ts: the old table has no entry for them)
-  for (const l of levels) {
+  for (const l of walked) {
     if (isGen2Stage(l)) assert.equal(LEVEL_ATTEMPTS[l.id], undefined, `${l.id} is built by gen2: no old seed`);
     else assert.notEqual(LEVEL_ATTEMPTS[l.id], undefined, `missing seed for ${l.id}`);
   }
@@ -38,7 +46,8 @@ test('generation is deterministic', () => {
 });
 
 test('stages are long and grow by world (about two and a quarter minutes in World 1 to about four in World 10)', () => {
-  const ord = levels.filter((l) => l.objectiveType !== 'boss_lair' && l.objectiveType !== 'ascent');
+  // (as PLAYED they are held to seconds, and none past five minutes, by stageQuality.test.ts; 5-M's length is meecaStage.test.ts's)
+  const ord = walked.filter((l) => l.objectiveType !== 'boss_lair' && l.objectiveType !== 'ascent');
   assert.ok(Math.min(...ord.map((l) => l.levelWidth)) >= 6000, 'no ordinary stage can be cranked through in half a minute');
   assert.ok(Math.max(...ord.map((l) => l.levelWidth)) <= 30000, 'and none outgrows the cap');
   const avg = (w: number) => { const xs = ord.filter((l) => l.worldIndex === w).map((l) => l.levelWidth); return xs.reduce((a, b) => a + b, 0) / xs.length; };
@@ -99,7 +108,7 @@ test('flagGaps: a loop is walked in its met order from the spawn (a 2400 gap in 
 });
 
 test('every level has a flag every ~1500px (never more than 2300 apart) and a lives-safe spawn', () => {
-  for (const l of levels) {
+  for (const l of walked) {
     if (l.objectiveType === 'boss_lair' || l.objectiveType === 'ascent') continue;
     const s = generateStage(l);
     const cps = s.checkpoints ?? [];
@@ -204,7 +213,7 @@ test('validator rejects an exit hanging in mid air', () => {
 
 test('random layout variants are always beatable, and the same variant gives the same layout', () => {
   setLayoutVariant(null);
-  const sample = levels.filter((l) => l.objectiveType !== 'boss_lair' && !l.secret);
+  const sample = walked.filter((l) => l.objectiveType !== 'boss_lair' && !l.secret);
   for (const variant of [1, 2, 777, 424242]) {
     setLayoutVariant(variant);
     for (const l of sample.filter((_, i) => i % 3 === variant % 3)) {

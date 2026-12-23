@@ -109,3 +109,8 @@ wrappedChair2 and the w5-sway sheet. The cake record in the save, the badge ids 
 - w5Lips, a flick's lean wins over the step he faces (the fault it was made for): 3 red, `seed 1: the 55 px lip at 240 (moss_stone), lean -1, 0 px off: landed at 1200`, and on 7-1 `the 38 px lip at 33608 (moss_stone), lean -1, 8 px off: landed at 490`.
 - w5Lips, "past the top" counts only for a top under 60 px wide. Planted, a flick that throws him 260 px on: 408 lines red with that limit, none without it.
 - hurtFloor on 7-9, the floor's fall never priced: 6 red, first `hurt, Normal, the real engine with the real heartFall and loseLife: 3 falls are 3 hearts`.
+
+## 7. Five of the seven, rewritten (12-23): levels, skills, zones, recipes, ascentFair
+Each now runs with a page, so it asks the stages that are PLAYED. No number moved. What no longer fits a rule is asked in its own test, by name in the file: 4-D (dotFlightStage), 5-M (meecaStage) and
+8-4's lantern run (lantern: its light is the jar he carries, a fall puts him back at his last flower). recipes asks only the stages the generator builds. ascentFair: 7-4 is laid by hand, no climb, so it is asked for its way through and not for a climb's strip.
+stageQuality's one-species sample, which must learn to judge laid levels, is still to do. **safeStart is left as it was**, without a page: 8-4 dark from the first step is for World 8's rebuild (the lead).

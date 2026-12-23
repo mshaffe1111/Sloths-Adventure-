@@ -1,7 +1,10 @@
+import './headlessDom.ts'; // (a page: the stages asked are the ones played, 4-D and 5-M among them)
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { generateAllLevels } from './worldsData.ts';
+import { DOT_STAGE_ID, MEECA_STAGE_ID } from './extraStages.ts';
+import { LANTERN_STAGE_ID } from './w8Lantern.ts';
 import { generateStage, listedRoll } from './stageGenerator.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
 import { W5_ROWS, w5Faults } from './w5OwnRowsHarness.ts';
@@ -13,7 +16,10 @@ import {
   tideRecipes, ruinRecipes, darkRecipes, webRecipes, crumbleTime, isStatic, WEB_SPEED, TIDE_SPEED, CRUMBLE_RUN_MAX, type Zone,
 } from './zones.ts';
 
-const levels = generateAllLevels();
+/** the three held to a bar of their own, on their own rolls, in their own test: Dot's flight has no floor (dotFlightStage.test.ts), Meeca's walk ends at a tree
+ *  (meecaStage.test.ts), and on 8-4's lantern run the light is the jar he carries and a fall puts him back at his last flower, never a flag (lantern.test.ts) */
+const own = (l: { id: string }): boolean => l.id === DOT_STAGE_ID || l.id === MEECA_STAGE_ID || l.id === LANTERN_STAGE_ID;
+const levels = generateAllLevels().filter((l) => !own(l) || l.id === LANTERN_STAGE_ID);
 const mk = (over: Partial<Zone> = {}): Zone => ({
   kind: 'wind', x0: 1000, x1: 1400, top: 300, bottom: 600, baseY: 560, dir: 1, period: 6, warn: 1, active: 2, offset: 0, force: 120, ...over,
 });
@@ -214,7 +220,7 @@ test('every ordinary World 3 to 10 stage has its zones, and Worlds 1 and 2 have 
 
 test('every zone stage passes the validator (waitable, jumpable, nothing hostile inside)', () => {
   for (const l of levels) {
-    if (l.worldIndex < 3) continue;
+    if (l.worldIndex < 3 || own(l)) continue;
     const s = generateStage(l);
     const r = validateStage(s);
     assert.ok(r.ok, `${l.id}: ${r.errors.slice(0, 3).join('; ')}`);
