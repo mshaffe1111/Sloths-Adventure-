@@ -351,33 +351,32 @@ export class Brush {
   }
 }
 
-/** a blot: where he came down hard, or was put back from. Baked once, three shapes */
-const BLOT = 150;
-const blotPics: Array<HTMLCanvasElement | null> = [];
+/** a blot, of the colour on his brush there: where he came down hard, or was put back from. Three shapes, each made once */
+const blotShapes: Path2D[] = [];
 export function warmBlots(): void {
-  if (blotPics.length) return;
+  if (blotShapes.length || typeof Path2D === 'undefined') return;
   for (let k = 0; k < 3; k++) {
-    const c = canvas(BLOT * DENSE, BLOT * DENSE), g = c?.getContext('2d');
-    blotPics.push(c);
-    if (!g) continue;
-    g.scale(DENSE, DENSE);
-    g.fillStyle = INK.ink;
-    const m = BLOT / 2;
-    g.beginPath();
+    const p = new Path2D();
     for (let i = 0; i <= 40; i++) {
-      const a = (i / 40) * Math.PI * 2, r = 25 + 5 * Math.sin(a * 3 + k) + 4 * Math.sin(a * 7 + k * 2) + (rnd((i % 40) + k * 50) > 0.8 ? 9 : 0);
-      if (i) g.lineTo(m + Math.cos(a) * r * 1.25, m + Math.sin(a) * r * 0.8); else g.moveTo(m + Math.cos(a) * r * 1.25, m + Math.sin(a) * r * 0.8);
+      const a = (i / 40) * Math.PI * 2, r = 25 + 5 * Math.sin(a * 3 + k) + 4 * Math.sin(a * 7 + k * 2) + (rnd((i % 40) + k * 50) > 0.8 ? 9 : 0), x = Math.cos(a) * r * 1.25, y = Math.sin(a) * r * 0.8;
+      if (i) p.lineTo(x, y); else p.moveTo(x, y);
     }
-    g.fill();
     for (let i = 0; i < 12; i++) {
-      const a = rnd(i + k * 70 + 9) * Math.PI * 2, d = 38 + 30 * rnd(i + k * 70 + 30), r = 1.5 + 4.2 * rnd(i + k * 70 + 60);
-      g.beginPath(); g.arc(m + Math.cos(a) * d, m + Math.sin(a) * d * 0.72, r, 0, 7); g.fill();
+      const a = rnd(i + k * 70 + 9) * Math.PI * 2, d = 38 + 30 * rnd(i + k * 70 + 30), r = 1.5 + 4.2 * rnd(i + k * 70 + 60), x = Math.cos(a) * d, y = Math.sin(a) * d * 0.72;
+      p.moveTo(x + r, y); p.arc(x, y, r, 0, 7);
     }
+    blotShapes.push(p);
   }
 }
-export function drawBlot(ctx: Ctx, i: number, x: number, y: number, s = 1): void {
-  const c = blotPics[i % 3], w = BLOT * s;
-  if (c) ctx.drawImage(c, x - w / 2, y - w / 2, w, w);
+export function drawBlot(ctx: Ctx, i: number, x: number, y: number, hue: string, s = 1): void {
+  const p = blotShapes[i % 3];
+  if (!p) return;
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(s, s);
+  ctx.fillStyle = hue;
+  ctx.fill(p);
+  ctx.restore();
 }
 
 // ───────────── the look back

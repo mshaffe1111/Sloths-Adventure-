@@ -9,7 +9,7 @@ import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece
 import type { PlayerState } from '../types.ts';
 import { drawHeroSloth } from '../vectorArt.ts';
 import { LOOK_BACK, lookBackSecs, PaperGrid, PICTURE, STROKE, StrokeLine, type StrokePaint, type StrokeRow } from '../stroke.ts';
-import { Brush, drawBlot, drawInk, drawStorey, deepAt, freeInk, INK, inkBytes, inkPieces, PaperSheet, Picture, warmBlots, warmFront, warmInk, type Dab, type InkPiece } from '../strokeArt.ts';
+import { Brush, drawBlot, drawInk, drawStorey, deepAt, freeInk, hueAt, INK, inkBytes, inkPieces, PaperSheet, Picture, warmBlots, warmFront, warmInk, type Dab, type InkPiece } from '../strokeArt.ts';
 
 /** for the cost runs alone (direct/strokeHarness.ts). `on`: the same climb with no paper, no line and every root painted; `air`: and the screen's leaves and fireflies left
  *  out, as the paper leaves them; `walked`: this road is behind him
@@ -151,7 +151,7 @@ export class StrokePiece implements StagePiece {
     }
     const box = { x0: v.x - 20, x1: v.x + vw + 20, y0: v.y - 20, y1: v.y + vh + 20 };
     if (layer === 'back') { drawInk(ctx, this.pieces, box); return; }
-    this.line.blots.forEach((b, i) => { if (b.x > box.x0 - 80 && b.x < box.x1 + 80 && b.y > box.y0 - 80 && b.y < box.y1 + 80) drawBlot(ctx, i, b.x, b.y); });
+    this.line.blots.forEach((b, i) => { if (b.x > box.x0 - 80 && b.x < box.x1 + 80 && b.y > box.y0 - 80 && b.y < box.y1 + 80) drawBlot(ctx, i, b.x, b.y, hueAt((this.row.foot - b.y) / (this.row.foot - this.row.top))); });
     this.brush.draw(ctx, box, { x: host.player.x, y: host.player.y - STROKE.up });
   }
   private drawBack(ctx: CanvasRenderingContext2D, host: PieceHost) {
@@ -195,7 +195,7 @@ export class StrokePiece implements StagePiece {
       lx = X; ly = Y;
     }
     ctx.stroke();
-    this.line.blots.forEach((b, i) => { if (b.at <= n) drawBlot(ctx, i, b.x * k + ox, b.y * k + oy, Math.max(0.16, s * 1.3)); });
+    this.line.blots.forEach((b, i) => { if (b.at <= n) drawBlot(ctx, i, b.x * k + ox, b.y * k + oy, deepAt((r.foot - b.y) / h), Math.max(0.2, s * 1.6) * (1 + 0.8 * Math.max(0, 1 - (n - b.at) / 6))); });
     ctx.lineCap = 'butt'; ctx.lineJoin = 'miter';
     this.drawHim(ctx, host, n - 1, k, ox, oy);
   }
