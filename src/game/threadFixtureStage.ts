@@ -102,8 +102,13 @@ import { SHAFT_TOY, shaftToyLayout } from './direct/shaftHarness.ts';
 import { MUD_TOY, mudToyLayout, SWIM_TOY, SWIM_WORDS, swimToyLayout, TWO_WATERS_TOY, twoWatersToyLayout } from './direct/swimHarness.ts'; // (ENG-SWIM)
 import { RINGS_TOY, ringsToyLayout, RINGS_WORDS } from './direct/ringsHarness.ts'; // (ENG-W6A)
 import { HERD_TOY, HERD_WORDS, herdToyLayout, NEIGHBOURS_TOY, neighboursToyLayout } from './direct/herdHarness.ts'; // (ENG-W6HERD)
+import { V_TOY, vToyLayout, V_WORDS } from './direct/theVHarness.ts'; // (ENG-W6A)
+import { CLAW_ROOT_TOY, CLAW_ROOT_WORDS, clawRootToyLayout } from './direct/clawRootHarness.ts'; // (ENG-W6CLAW)
 import { LIGHT_TOY, lightToyLayout, LIGHT_WORDS } from './direct/waterLightHarness.ts'; // (ENG-W6A)
+import { SOFT_MUD_TOY, softMudToyLayout, SOFT_MUD_WORDS } from './direct/softMudHarness.ts'; // (ENG-W6MUD)
+import { DOT_PLACE_TOY, dotPlaceToyLayout, DOT_PLACE_WORDS } from './direct/dotPlaceHarness.ts'; // (ENG-W6MUD)
 import { qaBuild } from './playRecorder.ts'; // (ENG-SWIM)
+import { LOW_TOY, lowToyLayout, MARKS_TOY, marksToyLayout, TIDE_WORDS } from './direct/tideHarness.ts'; // [ENG-W6TIDE]
 
 export const THREAD_FIXTURE_ID = '3-96';
 
@@ -406,11 +411,17 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   swim: { id: SWIM_TOY, layout: swimToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...SWIM_WORDS.gift }, qa: true },
   'clear-gray': { id: TWO_WATERS_TOY, layout: twoWatersToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...SWIM_WORDS.two }, qa: true },
   rings: { id: RINGS_TOY, layout: ringsToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...RINGS_WORDS.rings }, qa: true }, // (ENG-W6A)
+  'the-v': { id: V_TOY, layout: vToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...V_WORDS.v }, qa: true }, // (ENG-W6A)
+  'claw-root': { id: CLAW_ROOT_TOY, layout: clawRootToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...CLAW_ROOT_WORDS.claw }, qa: true }, // (ENG-W6CLAW)
   waterlight: { id: LIGHT_TOY, layout: lightToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...LIGHT_WORDS.light }, qa: true }, // (ENG-W6A)
   // [ENG-W6HERD]
   neighbours: { id: NEIGHBOURS_TOY, layout: neighboursToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...HERD_WORDS.neighbours }, qa: true },
   herd: { id: HERD_TOY, layout: herdToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...HERD_WORDS.herd }, qa: true },
   // [/ENG-W6HERD]
+  softmud: { id: SOFT_MUD_TOY, layout: softMudToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...SOFT_MUD_WORDS.mud }, qa: true }, // (ENG-W6MUD)
+  dotplace: { id: DOT_PLACE_TOY, layout: dotPlaceToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...DOT_PLACE_WORDS.dot }, qa: true }, // (ENG-W6MUD)
+  lowtide: { id: LOW_TOY, layout: lowToyLayout, from: '6-1', cfg: { travel: 'up', asides: false, miniIndex: 1, objectiveType: 'sprint', ...TIDE_WORDS.low }, qa: true }, // [ENG-W6TIDE]
+  marks: { id: MARKS_TOY, layout: marksToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...TIDE_WORDS.marks }, qa: true }, // [ENG-W6TIDE]
   mud: { id: MUD_TOY, layout: mudToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...SWIM_WORDS.mud }, qa: true },
   // (World 5's soft ground, ENG-W5A: on 5-1's config, its world's look)
   soft: { id: SOFT_TOY, layout: softToyLayout, from: '5-1', cfg: { asides: false } },

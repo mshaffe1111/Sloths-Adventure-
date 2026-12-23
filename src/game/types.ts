@@ -162,6 +162,10 @@ export interface PlayerState {
   swim?: { surfaceY: number; under: number; first?: number; open?: { stroke?: number; back: number; kick: boolean } };
   /** leapt out of open water: seconds since, until he is down, holds on, jumps again or is back in it (openWaterPiece.ts draws him over it) */
   leapt?: number;
+  /** going round a marked root (clawRoot.ts): how far through that turn he is, 0..1 (for the drawing only: pieces/clawRootPiece.ts); unset: he is not */
+  clawTurn?: number;
+  /** hanging under a marked root (clawRoot.ts): how long he has hung STILL (s), 0 while he creeps; unset: he hangs under none, or is still going round it */
+  clawStill?: number;
   /** how far the rope is drawn giving under him at his hands (world units, for the drawing only: ropeArt.ts ropeDip, heroRope.ts) */
   hangDip?: number;
   swingVineId?: number;
@@ -374,8 +378,12 @@ export interface Platform {
   /** a MOONFLOWER step (3-4, ENG-MOON; moon.ts): solid only while the moon zone's beam has it open (it opens BLOOM s after the band
    *  reaches it, droops after the band leaves, then closes: the engine reads it as broken, and he falls through) */
   moonflower?: true;
+  /** SOFT MUD he digs through (softMud.ts, ENG-W6MUD): the way he pushes into its side this step (the engine's wall loop; 0: nobody). Never a place a fall sets him back on */
+  mud?: { push: -1 | 0 | 1 };
   /** the bed of a clear water (openWater.ts, ENG-SWIM): sand lies on it, so nothing that grows on land grows on it (draw only) */
   bed?: true;
+  /** [ENG-W6TIDE] a floor a tide comes over (tide.ts): ground like any while the water is out, and no place to put him back on while it is under */
+  tide?: 'out' | 'under';
   /** drawn as bare bark: the branch picture without its bromeliad and moss (draw only) */
   bare?: boolean;
   /** a painted piece draws the rock under this shelf itself (its own floor: the rest nook under its roof): the shelf painter draws its
@@ -399,6 +407,9 @@ export interface Platform {
   swayOffset?: number;
   /** 'drift' platforms: a log carried across a river (see river.ts) */
   drift?: import('./river.ts').DriftInfo;
+  /** it takes him over, one way, while he stands on it (a trolley on its rail), said by the piece that moves it: the view shows the way over (cameraFollow.ts
+   *  RIDE_CAM) */
+  over?: true;
   /** 'roost_branch': World 8's painted roost branch as the bough (8-1's roost loft, batArt.ts drawRoostBough).
    *  'fungus_shelf': a bracket of the world's fungus, a set piece (World 8's fungus steps and knot perches): its look is never swapped */
   style?: 'branch' | 'log' | 'moss_stone' | 'ruin' | 'canopy_bridge' | 'fungus_shelf' | 'roost_branch';
@@ -428,7 +439,7 @@ export interface Platform {
    *  feet it is the one he stands on, as a moving one is (lift.ts pickFloor), so it never rises without him */
   rises?: true;
   /** drawn by a painted piece instead of the platform look: the lift's basket, a step of the carved steps, a porch deck (riverArt.ts), World 4's fern bridge, a bud's pad (patience.ts), a pushed boulder and a pool's floating log (w4Play.ts), and World 4's little mossy rocks to hop (`rock`, protoArt drawRockArt), the mailbox post at a porch's dead end in 2-6 (`post`, a knot: `lip`), and 6-8's ledges in World 6's pieces (`stilt`, w6StiltArt.ts), and a direct level's lip rock under a laid lip's picture (`lipRock`, direct/lay.ts lipRocks) */
-  art?: 'lift' | 'steps' | 'porch' | 'frond' | 'boulder' | 'poolLog' | 'orchid' | 'kit' | 'rock' | 'post' | 'stilt' | 'hidden' | 'crownLily' | 'snapStone' | 'lipRock' | 'bud' | 'deck' | 'stumps' | 'limb';
+  art?: 'lift' | 'steps' | 'porch' | 'frond' | 'boulder' | 'poolLog' | 'orchid' | 'kit' | 'rock' | 'post' | 'stilt' | 'hidden' | 'crownLily' | 'snapStone' | 'lipRock' | 'bud' | 'deck' | 'stumps' | 'limb' | 'claw';
   /** a piece's own block that IS the level's ground (the feast's tablecloth and cake, w5Feast.ts): a fall may set him back on it (fallPrice.ts), though a
    *  piece draws it (`art` 'kit') */
   ground?: true;
@@ -629,6 +640,8 @@ export interface Collectible {
   isLocked?: boolean;
   /** the open door has been touched (he is in it): its "Touch the door!" is no longer drawn (ENG-34L) */
   touched?: boolean;
+  /** he stands on the door's own floor, or took off from it (sanctuaryDoor.ts onDoorFloor): only then does the open door call */
+  here?: boolean;
   /** the sanctuary door, sealed, with the new HUD (beta): how many of the goal are still missing (the door shows it) */
   missing?: number;
   /** a relic drawn as one of Meeca's trail marks (the mixer's 1-5 marks goal): her M cut in a slab of bark, glowing; or a petal drawn

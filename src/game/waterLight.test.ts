@@ -178,6 +178,12 @@ test('nothing comes up where it is lit, and what is up has nobody in the light; 
     assert.equal(saw(300), 'quiet', 'lit: ten seconds of nothing');
     assert.ok(q.clock[0] > 5, 'and he is near enough for it: its clock runs');
     w.drive('leaf', { k: 0 });
+    r.frame({});
+    // (asked ahead: as it is held, or as the piece that holds it says)
+    assert.ok(!w.litAt(T.d.lights[0]) && !w.litAt(T.d.lights[0], 2), 'held shut: dark now, and later');
+    w.drive('leaf', { k: 0, later: (t) => ({ k: t > 1 ? 1 : 0 }) });
+    assert.ok(!w.litAt(T.d.lights[0], 0.5) && w.litAt(T.d.lights[0], 1.5) && !w.litAt(T.d.lights[0]), 'and as it says it will be');
+    w.drive('leaf', { k: 0 });
     assert.match(saw(300), /rings rise hang drop/, 'shut: it rings, and up');
     // (the light comes back while it rings: it is called off, never up)
     const till = (k: string) => { let n = 0; while ((q.now[0].phase as string) !== k && n++ < 300) r.frame({}); assert.equal(q.now[0].phase, k); };

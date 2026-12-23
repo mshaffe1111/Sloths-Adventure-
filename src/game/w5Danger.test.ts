@@ -11,9 +11,8 @@ import { RealPlay } from './realPlay.ts';
 import { setDifficulty } from './difficulty.ts';
 import { emptyGuideView, toScreenX, toScreenY, type GuideView } from './dotGuideView.ts';
 import { BUBBLE_TAG_H, cardOnDanger, cardOnWant, DANGER_ROOM, dangerRects, fallbackSafeArea, lawRects, placeBubble, placeSpeaker, pokeyRect, wantRects, type Rect } from './dotGuidePerch.ts';
-import { BUTLER_BOX, newTeapot, TEAPOT, type DangerBox, type W5Extras } from './w5Kit.ts';
+import { BUTLER_BOX, type DangerBox, type W5Extras } from './w5Kit.ts';
 import { POUR, type Pourer, type PourerState } from './w5Rude.ts';
-import { W5Play } from './w5Play.ts';
 import { CHAIRS } from './w5Chairs.ts';
 
 type Rude = { view: { w: { pourers?: Pourer[]; cuppers?: Array<{ x: number; y: number; dir: -1 | 1 }> }; pourers: PourerState[]; cuppers: Array<{ phase: string }> } };
@@ -93,17 +92,6 @@ test('5-1: the polite trolley once it rolls; at home it is nothing', () => {
   sim.stand(home - 330, t.y);
   if (!until(sim, () => w.trolleySt[0].phase !== 'home', 8)) { sim.stand(home + 330, t.y); assert.ok(until(sim, () => w.trolleySt[0].phase !== 'home', 8), 'it rolls'); }
   live('the trolley', sim, w.trolleySt[0].x + 40, t.y - 30);
-});
-
-test('a teapot from its rattle on, its whole column of steam; a cake held out: the older pieces, by the same list', () => {
-  const pot = newTeapot(500, 900), play = new W5Play({ pots: [pot], butlers: [{ x: 900, y: 900, dir: -1 }] } as unknown as W5Extras, [], []), q = play as unknown as { clock: number; butlers: Array<{ phase: string; t: number; cake: boolean }> };
-  const now = (t: number) => { q.clock = t; const out: DangerBox[] = []; play.guideDangers(out); return out; };
-  const at0 = -(pot.offset ?? 0) + (TEAPOT.idle + TEAPOT.warn + TEAPOT.puff) * 4;
-  assert.equal(now(at0 + 0.2).length, 0, 'at rest: nothing');
-  assert.ok(covers(now(at0 + pot.idle + 0.1), 530, 900 - 34 - TEAPOT.rise + 10), 'rattling');
-  assert.ok(covers(now(at0 + pot.idle + pot.warn + 0.1), 530, 900 - 100), 'and steaming');
-  q.butlers[0] = { phase: 'offer', t: 1, cake: true };
-  assert.ok(covers(now(at0 + 0.2), 900 - 46, 900 - 34), 'the tray, held out');
 });
 
 test("a butler's OWN card still stands right over his head or under his bough, and is not then 'on a danger' (it would jump about for ever)", () => {

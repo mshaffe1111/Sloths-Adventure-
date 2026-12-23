@@ -7,6 +7,8 @@
  * (`hang`) hang with their top at `b`. A glowworm thread names the light it belongs to (`light`), and is drawn asleep until that light
  * wakes (the engine's glowworms, engine.ts), then lit. Every draw does nothing until the atlas has loaded.
  */
+import { canvasLost } from './canvasLost.ts';
+import { devicePx } from './frameCopy.ts';
 import { trackAtlas } from './atlasLoader.ts';
 import { W3_FRAMES } from './w3PropsData.ts';
 import { drawKitArt, kitArtReady, kitSize } from './puzzleArt.ts';
@@ -62,8 +64,39 @@ export function w3Height(n: W3Piece, w: number): number {
   return (w * f.h) / f.w;
 }
 
+/**
+ * THE FERNS CUT OUT OF THE SHEET (REL-51, 12-23). A stage of another world with one fern to hide in (5-8) drew it from this sheet, 2048 x 2301: 19 MB
+ * unpacked for one picture of 380 x 235, and by the time he came to it the browser had let the unpacked sheet go: 133 ms in which nothing moved, at x 10,506.
+ * Cut at their own size under the title card (stageReady.ts). Over a half of their size they are drawn plain, which is what the browser does with the sheet
+ * itself there (stripAside.ts: the same px); at a half and under, from the sheet as before.
+ */
+const cuts = new Map<W3Piece, HTMLCanvasElement>();
+/** px of the sheet kept round a cut: a frame's last pixels mix with what lies past them (none where the sheet itself ends) */
+const round = (at: number): number => Math.min(2, at);
+export function cutW3Ferns(): void {
+  if (!w3ArtReady() || typeof document === 'undefined') return;
+  for (const n of ['fern', 'fernRustle'] as const) {
+    const had = cuts.get(n), f = W3_FRAMES[n];
+    if (had && !canvasLost(had, 'cut fern')) continue;
+    const cv = document.createElement('canvas');
+    cv.width = round(f.x) + f.w + 2;
+    cv.height = round(f.y) + f.h + 2;
+    const g = cv.getContext('2d');
+    if (!g) continue;
+    g.drawImage(img!, round(f.x) - f.x, round(f.y) - f.y);
+    cuts.set(n, cv);
+  }
+}
 function blit(ctx: CanvasRenderingContext2D, n: W3Piece, x: number, y: number, w: number, h: number, flip = false) {
-  const f = W3_FRAMES[n];
+  const f = W3_FRAMES[n], cut = cuts.get(n);
+  if (cut && canvasLost(cut, 'cut fern')) cuts.delete(n);
+  else if (cut && !flip && (Math.min(w / f.w, h / f.h) * devicePx(ctx)) > 0.5) {
+    const q = ctx.imageSmoothingQuality;
+    ctx.imageSmoothingQuality = 'low';
+    ctx.drawImage(cut, round(f.x), round(f.y), f.w, f.h, x, y, w, h);
+    ctx.imageSmoothingQuality = q;
+    return;
+  }
   if (!flip) {
     ctx.drawImage(img!, f.x, f.y, f.w, f.h, x, y, w, h);
     return;
