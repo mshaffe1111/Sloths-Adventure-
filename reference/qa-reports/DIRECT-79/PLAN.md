@@ -2,6 +2,15 @@
 
 **Ruled 3:56 and 4:02 PM, 12-23: the sentries have no hats.** Each wears a flat cap of moss, lifts it, and is bald under it. Read "moss" wherever this page says "hat": three mosses go up. They are 75 px tall, spears always up; the first in line has a white flower in his moss and is the one who came along in 7-8. Hall 7 is folded into 8.
 
+**RULED 4:17 PM, after the four levels were read as one evening (`W7-ONE-EVENING/second-half`). Where the page below says otherwise, this counts:**
+1. **A piece goes when all four are ON it, standing or not** (all four on for 0.35 s). Being still belongs to the Golem's third round alone; the words "stand still" fall nowhere in 7-9.
+2. **On every ride a petal comes past at hop height.** On a piece that goes on (hall 6, C) the petal hangs so that the hop for it, just after it has landed, is also the "again!": hop, hop, hop, three floors.
+3. **The three come in at his heels** from hall 2 on. Hall 1 is where they fall in, late.
+4. **The moss goes up only for goodbye and thank you:** once in hall 1, and at the very end, where it stays up. Not at a landing, not at a door, not when a ride goes wrong. **On a wrong ride they look down, then at him.**
+5. **Halls 5 and 7 are out,** as long as the level stays over 2:00 on the engine. If it doesn't, 7 comes back, not 5. The level is 1, 2, 3, 4, 6, 8, 9.
+6. **Black inside, and only what is his glows.** Halls 1, 2 and the brow at the usual size, Pokey 79 px upright; the others whole on the screen.
+7. The bar: never over 4 s without something for his thumb. Half of the time on a lift with a petal is to be PLAYED before anything is added.
+
 **Ruled at 2:57 PM.** (1) **The push: YES,** with an easy hall of its own before it meets the hands: hall 3. (2) A lost ride is not a heart. 7-9 is the thinking level, 7-8's hard storey is the spike. **A lost ride is short and funny: under 6 s until his thumb works again, and he sees why.** (3) Sideways the view draws back once before each choice, so that everything he needs is in the picture, and goes in again; a hall that can't be shown that way loses a floor. **The hard hall lost one:** five floors would have made Pokey 34 px, 25 on the lowest phone. The new one has four, and the push is in it.
 
 **The lead's wish with the yes:** hall 7 (both walls) looks thin beside its neighbours. If the gray page shows it over in under 15 s, it is folded into hall 8. The level then runs about 2:45 for a quick hand.
@@ -31,13 +40,13 @@ A "try" here is a ride that brought them nowhere. Quick hand; child / grown-up; 
 | **2 An arm, then a foot** | 26 | 1/0 | The arm: walls both sides, four fingers, down it goes, and a hand comes out of the wall and takes it. The foot: its far end is open, so he has to stand near the edge. Beyond it a hole one hop wide with a petal: he can, they can't. **Three hats go up at the edge, and nobody moves.** That is how he learns the line can be cut | hop for a petal; go nearer the edge |
 | **3 The push, alone** | 10 | 0 | He comes in on plain floor. The door he wants is right above the one he came in by. There is one piece, at the far end, with floor under it. **He steps on: one leg grows. A hat arrives: another. With the fourth he stands up.** Then back over his own way, one floor higher | his arm is shaking; it's the effort |
 | **4 Hold hands** | 29 | 2/1 | SCOUT-W7's room. Three in a row, one hand on the far wall: the far one first | a petal over each piece |
-| **5 The sleeper** | 16 | 1/0 | One has nodded off standing. Three toes are up, one hangs. He goes back for him. Once in the level, never again. FLAG | he is the one who walks |
+| ~~5 The sleeper~~ OUT, 4:17 PM | 16 | 1/0 | One has nodded off standing. Three toes are up, one hangs. He goes back for him. Once in the level, never again. FLAG | he is the one who walks |
 | **6 The push meets the hands** (THE TURN) | 24 | 1/0.5 | A goes down and holds on to B. The way on is B, and B has floor under it: they all go UP, and up there is C, which was over a hole before. Then C, three floors, **a hop for each: "again!"**, each landing a deep note lower (2.5 s a floor on the page). He beats the time | the hand is feeling its way down, and he sees it |
-| **7 Both walls** | 22 | 1/0.5 | SCOUT-W7's second room: the ends in either order, the middle last, two hands at once. FLAG | |
+| ~~7 Both walls~~ OUT, 4:17 PM | 22 | 1/0.5 | SCOUT-W7's second room: the ends in either order, the middle last, two hands at once. FLAG | |
 | **8 The whole of him** | 34 | 3/1 | Six pieces, four floors, five rides: C, B up, A, A, C. **It begins like hall 6, the other way round, and then the old answer runs out:** a third A would push him back up; it is C they need now. **With the last ride he lies there hand in hand from wall to wall.** Nobody says anything | he is looking for the next one |
 | **9 The brow** | 14 | 0 | see below | the furrows go smooth, one by one |
 
-**In all** 3:07 for a quick hand, five to six minutes for a child.
+**In all, before 4:17 PM,** 3:07 for a quick hand, five to six minutes for a child. **Now about 2:30 and 4:15 (GUESS)**: the three at his heels save another 1 to 2 s a hall.
 
 ## The honest number
 **It is not a level that costs hearts.** I count 9 lost rides for a child and 3 for a grown-up, and none of them is a heart (ruled). In hearts it is perhaps 1 and 0: only for falling past an edge after a petal, and none on Easy. So it is the hardest level for the head and one of the gentlest for the thumb.
