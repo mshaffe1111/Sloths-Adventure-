@@ -47,7 +47,7 @@ import { ChairsPlay } from './w5ChairsPlay.ts'; // ENG-W5C
 import { drawLapThreads, SEAT_SINK } from './w5ChairsLook.ts'; // ENG-W5C
 import { drawSeamstress, drawW5Spider, seamHeadDx, seamTop, warmW5Butler, warmW5Seamstress, warmW5Spider, type ButlerPose } from './w5Creatures.ts';
 import { W5_FRAMES } from './w5PropsData.ts';
-import { drawAura } from './readable.ts';
+import { drawAura, drawSoftAura } from './readable.ts';
 import type { Collectible, Enemy, Platform, PlayerState as Player, Vine } from './types.ts';
 import { FONT_UI } from './fonts.ts';
 // (ENG-W5E: the musical web)
@@ -1364,8 +1364,8 @@ export class W5Play {
     if (!w5ArtReady()) return false;
     if (!cp.reached) {
       ctx.save();
-      ctx.translate(cp.x + 20, cp.y - 52);
-      drawAura(ctx, 'take', world, 30, 40, t, cp.x * 0.01, 1, false); // (the gold rim alone, as every world's flag: the dark pool read as a hole in it)
+      ctx.translate(cp.x + 14, cp.y - 58);
+      drawSoftAura(ctx, 66, 84, t, cp.x * 0.01); // (one soft light round the whole of it: neither the dark pool nor a hollow ring, readable.ts)
       ctx.restore();
     }
     return drawPennant(ctx, cp.x, cp.y, cp.reached, t);
