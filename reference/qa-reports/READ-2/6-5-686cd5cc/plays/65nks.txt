@@ -1,0 +1,9 @@
+{"stage":"6-5","bot":"kid","setting":"normal","orient":"sideways","wall":206,"end":"shrine","g":155.3,"x":21158,"exitX":21192,"lost":[],"hits":0,"rescues":0,"taps":2,"cardTaps":2,"pageErrors":0,"consoleErrors":0,"err":"","plats":[72,72],"endText":"WORLD 6 · THE LAST NOTE SKIP SCENE Dot Pokey. I have to tell you something. I tried to make it funny the whole way over. I got as far as a pelican, and then I c"}
+  SAID 2.6s x436: DotI'm saving a joke for halfway. A real one. Remind me.Tap here when you've read it. I'll wait!
+  SAID 12s x2342: DotWhen my cheeks puff, be STILL!
+  SAID 16.5s x2562: PokeyHe thinks we are lunch.
+  SAID 28.9s x3905: DotUp, up, before the mangrove gets ideas.
+  SAID 29.8s x4136: Dot+1Up, up, before the mangrove gets ideas.
+  SAID 29.9s x4182: DotUp, up, before the mangrove gets ideas.
+  SAID 39.4s x5285: DotNobody looking? Hop over!
+  SAID 67.5s x8850: DotI can't look. You look.
