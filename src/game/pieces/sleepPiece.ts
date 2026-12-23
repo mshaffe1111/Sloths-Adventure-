@@ -117,7 +117,7 @@ export class SleepPiece implements StagePiece {
         p.idleBy = { clip: this.yawnAt !== null && r.phase === 'awake' && r.count > 0 ? 'idle-yawn' : null, at: this.yawnAt ?? 0, ...YAWN, fps: Math.min(40, (YAWN.to - YAWN.from) / Math.max(0.1, seconds - SLEEP.yawn)) };
         p.sleepy = r.eyes && p.idleBy.clip === null ? { droop: 2, seat: null } : undefined;
         if (r.phase === 'walk') this.follow(l, host); else this.hold(l, host);
-      }
+      } else if (this.gripped?.row === i) this.hold(l, host);
     });
     // (at the end he stands and looks: no yawn, no wave)
     if (this.closing) { p.idleBy = { clip: null, at: 0 }; p.sleepy = undefined; } else if (!mine && p.idleBy) { p.idleBy = undefined; p.sleepy = undefined; }
@@ -277,6 +277,8 @@ export class SleepPiece implements StagePiece {
   private hold(l: BloomLaid, host: PieceHost) {
     // (a road that fits is seen whole before he lets go: what he is asked is on the screen, as its loose lights)
     if (l.road && this.whole(l)) return this.follow(l, host);
+    // (he hangs on it: him, near, the drop under him to its floor and a little of the way he would go)
+    if (this.gripped) { const q = host.player, d = this.dropSide(l), a = q.x - d * 170, b = q.x + d * 230; return host.frame({ x0: Math.min(a, b), x1: Math.max(a, b), y0: l.floor - 200, y1: (l.walk?.soft ?? l.floor) + 30, foot: 0.8 }); }
     const p = host.player, xs = [p.x, l.x, ...l.wakes.map((w) => w.x), ...(l.light ? [l.light.x] : [])], ys = [p.y - 90, p.y, ...l.wakes.map((w) => w.y - 60), ...(l.light ? [l.light.y] : [])];
     host.frame({ x0: Math.min(...xs) - 30, x1: Math.max(...xs) + 20, y0: Math.min(...ys), y1: Math.max(...ys) + 20 });
   }
