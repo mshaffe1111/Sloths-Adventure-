@@ -1,0 +1,128 @@
+/**
+ * golemSentence — LET HIM FINISH (7-10, the Golem's third ring; the idea SCOUT-W7's, the rule, its stairs and its numbers DIRECT-54's: qa-reports/DIRECT-710/round3; one, two, three: DIRECT-65).
+ * He has never finished a sentence in his life, because nobody ever waited. Pokey knocks on the places that are lit, and nothing comes of it. He takes the thumb off, and after one breath the
+ * giant does all of it, in order, by the road Pokey took. First one place, then two, then all three. So: not on your own road, and don't move while he speaks. Moving loses him his place and
+ * nothing that was laid; in the way of his walk the sentence is lost; where a knock lands a heart goes (Easy: none). Pure of drawing and of the engine. `x` from the room's left, `up` from its floor.
+ */
+export const SAID = {
+  breath: 2, says: 1.9, knock: 0.28, scratches: 1.6,
+  /** the plain stone in the middle, low, walked up on: it has no face, and never moves */
+  stone: { x0: 168, x1: 272, h: 24 },
+  /** they rise toward the middle: off the ledge with the thumb down he lands at a low place, never on the stone, where his own road would lie */
+  steps: [[50, 104, 86], [84, 146, 172], [132, 308, 258], [294, 356, 172], [336, 390, 86]] as ReadonlyArray<readonly [x0: number, x1: number, up: number]>,
+  /** low left, high in the middle, low right */
+  places: [[24, 62], [220, 326], [416, 62]] as ReadonlyArray<readonly [x: number, up: number]>,
+  sets: [[0], [1, 2], [0, 1, 2]] as ReadonlyArray<readonly number[]>,
+  /** where a knock takes him in, and where the walk does: either side, up or down (px) */
+  hit: [60, 70], walk: [46, 70],
+} as const;
+export interface SaidHim { x: number; up: number; f: 1 | -1; /** he stands, and his thumb is off */ calm: boolean; /** he has moved of himself, hopped or swung this step */ moved: boolean; swung: boolean; /** he is on his back */ rolled: boolean }
+export type SaidEvent = { what: 'knock' | 'knocks'; q: number } | { what: 'dark' | 'speaks' | 'moved' | 'walked' | 'sentence' | 'and' | 'scratches' | 'done' } | { what: 'hit'; x: number; free: boolean };
+interface Knock { q: number; i: number; x: number; up: number }
+interface Plan { road: Array<[number, number]>; along: number[]; all: number; walk: number; t: number; done: number; ev: Array<{ k: Knock; at: number }> }
+
+export class GolemSentence {
+  set = 0;
+  knocks: Knock[] = [];
+  /** his road since the first of them */
+  road: Array<[number, number]> = [];
+  mode: 'ear' | 'says' | 'back' = 'ear';
+  still = 0;
+  /** what the giant has knocked on in this sentence */
+  lit = [false, false, false];
+  plan: Plan | null = null;
+  /** where he is, in the sentence: x, up, which way, and how far through a knock (0: walking) */
+  hand = { x: 220, up: 0, f: 1 as 1 | -1, knock: 0 };
+  /** where it went wrong last: a red ring there */
+  bad: { x: number; up: number } | null = null;
+  /** the giant scratches, for so long yet (s) */
+  itch = 0;
+  private back = 0;
+  readonly count = { hearts: 0, free: 0, said: 0, moved: 0, walked: 0 };
+  readonly tries = [0, 0, 0];
+  constructor(readonly easy: boolean) {}
+  get done() { return this.set >= SAID.sets.length; }
+  get asks(): readonly number[] { return SAID.sets[this.set] ?? []; }
+  /** the place he can knock on from here, or -1 */
+  at(x: number, up: number) { return up < 40 && x < 98 ? 0 : up < 40 && x > 342 ? 2 : up > 240 && x > 140 && x < 300 ? 1 : -1; }
+
+  step(dt: number, him: SaidHim): SaidEvent[] {
+    const out: SaidEvent[] = [];
+    this.itch = Math.max(0, this.itch - dt);
+    if (this.done) return out;
+    if (him.moved || him.swung) { this.still = 0; if (this.mode === 'says') this.stops('moved', out); }
+    else if (him.swung === false && him.rolled) this.still = 0;
+    if (him.swung && !him.rolled) {
+      const q = him.up >= 0 ? this.at(him.x, him.up) : -1;
+      if (q >= 0 && this.asks.includes(q)) { this.lays(q, him); out.push({ what: 'knock', q }); } else if (q >= 0) out.push({ what: 'dark' });
+    }
+    if (this.knocks.length && !him.rolled) { const q = this.road[this.road.length - 1]; if (!q || Math.hypot(him.x - q[0], him.up - q[1]) > 7) this.road.push([him.x, him.up]); }
+    if (this.mode === 'says') this.says(dt, him, out);
+    else {
+      if (this.mode === 'back' && (this.back -= dt) <= 0) this.mode = 'ear';
+      if (him.calm && this.mode === 'ear') this.still += dt; else if (!him.calm) this.still = 0;
+      if (this.still >= SAID.breath && this.knocks.length && this.mode === 'ear' && this.itch <= 0) { this.plan = this.plans(); this.mode = 'says'; this.bad = null; this.lit = [false, false, false]; this.tries[this.set]++; out.push({ what: 'speaks' }); }
+    }
+    return out;
+  }
+  /** each place counts once: knocked on again, the old knock goes, with all that came before it. So whatever went wrong before, his knocks in a new order are exactly the new sentence */
+  private lays(q: number, him: SaidHim) {
+    const old = this.knocks.findIndex((k) => k.q === q);
+    if (old >= 0) this.knocks = this.knocks.slice(old + 1);
+    this.knocks.push({ q, i: this.road.length, x: him.x, up: him.up });
+    this.road.push([him.x, him.up]);
+    const d = this.knocks[0].i;
+    this.road = this.road.slice(d);
+    for (const k of this.knocks) k.i -= d;
+    this.bad = null;
+  }
+  /** the time goes to the knocks first, the rest by how long the road is: however long he took to lay it */
+  private plans(): Plan {
+    const n = this.knocks.length, road = this.road.slice(0, this.knocks[n - 1].i + 1), along = [0];
+    for (let i = 1; i < road.length; i++) along.push(along[i - 1] + Math.hypot(road[i][0] - road[i - 1][0], road[i][1] - road[i - 1][1]));
+    const walk = SAID.says - n * SAID.knock - 0.1, all = along[along.length - 1] || 1;
+    return { road, along, all, walk, t: 0, done: 0, ev: this.knocks.map((k, i) => ({ k, at: 0.1 + walk * (n > 1 ? along[k.i] / all : 0) + i * SAID.knock + SAID.knock * 0.62 })) };
+  }
+  /** `t` into the sentence: how far along the road, and through which knock */
+  private where(r: Plan): [number, Plan['ev'][0] | null, number] {
+    const s = r.t - 0.1;
+    let i = 0;
+    for (const e of r.ev) { const there = r.walk * (r.along[e.k.i] / r.all) + i * SAID.knock; if (s < there) break; if (s < there + SAID.knock) return [r.along[e.k.i], e, (s - there) / SAID.knock]; i++; }
+    return [Math.max(0, Math.min(r.all, ((s - i * SAID.knock) / r.walk) * r.all)), null, 0];
+  }
+  private on(r: Plan, v: number): [number, number] {
+    if (r.road.length < 2) return r.road[0];
+    let i = 1;
+    while (i < r.along.length - 1 && r.along[i] < v) i++;
+    const k = (v - r.along[i - 1]) / (r.along[i] - r.along[i - 1] || 1), a = r.road[i - 1], b = r.road[i];
+    return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k];
+  }
+  private says(dt: number, him: SaidHim, out: SaidEvent[]) {
+    const r = this.plan!, H = this.hand;
+    r.t += dt;
+    this.still += dt;
+    const [v, e, k] = this.where(r), [x, up] = this.on(r, v);
+    if (Math.abs(x - H.x) > 1) H.f = x > H.x ? 1 : -1;
+    H.x = x; H.up = up; H.knock = e ? Math.min(1, k / 0.62) : 0;
+    if (e) H.f = e.k.q === 0 ? -1 : 1;
+    const n = r.ev[r.done];
+    if (n && r.t >= n.at) {
+      r.done++;
+      this.lit[n.k.q] = true;
+      out.push({ what: 'knocks', q: n.k.q });
+      if (Math.abs(n.k.x - him.x) < SAID.hit[0] && Math.abs(n.k.up - him.up) < SAID.hit[1]) { if (this.easy) this.count.free++; else this.count.hearts++; this.bad = { x: him.x, up: him.up }; out.push({ what: 'hit', x: n.k.x, free: this.easy }); this.stops(null, out); return; }
+    }
+    if (!e && r.t > 0.3 && Math.abs(H.x - him.x) < SAID.walk[0] && Math.abs(up - him.up) < SAID.walk[1]) { this.bad = { x: him.x, up: him.up }; this.stops('walked', out); return; }
+    if (r.t < SAID.says + 0.05) return;
+    this.count.said++;
+    const whole = this.asks.every((q) => this.lit[q]);
+    this.stops(null, out);
+    if (whole) { this.knocks = []; this.road = []; this.set++; out.push({ what: 'sentence' }); if (this.done) { out.push({ what: 'done' }); return; } } else out.push({ what: 'and' });
+    // (the last word of it: Pokey scratched his belly while he waited, and so does he)
+    this.itch = SAID.scratches;
+    out.push({ what: 'scratches' });
+  }
+  private stops(why: 'moved' | 'walked' | null, out: SaidEvent[]) { this.mode = 'back'; this.back = 0.6; this.plan = null; this.still = 0; if (!this.done) this.lit = [false, false, false]; if (why) { this.count[why]++; out.push({ what: why }); } }
+  /** back at the flag: what he has said stays said, what was laid is gone */
+  again() { this.knocks = []; this.road = []; this.mode = 'ear'; this.plan = null; this.still = 0; this.bad = null; this.itch = 0; this.lit = [false, false, false]; }
+}
