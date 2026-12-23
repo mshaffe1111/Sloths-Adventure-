@@ -3,7 +3,7 @@
      No pull request is opened from this: only on Matt's word. -->
 # Release 0.10.21: all the way up to her parlour (5-5 to 5-9 rebuilt)
 
-**Candidate:** `t-eng-w5join`, frozen at `d9f4d86501a1b1b388415d2a08f3b6daf543b54f`. Its full candidate run: 51411429661, [FILL result]. Built on 0.10.20 (PR #97, main `ba83039a1708e9db2fc63feadcbb327c9171e13c`).
+**Candidate:** `t-eng-w5join`, frozen at `d9f4d86501a1b1b388415d2a08f3b6daf543b54f`. Its full candidate run: 51411429661, 30 of 31 jobs green; the one red is artUse case 1, below. Built on 0.10.20 (PR #97, main `ba83039a1708e9db2fc63feadcbb327c9171e13c`).
 **Merging:** please use **"Create a merge commit"** (the other two buttons would stop the live site from publishing).
 
 ## What a player gets
@@ -54,10 +54,8 @@ Five new hand-made stages. They take the place of the old 5-5 to 5-9, which are 
 - **5-9: no test notices a room that makes him stand and wait.** The time test asks only that the model never says longer than a real play. A second row comes after this release. (CHECKED, REL-52)
 - **Known and not in this release:** World 7's backdrop has a carved head that looks like a holy figure; it is being painted over for the next release. 5-2's line "You'd be a chair. Forever." comes late; its
   cure (`a5264ce93`) is for the next one too. (REPORTED by the lead)
-- [FILL: every red of the full run, by name. The one known before it began: artUse case 1, eight pictures in World 5's sheet that no level draws (cakeTier, cocoonHanging, cocoonHangingTorn, cupcake,
-  wrappedArmchair2, wrappedChair, wrappedChair2, wrappedCup); it waits for Matt's own yes, and until then CI is red on it.]
-- **Found before the release and cured, never on the live game** (REL-51 `9f86d4d5d599c0e2d044917be98cbfb2e19a0c34`, joined in `750a77914`; the lead and READ-2 looked and said yes): 5-7's sky stayed at dusk nearly to the top and then jumped to night, and
-  5-6's last evening light never came. A check now climbs the level and reads the light.
+- **One red, artUse case 1:** eight pictures in World 5's sheet that no level draws (cakeTier, cocoonHanging, cocoonHangingTorn, cupcake, wrappedArmchair2, wrappedChair, wrappedChair2, wrappedCup). They are left
+  from the old stages; a player never sees them. [FILL: Matt's word, and what was done]
 
 **Speed.** 5-6 [FILL: and 5-7, held until REL-51 has seen its evening light on during the timed walk] draws faster than the level it replaces; 5-5 upright is heavier than the old one, about the same as 4-3.
 (The lead's line.) REL-51 walked each level whole on `d9f4d8650`, in turns with 4-3 and with the old level. The machine has no graphics chip, so only the ratios count. Middle frame / slowest twentieth; our
@@ -90,9 +88,11 @@ difficulty meter's by ten beats whose pieces are gone), and a report.
 
 | Check | On | By | Result |
 |---|---|---|---|
-| the whole test suite and every gate, CI 51411429661 | `d9f4d8650` | CI | [FILL] |
+| the whole test suite and every gate, CI 51411429661 | `d9f4d8650` | CI, 1:50 to 2:54 PM ET | 30 of 31 jobs green. Tests, shards 1 to 6: 1223 / 1281 / 1301 / 1385 / 1307 / 1311 = **7,808**, 7,806 pass, 1 todo (R-165.312, as always), **1 fail: artUse case 1** (shard 4). By name against 0.10.20's run 51244576384: **+385 / -126**; the 126 are the old 5-5 to 5-9's and their pieces', and a few rewritten under a new name (CHECKED, REL-52, in both logs) |
 | the dry run, 1,108 test files in four shares | `b3ffceed2` | REL-52, ENG-W5JOIN, ENG-W5T, REL-51 | four red files: artUse 1 (open), w5ReachPieces 5, labelSafe 3, roomLines 3 and 3b (three tests that stood at an older place of the levels, each put right by its lane) |
-| the full run, 1,108 test files in five shares | `852382d71` | REL-52, ENG-W5JOIN, ENG-W5T, REL-51, DIRECT-56 | shares 1 to 4: 1,106 of 1,107 files green, artUse case 1 the red; share 5, w3Tower alone [FILL] |
+| the full run by hand, 1,108 test files in five shares | `852382d71` | REL-52, ENG-W5JOIN, ENG-W5T, REL-51, DIRECT-56 | 1,107 green, the same one red; 7,807 cases (added up by ENG-W5JOIN) |
+| the 200 calibration runs of the test players | `d9f4d8650` | ENG-W5JOIN | 9 of 9, every run as committed (REPORTED) |
+| 5-1 to 5-4 and 4-9 beside the live game, both settings, both shapes | | DIRECT-58 | nothing worse (REPORTED) |
 | the layout lock against live 0.10.20, 3,264 builds each side | `852382d71` | ENG-W5JOIN | no errors; 91 of 102 stages the same, the other 11 named above |
 | test players, 40 seeds, both settings: 5-6 | `c3bd6846c` | DIRECT-56 | 360 of 360 alone (REPORTED) |
 | the same: 5-7 | `6c4083996` | DIRECT-57 | all home, nobody put past; tries lost on average, Normal: kid 0.1, child 0.2, adult 0 (REPORTED). Two of its bars are red: a stand of over 15 s at a trolley the test players wait for on purpose, and one run of 6.4 s with nothing to do on Easy |
