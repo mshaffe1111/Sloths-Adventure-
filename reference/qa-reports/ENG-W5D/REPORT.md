@@ -242,7 +242,7 @@ a ledge). A lone short hop is not counted. Known false alarm: 5-5 upright x 7,93
 | heldcheck: what holds this up? | 45767051cda83762dd5d2b1d97469300454db159, claw roots grown out of a stilt 92a041223452fd2680fab8bd5bc1e70dd5767b8b | 7 of 7; 5-5 to 5-9 on b3ffceed29: 0 RED; 6-1 at 637b4acd95: PASS |
 | floorsee, the floors | 6d3cfb621ef129642ce25504250321598121b4aa | below |
 
-Floors, both shapes, both settings: 5-6 and 5-7 on J9 852382d716: 0 RED (floorsee-1223/J9-5-6.txt, J9-5-7.txt). 5-5, 5-8, 5-9 on b3ffceed29: 0 RED; on J9 itself running as this is written.
+Floors, both shapes, both settings: 5-6 and 5-7 on J9 852382d716: 0 RED (floorsee-1223/J9-5-6.txt, J9-5-7.txt). 5-5, 5-8 and 5-9 on J9 too, with the finished tool: 0 RED (J9-5-5-5-8-5-9.txt; 2 shut a run on 5-8, 3 or 5 on 5-9).
 6-1 at 637b4acd95 and 6-4 at 2175e76143: 0 RED, 0 LOOK. Shut floors that never opened are not judged: 24 or 25 a run on 5-6, 1 on 5-7, 1 on 6-4.
 
 **Five faults, all in my tool, each found by looking at a still or at a run that said nothing:**
