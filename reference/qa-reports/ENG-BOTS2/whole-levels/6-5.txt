@@ -1,4 +1,4 @@
-6-5 at 86d0e9ec47dfaad44c91db9add7ce6d1e0fdfa0b, Normal, layout 1. Leaps: hand 1.2, 200/200/300 goes. The looks: the bots' way and body with the hand's lateness on every pair of ears (hand-eye/, a CANDIDATE), 40 plays each; 'own': the bots' own eye, 12 each; 'blind': they never see the ears, 6 each. All with basket-bot.patch (a bot's fault: without it every play loses one more at x 12,481). 'caught' is part of 'tries': no heart.
+6-5 at 86d0e9ec47dfaad44c91db9add7ce6d1e0fdfa0b, Normal, layout 1. Leaps: hand 1.2, 200/200/300 goes. The looks: the bots' way and body with the hand's lateness on every pair of ears (hand-eye/, a CANDIDATE), 40 plays each; 'own': the bots' own eye, 12 each; 'blind': they never see the ears, 6 each. All with a cure of a bot fault that ENG-W6BASKET has on their own branch too (without it every play loses one more at x 12,481). 'caught' is part of 'tries': no heart.
 6-5 crossing by crossing: misses in 100 (fell / came down lower; "got nowhere" left out); sure | ordinary | child; then where a child misses
 x 580-1862 y 1540 (6)    0 (0/0) |   0 (0/0) |   0 (0/0)   
 x 3020-3670 y 1550 (4)    0 (0/0) |   0 (0/0) |   0 (0/0)   
