@@ -116,7 +116,7 @@ import { farness, spireCamX, type SpireSpec } from './spire/spire.ts';
 import { heldBits, lookAtPanel, PANEL_LOOK, panelLookU, startPanelLook, stepPanelLook, type PanelLook } from './pieces/lookDownPiece.ts';
 import { CLIMB_TIP, drawSpireClimbs, spireClimbRelease, warmSpireClimb } from './spire/spireClimb.ts';
 import { spireFernRelease, warmSpireFern } from './spire/spireFern.ts';
-import { drawFarCloud, FOOT_MIST, spireFootRelease } from './spire/spireFoot.ts';
+import { drawFarCloud, farCloudShows, FOOT_MIST, spireFootRelease } from './spire/spireFoot.ts';
 import { clipOutsideRock, drawSpire, FAR_LIGHT, LEDGE_LOOK, spireArtRelease, warmSpireArt } from './spire/spireArt.ts';
 import { SpireCtx } from './spire/spireCtx.ts';
 import { drawSpireFalls, drawSpireSpray } from './spire/spireFalls.ts';
@@ -10451,15 +10451,19 @@ export class GameEngine {
     // (the backdrop only round the rock: the rock is opaque, so what it covers is never drawn, spireArt.ts clipOutsideRock)
     // (how much the far face is at the front: its falls behind the spire and its own light, spire.ts farness)
     const far = farness(s, this.camera.x + vw / 2);
+    // (and the backdrop's own foot is in a far bank of cloud: a spire has no ground to cover it. What that bank hides whole, the strips' foot,
+    //  the mist and the falls under its line, is never painted: it was, every frame, ENG-SPIREFOOT 2)
+    const cloudAt = stripsFoot(worldId, this.camera.y, vh, stripVh);
     ctx.save();
-    clipOutsideRock(ctx, s, vw / 2, this.camera.y, vw, vh);
+    clipOutsideRock(ctx, s, vw / 2, this.camera.y, vw, vh, farCloudShows(cloudAt, vh));
     renderScenery(ctx, worldId, this.camera.x, this.camera.y, vw, vh, this.gameTime, this.quality > 0, stripVh);
     // (a far view laid by its level, layer 'far': after the strips, behind the rock and everything in the world, as on a flat stage)
     if (this.pieces.length) drawPieces(this.pieces, ctx, 'far', this.pieceHost);
     // (the far face: the falls pour past behind the spire, World 4's own falls, faded in by the angle round)
     if (far > 0.02) drawSpireFalls(ctx, vw / 2, s.r, FAR_LIGHT.fallsOut, vh, this.gameTime, far);
-    // (and the backdrop's own foot in a far bank of cloud: a spire has no ground to cover it)
-    const cloudAt = stripsFoot(worldId, this.camera.y, vh, stripVh);
+    ctx.restore();
+    ctx.save();
+    clipOutsideRock(ctx, s, vw / 2, this.camera.y, vw, vh);
     drawFarCloud(ctx, this.camera.x, vw, vh, this.gameTime, dpr * this.zoom, cloudAt, s.top - this.camera.y < cloudAt - vh * 0.25 ? [vw / 2 - s.r + 2, vw / 2 + s.r - 2] : null);
     if (far > 0.02) drawSpireSpray(ctx, vw / 2, s.r, cloudAt - FOOT_MIST.far.over, this.gameTime, far);
     ctx.restore();

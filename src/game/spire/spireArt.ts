@@ -570,16 +570,19 @@ function drawLedges(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireView, b
 /**
  * Clip the next draws to the view outside the rock (CSS px, the caller's own transform): the rock is opaque, so the backdrop under it is
  * never drawn (PERFORMANCE-RULES §2.5; one clip of up to three rectangles a frame), and neither is what the bank of cloud at its foot
- * covers whole (spireFoot.ts solidY, where the rock stops). The caller restores.
+ * covers whole (spireFoot.ts solidY, where the rock stops); `shows`: and only in these stretches of it, top to
+ * bottom (spireFoot.ts farCloudShows). The caller restores.
  */
-export function clipOutsideRock(ctx: CanvasRenderingContext2D, s: SpireSpec, axis: number, camY: number, vw: number, vh: number): void {
+export function clipOutsideRock(ctx: CanvasRenderingContext2D, s: SpireSpec, axis: number, camY: number, vw: number, vh: number, shows: ReadonlyArray<readonly [number, number]> = [[0, vh]]): void {
   const x0 = axis - s.r + 1, x1 = axis + s.r - 1, y0 = Math.max(0, s.top - camY + 1), y1 = Math.max(0, Math.min(vh, solidY(s) - camY + 1));
   ctx.beginPath();
-  if (x1 <= x0 || y1 <= y0) ctx.rect(0, 0, vw, y1);
-  else {
-    ctx.rect(0, 0, x0, y1);
-    ctx.rect(x1, 0, vw - x1, y1);
-    if (y0 > 0) ctx.rect(x0, 0, x1 - x0, y0);
+  for (const [a, to] of shows) {
+    const b = Math.min(to, y1);
+    if (b <= a) continue;
+    if (x1 <= x0 || b <= y0) { ctx.rect(0, a, vw, b - a); continue; }
+    ctx.rect(0, a, x0, b - a);
+    ctx.rect(x1, a, vw - x1, b - a);
+    if (y0 > a) ctx.rect(x0, a, x1 - x0, y0 - a);
   }
   ctx.clip();
 }
