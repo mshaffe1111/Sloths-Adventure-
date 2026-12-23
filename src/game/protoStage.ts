@@ -86,6 +86,9 @@ export const LOG = { w: 220, h: 100 } as const;
 /** `text` is for screen gestures (the default), `pad` and `keys` for the on-screen pad and a keyboard */
 export interface StageHint {
   x: number; text: string; pad: string; keys: string; shown?: boolean;
+  /** a water line (openWater.ts, ENG-SWIM): what it teaches. Once he has done it the line goes, and one still to come is never said */
+  does?: 'swim' | 'dive' | 'leap' | import('./clawRoot.ts').ClawMove;
+  done?: boolean;
   /** only when Pokey is this low or lower (fell to the floor) */
   belowY?: number;
   /** only when Pokey is this high or higher (a climbing stage: the hint waits for his height, not his x) */

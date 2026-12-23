@@ -7,6 +7,9 @@
  * Then it walks the graph from the spawn point and checks the exit, the checkpoints,
  * and the quota items are all reachable.
  */
+import { mudDug } from './softMud.ts'; // (ENG-W6MUD)
+import { swimView } from './openWater.ts'; // (ENG-SWIM)
+import { clawLinks } from './clawReach.ts'; // (ENG-W6CLAW)
 import { spireKindFaults } from './spire/spireKinds.ts';
 import { spireDoorFaults } from './spire/spireDoor.ts';
 import { netJoins, netsHeld, netTouches } from './net.ts';
@@ -785,6 +788,8 @@ export function validateAsJudged(stage: GeneratedStage, opts: CheckOptions = {})
 export function validateStage(stage: GeneratedStage, opts: CheckOptions = {}): CheckResult {
   // (steps and pads that come and go are a way on, and only those: comesAndGoes.ts, ENG-W5H)
   stage = asIfThere(stage);
+  stage = swimView(stage); // (ENG-SWIM: clear water is a floor to him, openWater.ts)
+  stage = mudDug(stage); // (ENG-W6MUD: soft mud is a way through, softMud.ts)
   // (a friends' chimney is walked with every friend come: its steps whole, its roots hung; friends.ts friendsFaults makes that so first)
   stage = friendsSolved(stage);
   // (World 4's patience spots: walked with every bud able to lift, its pad a lift; and, once, on the top call, no order of growing them
@@ -1410,6 +1415,9 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
         link(pid(b), pid(a));
       }
     }
+
+    // (ENG-W6CLAW: the marked roots' undersides, clawReach.ts: rolled to, caught, let go of)
+    if (stage.clawRoots?.length) for (const [a, b] of clawLinks(stage.clawRoots, plats, allowGlide)) link(a, b);
 
     // 3b'. the soldiers' lines over the white (4-4; lineLinks, ENG-44A): each line a node, linked by the hops and swings that reach it
     if (ropesCount) {

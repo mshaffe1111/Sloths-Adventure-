@@ -165,6 +165,27 @@ export interface GeneratedStage {
   cascades?: import('./pieces/fallsPiece.ts').FallsBox[];
   /** THE MOSS SLIDE's runs (mossSlide.ts; pieces/mossPiece.ts draws them; direct/lay.ts Beat.moss): wet moss he slides down */
   moss?: import('./mossSlide.ts').MossRun[];
+  /** OPEN WATER (openWater.ts; pieces/openWaterPiece.ts runs and draws it; direct/lay.ts Beat.water): clear, to swim in, and gray, a heart and the way back */
+  openWater?: import('./openWater.ts').OpenWaterRow[];
+  /** THE CLAW's marked roots (clawRoot.ts; direct/lay.ts Beat.clawRoots): he rolls under them, hangs, comes back on top, catches them (ENG-W6CLAW) */
+  clawRoots?: import('./clawRoot.ts').ClawRoot[];
+  /** RINGS, THEN UP (ringsUp.ts; pieces/ringsPiece.ts runs and draws it; direct/lay.ts Beat.rings): what comes up out of its gray water, where and when */
+  ringsUp?: import('./ringsUp.ts').RingsRow[];
+  /** THE V (theV.ts; pieces/theVPiece.ts runs and draws it; direct/lay.ts Beat.theV): who strolls under him in its gray water */
+  theV?: import('./theV.ts').VRow[];
+  // [ENG-W6MUD] soft mud he digs (softMud.ts, pieces/mudPiece.ts; Beat.digs); Dot's place (dotPlace.ts, pieces/dotPlacePiece.ts; Beat.dot); the jackfruit (jackfruit.ts, pieces/jackfruitPiece.ts)
+  softMud?: import('./softMud.ts').Dig[];
+  dotPlaces?: import('./dotPlace.ts').DotRow[];
+  jackfruit?: import('./jackfruit.ts').JackRow[];
+  /** the lunch bell far off, and the birds go quiet (lunchBell.ts, pieces/bellPiece.ts; Beat.bell) */
+  bells?: import('./lunchBell.ts').BellRow[];
+  /** WATER TO A MARK (tide.ts; pieces/tidePiece.ts moves it; direct/lay.ts Beat.tides): which of its open waters rise and sink because he did something, ENG-W6TIDE */
+  tides?: import('./tide.ts').TideLaid[];
+  /** ONE SLOW LOOK ALONG IT (lookAlong.ts; pieces/lookAlongPiece.ts; direct/lay.ts Beat.lookAlong): the picture travels a stretch once as he stands at its flag, ENG-W6TIDE */
+  lookAlong?: import('./lookAlong.ts').LookAlongRow[];
+  /** WHEELS HE TURNS, and the bucket chains they set going (wheels.ts; pieces/turnPiece.ts; direct/lay.ts Beat.wheels, Beat.buckets), ENG-W6TIDE */
+  wheels?: import('./wheels.ts').WheelLaid[];
+  buckets?: import('./wheels.ts').BucketLaid[];
   /** ROCKS ACROSS A SLOPE (slideRocks.ts; the moss piece runs them; direct/lay.ts Beat.slideRocks): set off by him, over a moss run */
   slideRocks?: import('./slideRocks.ts').SlideRock[];
   /** THE LAST LIP (pieces/edgeExitPiece.ts; direct/lay.ts Beat.edgeExit): the shrine at a sheer edge, and the played ending off it */
