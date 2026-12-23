@@ -39,9 +39,10 @@ export class OpenWaterPiece implements StagePiece {
   readonly layers: readonly PieceLayer[] = ['under', 'back', 'world', 'front'];
   readonly rows: readonly OpenWaterRow[];
   private readonly pools: Array<CalmPool | null>;
-  private readonly beds: Bed[][];
+  /** each water's floors as beds (a piece that moves the water reads them: ENG-W6TIDE) */
+  readonly beds: Bed[][];
   /** the beds' ends have been fitted to the banks' painted faces (once the ground's art is in) */
-  private fitted = false;
+  fitted = false;
   private readonly platforms: readonly Platform[];
   /** each row's roots, as World 6's painted root shelves */
   private readonly roots: StiltLedge[][];

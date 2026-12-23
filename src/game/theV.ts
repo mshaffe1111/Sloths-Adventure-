@@ -14,7 +14,7 @@
 import type { OpenWaterRow } from './openWater.ts';
 import { HIM, RINGS, RISERS, type RingsRow, type RingsTimes } from './ringsUp.ts';
 import type { ClawRoot } from './clawRoot.ts';
-import { ROPE_SAG } from './rope.ts';
+import { HANG_DROP, ROPE_SAG } from './rope.ts';
 import type { Platform, Rope } from './types.ts';
 import { lightReach } from './waterLight.ts';
 
@@ -35,6 +35,12 @@ export const V = {
   eat: 6, easyEat: 1.4, burp: 0.9,
   /** a prod at somebody else: its rings (s) and how high (px) */
   prodRings: 0.6, prodHigh: 30, prods: 2,
+  /** the fruit he gives back: up, held out, down again (s), its point this high over the ground Pokey stands on (px: his ear), and how near he must stand (px) */
+  give: { up: 1.7, hold: 1.6, down: 1.5, ear: 66, near: 60 },
+  /** walking along with him for this long (s), then both of them stopped this long: he noticed; and then he leaves him this long before the first poke */
+  along: 0.4, both: 0.3, after: 1.8,
+  /** the first poke of all waits for that this long (s), for one who only stands there */
+  notice: 4,
 } as const;
 /** his toes under the root he hangs from (px): creeping, and tucked up (heroRope.ts drawRopeTuck draws them there); and how long he must be still (s) */
 export const TOES = { down: 94, up: 70, still: 0.1 } as const;
@@ -62,9 +68,12 @@ export interface VRow {
   cross?: readonly [number, number];
   /** somebody else he prods, once Pokey is past `from`: twice (or `times`), and he gives up and goes. A piece that moves says where (TheVPiece.prodAt) */
   prods?: { name: string; x: number; from: number; times?: number };
+  /** once, on dry ground by the water's edge at x (its top at `floor`): the spear rises slowly beside Pokey's ear with a fruit on it, waits, and sinks. It
+   *  never hurts. Then he is gone */
+  gives?: { x: number; floor: number };
 }
 /** the moments a line may wait on (direct/lay.ts Say.on) */
-export const V_MOMENTS = { seen: 'v:seen', dry: 'v:dry', mud: 'v:mud', eats: 'v:eats', burp: 'v:burp', short: 'v:short', lit: 'v:lit', gone: 'v:gone' } as const;
+export const V_MOMENTS = { seen: 'v:seen', dry: 'v:dry', mud: 'v:mud', eats: 'v:eats', burp: 'v:burp', short: 'v:short', lit: 'v:lit', gone: 'v:gone', stops: 'v:stops', gives: 'v:gives' } as const;
 
 /** a poke's times on this setting (ringsUp.ts ringsAt reads them); `every` is not used: he pokes when he is ready */
 export const pokeTimes = (easy: boolean): RingsTimes => ({ rings: RINGS.rings * (easy ? RINGS.easy : 1), every: Infinity, turn: 0, up: RINGS.rise + RINGS.hang + RINGS.drop });
@@ -132,7 +141,15 @@ export function vFaults(rows: readonly VRow[], water: readonly OpenWaterRow[], p
       if (inMud(r, f.x)) bad.push(`${name}: ${at} would fall on the mud`);
       if ((w.lights ?? []).some((l) => { const [a, b] = lightReach(l, easy); return f.x > a - 30 && f.x < b + 30; })) bad.push(`${name}: ${at} would fall in the light, where he never goes`);
       if (tops.some((p) => f.x > p.x - 16 && f.x < p.x + p.width + 16 && w.y - p.y < f.up)) bad.push(`${name}: ${at} would land on a root, not in the water`);
-      if (!platforms.some((p) => p.type === 'solid' && !p.bed && Math.abs(w.y - p.y + 40 - f.up) < 45 && f.x > p.x - 85 && f.x < p.x + p.width + 85)) bad.push(`${name}: ${at} hangs ${f.up} px over the water: no root near it to knock it down from`);
+      // (from a root's top, or hanging: his fist is 40 px over his feet, his feet HANG_DROP under his hands)
+      const near = (x0: number, x1: number, feet: number) => Math.abs(feet + 40 - f.up) < 45 && f.x > x0 - 85 && f.x < x1 + 85;
+      if (!platforms.some((p) => p.type === 'solid' && !p.bed && near(p.x, p.x + p.width, w.y - p.y)) && !claws.some((q) => near(q.x0, q.x1, w.y - q.y - q.thick - HANG_DROP)) && !ropes.some((q) => near(q.x0, q.x1, w.y - q.y - HANG_DROP))) bad.push(`${name}: ${at} hangs ${f.up} px over the water: no root near it to knock it down from`);
+    }
+    if (r.gives) {
+      const g = r.gives, off = Math.max(r.x0 - g.x, g.x - r.x1), at = `${name}: he gives the fruit back at x ${g.x}`;
+      if (!(off >= 0 && off <= V.give.near)) bad.push(`${at}, not on the bank within ${V.give.near} px of his stretch`);
+      if (!platforms.some((p) => p.type === 'solid' && Math.abs(p.y - g.floor) < 1 && g.x >= p.x && g.x <= p.x + p.width)) bad.push(`${at}, where no ground lies at y ${g.floor}`);
+      if (w.y - g.floor + V.give.ear > RISERS.spear.tall - 10) bad.push(`${at}, ${w.y - g.floor} px over the water: over ${RISERS.spear.tall - 10 - V.give.ear}, longer than his spear`);
     }
     if (r.prods && !((r.prods.times ?? V.prods) >= 1 && r.prods.x >= r.x0 && r.prods.x <= r.x1)) bad.push(`${name}: he prods '${r.prods.name}' at x ${r.prods.x}, not in his stretch`);
   });
