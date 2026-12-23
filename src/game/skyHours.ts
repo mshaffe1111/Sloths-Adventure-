@@ -9,7 +9,7 @@
  *   earth   laid over the banks' paint: their dark stays dark, their colour goes the hour's way
  *   edge    the light along the top he walks on, the clearest line in the picture
  *   clear   clear water top to foot, at 0, 0.1, 0.45 and 1; always the friendliest thing in the picture
- *   gray    gray water top to foot, at 0, 0.45 and 1; flat, never any light in it; darker than the clear by GAP at every hour (skyHours.test.ts)
+ *   gray    gray water top to foot, at 0, 0.45 and 1; flat, never any light in it, and GRAY at every hour, only a breath of the hour in it; darker than the clear by GAP at every hour (skyHours.test.ts)
  */
 export type Rgba = readonly [number, number, number, number];
 export interface SkyHour {
@@ -18,10 +18,14 @@ export interface SkyHour {
   pale?: number;
   edge: Rgba;
   wood: Rgba;
-  /** the world's own fireflies drift in this hour (scenery.ts): at dusk alone. By day there are none, and at night the only ones are those a level lays */
+  /** the world's own fireflies drift in this hour (scenery.ts): at dusk and under the shut roof. By day there are none, and at night the only ones are those a level lays */
   flies?: true;
   /** behind Pokey, soft (scenery.ts lanePool): light at every hour, so he is the dark shape on it and never stands in a smudge */
   pool: { col: string; a: number };
+  /** how much of its soft light an unlit flag has (readable.ts drawFlagAura; unset: all): in the dark it is a place to go, never the brightest thing there */
+  flag?: number;
+  /** what falls through a hole in the crowns: this hour's sun or moon (waterLightArt.ts, roofLeafArt.ts) */
+  sun: string;
   clear: readonly [string, string, string, string];
   /** the clear water's surface, its wide band and its narrow one, under the white line */
   top: readonly [Rgba, Rgba];
@@ -31,54 +35,68 @@ export interface SkyHour {
 }
 export const SKY_HOURS: Readonly<Record<string, SkyHour>> = {
   w6noon: {
+    sun: '#fffbe4',
     earth: [126, 108, 66, 0.16], edge: [255, 244, 190, 0.38], wood: [196, 184, 138, 0.18], pool: { col: '#eefbe8', a: 0.3 },
-    clear: ['#c4f7e4', '#86e2d0', '#44b0a8', '#22848a'], top: [[172, 246, 228, 0.55], [220, 255, 242, 0.8]], gray: ['#7f8884', '#66706b', '#4a5350'],
+    clear: ['#c8f4f0', '#86dfe0', '#3ea9bd', '#1f7a96'], top: [[172, 246, 228, 0.55], [220, 255, 242, 0.8]], gray: ['#7f8789', '#676f71', '#4b5254'],
     sand: ['#fff3c8', '#f3dca0', '#d8ba80', '#ae9262'],
   },
   w6white: {
+    sun: '#fffdf2',
     earth: [204, 194, 166, 0.3], pale: 0.24, edge: [255, 252, 232, 0.55], wood: [232, 224, 198, 0.36], pool: { col: '#fffdf2', a: 0.34 },
-    clear: ['#ecfaea', '#b4ecda', '#66c0b2', '#3a9690'], top: [[214, 248, 232, 0.55], [246, 255, 246, 0.85]], gray: ['#9a9480', '#857e66', '#645e49'],
+    clear: ['#f6f6e2', '#d2ecd8', '#8fc9b6', '#5a9f92'], top: [[214, 248, 232, 0.55], [246, 255, 246, 0.85]], gray: ['#919593', '#7b7f7c', '#5b5f5d'],
     sand: ['#fffaea', '#f6ead0', '#ddcda8', '#b9a884'],
   },
   w6honey: {
+    sun: '#ffeaa6',
     earth: [148, 104, 50, 0.32], edge: [255, 208, 116, 0.52], wood: [204, 156, 92, 0.38], pool: { col: '#fff0c4', a: 0.32 },
-    clear: ['#fbe6b0', '#b9e0ba', '#4fa99f', '#1f7a7c'], top: [[255, 232, 168, 0.5], [255, 246, 212, 0.78]], gray: ['#96866a', '#7d6e52', '#574b34'],
+    clear: ['#ffe6a4', '#d6dc9c', '#7fae7e', '#3a7a62'], top: [[255, 232, 168, 0.5], [255, 246, 212, 0.78]], gray: ['#878885', '#6f706d', '#4b4d4a'],
     sand: ['#ffe9ac', '#f2cd7e', '#d2a558', '#a47c3e'],
   },
   // (the water and the sand: DIRECT-64's, the lead's pick)
   w6copper: {
+    sun: '#ffd08c',
     earth: [142, 78, 46, 0.34], edge: [255, 160, 96, 0.52], wood: [190, 118, 82, 0.4], pool: { col: '#ffe0b8', a: 0.3 },
-    clear: ['#eab68c', '#c08d72', '#3f6f74', '#143c48'], top: [[255, 206, 160, 0.5], [255, 232, 204, 0.75]], gray: ['#5c443f', '#4a3632', '#33241f'],
+    clear: ['#eab68c', '#c08d72', '#3f6f74', '#143c48'], top: [[255, 206, 160, 0.5], [255, 232, 204, 0.75]], gray: ['#4a494b', '#3b3b3c', '#272729'],
     sand: ['#e0955c', '#d4864a', '#bc723b', '#97582d'],
   },
   w6plum: {
+    sun: '#ffd3a4',
+    flag: 0.8,
     flies: true, earth: [92, 62, 102, 0.4], edge: [236, 170, 216, 0.38], wood: [134, 102, 150, 0.4], pool: { col: '#ffd6ec', a: 0.24 },
-    clear: ['#e2bcf0', '#92b8ea', '#3f84c6', '#1f5292'], top: [[226, 186, 244, 0.5], [246, 226, 255, 0.78]], gray: ['#5a4a64', '#463950', '#2d2536'],
+    clear: ['#ecb8e6', '#a8a6e4', '#5a78c2', '#2e4a8c'], top: [[226, 186, 244, 0.5], [246, 226, 255, 0.78]], gray: ['#4e5058', '#3c3e46', '#25282f'],
     sand: ['#e6c2d8', '#cfa0c0', '#a87aa0', '#7c567c'],
   },
   w6night: {
+    sun: '#dce9ff',
     earth: [40, 58, 92, 0.46], edge: [138, 178, 226, 0.4], wood: [76, 100, 138, 0.46], pool: { col: '#9cc0f0', a: 0.22 },
-    clear: ['#8ed4e2', '#46acc2', '#227892', '#124560'], top: [[128, 206, 226, 0.5], [204, 240, 250, 0.78]], gray: ['#363e4c', '#2a313e', '#191e29'],
+    flag: 0.62,
+    clear: ['#8ed4e2', '#46acc2', '#227892', '#124560'], top: [[128, 206, 226, 0.5], [204, 240, 250, 0.78]], gray: ['#373f45', '#2b3237', '#191f24'],
     sand: ['#a6bcd8', '#8aa2c4', '#677fa2', '#475a7a'],
   },
   w6predawn: {
+    sun: '#e8effc',
+    flag: 0.85,
     earth: [78, 92, 120, 0.4], edge: [200, 214, 236, 0.44], wood: [124, 138, 166, 0.4], pool: { col: '#e2ecf8', a: 0.28 },
-    clear: ['#d4eaee', '#8ed0d8', '#4096a8', '#1e627a'], top: [[190, 226, 236, 0.5], [234, 248, 252, 0.8]], gray: ['#5a6070', '#4b515f', '#343843'],
+    clear: ['#dfe8f0', '#a6c8dc', '#5a90ac', '#2a5a78'], top: [[190, 226, 236, 0.5], [234, 248, 252, 0.8]], gray: ['#5a6168', '#4b5258', '#33393e'],
     sand: ['#dcdfe0', '#c0c6cc', '#98a2ae', '#707a88'],
   },
   w6ink: {
+    sun: '#fffcf2',
     earth: [86, 90, 94, 0.46], pale: 0.18, edge: [230, 226, 218, 0.46], wood: [132, 130, 126, 0.42], pool: { col: '#fbf9f4', a: 0.32 },
-    clear: ['#dcf2ec', '#a2e0da', '#62b8b8', '#38868a'], top: [[206, 240, 234, 0.5], [242, 254, 250, 0.8]], gray: ['#807c76', '#6c6863', '#4c4945'],
+    clear: ['#eef4f0', '#c2dcd8', '#86b4b4', '#4c7c82'], top: [[206, 240, 234, 0.5], [242, 254, 250, 0.8]], gray: ['#787d7f', '#65696b', '#464a4c'],
     sand: ['#e6e2d8', '#cdc8bc', '#a8a398', '#7e7a70'],
   },
   w6gold: {
+    sun: '#ffedb8',
     earth: [156, 94, 58, 0.24], edge: [255, 216, 140, 0.55], wood: [222, 162, 110, 0.32], pool: { col: '#fff0cc', a: 0.32 },
-    clear: ['#ffeabc', '#bce8c8', '#5fbaaa', '#2c8884'], top: [[255, 236, 186, 0.5], [255, 250, 226, 0.8]], gray: ['#92808a', '#7d6a76', '#5a4a54'],
+    clear: ['#ffeabc', '#bce8c8', '#5fbaaa', '#2c8884'], top: [[255, 236, 186, 0.5], [255, 250, 226, 0.8]], gray: ['#83858a', '#6e6f75', '#4d4e54'],
     sand: ['#ffeab8', '#f4d08e', '#d6aa6a', '#a9824e'],
   },
   w6roof: {
-    earth: [36, 74, 54, 0.44], edge: [134, 214, 160, 0.36], wood: [74, 110, 86, 0.44], pool: { col: '#a8ecc4', a: 0.22 },
-    clear: ['#a8f4d0', '#58c8a0', '#2c9074', '#14584a'], top: [[150, 240, 200, 0.5], [216, 255, 236, 0.78]], gray: ['#34433b', '#28352f', '#18211d'],
+    sun: '#fff8d2',
+    flag: 0.62,
+    flies: true, earth: [36, 74, 54, 0.44], edge: [134, 214, 160, 0.36], wood: [74, 110, 86, 0.44], pool: { col: '#a8ecc4', a: 0.22 },
+    clear: ['#a8f4d0', '#58c8a0', '#2c9074', '#14584a'], top: [[150, 240, 200, 0.5], [216, 255, 236, 0.78]], gray: ['#384142', '#2b3435', '#192022'],
     sand: ['#b6d0ac', '#94b48e', '#6c8c6c', '#4a664c'],
   },
 };

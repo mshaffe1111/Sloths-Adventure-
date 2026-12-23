@@ -54,4 +54,26 @@ Found, not mine: toy 6-63, the kid bot, Easy, seed 7 fails here and on 86f9e3bbf
 Drawing only: one file, pieces/clawRootPiece.ts. A tree's foot runs out into the root both ways over about its own width, its bark's lines turning into the root's; the root
 is up to 9 px thicker under a tree. The spikes the lead saw in 6-2 were stumps 300 px tall: over 200 px a stump is now drawn as a tree, out of the picture; under it, broken
 off with pale wood on top. Before and after: stills/one-body-before-after-*.jpg (stumps laid for the picture only; no toy has them). moves-1-2-* and moves-3-4-* shot again.
-Rough: a tall stump's solid still ends at its `up`, so the picture is taller than the wood. No jump reaches it from the root; something higher could.
+A tall stump's wood now goes as high as its picture: into the first floor over it, or to the top a trunk has (y -600). Never through a storey.
+
+## THE LEVEL CHECK AND THE BOTS, FOR 6-8 (12-23)
+- A chain of lianas is read on hand-made stages, right and left (levelCheck.ts 3a); a wall across the whole leap shuts it, a lower one is not looked at. lianaChainDirect.test.ts, 8 tests.
+- A second jump to and from an underside (clawReach.ts), held against the engine at 30 places. A bot still never does one to an underside, and tools/inspect/route.ts does not ask it to.
+- Off a swinging liana to a root (lianaRoots; the bots' `swing` in clawSkill.ts). 216 of 216 home on 6-67 and 6-68, 206 cleanly; skill off, 25 of 72.
+- Stilts over a tide stood on its highest mark, so 6-8's ended in the air (DIRECT-68 saw it): now they ask the water where it stands.
+- A tree that goes up into a storey is drawn behind it: stills/tree-into-a-storey-both.jpg (laid for the picture; no toy has it).
+- On the brushstroke every part of the Claw is in ink where he has not been, stilts too: stills/stilt-in-ink-both.jpg (a stilt, a tree and a tide laid on toy 6-83 for the picture only).
+  Its last hand's breadth in gray water too: stills/stilt-foot-in-ink-both.jpg. Rough: a leg in CLEAR water stays in colour on bare paper.
+
+## THE WHOLE ROUND ON 209b79f76 (12-23)
+- Lock, 16 layouts, against 9dc08cb3: 102 of 102 stages unchanged, 3264 builds, 0 moved (logs/lock16-209b79f7-vs-9dc08cb3.txt).
+- Drawcheck, alone: 6-65, 6-66, 6-67, 6-83, 6-5, 1-4, both shapes, 12 of 12, PASS (logs/drawcheck-209b79f7.txt). Not the gate's whole list, and no toy has a stilt in ink.
+- Every toy's bots: 1803 of 1836 home (logs/bots-all-toys-209b79f7.txt). The 33 that failed are on 6-73 (23), 6-74 (8), 6-76 (1) and 6-63 (1, the kid, Easy, seed 7, x 4179), and the same
+  toys give the same lines on e87fa94c0 without this work. The Claw's four: 432 of 432.
+FOUND, NOT MINE: the ink stamp's flat 40 px squares show as hard bands on tall wood (stills/ink-hard-bands-for-stroke-upright.jpg; strokeArt.ts stampInked).
+FOUND, NOT MINE: World 6's thin plank looks sawn along its underside. It is the kit's picture of a whole stump standing on the ground (assets/kits/w6.webp), squashed into a shelf.
+
+## AFTER THAT ROUND (12-23)
+- The bots' let-go from a liana: a press that did not take him off was never made again, and the thumb left on Jump climbed him to the liana's top for 20 s (6-8, adult and kid). Now it is
+  made again after 0.4 s. On 6-8 itself (899f54320, TIDE_SKILL off): 32 of 32 to the door, nobody lifted on: 26 Normal, 6 Easy. No test of its own: my small copy of the row never showed it.
+- A tall stump under another marked root is broken off as high as it was laid: grown into that root it stood where he hangs.

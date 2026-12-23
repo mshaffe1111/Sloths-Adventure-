@@ -85,7 +85,7 @@ import { basketBotStep } from './basketSkill.ts'; // (ENG-W6BASKET)
 import { clawBotStep } from './clawSkill.ts'; // (ENG-W6CLAW)
 import { mudBotStep } from './mudSkill.ts'; // (ENG-W6MUD)
 import { tideBotStep, TIDE_SKILL } from './tideSkill.ts'; // [ENG-W6TIDE]
-import { tideDeck, tideWay } from './tideWay.ts'; // [ENG-W6TIDE]
+import { tideDeck, tideStops, tideWay } from './tideWay.ts'; // [ENG-W6TIDE]
 import { firefliesBotStep, notIn } from './firefliesSkill.ts'; // (ENG-W6LIGHTS)
 import { herdBotStep } from './herdSkill.ts'; // (ENG-W6HERD)
 import type { OpenWaterPiece } from '../../src/game/pieces/openWaterPiece.ts'; // (ENG-SWIM)
@@ -2839,7 +2839,7 @@ export class FirstTimerRun {
         return true;
       };
     }
-    const tideW = !opts.route && TIDE_SKILL.on && ((this.sim.stage as Stage).tides?.length || (this.sim.stage as Stage).wheels?.length) ? tideWay(this.sim.stage as never, TIDE_SKILL.order) : null; // [ENG-W6TIDE]
+    const tideW = !opts.route && TIDE_SKILL.on && tideStops(this.sim.stage as never).length /* (a tide with nothing to do changes no way: the bots keep their own) */ ? tideWay(this.sim.stage as never, TIDE_SKILL.order) : null; // [ENG-W6TIDE]
     const laid = opts.route ?? tideW?.pts /* [ENG-W6TIDE] */ ?? laidWay(this.id, who.setting); // (a level that marks its own way: laidWays.ts, ENG-BOTS2)
     let pts = laid;
     const st = this.sim.stage as Stage;
