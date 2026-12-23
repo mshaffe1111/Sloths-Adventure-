@@ -46,7 +46,7 @@ export const STROKE = {
  * draws back first (`back`) and the whole climb stands there as the line goes up it; on a sideways one it is a long scroll that rolls up with the
  * line, near enough to read, and only then draws back to the whole of it
  */
-export const LOOK_BACK = { in: 0.35, back: 1.3, line: 4.4, rest: 1.4, /** sideways: the scroll is this share of the view wide as it rolls */ wide: 0.6, /** his line is this many times as wide in it */ fat: 2.4 } as const;
+export const LOOK_BACK = { in: 0.35, back: 0.9, line: 4.6, rest: 1.6, /** the picture whole, he signs it over so long */ sign: 0.7, /** sideways: the scroll is this share of the view wide as it rolls */ wide: 0.74, /** his line is this many times as wide in it */ fat: 2.4 } as const;
 export const lookBackSecs = LOOK_BACK.in + LOOK_BACK.back + LOOK_BACK.line + LOOK_BACK.rest;
 
 /** the picture may be this many times as tall as it is wide: past it Pokey's line is a thread down the middle of a sideways screen */

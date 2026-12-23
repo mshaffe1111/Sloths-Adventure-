@@ -120,6 +120,12 @@ function ahead(w: NeighboursPiece, x: number, d: number, but?: Neighbour): Neigh
   for (const q of w.rows) if (q !== but && (q.b.x - x) * d > 0 && (!best || (best.b.x - q.b.x) * d > 0)) best = q;
   return best;
 }
+/** is there ground to stand on between two edges (px), about as high as he stands: then that is his next hop, not the back past it (DIRECT-63's find: he stood
+ *  for good on a back, waiting for one that lay past a pillar of earth) */
+const groundBetween = (platforms: readonly Platform[], from: number, to: number, y: number): boolean => {
+  const a = Math.min(from, to) + 8, z = Math.max(from, to) - 8;
+  return platforms.some((q) => q.type === 'solid' && !q.broken && !q.bed && q.art !== 'kit' && q.x < z && q.x + q.width > a && q.y > y - 130 && q.y < y + 110);
+};
 export function herdBotStep(bot: unknown): Step {
   const b = bot as Bot;
   if (!HERD_SKILL.on || !(b.sim.stage as { neighbours?: unknown }).neighbours) return null;
@@ -148,6 +154,7 @@ export function herdBotStep(bot: unknown): Step {
     if (here.row.yawns && faceOf(here.row) === d && here.gapeT > seen && here.gape < 0.97) return atLip(p, here.b, d);
     const next = ahead(w, p.x, d, here);
     const hf = floorOf(here), nf = next && floorOf(next), gap = nf ? (nf.x - hf.x) * d - (nf.w + hf.w) / 2 : Infinity;
+    if (nf && gap > 16 && groundBetween(b.sim.platforms, hf.x + (d * hf.w) / 2, nf.x - (d * nf.w) / 2, p.y)) return null;
     if (next?.row.who === 'heron' && gap < 200) return next.lift > 0.15 || Math.abs(p.vx) > 330 ? atLip(p, here.b, d) : hopTo(b, p, here.b.x + (d * here.b.w) / 2, d, { x: next.b.x, near: 12 });
     if (next && gap < 330) return mouthStep(p, here.b, next, d, seen) ?? nextStep(p, here.b, next.b, d, b, { here: floorOf(here), next: floorOf(next) });
     return null;

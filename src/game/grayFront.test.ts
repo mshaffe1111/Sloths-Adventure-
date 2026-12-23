@@ -14,7 +14,7 @@ const half = (u: number) => { let x = W; while (x > 0 && edgeCloud(x, u, W) < 0.
 
 test('it is no upright wall: short under the waves, longer the deeper, in rolls, with a tongue far ahead along the sand; soft at its rim', () => {
   assert.ok(half(0.1) < W * 0.2 && half(0.6) > half(0.1) + W * 0.1 && edgeRolls(1, W) > edgeRolls(0.05, W) + W * 0.3);
-  assert.ok(half(0.925) > half(0.82) + W * 0.2, `the lowest tongue: ${half(0.925)} by ${half(0.82)}`);
+  assert.ok(half(0.86) > half(0.76) + W * 0.2, `the lowest tongue: ${half(0.86)} by ${half(0.76)}`);
   let turns = 0;
   for (let u = 0.02, was = 0; u < 0.98; u += 0.005) { const d = Math.sign(edgeRolls(u + 0.005, W) - edgeRolls(u, W)); if (was && d && d !== was) turns++; if (d) was = d; }
   assert.ok(turns >= 8, `${turns} turns down its height`);
@@ -24,22 +24,23 @@ test('it is no upright wall: short under the waves, longer the deeper, in rolls,
 test('no slice is cut short of the cloud in it, and none of it is in the water as it starts; it breathes, and its solid side never moves', () => {
   for (let i = 0; i < 20; i++) for (let u = i / 20; u <= (i + 1) / 20; u += 0.01) for (let x = Math.ceil(edgeFar(i / 20, (i + 1) / 20, W) * W) + 1; x < W; x++) assert.ok(edgeCloud(x, u, W) < 0.12, `slice ${i}: ${edgeCloud(x, u, W).toFixed(2)} at ${x}`);
   const spans = (row: OpenWaterRow, front: number, dir: 1 | -1, t: number) => {
-    const out: Array<[number, number]> = [];
+    const out: Array<[number, number]> = [], edge: Array<[number, number]> = [];
     let ox = 0, sx = 1;
     const ctx = { globalAlpha: 1, save() {}, restore() { ox = 0; sx = 1; }, translate(x: number) { ox += x; }, scale(x: number) { sx *= x; }, rotate() {}, getTransform: () => ({ a: 2, d: 2, f: 0 }),
-      drawImage(_: unknown, ...n: number[]) { const x = n.length > 4 ? n[4] : n[0], w = n.length > 4 ? n[6] : n[2], a = ox + sx * x, b = ox + sx * (x + w); out.push([Math.min(a, b), Math.max(a, b)]); } } as unknown as CanvasRenderingContext2D;
+      drawImage(_: unknown, ...n: number[]) { const x = n.length > 4 ? n[4] : n[0], w = n.length > 4 ? n[6] : n[2], a = ox + sx * x, b = ox + sx * (x + w); out.push([Math.min(a, b), Math.max(a, b)]); if (ox === front) edge.push(out[out.length - 1]); } } as unknown as CanvasRenderingContext2D;
     drawMud(ctx, row, front, dir, t, { x0: -1e5, x1: 1e5, y0: -1e5, y1: 1e5 });
-    return out;
+    return { all: out, edge };
   };
   for (const from of ['left', 'right'] as const) {
     const row = { kind: 'clear', x0: 600, x1: 4000, y: 784, bed: 1500, mud: { from, at: 980 } } as OpenWaterRow, dir = from === 'left' ? 1 : -1, start = mudStart(row);
-    assert.equal(spans(row, start, dir, 0).length, 0, `${from}: nothing drawn as it starts`);
+    assert.equal(spans(row, start, dir, 0).all.length, 0, `${from}: nothing drawn as it starts`);
     assert.ok(MUD.edge >= W * 0.54 * 0.99);
     const on = start + dir * 1500, a = spans(row, on, dir, 0), b = spans(row, on, dir, 1.5);
-    assert.ok(a.length >= 20 && a.length <= 30, `${a.length} pictures laid`);
+    // (its body, 20 slices, its billows; and the drowned trees behind it, come in from nothing in 9 steps, a picture every 640 px)
+    assert.ok(a.all.length >= 20 && a.all.length <= 42 && a.edge.length === 20 && b.edge.length === 20, `${a.all.length} pictures laid, ${a.edge.length} slices`);
     const near = (q: [number, number]) => (dir > 0 ? q[0] : q[1]), far = (q: [number, number]) => (dir > 0 ? q[1] : q[0]);
-    for (let i = 1; i <= 20; i++) assert.ok(Math.abs(near(a[i]) - on) < 0.01 && Math.abs(near(b[i]) - on) < 0.01, 'from its front on, always');
-    assert.ok(a.slice(1, 21).filter((q, i) => Math.abs(far(q) - far(b[i + 1])) > 1).length >= 14, 'its slices breathe');
-    for (const q of [...a, ...b]) assert.ok(q[0] >= row.x0 - 60 && q[1] <= row.x1 + 60, 'inside its water');
+    for (let i = 0; i < 20; i++) assert.ok(Math.abs(near(a.edge[i]) - on) < 0.01 && Math.abs(near(b.edge[i]) - on) < 0.01, 'from its front on, always');
+    assert.ok(a.edge.filter((q, i) => Math.abs(far(q) - far(b.edge[i])) > 1).length >= 14, 'its slices breathe');
+    for (const q of [...a.all, ...b.all]) assert.ok(q[0] >= row.x0 - 60 && q[1] <= row.x1 + 60, 'inside its water');
   }
 });

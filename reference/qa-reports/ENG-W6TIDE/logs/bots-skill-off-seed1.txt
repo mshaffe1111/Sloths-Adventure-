@@ -1,0 +1,26 @@
+{"toy":"6-72","bot":"adult","setting":"normal","seed":1,"end":"shrine","time":22,"goal":{"got":1,"need":1},"rescues":1,"turnBacks":0,"lives":0,"hits":0,"hitBy":{},"putBacks":[],"stuck":[{"x":645,"what":"the way on is 100 px up","dur":10.2,"rescued":true}],"at":[636],"verdict":"FAIL"}
+{"toy":"6-72","bot":"adult","setting":"easy","seed":1,"end":"shrine","time":33,"goal":{"got":1,"need":1},"rescues":1,"turnBacks":0,"lives":0,"hits":0,"hitBy":{},"putBacks":[],"stuck":[{"x":902,"what":"nothing in the way the bot can see","dur":10.9,"rescued":true}],"at":[627],"verdict":"FAIL"}
+{"toy":"6-72","bot":"child","setting":"normal","seed":1,"end":"shrine","time":117,"goal":{"got":1,"need":1},"rescues":2,"turnBacks":0,"lives":0,"hits":0,"hitBy":{},"putBacks":[],"stuck":[{"x":659,"what":"a 420 px wall ahead, an open drop ahead, the way on is 420 px up","dur":10.7,"rescued":true},{"x":1125,"what":"a drop of 440 px ahead, the way on is 181 px up","dur":8.5},{"x":485,"what":"fell back down from here 8 times","dur":0,"rescued":true}],"at":[659,1133],"verdict":"FAIL"}
+{"toy":"6-72","bot":"child","setting":"easy","seed":1,"end":"shrine","time":32,"goal":{"got":1,"need":1},"rescues":2,"turnBacks":0,"lives":0,"hits":0,"hitBy":{},"putBacks":[],"stuck":[{"x":659,"what":"a 420 px wall ahead, an open drop ahead, the way on is 420 px up","dur":15.1,"rescued":true},{"x":1093,"what":"the way on is 420 px up","dur":10.5},{"x":485,"what":"fell back down from here 8 times","dur":0,"rescued":true}],"at":[659,971],"verdict":"FAIL"}
+6-72 adult normal: 0/1 PASS, 0/1 CLEAN, times 22 s
+6-72 adult easy: 0/1 PASS, 0/1 CLEAN, times 33 s
+6-72 child normal: 0/1 PASS, 0/1 CLEAN, times 117 s
+6-72 child easy: 0/1 PASS, 0/1 CLEAN, times 32 s
+{"toy":"6-73","bot":"adult","setting":"normal","seed":1,"end":"shrine","time":19,"goal":{"got":1,"need":1},"rescues":2,"turnBacks":0,"lives":0,"hits":0,"hitBy":{},"putBacks":[895,1041,1041,1041],"stuck":[{"x":2401,"what":"a 340 px wall ahead, in a dip 58 px deep, an open drop ahead","dur":8.7,"rescued":true}],"at":[840,2401],"verdict":"FAIL"}
+{"toy":"6-73","bot":"adult","setting":"easy","seed":1,"end":"shrine","time":19,"goal":{"got":1,"need":1},"rescues":2,"turnBacks":0,"lives":0,"hits":0,"hitBy":{},"putBacks":[895,1041,1041,1041],"stuck":[{"x":2401,"what":"a 340 px wall ahead, in a dip 58 px deep, an open drop ahead","dur":9,"rescued":true}],"at":[855,2401],"verdict":"FAIL"}
+{"toy":"6-73","bot":"child","setting":"normal","seed":1,"end":"shrine","time":56,"goal":{"got":1,"need":1},"rescues":2,"turnBacks":0,"lives":1,"hits":0,"hitBy":{"water":1},"putBacks":[1041,1041,1041,1041,1041,1041,1041],"stuck":[{"x":2401,"what":"a 340 px wall ahead, in a dip 58 px deep, an open drop ahead","dur":12.1,"rescued":true}],"at":[840,2401],"verdict":"FAIL"}
+{"toy":"6-73","bot":"child","setting":"easy","seed":1,"end":"shrine","time":52,"goal":{"got":1,"need":1},"rescues":2,"turnBacks":0,"lives":0,"hits":0,"hitBy":{},"putBacks":[1041,1041,1041,1041,1041,1041,1041,1041],"stuck":[{"x":1050,"what":"set down here 8 times","dur":0,"rescued":true},{"x":2401,"what":"a 340 px wall ahead, in a dip 58 px deep, an open drop ahead","dur":16.9,"rescued":true}],"at":[855,2401],"verdict":"FAIL"}
+6-73 adult normal: 0/1 PASS, 0/1 CLEAN, times 19 s
+6-73 adult easy: 0/1 PASS, 0/1 CLEAN, times 19 s
+6-73 child normal: 0/1 PASS, 0/1 CLEAN, times 56 s
+6-73 child easy: 0/1 PASS, 0/1 CLEAN, times 52 s
+{"toy":"6-74","bot":"adult","setting":"normal","seed":1,"end":"shrine","time":29,"goal":{"got":1,"need":1},"rescues":2,"turnBacks":0,"lives":0,"hits":0,"hitBy":{},"putBacks":[4521,4521,4521],"stuck":[{"x":5471,"what":"a 580 px wall ahead, an open drop ahead, the way on is 116 px up","dur":8.8,"rescued":true}],"at":[4230,5491],"verdict":"FAIL"}
+{"toy":"6-74","bot":"adult","setting":"easy","seed":1,"end":"shrine","time":30,"goal":{"got":1,"need":1},"rescues":2,"turnBacks":0,"lives":0,"hits":0,"hitBy":{},"putBacks":[4521,4521,4521],"stuck":[{"x":5482,"what":"a 580 px wall ahead, an open drop ahead, the way on is 116 px up","dur":9.2,"rescued":true}],"at":[4230,5495],"verdict":"FAIL"}
+{"toy":"6-74","bot":"child","setting":"normal","seed":1,"end":"shrine","time":118,"goal":{"got":1,"need":1},"rescues":1,"turnBacks":0,"lives":1,"hits":0,"hitBy":{"water":1},"putBacks":[4521,4521,4521,4521,4376],"stuck":[],"at":[4480],"verdict":"FAIL"}
+{"toy":"6-74","bot":"child","setting":"easy","seed":1,"end":"shrine","time":56,"goal":{"got":1,"need":1},"rescues":1,"turnBacks":0,"lives":0,"hits":0,"hitBy":{},"putBacks":[],"stuck":[],"at":[4480],"verdict":"FAIL"}
+6-74 adult normal: 0/1 PASS, 0/1 CLEAN, times 29 s
+6-74 adult easy: 0/1 PASS, 0/1 CLEAN, times 30 s
+6-74 child normal: 0/1 PASS, 0/1 CLEAN, times 118 s
+6-74 child easy: 0/1 PASS, 0/1 CLEAN, times 56 s
+swimBots touch input, seeds 1-1: 0/12 PASS, 0/12 CLEAN, 34 put-backs
+EXIT 1

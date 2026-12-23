@@ -4,13 +4,16 @@ Branch `t-eng-w6a`. The water itself (the swim, gray, rings, light on gray): `RE
 All of it below is CHECKED by me unless it says REPORTED (a lane's own word).
 
 ## Worst first
-- **The wheels toy (6-74) loses 4 of 18 bot runs on Easy**, each rescued once and then home. ENG-W6TIDE calls the wheels not ready. No level should lay them yet.
-- **`artUse.test.ts` is red on every World 6 branch**: eight World 5 pictures nothing draws any more. It came with ENG-W5JOIN's a99f7d30b, in the World 5 base under us (the test is
-  green on 2aefee463). A World 5 file: not mine to touch.
-- **The whole test list has never run on the join.** Each push runs the 29 World 6 files, and each lane its own list.
+- **World 6 is over the frame-time line of 1.2 times 4-3 where it was measured before today's savings** (all REPORTED): 6-4 with its sea in 1.43 upright and 1.35 sideways (DIRECT-64), 6-1 1.43 and 1.33
+  (DIRECT-61), 6-9 1.60 upright (SCOUT-W6). Five savings are in this push; the new numbers are not taken yet. 6-1's far strips are ENG-LIGHT's, still to come.
+- **6-7 has one red, fallEnds**: the test does not know a pool that starts gray and is cleared by wheels. With ENG-W6MUD.
+- **Worlds 1 to 5 lay some pictures across a view up to twice too wide** (`host.view.w` is in the world's px already, about 20 pieces divide it by the zoom again). Cured for World 6 alone; no live level may
+  change now. Worth a job after release B: the same picture for less.
+- **KNOWN: `artUse.test.ts` is red on every World 6 branch.** Eight World 5 pictures nothing draws any more, from ENG-W5JOIN's a99f7d30b in the base under us. It waits for Matt's word; not mine to touch.
+- **The whole of GitHub's list ran on the fourth push** (run 51416894678): six jobs red, none by World 6's play. Paintcheck in three parts and coveragecheck are World 5's old lists, green on release B's head
+  d9f4d8650; artUse as above; the test link's room, cured since (406 files of 480). The levels themselves are not in this base, so their own reds show on their own branches.
 - **Frame time was read on a machine with no graphics chip.** It can say "no dearer than before", not how a phone feels.
 - **In a level's own ground squares, two or three are still painted in play** (REL-51 has that for all worlds, after release B). The water itself now paints none.
-- **ENG-W6BASKET's 121b0fe62 changes the clocks that say how long a level is** (`stageTime.ts`, `eraRoll.ts`): in the fourth push, to be locked there.
 
 ## The pushes
 | Push | Hash | Lock against the base before World 6 | Bots | Drawcheck |
@@ -18,7 +21,16 @@ All of it below is CHECKED by me unless it says REPORTED (a lane's own word).
 | first join | c820d7ff4 | 3264 of 3264, 102 of 102 | 270 of 270 on 10 toys | |
 | second | 5a02e1901 | 3264 of 3264, 102 of 102 | 232 of 234 on 13 toys; the two on 6-73, cured in the third | |
 | third | 9c329d67d | 3264 of 3264, 102 of 102 (run on 769a23259; only drawing files since) | 392 of 396 on every toy; the four on 6-74 | PASS, 6-1 to 6-9, 6-64, 6-70, 6-81, both shapes; worst 5.98 of 7.5 screens, 217 of 400 pictures |
+| fourth | 5b19a9b7d | 3264 of 3264, 102 of 102 | 414 of 414 on every toy, 6-74's wheels among them (run on 2f1d328cc) | PASS, 28 of 28: 6-1 to 6-9, 6-64, 6-70, 6-81, 6-83, 6-90, both shapes (run on 573d1adc6) |
+| on top of it | 816ba906a | 3264 of 3264, 102 of 102 | 414 of 414 on every toy (run on 339733796) | PASS, 36 of 36: 6-1, 6-5, 6-9 and fifteen toys, both shapes |
+| for DIRECT-64, 5:00 PM | 718442c62 | 3264 of 3264, 102 of 102 | ENG-BOTS2 on f2adf497c with the levels in: 144 of 144 home on eight levels (REPORTED) | PASS, 32 of 32: 6-1, 6-5 and fourteen toys, both shapes |
 
+**On top of the fourth**: after 816ba906a only tests, bots' tools, the test link's packing and this folder changed. Tests: 53 files of 53 on 339733796, 14 of 14 on 816ba906a. Stage build time, run
+alone on 816ba906a: 349 ms, limit 500. Eight of the nine levels merged on it lay and pass the level check, both settings; 6-7 is not cut from it yet. Page for a level: `PUSH-5.md`. Logs: `logs/push5-*`.
+
+**Between those hashes and 5b19a9b7d**: tall roots over gray, the line at the door, the boards' picture names, ENG-W6MUD's rolled lists and tide check (f07b9eb03), ENG-W6CLAW's thin posts (6fa22e17c).
+The bots and the draw check did not run again on them.
+Fourth push's tests: 39 files of 39 green on 2f1d328cc; on 5b19a9b7d 50 files (49 green; stageQuality red once on a busy machine, its speed line, green alone), and the whole list on GitHub: run 51416894678, no red of World 6. Logs: `logs/push4-*`.
 Third push's tests: 29 files of 29 green on 9c329d67d. Logs: `logs/push3-*`.
 
 ## What I built since the V
@@ -37,6 +49,18 @@ Third push's tests: 29 files of 29 green on 9c329d67d. Logs: `logs/push3-*`.
 | A fruit that falls when Pokey flies into it (`bump`) | `theV.ts` | test only |
 | The V's head: an otter's, flat and wide | `theVArt.ts` | `v-head.webp` |
 
+| Caught from below: `claw-below`, for a level's thought | `clawRoot.ts`, `engine.ts` | test only |
+| Over plain gray a root may stand up to 190 px high | `openWater.ts` ROOT_TALL | `tall-roots-6-3.webp`, laid in a scratch copy of 6-3 |
+| The line at the door is over the door or beside it, never on it or on Pokey; World 6's is "Out of the gray." | `engine.ts` drawPopups | `line-at-the-door.webp` |
+
+## What the full GitHub run on 6-5's branch said (51397074410, ten red jobs)
+| Whose | What | Now |
+|---|---|---|
+| the base's | greencheck: four World 6 backdrops; helpAt.test: gray levels; zones.test; the test link's room | the first two cured; zones cured earlier; the room is open |
+| ENG-W6CLAW's | draw check on 6-5: 46 shrunk pictures, 32 allowed | REPORTED cured by the new stilts, 4 at worst |
+| 6-5's own | one line of 15 words; the last flag too far from the door | DIRECT-65 has both |
+| World 5's | artUse; coveragecheck; paintcheck, three parts | artUse KNOWN; the lead says the rest is cured on release B's line |
+
 ## What the hours cost
 `tools/inspect/hourTime.mjs`: toy 6-64 from end to end, 76 views, upright. The same view drawn a second time: middle 27.8 ms with no hour, 21.8 at night, 23.4 at noon. The machine's own
 noise is larger than the difference (one earlier run said the opposite, 29.8 against 41.8). So: **no cost I can measure**, which is what baking should give. A lit gray takes 4.6 ms where it took
@@ -51,3 +75,10 @@ Every picture in `openWaterArt.ts`, `waterLightArt.ts`, `ringsArt.ts` and `theVA
 - **Look at the level, not the toy.** The banks, the smear, the pool's edge and the door were each found in a builder's level in minutes. My toys had none of them.
 - **World 5 had already cured two of these for itself** (`pillarHold`, the pits). Before curing: ask which world has it.
 - **A list where nothing ran is not a pass.** `swimBots.ts` said "0/0 PASS" for toys it does not know; it now says so and fails.
+
+## The trial joins of all levels (4:07 to 5:06 PM)
+Nine levels on one head, types clean. What the join found that no level could see alone: "She's waiting." in two levels (the lead: both stay); a bots' rule of 6-8's that stopped 6-4's bot by a canoe; two ways to lay a
+find in plain sight (6-5, 6-6); the fern hint reworked twice (6-6, ENG-W5T); four World 6 levels with no line in the waysides' table. How each clash is settled: `PUSH-6.md` and, for the last four, the join's own commit.
+
+## The channel in the air
+`trough-6-7-sideways.webp`, `trough-6-7-upright.webp`: 6-7's two channels in plank walls, on posts. Before: `reference/qa-reports/DIRECT-56/w67/level-sideways.jpg` on t-direct-56, frames 12, 13 and 16.

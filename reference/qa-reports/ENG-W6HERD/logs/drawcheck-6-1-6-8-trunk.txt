@@ -1,0 +1,30 @@
+draw check: 6-1, 6-8 at q0, upright and sideways, 4 spots each
+[land 19:17:06] 6-1 land 34s 4 spots, 33 counted frames, 114 sites 
+[port 19:17:08] 6-1 port 35s 4 spots, 34 counted frames, 100 sites 
+[land 19:17:39] 6-8 land 33s 4 spots, 33 counted frames, 107 sites 
+[port 19:17:42] 6-8 port 35s 4 spots, 33 counted frames, 111 sites 
+
+✓ 6-1 port
+✓ 6-8 port
+  note shrunkOver2_5x 1.00 at spot 0 (x 615) (reported; fails over 32)
+      src/game/w6StiltArt.ts:220 (blit) 0.27/frame  | ctx.drawImage(own ?? img, f.x - ox, f.y - oy, f.w * cut, f.h, -w / 2, 0, w, h);
+      src/game/w6StiltArt.ts:220 (blit) 0.24/frame  | ctx.drawImage(own ?? img, f.x - ox, f.y - oy, f.w * cut, f.h, -w / 2, 0, w, h);
+✓ 6-1 land
+  note shrunkOver2_5x 16.00 at spot 2 (x 18976) (reported; fails over 32)
+      src/game/w6Stilt.ts:83 (stretch) 2.58/frame  | if (a < HEAD) { const n = Math.min(b, HEAD) - a; if (n > 0) g.drawImage(h, 0, a, STILT.wid
+      src/game/w6Stilt.ts:86 (stretch) 2.58/frame  | g.drawImage(s, 0, at, SW, n, (STILT.shaft[0] - STILT.mid) * k, y * k, SW * k, n * k);
+      src/game/w6Stilt.ts:123 (drawStilt) 1.21/frame  | else { const f = footBake(img, p.v, from, n, wet); if (f) ctx.drawImage(f, -STILT.mid * k,
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.24/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/stageArt.ts:98 (blitAt) 0.24/frame  | ctx.drawImage(img, f.x, f.y, f.w, f.h, x - f.ax * k, y - f.ay * k, f.w * k, f.h * k);
+✓ 6-8 land
+  note shrunkOver2_5x 8.50 at spot 2 (x 631) (reported; fails over 32)
+      src/game/w6StiltArt.ts:220 (blit) 1.00/frame  | ctx.drawImage(own ?? img, f.x - ox, f.y - oy, f.w * cut, f.h, -w / 2, 0, w, h);
+      src/game/w6Stilt.ts:83 (stretch) 0.79/frame  | if (a < HEAD) { const n = Math.min(b, HEAD) - a; if (n > 0) g.drawImage(h, 0, a, STILT.wid
+      src/game/w6Stilt.ts:86 (stretch) 0.79/frame  | g.drawImage(s, 0, at, SW, n, (STILT.shaft[0] - STILT.mid) * k, y * k, SW * k, n * k);
+      src/game/w6StiltArt.ts:220 (blit) 0.24/frame  | ctx.drawImage(own ?? img, f.x - ox, f.y - oy, f.w * cut, f.h, -w / 2, 0, w, h);
+      src/game/protoArt.ts:1172 (drawPerchArt) 0.24/frame  | if (baked) ctx.drawImage(baked, dx, dy, f.w * k, f.h * k);
+
+played 4 of 4 asked (scenario x orientation)
+
+PASS (89 s; raw results in /tmp/drawcheck-8PQCIS)
+RC 0

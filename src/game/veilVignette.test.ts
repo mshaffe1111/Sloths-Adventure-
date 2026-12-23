@@ -129,6 +129,8 @@ test('in a stage with an hour of its own the shade lies on the edges upright too
     for (const [vw, vh] of [[400, 880], [440, 952], [571, 1257]] as const) {
       assert.equal(vignetteAlpha(vw / 2, vh / 2, vw, vh), 0, `${h} ${vw}x${vh}: the middle is clear`);
       assert.equal(vignetteAlpha(0, vh / 2, vw, vh), 0, 'and out to both sides of it');
+      assert.ok(edgeVignette(vw, vh), `${h} ${vw}x${vh}: a dark there carries it, one full-screen picture and not two`);
+      assert.ok(liftUnderVignette(1, 0, 0, vw, vh) <= 1.29);
       const top = vignetteAlpha(vw / 2, 0, vw, vh);
       assert.ok(top > 0.1 && top < 0.2 && vignetteAlpha(0, 0, vw, vh) > top && vignetteAlpha(0, 0, vw, vh) < 0.3, `${h}: its top and foot a little, its corners most (${top.toFixed(2)})`);
     }
