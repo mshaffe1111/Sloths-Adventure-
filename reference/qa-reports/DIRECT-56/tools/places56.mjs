@@ -63,7 +63,7 @@ const SCENES = {
       ['06-over-the-top', (n) => go(n, cl('long').x0 - 110, 0, 600)],
       ['06-on-top', async (n) => { await h.stand(cl('long').x1 - 60, cl('long').y - 72, 0); await h.step(300); await h.shot(n); }],
       ['07-up-there', (n) => go(n, cl('long2').x0 - 110, 0, 500)],
-      ['09-his-table', (n) => go(n, cl('his').x0 - 90, 0, 500)],
+      ['09-his-table', async (n) => { const x = cl('his').x0 - 420; await h.stand(x, at(x), 500); await h.page.keyboard.down('ArrowRight'); await h.step(700); await h.page.keyboard.up('ArrowRight'); await h.step(900); await h.shot(n); }],
       ['09-home', (n) => go(n, M.exit.x - 560, 0, 500)],
       ['08-log', (n) => go(n, cl('end').x0 - 110, 0, 600, true)],
       ['08-log-mid', (n) => go(n, cl('end').x1 + 120, 0, 300, true)],
