@@ -284,6 +284,8 @@ export interface GeneratedStage {
   friends?: import('./friends.ts').FriendsLaid[];
   /** the laid stones with a face (faceStone.ts; direct/lay.ts Beat.faces, run by pieces/facePiece.ts) */
   faces?: import('./faceStone.ts').FaceLaid[];
+  /** the laid halls of the golem (hall.ts; direct/lay.ts Beat.golemHalls, run by pieces/hallPiece.ts) */
+  golemHalls?: import('./hall.ts').HallLaid[];
   /** the laid cracked tiles (crackTile.ts; direct/lay.ts Beat.cracks, run by pieces/crackPiece.ts) */
   cracks?: import('./crackTile.ts').CrackLaid[];
   /** rooms seen whole while he is in them (direct/lay.ts Beat.whole, run by pieces/wholePiece.ts) */
@@ -301,7 +303,7 @@ export interface GeneratedStage {
   /** the laid carved walls he can go into (pieces/picturePiece.ts; direct/lay.ts Beat.pictures) */
   pictures?: import('./pieces/picturePiece.ts').PictureLaid[];
   /** a gray toy: drawn flat, with no paint (pieces/grayPiece.ts) */
-  gray?: true;
+  gray?: true | 'night';
   /** the laid amber eye pairs (eyes.ts; scenery far back, run by pieces/eyesPiece.ts) */
   eyes?: import('./eyes.ts').EyePair[];
   /** the laid frog lines (frogLine.ts; scenery that hops on a walker's footfalls, run by pieces/frogLinePiece.ts) and the scripted

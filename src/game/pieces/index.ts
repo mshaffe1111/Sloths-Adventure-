@@ -92,6 +92,7 @@ import { BEAM_PIECE } from './beamPiece.ts'; // (ENG-W6LIGHTS)
 import { NIGHT_TREE_PIECE } from './nightTreePiece.ts'; // (ENG-W6LIGHTS)
 import { CHAIR_WALL_PIECE } from './chairWallPiece.ts'; // (ENG-W6LIGHTS)
 import { GRAY_PIECE } from './grayPiece.ts';
+import { HALL_PIECE } from './hallPiece.ts';
 import { PICTURE_PIECE } from './picturePiece.ts';
 
 /** every kind of runtime piece, in the order they step and draw. (The walking giant stands before everything that moves on its beat:
@@ -103,6 +104,7 @@ PIECE_KINDS.push(STROKE_PIECE); // (ENG-W6STROKE)
 PIECE_KINDS.push(HULL_PIECE, BOARDS_PIECE, TROUGH_PIECE, LOOK_ALONG_PIECE, TURN_PIECE, TANK_PIECE, TIDE_PIECE); // [ENG-W6TIDE] (after the open water, which the tide moves)
 PIECE_KINDS.push(FOOTPRINTS_PIECE, MUD_PIECE, DOT_PLACE_PIECE, JACKFRUIT_PIECE, BELL_PIECE); // (ENG-W6MUD: Dot after what he digs and what is a danger this step)
 PIECE_KINDS.unshift(GRAY_PIECE); // (a gray toy's backdrop lies under every other piece: ENG-W7FACE)
+PIECE_KINDS.push(HALL_PIECE); // (DIRECT-59: 7-9's halls, over the gray)
 PIECE_KINDS.push(FACE_PIECE, CRACK_PIECE, WHOLE_PIECE, PICTURE_PIECE, CHAIR_WALL_PIECE, COPY_HAND_PIECE, CEILING_PIECE, BEAM_PIECE, NIGHT_TREE_PIECE); // (World 7: ENG-W7FACE)
 PIECE_KINDS.push(FIST_VINE_PIECE, SNEEZE_PIECE, CLIMB_STONES_PIECE); // (ENG-W6LEAF: World 7's)
 PIECE_KINDS.unshift(WALL_WATER_PIECE); // (ENG-W6LEAF: an old wall lies under every other piece)
@@ -204,6 +206,13 @@ export function piecesDrawHero(pieces: readonly StagePiece[], ctx: CanvasRenderi
 export function piecesHold(pieces: readonly StagePiece[]): boolean {
   for (const piece of pieces) if (piece.exitHolds?.()) return true;
   return false;
+}
+
+/** a piece places him this step, in play (StagePiece.places) */
+export function placePieces(pieces: readonly StagePiece[], host: PieceHost): boolean {
+  let any = false;
+  for (const piece of pieces) if (piece.places?.(host)) any = true;
+  return any;
 }
 
 /** what the pieces add to the stage's report (StagePiece.stats), merged in their order; {} when none adds anything */
