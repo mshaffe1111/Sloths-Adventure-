@@ -1,81 +1,82 @@
-# 7-2 "Brown Vines": the plan (DIRECT-52, Wed 12-23). Paper only. Nothing is laid.
+# 7-2 "Brown Vines": the plan, second time (DIRECT-52, Wed 12-23). Paper and one gray page. Nothing is laid in the game.
 
-Sketch: `wall.png`, drawn from the same rows the model climbs (`wall.py`). MEASURED = on our engine today (`hole.mts`, `roof.mts`). MODEL = sums, with the engine's jump in them. All else is a guess.
 **A child says:** "I knock on the ceiling, and then I wait, and then it opens!"
+**The page:** `page/index.html`, floors 1 to 5, accepted by the lead as the way 7-2 plays. `?wall=1` and `?wall=2` are the whole two walls, `?easy` is Easy. Sketch: `wall.png`, drawn by the page itself.
+MEASURED = on that page, which has physics.ts's own hop numbers, or on the engine where it says so. **Not known, and nobody here can say: whether the wait is fun under a real thumb.** That is Matt's, or a real phone's.
 
-## Three things I found, before the plan
-1. **Our game has no ceilings (MEASURED).** Two hops take him up through ANY floor, 30 px thick or 100: that is how every floor in six worlds works. So in 7-2 he would hop straight up the wall and never knock.
-   It needs a stone that stops his head. ENG-W6LIGHTS has one inside the dug hall of 7-6 (15 of 15 roofs held); it has to become a piece of its own. **And the child has learned the opposite for six worlds.** So his very
-   first hop must bump, on plain stone, before the first face, and these stones must look like nothing he has ever hopped through.
-2. **"Better five floors than eight" and "two minutes at the very least" can't both be true (MODEL).** One storey is about 5 s. My twelve take a quick hand 58 s, a child 87. So: two walls of six, and the outside between them.
-3. **A filled hole is flush, so it is no step.** The brief needs both. **My answer is one shape, a CORK:** a stone with a narrow foot and a fat head. The foot fills the hole, the head stands 80 px over the floor. It has a sleeping
-   face, as the brief asks. So it is the plug, the step, and something to knock on, and a child sees all three.
+## What the first plan had wrong
+It was sums. The page and practice hands that climb it (`hands.mjs`) found five things sums could not:
+1. In a low storey **a hole and a cork are both walls:** his head meets the ceiling after 16 px, so he hops over neither. My "stuck in none" did not know that and is withdrawn.
+2. The cork was too tall to be pushed under a ceiling. Its foot is 23 now, its head 80.
+3. With a ceiling over the hole he got up 18 times in 100, not 93. He needs his paws on the rim.
+4. Two of my harder floors shut him in for good. Both are gone, and each left a rule (below).
+5. A petal that lies there is taken before the knock.
 
-## The numbers, and I keep to them
-| | px | why |
+## The numbers
+| | px | measured |
 |---|---|---|
-| Storey, floor to floor | **135** | MEASURED, all timings of the second hop from 0.13 to 0.43 s, from the middle and both edges: through in 93 of 100 on Normal, 100 on Easy. At 150 it is 73 |
-| The hole | **120** in a stone of 140 | wider is worse: he has farther to steer |
-| High storey (three of them) | **210** | MEASURED: from its floor 0 of 100, Easy too. At 200 Easy can do it, 36 of 100. Off a cork 94, Easy 100 |
-| The wall | **420,** three stones | upright the whole width stands still on the screen, and a wall of six is one screen high. Sideways, about four storeys |
-| Head room | 105 for a sloth of 89 | he bumps after 16 px. The knock is quick, and so is the disappointment |
-One correction: he does not "hop" through. 135 is over one hop (108); it is always the double. A one-hop storey would be lower than he is tall.
+| Storey, floor to floor | 135, hole 120 in a stone of 140 | up through it, every start and timing, leaning away from the wall: **99 in 100** |
+| what does it | the paws catch the rim (26 px), he hangs half a second till the thumb says its side, and his rise is spent as his feet pass it | without the hang 75, without the paws 14. **And he never bumps the next ceiling on his way up:** 0 bumps in six plays |
+| High storey | 210, three of them | engine: never from its floor, Easy too; off a cork 94, Easy 100 |
+| Cork | head 130 x 80 over the floor, foot 112 x 23 in the hole | |
+| The wall | 420, three stones | stands still, whole width, on an upright phone |
+
+## The rules, and a child can see each one
+- **Plain stone:** he bumps, dust on his head till he runs, a pebble. Only when he hops from the floor under it.
+- **A face knocked from below** is thrown up, and stays up. **A face trodden from above** swings down under him, and 1.5 s later it is shut again.
+- **The knock shakes the petal loose,** in the far corner. Never over an open hole.
+- **The Tidy One** goes to the nearest hole, never past it. Of two, each takes what is nearer home. With two holes open it trots.
+- **Being shoved costs nothing.** His own fall costs a heart from floor 7 (ruled).
+- For the builder: no two faces are neighbours (both open, he stands on the rim between them for ever). And a low floor that can be corked at both ends has its face in the middle.
+
+## How he finds the face (the lead's second change)
+Floors 1 to 3 it is pale: he is learning. **From floor 4 on every stone is dark alike, and a face brightens only while he walks under it.** Two closed lids can be seen before that by whoever looks hard. A wrong guess costs a bump and a laugh.
+Floors 7 to 9 and 11 have two faces. On 7 and 8 one of them is the mess. On 11 it is which side he leans to as he comes up: one is where somebody is coming.
 
 ## Floor by floor
-F a face, p plain, o a hole already there. The two seconds: a petal stands in the far corner, 280 px away, there and back in 2.0 s; under a middle face one in each corner.
-| Floor | Over him | On the floor above | What is new | What he does with the two seconds |
+| Floor | Over him | Who is about | What is new | What he does with the two seconds |
 |---|---|---|---|---|
-| foot | - | - | 15 s: a path, a brown vine, her note on it in plain sight | - |
-| 1 | F p p | nobody | **he hops as always, and bumps.** Plain. Then the face beside it | the petal in the far corner |
-| 2 | p p F | nobody | the other way round, so he looks for the face | the same, once. Not a third time |
-| 3 | o p F | Tidy One, left | a hole nobody needs. Feet, a block, a scrape: it is corked over his head | watches; or is through first |
-| 4 | F p F | right | two faces: the near one is where somebody is coming | knocks one, goes by the other |
-| 5 | p F p | left | **it is on HIS floor.** It shoves him along. No heart | both corners, round the beetle |
-| 6 HIGH | p F p | nobody | **by accident:** the hole he came by is corked behind him, and the cork is a step | both petals while it is at it |
-| outside | | | 35 s: vines up the wall's face, a creep under a low stone, windows, somebody tidying behind each. FLAG, on plain stone | - |
-| 7 | F p F | left | which hole is my way, and which is my mess? | one petal in the middle |
-| 8 HIGH | F p F | right | **THE TURN:** a mess under the high face, and wait for somebody to be annoyed | keeps out of its way: two petals |
-| 9 HIGH | F p p | nobody | the other way round: he comes up at the wrong end, and makes the mess from above, by treading | the same |
-| 10 | F F F | two, left and right | one hole to keep them busy, one to go by | the second knock IS the two seconds |
-| 11 | F p F | two | a cork is a wall: behind it a hole is safe | runs between them |
-| 12 | p F p | two | only the middle, and both are coming | both corners, or straight up? |
-| top | | | the bird. THE | **they come to tidy HIM away, one from each side, and get there as it lifts** |
+| foot | | | 15 s: a path, a brown vine, her note in plain sight | |
+| 1 | F p p | | he hops, as in six worlds, and bumps. Then the face | runs for the petal it shook loose |
+| 2 | p p F | | the other way round | the same, once |
+| 3 | o p p | above, left | a hole nobody needs, corked before his eyes. **The cork can be knocked awake,** and its petal hangs right beside it | the petal; or he was quicker than the beetle |
+| 4 | p p F | behind him | no face shines | the petal, a body's width from the beetle's stone |
+| 5 | p F p | left, on his floor | it takes him along | keeps his place under the face, or goes down a storey, unhurt |
+| 6 HIGH | p F p | left | by accident: corked behind him, and the cork is a step | the petal |
+| outside | | | 45 s: vines on the wall's face, a creep, windows with somebody tidying behind them. FLAG | |
+| 7 | F p F | right | which hole is my way, and which my mess? | opens the other one |
+| 8 HIGH | F p F | both ends | THE TURN: a mess under the high face | two petals, out of its way |
+| 9 HIGH | F p F | both ends | he makes the mess from above, by treading | off the stone before it swings |
+| 10 | p F p | left | **the stone at the far end hears his feet:** the petal is on it | gets it, and doesn't stay |
+| 11 | F p F | left on his floor; right above, already walking | lean right. Then the hole he means is the one that is being closed | petal, or hole? |
+| 12 | p F p | both, off at the knock | the way is in the middle, and a petal on either side stands on a stone that hears him | one petal, and back. Not two |
+| top | | both | the bird. He takes its feet, one breath, and they come to tidy HIM away. THE | |
 
-**The last 20 seconds:** floor 12, the top, he takes the feet, one breath with two cross beetles closing in, and up. Never a walk.
-**Time:** foot 15, first wall 27, outside 35, second wall 35, bird 20: **2:12 for a quick hand,** about 3:00 for a child before lost tries. Flags: the foot, outside, floor 10.
+## Measured with practice hands, 40 climbs of each wall each (`hands.txt`)
+| Normal | Wall 1 | Wall 2 | His hole closed before he was through | Own falls that cost | Longest anybody stood |
+|---|---|---|---|---|---|
+| sure | 23 s | 25 s | 0 | 0 | 3.8 s |
+| ordinary | 27 | 26 | 0.4 | 0 | 4.1 |
+| child, knows the rules | 31 | 28 | 1.4 | 0 | 4.4 |
+| first time: gapes, never looks up, sees nothing under his feet | 39 | 47 | **2.7** | 0.3 | 6.9 once, floor 6 |
 
-## The Tidy One, in four rules a child can see
-It lives at one end of its floor. It goes to the nearest hole, never past it. It pushes one block at 70 px a second, so the nearest hole takes it 2.0 s and he is through in 0.9. Then it goes home and looks pleased.
-- **He is never pinned:** it never goes past the hole, so between him and it there is always the hole or free floor. What it can do is walk him into his own hole: a storey down, and that is funny.
-- **From floor 7 on that fall costs a heart,** by the brief. I would not charge it when he was SHOVED: that is a safe thing that suddenly bites. Only for his own fall. Yours to rule.
+- **Stuck: never.** 640 climbs of 640, Easy with them. That is climbing, not a proof of every state; both shut-in floors were found by it at once.
+- **No standing over 5 s:** kept by all but the gaping one, who stands because he gapes. Floors 8 and 9: the longest is 3.7 s, where the first plan had about 11 s in all.
+- **In all:** foot 15, wall 23, outside 45, wall 25, bird 20: **2:08 for a quick hand.** Without 45 s outside it falls under two minutes.
 
-## Stuck? No (MODEL)
-**A cork has a face, and it answers from below AND from above.** Every ceiling has a face or a cork in it, so there is always one more to knock. On a high floor he can tread the right stone open and somebody will come and cork it.
-Every floor, every way he came up, every set of holes corked: 168 states, stuck in none. Three planted faults go red, and the first draft of floor 9 was one: nobody could ever have made the step there.
+## It is still too kind in hearts, and I would leave it
+You asked for 3 costly falls for the child. I get 0 to 0.3. With the shove free, the paws on the rim and no fall he could not see, **there is hardly a way left to lose a heart here, and I think that is right for this level.** What it costs a child is TIME AND CHANGING HIS MIND: his hole is closed in front of him 1.4 to 2.7 times. If you want hearts, the honest place is floors 10 to 12: let the shove cost there, where he has known the beetle for six floors. I would not. Yours to rule.
 
-## Where it is dull, and what I did
-- **Floor 2 is floor 1 again.** On purpose, once. If one storey goes, it is this one.
-- **Still about 11 s of standing with nothing to do** in the whole wall for a quick hand (MODEL), nearly all on 8 and 9, waiting for the beetle. If the toy says it is slow: its home nearer, never its feet quicker.
-- **Too kind.** The model's child falls 1.4 times where it costs; the aim is 5 tries. I would not chase that with speed. The honest levers are floors 10 to 12: the beetles already on their way when he arrives.
-- **What would prove it wrong:** a child who stands under the face with his head up. Then the petals are not worth it. Try floors 1 and 2 alone for that, before anybody builds a beetle.
-
-## Missing pieces, and the first floor that needs each
+## Missing pieces
 | Piece | First needed | Size |
 |---|---|---|
-| **A ceiling that stops his head** (lift it out of the dug hall), with its own look | floor 1 | S-M, and nothing works without it |
-| A knock from below that asks a face; the stone swings up and stays | floor 1 | S |
-| The same stone opened from above by a tread | floor 9 | S |
-| The cork: plug, step, face | floor 3 | S-M |
-| The Tidy One: walks, fetches, corks, shoves, goes home | floor 3 seen, floor 5 met | M, art |
-| The bird that lifts him, and the beetles that come for him | top | M, art |
-| A camera that holds a wall still while he climbs it | floor 1 | ask: 4-9 may have it |
-| A test player that knocks, runs, comes back, and waits for a cork | before any count | M |
-| Vines, the creep, windows' ledges, flags | foot, outside | HAVE |
-
-## For the lead to rule
-1. **The holes: "never over each other" needs one exception,** the high floors 6, 8 and 9: there the hole under the face is the whole idea, and it can't be misused, 210 is out of reach until it is corked. Everywhere else my rows give him a face that is not over the hole he came by.
-2. The cork as one shape for plug and step.
-3. Two walls and the outside, twelve storeys, or a shorter level and the two-minute floor given up. I would keep the two minutes.
-4. No heart for being shoved.
-
-**First grey blocks:** floors 1 and 2, with nothing in them but the ceiling, the knock and one petal. If he doesn't run for the petal there, stop.
+| The ceiling that stops his head, and the paws on the rim | floor 1 | ENG-W6LIGHTS, in work |
+| The knock; the stone thrown up; the petal shaken loose; the bump with its dust | floor 1 | S-M |
+| Faces that brighten as he walks under | floor 4 | S |
+| The cork, from both sides | floor 3 | S-M |
+| The Tidy One, with the rules above | floor 3 | M, art |
+| Tread from above, swings back | floor 9 | S |
+| The bird; the beetles that come for him | top | M, art |
+| A view that holds a wall still | floor 1 | ask: 4-9 may have it |
+| The practice hands on the real thing (`hands.mjs` is the pattern) | before any count | M |
+| Vines, creep, ledges, flags | foot, outside | HAVE |

@@ -1,3 +1,3 @@
-the catch, and he hangs there half a second {"away from the wall":"93% lean 0: 100, lean 0.1: 100, lean 0.2: 88, lean 0.33: 85","into the wall":"0% lean 0: 0, lean 0.1: 0, lean 0.2: 0, lean 0.33: 0"}
-?nohang {"away from the wall":"77% lean 0: 100, lean 0.1: 100, lean 0.2: 88, lean 0.33: 20","into the wall":"0% lean 0: 0, lean 0.1: 0, lean 0.2: 0, lean 0.33: 0"}
-?nolip {"away from the wall":"18% lean 0: 48, lean 0.1: 25, lean 0.2: 0, lean 0.33: 0","into the wall":"0% lean 0: 0, lean 0.1: 0, lean 0.2: 0, lean 0.33: 0"}
+the catch, and he hangs there half a second {"away from the wall":"99% lean 0: 100, lean 0.1: 100, lean 0.2: 95, lean 0.33: 100","into the wall":"0% lean 0: 0, lean 0.1: 0, lean 0.2: 0, lean 0.33: 0"}
+?nohang {"away from the wall":"75% lean 0: 100, lean 0.1: 100, lean 0.2: 90, lean 0.33: 10","into the wall":"0% lean 0: 0, lean 0.1: 0, lean 0.2: 0, lean 0.33: 0"}
+?nolip {"away from the wall":"14% lean 0: 43, lean 0.1: 15, lean 0.2: 0, lean 0.33: 0","into the wall":"0% lean 0: 0, lean 0.1: 0, lean 0.2: 0, lean 0.33: 0"}
