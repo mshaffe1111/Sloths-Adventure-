@@ -11,7 +11,7 @@ import { sound } from '../audio.ts';
 import { newWalk, onRoad, stepWalk, WALK, type WalkEvent, type WalkRun } from '../sleepWalk.ts';
 import { lullabyDegrees } from '../../audio/motifs.ts';
 import { drawLid, drawRoad, drawRound, drawStars } from './roadLook.ts';
-import { answerOrder, BOUGH, bowAt, breathAt, callsHim, fellPast, holds, inGap, ladderAt, newSleep, SLEEP, sleepTime, stepSleep, type BloomLaid, type Glass, type SleepEvent, type SleepRun } from '../sleepBloom.ts';
+import { answerOrder, BOUGH, bowAt, breathAt, callsHim, fellPast, GRIP, holds, inGap, ladderAt, newSleep, SLEEP, sleepTime, stepSleep, type BloomLaid, type Glass, type SleepEvent, type SleepRun } from '../sleepBloom.ts';
 
 const NONE: Glass & { spots: ReadonlyArray<{ x: number; y: number }> } = { fingers: 0, begun: 0, held: false, moves: 0, breaks: 0, away: false, spots: [] };
 /** the look (world px): the stem's height, a petal's length, the glow; the ring under a finger: its size, how far it lifts and how long one takes */
@@ -67,6 +67,11 @@ export class SleepPiece implements StagePiece {
   /** by row: he marks time at this many holes, for one he missed */
   private learnt: number[];
   private since = 0;
+  /** he hangs on this row's stem (BloomRow.grip): since when, and how far out it is bent (0..1, a thumb that pushes on bends it further) */
+  gripped: { row: number; t: number; bend: number } | null = null;
+  /** the stem he has let go of awake: not caught again until he has been away from it */
+  private left = -1;
+  private need = 2;
 
   constructor(readonly rows: readonly BloomLaid[], host: PieceHost) {
     const g = host.glass?.();
@@ -75,6 +80,8 @@ export class SleepPiece implements StagePiece {
     this.walks = rows.map(() => null);
     this.missed = rows.map(() => null);
     this.learnt = rows.map(() => 0);
+    const open = rows.findIndex((l) => l.opens);
+    if (open >= 0) this.gripped = { row: open, t: 0, bend: 0 };
   }
 
   /** the bloom he is by, or the one that has him */
@@ -87,12 +94,13 @@ export class SleepPiece implements StagePiece {
   }
 
   step(dt: number, host: PieceHost) {
-    const p = host.player, glass = host.glass?.() ?? NONE, seconds = sleepTime(host.easy);
+    this.catchStem(dt, host);
+    const p = host.player, glass = host.glass?.() ?? NONE, seconds = (this.need = sleepTime(host.easy));
     if (this.closing) this.close(dt, host);
     let mine = false;
     this.blink = Math.max(0, this.blink - dt);
     this.rows.forEach((l, i) => {
-      const r = this.runs[i], near = Math.abs(p.x - l.x) <= SLEEP.near && Math.abs(p.y - l.floor) < 8 && host.t >= (l.after ?? 0);
+      const r = this.runs[i], near = Math.abs(p.x - l.x) <= SLEEP.near && Math.abs(p.y - l.floor) < 8 && host.t >= (l.after ?? 0) && (!l.grip || this.gripped?.row === i);
       const was = r.ready, touches = glass.begun !== r.was.begun, tap = touches || (glass.moves !== r.was.moves && (glass.fingers === 0 || r.by === 'rest'));
       for (const what of stepSleep(r, dt, { near, vx: p.vx, grounded: p.grounded, glass, road: !!l.road }, seconds, l.boughs.length, !!l.line)) this.on(i, what, host);
       if (r.ready && !was && callsHim(r)) this.on(i, 'call', host);
@@ -101,7 +109,7 @@ export class SleepPiece implements StagePiece {
       if (this.walks[i]) this.walk(i, dt, tap, host);
       const busy = r.phase === 'asleep' || r.phase === 'joining' || r.phase === 'walk';
       // (no tip comes in over it, from his eyes going half shut to the far side: a moment to watch. Nor before a first bloom answers)
-      if (busy || (near && r.count > 0) || (r.phase === 'awake' && host.t < (l.after ?? 0))) host.show();
+      if (busy || (near && r.count > 0) || this.gripped || (r.phase === 'awake' && host.t < (l.after ?? 0))) host.show();
       if (r.phase === 'asleep' && r.t >= this.breaths * SLEEP.breath) { this.breaths++; sound.playSleepBreath(); }
       if (r.ready || busy || (r.phase === 'done' && r.dark > 0)) {
         mine = true;
@@ -135,6 +143,46 @@ export class SleepPiece implements StagePiece {
     const r = l.walk!.round, xs = l.road!.pts.map((q) => q.x), side = r ? CROWN.side : 0;
     host.frame({ x0: Math.min(p.x - 60, (r?.x ?? p.x) - side), x1: Math.max(Math.max(...xs) + 20, (r?.x ?? p.x) + side), y0: Math.min(p.y - 420, r ? r.top - CROWN.up : p.y), y1: r ? l.walk!.soft + 24 : p.y + 60, ...(r ? { foot: 0.86 } : {}) });
   }
+  /** a stem at the brink: he catches it as he runs at the drop */
+  private catchStem(dt: number, host: PieceHost) {
+    const p = host.player;
+    if (this.left >= 0 && Math.abs(p.x - this.rows[this.left].x) > GRIP.again) this.left = -1;
+    if (this.gripped) {
+      const g = this.gripped, on = (host.glass?.().fingers ?? 0) > 0;
+      g.t += dt;
+      g.bend += ((on ? 1 : 0) - g.bend) * Math.min(1, dt * 5);
+      if (this.runs[g.row].phase !== 'awake') p.grips = undefined;
+      if (this.runs[g.row].phase !== 'awake' && this.runs[g.row].phase !== 'asleep') this.gripped = null;
+      return;
+    }
+    const i = this.rows.findIndex((l, k) => {
+      const d = this.dropSide(l);
+      return l.grip && k !== this.left && this.runs[k].phase === 'awake' && p.grounded && Math.abs(p.y - l.floor) < 8 && p.vx * d > 20 && (p.x - l.x) * d > -GRIP.before && (p.x - l.x) * d < GRIP.past;
+    });
+    if (i >= 0) { this.gripped = { row: i, t: 0, bend: 1 }; sound.playVineGrab(); }
+  }
+  /** which side its drop is on */
+  private dropSide(l: BloomLaid): 1 | -1 {
+    return l.light && l.light.x < l.x ? -1 : 1;
+  }
+  /** where the head of the stem he hangs on is, and how he hangs from it */
+  private stemHead(l: BloomLaid, t: number): { x: number; y: number; a: number; slip: number } {
+    const g = this.gripped!, r = this.runs[g.row], d = this.dropSide(l), swing = Math.sin(t * 1.9) * 0.05, slip = Math.max(0, Math.min(1, (r.count - (this.need - GRIP.slip)) / GRIP.slip));
+    return { x: l.x + d * (GRIP.out + GRIP.more * g.bend), y: l.floor - GRIP.head - 5 * (1 - g.bend), a: d * (0.2 * g.bend + 0.02) + swing, slip };
+  }
+  /** he hangs there: jumps off it, goes back to the ledge, or stays */
+  private hang(host: PieceHost): boolean {
+    const g = this.gripped;
+    if (!g) return false;
+    const p = host.player, l = this.rows[g.row], d = this.dropSide(l);
+    // (his hands are open, in the black: the lights have him, where their road begins)
+    if (this.runs[g.row].phase !== 'awake') { const q = l.road ? onRoad(l.road, 0) : { x: l.x, y: l.floor }; Object.assign(p, { x: q.x, y: q.y, vx: 0, vy: 0, facing: d, drawDx: 0, grounded: true }); return true; }
+    if (p.vy < -100) { this.gripped = null; this.left = g.row; p.grips = undefined; p.vx = d * Math.max(120, Math.abs(p.vx)); return false; }
+    if (p.vx * d < -30) { this.gripped = null; this.left = g.row; p.grips = undefined; Object.assign(p, { x: l.x - d * 14, y: l.floor, vy: 0, grounded: true }); return true; }
+    const h = this.stemHead(l, host.t);
+    Object.assign(p, { x: h.x + Math.sin(h.a) * 102, y: h.y + Math.cos(h.a) * 102 + h.slip * h.slip * GRIP.drop, vx: 0, vy: 0, facing: d, drawDx: 0, grounded: true, grips: h.a });
+    return true;
+  }
   /** one step of his walk asleep */
   private walk(i: number, dt: number, tap: boolean, host: PieceHost) {
     const w = this.walks[i]!, l = this.rows[i], r = this.runs[i], waits = host.easy ? Infinity : Math.max(l.walk!.waits ?? 0, this.learnt[i]);
@@ -162,7 +210,7 @@ export class SleepPiece implements StagePiece {
   }
   places(host: PieceHost): boolean {
     const i = this.walks.findIndex(Boolean);
-    if (i < 0) return false;
+    if (i < 0) return this.hang(host);
     const w = this.walks[i]!, q = onRoad(this.rows[i].road!, w.s), p = host.player, hop = w.air >= 0, u = hop ? w.air / WALK.hop.secs : 0;
     // (at the look he stands at the bloom; the road's first light is under his feet by the time he goes)
     p.x = w.phase === 'look' ? p.x + (q.x - p.x) * Math.min(1, (w.t / WALK.look) ** 2) : q.x;
@@ -257,6 +305,9 @@ export class SleepPiece implements StagePiece {
     this.walks = this.rows.map(() => null);
     this.missed = this.rows.map(() => null);
     this.blink = 0;
+    this.gripped = null;
+    this.left = -1;
+    host.player.grips = undefined;
     this.yawnAt = null;
     this.guides = null;
     this.downFor = 0;
@@ -267,6 +318,7 @@ export class SleepPiece implements StagePiece {
     if (layer === 'front') {
       const p = host.player;
       if (this.walks.some(Boolean)) drawLid(ctx, p.x, p.y, p.facing, !p.grounded);
+      if (this.gripped && this.runs[this.gripped.row].phase === 'awake') this.catchers(ctx, p.x, host.t);
       return;
     }
     const x0 = host.view.x - 200, x1 = host.view.x + host.view.w + 400;
@@ -295,6 +347,16 @@ export class SleepPiece implements StagePiece {
     g.addColorStop(1, `rgba(${rgb}, 0)`);
     ctx.fillStyle = g;
     ctx.fillRect(x - r, y - r, r * 2, r * 2);
+  }
+
+  /** his hands are opening: lights come in from the gap and close up under his feet, so what he lets go to is there before he does */
+  private catchers(ctx: CanvasRenderingContext2D, x: number, t: number) {
+    const l = this.rows[this.gripped!.row], u = Math.max(0, Math.min(1, this.runs[this.gripped!.row].count / this.need)), d = this.dropSide(l), e = u * u * (3 - 2 * u);
+    if (u <= 0) return;
+    for (let j = 0; j < GRIP.lights; j++) {
+      const k = j - (GRIP.lights - 1) / 2, a = j * 2.4 + t * 1.3, far = 1 - e;
+      this.fly(ctx, x + k * 11 + d * far * (150 + 40 * j) + far * 26 * Math.sin(a), l.floor + GRIP.drop + 6 + Math.abs(k) * -1.2 + far * (90 * Math.cos(j * 1.9) - 30), 1.1 + 0.35 * e, Math.min(1, u * 3));
+    }
   }
 
   /** the pale light on the far side, on a post */
@@ -345,14 +407,20 @@ export class SleepPiece implements StagePiece {
 
   /** shut, a bud on a stem that leans to him; open, white petals and their light */
   private bloom(ctx: CanvasRenderingContext2D, l: BloomLaid, r: SleepRun, lean: number, t: number, bow: number | null, lit: number) {
-    const open = r.phase === 'awake' ? Math.max(r.open, lit) : 1, low = bow === null ? 0 : Math.sin(Math.PI * bow) ** 0.7, side = lean < 0 ? -1 : 1, hx = l.x + lean * 24 + side * low * 20, hy = l.floor - LOOK.stem + Math.abs(lean) * 8 + low * 30;
+    const open = r.phase === 'awake' ? Math.max(r.open, lit) : 1, low = bow === null ? 0 : Math.sin(Math.PI * bow) ** 0.7, side = lean < 0 ? -1 : 1;
+    const held = this.gripped && this.rows[this.gripped.row] === l && r.phase === 'awake' ? this.stemHead(l, t) : null, d = this.dropSide(l);
+    // (he hangs on it, his hands round it just under its head: the head nods over them, past him)
+    const hx = held ? held.x + d * 15 : l.x + lean * 24 + side * low * 20, hy = held ? held.y - 9 : l.floor - LOOK.stem + Math.abs(lean) * 8 + low * 30;
     if (open > 0) this.glow(ctx, hx, hy - 8, LOOK.glow, LOOK.pale, 0.6 * open);
     ctx.save();
     ctx.lineCap = 'round';
     ctx.strokeStyle = '#7d8f86'; ctx.lineWidth = 6;
-    ctx.beginPath(); ctx.moveTo(l.x, l.floor); ctx.quadraticCurveTo(l.x, l.floor - LOOK.stem * 0.6, hx, hy); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(l.x, l.floor);
+    if (held) ctx.bezierCurveTo(l.x - d * 6, l.floor - 70, l.x + d * 4, held.y - 26, held.x, held.y); else ctx.quadraticCurveTo(l.x, l.floor - LOOK.stem * 0.6, hx, hy);
+    if (held) ctx.lineTo(hx, hy);
+    ctx.stroke();
     ctx.translate(hx, hy);
-    ctx.rotate(lean * 0.45 + side * low * 1.1);
+    ctx.rotate(held ? d * 1.05 : lean * 0.45 + side * low * 1.1);
     const n = 7, spread = 0.16 + 1.15 * open, len = LOOK.petal * (0.9 + 0.35 * open);
     for (const back of [true, false]) for (let k = 0; k < n; k++) {
       if ((k % 2 === 0) !== back) continue;

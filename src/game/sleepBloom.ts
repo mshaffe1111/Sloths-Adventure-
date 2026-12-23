@@ -34,6 +34,9 @@ export const trySleep = (s: Setting, seconds: number): void => { time[s] = secon
 export const restToSleep = (): boolean => restCounts;
 export const setRestToSleep = (on: boolean): void => { restCounts = on; };
 
+/** hanging on a bloom's stem: he catches it this far before and past it (px); how far out it bends and how low its head hangs (px), further under a thumb that pushes on; it can be
+ *  caught again once he has been this far from it (px); let go, he slips this much in the last `slip` s before he sleeps, and this many lights come together under his feet */
+export const GRIP = { before: 26, past: 16, out: 56, more: 8, head: 104, again: 60, slip: 0.7, drop: 16, lights: 7 } as const;
 export const SLEEP = {
   /** he is by a bloom this near its stem (px) */
   near: 110,
@@ -76,6 +79,11 @@ export interface BloomRow {
   light?: { x: number; y: number };
   /** the line on the ladder, said once */
   line?: string;
+  /** it stands at the brink, and he must let go of IT: running at the drop he catches its stem and hangs out over it for as long as a thumb is on the glass (GRIP). Both off: his
+   *  hands open, and the lights are under him. It never sleeps him who only stands by */
+  grip?: true;
+  /** … and the level opens with him hanging on it, nobody's thumb down */
+  opens?: true;
   /** it does not answer before the level has gone on this long (s): one he starts beside, with nobody's thumb down yet, had him asleep while the start card was still opening */
   after?: number;
   /** what Dot says the first time he lands in the gap under it, awake, having jumped at it (never after a miss on its road) */

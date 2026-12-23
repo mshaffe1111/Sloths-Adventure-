@@ -8902,6 +8902,7 @@ export class GameEngine {
         px: p.x,
         py: p.y,
         view: { x0: cam.x, x1: cam.x + cam.viewportWidth, y0: cam.y, y1: cam.y + cam.viewportHeight },
+        blooms: this.currentStage.nightBlooms,
         enemies: this.enemies,
         collectibles: this.collectibles,
         // (World 5's silk lines are taught by its own tip, in silk words, with the let-go said while he swings: w5Lines.ts w5.silk. The

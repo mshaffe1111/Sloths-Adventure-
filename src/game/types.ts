@@ -135,6 +135,8 @@ export interface PlayerState {
   /** World 5's soft ground on him (w5Play.ts, w5Kit.ts SOFT): his droop step (0 eyes open .. 3 heaviest) and a seat's hold (sinking in,
    *  held, popping off), for his sleepy frames (heroStandard.ts stdPick). Unset: nothing soft on him */
   sleepy?: { droop: 0 | 1 | 2 | 3; seat: 'sink' | 'held' | 'pop' | null };
+  /** a piece has him by the hands on something upright of its own (pieces/sleepPiece.ts: a flower that bends out over the drop): how it leans (radians, its foot to the right), drawn in his vine pictures */
+  grips?: number;
   /** a piece has his idle in hand (pieces/sleepPiece.ts): this clip from this game time (its frames `from` to `to`, at `fps`), or none at all, in place of his own idle rotation (heroClips.ts) */
   idleBy?: { clip: string | null; at: number; from?: number; to?: number; fps?: number };
   x: number;

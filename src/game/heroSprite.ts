@@ -300,6 +300,8 @@ export function drawHeroSprite(ctx: CanvasRenderingContext2D, p: PlayerState, ti
   if (p.swim && drawSwimHero(ctx, p, time)) return true;
   // holding a vine: Matt's vine-swing pictures, his hands round the real liana (heroVine.ts)
   if (p.isVineSwinging && drawVineHang(ctx, p, 1, time)) return true;
+  // (or a flower's stem that bends out over a drop under him)
+  if (p.grips !== undefined && drawVineHang(ctx, { ...p, swingAngle: p.grips, swingAngularVelocity: 0 }, 1, time)) return true;
   // on a shimmy rope: Matt's hand-over-hand pictures, his paws round the painted rope (heroRope.ts)
   if (p.hanging && drawRopeHang(ctx, p, time, events.ropeTravel)) return true;
   // the standard hero (heroStandard.ts), when switched on and loaded, draws every pose it has a frame for
