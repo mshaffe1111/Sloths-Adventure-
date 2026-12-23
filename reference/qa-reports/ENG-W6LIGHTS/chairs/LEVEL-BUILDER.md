@@ -17,6 +17,7 @@ loneChairs: [{ x: 1500, y: F - 480, animal: 5 }],
 | `way: 'down'` | he comes from the top: the last one he sat down is the first he treads on |
 | `beyond` | in place of a ledge over the last chair: the chair alone he goes on to, `{ x, y }`, laid in `loneChairs` |
 | `shows` | the first time: in one breath their eyes open one by one in his order, a petal shakes loose under each and falls to the ground, his to catch; as the breath ends the first chair slides out. For the wall beside its carving |
+| `petals: true` | a petal hangs over every chair as soon as his order is known, on the animal's head like a flower. For a way down past which he could just fall: whoever takes the chairs has 4 or 5 of the five, whoever falls past has 1 or 2 (all 120 orders, both settings) |
 
 **You lay the floors:** the ground at its foot; its ledge 480 over that (960 for ten), within a hop of every column; for ten, a sill 480 up, right across the wall (thin: he jumps up through it, and it catches every fall from the second flight). Going down, the ledge ends beside the wall, 17 px before its left side or sooner. Anything else throws, in words.
 **A chair alone** (`loneChairs`): `x` its middle, `y` its seat, `animal` 0 to 9; it goes in a breath after he treads and is back 1.6 s later; with `down: 80` it goes down that far with him instead. `animal: null`: a plain one. Nobody sits there, and it stays, always.
@@ -43,7 +44,7 @@ loneChairs: [{ x: 3310, y: F - 1011, animal: null }],
 - **Where the chair beyond stands is measured:** 165 on from the last column and 131 over the last chair, the ledge 112 past it and 40 over it. Lower, he goes there from the ninth, or from the tenth straight to the ledge. The tenth has to be in the right-hand column (in `cross-water` the corner chair always is the last).
 
 ## Not in it
-The giants' shins behind, any words, any paint. The sigh, the grunt and the wave are stand-ins: the sigh is the whoosh, the grunt the log. The level's bots do not play a carving inside a whole run yet (plan, E).
+The giants' shins behind, any words, any paint. The grunt and the wave are stand-ins: the grunt is the log. The sigh is its own (`sound.playStoneSigh`, made in code; `the-sigh.mp3` here to listen to): breath, a low "uhh" that sinks, air; 1.6 s, and the chair goes in without its thud. Nobody has heard it yet: measured only. The level's bots do not play a carving inside a whole run yet (plan, E).
 
 ## Counted, all 120 orders of the first carving with all 24 of the second, by touch (`climbs.txt`)
 | The last climb, from the ground to the ledge behind the eleventh; looks 0 to 0.3 s each time | Normal | Easy |
