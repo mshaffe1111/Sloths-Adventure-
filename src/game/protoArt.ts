@@ -1303,6 +1303,8 @@ export const SOIL_JOIN = 3;
 const UNDER_CORNER = 30, UNDER_ROUND = 110;
 /** the underside's line: up to this far above the bank's bottom in clumps, never under it (his head clears the drawn soil under it) */
 const UNDER_WOB = 18;
+/** what hangs this far over a bank's top is over it, not beside it (px) */
+const HANGS_CLEAR = 40;
 /** how much of the underside's turf (groundPaint.ts drawUnderside) is tucked up under the soil's edge (world units) */
 const UNDER_HIDE = 4;
 /** how far up from the underside its shade reaches (world units) */
@@ -2461,7 +2463,8 @@ export function bankOpen(p: Platform, banks: readonly Platform[], sig = bankSig(
   // walls, and its end pieces' lip corners showed through the banks' undercut faces above it)
   const touches = (side: 'l' | 'r') => {
     const ex = side === 'l' ? p.x : p.x + p.width;
-    return banks.some((q) => q !== p && ((q.y <= p.y + 2 && (side === 'l' ? Math.abs(q.x + q.width - p.x) < 2 : Math.abs(p.x + p.width - q.x) < 2)) ||
+    // (in a stage with an hour of its own, World 6: not by what hangs clear over it, its end in line with this one's. Closed, the band ran on past the end and stopped on a cut, half a stump with it: 6-4)
+    return banks.some((q) => q !== p && !(skyHour() && q.y + q.height <= p.y - HANGS_CLEAR) && ((q.y <= p.y + 2 && (side === 'l' ? Math.abs(q.x + q.width - p.x) < 2 : Math.abs(p.x + p.width - q.x) < 2)) ||
       (q.y < p.y && q.y + q.height >= p.y - 4 && q.x <= ex + 1 && q.x + q.width >= ex - 1)));
   };
   // the high canopy: a wall face on the side that faces the yard

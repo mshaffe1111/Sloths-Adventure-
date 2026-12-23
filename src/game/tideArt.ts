@@ -189,7 +189,7 @@ export function drawWetFloor(ctx: G, r: { x0: number; x1: number; bed: number },
   }
 }
 /** how far over the bed the murk before him has thinned out: the ground's own top is seen there, against the murk behind it */
-const MURK_FOOT = 34, MURK_UP = 70;
+const MURK_FOOT = 34, MURK_UP = 70, /** the two lie this far over each other at a bank, or a light hair shows between them */ LAP = 1;
 /** from this height down (y) nothing is seen through murk that lies from `y` down */
 export const murkShut = (y: number): number => y - MURK_UP + TIDE_FRAMES.murk.h;
 /** murk over x0..x1, down to `foot` */
@@ -213,8 +213,8 @@ export function drawMurk(ctx: G, r: { x0: number; x1: number }, y: number, bed: 
  *  bed behind the ground's top */
 export function murkBehind(ctx: G, r: { x0: number; x1: number }, y: number, bed: number, time: number, v: WaterView): void {
   const top = y - MURK_UP + Math.sin(time * 0.9) * 3, foot = bed + 24;
-  murkOn(ctx, r.x0 - UNDER_BANK, r.x0, top, foot, v);
-  murkOn(ctx, r.x1, r.x1 + UNDER_BANK, top, foot, v);
+  murkOn(ctx, r.x0 - UNDER_BANK, r.x0 + LAP, top, foot, v);
+  murkOn(ctx, r.x1 - LAP, r.x1 + UNDER_BANK, top, foot, v);
   const x0 = Math.max(v.x0, r.x0), x1 = Math.min(v.x1, r.x1), y0 = Math.max(v.y0, bed - MURK_FOOT - 2), y1 = Math.min(v.y1, foot);
   if (murkShut(y) + 3 > bed - MURK_FOOT || x1 <= x0 || y1 <= y0) return;
   ctx.fillStyle = `rgba(${grayFoot().join(', ')}, 0.97)`;
