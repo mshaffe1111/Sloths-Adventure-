@@ -442,7 +442,7 @@ test("eats 'far': the rows that cannot be got through throw, in words", () => {
   const T = cruxRow('normal'), bad = (f: (L: DirectLayout) => void, say: RegExp) => { const L = structuredClone(cruxToyLayout('normal')); f(L); assert.throws(() => layDirect(threadFixtureLevel(CRUX_TOY), L, 'normal'), say); };
   const bough = (L: DirectLayout) => L.beats[0].floors!.find((q) => q.thin)!;
   bad((L) => { L.beats[0].floors = L.beats[0].floors!.filter((q) => !q.thin); L.beats[0].lunch![0].at = [L.beats[0].lunch![0].at[0], L.beats[0].lunch![0].at[2]]; }, /no floor 130 to 175 px over it to get up onto/);
-  bad((L) => { bough(L).thin = 60; }, /leaves 86 px under it: 104, or his basket does not pass/);
+  bad((L) => { Object.assign(bough(L), { thin: 60, hung: undefined }); }, /leaves 86 px under it: 104, or his basket does not pass/);
   bad((L) => { bough(L).x1 = T.q.x1 - 60; }, /over the spear: at most x/);
   bad((L) => { bough(L).x1 = T.q.x1 - 230; }, /is 230 px: 170 at most, or he comes down where the spear does/);
   bad((L) => { L.beats[0].lunch![0].at = [L.beats[0].lunch![0].at[0], L.beats[0].lunch![0].at[2]]; }, /no basket on the floor over it/);
