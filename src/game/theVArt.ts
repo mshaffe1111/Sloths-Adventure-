@@ -5,6 +5,7 @@
  * Read by SHAPE and MOTION: the wake is one soft V that points where he goes and closes up when he stops, never round as the warning's rings are;
  * a root to hang from has barnacles and drips under it where he can reach, straw where he cannot; high bark has tufts of dry grass; the mud is a brown bank that stands out of the water.
  */
+import { toClay } from './mudArt.ts';
 type G = CanvasRenderingContext2D;
 export const V_FRAMES = {
   wake: { w: 112, h: 56, n: 1, what: 'the V: two soft bent lines from one point, spreading and fading behind him, pointing where he goes' },
@@ -22,7 +23,7 @@ export const V_FRAMES = {
   wetUnder: { w: 104, h: 46, n: 3, what: 'the underside of a root he can reach: a dark wet shine, bone-gray barnacles hanging from it mouth down, big and small in uneven clumps, its drips the brightest of it' },
   dryUnder: { w: 46, h: 40, n: 2, what: 'the underside of a root clear of him: a wisp of dry straw-coloured moss hanging' },
   dry: { w: 40, h: 22, n: 2, what: 'a tuft of dry straw-coloured grass on bark over his reach' },
-  mudBank: { w: 286, h: 158, n: 1, what: 'a low heap of thick wet mud (as wide as its row, 80 to 230 px), about 18 px out of the water in its middle, sloping into it both ways, its top uneven and shining wet; under the water a broad foot sloping out, no edge to it, lost in the gray 120 px down' },
+  mudBank: { w: 314, h: 250, n: 1, what: 'a heap of thick wet gray mud (as wide as its row, 80 to 230 px), about 11 px out of the water in its middle, its top uneven and shining wet; under the water one solid body, dark-edged, wider the deeper, lumps slumped on one another, its foot lost in the gray 120 to 210 px down' },
 } as const;
 export type VFrame = keyof typeof V_FRAMES;
 /** how far down the wake's picture its point lies (px) */
@@ -53,46 +54,50 @@ const barnacle = (g: G, x: number, y: number, r: number) => {
   g.fillStyle = '#2f3b40'; g.beginPath(); g.ellipse(x, y - r * 1.28, r * 0.42, r * 0.2, 0, 0, 7); g.fill();
 };
 /** a heap of mud, w px wide at the water: out of it low and uneven, running out thin to both sides; under it a broad soft foot, a little wider, lost in the gray (ENG-W6MUD) */
-const MUD = { line: 36, deep: 122, side: 58 } as const;
+const MUD = { line: 36, deep: 214, side: 72 } as const;
 const heap = (u: number, w: number): number => {
-  const e = Math.max(0, Math.min(1, Math.min(u, 1 - u) / 0.42)), rise = e * e * (3 - 2 * e), H = Math.max(13, Math.min(20, w * 0.12));
+  const e = Math.max(0, Math.min(1, Math.min(u, 1 - u) / 0.42)), rise = e * e * (3 - 2 * e), H = Math.max(9, Math.min(13, w * 0.08)); // (under the top of any root over it: that stays his floor)
   return MUD.line + 5 - (H + 5) * rise * (1 + 0.1 * Math.sin(u * 11 + w * 0.05) + 0.06 * Math.sin(u * 23 + 1));
 };
 const paintHeap = (g: G, w: number, h: number): void => {
   const L = MUD.line, top = (x0: number, x1: number, d: number) => { for (let k = 0; k <= 48; k++) { const u = x0 + ((x1 - x0) * k) / 48; g.lineTo(w * u, heap(u, w) + d); } };
-  // under the water: soft clods laid over one another, five rows down, each row reaching further out and thinner than the one over it: a slope with no edge anywhere
-  for (let v = 0; v < 5; v++) {
-    const out = 4 + 7.5 * v, n = Math.max(4, Math.round((w + 2 * out) / 21)), r = 23 + 3.2 * v, a = [0.72, 0.62, 0.46, 0.3, 0.16][v];
-    for (let k = 0; k <= n; k++) {
-      const z = (k * 53 + v * 31) % 17, x = -out + 16 + ((w + 2 * out - 32) * k) / n + (z % 5) - 2, y = L + 13 + 15.5 * v + (z % 7) - 3, c = (k + v) % 3 ? '90, 69, 50' : '112, 88, 64', q = g.createRadialGradient(x, y, 0, x, y, r);
-      q.addColorStop(0, `rgba(${c}, ${a})`); q.addColorStop(0.55, `rgba(${c}, ${a * 0.55})`); q.addColorStop(1, `rgba(${c}, 0)`);
-      g.fillStyle = q; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
-    }
+  // under the water: ONE SOLID HEAP, wider the deeper, an edge down both sides; only its foot is lost in the gray (READ-2 on 6-2: a see-through one read as a stain in the water)
+  const side = (d: number) => 52 * Math.pow(Math.min(1, d / 170), 0.8) + 4 * Math.sin(d * 0.09 + w), body = () => {
+    g.beginPath(); g.moveTo(0, heap(0, w)); top(0, 1, 0);
+    for (let d = 0; d <= h - L; d += 6) g.lineTo(w + side(d), L + 5 + d);
+    for (let d = h - L; d >= 0; d -= 6) g.lineTo(-side(d + 9), L + 5 + d);
+    g.closePath();
+  };
+  const fill = g.createLinearGradient(0, L, 0, h);
+  fill.addColorStop(0, 'rgba(90, 85, 78, 1)'); fill.addColorStop(0.4, 'rgba(66, 63, 59, 1)'); fill.addColorStop(0.55, 'rgba(62, 60, 57, 0.94)'); fill.addColorStop(1, 'rgba(62, 60, 57, 0)');
+  body(); g.fillStyle = fill; g.fill();
+  const edge = g.createLinearGradient(0, L, 0, h);
+  edge.addColorStop(0, 'rgba(32, 28, 26, 0.95)'); edge.addColorStop(0.4, 'rgba(32, 28, 26, 0.7)'); edge.addColorStop(0.8, 'rgba(32, 28, 26, 0)');
+  g.strokeStyle = edge; g.lineWidth = 2.6; g.lineJoin = 'round'; g.stroke();
+  g.save(); body(); g.clip();
+  // its clods: lumps slumped on one another, no two alike and none in a row; their edges thin away as it goes down
+  const rnd = (k: number) => { const q = Math.sin(k * 127.1 + w * 3.7) * 43758.5453; return q - Math.floor(q); }, many = Math.round((w + 60) / 13);
+  for (let k = many; k >= 0; k--) {
+    const v = (k + rnd(k)) / (many + 1), d = 14 + 128 * v, wide = w + 2 * side(d), r = 15 + 17 * rnd(k + 50), x = -side(d) + wide * ((k * 0.618 + 0.13 * rnd(k + 90)) % 1), y = L + d, fade = Math.max(0, 1 - v * v * 1.05), turn = (rnd(k + 20) - 0.5) * 0.5;
+    const q = g.createLinearGradient(0, y - r, 0, y + r);
+    q.addColorStop(0, `rgba(112, 106, 97, ${0.85 * fade})`); q.addColorStop(0.5, `rgba(84, 79, 73, ${0.7 * fade})`); q.addColorStop(1, 'rgba(70, 66, 62, 0)');
+    g.fillStyle = q; g.beginPath(); g.ellipse(x, y, r * 1.45, r * 0.9, turn, 0, 7); g.fill();
+    const from = Math.PI * (1.08 + 0.2 * rnd(k + 7)), to = Math.PI * (1.6 + 0.3 * rnd(k + 9));
+    g.lineCap = 'round'; g.strokeStyle = `rgba(35, 32, 30, ${0.5 * fade})`; g.lineWidth = 2.2; g.beginPath(); g.ellipse(x, y, r * 1.45, r * 0.9, turn, from, to); g.stroke();
+    if (k % 3 === 0) { g.strokeStyle = `rgba(222, 217, 206, ${0.5 * fade})`; g.lineWidth = 2; g.beginPath(); g.ellipse(x, y + 4.5, r * 1.2, r * 0.76, turn, from + 0.25, from + 0.95); g.stroke(); }
   }
-  // its clods: rounded lumps heaped on one another, dark-edged as all that is hard here, each row further out, their edges thinning away as it goes down
-  for (let v = 3; v >= 0; v--) {
-    const out = 2 + 10 * v, n = Math.max(3, Math.round((w + 2 * out) / 40)), fade = [0.95, 0.8, 0.5, 0.24][v];
-    for (let k = 0; k < n; k++) {
-      const z = (k * 37 + v * 23) % 13, r = 20 + (z % 6) * 1.6, x = -out + r * 0.7 + ((w + 2 * out - r * 1.4) * (k + (v % 2 ? 0.5 : 0) * (n > 3 ? 0.6 : 0))) / Math.max(1, n - 1), y = L + 22 + 17 * v + (z % 5) - 2;
-      if (x > w + out - r * 0.5) continue;
-      const q = g.createLinearGradient(0, y - r, 0, y + r * 0.9);
-      q.addColorStop(0, `rgba(114, 95, 73, ${fade})`); q.addColorStop(0.5, `rgba(85, 69, 53, ${fade})`); q.addColorStop(1, 'rgba(84, 66, 50, 0)');
-      g.fillStyle = q; g.beginPath(); g.ellipse(x, y, r * 1.25, r * 0.9, 0, 0, 7); g.fill();
-      g.lineCap = 'round'; g.strokeStyle = `rgba(35, 32, 30, ${0.62 * fade})`; g.lineWidth = 2.4; g.beginPath(); g.ellipse(x, y, r * 1.25, r * 0.9, 0, Math.PI * 1.06, Math.PI * 1.94); g.stroke();
-      g.strokeStyle = `rgba(214, 198, 166, ${0.5 * fade})`; g.lineWidth = 2.2; g.beginPath(); g.ellipse(x, y + 4.5, r * 1.02, r * 0.78, 0, Math.PI * 1.2, Math.PI * 1.48); g.stroke();
-    }
-  }
+  g.restore();
   // out of the water: solid
   g.beginPath(); top(0, 1, 0); g.quadraticCurveTo(w / 2, L + 16, 0, heap(0, w)); g.closePath();
   const s = g.createLinearGradient(0, 6, 0, L + 10);
-  s.addColorStop(0, '#80664a'); s.addColorStop(0.8, '#5d4835'); s.addColorStop(1, '#58442f');
+  s.addColorStop(0, '#7b746a'); s.addColorStop(0.8, '#5f5a53'); s.addColorStop(1, '#5a554e');
   g.fillStyle = s; g.fill();
   // its folds, and the wet on it: a broad dull sheen along the crest, a few bright licks on that
-  g.strokeStyle = 'rgba(40, 29, 21, 0.4)'; g.lineWidth = 2.2;
-  for (const [a, b, d] of [[0.27, 0.4, 13], [0.46, 0.58, 17], [0.63, 0.74, 12]]) { g.beginPath(); g.moveTo(w * a, heap(a, w) + d - 3); g.quadraticCurveTo(w * (a + b) * 0.5, heap((a + b) / 2, w) + d + 3, w * b, heap(b, w) + d - 2); g.stroke(); }
+  g.strokeStyle = 'rgba(36, 33, 30, 0.45)'; g.lineWidth = 2.2;
+  for (const [a, b, d] of [[0.27, 0.4, 12], [0.46, 0.58, 15], [0.63, 0.74, 11]]) { g.beginPath(); g.moveTo(w * a, heap(a, w) + d - 3); g.quadraticCurveTo(w * (a + b) * 0.5, heap((a + b) / 2, w) + d + 3, w * b, heap(b, w) + d - 2); g.stroke(); }
   const lick = (a: number, b: number, d: number, lw: number, c: string) => { g.strokeStyle = c; g.lineWidth = lw; g.beginPath(); top(a, b, d); g.stroke(); };
-  lick(0.24, 0.76, 7, 5.5, 'rgba(206, 196, 174, 0.28)');
-  lick(0.3, 0.43, 5.6, 2.4, 'rgba(244, 236, 214, 0.85)'); lick(0.475, 0.5, 6, 2.2, 'rgba(244, 236, 214, 0.7)'); lick(0.6, 0.7, 6.6, 2.2, 'rgba(244, 236, 214, 0.75)');
+  lick(0.24, 0.76, 7, 5.5, 'rgba(204, 200, 190, 0.28)');
+  lick(0.3, 0.43, 5.6, 2.4, 'rgba(242, 239, 231, 0.85)'); lick(0.475, 0.5, 6, 2.2, 'rgba(242, 239, 231, 0.7)'); lick(0.6, 0.7, 6.6, 2.2, 'rgba(242, 239, 231, 0.75)');
   // its outline, thick over the top and thinning out to nothing where it meets the water
   for (let k = 0; k < 48; k++) { const u = (k + 0.5) / 48, e = Math.min(1, Math.min(u, 1 - u) / 0.16); g.strokeStyle = INK; g.globalAlpha = 0.2 + 0.8 * e; g.lineWidth = 0.8 + 2 * e; g.beginPath(); g.moveTo((w * k) / 48, heap(k / 48, w)); g.lineTo((w * (k + 1)) / 48, heap((k + 1) / 48, w)); g.stroke(); }
   g.globalAlpha = 1;
@@ -306,7 +311,7 @@ export function drawMudBank(ctx: G, x0: number, x1: number, water: number): void
     c = document.createElement('canvas'); c.width = W * DENSITY; c.height = h * DENSITY;
     const g = c.getContext('2d');
     if (!g) return;
-    g.scale(DENSITY, DENSITY); g.translate(MUD.side, 0); paintHeap(g, w, h); baked.set(key, c);
+    g.scale(DENSITY, DENSITY); g.translate(MUD.side, 0); paintHeap(g, w, h); toClay(c); baked.set(key, c);
   }
   ctx.drawImage(c, x0 - MUD.side, water - MUD.line, W, h);
 }

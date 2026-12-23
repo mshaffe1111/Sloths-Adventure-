@@ -5,6 +5,10 @@ import assert from 'node:assert/strict';
 import { barkOf, marksOf, W6_MARKS, W6_TRUNK } from './w6TrunkArt.ts';
 import { sandClear, UNDER_FROM, WATER_FRAMES } from './openWaterArt.ts';
 import { bedsOf, fitBeds } from './pieces/openWaterPiece.ts';
+import { drawMurk, murkBehind, murkShut } from './tideArt.ts';
+import { bankOpen, groundBanks } from './protoArt.ts';
+import { setSkyHour } from './skyHours.ts';
+import type { Platform } from './types.ts';
 
 test('the trunk\'s bark: an odd number of lengths at any height, so the last meets the foot as it is painted, and none pulled past recognising', () => {
   const one = W6_TRUNK.foot - W6_TRUNK.cap;
@@ -50,4 +54,53 @@ test('a knee-deep shelf at a bank over a deep pool: its sand runs in against the
     assert.ok((back ? shelf.x1 - shelf.w1 : shelf.w0 - shelf.x0) >= 40, 'the shelf\'s tongue');
     assert.ok((back ? deep.x1 - deep.w1 : deep.w0 - deep.x0) >= 60, 'the pool\'s bed under it');
   }
+});
+
+test('a bed under what hangs over it, beside a low step of its own ground, drifts in against the step like any other: it began on a cut (6-4, ENG-W6A); both ways round', () => {
+  type B = { x0: number; x1: number; y: number; w0: number; w1: number; endL?: string; endR?: string; bare?: boolean };
+  const at: Array<[number, number, number, number]> = [[0, 1526, 700, 174], [700, 1255, 40, 445], [740, 1345, 55, 355], [795, 1390, 1021, 310], [796, 1208, 120, 90], [916, 1130, 600, 130]], W = 1900;
+  for (const back of [false, true]) {
+    const platforms = at.map(([x, y, width, height], id) => ({ id, x: back ? W - x - width : x, y, width, height, type: 'solid', style: 'log' }));
+    const row = { kind: 'clear', x0: back ? W - 1816 : 0, x1: back ? W : 1816, y: 820, bed: 1560 } as never, all = bedsOf(row, platforms as never) as B[];
+    fitBeds(row, all as never, platforms as never);
+    const b = all.filter((q) => q.y === 1390 && !q.bare);
+    assert.equal(b.length, 1, 'one run of sand on that floor');
+    assert.equal(back ? b[0].endR : b[0].endL, 'under', 'it ends on a cut against the step');
+    assert.ok((back ? b[0].x1 - (W - 795) : 795 - b[0].x0) >= 60, 'and has room to thin out');
+  }
+});
+
+test('gray under the clear part of a water: behind the ground it runs on in under each bank\'s face, before him it never leaves the water, and over the bed the ground\'s own top stands clear of it', () => {
+  const g = globalThis as Record<string, unknown>, was = g.document, soft = { addColorStop: () => undefined };
+  const inner = new Proxy({}, { get: (_o, k: string) => (k.startsWith('create') ? () => soft : () => undefined), set: () => true });
+  g.document = { createElement: () => ({ getContext: () => inner, width: 0, height: 0 }) };
+  try {
+    const r = { x0: 1000, x1: 1700 }, view = { x0: 0, x1: 3000, y0: 0, y1: 3000 }, bed = 1980, clear = 1680;
+    const drawn = (f: typeof drawMurk): Array<[number, number, number, number]> => {
+      const out: Array<[number, number, number, number]> = [];
+      f({ set fillStyle(_v: string) { /* any */ }, fillRect: (x: number, y: number, w: number, h: number) => out.push([x, x + w, y, y + h]), drawImage: (...a: number[]) => out.push([a[5], a[5] + a[7], a[6], a[6] + a[8]]) } as never, r, clear, bed, 0, view);
+      return out;
+    };
+    const front = drawn(drawMurk), behind = drawn(murkBehind), low = (q: Array<[number, number, number, number]>, x: number) => Math.max(...q.filter((o) => o[0] <= x && o[1] >= x).map((o) => o[3]));
+    assert.ok(front.length && front.every((o) => o[0] >= r.x0 && o[1] <= r.x1), 'before him: over the water alone, never over a bank');
+    assert.ok(behind.some((o) => o[0] <= r.x0 - 60) && behind.some((o) => o[1] >= r.x1 + 60), 'behind: in under both faces');
+    assert.ok(low(front, 1300) <= bed + 1, 'before him it is gone at the bed');
+    for (const x of [r.x0 - 40, 1300, r.x1 + 40]) assert.ok(low(behind, x) > bed, 'and behind, it goes down past it');
+    assert.ok(murkShut(clear) < bed - 24, 'no sand is drawn there');
+  } finally { g.document = was; }
+});
+
+test('a step with something hanging clear over its end has an open end there, its own painted one (6-4: its band ran on past it and stopped on a cut, half a stump with it); hanging down to it, closed; and in a level with no hour of its own as it was', () => {
+  const at = (hang: number) => {
+    const b = [[150, 1345, 55, 355], [205, 1390, 1021, 310], [206, 1208, 120, hang]].map(([x, y, width, height], id) => ({ id, x, y, width, height, type: 'solid', style: 'log' })) as never as Platform[], banks = groundBanks(b);
+    return bankOpen(banks.find((p) => p.y === 1345)!, banks)!.open.right;
+  };
+  try {
+    setSkyHour('w6copper');
+    assert.equal(at(90), true, 'clear over it');
+    assert.equal(at(136), false, 'down to a hand over it');
+    assert.equal(at(400), false, 'past it, a wall beside it');
+    setSkyHour(null);
+    assert.equal(at(90), false, 'the worlds with no hour');
+  } finally { setSkyHour(null); }
 });

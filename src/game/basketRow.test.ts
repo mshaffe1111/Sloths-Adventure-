@@ -741,6 +741,23 @@ test('ONE MISTAKE, ONE HEART, with no thumb on the glass after it: fallen in the
   });
 });
 
+test('PUT BACK ON A LONG RUN he can win it: caught out in the open, he is back at the lip with his basket on, and whenever he sets off he gets the whole time that follows a look', () => {
+  const D = DASH_AT; setDifficulty('normal');
+  onToy(DASH_TOY, () => {
+    const lips = [D.lip, 1200, 1420];
+    for (let late = 0; late <= 60; late += 5) {
+      const r = new RealPlay(DASH_TOY, 1), k = piece(r), n = k.rows[0]; r.safe = false; put(r, D.first, 730); till(r, () => !!k.worn && r.p.grounded, {}, 2); till(r, () => r.p.x > D.lip - 14, { right: true }, 12); till(r, () => n.phase === 'look');
+      // (out of his basket in the middle of the look: caught)
+      till(r, () => !!k.caught, { right: true, jump: true, press: true }, 2); till(r, () => !k.caught, {}, 4); run(r, 0.3); assert.ok(k.worn && r.p.x < D.lip + 20 && Number.isNaN(n.clock), `he sits at ${r.p.x.toFixed(0)}, and nobody looks till he moves`); const hp = r.p.hp;
+      for (let i = 0; i < late; i++) r.frame({}); let t = 0, near = false; while (!k.caught && !(k.worn && r.p.x > D.next - 60) && t < 6) { const lip = r.p.grounded && lips.some((x) => x - r.p.x < 16 && x - r.p.x > -14); r.frame({ right: true, jump: lip || near, press: lip }); near = lip || (near && r.p.vy < 0); t += 1 / 30; }
+      assert.ok(!k.caught && k.worn && r.p.x > D.next - 60 && r.p.hp === hp, `off ${(late / 30).toFixed(2)} s after he is back: ${k.caught ? 'caught again' : 'not home'} at ${r.p.x.toFixed(0)}, ${t.toFixed(2)} s`);
+    }
+    // (by the clock, from his hop out of it to the next look: a run of the longest that may be laid needs all of it. The toy's own is 70 px shorter)
+    const r = new RealPlay(DASH_TOY, 1), k = piece(r), n = k.rows[0]; r.safe = false; put(r, D.first, 730); till(r, () => !!k.worn && r.p.grounded, {}, 2); till(r, () => r.p.x > D.lip - 14, { right: true }, 12); till(r, () => n.phase === 'look'); till(r, () => !!k.caught, { right: true, jump: true, press: true }, 2); till(r, () => !k.caught, {}, 4); run(r, 0.3);
+    till(r, () => !Number.isNaN(n.clock), { press: true, jump: true }, 1); let t = 0; while ((n.phase as string) !== 'look' && t < 6) { r.frame({}); t += 1 / 30; } assert.ok(Math.abs(t - n.t.free - n.t.ears) < 0.1, `${t.toFixed(2)} s from his hop to the look: after a look it is ${(n.t.free + n.t.ears).toFixed(2)}`);
+  });
+});
+
 test('WHAT THE LIGHT LIES ON: each floor under it on its own top, the water between them faint, nothing at his feet, on a floor over his lamp or past its reach', () => {
   const f = (x: number, width: number, y: number, more = {}) => ({ id: x, x, y, width, height: 24, type: 'solid', ...more }) as never, sea = [{ x0: 700, x1: 1400, y: 900 }];
   // (he stands on the pillar 940 to 1,060 at 800; one lower, one higher, one over his lamp, one broken, the bank from 1,200)

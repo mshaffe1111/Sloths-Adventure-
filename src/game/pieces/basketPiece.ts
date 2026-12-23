@@ -273,7 +273,8 @@ export class BasketPiece implements StagePiece {
     if (r.gift && r.gift.t >= 0 && this.stepGift(r, dt, host)) return;
     if (Number.isNaN(r.clock)) {
       if (!(p.x > w.x0 - COMES && p.x < w.x1 && Math.abs(p.y - w.floor) < 320)) return;
-      r.clock = 0;
+      // (put back inside a long run he gets the time that follows a look, all of it: from the row's own beginning it is 0.8 s less, and nobody makes the run in that. DIRECT-65)
+      r.clock = w.dash && !this.easy && p.x >= w.x0 ? r.t.first + r.t.ears + r.t.look : 0;
       if (this.worn && p.grounded) this.back = { x: p.x, y: p.y, basket: this.worn, row: r };
     } else if (p.x < w.x0 - LEAVES || p.x > w.x1 + LEAVES) { this.rest(r); return; }
     // (out past the end nobody can catch him: no new ears go up for him there, nor her cheeks, which we have taught him mean freeze. The clock waits at the
@@ -591,7 +592,7 @@ export class BasketPiece implements StagePiece {
   // ── drawing ──
 
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
-    const v = host.view, x0 = v.x - 160, x1 = v.x + v.w / v.zoom + 160, on = (x: number, room = 0) => x > x0 - room && x < x1 + room;
+    const v = host.view, x0 = v.x - 160, x1 = v.x + v.w + 160, on = (x: number, room = 0) => x > x0 - room && x < x1 + room;
     if (layer === 'world') {
       for (const r of this.rows) if (r.row.x1 > x0 && r.row.x0 < x1) this.drawRow(ctx, r, host, on);
       for (const b of this.baskets) if (b !== this.worn && !b.gone && on(b.x) && !(this.caught?.was === b)) this.drawOpen(ctx, b);
