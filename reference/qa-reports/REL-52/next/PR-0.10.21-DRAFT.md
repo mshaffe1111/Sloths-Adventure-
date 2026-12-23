@@ -27,8 +27,8 @@ Five new hand-made stages. They take the place of the old 5-5 to 5-9, which are 
 
 ## What else changes
 - **Other levels' layouts.** The layout lock against live 0.10.20 (`ba83039a1`): 3,264 builds each side, 102 stages, 16 layouts, both settings, no errors. 11 stages differ: 5-5 to 5-9 (new); 5-1, 5-3 and 5-4
-  only in where Dot's help is offered; 5-2 in that and in its collectibles; 2-8 in its flags (and Easy's collectibles); 4-9 in its petals. The other 91 are the same in every row. (ENG-W5JOIN, on
-  `b3ffceed2`. [FILL: again on the head that ships])
+  only in where Dot's help is offered; 5-2 in that and in its collectibles; 2-8 in its flags and collectibles; 4-9 in its petals. The other 91 are the same in every row. (ENG-W5JOIN, on
+  the head that ships.)
 - **World 5's medals count what is laid now**: treats left alone, and flowers from the shy orchids on a new counter. Medals already won are kept; a test opens a 0.10.19 save (w5Tempt.test.ts). A treat he
   gave in to can be made good by clearing that stage again without one, and the medal's page says which stages.
 - **5-5 to 5-9 have new finds** ("An Orchid, Pressed Flat", "A Tag With His Name", "A Blanket, Folded", "One Grey Thread", "A Place Card") in place of the old stages'.
@@ -71,7 +71,7 @@ Five new hand-made stages. They take the place of the old 5-5 to 5-9, which are 
 | 5-4 | 1.05, 1.01 (it was 1.36, 1.24) | 0.99, 0.98 |
 | 5-5 | 0.98, 1.06 | 0.91, 1.06 |
 | 5-6 | 0.76, 0.80 | 0.87, 0.88 |
-| 5-7 | 0.85, 0.92 (it was 1.37, 1.27) | 0.74, 0.77 |
+| 5-7 | [FILL: REL-51 reads it again with the evening light really drawn] | [FILL] |
 | 5-8 | 1.08, 0.96 | 1.04, 0.96 |
 | 5-9 | 1.00, 0.90 | 0.84, 0.89 |
 
@@ -84,8 +84,8 @@ These are not of the head that ships. 5-6 is DIRECT-56's (`ae8cb86ff`), the othe
 ## Merged into this branch
 The last hash of each lane, from ENG-W5JOIN:
 - 5-5 `b6da92d047f61b5117d856ead8bac82b72ebd252`, 5-6 `8191fab4f8c743aabd36db88079da65c8d0d0c8c`, 5-7 `de8d3d15dcad33f24ccd14d75473ffc749d85484`, 5-8 `75b5c4ec7f776019842975060a47e5de828ae64f`, 5-9
-  `e6cc731069e06736c75c3342dcc08ab132d6a496` (and the door's test `20dcdb4fe3c752e16004dbe5e51f35ab6e90a814`);
-- ENG-LIGHT `eafc49b6a559af479f72bc2b28a8b9b3f1c7e542`, ENG-W5T `7f9b497266403b27997020f4523e87c6c02c0895`, ENG-W5D `67bbc3753489907653f79740e324241f15573916`, REL-51
+  `e6cc731069e06736c75c3342dcc08ab132d6a496` (its door's test `6744ad4aef5132ef32a2d29a086948a2c816e558`);
+- ENG-LIGHT `eafc49b6a559af479f72bc2b28a8b9b3f1c7e542`, ENG-W5T `7f9b497266403b27997020f4523e87c6c02c0895` (its test `42ee15427db402668c6e48de9d65765cf2d5ad6e`), ENG-W5D `67bbc3753489907653f79740e324241f15573916`, REL-51
   `9f86d4d5d599c0e2d044917be98cbfb2e19a0c34`; ENG-BOTS2 and ENG-STEPFOOT as ENG-W5JOIN's report names them.
 
 ## The checks
@@ -94,7 +94,7 @@ The last hash of each lane, from ENG-W5JOIN:
 | the whole test suite and every gate, CI | the head that ships | CI | [FILL] |
 | the dry run, 1,108 test files in four shares | `b3ffceed2` | REL-52, ENG-W5JOIN, ENG-W5T, REL-51 | four red files: artUse 1 (open), w5ReachPieces 5, labelSafe 3, roomLines 3 and 3b (three tests that stood at an older place of the levels, each put right by its lane) |
 | the full run, five shares | `852382d71` | five sessions | [FILL] |
-| the layout lock against live 0.10.20, 3,264 builds | `b3ffceed2` | ENG-W5JOIN | 91 of 102 stages the same, the other 11 named above; [FILL: on the head that ships] |
+| the layout lock against live 0.10.20, 3,264 builds each side | `852382d71` | ENG-W5JOIN | no errors; 91 of 102 stages the same, the other 11 named above |
 | test players, 40 seeds, both settings: 5-6 | `c3bd6846c` | DIRECT-56 | 360 of 360 alone (REPORTED) |
 | the same: 5-7 | `6c4083996` | DIRECT-57 | all home, nobody put past; tries lost on average, Normal: kid 0.1, child 0.2, adult 0 (REPORTED). Two of its bars are red: a stand of over 15 s at a trolley the test players wait for on purpose, and one run of 6.4 s with nothing to do on Easy |
 | the same: 5-8 | `8b650b26` | DIRECT-58 | 360 of 360 alone (REPORTED) |
@@ -102,7 +102,7 @@ The last hash of each lane, from ENG-W5JOIN:
 | test players, 12 seeds: 5-5 | its last | DIRECT-55 | 108 of 108, two lives lost, quickest 2:11 (REPORTED) |
 | start to door on the page, both ways up, a kid on Normal | 5-5 and 5-6 `8d5a191f1`; 5-7 `6c4083996`; 5-8 `75b5c4ec7`; 5-9 `209f1759e` | the lead | door reached each time, no drift: 5-5 182 s, 5-6 196 s, 5-7 180 s, 5-9 197 s, 5-8 270 s and no heart lost |
 | the time model on 5-9's rooms | `93a2cdec8` | REL-52 | 1.6 s a room; twelve plays, quickest 140.9 s, the model 139.6 (CHECKED) |
-| the test page | [FILL] | ENG-W5JOIN | 427 files of 480 at the last build; [FILL: on the head that ships] |
+| the test page | `852382d71` | ENG-W5JOIN | 417 files of 480, the largest 9.0 MB of 13; opened in a browser on 5-9, no errors |
 | drawcheck, clipcheck, kbdcheck | `b3ffceed2` | DIRECT-58 | 58 of 58, PASS, PASS (REPORTED); [FILL: CI on the head that ships] |
 | the light of all nine levels, drawn against asked for | `750a77914` | ENG-W5JOIN | the same, all nine upright, 5-5, 5-6, 5-7 and 5-9 sideways (REPORTED) |
 | the store build | [FILL] | | [FILL] |
@@ -110,7 +110,7 @@ The last hash of each lane, from ENG-W5JOIN:
 ## Play Store §6
 | # | Item | Proof |
 |---|---|---|
-| 1 | Nothing tappable or readable under the insets | [FILL clipcheck]. Five files of `src/components` changed (Dot's cards, the story player, the satchel, the veil, the stage's clue) |
+| 1 | Nothing tappable or readable under the insets | [FILL clipcheck]. Six files of `src/components` changed (Dot's cards, the story player, the satchel and its medals, the veil, the stage's clue) |
 | 2 | Back does something sensible on a new screen | no new screen [FILL: read on the head] |
 | 3, 4 | Nothing sent off the phone, nothing loaded from the web | [FILL the store build's check]. In the diff to live: no new address and no wake line; one new fetch, `stripAside.ts`, of the game's own backdrop strips [FILL: read on the head] |
 | 5 | Sound stops in the background | `src/audio` untouched |
