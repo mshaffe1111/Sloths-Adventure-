@@ -30,8 +30,9 @@ const line = (id: string): string => {
 };
 export const LINES_62 = Object.fromEntries(Object.entries(LINE_IDS_62).map(([k, id]) => [k, line(id)])) as Record<keyof typeof LINE_IDS_62, string>;
 
-/** the water's top, its bed, the world's height */
-export const WATER = 800, BED = WATER + 260, HEIGHT = 1400;
+/** the water's top, its bed, the world's height: it ends a little under the sand, and the view never looks past it, so on an upright phone the gray has a
+ *  quarter of the picture and not half (the lead, 12-23) */
+export const WATER = 800, BED = WATER + 200, HEIGHT = 1055;
 /** his spear's reach; bark that is wet, and bark that is dry */
 export const REACH = 52, WET = 22, DRY = 70;
 /** a claw root's top: `SHORT`, the spear stops an inch under his toes if he hangs still, and has him if he creeps; `CLEAR`, a hand higher, it falls short
@@ -108,7 +109,7 @@ export function build62(s: Setting, from = 1, to = 10): { layout: DirectLayout; 
     const two = claw(60, 700, 160, { trunk: [170, 350], stumps: [[430, 510], [580, 654]], knob: true, name: 'two' }); petal(two[0] + 80, 160);
     b.says!.push({ x: two[0] + 10, text: LINES_62.round, teach: true, does: 'claw-round', passX: two[1] + 10 });
     x += 80;
-    b.water!.push({ kind: 'clear', x0, x1: x, y: WATER, bed: BED, fish: 9, dress: [{ n: 'root-arch', x: x0 + 640, b: BED + 6, w: 430 }, { n: 'cattails', x: x0 + 1180, b: WATER + 74, w: 90 }], petals: [[x0 + 420, WATER + 120], [x0 + 900, WATER + 90]] });
+    b.water!.push({ kind: 'clear', x0, x1: x, y: WATER, bed: BED, fish: 9, dress: [{ n: 'root-arch', x: x0 + 640, b: BED + 6, w: 340 }, { n: 'cattails', x: x0 + 1180, b: WATER + 74, w: 90 }], petals: [[x0 + 420, WATER + 120], [x0 + 900, WATER + 90]] });
     b.floors!.push({ x0, x1: x, y: BED });
     const c = bank(220, 66); flag(c[0] + 100, 66);
   }
@@ -214,7 +215,8 @@ export function build62(s: Setting, from = 1, to = 10): { layout: DirectLayout; 
     const post = (px: number, w: number, down: number, flip = false) => ({ n: 'mooring-post' as const, x: px, b: WATER + down, w, ...(flip ? { flip: true } : {}) });
     const board = (px: number, up: number, tx: number, down: number) => ({ n: 'brace' as const, x: px, b: Y(up), to: [tx, WATER + down] as [number, number], w: 17 });
     // (and the lantern flower that stands on mud wherever there is mud: beats 4, 7 and 8)
-    dress([{ n: 'lantern-flower', x: m[1] - 40, b: Y(14), w: 62 }, post(a[0] - 58, 62, 40), post(a[1] + 14, 58, 44), board(a[1] + 12, 50, a[1] + 88, 20), post(a[1] + 86, 52, 52, true), post(m[0] - 74, 56, 46), board(m[0] - 6, 44, m[0] - 66, 24), post(m[0] - 10, 60, 40, true), post(c[0] + 330, 70, 42), post(c[0] + 410, 58, 52, true)]);
+    dress([{ n: 'lantern-flower', x: m[1] - 40, b: Y(14), w: 62 }, post(a[0] - 58, 62, 40), post(a[1] + 14, 58, 44), board(a[1] + 12, 50, a[1] + 88, 20), post(a[1] + 86, 52, 52, true), post(m[0] - 74, 56, 46), board(m[0] - 6, 44, m[0] - 66, 24), post(m[0] - 10, 60, 40, true), { n: 'moss-arch', x: d[0] + 85, b: WATER + 40, w: 500 }]);
+    // (the arch: a gate over the flag, so this hang is told from the others from far off)
   }
 
   if (on(9)) {
