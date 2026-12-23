@@ -32,7 +32,7 @@ export function millToyLayout(setting: Setting): DirectLayout {
   // (the cellar: a pedestal for its wheel over the water's mark, three steps down, then stands with thorns between them)
   const pits = [1880, 2090, 2300], ends = [1770, ...pits.flatMap((x) => [x, x + gap]), 2760];
   const stands: Floor[] = [0, 2, 4, 6].map((i) => ({ x0: ends[i], x1: ends[i + 1], y: C.floor }));
-  const ledges: Floor[] = Array.from({ length: 7 }, (_, i) => ({ x0: i % 2 ? 1770 : 1530, x1: (i % 2 ? 1770 : 1530) + (easy ? 210 : 190), y: H - 84 * (i + 1), thin: 30 }));
+  const ledges: Floor[] = Array.from({ length: 7 }, (_, i) => ({ x0: i % 2 ? 1770 : 1530, x1: (i % 2 ? 1770 : 1530) + (easy ? 210 : 190), y: H - 84 * (i + 1), thin: 30, boards: true as const }));
   const posts = [3350, 3610, 3870], pw = easy ? 90 : 70;
   const stair = (x: number, k: number, d: number): Floor => ({ x0: x, x1: x + 100, y: H + d * (k + 1) });
   return {
@@ -62,7 +62,7 @@ export function millToyLayout(setting: Setting): DirectLayout {
         name: 'C the reeds', x0: 3060, x1: P.x0,
         floors: [
           { x0: 3060, x1: R.x0, y: H }, { x0: R.x0 + 200, x1: R.x1 - 200, y: R.bed }, ...[0, 1].flatMap((k) => [stair(R.x0 + k * 100, k, 90), stair(R.x1 - (k + 1) * 100, k, 90)]),
-          ...posts.map((x) => ({ x0: x, x1: x + pw, y: H, thin: 30 })), { x0: R.x1, x1: P.x0, y: H },
+          ...posts.map((x) => ({ x0: x, x1: x + pw, y: H, thin: 30, boards: true as const })), { x0: R.x1, x1: P.x0, y: H },
         ],
         wheels: [{ id: 'reed', x: R.wheel, floor: H, pipe: [[R.wheel, H + 80], [R.wheel, 1900], [1440, 1900], [1440, H + 140]], shows: { x: 1440, y: 980 } }],
         tides: [{
