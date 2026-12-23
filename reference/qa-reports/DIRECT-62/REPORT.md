@@ -1,12 +1,23 @@
 # DIRECT-62: 6-2 "Flat Water", the report
 
-**State (12:40 PM ET, Wed 12-23):** the lead played it at f4491cb2c and accepted the level. His follow-ups are in at code head 3ea44cc520d480c14208cc1147f160c8d040356f
-(World 6's base 5a02e1901): the view sits higher over the gray (stills/view-before-after.jpg) and a moss arch marks the last hang (stills/arch-sideways.jpg).
-**Exact next step:** when ENG-W6A announces the next base (redrawn mud bank, tall stumps as trees), merge it, look at the lantern flowers' feet on the mud and at every stump, then run the
-whole bar once on that head.
+**State (1:30 PM ET, Wed 12-23):** the lead accepted the level at f4491cb2c, then ordered changes (his own, and DIRECT-57's reading). All of them are in at code head
+c866a7f2f8212178107e264b5309133e03984d7b, on World 6's third push 9c329d67d plus two single commits of ENG-W6A's (`bump`, `near`).
+**Exact next step:** ENG-W6A's fourth push (2:30 PM): merge, look at every place again, then the whole bar once on that head. Then the lead plays 6-2 whole.
+
+## The orders, and what became of each
+| Order | Done | Shown by |
+|---|---|---|
+| The first fruit in the arc of a hop he must make | Yes. Fed in 13 of 13 of the reader's plays and in 36 of 36 more; the fruit given back in all of them | logs/fed-13-plays.txt, fed-36-plays.txt |
+| The low hops cut to half | Yes: 1,760 px to 896. The black-water line moved to after the inch: it stood in the way of "just walking" | logs/lines-130pm.txt |
+| Two of the pale roots different | Yes: beat 7's has a row of petals all along under it; beat 8's is short and he is cross all the way under it, behind the moss arch | stills/orders-1-28pm-upright.jpg |
+| One harder place, both lessons together | Yes, at the end of beat 9: down on wet bark, off it, up and still, down again. ENG-BOTS2 on 34d5d8505: child 0.42 there (0.15 before), ordinary 0.05. The lead keeps the full warning | their reading |
+| Five lines | Yes, word for word | the level's test |
+
+**Two faults found on the way.** He left for the bank 900 px before giving the fruit back, so the last 450 px of hanging had no spear in them (`gives.ahead`, now set on Normal).
+And he gave it only to one who landed within 60 px of the lip: 30 plays of 36, now all (`gives.near`, ENG-W6A's).
 
 ## What it is
-`src/game/direct/level62.ts`, ten beats, 20,260 px, heights written as px over the water. Test: `src/game/directLevel62.test.ts`. Stills: `tools/engine/d62shoot.mjs` (stands him
+`src/game/direct/level62.ts`, ten beats, about 20,300 px, heights written as px over the water. Test: `src/game/directLevel62.test.ts`. Stills: `tools/engine/d62shoot.mjs` (stands him
 anywhere, waits for the V to ring, reach or give). Words: `dotLinesData.ts`, `say.6-2.*`, one row each. Its goal is a sprint now, no longer stealth. The letter (`w6_note`) lies on the last
 bank until 6-7 ships.
 
@@ -16,20 +27,21 @@ bank until 6-7 ships.
 | 2 | springs the jackfruit, hops a hollow | the fruit leaving through the top |
 | 3 | dry roots; somebody keeps step | reeds in flat water |
 | 4 | steps to the mud half | lantern flowers: where they stand he cannot reach |
-| 5 | feeds him, or goes over | two roads, a fruit on a string |
+| 5 | feeds him, in the arc of a hop; the low road is his | a fruit he flies into |
 | 6 | the first root cannot cost (192); the second asks him to be still (172) | nothing but two green eyes |
 | 7 | over, round, under | three knobs; a heart on the mud |
 | 8 | two pokes in a row | the old landing's posts and fallen boards |
-| 9 | one long root; when to spend the fruit | the longest root |
+| 9 | two long roots; when to spend the fruit; then foot, hang, foot | a tree at the very tip of a root |
 | 10 | gets the fruit back | great steps out of the swamp |
 
-## The bar (on e2c3a5d09 unless a line says otherwise)
+## The bar (on e2c3a5d09, BEFORE the orders above, unless a line says otherwise)
 | Check | Result | Log |
 |---|---|---|
 | castBots 1-40, touch, both settings | 360 of 360 to the door, 0 helped on, none under 2:00 (quickest 136.7 s) | logs/bots-1-40-touch-e2c3a5d09.txt |
 | the level's test | 6 of 6 | |
 | tsc | clean | |
 | drawcheck, 6-2 alone, both shapes | PASS | logs/drawcheck-e2c3a5d09.txt |
+| castBots 1-40, touch, on 2f1dab804: kid, adult, child, middle on Normal, kid and adult on Easy | 240 of 240, 0 helped on, quickest 123 s | logs/bots-1-40-2f1dab804.txt |
 | castBots 1-40, touch, Normal, on 3ea44cc52 | 120 of 120, 0 helped on, quickest 139 s | logs/bots-1-40-normal-3ea44cc52.txt |
 | lines | heard whole: just walking, the inch, he's counting and excuse me in 8 of 8 plays; the jackfruit's and black water in 6 of 8 | logs/lines-e2c3a5d09.txt |
 | lock | 3,200 builds against 5a02e1901: only 6-2 moved | logs/lock-e2c3a5d09.txt |
