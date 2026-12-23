@@ -22,7 +22,7 @@ import { drawFigure, warmFigure } from './figuresLook.ts'; // ENG-W5T
 import { WALL_H } from './physics.ts';
 // ── ENG-W5H ──
 import { W5Moon } from './w5Moon.ts';
-import { drawMoonBack, drawMoonFront, warmMoonArt } from './w5MoonLook.ts';
+import { drawMoonBack, drawMoonFront, drawMoonPosts, warmMoonArt } from './w5MoonLook.ts';
 import { W5Rooms, type MissWhy, type RoomBox, type RoomPiece } from './w5Rooms.ts';
 import { setSilkCeiling } from './hungSilk.ts';
 import { drawCrowd, drawHolds, drawRoomsBack, drawRoomsFront } from './w5RoomsLook.ts';
@@ -1236,6 +1236,7 @@ export class W5Play {
       }
       ctx.restore();
     }
+    if (this.moon) drawMoonPosts(ctx, this.moon, view, this.w5.light); // (a step's post stands behind the floors: a bough hangs in front of it)
   }
 
   /**

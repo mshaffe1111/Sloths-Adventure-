@@ -85,6 +85,7 @@ const SCENES = {
       ['8a-the-place', async (n) => go(n, M.carving - 230, 443, { walk: 400, wait: 300 })],
       ['8b-the-great-flower', async (n) => go(n, M.flower - 200, 428, { wait: 1800 })],
       ['9a-he-looks', async (n) => go(n, M.lip - 40, 428, { wait: 200 })],
+      ['9aa-walked-to-the-lip', async (n) => { await go('9aa-0-by-the-flower', M.flower + 40, 428, { wait: 1200 }); for (let i = 0; i < 40; i++) { if (await h.read((x) => window.__engine().player.x > x, M.lip - 70)) break; await h.key('ArrowRight', 100); } await h.shot(n); await h.step(3000); await h.shot('9ab-stood-there-3-s'); }],
       ['9b-it-follows', async (n) => { await h.key('ArrowRight', 2600); await h.shot(n); }],
       ['9c-the-stairs', async (n) => { await h.key('ArrowRight', 4600); await h.shot(n); }],
     ];

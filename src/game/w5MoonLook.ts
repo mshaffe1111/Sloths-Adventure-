@@ -17,7 +17,7 @@ import { fillTile, groundSheetImage, SOIL_TILE, warmGround } from './groundPaint
 import { drawHungSilk } from './hungSilk.ts';
 import { barkAt } from './w5LightLook.ts';
 import type { LightStop } from './w5LightRow.ts';
-import { FOLLOW5, followDir, MOON5, MOON5_STEP, type Moon, type MoonStep, type W5Moon } from './w5Moon.ts';
+import { type Breath, FOLLOW5, followDir, MOON5, MOON5_STEP, type Moon, type MoonStep, type W5Moon } from './w5Moon.ts';
 
 const LOTUS_URL = new URL('../assets/w2-1115/w2-crown-open.webp', import.meta.url).href;
 let lotus: HTMLImageElement | null = null, lotusReady = false;
@@ -422,6 +422,20 @@ function shine(ctx: Ctx, name: string, x: number, y: number, alpha: number, kx: 
   ctx.globalAlpha = was;
 }
 
+/** how much of a breathing step's bark shows */
+const barkShown = (b: Breath): number => (b.phase === 'light' ? 0 : b.phase === 'coming' ? 1 - 0.55 * b.u : b.phase === 'going' ? 0.45 + 0.55 * b.u : 1);
+/** a post that goes down past the screen's bottom, over an open drop */
+const overDrop = (run: W5Moon, q: MoonStep): boolean => run.ground.get(q) === undefined && !run.stacked;
+/** the breathing posts over a drop, drawn before the floors: a bough of a lower road hangs in FRONT of one, or he seems to stand on a stripe of its
+ *  bark (ENG-W5D's floorsee, 12-23: 5-8 x 9,863) */
+export function drawMoonPosts(ctx: Ctx, run: W5Moon, view: { x0: number; x1: number }, light?: readonly LightStop[]): void {
+  for (const m of run.moons) {
+    if (m.dark || m.follow) continue;
+    const b = run.breath(m);
+    if (b.bark) for (const q of m.steps) if (q.bark !== undefined && q.x > view.x0 - 140 && q.x < view.x1 + 140 && overDrop(run, q)) post(ctx, run, q, barkShown(b), q.w / 96, barkAt(light, q.x));
+  }
+}
+
 /** behind him: the light, the flowers, the steps */
 export function drawMoonBack(ctx: Ctx, run: W5Moon, t: number, view: View, light?: readonly LightStop[]): void {
   warmPosts(ctx, run, light);
@@ -470,8 +484,7 @@ export function drawMoonBack(ctx: Ctx, run: W5Moon, t: number, view: View, light
       }
       if (q.bark !== undefined) {
         // (in the shade it stands; as the light has it, it sinks back into the dark of the valley)
-        const a = b.phase === 'light' ? 0 : b.phase === 'coming' ? 1 - 0.55 * b.u : b.phase === 'going' ? 0.45 + 0.55 * b.u : 1;
-        if (b.bark) post(ctx, run, q, a, kx, barkAt(light, q.x));
+        if (b.bark && !overDrop(run, q)) post(ctx, run, q, barkShown(b), kx, barkAt(light, q.x));
       }
       if (q.petal !== undefined && b.petal) {
         const y = q.y - MOON5_STEP.rise * b.up;
