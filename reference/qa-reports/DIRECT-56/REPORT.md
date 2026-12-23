@@ -1,7 +1,8 @@
 # DIRECT-56: 5-6 "No Tea, Thank You"
 
 **STATE:** looked at again on the built page, cured, and ACCEPTED by the lead (12-22, every before/after pair opened at full size). Game code: 2460f119b6c0ecaca683f597cb143033a30d7d36, on J7 50bc1c35a.
-**EXACT NEXT STEP:** none in this lane; ENG-W5JOIN takes that hash, and the whole unit suite runs once on the join.
+**EXACT NEXT STEP:** nothing starts until Matt says so. Then, in the lead's order (12-23): (1) the first drawer, which reads as a crate; (2) "Sorry! Not sorry. Sorry!" showing a second time (`passX` on its row,
+as "I am." has); (3) on the joined build: the bots, the frame time, and the built page start to door; (4) see that ENG-W5D's 46afd8456 ("Touch the door!", in J7.1) holds on 5-6. ENG-W5JOIN has 507304ec2.
 
 ## LOOK AGAIN, the night of 12-22 (the pairs: look-again/pairs/)
 
