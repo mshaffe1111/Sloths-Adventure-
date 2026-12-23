@@ -10,7 +10,8 @@
  *   6 AN INCH SHORT         the heart: he hangs, the rings come, the spear stops under his toes
  *   7 OVER, ROUND, UNDER    three roots, three good sides, and a fruit only a hanging sloth can reach
  *   8 HE IS CROSS           two pokes in a row
- *   9 THE CRUX              one very long root, its good side changing; one fruit, his to spend when he likes
+ *   9 THE CRUX              two long roots, their good side changing; one fruit, his to spend when he likes; then both lessons at once: down on to wet bark,
+ *                           off it and up beneath the next tree, still there, and down again
  *  10 EXCUSE ME             the bank, and the last fruit handed back
  *
  * Heights are written as px OVER THE WATER (`up`), the V's own measure (theV.ts). The V, the claw and the water are frozen pieces; a bad row throws.
@@ -220,19 +221,25 @@ export function build62(s: Setting, from = 1, to = 10): { layout: DirectLayout; 
   }
 
   if (on(9)) {
-    // THE CRUX: one long root. Over; beneath to the knob; a short top with the fruit by it; beneath again, longer; round; one wet root
+    // THE CRUX. Over; beneath to the knob; a short top with the fruit by it; beneath again to that root's end. Then BOTH LESSONS AT ONCE (the lead, 12-23): he
+    // drops to wet bark, and has to be off it and up under the next root (its tree stands at its very tip, so no leap goes over it), still there; and down again
     beat('9 the crux');
-    const f = bank(320, 90); flag(f[0] + 285, 90); petal(f[0] + 120, 90);
+    const f = bank(320, 90); flag(f[0] + 285, 90); petal(f[0] + 90, 90); petal(f[0] + 190, 90);
     open(); marks.crux = x;
     // (upright, one slow look along it from the flag: over, beneath, the fruit, and where he can rest past it)
     b.lookAlong = [{ at: f[0] + 285, floor: Y(90), path: [[x + 330, Y(150)], [x + 830, Y(170)]] }];
     claw(90, 620, SHORT, { from: 'left', trunk: [180, 350], stumps: [[440, 520]], knob: true, name: 'crux1' });
     petal(marks.crux + 180, SHORT); marks.fruit.push(x + 38);
-    const two = claw(76, 960, SHORT, { trunk: [190, 380], stumps: [[414, 520], [624, 700], [734, 810], [844, 914]], knob: true, name: 'crux2' });
+    const two = claw(76, 580, SHORT, { trunk: [190, 380], stumps: [[430, 580]], name: 'crux2' });
     petal(two[0] + 130, SHORT);
-    const z = root(60, 260, WET); petal(z[0] + 130, WET);
-    // (hungry, he is cross beneath the second half: two in a row. Fed, he is gone for the first trees and back, cross, for the last: when to spend it is the whole question)
-    gray!.v = { ...(on(10) ? { gives: { x: x + gap(80) + 45, floor: Y(66) } } : {}), cross: [two[0] + 190, two[1]], fruit: [{ x: marks.fruit.at(-1)!, up: SHORT + 42 }, ...(easy ? [{ x: f[1] + 45, up: 116 }] : [])], eat: easy ? 7 : 4 }; // (Easy: a second fruit, by the flag's own lip)
+    // (each wet root begins under the end he drops from; from the first to the next root is a small gap: a hold missed is a step back, not the water)
+    const z = root(-80, 210, WET, 'wet', true); petal(z[0] + 112, WET);
+    const both = claw(20, 430, kind, { trunk: [0, 170], stumps: [[200, 430]], name: 'both', bare: true });
+    const out = root(-80, 210, WET, 'out', true); petal(out[0] + 150, WET);
+    const lip = x + gap(80);
+    // (hungry, he is cross from the second root on: two in a row. Fed, he is gone for its tree and back, cross, for the end: when to spend it is the whole question.
+    //  On Normal he goes to wait with the fruit only once Pokey is on the last wet root: theV.ts has him leave 900 px before, and all this would have no spear in it)
+    gray!.v = { ...(on(10) ? { gives: { x: lip + 45, floor: Y(66), ...(easy ? {} : { ahead: lip + 45 - out[1] + 45 }) } } : {}), cross: [two[0] + 190, out[1]], fruit: [{ x: marks.fruit.at(-1)!, up: SHORT + 42 }, ...(easy ? [{ x: f[1] + 45, up: 116 }] : [])], eat: easy ? 7 : 4 }; // (Easy: a second fruit, by the flag's own lip)
     shut(80, 66);
   }
 

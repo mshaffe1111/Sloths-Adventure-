@@ -30,9 +30,9 @@ const under = (up: number) => up - CLAW_THICK;
 
 /** the lead's words for 6-2, verbatim (reference/handoffs/briefs-1223/direct-62.txt and his GO, 12-23): the one place a test holds them */
 const WORDS: Record<keyof typeof LINE_IDS_62, string> = {
-  under: 'Hold down on the pale ones. Roll under!', up: 'Flick up. Back on top.', round: 'Keep going. Right round the end.',
-  black: "I'm not afraid of black water. I'm afraid of what lives in it and has opinions.", jack: "Was that ours? It didn't come down.", stroll: "He's just walking. Under us. In step with us.", fruit: "He's hungry. Knock it in.", inch: 'That was close to my good foot.',
-  cross: "He's had nothing since the last one. He's counting.", sorry: 'He said excuse me. Why is that worse?',
+  under: 'Hold down on a pale root. Roll under!', up: 'Flick up. Back on top.', round: 'Keep going. All the way around the end.',
+  black: 'Not afraid of black water. Just what lives in it, with opinions.', jack: "Was that ours? It didn't come down.", stroll: "He's just walking. Under us. In step with us.", fruit: "He's hungry. Knock it in.", inch: 'That was close to my good foot.',
+  cross: 'He ate the last one. He wants another.', sorry: 'He said excuse me. Why is that worse?',
 };
 
 test('the registry: 6-2 is its hand-made file on both settings, the same stage on every build; its row and its words as the lead gave them', () => {
@@ -41,7 +41,7 @@ test('the registry: 6-2 is its hand-made file on both settings, the same stage o
     assert.equal(st.direct, true, `${s}: 6-2 is not the direct level`);
     assert.equal(JSON.stringify(st), JSON.stringify(layDirect(cfg(), L(s), s)), `${s}: the loader changed what the file placed`);
   }
-  assert.deepEqual([stageSpec(6, 2)?.type, stageSpec(6, 2)?.name, stageSpec(6, 2)?.desc], ['sprint', 'Flat Water', 'Water that flat has something under it. Feed it, or hang on.']);
+  assert.deepEqual([stageSpec(6, 2)?.type, stageSpec(6, 2)?.name, stageSpec(6, 2)?.desc], ['sprint', 'Flat Water', 'Feed him, or hang on.']);
   assert.deepEqual(LINES_62, WORDS);
   for (const text of Object.values(WORDS)) assert.equal(DOT_LINES.filter((q) => q[4] === text).length, 1, `'${text}' is held in one place`);
   assert.equal(STAGE_LINES['6-2'], 'Somebody in the water was hungrier than me. I gave him my fruit. He said excuse me.');
@@ -74,6 +74,18 @@ test('the row: ten beats in order; a flag every 2300 px at most; the fruit makes
     const n = all(s, 'petals').reduce((q, p) => q + p.n, 0) + all(s, 'water').reduce((q, w) => q + (w.petals?.length ?? 0), 0);
     assert.ok(n >= 90 && n <= 130, `${s}: ${n} petals`);
   }
+});
+
+test('beat 9, both lessons at once: wet bark under the end he drops from, the next root out of reach from over it, and somebody still under him there', () => {
+  for (const s of SETTINGS) {
+    const two = at(s, 'crux2'), wet = MARKS_62[s].roots.wet, both = at(s, 'both'), out = MARKS_62[s].roots.out, v = all(s, 'theV').at(-1)!;
+    assert.ok(wet[0] <= two.x1 - 60 && out[0] <= both.x1 - 60, `${s}: he drops on to bark, not into the water`);
+    assert.ok(both.r.trunk!.x0 === both.x0 && both.x0 - wet[1] <= 24, `${s}: no way on over the top, and a missed hold is a step back`);
+    // (he would leave for the bank 900 px before it, and none of this would have a spear in it: Easy keeps that)
+    if (s === 'normal') assert.ok(v.gives!.x - v.gives!.ahead! > both.x0 + 300, 'he goes to wait only when Pokey is through');
+  }
+  const v = all('normal', 'theV').at(-1)!;
+  assert.ok(v.cross![0] < MARKS_62.normal.roots.wet[0] && v.cross![1] >= MARKS_62.normal.roots.out[1]);
 });
 
 test('Easy is never harder: no gap wider, no root shorter, never cross, a fruit more and a heart by every flag', () => {
