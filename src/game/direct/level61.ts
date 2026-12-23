@@ -183,7 +183,7 @@ function lay61(s: Setting): { layout: DirectLayout; marks: Marks61 } {
   // 6a THE ROOT HE CLIMBS OVER. Low: five stumps, an otter through each bend, and under the great arch. High: boards up to the arch's crown and down again, the arch's feet on two
   //   stump tables and no board across either. BOARDS ARE SAFE, ALWAYS: no otter in the level comes up as high as a board over it (READ-2's find 1; a test walks all of them)
   const a6 = P1 + 300, w6 = easy ? 190 : 160, n6 = 5, r6 = row(a6, n6, w6, g, 22), lows = r6.roots, e6 = r6.end, wall6 = e6 + 330;
-  const c6at = (k: number) => (lows[k].x0 + lows[k].x1) / 2, over6 = Math.round((c6at(1) + c6at(2)) / 2), w6arch = Math.round((c6at(2) - c6at(1)) / 0.7), crown = Math.round(w6arch * ARCH_TALL) + 27;
+  const c6at = (k: number) => (lows[k].x0 + lows[k].x1) / 2, over6 = Math.round((c6at(1) + c6at(2)) / 2), w6arch = Math.round((c6at(2) - c6at(1)) / 0.7), crown = Math.round(w6arch * ARCH_TALL) + 16; // (the root's crown closes over the board's underside: grown on, not put down)
   beat('6a the root he climbs over', P1, wall6 + 260, {
     floors: [ground(P1, a6, 50), bough(a6 - 10, a6 + 110, 128), bough(c6at(0) - 40, c6at(1) - 150, 208), bough(over6 - 100, over6 + 100, crown), bough(c6at(2) + 150, c6at(3) + 40, 208), bough(c6at(4) - 80, c6at(4) + 60, 150),
       ground(e6, wall6, 40), ground(wall6, wall6 + 260, 110), bough(e6, wall6 + 10, 186), bough(wall6 + 90, wall6 + 250, 230)],
@@ -208,17 +208,26 @@ function lay61(s: Setting): { layout: DirectLayout; marks: Marks61 } {
     rings: [{ at: [l6.gaps[1], l6.gaps[3], l6.gaps[5]], turn: 1.1, up: 'otter' }, { at: f6 + 560 + g6 / 2, up: 'otter' }], flags: [at(q6.end + 140, 60), at(f6 + 730, 200)],
     petals: [petal(c6 + 85, 145), petal(c6 + 940, 205), petal(f6 + 440, 125), petal(f6 + 360, 262), petal(f6 + 590, 300)],
   });
-  // 7 BOARDS AGAIN, over water he can see to the bottom of: stand still and drop in, or run on along the bough and dive off its end. Then the mud
-  const w7 = f6 + 900, e7 = w7 + 2900, m7 = w7 + 1130, b7: [number, number] = [w7 + 100, w7 + 460];
-  const roots7: Root[] = [{ x0: w7, x1: w7 + 90, up: 20 }, ...(easy ? [330, 690, 1060] : [330, 690]).map((q) => w7 + q).map((x) => ({ x0: x, x1: x + 140, up: 22 })), ...Array.from({ length: 6 }, (_, k) => { const x = e7 - (6 - k) * (140 + E.mud); return { x0: x, x1: x + 140, up: 22 }; })];
+  // 7 BOARDS AGAIN, over water he can see to the bottom of: stand still and drop in, or run on along the bough and dive off its end
+  const w7 = f6 + 900, b7: [number, number] = [w7 + 100, w7 + 460], m7 = w7 + 1080;
+  const roots7: Root[] = [{ x0: w7, x1: w7 + 90, up: 20 }, ...[330, 690].map((q) => ({ x0: w7 + q, x1: w7 + q + 140, up: 22 }))];
   // (112 up: a phone held sideways shows 235 px under his feet, so the heart 80 deep is in the picture in both shapes)
   const up7 = [bough(w7, b7[0], 112), boards(b7[0], b7[1], 112), bough(b7[1], b7[1] + 330, 112)];
-  beat('7 boards again, then the mud', w7, e7, {
-    floors: [...up7, bed(w7, e7)],
-    water: [{ kind: 'clear', x0: w7, x1: e7, y: SEA, bed: BED, fish: 6, mud: { from: 'right', at: m7 }, roots: roots7, petals: [...[[-94, 84], [-46, 34], [46, 34], [94, 84]].map(([d, deep]): [number, number] => [Math.round(w7 + 210 + d), SEA + deep]), ...roots7.slice(4).map((q): [number, number] => [q.x0 - E.mud / 2, SEA - 126])] }],
-    says: [dot(m7 + 20, LINES_61.mud, { passX: m7 + 420 })], hearts: [{ x: w7 + 210, floor: SEA + 80 + 46 }],
+  beat('7 boards again', w7, m7, {
+    floors: [...up7, bed(w7, m7)],
+    water: [{ kind: 'clear', x0: w7, x1: m7, y: SEA, bed: BED, fish: 4, roots: roots7, petals: [[-94, 84], [-46, 34], [46, 34], [94, 84]].map(([d, deep]): [number, number] => [Math.round(w7 + 210 + d), SEA + deep]) }],
+    hearts: [{ x: w7 + 210, floor: SEA + 80 + 46 }],
     // (THE TREASURE UNDER THE BOARDS: a heart under a dome of petals, in clear water, straight under them, so that he stands still on purpose. No petal on the bough past them:
     //  nobody of 13 dropped in, they all ran on; DIRECT-57 and the lead, 12-23)
+  });
+  // 7b THE BLUE TURNS. A pool of its own: the mud sets out from its far end as he comes in at the near one (a front `from: 'right'` starts while he is short of its point: laid
+  //   in the long pool it had been on its way since the boards, and was under him before Dot spoke; READ-2's find 2). Roots from the first yard, so it never turns under a leap he
+  //   cannot finish; and a sunken limb lies under the first gaps, as in his very first water: the first time in it he stands, and it costs nothing. The last gaps are deep
+  const M0 = m7 + 230, n7 = easy ? 6 : 5, mud7 = row(M0, n7, 140, E.mud, 22), e7 = mud7.end, knee7 = mud7.roots[n7 - 2].x0;
+  beat('7b the blue turns', m7, e7, {
+    floors: [ground(m7, M0, 60), bed(M0, e7), bough(M0, knee7, -30)], flags: [at(m7 + 60, 60)],
+    water: [{ kind: 'clear', x0: M0, x1: e7, y: SEA, bed: BED, fish: 3, mud: { from: 'right', at: e7 - 260 }, roots: mud7.roots, petals: mud7.gaps.slice(1, n7).map((x): [number, number] => [x, SEA - 126]) }],
+    says: [dot(M0 - 40, LINES_61.mud, { passX: M0 + 700 })],
   });
   // 8 THE CRUX. In by two roads; the flag; six stumps and two otters, turn about: one in the gap past 2, one past 5, and 5 is one of the boards
   const i8 = row(e7 + 240, 5, 110, g, 22), k8 = i8.end, C = k8 + 330, x8 = uneven(C, E.crux.w, E.crux.g, E.crux.up), five = x8.roots[4];
@@ -269,7 +278,7 @@ function lay61(s: Setting): { layout: DirectLayout; marks: Marks61 } {
   }
   return {
     layout: { width: end, height: HEIGHT, spawn: at(160, 60), exit: at(end - 170, 290), beats },
-    marks: { softWall: at(wall6 - 145, 40), sat: q6.roots[2], crux: { flag: C - 44, roots: x8.roots, gaps: x8.gaps, end: x8.end }, pools: [[P0, P1], [w7, e7], [B9, k9 - 100]], walk: [W0, W1], second: b7, last: { flag: L9 + 90, walks: walks9, claw: [c9, k9] }, exit: end - 170 },
+    marks: { softWall: at(wall6 - 145, 40), sat: q6.roots[2], crux: { flag: C - 44, roots: x8.roots, gaps: x8.gaps, end: x8.end }, pools: [[P0, P1], [w7, m7], [M0, e7], [B9, k9 - 100]], walk: [W0, W1], second: b7, last: { flag: L9 + 90, walks: walks9, claw: [c9, k9] }, exit: end - 170 },
   };
 }
 export const build61 = (s: Setting): DirectLayout => lay61(s).layout;

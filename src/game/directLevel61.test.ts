@@ -23,6 +23,7 @@ import { PORTRAIT_VIEW_W } from './cameraFollow.ts';
 import { DOUBLE_RISE } from './physics.ts';
 import { highOf, HIM, RINGS_SEEN, ringsTimes, RISERS, SEE } from './ringsUp.ts';
 import { SITTER_SEEN } from './basketRow.ts';
+import { GRAY_UNDER, MUD, mudStart, mudStep } from './openWater.ts';
 
 const SETTINGS: Setting[] = ['normal', 'easy'];
 const cfg = () => ({ ...generateAllLevels().find((l) => l.id === '6-1')!, unlocked: true });
@@ -138,7 +139,7 @@ test('nothing hangs in the air: every high bough stands on stilts that reach the
       const own = posts.filter((d) => d.x > f.x0 && d.x < f.x1 && Math.abs(d.b - f.y - 14) < 1);
       if (f.crumble) { assert.equal(own.length, 0, `the boards at ${f.x0}`); continue; }
       // (or it lies on the crown of a root arch, its middle on the arch's middle, and the arch has no post before it)
-      const root = arches.find((d) => Math.abs(d.x - (f.x0 + f.x1) / 2) < 2 && Math.abs(d.b - (d.w * 201) / 320 - (f.y + 24)) < 14);
+      const root = arches.find((d) => Math.abs(d.x - (f.x0 + f.x1) / 2) < 2 && Math.abs(d.b - (d.w * 201) / 320 - f.y) < 16);
       if (root) { assert.equal(own.length, 0, `${s}: posts before the arch at ${root.x}`); continue; }
       assert.ok(own.length >= 2, `${s}: the bough at ${f.x0} has ${own.length} stilts`);
       for (const d of own) assert.ok(d.foot! >= SEA || F.some((q) => !q.thin && d.x > q.x0 - 11 && d.x < q.x1 + 11 && Math.abs(q.y + 6 - d.foot!) < 1), `${s}: the stilt at ${d.x} ends at ${SEA - d.foot!}`);
@@ -163,6 +164,17 @@ test('BOARDS ARE SAFE, ALWAYS: no otter comes up as high as a board it comes up 
   for (const s of SETTINGS) for (const r of all(s, 'rings')) for (const x of [r.at].flat() as number[]) {
     const reach = RISERS[r.up].half + HIM.half + 4, top = highOf(r) + 5;
     for (const f of all(s, 'floors').filter((q) => q.thin && q.y < SEA - 60 && q.x0 - 14 < x + reach && q.x1 + 14 > x - reach)) assert.ok(SEA - f.y > top, `${s}: the otter at ${Math.round(x)} comes ${top} px up, the floor over it lies at ${SEA - f.y}`);
+  }
+});
+
+test('THE BLUE TURNS: a pool of its own, roots from its first yard; whoever runs in meets the gray 3 s or more after it set out, whoever dawdles later; and where they meet it is knee deep', () => {
+  for (const s of SETTINGS) {
+    const w = all(s, 'water').find((q) => q.mud)!, says = all(s, 'says').find((q) => q.text === LINES_61.mud)!, knee = all(s, 'floors').find((f) => f.x0 === w.x0 && f.y === SEA + 30)!;
+    assert.ok(says.x <= w.x0 && says.x > w.x0 - 150, 'Dot speaks as he goes in');
+    const walk = (v: number) => { let x = w.x0, front = mudStart(w), t = 0; while (x < front - MUD.edge && t < 60) { x += v / 30; front = mudStep(w, front, x, 1 / 30, s === 'easy'); t += 1 / 30; } return { x, t }; };
+    for (const v of [285, 200, 120, 60]) { const m = walk(v); assert.ok(m.t >= (s === 'easy' ? 2.6 : 3), `${s}, ${v} px/s: ${m.t.toFixed(1)} s`); assert.ok(m.x + MUD.edge * 0.5 < knee.x1, `${s}, ${v} px/s: met at ${Math.round(m.x - w.x0)}, knee deep to ${knee.x1 - w.x0}`); }
+    assert.ok(knee.y - SEA < GRAY_UNDER, 'he stands in it and it does not have him');
+    assert.ok(w.roots!.filter((q) => q.x0 >= knee.x1).length >= 2, 'the last gaps are deep');
   }
 });
 
