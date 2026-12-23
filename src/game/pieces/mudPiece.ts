@@ -9,7 +9,7 @@ import type { GeneratedStage } from '../stageGenerator.ts';
 import type { Platform } from '../types.ts';
 import { sound } from '../audio.ts';
 import { bakeBody, BULGE, stampLump, stampMud, warmMud } from '../mudArt.ts';
-import { DIG, mudFound, mudOpen, scooped, type Dig } from '../softMud.ts';
+import { DIG, mudDigging, mudFound, mudOpen, scooped, type Dig } from '../softMud.ts';
 
 /** the crab: how long it stands there cross (s), its walk (px/s), how long it is seen for (s), and how long it takes to dig itself in (s) */
 export const CRAB = { cross: 1.1, speed: 74, lasts: 5.5, sink: 0.6 } as const;
@@ -121,6 +121,7 @@ export class MudPiece implements StagePiece {
     for (let i = 0; i < 5; i++) { const d = this.drops[this.dn++ % DROPS]; d.x = fx; d.y = fy + 8 * (i - 2); d.vx = back * (60 + 55 * i); d.vy = -230 - 40 * ((i * 3) % 5); d.at = host.t; }
     sound.playSplash(2);
     sound.playLand(0.5);
+    if (m.left === 2) host.moment?.(mudDigging(m.row.id));
     if (m.left > 0) return;
     pl.broken = true;
     m.at = host.t;

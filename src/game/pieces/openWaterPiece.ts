@@ -231,7 +231,7 @@ export class OpenWaterPiece implements StagePiece {
   private want: { x0: number; y0: number; x1: number; y1: number } | null = null;
   /** where the open air ends at x: the water's top, or the ground's (what floats in the air stays over it, scenery.ts setWeatherFloor) */
   airTop(x: number): number {
-    for (const r of this.rows) if (x > r.x0 && x < r.x1) return r.y;
+    for (const r of this.rows) if (x > r.x0 && x < r.x1 && r.y < r.bed) return r.y; // (r.y under its bed: a tide that is out; ENG-W6TIDE)
     let y = Infinity;
     for (const p of this.platforms) if (p.height >= 90 && x >= p.x && x <= p.x + p.width && p.y < y) y = p.y;
     return y;
