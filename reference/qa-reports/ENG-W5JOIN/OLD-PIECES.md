@@ -81,4 +81,6 @@ Section 0 is cured (e3ecf5f2e, 1d1b60fc8): the medals count what is laid. The `c
 - **realPlay 8** (it reads the old builders' table, which gave it an EMPTY 4-8 until J6.2): now it sees the played 4-8 and names "a 300 px pit at x 10,765 (floor 1440, 200 deep)". CHECKED in the
   real engine: he gets out of it to the left and to the right. The test's number for a jump out is too strict there; no fault of 4-8.
 - **stageQuality "a row or an arc of flowers is one species"**: its sample leaves out levels laid by hand, World 5 has no other: 125 neighbours, it wants more than 150. Six stages a world instead of
-  four give 163, 0 mixed. Asked of the lead.
+  four give 163, 0 mixed: DONE, the lead's yes. STILL TO DO with the seven (the lead): a sample that skips the hand-laid levels judges less each week, so it must judge the laid ones too.
+- **stageQuality's time test, 5-9 at 68 s** (played: 147 s adult, 189 s child, the lead's numbers): teach the model rooms, the way through each in turn, or judge a roomed level by a recorded play. No
+  exception for 5-9 by name. Red and named until then.
