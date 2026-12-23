@@ -13,7 +13,7 @@ export interface Ask {
   breath: number;
   /** s from the ask till he was off the asking stone (null: he never left it before it had answered) */
   stayed: number | null;
-  /** he was still on the asking stone when half the breath had gone */
+  /** he was still standing on the asking stone when half the breath had gone (running across it takes about 0.5 s: that is not standing) */
   half: boolean;
   /** during the breath: he trod on it again, tapped (a punch or a kick), turned back the way he came */
   again: number;
@@ -56,7 +56,7 @@ export class FaceWatch {
         const off = !ask || p.x < ask.x - 19 || p.x > ask.x + ask.width + 19;
         if (r.phase === 'breath') {
           if (a.stayed === null && l.ask !== l.stone && off) a.stayed = t - a.t;
-          if (!a.half && a.stayed === null && r.t >= r.breath / 2 && r.t - r.breath / 2 < 0.2) a.half = true;
+          if (!a.half && a.stayed === null && r.t >= r.breath / 2 && r.t - r.breath / 2 < 0.2 && Math.abs(p.vx) < 40) a.half = true;
           if (r.blink > w.blink) a.again++;
           if (tap) a.taps++;
           const way = stone && ask && stone !== ask ? Math.sign(stone.x - ask.x) : 1;
@@ -79,7 +79,7 @@ export class FaceWatch {
       ...this.asks.map((a) => {
         const self = a.there !== null && a.there < 0.05;
         return `${(a.t - t0).toFixed(1).padStart(5)} s  asked ${names[a.row] ?? `face ${a.row + 1}`} (breath ${a.breath} s): `
-          + (self ? 'it lifts him itself' : `left the face after ${s(a.stayed)}${a.half ? ', STILL THERE AT HALF THE BREATH' : ''}; at its stone after ${s(a.there)}, waited there ${s(a.waited)}`)
+          + (self ? 'it lifts him itself' : `left the face after ${s(a.stayed)}${a.half ? ', STOOD THERE FOR HALF THE BREATH' : ''}; at its stone after ${s(a.there)}, waited there ${s(a.waited)}`)
           + `${a.again ? `; trod on it again ${a.again}x` : ''}${a.taps ? `; tapped ${a.taps}x` : ''}${a.back ? '; TURNED BACK' : ''}; ${a.rode ? 'rode it up' : 'it went without him'}`;
       }),
       ...this.peeks.map((k) => `${(k.t - t0).toFixed(1).padStart(5)} s  stood on ${names[k.row] ?? `face ${k.row + 1}`}'s stone without asking`),

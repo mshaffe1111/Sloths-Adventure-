@@ -222,5 +222,5 @@ test('the play log says when he asked again, turned back and stood where he aske
   const a = w.asks[0];
   assert.equal(w.asks.length, 1);
   assert.deepEqual([a.row, a.half, a.back, a.rode, a.there], [1, true, true, false, null]);
-  assert.match(w.say().join(), /STILL THERE AT HALF THE BREATH.*TURNED BACK; it went without him/);
+  assert.match(w.say().join(), /STOOD THERE FOR HALF THE BREATH.*TURNED BACK; it went without him/);
 });

@@ -24,7 +24,7 @@ export function toySim(setting: Setting, breath: number): { sim: RealPlay; piece
   return { sim, piece: (sim.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'face') as unknown as FacePiece };
 }
 
-export function play(setting: Setting, breath: number, who: Who, seed: number, cap = 150): Play {
+export function play(setting: Setting, breath: number, who: Who, seed: number, cap = 300, eye?: (sim: RealPlay, piece: FacePiece) => void): Play {
   const { sim, piece } = toySim(setting, breath), H = HANDS[who], watch = new FaceWatch(), F = T.floor, half = 60;
   let r = seed * 7919 + 13;
   const rnd = () => (r = (Math.imul(r, 1664525) + 1013904223) >>> 0) / 4294967296;
@@ -35,6 +35,7 @@ export function play(setting: Setting, breath: number, who: Who, seed: number, c
   const frame = (pad: Pad) => {
     sim.frame(pad);
     watch.step(piece, sim.p, on(), sim.platforms, sim.t);
+    eye?.(sim, piece);
     for (const s of stones) if (sim.p.y > s.y + 8 && sim.p.y - 40 < s.y + s.height && sim.p.x + 19 > s.x + 6 && sim.p.x - 19 < s.x + s.width - 6) { inStone++; where.push(`stone at ${s.x} top ${Math.round(s.y)}: he is at ${Math.round(sim.p.x)},${Math.round(sim.p.y)} vx ${Math.round(sim.p.vx)} vy ${Math.round(sim.p.vy)} ${sim.p.grounded ? `on ${on()}` : 'in the air'}`); }
     if (topAt < 0 && piece.runs[2].phase === 'rest' && on() === piece.rows[2].stone) topAt = sim.t;
     if (gap === null && piece.runs[3].up >= T.rise && topAt >= 0) gap = sim.t - topAt;
@@ -47,7 +48,7 @@ export function play(setting: Setting, breath: number, who: Who, seed: number, c
     for (const end = sim.t + s; sim.t < end && !out(); ) {
       if (done()) return true;
       const p = sim.p, pad: Pad = d > 0 ? { right: true } : { left: true };
-      const block = sim.platforms.find((q) => !q.broken && (q.height >= 50 || q.id === piece.rows[3].ask) && p.y > q.y + 6 && p.y - 48 < q.y + q.height && (d > 0 ? q.x >= p.x : q.x + q.width <= p.x) && (d > 0 ? q.x - p.x : p.x - q.x - q.width) < 70);
+      const block = sim.platforms.find((q) => !q.broken && (q.height >= 50 || (d > 0 && q.id === piece.rows[3].ask)) && p.y > q.y + 6 && p.y - 48 < q.y + q.height && (d > 0 ? q.x >= p.x : q.x + q.width <= p.x) && (d > 0 ? q.x - p.x : p.x - q.x - q.width) < 70);
       if (p.grounded) {
         air = 0; second = false;
         if (block && p.y - block.y < 175) {
@@ -57,8 +58,9 @@ export function play(setting: Setting, breath: number, who: Who, seed: number, c
         } else bump = -1;
       } else {
         air += DT;
-        pad.jump = true;
-        if (!second && block && p.y - block.y > 8 && p.vy > -40) { pad.press = true; second = true; }
+        // (a flick held as long as his are; the second one only when he comes down short of its top)
+        pad.jump = second || air < HABITS.hold;
+        if (!second && block && p.y - block.y > 8 && p.vy > (p.y - block.y > 60 ? -40 : 60)) { pad.press = true; second = true; }
       }
       frame(pad);
     }
@@ -72,8 +74,8 @@ export function play(setting: Setting, breath: number, who: Who, seed: number, c
   go(1, () => sim.p.x > T.one + half + 60, breath + 8);
   // 2: ask, see where, hop the stones, on to it; if it has gone without him, wait, go back and ask again
   for (let k = 0; k < 8 && sim.p.x < T.two + T.lift + half + 20 && !out(); k++) {
-    if (k) go(-1, () => sim.p.x < T.two - half - 40 && sim.p.grounded);
-    go(1, stood(piece.rows[1].ask));
+    // (back for another try: he turns round on the face itself, coming on to it from the far side)
+    go(k ? -1 : 1, stood(piece.rows[1].ask));
     see();
     if (go(1, stood(piece.rows[1].stone), 4)) {
       settle(T.two + T.lift);
@@ -86,9 +88,10 @@ export function play(setting: Setting, breath: number, who: Who, seed: number, c
   // 3: A, up on B, A's lift; at the top he looks for B's; across; to the way out
   const past = () => sim.p.x > THREE.far + 10 && sim.p.y < F - T.high + 20;
   for (let k = 0; k < 8 && !past() && !out(); k++) {
-    if (k) go(-1, () => sim.p.x < T.three - half - 40 && sim.p.grounded);
     topAt = -1; gap = null;
-    go(1, stood(piece.rows[2].ask));
+    // (back for another try he waits till every eye is shut: hopping home over the wall he often comes down on B, and that asks it before A)
+    if (k) { settle(THREE.a); for (let s = 0; s < 14 && (piece.runs[2].phase !== 'shut' || piece.runs[3].phase !== 'shut'); s += DT) frame({}); see(); }
+    go(k ? -1 : 1, stood(piece.rows[2].ask));
     // (up on B: he means to stand on it, so his thumb comes off over it)
     go(1, () => on() === piece.rows[3].ask || (!sim.p.grounded && sim.p.x > T.three + T.b - 30), 5);
     for (let s = 0; s < 1 && !sim.p.grounded; s += DT) frame({});
@@ -138,9 +141,10 @@ async function main() {
   for (const s of ['normal', 'easy'] as const) for (const b of BREATH_TRY[s]) for (const who of ['sure', 'ordinary', 'child'] as const) {
     const plays = Array.from({ length: n }, (_, i) => play(s, b, who, i + 1)), ok = plays.filter((q) => q.done), first = plays.filter((q) => q.done && !q.extra), gaps = plays.flatMap((q) => (q.gap === null ? [] : [q.gap])).sort((x, y) => x - y);
     const mean = (v: number[]) => (v.length ? v.reduce((x, y) => x + y, 0) / v.length : NaN), a = plays.flatMap((q) => q.watch.asks);
-    const w = (row: number) => mean(a.filter((q) => q.row === row && q.waited !== null).map((q) => q.waited!));
+    // (how long he waited on the answering stone before it moved, and how often it had gone, or was going, before he got there)
+    const w = (row: number) => { const r = a.filter((q) => q.row === row), v = r.filter((q) => q.waited !== null); return `${v.length ? `${mean(v.map((q) => q.waited!)).toFixed(1)} s` : '-'} (${r.length - v.length} of ${r.length} too late for the start)`; };
     all += n; bad += n - ok.length;
-    console.log(`${s.padEnd(6)} ${b.toFixed(1)} s  ${who.padEnd(8)} to the end ${ok.length} of ${n}, no ask wasted ${first.length}, dropped behind the wall ${plays.filter((q) => q.drops).length}, inside a stone ${plays.reduce((x, q) => x + q.inStone, 0)} frames; ${mean(ok.map((q) => q.seconds)).toFixed(0)} s; at the lift he waits: 2 ${w(1).toFixed(1)}, A ${w(2).toFixed(1)}; B's stone level ${gaps.length ? `${gaps[0].toFixed(1)} to ${gaps.at(-1)!.toFixed(1)}` : '-'} s after he is up`);
+    console.log(`${s.padEnd(6)} ${b.toFixed(1)} s  ${who.padEnd(8)} to the end ${ok.length} of ${n}, no ask wasted ${first.length}, dropped behind the wall ${plays.filter((q) => q.drops).length}, inside a stone ${plays.reduce((x, q) => x + q.inStone, 0)} frames; ${mean(ok.map((q) => q.seconds)).toFixed(0)} s, the longest ${Math.max(0, ...ok.map((q) => q.seconds)).toFixed(0)}; at the lift he waits: stone 2 ${w(1)}, A ${w(2)}; B's stone level ${gaps.length ? `${gaps[0].toFixed(1)} to ${gaps.at(-1)!.toFixed(1)}` : '-'} s after he is up`);
     if (say) for (const l of plays[0].watch.say(NAMES)) console.log(`    ${l}`);
     if (say) for (const q of plays.filter((z) => !z.done).slice(0, 1)) console.log('    NOT DONE:', q.watch.say(NAMES).join('\n      '));
   }

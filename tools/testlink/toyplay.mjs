@@ -84,6 +84,14 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].map(async ([na
     if (!kept.length) bad++;
     await page.tap('.ft-again');
     await until((q) => q.g && q.x < 260 && !q.done);
+    // (and by a thumb: a slide to the right held on the glass runs him on to stone 1, and it takes him up)
+    const cdp = await ctx.newCDPSession(page), tx = width * 0.3, ty = height * 0.8, touch = (type, x) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y: ty, id: 1 }] });
+    await touch('touchStart', tx);
+    for (let d = 8; d <= 64; d += 8) { await touch('touchMove', tx + d); await page.waitForTimeout(30); }
+    await until((q) => q.r[0][0] === 'rest');
+    await until((q) => q.x > 740 && q.y < 780, 4);
+    await touch('touchEnd');
+    console.log(`${name}: by touch, a held slide: asked stone 1, lifted, on the ledge`);
     await page.tap('.ft-chip');
     await page.getByText(/^Plays:/).tap();
     await page.waitForTimeout(150);
