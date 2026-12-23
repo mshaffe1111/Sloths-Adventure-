@@ -110,7 +110,7 @@ Edits start from a picture picked in the same run, or from one we own, so an ani
 | noseopen | edit | 370x270 | 7-2 | yes | 2 |
 | nosebreath | edit | 370x270 | 7-2 | yes | 2 |
 | nosesneeze | edit | 370x270 | 7-2 | no: he is in the air by then | 2 |
-| mossoff | edit | 96 tall with the spear | 7-5, 7-9 | no | 2 |
+| mossoff (his brow up) | edit | 96 tall with the spear, 75 to his head | 7-5, 7-8, 7-9 | no | 2 |
 | bald | edit | 96 tall with the spear | 7-5, 7-9 | no | 2 |
 | golemface | edit | 340x640 far off; 505 wide near | 7-1, 7-3, 7-7 | no | 3 |
 | greathand | new | 300x110 | 7-6 | yes: in its palm | 3 |

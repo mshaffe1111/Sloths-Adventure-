@@ -134,8 +134,8 @@
   {
    "name": "mossoff",
    "src": "file:refs/sentry.png",
-   "prompt": "The same small stone sentry as in the picture, exactly: the same body, spear, glowing sign and eyes, colours, outline, size and place, on the same flat plain background. Change only this: he politely greets somebody: he has lifted the whole cap of green moss off his head and holds it up beside his head in his free hand like a hat; the top of his square head is bare now, smooth plain bald stone; he looks friendly",
-   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, moss on his head, real hat, hair, two spears, angry",
+   "prompt": "The same small stone sentry as in the picture, exactly: the same body, spear, glowing sign and eyes, colours, outline, size and place, on the same flat plain background. Change only this: he politely greets somebody: he has lifted the whole cap of green moss off his head and holds it up beside his head in his free hand like a hat; the top of his square head is bare now, smooth plain bald stone; his heavy stone brow, which always frowned, has gone UP: both glowing eyes are round and wide open, surprised and pleased, his mouth small and shut; the spear stays straight up",
+   "neg": "text, watermark, scenery, water, ground, shadow, blurry, extra limbs, two animals, different animal, mirrored, facing left, cropped, new background, moss on his head, real hat, hair, two spears, angry, frown, slanted brow, open mouth, flower, leaning spear",
    "w": 832,
    "h": 1088,
    "margin": 0.1,
