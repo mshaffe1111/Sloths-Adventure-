@@ -111,3 +111,22 @@ On base 5a02e1901, with three small patches of mine to the bots' tools (`scratch
 4. Journal: "There was a letter at the bottom. Half of it was for me. I read that half."
 5. The name: "The Old Mill".
 From SCOUT-W6's list also: the green feather's find must open without Dot's words while she is away (its row 10; engine or reader, not level data), and 6-2 must not go out without 6-7 (its row 7).
+
+---
+## The window is laid (1:14 PM). CHECKED on base 5a02e1901, 72 plays: six orders, grown-up and child, seeds 1 to 3, both settings
+`plan67-gray-toy-2.ts.txt` is now this row; the two still sheets show the row BEFORE it.
+
+**What changed:** a window in the well's wall, its sill level with the wheel's ledge; a short lip hides it from above. One deck on the bank's side instead of six floating stairs. The high shelf ends right over the opening: he steps off and falls into the water. The wheel's ledge runs across the whole well.
+Dry, the sill is 300 px over the only floor below it. His highest double jump is 185.
+
+| hub to wheel, middle one (quickest), seconds | hard | easy |
+|---|---|---|
+| cellar, grown-up | 33 (31) | 27 (22; 12 in an earlier row) |
+| cellar, child | 62 (56) | 35 (13) |
+| high, grown-up / child | 23 / 40 | 16 / 18 |
+| reeds, grown-up / child | 27 / 41 | 10 / 15 |
+
+**High, cellar, reeds, the broken order:** the grown-up is home 6 of 6, 0 to 3 lifts (it was 23 lifts and never home). **The child is home too, but with 10 to 15 lifts in 4 of 6 plays. Not cured.** And one child of reeds, high, cellar on Easy (seed 1) never got home. Both are held at one place: x 2000, at the bottom of the opening, under the window.
+**The filled cellar is still not 10 s in the middle.** The swim itself is short now; the rest is him looking for the way in.
+Two traps found on the way that a player would have met too: slots of 46 px between the stairs and the wall, and a pit beside the wheel's ledge.
+Still owed: 12 seeds, both hands, for the broken order, on the newer base.
