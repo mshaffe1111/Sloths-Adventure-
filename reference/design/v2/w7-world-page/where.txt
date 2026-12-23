@@ -1,0 +1,4 @@
+World 7 on one phone page (SCOUT-W7, 12-23, for the lead to show Matt). python3 build.py makes index.html. Not published.
+One row a level: what his thumb does (bold), the old game, what is new in it. The colors are the hours of the day, the same as on the picks page.
+The old games' names stand on it because the lead asked for them. The two lines at the foot are true today: nothing is in the game, and 7-4 waits for Matt.
+Sources: w7-journey.md, w7-old.md, w7-boss.md, the plans 7-1, 7-2, 7-5, 7-7, 7-8, 7-9. LOOKED AT 390 and 844 wide; measured at 320: nothing runs over the edge. On a phone held up it is about one and three quarters screens long, sideways about two, in two columns.
