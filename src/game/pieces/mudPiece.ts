@@ -32,7 +32,7 @@ export interface MudNow {
   /** what it held, out and about */
   thing: { x: number; y: number; vy: number; face: -1 | 1; sink: number; taken: number } | null;
 }
-interface Lump { x: number; y: number; vx: number; vy: number; k: number; i: number; turn: number; spin: number; floor: number; at: number; down: number }
+export interface Lump { x: number; y: number; vx: number; vy: number; k: number; i: number; floor: number; at: number; down: number }
 
 export class MudPiece implements StagePiece {
   readonly kind = 'mud';
@@ -41,11 +41,17 @@ export class MudPiece implements StagePiece {
   private readonly body: Array<HTMLCanvasElement | null>;
   /** the body's picture is of this many lumps, dug from there; '' : none yet */
   private readonly drawn: string[];
-  private readonly lumps: Lump[] = Array.from({ length: LUMPS }, () => ({ x: 0, y: 0, vx: 0, vy: 0, k: 0, i: 0, turn: 0, spin: 0, floor: 0, at: -99, down: -99 }));
+  readonly lumps: Lump[] = Array.from({ length: LUMPS }, () => ({ x: 0, y: 0, vx: 0, vy: 0, k: 0, i: 0, floor: 0, at: -99, down: -99 }));
   private readonly drops = Array.from({ length: DROPS }, () => ({ x: 0, y: 0, vx: 0, vy: 0, at: -99 }));
+  private on = -1;
+  private hisX = 0;
   private ln = 0;
   private dn = 0;
   private soundT = 0;
+  /** where Dot is, when she is out in the stage (pieces/dotPlacePiece.ts writes it): the second lump goes her way */
+  readonly dot = { x: NaN, y: NaN };
+  /** a lump on its way to her: when it is by her (game time), NaN: none */
+  atDot = NaN;
 
   constructor(rows: readonly Dig[], platforms: readonly Platform[]) {
     this.now = rows.map((row) => {
@@ -59,12 +65,8 @@ export class MudPiece implements StagePiece {
     warmMud(rows.map((r) => r.holds));
   }
 
-  isOpen(id: string): boolean | undefined {
-    const m = this.now.find((q) => q.row.id === id);
-    return m && m.left === 0;
-  }
-
   step(dt: number, host: PieceHost): void {
+    this.on = host.standingOnId; this.hisX = host.player.x;
     const p = host.player, each = host.easy ? DIG.easy : DIG.each;
     for (const m of this.now) {
       if (m.left > 0) {
@@ -80,7 +82,7 @@ export class MudPiece implements StagePiece {
     }
     for (const l of this.lumps) {
       if (l.down > -99 || l.at < 0) continue;
-      l.vy += G * dt; l.x += l.vx * dt; l.y += l.vy * dt; l.turn += l.spin * dt;
+      l.vy += G * dt; l.x += l.vx * dt; l.y += l.vy * dt;
       if (l.vy > 0 && l.y > l.floor - 8) { l.y = l.floor; l.down = host.t; if (Math.abs(l.x - p.x) < 420) sound.playSplash(2); }
     }
     for (const d of this.drops) if (host.t - d.at < 0.7) { d.vy += G * dt; d.x += d.vx * dt; d.y += d.vy * dt; }
@@ -95,7 +97,10 @@ export class MudPiece implements StagePiece {
     m.way = push === 2 ? p.facing : push;
     // the lump: back over his shoulder, to the floor behind him
     const l = this.lumps[this.ln++ % LUMPS], back = -m.way;
-    Object.assign(l, { x: fx, y: fy, vx: back * (205 + 30 * (this.ln % 3)), vy: -400, k: 0.62 + 0.08 * (this.ln % 3), i: this.ln % 5, turn: 0, spin: back * 7, floor: push === 2 ? m.row.top : p.y, at: host.t, down: -99 });
+    Object.assign(l, { x: fx, y: fy, vx: back * (205 + 30 * (this.ln % 3)), vy: -400, k: 0.62 + 0.08 * (this.ln % 3), i: this.ln % 5, floor: push === 2 ? m.row.top : p.y, at: host.t, down: -99 });
+    // (the second one of a heap goes at Dot, if she is behind him and near enough; she ducks)
+    const dx = this.dot.x - fx, dy = this.dot.y - 6 - fy, T = 0.56;
+    if (m.left === 1 && dx * back > 70 && dx * back < 330 && Math.abs(dy) < 260) { l.vx = dx / T; l.vy = dy / T - (G * T) / 2; this.atDot = host.t + T; }
     for (let i = 0; i < 5; i++) { const d = this.drops[this.dn++ % DROPS]; d.x = fx; d.y = fy + 8 * (i - 2); d.vx = back * (60 + 55 * i); d.vy = -230 - 40 * ((i * 3) % 5); d.at = host.t; }
     sound.playSplash(2);
     sound.playLand(0.5);
@@ -136,8 +141,8 @@ export class MudPiece implements StagePiece {
     const v = host.view, x0 = v.x - 60, x1 = v.x + v.w / v.zoom + 60, y0 = v.y - 60, y1 = v.y + v.h / v.zoom + 60, t = host.t;
     if (layer === 'front') {
       // (what flies goes past in front of him)
-      for (const l of this.lumps) if (l.at >= 0 && l.down < 0) stampLump(ctx, l.i, l.x, l.y, l.k, l.turn);
-      ctx.fillStyle = '#6d635a';
+      for (const l of this.lumps) if (l.at >= 0 && l.down < 0) stampLump(ctx, l.i, l.x, l.y, l.k, Math.atan2(l.vy, l.vx) + Math.PI, Math.min(0.42, Math.hypot(l.vx, l.vy) / 1300));
+      ctx.fillStyle = '#5f4835';
       for (const d of this.drops) if (t - d.at < 0.7) { ctx.beginPath(); ctx.arc(d.x, d.y, 3.4 - 3 * (t - d.at), 0, 7); ctx.fill(); }
       return;
     }
@@ -163,16 +168,18 @@ export class MudPiece implements StagePiece {
     const key = `${pl.x},${pl.y},${pl.width}`;
     if (this.drawn[i] !== key) { if (!bakeBody(c, r, pl)) return; this.drawn[i] = key; }
     // it gives under his push: squeezed from his side, and shivering
-    const k = m.push ? Math.min(1, m.u) : 0, w = r.x1 - r.x0 + 2 * BULGE.side, h = r.floor - r.top + BULGE.top, shake = k ? Math.sin(t * 42) * 1.1 : 0;
+    const k = m.push ? Math.min(1, m.u) : 0, w = r.x1 - r.x0 + 2 * BULGE.side, h = r.floor - r.top + BULGE.top + BULGE.drip, shake = k ? Math.sin(t * 42) * 1.1 : 0;
     const sx = m.push === 2 ? 0 : k * 9, sy = m.push === 2 ? k * 7 : 0;
     ctx.drawImage(c, r.x0 - BULGE.side + (m.push === 1 ? sx : 0) + shake, r.top - BULGE.top + sy, w - sx, h - sy);
     // bubbles: each swells on its face, pops, and comes again somewhere else on it
     for (let b = 0; b < 3; b++) {
       const beat = 1.9 + b * 0.55, n = Math.floor((t + b * 0.7) / beat), u = (t + b * 0.7) / beat - n, s = (n * 37 + b * 61 + i * 17) % 100;
-      if (u > 0.72) continue;
-      const bx = pl.x + 12 + ((pl.width - 24) * s) / 100, by = pl.y + 14 + ((Math.max(0, pl.height - 30)) * ((s * 7) % 100)) / 100, q = u < 0.62 ? 0.3 + u * 1.1 : 1.25;
-      stampMud(ctx, 'bubble', 0, bx, by + 13 * q, q, q, u < 0.62 ? 1 : 0.45);
+      if (u > 0.62) continue; // (popped)
+      const bx = pl.x + 12 + ((pl.width - 24) * s) / 100, by = pl.y + 14 + ((Math.max(0, pl.height - 30)) * ((s * 7) % 100)) / 100, q = 0.3 + u * 1.1;
+      stampMud(ctx, 'bubble', 0, bx, by + 13 * q, q, q);
     }
+    // (he stands on a plug: it gives a little, and a fat bubble comes up through it by his feet: there is a way down here)
+    if (r.kind === 'plug' && this.on === pl.id && !m.push) { const u = (t % 1.05) / 1.05; if (u < 0.8) { const q = 0.5 + 1.3 * u; stampMud(ctx, 'bubble', 0, this.hisX + (Math.floor(t / 1.05) % 2 ? 27 : -27), pl.y + 13 * q + 6 - 20 * u, q, q, u < 0.7 ? 1 : 0.4); } }
     // (what sticks out of it: he sees there is something in it)
     if (r.holds === 'spoon') stampMud(ctx, 'spoon', 0, (pl.x * 2 + pl.width) / 2, pl.y + 26, 1, -1);
     else if (r.holds === 'lunch') stampMud(ctx, 'lunch', 0, pl.x + pl.width / 2, pl.y + (r.kind === 'wall' ? pl.height * 0.62 : 24), 0.92, 0.92);
@@ -192,4 +199,14 @@ export class MudPiece implements StagePiece {
   }
 }
 
-export const MUD_PIECE: PieceKind = { id: 'mud', start: (stage: GeneratedStage, host) => (stage.softMud?.length ? new MudPiece(stage.softMud, host.platforms) : null) };
+/** the mud running on a stage, for Dot (pieces/dotPlacePiece.ts): she is in the way of what he throws */
+export const mudOf = new WeakMap<GeneratedStage, MudPiece>();
+export const MUD_PIECE: PieceKind = {
+  id: 'mud',
+  start(stage: GeneratedStage, host): StagePiece | null {
+    if (!stage.softMud?.length) return null;
+    const m = new MudPiece(stage.softMud, host.platforms);
+    mudOf.set(stage, m);
+    return m;
+  },
+};

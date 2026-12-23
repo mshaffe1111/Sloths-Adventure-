@@ -135,8 +135,6 @@ export interface PieceHost {
   savePlace?(x: number, y: number, how: 'shut' | 'open' | 'same'): void;
   // [/ENG-W5F]
   // [ENG-W6MUD]
-  /** is the thing of this name open now (soft mud dug through, softMud.ts): asked by a piece that waits on another. No such thing: false. Unset on a test's host */
-  isOpen?(id: string): boolean;
   /** what may cost him now, and its warning (StagePiece.guideDangers, all of them, and the cast's of World 5): pushed onto `out`. Dot keeps off them (dotPlace.ts) */
   dangers?(out: Array<{ x0: number; y0: number; x1: number; y1: number }>): void;
   // [/ENG-W6MUD]
@@ -193,8 +191,6 @@ export interface StagePiece {
   /** the boxes (world px) of what this piece has LIVE now that may cost him, and its warning (GuideView.dangers): no card is put on one, and one that comes
    *  under a card moves it (rings on the water and what comes up in them, pieces/ringsPiece.ts, ENG-W6A) */
   guideDangers?(out: Array<{ x0: number; y0: number; x1: number; y1: number }>): void;
-  /** is this piece's thing of this name open (PieceHost.isOpen); undefined: it has none of that name (ENG-W6MUD) */
-  isOpen?(id: string): boolean | undefined;
   /** what Dot reads of the light this frame (3-4's hum, dotLight.ts): a piece that makes her light writes `out` (on: true); others leave it */
   dotLight?(host: PieceHost, out: import('./dotLight.ts').DotLight): void;
   /** he has reached the open exit (the door's own moment begins): a piece's exit moment starts here */

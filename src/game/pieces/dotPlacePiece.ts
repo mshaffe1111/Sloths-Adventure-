@@ -7,11 +7,14 @@ import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece
 import type { GeneratedStage } from '../stageGenerator.ts';
 import type { DotLight } from '../dotLight.ts';
 import { drawDotFrame, flyFrame, warmDot } from '../dotSprite.ts';
-import { besideHim, DOT_HALF, FLY, hitsBox, himBox, IDLE, NEAR, nextFor, rowAt, SIT, type Box, type DotRow } from '../dotPlace.ts';
+import { mudOf, type MudPiece } from './mudPiece.ts';
+import { besideHim, DOT_HALF, EDGE, FLY, hitsBox, himBox, IDLE, NEAR, nextFor, rowAt, SIT, type Box, type DotRow } from '../dotPlace.ts';
 
 /** her drawn size (dotSprite.ts scale, as pieces/showPiece.ts); how fast she keeps up beside him (1/s, px/s) */
 export const DOT_K = 0.6;
 const KEEP = 5.5, TOP = 620;
+/** ducking a lump: this long before it is by her, for this long (s), this far down (px) */
+const DUCK = { before: 0.2, lasts: 0.62, down: 40 } as const;
 /** he has run at her this far (px) and she goes round behind him again */
 const ROUND = 90;
 
@@ -41,9 +44,23 @@ export class DotPlacePiece implements StagePiece {
   private readonly off: Box[] = [];
   private readonly view: Box = { x0: 0, y0: 0, x1: 0, y1: 0 };
 
-  constructor(rows: readonly DotRow[]) { this.rows = rows; warmDot(); }
+  /** she is ducking a lump of mud till then (game time) */
+  private duck = -9;
+
+  constructor(rows: readonly DotRow[], private readonly mud?: MudPiece) { this.rows = rows; warmDot(); }
 
   step(dt: number, host: PieceHost): void {
+    this.move(dt, host);
+    const m = this.mud;
+    if (!m) return;
+    m.dot.x = this.mode === 'beside' || this.mode === 'sit' ? this.x : NaN; m.dot.y = this.y;
+    // (a lump of his comes at her: down she goes, over it goes, and she looks after it)
+    if (!Number.isNaN(m.atDot)) { if (host.t > m.atDot - DUCK.before) { this.duck = m.atDot; m.atDot = NaN; } }
+  }
+  /** how far down she is ducked now (0..1) */
+  private ducked(t: number): number { const s = t - (this.duck - DUCK.before); return s < 0 || s > DUCK.lasts ? 0 : Math.min(1, s / 0.12, (DUCK.lasts - s) / 0.2); }
+
+  private move(dt: number, host: PieceHost): void {
     const p = host.player, v = host.view, row = rowAt(this.rows, p.x, p.y);
     this.view.x0 = v.x; this.view.x1 = v.x + v.w / v.zoom; this.view.y0 = v.y + 62 / v.zoom; this.view.y1 = v.y + v.h / v.zoom;
     this.off.length = 0;
@@ -126,6 +143,8 @@ export class DotPlacePiece implements StagePiece {
     const k = 1 - Math.exp(-dt * KEEP), cap = TOP * dt;
     this.x += Math.max(-cap, Math.min(cap, (this.to.x - this.x) * k)) * lift;
     this.y += Math.max(-cap, Math.min(cap, (ty - this.y) * k * (cross ? 1.8 : 1)));
+    // (the picture never leaves her behind at its edge, half out of it)
+    if (Math.abs(this.x - p.x) < 500) this.x = Math.max(this.view.x0 + EDGE, Math.min(this.view.x1 - EDGE, this.x));
     const gone = Math.abs(this.x - p.x) > 900 || Math.abs(this.y - p.y) > 900;
     if (gone) { this.x = this.to.x; this.y = this.to.y; }
     this.face = Math.abs(p.vx) > 60 ? (p.vx > 0 ? 1 : -1) : p.x >= this.x ? 1 : -1;
@@ -137,16 +156,20 @@ export class DotPlacePiece implements StagePiece {
   get out(): boolean { return this.mode !== 'off'; }
   draw(ctx: CanvasRenderingContext2D, _layer: PieceLayer, host: PieceHost): void {
     if (this.mode === 'off') return;
-    const sit = this.mode === 'sit', bob = this.mode === 'beside' ? Math.sin(host.t * 3.8) * 3 : 0;
-    if (!drawDotFrame(ctx, sit ? 'perch' : flyFrame(host.t), this.x, this.y + bob, DOT_K, this.face)) {
+    const sit = this.mode === 'sit', d = this.ducked(host.t), bob = (this.mode === 'beside' ? Math.sin(host.t * 3.8) * 3 : 0) + (sit ? 8 : DUCK.down) * d;
+    // (the picture has moved on since her step: just over its side she is held whole at it)
+    const v = host.view, l = v.x + EDGE, r = v.x + v.w / v.zoom - EDGE, x = this.mode === 'beside' ? (this.x < l && this.x > l - 120 ? l : this.x > r && this.x < r + 120 ? r : this.x) : this.x;
+    if (!drawDotFrame(ctx, d > 0 ? 'flinch' : sit ? 'perch' : flyFrame(host.t), x, this.y + bob, DOT_K, this.face)) {
       ctx.fillStyle = '#10b981';
-      ctx.beginPath(); ctx.arc(this.x, this.y, 11, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(x, this.y, 11, 0, Math.PI * 2); ctx.fill();
     }
   }
   dotLight(_host: PieceHost, out: DotLight): void {
-    if (this.mode === 'off') return;
-    out.on = true; out.held = true; out.x = this.x; out.y = this.y;
+    // (gone is gone: no Dot of the guide's either; a line is still said, by nobody seen)
+    const gone = this.mode === 'off' && this.row?.near === 'gone';
+    if (this.mode === 'off' && !gone) return;
+    out.on = true; out.held = true; out.x = gone ? NaN : this.x; out.y = gone ? NaN : this.y;
   }
 }
 
-export const DOT_PLACE_PIECE: PieceKind = { id: 'dotPlace', start: (stage: GeneratedStage) => (stage.dotPlaces?.length ? new DotPlacePiece(stage.dotPlaces) : null) };
+export const DOT_PLACE_PIECE: PieceKind = { id: 'dotPlace', start: (stage: GeneratedStage) => (stage.dotPlaces?.length ? new DotPlacePiece(stage.dotPlaces, mudOf.get(stage)) : null) };

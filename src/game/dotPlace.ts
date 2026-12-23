@@ -1,6 +1,6 @@
 /**
  * dotPlace — DOT'S PLACE, one row a stretch of a level (World 6; ENG-W6MUD): how near she stays while he is in it.
- *   near    this many px behind him (NEAR.ear: at his ear; NEAR.feet: nine feet back, to the px), or 'gone': she is not there
+ *   near    this many px from him, behind and up (NEAR.ear: at his ear; NEAR.feet: nine feet back, to the px), or 'gone': she is not there
  *   first   DOT GOES FIRST: she flies to the next safe place the level names, lands, waits until he is there, and flies on; at the last one she
  *           does not fly on. However long he takes she waits; put back by a fall, he finds her at the next place on from where he stands
  * Off every row she is as she always was: there when she speaks (DotGuide.tsx). Her place is worked out here, pure; pieces/dotPlacePiece.ts
@@ -29,6 +29,8 @@ export const HOP_WIDE = 290, HOP_HIGH = 260;
 export const IDLE = { after: 4, every: 1.5 } as const;
 /** half her box (px), and how high over her floor her middle is as she sits */
 export const DOT_HALF = { w: 34, h: 26 } as const, SIT = 25;
+/** how far in from the picture's side she keeps her middle (px): whole, wings and all */
+export const EDGE = 48;
 
 export const rowAt = (rows: readonly DotRow[], x: number, y: number): DotRow | undefined => rows.find((r) => x >= r.x0 && x < r.x1 && (r.y0 === undefined || y >= r.y0) && (r.y1 === undefined || y <= r.y1));
 
@@ -42,7 +44,9 @@ export const hitsBox = (x: number, y: number, b: Box): boolean => x + DOT_HALF.w
  * off every box in `off` (dangers): up over it, or, with no room there, close over his head
  */
 export function besideHim(px: number, py: number, side: -1 | 1, near: number, view: Box, hard: readonly Platform[], off: readonly Box[], out: { x: number; y: number }): void {
-  let x = Math.max(view.x0 + DOT_HALF.w, Math.min(view.x1 - DOT_HALF.w, px + side * near)), y = py - 88;
+  // (as far as she stays, back AND up: an upright phone shows 150 px behind him, and 150 back and 155 up is nine feet all the same)
+  let x = Math.max(view.x0 + EDGE, Math.min(view.x1 - EDGE, px + side * near));
+  let y = py - Math.max(88, Math.sqrt(Math.max(0, near * near - (x - px) * (x - px))));
   // (at the picture's edge she still never sits on him: then she is over him)
   if (Math.abs(x - px) < NEAR.least) y = Math.min(y, py - 96 - DOT_HALF.h);
   for (const p of hard) if (!p.broken && p.type !== 'fragile' && x > p.x - 12 && x < p.x + p.width + 12 && y > p.y - DOT_HALF.h && y < p.y + p.height && p.y > py - 420) y = p.y - DOT_HALF.h - 6;

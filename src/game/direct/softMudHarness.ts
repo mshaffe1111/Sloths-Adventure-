@@ -7,6 +7,7 @@
  *                     he dug is still there
  */
 import type { DirectLayout, Floor, Setting } from './lay.ts';
+import { NEAR } from '../dotPlace.ts';
 import { mudFound, mudOpen } from '../softMud.ts';
 
 export const SOFT_MUD_TOY = '6-70';
@@ -36,6 +37,7 @@ export function softMudToyLayout(_setting: Setting): DirectLayout {
     beats: [
       {
         name: 'A the wall', x0: 0, x1: 1200, floors: [{ x0: 0, x1: 2200, y: LAND }, rock(720, 1000, 330, T.first.top)], flags: [{ x: 420, floor: LAND }],
+        dot: [{ x0: 0, x1: 1200, near: NEAR.feet }],
         digs: [{ id: 'first', kind: 'wall', ...pick(T.first), floor: LAND, holds: 'petal' }],
         says: [{ x: T.first.x0 - 210, text: SOFT_MUD_WORDS.push, teach: true, warn: true, passX: T.first.x1 + 30 }],
       },

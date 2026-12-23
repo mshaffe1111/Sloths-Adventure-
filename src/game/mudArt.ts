@@ -2,14 +2,14 @@
  * mudArt — SOFT MUD drawn (softMud.ts, ENG-W6MUD). Every picture is a NAMED STAND-IN for the painted frame of the same name (MUD_FRAMES), found
  * through one lookup (`mudPic`): the lumps and the puddle are cut from Matt's own mud painting (tools/art/w6mud), the crab from his crab's clips;
  * the spoon and the lunch are drawn here till they are painted. A body of mud is baked once, and again at each scoop (three times in its life);
- * a frame only stamps. Told by shape, never by colour alone: round wet lumps, one on another, bubbles that swell and pop.
+ * a frame only stamps. Told by shape, never by colour alone: one soft slumped body, lobes all round it, wet, a wide foot, bubbles that swell and pop.
  */
 import { trackAtlas } from './atlasLoader.ts';
 import type { DigHolds, DigRow } from './softMud.ts';
 
 /** the stand-ins by the painted frame's name: size in game px (Pokey stands 89), how many pictures, what it is */
 export const MUD_FRAMES = {
-  lump: { w: 72, h: 72, n: 5, what: 'one round wet lump of mud, five of them: a dark line round it, a bright wet lick on its shoulder, one or two with a crab\'s breathing hole' },
+  lump: { w: 72, h: 72, n: 5, what: 'one round wet lump of mud, five of them: a dark line round it, a wet lick on its shoulder, a short tail behind it as it flies' },
   puddle: { w: 240, h: 72, n: 1, what: 'what is left on the floor when it has been dug: a flat wet puddle of it (Matt\'s own)' },
   bubble: { w: 26, h: 26, n: 1, what: 'a mud bubble swelling before it pops' },
   crab: { w: 88, h: 75, n: 11, what: 'a very cross crab: 7 of its walk, 4 snapping at him (Matt\'s own)' },
@@ -65,7 +65,7 @@ export function warmMud(holds: Iterable<DigHolds | undefined>): void {
   for (const h of holds) if (h === 'crab') sheet('crab'); else if (h === 'spoon' || h === 'lunch') mudPic(h);
 }
 
-const INK = '#2d2623', CLAY = '#8d8379', WET = '#f4f7f4';
+const INK = '#2e2119', CLAY = '#8b7059', WET = '#faf2e4';
 const PAINT: Record<'bubble' | 'spoon' | 'lunch', (g: G, w: number, h: number) => void> = {
   bubble(g, w, h) {
     g.beginPath(); g.arc(w / 2, h / 2, w / 2 - 2, 0, 7); g.fillStyle = CLAY; g.fill(); g.strokeStyle = INK; g.lineWidth = 2.2; g.stroke();
@@ -101,45 +101,84 @@ export function stampMud(ctx: G, name: MudFrame, i: number, x: number, y: number
   else ctx.drawImage(c.img, c.x, c.y, c.w, c.h, x - w / 2, y - h, w, h);
   if (a < 1) ctx.globalAlpha = was;
 }
-/** one lump, its middle at (x, y), turned (a scoop flying) */
-export function stampLump(ctx: G, i: number, x: number, y: number, k: number, turn: number): void {
+/** one lump flying, its middle at (x, y), its tail to `turn`, drawn out by `long` */
+export function stampLump(ctx: G, i: number, x: number, y: number, k: number, turn: number, long: number): void {
   const c = mudPic('lump', i);
   if (!c) return;
   const w = MUD_FRAMES.lump.w * k;
-  ctx.save(); ctx.translate(x, y); ctx.rotate(turn);
+  ctx.save(); ctx.translate(x, y); ctx.rotate(turn); ctx.scale(1 + long, 1 - long * 0.55);
   ctx.drawImage(c.img, c.x, c.y, c.w, c.h, -w / 2, -w / 2, w, w);
   ctx.restore();
 }
 
-/** how far a body's lumps stand out past its hard box: over its sides, over its top (px) */
-export const BULGE = { side: 11, top: 15 } as const;
-/** a body of mud as it is now (its box), baked: `canvas` covers the box and its bulge; null until the sheet is in */
+/** how far a body stands out past its hard box: over its sides, over its top, and a plug's drips under it (px) */
+export const BULGE = { side: 30, top: 16, drip: 16 } as const;
+/** a hollow in it round a petal: its size (px) */
+const HOLLOW = 25;
+/** a body of mud as it is now (its box), baked: `canvas` covers the row, its bulge and its foot; false until the sheet is in */
 export function bakeBody(canvas: HTMLCanvasElement, row: DigRow, box: { x: number; y: number; width: number; height: number }): boolean {
-  const g = canvas.getContext('2d');
-  if (!g || !mudPic('lump')) return false;
-  const W = row.x1 - row.x0 + 2 * BULGE.side, H = row.floor - row.top + BULGE.top;
+  const g = canvas.getContext('2d'), paint = mudPic('puddle');
+  if (!g || !paint) return false;
+  const W = row.x1 - row.x0 + 2 * BULGE.side, H = row.floor - row.top + BULGE.top + BULGE.drip, plug = row.kind === 'plug', lid = row.kind === 'wall';
   if (canvas.width !== Math.ceil(W * DENSITY)) { canvas.width = Math.ceil(W * DENSITY); canvas.height = Math.ceil(H * DENSITY); }
   g.setTransform(1, 0, 0, 1, 0, 0);
+  g.globalCompositeOperation = 'source-over';
   g.clearRect(0, 0, canvas.width, canvas.height);
   g.setTransform(DENSITY, 0, 0, DENSITY, (BULGE.side - row.x0) * DENSITY, (BULGE.top - row.top) * DENSITY);
-  // (a roof and a floor cut it; its open sides and an open top are its own round edge)
-  const lid = row.kind === 'wall';
+  const x0 = box.x, x1 = box.x + box.width, y0 = box.y, y1 = box.y + box.height, rnd = (k: number) => ((Math.sin(k * 12.9898 + row.x0 * 0.37) * 43758.5453) % 1 + 1) % 1;
+  // its edge: round lobes down each open side and over an open top; and it has slumped: a wide low foot along the floor
+  const lobes: Array<[number, number, number]> = [];
+  const n = Math.max(2, Math.round(box.height / 27));
+  if (!plug) for (const d of [0, 1]) for (let i = 0; i < n; i++) { const r = 17 + 7 * rnd(i * 3 + d); lobes.push([d ? x1 - r + 7 : x0 + r - 7, y0 + (lid ? 6 : 16) + ((box.height - (lid ? 14 : 24)) * i) / (n - 1), r]); }
+  if (!lid) { const m = Math.max(2, Math.round(box.width / 25)); for (let i = 0; i < m; i++) { const r = 15 + 6 * rnd(i * 5 + 2); lobes.push([x0 + (plug ? 10 : 18) + ((box.width - (plug ? 20 : 36)) * i) / (m - 1), y0 + r - 6 - (plug ? 4 : 8 * Math.sin((Math.PI * i) / (m - 1))), r]); } }
+  // (a plug hangs through its hole in three fat drips)
+  if (plug) for (let i = 0; i < 4; i++) { const r = 13 + 6 * rnd(i + 21); lobes.push([x0 + 14 + ((box.width - 28) * i) / 3, y1 - r + 3 + 9 * rnd(i + 23), r]); }
+  const shape = (grow: number) => {
+    g.beginPath();
+    g.rect(x0 + (plug ? 0 : 6) - grow, y0 + (lid ? -4 : 12), box.width - (plug ? 0 : 12) + 2 * grow, box.height - (lid ? -4 : 12) + grow);
+    for (const [x, y, r] of lobes) { g.moveTo(x + r + grow, y); g.arc(x, y, r + grow, 0, 7); }
+    if (!plug) { const m = (x0 + x1) / 2, w = box.width / 2 + 25; g.moveTo(m - w - grow, y1 + 6); g.bezierCurveTo(m - w - grow, y1 - 10 - grow, m - w + 16, y1 - 13 - grow, m - w + 32, y1 - 28); g.lineTo(m + w - 32, y1 - 28); g.bezierCurveTo(m + w - 16, y1 - 13 - grow, m + w + grow, y1 - 10 - grow, m + w + grow, y1 + 6); g.closePath(); }
+  };
   g.save();
-  g.beginPath(); g.rect(row.x0 - BULGE.side, lid ? row.top : row.top - BULGE.top, W, H + BULGE.top); g.clip();
-  // the earth behind the lumps, so no gap between two of them shows the way through
-  g.fillStyle = '#5d544d';
-  g.fillRect(box.x + 5, box.y + 7, Math.max(0, box.width - 10), box.height - 7);
-  // rows of lumps from the top down, each row half a lump on from the last, every one a little its own size
-  const d = Math.max(34, Math.min(52, box.width / 1.9)), step = d * 0.72, ny = Math.max(1, Math.round((box.height - d * 0.55) / step) + 1);
+  g.beginPath(); g.rect(row.x0 - BULGE.side, lid ? row.top : row.top - BULGE.top, W, row.floor + (plug ? BULGE.drip : 0) - (lid ? row.top : row.top - BULGE.top)); g.clip();
+  g.fillStyle = INK; shape(2.6); g.fill();
+  g.fillStyle = '#7d6552'; shape(0); g.fill();
+  g.restore();
+  // Matt's mud paint over it, and its light: from the top left, dark toward the foot and the far side
+  g.globalCompositeOperation = 'source-atop';
+  g.save(); shape(0); g.clip();
+  for (let y = y0 - 20, k = 0; y < y1; y += 84, k++) for (let x = x0 - 26, i = 0; x < x1 + 26; x += 84, i++) {
+    // (every other one turned over, so its edge meets its own: no seam)
+    g.save(); g.translate(x + 42, y + 42); g.scale(i % 2 ? -1 : 1, k % 2 ? -1 : 1); g.globalAlpha = 0.85; g.drawImage(paint.img, 1202, 2, 140, 140, -42.3, -42.3, 84.6, 84.6); g.restore();
+  }
+  g.globalAlpha = 1;
+  const light = g.createLinearGradient(x0 - 10, y0, x1 + 10, y0 + Math.max(60, box.height * 0.8));
+  light.addColorStop(0, 'rgba(255, 236, 206, 0.16)'); light.addColorStop(0.45, 'rgba(60, 40, 26, 0)'); light.addColorStop(1, 'rgba(40, 26, 18, 0.46)');
+  g.fillStyle = light; g.fillRect(x0 - 40, y0 - 30, box.width + 80, box.height + 40);
+  // soft folds, lump under lump: a dark crease below each, a wet lick on its shoulder; never a ring round one (ringed, they were stones)
+  const d = 40, ny = Math.max(1, Math.round(box.height / 34));
+  g.lineCap = 'round';
   for (let j = 0; j < ny; j++) {
-    const y = lid || ny === 1 ? box.y + d * 0.36 + j * ((box.height - d * 0.72) / Math.max(1, ny - 1)) : box.y + d * 0.42 + j * ((box.height - d * 0.8) / (ny - 1));
-    const n = Math.max(1, Math.round((box.width - d * 0.5) / step) + (j % 2 ? 0 : 1)), pad = d / 2 - BULGE.side * (j % 2 ? 0.35 : 0.9), run = box.width - 2 * pad;
-    for (let i = 0; i < n; i++) {
-      const s = (row.x0 * 7 + j * 31 + i * 17) >>> 0, x = n === 1 ? box.x + box.width / 2 : box.x + pad + (run * i) / (n - 1), k = d * (0.98 + ((s * 13) % 10) / 45);
-      const c = mudPic('lump', s % 5)!;
-      g.save(); g.translate(x, y + ((s * 5) % 7) - 3); g.rotate((((s * 29) % 21) - 10) / 40); g.drawImage(c.img, c.x, c.y, c.w, c.h, -k / 2, -k / 2, k, k); g.restore();
+    const nx = Math.max(1, Math.round(box.width / 38));
+    for (let i = 0; i <= nx; i++) {
+      const k = j * 7 + i, r = d * (0.42 + 0.14 * rnd(k + 9)), x = x0 + ((i + (j % 2 ? 0.5 : 0)) * box.width) / nx + 6 * (rnd(k) - 0.5), y = y0 + 14 + ((j + 0.25) * (box.height - 16)) / ny + 7 * (rnd(k + 4) - 0.5);
+      g.strokeStyle = 'rgba(48, 32, 22, 0.42)'; g.lineWidth = 3.6; g.beginPath(); g.arc(x, y, r, 0.35, 2.3 + 0.5 * rnd(k + 1)); g.stroke();
+      g.strokeStyle = 'rgba(232, 214, 190, 0.2)'; g.lineWidth = 7; g.beginPath(); g.arc(x, y, r * 0.72, 3.5, 4.9); g.stroke();
+      if (rnd(k + 6) > 0.35) { g.strokeStyle = 'rgba(250, 242, 228, 0.86)'; g.lineWidth = 2.8; g.beginPath(); g.arc(x, y, r * 0.76, 3.7, 4.25 + 0.4 * rnd(k + 8)); g.stroke(); }
     }
   }
+  // two or three holes somebody breathes through
+  for (let i = 0; i < 3; i++) { const x = x0 + box.width * (0.24 + 0.52 * rnd(i + 31)), y = y0 + 24 + (box.height - 44) * rnd(i + 41); if (box.height < 60 && i) break; g.fillStyle = 'rgba(232, 214, 190, 0.5)'; g.beginPath(); g.ellipse(x, y + 1.6, 6.4, 4.4, 0, 0, 7); g.fill(); g.fillStyle = '#2f2119'; g.beginPath(); g.ellipse(x, y, 5.4, 3.6, 0, 0, 7); g.fill(); }
   g.restore();
+  // a petal in it shows through a hollow
+  if (row.holds === 'petal') {
+    const x = (row.x0 + row.x1) / 2, y = plug ? (row.top + row.floor) / 2 : row.floor - 46;
+    if (x > x0 + 4 && x < x1 - 4) {
+      g.strokeStyle = '#2f2119'; g.lineWidth = 5; g.beginPath(); g.ellipse(x, y, HOLLOW, HOLLOW * 0.94, 0, 0, 7); g.stroke();
+      g.globalCompositeOperation = 'destination-out'; g.beginPath(); g.ellipse(x, y, HOLLOW - 1, HOLLOW * 0.94 - 1, 0, 0, 7); g.fill();
+      g.globalCompositeOperation = 'destination-over'; g.fillStyle = '#33251c'; g.beginPath(); g.ellipse(x, y, HOLLOW, HOLLOW * 0.94, 0, 0, 7); g.globalAlpha = 0.45; g.fill(); g.globalAlpha = 1;
+    }
+  }
+  g.globalCompositeOperation = 'source-over';
   return true;
 }

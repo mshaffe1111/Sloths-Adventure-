@@ -6,7 +6,7 @@
  * What is dug stays dug, after a fall too; only a new start of the level makes it whole. Letting go is always allowed and nothing is lost: the
  * scoop he was at waits for him. It never hurts. It tells itself by shape: round, wet, bubbling; nothing hard in the game is.
  * It may HOLD something: a petal (his at a touch, it shows in the mud), a spoon or a packed lunch (it hops out; he takes it), a very cross crab
- * (it walks off). Other pieces ask PieceHost.isOpen(id); a line waits on `mudOpen(id)`.
+ * (it walks off). A line, or another piece (the tide), waits on the moment `open:<id>` (mudOpen): it comes once and stays.
  * A level lays rows (direct/lay.ts Beat.digs). The rules here, the piece in pieces/mudPiece.ts, the pictures in mudArt.ts. No stage id,
  * world number or x of its own.
  */
@@ -43,8 +43,8 @@ export const MOUND_UNDER = Math.floor(JUMP_RISE - 8);
 export const DIG_STAND = 50, DIG_APART = 60, PLUG_ROOM = 110, PLUG_DROP = 900;
 
 /** the moment one is open, for a line that waits on it (direct/lay.ts Say.on); and the moment he has taken what it held */
-export const mudOpen = (id: string): string => `mud:${id}`;
-export const mudFound = (id: string): string => `mud:${id}:found`;
+export const mudOpen = (id: string): string => `open:${id}`;
+export const mudFound = (id: string): string => `found:${id}`;
 /** every moment these beats' rows publish */
 export const mudMoments = (beats: ReadonlyArray<{ digs?: readonly DigRow[] }>): string[] =>
   beats.flatMap((b) => (b.digs ?? []).flatMap((d) => [mudOpen(d.id), ...(d.holds === 'spoon' || d.holds === 'lunch' ? [mudFound(d.id)] : [])]));

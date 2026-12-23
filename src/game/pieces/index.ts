@@ -98,12 +98,6 @@ export function piecesLift(pieces: readonly StagePiece[], x: number, y: number):
   return false;
 }
 
-/** is the thing of this name open (StagePiece.isOpen): the first piece that has one of that name says; nobody: false (ENG-W6MUD) */
-export function piecesOpen(pieces: readonly StagePiece[], id: string): boolean {
-  for (const piece of pieces) { const o = piece.isOpen?.(id); if (o !== undefined) return o; }
-  return false;
-}
-
 /** draw every piece that draws on this layer (a piece is never asked to draw on a layer it does not name) */
 export function drawPieces(pieces: readonly StagePiece[], ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost): void {
   for (const piece of pieces) if (piece.draw && piece.layers.includes(layer)) piece.draw(ctx, layer, host);
