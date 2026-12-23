@@ -7,7 +7,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { LOOK_BACK, lookBackSecs, PaperGrid, STROKE, StrokeLine, strokeFaults, wideAt, type StrokeRow } from './stroke.ts';
 import { StrokePiece } from './pieces/strokePiece.ts';
-import { inkPieces } from './strokeArt.ts';
+import { inkPieces, type Seen } from './strokeArt.ts';
 import { strokeRoad, strokeToyLayout, STROKE_TOY } from './direct/strokeHarness.ts';
 import { layDirect } from './direct/lay.ts';
 import { threadFixtureConfig, threadFixtureLevel } from './threadFixtureStage.ts';
@@ -216,11 +216,19 @@ test('any piece asks one question and is drawn in ink or in colour, and stands i
   assert.equal(asked.length, 1, 'all painted: one picture');
   asked.length = 0;
   q.inked(ctx, pic, 700, 3500, 400, 400);
-  assert.ok(asked.length > 2 && asked.length < 60, `across the rim: ${asked.length}`);
-  // (only a strip of it: a stilt going under the water)
-  asked.length = 0;
-  q.inked(ctx, pic, 700, 3500, 400, 400, 3500, 3540);
-  assert.ok(asked.length >= 1 && asked.length <= 12, `one row of it: ${asked.length}`);
+  assert.equal(asked.length, 1, 'half and half: still one picture');
+  const half = [...(q as unknown as { seen: Map<string, Seen> }).seen.values()];
+  assert.deepEqual(half.map((z) => !!z.mix), [false, true], 'only the one at the rim keeps a half inked one');
+  // (it is made again as its colour grows, not after, and goes when he is long away)
+  const e = half[1], was = e.made!;
+  p.x = 900; p.y = 3900;
+  for (let i = 0; i < 60; i++) { q.step(DT, h); q.inked(ctx, pic, 700, 3500, 400, 400); }
+  assert.ok(e.made! > was && Math.abs(e.sum! - e.made!) <= 0.6, `${was} to ${e.made} of ${e.sum}`);
+  const at = e.made;
+  for (let i = 0; i < 30; i++) { q.step(DT, h); q.inked(ctx, pic, 700, 3500, 400, 400); }
+  assert.equal(e.made, at, 'he stands: nothing is made');
+  for (let i = 0; i < 40; i++) q.step(DT, h);
+  assert.equal(e.mix, undefined, 'let go');
   assert.equal((q as unknown as { seen: Map<string, unknown> }).seen.size, 2);
   q.exit(h);
   let n = 0;

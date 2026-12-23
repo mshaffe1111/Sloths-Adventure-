@@ -82,15 +82,12 @@ export class StrokePiece implements StagePiece {
   /** how much colour there is at (x, y), 0 ink .. 1 painted: for another piece's own two pictures */
   readonly colourAt = (x: number, y: number): number => this.grid.colour(x, y);
   /** another piece's picture, in ink or painted; kept (where it is, not its pixels) for the look back */
-  inked(ctx: CanvasRenderingContext2D, pic: HTMLCanvasElement, x: number, y: number, w: number, h: number, from?: number, to?: number): boolean {
+  inked(ctx: CanvasRenderingContext2D, pic: HTMLCanvasElement, x: number, y: number, w: number, h: number): boolean {
     const key = `${x}:${y}:${w}`;
     let q = this.seen.get(key);
     if (!q) this.seen.set(key, (q = { pic, x, y, w, h }));
     q.asked = this.clock;
-    // (once a frame at the most, however many strips of it are drawn, and for as long as a dab soaks in it)
-    if (q.wet && q.made !== this.clock) { q.stale = true; q.wet = this.dabs.some((d) => near(q!, d.x, d.y)); }
-    if (from !== undefined) { const f = Math.max(from, y), t = Math.min(to ?? y + h, y + h); if ((q.parts ??= new Map()).size < 90) q.parts.set(Math.round(f), [f, t, typeof ctx.globalAlpha === 'number' ? ctx.globalAlpha : 1]); }
-    if (!stampInked(ctx, q, this.colourAt, this.sheet.paper, from, to) && q.mix && from === undefined) dropMix(q);
+    if (!stampInked(ctx, q, this.colourAt, this.sheet.paper) && q.mix) dropMix(q);
     return true;
   }
 
@@ -132,15 +129,20 @@ export class StrokePiece implements StagePiece {
     this.dabs.push({ x, y, age: 0 });
     this.dabN++;
     this.grid.touch(x, y, r + 40);
-    for (const q of this.seen.values()) if (near(q, x, y)) q.wet = true;
     for (const q of this.pieces) if (!q.on && Math.hypot(x - Math.max(q.mx0, Math.min(q.mx1, x)), y - q.my) < r * 0.8) q.on = true;
   }
 
-  /** a picture long out of the view keeps no ink of its own */
+  /** one half inked picture a frame is made again, the one whose colour has grown the most since it was; one long out of the view keeps none */
   private tidy(dt: number) {
-    const was = this.clock;
+    let most = 0.6, who: Seen | null = null;
+    for (const q of this.seen.values()) {
+      if (!q.mix) continue;
+      if (this.clock - q.asked! > 1) { dropMix(q); continue; }
+      const grown = q.sum! - q.made!;
+      if (grown > most) { most = grown; who = q; }
+    }
+    if (who) who.stale = true;
     this.clock += dt;
-    if (Math.floor(was) !== Math.floor(this.clock)) for (const q of this.seen.values()) if (q.mix && this.clock - q.asked! > 1) dropMix(q);
   }
 
   // ───────────── the door
@@ -251,9 +253,6 @@ export class StrokePiece implements StagePiece {
   }
   free() { for (const q of this.seen.values()) dropMix(q); this.sheet.free(); this.picture?.free(); freeInk(); }
 }
-
-/** does a dab at (x, y) reach this picture? */
-const near = (q: Seen, x: number, y: number): boolean => { const r = STROKE.round + 40; return x > q.x - r && x < q.x + q.w + r && y > q.y - r && y < q.y + q.h + r; };
 
 let last: StrokePiece | null = null;
 export const STROKE_PIECE: PieceKind = {
