@@ -1,0 +1,314 @@
+TAP version 13
+# Subtest: 1 a drop: Normal a heart and back on the ledge he left, the last heart a life; Easy nothing lost; a held thumb does not walk him off
+ok 1 - 1 a drop: Normal a heart and back on the ledge he left, the last heart a life; Easy nothing lost; a held thumb does not walk him off
+  ---
+  duration_ms: 72.058289
+  type: 'test'
+  ...
+# Subtest: 2 deadly water: Normal a heart and back on the ledge he left, the last heart a life; Easy nothing lost; a held thumb does not walk him off
+ok 2 - 2 deadly water: Normal a heart and back on the ledge he left, the last heart a life; Easy nothing lost; a held thumb does not walk him off
+  ---
+  duration_ms: 42.258198
+  type: 'test'
+  ...
+# Subtest: 3 the price: World 5's hand-made levels 'heart' unasked, a level or a beat says its own, a wrong word is refused; Worlds 1 to 4's laid levels carry none
+ok 3 - 3 the price: World 5's hand-made levels 'heart' unasked, a level or a beat says its own, a wrong word is refused; Worlds 1 to 4's laid levels carry none
+  ---
+  duration_ms: 4368.021046
+  type: 'test'
+  ...
+# Subtest: 4 off a crumbling run: back on the solid ledge before it, never on a crumbling piece, and every crumbled piece is whole again
+ok 4 - 4 off a crumbling run: back on the solid ledge before it, never on a crumbling piece, and every crumbled piece is whole again
+  ---
+  duration_ms: 20.889701
+  type: 'test'
+  ...
+# Subtest: 5 off a moving piece: the rail trolley's tray is never where he is put back, the bark before it is
+ok 5 - 5 off a moving piece: the rail trolley's tray is never where he is put back, the bark before it is
+  ---
+  duration_ms: 28.826697
+  type: 'test'
+  ...
+# Subtest: 6 the ledge he left has moved or gone since: the ground before it
+ok 6 - 6 the ledge he left has moved or gone since: the ground before it
+  ---
+  duration_ms: 21.722997
+  type: 'test'
+  ...
+# Subtest: 7 nothing under way meets him: the timed pieces are put back to their start, what flies is gone, and he is set down clear of a creature and never inside a prop
+ok 7 - 7 nothing under way meets him: the timed pieces are put back to their start, what flies is gone, and he is set down clear of a creature and never inside a prop
+  ---
+  duration_ms: 26.157248
+  type: 'test'
+  ...
+# Subtest: 8 a tall level: a fall to a bough below is a landing, nothing lost; off that bough, back on the bough
+ok 8 - 8 a tall level: a fall to a bough below is a landing, nothing lost; off that bough, back on the bough
+  ---
+  duration_ms: 8.811071
+  type: 'test'
+  ...
+# Subtest: 9 'rest': a heart on Normal and back at the golden post; its orchid picked, the rest before it; none reached, the start; Easy nothing lost
+ok 9 - 9 'rest': a heart on Normal and back at the golden post; its orchid picked, the rest before it; none reached, the start; Easy nothing lost
+  ---
+  duration_ms: 53.220445
+  type: 'test'
+  ...
+# Subtest: the level check passes the toy, both settings
+ok 10 - the level check passes the toy, both settings
+  ---
+  duration_ms: 62.80898
+  type: 'test'
+  ...
+# Subtest: 10 the toy says what its drops ask (the double): its bots never lean on what another level happens to teach
+ok 11 - 10 the toy says what its drops ask (the double): its bots never lean on what another level happens to teach
+  ---
+  duration_ms: 2.454556
+  type: 'test'
+  ...
+# Subtest: 10 kid normal: over the drops to the shrine
+ok 12 - 10 kid normal: over the drops to the shrine
+  ---
+  duration_ms: 17385.043501
+  type: 'test'
+  ...
+# kid normal 1: shrine 29 s, rescues 0, lives 0, hits 0
+# kid normal 2: shrine 30 s, rescues 0, lives 0, hits 0
+# kid normal 3: shrine 30 s, rescues 0, lives 0, hits 0
+# Subtest: 10 kid easy: over the drops to the shrine
+ok 13 - 10 kid easy: over the drops to the shrine
+  ---
+  duration_ms: 11719.861888
+  type: 'test'
+  ...
+# kid easy 1: shrine 26 s, rescues 0, lives 0, hits 0
+# kid easy 2: shrine 28 s, rescues 0, lives 0, hits 0
+# kid easy 3: shrine 28 s, rescues 0, lives 0, hits 0
+# Subtest: 10 adult normal: over the drops to the shrine
+ok 14 - 10 adult normal: over the drops to the shrine
+  ---
+  duration_ms: 338.739642
+  type: 'test'
+  ...
+# adult normal 1: shrine 28 s, rescues 0, lives 0, hits 0
+# adult normal 2: shrine 30 s, rescues 0, lives 0, hits 0
+# adult normal 3: shrine 43 s, rescues 0, lives 0, hits 0
+# Subtest: 10 adult easy: over the drops to the shrine
+ok 15 - 10 adult easy: over the drops to the shrine
+  ---
+  duration_ms: 345.595508
+  type: 'test'
+  ...
+# adult easy 1: shrine 26 s, rescues 0, lives 0, hits 0
+# adult easy 2: shrine 28 s, rescues 0, lives 0, hits 0
+# adult easy 3: shrine 28 s, rescues 0, lives 0, hits 0
+# Subtest: 10 child normal: over the drops to the shrine
+ok 16 - 10 child normal: over the drops to the shrine
+  ---
+  duration_ms: 1105.474503
+  type: 'test'
+  ...
+# child normal 1: shrine 71 s, rescues 0, lives 0, hits 0
+# child normal 2: shrine 157 s, rescues 0, lives 2, hits 0
+# child normal 3: shrine 57 s, rescues 0, lives 0, hits 0
+# Subtest: 10 child easy: over the drops to the shrine
+ok 17 - 10 child easy: over the drops to the shrine
+  ---
+  duration_ms: 562.797677
+  type: 'test'
+  ...
+# child easy 1: shrine 67 s, rescues 0, lives 0, hits 0
+# child easy 2: shrine 94 s, rescues 0, lives 0, hits 0
+# child easy 3: shrine 46 s, rescues 0, lives 0, hits 0
+# Subtest: 10 middle normal: over the drops to the shrine
+ok 18 - 10 middle normal: over the drops to the shrine
+  ---
+  duration_ms: 361.810604
+  type: 'test'
+  ...
+# middle normal 1: shrine 38 s, rescues 0, lives 0, hits 0
+# middle normal 2: shrine 43 s, rescues 0, lives 0, hits 0
+# middle normal 3: shrine 34 s, rescues 0, lives 0, hits 0
+# Subtest: 10 middle easy: over the drops to the shrine
+ok 19 - 10 middle easy: over the drops to the shrine
+  ---
+  duration_ms: 292.978674
+  type: 'test'
+  ...
+# middle easy 1: shrine 36 s, rescues 0, lives 0, hits 0
+# middle easy 2: shrine 30 s, rescues 0, lives 0, hits 0
+# middle easy 3: shrine 36 s, rescues 0, lives 0, hits 0
+# Subtest: 10 expert normal: over the drops to the shrine
+ok 20 - 10 expert normal: over the drops to the shrine
+  ---
+  duration_ms: 233.62947
+  type: 'test'
+  ...
+# expert normal 1: shrine 31 s, rescues 0, lives 0, hits 0
+# expert normal 2: shrine 33 s, rescues 0, lives 0, hits 0
+# expert normal 3: shrine 44 s, rescues 0, lives 0, hits 0
+# Subtest: an in-world label is moved inside the screen margin, never cut at either edge; one already inside is left where it is
+ok 21 - an in-world label is moved inside the screen margin, never cut at either edge; one already inside is left where it is
+  ---
+  duration_ms: 12.948395
+  type: 'test'
+  ...
+# Subtest: words about a thing come only with at least half of it in the picture, off any side or corner, upright and sideways; every "Touch the door!" asks first
+ok 22 - words about a thing come only with at least half of it in the picture, off any side or corner, upright and sideways; every "Touch the door!" asks first
+  ---
+  duration_ms: 87.666237
+  type: 'test'
+  ...
+# Subtest: a label at the height of the score steps aside of it, and is back over its thing further in; at any other height it stays
+ok 23 - a label at the height of the score steps aside of it, and is back over its thing further in; at any other height it stays
+  ---
+  duration_ms: 0.772995
+  type: 'test'
+  ...
+# Subtest: the feel: a run's speed in under a second, a glide of two Pokeys, his speed kept through a leap, the same on both settings
+ok 24 - the feel: a run's speed in under a second, a glide of two Pokeys, his speed kept through a leap, the same on both settings
+  ---
+  duration_ms: 263.114905
+  type: 'test'
+  ...
+# Subtest: leaping again and again on the spot: each a little higher, up to three
+ok 25 - leaping again and again on the spot: each a little higher, up to three
+  ---
+  duration_ms: 33.862108
+  type: 'test'
+  ...
+# Subtest: the way out: pushed at a bank from the bed, thumb slipped down, he comes up it and out; under a root with no thumb he slides out
+ok 26 - the way out: pushed at a bank from the bed, thumb slipped down, he comes up it and out; under a root with no thumb he slides out
+  ---
+  duration_ms: 42.368925
+  type: 'test'
+  ...
+# Subtest: gray costs a life as deadly water does, clear never; the mud costs only in full gray, and is clear again when he is back
+ok 27 - gray costs a life as deadly water does, clear never; the mud costs only in full gray, and is clear again when he is back
+  ---
+  duration_ms: 47.247308
+  type: 'test'
+  ...
+# Subtest: the mud: always slower than he swims once near him, quick only while far off, slower on Easy
+ok 28 - the mud: always slower than he swims once near him, quick only while far off, slower on Easy
+  ---
+  duration_ms: 0.188979
+  type: 'test'
+  ...
+# Subtest: the fish school up behind him, and leap where he leapt; when the mud comes they go
+ok 29 - the fish school up behind him, and leap where he leapt; when the mud comes they go
+  ---
+  duration_ms: 62.708643
+  type: 'test'
+  ...
+# Subtest: the leaf: a thumb left up on the glass never opens it over a leap; a second flick may; in the water it is folded
+ok 30 - the leaf: a thumb left up on the glass never opens it over a leap; a second flick may; in the water it is folded
+  ---
+  duration_ms: 40.854671
+  type: 'test'
+  ...
+# Subtest: the rows: every bad placement throws, in words
+ok 31 - the rows: every bad placement throws, in words
+  ---
+  duration_ms: 30.403451
+  type: 'test'
+  ...
+# Subtest: the level check: each toy is right on both settings; a way across that is only gray is not
+ok 32 - the level check: each toy is right on both settings; a way across that is only gray is not
+  ---
+  duration_ms: 192.570842
+  type: 'test'
+  ...
+# Subtest: the bots pass by swimming: a child, a kid and an expert do; with the skill off none crosses the gift
+ok 33 - the bots pass by swimming: a child, a kid and an expert do; with the skill off none crosses the gift
+  ---
+  duration_ms: 31257.833644
+  type: 'test'
+  ...
+# Subtest: every picture of the water paints: no number in it is not a number (one that throws keeps the stage from starting)
+ok 34 - every picture of the water paints: no number in it is not a number (one that throws keeps the stage from starting)
+  ---
+  duration_ms: 47.954133
+  type: 'test'
+  ...
+# Subtest: the live game has none of it: no toy opens there, and a pool with no `feel` swims as it always has
+ok 35 - the live game has none of it: no toy opens there, and a pool with no `feel` swims as it always has
+  ---
+  duration_ms: 0.59868
+  type: 'test'
+  ...
+# Subtest: 6-60: a poor thumb is never stuck and never drowns in clear water
+ok 36 - 6-60: a poor thumb is never stuck and never drowns in clear water
+  ---
+  duration_ms: 1062.364522
+  type: 'test'
+  ...
+# Subtest: 6-62: a poor thumb is never stuck and never drowns in clear water
+ok 37 - 6-62: a poor thumb is never stuck and never drowns in clear water
+  ---
+  duration_ms: 266.660605
+  type: 'test'
+  ...
+# Subtest: 6-61: a poor thumb is never stuck and never drowns in clear water
+ok 38 - 6-61: a poor thumb is never stuck and never drowns in clear water
+  ---
+  duration_ms: 495.485827
+  type: 'test'
+  ...
+# Subtest: said before the gap, up over it, gone the frame he lands past it; without passX it is not taken down there
+ok 39 - said before the gap, up over it, gone the frame he lands past it; without passX it is not taken down there
+  ---
+  duration_ms: 71.219434
+  type: 'test'
+  ...
+# Subtest: a passX at or under its x, or short of its beforeX, is refused; a good one is laid
+ok 40 - a passX at or under its x, or short of its beforeX, is refused; a good one is laid
+  ---
+  duration_ms: 4.337829
+  type: 'test'
+  ...
+# Subtest: normal: after 8 s in its place, not before, once; leaving and coming back adds up; ducked under the cloth counts
+ok 41 - normal: after 8 s in its place, not before, once; leaving and coming back adds up; ducked under the cloth counts
+  ---
+  duration_ms: 125.758353
+  type: 'test'
+  ...
+# Subtest: normal: the flower stands: never said; sent already, it goes as it stands
+ok 42 - normal: the flower stands: never said; sent already, it goes as it stands
+  ---
+  duration_ms: 101.192663
+  type: 'test'
+  ...
+# Subtest: easy: after 8 s in its place, not before, once; leaving and coming back adds up; ducked under the cloth counts
+ok 43 - easy: after 8 s in its place, not before, once; leaving and coming back adds up; ducked under the cloth counts
+  ---
+  duration_ms: 100.211674
+  type: 'test'
+  ...
+# Subtest: easy: the flower stands: never said; sent already, it goes as it stands
+ok 44 - easy: the flower stands: never said; sent already, it goes as it stands
+  ---
+  duration_ms: 61.80276
+  type: 'test'
+  ...
+# Subtest: running through he never hears it; planted, no `after`: he hears it as he arrives (RED)
+ok 45 - running through he never hears it; planted, no `after`: he hears it as he arrives (RED)
+  ---
+  duration_ms: 40.363611
+  type: 'test'
+  ...
+# Subtest: the rule: only inside its place and band, over when its moment comes; a line waiting to be needed holds no other line back; the maker refuses a wrong row
+ok 46 - the rule: only inside its place and band, over when its moment comes; a line waiting to be needed holds no other line back; the maker refuses a wrong row
+  ---
+  duration_ms: 16.965702
+  type: 'test'
+  ...
+1..46
+# tests 46
+# suites 0
+# pass 46
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 38682.060078
+EXIT 0
