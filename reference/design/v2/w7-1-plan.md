@@ -30,7 +30,7 @@ If he only stands on the doorstep, it opens just the same. Trodden on again, it 
 | 5 | 0:42 | an open gallery. Far off, in an old tree, the great face, asleep. A face here, its gate 700 px on | asks, and runs beside the light in the floor, the tree behind him all the way | far is all right, if the light leads | runs. Child 1.5 s to spare | 1 s |
 | 6 | 0:54 | two faces on blocks, two gates in a row. **The FAR gate's face comes first** | asks the near one first, back 130 px for the far one, runs. A petal lies behind the near gate | which one first? | runs back to ask the other | 2 s |
 | 7 | 1:10 | a cracked tile he must cross; a face under it; 240 px on a shut gate | crosses, stands before the gate. **Behind him a crack, a thud.** The gate's eyes open, it yawns, **and it does not shut again** | a tile can hold a face down. By accident | turns round to see what fell | 3 s |
-| 8 | 1:24 | a face on the floor, its gate up seven ledges. Nobody gets there: a sure hand is 2.5 s late, Easy 1.1. One loose tile hangs over the face, on the way up | asks, runs, laughs. Then climbs to the tile, steps on it and **back** | on purpose, and BACK | is on his way up | 3 s |
+| 8 | 1:24 | a face on the floor, its gate up seven ledges. Nobody gets there: a sure hand is 2.5 s late, Easy 1.1. One loose tile hangs over the face, on the way up | asks, climbs, **meets the light on its way back down,** laughs. Then climbs to the tile, steps on it and **back** | on purpose, and BACK | is on his way up | 3 s |
 | 9 | 1:46 | **the hard place.** Below | ON, BACK, BACK, ON | all of it at once | is on his way to the gate he has just opened | 2 s |
 | 10 | 2:14 | the last gate, the voice, the window | below | | | 3 s |
 
@@ -57,6 +57,9 @@ One room, 620 wide, 630 tall, all in view from the flag. Four loose tiles, two r
 back to the flag. By his own foot he is 4 s late at best. **Nobody has played it: whether BACK is fun is not known.** Easy's margin is 16 px, and a test watches it.
 
 **From the toy, kept (DIRECT-62):** beat 8's ledges are 112 apart, so nobody takes two at a time; he finds that gate shut, about 3.5 s late. The view opens to hold him, the tile and the face under it. A shut gate opens its eyes, looks at the stone he should ask, and shuts them.
+**The light runs back (RULED yes, the lead, 4:32 PM), on every gate from beat 2 on.** When a gate opens, its whole line is lit. As it sags, the light runs back out of the line, from the gate down to the face, and is gone when the gate is shut: Normal 2.4 to 5.8 s after he asks, Easy 2.9 to
+7.2. It goes by the gate and never by him, so it is always true. In beat 8 the line goes up beside the ledges: he climbs, the light comes down, and they meet at about the third ledge of seven, sure hand or child (my sums: 43 to 49 in 100 of his way). It goes past him the wrong way. *A child says:* "Oh no.
+It's going out." Then the shut gate is the joke and not the surprise. With a tile on the face the light stays.
 **The progress bar covers gate B.** Upright the room sits 110 px lower: half the picture under it is empty. Sideways it stands to the right of the bar, not under it. The bar stays where it is in every level.
 
 ## The last 20 seconds
@@ -67,7 +70,8 @@ line. **2:30** the door.
 S under an hour, M two to three hours: guesses.
 | Piece | Have | Size | First needed |
 |---|---|---|---|
-| **A gate that opens a breath late and sags shut.** He fits under it from 2.4 to 5.8 s after he asks (Easy 2.9 to 7.2) | the face and its light (`faceStone.ts`); a gate (`puzzleKit.ts`) | **S** | beat 2 |
+| **The light that runs back** as the gate sags; it stays with a tile on the face | the line and its light (`faceStone.ts`) | **S**, a guess | beat 2 |
+| **A gate that opens a breath late and sags shut** (built, in gray). He fits under it from 2.4 to 5.8 s after he asks (Easy 2.9 to 7.2) | the face and its light (`faceStone.ts`); a gate (`puzzleKit.ts`) | **S** | beat 2 |
 | The first door: a toe that feels him, one eye, a yawn; the view holds him and the eye | the engine's framing look (`viewPiece.ts` uses it) | **S to M** | beat 1 |
 | **A tile that lands on what is under it, stays, and holds a face down;** all whole again at the flag | crumbling tiles; every set-back makes them whole | **S to M** | beat 7 |
 | The room whole: 620 wide upright, 630 tall, sideways too | 4-7's wide view has just those sizes; whether it can hold a room is not tried | **S** | beat 9 |
