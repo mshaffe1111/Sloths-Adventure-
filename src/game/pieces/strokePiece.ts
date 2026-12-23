@@ -176,7 +176,7 @@ export class StrokePiece implements StagePiece {
       return;
     }
     const box = { x0: v.x - 20, x1: v.x + vw + 20, y0: v.y - 20, y1: v.y + vh + 20 };
-    if (layer === 'under') { for (const r of this.water) { const a = this.inkOn.get(r) ?? (r.kind === 'clear' ? 0 : 1); if (a > 0) this.sheet.water(ctx, r, box, this.colourAt, a); } return; }
+    if (layer === 'under') { for (const r of this.water) { const a = this.inkOn.get(r) ?? (r.kind === 'clear' ? 0 : 1); if (a > 0) this.sheet.water(ctx, r, box, this.colourAt, a); if (a < 1) this.sheet.thinWater(ctx, r, box, 1 - a); } return; }
     if (layer === 'back') {
       drawInk(ctx, this.pieces, box, host.t);
       for (const b of this.flock.birds) if (b.x1 > box.x0 - 700 && b.x0 < box.x1 + 700 && b.y > box.y0 - 120 && b.y < box.y1 + 1300) drawPaperBird(ctx, b, host.t);
