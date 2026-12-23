@@ -180,7 +180,7 @@ export class MudPiece implements StagePiece {
   }
 
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost): void {
-    const v = host.view, x0 = v.x - 60, x1 = v.x + v.w / v.zoom + 60, y0 = v.y - 60, y1 = v.y + v.h / v.zoom + 60, t = host.t;
+    const v = host.view, x0 = v.x - 60, x1 = v.x + v.w + 60, y0 = v.y - 60, y1 = v.y + v.h + 60, t = host.t;
     if (layer === 'front') {
       // (what flies goes past in front of him)
       for (const l of this.lumps) if (l.wet && t - l.at < CLOUD) {
@@ -217,7 +217,7 @@ export class MudPiece implements StagePiece {
 
   /** the last light through a hole he dug, once the sea is over it: behind him, so he crosses it as a shape */
   private drawLight(ctx: CanvasRenderingContext2D, host: PieceHost): void {
-    const v = host.view, x0 = v.x, x1 = v.x + v.w / v.zoom, y1 = v.y + v.h / v.zoom;
+    const v = host.view, x0 = v.x, x1 = v.x + v.w, y1 = v.y + v.h;
     for (const m of this.now) {
       const r = m.row, x = (r.x0 + r.x1) / 2, side = r.light === 'left' ? -1 : 1;
       if (!r.light || m.left > 0 || x + HOLE_LIGHT.x1 < x0 || x - HOLE_LIGHT.x1 > x1 || r.floor < v.y || r.top - 400 > y1) continue;
