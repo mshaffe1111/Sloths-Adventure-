@@ -5,7 +5,7 @@
  *   6-75 'neighbours'  one new neighbour at a time over CLEAR water (a miss is a swim): a manatee who never sinks (stand still on her: the yawn),
  *                      turtles that hold him and go under, a calf that swims there and back, a heron that lifts him to a high ledge, caimans asleep, one yawning at each end; then the
  *                      same four over GRAY, one that drifts among them
- *   6-76 'herd'        a ride on one manatee; a low arch, learned over clear; then the herd over gray: three hops, an arch while two go by, a drop, the calf, and the bank;
+ *   6-76 'herd'        a ride on one manatee; a low arch, learned over clear; then the herd over gray: three hops, an arch while two go by, a drop, the calf, and a great breath up to a high bank;
  *                      five yawns, left to right, and the calf's, late
  */
 import type { DirectLayout, Floor, Setting } from './lay.ts';
@@ -24,10 +24,13 @@ export const HERD_WORDS = {
   yawned: "Don't. Don't you start. ...*yawn*",
   ride: 'She knows the way. Hold on!',
   arch: 'Low arch! Jump up and hang.',
+  breath: 'She breathes in... now! Hold on up!',
   run: 'Is that... are they RUNNING?',
   over: 'They came to see you off.',
 } as const;
 const LAND = 770, TOP = LAND + 14, BED = TOP + 260;
+/** the herd's far bank: no jump reaches it */
+const HIGH = TOP - 190;
 const ground = (x0: number, x1: number, y = LAND): Floor => ({ x0, x1, y });
 
 /** a row of neighbours from a bank's lip at x, `g` px between each and the next (a yawning end counts as water): what a level writes, by a loop */
@@ -42,13 +45,15 @@ function along(x: number, g: number, list: ReadonlyArray<Omit<NeighbourRow, 'x' 
   }
   return { rows, x1: at + g };
 }
+const easy = (s: Setting) => s === 'easy';
 export const neighboursRow = (setting: Setting) => {
   const g = setting === 'easy' ? 62 : 76, HIGH = WHO.heron.high!;
   const a = along(760, g, [{ who: 'manatee' }, { who: 'turtle', hold: 3 }, { who: 'turtle', hold: 2.6 }]);
-  const b0 = a.x1 + 460, b = along(b0, g, [{ who: 'turtle' }, { who: 'calf', by: 90 }, { who: 'heron', face: 'left' }]), step = b.x1 + 50, ledge = step + 360;
+  // (room for the heron's own body between its head and the bank)
+  const room = easy(setting) ? 108 : 120, b0 = a.x1 + 460, b = along(b0, g, [{ who: 'turtle' }, { who: 'calf', by: 90 }, { who: 'heron', face: 'left' }]), step = b.x1 + room - g + 20, bx = b.x1 + room - g, ledge = step + 360;
   const c0 = ledge + 480, c = along(c0, setting === 'easy' ? 58 : 70, [{ who: 'caiman', face: 'left', yawns: 'near' }, { who: 'caiman', face: 'left' }, { who: 'caiman', yawns: 'on' }]);
   const d0 = c.x1 + 480, d = along(d0, setting === 'easy' ? 58 : 70, [{ who: 'turtle', hold: 3 }, { who: 'caiman', face: 'left', yawns: 'near' }, { who: 'manatee', id: 'mum' }, { who: 'heron', face: 'left' }]);
-  return { g, a, b0, b, step, ledge, c0, c, d0, d, end: d.x1, high: TOP - HIGH + 14, width: d.x1 + 1300 };
+  return { g, a, b0, b, bx, step, ledge, c0, c, d0, d, end: d.x1 + room - (setting === 'easy' ? 58 : 70), high: TOP - HIGH + 14, width: d.x1 + 1350 };
 };
 export function neighboursToyLayout(setting: Setting): DirectLayout {
   const T = neighboursRow(setting), clear = (x0: number, x1: number): OpenWaterRow => ({ kind: 'clear', x0, x1, y: TOP, bed: BED });
@@ -61,8 +66,8 @@ export function neighboursToyLayout(setting: Setting): DirectLayout {
         says: [{ x: 520, text: HERD_WORDS.first, teach: true, passX: T.a.rows[0].x + 20 }, { x: 600, text: HERD_WORDS.yawned, story: 'Dot', on: YAWNED, passX: T.a.x1 + 200 }, { x: T.a.rows[0].x, text: HERD_WORDS.turtle, teach: true, passX: T.a.x1 }],
       },
       {
-        name: 'B the heron', x0: T.b0, x1: T.c0, floors: [ground(T.b0, T.b0), ground(T.b0, T.b.x1, BED), ground(T.b.x1, T.step), ground(T.step, T.ledge, T.high), ground(T.ledge, T.c0)].filter((f) => f.x1 > f.x0), flags: [{ x: T.b0 - 200, floor: LAND }],
-        water: [clear(T.b0, T.b.x1)], neighbours: T.b.rows,
+        name: 'B the heron', x0: T.b0, x1: T.c0, floors: [ground(T.b0, T.b0), ground(T.b0, T.bx, BED), ground(T.bx, T.step), ground(T.step, T.ledge, T.high), ground(T.ledge, T.c0)].filter((f) => f.x1 > f.x0), flags: [{ x: T.b0 - 200, floor: LAND }],
+        water: [clear(T.b0, T.bx)], neighbours: T.b.rows,
         says: [{ x: T.b0 - 230, text: HERD_WORDS.heron, teach: true, passX: T.step }],
       },
       {
@@ -85,7 +90,7 @@ export const herdRow = (setting: Setting) => {
   // the arch, learned over clear water: one carries him to it, another comes for him
   const learn: HerdRow = { x: l0, lines: [{ backs: ['manatee'], by: 330 }, { backs: ['manatee', 'turtle'], by: 240, pass: 1 }] }, lp = herdPlan(learn, easy);
   const h0 = lp.x1 + 520;
-  const herd: HerdRow = { x: h0, lines: [{ backs: ['manatee', 'manatee', 'turtle', 'manatee'], by: 260 }, { backs: ['manatee', 'calf', 'turtle'], by: 300 }], goodbye: ['manatee', 'turtle', 'manatee', 'turtle', 'manatee', 'calf'] };
+  const herd: HerdRow = { x: h0, lines: [{ backs: ['manatee', 'manatee', 'turtle', 'manatee'], by: 260 }, { backs: ['manatee', 'calf', 'manatee'], by: 300 }], breath: 260, goodbye: ['manatee', 'turtle', 'manatee', 'turtle', 'manatee', 'calf'] };
   const plan = herdPlan(herd, easy);
   return { a0, a1, ride, l0, learn, lp, h0, herd, plan, width: plan.x1 + 1100 };
 };
@@ -105,9 +110,9 @@ export function herdToyLayout(setting: Setting): DirectLayout {
         says: [{ x: T.l0 - 160, text: HERD_WORDS.arch, teach: true, passX: T.lp.arches[0].x1 }],
       },
       {
-        name: 'C the herd', x0: T.h0 - 260, x1: T.width, floors: [ground(T.plan.x1, T.width)], flags: [{ x: T.h0 - 220, floor: LAND }],
+        name: 'C the herd', x0: T.h0 - 260, x1: T.width, floors: [ground(T.plan.x1, T.plan.x1 + 420, HIGH), ground(T.plan.x1 + 420, T.width)], flags: [{ x: T.h0 - 220, floor: LAND }],
         water: [{ kind: 'gray', x0: T.h0, x1: T.plan.x1, y: TOP, bed: BED }], herds: [T.herd],
-        says: [{ x: T.h0 - 200, text: HERD_WORDS.run, teach: true, warn: true, passX: T.h0 + 200 }, { x: T.h0, text: HERD_WORDS.over, story: 'Dot', on: HERD_OVER }],
+        says: [{ x: T.h0 - 200, text: HERD_WORDS.run, teach: true, warn: true, passX: T.h0 + 200 }, { x: T.plan.arches[0].x1, text: HERD_WORDS.breath, teach: true, passX: T.plan.x1 }, { x: T.h0, text: HERD_WORDS.over, story: 'Dot', on: HERD_OVER }],
       },
     ],
   };

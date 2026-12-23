@@ -37,20 +37,22 @@ const out = await page.evaluate(async (src) => {
     g.fillStyle = 'rgba(255,255,255,0.16)'; for (const [x, y, r] of [[128, 92, 7], [182, 108, 9], [222, 86, 6], [88, 116, 6]]) { g.beginPath(); g.ellipse(x, y, r * 1.5, r, 0, 0, TAU); g.fill(); }
     g.restore();
     body(); g.strokeStyle = INK; g.lineWidth = 3.2; g.stroke();
-    // the moss on her back: where he stands
-    const moss = () => {
-      g.beginPath(); g.moveTo(84, 54);
-      const n = 15; for (let i = 0; i <= n; i++) { const x = 88 + (i / n) * 162, y = (i % 2 ? 35 : 39) + (i === 0 || i === n ? 5 : 0); g.quadraticCurveTo(x - 6, y - 3, x, y); }
-      g.quadraticCurveTo(258, 48, 250, 54); g.quadraticCurveTo(240, 64, 228, 54); g.quadraticCurveTo(212, 68, 196, 53); g.quadraticCurveTo(176, 63, 160, 53); g.quadraticCurveTo(140, 68, 124, 53); g.quadraticCurveTo(104, 64, 84, 54); g.closePath();
+    // the moss on her back, thin, in patches, following it: where he stands
+    const moss = (x0, x1, d) => {
+      const y = (x) => 40 + Math.pow((x - 170) / 88, 4) * 5, n = Math.round((x1 - x0) / 9);
+      g.beginPath(); g.moveTo(x0, y(x0) + 5);
+      for (let i = 0; i <= n; i++) { const x = x0 + ((x1 - x0) * i) / n; g.quadraticCurveTo(x - 4, y(x) - 4 - (i % 3), x, y(x) - (i % 2 ? 3 : 0.5)); }
+      for (let i = n; i >= 0; i--) { const x = x0 + ((x1 - x0) * i) / n, e = Math.sin((i / n) * Math.PI); g.quadraticCurveTo(x + 5, y(x) + 3 + e * (d + (i % 2 ? 7 : 1)), x, y(x) + 3 + e * d); }
+      g.closePath(); g.fillStyle = '#5c7440'; g.fill(); g.strokeStyle = 'rgba(42,38,32,0.85)'; g.lineWidth = 2; g.stroke();
+      g.strokeStyle = '#8ba35c'; g.lineWidth = 2.6; g.beginPath(); for (let i = 1; i < n; i++) { const x = x0 + ((x1 - x0) * i) / n; if (i % 3 === 0) continue; g.moveTo(x - 3, y(x) + 0.5); g.lineTo(x + 3, y(x) - 0.5); } g.stroke();
     };
-    moss(); g.fillStyle = '#6f9a45'; g.fill(); g.strokeStyle = INK; g.lineWidth = 2.6; g.stroke();
-    g.save(); moss(); g.clip(); g.fillStyle = '#93bb58'; g.fillRect(80, 30, 180, 13); g.fillStyle = 'rgba(40,66,28,0.35)'; for (let i = 0; i < 9; i++) { g.beginPath(); g.ellipse(98 + i * 18, 55, 7, 4, 0, 0, TAU); g.fill(); } g.restore();
+    moss(86, 168, 10); moss(158, 226, 15); moss(220, 252, 5);
     // the flipper
     g.beginPath(); g.moveTo(214, 118); g.bezierCurveTo(228, 132, 236, 150, 226, 166); g.bezierCurveTo(212, 172, 198, 152, 194, 128); g.closePath(); g.fillStyle = dark; g.fill(); g.lineWidth = 2.8; g.stroke();
     // the head
     const hs = baby ? 1.28 : 1, hx = baby ? 276 : 280, hy = baby ? 56 : 60;
     g.save(); g.translate(hx, hy); g.scale(hs, hs);
-    const wide = face === 'wide' ? 1 : face === 'half' ? 0.5 : 0, up = -10 * wide;
+    const wide = face === 'wide' ? 1 : face === 'half' ? 0.5 : 0, up = face === 'out' ? -14 : -10 * wide, puff = face === 'in' ? 1 : 0;
     const head = () => { g.beginPath(); g.moveTo(-30, 18); g.bezierCurveTo(-34, -18, -14, -36 + up, 8, -34 + up); g.bezierCurveTo(26, -32 + up, 34, -18 + up, 42, -6 + up); g.bezierCurveTo(50, 8 + up, 46, 20 + up * 0.4, 34, 24); g.bezierCurveTo(14, 34 + 14 * wide, -16, 38, -30, 18); g.closePath(); };
     head(); g.fillStyle = skin; g.fill();
     g.save(); head(); g.clip(); const hg = g.createLinearGradient(0, -36, 0, 36); hg.addColorStop(0, 'rgba(255,255,255,0.28)'); hg.addColorStop(0.45, 'rgba(255,255,255,0)'); hg.addColorStop(1, 'rgba(30,40,46,0.35)'); g.fillStyle = hg; g.fillRect(-60, -60, 130, 120); g.restore();
@@ -64,11 +66,14 @@ const out = await page.evaluate(async (src) => {
       g.beginPath(); g.ellipse(33, -12 - 9 * wide, 14, 8, 0.3, 0, TAU); g.fillStyle = pale; g.fill(); g.lineWidth = 2.6 / hs; g.stroke();
     } else {
       const drop = face === 'chew' ? 3 : 0;
+      // (a deep breath in: her cheeks fill)
+      if (puff) { g.beginPath(); g.ellipse(16, 13, 21, 18, 0.1, 0, TAU); g.fillStyle = pale; g.fill(); g.lineWidth = 2.8 / hs; g.stroke(); }
       g.beginPath(); g.ellipse(27, 15 + drop, 15, 9, 0.1, 0, TAU); g.fillStyle = dark; g.fill(); g.lineWidth = 2.4 / hs; g.stroke();
       g.beginPath(); g.ellipse(31, 5, 18, 13, 0.16, 0, TAU); g.fillStyle = pale; g.fill(); g.lineWidth = 2.8 / hs; g.stroke();
       g.beginPath(); g.moveTo(14, 13); g.quadraticCurveTo(8, 15, 5, 9); g.stroke();
     }
     g.fillStyle = INK; for (const [x, y] of [[41, -3], [34, -5]]) { g.beginPath(); g.ellipse(x, y + up * 1.1, 2.4, 1.6, 0.4, 0, TAU); g.fill(); }
+    if (face === 'out') { g.beginPath(); g.ellipse(45, 2, 4.4, 6, -0.3, 0, TAU); g.fillStyle = '#5a2b33'; g.fill(); g.lineWidth = 2.2; g.stroke(); }
     if (!wide) { g.fillStyle = 'rgba(42,38,32,0.7)'; for (const [x, y] of [[24, 8], [30, 11], [37, 10], [28, 4]]) { g.beginPath(); g.arc(x, y, 1.1, 0, TAU); g.fill(); } }
     // the eye: small, and kind
     const ex = 6, ey = -9 + up * 0.7, er = baby ? 5.6 : 4.4;
@@ -121,10 +126,10 @@ const out = await page.evaluate(async (src) => {
   };
   const F = {};
   const add = (name, w, h, ax, ay, paint, what) => { F[name] = { w, h, ax, ay, paint, what }; };
-  const faces = { calm: 'awake, kind', blink: 'eyes shut (a blink, asleep, going under)', half: 'the yawn beginning', wide: 'the yawn, wide', chew: 'chewing' };
+  const faces = { calm: 'awake, kind', blink: 'eyes shut (a blink, asleep, going under)', half: 'the yawn beginning', wide: 'the yawn, wide', chew: 'chewing', in: 'a deep slow breath in, her cheeks full', out: 'the great breath out, her lips a round o' };
   for (const [f, what] of Object.entries(faces)) add(`manatee-${f}`, 336, 176, 168, 40, (g) => cow(g, f, false), what);
   const CS = 0.64;
-  for (const [f, what] of Object.entries(faces)) if (f !== 'chew') add(`calf-${f}`, Math.ceil(344 * CS), Math.ceil(176 * CS), 168 * CS, 40 * CS, (g) => { g.scale(CS, CS); cow(g, f, true); }, what);
+  for (const [f, what] of Object.entries(faces)) if (!['chew', 'in', 'out'].includes(f)) add(`calf-${f}`, Math.ceil(344 * CS), Math.ceil(176 * CS), 168 * CS, 40 * CS, (g) => { g.scale(CS, CS); cow(g, f, true); }, what);
   add('turtle-calm', 160, 110, 80, 10, turtle(false), 'asleep in the sun, its shell flat enough to stand on');
   add('turtle-wide', 181, 149, 72, 31, turtle(true), 'the yawn, wide');
   add('caiman-calm', 258, 94, 120, 44, caiman(0), 'asleep, its mouth shut: all of it is a floor');
@@ -133,6 +138,35 @@ const out = await page.evaluate(async (src) => {
   add('heron-body', 104, 200, 14, 14, heronBody, 'its body and legs, no neck: (ax, ay) is where the neck begins');
   add('heron-calm', 86, 40, 42, 8, heronHead(false), 'its head and bill, seen from the side, looking left; the crown is the floor');
   add('heron-wide', 86, 46, 42, 8, heronHead(true), 'its yawn');
+  // the water round them (NOT rings: rings on this water mean somebody is coming up)
+  const dash = (g, pts, w) => { for (const [c, l] of [['rgba(35,43,46,0.55)', w + 2], ['#eef5f2', w]]) { g.strokeStyle = c; g.lineWidth = l; g.lineCap = 'round'; g.beginPath(); for (const [x0, y0, cx, cy, x1, y1] of pts) { g.moveTo(x0, y0); g.quadraticCurveTo(cx, cy, x1, y1); } g.stroke(); } };
+  add('lap', 46, 12, 23, 5, (g) => dash(g, [[5, 4, 16, 9, 28, 7], [34, 6, 38, 6, 41, 4]], 2.2), 'the water lapping where a body meets it: short flat dashes, never a ring');
+  add('wake', 54, 14, 27, 6, (g) => dash(g, [[48, 3, 30, 4, 5, 10], [44, 9, 34, 9, 24, 11]], 2.4), 'behind one that swims: two long dashes, drifting back');
+  add('bubble', 14, 14, 7, 7, (g) => { g.beginPath(); g.arc(7, 7, 5.4, 0, TAU); g.fillStyle = 'rgba(243,248,246,0.92)'; g.fill(); g.strokeStyle = INK; g.lineWidth = 1.6; g.stroke(); g.fillStyle = '#fff'; g.beginPath(); g.arc(5.2, 5, 1.7, 0, TAU); g.fill(); }, 'a bubble at its nose, before it goes under');
+  add('puff', 30, 26, 15, 13, (g) => { g.lineCap = 'round'; for (const [c, l] of [['rgba(35,43,46,0.45)', 5], ['#f1f6f3', 2.8]]) { g.strokeStyle = c; g.lineWidth = l; g.beginPath(); g.moveTo(9, 23); g.quadraticCurveTo(5, 12, 13, 5); g.moveTo(20, 21); g.quadraticCurveTo(17, 13, 23, 8); g.stroke(); } }, 'her breath: two short curls of air going up');
+  add('arch', 420, 250, 210, 30, (g) => {
+    const X = 210, path = (pts) => { g.beginPath(); pts.forEach((p, i) => (i ? g.bezierCurveTo(...p) : g.moveTo(...p))); };
+    const limb = (pts, w, bark, dark, lit = 0.6) => { g.lineCap = 'round'; path(pts); g.strokeStyle = INK; g.lineWidth = w + 5; g.stroke(); g.strokeStyle = dark; g.lineWidth = w; g.stroke(); g.save(); g.translate(-w * 0.12, -w * 0.14); path(pts); g.strokeStyle = bark; g.lineWidth = w * lit; g.stroke(); g.restore(); };
+    // a mangrove's prop roots: one body bending over, others springing off it at their own heights, down into the water
+    const back = ['#76694f', '#55493a'], front = ['#a99a7b', '#77694f'];
+    for (const d of [-1, 1]) {
+      const m = d > 0 ? 6 : 0;
+      limb([[X + d * 104, 34], [X + d * 118, 84, X + d * 96, 150, X + d * (108 + m), 256]], 7, ...back);
+      limb([[X + d * 150, 60], [X + d * 196, 74, X + d * 204, 150, X + d * 200, 256]], 8, ...back);
+      limb([[X + d * 130, 40], [X + d * 140, 110, X + d * 128, 170, X + d * (136 - m), 256]], 9, ...front);
+    }
+    // (the body itself: up out of the water on the left, over, and down on the right, thinner)
+    limb([[X - 172, 256], [X - 176, 150, X - 172, 62, X - 132, 38]], 15, ...front);
+    limb([[X + 166, 256], [X + 176, 160, X + 168, 66, X + 130, 38]], 12, ...front);
+    limb([[X - 140, 42], [X - 104, 18, X - 50, 34, X, 36], [X + 48, 34, X + 96, 20, X + 138, 42]], 20, '#c9bc9c', '#8b7d62');
+    // worn pale by claws where his hands go, a few long scratches, no two alike
+    g.save(); g.translate(0, 2); path([[X - 118, 31], [X - 80, 25, X - 44, 34, X, 36], [X + 44, 34, X + 80, 26, X + 116, 31]]); g.strokeStyle = '#e6dcc2'; g.lineWidth = 7; g.stroke(); g.restore();
+    g.lineCap = 'round'; g.strokeStyle = 'rgba(110,94,68,0.8)'; g.lineWidth = 1.8; for (const [x, n, y] of [[-104, 3, 30], [-62, 4, 29], [-18, 3, 34], [30, 4, 35], [78, 3, 29]]) for (let k = 0; k < n; k++) { g.beginPath(); g.moveTo(X + x + k * 6, y - 4); g.quadraticCurveTo(X + x + k * 6 - 1, y + 2, X + x + k * 6 - 4, y + 9 - (k % 2) * 3); g.stroke(); }
+    // moss over the bend, a strand or two hanging
+    g.fillStyle = '#5c7440'; g.strokeStyle = 'rgba(42,38,32,0.8)'; g.lineWidth = 1.8;
+    for (const [x, y, w] of [[-148, 34, 30], [-96, 20, 24], [96, 21, 20], [142, 36, 26]]) { g.beginPath(); g.moveTo(X + x - w, y + 8); g.quadraticCurveTo(X + x - w * 0.5, y - 9, X + x, y - 7); g.quadraticCurveTo(X + x + w * 0.6, y - 9, X + x + w, y + 7); g.quadraticCurveTo(X + x + w * 0.5, y + 3, X + x + w * 0.2, y + 9); g.quadraticCurveTo(X + x - w * 0.3, y + 3, X + x - w, y + 8); g.closePath(); g.fill(); g.stroke(); }
+    g.strokeStyle = '#6f8a4c'; g.lineWidth = 2.6; for (const [x, y, l] of [[-154, 44, 34], [-146, 46, 22], [150, 46, 30], [158, 50, 18]]) { g.beginPath(); g.moveTo(X + x, y); g.quadraticCurveTo(X + x + 4, y + l * 0.5, X + x - 1, y + l); g.stroke(); }
+  }, 'a pale claw-worn mangrove root bending over the water on its prop roots: his hands go on its underside');
   // packed in rows
   const W = 2048, P = 4, pos = {}; let x = 0, y = 0, row = 0;
   for (const [n, f] of Object.entries(F).sort((a, b) => b[1].h - a[1].h)) { const w = Math.ceil(f.w * D), h = Math.ceil(f.h * D); if (x + w > W) { x = 0; y += row + P; row = 0; } pos[n] = { x, y, w, h }; x += w + P; row = Math.max(row, h); }

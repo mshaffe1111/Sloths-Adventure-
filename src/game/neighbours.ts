@@ -10,6 +10,8 @@
  * THE HERD: a line of big backs that sets off when he steps on the first. The gap to the next one never changes, because they all stroll together,
  * and two are always up ahead of him: the next is always already there. A line ends under an arch he hangs from (as long as he likes: some go by
  * under him, then one stops there and waits) or at the far bank. The last back of a line only starts to count once she has brought him there.
+ * THE GREAT BREATH: a manatee who has one breathes slowly IN while he stands on her, about a second, then OUT: it lifts him off her back, and his open
+ * leaf up over her, to a bank no jump reaches. She breathes again while he is there, and she never sinks.
  * THE YAWN is for joy: pieces/neighboursPiece.ts.
  * A level lays rows (direct/lay.ts Beat.neighbours, Beat.herds). The rules and the times here; the piece in pieces/neighboursPiece.ts, its pictures in
  * neighboursArt.ts. No stage id, world number or x of its own.
@@ -42,6 +44,8 @@ export const RIDE_ON = { after: 0.35, speed: 90, least: 40, most: 150, acc: 130,
 export const HERON = { after: 0.4, lift: 1.15, left: 0.8, lower: 0.95 } as const;
 /** the caiman's yawn (s): its eyes squeeze shut first, then slowly wide; it stays wide while he is near, and shuts */
 export const GAPE = { tell: 1, easyTell: 1.5, open: 0.9, shut: 0.7, no: 0.3, near: 250 } as const;
+/** the great breath (s): after he is on her, in, out, and still again; how fast it lifts him off her back (px/s); its column, from behind the middle of her back to past her nose (px) */
+export const BREATH = { after: 0.5, in: 1, easyIn: 1.4, out: 2.3, easyOut: 2.7, rest: 1.1, toss: 470, back: 46, front: 150, least: 160, most: 320, spare: 64 } as const;
 /** he is this near (px across) and a neighbour is awake; this far off it is as he first met it */
 export const NEAR = 640, GONE = 1200;
 
@@ -82,6 +86,8 @@ export interface NeighbourRow {
   speed?: number;
   /** the heron: how far over the water its head goes (px) */
   high?: number;
+  /** a manatee: her great breath lifts an open leaf this far over the water (px) */
+  breath?: number;
   /** a caiman: it yawns as he comes near, or once he is on its back */
   yawns?: 'near' | 'on';
   /** its name, for a piece that calls it (NeighboursPiece.call) */
@@ -104,13 +110,15 @@ export interface HerdRow {
   gap?: number;
   /** s each holds him (Normal; Easy 1.4 times) */
   hold?: number;
+  /** the last back, a manatee, waits with him and has the great breath: this far over the water (px). Then the far bank may be high */
+  breath?: number;
   /** who comes up to look once he is over, left to right, to yawn; a calf is always late */
   goodbye?: readonly Who[];
   id?: string;
 }
 /** the rows as laid: each with the ids of the floors that are its backs (direct/lay.ts) */
 export interface LaidNeighbour { row: NeighbourRow; y: number; back: number; head?: number }
-export interface LaidHerd { row: HerdRow; y: number; plan: HerdPlan; backs: number[][]; passers: number[][] }
+export interface LaidHerd { row: HerdRow; y: number; plan: HerdPlan; backs: number[][]; passers: number[][]; arches: number[] }
 export interface Neighbours { rows: LaidNeighbour[]; herds: LaidHerd[] }
 
 const smooth = (u: number) => { const k = Math.max(0, Math.min(1, u)); return k * k * (3 - 2 * k); };
@@ -248,6 +256,11 @@ export function neighbourFaults(rows: readonly NeighbourRow[], herds: readonly H
       if (!r.ride && away > DRIFT.away + 1e-6) bad.push(`${name}: there and back is ${s1(away)}: over ${DRIFT.away} he waits too long. Nearer, or 'ride'`);
       if (!r.ride && r.hold !== undefined) bad.push(`${name}: one that drifts by itself does not sink too: one thing at a time`);
     }
+    if (r.breath !== undefined) {
+      if (r.who !== 'manatee') bad.push(`${name}: only a manatee has the great breath`);
+      else bad.push(...breathFaults(name, r.breath, w.y, r.x + k.w / 2 + Math.max(0, far), dry));
+      if (r.hold !== undefined) bad.push(`${name}: one with the great breath does not sink`);
+    }
     // somewhere to come from, within a hop (a swimmer climbs onto anybody)
     if (w.kind === 'gray') {
       const from = (x: number, d: 1 | -1) => {
@@ -258,7 +271,7 @@ export function neighbourFaults(rows: readonly NeighbourRow[], herds: readonly H
       };
       const l = from(e.gapeL ? e.back[0] : e.a, -1), rr = from((e.gapeR ? e.back[1] : e.b) + (r.to !== undefined ? Math.max(0, far) : 0), 1);
       if (l > hop) bad.push(`${name}: the nearest thing before it is ${l === Infinity ? 'nowhere' : `${Math.round(l)} px off`}, over one hop on ${on} (${hop})${e.gapeL ? ', its yawning end no floor' : ''}`);
-      if (rr > hop && r.who !== 'heron') bad.push(`${name}: the nearest thing after it is ${rr === Infinity ? 'nowhere' : `${Math.round(rr)} px off`}, over one hop on ${on} (${hop})${e.gapeR ? ', its yawning end no floor' : ''}`);
+      if (rr > hop && r.who !== 'heron' && r.breath === undefined) bad.push(`${name}: the nearest thing after it is ${rr === Infinity ? 'nowhere' : `${Math.round(rr)} px off`}, over one hop on ${on} (${hop})${e.gapeR ? ', its yawning end no floor' : ''}`);
     }
     if (r.who === 'heron') {
       const top = w.y - highOf(r);
@@ -285,9 +298,13 @@ export function neighbourFaults(rows: readonly NeighbourRow[], herds: readonly H
     });
     const w = lies(name, h.x + 13, plan.x1 - 13);
     if (!w) { bad.push(`${name}: on ${on} its far bank's lip is at x ${Math.round(plan.x1)} (herdPlan)`); return; }
-    const lip = (x: number, side: 1 | -1) => dry.some((p) => Math.abs((side < 0 ? p.x + p.width : p.x) - x) <= 14 && p.y <= w.y && p.y > w.y - 80);
+    if (h.breath !== undefined) {
+      if (h.lines[h.lines.length - 1].backs.slice(-1)[0] !== 'manatee') bad.push(`${name}: its last back has the great breath, and only a manatee has`);
+      bad.push(...breathFaults(name, h.breath, w.y, plan.x1 - plan.gap, dry));
+    }
+    const lip = (x: number, side: 1 | -1, most = 80) => dry.some((p) => Math.abs((side < 0 ? p.x + p.width : p.x) - x) <= 14 && p.y <= w.y && p.y > w.y - most);
     if (!lip(h.x, -1)) bad.push(`${name}: no bank ends at x ${h.x}, where he leaves it`);
-    if (!lip(plan.x1, 1)) bad.push(`${name}: on ${on} its last back stops ${plan.gap} px short of x ${Math.round(plan.x1)}, and no low bank begins there (herdPlan gives the x)`);
+    if (!lip(plan.x1, 1, h.breath)) bad.push(`${name}: on ${on} its last back stops ${plan.gap} px short of x ${Math.round(plan.x1)}, and no low bank begins there (herdPlan gives the x)`);
     for (const a of plan.arches) {
       const top = w.y - ARCH_UP, hit = platforms.find((p) => !p.broken && p.x < a.x1 + 30 && p.x + p.width > a.x0 - 30 && p.y < w.y - 2 && p.y + p.height > top - 40);
       if (hit) bad.push(`${name}: a floor at x ${Math.round(hit.x)} is in the way of its arch at x ${Math.round(a.mid)}`);
@@ -297,6 +314,21 @@ export function neighbourFaults(rows: readonly NeighbourRow[], herds: readonly H
   });
   return bad;
 }
+/** the great breath: how high it may go, and a bank it lifts him to: near, and low enough under the top of it to come in over */
+function breathFaults(name: string, high: number, y: number, edge: number, dry: readonly Platform[]): string[] {
+  if (!(high >= BREATH.least && high <= BREATH.most)) return [`${name}: its breath goes ${high} px over the water: ${BREATH.least} to ${BREATH.most}`];
+  return dry.some((p) => p.x > edge - 4 && p.x < edge + BREATH.front + 40 && p.y >= y - high + BREATH.spare && p.y < y) ? [] : [`${name}: its breath goes ${high} px over the water and no bank within ${BREATH.front + 40} px is ${BREATH.spare} px or more under the top of it`];
+}
+export type BreathPhase = 'still' | 'in' | 'out';
+/** `t` s after he stepped on her (NaN: he has not): what she does, and how far through (0..1). Round and round while he is there */
+export function breathAt(t: number, easy: boolean): { phase: BreathPhase; u: number } {
+  const i = easy ? BREATH.easyIn : BREATH.in, o = easy ? BREATH.easyOut : BREATH.out;
+  if (!(t >= BREATH.after)) return { phase: 'still', u: 0 };
+  const c = (t - BREATH.after) % (i + o + BREATH.rest);
+  return c < i ? { phase: 'in', u: c / i } : c < i + o ? { phase: 'out', u: (c - i) / o } : { phase: 'still', u: (c - i - o) / BREATH.rest };
+}
+/** is (x, y) in her breath's column: over the front of her back and past her nose */
+export const inBreath = (b: Back, high: number, x: number, y: number): boolean => { const d = (x - b.x) * b.face; return d > -BREATH.back && d < b.w / 2 + BREATH.front && y < b.y && y > b.y - high; };
 /** his hands reach the arch from a back with this to spare (px): the test's */
 export const archSpare = (jumpRise: number): number => jumpRise - (ROPE_RISE - HAND_REACH);
 
@@ -315,9 +347,14 @@ export function neighbourView<S extends { neighbours?: Neighbours; platforms: Pl
   for (const l of n.rows) {
     const r = l.row, k = WHO[r.who], far = r.to === undefined ? 0 : r.to - r.x, f = faceOf(r), head = k.head && !r.yawns ? k.head : 0, y = l.y - upOf(r);
     add(r.x - k.w / 2 + Math.min(0, far) - (f < 0 ? head : 0), r.x + k.w / 2 + Math.max(0, far) + (f > 0 ? head : 0), y);
-    if (r.who === 'heron') for (let up = upOf(r) + 60; up < highOf(r) + 30; up += 60) add(r.x - k.w / 2, r.x + k.w / 2, l.y - Math.min(up, highOf(r)));
+    const high = r.who === 'heron' ? highOf(r) : r.breath !== undefined ? r.breath - BREATH.spare : 0, at = r.x + Math.max(0, far);
+    for (let up = upOf(r) + 60; up < high + 30; up += 60) add(at - k.w / 2, at + k.w / 2, l.y - Math.min(up, high));
   }
-  for (const h of n.herds) add(h.plan.lines[0].at[0] - WHO[h.plan.lines[0].who[0]].w / 2, h.plan.x1 - h.plan.gap, h.y - WHO.calf.up);
+  for (const h of n.herds) {
+    const end = h.plan.x1 - h.plan.gap;
+    add(h.plan.lines[0].at[0] - WHO[h.plan.lines[0].who[0]].w / 2, end, h.y - WHO.calf.up);
+    if (h.row.breath !== undefined) for (let up = WHO.calf.up + 60; up < h.row.breath - BREATH.spare + 30; up += 60) add(end - WHO.manatee.w, end, h.y - Math.min(up, h.row.breath - BREATH.spare));
+  }
   // (a herd's arches lie over that floor: no way of their own)
   return { ...stage, platforms: [...stage.platforms.filter((p) => !ids.has(p.id)), ...out], ...(stage.ropes ? { ropes: stage.ropes.filter((r) => !r.held) } : {}) };
 }
@@ -349,9 +386,10 @@ export function layNeighbours(beats: readonly Rows[], o: { water: readonly OpenW
     herds: herds.map((h) => {
       const plan = herdPlan(h, o.easy), y = topAt(h.x + 1);
       // (its ground is the backs' tops: a hop off one that tops out short of it is caught on the way down, engine.ts updateRope)
+      const first = o.ropes.length + 1;
       for (const a of plan.arches) o.ropes.push({ id: o.ropes.length + 1, x0: a.x0, x1: a.x1, y: y - ARCH_UP, g0: y - WHO.manatee.up, g1: y - WHO.manatee.up, required: true, look: 'root', speed: ROOT_SPEED, held: true });
       return {
-        row: h, y, plan,
+        row: h, y, plan, arches: plan.arches.map((_, i) => first + i),
         backs: plan.lines.map((l, k) => l.who.map((w, i) => back(l.at[i] - WHO[w].w / 2, WHO[w].w, y - WHO[w].up, k === 0 && i < HERD.ahead))),
         passers: plan.lines.map((l) => Array.from({ length: l.pass }, () => back(l.at[0] - WHO.manatee.w / 2, WHO.manatee.w, y - WHO.manatee.up, false))),
       };

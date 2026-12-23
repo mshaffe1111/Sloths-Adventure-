@@ -6,9 +6,8 @@
  * trails a wake, it shivers and blows bubbles before it goes under, and it goes under nose first.
  */
 import { trackAtlas } from './atlasLoader.ts';
-import { drawAfter } from './ringsArt.ts';
 import { NEIGHBOUR_FRAMES, type NeighbourFrame } from './neighboursAtlasData.ts';
-import { YAWN, type Back, type Who } from './neighbours.ts';
+import { BREATH, YAWN, type Back, type BreathPhase, type Who } from './neighbours.ts';
 
 export const NEIGHBOURS_URL = new URL('../assets/w6/neighbours.webp', import.meta.url).href;
 let img: HTMLImageElement | null = null, ok = false;
@@ -38,6 +37,9 @@ export interface NeighbourLook {
   gray: boolean;
   /** only its head is up, to look */
   peek: boolean;
+  /** her great breath: in, out, and how far through (0..1) */
+  air: BreathPhase;
+  airU: number;
 }
 
 /**
@@ -67,8 +69,32 @@ export function drawNeighbour(ctx: CanvasRenderingContext2D, b: Back, L: Neighbo
     return;
   }
   if (b.who === 'turtle') { put(ctx, yawn ? 'turtle-wide' : 'turtle-calm', x, y, b.face, cut, 1, sy); return; }
+  if (L.air !== 'still' && b.who === 'manatee') { put(ctx, L.air === 'in' ? 'manatee-in' : 'manatee-out', x, y - (L.air === 'in' ? 5 * L.airU : 0), b.face, cut, 1, L.air === 'in' ? 1 + 0.05 * L.airU : 1); return; }
   const face = L.pose === 'chew' ? (Math.floor(t * 3.2) % 2 ? 'chew' : 'calm') : yawn === 2 ? 'wide' : yawn === 1 ? 'half' : shut(b, L, t) ? 'blink' : 'calm';
   put(ctx, b.who === 'calf' ? `calf-${face === 'chew' ? 'half' : face}` : `manatee-${face}`, x, y, b.face, cut, 1, sy);
+}
+
+/** the arch he hangs from: a heavy pale root lying between two stilts, its underside worn by claws. `y`: where his hands go, `water`: the water's top */
+export function drawArch(ctx: CanvasRenderingContext2D, x: number, y: number, water: number): void { put(ctx, 'arch', x, y, 1, water + 2); }
+/** her breath: going in, dashes run down to her nose; going out, they stream up all the way it lifts him, thinning at the top */
+export function drawBreath(ctx: CanvasRenderingContext2D, b: Back, high: number, air: BreathPhase, u: number, t: number): void {
+  if (air === 'still') return;
+  const g = ctx.globalAlpha, nose = b.x + b.face * (b.w / 2 + 46), n = air === 'in' ? 7 : 16;
+  for (let k = 0; k < n; k++) {
+    const s = (k * 0.618) % 1, q = (t * (air === 'in' ? 1.5 : 1.25) + k / n) % 1;
+    if (air === 'in') {
+      const a = -0.5 - 2.1 * s, r = 96 * (1 - q) + 14;
+      ctx.globalAlpha = g * Math.min(1, q * 3) * (0.35 + 0.5 * u);
+      put(ctx, 'puff', nose + Math.cos(a) * r, b.y - 18 + Math.sin(a) * r * 0.8, 1, NaN, 0.4 + 0.2 * s, 0.4 + 0.2 * s);
+    } else {
+      // (it opens as it goes up, over all the way it carries him)
+      const up = q * (high - 20), wide = 0.35 + 0.65 * Math.min(1, q * 2), mid = b.x + b.face * ((b.w / 2 + BREATH.front - BREATH.back) / 2), at = nose + (mid - nose) * Math.min(1, q * 2.2);
+      ctx.globalAlpha = g * Math.min(1, u * 8) * Math.min(1, (1 - u) * 5) * Math.min(1, q * 6) * (1 - q * q) * 0.8;
+      const z = 0.6 + 0.9 * q;
+      put(ctx, 'puff', at + (s - 0.5) * (b.w / 2 + BREATH.front + BREATH.back) * wide + Math.sin(t * 5 + k) * 4, b.y - 26 - up, 1, NaN, z, z);
+    }
+  }
+  ctx.globalAlpha = g;
 }
 
 const LINE = '#2a2620';
@@ -87,23 +113,28 @@ function heron(ctx: CanvasRenderingContext2D, b: Back, L: NeighbourLook, t: numb
   put(ctx, yawn ? 'heron-wide' : 'heron-calm', b.x, b.y - b.up + dip, -f as 1 | -1, cut);
 }
 
-/** over it and him: the water where the body meets it, its wake as it strolls, the bubbles at its nose before it goes under, the ring where it went */
+/** over it and him: the water lapping at the body, its wake as it swims, the bubbles at its nose before it goes under. Never a ring: on this water rings
+ *  mean that somebody is coming up (ringsUp.ts) */
 export function neighbourWaterline(ctx: CanvasRenderingContext2D, b: Back, L: NeighbourLook, t: number): void {
-  if (b.who === 'heron') return;
-  const w = b.w / 2, up = b.up > -6;
-  if (up) {
-    const slow = (t * 0.45 + b.w * 0.01) % 1;
-    drawAfter(ctx, b.x + b.face * (w + 8), b.y, slow, 62);
-    if (Math.abs(b.v) > 12) for (let k = 0; k < 2; k++) { const u = (t * 1.1 + k * 0.5) % 1; drawAfter(ctx, b.x - b.face * (w * 0.7 + 34 * u), b.y, u, 66); }
+  const w = b.w / 2, f = b.face, go = Math.abs(b.v) > 12 ? (b.v > 0 ? 1 : -1) : 0, g = ctx.globalAlpha;
+  if (b.up > -6) for (const d of [-1, 1] as const) {
+    const m = Math.sin(t * 1.3 + d + b.w);
+    ctx.globalAlpha = g * (0.62 + 0.25 * m);
+    put(ctx, 'lap', b.x + d * (w * 0.82 + 4 * m), b.y + 1, d, NaN);
+    if (go && d === -go) for (let k = 0; k < 2; k++) {
+      const u = (t * 0.9 + k * 0.5) % 1;
+      ctx.globalAlpha = g * 0.9 * Math.min(1, u * 5) * (1 - u);
+      put(ctx, 'wake', b.x - go * (w + 26 + 58 * u), b.y + 2, go as 1 | -1, NaN, 0.8 + 0.5 * u);
+    }
   }
   if (L.shiver > 0 || b.phase === 'sink') {
-    const nose = b.x + b.face * (w + (b.who === 'caiman' ? 60 : b.who === 'turtle' ? 6 : 44)), g = ctx.globalAlpha;
-    for (let k = 0; k < 5; k++) {
-      const u = (t * 1.9 + k * 0.21) % 1, r = 3 + 2.4 * ((k * 7) % 3);
-      ctx.globalAlpha = g * (1 - u) * Math.min(1, 0.5 + L.shiver);
-      ctx.fillStyle = '#f3f8f6'; ctx.strokeStyle = LINE; ctx.lineWidth = 1.4;
-      ctx.beginPath(); ctx.arc(nose + ((k * 11) % 26) - 13 + Math.sin(u * 7 + k) * 3, b.y - 2 - 17 * u, r * (0.6 + 0.5 * u), 0, 7); ctx.fill(); ctx.stroke();
+    const nose = b.x + f * (w + (b.who === 'caiman' ? 58 : b.who === 'turtle' ? 8 : b.who === 'calf' ? 34 : 52));
+    for (let k = 0; k < 6; k++) {
+      const u = (t * 1.7 + k * 0.173) % 1;
+      ctx.globalAlpha = g * Math.min(1, (1 - u) * 1.8) * Math.min(1, 0.6 + L.shiver);
+      const s = (0.62 + 0.24 * ((k * 7) % 4)) * (0.6 + 0.6 * u), x = nose + ((k * 13) % 36) - 18 + Math.sin(u * 7 + k) * 3;
+      put(ctx, 'bubble', x, b.y - 4 - 30 * u, 1, NaN, s, s);
     }
-    ctx.globalAlpha = g;
   }
+  ctx.globalAlpha = g;
 }
