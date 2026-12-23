@@ -1,0 +1,13 @@
+{"stage":"6-2","bot":"kid","setting":"normal","orient":"sideways","wall":189,"end":"shrine","g":142.2,"x":19589,"exitX":19628,"lost":[],"hits":0,"rescues":0,"taps":6,"cardTaps":5,"pageErrors":0,"consoleErrors":0,"err":"","plats":[102,102],"endText":"STAGE CLEARED! Stage 6-2 · Flat Water Normal NEW MEDALS Not a scratch! TIME 2:22 SCORE 15,150 BEST New! PETALS 65/91 FOES 0 HITS 0 Meeca's trail: A Spear Tip A "}
+  SAID 3.1s x491: DotHold down on a pale root. Roll under!
+  SAID 5.6s x802: DotFlick up. Back on top.Tap here when you've read it. I'll wait!
+  SAID 10.7s x1477: DotKeep going. All the way around the end.Skip tips
+  SAID 19.2s x2658: DotWas that ours? It didn't come down.
+  SAID 31.5s x5661: DotHe's just walking. Under us. In step with us.
+  SAID 33.8s x6293: DotHe's hungry. Knock it in.
+  SAID 48.9s x8769: DotHang still. He tucks his feet up.
+  SAID 55.3s x9430: PokeyThat was close to my good foot.
+  SAID 64s x10335: DotNot afraid of black water. Just what lives in it, with opinions.
+  SAID 92.4s x13089: DotHe ate the last one. He wants another.
+  SAID 136.9s x18468: DotHe said excuse me. Why is that worse?
+  SAID 139.4s x18918: FIND CARD closed

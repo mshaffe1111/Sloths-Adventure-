@@ -1,0 +1,16 @@
+{"stage":"6-2","bot":"child","setting":"normal","orient":"upright","wall":272,"end":"shrine","g":216.9,"x":19593,"exitX":19628,"lost":[],"hits":0,"rescues":0,"taps":8,"cardTaps":7,"pageErrors":0,"consoleErrors":0,"err":"","plats":[102,102],"endText":"STAGE CLEARED! Stage 6-2 · Flat Water Normal NEW MEDALS Combo king! A chain of 7 hits. Pokey surprised himself. TIME 3:37 SCORE 12,950 BEST New! PETALS 67/91 HI"}
+  SAID 4.3s x370: DotHold down on a pale root. Roll under!
+  SAID 8.8s x802: DotFlick up. Back on top.Tap here when you've read it. I'll wait!
+  SAID 16.1s x1422: DotKeep going. All the way around the end.Skip tips
+  SAID 25.4s x2489: DotWas that ours? It didn't come down.
+  SAID 56s x5092: DotThe water's watching. Don't give it anything to talk about.
+  SAID 58.4s x5581: Dot+1The water's watching. Don't give it anything to talk about.
+  SAID 59.1s x5771: DotHe's just walking. Under us. In step with us.
+  SAID 62.8s x6258: DotHe's hungry. Knock it in.
+  SAID 63.4s x6312: Dot+1He's hungry. Knock it in.
+  SAID 64.4s x6347: DotHe's hungry. Knock it in.
+  SAID 87.4s x8899: PokeyThat was close to my good foot.
+  SAID 104.8s x10335: DotNot afraid of black water. Just what lives in it, with opinions.
+  SAID 139.7s x13068: DotHe ate the last one. He wants another.
+  SAID 204.3s x18316: DotHe said excuse me. Why is that worse?
+  SAID 210.4s x18915: FIND CARD closed
