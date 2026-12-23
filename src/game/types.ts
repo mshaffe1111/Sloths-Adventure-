@@ -393,6 +393,9 @@ export interface Platform {
   swayOffset?: number;
   /** 'drift' platforms: a log carried across a river (see river.ts) */
   drift?: import('./river.ts').DriftInfo;
+  /** it takes him over, one way, while he stands on it (a trolley on its rail), said by the piece that moves it: the view shows the way over (cameraFollow.ts
+   *  RIDE_CAM) */
+  over?: true;
   /** 'roost_branch': World 8's painted roost branch as the bough (8-1's roost loft, batArt.ts drawRoostBough).
    *  'fungus_shelf': a bracket of the world's fungus, a set piece (World 8's fungus steps and knot perches): its look is never swapped */
   style?: 'branch' | 'log' | 'moss_stone' | 'ruin' | 'canopy_bridge' | 'fungus_shelf' | 'roost_branch';

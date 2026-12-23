@@ -47,7 +47,8 @@ const flower = (x: number, far = 600, more: Partial<Moon> = {}): Moon => ({ x, y
 const LIT = MOON5.normal.shade + MOON5.normal.over + 0.4;
 const start = (moons: Moon[]) => { dropSoft(); made.length = 0; camX = 0; const run = new W5Moon(moons, []), screen = canvas(); run.t = LIT; return { run, screen, ctx: screen.getContext() as CanvasRenderingContext2D }; };
 const view = () => ({ x0: camX, x1: camX + VW, y0: 0, y1: VH });
-/** drawn at another size with the browser's smoothing, a filter over every pixel (not one stamped plainly from its kept picture: softStamp.ts) */
+/** drawn at another size with the browser's smoothing, a filter over every pixel (not one stamped plainly from its kept picture: how far
+ *  from its own size that may be is softStamp.ts NEAR, 1.25 times at most, held by softStamp.test.ts) */
 const stretched = (cv: Cv) => cv.drew.filter((d) => !d.plain && (Math.abs(d.from[2] - d.to[2]) > 0.01 || Math.abs(d.from[3] - d.to[3]) > 0.01));
 /** the canvases a light was stretched into (the art itself is painted with a gradient, never drawn into) */
 const kept = (screen: Cv) => made.filter((c) => c !== screen && c.drew.length > 0);
@@ -69,11 +70,13 @@ test('each lands where it lay, to the pixel', () => {
   for (const want of [at(600, 290, 760, 470), at(300, 272, 320, 320)]) assert.ok(s.screen.drew.some((d) => d.to.every((v, i) => Math.abs(v - want[i]) <= 1)), want.join());
 });
 
-test('a level of twelve flowers keeps three pools, not twelve', () => {
+// (four, not three, since c982bfaf8, 12-23: at 5-8's wave, sideways, the view's left edge from x 21,440 to 21,800, flowers of four pool widths are lit at once
+//  (522, 265, 357, 799). With three kept each took another's picture and was stretched anew frame after frame; the fourth adds at most 3 MB sideways, 5 upright)
+test('a level of twelve flowers keeps four pools, not twelve', () => {
   const s = start(Array.from({ length: 12 }, (_, i) => flower(300 + i * 900, 500 + i * 20)));
   for (camX = 0; camX < 11000; camX += 40) drawMoonBack(s.ctx, s.run, camX / 1200, view());
   const wide = kept(s.screen).filter((c) => c.width > 700);
-  assert.ok(wide.length >= 2 && wide.length <= 3, `${wide.length} wide pictures`);
+  assert.ok(wide.length >= 2 && wide.length <= 4, `${wide.length} wide pictures`);
   assert.ok(s.screen.drew.length > 1000);
 });
 

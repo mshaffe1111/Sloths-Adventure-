@@ -11,7 +11,7 @@ import { newStillView, stillView } from './stillView.ts';
 import { getSceneSeed, onSceneSeedChange } from './sceneSeed.ts';
 import { canvasLost } from './canvasLost.ts';
 import { fitInkRow, inkTop } from './stripInk.ts';
-import { drawAside, letAsideGo, makeHalf } from './stripAside.ts';
+import { asideIn, drawAside, letAsideGo, makeHalf } from './stripAside.ts';
 import { drawPaintedLeaf } from './leafSprites.ts';
 import { drawPetal } from './petalSprites.ts';
 import { renderLifeBack, renderLifeFront } from './life.ts';
@@ -2171,6 +2171,8 @@ function fitKey(img: Layer, sky: Layer | null, pitch: number, dh: number, k: num
 const FIT_SLICES = 6;
 let going: { img: HTMLImageElement; key: string; cv: HTMLCanvasElement; n: number } | null = null;
 let fitSliced = false;
+/** the set being planned is not on the screen yet */
+let fitAway = false;
 function dropGoing(): void {
   if (going) going.cv.width = going.cv.height = 0;
   going = null;
@@ -2192,6 +2194,8 @@ function makeFit(img: HTMLImageElement, sky: Layer | null, pitch: number, dh: nu
   c.imageSmoothingEnabled = true;
   c.imageSmoothingQuality = 'high';
   const sliced = fitSliced || !!part;
+  // (cut in play: from copies unpacked aside, sent for now; meanwhile the old size is shown, or it is not in view. With no old one to show it is cut at once)
+  if (sliced && (fitAway || list.some((x) => x.grade === fitGrade && x.sky === !!sky)) && ![img, sky, stripUp?.rise?.img].map((im) => !(im instanceof HTMLImageElement) || asideIn(im)).every(Boolean)) return null;
   if (sliced) {
     // (the same draws, kept to whole device columns: the finished fit is the same picture to the pixel)
     if (!part) {
@@ -2339,9 +2343,10 @@ function drawFitted(ctx: CanvasRenderingContext2D, img: HTMLImageElement, part: 
     if (f) return;
     if (fitBudget > 0) {
       fitBudget--;
-      if (!makeFit(img, sky, pitchF, dhF, k, key)) planMissing = planNoOld = true;
-      return;
+      if (makeFit(img, sky, pitchF, dhF, k, key)) return;
     }
+    // (a slice of it made is no fit yet: meanwhile the one of another size is shown, scaled. The slice said there was none, and for the 20 frames after
+    //  the picture's quality had stepped down the full-size strips were drawn, and unpacked, in play: REL-51, 12-23)
     planMissing = true;
     if (!list?.some((x) => x.grade === fitGrade && x.sky === !!sky)) planNoOld = true;
     return;
@@ -2720,6 +2725,8 @@ function spareFits(im: Layer, n: number, grade?: string): void {
   fits.set(im, live!);
 }
 /** a set's copies unpacked aside are let go (stripAside.ts) */
+/** two sets with a painted strip in common (one painting in two tints, or one's trees under the other's sky) */
+const sharesStrips = (a: PaintedSet, b: PaintedSet): boolean => { const of = [a.far, a.mid, a.near, a.sky, a.midup]; return [b.far, b.mid, b.near, b.sky, b.midup].some((im) => !!im && of.includes(im)); };
 const letSetGo = (s: PaintedSet): void => { for (const im of [s.far, s.mid, s.near, s.sky, s.midup]) letAsideGo(im); };
 // (a set let go by paintedBackdrops.ts, a new stage's start or a third world's: its fits with it)
 onSetGone((set) => { for (const im of [set.far, set.mid, set.near]) if (im) freeFits(im); letSetGo(set); });
@@ -2901,15 +2908,18 @@ export function renderScenery(ctx: CanvasRenderingContext2D, world: number, camX
         if (wait) fitBudget = 0;
         // (nor a set in view with a fit of another size to show meanwhile: the phone turned, or the picture's quality stepped)
         fitSliced = !warming && (away || has);
+        fitAway = away;
         const m = planned(q, g);
-        fitSliced = false;
+        fitSliced = fitAway = false;
         // (every fit of it is cut: its unpacked copies go. Under the title card the lighter picture steps' are still to come: stageReady.ts)
-        if (m === 'fit' && !warming && !going) letSetGo(q);
         if (wait) fitBudget = kept;
         return m;
       };
       fitBudget = warming ? Infinity : 1;
       const mA = ltA ? plan(ltA, gA) : 'raw', mB = ltB ? plan(ltB, gB) : 'raw';
+      // (a set all of whose fits are cut lets its unpacked copies go; but not while the other set still waits to be cut from them: by height, or in one forest, the two are ONE
+      //  painting in two tints, and dusk, whole, threw away each frame what evening had sent for: 5-7's sky stood on dusk nearly to the top, READ-2, 12-23)
+      if (!warming && !going) for (const [q, m, other, mo] of [[ltA, mA, ltB, mB], [ltB, mB, ltA, mA]] as const) if (q && m === 'fit' && (!other || mo === 'fit' || !sharesStrips(q, other))) letSetGo(q);
       stripMode = 'raw';
       if (warming) return;
       if (lt.pair.rise) {
