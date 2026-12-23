@@ -74,6 +74,17 @@ test('the crux: in the last third, a flag right before it, the line, a gap, the 
   }
 });
 
+test('ONE BREATH: two otters, both on an upright screen, the shortest time between looks a row may have; from each basket the next one is a single hop', () => {
+  for (const s of SETTINGS) {
+    const w = all(s, 'lunch')[4];
+    assert.equal(w.otters.length, 2);
+    assert.ok(w.otters[1].x - w.otters[0].x < PORTRAIT_VIEW_W * 0.7, 'both in view');
+    if (s === 'normal') assert.equal(w.free, Math.min(...all(s, 'lunch').map((q) => q.free ?? 9)), 'nowhere shorter');
+    const at = w.at.map(xOf);
+    for (let i = 1; i < at.length; i++) assert.ok(at[i] - at[i - 1] < 370, `${s}: ${at.join(', ')}`);
+  }
+});
+
 test('SHE STAYS: every hop of hers shorter than the last, and past the last one no petal, no flag, no card, and the door out of the picture', () => {
   for (const s of SETTINGS) {
     const p = MARKS_65[s].last, hops = p.slice(1).map((q, i) => q.x - p[i].x), end = p.at(-1)!.x;
@@ -102,6 +113,14 @@ test('Easy is never harder: the same beats, no gap wider, no more otters or spea
   n.forEach((w, i) => assert.ok(e[i].x1 - e[i].x0 <= w.x1 - w.x0, `the water at ${w.x0}`));
   for (const k of ['rings', 'lunch'] as const) assert.equal(all('easy', k).length, all('normal', k).length);
   assert.ok(all('easy', 'hearts').length >= all('easy', 'flags').length);
+});
+
+test('a spear in every hop between the baskets, and in none of the watched stretches', () => {
+  for (const s of SETTINGS) {
+    const xs = all(s, 'rings').flatMap((r) => r.at as number | number[]).flat();
+    for (const h of MARKS_65[s].hops) assert.ok(xs.some((x) => x > h.x0 && x < h.x1), `${s}: the hop at ${h.x0}`);
+    for (const x of xs) assert.ok(!all(s, 'lunch').some((w) => x > w.x0 && x < w.x1), `${s}: the spear at ${x}`);
+  }
 });
 
 test('flags: none more than 2,300 px apart', () => {

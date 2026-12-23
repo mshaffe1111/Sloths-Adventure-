@@ -315,11 +315,12 @@ export const DOT_LINES: readonly DotLineRow[] = [
   ["say.5-8.light2", "5-8", "stage hint", "story", "See what?", "See what?", null, null, null],
   ["say.5-8.here", "5-8", "stage hint", "story", "She stopped here.", "She stopped here.", null, null, null],
   ["say.5-8.here2", "5-8", "stage hint", "story", "And you're not going to.", "And you're not going to.", null, null, null],
-  // (6-5 "The Spear", direct/level65.ts: the lead's words, 12-23, reference/handoffs/briefs-1223/direct-65.txt; "This one's off." waits for an otter in speaker.ts)
+  // (6-5 "The Spear", direct/level65.ts: the lead's words, 12-23, reference/handoffs/briefs-1223/direct-65.txt)
   ["say.6-5.joke", "6-5", "stage hint", "story", "I'm saving a joke for the halfway. A real one. Don't let me forget it.", "I'm saving a joke for the halfway. A real one. Don't let me forget it.", null, null, null],
   ["say.6-5.still", "6-5", "stage hint", "move", "My cheeks puff? Be STILL!", "My cheeks puff? Be STILL!", null, null, null],
   ["say.6-5.lunch", "6-5", "stage hint", "story", "He thinks we are lunch.", "He thinks we are lunch.", null, null, null],
   ["say.6-5.hop", "6-5", "stage hint", "move", "Nobody looking? Hop out, over, and in again!", "Nobody looking? Hop out, over, and in again!", null, null, null],
+  ["say.6-5.off", "6-5", "stage hint", "story", "This one's off.", "This one's off.", null, null, null],
   // (5-1 "Don't Sit", direct/level51.ts: the lead's words, 12-22, reference/design/v2/w5-words-51.md)
   ["say.5-5.keep", "5-5", "stage hint", "story", "Sensible. I like sensible.", "Sensible. I like sensible.", null, null, null],
   ["say.5-5.take", "5-5", "stage hint", "story", "Brave. I hate brave.", "Brave. I hate brave.", null, null, null],
