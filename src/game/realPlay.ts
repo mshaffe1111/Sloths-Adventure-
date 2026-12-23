@@ -131,6 +131,11 @@ export function withFixtureConfig<T>(cfg: LevelConfig, fn: () => T): T {
   fixtures.set(cfg.id, cfg);
   try { return fn(); } finally { fixtures.delete(cfg.id); }
 }
+/** TEST-ONLY: the same for a whole test file (its own process), for a toy its tests name by id over and over (w5FindHarness.ts) */
+export function plantConfig(cfg: LevelConfig): void {
+  if (levels.some((l) => l.id === cfg.id)) throw new Error(`plantConfig: ${cfg.id} is a stage of the game`);
+  fixtures.set(cfg.id, cfg);
+}
 export const levelConfig = (id: string): LevelConfig => {
   // (the extra stages, 4-D and 5-M, are only in the list in a browser: extraStages.ts)
   const c = fixtures.get(id) ?? levels.find((l) => l.id === id) ?? EXTRA_STAGES.map((e) => e.config()).find((l) => l.id === id) ?? (id === KIT_STAGE_ID ? kitStageConfig() : id === FEEL_PAIR_ID ? feelPairConfig() ?? undefined : undefined);

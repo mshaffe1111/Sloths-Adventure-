@@ -1,3 +1,4 @@
+import '../game/headlessDom.ts'; // (first: without a page the level list hands out stages nobody plays)
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { STRETCH_FALLBACK, STRETCH_WORDS, stretchChoices } from './ctestStretches.ts';

@@ -1,0 +1,88 @@
+from 250,1500: 181 frames to x 1781; p50 36.3 p95 55.7; turning 169 (p50 36); over 50 ms: 28 at {"250":7,"500":2,"750":2,"1250":2,"1500":2,"1750":13}
+   first drawn at x 250 (73.3 ms): 397x397 397x397 397x397
+   first drawn at x 259 (63.3 ms): 397x397 397x397 397x397
+   first drawn at x 277 (59.8 ms): 397x397 397x397 397x397
+   first drawn at x 295 (62.6 ms): 397x397 397x397 397x397
+   first drawn at x 572 (55.7 ms): 397x397 397x397 397x397
+   first drawn at x 664 (51.6 ms): 1024x1264
+   first drawn at x 820 (67.2 ms): 397x397 397x397 397x397
+   first drawn at x 1078 (42.9 ms): 397x397 397x397 397x397
+   first drawn at x 1336 (41.3 ms): 397x397 397x397 397x397
+   first drawn at x 1474 (53.3 ms): 397x397 397x397 397x397 397x397 397x397 397x397
+   first drawn at x 1594 (40.4 ms): 397x397 397x397 397x397
+   first drawn at x 1781 (42.7 ms): 220x116
+from 1900,1500: 146 frames to x 3748; p50 37.8 p95 64.6; turning 146 (p50 37.8); over 50 ms: 36 at {"1750":3,"2000":2,"2250":3,"2500":1,"2750":2,"3000":8,"3250":16,"3500":1}
+   first drawn at x 1900 (64.6 ms): 397x397
+   first drawn at x 1936 (43.3 ms): 128x128
+   first drawn at x 2102 (63.3 ms): 397x397 397x397 397x397
+   first drawn at x 2359 (77.3 ms): 384x576 397x397 397x397 397x397
+   first drawn at x 2618 (67.3 ms): 397x397 397x397 397x397
+   first drawn at x 2876 (82.4 ms): 397x397 397x397 397x397
+   first drawn at x 3033 (52.3 ms): 125x102
+   first drawn at x 3088 (48.1 ms): 168x140
+   first drawn at x 3143 (105.6 ms): 397x397 397x397 397x397
+   first drawn at x 3383 (81.6 ms): 397x397 397x397
+   first drawn at x 3648 (58.9 ms): 397x397 397x397
+from 3950,1340: 195 frames to x 4581; p50 35.3 p95 48.9; turning 153 (p50 35.8); over 50 ms: 9 at {"4000":2,"4250":2,"4500":5}
+   first drawn at x 4003 (35.8 ms): 168x140
+   first drawn at x 4151 (55.9 ms): 397x397 397x397 397x397
+   first drawn at x 4418 (60.7 ms): 397x397 397x397 397x397
+from 5600,1340: 214 frames to x 7081; p50 33.1 p95 46.4; turning 214 (p50 33.1); over 50 ms: 6 at {"5500":2,"5750":2,"6000":2}
+   first drawn at x 5690 (54 ms): 397x397 397x397
+   first drawn at x 5948 (54.2 ms): 397x397 397x397
+   first drawn at x 6197 (68 ms): 397x397 397x397 397x397
+   first drawn at x 6455 (42 ms): 397x397 397x397 397x397
+   first drawn at x 6713 (40.5 ms): 397x397 397x397 397x397
+   first drawn at x 6971 (31.3 ms): 397x397 397x397 397x397
+from 7200,820: 145 frames to x 9150; p50 40.6 p95 73.9; turning 145 (p50 40.6); over 50 ms: 36 at {"7250":1,"7500":1,"7750":2,"8000":10,"8250":3,"8500":6,"8750":7,"9000":6}
+   first drawn at x 7484 (55.2 ms): 397x397 397x397
+   first drawn at x 7732 (35.3 ms): 397x397 397x397
+   first drawn at x 7806 (25.3 ms): 64x64
+   first drawn at x 7972 (55.9 ms): 128x128 128x128 128x128 128x128
+   first drawn at x 7990 (68.2 ms): 397x397 397x397 384x188 588x238
+   first drawn at x 8008 (55.1 ms): 64x2
+   first drawn at x 8119 (54.8 ms): 1360x512
+   first drawn at x 8285 (42.2 ms): 588x238
+   first drawn at x 8598 (42.9 ms): 588x238
+   first drawn at x 8893 (52.1 ms): 588x238
+   first drawn at x 9022 (70.1 ms): 397x397 397x397
+   first drawn at x 9114 (55.3 ms): 397x397 397x397
+from 10350,820: 211 frames to x 12119; p50 31.8 p95 39.1; turning 180 (p50 31.8); over 50 ms: 3 at {"10250":2,"12000":1}
+   first drawn at x 10551 (36.9 ms): 397x397 397x397
+   first drawn at x 10808 (34 ms): 397x397 397x397
+   first drawn at x 11066 (37.1 ms): 397x397 397x397
+   first drawn at x 11324 (38.3 ms): 397x397 397x397
+   first drawn at x 11573 (38 ms): 397x397 397x397
+   first drawn at x 11739 (38.6 ms): 1008x238
+   first drawn at x 11831 (40.5 ms): 397x397 397x397
+   first drawn at x 12089 (63.8 ms): 397x397 397x397
+   first drawn at x 12119 (25.5 ms): 680x272 680x272 680x272 113x45 338x135
+   first drawn at x 12119 (36.2 ms): w4-day.webp
+   first drawn at x 12119 (30.9 ms): pokey-1.webp
+   first drawn at x 12119 (29 ms): dot-0.webp
+from 13300,820: 213 frames to x 13941; p50 30.4 p95 46.9; turning 109 (p50 33.1); over 50 ms: 9 at {"13250":6,"13500":1,"13750":2}
+   first drawn at x 13303 (56.4 ms): 397x397 397x397 397x397 397x397 168x140
+   first drawn at x 13314 (64.2 ms): 397x397 397x397
+   first drawn at x 13360 (68.2 ms): 384x576 397x397 397x397
+   first drawn at x 13406 (52.4 ms): 397x397 397x397
+   first drawn at x 13507 (60.9 ms): 397x397 397x397 397x397 397x397 397x397 397x397
+   first drawn at x 13627 (45 ms): 397x397 397x397 397x397
+   first drawn at x 13885 (70.2 ms): 397x397 397x397
+   first drawn at x 13941 (36.4 ms): 468x238
+from 15700,820: 179 frames to x 17942; p50 37 p95 66.7; turning 179 (p50 37); over 50 ms: 34 at {"16500":4,"16750":13,"17000":10,"17250":5,"17500":2}
+   first drawn at x 15928 (40.9 ms): 397x397 397x397
+   first drawn at x 15993 (38.1 ms): 588x238
+   first drawn at x 16287 (38.3 ms): 588x238
+   first drawn at x 16592 (39.5 ms): 588x238
+   first drawn at x 16693 (66 ms): 397x397 397x397
+   first drawn at x 16951 (83.6 ms): 397x397 397x397
+   first drawn at x 17209 (82.3 ms): 397x397 397x397
+   first drawn at x 17826 (39.4 ms): 397x397 397x397
+from 18850,820: 206 frames to x 20666; p50 33.7 p95 48.7; turning 149 (p50 31.9); over 50 ms: 10 at {"19250":2,"20250":1,"20500":7}
+   first drawn at x 18995 (33.1 ms): 397x397 397x397
+   first drawn at x 19253 (38.8 ms): 397x397 397x397
+   first drawn at x 19511 (36.6 ms): 397x397 397x397
+   first drawn at x 19769 (40.5 ms): 397x397 397x397
+   first drawn at x 20016 (49.2 ms): 397x397 397x397
+   first drawn at x 20284 (40.4 ms): 397x397 397x397
+ALL 4-3 915x412: turning frames 1444, p50 34.9; 1690 frames, 171 over 50 ms (10.1%), 40 of them on a frame that draws a picture for the first time (78 such frames)

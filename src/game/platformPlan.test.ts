@@ -1,3 +1,4 @@
+import './headlessDom.ts'; // (first: without a page the level list hands out stages nobody plays)
 import { DIRECT_LEVELS } from './direct/registry.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';

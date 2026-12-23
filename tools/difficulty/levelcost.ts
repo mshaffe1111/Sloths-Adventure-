@@ -72,10 +72,6 @@ function w5Pieces(w5: Any): Array<{ what: string; x0: number; x1: number; y?: nu
   put('chairs that follow', w5.followers, (r) => !r.still);
   put('trap seat', w5.dining, (r) => r.kind === 'seat');
   put('trolley', w5.trolleys);
-  put('butler', w5.butlers);
-  put('spider', w5.spiders);
-  put('thread', w5.threads);
-  put('seamstress', w5.seamstresses);
   put('cookie that breaks', w5.feast?.drops);
   // (5-4's silk line lets him go: by its x, as near as he must be to hold it)
   for (const r of w5.web?.silk ?? []) out.push({ what: 'silk line that lets go', x0: r.x + NEAR.piece - 30, x1: r.x - NEAR.piece + 30, y: ((r.top ?? 0) + (r.bottom ?? 0)) / 2 });
@@ -326,7 +322,7 @@ for (const setting of ['normal', 'easy']) {
   const bars: Any = {}, C = row.tries.child;
   // (a play that did not get to the end proves no bar)
   if (setting === 'easy' && clean.end === 'shrine') bars.straight = row.straight <= BAR.easyStraight && (long?.s ?? 0) <= BAR.easyRun;
-  if (setting === 'normal' && C && !C.short) bars.child = C.m <= BAR.childTries && C.past <= Math.max(1, Math.floor(C.of * BAR.childPast));
+  if (setting === 'normal' && C) bars.child = !C.short && C.m <= BAR.childTries && C.past <= Math.max(1, Math.floor(C.of * BAR.childPast));
   if (setting === 'normal' && Q.every((q) => q.end === 'shrine')) bars.crux = !!row.crux && row.crux.at >= BAR.crux;
   row.bars = bars;
   const say: Any = { straight: `Easy at most ${BAR.easyStraight}% straight, no run over ${BAR.easyRun} s`, child: `the slow child at most ${BAR.childTries} tries, put past a spot in at most 1 play of 12`, crux: `the crux at ${BAR.crux}% or later` };

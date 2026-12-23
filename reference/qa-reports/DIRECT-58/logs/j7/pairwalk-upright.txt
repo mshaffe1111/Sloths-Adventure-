@@ -1,0 +1,6 @@
+a 5-8 upright {"frames":2863,"W":28497,"H":2150,"tall":false,"canvas":[780,1688]}
+b 5-8 upright {"frames":2863,"W":28497,"H":2150,"tall":false,"canvas":[780,1688]}
+c 4-3 upright {"frames":2106,"W":21000,"H":2000,"tall":false,"canvas":[780,1688]}
+upright a 5-8 x1: middle 37.6 p95 69.1 worst 218.6 ms (2863 frames, every one drawn at 780x1688@q0) | over 33.4: 1849 | over 50: 601 | over 85: 56 at x958,y1160 117.2; x6126,y1205 91.6; x6155,y1245 107.6; x6164,y1245 93.6; x6174,y1245 99.3; x6183,y1245 97.1; x6193,y1245 94.9; x6202,y1245 105.9 | to a: 1.000x middle, 1.000x p95
+upright b 5-8 x1: middle 37 p95 77.6 worst 159.1 ms (2863 frames, every one drawn at 780x1688@q0) | over 33.4: 1776 | over 50: 632 | over 85: 77 at x730,y1090 87.6; x958,y1160 102.9; x5746,y1205 85.9; x6126,y1205 87.1; x6136,y1205 85.1; x6155,y1245 106.4; x6164,y1245 107.4; x6174,y1245 102 | to a: 0.984x middle, 1.123x p95
+upright c 4-3 x1: middle 34.5 p95 66.8 worst 109.3 ms (2106 frames, every one drawn at 780x1688@q0) | over 33.4: 1101 | over 50: 413 | over 85: 29 at x979,y1500 89.4; x8864,y820 96.6; x8874,y820 95.6; x8883,y820 89; x8893,y820 89.8; x8902,y820 85.4; x9206,y820 95.9; x10061,y820 87.4 | to a: 0.918x middle, 0.967x p95

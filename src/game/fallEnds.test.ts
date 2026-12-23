@@ -8,6 +8,8 @@
  *    floor, or, where it is covered all along (a tray under its cake), on what stands on it (a jelly keeps
  *    him bouncing: he is never under the floor it stands on).
  *  A NARROW GAP (under 120 px): he is let go over it and within 10 s stands somewhere.
+ *  A LEVEL WITH NO HOLE TO SHUT (5-7: boughs all over one ground): off both ends of every floor that has a floor under its edge, he comes down on
+ *    the first lasting floor under it.
  * No life lost in any of them. A floor that breaks, moves or throws him is no lasting floor: under it is a hole.
  */
 import './headlessDom.ts';
@@ -91,13 +93,28 @@ function fallFaults(id: string, planted?: Planted): string[] {
         if (bad) out.push(`${setting}: ${what}: let go at x ${Math.round(x)}${on === p ? '' : ` over the ${on.type} on it at y ${y}`}, ${bad}, not on it`);
         if (planted === 'a floor taken out') break;
       }
+      // (off the ends of its floors: asked where no floor alone keeps a hole shut, so such a level is proved and never skipped)
+      let edges = 0;
+      if (!holes.length && !keeps.length) {
+        if (planted === 'a floor taken out') { const low = floors.reduce((m, p) => (p.y > m.y ? p : m)); sim.e.platforms = sim.e.platforms.filter((q: Platform) => q.id !== low.id); }
+        for (const p of floors) for (const x of [p.x - 30, p.x + p.width + 30]) {
+          const by = sim.platforms.filter((o) => !o.broken && o.x < x + 24 && o.x + o.width > x - 24);
+          if (by.some((o) => o.y < p.y + 60 && o.y + o.height > p.y - 60)) continue; // (a wall or another floor at the edge itself: no drop there)
+          const under = floors.filter((q) => q.x <= x && q.x + q.width >= x && q.y > p.y).sort((m, n) => m.y - n.y)[0];
+          const first = by.filter((o) => o.y > p.y).sort((m, n) => m.y - n.y)[0];
+          if (!under || (first && first !== under && first.y < under.y)) continue; // (nothing lasting under it is a hole; something that gives way first is that thing's own)
+          edges++;
+          const bad = letGo(x, p.y - 10, () => Math.abs(sim.p.y - under.y) < 30);
+          if (bad) out.push(`${setting}: the edge at x ${Math.round(x)} of the floor at y ${p.y}: ${bad}, not on the floor under it at y ${under.y}`);
+        }
+      }
       for (const [a, b] of narrow) {
         const x = (a + b) / 2, top = Math.min(...floors.filter((p) => p.x + p.width >= a - 1 && p.x <= b + 1).map((p) => p.y));
         const bad = letGo(x, top - 40, () => true);
         if (bad) out.push(`${setting}: the narrow gap at x ${Math.round(x)}: ${bad}`);
       }
-      if (!holes.length && !keeps.length) out.push(`${setting}: nothing to let him go over, so nothing is proved`);
-      if (!planted) console.log(`${id} ${setting}: ${holes.length} holes, ${keeps.length} floors that keep one shut, ${narrow.length} narrow gaps`);
+      if (!holes.length && !keeps.length && !edges) out.push(`${setting}: nothing to let him go over, so nothing is proved`);
+      if (!planted) console.log(`${id} ${setting}: ${holes.length} holes, ${keeps.length} floors that keep one shut, ${narrow.length} narrow gaps, ${edges} edges`);
     } finally {
       setDifficulty('normal');
     }
@@ -117,5 +134,5 @@ test('planted: the put-back taken out of the engine: a hole he never comes back 
 });
 
 test('planted: one of the floors that keep a hole shut taken out: he comes down somewhere else and it is caught, on every level and both settings', () => {
-  for (const id of PRICED) for (const s of ['normal', 'easy']) assert.ok(fallFaults(id, 'a floor taken out').some((f) => f.startsWith(`${s}: the floor at`)), `${id} ${s}`);
+  for (const id of PRICED) for (const s of ['normal', 'easy']) assert.ok(fallFaults(id, 'a floor taken out').some((f) => f.startsWith(`${s}: the floor at`) || f.startsWith(`${s}: the edge at`)), `${id} ${s}`);
 });

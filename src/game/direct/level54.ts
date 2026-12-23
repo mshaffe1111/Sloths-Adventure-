@@ -62,9 +62,9 @@ type Pt = { x: number; y: number };
 type Row = { x: number; floor: number; n: number };
 const f = (x: number, floor: number) => ({ x, floor });
 const ground = (x0: number, x1: number, y: number): Floor => ({ x0, x1, y, style: 'moss_stone' });
-const bough = (x0: number, x1: number, y: number): Floor => ({ x0, x1, y, style: 'moss_stone', thin: 24 });
+const bough = (x0: number, x1: number, y: number): Floor => ({ x0, x1, y, style: 'moss_stone', thin: 24, hung: true });
 /** a moss bed (it runs on under its steps and posts: a body coming down beside a step's side sank between two floors that only met, 5-73) */
-const moss = (x0: number, x1: number, y: number): Floor => ({ x0, x1, y, style: 'moss_stone', soft: true });
+const moss = (x0: number, x1: number, y: number): Floor => ({ x0, x1, y, style: 'moss_stone', soft: true, lit: true });
 /** one petal at walking height, or `up` px over the floor */
 const petal = (x: number, floor: number, up: number = PETAL): Row => ({ x, floor: floor - (up - PETAL), n: 1 });
 /** petals over a hop: up, over, down */
@@ -190,7 +190,7 @@ export function build54(s: Setting): { layout: DirectLayout; marks: Marks54 } {
   beat('5 five notes', 600, (at) => {
     const u = under(at, 690, 0, 600);
     return {
-      floors: [...(u.floors ?? []), ground(at(184), at(308), 815)], climbs: u.climbs, pads: [{ id: 'five', at: leaves(at, 66, [88, 88, 88, 88, 88], TUNE_54.five, 690 + HOME).map((q, k) => (k === 3 ? { ...q, with: true as const } : q)) }],
+      floors: [...(u.floors ?? []), bough(at(184), at(308), 815)], climbs: u.climbs, pads: [{ id: 'five', at: leaves(at, 66, [88, 88, 88, 88, 88], TUNE_54.five, 690 + HOME).map((q, k) => (k === 3 ? { ...q, with: true as const } : q)) }],
     };
   });
   // 5b TWO GREEN ONES, a perch between them long enough to land a flying swing on, all of it over the drop; from here the road goes down, into the dusk
@@ -244,7 +244,7 @@ export function build54(s: Setting): { layout: DirectLayout; marks: Marks54 } {
     m.tower = { P, Q, R, R2, T };
     return {
       floors: [...(u.floors ?? []), ...(easy ? [moss(at(228), at(318), y + 55)] : []), bough(at(W), at(902), P), bough(at(W), at(882), Q),
-        bough(at(-420), at(0), R), { ...bough(at(-420), at(-290), R - 95), thin: 95 }, bough(at(-290), at(-217), R - 192), bough(at(-205), at(H), R2), bough(at(OFF + 176), at(1062), T)],
+        bough(at(-420), at(0), R), { ...ground(at(-420), at(-290), R - 95), thin: 95, stumps: true }, bough(at(-290), at(-217), R - 192), bough(at(-205), at(H), R2), bough(at(OFF + 176), at(1062), T)],
       climbs: [...(u.climbs ?? []), { x: at(858), top: Q, bottom: P }],
       lianas: [{ x: at(OFF), top: R2 - 400, bottom: R2 - 15 }], // (the home note leads onto a green one, never onto bark: the last web is the longest hold of breath)
       silkLines: [{ id: 'again', x: m.again, top: T + 30, bottom: Q - 125 }, { id: 'homebell', x: at(H - 80), top: R2 - 325, bottom: R2 - 125 }],
