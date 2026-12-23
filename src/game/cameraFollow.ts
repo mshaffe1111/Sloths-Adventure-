@@ -314,40 +314,38 @@ export function runOffset(vw: number, fast: number, slow: number, dt = 1 / 30, f
   return trail * fast + (lead - trail) * slow;
 }
 
-// ───── carried along (the lead, 12-23: "when Pokey rides a cart, upright, he sits at the right edge of the picture") ─────
+// ───── taken over (the lead, 12-23: "when Pokey rides a cart, upright, he sits at the right edge of the picture") ─────
 //
-// A tea trolley on its rail, a log on the current: something under him takes him along, he stands still on it, and the view followed the
-// way he FACED. Facing back, the look across a gap (AHEAD) held the bank he had left in the view for as long as it was in reach, and he
-// rode at 87 to 93% of the way across a narrow view, so a teapot tipping ahead of him was seen only as it already fell; facing on, the
-// look at rest (REST_LAND) opened the view to the far bank and set him at 11%. Now the view leads the way he is CARRIED: he sits
-// RIDE_CAM.behind of the view from the side he comes from, gliding there as the thing sets off and back when he is off it. Only a landing
-// that way and within a hop (RIDE_CAM.hop) still draws the view. Hopping over logs AGAINST the current he is carried back between hops
-// (2-7, 2-1's second river): that is a crossing, not a ride, and the view stays with the way he hops (`crossing`).
+// On a tea trolley's rail he stands still and is taken over a gap, and the view followed the way he FACED. Facing back, the look across a gap
+// (AHEAD) held the bank he had left in the view for as long as it was in reach, and he rode at 87 to 93% of the way across a narrow view: a
+// teapot tipping ahead of him was seen only as it already fell. Facing on, the look at rest (REST_LAND) opened the view to the far bank and
+// set him at 11%. Now a thing that takes him over says so (types.ts Platform.over, set by the piece that moves it) and he sits
+// RIDE_CAM.behind of the view from the side he comes from, the way over ahead of him; the view glides there as it sets off with him and back
+// once he is off it. Everything else that moves him (a trolley going to and fro on a floor, a river's logs, a swaying ledge, a wheel) is as
+// it was: those views never swing, and leading them would make them, at every turn.
 
 export const RIDE_CAM = {
   /** how far across the view he sits, from the side he comes from */
   behind: 1 / 3,
-  /** seconds the glide there and back takes (the camera's own easing after its aim adds about 0.15) */
-  ease: 0.35,
-  /** a thing under him moving slower than this (px/s) carries him nowhere */
+  /** seconds the glide there and back takes (with the camera's own easing after its aim, at rest in about a second) */
+  ease: 0.6,
+  /** it has set off: it moves faster than this (px/s) */
   least: 20,
-  /** a landing this near the end of what carries him (px) is one he can hop to: it may still draw the view */
+  /** in the air, this far past its side (px) he is off it */
+  clear: 12,
+  /** a landing this near its end, the way it goes, may still draw the view (px), and the part of it shown, from its near edge */
   hop: 200,
-  /** a ledge that sways to and fro over less than this (px) carries him nowhere either */
-  sway: 400,
-  /** the part of a landing (px from its near edge) kept in the view while he rides */
   into: 60,
 } as const;
-/** how far the view has gone over to the carried framing (0 to 1), and to which side (-1 to 1: carried left, carried right) */
+/** how far the view has gone over to that framing (0 to 1), and to which side (-1 to 1: taken left, taken right) */
 export interface RideCam { k: number; side: number }
 export const newRideCam = (): RideCam => ({ k: 0, side: 0 });
-/** a frame of the glide: `dir` the way he is carried (0: he is not). A thing that turns about takes the view over as smoothly */
-export function rideStep(s: RideCam, dir: number, dt: number): void {
+/** a frame of the glide: `side` the way he is taken, or null, off it */
+export function rideStep(s: RideCam, side: number | null, dt: number): void {
   const step = dt / RIDE_CAM.ease, to = (v: number, want: number, by: number) => (v < want ? Math.min(want, v + by) : Math.max(want, v - by));
-  // (from nowhere, it starts on the side it is going to)
-  if (dir && s.k === 0) s.side = dir;
-  else if (dir) s.side = to(s.side, dir, 2 * step);
-  s.k = to(s.k, dir ? 1 : 0, step);
+  // (from nowhere, it is on the side it is going to from the start)
+  if (side !== null) s.side = s.k === 0 ? side : to(s.side, side, step);
+  s.k = to(s.k, side === null ? 0 : 1, step);
 }
 /** the view's left side with him carried at `v` px/s, blended from where it would be (`x`) */
 export function rideView(s: RideCam, x: number, px: number, v: number, vw: number, dt: number): number {
@@ -355,12 +353,9 @@ export function rideView(s: RideCam, x: number, px: number, v: number, vw: numbe
   const k = s.k * s.k * (3 - 2 * s.k), side = Math.sin((s.side * Math.PI) / 2);
   return x + (px - vw * (0.5 - side * (0.5 - RIDE_CAM.behind)) + camLag(v, dt) - x) * k;
 }
-/** does he cross it, or ride it? Carried `dir`, he had come on heading `came` (0: from nowhere) and faces `facing`: heading on against the
- *  way it carries him he is hopping over, and the view stays the one he hops with; carried the way he was heading he rides, however he turns */
-export const crossing = (dir: number, came: number, facing: number): boolean => came !== 0 && came === -dir && facing * came > 0;
-/** a landing the look found while he rides `on`, carried `dir`: its near part, if it is the way he is carried and he can hop to it; else null */
+/** a landing the look found while `on` takes him over, `dir`: its near part, if it lies ahead and close; else null */
 export function rideLanding(land: Box | null, on: Ledge, dir: number, facing: number): Box | null {
-  if (!land || facing * dir < 0) return null;
+  if (!land || facing * dir <= 0) return null;
   const near = dir > 0 ? land.x0 : land.x1;
   if ((near - (dir > 0 ? on.x + on.width : on.x)) * dir > RIDE_CAM.hop) return null;
   return dir > 0 ? { ...land, x1: Math.min(land.x1, near + RIDE_CAM.into) } : { ...land, x0: Math.max(land.x0, near - RIDE_CAM.into) };

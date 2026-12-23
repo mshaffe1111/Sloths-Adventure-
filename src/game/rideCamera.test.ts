@@ -1,20 +1,22 @@
 /**
- * CARRIED ALONG, THE VIEW LEADS THE WAY HE IS CARRIED (the lead, 12-23; cameraFollow.ts RIDE_CAM). On 5-6's tea trolley, upright, he rode at 87 to
- * 93% of the way across: the view followed the way he faced and held the bank he had left, so the tea ahead was seen only as it fell. The real
- * engine and its real camera (realPlay.ts, updateCamera put back), upright and sideways, on toy 5-52's silk rail and on bare logs. A hop back
- * against the current is no ride: there the view he crosses with stays, his next log in it.
+ * TAKEN OVER, THE VIEW LEADS THE WAY HE IS TAKEN (the lead, 12-23; cameraFollow.ts RIDE_CAM, types.ts Platform.over). On 5-6's tea trolley, upright,
+ * he rode its rail at 87 to 93% of the way across: the view followed the way he faced and held the bank he had left, so the tea ahead was seen only as
+ * it fell. The real engine and its real camera (realPlay.ts, updateCamera put back), upright and sideways, on the toys' trolleys. Nothing else that
+ * moves him is touched: a trolley going to and fro on a floor and a river's logs keep the view they had, and it never swings as one turns about.
  */
 import './headlessDom.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { DIRECT_LEVELS } from './direct/registry.ts';
+import type { DirectLayout } from './direct/lay.ts';
 import { RealPlay, withFixtureConfig } from './realPlay.ts';
 import { GameEngine } from './engine.ts';
 import { setDifficulty } from './difficulty.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
-import { TROLLEY, type TrolleyState } from './w5Kit.ts';
+import { TROLLEY, type Trolley, type TrolleyState } from './w5Kit.ts';
 import { TUG_ROW as T, TUG_TOY, tugToyLayout } from './direct/rudeHarness.ts';
-import { RIDE_CAM, crossing, newRideCam, rideLanding, rideStep, rideView, type RideCam } from './cameraFollow.ts';
+import { TROLLEY_TOY, trolleyToyLayout } from './direct/trolleyHarness.ts';
+import { RIDE_CAM, newRideCam, rideLanding, rideStep, rideView, type RideCam } from './cameraFollow.ts';
 import { driftX, LOG_HEIGHT, type DriftInfo } from './river.ts';
 import type { Platform } from './types.ts';
 
@@ -28,130 +30,121 @@ function withCamera(sim: RealPlay, w: number, h: number): Eng {
   return e;
 }
 const across = (e: Eng) => (e.player.x - e.camera.x) / e.camera.viewportWidth;
-
-for (const [name, w, h] of PHONES) for (const facing of [1, -1] as const) test(`${name}, facing ${facing > 0 ? 'on' : 'back'}: on the trolley's rail he sits a third of the way across, from half a second after it sets off, with no jerk, and the view is the usual one once he is off`, () => {
-  const cfg = threadFixtureLevel(TUG_TOY);
-  DIRECT_LEVELS[TUG_TOY] = { id: TUG_TOY, layouts: [{ normal: tugToyLayout('normal'), easy: tugToyLayout('easy') }] };
+type View = { trolleyView: ReadonlyArray<{ tr: Trolley; st: TrolleyState }> };
+const cart0 = (sim: RealPlay) => (sim.e as unknown as { w5: View }).w5.trolleyView[0];
+function onToy(id: string, lay: (s: 'normal' | 'easy') => DirectLayout, fn: () => void) {
+  DIRECT_LEVELS[id] = { id, layouts: [{ normal: lay('normal'), easy: lay('easy') }] };
   setDifficulty('normal');
-  try {
-    withFixtureConfig(cfg, () => {
-      const sim = new RealPlay(TUG_TOY, 1), e = withCamera(sim, w, h);
-      const st = () => (sim.e as unknown as { w5: { trolleyView: ReadonlyArray<{ st: TrolleyState }> } }).w5.trolleyView[0].st;
-      const y = T.y2;
-      sim.stand(T.gap.x0 - 200, y);
-      for (let i = 0; i < 300 && !(st().phase === 'turn' && Math.abs(st().x + TROLLEY.w - T.gap.x0) < 60); i++) sim.frame({});
-      sim.stand(st().x + TROLLEY.w / 2, y - TROLLEY.h);
-      e.player.facing = facing;
-      const x0 = st().x;
-      let t = -1, cam = e.camera.x, step = 0, jerk = 0, fast = 0;
-      for (let i = 0; i < 30 * 12 && e.player.x < T.gap.x1 - 60; i++) {
-        sim.frame({});
-        e.player.facing = facing;
-        if (t < 0 && Math.abs(st().x - x0) > 0.5) t = 0;
-        else if (t >= 0) t += 1 / 30;
-        const d = e.camera.x - cam;
-        if (i > 2) { jerk = Math.max(jerk, Math.abs(d - step)); fast = Math.max(fast, Math.abs(d)); }
-        step = d;
-        cam = e.camera.x;
-        if (t >= 0.5) assert.ok(across(e) > 0.2 && across(e) < 0.45, `${t.toFixed(2)} s after it set off: ${across(e).toFixed(2)} across`);
-        if (t >= 0.8 && T.gap.x1 - e.player.x > 360) assert.ok(Math.abs(across(e) - RIDE_CAM.behind) < 0.04, `${t.toFixed(2)} s: ${across(e).toFixed(2)} across`);
-      }
-      assert.ok(t > 2, `he rode ${t.toFixed(1)} s`);
-      assert.ok(jerk < 9 && fast < 32, `the view moved ${fast.toFixed(1)} px in a frame at most, its move changing by ${jerk.toFixed(1)}`);
-      // off it, on the far bank: the view a stand there has anyway
-      const at = T.gap.x1 + 260, rest = (s: RealPlay) => { const q = s.e as unknown as Eng; s.stand(at, y); q.player.facing = 1; for (let i = 0; i < 90; i++) s.frame({}); return across(q); };
-      const mine = rest(sim), plain = new RealPlay(TUG_TOY, 1);
-      withCamera(plain, w, h);
-      assert.equal(e.camRide.k, 0);
-      assert.ok(Math.abs(mine - rest(plain)) < 0.02, `${mine.toFixed(3)} across`);
-    });
-  } finally { delete DIRECT_LEVELS[TUG_TOY]; setDifficulty('normal'); }
-});
-
-/** a river's logs, `gap` px from one's end to the next's start, all drifting `dir`; him on the middle one */
-function river(w: number, h: number, dir: 1 | -1) {
-  const sim = new RealPlay('2-1', 1), width = 120, pitch = 230, n = 9, speed = 70, x0 = 2000, x1 = x0 + n * pitch;
-  const span = pitch * n;
-  const logs = Array.from({ length: n }, (_, i): DriftInfo => ({ x0, x1, dir, speed, width, offset: (i * pitch) / speed, baseY: 900 }));
-  sim.bare(logs.map((d, i) => ({ id: 100 + i, x: driftX(d, sim.t), y: d.baseY, width, height: LOG_HEIGHT, type: 'drift', style: 'log', drift: d }) as Platform));
-  const e = withCamera(sim, w, h), P = (sim.e as unknown as { platforms: Platform[] }).platforms, mid = x0 + span / 2;
-  const on = [...P].sort((a, b) => Math.abs(a.x - mid) - Math.abs(b.x - mid))[0];
-  sim.stand(on.x + width / 2, 900);
-  sim.frame({}); // (put there: the view's cut. What he came from is told it after)
-  return { sim, e, P, on };
+  try { withFixtureConfig(threadFixtureLevel(id), fn); } finally { delete DIRECT_LEVELS[id]; setDifficulty('normal'); }
 }
-for (const [name, w, h] of PHONES) test(`${name}: on a log going his way he sits a third across with the next log in view; facing back the way he is carried from, too`, () => {
-  for (const dir of [1, -1] as const) for (const facing of [dir, -dir]) {
-    const { sim, e, P, on } = river(w, h, dir);
-    // (he came from the bank or log behind him, whichever way he faces now)
-    Object.assign(sim.e, { rideOn: null, rideAt: on.x + (dir > 0 ? -90 : 210) });
-    for (let i = 0; i < 45; i++) { sim.frame({}); e.player.facing = facing; }
-    const a = dir > 0 ? across(e) : 1 - across(e);
-    assert.ok(a > 0.2 && a < 0.4, `carried ${dir}, facing ${facing}: ${a.toFixed(2)} from the side he comes from`);
-    if (facing !== dir) {
-      // (put back at a flag from the middle of a ride: the view there owes the ride nothing)
-      (sim.e as unknown as { camAnchorY: number }).camAnchorY = NaN;
-      sim.stand(on.x + 40, 899);
-      (sim.e as unknown as { standingOnId: number }).standingOnId = -1;
-      e.player.grounded = false;
-      e.updateCamera(1 / 30);
-      assert.equal(e.camRide.k, 0, 'a respawn ends the ride at once');
-      continue;
-    }
-    if (facing === dir) { const next = P.filter((q) => (q.x - on.x) * dir > 0).sort((p, q) => (p.x - q.x) * dir)[0], edge = dir > 0 ? next.x : next.x + next.width; assert.ok(edge > e.camera.x && edge < e.camera.x + e.camera.viewportWidth, 'the next log is in view'); }
+/** he runs after the cart, `dir`, hops up on its tray and stands */
+function hopOn(sim: RealPlay, e: Eng, dir: 1 | -1) {
+  const { tr } = cart0(sim), steer = (d: number) => (d > 0 ? { right: true } : { left: true }), x = () => cart0(sim).st.x + TROLLEY.w / 2;
+  const up = () => e.player.grounded && Math.abs((e.player as unknown as { y: number }).y - (tr.y - TROLLEY.h)) < 3;
+  for (let i = 0, off = -1; i < 90 && !(off >= 0 && up()); i++) {
+    const gap = (x() - e.player.x) * dir, press = off < 0 && gap < 130;
+    if (press) off = i;
+    // (a short press: held on, he opens his leaf and sails over it)
+    sim.frame({ ...(Math.abs(gap) > 14 ? steer(gap * dir) : {}), press, jump: off >= 0 && i < off + 9 });
   }
-});
-for (const [name, w, h] of PHONES) test(`${name}: hopping back against the current is no ride: the view never swings round, and the log he hops to is in it`, () => {
-  const { sim, e, P, on } = river(w, h, -1);
-  Object.assign(sim.e, { rideOn: null, rideAt: on.x - 90 });
-  let air = 0;
-  for (let i = 0; i < 60; i++) {
-    sim.frame(i > 30 && i < 40 ? { right: true, jump: true } : {});
-    e.player.facing = 1;
-    if (!e.player.grounded) air++;
-    assert.equal(e.camRide.k, 0, `frame ${i}`);
-    if (i === 29) { const next = P.filter((q) => q.x > on.x).sort((p, q) => p.x - q.x)[0]; assert.ok(next.x + 40 < e.camera.x + e.camera.viewportWidth, 'the next log is in view'); }
+  assert.ok(up(), 'he is up on it');
+}
+/** the view's own move against him (px a frame: what the picture swings by), its worst, and the worst change of it from one frame to the next */
+class Swing {
+  fast = 0;
+  jerk = 0;
+  private at = NaN;
+  private d = 0;
+  frame(e: Eng, count = true) {
+    const at = e.player.x - e.camera.x, d = Number.isFinite(this.at) ? at - this.at : 0;
+    if (count && Number.isFinite(this.at)) { this.fast = Math.max(this.fast, Math.abs(d)); this.jerk = Math.max(this.jerk, Math.abs(d - this.d)); }
+    this.at = at;
+    this.d = d;
   }
-  assert.ok(air > 5, 'he hopped');
-});
-test('which way he was heading is read from where he stood, not from the middle of the ground he stood on', () => {
-  const sim = new RealPlay('2-1', 1);
-  sim.bare([{ id: 1, x: 0, y: 960, width: 9000, height: 200, type: 'solid' }, { id: 2, x: 1100, y: 900, width: 90, height: 57, type: 'solid' }] as Platform[]);
-  const e = withCamera(sim, 412, 915), cart = (sim.e as unknown as { platforms: Platform[] }).platforms[1];
-  sim.stand(1050, 960);
-  for (let i = 0; i < 10; i++) sim.frame({});
-  sim.stand(1145, 900);
-  Object.assign(sim.e, { camAnchorY: 900 });
-  for (let i = 0; i < 60; i++) { cart.x += 2; e.player.x += 2; sim.frame({}); e.player.facing = -1; }
-  assert.ok(Math.abs(across(e) - RIDE_CAM.behind) < 0.05, `carried on, facing back: ${across(e).toFixed(2)} across`);
-});
-test('a ledge that sways to and fro, and a bucket of a wheel, carry him nowhere: the view stays with the way he faces', () => {
-  for (const more of [{ type: 'moving', baseX: 3000, moveRange: 150, moveSpeed: 1 }, { type: 'moving', baseX: 3000, moveRange: 600, moveSpeed: 0.3, wheel: {} }] as unknown as Partial<Platform>[]) {
-    const sim = new RealPlay('2-1', 1);
-    sim.bare([{ id: 1, x: 3000, y: 900, width: 160, height: 30, type: 'solid' } as Platform]);
-    const e = withCamera(sim, 412, 915), q = (sim.e as unknown as { platforms: Platform[] }).platforms[0];
-    Object.assign(q, more);
-    sim.stand(3080, 900);
-    for (let i = 0; i < 90; i++) { sim.frame({}); assert.equal(e.camRide.k, 0); }
+}
+
+for (const [name, w, h] of PHONES) for (const facing of [1, -1] as const) test(`${name}, facing ${facing > 0 ? 'on' : 'back'}: over a rail he sits a third of the way across, at rest there a second after it sets off, with no jerk, and the view is the usual one once he is off`, () => onToy(TUG_TOY, tugToyLayout, () => {
+  const sim = new RealPlay(TUG_TOY, 1), e = withCamera(sim, w, h), st = () => cart0(sim).st, y = T.y2, sw = new Swing();
+  sim.stand(T.gap.x0 - 330, y);
+  for (let i = 0; i < 300 && !(st().phase === 'turn' && Math.abs(st().x + TROLLEY.w - T.gap.x0) < 60); i++) sim.frame({});
+  for (let i = 0; i < 30; i++) sim.frame({}); // (it has come to him and stands; the view is at rest)
+  hopOn(sim, e, 1);
+  const x0 = st().x;
+  let t = -1;
+  for (let i = 0; i < 30 * 12 && e.player.x < T.gap.x1 - 60; i++) {
+    e.player.facing = facing;
+    sim.frame({});
+    if (t < 0 && Math.abs(st().x - x0) > 0.5) t = 0;
+    else if (t >= 0) t += 1 / 30;
+    sw.frame(e, t >= 0);
+    if (t >= 0.6) assert.ok(across(e) > 0.2 && across(e) < 0.45, `${t.toFixed(2)} s after it set off: ${across(e).toFixed(2)} across`);
+    if (t >= 1 && T.gap.x1 - e.player.x > 360) assert.ok(Math.abs(across(e) - RIDE_CAM.behind) < 0.04, `${t.toFixed(2)} s: ${across(e).toFixed(2)} across`);
+  }
+  assert.ok(t > 2, `he rode ${t.toFixed(1)} s`);
+  assert.ok(sw.jerk < 6, `the view's move changed by ${sw.jerk.toFixed(1)} px in a frame`);
+  // he hops off it onto the far bank
+  const off = new Swing();
+  off.frame(e);
+  // (up to where the toy's own end stops any view, sideways)
+  const end = T.width - e.camera.viewportWidth - 1;
+  for (let i = 0; i < 45; i++) { sim.frame({ right: true, press: i === 0, jump: i < 9 }); if (e.camera.x < end) off.frame(e); }
+  assert.ok(e.player.grounded && e.player.x > T.gap.x1 && e.camRide.k === 0, 'on the bank, nothing of the ride is left');
+  assert.ok(off.jerk < 6, `hopping off: ${off.jerk.toFixed(1)}`);
+  // off it, on the far bank: the view a stand there has anyway
+  const at = T.gap.x1 + 260, rest = (s: RealPlay) => { const q = s.e as unknown as Eng; s.stand(at, y); q.player.facing = 1; for (let i = 0; i < 90; i++) s.frame({}); return across(q); };
+  const mine = rest(sim), plain = new RealPlay(TUG_TOY, 1);
+  withCamera(plain, w, h);
+  assert.equal(e.camRide.k, 0);
+  assert.ok(Math.abs(mine - rest(plain)) < 0.02, `${mine.toFixed(3)} across`);
+}));
+for (const [name, w, h] of PHONES) for (const facing of [1, -1] as const) test(`${name}, facing ${facing > 0 ? 'on' : 'back'}: a trolley that goes to and fro on a floor takes him nowhere: the view is as it was, and nothing of the picture swings as it turns about`, () => onToy(TROLLEY_TOY, trolleyToyLayout, () => {
+  const sim = new RealPlay(TROLLEY_TOY, 1), e = withCamera(sim, w, h), st = () => cart0(sim).st, tr = cart0(sim).tr;
+  // (it rolls away from him; he runs after it, hops up on its tray and stands)
+  const away = -tr.home as 1 | -1;
+  sim.stand(tr.x0 - 400, tr.y);
+  for (let i = 0; i < 900 && !(st().phase === 'roll' && st().dir === away && Math.abs(st().x - (tr.home < 0 ? tr.x0 : tr.x1 - TROLLEY.w)) > 20); i++) sim.frame({});
+  sim.stand(away > 0 ? st().x - 130 : st().x + TROLLEY.w + 130, tr.y);
+  for (let i = 0; i < 25; i++) sim.frame({});
+  hopOn(sim, e, away);
+  const turn = new Swing(), dir0 = st().dir;
+  let t = 0, turned = -1;
+  for (let i = 0; i < 30 * 14 && st().phase !== 'home' && !(turned >= 0 && t > turned + 2); i++) {
+    e.player.facing = facing;
+    sim.frame({});
+    t += 1 / 30;
+    assert.equal(e.camRide.k, 0);
+    if (turned < 0 && (st().phase === 'turn' || st().dir !== dir0)) turned = t;
+    turn.frame(e, t > 1.2);
+  }
+  assert.ok(turned > 1.2, `it turned about with him on it at ${turned.toFixed(1)} s`);
+  assert.ok(turn.fast < 2.5 && turn.jerk < 2.5, `about the turn the picture swings by ${turn.fast.toFixed(1)} px a frame at most (${turn.jerk.toFixed(1)})`);
+}));
+test("a river's log takes him nowhere either, whichever way it drifts and he faces: World 2's view is as it was", () => {
+  for (const dir of [1, -1] as const) for (const facing of [1, -1]) {
+    const sim = new RealPlay('2-1', 1), d: DriftInfo = { x0: 2000, x1: 4000, dir, speed: 70, width: 150, offset: 12, baseY: 900 };
+    sim.bare([{ id: 7, x: driftX(d, sim.t), y: 900, width: 150, height: LOG_HEIGHT, type: 'drift', style: 'log', drift: d } as Platform]);
+    const e = withCamera(sim, 412, 915), log = (sim.e as unknown as { platforms: Platform[] }).platforms[0];
+    sim.stand(log.x + 75, 900);
+    const x0 = log.x;
+    for (let i = 0; i < 60; i++) { sim.frame({}); e.player.facing = facing; assert.equal(e.camRide.k, 0); }
+    assert.ok(Math.abs(log.x - x0) > 100, 'it carried him');
   }
 });
 test('the pieces of the rule', () => {
-  const s = newRideCam();
-  for (let i = 0; i < 4; i++) rideStep(s, -1, 1 / 30);
-  assert.ok(s.side === -1 && s.k > 0 && s.k < 1, 'from nowhere it goes straight to the side he is carried to');
-  for (let i = 0; i < 30; i++) rideStep(s, -1, 1 / 30);
+  const s = newRideCam(), on = (n: number, side: number | null) => { for (let i = 0; i < n; i++) rideStep(s, side, 1 / 30); };
+  on(4, -1);
+  assert.ok(s.side === -1 && s.k > 0 && s.k < 1, 'from nowhere it goes straight to the side he is taken to');
+  on(30, -1);
   assert.ok(Math.abs((1000 - rideView(s, 0, 1000, 0, 440, 1 / 30)) / 440 - (1 - RIDE_CAM.behind)) < 1e-9);
-  // (the cart turns about: over in no more than its time, never at once)
+  // (a thing that turned about with him on it would take the view over in its time, never at once)
   let was = rideView(s, 0, 1000, 0, 440, 1 / 30);
-  for (let i = 0; i < 11; i++) { rideStep(s, 1, 1 / 30); const v = rideView(s, 0, 1000, 0, 440, 1 / 30); assert.ok(v >= was && v - was < 30, `${v - was}`); was = v; }
+  for (let i = 0; i < 40; i++) { rideStep(s, 1, 1 / 30); const v = rideView(s, 0, 1000, 0, 440, 1 / 30); assert.ok(v >= was && v - was < 9, `${(v - was).toFixed(1)} px`); was = v; }
   assert.equal(s.side, 1);
-  for (let i = 0; i < 12; i++) rideStep(s, 0, 1 / 30);
+  on(20, null);
   assert.equal(rideView(s, 77, 1000, 90, 440, 1 / 30), 77, 'off it, nothing is left of it');
-  // (heading on and carried on he rides, whichever way he turns; heading on and carried back he crosses, till he turns back himself)
-  assert.deepEqual([crossing(1, 1, 1), crossing(1, 1, -1), crossing(-1, 1, 1), crossing(-1, 1, -1), crossing(-1, 0, 1)], [false, false, true, false, false]);
-  const on = { x: 1000, width: 90, y: 900 }, box = (x0: number, x1: number) => ({ x0, x1, y0: 830, y1: 990 });
-  assert.equal(rideLanding(box(740, 960), on, 1, -1), null, 'behind him');
-  assert.equal(rideLanding(box(1700, 1920), on, 1, 1), null, 'further than a hop');
-  assert.deepEqual(rideLanding(box(1240, 1460), on, 1, 1), box(1240, 1300), 'the near part of one he can hop to');
-  assert.deepEqual(rideLanding(box(700, 860), on, -1, -1), box(800, 860), 'the same to the left');
+  const cart = { x: 1000, width: 90, y: 900 }, box = (x0: number, x1: number) => ({ x0, x1, y0: 830, y1: 990 });
+  assert.equal(rideLanding(box(740, 960), cart, 1, -1), null, 'behind him');
+  assert.equal(rideLanding(box(1700, 1920), cart, 1, 1), null, 'further than a hop');
+  assert.deepEqual(rideLanding(box(1240, 1460), cart, 1, 1), box(1240, 1300), 'the near part of the bank it comes to');
+  assert.deepEqual(rideLanding(box(700, 860), cart, -1, -1), box(800, 860), 'the same to the left');
 });

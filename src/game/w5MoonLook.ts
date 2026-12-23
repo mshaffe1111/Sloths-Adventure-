@@ -549,8 +549,9 @@ function drawGreat(ctx: Ctx, run: W5Moon, m: Moon, i: number, t: number, view: V
   // (the light with him: a soft pool that lies from behind him to its edge, breathing slowly while he stands in it)
   const go = Math.abs(f.front - m.x);
   if (go > 30) {
-    const back = 250, x = f.front - dir * back;
-    const y = nearestY(m, f.front) - 46;
+    // (it goes no further than the last step: past that it lay as a pale cloud on the far bank's soil, by the door; the lead, 12-23)
+    const back = 250, end = m.steps.reduce((a, q) => ((q.x - a) * dir > 0 ? q.x : a), m.x) + dir * 40, front = (f.front - end) * dir > 0 ? end : f.front, x = front - dir * back;
+    const y = nearestY(m, front) - 46;
     shine(ctx, 'with him', x, y, 0.55 + 0.1 * breath, 2.5, 1.35);
     shine(ctx, 'behind him', x - dir * 120, y + 20, 0.34, 1.9, 0.9);
   }
