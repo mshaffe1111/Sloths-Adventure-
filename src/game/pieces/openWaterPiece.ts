@@ -60,7 +60,7 @@ export class OpenWaterPiece implements StagePiece {
   private readonly roots: StiltLedge[][];
   /** what each row is dressed in, its stilts left out: those are `stilts`, behind the ground and the decks they hold; `wet`: the row each one's foot may stand in, `edge`: behind the edge of a bank */
   private readonly dress: ReadonlyArray<readonly StiltDecor[] | undefined>;
-  private readonly stilts: ReadonlyArray<{ post: Stilt; wet: number; edge: boolean }>;
+  private readonly stilts: ReadonlyArray<{ post: Stilt; wet: number; edge: boolean; land?: number }>;
   /** each water's top as it was laid: one that has moved since is a tide's (tidePiece.ts) */
   private readonly laidAt: readonly number[];
   /** where each row's mud is (its front: the x where full gray ends), NaN: it has not started */
@@ -112,7 +112,7 @@ export class OpenWaterPiece implements StagePiece {
         edge = by >= 0 && (d.x - half < ground.x + EDGE || d.x + half > ground.x + ground.width - EDGE);
         if (edge) { wet = by; to = this.rows[by].y + 26; } else to = foot + Math.min(54, ground.height - 14);
       }
-      return { post: { x: d.x, top: deck ? deck.y + PLANKS - 1 : d.b, foot: to, w: d.w, v: d.v ?? 0, flip: d.flip }, wet, edge };
+      return { post: { x: d.x, top: deck ? deck.y + PLANKS - 1 : d.b, foot: to, w: d.w, v: d.v ?? 0, flip: d.flip }, wet, edge, ...(ground && !edge ? { land: ground.y + 6 } : {}) };
       // (a taller stand is behind a lower one: its posts first)
     }).sort((a, b) => a.post.top - b.post.top);
     this.mudAt = this.rows.map(() => NaN);
@@ -479,10 +479,10 @@ export class OpenWaterPiece implements StagePiece {
   }
   /** THE STILTS, behind every deck: one that stands on the ground behind the ground too, one in the water over the water's own picture */
   private drawStilts(ctx: CanvasRenderingContext2D, layer: 'under' | 'back', v: { x0: number; x1: number; y0: number; y1: number }) {
-    for (const { post, wet, edge } of this.stilts) {
+    for (const { post, wet, edge, land } of this.stilts) {
       const r = this.rows[wet], stands = !!r && post.foot > r.y;
       if ((stands && !edge) !== (layer === 'back')) continue;
-      drawLashed(ctx, post, v, stands ? { y: r.y, deep: r.kind === 'gray' ? FOOT.gray : Math.max(FOOT.gray, r.bed - r.y + 4), gray: r.kind === 'gray', moves: r.y !== this.laidAt[wet] } : undefined);
+      drawLashed(ctx, post, v, stands ? { y: r.y, deep: r.kind === 'gray' ? FOOT.gray : Math.max(FOOT.gray, r.bed - r.y + 4), gray: r.kind === 'gray', moves: r.y !== this.laidAt[wet], ...(land !== undefined ? { to: land } : {}) } : undefined);
     }
   }
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
