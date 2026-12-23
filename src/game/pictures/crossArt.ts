@@ -24,8 +24,9 @@ function floor(ctx: CanvasRenderingContext2D, g: CrossGame, C: Material) {
   for (const l of g.lanes) { ctx.fillRect(-0.5, l.y - 0.53, g.cols, 0.05); ctx.fillRect(-0.5, l.y + 0.48, g.cols, 0.05); }
 }
 
-/** the five small ones he carries, told apart by their ears: 0 round, 1 tall, 2 a crest, 3 none and a shell, 4 a beak */
-function small(ctx: CanvasRenderingContext2D, x: number, y: number, k: number, s: number, C: Material) {
+/** the five small ones he carries, told apart by their ears: 0 round, 1 tall, 2 a crest, 3 none and a shell, 4 a beak. They look where they are told to; `arms`, 0 to 1:
+ *  both stretched up */
+function small(ctx: CanvasRenderingContext2D, x: number, y: number, k: number, s: number, C: Material, look = { x: 0, y: 0.01 }, arms = 0) {
   ctx.save();
   ctx.translate(x, y); ctx.scale(s, s);
   ctx.fillStyle = C.beast;
@@ -33,8 +34,12 @@ function small(ctx: CanvasRenderingContext2D, x: number, y: number, k: number, s
   if (k === 0) { dot(ctx, -0.19, -0.26, 0.12, C.beast); dot(ctx, 0.19, -0.26, 0.12, C.beast); }
   if (k === 1) for (const d of [-0.11, 0.11]) { ctx.beginPath(); ctx.ellipse(d, -0.36, 0.07, 0.2, d, 0, TAU); ctx.fill(); }
   if (k === 2) { ctx.beginPath(); ctx.moveTo(-0.2, -0.2); ctx.lineTo(-0.12, -0.46); ctx.lineTo(0, -0.26); ctx.lineTo(0.12, -0.46); ctx.lineTo(0.2, -0.2); ctx.fill(); }
+  if (arms) {
+    ctx.strokeStyle = C.beast; ctx.lineWidth = 0.1; ctx.lineCap = 'round';
+    ctx.beginPath(); for (const d of [-1, 1]) { ctx.moveTo(0.16 * d, 0.06); ctx.lineTo(0.34 * d, 0.06 - 0.2 * arms); ctx.lineTo((0.36 - 0.06 * arms) * d, 0.1 - 0.52 * arms); } ctx.stroke();
+  }
   dot(ctx, 0, 0.12, 0.24, C.beast); dot(ctx, 0, -0.1, 0.21, C.beast); dot(ctx, 0, 0.16, 0.14, C.loose);
-  for (const d of [-0.08, 0.08]) { dot(ctx, d, -0.12, 0.055, C.light); dot(ctx, d, -0.11, 0.028, C.ink); }
+  for (const d of [-0.08, 0.08]) { dot(ctx, d, -0.12, 0.055, C.light); dot(ctx, d + look.x, -0.12 + look.y, 0.03, C.ink); }
   if (k === 4) { ctx.fillStyle = C.pick; ctx.beginPath(); ctx.moveTo(-0.06, -0.05); ctx.lineTo(0.06, -0.05); ctx.lineTo(0, 0.07); ctx.fill(); }
   ctx.restore();
 }
@@ -110,7 +115,12 @@ export function drawCross(ctx: CanvasRenderingContext2D, g: CrossGame, cell: num
   feet((l, x, lift) => foot(ctx, x, l.y, l.who, stick(l, x), lift, C));
   // (the small ones still waiting; the next one is the one on his back)
   const on = g.squares.length;
-  S.waiting.forEach((q: Square, i) => { if (i >= on) small(ctx, q.x, q.y + Math.abs(Math.sin(g.t * 2 + i)) * -0.04, i + 1, 0.8, C); });
+  S.waiting.forEach((q: Square, i) => {
+    if (i < on) return;
+    // (they all watch him; the next one bounces and stretches both arms up to him)
+    const dx = h.x - q.x, dy = h.y - q.y, far = Math.hypot(dx, dy) || 1, next = i === on, b = Math.abs(Math.sin(g.t * (next ? 5 : 2) + i));
+    small(ctx, q.x, q.y - b * (next ? 0.1 : 0.03), i + 1, 0.95, C, { x: (dx / far) * 0.028, y: (dy / far) * 0.028 }, next ? 0.75 + 0.25 * b : 0);
+  });
   const u = h.hop, x = h.fromX + (h.x - h.fromX) * u, y = h.fromY + (h.y - h.fromY) * u - Math.sin(u * Math.PI) * 0.22;
   if (h.state !== 'sit') {
     if (u < 1) { ctx.globalAlpha = 0.25; ctx.fillStyle = C.ink; ctx.beginPath(); ctx.ellipse(h.fromX + (h.x - h.fromX) * u, h.fromY + (h.y - h.fromY) * u + 0.34, 0.22, 0.09, 0, 0, TAU); ctx.fill(); ctx.globalAlpha = 1; }

@@ -226,6 +226,9 @@ test('the thumb has four ways: every corner is said without lifting, right, up, 
     f.slide(dx * 28, dy * 28, 28); assert.equal(four.way, w, `${far} px right, then 28 ${w}`);
     f.up();
   }
+  // (a flick is believed at 12 px when its way is plain, at 24 when it is not)
+  f.down(); f.slide(0, -13, 4); assert.equal(four.way, 'up'); f.up();
+  f.down(); f.slide(14, -12, 4); assert.equal(four.way, null, 'which way?'); f.slide(12, 0, 4); assert.equal(four.way, 'right'); f.up();
   f.down(); f.slide(300, 120, 60, () => { if (four.way) assert.equal(four.way, 'right'); }); f.up();
 });
 test('the thumbs owned: any reader gets every finger, two at once; with no owner the touch layer is as it was; a finger the owner had is dead till it lifts', () => {

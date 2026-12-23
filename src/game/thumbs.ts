@@ -21,6 +21,8 @@ export type FourWayDir = 'left' | 'right' | 'up' | 'down';
 export const FOUR_WAY = {
   /** the thumb goes this far (px) before it says a way, or a new one (Matt's lead and SCOUT-W7, 12-23) */
   step: 24,
+  /** the first way a finger says is believed this soon (px), if it goes twice as far that way as across: a flick must not wait */
+  first: 12,
 } as const;
 
 /**
@@ -45,7 +47,8 @@ export class FourWay implements ThumbReader {
     const w = this.way, on = w === 'right' ? mx : w === 'left' ? -mx : w === 'down' ? my : w === 'up' ? -my : 0;
     this.tip = Math.max(this.tip, on);
     if (on < this.tip) { if (w === 'left' || w === 'right') mx -= w === 'right' ? this.tip : -this.tip; else my -= w === 'down' ? this.tip : -this.tip; }
-    if (Math.max(Math.abs(mx), Math.abs(my)) < FOUR_WAY.step) return;
+    const far = Math.max(Math.abs(mx), Math.abs(my)), across = Math.min(Math.abs(mx), Math.abs(my));
+    if (far < (w === null && far >= 2 * across ? FOUR_WAY.first : FOUR_WAY.step)) return;
     this.x = x;
     this.y = y;
     this.tip = 0;

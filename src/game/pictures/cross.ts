@@ -12,6 +12,8 @@ export const CROSS = {
   hop: 0.15, again: 0.28,
   /** each chair filled, every giant steps this much quicker */
   quicker: 0.95,
+  /** and from this many on, all of them a tenth quicker again: the end of it is a rush */
+  rush: { from: 3, by: 1 / 1.1 },
   /** a chip: he is rubbed out and drawn again (s); this many put him out */
   rub: 0.6, drawn: 0.5, chips: 3,
   /** sitting an animal down, before he has the next (s) */
@@ -25,11 +27,12 @@ export type Walker = 'crocodile' | 'panther' | 'owl' | 'oldest';
 /** a row the giants walk: its ring of squares (`f` a foot), longer than the board so it comes round again; which way; how long a step (s) */
 export interface Lane { y: number; ring: string; way: -1 | 1; beat: number; who: Walker }
 export interface CrossSpec { lanes: readonly Lane[]; /** the shadow comes this long before its foot (s) */ shadow: number; /** the chairs' columns, all in row 0; a wall between */ chairs: readonly number[]; start: Square; /** the small ones waiting, in the order he takes them */ waiting: readonly Square[] }
-/** the first crossing: five chairs, four rows of giants, a bank to stand on after each */
+/** the first crossing: five chairs, four rows of giants, a bank to stand on after each. The last row, before the chairs, is
+ *  a quarter quicker than the scout's (the lead's play) */
 export const CROSS_FIRST: CrossSpec = {
   shadow: 0.5, chairs: [0, 2, 4, 6, 8], start: { x: 4, y: 8 }, waiting: [{ x: 6, y: 8 }, { x: 2, y: 8 }, { x: 7, y: 8 }, { x: 5, y: 4 }],
   lanes: [
-    { y: 1, ring: '.f.f.f......', way: -1, beat: 1.3, who: 'oldest' },
+    { y: 1, ring: '.f.f.f......', way: -1, beat: 1.04, who: 'oldest' },
     { y: 3, ring: '.f.f...f.f..', way: 1, beat: 1.3, who: 'owl' },
     { y: 5, ring: '.f.f...f.f..', way: -1, beat: 1.4, who: 'panther' },
     { y: 7, ring: 'f.f.....f.f.', way: 1, beat: 1.5, who: 'crocodile' },
@@ -72,7 +75,7 @@ export class CrossGame {
   }
 
   /** how long this row's step takes now (s) */
-  beat(l: Lane): number { return l.beat * CROSS.quicker ** this.squares.length; }
+  beat(l: Lane): number { const n = this.squares.length; return l.beat * CROSS.quicker ** n * (n >= CROSS.rush.from ? CROSS.rush.by : 1); }
   /** is a foot down in this square, `ahead` steps from now */
   foot(l: LaneNow, x: number, ahead = 0): boolean { const n = l.ring.length; return l.ring[(((x - l.way * (l.steps + ahead)) % n) + n) % n] === 'f'; }
   /** is a foot about to come down in this square: its shadow is on it */

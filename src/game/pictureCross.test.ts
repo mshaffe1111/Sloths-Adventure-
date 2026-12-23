@@ -20,7 +20,7 @@ test('the first crossing is the scout\'s, square by square, and its rows step th
   assert.deepEqual([1, 3, 5, 7].map(row), ['.f.f.f...', '.f.f...f.', '.f.f...f.', 'f.f.....f']);
   for (const l of g.lanes) l.steps++;
   assert.deepEqual([1, 3, 5, 7].map(row), ['f.f.f....', '..f.f...f', 'f.f...f.f', '.f.f.....'], 'the oldest and the panthers to the left, owls and crocodiles to the right, the ring coming round');
-  assert.deepEqual(g.lanes.map((l) => [l.way, g.beat(l)]), [[-1, 1.3], [1, 1.3], [-1, 1.4], [1, 1.5]]);
+  assert.deepEqual(g.lanes.map((l) => [l.way, g.beat(l)]), [[-1, 1.04], [1, 1.3], [-1, 1.4], [1, 1.5]]);
   for (const y of [2, 4, 6, 8]) assert.equal(g.lane(y), undefined, 'a bank after every row');
 });
 
@@ -41,7 +41,7 @@ test('a foot never comes down without its shadow first, the whole time; on Easy 
     }
     assert.ok(landed > 200);
   }
-  assert.ok(easier(CROSS_FIRST).shadow === 0.75 && easier(CROSS_FIRST).lanes[0].beat === 1.3 * 1.25);
+  assert.ok(easier(CROSS_FIRST).shadow === 0.75 && easier(CROSS_FIRST).lanes[0].beat === 1.04 * 1.25);
 });
 
 test('one slide is one square; held on he goes again after a rest; a turn said in the middle of a hop is kept; he always stops on a square', () => {
@@ -89,6 +89,8 @@ test('he sits them down in any order: each chair once, never through a wall; the
   const q = new CrossGame(CROSS_FIRST, 1), b = q.beat(q.lanes[0]);
   q.squares.push({ x: 0, y: 0 });
   assert.ok(Math.abs(q.beat(q.lanes[0]) - b * 0.95) < 1e-9);
+  q.squares.push({ x: 2, y: 0 }, { x: 4, y: 0 });
+  for (const l of q.lanes) assert.ok(Math.abs(q.beat(l) - (l.beat * 0.95 ** 3) / 1.1) < 1e-9, 'and after the third, all a tenth quicker again');
 });
 
 test('the third chip puts him out, what he filled stays, and he starts clean when he comes in again; a push on out at the foot leaves, a thumb still held does not', () => {

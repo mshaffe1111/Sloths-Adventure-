@@ -1,7 +1,7 @@
 # ENG-W7DIG: carved pictures that play: the three digs and the crossing (12-23)
 
-Branch t-eng-w7face, base 967e46e5. The lead has played the first two digs and put them on Matt's private page. **Matt has not played yet, and nobody
-has played the crossing.** CHECKED = I ran it or looked at it.
+Branch t-eng-w7face, base 967e46e5. The lead has played the first two digs and put them on Matt's private page. They have played the first
+crossing too, and their three notes are in. **Matt has not played yet.** CHECKED = I ran it or looked at it.
 
 **Play it:** `python3 tools/testlink/build.py --toy dig`, then serve `tools/testlink/dist-toy-dig/` (74 files, 20 MB). Built only, not put anywhere.
 Walk to the big carving, stand still, and he is in. Thumb anywhere. The "•••" chip holds the pictures, stone or fireflies, sound, and the plays written down.
@@ -23,9 +23,14 @@ the foot (Easy 0.75, everybody a quarter slower). One slide of the thumb is one 
 
 | Practice hands, 200 plays | sure | ordinary | child | child, Easy |
 |---|---|---|---|---|
-| typical play | 26 s | 30 s | 46 s | 39 s |
-| chips a play | 0.0 | 0.4 | 2.1 | 0.3 |
-| put out by the third chip, a play | 0 | 0.02 | 0.41 | 0.01 |
+| typical play | 25 s | 34 s | 50 s | 44 s |
+| chips a play | 0.0 | 0.6 | 2.4 | 0.4 |
+| put out by the third chip, a play | 0 | 0.03 | 0.49 | 0.01 |
+
+**The lead's three notes (1:19 PM), in:** the last row before the chairs is a quarter faster, and from the third chair on every row is a tenth faster
+again (that cost a child's hand 0.3 chips more, nearly all at the fifth chair). The next one waiting stretches both arms up to him, and all of them watch
+him. And the flick: timed inside the page (`tools/testlink/flicktime.mjs`), finger down to the hop is 30 to 57 ms in the middle, slowest 68. It was 37 to 90;
+the 226 ms the lead saw was mostly the finger script's own slowness. A plain flick is now believed at 12 px. One flick is kept in hand while he hops.
 
 The scout's model said 25, 32 and 42 s and 0, 0.3 and 1.4 chips. Left to right costs no more than nearest first. By a finger on the real page: all five,
 both ways up, 0 to 2 chips in seven of eight plays; in the eighth the third chip put him out with four chairs filled, as it should.
@@ -47,7 +52,7 @@ both ways up, 0 to 2 chips in seven of eight plays; in the eighth the third chip
 
 ## The thumb
 CHECKED with a real touch on the built page: a corner without lifting takes about 0.14 s from the start of the bend till he goes that way, slowest 0.27 s
-on a busy machine. A flick in the crossing takes about 0.2 s from the finger down to the hop. It answers. Whether it feels good only a hand can say.
+on a busy machine. It answers. Whether it feels good only a hand can say.
 
 ## The frame
 One 9 by 9 board both ways up; turned mid-dig on the page, nothing restarts. He may leave and come back to a picture as he left it, and one step away is
