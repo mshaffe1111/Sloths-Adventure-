@@ -203,8 +203,10 @@ export function build56(s: Setting): { layout: DirectLayout; marks: Marks56 } {
   /** a ledge over the water's bank, broad (a step narrower than 220 px is painted as a sawn trunk), and the drop to it: the bank lies close over the
    *  water, so no bare backdrop shows over a deep gap */
   const toWater = (name: string, y: number) => road(name, 230, y);
-  road('6b down to the water', 190, CHINA.y - NEED.table);
-  road('6b a step down', 100, 950);
+  // (a stair down to the water, each step in sight from the one before, a petal over each: from the top of one high ledge a sideways screen showed only the dark, and nobody knew where to go)
+  road('6b down to the water', 110, CHINA.y - NEED.table, (at, y) => ({ petals: [petal(at(80), y)] }));
+  road('6b a step down', 90, 895, (at, y) => ({ petals: [petal(at(45), y)] }));
+  road('6b and another', 90, 1003, (at, y) => ({ lights: [{ kind: 'lantern', x: at(28), floor: y }], petals: [petal(at(62), y)] }));
   ride('6b driven over the water', 275, 275, 'ride', (at, y) => ({ flags: [f(at(60), y), f(at(275 + NEED.ride + 215), y)] }));
   // 6d THE BROKEN BOUGHS: open water, four hops, no two the same; the second the widest, the third bough crumbles, the last holds a butler and his cup
   {

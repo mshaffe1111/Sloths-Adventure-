@@ -161,6 +161,22 @@ export function paintChest(g: G, open: boolean): void {
   beam(g, lid, [x0 - 8, top - 8, 60 - x0, 18], '#d8803c', 2);
   stroke(g, 'rgba(255, 236, 196, 0.85)', 1.6, () => { g.moveTo(x0 - 3, top + 3); g.lineTo(x1, top - 4.6); g.lineTo(45, top - 4.6); });
 }
+/** THE BOW: every ribbon of Dot's, tied where he is meant to look: big and pale, so it is found on red-brown wood and on white lace alike. Its knot at (0, 0), about 58 px
+ *  wide (DIRECT-56; a first-timer took the old rose scrap for dirt, 12-23) */
+export function paintBow(g: G): void {
+  const silk = (path: () => void, box: readonly [number, number, number, number]) => {
+    const c = g.createLinearGradient(0, box[1], 0, box[3]);
+    c.addColorStop(0, '#fffafc'); c.addColorStop(0.5, '#ffdfe9'); c.addColorStop(1, '#f3a9c2');
+    g.beginPath(); path(); g.closePath(); g.fillStyle = c; g.fill(); g.strokeStyle = '#5b2a45'; g.lineWidth = 2; g.lineJoin = 'round'; g.stroke();
+  };
+  for (const s of [-1, 1] as const) {
+    // (a tail, notched; then its loop over it)
+    silk(() => { g.moveTo(s * 2, 2); g.quadraticCurveTo(s * 9, 14, s * 13, 30); g.lineTo(s * 18, 25); g.lineTo(s * 25, 27); g.quadraticCurveTo(s * 19, 11, s * 7, 0); }, [0, 0, 0, 30]);
+    silk(() => { g.moveTo(s * 3, -4); g.bezierCurveTo(s * 10, -20, s * 28, -22, s * 29, -9); g.bezierCurveTo(s * 30, 5, s * 14, 9, s * 3, 4); }, [0, -20, 0, 8]);
+    stroke(g, 'rgba(190, 84, 128, 0.6)', 1.6, () => { g.moveTo(s * 6, -1); g.quadraticCurveTo(s * 14, -8, s * 22, -8); g.moveTo(s * 6, 2); g.quadraticCurveTo(s * 13, 1, s * 18, 0); });
+  }
+  silk(() => { g.moveTo(-6, -5); g.quadraticCurveTo(0, -8, 6, -5); g.quadraticCurveTo(8, 1, 5, 6); g.quadraticCurveTo(0, 8, -5, 6); g.quadraticCurveTo(-8, 1, -6, -5); }, [0, -7, 0, 7]);
+}
 /** a drawer out, TUG.w by TUG.h, its front on the left: a box with a dovetailed side, its front board taller, and a corner of a napkin over the rim */
 export function paintDrawer(g: G): void {
   const w = TUG.w / 2, h = TUG.h;
