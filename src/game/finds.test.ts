@@ -68,6 +68,9 @@ test('each find sits in its own stage, on ground the player can reach, clear of 
       continue;
     }
     const c = f.c!;
+    // (or it lies in plain sight as itself, with a picture of its own: plainFindArt.ts, the lead, 12-23)
+    const plain = (c as { plain?: boolean }).plain === true;
+    if (plain) assert.ok(PLAIN_FINDS[expected.id], `${l.id}: in plain sight, so it needs a picture of its own`);
     const inWater = !!stage.openWater?.some((w) => c.x > w.x0 && c.x < w.x1 && c.y > w.y && c.y < w.bed);
     // (on dry ground, the lead's second ruling of 12-23, 6-5's rattle: every rule below but the fern's)
     if (plain && inWater) {
@@ -80,9 +83,6 @@ test('each find sits in its own stage, on ground the player can reach, clear of 
       }
       continue;
     }
-    // (or it lies in plain sight as itself, with a picture of its own: plainFindArt.ts, the lead, 12-23)
-    const plain = (c as { plain?: boolean }).plain === true;
-    if (plain) assert.ok(PLAIN_FINDS[expected.id], `${l.id}: in plain sight, so it needs a picture of its own`);
     assert.equal(c.hidden, !plain && expected.kind !== 'note' && expected.kind !== 'snail', `${l.id}: a fern hides it, unless it is a note, the snail or in plain sight`);
     const plat = stage.platforms.find((p) => p.type === 'solid' && c.x >= p.x && c.x <= p.x + p.width && Math.abs(p.y - (c.y + 26)) < 1);
     assert.ok(plat, `${l.id}: the find stands on a solid platform`);
