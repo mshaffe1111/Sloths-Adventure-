@@ -234,7 +234,7 @@ a ledge). A lone short hop is not counted. Known false alarm: 5-5 upright x 7,93
 
 **Learned.** A tool that makes a picture is checked against the game first, spot by spot, before anything it says is passed on. Three times today a stranger's or the lead's eye found what it had passed. And a hero who stands still is only half the game: look from the air as well.
 
-## 12-23, the afternoon: J9 read, what the tools learned, World 6 begun (3:38 PM ET)
+## 12-23, the afternoon: J9 read, what the tools learned, World 6 begun (3:34 PM ET)
 
 | what | code | proof |
 |---|---|---|
