@@ -23,13 +23,13 @@ const bend = (r: ClawRoot, t: number): number => Math.sin(t * Math.PI * (1.3 + a
 type Pic = { cv: HTMLCanvasElement; x: number; y: number; w: number; h: number };
 type P = readonly [number, number];
 /** a picture over world box x0..x1, y0..y1, drawn in world px */
-function sheet(x0: number, y0: number, x1: number, y1: number, draw: (c: CanvasRenderingContext2D) => void, K = SHARP): Pic {
+function sheet(x0: number, y0: number, x1: number, y1: number, draw: (c: CanvasRenderingContext2D) => void, K = SHARP, inHour = true): Pic {
   const cv = document.createElement('canvas');
   cv.width = Math.ceil((x1 - x0) * K); cv.height = Math.ceil((y1 - y0) * K);
   const c = cv.getContext('2d')!;
   c.scale(K, K); c.translate(-x0, -y0); c.lineCap = c.lineJoin = 'round';
   draw(c);
-  const hour = skyHour();
+  const hour = inHour ? skyHour() : null;
   if (hour) layHour(c, hour.wood, x0, y0, x1 - x0, y1 - y0);
   return { cv, x: x0, y: y0, w: cv.width / K, h: cv.height / K };
 }
@@ -301,16 +301,46 @@ function stamp(ctx: CanvasRenderingContext2D, host: PieceHost | null, cv: HTMLCa
   const k = cv.height / h;
   ctx.drawImage(cv, 0, (from - y) * k, cv.width, (to - from) * k, x, from, w, to - from);
 }
+/** a stilt on bare paper (ENG-W6STROKE): whole this far over and under a root it holds, then gone over `fade` (px) */
+const SHOWN = { whole: 130, fade: 170 } as const;
+/** the stretches of it that are seen round the roots it holds (their middles, y); two that would meet are one */
+const shown = (at: readonly number[]): Array<[number, number]> => {
+  const out: Array<[number, number]> = [], R = SHOWN.whole + SHOWN.fade;
+  for (const y of [...at].sort((a, b) => a - b)) { const l = out.at(-1); if (l && y - R < l[1]) l[1] = y + R; else out.push([y - R, y + R]); }
+  return out;
+};
+/** one such stretch, one picture: the stilt as it stands there, run out into the paper at both ends (and into gray water a hand under its top) */
+function heldStilt(s: StiltRoot, y0: number, y1: number): Pic {
+  const body = stilt(s, 'body'), foot = stilt(s, 'foot'), join = s.foot - FOOT;
+  const low = Math.min(y1, s.water && !s.water.clear && s.water.tide === undefined ? s.water.y + 60 : Infinity, s.foot + 14), top = Math.max(y0, s.top), at = join < low ? foot : body, x0 = s.x + at.x, wide = at.w;
+  const pic = sheet(x0, top, x0 + wide, low, (c) => {
+    for (let y = join; y > top; y -= STEP) if (y - STEP < low) c.drawImage(body.cv, s.x + body.x, y + body.y, body.w, body.h);
+    if (join < low) c.drawImage(foot.cv, s.x + foot.x, join + foot.y, foot.w, foot.h);
+    c.globalCompositeOperation = 'destination-out';
+    for (const [a, b] of [[top, top + SHOWN.fade], [low, low - (low < y1 ? 60 : SHOWN.fade)]] as const) {
+      const g = c.createLinearGradient(0, a, 0, b);
+      for (const [u, k] of [[0, 1], [0.3, 0.8], [0.65, 0.35], [1, 0]] as const) g.addColorStop(u, `rgba(0, 0, 0, ${k})`);
+      c.fillStyle = g;
+      c.fillRect(x0, Math.min(a, b), wide, Math.abs(b - a));
+    }
+    c.globalCompositeOperation = 'source-over';
+  }, 1.5, false); // (its two pictures have the stage's hour already)
+  body.cv.width = foot.cv.width = 0;
+  return pic;
+}
 
 class ClawRootPiece implements StagePiece {
   readonly kind = 'clawRoot';
   readonly layers: readonly PieceLayer[] = ['back', 'world'];
   /** the stilts, behind the floors and him: each its foot and its body's tile */
   private readonly stilts: Array<{ s: StiltRoot; foot: Pic | null; body: Pic | null }>;
+  /** on bare paper (stroke.ts): what is seen of them, only by the roots they hold */
+  private readonly held: Array<{ x: number; y0: number; y1: number; make: () => Pic; pic: Pic | null }> = [];
   /** each picture, the box it shows in, and where (a trunk's run is one picture, drawn one over another up out of the view) */
   private readonly rows: Array<{ x0: number; x1: number; y0: number; y1: number; run?: number; make: () => Pic; pic: Pic | null; /** drawn behind the floors: a tree that goes up into a storey (its picture hangs lower than its solid) */ behind?: boolean; /** it stands in water that moves */ wet?: StiltRoot['water'] }>;
-  constructor(roots: readonly ClawRoot[], behind: readonly StiltRoot[], /** the stage's own open waters: a tide moves its row */ private readonly waters: ReadonlyArray<{ y: number; kind: string }>) {
-    this.stilts = behind.map((s) => ({ s, foot: null, body: null }));
+  constructor(roots: readonly ClawRoot[], behind: readonly StiltRoot[], /** the stage's own open waters: a tide moves its row */ private readonly waters: ReadonlyArray<{ y: number; kind: string }>, /** a stage that begins as ink on bare paper (stroke.ts) */ paper = false) {
+    this.stilts = paper ? [] : behind.map((s) => ({ s, foot: null, body: null }));
+    if (paper) for (const s of behind) for (const [y0, y1] of shown(roots.filter((r) => r.grown?.some((g) => g.on === 'stilt' && g.x === s.x)).map((r) => r.y + r.thick / 2))) this.held.push({ x: s.x, y0, y1, make: () => heldStilt(s, y0, y1), pic: null });
     this.rows = roots.flatMap((r) => {
       const t = r.trunk, foot = r.y - 160, low = Math.max(r.y + r.thick + PAD, ...(r.feet ?? []).map((f) => f.y + 50));
       return [
@@ -330,7 +360,15 @@ class ClawRootPiece implements StagePiece {
   step() { /* the engine moves him (engine.ts clawMove) */ }
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     const v = host.view, x0 = v.x - 60, x1 = v.x + v.w / v.zoom + 60, y0 = v.y - 60, y1 = v.y + v.h / v.zoom + 60;
-    if (layer === 'back') for (const q of this.stilts) this.drawStilt(ctx, host, q, x0, x1, y0, y1);
+    if (layer === 'back') {
+      for (const q of this.stilts) this.drawStilt(ctx, host, q, x0, x1, y0, y1);
+      for (const q of this.held) {
+        if (q.x + 170 < x0 || q.x - 170 > x1 || q.y1 < y0 || q.y0 > y1) continue;
+        if (canvasLost(q.pic?.cv, 'clawRoot')) q.pic = null;
+        const { cv, x, y, w, h } = (q.pic ??= q.make());
+        if (!host.inked?.(ctx, cv, x, y, w, h)) ctx.drawImage(cv, x, y, w, h);
+      }
+    }
     for (const q of this.rows) {
       if (!!q.behind !== (layer === 'back') || q.x1 < x0 || q.x0 > x1 || q.y1 < y0 || q.y0 > y1) continue;
       if (canvasLost(q.pic?.cv, 'clawRoot')) q.pic = null;
@@ -384,4 +422,4 @@ class ClawRootPiece implements StagePiece {
   }
 }
 
-export const CLAW_ROOT_PIECE: PieceKind = { id: 'clawRoot', start: (stage) => (stage.clawRoots?.length || stage.stiltRoots?.length ? new ClawRootPiece(stage.clawRoots ?? [], stage.stiltRoots ?? [], stage.openWater ?? []) : null) };
+export const CLAW_ROOT_PIECE: PieceKind = { id: 'clawRoot', start: (stage) => (stage.clawRoots?.length || stage.stiltRoots?.length ? new ClawRootPiece(stage.clawRoots ?? [], stage.stiltRoots ?? [], stage.openWater ?? [], !!stage.stroke) : null) };
