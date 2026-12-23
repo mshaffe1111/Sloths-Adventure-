@@ -98,7 +98,7 @@ The whole unit suite on this head (the lead, 3:57 PM: once for all of World 6, o
   - Easy's quickest kids came in under two minutes (117.3 s; 12 of 40 by touch). Easy has one stump more in rows 3, 6b and 6c.
 - castBots, seeds 1 to 40, fake and touch, both settings, all five tiers (the expert on Normal alone): **40 of 40 each, 0 lifted**, the quickest 123.4 s (kid, Easy, touch).
 - The lock against ef97eb376, 16 layouts: 101 of 102 stages unchanged, only 6-1 moved. drawcheck 6-1 PASS both shapes. tsc clean. Own test, handMadePace, fallEnds, dotLines 38 of 38. heldcheck and generality PASS.
-- **Frame time: RED, and it is World 6's look, not this level.** Against 4-3 (bar 1.2x), first walk, 1,500 frames upright and 700 sideways, on 4c35331aa: 1.29x upright, 1.37x sideways. Second walk, 700 frames, on 63ba8f823, with World 6's own rolled 6-2 beside it:
+- **Frame time: RED, and World 6's own rolled 6-2 is red the same.** So most of it comes with the world's look. Against 4-3 (bar 1.2x), first walk, 1,500 frames upright and 700 sideways, on 4c35331aa: 1.29x upright, 1.37x sideways. Second walk, 700 frames, on 63ba8f823, with World 6's own rolled 6-2 beside it:
 
 | middle ms (95th) | 6-1 | 6-2 | 4-3 |
 |---|---|---|---|
@@ -106,4 +106,6 @@ The whole unit suite on this head (the lead, 3:57 PM: once for all of World 6, o
 | sideways | 49.1 (73.1) = 1.33x | 48.2 (102.5) = 1.31x | 36.8 (65.9) |
 
   What a frame paints upright, in whole screens: the far strips 2.56 in 6-1, 1.37 in 6-2, 1.46 in 4-3; the soil's shading 0.83, 1.19 and 0.34. These are this machine's times, not a phone's.
+  Not known: why 6-1 paints nearly twice 6-2's far strips. The level names no strip; its height may be the reason.
+- The one kid in 40 lifted at the crux on 4c35331aa (x 23,794, fake thumb) did not come back on these 40 seeds. The crux itself is unchanged, so another seed may show it.
 - Learned: run castBots with the FAKE thumb as well as touch before calling a level done: the trap showed on the fake one only.
