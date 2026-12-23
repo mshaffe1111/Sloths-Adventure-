@@ -425,6 +425,9 @@ const PAINT: Record<WaterFrame, (g: CanvasRenderingContext2D, w: number, h: numb
       g.lineWidth = 1.6;
       g.stroke();
     }
+    // (gone the hour's way with all that grows, its light left in it: skyHours.ts)
+    const hour = skyHour();
+    if (hour) layHour(g, hour.wood, 0, 0, w, h, 0);
   },
   fish(g, w, h, i) {
     // (a dim shape in the water's own deep colour, the hour's: no line round it, no eye. Three builds, two tail beats each)
