@@ -32,7 +32,7 @@ test('HE RUNS OVER IT, and it goes under his friend: down in the sand, out by th
 
 test('A TILE ALONE: it holds 1.1 s from the first foot, whoever\'s it is; under Pokey too, and out of the sand he hops; it is never whole on top of him', () => {
   onAlong('normal', () => {
-    const q = goer(), c = q.k.hall!.tiles[0]; q.wait(() => q.r.p.grounded, 1); q.to(C[0][0] - 30); q.wait(() => false, 0.5); assert.ok(Number.isNaN(c.t), 'beside it is not on it');
+    const q = goer(), c = q.k.hall!.tiles[0]; q.wait(() => q.r.p.grounded, 1); q.to(C[0][0] - 30); q.wait(() => false, 0.5); assert.ok(Number.isNaN(c.t), 'beside it is not on it'); Object.assign(q.r.p, { x: C[0][0] - 4, vx: 0 }); q.wait(() => false, 0.2); assert.ok(Number.isNaN(c.t), 'nor is a toe'); q.to(C[0][0] - 30);
     q.to(895, () => false); let t = c.t; while (!c.gone && t < 3) { q.frame(); t += 1 / 30; } assert.ok(Math.abs(t - 1.1) < 0.08, `${t.toFixed(2)} s`); q.wait(() => q.r.p.grounded && q.r.p.y > ALONG.floor + 60, 2); assert.equal(Math.round(q.r.p.y), ALONG.floor + HEAVY.deep); const hp = q.r.p.hp;
     q.wait(() => false, 4); assert.ok(c.gone, 'he is in it: it stays open'); q.to(1050); assert.ok(q.r.p.x > C[0][1] && q.r.p.y === ALONG.floor && q.r.p.hp === hp, `at ${q.r.p.x.toFixed(0)}, ${q.r.p.y}`); q.wait(() => !c.gone, 4); assert.ok(!c.gone && !c.plat.broken);
   });

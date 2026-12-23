@@ -10,8 +10,8 @@ import type { Platform } from './types.ts';
 export const HEAVY = {
   /** a tile holds so long from the first foot (s: World 7's one number), and is whole again so long after the last one is out of its hole (s) */
   holds: 1.1, whole: 2.5,
-  /** half the width of his feet, and of Pokey's (px); a tile is so thick; the sand is this deep under the floor */
-  foot: 14, hero: 14, thick: 26, deep: 90,
+  /** half the width of his feet (px); Pokey's middle has to be over it: a hop off its very edge, a toe on it, is a hop (seen in a play by touch); a tile is so thick; the sand is this deep under the floor */
+  foot: 14, hero: 0, thick: 26, deep: 90,
   /** spare on a tile for the last heel of two, if their own feet started it (s) */
   spare: 0.12,
   /** the plate's dents, from its left end (px); the door's width and height; so far past it he stops and looks back */
