@@ -279,13 +279,22 @@ builders' table asks the levels' registry through direct/laidLevel.ts: my import
 | five bots, seeds 1 to 3 (the expert plays Normal only) | 50bc1c35a | 5-5 to 5-8: 27 of 27 each. **5-9: 24 of 27.** All reach the shrine; three stood stuck 20 s and were rescued: x 3,527 to 3,541 Normal (twice), x 6,121 Easy. Told DIRECT-59 |
 | World 5's test files | 1d1b60fc8 | 555 pass, 12 red: the ones named in OLD-PIECES.md section 2, none new |
 | easyMode 4 | 50bc1c35a | RED: Easy flags with no heart on 5-5 and 5-9; DIRECT-55 and 59 have pushed cures |
-| NOT run on J7 | | clipcheck, kbdcheck, paintcheck, the whole suite, Worlds 1 to 4 and 6 to 10 beyond the lock and drawcheck |
+| **reds J7 went out with and I had not named** | 50bc1c35a | flagSpan 1 and groundwork 4 (my ring cure took the hand-laid levels from them; cured c92a086a3); perchBody, perchFooting, perchVine, 4 cases (my small copies; cured 75fe01d5e); stageQuality "one species" (a sample with no World 5 left). Two were found by DIRECT-59 and 56. ROOT CAUSE: I ran the files I picked, not the suite. FROM NOW ON: the whole suite before a base is handed out |
+| clipcheck | 21ef24994 | PASS (83 known), 667 s |
+| the lock, the tip against J7 | 53bbec5d6 | 3264 builds: 2-8 alone moved (Normal: its flags; Easy: its flags and the hearts by them) |
+| NOT run on J7 | | kbdcheck, paintcheck, Worlds 1 to 4 and 6 to 10 beyond the lock and drawcheck; the whole suite is running on 75fe01d5e |
 
 **The medals (e3ecf5f2e, 1d1b60fc8), by the lead's order.** What tempts him is read off the level's own rows (src/game/w5Tempt.ts): one he came right by and left is a "no". Measured, 108 bot plays
 (logs/medal-counts.txt): one play of World 5 on Normal gives 23 to 30 treats left alone and 3 to 4 orchid flowers of about 8. Cake Dodger 10/40/120 as it was; Orchid Catcher 3/15/40 on a NEW counter
 (`roadOrchids`), the old petals kept and read by no medal, the saved ids unchanged (orchids_25, _150, _500). Not One Crumb reads all of World 5; a slipped stage comes off the record by a clean clear, and
 the medal's page names it (pics/medal-page-upright.png, medal-page-sideways.png). Tests: w5Tempt 9 of 9, with two saves written by 0.10.19's own code. badges.test: the one-stage test reads its orchid
 number off the laid stages (the lead's yes); the counters test was GIVEN the new counter as one more input, what it asks is the same.
+
+**2-8's flags (d12060a0a), by the lead's order.** All 16 layouts had 2 to 5 stretches over 2,300 px, the longest 3,630. easyMode.ts capFlagSpans, the pass that already caps every hand-built stage at
+4,000, is asked once more for 2-8 with 2,290 (1,990 before the shrine) and only its banks to stand on, last of all, so nothing else moves. No bot plays 2-8 to the end on any tree (sealed door).
+Rough, named: on layout 1 a heart hangs in front of the flag at x 9,299 until he takes it; layout 10 has two flags 456 px apart. pics/2-8-new-flags.png.
+
+**8-4 as played is dark from its first step** (safeStart.test asked with a page): for World 8's rebuild.
 
 ## J6.2: made here
 - **5-9's draw breach CURED:** a bough, and a puff or spark, is drawn from a small copy near its drawn size (frameCopy.ts, its test 4 of 4), not from the full picture. Sideways at x 6715: 36.75

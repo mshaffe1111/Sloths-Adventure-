@@ -53,7 +53,7 @@ Red now for want of such a move: w5Play 2, w5Order 4, w5QA5 1 and 4, w5QA6 11, w
 ## 3. The 33 test files that never open a page (CHECKED: each run on e186bb7f5 WITH the page helper `headlessDom.ts`; logs/paged-*.txt)
 Without a page the game's list still hands them the old 2-8, 6-8, 7-4 and 8-4 and leaves out 4-D and 5-M: they judge levels nobody plays. World 5 is the same either way.
 
-**25 are green with a page. View: KEEP, add the one import line, nothing else:** bossAI, budArt, ctestSurvey, dipWayOut, finds, findsPlaced, flowerReach, giantBoss, glideStages, goalsEasy, harpy,
+**25 are green with a page. DONE (c92a086a3): each has the import line, and each was asked which stages it is handed (before: 2-8 at 19,232 px and no 4-D; now 19,659, the played one):** bossAI, budArt, ctestSurvey, dipWayOut, finds, findsPlaced, flowerReach, giantBoss, glideStages, goalsEasy, harpy,
 jumpTrails, keepArt, layoutMemory, liftRide, petals, pickups, platformPlan, quotaReach, reachMemo, river, sheetWarm, sovereign, stageManifest, stagePlanGoals.
 
 **8 are red with a page. None is a file to delete:**
@@ -64,13 +64,21 @@ jumpTrails, keepArt, layoutMemory, liftRide, petals, pickups, platformPlan, quot
 | easyMode | 4 | Easy flags with no heart on 5-5 and 5-9; red without a page too | KEEP; DIRECT-55 and 59 are curing the levels |
 | levels | 1, 2, 12 | 4-D (Dot's flight) and 5-M have no floor at the start or the exit, and no row in the seed table | rewrite: those two are asked by their own tests |
 | levels | 4 | "no stage wider than 30,000 px". 30 stages are wider now (4-7 is 49,950) | rewrite: the cap is older than the hand-laid levels, and it is seconds that matter |
-| levels | 7 | **2-8 as played: flags up to 3,438 px apart; the rule is 2,300** | YOUR CALL: a live level breaks the rule, or the rule needs a word for it. The test is right to ask |
+| levels | 7 | **2-8 as played: flags up to 3,438 px apart; the rule is 2,300** | a real fault. CURED in the level (d12060a0a, w2Flags.test.ts): all 16 layouts broke it, up to 3,630 px |
 | skills | 5 | 4-D: no floor at the start | rewrite as levels 1 |
 | zones | 7, 8 | 4-D has no zones and no floor at the start | rewrite as levels 1 |
 | recipes | 1, 2 | 2-8 has no recipe: it is laid by hand | rewrite: ask only the stages the generator builds |
 | recipes | 4 | 4-D: two flags 271 px apart | rewrite as levels 1 |
 | ascentFair | 3 | old seeds of 7-4 and 8-4: the laid 7-4's floor runs past the level's edge, as laid levels do | rewrite: keep the seeds of the climbs still generated |
-| safeStart | 1 | 8-4 as played is dark from its first step | rewrite, if you agree that a lit dark is that level's look and no hurt; else it is 8-4's fault |
+| safeStart | 1 | 8-4 as played is dark from its first step | THE LEAD: a true finding, for World 8's rebuild. The test keeps judging as it does |
 
 ## 4. Since this list was made
 Section 0 is cured (e3ecf5f2e, 1d1b60fc8): the medals count what is laid. The `cakes` record stays, Not One Crumb reads it. medalStats 1 and 2 stay as they are until the pieces go.
+
+**Ruled by the lead, 12-22 11:33 PM:** the 25: done. The seven with cases to rewrite: 12-23. The code no stage lays, with its tests: 12-23, after J7.1, one commit.
+
+## 5. More for the seven (found after the list)
+- **realPlay 8** (it reads the old builders' table, which gave it an EMPTY 4-8 until J6.2): now it sees the played 4-8 and names "a 300 px pit at x 10,765 (floor 1440, 200 deep)". CHECKED in the
+  real engine: he gets out of it to the left and to the right. The test's number for a jump out is too strict there; no fault of 4-8.
+- **stageQuality "a row or an arc of flowers is one species"**: its sample leaves out levels laid by hand, World 5 has no other: 125 neighbours, it wants more than 150. Six stages a world instead of
+  four give 163, 0 mixed. Asked of the lead.
