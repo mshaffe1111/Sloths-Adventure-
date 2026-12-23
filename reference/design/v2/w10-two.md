@@ -14,14 +14,14 @@
 ### ★ 1. Hold on, she's got the pin
 - **A child says:** "Get down low! Now hold on, HOLD ON! ...We went right over!"
 - **Rule:** the net hangs in big squares, each by two pins. He climbs about on one, as on any net. When he puts both thumbs down, Dot pulls the pin behind him, and **the whole square swings away on the other one, with him on it.** Its corner catches on the next post. Click.
-- **The choice is where he is when it goes.** This is real, not made up (a net 320 px wide, the game's own gravity):
+- **The choice is where he is when it goes.** This is real, not made up (a net 320 px wide, the gravity he falls with in the game, 2,500):
 
 | He is holding on | It takes him | In |
 |---|---|---|
-| low, under the pin she pulls | **about 600 px across** | 1.4 s |
-| low, under the pin that stays | 260 px across **and 130 px up.** The square doesn't get all the way round, so step off at the top or be swung back | 1.5 s |
-| in the middle | 320 px across, level | 1.4 s |
-| high, by the pin she pulls | down, nearly the height of the net | 1.1 s |
+| low, under the pin she pulls | **about 600 px across** | 1.1 s |
+| low, under the pin that stays | 260 px across **and 130 px up.** The square doesn't get all the way round, so step off at the top or be swung back | 1.1 s |
+| in the middle | 320 px across, level | 1.1 s |
+| high, by the pin she pulls | down, nearly the height of the net | 0.8 s |
 
 - **Grows:** one square, over a wide ledge. Then over the drop. Then a ledge that only the low corner reaches, and one that only the other corner does. Then the two soldiers are standing on the net he needs. They hold on too, with their eyes shut.
 - **Turns:** the thunder. With four seconds, does he go now, or sit it out? If he is in the air when it comes, he had better have both thumbs down. He has.
@@ -99,6 +99,6 @@
 - **How hard,** child and grown-up on Normal, aims only: 10-6 7 and 3. 10-8 **8 and 3** (it was 9 and 4).
 - **Not on Matt's page:** the old games' names. The pages show our game.
 
-**What I checked.** 4-9's tower, the climbing net and Dot's knot are in the code on main (`src/game/spire/`, `net.ts`, `w4Kit.ts`): read, not played today. The old games: one search each, summaries only. The searches bore out the eight pins, the hammered run buttons, bumping from below, the lifts on the tower's outside, and two sticks that tip a bar. **Not borne out there:** doors through the tower (Matt says so himself, and 4-9 has them). The swing is a stiff square with no wind, and a sloth a third of the net's weight: right in kind, not to the pixel. With a little drag the square stops 2 to 5 degrees short of the post, so the catch has to reach out for it.
+**What I checked.** 4-9's tower, the climbing net and Dot's knot are in the code on main (`src/game/spire/`, `net.ts`, `w4Kit.ts`): read, not played today. The old games: one search each, summaries only. The searches bore out the eight pins, the hammered run buttons, bumping from below, the lifts on the tower's outside, and two sticks that tip a bar. **Not borne out there:** doors through the tower (Matt says so himself, and 4-9 has them). The swing is a stiff square with no wind, and a sloth a third of the net's weight: right in kind, not to the pixel. With a little drag the square stops 1 to 5 degrees short of the post, so the catch has to reach out for it. If 1.1 s feels hurried in the hands, a gentler pull changes the time and not the distance.
 
 Sources: [Zeke's Peak and its older brother](https://en.wikipedia.org/wiki/Ice_Cold_Beer) · [Donkey Kong, 100 m](https://mariowiki.com/100m) · [Track & Field](https://en.wikipedia.org/wiki/Track_%26_Field_(video_game)) · [Mario Bros.](https://strategywiki.org/wiki/Mario_Bros.) · [Tower Toppler](https://www.wikiwand.com/en/articles/Castelian)

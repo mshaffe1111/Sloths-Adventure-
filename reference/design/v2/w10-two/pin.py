@@ -1,6 +1,6 @@
 # a square net panel, hung by its top two corners. Pull one pin: it swings on the other. Where does a sloth holding it end up?
 import math
-g=1500.
+g=2500. # physics.ts PHYS.gravDown
 def swing(s,m,px,py,damp):  # pivot = top-right corner (0,0), y down; sloth mass m (panel=1) at panel point (px<=0,py>=0)
     I=2/3*s*s+m*(px*px+py*py); th=0.;w=0.;dt=1/240;t=0
     pts=[(-s/2,s/2,1.),(px,py,m)]
