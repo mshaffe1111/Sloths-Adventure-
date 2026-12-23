@@ -73,6 +73,24 @@ test('under a row there is no gap to the foot of the view: each goes on down in 
         const top = rowAt('back', q, vh, ps, 402).top;
         for (let x = 3; x < vw; x += 37) for (let y = top + 2; y < vh; y += 9) assert.ok(rects.some((r) => r[0] <= x && r[2] >= x && r[1] <= y && r[3] >= y), `${vw}x${vh}, ${up} up: nothing at ${x}, ${y.toFixed(0)}`);
       }
+      // (the picture steps sharper: one row is cut anew a frame, the other still drawn from its old size, scaled into the same place: remake.ts, REL-51)
+      const { newFrame, noFrames } = await import('./remake.ts');
+      const { vw, vh, ps } = VIEWS[0], q = highOf(C, cam(2500, vh), vw, vh, ps)!, seen = new Set<unknown>();
+      const frame = (dpr: number) => {
+        newFrame();
+        const at: string[] = [], sizes = new Set<number>();
+        let cut = 0;
+        const ctx = { drawImage: (cv: unknown, ...n: number[]) => { if (!seen.has(cv)) { seen.add(cv); cut++; } at.push([n[4], n[5]].map((v) => v.toFixed(1)).join()); sizes.add(+(n[2] / (n[6] * dpr)).toFixed(2)); }, fillRect() {} } as unknown as CanvasRenderingContext2D;
+        drawHigh(ctx, q, 100, vw, vh, ps, dpr, { a: 'evening', b: 'evening', k: 0 });
+        return { cut, at: at.length, sizes: [...sizes].sort() };
+      };
+      for (let i = 0; i < 3; i++) frame(1.5);
+      assert.deepEqual(frame(1.5).sizes, [1], 'each px of it a px of the screen');
+      const steps = [frame(2), frame(2), frame(2)];
+      assert.deepEqual(steps.map((r) => r.cut), [1, 1, 0], 'two rows, one a frame');
+      assert.deepEqual(steps.map((r) => r.sizes), [[0.75, 1], [1], [1]], 'the one that waits is drawn from its old size');
+      assert.ok(steps.every((r) => r.at === steps[2].at), 'and nothing is left out meanwhile');
+      noFrames();
     } finally {
       g.Image = had;
     }

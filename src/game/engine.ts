@@ -278,6 +278,7 @@ import { drawBossFighter, drawHazards } from './bossArt.ts';
 import { drawAura } from './readable.ts';
 import { bounceAuraBox } from './bounceArt.ts';
 import { FrameGovernor, startQuality, noteStepDown, noteStepUp } from './frameGovernor.ts';
+import { madeLast, newFrame } from './remake.ts';
 import { gpuProfOn, profBegin, profEnd, profMark } from './gpuProf.ts';
 import { perfEnabled, perfLog, perfNote } from './perfLog.ts';
 import { dotHelp, seenSkills } from './dotGuideHelp.ts';
@@ -2117,8 +2118,8 @@ export class GameEngine {
       if (recorder.on) this.recordFrames(elapsed, now);
       this.lastJs = { upd: tUpd, draw: tDraw };
       // judge the real frame gap: too slow for a moment -> a lighter picture (never while a menu holds the game, or once at the lightest)
-      if (!this.isPaused && (this.quality < 2 || (polishEnabled() && polishTier() < 2)) && this.gov.feed(elapsed)) this.stepQuality();
-      else if (!this.isPaused && this.quality === 2) this.gov.feed(elapsed);
+      if (!this.isPaused && (this.quality < 2 || (polishEnabled() && polishTier() < 2)) && this.gov.feed(elapsed, madeLast())) this.stepQuality();
+      else if (!this.isPaused && this.quality === 2) this.gov.feed(elapsed, madeLast());
       // at the lightest picture and still under 10 frames a second for a while: the browser itself is the trouble (slowTip.ts)
       if (!this.isPaused && this.slowWatch.feed(elapsed, this.gov.lastAvg, this.quality === 2 && !(polishEnabled() && polishTier() < 2))) {
         if (recorder.on) recorder.glitch('slowtip', `avg ${Math.round(this.gov.lastAvg)}ms`);
@@ -9728,6 +9729,7 @@ export class GameEngine {
    * Main Render Pass
    */
   public render() {
+    newFrame(); // (one remake a frame: remake.ts)
     const ctx = this.ctx;
     const dpr = this.renderDpr();
     const world = WORLDS_DATA[this.currentStage.config.worldIndex - 1] || WORLDS_DATA[0];

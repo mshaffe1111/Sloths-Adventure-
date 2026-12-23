@@ -11,6 +11,7 @@ import { newStillView, stillView } from './stillView.ts';
 import { getSceneSeed, onSceneSeedChange } from './sceneSeed.ts';
 import { canvasLost } from './canvasLost.ts';
 import { fitInkRow, inkTop } from './stripInk.ts';
+import { myTurn } from './remake.ts';
 import { asideIn, drawAside, letAsideGo, makeHalf, spentCopies } from './stripAside.ts';
 import { drawPaintedLeaf } from './leafSprites.ts';
 import { drawPetal } from './petalSprites.ts';
@@ -2185,6 +2186,12 @@ function makeFit(img: HTMLImageElement, sky: Layer | null, pitch: number, dh: nu
   const skyY = d * SKY_OVERLAP - sh;
   const oy = sky ? Math.ceil(-skyY) : stripUp ? Math.ceil(stripUp.room * k) : 0;
   let part = going?.img === img && going.key === key ? going : null;
+  const sliced = fitSliced || !!part, shown = fitAway || list.some((x) => x.grade === fitGrade && x.sky === !!sky);
+  // (cut in play: from copies unpacked aside, sent for now; meanwhile the old size is shown, or it is not in view. With no old one to show it is cut at once.
+  //  Asked before its canvas is made: a full one was made and thrown away in every frame of the wait)
+  if (sliced && shown && ![img, sky, stripUp?.rise?.img].map((im) => !(im instanceof HTMLImageElement) || asideIn(im)).every(Boolean)) return null;
+  // (and a slice is a remake like any other: remake.ts)
+  if (sliced && shown && !myTurn()) return null;
   const cv = part?.cv ?? document.createElement('canvas');
   if (!part) {
     cv.width = bw;
@@ -2193,9 +2200,6 @@ function makeFit(img: HTMLImageElement, sky: Layer | null, pitch: number, dh: nu
   const c = cv.getContext('2d')!;
   c.imageSmoothingEnabled = true;
   c.imageSmoothingQuality = 'high';
-  const sliced = fitSliced || !!part;
-  // (cut in play: from copies unpacked aside, sent for now; meanwhile the old size is shown, or it is not in view. With no old one to show it is cut at once)
-  if (sliced && (fitAway || list.some((x) => x.grade === fitGrade && x.sky === !!sky)) && ![img, sky, stripUp?.rise?.img].map((im) => !(im instanceof HTMLImageElement) || asideIn(im)).every(Boolean)) return null;
   if (sliced) {
     // (the same draws, kept to whole device columns: the finished fit is the same picture to the pixel)
     if (!part) {

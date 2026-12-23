@@ -2,6 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { StillTiles, TILE, type TileBox } from './stillTiles.ts';
+import { newFrame, noFrames, turnTaken } from './remake.ts';
 
 interface Cv { width: number; height: number; at: number[]; lost: boolean; getContext(): unknown }
 const made: Cv[] = [];
@@ -18,7 +19,7 @@ function screen() {
   const seen = { live: 0, squares: 0, stamps: [] as number[][], ready: true }, cam = { x: 0, y: 0, k: 1.5, shake: 0 };
   const has = (b: TileBox) => b.x0 < 3000 && b.x1 > 0 && b.y0 < 6000 && b.y1 > 0;
   const tiles = new StillTiles({ has, paint: (c) => { if ((c as unknown as { is: string }).is === 'square') seen.squares++; else seen.live++; return seen.ready; } });
-  const ctx = { is: 'screen', getTransform: () => ({ a: cam.k, b: 0, c: 0, d: cam.k, e: -Math.round(cam.x * cam.k) + cam.shake, f: -Math.round(cam.y * cam.k) }), save() {}, restore() {}, setTransform() {}, drawImage: (cv: Cv, x: number, y: number) => { seen.stamps.push([x, y]); assert.ok(made.includes(cv)); } };
+  const ctx = { is: 'screen', getTransform: () => ({ a: cam.k, b: 0, c: 0, d: cam.k, e: -Math.round(cam.x * cam.k) + cam.shake, f: -Math.round(cam.y * cam.k) }), save() {}, restore() {}, setTransform() {}, drawImage: (cv: Cv, x: number, y: number, w?: number, h?: number) => { seen.stamps.push(w === undefined ? [x, y] : [x, y, w, h!]); assert.ok(made.includes(cv)); } };
   const frame = () => { const was = { ...seen }; seen.stamps = []; tiles.draw(ctx as never, { x0: cam.x, x1: cam.x + 780 / cam.k, y0: cam.y, y1: cam.y + 1688 / cam.k }); return { live: seen.live - was.live, squares: seen.squares - was.squares, stamps: seen.stamps }; };
   return { seen, cam, tiles, frame };
 }
@@ -97,4 +98,44 @@ test("a stage started again lets the last one's squares go", () => {
   assert.ok(old.every((c) => c.width === 0));
   settle(s);
   assert.equal(s.frame().live, 0, 'and one still drawn fills again');
+});
+
+test('the picture steps sharper or lighter: the squares of the old size cover the view, scaled, edge to edge, while the new ones are made one a frame; never drawn live (REL-51, 5-7)', () => {
+  const s = screen();
+  s.cam.x = 700; s.cam.y = 2000;
+  settle(s);
+  s.cam.k = 2;
+  let live = 0, old = 0, most = 0, f = 0;
+  for (; f < 80; f++) {
+    newFrame();
+    const r = s.frame();
+    live += r.live; most = Math.max(most, r.squares);
+    // (STILL frames live, as ever while a zoom may be moving)
+    if (r.live || !s.seen.stamps.length) continue;
+    const sizes = new Set(s.seen.stamps.map((q) => q.length));
+    assert.equal(sizes.size, 1, 'never two sizes in one frame');
+    if (s.seen.stamps[0].length < 4) break;
+    old++;
+    // (each square's end is the next one's beginning, on whole pixels, and they cover the screen)
+    const xs = [...new Set(s.seen.stamps.map((q) => q[0]))].sort((a, b) => a - b), ends = new Map(s.seen.stamps.map((q) => [q[0], q[0] + q[2]]));
+    for (let i = 0; i + 1 < xs.length; i++) assert.equal(ends.get(xs[i]), xs[i + 1]);
+    assert.ok(xs[0] <= 0 && ends.get(xs[xs.length - 1])! >= 780 && s.seen.stamps.every((q) => q.every(Number.isInteger)), `the view covered: ${xs.join(' ')}`);
+  }
+  assert.ok(live <= 3, `${live} frames drawn live`);
+  assert.equal(most, 1, 'one square a frame');
+  assert.ok(old >= 20, `${old} frames of old squares`);
+  settle(s);
+  assert.ok(s.tiles.held() < 70, `${s.tiles.held()} canvases held after it`);
+  // (it steps again before the new ones are whole: the first ones still serve)
+  s.cam.k = 2.2; for (let i = 0; i < 8; i++) { newFrame(); s.frame(); }
+  s.cam.k = 2.5; for (let i = 0; i < 4; i++) { newFrame(); s.frame(); }
+  newFrame();
+  assert.equal(s.frame().live, 0);
+  // (no turn: nothing made, the old ones shown)
+  for (let i = 0; i < 5; i++) { newFrame(); turnTaken(); const r = s.frame(); assert.deepEqual([r.live, r.squares], [0, 0]); }
+  // (a view that has grown past the old squares is drawn live, not with a hole in it)
+  settle(s); s.cam.k = 1; for (let i = 0; i < 4; i++) { newFrame(); s.frame(); }
+  newFrame();
+  assert.equal(s.frame().live, 1);
+  noFrames();
 });

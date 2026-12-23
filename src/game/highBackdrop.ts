@@ -8,6 +8,7 @@
  */
 import { trackAtlas } from './atlasLoader.ts';
 import type { LightMood } from './w5LightRow.ts';
+import { myTurn, turnTaken } from './remake.ts';
 
 export const HIGH = {
   /** where in the view his ground stands before the backdrop begins to sink (a share of its height, upright and sideways): a little under where the camera rests it */
@@ -54,14 +55,18 @@ export function highReady(): boolean {
 
 interface Fit { cv: HTMLCanvasElement; foot: string }
 const fits = new Map<string, Fit>();
-/** a row in a mood's light at the size it is drawn, one device px for one (kept: the two moods of a passage, two rows each) */
+/** a row in a mood's light at the size it is drawn, one device px for one (kept: the two moods of a passage, two rows each). Where only one of another size is there (the
+ *  picture has stepped sharper or lighter) that one, until it is this one's turn to be cut: remake.ts */
 function fit(r: Row, mood: LightMood, w: number, h: number): Fit | null {
-  const key = `${r} ${mood} ${w}x${h}`, hit = fits.get(key);
+  const of = `${r} ${mood} `, key = `${of}${w}x${h}`, hit = fits.get(key);
   if (hit?.cv.width) {
     fits.delete(key);
     fits.set(key, hit);
     return hit;
   }
+  const old = [...fits].find(([k, f]) => k.startsWith(of) && f.cv.width);
+  if (old && !myTurn()) return old[1];
+  turnTaken();
   const cv = document.createElement('canvas');
   cv.width = w;
   cv.height = h;
@@ -74,6 +79,7 @@ function fit(r: Row, mood: LightMood, w: number, h: number): Fit | null {
   c.fillStyle = `rgba(${t.join(', ')})`;
   c.fillRect(0, 0, w, h);
   const f = { cv, foot: `rgb(${base.map((v, i) => Math.round(v + (t[i] - v) * t[3])).join(', ')})` };
+  if (old) { old[1].cv.width = old[1].cv.height = 0; fits.delete(old[0]); }
   fits.set(key, f);
   while (fits.size > 4) {
     const [old, v] = fits.entries().next().value!;
@@ -113,7 +119,9 @@ export function drawHigh(ctx: CanvasRenderingContext2D, q: High, camX: number, v
       const rows = Math.min(h, Math.ceil((end - top) * dpr));
       for (; rows > 0 && x < vw; x += w / dpr) {
         const cols = Math.min(w, Math.ceil((vw - x) * dpr));
-        ctx.drawImage(f.cv, 0, 0, cols, rows, x, top, cols / dpr, rows / dpr);
+        // (one of another size, scaled: as it is for a moment after a step of the picture's quality)
+        const kx = f.cv.width / w, ky = f.cv.height / h;
+        ctx.drawImage(f.cv, 0, 0, cols * kx, rows * ky, x, top, cols / dpr, rows / dpr);
       }
       // (on down to the foot of the view in its last row's own colour: the far row's is the haze between the two)
       if (top + h / dpr < end) {
