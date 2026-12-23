@@ -4,7 +4,7 @@ State: waiting for the lead's GO. My branch stands on bb6d6ce1. The row, both wa
 dark boxes with a gold edge are soft mud). Heights are px over the deepest mud. 13,800 px wide, the sea's mark at 740.
 
 **What is counted.** I laid this row as real data (`plan-sketch.ts.txt`) in a throwaway copy where I joined the mud and tide branches myself. That copy was never pushed. The lay checks pass it on both
-settings, with one line of the tide's check changed there (need 2) and dry dips where the puddles go (need 1). Four bots, seeds 1 and 2, both settings, **walked the whole way out, all 16 runs: 62 to 73 s, the slow child 75 to 97 s**
+settings, with one line of the tide's check changed there (need 2) and dry dips where the puddles go (need 1). Four bots, seeds 1 and 2, both settings (the expert only on Normal), **walked the whole way out, all 14 runs: 62 to 73 s, the slow child 75 to 97 s**
 (each run's time less the 20 s it then stood still). **Nobody has swum home yet:** after the last wall the bots do not know the way (need 4). Everything about the way home below is arithmetic.
 
 ## The row
@@ -25,7 +25,7 @@ settings, with one line of the tide's check changed there (need 2) and dry dips 
 - **Height line** (x:up): 0:970 360:490 1000:330 1110:430 1700:340 2090:250 2440:90 2620:250 3130:290 3700:120 3850:230 4180:60 4345:180 4600:250 5130:70 5270:200 5580:80 5725:170 5960:60 6110:190
   6420:160 6530:200 6960:20 7100:170 7250:40 7410:210 7850:270 8100:330 8330:190 8480:250 8800:160 9150:240 9320:170 9700:250 9980:170 11300:260 11580:60 11740:235 11960:170 12220:90 12380:210 12580:170 13500:780.
 - **Flat with one road, 500 px or more:** 34% of the way out, 39% if the two walls' floor counts too (there he has two roads). On the way home he chooses his height all the time.
-- **Flags:** under 2300 apart, but for the crux: 2570 from its flag to the nest, because a flag inside it would cut it in two. Yours to rule.
+- **Flags:** under 2300 apart, but for the crux: 2570 from its flag to the nest, because a flag inside it would cut it in two. Yours to rule. (The flag at 6300 is not in the drawing yet: without it that gap is 2640.)
 - **Digs:** eight; seven on any one way. Never two without a hop, a puddle or a step between.
 
 ## The crux, 9: the mud wakes up
@@ -70,7 +70,7 @@ Tests naming 6-4: gen2/worlds/w6, gen2/w6Game, gen2/game, stageBackdrops; and it
 1. **Gray puddles inside the sea's stretch** (ENG-W6TIDE). CHECKED: refused, "tide 'sea' meets the water at x 3700-3850". Beats 4 and 7 stand on this: a puddle that costs while the sea is out and is gone once it is in.
 2. **The wall that lets the sea in counts as still shut** (ENG-W6TIDE). CHECKED: "a room it fills to the roof, with no way out", for the 60 px behind the very wall he has just dug.
 3. **The mud must be able to start near him** (ENG-W6TIDE). It starts at the sea's far end. In the crux that is 10,000 px off, about 33 s at its fastest: he would be at the door before he saw any. A start x, about 600 px behind the crux's flag.
-4. **Bots that go on after a dug wall** (ENG-W6TIDE with ENG-W6MUD). CHECKED: all 16 runs stand 20 s at the last wall. The route tool finds no way to the door from there either, though the water is one open room from end to end; I did not find out why.
+4. **Bots that go on after a dug wall** (ENG-W6TIDE with ENG-W6MUD). CHECKED: all 14 runs stand 20 s at the last wall. The route tool finds no way to the door from there either, though the water is one open room from end to end; I did not find out why.
 5. **The mast** (ENG-W6TIDE): a floor lying down, and once the sea is in, standing, its nest a floor 130 px over the water. Without it: a raft with a pole that rises where it lies. It works and is plainer.
 6. **Dot on the door** (ENG-W6MUD): sitting at one place, seen from the start, asleep when he comes back, waking for her line. Today her row says how near she stays, or 'gone'.
 7. **Footprints** (whoever you say), if you want them. **The spoon on the table**: small, the same.
