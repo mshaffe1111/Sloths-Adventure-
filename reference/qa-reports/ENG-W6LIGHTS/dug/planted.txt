@@ -1,0 +1,9 @@
+RED  no inner corner, roof to wall | not ok 1 - every corner there can be: the four squares that 
+RED  no inner corner, wall to roof | not ok 1 - every corner there can be: the four squares that 
+RED  no outer corner, round the end of a roof | not ok 1 - every corner there can be: the four squares that 
+RED  no outer corner, round the foot of a wall | not ok 1 - every corner there can be: the four squares that 
+RED  no outer corner, up over the head of a wall | not ok 1 - every corner there can be: the four squares that 
+RED  no way over the end of a floor | not ok 1 - every corner there can be: the four squares that 
+RED  only with his middle on the floor | not ok 2 - at a floor's very end, his heels alone on it, the
+RED  a roof takes him as he walks under it | not ok 2 - at a floor's very end, his heels alone on it, the
+RED  let go, it takes him back | not ok 2 - at a floor's very end, his heels alone on it, the

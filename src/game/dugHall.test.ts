@@ -85,6 +85,17 @@ test('at a floor\'s very end, his heels alone on it, the thumb down takes him ov
     for (let i = 0; i < 40 && !r.p.grounded; i++) r.frame({ down: i < 5 });
     assert.ok(r.p.grounded && !hold(), 'let go, he is on the floor');
     for (let i = 0; i < 10; i++) { r.frame({}); assert.equal(hold(), null); }
+    // (his hands come up to a roof with the thumb off the glass, off some other jump: it is not taken)
+    Object.assign(r.p, { y: topOf(h, 2) + 100, vy: -260, grounded: false });
+    for (let i = 0; i < 10; i++) { r.frame({}); assert.equal(hold(), null, 'nobody asked for the roof'); }
+    // (a leap off a wall and the thumb straight back toward it: he is off it, and comes back to it only when it has let him go)
+    put(h, r, { c: 6, r: 3, s: 'R' });
+    r.frame({ right: true }); for (let i = 0; i < 10; i++) r.frame({ right: true });
+    r.frame({});
+    r.frame({ press: true, jump: true });
+    let off = 0; while (off < 60 && !hold()) { off++; r.frame({ right: true, jump: off < 4 }); }
+    assert.ok(off >= 9, `off the wall ${off} frames`);
+    put(h, r, { c: 1, r: 2, s: 'F' });
     const lip = leftOf(h, 2);
     r.p.x = lip + 12; for (let i = 0; i < 3; i++) r.frame({});
     assert.ok(r.p.grounded, 'his middle is over the hole, his heels on the floor');

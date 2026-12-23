@@ -6906,7 +6906,7 @@ export class GameEngine {
     p.dugHold = undefined;
     p.climbing = p.hanging = false;
     if (q.off === 'floor') { Object.assign(p, { vx: 0, jumpsLeft: 2, y: q.y - 1 }); return false; }
-    this.dugOff = q.off === 'drop' ? Infinity : CLAW.again;
+    this.dugOff = CLAW.again; // (it does not take him straight back; a wall he steers into on the way down may have him after that)
     if (q.off === 'drop') { p.vy = 60; return false; }
     const jd = (lean || (s.on === 'wall' ? -s.d : p.facing)) as -1 | 1;
     Object.assign(p, { facing: jd, vx: jd * 230, vy: -PHYS.jumpV * 0.82, squashX: 0.8, squashY: 1.25 });
