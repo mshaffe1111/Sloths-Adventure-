@@ -99,7 +99,7 @@ import { LIGHT_KIND, lightFaults, lightMoment, lightSourceFaults, type LightBy, 
 import { GRAY_PRICE, ROOT_UNDER, WATER_SHAKE, waterFaults, type OpenWaterRow } from '../openWater.ts'; // (ENG-SWIM)
 import { swimsGray } from '../waterLight.ts'; // (ENG-W6A)
 import { RINGS_SEEN, ringsFaults, type RingsRow } from '../ringsUp.ts'; // (ENG-W6A)
-import { lastOf, lightOf, ROOF_MOMENTS, roofFaults, vineOf, type InDark, type RoofLeaf, type RoofLeafRow } from '../roofLeaf.ts'; // (ENG-W6LEAF)
+import { lastOf, lightOf, roofFaults, roofMomentNames, vineOf, type InDark, type RoofLeaf, type RoofLeafRow } from '../roofLeaf.ts'; // (ENG-W6LEAF)
 // (ENG-W5D: the feast at bug size)
 import { W5_TEACH } from '../w5Kit.ts'; // (ENG-W5D: DirectLayout.known)
 import { CREAM, feastEmpty, feastFaults, layFeast, newFeastRow, type FeastBeat } from '../w5Feast.ts';
@@ -314,7 +314,7 @@ const MOMENT_NAMERS: ReadonlyArray<(beats: readonly Beat[]) => readonly string[]
   moonMomentNames, // the breathing valley: 'moon:light-gone' (w5Moon.ts, ENG-W5H)
   (beats) => (beats.some((b) => b.water?.some((w) => w.kind === 'clear')) ? [WATER_SHAKE] : []), // he shakes himself dry (openWater.ts, ENG-SWIM)
   (beats) => (beats.some((b) => b.rings?.length) ? [RINGS_SEEN] : []), // one has come up and gone back in his sight (ringsUp.ts, ENG-W6A)
-  (beats) => (beats.some((b) => b.roofLeaves?.length) ? Object.values(ROOF_MOMENTS) : []), // a roof leaf open, shut, stuck, the whole roof open (roofLeaf.ts, ENG-W6LEAF)
+  roofMomentNames, // a roof leaf open, shut, stuck, the whole roof open (roofLeaf.ts, ENG-W6LEAF)
 ];
 
 export interface Say { x: number; text: string; /** a water line (ENG-SWIM): it goes once he has done this, and is never said if he did it before (StageHint.does) */ does?: 'swim' | 'dive' | 'leap'; /** a stage's own teach line */ teach?: true; /** the thing it teaches (StageHint.thing: a dotTips.ts FIRST_OF thing, 'chimes'): said once per save on Tips, whichever line comes first */ thing?: string; /** a lesson he needs to pass: a must on every help setting (protoStage.ts StageHint.warn) */ warn?: true; /** a story line, by its speaker ('Butler': the card points at the butler nearest on the screen; none there, it is not said: speaker.ts) */ story?: SayWho; /** only while his feet are in this band of height */ band?: readonly [number, number]; /** and only while he is WEST of this x too (StageHint.beforeX): a line met going west on a loop waits for him there, never fires at a start east of it. Never under `x` */ beforeX?: number; /** a line about one place (a wide gap): it goes, up or waiting, once he stands on the ground EAST of this x (StageHint.passX). Past `x`, and never short of `beforeX` */ passX?: number; /** it waits for this MOMENT too (engine.ts moments; StageHint.on): one this level's rows publish (wantPlay.ts wantMomentNames: `want:<id>:calm`, `want:<id>:collar` ...; the other pieces': MOMENT_NAMERS), its `x` a floor. Checked: a name no row here publishes is an error */ on?: string; /** A HINT AFTER A WHILE (waitLine.ts): said once he has been this many seconds in its place, x to beforeX (added up, however he moves there) ... */ after?: number; /** ... and never once this moment has come (a name as `on`'s) */ unless?: string; /** the wants (ids) this line is ABOUT (GuideLine.about): it is done, up or waiting, when one is calmed. Only when the level says so; checked against this level's want ids */ about?: readonly string[] }

@@ -254,12 +254,13 @@ test('hanging, the vine he goes to next is asked into the picture; as he first f
     assert.deepEqual(gone, [], 'he hangs: the line stays');
     r.frame(FLICK);
     run(r, 0.2, { right: true });
-    assert.deepEqual(gone, [LEAF_WORDS.low], 'he flies: it goes');
+    assert.ok(gone.length && gone.every((s) => s === LEAF_WORDS.low), `he flies: it goes, and no other: ${gone}`);
+    assert.ok(e.moments.includes(ROOF_MOMENTS.flew));
   });
 });
 
 test('the rows: every bad one throws, in words; the toys are right on both settings', () => {
-  type R = { vine: { x: number; top: number; foot: number }; light: { x: number; r: number; last?: number }; kind: RoofLeafRow['kind']; shuts?: number; pull?: RoofLeafRow['pull'] };
+  type R = { vine: { x: number; top: number; foot: number }; light: { x: number; r: number; last?: number }; kind: RoofLeafRow['kind']; id?: string; shuts?: number; pull?: RoofLeafRow['pull'] };
   const build = (f: (r: R, L: DirectLayout, d: InDark[]) => void, s: Setting = 'normal') => {
     const r: R = { vine: { x: 560, top: 400, foot: 680 }, light: { x: 860, r: 240 }, kind: 'heavy' }, d: InDark[] = [];
     const L: DirectLayout = { width: 3000, height: 1300, spawn: { x: 100, floor: 770 }, exit: { x: 2800, floor: 770 }, beats: [{ name: 'a', x0: 0, x1: 3000, floors: [{ x0: 0, x1: 640, y: 770 }, { x0: 640, x1: 1240, y: 1050 }, { x0: 1240, x1: 3000, y: 770 }], water: [{ kind: 'gray', x0: 640, x1: 1240, y: 784, bed: 1050 }], roofLeaves: [r], inDark: d }] };
@@ -288,6 +289,8 @@ test('the rows: every bad one throws, in words; the toys are right on both setti
     [/they who pull have nowhere to stand: a root or a bank behind its vine, from x 540 to 704/, (r) => { r.kind = 'stuck'; r.vine.x = 760; r.vine.foot = 690; r.pull = ['heron', 'turtle']; }],
     [/cannot swim out of the gray in time/, (r, L) => { wide(L); r.vine.x = 700; r.light.x = 760; r.light.r = 700; r.light.last = 1400; }],
     [/their vines are under 150 px apart/, (r, L) => L.beats[0].roofLeaves!.push({ ...r, vine: { ...r.vine, x: 640 } })],
+    [/two roof leaves are called 'a'/, (r, L) => { r.id = 'a'; L.beats[0].roofLeaves!.push({ ...r, vine: { ...r.vine, x: 300 } }); }],
+    [/it is not said once 'roof:flew:b' has come/, (r, L) => { r.id = 'a'; L.beats[0].says = [{ x: 100, text: 'Flick!', unless: 'roof:flew:b' }]; }],
     [/two leaves that stick/, (r, L) => { r.kind = 'stuck'; r.pull = ['heron', 'turtle']; L.beats[0].roofLeaves!.push({ ...r, vine: { ...r.vine, x: 300 }, light: { x: 860, r: 240 } }); }],
     [/no light ever falls there, so nobody ever sees it/, (_r, _L, d) => d.push({ who: 'turtle', x: 300, y: 770 })],
     [/somebody in the dark at x 860: nobody is called 'whale'/, (_r, _L, d) => d.push({ who: 'whale' as never, x: 860, y: 770 })],

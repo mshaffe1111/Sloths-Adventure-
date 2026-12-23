@@ -74,7 +74,10 @@ export class RoofLeafPiece implements StagePiece {
     leafLight(r, s.k + jerk(s), this.to[i]);
     host.driveLight?.(r.lightId, this.to[i]);
   }
-  private moment(name: string, host: PieceHost) { if (!this.said.has(name)) { this.said.add(name); host.moment?.(name); } }
+  private moment(name: string, host: PieceHost, id?: string) {
+    if (!this.said.has(name)) { this.said.add(name); host.moment?.(name); }
+    if (id) this.moment(`${name}:${id}`, host);
+  }
 
   step(dt: number, host: PieceHost) {
     const p = host.player;
@@ -85,7 +88,10 @@ export class RoofLeafPiece implements StagePiece {
       const shutting = r.kind !== 'light' && !hung && s.since <= holdsFor(this.easy) && s.since + dt > holdsFor(this.easy) && s.k > 0;
       leafStep(s, r, hung, dt, this.easy);
       // (he has flown from it: the lines that led up to it are over)
-      if (!hung && this.hung === i && s.k >= 1) for (const q of this.says) if (q.x > r.vine.x - 700 && q.x < r.vine.x + 20) host.passTip?.(q.text);
+      if (!hung && this.hung === i && (s.k >= 1 || was >= 1)) {
+        this.moment(ROOF_MOMENTS.flew, host, r.id);
+        for (const q of this.says) if (q.x > r.vine.x - 700 && q.x < r.vine.x + 20) host.passTip?.(q.text);
+      }
       if (hung) this.hung = i; else if (this.hung === i) this.hung = -1;
       if (r.kind === 'stuck' && s.pullT >= goesAt(pullers.length)) this.gone = Number.isNaN(this.gone) ? 0 : this.gone + dt;
       // (a flick it kept: he goes as it is open, if he is still on it)
@@ -93,10 +99,10 @@ export class RoofLeafPiece implements StagePiece {
       if (near) {
         if (hung && was === 0 && s.k > 0) sound.playWhoosh();
         if (shutting) sound.playWhoosh();
-        if (was < 1 && s.k >= 1) this.moment(s.done ? ROOF_MOMENTS.noon : ROOF_MOMENTS.open, host);
-        if (was > 0 && s.k <= 0) this.moment(ROOF_MOMENTS.shut, host);
+        if (was < 1 && s.k >= 1) this.moment(s.done ? ROOF_MOMENTS.noon : ROOF_MOMENTS.open, host, r.id);
+        if (was > 0 && s.k <= 0) this.moment(ROOF_MOMENTS.shut, host, r.id);
       }
-      if (!held && holds(s)) { this.moment(ROOF_MOMENTS.stuck, host); host.shake(0.14); sound.playRock(); }
+      if (!held && holds(s)) { this.moment(ROOF_MOMENTS.stuck, host, r.id); host.shake(0.14); sound.playRock(); }
       if (held) {
         // (each one who comes is heard)
         pullers.forEach((who, n) => { if (t0 < pullAt(n) && s.pullT >= pullAt(n)) { if (who === 'firefly') sound.playVineGrab(); else sound.playSplash(who === 'manatee' ? 0 : 2); } });

@@ -48,7 +48,7 @@ async function shape(id, viewport, only) {
   await page.goto(`${url}?layout=1&lessons=off`, { timeout: 180000 });
   for (let t0 = Date.now(); Date.now() - t0 < 180000; ) { await page.clock.runFor(200); if (await page.evaluate(() => typeof window.__play === 'function')) break; await sleep(400); }
   let on = '';
-  const step = async (ms) => { for (let t = 0; t < ms; t += 100) { await page.clock.runFor(Math.min(100, ms - t)); await sleep(8); } };
+  const step = async (ms) => { for (let t = 0; t < ms; t += 66) { await page.clock.runFor(Math.min(66, ms - t)); await sleep(6); } };
   const leaf = (i) => page.evaluate((i) => { const p = window.__engine().pieces.find((q) => q.kind === 'roofLeaf'); return { ...p.leaves[i], id: p.leaves[i].vineId }; }, i);
   const g = {
     step,

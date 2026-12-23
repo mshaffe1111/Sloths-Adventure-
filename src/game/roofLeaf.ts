@@ -30,6 +30,8 @@ export interface RoofLeafRow {
    *  (an x; unset: its end away from the vine) */
   light: { x: number; r: number; last?: number };
   kind: LeafKind;
+  /** its name, for a line about this one leaf (ROOF_MOMENTS) */
+  id?: string;
   /** heavy: how long it takes to shut (s, Normal; Easy ROOF.easy times that). Unset: ROOF.shuts */
   shuts?: number;
   /** stuck: who comes to pull, in order. The last one pulls it open */
@@ -57,8 +59,15 @@ export const ROOF = {
 export const PULL = { first: 0.9, each: 0.85, takes: 0.7, opens: 1.3, tug: 0.3 } as const;
 /** the wood the heron and the turtle dig their feet into: behind the vine (the side away from its light), from `near` to `far` px off it, at most `up` px over the water */
 export const HAUL_ROOM = { near: 56, far: 220, up: 70 } as const;
-/** the moments a leaf publishes, for a line that waits on one (direct/lay.ts Say.on): one has opened; a heavy one has shut again; the whole roof is open */
-export const ROOF_MOMENTS = { open: 'roof:open', shut: 'roof:shut', stuck: 'roof:stuck', noon: 'roof:noon' } as const;
+/**
+ * the moments a leaf publishes, each once, for a line that waits on one or is over with it (direct/lay.ts Say.on, Say.unless): he has it open; he has flown
+ * from one that was; a heavy one has shut again; the last one stuck; the whole roof is open. Of a leaf with an `id`, its own too: 'roof:flew:<id>'
+ */
+export const ROOF_MOMENTS = { open: 'roof:open', flew: 'roof:flew', shut: 'roof:shut', stuck: 'roof:stuck', noon: 'roof:noon' } as const;
+export const roofMomentNames = (beats: ReadonlyArray<{ roofLeaves?: readonly RoofLeafRow[] }>): string[] => {
+  const rows = beats.flatMap((b) => b.roofLeaves ?? []), all = Object.values(ROOF_MOMENTS);
+  return rows.length ? [...all, ...rows.flatMap((r) => (r.id ? all.map((m) => `${m}:${r.id}`) : []))] : [];
+};
 
 /** how a leaf is now */
 export interface LeafNow {
@@ -213,6 +222,7 @@ export function roofFaults(leaves: readonly RoofLeaf[], sits: readonly InDark[],
       if (!safe) { bad.push(`${name} shuts, and one who comes down at x ${Math.round(x0)} cannot swim out of the gray in time: a root or a bank nearer the last of its light (x ${Math.round(r.last)}), or a slower leaf`); break search; }
     }
   }
+  leaves.forEach((r, i) => { if (r.id && leaves.some((q, k) => k < i && q.id === r.id)) bad.push(`two roof leaves are called '${r.id}'`); });
   if (leaves.filter((r) => r.kind === 'stuck').length > 1) bad.push('two leaves that stick: the whole roof opens once');
   for (let i = 1; i < line.length; i++) if (line[i].vine.x - line[i - 1].vine.x < 150) bad.push(`the roof leaves at x ${line[i - 1].vine.x} and ${line[i].vine.x}: their vines are under 150 px apart, and he catches the wrong one`);
   for (const s of sits) {
