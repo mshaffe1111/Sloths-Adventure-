@@ -91,7 +91,7 @@ export function build64(s: Setting): DirectLayout {
     water.push({ kind: 'gray', x0: from, x1, y: y(top), bed: y(Math.max(0, top - 150)), ...(roots.length ? { roots } : {}) });
     from = x1;
   });
-  const hold = easy ? 1.7 : undefined, plank = (x0: number, x1: number, up: number): Floor => ({ x0: easy ? x0 - 10 : x0, x1: easy ? x1 + 10 : x1, y: y(up), thin: 22, crumble: true, planks: true, ...(hold ? { crumbleAfter: hold } : {}) });
+  const hold = easy ? 1.7 : undefined, plank = (x0: number, x1: number, up: number): Floor => ({ x0: easy ? x0 - 10 : x0, x1: easy ? x1 + 10 : x1, y: y(up), thin: 22, crumble: true, planks: true, ropes: true, ...(hold ? { crumbleAfter: hold } : {}) });
   // (the one step out of the water between keel and stern, a gap from either: out, round, and leap. Easy: it reaches nearer the keel)
   const step = board(KEEL_64.x1 + (easy ? 100 : 130), KEEL_64.x1 + 230);
   // ── the way home, as petals lie along it: [x, up]
@@ -111,8 +111,8 @@ export function build64(s: Setting): DirectLayout {
       name: '1 the whole level, out and home', x0: 0, x1: Y64.width, floors: [
         ...floors, over(360, 480, 940, DOOR_64.up), over(480, 670, 860, 950), over(360, 720, 675, 765),
         wall(WALLS_64.first),
-        over(2150, 2260, 380, 470), over(2150, 2470, 440, 580), over(2150, 2200, 580, 700), over(2470, 2570, 440, 770), over(2375, 2470, 580, 680), over(KEEL_64.x0 - 2, KEEL_64.x1, 250, KEEL_64.top), step, ...(easy ? [over(PLANKS_64[0][0] - 10, KEEL_64.x0, 100, PLANKS_64[0][2])] : []), wall(WALLS_64.stern), ...PLANKS_64.slice(easy ? 1 : 0).map(([x0, x1, up]) => plank(x0, x1, up)),
-        board(1730, 1850), deck(2560, 2930, 1020), board(3890, 4030), deck(4815, 4890, 295), over(6172, 6264, 150, 262), board(5860, 6000), board(7210, 7360), wall(WALLS_64.root), over(8726, 9526, 440, 590), over(8826, 8986, 590, 770), over(FIN_64[0], FIN_64[1], FIN_64[2], 440), over(RIBS_64.near[0], RIBS_64.near[1], 340, TOP), over(RIBS_64.far[0], RIBS_64.far[1], 300, TOP), board(10476, 10616),
+        over(2150, 2260, 380, 470, { hull: true }), over(2150, 2470, 440, 580, { hull: true }), over(2150, 2200, 580, 700, { hull: true }), over(2470, 2570, 440, 770, { hull: true }), over(2375, 2470, 580, 680, { hull: true }), over(KEEL_64.x0 - 2, KEEL_64.x1, 250, KEEL_64.top, { hull: true }), step, ...(easy ? [over(PLANKS_64[0][0] - 10, KEEL_64.x0, 100, PLANKS_64[0][2])] : []), { ...wall(WALLS_64.stern), hull: true as const }, ...PLANKS_64.slice(easy ? 1 : 0).map(([x0, x1, up]) => plank(x0, x1, up)),
+        board(1730, 1850), deck(2560, 2930, 1020), board(3890, 4030), deck(4815, 4890, 295), over(6172, 6264, 150, 262, { hull: true }), board(5860, 6000), board(7210, 7360), wall(WALLS_64.root), over(8726, 9526, 440, 590, { hull: true }), over(8826, 8986, 590, 770, { hull: true }), over(FIN_64[0], FIN_64[1], FIN_64[2], 440, { hull: true }), over(RIBS_64.near[0], RIBS_64.near[1], 340, TOP, { hull: true }), over(RIBS_64.far[0], RIBS_64.far[1], 300, TOP, { hull: true }), board(10476, 10616),
         board(13956, 14096), over(12206, 12326, 262, 352), over(12326, 12926, 300, 430), over(12566, 12786, 560, 780), over(15246, 15426, 330, 780),
       ],
       flags: [...outFlags, ...homeFlags], water, petals: OUT.map(([x, up]) => ({ ...f(x, up), n: 1 })),
