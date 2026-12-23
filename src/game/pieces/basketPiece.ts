@@ -112,8 +112,9 @@ export class BasketPiece implements StagePiece {
   }
   private out(host: PieceHost) {
     const b = this.worn!, p = host.player;
-    b.x = p.x; b.y = p.y; b.left = true;
-    this.back = { x: p.x, y: p.y, basket: b, row: this.rows.find((r) => !Number.isNaN(r.clock)) ?? this.rows[b.row] };
+    if (p.grounded) { b.x = p.x; b.y = p.y; }
+    b.left = true;
+    this.back = { x: b.x, y: b.y, basket: b, row: this.rows.find((r) => !Number.isNaN(r.clock)) ?? this.rows[b.row] };
     this.worn = null;
     if (b.fish) { this.popped = { x: p.x, y: p.y, n: b.fish, t: 0 }; b.fish = 0; }
     sound.playLeafPickup();
@@ -132,8 +133,9 @@ export class BasketPiece implements StagePiece {
     if (this.caught) { this.stepCaught(dt, host); return; }
     if (this.worn) {
       this.wornT += dt;
-      // (a vine, a swim, a ride: anything else that has him has him out of it)
-      if (p.climbing || p.isVineSwinging || p.hanging || p.swim) { this.out(host); } else { this.worn.x = p.x; this.worn.y = p.y; }
+      // (a vine, a swim, a knock, a jump pressed as he came down: whatever lifts him has him out of it, and it stays where it last stood)
+      if (p.climbing || p.isVineSwinging || p.hanging || p.swim || p.vy < -60) this.out(host);
+      else if (p.grounded) { this.worn.x = p.x; this.worn.y = p.y; }
     } else this.stepIn(host);
     this.moved = !p.grounded || Math.abs(p.vx) > STILL ? this.moved + dt : 0;
     for (const r of this.rows) this.stepRow(r, dt, host);

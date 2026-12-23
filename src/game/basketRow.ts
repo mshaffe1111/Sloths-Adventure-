@@ -150,7 +150,7 @@ export function shuffleEnd(platforms: readonly Platform[], x: number, y: number,
 }
 
 /** what is wrong with a stage's basket rows, in words (direct/lay.ts throws them); [] when they are right. Judged on the setting it is laid for */
-export function basketFaults(rows: readonly LunchRow[], sits: readonly SitRow[], rings: readonly RingsRow[], water: readonly OpenWaterRow[], platforms: readonly Platform[], easy: boolean): string[] {
+export function basketFaults(rows: readonly LunchRow[], sits: readonly SitRow[], rings: readonly RingsRow[], water: readonly OpenWaterRow[], platforms: readonly Platform[], easy: boolean, flags: ReadonlyArray<{ x: number; y: number }> = []): string[] {
   const bad: string[] = [], s: On = easy ? 'easy' : 'normal', on = easy ? 'Easy' : 'Normal', apart = APART[s];
   const stands = (x: number, y: number, room: number) => platforms.some((p) => p.type === 'solid' && !p.broken && !p.bed && Math.abs(p.y - y) < 2 && x - room >= p.x && x + room <= p.x + p.width);
   const s2 = (n: number) => `${+n.toFixed(2)} s`;
@@ -190,6 +190,8 @@ export function basketFaults(rows: readonly LunchRow[], sits: readonly SitRow[],
       if (!next) break;
       x = next.x; y = next.y;
     }
+    // (a flag in the stretch: he comes back watched, with nothing on)
+    for (const f of flags) if (f.x > r.x0 && f.x < r.x1 && Math.abs(f.y - r.floor) < 320) bad.push(`${name}: a flag at x ${f.x} inside it: he would come back watched, with no basket on. Before the first basket, or past the end`);
     if (r.breaks !== undefined && !(r.breaks > r.x0 && r.breaks <= r.x1)) bad.push(`${name}: it breaks at x ${r.breaks}, not in the stretch`);
     if (r.passer) for (const x of r.passer) if (!floorUnder(platforms, x, r.floor, BASKET.bump)) bad.push(`${name}: the other basket has no floor at x ${x}`);
     const q = r.queue;

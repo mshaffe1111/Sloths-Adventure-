@@ -1648,7 +1648,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     if (bad.length) throw new Error(`direct level ${config.id}: ${bad.join('; ')}`);
   }
   if (lunch.length || sitters.length) { // (ENG-W6BASKET)
-    const bad = basketFaults(lunch, sitters, rings, water, platforms, setting === 'easy');
+    const bad = basketFaults(lunch, sitters, rings, water, platforms, setting === 'easy', checkpoints);
     if (bad.length) throw new Error(`direct level ${config.id}: ${bad.join('; ')}`);
   }
   // (the patience spots: their pads, bridges and hidden ledges laid as platforms, then checked against the floors; patienceFaults)

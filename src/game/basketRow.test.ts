@@ -164,6 +164,14 @@ test('he is a basket: he shuffles, bumps down a ledge, stops at a lip over water
     assert.ok(from.y - top > 80, `an ordinary jump: ${from.y - top} px`);
     run(r, 0.8);
     assert.ok(w.worn, 'and down into it again');
+    // (a jump pressed a moment before he comes down into it: he is up and out again, the basket on the floor, never on him in the air)
+    const z = worn(LUNCH_TOY, T.b.basket), k = piece(z);
+    run(z, 0.3);
+    z.frame({ press: true, jump: true });
+    till(z, () => z.p.vy > 0 && z.p.y > 770 - 34, {}, 1.5);
+    z.frame({ press: true, jump: true });
+    run(z, 0.5, { jump: true }, () => assert.ok(!(k.worn && z.p.vy < -60), 'it never jumps with him in it'));
+    assert.equal(k.baskets[1].y, 770, 'it stands on the floor');
     // (the lip)
     const lip = T.c.gap[0], q = worn(LUNCH_TOY, T.c.basket, T.c.low), v = piece(q);
     v.rows[2].done = true; // (nobody looks: this is about the basket)
@@ -297,6 +305,7 @@ test('the rows: each bad one throws, in words', () => {
     [LUNCH_TOY, /free between looks: 2\.2 to 5/, (_, r) => set(r, { free: 1.5 })],
     [LUNCH_TOY, /two clocks on him at once/, (_, r) => set(r, { x0: T.a.x1 + 200 })],
     [LUNCH_TOY, /further than he gets between two looks/, (L) => set(L.beats[2].lunch![0], { at: [T.c.basket, T.c.x1 - 40] })],
+    [LUNCH_TOY, /a flag at x 2400 inside it/, (L) => set(L.beats[1], { flags: [{ x: 1880, floor: 770 }, { x: 2400, floor: 770 }] })],
     [LUNCH_TOY, /it breaks at x/, (_, r) => set(r, { breaks: 9000 })],
     [LUNCH_TOY, /the other basket has no floor/, (L) => set(L.beats[2].lunch![0], { passer: [T.c.x1, T.c.gap[0] + 50] })],
     [QUEUE_TOY, /rafts: a whole number, 4 or more/, (_, r) => set(r.queue!, { x1: r.queue!.x1 - 60 })],
