@@ -11,7 +11,7 @@
  */
 import type { Beat, DirectLayout, Floor, Setting } from './lay.ts';
 import { digHallLayout } from './digHarness.ts';
-import { PALM, PALM_ROW } from './palmHarness.ts';
+import { PALM, PALM_ROW, palmRoom } from './palmHarness.ts';
 import { BAY, topOf, type DugHall } from '../dugHall.ts';
 
 export const LEVEL_76 = '7-95';
@@ -74,9 +74,9 @@ export function level76Layout(s: Setting): DirectLayout {
   // THE LAST FLOOR. The world's foot is hall 3's, so its hole is deeper than the toy's: the palm starts that much sooner under it and is there at the same moment
   const P = PALM_ROW, d = PALM[s], F = y + P.sill, height = foot + 40, a = x + P.bank - 200, b = a + d.finger, w = d.tiles * d.tile, end = b + w, base = height + d.deep, up = F - P.up;
   marks.palm = { a, b, end, F };
-  beat('7 the last floor', end + P.out + 200, {
-    floors: [rock(x, a, y), rock(b - P.wall, b, up - 260, P.up + 260 - P.head), rock(end, end + P.out + 200, up), rock(a, end, base, 100)],
-    flags: [{ x: a - 200, floor: y }],
+  beat('7 the last floor', end + P.out + P.beyond, {
+    floors: [rock(x, a, y), rock(b - P.wall, b, up - 260, P.up + 260 - P.head), rock(end, end + P.out + P.beyond, up), rock(a, end, base, 100)],
+    flags: [{ x: a - 200, floor: y }], whole: palmRoom(a, end, F),
     petals: [1, 2, 3].map((k) => ({ x: end - 36, floor: F - 60 - 150 * k, n: 1 })),
     faces: [{ x: a + d.finger / 2, floor: F, w: d.finger, bends: d.bends, rise: base - F + P.up, speed: d.speed, shines: { from: height, to: F, out: height + 120 }, answer: { x: b + w / 2, floor: base, w: w - 4 }, groove: [{ x: a + d.finger / 2, y: F + 20 }, { x: a + d.finger / 2, y: base }] }],
     cracks: Array.from({ length: d.tiles }, (_, k) => ({ x0: b + k * d.tile + 1, x1: b + (k + 1) * d.tile - 1, y: F, lands: base })),
@@ -88,5 +88,5 @@ export function level76Layout(s: Setting): DirectLayout {
   }
   marks.width = x;
   MARKS_76[s] = marks;
-  return { width: x, height, spawn: { x: T.spawn, floor: T.top }, exit: { x: x - 200, floor: up }, gray: true, fall: 'heart', beats };
+  return { width: x, height, spawn: { x: T.spawn, floor: T.top }, exit: { x: x - P.beyond, floor: up }, gray: true, fall: 'heart', beats };
 }

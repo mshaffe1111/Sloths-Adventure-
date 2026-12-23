@@ -23,26 +23,29 @@ export const PALM: Readonly<Record<Setting, PalmDials>> = {
   // (a face breathes half a second longer on Easy: so it comes from less than half as far)
   easy: { tiles: 4, tile: 62, finger: 104, bends: 0.7, deep: 520, speed: 400 },
 };
-/** px over the floor F: the `sill` he comes from, the shaft's far `wall` hanging to `head`, the way out `up` */
-export const PALM_ROW = { floor: F, hole: 460, spawn: 180, flag: 330, bank: 560, sill: 230, wall: 22, head: 120, up: 620, out: 420 } as const;
+/** px over the floor F: the `sill` he comes from, the shaft's far `wall` hanging to `head`, the way out `up`, its stone on past the door (`beyond`: the opened view looks that far) */
+export const PALM_ROW = { floor: F, hole: 460, spawn: 180, flag: 330, bank: 560, sill: 230, wall: 22, head: 120, up: 620, out: 420, beyond: 700 } as const;
+
+/** seen whole as he nears the edge: the finger, the four tiles and the black hole under them (the lead, 12-23) */
+export const palmRoom = (a: number, end: number, F: number) => ({ x0: a - 150, x1: end + 16, y0: F - PALM_ROW.sill - 95, y1: F + 160 });
 
 export function palmToyLayout(s: Setting, dials: PalmDials = PALM[s]): DirectLayout {
   const T = PALM_ROW, d = dials, height = F + T.hole, a = T.bank, b = a + d.finger, w = d.tiles * d.tile, end = b + w, base = height + d.deep;
   const block = (x0: number, x1: number, y: number, thin: number): Floor => ({ x0, x1, y, style: 'moss_stone', thin });
   return {
-    width: end + T.out + 200, height, spawn: { x: T.spawn, floor: F - T.sill }, exit: { x: end + T.out, floor: F - T.up }, gray: true, fall: 'heart',
+    width: end + T.out + T.beyond, height, spawn: { x: T.spawn, floor: F - T.sill }, exit: { x: end + T.out, floor: F - T.up }, gray: true, fall: 'heart',
     beats: [{
-      name: 'the last floor', x0: 0, x1: end + T.out + 200,
+      name: 'the last floor', x0: 0, x1: end + T.out + T.beyond,
       floors: [
         block(0, a, F - T.sill, T.sill + T.hole),
         // (the shaft's far wall: he comes down on to the finger and nowhere else, and there is no way back up)
         block(b - T.wall, b, F - T.up - 260, T.up + 260 - T.head),
         // (the wall past the last tile: no way out but up; the way out on its top)
-        block(end, end + T.out + 200, F - T.up, T.up + T.hole),
+        block(end, end + T.out + T.beyond, F - T.up, T.up + T.hole),
         // (far under the world's foot, where nobody comes: what the palm rests in and what the tiles fall to)
         block(a, end, base, 100),
       ],
-      flags: [{ x: T.flag, floor: F - T.sill }],
+      flags: [{ x: T.flag, floor: F - T.sill }], whole: palmRoom(a, end, F),
       petals: [1, 2, 3].map((k) => ({ x: end - 36, floor: F - 60 - 150 * k, n: 1 })),
       faces: [{ x: a + d.finger / 2, floor: F, w: d.finger, bends: d.bends, rise: base - F + T.up, speed: d.speed, shines: { from: height, to: F, out: height + 120 }, answer: { x: b + w / 2, floor: base, w: w - 4 }, groove: [{ x: a + d.finger / 2, y: F + 20 }, { x: a + d.finger / 2, y: base }] }],
       cracks: Array.from({ length: d.tiles }, (_, k) => ({ x0: b + k * d.tile + 1, x1: b + (k + 1) * d.tile - 1, y: F, lands: base })),

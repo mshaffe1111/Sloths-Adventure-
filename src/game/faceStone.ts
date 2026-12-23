@@ -190,6 +190,16 @@ export function shineHead(l: Pick<FaceLaid, 'baseY' | 'shines'>, r: Pick<FaceRun
   return l.baseY - r.up > y ? y : null;
 }
 
+/** the walls beside the rising stone light up ahead of it, fast: how far up (y) their light has run, and how strong (0..1); null: none */
+export function shineWalls(l: Pick<FaceLaid, 'baseY' | 'shines'>, r: Pick<FaceRun, 'phase' | 'up'>): { y: number; u: number } | null {
+  const s = l.shines, y = shineHead(l, r);
+  if (!s || y === null) return null;
+  const u = Math.min(1, r.up / (l.baseY - s.out));
+  return { y: Math.min(y, s.from + (s.to - s.from) * Math.min(1, SHINE.first + u * SHINE.ahead)), u: SHINE.dim + (1 - SHINE.dim) * u };
+}
+/** the walls' light: how far up it stands at once, how much faster than the floor's it climbs, how strong it begins; and a finger that has bent away sinks with its pole for this long (s), so fast (px/s²) */
+export const SHINE = { first: 0.4, ahead: 3, dim: 0.65, wide: 22, sinks: 0.8, g: 1500 } as const;
+
 /** how a face looks now: its lids (0 shut, a line; 1 a round hole), how far brow and cheeks swell (0..1), how hard it strains (0..1),
  *  how much it starts at hearing him (0..1), and how far the light has run along the groove (0..1) */
 export interface FaceLook { open: number; swell: number; strain: number; start: number; light: number }

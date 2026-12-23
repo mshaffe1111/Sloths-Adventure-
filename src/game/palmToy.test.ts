@@ -4,8 +4,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { PALM, PALM_ROW, PALM_TOY, palmToyLayout } from './direct/palmHarness.ts';
 import { chairToy } from './direct/chairsToy.ts';
-import { faceFaults, shineHead } from './faceStone.ts';
+import { faceFaults, shineHead, shineWalls } from './faceStone.ts';
 import type { FacePiece } from './pieces/facePiece.ts';
+import { wholeFaults } from './pieces/wholePiece.ts';
 import { playPalm, type Way } from '../../tools/difficulty/palmHand.ts';
 import type { Who } from '../../tools/difficulty/hand.ts';
 import type { Setting } from './direct/lay.ts';
@@ -54,6 +55,10 @@ test('the light under him tells him when: it stands at his feet as the palm come
     assert.ok(shineHead(l, { phase: 'move', up: l.baseY - lost - 40 })! > T.floor);
     assert.equal(shineHead(l, { phase: 'move', up: l.baseY - lost }), T.floor);
     assert.equal(shineHead(l, { phase: 'move', up: l.baseY - T.floor + 1 }), null);
+    // (its walls are ahead of it: whoever ran straight on falls past them lit, from the first moment, and up to the floor he fell from before he is lost)
+    assert.equal(shineWalls(l, { phase: 'breath', up: 0 }), null);
+    const at0 = shineWalls(l, { phase: 'move', up: 0 })!, lostAt = shineWalls(l, { phase: 'move', up: 0.8 * PALM[s].speed })!;
+    assert.ok(at0.y < T.floor + T.hole * 0.65 && at0.u >= 0.5); assert.equal(lostAt.y, T.floor); assert.ok(lostAt.y < shineHead(l, { phase: 'move', up: 0.8 * PALM[s].speed })!);
   }
 });
 
@@ -71,5 +76,13 @@ test('there is no way to step on the finger, step back and wait in safety: he dr
     let up = 0;
     for (let k = 0, hp = sim.p.hp; k < 45 && sim.p.hp === hp && sim.p.x > T.bank; k++) { sim.frame({ left: true, jump: true, press: k === 0 || k === 11 }); up = Math.max(up, F - sim.p.y); }
     assert.ok(up < T.sill - 30, `he got ${up.toFixed(0)} px up`);
+  }
+});
+
+test('seen before he drops: from the edge of the sill the finger, all four tiles and the hole under them are on the screen, upright and sideways', () => {
+  for (const s of BOTH) {
+    const L = palmToyLayout(s), r = L.beats[0].whole!, c = L.beats[0].cracks!, f = L.beats[0].faces![0], T = PALM_ROW;
+    assert.ok(r.x0 <= T.bank - 100 && r.x1 >= c.at(-1)!.x1 && r.x0 < f.x && r.y0 <= T.floor - T.sill - 89 && r.y1 >= T.floor + 150);
+    assert.deepEqual(wholeFaults(r), []);
   }
 });
