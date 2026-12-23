@@ -54,3 +54,18 @@ Ten chairs and the eleventh. The ten friends. The breath, 2.0. The right one sti
 ## For you
 1. The way down over real water, so that this level can cost a heart at all: yes or no?
 2. 1 heart for an ordinary hand and 2 to 3 for a child, not the journey's 5: yes or no?
+
+## RULED by the lead, 6:09 PM: YES to both questions, with one condition
+7-2 is a climb where a stone goes into the wall one breath after he lands. The seven chairs over the channel may not look or feel like that again. **Here the ANIMAL answers:** it feels him land, opens one eye, and gets up or turns over.
+Seven animals, seven small ways of leaving, the same one breath. He goes DOWN, and sees the whole row from the flag. Build everything toward the stair he made himself.
+
+**The seven, a draft for ENG-W6LIGHTS** (only the look differs: he lands, one eye opens at once, 2.0 s, the seat is gone; the seat keeps its size and place till then):
+| Order | Animal | How it leaves |
+|---|---|---|
+| 1 | frog | puffs up its cheeks, hops off, plop; the empty chair tips after it |
+| 2 | elephant | gets up very slowly, politely, one foot after the other, and wades off with the chair stuck to it |
+| his order, last first | cat | stretches, long, and pours itself off the side |
+| | bear | turns over in its sleep, and the chair turns with it |
+| | owl | shuts the eye again, turns its head right round, and then the rest follows |
+| | hare | thumps with one foot, twice, and is gone |
+| | crocodile | yawns, wide, and slides under backward, eyes last |
