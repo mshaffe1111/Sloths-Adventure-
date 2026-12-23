@@ -12,8 +12,8 @@ import { pathToFileURL } from 'node:url';
 import { DT, type Pad, type RealPlay } from '../../src/game/realPlay.ts';
 import { WALL, type PicturePiece } from '../../src/game/pieces/picturePiece.ts';
 import type { DugHallPiece } from '../../src/game/pieces/dugHallPiece.ts';
-import { DigGame } from '../../src/game/pictures/dig.ts';
-import { CrossGame } from '../../src/game/pictures/cross.ts';
+import type { DigGame } from '../../src/game/pictures/dig.ts';
+import type { CrossGame } from '../../src/game/pictures/cross.ts';
 import { DUG, dugCols, dugOver, leftOf, nodeKey, topOf, type DugNode } from '../../src/game/dugHall.ts';
 import type { Way } from '../../src/game/pictures/picture.ts';
 import { thumbFor, whereNow } from '../inspect/dugPlay.ts';
@@ -26,6 +26,9 @@ import type { Who } from './hand.ts';
 export interface PicturePlay { wall: number; seconds: number; done: boolean }
 export interface PictureHand { pad(): Pad | null; readonly plays: PicturePlay[]; readonly halls: number[] }
 export interface HandWays { /** how he digs (digHand.ts) */ dig?: Kind; /** which chair next (crossHand.ts) */ order?: readonly number[]; /** he is walked through the hall that fell, to its way out */ through?: boolean }
+
+const isDig = (g: unknown): g is DigGame => !!(g as DigGame).dug && !!(g as DigGame).beasts;
+const isCross = (g: unknown): g is CrossGame => !!(g as CrossGame).lanes;
 
 export function pictureHand(r: RealPlay, who: Who, seed: number, ways: HandWays = {}): PictureHand {
   const all = r.e.pieces as unknown as Array<{ kind: string }>, W = all.find((q) => q.kind === 'picture') as unknown as PicturePiece | undefined, halls = all.filter((q) => q.kind === 'dugHall') as unknown as DugHallPiece[];
@@ -40,8 +43,9 @@ export function pictureHand(r: RealPlay, who: Who, seed: number, ways: HandWays 
         const wall = W.runs.at(-1)!.wall, g = (run.game as unknown as { game: unknown }).game;
         plays.push({ wall, seconds: 0, done: false });
         // (each time he goes in he is another hand: another seed)
-        if (g instanceof DigGame) hand = digHand(g, who, seed + plays.length - 1, ways.dig);
-        else if (g instanceof CrossGame) hand = crossHand(g, who, seed + plays.length - 1, ways.order ?? NEAREST);
+        // (asked by what it is made of, not by its class: on the built page the game's classes are not this file's, tools/testlink/level76play.mjs)
+        if (isDig(g)) hand = digHand(g, who, seed + plays.length - 1, ways.dig);
+        else if (isCross(g)) hand = crossHand(g, who, seed + plays.length - 1, ways.order ?? NEAREST);
         else throw new Error(`no hand plays picture ${wall}`);
       }
     }

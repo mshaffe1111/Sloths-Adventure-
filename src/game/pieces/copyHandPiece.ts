@@ -128,9 +128,11 @@ export class CopyHandPiece implements StagePiece {
     ctx.save();
     ctx.lineCap = ctx.lineJoin = 'round';
     // (his arm is behind Pokey, and so is the hand while it lies: only what comes down on him is before him)
-    if (layer === 'world') { this.drawHall(ctx, host); this.drawArm(ctx, host); if (this.it.awake <= 0 || this.it.hand.act === 'scratch') this.drawHand(ctx); } else { if (this.it.awake > 0 && this.it.hand.act !== 'scratch') this.drawHand(ctx); this.drawFront(ctx, host); }
+    if (layer === 'world') { this.drawHall(ctx, host); this.drawUnder(ctx, host); this.drawArm(ctx, host); if (this.it.awake <= 0 || this.it.hand.act === 'scratch') this.drawHand(ctx); } else { if (this.it.awake > 0 && this.it.hand.act !== 'scratch') this.drawHand(ctx); this.drawFront(ctx, host); }
     ctx.restore();
   }
+  /** what a piece laid over this one draws behind the arm and before the hall (DIRECT-65: the room under the floor he reaches down into) */
+  protected drawUnder(_ctx: CanvasRenderingContext2D, _host: PieceHost) {}
   private drawHall(ctx: CanvasRenderingContext2D, host: PieceHost) {
     const R = this.row, F = R.floor, v = host.view, x0 = v.x - 60, w = v.w / Math.min(1, v.zoom) + 160, y0 = v.y - 60, h = v.h / Math.min(1, v.zoom) + 160, mid = (R.x0 + R.x1) / 2, it = this.it, t = it.t;
     ctx.fillStyle = C.hall; ctx.fillRect(x0, y0, w, h);
