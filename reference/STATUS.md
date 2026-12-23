@@ -22,7 +22,7 @@ Everything before 11 AM today, with every hash and ruling: `reference/archive/st
 
 ## RELEASE B = 0.10.21: 5-5 to 5-9, and 4-9's two blind glides
 - **One base with all five levels: t-eng-w5join 0b0f84985a21929472643e2af97f562a0aecb320** (before J9). CHECKED: the lead played all five on it, kid, Normal, both shapes, every door reached: 5-5 182 s, 5-6 196 s (3 hearts), 5-7 160 s, 5-8 247 s, 5-9 189 s (`scratchpad/pj12`). Newer tip 648eeb3999 has ENG-W5T 7f9b49726 and 5-6 ae8cb86ff.
-- **CLOCK:** ENG-W5JOIN 8d5a191f1: the lead played 5-5 (3:10) and 5-6 (2:59, 3:16) to the door, both shapes: ACCEPTED on the join. 2-8 on the tape tool drifts at frame 210 (page 110 px behind): ENG-W5T traces, answer 12:25. ENG-LIGHT last cut 12:15; 5-7 12:15; 5-9 final 12:20; J9 ~12:45; full set home ~1:40; the lead plays J9; pictures to Matt; then ask about a release.
+- **CLOCK:** ENG-W5JOIN 8d5a191f1: the lead played 5-5 (3:10) and 5-6 (2:59, 3:16) to the door, both shapes: ACCEPTED on the join. 2-8: the tape tool cannot follow puzzle rooms (same on live main, ENG-W5T 12:04), no fault of the release; ENG-W5T teaches the tool. AFTER B: list the levels whose rooms no test player solves. ENG-LIGHT last cut 12:15; 5-7 12:15; 5-9 final 12:20; J9 ~12:45; full set home ~1:40; the lead plays J9; pictures to Matt; then ask about a release.
 - **The full set on J9:** ENG-W5JOIN, REL-52 (share 1), ENG-W5T (share 3), REL-51 (share 4); READ-1 castBots on 5-7; DIRECT-56 w3Tower alone; drawcheck, clipcheck, kbdcheck DIRECT-58; bots 1 to 12 both settings; ENG-W5D floors and heldcheck by hand. REL-51 drawcheck 5-1 to 5-9 and 4-3 PASS on 6f791d1d9.
 | Level | In the base | Still to come |
 |---|---|---|
