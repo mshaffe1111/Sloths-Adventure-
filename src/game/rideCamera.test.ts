@@ -77,6 +77,7 @@ function river(w: number, h: number, dir: 1 | -1) {
   const e = withCamera(sim, w, h), P = (sim.e as unknown as { platforms: Platform[] }).platforms, mid = x0 + span / 2;
   const on = [...P].sort((a, b) => Math.abs(a.x - mid) - Math.abs(b.x - mid))[0];
   sim.stand(on.x + width / 2, 900);
+  sim.frame({}); // (put there: the view's cut. What he came from is told it after)
   return { sim, e, P, on };
 }
 for (const [name, w, h] of PHONES) test(`${name}: on a log going his way he sits a third across with the next log in view; facing back the way he is carried from, too`, () => {
@@ -87,6 +88,16 @@ for (const [name, w, h] of PHONES) test(`${name}: on a log going his way he sits
     for (let i = 0; i < 45; i++) { sim.frame({}); e.player.facing = facing; }
     const a = dir > 0 ? across(e) : 1 - across(e);
     assert.ok(a > 0.2 && a < 0.4, `carried ${dir}, facing ${facing}: ${a.toFixed(2)} from the side he comes from`);
+    if (facing !== dir) {
+      // (put back at a flag from the middle of a ride: the view there owes the ride nothing)
+      (sim.e as unknown as { camAnchorY: number }).camAnchorY = NaN;
+      sim.stand(on.x + 40, 899);
+      (sim.e as unknown as { standingOnId: number }).standingOnId = -1;
+      e.player.grounded = false;
+      e.updateCamera(1 / 30);
+      assert.equal(e.camRide.k, 0, 'a respawn ends the ride at once');
+      continue;
+    }
     if (facing === dir) { const next = P.filter((q) => (q.x - on.x) * dir > 0).sort((p, q) => (p.x - q.x) * dir)[0], edge = dir > 0 ? next.x : next.x + next.width; assert.ok(edge > e.camera.x && edge < e.camera.x + e.camera.viewportWidth, 'the next log is in view'); }
   }
 });

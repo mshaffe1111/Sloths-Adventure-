@@ -8294,6 +8294,8 @@ export class GameEngine {
     let landShown: Box | null = null;
     let landX = 0;
     let landY = 0;
+    // (put back at a flag, or a stage begun: nothing of the last ride is left)
+    if (!Number.isFinite(prevAnchor)) { this.camRide = newRideCam(); this.rideOn = null; this.rideDir = 0; }
     const carried = this.carriedDir(dt);
     if (!look && !kf && !this.currentStage.arena && !atTip) {
       let land = this.landingToShow(dt);
