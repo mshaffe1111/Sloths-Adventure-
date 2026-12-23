@@ -125,7 +125,7 @@ export function build68(s: Setting, to = 9): { layout: DirectLayout; marks: Mark
   // PAPER BIRDS, still as paper; each gets up and away a breath after he stands on it. The first two have a floor under them that catches him; the third (beat 5) is over
   // the gray, now that he knows. Who misses is put back, and the bird sits there again
   root(1800, 2100 - ASIDE, 1140); arc(1730, 1800, 1150); root(1450, 1730, 1140); root(1040, 1380, 1140); flag(1120, 1140); say(640, 1140, LINES_68.heron, { on: 'heron:up', band: undefined, passX: 1180 });
-  bird(866, 1146); petal(926, 1146, 90); under(790, 1060, 920);
+  bird(866, 1146); petal(926, 1146, 90); under(790, 1060, 1050); // (a hop under the bird, as the second: at 920 the gray lay over the storey below, and he was put back on a floor with no way up, 12-23)
   root(620, 814, 1140); climb(716, 1140, 1520);
   root(716 + ASIDE, 960, 1520); bird(1012, 1526); petal(1072, 1526, 90); under(950, 1194, 1436); root(1184, 1300, 1520);
 
