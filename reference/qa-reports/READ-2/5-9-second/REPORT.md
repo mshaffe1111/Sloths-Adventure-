@@ -1,6 +1,6 @@
 # Second look at 5-9 (READ-2): the last scene, room 14, the long stands
 
-t-direct-59 at baf4d354, 12-23, 11:07 to 11:20 AM ET. (541c2eae came while I read: 5 lines, her line in the scene and room 14; not read.) Four page plays,
+t-direct-59 at baf4d354, 12-23, 11:07 to 11:15 AM ET. (541c2eae came while I read: 5 lines, her line in the scene and room 14; not read.) Four page plays,
 12 without pictures. All reached the door; one, kid Easy, seed 3, only after the test tool lifted him on (x 7483). From 104 s on I looked at one still a second of the two kid plays, and at child Normal from 250 s.
 Child Easy was filmed, not read.
 
@@ -9,8 +9,8 @@ Child Easy was filmed, not read.
 - **The last scene: mended.** He hops into his own chair, says "It's been waiting a while.", the picture closes on him and opens on his tries, framed in
   lace, the others see-through and only he solid. Dot's line is up nearly the whole time. Back in the chair, and the door is right there. About 8 s in all with
   misses; with none he just sits (kid Easy). Stills 2. Nobody would think he was thrown down now.
-- **Room 14: good.** The flower's rule turns over in one room and he can work it out: cross while it is shut, leap back as it opens. Kid Normal took 2 tries
-  (195 to 212 s), kid Easy one. Small: the "Mr. Pokey" sign on the far ledge covers him where he lands (x 9555 to 9612).
+- **Room 14: good.** The flower's rule turns over in one room and he can work it out: cross while it is shut, leap back as it opens. Kid Normal missed, tried again
+  and was through in 17 s (195 to 212 s); kid Easy went straight through. Small: the "Mr. Pokey" sign on the far ledge covers him where he lands (x 9555 to 9612).
 - **The long stands: shorter.** Stands over 5 s are 21 to 29% of a Normal play (were 26 to 37) and 18 to 31% of an Easy one (were 23 to 36). **One is not
   mended: the room of leaves at x 7740: 12.3 s Normal, 15 s Easy, the same as before.** Every other is under 9.5 s, but for kid Normal's 11 s at x 7500 (twice).
 
