@@ -36,9 +36,13 @@ export function drawGreatDoor(ctx: CanvasRenderingContext2D, l: GreatDoorLaid, q
   if (q.mouth > 0.02) { ctx.globalAlpha *= q.mouth; ctx.fillStyle = '#c9a646'; ctx.beginPath(); ctx.arc(l.x + 70, F - 62, 5, 0, Math.PI * 2); ctx.arc(l.x + 84, F - 50, 3.5, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha /= q.mouth; }
   ctx.fillStyle = EDGE; ctx.fillRect(x + 17, jaw, w - 34, F - jaw);
   if (F - jaw > 10) { ctx.fillStyle = BODY; ctx.fillRect(x + 21, jaw + 5, w - 42, F - jaw - 5); ctx.fillStyle = TOP; ctx.fillRect(x + 17, jaw, w - 34, 7); }
-  // its toe before the wall: one broad nail, and it gives
-  const tx = l.toe - l.toeW / 2, ty = F - 9 + DOOR.gives * q.toe;
-  ctx.fillStyle = INK; ctx.beginPath(); ctx.moveTo(tx, F + 3); ctx.quadraticCurveTo(tx + 2, ty - 1, tx + 18, ty - 1); ctx.lineTo(tx + l.toeW, ty - 1); ctx.lineTo(tx + l.toeW, F + 3); ctx.fill();
-  ctx.fillStyle = TOP; ctx.beginPath(); ctx.moveTo(tx + 4, F + 1); ctx.quadraticCurveTo(tx + 5, ty + 2, tx + 19, ty + 2); ctx.lineTo(tx + l.toeW - 2, ty + 2); ctx.lineTo(tx + l.toeW - 2, F + 1); ctx.fill();
-  ctx.fillStyle = RAISED; ctx.fillRect(tx + 12, ty + 3, 24, 3);
+  // its big toe before the wall: a round end with a broad nail, a crease behind it, and it gives. (Its top is a little over the floor: he stands in its middle)
+  const tx = l.toe - l.toeW / 2, end = x + 14, ty = F - 13 + DOOR.gives * q.toe, R = 17;
+  const toe = (d: number) => { ctx.beginPath(); ctx.moveTo(end, F + 4 - d); ctx.lineTo(end, ty + 3 + d); ctx.quadraticCurveTo(tx + l.toeW * 0.86, ty + 5 + d, tx + l.toeW * 0.72, ty + 3 + d); ctx.quadraticCurveTo(tx + l.toeW * 0.4, ty - 3 + d, tx + R, ty + d); ctx.quadraticCurveTo(tx - 2 + d, ty + 1 + d, tx - 3 + d, F + 4 - d); ctx.fill(); };
+  ctx.fillStyle = INK; toe(0);
+  ctx.fillStyle = RAISED; toe(3);
+  ctx.fillStyle = TOP; ctx.beginPath(); ctx.moveTo(tx + 1, F); ctx.quadraticCurveTo(tx + 2, ty + 4, tx + R, ty + 4); ctx.lineTo(tx + 33, ty + 3); ctx.quadraticCurveTo(tx + 38, F - 3, tx + 30, F); ctx.fill();
+  ctx.strokeStyle = EDGE; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(tx + 33, ty + 3); ctx.quadraticCurveTo(tx + 38, F - 3, tx + 30, F); ctx.moveTo(tx + l.toeW * 0.74, ty + 5); ctx.quadraticCurveTo(tx + l.toeW * 0.8, F - 4, tx + l.toeW * 0.74, F); ctx.stroke();
+  // (the floor's own top before it)
+  ctx.fillStyle = '#8e8e97'; ctx.fillRect(tx - 4, F, end - tx + 4, 5);
 }
