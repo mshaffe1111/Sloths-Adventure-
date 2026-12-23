@@ -2,19 +2,19 @@
  * 6-7 "The Old Mill": what must stay true of it, whatever is changed (DIRECT-56). The way in all six orders is the planner's (tideWay.ts), the window is tried by thumb,
  * the gray by every state of the wheels. A red here names the place.
  */
-import '../headlessDom.ts';
+import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { build67, CELLAR, LAND, LINES_67, WHEELS_67 } from './level67.ts';
-import type { DirectLayout } from './lay.ts';
-import { DIRECT_LEVELS } from './registry.ts';
-import { generateStage, type GeneratedStage } from '../stageGenerator.ts';
-import { generateAllLevels } from '../worldsData.ts';
-import { RealPlay } from '../realPlay.ts';
-import { DOUBLE_RISE } from '../physics.ts';
-import { GRAY_ANKLE } from '../openWater.ts';
-import { stageAt } from '../tide.ts';
-import { tideWay } from '../../../tools/inspect/tideWay.ts';
+import { build67, CELLAR, LAND, LINES_67, WHEELS_67 } from './direct/level67.ts';
+import type { DirectLayout } from './direct/lay.ts';
+import { DIRECT_LEVELS } from './direct/registry.ts';
+import { generateStage, type GeneratedStage } from './stageGenerator.ts';
+import { generateAllLevels } from './worldsData.ts';
+import { RealPlay } from './realPlay.ts';
+import { DOUBLE_RISE } from './physics.ts';
+import { GRAY_ANKLE } from './openWater.ts';
+import { stageAt } from './tide.ts';
+import { tideWay } from '../../tools/inspect/tideWay.ts';
 
 const LEVEL = { ...generateAllLevels().find((l) => l.id === '6-7')!, unlocked: true }, SETTINGS = ['normal', 'easy'] as const;
 const stage = (s: (typeof SETTINGS)[number]): GeneratedStage => generateStage(LEVEL, s);

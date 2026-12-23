@@ -11,7 +11,7 @@
  *                         a raft; a second channel; old planks that give way, and a root he catches out of the air; the reeds' water drives the one bucket. The door
  *
  * Nobody can be shut out of a way: a filled way is easier and a dry one is still there. The window by the cellar's wheel is only for a swimmer: nothing stands under it for
- * 300 px, and his highest leap is 185 (level67.test.ts tries it with every kind of thumb). Every row is a frozen piece's; a bad one throws.
+ * 300 px, and his highest leap is 185 (directLevel67.test.ts tries it with every kind of thumb). Every row is a frozen piece's; a bad one throws.
  * Easy: the same places in the same order; wider boards, shorter gaps, planks that hold longer.
  */
 import type { Beat, DirectLayout, DirectLevel, Floor, Setting } from './lay.ts';
