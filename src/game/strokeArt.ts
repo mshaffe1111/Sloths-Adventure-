@@ -256,7 +256,7 @@ export class PaperSheet {
 const PER = 8, CHUNK = 14, SAMPLES = (CHUNK + 4) * PER;
 interface Chunk { from: number; to: number; body: Path2D; hue: string; x0: number; x1: number; y0: number; y1: number }
 /** the strands a dry brush parts into, across its width */
-const STRANDS: ReadonlyArray<readonly [number, number]> = [[0, 0.13], [0.24, 0.4], [0.5, 0.6], [0.72, 0.8], [0.9, 1]];
+const STRANDS: ReadonlyArray<readonly [number, number]> = [[0, 0.17], [0.25, 0.43], [0.5, 0.64], [0.7, 0.8], [0.86, 1]];
 /** a smooth wander, -1..1, along `x` */
 const wander = (x: number): number => { const i = Math.floor(x), f = x - i, u = f * f * (3 - 2 * f), a = rnd(i), b = rnd(i + 1); return (a + (b - a) * u) * 2 - 1; };
 
@@ -287,15 +287,17 @@ export class Brush {
     const { lx, ly, rx, ry, dr, box } = this;
     let n = 0;
     box.x0 = box.y0 = Infinity; box.x1 = box.y1 = -Infinity;
-    for (let i = a; i < last; i++) {
+    // (it begins a touch back in the length before it, so no hair shows between two)
+    const back = a > 0 && !start[a] ? 1 : 0;
+    for (let i = a - back; i < last; i++) {
       const o = i > 0 && (i > stop || !start[i]) ? i - 1 : i, ax = X(o), ay = Y(o), bx = X(i), by = Y(i), cx = X(i + 1), cy = Y(i + 1), dx = X(i + 2), dy = Y(i + 2), parted = i < b && dry[i] ? 1 : 0, w0 = W(i), w1 = parted ? Math.min(w0, W(i + 1)) : W(i + 1), fresh = i <= b && (start[i] || (i > 0 && dry[i - 1] && !parted));
-      for (let s = n ? 1 : 0; s <= PER && n < SAMPLES; s++) {
+      for (let s = i < a ? PER - 1 : n ? 1 : 0; s <= PER && n < SAMPLES; s++) {
         const f = s / PER, g = 1 - f, f2 = f * f, k0 = (g * g * g) / 6, k1 = (3 * f2 * f - 6 * f2 + 4) / 6, k2 = (-3 * f2 * f + 3 * f2 + 3 * f + 1) / 6, k3 = (f2 * f) / 6;
         const x = ax * k0 + bx * k1 + cx * k2 + dx * k3, y = ay * k0 + by * k1 + cy * k2 + dy * k3;
         let tx = -g * g * ax + (3 * f2 - 4 * f) * bx + (-3 * f2 + 2 * f + 1) * cx + f2 * dx, ty = -g * g * ay + (3 * f2 - 4 * f) * by + (-3 * f2 + 2 * f + 1) * cy + f2 * dy;
         const d = Math.hypot(tx, ty), u = f2 * (3 - 2 * f), first = fresh ? Math.sqrt(Math.min(1, 0.04 + f * 1.7)) : 1, half = (STROKE.wide / 2) * this.fat * (w0 + (w1 - w0) * u) * first, at = (i + f) * 2.6;
         if (d < 1e-3) { if (!n) { tx = 1; ty = 0; } else continue; } else { tx /= d; ty /= d; }
-        const l = half * (1 + 0.3 * wander(at)), r = half * (1 + 0.3 * wander(at * 1.3 + 500));
+        const l = half * (1 + 0.36 * wander(at)), r = half * (1 + 0.36 * wander(at * 1.3 + 500));
         lx[n] = x - ty * l; ly[n] = y + tx * l; rx[n] = x + ty * r; ry[n] = y - tx * r; dr[n] = parted;
         n++;
         if (x < box.x0) box.x0 = x; if (x > box.x1) box.x1 = x; if (y < box.y0) box.y0 = y; if (y > box.y1) box.y1 = y;
@@ -308,7 +310,8 @@ export class Brush {
     for (let i = 0; i < n - 1;) {
       let j = i;
       while (j < n - 1 && dr[j] === dr[i]) j++;
-      if (dr[i]) for (let k = 0; k < STRANDS.length; k++) this.strand(p, i + Math.floor(rnd(a * 7 + k) * 3), Math.min(n - 1, j - Math.floor(rnd(a * 11 + k) * 5)), STRANDS[k][0], STRANDS[k][1]);
+      // (parted: every strand comes out of the wet brush; some run dry before it is down again, the others run on into it)
+      if (dr[i]) for (let k = 0; k < STRANDS.length; k++) this.strand(p, Math.max(0, i - 3), Math.min(n - 1, j + 4 - (k % 2 ? 2 + Math.floor(rnd(a * 11 + k) * 6) : 0)), STRANDS[k][0], STRANDS[k][1]);
       else this.strand(p, i, j, 0, 1);
       i = j;
     }
