@@ -44,6 +44,13 @@ function sloth(ctx: CanvasRenderingContext2D, g: DigGame, C: Material) {
     x: h.x, y: h.y, facing: h.facing, moving: !!h.way, t: g.t, hold: g.holding?.hold, faint: h.state === 'in' && h.safe > 0 && Math.floor(h.safe * 8) % 2 === 1,
     whole: h.state === 'in' ? 1 : h.state === 'rub' ? 1 - h.t / DIG.rub : h.t / DIG.drawn, rubbing: h.state === 'rub',
   }, C);
+  // (he calls: it goes out from him to both sides)
+  const u = (g.t - g.called) / 0.45;
+  if (u < 1) for (const s of [-1, 1]) for (const k of [0, 1]) {
+    ctx.strokeStyle = C.mark; ctx.globalAlpha = (1 - u) * (k ? 0.6 : 1); ctx.lineWidth = 0.07;
+    ctx.beginPath(); ctx.arc(h.x + 0.5 + s * 0.15, h.y + 0.5, 0.45 + u * 0.35 + k * 0.22, s > 0 ? -0.6 : Math.PI - 0.6, s > 0 ? 0.6 : Math.PI + 0.6); ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
 }
 
 function beasts(ctx: CanvasRenderingContext2D, g: DigGame, C: Material, wide: number) {

@@ -981,7 +981,7 @@ export class GameEngine {
     inp.takeThumbs(thumb);
     inp.onVine = inp.onNet = true;
     inp.update(dt);
-    run.step(dt, inp.pictureWay(thumb));
+    run.step(dt, inp.pictureWay(thumb), inp.pictureTap(thumb));
     if (run.phase !== 'over') return;
     this.closePicture();
     inp.onVine = inp.onNet = false;
