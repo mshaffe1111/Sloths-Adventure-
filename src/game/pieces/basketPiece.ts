@@ -16,7 +16,7 @@ import {
   SITTER_SEEN, spearTimes, STILL, NAP, type NapRow, type LunchRow, type LookPhase, type LookTimes, type OtterAt, type SitPhase, type SitRow,
 } from '../basketRow.ts';
 import type { Platform } from '../types.ts';
-import { inLight, LIGHT, lightAt, type LightNow } from '../basketLight.ts';
+import { inLight, LIGHT, lightAt, type LightNow, type LitSpan, litSpans } from '../basketLight.ts';
 import { BASKET_FRAMES, LAMP, put, putLantern, putLeaper, putNapper, putOtter, putPost, warmBaskets } from '../basketArt.ts';
 
 /** his speed's share while he is held: nothing to see (at 0 itself the run code would brake him backward) */
@@ -51,6 +51,8 @@ export interface RowNow {
   pull: number; bites: number;
   /** a row whose otters light one side each (LunchRow.sweep): each one's light now */
   lights?: LightNow[];
+  /** and what each one's light lies on, both sides of him, to its full reach */
+  lies?: LitSpan[][];
   /** the roll (LunchRow.roll): not yet, on its way, dizzy at the bottom, or over; how far it has come (px), its way (px/s), since when (s); its foot, and how fast it falls */
   roll?: { at: 'before' | 'goes' | 'dizzy' | 'over'; s: number; v: number; t: number; y: number; vy: number };
   /** the lunch hidden in it (LunchRow.gift): done; the visit now: how long (s), and from where he came to where he stands */
@@ -102,7 +104,7 @@ export class BasketPiece implements StagePiece {
 
   constructor(stage: GeneratedStage, host: PieceHost) {
     const easy = (this.easy = host.easy), water = stage.openWater ?? [];
-    this.rows = (stage.lunch ?? []).map((row) => ({ row, t: lookTimes(row, easy), clock: NaN, phase: 'free', s: 0, u: 0, since: -1, who: -1, side: 1, mild: false, slept: false, seen: 0, done: false, pull: 0, bites: 0, ...(row.roll ? { roll: { at: 'before' as const, s: 0, v: 0, t: 0, y: 0, vy: 0 } } : {}), ...(row.gift !== undefined ? { gift: { done: false, t: -1, x: 0, to: 0 } } : {}), ...(row.sweep ? { lights: row.otters.map((_, i) => lightAt(row.sweep!, i, 0, easy)) } : {}) }));
+    this.rows = (stage.lunch ?? []).map((row) => ({ row, t: lookTimes(row, easy), clock: NaN, phase: 'free', s: 0, u: 0, since: -1, who: -1, side: 1, mild: false, slept: false, seen: 0, done: false, pull: 0, bites: 0, ...(row.roll ? { roll: { at: 'before' as const, s: 0, v: 0, t: 0, y: 0, vy: 0 } } : {}), ...(row.gift !== undefined ? { gift: { done: false, t: -1, x: 0, to: 0 } } : {}), ...(row.sweep ? { lights: row.otters.map((_, i) => lightAt(row.sweep!, i, 0, easy)), lies: row.otters.map((o) => litSpans(stage.platforms, water, o.x, feetOf(o, row.floor), row.sweep!.reach)) } : {}) }));
     this.rows.forEach((r, i) => { for (const p of r.row.at) { const h = placeOf(p, r.row.floor); this.baskets.push({ row: i, home: h, x: h.x, y: h.y, left: false, gone: false, fish: 0, fishT: 9 }); } });
     this.rows.forEach((r, i) => {
       const d = r.row.drift;
@@ -654,7 +656,10 @@ export class BasketPiece implements StagePiece {
       if (this.caught?.row === r && this.caught.who === i) { const u = this.caught.t; putLantern(ctx, true, lx, y, side); putOtter(ctx, 'caught', o.x, y - Math.max(0, 26 * (1 - Math.abs(u * 5 - 1))), side); put(ctx, 'start', 0, o.x, y - 100, 1.1, 1.1, Math.max(0, 1 - u)); return; }
       // (on the ground: from past his feet to as far as it lies; as it goes over it draws in to him and out again on the other side)
       const far = reach * Math.abs(sw), a = Math.abs(sw);
-      if (far > LIGHT.feet + 20) { const mid = o.x + side * (LIGHT.feet + far) / 2, wide = (far - LIGHT.feet) / BASKET_FRAMES.patch.w; this.drawBeam(ctx, o.x + side * 28, y - 70, side, a, (far - 28) / BASKET_FRAMES.beam.w, 0.7); put(ctx, 'patch', 0, mid, y + 9, wide, 1, a); }
+      if (far > LIGHT.feet + 20) { this.drawBeam(ctx, o.x + side * 28, y - 70, side, a, (far - 28) / BASKET_FRAMES.beam.w, 0.7);
+        // (on the top of each floor it lies on, and a faint gleam on the water between them; DIRECT-65's pillars)
+        for (const q of r.lies![i]) { const x0 = Math.max(q.x0, side > 0 ? o.x : o.x - far), x1 = Math.min(q.x1, side > 0 ? o.x + far : o.x); if (x1 - x0 > 6) { const flat = Math.min(q.wet ? 0.6 : 1, (x1 - x0) / 64); put(ctx, 'patch', 0, (x0 + x1) / 2, q.y + (q.wet ? 6 : -1) + 10 * flat, (x1 - x0) / BASKET_FRAMES.patch.w, flat, q.wet ? a * 0.4 : a); } }
+      }
       put(ctx, 'glow', 0, lx + side * LAMP.out, y - LAMP.up + 90, 1, 1, 1);
       putLantern(ctx, true, lx, y, side);
       if (n.ears >= 0) {

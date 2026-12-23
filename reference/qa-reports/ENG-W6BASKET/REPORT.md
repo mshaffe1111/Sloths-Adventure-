@@ -76,4 +76,4 @@ A jump left out of the script made all 40 of 40 tries at the gap miss, so its ze
 - Put the danger and the "you may go" on one clock, and there is nothing left to tune between them.
 
 ## Hours
-10:06 AM to 2:55 PM ET, with World 9's five steps and two shares of the release's bots in between. The session tool shows me no cost.
+10:06 AM to 2:52 PM ET, with World 9's five steps and two shares of the release's bots in between. The session tool shows me no cost.
