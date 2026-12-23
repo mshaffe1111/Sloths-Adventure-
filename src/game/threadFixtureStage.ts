@@ -68,6 +68,7 @@ import { STUMP_TOY, stumpToyLayout } from './direct/stumpHarness.ts';
 import { PADS_TOY, padsToyLayout, RING_TOY, ringToyLayout, SILK_TOY, silkToyLayout, SWING_TOY, swingToyLayout, WEB_TOY, webToyLayout } from './direct/webHarness.ts'; // (ENG-W5E)
 import { TROLLEY_TOY, trolleyToyLayout } from './direct/trolleyHarness.ts';
 import { FALL_TOY, fallToyLayout } from './direct/fallHarness.ts'; // ENG-W5T
+import { FACE_TOY, faceToyLayout } from './direct/faceHarness.ts'; // ENG-W7FACE
 import { VOICE_TOY, voiceToyLayout } from './direct/voiceHarness.ts'; // ENG-W5T
 import * as CH from './direct/chairsHarness.ts'; // ENG-W5C
 import { RUDE_TOYS } from './direct/rudeHarness.ts'; // ENG-W5G
@@ -454,6 +455,8 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   cookierun: { id: RUN_TOY, layout: (s) => runToyLayout(s), from: '5-1', cfg: { asides: false } },
   // (ENG-W5T: a line said by the Butler who stands there)
   voice: { id: VOICE_TOY, layout: voiceToyLayout, from: '5-1', cfg: { asides: false } },
+  // (ENG-W7FACE: three stones with a face, on 7-1's config)
+  faces: { id: FACE_TOY, layout: faceToyLayout, from: '7-1', cfg: { asides: false } },
 };
 const toyOf = (id: string) => Object.values(TOYS).find((t) => t.id === id);
 /** a toy's layout by its id, or null (heldThumb.test.ts plays every one; ENG-W5D) */
