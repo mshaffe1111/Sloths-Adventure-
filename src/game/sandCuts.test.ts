@@ -6,7 +6,8 @@ import { cutsOf, laidStages, sandCuts } from '../../tools/engine/sandCuts.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
 import { toyLayoutOf } from './threadFixtureStage.ts';
 import { bedsOf, fitBeds } from './pieces/openWaterPiece.ts';
-import { sandTail, WATER_FRAMES, type Bed } from './openWaterArt.ts';
+import { drawMudLaps, drawSand, sandPast, sandTail, WATER_FRAMES, type Bed } from './openWaterArt.ts';
+import { mudStart } from './openWater.ts';
 import { setKitWorld } from './protoArt.ts';
 import { setSkyHour } from './skyHours.ts';
 
@@ -94,4 +95,29 @@ test('an end that runs in under a face is cut from the sand of its own place, so
       assert.equal(shots.length, 0, 'cut once');
     }
   } finally { setSkyHour(null); (document as { createElement: unknown }).createElement = real; }
+});
+
+test('where mud comes over a clear water, the sand that runs in under the banks at its two ends goes with it, and the mud laps on over the foot there: neither stands cut on its side (6-1, x 21,424)', () => {
+  const real = document.createElement, soft = { addColorStop() {} };
+  (document as { createElement: unknown }).createElement = () => ({ width: 0, height: 0, getContext: () => new Proxy({}, { get: (_t, k) => (k === 'createImageData' || k === 'getImageData' ? () => ({ data: new Uint8ClampedArray(1 << 18) }) : k === 'getTransform' ? () => ({ a: 1, d: 1, e: 0, f: 0 }) : () => soft), set: () => true }) });
+  try {
+    for (const from of ['left', 'right'] as const) {
+      const r = { kind: 'clear', x0: 1000, x1: 2600, y: 600, bed: 850, mud: { from } } as never, left = from === 'left', view = { x0: 0, x1: 4000, y0: 0, y1: 2000 };
+      const all: Bed[] = [{ x0: 916, x1: 2684, y: 850, w0: 1000, w1: 2600, endL: 'under', endR: 'under' }];
+      /** how far out past the water's two ends anything is drawn, and how strongly */
+      const seen = (f: number | undefined, draw: 'sand' | 'lap') => {
+        const past = sandPast(r, f, left), out = { l: 0, r: 0 };
+        let sx = 1, tx = 0; const kept: number[][] = [];
+        const ctx = { globalAlpha: 1, save() { kept.push([sx, tx, this.globalAlpha]); }, restore() { [sx, tx, this.globalAlpha] = kept.pop()! as [number, number, number]; }, translate(x: number) { tx += x * sx; }, scale(x: number) { sx *= x; }, getTransform: () => ({ a: 1, d: 1, e: 0, f: 0 }), drawImage(_c: unknown, ...q: number[]) { const [x, , w] = q.length === 8 ? q.slice(4) : q, p = [tx + sx * x, tx + sx * (x + w)], a = Math.min(...p), b = Math.max(...p); if (a < 999) out.l = Math.max(out.l, this.globalAlpha); if (b > 2601) out.r = Math.max(out.r, this.globalAlpha); } };
+        if (draw === 'sand') drawSand(ctx as never, r, all, 0, view, undefined, past); else drawMudLaps(ctx as never, r, past, view);
+        return out;
+      };
+      const start = mudStart(r), end = left ? 2600 : 1000, mid = 1800;
+      for (const f of [undefined, start]) { const s = seen(f, 'sand'), m = seen(f, 'lap'); assert.deepEqual([s.l, s.r, m.l, m.r], [1, 1, 0, 0], `${from}, before it comes`); }
+      const s = seen(mid, 'sand'), m = seen(mid, 'lap');
+      assert.deepEqual(left ? [s.l, s.r, m.l, m.r] : [s.r, s.l, m.r, m.l], [0, 1, 1, 0], `${from}, half way: gone at the end it came from, whole at the other`);
+      const s1 = seen(end, 'sand'), m1 = seen(end, 'lap');
+      assert.deepEqual([s1.l, s1.r, m1.l, m1.r], [0, 0, 1, 1], `${from}, all of it gray`);
+    }
+  } finally { (document as { createElement: unknown }).createElement = real; }
 });

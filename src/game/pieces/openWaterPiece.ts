@@ -12,7 +12,7 @@ import { drawHeroSloth } from '../vectorArt.ts';
 import { GRAY_UNDER, graySwum, MUD, mudStart, mudStep, OPEN_FEEL, poolOf, swimView, type OpenWaterRow } from '../openWater.ts';
 import { drawFx } from '../bossFx.ts';
 import { skyHour } from '../skyHours.ts';
-import { drawBankToes, drawClearBed, drawClearBody, drawClearEnds, drawSand, drawClearFront, drawClearBehind, drawGray, drawCones, drawDeep, drawGrayBody, drawMud, drawMudEnds, drawPatchTop, snapWater, letMirrorGo, warmRow, warmTails, stamp, warmOpenWater, WATER_FRAMES, type Bed, type LampOn, type Stand } from '../openWaterArt.ts';
+import { drawBankToes, drawClearBed, drawClearBody, drawClearEnds, drawSand, sandPast, drawClearFront, drawClearBehind, drawGray, drawCones, drawDeep, drawGrayBody, drawMud, drawMudEnds, drawMudLaps, warmMudLap, drawPatchTop, snapWater, letMirrorGo, warmRow, warmTails, stamp, warmOpenWater, WATER_FRAMES, type Bed, type LampOn, type Stand } from '../openWaterArt.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import { bankOpen, groundBanks, protoArtReady } from '../protoArt.ts';
 import { depthAt, SWIM, type CalmPool } from '../swim.ts';
@@ -134,7 +134,7 @@ export class OpenWaterPiece implements StagePiece {
   private bake() {
     if (this.swims.some(Boolean)) warmLight();
     warmOpenWater(this.rows.some((r) => r.kind === 'gray' || r.mud));
-    this.rows.forEach((r, i) => { if (this.swims[i]) warmRow(r, { l: !this.joins(r, r.x0), r: !this.joins(r, r.x1) }); });
+    this.rows.forEach((r, i) => { if (r.mud) warmMudLap(r); if (this.swims[i]) warmRow(r, { l: !this.joins(r, r.x0), r: !this.joins(r, r.x1) }); });
   }
   /** under the title card, its strips in: the gray's pictures made again with the trees in them, never in play (its first gray cost a slow phone a quarter of a second as he came to it; REL-51) */
   settle() {
@@ -586,8 +586,9 @@ export class OpenWaterPiece implements StagePiece {
         else if (p.y > r.y + 2 && p.x > r.x0 && p.x < r.x1) drawGray(ctx, r, v, Math.max(r.x0 + 26, p.x - 90), Math.min(r.x1 - 26, p.x + 90));
       } else {
         drawClearFront(ctx, r, this.beds[i], t, v, this.stands[i]);
-        drawSand(ctx, r, this.bedsSeen(i), t, v);
-        if (front !== undefined) drawMud(ctx, r, front, left ? 1 : -1, t, v);
+        const past = front === undefined ? undefined : sandPast(r, front, left);
+        drawSand(ctx, r, this.bedsSeen(i), t, v, undefined, past);
+        if (front !== undefined) { drawMud(ctx, r, front, left ? 1 : -1, t, v); drawMudLaps(ctx, r, past!, v); }
         drawBankToes(ctx, this.beds[i], v);
       }
     }
