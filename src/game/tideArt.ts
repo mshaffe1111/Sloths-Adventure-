@@ -31,6 +31,7 @@ function floatsReady(): boolean {
 
 export const TIDE_FRAMES = {
   murk: { w: 64, h: 110, what: 'the gray that is still there under clear water: its soft top, from nothing to solid; repeats across' },
+  deepFade: { w: 64, h: 170, what: 'clear water\'s foot, coming in over its picture: its far roots go into the deep instead of ending on a line; repeats across' },
   puddle: { w: 170, h: 16, what: 'a puddle left on the wet sand' },
   gush: { w: 150, h: 140, what: 'water bursting from a hole in a wall, to the right, falling as it goes (mirrored for the left)' },
   foam: { w: 150, h: 44, what: 'the foam where it comes down' },
@@ -45,6 +46,16 @@ const PAINT: Record<TideFrame, (g: G, w: number, h: number) => void> = {
     for (let k = 0; k <= 8; k++) { const u = k / 8; s.addColorStop(u, `rgba(${c}, ${(0.97 * u * u * (3 - 2 * u)).toFixed(3)})`); }
     g.fillStyle = s;
     g.fillRect(0, 0, w, h);
+  },
+  deepFade(g, w, h) {
+    g.fillStyle = clearFoot();
+    g.fillRect(0, 0, w, h);
+    const s = g.createLinearGradient(0, 0, 0, h);
+    for (let k = 0; k <= 8; k++) { const u = k / 8; s.addColorStop(u, `rgba(0, 0, 0, ${(u * u * (3 - 2 * u)).toFixed(3)})`); }
+    g.globalCompositeOperation = 'destination-in';
+    g.fillStyle = s;
+    g.fillRect(0, 0, w, h);
+    g.globalCompositeOperation = 'source-over';
   },
   puddle(g, w, h) {
     const s = g.createRadialGradient(0, 0, 4, 0, 0, w / 2);
@@ -95,7 +106,10 @@ export function drawDeepWater(ctx: G, r: OpenWaterRow, bed: number, v: WaterView
   const foot = r.y + WATER_FRAMES.clearBody.h - 1;
   if (r.kind !== 'clear' || r.y >= DRY || foot >= bed + 20) return;
   const x0 = Math.max(v.x0, r.x0 - 70), x1 = Math.min(v.x1, r.x1 + 70), y0 = Math.max(v.y0, foot), y1 = Math.min(v.y1, bed + 20);
-  if (x1 <= x0 || y1 <= y0) return;
+  if (x1 <= x0) return;
+  const c = pic('deepFade'), f = TIDE_FRAMES.deepFade;
+  if (c && foot > v.y0 && foot - f.h < v.y1) ctx.drawImage(c, 0, 0, c.width, c.height, x0, foot - f.h + 1, x1 - x0, f.h);
+  if (y1 <= y0) return;
   ctx.fillStyle = clearFoot();
   ctx.fillRect(x0, y0, x1 - x0, y1 - y0);
 }
