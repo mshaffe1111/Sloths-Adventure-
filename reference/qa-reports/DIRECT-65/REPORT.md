@@ -1,36 +1,39 @@
 # DIRECT-65: 6-5 "The Spear", two in one basket
 
-**State, 12-23, 12:54 PM:** the lead played it start to door on 86d7ca210 and ACCEPTED it as a play. Of his six points, five are laid; the sixth waits for a piece.
-**Next step:** when ENG-W6BASKET's `eats: 'far'` is in the base: turn the crux's line round, a bough over it with a basket on it (underside 130 over the rafts, top 154), then the whole bar on one head.
+**State, 12-23, 1:17 PM:** the lead played it to the door on 86d7ca210 and ACCEPTED it as a play. His six points are laid, and his harder crux after them (4c37d7bdb).
+**Next step:** ENG-W6A's fourth push (2:30 PM): merge it, then the long bars ONCE on that head: the whole suite, 40 seeds both settings, lock, drawcheck, frame time against 4-3, the hand.
+**Waiting for the lead:** the first line of rafts, five or four (DIRECT-57 was bored there). For ENG-BOTS2: the whole reading of this head; if it puts the child over 4, the second crux leap goes to 135 px and the first stays.
 
-## The lead's six points
-| # | Asked | State |
-|---|---|---|
-| 1 | Matt's shorter joke | in |
-| 2 | "When my cheeks puff, be STILL!", "Nobody looking? Hop over!" | in |
-| 3 | The last spear takes the front basket, coming at him, faster | ENG-W6BASKET builds it |
-| 4 | No two otters side by side in one pose | fewer otters: 10 where 15 stood in 4, 5 and the crux's bank |
-| 5 | Less gray upright | the world ends 255 px under the water's top; eight places: `view-eight-places-*.webp` |
-| 6 | One surprise in the long run of baskets | the second root of "one breath" has no basket: out in the open, over and gone |
+## The lead's points
+| Asked | Laid |
+|---|---|
+| Matt's shorter joke; two clearer lines | in, word for word |
+| The last spear takes the front basket, coming at him | the line draws him to it; up over a hung board, over the spear, in again. Seven rafts, not eight |
+| No two otters side by side in one pose | 5 of 15 taken out; one stands on the board |
+| Less gray upright | the world ends 255 px under the water's top |
+| One surprise in the long run of baskets | the second root of "one breath" has no basket |
+| Two wider leaps in the crux | 150 across, 77 up, twice |
+| 2.2 s between looks in the crux | on the lid's own stretch. On the rafts the piece needs 3.1 s |
 
 ## What is counted
 | Check | Result | On |
 |---|---|---|
-| Lay checks, petals, level check, both settings | clean | 86d0e9ec4 |
-| My 12 tests, dotLines, wayside, tsc | green | 86d0e9ec4 |
-| Five bots, both settings, seed 1 | all finish, nobody lifted; Normal 189 to 251 s, longest wait 3.0 s; Easy 177 to 218 s, longest wait 3.2 s | 86d0e9ec4 |
-| The surprise, a late thumb 150 times | child 149 over, ordinary 149; Easy all | 86d0e9ec4 |
-| The brave way in 5 | flown: 2.5 to 3.0 s, seen after 3.6 | before 86d0e9ec4, same ground |
-| drawcheck, both shapes | PASS (it failed first: 46 shrunken draws over 32; stouter posts made it 4) | 066fda17a |
-| Lock, 102 stages, 2 layouts | only 6-5 moved | before 066fda17a; owed again at the end |
-| stageQuality | green, 6-5 reads 135 s | owed again |
-| Lines on the real page, real speed | each once, in order, "This one's off." too, with the old words | sideways Easy whole; upright Normal only to the first hop: my trace's thumb does not read rings |
+| Lay checks, petals, level check, both settings; my 12 tests; tsc | green | 890a50102 |
+| Five bots, both settings, seed 1 | all finish, nobody lifted; Normal 182 to 235 s, longest wait 3.0 s; Easy 172 to 217 s, longest wait 3.2 s | the crux as in 4c37d7bdb |
+| drawcheck, both shapes | PASS | 4c37d7bdb |
+| Lock, 102 stages, 2 layouts, against 9c1a5c0f8 with 9c329d67d | only 6-5 moved | 4c37d7bdb |
+| The crux's roots, hand 1.2, 200 crossings | misses in 100: sure 0, ordinary 13, child 52 | the crux as in 4c37d7bdb |
+| The bare root, a late thumb 150 times | child 149 over, ordinary 149; Easy all | 86d0e9ec4 |
+| The brave way in 5 | flown: 2.5 to 3.0 s, seen after 3.6 | the same ground, earlier |
+| stageQuality | green | an earlier lay, owed again |
+| The whole suite | not run through: 134 files on 86d0e9ec4 and 33 on 4c37d7bdb, no red | owed |
+| Lines on the real page, real speed | each once, in order, the otter's too; with the old words, sideways Easy to the end of beat 5; upright Normal only to the first hop | owed again |
 
 ## Known, and not cured
-- **Every bot loses one try at the surprise:** it lands, then walks back for the basket it left. ENG-W6BASKET has it. No thumb does it.
-- **Easy, two waits over 3 s:** 3.1 and 3.2 s, at "one breath"'s first lip and on the crate wall's far end (the slow child bot).
-- **How hard:** the hand misses almost no leap of mine (0 to 4 in 100). The tries are in freezing in time and in spears not looked at: a child up to about 3.7, a grown-up up to about 2.9 (arithmetic). The lead: leave it.
-- **No thumb but the lead's has played it.**
+- **Easy, waits just over 3 s:** 3.1 s at "one breath"'s first lip and on the rafts, 3.2 s once for the slow child bot.
+- **How hard:** ENG-BOTS2 read 86d0e9ec4 as 0.4 / 0.7 / 1.7 tries (sure, ordinary, child). The crux is harder since; nobody has read it whole.
+- **DIRECT-57, fresh eyes on 86d0e9ec4:** leaned forward at the first basket and the end, bored at the first line of rafts.
+- **A recorded play runs out of step upright at the crux's look along** (DIRECT-57); the page itself is right.
 
 ## Not mine, told
 - `hand.ts` starts its run-up inside a watched stretch: he is caught, put back with a basket on, and then "gets nowhere". Its readings at x 9480 are that, not the level.
