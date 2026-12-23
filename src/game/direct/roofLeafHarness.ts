@@ -81,7 +81,9 @@ export const pullRow = (setting: Setting) => {
   // the bank stands high, the chain goes down from it to the water
   const BANK = LAND - 140, vines = [0, 1, 2, 3].map((i) => ({ x: x0 - 60 + i * g, foot: BANK - 92 + i * drop })), rootX = vines[2].x - 40;
   const x1 = vines[3].x + g + 60, last0 = x1 + 520, last = { x0: last0, vine: last0 + 346, x1: last0 + 850 };
-  return { g, x0, BANK, vines, root: [rootX, rootX + 130] as const, x1, last, width: last.x1 + 900 };
+  // (the last water, by the door: the one leaf that stays shut, its vine out of his reach)
+  const pool = { x0: last.x1 + 330, x1: last.x1 + 890 };
+  return { g, x0, BANK, vines, root: [rootX, rootX + 130] as const, x1, last, pool, width: pool.x1 + 700 };
 };
 export function pullToyLayout(setting: Setting): DirectLayout {
   const T = pullRow(setting), R = T.g + 10;
@@ -96,10 +98,16 @@ export function pullToyLayout(setting: Setting): DirectLayout {
         says: [{ x: T.x0 - 330, text: LEAF_WORDS.low, teach: true, passX: T.vines[1].x, unless: ROOF_MOMENTS.flew }],
       },
       {
-        name: 'B pull together', x0: T.x1, x1: T.width, floors: [land(T.x1, T.last.x0), bed(T.last.x0, T.last.x1), land(T.last.x1, T.width)], flags: [{ x: T.x1 + 200, floor: LAND }],
+        name: 'B pull together', x0: T.x1, x1: T.last.x1, floors: [land(T.x1, T.last.x0), bed(T.last.x0, T.last.x1)], flags: [{ x: T.x1 + 200, floor: LAND }],
         water: [{ kind: 'gray', x0: T.last.x0, x1: T.last.x1, y: TOP, bed: BED, roots: [{ x0: T.last.x0 + 84, x1: T.last.x0 + 298, up: 22 }] }],
         roofLeaves: [{ vine: { x: T.last.vine, top: FOOT - 290, foot: FOOT - 8 }, light: { x: T.last.x0 + 430, r: 520, last: T.last.x0 + 150 }, kind: 'stuck', pull: ['firefly', 'heron', 'turtle', 'calf', 'manatee'] }],
         says: [{ x: T.x1 + 100, text: LEAF_WORDS.stuck, on: ROOF_MOMENTS.stuck }],
+      },
+      {
+        name: 'C all but one', x0: T.last.x1, x1: T.width, floors: [land(T.last.x1, T.pool.x0), bed(T.pool.x0, T.pool.x1), land(T.pool.x1, T.width)], flags: [{ x: T.last.x1 + 190, floor: LAND }],
+        inDark: [{ who: 'otterBasket', x: T.last.x1 + 34, y: LAND, left: true }, { who: 'otter', x: T.last.x1 + 92, y: LAND }],
+        water: [{ kind: 'gray', x0: T.pool.x0, x1: T.pool.x1, y: TOP, bed: BED, roots: [{ x0: T.pool.x0 + 130, x1: T.pool.x0 + 250, up: 22 }, { x0: T.pool.x0 + 340, x1: T.pool.x0 + 460, up: 22 }] }],
+        roofLeaves: [{ vine: { x: T.pool.x0 + 190, top: FOOT - 330, foot: FOOT - 110 }, light: { x: T.pool.x0 + 330, r: 210 }, kind: 'shut', id: 'one' }],
       },
     ],
   };
