@@ -1,7 +1,19 @@
 # DIRECT-56, plan of 6-7 "Through the Roots": three wheels, any order
 
-State (Wed 12-23, noon ET): waiting for the lead's GO. The row is drawn in `plan-row.jpg` (true x). It is LAID as a gray toy in a scratch checkout on ENG-W6TIDE's 12e25dd5e, in place of his toy 6-74, so the engine's own rules and the
-bots have read it. Nothing of it is on a level branch (`plan67-gray-toy.ts.txt` is that row). CHECKED means run there; the rest is my judgement. Bots, not children.
+State: **GO from the lead, 11:58 AM ET, 12-23**, with rulings (below). The first row is `plan67-gray-toy.ts.txt` (drawn in `plan-row.jpg`); the second, after the GO, is `plan67-gray-toy-2.ts.txt`, laid on World 6's base
+6634cc432. **EXACT NEXT STEP:** the bots, the arms' times and stills of the second row, once World 3's tower test is off this machine; to the lead by 1:30. CHECKED means run in the toy; the rest is my judgement. Bots, not children.
+
+## The lead's rulings (11:58)
+1. The thorn crawl: yes, but not one flat duck: three rooms, each asking something. Filled, a swim of about 10 s. 2. The pipes are the level's idea to read: the lit ends seen from the wheel he stands at, both shapes, no words.
+3. Pool and mill on the right: yes; the look ends on the pool for its last 0.7 s, inside 2.5. 4. Both feathers are meant (gray in 6-6 from the water, green here because it has come clean); no line says so.
+5. Journal: "Turned three wheels. Every one made somewhere else easier. That was me. There was a letter at the bottom. It isn't mine, so I left it shut." The letter's hint: "Somewhere under the old mill there's a pink bell. Keep looking!"
+6. Over 2:05 for the quickest grown-up, without padding or walking back: each wheel has its own new way home. 7. The crux wants the most time: 4 to 5 tries for a child, 2 for a grown-up over the level, most of them there.
+
+## The second row (laid, both settings; every one of the six orders has a way; bots not run yet)
+- **The crawl is the Claw's.** The game has no floor crawl but 5-6's tablecloth. World 6's own move does it better: he rolls under a marked root and creeps along beneath it. Thorny stumps bar the top. Room 1: under, up, under. Then a gap to come up
+  for and hop. Room 2: under, and stop above the drop. Room 3: down a storey and back the other way, under two more. Gray water below: a fall costs a heart. Filled to the brim, he swims over it all.
+- **Every wheel leaves him where its water went.** High: he leaps off the shelf and dives into the cellar he has just filled. Cellar: up through the shelves, out beside the rafts that have just risen. Reeds: the leaf, back to the bucket.
+- The finale is still stand-ins: it waits for the channel, the vine and the tank.
 
 ## The one thing the toy found that decides the level
 **As pitched, "you made it easy" is not true for two arms of three.** Time from the last wheel to the next, a grown-up bot on Normal, all six orders, 3 seeds, plays with a lift left out, so 3 to 9 readings a figure (CHECKED):

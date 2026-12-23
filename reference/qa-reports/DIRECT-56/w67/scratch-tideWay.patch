@@ -1,0 +1,23 @@
+diff --git a/tools/inspect/tideWay.ts b/tools/inspect/tideWay.ts
+index 83fb7c353c..28bf57d490 100644
+--- a/tools/inspect/tideWay.ts
++++ b/tools/inspect/tideWay.ts
+@@ -90,14 +90,16 @@ export function swimPaths(r: OpenWaterRow, platforms: readonly Platform[], a: {
+ }
+ type At = { x: number; y: number };
+ /** the water he is in at a point, on the stage as it stands: under its top, deep enough to swim */
+-const waterAt = (view: GeneratedStage, p: At): OpenWaterRow | undefined => (view.openWater ?? []).find((r) => r.kind === 'clear' && p.x >= r.x0 && p.x < r.x1 && p.y > r.y + SWIM.minDepth - 4);
++const waterAt = (view: GeneratedStage, p: At): OpenWaterRow | undefined => (view.openWater ?? []).find((r) => r.kind === 'clear' && p.x >= r.x0 && p.x < r.x1 && p.y > r.y + SWIM.minDepth - 4 && p.y <= r.bed + 4);
+ const long = (pts: readonly TidePt[]): number => pts.reduce((a, q, i) => a + (i ? Math.hypot(q.x - pts[i - 1].x, q.y - pts[i - 1].y) : 0), 0);
+ 
++/** (scratch, DIRECT-56: a stump on a marked root is gone under with the Claw) */
++const stumpOf = (v: GeneratedStage, p: Platform): boolean => !!(v as unknown as { clawRoots?: Array<{ x0: number; x1: number; y: number; stumps?: Array<{ x0: number; x1: number; up: number }> }> }).clawRoots?.some((r) => r.stumps?.some((q) => Math.abs(p.x - q.x0) < 6 && Math.abs(p.x + p.width - q.x1) < 6 && p.y < r.y - 20 && p.y >= r.y - q.up - 6));
+ /** the ways on foot on the stage as it stands: clear water a floor at its top (openWater.ts swimView), the buckets that run a ride */
+ function footOf(view: GeneratedStage): ReturnType<typeof walker> {
+   const seats = new Set((view.buckets ?? []).flatMap((c) => c.ids)), runs = (view as { runs?: ReadonlySet<string> }).runs;
+   const chains = (view.buckets ?? []).filter((c) => runs?.has(c.id)).map((c) => ({ id: c.id, x: c.x, w: c.w ?? BUCKET.w, bottom: c.bottom, top: c.top }));
+-  return walker(swimView(view as never as { openWater?: OpenWaterRow[]; platforms: Platform[]; collectibles: Array<{ x: number; y: number }> }).platforms.filter((p) => !seats.has(p.id)), chains);
++  return walker(swimView(view as never as { openWater?: OpenWaterRow[]; platforms: Platform[]; collectibles: Array<{ x: number; y: number }> }).platforms.filter((p) => !seats.has(p.id) && !stumpOf(view, p)), chains);
+ }
+ /** the stage once these moments have come (its mud as dug: any heap can be, at any time, softMud.ts), and which bucket chains run then */
+ const viewOf = (stage: GeneratedStage, done: ReadonlySet<string>): GeneratedStage => ({ ...(stageAt(mudDug(stage) as never, (n) => done.has(n)) as GeneratedStage), runs: new Set((stage.buckets ?? []).filter((c) => done.has(wheelTurned(c.wheel))).map((c) => c.id)) } as GeneratedStage);

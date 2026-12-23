@@ -1,0 +1,66 @@
+/** DIRECT-56's 6-7 row as a gray toy, the second (12-23, after the GO): the cellar is the Claw's, two storeys; every wheel leaves him where its water went */
+export function millToyLayout(setting: Setting): DirectLayout {
+  const H = 1500, high = 800, easy = setting === 'easy', r0 = 500, r1 = 1540, L1 = 1180, L2 = 700, L3 = 320, dx = -180;
+  const q0 = 3380 + dx, q1 = 3800 + dx, w0 = 4160 + dx, w1 = 4860 + dx, cm = H + 16, A = 1830, C = 2064, W = 2150, gray = 2226, cb = 2400, c0 = 1740, c1 = 3060;
+  const step = (x0: number, x1: number, y: number): Floor => ({ x0, x1, y });
+  const shelf = (x0: number, x1: number, y: number): Floor => ({ x0, x1, y, thin: 30 });
+  const wall = (x0: number, x1: number, y: number, to: number): Floor => ({ x0, x1, y, thin: to - y });
+  const lx = [2010, 2270, 2010, 1750], ledges = Array.from({ length: 8 }, (_, i) => shelf(lx[i % 4], lx[i % 4] + (easy ? 160 : 130), H - 86 * (i + 1)));
+  const pw = easy ? 116 : 100, posts = [1255, 970, 685], thorny = (x: number, w = 90) => ({ x0: x, x1: x + w, up: 150 });
+  return {
+    width: 6100 + dx, height: 2620, spawn: { x: 3980 + dx, floor: H }, exit: { x: 4960 + dx, floor: L3 },
+    beats: [
+      {
+        name: 'R the reeds, along to the left', x0: 0, x1: 1600,
+        floors: [step(420, r0, H), step(r1, 1600, H), step(r0 + 200, r1 - 200, H + 270), ...[0, 1].flatMap((k) => [step(r0 + k * 100, r0 + (k + 1) * 100, H + 90 * (k + 1)), step(r1 - (k + 1) * 100, r1 - k * 100, H + 90 * (k + 1))]),
+          ...posts.map((x) => shelf(x, x + pw, H)), step(330, 420, H - 88), step(240, 330, H - 176), step(0, 240, H - 264)],
+        wheels: [{ id: 'reed', x: 120, floor: H - 264, pipe: [[120, H - 170], [120, H + 420], [1660, H + 420], [1660, H + 140]], shows: { x: 1660, y: H - 260 } }],
+        tides: [{ id: 'reeds', x0: r0, x1: r1, bed: H + 270, from: 'dry', fish: 3, moves: [{ when: { wheel: 'cellar' }, to: H + 16, gush: { x: r1, y: H + 130, dir: -1 } }],
+          floats: [{ kind: 'raft', x: 1110, w: 120, on: H + 270 }, { kind: 'raft', x: 825, w: 120, on: H + 270 }] }],
+      },
+      {
+        name: 'H the high wheel', x0: 1600, x1: 1720,
+        floors: [wall(1120, 1600, high, high + 60), step(1600, 1720, H + 90), ...ledges],
+        wheels: [{ id: 'high', x: 1310, floor: high, pipe: [[1310, high + 90], [1690, high + 90], [1690, H + 60], [1730, H + 200]], shows: { x: 2160, y: A } }],
+        buckets: [{ id: 'mill', wheel: 'reed', x: 1660, w: 108, bottom: H + 86, top: high - 170, speed: 90, every: 230 }],
+      },
+      {
+        name: 'C the bank, and the thorn crawl under it', x0: 1720, x1: q0,
+        floors: [step(1720, c0, H), shelf(c0, 1840, H + 90), shelf(1840, 1930, H + 200), wall(1950, c1, H, H + 100), step(c1, q0, H),
+          wall(c0, 2020, A, A + 34), step(c0, 2090, W), shelf(c0, 1800, 2040), shelf(1815, 1884, 1940), step(2090, c1, cb)],
+        flags: [{ x: 2600, floor: H }],
+        water: [{ kind: 'gray', x0: 2090, x1: c1, y: gray, bed: cb }],
+        stiltRoots: [{ x: 2020, w: 64 }, { x: 2628, w: 64 }, { x: 3036, w: 64 }],
+        clawRoots: [
+          { x0: 2042, x1: 2560, y: A, roll: true, catch: true, grows: 'left', stumps: [thorny(2200), thorny(2400)] },
+          { x0: 2650, x1: 2960, y: A, roll: true, catch: true, stumps: [thorny(2790)], grows: 'left' },
+          { x0: 2130, x1: 3014, y: C, roll: true, catch: true, grows: 'right', stumps: [{ ...thorny(2780), up: 100 }, { ...thorny(2380, 160), up: 100 }] },
+        ],
+        wheels: [{ id: 'cellar', x: 1962, floor: W, pipe: [[1962, W + 60], [1962, W + 200], [1400, W + 200], [1400, H + 300]], shows: { x: 1080, y: H + 60 } }],
+        tides: [{ id: 'cellar', x0: c0, x1: c1, bed: cb, from: 'dry', fish: 3, moves: [{ when: { wheel: 'high' }, to: cm }] }],
+      },
+      {
+        name: 'F the first wheel, its ditch, and the pool', x0: q0, x1: w1,
+        floors: [step(q0 + 180, q1 - 85, H + 260), step(q0, q0 + 90, H + 90), step(q0 + 90, q0 + 180, H + 180), step(q1 - 85, q1, H + 130), step(q1, w0, H), step(w0, w1, H + 480), wall(4460 + dx, 4560 + dx, H - 900, H + 350)],
+        flags: [{ x: 3980 + dx, floor: H }],
+        wheels: [{ id: 'first', x: 3870 + dx, floor: H, pipe: [[3870 + dx, H + 60], [3870 + dx, H + 330], [3600 + dx, H + 330], [3600 + dx, H + 200]], shows: { x: 3590 + dx, y: H + 40 } }],
+        tides: [
+          { id: 'ditch', x0: q0, x1: q1, bed: H + 260, from: 'dry', fish: 2, moves: [{ when: { wheel: 'first' }, to: H + 16 }], floats: [{ kind: 'raft', x: 3572 + dx, w: 130, on: H + 260 }] },
+          { id: 'pool', x0: w0, x1: w1, bed: H + 480, from: H + 16, gray: true, fish: 4, moves: [{ when: { wheels: [...MILL_WHEELS], n: 1 }, clear: H + 180 }, { when: { wheels: [...MILL_WHEELS], n: 2 }, clear: H + 330 }, { when: { wheels: [...MILL_WHEELS], n: 3 }, clear: 'bed' }] },
+        ],
+        says: [{ x: 3860 + dx, text: MILL_WORDS.start, story: 'Pokey' }, { x: 3820 + dx, text: MILL_WORDS.dive, teach: true, warn: true, on: 'tide:pool:2:rest', passX: w1 + 20 }],
+      },
+      {
+        name: 'X the mill awake (stand-ins)', x0: w1, x1: 6100 + dx,
+        floors: [step(w1, 5700 + dx, H), step(5700 + dx, 5820 + dx, H + 90), step(5820 + dx, 6100 + dx, H - 1300),
+          shelf(5330 + dx, 5680 + dx, L1), shelf(4680 + dx, 4960 + dx, L1), shelf(5100 + dx, 5190 + dx, L1 - 30), shelf(4680 + dx, 5680 + dx, L2), shelf(4860 + dx, 5680 + dx, L3)],
+        flags: [{ x: 4960 + dx, floor: H }],
+        buckets: [
+          { id: 'k1', wheel: 'reed', x: 5760 + dx, w: 108, bottom: H + 86, top: L1 - 150 },
+          { id: 'k2', wheel: 'reed', x: 4620 + dx, w: 108, bottom: L1 + 60, top: L2 - 150 },
+          { id: 'k3', wheel: 'reed', x: 5760 + dx, w: 108, bottom: L2 + 60, top: L3 - 150 },
+        ],
+      },
+    ],
+  };
+}
