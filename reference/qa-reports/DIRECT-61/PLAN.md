@@ -42,9 +42,10 @@ The second otter is in the gap AFTER 5 on purpose: that is what makes "stop on 4
 I would add a high way in beat 3 and in beat 9. The high root (1,060 px) and the last ledge (1,120) are over your 900 and get a step each.
 
 ## What the draft costs, honestly: too little, too short
-Two seeds a bot, touch: every run reached the door. Normal 114 to 133 s, Easy 108 to 121 s; one put-back at most a run. So before (b): about 2,500 px more
+Two seeds a bot, touch, 14 runs. **Six reached the door on their own** (expert Normal, middle both settings). **All eight kid and adult runs stood stuck for 20 s at the fork
+(x about 14,580: the bough is 140 px over the bank) and the test tool lifted them on.** So the fork is wrong as drawn: it gets a step up, and the low road must read as a road.
+Times: 114 to 133 s Normal, 108 to 121 s Easy, and for kid and adult 20 s of that is standing stuck. One put-back at most a run. So before (b): about 2,500 px more
 (beats 3, 6 and 8's way in), gaps from 84 toward 100, narrower stumps, and otters he meets in their rhythm. Aim: child 3, grown-up 1.
-The kid and adult rows say MISS at the door; I have not yet looked why (the draft has no petals, that may be it).
 
 ## Easy
 Gaps 70 (Normal 84), crux stumps 130 (110), stump 5 holds, one otter in the crux, the pieces' own longer rings, gray only puts him back, a heart by every flag. Nothing removed that tells the idea.
