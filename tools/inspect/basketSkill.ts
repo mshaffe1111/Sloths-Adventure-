@@ -57,7 +57,8 @@ export function basketBotStep(bot: unknown): { pad: Pad; wait?: true } | null {
   if (b.t - e.since >= Math.min(0.45, b.who.stopReact)) e.saw = e.phase;
   const free = e.saw === 'free' && row.phase === 'free', w = row.row;
   // out of a basket
-  const over = (from: number) => mine.filter((q) => q !== piece.worn && !q.left && !q.gone && q.x > from).sort((q, k) => q.x - k.x)[0];
+  // (the next one: still where it was laid; the one he has just hopped out of is not it)
+  const over = (from: number) => mine.filter((q) => q !== piece.worn && !q.left && !q.gone && q.x === q.home.x && q.x > from).sort((q, k) => q.x - k.x)[0];
   if (!piece.worn) {
     const up = p.x > w.x0 ? wayUp(b.sim.platforms, p, over(p.x - 40)) : null;
     if (up && p.y > up.wall.y + 4 && up.wall.x < p.x + 330) return { pad: upBy(up, p, e, row.phase === 'free' && row.since < 1) };
