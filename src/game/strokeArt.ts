@@ -13,7 +13,7 @@ type Ctx = CanvasRenderingContext2D;
 export const INK = { paper: '#e4e1da', blotch: ['#d9d5cc', '#eeece6'], ink: '#24222b', streak: 'rgba(255, 250, 235, 0.5)' } as const;
 /** his line's colour from the foot of the climb to its top */
 export const HUES: ReadonlyArray<readonly [number, number, number]> = [[96, 78, 158], [150, 74, 140], [206, 92, 98], [232, 142, 72], [244, 196, 82]];
-export const HUE_STEPS = 16;
+export const HUE_STEPS = 60;
 const hueNames = Array.from({ length: HUE_STEPS + 1 }, (_, i) => {
   const u = (i / HUE_STEPS) * (HUES.length - 1), k = Math.min(HUES.length - 2, Math.floor(u)), f = u - k, a = HUES[k], b = HUES[k + 1];
   return `rgb(${a.map((v, j) => Math.round(v + (b[j] - v) * f)).join(', ')})`;
@@ -25,7 +25,7 @@ const deepNames = hueNames.map((c) => `rgb(${c.slice(4, -1).split(', ').map((v) 
 export const hueAt = (u: number): string => hueNames[Math.max(0, Math.min(HUE_STEPS, Math.round(u * HUE_STEPS)))];
 
 /** world px to one texel of the paper */
-export const SHEET = 12;
+export const SHEET = 8;
 const canvas = (w: number, h: number): HTMLCanvasElement | null => {
   if (typeof document === 'undefined') return null;
   const c = document.createElement('canvas');
@@ -160,7 +160,7 @@ function print(r: number, seed: number, col?: string): HTMLCanvasElement | null 
   for (let i = 0; i < 34; i++) {
     const a = (i / 33) * Math.PI * 2 + rnd(seed + i) * 0.3, b = i ? r * (0.17 + 0.15 * rnd(seed + 80 + i)) : r * 0.84, d = i ? r * 0.97 - b * (1 + 0.55 * rnd(seed + 40 + i)) : 0, x = m + Math.cos(a) * d, y = m + Math.sin(a) * d;
     const w = g.createRadialGradient(x, y, 0, x, y, b);
-    w.addColorStop(0, 'rgba(0, 0, 0, 1)'); w.addColorStop(i ? 0.5 : 0.78, 'rgba(0, 0, 0, 1)'); w.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    w.addColorStop(0, 'rgba(0, 0, 0, 1)'); w.addColorStop(i ? 0.3 : 0.72, 'rgba(0, 0, 0, 1)'); w.addColorStop(i ? 0.68 : 0.88, 'rgba(0, 0, 0, 0.42)'); w.addColorStop(1, 'rgba(0, 0, 0, 0)');
     g.fillStyle = w;
     g.fillRect(x - b, y - b, b * 2, b * 2);
   }
@@ -189,7 +189,7 @@ export class PaperSheet {
     g.fillRect(0, 0, cv.width, cv.height);
     // (the paper's own unevenness: broad and faint)
     for (let i = 0; i < 90; i++) {
-      const s = 10 + rnd(i) * 26, x = rnd(i + 300) * cv.width, y = rnd(i + 600) * cv.height, b = g.createRadialGradient(x, y, 0, x, y, s), col = INK.blotch[i % 2];
+      const s = (120 + rnd(i) * 310) / SHEET, x = rnd(i + 300) * cv.width, y = rnd(i + 600) * cv.height, b = g.createRadialGradient(x, y, 0, x, y, s), col = INK.blotch[i % 2];
       b.addColorStop(0, `${col}8c`); b.addColorStop(1, `${col}00`);
       g.fillStyle = b;
       g.fillRect(x - s, y - s, s * 2, s * 2);
@@ -305,19 +305,22 @@ export class Brush {
   }
   private hue(y: number): string { return hueAt((this.row.foot - y) / (this.row.foot - this.row.top)); }
 
-  /** lengths that are whole now get their shape: at most two a frame */
+  /** lengths that are whole now get their shape: at most three a frame */
   build() {
     if (typeof Path2D === 'undefined') return;
-    let most = 2;
+    let most = 3;
     // (the line was thinned: every length again, this once)
     if (this.version !== this.line.version) { this.version = this.line.version; this.chunks = []; this.done = 0; most = STROKE.most; }
     for (let k = 0; k < most; k++) {
       let to = this.done;
       const { n, start } = this.line, end = Math.min(n - 1, this.done + CHUNK);
-      while (to < end && !start[to + 1]) to++;
+      // (a length ends too where it has gone up or down a shade: its colour never jumps)
+      const y0 = this.line.xy[this.done * 2 + 1], shade = (this.row.foot - this.row.top) / HUE_STEPS;
+      let full = false;
+      while (to < end && !start[to + 1] && !full) full = Math.abs(this.line.xy[++to * 2 + 1] - y0) >= shade;
       const run = to < n - 1 && !!start[to + 1];
       // (one place more must be known, or the bend into the next length would change)
-      if (!run && !(to - this.done === CHUNK && to < n - 1)) return;
+      if (!run && !((full || to - this.done === CHUNK) && to < n - 1)) return;
       if (to > this.done) {
         const body = new Path2D(), dry = new Path2D(), box = this.trace(body, this.done, to, null)!;
         this.dry(dry, this.done);
