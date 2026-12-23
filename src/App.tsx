@@ -37,7 +37,6 @@ import { sound, storyScreen } from './game/audio.ts';
 import { usePWAInstall } from './utils/usePWAInstall.ts';
 import { enterWideMode, leaveWideMode } from './game/wideMode.ts';
 import { FindReader } from './components/FindReader.tsx';
-import { dotAwayInStory } from './game/dotAway.ts';
 import { StagePanel } from './components/StagePanel.tsx';
 import { FIND_BY_ID, allFound, loadFinds, saveFinds, withFind } from './game/finds.ts';
 import { THORNBARK_LEVEL, gateFound, hasThornHeart, markGateFound, markThornHeart, maxHearts } from './game/secret.ts';
@@ -373,8 +372,6 @@ export default function App() {
   const [helpOffer, setHelpOffer] = useState(false);
   /** the find on screen was the last of the 30 */
   const [readingCompletes, setReadingCompletes] = useState(false);
-  /** Dot was not by him as it opened: it is without her words (dotAway.ts) */
-  const [readingAway, setReadingAway] = useState(false);
   /** true while a stage is paused because a find was just picked up (so closing the reader resumes it) */
   const pausedForFind = useRef(false);
   /** finds kept in play whose reader has not opened yet (each: is it the last of the 30) */
@@ -951,7 +948,6 @@ export default function App() {
             engineRef.current?.pause();
             pausedForFind.current = true;
             setReadingCompletes(completes);
-            setReadingAway(!!engineRef.current?.dotIsAway());
             setReading(id);
           },
           onSecret: () => {
@@ -1504,7 +1500,7 @@ export default function App() {
             setReplay({ queue, i: 0 });
             setScreen('memory');
           }}
-          onOpenFind={(id) => { setReadingCompletes(false); setReadingAway(dotAwayInStory(allLevels)); setReading(id); }}
+          onOpenFind={(id) => { setReadingCompletes(false); setReading(id); }}
           onBack={() => setScreen(trophyFrom)}
           backTo={trophyFrom === 'title' ? 'Start Screen' : trophyFrom === 'world_map' ? 'World Map' : 'Pause menu'}
           onHome={trophyFrom === 'title' ? undefined : () => {
@@ -1517,7 +1513,7 @@ export default function App() {
       {/* (a story panel holding play: under the HUD, so its Menu button still pauses; StagePanel.tsx) */}
       {stagePanel && (screen === 'playing' || screen === 'paused') && <StagePanel view={stagePanel} onTap={() => engineRef.current?.hurryPanel()} />}
 
-      {reading && FIND_BY_ID[reading] && <FindReader find={FIND_BY_ID[reading]} onClose={closeReader} completes={readingCompletes} dotAway={readingAway} />}
+      {reading && FIND_BY_ID[reading] && <FindReader find={FIND_BY_ID[reading]} onClose={closeReader} completes={readingCompletes} />}
 
       {/* held back while the stage-cleared and new-skill cards are up: it covered their title ribbons and buttons */}
       {freshBadges.length > 0 && screen !== 'victory' && <BadgeToast badges={freshBadges} inPlay={screen === 'playing' || screen === 'paused'} onDone={() => setFreshBadges([])} />}
