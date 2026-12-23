@@ -101,6 +101,8 @@ const SCENES = {
       ['9ac-back-after-a-fall', async (n) => { const [x, f] = [M.lip - 40, 428]; await go(n, x, f, { wait: 4000 }); }],
       ['9b-it-follows', async (n) => { await h.key('ArrowRight', 2600); await h.shot(n); }],
       ['9c-the-stairs', async (n) => { await h.key('ArrowRight', 4600); await h.shot(n); }],
+      // (he walks the whole way, so its light has come with him)
+      ['9d-by-the-door', async (n) => { await h.stand(M.flower + 40, topAt(M.flower + 40, 428 + D) + D, 600); await h.key('ArrowRight', 13800); await h.step(900); await h.shot(n); }],
     ];
     for (const [n, f] of shots) if (!only || only.some((o) => n.startsWith(o))) await f(n);
   },
