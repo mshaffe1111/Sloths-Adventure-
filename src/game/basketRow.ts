@@ -30,6 +30,9 @@ export const LOOK = {
 export const STILL = STILLNESS.normal.speed;
 /** the basket: its share of a run, how near its middle he steps in (px), the deepest ledge it bumps down, its half width and height */
 export const BASKET = { speed: 0.46, in: 17, bump: 130, half: 46, tall: 80, clear: 46 } as const;
+/** the otter's word as he catches him (LunchRow.caughtSay, s): the catch holds till it has been up long enough to count as read and this much more, and never
+ *  longer than `most`; not read by then (another card was up), it goes, and is his to say at the next catch, `tries` in all */
+export const SAID = { more: 0.6, most: 2.6, tries: 2 } as const;
 /** the queue: the pull of the line (s), the quiet after it at the least (s); a raft's width (px); the fewest rafts */
 export const QUEUE = { pull: 0.6, rest: { normal: 0.5, easy: 0.6 }, least: 120, most: 200, rafts: 4, /** he is this near the front (px): it is in the picture with him */ near: 330, half: RISERS.spear.half + 30 } as const;
 /** the sitter (s): the leap, on the stump, the flop */
@@ -46,14 +49,22 @@ export const BASKET_MOMENTS: readonly string[] = [BASKET_IN, BASKET_LOOKED, BASK
 export type Place = number | readonly [x: number, floor: number];
 export interface OtterAt { x: number; floor?: number; /** he stands on a mooring post in the water, behind the rafts, this far over the row's floor (px): over the line's baskets */ post?: number; /** asleep until the row's first look, which is his and catches nobody */ sleepy?: true }
 export interface QueueRow {
-  /** the line of rafts: from the end the spear eats (he boards there) to its far end */
+  /** the line of rafts: he boards at x0 */
   x0: number;
   x1: number;
   /** the rafts' tops */
   floor: number;
   /** one raft's width: what each bite pulls the line by */
   pitch: number;
+  /** which end is the front, where the spear is. Unset: x0, behind him, and the line is drawn back under him. 'far': x1, ahead, and each bite draws the line and
+   *  him one raft TOWARD it (twice as quick: it goes his way); the way on is up, onto a floor over the line with a basket on it, before the front */
+  eats?: 'far';
 }
+/** the middle of the front raft (the spear's), and which way a bite draws the line: -1 back to x0, 1 on to x1 */
+export const frontOf = (q: QueueRow): { x: number; way: 1 | -1 } => (q.eats === 'far' ? { x: q.x1 - q.pitch / 2, way: 1 } : { x: q.x0 + q.pitch / 2, way: -1 });
+/** the floor over a line that is eaten at its far end: its top this far over the rafts (px), clear of a basket under it, begun this many rafts short of the front;
+ *  and its far end: clear of the spear by this much, and no further than this from the bank past the line (a child's one jump from standing) */
+export const OVERLINE = { top: [130, 175], under: 104, short: 1.5, clear: 14, leap: 170 } as const;
 export interface LunchRow {
   /** the stretch the otters watch, and its floor */
   x0: number;
@@ -70,6 +81,8 @@ export interface LunchRow {
   breaks?: number;
   /** one more basket shuffles by, the other way, a glow through its side (a picture only): from, to */
   passer?: readonly [from: number, to: number];
+  /** the otter who catches him says this, the first time he is caught anywhere on the level with this line, once a play (the same words on each row: said once) */
+  caughtSay?: string;
 }
 export interface SitRow {
   /** where his rings are, in gray water */
@@ -158,6 +171,7 @@ export function basketFaults(rows: readonly LunchRow[], sits: readonly SitRow[],
     const name = `the baskets at x ${r.x0}-${r.x1}`;
     if (!(r.x1 - r.x0 >= 200)) { bad.push(`${name}: a watched stretch is 200 px or longer`); return; }
     for (const q of rows.slice(i + 1)) if (q.x0 - LEAVES < r.x1 && q.x1 + LEAVES > r.x0) bad.push(`${name} and those at x ${q.x0}-${q.x1} are under ${LEAVES} px apart: two clocks on him at once`);
+    if (r.caughtSay !== undefined && !(r.caughtSay.trim().length > 0 && r.caughtSay.length <= 60)) bad.push(`${name}: what the otter says who catches him: 1 to 60 letters`);
     if (r.free !== undefined && !(r.free >= LOOK.least.normal && r.free <= LOOK.most)) bad.push(`${name}: ${s2(r.free)} free between looks: ${LOOK.least.normal} to ${LOOK.most}`);
     const t = lookTimes(r, easy);
     // ("freeze" is the ears, "move" is the look's end; with a queue its rings begin with the look's end, so they are one)
@@ -202,14 +216,25 @@ export function basketFaults(rows: readonly LunchRow[], sits: readonly SitRow[],
     if (q.x0 < r.x0 || q.x1 > r.x1) bad.push(`${line} is not all inside the stretch the otters watch`);
     // (what he gains on the line in one round, taking half a second to see he may move: over a third more than it pulls him back)
     const gain = (t.free - 0.5) * PHYS.maxRun * BASKET.speed;
-    if (gain < q.pitch * 1.34) bad.push(`${line}: a round pulls him back ${q.pitch} px and he shuffles ${Math.round(gain)}: too little left to get on by`);
-    const w = grayAt(water, q.x0 + q.pitch / 2, QUEUE.half);
+    if (!q.eats && gain < q.pitch * 1.34) bad.push(`${line}: a round pulls him back ${q.pitch} px and he shuffles ${Math.round(gain)}: too little left to get on by`);
+    const w = grayAt(water, frontOf(q).x, QUEUE.half);
     if (!w || w.x0 > q.x0 + 1 || w.x1 < q.x1 - 1) bad.push(`${line}: no gray water under all of it`);
     else if (!(w.y - q.floor >= 14 && w.y - q.floor <= 40)) bad.push(`${line}: the rafts' tops stand ${w.y - q.floor} px over the water: 14 to 40`);
     const far = floorUnder(platforms, q.x1 + 20, q.floor, BASKET.bump), near = platforms.find((p) => p.type === 'solid' && q.x0 - 20 >= p.x && q.x0 - 20 <= p.x + p.width && p.y <= q.floor && p.y >= q.floor - BASKET.bump);
-    if (!far) bad.push(`${line}: no floor level with it, or a bump down, past its far end: a basket cannot climb`);
+    if (!q.eats && !far) bad.push(`${line}: no floor level with it, or a bump down, past its far end: a basket cannot climb`);
+    if (q.eats) {
+      const last = q.x1 - OVERLINE.short * q.pitch, up = platforms.find((p) => p.type === 'solid' && !p.broken && p.x > q.x0 + q.pitch && p.x < last && q.floor - p.y >= OVERLINE.top[0] && q.floor - p.y <= OVERLINE.top[1]);
+      if (!up) bad.push(`${line} is eaten at its far end: no floor ${OVERLINE.top[0]} to ${OVERLINE.top[1]} px over it to get up onto before x ${Math.round(last)}`);
+      else {
+        if (q.floor - up.y - up.height < OVERLINE.under) bad.push(`${line}: the floor over it leaves ${Math.round(q.floor - up.y - up.height)} px under it: ${OVERLINE.under}, or his basket does not pass`);
+        const end = up.x + up.width;
+        if (end > frontOf(q).x - QUEUE.half - OVERLINE.clear) bad.push(`${line}: the floor over it ends at x ${Math.round(end)}, over the spear: at most x ${Math.floor(frontOf(q).x - QUEUE.half - OVERLINE.clear)}`);
+        if (q.x1 - end > OVERLINE.leap) bad.push(`${line}: from the floor over it to the bank is ${Math.round(q.x1 - end)} px: ${OVERLINE.leap} at most, or he comes down where the spear does`);
+        if (!at.some((b) => Math.abs(b.y - up.y) < 4 && b.x > up.x && b.x < up.x + up.width)) bad.push(`${line}: no basket on the floor over it: he is watched up there too`);
+      }
+    }
     if (!near) bad.push(`${line}: nothing to board it from`);
-    if (!at.some((b) => b.x < q.x0 && b.x > q.x0 - 260)) bad.push(`${line}: no basket to board it in within 260 px of the spear, where he can read it from`);
+    if (!at.some((b) => b.x < q.x0 && b.x > q.x0 - 260)) bad.push(`${line}: no basket to board it in within 260 px of it, where he can read it from`);
     for (const g of rings) for (const x of typeof g.at === 'string' ? [g.x0!, g.x1!] : placesOf(g)) if (x > q.x0 - 60 && x < q.x1 + 60) bad.push(`${line} comes on the spot of the rings at x ${x} (${g.up}): two warnings on one spot, on clocks of their own`);
   });
   sits.forEach((q, i) => {

@@ -23,6 +23,10 @@ import type { Gen2Stage } from './types.ts';
 import { W6_ROOM_STAGES } from './worlds/w6.ts';
 import { W7_ROOM_STAGES } from './worlds/w7.ts';
 import { W8_ROOM_STAGES } from './worlds/w8Rooms.ts';
+import { DIRECT_LEVELS } from '../direct/registry.ts';
+
+/** what gen2 ever built of Worlds 6 to 8 (6-8, 7-2, 7-4, 7-8, 8-4, 8-7 and the tens it never did); a stage laid by hand since is rolled no more */
+const EVER = ['6-1', '6-2', '6-3', '6-4', '6-5', '6-6', '6-7', '6-9', '7-1', '7-3', '7-5', '7-6', '7-7', '7-9', '8-1', '8-2', '8-3', '8-5', '8-6', '8-8', '8-9'];
 
 const levels = generateAllLevels();
 const lv = (id: string): LevelConfig => ({ ...levels.find((l) => l.id === id)!, unlocked: true });
@@ -39,9 +43,14 @@ function played(id: string, variant: number, easy: boolean): Played {
   }
 }
 
-test('gen2 builds World 6 but 6-2 and 6-8, World 7 but its ascents (7-2, 7-4, 7-8), and World 8 but 8-4, 8-7 and 8-10, each from the kit its 16 shipped rolls were curated on', () => {
-  assert.deepEqual(Object.keys(GEN2_STAGES).sort(), ['6-1', '6-3', '6-4', '6-5', '6-6', '6-7', '6-9', '7-1', '7-3', '7-5', '7-6', '7-7', '7-9', '8-1', '8-2', '8-3', '8-5', '8-6', '8-8', '8-9']);
-  for (const id of ['5-7', '5-8', '5-9', '6-2', '6-8', '7-2', '7-4', '7-8', '7-10', '8-4', '8-7']) assert.equal(isGen2Stage(lv(id)), false, id);
+test('gen2 builds World 6 but 6-8, World 7 but its ascents (7-2, 7-4, 7-8), and World 8 but 8-4, 8-7 and 8-10, less every stage laid by hand since, each from the kit its 16 shipped rolls were curated on', () => {
+  assert.deepEqual(Object.keys(GEN2_STAGES).sort(), EVER.filter((id) => !DIRECT_LEVELS[id]));
+  for (const id of ['5-7', '5-8', '5-9', '6-8', '7-2', '7-4', '7-8', '7-10', '8-4', '8-7']) assert.equal(isGen2Stage(lv(id)), false, id);
+  // (one or the other, never both: a level laid by hand is what the game plays, on both settings)
+  for (const id of EVER.filter((q) => DIRECT_LEVELS[q])) {
+    assert.equal(isGen2Stage(lv(id)), false, id);
+    for (const s of ['normal', 'easy'] as const) { const st = generateStage(lv(id), s) as { direct?: boolean; gen2?: unknown }; assert.ok(st.direct && !st.gen2, `${id} ${s}: the hand-made level is the one played`); }
+  }
   for (const id of Object.keys(GEN2_STAGES)) {
     const e = GEN2_SEEDS[id];
     assert.ok(e, `${id}: no curated rolls in seeds.ts`);

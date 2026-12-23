@@ -1,5 +1,6 @@
 /**
- * World 6 as the game plays it (DESIGN.md B10 piece G, gen2/game.ts, worlds/w6Game.ts): every shipped roll of 6-1 to 6-7 and 6-9,
+ * World 6 as the game plays it (DESIGN.md B10 piece G, gen2/game.ts, worlds/w6Game.ts): every shipped roll of 6-1 to 6-7 and 6-9 that is
+ * still rolled (a stage laid by hand is not: its own directLevel test and handMade.test.ts hold it),
  * Normal and Easy, built through the game's own entry (generateStage, withGoals, easyStage). Each roll holds its stage's room (6-3, 6-6,
  * 6-7); the inspector's quick route swings every liana; nothing can hurt in the opening seconds; every new animal and every hazard is
  * taught before it (Dot's line); a crumbling piece is never on the way; each vine climbs straight up and down (a climbing vine is a
@@ -20,7 +21,8 @@ import { FLAG_SPAN } from './pipeline.ts';
 import { GEN2_SEEDS } from './seeds.ts';
 import type { Gen2Stage } from './types.ts';
 import { W6_TIPS } from './worlds/w6.ts';
-import { W6_REQUIRED } from './worlds/w6Game.ts';
+import { W6_GAME_STAGES, W6_REQUIRED } from './worlds/w6Game.ts';
+import { DIRECT_LEVELS } from '../direct/registry.ts';
 import { pickRoute } from '../../../tools/inspect/eraRoll.ts';
 
 const levels = generateAllLevels();
@@ -51,8 +53,8 @@ const each = (f: (st: Played, at: string, id: string, easy: boolean) => void) =>
   }
 };
 
-test('World 6 ships 16 rolls of each stage, curated on the kit the game builds with', () => {
-  assert.deepEqual(STAGES.sort(), ['6-1', '6-3', '6-4', '6-5', '6-6', '6-7', '6-9']);
+test('World 6 ships 16 rolls of each stage it still rolls, curated on the kit the game builds with', () => {
+  assert.deepEqual([...STAGES].sort(), W6_GAME_STAGES.filter((id) => !DIRECT_LEVELS[id]));
   for (const id of STAGES) {
     assert.equal(GEN2_SEEDS[id]?.seeds.length, 16, id);
     assert.equal(GEN2_SEEDS[id].kit, GEN2_STAGES[id].kitName, id);
