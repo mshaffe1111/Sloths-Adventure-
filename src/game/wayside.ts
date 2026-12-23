@@ -32,11 +32,12 @@ export type WayFlag = 'L' | 'H' | 'I' | 'J' | 'K' | 'M' | 'N' | 'P' | 'F';
 /** a thing that hurts him and that a line may name: said only right after it did (HurtWay.by; the engine names it, engine.ts hurtBy) */
 export type HurtThing = 'tea';
 /** a thing a line may name where the level lays it (HurtWay.where), read from the level's own pieces */
-export type LaidThing = 'web' | 'cake';
-export function laidThings(w5: { web?: unknown; feast?: unknown } | undefined): LaidThing[] {
+export type LaidThing = 'web' | 'cake' | 'cloth';
+export function laidThings(w5: { web?: unknown; feast?: unknown; rude?: { cloths?: readonly unknown[] } } | undefined): LaidThing[] {
   const out: LaidThing[] = [];
   if (w5?.web) out.push('web');
   if (w5?.feast) out.push('cake');
+  if (w5?.rude?.cloths?.length) out.push('cloth');
   return out;
 }
 /** the asides after a fall: a world's pool in its order (WorldWay.each); one a stage: H */
@@ -441,7 +442,8 @@ export interface WayProbe {
 /** which line (if any) is due right now. A fall is answered first; the scripted line waits its turn. */
 export function dueLine(p: WayProbe): { flag: WayFlag; line: WayLine & { more?: WayLine[] } } | null {
   // the fern's hint comes first, at the very start, and only while the fern is still waiting to be found
-  if (p.fernOpen && !p.shownF && p.playedMs >= START_AFTER_MS) {
+  // (5-6 hides its find under a tablecloth: it has no fern to look for)
+  if (p.fernOpen && !p.things?.includes('cloth') && !p.shownF && p.playedMs >= START_AFTER_MS) {
     const line = fernLine(p.world, p.mini);
     if (line) return { flag: 'F', line };
   }

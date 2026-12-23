@@ -110,7 +110,7 @@ export function build56(s: Setting): { layout: DirectLayout; marks: Marks56 } {
   /** the cloths are white, but for the hill's and the raft's (ENG-LIGHT's tint) */
   const TINT: Readonly<Record<string, 'rose' | 'honey'>> = { two: 'rose', flower2cloth: 'honey' };
   const cloth = (x0: number, x1: number, floor: number, id: string) => { m.cloths.push({ x0, x1, y: floor, id }); return { x0, x1, floor, id, /* (its lesson is the level's own line, once, at the first) */ told: true as const, ...(TINT[id] ? { tint: TINT[id] } : {}) }; };
-  const pour = (x0: number, x1: number, floor: number, { up = Y56.bough, ...more }: { stands?: 'left' | 'right'; start?: number; hot?: true; /** his bough over the road (px) */ up?: number } = {}) => { m.pourers.push({ x0, x1, y: floor }); return { kind: 'pour' as const, x0, x1, floor, perch: floor - up, ...more }; };
+  const pour = (x0: number, x1: number, floor: number, { up = Y56.bough, ...more }: { stands?: 'left' | 'right'; start?: number; hot?: true; /** his bough over the road (px) */ up?: number } = {}) => { m.pourers.push({ x0, x1, y: floor }); return { kind: 'pour' as const, beside: true as const, x0, x1, floor, perch: floor - up, ...more }; };
   const cup = (x: number, floor: number, id: string, more: { bow?: true } = {}) => { m.cups.push({ x, y: floor }); return { kind: 'cup' as const, x, floor, id, ...more }; };
   /** THE RIDE, the only way over: `near` px of bank, the water, `far` px of bank. Normal: open water (its flag close before); Easy: a pool, back on the bank */
   const ride = (name: string, near: number, far: number, id: string, make: (at: At, y: number) => Partial<Beat>) => {
@@ -319,6 +319,8 @@ export function build56(s: Setting): { layout: DirectLayout; marks: Marks56 } {
         cloths: [cloth(at(IN), at(e0), y, 'end'), cloth(at(s1), at(e1), y, 'end2')],
         butlers2: [pour(at(e0 - 50), at(mid - DRY / 2), y, { stands: 'left', up: 215, ...HOT }), pour(at(mid + DRY / 2), at(s1 + 60), y, { stands: 'right', up: 185, start: END_START, ...HOT })],
         petals: [petal(at(170), y), petal(at(IN + 90), y, TOP), petal(at(e0 - 90), y, TOP), petal(at(mid), y), petal(at(s1 + z / 2), y, TOP), petal(at(e1 + 130), y)],
+        // (the brave way for a last heart: up on the second table, at the end the second butler can reach)
+        hearts: [{ x: at(s1 + 46), floor: y - 72 }],
       };
     });
   }
