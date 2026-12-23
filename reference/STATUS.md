@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8. Rewritten Wed 12-23, 6:51 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8. Rewritten Wed 12-23, 7:12 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 The lead's branch is `claude/practical-hopper-ddpvwh` (this session can push only there). Helpers read RULES.md, the cards and the methods from
@@ -49,11 +49,17 @@ has gone through it at phone size, start to finish, both shapes, AND Matt has se
 - **WORLD 6**: Matt's games 6:34 AM (`design/v2/w6-choice/matt-picks.txt`); brief briefs-1223/w6-pitch.txt; three pitches READ WHOLE by the lead and copied here (`design/v2/w6-pitch-1.md` c17c0eccf, `-2.md` 8f2898de1, `-3.md` 93ef556cc);
   the page `design/v2/w6-pitches/index.html`. The lead's own picks: 6-1 P1, 6-2 P1, 6-3 P3, 6-4 P3, 6-5 P2, 6-6 P2, 6-7 P1, 6-8 P1, 6-9 P1. RULED: gray water costs one heart and the last root. If 6-6 is P2, W6_MID is cut in two.
   After his mains: the lead writes w6-plan.md (main + best of the other two), then pieces first: join t-eng-swim, rings then spear, light clears water, the claw catch.
+- **LANE LOOK 1, 7:12 AM** (stills opened by the lead). 5-5: the level check's reach limit STAYS (no widening to make a level harder); crux = two leaps, ordinary about 25%, child at most 65%. 5-6: first stills 8edbc1186, play right,
+  look sent back (one long bough only, table sizes and cloth colours, a real mound, the hollow deeper sideways, the drawer). 5-7: new last crossing 524c2775f ACCEPTED (picture sent to Matt); a miss costs a climb, no heart; 3a (high leap first met
+  at storey 6) and 3b (trolley on the long road) yes. 5-8: brown posts, boughs in front ACCEPTED (aa5d4407f); the lip at 25181 in the flower's dark to look at. ENG-LIGHT dfcff00fe ACCEPTED but two: the broken pale ring round flags, 5-9's black lower third.
+  THE SHARED HAND flips between 100 and 108 px up: DIRECT-58 cures it, then it is frozen for this release; no level is tuned to it before.
+  0.10.20's website: 29 jobs green, test (2) and test (5) still running at 7:11.
+- ENG-W6A session_01FhBbYKgYEvETc1MMjMgmgv started 6:51 AM: World 6's shared water, the pieces all three pitches want (briefs-1223/eng-w6a.txt), t-eng-w6a.
 
 ## Lanes (all on Opus 5.6; all running from 6:26 AM 12-23 but the resting ones)
 DIRECT-55 session_01FhBbYMTA8EL4Qp4ya7AH7K | DIRECT-56 session_01FhBbYKFw9T7FoCtTwYtyMt | DIRECT-57 session_01FhBbYNQ57hHgAAczi5PGfS | DIRECT-58 session_01FhBbYM5cpzCauXkxtV3aSX |
 DIRECT-59 session_01FhBbYNLyLZzW9642tPiDG8 | ENG-LIGHT session_01FhBbYNWETZhoKvYo8WhYSz (code a2fcb26fc) | ENG-W5D session_01FhBbYN5E3qL8hAgHtpMXJk | ENG-W5JOIN session_01FhBbYKMaiB9cyUX73xcqaf |
-REL-51 session_01FhBbYP7uJg1vyVtaQQLg1w | REL-52 session_01FhBbYNkzDVWVCfHCwa76yD | resting: ENG-W5E session_01FhBbYNm2hMdC3ukXFvWg9s, ENG-SPIREFOOT session_01FhBbYMSTTVcW5aD5rKzJ3f, ENG-LAIRDRAW session_01FhBbYN2yci2JT6oPfummaC, ENG-STEPFOOT session_01FhBbYNLr9hCrjvymVezNSJ, ART-W5C session_01FhBbYMvA6MKTGtSy2XAWj8.
+REL-51 session_01FhBbYP7uJg1vyVtaQQLg1w | REL-52 session_01FhBbYNkzDVWVCfHCwa76yD (waits for Matt's line) | ENG-W6A session_01FhBbYKgYEvETc1MMjMgmgv | resting: ENG-W5E session_01FhBbYNm2hMdC3ukXFvWg9s, ENG-SPIREFOOT session_01FhBbYMSTTVcW5aD5rKzJ3f, ENG-LAIRDRAW session_01FhBbYN2yci2JT6oPfummaC, ENG-STEPFOOT session_01FhBbYNLr9hCrjvymVezNSJ, ART-W5C session_01FhBbYMvA6MKTGtSy2XAWj8.
 A FRAME FIGURE COUNTS ONLY from pairwalk.mjs of e3d276853 (each side in its own browser), with the gaps BETWEEN frames read too. No phone was timed.
 
 ## Matt's rulings (standing)
