@@ -31,6 +31,10 @@ const SCENES = [
   { toy: '6-3', name: '5c-order', at: { row: 23, dx: 0 }, s: 3, shots: [1] },
   { toy: '6-3', name: '6a-arches', at: { herd: 0 }, s: 14, pilot: true, shots: [0.6, 3.2, 5.5, 8] },
   { toy: '6-3', name: '6b-ride', at: { row: 28, dx: 0 }, s: 6, shots: [1, 3.4, 5.4] },
+  { toy: '6-3', name: 'd-bank', at: { x: 'door', dx: -950, up: 250 }, s: 2, shots: [0.8] },
+  { toy: '6-3', name: 'd-board', at: { x: 'door', dx: -902, up: 470 }, s: 2, shots: [0.8] },
+  { toy: '6-3', name: 'd-ridge', at: { x: 'door', dx: -310, up: 540 }, s: 2, shots: [0.8] },
+  { toy: '6-3', name: 'd-low', at: { x: 'door', dx: -190, up: 70 }, s: 2, shots: [0.8] },
   { toy: '6-3', name: 'd-door', at: { x: 'door' }, s: 2, shots: [0.8] },
   { toy: '6-3', name: 'a-heron', at: { heron: 3 }, s: 5, shots: [0.3, 1.6, 2.6] },
   { toy: '6-3', name: 'b-look', at: { x: 'look' }, s: 3, shots: [1.6] },
@@ -71,7 +75,7 @@ await Promise.all([{ id: 'upright', viewport: { width: 390, height: 844 } }, { i
       const w = e.pieces.find((q) => q.kind === 'neighbours'), p = e.player, h = at.herd !== undefined ? w.herds[at.herd] : null;
       w.respawn(e.pieceHost);
       if (at.heron !== undefined) at = { row: w.rows.indexOf(w.rows.filter((q) => q.row.who === 'heron')[at.heron]), dx: 0 };
-      if (at.x === 'door') { const st = e.currentStage; w.respawn(e.pieceHost); p.x = st.exitTotemX - 170; p.y = h0(e) - 566; p.vx = p.vy = 0; p.grounded = false; p.swim = undefined; p.hanging = false; e.camera.x = p.x - 260; window.__t = 0; window.__w = 0; window.__seen = {}; return; }
+      if (at.x === 'door') { const st = e.currentStage; w.respawn(e.pieceHost); p.x = st.exitTotemX - 170 + (at.dx ?? 0); p.y = h0(e) - (at.up ?? 72) - 4; p.vx = p.vy = 0; p.grounded = false; p.swim = undefined; p.hanging = false; e.camera.x = p.x - 260; window.__t = 0; window.__w = 0; window.__seen = {}; return; }
       if (at.x) { const hr = w.rows.filter((q) => q.row.who === 'heron').pop(); at = { row: w.rows.indexOf(hr), dx: 420, high: 240 }; }
       p.x = h ? h.h.row.x - 60 : w.rows[at.row].row.x + at.dx; p.y = h ? h.h.y - 72 : w.rows[at.row].plat.y - 4;
       if (!h && at.dx < -150) p.y = 700;

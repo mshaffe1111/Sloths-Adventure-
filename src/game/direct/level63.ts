@@ -263,9 +263,9 @@ function lay63(s: Setting): { layout: DirectLayout; marks: Marks63 } {
   b.petals.push(petal((back.x1 + step.x0) / 2, back.up, 60), petal((back.x1 + step.x1) / 2 + 20, HIGH.ridge, 50));
   say(over.x0, LINES_63.calf, { on: HERD_YAWNED });
   // (a ridge, down behind it, and the door on the last root of all, over clear water: never on a wall of earth; the lead, 12-23)
-  bank(400, HIGH.ridge, { p: [300] }); b.petals.push(petal(x + 40, 400)); bank(130, 66);
+  bank(400, HIGH.ridge, { p: [300] }); b.petals.push(petal(x + 40, 400)); bank(220, 66);
   water('clear'); root(70, 340, HIGH.door); const exit = x - 120; x += 90; shore();
-  bank(120, 64);
+  bank(240, 64);
   b.x1 = x;
   return {
     layout: { width: x, height: 2300, spawn: at(400, 100), exit: at(exit, HIGH.door), beats: beats.map((q) => ({ ...q, finds: q === beats[0] ? [{ ...snail, id: 'w6_snail' }] : undefined })) },
