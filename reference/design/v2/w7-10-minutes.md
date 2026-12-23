@@ -1,6 +1,6 @@
 # 7-10, the Golem, minute by minute (DIRECT-65, 12-23, 6:18 PM ET). Nothing is laid
 
-**The idea stands as ruled** (`w7-boss.md` on t-w7-scout): he does what Pokey did, in the same place, one breath later (2.0 s, Easy 2.5). Do it, and be gone. Nobody hits him. **MINE** marks what I would change.
+**The idea stands as ruled** (`w7-boss.md` on t-w7-scout): he does what Pokey did, in the same place, one breath later (2.0 s, Easy 2.5). Do it, and be gone. Nobody hits him. **MINE** marks what I changed; all of it is ruled now, see below.
 SIM = I ran SCOUT-W7's own gray sketches without a picture, with model hands. No person has played it. Round 2 has not been tried at all; DIRECT-54 is making it now.
 
 | Minute | What the thumb does | What is new | Ends with |
@@ -43,10 +43,19 @@ Aim, tries lost: child 7, ordinary 2.5 (SCOUT-W7's). None counted with a person.
 | Child, with its tries *(a guess)* | 45 s | 60 s | 75 s | 90 s | 12 s | about 4:45 |
 The scenes before and after are not counted.
 
-## What I need ruled
-1. **Does "never under 2:00" hold for a boss?** The quick hand is at about 1:15. **I would not pad it:** Matt said on 10-26 that a fight's length is down to skill, not grinding. More knocks would be the same knock again.
-2. **My three changes:** the rune wakes after two copies; the first wave costs nothing; round 3 as one, two, three.
-3. **Round 2 as "make him a hole"** (SCOUT-W7's idea of 6:18 PM), instead of the page's roof. I am for it: one idea, not three, and the wrong choice costs a knock, not a heart. Final after DIRECT-54's gray.
+## RULED by the lead, 6:20 PM
+1. **A boss is not padded to 2:00.** The first time must be about 3:00, and every reading gives the first-time length, not the quick hand's.
+2. **All three changes: yes.** The rune wakes after two things he did have come back; the first wave rolls him over and costs nothing; round 3 is lit one place, then two, then three.
+3. **Round 2 is "make him a hole": yes,** on two conditions: it must not look like digging (7-6), and the first hop and its hole are free and cannot be avoided.
+4. **The harmless minute gets one move a child does on purpose** to make him look silly. DIRECT-54's gray first; then I lay it on World 7's second base (REL-52 sends the hash).
+
+## The silly move (proposed 6:20 PM, not ruled)
+**Take the thumb off, and Pokey scratches his belly. A breath later the giant scratches his.** One hand as big as a door goes up to an enormous belly, and the dust of a thousand years comes down.
+- **On purpose:** the first time it happens by itself, because he stood and looked. The second time the child lets go to see it again. No new button, nothing to explain.
+- **It is the way into round 3,** where the thumb comes off and he waits. A child has done it for fun before he has to do it to win.
+- **What it takes:** Pokey's part is painted already (`belly-scratch` in heroClips.ts, asked for the way `askYawn` asks for the yawn), after about 1 s of standing still, in minute 0 only. The hand needs one more thing it can remember, the scratch, and one more shape. That is the hand's builder's to do.
+- **Beside it, nearly free:** turning round. Flick left, right, left, and the hand on its two fingers turns left, right, left a breath later. It knows which way he faced already; it only has to be seen.
+- **To be seen in the gray:** it must not make standing still boring, and never play while a hand is due on him.
 
 ## Worst first
 - **Round 2 is a sum until it has been played.** It must show upright that a hole reaches one place to each side; if a child has to be told, it is too much.
