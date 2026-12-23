@@ -1,0 +1,9 @@
+On the built page, whole73.mjs, chairs 4 2 6 0 8, with rafts.patch (seconds inside, first and second carving):
+sideways-1.txt:40.9 s: out of the carving; inside 38.4 s, chips 3, put out 0 times
+sideways-1.txt:80.4 s: out of the carving; inside 37.2 s, chips 1, put out 0 times
+sideways-2.txt:40.9 s: out of the carving; inside 38.4 s, chips 3, put out 0 times
+sideways-2.txt:80.4 s: out of the carving; inside 37.2 s, chips 1, put out 0 times
+upright-1.txt:38.6 s: out of the carving; inside 36.2 s, chips 1, put out 0 times
+upright-1.txt:87.3 s: out of the carving; inside 46.3 s, chips 1, put out 0 times
+upright-2.txt:34.6 s: out of the carving; inside 32.2 s, chips 0, put out 0 times
+upright-2.txt:83.3 s: out of the carving; inside 46.3 s, chips 1, put out 0 times

@@ -39,8 +39,16 @@ A plain back, no face, on a column of its own down to the sill. He comes from te
 ## The chair on its back
 84 wide, he bumps into it. He pushes (0.3 s): nothing. A breath. Then it gets up with a grunt, towards him, **and stands exactly where he stood.** If he is still there it moves him gently aside; it never hurts. Once up, it stays.
 
-## The rafts
-The lead's bar: my hand (`whole-played/whole73.mjs`, kind `last`) needs at most 60 s inside and is put out at most once. Today 83 and 134 s, put out twice each. **I am finding the numbers and send them; don't wait for them.**
+## The rafts (found and tried, 4:20 PM; `models/rafts.patch`, two lines in `pictures/cross.ts`)
+The lead's bar: my hand needs at most 60 s inside and is put out at most once. **Slower alone is not the cure:** all three rows slower, or only the slabs, is no better or worse, and it hangs on the exact number (turtles 2.2: worse than today). Wider AND slower is:
+- turtles in threes, `ttt.ttt.ttt.`, a step every **2.4 s** (was `tt..tt..tt..`, 1.8)
+- the middle row slabs of four like the other, `ssss..ssss..` (was `sss...sss...`), its 1.4 s stays
+| the second carving | my hand on the page | a sure hand, half / 9 of 10 | an ordinary one | a child's | a child is put out |
+|---|---|---|---|---|---|
+| today | 83 and 134 s, out twice each | 41 / 92 s | 54 / 100 | 80 / 160 | 0.7 times |
+| **so** | **37 and 46 s, never out** | 31 / 43 | 44 / 55 | 54 / 74 | 0.1 |
+(ENG-W7DIG's own hands, `crossHand.ts`, 300 plays each; the page: one play sideways, one upright.) Still harder than the first carving, a child 54 s there against 50. With turtles anywhere from 1.8 to 2.7 it stays good, so nothing hangs on the 2.4.
+**One test goes red, and rightly:** `pictureCross.test.ts:134`, "the crossing over the water is the scout's, square by square": it holds the old rings. The rings change by the lead's word, so its owner writes the new ones in; I have not touched it. 13 of 14 green. Two things say "a pair" and mean the three now: the words in `cross.ts`, and the turtles that go under together.
 
 ## It is done when
 - One page plays it from the bird to the door, both ways up, Normal and Easy.
