@@ -1,0 +1,28 @@
+WHAT 5-8 COSTS: 72 plays, seeds 1-12, castBots' bots in the real engine, on the phone's touch layer
+
+== NORMAL ==
+1. STRAIGHT RUNS over 700 px (adult's cleanest play, seed 8, 158.1 s): 4, 36 s in all, 23% of the level  <- the rule: none but two named rests
+   x 2419 -> 3368: 940 px, 4 s; from jump over a drop to jump over a drop; in 3 of 12 plays
+   x 4449 -> 5393: 935 px, 4.7 s; from on a leaf or petal that goes to jump over a drop; in 4 of 12 plays
+   x 14758 -> 15593 (y 1384 -> 1671): 825 px, 7.3 s; from jump over a drop to jump over a drop; in 12 of 12 plays
+   x 23545 -> 27818 (y 908 -> 683): 4273 px, 19.7 s; from jump over a drop to the end; in 12 of 12 plays
+2. TRIES LOST a play (hearts + falls + put-backs + storeys climbed again), the median
+   kid       0 (0-0)  target 2 to 3: TOO EASY; got there 12/12, put past a spot in 0
+   adult     0 (0-0)  target 1: TOO EASY; got there 12/12, put past a spot in 0
+   child     0 (0-2); got there 12/12, put past a spot in 0; where: x 17295-17299 40% (soft fall, set back 2); x 7440-7447 40% (soft fall, set back 2); x 10060-10060 20% (soft fall, set back 1)
+3. THE CRUX (every bot): x 17295-17299, 2 tries in 36 plays (soft fall, set back 2); 61% through the level; 5.3 s after the flag or the put-back
+4. THE LEAD'S BARS: PASS the slow child at most 8 tries, put past a spot in at most 1 play of 12; PASS the crux at 60% or later
+
+== EASY ==
+1. STRAIGHT RUNS over 700 px (adult's cleanest play, seed 12, 154.5 s): 5, 40 s in all, 26% of the level
+   x 9944 -> 10780: 830 px, 3.3 s; from on a leaf or petal that goes to on a leaf or petal that goes; in 12 of 12 plays
+   x 12895 -> 13668: 764 px, 4.4 s; from on a leaf or petal that goes to jump over a drop; in 12 of 12 plays
+   x 14514 -> 15589 (y 1340 -> 1671): 1065 px, 8.3 s; from on a leaf or petal that goes to jump over a drop; in 12 of 12 plays
+   x 16242 -> 16980: 728 px, 3.2 s; from jump over a drop to jump over a drop; in 12 of 12 plays
+   x 23471 -> 27818 (y 908 -> 667): 4347 px, 20.7 s; from jump over a drop to the end; in 12 of 12 plays
+2. TRIES LOST a play (hearts + falls + put-backs + storeys climbed again), the median
+   kid       0 (0-0)  target 0 to 1: OK; got there 12/12, put past a spot in 0
+   adult     0 (0-0); got there 12/12, put past a spot in 0
+   child     0 (0-0); got there 12/12, put past a spot in 0
+3. THE CRUX: none. Nobody loses a try anywhere.
+4. THE LEAD'S BARS: RED Easy at most 35% straight, no run over 6 s

@@ -1,0 +1,11 @@
+// room 13's misses, whatever the count calls them: back on the room's own low floor after he had been up on a leaf or higher; or put back at the door
+import { firstTimer } from './firsttimer.ts'; import { CAST_BOTS } from './castBots.ts';
+const med = (v: number[]) => { const s = [...v].sort((a, b) => a - b); return (s[5] + s[6]) / 2; };
+for (const set of ['normal', 'easy'] as const) for (const bot of (process.argv[2] ?? 'kid,adult,child').split(',')) { const all: number[] = [], where: Record<string, number> = {};
+  for (let seed = 1; seed <= 12; seed++) { let n = 0, high = 0, hx = 0, done = false, base = set === 'easy' ? 1545 : 1429;
+    firstTimer('5-9', seed, (CAST_BOTS as any)[bot][set], { cap: 700, dotSetting: true, realInput: true, onFrame: (sim: any) => { const p = sim.p; if (done || p.x < 6064 || p.x > 6756 || p.y > base + 12 || p.y < base - 400) return;
+      if (p.grounded && base - p.y > (set === 'easy' ? 270 : 350)) { done = true; return; }
+      if (p.grounded && base - p.y > 30) { high = base - p.y; hx = p.x; }
+      if (p.grounded && Math.abs(p.y - base) < 4 && high) { n++; const k = `from ${Math.round((hx - 6310) / 20) * 20} up ${Math.round(high / 10) * 10}`; where[k] = (where[k] ?? 0) + 1; high = 0; } } } as any);
+    all.push(n); }
+  console.log(process.env.OLDWATCH ? 'OLD' : 'NEW', set, bot, 'median', med(all), 'of', all.join(' '), JSON.stringify(where)); }

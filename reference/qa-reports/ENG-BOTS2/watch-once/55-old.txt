@@ -1,0 +1,21 @@
+WHAT 5-5 COSTS: 72 plays, seeds 1-12, castBots' bots in the real engine, on the phone's touch layer
+
+== NORMAL ==
+1. STRAIGHT RUNS over 700 px (adult's cleanest play, seed 4, 143 s): 1, 5 s in all, 3% of the level
+   x 15136 -> 15999 (y 1320 -> 1108): 1222 px, 4.7 s; from jump over a drop to jump over a drop; in 12 of 12 plays
+2. TRIES LOST a play (hearts + falls + put-backs + storeys climbed again), the median
+   kid       0 (0-1)  target 3 to 4: TOO EASY; got there 12/12, put past a spot in 0; where: x 12709-12709 100% (soft fall, set back 1)
+   adult     0 (0-1)  target 1 to 2: TOO EASY; got there 12/12, put past a spot in 0; where: x 12310-12310 100% (soft fall, set back 1)
+   child     1 (0-4), of 16 in all 2 a storey climbed again; got there 12/12, put past a spot in 0; where: x 20345-20356 19% (soft fall, set back 3); x 12714-12805 13% (soft fall, set back 2); x 9276-9289 13% (soft fall, set back 2)
+3. THE CRUX (kid and adult): x 12310-12709, 2 tries in 24 plays (soft fall, set back 2); 54% through the level  <- before 60%; 6.8 s after the flag or the put-back
+4. THE LEAD'S BARS: PASS the slow child at most 8 tries, put past a spot in at most 1 play of 12; RED the crux at 60% or later
+
+== EASY ==
+1. STRAIGHT RUNS over 700 px (adult's cleanest play, seed 12, 152.3 s): 1, 5 s in all, 3% of the level
+   x 15154 -> 15999 (y 1320 -> 1108): 1204 px, 4.6 s; from jump over a drop to jump over a drop; in 12 of 12 plays
+2. TRIES LOST a play (hearts + falls + put-backs + storeys climbed again), the median
+   kid       0 (0-0)  target 0 to 1: OK; got there 12/12, put past a spot in 0
+   adult     0 (0-0); got there 12/12, put past a spot in 0
+   child     1 (0-2); got there 12/12, put past a spot in 0; where: x 12516-12528 38% (soft fall, set back 3); x 8308-8653 25% (soft fall, set back 2); x 6784-6784 25% (soft fall, set back 2)
+3. THE CRUX (every bot): x 12516-12528, 3 tries in 36 plays (soft fall, set back 3); 59% through the level; 9.3 s after the flag or the put-back
+4. THE LEAD'S BARS: PASS Easy at most 35% straight, no run over 6 s

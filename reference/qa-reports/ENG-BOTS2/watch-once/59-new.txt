@@ -1,0 +1,19 @@
+WHAT 5-9 COSTS: 72 plays, seeds 1-12, castBots' bots in the real engine, on the phone's touch layer
+
+== NORMAL ==
+1. STRAIGHT RUNS over 700 px (adult's cleanest play, seed 12, 108.8 s): 0, 0 s in all, 0% of the level
+2. TRIES LOST a play (hearts + falls + put-backs + storeys climbed again), the median
+   kid       4 (2-5)  target 5 to 6: TOO EASY, of 42 in all 2 a storey climbed again; got there 12/12, put past a spot in 0; where: room round, x 3809-4101 38% (sent back to the room's door: fall 13, sent back to the room's door: pour 3); room cloth, x 1867-2064 19% (sent back to the room's door: pour 8); room view1, x 2581-2622 14% (sent back to the room's door: fall 6)
+   adult     2 (2-4)  target 2 to 3: OK, of 30 in all 2 a storey climbed again; got there 12/12, put past a spot in 0; where: room round, x 4101-4101 40% (sent back to the room's door: fall 12); room cloth, x 1952-2067 30% (sent back to the room's door: pour 9); room answer, x 2218-2218 17% (sent back to the room's door: fall 5)
+   child   2.5 (0-9), of 40 in all 3 a storey climbed again; got there 12/12, put past a spot in 0; where: room cloth, x 1870-2109 33% (sent back to the room's door: pour 13); room answer, x 2218-2233 23% (sent back to the room's door: fall 9); room view2, x 5304-5512 15% (sent back to the room's door: fall 4, a storey lost, climbed again (jumped) 2)
+3. THE CRUX (kid and adult): room round, x 3809-4101, 28 tries in 24 plays (sent back to the room's door: fall 25, sent back to the room's door: pour 3); 58% through the level  <- before 60%; 9.4 s after the flag or the put-back
+4. THE LEAD'S BARS: PASS the slow child at most 8 tries, put past a spot in at most 1 play of 12; RED the crux at 60% or later
+
+== EASY ==
+1. STRAIGHT RUNS over 700 px (adult's cleanest play, seed 5, 107.3 s): 0, 0 s in all, 0% of the level
+2. TRIES LOST a play (hearts + falls + put-backs + storeys climbed again), the median
+   kid       0 (0-2)  target 0 to 1: OK; got there 12/12, put past a spot in 0; where: room round, x 3809-3809 67% (sent back to the room's door: pour 2); room answer, x 2218-2218 33% (sent back to the room's door: fall 1)
+   adult     0 (0-1); got there 12/12, put past a spot in 0; where: room answer, x 2218-2218 100% (sent back to the room's door: fall 1)
+   child     2 (0-4), of 27 in all 1 a storey climbed again; got there 12/12, put past a spot in 0; where: room answer, x 2218-2233 59% (sent back to the room's door: fall 16); room same, x 4789-4840 15% (sent back to the room's door: sit 4); room last, x 5796-6040 7% (a storey lost, climbed again (jumped) 1, sent back to the room's door: fall 1)  <- one spot takes more than half
+3. THE CRUX (kid and adult): room answer, x 2218-2218, 2 tries in 24 plays (sent back to the room's door: fall 2); 30% through the level; 8.7 s after the flag or the put-back
+4. THE LEAD'S BARS: PASS Easy at most 35% straight, no run over 6 s

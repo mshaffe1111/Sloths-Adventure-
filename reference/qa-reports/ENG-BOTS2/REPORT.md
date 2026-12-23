@@ -1,3 +1,49 @@
+# ENG-BOTS2, 12-23: the bots watch a new timed piece till it has come ONCE, and what that does to World 5's numbers (written 10:13 AM ET)
+
+The lead's ruling. `w5/j8/3-watch-once.patch` (cut on the join's 07239fcd2), NOT for J9; it joins after release B. Tables: `watch-once/`; the waits before it: `waits/`.
+- WHY: standing still for over 10 s at 5-5 to 5-9 was almost all my rule (a whole round watched): 441 stands in 240 plays, 1 without it, 1 under the new rule.
+- Tests: timingEye 6 of 6; padsRow, dareBots, botsRoomSkills, moonRow, rudeRow with it 126 of 126. NOT run: the lock and the whole bot suite.
+
+tries lost: median (total of 12 plays); time: median s; OLD rule -> NEW rule, same tree, same seeds
+5-5 normal kid   | 0 (1) -> 0 (1) | 227 -> 148 s (-35%) | home 12/12, 12/12 lifted 0, 0
+5-5 normal adult | 0 (1) -> 0 (0) | 156 -> 143 s (-8%) | home 12/12, 12/12 lifted 0, 0
+5-5 normal child | 1 (16) -> 1 (16) | 266 -> 195 s (-27%) | home 12/12, 12/12 lifted 0, 0
+5-5 easy   kid   | 0 (0) -> 0 (0) | 225 -> 153 s (-32%) | home 12/12, 12/12 lifted 0, 0
+5-5 easy   adult | 0 (0) -> 0 (0) | 157 -> 138 s (-12%) | home 12/12, 12/12 lifted 0, 0
+5-5 easy   child | 1 (8) -> 1 (9) | 264 -> 176 s (-33%) | home 12/12, 12/12 lifted 0, 0
+5-6 normal kid   | 2.5 (27) -> 2.5 (24) | 212 -> 198 s (-6%) | home 12/12, 12/12 lifted 0, 0
+5-6 normal adult | 2 (23) -> 2 (23) | 200 -> 198 s (-1%) | home 12/12, 12/12 lifted 0, 0
+5-6 normal child | 3 (40) -> 3 (43) | 303 -> 292 s (-4%) | home 12/12, 12/12 lifted 0, 0
+5-6 easy   kid   | 0 (0) -> 0 (0) | 203 -> 196 s (-3%) | home 12/12, 12/12 lifted 0, 0
+5-6 easy   adult | 0 (0) -> 0 (0) | 196 -> 192 s (-2%) | home 12/12, 12/12 lifted 0, 0
+5-6 easy   child | 0 (0) -> 0 (0) | 253 -> 239 s (-6%) | home 12/12, 12/12 lifted 0, 0
+5-7 normal kid   | 0 (4) -> 0 (4) | 166 -> 151 s (-9%) | home 12/12, 12/12 lifted 0, 0
+5-7 normal adult | 0 (3) -> 0 (3) | 158 -> 152 s (-4%) | home 12/12, 12/12 lifted 0, 0
+5-7 normal child | 0 (7) -> 0 (6) | 213 -> 197 s (-8%) | home 12/12, 12/12 lifted 0, 0
+5-7 easy   kid   | 0 (2) -> 0 (2) | 175 -> 150 s (-14%) | home 12/12, 12/12 lifted 0, 0
+5-7 easy   adult | 0 (1) -> 0 (1) | 153 -> 145 s (-5%) | home 12/12, 12/12 lifted 0, 0
+5-7 easy   child | 0 (3) -> 0 (3) | 208 -> 185 s (-11%) | home 12/12, 12/12 lifted 0, 0
+5-8 normal kid   | 0 (0) -> 0 (0) | 251 -> 147 s (-41%) | home 12/12, 12/12 lifted 0, 0
+5-8 normal adult | 0 (0) -> 0 (0) | 159 -> 142 s (-11%) | home 12/12, 12/12 lifted 0, 0
+5-8 normal child | 0 (5) -> 0 (8) | 314 -> 213 s (-32%) | home 12/12, 12/12 lifted 0, 0
+5-8 easy   kid   | 0 (0) -> 0 (0) | 286 -> 132 s (-54%) | home 12/12, 12/12 lifted 0, 0
+5-8 easy   adult | 0 (0) -> 0 (0) | 155 -> 133 s (-15%) | home 12/12, 12/12 lifted 0, 0
+5-8 easy   child | 0 (0) -> 0 (0) | 333 -> 177 s (-47%) | home 12/12, 12/12 lifted 0, 0
+5-9 normal kid   | 4.5 (54) -> 4 (42) | 202 -> 139 s (-31%) | home 12/12, 12/12 lifted 0, 0
+5-9 normal adult | 2 (23) -> 2 (30) | 131 -> 118 s (-10%) | home 12/12, 12/12 lifted 0, 0
+5-9 normal child | 4 (52) -> 2.5 (40) | 237 -> 175 s (-26%) | home 12/12, 12/12 lifted 0, 0
+5-9 easy   kid   | 0 (0) -> 0 (3) | 169 -> 116 s (-32%) | home 12/12, 12/12 lifted 0, 0
+5-9 easy   adult | 0 (0) -> 0 (1) | 131 -> 112 s (-15%) | home 12/12, 12/12 lifted 0, 0
+5-9 easy   child | 2 (22) -> 2 (27) | 181 -> 146 s (-19%) | home 12/12, 12/12 lifted 0, 0
+
+WHAT MOVED: only 5-9. Its room 13 took one counted try from the kid and the child in nearly every play under the old rule: the bot stood on a folding leaf to watch the next flower round. That was the bot's fault. Under the new rule levelcost counts none there.
+- levelcost does not see every miss in room 13: who comes down on the room's own low floor is not put back, so no try is counted. Counted by hand (room13.ts.txt), Normal, 12 plays: 4 to 5 misses a bot.
+- 5-9 Normal: kid 4 (target 5 to 6), was 4.5; the crux at 58% (bar 60), was 63.
+- 5-9's time: 30 of 72 plays under the 120 s floor, fastest 107.3; none under the old rule. No other level goes under its floor.
+- 5-5, 5-7 and 5-8 read TOO EASY against levelcost's own table under BOTH rules, and 5-6 for the kid. The rule changed nothing there.
+
+---
+
 # ENG-BOTS2, 12-23: is Easy harder than Normal anywhere in World 5? Read by the shared hand (written 9:28 AM ET)
 
 The lead's reading job after DIRECT-59's find. Nothing built. Tables and the scripts (way, job, trace, rooms59): `easy-by-hand/`. The hand's habits are guesses; layout 1; the ways the grown-up bot took, not every side road.

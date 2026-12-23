@@ -1,0 +1,10 @@
+NEW normal adult median 0 of 0 1 0 0 0 1 2 1 0 0 0 0 {"from 100 up 200":5}
+NEW easy adult median 0 of 0 0 0 0 0 0 0 0 0 0 0 0 {}
+NEW normal child median 0 of 2 0 0 1 0 1 0 0 0 0 0 0 {"from 100 up 200":4}
+NEW easy child median 0 of 0 0 0 0 0 0 0 0 0 0 0 0 {}
+NEW normal kid median 0 of 0 0 0 1 0 0 0 1 0 2 0 0 {"from 100 up 200":4}
+NEW easy kid median 0 of 0 0 0 0 0 0 0 0 0 0 0 0 {}
+OLD normal child median 2 of 2 2 3 2 2 2 1 2 1 2 1 2 {"from 300 up 150":3,"from 100 up 200":9,"from 320 up 150":9,"from 280 up 150":1}
+OLD easy child median 0 of 0 0 0 0 0 0 0 0 0 0 0 0 {}
+OLD normal kid median 2 of 3 3 2 1 1 2 2 2 3 2 1 1 {"from 300 up 150":4,"from 100 up 200":11,"from 320 up 150":8}
+OLD easy kid median 0 of 0 0 0 0 0 0 0 0 0 0 0 0 {}
