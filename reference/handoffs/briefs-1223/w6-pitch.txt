@@ -1,0 +1,76 @@
+W6-PITCH-1, -2, -3: PITCH ALL NINE WORLD 6 LEVELS FROM MATT'S PICKED GAMES. Design only, no code. Role designer, Opus 5.6 high.
+Three of you run at once, each alone. Your number is in your start message. You do not read the other two's work.
+The lead: session_01FhBbYN8wYBCXvN3ZxMVwY8 (send_message). Every time you write comes from `TZ=America/New_York date '+%-I:%M %p'`, run in
+the same step. Every hash pasted from git. Messages reach you only through ReadNotifications: call it after every level you finish. Push within your first
+30 minutes. EVERY COMMIT MESSAGE CARRIES [skip ci].
+
+WHY: this is Matt's way of making a world, his words (12-20): "I want to know 3 games that is potentially for each level... I will then tell you which
+ones I like. We will then have 3 individual agents do pitches based upon the part of the story. You will then pitch those 3 to me, and then based upon the
+main one I pick, you can then pick out any of the best elements of the remaining 2 to add in." Steps 1 and 2 are done. You are step 3.
+
+MATT'S PICKS (typed to the lead 6:34 AM ET 12-23, word for word):
+  6-1: Castlevania
+  6-2: Earthworm Jim, Strider
+  6-3: The Lion King
+  6-4: Castlevania: Symphony of the Night, Terraria
+  6-5: Super Mario Bros. Wonder, Sonic the Hedgehog 2
+  6-6: Super Metroid, Prince of Persia: The Lost Crown
+  6-7: Ori and the Will of the Wisps, Mega Man X
+  6-8: Muramasa: The Demon Blade
+  6-9: Sonic & Knuckles, Demon's Crest
+Where he named two, BOTH are in the level, but it is still ONE level with ONE idea: say in a line which game carries the idea and what the other gives it. Never
+half a level each. The scout's reasons (READ 2) are a starting point, not a ruling: take a game's best thing another way if it fits the moment better, and say so. Many
+of these games the scout had offered for something smaller than a whole level (a mood, a touch): you have to make each one big enough to carry its level.
+THE GAMES HE DID NOT PICK ARE NOT USED (Jungle Hunt, Yoshi's Island, Rayman, Donkey Kong Country 2 and the rest), nor the scout's level built on one, unless you can
+honestly reach the same thing from the game he did pick.
+
+YOUR LENS (every pitcher pitches whole levels; the lens is what you lean on, so the three pitches differ):
+  PITCH 1, THE GAME: the truest carrying of that game's best thing into a sloth's mangrove. What a player of that game would recognise and smile at, never a
+    recreation (no names, characters, art, music or levels of it).
+  PITCH 2, THE STORY: Dot leaves after 6-5 with Meeca's last note; Flicker, a shy firefly, takes her place. What happens in each level and how it makes you feel it: where
+    the story beats and lines sit, how each level ends into the next, how alone 6-6 feels and how he is not alone any more by 6-9.
+  PITCH 3, THE PLAYER: a child with one thumb on a phone, upright and sideways. How each thing is taught safely, used, turned, then asked for in full; the ramp across
+    the nine; what is fair; what makes them want to play the next one.
+
+THE GAME: a phone-first side-scrolling platformer (touch only; every stage works upright and sideways; 30 frames a second). Pokey, a slow, patient three-toed sloth,
+crosses the rainforest to bring back his friend Meeca, taken by the General's soldiers. His moves by World 6: walk, jump, climb (vines, nets any way), hang and creep
+under things, stand still (his signature), the leaf glide, riding rising air, and new here: swimming. No shooting, no power-ups that change his jump. The threat
+is the Marsh Reaver, a giant otter with a spear and a strict lunch hour: funny until it isn't, never gore.
+
+THE LEAD'S RULINGS, so all three pitches can be compared (say so if one hurts a level):
+  a. The world's rule is the scout's first: clear water shows its bottom and is a joy to swim; flat gray water has somebody in it. Two looks told apart by shape, not only colour.
+  b. One day round the clock, noon to noon, each level its OWN light and palette. Two levels must never look like the same evening.
+  c. Every rising tide moves because he did something, or rests at flags. Never a clock.
+  d. World 5 already did: light that makes steps, things that follow politely, one-screen rooms, counted timing at tables. World 3 did listening for noise and being hunted.
+     World 4 did waterfalls and wind. Do not do them again.
+
+MATT'S BAR, his words. On our 4-9 (12-22): "4-9 is just thrown together... Dont know where to climb... dont ever half ass a level like this again."
+On difficulty (12-22): "a lot of the previous level 3 and 4s have been a lot of just straight running. And now we should be factoring in difficulty as we go through the
+game." World 6 is harder than World 5. The rule for hard is reference/handoffs/briefs-1222/HARDER.txt, THE RULE, points 1 to 6 (its table is World 5's; you propose World 6's).
+So for every level: something to DO at least every 2.5 seconds, a crux in the last third, one brave way, and the way on always plain to see.
+
+READ, in this order (your checkout is the lead's branch, so 2 to 6 are files in front of you):
+1. `git fetch origin ccr-30301e37-pzupmq`, then `git show FETCH_HEAD:reference/RULES.md` (one page).
+2. reference/design/v2/w6-scout.md, whole.
+3. reference/plans/PLATFORMER-100-MATT.md: the entries of the games above.
+4. reference/STORY-REWRITE.md: the end of World 5, "World 6: Deep Mangrove" whole, the start of World 7. A line you quote comes from the code (src/game/story*.ts, finds.ts), never
+   from that page; say where it is from.
+5. reference/STAGE-RULES.md, and THE RULE in briefs-1222/HARDER.txt.
+6. reference/design/v2/w5-plan.md, only its "Rulings" and the 5-6 to 5-9 headings, so you do not repeat World 5.
+7. `git fetch origin t-eng-swim`, then `git show FETCH_HEAD:reference/qa-reports/ENG-SWIM/REPORT.md`: swimming in clear, gray and muddy water stands as three toys. That counts as HAVE.
+Do NOT copy today's built World 6 stages: this is fresh. You MAY grep src/game to see whether a piece exists. The boss (6-10), hidden stages and any chase stage are not yours.
+
+PER LEVEL (6-1 to 6-9), in plain words Matt reads on his phone:
+- THE ONE WHERE: one sentence a child could say about it.
+- FROM THE GAME(S): the best thing, and the one way this level carries it (two games: which leads, what the other gives).
+- THE LEVEL, beat by beat (7 to 10 beats, in order): what Pokey does, what you see, where Dot or Flicker speaks. The first of anything is safe.
+- THE CRUX: the hardest 15 to 25 seconds, what is asked, how he can read it first. THE BRAVE WAY: one line.
+- THE PICTURE: the hour, three colours, and the one thing you would put on a poster.
+- THE STORY: where it sits, what Pokey feels. A new line you propose is at most 12 words, marked PROPOSED (the lead writes the final words).
+- PIECES: each one "HAVE (file)" only if you found it in code, else "NEW: what it is in one line, S/M/L", and which other levels reuse it. Fewer new pieces is better.
+- EASY vs NORMAL in one line. Tries a first-timer child and a grown-up should lose on Normal. About how long it takes (at least 2 minutes).
+AT THE END: the new pieces as one list (each with its levels), the ramp in one line a level, the level you are proudest of and why, and the level you trust least and why.
+
+OUTPUT: reference/design/v2/w6-pitch-<N>.md on branch t-w6-pitch-<N>. Then ONE message to the lead: the branch head (full hash), the
+`git ls-remote origin refs/heads/t-w6-pitch-<N>` line, and "pitch <N> done". CLOCK: 40 minutes from your start, hard stop 1 h.
+Commits end with the trailer lines your session's system reminder gives (your OWN session id); no model names elsewhere. No Hugging Face, no pull request.
