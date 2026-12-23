@@ -22,109 +22,109 @@ THE FIRST PLAY OF EACH HAND, WRITTEN DOWN AS THE PAGE DOES:
 normal 1.0 s  sure     to the end 1 of 1, no ask wasted 1, dropped behind the wall 0, inside a stone 0 frames; 20 s, the longest 20; at the lift he waits: stone 2 - (1 of 1 too late for the start), A - (1 of 1 too late for the start); B's stone level 0.8 to 0.8 s after he is up
       1.4 s  asked stone 1 (breath 1 s): it lifts him itself; it went without him
       6.3 s  asked stone 2 (breath 1 s): left the face after 0.8 s; at its stone after 1.4 s, waited there -; rode it up
-     12.4 s  asked face A (breath 1 s): left the face after 0.5 s; at its stone after 1.4 s, waited there -; rode it up
-     13.2 s  asked face B (breath 1 s): left the face after 0.5 s; at its stone after 3.0 s, waited there -; rode it up
+     12.4 s  asked face A (breath 1 s): left the face after 0.4 s; at its stone after 1.4 s, waited there -; rode it up
+     13.2 s  asked face B (breath 1 s): left the face after 0.4 s; at its stone after 3.0 s, waited there -; rode it up
      20.1 s  at the way out
 normal 1.0 s  ordinary to the end 1 of 1, no ask wasted 1, dropped behind the wall 0, inside a stone 0 frames; 20 s, the longest 20; at the lift he waits: stone 2 - (1 of 1 too late for the start), A - (1 of 1 too late for the start); B's stone level 0.8 to 0.8 s after he is up
       1.4 s  asked stone 1 (breath 1 s): it lifts him itself; it went without him
-      6.3 s  asked stone 2 (breath 1 s): left the face after -; at its stone after 1.5 s, waited there -; rode it up
-     12.5 s  asked face A (breath 1 s): left the face after 0.5 s; at its stone after 1.4 s, waited there -; rode it up
-     13.3 s  asked face B (breath 1 s): left the face after 0.6 s; at its stone after 3.0 s, waited there -; rode it up
+      6.3 s  asked stone 2 (breath 1 s): left the face after 0.9 s; at its stone after 1.5 s, waited there -; rode it up
+     12.5 s  asked face A (breath 1 s): left the face after 0.4 s; at its stone after 1.4 s, waited there -; rode it up
+     13.3 s  asked face B (breath 1 s): left the face after 0.5 s; at its stone after 3.0 s, waited there -; rode it up
      20.3 s  at the way out
 normal 1.0 s  child    to the end 1 of 1, no ask wasted 1, dropped behind the wall 0, inside a stone 0 frames; 21 s, the longest 21; at the lift he waits: stone 2 - (1 of 1 too late for the start), A - (1 of 1 too late for the start); B's stone level 0.9 to 0.9 s after he is up
       1.4 s  asked stone 1 (breath 1 s): it lifts him itself; it went without him
       6.5 s  asked stone 2 (breath 1 s): left the face after -, STOOD THERE FOR HALF THE BREATH; at its stone after 2.2 s, waited there -; rode it up
-     12.8 s  asked face A (breath 1 s): left the face after 0.5 s; at its stone after 1.5 s, waited there -; rode it up
-     13.6 s  asked face B (breath 1 s): left the face after 0.7 s, STOOD THERE FOR HALF THE BREATH; at its stone after 3.0 s, waited there -; rode it up
+     12.8 s  asked face A (breath 1 s): left the face after 0.4 s; at its stone after 1.5 s, waited there -; rode it up
+     13.6 s  asked face B (breath 1 s): left the face after 0.6 s, STOOD THERE FOR HALF THE BREATH; at its stone after 3.0 s, waited there -; rode it up
      20.8 s  at the way out
 normal 1.5 s  sure     to the end 1 of 1, no ask wasted 1, dropped behind the wall 0, inside a stone 0 frames; 22 s, the longest 22; at the lift he waits: stone 2 - (1 of 1 too late for the start), A 0.0 s (0 of 1 too late for the start); B's stone level 0.8 to 0.8 s after he is up
       1.4 s  asked stone 1 (breath 1.5 s): it lifts him itself; it went without him
       6.8 s  asked stone 2 (breath 1.5 s): left the face after 0.8 s; at its stone after 1.5 s, waited there -; rode it up
-     13.4 s  asked face A (breath 1.5 s): left the face after 0.5 s; at its stone after 1.5 s, waited there 0.0 s; rode it up
-     14.2 s  asked face B (breath 1.5 s): left the face after 0.5 s; at its stone after 3.5 s, waited there -; rode it up
+     13.4 s  asked face A (breath 1.5 s): left the face after 0.4 s; at its stone after 1.5 s, waited there 0.0 s; rode it up
+     14.2 s  asked face B (breath 1.5 s): left the face after 0.4 s; at its stone after 3.5 s, waited there -; rode it up
      21.6 s  at the way out
 normal 1.5 s  ordinary to the end 1 of 1, no ask wasted 1, dropped behind the wall 0, inside a stone 0 frames; 22 s, the longest 22; at the lift he waits: stone 2 - (1 of 1 too late for the start), A - (1 of 1 too late for the start); B's stone level 0.9 to 0.9 s after he is up
       1.4 s  asked stone 1 (breath 1.5 s): it lifts him itself; it went without him
-      6.8 s  asked stone 2 (breath 1.5 s): left the face after 1.0 s; at its stone after 1.7 s, waited there -; rode it up
-     13.6 s  asked face A (breath 1.5 s): left the face after 0.5 s; at its stone after 1.5 s, waited there -; rode it up
-     14.5 s  asked face B (breath 1.5 s): left the face after 0.5 s; at its stone after 4.0 s, waited there -; rode it up
+      6.8 s  asked stone 2 (breath 1.5 s): left the face after 0.9 s; at its stone after 1.7 s, waited there -; rode it up
+     13.6 s  asked face A (breath 1.5 s): left the face after 0.4 s; at its stone after 1.5 s, waited there -; rode it up
+     14.5 s  asked face B (breath 1.5 s): left the face after 0.4 s; at its stone after 4.0 s, waited there -; rode it up
      22.0 s  at the way out
 normal 1.5 s  child    to the end 1 of 1, no ask wasted 1, dropped behind the wall 0, inside a stone 0 frames; 23 s, the longest 23; at the lift he waits: stone 2 - (1 of 1 too late for the start), A - (1 of 1 too late for the start); B's stone level 0.9 to 0.9 s after he is up
       1.4 s  asked stone 1 (breath 1.5 s): it lifts him itself; it went without him
       7.0 s  asked stone 2 (breath 1.5 s): left the face after 1.2 s; at its stone after 1.9 s, waited there -; rode it up
-     13.9 s  asked face A (breath 1.5 s): left the face after 0.5 s; at its stone after 1.6 s, waited there -; rode it up
-     14.9 s  asked face B (breath 1.5 s): left the face after 0.5 s; at its stone after 4.1 s, waited there -; rode it up
+     13.9 s  asked face A (breath 1.5 s): left the face after 0.4 s; at its stone after 1.6 s, waited there -; rode it up
+     14.9 s  asked face B (breath 1.5 s): left the face after 0.4 s; at its stone after 4.1 s, waited there -; rode it up
      22.6 s  at the way out
 normal 2.0 s  sure     to the end 1 of 1, no ask wasted 1, dropped behind the wall 0, inside a stone 0 frames; 23 s, the longest 23; at the lift he waits: stone 2 0.5 s (0 of 1 too late for the start), A 0.5 s (0 of 1 too late for the start); B's stone level 0.8 to 0.8 s after he is up
       1.4 s  asked stone 1 (breath 2 s): it lifts him itself; it went without him
       7.3 s  asked stone 2 (breath 2 s): left the face after 0.8 s; at its stone after 1.5 s, waited there 0.5 s; rode it up
-     14.4 s  asked face A (breath 2 s): left the face after 0.5 s; at its stone after 1.5 s, waited there 0.5 s; rode it up
-     15.2 s  asked face B (breath 2 s): left the face after 0.5 s; at its stone after 4.0 s, waited there -; rode it up
+     14.4 s  asked face A (breath 2 s): left the face after 0.4 s; at its stone after 1.5 s, waited there 0.5 s; rode it up
+     15.2 s  asked face B (breath 2 s): left the face after 0.4 s; at its stone after 4.0 s, waited there -; rode it up
      23.1 s  at the way out
 normal 2.0 s  ordinary to the end 1 of 1, no ask wasted 1, dropped behind the wall 0, inside a stone 0 frames; 24 s, the longest 24; at the lift he waits: stone 2 0.3 s (0 of 1 too late for the start), A 0.5 s (0 of 1 too late for the start); B's stone level 0.9 to 0.9 s after he is up
       1.4 s  asked stone 1 (breath 2 s): it lifts him itself; it went without him
-      7.3 s  asked stone 2 (breath 2 s): left the face after 1.0 s; at its stone after 1.7 s, waited there 0.3 s; rode it up
-     14.6 s  asked face A (breath 2 s): left the face after 0.5 s; at its stone after 1.5 s, waited there 0.5 s; rode it up
-     15.5 s  asked face B (breath 2 s): left the face after 0.5 s; at its stone after 4.5 s, waited there -; rode it up
+      7.3 s  asked stone 2 (breath 2 s): left the face after 0.9 s; at its stone after 1.7 s, waited there 0.3 s; rode it up
+     14.6 s  asked face A (breath 2 s): left the face after 0.4 s; at its stone after 1.5 s, waited there 0.5 s; rode it up
+     15.5 s  asked face B (breath 2 s): left the face after 0.4 s; at its stone after 4.5 s, waited there -; rode it up
      23.5 s  at the way out
 normal 2.0 s  child    to the end 1 of 1, no ask wasted 1, dropped behind the wall 0, inside a stone 0 frames; 24 s, the longest 24; at the lift he waits: stone 2 0.0 s (0 of 1 too late for the start), A 0.4 s (0 of 1 too late for the start); B's stone level 0.9 to 0.9 s after he is up
       1.4 s  asked stone 1 (breath 2 s): it lifts him itself; it went without him
       7.5 s  asked stone 2 (breath 2 s): left the face after 1.2 s; at its stone after 2.0 s, waited there 0.0 s; rode it up
-     14.9 s  asked face A (breath 2 s): left the face after 0.5 s; at its stone after 1.6 s, waited there 0.4 s; rode it up
-     15.9 s  asked face B (breath 2 s): left the face after 0.5 s; at its stone after 4.6 s, waited there -; rode it up
+     14.9 s  asked face A (breath 2 s): left the face after 0.4 s; at its stone after 1.6 s, waited there 0.4 s; rode it up
+     15.9 s  asked face B (breath 2 s): left the face after 0.4 s; at its stone after 4.6 s, waited there -; rode it up
      24.1 s  at the way out
 easy   1.5 s  sure     to the end 1 of 1, no ask wasted 1, dropped behind the wall 0, inside a stone 0 frames; 22 s, the longest 22; at the lift he waits: stone 2 - (1 of 1 too late for the start), A 0.0 s (0 of 1 too late for the start); B's stone level 0.8 to 0.8 s after he is up
       1.4 s  asked stone 1 (breath 1.5 s): it lifts him itself; it went without him
       6.8 s  asked stone 2 (breath 1.5 s): left the face after 0.8 s; at its stone after 1.6 s, waited there -; rode it up
-     13.4 s  asked face A (breath 1.5 s): left the face after 0.5 s; at its stone after 1.5 s, waited there 0.0 s; rode it up
-     14.2 s  asked face B (breath 1.5 s): left the face after 0.5 s; at its stone after 3.5 s, waited there -; rode it up
+     13.4 s  asked face A (breath 1.5 s): left the face after 0.4 s; at its stone after 1.5 s, waited there 0.0 s; rode it up
+     14.2 s  asked face B (breath 1.5 s): left the face after 0.4 s; at its stone after 3.5 s, waited there -; rode it up
      21.5 s  at the way out
 easy   1.5 s  ordinary to the end 1 of 1, no ask wasted 1, dropped behind the wall 0, inside a stone 0 frames; 22 s, the longest 22; at the lift he waits: stone 2 - (1 of 1 too late for the start), A - (1 of 1 too late for the start); B's stone level 0.9 to 0.9 s after he is up
       1.4 s  asked stone 1 (breath 1.5 s): it lifts him itself; it went without him
-      6.8 s  asked stone 2 (breath 1.5 s): left the face after 1.0 s; at its stone after 1.7 s, waited there -; rode it up
-     13.6 s  asked face A (breath 1.5 s): left the face after 0.5 s; at its stone after 1.5 s, waited there -; rode it up
-     14.4 s  asked face B (breath 1.5 s): left the face after 0.5 s; at its stone after 4.0 s, waited there -; rode it up
+      6.8 s  asked stone 2 (breath 1.5 s): left the face after 0.9 s; at its stone after 1.7 s, waited there -; rode it up
+     13.6 s  asked face A (breath 1.5 s): left the face after 0.4 s; at its stone after 1.5 s, waited there -; rode it up
+     14.4 s  asked face B (breath 1.5 s): left the face after 0.4 s; at its stone after 4.0 s, waited there -; rode it up
      22.0 s  at the way out
 easy   1.5 s  child    to the end 1 of 1, no ask wasted 1, dropped behind the wall 0, inside a stone 0 frames; 23 s, the longest 23; at the lift he waits: stone 2 - (1 of 1 too late for the start), A - (1 of 1 too late for the start); B's stone level 0.9 to 0.9 s after he is up
       1.4 s  asked stone 1 (breath 1.5 s): it lifts him itself; it went without him
       7.0 s  asked stone 2 (breath 1.5 s): left the face after 1.2 s; at its stone after 1.9 s, waited there -; rode it up
-     13.9 s  asked face A (breath 1.5 s): left the face after 0.5 s; at its stone after 1.6 s, waited there -; rode it up
-     14.9 s  asked face B (breath 1.5 s): left the face after 0.5 s; at its stone after 4.1 s, waited there -; rode it up
+     13.9 s  asked face A (breath 1.5 s): left the face after 0.4 s; at its stone after 1.6 s, waited there -; rode it up
+     14.9 s  asked face B (breath 1.5 s): left the face after 0.4 s; at its stone after 4.1 s, waited there -; rode it up
      22.6 s  at the way out
 easy   2.0 s  sure     to the end 1 of 1, no ask wasted 1, dropped behind the wall 0, inside a stone 0 frames; 23 s, the longest 23; at the lift he waits: stone 2 0.4 s (0 of 1 too late for the start), A 0.5 s (0 of 1 too late for the start); B's stone level 0.8 to 0.8 s after he is up
       1.4 s  asked stone 1 (breath 2 s): it lifts him itself; it went without him
       7.3 s  asked stone 2 (breath 2 s): left the face after 0.8 s; at its stone after 1.6 s, waited there 0.4 s; rode it up
-     14.4 s  asked face A (breath 2 s): left the face after 0.5 s; at its stone after 1.5 s, waited there 0.5 s; rode it up
-     15.2 s  asked face B (breath 2 s): left the face after 0.5 s; at its stone after 4.0 s, waited there -; rode it up
+     14.4 s  asked face A (breath 2 s): left the face after 0.4 s; at its stone after 1.5 s, waited there 0.5 s; rode it up
+     15.2 s  asked face B (breath 2 s): left the face after 0.4 s; at its stone after 4.0 s, waited there -; rode it up
      23.0 s  at the way out
 easy   2.0 s  ordinary to the end 1 of 1, no ask wasted 1, dropped behind the wall 0, inside a stone 0 frames; 24 s, the longest 24; at the lift he waits: stone 2 0.3 s (0 of 1 too late for the start), A 0.5 s (0 of 1 too late for the start); B's stone level 0.9 to 0.9 s after he is up
       1.4 s  asked stone 1 (breath 2 s): it lifts him itself; it went without him
-      7.3 s  asked stone 2 (breath 2 s): left the face after 1.0 s; at its stone after 1.7 s, waited there 0.3 s; rode it up
-     14.6 s  asked face A (breath 2 s): left the face after 0.5 s; at its stone after 1.5 s, waited there 0.5 s; rode it up
-     15.4 s  asked face B (breath 2 s): left the face after 0.5 s; at its stone after 4.5 s, waited there -; rode it up
+      7.3 s  asked stone 2 (breath 2 s): left the face after 0.9 s; at its stone after 1.7 s, waited there 0.3 s; rode it up
+     14.6 s  asked face A (breath 2 s): left the face after 0.4 s; at its stone after 1.5 s, waited there 0.5 s; rode it up
+     15.4 s  asked face B (breath 2 s): left the face after 0.4 s; at its stone after 4.5 s, waited there -; rode it up
      23.5 s  at the way out
 easy   2.0 s  child    to the end 1 of 1, no ask wasted 1, dropped behind the wall 0, inside a stone 0 frames; 24 s, the longest 24; at the lift he waits: stone 2 0.0 s (0 of 1 too late for the start), A 0.4 s (0 of 1 too late for the start); B's stone level 0.9 to 0.9 s after he is up
       1.4 s  asked stone 1 (breath 2 s): it lifts him itself; it went without him
       7.5 s  asked stone 2 (breath 2 s): left the face after 1.2 s; at its stone after 2.0 s, waited there 0.0 s; rode it up
-     14.9 s  asked face A (breath 2 s): left the face after 0.5 s; at its stone after 1.6 s, waited there 0.4 s; rode it up
-     15.9 s  asked face B (breath 2 s): left the face after 0.5 s; at its stone after 4.6 s, waited there -; rode it up
+     14.9 s  asked face A (breath 2 s): left the face after 0.4 s; at its stone after 1.6 s, waited there 0.4 s; rode it up
+     15.9 s  asked face B (breath 2 s): left the face after 0.4 s; at its stone after 4.6 s, waited there -; rode it up
      24.1 s  at the way out
 easy   2.5 s  sure     to the end 1 of 1, no ask wasted 1, dropped behind the wall 0, inside a stone 0 frames; 25 s, the longest 25; at the lift he waits: stone 2 0.9 s (0 of 1 too late for the start), A 1.0 s (0 of 1 too late for the start); B's stone level 0.8 to 0.8 s after he is up
       1.4 s  asked stone 1 (breath 2.5 s): it lifts him itself; it went without him
       7.8 s  asked stone 2 (breath 2.5 s): left the face after 0.8 s; at its stone after 1.6 s, waited there 0.9 s; rode it up
-     15.4 s  asked face A (breath 2.5 s): left the face after 0.5 s; at its stone after 1.5 s, waited there 1.0 s; rode it up
-     16.2 s  asked face B (breath 2.5 s): left the face after 0.5 s; at its stone after 4.5 s, waited there -; rode it up
+     15.4 s  asked face A (breath 2.5 s): left the face after 0.4 s; at its stone after 1.5 s, waited there 1.0 s; rode it up
+     16.2 s  asked face B (breath 2.5 s): left the face after 0.4 s; at its stone after 4.5 s, waited there -; rode it up
      24.5 s  at the way out
 easy   2.5 s  ordinary to the end 1 of 1, no ask wasted 1, dropped behind the wall 0, inside a stone 0 frames; 25 s, the longest 25; at the lift he waits: stone 2 0.8 s (0 of 1 too late for the start), A 1.0 s (0 of 1 too late for the start); B's stone level 0.9 to 0.9 s after he is up
       1.4 s  asked stone 1 (breath 2.5 s): it lifts him itself; it went without him
-      7.8 s  asked stone 2 (breath 2.5 s): left the face after 1.0 s; at its stone after 1.7 s, waited there 0.8 s; rode it up
-     15.6 s  asked face A (breath 2.5 s): left the face after 0.5 s; at its stone after 1.5 s, waited there 1.0 s; rode it up
-     16.4 s  asked face B (breath 2.5 s): left the face after 0.5 s; at its stone after 5.0 s, waited there -; rode it up
+      7.8 s  asked stone 2 (breath 2.5 s): left the face after 0.9 s; at its stone after 1.7 s, waited there 0.8 s; rode it up
+     15.6 s  asked face A (breath 2.5 s): left the face after 0.4 s; at its stone after 1.5 s, waited there 1.0 s; rode it up
+     16.4 s  asked face B (breath 2.5 s): left the face after 0.4 s; at its stone after 5.0 s, waited there -; rode it up
      25.0 s  at the way out
 easy   2.5 s  child    to the end 1 of 1, no ask wasted 1, dropped behind the wall 0, inside a stone 0 frames; 26 s, the longest 26; at the lift he waits: stone 2 0.5 s (0 of 1 too late for the start), A 0.9 s (0 of 1 too late for the start); B's stone level 0.9 to 0.9 s after he is up
       1.4 s  asked stone 1 (breath 2.5 s): it lifts him itself; it went without him
       8.0 s  asked stone 2 (breath 2.5 s): left the face after 1.2 s; at its stone after 2.0 s, waited there 0.5 s; rode it up
-     15.9 s  asked face A (breath 2.5 s): left the face after 0.5 s; at its stone after 1.6 s, waited there 0.9 s; rode it up
-     16.9 s  asked face B (breath 2.5 s): left the face after 0.5 s; at its stone after 5.1 s, waited there -; rode it up
+     15.9 s  asked face A (breath 2.5 s): left the face after 0.4 s; at its stone after 1.6 s, waited there 0.9 s; rode it up
+     16.9 s  asked face B (breath 2.5 s): left the face after 0.4 s; at its stone after 5.1 s, waited there -; rode it up
      25.6 s  at the way out
 faceHand: 18 plays, 0 not to the end

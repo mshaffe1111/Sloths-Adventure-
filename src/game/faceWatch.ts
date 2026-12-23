@@ -53,7 +53,7 @@ export class FaceWatch {
       const a = this.open[i];
       if (a) {
         const stone = platforms.find((q) => q.id === l.stone), ask = platforms.find((q) => q.id === l.ask);
-        const off = !ask || p.x < ask.x - 19 || p.x > ask.x + ask.width + 19;
+        const off = !ask || p.x < ask.x || p.x > ask.x + ask.width;
         if (r.phase === 'breath') {
           if (a.stayed === null && l.ask !== l.stone && off) a.stayed = t - a.t;
           if (!a.half && a.stayed === null && r.t >= r.breath / 2 && r.t - r.breath / 2 < 0.2 && Math.abs(p.vx) < 40) a.half = true;
