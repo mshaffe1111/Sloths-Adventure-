@@ -214,7 +214,7 @@ green on dim flowers; it could stand off better. NOT judged by it: 43 of 5-4's s
 | A limb floor drawn with no backdrop behind it, in its place's light | 509c91e865ae6751cc8b5f902104e8e65a82332e | 20 of 20; red on the old code |
 | World 5: a flick beside a narrow top lands on it | 33b6c0d81b59fdd70c9d233485aa54cdf8b726cf | 4 of 4, 32 flicks on both settings; lock 102 of 102. NOT run: the whole suite, a bot's play of 5-2 |
 | waysee: can he see where he goes next | f98ac186a965548b822246d6d6d9db124aa1b3ca | 5-5 to 5-9: 0 RED; 4-9: 2 blind glides (x 27,908 and 29,629), given to DIRECT-58 |
-| floorsee --false: a bank painted behind that reads as ground | a5c8d4d2212b4a8ffc1259ac4f80b468e3f3acc5 | red on every place the lead or a stranger fell for that I could find again (false-1223/list.txt); none on 5-8's night mist |
+| floorsee --false: a bank painted behind that reads as ground | 210a6c41409a32106d2f51a292bf0a7457ea4293 | red at every place the lead or a stranger named (x 8,918 only by the gap beside it), false-1223/list.txt; none on 5-8's night mist |
 
 **floorsee did not look where play looks: four causes, all in my tool, all cured in a5c8d4d2.** Every "0 RED" from it before that commit is unproven, on every level.
 1. The place's light follows him as he walks; set down there, he was judged in the level's START light.
@@ -226,7 +226,10 @@ A piece's own frame is still not asked for (it would mean stepping the piece): a
 
 **5-4's bough at x 6,777: not changed.** Its 0.47 came from cause 2. In play's own view it stands clear of its flowers, facing either way.
 
-**--false, its limits.** RED: an edge on 0.45 of a crossing and 180 px unbroken, with moss, earth or wood under it, from 45 px over his feet to 90 under. A bank a leap higher is LOOK at most (5-6 upright
-is real by eye; 5-1's treetops score the same). A lone short hop is not counted. Its bars were set on 5-5, 5-6, 5-8 and 5-9: a new light or a new backdrop wants an eye on its stills first.
+**--false, as it stands (210a6c41409a32106d2f51a292bf0a7457ea4293), and its limits.** Each crossing that kills is seen from both ends, twice from the air, from its vine, and gliding on past a narrow
+foothold: in the air the view keeps the height of the floor he left, on a vine it rises to his hands, and a far meadow comes up level with the boughs (the lead's play; nothing seen from either end showed it).
+RED: an edge on 0.45 of the crossing with 115 px of it truly there, moss, earth or wood under it, from 75 px over his feet to 90 under. Higher, as far as a leap, it is LOOK at most (5-1's treetops score like
+a ledge). A lone short hop is not counted. Known false alarm: 5-5 upright x 7,930, the foot of the far trees. Not looked for: a block of mist with an upright side (5-5 x 5,988). Its bars were set on
+5-5, 5-6, 5-8 and 5-9: a new light or a new backdrop wants an eye on its stills first.
 
-**Learned.** A tool that makes a picture is checked against the game first, spot by spot, before anything it says is passed on. Three times today a stranger's or the lead's eye found what it had passed.
+**Learned.** A tool that makes a picture is checked against the game first, spot by spot, before anything it says is passed on. Three times today a stranger's or the lead's eye found what it had passed. And a hero who stands still is only half the game: look from the air as well.
