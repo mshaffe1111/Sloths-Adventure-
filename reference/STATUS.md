@@ -1,28 +1,28 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8. Tue 12-22, rewritten 6:44 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8. Tue 12-22, rewritten 7:30 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 The lead's branch is `claude/practical-hopper-ddpvwh` (this session can push only there). Helpers read RULES.md, the cards and the methods from
 `ccr-30301e37-pzupmq` (5c0951528). Monday in full: `reference/archive/status/2026-12-21-to-1041pm.md`. Earlier days in the same folder.
 
-## START HERE (written 6:44 PM ET, Tue 12-22)
+## START HERE (written 7:30 PM ET, Tue 12-22)
 Matt 5:39 PM: "Why did we stop .. have 10 percent left". 5:56 PM, on the live 4-9, with three stills: "4-9 is just thrown together. This is just AI alop. Dont know where to climb...
 Bridges that atltent drawn right. Even the final stage door looks bad. Unexceptionable dont ever half ass a level like this again". 5:57 PM: "going forward, I expect higher quality. So I hope when I
 play the 1.1 through 1.4, they are much better than this, or we're going to have some big issues." (read as 5-1 to 5-4). The lead had passed 4-9 and all four: the faults were in the lead's own stills.
 **NEW BAR (lead, 6:00 PM): no level goes out until the lead has judged full-size stills of the whole play, one every 3 seconds, both shapes, AND Matt has seen pictures of it.**
 1. **LIVE**: 0.10.18 (4-9) since 4:17 PM. **0.10.19 (5-1 to 5-4) MERGED by Matt 5:41 PM**, PR #96, main 88d80496dd59e30cd42f8ec00318cedcddba80fa; APK v0.10.19-64 on Releases; Publish run 51189090251 green,
-   gh-pages d331f0a3b5 = 88d8049 (CHECKED), Pages building 6:42 PM. Matt was asked several times whether to stop it and did not answer, so it went out as merged, without the cures below.
-2. **THE CURES, all cut on main 88d80496d** (nothing joined yet):
-   - 4-9: ENG-SPIREFOOT (session_01FhBbYMSTTVcW5aD5rKzJ3f, t-eng-spirefoot abf3686e4a5d975d4d12d0a09abc1a0bd8ee2862). Causes: renderSpire never drew a climb; the level's stopping walls were never drawn; the nest, fern and door were flat pictures on a round tower.
-     ACCEPTED on stills: ladder, nest, fern, ledges, last door, stone buttresses, cloud sea. OPEN: spireMoves test 2 judged with half a px of slack (sent back: judge against the ledge as drawn); whole-play stills; World 4's other gates; bots, frames, drawcheck.
-   - 5-3: ENG-W5D (session_01FhBbYN5E3qL8hAgHtpMXJk, t-eng-w5d 0a2df5565f, stills not opened yet): cakes with edges, a far table; direction ACCEPTED; plates, cuts at the cloth, bare posts were sent back.
-   - 5-4: ENG-W5E (session_01FhBbYNm2hMdC3ukXFvWg9s, t-eng-w5e 4e1f05a33b6af9d2df4e03b630714c4e0e601f6f): boughs on silk, trunks, the gold next-leaf light ACCEPTED. OPEN: mist slab under the webs, typical frame 1.23x (bar 1.2x), 5-1 to 5-3 with the new trunk and vine.
-   - 5-1, 5-2: ENG-LIGHT (session_01FhBbYNWETZhoKvYo8WhYSz, 7563e320e9a22bd4de6878cb19f63211b215306c, by hash, not the tip): sky, trunks, pits, shard REPORTED done. TOP FAULT: World 5's evening pictures are asked for only about 1000 px ahead, so on a slow line evening mist lies over the afternoon forest; cure in work.
-     Its lock and drawcheck were REFUSED to it (exact words asked for): NOT RUN, not handed to anyone else; Matt's to settle.
-   - Hitches in 5-1 and 5-2 (slow frames 5-1 1.24x upright, 1.33x sideways; 5-2 1.28x, 1.20x; bar 1.2x): ENG-STEPFOOT (session_01FhBbYNLr9hCrjvymVezNSJ, t-eng-stepfoot d62be35364). Cause PROVEN by REL-51: new ground painted 2 to 3 squares in one frame;
-     5-1 sideways has a second, milder one.
-   When all are accepted: one join on main, full set, page plays, pictures to Matt, then a PR on his word.
+   gh-pages d331f0a3b5 = 88d8049, live on the web since 6:43 PM (CHECKED). Matt was asked several times whether to stop it and did not answer, so it went out as merged, without the cures below.
+2. **THE CURES, for 0.10.20** (cut on main 88d80496d; nothing joined yet; "ACCEPTED" = the lead opened the stills):
+   - 4-9, ENG-SPIREFOOT (session_01FhBbYMSTTVcW5aD5rKzJ3f, t-eng-spirefoot 6603533b8c): LOOK ACCEPTED 7:18 PM: ladder, ledges, doors, buttresses, cloud sea, falls, and each of the six rings its own face, built into the wall, catalog art only.
+     OPEN: the last walk and finish, three whole plays, bots, lock, frames, drawcheck, REPORT with one hash.
+   - 5-4, ENG-W5E (session_01FhBbYNm2hMdC3ukXFvWg9s, t-eng-w5e 4de20b86ba): LOOK ACCEPTED 7:28 PM, the bank under the webs too. OPEN: paintcheck in full, clipcheck, suite, build, 40 places sideways (p95 1.25x on a short run). Its tree holds five of ENG-LIGHT's commits.
+     It ran the lock and drawcheck before the lead's hold reached it; results set aside unseen, NOT COUNTED, until Matt answers.
+   - 5-3, ENG-W5D (session_01FhBbYN5E3qL8hAgHtpMXJk, t-eng-w5d e002553b75): table, plates, cloths, ribbon ACCEPTED. OPEN: stills of the new cookies, jellies and cake crumb; suite.
+   - 5-1, 5-2, ENG-LIGHT (session_01FhBbYNWETZhoKvYo8WhYSz, efa83d06173283d47ad972ffaa88a77922bc8dd1, by hash, not the tip): sky, pits, late evening ACCEPTED. OPEN: the join on every trunk (ghost petal, cut orchid, hard grey edge); stills proving the sky's square corner gone; whole plays.
+   - Pace, ENG-STEPFOOT (session_01FhBbYNLr9hCrjvymVezNSJ, 11395e2b55359f670850524040b2dddb2cb87625): 5-1 0.79 to 0.85x, 5-2 0.98 to 1.04x (medians of three; one pass of 5-2 sideways 1.23x at p95), long stop gone, log read by the lead. OPEN: it sits on release B's join, so it is being recut on main, its own commits only.
+   **WAITS FOR MATT (asked 6:56 PM and since): may the lock and drawcheck run on the 5-1, 5-2 and 5-4 work?** The auto mode refused them to ENG-LIGHT. Until his own yes: NOT RUN, not handed to anyone else.
+   When all are accepted: one join on main, full set once, the lead plays it at phone size, pictures to Matt, then a PR on his word.
 3. **RELEASE B (5-5 to 5-9) RESTS**: c57b937d0c2b6cf66a1d7c5c64aa292aefb5b8fa (t-eng-w5join), all nine new levels on 0.10.19, NOT PROVEN (no lock, toys, drawcheck, page). 5-9's drawing breach cured. Waiting to join: DIRECT-55 06acf7911de03af7e3d3d66ec7e15041847ea83d;
-   ENG-LAIRDRAW 3a98c360f7 (5-8 at 0.87x and 0.86x, REPORTED); ENG-LIGHT d6fe8c234c (5-7's frame). In work, not to join: DIRECT-57 2bedc2c5df803dbea33e28ea0bb2e987de402f11 (crux at 82%), DIRECT-59 b8dcd8d79360c10ae9966c2d3fa1e566979b416d (135 to 245 s a play; the 68 s was the
+   ENG-LAIRDRAW e73124f92e969a2ac867d4e959b82315a185a767 (5-8 walked at 1.03x and 0.84x, REPORTED); ENG-LIGHT d6fe8c234c (5-7's frame). In work, not to join: DIRECT-57 2bedc2c5df803dbea33e28ea0bb2e987de402f11 (crux at 82%), DIRECT-59 b8dcd8d79360c10ae9966c2d3fa1e566979b416d (135 to 245 s a play; the 68 s was the
    test's estimate, which must learn rooms). Easy: 5-5's five flags and 5-9's ten have no heart. Boss lair 1-10 draws 561 pictures a frame, limit 400: ask live main. World 5's old pieces: no stage lays them; their code goes with their tests (to decide in B).
 4. **TESTS JUDGE OLD LEVELS** (ENG-AIRREACH): 34 test files build stages without a page and get the old 2-8, 5-1 to 5-5, 6-8, 7-4, 8-4. A test builds what players play. ENG-W5F's floorsee.mjs 294e6863d5f874c3bd66fbe6b445ba76687577f2 goes into the full set.
 The lane table below is 3:38 PM's; only the five lanes in 2 are working.
