@@ -1,5 +1,7 @@
 # ENG-W5T: World 5's small engine asks, 12-22
 
+**12-23, latest: a read story card leaves the screen, stopped at 2:54 PM: `REPORT-card-life.md`.**
+
 **12-23: Dot and her card are never over him: `REPORT-card.md`. The moonflower and the net: `REPORT-moon-net.md`. 2-8 on the page and the rooms nobody has played: `REPORT-2-8.md`.** Below is 12-22.
 
 **STATE:** STOPPED at 3:51 PM ET on the lead's word (usage). All code is pushed on `t-eng-w5t`, on top of J6 edf699622: e3fd4808b, a781f331b and 6b391a862, for J6.1.

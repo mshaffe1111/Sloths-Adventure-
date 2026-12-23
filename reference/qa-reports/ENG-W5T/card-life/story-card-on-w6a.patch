@@ -1,0 +1,403 @@
+From 8d860621e15764e1810715ea15f8f9ac4c477b89 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 19:39:09 +0000
+Subject: [PATCH] A story card he has read leaves the screen once he climbs or
+ drops 160 px, is on a vine or over a drop, or nears the door; the queue keeps
+ its place, so no line after it moves; linesSaid.ts lists every card [skip ci]
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01FhBbYNPXPHK3rPFZSTBsJV
+---
+ src/components/dot/DotGuide.tsx |  27 +++----
+ src/game/dotGuide.ts            |  27 ++++++-
+ src/game/dotGuideWatch.ts       |  10 +++
+ src/game/storyRead.test.ts      | 124 ++++++++++++++++++++++++++++++++
+ tools/inspect/linesSaid.ts      |  32 ++++++---
+ 5 files changed, 195 insertions(+), 25 deletions(-)
+ create mode 100644 src/game/storyRead.test.ts
+
+diff --git a/src/components/dot/DotGuide.tsx b/src/components/dot/DotGuide.tsx
+index c1fd7396c6..57509df35b 100644
+--- a/src/components/dot/DotGuide.tsx
++++ b/src/components/dot/DotGuide.tsx
+@@ -11,7 +11,7 @@ import { DotSay } from '../../game/dotSay.ts';
+ import { PUZZLE_STEPS, laidAhead, laidSoon } from '../../game/dotTips.ts';
+ import { dotLine, dotText, engineGuideLine, passedKeys, swapLine } from '../../game/dotLines.ts';
+ import { countedText, FADE_K, GUIDE, GuideQueue, hushAll, isUrgent, repeatHoldPx, wholeHoldPx, noteSaid, roomMaySay, readMs, storyWaits, wordCount, type GuideLine, type LessonPlace, type LineMoment, type MoveId, type Showing, type TickEnv, type TopicId } from '../../game/dotGuide.ts';
+-import { MoveWatch, StruggleWatch, inDanger, type DeathCause, type StruggleHelp } from '../../game/dotGuideWatch.ts';
++import { MoveWatch, StruggleWatch, inDanger, needsEyes, type DeathCause, type StruggleHelp } from '../../game/dotGuideWatch.ts';
+ import { SKIP_ARM_MS, SKIP_DONE, SKIP_DONE_MS, dotHelp, helpAllows, markMoveDone, markSkillSeen, markSkipOffered, markTapLearned, movesDone, offersSkip, seenSkills, skipTapCounts, skipTips, tapLearned, type DotHelp } from '../../game/dotGuideHelp.ts';
+ import { recorder } from '../../game/playRecorder.ts';
+ import { cardTrail } from '../../game/dotCardHit.ts';
+@@ -1207,14 +1207,15 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
+       }
+       run.wasInRoom = inRoom;
+       // (a reveal begins with a story aside up: it steps out of the way, and comes back after)
++      // (one he has read and left, Showing.away, does not)
+       if (v.reveal && !run.wasReveal && run.queue.cur?.line.kind === 'story') {
+-        const l = run.queue.cur.line;
++        const { line: l, away } = run.queue.cur;
+         run.queue.clear((q) => q.key === l.key, run.clock, true);
+-        run.queue.push(l, run.clock);
++        if (!away) run.queue.push(l, run.clock);
+       }
+       run.wasReveal = v.reveal;
+       run.engineNow = latest.current.engine;
+-      run.lastEnv = { danger, hold: cardUp, roomDoor: run.view.roomDoor, room: run.view.room, moveCount: run.countMove, swinging: run.view.swinging, gone: run.gone, stale: run.stale, late: run.late, nearGoal: run.nearGoal, behind: run.behind, away: run.away, voiceless: run.voiceless, offView: run.offView, hush: v.reveal ? run.hushReveal : inRoom ? run.hushRoom : undefined, px: run.view.px,
++      run.lastEnv = { danger, hold: cardUp, roomDoor: run.view.roomDoor, room: run.view.room, moveCount: run.countMove, swinging: run.view.swinging, gone: run.gone, stale: run.stale, late: run.late, nearGoal: run.nearGoal, behind: run.behind, away: run.away, voiceless: run.voiceless, offView: run.offView, hush: v.reveal ? run.hushReveal : inRoom ? run.hushRoom : undefined, px: run.view.px, py: run.view.py, eyes: needsEyes(run.view),
+         // (ENG-DOTQ: a kit line about a thing a line the level lays names just ahead waits behind it, dotTips laidAhead)
+         laidAhead: (l) => !!l.mech && laidAhead(l.mech, v.hints, v.px, v.travel === 'right' ? 1 : v.travel === 'left' ? -1 : 0),
+         // (and a repeat does not start with the level's own line due within her flight and the blink floor's walk ahead, the lead 12:52 and
+@@ -1239,6 +1240,13 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
+         const id = lessonOfLine(l);
+         if (id && !lessonsSeen().has(id)) latest.current.engine()?.lessonUntaught(id);
+       }
++      const takeDown = (gone: Showing) => {
++        run.show = null;
++        run.endedAt = run.clock;
++        // (its bubble fades out over 0.3 s, a move tip's too, rather than vanishing: DOT-17; a new line replaces it at once)
++        run.fadeUntil = now + BUBBLE_FADE_MS;
++        window.setTimeout(() => setShow((s) => (s && s.n === gone.n ? null : s)), BUBBLE_FADE_MS);
++      };
+       for (const ev of run.queue.drain()) {
+         if (ev.type === 'start') {
+           noteSaid(ev.show.line);
+@@ -1260,16 +1268,11 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
+           }
+           // what follows it: the next step of a lesson once this one is done, a second half once read
+           if (l.next && (ev.why === 'done' || read)) run.say(l.next);
+-          if (run.show === ev.show) {
+-            run.show = null;
+-            run.endedAt = run.clock;
+-            // (its bubble fades out over 0.3 s, a move tip's too, rather than vanishing: DOT-17; a new line replaces it at once)
+-            const n = ev.show.n;
+-            run.fadeUntil = now + BUBBLE_FADE_MS;
+-            window.setTimeout(() => setShow((s) => (s && s.n === n ? null : s)), BUBBLE_FADE_MS);
+-          }
++          if (run.show === ev.show) takeDown(ev.show);
+         }
+       }
++      // (a story card read and left: off the screen, its place in the queue kept, Showing.away)
++      if (run.show?.away) takeDown(run.show);
+       const cur = run.show;
+       // a story line counts as heard (and is not said again on a replay) once it has been up 1.5 s
+       if (cur && cur.line.source === 'story' && !run.storyMarked && run.clock - cur.startedAt >= 1500) {
+diff --git a/src/game/dotGuide.ts b/src/game/dotGuide.ts
+index 6d04e15b5f..cb8419c975 100644
+--- a/src/game/dotGuide.ts
++++ b/src/game/dotGuide.ts
+@@ -321,6 +321,11 @@ export interface Showing {
+   landedAt?: number;
+   /** ENG-CARDLIFE: his x when it landed (onScreen; the last tick's env.px): a card read in full leaves once he has moved LATE.px past it */
+   landedX?: number;
++  /** (ENG-W5T) his y when it landed */
++  landedY?: number;
++  /** (ENG-W5T; storyOver) a story card he has read and moved on from: OFF THE SCREEN (DotGuide.tsx takes it down), while the queue goes on as if it were up,
++   *  so every line after it comes when it always did. (Ended outright, the next lines moved up into it: 1-4's flag tip was lost, 3-9's cut at 2.8 s) */
++  away?: true;
+   /** the tap's lesson rides on this card (TAP_HINT): its words are read too */
+   hint?: string;
+   /** its reading time already had before a thing's first lesson cut it (Waiting.had) */
+@@ -372,6 +377,10 @@ export interface TickEnv {
+   hush?(l: GuideLine): boolean;
+   /** his world x now: a laid line or an aside more than LATE.px from where it was queued is past its moment (ENG-QUEUE ruling 2) */
+   px?: number;
++  /** his feet's world y now */
++  py?: number;
++  /** what he does now needs his eyes: he is on a vine or a rope, or over a drop (dotGuideWatch.ts needsEyes) */
++  eyes?: boolean;
+   /** ENG-DOTQ (the lead's ruling 12-19 12:19 PM): a line the level lays naming this line's thing stands just ahead of him (dotTips.ts
+    *  laidAhead): this general line does not start; it waits behind the level's line, and once that has shown the thing is taught */
+   laidAhead?(l: GuideLine): boolean;
+@@ -449,6 +458,13 @@ const firstTime = (l: GuideLine): boolean => l.source === 'lesson' || l.source =
+ const rank = (l: GuideLine): number => (l.laid ? PRIORITY.teach + 0.25 : PRIORITY[l.kind] + (l.stageTeach ? 0.5 : 0));
+ /** ENG-CARDLIFE: he has moved on from the card up: more than LATE.px (the line's moment) from his x where it landed */
+ const movedOn = (s: Showing, env: TickEnv): boolean => s.landedX !== undefined && env.px !== undefined && Math.abs(env.px - s.landedX) > LATE.px;
++/** (ENG-W5T; the lead, 12-23) a story card he has read leaves the screen once he is this far up or down from where it landed (px, about two of him): a climb is
++ *  not sideways, and 6-8's last line, read in 7 s, stood 14 s over the last climb and beside the door */
++export const STORY_UP = 160;
++/** a story line asks nothing of him: read, it is over once he has climbed or dropped STORY_UP, is at something that needs his eyes, or near the door. A tip
++ *  he has not followed stays for all of these */
++const storyOver = (s: Showing, env: TickEnv): boolean =>
++  s.line.kind === 'story' && ((s.landedY !== undefined && env.py !== undefined && Math.abs(env.py - s.landedY) > STORY_UP) || !!env.eyes || !!env.nearGoal?.());
+ /** how far his x is from the thing a lesson is about (px) */
+ const placeOff = (at: LessonPlace, px: number): number => Math.max(0, at.x0 - px, px - at.x1);
+ const heldBack = (l: GuideLine, env?: TickEnv): boolean => (!!env?.swinging && l.topic === 'gap' && l.move === 'jump') || (!!env?.laidAhead && general(l) && env.laidAhead(l));
+@@ -545,7 +561,7 @@ export class GuideQueue {
+    */
+   tap(now: number): boolean {
+     const c = this.cur;
+-    if (!c || now - c.startedAt < TAP_MIN_MS) return false;
++    if (!c || c.away || now - c.startedAt < TAP_MIN_MS) return false;
+     this.events.push({ type: 'end', show: c, why: 'tapped' });
+     this.cur = null;
+     this.clearCur = false;
+@@ -847,7 +863,8 @@ export class GuideQueue {
+       //  Job 7a: 3-9's "Slide your thumb down to climb down." came back 1,373 px past the vine: he left the bough on the cub's walk,
+       //  never climbing down, so its lesson never went stale)
+       const back = cur.line.pastX === undefined && at !== undefined && Number.isFinite(at) ? { ...cur.line, pastX: at } : cur.line;
+-      this.waiting.push({ line: back, until: now + Math.max(this.readDone ? GUIDE.backReadMs : GUIDE.backMs, waitFor(cur.line)), seq: -++this.seq, base: cur.line.move ? cur.base : undefined, again: true });
++      // (one he has read and left, Showing.away, does not)
++      if (!cur.away) this.waiting.push({ line: back, until: now + Math.max(this.readDone ? GUIDE.backReadMs : GUIDE.backMs, waitFor(cur.line)), seq: -++this.seq, base: cur.line.move ? cur.base : undefined, again: true });
+       this.cur = null;
+     }
+     this.begin(line, now, 0);
+@@ -1184,7 +1201,10 @@ export class GuideQueue {
+         const b = this.best(now, env);
+         if (b?.line.thing && b.line.kind === 'teach') why = 'yield';
+       }
+-      if (!why) return cur;
++      if (!why) {
++        if (!cur.away && this.fadeK > 1 && age >= Math.max(GUIDE.minShowMs, readMs(cur.hint ? `${l.text} ${cur.hint}` : l.text)) && storyOver(cur, env)) cur.away = true;
++        return cur;
++      }
+       this.events.push({ type: 'end', show: cur, why });
+       this.cur = null;
+       this.clearCur = false;
+@@ -1279,6 +1299,7 @@ export class GuideQueue {
+     c.onScreen = true;
+     c.landedAt = now;
+     if (this.lastEnv?.px !== undefined) c.landedX = this.lastEnv.px;
++    if (this.lastEnv?.py !== undefined) c.landedY = this.lastEnv.py;
+     // (on the phone, R-165.175: from the moment it is on screen, however long her flight; 1-2 measured 3.7 s on screen of a 5 s line)
+     if (now > c.startedAt) c.startedAt = this.readDone ? now : Math.min(now, c.startedAt + 1500);
+   }
+diff --git a/src/game/dotGuideWatch.ts b/src/game/dotGuideWatch.ts
+index bfe8181917..a7a1e21d1a 100644
+--- a/src/game/dotGuideWatch.ts
++++ b/src/game/dotGuideWatch.ts
+@@ -256,3 +256,13 @@ export class StruggleWatch {
+     return { kind: 'stuck', key: `struggle:stuck:${Math.round(this.clock / 1000)}`, text: STRUGGLE_LINES.stuck };
+   }
+ }
++
++/** how far under his feet a floor still is one he hops on (px): more than a jump's own rise */
++const FLOOR_UNDER = 260;
++/** What he does now needs his eyes (TickEnv.eyes): he is on a vine or a rope, or in the air with no floor under him. A hop on a floor does not */
++export function needsEyes(v: GuideView): boolean {
++  if (v.flight) return false;
++  if (v.climbing || v.swinging || v.hanging) return true;
++  if (v.grounded) return false;
++  return !v.platforms.some((p) => !p.broken && v.px >= p.x && v.px <= p.x + p.width && p.y >= v.py - 4 && p.y <= v.py + FLOOR_UNDER);
++}
+diff --git a/src/game/storyRead.test.ts b/src/game/storyRead.test.ts
+new file mode 100644
+index 0000000000..b3a5f2e68b
+--- /dev/null
++++ b/src/game/storyRead.test.ts
+@@ -0,0 +1,124 @@
++/**
++ * A STORY CARD GOES ONCE IT IS READ AND HE HAS MOVED ON (ENG-W5T; the lead, 12-23: a card nobody taps lay over 6-8's climbs). cardLife.test.ts
++ * holds the sideways half (LATE.px from where it landed). A climb is not sideways: 6-8's "He saves Dot's spot...", 7 s to read, stood 14 s.
++ * A line that asks nothing of him (kind 'story'), its whole reading time had, is taken off the screen (Showing.away) at the first of: STORY_UP px up or down from where it landed;
++ * his eyes needed now (TickEnv.eyes: on a vine or a rope, over a drop); the door near (TickEnv.nearGoal). Standing still it keeps its 3x.
++ * A tip never goes for any of these. The queue keeps the card's place as long as it would have stood, so no line after it comes at another moment: ended
++ * outright, the lines behind moved up, and 1-4's flag tip was lost in 2 of 8 plays, 3-9's cut at 2.8 s. The queue is driven as the page drives it: Dot lands 0.6 s after a card starts, a tick every 33 ms.
++ */
++import { test } from 'node:test';
++import assert from 'node:assert/strict';
++import { FADE_K, GUIDE, GuideQueue, readMs, STORY_UP, TAP_MIN_MS, TIPS_GAP_MS, type GuideLine, type TickEnv } from './dotGuide.ts';
++import { engineGuideLine } from './dotLines.ts';
++
++const LAID = engineGuideLine("He saves Dot's spot. Flicker takes it. Roomy, for a firefly.", '6-8', { who: 'Dot', laid: true })!;
++const ASIDE: GuideLine = { key: 'story:L', text: 'From up here the water is a mirror. It looks back, mostly.', kind: 'story', who: 'Dot', source: 'story', waitMs: 60000 };
++const TIPS: GuideLine[] = [
++  engineGuideLine('Jump at the edge for the high road!', '4-7', { teach: true, ms: 3600 })!,
++  { key: 'engine:toy.info', text: 'A flag! Fall, and you start again here.', kind: 'info', who: 'Dot', source: 'engine' },
++  { key: 'lesson:toy', text: 'Slide down beside the fern to search it.', kind: 'teach', who: 'Dot', source: 'lesson' },
++  { key: 'engine:toy.must', text: "Sealed: find all three bells first. I'll wait!", kind: 'must', who: 'Dot', source: 'engine' },
++];
++const read = (l: GuideLine) => readMs(l.text) / 1000;
++
++/** how long `l` is up on the screen (s) and why it went; `at` gives the surroundings `t` s after it landed */
++function life(l: GuideLine, at: (t: number) => Partial<TickEnv>): { up: number; why: string } {
++  const q = new GuideQueue(true, TIPS_GAP_MS);
++  q.fadeK = FADE_K; q.readDone = true; q.seesScreen = true;
++  let landed = -1;
++  for (let ms = 3000; ms < 90000; ms += 33) {
++    if (ms === 3000) q.push(l, ms);
++    const cur = q.tick(ms, { danger: false, moveCount: () => 0, px: 500, py: 900, ...at(landed < 0 ? 0 : (ms - landed) / 1000) });
++    if (cur && landed < 0 && ms - cur.startedAt >= GUIDE.flyMs) { landed = ms; q.onScreen(ms); }
++    if (cur?.away) return { up: (ms - landed) / 1000, why: 'read' };
++    for (const e of q.drain()) if (e.type === 'end') return { up: (ms - landed) / 1000, why: e.why };
++  }
++  return { up: Infinity, why: 'never' };
++}
++const MOVES: Array<[string, (t: number) => Partial<TickEnv>]> = [
++  ['a climb', (t) => ({ py: 900 - 60 * t })],
++  ['a way down', (t) => ({ py: 900 + 60 * t })],
++  ['a vine, a rope, a leap', (t) => ({ eyes: t > 3 })],
++  ['the door', (t) => ({ nearGoal: () => t > 3 })],
++];
++
++test('the lines are what they are called: a laid story line, an aside, four tips', () => {
++  assert.deepEqual([LAID.kind, !!LAID.laid, ASIDE.kind], ['story', true, 'story']);
++  assert.ok(TIPS.every((l) => l.kind !== 'story'));
++});
++
++for (const [name, at] of MOVES) {
++  test(`${name}: a story card goes at its reading time, never before it`, () => {
++    for (const l of [LAID, ASIDE]) {
++      const r = life(l, at);
++      assert.equal(r.why, 'read');
++      assert.ok(r.up >= read(l) && r.up <= read(l) + 0.1, `${l.key}: up ${r.up} s, read ${read(l)} s`);
++    }
++  });
++  test(`${name}: a tip he has not followed stays as long as it does standing still`, () => {
++    for (const l of TIPS) assert.equal(life(l, at).up, life(l, () => ({})).up, l.key);
++  });
++}
++
++test('standing still, or a hop, or a step or two up: a slow reader keeps the card its 3x', () => {
++  for (const l of [LAID, ASIDE]) for (const at of [() => ({}), (t: number) => ({ py: 900 - 100 * Math.abs(Math.sin(t)) }), () => ({ py: 900 - STORY_UP + 5 })]) {
++    assert.ok(Math.abs(life(l, at).up - read(l) * FADE_K) <= 0.1, `${l.key}: up ${life(l, at).up} s`);
++  }
++});
++
++test('what counts is where it landed: read on the way up, it goes when he is STORY_UP on', () => {
++  const r = life(LAID, (t) => ({ py: 900 - (STORY_UP / 12) * t }));
++  assert.ok(r.up >= 11.9 && r.up <= 12.2, `up ${r.up} s`);
++});
++
++test('what needs his eyes: a vine, a rope, a leap over a drop; not standing, not a hop on a floor, nor over a step a jump down', async () => {
++  const { needsEyes } = await import('./dotGuideWatch.ts'), { emptyGuideView } = await import('./dotGuideView.ts');
++  const floor = { x: 0, y: 900, width: 400, height: 40, type: 'solid' }, low = { x: 700, y: 1400, width: 300, height: 40, type: 'solid' };
++  const at = (o: object) => needsEyes({ ...emptyGuideView(), px: 200, py: 900, grounded: false, platforms: [floor, low], ...o });
++  assert.deepEqual([{ climbing: true }, { swinging: true }, { hanging: true }, { px: 550, py: 800 }, { px: 800, py: 850 }].map(at), [true, true, true, true, true]);
++  assert.deepEqual([{ grounded: true }, { py: 720 }, { px: 800, py: 1200 }, { flight: true, px: 550 }].map(at), [false, false, false, false]);
++  assert.equal(at({ py: 800, platforms: [{ ...floor, broken: true }] }), true, 'a floor that has fallen away is none');
++});
++
++/** the cards of a small level, line by line as the queue starts them; `at` as in life(), from the first card's landing */
++function starts(lines: Array<[number, GuideLine]>, at: (t: number) => Partial<TickEnv>): { log: string[]; away: number } {
++  const q = new GuideQueue(true, TIPS_GAP_MS), log: string[] = [], left = [...lines];
++  q.fadeK = FADE_K; q.readDone = true; q.seesScreen = true; q.tapHint = true;
++  let landed = -1, away = 0;
++  for (let ms = 3000; ms < 150000; ms += 33) {
++    const t = landed < 0 ? 0 : (ms - landed) / 1000;
++    while (left.length && (ms - 3000) / 1000 >= left[0][0]) q.push(left.shift()![1], ms);
++    const cur = q.tick(ms, { danger: false, moveCount: () => 0, px: 500, py: 900, ...at(t) });
++    if (cur && !cur.onScreen && ms - cur.startedAt >= GUIDE.flyMs) { q.onScreen(ms); if (landed < 0) landed = ms; }
++    if (cur?.away) away++;
++    for (const e of q.drain()) log.push(`${((ms - 3000) / 1000).toFixed(2)} ${e.type} ${e.show.line.key} ${e.show.hint ? 'tap' : ''}`);
++  }
++  return { log, away };
++}
++test('no line after it moves: the same cards start and end at the same moments, whether it left the screen or stood', () => {
++  const flag = { ...TIPS[1] }, fern = { ...TIPS[2] };
++  for (const [name, at] of MOVES) for (const late of [2, 9, 14, 20, 25, 40]) for (const next of [flag, fern, LAID]) {
++    const L: Array<[number, GuideLine]> = [[0, ASIDE], [late, next], [late + 6, { ...TIPS[0] }]];
++    const a = starts(L, at), b = starts(L, () => ({}));
++    assert.ok(b.away === 0, 'standing still it stays');
++    assert.deepEqual(a.log, b.log, `${name}, ${next.key} at ${late} s`);
++  }
++  assert.ok(starts([[0, ASIDE]], MOVES[0][1]).away > 100, '(and it had left the screen)');
++});
++
++for (const by of ['a warning', 'a calmed one\'s word']) test(`off the screen it takes no tap, and cut short by ${by} it does not come back`, () => {
++  const q = new GuideQueue(true, TIPS_GAP_MS);
++  q.fadeK = FADE_K; q.readDone = true; q.seesScreen = true;
++  const up = { danger: false, moveCount: () => 0, px: 500, py: 900 }, r = read(ASIDE) * 1000;
++  let ms = 3000;
++  q.push(ASIDE, ms); q.tick(ms, up); q.onScreen(ms);
++  for (; ms < 3000 + r + 200; ms += 33) q.tick(ms, { ...up, py: ms > 5000 ? 600 : 900 });
++  assert.equal(q.cur?.away, true);
++  assert.equal(q.tap(ms + TAP_MIN_MS), false);
++  if (by === 'a warning') q.push({ key: 'w', text: 'Look out!', kind: 'danger', who: 'Dot', source: 'engine' }, ms);
++  else q.closeAbout('bat', { key: 'w', text: "He's all right now.", kind: 'story', who: 'Dot', source: 'story', laid: true, about: ['bat'] }, ms, 500);
++  const said: string[] = [];
++  for (const end = ms + 120000; ms < end; ms += 33) { const c = q.tick(ms, up); if (c && !c.onScreen) q.onScreen(ms); for (const e of q.drain()) if (e.type === 'start') said.push(e.show.line.key); }
++  assert.equal(said.filter((k) => k === ASIDE.key).length, 1, said.join());
++  assert.ok(said.includes('w'));
++});
+diff --git a/tools/inspect/linesSaid.ts b/tools/inspect/linesSaid.ts
+index b2c81a2f81..5fdf3d5280 100644
+--- a/tools/inspect/linesSaid.ts
++++ b/tools/inspect/linesSaid.ts
+@@ -14,9 +14,9 @@ import { FADE_K, GuideQueue, isUrgent, readMs, repeatHoldPx, wholeHoldPx, type G
+ import { engineGuideLine } from '../../src/game/dotLines.ts';
+ import { goalNear, goalTooNear, lessonDotLine, lessonOfLine, lessonSaidBy, lessonStale, lessonsSeen, type LessonId } from '../../src/game/lessons.ts';
+ import { DotSay } from '../../src/game/dotSay.ts';
+-import { dotHelp, movesDone, seenSkills } from '../../src/game/dotGuideHelp.ts';
++import { dotHelp, movesDone, seenSkills, tapLearned } from '../../src/game/dotGuideHelp.ts';
+ import { emptyGuideView, offScreen, viewNow } from '../../src/game/dotGuideView.ts';
+-import { inDanger, MoveWatch } from '../../src/game/dotGuideWatch.ts';
++import { inDanger, MoveWatch, needsEyes } from '../../src/game/dotGuideWatch.ts';
+ import { findTarget } from '../../src/game/dotGuidePerch.ts';
+ import { laidAhead, laidSoon } from '../../src/game/dotTips.ts';
+ import { thingBehind } from '../../src/game/dotBehind.ts';
+@@ -33,7 +33,10 @@ const FLIGHT_MS = 700;
+ 
+ export interface SaidRow { text: string; at: string; /** s the engine said it (null: never), it came up, it went */ sent: number | null; up: number | null; off: number | null; /** why it was never up */ why: string; x?: number;
+   /** how long the player had it to read (s): Dot landed and the card painted, every showing together; and how long its words take (dotGuide.ts readMs) */ seen: number; takes: number }
+-export interface SaidRun { id: string; bot: string; setting: string; shape: string; save: string; seed: number; end: string; rows: SaidRow[]; ways: SaidRow[] }
++/** a card as it was up: when (s), how long to read (s; its words take `takes`), why it went, whether it carried the tap's words, and how long it stood read
++ *  over a climb, a leap or the door (`over`, s) */
++export interface SaidCard { key: string; kind: string; text: string; up: number; seen: number; takes: number; why: string; tap: boolean; over: number }
++export interface SaidRun { id: string; bot: string; setting: string; shape: string; save: string; seed: number; end: string; rows: SaidRow[]; ways: SaidRow[]; /** every card that was up, tips too, in order */ cards: SaidCard[] }
+ 
+ /** the lessons a save that has been through Worlds 1 to 4 has had (tools of DIRECT-56, pagebot56.mjs SAVE=played) */
+ const PLAYED = ['foe', 'nostomp', 'eagle', 'tough', 'gap', 'climb', 'climbdown', 'swing', 'rope', 'bounce', 'crumble', 'moving', 'water', 'fruit', 'heart', 'cage', 'idol', 'power', 'checkpoint', 'shrine'];
+@@ -43,6 +46,7 @@ type Eng = any; // eslint-disable-line @typescript-eslint/no-explicit-any
+ 
+ export function linesSaid(id: string, bot: keyof typeof CAST_BOTS, setting: 'normal' | 'easy', o: { upright?: boolean; played?: boolean; seed?: number; cap?: number } = {}): SaidRun {
+   const [world, mini] = id.split('-').map(Number), seed = o.seed ?? 1;
++  let cards: Array<SaidCard & { n: number }> = [];
+   const rows = new Map<string, SaidRow>(), ways = new Map<string, SaidRow>(), byKey = new Map<string, SaidRow>();
+   let q!: GuideQueue, dot!: DotSay, eng: Eng = null, clock = 0, ratio = 0, t = 0;
+   const v = emptyGuideView(), moves = new MoveWatch(), shownWay = new Set<WayFlag>();
+@@ -57,9 +61,9 @@ export function linesSaid(id: string, bot: keyof typeof CAST_BOTS, setting: 'nor
+   const G = GameEngine.prototype as unknown as { update(dt: number): void }, U = G.update;
+   const hook = (e: Eng) => {
+     // (an engine the bot only looks at comes before the one it plays: the last one counts)
+-    eng = e; rows.clear(); ways.clear(); byKey.clear(); watch.clear(); shownWay.clear(); clock = 0; t = 0; ratio = 0;
++    eng = e; cards = []; rows.clear(); ways.clear(); byKey.clear(); watch.clear(); shownWay.clear(); clock = 0; t = 0; ratio = 0;
+     q = new GuideQueue(true);
+-    q.fadeK = FADE_K; q.readDone = true; q.seesScreen = true;
++    q.fadeK = FADE_K; q.readDone = true; q.seesScreen = true; q.tapHint = !tapLearned();
+     dot = new DotSay(q, dotHelp(), seenSkills(), movesDone(), true);
+     for (const h of e.proto.hints as Array<Record<string, any>>) if (!rows.has(h.text)) rows.set(h.text, { text: h.text, at: `x ${Math.round(h.x)}${h.on ? ` on ${h.on}` : ''}${h.thing ? ` thing ${h.thing}` : ''}`, sent: null, up: null, off: null, seen: 0, takes: 0, why: 'the engine never said it' }); // eslint-disable-line @typescript-eslint/no-explicit-any
+   };
+@@ -111,7 +115,7 @@ export function linesSaid(id: string, bot: keyof typeof CAST_BOTS, setting: 'nor
+   } finally {
+     G.update = U;
+   }
+-  return { id, bot, setting, shape: o.upright ? 'upright' : 'sideways', save: o.played ? 'played' : 'new', seed, end, rows: [...rows.values()], ways: [...ways.values()] };
++  return { id, bot, setting, shape: o.upright ? 'upright' : 'sideways', save: o.played ? 'played' : 'new', seed, end, rows: [...rows.values()], ways: [...ways.values()], cards: cards.map(({ n: _, ...c }) => c) };
+ 
+   /** one frame of the page's guide, after the engine's */
+   function frame(sim: object) {
+@@ -132,18 +136,26 @@ export function linesSaid(id: string, bot: keyof typeof CAST_BOTS, setting: 'nor
+           say({ key: `story:${due.flag}`, text: due.line.text, kind: 'story', who: due.line.who, source: 'story', ...wayCard(due.flag) } as GuideLine, row);
+         }
+       }
+-      if (v.reveal && !wasReveal && q.cur?.line.kind === 'story') { const l = q.cur.line; q.clear((k) => k.key === l.key, clock, true); q.push(l, clock); }
++      if (v.reveal && !wasReveal && q.cur?.line.kind === 'story') { const { line: l, away } = q.cur; q.clear((k) => k.key === l.key, clock, true); if (!away) q.push(l, clock); }
+       wasReveal = v.reveal;
+-      q.tick(clock, { ...env, danger: !v.flight && (inDanger(v) || v.boss || v.chase || airMs > 300), hold: t < 1.5, swinging: v.swinging, px: v.px, hush: v.reveal ? (l: GuideLine) => !isUrgent(l) : undefined,
++      q.tick(clock, { ...env, danger: !v.flight && (inDanger(v) || v.boss || v.chase || airMs > 300), hold: t < 1.5, swinging: v.swinging, px: v.px, py: v.py, eyes: needsEyes(v), hush: v.reveal ? (l: GuideLine) => !isUrgent(l) : undefined,
+         laidAhead: (l: GuideLine) => !!l.mech && laidAhead(l.mech, v.hints, v.px, dirOf()), laidSoon: () => laidSoon(v.hints, v.px, dirOf(), repeatHoldPx(v.vx)), laidWhole: () => laidSoon(v.hints, v.px, dirOf(), wholeHoldPx(v.vx)) } as TickEnv);
+       // (she lands beside the thing about a second after her line starts, and the card is up from then: DotGuide.tsx, GuideQueue.onScreen)
+       if (q.cur && !q.cur.onScreen && clock - q.cur.startedAt >= FLIGHT_MS) q.onScreen(clock);
+-      const upNow = q.cur?.onScreen ? byKey.get(q.cur.line.key) : undefined;
++      const upNow = q.cur?.onScreen && !q.cur.away ? byKey.get(q.cur.line.key) : undefined;
+       if (upNow) { upNow.seen += 1 / 30; upNow.takes = readMs(q.cur!.line.text) / 1000; }
++      if (q.cur?.onScreen && !q.cur.away) {
++        const s = q.cur, takes = readMs(s.line.text) / 1000;
++        let c = cards[cards.length - 1];
++        if (c?.n !== s.n) cards.push((c = { n: s.n, key: s.line.key, kind: s.line.kind, text: s.line.text, up: t, seen: 0, takes, why: 'up at the end', tap: !!s.hint, over: 0 }));
++        c.seen += 1 / 30;
++        if (c.seen > takes + 0.1 && (needsEyes(v) || goalNear(v))) c.over += 1 / 30;
++      }
+       dot.keep(clock);
+       for (const l of q.takeDropped()) { if (l.place?.key) eng.tipUntaught(l.place.key); const k = lessonOfLine(l); if (k && !lessonsSeen().has(k)) eng.lessonUntaught(k); }
+       for (const ev of q.drain()) {
+-        const row = byKey.get(ev.show.line.key);
++        const row = byKey.get(ev.show.line.key), gone = ev.type === 'end' ? cards.find((k) => k.n === ev.show.n) : undefined;
++        if (gone && ev.type === 'end') gone.why = ev.why;
+         if (ev.type === 'start') { if (row && row.up === null) { row.up = t; row.why = ''; } }
+         else { if (row && row.off === null) row.off = t; const l = ev.show.line; if (l.next && (ev.why === 'done' || ev.why === 'read' || ev.why === 'tapped')) say(l.next); }
+       }
+-- 
+2.43.0
+
