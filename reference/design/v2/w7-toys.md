@@ -34,6 +34,10 @@ So Pokey always fetches his friend after him. Neither gets to the top alone.
 
 **Aim:** a sure hand 45 to 55 s, a child under 2 minutes. The most that a mistake costs is one storey, about 8 s.
 
+**The window shuts** a breath after both have changed sides, and stone C's spot is on its shutter (ENG-W6MUD's cure: spot and window were in the same place). Pokey is always inside then, he always outside.
+**To be seen before anybody moves:** outside warm sunset, inside dark, on every storey. And when he is asked, his eyes go to the wall at once, his feet a breath later.
+**First flown** (ENG-W6MUD, c16539393, one hand by script): foot to top in 38 s, no hop missed, still without wind and dark.
+
 ## Words
 At the foot, the only line, 5 s, while he may already walk: **"You take that side. I'll race you."** After it nobody speaks.
 On the page, before the start: **"Knock on the worn spot. Step on a face. He is always one breath late."** Afterwards: **"You're both up."** and the time.
