@@ -1,6 +1,6 @@
 /**
  * THE HEAD'S PAGE, PLAYED ON THE BUILT PAGE by real touch events in real time (ENG-W7HEAD), two fingers, both ways up:
- *   node tools/testlink/headplay.mjs <out dir> [--picks Normal,Easy] [--only upright] [--shots]
+ *   node tools/testlink/headplay.mjs <out dir> [--picks Normal,Easy] [--only upright] [--shots] [--roll 190] [--hop]
  * (A touch end names the finger that is lifted: listed the other way round, it lifts the one still held.)
  * He leans for the next floor as he lands on this one, and hops the bars. Exit 1 if he does not get down.
  */
@@ -22,6 +22,9 @@ for (const [name, width, height] of [['upright', 390, 844], ['sideways', 844, 39
     return { on: k.on, k: b.k, asleep: b.asleep, air: b.air, look: b.look, way: f.way, next: n.way, hop: !!f.bar && !b.air && b.dir === f.way && Math.abs(b.vx) > 60 && f.bar - along > 0 && f.bar - along < Math.abs(b.vx) * 0.34, ended: b.ended, n: k.log.length, last: k.log.at(-1)?.what, vx: b.vx, feet: Math.round(b.top - e.player.y), done: !!document.querySelector('.ft-again') }; });
   for (const pick of arg('picks', 'Normal').split(',')) {
     await page.tap('.ft-chip'); await wait(150); if (pick === arg('picks', 'Normal').split(',')[0]) await shot('page-switch'); await page.locator('.ft-pick').getByText(pick, { exact: true }).tap(); await wait(400);
+    if (arg('roll', '')) { await page.tap('.ft-chip'); await wait(150); await page.locator('.ft-pick').getByText(arg('roll', ''), { exact: true }).tap(); await wait(400); }
+    // (--hop: a running hop off the ledge, his thumb held)
+    if (process.argv.includes('--hop')) { await down(1, ...L); await move(1, L[0] + 24, L[1]); await move(1, L[0] + 52, L[1]); await wait(60); await down(2, ...R); for (const k of [30, 70, 110]) await move(2, R[0], R[1] - k); await wait(300); await up(2); await wait(700); await up(1); await shot(`hop-${pick}`); }
     let way = 0, other = false, q, seen = 0; const t0 = Date.now();
     while (Date.now() - t0 < 80000) {
       q = await S(); if (q.done) break;

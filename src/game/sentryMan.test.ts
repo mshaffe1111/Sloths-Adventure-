@@ -35,6 +35,7 @@ test('A KNOCK, A BREATH LATER: the clean one opens his eyes, lifts his moss and 
     let up = 0; q.go(1.8, {}, () => { up = Math.max(up, q.man(FIRST).moss); }); assert.ok(up > 0.95 && q.did('moss', FIRST) === 1 && q.did('thanked', FIRST) === 1, `${s}: the moss went ${up} of the way up`); assert.ok(q.had('sentry:awake:first') && q.had('sentry:thanked:first'));
     // (gone by the time he answers: he lifts it all the same, and nobody is thanked)
     const z = play(); z.knock(FIRST); z.put(HALL.first - 400); z.go(4); assert.ok(z.did('moss', FIRST) === 1 && z.did('thanked') === 0 && !z.had('sentry:thanked:first'), `${s}: nobody there`);
+    q.put(HALL.third + 200); assert.equal(q.man(THIRD).face, 1); q.knock(THIRD); q.go(BREATH_START[s] + 0.3); assert.equal(q.man(THIRD).face, -1, 'he looked the other way, and turns to him');
     assert.equal(q.r.p.hp, hp);
   });
 });
@@ -56,6 +57,8 @@ test('A knock is for the nearest he faces: not for one behind him, nor one over 
   onToy('normal', () => {
     const at = (x: number, face: 1 | -1) => { const q = play(); q.put(x, face); q.r.frame({ punch: true }); q.go(0.2); return q.piece.log.filter((e) => e.what === 'heard').map((e) => e.who); };
 assert.deepEqual([at(HALL.dusty + 45, -1), at(HALL.dusty + 65, 1), at(HALL.dusty + 35, 1), at(HALL.first - 90, -1), at(HALL.second - 80, 1)], [[DUSTY], [FIRST], [], [DUSTY], []]);
+    // (two before him: the nearer, whichever was laid first)
+    for (const xs of [[100, 160], [160, 100]]) assert.equal(xs[new Sentries(xs.map((x) => ({ x, floor: 800 })), false).near(92, 800, 1)], 100);
   });
 });
 
@@ -64,9 +67,9 @@ test('WHO COMES ALONG goes where he WAS, at 190 px/s and never faster, one behin
     const q = play(), hp = q.r.p.hp; for (const i of [FIRST, SECOND, THIRD]) q.wake(i); q.go(1);
     const three = [FIRST, SECOND, THIRD].map(q.man); let was = three.map((m) => m.x), fast = 0, near = 1e9; const look = () => { three.forEach((m, i) => { fast = Math.max(fast, Math.abs(m.x - was[i]) * 30); assert.equal(m.y, HALL.floor, `${s}: his feet left the floor`); assert.ok(m.x <= HALL.sill - SENTRY.edge + 0.01, `${s}: over the edge, x ${m.x}`); }); was = three.map((m) => m.x); for (const [a, b] of [[0, 1], [0, 2], [1, 2]]) near = Math.min(near, Math.abs(three[a].x - three[b].x)); };
     // (he runs off: they set off late; then he waits, and they stand behind him in a row)
-    near = 1e9; const n0 = q.did('sets off'); let t = 0; while (q.did('sets off') === n0 && t < 3) { q.r.frame({ right: true }); look(); t += 1 / 30; } assert.ok(t >= SENTRY.late - 0.1 && t < SENTRY.late + 0.5, `${s}: they set off after ${t.toFixed(2)} s`);
+    near = 1e9; const n0 = q.did('sets off'); let t = 0; while (q.did('sets off') === n0 && t < 3) { q.r.frame({ right: true }); look(); t += 1 / 30; } assert.ok(t >= 0.4 && t < 1, `${s}: they set off after ${t.toFixed(2)} s`);
     let k = 0; while (q.r.p.x < 2150 && k++ < 200) { q.r.frame({ right: true }); look(); } q.go(5, {}, look);
-    assert.ok(Math.abs(fast - SENTRY.walk) < 1, `${s}: ${fast.toFixed(0)} px/s at the most`); const gaps = [q.r.p.x, ...three.map((m) => m.x).sort((a, b) => b - a)]; for (let i = 1; i < 4; i++) assert.ok(Math.abs(gaps[i - 1] - gaps[i] - SENTRY.gap) < 5, `${s}: ${gaps.map((v) => v.toFixed(0))}`);
+    assert.ok(Math.abs(fast - 190) < 1, `${s}: ${fast.toFixed(0)} px/s at the most`); const gaps = [q.r.p.x, ...three.map((m) => m.x).sort((a, b) => b - a)]; for (let i = 1; i < 4; i++) assert.ok(Math.abs(gaps[i - 1] - gaps[i] - SENTRY.gap) < 5, `${s}: ${gaps.map((v) => v.toFixed(0))}`);
     // (over the gap: there they stand, at the edge)
     q.put(HALL.over + 40); q.go(4, {}, look); const front = Math.max(...three.map((m) => m.x)); assert.ok(front > HALL.sill - SENTRY.edge - 6, `${s}: the first of them stops at ${front.toFixed(0)}, the edge is ${HALL.sill}`); assert.ok(three.every((m) => m.phase === 'awake' && !m.goes)); assert.ok(near >= SENTRY.tight, `${s}: ${near.toFixed(0)} px between two of them`);
     assert.ok([SLEEPER, DUSTY, LIGHT].every((i) => q.man(i).x === q.man(i).row.x)); assert.equal(q.r.p.hp, hp, 'they hurt nobody');
@@ -87,7 +90,7 @@ const run = (m: Sentries, secs: number, him: { x: number; y: number }, P: Platfo
 
 test('ON A PIECE that sinks and comes up he goes with it and stays on it; a step up of 14 px or less he walks, a higher one stops him', () => {
   const lift = floor(2, 300, 520, 800), P = [floor(1, 0, 300, 800), lift], m = up([{ x: 460, floor: 800 }]); run(m, 0.2, { x: 480, y: 800 }, P);
-  for (const v of [2, -2]) for (let i = 0; i < 120; i++) { lift.y += v; m.step(1 / 30, { x: 480, y: lift.y }, P); assert.ok(Math.abs(m.men[0].y - lift.y) < 0.01 && m.men[0].x > 420, `the piece at ${lift.y}, he at ${m.men[0].y}`); }
+  for (const v of [2, -2, 25, -25]) for (let i = 0; i < 20; i++) { lift.y += v; m.step(1 / 30, { x: 480, y: lift.y }, P); assert.ok(Math.abs(m.men[0].y - lift.y) < 0.01 && m.men[0].x > 420, `the piece at ${lift.y}, he at ${m.men[0].y}`); }
   // (Pokey steps off it as it is down: he does not climb out after him)
   for (let i = 0; i < 60; i++) { lift.y += 2; m.step(1 / 30, { x: 480, y: lift.y }, P); } run(m, 3, { x: 100, y: 800 }, P); assert.ok(m.men[0].x >= 300 && m.men[0].y === lift.y);
   for (const [h, over] of [[12, true], [20, false]] as const) { const S = [floor(1, 0, 300, 800), floor(2, 300, 700, 800 - h)], q = up([{ x: 100, floor: 800 }]); run(q, 5, { x: 600, y: 800 - h }, S); assert.equal(q.men[0].x > 320, over, `a step of ${h}: he is at ${q.men[0].x}`); if (over) assert.equal(q.men[0].y, 800 - h); }
