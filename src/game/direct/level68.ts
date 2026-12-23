@@ -200,7 +200,8 @@ export function build68(s: Setting, to = 9): { layout: DirectLayout; marks: Mark
     root(1400, 1776 - ASIDE, 4190); arc(1320, 1400, 4210);
     root(1040, 1320, 4240, 'arch'); arc(960, 1040, 4230);
     root(560, 960, 4210, 'shelf');
-    say(940, 4210, LINES_68.sleep); say(800, 4210, LINES_68.she, { beforeX: 940, story: 'Pokey' });
+    // (both are said before the last floor: nobody speaks over the look back)
+    say(1540, CARRY.high + 8, LINES_68.sleep); say(1400, 4190, LINES_68.she, { story: 'Pokey' });
   }
 
   marks.way.push([560, 0], [830, 14], [1100, 28], [1350, 14], [1560, 0], [1560, 310], [1460, 320], [1190, 400], [1090, 350], [1030, 350], [1030, 740], [1130, 750], [1270, 750], [1270, 1130], [1170, 1140], [1030, 1140], [1030, 1510],
