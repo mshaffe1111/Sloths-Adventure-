@@ -32,8 +32,14 @@ His words: `w7-choice/matt-picks.txt` on the lead's branch. **Picked as we had t
 | "In 7-5 you run from them, in 7-9 you wait for them" | both | not true any more. See fault A |
 | Zelda II as the boss's old name | 7-10 | Mega Man (1987), the robot that takes up whatever you take up (`w7-boss.md`). The fight is the same |
 
+### RULED for all plans, 3:56 PM
+- **THE TEN FRIENDS are the ten who sit on 7-3's chairs, in the same faces:** crocodile, rabbit, owl, bear, cat, frog, elephant, toucan, monkey, pig. The wall in 7-8 shows those ten.
+- **THE SENTRY HAS NO HAT.** He is painted with a flat cap of moss on a square head. He lifts his MOSS, politely, and is bald under it. Read "hat" as "moss" everywhere, here and in the plans. (The gray sketches still draw hats; they are only gray.)
+- *(Proposal)* The one with the chip in his hat has a small white flower in his moss instead.
+- *(Seen, for whoever paints 7-3's carving)* `w7-carvings/README.md` has panthers and "the oldest, with a stick" among the walking ten. Of the ten friends the cat can be the first; the second needs a name, I'd say the elephant.
+
 ### What stays, whatever he chooses
-The breath and the law. The sentence, a word at each exit. **The stone bird** at the end of 7-2. **The ten chairs and the eleventh. The ten friends and the gap,** on 7-8's wall. **The arms that close** in 7-7. The great face asleep in the tree (7-1, 7-3, 7-7) and "THAT'S THE FACE!" in 7-9. The hand at the end of 7-6. The chipped hat: the one who is first to lift it. Her note in 7-2, the bear, the Thorn Gate, the album. His slide, whole.
+The breath and the law. The sentence, a word at each exit. **The stone bird** at the end of 7-2. **The ten chairs and the eleventh. The ten friends and the gap,** on 7-8's wall. **The arms that close** in 7-7. The great face asleep in the tree (7-1, 7-3, 7-7) and "THAT'S THE FACE!" in 7-9. The hand at the end of 7-6. The one who is always first to lift his moss. Her note in 7-2, the bear, the Thorn Gate, the album. His slide, whole.
 
 ### The four rows, new
 | Level | Hour | What the stones remember | Who we meet | The old game in it | What he learns to do |
