@@ -119,6 +119,8 @@ export interface W5Host {
   hurt?(): void;
   /** [ENG-W5F] a golden orchid post still a rest for this miss (w5Rooms.ts SharedDoorRow; pieces/darePiece.ts rest) */
   rest?(x: number, floor: number): boolean;
+  /** has it given its orchid and its rest (asked every frame, for the gold on the shared door) */
+  spent?(x: number, floor: number): boolean;
 }
 
 /** each hop prop's painted piece (w5-props2.webp): the rug's two takes by where it lies */
@@ -385,6 +387,7 @@ export class W5Play {
         restart: (b: RoomBox) => { for (const q of this.roomPieces) q.restartRoom(b, h.t); },
         on: (b: RoomBox, secs: number) => { for (const q of this.roomPieces) q.roomOn?.(b, secs); },
         rest: (x, floor) => h.rest?.(x, floor) ?? true, // [ENG-W5F]
+        spent: (x, floor) => h.spent?.(x, floor) ?? false,
         say: (text) => h.roomSay?.(text),
         sfx: (k) => h.sfx(k),
       });
@@ -876,8 +879,8 @@ export class W5Play {
   }
   private spans: Array<{ x0: number; x1: number }> | null = null;
   /** (ENG-W5E) the haze behind a web's leaves (world space, after the backdrop, before the mist and the ground) */
-  drawAir(ctx: CanvasRenderingContext2D, view: { x0: number; x1: number; y1: number }, platforms: readonly Platform[], foot: number) {
-    if (this.web) drawPadsAir(ctx, this.web, view, this.goldNow(), (this.veils ??= bankVeils(this.web, platforms, foot)));
+  drawAir(ctx: CanvasRenderingContext2D, view: { x0: number; x1: number; y1: number }, platforms: readonly Platform[], foot: number, bankTop?: number) {
+    if (this.web) drawPadsAir(ctx, this.web, view, this.goldNow(), (this.veils ??= bankVeils(this.web, platforms, foot, bankTop)));
   }
   private veils: Veil[] | null = null;
 

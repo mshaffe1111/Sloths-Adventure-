@@ -45,6 +45,8 @@ export interface Cloth {
   id?: string;
   /** its cloth's colour (white when unset): baked into its one picture (w5RudeLook.ts CLOTH_TINT) */
   tint?: ClothTint;
+  /** the level says this cloth's lesson itself, by a line of its own at its own place: the piece does not call it from 560 px off (5-6's first, told over the dip before it) */
+  told?: true;
   /** its two bodies' platform ids, one of them solid at a time: the laid cloth (its top soft) and the bare table (its top hard) */
   soft?: number;
   bare?: number;

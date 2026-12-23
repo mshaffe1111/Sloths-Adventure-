@@ -3,6 +3,7 @@
  * the door he is back at, and the crowd of all his tries. ONE lookup for the painted door (ROOM_ART): the World 5 stone arch STANDS IN for
  * the painted room door (OWED).
  */
+import { drawDare } from './w5DareLook.ts';
 import { drawFx } from './bossFx.ts';
 import { drawPetal } from './petalSprites.ts';
 import { stdStill, RUN_CYCLE, CLIMB_CYCLE } from './heroStandard.ts';
@@ -80,8 +81,10 @@ export function drawRoomsBack(ctx: Ctx, run: W5Rooms, t: number, view: View): vo
       else if (i === next.room) {
         putWarm(ctx, r.door.x, r.door.floor - 52, 0.9, 2.1, 2.0);
         drawW5(ctx, ROOM_ART.in.piece, r.door.x, r.door.floor + ROOM_ART.in.sink, ROOM_ART.in.w);
-        lit(ctx, r.door.x, r.door.floor, t);
+        if (i !== run.golden) lit(ctx, r.door.x, r.door.floor, t);
       }
+      // (the door his picked orchid sends him back to wears it)
+      if (i === run.golden) drawDare(ctx, 'goldBloom', r.door.x, r.door.floor - 106, { k: 1.05 + 0.04 * Math.sin(t * 2.1), rot: Math.sin(t * 1.4) * 0.05 });
     }
     const want = i === next.room && next.inside, breath = 0.5 + 0.5 * Math.sin(t * 2.1);
     if (r.out.up) {
