@@ -153,7 +153,10 @@ export function letGo(leaf: boolean, secs = 3): Array<{ x: number; y: number }> 
 export const hangs = (r: RoofLeafRow): [number, number] => [r.vine.top + ROOF.sink + SWING.minLen, r.vine.foot + ROOF.sink];
 /** the vine as he meets it, nobody on it */
 const met = (r: RoofLeafRow) => ({ x: r.vine.x, topY: r.vine.top, bottomY: r.vine.foot, swingAmp: 0 });
-/** does he catch vine b from vine a, letting go somewhere in the lower half of his hold on a: with the leaf, or without */
+/**
+ * does he catch vine b from vine a, letting go anywhere in the lower half of his hold on a: with the leaf, or without. It says no about 40 px before the
+ * hand begins to miss (tools/difficulty/leafHand.ts --sweep): there it is a cliff, from nearly always to hardly ever inside 40 px
+ */
 export function catches(a: RoofLeafRow, b: RoofLeafRow, leaf: boolean): boolean {
   const dir = Math.sign(b.vine.x - a.vine.x) || 1, [hi, lo] = hangs(a), v = met(b), way = letGo(leaf);
   return [lo, (hi + lo) / 2].every((y0) => way.some((q) => canGrabSwing(a.vine.x + dir * q.x, y0 + q.y, v)));

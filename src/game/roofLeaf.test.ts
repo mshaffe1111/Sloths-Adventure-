@@ -235,10 +235,10 @@ test('from one leaf to the next: what the rows credit is what he can do; with th
       r.frame({ right: true, ...(leaf ? { jump: true } : {}) });
     }
   });
-  // (the cliff the hand found, tools/difficulty/leafHand.ts --sweep: 60 px lower, 440 px apart is his and 480 is not)
+  // (the cliff the hand found, tools/difficulty/leafHand.ts --sweep: 60 px lower, 440 px apart is his and 480 is not. The rows keep a step inside it)
   const pair = (gap: number) => catches({ vine: { x: 0, top: 300, foot: 600 }, light: { x: 0, r: 200 }, kind: 'heavy' }, { vine: { x: gap, top: 360, foot: 660 }, light: { x: 0, r: 200 }, kind: 'heavy' }, true);
   setDifficulty('normal');
-  assert.ok(pair(440) && !pair(480), '440 yes, 480 no');
+  assert.ok(pair(395) && !pair(440) && !pair(480), '395 yes, 440 no');
   const far = letGo(true).find((q) => q.y > 60)!, near = letGo(false).find((q) => q.y > 60)!;
   assert.ok(far.x > near.x + 80, `the leaf carries him ${Math.round(far.x)} px where the fall is ${Math.round(near.x)}`);
 });
