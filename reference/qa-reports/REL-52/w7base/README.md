@@ -5,11 +5,29 @@ A new version gets a new file here; the newest is at the top of the list.
 
 ## How to get it (one line, in your own checkout)
 
-    git fetch origin t-eng-w6a t-eng-w7face t-direct-52 t-eng-w6leaf t-eng-w6lights t-eng-w6herd t-eng-w6basket t-eng-stepfoot release-0.10.20 && git show origin/release-0.10.20:reference/qa-reports/REL-52/w7base/w7base-1.bundle > /tmp/w7.bundle && git fetch /tmp/w7.bundle w7base
+    git fetch origin t-eng-w6a t-eng-w7face t-direct-52 t-eng-w6leaf t-eng-w6lights t-eng-w6herd t-eng-w6basket t-eng-stepfoot release-0.10.20 && git show origin/release-0.10.20:reference/qa-reports/REL-52/w7base/w7base-2.bundle > /tmp/w7.bundle && git fetch /tmp/w7.bundle w7base-2
 
-Then merge the hash you want (FETCH_HEAD), or start a new branch on it.
+Then merge the hash you want (FETCH_HEAD), or start a new branch on it. (Version 1: the file w7base-1.bundle and the name w7base.)
 
 ## Versions
+
+### 2 (written 6:19 PM ET, 12-23): build on this one
+
+fa69c7ebd6b185ace4f37e10b05a85b6a5e6e0cd. It holds version 1 whole, and:
+
+| Lane | Hash | What |
+| --- | --- | --- |
+| ENG-W6BASKET (W7HEAD, W7SENTRY) | 80428e25e5d880933e06e839a499f62e8ffa7567 | the rolling head, the stone sentries, whoever wakes comes along |
+| ENG-W6HERD | 794061cda8a5bef017dff135cfeb41c68220c91c (the branch's tip; not yet confirmed by its owner) | 7-7: the lean, shove and catch, the lean with edges; World 6's heron floor, which ENG-W6A's join does not have yet |
+| ENG-W6LEAF | ebd018f1b7931111ae9b632a60427b7b7639fdf5 | a miss that costs one heart, by height (7-2) |
+| ENG-STEPFOOT | 53b14502d (a plain line on 7e569b327) | 7-1: a gate's line, the hard room, a face heard on a small phone |
+
+Changed at the join: the sentries' toy is 7-75; the lean, the catch and the edges are 7-70, 7-71, 7-72; the sentries' hallArt.ts is `heavyHallArt.ts` (DIRECT-59's keeps the name).
+
+CHECKED on exactly that hash: types; the lock, 102 of 102 live stages unchanged against 112f92b07 (4 screen sizes); all 34 test files the base adds or changes, 431 tests, green;
+toys 7-70 to 7-75, 7-94 and 7-95 open by number; the generality, known-list and picture-size checks. No file lost at any join.
+RED, known: the time check, one line of ENG-W6HERD's REPORT.md (5:15 PM in a commit of 5:09 PM); its owner puts it right.
+NOT RUN: the whole suite, paintcheck, drawcheck, clipcheck.
 
 ### 1 (written 6:14 PM ET, 12-23)
 
@@ -34,7 +52,7 @@ NOT RUN: the whole suite, paintcheck, drawcheck, clipcheck.
 7-61 to 7-69 the halls (3, 6, 7, 8 are in as 7-63, 7-66, 7-67, 7-68). 7-70 the lean, 7-71 shove and catch, 7-72 the lean with edges.
 7-73 fist vine, 7-74 green water, 7-75 the stone sentries. 7-80 faces, 7-81 the dig, 7-82 to 7-84 the hall he dug, 7-85 wall of chairs,
 7-86 cracked tile, 7-87 the minute before the Golem, 7-88, 7-89 and 7-91 climbing stones, 7-90 noses, 7-92 the third, 7-93 ceiling,
-7-94 the head, 7-95 whoever wakes comes along, 7-96 two ways. A new toy: ask REL-52 for a number first.
+7-94 the head, 7-95 whoever wakes comes along, 7-96 two ways, 7-97 the small stone bird. A new toy: ask REL-52 for a number first.
 
 ## Never
 
