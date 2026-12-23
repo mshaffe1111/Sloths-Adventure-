@@ -86,8 +86,8 @@ test("the words, verbatim, each held in one place, laid in road order by their s
     // (the lead, 12-23: "Slide down and creep under the cloth" only on the cloth's own floor, the cloth in view: said over the dip before it, "slide down" read as "drop into the hole")
     const tell = x(RUDE_LINES.cloth)[0], own = LEVEL_56.layouts[0][s].beats.flatMap((b) => b.floors ?? []).filter((q) => q.y === M.cloths[0].y && q.x0 <= M.cloths[0].x0 && q.x1 >= M.cloths[0].x1);
     assert.ok(own.length === 1 && tell >= own[0].x0 && M.cloths[0].x0 - tell >= 280 && M.cloths[0].x0 - tell <= 500, `${s}: the cloth's lesson at ${tell}, its floor from ${own[0]?.x0}, the cloth from ${M.cloths[0].x0}`);
-    // (the lead, 12-23: her answer comes at once, not a drawer later; and the pour's word as he comes out to the first flower)
-    assert.ok(x(WORDS.treeDot)[0] - x(WORDS.tree)[0] <= 750 && Math.abs(M.flowers[0].x - x(WORDS.flowerDot)[0]) <= 260, `${s}: an answer that comes too late`);
+    // (the lead, 12-23: her answer comes at once, not a drawer later: a running Pokey is 1000 to 1100 px on when his own card has been read, and a line waits at most 600 px; and the pour's word as he comes out to the first flower)
+    assert.ok(x(WORDS.treeDot)[0] - x(WORDS.tree)[0] <= 1050 && Math.abs(M.flowers[0].x - x(WORDS.flowerDot)[0]) <= 260, `${s}: an answer that comes too late`);
     const steam = all(s, 'says').filter((q) => q.text === STEAM), burns = Math.min(...all(s, 'butlers2').flatMap((b) => ('hot' in b && b.hot ? ['x0' in b ? b.x0 : b.x] : [])));
     const table = M.cloths.find((q) => q.x1 > burns)!;
     assert.deepEqual(steam.map((q) => q.warn), [true], s);

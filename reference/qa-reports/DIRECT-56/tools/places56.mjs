@@ -66,6 +66,10 @@ const SCENES = {
       ['02a-ride', (n) => go(n, M.rides[0].x0 - 130, 0, 500)],
       ['02b-boughs', (n) => go(n, beat('6d').floors[1].x0 + 80, 0, 300, true)],
       ['05b-last-boughs', (n) => go(n, beat('7b the last').floors[1].x0 + 60, 0, 100, true)],
+      // (between the two last butlers, the right one pouring: nothing reaches him)
+      ['08-log-dry', async (n) => { const P = M.pourers.filter((q) => q.y === cl('end').y && q.x0 > cl('end').x0), mid = (P[0].x1 + P[1].x0) / 2, k = M.pourers.indexOf(P[1]); await h.stand(mid, P[1].y, 300); await phase(k, 'pour'); await h.step(350); await h.shot(n); console.log('  dry', JSON.stringify(await h.read(() => ({ x: window.__engine().player.x, hp: window.__engine().player.health })))); }],
+      ['06d-bank', (n) => go(n, beat('6d').x1 - 230, 0, 300)],
+      ['06d-trees', (n) => go(n, beat('6d').floors[3].x0 + 30, 0, 300, true)],
       ['09-his-table', async (n) => { const x = cl('his').x0 - 420; await h.stand(x, at(x), 500); await h.page.keyboard.down('ArrowRight'); await h.step(700); await h.page.keyboard.up('ArrowRight'); await h.step(900); await h.shot(n); }],
       ['09-home', (n) => go(n, M.exit.x - 560, 0, 500)],
       ['08-log', (n) => go(n, cl('end').x0 - 110, 0, 600, true)],
