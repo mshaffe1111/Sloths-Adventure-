@@ -1,7 +1,7 @@
 # DIRECT-56: 5-6 "No Tea, Thank You"
 
 **STATE (12-23):** relaid by the lead's word (6:26 AM: "it is butler, table, butler, table, on one flat line"). In work; the hash for release B goes to ENG-W5JOIN by 11:30 AM ET.
-**EXACT NEXT STEP:** cure what DIRECT-58's cold read finds (9:10); then bots 1-40, the lock, drawcheck, frame time, the built page; then the hash.
+**EXACT NEXT STEP:** the lock, drawcheck, frame time, the page plays start to door; merge ENG-LIGHT's new rose and bark; then the hash.
 
 ## THE DAY OF 12-23: no two places alike (pictures: places/)
 
@@ -26,6 +26,32 @@ half the tables, lanterns home. "Touch the door!" waits for the door (ENG-W5D, i
 3. **A wall he only finds by failing** (the lead's third point): my first climb could be made only from the cloth's top, and most bots stood under it. It is 150 px now, and a child's double jump makes it from the ground too.
 4. **A limb floor was invisible** in a stage with no backdrop: ENG-W5D's cure (509c91e86).
 5. My own slip: 4bc4a00f1 was pushed without waiting for its tests and did not build the level. Put right a minute later in df4fe4289.
+
+6. **He stood on his own name card as he spoke of it** (the lead, 8:42 AM). It stands a step short of the table's near end now, and reads from the step below in both shapes (places/09-his-table-*).
+
+### Accepted by the lead today
+The table places (8:36), the bow and the lit stair (8:42), his name card (8:46), the difficulty (8:47: "leave it as laid").
+
+### What it costs, by touch (bots 1-40, 565ccf4d4; tries lost a run, mean and median)
+| | kid | child (fitted to the testers) | adult | middle | expert |
+|---|---|---|---|---|---|
+| Normal | 2.5 (3) | 3.6 (3) | 1.6 (2) | 2.2 (2) | 2.4 (2) |
+| Easy | 0 | 0 | 0 | 0 | 0 |
+
+By hand, version 1 (its habits are guesses; leaps only, 300 crossings each, Normal, 2c7cd7dde): sure 0; ordinary 6 in 100 fall at the last boughs (x 16743 to 17803, leap 2); child 37 in 100 there and 18 in 100 at the first
+boughs (x 10618 to 11638, leap 2). It got nowhere at the two flower ledges and could not judge two turned-back ways (x 3707, x 21600): not measured, not passed.
+
+### Left, worst first
+1. The plain-input child is rescued twice in 40 on Normal: at x 1672 (a 168 px climb out of the first dip) and x 9059 (a 172 px wall). By touch, the phone's own input, nobody is.
+2. The 37 in 100 above: the hardest leap for a child. Ruled fair by the lead.
+
+### Checks today
+| check | on | result |
+|---|---|---|
+| castBots 1-40, touch, both settings | 565ccf4d4 | 360 of 360 unaided |
+| castBots 1-40, plain input, both settings | 565ccf4d4 | 358 of 360 unaided (the two above) |
+| level test (11) | 16e55cdd3 | PASS |
+| directLevel57, w5HotTea, w5Sight, rudeRow, stageSheets (77) | 16e55cdd3 | **1 red**: "no tea is red", the rose cloth's tint out of 2a009a95d3 (ENG-LIGHT's; the hue is to move, the test stays) |
 
 ## LOOK AGAIN, the night of 12-22 (the pairs: look-again/pairs/)
 
