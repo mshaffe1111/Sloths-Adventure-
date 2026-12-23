@@ -2246,11 +2246,11 @@ function footId(foot: object): number {
 /** (ENG-LIGHT) NO PAINTED GROUND OVER A DROP (the lead, 12-23: 5-5's baskets, 5-6's planks, a cold play stepped off onto it twice). The near strip's mossy bank lies in the
  *  view about where his feet are, so over a gap it ran on from lip to lip at the height he stood at. On a level that asks for it (direct/lay.ts boughMist) the bank
  *  ends at each lip: `cuts`, the drops in the view's px, left to right; it thins out over `fade` px behind the ground on either side, never at an edge */
-// (and the trees behind it stand on ground of their own: over a drop their trunks thin out before it, from `from` to `to` of their strip's height. Sideways the far picture ends a
-// little over the foot of the view, behind the bank: with no bank it stands `sink` of the view's height lower)
-const BANK = { fade: 110, in: 12, pier: 640, sink: 0.07, from: 0.72, to: 0.85 } as const;
+// (and the trees behind it stand on ground of their own: over a drop their trunks thin out before it, from `from` to `to` of their strip's height)
+const BANK = { fade: 110, in: 12, pier: 640, from: 0.72, to: 0.85 } as const;
 let bankCuts: ReadonlyArray<readonly [number, number]> | null = null;
-export function setBankCuts(cuts: ReadonlyArray<readonly [number, number]> | null): void {
+export function setBankCuts(cuts: ReadonlyArray<readonly [number, number]> | null, haze: string | null = null): void {
+  hazeTone = haze;
   // (a pier between two drops has none of its own: a scrap of bank there looked like an island in the air)
   const out: Array<[number, number]> = [];
   for (const [a, b] of cuts ?? []) {
@@ -2258,6 +2258,30 @@ export function setBankCuts(cuts: ReadonlyArray<readonly [number, number]> | nul
     if (p && a - p[1] < BANK.pier) p[1] = Math.max(p[1], b); else out.push([a, b]);
   }
   bankCuts = out.length ? out : null;
+}
+/** (and the far painting's own meadow, no bank before it now, lay under the boughs like a field to step down on, and ended in a straight line: a haze in the hour's colour
+ *  takes it, behind the trees, from `HAZE.from` of that strip's height, whole by `HAZE.to`, on down to the foot of the view) */
+const HAZE = { from: 0.5, to: 0.7 } as const;
+let hazeTone: string | null = null, hazePic: HTMLCanvasElement | null = null, hazeOf = '';
+function hazeFar(ctx: CanvasRenderingContext2D, top: number, dh: number, vw: number, vh: number, a: number): void {
+  if (!hazeTone || a <= 0.004) return;
+  if (!hazePic || hazeOf !== hazeTone || canvasLost(hazePic, 'far haze')) {
+    hazePic ??= document.createElement('canvas');
+    hazePic.width = 2;
+    hazePic.height = 64;
+    const c = hazePic.getContext('2d');
+    if (!c) return;
+    const g = c.createLinearGradient(0, 0, 0, 64);
+    for (let i = 0; i <= 8; i++) { const v = i / 8; g.addColorStop(v, `rgba(${hazeTone}, ${v * v * (3 - 2 * v)})`); }
+    c.fillStyle = g;
+    c.fillRect(0, 0, 2, 64);
+    hazeOf = hazeTone;
+  }
+  const y0 = top + dh * HAZE.from, y1 = top + dh * HAZE.to, end = Math.min(vh, backdropStop + 2), was = ctx.globalAlpha;
+  ctx.globalAlpha = a;
+  if (y0 < end) ctx.drawImage(hazePic, 0, 0, 2, 64, 0, y0, vw, y1 - y0);
+  if (y1 < end) { ctx.fillStyle = `rgb(${hazeTone})`; ctx.fillRect(0, y1 - 0.5, vw, end - y1 + 0.5); }
+  ctx.globalAlpha = was;
 }
 let bankEnd: HTMLCanvasElement | null = null;
 /** the rows of the trees' strip where their trunks thin out over a drop, gone by the last: cut once from its fit and kept with it */
@@ -2324,7 +2348,7 @@ function drawFitted(ctx: CanvasRenderingContext2D, img: HTMLImageElement, part: 
   if (light) f.used = light.n;
   const r0 = (dh * k) / f.d;
   // (sideways the view's scale comes back from the canvas in single precision: 1.00000002, and every strip went through a filter for it. Under a hundredth of a px over a strip)
-  const r = Math.abs(r0 - 1) < 1e-6 ? 1 : r0;
+  const r = Math.abs(r0 - 1) < (hazeTone ? 1e-6 : 1e-9) ? 1 : r0;
   const cv = f.cv;
   const bw = cv.width;
   const ih = layerH(img);
@@ -2816,7 +2840,8 @@ export function renderScenery(ctx: CanvasRenderingContext2D, world: number, camX
         // (none of it where the tops of the forest hide it)
         const stop = backdropStop;
         if (high) backdropStop = Math.min(stop, highCover('back', high, vh, ps));
-        drawStrip(ctx, im, 'far', 0.05, camX, vw, vh, farScale(q.sky, vh, ps, yo * 0.3), yo * 0.3 + (high?.far ?? 0) + (bankCuts && vw > vh ? BANK.sink * vh : 0), q.sky, farScale(q.sky, vh, ps, farMax));
+        if (hazeTone && !(high && high.k > 0)) { const pl = stripTop('far', vh, ps, yo * 0.3 + (high?.far ?? 0)); backdropStop = Math.min(backdropStop, pl.top + pl.dh * HAZE.to + 1); }
+        drawStrip(ctx, im, 'far', 0.05, camX, vw, vh, farScale(q.sky, vh, ps, yo * 0.3), yo * 0.3 + (high?.far ?? 0), q.sky, farScale(q.sky, vh, ps, farMax));
         backdropStop = stop;
       }
       else if (part === 'mid') {
@@ -2867,6 +2892,7 @@ export function renderScenery(ctx: CanvasRenderingContext2D, world: number, camX
             lightStrip(q, part, alpha);
             stripMode = 'raw';
           }
+          if (part === 'far') { const pl = stripTop('far', vh, ps, yo * 0.3 + (high?.far ?? 0)); hazeFar(ctx, pl.top, pl.dh, vw, vh, 1 - (high?.k ?? 0)); }
         }
         if (one !== null && (one ? mB : mA) === 'raw') {
           ctx.fillStyle = one ? gB : gA;
@@ -2890,6 +2916,7 @@ export function renderScenery(ctx: CanvasRenderingContext2D, world: number, camX
       const far = one ? (one === ltA ? 0 : 1) : passPart('far', lt.k);
       if (far < 1) lay(ltA!, 'far', 1, null);
       if (far > 0) lay(ltB!, 'far', far, null);
+      { const pl = stripTop('far', vh, ps, yo * 0.3 + (high?.far ?? 0)); hazeFar(ctx, pl.top, pl.dh, vw, vh, 1 - (high?.k ?? 0)); }
       // (the trees and the near strip change at a place: the new forest, its first tree passing him at its stop, in front of the old one's end)
       for (const part of ['mid', 'near'] as const) {
         const par = part === 'mid' ? 0.2 : 0.42;
