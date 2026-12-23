@@ -66,6 +66,9 @@ CHECKED (`python3 cross_check.py`), with a model hand that sees only the square 
 | Normal, sure | 0 | 0 | none, 25 s |
 | Easy, child | 10 | 17 | 0.7 chips and never a heart, 44 s |
 
+**What the real toy says** (ENG-W7DIG, `cross.ts` CROSS_FIRST at 69b5d1606, 200 plays a hand, reported to me, not seen): Normal, child 2.1 chips in 46 s, ordinary 0.4 in 30 s, sure none in 26 s; Easy, child 0.3 in 39 s. A little dearer for a child than my model, and close.
+Left to right costs no more than nearest first there either. **A foot that already stands in a square only blocks him; it is a chip only when it comes down on him** (their choice, and a good one: the giants would be horrified to step on anyone).
+
 A careful road was there from 200 of 200 starts. A planted lane with no gap: nobody crosses. These hands are mine,
 not the shared hand; they say which way a number pushes, not what a child will do.
 
