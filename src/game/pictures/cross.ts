@@ -2,8 +2,8 @@
  * cross — THE COURT CROSSED FROM ABOVE (ENG-W7DIG, rule two; design SCOUT-W7, reference/design/v2/w7-carvings/, 7-3): rows of stone giants walk to
  * their table, and only their feet reach this low. He carries one small animal at a time across, under them, into a chair. Everything goes
  * by whole squares: a foot never slides, its shadow falls on the next square a little before it does, so one look tells him. A foot that
- * comes down on him is a chip: he is back at the start with his animal, and the chairs he has filled stay filled. The third chip puts him
- * out of the picture. Over water it is turned round: a row of slabs or turtles is what he must stand on, and it carries him a square at a time. What he hands back is the ORDER he filled the chairs in. Pure rules (picture.ts); drawn by crossArt.ts.
+ * comes down on him is a chip: he is back at the start with his animal, and the chairs he has filled stay filled. The third chip with the
+ * same animal puts him out of the picture. Over water it is turned round: a row of slabs or turtles is what he must stand on, and it carries him a square at a time. What he hands back is the ORDER he filled the chairs in. Pure rules (picture.ts); drawn by crossArt.ts.
  */
 import { BOARD, DX, DY, dice, type Square, type Way } from './picture.ts';
 
@@ -12,7 +12,7 @@ export const CROSS = {
   hop: 0.15, again: 0.28,
   /** each chair filled, every giant steps this much quicker */
   quicker: 0.95,
-  /** a chip: he is rubbed out and drawn again (s); this many put him out */
+  /** a chip: he is rubbed out and drawn again (s); this many with the same animal on his back put him out: every little one gets three tries */
   rub: 0.6, drawn: 0.5, chips: 3,
   /** sitting an animal down, before he has the next (s) */
   sit: 0.6,
@@ -87,6 +87,7 @@ export class CrossGame {
   readonly him: { x: number; y: number; fromX: number; fromY: number; hop: number; state: 'in' | 'rub' | 'drawn' | 'sit'; t: number; facing: Way };
   done = false;
   t = 0;
+  /** chips with this animal on his back, whole again with the next */
   chips = 0;
   /** every chip there has been, and hops (the log) */
   hurt = 0;
@@ -225,6 +226,7 @@ export class CrossGame {
   private seat() {
     const h = this.him;
     this.squares.push({ x: h.x, y: 0 });
+    this.chips = 0;
     h.state = 'sit'; h.t = 0;
     this.out.push('seat');
     if (this.spec.last !== undefined && this.squares.length === this.spec.chairs.length - 1) this.out.push('turns');

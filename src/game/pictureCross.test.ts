@@ -93,12 +93,17 @@ test('he sits them down in any order: each chair once, never through a wall; the
   for (const l of q.lanes) assert.ok(Math.abs(q.beat(l) - (l.beat * 0.95 ** 3) / 1.1) < 1e-9, 'and after the third, all a tenth quicker again');
 });
 
-test('the third chip puts him out, what he filled stays, and he starts clean when he comes in again; a push on out at the foot leaves, a thumb still held does not', () => {
+test('the third chip with the same animal puts him out, what he filled stays, and he starts clean when he comes in again; a push on out at the foot leaves, a thumb still held does not', () => {
   const g = new CrossGame(quiet([{ y: 7, ring: '..f.f.f.f.f.f.', way: 1, beat: 1, who: 'owl' }]), 1);
   g.squares.push({ x: 2, y: 0 });
   let outs = 0;
   for (let i = 0; i < 3000 && !outs; i++) outs += g.step(DT, i % 12 || g.him.y < 8 ? null : 'up').filter((e) => e === 'put-out').length;
   assert.deepEqual([outs, g.hurt, g.chips, g.squares.length], [1, 3, 0, 1]);
+  // (three tries for each little one: two chips, then it is in its chair, and the next has all three)
+  const n = new CrossGame(quiet(), 1);
+  n.chips = n.hurt = 2;
+  for (let i = 0; i < 8; i++) flick(n, 'up');
+  assert.deepEqual([n.squares.length, n.chips, n.hurt], [1, 0, 2]);
   const q = new CrossGame(quiet(), 1);
   run(q, null, 0.1);
   assert.ok(!run(q, 'down', CROSS.leave - 0.1).includes('leave'));

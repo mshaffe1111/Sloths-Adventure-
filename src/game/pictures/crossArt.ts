@@ -196,10 +196,16 @@ export function drawCross(ctx: CanvasRenderingContext2D, g: CrossGame, cell: num
       ctx.globalAlpha = 1;
     }
     const whole = h.state === 'rub' ? 1 - h.t / CROSS.rub : h.state === 'drawn' ? h.t / CROSS.drawn : 1;
+    // (over the little one on his back, the tries it has left: three with each new one; the one just lost goes as he is rubbed out)
+    if (on < S.chairs.length && h.state !== 'drawn') for (let i = 0; i < CROSS.chips; i++) {
+      const left = CROSS.chips - g.chips, lost = h.state === 'rub' && i === left, cx = x + (h.facing === 'left' ? 0.2 : -0.2) + (i - 1) * 0.2, cy = y - 0.74 - (i === 1 ? 0.05 : 0);
+      if (i >= left && !lost) continue;
+      ctx.globalAlpha = lost ? 1 - h.t / CROSS.rub : 1;
+      dot(ctx, cx, cy - (lost ? h.t : 0) * 0.6, 0.09, C.looseEdge); dot(ctx, cx, cy - (lost ? h.t : 0) * 0.6, 0.062, C.pick);
+      ctx.globalAlpha = 1;
+    }
     if (whole > 0.6 && on < S.chairs.length) small(ctx, x - (h.facing === 'left' ? -0.2 : 0.2), y - 0.36, on, 0.62, C);
     drawHim(ctx, { x, y, facing: h.facing === 'up' || h.facing === 'down' ? 'right' : h.facing, moving: u < 1, t: g.t, faint: false, whole, rubbing: h.state === 'rub' }, C);
   }
-  // the chips he has left before he is put out: small marks at his feet's edge
-  for (let i = 0; i < CROSS.chips; i++) dot(ctx, S.start.x - 0.24 + i * 0.24, S.start.y + 0.42, 0.055, i < CROSS.chips - g.chips ? C.ink : C.edge);
   ctx.restore();
 }
