@@ -1,6 +1,6 @@
 # DIRECT-57: 5-7 "Just for a Minute"
 
-**State, 12-23, 12:27 PM ET: the version in release B is `6c4083996c392ea55dd25b2ecb15a7535d5feda5`, accepted by the lead at 12:27 PM.** This section is the newest; the older ones are under it and describe earlier versions.
+**State, 12-23, 12:25 PM ET: the version in release B is `6c4083996c392ea55dd25b2ecb15a7535d5feda5`, accepted by the lead.** This section is the newest; the older ones are under it and describe earlier versions.
 
 ## What changed this morning
 - **The camp stops him.** He sits down in the empty chair as he comes to it (`NoteChair.stop`), the note is his, the pink bell goes out. He asks on the way in, she answers just past the chair.
