@@ -71,4 +71,4 @@ In the first upright still he is left of the picture: my script had stood Pokey 
 - A bot that waits for something needs a way to give up. Mine stood at a fruit for 1200 s because its taps never reached the game.
 
 ## Hours
-10:02 AM to 10:45 AM ET.
+10:02 AM to 10:41 AM ET.
