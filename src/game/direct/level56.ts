@@ -136,7 +136,9 @@ export function build56(s: Setting): { layout: DirectLayout; marks: Marks56 } {
   // ("Be rude. I'm not very good at that." at the carving; she answers when she is: the drawer is out, which is the only way up to the ledge it is laid on. By place, not by
   //  moment: a line on a moment goes once that place is off the screen, and the ribbon's lesson is still up. The last line the same, past the last butler)
   drawer('4 the first tug', 1105, 'drawer', { flags: [f(c.x + 60, 1105)] });
-  road('4b up on the ledge', 230, 1105 - NEED.tug, (at, y) => ({ says: [{ x: at(10), text: LINES_56.treeDot, story: 'Dot' }], flags: [f(at(120), y)], petals: [petal(at(200), y)] }));
+  // (`passX`: the cup butler's lesson comes in over it, a thing's first lesson before every other card, and it is not to come back once he is at the butler: it held the
+  //  butler's own line and the pour's lesson off till both were lost)
+  road('4b up on the ledge', 230, 1105 - NEED.tug, (at, y) => ({ says: [{ x: at(10), text: LINES_56.treeDot, story: 'Dot', passX: at(830) }], flags: [f(at(120), y)], petals: [petal(at(200), y)] }));
   // 5 IN THE WAY: on a bough; the hollow goes by under his feet
   road('5 the butler in the way', 1280, 800, (at, y) => {
     const low = y + 172;
