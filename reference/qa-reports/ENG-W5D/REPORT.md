@@ -145,3 +145,36 @@ Checks on d8e23cf67: clipcheck, drawcheck (5-2), build, chunkcheck, generality, 
 
 ## Hours
 From 9:27 AM ET. Written 1:46 PM, 12-22: about 4 and a quarter hours, past the 4 h stop on the lead's word (12-22, after 1:24 PM) to finish the checks.
+
+## 12-22/23: no speech card over a live danger in World 5 (12:02 AM ET; code: df3418c8e0daeca4a1d6e9f2f8243c18ddd24b7f, one commit on J7 50bc1c35a)
+
+**Root cause.** The butlers HAD a keep-out (RudePlay.keepOuts), but (1) it is only weighed when a card is put down, so nothing saw a butler walk in under one already up; (2) it is as
+long as his bough, so sideways no spot was clear of it and it lost. The wants' boxes have both cures already (in the law, and watched while a card is up).
+
+**Cure.** GuideView.dangers, filled each frame by W5Play.guideDangers with what is live NOW, where it is; the wants' own rules read it. A card is put down with 56 px beside it.
+
+| World 5's pieces | can cost him | in the list |
+|---|---|---|
+| pouring butler, his tea (5-6, 5-9) | a heart, a sit | yes: he always; the tea from its tip; over a rail its one place always |
+| butler with a cup (5-6) | a sit | yes, held out |
+| chairs that hop (5-2, 5-8, 5-9) | a sit | yes, out on the road; not still or latched ones |
+| polite trolley (5-1, 5-6, 5-7) | a sit | yes, from when it rolls; not one on a rail (his ride) |
+| cake tray, teapot steam (older stages only) | sleepy | yes, held out / from its rattle |
+| spiders (older stages only) | a heart | already v.enemies |
+| soft beds, seats, carvings, cocoons, Seamstress | sit / none | no: they never move (keepOuts) |
+| feast, web, moonflowers, posts, lifting steam; 5-7's camp and Meeca's things | nothing | no |
+
+**Measured on the real page** (dev server, he is moved along by script; samples with a card on a live thing, before -> after, sideways): 5-6's row 40 -> 0 (a second pair 28 -> 1); its rail
+butler 9 -> 1; 5-9 23 -> 1; 5-2's chairs 7 -> 0. Upright 0 -> 0. What is left is a card on its way off him. Cards ON POKEY in 5-6's row, sideways: 1 -> 3 of about 70 samples in both
+runs that counted him: more than before, never two pictures' rest; the move off a butler can pass over him.
+
+**The older worlds do not move:** 1-2, 2-3, 3-1, 3-9, 4-1, 4-4, 6-2, 7-3, 8-2, 9-2, 10-2: 120 card places each, the same to the last digit; 5-6 (the control) differs.
+
+**The door and Pokey.** A room's way out has its own mark already: 3 of about 470 samples in 5-9's 13 rooms touched it, in passing. DIRECT-59's card over the door was a TABLE's card, cured
+on its own branch (6d43ba5577). Pokey climbing into a card (5-7): it is off him in one or two samples (about 0.2 s), 13 of 388. NOT changed: it is the rule of every world.
+
+**Tests.** w5Danger.test.ts, 7; red seen for each kind with its line taken out, and planted. 329 of 329 neighbours. tsc, generality, build, chunkcheck PASS. The wider run: 1,141 of
+1,153; **the 12 red are red on J7 50bc1c35a without this too** (j7-red-tests.txt; w5Fair, w5Lips, w5Order, w5Play, w5QA5, w5QA6, w5SpiderView). NOT run: the whole suite,
+drawcheck and clipcheck (nothing drawn changed), frame time.
+
+Stills: pics-cards/. Also tonight: 5-6's table and limb (pics-56/), taken by the lead; DIRECT-56 has put them in, with green_A09_0 for green_A03_0 in the limb's leaves (artUse.test.ts).
