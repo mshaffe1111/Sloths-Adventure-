@@ -240,7 +240,7 @@ export class HerdRun {
   /** the line strolls with him, and gets there a little quicker once he is on its last back; it stops at its mark by itself */
   private stroll(dt: number, stands: boolean, his: boolean): void {
     const l = this.lines[this.line], rem = this.by - this.s, last = this.cur === l.b.length - 1;
-    const want = !his || rem <= 0 ? 0 : Math.min(!stands || (!last && this.cur >= 0 && shiverOf(l.b[this.cur], this.easy) > 0) ? HERD.leap : last ? Math.max(HERD.stroll, Math.min(HERD.brisk, rem / HERD.last)) : HERD.stroll, rem * 3 + 6);
+    const want = !his || rem <= 0 ? 0 : Math.min((!stands && !last) || (!last && this.cur >= 0 && shiverOf(l.b[this.cur], this.easy) > 0) ? HERD.leap : last ? Math.max(HERD.stroll, Math.min(HERD.brisk, rem / HERD.last)) : HERD.stroll, rem * 3 + 6);
     this.v += Math.max(-HERD.acc * dt, Math.min(HERD.acc * dt, want - this.v));
     this.v = Math.max(0, Math.min(this.v, rem / dt));
     this.s += this.v * dt;
