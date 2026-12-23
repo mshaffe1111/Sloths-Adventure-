@@ -1,0 +1,69 @@
+# 6-5 to 6-9. Child, upright, Normal. 6-7 from the join 1625f809; 6-8 with a change in the reader's own copy only (its kept pictures not freed), because the bot's second game cleared them
+== 6-5 bf6bd609043ba5d44e2399b463a7f4a4570260ad
+{"stage":"6-5","bot":"child","setting":"normal","orient":"upright","wall":255,"end":"shrine","g":216.9,"x":21153,"exitX":21192,"lost":[],"hits":[],"rescues":0,"taps":5,"cardTaps":4,"pageErrors":0,"consoleErrors":0,"err":"","plats":[72,72],"endText":"WORLD 6 · THE LAST NOTE SKIP SCENE Dot Pokey. I have to tell you something. I tried to make it funny the whole way over. I got as far as a pelican, and then I c"}
+  SAID 21s x2342: DotWhen my cheeks puff, be STILL!
+  SAID 25.3s x2543: PokeyHe thinks we are lunch.
+  SAID 35.6s x3664: FIND CARD closed
+  SAID 39.9s x4061: DotI'm saving a joke for halfway. A real one. Remind me.Tap here when you've read it. I'll wait!
+  SAID 52.6s x5293: DotNobody looking? Hop over!
+  SAID 84.6s x8850: DotI can't look. You look.
+  SAID 108.3s x9904: DotUp, up, before the mangrove gets ideas.
+== 6-6 3f7cf1c13514c8979a84252f14d7d33febcb0db0
+{"stage":"6-6","bot":"child","setting":"normal","orient":"upright","wall":232,"end":"shrine","g":194.7,"x":28906,"exitX":28938,"lost":[],"hits":[],"rescues":0,"taps":0,"cardTaps":0,"pageErrors":0,"consoleErrors":0,"err":"","plats":[96,96],"endText":"STAGE CLEARED! Stage 6-6 · Lights in the Roots Normal NEW MEDALS Not a scratch! Pokey got through without a single bump. TIME 3:15 SCORE 4,700 BEST New! PETALS "}
+  SAID 64.5s x7046: FlickerDon't look at me. Look where I'm lighting.
+== 6-7 
+{"stage":"6-7","bot":"child","setting":"normal","orient":"upright","wall":199,"end":"shrine","g":160.8,"x":15841,"exitX":15878,"lost":[],"hits":[],"rescues":0,"taps":1,"cardTaps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[159,159],"endText":"STAGE CLEARED! Stage 6-7 · The Old Mill Normal NEW MEDALS Slow and steady! The sloth way, and it works. TIME 2:41 SCORE 0 YOUR BEST 0 HITS TAKEN 2 FOES 0 Meeca'"}
+  SAID 5.1s x3980: PokeyThree wheels. Which one first?
+  SAID 28.6s x1926: PokeyOh. It was me.
+  SAID 88.1s x8090: He doesn't touch the sealed note. He knows exactly where it is.
+  SAID 132.6s x13194: The petal warms on his wrist until he's back on his feet.
+== 6-8 4fbffa7bdfe297ca5caf0a4e50bcc755fc4e632a
+{"stage":"6-8","bot":"child","setting":"normal","orient":"upright","wall":209,"end":"shrine","g":172.7,"x":205,"exitX":170,"lost":[],"hits":[],"rescues":0,"taps":0,"cardTaps":0,"pageErrors":0,"consoleErrors":0,"err":"","plats":[84,84],"endText":"×3 Pokey She's waiting."}
+  SAID 17.5s x1560: FlickerIt's coming out of your foot!
+  SAID 63.8s x716: FlickerThat bit of paper just flew off.
+  SAID 161s x1177: FlickerThat's not me. That's the sun.
+  SAID 169.2s x618: FlickerSleep. I'll keep watch.
+  SAID 171.3s x306: Flicker+1Sleep. I'll keep watch.
+== 6-9 d33ec843db3764573c1b10ab2a2c146a7fbd8cb8
+{"stage":"6-9","bot":"child","setting":"normal","orient":"upright","wall":262,"end":"shrine","g":214.6,"x":28563,"exitX":28600,"lost":[],"hits":[],"rescues":0,"taps":3,"cardTaps":3,"pageErrors":0,"consoleErrors":0,"err":"","plats":[135,135],"endText":"STAGE CLEARED! Stage 6-9 · Everybody Was There Normal NEW MEDALS Not a scratch! Pokey got through without a single bump. TIME 3:35 SCORE 7,050 BEST New! PETALS "}
+  SAID 2.7s x415: PokeyNobody here. I'm very brave with nobody.
+  SAID 77.8s x10947: FlickerI'll go first. Don't watch me do it.
+  SAID 110.7s x15431: FlickerYou can't see me in this. I'm still here.
+  SAID 197.2s x27076: FlickerI'm helping.
+  SAID 206.3s x27857: PokeyThere it is.
+== hearts lost, no pictures
+6-1 child normal 1 shrine t 239 hearts lost 3 13289/1578@105 15410/1576@125 21770/1540@180
+6-1 child normal 2 shrine t 239 hearts lost 0 
+6-1 child normal 3 shrine t 236 hearts lost 1 14602/1576@116
+6-1 child normal 4 shrine t 228 hearts lost 2 23508/1540@185 24405/1530@193
+6-1 child normal 5 shrine t 236 hearts lost 1 17088/1580@130
+6-1 child normal 6 shrine t 242 hearts lost 1 16100/1540@126
+6-1 child normal 7 shrine t 237 hearts lost 1 23938/1560@198
+6-1 child normal 8 shrine t 226 hearts lost 0 
+6-2 child normal 1 shrine t 221 hearts lost 0 
+6-2 child normal 2 shrine t 204 hearts lost 0 
+6-2 child normal 3 shrine t 231 hearts lost 2 12693/628@135 14995/776@160
+6-2 child normal 4 shrine t 221 hearts lost 1 15646/774@159
+6-2 child normal 5 shrine t 225 hearts lost 1 15711/774@167
+6-2 child normal 6 shrine t 231 hearts lost 0 
+6-2 child normal 7 shrine t 242 hearts lost 1 18205/778@207
+6-2 child normal 8 shrine t 215 hearts lost 0 
+6-5 child normal 2 shrine t 264 hearts lost 8 5433/1510@64 5432/1510@69 5432/1510@74 5432/1510@79 5432/1510@84 5431/1510@92 5432/1510@97 5432/1510@102
+6-5 child normal 3 shrine t 260 hearts lost 8 5430/1510@56 5432/1510@61 5432/1510@66 5432/1510@71 5432/1510@75 5432/1510@85 5432/1510@90 5432/1510@95
+6-6 child normal 2 shrine t 188 hearts lost 1 15275/770@106
+6-6 child normal 3 shrine t 195 hearts lost 1 15334/770@105
+6-7 child normal 2 shrine t 147 hearts lost 0 
+6-7 child normal 3 shrine t 143 hearts lost 0 
+6-8 child normal 2 time t 700 hearts lost 2 761/1290@167 800/1290@172
+6-8 child normal 3 shrine t 188 hearts lost 3 749/2194@126 799/1290@161 785/1290@165
+6-9 child normal 2 shrine t 229 hearts lost 0 
+6-9 child normal 3 shrine t 240 hearts lost 0 
+6-3 child normal 1 shrine t 191 hearts lost 0 
+6-3 child normal 2 shrine t 203 hearts lost 0 
+6-4 child normal 2 shrine t 202 hearts lost 0 
+6-4 child normal 3 shrine t 189 hearts lost 0 
+== traces (time:x/y hearts)
+6-5 child easy 2 shrine harms {} trace 20:2750/1550h5 40:4912/1489h5 60:7117/1500h5 80:8941/1570h5 100:10663/1500h5 120:12056/1572h5 140:14345/1429h5 160:16500/1474h5 180:17006/1572h5 200:17006/1572h5 220:17828/1572h5 240:19917/1500h5
+6-5 child normal 4 shrine harms {"water@5550":1} trace 20:2327/1490h5 40:3973/1373h5 60:5293/1510h4 80:5561/1642h1 100:5764/1550h2 120:7740/1338h2 140:9185/1570h2 160:11092/1520h3 180:12690/1510h3 200:15650/1572h3 220:17711/1572h3 240:19943/1500h3
+6-5 kid normal 2 shrine harms {} trace 20:3226/1560h5 40:5430/1510h4 60:6352/1516h1 80:8851/1570h1 100:10763/1500h2 120:13750/1432h2 140:16061/1418h2 160:18917/1435h2
+6-8 child normal 2 time harms {} trace 10:1538/4890h5 20:481/4545h5 30:713/4140h5 40:1431/4140h5 50:1904/3750h5 60:891/3744h5 70:1468/3412h5 80:1557/2990h5 90:306/2748h5 100:980/2647h5 110:2102/2540h5 120:1660/2178h5 130:753/2194h5 140:1214/1694h5 150:2075/1389h5 160:878/1414h5 170:671/1225h4 180:1003/770h3 190:550/1062h3 200:170/606h3 210:170/606h3 220:169/606h3 230:169/606h3 240:171/606h3 250:171/606h3 260:170/606h3 270:169/606h3 280:169/606h3 290:171/606h3 300:173/606h3
