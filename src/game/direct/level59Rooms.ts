@@ -185,8 +185,9 @@ const answered: MakeRoom = (a, s) => {
     name: '13 and the leap', rise: door, way: [[138, 50], [226, 100], [314, 150], [405, 200], [240, up + 60], [px, up]], top: door + 97, low: 2, door: 45, left: true,
     beat: {
       floors: [shelf(a, 0, 90, 0), shelf(a, 364, 446, 200), shelf(a, 0, 58, door)],
-      // (the leap, the petal and the two jumps are one move, and the petals draw it: from the far bark he sees them, the light and the door in one view)
-      petals: (e ? [[250, 290]] : [[300, 262], [215, 262], [84, 262]]).map(([x, up]) => ({ x: a.x(x), floor: a.y(up), n: 1 })),
+      // (the leap, the petal and the two jumps are one move: Dot flies over it to the door ahead of him from the far bark, and a petal waits at the door's lip. No petal on the
+      //  flight itself: the pickup check reads the drop from the door back to the bark as a jump he must make, and every place on the leap hangs under that)
+      shows: [{ x: a.x(400), floor: a.y(200), to: { x: a.x(40), floor: a.y(door) } }], petals: [{ x: a.x(52), floor: a.y(door), n: 1 }],
       pads: [{ id: 'mirror', echo: 'last', at: LEAF.right.map((x, i) => ({ x: a.x(x), y: a.y(LEAF.up * (i + 1)) })) }],
       moons: [{ x: a.x(20), floor: a.y(door), pool: { x0: a.x(0), x1: a.x(px + 60) }, steps: [{ x: a.x(px), y: a.y(up), w, only: 'light' as const }] }],
     },

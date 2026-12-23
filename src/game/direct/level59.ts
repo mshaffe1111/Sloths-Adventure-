@@ -125,10 +125,10 @@ export function build59(s: Setting, only?: readonly string[], joined = true): Bu
   };
 
   // (the stairs are broken twice, a petal over each gap, and a deep hollow under both: the first screen asks for two real jumps, the second a little higher. A fall is
-  //  the climb back out, by a step at each gap's near side)
+  //  the climb back out, by a step at each gap's far side: at the near side it read as stairs down, and the kid ran on over it)
   beats.push({
     name: 'the broken stairs', x0: 0, x1: 1000,
-    floors: [g(0, 410, 0), g(410, 465, -85), g(465, 515, -170), g(515, 660, 45), g(660, 715, -38), g(715, 660 + step, -122), g(660 + step, 1000, 105)], flags: [flag(900, 105)], petals: petal([468, 95], [590, 45], [715, 150], [820, 105]),
+    floors: [g(0, 410, 0), g(410, 455, -170), g(455, 500, -85), g(500, 660, 45), g(660, 715, -122), g(715, 660 + step, -38), g(660 + step, 1000, 105)], flags: [flag(900, 105)], petals: petal([455, 95], [590, 45], [715, 150], [820, 105]),
     // (the menu: its card holds the words)
     tables: [{ x: 270, floor: y(0), card: LINES_59.menu }], says: [say(330, 0, LINES_59.trees, 'Dot')], lights: [candle(60, 0), candle(960, 105)],
   });
@@ -193,21 +193,21 @@ export function build59(s: Setting, only?: readonly string[], joined = true): Bu
   beats.push({ name: 'the last landing', x0: 6140, x1: 6310, floors: [t(6140, 6310, 2959)], flags: [flag(6200, 2959)], petals: petal([6296, 2959]), lights: [candle(6262, 2959)] });
   by([6225, 2959]);
   at('answered');
-  // (he comes out leftward, and up a vine: the table runs back right, over the last room. The shrine stands past everything he must reach:
+  // (he comes out leftward, up a climb, and over one last gap to the table's floor, the landing he came from 170 px under it: a miss is the climb again. The table runs back right, over the last room. The shrine stands past everything he must reach:
   //  the level's end stops him 35 px past it, at every height)
   beats.push({
     name: 'the last table', x0: 6010, x1: W.width,
-    floors: [t(6030, 6310, 3309, 60), cliff(5920, 6030, 3309, 3709, 60), t(6030, 6240, 3479), t(6240, W.width, 3479)], climbs: [{ x: 6110, top: y(3479), bottom: y(3309), holds: true }], flags: [flag(6240, 3309)],
+    floors: [t(6030, 6310, 3309, 60), cliff(5920, 6030, 3309, 3709, 60), t(6030, 6200, 3479), t(6200 + gap, W.width, 3479)], climbs: [{ x: 6110, top: y(3479), bottom: y(3309), holds: true }], flags: [flag(6240, 3309)],
     // (every try at once over the room that took him the most, then the last table, set for one, and the door's own two lines)
-    crowd: { x: 6230, floor: y(3479), say: LINES_59.crowd }, tables: [{ x: 6420, floor: y(3479), card: NAME_CARD }],
-    says: [say(6300, 3479, LINES_59.dust, 'Pokey'), say(6600, 3479, LINES_59.door, 'Pokey'), say(6680, 3479, LINES_59.doorOn, 'Pokey')], lights: [candle(6170, 3479), candle(6500, 3479), candle(6960, 3479)],
+    crowd: { x: 6335, floor: y(3479), say: LINES_59.crowd }, tables: [{ x: 6420, floor: y(3479), card: NAME_CARD }],
+    says: [say(6345, 3479, LINES_59.dust, 'Pokey'), say(6600, 3479, LINES_59.door, 'Pokey'), say(6680, 3479, LINES_59.doorOn, 'Pokey')], lights: [candle(6175, 3479), candle(6500, 3479), candle(6960, 3479)],
     // (and one more chair, behind his own table, that would so like to come along: walked by, it only bows; who stops with his back to it is asked to sit)
-    petals: petal([6280, 3479], [6710, 3479]),
+    petals: petal([6255, 3550], [6710, 3479]),
     chairs: [{ x0: 6525, x1: 6645, floor: y(3479), at: [6585], id: 'one-more' }],
   });
   by([6270, 3309], [6110, 3309]);
   way.push({ x: 6110, y: y(3479), rope: true });
-  by([6190, 3479], [W.exit, 3479]);
+  by([6180, 3479], [6330, 3479], [W.exit, 3479]);
   // (`joined` false: every room's floors its own, as the rooms lay them: w5ReachPieces.test.ts plants the rooms' lesson on that)
   if (joined) oneFloor(beats);
   // (Easy: a heart at every flag, clear of any petal there: the lead, 12-22. The golden post is a flag too: one heart between the two)
