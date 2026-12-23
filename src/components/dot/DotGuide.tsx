@@ -221,7 +221,7 @@ interface Plan {
 }
 
 /** everything one run of a stage keeps: the queue, the watches, the story bookkeeping and Dot's flight */
-class GuideRun {
+export class GuideRun {
   view: GuideView = emptyGuideView();
   /** Worlds 1-4 have Dot toned down (dotGuide.ts CALM); not Dot's own flight */
   queue: GuideQueue;
@@ -262,7 +262,10 @@ class GuideRun {
   dotSay: DotSay;
   storyOn = waysideEnabled();
   applies: boolean;
-  dot: boolean;
+  /** she is by him at this point of the story (wayside.ts dotPresent) */
+  private readonly here: boolean;
+  /** and here, by the level's own word (dotAway.ts) */
+  get dot(): boolean { return this.here && !this.view.dotAway; }
   world: number;
   mini: number;
   stageId: string;
@@ -347,8 +350,8 @@ class GuideRun {
   linesHold = (): boolean => this.queue.ownPending(this.clock);
   /** the thing a line is about (GuideLine.pastX) is behind him, the way the stage travels (dotBehind.ts; ENG-DQ) */
   behind = (l: GuideLine): boolean => l.pastX !== undefined && thingBehind(l.pastX, this.view);
-  /** the line's speaker stands in the stage and none of them is on the screen: not said (TickEnv.voiceless; speaker.ts) */
-  voiceless = (l: GuideLine): boolean => !!SPEAKER_KIND[l.who] && !speakerOn(l.who, this.view.w5, this.view.px, viewNow(this.view));
+  /** the line's speaker stands in the stage and none of them is on the screen, or it is Dot's and she is away here (dotAway.ts): not said (TickEnv.voiceless; speaker.ts) */
+  voiceless = (l: GuideLine): boolean => (l.who === 'Dot' && !!this.view.dotAway) || (!!SPEAKER_KIND[l.who] && !speakerOn(l.who, this.view.w5, this.view.px, viewNow(this.view)));
   /** a place (world px) is off the screen (GuideLine.moment) */
   offView = (at: { x: number; y: number }): boolean => offScreen(this.view, at);
   /** since when (her clock, ms) each want a line is about has been out of the camera's view (engine.ts wantInView) */
@@ -391,7 +394,7 @@ class GuideRun {
     this.stageId = level.id;
     this.replay = stageCleared(level.id);
     this.applies = waysideApplies(level);
-    this.dot = dotPresent(this.world, this.mini);
+    this.here = dotPresent(this.world, this.mini);
     this.L = wasShown(this.world, this.mini, 'L');
     this.H = wasShown(this.world, this.mini, 'H');
     this.I = wasShown(this.world, this.mini, 'I');
@@ -420,6 +423,7 @@ class GuideRun {
 
   /** queue a line if Dot's help lets it through */
   say(l: GuideLine): void {
+    if (l.who === 'Dot' && this.view.dotAway) return; // (she is away here, dotAway.ts)
     this.dotSay.storyOn = this.storyOn;
     this.dotSay.say(l, this.clock);
   }
@@ -1210,7 +1214,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
       }
       run.wasReveal = v.reveal;
       run.engineNow = latest.current.engine;
-      run.lastEnv = { danger, hold: cardUp, roomDoor: run.view.roomDoor, room: run.view.room, moveCount: run.countMove, swinging: run.view.swinging, gone: run.gone, stale: run.stale, late: run.late, nearGoal: run.nearGoal, behind: run.behind, away: run.away, voiceless: run.voiceless, offView: run.offView, hush: v.reveal ? run.hushReveal : inRoom ? run.hushRoom : undefined, px: run.view.px,
+      run.lastEnv = { danger, hold: cardUp, roomDoor: run.view.roomDoor, room: run.view.room, moveCount: run.countMove, swinging: run.view.swinging, offFeet: !v.onFeet, gone: run.gone, stale: run.stale, late: run.late, nearGoal: run.nearGoal, behind: run.behind, away: run.away, voiceless: run.voiceless, offView: run.offView, hush: v.reveal ? run.hushReveal : inRoom ? run.hushRoom : undefined, px: run.view.px,
         // (ENG-DOTQ: a kit line about a thing a line the level lays names just ahead waits behind it, dotTips laidAhead)
         laidAhead: (l) => !!l.mech && laidAhead(l.mech, v.hints, v.px, v.travel === 'right' ? 1 : v.travel === 'left' ? -1 : 0),
         // (and a repeat does not start with the level's own line due within her flight and the blink floor's walk ahead, the lead 12:52 and
@@ -1759,9 +1763,11 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
           ratio: latest.current.ratio,
           playedMs: run.clock,
           hurtAgoMs: run.hurtAt >= 0 ? run.clock - run.hurtAt : undefined,
+          offFeet: !v.onFeet,
           lost: run.hurtLost,
           by: run.hurtBy,
           things: v.things,
+          dotAway: v.dotAway,
           lastHurtMs: run.hurtSaid >= 0 ? run.clock - run.hurtSaid : undefined,
           shownL: run.L,
           shownH: run.H,
@@ -1866,7 +1872,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
         >
           {art && <canvas ref={bubArt} className="dg-bub-art" aria-hidden="true" />}
           {art ? <span ref={tailRef} className="dg-ptail" aria-hidden="true" style={pieceStyle('tail', TAIL_W)} /> : <span className="dg-tail b" />}
-          {tag && <span className={`dg-tag ${tag === 'Pokey' ? 'pokey' : tag === 'Flicker' ? 'flicker' : tag === 'Butler' ? 'butler' : ''}`}>{tag}</span>}
+          {tag && <span className={`dg-tag ${tag === 'Pokey' ? 'pokey' : tag === 'Flicker' ? 'flicker' : tag === 'Butler' ? 'butler' : tag === 'Otter' ? 'otter' : ''}`}>{tag}</span>}
           <span ref={moreRef} className="dg-more" hidden aria-label="More from Dot after this" />
           <div className="dg-bub-body">
             <p>{l.counted && props.count ? countedText(l.text, props.count.target - props.count.cur) : l.text}</p>
