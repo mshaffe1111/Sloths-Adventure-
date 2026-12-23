@@ -1032,6 +1032,13 @@ export function letMirrorGo(): void {
 }
 /** a light on the water now, for the drawing: its middle, and half its lit width at the top */
 export interface LampOn { x: number; r: number }
+/** behind the ground, along a lit gray's bed: its last colour, from just over the bed to where the ground's own soil is whole */
+export function drawUnderDeep(ctx: CanvasRenderingContext2D, r: OpenWaterRow, v: WaterView, a: number, b: number) {
+  const x0 = Math.max(v.x0, a), x1 = Math.min(v.x1, b), y0 = Math.max(v.y0, r.bed - 6), y1 = Math.min(v.y1, r.bed + UNDER_BED + 2);
+  if (x1 <= x0 || y1 <= y0) return;
+  ctx.fillStyle = `rgb(${grayFoot().join(', ')})`;
+  ctx.fillRect(x0, y0, x1 - x0, y1 - y0);
+}
 /** under and round the lights (`soil`: which ends lie at a bank; at the others clear water meets it and the gray comes in softly): the bed's own water, weed and sand lying still, the murk over them parted under each light, the gray over all of it */
 export function drawDeep(ctx: CanvasRenderingContext2D, r: OpenWaterRow, beds: readonly Bed[], lamps: readonly LampOn[], time: number, v: WaterView, soil: { l: boolean; r: boolean }) {
   const depth = r.bed - r.y, x0 = snap(Math.max(v.x0, r.x0)), x1 = snap(Math.min(v.x1, r.x1)), top = r.bed - MURK.up, high = MURK.up + MURK.down;
