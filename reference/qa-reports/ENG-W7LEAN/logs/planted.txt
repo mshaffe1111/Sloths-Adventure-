@@ -50,3 +50,12 @@ RED   the wall does not wait for its breath | 2 | not ok 47 - on foot, up its vi
 RED   it sinks away from under him | 1 | not ok 50 - home: it turns over once, breathes in, and the wall goes down on its one long breath out
 RED   asleep, it is still a wall | 2 | not ok 47 - on foot, up its vines, by three hands: every room to its open wall; and twelve pushes at; not ok 5
 RED   it turns half over | 1 | not ok 50 - home: it turns over once, breathes in, and the wall goes down on its one long breath out
+-- the right one stirs, the way off a vine (6:08 PM ET): two were green at first, their tests mended
+RED   nobody counts his wrong pushes | 2 | not ok 53 - normal: the right one stirs: after two wrong pushes from one place the stone that is 
+RED   the count never begins again | 2 | not ok 53 - normal: the right one stirs: after two wrong pushes from one place the stone that is ne
+RED   it looks the wrong way | 2 | not ok 53 - normal: the right one stirs: after two wrong pushes from one place the stone that is nex; not
+RED   it lies down over its hollow and is not home | 1 | not ok 51 - let go a little short of its hollow, it settles into it, and is home
+RED   a leap flies over the ledge | 1 | not ok 49 - off a vine beside a ledge a leap toward it lands on it, not over it: thumb to the side a
+RED   a leap at a full ledge goes under it | 1 | not ok 49 - off a vine beside a ledge a leap toward it lands on it, not over it: thumb to t
+RED   on Normal it stirs after one
+RED   the step off is as far out as a leap

@@ -3,7 +3,7 @@
  * you can't pull, so every push is a promise. DEV only; in no world's list. A toy HARNESS (generalitycheck.ts exempts *Harness.ts): it names its id.
  * A room is plain numbers: x from its left end, `up` over its lowest floor.
  */
-import { HEAD, type RollerRow } from '../roller.ts';
+import { HEAD, type NextTable, type RollerRow } from '../roller.ts';
 import { ROOMS_77 } from './rooms77.ts';
 import type { Climb, DirectLayout, Floor, Setting } from './lay.ts';
 
@@ -20,6 +20,8 @@ export interface BrinkRoom {
   hollow: readonly [number, number];
   /** every arrangement it can still be done from (roller.ts lies) */
   keeps?: readonly string[];
+  /** from each of them, the stone that is next and which way (roller.ts NextTable) */
+  next?: NextTable;
   /** the ways up: x, the ledge it goes to, bottom */
   vines?: ReadonlyArray<readonly [number, number, number]>;
   /** x0, x1, up at x0, up at x1: walked on, and the little one gets away on it */
@@ -52,7 +54,7 @@ export function brinkRooms(rooms: readonly BrinkRoom[], from = 0): DirectLayout 
       way: 1, holes: [], stones: r.stones.map((s) => ({ id: s.id, x: X + s.mid - s.size / 2, floor: F - s.up, size: s.size, ...(s.little ? { little: true as const } : {}) })),
       hollow: { x: X + r.hollow[0], floor: F - r.hollow[1], of: r.stones.find((s) => s.little)!.id }, gate: { x: X + r.w, w: 26, h: 290, floor: F - r.out },
       edges: {
-        bounds: [X, X + r.w], cell: 80, base: F, view: [F - Math.max(...r.floors.map((f) => f[2])) - 90, F], ...(vines.length ? { vines } : {}), ...(r.keeps ? { keeps: r.keeps } : {}),
+        bounds: [X, X + r.w], cell: 80, base: F, view: [F - Math.max(...r.floors.map((f) => f[2])) - 90, F], ...(vines.length ? { vines } : {}), ...(r.keeps ? { keeps: r.keeps } : {}), ...(r.next ? { next: r.next } : {}),
         ...(r.slope ? { slope: { x0: X + r.slope[0], x1: X + r.slope[1], y0: F - r.slope[2], y1: F - r.slope[3] } } : {}),
       },
     });

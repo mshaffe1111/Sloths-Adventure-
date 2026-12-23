@@ -7,7 +7,7 @@ import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece
 import type { Platform, Vine } from '../types.ts';
 import { sound } from '../audio.ts';
 import { breathNow } from '../faceStone.ts';
-import { CATCH, NAP, napNow, givesNow, LEAN, leanBreath, leanFace, newRollerRun, rollerLook, solidNow, stepRoller, inHollow, lies, onMoss, slopeAt, type Around, type RollerEvent, type RollerLaid, type RollerRun, type RollerStone } from '../roller.ts';
+import { CATCH, NAP, napNow, STIR, givesNow, LEAN, leanBreath, leanFace, newRollerRun, rollerLook, solidNow, stepRoller, inHollow, lies, onMoss, slopeAt, type Around, type RollerEvent, type RollerLaid, type RollerRun, type RollerStone } from '../roller.ts';
 import { drawGate, drawHollow, drawRim, drawSigh, drawMoss, drawRoller, drawSlip, drawSlope, drawVine, drawWorn } from '../rollerArt.ts';
 
 /** half his body, as the walls hold him (engine.ts) */
@@ -36,15 +36,18 @@ export class RollerPiece implements StagePiece {
   readonly waits: number[] = [];
   /** rooms with edges: the stone that lies in a new place, not judged yet */
   private readonly due: Array<Live | undefined> = [];
+  /** rooms with edges: how many pushes were wrong from the arrangement they lie in; who is next, stirring (s), and which way */
+  readonly stir: Array<{ at: string; wrong: number; who?: Live; to: 1 | -1; t: number }>;
   /** the ways up in its rooms: a stone that lies across a vine's foot is what the vine ends on (he climbed
    *  down through it), and one that lies at the end of the ledge it goes to is what he comes off it on to (it stood where he comes up, and shut him out) */
   private readonly hung: ReadonlyArray<{ row: number; vine: Vine; top: number; bottom: number }>;
   private readonly his = { x: 0, y: 0 };
   private readonly at = { x: 0, y: 0 };
   constructor(readonly rows: readonly RollerLaid[], vines: readonly Vine[] = []) {
-    this.hung = rows.flatMap((l, row) => (l.edges?.vines ?? []).flatMap((v) => { const vine = vines.find((q) => q.vineType === 'tree_climb' && Math.abs(q.x - v.x) < 1 && Math.abs(q.topY - v.top) < 1); return vine ? [{ row, vine, top: v.top, bottom: v.bottom }] : []; }));
+    this.hung = rows.flatMap((l, row) => (l.edges?.vines ?? []).flatMap((v) => { const vine = vines.find((q) => q.vineType === 'tree_climb' && Math.abs(q.x - v.x) < 1 && Math.abs(q.topY - v.top) < 1); if (vine) vine.step = true; return vine ? [{ row, vine, top: v.top, bottom: v.bottom }] : []; }));
     this.stones = rows.flatMap((l, row) => l.stones.map((s) => ({ s, r: newRollerRun(s), face: 0, was: 0, quarter: 0, row, gives: 0, wait: 0 })));
     this.ways = rows.map(() => ({ t: 0, k: 0 }));
+    this.stir = rows.map(() => ({ at: '', wrong: 0, to: 1, t: 0 }));
   }
   private find(host: PieceHost) {
     for (const q of this.stones) if (!q.plat || !host.platforms.includes(q.plat)) q.plat = host.platforms.find((p) => p.id === this.rows[q.row].ids[q.s.id]);
@@ -132,6 +135,7 @@ export class RollerPiece implements StagePiece {
       if (E && r.phase === 'bed' && p.y > r.y + 8 && p.y - p.height < r.y + s.size && p.x + HALF > r.x && p.x - HALF < r.x + s.size) p.x = p.x < r.x + s.size / 2 ? r.x - HALF : r.x + s.size + HALF;
       // (it lies somewhere else now, however it came to rest there: the room is judged once all lie still)
       if (E?.keeps && was !== 'sleep' && r.phase === 'sleep' && (Math.abs(r.x - r.last.x) > 2 || Math.abs(r.y + s.size - r.last.floor) > 2)) this.due[q.row] = q;
+      if (E && ev === 'laugh') this.stir[q.row].wrong++;
       if (E && ev === 'lean') for (const z of all) if (z !== q && z.r.lost > 0) z.r.lost = 0;
       if (!ev) continue;
       this.log.push({ t: host.t, id: s.id, what: ev, ...(ev === 'let' || ev === 'go' ? { s: ev === 'go' ? r.breath : t } : {}) });
@@ -148,6 +152,7 @@ export class RollerPiece implements StagePiece {
       this.due[i] = undefined;
       if (!E.keeps!.includes(lies(E, all))) { q.r.lost = breathNow(host.easy); q.r.hold = 0; }
     });
+    this.stirs(dt, host);
     this.rows.forEach((l, i) => {
       const w = l.gate ?? l.catch?.gate, gate = w && host.platforms.find((p) => p.id === l.gateId), home = this.stones.find((q) => q.row === i && q.s.id === (l.catch ?? l.hollow)!.of)!, o = this.ways[i];
       // (a breath after the little one sleeps where it was wanted; once begun, it opens for good)
@@ -191,6 +196,18 @@ export class RollerPiece implements StagePiece {
 
   /** the little one, home in a room with edges: it naps (roller.ts NAP) */
   private naps(q: Live): boolean { const l = this.rows[q.row]; return !!l.edges && q.r.phase === 'in' && q.s.id === l.hollow?.of; }
+  /** THE RIGHT ONE STIRS (roller.ts STIR): all lie still, and he has been wrong from here before. A push on anybody shuts the eye; a new arrangement starts the count again */
+  private stirs(dt: number, host: PieceHost) {
+    this.rows.forEach((l, i) => {
+      const E = l.edges, o = this.stir[i];
+      if (!E?.next) return;
+      const all = this.stones.filter((q) => q.row === i), still = all.every((q) => q.r.phase === 'sleep' && !(q.r.lost >= 0)), at = still ? lies(E, all) : '';
+      if (still && at !== o.at) { o.at = at; o.wrong = 0; }
+      const next = still && o.wrong >= STIR.after[host.easy ? 'easy' : 'normal'] ? E.next[at] : undefined;
+      if (!next) { o.who = undefined; o.t = 0; return; }
+      o.who = all.find((q) => lies(E, [q]) === next[0]); o.to = next[1]; o.t += dt;
+    });
+  }
   /** these wake, laugh and go back to where they first lay */
   private again(all: readonly Live[], t: number) {
     for (const { s, r } of all) if (r.phase !== 'wake' && r.phase !== 'laugh' && r.phase !== 'home') { Object.assign(r, { last: { x: s.x, floor: s.floor }, phase: 'wake', t: 0, v: 0, vy: 0, lost: NaN, loose: false }); this.log.push({ t, id: s.id, what: 'wake' }); }
@@ -216,9 +233,13 @@ export class RollerPiece implements StagePiece {
         const n = Math.max(1, Math.round(r.breath / 0.55)), k = (r.t / r.breath) * n;
         drawSlip(ctx, p.x - r.dir * 22, r.y + s.size, -r.dir as 1 | -1, k % 1);
       }
+      // (it is next: one eye, the one on that side, toward its edge)
+      const stir = this.stir[q.row], next = stir.who === q && r.phase === 'sleep';
+      if (next) { look.near = Math.min(1, stir.t / STIR.opens); look.at = 1; }
       const beside = look.other ? this.stones.find((z) => z !== q && z.row === q.row) : undefined;
       this.at.x = beside ? beside.r.x + beside.s.size / 2 : this.his.x; this.at.y = beside ? beside.r.y + beside.s.size / 2 : this.his.y;
-      drawRoller(ctx, r.x + q.gives, r.y + sunk, s.size, !!s.little, look, flat + (nap ? nap.turn * r.dir : 0), q.face + (nap ? nap.turn * r.dir : 0), -r.dir as 1 | -1, this.at, nap);
+      if (next) { this.at.x = r.x + s.size / 2 + stir.to * 300; this.at.y = r.y + s.size / 2 + 60; }
+      drawRoller(ctx, r.x + q.gives, r.y + sunk, s.size, !!s.little, look, flat + (nap ? nap.turn * r.dir : 0), q.face + (nap ? nap.turn * r.dir : 0), next ? stir.to : -r.dir as 1 | -1, this.at, nap);
       if (nap) { drawRim(ctx, r.x + s.size / 2, r.y + s.size, s.size / 2); drawSigh(ctx, r.x + s.size / 2 + r.dir * 4, r.y + sunk + s.size * 0.62, r.dir, (r.t - NAP.turn - NAP.in) / NAP.out, nap.bubble); }
     }
     // (the tufts stand in front of a stone's foot: it lies in them)

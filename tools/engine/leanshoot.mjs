@@ -106,6 +106,7 @@ const SCENES = {
     L = of(1, 'little'); let B = of(1, 'big1');
     await lean(L, X[1] + 73, 240, 1, 'tip', 0.1); await h.shot('2a-over-the-edge', st); await off(); await till(h, L, 'sleep', 1); await h.shot('2b-that-was-no-good', st);
     await till(h, L, 'laugh', 0.4); await h.shot('2c-laughs', st); await till(h, L, 'home', 0.25); await h.shot('2d-that-row-back', st); await till(h, L, 'sleep', 0.2);
+    await lean(L, X[1] + 73, 240, 1, 'fall', 0); await off(); await till(h, L, 'laugh', 0); await till(h, L, 'sleep', 0.1); await h.step(400); await h.shot('2x-the-right-one-stirs', st);
     await push(B, X[1] + 501, 0, -1); await h.shot('2e-a-floor', st);
     // 3: on his back
     B = of(2, 'big1'); L = of(2, 'little');
