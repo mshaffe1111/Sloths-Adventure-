@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { FIRST_WALL, flight72, GROUND_72, layout72, places72, SECOND_WALL, SILLS_72, STARTS_72, WALL_72, WALL_TOY_72, type Storey, type WallAt } from './direct/level72.ts';
 import { STONE } from './climbStones.ts';
+import { NOSE } from './sneeze.ts';
 import { layDirect } from './direct/lay.ts';
 import { buildThreadFixtureStage, threadFixtureLevel } from './threadFixtureStage.ts';
 
@@ -48,12 +49,23 @@ test('the stones: from each to the next one hop up, and a plain flick from its m
   });
 });
 
-test('the crux: sneezed up he comes over the stone he asked, and never up to the next', () => {
-  const s = SECOND_WALL[SECOND_WALL.length - 2], [asked, next, , caught] = s.stones.map((q) => q[1]);
-  assert.ok(s.nose!.up >= caught + 40 && s.nose!.up <= next - 15, `thrown to ${s.nose!.up}: ${caught} and ${next}`);
-  assert.ok(caught - s.nose!.over > 200, 'nor does a double hop off the nose reach it');
-  // (the stone he treads on below is the one that comes out over the nose: three places on)
-  assert.equal(s.stones.findIndex((q) => q[1] === caught) - s.stones.findIndex((q) => q[1] === asked), 3);
+test('no nose repeats itself: sneezed up with no thumb at all he comes down on ground over it, and from there a hop or a stone that follows him leads on', () => {
+  for (const [name, storeys, W] of walls('normal')) storeys.forEach((s, k) => {
+    if (!s.nose) return;
+    const at = `${name} wall, storey ${k + 1}`, grounds: Array<readonly [number, number, number]> = [[0, WALL_72.shaft, s.h], ...(s.shelf ? [s.shelf] : [])], half = (NOSE.w * (s.nose.small ?? 1)) / 2;
+    const over = grounds.filter(([a, b, h]) => h > s.nose!.over + 200 && h <= s.nose!.up - 40 && a <= s.nose!.x - half && b >= s.nose!.x + half);
+    assert.ok(over.length, `${at}: thrown to ${s.nose.up} he comes down on the nose again`);
+    // (what waits over that ground: the floor itself, or the lowest place of a stone over it, one hop up. A stone goes to its own lowest place over his feet by itself: climbStones.ts own)
+    const g = Math.max(...over.map((q) => q[2])), next = Math.min(s.h, ...s.stones.map((q) => q[1]).filter((h) => h > g));
+    assert.ok(g === s.h || next - g <= EASY_HOP, `${at}: from ${g} the next hold is at ${next}`);
+  });
+});
+
+test('the crux: the stone he treads on below is the one that waits over the shelf, three places on; and neither a double hop nor the sneeze leads past the shelf', () => {
+  const s = SECOND_WALL[SECOND_WALL.length - 2], asked = 0, caught = s.stones.findIndex((q) => q[1] > s.shelf![2] && q[1] - s.shelf![2] <= EASY_HOP);
+  assert.equal(caught - asked, 3);
+  assert.ok(s.shelf![2] - s.stones[asked][1] > 200, 'no double hop from the stone to the shelf: the nose is the way');
+  assert.ok(s.nose!.up < s.stones[caught][1], 'the sneeze does not carry him past the shelf');
 });
 
 test('outside: six sills; Easy has them wider and nearer; under them the garden, and the way back up at its end', () => {

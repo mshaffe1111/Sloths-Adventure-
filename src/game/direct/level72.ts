@@ -6,7 +6,7 @@
  *   THE FIRST WALL  storeys 1 to 6. In front the three stones (climbStones.ts), quick; behind the wall a stair of heavy beams, long and safe, in by a door on every floor. On the sixth a great
  *                   face: he must stop, and is sneezed up into daylight
  *   OUTSIDE         one row of six sills over the garden, on each a stone bird asleep on its petal; under them the garden's own way, longer, up by the one brown vine that still holds
- *   THE SECOND WALL storeys 7 to 16, harder by looking and never by finer thumbs: the sides changed, stones that cross the water, the noses on 12 and 15; on 15 the stone has to be asked first
+ *   THE SECOND WALL storeys 7 to 16, harder by looking and never by finer thumbs: the sides changed, stones that cross the water, the noses on 12 and 15; on 15 the nose is the only way on, and a stone asked before it is there in time
  *   THE TOP         the great stone bird asleep on its gate: the level's door. He hangs from its feet, and it flies him past his whole climb
  *
  * NOT REGISTERED YET (registry.ts; the old 7-2 is still the game's): played as the toy 7-52 (`?fixture=climb`, `window.__play('7-52')`; as a page `build.py --toy climb`) till the lead says so.
@@ -24,7 +24,7 @@ export const WALL_72 = { shaft: 420, wall: 26, plank: 72, peg: 44, door: 132, fl
 type At = readonly [number, number];
 /** a storey: how high; its stones in their one order [middle from the shaft's left side, px over its floor]; the beams of its stair (odd: in at the far end, out at the near one); over which stones a petal
  *  hangs; on which beams a bird sleeps at the far end; a nose: its middle, how high its ledge is, how high it throws him over the floor, and the petals over it */
-export interface Storey { h: number; stones: readonly At[]; beams: number; petals?: readonly number[]; birds?: readonly number[]; nose?: { x: number; over: number; up: number; small?: number; petals: readonly At[] }; flag?: true; heart?: true; /** how wide the stair's room is (px; ROOM_72): as narrow as it can be with the stair still a third longer than the stones for the quickest thumb there is (water/cheat.mjs, 12-23) */ room?: number }
+export interface Storey { h: number; stones: readonly At[]; beams: number; petals?: readonly number[]; birds?: readonly number[]; nose?: { x: number; over: number; up: number; small?: number; petals: readonly At[] }; /** a plain ledge across the shaft [from, to, px over the storey's floor] */ shelf?: readonly [number, number, number]; flag?: true; heart?: true; /** how wide the stair's room is (px; ROOM_72): as narrow as it can be with the stair still a third longer than the stones for the quickest thumb there is (water/cheat.mjs, 12-23) */ room?: number }
 const RIGHT: readonly At[] = [[285, 82], [378, 165], [285, 248]], FIVE: readonly At[] = [...RIGHT, [378, 330], [285, 412]], left = (l: readonly At[]): At[] => l.map(([x, h]) => [WALL_72.shaft - x, h]);
 export const ROOM_72 = 540;
 export const FIRST_WALL: readonly Storey[] = [
@@ -46,8 +46,9 @@ export const SECOND_WALL: readonly Storey[] = [
   { h: 600, stones: [], beams: 3, room: 380, birds: [1], nose: { x: 290, over: 70, up: 670, small: 0.72, petals: [[260, 300], [260, 400], [260, 500]] }, heart: true },
   { h: 495, stones: [[378, 82], [265, 165], [140, 248], [265, 330], [378, 412]], beams: 3, room: 465, petals: [2, 4], birds: [2] },
   { h: 495, stones: [[50, 82], [170, 165], [290, 248], [378, 330], [265, 412]], beams: 3, room: 530, petals: [1, 3], birds: [1], flag: true },
-  // THE CRUX: the stone at 82 is the one that comes out at 430, and only once he has trodden on it. The sneeze takes him to 490, 22 short of the stone at 512: at 530 one lean took him past the whole question
-  { h: 677, stones: [[378, 82], [378, 512], [285, 595], [295, 430]], beams: 3, room: 600, petals: [1, 3], birds: [0], nose: { x: 260, over: 70, up: 490, small: 0.7, petals: [] }, heart: true },
+  // THE CRUX: no stone leads up from the one at 82 but the nose. The sneeze alone always sets him down on a shelf (nothing in this world repeats itself without telling him why: READ-2 and the lead, 12-23;
+  // before, who did not ask the stone first came down on the nose again, for ever). The stone at 82 is the one that comes out over the shelf: asked first it is there already, else it follows him, a breath later
+  { h: 674, stones: [[378, 82], [378, 505], [285, 590], [295, 421]], beams: 3, room: 600, petals: [1, 3], birds: [0], nose: { x: 260, over: 70, up: 410, small: 0.7, petals: [] }, shelf: [120, 420, 337], heart: true },
   { h: 825, stones: [[50, 82], [170, 165], [290, 248], [378, 330], [265, 412], [140, 495], [265, 577], [378, 660], [265, 742]], beams: 5, room: 650, petals: [1, 3, 5, 7], birds: [0, 3], flag: true },
 ];
 
@@ -92,6 +93,7 @@ function layWall(storeys: readonly Storey[], W: WallAt, turn: number): Laid {
     for (const i of s.petals ?? []) out.petals.push({ x: W.places[n + i].x, floor: W.places[n + i].y, n: 1 });
     for (const [x, h] of s.nose?.petals ?? []) out.petals.push({ x: W.x0 + x, floor: y - h, n: 1 });
     if (s.nose) out.noses.push({ x: W.x0 + s.nose.x, y: y - s.nose.over, rise: s.nose.up - s.nose.over, ...(s.nose.small ? { small: s.nose.small } : {}) });
+    if (s.shelf) out.floors.push(slab(W.x0 + s.shelf[0], W.x0 + s.shelf[1], y - s.shelf[2], T.floor));
     if (s.flag) out.flags.push({ x: W.x0 + 70, floor: y });
     if (s.heart) out.hearts.push({ x: W.x0 + 40, floor: y });
     n += s.stones.length;

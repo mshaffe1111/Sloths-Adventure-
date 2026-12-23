@@ -42,7 +42,7 @@ const M = await page.evaluate(() => {
   const still = P.filter((q) => !stones.has(q.id) && !noses.has(q.id));
   return {
     walls: st.climbStones.map((c, row) => ({
-      row, x0: c.x0, x1: c.x1, floors: [...new Set(still.filter((q) => q.x0 < c.x0 + 160 && q.x1 >= c.x1 - 1 && q.h !== 26).map((q) => q.y))].sort((a, b) => b - a),
+      row, x0: c.x0, x1: c.x1, floors: [...new Set(still.filter((q) => q.x0 < c.x0 + 40 && q.x1 >= c.x1 - 1 && q.h !== 26).map((q) => q.y))].sort((a, b) => b - a),
       places: c.stones.flatMap((s, stone) => s.places.map((q, at) => ({ x: q.x, y: q.y, stone, at }))).sort((a, b) => b.y - a.y),
       noses: st.noses.filter((n) => n.x > c.x0 && n.x < c.x1).map((n) => ({ x: n.x, y: n.y })),
       steps: still.filter((q) => q.x1 <= c.x0 - 25 && q.x0 >= c.x0 - 26 - 700 && q.h <= 30),
