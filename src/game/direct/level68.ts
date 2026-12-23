@@ -216,7 +216,7 @@ export function build68(s: Setting, to = 9): { layout: DirectLayout; marks: Mark
     //  His petals hang where the clear water comes to, over the branch: none of them asks him to let go early)
     say(LAST.x1 - 590, LAST.up, LINES_68.sun, { on: tideMoves('gray', 0), band: undefined });
     // (as he swims for the steps, the water risen under him; the next one on the last step before the door)
-    say(800, CARRY.high, LINES_68.sleep, { on: tideMoves('gray', 0), band: [Y(CARRY.high + 40), Y(LAST.up + 25)] });
+    say(480, CARRY.high, LINES_68.sleep, { on: tideMoves('gray', 0), band: [Y(CARRY.high + 40), Y(LAST.up + 25)] });
     for (const [x, up] of [[1480, 4050], [1180, 4100]] as const) petal(x, up, 0);
     beat('12 the ruins');
     // (out of the water he goes on the way he swam, up broad steps into the sun; the door stands before it. Sleep and she: said before the last floor, nobody speaks over the look back)
