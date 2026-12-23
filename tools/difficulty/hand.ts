@@ -1,5 +1,6 @@
 /**
- * VERSION 1, 2026-12-23. FROZEN for this release (the lead, 12-23): every level reads by the same hand, so nobody edits it; what is wrong goes to the lead.
+ * VERSION 1.1, 2026-12-23 (over 1: in a level with rooms, 5-9, he reads a flower by its own clock, which its room starts again, not the stage's; found by
+ * DIRECT-59. Elsewhere every number is version 1's to the digit). FROZEN for this release (the lead, 12-23): every level reads by the same hand, so nobody edits it; what is wrong goes to the lead.
  * A HUMAN HAND ON A CROSSING (the lead's shared tool, 2026-12-23; made of DIRECT-58's hand for the wave of 5-8 and DIRECT-57's for the leaps of 5-7).
  * The bots count right and hardly miss a leap, so a place they never lose says nothing about a person. This takes one crossing over and over in the
  * real engine with thumbs that are late by a random bit each time, and prints how many of 300 fall: a sure hand, an ordinary one, a child.
@@ -33,7 +34,7 @@ import type { Platform, Vine } from '../../src/game/types.ts';
 
 type Setting = 'normal' | 'easy';
 /** which hand a number was read by: name it with the number */
-export const VERSION = 'version 1, 2026-12-23';
+export const VERSION = 'version 1.1, 2026-12-23';
 export type Who = 'sure' | 'ordinary' | 'child';
 /** THE HABITS, ALL GUESSES (the lead and DIRECT-58, 12-22: "a sure hand up to 0.15 s late, an ordinary one up to 0.35 s, a child up to 0.6 s, and now and
  *  then one hop too early"). `late`: each thing he does comes 0 to this many seconds late, any lateness as likely as another. `early`: one hop in
@@ -65,22 +66,23 @@ function floorsAt(sim: RealPlay, s: Spot): Platform[] {
   // (a step that is a petal by light and bark by shade is two platforms at one place: he uses whichever is there)
   return c.filter((q) => Math.abs(q.x + q.width / 2 - best.x - best.width / 2) < 4 && Math.abs(q.width - best.width) < 8 && Math.abs(q.y - best.y) < 40);
 }
-type W5 = { moon?: { t: number; moons: ReadonlyArray<{ phase: number; dark?: true; follow?: true; steps: ReadonlyArray<{ petal?: number; bark?: number }> }> }; web?: { groups: ReadonlyArray<{ pads: ReadonlyArray<{ plat: number }> }>; at(i: number, k: number): { phase: string } } };
+type W5Flower = { phase: number; dark?: true; follow?: true; steps: ReadonlyArray<{ petal?: number; bark?: number }> };
+type W5 = { moon?: { moons: ReadonlyArray<W5Flower>; clock(m: W5Flower): number }; web?: { groups: ReadonlyArray<{ pads: ReadonlyArray<{ plat: number }> }>; at(i: number, k: number): { phase: string } } };
 const w5Of = (sim: RealPlay): W5 | undefined => (sim.e as unknown as { w5?: W5 }).w5;
 /** is one of a hold's platforms going away as he looks at it: a moon petal whose light goes out, a step of the shade as the light comes, a leaf that folds */
-function goingOf(sim: RealPlay, setting: Setting): (q: Platform) => boolean {
+export function goingOf(sim: RealPlay, setting: Setting): (q: Platform) => boolean {
   const w5 = w5Of(sim);
-  const petal = new Map<number, number>(), bark = new Map<number, number>(), pad = new Map<number, [number, number]>();
+  const petal = new Map<number, W5Flower>(), bark = new Map<number, W5Flower>(), pad = new Map<number, [number, number]>();
   // (a step with bark under its petal never leaves him)
   for (const m of w5?.moon?.moons ?? []) if (!m.dark && !m.follow) for (const s of m.steps) {
-    if (s.petal !== undefined && s.bark === undefined) petal.set(s.petal, m.phase);
-    if (s.bark !== undefined && s.petal === undefined) bark.set(s.bark, m.phase);
+    if (s.petal !== undefined && s.bark === undefined) petal.set(s.petal, m);
+    if (s.bark !== undefined && s.petal === undefined) bark.set(s.bark, m);
   }
   (w5?.web?.groups ?? []).forEach((g, i) => g.pads.forEach((p, k) => pad.set(p.plat, [i, k])));
   return (q) => {
-    const id = q.id as unknown as number, phase = petal.get(id), shade = bark.get(id), at = pad.get(id);
-    if (phase !== undefined) return breathAt(w5!.moon!.t, phase, setting).phase === 'going';
-    if (shade !== undefined) return breathAt(w5!.moon!.t, shade, setting).phase === 'coming';
+    const id = q.id as unknown as number, light = petal.get(id), shade = bark.get(id), at = pad.get(id);
+    if (light) return breathAt(w5!.moon!.clock(light), light.phase, setting).phase === 'going';
+    if (shade) return breathAt(w5!.moon!.clock(shade), shade.phase, setting).phase === 'coming';
     if (at) return w5!.web!.at(at[0], at[1]).phase === 'fold';
     return q.type === 'fragile' && (q as { fragileTimer?: number }).fragileTimer !== undefined;
   };
