@@ -233,6 +233,19 @@ and 25880**, 180 to 250 ms each. A 25 s timer pass never gets that far.
 Advice, nothing built: the roots' SHAPE never changes, only its colour. Make the shape once under the title card, tint it at each step.
 The title card stands no longer: 5-1 main 3.5, 3.4 s, merge 3.4, 2.9; 1-1 main 3.5, 3.2 s, merge 2.9, 3.0.
 
+## 11. The rock's softer edge, World 5 (the lead's order of 8:30 PM): SHEET SENT, NOT APPROVED YET
+Candidate 956ac7184a919ecbb4a3734516f09d8a703368b2, two commits on 5881719cb. Do not take it before the lead's yes.
+Sheets, before above after, the real page: stills/rock-edge/sheet-5-1.jpg and sheet-5-2-5-4.jpg.
+- Cause: the end piece was solid rock from its face in to one width, so its inner side copied the face and its foot was cut off. On a low step
+  that rock reached in past the bank's own back, and the higher bank's earth, painted after it, cut it off in one upright line.
+- Cure: a small mask on the piece as it is shaded. The rock goes over into the earth in clods, narrower down to its foot, and on a bank against a
+  higher one it stays inside its own bank. The face, its ink, its roots and the bank's outline are not touched.
+- Time, 5-1 upright, medians of three in turn: before 29.3 / 38.7 ms, after 28.1 / 34.6. One after pass of the three was bad (30.4 / 55.4). The
+  first build of it cost some 5 ms at p95; the masks are now made under the title card, and the last four shaded ends are kept between squares.
+- Still rough: at a low step the lower bank's own brown band under its grass still ends upright against the higher bank, about 20 units tall;
+  a boulder can still lie partly behind the rock's soft side.
+- Not run yet: the full test list, the lock, drawcheck, and the proof that Worlds 1 to 4 and 6 to 10 are the same pixel for pixel.
+
 ## Open jobs, in the lead's order
 1. Done: sections 8 and 9. Left over: 5-1 upright on main, its ordinary frame.
 2. **The rock's softer edge** (the lead's yes, World 5 only, release B): banks of 240 and wider keep a pale band with a visible inner edge and a
