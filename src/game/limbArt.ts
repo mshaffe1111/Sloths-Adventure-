@@ -22,13 +22,13 @@ export const LIMB_LOOK = {
   /** the root goes into the trunk's bark over this much of its line (px) */
   sink: 90,
   /** how much of the dusk lies on a root where it starts */
-  dusk: 0.62,
+  dusk: 0.72,
   /** pictures are made this far (px) before they come into view, and let go this far after */
   near: 260, far: 700,
   /** a limb's picture is cut in pieces about this wide (px) */
   cut: 300,
 } as const;
-const INK = '36, 22, 52', DUSK = '58, 38, 92';
+const INK = '36, 22, 52', DUSK = '46, 32, 82';
 
 let kit: HTMLImageElement | null = null, ready = false;
 export function warmLimbArt(): void {
@@ -39,28 +39,36 @@ export function warmLimbArt(): void {
   kit.src = URL_KIT;
 }
 
-interface At { x: number; y: number; w: number; tx: number; ty: number; s: number; /** 0 at the first walked point, 1 on the walk; under 0 before it: how far (px) */ on: number }
-/** the line walked evenly: a smooth curve through the points (Catmull-Rom), the walked part straight from point to point */
+interface At { x: number; y: number; w: number; tx: number; ty: number; s: number; /** how far past the first walked point (px; under 0: before it), and how far before the last */ on: number; off: number }
+/** the line walked evenly: a smooth curve through the points, the walked part straight from point to point */
 export function limbPath(l: Limb, step: number): At[] {
   const P = l.pts, raw: Array<{ x: number; y: number; w: number; i: number }> = [], from = l.walk?.[0] ?? P.length;
+  const last = l.walk?.[1] ?? -1, flatAt = (i: number) => i >= from && i < last, seg = (i: number) => Math.hypot(P[i + 1][0] - P[i][0], P[i + 1][1] - P[i][1]) || 1;
+  // (the way the line runs through a point: between its neighbours; where the walk begins and ends, along the walk. Never stronger than the
+  //  shorter piece beside it, so no curve loops back on itself)
+  const run = (i: number, own: number): [number, number] => {
+    const a = i && !(flatAt(i) && !flatAt(i - 1)) ? i - 1 : i, b = i + 1 < P.length && !(i > 0 && flatAt(i - 1) && !flatAt(i)) ? i + 1 : i, d = Math.hypot(P[b][0] - P[a][0], P[b][1] - P[a][1]) || 1;
+    return [((P[b][0] - P[a][0]) / d) * own, ((P[b][1] - P[a][1]) / d) * own];
+  };
   for (let i = 0; i + 1 < P.length; i++) {
-    const a = P[Math.max(0, i - 1)], b = P[i], c = P[i + 1], d = P[Math.min(P.length - 1, i + 2)], n = Math.max(2, Math.ceil(Math.hypot(c[0] - b[0], c[1] - b[1]) / 3)), flat = i >= from;
+    const b = P[i], c = P[i + 1], len = seg(i), n = Math.max(2, Math.ceil(len / 3)), flat = flatAt(i), m0 = run(i, len), m1 = run(i + 1, len);
     for (let k = i ? 1 : 0; k <= n; k++) {
-      const t = k / n, mix = (q: 0 | 1) => (flat ? b[q] + (c[q] - b[q]) * t : 0.5 * (2 * b[q] + (c[q] - a[q]) * t + (2 * a[q] - 5 * b[q] + 4 * c[q] - d[q]) * t * t + (3 * b[q] - a[q] - 3 * c[q] + d[q]) * t * t * t));
+      const t = k / n, t2 = t * t, t3 = t2 * t, mix = (q: 0 | 1) => (flat ? b[q] + (c[q] - b[q]) * t : (2 * t3 - 3 * t2 + 1) * b[q] + (t3 - 2 * t2 + t) * m0[q] + (3 * t2 - 2 * t3) * c[q] + (t3 - t2) * m1[q]);
       raw.push({ x: mix(0), y: mix(1), w: b[2] + (c[2] - b[2]) * t, i: i + t });
     }
   }
   const out: At[] = [];
-  let s = 0, next = 0, walkAt = Infinity;
+  let s = 0, next = 0, walkAt = Infinity, walkTo = Infinity;
   for (let i = 0; i < raw.length; i++) {
     if (i) s += Math.hypot(raw[i].x - raw[i - 1].x, raw[i].y - raw[i - 1].y);
     if (raw[i].i >= from && walkAt === Infinity) walkAt = s;
+    if (raw[i].i >= (l.walk?.[1] ?? Infinity) && walkTo === Infinity) walkTo = s;
     if (s < next && i < raw.length - 1) continue;
     const p = raw[Math.max(0, i - 2)], q = raw[Math.min(raw.length - 1, i + 2)], len = Math.hypot(q.x - p.x, q.y - p.y) || 1;
-    out.push({ x: raw[i].x, y: raw[i].y, w: raw[i].w, tx: (q.x - p.x) / len, ty: (q.y - p.y) / len, s, on: 0 });
+    out.push({ x: raw[i].x, y: raw[i].y, w: raw[i].w, tx: (q.x - p.x) / len, ty: (q.y - p.y) / len, s, on: 0, off: 0 });
     next = s + step;
   }
-  for (const q of out) q.on = walkAt === Infinity ? -1e6 : q.s - walkAt;
+  for (const q of out) { q.on = walkAt === Infinity ? -1e6 : q.s - walkAt; q.off = (walkTo === Infinity ? s : walkTo) - q.s; }
   return out;
 }
 
@@ -68,13 +76,13 @@ interface Pic { cv: HTMLCanvasElement; x: number; y: number; w: number; h: numbe
 interface Box { x0: number; x1: number; y0: number; y1: number }
 /** a limb's pictures: it is cut along x into pieces this wide (LIMB_LOOK.cut), each only as tall as the wood in it (a long limb that slants is mostly air) */
 export function limbBoxes(l: Limb): Box[] {
-  const A = limbPath(l, 12), m = LIMB_LOOK.pad, x0 = Math.min(...A.map((q) => q.x - q.w / 2)) - m, x1 = Math.max(...A.map((q) => q.x + q.w / 2)) + m, n = Math.max(1, Math.round((x1 - x0) / LIMB_LOOK.cut)), out: Box[] = [];
+  const A = limbPath(l, 12), m = LIMB_LOOK.pad + (l.loops ? 14 : 0), x0 = Math.min(...A.map((q) => q.x - q.w / 2)) - m, x1 = Math.max(...A.map((q) => q.x + q.w / 2)) + m, n = Math.max(1, Math.round((x1 - x0) / LIMB_LOOK.cut)), out: Box[] = [];
   // (never cut through the root's faded end: two pieces' shared px would show there)
   const soft = A.filter((q) => l.sink !== false && q.s <= LIMB_LOOK.sink + 12).map((q) => [q.x - q.w / 2 - 6, q.x + q.w / 2 + 6]), s0 = Math.min(...soft.map((q) => q[0])), s1 = Math.max(...soft.map((q) => q[1]));
   const cuts = Array.from({ length: n + 1 }, (_, i) => Math.floor(x0 + ((x1 - x0) * i) / n)).filter((x, i) => i === 0 || i === n || x < s0 || x > s1);
   for (let i = 0; i + 1 < cuts.length; i++) {
     const a = cuts[i], b = cuts[i + 1], at = A.filter((q) => q.x + q.w / 2 + m >= a && q.x - q.w / 2 - m <= b);
-    if (at.length) out.push({ x0: a, x1: b, y0: Math.floor(Math.min(...at.map((q) => q.y - q.w / 2))) - m, y1: Math.ceil(Math.max(...at.map((q) => q.y + q.w / 2))) + m + (l.walk ? 8 : 0) });
+    if (at.length) out.push({ x0: a, x1: b, y0: Math.floor(Math.min(...at.map((q) => q.y - q.w / 2))) - m, y1: Math.ceil(Math.max(...at.map((q) => q.y + q.w / 2))) + m + (l.walk ? 8 : l.loops ? 30 : 0) });
   }
   return out;
 }
@@ -96,7 +104,7 @@ function bake(l: Limb, cut: Box, light: WoodLight | null, foot: { y: number; h: 
   // (uneven, as wood is; never along the edge he walks on)
   const seed = Math.abs(Math.round(from[0] * 7 + from[1] * 13)) % 997, wob = (s: number, q: number) => Math.sin(s * 0.031 + seed + q) * 0.6 + Math.sin(s * 0.083 + seed * 2 + q * 3) * 0.4;
   const edge = (q: At, side: 1 | -1) => {
-    const top = side === -1, h = q.w / 2 + (top && q.on >= -4 ? 0 : wob(q.s, side) * Math.min(4, q.w * 0.09));
+    const top = side === -1, h = q.w / 2 + (top && q.on >= -4 && q.off >= -4 ? 0 : wob(q.s, side) * Math.min(4, q.w * 0.09));
     return [q.x - q.ty * h * side * up, q.y + q.tx * h * side * up] as const;
   };
   const shape = new Path2D();
@@ -125,10 +133,11 @@ function bake(l: Limb, cut: Box, light: WoodLight | null, foot: { y: number; h: 
   [...A, { ...end, x: end.x + end.tx * S, y: end.y + end.ty * S, s: last }].forEach((q, i) => lay(q, i, KIT.w, 1, 0, KIT.bark, -q.w / 2 - 4, q.w + 8));
   home();
   // (its root stands in the trunk's own dusk, passing as it comes forward to where he walks; a limb that only holds stays in it)
-  const on = l.walk ? A.find((q) => q.on >= 0) ?? end : null;
+  const on = l.walk ? A.find((q) => q.on >= -20) ?? end : null;
   if (on) {
     const g = c.createLinearGradient(A[0].x, A[0].y, on.x, on.y);
     g.addColorStop(0, `rgba(${DUSK}, ${LIMB_LOOK.dusk})`);
+    g.addColorStop(0.7, `rgba(${DUSK}, ${LIMB_LOOK.dusk * 0.8})`);
     g.addColorStop(1, `rgba(${DUSK}, 0)`);
     c.fillStyle = g;
   } else c.fillStyle = `rgba(${DUSK}, ${LIMB_LOOK.dusk})`;
@@ -139,16 +148,16 @@ function bake(l: Limb, cut: Box, light: WoodLight | null, foot: { y: number; h: 
   c.restore();
   home();
   c.lineJoin = 'round';
-  c.strokeStyle = `rgba(${INK}, ${l.walk ? 0.95 : 0.6})`;
+  c.strokeStyle = `rgba(${INK}, ${l.walk ? 0.95 : 0.35})`;
   c.lineWidth = LIMB_LOOK.ink;
   c.stroke(shape);
 
   // THE MOSS, along the edge he walks: the painted log's own, thinning out toward the root and rounded off at the tip
   if (l.walk) {
-    const W = A.filter((q) => q.on >= -46), rim = mood ? MOOD_LOOK[mood].rim ?? 0 : 0, m = 0.6;
-    const thin = (q: At) => Math.min(1, Math.max(0.12, (q.on + 46) / 60), Math.max(0.2, (last - q.s) / 26));
+    const W = A.filter((q) => q.on >= -46 && q.off >= -4), rim = mood ? MOOD_LOOK[mood].rim ?? 0 : 0, m = 0.6;
+    const thin = (q: At) => Math.min(1, Math.max(0.12, (q.on + 46) / 60), Math.max(0.15, (q.off + 6) / 26));
     A.forEach((q, i) => {
-      if (q.on < -46) return;
+      if (q.on < -46 || q.off < -6) return;
       const h = Math.min(m, (q.w * 1.25) / KIT.moss) * thin(q);
       // (from its second row: the bark's last lies right over its first)
       lay(q, i, KIT.mossRound, m, KIT.bark + 2, KIT.moss - 2, -q.w / 2 - (KIT.mossTop - 2) * h - 0.5, (KIT.moss - 2) * h);
@@ -160,6 +169,18 @@ function bake(l: Limb, cut: Box, light: WoodLight | null, foot: { y: number; h: 
       c.strokeStyle = `rgba(208, 236, 192, ${rim})`;
       c.lineWidth = 2;
       c.lineCap = 'round';
+      c.stroke();
+    }
+  }
+  // THE LOOPS a net hangs by: rope round the bough, down to the net's hook
+  for (const [x, y] of l.loops ?? []) {
+    const q = A.reduce((m, p) => (Math.abs(p.x - x) < Math.abs(m.x - x) ? p : m)), top = q.y - q.w / 2 - 4;
+    for (const [w, col] of [[7, `rgb(${INK})`], [4, 'rgb(206, 160, 112)']] as const) {
+      c.lineWidth = w; c.strokeStyle = col; c.lineCap = 'round';
+      c.beginPath();
+      c.moveTo(x - 1, y + 4);
+      c.bezierCurveTo(x - 11, (y + top) / 2, x - 9, top, x, top);
+      c.bezierCurveTo(x + 9, top, x + 11, (y + top) / 2, x + 1, y + 4);
       c.stroke();
     }
   }

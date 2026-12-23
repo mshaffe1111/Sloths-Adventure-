@@ -10,6 +10,8 @@ export interface Limb {
   pts: ReadonlyArray<readonly [number, number, number]>;
   /** the first and last of its points he walks between (its top edge there is the floor's top); absent: it only holds something up */
   walk?: readonly [number, number];
+  /** the hooks of a net that hangs from it, [x, y]: a loop of rope round the bough at each */
+  loops?: ReadonlyArray<readonly [number, number]>;
   /** false: its root is not sunk in bark (it stands on the ground) */
   sink?: false;
 }
@@ -46,6 +48,13 @@ export function limbFaults(limbs: readonly Limb[], platforms: readonly Platform[
     if (l.walk && !(l.walk[0] >= 0 && l.walk[1] > l.walk[0] && l.walk[1] < l.pts.length)) out.push(`${at}: walks ${l.walk.join(' to ')} of ${l.pts.length} points`);
     const grown = (t && x >= t[0] && x <= t[1]) || limbs.some((q) => q !== l && inLimb(q, x, y)) || (l.sink === false && platforms.some((p) => p.art !== 'limb' && y >= p.y - 6 && y <= p.y + p.height && x >= p.x && x <= p.x + p.width));
     if (!grown) out.push(`${at}: it grows from nothing (its root is in the trunk, in another limb or in the ground)`);
+  });
+  // (moss on top: he can stand on it. All of a mossed edge is a floor)
+  limbs.forEach((l, i) => {
+    if (!l.walk) return;
+    const a = l.pts[l.walk[0]][0], b = l.pts[l.walk[1]][0], bare: number[] = [];
+    for (let k = 0; k <= 20; k++) { const x = a + (b - a) * (0.01 + 0.049 * k), e = edgeAt(l, x); if (e !== null && !platforms.some((p) => x >= p.x - 3 && x <= p.x + p.width + 3 && Math.abs(p.y - e) <= LIMB_FIT)) bare.push(Math.round(x)); }
+    if (bare.length) out.push(`limb ${i}: mossed where there is no floor (x ${bare[0]} to ${bare[bare.length - 1]}, y ${Math.round(edgeAt(l, bare[0])!)})`);
   });
   for (const p of platforms) {
     if (p.art !== 'limb') continue;

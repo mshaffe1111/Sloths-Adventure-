@@ -23,7 +23,8 @@ m = lab == (1 + int(np.argmax(size)))
 yy = np.arange(180)[:, None] * np.ones(598)
 m = nd.binary_fill_holes(nd.binary_dilation(m, iterations=4) & (a > 60)); m = nd.binary_opening(m, iterations=2)
 al = nd.gaussian_filter(m.astype(np.float32), .8) * a / 255
-moss = np.dstack([im[..., :3], al * 255])
+# (a step brighter than the log's: moss on top is the way, bare bark is not; the lead, 12-22)
+moss = np.dstack([im[..., :3] * np.array([1.2, 1.26, 1.12]), al * 255])
 lo, hi = 62, 350   # (clear of the log's sawn end and of its flower)
 strip = moss[44:44 + MOSS_H, lo:hi]
 strip = np.concatenate([strip, strip[:, ::-1]], 1); strip = np.concatenate([strip] * 2, 1)[:, :W]

@@ -62,37 +62,37 @@ const SAY_BAND = 110;
 export type Seg = readonly [number, number, number, 'c'?];
 /** a LIMB as the level writes it: [along the storey, height over its line, how thick]. `root`: its middle line from the wood it grows out of;
  *  `walk`: what he walks, by its TOP (none: it only holds something up). `foot`: heights are over the storey under it instead */
-export interface Wood { root: Array<readonly [number, number, number]>; walk?: Array<readonly [number, number, number]>; foot?: true }
+export interface Wood { root: Array<readonly [number, number, number]>; walk?: Array<readonly [number, number, number]>; foot?: true; /** a net hangs from it, its two sides */ net?: readonly [number, number, number?]; /** it stands on the ground */ sink?: false; /** how many of `walk`'s last points are only its thinning tip */ tip?: number }
 /** THE WAYS UP: each measured inward from the ways' outer edge (under 0: outside it) and up from their foot */
-export interface WaysRow { rise: number; /** Easy: nets where Normal has its vines (no letting go to think about, and slower) */ easyNets?: Array<readonly [number, number, number, number?]>; /** the storey's road starts here */ from: number; nets?: Array<readonly [number, number, number, number?]>; vines?: Array<readonly [number, number, number]>; boughs?: Seg[] }
+export interface WaysRow { rise: number; /** Easy: nets where Normal has its vines (no letting go to think about, and slower) */ easyNets?: Array<readonly [number, number, number, number?]>; /** the storey's road starts here */ from: number; /** the boughs grown straight up out of the storey under (or the ground), that the small ones are side boughs of: where each stands, how high it goes (up into the road, unless it says) from how high, and how far over its foot stands */ posts?: ReadonlyArray<readonly [number, number?, number?, number?]>; nets?: Array<readonly [number, number, number, number?]>; vines?: Array<readonly [number, number, number]>; boughs?: Seg[] }
 const NET_OVER = 70;
 /** Easy: a bough's free end goes this far on into the break (px) */
 const EASY_REACH = 20;
 export const WAYS: readonly WaysRow[] = [
   // 1 all three, side by side: the net, the vine, the boughs
-  { rise: 340, from: 96, nets: [[0, 96, 0]], vines: [[150, 0, 340]], boughs: [[215, 330, 85], [325, 430, 170], [215, 320, 255]] },
+  { rise: 340, from: 96, posts: [[322]], nets: [[0, 96, 0]], vines: [[150, 0, 340]], boughs: [[215, 330, 85], [325, 430, 170], [215, 320, 255]] },
   // 2 a stair of boughs; and a net round the outside, off the ground, for who walks on past it
   { rise: 480, from: 0, nets: [[-100, 0, 80]], boughs: [[90, 200, 85], [215, 320, 170], [90, 200, 255], [215, 320, 340], [90, 200, 420]] },
   // 3 one hop up, then choose: the net beside it, or a bough that crumbles
-  { rise: 340, from: 96, nets: [[0, 96, 85]], boughs: [[80, 205, 85], [255, 350, 170, 'c'], [125, 235, 255]] },
+  { rise: 340, from: 96, posts: [[230]], nets: [[0, 96, 85]], boughs: [[80, 205, 85], [255, 350, 170, 'c'], [125, 235, 255]] },
   // 4 a vine to a perch; from it a net, or two boughs that crumble
-  { rise: 400, from: 50, vines: [[130, 0, 230]], easyNets: [[84, 180, 0, 200]], nets: [[-46, 50, 200]], boughs: [[36, 200, 200], [240, 320, 265, 'c'], [375, 445, 330, 'c']] },
+  { rise: 400, from: 50, posts: [[222, undefined, -12, -56]], vines: [[130, 0, 230]], easyNets: [[84, 180, 0, 200]], nets: [[-46, 50, 200]], boughs: [[36, 200, 200], [240, 320, 265, 'c'], [375, 445, 330, 'c']] },
   // 5 a hop to a perch and the vine from it, or a net round the outside from the ground
-  { rise: 430, from: 0, nets: [[-110, 0, 0]], vines: [[150, 90, 430]], easyNets: [[108, 204, 90]], boughs: [[20, 126, 90]] },
+  { rise: 430, from: 0, posts: [[66, 58]], nets: [[-110, 0, 0]], vines: [[150, 90, 430]], easyNets: [[108, 204, 90]], boughs: [[20, 126, 90]] },
   // 6 THE POT THEY LEFT: its steam lifts his open leaf up through the gap; or the vine past it
   { rise: 460, from: 250, vines: [[330, 0, 460]], easyNets: [[282, 378, 0]] },
   // 7 a net to where somebody sat down half way; from his bough two that crumble, or two higher leaps
-  { rise: 480, from: 128, nets: [[0, 128, 0, 235]], boughs: [[130, 350, 235], [375, 460, 315, 'c'], [250, 335, 400, 'c'], [480, 535, 365]] },
+  { rise: 480, from: 128, posts: [[363]], nets: [[0, 128, 0, 235]], boughs: [[130, 350, 235], [375, 460, 315, 'c'], [250, 335, 400, 'c'], [480, 535, 365]] },
   // 8 boughs: inside they crumble, outside they hold and stand further apart
-  { rise: 500, from: 0, boughs: [[110, 200, 85, 'c'], [230, 310, 170, 'c'], [110, 200, 255, 'c'], [230, 310, 340, 'c'], [110, 200, 420, 'c'], [-215, -115, 85], [-100, -10, 170], [-215, -115, 255], [-100, -10, 340], [-215, -115, 422]] },
+  { rise: 500, from: 0, posts: [[215], [-107, 455]], boughs: [[110, 200, 85, 'c'], [230, 310, 170, 'c'], [110, 200, 255, 'c'], [230, 310, 340, 'c'], [110, 200, 420, 'c'], [-215, -115, 85], [-100, -10, 170], [-215, -115, 255], [-100, -10, 340], [-215, -115, 422]] },
   // 9 THE SECOND POT, out of the camp: it breathes; or a stair that crumbles, with higher leaps beside it (this high: no jump off the camp's
   //   high boughs reaches its road)
-  { rise: 560, from: 265, boughs: [[280, 360, 85], [385, 465, 170, 'c'], [280, 360, 255, 'c'], [385, 465, 340, 'c'], [280, 360, 420, 'c'], [490, 570, 215], [490, 570, 345], [385, 465, 474]] },
+  { rise: 560, from: 265, posts: [[372, undefined, -82], [478, 462, -134]], boughs: [[280, 360, 85], [385, 465, 170, 'c'], [280, 360, 255, 'c'], [385, 465, 340, 'c'], [280, 360, 420, 'c'], [490, 570, 215], [490, 570, 345], [385, 465, 474]] },
   // 10 the same choice, narrower
-  { rise: 390, from: 60, vines: [[240, 60, 390]], easyNets: [[176, 272, 60]], boughs: [[60, 140, 140], [165, 212, 222, 'c'], [70, 150, 304]] },
+  { rise: 390, from: 60, posts: [[152, undefined, 40]], vines: [[240, 60, 390]], easyNets: [[176, 272, 60]], boughs: [[60, 140, 140], [165, 212, 222, 'c'], [70, 150, 304]] },
   // 11 THE CRUX, up by the trunk: everything the tree has done, one after another, two perches to stand on. Small boughs that crumble; three
   //    singing leaves, the only way across; and small boughs again. Beside each stair, for who has broken it or dares, higher leaps that hold
-  { rise: 850, from: 96,
+  { rise: 850, from: 96, posts: [[215, 316], [352, 234]],
     boughs: [[60, 120, 85, 'c'], [245, 300, 170, 'c'], [60, 120, 255, 'c'], [370, 440, 130], [330, 400, 262], [180, 300, 345],
       [804, 930, 505], [1055, 1110, 588, 'c'], [1040, 1100, 465], [1230, 1290, 600], [1045, 1100, 685, 'c'], [1125, 1180, 738], [1010, 1065, 848, 'c'], [865, 945, 770]] },
 ];
@@ -116,7 +116,7 @@ const runsOf = (rows: readonly Seg[]): Run[] => {
   for (const [a, b, h] of rows.filter((q) => !q[3])) {
     const l = out[out.length - 1];
     // (a bend's short steps are one line through their middles)
-    if (l && l.b === a) { l.pts[l.pts.length - 1] = [l.pts[l.pts.length - 1][0], l.pts[l.pts.length - 1][1]]; l.pts.push(b - a < 60 ? [(a + b) / 2, h] : [a, h], ...(b - a < 60 ? [] : [[b, h] as const])); l.b = b; } else out.push({ a, b, pts: [[a, h], [b, h]] });
+    if (l && l.b === a && Math.abs(l.pts[l.pts.length - 1][1] - h) < 40) { l.pts[l.pts.length - 1] = [l.pts[l.pts.length - 1][0], l.pts[l.pts.length - 1][1]]; l.pts.push(b - a < 60 ? [(a + b) / 2, h] : [a, h], ...(b - a < 60 ? [] : [[b, h] as const])); l.b = b; } else out.push({ a, b, pts: [[a, h], [b, h]] });
   }
   for (const l of out) { const z = l.pts[l.pts.length - 1]; if (z[0] !== l.b) l.pts.push([l.b, z[1]]); }
   return out;
@@ -126,20 +126,24 @@ const midAt = (g: Wood, u: number): number | null => {
   for (let i = 0; i + 1 < P.length; i++) { const [a, h0] = P[i], [b, h1] = P[i + 1]; if (a !== b && u >= Math.min(a, b) && u <= Math.max(a, b)) return h0 + ((h1 - h0) * (u - a)) / (b - a); }
   return null;
 };
-function grow(rows: readonly Seg[], [t0, t1]: readonly [number, number], thin = false): Wood[] {
+const heightOf = (g: Run, u: number): number => { for (let i = 0; i + 1 < g.pts.length; i++) { const [a, p] = g.pts[i], [b, q] = g.pts[i + 1]; if (u >= a && u <= b) return p + ((q - p) * (u - a)) / Math.max(1, b - a); } return g.pts[u < g.a ? 0 : g.pts.length - 1][1]; };
+function grow(rows: readonly Seg[], [t0, t1]: readonly [number, number], thin = false, low = 340): Wood[] {
   const mid = (t0 + t1) / 2, out: Wood[] = [];
   for (const g of runsOf(rows)) {
-    // (its root is at the end toward the trunk; over the trunk's face, the end nearer its middle)
-    const right = Math.abs(g.b - mid) >= Math.abs(g.a - mid), way = right ? 1 : -1, near = right ? g.a : g.b, far = right ? g.b : g.a, line = right ? g.pts : [...g.pts].reverse(), h = line[0][1], w = thickAt(Math.abs(far - near), thin);
-    const edge = right ? t1 : t0, d = (near - edge) * way, tip = thin ? 17 : 21;
-    const walk = line.map(([u, q]) => [u, q, w + (tip - w) * Math.min(1, Math.abs(u - near) / Math.abs(far - near))] as const);
-    if (d > 60) {
-      const drop = Math.min(340, 165 + 0.37 * d) * (thin ? 0.72 : 1);
-      out.push({ root: [[edge - way * SUNK, h - drop, w * 1.65], [edge + way * d * 0.34, h - drop * 0.8, w * 1.4], [edge + way * d * 0.8, h - drop * 0.36, w * 1.15]], walk });
-    } else {
-      const back = Math.max(t0 + 40, Math.min(t1 - 40, near - way * 115));
-      out.push({ root: [[back, h - (thin ? 95 : 165), w * 1.25], [near - way * 40, h - (thin ? 52 : 88), w * 1.1]], walk });
-    }
+    // (its root is at the end toward the trunk; over the trunk's face, at the end with trunk behind it; right across the trunk, two limbs out of its middle)
+    const room = (u: number, way: number) => (way > 0 ? u - t0 : t1 - u), half = (t1 - t0) / 2 - 50;
+    const put = (way: 1 | -1, from: number) => {
+      const near = from, far = way > 0 ? g.b : g.a, h = heightOf(g, near), w = thickAt(Math.abs(far - near), thin), tip = thin ? 17 : 21, edge = way > 0 ? t1 : t0, d = (near - edge) * way;
+      const walk = [[near, h] as const, ...(way > 0 ? g.pts : [...g.pts].reverse()).filter(([u]) => (u - near) * way > 0 && (far - u) * way > 0), [far, heightOf(g, far)] as const].map(([u, q]) => [u, q, w + (tip - w) * Math.min(1, Math.abs(u - near) / Math.max(1, Math.abs(far - near)))] as const);
+      if (d > 0) {
+        const D = Math.max(d, 230), drop = Math.min(low, 165 + 0.37 * d) * (thin ? 0.72 : 1), at = near - way * D;
+        out.push({ root: [[at - way * SUNK, h - drop, w * 1.65], [at + way * D * 0.34, h - drop * 0.8, w * 1.4], [at + way * D * 0.8, h - drop * 0.36, w * 1.15]], walk });
+      } else { const in0 = Math.max(24, Math.min(115, room(near, way) - 34)); out.push({ root: [[near - way * in0, h - (thin ? 95 : 165), w * 1.25], [near - way * in0 * 0.36, h - (thin ? 50 : 84), w * 1.1]], walk }); }
+    };
+    // (right across the trunk: two limbs out of its middle, one each way)
+    if (room(g.a, 1) < 130 && room(g.b, -1) < 130 && g.b - g.a > 300) { const c = Math.min(45, half - 60); put(1, mid - c); put(-1, mid + c); continue; }
+    const way = room(g.a, 1) >= 130 && room(g.b, -1) >= 130 ? (Math.abs(g.b - mid) >= Math.abs(g.a - mid) ? 1 : -1) : room(g.a, 1) >= room(g.b, -1) ? 1 : -1;
+    put(way, way > 0 ? g.a : g.b);
   }
   return out;
 }
@@ -162,7 +166,7 @@ function steps(boughs: readonly Seg[], post: Wood): Wood[] {
   });
 }
 /** the bough a net hangs from: out of the road beside it, up and over its two hooks. `to`: the road's side; `h`: the net's top less its hooks */
-const over = (a: number, b: number, h = 0, foot = false): Wood => { const s = b > a ? 1 : -1; return { ...(foot ? { foot: true as const } : {}), root: [[b + s * 70, h - 18, 26], [b + s * 18, h + 52, 20], [b - s * 40, h + 94, 16], [a - s * 12, h + 84, 10]] }; };
+const hangs = (a: number, b: number, h = 0, foot = false): Wood => { const s = b > a ? 1 : -1; return { ...(foot ? { foot: true as const } : {}), root: [[b + s * (foot ? 42 : 70), h - 18, 26], [b + s * 18, h + 52, 20], [b - s * 40, h + 94, 16], [a - s * 12, h + 84, 10]] }; };
 const span = (a: number, b: number) => (a < b ? { x0: a, x1: b } : { x0: b, x1: a });
 const f = (x: number, floor: number) => ({ x, floor });
 
@@ -181,7 +185,7 @@ export function build57(s: Setting): { layout: DirectLayout; marks: Marks57 } {
     say(u: number, h: number, who: 'Dot' | 'Pokey', key: keyof typeof LINE_IDS_57, on?: string): Say;
   }
   /** a storey `len` long: the ways up to it, its `roads` (the way on) and its `high` roads (a second way), and what stands on them */
-  const storey = (name: string, len: number, roads: Seg[], high: Seg[], make: (q: At) => Partial<Beat>, wood: (t: readonly [number, number]) => Wood[] = () => []) => {
+  const storey = (name: string, len: number, roads: Seg[], high: Seg[], make: (q: At) => Partial<Beat>, wood: (t: readonly [number, number]) => Wood[] = () => [], more: Wood[] = [], low = 340) => {
     const w = WAYS[beats.length - 1], o0 = o, d0 = d, foot0 = foot, line = foot - w.rise;
     const x = (u: number) => o0 + d0 * u, y = (h: number) => line - h;
     const floors = (rows: readonly Seg[], base: number, thin: number, reach = 0): Floor[] => rows.map(([a, b, h, c]) => {
@@ -190,12 +194,44 @@ export function build57(s: Setting): { layout: DirectLayout; marks: Marks57 } {
       return { ...span(x(a - free(a)), x(b + free(b))), y: base - h, style: 'moss_stone' as const, thin, ...(c && !easy ? { crumble: true as const } : {}) };
     });
     // (a floor with a limb along it has no look of its own: limbLine.ts checks that one is drawn there)
-    const edges = trunkAt([{ kind: 'greatTree', x: T.trunk, floor: T.ground, tall: T.tall }], line + 60)!.map((p) => (p - o0) * d0).sort((p, q) => p - q) as unknown as readonly [number, number];
-    const limbs: Limb[] = wood(edges).map((g) => ({
+    // (the trunk where the storey's limbs leave it: the wood there is at the road and at their roots both)
+    const wide = [60, 200, 280].map((q) => trunkAt([{ kind: 'greatTree', x: T.trunk, floor: T.ground, tall: T.tall }], Math.min(T.ground, line + q))!.map((p) => (p - o0) * d0).sort((p, q2) => p - q2));
+    const edges = [Math.max(...wide.map((q) => q[0])), Math.min(...wide.map((q) => q[1]))] as const;
+    // (a limb is mossed to its floors' own ends, which on Easy reach further; past the last its tip thins out and hangs)
+    const laid = [[w.boughs ?? [], foot0, 0], [roads, line, easy ? EASY_REACH : 0], [high, line, easy ? EASY_REACH : 0]] as const;
+    const finish = (g: Wood): Wood => {
+      if (!g.walk) return g;
+      const W = [...g.walk], way = W[W.length - 1][0] > W[0][0] ? 1 : -1, base = g.foot ? foot0 : line;
+      // (as `floors` lays them: only an end no other floor of its row shares)
+      const more = ([u, h]: readonly [number, number, number], out: number): number => {
+        for (const [rows, at, reach] of laid) for (const q of rows) if (at === base && Math.abs(q[2] - h) <= 1 && q[out > 0 ? 1 : 0] === u && !rows.some((o) => o[0] !== q[0] && (o[0] === u || o[1] === u))) return reach;
+        return 0;
+      };
+      const a = more(W[0], -way), b = more(W[W.length - 1], way), z0 = W[W.length - 1];
+      if (a) W.unshift([W[0][0] - way * a, W[0][1], W[0][2]]);
+      if (b) W.push([z0[0] + way * b, z0[1], z0[2]]);
+      const z = W.length - 1;
+      const [u, h, t] = W[z];
+      return { ...g, walk: [...W, [u + way * 15, h - t * 0.5 - 1, t * 0.66], [u + way * 36, h - t * 0.5 - 7, 6]], tip: 2 };
+    };
+    // (on Easy no bough is dead: every one is a limb)
+    const live = (rows: readonly Seg[]): Seg[] => (easy ? rows.map(([a, b, h]) => [a, b, h] as const) : [...rows]);
+    const own = wood(edges), hang = [...(w.nets ?? []), ...((easy && w.easyNets) || [])];
+    const all: Wood[] = own.length ? own : (() => {
+      const main = grow(live(roads), edges, false, low), top = grow(live(high.filter((q) => q[0] >= 0)), edges, true), posts: Wood[] = (w.posts ?? []).map(([u, to, low0 = foot0 === T.ground ? 4 : -12, lean = 0]) => { const z = to ?? w.rise - 26, at = (k: number) => low0 + (z - low0) * k; return { foot: true, root: [[u + lean, at(0), 40], [u - 9 + lean * 0.4, at(0.33), 34], [u + 7, at(0.68), 28], [u, at(1), to === undefined ? 21 : 9]] }; });
+      const near = (q: Seg) => { const m = (q[0] + q[1]) / 2; return posts.reduce((p, n) => (Math.abs(n.root[0][0] - m) < Math.abs(p.root[0][0] - m) ? n : p)); };
+      // (a small bough far from every upright grows out of the trunk itself)
+      const lone = (q: Seg) => !posts.length || Math.abs(near(q).root[0][0] - (q[0] + q[1]) / 2) > 190, small = live(w.boughs ?? []), bare = small.filter(lone).map(([a, b, h, c]) => (c ? [a, b, h - w.rise, c] : [a, b, h - w.rise]) as Seg), face = grow(bare, edges, true);
+      return [...main, ...top, ...twigs(live(roads), main, edges), ...twigs(live(high), [...main, ...top], edges), ...posts, ...face, ...twigs(bare, face, edges), ...small.filter((q) => !lone(q)).flatMap((q) => steps([q], near(q))),
+        ...hang.map(([a, c, , to]) => (to === undefined ? { ...hangs(a, c), net: [a, c] as const } : { ...hangs(a, c, to, true), net: [a, c] as const }))];
+    })();
+    const limbs: Limb[] = [...all, ...more].map(finish).map((g) => ({
+      ...(g.sink === false || (g.foot && foot0 === T.ground && g.root[0][1] < 10) ? { sink: false as const } : {}),
+      ...(g.net ? { loops: [g.net[0], g.net[1]].map((u) => [x(u), (g.foot ? foot0 : line) - (g.foot ? g.root[0][1] + 18 : 0) - (g.net![2] ?? NET_OVER)] as const) } : {}),
       pts: [...g.root.map(([u, h, t]) => [x(u), (g.foot ? foot0 : line) - h, t] as const), ...(g.walk ?? []).map(([u, h, t]) => [x(u), (g.foot ? foot0 : line) - h + t / 2, t] as const)],
-      ...(g.walk ? { walk: [g.root.length, g.root.length + g.walk.length - 1] as const } : {}),
+      ...(g.walk ? { walk: [g.root.length, g.root.length + g.walk.length - 1 - (g.tip ?? 0)] as const } : {}),
     }));
-    const wooden = (p: Floor): Floor => (p.crumble || !limbs.some((l) => [p.x0 + 3, p.x1 - 3].every((u) => { const e = edgeAt(l, u); return e !== null && Math.abs(e - p.y) <= LIMB_FIT; })) ? p : { ...p, limb: true });
+    const wooden = (p: Floor): Floor => (p.crumble || ![p.x0 + 3, p.x1 - 3].every((u) => limbs.some((l) => { const e = edgeAt(l, u); return e !== null && Math.abs(e - p.y) <= LIMB_FIT; })) ? p : { ...p, limb: true });
     const roadAt = (rows: readonly Seg[], u: number) => { const r = rows.filter((g) => g[0] <= u).sort((g, k) => k[0] - g[0])[0]; if (!r) throw new Error(`5-7 '${name}': nothing at ${u}`); return r[2]; };
     const petal = (u: number, h: number, up: number): Row => ({ x: x(u), floor: y(h) - (up - PETAL), n: 1 });
     const q: At = {
@@ -231,7 +267,10 @@ export function build57(s: Setting): { layout: DirectLayout; marks: Marks57 } {
       tagPots: [{ x: q.x(-135), floor: q.y(-130), tag: TAG_57 }],
       petals: [{ x: q.x(-172), floor: q.y(-130) - 40, n: 1 }, { x: q.x(-98), floor: q.y(-130) - 40, n: 1 }, { x: q.x(48), floor: q.y(-190), n: 1 }, { x: q.x(378), floor: q.y(-170), n: 1 }, { x: q.x(48), floor: q.y(-40), n: 1 }, ...q.pet([460], 100), ...q.pet([775], 110), ...q.hi([1205], 110), ...q.hi([1520], 60), ...q.hi([1655], 90), ...q.pet([1825], 90)],
       flags: q.flag(600, 2030),
-    }), () => [{ root: [[1590, -190, 100], [1740, -120, 86]], walk: [[1860, 0, 70], [2530, 0, 22]] }]);
+    }), undefined, [
+      // the hidden perch beside the net: a young stem's one bough
+      { root: [[-62, -336, 32], [-70, -240, 26], [-66, -176, 24]], walk: [[-80, -130, 24], [-190, -130, 13]], sink: false },
+    ], 250);
 
   // 2 THE SAG: down the bend to where the first sleeper sat, and up; or straight over him
   storey('2 the sag', 2050,
@@ -246,7 +285,7 @@ export function build57(s: Setting): { layout: DirectLayout; marks: Marks57 } {
     }), () => [
       // the outer bough he comes up on, out of the trunk's far side, and what holds the net over its tip
       { root: [[720, -300, 84], [560, -225, 72], [390, -95, 58]], walk: [[290, 0, 48], [0, 0, 26]] },
-      { root: [[70, -18, 26], [20, 50, 20], [-40, 94, 16], [-112, 84, 10]] },
+      { ...hangs(-100, 0), net: [-100, 0] },
       // the sag: one long limb up across the trunk's face and out
       { root: [[1200, -262, 120]], walk: [[1080, -96, 98], [760, -96, 80], [680, -96, 74], [400, -12, 32]] },
       // on, each out from under the last
@@ -280,7 +319,11 @@ export function build57(s: Setting): { layout: DirectLayout; marks: Marks57 } {
       nets: [{ ...span(q.x(970), q.x(1470)), top: q.y(150 + NET_OVER), bottom: q.y(20) }],
       petals: [...q.pet([385], 100), ...q.pet([590], 100), ...q.pet([1120, 1320], 30), ...q.pet([1655], 60), ...q.pet([1835], 60)],
       flags: q.flag(250, 920, 1960),
-    }));
+    }), undefined, [
+      // two arms out of the trunk hold the net over the break
+      { root: [[1130, 120, 60], [1200, 205, 44], [1330, 250, 28], [1486, 236, 11]], net: [1470, 1470, 220] },
+      { root: [[1125, 120, 56], [1080, 205, 40], [1036, 245, 26], [956, 236, 11]], net: [970, 970, 220] },
+    ]);
 
   // 5 THE TEA THEY HAD: over their cups; boughs that crumble, or the high road; and the pot they left, still steaming
   storey('5 the tea they had', 2200,
@@ -335,7 +378,7 @@ export function build57(s: Setting): { layout: DirectLayout; marks: Marks57 } {
         says: [q.say(1250, -230, 'Pokey', 'note', 'rude:note'), q.say(1530, -230, 'Dot', 'note2', 'rude:note')],
         flags: q.flag(350, 2390),
       };
-    });
+    }, undefined, [{ root: [[1250, 0, 52], [1190, 66, 38], [1096, 98, 26], [896, 85, 11]], net: [910, 1102, 70] }]);
 
   // 9 THE LEAVES: three of 5-4's singing leaves, the only way over the break. He watches, then goes; a miss lands on the bough hung right
   //   under them, and the small boughs of the way up bring him back (and a bough laid over the top of the camp's hollow trunk)
