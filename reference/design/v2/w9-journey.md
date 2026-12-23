@@ -3,7 +3,9 @@
 **Read, not played. Nothing of it is built.** The designs are SCOUT-W6's: `last-half.md`, `w9-deeper.md`, `last-half-story-check.md`, `last-half-words.md` on t-w6-scout. I have changed none of them. I laid them end to end and held them against the story, the finds, the clues, the goals and the skies in the code on this branch.
 In one place, 9-10, I propose something else, as the lead asked. Lines marked *(draft)* are for the lead. Matt's open picks are marked ◇.
 
-**A law for World 9, if the lead wants one** *(draft)*: **nobody in this mountain is bad. They are hot, or they are shy.** Nobody is chased off and nobody is beaten. Only the place burns.
+**THE LAW OF WORLD 9 (RULED by the lead, 12-23): nobody in this mountain is bad. They are hot, or they are shy.** For the levels, the pieces and the art, and at the top of every brief.
+
+**ACCEPTED by the lead, 1:37 PM.** "Who is it for?" is the last half's heart. The twelve faults are ruled as written: the sock, the six goals, "Intruder." once, dawn, the skies, the two clues that change with their levels. 9-4 can't go. Nobody is chased off and nobody is beaten. Only the place burns.
 
 **In one breath:** one day, a pink morning to a red night, up a volcano. Somebody at the top has wanted a visitor for a hundred years and has no idea how you do it. They play together from the second level on, and neither says so. At the top the monster asks the question the whole world is about, and he asks it aloud.
 
@@ -53,7 +55,7 @@ In the two worlds before nobody ever asked aloud. Here he does, and he asks the 
 2. **It asks three things at once:** the coal, the five steps and the rings. The other three have one rule each, and a child can say it.
 3. **The turn is already there and isn't used.** The end, the big white coal and the pot, is the one time in the world he must NOT hit it back.
 
-**What I would do** (a proposal, one paragraph, not a page): **KEEP IT GOING, UNTIL IT IS TIME TO STOP.**
+**RULED: this way. KEEP IT GOING, UNTIL IT IS TIME TO STOP.** *(The lead's one condition: the first white coal must be readable as different before it can hurt. It comes very slowly, it lights up the pot on his back, and Dot is silent. A child who hits it loses nothing but time. And no round has more than 40 s of rally.)*
 - He has a speech and has lost his place. He is supposed to burn him. He breathes in, and out comes a coal, high and slow, from the far side of a river of lava. Pokey knows that coal. He taps it back. **The Drake catches it on his nose, and forgets the speech.**
 - **The bar is the rally:** how many there and back without a miss. Miss it, and it lands where he stands: a heart, and the count goes back to the last notch. **Belt it, and the Drake misses, and that isn't a win:** he sulks, two short puffs, and it starts again. So both ways of playing badly lose, and only playing WITH him gets anywhere.
 - **Round 1,** solid ground, he walks up and down his bank, so it comes from the left, from the right, short, long. **Round 2,** he is enjoying himself, and every breath leaves more lava: Pokey stands on five steps he pours himself. **Round 3,** two coals.
@@ -83,10 +85,10 @@ In the two worlds before nobody ever asked aloud. Here he does, and he asks the 
 | | Ends with | Begins with | |
 |---|---|---|---|
 | World 8 to 9-1 | Pell's lantern; "Good luck... Sir." | pepper, a voice the size of a hill | yes, a night later in feeling, not in time |
-| 9-1 to 9-2 | the pot | rings, badly made | yes. He carries the pot and has no use for it yet: a child will ask |
+| 9-1 to 9-2 | the pot | rings, badly made | yes, with one sentence so that nobody asks what the pot is for. Pokey, at the basin *(draft)*: **"It says for visitors. I'll bring it back."** He does: at 9-10 the Drake knows that pot, and after the end he comes with one full of tea |
 | 9-2 to 9-3 | one perfect ring over the valley | lava; now the pot | yes |
 | 9-3 to 9-4 | the last step | a wall, and a coal over it | yes |
-| 9-4 to 9-5 | he hits the last one over, softly, and goes | red-hot columns | **the hardest cut in the world:** from the gentlest level to the spike. Let him look back once |
+| 9-4 to 9-5 | he hits the last one over, softly, and goes | red-hot columns | **the hardest cut in the world:** from the gentlest level to the spike. RULED: he looks back once |
 | 9-5 to the scene to 9-6 | the top of the steps | "You've been quiet since the lava" *(built)*; then cross hunters | yes, it fits by luck |
 | 9-6 to 9-7 | everybody asleep in the shade | somebody much bigger, asleep | **yes, the best one** |
 | 9-7 to 9-8 | the long cleft, quietly | thread, by lantern light | plainly |
