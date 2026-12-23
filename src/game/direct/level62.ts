@@ -132,10 +132,8 @@ export function build62(s: Setting, from = 1, to = 10): { layout: DirectLayout; 
     // HIGH DRY ROOTS: his spear stops under them. The first gap is the first gray of the level: narrow, and down a step
     beat('3 in step with us'); open();
     const a = root(66, 380, DRY, 'stroll'); petal(a[0] + 90, DRY); petal(a[0] + 300, DRY);
-    // (three lines, one after another at a run: the jackfruit's, the gray's own on the second root, over by the mud; and "just walking" on beat 4's
-    //  dry root, with him under it: from the place, so everybody hears it, and gone before the fruit's lesson)
+    // ("just walking" comes on beat 4's dry root, with him under it: from the place, so everybody hears it, and gone before the fruit's lesson)
     const c = root(82, 250, DRY); petal(c[0] + 150, DRY);
-    b.says!.push({ x: c[0] + 60, text: LINES_62.black, story: 'Dot', passX: c[0] + 1700 });
     // (two roots and a wide hop to the bank, no more: fifteen seconds of low hops in one color were too many, DIRECT-57's reading)
     shut(118, 66); dress([{ n: 'cattails', x: a[1] + 40, b: WATER + 52, w: 104 }, { n: 'cattails', x: c[1] + 62, b: WATER + 60, w: 130, flip: true }]);
   }
@@ -184,7 +182,10 @@ export function build62(s: Setting, from = 1, to = 10): { layout: DirectLayout; 
 
   if (on(7)) {
     beat('7 over, round, under');
-    const f = bank(280, 90); flag(f[0] + 210, 90); petal(f[0] + 60, 90); petal(f[0] + 140, 90, 90);
+    const f = bank(280, 90); flag(f[0] + 210, 90);
+    // (said here, just after the inch: at the first gray it stood in the way of "just walking", once the low hops were cut)
+    b.says!.push({ x: f[0] + 40, text: LINES_62.black, story: 'Dot', passX: f[0] + 2000 });
+    petal(f[0] + 60, 90); petal(f[0] + 140, 90, 90);
     open();
     const over = claw(70, 350, SHORT, { from: 'left', name: 'over' }); petal(over[0] + 70, SHORT); petal(over[0] + 200, SHORT);
     // (this one has a row of petals all along under it: nobody else's has, and it says creep)
