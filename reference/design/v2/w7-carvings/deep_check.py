@@ -49,7 +49,8 @@ def play(plan, thumb=.1):
             if k == '.': busy = t + .25
             else:
                 n = (him[0] + STEP[k][0], him[1] + STEP[k][1])
-                blocked = n in ROCK or not (0 <= n[0] < 9 and 0 <= n[1] < 9) or any(s['at'] == n and not s['done'] for s in st)
+                blocked = n in ROCK or not (0 <= n[0] < 9 and 0 <= n[1] < 9) or any(s['at'] == n and not s['done'] for s in st) \
+                    or any(z['at'] == n and not z['gone'] and (z['wake'] is None or t < z['wake']) for z in zz)   # fat: nobody gets past one who lies there
                 if blocked: return None, f'blocked at {n} by letter {i}', 0, 0
                 busy = t + (WALK if n in air else DIG) + (thumb if k != last else 0); him = n; air.add(n); last = k
         for z in zz:

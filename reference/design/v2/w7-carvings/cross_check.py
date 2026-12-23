@@ -4,13 +4,13 @@
 It steps one square on its own beat; the next foot's shadow is on the square for SHADOW s before it lands. A foot landing on him is a chip."""
 import random
 from collections import deque
-W, RING, TICK, HOP, SHADOW = 9, 12, .05, .15, .4
+W, RING, TICK, HOP, SHADOW = 9, 12, .05, .15, .5
 CHAIRS = (0, 2, 4, 6, 8)
 #  row: (feet, which way, seconds a step with no chair filled)
-LANES = {7: ('f.f.....f.f.', 1, 1.3), 5: ('.f.f...f.f..', -1, 1.2), 3: ('.f.f...f.f..', 1, 1.1), 1: ('.f.f.f......', -1, 1.1)}
+LANES = {7: ('f.f.....f.f.', 1, 1.5), 5: ('.f.f...f.f..', -1, 1.4), 3: ('.f.f...f.f..', 1, 1.3), 1: ('.f.f.f......', -1, 1.3)}
 LAST_BANK = 2                    # where he lines up with his chair: the next hop is a lane, the one after it the chair
-EASY = {r: (s, d, b * 1.25) for r, (s, d, b) in LANES.items()}      # and the shadow .6 s; chips never cost a heart
-QUICK = .92                      # each chair filled: every step this much shorter
+EASY = {r: (s, d, b * 1.25) for r, (s, d, b) in LANES.items()}      # and the shadow .75 s; chips never cost a heart
+QUICK = .95                      # each chair filled: every step this much shorter
 START_ROW, HOME_ROW = 8, 0
 
 def make(filled, lanes=LANES):
@@ -80,10 +80,10 @@ if __name__ == '__main__':
     wall = dict(LANES); wall[3] = ('ffffffffffff', 1, 1.)
     print('planted, a lane with no gap:', 'nobody crosses, as it should be' if cross(make(0, wall), 4, 0, .1, 12) is None else 'CROSSED, AND SHOULD NOT')
     N = 600
-    for name, lanes, shadow in (('Normal', LANES, .4), ('Easy', EASY, .6)):
+    for name, lanes, shadow in (('Normal', LANES, .5), ('Easy', EASY, .75)):
         SHADOW = shadow
         for who, react, sloppy in HANDS:
             rng = random.Random(5); a = [hand(rng, 0, 4, react, sloppy, lanes)[0] for _ in range(N)]; b = [hand(rng, 4, 8, react, sloppy, lanes)[0] for _ in range(N)]
             z = [carving(rng, react, sloppy, lanes) for _ in range(N // 2)]
             print(f'{name:6s} {who:9s} chipped on the first crossing {100 - 100 * sum(a) / N:3.0f}%, on the last {100 - 100 * sum(b) / N:3.0f}%; '
-                  f'the whole carving {sum(x[0] for x in z) / len(z):.1f} chips, {sorted(x[1] for x in z)[len(z) // 2]:.0f} s')
+                  f'the whole carving {sum(x[0] for x in z) / len(z):.1f} chips, {sorted(x[1] for x in z)[len(z) // 2]:.0f} s, no heart lost {100 * sum(x[0] < 3 for x in z) / len(z):.0f}%, two or more {100 * sum(x[0] > 5 for x in z) / len(z):.0f}%')

@@ -1,6 +1,6 @@
 # World 7's two carvings, square by square, for a phone held up (SCOUT-W7, 12-23)
 
-Belongs to `../w7-old.md` (7-3 Frogger, 7-6 Dig Dug). Design, no game code. The three small Python files are models: they check the rules on this page, not the game.
+Belongs to `../w7-old.md` (7-3 Frogger, 7-6 Dig Dug). Design, no game code. The small Python files are models: they check the rules on this page, not the game.
 Read against ENG-W7DIG's toy at 9a26b5470 (`src/game/pictures/`). **CHECKED** = a model here ran it. **A guess** = to try in the hand.
 
 ## One picture, not two (RULED by the lead, 12-23)
@@ -21,7 +21,7 @@ of the screen, so his thumb lies on the bottom rows. So for both carvings here:
 - Upright: hearts and chips on top (132 px, the toy's own number), then the picture, then nothing but thumb. In `pictureRect` that is `foot` 240 upright, where it was 14.
 - Sideways: hearts to the left of the picture and chips to the right, not above it. Above it the lowest phone would have 22 px squares, too small to read.
 - 9 is odd, so there is a middle; five chairs fit with a wall between each two; and a square is as wide as in the toy today, so its drawing can stay.
-- Pictures: `7-3-giants-B.png` (and A, not taken), `7-3-water-390.png`, `7-6-upright-390.png`, `7-6-sideways-844.png`, `7-6-deep-390.png`. Code-drawn, for the layout only.
+- Pictures: `7-3-giants-B.png` (and A, not taken), `7-3-water-390.png`, `7-6-upright-390.png`, `7-6-sideways-844.png`, `7-6-second-390.png`, `7-6-deep-390.png`. Code-drawn, for the layout only.
 
 ## His thumb
 A square is something to see, never something to hit. He touches anywhere, and best in the free part.
@@ -35,24 +35,25 @@ A square is something to see, never something to hit. He touches anywhere, and b
 ```
      A B C D E F G H I
  0   c | c | c | c | c     five chairs, a wall between
- 1   . f . f . f . . .     <  the oldest: two feet and a stick, a square each 1.1 s
+ 1   . f . f . f . . .     <  the oldest: two feet and a stick, a square each 1.3 s
  2   . . . . . . . . .     the last bank: line up with a chair here
- 3   . f . f . . . f .     >  owls, 1.1 s
+ 3   . f . f . . . f .     >  owls, 1.3 s
  4   . . . . . a . . .     a bank, one small animal waiting
- 5   . f . f . . . f .     <  panthers, 1.2 s
+ 5   . f . f . . . f .     <  panthers, 1.4 s
  6   . . . . . . . . .     a bank
- 7   f . f . . . . . f     >  crocodiles, 1.3 s
+ 7   f . f . . . . . f     >  crocodiles, 1.5 s
  8   . . a . P . a a .     he starts here, one animal on his back
 ```
-**The lanes have moved since 82bafda05:** a bank after every lane. Where two lanes touched, the giants stood on each other's feet and nobody could have read it.
+**Slower since b7c9a47fe** (the rows are the same, the beats and the shadow are not), so that both carvings together cost a child about one heart's worth.
+And since 82bafda05 there is a bank after every lane. Where two lanes touched, the giants stood on each other's feet and nobody could have read it.
 
 **The giants must read as giants at 42 px.** Two ways were drawn: `7-3-giants-A.png` (the whole giant from above, see-through, feet solid) and `7-3-giants-B.png` (legs like tree trunks, fading out above).
 **RULED by the lead: B.** Seen at the phone's own size, B says "somebody enormous is walking past" before you look twice. A says "a strange animal": from above, a paw in front of a head looks like the head.
 B is what the old games did too: the floor from above, everybody on it from in front. Its price: a shin covers part of the square above, so it fades to nothing there and never covers a small animal or him.
 
 - `f` is a foot that is down. A lane is a ring of 12 squares, 9 in view: `f.f.....f.f.`, `.f.f...f.f..`, `.f.f...f.f..`, `.f.f.f......` for rows 7, 5, 3, 1.
-- **Everything goes by whole squares.** A foot never slides: its shadow falls on the next square 0.4 s before it (Easy 0.6), then it is there. So one look tells him, and nothing has to be guessed.
-- Each chair filled, every lane steps 8 in 100 quicker. A chair is filled once and stays filled, even if the third chip puts him out.
+- **Everything goes by whole squares.** A foot never slides: its shadow falls on the next square 0.5 s before it (Easy 0.75), then it is there. So one look tells him, and nothing has to be guessed.
+- Each chair filled, every lane steps 5 in 100 quicker. A chair is filled once and stays filled, even if the third chip puts him out.
 - A foot on him is a chip and he is back on row 8 with his animal. It lifts again at once, and its owner bows.
 - Out in the court, chair by chair as he fills them: the real one grinds up out of the floor. Five make the stair.
 
@@ -60,49 +61,53 @@ CHECKED (`python3 cross_check.py`), with a model hand that sees only the square 
 
 | | Chipped on the first crossing | on the last | The whole carving |
 |---|---|---|---|
-| Normal, child | 30 in 100 | 49 | 3.0 chips (one heart), 48 s |
-| Normal, ordinary | 12 | 18 | 0.7 chips, 32 s |
+| Normal, child | 15 in 100 | 30 | 1.4 chips, 42 s |
+| Normal, ordinary | 6 | 5 | 0.3 chips, 32 s |
 | Normal, sure | 0 | 0 | none, 25 s |
-| Easy, child | 13 | 19 | 1.1 chips and never a heart, 42 s |
+| Easy, child | 10 | 17 | 0.7 chips and never a heart, 44 s |
 
-A careful road was there from 200 of 200 starts. A planted lane with no gap: nobody crosses. A quarter quicker, the child loses 8 chips and not 3. These hands are mine,
+A careful road was there from 200 of 200 starts. A planted lane with no gap: nobody crosses. These hands are mine,
 not the shared hand; they say which way a number pushes, not what a child will do.
 
 ## 7-3, the second carving: the last five chairs, over the water
 ```
      A B C D E F G H I
  0   c | c | c | c | c     the last five chairs
- 1   t t . . t t . . t     <  turtles in pairs, 1.4 s: they sink
- 2   s s s . . . s s s     >  slabs of three, 1.2 s
- 3   s s s s . . s a s     <  slabs of four, 1.3 s; one small animal riding by
- 4   . . . . . . . . .     the middle bank
- 5   . f . f . . f . f     <  panthers, 0.9 s
+ 1   t t . . t t . . D     <  turtles in pairs, 1.8 s: they sink. D is a dry stone
+ 2   s s s . . . s s s     >  slabs of three, 1.4 s
+ 3   s s s s . . s a s     <  slabs of four, 1.5 s; one small animal riding by
+ 4   E . . . . . . . .     the middle bank; E the eleventh chair
+ 5   . f . f . . f . f     <  panthers, 1.2 s
  6   . . . . . . . . .     a bank
- 7   f . f . . f . f .     >  crocodiles, 1.0 s
+ 7   f . f . . f . f .     >  crocodiles, 1.3 s
  8   . a a . P . . a .     he starts here
 ```
-Rings of 12: row 7 `f.f..f.f....`, 5 `.f.f..f.f...`, 3 `ssss..ssss..`, 2 `sss...sss...`, 1 `tt..tt..tt..`.
-- What he feared becomes what he needs: below the bank he dodges what moves, above it he must stand on it. It carries him a whole square on its beat; a ripple shows the next square 0.4 s before.
-- **A turtle he stands on for 1.6 s goes under,** both of the pair, for 1.5 s. It pulls its head in first.
+Rings of 12: row 7 `f.f..f.f....`, 5 `.f.f..f.f...`, 3 `ssss..ssss..`, 2 `sss...sss...`, 1 `tt..tt..tt..`. I1 is not in the ring: it stays where it is.
+- What he feared becomes what he needs: below the bank he dodges what moves, above it he must stand on it. It carries him a whole square on its beat; a ripple shows the next square 0.5 s before.
+- **A turtle he stands on for 2.4 s goes under,** both of the pair, for 1.5 s. It pulls its head in first.
 - In the water, or carried off the edge: a chip, and he is back **on the last bank he stood on**, not at the start.
 - **The polite one.** Stand still on a bank for 1.2 s and the lane in front stops, one foot in the air, for 1.8 s. Once a lane, each crossing. It is his oldest trick, and the giants have manners.
-- The eleventh chair is not in the row of five. It stands on the middle bank's far left, plain, always open. (Where, exactly, is the lead's: it is one square of bank.)
+- **The dry stone, I1.** It never moves and never sinks, and the turtles come out from under it. The corner chair is the farthest, but he can stand and breathe in front of it.
+- **The eleventh chair** (RULED: middle bank, far left) is at A4. Plain, no carving, no wall round it, always open, and he passes it on every crossing. He can hop into it whenever he
+  likes: nothing happens, and the procession stands still and looks the other way until he hops out. It costs nothing and gives nothing.
 - A chair already filled, or the wall between: he just doesn't go. No chip.
-- Each chair filled, every lane is 6 in 100 quicker.
+- Each chair filled, every lane is 5 in 100 quicker.
 
-CHECKED (`python3 water_check.py`), the same three hands, 150 carvings each:
+CHECKED (`python3 water_check.py`), the same three hands, 300 carvings each:
 
 | | Chips at each chair, first to last | In all | Time |
 |---|---|---|---|
-| Normal, child | 0.5, 0.3, 0.6, 0.8, **2.9** | 5.0 (a heart and a half) | 98 s |
-| Normal, ordinary | 0.3, 0.2, 0.5, 0.4, **1.3** | 2.7 | 68 s |
-| Normal, sure | 0, 0, 0.3, 0, 0.4 | 0.7 | 44 s |
-| Easy, child | 0.3, 0.2, 0.4, 0.5, 2.1 | 3.4 and never a heart | 95 s |
+| Normal, child | 0.3, 0.2, 0.5, 0.5, 0.4 | 1.8 | 60 s |
+| Normal, ordinary | 0.1, 0.1, 0.2, 0.2, 0.1 | 0.6 | 50 s |
+| Normal, sure | none to speak of | 0.1 | 45 s |
+| Easy, child | 0.2, 0.2, 0.4, 0.4, 0.2 | 1.4 and never a heart | 69 s |
 
-**The tenth chair is the hard place, as the page wanted:** the corner, one turtle's width, and everybody at their quickest. A planted water lane with nothing in it: nobody crosses.
+A planted water lane with nothing in it: nobody crosses.
+**What did it.** Before, the tenth chair alone cost a child 2.9 chips. Slower turtles alone brought it to 1.4 and the carving from 5.0 to 3.9. Everybody slower and the shadow 0.5 s: 2.6. The dry stone on top of that: 1.8.
+**Both carvings together, Normal: a child loses 3.2 chips, one heart's worth (the target), in a minute and three quarters.** It was 8. Chips are not carried from one carving to the next, so counted
+in hearts it is less: 83 in 100 children lose none in the first and 71 in 100 none in the second. If that is too soft in the hand, take the quickening back to 8 in 100 before anything else.
+The hard place is now the last three chairs and not one corner. The level's crux has to be out in the court.
 Not measured: how much the polite one helps. My hand goes when it is clear and hardly ever stands still long enough to be seen.
-Both carvings together, on Normal: a child loses about eight chips, so two hearts and most of a third, in two and a half minutes; an ordinary hand three or four chips, in under two. That is most of the level,
-and it is dear for a child. If it proves too dear in the hand, slow the turtles first.
 
 ## 7-6, the first carving: one stone, two sleepers
 ```
@@ -132,6 +137,41 @@ CHECKED at the toy's speeds (`python3 first_dig.py`: dig 4 squares a second, wal
 | child | one | both | touched | touched | touched |
 
 With a yawn of 1 s a child is touched every time; with 2 s, unless he goes straight on. So: 3 s here, 2 in the second picture, 1 in the third.
+
+## 7-6, the second carving: two in one room
+```
+     A B C D E F G H I
+ 0   P . . . . . . . .
+ 1   . . . . . . . . .
+ 2   . . . . . . . . .
+ 3   . . O . . . . . .     a stone for the one
+ 4   . . . . . O . . .     a stone for the two
+ 5   . . . . . . . . .
+ 6   = B . . . . . . .     one sleeper
+ 7   . . . . . . B B @     two sleepers in one room, across the only way to the face
+ 8   . . . . . . . . .
+```
+In the toy's letters it is `PICTURE` in `second_dig.py`. Yawn 2 s. Picture: `7-6-second-390.png`.
+- **What it teaches: one stone for two who follow.** In the first carving two came from two sides. These two lie in one room and come out in single file, so the stone has to wait for the second one.
+- **A sleeper is fat. Nobody gets past one who lies there,** asleep or yawning. (NEW: a rule for the toy. It changes nothing in the first carving or the deep one.) So he can't slip along to the face: he has to
+  wake them and bring them out.
+- **Step out on the far side.** Back the way he came there is a second road to him, and they take it, round the stone. On the far side the only way to him is under it. This is the thing to find out, and the lone sleeper
+  on the left shows it first, with one.
+- No seeds and nothing on the top line. What his digging costs waits for the deep one: one thing at a time.
+- Three sleepers and two stones. If he wastes a stone he can still lead them off and go round to the face. It ends when he is there, settled or not.
+
+CHECKED (`python3 second_dig.py`), how many of the pair the stone takes, by how long he waits under it. No chips where a number stands alone:
+
+| The pair | at once | 0.5 s | 0.75 | 1.0 | 1.25 | 1.5 | 2.0 |
+|---|---|---|---|---|---|---|---|
+| far side, sure | 0 | 1 | **2** | **2** | **2** | 1 | 0 |
+| far side, ordinary | 1 | **2** | **2** | **2** | **2** | 1 | 0, a chip |
+| far side, child | **2** | **2** | **2** | 1 | 1, two chips | touched | touched |
+| back the way he came, anybody | 0 to 1 | 0 to 1 | 0 to 1 | 0 | 0 | 0; a child is touched | 0; all but the sure hand touched |
+
+**Back the way he came never gets both, for any hand at any wait.** Straight at the face past the pair: he is stopped, as he should be. The lone one gives a second and more to the quick hands and three quarters of one to a child.
+All three settled: 34 squares, 16 s for a hand that knows the way.
+**Out in the hall** four bays are gone, B, D, E and G, and nothing is thin. The low door is at H7, seven rows down his own shaft: 7 s, hand over hand. This is where he first climbs a shaft he dug himself, with nothing after him.
 
 ## 7-6, the deep carving: the lock
 ```
@@ -163,8 +203,6 @@ CHECKED (`python3 deep_check.py`), four roads at the toy's speeds, with a hand t
 | greedy, every seed | 34 | 5 | 3 | 0 / 3 | 3 gone, 1 thin |
 
 These take 8 to 16 s because the hand already knows the answer; a person has to find it, and my guess is a minute. The slow thumb loses three or four chips: one trip out of the wall. That is the crux.
-**The second carving of 7-6,** between the small one and this, is not laid out.
-
 ## The hall falls where he dug: the rule, for a machine
 **Outside.** One square of the picture is one bay of the hall, 320 px wide and 140 deep (the lead's ruling; it was 120): 9 bays, 2,880 px. Row 0 is the hall's air and row 1 its floor.
 1. **AIR.** Every square he hollowed is air out there too.
@@ -198,12 +236,13 @@ tunnels are always a short cut, and more digging is no slower. The deep carving,
 | 16 | 11.0 s | 4.8 |
 | 24 | 11.7 s | 6.0 |
 
-**What does go up is the floor he loses. So the price is what stood on it.** The top line of the picture is the hall, and it shows what stands on each bay: petals, a heart. A bay that is gone, or that goes under him, takes its things
+**What does go up is the floor he loses. So the price is what stood on it (RULED: yes).** The top line of the picture is the hall, and it shows what stands on each bay: petals, a heart. A bay that is gone, or that goes under him, takes its things
 with it. Seeds in the wall or petals in the hall: he can see both, and he chooses. It is a fair price, it needs no words, and it is one line of data a bay.
+It is shown **before** he digs, so he sees what his greed costs and may still choose it. **It is never the way itself:** nothing he needs for the road ever stands on a bay.
 Moving the way out to the hall's far end does not help (22.0, 21.0, 20.6, 20.8 s); I tried it.
 The hall is 11 to 14 s to the door, my sums at 285 px a second, 220 climbing and 130 creeping. A thin bay takes 1.1 s to cross and the breath is 2.0, so a child who keeps moving is never dropped. The danger is stopping, and the sleepers he left.
 
 ## Not known
-- Nothing here has been in a hand. The 24 px, the shadow's 0.4 s, the yawn and the bay's size are guesses to try.
-- The eleventh chair's square, and 7-6's second carving.
+- Nothing here has been in a hand. The 24 px, the shadow's 0.5 s, the yawn and the bay's size are guesses to try.
+- In 7-6 the model's sleepers always take the shortest way. If the toy's choose between two equal ways differently, "back the way he came" may catch a little more or less.
 - The rule has not been tried in the engine. The check counts squares, not px, so 140 for 120 changes nothing in it (run again: the same 0 of 500).
