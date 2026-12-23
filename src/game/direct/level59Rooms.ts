@@ -201,6 +201,6 @@ const answered: MakeRoom = (a, s) => {
 /** every room by its id */
 export const ROOMS_59: Record<string, MakeRoom> = { seating, cakes, tune, answer: dark, cloth, thirsty, view1: oneLeap, view2: twoFlowers, empty, round, same, last, answered };
 
-/** THE GOLDEN POST'S TEETH (ENG-W5F; the lead's ruling): he picks the orchid, and the rooms after it have one door between them, room 11's. The rows for the
+/** THE GOLDEN POST'S TEETH (ENG-W5F; the lead's ruling): he picks the orchid, and the three rooms after it have one door between them, room 11's. The crux, 13, keeps its own (12-23: it is missed 1 time in 3, and a miss there cost four rooms). The rows for the
  *  beat 'the golden post'; its line hangs on 'orchid:taken' */
-export const POST_59 = (at: { x: number; floor: number }) => ({ posts: [at], sharedDoor: { post: at, rooms: ['same', 'view2', 'last', 'answered'] } });
+export const POST_59 = (at: { x: number; floor: number }) => ({ posts: [at], sharedDoor: { post: at, rooms: ['same', 'view2', 'last'] } });

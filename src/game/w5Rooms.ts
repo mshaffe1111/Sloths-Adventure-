@@ -378,7 +378,13 @@ export class W5Rooms {
 
   step(dt: number, h: RoomsHost): void {
     if (this.crowd) return this.stepCrowd(dt, h);
-    const p = h.player, rooms = this.row.rooms;
+    const p = h.player, rooms = this.row.rooms, mine = rooms[this.at];
+    // (flung at a side faster than the side is deep, he was through it in one frame, out of the room and falling: he is held first. Set down far off, by a life
+    //  lost or a lift, he is not)
+    if (mine && p.y > mine.top - 90 && p.y < mine.bottom + ROOM.under + ROOM.clear) {
+      const [lo, hi] = roomSides(mine, p.y), step = Math.abs(p.vx) * dt + 2;
+      if ((p.x < lo && lo - p.x <= step) || (p.x > hi && p.x - hi <= step)) this.hold(mine, p);
+    }
     const now = this.roomNow(p);
     if (now !== this.at) {
       // (out of its door into the next room, or onto the floor past it: he made it. Back out the way he came in: that try is let go)
