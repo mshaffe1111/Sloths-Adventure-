@@ -17,9 +17,19 @@ STATE: the road is done and the lead has played it whole, both ways up, and acce
 | 11, 12 | the sea comes up clear and carries him to the ruins' steps; the door; the look back | |
 
 ## Numbers
-- Bots, seeds 1 to 40 (child, kid and adult on Normal, child on Easy), on 1cd10dd0f: RUNNING, numbers to come.
+Bots by touch, seeds 1 to 40, on 0c29afe5f:
 
-- The clock (`tools/inspect/wayPace.ts`, 4 seeds a setting): Normal 125 to 148 s, Easy 124 to 135 s; longest with nothing to do 3.8 s.
+| Bot | Home | Never lifted on | Seconds: least, middle, most | Hearts a run | Runs under 2:00 |
+|---|---|---|---|---|---|
+| child, Normal | 40 of 40 | 38 | 142, 165, 233 | 0.4 | 0 |
+| kid, Normal | 40 of 40 | 39 | 113, 125, 159 | 1.3 | 9 |
+| adult, Normal | 40 of 40 | 37 | 108, 121, 170 | 0.9 | 14 |
+| child, Easy | 40 of 40 | 40 | 125, 153, 246 | 0 | 0 |
+
+- **Not met for every hand:** "no run under 2:00". The rule's own quick player keeps it; the kid and the adult bot are sometimes quicker than he is.
+- How hard (ENG-BOTS2's counted hand, on 1cd10dd0f): 0.5 / 2.3 / 3.7 tries a run, sure / ordinary / child. The lead's aims: 0.5 / 1.5 to 2 / about 4.
+
+- The clock (`tools/inspect/wayPace.ts`, 4 seeds a setting): on 0c29afe5f's lay: Normal 122 to 165 s, Easy 122 to 133 s; longest with nothing to do 3.8 s.
 - Drawing (`drawcheck`, 6-8 alone, 534d609ef): passes both ways up; 5.4 screens a frame upright and 5.2 sideways, the limit is 7.5. Not known: whether its four spots saw the risen sea.
 - Petals: 76 on Normal, never more than six on one screen. The brief's 90 to 130 does not fit with six.
 
@@ -28,6 +38,10 @@ STATE: the road is done and the lead has played it whole, both ways up, and acce
 - Four runs lifted on by a floor with no way up (under the first heron): the floor is now a hop under the bird.
 - The two first pale holds dropped him PAST the ledge, 1,200 of 1,200 (ENG-BOTS2 counted it): the ledges reach in under the root's end.
 - The third letting go could be walked over: a broken tree stands there. Then the gray lay over his feet under the lower root: it now stays under them, and the level's test asks it.
+
+- Two ways past the hardest part (skip test, every floor, both settings): a glide off the liana's bough onto the broken tree, and on Easy a jump from that bough to the third hold. The tree now grows up into the first hold, and the bough stands 16 px lower. The test finds neither any more.
+- The flag before the shelf stands on the plank where everybody passes: the test players flew past the shelf and its flag. The shelf keeps its own.
+- Stuck under wood in the risen sea? 1,116 goes from 480 to 1,700 across, six thumbs, both settings: all up within 12 s. Two bot runs of 160 swam past the steps to under the door; ENG-BOTS2 has that.
 
 ## Faults that are other builders'
 | What | Where | With |
