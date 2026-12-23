@@ -9,7 +9,7 @@ Every row is checked as it is laid; a bad one throws and says why. `neighbours: 
 | manatee | 156 | 26 | `breath`; `ride` |
 | calf | 100 | 20 | drifts best |
 | turtle | 108 | 28 | `hold` |
-| heron | 78 | 24, up to `high` (200 to 240, unset 226) | steps on low, off high |
+| heron | 78 (the room it takes; its floor is its painted head, 57 px, 8 px toward the nape) | 24, up to `high` (200 to 240, unset 226) | steps on low, off high |
 | caiman | 124 + a 72 nose | 30 | `yawns: 'near'` or `'on'`: that nose is then no floor |
 
 - `face: 'left'`, `up` (14 to 48), `id` (for another piece's `call`, `there`, `where`).
