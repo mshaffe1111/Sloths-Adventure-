@@ -1,0 +1,15 @@
+/** the surprise in "one breath": from the first root's lip, out, over, across the bare second root and past the stretch's end, by the shared hand's habits */
+import '../../src/game/headlessDom.ts';
+import { HABITS, HANDS, type Who } from '../difficulty/hand.ts';
+import { RealPlay, type Pad } from '../../src/game/realPlay.ts';
+import { setDifficulty } from '../../src/game/difficulty.ts';
+const DT = 1 / 30; let seed = 58; const rnd = () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
+for (const set of ['normal', 'easy'] as const) { setDifficulty(set); const r = new RealPlay('6-5', 1), w = (r.e as any).pieces.find((q: any) => q.kind === 'basket'), p = r.p, row = w.rows[5], b = w.baskets.filter((q: any) => w.rows[q.row] === row).at(-1); r.safe = false; const lip = set === 'easy' ? 12402 : 12390;
+  for (const who of ['sure', 'ordinary', 'child'] as Who[]) { const H = HANDS[who]; let caught = 0, fell = 0, ok = 0, other = 0;
+    for (let n = 0; n < 150; n++) { p.x = 12300; w.respawn((r.e as any).pieceHost); for (const q of w.baskets) { q.x = q.home.x; q.left = false; } for (const q of w.rows) q.slept = true; p.x = lip - 10; p.y = b.home.y; p.vx = p.vy = 0; p.grounded = true; p.hp = 5; p.invincibleTimer = 0; r.died = false; (r.e as any).lives = 9; b.x = p.x; b.y = p.y; w.worn = b; w.wornT = 1; w.caught = null; w.back = { x: p.x, y: p.y, basket: b, row }; row.clock = row.t.first + row.t.ears + row.t.look - 0.05;
+      // (he sees nobody looks, late; flicks; lands on the bare root, looks a moment for the basket that is not there, late again, and runs)
+      const go = rnd() < 1 / H.early ? row.t.free * rnd() : HABITS.see + rnd() * H.late, puzzled = HABITS.see + rnd() * H.late; let since = 0, land = -1, hold = 0, jumped = 0, end = '';
+      for (let k = 0; k < 240 && !end; k++) { const pad: Pad = {}; if (row.since >= 0) since += DT; if (since > go && !jumped) { jumped = 1; pad.press = true; hold = 8; } if (jumped) { if (hold-- > 0) pad.jump = true; if (!p.grounded) pad.right = p.x < 12580 || land >= 0; else if (k > 4 && p.x > 12480) { if (land < 0) land = 0; land += DT; if (land > puzzled) { pad.right = true; if (p.x > 12632 && jumped === 1) { jumped = 2; pad.press = pad.jump = true; hold = 8; } } } else pad.right = true; }
+        r.frame(pad); if (w.caught) end = 'c'; else if (p.hp < 5) end = 'f'; else if (p.x > 12770) end = 'k'; }
+      if (end === 'c') caught++; else if (end === 'f') fell++; else if (end === 'k') ok++; else other++; }
+    console.log(set, who, `of 150: over ${ok}, caught ${caught}, fell ${fell}, other ${other}`); } }

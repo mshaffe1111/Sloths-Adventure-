@@ -1,0 +1,10 @@
+/** can he skip the middle basket of beat 5 in one free time: from the lip at 6670 past the basket at 6860, over the next gap, into 7310? */
+import '../../src/game/headlessDom.ts';
+import { RealPlay } from '../../src/game/realPlay.ts';
+import { setDifficulty } from '../../src/game/difficulty.ts';
+for (const set of ['normal', 'easy'] as const) for (const late of [0.1, 0.25, 0.4, 0.6]) { setDifficulty(set); const s = new RealPlay('6-5', 1), w = (s.e as any).pieces.find((q: any) => q.kind === 'basket'), row = w.rows[2]; s.safe = false;
+  const mine = w.baskets.filter((b: any) => w.rows[b.row] === row).sort((a: any, b: any) => a.home.x - b.home.x);
+  const out: string[] = []; for (const [i, lip, jumps] of [[0, 6174, [6174, 6655]], [1, 6664, [6664, 7085]]] as const) { const st = s.stand.bind(s); st(lip - 40, 1600 - (i ? 50 : 90)); w.respawn((s.e as any).pieceHost); for (const q of w.rows) q.slept = true; const b = mine[i]; b.x = s.p.x = lip; b.y = s.p.y; w.worn = b; w.wornT = 1; row.clock = row.t.first + row.t.ears + row.t.look; let t = 0, k = 0, end = '', hold = 0;
+    for (let n = 0; n < 150 && !end; n++) { t += 1 / 30; const pad: any = { right: t > late }; if (t > late && k < jumps.length && s.p.grounded && s.p.x >= jumps[k] - 6) { pad.press = pad.jump = true; k++; hold = 9; } else if (hold-- > 0) pad.jump = true; const over = mine[i + 1]; if (!w.worn && Math.abs(s.p.x - over.home.x) < 60 && s.p.grounded) { pad.press = pad.jump = true; hold = 6; } s.frame(pad); if (w.caught) end = `caught at ${Math.round(s.p.x)}`; else if (s.p.hp < 5) end = `fell at ${Math.round(s.p.x)}`; else if (w.worn && w.worn !== b && w.worn.home.x === mine[i + 2].home.x) end = `IN after ${t.toFixed(2)} s`; else if (w.worn && w.worn !== b) end = `into the middle one, ${t.toFixed(2)}`; }
+    out.push(`from basket ${i + 1}: ${end || 'nothing'}`); }
+  console.log(set, 'late', late, 'free', row.t.free.toFixed(1), out.join(' | ')); }
