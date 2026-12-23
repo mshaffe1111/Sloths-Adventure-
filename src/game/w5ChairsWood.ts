@@ -150,10 +150,12 @@ function pouf(g: G, w: number, h: number): void {
   stroke(g, '#4a1a32', 2.1, () => shape());
 }
 
+/** a polite armchair stands this far down in the grass (px; w5ChairsLook.ts drawFollower): its wood's top is that much higher over its foot */
+export const CHAIR_FOOT = 2;
 /** a polite armchair's own back (at its left), framed in carved wood as the dining chairs are: the flat top he may stand on, its crest, two stiles, the
  *  pink between them; its foot goes down behind the painted arm (w5ChairsLook.ts lays that over it) */
 function politeBack(g: G): void {
-  const L = -CHAIRS.w / 2, R = L + CHAIRS.backW, U = CHAIRS.backUp, M = (L + R) / 2, low = -30;
+  const L = -CHAIRS.w / 2, R = L + CHAIRS.backW, U = CHAIRS.backUp + CHAIR_FOOT, M = (L + R) / 2, low = -30;
   // the pink it holds, in channels
   g.beginPath(); g.rect(L + 4, -U + 12, R - L - 8, U - 12 + low); g.fillStyle = '#e98c99'; g.fill();
   const c = g.createLinearGradient(L + 5, 0, R - 5, 0);
@@ -171,8 +173,13 @@ export type WoodPiece = 'back' | 'seat' | 'seatFront' | 'leg' | 'pouf' | 'poufFl
 /** each picture's room round its foot [left, up, right, down] (game px) */
 const ROOM: Record<WoodPiece, (h: number) => readonly [number, number, number, number]> = {
   back: (h) => [20, h + 2, 20, 4], seat: () => [36, 40, 36, 4], seatFront: () => [36, 40, 36, 4], leg: (h) => [12, h + 2, 12, 4],
-  pouf: () => [50, 48, 50, 3], poufFlat: () => [56, 36, 56, 3], politeBack: () => [44, CHAIRS.backUp + 2, 4, 4],
+  pouf: () => [50, 48, 50, 3], poufFlat: () => [56, 36, 56, 3], politeBack: () => [44, CHAIRS.backUp + 4, 4, 4],
 };
+const PAINT: Record<WoodPiece, (g: G, h: number) => void> = {
+  back, seat, seatFront: (g) => cushion(g, DINING.seatUp, 1), leg: (g, h) => leg(g, 0, h, 15), pouf: (g) => pouf(g, 92, 44), poufFlat: (g) => pouf(g, 104, 32), politeBack,
+};
+/** paint a piece, its foot's middle at the origin (once each: drawWood keeps the picture) */
+export const paintWood = (g: G, n: WoodPiece, h = 0): void => PAINT[n](g, h);
 const pics = new Map<string, HTMLCanvasElement>();
 /** a piece with its foot's middle at (x, b) (the armchair's: the chair's), `h` tall where it is laid to a row's height. False until the sheet is in */
 export function drawWood(ctx: G, n: WoodPiece, x: number, b: number, h = 0): boolean {
@@ -186,7 +193,7 @@ export function drawWood(ctx: G, n: WoodPiece, x: number, b: number, h = 0): boo
     const g = cv.getContext('2d');
     if (!g) return false;
     g.scale(RES, RES); g.translate(l, u);
-    if (n === 'back') back(g, h); else if (n === 'seat') seat(g); else if (n === 'seatFront') cushion(g, DINING.seatUp, 1); else if (n === 'leg') leg(g, 0, h, 15); else if (n === 'pouf') pouf(g, 92, 44); else if (n === 'poufFlat') pouf(g, 104, 32); else politeBack(g);
+    paintWood(g, n, h);
     pics.set(key, cv);
   }
   ctx.drawImage(cv, x - l, b - u, l + r, cv.height / RES);

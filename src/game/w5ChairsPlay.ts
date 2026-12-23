@@ -6,7 +6,7 @@
 import { notBehind } from './dotGuide.ts';
 import { heroFeet, heroMid } from './heroPoint.ts';
 import { beatAt, chairParts, CHAIRS, DINING, LADDER, ladderDir, LIP, lipCatches, lipEdge, lipToss, newStretch, stepChairs, stumpWatched, type ChairState, type ChairStretch, type Cushion, type DiningPiece, type StretchState } from './w5Chairs.ts';
-import { drawCushion, drawDining, drawFollower, drawSeatFront } from './w5ChairsLook.ts';
+import { cushionHung, drawCushion, drawDining, drawFollower, drawSeatFront } from './w5ChairsLook.ts';
 import { popLanding, W5_TEACH, type SoftPhase, type SoftSpan } from './w5Kit.ts';
 import type { Platform, PlayerState } from './types.ts';
 
@@ -252,7 +252,7 @@ export class ChairsPlay {
   /** behind Pokey: the dining room, the cushions, the chairs */
   drawBack(ctx: CanvasRenderingContext2D, vis: (x: number, pad?: number) => boolean) {
     for (const d of this.rows.dining ?? []) if (vis((d.x0 + d.x1) / 2, (d.x1 - d.x0) / 2 + 40)) drawDining(ctx, d);
-    (this.rows.cushions ?? []).forEach((c, i) => { if (vis(c.x, 80)) drawCushion(ctx, c.x, c.y, this.thrown[i]); });
+    (this.rows.cushions ?? []).forEach((c, i) => { if (vis(c.x, 80)) drawCushion(ctx, c.x, c.y, this.thrown[i], cushionHung(c, this.platforms)); });
     (this.rows.followers ?? []).forEach((row, s) => this.st[s].chairs.forEach((c, i) => {
       if (vis(c.x, 80)) drawFollower(ctx, c, row.y, this.st[s].t, { card: !!row.card && i === row.at.length - 1, hops: this.st[s].easy ? beatAt(this.st[s].t).n % CHAIRS.every.easy === CHAIRS.every.easy - 1 && ready(row, c, true) : ready(row, c, false) });
     }));

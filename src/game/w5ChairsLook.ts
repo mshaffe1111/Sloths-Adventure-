@@ -6,8 +6,9 @@
  */
 import { groundShadow } from './creatures.ts';
 import { drawW5Part } from './w5Art.ts';
-import { drawWood, type WoodPiece } from './w5ChairsWood.ts';
-import { beatAt, CHAIRS, DINING, type ChairState, type DiningPiece } from './w5Chairs.ts';
+import { drawHungSilk } from './hungSilk.ts';
+import { CHAIR_FOOT, drawWood, type WoodPiece } from './w5ChairsWood.ts';
+import { beatAt, CHAIRS, DINING, type ChairState, type Cushion, type DiningPiece } from './w5Chairs.ts';
 
 /** a part: which sheet (0 w5-props, 1 w5-props2, 2 the table's top, w5-tabletop), its rect there, and its box [left, top over the floor, width, height] */
 type Part = readonly [0 | 1 | 2, readonly [number, number, number, number], readonly [number, number, number, number]];
@@ -88,7 +89,7 @@ export function drawFollower(ctx: CanvasRenderingContext2D, c: ChairState, floor
   // (caught: it teeters for a moment, then holds its breath)
   if (!air && c.pose && c.t < 0.7) rot += Math.sin(c.t * 26) * 0.09 * (1 - c.t / 0.7);
   groundShadow(ctx, c.x, floor + 2 - up, (CHAIRS.w / 2 + 4) * (1 - 0.42 * rise * k), 7 * (1 - 0.4 * rise * k), 0.4 * (1 - 0.3 * rise * k));
-  frame(ctx, n, c.x, floor + 2 - up - CHAIRS.arc * rise * k, { flip: c.face < 0, tall, rot });
+  frame(ctx, n, c.x, floor + CHAIR_FOOT - up - CHAIRS.arc * rise * k, { flip: c.face < 0, tall, rot });
 }
 
 /** a dining piece: a wooden back, a trap seat, or a tabletop on its legs */
@@ -103,8 +104,18 @@ export function drawDining(ctx: CanvasRenderingContext2D, p: DiningPiece): void 
   }
 }
 
-/** a bounce cushion, its top at y: squashed for a moment after it has thrown him */
-export const drawCushion = (ctx: CanvasRenderingContext2D, x: number, y: number, since: number): void => { frame(ctx, since < 0.18 ? 'bounceCushionSquash' : 'bounceCushion', x, y + 40); };
+/** a bounce cushion, its top at y: squashed for a moment after it has thrown him; with nothing under it (`hung`) it hangs on two silk threads, dips with
+ *  him and swings back up, the threads with it */
+export function drawCushion(ctx: CanvasRenderingContext2D, x: number, y: number, since: number, hung = false): void {
+  const flat = since < 0.18, dip = hung ? 9 * Math.exp(-since * 5) * Math.cos(since * 16) : 0;
+  frame(ctx, flat ? 'bounceCushionSquash' : 'bounceCushion', x, y + 40 + dip);
+  // (tied round it, over its cord; up out of any view)
+  if (hung) drawHungSilk(ctx, { x: x - 46, y: y + dip + (flat ? 13 : 5), width: 92, height: flat ? 26 : 34 }, y - HUNG_UP);
+}
+/** how far up its threads go (px): past the top of the tallest view */
+export const HUNG_UP = 1600;
+/** no floor under it: it hangs */
+export const cushionHung = (c: Cushion, floors: ReadonlyArray<{ type: string; x: number; y: number; width: number }>): boolean => !floors.some((q) => q.type === 'solid' && q.x < c.x && q.x + q.width > c.x && q.y > c.y && q.y < c.y + 80);
 
 /** in one of these seats he is DRAWN this far down into the cushion (px; never his body) */
 export const SEAT_SINK = 10;
