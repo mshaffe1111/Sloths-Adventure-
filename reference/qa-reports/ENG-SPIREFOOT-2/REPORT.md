@@ -71,8 +71,8 @@ frame lays only the rows in view, straight onto the frame, then one shade over a
 | median turning frame, upright | 39 and 41 ms | 30 and 32 ms | 54 ms |
 | median turning frame, sideways | 32 ms | 35 ms | 41 ms |
 
-- CORRECTION, 10:17 PM: resolution was held at full on every timed frame, on both levels, but the POLISH TIER was not held or recorded, and the engine
-  lowers it first. So this compares 4-9 and 4-3 at the same drawn size, not at full polish.
+- Quality: resolution was held at full on every timed frame, on both levels. The polish pass is a prototype that is off in the shipped game
+  (src/game/polish.ts), so there was no tier to drop. The tool now records polish, quality and canvas on every row and refuses any other.
 - The goal is met, upright by a little and not by much. This box's speed drifts: the old build read 35.3%, 9.0%, 19.7%, 18.2% and 30.3% in five runs
   today. So only runs taken side by side mean anything, and I ran them in turn: new, 4-3, new, 4-3, old.
 - The set before the last small change was mixed: new 2.0% and 6.9%, 4-3 5.7% and 2.8%, one win each (logs/cost/before-last-change).
