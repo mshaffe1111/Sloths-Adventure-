@@ -2246,8 +2246,9 @@ function footId(foot: object): number {
 /** (ENG-LIGHT) NO PAINTED GROUND OVER A DROP (the lead, 12-23: 5-5's baskets, 5-6's planks, a cold play stepped off onto it twice). The near strip's mossy bank lies in the
  *  view about where his feet are, so over a gap it ran on from lip to lip at the height he stood at. On a level that asks for it (direct/lay.ts boughMist) the bank
  *  ends at each lip: `cuts`, the drops in the view's px, left to right; it thins out over `fade` px behind the ground on either side, never at an edge */
-// (and the trees behind it stand on ground of their own: over a drop their trunks thin out before it, from `from` to `to` of their strip's height)
-const BANK = { fade: 110, in: 12, pier: 640, from: 0.72, to: 0.85 } as const;
+// (and the trees behind it stand on ground of their own: over a drop their trunks thin out before it, from `from` to `to` of their strip's height. Sideways the far picture ends a
+// little over the foot of the view, behind the bank: with no bank it stands `sink` of the view's height lower)
+const BANK = { fade: 110, in: 12, pier: 640, sink: 0.07, from: 0.72, to: 0.85 } as const;
 let bankCuts: ReadonlyArray<readonly [number, number]> | null = null;
 export function setBankCuts(cuts: ReadonlyArray<readonly [number, number]> | null): void {
   // (a pier between two drops has none of its own: a scrap of bank there looked like an island in the air)
@@ -2815,7 +2816,7 @@ export function renderScenery(ctx: CanvasRenderingContext2D, world: number, camX
         // (none of it where the tops of the forest hide it)
         const stop = backdropStop;
         if (high) backdropStop = Math.min(stop, highCover('back', high, vh, ps));
-        drawStrip(ctx, im, 'far', 0.05, camX, vw, vh, farScale(q.sky, vh, ps, yo * 0.3), yo * 0.3 + (high?.far ?? 0), q.sky, farScale(q.sky, vh, ps, farMax));
+        drawStrip(ctx, im, 'far', 0.05, camX, vw, vh, farScale(q.sky, vh, ps, yo * 0.3), yo * 0.3 + (high?.far ?? 0) + (bankCuts && vw > vh ? BANK.sink * vh : 0), q.sky, farScale(q.sky, vh, ps, farMax));
         backdropStop = stop;
       }
       else if (part === 'mid') {

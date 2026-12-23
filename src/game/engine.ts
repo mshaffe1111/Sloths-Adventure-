@@ -1651,6 +1651,7 @@ export class GameEngine {
     const lightRow = this.proto?.w5?.light;
     const lightBy = lightRow && lightByOf(this.proto!.w5!);
     dropMist();
+    this.stoodAt = -Infinity;
     this.tellClimb(); // (before its strips are fitted, under the title card)
     startLightBackdrop(config.worldIndex, lightRow ? MOOD_LOOK[lightRow[0].mood].base : null, lightRow ? lightStem(lightRow[0].mood, lightBy) : undefined, lightRow ? [...new Set(lightRow.map((q) => lightStem(q.mood, lightBy)))] : []);
     // a stage that hangs its vines from painted boughs (2-4) draws no leafy clump at each liana's top
@@ -7924,9 +7925,16 @@ export class GameEngine {
     if (this.bankOf?.of !== this.platforms || this.bankOf.n !== this.platforms.length) this.bankOf = { of: this.platforms, n: this.platforms.length, spans: dropSpans(this.platforms, dropFloor(s)) };
     return this.bankOf.spans;
   }
+  /** (ENG-LIGHT) the floor he stands on, or stood on last (w5GapMist.ts BOUGHS); undefined on a level that does not ask for it */
+  private stoodAt = -Infinity;
+  private mistFloor(): number | undefined {
+    if (!this.currentStage.boughMist) return undefined;
+    if (this.player.grounded) this.stoodAt = heroFeet(this.player);
+    return this.stoodAt;
+  }
   /** (ENG-LIGHT) from which row down nothing of the backdrop can show between x0 and x1: the ground's soil, and over World 5's drops the mist where it hides all */
   private coverTop(x0: number, x1: number): number {
-    const mist = gapLight(this.currentStage, null) ? mistHides(this.platforms, x0, x1, heroMid(this.player), this.w5?.webSpans, this.currentStage.boughMist) : null;
+    const mist = gapLight(this.currentStage, null) ? mistHides(this.platforms, x0, x1, heroMid(this.player), this.w5?.webSpans, this.mistFloor()) : null;
     let at = x0, most = -Infinity;
     for (const [a, b, y] of mist ?? []) {
       if (a > at) most = Math.max(most, groundCoverTop(this.platforms, at, a));
@@ -9765,11 +9773,12 @@ export class GameEngine {
     const snap = dpr * this.zoom;
     ctx.translate(-snapCam(this.camera.x, snap) + shakeX, -snapCam(this.camera.y, snap) + shakeY);
 
-    this.w5?.drawAir(ctx, { x0: this.camera.x - 20, x1: this.camera.x + vw + 20, y1: this.camera.y + vh + 20 }, this.platforms, dropFloor(this.currentStage)); // (ENG-W5E)
+    // (none where no bank is painted over a drop: it is the shade that hides one behind a web's leaves)
+    if (!this.currentStage.boughMist) this.w5?.drawAir(ctx, { x0: this.camera.x - 20, x1: this.camera.x + vw + 20, y1: this.camera.y + vh + 20 }, this.platforms, dropFloor(this.currentStage)); // (ENG-W5E)
     // (ENG-LIGHT: on World 5's direct levels, what is painted behind an open drop sinks into mist)
     const lightNow = gapLight(this.currentStage, this.w5?.lightDrawn);
     setWaterSinks(lightNow && this.w5?.lightView ? deepTone(lightNow) : null);
-    if (lightNow) drawGapMist(ctx, this.platforms, dropFloor(this.currentStage), { x0: this.camera.x - 20, x1: this.camera.x + vw + 20, y0: this.camera.y, y1: this.camera.y + vh + 20 }, lightNow, heroMid(this.player), this.gameTime, this.w5?.webSpans, this.currentStage.boughMist);
+    if (lightNow) drawGapMist(ctx, this.platforms, dropFloor(this.currentStage), { x0: this.camera.x - 20, x1: this.camera.x + vw + 20, y0: this.camera.y, y1: this.camera.y + vh + 20 }, lightNow, heroMid(this.player), this.gameTime, this.w5?.webSpans, this.mistFloor());
     this.drawWaterAndFlags(ctx, world);
     // 6-8: the root wall and the hides and arches behind the climb
     if (this.proto?.stilt) drawStiltDecor(ctx, this.proto.stilt, { x0: this.camera.x, x1: this.camera.x + this.camera.viewportWidth, y0: this.camera.y, y1: this.camera.y + this.camera.viewportHeight });
