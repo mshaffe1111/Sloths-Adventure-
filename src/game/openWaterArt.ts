@@ -3,7 +3,7 @@
  * frame of the same name: baked once at its drawn size and stamped, no gradient, filter or path made in a frame (PERFORMANCE-RULES §2).
  *
  * The two waters are told apart by SHAPE first, colour second:
- *   clear   a scalloped, moving top; see-through; sand in dunes, weed, small fish, a net of light sliding over the bottom
+ *   clear   a scalloped, moving top; see-through; sand in dunes, weed, the dim shapes of small fish, a net of light sliding over the bottom
  *   gray    a ruler-straight top that never moves; solid; nothing in it but the trees upside down
  * One lookup (`pic`) hands out every picture, so a painted frame drops in by name.
  */
@@ -22,7 +22,7 @@ export const WATER_FRAMES = {
   sandUnder: { w: 64, h: 74, n: 1, what: 'the sand thinning out to the right where it runs in under a bank\'s face (mirrored for the left)' },
   lightWeb: { w: 256, h: 46, n: 1, what: 'the net of light lying on the sand, soft, gone at its top and foot; repeats across, two copies slide over each other' },
   weed: { w: 46, h: 84, n: 3, what: 'water weed, three plants, each swayed by code from its foot' },
-  fish: { w: 36, h: 20, n: 6, what: 'small fish facing right: three kinds, two tail beats each' },
+  fish: { w: 36, h: 20, n: 6, what: 'small fish facing right, dim shapes in the deep colour: three builds, two tail beats each' },
   ring: { w: 128, h: 30, n: 1, what: 'a ripple ring lying on the water' },
   drop: { w: 10, h: 14, n: 1, what: 'one drop of water, thrown or shaken off' },
   bubble: { w: 12, h: 12, n: 1, what: 'one bubble' },
@@ -398,39 +398,19 @@ const PAINT: Record<WaterFrame, (g: CanvasRenderingContext2D, w: number, h: numb
     }
   },
   fish(g, w, h, i) {
-    const [body, belly, fin] = [['#ff9d4d', '#ffe0a8', '#e8703a'], ['#ffd84a', '#fff4bd', '#e0a51f'], ['#5cc8f2', '#dbf6ff', '#2c8fc4']][Math.floor(i / 2)];
-    const beat = i % 2 ? 3.2 : -3.2, y = h / 2;
-    g.fillStyle = fin;
+    // (a dim shape in the water's own deep colour, the hour's: no line round it, no eye. Three builds, two tail beats each)
+    const k = [1, 0.84, 1.12][Math.floor(i / 2)], beat = i % 2 ? 2.6 : -2.6, y = h / 2;
+    g.translate(w / 2, y);
+    g.scale(k, k * [1, 0.86, 0.94][Math.floor(i / 2)]);
+    g.translate(-w / 2, -y);
+    g.fillStyle = thin((skyHour()?.clear ?? CLEAR)[3], 0.46);
     g.beginPath();
-    g.moveTo(11, y);
-    g.quadraticCurveTo(5, y - 5 + beat, 1, y - 7 + beat);
-    g.quadraticCurveTo(4, y + beat, 1, y + 7 + beat);
-    g.quadraticCurveTo(6, y + 4, 11, y);
-    g.fill();
-    g.beginPath();
-    g.moveTo(15, y - 5);
-    g.quadraticCurveTo(20, y - 11, 26, y - 5);
-    g.fill();
-    g.fillStyle = body;
-    g.beginPath();
-    g.ellipse(21, y, 12.5, 6.8, 0, 0, 7);
-    g.fill();
-    g.fillStyle = belly;
-    g.beginPath();
-    g.ellipse(21, y + 2.6, 10, 3.6, 0, 0, 7);
-    g.fill();
-    g.strokeStyle = 'rgba(60, 38, 30, 0.75)';
-    g.lineWidth = 1.2;
-    g.beginPath();
-    g.ellipse(21, y, 12.5, 6.8, 0, 0, 7);
-    g.stroke();
-    g.fillStyle = '#fff';
-    g.beginPath();
-    g.arc(28, y - 1.5, 2.7, 0, 7);
-    g.fill();
-    g.fillStyle = '#2a1c18';
-    g.beginPath();
-    g.arc(28.7, y - 1.5, 1.5, 0, 7);
+    g.moveTo(33, y + 0.6);
+    g.bezierCurveTo(28, y - 6, 20, y - 7, 11, y - 1.2);
+    g.quadraticCurveTo(6, y - 5 + beat, 2, y - 6 + beat);
+    g.quadraticCurveTo(5, y + beat, 2, y + 6 + beat);
+    g.quadraticCurveTo(7, y + 4 + beat * 0.6, 11, y + 1.4);
+    g.bezierCurveTo(20, y + 6, 28, y + 6, 33, y + 0.6);
     g.fill();
   },
   ring(g, w, h) {
@@ -443,8 +423,10 @@ const PAINT: Record<WaterFrame, (g: CanvasRenderingContext2D, w: number, h: numb
     }
   },
   drop(g, w, h) {
-    g.fillStyle = '#c9f0f2';
-    g.strokeStyle = 'rgba(52, 118, 128, 0.85)';
+    // (a drop of this water, in its hour: skyHours.ts)
+    const c = skyHour()?.clear;
+    g.fillStyle = c ? c[0] : '#c9f0f2';
+    g.strokeStyle = c ? thin(c[3], 0.8) : 'rgba(52, 118, 128, 0.85)';
     g.lineWidth = 1.2;
     g.beginPath();
     g.moveTo(w / 2, 1);

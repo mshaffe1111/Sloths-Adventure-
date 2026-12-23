@@ -9601,7 +9601,7 @@ export class GameEngine {
 
   /** ENG-SWIM: the splash in open water: the painted crown, and clear drops thrown up (`k` 1 to 3: a bigger one) */
   private openSplash(x: number, y: number, k: number) {
-    this.emit({ x, y: y + 6, vx: 0, vy: 0, color: '', size: 76 + 26 * k, life: 0.55, maxLife: 0.55, type: 'splash' });
+    this.openW?.crown(x, y, this.gameTime, 76 + 26 * k);
     this.openW?.burst(x, y, this.gameTime, 6 + 5 * k, 230 + 70 * k);
   }
 
