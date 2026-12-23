@@ -19,7 +19,7 @@ export const WALL = {
   /** the real stone: its size (px), its wobble (s) and its fall (px/s²) */
   stone: 120, wobble: 1.2, g: 1800,
 } as const;
-export interface PictureRow { x: number; floor: number; /** its rule and layout (pictures/kinds.ts) */ kind: string; /** what it is made of (pictures/materials.ts); stone when unset */ material?: MaterialId; seed?: number; /** what answers him outside. The real stone: its middle, the floor it lands on, how high over it its foot hangs; unset, whatever takes his squares does (PieceHost.handOut) */ stone?: { x: number; floor: number; up: number } }
+export interface PictureRow { /** [ENG-W6LIGHTS] its name: a wall of chairs asks for his order by it (chairWall.ts) */ id?: string; /** done, it goes back into its wall, and he sees it there */ keeps?: true; x: number; floor: number; /** its rule and layout (pictures/kinds.ts) */ kind: string; /** what it is made of (pictures/materials.ts); stone when unset */ material?: MaterialId; seed?: number; /** what answers him outside. The real stone: its middle, the floor it lands on, how high over it its foot hangs; unset, whatever takes his squares does (PieceHost.handOut) */ stone?: { x: number; floor: number; up: number } }
 export interface PictureLaid extends PictureRow { /** the stone's block, -1: none */ plat: number }
 
 export function layPicture(r: PictureRow, put: (p: { x: number; y: number; width: number; height: number; type: 'solid'; art: 'kit' }) => { id: number }): PictureLaid {
@@ -61,9 +61,9 @@ export class PicturePiece implements StagePiece {
         const run = new PictureRun(w.game, MATERIALS[w.row.material ?? 'stone'], () => {
           this.run = null;
           if (!(w.done = w.game.done)) return;
-          host.handOut?.(w.game.squares, run.look());
+          host.handOut?.(w.game.squares, run.look(), i);
           if (w.row.stone) { w.stone = 'wobble'; w.t = 0; sound.playRockWarn(); }
-        }, !w.row.stone);
+        }, !w.row.stone && !w.row.keeps);
         this.run = run;
         this.runs.push({ wall: i, run });
         sound.playStoneHears();

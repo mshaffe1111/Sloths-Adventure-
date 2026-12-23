@@ -47,6 +47,8 @@ export interface CrossSpec {
   polite?: true;
   /** the eleventh chair, plain and always open: while he sits in it everything stands still */
   eleventh?: Square;
+  /** [ENG-W6LIGHTS] the first animal he carries here, of the ten (animalArt.ts ANIMALS): the second carving's are the last five */
+  first?: number;
 }
 /** the first crossing: five chairs, four rows of giants, a bank to stand on after each. The last row, before the chairs, is
  *  a quarter quicker than the scout's (the lead's play) */
@@ -61,7 +63,7 @@ export const CROSS_FIRST: CrossSpec = {
 };
 /** the second: the last five, over the water. Two rows of giants, then slabs of four, slabs of three and turtles; the corner chair is always the last */
 export const CROSS_WATER: CrossSpec = {
-  shadow: 0.5, chairs: [0, 2, 4, 6, 8], last: 8, start: { x: 4, y: 8 }, rush: { from: 4, by: 0.95 }, banks: true, polite: true, eleventh: { x: 0, y: 4 },
+  first: 5, shadow: 0.5, chairs: [0, 2, 4, 6, 8], last: 8, start: { x: 4, y: 8 }, rush: { from: 4, by: 0.95 }, banks: true, polite: true, eleventh: { x: 0, y: 4 },
   waiting: [{ x: 2, y: 8 }, { x: 7, y: 8 }, { x: 1, y: 8 }, { x: 7, y: 3, rides: true }],
   lanes: [
     { y: 1, ring: 'tt..tt..tt..', way: -1, beat: 1.8, who: 'turtle' },

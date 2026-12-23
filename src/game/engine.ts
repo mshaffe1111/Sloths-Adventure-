@@ -1057,7 +1057,7 @@ export class GameEngine {
     shake: (n) => {
       e.camera.trauma = Math.min(1, e.camera.trauma + n);
     },
-    handOut: (squares, look) => { for (const q of e.pieces) q.takeSquares?.(squares, look); },
+    handOut: (squares, look, which) => { for (const q of e.pieces) q.takeSquares?.(squares, look, which); },
     openPicture: (run, wall) => {
       e.picture = { run, wall, thumb: new FourWay(), back: null };
       e.player.vx = 0;
