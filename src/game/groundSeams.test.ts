@@ -659,9 +659,8 @@ test("the lip band's straight bottom is faded out at each column's own edge, ove
 });
 
 // REL-51, 12-23: after a zoom (5-5, 5-9) or a step of the picture's quality (5-7) the view's squares and their ring were all painted anew, three a frame: 60 to 133 ms, frame after frame.
-test('squares of another size are painted anew one a frame, aside, and take their places together: never two sizes side by side, never more than one a frame, none in a frame whose turn is taken (remake.ts)', async () => {
+test('squares of another size are painted anew one a frame, aside, and take their places together: never two sizes side by side, never more than one a frame, none while the zoom moves', async () => {
   const { recs, ctx2d, restore } = stubArt();
-  const { myTurn, newFrame, noFrames } = await import('./remake.ts');
   try {
     const { drawProtoScene, groundSquaresInk, protoArtReady, releaseGroundChunks, setKitWorld } = await import('./protoArt.ts');
     const { warmGround } = await import('./groundPaint.ts');
@@ -669,11 +668,9 @@ test('squares of another size are painted anew one a frame, aside, and take thei
     for (let i = 0; i < 20 && !(protoArtReady() && warmGround(1)); i++) await new Promise((r) => setTimeout(r, 5));
     releaseGroundChunks();
     const plats = [P(0, 60000, 1400, { height: 30000 })], main = ctx2d('main', { width: 2048, height: 1024 }) as unknown as CanvasRenderingContext2D, st = { brokeAt: new Map(), movedAt: new Map() };
-    let k = 2, x = 20480, taken = false;
+    let k = 2, x = 20480;
     const seen = new Set<unknown>();
     const frame = () => {
-      newFrame();
-      if (taken) assert.ok(myTurn());
       main.setTransform(k, 0, 0, k, -x * k, -3072 * k);
       recs.length = 0;
       drawProtoScene(main, plats, [], [], 0, { x0: x, x1: x + 1023, y0: 3072, y1: 3583 }, st);
@@ -701,19 +698,6 @@ test('squares of another size are painted anew one a frame, aside, and take thei
     k = 1.8;
     for (let f = 0; f < 40; f++) { x += 30; frame(); }
     assert.equal(inView(1.8), 0, 'while he runs too');
-    // (he stands until the ring he ran into is whole: a square that is not there at all is painted whoever's turn it is)
-    for (let f = 0; f < 60; f++) frame();
-    // (somebody else has had the frame's turn, every time: nothing is painted, the old squares stay on the screen)
-    k = 2.2; taken = true;
-    for (let f = 0; f < 20; f++) {
-      // (larger squares, fewer of them kept: one of the ring's that was let go for it is painted as any that is not there)
-      const was = new Map(groundSquaresInk().map((q) => [q.k, q.s])), r = frame();
-      assert.deepEqual(groundSquaresInk().filter((q) => was.has(q.k) && was.get(q.k) !== q.s).map((q) => q.k), [], `frame ${f}: painted anew without a turn`);
-      assert.deepEqual(r.sizes, [1.8], `frame ${f}: the old ones stay on the screen`);
-    }
-    taken = false;
-    for (let f = 0; f < 40; f++) frame();
-    assert.equal(inView(2.2), 0);
     // (a zoom that never stands: no square is made for a size of the moment)
     for (let f = 0; f < 40; f++) {
       const was = new Map(groundSquaresInk().map((q) => [q.k, q.s]));
@@ -722,7 +706,6 @@ test('squares of another size are painted anew one a frame, aside, and take thei
       assert.deepEqual(groundSquaresInk().filter((q) => was.has(q.k) && was.get(q.k) !== q.s).map((q) => q.k), [], `frame ${f}: painted anew while the zoom moves`);
     }
   } finally {
-    noFrames();
     restore();
   }
 });

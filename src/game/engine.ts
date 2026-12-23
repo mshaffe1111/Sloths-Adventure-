@@ -278,7 +278,6 @@ import { drawBossFighter, drawHazards } from './bossArt.ts';
 import { drawAura } from './readable.ts';
 import { bounceAuraBox } from './bounceArt.ts';
 import { FrameGovernor, startQuality, noteStepDown, noteStepUp } from './frameGovernor.ts';
-import { madeLast, newFrame } from './remake.ts';
 import { gpuProfOn, profBegin, profEnd, profMark } from './gpuProf.ts';
 import { perfEnabled, perfLog, perfNote } from './perfLog.ts';
 import { dotHelp, seenSkills } from './dotGuideHelp.ts';
@@ -764,6 +763,9 @@ export class GameEngine {
   private quality = startQuality(typeof performance !== 'undefined' ? performance.now() : 0);
   private slowWatch = new SlowWatch();
   private gov = new FrameGovernor();
+  /** ms he has stood on one spot, and where (the sharper picture waits for it: frameGovernor.ts) */
+  private stillFor = 0;
+  private lastSpot = { x: 0, y: 0 };
 
   private hitstopTimer: number = 0;
   /** the stage's one clock (clock.ts), stepped on the fixed step. `gameTime` is its time, read and written through it, so every timer
@@ -2118,15 +2120,18 @@ export class GameEngine {
       if (recorder.on) this.recordFrames(elapsed, now);
       this.lastJs = { upd: tUpd, draw: tDraw };
       // judge the real frame gap: too slow for a moment -> a lighter picture (never while a menu holds the game, or once at the lightest)
-      if (!this.isPaused && (this.quality < 2 || (polishEnabled() && polishTier() < 2)) && this.gov.feed(elapsed, madeLast())) this.stepQuality();
-      else if (!this.isPaused && this.quality === 2) this.gov.feed(elapsed, madeLast());
+      if (!this.isPaused && (this.quality < 2 || (polishEnabled() && polishTier() < 2)) && this.gov.feed(elapsed)) this.stepQuality();
+      else if (!this.isPaused && this.quality === 2) this.gov.feed(elapsed);
       // at the lightest picture and still under 10 frames a second for a while: the browser itself is the trouble (slowTip.ts)
       if (!this.isPaused && this.slowWatch.feed(elapsed, this.gov.lastAvg, this.quality === 2 && !(polishEnabled() && polishTier() < 2))) {
         if (recorder.on) recorder.glitch('slowtip', `avg ${Math.round(this.gov.lastAvg)}ms`);
         this.callbacks.onSlowDevice?.();
       }
       // steady for a while at a lightened picture: back up a notch (it used to stay low for good after one slow start)
-      if (!this.isPaused && this.quality > 0 && this.gov.takeUp()) {
+      const { x, y } = this.player, was = this.lastSpot;
+      this.stillFor = !this.isPaused && Math.hypot(x - was.x, y - was.y) < 0.5 ? this.stillFor + elapsed : 0;
+      this.lastSpot = { x, y };
+      if (!this.isPaused && this.quality > 0 && this.gov.takeUp(this.stillFor)) {
         if (recorder.on) recorder.glitch('quality', `q${this.quality}→${this.quality - 1} steady avg ${Math.round(this.gov.lastAvg)}ms`);
         this.quality--;
         noteStepUp(this.quality, performance.now());
@@ -9729,7 +9734,6 @@ export class GameEngine {
    * Main Render Pass
    */
   public render() {
-    newFrame(); // (one remake a frame: remake.ts)
     const ctx = this.ctx;
     const dpr = this.renderDpr();
     const world = WORLDS_DATA[this.currentStage.config.worldIndex - 1] || WORLDS_DATA[0];

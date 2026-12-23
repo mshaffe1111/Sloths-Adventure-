@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { FrameGovernor, GOV_MAX_GAP_MS, GOV_UP_WINDOWS, GOV_WARMUP_MS, GOV_WINDOW_MS, GOV_SETTLE_MS, GOV_MAKING_MS } from './frameGovernor.ts';
+import fs from 'node:fs';
+import { FrameGovernor, GOV_MAX_GAP_MS, GOV_UP_WINDOWS, GOV_WARMUP_MS, GOV_WINDOW_MS, GOV_STAND_MS } from './frameGovernor.ts';
 
 function run(g: FrameGovernor, gap: number, ms: number): number {
   let steps = 0;
@@ -88,22 +89,26 @@ test('a step up offered at full quality does not undo the next step down', () =>
   assert.equal(g.takeUp(), false);
 });
 
-test('after a step up the frames that still paint something at the new size are not judged, for a while: the picture itself must keep up, not the making of it (REL-51, 5-7)', () => {
-  const upOnce = () => {
+test('the sharper picture waits until he stands, however long that is; it is not lost by waiting, and is dropped if the screen turns slow meanwhile', () => {
+  const ready = () => {
     const g = new FrameGovernor();
     run(g, 33.4, 5000);
-    run(g, 60, 3000);
-    let up = false;
-    for (let t = 0; t < 30_000 && !up; t += 33.4) { g.feed(33.4); up = g.takeUp(); }
-    assert.ok(up, 'stepped back up');
+    assert.ok(run(g, 60, 3000) >= 1);
+    run(g, 33.4, 20_000);
     return g;
   };
-  const feed = (g: FrameGovernor, gap: number, ms: number, painted: boolean) => { let n = 0; for (let t = 0; t < ms; t += gap) if (g.feed(gap, painted)) n++; return n; };
-  const g = upOnce();
-  assert.equal(feed(g, 60, GOV_SETTLE_MS + GOV_MAKING_MS - 300, true), 0, 'slow while it is made: not judged');
-  assert.equal(feed(g, 33.4, 20_000, false), 0, 'and then it keeps up: it stays');
-  assert.ok(feed(upOnce(), 60, 4000, false) >= 1, 'slow with nothing being made: down, as ever');
-  assert.ok(feed(upOnce(), 60, GOV_SETTLE_MS + GOV_MAKING_MS + 2 * GOV_WINDOW_MS, true) >= 1, 'something always being made: judged all the same in the end');
-  const h = new FrameGovernor();
-  assert.ok(feed(h, 60, 8000, true) >= 1, 'and never let pass where nothing stepped up');
+  const g = ready();
+  for (let i = 0; i < 900; i++) { g.feed(33.4); assert.equal(g.takeUp(i % 10 * 33.4), false, 'he runs, with short halts'); }
+  assert.equal(g.takeUp(GOV_STAND_MS), true, 'he stands');
+  assert.equal(g.takeUp(GOV_STAND_MS), false, 'once');
+  const slow = ready();
+  run(slow, 60, 3000);
+  assert.equal(slow.takeUp(5000), false);
+});
+
+test("the engine says how long he has stood on one spot, and asks with that", () => {
+  const src = fs.readFileSync(new URL('./engine.ts', import.meta.url), 'utf8');
+  assert.match(src, /this\.stillFor = !this\.isPaused && Math\.hypot\(x - was\.x, y - was\.y\) < 0\.5 \? this\.stillFor \+ elapsed : 0;/);
+  assert.match(src, /this\.quality > 0 && this\.gov\.takeUp\(this\.stillFor\)/);
+  assert.equal(src.split('gov.takeUp(').length, 2, 'nowhere else');
 });

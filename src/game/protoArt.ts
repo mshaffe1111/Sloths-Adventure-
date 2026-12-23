@@ -37,7 +37,6 @@ import { PROTO3_FRAMES } from './proto3AtlasData.ts';
 import { DEPTH_DARK, DEPTH_STRIP, END_TURF, lipShadeRows, endPieceIn, drawEnd, drawLip, drawSoil, drawUnderside as drawHungUnderside, shadeLip, endFace, warmGround, soilTopAt, SOIL_TUCK, offSquare, setPaintBox, type DepthAt, warmEnd, earthBack } from './groundPaint.ts';
 import { drawLipShelf } from './lipShelf.ts';
 import { GROUND_FRAMES } from './groundAtlasData.ts';
-import { myTurn, turnTaken } from './remake.ts';
 import { canvasLost } from './canvasLost.ts';
 import { drawW8Fungus } from './w8FungusArt.ts';
 import { drawRoostBough } from './batArt.ts';
@@ -2530,7 +2529,7 @@ export function stepFootLips(banks: readonly Platform[]): Array<{ x0: number; x1
  * took the Pixel, the Samsung and an old OnePlus from ~29.7 fps to ~27 (10-19 on the OnePlus) the night it shipped (QA, 2026-10-30).
  * A square is painted the first time it comes into view (a few a frame, the rest live until then), at the screen's own pixel size, and
  * painted again only when the ground or the world changes (all at once), a sheet arrives (a few a frame, the old squares drawn meanwhile:
- * sheetsSince), or the view's scale or height has changed and stands still again: then one a frame (remake.ts), aside, the old ones drawn
+ * sheetsSince), or the view's scale or height has changed and stands still again: then one a frame, aside, the old ones drawn
  * scaled until all the view's are there. One by one they lay beside squares darkened for another height, up to 6 of 255 apart.
  */
 const CHUNK = 256;
@@ -2669,7 +2668,7 @@ function drawGroundChunks(ctx: CanvasRenderingContext2D, platforms: Platform[], 
   let missing = 0;
   const stale: string[] = [], sized: string[] = [];
   let made = 0;
-  const paint = (cx: number, cy: number): HTMLCanvasElement | null => { const cv = paintTile(platforms, banks, cx, cy, scale); if (cv) { made++; turnTaken(); } return cv; };
+  const paint = (cx: number, cy: number): HTMLCanvasElement | null => { const cv = paintTile(platforms, banks, cx, cy, scale); if (cv) made++; return cv; };
   /** painted at this scale and for this height */
   const fits = (k: string) => c.at.get(k) === scale && c.dv.get(k) === dvNow;
   for (let cy = cy0; cy <= cy1; cy++)
@@ -2776,7 +2775,7 @@ function drawGroundChunks(ctx: CanvasRenderingContext2D, platforms: Platform[], 
       c.dv.set(q, dvNow);
     };
     const waits = sized.filter((k) => !c.next.tiles.has(k)), k = waits[0] ?? (sized.length ? undefined : ringSized[0]);
-    if (k !== undefined && myTurn()) {
+    if (k !== undefined) {
       const [cx, cy] = k.split(',').map(Number), cv = paint(cx, cy);
       if (!sized.length) into(k, cv);
       else { Object.assign(c.next, { at: scale, dv: dvNow, epoch: sheetEpoch.n }).tiles.set(k, cv); waits.shift(); }

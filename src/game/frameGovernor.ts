@@ -19,9 +19,9 @@ export const GOV_FAST_MS = 35.5;
 export const GOV_UP_WINDOWS = 8;
 export const GOV_SETTLE_MS = 1500;
 export const GOV_MAX_GAP_MS = 120;
-/** after a step up, the frames that still painted something anew at the new size (remake.ts, one thing a frame) are not judged: it is the picture itself that must keep up,
- *  not the making of it. For this long at most */
-export const GOV_MAKING_MS = 4000;
+/** the sharper picture is taken only once he has stood this long: in the second after it everything is drawn anew at its new size, some 14 late frames, and in a run every one is
+ *  seen (5-7; the lead, 12-23) */
+export const GOV_STAND_MS = 400;
 
 export class FrameGovernor {
   private warm: number = GOV_WARMUP_MS;
@@ -31,21 +31,19 @@ export class FrameGovernor {
   /** stepped back up and then had to step down again: no more stepping up this stage (no see-sawing) */
   private upBlocked = false;
   private wentUp = false;
-  /** ms of such frames still let pass */
-  private making = 0;
   /** set when the screen has been steady long enough for a sharper picture; the caller takes it with `takeUp` */
   private up = false;
   /** the last window's average frame gap (ms), for the control test's 'quality' line */
   lastAvg = 0;
 
-  /** true once (then cleared) when the picture may step back up a notch */
-  takeUp(): boolean {
+  /** true once (then cleared) when the picture may step back up a notch; `stoodMs`, how long he has stood still: it waits for that, however long, or till the screen is slow again */
+  takeUp(stoodMs = Infinity): boolean {
+    if (stoodMs < GOV_STAND_MS) return false;
     const u = this.up;
     this.up = false;
     if (u) {
       this.wentUp = true;
       this.warm = GOV_SETTLE_MS;
-      this.making = GOV_MAKING_MS;
     }
     return u;
   }
@@ -59,18 +57,13 @@ export class FrameGovernor {
     this.up = false;
     this.upBlocked = false;
     this.wentUp = false;
-    this.making = 0;
   }
 
-  /** one frame's real gap in ms, and whether that frame painted something anew; true when the picture should get lighter now */
-  feed(gapMs: number, painted = false): boolean {
+  /** one frame's real gap in ms; true when the picture should get lighter now */
+  feed(gapMs: number): boolean {
     const gap = Math.min(Math.max(gapMs, 0), GOV_MAX_GAP_MS);
     if (this.warm > 0) {
       this.warm -= gap;
-      return false;
-    }
-    if (painted && this.making > 0) {
-      this.making -= gap;
       return false;
     }
     this.frames++;
