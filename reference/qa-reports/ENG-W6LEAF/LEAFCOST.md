@@ -13,6 +13,6 @@ CHECKED: 19 roof leaf tests, types. NOT run here: the lock (no live stage lays a
 
 # The sea (openWater), to 5:04 PM: nothing left to win, nothing changed
 - **I was wrong about 6-9's `back` layer** when I offered this cure: its builder had already given it the plain smoothing. What it costs (2.2 ms) is 0.4 of a screen of pictures, and all of them are seen.
-- The other layers did have it to win, most in 6-1 (4.2 to 3.1 ms, all four layers). I had it built and proven when I read that ENG-LIGHT had joined the same cure an hour before mine (748072af8, `plainDraw.ts` filterFor). Theirs stays; mine was never pushed.
+- The other layers did have it to win, most in 6-1 (4.2 to 3.1 ms, all four layers). I had it built and proven when I read that ENG-LIGHT had joined the same cure at 4:46, as I was given the job (748072af8, `plainDraw.ts` filterFor). Theirs stays; mine was never pushed.
 - Measured on the newest base with theirs in (916d3e92b + 6-1's 63ba8f823), 6-1 upright: 4.93 ms as it is, 4.58 with everything forced plain. The 0.35 left lies on pictures that are shrunk (reeds at a third of their size) and need the fine smoothing. Leave it.
 - That plain smoothing looks the same, frozen frame against frozen frame at 18 places: at most 16 steps of 255 apart.
