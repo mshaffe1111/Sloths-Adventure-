@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8. Wed 12-23, 10:02 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8. Wed 12-23, 10:08 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 The lead's branch is `claude/practical-hopper-ddpvwh` (this session can push only there). Helpers read RULES.md, the cards and the methods from
@@ -109,11 +109,16 @@ has gone through it at phone size, start to finish, both shapes, AND Matt has se
   AFTER THIS RELEASE: 5-4 may have two false banks (x 13,230 and 15,749, live, being read).
 - **9:56 AM: MATT GAVE HIS WORLD 6 MAINS** (`design/v2/w6-choice/matt-picks.txt`). THE PLAN IS WRITTEN: `design/v2/w6-plan.md` (main + best of the other two, rulings, 16 pieces in order, 3 of them BUILT). First pieces out: THE V (ENG-W6A, briefs-1223/w6-v.txt), THE CLAW (ENG-STEPFOOT, w6-claw.txt). 6-1 can start first.
   10:02: 5-6's cold read (ENG-STEPFOOT, stills opened): the last two butlers catch him from behind: DIRECT-56 cures it before its hash, with three of Dot's lines; the bank cut at x 9,590 to ENG-LIGHT. 5-5's pots now under 5 s for a sure hand (c3e4c9b4d). 5-8's card cured (ENG-W5T 5b4055b93, ACCEPTED). w5MoonStamp red explained: the old "three pools" test.
+  10:06: the lead PLAYED 5-8 (17074a855 + join): Normal 247 s, Easy 348 s, both shapes, door, no heart lost. ACCEPTED by eye. 5-9 e464ae72e: hearts and last scene ACCEPTED from stills; are the painted trees missing for a moment after a jump? asked of REL-51 and DIRECT-59.
 
 ## Lanes (all on Opus 5.6; all running from 6:26 AM 12-23 but the resting ones)
 DIRECT-55 session_01FhBbYMTA8EL4Qp4ya7AH7K | DIRECT-56 session_01FhBbYKFw9T7FoCtTwYtyMt | DIRECT-57 session_01FhBbYNQ57hHgAAczi5PGfS | DIRECT-58 session_01FhBbYM5cpzCauXkxtV3aSX |
 DIRECT-59 session_01FhBbYNLyLZzW9642tPiDG8 | ENG-LIGHT session_01FhBbYNWETZhoKvYo8WhYSz (code a2fcb26fc) | ENG-W5D session_01FhBbYN5E3qL8hAgHtpMXJk | ENG-W5JOIN session_01FhBbYKMaiB9cyUX73xcqaf |
 REL-51 session_01FhBbYP7uJg1vyVtaQQLg1w | REL-52 session_01FhBbYNkzDVWVCfHCwa76yD (waits for Matt's line) | ENG-W6A session_01FhBbYKgYEvETc1MMjMgmgv | ENG-BOTS2 session_01FhBbYKV1CuNMchJiHNsqq3 | ENG-W5T session_01FhBbYNPXPHK3rPFZSTBsJV | ENG-STEPFOOT session_01FhBbYNLr9hCrjvymVezNSJ | resting: ENG-W5E session_01FhBbYNm2hMdC3ukXFvWg9s, ENG-SPIREFOOT session_01FhBbYMSTTVcW5aD5rKzJ3f, ENG-LAIRDRAW session_01FhBbYN2yci2JT6oPfummaC, ART-W5C session_01FhBbYMvA6MKTGtSy2XAWj8.
+**STARTED 10:00 to 10:05 AM 12-23 on Matt's word (10:01 AM: "We can even add more workers because I have double the limit and I have a reset that I have to use before the 25th. So we can go full throttle."):** briefs in `reference/handoffs/briefs-1223/`.
+DIRECT-61 session_01FhBbYJgxmPvp9P2p87oqZw (6-1; direct-61.txt) | w6-pieces.txt: ENG-W6MUD session_01FhBbYNLw7U2rn873QKHNw8 | ENG-W6TIDE session_01FhBbYKuwPQq4mcPe3WZbA1 | ENG-W6HERD session_01FhBbYNiSRcUF5EA8m6sZVn | ENG-W6BASKET session_01FhBbYN3jFyBcBAhoVYLeBZ |
+ENG-W6LIGHTS session_01FhBbYKfcRN8gpEwf9CBeS6 | ENG-W6LEAF session_01FhBbYLzDPaivHZKKvmteWC | ENG-W6STROKE session_01FhBbYJbSsjA1LeqmLsxvku | THE CLAW = ENG-STEPFOOT (pushes t-eng-stepfoot) | THE V = ENG-W6A
+READ-1 session_01FhBbYJhiuG2o5XUgFp6gWG (5-8, 5-5) | READ-2 session_01FhBbYN9MLc2WJzr7wudXbB (5-9, 5-7) | SCOUT-W7 session_01FhBbYLsKf8fk9panYuhoUE (Matt picks) | ART-W6 session_01FhBbYN9ntBUorUc3phS6JV (list and price, spends nothing)
 A FRAME FIGURE COUNTS ONLY from pairwalk.mjs of e3d276853 (each side in its own browser), with the gaps BETWEEN frames read too. No phone was timed.
 
 ## Matt's rulings (standing)
