@@ -32,7 +32,7 @@ import { breathFrom, heroFeet, heroLeft, heroMid, heroRight } from './heroPoint.
 import { SectionTrack } from './sectionTrack.ts';
 import { isGen2Stage } from './gen2/game.ts';
 import { maxGap, softFallStage, TIP_SAY_S } from './gen2/pipeline.ts';
-import { drawDoorPlate } from './sanctuaryDoor.ts';
+import { doorFloor, drawDoorPlate, onDoorFloor } from './sanctuaryDoor.ts';
 import { MODES, reached, travelSpan, type TravelMode } from './stageModes.ts';
 import { metBarOf, routeBarOf, type MetBar, type RouteBar } from './routeBar.ts';
 import { postMoments } from './post.ts';
@@ -716,6 +716,8 @@ export class GameEngine {
   private floatingTexts: FloatingText[] = [];
   /** the stage's exit (its door), as the last update found it: its plate is drawn with the words in play (drawPopups) */
   private exitItemRef: Collectible | undefined;
+  /** the exit's door and all the floor it stands on, found once (sanctuaryDoor.ts doorFloor) */
+  private doorStand: { of?: Collectible; floor: ReturnType<typeof doorFloor> } = { floor: null };
   /** stage tips said that go once he is past their spot (StageHint.passX), with the words they were said in */
   /** a said move tip's moment: once he stands on the ground past `x`, or (a tower's rolled tip, R-165.664) past its section's height
    *  `band` the way the stage travels, the line goes, up or waiting */
@@ -4405,6 +4407,9 @@ export class GameEngine {
     this.exitItemRef = exitItem;
     if (exitItem) {
       exitItem.isLocked = !isExitUnlocked;
+      // (its call waits till he stands on its own floor: a hop there keeps it, a climb up to it does not start it)
+      if (this.doorStand.of !== exitItem) this.doorStand = { of: exitItem, floor: doorFloor(this.platforms, exitItem.x, exitItem.y) };
+      if (p.grounded) exitItem.here = onDoorFloor(this.doorStand.floor, p.x, p.y);
       // a sealed door shows how many are still missing
       exitItem.missing = isQuotaType ? Math.max(0, this.currentStage.config.targetCount - currentProgress) : undefined;
     }

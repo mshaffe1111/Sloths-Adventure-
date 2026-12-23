@@ -1410,7 +1410,7 @@ export function drawPinkBell(ctx: CanvasRenderingContext2D, x: number, ground: n
  * prompt over his head. Bottom middle at (x, ground). A sealed exit keeps the plain shrine (its lock and the count of what is missing are
  * what Dot explains): false then, and until the sheet has loaded.
  */
-export function drawShrineArt(ctx: CanvasRenderingContext2D, x: number, ground: number, t: number, locked: boolean): boolean {
+export function drawShrineArt(ctx: CanvasRenderingContext2D, x: number, ground: number, t: number, locked: boolean, call: boolean): boolean {
   if (locked || atlas?.frames.shrine || !w5ArtReady()) return false;
   const piece = paintedFor('shrine', x) ?? 'totem';
   const h = 262;
@@ -1437,8 +1437,9 @@ export function drawShrineArt(ctx: CanvasRenderingContext2D, x: number, ground: 
   ctx.arc(dx, dy, h * 0.2, 0, Math.PI * 2);
   fillGlow(ctx, cachedRadialGradient(ctx, 0, 0, 2, 0, 0, h * 0.2, DOOR_GLOW), dx, dy, br);
   ctx.restore();
-  // the prompt, a little over his head (as the plain shrine has it), and only with the door in the picture (labelSafe.ts halfOnScreen)
-  if (!halfOnScreen(ctx, x - w / 2, ground + 4 - h, x + w / 2, ground + 4)) return true;
+  // the prompt, a little over his head (as the plain shrine has it), only while the door calls (`call`: sanctuaryDoor.ts
+  // doorCallShown) and with the door in the picture (labelSafe.ts halfOnScreen)
+  if (!call || !halfOnScreen(ctx, x - w / 2, ground + 4 - h, x + w / 2, ground + 4)) return true;
   const y = ground - 118 + Math.sin(t * 5) * 4;
   ctx.save();
   ctx.font = `bold 15px ${FONT_UI}`;
