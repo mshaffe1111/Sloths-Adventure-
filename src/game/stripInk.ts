@@ -45,11 +45,13 @@ let one: CanvasRenderingContext2D | null = null;
  * One decoded strip made ready for its first cut (paintedBackdrops.ts, each in a turn of its own between frames): its first painted row,
  * by its file's name, and one pixel of it drawn, which unpacks the picture now and not in the frame that cuts it.
  */
-export function readyStrip(img: HTMLImageElement, name: string): void {
+export function readyStrip(img: HTMLImageElement, name: string, aside = false): void {
   if (typeof document === 'undefined') return;
   const row = STRIP_INK[name];
   if (row === undefined || !img.naturalHeight) { measureInk(img); return; }
   inks.set(img, row / img.naturalHeight);
+  // (its picture is unpacked aside already, stripAside.ts: nothing is drawn from the <img>)
+  if (aside) return;
   if (!one) {
     const cv = document.createElement('canvas');
     cv.width = cv.height = 1;

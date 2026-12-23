@@ -31,6 +31,7 @@ try {
 
 import { FAR_ONLY, stageBackdropStem } from './stageBackdrops.ts';
 import { readyStrip } from './stripInk.ts';
+import { hasAside, unpackAside } from './stripAside.ts';
 
 export interface PaintedSet {
   far: HTMLImageElement;
@@ -138,18 +139,34 @@ export function onPaintedReady(fn: (world: number) => void): () => void {
 /** each strip's file name, by its picture (stripInkData.ts's rows go by it) */
 const nameOf = new WeakMap<HTMLImageElement, string>();
 let names: Map<string, string> | null = null;
+const urlOf = new WeakMap<HTMLImageElement, string>();
 function named(im: HTMLImageElement, url: string): HTMLImageElement {
+  urlOf.set(im, url);
   names ??= new Map(Object.entries(FILES).map(([f, u]) => [u, f.slice(f.lastIndexOf('/') + 1, -5)]));
   nameOf.set(im, names.get(url) ?? '');
   return im;
 }
+/** a strip's file in, and its picture unpacked off the main thread (stripAside.ts); where that cannot be, decoded as a picture, as before */
+async function comes(im: HTMLImageElement): Promise<void> {
+  const url = urlOf.get(im);
+  if (url && typeof createImageBitmap === 'function') {
+    if (!im.complete) await new Promise<void>((res, rej) => { im.addEventListener('load', () => res(), { once: true }); im.addEventListener('error', rej, { once: true }); });
+    await unpackAside(im, url);
+    if (hasAside(im)) return;
+  }
+  await (im.decode ? im.decode() : new Promise<void>((res, rej) => { im.onload = () => res(); im.onerror = rej; }));
+}
 /** the wait between two strips made ready (ms): over one screen frame at 60 Hz, so a frame of play always comes between */
 const STRIP_TURN_MS = 17;
-/** decoded strips made ready one at a time, a frame of play between each (stripInk.ts readyStrip): never a set in one block */
+/** strips made ready one at a time, a frame of play between each that is to be unpacked here (stripInk.ts readyStrip): never a set in one block.
+ *  One unpacked aside needs only its first painted row */
 async function readyInTurn(imgs: readonly HTMLImageElement[]): Promise<void> {
-  for (let i = 0; i < imgs.length; i++) {
-    if (i) await new Promise<void>((r) => { setTimeout(r, STRIP_TURN_MS); });
-    readyStrip(imgs[i], nameOf.get(imgs[i]) ?? '');
+  let first = true;
+  for (const im of imgs) {
+    const aside = hasAside(im);
+    if (!aside && !first) await new Promise<void>((r) => { setTimeout(r, STRIP_TURN_MS); });
+    readyStrip(im, nameOf.get(im) ?? '', aside);
+    if (!aside) first = false;
   }
 }
 
@@ -179,7 +196,6 @@ function loadSet(stem: string) {
   fetched.delete(stem);
   // (the trunks' tops are waited for with the rest, so an upright play never opens without them; not coming, they leave the set its strips)
   let topless = false;
-  const comes = (im: HTMLImageElement): Promise<void> => (im.decode ? im.decode() : new Promise<void>((res, rej) => { im.onload = () => res(); im.onerror = rej; }));
   Promise.all(imgs.map((im, i) => (parts[i] === 'midup' ? comes(im).catch(() => { topless = true; }) : comes(im))))
     .then(() => readyInTurn(topless ? imgs.filter((_, i) => parts[i] !== 'midup') : imgs))
     .then(() => {
@@ -375,14 +391,14 @@ function loadCanopy(world: number, stem = stemFor(Math.abs(world))): Promise<voi
   if (!mu || !nu || canopyFailed.has(world) || typeof Image === 'undefined') return Promise.resolve();
   const going = canopyLoading.get(world);
   if (going) return going;
-  const mid = new Image();
-  const near = new Image();
+  const mid = named(new Image(), mu);
+  const near = named(new Image(), nu);
   mid.decoding = 'async';
   near.decoding = 'async';
   mid.src = mu;
   near.src = nu;
-  const p = Promise.all([mid, near].map((im) => (im.decode ? im.decode() : new Promise<void>((res, rej) => { im.onload = () => res(); im.onerror = rej; }))))
-    .then(() => readyInTurn([named(mid, mu), named(near, nu)]))
+  const p = Promise.all([mid, near].map(comes))
+    .then(() => readyInTurn([mid, near]))
     .then(() => {
       if ([...ready.keys()].some((q) => worldOf(q) === Math.abs(world) && (world < 0 || ownMid(q)))) canopyReady.set(world, { mid, near, at: now() });
     })
@@ -417,7 +433,7 @@ export function revealSet(parts: { far: string; mid: string; near: string }): Pa
     im.src = u!;
     return named(im, u!);
   });
-  Promise.all(imgs.map((im) => (im.decode ? im.decode() : new Promise<void>((res, rej) => { im.onload = () => res(); im.onerror = rej; }))))
+  Promise.all(imgs.map(comes))
     .then(() => readyInTurn(imgs))
     .then(() => {
       reveals.set(key, { far: imgs[0], mid: imgs[1], near: imgs[2], sky: imgs[3] ?? null, at: typeof performance !== 'undefined' ? performance.now() : 0 });
