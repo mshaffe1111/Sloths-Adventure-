@@ -137,10 +137,10 @@ export function build68(s: Setting, to = 8): { layout: DirectLayout; marks: Mark
     beat('6 out again, under a stump');
     root(1850, 2144 - ASIDE, 2660);
     // (two pale roots. The first has a stump on it and NO curl at its end: he lets go there, and catches the next, lower and a little further on. That one has a
-    //  stump too, and a curl. Up on top between stump and end hangs what is worth coming up for)
+    //  tree right at its near end, so there is no landing on it, only catching it; and a curl)
     claw({ x0: 1300, x1: 1800, up: 2706, roll: true, catch: true, grows: 'right', stumps: [{ x0: 1490, x1: 1610, up: 210 }] }); stilt(1822, 72);
-    claw({ x0: 740, x1: 1300 - DROP[s], up: 2566, roll: true, catch: true, round: 'left', grows: 'right', stumps: [{ x0: 960, x1: 1080, up: 210 }] }); stilt(1300 - DROP[s] + 22, 72);
-    petal(1700, 2706); petal(1430, 2706); petal(1380, 2706, 90); petal(1340, 2706); petal(1180, 2566); petal(860, 2566);
+    claw({ x0: 740, x1: 1300 - DROP[s], up: 2566, roll: true, catch: true, round: 'left', grows: 'right', stumps: [{ x0: 1130, x1: 1294 - DROP[s], up: 210 }] }); stilt(1300 - DROP[s] + 22, 72);
+    petal(1700, 2706); petal(1430, 2706); petal(1380, 2706, 90); petal(1340, 2706); petal(1050, 2566); petal(960, 2566, 90); petal(870, 2566);
     liana(545, 2994, 2583); if (easy) under(425, 655, 2510);
     root(120, 365, 2610, 'arch'); flag(330, 2610);
     climb(214, 2610, 3020);
