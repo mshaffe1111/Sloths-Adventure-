@@ -102,7 +102,7 @@ export function build69(s: Setting): { layout: DirectLayout; marks: Marks69 } {
     const v1 = e[1] - 38, v2 = v1 + gap(375), v3 = v2 + gap(355);
     leaf('light1', v1, 292, w!.x0, v2 + 20, 'light'); leaf('nobody', v2, 212, v2 - 60, v2 + 190, 'light'); leaf('light3', v3, 146, v3 - 60, v3 + 330, 'light');
     // (nobody there; but rings, and something under his way: he hangs, he sees it go, he goes. The crux asks it again)
-    b.rings!.push({ at: v2 + 250, up: 'piranha', from: 400 });
+    b.rings!.push({ at: v2 + 250, up: 'piranha', from: easy ? 620 : 400 });
     petal((v1 + v2) / 2, 190, 60); petal((v2 + v3) / 2, 124, 60);
     x = w!.x0 + 60; const o = root(60, 150, 24, true); sits('otter', o[0] + 75, 24);
     x = v3 + 60; const m = root(90, 150, 24, true); sits('manatee', m[0] + 60, 24, true); root(120, 130, 40); root(136, 130, 24); shut(92); }
@@ -182,7 +182,7 @@ export function build69(s: Setting): { layout: DirectLayout; marks: Marks69 } {
     b.fireflies = { lanterns: [{ x: l0, y: Y(96), light: 'pod', stand: [r[0] + 20, r[1]] }], guides: [{ x0: x + 20, stops: [{ x: x + 250, y: Y(230) }] }] }; }
   { const [a, c] = ground([130, 66], [170, 116], [56, 66]); flag(a[0] + 60, 66, 40); petal(c[0] + 85, 116); open();
     // FLY: nothing down there but water, and something in it that comes up under his way. Rings; he hangs, and nothing shuts, and he goes when it has gone down
-    const v = x - 28, v5 = v + gap(438); leaf('fly', v, 206, x, x + 200, 'heavy', { last: x + 40, shuts: 2.6 }); b.rings!.push({ at: v + 280, up: 'piranha', from: 400 }); leaf('last', v5, 126, v5 - 40, v5 + 600, 'light'); petal(v + 110, 150, 60); swim(v5 + 120, v5 + 400, 4, 80); x = v5 + 420; root(0, 160, 16, true); const [hx, hz] = root(160, 120, 70); petal((hx + hz) / 2, 70); shut(112); marks.crux.x1 = x; }
+    const v = x - 28, v5 = v + gap(438); leaf('fly', v, 206, x, x + 200, 'heavy', { last: x + 40, shuts: 2.6 }); b.rings!.push({ at: v + 280, up: 'piranha', from: easy ? 620 : 400 }); leaf('last', v5, 126, v5 - 40, v5 + 600, 'light'); petal(v + 110, 150, 60); swim(v5 + 120, v5 + 400, 4, 80); x = v5 + 420; root(0, 160, 16, true); const [hx, hz] = root(160, 120, 70); petal((hx + hz) / 2, 70); shut(112); marks.crux.x1 = x; }
   { const [a, c] = ground([200, 66], [130, 112]); flag(a[0] + 44, 66, 30); petal(a[0] + 110, 66); petal(a[0] + 176, 66); petal(c[0] + 60, 112); }
 
   // 9 EVERYBODY. It sticks; Flicker lands on the vine, and nothing happens; then they come. Noon

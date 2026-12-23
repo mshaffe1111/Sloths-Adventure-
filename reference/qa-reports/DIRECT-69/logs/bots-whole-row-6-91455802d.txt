@@ -1,0 +1,28 @@
+kid normal 1 shrine 154s tries 0 back - harm - 
+  far 26422 10
+adult normal 1 shrine 159s tries 0 back - harm - 
+  far 26422 10
+middle normal 1 shrine 171s tries 0 back - harm - 
+  far 26418 10
+child normal 1 shrine 204s tries 0 back - harm - 
+  far 26419 10
+kid normal 2 shrine 156s tries 0 back - harm - 
+  far 26418 10
+adult normal 2 shrine 158s tries 0 back - harm - 
+  far 26418 10
+middle normal 2 shrine 164s tries 0 back - harm - 
+  far 26419 10
+child normal 2 shrine 219s tries 0 back - harm - 
+  far 26416 10
+kid normal 3 shrine 155s tries 0 back - harm - 
+  far 26418 10
+adult normal 3 shrine 157s tries 0 back - harm - 
+  far 26418 10
+kid easy 1 shrine 149s tries 1 back 22534(8) harm - 
+  far 26134 10
+child normal 3 shrine 209s tries 0 back - harm - 
+  far 26418 10
+middle normal 3 shrine 179s tries 0 back - harm - 
+  far 26423 10
+child easy 2 shrine 201s tries 2 back 22534(8) 24792(9) harm - 
+  far 26140 10
