@@ -8,12 +8,16 @@ const run = (hand, n) => p.evaluate(({ hand, n }) => { const W = window.__wall; 
   for (let c = 0; c < n; c++) { W.reset(); const cost = []; let still = 0, maxStill = 0, react = hand.react, goal = null, side = null, sideK = -1, noseSeen = 0, held = null, t0 = 0, wait = 0, waits = [], lastFlick = -9, fails = {}, up = 0;
     const newGoal = () => { const P = W.P, k = P.on ? P.on.at !== undefined ? W.PL[P.on.at].k : P.on.k : P.k;
       const st = W.ST[k], N = W.NS.find((v) => v.k === k), base = P.y;
-      if (sideK !== k || !P.on) { if (!P.on) { sideK = k; const f = fails[k] || 0; side = rnd() < (hand.right - f * (hand.learn || 0)) ? 'R' : 'L'; if (!st.L.length) side = 'R'; } }
+      if (sideK !== k || !P.on) { if (!P.on) { sideK = k; const f = fails[k] || 0; side = rnd() < (hand.right - f * (hand.learn || 0)) ? 'R' : 'L'; if (!st.L.length && !st.B) side = 'R'; } }
       // a nose: on it, he waits for it. With stones over it: the stone he has to ask first, if he has understood
       const ask = N && st.R.length && (fails[k] || hand.sees) && (() => { const f = W.FIRST[k], s = W.T[f % 3]; return s.at === f && s.m === 'out' && s.t < 0; })();
       if (N && side === 'R' && P.on === N && !ask) return { sneezed: 1, x: N.x, y: N.y };
       if (N && side === 'R' && base > N.y - 40) { const f = W.FIRST[k], s = W.T[f % 3]; if (st.R.length && (fails[k] || hand.sees) && s.at === f && s.m === 'out' && s.t < 0) return { ...W.PL[f], i: f }; return { nose: 1, x: N.x, y: N.y }; }
       const list = side === 'R' ? W.PL.map((q, i) => ({ ...q, i })).filter((q) => q.k === k) : W.PLAIN.filter((q) => q.k === k).map((q) => ({ x: q.x, y: q.y }));
+      // the heavy beams: to the free end of the next one, up beside it, and on
+      const peg = side === 'L' && W.PLAIN.filter((q) => q.k === k && q.peg && q.y < base - 5).sort((a, b) => b.y - a.y)[0], over = side === 'L' && W.PLAIN.filter((q) => q.k === k && q.b && q.y < base - 5).sort((a, b) => b.y - a.y)[0]; if (peg && (!over || peg.y > over.y)) return { near: 1, x: peg.x, y: peg.y };
+      const beam = side === 'L' && W.PLAIN.filter((q) => q.k === k && q.b && q.y < base - 5).sort((a, b) => b.y - a.y)[0]; if (beam) { const rt = beam.x0 - W.lo(k) < 30; return { beam, x: rt ? beam.x1 + 34 : beam.x0 - 34, y: beam.y, on: rt ? beam.x1 - 12 : beam.x0 + 12 }; }
+      if (side === 'L' && W.PLAIN.some((q) => q.k === k && q.b)) return { floor: 1, beam: { y: W.Y[k + 1] }, x: -62, y: W.Y[k + 1], on: -66 };
       // (`greedy`: up the plain side he takes the highest ledge a hop, or a double, can reach, as a person would, and the floor when it is near)
       let nx = list.filter((q) => q.y < base - 5).sort((a, b) => b.y - a.y)[0];
       if (hand.greedy && side === 'L') { const top = W.Y[k + 1]; if (base - top <= hand.greedy) nx = null; else nx = list.filter((q) => q.y < base - 5 && base - q.y <= hand.greedy && Math.abs(q.x - P.x) < 150).sort((a, b) => a.y - b.y)[0] ?? nx; }
@@ -25,8 +29,8 @@ const run = (hand, n) => p.evaluate(({ hand, n }) => { const W = window.__wall; 
           if (goal.i !== undefined) { const s = W.T[goal.i % 3], me = P.on && P.on.at !== undefined ? W.BREATH - P.on.t : P.on && P.on.c ? W.CRACK - P.on.t : 99;   // is it out, or will it be as he comes down?
             if (hand.looks && !(s.m === 'out' && s.at === goal.i && (s.t < 0 || W.BREATH - s.t > .7))) { const soon = s.m === 'in' && s.to === goal.i ? s.w : 9; go = soon < .3 || me < .12 + hand.late; wait += dt; } }
           const dx = goal.x - P.x, far = Math.abs(dx);
-          if (go) { if (far > (P.on ? 175 : 135)) W.I.dx = Math.sign(dx); else { W.flick(); lastFlick = W.t; still = 0; if (wait) { waits.push(+wait.toFixed(2)); wait = 0; } P.aim = goal.x + g() * hand.off; P.goalY = goal.y; } } } }
-      else { still = 0; if (P.sn) { const f = W.ST[P.k].R.length ? W.PL[W.FIRST[P.k] + 3] : { x: P.x, y: W.Y[P.k + 1] }; P.aim = f.x + (P.sna ??= g() * hand.off); P.goalY = f.y; } else P.sna = undefined; const y = P.goalY ?? P.y, dx = (P.aim ?? P.x) - P.x, brake = P.vx * P.vx / (2 * 1300); if (Math.abs(dx) > 5 && (Math.sign(dx) !== Math.sign(P.vx) || Math.abs(dx) > brake)) W.I.dx = Math.sign(dx);
+          if (go) { if (far > (goal.near ? 12 : goal.beam ? 30 : P.on ? 175 : 135)) W.I.dx = Math.sign(dx); else { W.flick(); lastFlick = W.t; still = 0; if (wait) { waits.push(+wait.toFixed(2)); wait = 0; } P.aim = goal.x + g() * hand.off * (goal.beam || goal.near ? .3 : 1); P.goalY = goal.y; P.beam = goal.beam ? goal : null; } } } }
+      else { still = 0; if (P.sn) { const f = W.ST[P.k].R.length ? W.PL[W.FIRST[P.k] + 3] : { x: P.x, y: W.Y[P.k + 1] }; P.aim = f.x + (P.sna ??= g() * hand.off); P.goalY = f.y; } else P.sna = undefined; if (P.beam && P.y < P.beam.y - 2) { P.aim = P.beam.on; } const y = P.goalY ?? P.y, dx = (P.aim ?? P.x) - P.x, brake = P.vx * P.vx / (2 * 1300); if (Math.abs(dx) > 5 && (Math.sign(dx) !== Math.sign(P.vx) || Math.abs(dx) > brake)) W.I.dx = Math.sign(dx);
         // too low for it: the second hop
         if (!P.two && P.vy > -60 && P.y > y + 4 && P.goalY !== undefined && P.y - y < 180 && W.t - lastFlick > .15 && !P.slip) { W.flick(); }
         if (P.slip && hand.save && !P.two && P.vy > 120) { W.flick(); } goal = null; }
