@@ -52,6 +52,8 @@ function lay73(s: Setting, seed = 1) {
         // (the terrace is the court's old wall: solid to the ground, so nobody walks past his own stair under it)
         floors: [slab(up + W + 20, edge, T0), slab(up + W - 66, up + W + 20, T0, 40)],
         chairWalls: [{ x: up, floor: F, from: ['first'], mode: 'stays', shows: true }], flags: [{ x: edge - 110, floor: T0 }],
+        // (HE SEES THE WHOLE ROW before he leaves the ground (the lead): upright the picture holds only the first chair, so it goes along to his five once, and comes home)
+        lookAlong: [{ at: edge - 110, floor: T0, path: [[elephant.x, T0 + 20], [down + W / 2, T0 + 160]] }],
         says: [{ x: up + W + 30, text: WORDS_73.first, story: 'Pokey', band: [T0 - 200, T0 + 20] }],
       },
       {
