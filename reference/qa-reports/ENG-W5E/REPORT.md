@@ -3,6 +3,106 @@
 **STATE:** DONE, 12-22. Code head cb125f98e74a16d253bf1d7c0f7034a23a9c73fa (this report is the commit after it). ENG-W5JOIN has it for J5.
 **EXACT NEXT STEP:** none in this lane; what is left is under Owed.
 
+## THE TAKE LINE: f0c7c1936af189a595b405e5384be6ddd3c9670f (12-22, written 9:42 PM ET)
+Main 88d80496d, then ENG-LIGHT's line to 6e4744773, then one commit of mine. Take that hash, or the commit with this report on it; never the tip of t-eng-w5e, which stands on an older base.
+Not one of the release's files is touched (paintcheck.known.json, package.json, whatsNew.ts, curate.ts), nor w5Draw.test.ts, w5FeastLook.ts or level53.ts: of 5-3 nothing changes but the shared climb trunk (protoArt.ts). ENG-LIGHT's files are byte for byte 6e4744773's.
+
+**Against main, reports aside** (ENG-LIGHT's and mine):
+```
+ src/assets/backdrops/w5-sky.webp        | Bin 23610 -> 12702 bytes
+ src/assets/backdrops/w5dusk1-far.webp   | Bin 249694 -> 244880 bytes
+ src/assets/backdrops/w5dusk1-midup.webp | Bin 0 -> 89962 bytes
+ src/assets/backdrops/w5dusk1-near.webp  | Bin 182386 -> 226366 bytes
+ src/assets/backdrops/w5dusk1-sky.webp   | Bin 49482 -> 24060 bytes
+ src/assets/backdrops/w5dusk2-mid.webp   | Bin 290986 -> 343686 bytes
+ src/assets/backdrops/w5dusk2-midup.webp | Bin 0 -> 84890 bytes
+ src/game/artUse.allow.json              |  48 ---------------
+ src/game/artUse.test.ts                 |  18 +++++-
+ src/game/cameraFollow.ts                |   2 +
+ src/game/direct/lay.ts                  |   4 +-
+ src/game/direct/level54.ts              |   8 +--
+ src/game/engine.ts                      |  62 +++++++++++++------
+ src/game/gapMist.test.ts                |  90 ++++++++++++++++++++++-----
+ src/game/groundPaint.ts                 |  12 +++-
+ src/game/leafPick.ts                    |  24 ++++++++
+ src/game/leafSprites.ts                 |  25 ++------
+ src/game/lightRow.test.ts               |  42 +++++++++++++
+ src/game/narrowBank.test.ts             |  13 ++++
+ src/game/paintedBackdrops.ts            |  42 +++++++++----
+ src/game/protoArt.ts                    | 112 ++++++++++++++++++++++++++++------
+ src/game/scenery.ts                     |  70 +++++++++++++++++----
+ src/game/trunkTops.test.ts              |  48 +++++++++++++++
+ src/game/types.ts                       |   6 +-
+ src/game/w5Art.ts                       |  30 +++++++++
+ src/game/w5GapMist.ts                   | 226 ++++++++++++++++++++++++++++++++++++++++++++------------------------
+ src/game/w5LightLook.ts                 |   2 +-
+ src/game/w5Looks.test.ts                |  20 ++++++
+ src/game/w5Pads.test.ts                 |  84 ++++++++++++++++++++++++++
+ src/game/w5Pads.ts                      |  35 ++++++++++-
+ src/game/w5PadsLook.ts                  | 304 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++--------
+ src/game/w5Play.ts                      |  37 ++++++++++--
+ src/game/w5SeamData.ts                  |   6 +-
+ tools/art/artuse.mjs                    |   6 +-
+ tools/art/leafuse.mjs                   |  24 ++++++++
+ tools/art/w5/mend.py                    | 148 +++++++++++++++++++++++++++++++++++++++++++++
+ tools/art/w5/seams.py                   |   7 ++-
+ tools/art/w5/skyjoin.py                 | 136 +++++++++++++++++++++++++++++++++++++++++
+ tools/art/w5/trunksup.py                | 296 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 39 files changed, 1719 insertions(+), 268 deletions(-)
+```
+**Against 6e4744773** (mine alone):
+```
+ reference/qa-reports/ENG-W5E/look54/after-upright-final.jpg  | Bin 0 -> 826288 bytes
+ reference/qa-reports/ENG-W5E/look54/all-sideways.jpg         | Bin 0 -> 951195 bytes
+ reference/qa-reports/ENG-W5E/look54/all-upright.jpg          | Bin 0 -> 683866 bytes
+ reference/qa-reports/ENG-W5E/look54/easy-sideways.jpg        | Bin 0 -> 1002121 bytes
+ reference/qa-reports/ENG-W5E/look54/easy-upright.jpg         | Bin 0 -> 996304 bytes
+ reference/qa-reports/ENG-W5E/look54/evening-late.jpg         | Bin 0 -> 212414 bytes
+ reference/qa-reports/ENG-W5E/look54/mist-under-webs.jpg      | Bin 0 -> 402764 bytes
+ reference/qa-reports/ENG-W5E/look54/vine-turn.jpg            | Bin 0 -> 137344 bytes
+ reference/qa-reports/ENG-W5E/look54/webs-easy-sideways.jpg   | Bin 0 -> 761257 bytes
+ reference/qa-reports/ENG-W5E/look54/webs-easy-upright.jpg    | Bin 0 -> 671998 bytes
+ reference/qa-reports/ENG-W5E/look54/webs-normal-sideways.jpg | Bin 0 -> 596413 bytes
+ reference/qa-reports/ENG-W5E/look54/webs-normal-upright.jpg  | Bin 0 -> 617062 bytes
+ src/game/artUse.allow.json                                   |  48 -------------------
+ src/game/artUse.test.ts                                      |  18 ++++++-
+ src/game/cameraFollow.ts                                     |   2 +
+ src/game/direct/lay.ts                                       |   4 +-
+ src/game/direct/level54.ts                                   |   6 +--
+ src/game/engine.ts                                           |  25 +++++++---
+ src/game/leafPick.ts                                         |  24 ++++++++++
+ src/game/leafSprites.ts                                      |  20 +-------
+ src/game/protoArt.ts                                         |  63 ++++++++++++++++++++++--
+ src/game/types.ts                                            |   6 ++-
+ src/game/w5Art.ts                                            |  30 ++++++++++++
+ src/game/w5Pads.test.ts                                      |  84 ++++++++++++++++++++++++++++++++
+ src/game/w5Pads.ts                                           |  36 ++++++++++++--
+ src/game/w5PadsLook.ts                                       | 185 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++-----------
+ src/game/w5Play.ts                                           |  25 ++++++++--
+ tools/art/artuse.mjs                                         |   6 ++-
+ tools/art/leafuse.mjs                                        |  24 ++++++++++
+ 29 files changed, 485 insertions(+), 121 deletions(-)
+```
+**THE ONE CLASH WITH 4-9 (aac81adbc6ee79581d049d29a62e3939037aa78f): src/game/engine.ts, one line, the import from './scenery.ts' (line 87).** Both sides are kept: 4-9 adds `stripsFoot`, ENG-LIGHT's half of this line adds `lightSeen`; neither replaces anything. The line is:
+```
+import { renderScenery, stripsFoot, renderOverlay, takeVignette, takeVignetteUnder, renderDrift, setCanopy, setLightBackdrop, lightSeen, startLightBackdrop, setBackdropStop, setReveal, setWeatherAvoid, lookFor } from './scenery.ts';
+```
+Everything else merges by itself. 4-9's other hunks in engine.ts are the spire's own (its release as a stage starts, renderSpire, drawCollectibles' `exit`); mine are the camera's frame with a foot (Box.foot) and World 5's drawing: they do not meet. scenery.ts, which both change, merges with no conflict. CHECKED in a side folder with that line: type check clean; 148 of 148 in the nine spire files, w5Pads, gapMist and cameraFollow. NOT checked: 4-9 or 5-4 on the page with the two together, nor the rest of the tests: the join's.
+
+**What b8743eed1's code had passed** (in my tree on main, d8ff01746; logs/final-b8743eed1): 1,247 of 1,247 tests in the 127 files the change touches; the lock on 16 layouts, 3,264 builds, 101 of 102 stages unchanged, 5-4's platforms alone moved, on purpose; drawcheck 5-4 PASS in both shapes (6.62 of 7.5 full-screen pictures at most); paintcheck, all World 5 on 2 layouts, PASS, nothing new; build PASS. The whole suite was stopped on the lead's word after 8 of its 24 parts: 2,390 tests, 0 red, NOT finished.
+
+## 5-4's look, the lead's five faults (12-22, written 7:00 PM ET)
+Matt rejected 4-9 as thrown together; the lead sent 5-4 back with five faults. Stills: `look54/` (all-upright, all-sideways: before and after at the same seconds of the same play; after-upright-final: with the level mist; easy-upright, easy-sideways: a whole Easy play).
+- **The band over the pit**: `protoArt.ts` drawGround shaded a pit from lip to lip down to a low pier's top, over open air. World 5 no longer shades a pit with no floor under it (`openBeside`).
+- **The leaves** (`w5PadsLook.ts`): open = his glide leaf, deep green, pale rim; folding = yellow; shut = small and dark; HIS NEXT (`W5Pads.hisNext`) = a gold rim and a soft gold light, always onward (tested over every leaf, planted RED with the old rule). A haze behind the leaves only; a lit lantern on the far bark; webs he is not at stand back.
+- **The camera** (`Box.foot`, `PADS.foot` 0.71): upright, the lowest leaf stands 71% down the view; the far bark comes in as soon as it fits.
+- **Nothing hangs on nothing**: every bough of 5-4 hangs by silk (`Floor.hung`), two mossy stumps for the lump of earth (`Floor.stumps`), the vines come down from over the screen.
+- **The climbs, every World 5 stage**: World 5's own painted trunk (`w5Art.ts` drawW5Trunk), its light by `barkAt`. Looked at in 5-1, 5-2, 5-3 upright.
+- **The pit's dark** is ENG-LIGHT's (`w5GapMist.ts` LOW), told where the webs hang (`W5Play.webSpans`).
+- **The painted bank under a web** lies in a dusky shade (`w5PadsLook.ts` bankVeils), on both settings, behind any real floor; the real moss is lit (`Platform.lit`). **The web he is at**, not the first that fits, is framed and lit (`W5Pads.frame`).
+- **FOR THE JOIN, A CHECK CHANGED** (`tools/art/artuse.mjs`, `leafuse.mjs`): it called leaves of the leaf sheet unused because the title's and the map's falling leaves are picked by number, not by name. Now it runs that very pick (`leafPick.ts`, moved out of `leafSprites.ts` unchanged) over every number the title can make, and credits only what comes back, only while `TitleScene.tsx` draws by it; World 7 is credited nothing by number. Plants: the big set out of the mix, and a title that draws no painted leaves: each RED. The unused list lost 8 names and gained none; no picture changed (208 recorded leaves of Worlds 1 and 7 the same before and after).
+- Method: a play's still every 3 s, laid beside the same second of the old one, shows what a single still hides (the camera jumping at 52 s, the mark behind him at 57 s).
+
 ## For the level builder (read first): each piece, one row, its limits, what must never be set
 Rows on a `DirectLayout` beat (`src/game/direct/lay.ts`); rules, numbers and faults in `src/game/w5Pads.ts`; worked rows to copy in
 `src/game/direct/webHarness.ts`. The maker THROWS on a bad row and says why. Numbers are the rule: never change them for one level.
