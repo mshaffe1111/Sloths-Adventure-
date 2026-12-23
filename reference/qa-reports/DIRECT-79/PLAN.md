@@ -1,6 +1,9 @@
-# 7-9 "THE GOLEM'S HALL": the plan (DIRECT-54, Wed 12-23). ANSWERED by the lead, 2:57 PM; paper until Matt picks World 7
+# 7-9 "THE GOLEM'S HALL": the plan (DIRECT-54, Wed 12-23). ACCEPTED by the lead, 12-23; paper until Matt picks World 7
 
 **Ruled at 2:57 PM.** (1) **The push: YES,** with an easy hall of its own before it meets the hands: hall 3. (2) A lost ride is not a heart. 7-9 is the thinking level, 7-8's hard storey is the spike. **A lost ride is short and funny: under 6 s until his thumb works again, and he sees why.** (3) Sideways the view draws back once before each choice, so that everything he needs is in the picture, and goes in again; a hall that can't be shown that way loses a floor. **The hard hall lost one:** five floors would have made Pokey 34 px, 25 on the lowest phone. The new one has four, and the push is in it.
+
+**The lead's wish with the yes:** hall 7 (both walls) looks thin beside its neighbours. If the gray page shows it over in under 15 s, it is folded into hall 8. The level then runs about 2:45 for a quick hand.
+**From SCOUT-W7, for the push:** on a piece with floor under it the four fingers grow DOWN as legs, one for each who gets on; with the fourth he stands up. Then he rests on the ledges and pulls them in.
 
 Picture: `halls.png`. Read: plan-79, w7-face, w7-old's 7-9 with its ruling, plan-75. Looked at and read the code of SCOUT-W7's two gray pages (`w7-four-page`, `w7-order-page`); my keys did not reach the second one, so what it does is REPORTED by their runs.
 **CHECKED** = a search or model of mine ran it today (`models/`). **GUESS** = nobody has. No thumb has touched halls 3, 6 and 8.
