@@ -84,6 +84,15 @@ test('over water: under it he swims and nothing stirs; through it, its water goe
   });
 });
 
+test('a bunch over a light that goes there and back drifts along with it, and its water under it', () => {
+  each(REST_TOY, (s) => {
+    const T = REST_ROW.drift, r = start(REST_TOY, T.x0 - 60), w = bugs(r), b = w.bunches.find((q) => q.row.light === 'drift')!, water = inner(r).openW;
+    let far = 0;
+    run(r, 14, {}, () => { far = Math.max(far, b.x); assert.ok(water.litAt(b.x) && !water.litAt(b.x + T.r * 1.2 + 40) && !water.litAt(b.x - T.r * 1.2 - 40), `${s}: lit under them at ${Math.round(b.x)}`); });
+    assert.ok(far > T.to - 5 && b.x < T.to - 40, `${s}: there (${Math.round(far)}) and on its way back (${Math.round(b.x)})`);
+  });
+});
+
 test('a lantern: running past calls nobody, standing still by it does; its water clears, and goes gray when he is called on', () => {
   each(GLOW_TOY, (s) => {
     const T = GLOW_ROW, r = start(GLOW_TOY, T.three.pod - 330), w = bugs(r), water = inner(r).openW;
@@ -279,7 +288,7 @@ test('every bad row throws, in words', () => {
     [REST_TOY, (L: DirectLayout) => { f(L, 0).bunches[0] = { ...f(L, 0).bunches[0], light: 'under1' }; }, /not over their own light|already that of/],
     [REST_TOY, (L: DirectLayout) => { f(L, 1).bunches[0] = { ...f(L, 1).bunches[0], dims: 'under0' }; }, /no floating lantern/],
     [REST_TOY, (L: DirectLayout) => { f(L, 2).guides = [{ x0: 5100, stops: [{ x: 5400, y: 660 }, { x: 5900, y: 660 }] }]; }, /over 440/],
-    [REST_TOY, (L: DirectLayout) => { f(L, 3).settle = { x0: 7100, x1: 7200 }; }, /under 200 px wide/],
+    [REST_TOY, (L: DirectLayout) => { f(L, 4).settle = { x0: 7100, x1: 7200 }; }, /under 200 px wide/],
   ] as const) assert.throws(lay(id, change as (L: DirectLayout) => void), says, String(says));
   for (const [id] of GLOW_TOYS) for (const s of BOTH) assert.doesNotThrow(lay(id, () => {}, s));
 });

@@ -8,7 +8,7 @@ import { sound } from '../audio.ts';
 import type { VeilLight } from '../lightField.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import { calm, isStill, newStill, stepStill, type StillSetting } from '../stillness.ts';
-import { LIGHT } from '../waterLight.ts';
+import { LIGHT, lightNow, type WaterLight } from '../waterLight.ts';
 import { BACK_MOST, ballOf, brushes, BUG, bumped, comesTo, type Bunch, FLOAT, FIREFLIES_MOMENTS, homeAt, LANTERN, lightNamed, nightNow, NIGHT, SETTLE, standOf, type FirefliesLaid, type Guide, type Lantern } from '../fireflies.ts';
 import { drawFlicker, stampBug, warmFireflies } from '../firefliesArt.ts';
 
@@ -27,6 +27,9 @@ interface BunchRun extends BunchNow {
   /** he may touch it: not while he is still inside it from when they came home round him */
   armed: boolean;
   /** where each flew to when it scattered, and how far home each is */
+  /** its light goes there and back by its own row: the row, and where it will be (a player who has watched it) */
+  way?: WaterLight;
+  later: (s: number) => { x: number; k: number };
   fx: Float32Array;
   fy: Float32Array;
   u: Float32Array;
@@ -91,13 +94,18 @@ export class FirefliesPiece implements StagePiece {
   private readonly trail = Array.from({ length: 7 }, () => ({ x: 0, y: 0 }));
   private trailT = 0;
   private t = 0;
-  private lostT = 0;
+  /** the clock of the lights that go there and back with a bunch over them (s) */
+  private wayT = 0;
 
   constructor(private readonly stage: GeneratedStage, private readonly easy = false) {
     this.rows = stage.fireflies!;
     const water = stage.openWater ?? [], size = easy ? LIGHT.easyR : 1;
     this.calmSet = { speed: 25, calmIn: easy ? BUG.still.easy : BUG.still.normal };
-    this.bunches = this.rows.flatMap((r) => r.bunches ?? []).map((row) => ({ row, x: row.x, y: row.y, home: true, since: -1, k: 1, armed: true, fx: new Float32Array(BUG.n), fy: new Float32Array(BUG.n), u: new Float32Array(BUG.n).fill(1), at: 0 }));
+    this.bunches = this.rows.flatMap((r) => r.bunches ?? []).map((row) => {
+      const l = row.light !== undefined ? lightNamed(water, row.light)?.l : undefined;
+      const run: BunchRun = { row, x: row.x, y: row.y, home: true, since: -1, k: 1, armed: true, ...(l?.to !== undefined ? { way: l } : {}), later: (s) => ({ x: l ? lightNow(l, this.wayT + s, easy).x : row.x, k: run.k }), fx: new Float32Array(BUG.n), fy: new Float32Array(BUG.n), u: new Float32Array(BUG.n).fill(1), at: 0 };
+      return run;
+    });
     this.lanterns = this.rows.flatMap((r) => r.lanterns ?? []).map((row) => {
       const at = row.light !== undefined ? lightNamed(water, row.light) : null, l = at?.l;
       // (never slower on Easy: its circle is wider, and it waits for him)
@@ -152,7 +160,10 @@ export class FirefliesPiece implements StagePiece {
 
   private stepBunches(dt: number, host: PieceHost) {
     const p = host.player, moving = this.held.held === 0, still = this.still;
+    this.wayT += dt;
     for (const b of this.bunches) {
+      // (over a light that goes there and back, it drifts along with it)
+      if (b.way) b.x = b.row.x + lightNow(b.way, this.wayT, this.easy).x - b.way.x;
       const size = ballOf(b.row, this.easy), on = brushes(p, b.x, b.y, size);
       if (b.home) {
         if (!on) b.armed = true;
@@ -332,7 +343,7 @@ export class FirefliesPiece implements StagePiece {
   }
   /** the lights on the gray water that are theirs, as they stand now */
   private driveLights(host: PieceHost) {
-    for (const b of this.bunches) if (b.row.light !== undefined) host.driveLight?.(b.row.light, { k: b.k });
+    for (const b of this.bunches) if (b.row.light !== undefined) host.driveLight?.(b.row.light, b.way ? { x: b.x - b.row.x + b.way.x, k: b.k, later: b.later } : { k: b.k });
     for (const l of this.lanterns) if (l.row.light !== undefined) host.driveLight?.(l.row.light, l.to !== undefined ? { x: l.x, k: l.k, later: l.later } : { k: l.k });
     this.guides.forEach((g, i) => g.stops.forEach((q, k) => { if (q.light !== undefined) host.driveLight?.(q.light, { k: k < this.litStops[i] ? 1 : 0 }); }));
   }
@@ -373,7 +384,8 @@ export class FirefliesPiece implements StagePiece {
   }
   /** put back: every firefly home, his floating lantern where it was, the lights as they are for him there */
   respawn(host: PieceHost) {
-    for (const b of this.bunches) { b.home = b.armed = true; b.since = -1; b.k = 1; b.u.fill(1); }
+    this.wayT = 0;
+    for (const b of this.bunches) { b.x = b.row.x; b.home = b.armed = true; b.since = -1; b.k = 1; b.u.fill(1); }
     // (a floating one that Flicker sits in is at whatever he was put back on; any other at its start)
     for (const l of this.lanterns) l.x = (l.to !== undefined && this.lanterns[this.ember] === l ? this.callPlace(host, l, true) : null) ?? l.x0;
     this.held.held = 0;
