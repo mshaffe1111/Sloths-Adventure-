@@ -3,7 +3,7 @@ import subprocess, sys, os, shutil
 R, C = sys.argv[1], sys.argv[2]
 A, B, X = 'src/game/spire/spireArt.ts', 'src/game/engine.ts', 'src/game/spire/spireCtx.ts'
 L = 'src/game/spire/spireClimb.ts'
-V = 'src/game/direct/level49.ts'
+V, F = 'src/game/direct/level49.ts', 'src/game/spire/spireFoot.ts'
 P = [
  ('the climbs not drawn', B, "    drawSpireClimbs(w, this.vines, view);\n", "", 'spireWays'),
  ('one climb left out (the last)', L, "  for (const v of vines) {\n    if (v.vineType !== 'tree_climb' || v.off) continue;", "  for (const v of vines) {\n    if (v.vineType !== 'tree_climb' || v.off || v === vines[vines.length - 1]) continue;", 'spireWays'),
@@ -37,6 +37,9 @@ P = [
  ('the sheet of the last place he stood', A, "q.of !== b.skin || q.centre !== v.centre ||", "q.of !== b.skin ||", 'spireFoot'),
  ("the rock stopped at the spec's foot", A, "yB = Math.min(v.camY + v.vh + lift, solidY(s));", "yB = Math.min(v.camY + v.vh + lift, s.foot);", 'spireFoot'),
  ("no stone behind the crown's foot", A, "    layRows(g, s, roundView, b.skin, s.top - up, s.top + 2, at - up * k, k, CROWN.limb);\n", "", 'spireFoot'),
+ ('the backdrop cut where the far bank still lets it through', F, "Math.ceil(top + b.farSolid * h) + FAR_CLEAR;", "Math.ceil(top + b.solid * A.size) - 40;", 'spireFoot'),
+ ('the strip between two copies of the far bank not painted', F, "    if (solid > from) out.push([from, Math.min(vh, solid)]);", "    if (solid > from && !n) out.push([from, Math.min(vh, solid)]);", 'spireFoot'),
+ ('the hidden backdrop painted all the same', F, "  if (!b) return [[0, vh]];", "  if (b || !b) return [[0, vh]];", 'spireFoot'),
  ('a wide picture placed whole', X, "    if (this.round(img, a)) return;\n", "", 'spireMoves'),
  ('a picture lifted 1.5 px at the rim alone', X, "Y = (q: number) => (m[5] - v.camY - R * (1 - Math.cos(q)) * TILT_SIN) * k;", "Y = (q: number) => (m[5] - v.camY - R * (1 - Math.cos(q)) * TILT_SIN) * k - (q > 1.17 ? 1.5 : 0);", 'spireMoves'),
  ('the slices laid flat (no lift)', X, "Y = (q: number) => (m[5] - v.camY - R * (1 - Math.cos(q)) * TILT_SIN) * k;", "Y = (q: number) => (m[5] - v.camY + 0 * q) * k;", 'spireMoves'),
