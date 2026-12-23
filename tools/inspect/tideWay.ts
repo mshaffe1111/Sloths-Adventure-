@@ -2,19 +2,18 @@
  * THE WAY THROUGH A LEVEL WHOSE WATER MOVES (ENG-W6TIDE; tide.ts, wheels.ts): a bot plans its way once, at the start, and here the way changes with what
  * he does. So it is laid in legs: from the start to the first thing to do, with the water as it is then; from there to the next, with the water as THAT
  * leaves it; and last to the door. All of it from the stage's own rows. The same legs are the level check: a leg with no way is a dead end, in words.
- *   on foot     route.ts findRoute, on the stage as it then stands (tide.ts stageAt)
+ *   on foot     tideWalk.ts, on the stage as it then stands (tide.ts stageAt)
  *   in water    the shortest swim through its rooms (tide.ts swimRooms), under walls and through holes, to a bank or a float
  */
 import { DRY, stageAt, swimRooms, wheelTurned, climbedName, isOpen, type TideLaid } from '../../src/game/tide.ts';
-import { DECK, waysOut, type OpenWaterRow } from '../../src/game/openWater.ts';
+import { DECK, swimView, waysOut, type OpenWaterRow } from '../../src/game/openWater.ts';
 import { depthAt, SWIM } from '../../src/game/swim.ts';
 import type { GeneratedStage } from '../../src/game/stageGenerator.ts';
 import type { Platform } from '../../src/game/types.ts';
-import { WHEEL } from '../../src/game/wheels.ts';
-import { sampleRoute } from './beats.ts';
-import { findRoute } from './route.ts';
+import { BUCKET, WHEEL } from '../../src/game/wheels.ts';
+import { walker } from './tideWalk.ts';
 
-export interface TidePt { x: number; y: number; rope?: true; swim?: true }
+export interface TidePt { x: number; y: number; rope?: true; swim?: true; /** up in a bucket of this chain */ ride?: string }
 export interface TideStop { name: string; x: number; y: number; /** the wheel he pushes there, by its id */ wheel?: string }
 export interface TideWay { pts: TidePt[]; /** which points he must stand at: the wheels, in order */ pins: number[]; stops: TideStop[]; bad: string[] }
 
@@ -71,44 +70,40 @@ export function swimPath(r: OpenWaterRow, platforms: readonly Platform[], a: { x
   for (let i = to; i >= 0; i = back[i]) { const [x, y] = g.at(Math.floor(i / g.rows), i % g.rows); out.unshift({ x, y: Math.max(r.y + SWIM.float, y + up), swim: true }); }
   return out;
 }
-const walk = (view: GeneratedStage, a: { x: number; y: number }, b: { x: number; y: number }): TidePt[] | null => {
-  const on = view.platforms.find((p) => !p.broken && a.x >= p.x && a.x <= p.x + p.width && Math.abs(p.y - a.y) < 3), to = view.platforms.find((p) => !p.broken && b.x >= p.x && b.x <= p.x + p.width && Math.abs(p.y - b.y) < 3);
-  if (on && on === to) { const n = Math.max(1, Math.ceil(Math.abs(b.x - a.x) / 24)); return Array.from({ length: n + 1 }, (_, i) => ({ x: a.x + ((b.x - a.x) * i) / n, y: a.y })); }
-  const route = findRoute({ ...view, spawnX: a.x, spawnY: a.y, exitTotemX: b.x, exitTotemY: b.y } as never, []);
-  if (route.traced === 'failed' || route.traced === 'presumed') return null;
-  return sampleRoute(route).map((s) => ({ x: s.x, y: s.y, ...(s.seg.kind === 'rope' ? { rope: true as const } : {}) }));
-};
+type At = { x: number; y: number };
 /** the water he is in at a point, on the stage as it stands: under its top, deep enough to swim */
-const waterAt = (view: GeneratedStage, p: { x: number; y: number }): OpenWaterRow | undefined => (view.openWater ?? []).find((r) => r.kind === 'clear' && p.x >= r.x0 && p.x < r.x1 && p.y > r.y + SWIM.minDepth - 4);
+const waterAt = (view: GeneratedStage, p: At): OpenWaterRow | undefined => (view.openWater ?? []).find((r) => r.kind === 'clear' && p.x >= r.x0 && p.x < r.x1 && p.y > r.y + SWIM.minDepth - 4);
 const long = (pts: readonly TidePt[]): number => pts.reduce((a, q, i) => a + (i ? Math.hypot(q.x - pts[i - 1].x, q.y - pts[i - 1].y) : 0), 0);
 
-/** one leg, a to b, on the stage as it stands: on foot, in the water, or out of it and on */
-export function tideLeg(view: GeneratedStage, a: { x: number; y: number }, b: { x: number; y: number }): TidePt[] | null {
-  const wa = waterAt(view, a), wb = waterAt(view, b);
-  if (wa && wa === wb) { const p = swimPath(wa, view.platforms, a, b); if (p) return p; }
-  if (!wa && !wb) { const p = walk(view, a, b); if (p) return p; }
-  const ways = (r: OpenWaterRow, side: 'in' | 'out'): Array<{ p: Platform; x: number; at: { x: number; y: number }; swim: { x: number; y: number } }> => waysOut(r, view.platforms).flatMap((p) => [[p.x - SWIM.half - 6, p.x + 26], [p.x + p.width + SWIM.half + 6, p.x + p.width - 26]].filter(([w]) => w > r.x0 + 4 && w < r.x1 - 4).map(([w, x]) => ({ p, x, at: { x, y: p.y }, swim: { x: w, y: r.y + SWIM.float } }))).slice(0, side === 'in' ? 12 : 12);
-  let best: TidePt[] | null = null;
-  const keep = (p: TidePt[]) => { if (!best || long(p) < long(best)) best = p; };
-  if (wa) {
-    // (out by the nearest banks first; the first two that lead on are enough to choose from)
-    const outs = ways(wa, 'out').map((o) => ({ o, s: swimPath(wa, view.platforms, a, o.swim) })).filter((q) => q.s).sort((q, w) => long(q.s!) + Math.hypot(q.o.x - b.x, q.o.at.y - b.y) - long(w.s!) - Math.hypot(w.o.x - b.x, w.o.at.y - b.y));
-    let n = 0;
-    for (const { o, s } of outs) { const w = tideLegDry(view, o.at, b); if (w) { keep([...s!, ...w]); if (++n > 1) break; } }
-  } else if (wb) {
-    for (const o of ways(wb, 'in')) { const s = swimPath(wb, view.platforms, o.swim, b), w = s && tideLegDry(view, a, o.at); if (w) keep([...w, ...s!]); }
-  } else {
-    // (dry both ends and no way over the top: down into a water, through it, and out)
-    for (const r of (view.openWater ?? []).filter((q) => q.kind === 'clear')) for (const i of ways(r, 'in')) {
-      const w0 = Math.abs(i.x - a.x) < 2600 ? tideLegDry(view, a, i.at) : null;
-      if (!w0) continue;
-      for (const o of ways(r, 'out')) if (o.p !== i.p) { const s = swimPath(r, view.platforms, i.swim, o.swim), w1 = s && tideLegDry(view, o.at, b); if (w1) keep([...w0, ...s!, ...w1]); }
-      if (best) break;
+/** one leg, a to b, on the stage as it stands: on foot (clear water a floor at its top, openWater.ts swimView; the buckets that run a ride), in the water, and
+ *  in and out of as many waters as it takes. The places it may change from one to the other: beside each bank and float he can climb onto */
+export function tideLeg(view: GeneratedStage, a: At, b: At): TidePt[] | null {
+  const seats = new Set((view.buckets ?? []).flatMap((c) => c.ids)), runs = (view as { runs?: ReadonlySet<string> }).runs;
+  const chains = (view.buckets ?? []).filter((c) => runs?.has(c.id)).map((c) => ({ id: c.id, x: c.x, w: c.w ?? BUCKET.w, bottom: c.bottom, top: c.top }));
+  const foot = walker(swimView(view as never as { openWater?: OpenWaterRow[]; platforms: Platform[]; collectibles: Array<{ x: number; y: number }> }).platforms.filter((p) => !seats.has(p.id)), chains);
+  interface Stop { dry?: At; wet?: At; r?: OpenWaterRow }
+  const wa = waterAt(view, a), wb = waterAt(view, b), S: Stop[] = [wa ? { wet: a, r: wa } : { dry: a }, wb ? { wet: b, r: wb } : { dry: b }];
+  for (const r of view.openWater ?? []) if (r.kind === 'clear') for (const p of waysOut(r, view.platforms)) for (const [w, x] of [[p.x - SWIM.half - 6, p.x + 26], [p.x + p.width + SWIM.half + 6, p.x + p.width - 26]]) if (w > r.x0 + 4 && w < r.x1 - 4) S.push({ dry: { x, y: p.y }, wet: { x: w, y: r.y + SWIM.float }, r });
+  const cost = S.map(() => Infinity), back: Array<[number, TidePt[]] | null> = S.map(() => null), done = S.map(() => false);
+  cost[0] = 0;
+  for (;;) {
+    let i = -1;
+    for (let k = 0; k < S.length; k++) if (!done[k] && cost[k] < Infinity && (i < 0 || cost[k] < cost[i])) i = k;
+    if (i < 0) return null;
+    if (i === 1) break;
+    done[i] = true;
+    const s = S[i], take = (j: number, pts: TidePt[], c: number) => { if (cost[i] + c < cost[j]) { cost[j] = cost[i] + c; back[j] = [i, pts]; } };
+    if (s.dry) {
+      const left = S.map((_, j) => j).filter((j) => !done[j] && S[j].dry), ways = foot(s.dry, left.map((j) => S[j].dry!));
+      left.forEach((j, n) => { const w = ways[n]; if (w) take(j, w.pts, w.cost + 1); });
     }
+    // (a swim costs what it is long, and a little for getting in and out: a hop from raft to raft is the way where both go)
+    if (s.wet) for (let j = 1; j < S.length; j++) if (!done[j] && S[j].wet && S[j].r === s.r) { const w = swimPath(s.r!, view.platforms, s.wet, S[j].wet!); if (w) take(j, w, long(w) + 90); }
   }
-  return best;
+  const legs: TidePt[][] = [];
+  for (let i = 1; back[i]; i = back[i]![0]) legs.unshift(back[i]![1]);
+  return legs.flat();
 }
-const tideLegDry = (view: GeneratedStage, a: { x: number; y: number }, b: { x: number; y: number }): TidePt[] | null => (Math.hypot(a.x - b.x, a.y - b.y) < 30 ? [{ ...b }] : walk(view, a, b));
 
 const cache = new Map<string, TideWay>();
 /** the whole way, and every leg that has none, in words */
@@ -120,7 +115,7 @@ export function tideWay(stage: GeneratedStage, order?: readonly string[]): TideW
   let at = { x: stage.spawnX, y: stage.spawnY };
   const legs: Array<{ x: number; y: number; name: string; wheel?: string }> = [...stops, { name: 'the door', x: stage.exitTotemX, y: stage.exitTotemY ?? 0 }];
   for (const s of legs) {
-    const view = stageAt(stage as never, (n) => done.has(n)) as GeneratedStage;
+    const view = { ...(stageAt(stage as never, (n) => done.has(n)) as GeneratedStage), runs: new Set((stage.buckets ?? []).filter((c) => done.has(wheelTurned(c.wheel))).map((c) => c.id)) } as GeneratedStage;
     // (a wheel is pushed from the side he comes from: he stands beside its post)
     const w = s.wheel ? stage.wheels!.find((q) => q.id === s.wheel)! : null, side = w ? (at.x <= w.x ? -1 : 1) : 0, to = w ? { x: w.x + side * (WHEEL.w / 2 + 22), y: s.y } : { x: s.x, y: s.y };
     const p = tideLeg(view, at, to) ?? (w ? tideLeg(view, at, { x: w.x - side * (WHEEL.w / 2 + 22), y: s.y }) : null);

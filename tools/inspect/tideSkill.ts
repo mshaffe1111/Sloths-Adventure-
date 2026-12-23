@@ -60,6 +60,29 @@ function wadePad(b: Bot, tide: TidePiece | undefined): Pad | null {
   return on(d);
 }
 
+/** up in a bucket that runs, where his way goes by it */
+function ridePad(b: Bot, turn: TurnPiece | undefined): Pad | null {
+  const p = b.sim.p, P = b.prog.pts;
+  const seat = turn?.chains.find((c) => c.row.ids.includes(b.e.standingOnId));
+  let k = -1, bd = Infinity;
+  for (let i = Math.max(0, b.prog.cur - 14); i < Math.min(P.length, b.prog.cur + 60); i++) if (P[i].ride) { const d = Math.hypot(P[i].x - p.x, P[i].y - p.y); if (d < bd) { bd = d; k = i; } }
+  if (k < 0 || (!seat && bd > 150)) return null;
+  const c = seat ?? turn?.chains.find((q) => q.row.id === P[k].ride);
+  if (!c) return null;
+  let end = k, from = k;
+  while (end + 1 < P.length && P[end].ride) end++;
+  while (from > 0 && P[from].ride) from--;
+  if (seat) {
+    // (off: the ledge is at his feet or a little under them. Never past it: over the top is a drop)
+    const d = Math.sign(P[end].x - c.row.x) || 1, mid = c.row.x - p.x;
+    return p.y <= P[end].y + 2 ? on(d) : Math.abs(mid) > 16 ? on(mid) : {};
+  }
+  if (Math.abs(P[from].y - p.y) > 8 || k > end - 3) return null;
+  const d = Math.sign(c.row.x - p.x) || 1, w = c.plats[0].width / 2, off = Math.abs(c.row.x - p.x) - w;
+  const comes = c.plats.some((s) => s.y > p.y - 4 && s.y < p.y + 46);
+  return comes && off < 60 ? on(d) : off > 34 ? on(d) : off < 14 ? on(-d) : {};
+}
+
 export function tideBotStep(bot: unknown): { pad: Pad; wait?: true } | null {
   const b = bot as Bot, st = b.sim.stage as GeneratedStage;
   if (!TIDE_SKILL.on || !(st.tides?.length || st.wheels?.length)) return null;
@@ -72,6 +95,9 @@ export function tideBotStep(bot: unknown): { pad: Pad; wait?: true } | null {
   const swim = st.tides?.length ? swimPad(b) : null;
   if (swim) return { pad: swim };
   if (!p.grounded) return null;
+  // (a bucket: on as one comes level, still while it takes him up, off beside the ledge)
+  const ride = ridePad(b, turn);
+  if (ride) return { pad: ride, wait: Object.keys(ride).length ? undefined : true };
   // (a wheel he has come to and that is not turned: up to it, and on against it)
   const next = b.prog.target(p, 40);
   for (const w of turn?.wheels ?? []) {

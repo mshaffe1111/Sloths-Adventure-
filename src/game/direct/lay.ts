@@ -99,6 +99,7 @@ import { LIGHT_KIND, lightFaults, lightMoment, lightSourceFaults, type LightBy, 
 import { GRAY_PRICE, ROOT_UNDER, WATER_SHAKE, waterFaults, type OpenWaterRow } from '../openWater.ts'; // (ENG-SWIM)
 import { swimsGray } from '../waterLight.ts'; // (ENG-W6A)
 import { RINGS_SEEN, ringsFaults, type RingsRow } from '../ringsUp.ts'; // (ENG-W6A)
+import { thornFaults, type ThornRow } from '../thornBed.ts'; // [ENG-W6TIDE]
 import { alongFaults, type LookAlongRow } from '../lookAlong.ts'; // [ENG-W6TIDE]
 import { BUCKET, bucketCount, bucketFaults, bucketY, WHEEL, wheelFaults, type BucketLaid, type BucketRow, type WheelLaid, type WheelRow } from '../wheels.ts'; // [ENG-W6TIDE]
 import { deckAt, FLOATS, rowOf, tideFaults, tideMomentNames, topMark, wheelTurned, type TideLaid, type TideRow } from '../tide.ts'; // [ENG-W6TIDE]
@@ -450,6 +451,8 @@ export interface Beat extends Omit<FeastBeat, 'cloths'>, Omit<RudeBeat, 'cloths'
    *  BUCKETS one sets going, up and up, never stopping. Checked (wheelFaults, bucketFaults) */
   wheels?: WheelRow[];
   buckets?: BucketRow[];
+  /** THORNS on the bottom of a gap (thornBed.ts, ENG-W6TIDE): what a drop costs, once, and back on the ledge; water over them and he swims across. Checked (thornFaults) */
+  thorns?: ThornRow[];
   /** ONE SLOW LOOK ALONG IT (lookAlong.ts, ENG-W6TIDE): as he stands at this flag the picture travels a stretch once and comes back; a tap or a step ends it.
    *  Checked (alongFaults): a flag or the start there, its speed, and never over 2.6 s there and back */
   lookAlong?: LookAlongRow[];
@@ -1040,7 +1043,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   const moss: MossRun[] = [];
   const water: OpenWaterRow[] = []; // (ENG-SWIM)
   const rings: RingsRow[] = []; // (ENG-W6A)
-  const tides: TideLaid[] = [], wheels: WheelLaid[] = [], buckets: BucketLaid[] = [], lookAlong: LookAlongRow[] = []; // [ENG-W6TIDE]
+  const tides: TideLaid[] = [], wheels: WheelLaid[] = [], buckets: BucketLaid[] = [], lookAlong: LookAlongRow[] = [], thorns: ThornRow[] = []; // [ENG-W6TIDE]
   const slideRockRows: Array<{ x: number; drop?: number; beat: string }> = [];
   let edgeExit: import('../pieces/edgeExitPiece.ts').EdgeExit | undefined;
   const looks: import('../pieces/lookDownPiece.ts').LookRow[] = [];
@@ -1418,6 +1421,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
       for (const [x, y] of t.petals ?? []) pick({ type: 'flower', botanicalVariant: 'hibiscus', x, y });
     }
     lookAlong.push(...(b.lookAlong ?? []));
+    thorns.push(...(b.thorns ?? []));
     for (const w of b.wheels ?? []) {
       platforms.push({ id: pid, x: w.x - WHEEL.w / 2, y: w.floor - WHEEL.h, width: WHEEL.w, height: WHEEL.h, type: 'solid', style: 'log', art: 'kit' } as Platform);
       wheels.push({ ...w, post: pid++ });
@@ -1679,6 +1683,12 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     const bad = alongFaults(lookAlong, platforms, [...checkpoints, { x: L.spawn.x, y: L.spawn.floor }], L);
     if (bad.length) throw new Error(`direct level ${config.id}: ${bad.join('; ')}`);
   }
+  if (thorns.length) {
+    const bad = thornFaults(thorns, platforms);
+    if (bad.length) throw new Error(`direct level ${config.id}: ${bad.join('; ')}`);
+    // (their floor is no place to stand, wet or dry)
+    for (const t of thorns) for (const p of platforms) if (p.type === 'solid' && Math.abs(p.y - t.floor) < 2 && p.x < t.x1 && p.x + p.width > t.x0) { p.bed = true; p.tide = undefined; }
+  }
   if (wheels.length || buckets.length) {
     const used = new Set([...tides.flatMap((t) => t.moves.flatMap((m) => ('wheel' in m.when ? [m.when.wheel] : 'wheels' in m.when ? [...m.when.wheels] : []))), ...buckets.map((c) => c.wheel)]);
     const bad = [...wheelFaults(wheels, platforms, used, L), ...bucketFaults(buckets, platforms, wheels)];
@@ -1798,6 +1808,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   // (ENG-W6A: gray water, and a clear one that can turn, has a price of its own where nobody names one: openWater.ts GRAY_PRICE. A beat's own is found first)
   const grays = fallAll === undefined ? water.filter((w, i) => w.kind === 'gray' || w.mud || tides.some((t) => t.water === i && (t.gray || t.moves.some((m) => m.mud))) /* [ENG-W6TIDE] */) : [];
   for (const w of grays) fallAt.push({ x0: w.x0, x1: w.x1, price: GRAY_PRICE });
+  if (fallAll === undefined) for (const t of thorns) fallAt.push({ x0: t.x0, x1: t.x1, price: GRAY_PRICE }); // [ENG-W6TIDE]
   const helpAt = L.helpAt ?? WORLD_HELP_AT[config.worldIndex] ?? (grays.length ? HEART_HELP_AT : undefined);
   if (helpAt !== undefined && !(Number.isInteger(helpAt) && helpAt >= 1)) throw new Error(`direct level ${config.id}: helpAt ${helpAt}: a whole number of put-backs, 1 or more`);
   const fallPrice: FallPrices | null = fallAll !== undefined || fallAt.length ? { all: fallAll ?? 'life', ...(fallAt.length ? { at: fallAt } : {}) } : null;
@@ -1820,7 +1831,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     ...(letDowns.length ? { letDowns: letDowns.map(({ bi, ...d }) => ({ ...d, after: flagBeat.filter((f) => f.bi > bi).map((f) => ({ x: f.x, y: f.y })) })) } : {}),
     ...(water.length ? { openWater: water } : {}), // (ENG-SWIM)
     ...(rings.length ? { ringsUp: rings } : {}), // (ENG-W6A)
-    ...(tides.length ? { tides } : {}), ...(wheels.length ? { wheels } : {}), ...(buckets.length ? { buckets } : {}), ...(lookAlong.length ? { lookAlong } : {}), // [ENG-W6TIDE]
+    ...(tides.length ? { tides } : {}), ...(wheels.length ? { wheels } : {}), ...(buckets.length ? { buckets } : {}), ...(lookAlong.length ? { lookAlong } : {}), ...(thorns.length ? { thorns } : {}), // [ENG-W6TIDE]
     ...(dare ? { dare, ...(dare.steams.length ? { updrafts: [...updrafts, ...dives.map(wakeDraft), ...dare.steams.map(steamDraft)] } : {}) } : {}), // [ENG-W5F]
     ...(fallPrice ? { fallPrice } : {}),
     ...(helpAt !== undefined ? { helpAt } : {}),

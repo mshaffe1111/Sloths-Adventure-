@@ -3261,7 +3261,7 @@ export class FirstTimerRun {
       if (!this.solid(q)) continue;
       const river = rivers?.length ? riverAt(rivers, x, q.y) : undefined;
       if (river && q.type !== 'drift' && q.y > river.surfaceY) continue;
-      if (x >= q.x && x <= q.x + q.width && q.y >= y - 6 && q.y <= y + down && !q.bed) return q;
+      if (x >= q.x && x <= q.x + q.width && q.y >= y - 6 && q.y <= y + down && (!q.bed || q.tide === 'out' /* [ENG-W6TIDE] a sea floor while the sea is out */)) return q;
     }
     // (ENG-SWIM: clear water is a floor to him, gray never)
     if (this.sim.stage.tides) { const q = tideDeck(this.sim.stage as never, this.sim.platforms, x, y, down); if (q) return q; } // [ENG-W6TIDE]

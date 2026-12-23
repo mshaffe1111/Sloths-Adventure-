@@ -131,11 +131,11 @@ export function markAfter(r: TideRow, n: number): TideMark {
 export const speedOf = (m: TideMove, d: number): number => Math.min(TIDE.most, Math.max(m.speed ?? TIDE.speed, d / (TIDE.longest - TIDE.ease)));
 
 /** the stage as it stands after some moments (`had`): each tide's water at its mark, its floats on it. For the check, the bots and the tests */
-export function stageAt<S extends Pick<GeneratedStage, 'platforms' | 'openWater' | 'tides'>>(stage: S, had: (name: string) => boolean): S {
-  if (!stage.tides?.length) return stage;
+export function stageAt<S extends Pick<GeneratedStage, 'platforms' | 'openWater' | 'tides' | 'thorns'>>(stage: S, had: (name: string) => boolean): S {
+  if (!stage.tides?.length && !stage.thorns?.length) return stage;
   const water: OpenWaterRow[] = [], floats = new Map<number, number>(), gone: Array<{ x0: number; x1: number; y: number }> = [], dry: TideLaid[] = [];
-  stage.openWater!.forEach((w, i) => {
-    const t = stage.tides!.find((q) => q.water === i);
+  stage.openWater?.forEach((w, i) => {
+    const t = stage.tides?.find((q) => q.water === i);
     if (!t) { water.push(w); return; }
     let n = 0;
     while (n < t.moves.length && whenDone(t.id, n, t.moves[n].when, had)) n++;
@@ -147,7 +147,7 @@ export function stageAt<S extends Pick<GeneratedStage, 'platforms' | 'openWater'
   });
   return {
     ...stage, openWater: water, tides: undefined,
-    platforms: stage.platforms.filter((p) => !gone.some((g) => p.y > g.y && p.x >= g.x0 - 1 && p.x + p.width <= g.x1 + 1)).map((p) => {
+    platforms: stage.platforms.filter((p) => !stage.thorns?.some((h) => Math.abs(p.y - h.floor) < 2 && p.x < h.x1 && p.x + p.width > h.x0)).filter((p) => !gone.some((g) => p.y > g.y && p.x >= g.x0 - 1 && p.x + p.width <= g.x1 + 1)).map((p) => {
       const y = floats.get(p.id);
       if (y !== undefined) return { ...p, y };
       return p.bed && dry.some((t) => p.x < t.x1 && p.x + p.width > t.x0) ? { ...p, bed: undefined } : p;
