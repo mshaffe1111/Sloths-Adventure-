@@ -211,6 +211,11 @@ test('walked off a deep edge he dug, he turns and holds his own wall: no heart, 
   for (let i = 0; i < 60; i++) sim.frame({ right: true });
   assert.ok(hold() && Math.abs(sim.p.x - edge) < 60 && sim.p.y < DUG_ROW.y + 200, 'and he hangs on, thumb held or not');
   for (let i = 0; i < 40; i++) sim.frame({}); assert.equal(sim.p.hp, hp);
+  // (the thumb let go of just as he runs off it)
+  Object.assign(sim.p, { x: edge - 150, y: DUG_ROW.y - 2, vx: 0, vy: 0, grounded: false, climbing: false, hanging: false }); (sim.e as unknown as { dugHold: unknown }).dugHold = null;
+  for (let i = 0; i < 90 && sim.p.x < edge + 6; i++) sim.frame({ right: true });
+  for (let i = 0; i < 30; i++) sim.frame({});
+  assert.ok(hold() || (sim.p.grounded && sim.p.y < DUG_ROW.y + 4), 'he slides off and catches it, or stops at the end');
   // (standing with his toes over it, no thumb down: he stands)
   Object.assign(sim.p, { x: edge + 10, y: DUG_ROW.y - 2, vx: 0, vy: 0, grounded: false, climbing: false, hanging: false }); (sim.e as unknown as { dugHold: unknown }).dugHold = null;
   for (let i = 0; i < 40; i++) sim.frame({});
@@ -224,6 +229,26 @@ test('walked off a deep edge he dug, he turns and holds his own wall: no heart, 
   Object.assign(sim.p, { x: DUG_ROW.x0 + 7 * BAY.w - 60, y: DUG_ROW.y - 2, vx: 0, vy: 0, grounded: false, climbing: false, hanging: false }); (sim.e as unknown as { dugHold: unknown }).dugHold = null;
   for (let i = 0; i < 10; i++) sim.frame({});
   for (let i = 0; i < 25; i++) { sim.frame({ right: true }); assert.ok(!hold(), 'one row down: he steps'); }
+});
+
+test('a jump at his own deep edge is a jump whenever it comes: just before the end, forgiven just after it, as he turns to the wall and hanging on it; a flick of up is no climb; both settings', () => {
+  for (const setting of ['normal', 'easy'] as const) for (const off of [-2, 0, 1, 2, 3, 4, 6, 8, 11, 14, 20, 40]) for (const flick of [0, 2, 4]) for (const thumb of ['held', 'new'] as const) {
+    const { sim, W, H } = set(setting), g = (W.run!.game as unknown as { game: DigGame }).game, edge = DUG_ROW.x0 + 3 * BAY.w, say = `${setting}, ${off} frames past it, up for ${flick} first, thumb ${thumb}`;
+    g.squares.push(...[3, 4, 5, 6, 7].map((y) => ({ x: 3, y })));
+    for (let i = 0; i < 300 && H.mode !== 'open'; i++) sim.frame({});
+    sim.useRealInput(); sim.frame({});
+    // (he runs at it; `off` counts from the frame he is off the floor)
+    let k = 0; while (sim.p.x < edge - (off < 0 ? 30 : 0) || (off >= 0 && sim.p.grounded)) { sim.frame({ right: true }); assert.ok(++k < 90, say); }
+    for (let i = 0; i < off - flick; i++) sim.frame({ right: true });
+    if (thumb === 'new' && off - flick > 3) sim.frame({});
+    for (let i = 0; i < Math.min(flick, Math.max(0, off)); i++) sim.frame({ right: thumb === 'held', up: true });
+    sim.frame({ right: true, press: true, jump: true });
+    let top = sim.p.y, far = sim.p.x, back = false;
+    for (let i = 0; i < 24; i++) { sim.frame({ right: true, jump: i < 8 }); top = Math.min(top, sim.p.y); far = Math.max(far, sim.p.x); back ||= sim.p.grounded && sim.p.x < edge + 20; }
+    assert.ok(!back && far > edge + 100, `${say}: over it, not back on top (${Math.round(far - edge)})`);
+    // (late but forgiven: the whole jump of the floor)
+    if (off <= 3) assert.ok(top < DUG_ROW.y - 60, `${say}: ${Math.round(DUG_ROW.y - top)} px up`);
+  }
 });
 
 test('he rides it down: a floor with his own tunnel over it and under it is cracked, goes a breath after his tread, sets him down on the next row whole, and is there again when he is put back; the deep one has none', () => {

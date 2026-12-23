@@ -133,7 +133,7 @@ import { swimPush } from './softMud.ts'; // (ENG-W6MUD)
 import { drawCalmRing, drawCalmWaterBack, drawCalmWaterFront, drawCalmWaterOver, drawCalmWaterPlain } from './calmWaterArt.ts';
 import { swimHeadY } from './heroSwim.ts';
 import { WADE, WATER_SHAKE } from './openWater.ts'; // (ENG-SWIM)
-import { dugGrab, dugStep, holdsOn, type DugHall, type DugHold } from './dugHall.ts'; // (ENG-W6LIGHTS)
+import { dugCatch, dugGrab, dugStep, dugTurnTo, holdsOn, type DugHall, type DugHold } from './dugHall.ts'; // (ENG-W6LIGHTS)
 import { CLAW, clawCatch, clawStep, clawUnder, isTop, type ClawRoot, type ClawState } from './clawRoot.ts'; // (ENG-W6CLAW)
 import type { OpenWaterPiece } from './pieces/openWaterPiece.ts'; // (ENG-SWIM)
 import { startTravel, stepTravel, travelEye, type Travel, type TravelRow } from './lookAlong.ts'; // [ENG-W6TIDE]
@@ -634,6 +634,9 @@ export class GameEngine {
   private dug: DugHall | null = null;
   private dugP: DugHallPiece | null = null;
   private dugHold: DugHold | null = null;
+  /** where he last stood by his own digging, and the wall he will catch, having walked off there */
+  private dugEdge: { x: number; y: number } | null = null;
+  private dugSlip: DugHold | null = null;
   private dugDown = 0;
   private dugFrom: { x: number; y: number } | null = null;
   private dugOff = 0;
@@ -5829,7 +5832,7 @@ export class GameEngine {
     this.basket = (this.pieces.find((q) => q.kind === 'basket') as BasketPiece | undefined) ?? null; // (ENG-W6BASKET)
     this.dugP = (this.pieces.find((q) => q.kind === 'dugHall') as DugHallPiece | undefined) ?? null; // (ENG-W6LIGHTS: its hall as it is now)
     this.dug = this.dugP?.hall ?? null;
-    this.dugHold = this.dugFrom = null;
+    this.dugHold = this.dugFrom = this.dugEdge = this.dugSlip = null;
     this.planks = (this.pieces.find((q) => q.kind === 'planks') as PlankPiece | undefined) ?? null; // (ENG-W6BASKET)
     this.openCamK = 0; this.openCamAt = DEEP.along;
     if (this.dare && this.w5?.rooms && !this.w5.roomPieces.includes(this.dare)) this.w5.roomPieces.push(this.dare); // [ENG-W5F] (a room starts its pots again)
@@ -6954,17 +6957,23 @@ export class GameEngine {
     if (!this.dugHold) p.dugHold = undefined;
     const dir = ((inp.right ? 1 : 0) - (inp.left ? 1 : 0)) as -1 | 0 | 1;
     if (!this.dugHold) {
-      if (p.hanging || p.climbing || p.isVineSwinging || p.swim || this.kit?.holding || this.knocked > 0 || this.isGameOver) { this.dugDown = 0; return false; }
+      if (p.hanging || p.climbing || p.isVineSwinging || p.swim || this.kit?.holding || this.knocked > 0 || this.isGameOver) { this.dugDown = 0; this.dugEdge = this.dugSlip = null; return false; }
       this.dugDown = p.grounded && inp.down && !dir && !this.inputGrace ? this.dugDown + dt : 0;
+      // (walked off a deep edge of his own: he slips, and once a late jump is no more forgiven he has hold of his own wall)
+      if (p.grounded) { this.dugEdge = { x: p.x, y: p.y }; this.dugSlip = null; }
+      else if (this.dugEdge) { const d = (dir || Math.sign(p.vx)) as -1 | 0 | 1; this.dugSlip = p.vy >= 0 && d ? dugCatch(h, this.dugEdge.x, this.dugEdge.y, d) : null; this.dugEdge = null; }
+      if (p.vy < 0 || inp.jumpPressed) this.dugSlip = null;
       if (this.dugOff > 0) return false;
-      this.dugHold = dugGrab(h, p.x, p.y, from, { x: dir, up, down: this.dugDown, grounded: p.grounded });
+      const slip = this.dugSlip && this.coyoteTimer <= dt ? dugTurnTo(this.dugSlip, p.x, p.y) : null;
+      if (slip) this.dugSlip = null;
+      this.dugHold = slip ?? dugGrab(h, p.x, p.y, from, { x: dir, up, down: this.dugDown, grounded: p.grounded });
       if (!this.dugHold) return false;
       this.dugDown = 0;
       Object.assign(p, { isVineSwinging: false, ducking: false, grounded: false, vx: 0, vy: 0, jumpsLeft: 1, isDoubleJumping: false, somersaultAngle: 0 });
       this.standingOnId = -1;
       this.glide = newGlide();
       this.hands = null;
-      this.ropeGrace = 0.25; // (the press that brought him must not also take him off it)
+      this.ropeGrace = slip ? 0 : 0.25; // (the press that brought him must not also take him off it; none brought him here if he slipped)
       this.jumpBufferTimer = this.upIntent = 0;
       sound.playVineGrab();
     }
@@ -6987,7 +6996,7 @@ export class GameEngine {
     if (q.off === 'floor') { Object.assign(p, { vx: 0, jumpsLeft: 2, y: q.y - 1 }); return false; }
     this.dugOff = CLAW.again; // (it does not take him straight back; a wall he steers into on the way down may have him after that)
     if (q.off === 'drop') { p.vy = 60; return false; }
-    const jd = (lean || (s.on === 'wall' ? -s.d : p.facing)) as -1 | 1;
+    const jd = ((q.lean ?? lean) || (s.on === 'wall' ? -s.d : p.facing)) as -1 | 1;
     Object.assign(p, { facing: jd, vx: jd * 230, vy: -PHYS.jumpV * 0.82, squashX: 0.8, squashY: 1.25 });
     this.launched = true;
     sound.playJump();
