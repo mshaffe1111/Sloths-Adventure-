@@ -442,12 +442,13 @@ export class NeighboursPiece implements StagePiece {
     this.here = this.next = null;
     for (const h of this.herds) {
       // (over, and up on the bank: they are below him, come to look)
-      if (h.over && h.bye.length && h.overT < 12 && p.x > h.h.plan.x1 - 40 && p.x < h.h.plan.x1 + 420) { host.frame({ x0: Math.max(h.bye[0].x - 64 * h.big, p.x - 600), x1: p.x + 40, y0: p.y - 110, y1: h.h.y + 130 }); return; }
+      if (h.over && h.bye.length && h.overT < 12 && p.x > h.h.plan.x1 - 40 && p.x < h.h.plan.x1 + 420) { host.frame({ x0: Math.max(h.bye[0].x - 64 * h.big, p.x - 600), x1: p.x + 40, y0: p.y - 110, y1: h.h.y + 60, foot: HERD.foot }); return; }
       if (!h.started || h.over) continue;
       const n = h.now();
       this.here = n.here; this.next = n.next;
-      if (n.arch) host.frame({ x0: Math.min(p.x, n.arch.mid) - 190, x1: Math.max(p.x, n.arch.mid) + 150, y0: h.h.y - ARCH_UP - 30, y1: h.h.y + 60 });
-      else if (n.here) host.frame({ x0: Math.min(p.x - 40, n.here.x - n.here.w / 2), x1: n.next ? n.next.x + n.next.w / 2 : n.here.x + n.here.w / 2 + h.h.plan.gap + 90, y0: Math.min(p.y - 120, !n.next && h.h.row.breath !== undefined ? h.h.y - h.h.row.breath - 60 : Infinity), y1: h.h.y + 60 });
+      // (`foot`: upright they run low in the picture; the water under them is empty, and the sky and the far herd have the room)
+      if (n.arch) host.frame({ x0: Math.min(p.x, n.arch.mid) - 190, x1: Math.max(p.x, n.arch.mid) + 150, y0: h.h.y - ARCH_UP - 30, y1: h.h.y + 60, foot: HERD.foot });
+      else if (n.here) host.frame({ x0: Math.min(p.x - 40, n.here.x - n.here.w / 2), x1: n.next ? n.next.x + n.next.w / 2 : n.here.x + n.here.w / 2 + h.h.plan.gap + 90, y0: Math.min(p.y - 120, !n.next && h.h.row.breath !== undefined ? h.h.y - h.h.row.breath - 60 : Infinity), y1: h.h.y + 60, foot: HERD.foot });
       return;
     }
     const on = this.rows.find((q) => q.b.on);

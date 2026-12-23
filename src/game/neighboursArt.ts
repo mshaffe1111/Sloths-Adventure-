@@ -110,8 +110,10 @@ export function drawFar(ctx: CanvasRenderingContext2D, x0: number, x1: number, y
   ctx.globalAlpha = g * there;
   for (let i = 0; i < COMING.far; i++) {
     const at = x0 + 60 + ((i + 0.34 * ((i * 7) % 3)) * (x1 - x0)) / COMING.far + roam, x = mid + (at - mid) * COMING.deep;
-    if (x < a + 42 || x > b - 42) continue;
-    put(ctx, i % 5 === 3 ? 'far-calf' : i % 3 === 1 ? 'far-turtle' : 'far-manatee', x, y - FAR_UP + 4 + 1.2 * Math.sin(t * 1.1 + i * 2), 1, NaN);
+    if (x < a + 58 || x > b - 58) continue;
+    // (one of them goes under for a while, and is back)
+    const dip = i % 4 === 2 ? Math.max(0, Math.sin(t * 0.7 + i)) : 0, y0 = y - FAR_UP + 6;
+    put(ctx, i % 4 === 3 ? 'far-calf' : i % 3 === 1 ? 'far-turtle' : 'far-manatee', x, y0 + 1.2 * Math.sin(t * 1.1 + i * 2) + 44 * dip * dip, 1, y0 + 2);
   }
   // (its two ends melt away; between them one stretched stamp)
   const k = m.w / m.gw, l = a > x0 ? a : x0 + MIST_END, r = b < x1 ? b : x1 - MIST_END, top = y - FAR_UP - 12, h = FAR_UP + 13;

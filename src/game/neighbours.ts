@@ -28,7 +28,7 @@ export const WHO: Record<Who, { w: number; up: number; high?: number; head?: num
   calf: { w: 100, up: 20 },
   turtle: { w: 108, up: 28 },
   heron: { w: 78, up: 24, high: 226 },
-  caiman: { w: 124, up: 22, head: 72 },
+  caiman: { w: 124, up: 30, head: 72 },
 };
 /** a back is this deep to a swimmer (px): he climbs out onto it, or swims under */
 export const BACK_DEEP = 40;
@@ -55,14 +55,15 @@ export const NEAR = 640, GONE = 1200;
 
 /**
  * the herd: the gap between two backs (Normal, Easy), how long each holds him, how fast the line strolls and gets there once he is on its last
- * back; how many are up ahead of him; how long after he has left one it goes under; how far off the ones that go by under an arch come up, how fast
+ * back; how many are up ahead of him; how long after he has left one it goes under; how far off the ones that go by under an arch come up, how fast; upright, where
+ * in the view's height the water under them stands (0..1)
  */
-export const HERD = { gap: 84, easyGap: 66, hold: 4, stroll: 55, brisk: 200, last: 2.2, acc: 260, ahead: 2, left: 0.8, from: 480, pass: 240, arch: 130, gapLeast: 50, gapMost: 104 } as const;
+export const HERD = { gap: 84, easyGap: 66, hold: 4, stroll: 55, brisk: 200, last: 2.2, acc: 260, ahead: 2, left: 0.8, from: 480, pass: 240, arch: 130, gapLeast: 50, gapMost: 104, foot: 0.8 } as const;
 /**
  * he comes this near the bank (px) and they are heard: the water trembles, a beat every `beat` s (the first `thuds` of them shake the view), birds go up,
  * and far behind the line he rides there are more of them, `far` small pale backs, that stroll as it strolls (`deep`: how much of his way they go by)
  */
-export const COMING = { near: 360, gone: 760, beat: 0.8, thuds: 4, birds: 8, fly: 2.6, far: 10, deep: 0.4, roam: 0.7 } as const;
+export const COMING = { near: 360, gone: 760, beat: 0.8, thuds: 4, birds: 8, fly: 2.6, far: 7, deep: 0.4, roam: 0.7 } as const;
 /** one that comes up late is up this long before the one under him goes (s): seen, and jumped for */
 const LATE_SEEN = 1;
 /** the water's top to the root he hangs from (px): a hop off a back puts his hands on it, and whoever goes by under him never touches his feet */
