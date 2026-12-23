@@ -1,0 +1,25 @@
+== 5-1,5-2,5-3,5-4 on 2aefee46341bb50ef3b40d19e34e78059fab1ea7 10:29 AM
+5-1 upright normal 184 stretches of 143 solids, 0 shut and not judged, 406 s
+5-1 upright easy 188 stretches of 146 solids, 1 shut and not judged, 463 s
+5-1 sideways normal 184 stretches of 143 solids, 0 shut and not judged, 550 s
+5-1 sideways easy 188 stretches of 146 solids, 1 shut and not judged, 624 s
+5-2 upright normal 210 stretches of 168 solids, 2 shut and not judged, 442 s
+5-2 upright easy 208 stretches of 160 solids, 3 shut and not judged, 522 s
+LOOK 5-3 upright normal x 30272 to 30512, y 1680, moss_stone solid #172 with 0.53, under its top: protoArt.ts drawGroundChunks 84%
+LOOK 5-3 upright normal x 30992 to 31232, y 1680, moss_stone solid #172 with 0.52, under its top: protoArt.ts drawGroundChunks 100%
+5-3 upright normal 181 stretches of 154 solids, 0 shut and not judged, 246 s
+LOOK 5-2 sideways normal x 13885 to 14137, y 1190, moss_stone solid #99 with 0.36, under its top: protoArt.ts drawGroundChunks 100%
+LOOK 5-2 sideways normal x 14137 to 14389, y 1190, moss_stone solid #99 with 0.59, under its top: protoArt.ts drawGroundChunks 100%
+5-2 sideways normal 210 stretches of 168 solids, 2 shut and not judged, 614 s
+LOOK 5-3 upright easy x 30272 to 30512, y 1680, moss_stone solid #237 with 0.53, under its top: protoArt.ts drawGroundChunks 84%
+LOOK 5-3 upright easy x 30992 to 31232, y 1680, moss_stone solid #237 with 0.54, under its top: protoArt.ts drawGroundChunks 100%
+5-3 upright easy 249 stretches of 216 solids, 0 shut and not judged, 285 s
+5-3 sideways normal 181 stretches of 154 solids, 0 shut and not judged, 222 s
+5-2 sideways easy 208 stretches of 160 solids, 3 shut and not judged, 774 s
+5-3 sideways easy 249 stretches of 216 solids, 0 shut and not judged, 315 s
+5-4 upright normal 115 stretches of 97 solids, 0 shut and not judged, 358 s
+5-4 sideways normal 115 stretches of 97 solids, 0 shut and not judged, 354 s
+5-4 upright easy 143 stretches of 114 solids, 0 shut and not judged, 448 s
+5-4 sideways easy 143 stretches of 114 solids, 0 shut and not judged, 435 s
+PASS
+exit 0
