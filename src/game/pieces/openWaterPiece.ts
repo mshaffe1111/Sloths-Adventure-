@@ -257,6 +257,12 @@ export class OpenWaterPiece implements StagePiece {
    *  them and the gap he has to read next (a card lay over both as he was put back, 6-61, ENG-W6A) */
   guideWants(out: Array<{ x0: number; y0: number; x1: number; y1: number }>) {
     if (this.want) out.push(this.want);
+    // (and off the gray as it comes: its front is what he has to see)
+    this.rows.forEach((r, i) => {
+      const x = this.front(i);
+      if (x === undefined || x < r.x0 || x > r.x1 || Math.abs(this.px - x) > FRONT_SEEN || Math.abs(this.py - r.y) > 400) return;
+      out.push({ x0: x - 190, x1: x + 190, y0: r.y - 60, y1: r.y + 200 });
+    });
     if (!this.dry) return;
     let by = false;
     for (const g of this.gaps) {
@@ -372,6 +378,7 @@ export class OpenWaterPiece implements StagePiece {
       this.ring(p.x, wade ? wade.surfaceY : p.swim!.surfaceY, t, wade ? 0.5 : 0.9);
       this.rippleT = wade ? 0.3 : 1.5;
     }
+    this.stepAnkles(dt, host);
     this.bubbleT -= dt;
     if (open && p.swim!.under > 0.4 && this.bubbleT <= 0) {
       this.drop(p.x + p.facing * 58, p.y - 44, p.facing * 10, -95, t, 0.6 + 0.4 * ((this.dropN * 7) % 5) / 4, true, p.swim!.surfaceY);
@@ -383,6 +390,20 @@ export class OpenWaterPiece implements StagePiece {
     this.stepShake(dt, host, !!w);
     this.stepFish(dt, host);
   }
+
+  /** GRAY AT HIS ANKLES: on a shelf so near its top that it cannot have him (GRAY_UNDER), it still says no: bubbles come up at his feet, a ring goes out, and now
+   *  and then it has him by the ankle for a moment. It costs nothing, and nobody learns from it that gray is a puddle (DIRECT-63 read it so on 6-1) */
+  private stepAnkles(dt: number, host: PieceHost) {
+    const p = host.player, r = p.grounded && !p.swim ? this.rows.find((q, i) => p.x > q.x0 && p.x < q.x1 && p.y > q.y + 4 && p.y <= q.y + GRAY_UNDER && graySwum(q, p.x, this.front(i)) && !this.litIn(i, p.x)) : undefined;
+    if (!r) { this.ankleT = 0; return; }
+    const was = this.ankleT, beat = (s: number) => Math.floor(was / s) !== Math.floor(this.ankleT / s);
+    if (was === 0) { this.ring(p.x, r.y, host.t, 0.7); sound.playSplash(2); }
+    this.ankleT += dt;
+    if (beat(ANKLES.bubble)) { const k = (this.dropN * 7) % 5; this.drop(p.x + (k - 2) * 13, p.y - 3, (k - 2) * 5, -52, host.t, 0.85 + 0.14 * k, true, r.y); }
+    if (beat(ANKLES.tug)) this.ring(p.x, r.y, host.t, 0.8);
+    if (this.ankleT % ANKLES.tug < ANKLES.held && this.ankleT > ANKLES.tug) p.vx *= Math.max(0, 1 - dt * 20);
+  }
+  private ankleT = 0;
 
   /** once, on dry ground after a swim: he stands still a moment and shakes himself dry */
   private stepShake(dt: number, host: PieceHost, inWater: boolean) {
@@ -677,6 +698,10 @@ export class OpenWaterPiece implements StagePiece {
 
 /** half the width of a light's water that Dot's card keeps off (px): its middle, so a card still finds room beside it on an upright phone */
 const LIGHT_CLEAR = 110;
+/** how near a coming front is to be kept clear for him (px) */
+const FRONT_SEEN = 900;
+/** gray at his ankles: a bubble every so often, a tug every so often and for how long (s) */
+const ANKLES = { bubble: 0.17, tug: 1.1, held: 0.2 } as const;
 /** how far in under a bank's face that leans back the bed's sand runs (px), thinning out to nothing */
 const UNDER_FACE = 84;
 /** a shelf's sand against the bank it grows from runs in this far (px): a tongue, no more (ENG-W6HERD). A shelf's own side over a deeper bed always leans back as
