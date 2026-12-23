@@ -7,6 +7,11 @@ import { DOT_STAGE_ID, MEECA_STAGE_ID } from './extraStages.ts';
 import { lessKnown } from './knownFindsHarness.ts';
 import { generateStage, listedRoll } from './stageGenerator.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
+import { layDirect, type DirectLayout } from './direct/lay.ts';
+import { RINGS_TOY, ringsToyLayout } from './direct/ringsHarness.ts';
+import { SWIM_TOYS } from './direct/swimHarness.ts';
+import { LOW_TOY, lowToyLayout } from './direct/tideHarness.ts';
+import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { W5_ROWS, w5Faults } from './w5OwnRowsHarness.ts';
 import { DARK_PROP } from './gen2/dark.ts';
 import { isGen2Stage } from './gen2/game.ts';
@@ -92,7 +97,14 @@ const DIRECT_ZONE_ROWS: Readonly<Record<string, string>> = { gusts: 'wind', spor
  *  as 4-7 lays it). The row, and the world's kind it stands for. A level declares these kinds too; the pieces it laid are counted from
  *  the BUILT stage (the stage's own list of the same name, as generateStage returns it), never from the data. Not zones: the lay.ts
  *  test above holds DIRECT_ZONE_ROWS alone */
-const DIRECT_PIECE_ROWS: Readonly<Record<string, string>> = { sprays: 'wind' };
+const DIRECT_PIECE_ROWS: Readonly<Record<string, string>> = { sprays: 'wind', tides: 'tide' };
+/** World 6's own things on a hand-made level (the lead's ruling, 12-23, on Matt's "I'll let you decide things like this"): the tide, or the open gray water. What a
+ *  beat's rows declare of them; and the same as BUILT, each water over its whole width, from a leap over its top down to its bed */
+const waterKinds = (b: { water?: ReadonlyArray<{ kind: string }>; tides?: readonly unknown[] }): string[] => [...(b.tides?.length ? ['tide'] : []), ...(b.water?.some((w) => w.kind === 'gray') ? ['gray'] : [])];
+const waterLaid = (s: ReturnType<typeof generateStage>) => (s.openWater ?? []).flatMap((w, i) => {
+  const kind = s.tides?.some((t) => t.water === i) ? 'tide' : w.kind === 'gray' ? 'gray' : '';
+  return kind ? [{ kind, x0: w.x0, x1: w.x1, top: w.y - 260, bottom: w.bed }] : [];
+});
 /** the pieces of `kind` (DIRECT_PIECE_ROWS) in the BUILT stage, by its list of the row's name */
 const builtPieces = (s: object, kind?: string): number =>
   Object.entries(DIRECT_PIECE_ROWS).reduce((n, [row, k]) => n + (kind === undefined || k === kind ? ((s as Record<string, unknown[] | undefined>)[row]?.length ?? 0) : 0), 0);
@@ -111,7 +123,7 @@ function handLaid(s: ReturnType<typeof generateStage>): Array<{ kind: string; x0
   const zones = (s.zones ?? []).filter((z) => on(z)).map((z) => ({ kind: z.kind, x0: z.x0, x1: z.x1 }));
   const pieces = Object.entries(DIRECT_PIECE_ROWS).flatMap(([row, kind]) =>
     ((s as unknown as Record<string, Span[] | undefined>)[row] ?? []).filter(on).map((q) => ({ kind, x0: q.x0, x1: q.x1 })));
-  return [...zones, ...pieces];
+  return [...zones, ...pieces, ...waterLaid(s).filter(on).map((q) => ({ kind: q.kind, x0: q.x0, x1: q.x1 }))];
 }
 
 test("the direct levels' zone rows are every zone lay.ts lays, by row", () => {
@@ -138,7 +150,7 @@ const WORLD_KIND: Record<number, string> = { 3: 'spore', 4: 'wind', 5: 'web', 6:
  *  "a spray is World 4's warm air"). A kind not in its world's set does not count (a World 4 level laying only the dark lays none of its
  *  world's thing). World 5's own rows are asked one by one (w5OwnRowsHarness.ts). Worlds 6-10 have
  *  no hand-made level asked here yet: their old generator's kind (WORLD_KIND) until one is ruled */
-const HAND_KINDS: Readonly<Record<number, readonly string[]>> = { 3: ['dark', 'spore'], 4: ['wind'], 6: ['tide'], 7: ['crumble'], 8: ['dark'], 9: ['geyser'], 10: ['bolt'] };
+const HAND_KINDS: Readonly<Record<number, readonly string[]>> = { 3: ['dark', 'spore'], 4: ['wind'], 6: ['tide', 'gray'], 7: ['crumble'], 8: ['dark'], 9: ['geyser'], 10: ['bolt'] };
 
 test('every ordinary World 3 to 10 stage has its zones, and Worlds 1 and 2 have none', () => {
   const ownKind: string[] = [];
@@ -193,6 +205,7 @@ test('every ordinary World 3 to 10 stage has its zones, and Worlds 1 and 2 have 
         const got = handLaid(d === 'normal' ? s : generateStage(l, 'easy')).filter((q) => kinds.includes(q.kind));
         assert.ok(got.length >= 1, `${l.id} (${d}): hand-made, lays none of World ${l.worldIndex}'s kinds (${kinds.join(', ')}) built and reachable`);
       }
+      if (!row) for (const lay of DIRECT_LEVELS[l.id].layouts) for (const b of lay.normal.beats) for (const k of waterKinds(b)) declared.add(k);
       assert.ok(declared.size > 0, `${l.id}: its ${row ? 'kit' : 'layout'} declares no zone`);
       if (row) assert.ok((s.zones?.length ?? 0) >= zoneRecipes(l.worldIndex, l.miniIndex).length, `${l.id} is missing its zones`);
       const other = (s.zones ?? []).filter((z) => !declared.has(z.kind)).map((z) => z.kind);
@@ -378,4 +391,18 @@ test('a sleeping glowworm is a faint small glint in the dark; waking opens its w
   }
   // the first frame awake is already much more than the glint: the reveal reads at once
   assert.ok(glowHoleR(r, 0.02) >= 4 * GLOW_ASLEEP_R);
+});
+
+test('a hand-made World 6 level holds the tide or the open gray water, built and in reach; one with neither, or with gray nobody reaches, is red', () => {
+  const kinds = HAND_KINDS[6], cfg = threadFixtureLevel(RINGS_TOY), own = (L: DirectLayout) => handLaid(layDirect(cfg, L, 'normal')).filter((q) => kinds.includes(q.kind)).map((q) => q.kind);
+  const L = ringsToyLayout('normal');
+  assert.ok(own(L).includes('gray') && L.beats.some((b) => waterKinds(b).includes('gray')), 'gray to cross: it counts');
+  // (a level whose only water is clear: ENG-SWIM's first toy)
+  const [id, lay] = SWIM_TOYS[0], clear = lay('normal'), built = layDirect(threadFixtureLevel(id), clear, 'normal');
+  assert.ok(built.openWater!.length > 0, 'water there is');
+  assert.deepEqual([handLaid(built).filter((q) => kinds.includes(q.kind)), clear.beats.flatMap(waterKinds)], [[], []], 'neither: red');
+  const far = layDirect(cfg, L, 'normal');
+  assert.deepEqual(handLaid({ ...far, openWater: far.openWater!.map((w) => ({ ...w, y: w.y + 4000, bed: w.bed + 4000 })) }).filter((q) => kinds.includes(q.kind)), [], 'gray far under everything he reaches does not count');
+  // (a tide's water is the tide, never plain clear water)
+  assert.deepEqual(waterLaid(layDirect(threadFixtureLevel(LOW_TOY), lowToyLayout('normal'), 'normal')).map((q) => q.kind), ['tide']);
 });

@@ -77,9 +77,3 @@ FOUND, NOT MINE: World 6's thin plank looks sawn along its underside. It is the 
 - The bots' let-go from a liana: a press that did not take him off was never made again, and the thumb left on Jump climbed him to the liana's top for 20 s (6-8, adult and kid). Now it is
   made again after 0.4 s. On 6-8 itself (899f54320, TIDE_SKILL off): 32 of 32 to the door, nobody lifted on: 26 Normal, 6 Easy. No test of its own: my small copy of the row never showed it.
 - A tall stump under another marked root is broken off as high as it was laid: grown into that root it stood where he hangs.
-
-## THE WHOLE ROUND ON d0fd23c00 (12-23)
-- Lock 102 of 102 stages unchanged, 0 moved. Drawcheck alone, the same six, both shapes: 12 of 12, PASS. Every toy's bots 1800 of 1836; the 36 are on 6-74 (23), 6-73 (11), 6-72 (1), 6-63 (1),
-  line for line the same on World 6's base b91195a24 without this work. Logs: *-d0fd23c0*.txt.
-- World 6's thin floors: stills/world6-thin-floor-candidates.jpg, three looks in the real 6-1 and on toy 6-66, drawn by the game (a trial, not in any commit). 6-1 lays the squashed stump about
-  20 times; 6-3 has a painted hung board of its own. My pick: the deck planks.

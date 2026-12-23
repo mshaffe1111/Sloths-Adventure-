@@ -44,3 +44,8 @@ The water's lights are ENG-W6A's (`reference/qa-reports/ENG-W6A/LEVEL-BUILDER.md
 ## Bots
 `npx tsx tools/inspect/firefliesBots.ts --toy 6-79 --seeds 1-12` (touch is the default). `--nostill` turns the skill off: they must fail. `--stops` counts which lanterns they light by accident.
 `npx tsx tools/inspect/firefliesHand.ts` is the hand for stopping, dropping, diving and the pod boat; it reads the toys only.
+
+## A find in the water
+
+`finds: [{ id: 'w6_pocket', x, floor, plain: true }]`: it lies in plain sight as the thing it is, a soft light round it, `floor` its foot, and a swimmer takes it at a touch. Without `plain` it hides under a fern
+and wants a crouch, which nobody can do in the water. Only a find with a picture of its own may lie so (plainFindArt.ts PLAIN_FINDS: today Dot's feather); another throws and says so.

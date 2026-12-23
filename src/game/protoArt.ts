@@ -5,6 +5,7 @@
  * The log, the rock, the golden seed, the leaf curtain, the branches (whole, creaking, snapped), the perch, the earth banks, the moss
  * floor and the root wall. Every draw returns false until the atlas has loaded, and the caller then draws the old shapes.
  */
+import { w6Deck } from './w6Deck.ts';
 import { drawLeafPiece } from './leafSprites.ts';
 import { drawW5, drawW5Trunk } from './w5Art.ts';
 import { drawHungSilk } from './hungSilk.ts';
@@ -1027,6 +1028,15 @@ export function drawBranchArt(ctx: CanvasRenderingContext2D, p: Platform, state:
   if (!protoArtReady()) return false;
   // (a world whose shelves are cut from its own ground sheet: the lip and bank end over the banks' soil, one baked sprite, lipShelf.ts)
   if (state === 'whole' && drawLipShelf(ctx, kitWorld, p)) return true;
+  // (World 6's thin floors are old deck planks, w6Deck.ts: whole or cracked in one picture, cut where a neighbour's begins)
+  if (kitWorld === 6 && state !== 'snapped') {
+    const d = w6Deck(p, state);
+    if (d) {
+      const x0 = Math.max(d.x, p.drawX0 ?? -Infinity), x1 = Math.min(d.x + d.w, p.drawX1 ?? Infinity), k = d.cv.width / d.w;
+      if (x1 > x0) ctx.drawImage(d.cv, (x0 - d.x) * k, 0, (x1 - x0) * k, d.cv.height, x0, d.y, x1 - x0, d.h);
+      return true;
+    }
+  }
   // (a bough that will break, in a world that borrows World 1's log: the dry one, cracked before he stands on it, and its halves)
   const dry = state !== 'whole' && showsBreak(p) && !KIT_FRAMES[kitWorld]?.branchCreak;
   const f = frameOf('branch').f;
@@ -1038,6 +1048,8 @@ export function drawBranchArt(ctx: CanvasRenderingContext2D, p: Platform, state:
   const y = p.y + 2 - (own ? measureFrame(own, 'dry')?.top ?? 0.29 : solidTop(name, 0.29)) * h;
   if (state === 'snapped') {
     const half1 = (n: 'snapL' | 'snapR', w: number, ht: number) => {
+      const deck = kitWorld === 6 ? w6Deck(p, n === 'snapL' ? 'left' : 'right') : null;
+      if (deck) { ctx.drawImage(deck.cv, n === 'snapL' ? 0 : deck.cv.width / 2 - 12, 0, deck.cv.width / 2 + 12, deck.cv.height, -deck.w / 4 - (n === 'snapL' ? 0 : 8), 0, deck.w / 2 + 8, deck.h); return; }
       const d = dry ? dryBough(n) : null;
       if (d) ctx.drawImage(d.img, d.f.x, d.f.y, d.f.w, d.f.h, -w * 0.5, 0, w, ht * 1.3);
       else blit(ctx, n, -w * 0.5, 0, w, ht * 1.3);
@@ -2161,14 +2173,8 @@ function easedLine(tops: readonly Platform[]): (x: number) => number {
   return at;
 }
 
-/**
- * The ground: the pits' shade and every bank of earth (its soil cut to its outline, its lip and its ends) that `view` takes in.
- * Nothing in it moves, so the frame draws it from groundChunks; this paints it.
- */
-function drawGround(ctx: CanvasRenderingContext2D, platforms: Platform[], banks: Platform[], view: { x0: number; x1: number; y0?: number; y1?: number }) {
-  const vis = (p: Platform) => p.x + p.width > view.x0 - 80 && p.x < view.x1 + 80;
-  // (a leg the lay stacks under another: the upper leg's earth ends at a ceiling over it, groundStack.ts. None where no leg is stacked)
-  const cs = groundCeilings(platforms, banks);
+/** the openings of a stage's ground that are shaded as pits (`vis`: only the pieces it says) */
+export function pitsOf(banks: readonly Platform[], cs: ReturnType<typeof groundCeilings>, vis: (p: Platform) => boolean = () => true): Map<string, { x0: number; x1: number; top: number; pieces: Platform[] }> {
   // the pits: a piece with a bank 60 or more higher on either side, close by. Their inside is shaded (pitShade) once the pieces in them
   // are drawn and before the banks either side, so a gap reads as a gap and not as more of the same lit soil
   const tall = banks.filter((q) => q.height >= 90 && !q.soil);
@@ -2182,8 +2188,8 @@ function drawGround(ctx: CanvasRenderingContext2D, platforms: Platform[], banks:
     // (a piece of a stacked lower leg is no pit's floor between two banks of the leg over it)
     const near = cs.length && underCeiling(p, cs) ? tall.filter((q) => !ceilingsOver(q, cs).length) : tall;
     // (nor a floor a wall of earth hangs in the air over: 5-9's rooms stand over one another, and a floor 600 px up shaded a straight-sided box of the
-    //  sky under it, 12-22. World 5 alone for now: the others' towers are unread)
-    const walls = kitWorld === 5 ? near.filter((q) => q.y + q.height >= p.y - 40) : near;
+    //  sky under it, 12-22; 6-4's pillar over the sea's bed did it too, 12-23. World 5 and the stages in an hour of their own: the others' towers are unread)
+    const walls = kitWorld === 5 || skyHour() ? near.filter((q) => q.y + q.height >= p.y - 40) : near;
     const L = walls.filter((q) => q.y <= p.y - 60 && q.x + q.width <= p.x + p.width + 2 && q.x + q.width >= p.x - 300).sort((a, b) => b.x + b.width - (a.x + a.width))[0];
     const R = walls.filter((q) => q.y <= p.y - 60 && q.x >= p.x - 2 && q.x <= p.x + p.width + 300).sort((a, b) => a.x - b.x)[0];
     if (!L || !R) continue;
@@ -2196,7 +2202,18 @@ function drawGround(ctx: CanvasRenderingContext2D, platforms: Platform[], banks:
   }
   // (a low pier standing in an open drop is no pit's floor: the shade, laid from lip to lip down to the pier's top, hung over the open air
   // beside it as a grey band with a dead level foot, 5-4 x 6900; the drop's own mist is its depth, w5GapMist.ts)
-  if (GAPS_MENDED.has(kitWorld)) for (const [k, o] of pits) if (openBeside(o) || o.pieces.some((q) => q.lit)) pits.delete(k);
+  if (GAPS_MENDED.has(kitWorld) || skyHour()) for (const [k, o] of pits) if (openBeside(o) || o.pieces.some((q) => q.lit)) pits.delete(k);
+  return pits;
+}
+/**
+ * The ground: the pits' shade and every bank of earth (its soil cut to its outline, its lip and its ends) that `view` takes in.
+ * Nothing in it moves, so the frame draws it from groundChunks; this paints it.
+ */
+function drawGround(ctx: CanvasRenderingContext2D, platforms: Platform[], banks: Platform[], view: { x0: number; x1: number; y0?: number; y1?: number }) {
+  const vis = (p: Platform) => p.x + p.width > view.x0 - 80 && p.x < view.x1 + 80;
+  // (a leg the lay stacks under another: the upper leg's earth ends at a ceiling over it, groundStack.ts. None where no leg is stacked)
+  const cs = groundCeilings(platforms, banks);
+  const pits = pitsOf(banks, cs, vis);
   const shaded = new Set<string>();
   const shadeUpTo = (y: number) => {
     // (a pit the stage's drawn water fills is water, not a dark hollow: its shade stood over the creek as a see-through box with straight
