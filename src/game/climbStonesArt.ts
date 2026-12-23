@@ -82,7 +82,7 @@ function brows(ctx: G, x: number, y: number): void {
 export function drawStone(ctx: G, l: Stone, r: StoneRun, mark: number, him: { x: number; y: number }): void {
   const k = outNow(r), p = l.places[r.at], pic = l.home ? stonePic('home', 0) : stonePic('ledge', Math.min(2, mark)), look = stoneFace(l, r);
   if (!pic || k <= 0.02) return;
-  const w = (l.w ?? STONE.w) * (0.72 + 0.28 * k), y = p.y + look.shiver * 1.6 * Math.sin(r.t * 70);
+  const w = (l.w ?? STONE.w) * (0.72 + 0.28 * k), y = p.y + look.shiver * 1.6 * Math.sin((r.t + r.stir) * 70);
   // (THE PAINT, when it is in: the stone asleep or awake, and the engine's own teeth under it, by which he knows it again)
   if (painted('ledges') && mark < 3 && !l.home) {
     const n = `ledge${mark + 1}${look.open > 0 ? 'awake' : ''}`, kx = w / STONE.w, ky = 0.25 + 0.75 * k;

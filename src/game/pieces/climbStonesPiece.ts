@@ -7,7 +7,7 @@ import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece
 import type { Platform } from '../types.ts';
 import { sound } from '../audio.ts';
 import { breathNow } from '../faceStone.ts';
-import { STONE, ledgeAt, newStoneRun, nextShown, outNow, stepStone, type ClimbLaid, type StoneEvent, type StoneRun } from '../climbStones.ts';
+import { STONE, ledgeAt, newStoneRun, nextShown, outNow, stepStone, stirStone, type ClimbLaid, type StoneEvent, type StoneRun } from '../climbStones.ts';
 import { drawNextEyes, drawStone, warmStones } from '../climbStonesArt.ts';
 
 /** the bar at the top of the screen covers this much of the view (css px, upright and sideways: cameraFollow.ts's band) */
@@ -23,6 +23,8 @@ export class ClimbStonesPiece implements StagePiece {
   readonly log: Array<{ t: number; row: number; stone: number; what: Exclude<StoneEvent, null>; at: number }> = [];
   /** how long a stone has waited for its next place to come into his view (s), for the tests and the toy */
   waited = 0;
+  /** each shaft's forks, by the right one (its stone, its place): how often he has trodden wrong there since he last trod right. A lost heart does not wipe it */
+  readonly forks: Array<Array<{ stone: number; place: number; tries: number }>>;
   private plats: Platform[][] = [];
   private readonly his = { x: 0, y: 0 };
   /** each shaft's highest and lowest place, and the furthest over his head a stone of it ever goes from under him (px) */
@@ -36,6 +38,7 @@ export class ClimbStonesPiece implements StagePiece {
   constructor(readonly rows: readonly ClimbLaid[], private readonly noses: ReadonlySet<number> = new Set()) {
     this.runs = rows.map((c) => c.stones.map(newStoneRun));
     this.shaft = rows.map((c) => { const ys = c.stones.flatMap((s) => s.places.map((p) => p.y)); return { top: Math.min(...ys), foot: Math.max(...ys), rise: Math.max(...c.stones.flatMap((s) => s.places.map((p, i) => (i ? s.places[i - 1].y - p.y : 0)))) }; });
+    this.forks = rows.map((c) => { const f: Array<{ stone: number; place: number; tries: number }> = []; for (const s of c.stones) if (s.rival && !f.some((q) => q.stone === s.rival!.stone && q.place === s.rival!.place)) f.push({ ...s.rival, tries: 0 }); return f; });
     warmStones(Math.max(...rows.map((c) => c.stones.length)), rows.some((c) => c.stones.some((s) => s.home)));
   }
   private find(host: PieceHost) {
@@ -67,7 +70,13 @@ export class ClimbStonesPiece implements StagePiece {
         if (r.phase === 'breath' && r.trod && r.t === 0 && !seen) this.waited += dt;
         const ev = stepStone(s, r, dt, { y: this.feet, on: mine === i, ground: p.grounded && !home && mine < 0, other: mine >= 0 && mine !== i && !home, seen, breath: breathNow(host.easy), storey });
         this.place(k, i);
+        const right = s.home ? undefined : this.forks[k].find((f) => f.stone === i && f.place === r.at);
+        if (right) {
+          if (mine === i) right.tries = 0;
+          stirStone(r, dt, right.tries >= STONE.tries[host.easy ? 0 : 1] && p.grounded && !home && s.places[r.at].y < p.y - STONE.over && this.sees(s.places[r.at], host));
+        }
         if (!ev) return;
+        if (ev === 'heard' && s.rival) this.forks[k].find((f) => f.stone === s.rival!.stone && f.place === s.rival!.place)!.tries++;
         this.log.push({ t: host.t, row: k, stone: i, what: ev, at: r.at });
         if (ev === 'heard') { sound.playStoneHears(); if (s.home) sound.playWhoosh(); } else if (ev === 'in') sound.playPuzzle('lift'); else sound.playRock();
       });
