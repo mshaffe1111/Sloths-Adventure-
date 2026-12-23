@@ -83,7 +83,7 @@ export const X = {
   steady: 2150, basinPot: 3850, breath: 4840, real: 5840, third: 10170, one: 16563, two: 17243,
   nook: [4530, 4700], keepsake: 4610,
   lianas: [11485, 13223],
-  flags: { high: 2840, lip: 6190, perch: 7040, bank: 11110, foot: 15810, between: 16893 },
+  flags: { high: 2840, lip: 6190, perch: 7040, bank: 11110, foot: 15865, between: 16893 },
   lookLip: 15423, lip: 16323,
 } as const;
 
