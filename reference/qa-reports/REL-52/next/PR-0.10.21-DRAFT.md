@@ -90,7 +90,7 @@ difficulty meter's by ten beats whose pieces are gone), and a report.
 |---|---|---|---|
 | the whole test suite and every gate, CI 51411429661 | `d9f4d8650` | CI | [FILL] |
 | the dry run, 1,108 test files in four shares | `b3ffceed2` | REL-52, ENG-W5JOIN, ENG-W5T, REL-51 | four red files: artUse 1 (open), w5ReachPieces 5, labelSafe 3, roomLines 3 and 3b (three tests that stood at an older place of the levels, each put right by its lane) |
-| the full run, 1,108 test files in five shares | `852382d71` | REL-52, ENG-W5JOIN, ENG-W5T, REL-51, DIRECT-56 | shares 2, 3 and 4: 830 of 831 files green, artUse 1 the red; share 1 [FILL]; share 5, w3Tower alone [FILL] |
+| the full run, 1,108 test files in five shares | `852382d71` | REL-52, ENG-W5JOIN, ENG-W5T, REL-51, DIRECT-56 | shares 1 to 4: 1,106 of 1,107 files green, artUse case 1 the red; share 5, w3Tower alone [FILL] |
 | the layout lock against live 0.10.20, 3,264 builds each side | `852382d71` | ENG-W5JOIN | no errors; 91 of 102 stages the same, the other 11 named above |
 | test players, 40 seeds, both settings: 5-6 | `c3bd6846c` | DIRECT-56 | 360 of 360 alone (REPORTED) |
 | the same: 5-7 | `6c4083996` | DIRECT-57 | all home, nobody put past; tries lost on average, Normal: kid 0.1, child 0.2, adult 0 (REPORTED). Two of its bars are red: a stand of over 15 s at a trolley the test players wait for on purpose, and one run of 6.4 s with nothing to do on Easy |
@@ -104,17 +104,17 @@ difficulty meter's by ten beats whose pieces are gone), and a report.
 | paintcheck, 6,514 builds | `852382d71` | ENG-W5JOIN | 0 breaches; it failed only on 173 known entries that are cured, taken off the list in `d9f4d8650` (REPORTED) |
 | test players, 12 seeds, both settings, all five | `852382d71` | ENG-W5JOIN | 5-5, 5-7, 5-8 108 of 108; 5-6 107 (a child on Normal, x 1,672; by touch nobody needs a lift there); 5-9 107 (room 14, x 9,883: the test player misses a way that is on the screen, ruled by the lead) (REPORTED) |
 | the light of all nine levels, drawn against asked for | `750a77914` | ENG-W5JOIN | the same, all nine upright, 5-5, 5-6, 5-7 and 5-9 sideways (REPORTED) |
-| the store build | [FILL] | | [FILL] |
+| the store build | `d9f4d8650` | REL-52 | "Store build check passed: dist has no tracking, ads, collector, service worker or outside addresses." (CHECKED) |
 
 ## Play Store §6
 | # | Item | Proof |
 |---|---|---|
-| 1 | Nothing tappable or readable under the insets | [FILL clipcheck]. Six files of `src/components` changed (Dot's cards, the story player, the satchel and its medals, the veil, the stage's clue) |
-| 2 | Back does something sensible on a new screen | no new screen [FILL: read on the head] |
-| 3, 4 | Nothing sent off the phone, nothing loaded from the web | [FILL the store build's check]. In the diff to live: no new address and no wake line; one new fetch, `stripAside.ts`, of the game's own backdrop strips [FILL: read on the head] |
+| 1 | Nothing tappable or readable under the insets | clipcheck PASS (83 known), every menu and pop-up, both shapes. Six files of `src/components` changed (Dot's cards, the story player, the satchel and its medals, the veil, the stage's clue) |
+| 2 | Back does something sensible on a new screen | no new screen: the six files change what stands on screens that were there |
+| 3, 4 | Nothing sent off the phone, nothing loaded from the web | the store build's check, above. In the diff to live: no new address and no wake line; one new fetch, `stripAside.ts`, of the game's own backdrop strips |
 | 5 | Sound stops in the background | `src/audio` untouched |
-| 6 | Leaving, coming back and rotating keep the place | [FILL] |
-| 7 | No dead ends | the lead's plays, above; [FILL: on the head that ships, or say which hash] |
-| 8 | Saves survive | [FILL]: World 5's cake record keeps its stages now, and orchid flowers have a counter of their own; a 0.10.19 save is a test's fixture |
+| 6 | Leaving, coming back and rotating keep the place | on the page, `d9f4d8650`, 5-5 to 5-9, each at a flag with three petals taken: turned sideways, turned back, sent to the background, brought back. Same place, flag, lives, score and petals each time; it pauses when it is left; no page error (CHECKED, REL-52) |
+| 7 | No dead ends | the lead's plays, above; over those hashes no level of the five has changed but by 5-7's far limbs and one petal in 5-9 [FILL: or the lead's plays on the head] |
+| 8 | Saves survive | a finished save with every find, medal and memory of live 0.10.20, opened on the store build of `d9f4d8650`: nothing gone, nothing changed; World 5 reads 10 of 11 cleared with its 30 stars; every medal shown is still won (CHECKED, REL-52). The one new count, flowers from the shy orchids, starts at nothing beside the old one. A run cut off at a flag of an old 5-5 to 5-9 starts the new stage at its beginning (read in the code, `startAtFlag`) |
 
 The APK's build inputs (`android/`, `capacitor.config.ts`, `public/`, `scripts/`) are untouched; only package.json's version number moves.

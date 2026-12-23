@@ -1,0 +1,2 @@
+Store build check passed: dist has no tracking, ads, collector, service worker or outside addresses.
+EXIT 0

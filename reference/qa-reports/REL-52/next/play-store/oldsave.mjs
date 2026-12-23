@@ -1,0 +1,19 @@
+// oldsave.mjs <port> <ids of live>: a finished save of live 0.10.20 opened on the built page: the map's World 5, the trophies, and what the page writes into it
+import { createRequire } from 'node:module'; import fs from 'node:fs';
+const { chromium } = createRequire('/home/user/Sloths-Adventure-/tools/perf/')('playwright'); const [port, idf] = process.argv.slice(2); const t = fs.readFileSync(idf, 'utf8'), IDS = JSON.parse(t.slice(t.indexOf('{')));
+const b = await chromium.launch(), ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, hasTouch: true, isMobile: true, serviceWorkers: 'block' }), p = await ctx.newPage(), errs = []; p.on('pageerror', (e) => errs.push(e.message.slice(0, 200)));
+const url = `http://127.0.0.1:${port}/`; await p.goto(url); await p.waitForTimeout(1500);
+await p.evaluate((IDS) => { const L = localStorage; L.clear(); L.setItem('sloth_howto_seen', '1'); L.setItem('sloth_coach_done', '1'); let n = 0;
+  for (let w = 1; w <= 10; w++) { for (let m = 1; m <= 10; m++) { n++; L.setItem(`sloth_lvl_${w}-${m}`, JSON.stringify({ completed: true, stars: 1 + ((w * 7 + m * 3) % 3), highScore: 3000 + n * 50, bestTime: 120 + ((n * 37) % 200) })); if (w === 5) L.setItem(`sloth_layout_${w}-${m}`, '3'); } L.setItem(`sloth_story_w${w}`, '1'); }
+  L.setItem('sloth_finds', JSON.stringify({ v: 1, found: IDS.finds })); L.setItem('sloth_memories', JSON.stringify({ v: 1, seen: IDS.memories })); L.setItem('sloth_w5_cakes', JSON.stringify({ v: 1, eaten: 2, stages: ['5-2', '5-7'] }));
+  L.setItem('sloth_badges', JSON.stringify({ v: 1, earned: Object.fromEntries(IDS.badges.map((q, i) => [q, 1766400000000 + i * 60000])), kills: Object.fromEntries(IDS.creatures.map((s, i) => [s, 3 + i])), seen: IDS.creatures, counters: { orchidPetals: 520, cakesAvoided: 130, silkShed: 400 }, quiet: [] })); }, IDS);
+const dump = () => p.evaluate(() => Object.fromEntries(Object.keys(localStorage).sort().map((k) => [k, localStorage.getItem(k)]))); const before = await dump();
+await p.goto(url); await p.waitForSelector('.ttl-leaf', { timeout: 40000 }); await p.waitForTimeout(1500);
+await p.locator('.ttl-leaf-satchel').click(); await p.waitForSelector('.sh-tab'); const tabs = {};
+for (const q of ['Trophies', 'Finds']) { await p.locator(`.sh-tab:has-text("${q}")`).click(); await p.waitForTimeout(900); tabs[q] = await p.evaluate(() => ({ gotMedals: document.querySelectorAll('.st-medal.got').length, medals: document.querySelectorAll('.st-medal').length, openFinds: document.querySelectorAll('.tr-find.open').length, finds: document.querySelectorAll('.tr-find').length })); await p.screenshot({ path: `/tmp/claude-0/s/814435744300/scratchpad/turn/save-${q}.png` }); }
+await p.goto(url); await p.waitForSelector('.ttl-leaf'); await p.waitForTimeout(1200); await p.locator('.ttl-leaf').first().click(); await p.waitForSelector('.wm-head', { timeout: 20000 }); await p.waitForTimeout(1200);
+const w = async () => (await p.locator('.wm-prog-w').first().innerText()).trim();
+for (let i = 0; i < 12 && !/World 5\b/.test(await w()); i++) { const n = +(/World (\d+)/.exec(await w())?.[1] ?? 1); await p.locator(`.wm-arrow[aria-label="${n > 5 ? 'Previous' : 'Next'} world"]`).click(); await p.waitForTimeout(900); }
+await p.screenshot({ path: '/tmp/claude-0/s/814435744300/scratchpad/turn/save-map.png' }); console.log('map:', await w(), '|', (await p.locator('.wm-head').innerText()).replace(/\n/g, ' '));
+const after = await dump(); const gone = Object.keys(before).filter((k) => !(k in after)), changed = Object.keys(before).filter((k) => k in after && after[k] !== before[k]), added = Object.keys(after).filter((k) => !(k in before));
+console.log('satchel:', JSON.stringify(tabs)); console.log('keys', Object.keys(before).length, 'gone', gone, 'changed', changed.map((k) => `${k}: ${before[k].slice(0, 80)} -> ${after[k].slice(0, 80)}`), 'added', added); console.log('page errors', errs); await b.close();
