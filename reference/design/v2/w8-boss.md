@@ -111,7 +111,7 @@ The next scene begins "The Monarch was gone, and the fireflies came back one at 
 ## The second idea, not picked: one branch left
 **Qix** (1981, idea table row 3, parked as "a new control scheme"). Asleep, he draws a line of fireflies across the dark, from bough to bough, and fences off a piece of the night she may not fly in. Piece by piece, until there is one branch left, and she has to sit down beside him.
 - **Good:** she moves all the time, and the loss is plain: if she crosses a line that isn't finished, it scatters.
-- **Why not:** it is 8-2's trail again, in a picture, and it is about taking her room away. She hasn't done anything. And it frightens her, in the world where nobody is to be frightened. *(How Qix is lost is from memory: my search didn't confirm it.)*
+- **Why not:** the same old game is 9-8's already (Pell's Thread), which I had missed when I wrote this. And it is 8-2's trail again, in a picture, and it is about taking her room away. She hasn't done anything. And it frightens her, in the world where nobody is to be frightened. *(How Qix is lost is from memory: my search didn't confirm it.)*
 
 ## On the phone
 - **Asleep the view opens, awake it closes.** Upright 440 px across is right for awake. Asleep it has to show about 1,400: small points of light, no figures but the two. **That change happens with his eyelids, never as a camera move.** Whether the engine can do it without a stutter, twenty times in a fight, is the first thing to try.
