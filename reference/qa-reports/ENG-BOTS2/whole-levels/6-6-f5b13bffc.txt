@@ -1,0 +1,60 @@
+6-6 at f5b13bffc03ee0f7d99f7610a0fff076fca46370, Normal, layout 1, written 4:57 PM ET.
+ONE WHO KNOWS IT, tries a run, sure / ordinary / child: 0.5 / 0.9 / 2.2. = leaps 0 / 0.2 / 0.25 (mostly a stroll at x 1,020) + beat 3 0.06 / 0.2 / 0.4 + beats 4, 5: 0.1 / 0 / 0.1 + beat 7's crossings 0.03 / 0.04 / 0.1 + the crux 0.35 / 0.5 / 1.4 (late bots, the mean of four habits).
+ONE WHO DOES IT AT ONCE: only the leap costs more, 0.5 / 0 / 0.3: those bots do not take the pale root, they walk off the low bank (x 15,642) or fly from it into the bunch (x 16,104 to 16,145).
+THE LEAP BY WHEN HE COMES (hand-eye/leap-by-when-he-comes.ts.txt): run off the root 0 to 3.9 s after he stands there, every 0.1 s, in five ways: 0 of 200 lost. The moment no longer matters.
+LEFT OUT: 95 of 288 late plays put past on the high roots after x 21,932: the bot, as before.
+
+bunches near@13196,750 far@13360,644 by@15987,750 shore@16287,644 v0a@18364,680 v0b@18632,680 v1a@19094,680 v1b@19362,680 v2a@19908,680 v2b@20092,680 v3a@20462,680 v3b@20814,750
+hold  ........................................ 0 of 40 lost; each sign 0.1 s later
+jump  ........................................ 0 of 40 lost; each sign 0.1 s later
+dive  ........................................ 0 of 40 lost; each sign 0.1 s later
+leaf  ........................................ 0 of 40 lost; each sign 0.1 s later
+two   ........................................ 0 of 40 lost; each sign 0.1 s later
+
+x 1020-1160 y 730 (1)    0 (0/0) |  16 (0/16) |  14 (0/14)   x1020>1160:42
+x 1340-1490 y 640 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 2760-3100 y 692 (1)    0 (0/0) |   0 (0/0) |   1 (0/1)   x2760>3100:3
+x 3690-4100 y 770 (2)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 13482-13882 y 716 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 15122-15342 y 762 (1)    0 (0/0) |   0 (0/0) |   4 (4/0)   x15122>15342:11
+x 17132-17362 y 426 (1)    0 (0/0) |   0 (0/0) |   3 (3/0)   x17132>17362:10
+x 21332-21382 y 770 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 21912-22088 y 770 (1)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+x 23652-24502 y 762 (4)    0 (0/0) |   0 (0/0) |   0 (0/0)   
+
+expert own | down 150, 180, 210, 250 px before | mean of the late four; (put past)
+   beats 1, 2                 0.0 | 0.0 0.0 0.0 0.0 | 0.0 
+   3: x 4,650-6,730           0.08 | 0.25 0.0 0.0 0.0 | 0.06 
+   4: to 11,640               0.0 | 0.0 0.0 0.0 0.0 | 0.0 
+   5a: the light that comes   0.0 | 0.25 0.0 0.04 0.0 | 0.07 
+   5b: roots over the dark    0.0 | 0.0 0.0 0.04 0.0 | 0.01 
+   6 the leap                 0.75 | 0.46 0.5 0.71 0.38 | 0.51 
+   6b bars, limbs             0.0 | 0.12 0.0 0.0 0.0 | 0.03 
+   7 crossings                0.0 | 0.04 0.0 0.08 0.0 | 0.03 
+   7 he goes first            0.0 | 0.0 0.0 0.0 0.0 | 0.0 
+   8 crux                     0.25 | 0.29 0.5 0.25 0.38 | 0.35 
+    ALL [1.08, 1.42, 1.0, 1.12, 0.75] mean 1.07
+adult own | down 150, 180, 210, 250 px before | mean of the late four; (put past)
+   beats 1, 2                 0.0 | 0.0 0.0 0.0 0.0 | 0.0 
+   3: x 4,650-6,730           0.0 | 0.46 0.21 0.0 0.12 | 0.2 
+   4: to 11,640               0.0 | 0.0 0.0 0.0 0.0 | 0.0 
+   5a: the light that comes   0.0 | 0.0 0.0 0.0 0.0 | 0.0 
+   5b: roots over the dark    0.08 | 0.0 0.0 0.0 0.0 | 0.0 
+   6 the leap                 0.0 | 0.0 0.0 0.0 0.0 | 0.0 
+   6b bars, limbs             0.0 | 0.0 0.0 0.0 0.0 | 0.0 
+   7 crossings                0.0 | 0.04 0.04 0.04 0.04 | 0.04 
+   7 he goes first            0.0 | 0.0 0.0 0.0 0.0 | 0.0 (34)
+   8 crux                     0.0 | 0.67 0.38 0.25 0.71 | 0.5 (3)
+    ALL [0.08, 1.17, 0.62, 0.29, 0.88] mean 0.74
+child own | down 150, 180, 210, 250 px before | mean of the late four; (put past)
+   beats 1, 2                 0.0 | 0.0 0.0 0.0 0.0 | 0.0 
+   3: x 4,650-6,730           0.0 | 0.58 0.62 0.33 0.21 | 0.43 
+   4: to 11,640               0.0 | 0.0 0.0 0.04 0.0 | 0.01 
+   5a: the light that comes   0.0 | 0.04 0.0 0.12 0.04 | 0.05 
+   5b: roots over the dark    0.0 | 0.04 0.0 0.0 0.0 | 0.01 
+   6 the leap                 0.33 | 0.25 0.33 0.54 0.25 | 0.34 
+   6b bars, limbs             0.0 | 0.0 0.0 0.0 0.0 | 0.0 
+   7 crossings                0.0 | 0.12 0.12 0.04 0.08 | 0.09 
+   7 he goes first            0.0 | 0.0 0.0 0.0 0.0 | 0.0 (61)
+   8 crux                     0.08 | 2.62 1.29 0.71 0.83 | 1.36 (1)
+    ALL [0.42, 3.67, 2.38, 1.79, 1.42] mean 2.31

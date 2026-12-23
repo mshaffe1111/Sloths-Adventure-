@@ -1,0 +1,13 @@
+import '../../src/game/headlessDom.ts';
+import { RealPlay } from '../../src/game/realPlay.ts'; import { setDifficulty } from '../../src/game/difficulty.ts';
+setDifficulty('normal');
+// 6-6's leap, by WHEN he comes: he runs off the root's end after `wait` s and never waits for the light. how: 'hold' thumb right all the way; 'jump' a jump at the lip; 'dive' right, and down under the bunch when it is near
+const r0: any = new RealPlay('6-6', 1); const w0 = r0.e.pieces.find((q: any) => q.kind === 'fireflies'); console.log('bunches', w0.bunches.filter((q: any) => q.x > 12000 && q.x < 21200).map((q: any) => `${q.row.light}@${Math.round(q.x)},${q.y}`).join(' '));
+for (const how of ['hold', 'jump', 'dive', 'leaf', 'two']) { let s = ''; let lost = 0, n = 0; for (let k = 0; k < 40; k++) { const r: any = new RealPlay('6-6', 1), p = r.p; r.stand(15600, 630); r.safe = false; p.invincibleTimer = 0; for (let i = 0; i < 3 * k; i++) r.frame({}); const hp = p.hp; let end = '?', jumped = false, last = p.x;
+  const w = r.e.pieces.find((q: any) => q.kind === 'fireflies'), B = () => w.bunches.find((q: any) => q.row.light === 'by');
+  for (let i = 0; i < 300; i++) { const b = B(), near = b.x - p.x; const lip = p.grounded && p.x > 15792 - 20 && !jumped; if (lip) jumped = true; const wall = p.x > 16352 - 90;
+    r.frame({ right: true, ...(how === 'jump' && lip ? { press: true, jump: true } : {}), ...(how === 'leaf' && !p.grounded && p.vy > 0 && !p.swim ? { jump: true, press: !(p as any).lf && ((p as any).lf = 1) === 1 } : {}), ...(how === 'two' && (jumped && !p.swim) ? { jump: true, press: lip || (p.vy > -40 && !(p as any).tw && !p.grounded && ((p as any).tw = 1) === 1) } : {}), ...(how === 'dive' && near > -70 && near < 170 && p.y > 700 ? { down: p.y < b.y + 148 } : {}), ...(wall ? { jump: i % 14 < 8, press: i % 14 === 0 } : {}) });
+    if (process.env.T && k === 5 && i % 6 === 0) console.log(how, i, Math.round(p.x), Math.round(p.y), p.swim ? 'swim' : p.grounded ? 'on' : 'air', 'hp', p.hp, 'bunch', Math.round(b.x), b.home, 'lit', +r.e.openW.litAt(p.x, 0));
+    if (p.hp < hp || p.x < last - 150) { end = 'x'; break; } last = p.x; if (p.x > 16352 + 5 && p.y < 775) { end = '.'; break; } }
+  s += end; n++; if (end !== '.') lost++; } console.log(how.padEnd(5), s, `${lost} of ${n} lost; each sign 0.1 s later`); }
+process.exit(0);
