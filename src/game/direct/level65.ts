@@ -74,7 +74,7 @@ function lay65(s: Setting): { layout: DirectLayout; marks: Marks65 } {
   beat('1 follow dot', 0, 1990, {
     floors: [ground(0, 600, 60, false, true), ground(1832, 2050, 70, true)], flags: [at(300, 60), at(1960, 70)], water: [gray(600, 1832, r1)],
     dot: [{ x0: 460, x1: 1990, first: [at(570, 60), ...r1.map(([a, b, u]) => at((a + b) / 2, u)), at(1890, 70)] }],
-    says: [{ x: 230, text: LINES_65.joke, story: 'Dot', passX: 1250 }],
+    says: [{ x: 230, text: LINES_65.joke, story: 'Dot', passX: 1960 }],
     petals: [...arc(600, 666, 60, 20), ...r1.slice(1).flatMap(([a, , u], i) => arc(r1[i][1], a, r1[i][2], u)), ...arc(1742, 1832, 30, 70)],
   });
   // HIDE 1, GET IN: the dock, and the sleepy one. One look, his, and it catches nobody
@@ -154,8 +154,8 @@ function lay65(s: Setting): { layout: DirectLayout; marks: Marks65 } {
   const dr = { x0: x + 370, x1: x + 370 + 660, floor: up(RAFT_UP) };
   beat('9 the raft', x, dr.x1 + 420, {
     floors: [ground(x + 110, dr.x0, RAFT_UP, true), ground(dr.x1, dr.x1 + 260, RAFT_UP), ground(dr.x1 + 260, dr.x1 + 420, 66, false, true)], flags: [at(x + 170, RAFT_UP)], water: [gray(x, x + 110), { ...gray(dr.x0, dr.x1), x0: dr.x0, x1: dr.x1 }],
-    lunch: [{ x0: dr.x0 + 138, x1: dr.x1 - 10, floor: dr.floor, at: [], otters: [{ x: dr.x0 + 335, post: 62 }, { x: dr.x0 + 560, post: 62 }], drift: dr }],
-    petals: [petal(x + 300, RAFT_UP), petal(dr.x0 + 448, RAFT_UP, 128), petal(dr.x1 + 170, RAFT_UP)],
+    lunch: [{ x0: dr.x0 + 102, x1: dr.x1 - 10, floor: dr.floor, at: [], otters: [{ x: dr.x0 + 300, post: 62 }, { x: dr.x0 + 560, post: 62 }], drift: dr }],
+    petals: [petal(x + 300, RAFT_UP), petal(dr.x0 + 430, RAFT_UP, 128), petal(dr.x1 + 170, RAFT_UP)],
   });
   x = dr.x1 + 420;
   // HIDE 9, ONE BREATH: a basket on the first little root and none on the four after it: over them all and gone, half a second to spare (the lead and ENG-BOTS2, 12-23, 3:30 PM).
