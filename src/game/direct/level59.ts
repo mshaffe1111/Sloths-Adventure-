@@ -146,7 +146,7 @@ export function build59(s: Setting, only?: readonly string[], joined = true): Bu
   beats.push({ name: 'the turn', ...out, floors: [...out.floors, g(3560, 3730, 960), g(3730, 3890, 960 + BANK), g(3890, 4120, 760), t(3560 - gap - 110, 3560 - gap, 960), t(2640, 3450 - 2 * gap, 960)], x1: 3730, flags: [flag(3620, 960)],
     // (he has run right into the cliff: Dot flies back left over his head to the ledge he goes to next, petals over the two gaps)
     shows: [{ x: 3640, floor: y(960), to: { x: 3395, floor: y(960) } }], petals: petal([3240, 840], [3505, 1040], [3285, 1030], [2960, 960]) });
-  by([3610, 960], [3505 - gap, 960], [2700, 960]);
+  by([3665, 960], [3505 - gap, 960], [2700, 960]);
   at('answer');
   at('cloth');
   // (the cloth of room 5 again, with no lid on it; the vine; and a gap at its top, over the way he came)

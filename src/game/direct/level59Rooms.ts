@@ -142,12 +142,12 @@ const empty: MakeRoom = (a) => ({
 /** (its ledge and the landing after it are ONE floor: laid as two, the rock of the one was cut off dead straight at the soil of the other) */
 const REST = 240;
 const round: MakeRoom = (a, s, near) => ({
-  name: '10 his round', rise: 236, way: [[240, 0], [326, easy(s) ? 96 : 120]], top: 341, low: 40, door: 26, over: REST,
+  name: '10 his round', rise: 236, way: [[240, 0], [326, easy(s) ? 96 : 70]], top: 341, low: 40, door: 26, over: REST,
   beat: {
-    floors: [...(near ? [slab(a, 0, ON, 0, 260)] : []), easy(s) ? shelf(a, 286, 362, 96) : { ...shelf(a, 290, 362, 120), crumble: true }, ground(a, 390, ROOM.w + REST, 236)],
+    floors: [...(near ? [slab(a, 0, ON, 0, 260)] : []), easy(s) ? shelf(a, 286, 362, 96) : { ...shelf(a, 290, 362, 70), crumble: true }, ground(a, 390, ROOM.w + REST, 236)],
     butlers2: [{ kind: 'pour', x0: a.x(90), x1: a.x(212), floor: a.y(0), perch: a.y(200), stands: 'left', id: 'round' }],
     // (from the bough the ledge is two jumps up: a petal at the top of the first, one at the top of the second)
-    petals: [[348, 150], [372, 236]].map(([x, up]) => ({ x: a.x(x), floor: a.y(up), n: 1 })),
+    petals: [[348, 135], [372, 225]].map(([x, up]) => ({ x: a.x(x), floor: a.y(up), n: 1 })),
   },
 });
 /** 11 THE SAME ROOM: what 9 taught him (hop over it, it is just a chair) seats him here. The highest ledge the piece was flown at */
