@@ -8,7 +8,7 @@
   its own: moss, flowers, broken rooms, banners, barred windows, her nest. Every way up is a braided vine ladder with red rungs. What stops him is a wall
   of the tower's own stone standing on the ledge. The fern bridges are as long as their gaps, and the last door sits in the wall.
 - **5-1 and 5-2: the light and the mist.** The drops go down into mist, and the evening comes in slowly.
-- **5-2: the chairs are carved chairs**, in a dining room.
+- **5-2: the chairs are carved chairs**, in a dining room. An armchair he stands on no longer sinks under him (it did on 0.10.19 too).
 - **5-3: the feast is baked again**: jellies, cookies and cake on laid tables, in three cloths.
 - **5-4: his next leaf has a gold rim and a soft gold light**, the web he is at is lit, and the boughs hang by silk.
 - **World 5's ground**: the rock beside the pits goes over softly into the earth.
@@ -33,7 +33,7 @@ Frame times are a software renderer's, with no phone behind them: read one side 
 
 ## Merged into this branch
 - ENG-W5E `f0c7c1936af189a595b405e5384be6ddd3c9670f` (with ENG-LIGHT's light and mist), ENG-SPIREFOOT `aac81adbc6ee79581d049d29a62e3939037aa78f` (one clash, an import line, both names kept),
-  ENG-STEPFOOT `5881719cb0a7f4ebf9a8906677d94d52b683d898` and `5109c5df7a6bb2037b5a0097d86d08414afe9501`, ENG-W5D `2e2493dc2eddcead30631e7397d20510aa1485c4`.
+  ENG-STEPFOOT `5881719cb0a7f4ebf9a8906677d94d52b683d898` and `5109c5df7a6bb2037b5a0097d86d08414afe9501`, ENG-W5D `2e2493dc2eddcead30631e7397d20510aa1485c4` and `b43dfa2ae161fdac002edc1e2ef851165da71c71`.
 - Picked: ENG-SPIREFOOT `893164eb2595884e3abbbb7270786eb4ae918f6f` (the buttress picture and one value).
 - Mine: one drawing of the silk (protoArt.ts uses hungSilk.ts), two descriptions put right, the version and the words, the walk tool.
 
