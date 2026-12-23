@@ -1,3 +1,28 @@
+# ENG-BOTS2, 12-23: WHOLE LEVELS BY THE HAND, Normal: how many tries one run costs (written 11:48 AM ET)
+
+The lead's order (10:18 AM): this sum is what "harder as the game goes" is judged by. Tables, scripts: `whole-levels/`. All CHECKED by me on the hash named.
+
+| level | hash | sure / ordinary / child, tries lost a run | of these hearts | aim (ordinary, child) |
+|---|---|---|---|---|
+| 5-4 (live) | live | 0.1 / 0.3 / 1.3 | 0.1 / 0.3 / 1.0 | |
+| 5-5 | f769bd93b | 0 / 0.7 / 6.0 | 0 / 0.7 / 5.6 | child 5 |
+| 5-6 | c328157ac | 0.1 / 0.8 / 2.2 | 0.1 / 0.7 / 1.7 | 2, 4: UNDER |
+| 5-7 | 4388f3e9b | 0 / 1.5 / 3.8 | 0 / 0.09 / 0.14 | met (the lead) |
+| 5-8 | 0cd7967c8 | 0.8 / 1.4 / 9.1 | 0.6 / 0.9 / 4.9 | |
+| 5-9 | waits for its last hash | | | |
+
+HOW IT IS COUNTED: hand 1.1 (3816c9b69), its habits are guesses. Each crossing between two rests is tried again from its start till he is over; he never learns. A miss with nothing under him is a heart; one that lands lower is a stroll. A
+place where more than half the goes get nowhere is not read, and the bots' number stands beside it.
+- 5-6's butlers are read by `hand2/handRoad-wip.ts.txt`, a CANDIDATE. It reads somebody who has understood "wait for the pour to end"; the bots lose more at the last three tables (0.75 to 1.0 against 0.05 or less).
+- Where the bots leap past a hold a person would use, I count the way over that hold (5-6 x 17,263; 5-7 x 1,852, y 932). The other reading is in the table file.
+- Not read anywhere: climbs, steam, a flower's throw, trolleys met on the way, tables with no butler.
+
+TWO FAULTS FOUND IN THE BOTS' OWN COUNT, patches on the join, for after release B unless said:
+1. A fall in World 5 costs a heart, and the run's list of hearts left it out: `w5/j8/4-fall-hearts.patch` (13 bot test files, 184 pass, 0 fail, the 200 recorded runs among them).
+2. levelcost calls a step down that the way itself makes a lost try (5-7 x 1,852, y 1,265, nearly every play). `w5/j8/5-levelcost-note.patch` prints a warning, now; the count itself is to be mended after B.
+
+---
+
 # ENG-BOTS2, 12-23: the bots watch a new timed piece till it has come ONCE, and what that does to World 5's numbers (written 10:13 AM ET)
 
 The lead's ruling. `w5/j8/3-watch-once.patch` (cut on the join's 07239fcd2), NOT for J9; it joins after release B. Tables: `watch-once/`; the waits before it: `waits/`.
