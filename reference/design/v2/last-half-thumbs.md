@@ -1,4 +1,4 @@
-# The last half in his thumbs: Worlds 6 to 10, and the ending (SCOUT-W6, Wed 12-23, 12:00 PM; written before Matt's 11:56 word on old games: see last-half.md)
+# The last half in his thumbs: Worlds 6 to 10, and the ending (SCOUT-W6, Wed 12-23, 12:00 PM; written before his 11:56 word on old games had reached me)
 
 **Read `last-half.md` first.** It is the plan of levels. This page is the thread under it. Where the two differ on what a level is, that one wins; the last ten minutes below still stand.
 
