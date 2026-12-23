@@ -290,7 +290,14 @@ export interface GeneratedStage {
   wholes?: import('./pieces/wholePiece.ts').WholeRoom[];
   /** the walls of chairs, and chairs alone (chairWall.ts; direct/lay.ts Beat.chairWalls, Beat.loneChairs; pieces/chairWallPiece.ts) (ENG-W6LIGHTS) */
   chairWalls?: import('./pieces/chairWallPiece.ts').ChairWallLaid[];
+  /** the ceilings that stop his head (ceilingStone.ts; direct/lay.ts Beat.ceilings; pieces/ceilingPiece.ts) (ENG-W6LIGHTS) */
+  ceilings?: import('./pieces/ceilingPiece.ts').CeilingLaid[];
+  /** the plain beams that stop his head (beam.ts; direct/lay.ts Beat.beams; pieces/beamPiece.ts) (ENG-W6LIGHTS) */
+  beams?: import('./pieces/beamPiece.ts').BeamLaid[];
+  /** the tree of night animals (nightTree.ts; direct/lay.ts Beat.nightTree; pieces/nightTreePiece.ts) (ENG-W6LIGHTS) */
+  nightTree?: import('./pieces/nightTreePiece.ts').NightTreeLaid;
   loneChairs?: import('./pieces/chairWallPiece.ts').ChairLaid[];
+  fallenChairs?: import('./pieces/chairWallPiece.ts').FallenChairLaid[];
   /** the laid carved walls he can go into (pieces/picturePiece.ts; direct/lay.ts Beat.pictures) */
   pictures?: import('./pieces/picturePiece.ts').PictureLaid[];
   /** a gray toy: drawn flat, with no paint (pieces/grayPiece.ts) */
