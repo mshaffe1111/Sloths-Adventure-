@@ -59,3 +59,8 @@ RED   a leap flies over the ledge | 1 | not ok 49 - off a vine beside a ledge a 
 RED   a leap at a full ledge goes under it | 1 | not ok 49 - off a vine beside a ledge a leap toward it lands on it, not over it: thumb to t
 RED   on Normal it stirs after one
 RED   the step off is as far out as a leap
+-- the door (6:35 PM ET)
+RED   the door takes his work at once | 4 | not ok 59 - normal: he asks for it again himself: out by the door he came in
+RED   he stays out, and nothing begins again | 2 | not ok 59 - normal: he asks for it again himself: out by the door he 
+RED   three short times add up to a breath | 2 | not ok 59 - normal: he asks for it again himself: out by the door he ca
+RED   on Easy it is no longer than on Normal | 1 | not ok 60 - easy: he asks for it again himself: out by the door he ca

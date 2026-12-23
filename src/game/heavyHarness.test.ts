@@ -11,10 +11,10 @@ const rows = heavyLayout('normal').beats.flatMap((b) => b.rollers ?? []);
 const own = (r: (typeof rows)[number]) => { const x = r.edges!.bounds[0], v = (r.edges!.vines ?? []).map((q) => ({ ...q, x: Math.round(q.x - x) })), s = r.edges!.slope; return JSON.stringify([r.stones.map((q) => ({ ...q, x: q.x - x })), r.hollow!.x - x, r.gate!.x - x, r.edges!.bounds[1] - x, r.edges!.keeps, r.edges!.next, v, s && [s.x0 - x, s.x1 - x]]); };
 
 test('seven rooms in the ruled order, each the proved one, moved along and nothing else; the rest and its flag between the two hard ones', () => {
-  assert.deepEqual(HEAVY_ROOMS.map((q) => q.n), ['1', '2', '3', '4', '5', '6', 'slope']);
+  assert.deepEqual(HEAVY_ROOMS.map((q) => q.n), ['1', '2', '3', '4', '5', '6', 'arms']);
   HEAVY_ROOMS.forEach((q, i) => assert.equal(own(rows[i]), own(layRoom(q, 500, 1000).rollers[0]), `room ${q.n}`));
   const flags = heavyLayout('normal').beats.flatMap((b) => b.flags ?? []);
-  assert.ok(flags.length === 1 && flags[0].x > rows[4].edges!.bounds[1] + 60 && flags[0].x < rows[5].edges!.bounds[0] - 60);
+  assert.ok(flags.length === 2 && flags[0].x > rows[4].edges!.bounds[1] + 60 && flags[0].x < rows[5].edges!.bounds[0] - 60);
 });
 
 test('room 1: he comes up behind the little one the way he walks, so the push that offers itself is the wrong edge', () => {

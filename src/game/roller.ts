@@ -24,6 +24,7 @@
  *   wake, laugh, home   put where he can't get it out again, it wakes, laughs, and trundles back to where the room began. Never a dead end
  */
 import { breathNow } from './faceStone.ts';
+import { ARMS, armsFloor, type ArmsIds, type ArmsRow } from './stoneArms.ts';
 
 export const LEAN = {
   /** his shoulder may come off it this long and the row goes on (s): a slipping thumb is no new row, or every slip costs a breath */
@@ -99,7 +100,7 @@ export interface RollerRow {
   /** the lean with edges. A room is cells of `cell` px from its left end; `base`: the floor its heights are counted from. `keeps`: every arrangement of its stones it can still be done
    *  from, as `lies` writes it (a solver's: DIRECT-54's edges.py); any other is spoiled. Unset: none is. `slope`: from x0 at y0 down to x1 at y1. `view`: the top and the foot of the
    *  room. `vines`: the ways up on to its ledges, drawn behind the stones */
-  edges?: { bounds: readonly [number, number]; cell: number; base: number; keeps?: readonly string[]; next?: NextTable; slope?: Slope; view: readonly [number, number]; vines?: ReadonlyArray<{ x: number; top: number; bottom: number }> };
+  edges?: { bounds: readonly [number, number]; cell: number; base: number; keeps?: readonly string[]; next?: NextTable; slope?: Slope; view: readonly [number, number]; vines?: ReadonlyArray<{ x: number; top: number; bottom: number }>; /** after its wall: the long way down, and the arms (stoneArms.ts) */ arms?: ArmsRow };
   /** played as shove and catch: the little one sleeps in the hollow only if it is stopped there; that opens the wall. `rest`: where a big one, stopped by a wall, is wanted (its left
    *  side's x). `bounds`: the room's two ends, walls to its stones even when they stand open */
   catch?: { of: string; hollow: { x: number; floor: number }; gate?: Wall; rest?: ReadonlyArray<{ of: string; x: number }>; bounds: readonly [number, number]; /** moss on the floor, x to x: a stone rolls slowly there */ moss?: ReadonlyArray<readonly [number, number]> };
@@ -107,7 +108,7 @@ export interface RollerRow {
 export interface Slope { x0: number; x1: number; y0: number; y1: number }
 export const slopeAt = (q: Slope, x: number): number => q.y0 + ((q.y1 - q.y0) * Math.max(0, Math.min(1, (x - q.x0) / (q.x1 - q.x0))));
 export interface Wall { x: number; w: number; floor: number; h: number }
-export interface RollerLaid extends RollerRow { ids: Record<string, number>; gateId?: number }
+export interface RollerLaid extends RollerRow { ids: Record<string, number>; gateId?: number; armIds?: ArmsIds }
 
 export type RollerPhase = 'sleep' | 'think' | 'roll' | 'no' | 'tip' | 'fall' | 'bed' | 'in' | 'wake' | 'laugh' | 'home';
 export interface RollerRun {
@@ -138,10 +139,12 @@ export interface RollerRun {
   /** where it tips to, or settles (its left side); where it lay before this push */
   to: number;
   last: { x: number; floor: number };
+  /** he has leaned it out of its hollow again: it is on its way to the arms */
+  gone: boolean;
 }
 export type RollerEvent = 'lean' | 'go' | 'let' | 'settle' | 'no' | 'drop' | 'land' | 'in' | 'wake' | 'laugh' | 'home' | 'caught' | null;
 
-export const newRollerRun = (s: RollerStone): RollerRun => ({ phase: 'sleep', t: 0, x: s.x, y: s.floor - s.size, v: 0, vy: 0, dir: 1, slack: 0, breath: 0, met: 0, face: 'him', rolled: 0, home: { x: s.x, floor: s.floor }, from: { x: s.x, y: 0 }, over: false, hold: 0, lost: NaN, loose: false, to: 0, last: { x: s.x, floor: s.floor } });
+export const newRollerRun = (s: RollerStone): RollerRun => ({ phase: 'sleep', t: 0, x: s.x, y: s.floor - s.size, v: 0, vy: 0, dir: 1, slack: 0, breath: 0, met: 0, face: 'him', rolled: 0, home: { x: s.x, floor: s.floor }, from: { x: s.x, y: 0 }, over: false, hold: 0, lost: NaN, loose: false, to: 0, last: { x: s.x, floor: s.floor }, gone: false });
 /** is it there to lean on, stand on and bump into */
 export const solidNow = (r: RollerRun): boolean => r.phase !== 'home';
 
@@ -159,6 +162,8 @@ export interface Around {
   /** how far off his feet are, in its way (px; Infinity: he is not) */
   off(): number;
   easy: boolean;
+  /** its room's wall is down */
+  open: boolean;
 }
 
 /** can it be of any use where it lies: is there room for him behind it, on the side he must lean from, and nothing asleep right in front of it */
@@ -179,12 +184,19 @@ export function stepRoller(row: RollerRow, s: RollerStone, r: RollerRun, dt: num
   /** it lies still now: is it of any use here */
   const E = row.edges;
   /** it lies down where it is: in its hollow it is home, however it got there; anywhere else it sleeps */
-  const down = (e: RollerEvent) => { if (E && row.hollow?.of === s.id && Math.abs(r.x + s.size / 2 - row.hollow.x) < 1 && Math.abs((row.hollow.floor ?? NaN) - r.y - s.size) < 2) go('in', 'in'); else go('sleep', e); };
+  const down = (e: RollerEvent) => {
+    const h = r.gone ? (far ? { x: arms.x, floor: arms.floor } : undefined) : row.hollow;
+    if (E && h && row.hollow?.of === s.id && Math.abs(r.x + s.size / 2 - h.x) < 1 && Math.abs((h.floor ?? NaN) - r.y - s.size) < 2) go('in', 'in'); else go('sleep', e);
+  };
   /** a room with edges: to the middle of the cell it is nearest */
-  const settle = (e: RollerEvent) => { r.v = 0; r.from = { x: r.x, y: r.y }; r.to = cellAt(E!, r.x + s.size / 2) - s.size / 2; if (Math.abs(r.to - r.x) < 0.5) { r.x = r.to; down(e); } else go('bed'); };
+  const settle = (e: RollerEvent) => {
+    // (on that way it lies where he let go; over the hollow, in it)
+    if (far) { r.v = 0; r.from = { x: r.x, y: r.y }; r.to = Math.abs(r.x + s.size / 2 - arms.x) < 30 ? arms.x - s.size / 2 : r.x; if (Math.abs(r.to - r.x) < 0.5) down(e); else go('bed'); return; }
+    r.v = 0; r.from = { x: r.x, y: r.y }; r.to = cellAt(E!, r.x + s.size / 2) - s.size / 2; if (Math.abs(r.to - r.x) < 0.5) { r.x = r.to; down(e); } else go('bed'); };
   // (one that got away and was not caught: no riddle to look at, it laughs at once)
-  const rest = (e: RollerEvent) => { const ran = r.loose; r.v = 0; r.loose = false; if (E && ran) { go('sleep', e); r.lost = 0; } else if (E) settle(e); else if (stuck(row, s, r, a)) go('wake', 'wake'); else go('sleep', e); };
-  const slope = E?.slope, onSlope = () => !!slope && r.x + s.size / 2 > slope.x0 && r.x + s.size / 2 < slope.x1;
+  const rest = (e: RollerEvent) => { const ran = r.loose; r.v = 0; r.loose = false; if (E && ran && !far) { go('sleep', e); r.lost = 0; } else if (E) settle(e); else if (stuck(row, s, r, a)) go('wake', 'wake'); else go('sleep', e); };
+  // (past its own hollow, on the way to the arms: another slope, another hollow, and no cells)
+  const arms = E?.arms, far = !!arms && r.gone && r.x + s.size / 2 > arms.way.x0 - 40, slope = far ? arms.way : E?.slope, onSlope = () => !!slope && r.x + s.size / 2 > slope.x0 && r.x + s.size / 2 < slope.x1;
   r.slack = push === r.dir ? 0 : r.slack + dt;
   // (the breath is the time his shoulder is to it: while his thumb slips it waits for him, and never goes by itself)
   if (r.phase !== 'think' || r.slack === 0) r.t += dt;
@@ -220,7 +232,10 @@ export function stepRoller(row: RollerRow, s: RollerStone, r: RollerRun, dt: num
     }
     return ev;
   }
-  if (r.phase === 'sleep') {
+  if (r.phase === 'in' && arms && !r.gone && a.open && push > 0) {
+    // (his last push: out of its hollow, and on)
+    r.gone = true; r.dir = 1; r.slack = 0; r.breath = breath; r.face = face; r.last = { x: r.x, floor: r.y + s.size }; go('think', 'lean');
+  } else if (r.phase === 'sleep') {
     // (with another on its back it can't go home yet: it waits for that one)
     if (r.lost >= 0 && (r.lost -= dt) < 0) { if (E && a.loaded()) r.lost = 0.05; else { r.lost = NaN; go('wake', 'wake'); return ev; } }
     // (asleep against his feet on a slope: he steps aside, and it is off again)
@@ -242,14 +257,17 @@ export function stepRoller(row: RollerRow, s: RollerStone, r: RollerRun, dt: num
     if (onSlope() && !r.loose) { r.loose = true; r.dir = slope!.y1 > slope!.y0 ? 1 : -1; }
     if (r.loose) r.v = Math.min(EDGE.slide[a.easy ? 'easy' : 'normal'], r.v + EDGE.away * dt);
     else r.v = push === r.dir ? Math.min(LEAN.speed, r.v + LEAN.up * dt) : Math.max(0, r.v - LEAN.stop * dt);
-    const off = r.loose ? a.off() : Infinity, d = Math.min(r.v * dt, Math.max(0, space(r.dir)), Math.max(0, off)), hollow = row.hollow?.of === s.id && (row.hollow.floor === undefined || Math.abs(row.hollow.floor - r.y - s.size) < 2) ? row.hollow.x - s.size / 2 : NaN, was = r.x;
+    const off = r.loose ? a.off() : Infinity, d = Math.min(r.v * dt, Math.max(0, space(r.dir)), Math.max(0, off)), hollow = r.gone ? (far ? arms.x - s.size / 2 : NaN) : row.hollow?.of === s.id && (row.hollow.floor === undefined || Math.abs(row.hollow.floor - r.y - s.size) < 2) ? row.hollow.x - s.size / 2 : NaN, was = r.x;
     r.x += d * r.dir; r.rolled += d * r.dir;
-    if (slope) { const x = r.x + s.size / 2; if (x > slope.x0 - 1 && Math.abs(slopeAt(slope, x) - r.y - s.size) < 16) r.y = slopeAt(slope, x) - s.size; }
+    if (far) r.y = armsFloor(arms, r.x + s.size / 2, true) - s.size;
+    else if (slope) { const x = r.x + s.size / 2; if (x > slope.x0 - 1 && Math.abs(slopeAt(slope, x) - r.y - s.size) < 16) r.y = slopeAt(slope, x) - s.size; }
     // (away from his hands, a hollow does not hold it. He does, and over the hollow it stays)
-    if (r.loose && off - d < 0.5) { r.v = 0; r.loose = false; if (Math.abs(r.x - hollow) <= CATCH.worn / 2) { ev = 'in'; r.phase = 'in'; r.t = 0; } else go('sleep', 'caught'); return ev; }
+    if (r.loose && off - d < 0.5) { r.v = 0; r.loose = false; if (!far && Math.abs(r.x - hollow) <= CATCH.worn / 2) { ev = 'in'; r.phase = 'in'; r.t = 0; } else go('sleep', 'caught'); return ev; }
     if (!r.loose && (was - hollow) * (r.x - hollow) <= 0) { r.x = hollow; r.v = 0; go('in', 'in'); return ev; }
+    // (there: against the hand, as it lay against him)
+    if (far && Math.abs(r.x - hollow) < 3) { r.x = hollow; r.y = arms.floor - s.size; r.v = 0; r.loose = false; go('in', 'in'); return ev; }
     const mid = r.x + s.size / 2, foot = r.y + s.size;
-    if (E && !onSlope() && a.under(mid, foot - 4) > foot + 1) {
+    if (E && !far && !onSlope() && a.under(mid, foot - 4) > foot + 1) {
       // (past the edge: does it go down there, or is the gap too narrow for it, and it rolls on over? Never on to him)
       const e = a.edge(mid, foot, r.dir), wide = Math.abs(a.wall(e, r.dir, foot + 6, foot + 14, true) - e) >= s.size - 0.5, to = cellAt(E, e + r.dir * 2) - s.size / 2;
       if (wide && a.below(Math.min(to, e), Math.max(to + s.size, e), foot)) { r.x = e - s.size / 2 - r.dir; r.v = 0; r.loose = false; go('no', 'no'); return ev; }
@@ -376,6 +394,7 @@ function edgeFaults(row: RollerRow, on: (x0: number, x1: number, y: number, thin
   const start = lies(E, row.stones.map((s) => ({ s, r: newRollerRun(s) })));
   if (E.keeps && !E.keeps.includes(start)) out.push(`the room as it starts (${start}) is not among what it can be done from: it would laugh at once`);
   if (E.slope && (!on(E.slope.x0 - 20, E.slope.x0, E.slope.y0) || !on(E.slope.x1, E.slope.x1 + 20, E.slope.y1))) out.push(`the slope at x ${E.slope.x0}: no floor at its top or at its foot`);
+  if (E.arms && (!E.slope || E.arms.way.y1 <= E.arms.way.y0 || !on(E.arms.way.x0 - HEAD, E.arms.way.x0, E.arms.way.y0, true) || !on(E.arms.way.x1, E.arms.x + ARMS.gate, E.arms.floor))) out.push(`the way to the arms at x ${E.arms.way.x0}: it goes down, the last ${HEAD} px before it are thin, and it is one floor from its foot to the wall`);
   if (E.slope) {
     const down = E.slope.y1 > E.slope.y0, [x0, x1, y] = down ? [E.slope.x0 - HEAD, E.slope.x0, E.slope.y0] : [E.slope.x1, E.slope.x1 + HEAD, E.slope.y1];
     if (!on(x0, x1, y, true)) out.push(`the slope at x ${E.slope.x0}: the last ${HEAD} px of the floor it goes down from must be thin, or he is lifted back up as he creeps on to it`);

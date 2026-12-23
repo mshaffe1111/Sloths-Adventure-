@@ -4,6 +4,7 @@
  * its wall is the level's: a floor at `enter` and at `out`. He has left a room 100 px before its left end (it lies as it began again), so nothing of the road should send him
  * back and forth there.
  */
+import { ARMS } from '../stoneArms.ts';
 import { HEAD, type NextTable, type RollerRow } from '../roller.ts';
 import type { Climb, Floor } from './lay.ts';
 
@@ -24,6 +25,8 @@ export interface BrinkRoom {
   vines?: ReadonlyArray<readonly [number, number, number]>;
   /** x0, x1, up at x0, up at x1: walked on, and the little one gets away on it */
   slope?: readonly [number, number, number, number];
+  /** after its wall: a long way down, `long` px, `down` px, then `flat` px to the arms (stoneArms.ts). Its way out is then the wall beside them, at `down` under this floor */
+  arms?: { long: number; down: number; flat: number };
   /** how high the floor lies at the way in, and at the way out */
   enter: number;
   out: number;
@@ -51,5 +54,11 @@ export function layRoom(r: BrinkRoom, X: number, F: number, style: Floor['style'
       ...(r.slope ? { slope: { x0: X + r.slope[0], x1: X + r.slope[1], y0: F - r.slope[2], y1: F - r.slope[3] } } : {}),
     },
   };
-  return { floors, climbs, rollers: [row], x1: X + r.w };
+  if (!r.arms) return { floors, climbs, rollers: [row], x1: X + r.w };
+  const { long, down, flat } = r.arms, a = X + r.w + 90, b = a + long, x = b + flat, foot = r.out - down, STAIR = 16, n = Math.ceil(long / STAIR), gate = { x: x + ARMS.gate, ...WALL, floor: F - foot };
+  lay(X + r.w, a - HEAD, r.out); lay(a - HEAD, a, r.out, 24);
+  for (let k = 0; k < n; k++) lay(a + (long * k) / n, a + (long * (k + 1)) / n, r.out - (down * (k + 0.5)) / n, 24);
+  lay(b, gate.x + WALL.w, foot);
+  row.edges!.arms = { way: { x0: a, x1: b, y0: F - r.out, y1: F - foot }, x, floor: F - foot, gate };
+  return { floors, climbs, rollers: [row], x1: gate.x + WALL.w };
 }
