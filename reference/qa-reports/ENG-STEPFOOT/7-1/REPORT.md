@@ -1,0 +1,69 @@
+# 7-1's two hardest beats, in gray (ENG-STEPFOOT, 12-23)
+
+DIRECT-62's plan (`reference/design/v2/w7-1-plan.md`, t-direct-62), laid as a toy: beat 8, the gate nobody reaches, and beat 9, the hard room. No paint, no words but one line.
+
+**Play it:** `python3 tools/testlink/build.py --toy cracks`, then open `tools/testlink/dist-toy-cracks/index.html` through any small web server. Top left: the setting, *The hard room* to start at its flag, the sound, and *Plays*, where each play is written down in lines.
+In a dev build: `window.__play('7-86')`.
+
+## What was flown first
+| Question | Answer |
+|---|---|
+| Does a low beam over a gap hold him? | **No.** Nothing in the engine is hard from below. Under a real stone roof (`roof: true`, new) at 110 px he still crosses up to about 400 px, Easy about 520 |
+| Does height? | **Yes.** He gets up 194 px at most, Easy 214 |
+| The room as laid: up any rise with its tile gone? | **0 of 31,500 tries on Normal, 0 of 31,500 on Easy:** from the floor and from a fallen tile, all along each rise, late second jumps, turning in the air |
+
+The margin on Easy is 16 px (250, less 214, less the 20 of a fallen tile). It held in every try. If a later change lifts Easy's jump, this is the first place to break; the test in `crackTile.test.ts` watches it.
+
+## What the hands say (`tools/difficulty/crackHand.ts`; its habits are guesses, so read "about")
+- beat 8, normal, a sure hand, 40 plays: by his own foot he is 3.3 to 3.7 s late at the gate (the middle one 3.6); by the tile 40 get through, 31 s in the middle; hurt 0
+- beat 8, normal, a ordinary hand, 40 plays: by his own foot he is 3.5 to 4.3 s late at the gate (the middle one 3.8); by the tile 40 get through, 32 s in the middle; hurt 0
+- beat 8, normal, a child hand, 40 plays: by his own foot he is 3.7 to 4.8 s late at the gate (the middle one 4.3); by the tile 40 get through, 33 s in the middle; hurt 0
+- beat 8, easy, a sure hand, 40 plays: by his own foot he is 3.1 to 3.5 s late at the gate (the middle one 3.3); by the tile 40 get through, 34 s in the middle; hurt 0
+- beat 8, easy, a ordinary hand, 40 plays: by his own foot he is 3.2 to 3.9 s late at the gate (the middle one 3.6); by the tile 40 get through, 35 s in the middle; hurt 0
+- beat 8, easy, a child hand, 40 plays: by his own foot he is 3.4 to 4.5 s late at the gate (the middle one 4.0); by the tile 40 get through, 36 s in the middle; hurt 0
+- beat 9, normal, a sure hand who knows the way, 40 plays: 40 go out at the first try, 18 s in the middle; the others end at {}; hurt 0
+- beat 9, normal, a ordinary hand who knows the way, 40 plays: 40 go out at the first try, 19 s in the middle; the others end at {}; hurt 0
+- beat 9, normal, a child hand who knows the way, 40 plays: 40 go out at the first try, 20 s in the middle; the others end at {}; hurt 0
+- beat 9, easy, a sure hand who knows the way, 40 plays: 40 go out at the first try, 20 s in the middle; the others end at {}; hurt 0
+- beat 9, easy, a ordinary hand who knows the way, 40 plays: 40 go out at the first try, 21 s in the middle; the others end at {}; hurt 0
+- beat 9, easy, a child hand who knows the way, 40 plays: 40 go out at the first try, 22 s in the middle; the others end at {}; hurt 0
+- beat 8, normal, the quickest runner, every ledge: 3.9 s late at the best of 40
+- beat 8, normal, the quickest runner, two at a time: does not get up that way in 40
+- beat 8, normal, the quickest runner, two at a time from the first: does not get up that way in 40
+- beat 8, easy, the quickest runner, every ledge: 3.5 s late at the best of 40
+- beat 8, easy, the quickest runner, two at a time: does not get up that way in 40
+- beat 8, easy, the quickest runner, two at a time from the first: does not get up that way in 40
+- beat 9, normal: a sure hand who asks face A with his own foot and runs round is 6.9 s late at its gate at the best of 40, 7.1 in the middle
+- beat 9, normal: a sure hand who asks face B with his own foot and runs round is 7.9 s late at its gate at the best of 40, 8.1 in the middle
+- beat 9, easy: a sure hand who asks face A with his own foot and runs round is 4.2 s late at its gate at the best of 40, 6.5 in the middle
+- beat 9, easy: a sure hand who asks face B with his own foot and runs round is 5.3 s late at its gate at the best of 40, 7.6 in the middle
+
+They KNOW the way. This says the beats are fair and cannot be cheated; it says nothing about whether a child finds the way.
+
+## What I changed in the plan, for DIRECT-62 to keep or undo
+- **Beat 8's ledges are 112 px apart.** At 92 a quick thumb on Easy took them two at a time and stood at the gate 2.2 s before it shut. Two at 112 are 224, over his 214. A plain hop is 98, so each ledge is now a double jump.
+- He is about 3.5 s late with a sure hand (Easy 3.3), where the plan says 2.5 and 1.1. So he finds the gate shut and does not see it shut before his nose. Fewer or lower ledges bring the two-at-a-time way back on Easy; a shorter road does not.
+- **Beat 9's way round is longer than the plan's:** down past the room's right end, back under it, three ledges up into the road. By his own foot a sure hand is 4 s late or more, on Easy too.
+- From behind gate A he can hop straight to T3 over the middle road. It changes nothing in the order.
+
+## The pieces, for any level
+| Row | What it does |
+|---|---|
+| `cracks: [{ x0, x1, y, lands, ledge?, hold?, home? }]` | **A cracked tile** (`crackTile.ts`). Holds 1.1 s from his first foot, whether he stays or steps back, then falls whole and lies on `lands`, 20 px thick. On a face it is a foot that never leaves. `ledge: 'left'` or `'right'`: a ledge in a wall, that side its wall. `home`: where he makes it whole again (a flag); a put-back does too. It never grows back by itself and never hurts him: under it, he is lifted on to it. At least 60 px wide, 88 px over what it lands on, nothing in between |
+| `faces: [{ ..., answer: { x, floor, gate: 200 }, rise: 174 }]` | **A gate that answers late.** Opens 2.0 s after its face hears (Easy 2.5), in 0.4 s; he fits under it till 5.8 s (Easy 7.2): it sags, its eyes drooping, and drops. It never comes down on him. A weight holds it open for good. Come up to it shut, it opens its eyes, looks at the stone he should ask, and shuts them |
+| `whole: { x0, x1, y0, y1 }` | **A room seen whole** while he is in it, at most 630 by 690 px. Upright and sideways |
+| a floor row's `roof: true` | **Stone from below:** the only block that stops his head |
+
+## What is rough, or open
+- **Whether stepping BACK is fun is not known.** No person has played it. The hands know the way.
+- Easy's margin in beat 9 is 16 px; the room at rises of 260 would be 660 tall and still fit the view.
+- In the real game the progress bar at the top lies over gate B and the way out, upright and sideways. The toy page has no bar, so it does not show there. The room should sit lower in the view, or the bar step aside.
+- Upright, the room fills the upper half of the screen, the way round the lower half.
+- The gates have World 7's gray face and nothing else; the ledge look (`ledge`) is drawn but laid nowhere yet, so 7-2 is its first real use.
+- A fallen tile is a step 20 px high that he runs past in front of, as he does a face on a block.
+
+## Checked
+Code: 719fd1186942689e95c954341226ba79ff05aaaa, on t-eng-w7face's 564b2982f.
+- CHECKED: tsc, generality, 430 tests (these pieces, World 7's others, every hand-made level's own). Lock 102 of 102 stages, nothing moved: run on b8d14a84a, before the last changes to the toy and the tile's view, none of which lay anything in a level.
+- CHECKED on the built page, with keys, in real time, upright: the hard room to the way out in 18 s, and the play written down.
+- NOT RUN: drawcheck, the whole suite, a real phone, touch from end to end.
