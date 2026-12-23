@@ -8,11 +8,11 @@
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import type { Platform } from '../types.ts';
 import { sound } from '../audio.ts';
-import { BOUGH, callsHim, fellPast, ladderAt, newSleep, SLEEP, sleepTime, stepSleep, type BloomLaid, type Glass, type SleepEvent, type SleepRun } from '../sleepBloom.ts';
+import { answerOrder, BOUGH, breathAt, callsHim, fellPast, holds, ladderAt, newSleep, SLEEP, sleepTime, stepSleep, type BloomLaid, type Glass, type SleepEvent, type SleepRun } from '../sleepBloom.ts';
 
 const NONE: Glass & { spots: ReadonlyArray<{ x: number; y: number }> } = { fingers: 0, begun: 0, held: false, moves: 0, breaks: 0, away: false, spots: [] };
 /** the look (world px): the stem's height, a petal's length, the glow; the ring under a finger: its size, how far it lifts and how long one takes */
-const LOOK = { stem: 112, petal: 30, glow: 150, ring: 34, lift: 74, every: 1.3, night: '5, 6, 12', gold: '255, 226, 130', pale: '236, 236, 255' } as const;
+const LOOK = { stem: 112, petal: 30, glow: 150, ring: 34, lift: 74, every: 1.3, night: '5, 6, 12', gold: '255, 226, 130', warm: '255, 158, 84', pale: '236, 236, 255' } as const;
 /** the part of the painted yawn he plays (its frames: the mouth opening to the arms coming down), over what is left of the count */
 const YAWN = { from: 14, to: 46 } as const;
 /** the fireflies of one place: how many, how far they hang loose from it (px), and how near him they part (px) */
@@ -33,6 +33,10 @@ export class SleepPiece implements StagePiece {
   private lean: number[];
   private under: number | null = null;
   private yawnAt: number | null = null;
+  /** the order the lights answer in, and breaths heard since he slept */
+  order: number[] = [];
+  private breaths = 0;
+  private since = 0;
 
   constructor(readonly rows: readonly BloomLaid[], host: PieceHost) {
     const g = host.glass?.();
@@ -46,7 +50,7 @@ export class SleepPiece implements StagePiece {
     return has >= 0 ? has : this.runs.findIndex((r) => r.ready);
   }
   holdsHim(): boolean {
-    return this.runs.some((r) => r.phase === 'asleep' || r.phase === 'joining');
+    return this.runs.some(holds);
   }
 
   step(dt: number, host: PieceHost) {
@@ -59,6 +63,7 @@ export class SleepPiece implements StagePiece {
       if (r.ready && !was && callsHim(r)) this.on(i, 'call', host);
       this.lean[i] += ((r.phase === 'awake' && near ? Math.max(-1, Math.min(1, (p.x - l.x) / 40)) : 0) - this.lean[i]) * Math.min(1, dt * 6);
       const busy = r.phase === 'asleep' || r.phase === 'joining';
+      if (r.phase === 'asleep' && r.t >= this.breaths * SLEEP.breath) { this.breaths++; sound.playSleepBreath(); }
       if (r.ready || busy || (r.phase === 'done' && r.dark > 0)) {
         mine = true;
         // (his idle rotation is held off here, or he waves in the middle of falling asleep)
@@ -87,7 +92,8 @@ export class SleepPiece implements StagePiece {
     else if (what === 'touched') this.yawnAt = null;
     else if (what === 'eyes' && r.count > 0) this.yawnAt = host.t + (SLEEP.yawn - SLEEP.eyes);
     else if (what === 'line') host.say?.(l.line!);
-    else if (what === 'asleep') { this.yawnAt = null; host.player.vx = 0; }
+    else if (what === 'asleep') { this.yawnAt = null; this.breaths = 0; this.since = host.t; host.player.vx = 0; }
+    else if (what === 'start') this.order = answerOrder(this.lights(l, host, 0).at, host.glass?.().spots.at(-1));
     else if (what === 'light') sound.playBloomLight(r.lit - 1);
     else if (what === 'awake') for (const id of l.boughs) this.plat(host, id).broken = false;
   }
@@ -114,7 +120,7 @@ export class SleepPiece implements StagePiece {
       }
       if (l.walker && l.walker.x1 > x0 && l.walker.x0 < x1) this.walker(ctx, l.walker, l.floor, host.t);
       if (r.phase === 'awake') l.wakes.forEach((w, k) => { if (w.x > x0 && w.x < x1) this.flies(ctx, w.x, w.y, k, host); });
-      if (r.phase === 'done') for (const w of l.wakes) if (w.x > x0 && w.x < x1) this.bough(ctx, w.x, w.y, w.w ?? BOUGH.w);
+      if (r.phase === 'done' && r.t >= SLEEP.spread) for (const w of l.wakes) if (w.x > x0 && w.x < x1) this.bough(ctx, w.x, w.y, w.w ?? BOUGH.w);
       if (l.x > x0 && l.x < x1) this.bloom(ctx, l, r, this.lean[i], host.t);
     });
   }
@@ -202,6 +208,15 @@ export class SleepPiece implements StagePiece {
     for (let j = 0; j < n; j++) { ctx.beginPath(); ctx.arc(x - w / 2 + (w * (j + 0.5)) / n, y + 7 * k, 5.4 * k, 0, Math.PI * 2); ctx.fill(); }
   }
 
+  /** where a row's lights stand on the glass (view px), and their size. A dream can hold what the view can't: they stand together beside him
+   *  where they fit (e 0), and go out to their own places as he wakes (e 1) */
+  lights(l: BloomLaid, host: PieceHost, e: number): { at: Array<{ x: number; y: number }>; k: number } {
+    const v = host.view, w = v.w, xs = l.wakes.map((b) => b.x - (b.w ?? BOUGH.w) / 2 - v.x), xe = l.wakes.map((b) => b.x + (b.w ?? BOUGH.w) / 2 - v.x), x0 = Math.min(...xs), x1 = Math.max(...xe);
+    const over = x0 < 12 || x1 > w - 12, from = over ? Math.min(Math.max(12, host.player.x - v.x + 46), w * 0.4) : x0, room = over ? w - 20 - from : x1 - x0;
+    const fit = Math.min(1, room / (x1 - x0)), k = fit + (1 - fit) * e, left = (over ? Math.min(from, w - 20 - (x1 - x0) * fit) : x0) * (1 - e) + x0 * e;
+    return { k, at: l.wakes.map((b) => ({ x: left + (b.x - v.x - x0) * k, y: b.y - v.y })) };
+  }
+
   /** over everything: the dark from the far edges in toward him, the lights in it, and the rings under resting fingers */
   private drawScreen(ctx: CanvasRenderingContext2D, host: PieceHost) {
     const v = host.view, p = host.player;
@@ -209,7 +224,7 @@ export class SleepPiece implements StagePiece {
       if (r.dark <= 0) return;
       const l = this.rows[i], w = v.w, h = v.h, sx = p.x - v.x, sy = p.y - v.y - 45, far = Math.hypot(w, h);
       const d = r.dark, inner = far * 0.52 * (1 - d) ** 1.3, outer = inner + 60 + far * 0.4 * (1 - d), asleep = r.phase !== 'awake';
-      if (asleep) { ctx.fillStyle = `rgba(${LOOK.night}, ${r.phase === 'done' ? d : 1})`; ctx.fillRect(0, 0, w, h); }
+      if (asleep) { ctx.fillStyle = `rgba(${LOOK.night}, ${r.phase === 'done' ? d * d * (3 - 2 * d) : 1})`; ctx.fillRect(0, 0, w, h); }
       else {
         const g = ctx.createRadialGradient(sx, sy, inner, sx, sy, outer);
         g.addColorStop(0, `rgba(${LOOK.night}, ${Math.max(0, (d - 0.75) * 2.4)})`);
@@ -218,16 +233,16 @@ export class SleepPiece implements StagePiece {
         ctx.fillRect(0, 0, w, h);
       }
       if (!asleep) return;
-      // (a dream can hold what the view can't: the lights stand together where they fit, and go out to their places as he wakes)
-      const xs = l.wakes.map((b) => b.x), mid = (Math.min(...xs) + Math.max(...xs)) / 2, wide = Math.max(...xs) - Math.min(...xs) + 190;
-      const u = r.phase === 'done' ? 1 - d : 0, e = u * u * (3 - 2 * u), fit = Math.min(1, (w - 40) / wide), k = fit + (1 - fit) * e;
-      const cx = (fit < 1 ? w / 2 : mid - v.x) * (1 - e) + (mid - v.x) * e, a = r.phase === 'done' ? d : 1;
-      l.wakes.forEach((b, n) => {
-        const x = cx + (b.x - mid) * k, y = b.y - v.y;
-        if (n < r.lit) { this.glow(ctx, x, y + 6, 70, LOOK.gold, 0.45 * a); this.bough(ctx, x, y, (b.w ?? BOUGH.w) * k, k, a); return; }
-        this.glow(ctx, x, y + 6, 34, LOOK.gold, (0.4 + 0.1 * Math.sin(host.t * 1.7 + n)) * a);
-        ctx.fillStyle = `rgba(255, 244, 190, ${a})`;
-        ctx.beginPath(); ctx.arc(x, y + 6, 5, 0, Math.PI * 2); ctx.fill();
+      // (the lights breathe with him from the first black frame, and the place where he lies is warm: the picture is asleep, not gone)
+      const b = breathAt(host.t - this.since), low = r.phase === 'done' ? d : 1;
+      this.glow(ctx, sx, sy + 12, 74 + 14 * b, LOOK.warm, (0.2 + 0.12 * b) * low);
+      const u = r.phase === 'done' ? Math.min(1, r.t / SLEEP.spread) : 0, on = this.lights(l, host, 1 - (1 - u) ** 3), a = r.phase === 'done' ? Math.min(1, (SLEEP.wake - r.t) / (SLEEP.wake - SLEEP.spread)) : 1;
+      on.at.forEach((q, n) => {
+        const lit = r.phase === 'done' || this.order.indexOf(n) < r.lit && r.lit > 0;
+        if (lit) { this.glow(ctx, q.x, q.y + 6, 70, LOOK.gold, 0.45 * low); this.bough(ctx, q.x, q.y, (l.wakes[n].w ?? BOUGH.w) * on.k, on.k, a); return; }
+        this.glow(ctx, q.x, q.y + 6, 30 + 18 * b, LOOK.gold, 0.42 + 0.3 * b);
+        ctx.fillStyle = `rgba(255, 244, 190, ${0.85 + 0.15 * b})`;
+        ctx.beginPath(); ctx.arc(q.x, q.y + 6, 4.5 + 2.5 * b, 0, Math.PI * 2); ctx.fill();
       });
     });
     this.rings(ctx, host);

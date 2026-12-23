@@ -461,7 +461,7 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   // (ENG-W7DIG: the carved wall he goes into and digs)
   dig: { id: DIG_TOY, layout: (s) => digToyLayout(s), from: '7-1', cfg: { asides: false } },
   // (ENG-W8SLEEP: both thumbs off by a night bloom, on 1-1's config)
-  sleep: { id: SLEEP_TOY, layout: sleepToyLayout, from: '1-1', cfg: { asides: false } },
+  sleep: { id: SLEEP_TOY, layout: sleepToyLayout, from: '1-1', cfg: { objectiveType: 'sprint', targetCount: 0, asides: false } },
   faces: { id: FACE_TOY, layout: faceToyLayout, from: '7-1', cfg: { asides: false } },
 };
 const toyOf = (id: string) => Object.values(TOYS).find((t) => t.id === id);

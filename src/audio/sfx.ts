@@ -321,6 +321,12 @@ export const SFX: Record<string, Fx> = {
     tone(core, { t, f0: f, dec: 0.55, attack: 0.015, peak: 0.14, dst: d });
     tone(core, { t, f0: f * 2, dec: 0.3, attack: 0.015, peak: 0.04, dst: d });
   },
+  /** his breath, asleep in the dark (pieces/sleepPiece.ts): in, and out a little lower and longer */
+  sleepBreath(core) {
+    const t = core.ctx.currentTime, d = out(core, 0.8);
+    noise(core, { t, type: 'bandpass', f0: 380, f1: 560, q: 1.4, attack: 0.9, peak: 0.075, dec: 0.6, dst: d, pink: true });
+    noise(core, { t: t + 1.8, type: 'bandpass', f0: 460, f1: 240, q: 1.2, attack: 0.5, peak: 0.1, dec: 1.4, dst: d, pink: true });
+  },
 
   /** a stone with a face hears him (pieces/facePiece.ts): one low note from inside the stone, at once, with a knock of grit on its front */
   stoneHears(core) {

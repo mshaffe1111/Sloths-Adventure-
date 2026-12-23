@@ -39,8 +39,11 @@ export const SLEEP = {
   eyes: 0.6, yawn: 1.0,
   /** a touch brings it all back within this (s) */
   back: 0.2,
-  /** the lights join up over this long, all of them (s), and the picture comes back over this long */
-  join: 2.0, wake: 0.6,
+  /** the lights join up over this long, all of them (s): the first on the frame the finger lands. Then the picture comes back over `wake`: the
+   *  lights go out to their places in the first `spread` of it, and he is up at `up` (s) */
+  join: 2.0, wake: 1.0, spread: 0.6, up: 0.5,
+  /** one breath of his, in and out: the lights and the warm place where he lies swell with it (s) */
+  breath: 4.2,
   /** a finger that has not moved him for this long is resting (s), and the ladder from there: his eyes once, the line, asleep */
   rests: 1.0, ladder: { eyes: 5, line: 9, asleep: 14 },
   /** his eyes stay half shut this long on the ladder (s) */
@@ -126,6 +129,15 @@ export interface SleepRun {
 export const newSleep = (g?: Glass): SleepRun => ({ phase: 'awake', ready: false, count: 0, rest: 0, armed: true, t: 0, open: 0, dark: 0, eyes: 0, lit: 0, said: false, falls: 0, calling: 0, by: null,
   was: { begun: g?.begun ?? 0, moves: g?.moves ?? 0, breaks: g?.breaks ?? 0 } });
 
+/** a piece of him is still asleep: his thumbs do not reach him */
+export const holds = (r: SleepRun): boolean => r.phase === 'asleep' || r.phase === 'joining' || (r.phase === 'done' && r.t < SLEEP.up);
+/** his breath at t s into the dark, 0..1: full and out again */
+export const breathAt = (t: number): number => 0.5 - 0.5 * Math.cos((2 * Math.PI * t) / SLEEP.breath);
+/** the order the lights answer in: the one nearest the finger first, then outward from it */
+export function answerOrder(at: ReadonlyArray<{ x: number; y: number }>, finger?: { x: number; y: number }): number[] {
+  const k = finger ? at.reduce((b, q, i) => (Math.hypot(q.x - finger.x, q.y - finger.y) < Math.hypot(at[b].x - finger.x, at[b].y - finger.y) ? i : b), 0) : 0;
+  return at.map((_, i) => i).sort((a, b) => Math.abs(a - k) - Math.abs(b - k) || a - b);
+}
 /** where on the ladder a resting finger is (s), under 0 before it rests */
 export const ladderAt = (r: SleepRun): number => r.rest - SLEEP.rests;
 const toward = (v: number, to: number, d: number): number => (v < to ? Math.min(to, v + d) : Math.max(to, v - d));
@@ -141,7 +153,7 @@ export function stepSleep(r: SleepRun, dt: number, i: SleepIn, seconds: number, 
 
   if (r.phase === 'asleep') {
     // (nothing moves until a finger comes down; the one that never left, when it moves)
-    if (!broke && (touched || moved)) { r.phase = 'joining'; r.t = 0; out.push('start'); }
+    if (!broke && (touched || moved)) { Object.assign(r, { phase: 'joining', t: 0, lit: Math.min(1, boughs) }); out.push('start'); if (boughs) out.push('light'); }
     return out;
   }
   if (r.phase === 'joining') {
@@ -152,7 +164,7 @@ export function stepSleep(r: SleepRun, dt: number, i: SleepIn, seconds: number, 
   }
   if (r.phase === 'done') {
     r.dark = Math.max(0, 1 - r.t / SLEEP.wake);
-    r.eyes = r.t < SLEEP.wake / 2 ? 1 : 0;
+    r.eyes = r.t < SLEEP.up ? 1 : 0;
     return out;
   }
 

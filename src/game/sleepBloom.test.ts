@@ -8,8 +8,10 @@ import { layDirect, type Setting } from './direct/lay.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { InputEngine } from './inputEngine.ts';
 import { SleepWatch } from './sleepWatch.ts';
-import { bloomFaults, setRestToSleep, SLEEP, SLEEP_START, SLEEP_TRY, trySleep, type SleepRun } from './sleepBloom.ts';
+import { answerOrder, bloomFaults, breathAt, setRestToSleep, SLEEP, SLEEP_START, SLEEP_TRY, trySleep, type SleepRun } from './sleepBloom.ts';
 import type { SleepPiece } from './pieces/sleepPiece.ts';
+import { sound } from './audio.ts';
+import { play } from '../../tools/difficulty/sleepHand.ts';
 import { clipPick } from './heroClips.ts';
 
 const SET: readonly Setting[] = ['normal', 'easy'];
@@ -74,6 +76,46 @@ for (const s of SET) for (const seconds of SLEEP_TRY) test(`${s}, ${seconds} s: 
   assert.deepEqual(said(t).filter((w) => w !== 'near'), ['open', 'eyes', 'asleep', 'start', ...Array(5).fill('light'), 'awake']);
   until(t, () => t.sim.p.x > T.edge1 + T.gap + 30, 12, { right: true });
   assert.ok(Math.abs(t.sim.p.y - T.floor) < 2, 'walked over on the lights');
+});
+
+test('in the black the lights breathe from the first frame, and his breath is heard', () => {
+  const heard: number[] = [], was = sound.playSleepBreath;
+  const t = toy();
+  sound.playSleepBreath = () => { heard.push(t.sim.t); };
+  try {
+    by(t); t.lay(0);
+    until(t, () => t.r.phase === 'asleep', 3);
+    const at = t.sim.t;
+    t.go(SLEEP.breath * 2 + 0.5);
+    assert.equal(heard.length, 3);
+    assert.ok(heard[0] - at < DT * 2 && near(heard[1] - heard[0], SLEEP.breath), heard.join());
+    assert.ok(breathAt(0) < 0.01 && breathAt(SLEEP.breath / 2) > 0.99);
+  } finally { sound.playSleepBreath = was; }
+});
+
+test('the light under the finger answers first, on the next frame, and the rest go outward from it', () => {
+  assert.deepEqual(answerOrder([0, 1, 2, 3, 4].map((k) => ({ x: k * 40, y: 0 })), { x: 118, y: 9 }), [3, 2, 4, 1, 0]);
+  for (const k of [0, 2, 4]) {
+    const t = toy(), host = (t.sim.e as unknown as { pieceHost: Parameters<SleepPiece['lights']>[1] }).pieceHost, glass = host.glass!;
+    by(t); t.lay(0);
+    until(t, () => t.r.phase === 'asleep', 3);
+    t.go(1);
+    const q = t.piece.lights(t.piece.rows[0], host, 0).at[k];
+    host.glass = () => ({ ...glass(), spots: [{ x: q.x + 9, y: q.y - 12 }] });
+    t.lay(1); t.sim.frame({});
+    assert.deepEqual([t.r.phase, t.r.lit, t.piece.order[0]], ['joining', 1, k]);
+  }
+});
+
+test('he is held until he is up, and the lights are in their places before he can be on them', () => {
+  const t = toy();
+  by(t); t.lay(0); until(t, () => t.r.phase === 'asleep', 3); t.lay(1);
+  until(t, () => t.r.phase === 'done', 3, { right: true });
+  const at = t.sim.p.x, s = t.sim.t;
+  until(t, () => t.sim.p.x > at + 1, 2, { right: true });
+  assert.ok(t.sim.t - s >= SLEEP.up - DT);
+  until(t, () => t.sim.p.x > T.edge1, 2, { right: true });
+  assert.ok(t.sim.t - s > SLEEP.spread);
 });
 
 test('a thumb down before it is over: a blink, all of it back in 0.2 s, and the count starts from nothing', () => {
@@ -302,4 +344,11 @@ test('by a bloom he does nothing else: no other idle clip plays', () => {
   by(t);
   const calm = { hurtUntil: 0 } as unknown as Parameters<typeof clipPick>[2];
   for (let i = 0; i < 30 * 12; i++) { t.sim.frame({}); if (t.r.ready) assert.equal(clipPick(t.sim.p as never, t.sim.t, calm), null); }
+});
+
+test('three hands and one that never lets go reach the way out, at the shortest and the longest (tools/difficulty/sleepHand.ts)', () => {
+  for (const s of SET) for (const b of [1.5, 3]) for (const who of ['sure', 'child', 'never'] as const) for (const seed of [1, 2]) {
+    const q = play(s, b, who, seed);
+    assert.ok(q.done, `${s} ${b} ${who} ${seed}: at ${q.at}`);
+  }
 });

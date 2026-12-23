@@ -8,7 +8,7 @@ import type { Glass, SleepRun } from './sleepBloom.ts';
 
 export interface BloomPlay {
   row: number;
-  /** first READY by it, and first with no finger left (game s) */
+  /** first READY by it, and the last time no finger was left (game s): the count he slept by */
   ready: number;
   off: number | null;
   /** fingers down when he came to it, and each lift: s after READY, and the fingers left */
@@ -47,7 +47,7 @@ export class SleepWatch {
         continue;
       }
       if (!b) continue;
-      if (e.what === 'open') b.off ??= e.t;
+      if (e.what === 'open') b.off = e.t;
       else if (e.what === 'touched') b.back.push(this.count);
       else if (e.what === 'line') b.line = true;
       else if (e.what === 'asleep') { b.asleep = e.t; b.by = piece.runs[e.row].by; }

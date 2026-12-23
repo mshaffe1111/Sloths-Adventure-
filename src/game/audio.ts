@@ -302,6 +302,7 @@ class SoundEngine {
   playPot(step: number) { this.c.fx('kettle', step); }
   /** a night bloom opens; one light of the dream joins the last (pieces/sleepPiece.ts) */
   playBloomOpen() { this.c.fx('bloomOpen'); }
+  playSleepBreath() { this.c.fx('sleepBreath'); }
   playBloomLight(k: number) { this.c.fx('bloomLight', k); }
   /** a stone with a face hears him: one low stone note (pieces/facePiece.ts) */
   playStoneHears() { this.c.fx('stoneHears'); }
