@@ -106,7 +106,7 @@ export function pullToyLayout(setting: Setting): DirectLayout {
       {
         name: 'C all but one', x0: T.last.x1, x1: T.width, floors: [land(T.last.x1, T.pool.x0), bed(T.pool.x0, T.pool.x1), land(T.pool.x1, T.width)], flags: [{ x: T.last.x1 + 190, floor: LAND }],
         inDark: [{ who: 'otterBasket', x: T.last.x1 + 34, y: LAND, left: true }, { who: 'otter', x: T.last.x1 + 92, y: LAND }],
-        water: [{ kind: 'gray', x0: T.pool.x0, x1: T.pool.x1, y: TOP, bed: BED, roots: [{ x0: T.pool.x0 + 130, x1: T.pool.x0 + 250, up: 22 }, { x0: T.pool.x0 + 340, x1: T.pool.x0 + 460, up: 22 }] }],
+        water: [{ kind: 'gray', x0: T.pool.x0, x1: T.pool.x1, y: TOP, bed: BED, roots: [{ x0: T.pool.x0 + 70, x1: T.pool.x0 + 250, up: 22 }, { x0: T.pool.x0 + 320, x1: T.pool.x0 + 490, up: 22 }] }],
         roofLeaves: [{ vine: { x: T.pool.x0 + 190, top: FOOT - 330, foot: FOOT - 110 }, light: { x: T.pool.x0 + 330, r: 210 }, kind: 'shut', id: 'one' }],
       },
     ],
