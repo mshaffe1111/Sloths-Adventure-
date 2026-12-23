@@ -8,6 +8,7 @@
  */
 import { trackAtlas } from './atlasLoader.ts';
 import { drawSwingLianaArt } from './protoArt.ts';
+import { drawPaperBird, type PaperBird } from './strokeBirds.ts';
 import { STROKE, type InkClimb, type InkRoot, type StrokeLine } from './stroke.ts';
 
 type Ctx = CanvasRenderingContext2D;
@@ -159,6 +160,8 @@ export function inkPieces(roots: readonly InkRoot[], climbs: readonly InkClimb[]
     }
   }
   for (const r of roots) {
+    // (a paper bird is drawn by its own hand, never in colour: strokeBirds.ts)
+    if (r.look === 'heron') continue;
     const name: InkFrame = r.creak ? 'creak' : (r.look ?? 'shelf'), f = INK_FRAMES[name], w = r.x1 - r.x0, n = Math.max(1, Math.round(w / 330)), one = w / n, pic = Math.ceil((one * f.over) / 40) * 40;
     for (let i = 0; i < n; i++) {
       const m = r.x0 + (i + 0.5) * one, k = pic / f.w;
@@ -659,6 +662,7 @@ export interface PictureOf {
   pieces: readonly InkPiece[];
   seen: readonly Seen[];
   inked: Inked;
+  birds: readonly PaperBird[];
   lianas: ReadonlyArray<{ x: number; top: number; bottom: number }>;
   /** water that lies at the foot of it (its top) */
   water: ReadonlyArray<{ x0: number; x1: number; y: number }>;
@@ -698,6 +702,7 @@ export class Picture {
       return;
     }
     this.onto((c) => {
+      for (const b of of.birds) drawPaperBird(c, b, 0, true);
       for (const l of of.lianas) drawInkLiana(c, l.x, l.top, l.bottom - l.top, 0, of.colour);
     });
     this.done = true;
