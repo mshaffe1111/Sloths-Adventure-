@@ -25,4 +25,4 @@ No: the basket is this level's own. The four hops between (rings in the gap, sti
 
 ## Small
 - The first card, "I'm saving a joke for halfway", stays up at least nine seconds, over four jumps (f111 to f381).
-- The recorded plays part from the page **upright** at the crux's flag (36 and 42 px, two plays, both near x 12,850), as in 6-1 near x 25,100. Both levels have the same row there, `lookAlong`, which moves only the upright picture. Sideways both are exact. So an upright tape of these two levels stops there; a real player is not touched by it.
+- The recorded plays part from the page **upright** at the crux (36 and 42 px, two plays, both near x 12,850; the flag is at 12,920), as in 6-1 near x 25,100 (its flag: 24,996). Both cruxes have a `lookAlong`: upright, the world is held while the picture goes along the stretch and back; sideways it is not. The recording knows no such hold, so its presses run out of step. That is how I read the code; I did not test it by taking the row out. Sideways both are exact. It is the recording's fault, not the level's, and it means nobody has yet watched the end of 6-1 or 6-5 upright by tape.
