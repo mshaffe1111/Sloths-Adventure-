@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8. Wed 12-23, 8:31 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYN8wYBCXvN3ZxMVwY8. Wed 12-23, 8:43 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 The lead's branch is `claude/practical-hopper-ddpvwh` (this session can push only there). Helpers read RULES.md, the cards and the methods from
@@ -82,6 +82,12 @@ has gone through it at phone size, start to finish, both shapes, AND Matt has se
   5-6 COLD READ (DIRECT-58 cac099f1d): six finds, all real, each with an owner. DIRECT-56 b50ac1b4c: forest, clearing, dusk in; "Sorry!" seen in 4 of 4 plays; its new sheets NOT pushed yet, asked. 5-9 look ACCEPTED (5af95eb9e), merges the join.
   SPEED, one cause upright (REL-51): while the view zooms, every soft light is painted anew each frame. First cure 5-4 1.36 to 1.07, 5-9 1.24 to 1.00, 5-8 1.23 to 1.18 (REPORTED, not proven: no lock, tests or drawcheck). 5-7 1.31 still, its great tree next.
   WORLD 6 WATER (t-eng-w6a 597d0d914): rings ACCEPTED, light clears gray ACCEPTED by eye but its box shape (earth cut by the lamp) goes back; lock and tests running.
+- **8:43 AM, lane look 4.** JOIN TIP d917bad59424de9338fb39c81541d355dfcfbb78 (adds 5-8's door light 2f2e03e4e, ACCEPTED; five test files now ask played stages). gen2/darkBots NOT JUDGED (stopped at 50 min), running alone. 8-4 may not be left out
+  of the general check: teach the check the jar; its flags 7,582 px apart = a named find for World 8's rebuild; asked what live main says. artUse red: eight undrawn World 5 props to go with their rows.
+  5-6: six places ACCEPTED (1d5b47fbf); bow and lit stair ACCEPTED (565ccf4d4); left: name card he stands on, bots, lock, drawcheck, frame time, play. Silk threads for the butlers' swings (a leafy rope means "climb me"): DIRECT-58, by 10:15, live pairs first.
+  5-9, THE RISK: cold read (t-direct-58 f82137df9), five finds, all stand. The last replay is EMPTY in 4 of 8 runs: does not ship until cured with a test. The lead's yes to 27 in 100 is WITHDRAWN: hand v1 read the stage's clock in rooms; room 13's leap is
+  4/9/49, about 14 with the tune; crux to be made harder (35 to 50 ordinary, child at most 70, Easy child at most 25). HAND 1.1 allowed: two lines in goingOf, levels without rooms the same to the digit. Word from DIRECT-59 by 10:45 whether 11:30 holds.
+  5-5: 91bcb94e1 plays clean; upright 1.16/1.18x (was 1.02) from the mist cure: ENG-LIGHT told to make it cheaper, second cure no dearer. REL-51: strips + soft lights as one hash before 10:00 (at most 7 of 255 off; REPORTED). 5-7: nothing new since 82696be27 (8:11), asked.
 
 ## Lanes (all on Opus 5.6; all running from 6:26 AM 12-23 but the resting ones)
 DIRECT-55 session_01FhBbYMTA8EL4Qp4ya7AH7K | DIRECT-56 session_01FhBbYKFw9T7FoCtTwYtyMt | DIRECT-57 session_01FhBbYNQ57hHgAAczi5PGfS | DIRECT-58 session_01FhBbYM5cpzCauXkxtV3aSX |
