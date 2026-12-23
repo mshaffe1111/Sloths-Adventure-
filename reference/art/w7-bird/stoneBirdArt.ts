@@ -163,6 +163,11 @@ const moss = () =>
     const d = 'M-25 -29 C-20 -38 -9 -43 0 -41.6 C1 -39 -3 -39.4 -4 -36 C-6 -38 -8 -37 -9 -33 C-12 -36 -14 -34 -16 -29 C-19 -32 -22 -28 -25 -29 Z';
     stone(g, d, { base: MOSS, ink: 1.8, more: () => { g.fillStyle = MOSS_LIT; g.fill(new Path2D('M-23 -31 C-17 -39 -9 -42 -1 -41.6 C-9 -39 -16 -36 -21 -30 Z')); } });
   });
+/** a chip of stone: a small sharp flake with a lit side, two shapes of it */
+const chip = (k: number) =>
+  bake('chip' + k, -6, -6, 12, 12, (g) => {
+    stone(g, k ? 'M-4 1 L-1 -4 L4 -2 L2.4 3 L-2 3.6 Z' : 'M-3.6 -2.6 L2 -4 L4.2 1 L0 2 L-2.4 4 Z', { base: '#8b8f87', lit: 'M-6 -6 L6 -6 L3 -1 L-3 0 Z', ink: 1.5 });
+  });
 const foot = () =>
   bake('foot', -8, -7, 18, 10, (g) => {
     stone(g, 'M-4 -6 L2 -6 L8 -1 L7 1 L3 0.4 L2 1.4 L-1.4 0.4 L-4 1.2 L-6 0 Z', { base: '#b08a48', ink: 1.8 });
@@ -226,10 +231,9 @@ export function drawStoneBird(ctx: C, x: number, y: number, pose: StoneBirdPose,
     // (grit shaken loose as it wakes)
     if (pose === 'wakes' && t > 0.1) {
       const s = t - 0.1;
-      ctx.fillStyle = '#8b8f87';
-      for (let i = 0; i < 6; i++) {
-        const gx = -24 + i * 9 + (i % 2 ? 1 : -1) * s * 22, gy = -40 + (i % 3) * 6 + s * s * 260 - s * 24;
-        if (gy < 4) ctx.fillRect(gx, gy, 2.6 - (i % 3) * 0.5, 2.4 - (i % 2) * 0.6);
+      for (let i = 0; i < 7; i++) {
+        const gx = -34 + i * 6 + (i % 2 ? 1 : -1.4) * s * 26, gy = -34 + (i % 3) * 7 + s * s * 260 - s * 24, r = 2.9 - (i % 3) * 0.6;
+        if (gy < 3) at(ctx, gx, gy, i * 1.9 + s * (i % 2 ? 7 : -9), chip(i % 2), r / 3);
       }
     }
   }
