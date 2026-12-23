@@ -179,7 +179,7 @@ export function build59(s: Setting, only?: readonly string[], joined = true): Bu
   beats.push({ name: 'the empty room, said', x0: 3290, x1: 3730, says: [say(3370, 2121, LINES_59.empty, 'Dot'), say(3685, 2121, LINES_59.emptyOut, 'Pokey')] });
   at('round');
   // (a rest, and the golden post: 280 px on, two rests stand 260 apart at least)
-  beats.push({ name: 'the golden post', x0: 4170, x1: 4650, floors: [g(4410, 4650, 2161)], flags: [flag(4240, 2121)], petals: petal([4310, 2121], [4450, 2161]), lights: [candle(4380, 2121), candle(4600, 2161)],
+  beats.push({ name: 'the golden post', x0: 4170, x1: 4650, floors: [g(4410, 4650, 2161)], flags: [flag(4240, 2121)], petals: petal([4310, 2121], [4585, 2161]), lights: [candle(4380, 2121), candle(4600, 2161)],
     ...POST_59({ x: W.post[0], floor: y(W.post[1]) }), says: [{ ...say(4430, 2161, LINES_59.post, 'Dot'), on: 'orchid:taken' }] });
   by([4290, 2121], [4520, 2161]);
   at('same');
