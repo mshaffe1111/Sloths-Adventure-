@@ -159,6 +159,10 @@ test('every picture is the one square board, and hands back one thing: the squar
   const g = new DigGame(DIG_SMALL, 1), was = [...g.dug];
   road(g, [[3, 0], [3, 2], [1, 2], [3, 2], [3, 4]], 0);
   assert.deepEqual(g.squares.map((q) => `${q.x},${q.y}`), ['3,1', '3,2', '2,2', '1,2', '3,3', '3,4']);
+  // (up through the earth into the open air he came in by: that was never his)
+  const up = new DigGame(DIG_SMALL, 1);
+  road(up, [[3, 0], [3, 2], [5, 2], [5, 0]], 0);
+  assert.deepEqual(up.squares.map((q) => `${q.x},${q.y}`), ['3,1', '3,2', '4,2', '5,2', '5,1']);
   // (a room he opens is his too, every square of it; one he never opened is not)
   const r = new DigGame(DIG_SMALL, 1);
   road(r, [[3, 0], [3, 6], [2, 6]], 0);
