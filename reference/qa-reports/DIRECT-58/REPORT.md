@@ -76,20 +76,13 @@ CHECKED on c982bfaf8 (12-23, J8 2aefee463 merged in; the level is unchanged sinc
 - castBots 360 of 360 to the door, 0 hearts (five kinds of player, both settings, 40 seeds; logs/j8/castBots-5-8.txt).
 - The BUILT page, start to door, upright and sideways, 0 hearts: a grown-up on Normal, 155 s (look-again/play-j8/, a still every 3 s, all looked at); a child
   on Easy, 334 s.
-- Frame time against 4-3 with the folding flowers (5e2931f05), in turns (bar 1.2x): upright 1.05x middle, 1.11x slowest twentieth; sideways 0.95x and 1.03x.
-  Slowest place: the wave, x 21,000 to 23,000. One frame of 113 to 135 ms at x 10,506 (sideways 10,173), on J8 too. REL-51 has it.
-- The lock on 102 stages x 16 layouts x both settings against J8: only 5-8 moved.
-- The level's 14 tests, the moon's 23, types, generality.
+- Frame time against 4-3, in turns on one quiet machine, upright: middle 0.95x, slowest twentieth 1.05x (bar 1.2x). A first run with other work beside it
+  read 1.47x. Sideways, that first run: 0.92x and 1.01x. Slowest place: the wave, x 21,000 to 23,000. One frame of 125 ms at x 10,506, on J8 too. REL-51 has it.
+- The lock on 15 stages x 16 layouts x both settings against J8, on c6fa9d191: only 5-8 moved.
+- The level's 14 tests, the moon's 22, types, generality.
 NOT RUN by me on this head: the whole unit suite (ENG-W5JOIN runs it on the join).
 
 LEFT, worst first
 1. A person's hands on the full ask and the wave. The hand's habits are guesses.
 2. An ear on the wave's notes: only the calls are proven.
 3. The one long frame at x 10,506 and the wave's cost (REL-51).
-
-## 4-9's two glides (the lead's extra job, 12-23; accepted by the lead)
-At x 27,908 and 29,629 he left a short ledge toward bare wall: the ledge he flies to is round the tower's side (found by ENG-W5D's waysee; Matt of 4-9:
-"Dont know where to climb"). Each glide has a petal in the open on the line he flies and one where he goes out of sight (4-9-glides/, old beside new).
-The four were ring 5's own; the count stays 61. The longest stretch of the ring with no petal grew from about 1,550 to 1,900 px, with the door in it.
-waysee: both led, both shapes, both settings (4-9-glides/waysee-after.txt). The lock: only 4-9's petals moved.
-castBots seeds 1 to 40, five kinds of player, both settings: 360 of 360, 0 hearts. Built page, a grown-up on Normal, both shapes: door, 0 hearts, 201 s.

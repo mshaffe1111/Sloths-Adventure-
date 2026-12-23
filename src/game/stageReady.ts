@@ -34,7 +34,7 @@ import type { Carving } from './w5Kit.ts';
 import { backdropReady, setsReady, revealSet, stageUsesCanopy } from './paintedBackdrops.ts';
 import { perfNote } from './perfLog.ts';
 import { warmGroundKinds } from './terrain.ts';
-import { warmEnds, warmLooseEnd } from './protoArt.ts';
+import { warmEnds } from './protoArt.ts';
 import { builtStageKeys, revealOf, type BuiltStage, type RevealStrips } from './stageManifest.ts';
 import { readyInvDress } from './art/invDress.ts';
 import { letAnimalsGo, preloadEnabled, start } from './stagePreload.ts';
@@ -161,7 +161,6 @@ export async function readyBuiltStage(
   // (and the ground plants those frames met become pictures, stamped from the first frame of play: envKit.ts)
   if (!live()) settleDecorBakes();
   if (!live()) warmEnds(stage.platforms as readonly Platform[]);
-  if (!live() && (stage.vines as ReadonlyArray<{ vineType?: string }> | undefined)?.some((v) => v.vineType === 'swing_liana')) warmLooseEnd(); // (ENG-W6STROKE)
   // (and the earth of the blocks further on, a kind at a time: terrain.ts)
   for (const make of warmGroundKinds(ctx)) {
     if (live() || left() <= 0) break;

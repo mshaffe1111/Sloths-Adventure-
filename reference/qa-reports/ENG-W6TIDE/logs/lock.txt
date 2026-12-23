@@ -1,2 +1,0 @@
-lock on 04c6cacf1af38c33b950b800c3098f8e179f8909 against 9f774e55aa83a824fd5dfbc79bdf18728ec86ecf (16 layouts, both settings): 3264 of 3264 builds the same, 102/102 stages unchanged
-lock on 62730b9ee4c23b79bbcaf25527ebd6a30487a52a (16 layouts, both settings, 102 stages, 3264 builds): 3168 the same as 9f774e55aa83a824fd5dfbc79bdf18728ec86ecf; the other 96 are 4-9, 5-7 and 5-8, moved by the World 5 join that came with the World 6 base: all 96 the same as ecc62b32c. This branch moves no stage.
