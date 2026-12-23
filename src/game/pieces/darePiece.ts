@@ -22,6 +22,8 @@ import { inSight } from '../w5Sight.ts';
 const SEE = 560, HEAR = 760, FLY = 0.8, PAST = 170, RIDDEN = 120;
 /** how long each line stays up (s) */
 const SAY_S = 4;
+/** he stands by pot n (`pot:1` on, in their order): on its own floor, this near its middle (px). A moment a line may wait for; it goes as he goes */
+export const POT_BY = 330;
 /** keepCard's times (s) */
 const CARD = { each: 0.5, after: 15 } as const;
 /** his satchel's mouth, from his middle (px behind him, the way he faces) and his feet (px up), standing and crouched, measured on his
@@ -76,6 +78,7 @@ export class DarePiece implements StagePiece {
    * `CARD.after` s once none stands in his sight any more, every `CARD.each`, the word goes again: up or waiting, it is done
    */
   private cardOut = Infinity;
+  private by: boolean[] = [];
   private keepCard(dt: number, h: PieceHost, inView: boolean): void {
     if (inView) { this.cardOut = 0; return; }
     if (this.cardOut >= CARD.after) return;
@@ -126,6 +129,8 @@ export class DarePiece implements StagePiece {
     });
 
     this.laid.steams.forEach((s, i) => {
+      const by = p.grounded && Math.abs(s.x - mid) < POT_BY && Math.abs(feet - s.floor) < 40;
+      if (by !== this.by[i]) { this.by[i] = by; h.moment?.(`pot:${i + 1}`, by); }
       const was = steamAt(s, this.steams[i].t);
       const riding = !p.grounded && steamLifts(s, this.steams[i].t, mid, feet - 32) && p.vy < 0;
       this.steams[i] = stepSteam(this.steams[i], riding, dt);

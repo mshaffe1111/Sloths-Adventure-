@@ -31,7 +31,7 @@ import { BASKET, DARE_MOMENTS, DARE_TEACH, leafArc } from '../w5Dare.ts';
 import { DOT_LINES } from '../dotLinesData.ts';
 
 /** the level's lines by their dotLinesData id (the lead's words, 12-22: a change is a text edit in that one row) */
-export const LINE_IDS_55 = { keep: 'say.5-5.keep', take: 'say.5-5.take', gift: 'say.5-5.gift', rested: 'say.5-5.rested', rattle: 'say.5-5.rattle', top: 'say.5-5.top', aunt: 'say.5-5.aunt' } as const;
+export const LINE_IDS_55 = { keep: 'say.5-5.keep', take: 'say.5-5.take', gift: 'say.5-5.gift', rested: 'say.5-5.rested', rattle: 'say.5-5.rattle', top: 'say.5-5.top' } as const;
 const line = (id: string): string => {
   const r = DOT_LINES.find((q) => q[0] === id);
   if (!r?.[5]) throw new Error(`5-5: no line '${id}' in dotLinesData.ts`);
@@ -184,13 +184,12 @@ export function build55(s: Setting): DirectLayout {
   beat('5a the third post', 9085, p, { floors: [bough(9085, p, Y.third)], posts: [at(X.gold[2], Y.third)] });
   // (whoever picks the third one leaps with no rest behind him: the full leap, onto the pot's own bank. Easy: the bank reaches out to him)
   beat('5b glide, steam, two notes', p, 11600 + D, {
-    // (beside the teapot he waits by, or not at all: it came by the first leaves, no pot in sight. READ-1, 12-23)
-    says: [{ x: 10680 + D, band: [Y.third + 164, Y.third + 176], passX: X.third + 330, text: LINES_55.aunt, story: 'Dot' }],
+    // (this is the level's fifth teapot: Dot's aunt is said beside it, wayside.ts 'pot:5')
     // (this pot pours steadily, so the glide off the post runs straight up it; breathing, it held a child 30 s at one place)
     // (a missed note: down onto the pot's own bark, back to the pot, and ride again. No vine out of there: hung by the bank it was caught in
     //  the air with both leaves shut, hung by the perch it was a way round the pot. The bank past the notes stands out of any flight)
     floors: [bark(10650 + D - more(200), 11600 + D, Y.third + 170), bough(10884 + D, 11270 + D, Y.third - 130)],
-    steam: [{ x: X.third, floor: Y.third + 170, top: Y.third - 310 }],
+    steam: [{ x: X.third, floor: Y.third + 170, top: Y.third - 310, flip: true }],
     pads: [{ id: 'high', at: [{ x: 11336 + D, y: Y.third - 194, n: 1 }, { x: 11480 + D, y: Y.third - 258, n: 3 }] }],
     petals: [...leapLine(p, Y.third, 585), ...ride(X.third, Y.third - 310), petal(11408 + D, Y.third - 226, 110)],
   });

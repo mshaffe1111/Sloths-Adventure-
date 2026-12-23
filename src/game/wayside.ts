@@ -187,8 +187,9 @@ export const WAYSIDE: Record<number, WorldWay> = {
       2: pokey('half', 'I keep thinking about that table, set for two. A trap only needs one cup.'),
       3: petal('half', 'Somebody baked all night for this. Nobody came.'),
       // (5-4: its story is the level's own lines, direct/level54.ts; the silk bridges' line went with them, 12-22)
-      // (5-5 "The Golden Dare", direct/level55.ts: her aunt in the teapot is the level's own line now, said beside a teapot; as the light turned it came by the
-      //  first leaves, no pot in sight. READ-1, 12-23)
+      // (5-5 "The Golden Dare", direct/level55.ts: as he stands by its fifth teapot (pieces/darePiece.ts POT_BY), or not at all; as the light turned it came by
+      //  the first leaves, no pot in sight. READ-1, 12-23. The lead's words, 12-22)
+      5: dotOn('pot:5', 'My aunt nested in a teapot once. Very warm.'),
       // (5-6 is the tables and the butlers now, direct/level56.ts: its story is the level's own lines; the carved reply's line went with the old one)
       // (7: her pouch, the plant for the scene that explains it. It was 5-8's; 5-8 carries no aside now and 5-7's old one was about humming
       //  threads the new stage hasn't got, so it moved here word for word: the lead's ruling, 12-22)
