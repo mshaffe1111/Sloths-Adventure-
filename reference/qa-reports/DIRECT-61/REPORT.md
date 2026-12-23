@@ -61,8 +61,8 @@ The whole suite, the lock, castBots seeds 1 to 40, drawcheck, frame time against
 
 ## After the lead's play of 67d706c93 (12:10 PM)
 - **The crux, one step harder by what he sees.** An otter past stump 2, then the pair past stumps 3 and 4: both in view upright from the MIDDLE of stump 3, turn about, both down for one short moment a round. Stills `pair-upright.webp`, `pair-sideways.webp`.
-  - 37 kids: mean 1.1 tries on the level (0 to 4). 37 grown-ups: mean 0.2 (0 to 1). **0 lifted.** Under the aim of 2 to 3 and 1.
-  - Why not more: the tool lifts a bot after three falls from one place, so one place that costs 2 to 3 lifts somebody. Every harder shape tried (about 60) did.
+  - 37 kids: median 1, mean 1.0 tries on the level (0 to 4). 37 grown-ups: mean 0.2 (0 to 1). **0 lifted.** Under the aim of 2 to 3 and 1.
+  - Why not more: the tool lifts a bot after three falls from one place, so one place that costs 2 to 3 lifts somebody. Of 55 shapes searched 3 cost more than this one, and each of the 3 lifted 1 to 3 bots once played on enough seeds.
   - Bots that ignore the rings lose about 3 on the level, kid and grown-up (measured on the numbers just before the last two stumps were widened).
 - **The otter who sat** (ENG-W6BASKET) sits on 6b's third stump with his line. Stills `sat-upright.webp`, `sat-sideways.webp`.
 - **The blue fish is out**: an otter in each place it had.
