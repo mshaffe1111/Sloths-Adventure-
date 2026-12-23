@@ -204,8 +204,12 @@ export class MudPiece implements StagePiece {
     // (he stands on a plug: it gives a little, and a fat bubble comes up through it by his feet: there is a way down here)
     if (r.kind === 'plug' && this.on === pl.id && !m.push) { const u = (t % 1.05) / 1.05; if (u < 0.8) { const q = 0.5 + 1.3 * u; stampMud(ctx, 'bubble', 0, this.hisX + (Math.floor(t / 1.05) % 2 ? 27 : -27), pl.y + 13 * q + 6 - 20 * u, q, q, u < 0.7 ? 1 : 0.4); } }
     // (what sticks out of it: he sees there is something in it)
-    if (r.holds === 'spoon') stampMud(ctx, 'spoon', 0, (pl.x * 2 + pl.width) / 2, pl.y + 26, 1, -1);
-    else if (r.holds === 'lunch') stampMud(ctx, 'lunch', 0, pl.x + pl.width / 2, pl.y + (r.kind === 'wall' ? pl.height * 0.62 : 24), 0.92, 0.92);
+    if (r.holds === 'spoon' || r.holds === 'lunch') {
+      // (stuck in askew and half sunk: standing straight, the spoon was a door's handle)
+      const x = pl.x + pl.width / 2, y = pl.y + (r.kind === 'wall' ? pl.height * 0.6 : 22);
+      ctx.save(); ctx.translate(x, y); ctx.rotate(r.holds === 'spoon' ? 0.72 : -0.22); stampMud(ctx, r.holds, 0, 0, 14, 0.95, 0.95); ctx.restore();
+      stampLump(ctx, 1, x - (r.holds === 'spoon' ? 8 : 4), y + 13, r.holds === 'spoon' ? 0.42 : 0.62, 0.4, 0);
+    }
   }
 
   private drawThing(ctx: CanvasRenderingContext2D, m: MudNow, t: number): void {
