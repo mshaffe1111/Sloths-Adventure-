@@ -84,7 +84,8 @@ These are not of the head that ships. 5-6 is DIRECT-56's (`ae8cb86ff`), the othe
 ## Merged into this branch
 The last hash of each lane, from ENG-W5JOIN:
 - 5-5 `b6da92d047f61b5117d856ead8bac82b72ebd252`, 5-6 `8191fab4f8c743aabd36db88079da65c8d0d0c8c`, 5-7 `de8d3d15dcad33f24ccd14d75473ffc749d85484`, 5-8 `75b5c4ec7f776019842975060a47e5de828ae64f`, 5-9
-  `e6cc731069e06736c75c3342dcc08ab132d6a496` (its door's test `6744ad4aef5132ef32a2d29a086948a2c816e558`);
+  `e6cc731069e06736c75c3342dcc08ab132d6a496` (its door's test
+  `6744ad4aef5132ef32a2d29a086948a2c816e558`, picked as `20dcdb4fe3c752e16004dbe5e51f35ab6e90a814`);
 - ENG-LIGHT `eafc49b6a559af479f72bc2b28a8b9b3f1c7e542`, ENG-W5T `7f9b497266403b27997020f4523e87c6c02c0895` (its test `42ee15427db402668c6e48de9d65765cf2d5ad6e`), ENG-W5D `67bbc3753489907653f79740e324241f15573916`, REL-51
   `9f86d4d5d599c0e2d044917be98cbfb2e19a0c34`; ENG-BOTS2 and ENG-STEPFOOT as ENG-W5JOIN's report names them.
 
