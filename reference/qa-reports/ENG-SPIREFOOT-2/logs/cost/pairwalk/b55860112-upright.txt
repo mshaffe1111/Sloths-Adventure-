@@ -1,0 +1,7 @@
+live 4-9 upright {"frames":3689,"W":36540,"H":2800,"tall":false,"canvas":[780,1688]}
+m2 4-9 upright {"frames":3689,"W":36540,"H":2800,"tall":false,"canvas":[780,1688]}
+m2of43 4-3 upright {"frames":2106,"W":21000,"H":2000,"tall":false,"canvas":[780,1688]}
+upright live 4-9 x1: middle 20.8 p95 29.1 worst 100.9 ms (3689 frames, every one drawn at 780x1688@q0) | over 33.4: 46 | over 50: 4 | over 85: 1 at x2267,y2130 100.9 | to live: 1.000x middle, 1.000x p95
+upright m2 4-9 x1: middle 34.6 p95 48.5 worst 92.7 ms (3689 frames, every one drawn at 780x1688@q0) | over 33.4: 2094 | over 50: 134 | over 85: 1 at x20175,y1590 92.7 | to live: 1.663x middle, 1.667x p95
+upright m2of43 4-3 x1: middle 25.3 p95 46.5 worst 103.3 ms (2106 frames, every one drawn at 780x1688@q0) | over 33.4: 434 | over 50: 60 | over 85: 2 at x770,y1500 93.7; x19694,y820 103.3 | to live: 1.216x middle, 1.598x p95
+DONE

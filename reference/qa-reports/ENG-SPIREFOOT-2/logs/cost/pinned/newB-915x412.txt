@@ -1,0 +1,23 @@
+from 500,2400: 237 frames to x 1721; p50 21.5 p95 34.1; turning 140 (p50 25); over 50 ms: 0 at {}
+   first drawn at x 830 (19.4 ms): 1024x1264
+   first drawn at x 876 (26.2 ms): snail.webp
+   first drawn at x 1419 (32.4 ms): 598x131 70x92
+   first drawn at x 1437 (23.2 ms): 168x606
+   first drawn at x 1456 (26 ms): 78x48
+   first drawn at x 1484 (37.7 ms): 128x32
+   first drawn at x 1493 (32.6 ms): 70x752 78x60
+   first drawn at x 1511 (24.3 ms): 196x60
+   first drawn at x 1521 (27.6 ms): 150x752 180x48
+from 2000,2130: 233 frames to x 3361; p50 26 p95 34.9; turning 146 (p50 27.5); over 50 ms: 0 at {}
+   first drawn at x 2207 (31.4 ms): 128x128
+from 6700,1860: 231 frames to x 7991; p50 27 p95 36.6; turning 136 (p50 30.6); over 50 ms: 0 at {}
+from 11300,1860: 230 frames to x 12975; p50 28 p95 38.8; turning 175 (p50 29.7); over 50 ms: 0 at {}
+   first drawn at x 12612 (33.3 ms): door-open.webp
+from 14150,1590: 227 frames to x 15799; p50 29.3 p95 40.5; turning 226 (p50 29.3); over 50 ms: 1 at {"14500":1}
+from 18500,1590: 233 frames to x 19007; p50 20.8 p95 39; turning 53 (p50 33.1); over 50 ms: 0 at {}
+from 22000,1320: 227 frames to x 23461; p50 30.5 p95 40.6; turning 139 (p50 31.2); over 50 ms: 0 at {}
+   first drawn at x 22835 (32.9 ms): 220x116
+from 30200,1050: 229 frames to x 31070; p50 21.1 p95 38; turning 89 (p50 30.4); over 50 ms: 0 at {}
+from 32900,780: 227 frames to x 34086; p50 23.8 p95 39; turning 122 (p50 30); over 50 ms: 0 at {}
+HELD {"polish off quality 0 canvas 1830x824":2074}; refused 0
+ALL 4-9 915x412: turning frames 1226, p50 29.8; 2074 frames, 1 over 50 ms (0.0%), 0 of them on a frame that draws a picture for the first time (12 such frames)
