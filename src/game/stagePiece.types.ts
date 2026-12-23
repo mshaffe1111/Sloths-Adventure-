@@ -221,6 +221,12 @@ export interface StagePiece {
   guideWants?(out: Array<{ x0: number; y0: number; x1: number; y1: number }>): void;
   /** the boxes (world px) of what this piece has LIVE now that may cost him, and its warning (GuideView.dangers): no card is put on one, and one that comes
    *  under a card moves it (rings on the water and what comes up in them, pieces/ringsPiece.ts, ENG-W6A) */
+  /**
+   * he was put back from world x: is it this piece's doing, or its water he fell in? Then Dot's help after a few put-backs there (helpRung.ts) is this
+   * line, about IT, and never a jump's (ENG-W6A: "Jump, then flick up again in the air!" for a spear). `k`: what they are counted at; `past`: where along
+   * the way he is past it. Null: not its doing
+   */
+  helpFor?(x: number): { k: string; text: string; past: number } | null;
   guideDangers?(out: Array<{ x0: number; y0: number; x1: number; y1: number }>): void;
   /** what Dot reads of the light this frame (3-4's hum, dotLight.ts): a piece that makes her light writes `out` (on: true); others leave it */
   dotLight?(host: PieceHost, out: import('./dotLight.ts').DotLight): void;

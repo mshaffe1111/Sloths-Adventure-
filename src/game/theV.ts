@@ -74,6 +74,8 @@ export interface VRow {
   gives?: { x: number; floor: number; ahead?: number };
 }
 /** the moments a line may wait on (direct/lay.ts Say.on) */
+/** Dot's help when his spear has had Pokey a few times as he hung there: it is an inch short of one who hangs still (elsewhere: RINGS_HELP) */
+export const V_HELP = "Hang still. He's an inch short.";
 export const V_MOMENTS = { seen: 'v:seen', dry: 'v:dry', mud: 'v:mud', eats: 'v:eats', burp: 'v:burp', short: 'v:short', lit: 'v:lit', gone: 'v:gone', stops: 'v:stops', gives: 'v:gives' } as const;
 
 /** a poke's times on this setting (ringsUp.ts ringsAt reads them); `every` is not used: he pokes when he is ready */

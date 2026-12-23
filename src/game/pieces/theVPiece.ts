@@ -8,8 +8,8 @@ import type { GeneratedStage } from '../stageGenerator.ts';
 import type { OpenWaterRow } from '../openWater.ts';
 import { drawRopeTuck } from '../heroRope.ts';
 import { drawAfter, drawRiser, drawWarning, warmRings } from '../ringsArt.ts';
-import { GONE, HIM, RINGS, RISERS, ringsAt, ringsHit, SEE, type RingsPhase, type RingsTimes } from '../ringsUp.ts';
-import { barkOf, hangOf, inMud, pokeTimes, standFor, TOES, V, V_MOMENTS, type VRow } from '../theV.ts';
+import { GONE, HIM, RINGS, RINGS_HELP, RISERS, ringsAt, ringsHit, SEE, type RingsPhase, type RingsTimes } from '../ringsUp.ts';
+import { barkOf, hangOf, inMud, pokeTimes, standFor, TOES, V, V_HELP, V_MOMENTS, type VRow } from '../theV.ts';
 import { drawBark, drawBelly, drawBurp, drawFruit, drawGiven, drawLurk, drawMeal, drawMudBank, drawWake, warmV } from '../theVArt.ts';
 
 export type VMode = 'away' | 'stroll' | 'poke' | 'hurry' | 'eat' | 'burp' | 'prod' | 'give' | 'gone';
@@ -62,6 +62,8 @@ export class TheVPiece implements StagePiece {
   private quiet = 0;
   /** he has once been seen to stop when Pokey did, or it is too late for that: he has poked */
   private noticed = false;
+  /** the poke that had him last, till it has been asked about: whose, and did he hang there */
+  private had: { q: VNow; hung: boolean } | null = null;
 
   constructor(stage: GeneratedStage, private readonly easy: boolean) {
     this.t = pokeTimes(easy);
@@ -297,9 +299,17 @@ export class TheVPiece implements StagePiece {
     for (const q of this.now) {
       if (q.top < 14 || q.at === 'prod' || q.at === 'give') continue;
       const had = hangs(p) ? Math.abs(p.x - q.px) < RISERS.spear.half + HIM.half && this.toes(q) < q.top : ringsHit('spear', q.px, q.w.y, q.top, p.x, p.y);
-      if (had && !(p.swim && this.lit(q.px, host))) return { amount: 1, fromX: q.px, toRoot: true };
+      if (had && !(p.swim && this.lit(q.px, host))) { this.had = { q, hung: hangs(p) }; return { amount: 1, fromX: q.px, toRoot: true }; }
     }
     return null;
+  }
+  /** he had him, or his water did (the engine's help ladder asks, helpRung.ts): the line is about him */
+  helpFor(x: number): { k: string; text: string; past: number } | null {
+    const q = this.now.find((n) => x > n.row.x0 - 40 && x < n.row.x1 + 40);
+    if (!q) { this.had = null; return null; }
+    const hung = this.had?.q === q && this.had.hung;
+    this.had = null;
+    return { k: `v:${q.row.x0}`, text: hung ? V_HELP : RINGS_HELP, past: q.row.x1 + 1 };
   }
   /** put back or at his flag: he comes strolling up again, and what was eaten hangs there again */
   respawn() { for (const q of this.now) this.reset(q); this.still = 0; this.tuck = 0; }

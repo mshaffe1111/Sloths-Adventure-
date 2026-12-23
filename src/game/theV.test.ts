@@ -19,7 +19,8 @@ import { DIRECT_LEVELS } from './direct/registry.ts';
 import { layDirect, type DirectLayout } from './direct/lay.ts';
 import { threadFixtureConfig, threadFixtureFor, threadFixtureLevel } from './threadFixtureStage.ts';
 import { V_AT, V_TOY, vRow, vToyLayout } from './direct/theVHarness.ts';
-import { hangOf, inMud, MUD_OFF, pokeTimes, standFor, TOES, V, V_MOMENTS, type VRow } from './theV.ts';
+import { hangOf, inMud, MUD_OFF, pokeTimes, standFor, TOES, V, V_HELP, V_MOMENTS, type VRow } from './theV.ts';
+import { RINGS_HELP } from './ringsUp.ts';
 import { paintV, V_FRAMES, type VFrame } from './theVArt.ts';
 import { ROPE_FRAMES } from './heroRopeData.ts';
 import { ROPE_K } from './heroRope.ts';
@@ -355,6 +356,30 @@ test('he is there to give it: from a good way short of the bank he leaves his fr
       const n = until(r, 90, {}, () => moments(r).includes(V_MOMENTS.gives));
       assert.ok(n >= 0 && n / 30 < 1.5 && q.phase === 'hang', `${s}: the line after ${n / 30} s, the fruit held out`);
     }, layout);
+  }
+});
+
+test("had by the spear a few times, Dot's help is about him: hang still, or watch for rings; never a jump's; both settings the same", () => {
+  for (const s of BOTH) {
+    setDifficulty(s);
+    onToy(() => {
+      const T = vRow(s);
+      // (creeping on through the rings, again and again; then stood on a low root, again and again)
+      for (const [how, want] of [['hung', V_HELP], ['stood', RINGS_HELP]] as const) {
+        const said: string[] = [], first = how === 'hung' ? hung(T.hang[0] + 70).r : at(T.road2[0] + 100, LOW);
+        const cb = (first.e as unknown as { callbacks: { onGuide?: (t: string, ms: number, down?: boolean) => void } }).callbacks, was = cb.onGuide;
+        cb.onGuide = (t, ms, down) => { if (!down) said.push(t); was?.(t, ms, down); };
+        const q = piece(first).now[how === 'hung' ? 2 : 1];
+        for (let n = 0; n < 4; n++) {
+          if (how === 'hung') { put(first, T.hang[0] + 70, 740); until(first, 20, { up: true, jump: true, press: true }, () => !!first.p.hanging); } else put(first, T.road2[0] + 100, LOW);
+          until(first, 400, {}, () => q.phase === 'rings');
+          until(first, 120, how === 'hung' ? { right: true } : {}, () => first.p.invincibleTimer > 0);
+          run(first, 40, {});
+        }
+        assert.ok(said.includes(want), `${s}, ${how}: she says '${want}', not ${JSON.stringify(said)}`);
+        assert.ok(!said.some((t) => /[Jj]ump|flick/.test(t)), `${s}, ${how}: nothing about a jump`);
+      }
+    });
   }
 });
 
