@@ -40,3 +40,20 @@ test('what grows on a great trunk: the same tree wears the same, never low enoug
     assert.deepEqual(dressOf(r, { ...q, x1: q.x0 + 80 }), []);
   }
 });
+
+test('the bark fills the trunk as far as it leans out: no slit of sky inside its outline', () => {
+  const real = document.createElement, soft = { addColorStop() {} }, seen: Array<{ out: [number, number]; fill: [number, number] }> = [];
+  (document as { createElement: unknown }).createElement = () => {
+    let path: number[] = [], clip: number[] | null = null;
+    const own: Record<string, unknown> = { beginPath: () => { path = []; }, moveTo: (x: number) => path.push(x), lineTo: (x: number) => path.push(x), clip: () => { clip = path; }, restore: () => { clip = null; }, fillRect: (x: number, _y: number, w: number) => { if (clip?.length) seen.push({ out: [Math.min(...clip), Math.max(...clip)], fill: [x, x + w] }); clip = null; } };
+    const g: unknown = new Proxy({}, { get: (_t, k) => own[k as string] ?? (k === 'getImageData' || k === 'createImageData' ? () => ({ data: new Uint8ClampedArray(1 << 16) }) : () => soft), set: () => true });
+    return { width: 0, height: 0, getContext: () => g };
+  };
+  try {
+    const stage = { clawRoots: [{ id: 1, x0: 1000, x1: 1700, y: 628, thick: 38, trunk: { x0: 1200, x1: 1380 } }], openWater: [] }, view = { x: 1050, y: 0, w: 440, h: 900, zoom: 0.886 }, host = { view, t: 1, player: {}, platforms: [] } as never, piece = CLAW_ROOT_PIECE.start(stage as never, host)!;
+    for (const l of piece.layers) piece.draw!({ globalAlpha: 1, drawImage() {}, save() {}, restore() {} } as never, l, host);
+  } finally { (document as { createElement: unknown }).createElement = real; }
+  const trunk = seen.filter((q) => q.out[0] < 1203 && q.out[1] > 1377);
+  assert.ok(trunk.length >= 2, `${trunk.length} lengths of trunk seen`);
+  for (const q of trunk) assert.ok(q.fill[0] <= q.out[0] && q.fill[1] >= q.out[1], `it runs ${q.out.map(Math.round)}, filled ${q.fill.map(Math.round)}`);
+});
