@@ -72,7 +72,9 @@ export class MudPiece implements StagePiece {
     });
     this.body = rows.map(() => (typeof document === 'undefined' ? null : document.createElement('canvas')));
     this.drawn = rows.map(() => '');
-    this.hung = rows.map((r) => r.kind === 'wall' && platforms.some((p) => p.type === 'solid' && !p.mud && p.x <= r.x0 + 1 && p.x + p.width >= r.x1 - 1 && p.y < r.top && Math.abs(p.y + p.height - r.top) <= 4));
+    const roofs = rows.map((r) => (r.kind !== 'wall' ? undefined : platforms.find((p) => p.type === 'solid' && !p.mud && p.x <= r.x0 + 1 && p.x + p.width >= r.x1 - 1 && p.y < r.top && Math.abs(p.y + p.height - r.top) <= 4)));
+    this.hung = roofs.map(Boolean);
+    this.now.forEach((m, i) => { if (roofs[i]) m.plat.mud!.over = roofs[i].y; });
     warmMud(rows.map((r) => r.holds));
     if (rows.some((r) => r.light)) warmHole();
   }

@@ -375,7 +375,7 @@ export interface Platform {
    *  reaches it, droops after the band leaves, then closes: the engine reads it as broken, and he falls through) */
   moonflower?: true;
   /** SOFT MUD he digs through (softMud.ts, ENG-W6MUD): the way he pushes into its side this step (the engine's wall loop; 0: nobody). Never a place a fall sets him back on */
-  mud?: { push: -1 | 0 | 1 };
+  mud?: { push: -1 | 0 | 1; /** a shut wall that hangs from rock: it is a wall up to here (that rock's top), and has no lip: he came up through the rock and over it */ over?: number };
   /** the bed of a clear water (openWater.ts, ENG-SWIM): sand lies on it, so nothing that grows on land grows on it (draw only) */
   bed?: true;
   /** drawn as bare bark: the branch picture without its bromeliad and moss (draw only) */

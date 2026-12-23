@@ -283,3 +283,30 @@ test('the spoon he dug up goes to the table: only with it in his bag and only as
     assert.ok(!w.took && !w.laid, 'a new start: empty');
   });
 });
+
+test('nobody jumps into a shut wall, or over it inside its rock (DIRECT-64 found it: 51 tries of 80): from either side, one jump or two, gliding or not, whole or half dug', () => {
+  for (const s of BOTH) {
+    setDifficulty(s);
+    onToy(() => {
+      const r = new RealPlay(SOFT_MUD_TOY, 1);
+      r.useRealInput();
+      const walls = (r.e as unknown as { pieces: Array<{ kind: string; now: MudNow[] }> }).pieces.find((q) => q.kind === 'mud')!.now.filter((m) => m.row.kind === 'wall');
+      assert.equal(walls.length, 3);
+      let tries = 0, high = 0;
+      for (const m of walls) for (const left of [3, 1]) for (const dir of [1, -1] as const) for (const back of [40, 85, 130, 175]) for (const wait of [0, 5, 10]) for (const dbl of [0, 6, 10, 14]) for (const hold of [true, false]) {
+        const q = m.row, cut = ((q.x1 - q.x0) / DIG.lumps) * (DIG.lumps - left), face = dir > 0 ? q.x0 + cut : q.x1 - cut;
+        Object.assign(m, { left, u: 0, thing: null });
+        Object.assign(m.plat, { x: dir > 0 ? q.x0 + cut : q.x0, y: q.top, width: q.x1 - q.x0 - cut, height: q.floor - q.top, broken: false });
+        r.stand(face - dir * back, q.floor);
+        for (let k = 0; k < 55 && m.left === left; k++) {
+          r.frame({ right: dir > 0, left: dir < 0, press: k === wait || (dbl > 0 && k === wait + dbl), jump: hold ? k >= wait : k === wait || (dbl > 0 && k === wait + dbl) });
+          if (m.left < left) break;
+          if (r.p.y < q.top) high++;
+          assert.ok((r.p.x - face) * dir < 1, `${s} '${q.id}', ${left} lumps, going ${dir > 0 ? 'right' : 'left'} from ${back} px, jump at ${wait}, second +${dbl}: ${Math.round((r.p.x - face) * dir)} px in, ${Math.round(q.floor - r.p.y)} up`);
+        }
+        tries++;
+      }
+      assert.ok(tries === 1152 && high > 500, `${tries} tries, ${high} frames of them over the mud's top`);
+    });
+  }
+});
