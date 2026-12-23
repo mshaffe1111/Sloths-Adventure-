@@ -25,7 +25,7 @@ import { isRich } from './rainforest.ts';
 import { drawHigh, dropHigh, highCover, highOf, highReady, type Climb } from './highBackdrop.ts';
 import { backdropStage, canopyFor, paintedFor, peekPainted, onPaintedReady, hasPainted, keepOnly, onSetGone, setFailed, setIn, fetchSets, setNamed, showNamed, FADE_IN_MS, type PaintedSet } from './paintedBackdrops.ts';
 import { w5Mood, type W5Mood } from './w5Backdrop.ts';
-import { clearOf, passPart, risePart, seamAt, type LightMood } from './w5LightRow.ts';
+import { passPart, risePart, seamAt, type LightMood } from './w5LightRow.ts';
 import { W5_SEAMS } from './w5SeamData.ts';
 import { HAZE_BANK, type HazeBank } from './w5GapMist.ts';
 import { lessMotion } from './w5LightLook.ts';
@@ -2602,6 +2602,26 @@ export interface LightBackdrop {
   rise?: true;
   /** the moods the two sets are in (w5LightRow.ts), for what is laid over them */
   moodA?: LightMood; moodB?: LightMood;
+  /** where the great trees are away, [from, to] by his x (w5LightRow.ts clearings) */
+  clear?: ReadonlyArray<readonly [number, number]>;
+}
+/** the forest's ends at the clearings, as spans of the view to lay the trees in: each end in the open air between two trees (W5_SEAMS `from`), the nearest there is to where
+ *  the one at that place passes him. Which one is settled the first time (`gladeAt`): the view widens and narrows, and a tree is not to come and go with it */
+const gladeAt = new Map<string, number>();
+export const dropGlades = (): void => gladeAt.clear();
+export function glades(clear: ReadonlyArray<readonly [number, number]>, from: number, camX: number, vw: number, vh: number, pitch: number): StripSpan[] {
+  const par = 0.2, origin = -camX * par, end = (x: number) => {
+    if (!Number.isFinite(x)) return x;
+    const key = `${x} ${vh > vw}`;
+    let n = gladeAt.get(key);
+    if (n === undefined) gladeAt.set(key, (n = Math.round((seamAt(x, camX, vw, par) - origin) / pitch - from)));
+    return origin + (n + from) * pitch;
+  };
+  const out: StripSpan[] = [];
+  let at = -Infinity;
+  for (const [a, b] of clear) { const l = end(a); if (l > Math.max(at, 0)) out.push({ origin, from: at, to: l, at: from }); at = end(b); }
+  if (at < vw) out.push({ origin, from: at, to: Infinity, at: from });
+  return out;
 }
 let light: { world: number; pair: LightBackdrop; k: number; n: number } | null = null;
 /** the most the backdrop's passage moves in a frame: his walk moves it a third of this; a set that comes in late, or a restart, passes
@@ -2629,6 +2649,7 @@ const FETCH_AT = 30;
 export function startLightBackdrop(world: number, base: W5Mood | null, first?: string, all: readonly string[] = []): void {
   lightBase = base;
   light = null;
+  dropGlades();
   rowSets = all;
   fetchSets([]);
   dropSoft();
@@ -2830,7 +2851,6 @@ export function renderScenery(ctx: CanvasRenderingContext2D, world: number, camX
     const banked = (of: 'far' | 'mid') => layHaze(ctx, of, hazeFrom(of, vh, ps, of === 'far' ? yo * 0.3 + (high?.far ?? 0) : yo * 0.8), ps, camX, vw, vh, 1 - (high?.k ?? 0), time);
     const lightStrip = (q: PaintedSet, part: 'far' | 'mid' | 'near', alpha: number) => {
       if (high && part !== 'far' && stripMode !== 'plan' && !(part === 'mid' && high.trees)) alpha *= 1 - high.k;
-      if (part === 'mid' && stripMode !== 'plan') alpha *= 1 - clearOf(lt!.pair.moodA, lt!.pair.moodB, lt!.k);
       const im = q[part];
       if (!im || alpha <= 0.004) return;
       ctx.globalAlpha = alpha;
@@ -2895,7 +2915,15 @@ export function renderScenery(ctx: CanvasRenderingContext2D, world: number, camX
             if (!q || alpha <= 0) continue;
             fitGrade = g;
             stripMode = m;
-            lightStrip(q, part, alpha);
+            const stem = q === ltA ? lt.pair.a : lt.pair.b;
+            for (const span of part === 'mid' && q.mid && lt.pair.clear?.length ? glades(lt.pair.clear, W5_SEAMS[stem].mid.from, camX, vw, vh, tileW(q.mid) * ps * STRIP_FIT.mid.k) : [null]) {
+              stripSpan = span;
+              // (drawn the raw way for a moment, before its fit is made: the same columns, cut)
+              if (span && m === 'raw') { ctx.save(); ctx.beginPath(); ctx.rect(Math.max(0, span.from), 0, Math.min(vw, span.to) - Math.max(0, span.from), vh); ctx.clip(); }
+              lightStrip(q, part, alpha);
+              if (span && m === 'raw') ctx.restore();
+            }
+            stripSpan = null;
             stripMode = 'raw';
           }
           if (part !== 'near') banked(part);
