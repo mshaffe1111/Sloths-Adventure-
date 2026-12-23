@@ -340,6 +340,8 @@ export interface LessonScene {
   /** the puzzle rooms' spans: no jump's lesson at a room's set pieces (a "Flick up just before the edge" at 8-2's hammock well read
    *  as the answer to the puzzle; World 8 builder, 2026-10-29) */
   rooms?: readonly { x0: number; x1: number }[];
+  /** the night blooms (sleepBloom.ts): the gap under one is crossed asleep and is over any jump, so "hop over" is the wrong word there */
+  blooms?: ReadonlyArray<{ x: number; gap?: readonly [number, number]; light?: { x: number } }>;
   /** an animal the stage teaches by its own line (one under a set drop trap: the trap's teach line, StageHint.teach): the stock foe
    *  lesson leaves it to that line, and comes at an animal the stage does not teach (1-3's bare branch). Left out: none */
   ownTeach?: (e: { x: number; y: number }) => boolean;
@@ -501,6 +503,7 @@ export function pickLesson(s: LessonScene, seen: ReadonlySet<LessonId>): LessonI
       if (s.vines.some((v) => v.vineType !== 'tree_climb' && v.x > edge && v.x < ps[i + 1].x)) continue;
       // (not at a puzzle room's pieces: a jump's lesson there points at the answer)
       if ((s.rooms ?? []).some((r) => edge >= r.x0 - 40 && edge <= r.x1 + 40)) continue;
+      if ((s.blooms ?? []).some((b) => { const [a, z] = b.gap ?? [b.x, b.light?.x ?? b.x]; return edge >= Math.min(a, z) - 40 && edge <= Math.max(a, z) + 40; })) continue;
       if (ps[i + 1].x - edge > 60 && edge >= s.px && edge - s.px <= NEAR.thing && onScreen(edge, s.py)) return pin('gap', edge);
     }
   }
