@@ -15,10 +15,12 @@ export type Kind = 'skinny' | 'grounded' | 'platform';
 export interface Held { kind: Kind; what: string; x: number; y: number; by: string | null }
 interface Spot { x: number; y: number }
 type Row = Record<string, unknown>;
+/** World 6's claw root as the stage has it (clawRoot.ts, ENG-W6A): `trunk` goes up out of the picture; `feet` says where an end arches down to, a floor or the water (`wet`) */
+interface ClawRootRow { x0: number; x1: number; y: number; trunk?: { x0: number; x1: number }; feet?: ReadonlyArray<{ x: number; y: number; wet?: boolean }> }
 export interface HeldStage {
   config: { id: string; levelHeight: number; worldIndex?: number };
   platforms: Platform[]; vines?: Vine[]; checkpoints?: Array<Spot & { post?: boolean }>; exitTotemX?: number; exitTotemY?: number;
-  dare?: { posts?: Spot[]; steams?: Array<{ x: number; floor: number }> } | null; proto?: unknown; limbs?: Limb[]; clawRoots?: Array<{ x0: number; x1: number; y: number }>;
+  dare?: { posts?: Spot[]; steams?: Array<{ x: number; floor: number }> } | null; proto?: unknown; limbs?: Limb[]; clawRoots?: ClawRootRow[];
 }
 
 /** a floor's end touches what it grows from when it is this near (px); a foot stands on a top this near; a body this deep is a bank, not another shelf */
@@ -63,8 +65,8 @@ export function heldUp(st: HeldStage): { all: Held[]; unknown: string[] } {
   for (const p of P) all.push({ kind: p.style === 'branch' && !p.art ? 'skinny' : 'platform', what: p.style === 'branch' ? 'a bough' : p.height >= 90 ? 'an island of earth' : 'a log or ledge', x: Math.round(p.x), y: Math.round(p.y), by: holderOf(p, P, V, foot, undefined, st.limbs) });
   for (const v of V) if (v.vineType !== 'swing_liana') all.push({ kind: 'skinny', what: 'a climb', x: Math.round(v.x), y: Math.round(v.topY), by: climbHolder(v, P) });
   for (const r of st.clawRoots ?? []) {
-    const at = [r.x0, r.x1].map((x) => P.find((p) => x >= p.x - TOUCH && x <= p.x + p.width + TOUCH && r.y >= p.y - BANK && r.y <= p.y + p.height && (p.x !== r.x0 || p.x + p.width !== r.x1)));
-    all.push({ kind: 'skinny', what: "a claw's root", x: r.x0, y: r.y, by: at[0] || at[1] ? 'a bank at its end' : null });
+    const down = r.feet?.find((f) => f.wet || P.some((p) => f.x >= p.x - TOUCH && f.x <= p.x + p.width + TOUCH && f.y >= p.y - TOUCH && f.y <= p.y + p.height));
+    all.push({ kind: 'skinny', what: "a claw's root", x: Math.round(r.x0), y: Math.round(r.y), by: r.trunk ? 'its trunk, up out of the picture' : down ? (down.wet ? 'its foot in the water' : 'its foot on a floor') : null });
   }
   const stands = (what: string, x: number, y: number) => { const p = P.find((q) => x >= q.x - TOUCH && x <= q.x + q.width + TOUCH && Math.abs(q.y - y) <= FOOT); all.push({ kind: 'grounded', what, x: Math.round(x), y: Math.round(y), by: p ? 'the floor under it' : null }); };
   for (const c of st.checkpoints ?? []) if (!c.post) stands('a flag', c.x, c.y);
