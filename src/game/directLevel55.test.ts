@@ -290,14 +290,15 @@ test('the five full leaps of the lamps, the crux, the last dare and the way home
   for (const s of SETTINGS) {
     const floors = all(s, 'floors').filter((f) => f.thin), shows = all(s, 'shows');
     const leaps = shows.filter((q) => q.x !== all(s, 'posts')[5].x);
+    const crux = L(s).beats.find((b) => b.name.startsWith('7d'))!.floors![0];
     assert.equal(leaps.length, 5, s);
     for (const q of leaps) {
-      // (on a breaking bough it may start as he lands on it: the sooner the better, the view needs the time. READ-2, 12-23)
+      // (on the bough between the crux's two leaps it may start as he lands on it: the sooner the better, the view needs the time. READ-2, 12-23)
       // (the way home's is shown from the last leaf, one hop before the short bough he leaps from)
       const leaf = all(s, 'pads').flatMap((g) => g.at).find((a) => a.x === q.x && a.y === q.floor);
       const from = leaf ? floors.find((f) => f.x0 > leaf.x && f.x0 - leaf.x < 150)! : floors.find((f) => f.y === q.floor && q.x >= f.x0 && q.x <= f.x1)!, to = floors.find((f) => f.y === q.to.floor && q.to.x >= f.x0 && q.to.x <= f.x1)!;
       assert.ok(from && to && from !== to, `${s}: ${q.x} is no flight from wood to wood`);
-      assert.ok(to.x0 - from.x1 <= (s === 'easy' ? 260 : 440) && from.x1 - q.x <= (leaf ? 260 : from.crumble ? from.x1 - from.x0 : 200), `${s}: from ${q.x} over ${to.x0 - from.x1}`);
+      assert.ok(to.x0 - from.x1 <= (s === 'easy' ? 260 : 440) && from.x1 - q.x <= (leaf ? 260 : from.x0 === crux.x0 ? from.x1 - from.x0 : 200), `${s}: from ${q.x} over ${to.x0 - from.x1}`);
     }
   }
 });
