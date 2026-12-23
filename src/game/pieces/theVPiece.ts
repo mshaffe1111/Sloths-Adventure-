@@ -1,0 +1,270 @@
+/**
+ * pieces/theVPiece — THE V running on a stage (theV.ts, ENG-W6A; direct/lay.ts Beat.theV): he strolls under Pokey, stands still when Pokey does, rings
+ * and pokes; goes to eat what falls in; keeps out of mud and light. It asks the engine for a hurt and nothing else. All of it from the stage's rows.
+ */
+import type { PieceHost, PieceHurt, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
+import { sound } from '../audio.ts';
+import type { GeneratedStage } from '../stageGenerator.ts';
+import type { OpenWaterRow } from '../openWater.ts';
+import { drawRopeTuck } from '../heroRope.ts';
+import { drawAfter, drawRiser, drawWarning, warmRings } from '../ringsArt.ts';
+import { GONE, HIM, RINGS, RISERS, ringsAt, ringsHit, SEE, type RingsPhase, type RingsTimes } from '../ringsUp.ts';
+import { barkOf, inMud, pokeTimes, standFor, TOES, V, V_MOMENTS, type VRow } from '../theV.ts';
+import { drawBark, drawBurp, drawFruit, drawMeal, drawMudBank, drawWake, warmV } from '../theVArt.ts';
+
+export type VMode = 'away' | 'stroll' | 'poke' | 'hurry' | 'eat' | 'burp' | 'prod' | 'gone';
+export interface VFruit { x: number; y: number; vy: number; state: 'hang' | 'fall' | 'in' | 'eaten'; at: number }
+/** him now, on one row: where, how fast, which way he faces, what he is doing and for how long (s) */
+export interface VNow {
+  row: VRow; w: OpenWaterRow; x: number; v: number; dir: 1 | -1; mode: VMode; t: number;
+  /** before he may poke again (s); how long he has been turning (s); how much of him is there to see (0..1) */
+  rest: number; turning: number; there: number;
+  /** a poke: where, s since its rings began (under 0: none), what it does, how far its top is out (px), how high it goes, how it was begun */
+  px: number; since: number; phase: RingsPhase; u: number; top: number; high: number; at: 'root' | 'hang' | 'mud' | 'dry' | 'prod'; second: boolean;
+  fruit: VFruit[]; meal: number; prodded: number; prodX: number;
+  /** how far toward us he passes (px down the water): round the near side of a low root, whose wood hides the water's top */
+  near: number;
+}
+/** seconds between two small coughs as he stands there with nothing to do */
+const COUGH = 4.2;
+/** his wake lies this far down the water's face (px): in the open, and passing a low root */
+const NEAR = { open: 6, root: 30 } as const;
+/** how near he comes to a thing he goes to (px) */
+const THERE = 8;
+
+/** he hangs by his hands over the water. THE CLAW JOINS HERE (its lane's `player.clawStill`, a number while he hangs under a marked root) */
+const hangs = (p: PieceHost['player']): boolean => !!p.hanging;
+
+export class TheVPiece implements StagePiece {
+  readonly kind = 'theV';
+  readonly layers: readonly PieceLayer[] = ['back', 'world', 'front'];
+  readonly now: VNow[];
+  private readonly t: RingsTimes;
+  /** the tops over his stretches, and what their bark says */
+  private readonly bark: Array<{ x0: number; x1: number; y: number; is: 'wet' | 'dry' }> = [];
+  /** how long Pokey has hung still (s), and how far his toes are up (0..1) */
+  private still = 0;
+  private tuck = 0;
+  private px = NaN;
+  private py = 0;
+  private cough = 0;
+
+  constructor(stage: GeneratedStage, private readonly easy: boolean) {
+    this.t = pokeTimes(easy);
+    this.now = stage.theV!.map((row) => {
+      const w = stage.openWater!.find((q) => q.kind === 'gray' && row.x0 >= q.x0 && row.x1 <= q.x1)!;
+      for (const p of stage.platforms) if (p.type === 'solid' && !p.bed && p.y < w.y && w.y - p.y < 200 && p.x < row.x1 && p.x + p.width > row.x0) this.bark.push({ x0: Math.max(p.x, row.x0), x1: Math.min(p.x + p.width, row.x1), y: p.y, is: barkOf(row, w.y - p.y) });
+      const q = { row, w, fruit: [] } as unknown as VNow;
+      this.reset(q);
+      return q;
+    });
+    warmV();
+    warmRings(['spear']);
+  }
+  private reset(q: VNow) {
+    Object.assign(q, { x: (q.row.x0 + q.row.x1) / 2, v: 0, dir: 1, mode: 'away', t: 0, rest: V.first, turning: 0, there: 0, px: NaN, since: -1, phase: 'quiet', u: 0, top: 0, high: q.row.reach, at: 'root', second: false, meal: -1, near: NEAR.open, prodded: 0, prodX: q.row.prods?.x ?? NaN } satisfies Partial<VNow>);
+    q.fruit = (q.row.fruit ?? []).map((f) => ({ x: f.x, y: q.w.y - f.up, vy: 0, state: 'hang', at: 0 }));
+  }
+  /** where somebody he prods is now, by its name (VRow.prods), for a piece that moves it */
+  prodAt(name: string, x: number) { for (const q of this.now) if (q.row.prods?.name === name) q.prodX = Math.max(q.row.x0 + 12, Math.min(q.row.x1 - 12, x)); }
+
+  step(dt: number, host: PieceHost) {
+    const p = host.player;
+    this.px = p.x; this.py = p.y;
+    this.still = hangs(p) && Math.abs(p.vx) < 5 ? this.still + dt : 0;
+    let under = false;
+    for (const q of this.now) { this.fruits(q, dt, host); this.live(q, dt, host); if (q.mode === 'poke' && Math.abs(q.px - p.x) < 60) under = true; }
+    // (his toes come up only for a spear: hanging with nobody under him he hangs as ever)
+    const want = under && this.still >= TOES.still ? 1 : 0;
+    this.tuck += Math.max(-dt / 0.2, Math.min(dt / 0.1, want - this.tuck));
+  }
+  private fruits(q: VNow, dt: number, host: PieceHost) {
+    const p = host.player, hit = (p.punching && (p.attackU ?? 1) < 0.6) || p.kicking;
+    for (const f of q.fruit) {
+      if (f.state === 'hang' && hit && Math.hypot(p.x + p.facing * 40 - f.x, p.y - 40 - f.y) < 70) { f.state = 'fall'; f.vy = -60; sound.playHitImpact(false); }
+      else if (f.state === 'fall') {
+        f.vy += 1400 * dt;
+        f.y += f.vy * dt;
+        if (f.y >= q.w.y) { f.y = q.w.y; f.state = 'in'; f.at = host.t; sound.playSplash(0); }
+      }
+    }
+  }
+  /** may he be at x: never in the light */
+  private lit(x: number, host: PieceHost): boolean { return !!host.waterHushed?.(x); }
+  /** toward `to`, at most `max` px/s, slow to turn, stopping there; the light's edge stops him */
+  private walk(q: VNow, to: number, max: number, dt: number, host: PieceHost) {
+    // (a light that has come over him: out of it, by the nearest side)
+    if (this.lit(q.x, host)) {
+      let d = 10;
+      while (d < 700 && this.lit(q.x - d, host) && this.lit(q.x + d, host)) d += 10;
+      const s = !this.lit(q.x - d, host) && (this.lit(q.x + d, host) || to < q.x) ? -1 : 1;
+      q.dir = s; q.v = s * V.hurry;
+      q.x = Math.max(q.row.x0 + 12, Math.min(q.row.x1 - 12, q.x + q.v * dt));
+      return;
+    }
+    const far = to - q.x, want = Math.abs(far) < THERE ? 0 : far > 0 ? 1 : -1;
+    if (want && want !== q.dir) {
+      q.v -= Math.sign(q.v) * Math.min(Math.abs(q.v), V.acc * 1.6 * dt);
+      if ((q.turning += dt) >= V.turn) { q.dir = want as 1 | -1; q.turning = 0; }
+    } else {
+      q.turning = 0;
+      // (as fast as still lets him stop there)
+      const top = want ? Math.min(max, Math.sqrt(2 * V.acc * Math.max(0, Math.abs(far) - THERE / 2)) + 12) * want : 0;
+      q.v += Math.max(-V.acc * 1.6 * dt, Math.min(V.acc * dt * (max > V.speed ? 2 : 1), top - q.v));
+    }
+    const x = q.x + q.v * dt;
+    if (this.lit(x + Math.sign(q.v) * 14, host)) { q.v = 0; if (Math.abs(this.px - q.x) < 420) host.moment?.(V_MOMENTS.lit); return; }
+    q.x = Math.max(q.row.x0 + 12, Math.min(q.row.x1 - 12, x));
+  }
+  private live(q: VNow, dt: number, host: PieceHost) {
+    const p = host.player, r = q.row, off = p.x < r.x0 ? r.x0 - p.x : p.x > r.x1 ? p.x - r.x1 : 0;
+    if (q.mode === 'gone') { q.there = Math.max(0, q.there - dt / 0.8); return; }
+    if (q.mode === 'away') {
+      if (off > SEE || Math.abs(p.y - q.w.y) > 460) return;
+      // (he draws himself on the water a little way off, and strolls up)
+      const side = off ? (p.x < r.x0 ? 1 : -1) : p.x - r.x0 > 190 ? -1 : 1;
+      q.x = standFor(r, p.x + side * 170, q.x); q.dir = -side as 1 | -1; q.mode = 'stroll'; q.rest = V.first; q.v = 0;
+      return;
+    }
+    if (off > GONE) { this.reset(q); return; }
+    q.there = Math.min(1, q.there + dt / 0.6);
+    const by = this.bark.some((b) => b.is === 'wet' && q.x > b.x0 - 24 && q.x < b.x1 + 24) ? NEAR.root : NEAR.open;
+    q.near += Math.max(-70 * dt, Math.min(70 * dt, by - q.near));
+    q.t += dt;
+    if (q.there >= 1 && Math.abs(q.x - p.x) < 260) host.moment?.(V_MOMENTS.seen);
+    if (q.mode === 'poke') { this.poke(q, dt, host); return; }
+    if (q.mode === 'prod') { this.prod(q, dt, host); return; }
+    if (q.mode === 'eat') {
+      if (q.t < (r.eat ?? V.eat) * (this.easy ? V.easyEat : 1)) return;
+      if (q.meal >= 0) q.fruit[q.meal].state = 'eaten';
+      q.mode = 'burp'; q.t = 0;
+      if (Math.abs(q.x - p.x) < 620) sound.playBounce();
+      host.moment?.(V_MOMENTS.burp);
+      return;
+    }
+    if (q.mode === 'burp') { if (q.t >= V.burp) { q.mode = 'stroll'; q.t = 0; q.rest = V.first; } return; }
+    const meal = q.fruit.findIndex((f) => f.state === 'in');
+    if (meal >= 0) {
+      q.mode = 'hurry'; q.meal = meal;
+      this.walk(q, q.fruit[meal].x, V.hurry, dt, host);
+      if (Math.abs(q.x - q.fruit[meal].x) < THERE + 4) { q.mode = 'eat'; q.t = 0; q.v = 0; host.moment?.(V_MOMENTS.eats); }
+      return;
+    }
+    if (r.prods && !q.prodded && p.x > r.prods.from) { q.mode = 'prod'; q.t = 0; q.since = -1; return; }
+    this.walk(q, standFor(r, p.x, q.x), V.speed, dt, host);
+    q.rest -= dt;
+    // a small cough, now and then, when he has stood a while
+    if (Math.abs(q.v) < 10 && (this.cough += dt) > COUGH) { this.cough = 0; if (Math.abs(q.x - p.x) < 300) sound.playPot(0); }
+    if (q.rest > 0 || off || q.there < 1 || p.invincibleTimer > 0 || !(p.grounded || hangs(p)) || p.y > q.w.y - 4) return;
+    const to = standFor(r, p.x, q.x);
+    // (the second of two comes at once, from where he is)
+    const near = q.second ? V.at * 3 : V.at;
+    if (Math.abs(q.x - to) > near || (!hangs(p) && !q.second && Math.abs(q.v) > 40) || this.lit(q.x, host) || this.lit(p.x, host)) return;
+    const up = q.w.y - p.y;
+    q.at = hangs(p) ? 'hang' : barkOf(r, up) === 'dry' ? 'dry' : inMud(r, p.x) || Math.abs(to - p.x) > 2 ? 'mud' : 'root';
+    q.high = q.at === 'dry' ? Math.min(r.reach, up - 20) : r.reach;
+    q.mode = 'poke'; q.t = 0; q.since = 0;
+    q.px = q.at === 'root' ? Math.max(r.x0 + 10, Math.min(r.x1 - 10, p.x)) : to;
+    this.phase(q, host);
+  }
+  private poke(q: VNow, dt: number, host: PieceHost) {
+    const p = host.player, r = q.row;
+    q.since += dt;
+    // (hanging, he walks along under him as he rings; it comes up where he is then. On a root it comes up where it rang)
+    if (q.at === 'hang' && q.since < this.t.rings) { if (hangs(p)) this.walk(q, standFor(r, p.x, q.x), V.speed, dt, host); q.px = q.x; }
+    else { q.v = 0; q.x += Math.max(-V.speed * dt, Math.min(V.speed * dt, q.px - q.x)); }
+    if (q.since < this.t.rings && this.lit(q.px, host)) { this.done(q, V.pause.normal); return; }
+    this.phase(q, host);
+    if (q.phase === 'hang' && Math.abs(q.px - p.x) < 60) {
+      if (q.at === 'hang' && this.still > TOES.still) host.moment?.(V_MOMENTS.short);
+      else if (q.at === 'dry') host.moment?.(V_MOMENTS.dry);
+    }
+    if (q.phase === 'hang' && q.at === 'mud' && inMud(r, p.x)) host.moment?.(V_MOMENTS.mud);
+    if (q.since < this.t.rings + this.t.up) return;
+    const cross = !!r.cross && !this.easy && !q.second && p.x > r.cross[0] && p.x < r.cross[1] && q.at !== 'dry';
+    q.second = cross;
+    this.done(q, cross ? V.again - this.t.rings : q.at === 'dry' ? V.dry : V.pause[this.easy ? 'easy' : 'normal']);
+  }
+  private done(q: VNow, rest: number) { q.mode = 'stroll'; q.t = 0; q.rest = rest; q.since = -1; q.phase = 'quiet'; q.top = 0; }
+  /** he prods somebody, twice, politely; nothing comes of it, and he goes */
+  private prod(q: VNow, dt: number, host: PieceHost) {
+    if (q.since < 0) {
+      this.walk(q, q.prodX, V.speed, dt, host);
+      if (Math.abs(q.x - q.prodX) < THERE + 4) { q.since = 0; q.at = 'prod'; q.high = V.prodHigh; q.px = q.x; }
+      return;
+    }
+    q.since += dt;
+    this.phase(q, host, V.prodRings);
+    if (q.since < V.prodRings + this.t.up) return;
+    q.since = -1; q.phase = 'quiet'; q.top = 0;
+    if (++q.prodded >= (q.row.prods!.times ?? V.prods)) { q.mode = 'gone'; host.moment?.(V_MOMENTS.gone); }
+  }
+  private phase(q: VNow, host: PieceHost, rings = this.t.rings) {
+    const was = q.phase, s = ringsAt(q.since, { ...this.t, rings }, q.high), near = Math.abs(q.px - host.player.x) < 420;
+    // (it stops dead at its height: an inch is an inch)
+    q.phase = s.phase; q.u = s.u; q.top = Math.min(q.high, s.top);
+    if (q.at === 'root' && (s.phase === 'rings' || s.phase === 'rise')) host.waterShiver?.(q.px, s.phase === 'rise' ? 1 : 0.35 + 0.65 * s.u);
+    if (was === s.phase || !near) return;
+    if (s.phase === 'rings') sound.playSplash(2);
+    else if (s.phase === 'rise') { sound.playSplash(0); host.shake(0.06); }
+    else if (s.phase === 'hang' && q.at === 'dry') sound.playLogKnock(false);
+    else if (was === 'drop') sound.playSplash(1);
+  }
+
+  /** his toes' height over the water as he hangs (px) */
+  private toes(q: VNow): number { return q.w.y - this.py + 86 - (this.still >= TOES.still ? TOES.up : TOES.down); }
+  hurts(host: PieceHost): PieceHurt | null {
+    const p = host.player;
+    if (p.invincibleTimer > 0) return null;
+    for (const q of this.now) {
+      if (q.top < 14 || q.at === 'prod') continue;
+      const had = hangs(p) ? Math.abs(p.x - q.px) < RISERS.spear.half + HIM.half && this.toes(q) < q.top : ringsHit('spear', q.px, q.w.y, q.top, p.x, p.y);
+      if (had && !(p.swim && this.lit(q.px, host))) return { amount: 1, fromX: q.px, toRoot: true };
+    }
+    return null;
+  }
+  /** put back or at his flag: he comes strolling up again, and what was eaten hangs there again */
+  respawn() { for (const q of this.now) this.reset(q); this.still = 0; this.tuck = 0; }
+
+  guideWants(out: Array<{ x0: number; y0: number; x1: number; y1: number }>) {
+    for (const q of this.now) {
+      if (q.there <= 0 || Math.abs(q.x - this.px) > 520) continue;
+      out.push({ x0: q.x - 60, x1: q.x + 60, y0: q.w.y - 34, y1: q.w.y + 26 });
+      for (const f of q.fruit) if (f.state === 'hang' && Math.abs(f.x - this.px) < 420) out.push({ x0: f.x - 30, x1: f.x + 30, y0: f.y - 50, y1: f.y + 34 });
+    }
+  }
+  guideDangers(out: Array<{ x0: number; y0: number; x1: number; y1: number }>) {
+    for (const q of this.now) if (q.since >= 0 && Math.abs(q.px - this.px) < 560) out.push({ x0: q.px - 44, y0: q.w.y - q.row.reach - 10, x1: q.px + 44, y1: q.w.y + 20 });
+  }
+
+  drawHero(ctx: CanvasRenderingContext2D, host: PieceHost): boolean {
+    const p = host.player;
+    return !!hangs(p) && this.tuck > 0.02 && drawRopeTuck(ctx, p, host.t, this.tuck);
+  }
+  draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
+    const v = host.view, x0 = v.x - 90, x1 = v.x + v.w / v.zoom + 90, t = host.t;
+    // (mud lies in the water, behind the roots that stand in it)
+    if (layer === 'back') { for (const q of this.now) for (const m of q.row.mud ?? []) if (m.x1 > x0 && m.x0 < x1) drawMudBank(ctx, m.x0, m.x1, q.w.y); return; }
+    if (layer === 'world') {
+      for (const b of this.bark) if (b.x1 > x0 && b.x0 < x1) drawBark(ctx, b.is, Math.max(b.x0, x0), Math.min(b.x1, x1), b.x0, b.x1, b.y);
+      for (const q of this.now) {
+        for (const f of q.fruit) if (f.x > x0 && f.x < x1) drawFruit(ctx, f.x, f.y, q.row.fruit![q.fruit.indexOf(f)].up, q.w.y, f.state, t, v.y - 8);
+      }
+      return;
+    }
+    for (const q of this.now) {
+      if (q.there <= 0 || q.x < x0 || q.x > x1) continue;
+      if (q.mode === 'eat') drawMeal(ctx, q.x, q.w.y, q.t, t);
+      else if (q.mode === 'burp') drawBurp(ctx, q.x, q.w.y, q.t / V.burp);
+      else if (q.phase === 'quiet' || q.at === 'mud') drawWake(ctx, q.x, q.w.y + q.near, q.v, q.dir, q.there, t);
+      if (q.since < 0) continue;
+      const rings = q.at === 'prod' ? V.prodRings : this.t.rings;
+      if (q.phase === 'rings') drawWarning(ctx, q.px, q.w.y, q.u, q.since, 60);
+      else if (q.phase !== 'quiet') drawRiser(ctx, 'spear', q.px, q.w.y, q.top, q.phase, q.u);
+      const after = (q.since - rings - RINGS.rise - RINGS.hang - RINGS.drop * 0.6) / 0.6;
+      if (after >= 0 && after < 1) drawAfter(ctx, q.px, q.w.y, after, 60);
+    }
+  }
+}
+
+export const THE_V_PIECE: PieceKind = { id: 'theV', start: (stage, host) => (stage.theV?.length ? new TheVPiece(stage, host.easy) : null) };
