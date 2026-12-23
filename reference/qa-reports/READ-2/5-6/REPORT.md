@@ -38,7 +38,8 @@ reached the door. No life lost. ENG-STEPFOOT's earlier read of 5-6 was the model
 
 ## Weighed, not finds
 
-- **The lesson pays.** Players who creep under the cloths lost 0, 0, 1 and 2 hearts; those who hop over the tables lost 2, 2, 3 and 3. Good design.
+- **The lesson pays.** Players who creep under the cloths lost 0, 0, 1 and 2 hearts; those who hop over the tables lost 2, 2, 3 and 3. Good design. On the page too:
+  creeping cost 0 (kid upright) and 1 (child sideways); hopping cost 3 and 5.
 - After the pair of butlers at x 22300 to 23060, Normal has no heart to pick up before the door (47 s). Tense, and fair.
 - The bare sky opens this level too (all four, dev page, about 1 to 2 s): the start's fault, already with REL-51.
 - Stands over 5 s: 5 to 18% of a Normal play, 6 to 10% of an Easy one. The best of the levels I have read.
