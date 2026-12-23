@@ -6,10 +6,16 @@
  *   HALL 6   four floors, three pieces: down with one, hand in hand; up again with the next; and down with the third, twice
  *   HALLS 7, 8  the rows say it
  */
-import { wide, type HallPlace, type HallRow } from '../hall.ts';
+import { HALL, wide, type HallPlace, type HallRow } from '../hall.ts';
 import type { DirectLayout, Setting } from './lay.ts';
 
-export const HALL3_TOY = '7-93', HALL6_TOY = '7-92', HALL7_TOY = '7-86', HALL8_TOY = '7-85';
+export const HALL3_TOY = '7-93', HALL6_TOY = '7-92', HALL7_TOY = '7-86', HALL8_TOY = '7-85', HALL1_TOY = '7-84', HALL2_TOY = '7-83', HALL4_TOY = '7-82', HALLS_TOY = '7-88';
+/** three on guard, awake, looking at the door he comes in by; he passes them, their moss goes up, and they fall in behind him, late and in step. The door out wants all four */
+export const HALL1: HallRow = { floors: 1, cols: [[], [], [], []], solid: [[0, 0], [1, 0], [2, 0], [3, 0]], in: [-1, 0], out: [1, 0], big: true, four: true, guard: [400, 350, 300], petals: [[560, -138], [690, -138], [800, -138]] };
+/** an arm, then a foot: hands come out of the pillars. Beyond the second a hole he can hop and they can't, with two petals over the far side: that is how he learns the line can be cut */
+export const HALL2: HallRow = { floors: 3, cols: [[], [0], [1], []], solid: [[0, 0], [3, 2]], inner: [[1, -1, 1], [2, 1, 2]], part: [[3, 1, 96, 190]], in: [-1, 0], out: [1, 2], big: true, petal: ['down'], petals: [[790, 60], [830, 60]] };
+/** three in a row and one hand, on the far wall: the far one first. Where one went down the floor shuts, and a stair behind the wall leads back up. No petal over the first: it is the wrong one */
+export const HALL4: HallRow = { floors: 2, cols: [[0], [0], [0]], solid: [], hands: ['R1'], in: [-1, 0], out: [-1, 1], petal: ['down'], lid: true, stair: 1, order: [2, 1, 0] };
 export const HALL3: HallRow = { floors: 3, cols: [[], [1]], solid: [[0, 0], [0, 1], [0, 2], [1, 2]], in: [-1, 1], out: [-1, 0], petal: ['up'] };
 export const HALL6: HallRow = { floors: 4, cols: [[0], [1], [0]], solid: [[1, 2], [1, 3], [0, 2]], hands: ['R1', 'R2', 'R3'], in: [-1, 0], out: [1, 3], open: true, petal: ['down', 'up'], again: [[2, 1], [2, 2]] };
 /** the way out is over his head, and the way up begins with going down */
@@ -27,5 +33,17 @@ export const hall3ToyLayout = (_s: Setting): DirectLayout => hallToy(HALL3);
 export const hall7ToyLayout = (_s: Setting): DirectLayout => hallToy(HALL7);
 export const hall8ToyLayout = (_s: Setting): DirectLayout => hallToy(HALL8);
 export const hall6ToyLayout = (_s: Setting): DirectLayout => hallToy(HALL6);
+export const hall1ToyLayout = (_s: Setting): DirectLayout => hallToy(HALL1);
+export const hall2ToyLayout = (_s: Setting): DirectLayout => hallToy(HALL2);
+export const hall4ToyLayout = (_s: Setting): DirectLayout => hallToy(HALL4);
+/** ALL SEVEN, one after the other: through each door into the next */
+export const ROW = [HALL1, HALL2, HALL3, HALL4, HALL6, HALL7, HALL8] as const, APART = 2400;
+export function hallsToyLayout(_s: Setting): DirectLayout {
+  const at = (k: number) => P.x + k * APART, last = ROW[ROW.length - 1], end = at(ROW.length - 1) + (last.out[0] < 0 ? -30 : wide(last) + 30);
+  return {
+    width: at(ROW.length), height: P.y + 1300, spawn: { x: P.x - P.before, floor: P.y }, exit: { x: end, floor: P.y + last.out[1] * HALL.floor }, gray: 'night',
+    beats: ROW.map((r, k) => ({ name: `hall ${k + 1}`, x0: k ? at(k) - 700 : 0, x1: at(k) + APART - 700, floors: [], golemHalls: [{ ...r, x: at(k), y: P.y, pass: k ? [200, 200] as const : [P.pass[0], 200] as const }] })),
+  };
+}
 /** the halls the page plays, in their order (toy/HallToyApp.tsx) */
-export const HALL_TOYS: ReadonlyArray<{ id: string; name: string; lay: (s: Setting) => DirectLayout }> = [{ id: HALL3_TOY, name: 'Hall 3', lay: hall3ToyLayout }, { id: HALL6_TOY, name: 'Hall 6', lay: hall6ToyLayout }, { id: HALL7_TOY, name: 'Hall 7', lay: hall7ToyLayout }, { id: HALL8_TOY, name: 'Hall 8', lay: hall8ToyLayout }];
+export const HALL_TOYS: ReadonlyArray<{ id: string; name: string; lay: (s: Setting) => DirectLayout }> = [{ id: HALLS_TOY, name: 'All', lay: hallsToyLayout }, { id: HALL1_TOY, name: 'Hall 1', lay: hall1ToyLayout }, { id: HALL2_TOY, name: 'Hall 2', lay: hall2ToyLayout }, { id: HALL3_TOY, name: 'Hall 3', lay: hall3ToyLayout }, { id: HALL4_TOY, name: 'Hall 4', lay: hall4ToyLayout }, { id: HALL6_TOY, name: 'Hall 6', lay: hall6ToyLayout }, { id: HALL7_TOY, name: 'Hall 7', lay: hall7ToyLayout }, { id: HALL8_TOY, name: 'Hall 8', lay: hall8ToyLayout }];

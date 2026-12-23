@@ -22,12 +22,12 @@ interface Kept { when: string; hall: string; lines: string[] }
 interface Inside { player: PlayerState; pieces: Array<{ kind: string }>; gameTime: number }
 const KEY = 'hall-toy-plays';
 const load = (): Kept[] => { try { return JSON.parse(localStorage.getItem(KEY) ?? '[]') as Kept[]; } catch { return []; } };
-const SAY: Record<string, string> = { goes: 'it goes down', legs: 'it stands up on its fingers', holds: 'a hand, and it stays', misses: 'no hand: they look down', looks: 'they look at him', home: 'back up', top: 'up, and it lies there', stuck: "it can't go", petal: 'a petal', missed: 'he fell through and is back beside them' };
+const SAY: Record<string, string> = { goes: 'it goes down', legs: 'it stands up on its fingers', holds: 'a hand, and it stays', misses: 'no hand: they look down', looks: 'they look at him', home: 'back up', top: 'up, and it lies there', stuck: "it can't go", petal: 'a petal', door: 'THROUGH THE DOOR', stair: 'up the stair', moss: 'their moss goes up', missed: 'he fell through and is back beside them' };
 
 /** for the touch player (tools/testlink/hallplay.mjs): the piece that is next (its column; null: out), where its middle is, and whether it lies still till he hops */
 function next(this: { engine(): unknown }) {
   const e = this.engine() as Inside, h = e.pieces.find((q) => q.kind === 'hall') as unknown as HallPiece, r = h.rows[h.now], s = h.runs[h.now], x = e.player.x - r.x, c = wayOut(r, s.pieces, s.g, x)?.next ?? null, on = hisPiece(r, s, x);
-  return { c, mid: c === null ? 0 : left(c) + HALL.piece / 2, on: on !== null && on.c === c, hop: on !== null && on.c === c && (!on.armed || s.first === c), out: r.out[0] };
+  return { c, mid: c === null ? 0 : left(c) + HALL.piece / 2, on: on !== null && on.c === c, hop: on !== null && on.c === c && (!on.armed || s.first === c), out: r.out[0], stair: !!r.stair && s.g === r.floors - 1 && s.pieces.some((q) => q.g === 0) ? r.stair : 0, hall: h.now, halls: h.rows.length };
 }
 
 /** one play, written down as it goes */
