@@ -47,7 +47,8 @@ export function level76Layout(s: Setting): DirectLayout {
   const beat = (name: string, x1: number, b: Omit<Beat, 'name' | 'x0' | 'x1'>) => { marks.beats.push({ name, x0: x, y }); beats.push({ name, x0: x, x1, ...b } as Beat); x = x1; };
   /** a dig and the hall it breaks: its flag on the sill, the hall, the rock over its way out and the road on */
   const dig = (name: string, kind: string, k: number) => {
-    const b = digHallLayout(s, kind, 1).beats[0], h: DugHall = { ...b.dug!, x0: x, y }, x0 = x, y0 = y, x1 = x0 + HALL_WIDE, r = h.falls!.door.r, out = topOf(h, r + 1), next = x1 + T.road[k];
+    // (petals in the rock of the first hall too: what he digs pays from the first time on)
+    const b = digHallLayout(s, kind, 1).beats[0], h: DugHall = { ...b.dug!, x0: x, y, falls: { ...b.dug!.falls!, ...(k === 0 ? { finds: 3 } : {}) } }, x0 = x, y0 = y, x1 = x0 + HALL_WIDE, r = h.falls!.door.r, out = topOf(h, r + 1), next = x1 + T.road[k];
     foot = Math.max(foot, topOf(h, h.rows.length));
     marks.halls.push({ x0, y: y0, out });
     beat(name, next, {
