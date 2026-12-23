@@ -1,5 +1,5 @@
 /**
- * THE GOLEM'S HALLS, GRAY (7-9; hall.ts, pieces/hallPiece.ts): `window.__play('7-93')` or `?fixture=hall3`, DEV only; in no world's list. A toy HARNESS (generalitycheck.ts exempts
+ * THE GOLEM'S HALLS, GRAY (7-9; hall.ts, pieces/hallPiece.ts): `window.__play('7-60')` or `?fixture=halls`, DEV only; in no world's list. A toy HARNESS (generalitycheck.ts exempts
  * *Harness.ts): it names its ids. The rows are SCOUT-W7's page's (design/v2/w7-halls-page, b87c687f1), as DIRECT-54 plans them.
  *
  *   HALL 3   he comes in on the middle floor with the three at his heels. One piece, floor under it: it stands up with all four. The way out is over the way in
@@ -9,7 +9,7 @@
 import { HALL, wide, type HallPlace, type HallRow } from '../hall.ts';
 import type { DirectLayout, Setting } from './lay.ts';
 
-export const HALL3_TOY = '7-93', HALL6_TOY = '7-92', HALL7_TOY = '7-86', HALL8_TOY = '7-85', HALL1_TOY = '7-84', HALL2_TOY = '7-83', HALL4_TOY = '7-82', HALLS_TOY = '7-88';
+export const HALL3_TOY = '7-63', HALL6_TOY = '7-66', HALL7_TOY = '7-67', HALL8_TOY = '7-68', HALL1_TOY = '7-61', HALL2_TOY = '7-62', HALL4_TOY = '7-64', HALLS_TOY = '7-60';
 /** three on guard, awake, looking at the door he comes in by; he passes them, their moss goes up, and they fall in behind him, late and in step. The door out wants all four */
 export const HALL1: HallRow = { floors: 1, cols: [[], [], [], []], solid: [[0, 0], [1, 0], [2, 0], [3, 0]], in: [-1, 0], out: [1, 0], big: true, four: true, guard: [400, 350, 300], petals: [[560, -138], [690, -138], [800, -138]] };
 /** an arm, then a foot: hands come out of the pillars. Beyond the second a hole he can hop and they can't, with two petals over the far side: that is how he learns the line can be cut */
@@ -27,7 +27,7 @@ export const PLACE = { x: 700, y: 760, before: 230, pass: [560, 420] } as const;
 const P = PLACE;
 export function hallToy(row: HallRow): DirectLayout {
   const place: HallPlace = { ...row, x: P.x, y: P.y, pass: P.pass }, W = wide(row), door = ([d, f]: readonly [number, number], far: number) => ({ x: d < 0 ? P.x - far : P.x + W + far, floor: P.y + f * 200 });
-  return { width: P.x + W + 700, height: P.y + row.floors * 200 + 400, spawn: door(row.in, P.before), exit: door(row.out, 30), gray: 'night', beats: [{ name: 'the hall', x0: 0, x1: P.x + W + 700, floors: [], golemHalls: [place] }] };
+  return { width: P.x + W + 700, height: P.y + row.floors * 200 + 400, spawn: door(row.in, P.before), exit: door(row.out, row.four ? 190 : 30), gray: 'night', beats: [{ name: 'the hall', x0: 0, x1: P.x + W + 700, floors: [], golemHalls: [place] }] };
 }
 export const hall3ToyLayout = (_s: Setting): DirectLayout => hallToy(HALL3);
 export const hall7ToyLayout = (_s: Setting): DirectLayout => hallToy(HALL7);

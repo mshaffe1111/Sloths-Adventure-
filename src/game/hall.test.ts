@@ -343,6 +343,20 @@ test('all seven, one after the other: through every door into the next with the 
   assert.ok(most < 4, `${most}`);
 });
 
+test("the petal that floats by on a ride, down or up, is caught by one hop at any time in a full second of it", () => {
+  for (const [hall, ride] of [[2, 0], [3, 0], [4, 0], [6, 1], [8, 2]] as const) for (const at of [0.4, 0.7, 1, 1.3]) {
+    const t = toy('normal', hall);
+    let n = 0, was = 0;
+    while (t.sim.t < 60 && t.s().rides.length <= ride) {
+      const on = t.s().rides.length === ride && !!t.s().ride;
+      if (on && !n) was = t.h.caught;
+      t.sim.frame(on ? { press: n === Math.round(at * 30), jump: n >= at * 30 && n < at * 30 + 12 } : good(t));
+      if (on) n++;
+    }
+    assert.equal(t.h.caught, was + 1, `hall ${hall}, ride ${ride + 1}, a hop at ${at} s`);
+  }
+});
+
 test('a hall written wrong says so', () => {
   assert.deepEqual(hallFaults(HALL3, 'h'), []);
   assert.match(hallFaults({ ...HALL3, cols: [[], [2]] }, 'h').join(), /plain floor/);

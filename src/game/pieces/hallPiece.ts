@@ -115,6 +115,8 @@ export class HallPiece implements StagePiece {
         const k = this.now + 1, n = this.laid[k], d = n.in[0], in0 = d < 0 ? 0 : wide(n), at = in0 - d * (n.big ? 56 : HALL.ledge + HALL.piece / 2 + 34);
         host.setBack(n.x + at, n.y + n.in[1] * HALL.floor);
         host.respawnAt(n.x + at, n.y + n.in[1] * HALL.floor);
+        // (a walk through a door is no mishap: he does not blink)
+        p.invincibleTimer = 0;
         p.facing = -d as -1 | 1;
         this.enter(k, at, true);
       } else {
@@ -204,6 +206,8 @@ export class HallPiece implements StagePiece {
     const p = host.player, P = HALL_PETAL;
     for (const q of this.petals) {
       if (q.got) { q.got += dt; continue; }
+      // (the one for "again!" comes once he has landed: a hop begun on the ride took it along)
+      if (q.q && q.hangs && !q.t && !p.grounded) continue;
       q.t += dt;
       if (q.q) {
       q.x = r.x + left(q.q.c) + HALL.piece / 2 + (q.hangs ? this.off + 12 * Math.sin(q.t * 2) : q.from * P.side * (1 - 2 * Math.min(1, q.t / P.across)));
@@ -254,7 +258,7 @@ export class HallPiece implements StagePiece {
       for (const q of [...s.three].sort((a, b) => a.x - b.x)) drawSentry(ctx, q, wayAt(r, s, q.x) ?? s.g * HALL.floor, s.t);
       ctx.restore();
     });
-    for (const q of this.petals) drawPetal(ctx, q);
+    for (const q of this.petals) if (q.t) drawPetal(ctx, q);
   }
 }
 

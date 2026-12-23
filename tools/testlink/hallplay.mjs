@@ -34,7 +34,7 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].map(async ([n,
   const off = async () => { if (held) { await send('touchEnd', [held]); held = null; } };
   const push = async (d) => { await off(); await send('touchStart', [L(0)]); for (let k = 8; k <= 56; k += 8) await send('touchMove', [(held = L(d * k))]); };
   const hop = async () => { const at = (d) => { const f = { ...R, y: R.y - d }; return held ? [held, f] : [f]; }; await send('touchStart', at(0)); await send('touchMove', at(25)); await send('touchMove', at(50)); await page.waitForTimeout(30); await send('touchEnd', [{ ...R, y: R.y - 50 }]); };
-  const st = () => page.evaluate(() => { const e = window.__toy.engine(), h = e.pieces.find((q) => q.kind === 'hall'), s = h.runs[h.now], r = h.rows[h.now]; return { t: e.gameTime, hall: h.now, x: e.player.x - r.x, y: e.player.y - r.y, air: !e.player.grounded, g: s.g, ride: s.ride?.kind ?? '', ph: s.ride?.ph ?? '', u: s.ride?.t ?? 0, three: s.three.map((q) => Math.round(q.x)), looks: s.three.map((q) => q.look), stir: Math.max(...s.pieces.map((q) => q.stir)), rides: s.rides.map((q) => q.kind), petals: h.caught, over: !!document.querySelector('.ft-again'), zoom: h && e.view?.zoom }; });
+  const st = () => page.evaluate(() => { const e = window.__toy.engine(), h = e.pieces.find((q) => q.kind === 'hall'), s = h.runs[h.now], r = h.rows[h.now]; return { t: e.gameTime, blinks: e.player.invincibleTimer > 0, hall: h.now, met: s.met === Infinity ? -1 : s.met, x: e.player.x - r.x, y: e.player.y - r.y, air: !e.player.grounded, g: s.g, ride: s.ride?.kind ?? '', ph: s.ride?.ph ?? '', u: s.ride?.t ?? 0, three: s.three.map((q) => Math.round(q.x)), looks: s.three.map((q) => q.look), stir: Math.max(...s.pieces.map((q) => q.stir)), rides: s.rides.map((q) => q.kind), petals: h.caught, over: !!document.querySelector('.ft-again'), zoom: h && e.view?.zoom }; });
   const until = async (f, s, what) => { for (const end = Date.now() + s * 1000; Date.now() < end; await page.waitForTimeout(8)) { const q = await st(); if (f(q)) return q; } throw new Error(`${what}: ${JSON.stringify(await st())}`); };
   const shot = (k) => page.screenshot({ path: path.join(out, `${n}${six ? `-${six}` : ''}${again ? '-again' : wild ? '-wild' : ''}-${k}.jpg`), type: 'jpeg', quality: 84 });
   let said = '';
@@ -64,9 +64,10 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].map(async ([n,
         const m = await next();
         if (m.c === null || m.stair) {
           // out by the door (into the next hall, where there is one), or up the stair
-          await push(m.stair || m.out); await page.waitForTimeout(300); await shot(`5-h${m.hall}-${m.stair ? 'stair' : 'out'}`);
+          await push(m.stair || m.out); await page.waitForTimeout(300);
+          if ((await st()).met >= 0) { await until((q) => q.x > 200, 9, 'to the guards'); await shot('1-guards'); await until((q) => q.met > 0.6, 9, 'their moss'); await shot('1-moss'); await until((q) => q.x > 780, 9, 'the door'); await shot('1-the-door'); await page.waitForTimeout(700); await shot('1-they-come'); } await shot(`5-h${m.hall}-${m.stair ? 'stair' : 'out'}`);
           await until((q) => q.over || q.hall !== m.hall || (m.stair && q.g === 0), 16, m.stair ? 'up the stair' : 'out'); await off();
-          const q = await st(); if (q.hall !== m.hall) { at.push(q.t.toFixed(0)); await page.waitForTimeout(520); await shot(`0-h${q.hall}-in`); } else if (m.stair) { await page.waitForTimeout(300); await shot(`5-h${m.hall}-up`); }
+          const q = await st(); if (q.hall !== m.hall) { if (q.blinks) throw new Error(`he blinks as he comes into hall ${q.hall + 1}`); at.push(q.t.toFixed(0)); await page.waitForTimeout(520); await shot(`0-h${q.hall}-in`); } else if (m.stair) { await page.waitForTimeout(300); await shot(`5-h${m.hall}-up`); }
           continue;
         }
         // (to its far half, seen from the three; there he stands, and hops if it lies still)
