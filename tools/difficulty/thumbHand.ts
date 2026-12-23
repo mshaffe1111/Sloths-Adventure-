@@ -1,14 +1,14 @@
 /**
  * TWO THUMBS ON HIS WALL (ENG-W6LEAF; src/game/hands.ts): the toy's wall climbed over and over by made-up thumbs, on real screen sizes, both ways of
  * reading the glass side by side: the thumbs at rest (a hand goes the way its thumb went), or each thumb on the hold itself.
- *   npx tsx tools/difficulty/thumbHand.ts [--n 200] [--ways rest,touch] [--json]
+ *   npx tsx tools/difficulty/thumbHand.ts [--n 200] [--ways rest,touch] [--choose: the second wall] [--easy] [--json]
  * THE HABITS ARE GUESSES, nobody's measured thumbs: read it as rough, for one way beside the other. It says how often a hand got the hold it meant, how
  * often he came down, how long the wall took, and how much of the time a thumb lay over his face, his body or the hold he was going for. What it CANNOT
  * say is whether it feels like holding on.
  */
 import { pathToFileURL } from 'node:url';
-import { GLASS, HandsWall, HandThumbs, type HandsGlass, type HandsWay, type Hold, type Side } from '../../src/game/hands.ts';
-import { handsRow } from '../../src/game/direct/handsHarness.ts';
+import { GLASS, HANDS, HandsWall, wallWays, HandThumbs, type HandsGlass, type HandsWay, type Hold, type Side } from '../../src/game/hands.ts';
+import { chooseRow, handsRow } from '../../src/game/direct/handsHarness.ts';
 
 /** `late`: he sees and starts (s, and up to so much more); `off`: his thumb comes down this far from where he meant (css px, one sigma); `goes`: how long a
  *  thumb is in the air (s); `short`: how far of the way he goes; `pulls`: how often he pulls himself up after a hold; `sees`: how soon he minds a flash (s);
@@ -21,7 +21,11 @@ export const THUMBS = {
   late: { late: [0.15, 0.3], off: 11, goes: 0.22, short: [0.7, 1.3], pulls: 0.6, sees: [1.1, 1.2], reach: 380 },
   slips: { late: [0.15, 0.3], off: 11, goes: 0.22, short: [0.7, 1.3], pulls: 0.6, sees: [0.3, 0.4], reach: 380, slips: 3.5 },
   one: { late: [0.15, 0.3], off: 11, goes: 0.22, short: [0.7, 1.3], pulls: 0, sees: [0.3, 0.4], reach: 380, one: true },
-} as const satisfies Record<string, { late: readonly [number, number]; off: number; goes: number; short: readonly [number, number]; pulls: number; sees: readonly [number, number]; reach: number; slips?: number; one?: true }>;
+  // (and THE TAPPER: left, right, left, right, always straight up, never a look at the wall; he minds the thunder)
+  taps: { late: [0.15, 0.3], off: 11, goes: 0.22, short: [0.7, 1.3], pulls: 0, sees: [0.3, 0.4], reach: 380, taps: true },
+  // (and one who has learned to pull, and does it every time, but still never looks which hand)
+  tapsPulling: { late: [0.15, 0.3], off: 11, goes: 0.22, short: [0.7, 1.3], pulls: 1, sees: [0.3, 0.4], reach: 380, taps: true },
+} as const satisfies Record<string, { late: readonly [number, number]; off: number; goes: number; short: readonly [number, number]; pulls: number; sees: readonly [number, number]; reach: number; slips?: number; one?: true; taps?: true }>;
 export type Who = keyof typeof THUMBS;
 export const SCREENS = [['small upright', 360, 640], ['upright', 390, 844], ['small sideways', 640, 360], ['sideways', 844, 390]] as const;
 const DT = 1 / 30;
@@ -32,8 +36,8 @@ export const restAt = (s: Side, w: number, h: number) => (h > w ? { x: w * (s ? 
 export const lookAt = (wall: HandsWall, w: number, h: number, way: HandsWay = 'rest'): HandsGlass => { const zoom = h > w ? 0.89 : 0.72; return { w, h, zoom, x: wall.row.x - w / zoom / 2, y: wall.y - (h > w ? (way === 'rest' ? 0.45 : 0.62) : way === 'rest' ? 0.56 : 0.72) * (h / zoom) }; };
 
 interface One { up: boolean; time: number; meant: number; got: number; old: number; wrong: number; shakes: number; slides: number; far: number; face: number; body: number; next: number; steps: number }
-export function climb(who: Who, way: HandsWay, w: number, h: number, seed: number, easy: boolean): One {
-  const r = rng(seed), T: { late: readonly [number, number]; off: number; goes: number; short: readonly [number, number]; pulls: number; sees: readonly [number, number]; reach: number; slips?: number; one?: true } = THUMBS[who], wall = new HandsWall(handsRow(), easy), g = { ...lookAt(wall, w, h, way) }, thumbs = new HandThumbs(wall, () => g, way);
+export function climb(who: Who, way: HandsWay, w: number, h: number, seed: number, easy: boolean, row = handsRow()): One {
+  const r = rng(seed), T: { late: readonly [number, number]; off: number; goes: number; short: readonly [number, number]; pulls: number; sees: readonly [number, number]; reach: number; slips?: number; one?: true; taps?: true } = THUMBS[who], wall = new HandsWall(row, easy), ways = wallWays(row), g = { ...lookAt(wall, w, h, way) }, thumbs = new HandThumbs(wall, () => g, way);
   const norm = () => Math.sqrt(-2 * Math.log(1 - r())) * Math.cos(6.283 * r()), span = ([a, b]: readonly [number, number]) => a + (b) * r();
   const o: One = { up: false, time: 0, meant: 0, got: 0, old: 0, wrong: 0, shakes: 0, slides: 0, far: 0, face: 0, body: 0, next: 0, steps: 0 };
   // (each thumb: on the glass or in the air, and what it does next)
@@ -45,7 +49,7 @@ export function climb(who: Who, way: HandsWay, w: number, h: number, seed: numbe
     at[s] = { x: Math.max(6, Math.min(w - 6, x)), y: Math.max(6, Math.min(h - 6, y)), on: true };
     thumbs.down(s + 1, at[s].x, at[s].y);
   };
-  let t = 0, wait = 0.5, moving: { s: Side; t: number; goal: Hold | null } | null = null, pull: { s: Side; t: number; y0: number } | null = null, judge: { s: Side; goal: Hold; t: number; old: Hold | null } | null = null, minds = NaN, wasFlash = false;
+  let turn: Side = 0, t = 0, wait = 0.5, moving: { s: Side; t: number; goal: Hold | null } | null = null, pull: { s: Side; t: number; y0: number } | null = null, judge: { s: Side; goal: Hold; t: number; old: Hold | null } | null = null, minds = NaN, wasFlash = false;
   while (t < (T.one ? 40 : 120) && wall.state !== 'over') {
     const G = lookAt(wall, w, h, way);
     g.x += (G.x - g.x) * Math.min(1, DT * 5); g.y += (G.y - g.y) * Math.min(1, DT * 5); g.zoom = G.zoom;
@@ -87,16 +91,19 @@ export function climb(who: Who, way: HandsWay, w: number, h: number, seed: numbe
         if (off !== undefined) moving = { s: off, t: T.goes * 0.5, goal: null };
         else if (!wall.hands[0].hold || !wall.hands[1].hold) { const s: Side = wall.hands[0].hold ? 1 : 0; thumbs.up(s + 1); at[s].on = false; moving = { s, t: T.goes, goal: null }; }
         else {
-          // (the lower hand goes, to the highest hold it can have on its side; the lip as soon as it can)
-          const [a, b] = wall.hands, low: Side = a.y > b.y + 4 || (Math.abs(a.y - b.y) <= 4 && r() < 0.5) ? 0 : 1;
-          const can = (s: Side) => wall.holds.filter((q) => q !== wall.hands[1 - s].hold && q !== wall.hands[s].hold && Math.hypot(q.x - wall.hands[1 - s].hold!.x, q.y - wall.hands[1 - s].hold!.y) <= 200 && q.y < wall.hands[s].y - 10), own = (s: Side) => { const c = can(s), o = wall.hands[1 - s].hold!, mine = c.filter((q) => (q.x - o.x) * (s ? 1 : -1) > -8); return mine.length ? mine : c; };
-          let s: Side = low, goals = own(low);
-          if (!goals.length) { s = (1 - low) as Side; goals = own(s); }
-          if (goals.length) {
-            const goal = goals.sort((p, q) => p.y - q.y)[0];
+          // (he looks: which hand, and to which hold, the shortest way up from here. The tapper only takes turns)
+          const m = T.taps ? null : ways.next(wall.hands[0].hold.id, wall.hands[1].hold.id), s: Side = T.taps ? turn : m ? m[0] : 0;
+          turn = (1 - s) as Side;
+          const goal: { x: number; y: number } | null = T.taps ? { x: wall.hands[s].x, y: wall.hands[s].y - 110 } : m ? wall.holds.find((q) => q.id === m[1]) ?? null : null;
+          if (goal) {
+            // (too far as he hangs: he slides the thumb that holds down first, and pulls himself up)
+            const o = wall.hands[1 - s], ot = 1 - s;
+            if (!T.taps && way === 'rest' && o.py < HANDS.pull * 0.8 && Math.hypot(goal.x - o.hold!.x, goal.y - o.hold!.y) > HANDS.span - 2) { at[ot].y = Math.min(h - 8, at[ot].y + 62); thumbs.move(ot + 1, at[ot].x, at[ot].y); wait = 0.25; }
+            else {
             // (his thumb has run up the glass: he sets it down where it rests again first)
             if (way === 'rest' && Math.hypot(at[s].x - root[s].x, at[s].y - 60 - root[s].y) > T.reach * 0.92) { thumbs.up(s + 1); at[s].on = false; const c = restAt(s, w, h); at[s] = { x: c.x, y: c.y, on: true }; thumbs.down(s + 1, c.x, c.y); wait = span(T.late); }
-            else { thumbs.up(s + 1); at[s].on = false; moving = { s, t: T.goes * (0.8 + 0.5 * r()), goal }; }
+            else { thumbs.up(s + 1); at[s].on = false; moving = { s, t: T.goes * (0.8 + 0.5 * r()), goal: goal as Hold }; }
+            }
           }
         }
       }
@@ -115,10 +122,10 @@ export function climb(who: Who, way: HandsWay, w: number, h: number, seed: numbe
   o.up = wall.state === 'over'; o.time = t; o.shakes = wall.shakes; o.slides = wall.slides;
   return o;
 }
-export function table(n: number, ways: readonly HandsWay[], easy = false, whose: readonly Who[] = Object.keys(THUMBS) as Who[]) {
+export function table(n: number, ways: readonly HandsWay[], easy = false, row = handsRow(), whose: readonly Who[] = Object.keys(THUMBS) as Who[]) {
   const out: Array<Record<string, string | number>> = [];
   for (const way of ways) for (const [name, w, h] of SCREENS) for (const who of whose) {
-    const all = Array.from({ length: n }, (_, i) => climb(who, way, w, h, i * 7919 + 13, easy)), sum = (f: (o: One) => number) => all.reduce((a, o) => a + f(o), 0), pct = (a: number, b: number) => Math.round((100 * a) / Math.max(1, b));
+    const all = Array.from({ length: n }, (_, i) => climb(who, way, w, h, i * 7919 + 13, easy, row)), sum = (f: (o: One) => number) => all.reduce((a, o) => a + f(o), 0), pct = (a: number, b: number) => Math.round((100 * a) / Math.max(1, b));
     const times = all.filter((o) => o.up).map((o) => o.time).sort((a, b) => a - b);
     out.push({ way, screen: name, who, up: pct(sum((o) => +o.up), n), right: pct(sum((o) => o.got), sum((o) => o.meant)), old: pct(sum((o) => o.old), sum((o) => o.meant)), wrong: pct(sum((o) => o.wrong), sum((o) => o.meant)), secs: Math.round(times[times.length >> 1] ?? 0), shaken: +(sum((o) => o.shakes) / n).toFixed(2), slid: +(sum((o) => o.slides) / n).toFixed(2), tooFar: pct(sum((o) => o.far), sum((o) => o.meant)), overFace: pct(sum((o) => o.face), sum((o) => o.steps)), overBody: pct(sum((o) => o.body), sum((o) => o.steps)) });
   }
@@ -126,6 +133,6 @@ export function table(n: number, ways: readonly HandsWay[], easy = false, whose:
 }
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   const arg = (k: string, d: string) => { const i = process.argv.indexOf(`--${k}`); return i > 0 ? process.argv[i + 1] : d; };
-  const rows = table(Number(arg('n', '200')), arg('ways', 'rest,touch').split(',') as HandsWay[], process.argv.includes('--easy'));
+  const rows = table(Number(arg('n', '200')), arg('ways', 'rest,touch').split(',') as HandsWay[], process.argv.includes('--easy'), process.argv.includes('--choose') ? chooseRow() : handsRow());
   if (process.argv.includes('--json')) console.log(JSON.stringify(rows)); else console.table(rows);
 }

@@ -1,0 +1,64 @@
+small upright  sure      up  100 right   95 old   0 secs    6 shaken     0 slid     0 face 0
+small upright  ordinary  up  100 right   83 old   0 secs    8 shaken     0 slid     0 face 0
+small upright  child     up  100 right   69 old   1 secs   13 shaken  0.04 slid     0 face 1
+small upright  late      up  100 right   78 old   0 secs    8 shaken  0.52 slid     0 face 0
+small upright  slips     up  100 right   77 old   2 secs    9 shaken   0.3 slid  0.02 face 0
+small upright  one       up    0 right    0 old   0 secs    0 shaken     0 slid 36.74 face 0
+small upright  taps      up  100 right    0 old   4 secs   12 shaken     0 slid     0 face 0
+small upright  tapsPulling up  100 right    0 old  10 secs   12 shaken     0 slid     0 face 0
+upright        sure      up  100 right   95 old   0 secs    6 shaken     0 slid     0 face 0
+upright        ordinary  up  100 right   82 old   0 secs    8 shaken     0 slid     0 face 0
+upright        child     up  100 right   70 old   1 secs   13 shaken  0.02 slid     0 face 0
+upright        late      up  100 right   78 old   0 secs    8 shaken  0.52 slid     0 face 0
+upright        slips     up  100 right   77 old   2 secs    9 shaken   0.3 slid  0.02 face 0
+upright        one       up    0 right    0 old   0 secs    0 shaken     0 slid 36.74 face 0
+upright        taps      up  100 right    0 old   3 secs   12 shaken     0 slid     0 face 0
+upright        tapsPulling up  100 right    0 old  10 secs   12 shaken     0 slid     0 face 0
+small sideways sure      up  100 right   93 old   0 secs    6 shaken     0 slid     0 face 0
+small sideways ordinary  up  100 right   79 old   0 secs    8 shaken     0 slid     0 face 0
+small sideways child     up  100 right   68 old   1 secs   14 shaken  0.02 slid     0 face 0
+small sideways late      up  100 right   76 old   0 secs    8 shaken  0.52 slid     0 face 0
+small sideways slips     up  100 right   75 old   2 secs    9 shaken  0.31 slid  0.02 face 0
+small sideways one       up    0 right    0 old   0 secs    0 shaken     0 slid 36.74 face 0
+small sideways taps      up  100 right    0 old  18 secs   14 shaken     0 slid     0 face 0
+small sideways tapsPulling up  100 right    0 old  11 secs   12 shaken     0 slid     0 face 0
+sideways       sure      up  100 right   93 old   0 secs    6 shaken     0 slid     0 face 0
+sideways       ordinary  up  100 right   79 old   0 secs    8 shaken     0 slid     0 face 0
+sideways       child     up  100 right   69 old   1 secs   14 shaken  0.04 slid     0 face 0
+sideways       late      up  100 right   77 old   0 secs    8 shaken   0.5 slid     0 face 0
+sideways       slips     up  100 right   75 old   2 secs    9 shaken  0.31 slid  0.02 face 0
+sideways       one       up    0 right    0 old   0 secs    0 shaken     0 slid 36.74 face 0
+sideways       taps      up  100 right    0 old  23 secs   16 shaken     0 slid     0 face 0
+sideways       tapsPulling up  100 right    0 old  11 secs   12 shaken     0 slid     0 face 0
+small upright  sure      up    0 right    1 old  99 secs    0 shaken     0 slid     0 face 0
+small upright  ordinary  up    0 right    2 old  98 secs    0 shaken     0 slid     0 face 0
+small upright  child     up    0 right    2 old  97 secs    0 shaken     0 slid     0 face 0
+small upright  late      up    0 right    2 old  97 secs    0 shaken  0.59 slid     0 face 0
+small upright  slips     up   70 right    6 old  92 secs   50 shaken  0.43 slid  0.02 face 27
+small upright  one       up    0 right    0 old   0 secs    0 shaken     0 slid 18.34 face 0
+small upright  taps      up  100 right    0 old   0 secs   12 shaken     0 slid     0 face 0
+small upright  tapsPulling up  100 right    0 old   0 secs   12 shaken     0 slid     0 face 0
+upright        sure      up    0 right    1 old  98 secs    0 shaken     0 slid     0 face 0
+upright        ordinary  up    0 right    2 old  98 secs    0 shaken     0 slid     0 face 0
+upright        child     up    0 right    0 old 100 secs    0 shaken     0 slid     0 face 7
+upright        late      up    0 right    2 old  97 secs    0 shaken  0.56 slid     0 face 0
+upright        slips     up   73 right    6 old  91 secs   50 shaken  0.44 slid  0.02 face 29
+upright        one       up    0 right    0 old   0 secs    0 shaken     0 slid 14.62 face 0
+upright        taps      up  100 right    0 old   0 secs   12 shaken     0 slid     0 face 1
+upright        tapsPulling up  100 right    0 old   0 secs   12 shaken     0 slid     0 face 1
+small sideways sure      up    0 right    1 old  99 secs    0 shaken     0 slid     0 face 0
+small sideways ordinary  up    0 right    2 old  98 secs    0 shaken     0 slid     0 face 0
+small sideways child     up    0 right    0 old 100 secs    0 shaken     0 slid     0 face 2
+small sideways late      up    0 right    2 old  97 secs    0 shaken  0.74 slid     0 face 1
+small sideways slips     up   69 right    6 old  92 secs   57 shaken  0.47 slid  0.02 face 37
+small sideways one       up    0 right    0 old   0 secs    0 shaken     0 slid     0 face 0
+small sideways taps      up   99 right    0 old  14 secs   12 shaken     0 slid     0 face 1
+small sideways tapsPulling up   99 right    0 old  14 secs   12 shaken     0 slid     0 face 1
+sideways       sure      up    0 right    0 old 100 secs    0 shaken     0 slid     0 face 0
+sideways       ordinary  up    0 right    0 old 100 secs    0 shaken     0 slid     0 face 0
+sideways       child     up    0 right    0 old   0 secs    0 shaken     0 slid     0 face 0
+sideways       late      up    0 right    0 old 100 secs    0 shaken     0 slid     0 face 0
+sideways       slips     up    0 right    0 old 100 secs    0 shaken     0 slid  0.02 face 0
+sideways       one       up    0 right    0 old   0 secs    0 shaken     0 slid     0 face 0
+sideways       taps      up    0 right    0 old  99 secs    0 shaken     0 slid     0 face 0
+sideways       tapsPulling up    0 right    0 old  99 secs    0 shaken     0 slid     0 face 0

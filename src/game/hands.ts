@@ -12,8 +12,10 @@
 import type { ThumbReader } from './thumbs.ts';
 
 export type Side = 0 | 1;
-export interface HoldRow { x: number; y: number; /** good for this long once a hand is on it, then gone (s); unset: for ever */ life?: number; /** the lip of the ledge on top: both hands on these, and he is up */ lip?: true }
-export interface Hold extends HoldRow { id: number; /** since a hand first took it (s) */ held: number }
+export interface HoldRow { x: number; y: number; /** good for this long once a hand is on it, then gone (s); unset: for ever */ life?: number; /** the lip of the ledge on top: both hands on these, and he is up */ lip?: true;
+  /** WET: good for one breath (s; Easy HANDS.easyWet times it), then that hand slips off it; it can be had again a little later */ wet?: number;
+  /** a hold that teaches: lit in this hand's colour while both still hold (0 left, 1 right) */ show?: Side }
+export interface Hold extends HoldRow { id: number; /** since a hand first took it (s) */ held: number; /** a hand has just slipped off it: nobody has it again for this long (s) */ slick: number }
 /** a wall, as a level writes it */
 export interface HandsWallRow {
   /** its middle, the floor at its foot, and the ledge on top (its floor) */
@@ -29,8 +31,14 @@ export interface StageHands extends HandsWallRow { way?: HandsWay }
 export const HANDS = {
   /** from one hand's hold to the other's at the most (px); and so much more as he pulls himself up */
   span: 205, stretch: 30,
+  /** no hand goes further than this past the other one, across it (px): some holds are only for the one hand */
+  across: 30,
+  /** a wet hold on Easy; once slipped off, it cannot be had for this long (s) */
+  easyWet: 1.5, slick: 1.1,
   /** how he hangs: his middle under both hands' middle, and under the one that holds (px) */
   hang: 84, hangOne: 104,
+  /** and never with a hand before his face: a hold this near his middle (px, across) is at least this far over it, or, his other hand higher, no more than this over it: by his chin or lower */
+  face: { x: 46, up: 80, down: 4 },
   /** his shoulders from his middle, and his middle over his feet (px) */
   shoulder: { x: 17, y: -20 }, feet: 46,
   /** a hand on its way: this fast (px/s), never quicker or slower than this (s); one coming back to its hold, this long */
@@ -80,7 +88,7 @@ export interface Hand {
   took: number;
 }
 const newHand = (): Hand => ({ does: 'off', down: false, hold: null, from: null, x: 0, y: 0, t: 0, takes: 0, sx: 0, sy: 0, ax: 0, ay: 0, dx: NaN, dy: NaN, px: 0, py: 0, took: 9 });
-export type HandsSay = 'grip' | 'miss' | 'loose' | 'slide' | 'caught' | 'flash' | 'boom' | 'held' | 'shaken' | 'ledge' | 'up' | 'gone';
+export type HandsSay = 'grip' | 'miss' | 'loose' | 'slide' | 'caught' | 'flash' | 'boom' | 'held' | 'shaken' | 'ledge' | 'up' | 'gone' | 'slip';
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v)), soft = (u: number) => u * u * (3 - 2 * u);
 
 export class HandsWall {
@@ -112,7 +120,7 @@ export class HandsWall {
     this.rest();
   }
   /** a hold in the wall from now on */
-  add(h: HoldRow): Hold { const q = { ...h, id: this.ids++, held: 0 }; this.holds.push(q); return q; }
+  add(h: HoldRow): Hold { const q = { ...h, id: this.ids++, held: 0, slick: 0 }; this.holds.push(q); return q; }
   /** and one that is not in it any more: a hand on it is out */
   drop(id: number): void {
     const i = this.holds.findIndex((h) => h.id === id);
@@ -121,16 +129,18 @@ export class HandsWall {
     for (const q of this.hands) { if (q.hold === h) { q.hold = null; q.from = null; this.goOut(q); this.says.push('gone'); } if (q.from === h) q.from = null; }
   }
   private shoulder(s: Side): { x: number; y: number } { return { x: this.x + (s ? 1 : -1) * HANDS.shoulder.x, y: this.y + HANDS.shoulder.y }; }
+  wetFor(h: HoldRow): number { return (h.wet ?? Infinity) * (this.easy ? HANDS.easyWet : 1); }
   /** is hold h in reach of hand s now */
   reaches(s: Side, h: HoldRow): boolean {
     const o = this.hands[1 - s];
-    if (o.hold === h) return false;
-    if (o.hold) return Math.hypot(h.x - o.hold.x, h.y - o.hold.y) <= HANDS.span + HANDS.stretch * clamp(this.pulled() / HANDS.pull, 0, 1);
+    if (o.hold === h || (h as Hold).slick > 0) return false;
+    if (o.hold && (o.hold.x - h.x) * (s ? 1 : -1) > HANDS.across) return false;
+    if (o.hold) return Math.hypot(h.x - o.hold.x, h.y - o.hold.y) <= HANDS.span + HANDS.stretch * clamp(o.py / HANDS.pull, 0, 1);
     const q = this.shoulder(s);
     return Math.hypot(h.x - q.x, h.y - q.y) <= (this.state === 'stands' ? 172 : HANDS.catches + 20);
   }
-  /** how far he has pulled himself up now (px) */
-  private pulled(): number { const on = this.hands.filter((h) => h.hold); return on.length ? on.reduce((a, h) => a + h.py, 0) / on.length : 0; }
+  /** how far he has pulled himself up now, by the thumb that pulls the more (px) */
+  private pulled(): number { const on = this.hands.filter((h) => h.hold); return on.length ? Math.max(...on.map((h) => h.py)) : 0; }
   /** the hold a hand pointed like this means: THE ONE PLACE THAT SAYS SO. None that way and its own gone: the nearest it can have, so a thumb that is down always ends on something */
   meant(s: Side, h: Pick<Hand, 'from' | 'ax' | 'ay' | 'dx' | 'dy'>): Hold | null {
     const m = this.pointed(s, h);
@@ -211,6 +221,16 @@ export class HandsWall {
     const f = h.from, o = this.hands[1 - s].hold, far = (q: Hold) => Math.hypot(q.x - f.x, q.y - f.y) + (o && (q.x - o.x) * (s ? 1 : -1) < -8 ? 120 : 0);
     return this.holds.filter((q) => q !== f && q.y < f.y - 12 && this.reaches(s, q)).sort((a, b) => far(a) - far(b)).slice(0, 2);
   }
+  /** a hold that teaches, both his hands on: which hand it is for, and whether he must pull himself up for it first; null: none here now */
+  get lesson(): { hold: Hold; hand: Side; far: boolean } | null {
+    if (!this.hands.every((h) => h.hold)) return null;
+    for (const q of this.holds) if (q.show !== undefined && q.y < this.hands[q.show].y - 12 && !this.hands.some((h) => h.hold === q)) {
+      if (this.reaches(q.show, q)) return { hold: q, hand: q.show, far: false };
+      const o = this.hands[1 - q.show].hold!, d = Math.hypot(q.x - o.x, q.y - o.y);
+      if (d > HANDS.span && d <= HANDS.span + HANDS.stretch) return { hold: q, hand: q.show, far: true };
+    }
+    return null;
+  }
   /** the first hold for a hand that comes from nowhere (he stands, or slides): the nearest one it can reach, on its own side first */
   private first(s: Side): Hold | null {
     const at = this.state === 'stands' ? { x: this.x + (s ? 1 : -1) * 46, y: this.ledge - 158 } : this.shoulder(s);
@@ -226,8 +246,8 @@ export class HandsWall {
     // (the thunder over this ledge comes again, the thunder under it does not)
     this.struck = (this.row.strikes ?? []).filter((q) => q.over > this.ledge - 170).length;
   }
-  /** BOTH THUMBS DOWN IS ALWAYS SAFE (the lead's law for World 10): the hand that has hold keeps him while the other is on its way */
-  get safe(): boolean { return this.hands.every((h) => h.down) && this.hands.some((h) => h.hold); }
+  /** BOTH THUMBS DOWN IS ALWAYS SAFE (the lead's law for World 10): whatever his hands are at */
+  get safe(): boolean { return this.hands.every((h) => h.down); }
 
   step(dt: number): void {
     const [l, r] = this.hands;
@@ -235,6 +255,8 @@ export class HandsWall {
     if (this.state === 'over') return;
     if (this.state === 'climbs') { this.climb(); return; }
     this.hands.forEach((h, i) => this.stepHand(h, i as Side, dt));
+    for (const h of this.holds) if (h.slick > 0) h.slick -= dt;
+    for (const h of this.hands) if (h.hold?.wet !== undefined && h.took > this.wetFor(h.hold)) { h.hold.slick = HANDS.slick; h.hold = h.from = null; h.dx = h.dy = NaN; h.ax = h.x; h.ay = h.y + 60; this.goOut(h); this.says.push('slip'); }
     for (const h of [...this.holds]) if (h.life !== undefined && h.held > 0) { h.held += dt; if (h.held > h.life) this.drop(h.id); }
     this.thunder(dt);
     if (this.state === 'falls') { this.fall(dt); return; }
@@ -266,6 +288,10 @@ export class HandsWall {
     // (by one hand: under it, turned a little to the side of the arm that is out)
     else if (on.length === 1) { const s = on[0] === this.hands[0] ? 1 : -1; tx = on[0].x + s * 12 + lean; ty = on[0].y + HANDS.hangOne - pull; }
     // (never lower than the ledge he is over)
+    // (his higher hand over his head; the lower one over it too, or down by his side: never across his eyes)
+    const [hi, lo] = on.length === 2 && on[1].y < on[0].y ? [on[1], on[0]] : on, by = (h?: Hand) => !!h && Math.abs(h.x - tx) < HANDS.face.x;
+    if (by(hi)) ty = Math.max(ty, hi.y + HANDS.face.up);
+    if (by(lo) && ty > lo.y + HANDS.face.down && ty < lo.y + HANDS.face.up) ty = ty - lo.y < (HANDS.face.up + HANDS.face.down) / 2 && lo.y + HANDS.face.down >= hi.y + HANDS.face.up ? lo.y + HANDS.face.down : lo.y + HANDS.face.up;
     ty = Math.min(ty, this.ledge - HANDS.feet);
     const k = on.length ? (on.length === 2 ? 95 : 70) : 0, c = on.length === 2 ? 15 : 9.5;
     this.vx += ((tx - this.x) * k - this.vx * c) * dt;
@@ -286,7 +312,9 @@ export class HandsWall {
       return;
     }
     if (h.does === 'out') {
-      if (this.state === 'slides' || this.state === 'falls') return;
+      if (this.state === 'falls') return;
+      // (he slides, a thumb down all the while: that hand catches what it can)
+      if (this.state === 'slides') { const n = h.down ? this.first(s) : null; if (n) { h.dx = h.dy = NaN; h.ax = n.x; h.ay = n.y; this.send(h, n.x, n.y); } return; }
       // (it feels its way up the wall; a thumb that stayed down where there was nothing takes the first hold that comes)
       if (h.down) { const m = this.meant(s, h); if (m) { this.send(h, m.x, m.y, HANDS.back); return; } }
       const a = this.aimOf(s)!, k = soft(Math.min(1, h.t / HANDS.outBy)), q = this.shoulder(s), tx = a.x + (h.down ? 0 : Math.sin(h.t * 5) * 5), ty = a.y;
@@ -403,3 +431,26 @@ const HELD = -1;
 /** `x0`, `y0`: where it came down; `x`, `y`: where it is, or last was (css px; NaN: never yet) */
 export interface Thumb { id: number | null; x: number; y: number; x0: number; y0: number }
 const newThumb = (): Thumb => ({ id: null, x: NaN, y: NaN, x0: 0, y0: 0 });
+
+/**
+ * is a wall right, in words; [] when it is. Every pair of holds his two hands can come to, hand by hand by the rules above: the lip can be had from the foot
+ * (and so from every place he gets to: any reach can be taken back, so nobody is led where he cannot go on; a hold with a `life` is not counted on); and there is a way
+ * that never has both his hands on wet holds at once. `least`: the fewest reaches from the foot to the lip; `sure`: and by that way
+ */
+export function wallWays(row: HandsWallRow, pulls = true): { faults: string[]; least: number; sure: number; next: (l: number, r: number, wet?: boolean) => [Side, number] | null } {
+  const H = row.holds, n = H.length, faults: string[] = [], span = HANDS.span + (pulls ? HANDS.stretch * 0.85 : 0), at = (l: number, r: number) => l * n + r;
+  const can = (s: Side, q: number, other: number) => q !== other && Math.hypot(H[q].x - H[other].x, H[q].y - H[other].y) <= span && (H[other].x - H[q].x) * (s ? 1 : -1) <= HANDS.across;
+  const moves = (l: number, r: number, wet: boolean): Array<[number, number]> => { const out: Array<[number, number]> = []; for (let q = 0; q < n; q++) { if (H[q].life !== undefined) continue; const w = H[q].wet !== undefined; if (q !== l && can(0, q, r) && (wet || !w || H[r].wet === undefined)) out.push([q, r]); if (q !== r && can(1, q, l) && (wet || !w || H[l].wet === undefined)) out.push([l, q]); } return out; };
+  const far = (wet: boolean) => {
+    // (from the lip back: how many reaches it is from there)
+    const d = new Map<number, number>(), back = new Map<number, number[]>(), q: number[] = [];
+    for (let l = 0; l < n; l++) for (let r = 0; r < n; r++) if (l !== r) { if (H[l].lip && H[r].lip) { d.set(at(l, r), 0); q.push(at(l, r)); } for (const [a, b] of moves(l, r, wet)) { const k = at(a, b); (back.get(k) ?? back.set(k, []).get(k)!).push(at(l, r)); } }
+    for (let i = 0; i < q.length; i++) for (const p of back.get(q[i]) ?? []) if (!d.has(p)) { d.set(p, d.get(q[i])! + 1); q.push(p); }
+    return d;
+  };
+  const all = far(true), dry = far(false), start = [0, 1].map((s) => H.map((h, i) => ({ i, d: Math.hypot(h.x - row.x - (s ? 46 : -46), h.y - row.foot + 158) })).sort((a, b) => a.d - b.d)[0].i) as [number, number];
+  if (!all.has(at(...start))) faults.push('nobody gets from its foot to its lip');
+  if (!dry.has(at(...start))) faults.push('every way up it has both his hands on wet holds at once');
+  H.forEach((h, i) => { if (h.wet !== undefined && !(h.wet >= 0.8 && h.wet <= 2)) faults.push(`the wet hold ${i} is good for ${h.wet} s: 0.8 to 2`); H.forEach((q, k) => { if (k < i && Math.hypot(h.x - q.x, h.y - q.y) < 60) faults.push(`the holds ${k} and ${i} are under 60 px apart: his hands cover one another`); }); });
+  return { faults, least: all.get(at(...start)) ?? Infinity, sure: dry.get(at(...start)) ?? Infinity, next: (l, r, wet = true) => { const d = wet ? all : dry, here = d.get(at(l, r)); if (here === undefined) return null; for (const [a, b] of moves(l, r, wet)) if (d.get(at(a, b)) === here - 1) return a !== l ? [0, a] : [1, b]; return null; } };
+}

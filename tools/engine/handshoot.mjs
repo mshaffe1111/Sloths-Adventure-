@@ -1,6 +1,6 @@
 /**
  * HIS TWO HANDS played by two real fingers on the real page (ENG-W6LEAF; src/game/hands.ts), 390x844 and 844x390 at 2x, both shapes at once:
- *   node tools/engine/handshoot.mjs <out dir> [port] [10-81|10-82]      (a server already on the port is used)
+ *   node tools/engine/handshoot.mjs <out dir> [port] [10-81|10-82|10-83]      (a server already on the port is used)
  * Real touch events, two at a time; every move is a thumb's: down, lifted, down again further up. The game's clock is stepped, so a still is the same each time.
  */
 import fs from 'node:fs';
@@ -32,6 +32,18 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].map(async ([na
   const pull = async (s, ms = 260) => { for (let i = 0; i < 4; i++) { at[s].y += (rest[s].y - at[s].y) * 0.5; at[s].x += (rest[s].x - at[s].x) * 0.5; f[s] = { ...at[s] }; await send('touchMove'); await step(ms / 4); } };
   const S = () => page.evaluate(() => { const e = window.__engine(), q = e.pieces.find((r) => r.kind === 'hands'), W = q.wall; return { on: q.on, state: W.state, x: Math.round(W.x), y: Math.round(W.row.foot - W.y), hands: W.hands.map((k) => `${k.does}:${k.hold?.id ?? '-'}`).join(' '), zoom: +e.zoom.toFixed(2), sy: Math.round((W.y - e.camera.y) * e.zoom), sx: Math.round((W.x - e.camera.x) * e.zoom), flash: W.flash, at: q.thumbs.at.map((k) => [Math.round(k.x), Math.round(k.y)]).join(' '), px: Math.round(e.player.x), py: Math.round(e.player.y), g: e.player.grounded }; });
   const shot = async (n) => { await page.screenshot({ path: path.join(out, `${n}-${name}.png`) }); console.log(n, name, JSON.stringify(await S())); };
+  if (toy === '10-83') {
+    // (the second wall: set on its holds by the rules' own hands, then two fingers; a still of each new thing)
+    const put = async (l, r) => { await page.evaluate(([l, r]) => { const e = window.__engine(), q = e.pieces.find((k) => k.kind === 'hands'), W = q.wall; if (!q.on) { Object.assign(e.player, { x: q.row.x, y: q.row.foot, vx: 0, vy: 0, grounded: true }); q.open(e.pieceHost); } W.state = 'hangs'; W.ledge = W.row.foot; W.struck = 9; W.flash = NaN; W.since = 1; [l, r].forEach((id, i) => { const h = W.hands[i], m = W.holds[id]; Object.assign(h, { hold: m, from: m, does: 'hold', x: m.x, y: m.y, took: 0, px: 0, py: 0, down: true }); }); W.x = (W.hands[0].x + W.hands[1].x) / 2; W.y = (W.hands[0].y + W.hands[1].y) / 2 + 84; W.vx = W.vy = 0; q.moved[0] = q.moved[1] = 1; }, [l, r]); };
+    await put(4, 3); at[0] = { ...rest[0] }; at[1] = { ...rest[1] }; await down(0); await down(1); await put(4, 3); await step(2400); await put(4, 3); await step(1100); await shot('w1-too-far');
+    for (let i = 0; i < 4; i++) { at[0].y += 14; f[0] = { ...at[0] }; await send('touchMove'); await step(80); } await step(300); await shot('w2-pulled-up');
+    await up(1); await step(220); await shot('w3-and-reaches'); await down(1, 34, -92); await step(420); await shot('w4-has-it');
+    await put(6, 7); await step(900); await shot('w5-wet-ahead'); await put(8, 7); await step(760); await shot('w6-on-the-wet');
+    await put(10, 9); await step(1500); await shot('w7-which-hand');
+    await put(13, 14); await step(1500); await up(1); await step(240); await shot('w8-the-fork');
+    await ctx.close();
+    return;
+  }
   await page.evaluate(() => { const e = window.__engine(), q = e.pieces.find((r) => r.kind === 'hands'); Object.assign(e.player, { x: q.row.x, y: q.row.foot, vx: 0, vy: 0, grounded: true }); });
   await step(2200); await shot('1-at-the-wall');
   await down(0); await step(700); await shot('2-one-hand');

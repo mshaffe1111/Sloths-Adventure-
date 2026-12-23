@@ -11,7 +11,9 @@ import { HANDS } from './hands.ts';
 export const HANDS_FRAMES = {
   rock: { w: 256, h: 256, n: 1, what: 'the wall: gray rock, worn, repeating both ways' },
   lip: { w: 256, h: 40, n: 1, what: 'the edge of a ledge, grass hanging over it' },
-  hold: { w: 58, h: 40, n: 2, what: 'a hold: a knob of paler rock with a lit top; the lip on top of the wall, worn by hands' },
+  hold: { w: 58, h: 40, n: 3, what: 'a hold: a knob of paler rock with a lit top; the lip on top of the wall, worn by hands; a wet one: dark, blue and shining, water running off it' },
+  drop: { w: 8, h: 13, n: 1, what: 'a drop of water, falling off a wet hold' },
+  far: { w: 92, h: 92, n: 2, what: 'the ring round a hold just too far for that hand as he hangs: broken, amber and green' },
   glow: { w: 92, h: 92, n: 2, what: 'the ring round a hold that hand can have now: amber for the left, green for the right' },
   body: { w: 78, h: 96, n: 1, what: 'Pokey from in front without arms or head: belly, strap, bag, feet drawn up against the wall' },
   head: { w: 74, h: 74, n: 4, what: 'his head: looking at the hand that is out; eyes squeezed shut; oh no; pleased' },
@@ -66,9 +68,12 @@ const PAINT: Record<HandsFrame, (g: G, w: number, h: number, i: number) => void 
   },
   hold(g, w, h, i) {
     const m = w / 2;
-    shape(g, i ? '#b8a98e' : '#8d989e', () => { g.moveTo(m - 24, h * 0.52); g.quadraticCurveTo(m - 24, 8, m - 6, 7); g.quadraticCurveTo(m + 22, 5, m + 24, h * 0.5); g.quadraticCurveTo(m + 14, h - 5, m, h - 5); g.quadraticCurveTo(m - 18, h - 6, m - 24, h * 0.52); }, 2.8, '#2c3337');
-    shape(g, i ? '#e6d9bd' : '#c3ced3', () => { g.moveTo(m - 19, h * 0.42); g.quadraticCurveTo(m - 18, 10, m - 4, 10); g.quadraticCurveTo(m + 17, 9, m + 19, h * 0.38); g.quadraticCurveTo(m, h * 0.24, m - 19, h * 0.42); }, 0);
+    shape(g, ['#8d989e', '#b8a98e', '#3f5f78'][i], () => { g.moveTo(m - 24, h * 0.52); g.quadraticCurveTo(m - 24, 8, m - 6, 7); g.quadraticCurveTo(m + 22, 5, m + 24, h * 0.5); g.quadraticCurveTo(m + 14, h - 5, m, h - 5); g.quadraticCurveTo(m - 18, h - 6, m - 24, h * 0.52); }, 2.8, '#2c3337');
+    shape(g, ['#c3ced3', '#e6d9bd', '#7fb6d8'][i], () => { g.moveTo(m - 19, h * 0.42); g.quadraticCurveTo(m - 18, 10, m - 4, 10); g.quadraticCurveTo(m + 17, 9, m + 19, h * 0.38); g.quadraticCurveTo(m, h * 0.24, m - 19, h * 0.42); }, 0);
+    if (i === 2) { g.strokeStyle = '#e8f8ff'; g.lineWidth = 3; g.lineCap = 'round'; g.beginPath(); g.moveTo(m - 13, 14); g.quadraticCurveTo(m - 6, 10, m + 3, 11); g.stroke(); for (const [x, l] of [[-14, 8], [-3, 12], [10, 7]] as const) shape(g, '#8fd0f0', () => { g.moveTo(m + x - 3, h - 10); g.lineTo(m + x + 3, h - 10); g.lineTo(m + x + 2, h - 10 + l * 0.7); g.quadraticCurveTo(m + x, h - 9 + l, m + x - 2, h - 10 + l * 0.7); }, 1.2, '#24475e'); }
   },
+  drop(g, w, h) { shape(g, '#a9def8', () => { g.moveTo(w / 2, 1); g.quadraticCurveTo(w, h * 0.6, w / 2, h - 1); g.quadraticCurveTo(0, h * 0.6, w / 2, 1); }, 1.2, '#24475e'); },
+  far(g, w, h, i) { g.strokeStyle = 'rgba(16, 22, 26, 0.5)'; g.lineWidth = 6; g.setLineDash([9, 10]); g.beginPath(); g.arc(w / 2, h / 2, 31, 0, 7); g.stroke(); g.strokeStyle = HAND_COL[i]; g.lineWidth = 3.4; g.stroke(); g.setLineDash([]); },
   glow(g, w, h, i) { const m = w / 2, s = g.createRadialGradient(m, m, 20, m, m, m); s.addColorStop(0, `${HAND_COL[i]}00`); s.addColorStop(0.42, `${HAND_COL[i]}b0`); s.addColorStop(1, `${HAND_COL[i]}00`); g.fillStyle = s; g.fillRect(0, 0, w, h); g.strokeStyle = HAND_COL[i]; g.lineWidth = 3; g.beginPath(); g.arc(m, m, 30, 0, 7); g.stroke(); },
   body(g, w, h) {
     const m = w / 2;

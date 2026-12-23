@@ -12,17 +12,18 @@
 import './headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { HANDS, HandsWall, HandThumbs, type HandsGlass, type HandsSay, type Side } from './hands.ts';
+import { HANDS, HandsWall, HandThumbs, wallWays, type HandsWallRow, type HandsGlass, type HandsSay, type Side } from './hands.ts';
 import { HANDS_FRAMES, paintHands, type HandsFrame } from './handsArt.ts';
 import type { HandsPiece } from './pieces/handsPiece.ts';
 import type { PieceHost, PieceLayer } from './stagePiece.types.ts';
 import { RealPlay, withFixtureConfig } from './realPlay.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
-import { HANDS_TOUCH_TOY, HANDS_TOY, handsRow, handsToyLayout } from './direct/handsHarness.ts';
+import { layDirect } from './direct/lay.ts';
+import { CHOOSE_TOY, chooseRow, HANDS_TOUCH_TOY, HANDS_TOY, handsRow, handsToyLayout } from './direct/handsHarness.ts';
 import { threadFixtureConfig, threadFixtureFor, threadFixtureLevel } from './threadFixtureStage.ts';
 import { generateAllLevels } from './worldsData.ts';
 import { setDifficulty } from './difficulty.ts';
-import { climb, SCREENS, table } from '../../tools/difficulty/thumbHand.ts';
+import { climb, SCREENS, table, type Who } from '../../tools/difficulty/thumbHand.ts';
 
 const DT = 1 / 30, calm = () => ({ ...handsRow(), strikes: [] });
 const run = (w: HandsWall, s: number, each?: () => void): HandsSay[] => { const all: HandsSay[] = []; for (let i = 0; i < Math.round(s / DT); i++) { w.step(DT); all.push(...w.says.splice(0)); each?.(); } return all; };
@@ -172,10 +173,57 @@ test('the glass: the half it comes down on says which hand; a second finger ther
 });
 
 test('made-up thumbs, on four screens: at rest under him they climb it, a child\'s too, and never lie over his face; a thumb on the hold itself asks more of a small hand', () => {
-  const rows = table(40, ['rest'], false, ['ordinary', 'child', 'late', 'slips']);
+  const rows = table(40, ['rest'], false, handsRow(), ['ordinary', 'child', 'late', 'slips']);
   for (const q of rows) { assert.equal(q.up, 100, `${q.screen} ${q.who}`); assert.ok((q.overFace as number) <= 3, `${q.screen} ${q.who}: ${q.overFace} in a hundred over his face`); }
-  const child = (way: 'rest' | 'touch') => table(40, [way], false, ['child']).reduce((a, q) => a + (q.right as number), 0) / 4;
+  const child = (way: 'rest' | 'touch') => table(40, [way], false, handsRow(), ['child']).reduce((a, q) => a + (q.right as number), 0) / 4;
   assert.ok(child('rest') > child('touch') + 20, `the hold he meant: at rest ${child('rest')}, on the hold ${child('touch')} in a hundred`);
+});
+
+const bare = (...holds: HandsWallRow['holds']): HandsWallRow => ({ x: 500, foot: 2000, top: 1500, holds });
+test('a wet hold is good for one breath, then that hand slips off it and he hangs from the other; Easy longer; his thumb still down, it finds a dry one', () => {
+  for (const easy of [false, true]) {
+    const w = new HandsWall(bare({ x: 450, y: 1848 }, { x: 550, y: 1848 }, { x: 450, y: 1740, wet: 1 }), easy);
+    w.press(0, 0, 0); w.press(1, 0, 0); run(w, 0.6); w.lift(0); run(w, 0.1); w.press(0, 0, -100); run(w, 0.3);
+    assert.equal(at(w, 0), 2);
+    run(w, (easy ? HANDS.easyWet : 1) - 0.4); assert.equal(at(w, 0), 2, 'its breath');
+    const says = run(w, 0.5); assert.ok(says.includes('slip')); assert.equal(w.state, 'hangs'); assert.equal(at(w, 1), 1);
+    run(w, 0.3); assert.equal(at(w, 0), 0, 'back on the dry one');
+    // (and it can be had again)
+    run(w, HANDS.slick); w.lift(0); w.press(0, 0, -100); run(w, 0.3); assert.equal(at(w, 0), 2);
+  }
+});
+test('no arm goes across the other: a hold past his other hand is only for that one; and one too far is in reach as he pulls himself up', () => {
+  const w = new HandsWall(bare({ x: 450, y: 1848 }, { x: 550, y: 1848 }, { x: 620, y: 1760 }, { x: 470, y: 1628 }));
+  w.press(0, 0, 0); w.press(1, 0, 0); run(w, 0.8);
+  assert.ok(!w.reaches(0, w.holds[2]) && w.reaches(1, w.holds[2]));
+  assert.ok(!w.reaches(0, w.holds[3]), 'too far');
+  w.slide(1, 0, HANDS.pull); run(w, 0.4); w.lift(0); run(w, 0.2); w.press(0, 10, -200); run(w, 0.4);
+  assert.equal(at(w, 0), 3);
+});
+test('a wall is right when he can get up it, and never has to have both hands on wet holds; each way it can be wrong is said in words, and a level with such a wall is not laid', () => {
+  for (const row of [handsRow(), chooseRow()]) assert.deepEqual(wallWays(row).faults, []);
+  assert.deepEqual(wallWays(handsRow(), false).faults, [], 'the first wall never needs the pull');
+  assert.ok(wallWays(chooseRow(), false).faults.length, 'the second does');
+  const bad: Array<[RegExp, HandsWallRow]> = [
+    [/nobody gets from its foot to its lip/, { ...handsRow(), holds: handsRow().holds.filter((_, i) => i < 5 || i > 8) }],
+    [/both his hands on wet holds at once/, { ...chooseRow(), holds: chooseRow().holds.map((h) => (h.y < chooseRow().foot - 1300 && h.y > chooseRow().foot - 2000 ? { ...h, wet: 1.4 } : h)) }],
+    [/is good for 0\.3 s: 0\.8 to 2/, { ...chooseRow(), holds: chooseRow().holds.map((h) => (h.wet ? { ...h, wet: 0.3 } : h)) }],
+    [/under 60 px apart/, { ...handsRow(), holds: [...handsRow().holds, { x: handsRow().x + 70, y: handsRow().foot - 420 }] }],
+  ];
+  for (const [words, row] of bad) assert.match(wallWays(row).faults.join('; '), words);
+  setDifficulty('normal');
+  assert.throws(() => layDirect(threadFixtureLevel(CHOOSE_TOY), handsToyLayout('normal', 'rest', bad[0][1]), 'normal'), /nobody gets from its foot/);
+});
+test('THE SECOND WALL IS FOR CHOOSING: a child\'s thumbs get up it on every screen, in about half a minute; left, right, left, right never does, though it gets up the first', () => {
+  const on = (row: HandsWallRow, who: Who) => SCREENS.flatMap(([, w, h]) => Array.from({ length: 12 }, (_, i) => climb(who, 'rest', w, h, i * 7919 + 13, false, row)));
+  const child = on(chooseRow(), 'child');
+  assert.ok(child.every((o) => o.up), `${child.filter((o) => o.up).length} of ${child.length}`);
+  const secs = child.map((o) => o.time).sort((a, b) => a - b)[child.length >> 1];
+  assert.ok(secs > 20 && secs < 40, `${secs} s`);
+  assert.ok(on(handsRow(), 'taps').every((o) => o.up), 'the first wall: tapping is enough');
+  assert.equal(on(chooseRow(), 'taps').filter((o) => o.up).length, 0);
+  const pulls = on(chooseRow(), 'tapsPulling').filter((o) => o.up).length;
+  assert.ok(pulls <= 7, `and one who pulls every time but never looks: ${pulls} of 48`);
 });
 
 interface Eng { pieces: Array<{ kind: string }>; pieceHost: PieceHost; camera: { x: number; y: number; viewportWidth: number; viewportHeight: number }; zoom: number; stop(): void }
@@ -241,5 +289,5 @@ test('it draws with no gradient, filter or clip in a frame, and few pictures; ev
     });
   } finally { (document as { createElement: unknown }).createElement = real; }
   assert.ok(!generateAllLevels().some((c) => c.id === HANDS_TOY || c.id === HANDS_TOUCH_TOY));
-  for (const [word, id] of [['hands', HANDS_TOY], ['handstouch', HANDS_TOUCH_TOY]] as const) { assert.equal(threadFixtureConfig(word), null); assert.equal(threadFixtureFor(id), null); }
+  for (const [word, id] of [['hands', HANDS_TOY], ['handstouch', HANDS_TOUCH_TOY], ['handschoose', CHOOSE_TOY]] as const) { assert.equal(threadFixtureConfig(word), null); assert.equal(threadFixtureFor(id), null); }
 });

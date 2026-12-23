@@ -31,6 +31,8 @@ export class HandsPiece implements StagePiece {
   private readonly bits: Bit[] = [];
   /** what he has done himself, each once: a hand moved. Until both have, a pale thumb shows how */
   private readonly moved: [number, number] = [0, 0];
+  /** he has pulled himself up: no thumb needs to show him */
+  private pulls = false;
   private white = 0;
   private bolt = 0;
   private glass: HandsGlass = { w: 390, h: 844, zoom: 1, x: 0, y: 0 };
@@ -59,6 +61,7 @@ export class HandsPiece implements StagePiece {
     }
     const had = w.hands.map((h) => h.hold);
     w.step(dt);
+    if (w.hands.some((h) => h.hold && h.py > HANDS.pull * 0.6)) this.pulls = true;
     w.hands.forEach((h, i) => { if (h.hold && had[i] !== h.hold && h.from) this.moved[i]++; });
     for (const s of w.says) this.say(s, host);
     w.says.length = 0;
@@ -79,6 +82,7 @@ export class HandsPiece implements StagePiece {
     if (s === 'grip' || s === 'caught') { sound.playVineGrab(); vibrate(14); this.bits.push({ x: last.x, y: last.y + 12, t: 0 }); }
     else if (s === 'miss') sound.playStep();
     else if (s === 'slide') { sound.playWhoosh(); }
+    else if (s === 'slip') { sound.playSplash(1); vibrate([10, 20, 10]); }
     else if (s === 'flash') { this.white = 1; this.bolt = 1; host.show(); }
     else if (s === 'boom') { host.shake(0.6); vibrate([140]); sound.playBossSlam(); }
     else if (s === 'held') { vibrate([20, 40, 20]); }
@@ -95,16 +99,20 @@ export class HandsPiece implements StagePiece {
     if (layer === 'world') {
       // (a hold a free hand would do well to have now is lit in that hand's colour)
       if (this.on) for (const s of [0, 1] as const) w.offers(s).forEach((h, k) => put(ctx, 'glow', s, h.x, h.y, (k ? 0.86 : 1) + 0.06 * Math.sin(t * 6), k ? 0.45 : 0.95));
+      // (a hold that teaches: lit for its hand while both hold; broken, just too far, till he pulls himself up)
+      const lesson = this.on ? w.lesson : null;
+      if (lesson) put(ctx, lesson.far ? 'far' : 'glow', lesson.hand, lesson.hold.x, lesson.hold.y, 1 + 0.08 * Math.sin(t * 6), 0.9);
       for (const h of w.holds) {
         if (h.y < v.y - 40 || h.y > v.y + v.h + 40) continue;
-        const left = h.life !== undefined && h.held > 0 ? 1 - h.held / h.life : 1;
-        put(ctx, 'hold', h.lip ? 1 : 0, h.x + (left < 0.5 ? Math.sin(t * 60) * 2 : 0), h.y + 4);
+        const on = w.hands.find((q) => q.hold === h), left = h.life !== undefined && h.held > 0 ? 1 - h.held / h.life : h.wet !== undefined && on ? 1 - on.took / w.wetFor(h) : 1;
+        put(ctx, 'hold', h.lip ? 1 : h.wet !== undefined ? 2 : 0, h.x + (left < 0.5 ? Math.sin(t * 60) * 2 : 0), h.y + 4, 1, h.slick > 0 ? 0.55 : 1);
+        if (h.wet !== undefined) for (const k of [0, 1]) { const u = (t * (on ? 1.9 : 0.7) + k * 0.5 + h.id * 0.3) % 1; put(ctx, 'drop', 0, h.x + (k ? 9 : -11), h.y + 20 + u * u * 70, 1, 1 - u); }
       }
       return;
     }
     if (layer === 'front') { for (const b of this.bits) for (const d of [-1, 1]) put(ctx, 'dust', 0, b.x + d * (10 + b.t * 50), b.y + b.t * 40, 0.8 + b.t, 1 - b.t / 0.45); return; }
     // (this layer is in the view's px: the glass is measured in the screen's)
-    if (this.on) { ctx.save(); ctx.scale(1 / v.zoom, 1 / v.zoom); this.drawGlass(ctx, t); ctx.restore(); }
+    if (this.on && w.state !== 'climbs') { ctx.save(); ctx.scale(1 / v.zoom, 1 / v.zoom); this.drawGlass(ctx, t); ctx.restore(); }
   }
   /** each thumb's place on the glass, and the storm over all of it */
   private drawGlass(ctx: CanvasRenderingContext2D, t: number) {
@@ -127,7 +135,9 @@ export class HandsPiece implements StagePiece {
   private ghost(ctx: CanvasRenderingContext2D, s: Side, at: { x: number; y: number }, t: number) {
     const w = this.wall, h = w.hands[s], o = w.hands[1 - s];
     if (w.state === 'falls' || w.state === 'climbs' || !Number.isNaN(w.flash)) return;
-    const u = (t * 0.62) % 1, up = tallStep(u);
+    const u = (t * 0.62) % 1, up = tallStep(u), les = w.lesson;
+    // (a hold just too far: the thumb that holds slides down, and he comes up)
+    if (les?.far && !this.pulls && s !== les.hand && w.since > 0.9) { put(ctx, 'thumb', 0, at.x, at.y + 58 + Math.min(1, Math.max(0, (u - 0.2) / 0.45)) * 62, 1, 0.9 * Math.min(1, u * 8, (1 - u) * 6)); return; }
     // (nothing holds yet: one thumb down, then the other)
     if (!h.down && (s === 0 || o.down || o.hold) && this.moved[0] + this.moved[1] === 0) { put(ctx, 'thumb', 0, at.x, at.y + 58 + (1 - Math.min(1, u * 3)) * 60, 1, u < 0.85 ? 0.9 : 0); return; }
     // (both hold: the one whose turn it is lifts and goes up; once each)
