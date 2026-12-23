@@ -19,7 +19,7 @@ Stands on `w7-5-shared.md` (SCOUT-W7, accepted) and `w7-words.md`. It takes the 
 ## The beats
 | | Clock | Floor | What he does | New |
 |---|---|---|---|---|
-| 1 | 0:00 | 2,150 px, one hall, stripes of light; five great slabs, 430 px apart, a letter cut in each; between them a broken edge to hop every 700 px | Up out of the hole into light. "I'm the loudest thing in these ruins. That has never happened before." It stands 7.5 s, and that is this walk. **Each slab dips under his feet and the dust runs out of its letter: F, L, O, O, R.** Upright he sees one letter at a time, so he spells it by running. It asks nothing and costs nothing (the lead: something small to do that is also reading) | the hall; the floor has something to say |
+| 1 | 0:00 | 2,150 px, one hall, stripes of light; five great slabs, 430 px apart, a letter cut in each; between them a broken edge to hop every 700 px | Up out of the hole into light. "I'm the loudest thing in these ruins. That has never happened before." It stands 7.5 s, and that is this walk. **His loud step shakes the dust out of the letter in each slab: F, L, O, O, R.** Upright he sees one letter at a time, so he spells it by running. It asks nothing and costs nothing (the lead: something small to do that is also reading) | the hall; the floor has something to say |
 | 2 | 0:08 | 350 px | One sleeper, thick dust to the ankles. He knocks and holds out his paw. A breath. The present drops one step beside it (ruled) | the knock |
 | 3 | 0:14 | 500 px | Two, 175 px apart, both feet in one upright picture: one dusty, one clean. The clean one opens his eyes. The moss goes up: bald, and a white flower. "Good afternoon. Don't get up." **The laugh, at about 0:19** | who is awake |
 | 4a | 0:20 | two runs of three cracked tiles, 110 px each, a plain slab between | Runs. He is on a tile 0.4 s and it holds 1.1, so whoever keeps going is safe and whoever stops to look is not. The first thing that costs a heart. FLAG | cracks |
@@ -38,7 +38,7 @@ Stands on `w7-5-shared.md` (SCOUT-W7, accepted) and `w7-words.md`. It takes the 
 - **Size:** 220 px wide, the front face 110 px high, flush with the floor: nothing to trip over. Their middles 430 px apart, the first 215 px into the hall. At a run he is on one for 0.8 s.
 - **The letter is on the FRONT face, under his feet, 80 px high.** The hall is seen from the side: a letter in the top would never be read. F, L, O, O, R, left to right.
 - **Before:** packed with dust, a pale shape and no more. **As he lands on it:** the dust runs out in about 0.6 s and lies in a small heap below; the letter stays clean and dark, on every try after too.
-- **It does not dip, I propose.** World 7's law (ruled): a face answers, a crack gives, plain stone never moves. A slab that dips would teach "this one may fall" just before the cracks in beat 4a. His loud step shakes the dust out, and that is enough. *(The lead said "a slab that dips": to be ruled.)*
+- **It does not dip** (ruled, 6:08 PM). World 7's law: a face answers, a crack gives, plain stone never moves. A slab that dips would teach "this one may fall" just before the cracks in beat 4a. His loud step shakes the dust out, and that is enough.
 
 ## Read, then knock
 - **The pair in beat 3 is the whole level in one picture.** Dust is a heap round the feet, with a shape. Clean feet stand on bare stone and throw a sharp shadow. A child who sees no colors sees it too.
@@ -61,7 +61,7 @@ Beats 1 to 4: 1 / 0, all of it on the cracks. Beat 6: 1 / 0 to 1. Beat 5 carries
 **For 7-8 and 7-9** (SCOUT-W7): the one with the white flower is the first he meets awake, in beat 3. The moss goes up only as a greeting there and as the goodbye in beat 7, nowhere between.
 
 ## Pieces
-The sentry asleep, awake, moss up, walking late (ENG-W6BASKET, has the list) · dust and clean feet, art S · a present that drops, HAVE by SCOUT-W7's list · a cracked tile, from 7-1 · a door with a face, from 7-1 · a slab that dips and lets the dust out of its letter, S · the hall with its stripes, art. **A test player who reads feet, and one who knocks on everybody:** the second must get through beats 1 to 4 and no further than beat 5's first room.
+The sentry asleep, awake, moss up, walking late (ENG-W6BASKET, has the list) · dust and clean feet, art S · a present that drops, HAVE by SCOUT-W7's list · a cracked tile, from 7-1 · a door with a face, from 7-1 · five slabs whose letters lose their dust (ENG-W6BASKET), S · the hall with its stripes, art. **A test player who reads feet, and one who knocks on everybody:** the second must get through beats 1 to 4 and no further than beat 5's first room.
 
 ## What could be wrong
 - **Beats 1 and 4b are 13 s of walking and reading.** If the slabs and his echo don't carry it, it is empty. Looked at first, in gray.
