@@ -164,6 +164,20 @@ test('the last dare: Dot shows the breaking bough from the post without a word; 
   }
 });
 
+test('a first fall at the crux costs little: the breaking bough gone and he with it, he is back at the flag between the pots, one leap away, and the bough is whole again', () => {
+  played('normal', () => {
+    const sim = new RealPlay('5-5', 1), flag = X.flags.between, b = L('normal').beats.find((q) => q.name.startsWith('7d'))!.floors![0];
+    sim.safe = false;
+    const plank = () => sim.platforms.find((p) => p.x === b.x0 && p.y === b.y)!;
+    sim.stand(flag, Y.islet); for (let i = 0; i < 20; i++) sim.frame({});
+    sim.stand((b.x0 + b.x1) / 2, b.y);
+    for (let i = 0; i < 60; i++) sim.frame({});
+    assert.ok(plank().broken, 'the bough breaks');
+    for (let i = 0; i < 200 && !(sim.p.grounded && Math.abs(sim.p.x - flag) < 60); i++) sim.frame({});
+    assert.ok(Math.abs(sim.p.x - flag) < 60 && !plank().broken, `back at ${Math.round(sim.p.x)}, the bough ${plank().broken ? 'gone' : 'whole'}`);
+  });
+});
+
 test('the plant card is only for whoever carries an orchid: with none, the wilted post says nothing', () => {
   for (const s of SETTINGS) for (const carries of [false, true]) played(s, () => {
     const sim = new RealPlay('5-5', 1);

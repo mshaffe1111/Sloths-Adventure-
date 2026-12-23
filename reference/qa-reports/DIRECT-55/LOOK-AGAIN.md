@@ -12,3 +12,29 @@ All four plays reached the door, 0 px drift, no heart lost. What the eye found, 
 | 6 | about 14700 | Thin upright lines in the sky as the light turns to dusk | backdrop, to be traced |
 | 7 | every flag | The flag's glow is a ring with a dark hole in it | shared by all worlds: named to the lead |
 | 8 | 4488 | He stands 12 s before the first breathing pot; Dot's words stay up the whole time | by design (the lead) for the wait |
+
+## Cured (stills in `stills/look-again/after`: before over, or left of, after)
+1. **Orchid**: as wide as Pokey is tall, deep gold with its own ink edge, amber light of its own, on a mossy stump; taken or asleep the stump is grey. By it, a
+   pale orchid shows which way it would go. Dot's card keeps clear of every orchid in sight. (`w5DareLook.ts`, `pieces/darePiece.ts`: World 5 only)
+2. **Steam**: white before a cool shade in the gold light, widening from the spout to its top, small leaves riding it at the lift's own speed. (`w5DareLook.ts`)
+3. **Tree**: one trunk, its foot in the ground. 5. **Door**: on the ground, a step up. Both pinned in my test.
+4. **Crux**: the breaking bough 150 px (was 90), three petals down each full leap, Dot flies to the bough and back. Upright the landing is still out of view from
+   the lip. A first fall there costs 5 to 8 s till he leaps again (9 plays), and the bough is whole again (pinned).
+6. **Line in the sky**: `scenery.ts` drawFitted. The far strip's copies overlap by a pixel; while the dusk comes in half there, that pixel was laid twice.
+   Now, in World 5's passing light only, each copy ends where the next begins. Gone from every sideways still of both plays.
+8. Easy: a heart just past every resting place. The last bough holds 1.9 s.
+
+## Checked
+- Built page, last build, tape plays: adult Normal and child Easy, upright and sideways, all four at the door, no heart lost. All sheets of the adult's
+  plays one build back, and a part of the child's on this one, opened.
+- castBots 1-12 touch, both settings: 108 of 108, one life lost (expert, one pit), before the flag and hearts moved a little (`logs/castbots-look-again-touch.txt`).
+- Frame time by pairwalk against 4-3, middle frame: upright 1.02x, sideways 0.96x (bar 1.2). drawcheck 5-5: PASS. Both before the sky line's cure.
+- My test 16 of 16, tsc clean.
+
+## Left, worst first
+1. The mist under the leaf pads (x 10700) has a thin level line across it where he looks up from below, and shows as a dark haze over solid ground: `w5GapMist.ts`
+   under a web (LOW), ENG-W5E's. Not traced. Still: `stills/look-again/left-mist-line-up.jpg`.
+2. From the lip of the crux, upright, the landing is not in view.
+3. easyMode.test is red on 5-9 (the flag at x 900), not mine.
+4. The lock and the whole unit suite were not run on this head.
+5. The flag's dark ring: REL-52's cure, not seen in this build.
