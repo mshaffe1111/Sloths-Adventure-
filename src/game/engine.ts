@@ -982,7 +982,7 @@ export class GameEngine {
       e.camFocus = { x0: b.x0, x1: b.x1, y0: b.y0, y1: b.y1 };
     },
     frame: (b) => {
-      e.camFrame = { x0: b.x0, x1: b.x1, y0: b.y0, y1: b.y1, ...(b.foot ? { foot: b.foot } : {}) };
+      e.camFrame = { x0: b.x0, x1: b.x1, y0: b.y0, y1: b.y1, ...(b.foot ? { foot: b.foot } : {}), ...(b.still ? { still: true } : {}) };
     },
     // (the guide reads it as any reveal, guideView `reveal`: held a moment past the step that asked, so a frame between two steps
     //  does not let an aside up)
@@ -8515,7 +8515,7 @@ export class GameEngine {
     const fb = this.camFocus ?? this.camFrame;
     if (fb) this.camera.targetY = focusY(this.camera.targetY, fb, focusHero(p.x, p.y), vh, band);
     // (a frame that says where its foot stands, upright: a web of leaves over a drop, w5Pads.ts PADS.foot)
-    if (this.camFrame?.foot && this.viewCssH > this.viewCssW) this.camera.targetY = Math.min(this.camera.targetY, this.camFrame.y1 - vh * this.camFrame.foot);
+    if (this.camFrame?.foot && this.viewCssH > this.viewCssW) { const y = this.camFrame.y1 - vh * this.camFrame.foot; this.camera.targetY = this.camFrame.still ? y : Math.min(this.camera.targetY, y); }
     if (this.camFrame) {
       // (a box wider than the view can show, at its cap or while it is still easing out: HIS end of it is kept, and as much of
       //  the rest as fits. Left unplaced, the view stayed where it was and showed neither end's far side)

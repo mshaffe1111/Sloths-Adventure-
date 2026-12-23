@@ -220,6 +220,8 @@ export interface GeneratedStage {
   pictures?: import('./pieces/picturePiece.ts').PictureLaid[];
   /** the laid night blooms (sleepBloom.ts; direct/lay.ts Beat.nightBlooms, run by pieces/sleepPiece.ts) */
   nightBlooms?: import('./sleepBloom.ts').BloomLaid[];
+  /** the laid halls of the golem (hall.ts; direct/lay.ts Beat.golemHalls, run by pieces/hallPiece.ts) */
+  golemHalls?: import('./hall.ts').HallLaid[];
   /** a gray toy: drawn flat, with no paint (pieces/grayPiece.ts) */
   gray?: true | 'night';
   /** it has no door: a piece of it says when it is over (StagePiece.ends); its exit is only the place the way leads to */

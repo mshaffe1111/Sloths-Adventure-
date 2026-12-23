@@ -69,6 +69,7 @@ import { PADS_TOY, padsToyLayout, RING_TOY, ringToyLayout, SILK_TOY, silkToyLayo
 import { TROLLEY_TOY, trolleyToyLayout } from './direct/trolleyHarness.ts';
 import { FALL_TOY, fallToyLayout } from './direct/fallHarness.ts'; // ENG-W5T
 import { SLEEP_TOY, sleepToyLayout } from './direct/sleepHarness.ts'; // ENG-W8SLEEP
+import { HALL3_TOY, hall3ToyLayout } from './direct/hallHarness.ts';
 import { EVENING_TOY, eveningToyLayout, FIRST_SKIES_TOY, FIRST_TOY, firstSkiesToyLayout, firstToyLayout, ROUND_SKIES_TOY, ROUND_TOY, roundSkiesToyLayout, roundToyLayout, SKIES_TOY, skiesToyLayout, WALK_TOY, walkToyLayout } from './direct/walkHarness.ts'; // ENG-W8WALK
 import { FACE_TOY, faceToyLayout } from './direct/faceHarness.ts'; // ENG-W7FACE
 import { DIG_TOY, digToyLayout } from './direct/digHarness.ts'; // ENG-W7DIG
@@ -470,6 +471,7 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   roundsky: { id: ROUND_SKIES_TOY, layout: roundSkiesToyLayout, from: '8-2', cfg: { objectiveType: 'sprint', targetCount: 0, asides: false } },
   skies: { id: SKIES_TOY, layout: skiesToyLayout, from: '8-2', cfg: { objectiveType: 'sprint', targetCount: 0, travel: 'up', asides: false } },
   walk: { id: WALK_TOY, layout: walkToyLayout, from: '1-1', cfg: { objectiveType: 'sprint', targetCount: 0, travel: 'up', asides: false } },
+  hall3: { id: HALL3_TOY, layout: hall3ToyLayout, from: '7-1', cfg: { objectiveType: 'sprint', targetCount: 0, travel: 'stay', asides: false } },
   faces: { id: FACE_TOY, layout: faceToyLayout, from: '7-1', cfg: { asides: false } },
 };
 const toyOf = (id: string) => Object.values(TOYS).find((t) => t.id === id);

@@ -156,12 +156,13 @@ export function SleepPage({ row }: { row: Row }) {
           </div>
         </div>
       )}
-      <style>{CSS}</style>
+      <style>{TOY_CSS}</style>
     </div>
   );
 }
 
-const CSS = `
+/** the toy pages' look (toy/HallToyApp.tsx wears it too) */
+export const TOY_CSS = `
 .ft { position: fixed; inset: 0; overflow: hidden; background: #34343c; user-select: none; -webkit-user-select: none; font: 600 15px/1.3 'Outfit', sans-serif; color: #26262b; }
 .ft-canvas { width: 100%; height: 100%; display: block; touch-action: none; }
 .ft button { font: inherit; color: inherit; min-height: 44px; min-width: 44px; border: 2px solid #8e8e97; border-radius: 10px; background: #f1f1f4; padding: 0 10px; }

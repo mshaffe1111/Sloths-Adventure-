@@ -150,6 +150,8 @@ export interface FocusBox {
   y1: number;
   /** (frame) upright, its foot stands this far down the view (0..1), and the box is all that is shown: the ledge he rests on is not added to it */
   foot?: number;
+  /** (frame, with a foot) upright the view stands still on the box while he moves up and down in it (a hall whose floors ride) */
+  still?: true;
 }
 
 /**
