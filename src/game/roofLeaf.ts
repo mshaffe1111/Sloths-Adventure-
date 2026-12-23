@@ -7,6 +7,7 @@
  *             edge comes after him and the last of it lies at `last`, by the way out of the water, so a swimmer is always going the right way
  *   'stuck'   it opens halfway and sticks; whoever is in `pull` comes, one after another, and the whole roof opens and stays open. He hangs all the
  *             while; his flicks are TUGS: the leaf jerks, and the next one comes the sooner
+ *   'shut'    it never opens. When the stuck one has gone, every other leaf in the level is open for good; this one shakes and holds, the dark still under it
  * and WHO SITS IN THE DARK (`InDark`): somebody who is there all along, two sleepy eyes in the dark, seen when a light falls on them. Never a floor.
  * The vine is a liana that hangs still (Vine.roof): caught and let go of as any liana is (engine.ts, physics.ts). Rules here, drawing in roofLeafArt.ts,
  * run by pieces/roofLeafPiece.ts. No stage id, world number or x of its own.
@@ -17,16 +18,18 @@ import { LIGHT, REACH_SPEED, type WaterLight } from './waterLight.ts';
 import { waysOut, type OpenWaterRow } from './openWater.ts';
 import type { Platform, Vine } from './types.ts';
 
-export type LeafKind = 'light' | 'heavy' | 'stuck';
+export type LeafKind = 'light' | 'heavy' | 'stuck' | 'shut';
 /** whoever may sit in the dark or come to pull (the pictures: roofLeafArt.ts WHO_FRAMES) */
-export const WHO = ['turtle', 'heron', 'calf', 'manatee', 'firefly'] as const;
+export const WHO = ['turtle', 'heron', 'calf', 'manatee', 'firefly', 'otter', 'otterBasket'] as const;
+/** they who may only sit there, never pull: the otter off his stump, still blushing, who looks away; and one with a basket, who holds his breath, cheeks out (ENG-W6BASKET's own pictures, basketArt.ts) */
+export const ONLY_SIT: readonly Who[] = ['otter', 'otterBasket'];
 export type Who = (typeof WHO)[number];
 
 /** one roof leaf, as a level writes it (Beat.roofLeaves) */
 export interface RoofLeafRow {
   /** its vine, before anybody hangs on it: the x of its line, where it comes out of the roof, and its foot (y) */
   vine: { x: number; top: number; foot: number };
-  /** where its noon falls, on gray water: the middle, half its width (px, Normal; Easy a fifth wider), and where the last of it lies as it shuts
+  /** where its noon falls (of one that stays shut: would fall), on gray water: the middle, half its width (px, Normal; Easy a fifth wider), and where the last of it lies as it shuts
    *  (an x; unset: its end away from the vine) */
   light: { x: number; r: number; last?: number };
   kind: LeafKind;
@@ -63,9 +66,9 @@ export const PULL = { first: 0.9, each: 0.85, takes: 0.7, opens: 1.3, tug: 0.3 }
 export const HAUL_ROOM = { near: 56, far: 220, up: 70 } as const;
 /**
  * the moments a leaf publishes, each once, for a line that waits on one or is over with it (direct/lay.ts Say.on, Say.unless): he has it open; he has flown
- * from one that was; a heavy one has shut again; the last one stuck; the whole roof is open. Of a leaf with an `id`, its own too: 'roof:flew:<id>'
+ * from one that was; a heavy one has shut again; the last one stuck; the whole roof is open; the one that stays shut shakes, he by it, all the rest open. Of a leaf with an `id`, its own too: 'roof:flew:<id>'
  */
-export const ROOF_MOMENTS = { open: 'roof:open', flew: 'roof:flew', shut: 'roof:shut', stuck: 'roof:stuck', noon: 'roof:noon' } as const;
+export const ROOF_MOMENTS = { open: 'roof:open', flew: 'roof:flew', shut: 'roof:shut', stuck: 'roof:stuck', noon: 'roof:noon', stays: 'roof:stays' } as const;
 export const roofMomentNames = (beats: ReadonlyArray<{ roofLeaves?: readonly RoofLeafRow[] }>): string[] => {
   const rows = beats.flatMap((b) => b.roofLeaves ?? []), all = Object.values(ROOF_MOMENTS);
   return rows.length ? [...all, ...rows.flatMap((r) => (r.id ? all.map((m) => `${m}:${r.id}`) : []))] : [];
@@ -103,9 +106,10 @@ export function leafStep(s: LeafNow, r: RoofLeafRow, hung: boolean, dt: number, 
   if (hung) { s.touched = true; s.since = 0; } else s.since += dt;
   const up = (to: number, by: number) => { s.k = Math.min(to, s.k + dt / by); };
   const down = () => { if (s.since > holdsFor(easy)) s.k = Math.max(0, s.k - dt / shutsIn(r, easy)); };
+  if (r.kind === 'shut') return;
+  if (s.done) { up(1, ROOF.open); return; }
   if (r.kind === 'light') { if (s.touched) up(1, ROOF.open); return; }
   if (r.kind === 'heavy') { if (hung) up(1, ROOF.open); else down(); return; }
-  if (s.done) { s.k = 1; return; }
   if (Number.isNaN(s.pullT)) {
     if (!hung) { down(); return; }
     up(ROOF.half, ROOF.open);
@@ -179,7 +183,7 @@ export function roofFaults(leaves: readonly RoofLeaf[], sits: readonly InDark[],
   const line = [...leaves].sort((a, b) => a.vine.x - b.vine.x);
   for (const r of leaves) {
     const { x, top, foot } = r.vine, name = `the roof leaf at x ${x}`, deep = r.kind === 'stuck' ? ROOF.haul : ROOF.sink, w = water.find((q) => q.kind === 'gray' && r.light.x > q.x0 && r.light.x < q.x1);
-    if (!['light', 'heavy', 'stuck'].includes(r.kind)) bad.push(`${name}: a leaf is light, heavy or stuck, not '${r.kind}'`);
+    if (!['light', 'heavy', 'stuck', 'shut'].includes(r.kind)) bad.push(`${name}: a leaf is light, heavy, stuck or shut, not '${r.kind}'`);
     if (foot - top < SWING.minLen + 60) bad.push(`${name}: its vine is ${foot - top} px long, under ${SWING.minLen + 60}: he has no room to hang on it`);
     if (!w) { bad.push(`${name}: no gray water where its light falls (x ${r.light.x})`); continue; }
     if (r.last < r.light.x - r.light.r - 1 || r.last > r.light.x + r.light.r + 1) bad.push(`${name}: the last of its light (x ${r.last}) is outside it`);
@@ -190,13 +194,13 @@ export function roofFaults(leaves: readonly RoofLeaf[], sits: readonly InDark[],
     if (under && under.y - foot - deep < 24) bad.push(`${name}: hung on, his feet come within ${Math.round(under.y - foot - deep)} px of the floor under it: 24 or more, or it sets him down`);
     // (somewhere to take it from: a floor a jump under its foot, or the vine before it)
     const from = solid.some((p) => { const d = Math.max(0, p.x - x, x - p.x - p.width); return d < 190 && p.y - foot - 30 < (d < 60 ? DOUBLE_RISE : JUMP_RISE) - 12 && p.y > top; });
-    if (!from && !line.some((a) => a !== r && catches(a, r, true))) bad.push(`${name}: he can take its vine from no floor and from no other leaf's vine`);
+    if (r.kind !== 'shut' && !from && !line.some((a) => a !== r && a.kind !== 'shut' && catches(a, r, true))) bad.push(`${name}: he can take its vine from no floor and from no other leaf's vine`);
     // (the vine before it over the same water, its light toward this one: he will fly from that to this, whatever wood lies under it)
-    const way = (a: RoofLeafRow) => (a.light.x < a.vine.x ? -1 : 1), before = r.fresh ? undefined : leaves.filter((a) => a !== r && a.light.x > w.x0 && a.light.x < w.x1 && (x - a.vine.x) * way(a) > 0).sort((a, b) => Math.abs(x - a.vine.x) - Math.abs(x - b.vine.x))[0];
+    const way = (a: RoofLeafRow) => (a.light.x < a.vine.x ? -1 : 1), before = r.fresh || r.kind === 'shut' ? undefined : leaves.filter((a) => a !== r && a.kind !== 'shut' && a.light.x > w.x0 && a.light.x < w.x1 && (x - a.vine.x) * way(a) > 0).sort((a, b) => Math.abs(x - a.vine.x) - Math.abs(x - b.vine.x))[0];
     if (before && !catches(before, r, true)) bad.push(`${name}: he cannot fly to its vine from the one before it, at x ${before.vine.x}: ${Math.abs(x - before.vine.x)} px apart and its foot ${foot - before.vine.foot} px lower. Nearer, or lower (LEVEL-BUILDER.md, the table); or fresh: true, if he takes it from the wood under it`);
     if (r.kind !== 'stuck' && r.pull) bad.push(`${name}: only a leaf that sticks has anybody to pull it`);
     if (r.kind === 'stuck' && !(r.pull && r.pull.length >= 2 && r.pull.length <= 6)) bad.push(`${name}: a leaf that sticks needs 2 to 6 to pull it: with one it is no help, with more he waits too long`);
-    for (const who of r.pull ?? []) if (!WHO.includes(who)) bad.push(`${name}: nobody is called '${who}' (${WHO.join(', ')})`);
+    for (const who of r.pull ?? []) if (!WHO.includes(who) || ONLY_SIT.includes(who)) bad.push(`${name}: nobody is called '${who}' who pulls (${WHO.filter((q) => !ONLY_SIT.includes(q)).join(', ')})`);
     if (r.kind === 'stuck') {
       const back = r.light.x < x ? 1 : -1, [a, b] = [x + back * HAUL_ROOM.near, x + back * HAUL_ROOM.far].sort((p, q) => p - q);
       if (!solid.some((p) => p.x <= a && p.x + p.width >= b && p.y < w.y && w.y - p.y <= HAUL_ROOM.up)) bad.push(`${name}: they who pull have nowhere to stand: a root or a bank behind its vine, from x ${a} to ${b}, at most ${HAUL_ROOM.up} px over the water`);
@@ -229,10 +233,12 @@ export function roofFaults(leaves: readonly RoofLeaf[], sits: readonly InDark[],
   }
   leaves.forEach((r, i) => { if (r.id && leaves.some((q, k) => k < i && q.id === r.id)) bad.push(`two roof leaves are called '${r.id}'`); });
   if (leaves.filter((r) => r.kind === 'stuck').length > 1) bad.push('two leaves that stick: the whole roof opens once');
+  if (leaves.some((r) => r.kind === 'shut') && !leaves.some((r) => r.kind === 'stuck')) bad.push('a leaf that stays shut when all the others open needs one that sticks, or nothing ever opens them all');
+  if (leaves.filter((r) => r.kind === 'shut').length > 1) bad.push('two leaves that stay shut: all but ONE');
   for (let i = 1; i < line.length; i++) if (line[i].vine.x - line[i - 1].vine.x < 150) bad.push(`the roof leaves at x ${line[i - 1].vine.x} and ${line[i].vine.x}: their vines are under 150 px apart, and he catches the wrong one`);
   for (const s of sits) {
     if (!WHO.includes(s.who)) bad.push(`somebody in the dark at x ${s.x}: nobody is called '${s.who}' (${WHO.join(', ')})`);
-    const seen = leaves.some((r) => Math.abs(s.x - r.light.x) < r.light.r) || water.some((w) => w.lights?.some((l) => s.x > Math.min(l.x, l.to ?? l.x) - l.r && s.x < Math.max(l.x, l.to ?? l.x) + l.r));
+    const seen = leaves.some((r) => r.kind !== 'shut' && Math.abs(s.x - r.light.x) < r.light.r) || water.some((w) => w.lights?.some((l) => s.x > Math.min(l.x, l.to ?? l.x) - l.r && s.x < Math.max(l.x, l.to ?? l.x) + l.r));
     if (!seen) bad.push(`the ${s.who} in the dark at x ${s.x}: no light ever falls there, so nobody ever sees it`);
   }
   return bad;

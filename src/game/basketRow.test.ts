@@ -378,6 +378,23 @@ test('whose line it is (story Otter): nobody before the first ears; then the one
   });
 });
 
+test('out past the end of the stretch no new ears go up, however long he stands there; back inside, they do, and in their own time', () => {
+  for (const s of BOTH) {
+    setDifficulty(s);
+    onToy(LUNCH_TOY, () => {
+      const T = basketRow(s), r = worn(LUNCH_TOY, T.a.basket), k = piece(r), n = k.rows[0], phases = new Set<string>();
+      till(r, () => r.p.x > T.a.x0 + 20, { right: true });
+      till(r, () => n.phase === 'look'); till(r, () => n.phase === 'free');
+      put(r, T.a.x1 + 60, n.row.floor); r.p.grounded = true;
+      run(r, 14, {}, () => phases.add(n.phase));
+      assert.deepEqual([...phases], ['free'], s); assert.ok(!Number.isNaN(n.clock), 'its clock has not been put back');
+      put(r, T.a.x1 - 60, n.row.floor); r.p.grounded = true;
+      let ears = 0; for (let i = 0; i < 30 * 4 && (n.phase as string) !== 'look'; i++) { r.frame({}); if ((n.phase as string) === 'ears') ears += 1 / 30; }
+      assert.ok(ears > (s === 'easy' ? 1.4 : 0.9), `${s}: ${ears.toFixed(2)} s of ears before the look`);
+    });
+  }
+});
+
 test('caughtSay: the otter who catches him says it, the first time on the level, once a play, whichever stretch that is', () => {
   setDifficulty('normal');
   const text = "This one's off.", lay = (s: Setting): DirectLayout => { const L = lunchToyLayout(s); return { ...L, beats: L.beats.map((b) => ({ ...b, lunch: b.lunch?.map((w) => ({ ...w, caughtSay: text })) })) }; };

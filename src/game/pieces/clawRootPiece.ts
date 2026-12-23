@@ -23,7 +23,7 @@ const bend = (r: ClawRoot, t: number): number => Math.sin(t * Math.PI * (1.3 + a
 type Pic = { cv: HTMLCanvasElement; x: number; y: number; w: number; h: number };
 type P = readonly [number, number];
 /** a picture over world box x0..x1, y0..y1, drawn in world px */
-function sheet(x0: number, y0: number, x1: number, y1: number, draw: (c: CanvasRenderingContext2D) => void, K = SHARP, inHour = true): Pic {
+function sheet(x0: number, y0: number, x1: number, y1: number, draw: (c: CanvasRenderingContext2D) => void, K = SHARP, inHour: boolean | 'mark' = true): Pic {
   const cv = document.createElement('canvas');
   cv.width = Math.ceil((x1 - x0) * K); cv.height = Math.ceil((y1 - y0) * K);
   const c = cv.getContext('2d')!;
@@ -31,6 +31,8 @@ function sheet(x0: number, y0: number, x1: number, y1: number, draw: (c: CanvasR
   draw(c);
   const hour = inHour ? skyHour() : null;
   if (hour) layHour(c, hour.wood, x0, y0, x1 - x0, y1 - y0);
+  // (a marked root is the way on: in a dark hour it keeps some light of its own, or it goes under in the wood behind it (6-9, SCOUT-W6))
+  if (hour?.mark && inHour === 'mark') { c.globalCompositeOperation = 'source-atop'; c.fillStyle = `rgba(${hour.edge[0]}, ${hour.edge[1]}, ${hour.edge[2]}, ${hour.mark})`; c.fillRect(x0, y0, x1 - x0, y1 - y0); c.globalCompositeOperation = 'source-over'; }
   return { cv, x: x0, y: y0, w: cv.width / K, h: cv.height / K };
 }
 /** a tapering root along points: its two sides, lit from above, its contour lines running with it */
@@ -195,7 +197,7 @@ function paint(r: ClawRoot): Pic {
       for (const e of [top, low]) for (let i = 1; i < e.length; i++) { c.beginPath(); c.moveTo(...e[i - 1]); c.lineTo(...e[i]); c.strokeStyle = INK; c.lineCap = 'round'; c.lineWidth = 2.8 * Math.min(1, 1.7 * (1 - i / e.length) + 0.15); c.stroke(); }
       c.lineCap = 'butt';
     }
-  });
+  }, SHARP, 'mark');
 }
 
 /** the tree itself, a step darker than the root he takes: never the lightest wood */
@@ -281,7 +283,7 @@ function upright(r: ClawRoot, q: Upright, y0: number, y1: number, kind: 'stump' 
       rim(0.8, 0.5); c.fillStyle = BARK.worn; c.fill(); c.lineWidth = 1.4; c.stroke();
       for (const k of [0.55, 0.3]) { rim(k, 0.5); c.strokeStyle = 'rgba(91,65,42,0.7)'; c.lineWidth = 1.3; c.stroke(); }
     }
-  });
+  }, SHARP, 'mark');
 }
 
 /** he has hung still this long (s) before his toes come up, and they take this long */
