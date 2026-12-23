@@ -31,10 +31,11 @@ import type { Carving } from './w5Kit.ts';
 import { backdropReady, setsReady, revealSet, stageUsesCanopy } from './paintedBackdrops.ts';
 import { perfNote } from './perfLog.ts';
 import { warmGroundKinds } from './terrain.ts';
+import { warmEnds } from './protoArt.ts';
 import { builtStageKeys, revealOf, type BuiltStage, type RevealStrips } from './stageManifest.ts';
 import { readyInvDress } from './art/invDress.ts';
 import { preloadEnabled, start } from './stagePreload.ts';
-import type { LevelConfig } from './types.ts';
+import type { LevelConfig, Platform } from './types.ts';
 
 /** what stageReady needs of the engine (GameEngine): its built stage, where it draws, and drawing one frame (never while it plays) */
 export interface ReadyEngine {
@@ -150,6 +151,7 @@ export async function readyBuiltStage(
   const mips = !live() && ctx ? warmSheetMips(ctx) : 0;
   // (and the ground plants those frames met become pictures, stamped from the first frame of play: envKit.ts)
   if (!live()) settleDecorBakes();
+  if (!live()) warmEnds(stage.platforms as readonly Platform[]);
   // (and the earth of the blocks further on, a kind at a time: terrain.ts)
   for (const make of warmGroundKinds(ctx)) {
     if (live() || left() <= 0) break;
