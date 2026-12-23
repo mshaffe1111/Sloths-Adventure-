@@ -27,6 +27,7 @@ import { HUSH_FIXTURE_ID, hushToyLayout } from './hushFixtureStage.ts';
 import { FERN_TOY, fernToyLayout, WALL_TOY, wallToyLayout } from './direct/fernHarness.ts';
 import { DOOR_TOY, doorToyLayout } from './direct/doorHarness.ts';
 import { HUNTED_TOY, huntedToyLayout } from './direct/huntedHarness.ts';
+import { CHOOSE_TOY, chooseRow, HANDS_TOUCH_TOY, HANDS_TOY, HANDS_WORDS, handsToyLayout } from './direct/handsHarness.ts'; // (ENG-W6LEAF)
 import { LAMP_TOY, lampToyLayout } from './direct/lampHarness.ts';
 import { LOOP_TOY, loopToyLayout } from './direct/loopHarness.ts';
 import { LIANA_TOY, lianaToyLayout } from './direct/lianaHarness.ts';
@@ -69,7 +70,17 @@ import { PADS_TOY, padsToyLayout, RING_TOY, ringToyLayout, SILK_TOY, silkToyLayo
 import { TROLLEY_TOY, trolleyToyLayout } from './direct/trolleyHarness.ts';
 import { FALL_TOY, fallToyLayout } from './direct/fallHarness.ts'; // ENG-W5T
 import { FACE_TOY, faceToyLayout } from './direct/faceHarness.ts'; // ENG-W7FACE
+import { HALL3_TOY, hall3ToyLayout, HALL6_TOY, hall6ToyLayout, HALL7_TOY, hall7ToyLayout, HALL8_TOY, hall8ToyLayout } from './direct/hallHarness.ts';
+import { CLIMB_FOURTEEN, CLIMB_THREE, CLIMB_TOY, fourteenLayout, climbToyLayout } from './direct/climbStonesHarness.ts'; // (ENG-W6LEAF)
+import { THIRD_TOY, thirdToyLayout } from './direct/thirdHarness.ts'; // (DIRECT-52)
+import { SNEEZE_TOY, sneezeToyLayout } from './direct/sneezeHarness.ts'; // (ENG-W6LEAF)
+import { WALL_WATER_TOY, wallWaterLayout } from './direct/wallWaterHarness.ts'; // (ENG-W6LEAF)
+import { FIST_TOY, fistToyLayout } from './direct/fistHarness.ts'; // (ENG-W6LEAF)
+import { CRACK_TOY, crackToyLayout } from './direct/crackHarness.ts';
+import { CATCH_TOY, catchToyLayout, LEAN_TOY, leanToyLayout } from './direct/leanHarness.ts'; // ENG-W6HERD
+import { BRINK_TOY, brinkToyLayout } from './direct/brinkHarness.ts'; // ENG-W6HERD
 import { DIG_TOY, digToyLayout } from './direct/digHarness.ts'; // ENG-W7DIG
+import { GOLEM_TOY, golemToyLayout } from './direct/golemHarness.ts';
 import { SENTRY_TOY, sentryToyLayout } from './direct/sentryHarness.ts'; // ENG-W7SENTRY
 import { HEAD_TOY, headToyLayout } from './direct/headHarness.ts'; // ENG-W7HEAD
 import { SLAB_TOY, slabToyLayout } from './direct/slabHarness.ts'; // ENG-W7SENTRY
@@ -113,10 +124,13 @@ import { STROKE_TOY, STROKE_WORDS, strokeToyLayout } from './direct/strokeHarnes
 import { HERD_TOY, HERD_WORDS, herdToyLayout, NEIGHBOURS_TOY, neighboursToyLayout } from './direct/herdHarness.ts'; // (ENG-W6HERD)
 import { LIGHT_TOY, lightToyLayout, LIGHT_WORDS } from './direct/waterLightHarness.ts'; // (ENG-W6A)
 import { PLANK_TOY, PLANK_WORDS, plankToyLayout } from './direct/plankHarness.ts'; // (ENG-W6BASKET)
-import { CRUX_TOY, cruxToyLayout, LUNCH_TOY, BASKET_WORDS, lunchToyLayout, QUEUE_TOY, queueToyLayout } from './direct/basketHarness.ts'; // (ENG-W6BASKET)
+import { CRUX_TOY, cruxToyLayout, LUNCH_TOY, BASKET_WORDS, lunchToyLayout, QUEUE_TOY, queueToyLayout, TRICKS_TOY, tricksToyLayout, DASH_TOY, dashToyLayout } from './direct/basketHarness.ts'; // (ENG-W6BASKET)
 import { SOFT_MUD_TOY, softMudToyLayout, SOFT_MUD_WORDS } from './direct/softMudHarness.ts'; // (ENG-W6MUD)
 import { DOT_PLACE_TOY, dotPlaceToyLayout, DOT_PLACE_WORDS } from './direct/dotPlaceHarness.ts'; // (ENG-W6MUD)
 import { LEAF_WORDS, PULL_TOY, pullToyLayout, ROOF_TOY, roofToyLayout } from './direct/roofLeafHarness.ts'; // (ENG-W6LEAF)
+import { CEILING_TOY, CEILING_WORDS, ceilingToyLayout } from './direct/ceilingHarness.ts'; // (ENG-W6LIGHTS)
+import { NIGHT_TREE_TOY, NIGHT_TREE_WORDS, nightTreeToyLayout } from './direct/nightTreeHarness.ts'; // (ENG-W6LIGHTS)
+import { CHAIR_WALL_TOY, CHAIR_WALL_WORDS, chairWallToyLayout } from './direct/chairWallHarness.ts'; // (ENG-W6LIGHTS)
 import { DEEP_TOY, DEEP_WORDS, deepToyLayout, DUG_TOY, DUG_WORDS, dugToyLayout, FALLEN_TOY, FALLEN_WORDS, fallenToyLayout } from './direct/dugHarness.ts'; // (ENG-W6LIGHTS)
 import { GLOW_TOY, GLOW_WORDS, glowToyLayout, REST_TOY, restToyLayout } from './direct/firefliesHarness.ts'; // (ENG-W6LIGHTS)
 import { qaBuild } from './playRecorder.ts'; // (ENG-SWIM)
@@ -434,6 +448,8 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   lunch: { id: LUNCH_TOY, layout: lunchToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...BASKET_WORDS.basket }, qa: true },
   queue: { id: QUEUE_TOY, layout: queueToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...BASKET_WORDS.queue }, qa: true },
   crux: { id: CRUX_TOY, layout: cruxToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...BASKET_WORDS.crux }, qa: true },
+  tricks: { id: TRICKS_TOY, layout: tricksToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...BASKET_WORDS.tricks }, qa: true },
+  dash: { id: DASH_TOY, layout: dashToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...BASKET_WORDS.tricks }, qa: true },
   planks: { id: PLANK_TOY, layout: plankToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...PLANK_WORDS }, qa: true },
   // [/ENG-W6BASKET]
   softmud: { id: SOFT_MUD_TOY, layout: softMudToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...SOFT_MUD_WORDS.mud }, qa: true }, // (ENG-W6MUD)
@@ -441,8 +457,14 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   lowtide: { id: LOW_TOY, layout: lowToyLayout, from: '6-1', cfg: { travel: 'up', asides: false, miniIndex: 1, objectiveType: 'sprint', ...TIDE_WORDS.low }, qa: true }, // [ENG-W6TIDE]
   marks: { id: MARKS_TOY, layout: marksToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...TIDE_WORDS.marks }, qa: true }, // [ENG-W6TIDE]
   mill: { id: MILL_TOY, layout: millToyLayout, from: '6-1', cfg: { travel: 'up', asides: false, miniIndex: 1, objectiveType: 'sprint', ...MILL_WORDS.mill }, qa: true }, // [ENG-W6TIDE]
+  hands: { id: HANDS_TOY, layout: (q) => handsToyLayout(q), from: '10-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...HANDS_WORDS }, qa: true }, // (ENG-W6LEAF)
+  handschoose: { id: CHOOSE_TOY, layout: (q) => handsToyLayout(q, 'rest', chooseRow()), from: '10-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...HANDS_WORDS }, qa: true }, // (ENG-W6LEAF)
+  handstouch: { id: HANDS_TOUCH_TOY, layout: (q) => handsToyLayout(q, 'touch'), from: '10-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...HANDS_WORDS }, qa: true }, // (ENG-W6LEAF)
   roofleaf: { id: ROOF_TOY, layout: roofToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...LEAF_WORDS.leaf }, qa: true }, // (ENG-W6LEAF)
   pulltogether: { id: PULL_TOY, layout: pullToyLayout, from: '6-1', cfg: { asides: false, miniIndex: 1, objectiveType: 'sprint', ...LEAF_WORDS.pull }, qa: true }, // (ENG-W6LEAF)
+  ceiling: { id: CEILING_TOY, layout: ceilingToyLayout, from: '7-2', cfg: { asides: false, miniIndex: 2, objectiveType: 'sprint', ...CEILING_WORDS }, qa: true }, // (ENG-W6LIGHTS)
+  'night-tree': { id: NIGHT_TREE_TOY, layout: nightTreeToyLayout, from: '8-8', cfg: { asides: false, miniIndex: 8, objectiveType: 'sprint', ...NIGHT_TREE_WORDS }, qa: true }, // (ENG-W6LIGHTS)
+  'chair-wall': { id: CHAIR_WALL_TOY, layout: chairWallToyLayout, from: '7-3', cfg: { asides: false, miniIndex: 3, objectiveType: 'sprint', ...CHAIR_WALL_WORDS }, qa: true }, // (ENG-W6LIGHTS)
   'dug-falls': { id: FALLEN_TOY, layout: fallenToyLayout, from: '7-6', cfg: { asides: false, miniIndex: 6, objectiveType: 'sprint', ...FALLEN_WORDS }, qa: true }, // (ENG-W6LIGHTS)
   'dug-deep': { id: DEEP_TOY, layout: deepToyLayout, from: '7-6', cfg: { asides: false, miniIndex: 6, objectiveType: 'sprint', ...DEEP_WORDS }, qa: true }, // (ENG-W6LIGHTS)
   dug: { id: DUG_TOY, layout: dugToyLayout, from: '7-6', cfg: { asides: false, miniIndex: 6, objectiveType: 'sprint', ...DUG_WORDS }, qa: true }, // (ENG-W6LIGHTS)
@@ -514,11 +536,30 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   // (ENG-W7FACE: three stones with a face, on 7-1's config)
   // (ENG-W7DIG: the carved wall he goes into and digs)
   dig: { id: DIG_TOY, layout: (s) => digToyLayout(s), from: '7-1', cfg: { asides: false } },
+  'climb-stones': { id: CLIMB_TOY, layout: (s) => climbToyLayout(s), from: '7-2', cfg: { asides: false } }, // (ENG-W6LEAF)
+  'climb-fourteen': { id: CLIMB_FOURTEEN, layout: fourteenLayout, from: '7-2', cfg: { asides: false } }, // (ENG-W6LEAF)
+  'climb-third': { id: THIRD_TOY, layout: (s) => thirdToyLayout(s), from: '7-2', cfg: { asides: false } }, // (DIRECT-52)
+  'climb-three': { id: CLIMB_THREE, layout: (s) => climbToyLayout(s, 'three'), from: '7-2', cfg: { asides: false } }, // (ENG-W6LEAF)
+  sneeze: { id: SNEEZE_TOY, layout: (s) => sneezeToyLayout(s), from: '7-2', cfg: { asides: false } }, // (ENG-W6LEAF)
+  'wall-water': { id: WALL_WATER_TOY, layout: wallWaterLayout, from: '7-2', cfg: { asides: false } }, // (ENG-W6LEAF)
+  fists: { id: FIST_TOY, layout: (s) => fistToyLayout(s), from: '7-1', cfg: { asides: false } }, // (ENG-W6LEAF)
+  // (ENG-W7DIG: the giant whose hand does what he did)
+  golem: { id: GOLEM_TOY, layout: golemToyLayout, from: '7-1', cfg: { asides: false } },
   head: { id: HEAD_TOY, layout: headToyLayout, from: '7-1', cfg: { asides: false } },
   sentry: { id: SENTRY_TOY, layout: sentryToyLayout, from: '7-1', cfg: { asides: false } },
   slab: { id: SLAB_TOY, layout: slabToyLayout, from: '7-1', cfg: { asides: false } },
   along: { id: ALONG_TOY, layout: alongToyLayout, from: '7-1', cfg: { asides: false } },
   faces: { id: FACE_TOY, layout: faceToyLayout, from: '7-1', cfg: { asides: false } },
+  hall3: { id: HALL3_TOY, layout: hall3ToyLayout, from: '7-1', cfg: { objectiveType: 'sprint', targetCount: 0, travel: 'stay', asides: false } },
+  hall6: { id: HALL6_TOY, layout: hall6ToyLayout, from: '7-1', cfg: { objectiveType: 'sprint', targetCount: 0, travel: 'stay', asides: false } },
+  hall7: { id: HALL7_TOY, layout: hall7ToyLayout, from: '7-1', cfg: { objectiveType: 'sprint', targetCount: 0, travel: 'stay', asides: false } },
+  hall8: { id: HALL8_TOY, layout: hall8ToyLayout, from: '7-1', cfg: { objectiveType: 'sprint', targetCount: 0, travel: 'stay', asides: false } },
+  // (ENG-STEPFOOT: 7-1's hardest beats: a cracked tile, a gate that answers late)
+  cracks: { id: CRACK_TOY, layout: (s) => crackToyLayout(s), from: '7-1', cfg: { asides: false, travel: 'up' } },
+  // (ENG-W6HERD: he leans, and the row goes)
+  lean: { id: LEAN_TOY, layout: leanToyLayout, from: '7-1', cfg: { asides: false } },
+  catch: { id: CATCH_TOY, layout: catchToyLayout, from: '7-1', cfg: { asides: false } },
+  brink: { id: BRINK_TOY, layout: brinkToyLayout, from: '7-1', cfg: { asides: false } },
 };
 /** may this build open this toy: every one in a DEV build, a `qa` one in the test link's build too; none in the shipped game */
 const opens = (t: { qa?: true } | undefined): boolean => !!t && (devBuild() || (!!t.qa && qaBuild()));

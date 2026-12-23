@@ -361,6 +361,8 @@ export interface Platform {
    *  (LET IT BREAK's big jelly, w5Feast.ts dropFaults: the level check climbs by it); `swellV` one only a well-timed hop gets (a jelly's
    *  swell: it may take a pickup, never the way on) */
   throwV?: number;
+  /** (ENG-W6LEAF) the level check's alone (climbView.ts): it throws him this far up (px), with no second jump on the way */
+  throwUp?: number;
   swellV?: number;
   /** World 7 ruin tiles: seconds the tile holds once stepped on (instead of the usual 1.1) */
   crumbleAfter?: number;
@@ -382,6 +384,8 @@ export interface Platform {
   moonflower?: true;
   /** SOFT MUD he digs through (softMud.ts, ENG-W6MUD): the way he pushes into its side this step (the engine's wall loop; 0: nobody). Never a place a fall sets him back on */
   mud?: { push: -1 | 0 | 1 | 2; /** pushed by a swimmer this step */ wet?: boolean; /** it fills a hole in a floor */ plug?: boolean; /** a shut wall that hangs from rock: it is a wall up to here (that rock's top), and has no lip: he came up through the rock and over it */ over?: number };
+  /** A ROLLER he leans on (roller.ts, ENG-W6HERD): the way his shoulder is to it this step (the engine's wall loop; 0: not) */
+  lean?: { push: -1 | 0 | 1 };
   /** the bed of a clear water (openWater.ts, ENG-SWIM): sand lies on it, so nothing that grows on land grows on it (draw only) */
   bed?: true;
   /** [ENG-W6TIDE] a floor a tide comes over (tide.ts): ground like any while the water is out, and no place to put him back on while it is under */
@@ -476,6 +480,15 @@ export interface Platform {
   hung?: boolean | 'board';
   /** THE FLOOR THAT BREAKS: old planks on two ropes (plankWalk.ts; pieces/plankPiece.ts draws and sounds it): a 'fragile' floor in every rule (draw only) */
   planks?: true;
+  /** [ENG-W6TIDE] a wreck's wood (hull.ts): no sand and no weed lies on it under water (draw only) */
+  hull?: true;
+  /** planks, or a hung board, that hang on OLD BROWN ROPE, never on lianas (a leaf means: climb this). A number: tied there (y), to something painted that he can see */
+  ropes?: true | number;
+  /** A ROOF (roofHold.ts, World 7): stone from below too. Every other block lets him rise up through its underside; this one stops his drawn
+   *  head there, and its end stops him in the air */
+  roof?: true;
+  /** a cracked tile where it fell (crackTile.ts): the stone with a face it lies on, by its platform's id: a foot that never leaves it */
+  weighs?: number;
   /** the art director's cut World 1 piece it is drawn as (w1CutArt.ts W1_CUT; gen2 World 1's w1Finish picks it) */
   cut?: string;
 }
@@ -692,6 +705,8 @@ export interface Collectible {
    *  from that platform's left end and top; the engine sets it there every step (ridePickups.ts), so it goes where the platform goes, and
    *  while its log is under a bank it is hidden with it, never drawn or picked up */
   rides?: { id: number; dx: number; dy: number };
+  /** a piece of the stage has hold of it (a petal on a sleeper's nose, basketRow.ts NapRow): shown where the piece puts it, not to be picked up or drawn to him until it lets go */
+  held?: true;
 }
 
 export interface Particle {
@@ -723,6 +738,8 @@ export interface FloatingText {
   life: number;
   maxLife: number;
   scale: number;
+  /** a thing it is never drawn over (world px): it stands beside it, `side` chosen as it is first drawn */
+  off?: { x0: number; x1: number; top: number; side?: -1 | 0 | 1 };
 }
 
 export interface Camera {

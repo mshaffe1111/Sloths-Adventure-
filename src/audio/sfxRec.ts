@@ -80,7 +80,11 @@ export interface RecCall {
   takes?: number[];
   /** a level on top of the take's own and the mix's (dB): one recording played softer or louder by what it means (the log's knock) */
   db?: number;
+  /** how fast the take is played, and so how high: 1 as recorded; slower is bigger (a stone door 0.6), quicker is smaller. The rule's own wobble comes on top. Kept to REC_SPEED (World 7; ENG-W6LIGHTS) */
+  speed?: number;
 }
+/** slower than this a take falls apart, quicker it chirps */
+export const REC_SPEED = [0.5, 1.8] as const;
 
 /**
  * A drifting log's knock as it slides out from under its bank (river.ts logKnocks; 2-1.md NEW 2): the recorded log thump, soft on
@@ -242,7 +246,7 @@ export function playRec(core: AudioCore, call: RecCall, opts: { pan?: number; db
   const r = ruleFor(call.fx);
   const src = c.createBufferSource();
   src.buffer = list[k];
-  src.playbackRate.value = 1 + (Math.random() * 2 - 1) * r.pitch;
+  src.playbackRate.value = Math.max(REC_SPEED[0], Math.min(REC_SPEED[1], call.speed ?? 1)) * (1 + (Math.random() * 2 - 1) * r.pitch);
   const g = c.createGain();
   const db = (TAKE_DB[call.fx]?.[k] ?? 0) + (MIX_DB[call.fx] ?? 0) + (call.db ?? 0) + (opts.db ?? 0) + (Math.random() * 2 - 1) * r.gain;
   g.gain.value = Math.pow(10, db / 20);

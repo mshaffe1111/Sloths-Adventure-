@@ -12,6 +12,7 @@ import { getSceneSeed, onSceneSeedChange } from './sceneSeed.ts';
 import { canvasLost } from './canvasLost.ts';
 import { fitInkRow, inkTop } from './stripInk.ts';
 import { drawAside, letAsideGo, makeHalf } from './stripAside.ts';
+import { FAR_WATER, drawFarLights } from './farWater.ts';
 import { drawPaintedLeaf } from './leafSprites.ts';
 import { drawPetal } from './petalSprites.ts';
 import { renderLifeBack, renderLifeFront } from './life.ts';
@@ -2127,6 +2128,13 @@ function carryUp(c: CanvasRenderingContext2D, img: HTMLImageElement, up: StripUp
   }
 }
 
+/** (ENG-LIGHT) and in an hour's dark water under it lie a few long lights, on toward him (farWater.ts) */
+function layFarLights(ctx: CanvasRenderingContext2D, near: Layer, camX: number, vw: number, vh: number, s: number, yOff: number): void {
+  const hour = skyHour(), { top, dh } = stripTop('near', vh, s, yOff), y = top + dh * (1 - FAR_WATER.over);
+  if (!hour || y >= Math.min(vh, backdropStop)) return;
+  const pitch = tileW(near) * s * STRIP_FIT.near.k;
+  drawFarLights(ctx, hour.pool.col, -((camX * 0.42) % pitch), y, vw, Math.min(vh, backdropStop), s);
+}
 /** (ENG-LIGHT) a near strip whose painted earth goes on down into the dark: over a gap the strip ended in a hard straight line, its last row
  *  smeared below it in bars of colour. Its own earth sinks, unevenly, into one dark tone by its last row (roots and moss fading into it),
  *  and its foot is that tone going on. Baked into its fit: no draw more */
@@ -2711,6 +2719,7 @@ export function renderScenery(ctx: CanvasRenderingContext2D, world: number, camX
         // (in an hour of its own the near strip goes down into the hour's dark water: high up, its last rows stood under it as a smeared bar, skyHours.ts)
         stripDeep = !!skyHour();
         if (set.near) drawStrip(ctx, set.near, 'near', 0.42, camX, vw, vh, grown(world, 'near', ps), yo);
+        if (set.near && stripDeep && stripMode !== 'plan') layFarLights(ctx, set.near, camX, vw, vh, grown(world, 'near', ps), yo);
         stripDeep = false;
         ctx.globalAlpha = 1;
       }
@@ -2899,7 +2908,7 @@ export function renderScenery(ctx: CanvasRenderingContext2D, world: number, camX
 }
 
 /** the screen-edge darkening: clear out to `inner` x the view's height from its middle, `a` strong at `outer` x its width (a ramp between) */
-const VIG = { inner: 0.55, outer: 0.78, a: 0.3, tall: [0.38, 0.62] } as const;
+const VIG = { inner: 0.55, outer: 0.78, a: 0.3, tall: [0.38, 0.62], edgeTall: 0.22 } as const;
 /** its two rings (px of the view). On a tall view the two cross (the inner goes by the height, the outer by the width) and the shade is inside out: whole over the middle, where
  *  he stands, and none in the corners, so upright a stage was a third duller than sideways (World 6's honey hour: the lead, 12-23). In a stage with an hour of its own
  *  (skyHours.ts) a tall view has `tall`, shares of its height: clear in the middle, its top and foot a little dark. (Every other stage as it is, till the lead says) */
@@ -2922,8 +2931,9 @@ const liftable = (w: Weather): boolean => w === 'spores' || w === 'fireflies';
  * On a tall view the rings cross and the picture is at full strength over the middle: a mote there would need lifting by 1 / 0.7, and a
  * bright mote's core cannot be lifted (added light stops at white), so it came out a third dimmer; such a view keeps its vignette where it
  * was. On a wide view the motes in the middle are not lifted at all, and one at the very edge by a sixth at most.
+ * (`tall` is clear in the middle too, and 0.21 in its corners: over the 0.2 by a hair, 6-9 upright paid for two full-screen pictures every frame, 12-23.)
  */
-export const edgeVignette = (vw: number, vh: number): boolean => vigRings(vw, vh)[0] < vigRings(vw, vh)[1] && vignetteAlpha(0, 0, vw, vh) <= 0.2;
+export const edgeVignette = (vw: number, vh: number): boolean => vigRings(vw, vh)[0] < vigRings(vw, vh)[1] && vignetteAlpha(0, 0, vw, vh) <= (skyHour() ? VIG.edgeTall : 0.2);
 /**
  * An added-light mote of strength `a` at (x, y), on a frame whose vignette lies over it: the strength to draw it at so it is as bright
  * as when it was drawn over the vignette, a / (1 - vignette there). Over 1 it is drawn twice, 1 and the rest (added light sums).
@@ -3116,6 +3126,12 @@ export function setWeatherFloor(fn: ((x: number) => number) | null) {
   weatherFloor = fn;
 }
 
+/** a stage whose thunder is part of its play (hands.ts, ENG-W6LEAF): the sky's own flashes, which mean nothing, stay away, so a flash is always THE flash */
+let thunderOwned = false;
+export function setThunderOwned(on: boolean) {
+  thunderOwned = on;
+}
+
 function renderWeather(ctx: CanvasRenderingContext2D, look: Look, world: number, camX: number, vw: number, vh: number, time: number, lite = false, underVignette = false) {
   const wrap01 = (v: number) => ((v % 1) + 1) % 1;
   const count = Math.max(0, Math.round((WEATHER_COUNT[world] ?? 10) * (lite ? 0.5 : 1)));
@@ -3145,6 +3161,7 @@ function renderWeather(ctx: CanvasRenderingContext2D, look: Look, world: number,
         ctx.drawImage(streak, -2 - mid, 0, 4 + mid * 2, len);
       }
       ctx.restore();
+      if (heavy && thunderOwned) return; // (ENG-W6LEAF)
       if (heavy) {
         // lightning: two quick flashes every ~7s, with the painted bolt (bossFx.ts) forking down from the top
         const ph = time % 7.3;

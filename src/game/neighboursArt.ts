@@ -7,7 +7,7 @@
  */
 import { trackAtlas } from './atlasLoader.ts';
 import { NEIGHBOUR_FRAMES, type NeighbourFrame } from './neighboursAtlasData.ts';
-import { BREATH, COMING, YAWN, type Back, type BreathPhase, type Who } from './neighbours.ts';
+import { BREATH, COMING, HERON_FLOOR, YAWN, type Back, type BreathPhase, type Who } from './neighbours.ts';
 
 export const NEIGHBOURS_URL = new URL('../assets/w6/neighbours.webp', import.meta.url).href;
 let img: HTMLImageElement | null = null, ok = false;
@@ -58,7 +58,7 @@ function put(ctx: CanvasRenderingContext2D, name: NeighbourFrame, x: number, y: 
   else { ctx.save(); ctx.scale(-1, 1); ctx.drawImage(im, q.x, q.y, q.w, q.h * show, -x - q.ax * sx, top, q.gw * sx, h * show); ctx.restore(); }
 }
 /** which yawn it is on, 0 none, 1 half, 2 wide */
-const yawnOf = (b: Back): 0 | 1 | 2 => { const u = b.yawn / YAWN.lasts; return !(u >= 0 && u < 1) ? 0 : u < 0.2 || u > 0.82 ? 1 : 2; };
+export const yawnOf = (b: Back): 0 | 1 | 2 => { const u = b.yawn / YAWN.lasts; return !(u >= 0 && u < 1) ? 0 : u < 0.2 || u > 0.82 ? 1 : 2; };
 /** eyes shut: a slow blink of its own every few seconds, and through its warning */
 const shut = (b: Back, L: NeighbourLook, t: number): boolean => L.shiver > 0 || b.phase === 'sink' || (t * 0.9 + b.rest * 1.7 + b.w * 0.37 + b.x * 0.0001) % 4.3 < 0.16;
 
@@ -110,8 +110,10 @@ export function drawFar(ctx: CanvasRenderingContext2D, x0: number, x1: number, y
   const g = ctx.globalAlpha, mid = (view0 + view1) / 2, im = sheet(), m = NEIGHBOUR_FRAMES.mist, a = Math.max(x0, view0), b = Math.min(x1, view1);
   if (!im || b <= a) return;
   ctx.globalAlpha = g * there;
-  for (let i = 0; i < COMING.far; i++) {
-    const at = x0 + 60 + ((i + 0.34 * ((i * 7) % 3)) * (x1 - x0)) / COMING.far + roam, x = mid + (at - mid) * COMING.deep;
+  const many = Math.ceil((x1 - x0) / COMING.far), first = Math.max(0, Math.floor((mid + (a - mid) / COMING.deep - x0 - roam) / COMING.far) - 1);
+  for (let i = first; i < many; i++) {
+    const at = x0 + 60 + (i + 0.34 * ((i * 7) % 3)) * COMING.far + roam, x = mid + (at - mid) * COMING.deep;
+    if (x > b) break;
     if (x < a + 58 || x > b - 58) continue;
     // (one of them goes under for a while, and is back)
     const dip = i % 4 === 2 ? Math.max(0, Math.sin(t * 0.7 + i)) : 0, y0 = y - FAR_UP + 6;
@@ -123,6 +125,30 @@ export function drawFar(ctx: CanvasRenderingContext2D, x0: number, x1: number, y
   if (r > l) ctx.drawImage(im, m.x + (MIST_END + 2) * k, m.y, 12 * k, m.h, l, top, r - l, h);
   if (r < b) { ctx.save(); ctx.scale(-1, 1); ctx.drawImage(im, m.x, m.y, MIST_END * k, m.h, -x1, top, MIST_END, h); ctx.restore(); }
   ctx.globalAlpha = g;
+}
+/** the ones beside him: bigger, nearer, still pale and without a line; each rises, goes along, and dips in a little spray, no two together */
+export function drawBeside(ctx: CanvasRenderingContext2D, x0: number, x1: number, y: number, view0: number, view1: number, roam: number, there: number, t: number): void {
+  const g = ctx.globalAlpha, mid = (view0 + view1) / 2, w = x1 - x0, many = Math.ceil(w / COMING.by), a = Math.max(x0, view0) + 96, b = Math.min(x1, view1) - 96, y0 = y - 13;
+  for (let i = 0; i < many; i++) {
+    // (one in three swims faster than the line he rides, and passes him; at the end of the water it begins again at the other)
+    const at = x0 + ((i * COMING.by + 90 * ((i * 5) % 3) + roam * (1 + 0.55 * (i % 3))) % w), x = mid + (at - mid) * COMING.side;
+    if (x < a || x > b) continue;
+    const u = (t * 0.27 + i * 0.37) % 1, up = u < 0.12 ? u / 0.12 : u < 0.68 ? 1 : u < 0.8 ? (0.8 - u) / 0.12 : 0, near = Math.min(1, (x - a) / 60, (b - x) / 60);
+    const k = up * up * (3 - 2 * up), z = i % 4 === 1 ? 1.15 : 1.3, name = i % 4 === 1 ? 'far-turtle' : i % 4 === 3 ? 'far-calf' : 'far-manatee';
+    ctx.globalAlpha = g * there * near;
+    if (k > 0) put(ctx, name, x, y0 + 58 * (1 - k) + 1.5 * Math.sin(t * 1.4 + i * 2), 1, y0 + 2, z, z);
+    const spray = u < 0.2 ? 1 - Math.abs(u - 0.08) / 0.12 : u > 0.66 && u < 0.86 ? 1 - Math.abs(u - 0.76) / 0.1 : 0;
+    if (spray > 0) { ctx.globalAlpha = g * there * near * spray * 0.7; put(ctx, 'foam', x + (u < 0.2 ? 34 : -20), y0 + 5, 1, NaN, 0.62, 0.42 + 0.3 * spray); }
+  }
+  ctx.globalAlpha = g;
+}
+/** a small flight of white birds going along with them, high over his head */
+export function drawFlight(ctx: CanvasRenderingContext2D, y: number, view0: number, view1: number, t: number): void {
+  const n = Math.floor(t / COMING.flight), u = (t % COMING.flight) / COMING.flight, w = view1 - view0;
+  for (let k = 0; k < 4; k++) {
+    const x = view0 - 60 + (w + 300) * u - 46 * k, z = 0.62 + 0.05 * ((k * 3 + n) % 3);
+    if (x > view0 - 40 && x < view1 + 40) put(ctx, (t * 4.4 + k * 0.3) % 1 < 0.5 ? 'bird-up' : 'bird-down', x, y - 250 - 34 * ((n * 2) % 3) + (k % 2 ? 16 : -4) * k - 12 * Math.sin(u * 5 + k), 1, NaN, z, z);
+  }
 }
 /** the water trembles: on every beat small rings jump all over it at once, and are gone; quieter once they run. Never one alone, and never where a head
  *  comes up: one ring by itself, wide and staying, is somebody else's (ringsUp.ts) */
@@ -153,19 +179,21 @@ export function drawBirds(ctx: CanvasRenderingContext2D, x: number, y: number, t
 }
 
 const LINE = '#2a2620';
+/** where a heron's head is drawn, by its frame's (ax, ay): which way, how big. The test lays his feet beside it (neighbours.test.ts) */
+export const heronHead = (b: Back, dip = 0): { x: number; y: number; f: 1 | -1; k: number } => ({ x: b.x - b.face * HERON_FLOOR.mid, y: b.y - b.up + dip, f: -b.face as 1 | -1, k: HERON_FLOOR.big });
 /** the heron: its body stands still on its leg, its head is where the back is, and the neck bends between them */
 function heron(ctx: CanvasRenderingContext2D, b: Back, L: NeighbourLook, t: number, cut: number, yawn: boolean): void {
   const f = b.face, low = 1 - L.lift, dip = b.on ? 0 : Math.max(0, Math.sin(t * 1.1 + b.x)) * 5 * low;
-  const nx = b.x - f * 58, ny = b.y - 92, hx = b.x - f * 14, hy = b.y - b.up + 16 + dip;
+  const nx = b.x - f * 58, ny = b.y - 92, head = heronHead(b, dip), k = head.k, hx = head.x - f * 14 * k, hy = head.y + 16 * k;
   put(ctx, 'heron-body', nx + f * 4, ny, -f as 1 | -1, cut);
   // (the neck: out and down to the water when it is low, a long S when it is high)
   const c1x = nx + f * (18 + 30 * low), c1y = ny - 46 + 16 * L.lift, c2x = hx - f * (20 - 26 * low), c2y = hy + (hy < ny ? 34 : -46);
   const neck = (w: number, col: string) => { ctx.strokeStyle = col; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(nx - f * 4, ny + 10); ctx.bezierCurveTo(c1x, c1y, c2x, c2y, hx, hy + 2); ctx.stroke(); };
   ctx.lineCap = 'butt';
-  neck(19, LINE);
-  neck(14.5, '#8fa9c4');
-  ctx.save(); ctx.translate(f * 3, 1.5); neck(4.5, '#dfe6e6'); ctx.restore();
-  put(ctx, yawn ? 'heron-wide' : 'heron-calm', b.x, b.y - b.up + dip, -f as 1 | -1, cut);
+  neck(19 * k, LINE);
+  neck(14.5 * k, '#8fa9c4');
+  ctx.save(); ctx.translate(f * 3, 1.5); neck(4.5 * k, '#dfe6e6'); ctx.restore();
+  put(ctx, yawn ? 'heron-wide' : 'heron-calm', head.x, head.y, head.f, cut, k, k);
 }
 
 /** going under NOW: the water breaks white all along her back and over it, her tail up behind her. Before it, through the warning, only at her two ends */

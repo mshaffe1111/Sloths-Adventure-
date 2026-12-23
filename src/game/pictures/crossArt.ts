@@ -5,6 +5,7 @@ import { CROSS, type CrossGame, type LaneNow, type Walker } from './cross.ts';
 import type { Square } from './picture.ts';
 import type { Material } from './materials.ts';
 import { TAU, dot, drawHim } from './himArt.ts';
+import { drawAnimal } from '../animalArt.ts'; // [ENG-W6LIGHTS]
 
 /** a shin fades out over this many squares above its foot, in this many flat steps (no gradient made per frame) */
 const SHIN = { up: 1.5, steps: 6, wide: 0.27 } as const;
@@ -39,23 +40,18 @@ function floor(ctx: CanvasRenderingContext2D, g: CrossGame, C: Material) {
   for (const l of g.lanes) if (!l.water) { ctx.fillRect(-0.5, l.y - 0.53, g.cols, 0.05); ctx.fillRect(-0.5, l.y + 0.48, g.cols, 0.05); }
 }
 
-/** the five small ones he carries, told apart by their ears: 0 round, 1 tall, 2 a crest, 3 none and a shell, 4 a beak. They look where they are told to; `arms`, 0 to 1:
- *  both stretched up */
-function small(ctx: CanvasRenderingContext2D, x: number, y: number, k: number, s: number, C: Material, look = { x: 0, y: 0.01 }, arms = 0) {
+/** [ENG-W6LIGHTS] the small ones he carries, the same ten that sit on the chairs outside (animalArt.ts), all head on a little body: `k` which. They look where they are told to; `arms`,
+ *  0 to 1: both stretched up */
+function small(ctx: CanvasRenderingContext2D, x: number, y: number, k: number, s: number, C: Material, look = { x: 0, y: 0.01 }, arms = 0, back = false) {
   ctx.save();
-  ctx.translate(x, y); ctx.scale(s, s);
-  ctx.fillStyle = C.beast;
-  if (k === 3) { ctx.beginPath(); ctx.arc(0, 0.08, 0.36, Math.PI, 0); ctx.closePath(); ctx.fill(); }
-  if (k === 0) { dot(ctx, -0.19, -0.26, 0.12, C.beast); dot(ctx, 0.19, -0.26, 0.12, C.beast); }
-  if (k === 1) for (const d of [-0.11, 0.11]) { ctx.beginPath(); ctx.ellipse(d, -0.36, 0.07, 0.2, d, 0, TAU); ctx.fill(); }
-  if (k === 2) { ctx.beginPath(); ctx.moveTo(-0.2, -0.2); ctx.lineTo(-0.12, -0.46); ctx.lineTo(0, -0.26); ctx.lineTo(0.12, -0.46); ctx.lineTo(0.2, -0.2); ctx.fill(); }
+  // (`back`: turned the other way, on his back with its face out past his head)
+  ctx.translate(x, y); ctx.scale(back ? -s : s, s);
   if (arms) {
     ctx.strokeStyle = C.beast; ctx.lineWidth = 0.1; ctx.lineCap = 'round';
-    ctx.beginPath(); for (const d of [-1, 1]) { ctx.moveTo(0.16 * d, 0.06); ctx.lineTo(0.34 * d, 0.06 - 0.2 * arms); ctx.lineTo((0.36 - 0.06 * arms) * d, 0.1 - 0.52 * arms); } ctx.stroke();
+    ctx.beginPath(); for (const d of [-1, 1]) { ctx.moveTo(0.14 * d, 0.3); ctx.lineTo(0.38 * d, 0.3 - 0.24 * arms); ctx.lineTo((0.46 - 0.04 * arms) * d, 0.3 - 0.66 * arms); } ctx.stroke();
   }
-  dot(ctx, 0, 0.12, 0.24, C.beast); dot(ctx, 0, -0.1, 0.21, C.beast); dot(ctx, 0, 0.16, 0.14, C.loose);
-  for (const d of [-0.08, 0.08]) { dot(ctx, d, -0.12, 0.055, C.light); dot(ctx, d + look.x, -0.12 + look.y, 0.03, C.ink); }
-  if (k === 4) { ctx.fillStyle = C.pick; ctx.beginPath(); ctx.moveTo(-0.06, -0.05); ctx.lineTo(0.06, -0.05); ctx.lineTo(0, 0.07); ctx.fill(); }
+  dot(ctx, 0, 0.3, 0.17, C.beast); dot(ctx, 0, 0.33, 0.1, C.loose);
+  drawAnimal(ctx, k, 0, -0.06, 0.82, { fur: C.beast, pale: C.mark, light: C.light, ink: C.ink }, { open: 1, x: look.x * 30, y: look.y * 30 });
   ctx.restore();
 }
 
@@ -80,7 +76,7 @@ function chairs(ctx: CanvasRenderingContext2D, g: CrossGame, C: Material) {
     ctx.fillStyle = C.loose; ctx.beginPath(); ctx.roundRect(x - 0.36, -0.4, 0.72, 0.84, [0.16, 0.16, 0.03, 0.03]); ctx.fill();
     ctx.fillStyle = at < 0 ? C.light : C.edge; ctx.beginPath(); ctx.roundRect(x - 0.22, -0.02, 0.44, 0.36, 0.06); ctx.fill();
     ctx.fillStyle = C.looseEdge; ctx.fillRect(x - 0.42, 0.02, 0.13, 0.42); ctx.fillRect(x + 0.29, 0.02, 0.13, 0.42);
-    if (at >= 0) small(ctx, x, 0.02, at, 0.95, C);
+    if (at >= 0) small(ctx, x, 0.02, at + (g.spec.first ?? 0), 0.95, C);
   }
 }
 
@@ -189,7 +185,7 @@ export function drawCross(ctx: CanvasRenderingContext2D, g: CrossGame, cell: num
     if (q.x > g.cols) return;
     // (they all watch him; the next one bounces and stretches both arms up to him)
     const dx = h.x - q.x, dy = h.y - q.y, far = Math.hypot(dx, dy) || 1, next = i === on, b = Math.abs(Math.sin(g.t * (next ? 5 : 2) + i));
-    small(ctx, q.x, q.y - b * (next ? 0.1 : 0.03), i + 1, 0.95, C, { x: (dx / far) * 0.028, y: (dy / far) * 0.028 }, next ? 0.75 + 0.25 * b : 0);
+    small(ctx, q.x, q.y - b * (next ? 0.1 : 0.03), i + 1 + (S.first ?? 0), 0.95, C, { x: (dx / far) * 0.028, y: (dy / far) * 0.028 }, next ? 0.75 + 0.25 * b : 0);
   });
   // (carried, he slides with what he stands on)
   const own = g.lane(h.y), along = own && h.state === 'in' && h.hop >= 1 ? slide(own) : 0;
@@ -211,7 +207,7 @@ export function drawCross(ctx: CanvasRenderingContext2D, g: CrossGame, cell: num
       dot(ctx, cx, cy - (lost ? h.t : 0) * 0.6, 0.09, C.looseEdge); dot(ctx, cx, cy - (lost ? h.t : 0) * 0.6, 0.062, C.pick);
       ctx.globalAlpha = 1;
     }
-    if (whole > 0.6 && on < S.chairs.length) small(ctx, x - (h.facing === 'left' ? -0.2 : 0.2), y - 0.36, on, 0.62, C);
+    if (whole > 0.6 && on < S.chairs.length) small(ctx, x - (h.facing === 'left' ? -0.3 : 0.3), y - 0.36, on + (S.first ?? 0), 0.62, C, undefined, 0, h.facing !== 'left');
     drawHim(ctx, { x, y, facing: h.facing === 'up' || h.facing === 'down' ? 'right' : h.facing, moving: u < 1, t: g.t, faint: false, whole, rubbing: h.state === 'rub' }, C);
   }
   ctx.restore();
