@@ -1,0 +1,150 @@
+/**
+ * YOU GO ONE WAY, HE GOES THE OTHER (twoWays.ts, pieces/waysPiece.ts, direct/waysHarness.ts; ENG-W6MUD), the rule alone and on the real engine.
+ *   two sentences   a knock: a breath later the stone; a face: a breath later his floor goes up
+ *   kept            a knock or a tread before he is there is answered as soon as he is
+ *   never stranded  a stone stays out for good once he has gone up from it; after any nonsense the way up is open
+ *   the window      shuts only with each on his new side
+ */
+import './headlessDom.ts';
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { newWays, stepWays, stoneHolds, WAYS, waysFaults, windOn, type Him, type WaysEvent, type WaysRow } from './twoWays.ts';
+import { TOWER, WAYS_ROW as ROW, WAYS_TOY } from './direct/waysHarness.ts';
+import { breathNow } from './faceStone.ts';
+import { RealPlay } from './realPlay.ts';
+import { climbTower, onTower, pieceOf } from '../../tools/difficulty/waysHand.ts';
+
+const DT = 1 / 30, { x, y } = TOWER;
+/** the rule by itself, Pokey put where a test wants him */
+function play(row: WaysRow = ROW, easy = false) {
+  const s = newWays(row), log: Array<{ t: number; what: WaysEvent; id: string }> = [], him: Him = { x: x(100), y: y(0), grounded: true, facing: 1, pushes: false, taps: false, stone: -1, crack: -1 };
+  const run = (secs: number, more: Partial<Him> = {}) => { Object.assign(him, { pushes: false, taps: false, stone: -1, crack: -1 }, more); for (let k = 0; k < Math.round(secs / DT); k++) { stepWays(row, s, DT, him, easy, (what, id) => log.push({ t: s.t, what, id })); him.taps = false; } };
+  const at = (what: WaysEvent, id: string) => log.find((q) => q.what === what && q.id === id)?.t ?? NaN, n = (what: WaysEvent, id?: string) => log.filter((q) => q.what === what && (id === undefined || q.id === id)).length;
+  const knock = (i: number) => { const q = row.stones[i].spot; run(DT, { x: q.x, y: q.floor, facing: q.looks, pushes: true }); }, tread = (i: number, secs = DT) => { const q = row.treads[i]; run(secs, { x: (q.x0 + q.x1) / 2, y: q.floor }); };
+  return { s, log, run, at, n, knock, tread };
+}
+
+test('a knock, and a breath later the stone comes, both settings; it stays out for its time, never goes under Pokey, and comes again', () => {
+  for (const easy of [false, true]) {
+    const p = play(ROW, easy);
+    p.knock(0);
+    p.run(breathNow(easy) + 1, { x: x(150), y: y(0) });
+    assert.ok(Math.abs(p.at('out', 'A') - p.at('knock', 'A') - breathNow(easy) - WAYS.slide) < 0.12, `${(p.at('out', 'A') - p.at('knock', 'A')).toFixed(2)} s`);
+    p.run(20, { x: x(250), y: y(125), stone: 0 });
+    assert.ok(stoneHolds(p.s, 0) && p.n('in') === 0, 'he stands on it: it stays');
+    p.run(WAYS.out + 1, { x: x(100), y: y(0) });
+    assert.ok(!stoneHolds(p.s, 0) && p.n('in', 'A') === 1);
+    p.knock(0);
+    p.run(breathNow(easy) + 1, { x: x(150), y: y(0) });
+    assert.ok(stoneHolds(p.s, 0), 'and again');
+  }
+});
+
+test('leaning on the spot for long is one knock; a knock too many costs nothing', () => {
+  const p = play(), q = ROW.stones[0].spot;
+  p.run(1.5, { x: q.x, y: q.floor, facing: 1, pushes: true });
+  assert.equal(p.n('knock'), 1);
+  for (let k = 0; k < 4; k++) p.run(DT, { x: q.x, y: q.floor, facing: 1, taps: true });
+  p.run(3, { x: x(150), y: y(0) });
+  assert.ok(Math.abs(p.at('out', 'A') - p.at('knock', 'A') - breathNow(false) - WAYS.slide) < 0.12);
+});
+
+test('he shows at once that he has heard: on his feet, his face to the wall, and he does not take a step before he has to', () => {
+  const p = play();
+  p.run(5);
+  assert.ok(p.s.idle > WAYS.sits, 'he sat');
+  p.s.face = 1;
+  p.knock(0);
+  p.run(DT, { x: x(150), y: y(0) });
+  assert.deepEqual([p.s.face, p.s.idle, p.s.doing], [-1, 0, 'waits']);
+});
+
+test('a face, and a breath later his floor goes up; its stone below him comes out then and stays: whoever falls back finds the way open', () => {
+  const p = play();
+  p.tread(0);
+  p.run(6, { x: x(100), y: y(0) });
+  assert.ok(Math.abs(p.at('lifts', 'one') - p.at('tread', 'one') - breathNow(false)) < 0.1);
+  assert.equal(p.s.at, 'in1');
+  p.run(30, { x: x(100), y: y(0) });
+  assert.ok(stoneHolds(p.s, 0) && p.n('in') === 0);
+});
+
+test('the face in the wind counts only if he stays on it for the whole breath; the wind carries off whoever stands, not further than its end, and nobody in the air', () => {
+  const p = play();
+  p.tread(0); p.run(6, { x: x(100), y: y(0) });
+  p.tread(1, 1.2); p.run(4, { x: x(20), y: y(480) });
+  assert.deepEqual([p.n('left it', 'two'), p.s.at], [1, 'in1']);
+  p.tread(1, breathNow(false) + 0.2); p.run(3, { x: x(20), y: y(480) });
+  assert.equal(p.s.at, 'in2');
+  assert.ok(windOn(ROW, x(90), y(480), true) < 0);
+  assert.deepEqual([windOn(ROW, x(90), y(480), false), windOn(ROW, x(10), y(480), true), windOn(ROW, x(90), y(240), true)], [0, 0, 0]);
+});
+
+/** both of them up at the window, Pokey still outside */
+const atWindow = () => { const p = play(); p.tread(0); p.run(6, { x: x(100), y: y(0) }); p.tread(1, 2.2); p.run(3, { x: x(100), y: y(480) }); assert.equal(p.s.at, 'in2'); return p; };
+test('they change sides: he waits till Pokey is in, walks out, and the window shuts; never while Pokey is in it or outside', () => {
+  const p = atWindow();
+  p.run(5, { x: x(262), y: y(480) });
+  assert.equal(p.s.at, 'in2', 'he lets him go first');
+  p.run(3, { x: x(356), y: y(480) });
+  assert.equal(p.s.at, 'out2');
+  assert.equal(p.n('shut'), 0, 'Pokey still stands in it');
+  p.run(3, { x: x(250), y: y(480) });
+  assert.equal(p.n('shut'), 0, 'Pokey is outside again');
+  p.run(1, { x: x(450), y: y(480) });
+  assert.ok(p.n('shut') === 1 && p.s.shut[0] === 1);
+});
+
+test('a knock while he is still on his way up is kept: he answers as soon as he is there, and a tread before he is there too', () => {
+  const p = atWindow();
+  p.run(3, { x: x(450), y: y(480) });
+  p.tread(2); p.run(breathNow(false) + 0.2, { x: x(520), y: y(720) });
+  assert.equal(p.s.doing, 'rides');
+  p.knock(3); p.tread(3);
+  assert.equal(p.n('kept', 'D'), 1);
+  p.run(8, { x: x(600), y: y(960) });
+  assert.ok(p.at('out', 'D') - p.at('there', 'out3') < 1.1, `${(p.at('out', 'D') - p.at('there', 'out3')).toFixed(2)} s after he came`);
+  assert.equal(p.s.at, 'out4', 'and up again, for the face that was trodden on meanwhile');
+});
+
+test('both up: only the two of them side by side, for a breath', () => {
+  const p = atWindow();
+  p.run(3, { x: x(450), y: y(480) });
+  for (const k of [2, 3]) { p.tread(k); p.run(5, { x: x(600), y: y(960) }); }
+  assert.ok(p.s.at === 'out4' && !p.s.ended);
+  p.run(1, { x: x(280), y: y(960) }); p.run(1, { x: x(600), y: y(960) }); p.run(1.5, { x: x(280), y: y(960) });
+  assert.ok(!p.s.ended, 'he went away again');
+  p.run(1, { x: x(280), y: y(960) });
+  assert.ok(p.s.ended);
+});
+
+test('on the engine: every hand goes up it, both settings, and nobody loses a heart', () => {
+  for (const easy of [false, true]) for (const who of ['sure', 'ordinary', 'child'] as const) { const q = climbTower(who, 1, easy); assert.ok(q.done, `${who}${easy ? ', Easy' : ''}: ${q.ends}`); if (who === 'sure') assert.ok(q.kept >= 1 && q.time < 60, `${q.time} s, ${q.kept} kept`); }
+});
+
+test('NEVER STRANDED: after nonsense of any length a sure hand goes on from wherever it has left things', () => {
+  for (const [seed, secs] of [[201, 20], [202, 45], [203, 90], [204, 30]] as const) { const q = climbTower('sure', seed, false, secs); assert.ok(q.done, `after ${secs} s: ${q.ends} | ${q.log.slice(-4).join(' | ')}`); }
+});
+
+test('on the engine: he stands on the sill that goes up, and goes up with it; the sentry is no wall and no floor', () => {
+  onTower(false, () => {
+    const sim = new RealPlay(WAYS_TOY, 1), w = pieceOf(sim);
+    sim.frame({}); // (its floors are found)
+    Object.assign(w.runs[0], { at: 'out2', x: x(258), y: y(480), doing: 'rides' }); w.runs[0].shut[0] = 1;
+    sim.stand(x(262), y(480));
+    for (let k = 0; k < 90; k++) sim.frame({});
+    assert.ok(Math.abs(sim.p.y - y(720)) < 3 && sim.p.grounded, `he is at h ${Math.round(TOWER.foot - sim.p.y)}`);
+  });
+});
+
+test('its rows: every bad one says so, in words', () => {
+  assert.deepEqual(waysFaults(ROW), []);
+  const bad = (f: (r: { -readonly [K in keyof WaysRow]: WaysRow[K] }) => void): string => { const r = structuredClone(ROW) as { -readonly [K in keyof WaysRow]: WaysRow[K] }; f(r); return waysFaults(r).join('; '); };
+  assert.match(bad((r) => { r.treads = r.treads.slice(1); }), /he would stay at 'in0' for good/);
+  assert.match(bad((r) => { r.changes = []; }), /he would stay at 'in2' for good/);
+  assert.match(bad((r) => { r.stones = r.stones.map((q) => ({ ...q, y: q.y - 60 })); }), /over 151 he does not get up safely/);
+  assert.match(bad((r) => { r.stones = r.stones.map((q) => ({ ...q, y: q.y + 30 })); }), /it would hit his head/);
+  assert.match(bad((r) => { r.lifts = r.lifts.map((l) => ({ ...l, x0: l.x0 + 60 })); }), /he does not stand on it/);
+  assert.match(bad((r) => { r.stands = r.stands.map((q) => (q.id === 'in0' ? { ...q, x: q.x + 300 } : q)); }), /longer than a breath/);
+  assert.match(bad((r) => { r.starts = 'nowhere'; }), /he has no stand 'nowhere'/);
+});

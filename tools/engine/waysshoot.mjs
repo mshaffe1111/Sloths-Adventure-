@@ -37,7 +37,7 @@ const state = (h) => () => h.read(() => {
 const hand = (h, cols) => h.read((q) => window.__engine().pieceHost.handOut(q.map((c) => ({ x: c * 2, y: 0 })), { rect: () => ({ x: 0, y: 0, w: 1, h: 1 }), draw() {}, round: '', dim: 0 }), cols);
 const on = async (h, w, k, settle) => { const p = await h.read(([w, k]) => { const e = window.__engine(), c = e.pieces.find((q) => q.kind === 'court'), s = e.currentStage.platforms.find((q) => q.id === c.rows[w].seats[k]); return [s.x + s.width / 2, s.y]; }, [w, k]); await h.stand(p[0], p[1], settle); };
 const ORDER = [2, 1, 3, 0, 4];
-const X = (n) => 420 + n, Y = (h) => 1560 - h;
+const X = (n) => 440 + n, Y = (h) => 1560 - h;
 /** he is up at this stand, waiting, with every stone below him out for good */
 const up = (h, at) => h.read((id) => { const w = window.__engine().pieces.find((q) => q.kind === 'ways'), r = w.rows[0], s = w.runs[0], k = r.stands.findIndex((q) => q.id === id), t = r.stands[k]; s.at = id; s.doing = 'waits'; s.idle = 0; s.x = t.x; s.y = t.floor;
   r.lifts.forEach((l, i) => { const on = l.through.filter((q) => r.stands.findIndex((z) => z.id === q) <= k); s.liftY[i] = r.stands.find((q) => q.id === (on.at(-1) ?? l.through[0])).floor; }); r.treads.forEach((q, i) => { s.treads[i].done = r.stands.findIndex((z) => z.id === q.by) < k; }); }, at);

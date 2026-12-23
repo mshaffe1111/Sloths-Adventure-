@@ -1,19 +1,52 @@
 /**
- * waysArt — the look of the tower cut open (twoWays.ts), code-drawn and gray: the toy's, until its paint. The worn spot in the wall is a round hollow with rings; it rings as he
+ * waysArt — the look of the tower cut open (twoWays.ts), code-drawn, plain shapes: the toy's, until its paint. The worn spot in the wall is a round hollow with rings; it rings as he
  * knocks. A face lies in the floor, its eyes open as the breath runs. A stone comes out of the wall with a paw's hollow on its end. Told apart by shape as well as by shade.
  */
 import { WAYS, type WaysLaid, type WaysRun } from './twoWays.ts';
+import type { Platform } from './types.ts';
 
 type G = CanvasRenderingContext2D;
 const INK = '#26262b', EDGE = '#5b5b63', STONE = '#dcdce1', SIDE = '#a9a9b1', DEEP = '#8a8a93', LIGHT = '#fffbe8', HOLE = '#4c4c54';
 
-/** behind everything: the inside of the tower, darker than the day outside */
-export function drawTower(g: G, r: WaysLaid, inside: readonly [number, number], y0: number, y1: number): void {
-  const top = Math.max(y0, r.top - 420), foot = Math.min(y1, r.foot);
-  if (foot <= top) return;
-  g.fillStyle = '#c4c4cc'; g.fillRect(inside[0], top, inside[1] - inside[0], foot - top);
-  g.strokeStyle = '#b6b6bf'; g.lineWidth = 2;
-  for (let y = r.foot; y > top; y -= 40) { if (y > foot) continue; g.beginPath(); g.moveTo(inside[0], y); g.lineTo(inside[1], y); g.stroke(); for (let x = inside[0] + ((Math.round((r.foot - y) / 40) % 2) + 0.5) * 50; x < inside[1]; x += 100) { g.beginPath(); g.moveTo(x, y); g.lineTo(x, y - 40); g.stroke(); } }
+/** THE TWO WAYS LOOK DIFFERENT BEFORE HE HAS MOVED: outside it is evening, warm, open; inside it is cold and dark, bricks. `wall`: from the wall's own middle on it is inside */
+const OUT = { sky: ['#7b3f55', '#c46a5c', '#f0a070'], stone: '#8d5a55', top: '#e2a888', edge: '#54303a' } as const, IN = { back: '#232833', brick: '#2f3644', stone: '#525b6d', top: '#8b96ab', edge: '#171a22' } as const;
+export function drawTower(g: G, r: WaysLaid, wall: readonly [number, number], floors: readonly Platform[], out: { x: number; y: number }, v: { x0: number; y0: number; x1: number; y1: number }): void {
+  const m = (wall[0] + wall[1]) / 2, top = r.top - 340, sky = g.createLinearGradient(0, top, 0, r.foot);
+  OUT.sky.forEach((c, k) => sky.addColorStop(k / 2, c));
+  g.fillStyle = sky; g.fillRect(v.x0, v.y0, v.x1 - v.x0, v.y1 - v.y0);
+  // (the sun, low, on his side)
+  g.fillStyle = 'rgba(255, 224, 170, 0.55)'; g.beginPath(); g.arc(r.x0 - 90, r.foot + 6, 96, 0, 7); g.fill();
+  g.fillStyle = IN.back; g.fillRect(wall[1], top, r.x1 - wall[1], r.foot - top);
+  g.strokeStyle = IN.brick; g.lineWidth = 2;
+  for (let y = r.foot - 40; y > Math.max(top, v.y0); y -= 40) { if (y > v.y1 + 40) continue; g.beginPath(); g.moveTo(wall[1], y); g.lineTo(r.x1, y); for (let x = wall[1] + 50 + (Math.round((r.foot - y) / 40) % 2) * 50; x < r.x1; x += 100) { g.moveTo(x, y); g.lineTo(x, y + 40); } g.stroke(); }
+  const slab = (p: Platform, x0: number, x1: number, c: { stone: string; top: string; edge: string }) => { if (x1 <= x0) return; g.fillStyle = c.edge; g.fillRect(x0, p.y, x1 - x0, p.height); g.fillStyle = c.stone; g.fillRect(x0, p.y + 9, x1 - x0, Math.max(0, p.height - 11)); g.fillStyle = c.top; g.fillRect(x0, p.y, x1 - x0, 7); };
+  for (const p of floors) {
+    if (p.broken || p.art === 'kit' || p.x > v.x1 || p.x + p.width < v.x0 || p.y > v.y1 || p.y + p.height < v.y0) continue;
+    // (what goes through the wall is warm on the one side and cold on the other)
+    slab(p, p.x, Math.min(p.x + p.width, m), OUT); slab(p, Math.max(p.x, m), Math.min(p.x + p.width, r.x1 + 24), IN); slab(p, Math.max(p.x, r.x1 + 24), p.x + p.width, OUT);
+  }
+  // the way out: an arch with the last light in it
+  g.fillStyle = OUT.edge; g.fillRect(out.x - 46, out.y - 130, 92, 130); g.fillStyle = '#fff0c8'; g.fillRect(out.x - 32, out.y - 114, 64, 114);
+}
+/** a light round him, so that a dark man is seen before a dark wall and before the evening */
+export function drawHalo(g: G, x: number, y: number, inside: boolean): void {
+  const l = g.createRadialGradient(x, y - 42, 8, x, y - 42, 66); l.addColorStop(0, inside ? 'rgba(120, 214, 226, 0.55)' : 'rgba(255, 240, 205, 0.75)'); l.addColorStop(1, 'rgba(120, 214, 226, 0)');
+  g.fillStyle = l; g.fillRect(x - 70, y - 112, 140, 140);
+}
+/** the dark he goes up in: a veil, and a bar of light through every hole a stone came out of, from below his feet to where it leads */
+export function drawDark(g: G, r: WaysLaid, d: { x0: number; x1: number; y0: number; y1: number }, s: WaysRun): void {
+  g.fillStyle = 'rgba(14, 15, 26, 0.42)'; g.fillRect(d.x0, d.y0, d.x1 - d.x0, d.y1 - d.y0);
+  r.stones.forEach((q, i) => {
+    const o = s.stones[i].out; if (q.from !== 'left' || q.x0 !== d.x0 || o <= 0) return;
+    const l = g.createLinearGradient(d.x0, 0, d.x1, 0); l.addColorStop(0, `rgba(255, 214, 150, ${0.5 * o})`); l.addColorStop(1, 'rgba(255, 214, 150, 0)');
+    g.fillStyle = l; g.beginPath(); g.moveTo(d.x0, q.y - 14); g.lineTo(d.x0, q.y + 4); g.lineTo(d.x1, q.y - 70); g.lineTo(d.x1, q.y - 170); g.closePath(); g.fill();
+  });
+}
+/** the window's shutter, down as far as it is */
+export function drawShutter(g: G, q: { x0: number; x1: number; y: number }, floor: number, down: number): void {
+  const h = (floor - q.y) * down;
+  g.fillStyle = EDGE; g.fillRect(q.x0, q.y, q.x1 - q.x0, h); g.fillStyle = SIDE; g.fillRect(q.x0 + 3, q.y, q.x1 - q.x0 - 6, Math.max(0, h - 3)); g.strokeStyle = DEEP; g.lineWidth = 2;
+  for (let y = q.y + h - 26; y > q.y; y -= 26) { g.beginPath(); g.moveTo(q.x0 + 3, y); g.lineTo(q.x1 - 3, y); g.stroke(); }
 }
 /** one of his floors: a slab, two chains going up from it into the dark */
 export function drawLift(g: G, x0: number, x1: number, y: number, up: number): void {
@@ -36,21 +69,32 @@ export function drawStone(g: G, x0: number, x1: number, y: number, from: 'left' 
 }
 /** the worn spot on the wall at his paw; `rings`: 0..1 since his knock, NaN none; `near`: he stands at it */
 export function drawSpot(g: G, x: number, y: number, looks: 1 | -1, rings: number, near: boolean): void {
-  g.fillStyle = HOLE; g.beginPath(); g.ellipse(x, y, 7, 13, 0, 0, 7); g.fill();
-  g.strokeStyle = near ? LIGHT : EDGE; g.lineWidth = near ? 3.5 : 2.5; g.beginPath(); g.ellipse(x, y, 10, 17, 0, 0, 7); g.stroke();
-  g.lineWidth = 2; g.strokeStyle = EDGE; g.beginPath(); g.ellipse(x, y, 14, 22, 0, 0, 7); g.stroke();
-  if (!Number.isNaN(rings) && rings < 1) for (let k = 0; k < 3; k++) { const u = rings * 1.5 - k * 0.22; if (u <= 0 || u >= 1) continue; g.globalAlpha = 1 - u; g.strokeStyle = INK; g.lineWidth = 3; g.beginPath(); g.arc(x, y, 14 + 44 * u, looks > 0 ? 2.2 : -0.95, looks > 0 ? 4.1 : 0.95); g.stroke(); g.globalAlpha = 1; }
+  // (a pale round stone let into the wall, a dark hollow worn in its middle: seen on the warm side and in the dark)
+  g.fillStyle = INK; g.beginPath(); g.ellipse(x, y, 16, 25, 0, 0, 7); g.fill();
+  g.fillStyle = near ? LIGHT : '#d3d0cc'; g.beginPath(); g.ellipse(x, y, 13.5, 22.5, 0, 0, 7); g.fill();
+  g.strokeStyle = '#8f8b88'; g.lineWidth = 2; g.beginPath(); g.ellipse(x, y, 9.5, 16.5, 0, 0, 7); g.stroke();
+  g.fillStyle = HOLE; g.beginPath(); g.ellipse(x, y, 5.5, 10.5, 0, 0, 7); g.fill();
+  if (!Number.isNaN(rings) && rings < 1) for (let k = 0; k < 3; k++) { const u = rings * 1.5 - k * 0.22; if (u <= 0 || u >= 1) continue; g.globalAlpha = 1 - u; g.strokeStyle = LIGHT; g.lineWidth = 3.5; g.beginPath(); g.arc(x, y, 16 + 46 * u, looks > 0 ? 2.2 : -0.95, looks > 0 ? 4.1 : 0.95); g.stroke(); g.globalAlpha = 1; }
 }
-/** a face in a floor: its brow stands proud of it; shut, two lines; its eyes open with the breath, 0..1 */
-export function drawFloorFace(g: G, x0: number, x1: number, y: number, eyes: number, on: boolean): void {
-  const m = (x0 + x1) / 2, w = x1 - x0, d = on ? 2 : 0;
-  g.fillStyle = EDGE; g.fillRect(x0, y - 4 + d, w, 26 - d); g.fillStyle = eyes > 0.02 ? LIGHT : SIDE; g.fillRect(x0 + 2, y - 2 + d, w - 4, 5);
-  g.fillStyle = DEEP; g.fillRect(x0 + 2, y + 3 + d, w - 4, 17 - d);
-  for (const s of [-1, 1]) {
-    const ex = m + s * w * 0.22, ey = y + 11;
-    if (eyes < 0.06) { g.fillStyle = INK; g.fillRect(ex - 7, ey, 14, 2.5); continue; }
-    g.fillStyle = INK; g.beginPath(); g.ellipse(ex, ey, 8.5, 1.5 + 6 * eyes, 0, 0, 7); g.fill(); g.fillStyle = LIGHT; g.beginPath(); g.ellipse(ex, ey, 6.5, 0.6 + 4.8 * eyes, 0, 0, 7); g.fill(); g.fillStyle = INK; g.beginPath(); g.arc(ex, ey, Math.min(2.6, 5 * eyes), 0, 7); g.fill();
-  }
+/**
+ * a face in a floor, as big as he is wide: brow, two eyes, a mouth. Its brow is what he treads on. Shut; `near`: he is on its floor, and one eye looks; trodden on, both open with
+ * the breath, 0..1, and its mouth with them
+ */
+export function drawFloorFace(g: G, x0: number, x1: number, y: number, eyes: number, on: boolean, near: boolean, him: number): void {
+  const m = (x0 + x1) / 2, w = x1 - x0, d = on ? 3 : 0, h = 46;
+  g.save(); g.translate(0, d);
+  g.fillStyle = INK; g.beginPath(); g.moveTo(x0 - 2, y - 5); g.lineTo(x1 + 2, y - 5); g.lineTo(x1 + 2, y + 24); g.quadraticCurveTo(x1 - 4, y + h, m, y + h); g.quadraticCurveTo(x0 + 4, y + h, x0 - 2, y + 24); g.closePath(); g.fill();
+  g.fillStyle = eyes > 0.02 ? LIGHT : '#d3d0cc'; g.beginPath(); g.moveTo(x0, y - 3); g.lineTo(x1, y - 3); g.lineTo(x1, y + 23); g.quadraticCurveTo(x1 - 6, y + h - 2, m, y + h - 2); g.quadraticCurveTo(x0 + 6, y + h - 2, x0, y + 23); g.closePath(); g.fill();
+  // (the brow, its own shadow under it)
+  g.fillStyle = eyes > 0.02 ? '#fff' : '#efece8'; g.fillRect(x0, y - 3, w, 7); g.fillStyle = 'rgba(38, 38, 43, 0.35)'; g.fillRect(x0, y + 4, w, 3);
+  [-1, 1].forEach((s, k) => {
+    const ex = m + s * w * 0.24, ey = y + 17, o = Math.max(eyes, near && k === 1 ? 0.45 : 0);
+    if (o < 0.06) { g.strokeStyle = INK; g.lineWidth = 3; g.lineCap = 'round'; g.beginPath(); g.moveTo(ex - 8, ey - 1); g.quadraticCurveTo(ex, ey + 5, ex + 8, ey - 1); g.stroke(); g.lineCap = 'butt'; return; }
+    g.fillStyle = INK; g.beginPath(); g.ellipse(ex, ey, 10, 2 + 7.5 * o, 0, 0, 7); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.ellipse(ex, ey, 7.6, 0.6 + 6 * o, 0, 0, 7); g.fill();
+    g.fillStyle = INK; g.beginPath(); g.arc(ex + Math.max(-3.5, Math.min(3.5, (him - ex) / 14)), ey - 1.5, Math.min(3.6, 7 * o), 0, 7); g.fill();
+  });
+  g.fillStyle = INK; if (eyes > 0.3) { g.beginPath(); g.ellipse(m, y + 34, 5 + 3 * eyes, 2 + 4 * eyes, 0, 0, 7); g.fill(); } else g.fillRect(m - 9, y + 33, 18, 3);
+  g.restore();
 }
 /** a cracked tile: whole, shivering, or gone down */
 export function drawCrack(g: G, x0: number, x1: number, y: number, t: number, gone: number): void {
@@ -60,6 +104,15 @@ export function drawCrack(g: G, x0: number, x1: number, y: number, t: number, go
   g.fillStyle = EDGE; g.fillRect(x0, y, x1 - x0, 24); g.fillStyle = STONE; g.fillRect(x0 + 2, y + 2, x1 - x0 - 4, 9); g.fillStyle = SIDE; g.fillRect(x0 + 2, y + 11, x1 - x0 - 4, 11);
   g.strokeStyle = INK; g.lineWidth = 2.5; g.beginPath(); g.moveTo(m - 24, y + 1); g.lineTo(m - 14, y + 11); g.lineTo(m - 19, y + 23); g.moveTo(m + 8, y + 1); g.lineTo(m + 2, y + 9); g.lineTo(m + 13, y + 15); g.lineTo(m + 9, y + 23); g.moveTo(m + 2, y + 9); g.lineTo(m - 14, y + 11); g.stroke();
   g.restore();
+}
+/** the wind on a ledge: long strokes that go by, thin at both ends */
+export function drawWind(g: G, w: { x0: number; x1: number; floor: number; high: number; dir: 1 | -1 }, t: number): void {
+  g.strokeStyle = '#fff4e0'; g.lineWidth = 3; g.lineCap = 'round';
+  for (let k = 0; k < 6; k++) {
+    const u = (t * 0.9 + k * 0.37) % 1, y = w.floor - 14 - ((k * 41) % (w.high - 20)), from = w.dir < 0 ? w.x1 + 60 : w.x0 - 60, x = from + w.dir * u * (w.x1 - w.x0 + 140);
+    g.globalAlpha = 0.9 * Math.sin(u * Math.PI); g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + w.dir * 22, y - 5, x + w.dir * 46, y + 1); g.stroke();
+  }
+  g.globalAlpha = 1; g.lineCap = 'butt';
 }
 /** what his spear does to the wall: the stone's place in it bulges as he is at it */
 export const pushing = (s: WaysRun, i: number): boolean => s.push === i && !s.stones[i].pushed;

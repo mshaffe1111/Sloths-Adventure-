@@ -8,7 +8,8 @@
  * A knock, or a tread, before he is there is KEPT: he answers as soon as he has arrived. That is all a grown-up can gain here.
  *
  * NOBODY IS EVER STRANDED. He waits for ever, sitting. A stone stays out for a while, never goes while Pokey is on it, and comes again for another knock; and once he has gone
- * up from a storey, its stone comes out and stays: whoever falls back below him finds the way open. A cracked tile is whole again a little after it went.
+ * up from a storey, its stone comes out and stays: whoever falls back below him finds the way open. A cracked tile is whole again a little after it went. The
+ * window they change sides through shuts only with each of them on his new side.
  *
  * The rule alone, plain and pure: pieces/waysPiece.ts runs it on a stage and draws it. It names no stage and no x.
  */
@@ -18,7 +19,7 @@ import type { Platform } from './types.ts';
 
 export const WAYS = {
   /** his floor going up (px/s) */
-  lift: 160,
+  lift: 190,
   /** a stone: how thick (px), how long it takes to come or go, how long it stays out (s) */
   thick: 30, slide: 0.4, out: 4,
   /** his spear against the stone: he stands this near the wall for it (px), and is at it so long before it moves (s) */
@@ -40,7 +41,10 @@ export interface StoneRow { id: string; x0: number; x1: number; y: number; from:
 /** a face on a floor: trodden on, it sends him up from stand `by` to the next. `hold`: only if Pokey stays on it for all of the breath */
 export interface TreadRow { id: string; x0: number; x1: number; floor: number; by: string; hold?: true }
 /** they change sides: once Pokey is through the window (past `past`, on the side `side` of it, at this floor) he walks from one stand to the other */
-export interface ChangeRow { from: string; to: string; past: number; side: 1 | -1; floor: number }
+export interface ChangeRow { from: string; to: string; past: number; side: 1 | -1; floor: number;
+  /** the window they went through, from its top `y` down to the floor: it shuts once each is on his new side, never on Pokey, and stays shut */ shut?: { x0: number; x1: number; y: number } }
+/** wind over a floor: whoever stands in it is carried off so fast (px/s), no further than the box's own end. In the air it does nothing, and to the sentry it does nothing */
+export interface WindRow { x0: number; x1: number; floor: number; high: number; dir: 1 | -1; speed: number }
 export interface CrackRow { x0: number; x1: number; y: number }
 export interface WaysRow {
   id: string;
@@ -49,11 +53,14 @@ export interface WaysRow {
   stands: readonly StandRow[]; lifts: readonly LiftRow[]; stones: readonly StoneRow[]; treads: readonly TreadRow[]; changes: readonly ChangeRow[]; cracks: readonly CrackRow[];
   /** where he waits at the foot, and the stand that ends it: Pokey beside him there (this near, px), and a breath later his moss goes up */
   starts: string; ends: { stand: string; near: number };
+  winds?: readonly WindRow[];
+  /** the dark inside: a picture, and never over him */
+  dark?: { x0: number; x1: number; y0: number; y1: number };
 }
 /** with the stage's own floors for its lifts, stones and tiles (ids) */
-export interface WaysLaid extends WaysRow { liftIds: number[]; stoneIds: number[]; crackIds: number[] }
+export interface WaysLaid extends WaysRow { liftIds: number[]; stoneIds: number[]; crackIds: number[]; shutIds: number[] }
 
-export type WaysEvent = 'knock' | 'kept' | 'pushes' | 'out' | 'in' | 'for good' | 'tread' | 'left it' | 'lifts' | 'waits' | 'there' | 'changes' | 'cracks' | 'gone' | 'whole' | 'sits' | 'both up';
+export type WaysEvent = 'knock' | 'kept' | 'pushes' | 'out' | 'in' | 'for good' | 'tread' | 'left it' | 'lifts' | 'waits' | 'there' | 'changes' | 'shut' | 'cracks' | 'gone' | 'whole' | 'sits' | 'both up';
 type Doing = 'waits' | 'pushes' | 'back' | 'rides' | 'changes';
 export interface WaysRun {
   t: number;
@@ -68,6 +75,8 @@ export interface WaysRun {
   /** Pokey has gone far enough from each spot to knock again */
   away: boolean[];
   liftY: number[]; cracks: Array<{ t: number; gone: number }>;
+  /** each window: how far shut (0..1) */
+  shut: number[];
   end: number; ended: boolean;
 }
 const stand = (r: WaysRow, id: string): StandRow => r.stands.find((q) => q.id === id)!;
@@ -76,10 +85,11 @@ const rank = (r: WaysRow, id: string): number => r.stands.findIndex((q) => q.id 
 export function newWays(r: WaysRow): WaysRun {
   const s = stand(r, r.starts);
   return { t: 0, at: s.id, doing: 'waits', since: 0, x: s.x, y: s.floor, face: s.wall < s.x ? -1 : 1, idle: 0, gone: 0, going: false, stones: r.stones.map(() => ({ out: 0, stay: 0, heard: NaN, kept: false, pushed: false, good: false })), push: -1,
-    treads: r.treads.map(() => ({ heard: NaN, eyes: 0, done: false, on: false })), away: r.stones.map(() => true), liftY: r.lifts.map((l) => stand(r, l.through[0]).floor), cracks: r.cracks.map(() => ({ t: NaN, gone: 0 })), end: NaN, ended: false };
+    treads: r.treads.map(() => ({ heard: NaN, eyes: 0, done: false, on: false })), away: r.stones.map(() => true), liftY: r.lifts.map((l) => stand(r, l.through[0]).floor), cracks: r.cracks.map(() => ({ t: NaN, gone: 0 })), shut: r.changes.map(() => 0), end: NaN, ended: false };
 }
 /** a stone holds him from the time it is half out */
 export const stoneHolds = (s: WaysRun, i: number): boolean => s.stones[i].out >= 0.5;
+export const shutHolds = (s: WaysRun, i: number): boolean => s.shut[i] > 0;
 export const crackHolds = (s: WaysRun, i: number): boolean => !s.cracks[i].gone;
 
 export interface Him { x: number; y: number; grounded: boolean; facing: number;
@@ -89,6 +99,12 @@ export interface Him { x: number; y: number; grounded: boolean; facing: number;
 /** the spot he could knock at from here, or -1 */
 export function spotNear(r: WaysRow, him: Pick<Him, 'x' | 'y' | 'facing'>): number {
   return r.stones.findIndex((q) => Math.abs(q.spot.x - him.x) <= WAYS.spot && Math.abs(q.spot.floor - him.y) < 24 && him.facing === q.spot.looks);
+}
+
+/** how fast the wind carries somebody who stands here (px/s, its sign the way) */
+export function windOn(r: WaysRow, x: number, y: number, grounded: boolean): number {
+  const w = grounded ? r.winds?.find((q) => x > q.x0 && x < q.x1 && Math.abs(y - q.floor) < 12) : undefined;
+  return !w || (w.dir < 0 ? x <= w.x0 + 30 : x >= w.x1 - 30) ? 0 : w.dir * w.speed;
 }
 
 /** one step of all of it */
@@ -132,6 +148,10 @@ export function stepWays(r: WaysRow, s: WaysRun, dt: number, him: Him, easy: boo
   s.going = false;
   if (s.doing === 'waits') {
     s.idle += dt;
+    // (he is asked for something: at once he is on his feet, and looks at the wall he was knocked at through; his feet go a breath later)
+    const asked = s.stones.findIndex((q, i) => r.stones[i].by === s.at && !Number.isNaN(q.heard)), called = r.treads.some((q, i) => q.by === s.at && !s.treads[i].done && !Number.isNaN(s.treads[i].heard));
+    if (asked >= 0) s.face = Math.sign(here.wall - s.x) as 1 | -1;
+    if (asked >= 0 || called) s.idle = 0;
     const change = r.changes.find((c) => c.from === s.at && him.grounded && (him.x - c.past) * c.side > 0 && Math.abs(him.y - c.floor) < 40);
     const call = s.stones.findIndex((q, i) => r.stones[i].by === s.at && !Number.isNaN(q.heard) && q.heard >= (q.kept ? 0 : breath - walkTo - WAYS.push));
     const up = r.treads.findIndex((q, i) => q.by === s.at && !s.treads[i].done && !Number.isNaN(s.treads[i].heard) && s.treads[i].heard >= breath);
@@ -155,6 +175,11 @@ export function stepWays(r: WaysRow, s: WaysRun, dt: number, him: Him, easy: boo
     if (to(next.x)) { s.at = next.id; s.face = Math.sign(next.wall - next.x) as 1 | -1; go('waits'); say('there', next.id); }
   }
   if (s.idle > WAYS.sits && s.idle - dt <= WAYS.sits) say('sits', s.at);
+  // ── the windows
+  r.changes.forEach((c, i) => {
+    if (!c.shut || s.shut[i] >= 1) return;
+    if (s.shut[i] > 0 || (rank(r, s.at) >= rank(r, c.to) && (c.side > 0 ? him.x > c.shut.x1 + 30 : him.x < c.shut.x0 - 30) && him.y < c.floor + 20)) { if (!s.shut[i]) say('shut', c.to); s.shut[i] = Math.min(1, s.shut[i] + dt / WAYS.slide); }
+  });
   // ── the tiles
   s.cracks.forEach((q, i) => {
     if (q.gone) { q.gone += dt; if (q.gone > WAYS.whole) { const c = r.cracks[i]; if (!(him.x > c.x0 - 30 && him.x < c.x1 + 30 && him.y > c.y + 2 && him.y - 90 < c.y + 24)) { q.gone = 0; q.t = NaN; say('whole', String(i)); } } return; }
@@ -178,6 +203,7 @@ export function layWays(r: WaysRow, put: (p: Omit<Platform, 'id'>) => { id: numb
     liftIds: r.lifts.map((l) => solid(l.x0, stand(r, l.through[0]).floor, l.x1 - l.x0, 24)),
     stoneIds: r.stones.map((q) => solid(q.x0, q.y, q.x1 - q.x0, WAYS.thick, true)),
     crackIds: r.cracks.map((c) => solid(c.x0, c.y, c.x1 - c.x0, 24)),
+    shutIds: r.changes.map((c) => (c.shut ? solid(c.shut.x0, c.shut.y, c.shut.x1 - c.shut.x0, c.floor - c.shut.y, true) : -1)),
   };
 }
 export const waysMoments = (rows: readonly WaysRow[]): string[] => rows.flatMap((r) => [...r.stands.map((p) => `ways:${r.id}:there:${p.id}`), ...r.stones.map((k) => `ways:${r.id}:out:${k.id}`), ...r.treads.map((k) => `ways:${r.id}:tread:${k.id}`), `ways:${r.id}:both-up`]);

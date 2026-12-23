@@ -6,11 +6,12 @@
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import type { Platform } from '../types.ts';
 import { sound } from '../audio.ts';
+import { WORLD_VIEW_H } from '../cameraFollow.ts';
 import { breathNow } from '../faceStone.ts';
 import type { Man } from '../sentryMan.ts';
 import { drawSentryMan, warmSentries } from '../sentryArt.ts';
-import { crackHolds, newWays, spotNear, stepWays, stoneHolds, type Him, type WaysEvent, type WaysLaid, type WaysRun } from '../twoWays.ts';
-import { drawCrack, drawFloorFace, drawLift, drawSpot, drawStone, drawTower, pushing } from '../waysArt.ts';
+import { crackHolds, newWays, shutHolds, spotNear, stepWays, stoneHolds, windOn, type Him, type WaysEvent, type WaysLaid, type WaysRun } from '../twoWays.ts';
+import { drawCrack, drawDark, drawFloorFace, drawHalo, drawShutter, drawLift, drawSpot, drawStone, drawTower, drawWind, pushing } from '../waysArt.ts';
 
 /** the picture opens this wide for the tower, times the usual upright one */
 const WIDE = 1.7;
@@ -19,22 +20,24 @@ const PAW = 46;
 
 export class WaysPiece implements StagePiece {
   readonly kind = 'ways';
-  readonly layers: readonly PieceLayer[] = ['back', 'world'];
+  readonly layers: readonly PieceLayer[] = ['world', 'front'];
   runs: WaysRun[];
   readonly log: Array<{ t: number; what: WaysEvent; id: string }> = [];
   private men: Man[];
-  private floors: Array<{ lifts: Platform[]; stones: Platform[]; cracks: Platform[] }> = [];
+  private floors: Array<{ lifts: Platform[]; stones: Platform[]; cracks: Platform[]; shuts: Array<Platform | undefined> }> = [];
   private hit = false;
   private readonly rung: number[][];
   private readonly box = { x0: 0, y0: 0, x1: 0, y1: 0, wide: WIDE };
   private step_ = 0;
-  constructor(readonly rows: readonly WaysLaid[]) { this.runs = rows.map(newWays); this.men = rows.map((r, i) => this.man(r, i)); this.rung = rows.map((r) => r.stones.map(() => NaN)); warmSentries(); }
+  constructor(readonly rows: readonly WaysLaid[], private readonly out: { x: number; y: number }) { this.runs = rows.map(newWays); this.men = rows.map((r, i) => this.man(r, i)); this.rung = rows.map((r) => r.stones.map(() => NaN)); warmSentries(); }
   settle() { warmSentries(); }
   private man(_r: WaysLaid, i: number): Man { const s = this.runs[i]; return { row: { x: s.x, floor: s.y, flower: true }, x: s.x, y: s.y, face: s.face, phase: 'awake', t: 0, eyes: 1, moss: 0, down: 0, looksDown: false, goes: false, gone: 0, dust: 0, gift: null, given: false }; }
+  /** the thick wall, from its outer face to its inner one: what they push at from each side */
+  private wall(r: WaysLaid): readonly [number, number] { const w = r.stands.map((q) => q.wall); return [Math.min(...w), Math.max(...w)]; }
   private find(host: PieceHost) {
     if (this.floors.length && this.floors.every((f) => [...f.lifts, ...f.stones, ...f.cracks].every((p) => host.platforms.includes(p)))) return;
     const get = (id: number) => host.platforms.find((p) => p.id === id)!;
-    this.floors = this.rows.map((r) => ({ lifts: r.liftIds.map(get), stones: r.stoneIds.map(get), cracks: r.crackIds.map(get) }));
+    this.floors = this.rows.map((r) => ({ lifts: r.liftIds.map(get), stones: r.stoneIds.map(get), cracks: r.crackIds.map(get), shuts: r.shutIds.map((id) => (id < 0 ? undefined : get(id))) }));
   }
   /** its floors as the rule has them; whoever stands on one that goes up goes with it */
   private sync(i: number, host: PieceHost) {
@@ -42,6 +45,7 @@ export class WaysPiece implements StagePiece {
     f.lifts.forEach((q, k) => { const d = s.liftY[k] - q.y; if (d) { if (host.standingOnId === q.id) p.y += d; q.y = s.liftY[k]; } });
     f.stones.forEach((q, k) => { q.broken = !stoneHolds(s, k); });
     f.cracks.forEach((q, k) => { q.broken = !crackHolds(s, k); });
+    f.shuts.forEach((q, k) => { if (q) q.broken = !shutHolds(s, k); });
   }
 
   step(dt: number, host: PieceHost) {
@@ -54,14 +58,19 @@ export class WaysPiece implements StagePiece {
       const thumb = host.steer ?? 0, him: Him = { x: p.x, y: p.y, grounded: p.grounded, facing: p.facing, taps: tap, pushes: thumb !== 0 && thumb === p.facing && Math.abs(p.vx) < 30, stone: f.stones.findIndex((q) => q.id === on), crack: f.cracks.findIndex((q) => q.id === on) };
       stepWays(r, s, dt, him, host.easy, (what, id) => this.said(i, what, id, host));
       this.sync(i, host);
+      p.x += windOn(r, p.x, p.y, p.grounded) * dt;
       this.rung[i].forEach((t, k) => { this.rung[i][k] = t + dt; });
       const m = this.men[i];
       m.x = s.x; m.y = s.y; m.face = s.face; m.goes = s.going; m.gone = s.gone; m.t += dt;
       m.moss = s.ended ? Math.min(1, m.moss + dt * 2.2) : 0;
       if (s.going) { this.step_ -= dt; if (this.step_ <= 0) { this.step_ = 0.42; sound.playLand(0.1); } } else this.step_ = 0.1;
       const b = this.box;
-      b.x0 = r.x0 - 6; b.x1 = r.x1 + 6; b.y0 = Math.min(p.y - 330, s.y - 150); b.y1 = Math.max(p.y, Math.min(s.y, p.y + 200)) + 30;
+      // (held sideways the picture is wider than the tower: then the tower stands in the middle of it, and only up and down moves)
+      const half = Math.max((r.x1 - r.x0) / 2 + 6, host.view.w > host.view.h ? (WORLD_VIEW_H * host.view.w) / host.view.h / 2 - 4 : 0), mid = (r.x0 + r.x1) / 2;
+      b.x0 = mid - half; b.x1 = mid + half; b.y0 = Math.min(p.y - 330, s.y - 150); b.y1 = Math.max(p.y, Math.min(s.y, p.y + 200)) + 30;
       if (b.y1 - b.y0 > 520) b.y0 = p.y - 330;
+      // (sideways never higher than the plain view: it would open wider, and the tower would leave the middle)
+      if (host.view.w > host.view.h) { b.y0 = Math.min(p.y, s.y) - 130; b.y1 = Math.max(p.y, s.y) + 30; if (b.y1 - b.y0 > 400) { b.y0 = p.y - 130; b.y1 = p.y + 30; } }
       host.frame(b);
     });
   }
@@ -72,6 +81,7 @@ export class WaysPiece implements StagePiece {
     else if (what === 'tread') { sound.playStoneHears(); host.moment?.(`ways:${r.id}:tread:${id}`); }
     else if (what === 'pushes' || what === 'lifts') sound.playPuzzle('lift');
     else if (what === 'out') { sound.playRock(); host.moment?.(`ways:${r.id}:out:${id}`); }
+    else if (what === 'shut') sound.playRock();
     else if (what === 'gone') sound.playCrumble();
     else if (what === 'there') { sound.playLand(0.35); host.moment?.(`ways:${r.id}:there:${id}`); }
     else if (what === 'both up') { sound.playPuzzle('lift'); host.moment?.(`ways:${r.id}:both-up`); }
@@ -79,21 +89,31 @@ export class WaysPiece implements StagePiece {
   respawn(host: PieceHost) { this.find(host); this.runs = this.rows.map(newWays); this.men = this.rows.map((r, i) => this.man(r, i)); this.rows.forEach((_r, i) => this.sync(i, host)); }
 
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
-    const v = host.view, y0 = v.y - 60, y1 = v.y + v.h / v.zoom + 60, p = host.player, breath = breathNow(host.easy);
+    const v = host.view, y0 = v.y - 60, y1 = v.y + v.h + 60, p = host.player, breath = breathNow(host.easy);
     this.rows.forEach((r, i) => {
       const s = this.runs[i], f = this.floors[i];
-      if (r.x1 + 60 < v.x || r.x0 - 60 > v.x + v.w / v.zoom || !f) return;
+      if (r.x1 + 60 < v.x || r.x0 - 60 > v.x + v.w || !f) return;
       const inner = r.lifts[0];
-      if (layer === 'back') { drawTower(ctx, r, [r.stands[0].wall, r.x1], y0, y1); return; }
+      if (layer === 'front') {
+        if (r.dark) drawDark(ctx, r, r.dark, s);
+        // (over the dark: what he is to find. A spot on a window's shutter is there with the shutter)
+        const near = p.grounded ? spotNear(r, p) : -1;
+        r.stones.forEach((q, k) => { if (!s.stones[k].good && !r.changes.some((c, j) => c.shut && s.shut[j] < 1 && q.spot.floor === c.floor)) drawSpot(ctx, q.spot.looks > 0 ? q.x1 : q.x0, q.spot.floor - PAW, q.spot.looks, this.rung[i][k] / breath, near === k); });
+        return;
+      }
+      drawTower(ctx, r, this.wall(r), host.platforms, this.out, { x0: v.x - 60, y0, x1: v.x + v.w + 60, y1 });
+      r.changes.forEach((c, k) => { if (c.shut && s.shut[k] > 0) drawShutter(ctx, c.shut, c.floor, s.shut[k]); });
       r.lifts.forEach((l, k) => drawLift(ctx, l.x0, l.x1, s.liftY[k], l === inner ? r.stands.find((q) => q.id === l.through.at(-1))!.floor - 150 : s.liftY[k]));
       r.cracks.forEach((c, k) => drawCrack(ctx, c.x0, c.x1, c.y, s.cracks[k].t, s.cracks[k].gone));
-      r.treads.forEach((q, k) => drawFloorFace(ctx, q.x0, q.x1, q.floor, s.treads[k].eyes, s.treads[k].on));
-      const near = p.grounded ? spotNear(r, p) : -1;
+      r.treads.forEach((q, k) => drawFloorFace(ctx, q.x0, q.x1, q.floor, s.treads[k].eyes, s.treads[k].on, !s.treads[k].done && p.grounded && Math.abs(p.y - q.floor) < 12 && Math.abs(p.x - (q.x0 + q.x1) / 2) < 260, p.x));
       r.stones.forEach((q, k) => {
+        // (nothing hangs in an open window)
+        if (r.changes.some((c, j) => c.shut && s.shut[j] < 1 && q.y > c.shut.y && q.y < c.floor)) return;
         const n = s.stones[k], going = n.pushed && !n.good && n.stay > 3.2;
         drawStone(ctx, q.x0, q.x1, q.y, q.from, n.out, pushing(s, k) ? Math.sin(s.t * 60) * 0.8 : going ? Math.sin(s.t * 50) * 1.2 : 0);
-        if (!n.good) drawSpot(ctx, q.spot.looks > 0 ? q.x1 : q.x0, q.spot.floor - PAW, q.spot.looks, this.rung[i][k] / breath, near === k);
       });
+      for (const w of r.winds ?? []) drawWind(ctx, w, s.t);
+      drawHalo(ctx, s.x, s.y, s.x > this.wall(r)[1]);
       const m = this.men[i], sits = s.doing === 'waits' && s.idle > 1.6 && !s.ended;
       if (!sits) { drawSentryMan(ctx, m, host.t); return; }
       // (he sits: his feet out of the picture, the floor's own line over them)
@@ -101,4 +121,4 @@ export class WaysPiece implements StagePiece {
     });
   }
 }
-export const WAYS_PIECE: PieceKind = { id: 'ways', start(stage) { return stage.ways?.length ? new WaysPiece(stage.ways) : null; } };
+export const WAYS_PIECE: PieceKind = { id: 'ways', start(stage) { return stage.ways?.length ? new WaysPiece(stage.ways, { x: stage.exitTotemX, y: stage.exitTotemY }) : null; } };
