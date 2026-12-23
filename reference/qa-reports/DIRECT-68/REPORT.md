@@ -15,7 +15,8 @@ STATE, 12:02 PM: from the foot to the last hold of the crux is laid and played, 
   two also fell three times past the second liana.
 - **Can a person do it?** Every moment of a swing, flown in the engine: first liana 38 of 86 moments good from its foot; second liana about 27 of 86 once he has climbed it a little, 7 from its foot.
 - **Skipped?** 320 flights from every floor between the heights 2700 and 3560, a second jump at eight moments, the leaf held: neither crux liana, nor any storey there. The test had found one real short cut (from
-  beat 5's road up onto the stump root); that root was raised and it is gone. Beats 1 to 4 have not had this test.
+  beat 5's road up onto the stump root); that root was raised and it is gone. Beat 6 has changed since (one long root for a root and two lianas) and is
+  flown again next; beats 1 to 4 have not had this test yet.
 - **Not hard enough:** aim child 5, grown-up 2. **Not long enough:** the quickest run is 72 s, and the last two beats add about 12 (arithmetic).
 
 ## Rough in the new stills (`stills/sheet-beats-6-to-9.jpg`)
