@@ -29,6 +29,8 @@ const HIDES = 74, STEPS = 60;
 export interface BasketInput { left: boolean; right: boolean; up: boolean; down: boolean; jumpPressed: boolean; jumpHeld: boolean; punchPressed: boolean; kickPressed: boolean; megaPunchPressed: boolean }
 /** come back, he has moved once he is this far from there (px), or has jumped */
 const MOVED = 10;
+/** an otter in the way of a rolling basket: he jumps when it is this near, and is down this far behind it, this high (px) */
+const JUMP = { sees: 120, past: 95, high: 150 } as const;
 /** an otter's face over his feet (px) */
 const FACE = 70;
 export interface BasketNow { row: number; home: { x: number; y: number }; x: number; y: number; /** just got out of: not to be stepped into till he is clear of it */ left: boolean; gone: boolean; /** fish on its lid, and how long the last has been falling onto it */ fish: number; fishT: number }
@@ -90,6 +92,8 @@ export class BasketPiece implements StagePiece {
   private broke: { x: number; y: number; t: number } | null = null;
   private popped: { x: number; y: number; n: number; t: number } | null = null;
   private moved = 0;
+  /** he pushes on at the raft's edge: the basket rocks where it stands, and whoever looks sees it */
+  private strains = false;
   /** she has her wings over her eyes from here on (LunchRow.blind) */
   blind = false;
   /** a catch not yet paid for: Normal, a heart; Easy, the put-back alone (the lead, 12-23) */
@@ -136,6 +140,14 @@ export class BasketPiece implements StagePiece {
     this.hush(inp);
     inp.jumpHeld = false;
     const dir = inp.left ? -1 : inp.right ? 1 : 0;
+    this.strains = false;
+    // (on the raft, the basket stands whole on it: no nearer an edge than its own half, but for the bank it lies against)
+    if (p.grounded) for (const r of this.rows) {
+      const f = r.raft?.plat;
+      if (!f || Math.abs(p.y - f.y) > 6 || p.x < f.x || p.x > f.x + DRIFT.w) continue;
+      if (dir === 1 && f.x < r.row.drift!.x1 - DRIFT.w && p.x >= f.x + DRIFT.w - BASKET.half) { p.vx = 0; this.strains = true; return HELD; }
+      if (dir === -1 && f.x > r.row.drift!.x0 && p.x <= f.x + BASKET.half) { p.vx = 0; this.strains = true; return HELD; }
+    }
     // (the lip: he cannot see his feet, so the basket will not go over a drop he cannot bump down)
     if (p.grounded) for (const d of [-1, 1] as const) if ((dir === d || p.vx * d > 0) && !floorUnder(host.platforms, p.x + d * 7, p.y, BASKET.bump)) { p.vx = 0; return dir === d || !dir ? HELD : BASKET.speed; }
     const most = PHYS.maxRun * BASKET.speed;
@@ -189,7 +201,7 @@ export class BasketPiece implements StagePiece {
       else if (p.grounded) { this.worn.x = p.x; this.worn.y = p.y; }
     } else this.stepIn(host);
     for (const r of this.rows) if (r.raft) this.stepRaft(r, dt, host);
-    this.moved = !p.grounded || Math.abs(p.vx) > STILL ? this.moved + dt : 0;
+    this.moved = !p.grounded || Math.abs(p.vx) > STILL || (this.strains && !!this.worn) ? this.moved + dt : 0;
     if (this.still !== null && (Math.abs(p.x - this.still) > MOVED || p.vy < -60)) this.still = null;
     if (this.still === null) for (const r of this.rows) if (!r.row.sweep) this.stepRow(r, dt, host);
     for (const r of this.rows) if (r.row.sweep) { this.stepSweep(r, dt, host); if (this.caught) return; }
@@ -426,8 +438,8 @@ export class BasketPiece implements StagePiece {
     if (c.say && Number.isNaN(c.read) && this.told.has(c.say)) c.read = c.t;
     if (c.t < (c.say ? Math.max(LOOK.tip, Math.min(SAID.most, Number.isNaN(c.read!) ? SAID.most : c.read! + SAID.more)) : LOOK.tip)) return;
     if (c.say) { host.passTip?.(c.say); c.say = undefined; }
-    // (caught on the raft: it is back at the near bank, and he in the basket on it, to go again)
-    if (c.row.raft) { this.raftHome(c.row); const b = c.row.raft.basket; this.back = { ...b.home, basket: b, row: c.row }; }
+    // (caught on the raft: he is back in the basket on it at the near bank, and `respawn` brings it there, to go again)
+    if (c.row.raft) { const b = c.row.raft.basket; this.back = { ...b.home, basket: b, row: c.row }; }
     const at = this.back?.row === c.row ? this.back : (this.back = null);
     this.putBack = !!at;
     this.showAt = o;
@@ -586,6 +598,11 @@ export class BasketPiece implements StagePiece {
       if (r.gift && r.gift.t >= 0 && i === w.gift) { this.drawGift(ctx, r, t); return; }
       const y = feetOf(o, w.floor), mine = live && i === r.who, away: 1 | -1 = mine ? (r.side === 1 ? -1 : 1) : this.px < o.x ? 1 : -1;
       const asleep = !!o.sleepy && !r.slept;
+      // (the basket comes rolling at him: up he goes, clean over it, and down behind it)
+      if (r.roll?.at === 'goes' && o.x > w.roll!.from && o.x < w.roll!.to) {
+        const d = o.x - w.roll!.from - r.roll.s, u = (JUMP.sees - d) / (JUMP.sees + JUMP.past);
+        if (u > 0 && u < 1) { putLantern(ctx, false, o.x + away * -32, y, away === 1 ? -1 : 1); putOtter(ctx, 'caught', o.x, y - JUMP.high * 4 * u * (1 - u), 1); if (u < 0.5) put(ctx, 'start', 0, o.x, y - JUMP.high * 4 * u * (1 - u) - 100, 1, 1, 1 - 2 * u); return; }
+      }
       // (each watcher has his own lantern, and it is lit for one thing only: he is the one who looks now)
       const out: 1 | -1 = this.px < o.x ? -1 : 1, lx = o.x + out * (o.post ? 17 : 32), lit = mine && hot;
       if (lit) put(ctx, 'glow', 0, lx + out * LAMP.out, y - LAMP.up + 90, 1, 1, r.phase === 'ears' ? Math.min(1, r.s * 6) : 1);
@@ -691,7 +708,7 @@ export class BasketPiece implements StagePiece {
 
   /** the two of them in it */
   private drawWorn(ctx: CanvasRenderingContext2D, host: PieceHost) {
-    const p = host.player, b = this.worn!, going = Math.abs(p.vx) > STILL, { k, look } = this.puff(), t = host.t;
+    const p = host.player, b = this.worn!, going = Math.abs(p.vx) > STILL || this.strains, { k, look } = this.puff(), t = host.t;
     const step = going ? Math.sin(t * 15) : 0, lift = Math.abs(step) * 4, drop = Math.min(1, this.wornT / 0.18), squash = p.grounded ? 1 + 0.12 * Math.max(0, 1 - this.wornT / 0.25) : 0.96;
     const roll = this.rolling()?.roll;
     if (roll) { this.drawRoll(ctx, p.x, p.y, roll, t); return; }

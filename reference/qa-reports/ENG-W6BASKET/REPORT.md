@@ -1,11 +1,11 @@
 # ENG-W6BASKET: the basket and the otters (pieces 9, 10); the floor that breaks; the hung board
 
-Branch `t-eng-w6basket`, base 9f774e55aa83a824fd5dfbc79bdf18728ec86ecf, merged with the lead's c820d7ff4c73c1318aaf536b41879977bdeebec2 and, at 8ac8a266c, with `t-eng-w6a`. **Code head: 8240c1e838383ba210503cbecfa83c9e696f2ccc.** CHECKED by me unless it says REPORTED. For the level builder:
-`LEVEL-BUILDER.md`. For the painter: `PAINTER.md`. To play: `#fixture=lunch` (6-77), `#fixture=queue` (6-78), `#fixture=planks` (6-84), `#fixture=crux` (6-85).
+Branch `t-eng-w6basket`, base 9f774e55aa83a824fd5dfbc79bdf18728ec86ecf, merged with the lead's c820d7ff4c73c1318aaf536b41879977bdeebec2 and, at 8ac8a266c, with `t-eng-w6a`. **Code head: 674f6f97608642684336713fc8bb27611b47e636, and after it one commit: the otters leap over the roll, the basket stands whole on the raft.** CHECKED by me unless it says REPORTED. For the level builder:
+`LEVEL-BUILDER.md`. For the painter: `PAINTER.md`. To play: `#fixture=lunch` (6-77), `#fixture=queue` (6-78), `#fixture=planks` (6-84), `#fixture=crux` (6-85), `#fixture=tricks` (6-86).
 
 ## Worst first
-- **Three commits, three hashes.** 121b0fe6247b5ecdeb317e6c271aebeed1a073da is what ENG-W6A took. 9c1a5c0f853ec38e755ee57739dd4c55cd566d87 adds 6-5's line eaten ahead of him; 8240c1e83 adds "no new ears past a stretch's end". Take World 6 by hash: the branch's head also carries another job's reports.
-- **I pushed one commit with a red test** (6b19cc197), because I chained the commit to the test. Cured in 9c1a5c0f8, and told at once.
+- **I pushed twice today with something red**: 6b19cc197 with a red test, and 740d8c611 with a type error in a test file, both because I chained the commit to the check instead of stopping on it. Each cured in the next commit.
+- **Several hashes.** 121b0fe6247b5ecdeb317e6c271aebeed1a073da is what ENG-W6A took. 9c1a5c0f853ec38e755ee57739dd4c55cd566d87 adds 6-5's line eaten ahead of him; 8240c1e83 adds "no new ears past a stretch's end"; e204c0c81 is the falls counter, given to ENG-W6A for the top of the fourth push; everything after it is 6-1's two otters and 6-5's six tricks. Take World 6 by hash: the branch's head also carries another job's reports.
 - **No thumb on glass has played it.** The bots and the shared hand say it is fair. Whether it is funny is Matt's to say.
 - **Off the ringing raft, a child on Normal misses about 24 in 100** when he stands in its very middle as the look ends. Over the whole queue that comes to a spear in one
   crossing of six. Easy: none.
@@ -32,13 +32,13 @@ Branch `t-eng-w6basket`, base 9f774e55aa83a824fd5dfbc79bdf18728ec86ecf, merged w
 ## The proof
 | Check | Result | Log |
 |---|---|---|
-| My tests | basketRow 24 of 24, plankWalk 10 of 10, basketTime all | |
-| Every test file, on 121b0fe62 | @LIST@ | |
-| The tests the last two commits touch, on 8240c1e83 | @TOUCHED@ | |
-| The lock: every build on every stage the same as before mine | 121b0fe62, 9c1a5c0f8: 3,264 of 3,264, 102 of 102 stages. 8240c1e83: @LOCK8@ | `lock-*.txt` |
-| Draw check, both shapes | 6-77, 6-78, 6-84, 6-85: @DRAW8@ | `draw-*.txt` |
-| Planted faults | the basket 31 of 31; planks 23 of 23; put-back 5 of 5; the caught line 3 of 3; the clocks 4 of 4; the crux 7 of 7; no ears past the end 1 of 1 | `planted*.txt` |
-| Bots, clean plays | 6-77, 6-78, 6-84 and the rest 216 of 216 on b4668aab2; 6-77, 6-78 54 of 54 and 6-85 54 of 54 on 9c1a5c0f8. Not run again on 8240c1e83 | |
+| My tests | basketRow 34 of 34, plankWalk 10, fallsCount 6, basketTime 3 | |
+| Every test file, on 121b0fe62 | 441 of 441 files | |
+| Every test file on the last code | NOT run: only the ones it touches (basketRow, basketTime, fallsCount, plankWalk), and 25 files for the falls counter | |
+| The lock: every build on every stage the same as before mine | 121b0fe62, 9c1a5c0f8: 3,264 of 3,264, 102 of 102 stages. e204c0c81 and 42a482204: the same again | `lock-*.txt` |
+| Draw check, both shapes | 6-77, 6-78, 6-84, 6-85 PASS on e204c0c81; with 6-86, on 42a482204: PASS; and again, with the lock and the bots, on 674f6f976 | `draw-*.txt` |
+| Planted faults | the basket 31 of 31; planks 23 of 23; put-back 5 of 5; the caught line 3 of 3; the clocks 4 of 4; the crux 7 of 7; no ears past the end 1 of 1; the falls counter 18 of 18; the six tricks and the two otters 37 of 37 | `planted*.txt` |
+| Bots, clean plays | 6-77, 6-78, 6-84 and the rest 216 of 216 on b4668aab2; 6-77, 6-78 54 of 54 and 6-85 54 of 54 on 9c1a5c0f8. On 42a482204 all five toys: 216 of 216 home, 211 clean; the five put back on 6-78's stumps are the same five as on e204c0c81 | |
 | Types, generality | clean | |
 | Three files red on b4668aab2 | realPlay, stageQuality, gen2/verdicts: red the same way on the base 9f774e55a, so not mine; the lead found realPlay green on the release base | |
 
@@ -63,11 +63,17 @@ A jump left out of the script made all 40 of 40 tries at the gap miss, so its ze
 - **The crux's floor ended 234 px short of the front**, and every bot came down where the spear does. The row now refuses it, in words.
 - As the floor broke he jumped 14 px up in the picture, out of the sag. Seen in my own stills; cured.
 
+- **The raft stopped a third of a pixel short of the bank, and the basket was held there (DIRECT-65 found it, not I).** My bots pass the bank in one shuffle and never stood at it. Now it stops to the hair, and a crack is no drop.
+- **The level check did not know the raft carries him (DIRECT-65 again).** My own test of the check left the new toy out. It is in.
+- The engine set him back onto each step's edge for one frame as he rolled off it. Seen by the test, not by eye.
+
 ## Learned
+- A new toy goes into every test that walks all my toys, the same minute it is made.
+- Two floors that meet in the data may not meet in the numbers. Try every lip with a crack in it.
 - For any piece with a "he must have X here", test a put-back at every place in it, not only the piece's own.
 - A limit in a test is written as a number, never read from the constant it checks. That mistake hid a fault twice today.
 - Plant the fault the bots found first. "With the skill off nobody passes" caught what my own cases did not.
 - Put the danger and the "you may go" on one clock, and there is nothing left to tune between them.
 
 ## Hours
-10:06 AM to @END@ ET. The session tool shows me no cost.
+10:06 AM to 2:55 PM ET, with World 9's five steps and two shares of the release's bots in between. The session tool shows me no cost.

@@ -228,13 +228,17 @@ test('THE RAFT THAT DRIFTS: it goes once he is in its basket and still, never be
       const T = tricksRow(s).c, fresh = () => { const r = new RealPlay(TRICKS_TOY, 1), k = piece(r), n = k.rows[2]; r.safe = false; put(r, T.x0 + 70, T.floor - 60); till(r, () => !!k.worn && r.p.grounded); return { r, k, n, f: n.raft!.plat }; }, hp0 = new RealPlay(TRICKS_TOY, 1).p.hp;
       // (standing on it out of the basket: it lies there)
       { const r = new RealPlay(TRICKS_TOY, 1), f = piece(r).rows[2].raft!.plat; r.safe = false; put(r, T.x0 + 12, T.floor - 4); run(r, 3); assert.ok(!piece(r).worn && f.x === T.x0, 'no basket on: it waits'); }
+      // (in it, shuffling about: it lies there still, till he is)
+      { const { r, k, f } = fresh(); for (let i = 0; i < 45; i++) r.frame(i % 12 < 6 ? { right: true } : { left: true }); assert.ok(k.worn && f.x === T.x0, `${s}: it went under him while he moved`); run(r, 1.5); assert.ok(f.x > T.x0 + 40, 'and now it goes'); }
       // (still: over, in time, whole; every look turned to him, by somebody his basket does not hide)
       { const { r, k, n, f } = fresh(); let t = 0, looks = 0, was = 'free';
-        while (f.x < T.x1 - 141 && t < 9) { r.frame(); t += 1 / 30; if (n.phase === 'look' && was !== 'look') { looks++; const o = T.otters[n.who]; assert.ok((r.p.x - o) * n.side > 0 || Math.abs(r.p.x - o) < 40, `${s}: he looks away from him: otter ${o}, him ${Math.round(r.p.x)}, side ${n.side}`); } was = n.phase; assert.ok(Math.abs(r.p.x - f.x - 70) < 3, 'he stands where he stood'); }
+        while (f.x < T.x1 - 141 && t < 9) { r.frame(); t += 1 / 30; if (n.phase === 'look' && was !== 'look') looks++; if (n.phase === 'look') { const o = T.otters[n.who]; assert.ok((r.p.x - o) * n.side > 0 || Math.abs(r.p.x - o) < 12, `${s}: he looks away from him: otter ${o}, him ${Math.round(r.p.x)}, side ${n.side}`); } was = n.phase; assert.ok(Math.abs(r.p.x - f.x - 70) < 3, 'he stands where he stood'); }
         assert.ok(t > 4 && t < 6.7 && looks >= 1 && r.p.hp === hp0 && !!k.worn, `${s}: ${t.toFixed(1)} s, ${looks} looks`);
         till(r, () => r.p.x > T.x1 + 40, { right: true }); assert.ok(r.p.grounded && k.worn, 'off it and onto the bank, in the basket'); run(r, 2); assert.equal(f.x, T.x1 - 140, 'it stays there, against the bank to the hair'); }
       // (a crack of a pixel at the bank: off it from any fraction of a pixel, his thumb held, and nothing holds him)
       for (let i = 0; i < 40; i++) { const { r, k, f } = fresh(), bank = r.platforms.find((p) => p.type === 'solid' && Math.abs(p.x - T.x1) < 1 && p.y === T.floor)!; bank.x += 1.4; f.x = T.x1 - 140; r.p.x = f.x + 60 + i / 9; k.worn!.x = r.p.x; let t = 0; while (r.p.x < T.x1 + 40 && t < 2.2) { k.rows[2].clock = 0; r.frame({ right: true }); t += 1 / 30; } assert.ok(r.p.x >= T.x1 + 40 && k.worn, `${s} ${i}: held at ${r.p.x.toFixed(2)}`); }
+      // (he pushes on while it goes: the basket stands whole on the raft till it lies at the bank, and then off it)
+      { const { r, k, n, f } = fresh(); let most = 0; till(r, () => f.x > T.x0 + 60); for (let i = 0; i < 30 * 12 && f.x < T.x1 - 140; i++) { r.frame(n.phase === 'free' ? { right: true } : {}); if (f.x < T.x1 - 141) most = Math.max(most, r.p.x - f.x); } assert.ok(most > 85 && most <= 140 - 46 + 4.6 && k.worn, `${s}: ${most.toFixed(1)} px along it`); till(r, () => r.p.x > T.x1 + 40, { right: true }, 8); }
       // (moving in a look: caught, and back in the basket on it at the near bank, and it goes again)
       { const { r, k, n, f } = fresh(); till(r, () => n.phase === 'look'); let d = 1; till(r, () => { d = -d; return !!k.caught; }, { right: true }, 1.2); till(r, () => !k.caught); run(r, 0.1);
         assert.ok(k.worn === n.raft!.basket && f.x < T.x0 + 12 && Math.abs(r.p.x - f.x - 70) < 4 && r.p.hp === hp0 - (s === 'easy' ? 0 : 1), `${s}: him at ${Math.round(r.p.x)}, the raft at ${Math.round(f.x)}`);
@@ -285,7 +289,7 @@ test("SOMEBODY'S LUNCH: his look sat out he comes over, hides it, looks round, a
       { const { r, k, n } = fresh(), most = r.p.maxHp; r.p.hp = 2;
         till(r, () => n.gift!.t >= 0); assert.equal(n.who, 0); let t = 0, heart = NaN; while (!n.gift!.done && t < 6) { r.frame(); t += 1 / 30; if (Number.isNaN(heart) && r.p.hp === 3) heart = t; assert.ok((n.phase === 'look' || n.gift!.done) && !k.caught, `${t} ${n.phase} ${!!k.caught}`); }
         assert.ok(t > 2 && t < 4 && heart > 0.9 && heart < t && eng(r).moments.includes(BASKET_GIFT), `${s}: ${t.toFixed(1)} s, the heart at ${heart.toFixed(1)}`);
-        run(r, 26); assert.ok(r.p.hp === 3 && most >= 3 && !k.caught, 'once'); }
+        run(r, 26, {}, () => assert.ok(n.gift!.t < 0 || n.gift!.t > 1, 'he does not come over again')); assert.ok(r.p.hp === 3 && most >= 3 && !k.caught, 'once'); }
       { const { r, k, n } = fresh(); r.p.hp = 3; till(r, () => n.gift!.t > 0.5); till(r, () => !!k.caught, { right: true }, 1.2); assert.ok(n.gift!.t < 0 && !n.gift!.done); till(r, () => !k.caught); run(r, 0.2); const hp = r.p.hp; assert.equal(hp, s === 'easy' ? 3 : 2); run(r, 0.2, { right: true });
         till(r, () => !!n.gift!.done, {}, 16); assert.equal(r.p.hp, hp + 1, 'he tries again'); }
       { const { r, n } = fresh(); till(r, () => !!n.gift!.done, {}, 16); assert.equal(r.p.hp, r.p.maxHp, 'whole already: whole he stays'); }
