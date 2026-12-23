@@ -305,9 +305,9 @@ export function bankShape(): Shape {
     const edge = 0.5 + 0.27 * Math.sin(t * 2 + 0.7) + 0.15 * Math.sin(t * 5 + 2.1) + 0.08 * Math.sin(t * 9 + 0.3);
     for (let y = 0; y < h; y++) {
       const v = y / (h - 1), i = y * w + x;
-      const lie = 0.5 * Math.sin(t * 2 + v * 9 + 0.4) + 0.3 * Math.sin(t * 4 - v * 13 + 1.9) + 0.2 * Math.sin(t * 7 + v * 21 + 3.1);
+      const lie = 0.48 * Math.sin(t * 2 + v * 9 + 0.4) + 0.32 * Math.sin(t * 5 - v * 14 + 1.9) + 0.2 * Math.sin(t * 7 + v * 23 + 3.1);
       // (pale along its top, darker the deeper, a pale breath of it hanging here and there; at its foot one colour)
-      const s = Math.min(1, Math.max(0, deep * soft((v - 0.08) / 0.92) + lie * 0.17 * soft(v / 0.3) * soft((1 - v) / 0.35)));
+      const s = Math.min(1, Math.max(0, deep * soft((v - 0.08) / 0.92) + lie * 0.22 * soft(v / 0.3) * soft((1 - v) / 0.35)));
       q.m[i] = 1 - s;
       q.d[i] = s;
       q.a[i] = 255 * soft((v - edge * full * 0.5) / (full * 0.5));
