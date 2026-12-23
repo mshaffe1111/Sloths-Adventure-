@@ -96,7 +96,7 @@ const PHYS_RUN = PHYS.maxRun;
 import { lipFaults } from '../mossReach.ts';
 import { skillGuaranteedAt } from '../skills.ts';
 import { LIGHT_KIND, lightFaults, lightMoment, lightSourceFaults, type LightBy, type LightKind, type LightMoment, type LightStop } from '../w5LightRow.ts'; // (ENG-LIGHT)
-import { CLAW_THICK, clawFeet, clawGrown, clawRootFaults, clawStilts, clawTops, layStilts, stiltFaults, type ClawMove, type ClawRoot, type ClawRootRow, type StiltRow } from '../clawRoot.ts'; // (ENG-W6CLAW)
+import { CLAW_THICK, clawFeet, clawGrown, clawRootFaults, clawStilts, clawTops, layStilts, stiltFaults, treeUp, type ClawMove, type ClawRoot, type ClawRootRow, type StiltRow } from '../clawRoot.ts'; // (ENG-W6CLAW)
 import { GRAY_PRICE, ROOT_UNDER, WATER_SHAKE, waterFaults, type OpenWaterRow } from '../openWater.ts'; // (ENG-SWIM)
 import { swimsGray } from '../waterLight.ts'; // (ENG-W6A)
 import { RINGS_SEEN, ringsFaults, type RingsRow } from '../ringsUp.ts'; // (ENG-W6A)
@@ -1123,7 +1123,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     // (ENG-W6CLAW: its top is a floor like any other, or two with a tree between them)
     for (const { thick = CLAW_THICK, ...r } of b.clawRoots ?? []) {
       const tops = clawTops(r).map(([x0, x1]) => ({ id: pid++, x0, x1 }));
-      clawRoots.push({ ...r, id: tops[0]?.id ?? pid++, thick, tops });
+      clawRoots.push({ ...r, ...(r.stumps ? { stumps: r.stumps.map((q) => ({ ...q })) } : {}), id: tops[0]?.id ?? pid++, thick, tops });
       for (const t of tops) platforms.push({ id: t.id, x: t.x0, y: r.y, width: t.x1 - t.x0, height: thick, type: 'solid', style: 'log', art: 'claw' } as Platform);
       if (r.trunk) platforms.push({ id: pid++, x: r.trunk.x0, y: -600, width: r.trunk.x1 - r.trunk.x0, height: r.y + thick + 600, type: 'solid', style: 'log', art: 'claw' } as Platform);
       for (const q of r.stumps ?? []) platforms.push({ id: pid++, x: q.x0, y: r.y - q.up, width: q.x1 - q.x0, height: q.up + thick, type: 'solid', style: 'log', art: 'claw' } as Platform);
@@ -1712,6 +1712,11 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   // (a floor a laid lip's picture covers is the lip's own rock: its art, never a bank of earth; lipRocks)
   for (const q of lipRocks(floorPlats, gorge.lips)) q.art = 'lipRock';
   // (ENG-W6CLAW: a marked root he cannot use as its row says)
+  // (a tall stump is a tree: its wood goes on up into the first storey over it, or as high as a trunk's; every floor is laid by now)
+  for (const r of clawRoots) for (const q of r.stumps ?? []) {
+    const wood = platforms.find((p) => p.art === 'claw' && p.x === q.x0 && p.y === r.y - q.up && p.y + p.height === r.y + r.thick)!;
+    q.up = treeUp(r, q, platforms); wood.y = r.y - q.up; wood.height = q.up + r.thick;
+  }
   const stiltRoots = layStilts(stiltRows, platforms, water, L.height);
   for (const r of clawRoots) { if (r.grows) r.grown = clawGrown(r, stiltRoots, platforms); r.feet = clawFeet(r, platforms, water); if (r.trunk) r.stilts = clawStilts(r, platforms, water); }
   { const bad = [...stiltFaults(stiltRoots), ...clawRootFaults(clawRoots, platforms, [

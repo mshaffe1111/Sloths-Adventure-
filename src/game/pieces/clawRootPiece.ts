@@ -4,7 +4,7 @@
  * thin bare end where he cannot. It always comes from somewhere: it arches down into the ground or the water, or hangs from a trunk. The engine does the moving (engine.ts clawMove); this only draws.
  */
 import { canvasLost } from '../canvasLost.ts';
-import { CLAW, roundsAt, type ClawRoot, type StiltRoot } from '../clawRoot.ts';
+import { CLAW, roundsAt, TREE_TALL, TREE_TOP, type ClawRoot, type StiltRoot } from '../clawRoot.ts';
 import { drawRopeTuck } from '../heroRope.ts';
 import { drawHeroSprite } from '../heroSprite.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
@@ -225,8 +225,6 @@ function stilts(r: ClawRoot): Pic {
 
 /** upright wood growing out of the root, x0 to x1: `kind` a stump broken off at y0; a trunk's foot; or a length of trunk that follows on itself */
 const RUN = 340;
-/** a stump taller than this is a tree to him (his best jump rises 186 px, Easy): it is drawn on up out of the picture, never broken off in the open sky (the lead, 11:36 AM, 12-23) */
-const TREE_TALL = 200;
 interface Upright { x0: number; x1: number; up: number }
 const uprights = (r: ClawRoot): Upright[] => [...(r.trunk ? [{ ...r.trunk, up: Infinity }] : []), ...(r.stumps ?? [])];
 /** how far its foot runs out into the root on side d: about its own width, short of the root's end, and of the next tree's foot */
@@ -303,7 +301,7 @@ class ClawRootPiece implements StagePiece {
           const L = reach(r, q, -1) + PAD, R = reach(r, q, 1) + PAD;
           if (q.up <= TREE_TALL) return [{ x0: q.x0 - L, x1: q.x1 + R, y0: r.y - q.up - PAD, y1: r.y + r.thick + 16, make: () => upright(r, q, r.y - q.up, r.y, 'stump', n), pic: null }];
           return [
-            { x0: q.x0, x1: q.x1, y0: -Infinity, y1: foot, run: foot, make: () => upright(r, q, foot - RUN, foot, 'run', n), pic: null },
+            { x0: q.x0, x1: q.x1, y0: r.y - q.up > TREE_TOP ? r.y - q.up : -Infinity, y1: foot, run: foot, make: () => upright(r, q, foot - RUN, foot, 'run', n), pic: null },
             { x0: q.x0 - L, x1: q.x1 + R, y0: foot, y1: r.y + r.thick + 16, make: () => upright(r, q, foot, r.y, 'foot', n), pic: null },
           ];
         }),
@@ -319,7 +317,11 @@ class ClawRootPiece implements StagePiece {
       if (canvasLost(q.pic?.cv, 'clawRoot')) q.pic = null;
       const { cv, x, y, w, h } = (q.pic ??= q.make());
       if (q.run === undefined) { ctx.drawImage(cv, x, y, w, h); continue; }
-      for (let b = q.run; b > y0; b -= RUN) if (b - RUN < y1) ctx.drawImage(cv, x, b - RUN, w, h);
+      // (a tree that ends in a storey over it stops there: only that much of its last length)
+      for (let b = q.run; b > Math.max(y0, q.y0); b -= RUN) if (b - RUN < y1) {
+        const cut = Math.max(0, q.y0 - (b - RUN)), k = cv.height / h;
+        if (cut) ctx.drawImage(cv, 0, cut * k, cv.width, cv.height - cut * k, x, b - RUN + cut, w, h - cut); else ctx.drawImage(cv, x, b - RUN, w, h);
+      }
     }
   }
   private drawStilt(ctx: CanvasRenderingContext2D, q: ClawRootPiece['stilts'][number], x0: number, x1: number, y0: number, y1: number) {
