@@ -79,7 +79,7 @@ export function build66(s: Setting, to = 9): { layout: DirectLayout; marks: Mark
   if (on(2)) {
     beat('2 a brush through them', 0.3);
     // (the first is ON his road, chest high: he walks through it as everyone will. Nothing near it, so he sees what he did)
-    const a = bank(60); bank(90, -48); flag(bank(340)[0] + 50); petal(a[0] + 105, -48); bunch(a[0] + 370, CHEST);
+    const a = bank(490); flag(a[0] + 160); bunch(a[0] + 370, CHEST);
     bank(240, 78);
     // (the second rests where his jump over the dip would meet it: down and under it, or wait and hop short)
     const d = bank(290, -70); bunch(d[0] + 145, LAND - 78 - 108); petal(d[0] + 60, -70); petal(d[0] + 145, -70); petal(d[0] + 230, -70);
