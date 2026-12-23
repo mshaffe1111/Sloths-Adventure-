@@ -1,7 +1,7 @@
 # 6-8 Stilt Climb, read by someone who did not build it (DIRECT-57, 12-23, 1:57 PM)
 
 Played at `5453f48d59e28cc93b0c68256733fd9cbb7677e8`. What I watched, one still a second:
-- a child bot on **Easy**, seed 1, foot to door (122 s), upright; sideways I looked at it to x 1,000, y 2,780 and at eight places after; then the 15 seconds after the door in both shapes, two stills a second;
+- a child bot on **Easy**, seed 1, foot to door (122 s), upright; sideways the same play to f2871 (about y 1,030) and five stills after that; then the 15 seconds after the door in both shapes, two stills a second;
 - a child bot on **Normal**, seed 1, upright, to the water near the top, where it stops (known: the way-finder). **Nobody has shown me the end on Normal.**
 
 Then 12 Normal plays without pictures, for the hearts. "f" is the frame (30 a second); places are x, y, and y gets smaller going up. The brave way with the album was in none of my plays.
@@ -39,7 +39,7 @@ No. Nothing in World 6 looks or plays like it. The rising clear water that lifts
 ## Hearts lost, Normal, seeds 1 to 4
 | | | where |
 |---|---|---|
-| child | 2, 0, 0, 0 | both falls between x 1,800 and 2,100, y 2,700 to 3,000: off the second vine, short of the broken logs |
+| child | 2, 0, 0, 0 | both falls between x 1,800 and 2,100, y 2,700 to 3,000: leaping off a vine's crown at the small log by the tall trunk (f1341, f1851) |
 | kid | 0, 0, 1, 0 | x 1,450, y 3,800 |
 | adult | 0, 1, 0, 1 | x 1,390, y 3,670 |
 
