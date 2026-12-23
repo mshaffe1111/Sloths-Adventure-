@@ -190,14 +190,15 @@ export function build59(s: Setting, only?: readonly string[], joined = true): Bu
   by([5615, 2607]);
   at('last');
   // (a breath, and the last one)
-  beats.push({ name: 'the last landing', x0: 6140, x1: 6310, floors: [t(6140, 6310, 2959)], flags: [flag(6200, 2959)], petals: petal([6296, 2959]), lights: [candle(6262, 2959)] });
+  beats.push({ name: 'the last landing', x0: 6140, x1: 6310, floors: [t(6140, 6310, 2959)], flags: [flag(6200, 2959)], petals: petal([6304, 2959]), lights: [candle(6262, 2959)] });
   by([6225, 2959]);
   at('answered');
   // (he comes out leftward, up a climb, and over one last gap to the table's floor, the landing he came from 170 px under it: a miss is the climb again. The table runs back right, over the last room. The shrine stands past everything he must reach:
   //  the level's end stops him 35 px past it, at every height)
+  // (nothing stops him at the left end: a wall there hung in the air. The floor runs on 210 past the climb, and who runs off it lands on a shelf 140 under)
   beats.push({
-    name: 'the last table', x0: 6010, x1: W.width,
-    floors: [t(6030, 6310, 3309, 60), cliff(5920, 6030, 3309, 3709, 60), t(6030, 6200, 3479), t(6200 + gap, W.width, 3479)], climbs: [{ x: 6110, top: y(3479), bottom: y(3309), holds: true }], flags: [flag(6240, 3309)],
+    name: 'the last table', x0: 5720, x1: W.width,
+    floors: [t(5900, 6310, 3309), t(5720, 5870, 3309 - 140), t(6030, 6200, 3479), t(6200 + gap, W.width, 3479)], climbs: [{ x: 6110, top: y(3479), bottom: y(3309), holds: true }], flags: [flag(6240, 3309)],
     // (every try at once over the room that took him the most, then the last table, set for one, and the door's own two lines)
     crowd: { x: 6335, floor: y(3479), say: LINES_59.crowd }, tables: [{ x: 6420, floor: y(3479), card: NAME_CARD }],
     says: [say(6345, 3479, LINES_59.dust, 'Pokey'), say(6600, 3479, LINES_59.door, 'Pokey'), say(6680, 3479, LINES_59.doorOn, 'Pokey')], lights: [candle(6175, 3479), candle(6500, 3479), candle(6960, 3479)],
