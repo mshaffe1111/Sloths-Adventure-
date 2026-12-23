@@ -1,0 +1,127 @@
+/**
+ * THE HAND IN THE AIR (ENG-BOTS2, a CANDIDATE, a part of the hand's next version): hand.ts cannot hang, glide to a root or swing. This reads one such place of a real level,
+ * over and over, by the same three hands and the same lateness (hand.ts HANDS, HABITS); the moves are ENG-W6CLAW's (clawHand.ts) and ENG-W6LEAF's (leafHand.ts), on the level's own wood.
+ *   npx tsx tools/difficulty/airHand.ts 6-8 --drop c38:c42      from under claw root 38, off its end, to claw root 42 (c claw root, v liana, f floor: --list)
+ *   npx tsx tools/difficulty/airHand.ts 6-8 --glide f26:c44      off floor 26's end, two jumps and the leaf, to claw root 44 (or a floor; several with + between them: any will do)
+ *   npx tsx tools/difficulty/airHand.ts 6-8 --round c42:v15      under claw root 42, round its end onto its top, then as a glide
+ *   npx tsx tools/difficulty/airHand.ts 6-8 --swing v12:v13[:up]  off liana 12 to liana 13, a root or a floor; `up`: he climbs it that many px first
+ *   npx tsx tools/difficulty/airHand.ts 6-8 --creak f20:f21      onto the branch that gives (20), and off it to 21
+ * WHAT HE DOES: DROP: he creeps till his hands stop, lets go with a slide, 0 to his lateness after it; half of them steer the way on as they slide, half only 0 to their lateness later.
+ * GLIDE: a run, the jump at the lip as on a leap, the second at the top of it, and the thumb kept up (one in HANDS.early lets it go early). SWING: he sees it swing his way (HABITS.see), and flicks
+ * somewhere in the second half of a swing forward, 0 to half his lateness late; one in HANDS.early anywhere at all; he keeps his thumb up as often as leafHand's KEEPS.
+ * WHAT IT COUNTS: `on`, he has the wood he meant, or any on the way past it; `low`, he came down on other wood; `fell`. READ IT AS ROUGH: guesses, all of them.
+ */
+import '../../src/game/headlessDom.ts';
+import { RealPlay, type Pad } from '../../src/game/realPlay.ts';
+import { setDifficulty } from '../../src/game/difficulty.ts';
+import { HABITS, HANDS, VERSION, type Who } from './hand.ts';
+import { KEEPS } from './leafHand.ts';
+import type { ClawRoot } from '../../src/game/clawRoot.ts';
+
+const DEEP = 440, DT = 1 / 30, arg = (k: string, d = '') => { const i = process.argv.indexOf(`--${k}`); return i > 0 ? process.argv[i + 1] : d; };
+const stage = process.argv[2], setting = arg('setting', 'normal') as 'normal' | 'easy', n = Number(arg('n', '200')), hands = arg('hands', 'sure,ordinary,child').split(',') as Who[];
+setDifficulty(setting);
+type E = { claw?: { x: number; root: number; mode: string } | null; pricedFall?: (...a: unknown[]) => boolean };
+const open = () => { const r = new RealPlay(stage, 1); r.safe = true; return r; };
+const clawsOf = (r: RealPlay) => ((r.stage as unknown as { clawRoots?: ClawRoot[] }).clawRoots ?? []);
+export interface AirRead { on: number; low: number; fell: number; how: Record<string, number>; secs: number }
+type Goal = { x0: number; x1: number; y: number; kind: 'claw' | 'floor' | 'vine'; id: number };
+const goalOf = (r: RealPlay, key: string): Goal => {
+  const kind = key[0], id = Number(key.slice(1));
+  const c = clawsOf(r).find((q) => q.id === id); if (kind === 'c' && c) return { x0: c.x0, x1: c.x1, y: c.y, kind: 'claw', id };
+  const v = r.vines.find((q) => (q.id as unknown as number) === id && q.vineType !== 'tree_climb'); if (kind === 'v' && v) return { x0: v.x, x1: v.x, y: v.topY, kind: 'vine', id };
+  const f = r.platforms.find((q) => (q.id as unknown as number) === id); if (kind === 'f' && f) return { x0: f.x, x1: f.x + f.width, y: f.y, kind: 'floor', id };
+  throw new Error(`no ${key}: c, v or f and its id`);
+};
+const clawNow = (r: RealPlay) => (r.e as unknown as E).claw, hung = (r: RealPlay) => clawNow(r)?.mode === 'under';
+/** which wood has him now, if any */
+function heldBy(r: RealPlay): string | undefined {
+  const p = r.p as RealPlay['p'] & { swingVineId?: unknown };
+  if (p.isVineSwinging) return `v${p.swingVineId}`;
+  if (clawNow(r)) return `c${clawNow(r)!.root}`;
+  if (p.climbing) return `t${Math.round(p.x)}`;
+  if (p.grounded) return `f${r.standingOn}`;
+  return undefined;
+}
+function read(kind: string, from: string, tos: string, who: Who, up = 0, seed = 58): AirRead {
+  const H = HANDS[who], out: AirRead = { on: 0, low: 0, fell: 0, how: {}, secs: 0 }; let s = seed;
+  const rnd = () => (s = (Math.imul(s, 1664525) + 1013904223) >>> 0) / 4294967296, late = () => rnd() * H.late;
+  let r = open(), paid = false;
+  const hook = () => { const e = r.e as unknown as E, was = e.pricedFall; if (was) e.pricedFall = (...a) => { const y = was.apply(e, a); paid ||= y; return y; }; };
+  hook();
+  for (let c = 0; c < n; c++) {
+    if (c && c % 25 === 0) { r = open(); hook(); }
+    for (const q of r.platforms) if (q.type === 'fragile' && q.fragileTimer !== undefined) { q.broken = false; q.fragileTimer = undefined; q.regrowAt = undefined; }
+    const goals = tos.split('+').map((q) => goalOf(r, q)), A = goalOf(r, from), B = goals[0], dir = (B.x0 + B.x1) / 2 > (A.x0 + A.x1) / 2 ? 1 : -1, e = r.e as unknown as E;
+    let t = 0, how = '', end = '', y0 = A.y;
+    const play = (secs: number, pad: Pad | ((t: number) => Pad), until: () => boolean): boolean => { for (let k = 0; k < secs; k += DT) { if (until()) return true; r.frame(typeof pad === 'function' ? pad(k) : pad); t += DT; if (process.env.TR && c === 0 && Math.round(t / DT) % 5 === 0) console.log('   ', t.toFixed(2), Math.round(r.p.x), Math.round(r.p.y), Math.round(r.p.vx), Math.round(r.p.vy), heldBy(r) ?? 'air'); } return until(); };
+    const way = (on = true): Pad => (on ? { [dir > 0 ? 'right' : 'left']: true } : {}), lost = () => paid || r.died;
+    const got = () => { const h = heldBy(r); return h !== undefined && h !== from; };
+    Object.assign(r.p, { swim: undefined, hanging: false, clawStill: undefined });
+    // (nothing of the last go: no hold, no thumb)
+    if (e.claw) { r.stand((A.x0 + A.x1) / 2, A.y - 60); for (let k = 0; k < 3; k++) r.frame({}); e.claw = null; }
+    if (kind === 'drop' || kind === 'round') {
+      // under the root from its open top, then to its end
+      const tops = r.platforms.filter((q) => Math.abs(q.y - A.y) < 2 && q.x >= A.x0 - 1 && q.x + q.width <= A.x1 + 1 && q.width > 60).sort((a, b) => dir * (b.x + b.width / 2 - a.x - a.width / 2))[0];
+      r.stand(tops.x + tops.width / 2, A.y); play(0.2, {}, () => false); play(2, { down: true }, () => hung(r)); play(0.4, {}, () => false);
+      if (!hung(r)) throw new Error(`not under ${from}: go ${c}, x ${r.p.x} y ${r.p.y}, stood at ${tops.x + tops.width / 2}, ${JSON.stringify(clawNow(r))} t ${t}`);
+      paid = false;
+      if (kind === 'drop') {
+        let last = NaN, still = 0;
+        play(12, way(), () => { still = Math.abs(r.p.x - last) < 0.3 ? still + 1 : 0; last = r.p.x; return still > 4 || !hung(r); });
+        play(HABITS.see + late(), way(rnd() < 0.5), () => false);
+        const wait = rnd() < 0.5 ? 0 : late(); how = wait ? 'steered late' : 'steered at once';
+        r.frame({ down: true, ...way(wait === 0) });
+        // (his thumb: down in a flick, then the way on)
+        play(4, (k) => way(k >= wait), () => (k0(r, from) ? false : got()) || lost());
+      } else {
+        const off = rnd() * 1.5, w = late();
+        play(12, (k) => way(!(k > off && k < off + w)), () => r.p.grounded || lost());
+        if (!lost()) play(HABITS.see + late(), {}, () => false);
+      }
+    }
+    if (kind === 'glide' || kind === 'round' || kind === 'creak') {
+      const lip = dir > 0 ? A.x1 : A.x0;
+      if (kind !== 'round') { r.stand(kind === 'creak' ? lip - dir * Math.min(A.x1 - A.x0 - 12, 100) : lip - dir * Math.min(A.x1 - A.x0 - 20, 220 + rnd() * 40), A.y); paid = false; if (kind === 'creak') { play(HABITS.see + late(), {}, () => lost()); } }
+      const wide = (dir > 0 ? B.x0 - lip : lip - B.x1) > HABITS.wide[0], edge = lip - dir * HABITS.edge + dir * rnd() * H.late * HABITS.off, let0 = rnd() < 1 / H.early ? 0.4 + rnd() * 0.8 : 99;
+      if (play(4, way(), () => (r.p.x - edge) * dir >= 0 || !r.p.grounded || lost()) && !lost()) {
+        r.frame({ ...way(), press: true, jump: true });
+        const beat = HABITS.top + rnd() * H.late * 0.5; let top = NaN, second = false;
+        if (let0 < 99) how = 'leaf shut early';
+        play(8, (k) => { if (r.p.vy > 0 && Number.isNaN(top)) top = k; const again = wide && !second && k >= top + beat; if (again) second = true; return { ...way(), jump: second ? k < let0 : k < HABITS.hold, ...(again ? { press: true, jump: true } : {}) }; }, () => got() || lost());
+      }
+    }
+    if (kind === 'swing') {
+      const v = r.vines.find((q) => `v${q.id}` === from)!, len = v.bottomY - v.topY - 20 - up;
+      (r.e as unknown as { vineClock: number }).vineClock = rnd() * 60;
+      r.swing(v, { ...{ angle: 0, omega: 0, len }, t: rnd() * 60 }); paid = false;
+      play(HABITS.see + late(), {}, () => lost());
+      const blind = rnd() < 1 / H.early, st = () => r.swingState();
+      let was = st().angle, u0 = rnd(), waitL = -1; if (blind) how = 'let go blind';
+      // (the second half of a swing his way: from the middle to its end; then his lateness)
+      play(blind ? rnd() * 2.5 : 12, () => ({}), () => { const q = st(), a = q.angle * dir, fwd = (q.angle - was) * dir > 0, amp = q.amp ?? 0.6; was = q.angle; if (blind) return false; if (waitL < 0) { if (fwd && a > 0 && a >= u0 * amp * 0.95) waitL = late() * 0.5; } else waitL -= DT; return (waitL >= -1 && waitL <= 0 && waitL > -0.99) || !r.p.isVineSwinging; });
+      const keep = rnd() < KEEPS[who]; if (!keep && !how) how = 'thumb let go';
+      let again = NaN, kept = keep;
+      y0 = r.p.y;
+      r.frame({ ...way(), press: true, jump: true });
+      play(6, (k) => { let press = false; if (!kept && r.p.vy > 0 && Number.isNaN(again)) again = k + HABITS.again + rnd() * H.late * 0.5; if (!kept && k >= again) { kept = true; press = true; } return { ...way(), jump: kept || k < HABITS.hold, ...(press ? { press: true, jump: true } : {}) }; }, () => got() || lost());
+    }
+    const h = heldBy(r);
+    if (process.env.DBG) console.log(c, h, Math.round(r.p.x), Math.round(r.p.y), t.toFixed(1), r.died, paid, how);
+    // (`on`: any of the wood he meant, or a trunk that stands on it. The gray keeps DEEP under his best height on a level that has it: lower wood than that is under it)
+    const has = (g: Goal) => h === `${g.kind[0]}${g.id}` || (g.kind === 'claw' && Math.abs(r.p.y - g.y) < 3 && r.p.x > g.x0 - 30 && r.p.x < g.x1 + 30) || (g.kind === 'floor' && h![0] === 't' && r.p.x > g.x0 - 10 && r.p.x < g.x1 + 10 && r.p.y < g.y + 20);
+    end = lost() || h === undefined ? 'fell' : goals.some(has) ? 'on' : r.p.y > y0 + DEEP ? 'fell' : 'low';
+    out[end as 'on']++; out.secs += t / n;
+    if (end !== 'on') { const k = `${end}${how ? `, ${how}` : ''}${end === 'low' ? ` on ${h}` : ''}`; out.how[k] = (out.how[k] ?? 0) + 1; }
+  }
+  return out;
+}
+/** still held by the one he lets go of */
+function k0(r: RealPlay, from: string): boolean { return heldBy(r) === from; }
+
+if (process.argv.includes('--list')) { const r = open(); for (const c of clawsOf(r)) console.log(`c${c.id} claw root x ${c.x0} to ${c.x1}, y ${c.y}`); for (const v of r.vines) if (v.vineType !== 'tree_climb') console.log(`v${v.id} liana x ${v.x}, y ${v.topY} to ${v.bottomY}`); for (const q of r.platforms) console.log(`f${q.id} ${q.type} x ${Math.round(q.x)} to ${Math.round(q.x + q.width)}, y ${Math.round(q.y)}`); process.exit(0); }
+console.log(`THE HAND IN THE AIR, ${stage}, ${setting}, ${n} goes a hand (${VERSION}; a candidate, rough)`);
+for (const kind of ['drop', 'glide', 'round', 'swing', 'creak']) for (const q of arg(kind).split(',').filter(Boolean)) {
+  const [a, b, up] = q.split(':');
+  for (const who of hands) { const z = read(kind, a, b, who, Number(up ?? 0)); console.log(`${kind} ${q.padEnd(9)} ${who.padEnd(9)} misses ${String(Math.round((100 * (n - z.on)) / n)).padStart(3)} in 100 (fell ${z.fell}, low ${z.low}); ${z.secs.toFixed(1)} s ${JSON.stringify(z.how)}`); }
+}
