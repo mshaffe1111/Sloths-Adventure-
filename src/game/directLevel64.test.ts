@@ -175,5 +175,12 @@ test('a piranha in the last two puddles and nowhere before; nobody speaks when h
     rings.forEach((r, i) => assert.ok((r.at as number) > water[i][0] + 40 && (r.at as number) < water[i][1] - 40, `${s}: ${r.at} is in its puddle`));
   }
   assert.equal(waysideApplies(cfg()), false);
+  for (const s of SETTINGS) {
+    // (Dot sits on the door: past the first wall she is out of earshot; and every flag on the way home is a swimmer's too, at any depth)
+    assert.deepEqual(L(s).dotFar, [{ x0: 1650, x1: Y64.width }]);
+    const f = all(s, 'flags') as ReadonlyArray<{ x: number; swim?: true }>, home = f.slice(f.findIndex((q) => q.swim));
+    assert.equal(home.length, 8);
+    assert.ok(home.every((q) => q.swim) && home[0].x === 14026 && home[7].x === CRUX_64.last);
+  }
   for (const f of all('easy', 'flags')) assert.ok(all('easy', 'hearts').some((h) => Math.abs(h.x - f.x) <= 60 && h.floor === f.floor), `no heart by the flag at x ${f.x}`);
 });

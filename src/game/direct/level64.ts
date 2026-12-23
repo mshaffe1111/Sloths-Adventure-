@@ -103,14 +103,14 @@ export function build64(s: Setting): DirectLayout {
   // ── and the petals he walks by on the way out, on the dry floor: [x, up]
   const OUT: Array<[number, number]> = [[1270, 430], [1650, 430], [2340, 250], [3200, 250], [3440, 250], [3730, 220], [4210, 220], [4450, 297], [5000, 299], [5220, 430], [5410, 430], [5700, 320], [6060, 200], [7710, 305], [7950, 370], [8190, 400], [8440, 250], [8680, 250], [9000, 160], [9280, 170], [9520, 170], [9760, 170], [10000, 170], [10290, 350], [10650, 440], [10890, 260], [11130, 170], [12210, 170], [12820, 170], [13060, 170], [13380, 190], [14350, 247], [14590, 170], [14870, 170]];
   const outFlags = [f(1740, 340), f(KEEL_64.x0 + 120, KEEL_64.top), f(4120, 220), f(5550, 430), f(7130, 288), f(7356, 305), f(9166, 240), f(10421, 440), f(11421, 200), f(13286, 260)];
-  const homeFlags = [f(14026, 763), f(12676, 780), f(10546, 763), f(8906, 770), f(7285, 763), f(5930, 763), f(CRUX_64.flag, 763), f(CRUX_64.last, 763)];
+  const homeFlags = [{ ...f(14026, 763), swim: true as const }, { ...f(12676, 780), swim: true as const }, { ...f(10546, 763), swim: true as const }, { ...f(8906, 770), swim: true as const }, { ...f(7285, 763), swim: true as const }, { ...f(5930, 763), swim: true as const }, { ...f(CRUX_64.flag, 763), swim: true as const }, { ...f(CRUX_64.last, 763), swim: true as const }];
   const beats: Beat[] = [
     {
       name: '1 the whole level, out and home', x0: 0, x1: Y64.width, floors: [
         ...floors, over(360, 480, 940, DOOR_64.up), over(480, 670, 860, 950), over(360, 720, 675, 765),
         wall(WALLS_64.first),
-        over(2150, 2260, 380, 470), over(2150, 2470, 440, 580), over(2150, 2200, 580, 700), over(2470, 2570, 440, 770), over(2375, 2470, 580, 680), over(KEEL_64.x0 - 2, KEEL_64.x1, 100, KEEL_64.top), step, ...(easy ? [over(PLANKS_64[0][0] - 10, KEEL_64.x0, 100, PLANKS_64[0][2])] : []), wall(WALLS_64.stern), ...PLANKS_64.slice(easy ? 1 : 0).map(([x0, x1, up]) => plank(x0, x1, up)),
-        board(1730, 1850), board(3890, 4030), deck(4815, 4890, 295), over(6172, 6264, 150, 262), board(5860, 6000), board(7210, 7360), wall(WALLS_64.root), over(8726, 9526, 440, 590), over(8826, 8986, 590, 770), over(RIBS_64.near[0], RIBS_64.near[1], 340, TOP), over(RIBS_64.far[0], RIBS_64.far[1], 300, TOP), board(10476, 10616),
+        over(2150, 2260, 380, 470), over(2150, 2470, 440, 580), over(2150, 2200, 580, 700), over(2470, 2570, 440, 770), over(2375, 2470, 580, 680), over(KEEL_64.x0 - 2, KEEL_64.x1, 250, KEEL_64.top), step, ...(easy ? [over(PLANKS_64[0][0] - 10, KEEL_64.x0, 100, PLANKS_64[0][2])] : []), wall(WALLS_64.stern), ...PLANKS_64.slice(easy ? 1 : 0).map(([x0, x1, up]) => plank(x0, x1, up)),
+        board(1730, 1850), deck(2560, 2930, 1020), board(3890, 4030), deck(4815, 4890, 295), over(6172, 6264, 150, 262), board(5860, 6000), board(7210, 7360), wall(WALLS_64.root), over(8726, 9526, 440, 590), over(8826, 8986, 590, 770), over(RIBS_64.near[0], RIBS_64.near[1], 340, TOP), over(RIBS_64.far[0], RIBS_64.far[1], 300, TOP), board(10476, 10616),
         board(13956, 14096), over(12206, 12326, 262, 352), over(12326, 12926, 300, 430), over(12566, 12786, 560, 780), over(15246, 15426, 330, 780),
       ],
       flags: [...outFlags, ...homeFlags], water, petals: OUT.map(([x, up]) => ({ ...f(x, up), n: 1 })),
@@ -170,6 +170,8 @@ export function build64(s: Setting): DirectLayout {
     return { n: 'stilt' as const, x, b: y(440), w: 24, foot: y(under) + 6, v: (i % 2) as 0 | 1 };
   });
   water[0] = { ...water[0], dress: [...posts, ...props] };
-  return { width: Y64.width, height: Y64.height, spawn: { x: DOOR_64.spawn, floor: y(DOOR_64.start) }, exit: { x: DOOR_64.x, floor: y(DOOR_64.up) }, flagsMet: true, beats };
+  return { width: Y64.width, height: Y64.height, spawn: { x: DOOR_64.spawn, floor: y(DOOR_64.start) }, exit: { x: DOOR_64.x, floor: y(DOOR_64.up) }, flagsMet: true,
+    // (she sits on the door: past the first wall she is out of earshot, and says nothing of her own (the lead, 12-23))
+    dotFar: [{ x0: 1650, x1: Y64.width }], beats };
 }
 export const LEVEL_64: DirectLevel = { id: '6-4', layouts: [{ normal: build64('normal'), easy: build64('easy') }] };
