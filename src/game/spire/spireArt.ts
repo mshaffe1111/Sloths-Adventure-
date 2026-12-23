@@ -39,7 +39,7 @@ export interface SpireLedge { x: number; y: number; width: number; height?: numb
 /** a crumbling ledge's shake while it goes (world px at its worst) and the engine's hold when it names none (s; engine.ts) */
 const CRUMBLE = { shake: 1.6, hold: CRUMBLE_HOLD } as const;
 
-interface Baked { r: number; c: number; rows: number; rock: Pic; shade: Pic; crown: Pic | null; ledges: Pic[] | null; lipShade: Pic; ledgeEnd: Pic | null; column: ColumnPics | null; faces: { pic: Pic; dark: Pic } | null }
+interface Baked { of: SpireSpec; skin: Skin; shade: Pic; crown: Pic | null; ledges: Pic[] | null; lipShade: Pic; ledgeEnd: Pic | null; column: ColumnPics | null }
 let baked: Baked | null = null;
 
 /** the painted pictures (the lead's re-cut 12-19, reference/art/hf48v/cut/README-49.md; src/assets/w4-49), at TS (2x):
@@ -72,6 +72,8 @@ export const wallTiles = (cPx: number, tileW: number): number => Math.max(1, Mat
 
 type Paint = keyof typeof SPIRE_PAINT;
 const paint: Partial<Record<Paint, HTMLImageElement>> = {};
+/** the paintings that would not load: what they would show is left out, never waited for */
+const absent = new Set<Paint>();
 let paintStarted = false;
 /** start loading the spire's painted pictures (once; the engine at a spire stage's start). A bake made before they are in is made again */
 export function warmSpireArt(): void {
@@ -81,6 +83,7 @@ export function warmSpireArt(): void {
   for (const key of Object.keys(SPIRE_PAINT) as Paint[]) {
     const im = new Image();
     im.onload = () => { paint[key] = im; };
+    im.onerror = () => { absent.add(key); };
     im.src = SPIRE_PAINT[key];
   }
 }
@@ -93,9 +96,9 @@ function darkAt(u: number): number {
   return Math.min(0.9, (1 - (0.22 + 0.78 * lit)) * 0.95 + rim * 0.4);
 }
 
-/** the round shading over the rock, one picture stretched across it */
-function bakeShade(): HTMLCanvasElement {
-  const n = 256, cv = canvas(n, 1), g = cv.getContext('2d')!;
+/** the round shading over the rock, `n` columns of it across the front half */
+function bakeShade(n = 256): HTMLCanvasElement {
+  const cv = canvas(n, 1), g = cv.getContext('2d')!;
   for (let i = 0; i < n; i++) {
     g.fillStyle = `rgba(6, 10, 14, ${darkAt(((i + 0.5) / n) * 2 - 1).toFixed(3)})`;
     g.fillRect(i, 0, 1, 1);
@@ -111,15 +114,35 @@ function tileAcross(g: CanvasRenderingContext2D, im: CanvasImageSource, iw: numb
   }
 }
 
-/** the rock: the painted wall round C and `rows` tiles down (null until the wall is in) */
-function bakeRock(c: number, rows: number): HTMLCanvasElement | null {
-  const im = paint.wall;
-  if (!im) return null;
-  // (and ROCK_OVER px of the next tile under the band: the next band's stamp starts over it, so where two bands meet no seam shows)
-  const W = Math.round(c * TS), th = WALL_H * TS, cv = canvas(W, th * rows + ROCK_BAND.over), g = cv.getContext('2d')!;
-  g.imageSmoothingQuality = 'high';
-  for (let r = 0; r <= rows; r++) tileAcross(g, im, im.naturalWidth, im.naturalHeight, wallTiles(W, im.naturalWidth), W, r * th, th);
-  return cv;
+/** the tower's own skin: its parts from the top down, each `y0` (world px) to the next one's, and where the last ends */
+interface Skin { parts: Array<{ y0: number; y1: number; pic: Pic }>; end: number }
+/** the wall by height (WASH) and what is built into it (SpireSpec.faces) painted on the wall, all of the tower once (null until the wall is in,
+ *  and the pieces where the level has any) */
+function bakeSkin(s: SpireSpec): Skin | null {
+  const im = paint.wall, sheet = paint.faces;
+  if (!im || (s.faces && !sheet && !absent.has('faces'))) return null;
+  const c = circ(s), W = Math.round(c * TS), n = wallTiles(W, im.naturalWidth), S = ROCK_BAND, th = WALL_H * TS, parts: Skin['parts'] = [];
+  // (from a mortar line over the top, for the stone behind the crown's foot, to past where the cloud is solid)
+  const from = s.ringY - Math.ceil((s.ringY - s.top + S.above) / COURSE) * COURSE, end = s.foot + S.below;
+  for (let y0 = from; y0 < end; y0 += S.part) {
+    // (each a little past its foot: the next part is stamped over that, so where two meet the wall is whole)
+    const y1 = Math.min(end, y0 + S.part), cv = canvas(W, (y1 - y0) * TS + S.over), g = cv.getContext('2d')!;
+    g.imageSmoothingQuality = 'high';
+    for (let y = (s.ringY - Math.ceil((s.ringY - y0) / WALL_H) * WALL_H - y0) * TS; y < cv.height; y += th) tileAcross(g, im, im.naturalWidth, im.naturalHeight, n, W, y, th);
+    if (s.faces) {
+      const q = g.createLinearGradient(0, (s.foot - y0) * TS, 0, (s.top - y0) * TS);
+      for (const [at, col] of WASH) q.addColorStop(at, col);
+      g.fillStyle = q;
+      g.fillRect(0, 0, W, cv.height);
+      if (sheet) for (const f of s.faces) {
+        const [sx, sy, sw, sh] = FACES[f.art], x = Math.round((f.u / c) * W - sw / 2), y = Math.round((f.y - y0) * TS - sh / 2);
+        // (one across the strip's own seam is there at both its ends)
+        if (y < cv.height && y + sh > 0) for (const at of [x - W, x, x + W]) if (at < W && at + sw > 0) g.drawImage(sheet, sx, sy, sw, sh, at, y, sw, sh);
+      }
+    }
+    parts.push({ y0, y1, pic: pic(cv, true) });
+  }
+  return { parts, end };
 }
 
 /** the crown round C */
@@ -178,94 +201,55 @@ function bakeLipShade(): HTMLCanvasElement {
 export const LIP = { cap: 24, mid: 240, /** the lip's solid top this far under the picture's top (its moss tufts stand over the floor line) */ top: 4 };
 
 /**
- * The rock is baked ONCE a spire, as one band of whole wall tiles no taller than a phone's texture side (ROCK_BAND: 2 tiles, 2880 px at
- * 2x, and ROCK_OVER past them), and laid down the view band after band (the wall tile is seamless top to bottom, so the band repeats with
- * no seam). Any view a framed piece opens (a look down, a giant's frame: bossCamera.ts) is drawn from it as it is: the view growing never
+ * The tower's skin is baked ONCE a spire (bakeSkin): the painted wall from over its top to under its foot, its colour by height, and what is
+ * built into it, in parts no taller than a phone's texture side. A frame lays the rows in view round once and shades them once (ENG-SPIREFOOT 2;
+ * the lead, 12-22: the wall was laid on a tile, shaded, copied down the view and washed, and each piece stamped twice, and a turning frame paid
+ * for every one). Any view a framed piece opens (a look down, a giant's frame: bossCamera.ts) is drawn from it as it is: the view growing never
  * bakes it again (ENG-SPIRE3: 4-9's look down at x 35200 re-baked the whole rock mid-play, a 150 ms frame, and taller than 4096 px)
  */
-export const ROCK_BAND = { tiles: 2, over: 32, /** no baked side past this (px): some phones' texture limit */ side: 4096 } as const;
+export const ROCK_BAND = { /** a part's height (world px: whole courses) and how far it runs on under the next (px) */ part: 24 * COURSE, over: 32,
+  /** no baked side past this (px): some phones' texture limit */ side: 4096, /** how far it goes over the wall's top and under its foot (world px) */
+  above: COURSE, below: 180 } as const;
 /** the baked pictures for this spire (the rock's band whatever the view's height). A picture whose painting is not in yet is baked when
  *  it is */
 function bake(s: SpireSpec): Baked | null {
-  const rows = ROCK_BAND.tiles, c = circ(s);
-  if (!baked || baked.r !== s.r) {
-    const rock = bakeRock(c, rows);
-    if (!rock) return null;
+  if (!baked || baked.of !== s) {
+    const skin = bakeSkin(s);
+    if (!skin) return null;
     spireArtRelease();
-    baked = { r: s.r, c, rows, rock: pic(rock), shade: pic(bakeShade()), crown: null, ledges: null, lipShade: pic(bakeLipShade()), ledgeEnd: null, column: null, faces: null };
+    baked = { of: s, skin, shade: pic(bakeShade()), crown: null, ledges: null, lipShade: pic(bakeLipShade()), ledgeEnd: null, column: null };
   }
   if (!baked.crown) {
-    const cr = bakeCrown(c);
+    const cr = bakeCrown(circ(s));
     if (cr) baked.crown = pic(cr);
   }
   if (!baked.column) baked.column = bakeColumn();
-  if (!baked.faces && s.faces) baked.faces = bakeFaces();
   if (!baked.ledgeEnd) baked.ledgeEnd = bakeLedgeEnd(s.depth);
-  if (!baked.ledges) baked.ledges = bakeLips()?.map(pic) ?? null;
+  if (!baked.ledges) baked.ledges = bakeLips()?.map((l) => pic(l)) ?? null;
   return baked;
 }
 
 /**
  * EACH RING A FACE OF ITS OWN (ENG-SPIREFOOT 2; the lead, 12-22: ring after ring it was the same brick): a level names what is set in the wall
- * and where (spire.ts SpireSpec.faces, turn space: the tower's own, there again each time round), from one sheet (tools/art/spire/faces.py).
- * Laid round on the rock itself, behind every ledge, wall and way up, in the round's own shade.
+ * and where (spire.ts SpireSpec.faces, turn space: the tower's own, there again each time round), from one sheet (tools/art/spire/faces.py). It
+ * is painted into the tower's skin, so it is behind every ledge, wall and way up, in the round's own shade, and costs a frame nothing.
+ *
+ * And THE WALL BY HEIGHT: greener and damper low, paler and warmer high (its stops from the foot, 0, to the top, 1), so the climb is felt in the
+ * stone itself. In the skin too, under the pieces.
  */
-function bakeFaces(): { pic: Pic; dark: Pic } | null {
-  const im = paint.faces;
-  if (!im) return null;
-  const cv = canvas(im.naturalWidth, im.naturalHeight), g = cv.getContext('2d')!;
-  g.drawImage(im, 0, 0);
-  // (its shade is laid from a copy a half the size: a soft dark has no detail to lose)
-  const small = canvas(cv.width / 2, cv.height / 2);
-  small.getContext('2d')!.drawImage(im, 0, 0, small.width, small.height);
-  return { dark: pic(dimmed(small, 1)), pic: pic(cv) };
-}
-/** THE WALL BY HEIGHT: greener and damper low, paler and warmer high (its stops from the foot, 0, to the top, 1), so the climb is felt in the
- *  stone itself. One picture a px wide, laid over the rock in view */
 const WASH: ReadonlyArray<readonly [number, string]> = [[0, 'rgba(20, 74, 46, 0.3)'], [0.3, 'rgba(34, 84, 58, 0.13)'], [0.5, 'rgba(120, 130, 100, 0)'], [0.7, 'rgba(226, 176, 128, 0.12)'], [0.84, 'rgba(240, 184, 128, 0.18)'], [1, 'rgba(240, 184, 128, 0)']];
-let wash: HTMLCanvasElement | null = null;
-function drawWash(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireView, yA: number, yB: number): void {
-  if (!wash) {
-    wash = canvas(1, 512);
-    const g = wash.getContext('2d')!, q = g.createLinearGradient(0, 0, 0, 512);
-    for (const [at, col] of WASH) q.addColorStop(1 - at, col);
-    g.fillStyle = q;
-    g.fillRect(0, 0, 1, 512);
-  }
-  const k = v.k, L = Math.round((v.axis - s.r) * k), w = Math.round((v.axis + s.r) * k) - L, tall = s.foot - s.top, y0 = Math.max(yA, s.top), y1 = Math.min(yB, s.foot);
-  if (y1 <= y0) return;
-  // (its steps are a 512th of the way up, each far too faint to see: copied plainly, not smoothed over half the view)
-  ctx.imageSmoothingEnabled = false;
-  ctx.drawImage(wash, 0, ((y0 - s.top) / tall) * 512, 1, Math.max(0.5, ((y1 - y0) / tall) * 512), L, Math.round((y0 - v.camY) * k), w, Math.round((y1 - y0) * k));
-  ctx.imageSmoothingEnabled = true;
-}
-/** its slices are this much wider than the wall's (a side then strays under a px and a half from the curve, on a thing with no long line but
- *  the carved course), and a shade fainter than this is not laid */
-const FACE_SLICE = 1.6, FACE_DARK = 0.07;
-/** the things in the wall in view, each in slices, then its shade over it, inside its own shape */
-function drawFaces(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireView, b: { pic: Pic; dark: Pic }): void {
-  const half = Math.PI / 2, c = circ(s), u0 = stripU(s, v.centre), k = v.k;
-  for (const f of s.faces!) {
-    const [sx, sy, sw, sh] = FACES[f.art], w = sw / TS, h = sh / TS, top = f.y - h / 2;
-    if (top - v.camY > v.vh + rise(s.r, half) || top + h < v.camY) continue;
-    // (the turn of it nearest the front)
-    const off = ((((f.u - u0 + c / 2) % c) + c) % c) - c / 2, a0 = (off - w / 2) / s.r, a1 = Math.min(half, (off + w / 2) / s.r);
-    for (let a = Math.max(-half, a0); a < a1 - 1e-6; ) {
-      const e = Math.min(a1, a + sliceWidth(a, s.r, TILT_SIN, k) * FACE_SLICE), u = sx + (a - a0) * s.r * TS, uw = Math.max(0.5, (e - a) * s.r * TS), x0 = rx(s, v, a), x1 = rx(s, v, e), y0 = (top - v.camY - rise(s.r, a)) * k, y1 = (top - v.camY - rise(s.r, e)) * k;
-      shearStamp(ctx, b.pic, u, uw, sh, x0, x1, y0, y1, h * k, sy);
-      const dark = darkAt(Math.sin((a + e) / 2));
-      if (dark > FACE_DARK) { ctx.globalAlpha = dark; shearStamp(ctx, b.dark, u / 2, uw / 2, sh / 2, x0, x1, y0, y1, h * k, sy / 2); ctx.globalAlpha = 1; }
-      a = e;
-    }
-  }
-}
 
 /** let the baked pictures go (the stage is left) */
 export function spireArtRelease(): void {
-  for (const p of baked ? [baked.rock, baked.shade, baked.lipShade, ...(baked.column ? Object.values(baked.column) as Pic[] : []), ...(baked.crown ? [baked.crown] : []), ...(baked.ledgeEnd ? [baked.ledgeEnd] : []), ...(baked.faces ? [baked.faces.pic, baked.faces.dark] : []), ...(baked.ledges ?? [])] : []) drop(p);
+  for (const p of baked ? [...baked.skin.parts.map((p) => p.pic), baked.shade, baked.lipShade, ...(baked.column ? Object.values(baked.column) as Pic[] : []), ...(baked.crown ? [baked.crown] : []), ...(baked.ledgeEnd ? [baked.ledgeEnd] : []), ...(baked.ledges ?? [])] : []) drop(p);
   baked = null;
-  for (const t of [round, crownTile]) if (t) t.cv.width = t.cv.height = 0;
-  round = crownTile = null;
+  if (crownTile) crownTile.cv.width = crownTile.cv.height = 0;
+  crownTile = null;
+  if (still) still.cv.width = still.cv.height = 0;
+  still = null;
+  turnWas.centre = NaN;
+  if (shadeRow) drop(shadeRow);
+  shadeRow = null;
   for (const q of sheets) q.cv.width = q.cv.height = 0;
   sheets.length = 0;
   ringsOf = columnsOf = null;
@@ -589,92 +573,107 @@ export function clipOutsideRock(ctx: CanvasRenderingContext2D, s: SpireSpec, axi
  * courses and joints run on round, never stair-stepped (the lead's send-back 12-19; ENG-49A's first proof stamped them square). Its rows
  * v0..v0+vh (px) are drawn from `top` (device px, at the front) `H` device px tall, out to the angle `lim` each side. Its columns are the strip's (stripU), the picture C round.
  */
-function stampRound(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireView, img: Pic, top: number, H: number, v0: number, vh: number, lim = Math.PI / 2, band = 0): void {
-  const W = img.width, k = v.k;
+function stampRound(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireView, img: Pic, top: number, H: number, v0: number, vh: number, lim = Math.PI / 2): void {
+  const W = img.width, k = v.k, wide = (a: number, b: number) => Math.round(rx(s, v, a)) < Math.round(rx(s, v, b));
   for (let a0 = -lim; a0 < lim - 1e-6; ) {
     const a1 = Math.min(lim, a0 + sliceWidth(a0, s.r, TILT_SIN, k));
+    // (a slice no px wide on the screen is not drawn: the last one stood a px out past the rock's right edge, with no shade on it)
+    if (!wide(a0, a1)) { a0 = a1; continue; }
     const u0 = (stripU(s, v.centre + a0 * s.r) / circ(s)) * W, uw = ((a1 - a0) * s.r * W) / circ(s), yA = ry(s, v, top, a0), yB = ry(s, v, top, a1);
-    if (u0 + uw <= W) bandStamp(ctx, img, u0, uw, vh, rx(s, v, a0), rx(s, v, a1), yA, yB, H, v0, band);
+    if (u0 + uw <= W) shearStamp(ctx, img, u0, uw, vh, rx(s, v, a0), rx(s, v, a1), yA, yB, H, v0);
     else {
       // (the strip's own seam: the slice is cut in two at it, each part to its share of the angle)
       const w1 = W - u0, am = a0 + ((a1 - a0) * w1) / uw, ym = ry(s, v, top, am);
-      if (w1 > 0.01) bandStamp(ctx, img, u0, w1, vh, rx(s, v, a0), rx(s, v, am), yA, ym, H, v0, band);
-      if (uw - w1 > 0.01) bandStamp(ctx, img, 0, uw - w1, vh, rx(s, v, am), rx(s, v, a1), ym, yB, H, v0, band);
+      if (w1 > 0.01 && wide(a0, am)) shearStamp(ctx, img, u0, w1, vh, rx(s, v, a0), rx(s, v, am), yA, ym, H, v0);
+      if (uw - w1 > 0.01 && wide(am, a1)) shearStamp(ctx, img, 0, uw - w1, vh, rx(s, v, am), rx(s, v, a1), ym, yB, H, v0);
     }
     a0 = a1;
   }
 }
 
-/**
- * THE WALL AS THE VIEW SEES IT NOW, ONE TILE OF IT (ENG-SPIREFOOT job 3): the same stone lies on every row of the wall and a slice's shear
- * goes by its angle alone, so the round, shaded wall repeats every WALL_H straight down the screen. One tile's height is laid round here, at
- * the view's own device px, only when the spire turns (or the view's size does), and copied down the view on whole px; laid round over the
- * whole view every frame, it was a third of 4-9's upright frame. The canvas is opaque: `h` rows are exactly one repeat, so copies meet with
- * no seam (WALL_H at the view's scale is not a whole number of px: the tile is laid to the nearest whole one, `h`)
- */
-interface RoundTile { cv: HTMLCanvasElement; g: CanvasRenderingContext2D; h: number; centre: number; k: number; axis: number; rock: Pic | null }
-let round: RoundTile | null = null;
-/** the wall's own view into the tile (reused: no allocation in a frame) */
+/** a canvas's own view of the spire (the crown's; reused: no allocation in a frame) */
 const roundView: SpireView = { centre: 0, camY: 0, axis: 0, vw: 0, vh: 0, k: 1 };
-function roundTile(s: SpireSpec, v: SpireView, b: Baked, L: number, w: number): RoundTile {
-  const h = Math.round(WALL_H * v.k);
-  if (!round || round.cv.width !== w || round.cv.height !== h) {
-    const cv = round?.cv ?? canvas(w, h);
-    cv.width = w;
-    cv.height = h;
-    round = { cv, g: cv.getContext('2d', { alpha: false })!, h, centre: NaN, k: v.k, axis: v.axis, rock: null };
-  }
-  const r = round;
-  if (r.centre === v.centre && r.k === v.k && r.axis === v.axis && r.rock === b.rock) return r;
-  r.centre = roundView.centre = v.centre;
-  r.k = roundView.k = v.k;
-  r.axis = v.axis;
-  r.rock = b.rock;
-  roundView.axis = v.axis - L / v.k;
-  // (each slice from its own lifted top, on past the tile's foot by the most a side is lifted, and a little: every px of the tile is laid)
-  const rows = WALL_H + s.r * TILT_SIN + 2;
-  r.g.setTransform(1, 0, 0, 1, 0, 0);
-  r.g.imageSmoothingQuality = 'low';
-  stampRound(r.g, s, roundView, b.rock, 0, (rows * h) / WALL_H, 0, rows * TS);
-  r.g.drawImage(b.shade, 0, 0, b.shade.width, 1, 0, 0, w, h);
-  return r;
+
+/** where the wall's line at `ringY` (and every WALL_H from it) lies on the screen, for this view: the device px of the line nearest the view's
+ *  middle, on the whole px nearest its own place, so the wall moves with the view a whole px at a time and never crawls; and the scale its rows
+ *  are drawn at, WALL_H on the nearest whole number of px */
+export function wallLine(ringY: number, camY: number, vh: number, k: number): { line: number; at: number; per: number } {
+  const line = ringY + Math.round((camY + vh / 2 - ringY) / WALL_H) * WALL_H;
+  return { line, at: Math.round((line - camY) * k), per: Math.round(WALL_H * k) / WALL_H };
 }
 
-/** where the tile's copies lie (device px): every copy is `h` from the next, all held to ONE line of the wall, the tile's line nearest the
- *  view's middle, on the whole px nearest its own place; so the wall is one piece, never two copies a px apart. The first copy's top at or
- *  above `from` */
-export function copyTop(ringY: number, camY: number, vh: number, k: number, h: number, from: number): number {
-  const mid = camY + vh / 2, line = ringY + Math.round((mid - ringY) / WALL_H) * WALL_H, at = Math.round((line - camY) * k);
-  return at - Math.ceil((at - from) / h) * h;
+/** the skin's rows from y0 to y1 (world px) laid round, the row y0 at `top` (device px, at the front): each part's own rows, the next stamped over
+ *  what the last ran on under it. Under the skin's end (only while the cloud's picture is not in yet) its last WALL_H goes on */
+function layRows(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireView, skin: Skin, y0: number, y1: number, top: number, per: number, lim?: number): void {
+  for (let y = y0; y < y1 - 1e-6; ) {
+    const at = y < skin.end ? y : y - Math.ceil((y - skin.end + 1e-6) / WALL_H) * WALL_H, p = skin.parts.find((q) => at < q.y1)!, tall = Math.min(p.y1 - at, y1 - y), more = Math.min(ROCK_BAND.over / TS, y1 - y - tall);
+    stampRound(ctx, s, v, p.pic, top + (y - y0) * per, (tall + more) * per, (at - p.y0) * TS, (tall + more) * TS, lim);
+    y += tall;
+  }
 }
 
-/** the wall from yA to yB (world px; yA is the rock's top where that is in the view) between L and Rr (device px), shaded */
-function drawWall(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireView, b: Baked, L: number, Rr: number, yA: number, yB: number): void {
-  const k = v.k, w = Rr - L, t = roundTile(s, v, b, L, w), lift = s.r * TILT_SIN;
-  const end = Math.min(Math.round((yB - v.camY) * k), Math.ceil(v.vh * k)), topPx = (s.top - v.camY) * k;
-  let from = 0;
-  if (topPx > 0) {
-    // (the rock's own top is in the view: it is curved, so the wall is laid round from it down to where the curve is clear, on the copies' own
-    //  px, and the copies go on from there, the first a part of one)
-    const c0 = copyTop(s.ringY, v.camY, v.vh, k, t.h, 0), clear = topPx + lift * k;
-    from = Math.min(end, Math.ceil(clear));
-    const per = t.h / WALL_H, v0 = ((((s.top - s.ringY) % WALL_H) + WALL_H) % WALL_H), top = c0 + Math.round((topPx - c0 - v0 * per) / t.h) * t.h + v0 * per;
-    const tall = from - top + lift * k + 2;
-    stampRound(ctx, s, v, b.rock, top, tall, v0 * TS, (tall / per) * TS, Math.PI / 2, ROCK_BAND.tiles * WALL_H * TS);
-    const S0 = Math.round(topPx - lift * k);
-    ctx.drawImage(b.shade, 0, 0, b.shade.width, 1, L, S0, w, from - S0);
+/** the round's shade for a rock `w` device px wide: made again only when that changes (a zoom) */
+let shadeRow: Pic | null = null;
+function wallShade(w: number): Pic {
+  if (shadeRow?.width === w) return shadeRow;
+  if (shadeRow) drop(shadeRow);
+  return (shadeRow = pic(bakeShade(w)));
+}
+/** the wall's rows as they lay on the view, kept while the tower stands still (he stands, climbs, hops: only the view's height moves): `y` is
+ *  its top row, device px from the wall's line at `ringY`; `more` px kept past the view each way, for the view's own small moves */
+interface StillWall { cv: HTMLCanvasElement; g: CanvasRenderingContext2D; of: Skin | null; centre: number; k: number; axis: number; y: number }
+const STILL = { more: 160 } as const;
+let still: StillWall | null = null;
+/** the last frame's turn: the same one again, and the tower stands still */
+const turnWas = { centre: NaN, k: 0, axis: 0 };
+/**
+ * The wall from yA to yB (world px; yA is the rock's top where that is in the view) between L and Rr (device px): the rows in view of the
+ * tower's skin laid round straight onto the frame, then ONE strip of the round's shade over them. A frame that turns the tower pays for each px
+ * once. One that does not copies the same rows, laid once by the same call on a sheet a whole number of px away: px for px the same, so nothing
+ * shifts as he stops (spireFoot.test.ts; tools/stopdiff.mjs reads both back from the real paintings).
+ */
+function drawWall(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireView, b: Baked, L: number, Rr: number, yB: number): void {
+  const k = v.k, lift = s.r * TILT_SIN, { line, at, per } = wallLine(s.ringY, v.camY, v.vh, k), end = Math.min(Math.round((yB - v.camY) * k), Math.ceil(v.vh * k)), topPx = (s.top - v.camY) * k;
+  // (where the line at ringY itself lies, a whole px as every tile's line is; and a sheet's rows from px p0 to p1 of it, its top row at `on`: from
+  //  the rock's top, or a whole row of the skin, on down past p1 by the most a side is lifted)
+  const ring = at - Math.round((line - s.ringY) * per), w = Rr - L;
+  const lay = (g: CanvasRenderingContext2D, u: SpireView, p0: number, p1: number, on: number) => {
+    const y0 = Math.max(s.top, s.ringY + Math.floor((p0 / per) * TS) / TS);
+    layRows(g, s, u, b.skin, y0, s.ringY + p1 / per + lift + 2, on + (y0 - s.ringY) * per - p0, per);
+  };
+  const stands = turnWas.centre === v.centre && turnWas.k === k && turnWas.axis === v.axis;
+  turnWas.centre = v.centre;
+  turnWas.k = k;
+  turnWas.axis = v.axis;
+  if (!stands) lay(ctx, v, -ring, end - ring, 0);
+  else {
+    const h = Math.ceil(v.vh * k) + 2 * STILL.more;
+    if (!still) { const cv = canvas(w, h); still = { cv, g: cv.getContext('2d')!, of: null, centre: NaN, k, axis: 0, y: 0 }; }
+    const q = still;
+    if (q.of !== b.skin || q.centre !== v.centre || q.k !== k || q.axis !== v.axis || q.cv.width !== w || q.cv.height !== h || -ring < q.y || end - ring > q.y + h) {
+      if (q.cv.width !== w || q.cv.height !== h) { q.cv.width = w; q.cv.height = h; }
+      q.of = b.skin; q.centre = roundView.centre = v.centre; q.k = roundView.k = k; q.axis = v.axis; q.y = -ring - STILL.more;
+      roundView.axis = v.axis - L / k;
+      q.g.setTransform(1, 0, 0, 1, 0, 0);
+      q.g.clearRect(0, 0, w, h);
+      q.g.imageSmoothingQuality = 'low';
+      lay(q.g, roundView, q.y, q.y + h, 0);
+    }
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(q.cv, 0, -ring - q.y, w, end, L, 0, w, end);
+    ctx.imageSmoothingEnabled = true;
   }
+  const S0 = topPx > 0 ? Math.round(topPx - lift * k) : 0;
+  // (a column of it a device px, so it is only copied down: stretched across every frame it cost four times as much)
   ctx.imageSmoothingEnabled = false;
-  for (let y = copyTop(s.ringY, v.camY, v.vh, k, t.h, from); y < end; y += t.h) {
-    const y0 = Math.max(y, from), y1 = Math.min(y + t.h, end);
-    if (y1 > y0) ctx.drawImage(t.cv, 0, y0 - y, w, y1 - y0, L, y0, w, y1 - y0);
-  }
+  ctx.drawImage(wallShade(w), 0, 0, w, 1, L, S0, w, end - S0);
   ctx.imageSmoothingEnabled = true;
 }
 
 /** the crown as the view sees it now, laid round and shaded once a turn as the wall's tile is, on a clear canvas: the wall's own stone behind
  *  its ragged foot, then the crown, then one strip of the round shading over both, inside their own shape */
-let crownTile: Omit<RoundTile, 'h'> | null = null;
+interface CrownTile { cv: HTMLCanvasElement; g: CanvasRenderingContext2D; centre: number; k: number; axis: number; of: Pic | null }
+let crownTile: CrownTile | null = null;
 function drawCrown(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireView, b: Baked, crown: Pic, L: number, w: number): void {
   const k = v.k, lift = s.r * TILT_SIN, ch = crown.height / TS;
   // (on the canvas: the wall's top at the front, on a whole px, the crown's foot under it and its lifted sides' top over it)
@@ -683,20 +682,20 @@ function drawCrown(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireView, b:
     const cv = crownTile?.cv ?? canvas(w, h);
     cv.width = w;
     cv.height = h;
-    crownTile = { cv, g: cv.getContext('2d')!, centre: NaN, k, axis: v.axis, rock: null };
+    crownTile = { cv, g: cv.getContext('2d')!, centre: NaN, k, axis: v.axis, of: null };
   }
   const t = crownTile, g = t.g;
-  if (t.centre !== v.centre || t.k !== k || t.axis !== v.axis || t.rock !== crown) {
+  if (t.centre !== v.centre || t.k !== k || t.axis !== v.axis || t.of !== crown) {
     t.centre = roundView.centre = v.centre;
     t.k = roundView.k = k;
     t.axis = v.axis;
-    t.rock = crown;
+    t.of = crown;
     roundView.axis = v.axis - L / k;
     g.setTransform(1, 0, 0, 1, 0, 0);
     g.clearRect(0, 0, w, h);
     g.imageSmoothingQuality = 'low';
-    const up = CROWN.behind, tall = up + 2, v0 = ((((s.top - up - s.ringY) % WALL_H) + WALL_H) % WALL_H) * TS;
-    stampRound(g, s, roundView, b.rock, at - up * k, tall * k, v0, tall * TS, CROWN.limb, ROCK_BAND.tiles * WALL_H * TS);
+    const up = CROWN.behind;
+    layRows(g, s, roundView, b.skin, s.top - up, s.top + 2, at - up * k, k, CROWN.limb);
     stampRound(g, s, roundView, crown, at - (ch - CROWN.foot) * k, ch * k, 0, crown.height, CROWN.limb);
     g.globalCompositeOperation = 'source-atop';
     g.drawImage(b.shade, 0, 0, b.shade.width, 1, 0, 0, w, h);
@@ -740,15 +739,13 @@ export function drawSpire(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireV
       const S0 = Math.round((yA - v.camY - lift) * k), S1 = Math.round((yB - v.camY) * k);
       ctx.fillStyle = ROCK_WAIT;
       ctx.fillRect(L, S0, Rr - L, S1 - S0);
-    } else drawWall(ctx, s, v, b, L, Rr, yA, yB);
+    } else drawWall(ctx, s, v, b, L, Rr, yB);
   }
   // (the crown: its foot CROWN.foot over the wall's top, on its lowest course, never a fade into the wall)
   if (b?.crown) {
     const cTop = s.top + CROWN.foot - b.crown.height / TS;
     if (cTop - lift < v.camY + v.vh && s.top + CROWN.foot > v.camY) drawCrown(ctx, s, v, b, b.crown, Math.round((v.axis - s.r) * k), Math.round((v.axis + s.r) * k) - Math.round((v.axis - s.r) * k));
   }
-  if (b && s.faces) drawWash(ctx, s, v, yA, yB);
-  if (b?.faces && s.faces) drawFaces(ctx, s, v, b.faces);
   if (b?.column) drawColumns(ctx, s, v, b.column, ledges, false);
   if (b?.ledges) drawLedges(ctx, s, v, b, b.ledges, drawn, false);
   if (b?.ledgeEnd) drawLedgeEnds(ctx, s, v, b.ledgeEnd, drawn);

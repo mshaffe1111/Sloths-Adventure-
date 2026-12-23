@@ -13,7 +13,7 @@
  *   - the painted backdrop's foot is in cloud, wherever he is on the spire and in both shapes (spire/spireFoot.ts drawFarCloud);
  *   - the look down near the top shows the rings he climbed, and in play no ring is drawn where no floor is;
  *   - each ring has a face of its own, built into the wall (SpireSpec.faces): at least two big things and nothing the tower has twice (but the
- *     carved course), all of it between that ring's floor and the next ring's slab, never across a door, drawn on the rock and behind every
+ *     carved course), all of it between that ring's floor and the next ring's slab, never across a door, in the tower's own skin and under every
  *     ledge, wall and way up; and the painted wall's stones are not the same from one ring to the next;
  *   - the fern's deck is as long as its gap at any length (spire/spireFern.ts).
  * Plants (reference/qa-reports/ENG-SPIREFOOT-2/logs/plants.txt): the climbs not drawn; one climb left out; the walls not drawn; a wall that
@@ -25,14 +25,15 @@ import assert from 'node:assert/strict';
 import type { SpireSpec } from './spire/spire.ts';
 import type { Platform, Vine } from './types.ts';
 
-/** a canvas that remembers which pictures were laid on it */
+/** a canvas that remembers which pictures were laid on it, and each where (from: its own px; to: the canvas's) */
 class Cv {
   width = 0; height = 0; style = {};
   from = new Set<string>();
+  log: Array<{ of: string; from: number[]; to: number[]; at: number }> = [];
   getContext() {
     const cv = this;
     return new Proxy({}, { set: () => true, get: (_t, k) => {
-      if (k === 'drawImage') return (im: { src?: string; from?: Set<string> }) => { if (im?.src) cv.from.add(im.src); for (const f of im?.from ?? []) cv.from.add(f); };
+      if (k === 'drawImage') return (im: { src?: string; from?: Set<string> }, ...a: number[]) => { if (im?.src) cv.from.add(im.src); for (const f of im?.from ?? []) cv.from.add(f); if (im?.src && a.length === 8) cv.log.push({ of: im.src, from: a.slice(0, 4), to: a.slice(4), at: cv.log.length }); };
       if (k === 'getImageData') return (_x: number, _y: number, w: number, h: number) => ({ data: new Uint8ClampedArray(w * h * 4).fill(255) });
       if (k === 'measureText') return () => ({ width: 10 });
       if (k === 'getTransform') return () => ({ a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 });
@@ -56,7 +57,7 @@ const imgs: Array<{ src: string; onload?: () => void }> = [];
 const load = () => imgs.filter((i) => i.src.includes('w4-49') || i.src.includes('mist-band')).forEach((i) => i.onload?.());
 
 /** a picture as it landed (screen px): the files it is made of, its box, the box's lift at its two sides, and when */
-interface Laid { of: string; w: number; h: number; x0: number; x1: number; y0: number; y1: number; at: number }
+interface Laid { of: string; w: number; h: number; x0: number; x1: number; y0: number; y1: number; at: number; /** the px of it drawn, and the canvas itself */ from?: number[]; im?: Cv }
 function screen() {
   let m = [1, 0, 0, 1, 0, 0];
   const laid: Laid[] = [], stack: number[][] = [];
@@ -72,7 +73,7 @@ function screen() {
     if (k === 'drawImage') return (im: { src?: string; from?: Set<string>; width: number; height: number }, ...a: number[]) => {
       const d = a.length === 8 ? a.slice(4) : a.length === 2 ? [...a, im.width, im.height] : a, [x, y, w, h] = d;
       const xs = [x, x + w].map((q) => m[0] * q + m[4]), ys = [[x, y], [x + w, y], [x, y + h], [x + w, y + h]].map(([q, r]) => m[1] * q + m[3] * r + m[5]);
-      laid.push({ of: im.src ?? [...(im.from ?? [])].join(' '), w: im.width, h: im.height, x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys), at: laid.length });
+      laid.push({ of: im.src ?? [...(im.from ?? [])].join(' '), w: im.width, h: im.height, x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys), at: laid.length, ...(a.length === 8 ? { from: a.slice(0, 4) } : {}), ...(im instanceof Cv ? { im } : {}) });
     };
     return () => ({ addColorStop() {} });
   } });
@@ -98,8 +99,12 @@ function frame(e: Eng, x: number, y: number, vw = VW, vh = VH): Laid[] {
   Object.assign(e.camera, { x: x - vw / 2, y: y - vh / 2, viewportWidth: vw, viewportHeight: vh });
   e.zoom = 1;
   const go = () => { const s = screen(); s.ctx.setTransform(K, 0, 0, K, 0, 0); e.renderSpire(s.ctx, K, WORLDS_DATA.find((w) => w.id === 4)!, e.spire); return s.laid; };
-  go(); // (asks for the pictures)
+  // (asks for the pictures; and from a step to its side, so the frame looked at is one that turns the tower)
+  e.camera.x -= 7;
+  go();
   load();
+  go();
+  e.camera.x += 7;
   return go();
 }
 const stage = (s: 'normal' | 'easy') => { setDifficulty(s); try { return new RealPlay('4-9', 1).e as unknown as Eng; } finally { setDifficulty('normal'); } };
@@ -232,17 +237,24 @@ test('each ring has a face of its own: two big things or more, none of them twic
   for (const n of [1, 2]) assert.ok((n * s.ringH) % WALL_H >= COURSE && WALL_H - ((n * s.ringH) % WALL_H) >= COURSE, `ring ${n} over: the same stones`);
 });
 
-test('what is built into the wall is drawn, each at its place, over the rock and behind every ledge, wall and way up', () => {
+test("what is built into the wall is in the tower's skin, each whole and once at its place, and the skin is laid with it there, under every ledge, wall and way up", () => {
   const e = stage('normal'), s = e.spire, c = circ(s);
+  let fronts = 0;
   for (const f of s.faces!) {
-    const x = s.x0 + 6 * c + f.u, laid = frame(e, x, f.y), mine = laid.filter((l) => l.of.includes('w4-49/faces') && l.w > 1500), w = FACES[f.art][2] / 2;
-    const y = (VH / 2 - FACES[f.art][3] / 4) * K, here = mine.filter((l) => Math.abs(l.y0 - y) <= 60 && l.x0 < VW * K / 2 && l.x1 > VW * K / 2);
-    assert.ok(here.length > 0, `${f.art} is not drawn at its place`);
-    const half = Math.min(Math.PI / 2, w / 2 / s.r), X = (a: number) => (VW / 2 + s.r * Math.sin(a)) * K, all = mine.filter((l) => Math.abs(l.y0 - y) <= 60);
-    assert.ok(Math.min(...all.map((l) => l.x0)) <= X(-half) + 2 && Math.max(...all.map((l) => l.x1)) >= X(half) - 2, `${f.art}: drawn narrower than it is`);
-    const over = laid.filter((l) => l.of.includes('ledge-lip') || l.of.includes('climb-ladder') || l.of.includes('buttress'));
-    assert.ok(over.every((l) => l.at > Math.max(...mine.map((q) => q.at)) || l.y1 < l.y0 || l.x1 <= X(-Math.PI / 2) + 1 || l.x0 >= X(Math.PI / 2) - 1 || l.w === 70), `${f.art}: drawn over a ledge, a wall or a ladder`);
+    const x = s.x0 + 6 * c + f.u, laid = frame(e, x, f.y), mine = laid.filter((l) => l.of.includes('spire-wall') && l.w > 1500 && l.h !== 427), [sx, sy, sw, sh] = FACES[f.art], X = (VW / 2) * K, Y = (VH / 2) * K;
+    // (the slice in the middle of the view, where the piece's middle has to be: the px of the skin that lands there; of two parts the later)
+    const here = mine.filter((l) => l.x0 <= X && l.x1 > X && l.y0 <= Y && l.y1 > Y).at(-1);
+    assert.ok(here, `${f.art}: no wall at its place`);
+    const px = here.from![0] + ((X - here.x0) / (here.x1 - here.x0)) * here.from![2], py = here.from![1] + ((Y - here.y0) / (here.y1 - here.y0)) * here.from![3];
+    const set = here.im!.log.filter((q) => q.of.includes('w4-49/faces') && q.from[0] === sx && q.from[1] === sy && q.from[2] === sw && q.from[3] === sh), at = set.filter((q) => Math.abs(q.to[0] + sw / 2 - px) <= 3 && Math.abs(q.to[1] + sh / 2 - py) <= 6);
+    assert.equal(at.filter((q) => q.to[2] === sw && q.to[3] === sh).length, 1, `${f.art}: ${at.length} at its place (${px.toFixed(0)}, ${py.toFixed(0)}); it is at ${JSON.stringify(set.map((q) => q.to))}`);
+    // (and no wall is laid over it in the skin)
+    assert.ok(here.im!.log.every((q) => q.of.includes('w4-49/faces') || q.at < at[0].at), `${f.art}: the wall is laid over it`);
+    const over = laid.filter((l) => l.of.includes('ledge-lip') || l.of.includes('climb-ladder') || l.of.includes('buttress')), Z = (a: number) => (VW / 2 + s.r * Math.sin(a)) * K;
+    fronts += over.length;
+    assert.ok(over.every((l) => l.at > Math.max(...mine.map((q) => q.at)) || l.x1 <= Z(-Math.PI / 2) + 1 || l.x0 >= Z(Math.PI / 2) - 1), `${f.art}: drawn over a ledge, a wall or a ladder`);
   }
+  assert.ok(fronts > 50, `${fronts} ledges, walls and ladders looked at`);
 });
 
 test('a ledge of any length: its picture runs on with no stretch past a third, its middle whole from joint to joint, its caps at its ends', () => {

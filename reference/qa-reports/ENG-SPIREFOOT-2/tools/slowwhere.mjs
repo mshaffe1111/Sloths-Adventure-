@@ -1,14 +1,18 @@
 // ENG-SPIREFOOT 2: WHERE 4-9's frames over 50 ms fall (the lead, 7:58 PM). The timing is spireprof-flushed.mjs's (update + render, a 1 px readback
 // inside the timer, DPR 2, quality pinned at 0), but the walk (Right held, a jump every 1.1 s) starts on each ring in turn, WALK s each, and each
 // frame keeps his x and y, whether the view turned since the last frame, and every picture drawn for the first time in the run.
-//   node slowwhere.mjs <url> <WxH> [walk s=8]
+// 4-3 is the level our bar stands on: its nine places are spread over the whole of it, on its own floors (the lead, 8:19 PM).
+//   node slowwhere.mjs <url> <WxH> [walk s=8] [level=4-9]
 import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');
-const [base, size, walk = '8'] = process.argv.slice(2), [W, H] = size.split('x').map(Number);
-const STARTS = [[500, 2400], [2000, 2130], [6700, 1860], [11300, 1860], [14150, 1590], [18500, 1590], [22000, 1320], [30200, 1050], [32900, 780]];
+const [base, size, walk = '8', level = '4-9'] = process.argv.slice(2), [W, H] = size.split('x').map(Number);
+const STARTS = {
+  '4-9': [[500, 2400], [2000, 2130], [6700, 1860], [11300, 1860], [14150, 1590], [18500, 1590], [22000, 1320], [30200, 1050], [32900, 780]],
+  '4-3': [[250, 1500], [1900, 1500], [3950, 1340], [5600, 1340], [7200, 820], [10350, 820], [13300, 820], [15700, 820], [18850, 820]],
+}[level];
 const b = await chromium.launch(), ctx = await b.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }), pg = await ctx.newPage();
 await pg.addInitScript(() => { for (let w = 1; w <= 11; w++) for (const k of ['w', 'm', 'g', 'n']) localStorage.setItem(`sloth_story_${k}${w}`, '1'); });
-await pg.goto(`${base}?autostart=1&level=4-9&lessons=off`, { timeout: 120000 });
+await pg.goto(`${base}?autostart=1&level=${level}&lessons=off`, { timeout: 120000 });
 await pg.waitForFunction(() => performance.getEntriesByType('resource').some((e) => /\/src\/game\/engine\.ts/.test(e.name)), null, { timeout: 60000 });
 await pg.evaluate(async () => {
   const url = performance.getEntriesByType('resource').map((e) => e.name).find((n) => /\/src\/game\/engine\.ts(\?|$)/.test(n)), { GameEngine } = await import(url), P = GameEngine.prototype, U = P.update, R = P.render;
@@ -37,5 +41,6 @@ for (const [i, rows] of all.entries()) {
   console.log(`from ${STARTS[i]}: ${rows.length} frames to x ${rows.at(-1)?.[0]}; p50 ${q(ms, 0.5)} p95 ${q(ms, 0.95)}; turning ${T.length} (p50 ${q(T.map((r) => r[2]), 0.5)}); over 50 ms: ${S.length} at ${JSON.stringify(bins)}`);
   for (const r of rows) if (r[4]) console.log(`   first drawn at x ${r[0]} (${r[2]} ms): ${r[4].slice(0, 150)}`);
 }
-console.log(`ALL ${size}: ${n} frames, ${slow} over 50 ms (${(100 * slow / n).toFixed(1)}%), ${slowFresh} of them on a frame that draws a picture for the first time (${fresh} such frames)`);
+const turn = all.flat().filter((r) => r[3]).map((r) => r[2]);
+console.log(`ALL ${level} ${size}: turning frames ${turn.length}, p50 ${q(turn, 0.5)}; ${n} frames, ${slow} over 50 ms (${(100 * slow / n).toFixed(1)}%), ${slowFresh} of them on a frame that draws a picture for the first time (${fresh} such frames)`);
 await b.close();
