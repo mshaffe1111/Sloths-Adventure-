@@ -14,6 +14,7 @@ export const MUD_FRAMES = {
   bubble: { w: 26, h: 26, n: 1, what: 'a mud bubble swelling before it pops' },
   crab: { w: 88, h: 75, n: 11, what: 'a very cross crab: 7 of its walk, 4 snapping at him (Matt\'s own)' },
   spoon: { w: 22, h: 64, n: 1, what: 'a big wooden soup spoon, muddy' },
+  cloud: { w: 96, h: 80, n: 1, what: 'a slow brown cloud of mud in clear water, soft all round, denser low in its middle' },
   print: { w: 27, h: 13, n: 1, what: 'his small footprint pressed in wet mud, from low beside it: a pad and three claw marks ahead of it, walking right; dark and wet inside, a lit rim at its near edge' },
   lunch: { w: 52, h: 46, n: 1, what: 'a packed lunch tied up in a checked cloth, its two ears up' },
 } as const;
@@ -67,10 +68,17 @@ export function warmMud(holds: Iterable<DigHolds | undefined>): void {
 }
 
 const INK = '#2e2119', CLAY = '#6f543f', WET = '#faf2e4';
-const PAINT: Record<'bubble' | 'print' | 'spoon' | 'lunch', (g: G, w: number, h: number) => void> = {
+const PAINT: Record<'bubble' | 'cloud' | 'print' | 'spoon' | 'lunch', (g: G, w: number, h: number) => void> = {
   bubble(g, w, h) {
     g.beginPath(); g.arc(w / 2, h / 2, w / 2 - 2, 0, 7); g.fillStyle = CLAY; g.fill(); g.strokeStyle = INK; g.lineWidth = 2.2; g.stroke();
     g.strokeStyle = WET; g.lineWidth = 2.4; g.lineCap = 'round'; g.beginPath(); g.arc(w / 2, h / 2, w / 2 - 6, 3.5, 4.7); g.stroke();
+  },
+  cloud(g, w, h) {
+    for (const [x, y, r, a] of [[0.5, 0.56, 0.36, 0.62], [0.3, 0.52, 0.24, 0.4], [0.7, 0.48, 0.26, 0.4], [0.48, 0.32, 0.24, 0.34]] as const) {
+      const q = g.createRadialGradient(x * w, y * h, 0, x * w, y * h, r * w);
+      q.addColorStop(0, `rgba(104, 74, 50, ${a})`); q.addColorStop(0.55, `rgba(112, 82, 56, ${0.55 * a})`); q.addColorStop(1, 'rgba(112, 82, 56, 0)');
+      g.fillStyle = q; g.fillRect(0, 0, w, h);
+    }
   },
   print(g, w, h) {
     // (pressed in: the lit rim first, a hair lower, and the dark of the print over it)

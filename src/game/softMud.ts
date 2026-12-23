@@ -30,6 +30,9 @@ export interface DigRow {
   /** the spoon he dug up goes here, on the table at the one chair, `top` px over that floor (0: on the floor): with it in his bag he comes by, and it hops over and
    *  lies there for good. He never took it: the place stays empty. It is only seen: nothing to take */
   lies?: { x: number; floor: number; top?: number };
+  /** he digs under water too, swimming against it (a plug: swimming down on it). A level that needs this one shut once the sea is over it says so: then it bulges
+   *  and bubbles under his push, and holds. On foot he digs it as any */
+  stays?: true;
   /** a wall, once it is dug and wholly under clear water: the day's last light falls through its hole, a shaft leaning up out of it to this side (mudArt.ts HOLE_LIGHT) */
   light?: 'left' | 'right';
 }
@@ -47,6 +50,13 @@ export const MOUND_UNDER = Math.floor(JUMP_RISE - 8);
 /** floor to stand on by each side it is dug from; between two of them; room under a plug, and the furthest it may drop him */
 export const DIG_STAND = 50, DIG_APART = 60, PLUG_ROOM = 110, PLUG_DROP = 900;
 
+/** does a swimmer find it here: he swims at (x, y), his nose `reach` ahead, thumb `steer`, `down` held; the box is its platform's. The way he pushes, or 0 */
+export function swimPush(b: { x: number; y: number }, reach: number, steer: number, down: boolean, body: { up: number; foot: number }, box: { x: number; y: number; width: number; height: number }, plug: boolean): -1 | 0 | 1 | 2 {
+  if (plug) return down && b.x > box.x - 12 && b.x < box.x + box.width + 12 && Math.abs(b.y - body.foot - box.y) < 5 ? 2 : 0;
+  if (steer === 0 || b.y - body.foot <= box.y + 2 || b.y - body.up >= box.y + box.height - 2) return 0;
+  const gap = steer > 0 ? box.x - (b.x + reach) : b.x - reach - (box.x + box.width);
+  return gap > -6 && gap < 6 ? (steer > 0 ? 1 : -1) : 0;
+}
 /** a table's height at the most, for what lies on one (px) */
 export const TABLE = 130;
 /** the moment one is open, for a line that waits on it (direct/lay.ts Say.on); and the moment he has taken what it held */
