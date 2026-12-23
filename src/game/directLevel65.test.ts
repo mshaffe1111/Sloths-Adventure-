@@ -75,13 +75,24 @@ test('the crux: in the last third, a flag right before it, the line, a gap, the 
   }
 });
 
-test('THE LINE: the spear is ahead, shown from the flag before it; the way out is up; the landing past it is free', () => {
+test('THE LINE: the spear is ahead, shown from the flag before it; the way out is up; past it no free landing and no basket: he runs out of the watch (the lead, 12-23, 2:58 PM)', () => {
   for (const s of SETTINGS) {
     const lines = all(s, 'lunch').filter((w) => w.queue), q = lines[0].queue!;
     assert.equal(lines.length, 1, 'one line on the level: no two hides alike');
-    assert.ok(q.eats === 'far' && q.x1 - q.x0 >= 5 * q.pitch && lines[0].x1 - q.x1 < 60, `${s}: ${q.x1 - q.x0} px, watched to ${lines[0].x1 - q.x1} past it`);
+    assert.ok(q.eats === 'far' && q.x1 - q.x0 >= 5 * q.pitch && lines[0].x1 - q.x1 > 200 && lines[0].at.every((k) => xOf(k) < q.x1), `${s}: ${q.x1 - q.x0} px, watched to ${lines[0].x1 - q.x1} past it`);
     const [look] = all(s, 'lookAlong');
     assert.ok(all(s, 'lookAlong').length === 1 && look.path[0][0] > q.x1 - 200 && look.path[0][0] < q.x1, 'the look along it goes to its front');
+  }
+});
+
+test('between the hides no crossing twice (the lead, 12-23): low roots and one spear; the otter who sits on the stump he needs; the last roots', () => {
+  for (const s of SETTINGS) {
+    const { hops, crux } = MARKS_65[s], [sit] = all(s, 'sits');
+    assert.equal(hops.length, 2, `${s}: plain crossings before the last roots`);
+    assert.ok(all(s, 'sits').length === 1 && sit.from > hops[1].x0 && sit.from < hops[1].x1, `${s}: he sits in the second`);
+    assert.ok(hops[1].x1 < crux.x0);
+    // (the one-way lamps stand over the gray: a miss there costs too)
+    for (const w of all(s, 'lunch').filter((q) => q.sweep)) assert.ok(all(s, 'water').some((g) => g.x0 < w.otters[0].x && g.x1 > w.otters.at(-1)!.x), `${s}: the lamp at ${w.otters[0].x}`);
   }
 });
 

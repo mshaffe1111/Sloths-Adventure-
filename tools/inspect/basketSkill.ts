@@ -8,7 +8,7 @@
  *   lights  by a light that shines one way he stands where it is always dark, and runs to the next such place when nobody's light is on the way
  *   line    in the queue he shuffles down the line whenever he is free, and off a raft that rings
  */
-import { BASKET, OVERLINE, shuffleEnd } from '../../src/game/basketRow.ts';
+import { BASKET, floorUnder, OVERLINE, shuffleEnd } from '../../src/game/basketRow.ts';
 import { clearRun, darkAt } from '../../src/game/basketLight.ts';
 import type { BasketPiece, RowNow } from '../../src/game/pieces/basketPiece.ts';
 import type { Pad } from '../../src/game/realPlay.ts';
@@ -48,14 +48,23 @@ export function basketBotStep(bot: unknown): { pad: Pad; wait?: true } | null {
   const right: Pad = { right: true }, left: Pad = { left: true };
   const row = piece.rows.find((r) => !r.done && p.x > r.row.x0 - 300 && p.x < r.row.x1 + 4 && Math.abs(p.y - r.row.floor) < 320);
   if (!row) return null;
+  // (out of a basket, on over whatever there is: over each gap and up each step as on any road)
+  const all = b.sim.platforms, run = (): Pad => {
+    if (p.grounded) return !floorUnder(all, p.x + 22, p.y, 60) || curb(all, p) ? { right: true, jump: true, press: true } : right;
+    const to = all.filter((q) => q.type === 'solid' && !q.broken && !q.bed && q.x + q.width > p.x + 8 && q.x < p.x + 300 && q.y > p.y - 190 && q.y < p.y + 200).sort((q, k) => q.x - k.x)[0];
+    return { right: true, jump: true, press: !!to && p.vy > 0 && p.y > to.y - 12 && p.x < to.x - 4 };
+  };
   if (row.row.sweep) {
-    const s = row.row.sweep, at = row.row.otters.map((o) => o.x);
+    const s = row.row.sweep, at = row.row.otters.map((o) => o.x), easy = (piece as unknown as { easy: boolean }).easy;
     if (piece.caught) return { pad: {}, wait: true };
-    if (Number.isNaN(row.clock) || p.x < at[0] - s.reach - 30 || !darkAt(s, at, p.x)) return { pad: right };
+    // (at the next one's feet he may have to stop, on 68 px: a thumb off in time)
+    const stop = at.find((x) => x > p.x - 10 && x - p.x < Math.max(24, p.vx * 0.3));
+    if (stop !== undefined && p.vx > 60 && !clearRun(s, at, row.clock + (stop - p.x) / RUN, stop, RUN * 0.8, easy, 0.05)) return { pad: p.grounded || p.vy > 0 ? {} : { jump: true } };
+    if (Number.isNaN(row.clock) || p.x < at[0] - s.reach - 30 || !darkAt(s, at, p.x)) return { pad: run() };
     // (at one's feet: to the middle of the dark, so a slow thumb is still in it)
     const feet = at.find((x) => Math.abs(p.x - x) <= 34);
-    const room = Math.min(0.45, b.who.stopReact), go = clearRun(s, at, row.clock + 0.1, p.x, RUN * 0.8, (piece as unknown as { easy: boolean }).easy, Math.min(0.15, room / 2));
-    if (go) return { pad: right };
+    const room = Math.min(0.45, b.who.stopReact), go = clearRun(s, at, row.clock + 0.1, p.x, RUN * 0.8, easy, Math.min(0.15, room / 2));
+    if (go || !p.grounded) return { pad: run() };
     return feet !== undefined && p.x < feet - 10 ? { pad: right } : { pad: {}, wait: true };
   }
   if (row.raft) {
@@ -83,7 +92,7 @@ export function basketBotStep(bot: unknown): { pad: Pad; wait?: true } | null {
     // (beside the floor over the line: straight up, a second jump at the top of the first, and over its edge)
     const lid = w.queue?.eats ? b.sim.platforms.find((f) => f.type === 'solid' && f.x > w.queue!.x0 && f.x > p.x - 10 && f.x < p.x + 90 && w.queue!.floor - f.y >= OVERLINE.top[0] && w.queue!.floor - f.y <= OVERLINE.top[1]) : undefined;
     if (lid && !p.grounded && p.y > lid.y - 6) return { pad: { jump: true, press: p.vy > -60 && p.vy < 200 } };
-    if (!p.grounded) return p.x > w.x0 - 60 ? { pad: right } : null;
+    if (!p.grounded) return p.x > w.x0 - 60 ? { pad: over(p.x - 40) ? right : run() } : null;
     // (never back for the one he left behind him at a lip: DIRECT-65's surprise, a hop with no basket after it)
     const near = mine.filter((q) => Math.abs(q.y - p.y) < 90 && (q.x === q.home.x || q.x > p.x - 60)).sort((q, k) => Math.abs(q.x - p.x) - Math.abs(k.x - p.x))[0];
     if (p.x < w.x0) { // (before the stretch: into the first one)
@@ -92,7 +101,7 @@ export function basketBotStep(bot: unknown): { pad: Pad; wait?: true } | null {
       return p.x < first.x - 6 ? { pad: right } : { pad: p.x > first.x + 6 ? left : right };
     }
     if (near && !near.left && near.x > p.x - 200 && Math.abs(near.x - p.x) < 420) return { pad: near.x > p.x ? right : left };
-    return { pad: right };
+    return { pad: p.x > w.x0 ? run() : right };
   }
   // (on a line that is eaten at its far end: to just short of the floor over it, and there up, early in a free time, onto it)
   const q = w.queue, hop = q?.eats && p.x > q.x0 - 40 && p.x < q.x1 && Math.abs(p.y - q.floor) < 40 ? b.sim.platforms.filter((f) => f.type === 'solid' && f.x > q.x0 && f.x < q.x1 && q.floor - f.y >= OVERLINE.top[0] && q.floor - f.y <= OVERLINE.top[1]).sort((f, g) => f.x - g.x)[0] : undefined;
