@@ -3,6 +3,8 @@
  * throws him up as it sneezes (PieceHost.toss: a launch, never cut short as a tapped jump is), with no second jump on the way. `log`: what each did and when,
  * for the tests. It never hurts him, and names no stage.
  */
+import { drawCollectible } from '../vectorArt.ts';
+import type { Collectible } from '../types.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import { sound } from '../audio.ts';
 import { breathNow } from '../faceStone.ts';
@@ -17,7 +19,12 @@ export class SneezePiece implements StagePiece {
   runs: NoseRun[];
   readonly log: Array<{ t: number; row: number; what: Exclude<NoseEvent, null> }> = [];
   private readonly his = { x: 0, y: 0 };
-  constructor(readonly rows: readonly NoseLaid[]) { this.runs = rows.map(newNoseRun); warmNose(); }
+  /** the petals that lie on each face: the engine paints them before it, and it hid every one, the one that says "this is ground" too (the lead, 12-23); so they are drawn again over it */
+  readonly petals: ReadonlyArray<readonly Collectible[]>;
+  constructor(readonly rows: readonly NoseLaid[], petals: readonly Collectible[] = [], private readonly at = { worldIndex: 7, miniIndex: 1 }) {
+    this.runs = rows.map(newNoseRun); warmNose();
+    this.petals = rows.map((l) => petals.filter((q) => q.type === 'flower' && !q.arc && Math.abs(q.x - l.x) < (NOSE.face.w / 2) * (l.small ?? 1) && q.y > l.y - NOSE.face.top && q.y < l.y - NOSE.face.top + NOSE.face.h));
+  }
 
   /** he is on his way up or down from a sneeze */
   private flies = false;
@@ -45,8 +52,10 @@ export class SneezePiece implements StagePiece {
     his.x = host.player.x; his.y = host.player.y - 50;
     this.rows.forEach((l, i) => {
       if (l.x + 200 < v.x || l.x - 200 > v.x + v.w || l.y + 90 < v.y || l.y - Math.max(l.rise, NOSE.face.top) > v.y + v.h) return;
-      drawNose(ctx, l, this.runs[i], his); drawSneeze(ctx, l, this.runs[i]);
+      drawNose(ctx, l, this.runs[i], his);
+      for (const q of this.petals[i]) drawCollectible(ctx, q, host.t, this.at.worldIndex, this.at.miniIndex);
+      drawSneeze(ctx, l, this.runs[i]);
     });
   }
 }
-export const SNEEZE_PIECE: PieceKind = { id: 'sneeze', start: (stage) => (stage.noses?.length ? new SneezePiece(stage.noses) : null) };
+export const SNEEZE_PIECE: PieceKind = { id: 'sneeze', start: (stage) => (stage.noses?.length ? new SneezePiece(stage.noses, stage.collectibles, stage.config) : null) };
