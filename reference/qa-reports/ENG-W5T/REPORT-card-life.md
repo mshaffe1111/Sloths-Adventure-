@@ -24,7 +24,7 @@ the same build with only this rule off; `card-life/count.txt`):
 | plays that ended otherwise | | 0 |
 | a read story card over a climb, a leap or the door (s) | 197 | 52 |
 
-The 52 s left are cards with the tap's words, and cards in the second before he has read them out. Bots, not the page.
+Of the 52 s left, 48 are cards with the tap's words (3-7 and 2-1 the most); the other 4 are three cards I have not looked into (6-3, 3-4, 5-2). Bots, not the page.
 
 **THE LIVE LEVELS, BEFORE AND AFTER: every line that now leaves earlier** (107 cards in 13 levels; the seconds are the average of the plays where it does; play by play:
 `card-life/story-cards.tsv`). In every other level nothing changes. World 5 here is as it stands on World 6's base, not release B's.
