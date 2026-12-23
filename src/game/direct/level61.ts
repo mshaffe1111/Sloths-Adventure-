@@ -262,7 +262,7 @@ function lay61(s: Setting): { layout: DirectLayout; marks: Marks61 } {
   put('8a', reeds(i8.gaps[0] - 10, 124), reeds(i8.gaps[2] + 8, 110, -8, true), reeds(i8.gaps[5] + 4, 130, -8, true));
   // (each beat's stilts on the water nearest it: a water row's dress is drawn wherever it stands)
   // (the board on the great root's crown lies on the root: no posts)
-  const every = beats.flatMap((b) => b.floors ?? []).filter((f) => f.y !== up(crown));
+  const every = beats.flatMap((b) => b.floors ?? []).filter((f) => f.x0 !== over6 - 100);
   for (const b of beats) {
     const own = stilts(every).filter((q) => q.x >= b.x0 && q.x < b.x1), wet = b.water?.[0] ?? beats.find((q) => q.water)!.water![0];
     if (own.length) (wet as { dress?: typeof wet.dress }).dress = [...(wet.dress ?? []), ...own];
