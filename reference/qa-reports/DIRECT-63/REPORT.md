@@ -20,7 +20,7 @@ One slow child on Easy (seed 27) needed four goes at the hung board and stood 19
 - **Tries lost in the stampede and after** (c58015110, 7 runs each): child, Normal 0 1 0 1 0 0 0; grown-up, Normal 0 every time; child, Easy 1 0 0 1 0 0 0.
 - **The hand 1.2**, misses in 100: second herd child 13, grown-up 0; third herd child 41, grown-up 6; beat 5's first hard leap child 32, grown-up 8, the pair 53 and 20 (`logs/hand12-whole-level.txt` for beat 5). It plays with hurts off and does not read rings.
 - **ENG-BOTS2's lateness reading of 9257647ad** (168 plays, before the three herds): sure 0.5, ordinary 0.7, child 2.4 tries a run. NOT read again since.
-- **What a frame of the running herd costs**, two-herd version (`tools/engine/d63herdcost.mjs`; against 4-3 walked; bar 1.2): upright 1.08 times on the middle frame, sideways 0.90. @@COST@@
+- **What a frame of the running herds costs** on a7f87416c (`tools/engine/d63herdcost.mjs`, 1,512 frames each, against 4-3 walked; bar 1.2): upright 1.02 times on the middle frame and 0.93 on the slowest twentieth; sideways 0.94 and 0.85. The first two herds ridden to their end, the third most of the way.
 - **The tired calf** (hand 1.2, a child's falls at her in 100): 2.2 s left none, 2.0 5, 1.9 8, 1.8 18, 1.7 32, 1.6 48.
 
 ## The lead's changes
