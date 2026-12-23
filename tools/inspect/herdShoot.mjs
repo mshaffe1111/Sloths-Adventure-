@@ -29,6 +29,7 @@ const SCENES = [
   { toy: '6-76', name: 'lift', at: { row: 0, dx: 10, under: true }, s: 5.5, shots: [0.6, 1.1, 1.5, 2.2] },
   { toy: '6-76', name: 'ride', at: { row: 0, dx: 0 }, s: 3, shots: [2.4] },
   { toy: '6-76', name: 'near', at: { herd: 1, dx: -470 }, s: 5, walk: true, shots: [0.6, 1.35, 1.7, 2.2, 4.4] },
+  { toy: '6-76', name: 'tired', at: { herd: 1, back: 0 }, s: 4, shots: [0.5, 1.2, 2, 2.6] },
   { toy: '6-76', name: 'herd', at: { herd: 1 }, s: 36, pilot: true, shots: ['bank', 'first', 'second', 'third', 'hang', 'pass', 'wait', 'dropped', 'calf', 'last', 'in', 'breath', 'over', 'yawns', 'late'] },
 ];
 const up = async () => { try { return (await fetch(`http://127.0.0.1:${port}/`)).ok; } catch { return false; } };

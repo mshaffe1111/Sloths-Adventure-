@@ -66,6 +66,9 @@ export const HERD = { gap: 84, easyGap: 66, hold: 4, stroll: 55, leap: 12, brisk
 export const COMING = { near: 360, gone: 760, beat: 0.8, thuds: 4, birds: 8, fly: 2.6, far: 7, deep: 0.4, roam: 0.7 } as const;
 /** one that comes up late is up this long before the one under him goes (s): seen, and jumped for */
 const LATE_SEEN = 1;
+/** a tired one: how long she may still have (s), and how far two jumps take him over her, water, back and water (px;
+ * flown: 276 from a stride short of the lip) */
+export const TIRED = { least: 1.6, most: 3, over: 240 } as const;
 /** the water's top to the root he hangs from (px): a hop off a back puts his hands on it, and whoever goes by under him never touches his feet */
 export const ARCH_UP = WHO.manatee.up + ROPE_RISE;
 /** him on one back and the next one with him fit an upright phone: this wide (px) */
@@ -115,10 +118,13 @@ export interface HerdBack {
   who: Who;
   /** s it holds him (Normal; Easy 1.4 times): one that dives early */
   hold?: number;
-  /** px of water before it (Normal; on Easy never wider than the rest): one long leap */
+  /** px of water before it (Normal; on Easy as the rest): one long leap */
   gap?: number;
   /** it only starts to come up this long after he steps on the one before it (s; Easy: at once, as the rest): he waits for it, or falls */
   late?: number;
+  /** she is nearly done: from his step on the one BEFORE her she is up only this long, whoever stands on her (s; Easy: as the rest), bubbling all the while. He
+   *  has a choice with both in sight: quick, on her and off, or two jumps right over her to the one past her */
+  tired?: number;
 }
 export interface HerdLine {
   /** the backs he hops along, in order. After an arch the first is the one that stops under him and waits; the next two have gone by under him */
@@ -212,14 +218,15 @@ export const leftOf = (b: Back): number => (b.phase === 'up' ? b.hold - b.stood 
 export function sinkNow(b: Back): void { if (b.phase === 'up' || b.phase === 'rise') { b.phase = 'sink'; b.t = 0; } }
 export function riseNow(b: Back): void { if (b.phase === 'under') { b.phase = 'rise'; b.t = 0; b.stood = 0; } }
 /**
- * one step of holding him: `counts`: his weight counts (a ride only once it is there), `returns`: down there it comes up again by itself. Its top
+ * one step of holding him: `counts`: his weight counts (a ride only once it is there), `runs`: it counts with him on it or not;
+ * `returns`: down there it comes up again by itself. Its top
  * follows; whoever stands on it goes down with it, so he has that long too
  */
-export function stepHold(b: Back, dt: number, on: boolean, easy: boolean, o: { counts?: boolean; returns?: boolean } = {}): void {
+export function stepHold(b: Back, dt: number, on: boolean, easy: boolean, o: { counts?: boolean; returns?: boolean; runs?: boolean } = {}): void {
   b.off = on ? 0 : b.off + dt;
   b.on = on;
   if (b.phase === 'up') {
-    if (on) b.stood += o.counts === false ? 0 : dt; else b.stood = Math.max(0, b.stood - dt);
+    if (o.runs) b.stood += dt; else if (on) b.stood += o.counts === false ? 0 : dt; else b.stood = Math.max(0, b.stood - dt);
     if (b.stood >= b.hold) { b.phase = 'sink'; b.t = 0; }
   } else {
     b.t += dt;
@@ -236,7 +243,7 @@ export function stepHold(b: Back, dt: number, on: boolean, easy: boolean, o: { c
 export interface HerdPlan {
   gap: number;
   /** each line's backs: their middles where the line sets off, how long each holds him and how late it comes (s, this setting's), and how far the line strolls */
-  lines: Array<{ who: Who[]; at: number[]; by: number; hold: number[]; late: number[] }>;
+  lines: Array<{ who: Who[]; at: number[]; by: number; hold: number[]; late: number[]; tired: number[] }>;
   /** the arches he hangs from, one between each two lines */
   arches: Array<{ x0: number; x1: number; mid: number }>;
   /** the far bank's lip */
@@ -253,8 +260,8 @@ export function herdPlan(r: HerdRow, easy: boolean): HerdPlan {
   r.lines.forEach((l, k) => {
     const at: number[] = [], own = l.backs.map(backOf);
     let x = k === 0 ? from : arches[k - 1].mid - (WHO[own[0]?.who]?.w ?? 0) / 2;
-    own.forEach((q, i) => { const w = WHO[q.who]?.w ?? 0; if (i || k === 0) x += (q.gap === undefined ? gap : easy ? Math.min(gap, share(q.gap)) : q.gap) - gap; at.push(x + w / 2); x += w + gap; });
-    lines.push({ who: own.map((q) => q.who), at, by: l.by, hold: own.map((q) => holdOf(q.hold ?? (q.who === 'calf' ? r.calf : undefined) ?? r.hold ?? HERD.hold, easy)), late: own.map((q) => (easy ? 0 : q.late ?? 0)) });
+    own.forEach((q, i) => { const w = WHO[q.who]?.w ?? 0; if (i || k === 0) x += (easy ? gap : q.gap ?? gap) - gap; at.push(x + w / 2); x += w + gap; });
+    lines.push({ who: own.map((q) => q.who), at, by: l.by, hold: own.map((q) => holdOf(q.hold ?? (q.who === 'calf' ? r.calf : undefined) ?? r.hold ?? HERD.hold, easy)), late: own.map((q) => (easy ? 0 : q.late ?? 0)), tired: own.map((q) => (easy ? 0 : q.tired ?? 0)) });
     from = x + l.by;
     if (k < r.lines.length - 1) { const mid = at[at.length - 1] + l.by; arches.push({ x0: mid - HERD.arch, x1: mid + HERD.arch, mid }); }
   });
@@ -355,6 +362,13 @@ export function neighbourFaults(rows: readonly NeighbourRow[], herds: readonly H
         if (q.hold !== undefined && !(q.hold >= HOLD.least && q.hold <= 7)) bad.push(`${one}, holds him ${s1(q.hold)}: ${HOLD.least} to 7`);
         if (q.gap !== undefined && !(q.gap >= HERD.gapLeast && q.gap <= HOP.normal)) bad.push(`${one}, lies ${q.gap} px off: ${HERD.gapLeast} to ${HOP.normal}, one hop`);
         if (q.gap !== undefined && k > 0 && j === 0) bad.push(`${one}, comes up under him as he hangs: no gap of its own`);
+        if (q.tired !== undefined) {
+          const past = own[j + 1], over = past ? Math.round(at[j + 1] - at[j - 1] - (WHO[who[j - 1]]?.w + WHO[who[j + 1]].w) / 2) : 0;
+          if (!(q.tired >= TIRED.least && q.tired <= TIRED.most)) bad.push(`${one}, is tired and has ${s1(q.tired)} left: ${TIRED.least} to ${TIRED.most}`);
+          if (j === 0 || (k > 0 && j === 1)) bad.push(`${one}, is tired, and he has not stood on one before her to see it: not there`);
+          else if (!past || past.late !== undefined || past.tired !== undefined) bad.push(`${one}, is tired, and nobody rested is up past her: he has no choice`);
+          else if (plan.lines[k].tired[j] > 0 && over > TIRED.over) bad.push(`${one}, is tired, and it is ${over} px over her to the next: two jumps take him ${TIRED.over}`);
+        }
         if (q.late !== undefined && (j === 0 || (k > 0 && j <= HERD.ahead))) bad.push(`${one}, is late, and ${j === 0 && k === 0 ? 'nobody is before it' : 'it goes by under the arch'}: not there`);
         else if (q.late !== undefined && !(q.late > 0 && prev && q.late + HOLD.rise + LATE_SEEN <= prev + 1e-9)) bad.push(`${one}, is up ${s1(q.late + HOLD.rise)} after he steps on the one before, and that holds him ${s1(prev ?? 0)}: up ${s1(LATE_SEEN)} or more before it goes`);
       });

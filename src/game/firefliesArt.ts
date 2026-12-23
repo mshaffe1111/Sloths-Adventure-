@@ -108,13 +108,14 @@ export function stampBug(ctx: G, name: BugFrame, x: number, y: number, k = 1, a 
   if (a < 1) ctx.globalAlpha = g;
 }
 
-/** Flicker's middle at (x, y), facing `face` */
-export function drawFlicker(ctx: G, x: number, y: number, face: number, how: 'glow' | 'lead' | 'happy', t: number, k = 1): void {
-  stampBug(ctx, 'halo', x, y, 0.62 * k * (1 + 0.05 * Math.sin(t * 3.1)));
+/** Flicker's middle at (x, y), facing `face`; `lit`: how much he shines (0..1; dimmed, he is a small gray bird that sits still) */
+export function drawFlicker(ctx: G, x: number, y: number, face: number, how: 'glow' | 'lead' | 'happy', t: number, k = 1, lit = 1): void {
+  stampBug(ctx, 'halo', x, y, 0.62 * k * (1 + 0.05 * Math.sin(t * 3.1)), lit);
   const seq = FLICKER_SEQ[how], name = seq[Math.floor(t * FLICKER_ANIM_FPS) % seq.length];
   ctx.save();
   ctx.translate(x, y);
   if (face < 0) ctx.scale(-1, 1);
+  if (lit < 1) ctx.globalAlpha *= 0.25 + 0.75 * lit;
   const drew = FLICKER_CLIPS.draw(ctx, name, (FLICKER_H * k) / FLICKER_ANIM_H);
   ctx.restore();
   if (!drew) stampBug(ctx, 'fly', x, y, 1.4 * k);
