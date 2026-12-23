@@ -5,11 +5,13 @@
  * over each storey. Place n belongs to stone n % 3, counted through the whole wall, so each stone's next place is three up. The third stone is sleepy.
  *   `window.__play('7-88')` or `?fixture=climb-stones`   one storey
  *   `window.__play('7-89')` or `?fixture=climb-three`    three storeys
+ *   `window.__play('7-91')` or `?fixture=climb-fourteen` their fourteenth storey: the stone with three teeth at 82, a nose at 70 that throws him to 530, that
+ *                            stone's next place at 430, two stones over it, the floor at 677. Held sideways the view opens till it holds both its places
  */
 import type { DirectLayout, Floor, Setting } from './lay.ts';
 import { STONE, type StonePlace } from '../climbStones.ts';
 
-export const CLIMB_TOY = '7-88', CLIMB_THREE = '7-89';
+export const CLIMB_TOY = '7-88', CLIMB_THREE = '7-89', CLIMB_FOURTEEN = '7-91';
 const zig = (n: number, rise: number, a = 50, b = 165) => Array.from({ length: n }, (_, i) => [i % 2 ? b : a, Math.round((i + 1) * rise)] as const);
 const FIVE = [[300, 82], [378, 165], [300, 248], [378, 330], [300, 412]] as const;
 /** a storey: how high, the stones' places and the long way (px from the shaft's left wall, px over the storey's floor) */
@@ -44,3 +46,15 @@ export function climbToyLayout(_s: Setting, what: ClimbToy = 'one'): DirectLayou
     }],
   };
 }
+
+/** the fourteenth storey's floor (y) */
+export const FOURTEEN = 1200;
+export const fourteenLayout = (_s?: Setting): DirectLayout => ({
+  width: 1120, height: FOURTEEN + 200, spawn: { x: 300, floor: FOURTEEN }, exit: { x: 960, floor: FOURTEEN - 677 }, gray: true,
+  beats: [{
+    name: 'the fourteenth', x0: 0, x1: 1120,
+    floors: [{ x0: 0, x1: 240, y: 0, style: 'moss_stone' }, { x0: 240, x1: 660, y: FOURTEEN, style: 'moss_stone' }, { x0: 660, x1: 1120, y: FOURTEEN - 677, style: 'moss_stone' }, { x0: 240, x1: 660, y: FOURTEEN - 677, style: 'moss_stone', thin: 30 }],
+    noses: [{ x: 500, y: FOURTEEN - 70, rise: 460, small: 0.7 }],
+    climbStones: [{ x0: 240, x1: 660, stones: [{ places: [{ x: 540, y: FOURTEEN - 595 }], sleepy: 0.8 }, { places: [{ x: 618, y: FOURTEEN - 512 }] }, { places: [{ x: 618, y: FOURTEEN - 82 }, { x: 540, y: FOURTEEN - 430 }, { x: 400, y: FOURTEEN - 800 }] }] }],
+  }],
+});

@@ -1,17 +1,17 @@
 /**
  * THE STONES THAT CLIMB WITH HIM on the real page (ENG-W6LEAF; src/game/climbStones.ts), 390x844 and 844x390 at 2x, both shapes at once:
- *   node tools/engine/climbshoot.mjs <out dir> [port]      (a server already on the port is used)
+ *   node tools/engine/climbshoot.mjs <out dir> [port] [one|fourteen]      (LOW=1: a very low screen held sideways, 844x300, alone) (a server already on the port is used)
  * He is set down before each toe and played on with keys; the game's clock is stepped, so a still is the same each time.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');
-const [out, port = '5461'] = process.argv.slice(2), url = `http://127.0.0.1:${port}/`, sleep = (ms) => new Promise((r) => setTimeout(r, ms)), toy = '7-88';
+const [out, port = '5461', what = 'one'] = process.argv.slice(2), url = `http://127.0.0.1:${port}/`, sleep = (ms) => new Promise((r) => setTimeout(r, ms)), toy = what === 'fourteen' ? '7-91' : '7-88';
 if (!out) throw new Error('climbshoot.mjs <out dir> [port]');
 fs.mkdirSync(out, { recursive: true });
 const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] }), errors = [];
-await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].map(async ([name, w, h]) => {
+await Promise.all((process.env.LOW ? [['low', 844, 300]] : [['upright', 390, 844], ['sideways', 844, 390]]).map(async ([name, w, h]) => {
   const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }), page = await ctx.newPage(), kb = page.keyboard;
   await ctx.route(/script\.google\.com/, (r) => r.abort());
   page.on('pageerror', (e) => errors.push(`${name}: ${e.message.slice(0, 200)}`));
@@ -37,6 +37,15 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].map(async ([na
     await till(() => window.__engine().player.grounded, null, 2000);
     if (await page.evaluate((y) => window.__engine().player.y > y - 60, y)) console.log(name, 'MISSED the ledge at', x);
   };
+  if (what === 'fourteen') {
+    const F = 1200, set = async (x, y) => { await page.evaluate(([x, y]) => Object.assign(window.__engine().player, { x, y, vx: 0, vy: 0, grounded: true }), [x, y]); };
+    await set(618, F - 82); await step(1000); await shot('f1-on-it-and-where-to');
+    await set(500, F - 70); await step(700); await shot('f2-on-the-nose-it-waits');
+    await till(() => !window.__engine().player.grounded, null, 4000); await step(260); await shot('f3-thrown');
+    await kb.down('ArrowRight'); await till(() => window.__engine().player.x > 522, null, 1500); await kb.up('ArrowRight'); await till(() => window.__engine().player.grounded, null, 3000); await step(200); await shot('f4-caught');
+    await ctx.close();
+    return;
+  }
   const A = 540, B = 618, F = 915;
   const put = async (x, y) => { await page.evaluate(([x, y]) => Object.assign(window.__engine().player, { x, y, vx: 0, vy: 0, grounded: true }), [x, y]); };
   await put(450, F); await step(1500); await shot('1-the-shaft');
@@ -46,6 +55,7 @@ await Promise.all([['upright', 390, 844], ['sideways', 844, 390]].map(async ([na
   await put(450, F); await step(1600); await put(A, F - 82); await step(500); await kb.down('ArrowRight'); await kb.down('ArrowUp'); await is(0, 'in', 0.05); await shot('4-he-hops-off-it-goes');
   await kb.up('ArrowUp'); await till((x) => window.__engine().player.x > x, B - 26, 1500); await kb.up('ArrowRight'); await step(700);
   await put(B, F - 165); await step(400); await shot('5-on-the-second');
+  await put(450, F); await step(1600); await put(A, F - 82); await step(300); await put(B, F - 165); await step(900); await shot('5b-it-breathes-in-the-wall');
   await put(290, F - 225); await step(200); await shot('6-the-other-way-they-heard-him');
   await is(1, 'rest'); await is(2, 'rest'); await step(200); await shot('7-and-came');
   await put(450, F); await step(120); await shot('8-fallen-they-come-back');

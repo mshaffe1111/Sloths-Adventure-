@@ -2,15 +2,15 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import './headlessDom.ts';
 import { DT, type Pad, type RealPlay } from './realPlay.ts';
-import { CLIMB_ROW as T, CLIMB_TOY, climbPlaces, climbToyLayout, type ClimbToy } from './direct/climbStonesHarness.ts';
+import { CLIMB_ROW as T, CLIMB_TOY, FOURTEEN, climbPlaces, climbToyLayout, fourteenLayout as fourteen, type ClimbToy } from './direct/climbStonesHarness.ts';
 import { layDirect } from './direct/lay.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
-import { STONE, climbFaults, nextShown, outNow, own, stoneFace, type ClimbRow } from './climbStones.ts';
+import { STONE, climbFaults, nextShown, outNow, own, stoneFace, wallBreath, type ClimbRow } from './climbStones.ts';
 import { setBreath } from './faceStone.ts';
 import { climbSim, play } from '../../tools/difficulty/climbHand.ts';
 import { chairToy } from './direct/chairsToy.ts';
 import { validateStage } from './levelCheck.ts';
-import type { DirectLayout, Setting } from './direct/lay.ts';
+import type { Setting } from './direct/lay.ts';
 import type { ClimbStonesPiece } from './pieces/climbStonesPiece.ts';
 
 const S = ['normal', 'easy'] as const, HOLD = { normal: 2, easy: 2.5 } as const;
@@ -42,13 +42,14 @@ for (const s of S) test(`${s}: he lands, its eyes and the eyes where it goes ope
   assert.deepEqual([q.plat(0).x, q.plat(0).y], [q.P.places[3].x - STONE.w / 2, q.P.places[3].y]);
 });
 
-test('the moment he hops off it goes, it does not sit its time out; and he comes up through it as through any thin ledge', () => {
+test('the moment he hops off it goes, it does not sit its time out; it is out at its next place a breath after his tread', () => {
   const q = toy('normal');
   on(q, 0);
   q.sim.wait(0.5);
   q.sim.frame({ press: true, jump: true });
   until(q.sim, { jump: true }, () => q.run(0).phase === 'in', 0.2);
-  until(q.sim, {}, () => q.run(0).phase === 'rest', 1);
+  on(q, 1);
+  until(q.sim, {}, () => q.run(0).phase === 'rest', 3);
   assert.equal(q.run(0).at, 1);
 });
 
@@ -108,7 +109,7 @@ test('the sleepy one takes its own time in the wall, and yawns there', () => {
   until(q.sim, {}, () => q.run(2).phase === 'in', 0.3);
   const t = q.sim.t; let yawn = 0;
   while (q.run(2).phase === 'in') { yawn = Math.max(yawn, stoneFace(q.stone(2), q.run(2)).yawn); q.sim.frame({}); }
-  assert.ok(Math.abs(q.sim.t - t - T.sleepy) < 0.08 && yawn > 0.9);
+  assert.ok(Math.abs(q.sim.t - t - (q.run(2).hold - 0.07) - T.sleepy) < 0.12 && yawn > 0.9, `${(q.sim.t - t).toFixed(2)}`);
 });
 
 test('THE GUARD: under his feet a stone whose next place he cannot see holds its breath, eyes open, for as long as that takes; behind the bar is not seen', () => {
@@ -134,34 +135,27 @@ test('late thumbs have the time: a child\'s hand that knows the rule is at the t
   setBreath(null);
 });
 
-/** DIRECT-52's fourteenth storey: a round stone at 82, a nose at 70 worth 530, that stone's next place at 430, two more over it, the floor at 677 */
-const FOURTEEN = 1200;
-const fourteen = (): DirectLayout => ({
-  width: 1120, height: FOURTEEN + 200, spawn: { x: 300, floor: FOURTEEN }, exit: { x: 960, floor: FOURTEEN - 677 }, gray: true,
-  beats: [{
-    name: 'the fourteenth', x0: 0, x1: 1120,
-    floors: [{ x0: 0, x1: 240, y: 0, style: 'moss_stone' }, { x0: 240, x1: 660, y: FOURTEEN, style: 'moss_stone' }, { x0: 660, x1: 1120, y: FOURTEEN - 677, style: 'moss_stone' }, { x0: 240, x1: 660, y: FOURTEEN - 677, style: 'moss_stone', thin: 30 }],
-    noses: [{ x: 500, y: FOURTEEN - 70, rise: 460, small: 0.7 }],
-    climbStones: [{ x0: 240, x1: 660, stones: [{ places: [{ x: 618, y: FOURTEEN - 82 }, { x: 540, y: FOURTEEN - 430 }, { x: 400, y: FOURTEEN - 800 }] }, { places: [{ x: 618, y: FOURTEEN - 512 }] }, { places: [{ x: 540, y: FOURTEEN - 595 }], sleepy: 0.8 }] }],
-  }],
-});
-
 test('THE NOSE: landing on it leaves every stone of its storey where it is, so the one he sent up is there to catch him; and the level check finds the way too', () => {
-  for (const s of S) {
+  for (const wide of [false, true]) for (const s of S) {
     setBreath(null);
-    const sim = chairToy(CLIMB_TOY, fourteen, s), piece = (sim.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'climbStones') as unknown as ClimbStonesPiece, r = () => piece.runs[0][0];
+    const sim = chairToy(CLIMB_TOY, fourteen, s), e = sim.e as unknown as Record<string, unknown>;
+    // (his own screen, upright and sideways: its next place is 348 px up, and he sees it from the first frame)
+    delete e.updateCamera; e.viewCssW = wide ? 844 : 390; e.viewCssH = wide ? 390 : 844;
+    sim.stand(300, FOURTEEN); sim.wait(1.5);
+    const piece = (sim.e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'climbStones') as unknown as ClimbStonesPiece, r = () => piece.runs[0][2];
     sim.stand(618, FOURTEEN - 82); sim.frame({}); sim.frame({});
     assert.equal(r().phase, 'breath');
     // (a hop off it to the left, on to the nose)
     sim.frame({ left: true, press: true, jump: true });
     until(sim, { left: true }, () => sim.p.x < 552); until(sim, { right: true }, () => sim.p.vx > -20, 1); until(sim, {}, () => sim.p.grounded);
     assert.equal(sim.p.y, FOURTEEN - 70, 'on the nose');
-    sim.wait(1.2);
-    assert.deepEqual([r().phase, r().at], ['rest', 1], 'it stays up there');
+    sim.wait(s === 'easy' ? 2.35 : 1.85);
+    assert.ok(r().at === 1 && r().phase !== 'in', `it is up there, or just coming out, and is not called back (${r().phase} ${r().at})`);
     until(sim, {}, () => !sim.p.grounded, 3);
     until(sim, { right: true }, () => sim.p.x > 520, 2);
     until(sim, {}, () => sim.p.grounded, 3);
     assert.equal(sim.p.y, FOURTEEN - 430, `${s}: caught by it`);
+    assert.ok(piece.waited < 0.1, `${wide ? 'sideways' : 'upright'}: it waited ${piece.waited.toFixed(2)} s for its next place to be seen`);
     // (one that has left the storey altogether is called back by the nose as by any floor)
     sim.stand(500, FOURTEEN - 70); sim.wait(0.1);
     Object.assign(r(), { phase: 'rest', at: 2, t: 0, on: false });
@@ -175,21 +169,18 @@ test('THE NOSE: landing on it leaves every stone of its storey where it is, so t
   assert.deepEqual(validateStage(layDirect(threadFixtureLevel(CLIMB_TOY), fourteen(), 'normal')).errors.filter((e) => /reach/.test(e)), []);
 });
 
-test('when one he hopped off comes out is one word: quick, or late, its breath counted out from his tread', () => {
-  const K = STONE as { comes: 'quick' | 'late' }, was = K.comes, took = (): number => {
-    const q = toy('normal'); on(q, 0); const t = q.sim.t; q.sim.wait(0.5); q.sim.frame({ press: true, jump: true });
-    until(q.sim, {}, () => q.run(0).phase === 'in', 0.3); assert.ok(q.sim.t - t < 0.8, 'it goes at once either way'); on(q, 1);
-    until(q.sim, {}, () => q.run(0).phase === 'out', 4); return q.sim.t - t;
-  };
-  try { K.comes = 'quick'; const a = took(); K.comes = 'late'; const b = took(); assert.ok(a < 1, `quick: ${a.toFixed(2)}`); assert.ok(Math.abs(b - 2 - STONE.gone) < 0.12, `late: ${b.toFixed(2)}`); } finally { K.comes = was; }
-});
-
-test('a stone marked `unseen` takes its breath even where its next place is out of his view', () => {
-  const q = toy('normal'), e = q.sim.e as unknown as { camera: { x: number; y: number }; updateCamera?: () => void }, L = q.piece.rows[0].stones[0] as { unseen?: true };
-  q.sim.wait(1);
-  e.updateCamera = () => { e.camera.x = T.left; e.camera.y = q.P.places[3].y + 40; };
-  L.unseen = true;
-  try { on(q, 0); q.sim.wait(2.2); assert.notEqual(q.run(0).phase, 'breath'); } finally { delete L.unseen; }
+test('hopped off, it goes at once and comes out late: when its breath is over, counted from his tread, and he sees it breathe in the wall till then', () => {
+  for (const s of S) for (const wait of [0.3, 1.2]) {
+    const q = toy(s); on(q, 0);
+    const t = q.sim.t; q.sim.wait(wait); q.sim.frame({ press: true, jump: true });
+    until(q.sim, {}, () => q.run(0).phase === 'in', 0.3);
+    assert.ok(q.sim.t - t < wait + 0.25, 'it goes at once');
+    on(q, 1);
+    let was = 0, low = 1, high = 0;
+    while (q.run(0).phase === 'in') { const b = wallBreath(q.run(0)); assert.ok(b.near >= was, 'its light only ever grows'); was = b.near; low = Math.min(low, b.chest); high = Math.max(high, b.chest); q.sim.frame({}); }
+    assert.ok(was > 0.9 && high > 0.8 && low < 0.3, `${was} ${low} ${high}`);
+    assert.ok(Math.abs(q.sim.t - t - HOLD[s] - STONE.gone) < 0.12, `${s}: out ${(q.sim.t - t).toFixed(2)} s after his tread`);
+  }
 });
 
 test('what is wrong with a shaft is said in words, and the lay refuses it', () => {

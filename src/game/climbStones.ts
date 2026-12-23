@@ -1,7 +1,8 @@
 /**
  * climbStones — THE STONES THAT CLIMB WITH HIM (7-2; ENG-W6LEAF; DIRECT-52's rule, climbed on their page DIRECT-72/water). A thin ledge with a face stands
  * out of the wall behind him. He lands on it: its eyes open, and in the same frame two eyes open in the wall where it will come out next. A breath later
- * (faceStone.ts breathNow), or the moment he hops off, it is quick: into the wall and out at its next place. The WALL never moves, so nothing can close on
+ * (faceStone.ts breathNow) it is quick: into the wall and out at its next place. Hopped off sooner, it goes in at once, and still comes out only when its breath
+ * is over: he sees it breathe there, in the wall. The WALL never moves, so nothing can close on
  * him, and the stone never pushes him: he stands on it or he drops. Its places are a list the level writes, in the order it takes them: one stone or three.
  * Pure: no canvas, no engine. Run by pieces/climbStonesPiece.ts, drawn by climbStonesArt.ts, laid by direct/lay.ts Beat.climbStones.
  *
@@ -25,9 +26,6 @@ export const STONE = {
   slide: 0.16, gone: 0.25, back: 0.35,
   /** a sleepy one yawns for this share of its time in the wall */
   yawn: 0.8,
-  /** WHEN ONE HE HOPPED OFF COMES OUT: 'quick', STONE.gone after it went in (the lead, 12-23 4:12 PM: whoever keeps moving flows); 'late', its breath counted
-   *  out from his tread first (DIRECT-52, 4:18 PM: a face answers late; the hands then wait 0.3 to 0.5 s for one). One word, till the lead has ruled */
-  comes: 'quick' as 'quick' | 'late',
   /** out this far (a share) it can be stood on */
   solid: 0.3,
   /** it shivers this long before it goes (s) */
@@ -38,8 +36,7 @@ export const STONE = {
 
 /** one place: the ledge's middle and its top */
 export interface StonePlace { x: number; y: number }
-export interface Stone { places: readonly StonePlace[]; w?: number; /** SLEEPY: it is this long in the wall instead of STONE.gone (s), and yawns first */ sleepy?: number;
-  /** under his feet its breath begins at his tread even where its next place is out of his view: for a throw so high that no view holds both */ unseen?: true }
+export interface Stone { places: readonly StonePlace[]; w?: number; /** SLEEPY: it is this long in the wall instead of STONE.gone (s), and yawns first */ sleepy?: number }
 /** ONE SHAFT: its two walls, and its stones, each with its own look by where it stands in the list */
 export interface ClimbRow { x0: number; x1: number; stones: readonly Stone[] }
 export interface ClimbLaid extends ClimbRow { ids: number[] }
@@ -60,7 +57,7 @@ export function own(places: readonly StonePlace[], y: number, at: number): numbe
  *  next place is in his view; the breath's length now (s) */
 export interface StoneNow { y: number; on: boolean; ground: boolean; other: boolean; seen: boolean; breath: number;
   /** he stands on a nose: the top of its storey (y). A stone no higher than that is left alone (unset: he does not) */ storey?: number }
-export function stepStone(l: Pick<Stone, 'places' | 'sleepy' | 'unseen'>, r: StoneRun, dt: number, now: StoneNow): StoneEvent {
+export function stepStone(l: Pick<Stone, 'places' | 'sleepy'>, r: StoneRun, dt: number, now: StoneNow): StoneEvent {
   const P = l.places, eps = dt * 0.01, trod = now.on && !r.on, gap = l.sleepy ?? STONE.gone;
   const send = (to: number, wait: number): StoneEvent => { r.phase = 'in'; r.t = 0; r.to = to; r.wait = Math.max(STONE.slide, wait); return 'in'; };
   const hears = (his: boolean): StoneEvent => { r.phase = 'breath'; r.t = 0; r.hold = now.breath; r.trod = his; r.to = his ? Math.min(r.at + 1, P.length - 1) : own(P, now.y, r.at); return 'heard'; };
@@ -76,16 +73,17 @@ export function stepStone(l: Pick<Stone, 'places' | 'sleepy' | 'unseen'>, r: Sto
   if (r.phase === 'breath') {
     // (hopped on after all, while it was coming after him: now it is his)
     if (trod && !r.trod) { r.trod = true; r.to = Math.min(r.at + 1, P.length - 1); }
-    // (the moment he hops off, it goes; and it goes to him if he has come down under it meanwhile)
-    if (left && r.trod) return send(r.to, STONE.comes === 'late' ? r.hold - r.t + gap : gap);
+    // (the moment he hops off, it goes; it comes out when its breath is over, counted from his tread, and then its time in the wall: a face answers late.
+    //  The lead, 12-23 4:29 PM)
+    if (left && r.trod) return send(r.to, r.hold - r.t + gap);
     // (he has come back down under one that was coming after him: it is where he needs it, and shuts its eyes again)
     if (!r.trod && !stays && (r.to = own(P, now.y, r.at)) === r.at) { r.phase = 'rest'; r.t = 0; return null; }
-    if (r.t > 0 || !r.trod || now.seen || l.unseen) r.t += dt;
+    if (r.t > 0 || !r.trod || now.seen) r.t += dt;
     return r.t >= r.hold - eps ? send(r.to, gap) : null;
   }
   r.t += dt;
   if (r.phase === 'in') {
-    if (now.ground && !stays) { const n = own(P, now.y, r.to); if (n !== r.to && P[r.to].y < P[n].y) r.to = n; }
+    if (now.ground && !stays) { const n = own(P, now.y, r.to); if (n !== r.to && P[r.to].y < P[n].y) { r.to = n; r.wait = Math.min(r.wait, r.t + STONE.back); } } // (fallen: at once, whatever breath it still had)
     if (r.t >= r.wait - eps) { r.at = r.to; r.phase = 'out'; r.t = 0; return 'out'; }
   } else if (r.t >= STONE.slide - eps) { r.phase = 'rest'; r.t = 0; r.on = false; r.trod = false; }
   return null;
@@ -95,6 +93,9 @@ export const outNow = (r: StoneRun): number => (r.phase === 'in' ? Math.max(0, 1
 export const ledgeAt = (l: Pick<Stone, 'w'>, p: StonePlace): { x: number; w: number } => { const w = l.w ?? STONE.w; return { x: p.x - w / 2, w }; };
 /** the place whose eyes are open in the wall now, or null (one that goes in where it stands and comes out there again shows none) */
 export const nextShown = (l: Pick<Stone, 'places'>, r: StoneRun): StonePlace | null => ((r.phase === 'breath' && r.to !== r.at) || r.phase === 'in' ? l.places[r.to] : null);
+
+/** how near it is to coming out, while it is in the wall (0..1), and how it breathes there (0..1, in and out): what he sees while he waits for it */
+export const wallBreath = (r: StoneRun): { near: number; chest: number } => (r.phase === 'in' ? { near: Math.min(1, r.t / r.wait), chest: 0.5 - 0.5 * Math.cos((r.t / Math.max(0.5, r.wait / Math.max(1, Math.round(r.wait / 0.9)))) * Math.PI * 2) } : { near: 0, chest: 0 });
 
 /** its face: eyes 0 shut .. 1 wide; how hard it is about to go (0..1); a yawn (0..1); how much it starts at hearing him (0..1) */
 export interface StoneLook { open: number; shiver: number; yawn: number; start: number }
