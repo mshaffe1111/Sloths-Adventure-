@@ -115,7 +115,10 @@ test('a fall puts him back beside Flicker, no further than 900 px; Easy loses no
     run(r, 2.4);
     const at = w.back!, hp = r.p.hp;
     assert.ok(at && w.mode === 'sit');
-    // (into the dark at the pool's near edge)
+    // (he has stood on the far bank since: the last ledge he left is there, and he is put back to Flicker all the same)
+    put(r, T.three.x1 + 70);
+    run(r, 0.7);
+    run(r, 0.3, { left: true });
     put(r, T.three.x1 - 500, TOP - 20);
     w.lanterns[2].k = 0; (w as unknown as { ember: number }).ember = -1; r.p.vy = 300;
     run(r, 0.6);
