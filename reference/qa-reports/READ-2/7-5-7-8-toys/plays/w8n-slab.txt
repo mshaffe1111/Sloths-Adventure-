@@ -1,1 +1,23 @@
-upright Normal: UP in 122 s; kept knocks 1
+16 s hopped from the stone at -23 h0 friend in0 waits out 1000 trod 0000 log knock A|knock A|knock A
+26 s hopped from the stone at -310 h0 friend in0 waits out 1000 trod 0000 log pushes A|out A|sits in0
+67 s hopped from the stone at 28 h240 friend in0 waits out 1000 trod 1000 log knock A|knock A|tread one
+67 s on the shelf at 28 h240 friend in0 waits out 1000 trod 1000 log knock A|knock A|tread one
+68 s hopped to the slab at 281 h240 friend in0 waits out 0000 trod 1000 log tread one|in A|cracks 0
+69 s knocked there at 281 h240 friend in0 rides out 0000 trod 1000 log kept B|lifts one|for good A
+70 s after the knock over the slab at 281 h125 friend in1 pushes out 1000 trod 1000 log gone 0|there in1|pushes B
+72 s after the knock over the slab at 281 h125 friend in1 waits out 1100 trod 1000 log pushes B|out B|whole 0
+73 s after the knock over the slab at 281 h125 friend in1 waits out 1100 trod 1000 log out B|whole 0|sits in1
+75 s after the knock over the slab at 281 h125 friend in1 waits out 1000 trod 1000 log whole 0|sits in1|in B
+76 s after the knock over the slab at 281 h125 friend in1 waits out 1000 trod 1000 log whole 0|sits in1|in B
+upright Normal: page.waitForTimeout: Target page, context or browser has been closed
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.screenshot: Target page, context or browser has been closed
+    at shot (/tmp/claude-0/s/006933365555/scratchpad/wt59/rd2/waysread.mjs:22:138)
+    at /tmp/claude-0/s/006933365555/scratchpad/wt59/rd2/waysread.mjs:69:71 {
+  log: []
+}
+
+Node.js v22.24.0

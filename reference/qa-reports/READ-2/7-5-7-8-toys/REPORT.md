@@ -16,4 +16,5 @@ A cure to weigh: his friend leans, or the face looks toward the wind, when he ha
 
 ## Plays
 7-5: ten short ones, upright and sideways, one to the end. 7-8: the builder's own thumb to the top upright (83 s) and sideways, and mine with wrong moves.
-**Trust:** Normal only. In 7-8 I did not manage to test skipping the first face and going up by the cracked slab: that test never started.
+**Trust:** Normal only. 
+**Skipping the first face in 7-8, tried afterwards:** he landed on the shelf and touched the face without meaning to, so a clean skip was not reached. He hopped on to the cracked slab at once and knocked early: the knock was kept, the slab broke and dropped him on the stone below, his friend came up and pushed the next stone out. No harm. The builder says a clean skip cannot get past there, by the rule and its tests; I have not seen that myself.
