@@ -1,0 +1,9 @@
+81 s on the last face at 584 h960 friend out3 waits out 1110 trod 1111 log sits out3|tread four|in D
+82 s on the last face at 584 h960 friend out4 waits out 1111 trod 1111 log for good D|out D|there out4
+84 s on the last face at 584 h960 friend out4 waits out 1111 trod 1111 log out D|there out4|sits out4
+85 s on the last face at 584 h960 friend out4 waits out 1111 trod 1111 log out D|there out4|sits out4
+85 s hops up and right at 584 h960 friend out4 waits out 1111 trod 1111 log out D|there out4|sits out4
+88 s after hopping up at 621 h960 friend out4 waits out 1111 trod 1111 log out D|there out4|sits out4
+90 s after hopping up at 621 h960 friend out4 waits out 1111 trod 1111 log out D|there out4|sits out4
+92 s after hopping up at 621 h960 friend out4 waits out 1111 trod 1111 log out D|there out4|sits out4
+upright Normal: UP in 100 s; kept knocks 1

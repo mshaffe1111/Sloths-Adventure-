@@ -1,0 +1,13 @@
+upright Normal: UP in 83 s; kept knocks 0
+sideways Normal: page.evaluate: Target page, context or browser has been closed
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.screenshot: Target page, context or browser has been closed
+    at shot (/tmp/claude-0/s/006933365555/scratchpad/wt59/tools/testlink/waysplay.mjs:22:138)
+    at /tmp/claude-0/s/006933365555/scratchpad/wt59/tools/testlink/waysplay.mjs:62:71 {
+  log: []
+}
+
+Node.js v22.24.0

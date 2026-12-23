@@ -1,0 +1,25 @@
+56 s in the wind at 41 h480 friend in1 waits out 1100 trod 1000 log out B|whole 0|sits in1
+57 s stands and does nothing in the wind at 29 h480 friend in1 waits out 1000 trod 1000 log whole 0|sits in1|in B
+59 s stands and does nothing in the wind at 29 h480 friend in1 waits out 1000 trod 1000 log whole 0|sits in1|in B
+60 s stands and does nothing in the wind at 29 h480 friend in1 waits out 1000 trod 1000 log whole 0|sits in1|in B
+62 s stands and does nothing in the wind at 29 h480 friend in1 waits out 1000 trod 1000 log whole 0|sits in1|in B
+63 s stands and does nothing in the wind at 29 h480 friend in1 waits out 1000 trod 1000 log whole 0|sits in1|in B
+65 s stands and does nothing in the wind at 29 h480 friend in1 waits out 1000 trod 1000 log whole 0|sits in1|in B
+67 s stands and does nothing in the wind at 29 h480 friend in1 waits out 1000 trod 1000 log whole 0|sits in1|in B
+67 s steps on the face and lets go at 90 h480 friend in1 waits out 1000 trod 1100 log sits in1|in B|tread two
+69 s after stepping on the face at 28 h480 friend in1 waits out 1000 trod 1000 log in B|tread two|left it two
+70 s after stepping on the face at 28 h480 friend in1 waits out 1000 trod 1000 log tread two|left it two|sits in1
+72 s after stepping on the face at 28 h480 friend in1 waits out 1000 trod 1000 log tread two|left it two|sits in1
+73 s after stepping on the face at 28 h480 friend in1 waits out 1000 trod 1000 log tread two|left it two|sits in1
+upright Normal: page.waitForTimeout: Target page, context or browser has been closed
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.screenshot: Target page, context or browser has been closed
+    at shot (/tmp/claude-0/s/006933365555/scratchpad/wt59/rd2/waysread.mjs:22:138)
+    at /tmp/claude-0/s/006933365555/scratchpad/wt59/rd2/waysread.mjs:69:71 {
+  log: []
+}
+
+Node.js v22.24.0

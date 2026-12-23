@@ -1,0 +1,10 @@
+start {"x":160,"y":800,"g":true,"hp":5} | Normal Find out who is awake. Look at their feet, then tap to knock.
+   1.2 R1050 {"x":460,"y":800,"g":true,"hp":5} | Normal Find out who is awake. Look at their feet, then tap to knock.
+   1.5 T195,300 {"x":460,"y":800,"g":true,"hp":5} | Normal
+   4.5 W3000 {"x":460,"y":800,"g":true,"hp":5} | Normal Good afternoon. Don't get up.
+  13.7 R9000 {"x":2701,"y":800,"g":true,"hp":5} | Normal
+  18.2 W4500 {"x":2701,"y":800,"g":true,"hp":5} 
+  20.8 R2500 {"x":2795,"y":800,"g":true,"hp":5} 
+  21.8 W1000 {"x":2795,"y":800,"g":true,"hp":5} 
+  25.5 R3500 {"x":2948,"y":800,"g":true,"hp":5} | Normal They held the door for you.
+  28.5 W3000 {"x":2948,"y":800,"g":true,"hp":5} 

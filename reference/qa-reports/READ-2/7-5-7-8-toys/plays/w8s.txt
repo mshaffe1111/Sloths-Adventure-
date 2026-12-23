@@ -1,0 +1,10 @@
+start {"x":490,"y":1560,"g":true,"hp":5} | ••• You are Pokey. He is the stone sentry. Knock on the worn spot. Step on a face. He is always one breath late. Play
+   0.3 W300 {"x":490,"y":1560,"g":true,"hp":5} | ••• You are Pokey. He is the stone sentry. Knock on the worn spot. Step on a face. He is always one breath late. Play
+press Play true
+   0.3 PPlay {"x":490,"y":1560,"g":true,"hp":5} | ••• You take that side. I'll race you.
+   1.5 W1200 {"x":490,"y":1560,"g":true,"hp":5} 
+   2.9 R1200 {"x":721,"y":1560,"g":true,"hp":5} | •••
+   3.2 T422,200 {"x":721,"y":1560,"g":true,"hp":5} 
+   4.7 W1500 {"x":721,"y":1560,"g":true,"hp":5} 
+   5.0 T422,200 {"x":721,"y":1560,"g":true,"hp":5} 
+   7.5 W2500 {"x":721,"y":1560,"g":true,"hp":5} 

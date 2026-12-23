@@ -1,0 +1,10 @@
+83 s inside at 500 h480 friend in2 changes out 1100 trod 1100 log out B|there in2|changes out2
+85 s waits inside and does nothing at 500 h480 friend out2 waits out 1100 trod 1100 log changes out2|there out2|shut out2
+86 s waits inside and does nothing at 500 h480 friend out2 waits out 1100 trod 1100 log there out2|shut out2|sits out2
+88 s waits inside and does nothing at 500 h480 friend out2 waits out 1100 trod 1100 log there out2|shut out2|sits out2
+89 s waits inside and does nothing at 500 h480 friend out2 waits out 1100 trod 1100 log there out2|shut out2|sits out2
+91 s waits inside and does nothing at 500 h480 friend out2 waits out 1100 trod 1100 log there out2|shut out2|sits out2
+92 s waits inside and does nothing at 500 h480 friend out2 waits out 1100 trod 1100 log there out2|shut out2|sits out2
+94 s waits inside and does nothing at 500 h480 friend out2 waits out 1100 trod 1100 log there out2|shut out2|sits out2
+95 s waits inside and does nothing at 500 h480 friend out2 waits out 1100 trod 1100 log there out2|shut out2|sits out2
+upright Normal: UP in 119 s; kept knocks 1

@@ -1,0 +1,17 @@
+start {"x":160,"y":800,"g":true,"hp":5} | Normal Find out who is awake. Look at their feet, then tap to knock.
+   9.7 R9500 {"x":2701,"y":800,"g":true,"hp":5} | Normal Find out who is awake. Look at their feet, then tap to knock.
+  11.2 W1500 {"x":2701,"y":800,"g":true,"hp":5} 
+  13.0 L1700 {"x":2224,"y":800,"g":true,"hp":5} 
+  13.7 JL400 {"x":2039,"y":800,"g":true,"hp":5} 
+  14.0 W300 {"x":2031,"y":800,"g":true,"hp":5} 
+  14.7 JL400 {"x":1846,"y":800,"g":true,"hp":5} 
+  15.0 W300 {"x":1838,"y":800,"g":true,"hp":5} 
+  15.3 T422,250 {"x":1838,"y":800,"g":true,"hp":5} 
+  17.8 W2500 {"x":1838,"y":800,"g":true,"hp":5} 
+  18.1 T422,250 {"x":1838,"y":800,"g":true,"hp":5} 
+  20.6 W2500 {"x":1838,"y":800,"g":true,"hp":5} 
+  21.1 L400 {"x":1722,"y":800,"g":true,"hp":5} 
+  21.3 W200 {"x":1722,"y":800,"g":true,"hp":5} 
+  21.7 R200 {"x":1794,"y":800,"g":true,"hp":5} 
+  22.0 T422,250 {"x":1794,"y":800,"g":true,"hp":5} 
+  24.5 W2500 {"x":1794,"y":800,"g":true,"hp":5} 

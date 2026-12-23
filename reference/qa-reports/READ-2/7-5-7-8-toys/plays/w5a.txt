@@ -1,0 +1,6 @@
+start {"x":160,"y":800,"g":true,"hp":5} | Normal Find out who is awake. Look at their feet, then tap to knock.
+   2.5 W2500 {"x":160,"y":800,"g":true,"hp":5} | Normal Find out who is awake. Look at their feet, then tap to knock.
+   5.2 R2500 {"x":847,"y":800,"g":true,"hp":5} 
+   7.8 R2500 {"x":1545,"y":800,"g":true,"hp":5} 
+  10.5 R2500 {"x":2250,"y":800,"g":true,"hp":5} 
+  13.1 R2500 {"x":2701,"y":800,"g":true,"hp":5} 

@@ -1,0 +1,6 @@
+start {"x":490,"y":1560,"g":true,"hp":5} | ••• You are Pokey. He is the stone sentry. Knock on the worn spot. Step on a face. He is always one breath late. Play
+   2.5 W2500 {"x":490,"y":1560,"g":true,"hp":5} | ••• You are Pokey. He is the stone sentry. Knock on the worn spot. Step on a face. He is always one breath late. Play
+   5.2 R2500 {"x":490,"y":1560,"g":true,"hp":5} 
+   7.8 R2500 {"x":490,"y":1560,"g":true,"hp":5} 
+  10.5 R2500 {"x":490,"y":1560,"g":true,"hp":5} 
+  13.1 R2500 {"x":490,"y":1560,"g":true,"hp":5} 
