@@ -77,6 +77,7 @@ const SCENES = {
       ['6b-the-small-light', async (n) => go(n, M.dark + 170, 1290, { wait: 1700 })],
       ['6c-three-steps', async (n) => { await h.step(2600); await h.shot(n); }],
       ['7a-the-wave', async (n) => go(n, ...by(7, 0, LIT))],
+      ['7aa-the-flag-between', async (n) => go(n, 18810, 1008, { at: 0.5, wait: 300 })],
       ['7b-the-crux', async (n) => go(n, pads[pads.length - 1].at[0].x - 110, 890, { wait: 5600 })],
       ['7bb-three-steps', async (n) => go(n, ...by(7, 3, LIT))],
       ['7bc-easy-steps', async (n) => go(n, M.crux + 560, 914, { at: 0.5, wait: 300 })],

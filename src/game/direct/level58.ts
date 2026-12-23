@@ -259,21 +259,23 @@ export function build58(s: Setting): { layout: DirectLayout; marks: Marks58 } {
 
   // 7 THE FULL ASK
   beat('7 the full ask');
-  /** flowers one after another, each on the bark before its steps, each lit as he comes to it */
-  const wave = (groups: Array<[kinds: string, ys: number[], isle?: number]>, y0: number, apart = APART) => {
+  /** flowers one after another, each on the bark before its steps, each lit as he comes to it. `rest`: that bank is this much wider, with a flag on it */
+  const wave = (groups: Array<[kinds: string, ys: number[], isle?: number, rest?: number]>, y0: number, apart = APART) => {
     const x0 = x;
     let on = y0;
-    for (const [kinds, ys, isle] of groups) {
+    for (const [kinds, ys, isle, rest = 0] of groups) {
       const f = x - ISLE / 2, y = on, from = x;
       const st = run(kinds, ys, apart);
       flower(f, y, st, { phase: paced(from - x0), pool: { x0: f - 80, x1: x } });
-      if (isle !== undefined) { bank(ISLE, isle); on = isle; }
+      if (isle !== undefined) { bank(ISLE + rest, isle); if (rest) flag(x - ISLE - rest / 2, isle); on = isle; }
     }
     b.x1 = x;
   };
   road(340, 1120, 220); petal(x - 200, 1120);
-  wave([['bllb', [1095, 1048, 1060, 1010], 1008], ['llb', [1015, 965, 940], 944], ['llb', [952, 900, 878]]], 1120);
-  road(200, 878, 60); petal(x - 60, 878); road(240, 890); petal(x - 60, 890); heart(x - 130, 890);
+  // (a flag on the first bank between: thirteen hops with none was the longest way back in the level, and a late thumb, read with
+  //  tools/difficulty/hand.ts, went back over it three or four times; 12-23)
+  wave([['bllb', [1095, 1048, 1060, 1010], 1008, 110], ['llb', [1015, 965, 940], 944], ['llb', [952, 900, 878]]], 1120);
+  road(160, 878, 60); petal(x - 60, 878); road(170, 890); petal(x - 60, 890); heart(x - 130, 890);
   {
     const lip = x;
     // (the round starts as he comes to the lip, not 3 s before it: the first leaf opens in front of him)
