@@ -2,11 +2,9 @@ import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'vite';
 import { execSync } from 'node:child_process';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import type { Plugin } from 'vite';
-// @ts-ignore (a plain .mjs tool, the live build's own plan: vite.config.ts)
-import { chunkOf, LAYERS } from '../perf/chunkplan.mjs';
 
 // The test-link build: the same game as the GitHub Pages deploy, but with relative paths and no service worker, so it runs as
 // Matt's private Claude artifact (https://claude.ai/artifact/EnK5hmtGubQeKhKEdgignb). Run it from the repo root with
@@ -32,9 +30,8 @@ function gitCommit(): string {
 // script that names it (most of them into index.js, which reached 14.6 MB of the artifact's 16 MB a file). Here, test link only, each
 // such literal becomes an import of 'x.webp?url' (the same url, or the same data: url once inlined), so the picture is a module of its
 // own and goes in the art packs below with every other one. (Template-literal names already go through import.meta.glob ?url.)
-/** pictures under this many KB are inlined (test link only; 100, not 96, since 12-23: ENG-LIGHT's six backdrops left 39 files free where 40 must be, so the
- *  fourteen or so between the two go into the packs; 112 with World 6's nine skies in, which left one file of room at 100) */
-export const INLINE_KB = 112;
+/** pictures under this many KB are inlined (test link only) */
+export const INLINE_KB = 96;
 /** an art pack's most bytes: the artifact takes 16 MB a file, and LINK-ROOM's goal keeps every file under 13 MB (build.py MAX_FILE_MB) */
 export const ART_PACK = 11_000_000;
 export const NEW_URL_ART = /new URL\(\s*(['"])([^'"`$\n]+?\.(?:webp|png))\1\s*,\s*import\.meta\.url\s*\)/g;
@@ -49,26 +46,6 @@ export function artAsImports(code: string, id: string): string | null {
   });
   return imports.length ? `${imports.join('\n')}\n${out}` : null;
 }
-/** THE GAME'S CODE IN THREE FILES (REL-51, 12-23: with World 6 on, index.js came to 6.58 MB, and build.test.ts holds every code file under 6). The live build's
- *  own layers (tools/perf/chunkplan.mjs: each imports only the ones before it), but in two packs where the live build makes a file of each: this link may
- *  hold 440 files and stood at 437. The packs are whole runs of layers in their order, so no file ever needs one that comes after it: a loop would change
- *  the order the game's code runs in (build.test.ts reads the built files for one). */
-export const CODE_CUT = 'oldgen';
-type Info = (id: string) => { importedIds?: readonly string[] } | null;
-const PICTURE = /\.(webp|png)(\?|$)/, TABLE = /[\\/]src[\\/].*(\.json|Data\.ts)(\?|$)/;
-/** a table that needs nothing but pictures and other such tables: it sits under all of the code (a *Data.ts that calls the game's code goes with the code) */
-export const plainTable = (id: string, info: Info, open: ReadonlySet<string> = new Set()): boolean =>
-  TABLE.test(id) && (info(id)?.importedIds ?? []).every((d) => PICTURE.test(d) || open.has(d) || plainTable(d, info, new Set([...open, id])));
-/** the file a module goes in; null: where the bundler puts it (the main script, or a late file of its own) */
-export function packOf(id: string, info: Info): string | null {
-  if (PICTURE.test(id)) return 'artpack';
-  if (plainTable(id, info)) return 'datapack';
-  const layer = chunkOf(id, info) as string | undefined;
-  if (!layer) return null;
-  const at = (name: string) => LAYERS.findIndex(([n]: [string]) => n === name);
-  // (react and the loader's helper are no layer: they import nothing of the game, so they sit in the first)
-  return at(layer) < at(CODE_CUT) ? 'codepack-a' : 'codepack-b';
-}
 const artImports: Plugin = {
   name: 'testlink-art-imports',
   enforce: 'pre',
@@ -80,26 +57,50 @@ const artImports: Plugin = {
   },
 };
 
+// a TOY's own page (build.py --toy faces): the same build with the toy in place of the whole app, into a folder of its own
+const TOY = process.env.TOY ?? '';
+/** the one of a toy's pictures its page opens on (build.py --first), or '' for its own first */
+const TOY_FIRST = process.env.TOY_FIRST ?? '';
+const TOY_APP: Record<string, string> = { faces: 'src/toy/FaceToyApp.tsx', dig: 'src/toy/DigToyApp.tsx', wall: 'src/toy/WallToyApp.tsx', cracks: 'src/toy/CrackToyApp.tsx' };
+if (TOY && !TOY_APP[TOY]) throw new Error(`no toy '${TOY}' (${Object.keys(TOY_APP).join(', ')})`);
+if (TOY_FIRST && !(TOY && readFileSync(TOY_APP[TOY], 'utf8').includes(`['${TOY_FIRST}', '`))) throw new Error(`toy '${TOY}' has no picture '${TOY_FIRST}' to open on`);
+const TOY_KEEPS = /\/src\/assets\/(hero|sfx|sfxrec|fonts)\/|\/title\/slab\.webp$/;
+const CLEAR_PIXEL = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYGBgAAAABQABpfZFQAAAAABJRU5ErkJggg==';
+const toyApp: Plugin = {
+  name: 'testlink-toy',
+  enforce: 'pre',
+  resolveId(source, importer) {
+    return TOY && source === './App.tsx' && importer?.endsWith('/src/main.tsx') ? path.resolve(TOY_APP[TOY]) : null;
+  },
+  // (a gray toy shows Pokey and nothing painted, and plays effects but no music: every other picture is one clear pixel and every other
+  //  sound empty, so the page is a small download on a phone and not the whole game's 187 MB)
+  load(id) {
+    const f = id.split('?')[0];
+    if (!TOY || !f.includes('/src/assets/') || TOY_KEEPS.test(f)) return null;
+    if (/\.(webp|png)$/.test(f)) return `export default ${JSON.stringify(CLEAR_PIXEL)};`;
+    return /\.(mp3|webm)$/.test(f) ? 'export default "data:audio/mpeg;base64,";' : null;
+  },
+  transformIndexHtml: { order: 'pre', handler: (html) => (TOY ? html.replace(/\s*<link rel="preload" as="image"[^>]*>/g, '').replace(/\s*<img id="boot-bg"[^>]*>/, '') : html) },
+};
+
 export default defineConfig({
   base: './',
   // the new HUD and Dot (beta) is on by default here, off on the real game (src/game/newLook.ts)
   // (a QA build: the control test, #ctest, opens here and not in the shipped game: src/game/playRecorder.ts qaBuild, UI-15)
-  define: { __GIT_COMMIT__: JSON.stringify(gitCommit()), __BUILD_TIME__: JSON.stringify(t), 'import.meta.env.VITE_QA_BUILD': JSON.stringify('1') },
-  plugins: [artImports, react(), tailwindcss()],
+  define: { __TOY_FIRST__: JSON.stringify(TOY_FIRST), __GIT_COMMIT__: JSON.stringify(gitCommit()), __BUILD_TIME__: JSON.stringify(t), 'import.meta.env.VITE_QA_BUILD': JSON.stringify('1') },
+  plugins: [...(TOY ? [toyApp] : []), artImports, react(), tailwindcss()],
   // (small pictures, under 96 KB since 11-20 LINK-ROOM (R-165.252: 479 files at 64 KB, one under build.py's 480 cap, with index.js at
   // 14.6 MB of the artifact's 16 MB a file), are inlined as data: urls, and every picture module goes in the art packs (artpack-*.js,
   // each at most ART_PACK bytes) instead of the script that imports it: 408 files, index.js 4.6 MB, the largest pack about 10 MB.
   // Before: 64 KB since 11-15 link #5 (inlined into index.js, so 64 KB was its ceiling), 48 KB 11-14, 32 KB 10-30 when the recorded music
   // took the build to 527. The test link only; the GitHub Pages build keeps them as files.)
   build: {
-    outDir: 'tools/testlink/dist',
+    outDir: TOY ? `tools/testlink/dist-toy-${TOY}${TOY_FIRST && `-${TOY_FIRST}`}` : 'tools/testlink/dist',
     emptyOutDir: true,
     // (fonts stay files: index.html preloads them by path, and an inlined one left its preload pointing at nothing)
     assetsInlineLimit: (file: string, content: Buffer) => !/\.woff2?$/.test(file) && content.length < INLINE_KB * 1024,
-    // (and the data tables, the .json and the *Data.ts frame lists, in packs of their own: index.js had come to 6.03 MB on code and tables alone, 12-23;
-    // and since the same day the code in two packs of its own: packOf)
     // (a picture module is `export default "<url>"`, its id the file with any ?url query; the packs load with index.js, as the inlined
     // pictures did inside it)
-    rollupOptions: { output: { codeSplitting: { includeDependenciesRecursively: false, groups: [{ name: (id: string, ctx: { getModuleInfo: Info }) => packOf(id, (m) => ctx.getModuleInfo(m)), maxSize: ART_PACK }] } } },
+    rollupOptions: { output: { codeSplitting: { groups: [{ name: 'artpack', test: /\.(webp|png)(\?|$)/, maxSize: ART_PACK }] } } },
   },
 });

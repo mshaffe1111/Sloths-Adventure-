@@ -5,8 +5,6 @@
  * The log, the rock, the golden seed, the leaf curtain, the branches (whole, creaking, snapped), the perch, the earth banks, the moss
  * floor and the root wall. Every draw returns false until the atlas has loaded, and the caller then draws the old shapes.
  */
-import { w6Deck } from './w6Deck.ts';
-import { drawW6Trunk, warmW6Trunk } from './w6TrunkArt.ts'; // (ENG-W6HERD)
 import { drawLeafPiece } from './leafSprites.ts';
 import { drawW5, drawW5Trunk } from './w5Art.ts';
 import { drawHungSilk } from './hungSilk.ts';
@@ -64,7 +62,6 @@ let kitWorld = 1;
 export function setKitWorld(w: number) {
   kitWorld = hasKit(w) ? w : 1;
   stageWorld = w;
-  if (w === 6) warmW6Trunk(); // (ENG-W6HERD)
 }
 /** the world being played (World 1 paints its pits: w1Pits.ts) */
 let stageWorld = 1;
@@ -1051,15 +1048,6 @@ export function drawBranchArt(ctx: CanvasRenderingContext2D, p: Platform, state:
   if (!protoArtReady()) return false;
   // (a world whose shelves are cut from its own ground sheet: the lip and bank end over the banks' soil, one baked sprite, lipShelf.ts)
   if (state === 'whole' && drawLipShelf(ctx, kitWorld, p)) return true;
-  // (World 6's thin floors are old deck planks, w6Deck.ts: whole or cracked in one picture, cut where a neighbour's begins)
-  if (kitWorld === 6 && state !== 'snapped') {
-    const d = w6Deck(p, state);
-    if (d) {
-      const x0 = Math.max(d.x, p.drawX0 ?? -Infinity), x1 = Math.min(d.x + d.w, p.drawX1 ?? Infinity), k = d.cv.width / d.w;
-      if (x1 > x0) ctx.drawImage(d.cv, (x0 - d.x) * k, 0, (x1 - x0) * k, d.cv.height, x0, d.y, x1 - x0, d.h);
-      return true;
-    }
-  }
   // (a bough that will break, in a world that borrows World 1's log: the dry one, cracked before he stands on it, and its halves)
   const dry = state !== 'whole' && showsBreak(p) && !KIT_FRAMES[kitWorld]?.branchCreak;
   const f = frameOf('branch').f;
@@ -1071,8 +1059,6 @@ export function drawBranchArt(ctx: CanvasRenderingContext2D, p: Platform, state:
   const y = p.y + 2 - (own ? measureFrame(own, 'dry')?.top ?? 0.29 : solidTop(name, 0.29)) * h;
   if (state === 'snapped') {
     const half1 = (n: 'snapL' | 'snapR', w: number, ht: number) => {
-      const deck = kitWorld === 6 ? w6Deck(p, n === 'snapL' ? 'left' : 'right') : null;
-      if (deck) { ctx.drawImage(deck.cv, n === 'snapL' ? 0 : deck.cv.width / 2 - 12, 0, deck.cv.width / 2 + 12, deck.cv.height, -deck.w / 4 - (n === 'snapL' ? 0 : 8), 0, deck.w / 2 + 8, deck.h); return; }
       const d = dry ? dryBough(n) : null;
       if (d) ctx.drawImage(d.img, d.f.x, d.f.y, d.f.w, d.f.h, -w * 0.5, 0, w, ht * 1.3);
       else blit(ctx, n, -w * 0.5, 0, w, ht * 1.3);
@@ -1270,29 +1256,6 @@ export interface BankOpen {
   underside?: boolean;
   /** a higher bank stands against this side (GAPS_MENDED's worlds): the lip's band goes over into the earth there (groundPaint.ts earthBack) */
   wallL?: boolean; wallR?: boolean;
-  /** [ENG-W6TIDE] a closed side with open air beside it for a way down: under a piece that hangs from it, to the next one or the floor (nooks) */
-  nookL?: ReadonlyArray<readonly [number, number]>; nookR?: ReadonlyArray<readonly [number, number]>;
-}
-/** [ENG-W6TIDE] the open stretches [from, to] down bank p's side, between what hangs on it and what lies at its foot. A side was open or closed, whole: under
- *  a hanging piece the wall came down as one ruler line, 6-4's two ends. Only in a stage with an hour of its own (World 6) */
-function nooks(p: Platform, banks: readonly Platform[], side: 'l' | 'r', hangs: boolean): Array<readonly [number, number]> | undefined {
-  const at = banks.filter((q) => q !== p && !q.soil && Math.abs(side === 'l' ? q.x + q.width - p.x : p.x + p.width - q.x) < 2 && q.y + q.height > p.y).sort((a, b) => a.y - b.y), out: Array<readonly [number, number]> = [];
-  let foot = Infinity;
-  for (const q of at) { if (q.y - foot >= SOIL_ROOM) out.push([foot, q.y]); foot = foot === Infinity ? q.y + q.height : Math.max(foot, q.y + q.height); }
-  // (what hangs itself, held only at its top: from its neighbour's foot down it is an open end)
-  if (hangs && foot !== Infinity && p.y + p.height - foot >= NOOK_END) out.push([foot, p.y + p.height]);
-  return out.length ? out : undefined;
-}
-/** an open end's least height under what holds it (px) */
-const NOOK_END = 24;
-/** how far the wall stands back from its line in such a stretch, `y` between a and b: broken earth, never a ruler; none where it meets the piece over it and
- *  where the floor's sand meets it */
-function nookIn(y: number, a: number, b: number, x: number, end = false): number {
-  const s = (u: number) => { const k = Math.max(0, Math.min(1, u)); return k * k * (3 - 2 * k); };
-  const n = 0.5 + 0.26 * Math.sin(y / 23 + x) + 0.16 * Math.sin(y / 9.1 + x * 1.7) + 0.08 * Math.sin(y / 4.3 + 0.6);
-  // (an open end leans back all the way down, and rounds into its underside: soilOutline)
-  if (end) return (4 + 14 * n) * s((y - a) / 22) + 26 * Math.pow(Math.max(0, Math.min(1, (y - a) / Math.max(1, b - a))), 1.4);
-  return (8 + 16 * n) * s((y - a) / 26) * s((b - y) / 22);
 }
 
 /** room for him under a bank: his collider's height (engine.ts, 48) */
@@ -1303,8 +1266,6 @@ export const SOIL_JOIN = 3;
 const UNDER_CORNER = 30, UNDER_ROUND = 110;
 /** the underside's line: up to this far above the bank's bottom in clumps, never under it (his head clears the drawn soil under it) */
 const UNDER_WOB = 18;
-/** what hangs this far over a bank's top is over it, not beside it (px) */
-const HANGS_CLEAR = 40;
 /** how much of the underside's turf (groundPaint.ts drawUnderside) is tucked up under the soil's edge (world units) */
 const UNDER_HIDE = 4;
 /** how far up from the underside its shade reaches (world units) */
@@ -1380,12 +1341,7 @@ export function soilOutline(w: number, p: Platform, open: BankOpen, viewBottom: 
     const x = right ? p.x + p.width : p.x, d = right ? 1 : -1;
     if (!(right ? open.right : open.left)) {
       const run = (right ? open.underR : open.underL) ?? 0, to = right ? open.footR : open.footL;
-      const own: Array<[number, number]> = [[x + d, soilTop], [x + d, bottom]], nook = right ? open.nookR : open.nookL;
-      if (nook) {
-        const line: Array<[number, number]> = [[x + d, soilTop]];
-        for (const [a, b] of nook) if (open.underside && b === foot) { line.push([x + d, a - 4]); for (let y = a; y < foot + 1; y += 4) line.push([x - d * nookIn(y, a - 4, foot, x, true), y]); return line; } else { const y0 = a - UNDER_WOB, y1 = b - 16; line.push([x + d, y0]); for (let y = y0 + 4; y < y1; y += 4) line.push([x - d * nookIn(y, y0, y1, x), y]); line.push([x + d, y1]); }
-        return [...line, [x + d, bottom]];
-      }
+      const own: Array<[number, number]> = [[x + d, soilTop], [x + d, bottom]];
       if (!run || to === undefined || to <= soilTop || to >= (open.underside ? foot - UNDER_CORNER : bottom)) return own;
       return [[x + d * run, soilTop], [x + d * run, to], [x + d, to], [x + d, bottom]];
     }
@@ -1420,9 +1376,8 @@ export function soilOutline(w: number, p: Platform, open: BankOpen, viewBottom: 
     }
     return out;
   };
-  const ends = (nook?: ReadonlyArray<readonly [number, number]>) => !!nook && nook[nook.length - 1][1] === foot;
-  R = upTo(R, open.right || ends(open.nookR)).map(clampY);
-  L = upTo(L, open.left || ends(open.nookL)).map(clampY);
+  R = upTo(R, open.right).map(clampY);
+  L = upTo(L, open.left).map(clampY);
   const [xr, yr] = R[R.length - 1], [xl, yl] = L[L.length - 1];
   const dR = yr - underY(xr, foot), dL = yl - underY(xl, foot);
   // (a pillar's two corners each round over its own half, as one round foot: over UNDER_ROUND both lifted its middle, a notch with a horn
@@ -2463,15 +2418,13 @@ export function bankOpen(p: Platform, banks: readonly Platform[], sig = bankSig(
   // walls, and its end pieces' lip corners showed through the banks' undercut faces above it)
   const touches = (side: 'l' | 'r') => {
     const ex = side === 'l' ? p.x : p.x + p.width;
-    // (in a stage with an hour of its own, World 6: not by what hangs clear over it, its end in line with this one's. Closed, the band ran on past the end and stopped on a cut, half a stump with it: 6-4)
-    return banks.some((q) => q !== p && !(skyHour() && q.y + q.height <= p.y - HANGS_CLEAR) && ((q.y <= p.y + 2 && (side === 'l' ? Math.abs(q.x + q.width - p.x) < 2 : Math.abs(p.x + p.width - q.x) < 2)) ||
+    return banks.some((q) => q !== p && ((q.y <= p.y + 2 && (side === 'l' ? Math.abs(q.x + q.width - p.x) < 2 : Math.abs(p.x + p.width - q.x) < 2)) ||
       (q.y < p.y && q.y + q.height >= p.y - 4 && q.x <= ex + 1 && q.x + q.width >= ex - 1)));
   };
   // the high canopy: a wall face on the side that faces the yard
   // (a hollow's hurt floor, gen2 pit 'hurt', 150-170 down, is the floor of a pit, not a yard: the bank beside it keeps its painted face,
   // as the bank across the pit does; as a wall it stood as one straight cut line down the pit's side, EN-W's stills 11-11)
-  // ([ENG-W6TIDE] nor in a stage with an hour of its own, World 6: its banks' left sides are torn earth as their right ones are; a high bank there stood in one ruler line)
-  const wallish = !EARTH_FACED.has(kitWorld) && !skyHour() && banks.some((q) => q !== p && q.pit !== 'hurt' && !q.bed /* (a water's bed, ENG-SWIM: its bank has its own painted face) */ && Math.abs(q.x + q.width - p.x) < 2 && q.y - p.y > 150);
+  const wallish = !EARTH_FACED.has(kitWorld) && banks.some((q) => q !== p && q.pit !== 'hurt' && !q.bed /* (a water's bed, ENG-SWIM: its bank has its own painted face) */ && Math.abs(q.x + q.width - p.x) < 2 && q.y - p.y > 150);
   // (a side whose neighbour is lower is a step down to it, not a drop)
   // (a low step standing on a pit's floor steps down to the floor it stands on, its end faded out into the floor's soil)
   const floor = p.soil ? banks.find((q) => q !== p && Math.abs(q.y - (p.y + p.height)) < 3 && q.x <= p.x + 2 && q.x + q.width >= p.x + p.width - 2)?.y : undefined;
@@ -2497,7 +2450,6 @@ export function bankOpen(p: Platform, banks: readonly Platform[], sig = bankSig(
   // the ceiling's own underside, groundStack.ts. Hung as well, its soil stopped at its own bottom over a second underside with the
   // backdrop between the two: 2-7's upper leg once the soil fix met the release's stacked legs, INT-R5d 11-25. The ceiling owns its end)
   if (!(cs.length && ceilingsOver(p, cs).length) && soilHangs(p, open, banks, sig)) open.underside = true;
-  if (skyHour()) { if (!open.left) open.nookL = nooks(p, banks, 'l', !!open.underside); if (!open.right) open.nookR = nooks(p, banks, 'r', !!open.underside); }
   // (A HUNG BANK IS NO WALL, ENG-THORN 12-04: a wall's face runs from its lip down to its yard, so it needs earth all the way; a bank
   // whose soil stops at its own bottom over open space has none. Without this, on a way down (storeys stacked in one column of x) a
   // 90 px bank hanging in the shaft read as a wall over any bank, however many storeys below, whose end shared its x: on 3-1 a thorn
@@ -3101,17 +3053,6 @@ export function drawProtoScene(
         for (const [key, dx, dy, w, rot, low] of CLIMB_LEAVES) drawLeafPiece(ctx, key, v.x + dx, (low ? bottom - 8 : top + 26) + dy, w, 0, { rot });
         continue;
       }
-      ctx.save();
-      ctx.beginPath();
-      ctx.rect(v.x - tw, top, tw * 2, end - top);
-      ctx.clip();
-    }
-    // (ENG-W6HERD: World 6's own broken mangrove, splinters at its top and roots at its foot: w6TrunkArt.ts)
-    if (kitWorld === 6 && !cut && !st.pillars) {
-      ctx.restore();
-      // (a ledge over its top: no break stands up through it. Under a plank, thin, it stops behind the plank itself; a bough hides its tuck)
-      const lid = platforms.find((p) => !p.broken && v.x >= p.x && v.x <= p.x + p.width && Math.abs(v.topY - p.y) < 8);
-      if (drawW6Trunk(ctx, v.x, under ?? (lid && lid.style !== 'branch' ? lid.y + 6 : top), bottom, 74, vy0, vy1, under !== undefined || !!lid)) continue;
       ctx.save();
       ctx.beginPath();
       ctx.rect(v.x - tw, top, tw * 2, end - top);

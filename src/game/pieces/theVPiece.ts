@@ -9,11 +9,11 @@ import type { OpenWaterRow } from '../openWater.ts';
 import { drawRopeTuck } from '../heroRope.ts';
 import { drawAfter, drawRiser, drawWarning, warmRings } from '../ringsArt.ts';
 import { GONE, HIM, RINGS, RINGS_HELP, RISERS, ringsAt, ringsHit, SEE, type RingsPhase, type RingsTimes } from '../ringsUp.ts';
-import { barkOf, BUMP, givenAt, hangOf, inMud, MUD_OFF, pokeTimes, standFor, TOES, V, V_HELP, V_MOMENTS, type VRow } from '../theV.ts';
+import { barkOf, hangOf, inMud, pokeTimes, standFor, TOES, V, V_HELP, V_MOMENTS, type VRow } from '../theV.ts';
 import { drawBark, drawBelly, drawBurp, drawFruit, drawGiven, drawLurk, drawMeal, drawMudBank, drawPeep, drawWake, WAKE_LONG, warmV } from '../theVArt.ts';
 
 export type VMode = 'away' | 'stroll' | 'poke' | 'hurry' | 'eat' | 'burp' | 'prod' | 'give' | 'gone';
-export interface VFruit { x: number; y: number; vy: number; state: 'hang' | 'fall' | 'in' | 'eaten'; at: number; /** his body knocks it in too */ bump: boolean }
+export interface VFruit { x: number; y: number; vy: number; state: 'hang' | 'fall' | 'in' | 'eaten'; at: number }
 /** him now, on one row: where, how fast, which way he faces, what he is doing and for how long (s) */
 export interface VNow {
   row: VRow; w: OpenWaterRow; x: number; v: number; dir: 1 | -1; mode: VMode; t: number;
@@ -74,10 +74,6 @@ export class TheVPiece implements StagePiece {
   /** the poke that had him last, till it has been asked about: whose, and did he hang there */
   private had: { q: VNow; hung: boolean } | null = null;
 
-  /** HAD, AND PUT BACK: he leaves Pokey alone from there on till Pokey has moved. A child who has laid the phone down comes back on the same low root, and
-   *  lost every heart there without a thumb on it (READ-2, 6-2; the lead: standing still at any put-back place costs nothing). Where he was put back; NaN: he has moved */
-  private spared = NaN;
-
   constructor(stage: GeneratedStage, private readonly easy: boolean) {
     this.t = pokeTimes(easy);
     this.nights = (stage.zones ?? []).filter((z) => z.kind === 'dark');
@@ -94,7 +90,7 @@ export class TheVPiece implements StagePiece {
   }
   private reset(q: VNow) {
     Object.assign(q, { x: (q.row.x0 + q.row.x1) / 2, v: 0, dir: 1, mode: 'away', t: 0, rest: V.first, turning: 0, there: 0, px: NaN, since: -1, phase: 'quiet', u: 0, top: 0, high: q.row.reach, at: 'root', second: false, meal: -1, near: NEAR.open, tail: 1, side: -1, along: 0, prodded: 0, prodX: q.row.prods?.x ?? NaN } satisfies Partial<VNow>);
-    q.fruit = (q.row.fruit ?? []).map((f) => ({ x: f.x, y: q.w.y - f.up, vy: 0, state: 'hang', at: 0, bump: !!f.bump }));
+    q.fruit = (q.row.fruit ?? []).map((f) => ({ x: f.x, y: q.w.y - f.up, vy: 0, state: 'hang', at: 0 }));
   }
   /** where somebody he prods is now, by its name (VRow.prods), for a piece that moves it */
   prodAt(name: string, x: number) { for (const q of this.now) if (q.row.prods?.name === name) q.prodX = Math.max(q.row.x0 + 12, Math.min(q.row.x1 - 12, x)); }
@@ -104,7 +100,6 @@ export class TheVPiece implements StagePiece {
     this.px = p.x; this.py = p.y;
     // (under a marked root the claw counts it; going round one he is as good as creeping)
     this.still = !hangs(p) || p.clawTurn !== undefined ? 0 : p.clawStill ?? (Math.abs(p.vx) < 5 ? this.still + dt : 0);
-    if (Math.abs(p.x - this.spared) > V.moved || (!p.grounded && p.vy < 0)) this.spared = NaN;
     let under = false, here = Infinity;
     // (there is one of him: in the stretch Pokey is nearest to, and in no other till he has gone from there)
     for (const q of this.now) here = Math.min(here, this.off(q));
@@ -123,9 +118,9 @@ export class TheVPiece implements StagePiece {
   /** how far Pokey is from a stretch (px, 0: over it) */
   private off(q: VNow): number { return Math.max(0, q.row.x0 - this.px, this.px - q.row.x1); }
   private fruits(q: VNow, dt: number, host: PieceHost) {
-    const p = host.player, hit = (p.punching && (p.attackU ?? 1) < 0.6) || p.kicking, flying = !p.grounded && !hangs(p) && !p.climbing;
+    const p = host.player, hit = (p.punching && (p.attackU ?? 1) < 0.6) || p.kicking;
     for (const f of q.fruit) {
-      if (f.state === 'hang' && hit && Math.hypot(p.x + p.facing * 40 - f.x, p.y - 40 - f.y) < 70 || (f.state === 'hang' && f.bump && flying && Math.abs(p.x - f.x) < BUMP.side && p.y - f.y > BUMP.low && p.y - f.y < BUMP.top)) { f.state = 'fall'; f.vy = -60; sound.playHitImpact(false); }
+      if (f.state === 'hang' && hit && Math.hypot(p.x + p.facing * 40 - f.x, p.y - 40 - f.y) < 70) { f.state = 'fall'; f.vy = -60; sound.playHitImpact(false); }
       else if (f.state === 'fall') {
         f.vy += 1400 * dt;
         f.y += f.vy * dt;
@@ -204,7 +199,7 @@ export class TheVPiece implements StagePiece {
     if (q.mode === 'poke') { this.poke(q, dt, host); return; }
     if (q.mode === 'prod') { this.prod(q, dt, host); return; }
     if (q.mode === 'give') { this.give(q, dt, host); return; }
-    if (r.gives && !q.given && p.grounded && givenAt(r, p.x) && Math.abs(p.y - r.gives.floor) < 8) { q.mode = 'give'; q.t = 0; q.since = -1; q.given = true; return; }
+    if (r.gives && !q.given && p.grounded && Math.abs(p.x - r.gives.x) < V.give.near && Math.abs(p.y - r.gives.floor) < 8) { q.mode = 'give'; q.t = 0; q.since = -1; q.given = true; return; }
     // (Pokey nears the place he gives it back: he leaves whatever he is at and waits there)
     if (r.gives && !q.given && Math.abs(p.x - r.gives.x) < (r.gives.ahead ?? V.give.ahead)) {
       if (q.mode !== 'stroll') this.done(q, V.first);
@@ -238,7 +233,7 @@ export class TheVPiece implements StagePiece {
     this.walk(q, Number.isNaN(wait) ? to : wait, off || !Number.isNaN(wait) ? V.speed : V.hurry, dt, host);
     // (waiting there he turns to face him, so he is ready to go)
     if (!Number.isNaN(wait) && Math.abs(q.v) < 5 && Math.abs(q.x - wait) < THERE + 2) q.dir = to > q.x ? 1 : -1;
-    q.rest = Number.isNaN(this.spared) ? q.rest - dt : Math.max(q.rest, V.first);
+    q.rest -= dt;
     // (he has walked along with him, and now they have both stopped: Pokey may notice that, before the first poke of all)
     if (!this.noticed && !off) {
       if (Math.abs(p.vx) > 40 && Math.abs(q.v) > 40) q.along += dt;
@@ -344,7 +339,7 @@ export class TheVPiece implements StagePiece {
     for (const q of this.now) {
       if (q.top < 14 || q.at === 'prod' || q.at === 'give') continue;
       const had = hangs(p) ? Math.abs(p.x - q.px) < RISERS.spear.half + HIM.half && this.toes(q) < q.top : ringsHit('spear', q.px, q.w.y, q.top, p.x, p.y);
-      if (had && !(p.swim && this.lit(q.px, host))) { this.had = { q, hung: hangs(p) }; return { amount: 1, fromX: q.px, toRoot: true, safe: (x, feet) => this.safe(x, feet) }; }
+      if (had && !(p.swim && this.lit(q.px, host))) { this.had = { q, hung: hangs(p) }; return { amount: 1, fromX: q.px, toRoot: true }; }
     }
     return null;
   }
@@ -357,11 +352,7 @@ export class TheVPiece implements StagePiece {
     return { k: `v:${q.row.x0}`, text: hung ? V_HELP : RINGS_HELP, past: q.row.x1 + 1 };
   }
   /** put back or at his flag: he comes strolling up again, and what was eaten hangs there again */
-  respawn(host: PieceHost) { for (const q of this.now) this.reset(q); this.still = 0; this.tuck = 0; this.spared = host.player.x; }
-  /** ground no spear of his reaches: off his water, dry bark, or what stands over the mud */
-  private safe(x: number, feet: number): boolean {
-    return this.now.every(({ row, w }) => x < row.x0 - MUD_OFF || x > row.x1 + MUD_OFF || feet > w.y || barkOf(row, w.y - feet) === 'dry' || inMud(row, x));
-  }
+  respawn() { for (const q of this.now) this.reset(q); this.still = 0; this.tuck = 0; }
 
   guideWants(out: Array<{ x0: number; y0: number; x1: number; y1: number }>) {
     for (const q of this.now) {

@@ -118,7 +118,7 @@ export interface GeneratedStage {
   arena?: { left: number; right: number; floor: number };
   /** mid-level respawn flags (Mario-style). `order`: the order he meets it in, on a stage laid as a LOOP (direct/lay.ts DirectLayout
    *  `flagsMet`: the way runs both ways in x, so a flag counts as further by this, never by x: gen2/tower.ts flagFurther). Unset: by x */
-  checkpoints?: Array<{ x: number; y: number; reached: boolean; order?: number; /** a swimmer passing under it takes it too, at any depth [ENG-W6TIDE] */ swim?: true; /** a golden orchid post, drawn by its own piece (w5Dare.ts) [ENG-W5F] */ post?: true; /** it saves nobody now: its orchid is taken, or it is wilted [ENG-W5F] */ closed?: true }>;
+  checkpoints?: Array<{ x: number; y: number; reached: boolean; order?: number; /** a golden orchid post, drawn by its own piece (w5Dare.ts) [ENG-W5F] */ post?: true; /** it saves nobody now: its orchid is taken, or it is wilted [ENG-W5F] */ closed?: true }>;
   /** 5-5's golden orchid posts, teapot steam and hanging baskets (w5Dare.ts; pieces/darePiece.ts) [ENG-W5F] */
   dare?: import('./w5Dare.ts').DareLaid;
   /** y of the water/pit surface; falling below it costs a life */
@@ -175,14 +175,13 @@ export interface GeneratedStage {
   ringsUp?: import('./ringsUp.ts').RingsRow[];
   /** FIREFLIES AND THE POD-LANTERNS (fireflies.ts; pieces/firefliesPiece.ts; direct/lay.ts Beat.fireflies; ENG-W6LIGHTS) */
   fireflies?: import('./fireflies.ts').FirefliesLaid[];
+  /** THE HALL HE DUG (dugHall.ts; pieces/dugHallPiece.ts; direct/lay.ts Beat.dug; ENG-W6LIGHTS): he holds any side of any square of it */
+  dug?: import('./dugHall.ts').DugHall;
   /** Dot is away for the whole level (direct/lay.ts DirectLayout.dotAway; ENG-W6LIGHTS): the engine says none of its own lines */
   dotAway?: true;
-  /** or far off from here to here (dotAway.ts) */
-  dotFar?: ReadonlyArray<import('./dotAway.ts').DotFar>;
   /** TWO IN ONE BASKET, the otters who look, and the one who sits on a stump (basketRow.ts; pieces/basketPiece.ts; ENG-W6BASKET; direct/lay.ts Beat.lunch, Beat.sits) */
   lunch?: import('./basketRow.ts').LunchRow[];
   sitters?: import('./basketRow.ts').SitRow[];
-  naps?: import('./basketRow.ts').NapRow[];
   /** THE V (theV.ts; pieces/theVPiece.ts runs and draws it; direct/lay.ts Beat.theV): who strolls under him in its gray water */
   theV?: import('./theV.ts').VRow[];
   // [ENG-W6MUD] soft mud he digs (softMud.ts, pieces/mudPiece.ts; Beat.digs); Dot's place (dotPlace.ts, pieces/dotPlacePiece.ts; Beat.dot); the jackfruit (jackfruit.ts, pieces/jackfruitPiece.ts)
@@ -198,12 +197,6 @@ export interface GeneratedStage {
   /** WHEELS HE TURNS, and the bucket chains they set going (wheels.ts; pieces/turnPiece.ts; direct/lay.ts Beat.wheels, Beat.buckets), ENG-W6TIDE */
   wheels?: import('./wheels.ts').WheelLaid[];
   buckets?: import('./wheels.ts').BucketLaid[];
-  /** RAFTS IN TANKS (tank.ts; pieces/tankPiece.ts; direct/lay.ts Beat.tanks), ENG-W6TIDE */
-  tanks?: import('./tank.ts').TankLaid[];
-  /** steps of old boards and what holds each up (boards.ts; pieces/boardsPiece.ts; direct/lay.ts Floor.boards), ENG-W6TIDE */
-  boards?: import('./boards.ts').BoardsLaid;
-  /** the wrecks: solid pieces drawn as a ship's side (hull.ts; pieces/hullPiece.ts; direct/lay.ts Floor.hull), ENG-W6TIDE */
-  hulls?: import('./hull.ts').Hull[];
   /** THORNS on the bottom of a gap (thornBed.ts; pieces/turnPiece.ts; direct/lay.ts Beat.thorns), ENG-W6TIDE */
   thorns?: import('./thornBed.ts').ThornRow[];
   /** THE ROOF LEAF and who sits in the dark (roofLeaf.ts, ENG-W6LEAF; pieces/roofLeafPiece.ts runs and draws it; direct/lay.ts Beat.roofLeaves, Beat.inDark) */
@@ -262,6 +255,19 @@ export interface GeneratedStage {
   halls?: import('./parade.ts').HallRow[];
   /** the laid friends' chimneys (friends.ts; run by pieces/friendsPiece.ts): their pieces come when he reaches the foot */
   friends?: import('./friends.ts').FriendsLaid[];
+  /** the laid stones with a face (faceStone.ts; direct/lay.ts Beat.faces, run by pieces/facePiece.ts) */
+  faces?: import('./faceStone.ts').FaceLaid[];
+  /** the laid cracked tiles (crackTile.ts; direct/lay.ts Beat.cracks, run by pieces/crackPiece.ts) */
+  cracks?: import('./crackTile.ts').CrackLaid[];
+  /** rooms seen whole while he is in them (direct/lay.ts Beat.whole, run by pieces/wholePiece.ts) */
+  wholes?: import('./pieces/wholePiece.ts').WholeRoom[];
+  /** the walls of chairs, and chairs alone (chairWall.ts; direct/lay.ts Beat.chairWalls, Beat.loneChairs; pieces/chairWallPiece.ts) (ENG-W6LIGHTS) */
+  chairWalls?: import('./pieces/chairWallPiece.ts').ChairWallLaid[];
+  loneChairs?: import('./pieces/chairWallPiece.ts').ChairLaid[];
+  /** the laid carved walls he can go into (pieces/picturePiece.ts; direct/lay.ts Beat.pictures) */
+  pictures?: import('./pieces/picturePiece.ts').PictureLaid[];
+  /** a gray toy: drawn flat, with no paint (pieces/grayPiece.ts) */
+  gray?: true;
   /** the laid amber eye pairs (eyes.ts; scenery far back, run by pieces/eyesPiece.ts) */
   eyes?: import('./eyes.ts').EyePair[];
   /** the laid frog lines (frogLine.ts; scenery that hops on a walker's footfalls, run by pieces/frogLinePiece.ts) and the scripted

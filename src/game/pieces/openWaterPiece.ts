@@ -12,7 +12,7 @@ import { drawHeroSloth } from '../vectorArt.ts';
 import { GRAY_UNDER, graySwum, MUD, mudStart, mudStep, OPEN_FEEL, poolOf, swimView, type OpenWaterRow } from '../openWater.ts';
 import { drawFx } from '../bossFx.ts';
 import { skyHour } from '../skyHours.ts';
-import { drawBankToes, drawClearBed, drawClearBody, drawClearEnds, drawSand, sandPast, drawClearFront, drawClearBehind, drawGray, drawCones, drawDeep, drawGrayBody, drawMud, drawMudEnds, drawMudLaps, warmMudLap, drawPatchTop, snapWater, letMirrorGo, warmRow, warmTails, stamp, warmOpenWater, WATER_FRAMES, type Bed, type LampOn, type Stand } from '../openWaterArt.ts';
+import { drawBankToes, drawClearBed, drawClearBody, drawClearEnds, drawSand, drawClearFront, drawGray, drawCones, drawDeep, drawGrayBody, drawMud, drawMudEnds, drawPatchTop, snapWater, letMirrorGo, warmRow, stamp, warmOpenWater, type Bed, type LampOn } from '../openWaterArt.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import { bankOpen, groundBanks, protoArtReady } from '../protoArt.ts';
 import { depthAt, SWIM, type CalmPool } from '../swim.ts';
@@ -21,20 +21,12 @@ import type { VeilLight } from '../lightField.ts';
 import { LIGHT, lightNow, swimsGray, type LitNow, type WaterLight } from '../waterLight.ts';
 import { CROWN_HALF, drawLight, warmLight } from '../waterLightArt.ts';
 import { drawWarning, warmRings } from '../ringsArt.ts';
-import { drawLashed, drawStiltDecor, drawStiltLedges, SET_FRAMES, stiltArtReady, type StiltDecor, type StiltLedge } from '../w6StiltArt.ts';
-import { DECK } from '../w6Deck.ts';
-import { FOOT, type Stilt } from '../w6Stilt.ts';
+import { drawStiltDecor, drawStiltLedges, SET_FRAMES, stiltArtReady, type StiltLedge } from '../w6StiltArt.ts';
 
 /** the school: how near they notice him, how he has to be swimming, how far behind him the first comes and each after it (frames) */
 export const SCHOOL = { see: 420, from: 110, after: 0.45, first: 8, each: 5, top: 620, circle: 74, home: 90 } as const;
 /** he shakes himself dry on the bank: once still this long (s), for this long (s); any thumb ends it */
 export const SHAKE = { still: 0.25, lasts: 0.85, within: 8 } as const;
-/** from a deck's top to the underside of its planks (px) */
-const PLANKS = Math.floor((DECK.h - DECK.top) / DECK.k) - 1;
-/** how far down a post goes in a water: to its bed, or till the gray has it */
-const bedOf = (r: OpenWaterRow): number => Math.max(r.y + FOOT.gray, r.bed + 4);
-/** a bank's end rounds off over this much of it (px) */
-const EDGE = 34;
 const TRAIL = 72, RINGS = 28, DROPS = 64, /** a crown's life (s) */ CROWN = 0.55;
 
 interface Fish { row: number; kind: number; hx: number; hy: number; x: number; y: number; dir: 1 | -1; join: number; rot: number; out: boolean; ph: number }
@@ -51,23 +43,11 @@ export class OpenWaterPiece implements StagePiece {
   private readonly pools: Array<CalmPool | null>;
   /** each water's floors as beds (a piece that moves the water reads them: ENG-W6TIDE) */
   readonly beds: Bed[][];
-  /** and what hangs in each and may stand out of it (ENG-W6TIDE) */
-  readonly stands: Stand[][];
-  /** the waters a tide draws the far side of itself, once its deep is in: a tall one's deep would cover it (ENG-W6TIDE) */
-  readonly late = new Set<number>();
-  /** waters gray still under their clear part: from this height down (y) nothing in them is seen, no sand either (tidePiece.ts) */
-  readonly shut = new Map<number, number>();
   /** the beds' ends have been fitted to the banks' painted faces (once the ground's art is in) */
   fitted = false;
   private readonly platforms: readonly Platform[];
   /** each row's roots, as World 6's painted root shelves */
   private readonly roots: StiltLedge[][];
-  /** what each row is dressed in, its stilts left out: those are `stilts`, behind the decks they hold; `earth`: it stands on a bank, then `behind` is as it stands while dry, its
-   *  foot hidden by the earth in front, or gone down past the bank's end into the water there, `by` */
-  private readonly dress: ReadonlyArray<readonly StiltDecor[] | undefined>;
-  private readonly stilts: ReadonlyArray<{ post: Stilt; earth: boolean; behind?: Stilt; by?: OpenWaterRow }>;
-  /** each water's top as it was laid: one that has moved since is a tide's (tidePiece.ts) */
-  private readonly laidAt: readonly number[];
   /** where each row's mud is (its front: the x where full gray ends), NaN: it has not started */
   readonly mudAt: number[];
   readonly fish: Fish[] = [];
@@ -100,27 +80,8 @@ export class OpenWaterPiece implements StagePiece {
     this.pools = this.rows.map((r, i) => (r.kind === 'clear' || this.swims[i] ? poolOf(r) : null));
     this.platforms = stage.platforms;
     this.beds = this.rows.map((r) => (r.kind === 'clear' || swimsGray(r, stage.openWater!) ? bedsOf(r, stage.platforms) : []));
-    this.stands = this.rows.map((r) => (r.kind === 'clear' ? standsOf(r, stage.platforms) : []));
-    this.roots = this.rows.map((r) => (r.roots ?? []).flatMap((q, k) => rootLook(q.x0, q.x1, r.y - q.up, k, q.up).map((l) => (q.wet !== undefined ? { ...l, wet: { y: r.y, up: q.wet } } : l))));
+    this.roots = this.rows.map((r) => (r.roots ?? []).flatMap((q, k) => rootLook(q.x0, q.x1, r.y - q.up, k)));
     if (this.rows.some((r) => r.roots?.length || r.dress?.length)) stiltArtReady();
-    this.laidAt = this.rows.map((r) => r.y);
-    this.dress = this.rows.map((r) => r.dress?.filter((d) => d.n !== 'stilt'));
-    this.stilts = this.rows.flatMap((r) => (r.dress ?? []).filter((d) => d.n === 'stilt')).map((d) => {
-      // (lashed right under the planks it holds, wherever behind them it was laid from)
-      const deck = this.platforms.find((p) => p.art !== 'hidden' && p.height < 60 && d.x > p.x - 4 && d.x < p.x + p.width + 4 && d.b >= p.y - 6 && d.b <= p.y + PLANKS);
-      const foot = d.foot ?? d.b, half = d.w / 2, ground = this.platforms.find((p) => p.height >= 60 && Math.abs(p.y + 6 - foot) <= 8 && d.x > p.x - half && d.x < p.x + p.width + half);
-      const post = { x: d.x, top: deck ? deck.y + PLANKS - 1 : d.b, foot, w: d.w, v: d.v ?? 0, flip: d.flip };
-      if (!ground) {
-        // (laid into the water: down to its bed)
-        const w = this.waterAt(d.x, foot);
-        if (w) post.foot = Math.max(foot, bedOf(w));
-        return { post, earth: false };
-      }
-      // (the earth in front hides its foot: a little way into it. Where the bank rounds off there is none in front: there it goes on down behind it, into the water beside)
-      const by = this.rows.find((q) => q.y > ground.y && d.x + half > q.x0 && d.x - half < q.x1), end = !!by && (d.x - half < ground.x + EDGE || d.x + half > ground.x + ground.width - EDGE);
-      return { post, earth: true, behind: { ...post, foot: end ? bedOf(by!) : foot + Math.min(54, ground.height - 14) }, by: end ? by : undefined };
-      // (a taller stand is behind a lower one: its posts first)
-    }).sort((a, b) => a.post.top - b.post.top);
     this.mudAt = this.rows.map(() => NaN);
     this.gaps = this.rows.flatMap((r) => {
       if (r.kind !== 'gray') return [];
@@ -134,24 +95,15 @@ export class OpenWaterPiece implements StagePiece {
   private bake() {
     if (this.swims.some(Boolean)) warmLight();
     warmOpenWater(this.rows.some((r) => r.kind === 'gray' || r.mud));
-    this.rows.forEach((r, i) => { if (r.mud) warmMudLap(r); if (this.swims[i]) warmRow(r, { l: !this.joins(r, r.x0), r: !this.joins(r, r.x1) }); });
+    this.rows.forEach((r, i) => { if (this.swims[i]) warmRow(r, { l: !this.joins(r, r.x0), r: !this.joins(r, r.x1) }); });
   }
   /** under the title card, its strips in: the gray's pictures made again with the trees in them, never in play (its first gray cost a slow phone a quarter of a second as he came to it; REL-51) */
   settle() {
     this.bake();
-    this.fit();
     letMirrorGo();
     // (its roots and the wood it stands dressed in, each cut in the stage's hour as it is first drawn: once here, onto a scrap nobody sees)
     const g = document.createElement('canvas').getContext('2d'), all = { x0: -Infinity, x1: Infinity, y0: -Infinity, y1: Infinity };
     if (g) this.rows.forEach((r, i) => { drawStiltLedges(g, this.roots[i], all); if (r.dress) drawStiltDecor(g, r.dress, all); });
-    if (g) { this.drawStilts(g, 'under', all); this.drawStilts(g, 'back', all); }
-  }
-
-  /** its beds' ends to the banks' painted faces, once the ground's art is in, and each end's picture cut: as it settles, or at the first draw after */
-  private fit() {
-    if (this.fitted || !protoArtReady()) return;
-    this.fitted = true;
-    this.rows.forEach((r, i) => { fitBeds(r, this.beds[i], this.platforms); warmTails(this.beds[i]); });
   }
 
   /** each clear water's fish, where they live */
@@ -265,12 +217,6 @@ export class OpenWaterPiece implements StagePiece {
    *  them and the gap he has to read next (a card lay over both as he was put back, 6-61, ENG-W6A) */
   guideWants(out: Array<{ x0: number; y0: number; x1: number; y1: number }>) {
     if (this.want) out.push(this.want);
-    // (and off the gray as it comes: its front is what he has to see)
-    this.rows.forEach((r, i) => {
-      const x = this.front(i);
-      if (x === undefined || x < r.x0 || x > r.x1 || Math.abs(this.px - x) > FRONT_SEEN || Math.abs(this.py - r.y) > 400) return;
-      out.push({ x0: x - 190, x1: x + 190, y0: r.y - 60, y1: r.y + 200 });
-    });
     if (!this.dry) return;
     let by = false;
     for (const g of this.gaps) {
@@ -386,7 +332,6 @@ export class OpenWaterPiece implements StagePiece {
       this.ring(p.x, wade ? wade.surfaceY : p.swim!.surfaceY, t, wade ? 0.5 : 0.9);
       this.rippleT = wade ? 0.3 : 1.5;
     }
-    this.stepAnkles(dt, host);
     this.bubbleT -= dt;
     if (open && p.swim!.under > 0.4 && this.bubbleT <= 0) {
       this.drop(p.x + p.facing * 58, p.y - 44, p.facing * 10, -95, t, 0.6 + 0.4 * ((this.dropN * 7) % 5) / 4, true, p.swim!.surfaceY);
@@ -398,20 +343,6 @@ export class OpenWaterPiece implements StagePiece {
     this.stepShake(dt, host, !!w);
     this.stepFish(dt, host);
   }
-
-  /** GRAY AT HIS ANKLES: on a shelf so near its top that it cannot have him (GRAY_UNDER), it still says no: bubbles come up at his feet, a ring goes out, and now
-   *  and then it has him by the ankle for a moment. It costs nothing, and nobody learns from it that gray is a puddle (DIRECT-63 read it so on 6-1) */
-  private stepAnkles(dt: number, host: PieceHost) {
-    const p = host.player, r = p.grounded && !p.swim ? this.rows.find((q, i) => p.x > q.x0 && p.x < q.x1 && p.y > q.y + 4 && p.y <= q.y + GRAY_UNDER && graySwum(q, p.x, this.front(i)) && !this.litIn(i, p.x)) : undefined;
-    if (!r) { this.ankleT = 0; return; }
-    const was = this.ankleT, beat = (s: number) => Math.floor(was / s) !== Math.floor(this.ankleT / s);
-    if (was === 0) { this.ring(p.x, r.y, host.t, 0.7); sound.playSplash(2); }
-    this.ankleT += dt;
-    if (beat(ANKLES.bubble)) { const k = (this.dropN * 7) % 5; this.drop(p.x + (k - 2) * 13, p.y - 3, (k - 2) * 5, -52, host.t, 0.85 + 0.14 * k, true, r.y); }
-    if (beat(ANKLES.tug)) this.ring(p.x, r.y, host.t, 0.8);
-    if (this.ankleT % ANKLES.tug < ANKLES.held && this.ankleT > ANKLES.tug) p.vx *= Math.max(0, 1 - dt * 20);
-  }
-  private ankleT = 0;
 
   /** once, on dry ground after a swim: he stands still a moment and shakes himself dry */
   private stepShake(dt: number, host: PieceHost, inWater: boolean) {
@@ -482,7 +413,7 @@ export class OpenWaterPiece implements StagePiece {
       const out = f.y < r.y;
       if (out !== f.out) {
         f.out = out;
-        if (this.beds[f.row].some((b) => f.x >= b.w0 && f.x <= b.w1 && b.y > r.y)) this.ring(f.x, r.y, t, 0.38);
+        this.ring(f.x, r.y, t, 0.38);
         for (let i = 0; i < 2; i++) this.drop(f.x, r.y - 2, (i ? 1 : -1) * 45, -120, t, 0.4, false, r.y);
       }
     }
@@ -512,43 +443,23 @@ export class OpenWaterPiece implements StagePiece {
     v.x1 = q.x + q.w / q.zoom + 8; v.y1 = q.y + q.h / q.zoom + 8;
     return v;
   }
-  /** a water's beds, less those the murk in it has shut over: none of their sand or weed is seen */
-  private bedsSeen(i: number): readonly Bed[] { const shut = this.shut.get(i); return shut === undefined ? this.beds[i] : this.beds[i].filter((b) => b.y - 24 < shut); }
-  /** THE STILTS, behind every deck: one that stands on the ground behind the ground too, one in the water over the water's own picture */
-  private drawStilts(ctx: CanvasRenderingContext2D, layer: 'under' | 'back', v: { x0: number; x1: number; y0: number; y1: number }) {
-    for (const { post, earth, behind, by } of this.stilts) {
-      // (asked now: a tide comes over a post that stood on dry ground, and a puddle goes)
-      const r = this.waterAt(post.x, post.foot - 7), hid = earth && !r;
-      if (hid !== (layer === 'under')) continue;
-      const w = hid ? by : r;
-      drawLashed(ctx, hid ? behind! : post, v, w ? { y: w.y, deep: w.kind === 'gray' ? FOOT.gray : Math.max(1, (hid ? behind! : post).foot - w.y), gray: w.kind === 'gray', moves: w.y !== this.laidAt[this.rows.indexOf(w)] } : undefined);
-    }
-  }
-  /** the water over a foot at (x, y) as it stands now: the highest, where two lie over each other */
-  private waterAt(x: number, y: number): OpenWaterRow | undefined {
-    let at: OpenWaterRow | undefined;
-    for (const q of this.rows) if (x > q.x0 && x < q.x1 && q.y < y && !(at && at.y <= q.y)) at = q;
-    return at;
-  }
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
-    this.drawRows(ctx, layer, host);
-    // THE ORDER: the pictures a water is dressed in, then the posts, and only then the floors (every one is drawn after this layer), and him. No floor is ever behind a picture
-    // (each picture by its own place: it may stand past its water's ends, on the land beside it)
-    if (layer === 'back') for (const d of this.dress) if (d?.length) drawStiltDecor(ctx, d, this.v);
-    if (this.stilts.length && (layer === 'under' || layer === 'back')) this.drawStilts(ctx, layer, this.v);
-  }
-  private drawRows(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     const v = this.view(host), t = host.t;
     snapWater(ctx);
-    this.fit();
+    if (!this.fitted && protoArtReady()) {
+      this.fitted = true;
+      this.rows.forEach((r, i) => fitBeds(r, this.beds[i], this.platforms));
+    }
     for (let i = 0; i < this.rows.length; i++) {
       const r = this.rows[i];
       if (r.x1 + 80 < v.x0 || r.x0 - 80 > v.x1 || r.y - 40 > v.y1 || r.bed + 80 < v.y0) {
+        // (its dress may stand past its ends, on the land beside it: each picture by its own place)
+        if (layer === 'world' && r.dress) drawStiltDecor(ctx, r.dress, v);
         continue;
       }
       const front = this.front(i), left = r.mud?.from === 'left';
       if (layer === 'under') {
-        if (r.kind === 'clear') { drawClearBody(ctx, r, v); if (!this.late.has(i)) { drawClearEnds(ctx, r, this.beds[i], t, v, { l: !this.meets(r, r.x0), r: !this.meets(r, r.x1) }); drawClearBehind(ctx, r, this.stands[i], t, v); } if (front !== undefined) drawMudEnds(ctx, r, front, left ? 1 : -1, v); }
+        if (r.kind === 'clear') { drawClearBody(ctx, r, v); drawClearEnds(ctx, r, this.beds[i], t, v, { l: !this.meets(r, r.x0), r: !this.meets(r, r.x1) }); if (front !== undefined) drawMudEnds(ctx, r, front, left ? 1 : -1, v); }
         if (r.kind === 'gray') {
           if (!this.swims[i]) drawGrayBody(ctx, r, v, r.x0, r.x1);
           else {
@@ -563,7 +474,8 @@ export class OpenWaterPiece implements StagePiece {
         // (over the ground's earth and under the petals in it)
         if (this.swims[i]) this.drawPatches(ctx, i, v, t);
       } else if (layer === 'world') {
-        if (r.kind === 'clear') drawClearBed(ctx, r, this.bedsSeen(i), t, v);
+        if (r.kind === 'clear') drawClearBed(ctx, r, this.beds[i], t, v);
+        if (r.dress) drawStiltDecor(ctx, r.dress, v);
         const shy = Number.isNaN(this.shakeX) ? -1 : this.roots[i].findIndex((q) => this.shakeX >= q.x && this.shakeX <= q.x + q.w);
         if (shy < 0) { if (this.roots[i].length) drawStiltLedges(ctx, this.roots[i], v); }
         else this.roots[i].forEach((q, k) => {
@@ -575,8 +487,6 @@ export class OpenWaterPiece implements StagePiece {
         });
         for (const f of this.fish) {
           if (f.row !== i || f.x < v.x0 - 30 || f.x > v.x1 + 30) continue;
-          // (none in the earth of a floor the water has not come over yet: ENG-W6TIDE)
-          if (r.kind === 'clear' && !this.beds[i].some((b) => f.x >= b.w0 && f.x <= b.w1 && b.y > f.y - 12)) continue;
           stamp(ctx, 'fish', f.kind * 2 + (Math.floor(t * (f.join ? 11 : 5) + f.ph) & 1), f.x, f.y, 1, f.dir, f.rot);
         }
       } else if (r.kind === 'gray') {
@@ -585,10 +495,9 @@ export class OpenWaterPiece implements StagePiece {
         if (this.swims[i]) this.drawPatchFronts(ctx, i, v, t, p);
         else if (p.y > r.y + 2 && p.x > r.x0 && p.x < r.x1) drawGray(ctx, r, v, Math.max(r.x0 + 26, p.x - 90), Math.min(r.x1 - 26, p.x + 90));
       } else {
-        drawClearFront(ctx, r, this.beds[i], t, v, this.stands[i]);
-        const past = front === undefined ? undefined : sandPast(r, front, left);
-        drawSand(ctx, r, this.bedsSeen(i), t, v, undefined, past);
-        if (front !== undefined) { drawMud(ctx, r, front, left ? 1 : -1, t, v); drawMudLaps(ctx, r, past!, v); }
+        drawClearFront(ctx, r, this.beds[i], t, v);
+        if (front !== undefined) drawMud(ctx, r, front, left ? 1 : -1, t, v);
+        drawSand(ctx, r, this.beds[i], t, v);
         drawBankToes(ctx, this.beds[i], v);
       }
     }
@@ -704,61 +613,27 @@ export class OpenWaterPiece implements StagePiece {
 
 /** half the width of a light's water that Dot's card keeps off (px): its middle, so a card still finds room beside it on an upright phone */
 const LIGHT_CLEAR = 110;
-/** how near a coming front is to be kept clear for him (px) */
-const FRONT_SEEN = 900;
-/** gray at his ankles: a bubble every so often, a tug every so often and for how long (s) */
-const ANKLES = { bubble: 0.17, tug: 1.1, held: 0.2 } as const;
 /** how far in under a bank's face that leans back the bed's sand runs (px), thinning out to nothing */
 const UNDER_FACE = 84;
-/** a shelf's sand against the bank it grows from runs in this far (px): a tongue, no more (ENG-W6HERD). A shelf's own side over a deeper bed always leans back as
- *  it is painted: that bed runs in under it as under any face, where it had stopped at a straight cut */
-const UNDER_SLAB = 48;
-/** a thing standing on a bed narrower than this (px) has the sand run on past its foot: two ends thinning out under it left a dark notch at each side */
-const POST = UNDER_FACE * 2 + 40;
-/** two floors this near in height (px) have one sand between them under such a thing */
-const SLIGHT = 14;
 /** a wall this low (px) has no lean to run in under */
 const LOW_WALL = 120;
 /** the top of the bank whose `side` stands at x, or nothing's: far up */
 const bankTop = (banks: readonly Platform[], x: number, side: 'left' | 'right'): number => banks.find((q) => Math.abs((side === 'left' ? q.x : q.x + q.width) - x) < 6)?.y ?? -Infinity;
 /** the beds' ends against the painted ground: worn off at a shelf's open edge, run on in under a face that leans back, flush to a straight one */
-export function fitBeds(r: OpenWaterRow, all: Bed[], platforms: readonly Platform[]): void {
+function fitBeds(r: OpenWaterRow, all: Bed[], platforms: readonly Platform[]): void {
   const beds = all.filter((b) => b.top === undefined);
-  // (one step of the reading, 5 px, where a floor's end and a hanging thing's are not at one x: no bed)
-  for (const b of all) if (b.top !== undefined && b.w1 - b.w0 < 8) b.bare = true;
-  /** whose sand drifts in against a low step */
-  const drifts = new Set<Bed>();
-  /** a bed whose sand comes on from the one before it, under a narrow thing's foot */
-  const on = new Set<Bed>();
   const banks = groundBanks(platforms);
   // (the bank whose side stands at x over this bed: does its face lean back?)
   const leans = (x: number, side: 'left' | 'right', y: number) => {
     const p = banks.find((q) => Math.abs((side === 'left' ? q.x : q.x + q.width) - x) < 6 && q.y < y);
     return !!p && !!bankOpen(p, banks)?.open[side];
   };
-  // (a low wall that hangs, its face leaning back over open air: nothing meets the sand there, it ends worn off)
-  const hangs = (x: number, side: 'left' | 'right', y: number) => {
-    const p = banks.find((q) => Math.abs((side === 'left' ? q.x : q.x + q.width) - x) < 6 && q.y < y), o = p && bankOpen(p, banks)?.open;
-    return !!o?.underside && !!o[side];
-  };
-  // (the floor goes on lower there, under something that hangs over it: this one ends in the open)
-  const drops = (x: number, at: 'w0' | 'w1', y: number) => all.some((k) => k.top !== undefined && !k.bare && Math.abs(k[at] - x) < 7 && k.y > y + 4) && !platforms.some((p) => p.type === 'solid' && !p.mud && p.height > 80 && x + (at === 'w0' ? 3 : -3) > p.x && x + (at === 'w0' ? 3 : -3) < p.x + p.width && p.y < y - 6 && p.y + p.height > y - 20);
-  // (the sand of the floors at both sides of a narrow thing goes on past its foot: never a stair's steps, whose sand is a cushion worn off at its open side)
-  const past = (i: number) => {
-    const m = beds[i], l = beds[i - 1], q = beds[i + 1];
-    return !!m && !!l && !!q && m.y < q.y && l.y === q.y && m.w1 - m.w0 < POST && !((beds[i - 2]?.y ?? 0) > l.y) && !((beds[i + 2]?.y ?? 0) > q.y);
-  };
   beds.forEach((b, i) => {
     const l = beds[i - 1], q = beds[i + 1];
     // (the wall over it at that end: another bed's side, or the bank's. A low one, a shelf's bank, stands straight: the sand meets it flush)
     const upL = b.y - (l ? l.y : bankTop(banks, b.w0, 'right')), upR = b.y - (q ? q.y : bankTop(banks, b.w1, 'left'));
-    if ((l && l.y > b.y) || drops(b.w0, 'w1', b.y) || (upL > 0 && upL <= LOW_WALL && hangs(b.w0, 'right', b.y))) b.endL = 'open';
-    else if (upL > LOW_WALL && (l || leans(b.w0, 'right', b.y))) { b.endL = 'under'; b.x0 = b.w0 - (q && q.y > b.y ? UNDER_SLAB : UNDER_FACE); }
-    // (a step of its own ground: the sand has drifted in against it and thins out, it never ends on a cut. Not on a
-    // shelf with an open edge: that is a thin slab of its own; ENG-W6TIDE)
-    else if (l && upL > 0 && upL <= LOW_WALL && !(q && q.y > b.y)) { b.endL = 'under'; b.x0 = b.w0 - UNDER_FACE; drifts.add(b); }
-    // (a step of a stair, the wall behind it and a drop before it: a cushion of sand, worn off at both ends. Cut square against the wall it hung there like a brick)
-    else if (upL > 0 && upL <= LOW_WALL && q && q.y > b.y) b.endL = 'open';
+    if (l && l.y > b.y) b.endL = 'open';
+    else if (upL > LOW_WALL && leans(b.w0, 'right', b.y)) { b.endL = 'under'; b.x0 = b.w0 - UNDER_FACE; }
     // (its foot stands over the water's and the sand's end there)
     if (!l && upL > 0 && upL <= LOW_WALL) b.lowL = b.y - upL;
     if (!q && upR > 0 && upR <= LOW_WALL) b.lowR = b.y - upR;
@@ -766,101 +641,22 @@ export function fitBeds(r: OpenWaterRow, all: Bed[], platforms: readonly Platfor
     if (all.some((k) => k.top !== undefined && !k.bare && k.w1 === b.w0 && k.y === b.y)) { b.endL = undefined; b.x0 = b.w0; }
     const onR = all.some((k) => k.top !== undefined && !k.bare && k.w0 === b.w1 && k.y === b.y);
     // (between two feet of the same bed, a post narrower than two such ends: one bed runs on through under it)
-    if (past(i - 1)) { b.endL = undefined; b.x0 = b.w0; on.add(b); }
+    if (l && l.y < b.y && l.w1 - l.w0 < UNDER_FACE * 2 && beds[i - 2]?.y === b.y) { b.endL = undefined; b.x0 = b.w0; }
     if (onR) b.x1 = b.w1;
-    else if ((q && q.y > b.y) || drops(b.w1, 'w0', b.y) || (upR > 0 && upR <= LOW_WALL && hangs(b.w1, 'left', b.y))) b.endR = 'open';
-    else if (q && past(i + 1)) b.x1 = q.w1;
-    else if ((q && upR > 0 && upR <= LOW_WALL && b.endL !== 'open') || (upR > LOW_WALL && (q || leans(b.w1, 'left', b.y)))) { b.endR = 'under'; b.x1 = b.w1 + (b.endL === 'open' ? UNDER_SLAB : UNDER_FACE); if (upR <= LOW_WALL) drifts.add(b); }
-    else if (upR > 0 && upR <= LOW_WALL && b.endL === 'open') b.endR = 'open';
+    else if (q && q.y > b.y) b.endR = 'open';
+    else if (q && q.w1 - q.w0 < UNDER_FACE * 2 && beds[i + 2]?.y === b.y) b.x1 = q.w1;
+    else if (upR > LOW_WALL && leans(b.w1, 'left', b.y)) { b.endR = 'under'; b.x1 = b.w1 + UNDER_FACE; }
   });
-  // (a floor under what hangs over it that stands higher than the one beside it, a hill under a ship's hull: that end is worn off, as in the open. It was a
-  // brick, ruled at both sides: the loop over it sees only the floors with nothing over them; 6-4, DIRECT-64)
-  const seen = all.filter((b) => !b.bare);
-  for (const b of seen) if (b.top !== undefined) {
-    const low = (x: number, at: 'w0' | 'w1') => { const by = seen.filter((k) => k !== b && Math.abs(k[at] - x) < 7); return by.length > 0 && by.every((k) => k.y > b.y + 4); };
-    if (!b.endL && low(b.w0, 'w1')) b.endL = 'open';
-    if (!b.endR && low(b.w1, 'w0')) b.endR = 'open';
-  }
-  // (the foot of a wall under what hangs on it, broken earth, protoArt.ts nooks: the sand thins out just inside it, or on a thin shelf meets it flush)
-  const nooked = (x: number, side: 'left' | 'right', y: number) => {
-    const p = banks.find((q) => Math.abs((side === 'left' ? q.x : q.x + q.width) - x) < 6 && q.y < y), o = p && bankOpen(p, banks)?.open;
-    return !!(side === 'left' ? o?.nookL : o?.nookR);
-  };
-  const NOOK = 26;
-  const tall = (x: number, side: 'left' | 'right', y: number) => y - bankTop(banks, x, side) > LOW_WALL && Number.isFinite(bankTop(banks, x, side));
-  // (ground beside it, a low step higher, wide enough for the sand to thin out on)
-  const steps = (x: number, side: 'left' | 'right', y: number) => {
-    const at = (d: number) => platforms.some((p) => p.type === 'solid' && !p.broken && !p.mud && p.height > 80 && x + d > p.x && x + d < p.x + p.width && y - p.y > 0 && y - p.y <= LOW_WALL * 2 && p.y + p.height > y + 40), d = side === 'right' ? -1 : 1;
-    return platforms.some((p) => p.type === 'solid' && !p.mud && p.height > 80 && Math.abs((side === 'left' ? p.x : p.x + p.width) - x) < 8 && y - p.y > 0 && y - p.y <= LOW_WALL && p.y + p.height > y + 40) && at(d * 30) && at(d * (UNDER_FACE - 4));
-  };
-  // (one floor, some of it open and some under what hangs there: one run of sand from end to end, drawn once, with the ends of its two outer beds)
-  const run = all.filter((b) => !b.bare).sort((a, b) => a.w0 - b.w0 || a.y - b.y), used = new Set<Bed>();
-  for (const b of run) {
-    if (used.has(b)) continue;
-    let last = b;
-    for (let next: Bed | undefined = b; next; ) { next = run.find((q) => !used.has(q) && q !== last && q.y === b.y && Math.abs(q.w0 - last.w1) < 1); if (next) { used.add(next); next.bare = true; last = next; } }
-    if (last !== b) {
-      b.x1 = last.x1; b.endR = last.endR;
-      // (a run that is a slab at its other end meets a step flush, as one bed alone does)
-      if (b.endR === 'open' && drifts.has(b)) { b.endL = 'open'; b.x0 = b.w0; }
-      if (b.endL === 'open' && drifts.has(last)) { b.endR = 'open'; b.x1 = last.w1; }
-    }
-    if (!b.endL && b.endR !== 'open' && b.x0 === b.w0 && nooked(b.w0, 'right', b.y)) { b.endL = 'under'; b.x0 = b.w0 - NOOK; }
-    if (!b.endR && b.endL !== 'open' && b.x1 === last.w1 && nooked(last.w1, 'left', b.y)) { b.endR = 'under'; b.x1 = last.w1 + NOOK; }
-    // (any other tall wall, one with something hanging over the floor or one a shelf grows from: a tongue in under it, as at a face that leans. Flush, the
-    //  sand stood there ruled beside earth that is not; 6-4, x 360)
-    if (!b.endL && !on.has(b) && b.x0 === b.w0 && tall(b.w0, 'right', b.y)) { b.endL = 'under'; b.x0 = b.w0 - UNDER_SLAB; }
-    if (!b.endR && b.x1 === last.w1 && tall(last.w1, 'left', b.y)) { b.endR = 'under'; b.x1 = last.w1 + UNDER_SLAB; }
-    // (under a hanging thing and up to a low step of its own ground: its neighbour in the open is another bed's, so it had no end at all and began on a cut. It drifts in like any other)
-    if (!b.endL && !on.has(b) && b.x0 === b.w0 && steps(b.w0, 'right', b.y)) { if (b.endR === 'open') b.endL = 'open'; else { b.endL = 'under'; b.x0 = b.w0 - UNDER_FACE; } }
-    if (!b.endR && b.x1 === last.w1 && steps(last.w1, 'left', b.y)) { if (b.endL === 'open') b.endR = 'open'; else { b.endR = 'under'; b.x1 = last.w1 + UNDER_FACE; } }
-  }
-  // (and under a narrow hill that stands there itself: the sand goes on past its foot)
-  const laid = all.filter((b) => !b.bare);
-  for (const a of laid) if (a.endR === 'under') {
-    const end = a.x1 - UNDER_FACE, b = laid.find((k) => Math.abs(k.y - a.y) <= SLIGHT && k.endL === 'under' && k.x0 === k.w0 - UNDER_FACE && k.w0 > end && k.w0 - end < POST);
-    if (!b) continue;
-    // (a foot's width higher on one side: each whole to the middle and thinning out over the other)
-    if (b.y !== a.y) { const m = (end + b.w0) / 2, w = WATER_FRAMES.sandUnder.w; a.x1 = m + w; b.x0 = m - w; continue; }
-    a.x1 = b.x0 = b.w0;
-    a.endR = b.endL = undefined;
-  }
 }
 
 /** how much wider than the ground it covers a root's picture is drawn: its wood is seven tenths of the picture at the height he stands on */
 const ROOT_OVER = 1.38;
 /** the root shelves' pictures over one solid top: its long one, its perch on a narrow one, two or three side by side on a wide one, so there is wood
  *  under him from end to end; turned about so two never look alike */
-export function rootLook(x0: number, x1: number, y: number, k: number, up = 0): StiltLedge[] {
-  // (one that stands higher than he climbs out is all narrow ones, whose legs are long enough to go down into the water)
-  const high = up > SWIM.climbOut, n = high ? Math.max(1, Math.round((x1 - x0) / 130)) : Math.max(1, Math.round((x1 - x0) / 270)), w = (x1 - x0) / n, set = w >= 150 && !high ? 'root-shelf-ledge-tall' : 'root-shelf-perch-tall';
+export function rootLook(x0: number, x1: number, y: number, k: number): StiltLedge[] {
+  const n = Math.max(1, Math.round((x1 - x0) / 270)), w = (x1 - x0) / n, set = w >= 150 ? 'root-shelf-ledge-tall' : 'root-shelf-perch-tall';
   if (!SET_FRAMES[set]) throw new Error(`no picture ${set}`);
   return Array.from({ length: n }, (_, i) => ({ id: k * 10 + i, look: 'root-shelf', set, x: x0 + i * w, y, w, n: 1, over: ROOT_OVER, flip: (k + i) % 2 === 1 }));
-}
-
-/** what hangs in a water, stack by stack: its top and where the open water begins again under it (ENG-W6TIDE) */
-export function standsOf(r: OpenWaterRow, platforms: readonly Platform[]): Stand[] {
-  const hung = platforms.filter((p) => p.height > 80 && p.type === 'solid' && !p.mud && !p.broken && p.x < r.x1 && p.x + p.width > r.x0 && p.y + p.height < r.bed - 2).sort((a, b) => a.y - b.y);
-  // (two on one another are one, where both are)
-  const cuts = [...new Set([r.x0, r.x1, ...hung.flatMap((p) => [p.x, p.x + p.width])])].filter((x) => x >= r.x0 && x <= r.x1).sort((a, b) => a - b), out: Stand[] = [];
-  for (let k = 0; k + 1 < cuts.length; k++) {
-    const x0 = cuts[k], x1 = cuts[k + 1], here: Stand[] = [];
-    for (const p of hung) {
-      if (p.x > x0 + 0.5 || p.x + p.width < x1 - 0.5) continue;
-      const on = here.find((s) => p.y <= s.foot + 2);
-      if (on) on.foot = Math.max(on.foot, p.y + p.height);
-      else here.push({ x0, x1, top: p.y, foot: p.y + p.height });
-    }
-    for (const s of here) {
-      const last = out.find((q) => q.x1 === s.x0 && q.top === s.top && q.foot === s.foot);
-      if (last) last.x1 = s.x1; else out.push(s);
-    }
-  }
-  // (the land at the water's end it hangs on)
-  const land = (x: number, s: Stand) => platforms.some((p) => p.type === 'solid' && !p.bed && !p.mud && p.height >= 90 && p.y < s.foot && p.y + p.height >= r.bed - 2 && x >= p.x - 2 && x <= p.x + p.width + 2);
-  for (const s of out) { if (s.x0 <= r.x0 + 2 && land(r.x0, s)) s.l = true; if (s.x1 >= r.x1 - 2 && land(r.x1, s)) s.r = true; }
-  // (what stands on the ground to its foot is a bank of the ground, no hung thing)
-  return out.filter((s) => !platforms.some((p) => p.height > 80 && !p.mud && p.type === 'solid' && p.y > s.top && p.y <= s.foot + 2 && p.y + p.height >= r.bed - 2 && p.x < s.x1 && p.x + p.width > s.x0));
 }
 
 /** the floors under a clear water, as beds: each solid top in it, where nothing solid lies over it under the water */
@@ -876,29 +672,18 @@ export function bedsOf(r: OpenWaterRow, platforms: readonly Platform[]): Bed[] {
     else out.push((at = { x0: x, x1: Math.min(r.x1, x + 5), y, w0: 0, w1: 0 }));
   }
   for (const b of out) { b.w0 = b.x0; b.w1 = b.x1; }
-  // (a wreck's wood: water over it, no sand and no weed; hull.ts, ENG-W6TIDE)
-  const wood = floors.filter((p) => p.hull);
-  if (wood.length) for (const b of out) if (wood.some((p) => Math.abs(p.y - b.y) < 1.5 && p.x < (b.x0 + b.x1) / 2 && p.x + p.width > (b.x0 + b.x1) / 2)) { b.bare = true; b.wood = true; }
   // (what hangs in the water has a floor under it too: its own water, and its sand where the hanging thing is wide. It had none: a strip with a hard edge; ENG-W6TIDE)
   const low: Bed[] = [];
-  /** down from a top at y through all that stands or hangs on it at x: where the open water begins again (several may lie on one another, a wreck's deck and its bow) */
-  const through = (x: number, y: number): number => {
-    let at = y + 1;
-    for (let more = true; more; ) { more = false; for (const q of floors) if (q.type === 'solid' && !q.broken && x > q.x - 4 && x < q.x + q.width + 4 && q.y <= at + 2 && q.y + q.height > at) { at = q.y + q.height; more = true; } }
-    return at;
-  };
   for (const b of out) {
+    const m = (b.x0 + b.x1) / 2, p = floors.find((q) => q.type === 'solid' && !q.broken && Math.abs(q.y - b.y) < 1 && m >= q.x - 4 && m <= q.x + q.width + 4), top = p ? p.y + p.height : Infinity;
+    if (top >= r.bed) continue;
     let last: Bed | null = null;
     for (let x = b.x0; x < b.x1; x += 5) {
-      const from = through(x + 2, b.y), y = from >= r.bed - 2 ? r.bed : r.y + depthAt({ ...w, surfaceY: from - 0.5 }, x + 2, floors) + (from - 0.5 - r.y), x1 = Math.min(b.x1, x + 5);
-      if (from >= r.bed - 2 || y - from < 20) { last = null; continue; }
-      if (last && last.y === y) last.x1 = last.w1 = x1;
-      else low.push((last = { x0: x, x1, y, w0: x, w1: x1, top: b.y + 8 }));
+      const y = r.y + depthAt({ ...w, surfaceY: top - 0.5 }, x + 2, floors) + (top - 0.5 - r.y);
+      if (last && last.y === y) last.x1 = last.w1 = Math.min(b.x1, x + 5);
+      else low.push((last = { x0: x, x1: Math.min(b.x1, x + 5), y, w0: x, w1: Math.min(b.x1, x + 5), top: b.y + 8 }));
     }
   }
-  // (one floor under several of them is one bed)
-  low.sort((a, b) => a.x0 - b.x0);
-  for (let k = low.length - 1; k > 0; k--) if (low[k].x0 === low[k - 1].x1 && low[k].y === low[k - 1].y && low[k].top === low[k - 1].top) { low[k - 1].x1 = low[k - 1].w1 = low[k].x1; low.splice(k, 1); }
   // (fitBeds runs the sand of two sides that lie level through under a narrow one by itself)
   for (const b of low) if (b.x1 - b.x0 < UNDER_FACE * 2 && out.some((q) => q.x1 === b.x0 && q.y === b.y) && out.some((q) => q.x0 === b.x1 && q.y === b.y)) b.bare = true;
   return [...out, ...low];

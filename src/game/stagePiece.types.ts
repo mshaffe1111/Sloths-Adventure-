@@ -87,9 +87,7 @@ export interface PieceHost {
    * set him down at (x, feet y) with nothing lost, as a soft fall does (a short safe time, the view cut to him, every crumbled platform
    * whole): a giant's stamp knocks him back to its last firm print (gait.ts). Never a heart
    */
-  setBack(x: number, y: number, /** a heart went for this one already: one fall, not two (engine.ts fellFree) */ paid?: boolean): void;
-  /** a piece that puts him back by its own hand, not by `setBack`, says so: one more fall for the General's count (engine.ts fellFree) */
-  fell?(): void;
+  setBack(x: number, y: number): void;
   /** from now a lost heart or life puts him back here, when it is further on than the place he would have come back to (a firm print) */
   respawnAt(x: number, y: number): void;
   /**
@@ -144,14 +142,17 @@ export interface PieceHost {
   tip?(key: string, text: string, seconds: number): void;
   /** this line's moment has passed (he has done what it says): off the screen, up or still waiting */
   passTip?(text: string): void;
-  /** no line now: what is up or waiting goes (an ending that is to be looked at) */
-  hush?(): void;
   /** a moment a laid line may wait on (StageHint.on): it has come, or (`on` false) it no longer holds */
   moment?(name: string, on?: boolean): void;
   /** the rest that stands at (x, y) saves him no more ('shut': he comes back to the one before it), can save him again from now ('open':
    *  he claims it where he stands, as any flag), or still does ('same'): the app's kept flag is written again each time with what he holds */
   savePlace?(x: number, y: number, how: 'shut' | 'open' | 'same'): void;
   // [/ENG-W5F]
+  /** open a carved picture (pictures/pictureRun.ts): the stage holds still while it plays. `wall`: its place in the world now, which it
+   *  grows out of and goes back into. Unset on a host with no engine (a test's) */
+  openPicture?(run: import('./pictures/pictureRun.ts').PictureRun, wall: () => { x: number; y: number; w: number; h: number }): void;
+  /** a carved picture is done, and hands out what he did in it (pictures/picture.ts `squares`): every piece that takes it is given it (StagePiece.takeSquares) */
+  handOut?(squares: ReadonlyArray<{ x: number; y: number }>, look: import('./pictures/picture.ts').PictureLook, /** which of the stage's pictures */ which: number): void;
   // [ENG-W6MUD]
   /** what may cost him now, and its warning (StagePiece.guideDangers, all of them, and the cast's of World 5): pushed onto `out`. Dot keeps off them (dotPlace.ts) */
   dangers?(out: Array<{ x0: number; y0: number; x1: number; y1: number }>): void;
@@ -177,6 +178,10 @@ export interface PieceHost {
   neighbourAt?(id: string): { x: number; carries: boolean } | null;
   /** the middle of the water between the last two backs of herd `k` as they stroll, while both hold; else null */
   herdGap?(k: number): number | null;
+  /** set down here with nothing lost, the view on him at once: for a moment when nothing of the stage is seen (pieces/dugHallPiece.ts) */
+  setDown?(x: number, y: number, facing: 1 | -1): void;
+  /** has this been shown him before, since the game was opened? From now on, yes */
+  shownBefore?(what: string): boolean;
   /** he is thrown up at `up` px/s, and across at `vx` (unset: as he goes): a launch, never cut short as a tapped jump is */
   toss?(up: number, vx?: number): void;
   // [/ENG-W6HERD]
@@ -205,8 +210,6 @@ export interface PieceHurt {
   toFlag?: boolean;
   /** it had him over the gray water it came out of: what that water costs, once, and never the hit too (ringsUp.ts; engine.ts pricedFall at `fromX`) */
   toRoot?: boolean;
-  /** with `toRoot`: ground (his x and feet) that what had him cannot reach. He is put back on the last such place he stood on, never where it has him again (theV.ts) */
-  safe?: (x: number, feet: number) => boolean;
   /** the hurt HOLDS him where he stands: a straight jolt up, no knock to the side (a snap stone's bite, 2-5.md: "it still holds him and
    *  hurts"; the side knock threw him off an 80 px stone into the river, a heart and a life for one bite) */
   hold?: boolean;
@@ -226,6 +229,8 @@ export interface StagePiece {
   draw?(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost): void;
   /** he has respawned at a flag: put back what his run changed (a required piece is whole again, STAGE-RULES) */
   respawn?(host: PieceHost): void;
+  /** what he did in a carved picture, the squares in his order, once, as it is done (PieceHost.handOut): the hall that falls where he dug (dugHallPiece.ts) */
+  takeSquares?(squares: ReadonlyArray<{ x: number; y: number }>, look: import('./pictures/picture.ts').PictureLook, which: number): void;
   /** does it hurt him now; null when not. Asked once a step, after every piece has stepped */
   hurts?(host: PieceHost): PieceHurt | null;
   /** is (x, y) in rising air this piece blows now (4-6's wake, pieces/divePiece.ts): an open leaf there is lifted (engine.ts glideLift) */

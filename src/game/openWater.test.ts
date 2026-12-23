@@ -20,11 +20,11 @@ import { MUD_TOY, SWIM_ROW, SWIM_TOY, SWIM_TOYS, twoRow, TWO_WATERS_TOY } from '
 import { GRAY_UNDER, graySwum, MUD, mudStart, mudStep, OPEN_FEEL, poolOf, swimView, type OpenWaterRow } from './openWater.ts';
 import { SWIM, swimStep, type CalmPool, type SwimState } from './swim.ts';
 import { validateStage } from './levelCheck.ts';
-import { paintWater, shore, topRuns, WATER_FRAMES, type WaterFrame } from './openWaterArt.ts';
+import { paintWater, WATER_FRAMES, type WaterFrame } from './openWaterArt.ts';
 import { setDifficulty } from './difficulty.ts';
 import { FORGIVE, PHYS } from './physics.ts';
 import { LedgeMemory } from './fallPrice.ts';
-import { bedsOf, standsOf, type OpenWaterPiece } from './pieces/openWaterPiece.ts';
+import { bedsOf, type OpenWaterPiece } from './pieces/openWaterPiece.ts';
 import type { Platform } from './types.ts';
 import { castRun } from '../../tools/inspect/castBots.ts';
 import { SWIM_SKILL } from '../../tools/inspect/swimSkill.ts';
@@ -107,44 +107,6 @@ test('the way out: pushed at a bank from the bed, thumb slipped down, he comes u
     while ((q.p.x > root.x0 - 20 && q.p.x < root.x1 + 20) && n++ < 240) q.frame({});
     assert.ok(n < 240, `still under the root at x ${q.p.x}`);
   });
-});
-
-test('gray at his ankles, on a shelf too high for it to have him: it costs nothing, and says no: bubbles, rings, a tug now and then; in clear water there, or once he is off it, none of it; and Dot\'s card keeps off its front', () => {
-  for (const setting of ['normal', 'easy'] as const) {
-    setDifficulty(setting);
-    onToy(MUD_TOY, () => {
-      type Drop = { at: number; up: boolean; x: number };
-      const r = new RealPlay(MUD_TOY, 1), e = r.e as unknown as { openW: OpenWaterPiece; lives: number }, w = e.openW, i = w.rows.findIndex((q) => q.mud), row = w.rows[i], x = row.x0 + 420;
-      r.e.platforms = [...r.platforms, { id: 99002, x: x - 200, y: row.y + 26, width: 400, height: 24, type: 'solid' } as Platform];
-      const go = (gray: boolean, pad: Pad) => {
-        r.stand(x - (pad.right ? 150 : 0), row.y + 26);
-        w.mudAt[i] = gray ? x + 600 : NaN;
-        const from = r.p.x, hp = r.p.hp, lives = e.lives;
-        // (his bubbles from here on: what the last one left in the list is no new one)
-        const list = () => (w as unknown as { drops: Drop[] }).drops, before = new Set(list().map((d) => `${d.at}:${d.x}`)), seen = new Set<string>();
-        let least = Infinity, most = 0;
-        for (let k = 0; k < 90; k++) {
-          r.frame(pad);
-          for (const d of list()) if (d.up && !before.has(`${d.at}:${d.x}`)) seen.add(`${d.at}:${d.x}`);
-          if (k > 20) { least = Math.min(least, Math.abs(r.p.vx)); most = Math.max(most, Math.abs(r.p.vx)); }
-          if (pad.right && r.p.x > x + 150) break;
-        }
-        assert.ok(r.p.hp === hp && e.lives === lives, `${setting}: it cost nothing`);
-        return { bubbles: seen.size, least, most, went: r.p.x - from };
-      };
-      const still = go(true, {}), clear = go(false, {});
-      assert.ok(still.bubbles >= 8, `${setting}: ${still.bubbles} bubbles in 3 s`);
-      assert.equal(clear.bubbles, 0, `${setting}: none in clear water`);
-      const tugged = go(true, { right: true });
-      assert.ok(tugged.went > 200, `${setting}: he gets off it, ${Math.round(tugged.went)} px`);
-      const free = go(false, { right: true });
-      assert.ok(tugged.least < tugged.most * 0.6 && free.least > free.most * 0.8, `${setting}: held by the ankle once on the way (${Math.round(tugged.least)} of ${Math.round(tugged.most)}), never in clear water (${Math.round(free.least)} of ${Math.round(free.most)})`);
-      // (the front: a box over it while he can see it, none while it is far)
-      const box = (front: number) => { w.mudAt[i] = front; const out: Array<{ x0: number; x1: number }> = []; w.guideWants(out as never); return out.some((q) => q.x0 < front && q.x1 > front && q.x1 - q.x0 === 380); };
-      assert.ok(box(r.p.x + 400) && !box(r.p.x + 1200));
-    });
-  }
-  setDifficulty('normal');
 });
 
 test('a wall with no way out over it: a thumb held down goes down, to the hole in it; with no thumb down he comes up it as at any bank', () => {
@@ -397,25 +359,4 @@ test('soft mud is no bed: no sand is laid on it, dug or not', () => {
   const floor = { x: 0, y: 300, width: 400, height: 200, type: 'solid' }, heap = { x: 150, y: 120, width: 90, height: 180, type: 'solid' };
   assert.equal(bedsOf(row, [floor, heap] as never).length, 3, 'a rock is a bed of its own');
   assert.equal(bedsOf(row, [floor, { ...heap, mud: { push: 1 } }] as never).length, 1);
-});
-
-test('a shore bank hung over the water\'s end is land: the veil and the white top stop at its face and go on only under its foot; a pillar out in the water stays in it (6-4\'s sea)', () => {
-  const r: OpenWaterRow = { kind: 'clear', x0: 360, x1: 16060, y: 820, bed: 1560 }, p = (x: number, y: number, width: number, height: number) => ({ type: 'solid', x, y, width, height });
-  const land = [p(0, 530, 360, 1170), p(16060, 780, 300, 920)], hung = p(15880, 780, 180, 450), pillar = p(2890, 450, 240, 730);
-  const at = (more: object[], y = 820, on = land) => shore(y, standsOf(r, [...on, ...more] as never)).map((s) => [s.x0, s.x1, s.foot]).sort((a, b) => a[0] - b[0]);
-  const top = (more: object[], y = 820) => topRuns({ ...r, y }, [{ x0: 360, x1: 16060, w0: 360, w1: 16060, y: 1560 }], shore(y, standsOf(r, [...land, ...more] as never)), 360, 16060);
-  assert.deepEqual(at([pillar]), [], 'banks at its ends: the row as it is, and the pillar in it');
-  assert.deepEqual(top([pillar]), [[360, 16060]]);
-  assert.deepEqual(at([pillar, hung]), [[15880, 16060, 1230]]);
-  assert.deepEqual(top([pillar, hung]), [[360, 15880]]);
-  // (two, one against the next, and the other shore)
-  const two = [hung, p(15700, 700, 180, 300), p(360, 600, 100, 400)];
-  assert.deepEqual(at(two), [[360, 460, 1000], [15700, 15880, 1000], [15880, 16060, 1230]]);
-  assert.deepEqual(top(two), [[460, 15700]]);
-  // (under the water's top it is a rock in it; and with no land at the end nothing is a shore)
-  assert.deepEqual(at([p(15880, 900, 180, 400)]), []);
-  assert.deepEqual(at([hung], 820, []), []);
-  // (a tide moves the row's top: under the bank's foot it runs on to the land)
-  assert.deepEqual(top([hung], 1300), [[360, 16060]]);
-  assert.deepEqual(top([hung], 1000), [[360, 15880]]);
 });

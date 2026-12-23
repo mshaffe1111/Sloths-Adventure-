@@ -481,36 +481,6 @@ export class PaperSheet {
   free() { for (const c of [this.cv, this.paper]) if (c) c.width = c.height = 0; }
 }
 
-// ───────────── his name
-/** 'Pokey', written with a brush nearly dry: its strokes in order, a capital 20 tall, the line at y 0 */
-const NAME: ReadonlyArray<readonly number[]> = [
-  [2, 1, 2, -10, 4, -20], [-2, -16, 13, -26, 14, -15, 13, -7, 3, -8], [25, -9, 17, -9, 17, -3, 19, 2, 24, 0, 29, -5, 24, -9], [34, 1, 34, -10, 37, -21], [44, -10, 39, -6, 35, -5, 39, -3, 45, 1],
-  [49, -4, 58, -5, 56, -9, 52, -11, 49, -6, 48, 1, 53, 1, 57, 0, 60, -3], [64, -9, 63, -1, 68, -2, 73, -4, 74, -10], [74, -10, 74, 3, 67, 9, 61, 12, 60, 6],
-];
-export const NAME_BOX = { w: 78, up: 22, down: 11 } as const;
-/** his name with its left end at (x, y) on the line, `k` px a unit, `u` (0..1) of it written */
-export function drawName(ctx: Ctx, x: number, y: number, k: number, u: number): void {
-  if (u <= 0) return;
-  const at = u * NAME.length;
-  ctx.save();
-  ctx.translate(x, y); ctx.rotate(-0.06); ctx.scale(k, k);
-  ctx.strokeStyle = INK.ink; ctx.lineCap = ctx.lineJoin = 'round';
-  // (the body of the brush, and two hairs beside it that skip on the paper)
-  for (const [dx, dy, w, a, dash] of [[0, 0, 2.3, 0.88, null], [0.9, 1.1, 0.9, 0.6, [7, 1.6, 3, 2.2]], [-1, -0.8, 0.7, 0.5, [4, 2.4, 9, 1.8]]] as const) {
-    ctx.lineWidth = w; ctx.globalAlpha = a; ctx.setLineDash(dash ? [...dash] : []);
-    ctx.beginPath();
-    NAME.forEach((p, i) => {
-      if (i >= at) return;
-      ctx.moveTo(p[0] + dx, p[1] + dy);
-      let j = 2;
-      for (; j + 3 < p.length; j += 2) { const last = j + 5 >= p.length, ex = last ? p[j + 2] : (p[j] + p[j + 2]) / 2, ey = last ? p[j + 3] : (p[j + 1] + p[j + 3]) / 2; ctx.quadraticCurveTo(p[j] + dx, p[j + 1] + dy, ex + dx, ey + dy); }
-    });
-    ctx.stroke();
-  }
-  ctx.setLineDash([]);
-  ctx.restore();
-}
-
 // ───────────── the brush
 const PER = 8, CHUNK = 14, SAMPLES = (CHUNK + 4) * PER;
 interface Chunk { from: number; to: number; body: Path2D; hue: string; x0: number; x1: number; y0: number; y1: number }
@@ -717,8 +687,7 @@ export class Picture {
   constructor(private readonly of: PictureOf) {
     const { row } = of, w = row.x1 - row.x0, h = row.foot - row.top;
     this.row = row;
-    // (sharp enough for the sideways look, which goes along the line at three quarters of the view's width)
-    this.k = Math.min(880 / w, 1900 / h);
+    this.k = Math.min(780 / w, 1700 / h);
     this.cv = canvas(w * this.k, h * this.k);
   }
   /** the next part of it */
@@ -774,11 +743,10 @@ export class Picture {
   }
   /** the picture has no cut edge: paper runs in over it, further here and less there */
   private edge(g: Ctx, cv: HTMLCanvasElement) {
-    // (deep and uneven: held sideways it is drawn twice as big while it rolls, and a shallow edge was a ruled one there)
-    const r = 58, prints = [0, 1, 2].map((i) => print(r, 900 + i * 50, INK.paper)), round = 2 * (cv.width + cv.height);
-    for (let at = 0, i = 0; at < round; at += r * 0.4, i++) {
+    const r = 30, prints = [0, 1, 2].map((i) => print(r, 900 + i * 50, INK.paper)), round = 2 * (cv.width + cv.height);
+    for (let at = 0, i = 0; at < round; at += r * 0.55, i++) {
       const side = at < cv.width ? 0 : at < cv.width + cv.height ? 1 : at < 2 * cv.width + cv.height ? 2 : 3, along = side === 0 ? at : side === 1 ? at - cv.width : side === 2 ? at - cv.width - cv.height : at - 2 * cv.width - cv.height;
-      const e = prints[i % 3], out = r * (0.78 - 0.74 * (0.5 + 0.5 * wander(i * 0.37))), x = side === 0 || side === 2 ? along : side === 1 ? cv.width + out : -out, y = side === 1 || side === 3 ? along : side === 2 ? cv.height + out : -out;
+      const e = prints[i % 3], out = r * (0.62 - 0.5 * (0.5 + 0.5 * wander(i * 0.31))), x = side === 0 || side === 2 ? along : side === 1 ? cv.width + out : -out, y = side === 1 || side === 3 ? along : side === 2 ? cv.height + out : -out;
       if (e) g.drawImage(e, x - e.width / 2, y - e.height / 2);
     }
   }
