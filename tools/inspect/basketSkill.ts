@@ -1,0 +1,59 @@
+/**
+ * THE BOTS AND THE BASKET (ENG-W6BASKET; basketRow.ts, pieces/basketPiece.ts): what a player who has been told once does, on any stage's rows by its data,
+ * with the game's own moves. One hook in firsttimer.ts pad(). BASKET_SKILL.on off is the control: he plays on as if nobody looked.
+ *   in      by a basket before a watched stretch, he steps into it; he walks no watched ground without one
+ *   freeze  ears or cheeks up: as soon as he has seen them his thumb is off the glass, till the look is over and he has seen that
+ *   on      free: he shuffles on; where the basket stops he waits for the end of a look, then out, over, and into the next one
+ *   line    in the queue he shuffles down the line whenever he is free, and off a raft that rings
+ */
+import { BASKET, shuffleEnd } from '../../src/game/basketRow.ts';
+import type { BasketPiece, RowNow } from '../../src/game/pieces/basketPiece.ts';
+import type { Pad } from '../../src/game/realPlay.ts';
+import type { Platform, PlayerState } from '../../src/game/types.ts';
+
+export const BASKET_SKILL = { on: true };
+/** a run (px/s); from a lip a jump out of a stand: he goes from this near it (px) */
+const RUN = 285, LIP = 26;
+interface Bot { e: { pieces?: ReadonlyArray<{ kind: string }>; standingOnId: number }; sim: { p: PlayerState; platforms: Platform[]; stage: unknown }; who: { stopReact: number }; t: number }
+/** when he saw the last change, a bot: his thumb follows it a moment late */
+const eyes = new WeakMap<object, { row: RowNow | null; phase: string; since: number; saw: string }>();
+
+export function basketBotStep(bot: unknown): { pad: Pad; wait?: true } | null {
+  const b = bot as Bot;
+  if (!BASKET_SKILL.on || !(b.sim.stage as { lunch?: unknown[] }).lunch?.length) return null;
+  const p = b.sim.p, piece = b.e.pieces?.find((q) => q.kind === 'basket') as BasketPiece | undefined;
+  if (!piece) return null;
+  const right: Pad = { right: true }, left: Pad = { left: true };
+  const row = piece.rows.find((r) => !r.done && p.x > r.row.x0 - 300 && p.x < r.row.x1 + 4 && Math.abs(p.y - r.row.floor) < 320);
+  if (!row) return null;
+  const mine = piece.baskets.filter((q) => piece.rows[q.row] === row && !q.gone);
+  const first = mine.reduce((m, q) => (q.home.x < m.home.x ? q : m), mine[0]);
+  if (!first) return null;
+  if (piece.caught) return { pad: {}, wait: true };
+  // what he has seen of the otters, a moment late
+  const e = eyes.get(piece) ?? { row: null, phase: 'free', since: 0, saw: 'free' };
+  eyes.set(piece, e);
+  if (e.row !== row || e.phase !== row.phase) { e.row = row; e.phase = row.phase; e.since = b.t; }
+  if (b.t - e.since >= Math.min(0.45, b.who.stopReact)) e.saw = e.phase;
+  const free = e.saw === 'free' && row.phase === 'free', w = row.row;
+  // out of a basket
+  if (!piece.worn) {
+    if (!p.grounded) return p.x > w.x0 - 60 ? { pad: right } : null;
+    const near = mine.filter((q) => Math.abs(q.y - p.y) < 90).sort((q, k) => Math.abs(q.x - p.x) - Math.abs(k.x - p.x))[0];
+    if (p.x < w.x0) { // (before the stretch: into the first one)
+      if (first.left && Math.abs(first.x - p.x) < BASKET.clear) return { pad: p.x > first.x ? right : left };
+      return p.x < first.x - 6 ? { pad: right } : { pad: p.x > first.x + 6 ? left : right };
+    }
+    if (near && !near.left && near.x > p.x - 200 && Math.abs(near.x - p.x) < 420) return { pad: near.x > p.x ? right : left };
+    return { pad: right };
+  }
+  // in one
+  if (!free) return { pad: {}, wait: true };
+  const end = shuffleEnd(b.sim.platforms, p.x, p.y, 1, w.x1);
+  if (end.x >= w.x1 - 12) return { pad: right };
+  if (end.x - p.x > LIP) return { pad: right };
+  // (the lip: out, over and in again takes this long; he goes only in the first of a free time, so he has all of it)
+  const next = mine.filter((q) => q !== piece.worn && q.x > end.x + 6).sort((q, k) => q.x - k.x)[0], takes = ((next?.x ?? w.x1) - p.x) / RUN + 0.35;
+  if (row.since >= 0 && row.t.free - row.since > takes) return { pad: { right: true, jump: true, press: true } };
+  return { pad: {}, wait: true };
+}

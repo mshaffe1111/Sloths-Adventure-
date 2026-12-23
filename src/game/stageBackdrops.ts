@@ -37,6 +37,9 @@ export const FAR_BY_STAGE: Record<number, Record<number, string>> = {
   10: { 1: 'w10dusk', 2: 'w10gale', 3: 'w10dusk', 4: 'w10gale', 6: 'w10gale', 7: 'w10storm', 8: 'w10dusk', 9: 'w10storm' },
 };
 
+/** a toy's own sky, in no level's list: his climb paints the picture, on the sunrise that lies under its ink (ENG-W6STROKE) */
+const TOY_SKY: Record<number, Record<number, string>> = { 6: { 83: 'w6gold' } };
+
 /** every far-only strip set (it has a far strip of its own, and borrows its world's middle and near strips) */
 export const FAR_ONLY: readonly string[] = [...new Set(Object.values(FAR_BY_STAGE).flatMap((m) => Object.values(m)))];
 
@@ -46,5 +49,5 @@ export function stageBackdropStem(stageId: string): string | null {
   if (w5) return w5;
   const m = /^(\d+)-(\d+)$/.exec(stageId);
   if (!m) return null;
-  return FAR_BY_STAGE[Number(m[1])]?.[Number(m[2])] ?? null;
+  return FAR_BY_STAGE[Number(m[1])]?.[Number(m[2])] ?? TOY_SKY[Number(m[1])]?.[Number(m[2])] ?? null;
 }
