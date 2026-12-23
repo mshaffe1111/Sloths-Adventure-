@@ -8,7 +8,7 @@ import { layDirect, type DirectLayout } from './direct/lay.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { validateStage } from './levelCheck.ts';
 import { setDifficulty } from './difficulty.ts';
-import { CLAW_ROOT_TOY, clawRow, clawRootToyLayout } from './direct/clawRootHarness.ts';
+import { CLAW_ROOT_TOY, CLAW_ROOT_WORDS, clawRow, clawRootToyLayout } from './direct/clawRootHarness.ts';
 import { CLAW, clawSpan } from './clawRoot.ts';
 import { HANG_DROP } from './rope.ts';
 
@@ -135,4 +135,18 @@ test('nobody gets inside a tree that stands on a root: at it from either side, o
       for (let f = 0; f < 20; f++) { r.frame(dir > 0 ? { right: true } : { left: true }); assert.ok(r.p.y > ys[i] + 38 || r.p.x <= x0 - 15 || r.p.x >= x1 + 15, `${s} ${k}: inside tree ${i} at x ${Math.round(r.p.x)}, from ${from}, ${up} px up, ${vx} px/s`); }
     }
   });
+}));
+test("Dot's line about a move goes the moment he has done it, hanging or not, and is never said once he has", () => onToy(() => {
+  setDifficulty('normal'); const T = clawRow('normal').clear, r = new RealPlay(CLAW_ROOT_TOY, 1), said: Array<[string, boolean]> = [];
+  const cb = (r.e as unknown as { callbacks: { onGuide?: (t: string, s: number, gone?: boolean, ...o: unknown[]) => void } }).callbacks, was = cb.onGuide;
+  cb.onGuide = (t, s, gone, ...o) => { said.push([t, !!gone]); was?.(t, s, gone, ...o); };
+  const gone = (t: string) => said.some(([q, g]) => q === t && g), up = (t: string) => said.some(([q, g]) => q === t && !g);
+  // the catch: said on the cliff, gone while he still hangs
+  r.stand(T.step + 40, T.c.y + 80); hold(r, { right: true }, () => up(CLAW_ROOT_WORDS.catch), 90);
+  assert.ok(up(CLAW_ROOT_WORDS.catch) && !gone(CLAW_ROOT_WORDS.catch), 'said, and up');
+  assert.ok(glideToC(r, T, { right: true, jump: true })); assert.ok(gone(CLAW_ROOT_WORDS.catch) && hangs(r), 'gone as he hangs');
+  // rolled under before its line was ever said: it never is
+  const q = new RealPlay(CLAW_ROOT_TOY, 1), heard: string[] = [], c2 = (q.e as unknown as { callbacks: { onGuide?: (t: string, ...o: unknown[]) => void } }).callbacks; c2.onGuide = (t) => { heard.push(t); };
+  Object.assign(q.p, { x: 200 }); const hint = (q.e as unknown as { proto: { hints: Array<{ text: string; done?: boolean }> } }).proto.hints.find((h) => h.text === CLAW_ROOT_WORDS.under)!;
+  assert.ok(!hint.done); q.stand(T.b.x0 + 80, T.b.y); hold(q, { down: true }, () => q.p.clawStill !== undefined, 60); assert.ok(hint.done);
 }));
